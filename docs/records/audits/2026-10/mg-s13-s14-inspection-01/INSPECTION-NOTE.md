@@ -24,6 +24,10 @@
 - Tutanak editörü yardımının MEETINGS'e düşmesi yalnız ölçülür; paket istemediği için değiştirilmez.
 - Gizli sayfalarda panel başlığı yedek başlıktır; paket yalnız `PageHelpResource` der, diğer alt sayfalar da böyledir.
 
+- Tür işaretleri parçası HIGH sayılır (`sözleşme`): tür araması modül dışında okunur, S16 ve S18 anahtar kümesine bağlıdır.
+- Keşif kararları her talimatta o dilimin sözüyle yazılır; hüküm (`parent`) `mg-meetings-discovery-01/RECORD.md` ile aynıdır.
+- Üç taslak bir alt ajana ön inceleme için verildi (2026-10-31, kayıt dışı): engel yok, 4 orta, 6 düşük; hepsi işlendi. Kod koşmadı.
+
 ## Takip (bu dilimlerin dışında)
 
 - `diten-tour.js:62` gizli öğeyi bulur, `:102`'deki yorum atlandığını söyler; takvim görünümünde başlayan turda balon yanlış yerde çıkabilir (kod okundu, koşulmadı). Ortak dosyadır, ayrı düzeltme ve XMC-001 ister.

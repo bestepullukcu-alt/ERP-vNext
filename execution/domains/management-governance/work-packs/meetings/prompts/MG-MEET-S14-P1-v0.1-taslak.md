@@ -1,19 +1,21 @@
 @[.antigravity/agents/orchestrator.md]
 WP: MG-MEET-S14 · Prompt P1 v0.1
 Repository: C:\dev\ERP-vNext · Branch: chore/ct/mg-ct-01 · Expected HEAD: d53e32dce25725ce14ef3b2077e53cc5703dbe97 · Worktree: C:/dev/ERP-vNext/.claude/worktrees/mg-ct-01
-Risk: MEDIUM · §9.1 sinyalleri: yok
+Risk: HIGH · §9.1 sinyalleri: sözleşme
 Görev sınıfı: ürün · Paket: execution/domains/management-governance/module-packs/MOD-0357-management-review-cadence.md
 İzinli yollar: services/Diten.Platform/src/Diten.Platform.Application/Features/Meetings/Services/MeetingCapabilities.cs, services/Diten.Platform/src/Diten.Platform.Application/Features/Meetings/MeetingModels.cs, services/Diten.Platform/src/Diten.Platform.Application/Features/Meetings/Handlers/CommandHandlers/MeetingTypeCommandHandlers.cs, services/Diten.Platform/src/Diten.Platform.Application/Features/Meetings/Handlers/QueryHandlers/MeetingQueryHandlers.cs, services/Diten.Platform/tests/Diten.Platform.Application.Tests/Meetings/MeetingCapabilitiesTests.cs, frontend/Diten.Web/wwwroot/assets/js/Meetings/flag-notes.js, frontend/Diten.Web/wwwroot/assets/js/Meetings/form.js, frontend/Diten.Web/wwwroot/assets/js/Meetings/minutes-editor.js, frontend/Diten.Web/wwwroot/assets/js/Meetings/types/index.js, frontend/Diten.Web/wwwroot/assets/js/Meetings/types/form.js, frontend/Diten.Web/Views/Meetings/Details.cshtml, frontend/Diten.Web/Views/Meetings/MinutesEditor/Index.cshtml, frontend/Diten.Web/Views/Meetings/MeetingTypes/Index.cshtml, frontend/Diten.Web/Views/Meetings/MeetingTypes/Create.cshtml, frontend/Diten.Web/Views/Meetings/MeetingTypes/Edit.cshtml, frontend/Diten.Web/Views/Meetings/MeetingTypes/_Form.cshtml, frontend/Diten.Web/Views/Meetings/MeetingTypes/_IndexL10n.cshtml, frontend/Diten.Web/Resources/Views/Meetings/MeetingsIndex.en.resx, frontend/Diten.Web/Resources/Views/Meetings/MeetingsIndex.tr.resx, frontend/Diten.Web/Resources/Views/Meetings/MeetingsIndex.fr.resx, frontend/Diten.Web/Resources/Views/Meetings/MeetingsIndex.es.resx, frontend/Diten.Web/Resources/Views/Meetings/MeetingsIndex.zh.resx, frontend/Diten.Web/Resources/Views/Meetings/MeetingsIndex.ar.resx, frontend/Diten.Web/Resources/Views/Meetings/MeetingsIndex.ru.resx, frontend/Diten.Web/Resources/Views/Meetings/MeetingTypes/MeetingTypesIndex.en.resx, frontend/Diten.Web/Resources/Views/Meetings/MeetingTypes/MeetingTypesIndex.tr.resx, frontend/Diten.Web/Resources/Views/Meetings/MeetingTypes/MeetingTypesIndex.fr.resx, frontend/Diten.Web/Resources/Views/Meetings/MeetingTypes/MeetingTypesIndex.es.resx, frontend/Diten.Web/Resources/Views/Meetings/MeetingTypes/MeetingTypesIndex.zh.resx, frontend/Diten.Web/Resources/Views/Meetings/MeetingTypes/MeetingTypesIndex.ar.resx, frontend/Diten.Web/Resources/Views/Meetings/MeetingTypes/MeetingTypesIndex.ru.resx, frontend/Diten.Web/Resources/Views/Meetings/MinutesEditor/MinutesEditorIndex.en.resx, frontend/Diten.Web/Resources/Views/Meetings/MinutesEditor/MinutesEditorIndex.tr.resx, frontend/Diten.Web/Resources/Views/Meetings/MinutesEditor/MinutesEditorIndex.fr.resx, frontend/Diten.Web/Resources/Views/Meetings/MinutesEditor/MinutesEditorIndex.es.resx, frontend/Diten.Web/Resources/Views/Meetings/MinutesEditor/MinutesEditorIndex.zh.resx, frontend/Diten.Web/Resources/Views/Meetings/MinutesEditor/MinutesEditorIndex.ar.resx, frontend/Diten.Web/Resources/Views/Meetings/MinutesEditor/MinutesEditorIndex.ru.resx, frontend/Diten.Web/tests/meetings-honest-flags.test.js
 Korunan yollar: services/Diten.Platform/src/Diten.Platform.Application/Features/Meetings/Handlers/CommandHandlers/MeetingCommandHandlers.cs, services/Diten.Platform/src/Diten.Platform.Application/Features/Meetings/Commands/**, services/Diten.Platform/src/Diten.Platform.Application/Features/Tasks/**, services/Diten.Platform/src/Diten.Platform.Application/Features/WorkAggregation/**, services/Diten.Platform/src/Diten.Platform.API/**, services/Diten.Platform/src/Diten.Platform.Domain/**, services/Diten.Platform/src/Diten.Platform.Infrastructure/**, services/Diten.AuthService/**, execution/**, .antigravity/**, AGENTS.md, .github/**, gateway/Diten.ApiGateway/ocelot.json, gateway/**, frontend/Diten.Web/Views/Shared/_Layout.cshtml, frontend/Diten.Web/Views/Shared/**, frontend/Diten.Web/Views/Archive/**, frontend/Diten.Web/Controllers/**, frontend/Diten.Web/Resources/SharedResource*.resx, frontend/Diten.Web/Resources/PageHelpResource*.resx, frontend/Diten.Web/Resources/Views/Meetings/Report/**, frontend/Diten.Web/Resources/Views/Meetings/Series/**, frontend/Diten.Web/wwwroot/assets/js/shared/**, frontend/Diten.Web/wwwroot/assets/js/Meetings/api.js, frontend/Diten.Web/wwwroot/assets/js/WorkCenterNext/**, frontend/Diten.Web/wwwroot/assets/css/**, frontend/Diten.Web/Views/Meetings/MeetingTypes/_DataTable.cshtml, frontend/Diten.Web/Views/Meetings/_IndexL10n.cshtml, frontend/Diten.Web/Views/Meetings/MinutesEditor/_IndexL10n.cshtml, docs/**, tests/architecture/**, tests/known-failures.tsv
 Kapsanan dilim: DL-14
 
 > **TASLAK v0.1 — DAĞITIMA HAZIR DEĞİL. Bu metin kod, commit ya da dağıtım izni değildir.**
-> - Kuyruk satırı `DISCOVERED`, `READY` değil. Kayıt satırı `origin/main`'de değil.
+> - Kuyruk satırı `PLANNED`, `READY` değil. Kayıt satırı `origin/main`'de değil. HIGH inceleme kaydı yok.
 > - Repository, Branch, Expected HEAD ve Worktree, kapının iskeletinden gelir: CT dalının bugünkü ucudur. İşçi klasörü ve dalı açılmadı. Dağıtımda CT bu alanları işçi klasörü, işçi dalı ve ölçülen HEAD ile yeniden yazar, kapıyı yeniden koşar.
 > - Parça S14 tek prompt, tek dal, tek birleştirme isteğidir (DL-14).
 > - **S28 ile aynı anda yürüyebilir, ama iki dosya kümesi ortaktır:** `MeetingModels.cs` (S28 P2, P3; P4 yalnız geçici sabotaj) ve `MeetingsIndex.*.resx` (S28 P2). K-8'e göre birleştirme çakışması küçük tutulur. Bu dallardan önce inen, diğerinin tabanını değiştirir; CT sırayı ve yeniden ölçümü yönetir.
 >
 > **CT okumaları (paket yetkisi altında; paket değişmez):**
+> - **K-R — risk.** Alanlar eklemelidir ve DTO'lar `Diten.Platform.Contracts`'ta değildir, ama `/lookups/types` modül dışında okunur (`WorkCenterNext/app.js:9758`) ve S16 ile S18 anahtar kümesine bağlıdır. CT `sözleşme` sinyalini sayar: HIGH, inceleme kaydıyla (S28 P2 ile aynı okuma).
+> - **K-DT — `_DataTable.cshtml`.** Paket satır 1666 anar, ama rozet `types/index.js:148–150`'den çizilir; dosya değişmez ve korunur.
 > - **K-0 — "draft" sözcüğü.** Paket §24.9 satır 1655 "draft / not approved" der. Paket düzenlenmez: özet değişir, onay düşer. Aynı paket bağlayıcı olanın onay satırı olduğunu söyler (satır 1147–1148). İşe başlarken `py -3 -I -B -X utf8 scripts/pack_approval.py check execution/domains/management-governance/module-packs/MOD-0357-management-review-cadence.md` koşulur (d53e32dc: çıkış 0); çıkış 0 değilse kod yazılmaz, DUR.
 > - **K-1 — adlar.** Paket dört anahtarı adlandırır (satır 1664), dönüş tipini adlandırmaz. Bu işte sabittir: `MeetingCapabilities` `public static class`, dört `public const bool` üye, `public static MeetingCapabilitiesDto Current`. S16 ve S18 yalnız kendi sabitlerini `true` yapar (paket satır 2273, 2439). DTO `MeetingCapabilitiesDto(bool AttendanceMandatoryEnforced, bool MandatoryAgendaEnforced, bool RetentionRuleActive, bool ESignatureConnected)`, `MeetingModels.cs` içinde, "Meeting type" bölümünde.
 > - **K-2 — ayrıntı sayfası için bir alan daha şart.** S14-3 "a meeting whose type has `RequiresESignature = true`" der. Ölçüm: `MeetingDto` bu bayrağı taşımaz (`MeetingModels.cs:167–196`), lookup taşımaz (`:325`), tür uçları `types-manage` ister (`MeetingTypesController.cs:34, 42`), oysa not toplantıyı görebilen herkese gösterilir (paket satır 1686–1687). Paket alan adı vermez. Bu işte sabittir: `MeetingDto` son parametresi `bool MeetingTypeRequiresESignature = false`. Tür zaten yüklenir (`MeetingQueryHandlers.cs:59`); ek sorgu yok.
@@ -74,26 +76,26 @@ Sözleşme yüzeyleri:
 
 Keşif: inceleme gerekli · rapor docs/records/audits/2026-10/mg-meetings-discovery-01/MOD-0357-management-review-cadence.txt@4105c8167f4a1822b1c592e1a79767f55e175b2e · sha256 f541fd3109e7518ea5987df5a2bb50cda64b804d4177c1ba12a96b65d6d1fbc6
 Keşif kararı 1: parent — blueprint `MOD-0357 'Management Review & Cadence'` işin kendi modülüdür; yeni kimlik açılmaz.
-Keşif kararı 2: parent — SoR `management review cycles; review instances; agendas; …` sahibi MOD-0357'dir; bu iş aynı kaydın erişim kuralını kapatır, yeni kayıt sahibi doğurmaz.
+Keşif kararı 2: parent — SoR `management review cycles; review instances; agendas; …` sahibi MOD-0357'dir; bu dilim aynı kaydın ekranını ve yanıtını değiştirir, yeni kayıt sahibi doğurmaz.
 Keşif kararı 3: parent — kimlik kaydı satırı `MOD-0357 (planned)` işin kimliğidir; `planned` durumunun eşitlenmesi iş listesi 0.2 takibindedir ve bu işi engellemez.
 Keşif kararı 4: parent — `MOD-0357-management-review-cadence.md` işin onaylı paketidir; 207 ref aynı dosyanın dallardaki kopyasıdır, ayrı bir iş değildir.
 Keşif kararı 5: parent — gateway `meetings` → 5057 (Platform Service) modülün var olan rotasıdır; bu iş yeni rota ve port eklemez, `ocelot.json` değişmez.
-Keşif kararı 6: parent — görev `MG-MEET-S28` bu işin kendi kuyruk satırıdır.
-Keşif kararı 7: parent — görev `MG-MEET-S13` aynı paketin sonraki dilimidir; kuyruk tek yazarlıdır, çakışma yok.
-Keşif kararı 8: parent — görev `MG-MEET-S14` aynı paketin sonraki dilimidir; kuyruk tek yazarlıdır, çakışma yok.
-Keşif kararı 9: parent — görev `MG-MEET-S25` aynı paketin sonraki dilimidir ve bu işe bağlıdır; çakışma yok.
-Keşif kararı 10: parent — görev `MG-MEET-S15` aynı paketin sonraki dilimidir ve bu işe bağlıdır; çakışma yok.
-Keşif kararı 11: parent — görev `MG-MEET-S16` aynı paketin sonraki dilimidir ve bu işe bağlıdır; çakışma yok.
-Keşif kararı 12: parent — görev `MG-MEET-S17` aynı paketin sonraki dilimidir ve bu işe bağlıdır; çakışma yok.
-Keşif kararı 13: parent — görev `MG-MEET-S18` aynı paketin sonraki dilimidir; çakışma yok.
-Keşif kararı 14: parent — görev `MG-MEET-S26` aynı paketin sonraki dilimidir ve bu işe bağlıdır; çakışma yok.
-Keşif kararı 15: parent — görev `MG-MEET-S27` aynı paketin sonraki dilimidir ve bu işe bağlıdır; çakışma yok.
-Keşif kararı 16: parent — görev `MG-MEET-S19` aynı paketin sonraki dilimidir ve bu işe bağlıdır; çakışma yok.
-Keşif kararı 17: parent — görev `MG-MEET-S20` aynı paketin sonraki dilimidir; çakışma yok.
-Keşif kararı 18: parent — görev `MG-MEET-S21` aynı paketin sonraki dilimidir ve bu işe bağlıdır; çakışma yok.
-Keşif kararı 19: parent — görev `MG-MEET-S22` aynı paketin sonraki dilimidir; çakışma yok.
-Keşif kararı 20: parent — görev `MG-MEET-S23` aynı paketin sonraki dilimidir ve bu işe bağlıdır; çakışma yok.
-Keşif kararı 21: parent — görev `MG-MEET-S24` aynı paketin sonraki dilimidir; çakışma yok.
+Keşif kararı 6: parent — görev `MG-MEET-S28` aynı paketin başka dilimidir; kuyruk tek yazarlıdır, çakışma yok.
+Keşif kararı 7: parent — görev `MG-MEET-S13` aynı paketin başka dilimidir; kuyruk tek yazarlıdır, çakışma yok.
+Keşif kararı 8: parent — görev `MG-MEET-S14` bu işin kendi kuyruk satırıdır.
+Keşif kararı 9: parent — görev `MG-MEET-S25` aynı paketin başka dilimidir; kuyruk tek yazarlıdır, çakışma yok.
+Keşif kararı 10: parent — görev `MG-MEET-S15` aynı paketin başka dilimidir; kuyruk tek yazarlıdır, çakışma yok.
+Keşif kararı 11: parent — görev `MG-MEET-S16` aynı paketin başka dilimidir; kuyruk tek yazarlıdır, çakışma yok.
+Keşif kararı 12: parent — görev `MG-MEET-S17` aynı paketin başka dilimidir; kuyruk tek yazarlıdır, çakışma yok.
+Keşif kararı 13: parent — görev `MG-MEET-S18` aynı paketin başka dilimidir; kuyruk tek yazarlıdır, çakışma yok.
+Keşif kararı 14: parent — görev `MG-MEET-S26` aynı paketin başka dilimidir; kuyruk tek yazarlıdır, çakışma yok.
+Keşif kararı 15: parent — görev `MG-MEET-S27` aynı paketin başka dilimidir; kuyruk tek yazarlıdır, çakışma yok.
+Keşif kararı 16: parent — görev `MG-MEET-S19` aynı paketin başka dilimidir; kuyruk tek yazarlıdır, çakışma yok.
+Keşif kararı 17: parent — görev `MG-MEET-S20` aynı paketin başka dilimidir; kuyruk tek yazarlıdır, çakışma yok.
+Keşif kararı 18: parent — görev `MG-MEET-S21` aynı paketin başka dilimidir; kuyruk tek yazarlıdır, çakışma yok.
+Keşif kararı 19: parent — görev `MG-MEET-S22` aynı paketin başka dilimidir; kuyruk tek yazarlıdır, çakışma yok.
+Keşif kararı 20: parent — görev `MG-MEET-S23` aynı paketin başka dilimidir; kuyruk tek yazarlıdır, çakışma yok.
+Keşif kararı 21: parent — görev `MG-MEET-S24` aynı paketin başka dilimidir; kuyruk tek yazarlıdır, çakışma yok.
 
 Hedef ajan giriş alanları (§17.4, orchestrator; tek çalışma hattı):
 - **Paket ve durum:** yol yukarıda · `status: ready-for-dev` · `pack_approval.py check` çıkış 0 (d53e32dc; dağıtımda yeniden ölçülür).
@@ -186,7 +188,7 @@ NASIL:
 - **`Details.cshtml`.** `:48` `#meetingDetailsBody` açılışının hemen altına: `<div class="alert alert-warning d-none" id="dESignatureNote" role="note">@Localizer["ESignatureNoteNotSigned"]</div>`. **`form.js`** ayrıntı doldurma bölümünde (`:226` yakını): `document.getElementById('dESignatureNote')?.classList.toggle('d-none', !window.MeetingFlagNotes.meetingSignatureNoteVisible(meeting));`.
 - **`MinutesEditor/Index.cshtml`.** `:48` `#minutesEditorBody` açılışının hemen altına aynı biçimde `id="mESignatureNote"`, `@EditorLocalizer["ESignatureNoteNotSigned"]`. **`minutes-editor.js`** `renderAll` (`:215–216`): aynı `toggle`, `currentMeeting` ile.
 - **Testler.**
-  - `MeetingCapabilitiesTests.cs` (`Meetings/`, yeni, S14-1, S14-5): `Current` dört `false`; `MeetingTypeMapping.ToDto(type, allTrue)` ve `allFalse` farklı DTO üretir; `GetMeetingTypeLookupHandler` ve `GetMeetingByIdHandler` `Capabilities`'i `Current`'tan alır (`MeetingQueryHandlerTests.cs:38` deseni); türü `RequiresESignature=true` iken `MeetingTypeRequiresESignature` `true`, tür yokken `false`; JSON adları (gerçek `JsonSerializerDefaults.Web`).
+  - `MeetingCapabilitiesTests.cs` (`Meetings/`, yeni, S14-1, S14-5): `Current` dört `false`; `MeetingTypeMapping.ToDto(type, allTrue)` ve `allFalse` farklı DTO üretir; `GetMeetingTypeLookupHandler` ve `GetMeetingByIdHandler` `Capabilities`'i `Current`'tan alır (`MeetingQueryHandlerTests.cs:38` deseni); türü `RequiresESignature=true` iken `MeetingTypeRequiresESignature` `true`, tür yokken `false`; JSON adları (gerçek `JsonSerializerDefaults.Web`). `GetMeetingTypeListHandler`, `GetMeetingTypeByIdHandler` ve `CreateMeetingTypeHandler` satırları: üçü de bir argümanlı `ToDto(MeetingType)` üzerinden gider, `Capabilities == Current` ölçülür (K-4). `Current` satırı her alanı kendi sabitiyle karşılaştırır; dörde `false` sabitlemez, S16 ve S18 anahtar açınca kırılmasın.
   - `meetings-honest-flags.test.js` (yeni): gerçek `flag-notes.js`, `types/index.js`, resx ve görünümler okunur.
     - Durum: dört anahtarın iki durumu; `capabilities` yok → "not yet active" anahtarları; `true` → notun kalkması ya da S18 metnine dönmesi (S14-5).
     - Rozet: işaretli ve etkin değil → rozet; işaretsiz → yok; etkin → yok (S14-2).
@@ -194,6 +196,7 @@ NASIL:
     - `signed` taraması (S14-3): aynı dosyalarda `/\b(signed|verified)\b/i` yok.
     - Resx taraması (S14-4): `Resources/Views/Meetings/**/*.resx` ve `PageHelpResource.*.resx` içindeki `Help.MEETING*`, `Tour.MEETING*`. Her dilde `Part 11`, `21 CFR`, `Annex 11`. Dil listesi: en `compliant|compliance` · tr `uyumlu|uyumluluk` · fr `conforme|conformité` · es `conforme|cumplimiento` · zh `合规|合規` · ar `متوافق|امتثال` · ru `соответствует|соответствие` (K-9).
     - 8 anahtar 7 dilde boş değil, `tr…ru` İngilizceyle aynı değil; `RequiresESignatureHint` hiçbir yerde yok; `_Form.cshtml`'de `disabled` yok (S14-6).
+    - Çizim (S14-2, S14-3): gerçek `form.js`, `minutes-editor.js` ve `types/form.js` DOM'da `#dESignatureNote`, `#mESignatureNote` ve `[data-flag-note]` ile yüklenir (`minutes-editor-lock.test.js:83`, `meetings-attendee-search.test.js:400` deseni); her biri iki durumda beslenir. `meetingSignatureNoteVisible` türü imza istemezken `false` döner. Oluşturma kipinde kaynak `lookupTypes()` ilk satırıdır (K-5).
 - **Test planı dondurma (SOP §20.3).** Seçenek (b): ilk hatada dur. Yedek kapsam yok. Eklemeli parametreler var olan testleri kırmamalı; kırarsa DUR.
 - **Teslim.** Push ve PR yok. Bu prompt sahibin onayıyla dağıtılırsa aşağıdaki commit adımı commit onayıdır:
   1. DOĞRULA 1–6 temiz, sabotajlar geri alınmış.
@@ -216,10 +219,12 @@ YAPMA:
 
 DOĞRULA: Komutlar çalışma ağacı kökünde, Windows PowerShell'de. Her ağır komuttan önce makine yükü ölçülür. `T = services/Diten.Platform/tests/Diten.Platform.Application.Tests/Diten.Platform.Application.Tests.csproj`, `Web = frontend/Diten.Web/Diten.Web.csproj`, `R = $env:TEMP\mg-s14-p1`. Gerekli son kanıt E3; çalışan ekran ölçümü CT kabul adımındadır; bu prompt E2 üretir.
 1. Kademe 1: `dotnet build T -c Debug` ve `dotnet build Web -c Debug` → 0 hata; uyarı sayısı tabana göre yazılır.
-2. Kademe 2: `dotnet test T -c Debug --no-build --filter "FullyQualifiedName~Diten.Platform.Application.Tests.Meetings" --results-directory R --logger "trx;LogFileName=meetings.trx"`, sonra `py -3 -I -B -X utf8 scripts/known_failures.py check R\meetings.trx --suite Diten.Platform.Application.Tests` → çıkış 0, 0 kırmızı. `Push-Location frontend/Diten.Web; npx vitest run tests/meetings-honest-flags.test.js tests/meetings-att-fix1.test.js tests/meetings-att-fix2.test.js tests/meetings-reason-code-bridge.test.js tests/meetings-follow-up.test.js tests/wcn-review-meeting-flow.test.js; Pop-Location` → 0 kırmızı. Çıkış 1 ya da 2 ise DUR.
+2. Kademe 2: `dotnet test T -c Debug --no-build --filter "FullyQualifiedName~Diten.Platform.Application.Tests.Meetings" --results-directory R --logger "trx;LogFileName=meetings.trx"`, sonra `py -3 -I -B -X utf8 scripts/known_failures.py check R\meetings.trx --suite Diten.Platform.Application.Tests` → çıkış 0, 0 kırmızı. `Push-Location frontend/Diten.Web; npx vitest run tests/meetings-honest-flags.test.js tests/meetings-att-fix1.test.js tests/meetings-att-fix2.test.js tests/meetings-reason-code-bridge.test.js tests/meetings-follow-up.test.js tests/wcn-review-meeting-flow.test.js tests/minutes-editor-lock.test.js tests/meetings-attendee-search.test.js tests/meetings-unknown-user-fallback.test.js; Pop-Location` → 0 kırmızı. Çıkış 1 ya da 2 ise DUR.
 3. Kabul satırları, her biri için test adı ya da çıktı: S14-1 (uçlar: liste, tekil, oluşturma, lookup; K-4), S14-2, S14-3, S14-4, S14-5, S14-6.
 4. Kademe 3 (mimari): `dotnet test tests/architecture/TenantArchitecture.ArchitectureTests -c Debug --results-directory R --logger "trx;LogFileName=arch.trx"`, sonra `py -3 -I -B -X utf8 scripts/known_failures.py check R\arch.trx --suite TenantArchitecture.ArchitectureTests` → çıkış 0; yalnız kayıtlı arızalar, parmak izi aynı.
 5. Sabotaj. Her biri elle, yalnız İzinli yollarda; önce ve sonra `Get-FileHash -Algorithm SHA256 <dosya>` aynı değeri verir. Kırmızı test adını yaz, geri al, yeşil.
+   - Bir argümanlı `ToDto(MeetingType)` `Capabilities`'i null bıraksın → tür ucu satırı kırmızı.
+   - `form.js` içindeki not çizim satırını sil → çizim satırı kırmızı.
    - `flag-notes.js`'te e-imza notunu sabit `false` ile çiz (`eSignatureConnected` okuma) → `meetings-honest-flags` durum satırı kırmızı (paket satır 1689–1690).
    - `MeetingTypesIndex.fr.resx`'te bir değere `Part 11` ekle → resx taraması kırmızı (paket satır 1690).
    - `types/index.js`'e `eSignatureConnected: false` yaz → kaynak taraması kırmızı.

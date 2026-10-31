@@ -37,7 +37,7 @@ Paket yetkisi: `execution/domains/management-governance/module-packs/MOD-0357-ma
 
 **Korunan yollar:** `services/**`, `execution/**`, `.antigravity/**`, `AGENTS.md`, `.github/**`, `gateway/Diten.ApiGateway/ocelot.json`, `gateway/**`, `frontend/Diten.Web/Views/Shared/_Layout.cshtml`, `frontend/Diten.Web/Views/Shared/**`, `frontend/Diten.Web/Views/Archive/**`, `frontend/Diten.Web/Controllers/**`, `frontend/Diten.Web/Resources/SharedResource*.resx`, `frontend/Diten.Web/Resources/Views/**`, `frontend/Diten.Web/Services/**`, `frontend/Diten.Web/wwwroot/assets/js/shared/diten-tour.js`, `frontend/Diten.Web/wwwroot/assets/js/shared/diten-help.js`, `frontend/Diten.Web/wwwroot/assets/js/dt-defaults.js`, `frontend/Diten.Web/wwwroot/assets/js/Meetings/form.js`, `frontend/Diten.Web/wwwroot/assets/js/Meetings/calendar.js`, `frontend/Diten.Web/wwwroot/assets/vendor/**`, `frontend/Diten.Web/wwwroot/assets/css/**`, `frontend/Diten.Web/Views/Meetings/_Filter.cshtml`, `frontend/Diten.Web/Views/Meetings/MinutesEditor/**`, `frontend/Diten.Web/tests/diten-tour.test.js`, `docs/**`, `tests/architecture/**`, `tests/known-failures.tsv`
 
-## MG-MEET-S14-P1 (S14) · Risk MEDIUM · sinyal yok
+## MG-MEET-S14-P1 (S14) · Risk HIGH · sözleşme
 
 **Kapsam:** Tek bir sunucu anahtar kümesinden (`MeetingCapabilities`) tür ekranı, toplantı ayrıntısı ve tutanak editöründe hangi bayrağın bugün etkin olmadığını 7 dilde gösterir; davranış değiştirmez.
 

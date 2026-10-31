@@ -8,7 +8,7 @@ Korunan yollar: services/**, execution/**, .antigravity/**, AGENTS.md, .github/*
 Kapsanan dilim: DL-13
 
 > **TASLAK v0.1 — DAĞITIMA HAZIR DEĞİL. Bu metin kod, commit ya da dağıtım izni değildir.**
-> - Kuyruk satırı `DISCOVERED`, `READY` değil. Kayıt satırı `origin/main`'de değil.
+> - Kuyruk satırı `PLANNED`, `READY` değil. Kayıt satırı `origin/main`'de değil.
 > - **Başlangıç noktası P1'in commit'idir; bugün bilinmez.** Repository, Branch, Expected HEAD ve Worktree, kapının iskeletinden gelir (CT dalının bugünkü ucu). Dağıtımda CT bunları işçi klasörü, işçi dalı ve P1 commit'iyle yeniden yazar. Aşağıdaki satır numaraları d53e32dc'de ölçüldü; `Details.cshtml` P1'de bir satır aldığı için orada bir kayar, CT yeniden ölçer.
 > - Tek dal, tek birleştirme isteği (DL-13). Bu prompt S13'ün son prompt'udur. Sonunda CT tarayıcıda ölçer (paket satır 3315).
 >
@@ -65,26 +65,26 @@ Sözleşme yüzeyleri:
 
 Keşif: inceleme gerekli · rapor docs/records/audits/2026-10/mg-meetings-discovery-01/MOD-0357-management-review-cadence.txt@4105c8167f4a1822b1c592e1a79767f55e175b2e · sha256 f541fd3109e7518ea5987df5a2bb50cda64b804d4177c1ba12a96b65d6d1fbc6
 Keşif kararı 1: parent — blueprint `MOD-0357 'Management Review & Cadence'` işin kendi modülüdür; yeni kimlik açılmaz.
-Keşif kararı 2: parent — SoR `management review cycles; review instances; agendas; …` sahibi MOD-0357'dir; bu iş aynı kaydın erişim kuralını kapatır, yeni kayıt sahibi doğurmaz.
+Keşif kararı 2: parent — SoR `management review cycles; review instances; agendas; …` sahibi MOD-0357'dir; bu dilim aynı kaydın ekranını ve yanıtını değiştirir, yeni kayıt sahibi doğurmaz.
 Keşif kararı 3: parent — kimlik kaydı satırı `MOD-0357 (planned)` işin kimliğidir; `planned` durumunun eşitlenmesi iş listesi 0.2 takibindedir ve bu işi engellemez.
 Keşif kararı 4: parent — `MOD-0357-management-review-cadence.md` işin onaylı paketidir; 207 ref aynı dosyanın dallardaki kopyasıdır, ayrı bir iş değildir.
 Keşif kararı 5: parent — gateway `meetings` → 5057 (Platform Service) modülün var olan rotasıdır; bu iş yeni rota ve port eklemez, `ocelot.json` değişmez.
-Keşif kararı 6: parent — görev `MG-MEET-S28` bu işin kendi kuyruk satırıdır.
-Keşif kararı 7: parent — görev `MG-MEET-S13` aynı paketin sonraki dilimidir; kuyruk tek yazarlıdır, çakışma yok.
-Keşif kararı 8: parent — görev `MG-MEET-S14` aynı paketin sonraki dilimidir; kuyruk tek yazarlıdır, çakışma yok.
-Keşif kararı 9: parent — görev `MG-MEET-S25` aynı paketin sonraki dilimidir ve bu işe bağlıdır; çakışma yok.
-Keşif kararı 10: parent — görev `MG-MEET-S15` aynı paketin sonraki dilimidir ve bu işe bağlıdır; çakışma yok.
-Keşif kararı 11: parent — görev `MG-MEET-S16` aynı paketin sonraki dilimidir ve bu işe bağlıdır; çakışma yok.
-Keşif kararı 12: parent — görev `MG-MEET-S17` aynı paketin sonraki dilimidir ve bu işe bağlıdır; çakışma yok.
-Keşif kararı 13: parent — görev `MG-MEET-S18` aynı paketin sonraki dilimidir; çakışma yok.
-Keşif kararı 14: parent — görev `MG-MEET-S26` aynı paketin sonraki dilimidir ve bu işe bağlıdır; çakışma yok.
-Keşif kararı 15: parent — görev `MG-MEET-S27` aynı paketin sonraki dilimidir ve bu işe bağlıdır; çakışma yok.
-Keşif kararı 16: parent — görev `MG-MEET-S19` aynı paketin sonraki dilimidir ve bu işe bağlıdır; çakışma yok.
-Keşif kararı 17: parent — görev `MG-MEET-S20` aynı paketin sonraki dilimidir; çakışma yok.
-Keşif kararı 18: parent — görev `MG-MEET-S21` aynı paketin sonraki dilimidir ve bu işe bağlıdır; çakışma yok.
-Keşif kararı 19: parent — görev `MG-MEET-S22` aynı paketin sonraki dilimidir; çakışma yok.
-Keşif kararı 20: parent — görev `MG-MEET-S23` aynı paketin sonraki dilimidir ve bu işe bağlıdır; çakışma yok.
-Keşif kararı 21: parent — görev `MG-MEET-S24` aynı paketin sonraki dilimidir; çakışma yok.
+Keşif kararı 6: parent — görev `MG-MEET-S28` aynı paketin başka dilimidir; kuyruk tek yazarlıdır, çakışma yok.
+Keşif kararı 7: parent — görev `MG-MEET-S13` bu işin kendi kuyruk satırıdır.
+Keşif kararı 8: parent — görev `MG-MEET-S14` aynı paketin başka dilimidir; kuyruk tek yazarlıdır, çakışma yok.
+Keşif kararı 9: parent — görev `MG-MEET-S25` aynı paketin başka dilimidir; kuyruk tek yazarlıdır, çakışma yok.
+Keşif kararı 10: parent — görev `MG-MEET-S15` aynı paketin başka dilimidir; kuyruk tek yazarlıdır, çakışma yok.
+Keşif kararı 11: parent — görev `MG-MEET-S16` aynı paketin başka dilimidir; kuyruk tek yazarlıdır, çakışma yok.
+Keşif kararı 12: parent — görev `MG-MEET-S17` aynı paketin başka dilimidir; kuyruk tek yazarlıdır, çakışma yok.
+Keşif kararı 13: parent — görev `MG-MEET-S18` aynı paketin başka dilimidir; kuyruk tek yazarlıdır, çakışma yok.
+Keşif kararı 14: parent — görev `MG-MEET-S26` aynı paketin başka dilimidir; kuyruk tek yazarlıdır, çakışma yok.
+Keşif kararı 15: parent — görev `MG-MEET-S27` aynı paketin başka dilimidir; kuyruk tek yazarlıdır, çakışma yok.
+Keşif kararı 16: parent — görev `MG-MEET-S19` aynı paketin başka dilimidir; kuyruk tek yazarlıdır, çakışma yok.
+Keşif kararı 17: parent — görev `MG-MEET-S20` aynı paketin başka dilimidir; kuyruk tek yazarlıdır, çakışma yok.
+Keşif kararı 18: parent — görev `MG-MEET-S21` aynı paketin başka dilimidir; kuyruk tek yazarlıdır, çakışma yok.
+Keşif kararı 19: parent — görev `MG-MEET-S22` aynı paketin başka dilimidir; kuyruk tek yazarlıdır, çakışma yok.
+Keşif kararı 20: parent — görev `MG-MEET-S23` aynı paketin başka dilimidir; kuyruk tek yazarlıdır, çakışma yok.
+Keşif kararı 21: parent — görev `MG-MEET-S24` aynı paketin başka dilimidir; kuyruk tek yazarlıdır, çakışma yok.
 
 Hedef ajan giriş alanları (§17.4, orchestrator; tek çalışma hattı):
 - **Paket ve durum:** yol yukarıda · `status: ready-for-dev` · `pack_approval.py check` çıkış 0 (d53e32dc; dağıtımda yeniden ölçülür).
@@ -156,13 +156,14 @@ NASIL:
   | `MEETINGDETAIL` 4 | `mtd-minutes` | Tutanak ayrı sayfada yazılır |
   | `MEETINGDETAIL` 5 | `mtd-follow-up` | Takip toplantısı planlama |
 
-  S13-6 geçerlidir: kodda olmayan davranış yazılmaz, iç kod yazılmaz. İngilizce kopya yok.
+  S13-6 geçerlidir: kodda olmayan davranış yazılmaz, iç kod yazılmaz. İngilizce kopya yok. Metinler teslimden önce `l10n-agent` ile gözden geçirilir (paket satır 1651); değişenler Decisions'a yazılır.
 - **`diten-tour-targets.test.js`** (K-5). `:63` beş kod. `:64` `Nav.Page` ∪ `MeetingManifestProvider.cs`'ten okunan sayfa kodları (`page-help-ledger.test.js:54–60` normalleştirmesi). `:75–79` `MEETINGS` ve `MEETINGDETAIL` görünüm satırlarını da ister. `STATIC_PAGES`'e `MEETINGDETAIL: ["Views", "Meetings", "Details.cshtml"]`. `MEETINGS` için ayrı test: üç hedef `Index.cshtml`'de `data-tour="…"` olarak, iki hedef `index.js`'te `'data-tour': '…'` olarak. Başka satır gevşemez.
 - **`meetings-tour.test.js`** (K-6). Gerçek `index.js` ve DataTables ikizi (`meetings-att-fix1.test.js:31–54` deseni), `DtDefaults.exportButtons` casus:
   - `data-can-create="true"`: birinci argüman `L.AddNew` karşılığı, ikinci argümanda `'data-tour': 'mt-create'`.
   - `data-can-create="false"` ve öznitelik yok: birinci argüman boş.
   - Gerçek `dt-defaults.js`'in boş metinde düğme çizmediği `:1501` kaynağından ölçülür; kopya yazılmaz.
   - Gerçek `diten-tour.js` ve katalogla, sahte kütüphaneyle (`diten-tour.test.js:19–22`): `mt-create` işareti olmayan sayfada `start("MEETINGS")` hatasız çalışır, adım sayısı 4'tür. Hata günlüğü yok.
+  - `Tour.MEETINGS.*` ve `Tour.MEETINGDETAIL.*` değerleri `tr…ru` dillerinde İngilizceyle aynı değil. Sabotaj: bir `fr` değerini İngilizceye eşitle → kırmızı; geri al → yeşil.
 - **Test planı dondurma (SOP §20.3).** Seçenek (b): ilk hatada dur. Tek öngörülen var olan test değişikliği `diten-tour-targets.test.js`'tir (K-5). `meetings-calendar-view.test.js` ve `meetings-att-fix*.test.js` kırmızıya dönerse DUR.
 - **Teslim.** Push ve PR yok. Bu prompt sahibin onayıyla dağıtılırsa aşağıdaki commit adımı commit onayıdır:
   1. DOĞRULA 1–5 temiz, sabotajlar geri alınmış.
