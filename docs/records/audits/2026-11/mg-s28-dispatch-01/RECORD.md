@@ -10,3 +10,12 @@
 - Yürütme düzeltmesi: alt ajan işçi klasörüne yazamadı; işçi ayrı oturumda çalıştı (sahip sözü «Oturumları aç (Önerilen)»).
 - P1 sonucu: tek yerel commit 3bd55fb6c. Mimari kademede 12 kırmızı, üst commit ile aynı küme; CT kararıyla taban sayıldı (sahibe bildirildi).
 - Bağımsız doğrulama (geçmişsiz Claude Opus 5.5 · high alt ajan): PASS, engel yok; iki orta bulgu: işaretleyici iletimi testsiz (P2'ye eklendi), mimari taban. Toplantılar 420/420, Mongo testleri gerçekten koştu. Kabul değildir; kabul parça sonunda.
+
+## P2
+
+- Sahip sözü: «Başlat (Önerilen)», 2026-11-01, CT · Toplantılar sohbeti; dal `feature/mg/mod-0357-s28-access`, taban 3bd55fb6c, talimat özeti `9142c0c2`.
+- İzin: işçinin kendi dalında tek yerel commit. Gönderme, PR, birleştirme, sonraki adımlar yok.
+- Yürütme: P1 işçi oturumu sürdürülür, kendi klasöründe. Model · Effort istenen: Sonnet 5.5 · high. Oturum içi ölçüm işçinin raporundadır.
+- PQG: geçti · rapor docs/records/audits/2026-11/mg-s28-dispatch-01/PQG-S28-P2.txt · sha256 338933d8034e142757a01a73eedb5f0afced0d44e79de1e9dcf7bbd509687f18
+- HIGH inceleme: docs/records/reviews/MOD-0357/prompts/MG-MEET-S28-P2-v1.0-inceleme-01.md@4b2d4774e02fe51dc0156b14839d0287f20ce7c3; kritik 0, engelleyici 0, 10 diğer açık (biri inceleyenin kaynak paketi dışı okuma bildirimi).
+- İşçiye not: mimari kademede 12 kırmızı taban kuralı (talimatın başı) geçerlidir; talimatın sonraki satırıyla çelişki incelemede kayıtlı.
