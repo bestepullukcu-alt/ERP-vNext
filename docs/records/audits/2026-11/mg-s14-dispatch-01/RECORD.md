@@ -10,3 +10,5 @@
 - Yürütme: alt ajan işçi, uzaktan erişim kısıtı (kart İşçi sohbetleri 8); oturum açma reddedildi. Boş işçi klasörü kaldırıldı, dal ajanın kendi klasöründe açılır; talimatın Worktree alanı yerine o klasör geçerlidir.
 - P1 sonucu: işçinin raporu: tek yerel commit 428467487 (alt ajan işçi); Toplantılar C# 406, vitest 201, mimari parmak izi tabanla aynı (15 kırmızı), 11 sabotaj. Süreç sapması bildirildi: tabandan önce kod yazıldı, yamayla geri alınıp taban temiz ağaçta koşuldu. Kullanılan effort işçi tarafından ölçülemedi; araç parametresi high. Kabul değildir.
 - Kalan: bağımsız doğrulama, üç dalın birleşim ölçümü, tarayıcı ölçümü.
+- Bağımsız doğrulama (geçmişsiz Claude Opus 5.5 · high alt ajan): PASS, ENGEL ve ORTA yok; 16 ek sabotaj kırmızı, temiz taban 391/391 ayrıca ölçüldü, tabandan önce kod yazma sapması kanıtı bozmuyor. 5 DÜŞÜK açık (çoğul çeviri, tırnaklı anahtar taraması, ru çekimleri, flag-notes.js 404, silinen tür).
+- Birleşim ölçümü (geçici kopya): erişim güvenliği 2. adım + sayfa yardımı + tür işaretleri, çakışma 0; Toplantılar C# 483/483, vitest 6 dosya 201/201, resx taraması yeşil. Web projesi birleşimde derlenmedi, mimari koşmadı. Kabul değildir.
