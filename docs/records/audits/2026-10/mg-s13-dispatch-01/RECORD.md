@@ -13,3 +13,5 @@
 - Dağıtım gerçekleşmedi: oturum açılamadı (uzaktan bağlantıda uygulama reddetti), işçi başlamadı, kod yok.
 - Durdurma: sahip sözü, Yönetici iletti, 2026-11-01: yeni iş yok, eldeki iş tasarruflu bitsin.
 - Duruş kalktı: sahip sözü «devam», 2026-11-01, CT · Toplantılar sohbeti. Başlatma sözü önceki «Başlat (Önerilen)».
+- Talimat v1.3 (özet `9534fc02`): v1.2'den tek fark Expected HEAD; işçi dalı ana dala ileri alındı (f88ab16d6), işçi kodu yoktu.
+- PQG v1.3: geçti · rapor docs/records/audits/2026-10/mg-s13-dispatch-01/PQG-S13-P1-v1.3.txt · sha256 352e83047da4329c762e9dee1998776f1511bcf6ef12f04c2eb535031ebd1b76
