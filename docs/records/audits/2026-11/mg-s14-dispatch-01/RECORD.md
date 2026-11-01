@@ -7,3 +7,4 @@
 - Model · Effort istenen: Sonnet 5.5 · high. Oturum içi ölçüm işçinin raporundadır.
 - PQG: geçti · rapor docs/records/audits/2026-11/mg-s14-dispatch-01/PQG-S14-P1.txt · sha256 2792d331897e03fb7bb54c099561179e9a1b12796de71e6b005139860bbce854
 - HIGH inceleme: docs/records/reviews/MOD-0357/prompts/MG-MEET-S14-P1-v1.1-inceleme-01.md@3c2d27490e1144aa3a4a464d7e5dfba65d47d34a; v1.0 turu 1 engel verdi, v1.1'de kapandı; kritik 0, engelleyici 0, 3 diğer açık. İki küçük bulgu dağıtım mesajında işçiye söylendi (taban kırmızısı yalnız kademe 2; parmak izinden önce `check` çıkışı 2 değil).
+- Yürütme: alt ajan işçi, uzaktan erişim kısıtı (kart İşçi sohbetleri 8); oturum açma reddedildi. Boş işçi klasörü kaldırıldı, dal ajanın kendi klasöründe açılır; talimatın Worktree alanı yerine o klasör geçerlidir.
