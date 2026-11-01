@@ -12,3 +12,4 @@
 - Yürütme: alt ajan klasörüne yazamadığı için ayrı oturum, kendi klasöründe; sahip sözü «Oturumları aç (Önerilen)», 2026-11-01. Model · Effort istenen: Sonnet 5.5 · medium.
 - Dağıtım gerçekleşmedi: oturum açılamadı (uzaktan bağlantıda uygulama reddetti), işçi başlamadı, kod yok.
 - Durdurma: sahip sözü, Yönetici iletti, 2026-11-01: yeni iş yok, eldeki iş tasarruflu bitsin.
+- Duruş kalktı: sahip sözü «devam», 2026-11-01, CT · Toplantılar sohbeti. Başlatma sözü önceki «Başlat (Önerilen)».
