@@ -21,3 +21,6 @@
 - İşçiye not: mimari kademede 12 kırmızı taban kuralı (talimatın başı) geçerlidir; talimatın sonraki satırıyla çelişki incelemede kayıtlı.
 - P2 sonucu: işçinin raporu: tek yerel commit 4f69cbe3d; Toplantılar 468/468, köprü 87/87, mimari kırmızı küme P1 tabanıyla aynı 12. Bağımsız doğrulama koşmadı; işçi beyanıdır, kabul değildir.
 - Durdurma: sahip sözü, Yönetici iletti, 2026-11-01: yeni iş yok, eldeki iş tasarruflu bitsin. Doğrulama ve P3 sahip dönünce.
+- Bağımsız doğrulama (geçmişsiz Claude Opus 5.5 · high alt ajan, «onayla» öncesi açıldı): PASS, engel yok. Toplantılar 468/468 ve köprü 87/87 yeniden ölçüldü; iki eklenen açık sabotajla kapandı. Mimari kademe ve tam takım koşulmadı (S-125 ara koşu yok), işçinin "aynı 12" beyanı doğrulanmadı. Kabul değildir.
+- P3'e taşınacak bulgular: ORTA `MeetingCreateCommandGuardTests.cs:66-67` tr-TR satırı Türkçe kültürü sınamıyor; yazımlar `preaccepteduserid` ve `REQUIRECREATORCANVIEW` olur. DÜŞÜK `MeetingWriteAccessGuardSourceTests.cs:200-205` işaretleyici taraması yalnız adlı argümanı görür. DÜŞÜK `MeetingCreateCommandGuardTests.cs:170` konumsal sayım nitelikli adı kaçırır. Açık kalan DÜŞÜK: eşzamanlı tekrarda yanlış 409 (`MeetingCommandHandlers.cs:170-183`), işlem S15'te.
+- P3 durumu: sayım sonucu olmadan talimat dizin satırında durur; talimat ve incelemesi sonuç gelince yazılır (tasarruf). Satır BLOCKED kalır.
