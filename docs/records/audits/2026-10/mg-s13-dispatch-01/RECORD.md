@@ -10,3 +10,5 @@
 - Engel kararı (2026-11-01): sahip sözü «Sahipli listeye ekle (Önerilen)», CT · Toplantılar sohbeti: dört kod testteki sahipli listeye gmg-10 sahipliğiyle girer, metin sahibinin; işçi yeni talimatla yeniden başlar. v1.1 kullanılmadı. Yönetici önerisiydi, karar sahibin.
 - PQG v1.2: geçti · rapor docs/records/audits/2026-10/mg-s13-dispatch-01/PQG-S13-P1-v1.2.txt · sha256 41edccb44cc6d0e0fcca094ae24950f9c2d501ae4c95f1bf8ccbd8e0c9384b59
 - Yürütme: alt ajan klasörüne yazamadığı için ayrı oturum, kendi klasöründe; sahip sözü «Oturumları aç (Önerilen)», 2026-11-01. Model · Effort istenen: Sonnet 5.5 · medium.
+- Dağıtım gerçekleşmedi: oturum açılamadı (uzaktan bağlantıda uygulama reddetti), işçi başlamadı, kod yok.
+- Durdurma: sahip sözü, Yönetici iletti, 2026-11-01: yeni iş yok, eldeki iş tasarruflu bitsin.
