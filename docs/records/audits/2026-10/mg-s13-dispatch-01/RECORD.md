@@ -16,3 +16,8 @@
 - Talimat v1.3 (özet `9534fc02`): v1.2'den tek fark Expected HEAD; işçi dalı ana dala ileri alındı (f88ab16d6), işçi kodu yoktu.
 - PQG v1.3: geçti · rapor docs/records/audits/2026-10/mg-s13-dispatch-01/PQG-S13-P1-v1.3.txt · sha256 352e83047da4329c762e9dee1998776f1511bcf6ef12f04c2eb535031ebd1b76
 - P1 sonucu: tek yerel commit b394940a1; işçi raporu S13-1, -2, -3, -6 karşılandı dedi, tarayıcı ölçülmedi. CT iki test dosyasını yeniden koştu: 53/53. Ayrı bağımsız doğrulama açılmadı (LOW, tasarruf); metnin kodla uyumu parça sonunda CT tarayıcı ölçümünde. Kabul değildir.
+
+## P2
+
+- Sahip sözü: «onayla (Önerilen)», 2026-11-01 (docs/records/audits/2026-11/mg-onayla-01/RECORD.md). Talimat özeti `f40c364c`, taban b394940a1. Model · Effort istenen: Sonnet 5.5 · medium.
+- PQG: geçti · rapor docs/records/audits/2026-10/mg-s13-dispatch-01/PQG-S13-P2.txt · sha256 a93b7f013ade51c1d5c57a9b84c055a618d4b4839d845f0d7f6ed71228585a7c
