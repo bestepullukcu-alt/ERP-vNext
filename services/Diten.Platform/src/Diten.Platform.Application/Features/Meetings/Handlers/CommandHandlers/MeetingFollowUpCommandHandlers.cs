@@ -73,6 +73,15 @@ public sealed class ScheduleFollowUpMeetingHandler
         var existingLink = await _links.FindByIdempotencyKeyAsync(idempotencyKey, ct);
         if (existingLink is not null)
         {
+            // S28-10 (review 06 F-35) — the link's target is loaded through the same view rule and acting identity as the
+            // source. One the caller cannot view (or that no longer exists) answers with the fixed create-conflict body, and
+            // nothing is read from its agenda. Visible: 200 with the id and count, whatever its lifecycle.
+            var linkTarget = await _writeAccess.LoadAsync(existingLink.TargetRecordId, command.SystemOrigin, ct);
+            if (!linkTarget.IsVisible)
+            {
+                return CreateConflict(command.CorrelationId);
+            }
+
             var alreadyCarried = (await _agendaItems.ListByMeetingIdAsync(existingLink.TargetRecordId, ct))
                 .Count(a => a.CarriedFromMeetingId == source.Id);
             return Response<ScheduleFollowUpMeetingResultDto>.Success(
@@ -82,29 +91,43 @@ public sealed class ScheduleFollowUpMeetingHandler
 
         var title = string.IsNullOrWhiteSpace(request.Title) ? $"{source.Title} (devam)" : request.Title!.Trim();
 
+        // S28-10 — a party of the source (its organizer, or anyone with an attendee row, whatever their response) or the
+        // sweep may schedule a follow-up they will not be on: the creator rule is switched off for them. A caller who is
+        // no party keeps it (true), so the follow-up path cannot be used to create a meeting they could not view.
+        var callerId = _currentUser.UserId;
+        var callerIsSourceParty = source.OrganizerUserId == callerId || access.AttendeeUserIds.Contains(callerId);
+        var requireCreatorCanView = command.SystemOrigin is null && !callerIsSourceParty;
+
+        // S28-10 (owner answer Q25) — a party of the source who is not the new meeting's organizer is added to the new
+        // meeting, `Accepted` (command-only PreAcceptedUserId). Nobody is added under the system-origin marker, and a
+        // caller who reached the source only through read-all is no party and is not added. A caller who names themself
+        // in the list gets exactly one row; `Accepted` only when they are a party.
+        var newOrganizerId = request.OrganizerUserId ?? source.OrganizerUserId;
+        var attendeeUserIds = request.AttendeeUserIds;
+        Guid? preAcceptedUserId = null;
+        if (command.SystemOrigin is null && callerIsSourceParty && callerId != Guid.Empty && callerId != newOrganizerId)
+        {
+            attendeeUserIds = (request.AttendeeUserIds ?? []).Append(callerId).Distinct().ToList();
+            preAcceptedUserId = callerId;
+        }
+
         var meetingRequest = new CreateMeetingRequest(
             Title: title,
             MeetingTypeId: request.MeetingTypeId ?? source.MeetingTypeId,
             StartAt: request.StartAt,
             EndAt: request.EndAt,
             Location: request.Location,
-            OrganizerUserId: request.OrganizerUserId ?? source.OrganizerUserId,
+            OrganizerUserId: newOrganizerId,
             Description: request.Description,
             FollowUpOfMeetingId: source.Id,
-            AttendeeUserIds: request.AttendeeUserIds);
-
-        // S28-10 — a party of the source (its organizer, or anyone with an attendee row, whatever their response) or the
-        // sweep may schedule a follow-up they will not be on: the creator rule is switched off for them. A caller who is
-        // no party keeps it (true), so the follow-up path cannot be used to create a meeting they could not view.
-        var callerIsSourceParty = source.OrganizerUserId == _currentUser.UserId
-            || access.AttendeeUserIds.Contains(_currentUser.UserId);
-        var requireCreatorCanView = command.SystemOrigin is null && !callerIsSourceParty;
+            AttendeeUserIds: attendeeUserIds);
 
         var meetingResult = await _mediator.Send(
             new CreateMeetingCommand(
                 meetingRequest, command.CorrelationId,
                 SystemOrigin: command.SystemOrigin,
-                RequireCreatorCanView: requireCreatorCanView), ct);
+                RequireCreatorCanView: requireCreatorCanView,
+                PreAcceptedUserId: preAcceptedUserId), ct);
         if (!meetingResult.IsSuccessful || meetingResult.Data is null)
         {
             return Response<ScheduleFollowUpMeetingResultDto>.Fail(
@@ -120,11 +143,73 @@ public sealed class ScheduleFollowUpMeetingHandler
         // all matching an EXISTING meeting), which can hand back a meeting that already existed — including,
         // in a contrived case, the source meeting itself or one already in its own ancestry. Refused
         // defensively (K6: "no cycles"); nothing needs to be undone, since FindOrCreateAsync's replay path
-        // never mutates the row it returns.
+        // never mutates the row it returns. It runs before the replay decision below (K-13).
         if (await CreatesCycleAsync(source.Id, newMeetingId, ct))
         {
             return Response<ScheduleFollowUpMeetingResultDto>.Fail(
                 "A meeting cannot be scheduled as its own follow-up.", 400, MeetingReasonCodes.SelfFollowUp, command.CorrelationId);
+        }
+
+        // A meeting CreateMeetingCommand has newly written (201): carry first, write the follow-up link last.
+        if (meetingResult.StatusCode == 201)
+        {
+            return await CarryAndLinkAsync(source, newMeetingId, idempotencyKey, 201, command.CorrelationId, ct);
+        }
+
+        // S28-10 (review 03 F-24) — a replay (200): CreateMeetingCommand returns it only to a caller who can view the
+        // existing meeting. It is decided here, before anything is written, in this order.
+        var existing = await _meetings.GetByIdAsync(newMeetingId, ct);
+
+        // a. Not a follow-up of this source: the informative conflict, carrying only that meeting's id.
+        if (existing is null || existing.FollowUpOfMeetingId != source.Id)
+        {
+            return Response<ScheduleFollowUpMeetingResultDto>.FailWithData(
+                "A meeting with these details already exists and is not a follow-up of this meeting.",
+                409, MeetingReasonCodes.FollowUpConflict,
+                new ScheduleFollowUpMeetingResultDto(newMeetingId, null), command.CorrelationId);
+        }
+
+        // b. Its follow-up link already exists (another call wrote it, and the link is written last): complete, 200,
+        //    whatever the lifecycle. Nothing is written.
+        var sourceEndpoint = new RecordLinkEndpoint(RecordLinkModuleCodes.Meetings, source.Id);
+        var targetEndpoint = new RecordLinkEndpoint(RecordLinkModuleCodes.Meetings, newMeetingId);
+        if (await _links.FindLinkAsync(sourceEndpoint, targetEndpoint, RecordLinkTypes.FollowUp, ct) is not null)
+        {
+            var carriedLines = (await _agendaItems.ListByMeetingIdAsync(newMeetingId, ct))
+                .Count(a => a.CarriedFromMeetingId == source.Id);
+            return Response<ScheduleFollowUpMeetingResultDto>.Success(
+                new ScheduleFollowUpMeetingResultDto(newMeetingId, carriedLines), 200, command.CorrelationId);
+        }
+
+        // c. Cancelled or completed: the lifecycle conflict every agenda write gives. Nothing is written.
+        if (UpdateMeetingHandler.CheckEditable(existing, command.CorrelationId) is { } lifecycle)
+        {
+            return Response<ScheduleFollowUpMeetingResultDto>.Fail(
+                lifecycle.Errors[0], lifecycle.StatusCode, lifecycle.ReasonCode, command.CorrelationId);
+        }
+
+        // d. Scheduled, no link yet: the completion — carry what is missing, then write the link.
+        return await CarryAndLinkAsync(source, newMeetingId, idempotencyKey, 200, command.CorrelationId, ct);
+    }
+
+    private static Response<ScheduleFollowUpMeetingResultDto> CreateConflict(string correlationId)
+        => Response<ScheduleFollowUpMeetingResultDto>.Fail(
+            "A meeting with these details could not be created.", 409, MeetingReasonCodes.CreateConflict, correlationId);
+
+    /// <summary>
+    /// S28-10 (review 09 F-56) — carry first, link last. The follow-up link is the completion marker: a call cut off anywhere
+    /// before it leaves no link, so its retry reaches the completion through the create replay and finishes the carry; a call
+    /// that finds the link knows the carry is complete. A refused carried line (a simultaneous completion won the
+    /// unique index) ends the call with 409 and no link, so a later retry completes it.
+    /// </summary>
+    private async Task<Response<ScheduleFollowUpMeetingResultDto>> CarryAndLinkAsync(
+        Meeting source, Guid newMeetingId, string idempotencyKey, int successStatus, string correlationId, CancellationToken ct)
+    {
+        var carried = await CarryForwardOpenAgendaTasksAsync(source, newMeetingId, ct);
+        if (carried is null)
+        {
+            return Response<ScheduleFollowUpMeetingResultDto>.Fail(
+                "The meeting changed meanwhile; reload and retry.", 409, MeetingReasonCodes.ConcurrencyConflict, correlationId);
         }
 
         await _links.AddLinkAsync(
@@ -134,11 +219,8 @@ public sealed class ScheduleFollowUpMeetingHandler
             idempotencyKey,
             ct: ct);
 
-        var carried = await CarryForwardOpenAgendaTasksAsync(source, newMeetingId, ct);
-
         return Response<ScheduleFollowUpMeetingResultDto>.Success(
-            new ScheduleFollowUpMeetingResultDto(newMeetingId, carried),
-            201, command.CorrelationId);
+            new ScheduleFollowUpMeetingResultDto(newMeetingId, carried.Value), successStatus, correlationId);
     }
 
     /// <summary>
@@ -186,7 +268,9 @@ public sealed class ScheduleFollowUpMeetingHandler
     /// (Done/Cancelled) task is dropped; a dangling link (task deleted/cross-tenant) is silently dropped too,
     /// the same rule <c>GetLinkedTasksHandler</c> already applies for a far end that cannot be read.
     /// </summary>
-    private async Task<int> CarryForwardOpenAgendaTasksAsync(
+    /// <returns>The number of lines carried from the source that the target now holds, or null when a line was
+    /// refused by the carried-line unique index (another call carried it first).</returns>
+    private async Task<int?> CarryForwardOpenAgendaTasksAsync(
         Meeting source, Guid newMeetingId, CancellationToken ct)
     {
         var sourceAgenda = (await _agendaItems.ListByMeetingIdAsync(source.Id, ct))
@@ -222,7 +306,7 @@ public sealed class ScheduleFollowUpMeetingHandler
 
         if (candidates.Count == 0)
         {
-            return 0;
+            return await CountCarriedLinesAsync(source.Id, newMeetingId, ct);
         }
 
         var tasksById = (await _tasks.ListByIdsAsync(candidates.Select(c => c.TaskId).Distinct().ToList(), ct))
@@ -235,6 +319,14 @@ public sealed class ScheduleFollowUpMeetingHandler
             .Select(c => c.TaskId)
             .ToList();
 
+        // S28-10 — the line-level skip. A task that already has a carried line on the target (a cut-off first call wrote
+        // it) is not written again. The agenda link per task is find-or-create, so its id is the key of that line.
+        var targetLines = await _agendaItems.ListByMeetingIdAsync(newMeetingId, ct);
+        var carriedLinkIds = targetLines
+            .Where(a => a.CarriedFromMeetingId == source.Id && a.RecordLinkId is not null)
+            .Select(a => a.RecordLinkId!.Value)
+            .ToHashSet();
+
         /*
          * FIX4 (item 1) — THE CARRIED LINE NEVER HOLDS THE TITLE. An agenda line is stored ONCE and read by every reader
          * of the new meeting, so any title written here would reach people the task's read rule refuses (FIX3 copied it
@@ -242,7 +334,9 @@ public sealed class ScheduleFollowUpMeetingHandler
          * (MeetingAgendaCodes.CarriedOpenAction) and its RecordLink; the screen names the task from the linked-task list,
          * which the server answers per READER through the read rule (a placeholder where the rule says no).
          */
-        var sortOrder = 0;
+        // SortOrder: a new follow-up starts at 0 as before; a carry that resumes appends after the highest line the meeting
+        // already holds, so a resumed carry never reorders or collides with the lines the first call wrote.
+        var sortOrder = targetLines.Count == 0 ? 0 : targetLines.Max(a => a.SortOrder) + 1;
         foreach (var taskId in openTaskIds)
         {
             var newLink = await _links.AddLinkAsync(
@@ -251,7 +345,12 @@ public sealed class ScheduleFollowUpMeetingHandler
                 RecordLinkTypes.Agenda,
                 ct: ct);
 
-            await _agendaItems.CreateAsync(new AgendaItem
+            if (carriedLinkIds.Contains(newLink.Id))
+            {
+                continue;
+            }
+
+            var line = await _agendaItems.TryCreateAsync(new AgendaItem
             {
                 TenantId = _tenantContext.TenantId,
                 MeetingId = newMeetingId,
@@ -261,8 +360,16 @@ public sealed class ScheduleFollowUpMeetingHandler
                 CarriedFromMeetingId = source.Id,
                 CreatedBy = _currentUser.ActorName
             }, ct);
+
+            if (line is null)
+            {
+                return null;
+            }
         }
 
-        return openTaskIds.Count;
+        return await CountCarriedLinesAsync(source.Id, newMeetingId, ct);
     }
+
+    private async Task<int> CountCarriedLinesAsync(Guid sourceMeetingId, Guid targetMeetingId, CancellationToken ct)
+        => (await _agendaItems.ListByMeetingIdAsync(targetMeetingId, ct)).Count(a => a.CarriedFromMeetingId == sourceMeetingId);
 }

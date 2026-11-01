@@ -1,3 +1,4 @@
+using System.Text.Json.Serialization;
 using Diten.Platform.Domain.Enums.Meetings;
 
 namespace Diten.Platform.Application.Features.Meetings;
@@ -477,7 +478,12 @@ public sealed record ScheduleFollowUpMeetingRequest(
 /// <summary>The new meeting's id plus how many of the source meeting's still-open linked-task agenda lines
 /// were carried forward (K6) — enough for the caller to navigate to the new meeting and know what to expect
 /// on its agenda without a second round trip.</summary>
-public sealed record ScheduleFollowUpMeetingResultDto(Guid MeetingId, int CarriedAgendaItemCount);
+/// <remarks>S28-10 (K-12) — <c>MEETING_FOLLOW_UP_CONFLICT</c> carries only the existing meeting's id in <c>data</c>: the count is
+/// left null there and not written (<see cref="JsonIgnoreCondition.WhenWritingNull"/>). A 200 or 201 always carries it, so its
+/// shape does not change.</remarks>
+public sealed record ScheduleFollowUpMeetingResultDto(
+    Guid MeetingId,
+    [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] int? CarriedAgendaItemCount);
 
 // ── S11 — recurring meeting series (pack §19) ───────────────────────────────────────────────────────────────
 

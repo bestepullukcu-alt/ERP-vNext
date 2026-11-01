@@ -73,6 +73,7 @@ public sealed class AgendaItemCommandHandlerTests
             return inner.CreateAsync(item, ct);
         }
 
+        public async Task<AgendaItem?> TryCreateAsync(AgendaItem item, CancellationToken ct = default) => await CreateAsync(item, ct);
         public Task<AgendaItem?> GetByIdAsync(Guid id, CancellationToken ct = default) => inner.GetByIdAsync(id, ct);
         public Task<IReadOnlyList<AgendaItem>> ListByMeetingIdAsync(Guid meetingId, CancellationToken ct = default) => inner.ListByMeetingIdAsync(meetingId, ct);
         public Task<bool> UpdateAsync(AgendaItem item, int expectedVersion, CancellationToken ct = default) => inner.UpdateAsync(item, expectedVersion, ct);

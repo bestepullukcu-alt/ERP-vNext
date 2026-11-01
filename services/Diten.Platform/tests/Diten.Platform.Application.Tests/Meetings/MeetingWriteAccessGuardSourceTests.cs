@@ -180,6 +180,22 @@ public sealed class MeetingWriteAccessGuardSourceTests
         Assert.False(CreatesSystemOrigin(onlyText));
     }
 
+    [Theory]
+    [InlineData("class G { object M(System.Guid g, object id, object r, string c) => new ScheduleFollowUpMeetingCommand(id, r, c, new(g)); }", true)]
+    [InlineData("class H { object M(System.Guid g, object r, string c) => new CreateMeetingCommand(r, c, new(g)); }", true)]
+    [InlineData("class I { object M(System.Guid g, object r, string c) => new Commands.CreateMeetingCommand(r, c, new(g)); }", true)]
+    [InlineData("class J { void M(System.Guid g) { MeetingSystemOrigin b2 = new(g); } }", true)]
+    [InlineData("class K { MeetingSystemOrigin Field = new(System.Guid.Empty); }", true)]
+    [InlineData("class L { MeetingSystemOrigin Prop { get; } = new(System.Guid.Empty); }", true)]
+    [InlineData("class M2 { object M(object id, object r, string c, MeetingSystemOrigin received) => new ScheduleFollowUpMeetingCommand(id, r, c, received); }", false)]
+    [InlineData("class N { object M(object r, string c) => new CreateMeetingCommand(r, c, null); }", false)]
+    [InlineData("class O { void M(System.Guid g) { Other b2 = new(g); object o = new(); } }", false)]
+    [InlineData("class P { object M(object id, object r, string c) => new ScheduleFollowUpMeetingCommand(id, new(), c); }", false)]
+    public void A_target_typed_marker_in_a_positional_argument_or_a_typed_variable_counts_as_creating_it(string source, bool expected)
+    {
+        Assert.Equal(expected, CreatesSystemOrigin(CSharpSyntaxTree.ParseText(source)));
+    }
+
     [Fact]
     public void A_target_typed_new_given_to_an_argument_named_SystemOrigin_counts_as_creating_the_marker()
     {
@@ -200,10 +216,40 @@ public sealed class MeetingWriteAccessGuardSourceTests
     private static bool CreatesSystemOrigin(SyntaxTree tree)
         => tree.GetRoot().DescendantNodes().OfType<ObjectCreationExpressionSyntax>()
             .Any(creation => TypeSimpleName(creation.Type) == nameof(MeetingSystemOrigin))
-        // A target-typed new(...) given to an argument named SystemOrigin builds a marker too (P2 closes this gap).
+        // A target-typed new(...) builds a marker too when it is (a) the argument named SystemOrigin, (b) the positional
+        // argument that lands on the SystemOrigin parameter of the two commands that take it, or (c) the value of a
+        // variable, field or property declared as a MeetingSystemOrigin.
         || tree.GetRoot().DescendantNodes().OfType<ArgumentSyntax>()
-            .Where(argument => argument.NameColon?.Name.Identifier.ValueText == "SystemOrigin")
-            .Any(argument => argument.Expression.DescendantNodesAndSelf().OfType<ImplicitObjectCreationExpressionSyntax>().Any());
+            .Where(IsSystemOriginArgument)
+            .Any(argument => argument.Expression.DescendantNodesAndSelf().OfType<ImplicitObjectCreationExpressionSyntax>().Any())
+        || tree.GetRoot().DescendantNodes().OfType<VariableDeclarationSyntax>()
+            .Where(declaration => TypeSimpleName(declaration.Type) == nameof(MeetingSystemOrigin))
+            .Any(declaration => declaration.Variables.Any(v => v.Initializer?.Value.DescendantNodesAndSelf()
+                .OfType<ImplicitObjectCreationExpressionSyntax>().Any() == true))
+        || tree.GetRoot().DescendantNodes().OfType<PropertyDeclarationSyntax>()
+            .Where(property => TypeSimpleName(property.Type) == nameof(MeetingSystemOrigin))
+            .Any(property => property.Initializer?.Value.DescendantNodesAndSelf().OfType<ImplicitObjectCreationExpressionSyntax>().Any() == true);
+
+    /// <summary>The position of the SystemOrigin parameter in the commands that take it (0-based, positional).</summary>
+    private static readonly Dictionary<string, int> SystemOriginPosition = new(StringComparer.Ordinal)
+    {
+        ["CreateMeetingCommand"] = 2,
+        ["ScheduleFollowUpMeetingCommand"] = 3
+    };
+
+    private static bool IsSystemOriginArgument(ArgumentSyntax argument)
+    {
+        if (argument.NameColon is { } named)
+        {
+            return named.Name.Identifier.ValueText == "SystemOrigin";
+        }
+
+        return argument.Parent is ArgumentListSyntax list
+            && list.Parent is ObjectCreationExpressionSyntax creation
+            && SystemOriginPosition.TryGetValue(TypeSimpleName(creation.Type), out var position)
+            && list.Arguments.Count(a => a.NameColon is null) > position
+            && list.Arguments[position] == argument;
+    }
 
     private static string TypeSimpleName(TypeSyntax type) => type switch
     {

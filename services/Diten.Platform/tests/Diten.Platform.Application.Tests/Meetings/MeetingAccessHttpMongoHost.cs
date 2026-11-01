@@ -66,6 +66,8 @@ internal sealed class MeetingAccessHttpMongoHost : IAsyncDisposable
     public static readonly Guid Scheduler = Guid.Parse("28282828-0000-4000-8000-00000000c005");
     /// <summary>An active user of tenant A whom the rule tests name as an extra attendee.</summary>
     public static readonly Guid Colleague = Guid.Parse("28282828-0000-4000-8000-00000000c006");
+    /// <summary>A user with no position assignment: outside the eligibility filter the create path applies to attendees.</summary>
+    public static readonly Guid Outsider = Guid.Parse("28282828-0000-4000-8000-00000000c007");
     public static readonly Guid HomeUnit = Guid.Parse("28282828-0000-4000-8000-0000000000e1");
 
     /// <summary>The keys a plain create holder carries; <c>read-all</c> is added per call.</summary>
@@ -77,14 +79,26 @@ internal sealed class MeetingAccessHttpMongoHost : IAsyncDisposable
     public Guid TypeId { get; }
     public FakeMeetingInviteMailer Mail { get; }
 
+    /// <summary>The hook: set before a request, the NEXT carried-line insert of any request throws (a call cut off after
+    /// <c>CreateMeetingCommand</c> wrote the meeting), then the hook is spent.</summary>
+    public CarriedLineFault Fault { get; }
+
+    public sealed class CarriedLineFault
+    {
+        private int _armed;
+        public void ThrowOnNextCarriedLine() => Interlocked.Exchange(ref _armed, 1);
+        internal bool Take() => Interlocked.Exchange(ref _armed, 0) == 1;
+    }
+
     public sealed record Result(HttpStatusCode Status, string Body, string? ReasonCode)
     {
         public JsonElement Data => JsonDocument.Parse(Body).RootElement.GetProperty("data");
     }
 
     private MeetingAccessHttpMongoHost(
-        IMongoDatabase database, Guid typeId, FakeMeetingInviteMailer mail, TestServer server)
+        IMongoDatabase database, Guid typeId, FakeMeetingInviteMailer mail, TestServer server, CarriedLineFault fault)
     {
+        Fault = fault;
         Database = database;
         TypeId = typeId;
         Mail = mail;
@@ -97,6 +111,7 @@ internal sealed class MeetingAccessHttpMongoHost : IAsyncDisposable
         var dbContext = new PlatformDbContext(mongo.Client, database);
         var mail = new FakeMeetingInviteMailer();
         var auth = new FakeAuth();
+        var fault = new CarriedLineFault();
 
         var builder = new WebHostBuilder()
             .UseEnvironment("Test")
@@ -146,7 +161,8 @@ internal sealed class MeetingAccessHttpMongoHost : IAsyncDisposable
                 services.AddScoped<IRecordLinkRepository, RecordLinkRepository>();
                 services.AddScoped<IMeetingRepository, MeetingRepository>();
                 services.AddScoped<IMeetingAttendeeRepository, MeetingAttendeeRepository>();
-                services.AddScoped<IAgendaItemRepository, AgendaItemRepository>();
+                services.AddScoped<IAgendaItemRepository>(sp => new FaultableAgendaStore(
+                    new AgendaItemRepository(sp.GetRequiredService<IPlatformDbContext>(), sp.GetRequiredService<ITenantContext>()), fault));
                 services.AddScoped<IMeetingTypeRepository, MeetingTypeRepository>();
                 services.AddScoped<IMeetingMinutesVersionRepository, MeetingMinutesVersionRepository>();
                 services.AddScoped<IMeetingSeriesRepository, MeetingSeriesRepository>();
@@ -219,7 +235,7 @@ internal sealed class MeetingAccessHttpMongoHost : IAsyncDisposable
         await database.GetCollection<MeetingType>(PlatformCollections.MeetingTypes)
             .InsertOneAsync(new MeetingType { Id = typeId, TenantId = Tenant, Name = "Kalite" });
 
-        return new MeetingAccessHttpMongoHost(database, typeId, mail, server);
+        return new MeetingAccessHttpMongoHost(database, typeId, mail, server, fault);
     }
 
     // ── requests ────────────────────────────────────────────────────────────────────────────────────────
@@ -335,13 +351,60 @@ internal sealed class MeetingAccessHttpMongoHost : IAsyncDisposable
         return meeting;
     }
 
-    // ── the Task Center side ────────────────────────────────────────────────────────────────────────────
-
-    /// <summary>The work items the REAL <see cref="MeetingWorkItemProvider"/> returns for <paramref name="userId"/>, over the
-    /// real repositories in a scope that carries that user's claims.</summary>
-    public async Task<IReadOnlyList<WorkItemProjectionDto>> WorkItemsOfAsync(Guid userId)
+    /// <summary>Seeds a source meeting of tenant A (organizer + attendees) with <paramref name="openActions"/> open actions, each
+    /// anchored by an agenda line, the way the follow-up carry reads them. Returns the meeting and the task ids.</summary>
+    public async Task<(Meeting Source, IReadOnlyList<Guid> TaskIds)> SeedSourceWithActionsAsync(
+        Guid organizer, DateTimeOffset start, string title, int openActions, params Guid[] attendees)
     {
-        using var scope = _server.Services.CreateScope();
+        var source = await SeedMeetingAsync(organizer, start, title, attendees);
+        var taskIds = new List<Guid>();
+        using var scope = ScopeOf(organizer);
+        var links = scope.ServiceProvider.GetRequiredService<Diten.Platform.Application.Features.Meetings.RecordLinks.IRecordLinkService>();
+        var agenda = scope.ServiceProvider.GetRequiredService<IAgendaItemRepository>();
+        for (var i = 0; i < openActions; i++)
+        {
+            var task = new Diten.Platform.Domain.Entities.Tasks.TaskItem
+            {
+                TenantId = Tenant, Title = "İş " + i,
+                AssignmentTarget = Diten.Platform.Domain.Enums.Tasks.TaskAssignmentTarget.Person,
+                AssigneeUserId = organizer, CreatedByUserId = organizer, OrganizationUnitId = HomeUnit,
+                Lifecycle = Diten.Platform.Domain.Enums.Tasks.TaskLifecycle.Open
+            };
+            await Database.GetCollection<Diten.Platform.Domain.Entities.Tasks.TaskItem>(PlatformCollections.TaskItems).InsertOneAsync(task);
+            taskIds.Add(task.Id);
+            var link = await links.AddLinkAsync(
+                new Diten.Platform.Application.Features.Meetings.RecordLinks.RecordLinkEndpoint(
+                    RecordLinkModuleCodes.Meetings, source.Id),
+                new Diten.Platform.Application.Features.Meetings.RecordLinks.RecordLinkEndpoint(
+                    RecordLinkModuleCodes.Tasks, task.Id),
+                RecordLinkTypes.Agenda);
+            await agenda.CreateAsync(new AgendaItem
+            {
+                TenantId = Tenant, MeetingId = source.Id, Text = "satır " + i, SortOrder = i, RecordLinkId = link.Id
+            });
+        }
+
+        return (source, taskIds);
+    }
+
+    public Task SetLifecycleAsync(Guid meetingId, Diten.Platform.Domain.Enums.Meetings.MeetingLifecycle lifecycle)
+        => Database.GetCollection<Meeting>(PlatformCollections.MeetingMeetings).UpdateOneAsync(
+            m => m.Id == meetingId, Builders<Meeting>.Update.Set(m => m.Lifecycle, lifecycle));
+
+    /// <summary>Deletes one attendee row in the database (what removing a person, or a pre-S27 reassignment, leaves).</summary>
+    public Task RemoveAttendeeRowAsync(Guid meetingId, Guid userId)
+        => Database.GetCollection<MeetingAttendee>(PlatformCollections.MeetingAttendees)
+            .DeleteManyAsync(a => a.MeetingId == meetingId && a.UserId == userId);
+
+    public Task<List<AgendaItem>> AgendaLinesOfAsync(Guid meetingId)
+        => Database.GetCollection<AgendaItem>(PlatformCollections.MeetingAgendaItems).Find(a => a.MeetingId == meetingId).ToListAsync();
+
+    public Task<List<RecordLink>> LinksBySourceAsync(Guid sourceId)
+        => Database.GetCollection<RecordLink>(PlatformCollections.MeetingRecordLinks).Find(l => l.SourceRecordId == sourceId).ToListAsync();
+
+    private IServiceScope ScopeOf(Guid userId)
+    {
+        var scope = _server.Services.CreateScope();
         var principal = new ClaimsPrincipal(new ClaimsIdentity(
             [
                 new Claim(JwtRegisteredClaimNames.Sub, userId.ToString()),
@@ -350,7 +413,17 @@ internal sealed class MeetingAccessHttpMongoHost : IAsyncDisposable
             ],
             "test"));
         scope.ServiceProvider.GetRequiredService<IHttpContextAccessor>().HttpContext = new DefaultHttpContext { User = principal };
-        scope.ServiceProvider.GetRequiredService<ITenantContext>().SetTenant(Tenant); // what the tenant middleware does per request
+        scope.ServiceProvider.GetRequiredService<ITenantContext>().SetTenant(Tenant);
+        return scope;
+    }
+
+    // ── the Task Center side ────────────────────────────────────────────────────────────────────────────
+
+    /// <summary>The work items the REAL <see cref="MeetingWorkItemProvider"/> returns for <paramref name="userId"/>, over the
+    /// real repositories in a scope that carries that user's claims.</summary>
+    public async Task<IReadOnlyList<WorkItemProjectionDto>> WorkItemsOfAsync(Guid userId)
+    {
+        using var scope = ScopeOf(userId);
 
         var provider = new MeetingWorkItemProvider(
             scope.ServiceProvider.GetRequiredService<IMeetingAttendeeRepository>(),
@@ -416,6 +489,22 @@ internal sealed class MeetingAccessHttpMongoHost : IAsyncDisposable
                 Content = new StringContent(JsonSerializer.Serialize(rows), Encoding.UTF8, "application/json")
             });
         }
+    }
+
+    /// <summary>The real agenda repository, except that the next carried-line insert can be made to throw once.</summary>
+    private sealed class FaultableAgendaStore(IAgendaItemRepository inner, CarriedLineFault fault) : IAgendaItemRepository
+    {
+        public Task<AgendaItem> CreateAsync(AgendaItem item, CancellationToken ct = default) => inner.CreateAsync(item, ct);
+
+        public Task<AgendaItem?> TryCreateAsync(AgendaItem item, CancellationToken ct = default)
+            => fault.Take()
+                ? throw new IOException("The call was cut off after the meeting was written.")
+                : inner.TryCreateAsync(item, ct);
+
+        public Task<AgendaItem?> GetByIdAsync(Guid id, CancellationToken ct = default) => inner.GetByIdAsync(id, ct);
+        public Task<IReadOnlyList<AgendaItem>> ListByMeetingIdAsync(Guid meetingId, CancellationToken ct = default) => inner.ListByMeetingIdAsync(meetingId, ct);
+        public Task<bool> UpdateAsync(AgendaItem item, int expectedVersion, CancellationToken ct = default) => inner.UpdateAsync(item, expectedVersion, ct);
+        public Task DeleteAsync(Guid id, CancellationToken ct = default) => inner.DeleteAsync(id, ct);
     }
 
     private sealed class OnlyControllers(params Type[] controllers) : ControllerFeatureProvider

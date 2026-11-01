@@ -24,7 +24,7 @@ namespace Diten.Platform.Application.Tests.Meetings;
 /// when it holds (a) an argument named <c>Name:</c>, (b) an assignment to a member named <c>Name</c> in an object
 /// initializer or a <c>with</c> expression, or (c) an explicit <c>new CreateMeetingCommand(…)</c> with more than two
 /// positional arguments (so the trailing optional parameters can be passed only by name). <c>RequireCreatorCanView</c>:
-/// exactly one file, the follow-up scheduler. <c>PreAcceptedUserId</c> (P2): every counting file is that same file; P3
+/// exactly one file, the follow-up scheduler. <c>PreAcceptedUserId</c>: exactly one file too, the same one (K-15); P3
 /// tightens it to exactly one. A target-typed <c>new(…)</c> of the command is not found by a syntax scan, so production code
 /// keeps the explicit form (and a row below proves the scan counts the explicit forms).</para>
 /// </summary>
@@ -63,8 +63,8 @@ public sealed class MeetingCreateCommandGuardTests
             CultureInfo.CurrentCulture = new CultureInfo("tr-TR");
 
             // A culture-sensitive IgnoreCase would not equate "I" and "i" here; the check must still see all three spellings.
-            Assert.Equal(["PREACCEPTEDUSERID"], GuardedMembersOf(typeof(UpperCaseProbeRequest)));
-            Assert.Equal(["requirecreatorcanview"], GuardedMembersOf(typeof(LowerCaseProbeRequest)));
+            Assert.Equal(["REQUIRECREATORCANVIEW"], GuardedMembersOf(typeof(UpperCaseProbeRequest)));
+            Assert.Equal(["preaccepteduserid"], GuardedMembersOf(typeof(LowerCaseProbeRequest)));
             Assert.Equal(["PreAcceptedUserId"], GuardedMembersOf(typeof(ParameterProbeRequest)));
             Assert.Empty(GuardedMembersOf(typeof(CleanProbeRequest)));
         }
@@ -74,11 +74,11 @@ public sealed class MeetingCreateCommandGuardTests
         }
     }
 
-    private sealed record UpperCaseProbeRequest(string Title, Guid? PREACCEPTEDUSERID);
+    private sealed record UpperCaseProbeRequest(string Title, bool REQUIRECREATORCANVIEW);
 
     private sealed class LowerCaseProbeRequest
     {
-        public bool requirecreatorcanview { get; set; }
+        public Guid? preaccepteduserid { get; set; }
     }
 
     private sealed class ParameterProbeRequest
@@ -117,15 +117,10 @@ public sealed class MeetingCreateCommandGuardTests
     }
 
     [Fact]
-    public void PreAcceptedUserId_is_set_only_in_the_follow_up_scheduler_file()
+    public void PreAcceptedUserId_is_set_in_exactly_one_file_the_follow_up_scheduler()
     {
-        // P2: no production line sends it yet (the handler side only reads it). P3 sends it from the scheduler and
-        // tightens this to exactly one file. Until then no file but the scheduler's may count.
-        var files = FilesSetting(PreAcceptedUserId);
-
-        Assert.True(
-            files.All(file => file == FollowUpHandlersFile),
-            $"PreAcceptedUserId is set outside {FollowUpHandlersFile}: {string.Join(", ", files)}.");
+        // P3 (K-15): the scheduler sends it (Q25); no other production file may.
+        Assert.Equal([FollowUpHandlersFile], FilesSetting(PreAcceptedUserId));
     }
 
     [Theory]
@@ -134,6 +129,9 @@ public sealed class MeetingCreateCommandGuardTests
     [InlineData("class A { void M(object r, string c, object o, bool b) { var x = new CreateMeetingCommand(r, c, o, b); } }", RequireCreatorCanView, true)]
     [InlineData("class A { void M(Foo f) { var x = new Foo { PreAcceptedUserId = f.Id }; } }", PreAcceptedUserId, true)]
     [InlineData("class A { void M(Foo f) { var x = f with { RequireCreatorCanView = false }; } }", RequireCreatorCanView, true)]
+    [InlineData("class A { void M(object r, string c, object o, bool b) { var x = new Commands.CreateMeetingCommand(r, c, o, b); } }", RequireCreatorCanView, true)]
+    [InlineData("class A { void M(object r, string c, object o, bool b) { var x = new Diten.Platform.Application.Features.Meetings.Commands.CreateMeetingCommand(r, c, o, b); } }", PreAcceptedUserId, true)]
+    [InlineData("class A { void M(object r, string c) { var x = new Commands.CreateMeetingCommand(r, c); } }", RequireCreatorCanView, false)]
     [InlineData("class A { void M(object r, string c) { var x = new CreateMeetingCommand(r, c); } }", RequireCreatorCanView, false)]
     [InlineData("class A { void M(object r, string c, object o) { var x = new CreateMeetingCommand(r, c, SystemOrigin: o); } }", PreAcceptedUserId, false)]
     [InlineData("class A { // RequireCreatorCanView: false\n string M() => \"PreAcceptedUserId: x\"; }", PreAcceptedUserId, false)]
@@ -167,12 +165,21 @@ public sealed class MeetingCreateCommandGuardTests
                     or WithExpressionSyntax));
 
         var manyPositional = nodes.OfType<ObjectCreationExpressionSyntax>()
-            .Any(creation => creation.Type is IdentifierNameSyntax { Identifier.ValueText: nameof(CreateMeetingCommand) }
+            .Any(creation => SimpleTypeName(creation.Type) == nameof(CreateMeetingCommand)
                 && creation.ArgumentList is { } list
                 && list.Arguments.Count(argument => argument.NameColon is null) > 2);
 
         return namedArgument || memberAssignment || manyPositional;
     }
+
+    /// <summary>The last identifier of a possibly qualified type name (`Commands.CreateMeetingCommand` is still the command).</summary>
+    private static string SimpleTypeName(TypeSyntax type) => type switch
+    {
+        IdentifierNameSyntax identifier => identifier.Identifier.ValueText,
+        QualifiedNameSyntax qualified => qualified.Right.Identifier.ValueText,
+        AliasQualifiedNameSyntax alias => alias.Name.Identifier.ValueText,
+        _ => string.Empty
+    };
 
     private static bool IsBuildOutput(string file)
         => file.Contains($"{Path.DirectorySeparatorChar}obj{Path.DirectorySeparatorChar}", StringComparison.Ordinal)

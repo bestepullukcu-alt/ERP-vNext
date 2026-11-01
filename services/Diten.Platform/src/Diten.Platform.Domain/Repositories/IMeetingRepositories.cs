@@ -179,6 +179,14 @@ public interface IAgendaItemRepository
 {
     Task<AgendaItem> CreateAsync(AgendaItem item, CancellationToken ct = default);
 
+    /// <summary>
+    /// MOD-0357 S28 — the carry-forward's insert. Null when the partial unique index
+    /// <c>ux_meeting_agenda_items_tenant_meeting_carried_link</c> refuses the line because a carried line for the same
+    /// (tenant, meeting, agenda link) already exists: another call wrote it first. The duplicate-key error is caught in
+    /// the repository, never in a command handler (architecture rule: MongoDB Driver types stay in Persistence).
+    /// </summary>
+    Task<AgendaItem?> TryCreateAsync(AgendaItem item, CancellationToken ct = default);
+
     Task<AgendaItem?> GetByIdAsync(Guid id, CancellationToken ct = default);
 
     Task<IReadOnlyList<AgendaItem>> ListByMeetingIdAsync(Guid meetingId, CancellationToken ct = default);

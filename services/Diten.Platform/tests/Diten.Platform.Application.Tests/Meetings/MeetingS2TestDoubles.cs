@@ -263,6 +263,10 @@ internal sealed class FakeAgendaItemRepository : IAgendaItemRepository
         return Task.FromResult(item);
     }
 
+    /// <summary>S28 — the in-memory store does not imitate the carried-line unique index (that is measured on real Mongo),
+    /// so this never answers null.</summary>
+    public async Task<AgendaItem?> TryCreateAsync(AgendaItem item, CancellationToken ct = default) => await CreateAsync(item, ct);
+
     public Task<AgendaItem?> GetByIdAsync(Guid id, CancellationToken ct = default)
         => Task.FromResult(_items.FirstOrDefault(x => x.Id == id && x.TenantId == Tenant && !x.IsDeleted));
 

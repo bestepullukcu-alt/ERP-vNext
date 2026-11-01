@@ -371,6 +371,22 @@ public sealed class AgendaItemRepository : TenantRepository<AgendaItem>, IAgenda
     {
     }
 
+    /// <summary>The one place a <c>MongoWriteException</c> from the carried-line index is allowed to be caught
+    /// (architecture rule): the loser of two simultaneous completions is refused by
+    /// <c>ux_meeting_agenda_items_tenant_meeting_carried_link</c> and turned into "no" here, never a 500.</summary>
+    public async Task<AgendaItem?> TryCreateAsync(AgendaItem item, CancellationToken ct = default)
+    {
+        try
+        {
+            return await CreateAsync(item, ct);
+        }
+        catch (MongoWriteException exception) when (
+            exception.WriteError?.Category == ServerErrorCategory.DuplicateKey)
+        {
+            return null;
+        }
+    }
+
     public async Task<IReadOnlyList<AgendaItem>> ListByMeetingIdAsync(Guid meetingId, CancellationToken ct = default)
     {
         var filter = Builders<AgendaItem>.Filter.And(
