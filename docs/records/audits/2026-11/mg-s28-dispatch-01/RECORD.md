@@ -29,3 +29,6 @@
 
 - CT okuması: paket satır 4453–4455 sayımı dağıtımdan önce ister; kod yazımı sayımı beklemez. Staging ve canlı sayımı «PR aç» sorusundan önceki zorunlu kapıdır (talimat K-14). Sahibe bildirildi.
 - İşçi dalı ana dalla birleştirildi (46de16d89); talimat özeti `e0560554`.
+- Sahip sözü: «onayla (Önerilen)», 2026-11-01 (docs/records/audits/2026-11/mg-onayla-01/RECORD.md). Talimat özeti `c61d9525`, taban 46de16d89. Model · Effort istenen: Sonnet 5.5 · high.
+- PQG: geçti · rapor docs/records/audits/2026-11/mg-s28-dispatch-01/PQG-S28-P3.txt · sha256 d0a0532823b7203a539472695fcdf9345c6fb9d7c56e779d035a6adac9f02b6c
+- HIGH inceleme: docs/records/reviews/MOD-0357/prompts/MG-MEET-S28-P3-v1.1-inceleme-01.md@ab1b588358ac8ec2d18e05aafb100ea710857ebd; v1.0 turu 1 engel verdi, v1.1'de kapandı; kritik 0, engelleyici 0, 4 diğer açık. Sabotaj metninin kod olarak ekleneceği dağıtım mesajında işçiye söylendi. P4 taslağı ve PLAN.md eski sayım sırasını taşıyor, P4 yazılırken K-14'e çekilir.
