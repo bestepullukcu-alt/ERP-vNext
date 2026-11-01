@@ -21,3 +21,5 @@
 
 - Sahip sözü: «onayla (Önerilen)», 2026-11-01 (docs/records/audits/2026-11/mg-onayla-01/RECORD.md). Talimat özeti `f40c364c`, taban b394940a1. Model · Effort istenen: Sonnet 5.5 · medium.
 - PQG: geçti · rapor docs/records/audits/2026-10/mg-s13-dispatch-01/PQG-S13-P2.txt · sha256 a93b7f013ade51c1d5c57a9b84c055a618d4b4839d845f0d7f6ed71228585a7c
+- P2 sonucu: işçinin raporu: tek yerel commit 079e62c45; 11 vitest dosyası 405 test, derleme 0 hata, beş sabotaj kırmızı sonra yeşil. CT commit'i ve dalın temiz olduğunu ölçtü, testleri yeniden koşmadı. Kabul değildir.
+- Kalan: paket satır 3315 tarayıcı ölçümü CT'nindir; tür işaretleri parçası bitince tek koşuda birlikte yapılır (tasarruf). Satır BLOCKED kalır.
