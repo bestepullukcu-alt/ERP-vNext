@@ -1,0 +1,9 @@
+# MG-MEET-S14 P1 — Dağıtım kaydı
+
+> Control Tower kaydıdır. Kabul değildir.
+
+- Sahip sözü: «onayla (Önerilen)», 2026-11-01 (docs/records/audits/2026-11/mg-onayla-01/RECORD.md); dal `feature/mg/mod-0357-s14-flags`, taban 0d23eb921, talimat özeti `78881458`.
+- İzin: işçinin kendi dalında tek yerel commit. Gönderme, PR, birleştirme yok.
+- Model · Effort istenen: Sonnet 5.5 · high. Oturum içi ölçüm işçinin raporundadır.
+- PQG: geçti · rapor docs/records/audits/2026-11/mg-s14-dispatch-01/PQG-S14-P1.txt · sha256 2792d331897e03fb7bb54c099561179e9a1b12796de71e6b005139860bbce854
+- HIGH inceleme: docs/records/reviews/MOD-0357/prompts/MG-MEET-S14-P1-v1.1-inceleme-01.md@3c2d27490e1144aa3a4a464d7e5dfba65d47d34a; v1.0 turu 1 engel verdi, v1.1'de kapandı; kritik 0, engelleyici 0, 3 diğer açık. İki küçük bulgu dağıtım mesajında işçiye söylendi (taban kırmızısı yalnız kademe 2; parmak izinden önce `check` çıkışı 2 değil).
