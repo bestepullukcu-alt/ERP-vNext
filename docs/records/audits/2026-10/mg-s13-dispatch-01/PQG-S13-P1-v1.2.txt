@@ -1,0 +1,13 @@
+PQG RAPORU v1
+prompt-sha256: edd30d902aa1f48d741a88927387f328593e38cba4f44fc0c1ed0bed5de566be
+kip: DAĞITIM DENETİMİ
+wp: MG-MEET-S13 · prompt P1 v1.2 · risk LOW · sınıf ürün
+kaynak-paketi-sha256: 612c063416ff008d33f80ea718b2f025faec3d0433affecbb970931a9c361375 · 36 dosya
+BİLGİ sözleşme: 9 alıntı Expected HEAD'de birebir denetlendi
+BİLGİ dilim: DL-13 · paketin 17 diliminden
+BİLGİ dağıtım kapısı (S-5): bu sürümün main'deki incelemesi geçerli (execution/domains/management-governance/module-packs/MOD-0357-management-review-cadence.md)
+BİLGİ kuyruk: DAĞITILABİLİR MG-MEET-S13: READY
+BİLGİ YÜRÜRLÜK: yerel origin/main 0504c96eaf9251ea03ccb731c932823d964c4291 — kayıtlı
+sonuç: geçti
+çıkış: 0
+rapor-sha256: 41edccb44cc6d0e0fcca094ae24950f9c2d501ae4c95f1bf8ccbd8e0c9384b59
