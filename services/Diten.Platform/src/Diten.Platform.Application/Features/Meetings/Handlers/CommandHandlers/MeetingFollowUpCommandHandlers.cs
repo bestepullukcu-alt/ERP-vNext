@@ -22,6 +22,7 @@ public sealed class ScheduleFollowUpMeetingHandler
     : IRequestHandler<ScheduleFollowUpMeetingCommand, Response<ScheduleFollowUpMeetingResultDto>>
 {
     private readonly IMeetingRepository _meetings;
+    private readonly MeetingWriteAccess _writeAccess;
     private readonly IAgendaItemRepository _agendaItems;
     private readonly ITaskItemRepository _tasks;
     private readonly IRecordLinkService _links;
@@ -32,6 +33,7 @@ public sealed class ScheduleFollowUpMeetingHandler
 
     public ScheduleFollowUpMeetingHandler(
         IMeetingRepository meetings,
+        MeetingWriteAccess writeAccess,
         IAgendaItemRepository agendaItems,
         ITaskItemRepository tasks,
         IRecordLinkService links,
@@ -41,6 +43,7 @@ public sealed class ScheduleFollowUpMeetingHandler
         IMediator mediator)
     {
         _meetings = meetings;
+        _writeAccess = writeAccess;
         _agendaItems = agendaItems;
         _tasks = tasks;
         _links = links;
@@ -54,7 +57,8 @@ public sealed class ScheduleFollowUpMeetingHandler
         ScheduleFollowUpMeetingCommand command, CancellationToken ct)
     {
         var request = command.Request;
-        var source = await _meetings.GetByIdAsync(command.SourceMeetingId, ct);
+        var access = await _writeAccess.LoadAsync(command.SourceMeetingId, command.SystemOrigin, ct);
+        var source = access.Meeting;
         if (source is null)
         {
             return Response<ScheduleFollowUpMeetingResultDto>.Fail(
@@ -89,7 +93,7 @@ public sealed class ScheduleFollowUpMeetingHandler
             FollowUpOfMeetingId: source.Id,
             AttendeeUserIds: request.AttendeeUserIds);
 
-        var meetingResult = await _mediator.Send(new CreateMeetingCommand(meetingRequest, command.CorrelationId), ct);
+        var meetingResult = await _mediator.Send(new CreateMeetingCommand(meetingRequest, command.CorrelationId, SystemOrigin: command.SystemOrigin), ct);
         if (!meetingResult.IsSuccessful || meetingResult.Data is null)
         {
             return Response<ScheduleFollowUpMeetingResultDto>.Fail(

@@ -141,6 +141,28 @@ public sealed class MeetingFollowUpCommandHandlerTests
     }
 
     [Fact]
+    public async Task S28_a_source_meeting_the_caller_cannot_view_is_404_FollowUpNotFound_with_the_same_body_and_nothing_is_written()
+    {
+        var (handler, meetings, agendaItems, links, mediator) = Build(Guid.NewGuid(), new FakeTaskItemRepository(), TaskTestData.Other);
+        SeedSourceMeeting(meetings); // organized by Me; Other is neither organizer nor attendee
+
+        var result = await handler.Handle(
+            new ScheduleFollowUpMeetingCommand(
+                SourceMeetingId,
+                new ScheduleFollowUpMeetingRequest(
+                    DateTimeOffset.UtcNow, DateTimeOffset.UtcNow.AddHours(1), null, null, null, null, null, null, "key-hidden"),
+                CorrelationId),
+            CancellationToken.None);
+
+        Assert.False(result.IsSuccessful);
+        Assert.Equal(404, result.StatusCode);
+        Assert.Equal(MeetingReasonCodes.FollowUpNotFound, result.ReasonCode);
+        Assert.Equal("This meeting could not be found.", result.Errors[0]);
+        Assert.Equal(0, mediator.CreateMeetingCallCount);
+        Assert.Empty(links.Items);
+    }
+
+    [Fact]
     public async Task The_source_meeting_that_does_not_exist_is_404_FollowUpNotFound()
     {
         var (handler, _, _, _, _) = Build(Guid.NewGuid(), new FakeTaskItemRepository());
@@ -282,8 +304,15 @@ public sealed class MeetingFollowUpCommandHandlerTests
         {
             var newMeetingId = Guid.NewGuid();
             var tasks = new FakeTaskItemRepository(MakeTask(mine, "Benim işim", TaskLifecycle.Open), hidden);
-            var (handler, meetings, agendaItems, links, _) = Build(newMeetingId, tasks, scheduler);
+            var attendees = new FakeMeetingAttendeeRepository { Tenant = TaskTestData.Tenant };
+            var (handler, meetings, agendaItems, links, _) = Build(newMeetingId, tasks, scheduler, attendees);
             SeedSourceMeeting(meetings);
+            if (scheduler == TaskTestData.Other)
+            {
+                // S28 — a scheduler who is not the source organizer must be a party of the source: an attendee row.
+                await attendees.CreateAsync(new MeetingAttendee { TenantId = TaskTestData.Tenant, MeetingId = SourceMeetingId, UserId = scheduler });
+            }
+
             await SeedAgendaItem(agendaItems, (await SeedAgendaLink(links, mine)).Id, sortOrder: 0);
             await SeedAgendaItem(agendaItems, (await SeedAgendaLink(links, notMine)).Id, sortOrder: 1);
 
@@ -293,7 +322,9 @@ public sealed class MeetingFollowUpCommandHandlerTests
                     new ScheduleFollowUpMeetingRequest(
                         DateTimeOffset.UtcNow, DateTimeOffset.UtcNow.AddHours(1), null, null, null, null, null, null,
                         "key-read-" + scheduler),
-                    CorrelationId),
+                    CorrelationId,
+                    // The series sweep has no person: it acts as a system-origin marker naming the series organizer.
+                    SystemOrigin: scheduler == Guid.Empty ? new MeetingSystemOrigin(TaskTestData.Me) : null),
                 CancellationToken.None);
 
             Assert.True(result.IsSuccessful);
@@ -413,7 +444,7 @@ public sealed class MeetingFollowUpCommandHandlerTests
         => Build(newMeetingId, tasks, TaskTestData.Me);
 
     private static (ScheduleFollowUpMeetingHandler Handler, FakeMeetingRepository Meetings, FakeAgendaItemRepository AgendaItems, FakeRecordLinkRepository Links, FollowUpMediator Mediator)
-        Build(Guid newMeetingId, FakeTaskItemRepository tasks, Guid caller)
+        Build(Guid newMeetingId, FakeTaskItemRepository tasks, Guid caller, FakeMeetingAttendeeRepository? attendees = null)
     {
         var meetings = new FakeMeetingRepository { Tenant = TaskTestData.Tenant };
         var agendaItems = new FakeAgendaItemRepository { Tenant = TaskTestData.Tenant };
@@ -424,8 +455,10 @@ public sealed class MeetingFollowUpCommandHandlerTests
             Meetings = meetings,
             CreateMeetingResult = Response<MeetingDto>.Success(MakeMeetingDto(newMeetingId), 201, CorrelationId)
         };
+        var writeAccess = TestWriteAccess.For(
+            meetings, attendees ?? new FakeMeetingAttendeeRepository { Tenant = TaskTestData.Tenant }, new FakeCurrentUserContext(caller));
         var handler = new ScheduleFollowUpMeetingHandler(
-            meetings, agendaItems, tasks, linkService, new FakeTenantContext(TaskTestData.Tenant),
+            meetings, writeAccess, agendaItems, tasks, linkService, new FakeTenantContext(TaskTestData.Tenant),
             new MeetingIdempotencyKeyResolver(), new FakeCurrentUserContext(caller), mediator);
         return (handler, meetings, agendaItems, linksRepo, mediator);
     }

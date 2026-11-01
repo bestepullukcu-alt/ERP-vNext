@@ -1,9 +1,11 @@
 using Diten.Platform.Application.Common;
+using Diten.Platform.Application.Features.Meetings.Services;
 using MediatR;
 
 namespace Diten.Platform.Application.Features.Meetings.Commands;
 
-public sealed record CreateMeetingCommand(CreateMeetingRequest Request, string CorrelationId)
+public sealed record CreateMeetingCommand(
+    CreateMeetingRequest Request, string CorrelationId, MeetingSystemOrigin? SystemOrigin = null)
     : IRequest<Response<MeetingDto>>;
 
 public sealed record UpdateMeetingCommand(Guid Id, UpdateMeetingRequest Request, string CorrelationId)
@@ -72,7 +74,8 @@ public sealed record CorrectPublishedMinutesCommand(
 // ── S7 — continuation scheduling ────────────────────────────────────────────────────────────────────────────
 
 public sealed record ScheduleFollowUpMeetingCommand(
-    Guid SourceMeetingId, ScheduleFollowUpMeetingRequest Request, string CorrelationId)
+    Guid SourceMeetingId, ScheduleFollowUpMeetingRequest Request, string CorrelationId,
+    MeetingSystemOrigin? SystemOrigin = null)
     : IRequest<Response<ScheduleFollowUpMeetingResultDto>>;
 
 // ── S11 — recurring meeting series ──────────────────────────────────────────────────────────────────────────

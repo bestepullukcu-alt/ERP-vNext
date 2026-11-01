@@ -117,7 +117,8 @@ public sealed class MeetingTwoUserFlowMongoTests : IAsyncLifetime
 
         Assert.False(refused.IsSuccessful);
         Assert.Equal(404, refused.StatusCode);
-        Assert.Equal(MeetingReasonCodes.AttendeeNotFound, refused.ReasonCode);
+        // S28-1 — the same body as a meeting that does not exist.
+        Assert.Equal(MeetingReasonCodes.NotFound, refused.ReasonCode);
         var view = await OrganizerViewAsync(meeting.Id);
         Assert.Equal(InvitationResponse.Accepted, ResponseOf(view, _alice));
         Assert.Equal(InvitationResponse.Declined, ResponseOf(view, _bob));
@@ -160,7 +161,7 @@ public sealed class MeetingTwoUserFlowMongoTests : IAsyncLifetime
         var newStart = meeting.StartAt.AddHours(2);
 
         var update = await new UpdateMeetingHandler(
-                _meetings, _types, _attendees, new FakeCurrentUserContext(_organizer), Mailer())
+                _meetings, WriteAccess(_organizer), _types, _attendees, new FakeCurrentUserContext(_organizer), Mailer())
             .Handle(
                 new UpdateMeetingCommand(
                     meeting.Id,
@@ -194,7 +195,7 @@ public sealed class MeetingTwoUserFlowMongoTests : IAsyncLifetime
         var invites = AssertPerRecipient(_dispatches.Requests, InviteEvent, [_alice, _bob], EmailOf);
 
         var cancel = await new CancelMeetingHandler(
-                _meetings, _types, _attendees, new FakeCurrentUserContext(_organizer), Mailer())
+                _meetings, WriteAccess(_organizer), _types, _attendees, new FakeCurrentUserContext(_organizer), Mailer())
             .Handle(
                 new CancelMeetingCommand(meeting.Id, new CancelMeetingRequest("Not needed", meeting.Version), "corr"),
                 CancellationToken.None);
@@ -257,7 +258,7 @@ public sealed class MeetingTwoUserFlowMongoTests : IAsyncLifetime
     {
         var meeting = await OrganizerCreatesMeetingAsync();
         var cancel = await new CancelMeetingHandler(
-                _meetings, _types, _attendees, new FakeCurrentUserContext(_organizer), Mailer())
+                _meetings, WriteAccess(_organizer), _types, _attendees, new FakeCurrentUserContext(_organizer), Mailer())
             .Handle(new CancelMeetingCommand(meeting.Id, new CancelMeetingRequest("Not needed", meeting.Version), "corr"),
                 CancellationToken.None);
         Assert.True(cancel.IsSuccessful);
@@ -284,7 +285,7 @@ public sealed class MeetingTwoUserFlowMongoTests : IAsyncLifetime
     }
 
     private Task<Response<NoContent>> RemoveAttendeeAsync(Guid actingUserId, Guid meetingId, Guid removedUserId)
-        => new RemoveMeetingAttendeeHandler(_meetings, _types, _attendees, new FakeCurrentUserContext(actingUserId), Mailer())
+        => new RemoveMeetingAttendeeHandler(_meetings, WriteAccess(actingUserId), _types, _attendees, new FakeCurrentUserContext(actingUserId), Mailer())
             .Handle(new RemoveMeetingAttendeeCommand(meetingId, removedUserId, "corr"), CancellationToken.None);
 
     // ── D — the invitation reaches the invitee's Task Center, never the organizer's ───────────────────────────
@@ -319,7 +320,7 @@ public sealed class MeetingTwoUserFlowMongoTests : IAsyncLifetime
 
         // Bob — an ordinary attendee, not the organizer — moves the meeting.
         var update = await new UpdateMeetingHandler(
-                _meetings, _types, _attendees, new FakeCurrentUserContext(_bob), Mailer())
+                _meetings, WriteAccess(_bob), _types, _attendees, new FakeCurrentUserContext(_bob), Mailer())
             .Handle(
                 new UpdateMeetingCommand(
                     meeting.Id,
@@ -346,7 +347,7 @@ public sealed class MeetingTwoUserFlowMongoTests : IAsyncLifetime
         var meeting = await OrganizerCreatesMeetingAsync();
 
         var cancel = await new CancelMeetingHandler(
-                _meetings, _types, _attendees, new FakeCurrentUserContext(_bob), Mailer())
+                _meetings, WriteAccess(_bob), _types, _attendees, new FakeCurrentUserContext(_bob), Mailer())
             .Handle(new CancelMeetingCommand(meeting.Id, new CancelMeetingRequest("Not needed", meeting.Version), "corr"),
                 CancellationToken.None);
 
@@ -403,7 +404,7 @@ public sealed class MeetingTwoUserFlowMongoTests : IAsyncLifetime
         var current = (await _meetings.GetByIdAsync(meeting.Id, CancellationToken.None))!;
         var newStart = current.StartAt.AddHours(2);
         var update = await new UpdateMeetingHandler(
-                _meetings, _types, _attendees, new FakeCurrentUserContext(_bob), Mailer())
+                _meetings, WriteAccess(_bob), _types, _attendees, new FakeCurrentUserContext(_bob), Mailer())
             .Handle(
                 new UpdateMeetingCommand(
                     meeting.Id,
@@ -422,7 +423,7 @@ public sealed class MeetingTwoUserFlowMongoTests : IAsyncLifetime
     }
 
     private Task<Response<NoContent>> ReassignAsync(Guid actingUserId, Guid meetingId, Guid newOrganizerUserId, int expectedVersion)
-        => new ReassignMeetingOrganizerHandler(_meetings, _types, new FakeCurrentUserContext(actingUserId), _eligibility, Mailer())
+        => new ReassignMeetingOrganizerHandler(_meetings, WriteAccess(actingUserId), _types, new FakeCurrentUserContext(actingUserId), _eligibility, Mailer())
             .Handle(
                 new ReassignMeetingOrganizerCommand(meetingId, new ReassignMeetingOrganizerRequest(newOrganizerUserId, expectedVersion), "corr"),
                 CancellationToken.None);
@@ -431,6 +432,10 @@ public sealed class MeetingTwoUserFlowMongoTests : IAsyncLifetime
 
     private static WorkItemActor Actor(Guid userId)
         => new(userId, IsPlatformActor: false, new HashSet<string>([MeetingPermissions.Read], StringComparer.Ordinal));
+
+    // S28 — the write handlers load the meeting through the view rule, over the same real repositories.
+    private MeetingWriteAccess WriteAccess(Guid userId)
+        => new(_meetings, _attendees, new FakeCurrentUserContext(userId), new FakeActorPermissionContext());
 
     private MeetingInviteMailer Mailer() => new(
         _dispatches, new EmailPerUserResolver(), _harness.TenantContext,
@@ -445,7 +450,7 @@ public sealed class MeetingTwoUserFlowMongoTests : IAsyncLifetime
         var start = new DateTimeOffset(DateTimeOffset.UtcNow.AddDays(3).UtcDateTime.Date.AddHours(9), TimeSpan.Zero);
 
         var handler = new CreateMeetingHandler(
-            _meetings, _types, _attendees, _harness.TenantContext, new FakeCurrentUserContext(_organizer),
+            _meetings, WriteAccess(_organizer), _types, _attendees, _harness.TenantContext, new FakeCurrentUserContext(_organizer),
             new MeetingIdempotencyKeyResolver(), _eligibility, Mailer());
         var response = await handler.Handle(
             new CreateMeetingCommand(

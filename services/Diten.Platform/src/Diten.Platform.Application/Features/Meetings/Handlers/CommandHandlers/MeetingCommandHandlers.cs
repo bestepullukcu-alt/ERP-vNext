@@ -67,6 +67,7 @@ internal static class MeetingEligibility
 public sealed class CreateMeetingHandler : IRequestHandler<CreateMeetingCommand, Response<MeetingDto>>
 {
     private readonly IMeetingRepository _meetings;
+    private readonly MeetingWriteAccess _writeAccess;
     private readonly IMeetingTypeRepository _types;
     private readonly IMeetingAttendeeRepository _attendees;
     private readonly ITenantContext _tenantContext;
@@ -77,6 +78,7 @@ public sealed class CreateMeetingHandler : IRequestHandler<CreateMeetingCommand,
 
     public CreateMeetingHandler(
         IMeetingRepository meetings,
+        MeetingWriteAccess writeAccess,
         IMeetingTypeRepository types,
         IMeetingAttendeeRepository attendees,
         ITenantContext tenantContext,
@@ -86,6 +88,7 @@ public sealed class CreateMeetingHandler : IRequestHandler<CreateMeetingCommand,
         IMeetingInviteMailer inviteMailer)
     {
         _meetings = meetings;
+        _writeAccess = writeAccess;
         _types = types;
         _attendees = attendees;
         _tenantContext = tenantContext;
@@ -122,8 +125,10 @@ public sealed class CreateMeetingHandler : IRequestHandler<CreateMeetingCommand,
 
         if (request.FollowUpOfMeetingId is { } followUpId)
         {
-            var followUp = await _meetings.GetByIdAsync(followUpId, ct);
-            if (followUp is null)
+            // S28-10 — the meeting this follows up on is loaded through the view rule; one the caller (or the
+            // sweep's acting identity) cannot view answers with this handler's own not-found body, and nothing is written.
+            var followUp = await _writeAccess.LoadAsync(followUpId, command.SystemOrigin, ct);
+            if (!followUp.IsVisible)
             {
                 return Response<MeetingDto>.Fail(
                     "The meeting this follows up on does not exist.", 404, MeetingReasonCodes.FollowUpNotFound, command.CorrelationId);
@@ -207,6 +212,7 @@ public sealed class CreateMeetingHandler : IRequestHandler<CreateMeetingCommand,
 public sealed class UpdateMeetingHandler : IRequestHandler<UpdateMeetingCommand, Response<NoContent>>
 {
     private readonly IMeetingRepository _meetings;
+    private readonly MeetingWriteAccess _writeAccess;
     private readonly IMeetingTypeRepository _types;
     private readonly IMeetingAttendeeRepository _attendees;
     private readonly ICurrentUserContext _currentUser;
@@ -214,12 +220,14 @@ public sealed class UpdateMeetingHandler : IRequestHandler<UpdateMeetingCommand,
 
     public UpdateMeetingHandler(
         IMeetingRepository meetings,
+        MeetingWriteAccess writeAccess,
         IMeetingTypeRepository types,
         IMeetingAttendeeRepository attendees,
         ICurrentUserContext currentUser,
         IMeetingInviteMailer inviteMailer)
     {
         _meetings = meetings;
+        _writeAccess = writeAccess;
         _types = types;
         _attendees = attendees;
         _currentUser = currentUser;
@@ -228,7 +236,8 @@ public sealed class UpdateMeetingHandler : IRequestHandler<UpdateMeetingCommand,
 
     public async Task<Response<NoContent>> Handle(UpdateMeetingCommand command, CancellationToken ct)
     {
-        var meeting = await _meetings.GetByIdAsync(command.Id, ct);
+        var access = await _writeAccess.LoadAsync(command.Id, null, ct);
+        var meeting = access.Meeting;
         if (meeting is null)
         {
             return Response<NoContent>.Fail("The meeting does not exist.", 404, MeetingReasonCodes.NotFound, command.CorrelationId);
@@ -295,6 +304,7 @@ public sealed class UpdateMeetingHandler : IRequestHandler<UpdateMeetingCommand,
 public sealed class CancelMeetingHandler : IRequestHandler<CancelMeetingCommand, Response<NoContent>>
 {
     private readonly IMeetingRepository _meetings;
+    private readonly MeetingWriteAccess _writeAccess;
     private readonly IMeetingTypeRepository _types;
     private readonly IMeetingAttendeeRepository _attendees;
     private readonly ICurrentUserContext _currentUser;
@@ -302,12 +312,14 @@ public sealed class CancelMeetingHandler : IRequestHandler<CancelMeetingCommand,
 
     public CancelMeetingHandler(
         IMeetingRepository meetings,
+        MeetingWriteAccess writeAccess,
         IMeetingTypeRepository types,
         IMeetingAttendeeRepository attendees,
         ICurrentUserContext currentUser,
         IMeetingInviteMailer inviteMailer)
     {
         _meetings = meetings;
+        _writeAccess = writeAccess;
         _types = types;
         _attendees = attendees;
         _currentUser = currentUser;
@@ -316,7 +328,8 @@ public sealed class CancelMeetingHandler : IRequestHandler<CancelMeetingCommand,
 
     public async Task<Response<NoContent>> Handle(CancelMeetingCommand command, CancellationToken ct)
     {
-        var meeting = await _meetings.GetByIdAsync(command.Id, ct);
+        var access = await _writeAccess.LoadAsync(command.Id, null, ct);
+        var meeting = access.Meeting;
         if (meeting is null)
         {
             return Response<NoContent>.Fail("The meeting does not exist.", 404, MeetingReasonCodes.NotFound, command.CorrelationId);
@@ -359,6 +372,7 @@ public sealed class CancelMeetingHandler : IRequestHandler<CancelMeetingCommand,
 public sealed class ReassignMeetingOrganizerHandler : IRequestHandler<ReassignMeetingOrganizerCommand, Response<NoContent>>
 {
     private readonly IMeetingRepository _meetings;
+    private readonly MeetingWriteAccess _writeAccess;
     private readonly IMeetingTypeRepository _types;
     private readonly ICurrentUserContext _currentUser;
     private readonly IMediator _mediator;
@@ -366,12 +380,14 @@ public sealed class ReassignMeetingOrganizerHandler : IRequestHandler<ReassignMe
 
     public ReassignMeetingOrganizerHandler(
         IMeetingRepository meetings,
+        MeetingWriteAccess writeAccess,
         IMeetingTypeRepository types,
         ICurrentUserContext currentUser,
         IMediator mediator,
         IMeetingInviteMailer inviteMailer)
     {
         _meetings = meetings;
+        _writeAccess = writeAccess;
         _types = types;
         _currentUser = currentUser;
         _mediator = mediator;
@@ -380,7 +396,8 @@ public sealed class ReassignMeetingOrganizerHandler : IRequestHandler<ReassignMe
 
     public async Task<Response<NoContent>> Handle(ReassignMeetingOrganizerCommand command, CancellationToken ct)
     {
-        var meeting = await _meetings.GetByIdAsync(command.Id, ct);
+        var access = await _writeAccess.LoadAsync(command.Id, null, ct);
+        var meeting = access.Meeting;
         if (meeting is null)
         {
             return Response<NoContent>.Fail("The meeting does not exist.", 404, MeetingReasonCodes.NotFound, command.CorrelationId);
@@ -428,20 +445,20 @@ public sealed class ReassignMeetingOrganizerHandler : IRequestHandler<ReassignMe
 
 public sealed class AddMeetingAttendeesHandler : IRequestHandler<AddMeetingAttendeesCommand, Response<AddMeetingAttendeesResultDto>>
 {
-    private readonly IMeetingRepository _meetings;
+    private readonly MeetingWriteAccess _writeAccess;
     private readonly IMeetingAttendeeRepository _attendees;
     private readonly ITenantContext _tenantContext;
     private readonly ICurrentUserContext _currentUser;
     private readonly IMediator _mediator;
 
     public AddMeetingAttendeesHandler(
-        IMeetingRepository meetings,
+        MeetingWriteAccess writeAccess,
         IMeetingAttendeeRepository attendees,
         ITenantContext tenantContext,
         ICurrentUserContext currentUser,
         IMediator mediator)
     {
-        _meetings = meetings;
+        _writeAccess = writeAccess;
         _attendees = attendees;
         _tenantContext = tenantContext;
         _currentUser = currentUser;
@@ -450,7 +467,8 @@ public sealed class AddMeetingAttendeesHandler : IRequestHandler<AddMeetingAtten
 
     public async Task<Response<AddMeetingAttendeesResultDto>> Handle(AddMeetingAttendeesCommand command, CancellationToken ct)
     {
-        var meeting = await _meetings.GetByIdAsync(command.MeetingId, ct);
+        var access = await _writeAccess.LoadAsync(command.MeetingId, null, ct);
+        var meeting = access.Meeting;
         if (meeting is null)
         {
             return Response<AddMeetingAttendeesResultDto>.Fail(
@@ -506,6 +524,7 @@ public sealed class AddMeetingAttendeesHandler : IRequestHandler<AddMeetingAtten
 public sealed class RemoveMeetingAttendeeHandler : IRequestHandler<RemoveMeetingAttendeeCommand, Response<NoContent>>
 {
     private readonly IMeetingRepository _meetings;
+    private readonly MeetingWriteAccess _writeAccess;
     private readonly IMeetingTypeRepository _types;
     private readonly IMeetingAttendeeRepository _attendees;
     private readonly ICurrentUserContext _currentUser;
@@ -513,12 +532,14 @@ public sealed class RemoveMeetingAttendeeHandler : IRequestHandler<RemoveMeeting
 
     public RemoveMeetingAttendeeHandler(
         IMeetingRepository meetings,
+        MeetingWriteAccess writeAccess,
         IMeetingTypeRepository types,
         IMeetingAttendeeRepository attendees,
         ICurrentUserContext currentUser,
         IMeetingInviteMailer inviteMailer)
     {
         _meetings = meetings;
+        _writeAccess = writeAccess;
         _types = types;
         _attendees = attendees;
         _currentUser = currentUser;
@@ -527,7 +548,8 @@ public sealed class RemoveMeetingAttendeeHandler : IRequestHandler<RemoveMeeting
 
     public async Task<Response<NoContent>> Handle(RemoveMeetingAttendeeCommand command, CancellationToken ct)
     {
-        var meeting = await _meetings.GetByIdAsync(command.MeetingId, ct);
+        var access = await _writeAccess.LoadAsync(command.MeetingId, null, ct);
+        var meeting = access.Meeting;
         if (meeting is null)
         {
             return Response<NoContent>.Fail("The meeting does not exist.", 404, MeetingReasonCodes.NotFound, command.CorrelationId);
@@ -598,6 +620,15 @@ public sealed class RespondToInvitationHandler : IRequestHandler<RespondToInvita
             return Response<NoContent>.Fail("The meeting does not exist.", 404, MeetingReasonCodes.NotFound, command.CorrelationId);
         }
 
+        // S28-1 — a narrower rule than CanView: only a caller with their own attendee row may answer, so this handler
+        // keeps its own check. It runs right after the load, before the 409 and 400 below: a caller with no row gets
+        // the missing-meeting body and never learns the meeting exists, or that it is cancelled or completed.
+        var attendee = await _attendees.FindAsync(command.MeetingId, _currentUser.UserId, ct);
+        if (attendee is null)
+        {
+            return Response<NoContent>.Fail("The meeting does not exist.", 404, MeetingReasonCodes.NotFound, command.CorrelationId);
+        }
+
         // Cancelled/completed — same 409s UpdateMeetingHandler's own editable-state gate returns; a decision
         // recorded against a meeting that is no longer happening is not what this endpoint is for.
         var stateCheck = UpdateMeetingHandler.CheckEditable(meeting, command.CorrelationId);
@@ -617,14 +648,6 @@ public sealed class RespondToInvitationHandler : IRequestHandler<RespondToInvita
         {
             return Response<NoContent>.Fail(
                 "The response must be 'Accept' or 'Decline'.", 400, MeetingReasonCodes.InvitationResponseInvalid, command.CorrelationId);
-        }
-
-        // §13 :497 — 404, not 403: a caller with no row here never learns the meeting exists.
-        var attendee = await _attendees.FindAsync(command.MeetingId, _currentUser.UserId, ct);
-        if (attendee is null)
-        {
-            return Response<NoContent>.Fail(
-                "This meeting has no invitation for you.", 404, MeetingReasonCodes.AttendeeNotFound, command.CorrelationId);
         }
 
         // K5 — idempotent: the SAME response resubmitted still writes (a no-op value change) and still answers

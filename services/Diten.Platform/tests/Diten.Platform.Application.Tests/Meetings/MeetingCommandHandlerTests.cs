@@ -29,6 +29,7 @@ public sealed class MeetingCommandHandlerTests
         public FakeCurrentUserContext CurrentUser { get; } = new(Organizer);
         public IMeetingIdempotencyKeyResolver Idempotency { get; } = new MeetingIdempotencyKeyResolver();
         public FakeMeetingInviteMailer InviteMailer { get; } = new();
+        public MeetingWriteAccess WriteAccess => TestWriteAccess.For(Meetings, Attendees, CurrentUser);
 
         public Fixture()
         {
@@ -36,13 +37,13 @@ public sealed class MeetingCommandHandlerTests
         }
 
         public CreateMeetingHandler CreateHandler()
-            => new(Meetings, Types, Attendees, TenantContext, CurrentUser, Idempotency, Mediator, InviteMailer);
+            => new(Meetings, WriteAccess, Types, Attendees, TenantContext, CurrentUser, Idempotency, Mediator, InviteMailer);
 
-        public UpdateMeetingHandler UpdateHandler() => new(Meetings, Types, Attendees, CurrentUser, InviteMailer);
+        public UpdateMeetingHandler UpdateHandler() => new(Meetings, WriteAccess, Types, Attendees, CurrentUser, InviteMailer);
 
-        public CancelMeetingHandler CancelHandler() => new(Meetings, Types, Attendees, CurrentUser, InviteMailer);
+        public CancelMeetingHandler CancelHandler() => new(Meetings, WriteAccess, Types, Attendees, CurrentUser, InviteMailer);
 
-        public ReassignMeetingOrganizerHandler ReassignHandler() => new(Meetings, Types, CurrentUser, Mediator, InviteMailer);
+        public ReassignMeetingOrganizerHandler ReassignHandler() => new(Meetings, WriteAccess, Types, CurrentUser, Mediator, InviteMailer);
 
         public MeetingType SeedType()
         {
@@ -64,6 +65,94 @@ public sealed class MeetingCommandHandlerTests
         AttendeeUserIds: null);
 
     // ── AC1 — idempotent create ──────────────────────────────────────────────────────────────────────────────
+
+    // ── S28-10 — the meeting this one follows up on must be viewable ─────────────────────────────────────────────
+
+    [Fact]
+    public async Task S28_a_FollowUpOfMeetingId_the_caller_cannot_view_is_404_MEETING_FOLLOW_UP_NOT_FOUND_and_nothing_is_written()
+    {
+        var fx = new Fixture();
+        var type = fx.SeedType();
+        var hidden = new Meeting
+        {
+            TenantId = Tenant, Title = "Gizli", MeetingTypeId = type.Id,
+            StartAt = DateTimeOffset.UtcNow, EndAt = DateTimeOffset.UtcNow.AddHours(1),
+            OrganizerUserId = Guid.NewGuid(), IdempotencyKey = Guid.NewGuid().ToString()
+        };
+        fx.Meetings.Seed(hidden);
+        var request = Request(type.Id) with { FollowUpOfMeetingId = hidden.Id };
+
+        var response = await fx.CreateHandler().Handle(new CreateMeetingCommand(request, "corr"), CancellationToken.None);
+
+        Assert.False(response.IsSuccessful);
+        Assert.Equal(404, response.StatusCode);
+        Assert.Equal(MeetingReasonCodes.FollowUpNotFound, response.ReasonCode);
+        Assert.Equal("The meeting this follows up on does not exist.", response.Errors[0]);
+        Assert.Single(await fx.Meetings.ListAsync()); // only the seeded one: the new meeting was not written
+        Assert.Empty(fx.Attendees.Items);
+    }
+
+    [Fact]
+    public async Task S28_a_FollowUpOfMeetingId_that_does_not_exist_answers_the_same_404()
+    {
+        var fx = new Fixture();
+        var type = fx.SeedType();
+        var request = Request(type.Id) with { FollowUpOfMeetingId = Guid.NewGuid() };
+
+        var response = await fx.CreateHandler().Handle(new CreateMeetingCommand(request, "corr"), CancellationToken.None);
+
+        Assert.Equal(404, response.StatusCode);
+        Assert.Equal(MeetingReasonCodes.FollowUpNotFound, response.ReasonCode);
+        Assert.Equal("The meeting this follows up on does not exist.", response.Errors[0]);
+    }
+
+    [Fact]
+    public async Task S28_a_FollowUpOfMeetingId_the_caller_attends_is_accepted()
+    {
+        var fx = new Fixture();
+        var type = fx.SeedType();
+        var source = new Meeting
+        {
+            TenantId = Tenant, Title = "Kaynak", MeetingTypeId = type.Id,
+            StartAt = DateTimeOffset.UtcNow.AddDays(-7), EndAt = DateTimeOffset.UtcNow.AddDays(-7).AddHours(1),
+            OrganizerUserId = Guid.NewGuid(), IdempotencyKey = Guid.NewGuid().ToString()
+        };
+        fx.Meetings.Seed(source);
+        await fx.Attendees.CreateAsync(new MeetingAttendee { TenantId = Tenant, MeetingId = source.Id, UserId = Organizer });
+        var request = Request(type.Id) with { FollowUpOfMeetingId = source.Id };
+
+        var response = await fx.CreateHandler().Handle(new CreateMeetingCommand(request, "corr"), CancellationToken.None);
+
+        Assert.True(response.IsSuccessful);
+        Assert.Equal(source.Id, response.Data!.FollowUpOfMeetingId);
+    }
+
+    [Fact]
+    public async Task S28_under_a_system_origin_a_FollowUpOfMeetingId_is_judged_with_the_acting_identity_not_the_empty_caller()
+    {
+        var fx = new Fixture();
+        var type = fx.SeedType();
+        var actingOrganizer = Guid.NewGuid();
+        fx.Mediator.EligibleUserIds.Add(actingOrganizer);
+        var source = new Meeting
+        {
+            TenantId = Tenant, Title = "Kaynak", MeetingTypeId = type.Id,
+            StartAt = DateTimeOffset.UtcNow.AddDays(-7), EndAt = DateTimeOffset.UtcNow.AddDays(-7).AddHours(1),
+            OrganizerUserId = actingOrganizer, IdempotencyKey = Guid.NewGuid().ToString()
+        };
+        fx.Meetings.Seed(source);
+        // The signed-in user (Organizer) has no relationship to the source: only the marker's identity does.
+        var request = Request(type.Id) with { OrganizerUserId = actingOrganizer, FollowUpOfMeetingId = source.Id };
+
+        var withMarker = await fx.CreateHandler().Handle(
+            new CreateMeetingCommand(request, "corr", SystemOrigin: new MeetingSystemOrigin(actingOrganizer)), CancellationToken.None);
+        var withoutMarker = await fx.CreateHandler().Handle(new CreateMeetingCommand(request, "corr2"), CancellationToken.None);
+
+        Assert.True(withMarker.IsSuccessful);
+        Assert.Equal(404, withoutMarker.StatusCode);
+        Assert.Equal(MeetingReasonCodes.FollowUpNotFound, withoutMarker.ReasonCode);
+    }
+
 
     [Fact]
     public async Task Create_retried_with_the_SAME_request_returns_the_SAME_meeting_id_and_writes_no_second_row()
@@ -155,7 +244,7 @@ public sealed class MeetingCommandHandlerTests
         fx.Meetings.Seed(meeting);
         await fx.Attendees.CreateAsync(new MeetingAttendee { TenantId = Tenant, MeetingId = meeting.Id, UserId = alreadyThere });
 
-        var handler = new AddMeetingAttendeesHandler(fx.Meetings, fx.Attendees, fx.TenantContext, fx.CurrentUser, fx.Mediator);
+        var handler = new AddMeetingAttendeesHandler(fx.WriteAccess, fx.Attendees, fx.TenantContext, fx.CurrentUser, fx.Mediator);
         var response = await handler.Handle(
             new AddMeetingAttendeesCommand(meeting.Id, new AddMeetingAttendeesRequest([alreadyThere, eligibleNew, ineligible]), "corr"),
             CancellationToken.None);
@@ -261,6 +350,8 @@ public sealed class MeetingCommandHandlerTests
             OrganizerUserId = Guid.NewGuid(), IdempotencyKey = Guid.NewGuid().ToString()
         };
         fx.Meetings.Seed(meeting);
+        // S28 — the caller must be able to view the meeting to change it: an attendee of it, not its organizer.
+        await fx.Attendees.CreateAsync(new MeetingAttendee { TenantId = Tenant, MeetingId = meeting.Id, UserId = Organizer });
 
         // fx.CurrentUser is Organizer, and Organizer reassigns the meeting to themselves.
         var response = await fx.ReassignHandler().Handle(

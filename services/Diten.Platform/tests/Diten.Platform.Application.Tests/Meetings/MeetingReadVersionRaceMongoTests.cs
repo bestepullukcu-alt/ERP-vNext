@@ -114,24 +114,29 @@ public sealed class MeetingReadVersionRaceMongoTests : IAsyncLifetime
             Decisions = decisions?.ToList() ?? []
         }))!;
 
+    // S28 — the write handlers load the meeting through MeetingWriteAccess; it is built over the SAME repository the
+    // handler is given (a barrier-wrapped one included), so a barrier on the meeting load still holds at the first load.
+    private MeetingWriteAccess WriteAccess(IMeetingRepository? meetings = null)
+        => new(meetings ?? _meetings, _attendees, new FakeCurrentUserContext(_organizer), new FakeActorPermissionContext());
+
     private SaveMinutesDraftHandler SaveDraft(IMeetingMinutesVersionRepository minutes)
-        => new(_meetings, _attendees, minutes, new FakeCurrentUserContext(_organizer), new FakeUserDisplayNameResolver());
+        => new(WriteAccess(), _attendees, minutes, new FakeCurrentUserContext(_organizer), new FakeUserDisplayNameResolver());
 
     private PublishMinutesHandler Publish(IMeetingMinutesVersionRepository minutes, IMeetingRepository? meetings = null)
-        => new(meetings ?? _meetings, _attendees, minutes, new FakeCurrentUserContext(_organizer), new FakeUserDisplayNameResolver(),
+        => new(meetings ?? _meetings, WriteAccess(meetings), _attendees, minutes, new FakeCurrentUserContext(_organizer), new FakeUserDisplayNameResolver(),
             new PlatformTransactionExecutor(_harness.DbContext));
 
     private static SaveMinutesDraftCommand DraftCommand(Guid meetingId, string decision, int expectedVersion)
         => new(meetingId, new SaveMinutesDraftRequest([], [new MinutesDecisionRequest(decision, null)], expectedVersion), "race");
 
     private UpdateMeetingHandler UpdateMeeting(IMeetingRepository? meetings = null)
-        => new(meetings ?? _meetings, _types, _attendees, new FakeCurrentUserContext(_organizer), new FakeMeetingInviteMailer());
+        => new(meetings ?? _meetings, WriteAccess(meetings), _types, _attendees, new FakeCurrentUserContext(_organizer), new FakeMeetingInviteMailer());
 
     private CancelMeetingHandler CancelMeeting()
-        => new(_meetings, _types, _attendees, new FakeCurrentUserContext(_organizer), new FakeMeetingInviteMailer());
+        => new(_meetings, WriteAccess(), _types, _attendees, new FakeCurrentUserContext(_organizer), new FakeMeetingInviteMailer());
 
     private CreateTaskFromMeetingHandler Bridge(IAgendaItemRepository? agenda = null, IMeetingMinutesVersionRepository? minutes = null)
-        => new(_meetings, _types, agenda ?? _agenda, minutes ?? _minutes,
+        => new(WriteAccess(), _types, agenda ?? _agenda, minutes ?? _minutes,
             new RecordLinkService(new RecordLinkRepository(_harness.DbContext, _harness.TenantContext), _harness.TenantContext,
                 new FakeCurrentUserContext(_organizer)),
             new MeetingIdempotencyKeyResolver(), new FakeCurrentUserContext(_organizer), new TaskCreatingMediator());
@@ -347,9 +352,9 @@ public sealed class MeetingReadVersionRaceMongoTests : IAsyncLifetime
         });
 
         var (winner, loser) = await RaceAsync(
-            () => new UpdateAgendaItemHandler(_meetings, _barrier.Wrap<IAgendaItemRepository>(_agenda, nameof(IAgendaItemRepository.GetByIdAsync)))
+            () => new UpdateAgendaItemHandler(WriteAccess(), _barrier.Wrap<IAgendaItemRepository>(_agenda, nameof(IAgendaItemRepository.GetByIdAsync)))
                 .Handle(new UpdateAgendaItemCommand(meeting.Id, item.Id, new UpdateAgendaItemRequest("Eski kopya", 2), "race"), default),
-            () => new UpdateAgendaItemHandler(_meetings, _agenda)
+            () => new UpdateAgendaItemHandler(WriteAccess(), _agenda)
                 .Handle(new UpdateAgendaItemCommand(meeting.Id, item.Id, new UpdateAgendaItemRequest("Kazanan metin", 1), "race"), default));
 
         Assert.Equal(200, winner.StatusCode);
@@ -396,7 +401,7 @@ public sealed class MeetingReadVersionRaceMongoTests : IAsyncLifetime
         var hook = new CallHook();
         hook.Instead(nameof(IAgendaItemRepository.UpdateAsync), args => CallHook.Arg<AgendaItem>(args)?.Id == opening.Id, false);
 
-        var reorder = await new ReorderAgendaHandler(_meetings, hook.Wrap<IAgendaItemRepository>(_agenda))
+        var reorder = await new ReorderAgendaHandler(WriteAccess(), hook.Wrap<IAgendaItemRepository>(_agenda))
             .Handle(new ReorderAgendaCommand(meeting.Id, new ReorderAgendaRequest([closing.Id, budget.Id, opening.Id]), "race"), default);
 
         Assert.Equal(409, reorder.StatusCode);

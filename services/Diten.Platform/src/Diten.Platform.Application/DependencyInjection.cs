@@ -409,6 +409,7 @@ public static class DependencyInjection
             Features.Meetings.RecordLinks.MeetingRelatedRecordResolver>();
         services.AddScoped<Features.Meetings.Services.IMeetingIdempotencyKeyResolver,
             Features.Meetings.Services.MeetingIdempotencyKeyResolver>();
+        services.AddScoped<Features.Meetings.Services.MeetingWriteAccess>();
         // MOD-0024 — the SECOND work-item provider. This single line is the only WorkAggregation touch point:
         // WC-1's own code is untouched, which is exactly what the IWorkItemProvider seam exists for.
         services.AddScoped<Features.WorkAggregation.Providers.IWorkItemProvider,

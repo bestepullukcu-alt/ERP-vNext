@@ -505,3 +505,16 @@ internal sealed class InlineTransactionExecutor : IPlatformTransactionExecutor
         public Guid TransactionId { get; } = Guid.NewGuid();
     }
 }
+
+/// <summary>S28 — the write-side visibility check over the in-memory doubles. No permission is granted unless the
+/// test passes a context: a caller is visible through a real relationship (organizer or attendee row), not through
+/// a blanket <c>read-all</c>.</summary>
+internal static class TestWriteAccess
+{
+    public static MeetingWriteAccess For(
+        IMeetingRepository meetings,
+        IMeetingAttendeeRepository attendees,
+        ICurrentUserContext currentUser,
+        IActorPermissionContext? permissions = null)
+        => new(meetings, attendees, currentUser, permissions ?? new FakeActorPermissionContext());
+}

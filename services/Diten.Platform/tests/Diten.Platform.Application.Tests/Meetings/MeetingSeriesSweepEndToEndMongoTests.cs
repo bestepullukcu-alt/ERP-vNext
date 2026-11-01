@@ -204,9 +204,9 @@ public sealed class MeetingSeriesSweepEndToEndMongoTests : IAsyncLifetime
             object result = request switch
             {
                 GenerateDueMeetingSeriesCommand cmd => new GenerateDueMeetingSeriesHandler(
-                    host._series, this, NullLogger<GenerateDueMeetingSeriesHandler>.Instance).Handle(cmd, ct),
+                    host._series, TestWriteAccess.For(host._meetings, host._attendees, new FakeCurrentUserContext(Guid.Empty)), this, NullLogger<GenerateDueMeetingSeriesHandler>.Instance).Handle(cmd, ct),
                 CreateMeetingCommand cmd => new CreateMeetingHandler(
-                    host._meetings, host._types, host._attendees, host._harness.TenantContext,
+                    host._meetings, TestWriteAccess.For(host._meetings, host._attendees, new FakeCurrentUserContext(Guid.Empty)), host._types, host._attendees, host._harness.TenantContext,
                     new FakeCurrentUserContext(Guid.Empty), new MeetingIdempotencyKeyResolver(), host._eligibility,
                     new MeetingInviteMailer(
                         host._dispatches, new EmailPerUserResolver(), host._harness.TenantContext,
@@ -216,7 +216,7 @@ public sealed class MeetingSeriesSweepEndToEndMongoTests : IAsyncLifetime
                 // NotSupportedException and hid a duplicate occurrence (measured under sabotage, 2026-09-13). These
                 // meetings carry no task link, so the carry-forward never reads tasks — an empty double stands in.
                 ScheduleFollowUpMeetingCommand cmd => new ScheduleFollowUpMeetingHandler(
-                    host._meetings, host._agenda, new FakeTaskItemRepository(),
+                    host._meetings, TestWriteAccess.For(host._meetings, host._attendees, new FakeCurrentUserContext(Guid.Empty)), host._agenda, new FakeTaskItemRepository(),
                     new RecordLinkService(host._links, host._harness.TenantContext, new FakeCurrentUserContext(Guid.Empty)),
                     host._harness.TenantContext, new MeetingIdempotencyKeyResolver(), new FakeCurrentUserContext(Guid.Empty),
                     this).Handle(cmd, ct),
