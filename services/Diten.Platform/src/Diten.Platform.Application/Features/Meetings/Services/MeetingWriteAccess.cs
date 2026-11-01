@@ -54,6 +54,19 @@ public sealed class MeetingWriteAccess
     }
 
     /// <summary>
+    /// S28-10 creator rule — the same view rule, asked of a meeting that is about to be created. The caller is the
+    /// marker's acting identity when a marker is given (and <c>read-all</c> is then never asked), otherwise the
+    /// current user with <c>IsPlatformActor || read-all</c>.
+    /// </summary>
+    public bool CanViewCandidate(Meeting candidate, IReadOnlySet<Guid> attendeeUserIds, MeetingSystemOrigin? systemOrigin)
+    {
+        var callerUserId = systemOrigin is null ? _currentUser.UserId : systemOrigin.ActingUserId;
+        var hasReadAll = systemOrigin is null
+            && (_permissions.IsPlatformActor || _permissions.Has(MeetingPermissions.ReadAll));
+        return MeetingEligibility.CanView(candidate, callerUserId, hasReadAll, attendeeUserIds);
+    }
+
+    /// <summary>
     /// Loads the meeting and applies the view rule. Under a <see cref="MeetingSystemOrigin"/> the rule uses the
     /// marker's acting identity and <c>read-all</c> is never asked (S28-4); otherwise the caller's identity, with
     /// <c>IsPlatformActor || read-all</c> as in the read handlers (S28-5).

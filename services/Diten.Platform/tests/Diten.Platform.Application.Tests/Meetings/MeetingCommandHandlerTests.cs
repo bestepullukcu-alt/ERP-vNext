@@ -29,7 +29,15 @@ public sealed class MeetingCommandHandlerTests
         public FakeCurrentUserContext CurrentUser { get; } = new(Organizer);
         public IMeetingIdempotencyKeyResolver Idempotency { get; } = new MeetingIdempotencyKeyResolver();
         public FakeMeetingInviteMailer InviteMailer { get; } = new();
-        public MeetingWriteAccess WriteAccess => TestWriteAccess.For(Meetings, Attendees, CurrentUser);
+        public FakeActorPermissionContext Permissions { get; set; } = new();
+        public MeetingWriteAccess WriteAccess => TestWriteAccess.For(Meetings, Attendees, CurrentUser, Permissions);
+
+        /// <summary>The create handler as another signed-in user, over the same stores.</summary>
+        public CreateMeetingHandler CreateHandlerAs(Guid userId, FakeActorPermissionContext? permissions = null)
+        {
+            var user = new FakeCurrentUserContext(userId);
+            return new(Meetings, TestWriteAccess.For(Meetings, Attendees, user, permissions), Types, Attendees, TenantContext, user, Idempotency, Mediator, InviteMailer);
+        }
 
         public Fixture()
         {
@@ -153,6 +161,278 @@ public sealed class MeetingCommandHandlerTests
         Assert.Equal(MeetingReasonCodes.FollowUpNotFound, withoutMarker.ReasonCode);
     }
 
+
+    // ── S28-10 — the creator rule ────────────────────────────────────────────────────────────────────────────────
+
+    private static readonly Guid OtherOrganizer = Guid.Parse("0a0a0a0a-0000-0000-0000-000000000001");
+    private static readonly Guid Colleague = Guid.Parse("0a0a0a0a-0000-0000-0000-000000000002");
+
+    private static Fixture CreatorFixture()
+    {
+        var fx = new Fixture();
+        fx.Mediator.EligibleUserIds.Add(OtherOrganizer);
+        fx.Mediator.EligibleUserIds.Add(Colleague);
+        return fx;
+    }
+
+    private static async Task AssertNothingWrittenAsync(Fixture fx)
+    {
+        Assert.Empty(await fx.Meetings.ListAsync());
+        Assert.Empty(fx.Attendees.Items);
+        Assert.Empty(fx.InviteMailer.Calls);
+    }
+
+    [Fact]
+    public async Task S28_a_creator_who_names_another_organizer_and_is_not_an_attendee_is_400_MEETING_CREATOR_CANNOT_VIEW_and_nothing_is_written()
+    {
+        var fx = CreatorFixture();
+        var request = Request(fx.SeedType().Id) with { OrganizerUserId = OtherOrganizer, AttendeeUserIds = [Colleague] };
+
+        var response = await fx.CreateHandler().Handle(new CreateMeetingCommand(request, "corr"), CancellationToken.None);
+
+        Assert.False(response.IsSuccessful);
+        Assert.Equal(400, response.StatusCode);
+        Assert.Equal(MeetingReasonCodes.CreatorCannotView, response.ReasonCode);
+        Assert.Equal(
+            "You would not be able to see this meeting, so it was not created. Name yourself as organizer or attendee.",
+            response.Errors[0]);
+        await AssertNothingWrittenAsync(fx);
+    }
+
+    [Fact]
+    public async Task S28_the_same_request_with_the_creator_added_as_an_attendee_is_201_and_its_retry_is_200_with_the_same_id()
+    {
+        var fx = CreatorFixture();
+        var request = Request(fx.SeedType().Id) with { OrganizerUserId = OtherOrganizer, AttendeeUserIds = [Organizer] };
+        var handler = fx.CreateHandler();
+
+        var first = await handler.Handle(new CreateMeetingCommand(request, "corr"), CancellationToken.None);
+        var retry = await handler.Handle(new CreateMeetingCommand(request, "corr"), CancellationToken.None);
+
+        Assert.Equal(201, first.StatusCode);
+        Assert.Equal(200, retry.StatusCode);
+        Assert.Equal(first.Data!.Id, retry.Data!.Id);
+        Assert.Single(await fx.Meetings.ListAsync());
+    }
+
+    [Fact]
+    public async Task S28_a_creator_who_is_named_but_fails_the_eligibility_filter_is_not_counted_as_an_attendee()
+    {
+        var fx = CreatorFixture();
+        fx.Mediator.EligibleUserIds.Remove(Organizer); // the caller is no longer an active tenant user
+        var request = Request(fx.SeedType().Id) with { OrganizerUserId = OtherOrganizer, AttendeeUserIds = [Organizer] };
+
+        var response = await fx.CreateHandler().Handle(new CreateMeetingCommand(request, "corr"), CancellationToken.None);
+
+        Assert.Equal(MeetingReasonCodes.CreatorCannotView, response.ReasonCode);
+        await AssertNothingWrittenAsync(fx);
+    }
+
+    [Fact]
+    public async Task S28_a_read_all_creator_who_is_not_on_the_meeting_gets_201()
+    {
+        var fx = CreatorFixture();
+        fx.Permissions = new FakeActorPermissionContext(MeetingPermissions.ReadAll);
+        var request = Request(fx.SeedType().Id) with { OrganizerUserId = OtherOrganizer };
+
+        var response = await fx.CreateHandler().Handle(new CreateMeetingCommand(request, "corr"), CancellationToken.None);
+
+        Assert.Equal(201, response.StatusCode);
+    }
+
+    [Fact]
+    public async Task S28_a_platform_actor_creator_who_is_not_on_the_meeting_gets_201()
+    {
+        var fx = CreatorFixture();
+        fx.Permissions = new FakeActorPermissionContext { IsPlatformActor = true };
+        var request = Request(fx.SeedType().Id) with { OrganizerUserId = OtherOrganizer };
+
+        var response = await fx.CreateHandler().Handle(new CreateMeetingCommand(request, "corr"), CancellationToken.None);
+
+        Assert.Equal(201, response.StatusCode);
+    }
+
+    [Fact]
+    public async Task S28_a_request_without_an_organizer_always_passes_the_creator_rule()
+    {
+        var fx = CreatorFixture();
+        var request = Request(fx.SeedType().Id) with { OrganizerUserId = null };
+
+        var response = await fx.CreateHandler().Handle(new CreateMeetingCommand(request, "corr"), CancellationToken.None);
+
+        Assert.Equal(201, response.StatusCode);
+        Assert.Equal(Organizer, response.Data!.OrganizerUserId);
+    }
+
+    [Fact]
+    public async Task S28_with_RequireCreatorCanView_false_the_rule_is_skipped()
+    {
+        var fx = CreatorFixture();
+        var request = Request(fx.SeedType().Id) with { OrganizerUserId = OtherOrganizer };
+
+        var response = await fx.CreateHandler().Handle(
+            new CreateMeetingCommand(request, "corr", RequireCreatorCanView: false), CancellationToken.None);
+
+        Assert.Equal(201, response.StatusCode);
+    }
+
+    [Fact]
+    public async Task S28_under_a_system_origin_the_acting_identity_is_the_creator_and_read_all_is_never_asked()
+    {
+        var fx = CreatorFixture();
+        fx.Permissions = new FakeActorPermissionContext(MeetingPermissions.ReadAll) { IsPlatformActor = true };
+        var request = Request(fx.SeedType().Id) with { OrganizerUserId = OtherOrganizer, AttendeeUserIds = [Colleague] };
+
+        var named = await fx.CreateHandler().Handle(
+            new CreateMeetingCommand(request, "corr", SystemOrigin: new MeetingSystemOrigin(OtherOrganizer)), CancellationToken.None);
+        var stranger = await fx.CreateHandler().Handle(
+            new CreateMeetingCommand(request, "corr2", SystemOrigin: new MeetingSystemOrigin(Guid.NewGuid())), CancellationToken.None);
+
+        Assert.Equal(201, named.StatusCode);
+        Assert.Equal(400, stranger.StatusCode);
+        Assert.Equal(MeetingReasonCodes.CreatorCannotView, stranger.ReasonCode);
+    }
+
+    // ── S28-10 — the replay branch ───────────────────────────────────────────────────────────────────────────────
+
+    [Fact]
+    public async Task S28_a_replay_by_someone_who_cannot_view_the_meeting_is_409_MEETING_CREATE_CONFLICT_and_writes_and_reveals_nothing()
+    {
+        var fx = CreatorFixture();
+        var request = Request(fx.SeedType().Id) with { OrganizerUserId = OtherOrganizer, AttendeeUserIds = [Colleague] };
+        var original = await fx.CreateHandlerAs(OtherOrganizer).Handle(new CreateMeetingCommand(request, "corr"), CancellationToken.None);
+        Assert.Equal(201, original.StatusCode);
+        var attendeeRows = fx.Attendees.Items.Count;
+        var mailCalls = fx.InviteMailer.Calls.Count;
+        var meetings = (await fx.Meetings.ListAsync()).Count;
+
+        // The stranger names themselves as an attendee so the creator rule passes, and sends the five key values.
+        fx.Mediator.EligibleUserIds.Add(Organizer);
+        var replay = request with { AttendeeUserIds = [Organizer] };
+        var response = await fx.CreateHandler().Handle(new CreateMeetingCommand(replay, "corr"), CancellationToken.None);
+
+        Assert.False(response.IsSuccessful);
+        Assert.Equal(409, response.StatusCode);
+        Assert.Equal(MeetingReasonCodes.CreateConflict, response.ReasonCode);
+        Assert.Equal("A meeting with these details could not be created.", Assert.Single(response.Errors));
+        Assert.Null(response.Data);
+        Assert.Equal(attendeeRows, fx.Attendees.Items.Count);
+        Assert.Equal(mailCalls, fx.InviteMailer.Calls.Count);
+        Assert.Equal(meetings, (await fx.Meetings.ListAsync()).Count);
+    }
+
+    [Fact]
+    public async Task S28_a_replay_by_an_attendee_or_the_organizer_is_200_and_the_meeting_and_sends_no_second_mail()
+    {
+        var fx = CreatorFixture();
+        var request = Request(fx.SeedType().Id) with { OrganizerUserId = OtherOrganizer, AttendeeUserIds = [Colleague] };
+        var original = await fx.CreateHandlerAs(OtherOrganizer).Handle(new CreateMeetingCommand(request, "corr"), CancellationToken.None);
+        var mailCalls = fx.InviteMailer.Calls.Count;
+
+        var byOrganizer = await fx.CreateHandlerAs(OtherOrganizer).Handle(new CreateMeetingCommand(request, "corr"), CancellationToken.None);
+        var byAttendee = await fx.CreateHandlerAs(Colleague).Handle(new CreateMeetingCommand(request, "corr"), CancellationToken.None);
+
+        Assert.Equal(200, byOrganizer.StatusCode);
+        Assert.Equal(200, byAttendee.StatusCode);
+        Assert.Equal(original.Data!.Id, byOrganizer.Data!.Id);
+        Assert.Equal(original.Data.Id, byAttendee.Data!.Id);
+        Assert.Equal(mailCalls, fx.InviteMailer.Calls.Count);
+        Assert.Single(await fx.Meetings.ListAsync());
+    }
+
+    [Fact]
+    public async Task S28_a_read_all_caller_replaying_the_meeting_gets_200()
+    {
+        var fx = CreatorFixture();
+        var request = Request(fx.SeedType().Id) with { OrganizerUserId = OtherOrganizer, AttendeeUserIds = [Colleague] };
+        var original = await fx.CreateHandlerAs(OtherOrganizer).Handle(new CreateMeetingCommand(request, "corr"), CancellationToken.None);
+
+        var response = await fx.CreateHandlerAs(Guid.NewGuid(), new FakeActorPermissionContext(MeetingPermissions.ReadAll))
+            .Handle(new CreateMeetingCommand(request, "corr"), CancellationToken.None);
+
+        Assert.Equal(200, response.StatusCode);
+        Assert.Equal(original.Data!.Id, response.Data!.Id);
+    }
+
+    [Fact]
+    public async Task S28_a_new_row_is_still_201()
+    {
+        var fx = CreatorFixture();
+
+        var response = await fx.CreateHandler().Handle(new CreateMeetingCommand(Request(fx.SeedType().Id), "corr"), CancellationToken.None);
+
+        Assert.Equal(201, response.StatusCode);
+    }
+
+    // ── S28-10 (Q25) — PreAcceptedUserId: command-only, one listed user ────────────────────────────────────────────
+
+    [Fact]
+    public async Task S28_PreAcceptedUserId_writes_that_one_listed_user_Accepted_and_every_other_non_organizer_row_Pending()
+    {
+        var fx = CreatorFixture();
+        var request = Request(fx.SeedType().Id) with { AttendeeUserIds = [Colleague, OtherOrganizer] };
+
+        var response = await fx.CreateHandler().Handle(
+            new CreateMeetingCommand(request, "corr", PreAcceptedUserId: Colleague), CancellationToken.None);
+
+        var rows = fx.Attendees.Items.ToDictionary(a => a.UserId, a => a.InvitationResponse);
+        Assert.Equal(201, response.StatusCode);
+        Assert.Equal(InvitationResponse.Accepted, rows[Organizer]);          // the organizer, as ever
+        Assert.Equal(InvitationResponse.Accepted, rows[Colleague]);
+        Assert.Equal(InvitationResponse.Pending, rows[OtherOrganizer]);
+    }
+
+    [Fact]
+    public async Task S28_without_PreAcceptedUserId_every_non_organizer_row_is_Pending_as_today()
+    {
+        var fx = CreatorFixture();
+        var request = Request(fx.SeedType().Id) with { AttendeeUserIds = [Colleague, OtherOrganizer] };
+
+        await fx.CreateHandler().Handle(new CreateMeetingCommand(request, "corr"), CancellationToken.None);
+
+        Assert.All(
+            fx.Attendees.Items.Where(a => a.UserId != Organizer),
+            row => Assert.Equal(InvitationResponse.Pending, row.InvitationResponse));
+    }
+
+    [Fact]
+    public async Task S28_PreAcceptedUserId_is_written_only_when_listed_and_eligible_and_never_changes_the_organizer_row()
+    {
+        var fx = CreatorFixture();
+        var unlisted = Guid.NewGuid();
+        var ineligible = Guid.NewGuid();
+        fx.Mediator.EligibleUserIds.Add(unlisted);
+
+        var type = fx.SeedType();
+        foreach (var preAccepted in new[] { unlisted, ineligible, Organizer })
+        {
+            var request = Request(type.Id, title: "T-" + preAccepted) with { AttendeeUserIds = [Colleague, ineligible] };
+            await fx.CreateHandler().Handle(new CreateMeetingCommand(request, "corr", PreAcceptedUserId: preAccepted), CancellationToken.None);
+        }
+
+        Assert.DoesNotContain(fx.Attendees.Items, a => a.UserId == unlisted);
+        Assert.DoesNotContain(fx.Attendees.Items, a => a.UserId == ineligible);
+        Assert.All(
+            fx.Attendees.Items.Where(a => a.UserId == Colleague),
+            row => Assert.Equal(InvitationResponse.Pending, row.InvitationResponse));
+        Assert.All(
+            fx.Attendees.Items.Where(a => a.UserId == Organizer),
+            row => Assert.Equal(InvitationResponse.Accepted, row.InvitationResponse));
+    }
+
+    [Fact]
+    public async Task S28_PreAcceptedUserId_is_ignored_on_a_replay()
+    {
+        var fx = CreatorFixture();
+        var request = Request(fx.SeedType().Id) with { AttendeeUserIds = [Colleague] };
+        var handler = fx.CreateHandler();
+        await handler.Handle(new CreateMeetingCommand(request, "corr"), CancellationToken.None);
+
+        var replay = await handler.Handle(new CreateMeetingCommand(request, "corr", PreAcceptedUserId: Colleague), CancellationToken.None);
+
+        Assert.Equal(200, replay.StatusCode);
+        Assert.Equal(InvitationResponse.Pending, fx.Attendees.Items.Single(a => a.UserId == Colleague).InvitationResponse);
+    }
 
     [Fact]
     public async Task Create_retried_with_the_SAME_request_returns_the_SAME_meeting_id_and_writes_no_second_row()

@@ -8,6 +8,7 @@ using Diten.Platform.Application.Features.Meetings.Services;
 using Diten.Platform.Application.Tests.Tasks;
 using Diten.Platform.Domain.Entities.Meetings;
 using Diten.Platform.Domain.Entities.Tasks;
+using Diten.Platform.Domain.Enums.Meetings;
 using Diten.Platform.Domain.Enums.Tasks;
 using MediatR;
 using Xunit;
@@ -339,6 +340,76 @@ public sealed class MeetingFollowUpCommandHandlerTests
         }
     }
 
+
+    // ── S28-10 (K-5, review 05 F-29) — the creator rule on the follow-up path ──────────────────────────────────
+
+    private static async Task<CreateMeetingCommand> SentCreateCommandAsync(
+        Guid scheduler, Action<FakeMeetingAttendeeRepository>? seedAttendees = null,
+        FakeActorPermissionContext? permissions = null, MeetingSystemOrigin? systemOrigin = null)
+    {
+        var attendees = new FakeMeetingAttendeeRepository { Tenant = TaskTestData.Tenant };
+        var (handler, meetings, _, _, mediator) = Build(Guid.NewGuid(), new FakeTaskItemRepository(), scheduler, attendees, permissions);
+        SeedSourceMeeting(meetings); // organized by Me
+        seedAttendees?.Invoke(attendees);
+
+        var result = await handler.Handle(
+            new ScheduleFollowUpMeetingCommand(
+                SourceMeetingId,
+                new ScheduleFollowUpMeetingRequest(
+                    DateTimeOffset.UtcNow, DateTimeOffset.UtcNow.AddHours(1), null, null, null, null, null, null, "key-rule-" + Guid.NewGuid()),
+                CorrelationId,
+                SystemOrigin: systemOrigin),
+            CancellationToken.None);
+
+        Assert.True(result.IsSuccessful);
+        return Assert.IsType<CreateMeetingCommand>(mediator.LastCreateMeetingCommand);
+    }
+
+    [Fact]
+    public async Task S28_a_scheduler_who_is_no_party_of_the_source_keeps_the_creator_rule()
+    {
+        // Reaches the source only through read-all; not the organizer, no attendee row.
+        var sent = await SentCreateCommandAsync(
+            TaskTestData.Other, permissions: new FakeActorPermissionContext(MeetingPermissions.ReadAll));
+
+        Assert.True(sent.RequireCreatorCanView);
+        Assert.Null(sent.SystemOrigin);
+        Assert.Null(sent.PreAcceptedUserId);
+    }
+
+    [Fact]
+    public async Task S28_the_source_organizer_does_not_get_the_creator_rule()
+    {
+        var sent = await SentCreateCommandAsync(TaskTestData.Me);
+
+        Assert.False(sent.RequireCreatorCanView);
+    }
+
+    [Theory]
+    [InlineData(InvitationResponse.Pending)]
+    [InlineData(InvitationResponse.Accepted)]
+    [InlineData(InvitationResponse.Declined)]
+    public async Task S28_a_source_attendee_does_not_get_the_creator_rule_whatever_their_answer(InvitationResponse answer)
+    {
+        var sent = await SentCreateCommandAsync(TaskTestData.Other, attendees => attendees.CreateAsync(new MeetingAttendee
+        {
+            TenantId = TaskTestData.Tenant, MeetingId = SourceMeetingId, UserId = TaskTestData.Other, InvitationResponse = answer
+        }).GetAwaiter().GetResult());
+
+        Assert.False(sent.RequireCreatorCanView);
+    }
+
+    [Fact]
+    public async Task S28_under_the_system_origin_marker_the_creator_rule_is_off_and_the_marker_is_forwarded()
+    {
+        var origin = new MeetingSystemOrigin(TaskTestData.Me);
+
+        var sent = await SentCreateCommandAsync(Guid.Empty, systemOrigin: origin);
+
+        Assert.False(sent.RequireCreatorCanView);
+        Assert.Same(origin, sent.SystemOrigin);
+    }
+
     private static Guid TargetOf(FakeRecordLinkRepository links, AgendaItem line) =>
         links.Items.Single(l => l.Id == line.RecordLinkId).TargetRecordId;
 
@@ -444,7 +515,8 @@ public sealed class MeetingFollowUpCommandHandlerTests
         => Build(newMeetingId, tasks, TaskTestData.Me);
 
     private static (ScheduleFollowUpMeetingHandler Handler, FakeMeetingRepository Meetings, FakeAgendaItemRepository AgendaItems, FakeRecordLinkRepository Links, FollowUpMediator Mediator)
-        Build(Guid newMeetingId, FakeTaskItemRepository tasks, Guid caller, FakeMeetingAttendeeRepository? attendees = null)
+        Build(Guid newMeetingId, FakeTaskItemRepository tasks, Guid caller, FakeMeetingAttendeeRepository? attendees = null,
+            FakeActorPermissionContext? permissions = null)
     {
         var meetings = new FakeMeetingRepository { Tenant = TaskTestData.Tenant };
         var agendaItems = new FakeAgendaItemRepository { Tenant = TaskTestData.Tenant };
@@ -456,7 +528,7 @@ public sealed class MeetingFollowUpCommandHandlerTests
             CreateMeetingResult = Response<MeetingDto>.Success(MakeMeetingDto(newMeetingId), 201, CorrelationId)
         };
         var writeAccess = TestWriteAccess.For(
-            meetings, attendees ?? new FakeMeetingAttendeeRepository { Tenant = TaskTestData.Tenant }, new FakeCurrentUserContext(caller));
+            meetings, attendees ?? new FakeMeetingAttendeeRepository { Tenant = TaskTestData.Tenant }, new FakeCurrentUserContext(caller), permissions);
         var handler = new ScheduleFollowUpMeetingHandler(
             meetings, writeAccess, agendaItems, tasks, linkService, new FakeTenantContext(TaskTestData.Tenant),
             new MeetingIdempotencyKeyResolver(), new FakeCurrentUserContext(caller), mediator);
@@ -470,6 +542,7 @@ public sealed class MeetingFollowUpCommandHandlerTests
         public required FakeMeetingRepository Meetings { get; init; }
         public Response<MeetingDto>? CreateMeetingResult { get; set; }
         public CreateMeetingRequest? LastCreateMeetingRequest { get; private set; }
+        public CreateMeetingCommand? LastCreateMeetingCommand { get; private set; }
         public int CreateMeetingCallCount { get; private set; }
 
         public Task<TResponse> Send<TResponse>(IRequest<TResponse> request, CancellationToken ct = default)
@@ -478,6 +551,7 @@ public sealed class MeetingFollowUpCommandHandlerTests
             {
                 CreateMeetingCallCount++;
                 LastCreateMeetingRequest = createMeeting.Request;
+                LastCreateMeetingCommand = createMeeting;
 
                 // LIVE-MEASURED BUG (fixed in ScheduleFollowUpMeetingHandler.CreatesCycleAsync): the real
                 // CreateMeetingHandler PERSISTS the new row with FollowUpOfMeetingId already set — a fake that

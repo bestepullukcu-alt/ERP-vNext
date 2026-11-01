@@ -93,7 +93,18 @@ public sealed class ScheduleFollowUpMeetingHandler
             FollowUpOfMeetingId: source.Id,
             AttendeeUserIds: request.AttendeeUserIds);
 
-        var meetingResult = await _mediator.Send(new CreateMeetingCommand(meetingRequest, command.CorrelationId, SystemOrigin: command.SystemOrigin), ct);
+        // S28-10 — a party of the source (its organizer, or anyone with an attendee row, whatever their response) or the
+        // sweep may schedule a follow-up they will not be on: the creator rule is switched off for them. A caller who is
+        // no party keeps it (true), so the follow-up path cannot be used to create a meeting they could not view.
+        var callerIsSourceParty = source.OrganizerUserId == _currentUser.UserId
+            || access.AttendeeUserIds.Contains(_currentUser.UserId);
+        var requireCreatorCanView = command.SystemOrigin is null && !callerIsSourceParty;
+
+        var meetingResult = await _mediator.Send(
+            new CreateMeetingCommand(
+                meetingRequest, command.CorrelationId,
+                SystemOrigin: command.SystemOrigin,
+                RequireCreatorCanView: requireCreatorCanView), ct);
         if (!meetingResult.IsSuccessful || meetingResult.Data is null)
         {
             return Response<ScheduleFollowUpMeetingResultDto>.Fail(

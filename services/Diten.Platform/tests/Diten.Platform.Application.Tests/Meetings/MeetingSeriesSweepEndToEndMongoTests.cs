@@ -151,6 +151,35 @@ public sealed class MeetingSeriesSweepEndToEndMongoTests : IAsyncLifetime
         Assert.Equal(meeting.Id, (await _series.GetByIdAsync(rule.Id))!.LastGeneratedMeetingId);
     }
 
+    /// <summary>
+    /// S28-4 / S28-11 (P1 gap closed in P2) — the second occurrence goes through the REAL follow-up handler and the REAL create
+    /// handler, with the sweep's marker. The sweep has no user (the signed-in id is empty), so the chain source and the new
+    /// meeting are judged with the series organizer. Sabotage: drop <c>SystemOrigin: command.SystemOrigin</c> from
+    /// <c>MeetingFollowUpCommandHandlers.cs</c>; the second occurrence is refused and this row goes red.
+    /// </summary>
+    [Fact]
+    public async Task The_second_occurrence_is_chained_to_the_first_through_the_real_handlers_under_the_system_origin_marker()
+    {
+        var rule = await SeedDueSeriesAsync();
+        await RunSweepAsync();
+        var first = Assert.Single(await _meetings.ListAsync());
+
+        // Widen the lead time so the occurrence a week later is now due, then sweep again.
+        var stored = (await _series.GetByIdAsync(rule.Id))!;
+        var version = stored.Version;
+        stored.LeadTimeDays = 10;
+        Assert.True(await _series.UpdateAsync(stored, version));
+        await RunSweepAsync();
+
+        var second = Assert.Single((await _meetings.ListAsync()).Where(m => m.Id != first.Id));
+        Assert.Equal(first.Id, second.FollowUpOfMeetingId);
+        Assert.Equal(_organizer, second.OrganizerUserId);
+        Assert.Equal(
+            new[] { _organizer, _alice, _bob }.Order().ToArray(),
+            (await _attendees.ListByMeetingIdAsync(second.Id)).Select(a => a.UserId).Order().ToArray());
+        Assert.Equal(second.Id, (await _series.GetByIdAsync(rule.Id))!.LastGeneratedMeetingId);
+    }
+
     // ── harness ───────────────────────────────────────────────────────────────────────────────────────────────
 
     /// <summary>Its first occurrence starts in two days, inside a three-day lead time; the second is a week later

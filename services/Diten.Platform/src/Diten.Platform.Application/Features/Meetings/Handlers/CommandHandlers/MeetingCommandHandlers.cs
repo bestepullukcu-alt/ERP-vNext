@@ -153,8 +153,34 @@ public sealed class CreateMeetingHandler : IRequestHandler<CreateMeetingCommand,
             CreatedBy = _currentUser.ActorName
         };
 
+        // S28-10 creator rule — a meeting the creator could not view is not created. The parties are the organizer,
+        // the requested attendees who pass the eligibility filter below, and the creator themself; read-all is
+        // answered by MeetingWriteAccess (and never asked under a system origin). Nothing is written when it fails.
+        if (command.RequireCreatorCanView)
+        {
+            var wouldBeAttendees = (request.AttendeeUserIds ?? []).Where(eligible.Contains).ToHashSet();
+            if (!_writeAccess.CanViewCandidate(candidate, wouldBeAttendees, command.SystemOrigin))
+            {
+                return Response<MeetingDto>.Fail(
+                    "You would not be able to see this meeting, so it was not created. Name yourself as organizer or attendee.",
+                    400, MeetingReasonCodes.CreatorCannotView, command.CorrelationId);
+            }
+        }
+
         var meeting = await _meetings.FindOrCreateAsync(candidate, ct);
         var isNew = meeting.Id == candidate.Id;
+
+        if (!isNew)
+        {
+            // S28-10 replay — the business key matched an existing meeting. Only someone who may view it gets it back
+            // (200); anyone else gets one fixed body that carries no id and no field, and nothing is written.
+            var existing = await _writeAccess.LoadAsync(meeting.Id, command.SystemOrigin, ct);
+            if (!existing.IsVisible)
+            {
+                return Response<MeetingDto>.Fail(
+                    "A meeting with these details could not be created.", 409, MeetingReasonCodes.CreateConflict, command.CorrelationId);
+            }
+        }
 
         var addedAttendees = new List<MeetingAttendee>();
         if (isNew)
@@ -190,6 +216,10 @@ public sealed class CreateMeetingHandler : IRequestHandler<CreateMeetingCommand,
                         TenantId = _tenantContext.TenantId,
                         MeetingId = meeting.Id,
                         UserId = userId,
+                        // Q25 — a command-only pre-accept for exactly one listed, eligible user; every other row stays Pending.
+                        InvitationResponse = command.PreAcceptedUserId == userId
+                            ? InvitationResponse.Accepted
+                            : InvitationResponse.Pending,
                         CreatedBy = _currentUser.ActorName
                     }, ct));
                 }
@@ -205,7 +235,7 @@ public sealed class CreateMeetingHandler : IRequestHandler<CreateMeetingCommand,
             : null;
 
         var dto = MeetingEligibility.ToDto(meeting, type.Name, attendees, [], delivery);
-        return Response<MeetingDto>.Success(dto, 201, command.CorrelationId);
+        return Response<MeetingDto>.Success(dto, isNew ? 201 : 200, command.CorrelationId);
     }
 }
 

@@ -180,11 +180,30 @@ public sealed class MeetingWriteAccessGuardSourceTests
         Assert.False(CreatesSystemOrigin(onlyText));
     }
 
+    [Fact]
+    public void A_target_typed_new_given_to_an_argument_named_SystemOrigin_counts_as_creating_the_marker()
+    {
+        var targetTyped = CSharpSyntaxTree.ParseText(
+            "class D { object M(System.Guid g, object r) => new CreateMeetingCommand(r, \"c\", SystemOrigin: new(g)); }");
+        var forwarded = CSharpSyntaxTree.ParseText(
+            "class E { object M(MeetingSystemOrigin received, object r) => new CreateMeetingCommand(r, \"c\", SystemOrigin: received); }");
+        var otherTargetTyped = CSharpSyntaxTree.ParseText(
+            "class F { object M(object r) => new Other(r, Settings: new()); }");
+
+        Assert.True(CreatesSystemOrigin(targetTyped));
+        Assert.False(CreatesSystemOrigin(forwarded));
+        Assert.False(CreatesSystemOrigin(otherTargetTyped));
+    }
+
     // ── the scan ─────────────────────────────────────────────────────────────────────────────────────────────
 
     private static bool CreatesSystemOrigin(SyntaxTree tree)
         => tree.GetRoot().DescendantNodes().OfType<ObjectCreationExpressionSyntax>()
-            .Any(creation => TypeSimpleName(creation.Type) == nameof(MeetingSystemOrigin));
+            .Any(creation => TypeSimpleName(creation.Type) == nameof(MeetingSystemOrigin))
+        // A target-typed new(...) given to an argument named SystemOrigin builds a marker too (P2 closes this gap).
+        || tree.GetRoot().DescendantNodes().OfType<ArgumentSyntax>()
+            .Where(argument => argument.NameColon?.Name.Identifier.ValueText == "SystemOrigin")
+            .Any(argument => argument.Expression.DescendantNodesAndSelf().OfType<ImplicitObjectCreationExpressionSyntax>().Any());
 
     private static string TypeSimpleName(TypeSyntax type) => type switch
     {

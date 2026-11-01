@@ -89,6 +89,9 @@
   <data name="ErrorConcurrencyConflict" xml:space="preserve"><value>تم تغيير هذا الاجتماع في هذه الأثناء؛ يرجى إعادة التحميل والمحاولة مرة أخرى.</value></data>
   <data name="ErrorSelfFollowUp" xml:space="preserve"><value>لا يمكن أن يكون الاجتماع متابعة لنفسه.</value></data>
   <data name="ErrorFollowUpNotFound" xml:space="preserve"><value>تعذر العثور على الاجتماع الذي يُعد هذا متابعة له.</value></data>
+  <data name="ErrorCreateConflict" xml:space="preserve"><value>تعذر إنشاء اجتماع بهذه البيانات.</value></data>
+  <data name="ErrorCreatorCannotView" xml:space="preserve"><value>لن تتمكن من رؤية هذا الاجتماع، لذلك لم يتم إنشاؤه. حدّد نفسك منظّمًا أو مشاركًا.</value></data>
+  <data name="ErrorFollowUpConflict" xml:space="preserve"><value>يوجد بالفعل اجتماع بهذه البيانات وهو ليس متابعة لهذا الاجتماع.</value></data>
   <data name="ErrorOrganizerInvalid" xml:space="preserve"><value>يجب أن يكون المنظّم مستخدم مستأجر نشطًا.</value></data>
   <data name="ErrorAttendeeNotEligible" xml:space="preserve"><value>لا يمكن دعوة هذا الشخص حاليًا.</value></data>
   <data name="ErrorAttendeeDuplicate" xml:space="preserve"><value>هذا الشخص مدعو بالفعل.</value></data>

@@ -64,6 +64,17 @@ public static class MeetingReasonCodes
     public const string FollowUpNotFound = "MEETING_FOLLOW_UP_NOT_FOUND";
     public const string OrganizerInvalid = "MEETING_ORGANIZER_INVALID";
 
+    // ── S28-10 — the create path ────────────────────────────────────────────────────────────────────────────
+
+    /// <summary>A create that matches a meeting the caller cannot view: one fixed body, so the answer reveals nothing.</summary>
+    public const string CreateConflict = "MEETING_CREATE_CONFLICT";
+
+    /// <summary>The creator would not be able to view the meeting they are creating.</summary>
+    public const string CreatorCannotView = "MEETING_CREATOR_CANNOT_VIEW";
+
+    /// <summary>A follow-up whose business key matches a meeting that is not a follow-up of this source (used from P3).</summary>
+    public const string FollowUpConflict = "MEETING_FOLLOW_UP_CONFLICT";
+
     public const string AttendeeNotEligible = "MEETING_ATTENDEE_NOT_ELIGIBLE";
     public const string AttendeeDuplicate = "MEETING_ATTENDEE_DUPLICATE";
     public const string AttendeeNotFound = "MEETING_ATTENDEE_NOT_FOUND";

@@ -89,6 +89,9 @@
   <data name="ErrorConcurrencyConflict" xml:space="preserve"><value>Это совещание было изменено в это время; обновите страницу и повторите попытку.</value></data>
   <data name="ErrorSelfFollowUp" xml:space="preserve"><value>Совещание не может быть продолжением самого себя.</value></data>
   <data name="ErrorFollowUpNotFound" xml:space="preserve"><value>Совещание, продолжением которого это является, не найдено.</value></data>
+  <data name="ErrorCreateConflict" xml:space="preserve"><value>Не удалось создать совещание с этими данными.</value></data>
+  <data name="ErrorCreatorCannotView" xml:space="preserve"><value>Вы не смогли бы видеть это совещание, поэтому оно не создано. Укажите себя организатором или участником.</value></data>
+  <data name="ErrorFollowUpConflict" xml:space="preserve"><value>Совещание с этими данными уже существует и не является продолжением этого совещания.</value></data>
   <data name="ErrorOrganizerInvalid" xml:space="preserve"><value>Организатором должен быть активный пользователь арендатора.</value></data>
   <data name="ErrorAttendeeNotEligible" xml:space="preserve"><value>Этого человека сейчас нельзя пригласить.</value></data>
   <data name="ErrorAttendeeDuplicate" xml:space="preserve"><value>Этот человек уже приглашён.</value></data>
