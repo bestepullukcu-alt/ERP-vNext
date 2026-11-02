@@ -571,9 +571,9 @@ public sealed class MeetingFollowUpCommandHandlerTests
         var (handler, mediator, links, agenda, _) = await WithExistingLinkAsync(
             TaskTestData.Other, targetExists, Guid.NewGuid(), "key-link-hidden");
         var linkRows = links.Items.Count;
-        var agendaRows = (await agenda.ListByMeetingIdAsync(Guid.Empty)).Count;
+        var agendaReadsBefore = agenda.Reads;
 
-        var response = await handler.Handle(RetryOf("key-link-hidden") with { }, CancellationToken.None);
+        var response = await handler.Handle(RetryOf("key-link-hidden"), CancellationToken.None);
 
         Assert.False(response.IsSuccessful);
         Assert.Equal(409, response.StatusCode);
@@ -582,7 +582,7 @@ public sealed class MeetingFollowUpCommandHandlerTests
         Assert.Null(response.Data);
         Assert.Equal(0, mediator.CreateMeetingCallCount);
         Assert.Equal(linkRows, links.Items.Count);
-        Assert.Equal(agendaRows, (await agenda.ListByMeetingIdAsync(Guid.Empty)).Count);
+        Assert.Equal(agendaReadsBefore, agenda.Reads);   // the agenda was not read at all before the target was judged
     }
 
     // ── S28-10 (review 03 F-24, 04 F-26, 05 F-32) — the 200 decision tree ───────────────────────────────────────────
@@ -719,7 +719,7 @@ public sealed class MeetingFollowUpCommandHandlerTests
         var openTask = Guid.NewGuid();
         var newMeetingId = Guid.NewGuid();
         var tasks = new FakeTaskItemRepository(MakeTask(openTask, "Açık", TaskLifecycle.Open));
-        var (handler, meetings, agenda, links, _) = Build(newMeetingId, tasks);
+        var (_, meetings, agenda, links, _) = Build(newMeetingId, tasks);
         SeedSourceMeeting(meetings);
         await SeedAgendaItem(agenda, (await SeedAgendaLink(links, openTask)).Id, sortOrder: 0);
         var failing = new ThrowingTryCreate(agenda);
@@ -733,7 +733,6 @@ public sealed class MeetingFollowUpCommandHandlerTests
             new ScheduleFollowUpMeetingCommand(SourceMeetingId, RequestWith(key: "key-order"), CorrelationId), CancellationToken.None));
 
         Assert.DoesNotContain(links.Items, l => l.LinkType == RecordLinkTypes.FollowUp);
-        Assert.NotNull(handler); // the plain handler is unused: only the failing one carries
     }
 
     /// <summary>A refused carried line (the unique index answered null) ends the call with 409 and no link.</summary>

@@ -35,6 +35,17 @@
     };
     const lifecycleLabel = (value) => t(LIFECYCLE_KEYS[value] || value);
 
+    /*
+     * S28-6 — the two placeholder codes the report answers with: a task the reader cannot read has the code in place of its
+     * title, a current meeting the reader cannot view has the other. They are shown as the sentence the resx holds (the
+     * server's export writes the same sentences); a raw code never reaches the cell. Same constant pattern as
+     * Meetings/form.js TASK_NOT_ACCESSIBLE.
+     */
+    const TASK_NOT_ACCESSIBLE = 'TASK_NOT_ACCESSIBLE';
+    const MEETING_NOT_ACCESSIBLE = 'MEETING_NOT_ACCESSIBLE';
+    const actionTitle = (title) => (title === TASK_NOT_ACCESSIBLE ? t('ActionTaskNotAccessible') : title);
+    const currentMeetingTitle = (title) => (title === MEETING_NOT_ACCESSIBLE ? t('ActionCurrentMeetingNotAccessible') : title);
+
     let actionsTable = null;
     let lastReport = null;
     let lastQuery = null;
@@ -117,11 +128,11 @@
         if (!jq?.fn?.DataTable) { return; }
 
         const rows = actions.map((a) => [
-            (a.isOverdue ? `<span class="badge bg-label-danger me-1">${esc(t('BadgeOverdue'))}</span>` : '') + esc(a.title),
+            (a.isOverdue ? `<span class="badge bg-label-danger me-1">${esc(t('BadgeOverdue'))}</span>` : '') + esc(actionTitle(a.title)),
             esc(lifecycleLabel(a.lifecycle)),
             a.dueAt ? esc(new Date(a.dueAt).toLocaleDateString(global.CurrentLanguage || undefined)) : '–',
             esc(a.originMeetingTitle),
-            esc(a.currentMeetingTitle)
+            esc(currentMeetingTitle(a.currentMeetingTitle))
         ]);
 
         if (actionsTable) {

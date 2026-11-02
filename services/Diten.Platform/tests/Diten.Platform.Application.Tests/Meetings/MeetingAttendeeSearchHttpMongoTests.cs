@@ -476,6 +476,16 @@ public sealed class MeetingAttendeeSearchHttpMongoTests : IClassFixture<ReplicaS
                     services.AddScoped<IMeetingTypeRepository, MeetingTypeRepository>();
                     services.AddScoped<IMeetingMinutesVersionRepository, MeetingMinutesVersionRepository>();
                     services.AddScoped<IMeetingSeriesRepository, MeetingSeriesRepository>();
+                    // S28-6 — the report reads tasks through MOD-0024's REAL read rule (data legs over these stores).
+                    services.AddScoped<ITaskWatcherRepository, TaskWatcherRepository>();
+                    services.AddSingleton<Diten.Platform.Application.Features.Tasks.Services.ITaskNotificationService>(
+                        new Diten.Platform.Application.Tests.Tasks.FakeTaskNotificationService());
+                    services.AddScoped<Diten.Platform.Application.Features.Tasks.Services.ITaskAssignmentScopeResolver,
+                        Diten.Platform.Application.Features.Tasks.Services.TaskAssignmentScopeResolver>();
+                    services.AddScoped<Diten.Platform.Application.Features.Tasks.Services.ITaskTeamResolver,
+                        Diten.Platform.Application.Features.Tasks.Services.TaskTeamResolver>();
+                    services.AddScoped<Diten.Platform.Application.Features.Tasks.Services.ITaskReadAccessPolicy,
+                        Diten.Platform.Application.Features.Tasks.Services.TaskReadAccessPolicy>();
 
                     // THE production name client; only AuthService behind it is played (per tenant, like the real one).
                     services.AddSingleton<IHttpClientFactory>(auth);

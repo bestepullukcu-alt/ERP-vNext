@@ -103,4 +103,6 @@
   <data name="ScopeScoped" xml:space="preserve"><value>我的会议</value></data>
   <data name="ErrorNoAccess" xml:space="preserve"><value>您无权访问此报告。</value></data>
   <data name="UnknownUser" xml:space="preserve"><value>未知用户</value></data>
+  <data name="ActionTaskNotAccessible" xml:space="preserve"><value>您无权访问的任务</value></data>
+  <data name="ActionCurrentMeetingNotAccessible" xml:space="preserve"><value>您无权访问的会议</value></data>
 </root>

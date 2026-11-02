@@ -54,7 +54,9 @@ const L10N = {
   BadgeOverdue: "Overdue", LifecycleOpen: "Open", LifecycleDone: "Done",
   ColActionTitle: "Action", ColActionLifecycle: "Status", ColActionDueAt: "Due",
   ColActionOrigin: "Origin meeting", ColActionCurrent: "Current meeting",
-  ScopeTenant: "Whole tenant", ScopeScoped: "Your meetings"
+  ScopeTenant: "Whole tenant", ScopeScoped: "Your meetings",
+  ActionTaskNotAccessible: "A task you do not have access to",
+  ActionCurrentMeetingNotAccessible: "A meeting you do not have access to"
 };
 
 const meetingRow = (overrides = {}) => Object.assign({
@@ -237,5 +239,55 @@ describe("MOD-0357 S12: the meeting report screen", () => {
     // state correctly rather than throwing, which is what AC5/UAS-001's own tests above already depend on.
     expect(document.getElementById("mrActionsCard").hidden).toBe(false);
     expect(document.getElementById("mrActionsSkeleton").hidden).toBe(true);
+  });
+
+  // ── S28-6 — the two placeholder codes are shown as sentences, never as codes ─────────────────────────────
+
+  /** A DataTable stand-in: keeps the rows the screen hands it, so the cells can be read. jQuery is deleted by `boot`. */
+  const installDataTableStub = () => {
+    const captured = { rows: [] };
+    const jq = () => ({
+      DataTable: (options) => {
+        captured.rows = options.data;
+        return { clear() {}, rows: { add() {} }, draw() {} };
+      },
+      trigger() {}   // the organizer and type selects are refreshed through jQuery after a report loads
+    });
+    jq.fn = { DataTable: true };
+    global.jQuery = jq;
+    return captured;
+  };
+
+  test("S28-6: a masked task and a current meeting the reader cannot view render as the two sentences, and no raw code", async () => {
+    const screen = boot();
+    const captured = installDataTableStub();
+    global.fetch = () => Promise.resolve({
+      ok: true, status: 200,
+      json: () => Promise.resolve(reportPayload({
+        actions: [actionRow({
+          title: "TASK_NOT_ACCESSIBLE", dueAt: null, assigneeUserId: null,
+          currentMeetingId: null, currentMeetingTitle: "MEETING_NOT_ACCESSIBLE"
+        })]
+      }))
+    });
+
+    await screen.loadReport();
+
+    const cells = captured.rows[0];
+    expect(cells[0]).toContain(L10N.ActionTaskNotAccessible);
+    expect(cells[4]).toBe(L10N.ActionCurrentMeetingNotAccessible);
+    expect(cells.join("|")).not.toContain("TASK_NOT_ACCESSIBLE");
+    expect(cells.join("|")).not.toContain("MEETING_NOT_ACCESSIBLE");
+  });
+
+  test("S28-6: a task and a current meeting the reader may see keep their own titles", async () => {
+    const screen = boot();
+    const captured = installDataTableStub();
+    global.fetch = () => Promise.resolve({ ok: true, status: 200, json: () => Promise.resolve(reportPayload()) });
+
+    await screen.loadReport();
+
+    expect(captured.rows[0][0]).toContain("Follow up with finance");
+    expect(captured.rows[0][4]).toBe("Q3 review");
   });
 });

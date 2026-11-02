@@ -38,6 +38,7 @@ using Microsoft.AspNetCore.TestHost;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Options;
 using Microsoft.IdentityModel.Tokens;
+using MongoDB.Bson;
 using MongoDB.Driver;
 
 namespace Diten.Platform.Application.Tests.Meetings;
@@ -168,6 +169,45 @@ internal sealed class MeetingAccessHttpMongoHost : IAsyncDisposable
                 services.AddScoped<IMeetingSeriesRepository, MeetingSeriesRepository>();
                 services.AddSingleton<IMeetingInviteMailer>(mail);
 
+                // P4 — what the write handlers beyond create/follow-up need, as production registers it: the Platform transaction
+                // (minutes publish and correction; the replica set the caller owns supports it) and MOD-0024's REAL read and write
+                // rules and create path (the task bridge). Only the data-scope source and the notification sender are doubles.
+                services.AddScoped<IPlatformTransactionExecutor>(_ => new PlatformTransactionExecutor(dbContext));
+                services.AddScoped<ITaskWatcherRepository, TaskWatcherRepository>();
+                services.AddSingleton<Diten.Platform.Application.Features.Tasks.Services.ITaskNotificationService>(
+                    new Diten.Platform.Application.Tests.Tasks.FakeTaskNotificationService());
+                services.AddScoped<Diten.Platform.Application.Features.Tasks.Services.ITaskAssignmentScopeResolver,
+                    Diten.Platform.Application.Features.Tasks.Services.TaskAssignmentScopeResolver>();
+                services.AddScoped<Diten.Platform.Application.Features.Tasks.Services.ITaskTeamResolver,
+                    Diten.Platform.Application.Features.Tasks.Services.TaskTeamResolver>();
+                services.AddScoped<Diten.Platform.Application.Features.Tasks.Services.ITaskReadAccessPolicy,
+                    Diten.Platform.Application.Features.Tasks.Services.TaskReadAccessPolicy>();
+                services.AddScoped<Diten.Platform.Application.Features.Tasks.Services.ITaskWriteGate,
+                    Diten.Platform.Application.Features.Tasks.Services.TaskWriteGate>();
+                services.AddScoped<ITaskTypeRepository, TaskTypeRepository>();
+                services.AddScoped<ITaskFieldDefinitionRepository, TaskFieldDefinitionRepository>();
+                services.AddScoped<ITaskDependencyRepository, TaskDependencyRepository>();
+                services.AddScoped<IChecklistRunRepository, ChecklistRunRepository>();
+                services.AddScoped<ITaskAttachmentRepository, TaskAttachmentRepository>();
+                // The minutes path ends in the time-entry observers; their sender and recipients are silent doubles here.
+                services.AddSingleton<Diten.Platform.Application.Contracts.ITaskNotificationRecipientResolver>(new SilentRecipients());
+                services.AddSingleton<Diten.Platform.Application.Features.Notifications.Services.INotificationEventDispatchAdapter>(new SilentDispatch());
+                services.AddSingleton(TimeProvider.System);
+                services.AddScoped<Diten.Platform.Application.Features.TimeEntry.Services.ITimeEntryLinks, TimeEntryLinks>();
+                // Whatever repository a handler or an observer on the minutes path asks for and is not named above: the production
+                // implementation of the same name (IFooRepository -> FooRepository), without overriding what is registered.
+                foreach (var contract in typeof(IMeetingRepository).Assembly.GetTypes().Where(t =>
+                             t.IsInterface && t.Namespace == "Diten.Platform.Domain.Repositories" && t.Name.EndsWith("Repository", StringComparison.Ordinal)))
+                {
+                    var implementation = typeof(MeetingRepository).Assembly.GetTypes().FirstOrDefault(t =>
+                        t.IsClass && !t.IsAbstract && t.Name == contract.Name[1..] && contract.IsAssignableFrom(t));
+                    if (implementation is not null)
+                    {
+                        Microsoft.Extensions.DependencyInjection.Extensions.ServiceCollectionDescriptorExtensions.TryAddScoped(
+                            services, contract, implementation);
+                    }
+                }
+
                 services.AddSingleton<IHttpClientFactory>(auth);
                 services.AddSingleton<IOptions<AuthServiceOptions>>(Options.Create(new AuthServiceOptions
                 {
@@ -240,13 +280,16 @@ internal sealed class MeetingAccessHttpMongoHost : IAsyncDisposable
 
     // ── requests ────────────────────────────────────────────────────────────────────────────────────────
 
-    /// <summary>One request as <paramref name="userId"/>, with exactly <paramref name="permissions"/> (plus read-all when asked).</summary>
+    /// <summary>One request as <paramref name="userId"/>, with exactly <paramref name="permissions"/> (plus read-all when asked).
+    /// P4: <paramref name="tenant"/> puts the token in another tenant, <paramref name="actorType"/> makes it a platform
+    /// actor's (the tenant route answers those 403 before the controller, K-21).</summary>
     public async Task<Result> SendAsync(
         HttpMethod method, string path, object? body, Guid userId, IEnumerable<string>? permissions = null,
-        bool readAll = false, string? correlationId = null)
+        bool readAll = false, string? correlationId = null, Guid? tenant = null, string actorType = "tenant_user")
     {
         using var client = _server.CreateClient();
-        client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", Token(userId, permissions ?? CreateKeys, readAll));
+        client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue(
+            "Bearer", Token(userId, permissions ?? CreateKeys, readAll, tenant ?? Tenant, actorType));
         using var request = new HttpRequestMessage(method, path);
         if (correlationId is not null)
         {
@@ -324,6 +367,30 @@ internal sealed class MeetingAccessHttpMongoHost : IAsyncDisposable
         }
 
         return counts;
+    }
+
+    /// <summary>P4 — everything a write could touch, as one text: the documents of every collection a meeting write reaches,
+    /// sorted by id. Two equal snapshots mean no document was added, removed or changed (a version bump included).</summary>
+    public async Task<string> SnapshotAsync()
+    {
+        var text = new StringBuilder();
+        foreach (var name in new[]
+        {
+            PlatformCollections.MeetingMeetings, PlatformCollections.MeetingAttendees, PlatformCollections.MeetingAgendaItems,
+            PlatformCollections.MeetingMinutesVersions, PlatformCollections.MeetingRecordLinks, PlatformCollections.TaskItems,
+            PlatformCollections.MeetingSeries
+        })
+        {
+            var documents = await Database.GetCollection<MongoDB.Bson.BsonDocument>(name)
+                .Find(MongoDB.Bson.BsonDocument.Parse("{}")).ToListAsync();
+            text.Append(name).Append('=');
+            foreach (var document in documents.OrderBy(d => d["_id"].ToString(), StringComparer.Ordinal))
+            {
+                text.Append(document.ToJson()).Append('\n');
+            }
+        }
+
+        return text.ToString();
     }
 
     public Task<List<Meeting>> MeetingsAsync()
@@ -437,14 +504,14 @@ internal sealed class MeetingAccessHttpMongoHost : IAsyncDisposable
 
     // ── plumbing ────────────────────────────────────────────────────────────────────────────────────────
 
-    private static string Token(Guid userId, IEnumerable<string> permissions, bool readAll) =>
+    private static string Token(Guid userId, IEnumerable<string> permissions, bool readAll, Guid tenant, string actorType) =>
         new JwtSecurityTokenHandler().WriteToken(new JwtSecurityToken(
             Issuer, Audience,
             new[]
             {
                 new Claim(JwtRegisteredClaimNames.Sub, userId.ToString()),
-                new Claim("actor_type", "tenant_user"),
-                new Claim("tenant_id", Tenant.ToString())
+                new Claim("actor_type", actorType),
+                new Claim("tenant_id", tenant.ToString())
             }
             .Concat(permissions.Select(p => new Claim("permission", p)))
             .Concat(readAll ? [new Claim("permission", MeetingPermissions.ReadAll)] : Array.Empty<Claim>()),
@@ -505,6 +572,20 @@ internal sealed class MeetingAccessHttpMongoHost : IAsyncDisposable
         public Task<IReadOnlyList<AgendaItem>> ListByMeetingIdAsync(Guid meetingId, CancellationToken ct = default) => inner.ListByMeetingIdAsync(meetingId, ct);
         public Task<bool> UpdateAsync(AgendaItem item, int expectedVersion, CancellationToken ct = default) => inner.UpdateAsync(item, expectedVersion, ct);
         public Task DeleteAsync(Guid id, CancellationToken ct = default) => inner.DeleteAsync(id, ct);
+    }
+
+    private sealed class SilentRecipients : Diten.Platform.Application.Contracts.ITaskNotificationRecipientResolver
+    {
+        public Task<IReadOnlyList<Diten.Platform.Application.Contracts.TaskNotificationRecipient>> ResolveAsync(
+            IReadOnlyCollection<Guid> userIds, CancellationToken ct = default)
+            => Task.FromResult<IReadOnlyList<Diten.Platform.Application.Contracts.TaskNotificationRecipient>>([]);
+    }
+
+    private sealed class SilentDispatch : Diten.Platform.Application.Features.Notifications.Services.INotificationEventDispatchAdapter
+    {
+        public Task<Diten.Platform.Application.Common.Response<Diten.Platform.Application.Features.Notifications.NotificationDispatchDto>> DispatchByEventCodeAsync(
+            Diten.Platform.Application.Features.Notifications.Services.NotificationEventDispatchRequest request, CancellationToken ct = default)
+            => Task.FromResult(Diten.Platform.Application.Common.Response<Diten.Platform.Application.Features.Notifications.NotificationDispatchDto>.Success());
     }
 
     private sealed class OnlyControllers(params Type[] controllers) : ControllerFeatureProvider

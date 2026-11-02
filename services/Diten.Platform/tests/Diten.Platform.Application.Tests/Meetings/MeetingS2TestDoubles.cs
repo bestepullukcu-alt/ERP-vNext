@@ -103,13 +103,24 @@ internal sealed class FakeMeetingAttendeeRepository : IMeetingAttendeeRepository
         return Task.FromResult(attendee);
     }
 
+    /// <summary>How many times each read shape was asked (S28-7: one batch, never one read per meeting).</summary>
+    public int SingleMeetingReads { get; private set; }
+
+    public int BatchReads { get; private set; }
+
     public Task<IReadOnlyList<MeetingAttendee>> ListByMeetingIdAsync(Guid meetingId, CancellationToken ct = default)
-        => Task.FromResult<IReadOnlyList<MeetingAttendee>>(
+    {
+        SingleMeetingReads++;
+        return Task.FromResult<IReadOnlyList<MeetingAttendee>>(
             _items.Where(x => x.TenantId == Tenant && !x.IsDeleted && x.MeetingId == meetingId).ToList());
+    }
 
     public Task<IReadOnlyList<MeetingAttendee>> ListByMeetingIdsAsync(IReadOnlyCollection<Guid> meetingIds, CancellationToken ct = default)
-        => Task.FromResult<IReadOnlyList<MeetingAttendee>>(
+    {
+        BatchReads++;
+        return Task.FromResult<IReadOnlyList<MeetingAttendee>>(
             _items.Where(x => x.TenantId == Tenant && !x.IsDeleted && meetingIds.Contains(x.MeetingId)).ToList());
+    }
 
     public Task<MeetingAttendee?> FindAsync(Guid meetingId, Guid userId, CancellationToken ct = default)
         => Task.FromResult(_items.FirstOrDefault(
@@ -267,13 +278,23 @@ internal sealed class FakeAgendaItemRepository : IAgendaItemRepository
     /// so this never answers null.</summary>
     public async Task<AgendaItem?> TryCreateAsync(AgendaItem item, CancellationToken ct = default) => await CreateAsync(item, ct);
 
+    /// <summary>P4 — how many times the store was READ (by id or by meeting): a handler that must not read the agenda yet
+    /// leaves this where it was.</summary>
+    public int Reads { get; private set; }
+
     public Task<AgendaItem?> GetByIdAsync(Guid id, CancellationToken ct = default)
-        => Task.FromResult(_items.FirstOrDefault(x => x.Id == id && x.TenantId == Tenant && !x.IsDeleted));
+    {
+        Reads++;
+        return Task.FromResult(_items.FirstOrDefault(x => x.Id == id && x.TenantId == Tenant && !x.IsDeleted));
+    }
 
     public Task<IReadOnlyList<AgendaItem>> ListByMeetingIdAsync(Guid meetingId, CancellationToken ct = default)
-        => Task.FromResult<IReadOnlyList<AgendaItem>>(
+    {
+        Reads++;
+        return Task.FromResult<IReadOnlyList<AgendaItem>>(
             _items.Where(x => x.TenantId == Tenant && !x.IsDeleted && x.MeetingId == meetingId)
                 .OrderBy(x => x.SortOrder).ToList());
+    }
 
     /// <summary>BL-533 — the real store's read-version rule and its whole-document replace: the line in hand, read at
     /// <paramref name="expectedVersion"/>, becomes the stored line (its link included); a refusal leaves it untouched.</summary>

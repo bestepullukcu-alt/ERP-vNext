@@ -24,8 +24,7 @@ namespace Diten.Platform.Application.Tests.Meetings;
 /// when it holds (a) an argument named <c>Name:</c>, (b) an assignment to a member named <c>Name</c> in an object
 /// initializer or a <c>with</c> expression, or (c) an explicit <c>new CreateMeetingCommand(…)</c> with more than two
 /// positional arguments (so the trailing optional parameters can be passed only by name). <c>RequireCreatorCanView</c>:
-/// exactly one file, the follow-up scheduler. <c>PreAcceptedUserId</c>: exactly one file too, the same one (K-15); P3
-/// tightens it to exactly one. A target-typed <c>new(…)</c> of the command is not found by a syntax scan, so production code
+/// exactly one file, the follow-up scheduler. <c>PreAcceptedUserId</c>: exactly one file too, the same one (K-15). A target-typed <c>new(…)</c> of the command is not found by a syntax scan, so production code
 /// keeps the explicit form (and a row below proves the scan counts the explicit forms).</para>
 /// </summary>
 public sealed class MeetingCreateCommandGuardTests
@@ -119,7 +118,7 @@ public sealed class MeetingCreateCommandGuardTests
     [Fact]
     public void PreAcceptedUserId_is_set_in_exactly_one_file_the_follow_up_scheduler()
     {
-        // P3 (K-15): the scheduler sends it (Q25); no other production file may.
+        // K-15: the scheduler sends it (Q25); no other production file may.
         Assert.Equal([FollowUpHandlersFile], FilesSetting(PreAcceptedUserId));
     }
 
