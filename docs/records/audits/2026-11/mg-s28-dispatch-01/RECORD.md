@@ -38,3 +38,6 @@
 ## P4
 
 - Talimat v1.0 özeti `73c478cd`, taban d5a6acae8. Sayım şartı K-14 gereği çıkarıldı; proje ve mimari kademe taban parmak iziyle karşılaştırılır; P3 doğrulamasının test açıkları eklendi. İnceleme ve kapı sırası bekleniyor.
+- P4 v1.1: sahip sözü «onayla (Önerilen)», 2026-11-01. Talimat özeti `3e3ac0e3`, taban d5a6acae8. Model · Effort istenen: Sonnet 5.5 · high.
+- PQG: geçti · rapor docs/records/audits/2026-11/mg-s28-dispatch-01/PQG-S28-P4.txt · sha256 d359b6a6f8a7251a98346b827f47ee16f1e61f95e66a7a39b2d6a07fe9381f60 · kapı sırası Yönetici'den, tek koşu.
+- HIGH inceleme: docs/records/reviews/MOD-0357/prompts/MG-MEET-S28-P4-v1.1-inceleme-01.md@9b7a36c218e95c153d4f24345e30b76b9ffe03c5; v1.0 turu 1 engel verdi (platform aktörü, K-21), v1.1'de kapandı; kritik 0, engelleyici 0. K-21 ve gizli toplantı parçasına etkisi sahibe bildirildi.
