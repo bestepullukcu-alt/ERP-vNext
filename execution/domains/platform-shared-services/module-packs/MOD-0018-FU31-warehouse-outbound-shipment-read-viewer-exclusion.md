@@ -6,7 +6,7 @@ service: Diten.AuthService
 shell: none
 golden_reference: none
 entity_base: EntityBase
-status: draft
+status: ready-for-dev
 owner: auth-owner
 branch: chore/ct/auth-ct-01
 started: 2026-11-11
@@ -18,7 +18,10 @@ consumer_module: MOD-0178
 
 # MOD-0018-FU31 — Warehouse Outbound Shipment Read Viewer Exclusion
 
-> **Taslak. Kod izni değildir.** Bu paket izin kataloğu, rol, hak, rol üyeliği, hak eşitlemesi, token, manifest, gezinme,
+> **`status: ready-for-dev` yalnız inceleme içindir, kod izni değildir.** Bu alan yalnız bağımsız inceleme ZIP'inin kurulmasını
+> sağlar; kod için CT-APR-01 onay satırı şarttır (`python3 scripts/pack_approval.py check <paket>` onaylı, çıkış 0).
+>
+> **Kod izni değildir.** Bu paket izin kataloğu, rol, hak, rol üyeliği, hak eşitlemesi, token, manifest, gezinme,
 > yapılandırma ya da kiracı verisi değiştirmez. Onay satırı yok. Kod üç şart birlikte sağlanınca yazılır: (1) bu paket
 > `approved` / `ready-for-dev` ve CT-APR-01 onay satırı main'de; (2) Açık kararlar K-1, K-2, K-3, K-4 ve K-5 kapalı; (3) kayıt
 > satırı `MOD-0018-FU31` main'de (K-10). `branch` alanı paket metninin dalıdır. Kod dalı dilimde ayrıca açılır (öneri
