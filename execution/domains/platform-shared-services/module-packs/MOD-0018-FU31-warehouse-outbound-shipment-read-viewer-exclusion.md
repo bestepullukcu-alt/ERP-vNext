@@ -23,13 +23,20 @@ consumer_module: MOD-0178
 >
 > **Kod izni değildir.** Bu paket izin kataloğu, rol, hak, rol üyeliği, hak eşitlemesi, token, manifest, gezinme,
 > yapılandırma ya da kiracı verisi değiştirmez. Onay satırı yok. Kod üç şart birlikte sağlanınca yazılır: (1) bu paket
-> `approved` / `ready-for-dev` ve CT-APR-01 onay satırı main'de; (2) Açık kararlar K-1, K-2, K-3, K-4, K-5, K-14, K-15 ve K-17
-> kapalı; (3) kayıt satırı `MOD-0018-FU31` main'de (K-10). `branch` alanı paket metninin dalıdır. Kod dalı dilimde ayrıca açılır
+> `approved` / `ready-for-dev` ve CT-APR-01 onay satırı main'de; (2) Açık kararlar K-2, K-3, K-4, K-5, K-14, K-15, K-17 ve K-18
+> kapalı (K-1 kapandı); (3) kayıt satırı `MOD-0018-FU31` main'de (K-10). `branch` alanı paket metninin dalıdır. Kod dalı dilimde ayrıca açılır
 > (öneri `feature/pss/mod-0018-fu31-warehouse-outbound-viewer-exclusion`).
 >
 > **Revizyon 2 (2026-11-11).** Birinci bağımsız inceleme `UYGUN DEĞİL` (2 ENGEL, 4 ORTA, 4 DÜŞÜK;
 > `docs/records/reviews/MOD-0018-FU31/2026-11-11-ce8c53973.md`, hedef sha256 `cb46b3ee…9d77`). Bulguların nasıl kapandığı
 > Implementation Notes "İnceleme 1 bulgularının kapanışı" tablosundadır.
+>
+> **Revizyon 3 (2026-11-11, HEAD `0714c1612`).** (1) K-1 kapandı: MOD-0178 sahibi üç depo rolünün modül hakkı gelen her
+> kiracıda, var olanlar dahil, hibe profiliyle kurulmasını beş şartla onayladı
+> (`docs/records/decisions/2026-11/mod-0018-fu31-decisions-01.md`, karar 1). Her şart kendi sabotajıyla bir kabul ölçütüdür
+> (Runtime Constraints "K-1 beş şartı"; AC-9, AC-26…AC-29). (2) Son bakış (ikinci tur, `KOŞULLU`, 0 ENGEL;
+> `docs/records/reviews/MOD-0018-FU31/2026-11-11-337eb0305.md`, hedef sha256 `06307e43…c4d0`) bulguları R2-1…R2-3 işlendi
+> (Implementation Notes "Son bakış bulgularının kapanışı").
 >
 > **Kaynak ve XMC-001.** İş MOD-0178'den gelir (Putaway / Picking / Packing, domain `supply-chain-execution`, servis
 > `Diten.InventoryService`). MOD-0178 r25 onaylıdır: `execution/approvals/approvals.tsv` satır 62 (bu dal ve origin/main aynı),
@@ -82,6 +89,7 @@ ne olursa olsun, gerçek erişimdir.
 | d | Kişisel veri anahtarı Viewer'a hiçbir modül eşitlemesinden gitmez (yol 3) | DL-1 |
 | e | Depo hatası aynı kiracıdaki öbür modüllerin verilmesini ve geri alınmasını durdurmaz | DL-1 |
 | f | 3 rolün görünen adı ve açıklaması 7 dilde; Rol izinleri, Kullanıcı rolleri ve Roller ekranlarında | DL-1 |
+| h | K-1 beş şartı: roller yalnız hakkı olan kiracıda; aynı adlı özel role dokunulmaz; kullanıcı ataması yok; her rol kurulumu ve izin değişikliği yerel ve merkezi denetim kaydına düşer; tekrar ve eşzamanlı koşuda kopya yok | DL-1 |
 | g | Viewer geri alma koşucusu: `BaselineGrantRetraction` Viewer'a ve tek anahtara genelleşir; `System` (ve K-5 (c) ile `Module` + `putaway-picking-packing`) kaynaklı Viewer satırı soft delete, önce denetim satırı; Off / DryRun / Apply, varsayılan Off (yol 1 ve 2'nin eski satırları) | DL-2 |
 
 **Kullanıcı:** Kiracı yöneticisi, depo modülü hakkı açılınca üç hazır rolü rol ekranlarında kendi dilinde, açıklamasıyla görür ve
@@ -127,6 +135,7 @@ görmez. Yönetici bu anahtarı istediği başka bir role elle bağlayabilir.
 | Admin / Viewer depo varsayılanı | Auth hak profili | Admin: beyan edilen bütün anahtarlar; Viewer: `read` eylemli olanlar eksi `warehouse.outbound-shipments.read` |
 | Modül kaynaklı haklar | Auth | Kiracı sınırlı; `GrantSource = Module`; `SourceModuleCode = putaway-picking-packing` |
 | Viewer geri alma tanımı `Q10aViewerOutboundReadRetraction` (yeni) | Auth `Domain/Authorization` | Rol `Viewer`, tek anahtar, ilke "her zaman geri al"; kaynak `System` (K-5 (c) ile `Module` + `putaway-picking-packing`); `Manual` asla |
+| Depo profili denetim satırları | Auth `authAuditLogs` + Platform merkezi denetim günlüğü (`IRoleAuditRecorder`) | Her rol yaratımı ve her eklenen / silinen depo izni için bir satır; yalnız bu çağrının gerçekten yaptığı değişiklik için (tek kazanan); tekrar koşuda yeni satır yok |
 | 3 `RoleName_{RoleName}` ve 3 `RoleDescription_{RoleName}` kaynak anahtarı × 7 dil | Web `SharedResource` | İngilizce dışı değer `en` ile aynı olamaz |
 
 **Yazma komutu yok. Sorgu, uç, DTO, ön yüz rotası yok.** Yeni kalıcı varlık yok. Mevcut `Permission`, `Role`, `RolePermission`,
@@ -167,7 +176,14 @@ Bu planlama görevi yalnız bu paketi yazar. Sonraki, ayrı onaylı teslim aşa�
   önce katalog okuması + daraltma adımı; tanımlayıcı denetimi (`:179-184`, `:221-228`, `:252`); `GrantPermissionsToRolesAsync`
   profil dalı (`:303-336`); `RevokeModuleAsync` sırası (`:383-426`); `SyncTenantModulesAsync` hata biriktirme (`:443-466`);
   `SelectForRole` Viewer dalı (`:576-578`); `ReconcileSpecialProfilesAsync` Viewer planı (`:666-674`) ve depo planı;
-  `ResolveDedicatedRolesAsync` şablon listesi modüle sınırlı (`:804-835`); `IsCompositeSpecialModule` (`:922-926`).
+  `ResolveDedicatedRolesAsync` şablon listesi modüle sınırlı (`:804-835`); `IsCompositeSpecialModule` (`:922-926`); kurucuya
+  `IRoleAuditRecorder` (`:118-130`); depo yolunda rol yaratımı `CreateSystemRoleIfMissingAsync` ile, silme `TryRemoveByIdAsync` ile;
+  eşzamanlı eklemede `DuplicateRolePermissionException` "zaten var" sayılır (K-1 şart 4 ve 5).
+- `services/Diten.AuthService/src/Diten.AuthService.Application/Common/Interfaces/IRolePermissionRepository.cs` — yalnız ekleme:
+  `Task<bool> TryRemoveByIdAsync(Guid id, Guid tenantId, CancellationToken ct)`; varsayılan gövde `NotSupportedException`
+  (`IRoleRepository.cs:19-20` deseni), böylece bu üyeyi kullanmayan sahte depolar değişmez.
+- `services/Diten.AuthService/src/Diten.AuthService.Persistence/Repositories/RolePermissionRepository.cs` — `TryRemoveByIdAsync`:
+  `Id + TenantId` süzgeçli `DeleteOneAsync`, `DeletedCount == 1` döner (`RemoveByIdAsync` `:102-109` deseni). Mevcut üyeler değişmez.
 
 **DL-1 — Auth testleri:**
 
@@ -178,12 +194,18 @@ Bu planlama görevi yalnız bu paketi yazar. Sonraki, ayrı onaylı teslim aşa�
   **yeni**; sabit veritabanı `diten_auth_fu31_itest`; ayrı sahipli loopback Mongo; uygulama portu 27017 yasak (FU20 deseni
   `ProductAbbreviationPermissionOnboardingMongoTests.cs:22`, `:202-212`).
 - `services/Diten.AuthService/tests/Diten.AuthService.Application.Tests/Operational/ProductIdentityEntitlementReconciliationCommandContractTests.cs`
-  — yazıcı envanteri satırı `:414` (`_rolePermissions.RemoveByIdAsync|2`). Daraltma adımı yeni bir silme çağrısıysa sayı ölçülen
-  değere (beklenen 3) çekilir ve satırın üstüne gerekçe yorumu yazılır. `:413` ve `:415` değişmez. `AddPersistence` parmak izi
-  (`:682`) değişmez (Runtime Constraints).
+  — yazıcı envanteri (Runtime Constraints "Mimari sabit testler"): `EntitlementPermissionSyncService.cs` için yeni satırlar
+  `IRolePermissionRepository|_rolePermissions.TryRemoveByIdAsync|n` ve `IRoleRepository|_roles.CreateSystemRoleIfMissingAsync|1`;
+  `RolePermissionRepository.cs|RolePermission|Collection.DeleteOneAsync|2` → 3 (`:503`); `:413-415` kod anında ölçülen değerle.
+  Her değişen satırın üstüne gerekçe yorumu. Yeni test: `EntitlementPermissionSyncService.cs` ve profil dosyası için envanterde
+  `UserRole` / `IUserRoleRepository` satırı **yok** (K-1 şart 3). `AddPersistence` parmak izi (`:682`) değişmez.
+- Kurucu imzası değiştiği için yalnız `new EntitlementPermissionSyncService(` çağrısı güncellenen beş test yeri (mekanik):
+  `Roles/EntitlementPermissionSyncServiceTests.cs:2202`, `:2232`; `Roles/ProductAbbreviationPermissionOnboardingMongoTests.cs:39`;
+  `Roles/ProductLegalEntityScopePermissionOnboardingMongoTests.cs:46`; `Roles/ProductIdentityLifecyclePermissionOnboardingMongoTests.cs:42`.
+- `services/Diten.AuthService/tests/Diten.AuthService.Application.Tests/Roles/EntitlementSyncConsumerTests.cs` — K-1 şart 1 testleri
+  (hak listesinde depo yok → rol yok).
 - Salt okunur gerileme: `ProductAbbreviationEntitlementGrantProfileTests.cs`, `ProductLegalEntityScopeEntitlementGrantProfileTests.cs`,
-  `ProductIdentityLifecycleEntitlementGrantProfileTests.cs`, üç `*PermissionOnboardingMongoTests.cs`, `EntitlementSyncConsumerTests.cs`,
-  `RoleProvisioningServiceTests.cs` (hepsi `services/Diten.AuthService/tests/Diten.AuthService.Application.Tests/Roles/`).
+  `ProductIdentityLifecycleEntitlementGrantProfileTests.cs`, `RoleProvisioningServiceTests.cs` (hepsi `services/Diten.AuthService/tests/Diten.AuthService.Application.Tests/Roles/`).
 
 **DL-1 — Web (rol adı ve açıklaması; FU30 / FU27 D79/9 deseni):**
 
@@ -203,13 +225,17 @@ Bu planlama görevi yalnız bu paketi yazar. Sonraki, ayrı onaylı teslim aşa�
 **DL-2 — Auth üretim kodu (Viewer geri alma koşucusu):**
 
 - `services/Diten.AuthService/src/Diten.AuthService.Domain/Authorization/BaselineGrantRetraction.cs` — `Definition`'a hedef rol adı
-  (varsayılan `Admin`), ilke (`EntitlementAware` varsayılan / `AlwaysRevoke`) ve kaynak kümesi; `Plan` ilkeye göre. Q358 ve G7
-  tanımlarının davranışı değişmez.
+  (varsayılan `Admin`), ilke (`EntitlementAware` varsayılan / `AlwaysRevoke`) ve kaynak kümesi (`System` ve isteğe bağlı
+  `Module` + kaynak modül kodu); `Grant` kaydına `SourceModuleCode` (`:46`); `Plan` adayları ilkeye ve **kaynak modül koduna göre**
+  süzer (`:66-69`; son bakış R2-1). Q358 ve G7 tanımlarının davranışı değişmez.
 - `services/Diten.AuthService/src/Diten.AuthService.Domain/Authorization/Q10aViewerOutboundReadRetraction.cs` — **yeni**; tanım
   (ad `q10a`, ayar `Q10aViewerRetraction:Mode`, denetim kaynağı `q10a-viewer-outbound-read-retraction`, karar dosyası K-17).
 - `services/Diten.AuthService/src/Diten.AuthService.Persistence/Seed/Q358ShipmentGrantRetractionRunner.cs` — rol süzgeci tanımdan
-  (`:74-80`); `AlwaysRevoke`'ta hak okuması yok (`:114-123`); koşullu güncelleme süzgeci tanımın kaynak kümesinden (`:140-144`);
-  denetim satırındaki rol adı tanımdan (`:196`). **Yeni yazma çağrısı eklenmez** (envanter `:380-382` değişmez).
+  (`:74-80`); `Grant` kurulumu `SourceModuleCode`'u taşır (`:91`); kiracı atlama koşulu "System satırı yok" yerine "tanımın adayı
+  yok" olur, böylece yalnız `Module` adayı olan kiracı da işlenir (`:111`; R2-2); `AlwaysRevoke`'ta hak okuması yok (`:114-123`);
+  koşullu güncelleme süzgeci tanımın kaynak kümesinden ve kaynak modül kodundan (`:140-144`); denetim satırında rol adı tanımdan
+  (`:196`) ve `before.grantSource` / `before.sourceModuleCode` satırın gerçek kaynağından (`:200`; bugün hep `System`; R2-2).
+  **Yeni yazma çağrısı eklenmez** (envanter `:380-382` değişmez). Parmak izi etkisi yok: `AddPersistence` bu dosyayı içermez.
 - `services/Diten.AuthService/src/Diten.AuthService.Infrastructure/Authorization/Q358ShipmentGrantRetractionHostedService.cs` —
   `Definitions` listesine üçüncü tanım (`:24-25`); özet günlüğünde rol adı tanımdan (`:45-48`).
 - DI: değişiklik yok. Barındırılan servis zaten `services/Diten.AuthService/src/Diten.AuthService.Infrastructure/DependencyInjection.cs:90`'da
@@ -345,6 +371,25 @@ fırlatmasını sabitleyen test yok (`EntitlementPermissionSyncServiceTests.cs`'
   taşımaz. Sayılar teslim kaydına (dev) ya da operasyon kaydına (staging, prod) yazılır. `Apply` her ortamda ayrı sahip kararıdır;
   Production'da Production kapısı ayrıca gerekir. Koşudan sonra ayar kaldırılır (`Off`).
 
+**K-1 beş şartı (kod tasarımı; karar kaydı `docs/records/decisions/2026-11/mod-0018-fu31-decisions-01.md`).**
+
+| Şart | Bugünkü kod (ölçüm) | Bu paketin tasarımı (tek öneri) | Kabul |
+|---|---|---|---|
+| 1. Roller yalnız `PUTAWAY-PICKING-PACKING` hakkı olan kiracıda | Profil yalnız eşitleme bir modülü verirken koşar. Tüketici modülü yalnız kesin okumada listede varsa verir (`EntitlementSyncConsumer.cs:153-166`), listede yoksa geri alır (`:157-162`), okuma kesin değilse hiçbir şey yapmaz (`:100-108`). `SyncTenantModulesWithKeysAsync` yalnız hak listesini dolaşır (`EntitlementPermissionSyncService.cs:488-506`) | Ayrılmış rol yalnız depo **verme** yolunda (`createMissing: true`) yaratılır. Daraltma adımı, `RevokeModuleAsync` ve DL-2 koşucusu rol yaratmaz (`createMissing: false`) | AC-26 |
+| 2. Aynı adlı kendi rolü varsa üzerine yazılmaz | `ResolveDedicatedRolesAsync` sistem dışı aynı adlı rolde hata verir (`:828-832`, `:857-861`); `CreateSystemRoleIfMissingAsync` var olan rolü yalnız bulur, alanlarını değiştirmez (`RoleRepository.cs:89-121`, yalnız `SetOnInsert`); `uq_roles_tenant_name_active` ikinci etkin aynı adlı rolü engeller (`MongoDbIndexConfigurations.cs:135-142`) | Özel rolün adı, görünen adı, açıklaması ve izin satırları değişmez; ona izin yazılmaz; Admin / Viewer planı ve daraltma yine uygulanır (F-2) | AC-9 (genişletildi), AC-21, AC-22 |
+| 3. Kullanıcı ataması yok | Eşitleme servisinin kurucusunda `IUserRoleRepository` yok (`:118-130`); yazıcı envanterinde bu dosya için `UserRole` satırı yok (`ProductIdentityEntitlementReconciliationCommandContractTests.cs:413-415`; kullanıcı-rol yazıcıları yalnız `:365`, `:367`, `:398`, `:419-420`, `:439`, `:461`, `:469`) | Değişmez; yeni envanter iddiası ve gerçek Mongo `userRoles` sayımı bunu sabitler | AC-27 |
+| 4. Her kurulum merkezi denetim kaydına düşer | Eşitleme hiçbir denetim satırı yazmaz (kurucu yazıcı almaz). Rol komutları `IRoleAuditRecorder` kullanır: önce yerel `authAuditLogs` (`RoleAuditRecorder.cs:31-36`, `RbacAuditRecorder.cs:28-41`), sonra Platform merkezi günlüğü (`PlatformAuditForwarder.cs:52-110`, `POST /api/internal/audit/append`; olay → işlem eşlemesi `RoleAuditEvents.cs:37-44`) | Depo yolunda eşitleme `IRoleAuditRecorder.RecordAsync`'i çağırır: rol bu çağrıda yaratıldıysa `role_created`; izin bu çağrıda eklendiyse `role_permission_granted`; bu çağrıda silindiyse `role_permission_revoked` (daraltma dahil). Üst veri: `permissionKey`, `roleName`, `grantSource = Module`, `sourceModuleCode`, `trigger = entitlement-sync`. Aktör sistemdir (istek yok → `ActorSystem`, `PlatformAuditForwarder.cs:141-152`). İki yazım da en iyi çabadır: hata izin değişikliğini geri almaz, günlüğe yazılır (K-18) | AC-28 |
+| 5. Tekrar koşuda kopya yok | Rol: `uq_roles_tenant_name_active`; izin: `(RoleId, PermissionId, TenantId)` benzersiz dizini (`MongoDbIndexConfigurations.cs:166`); eşzamanlı ekleme `DuplicateRolePermissionException` fırlatır (`RolePermissionRepository.cs:43-58`). Denetim yazıcısı kendiliğinden tekilleştirmez | Denetim satırı yalnız **tek kazanan** değişiklik için yazılır: rol `CreateSystemRoleIfMissingAsync`'in `created` bayrağıyla (`RoleRepository.cs:112`), ekleme `AssignAsync` başarısıyla (`DuplicateRolePermissionException` → "zaten var", satır yok, hata yok), silme `TryRemoveByIdAsync`'in `true` dönüşüyle. Tekrar koşu hiçbir şeyi değiştirmez, bu yüzden satır yazmaz | AC-29 |
+
+**FU29 ile ilişki (şart 4).** FU29 yedi rol / kullanıcı-rol **işleyicisi** için önce-yaz getirir (`RecordAttemptAsync`, deneme + sonuç
+satırı, kapalı-başarısız) ve çağıran kümesini yedi işleyicide sabitler (FU29 AC-34, `RbacWriteAheadCallerPinTests`). Hak eşitlemesini
+"sistem yolu" diye kapsam dışı tutar (FU29 paketi satır 164). Bu paket `RecordAttemptAsync`'i **çağırmaz** (çağırsa FU29'un sabit
+listesi kırmızıya döner); yalnız bugünkü `RecordAsync`'i kullanır. FU29 "mevcut `RecordAsync` üyelerinin anlamı değişmez" der (FU29
+paketi satır 143-144). FU29 DL-1'den sonra rol geçmişi ekranı satırları `EntityType` / `EntityId` ile süzer; bu alanları taşımayan
+satırlar o geçmişte görünmez (FU29 paketi satır 207-211). Bu paketin satırları Platform merkezi günlüğünde görünür; Auth'un rol geçmişi
+ekranında görünüp görünmemesi K-18'dedir. Kod sırası çakışması yok: iki paket farklı çağrılara dokunur; ortak dosya yalnız
+`UserRoleAssignments/_IndexL10n.cshtml` ve `UserRoleAssignments/index.js`.
+
 **Token.** Eşitleme rol atama sürümünü artırmaz (`EntitlementPermissionSyncService.cs` içinde `IncrementAsync` yok). Viewer'ın
 elindeki token anahtarı süresi bitene ya da yenilenene kadar taşır; erişim token'ı ömrü 120 dakikadır
 (`services/Diten.AuthService/src/Diten.AuthService.Api/appsettings.json:49`). Karar K-6. Koşucu `Apply`'da sürümü artırır.
@@ -364,9 +409,14 @@ vermeye devam eder; SuperAdmin Viewer değildir, Q-10a onu kapsamaz.
   özetini sabitler (`C0687A38…9C03`). Bu paket `Persistence/DependencyInjection.cs`'e dokunmaz; profil statik sınıftır; koşucu
   barındırılan servisle Infrastructure DI'da zaten kayıtlıdır (`Infrastructure/DependencyInjection.cs:90`). Infrastructure DI için
   parmak izi testi yoktur (`grep` → 0). Test değişmeden yeşil kalır.
-- Yazıcı envanteri (`:121`): `EntitlementPermissionSyncService.cs` satırları `AssignAsync|2`, `RemoveByIdAsync|2`,
-  `UpsertSystemRoleAsync|1` (`:413-415`). Daraltma adımı ayrı bir `RemoveByIdAsync` çağrısıysa `:414` 2 → 3 olur; dosya DL-1
-  kapsamındadır ve satır gerekçeyle güncellenir. Koşucu satırları (`:380-382`: `IncrementAsync|1`, `UpdateOneAsync|1`,
+- Yazıcı envanteri (`:121`): `EntitlementPermissionSyncService.cs` satırları bugün `AssignAsync|2`, `RemoveByIdAsync|2`,
+  `UpsertSystemRoleAsync|1` (`:413-415`). DL-1 sonrası beklenen: yeni `_rolePermissions.TryRemoveByIdAsync` ve
+  `_roles.CreateSystemRoleIfMissingAsync` satırları; `RolePermissionRepository.cs|…|Collection.DeleteOneAsync|2` → 3 (`:503`).
+  Kesin sayılar kod anında ölçülür; dosya DL-1 kapsamındadır, satırlar gerekçeyle güncellenir. `IRoleAuditRecorder` çağrıları
+  sayılmaz: `NonAuthorityBindings` listesindedir (`:311`). DI: `IRoleAuditRecorder` Application DI'da zaten kayıtlı (scoped,
+  `Application/DependencyInjection.cs:35`), eşitleme servisi de scoped (`:29`); forwarder Infrastructure DI'da (`:136`). DI dosyaları
+  değişmez. İşlemsel uzlaştırma kipi (`EntitlementReconciliationOperationalRunner.cs`) servisi kurmaz, yalnız kaynak yolunu listeler
+  (`:234-235`). Koşucu satırları (`:380-382`: `IncrementAsync|1`, `UpdateOneAsync|1`,
   `InsertOneAsync|1`) DL-2'de değişmez, çünkü yeni çağrı eklenmez; yalnız mevcut çağrıların süzgeç ve değerleri tanımdan okunur.
 - `RuntimeSources` (`:828-845`) özeti her koşuda yeniden hesaplanır, sabitlenmez.
 - Hata kodu: bu paket kullanıcıya dönen yeni hata kodu eklemez; `RoleErrorCodeContractTests` etkilenmez. Kod eklenirse o testin
@@ -429,6 +479,7 @@ ru) yazılır. Eşleme:
 | Admin modül hakkıyla | Evet | Beyan edilen bütün anahtarlar | Test kırmızı |
 | Rol şablonu kümeleri | Evet | Authorization Convention tablosu ∩ beyan; `WarehouseOperator`'da outbound okuması yok | Test kırmızı |
 | Rol adları | Evet | Aynı adlı sistem dışı rol → ayrılmış rollere yazılmaz; Admin / Viewer planı yine uygulanır; ürün profili etkilenmez | Hata (yeniden deneme) |
+| Denetim satırı | Evet | Depo yolunda bu çağrının yaptığı her rol yaratımı ve izin ekleme / silme için tam bir yerel satır ve bir merkezi iletim; değişiklik yoksa satır yok | Test kırmızı (AC-28, AC-29) |
 | Geri alma kipi | Evet | `Off` / `DryRun` / `Apply`; başka değer `Off` | — |
 | Geri alma adayı | Evet | Viewer sistem rolü + tek anahtar + kaynak `System` (K-5 (c) ile `Module` + `putaway-picking-packing`); `Manual` asla | Test kırmızı |
 | Rol adı ve açıklaması | Evet | Her `RoleName` için iki anahtar yedi dosyada boş olmayan değerle; İngilizce dışı ≠ `en`; üç ekranın köprüsünde giriş | Test kırmızı (AC-14) |
@@ -558,25 +609,29 @@ AC durumu kabul kaydında (`scripts/acceptance_record.py`) izlenir; bu paketteki
 - [ ] AC-4 (zorunlu) — Elle atama korunur: `warehouse.outbound-shipments.read` Viewer'a ve bir özel role `GrantSource = Manual`, `SourceModuleCode = null` ile bağlıyken eşitleme iki kez koşar; iki satır da aynı kimlikle, aynı kaynakla durur. Sabotaj: plan döngüsündeki silme süzgeci (`:735-741`) yalnız `!desiredIds.Contains(grant.PermissionId)` yapılınca Viewer'daki `Manual` satırı silinir ve test kırmızıya döner. (Yalnız `GrantSource == Module` koşulunu kaldırmak yetmez: `Manual` satırın `SourceModuleCode`'u `null`'dır ve öbür koşul onu korur; bu ölçüm teslim kaydına yazılır.)
 - [ ] AC-5 (zorunlu) — Eşitleme eski `Module` satırını geri alır: Viewer'da `Module` + `putaway-picking-packing` kaynaklı `warehouse.outbound-shipments.read` bulunan fikstürde eşitleme koşar → o satır kalkar; özel roldeki `Manual` satır, Viewer'daki öbür dört depo `read` satırı ve başka modül satırları kalır. Viewer'daki `System` kaynaklı aynı anahtar eşitlemeyle kalkmaz; onu DL-2 kaldırır (AC-18). Sabotaj: profilin Viewer kümesinden dışlama kaldırılınca satır kalır ve test kırmızıya döner.
 - [ ] AC-6 (zorunlu) — Hak düştü / kapandı / süresi doldu: `RevokeModuleAsync` ve `SyncTenantModulesWithKeysAsync` (listede depo yok) Admin, Viewer ve 3 roldeki `Module` + `putaway-picking-packing` satırlarını kaldırır; `Manual`, `System` ve başka modül satırları kalır; hak yeniden açılınca tablo aynen geri gelir. Sabotaj: 3 depo rolü `ReconciliationRoleNames`'ten ve `RevokeModuleAsync` depo dalından çıkarılınca rollerde satır kalır ve test kırmızıya döner.
-- [ ] AC-7 (zorunlu) — Tanımlayıcı reddi; her test kendi guard'ıyla eşlenir ve her reddedilen durumda ayrılmış rollere ve Admin'e sıfır yazma olur: (i) yinelenen ve boş anahtar → `:179-184` deseninin depo uzantısı (sabotaj: depo kodu bu denetimden çıkarılınca test kırmızı); (ii) depo kataloğu varken boş küme → `:221-228` (`catalogContainsSpecialProfile` depo anahtarını tanır; sabotaj: depo öneki bu tanımadan çıkarılınca boş küme kural yoluna düşer ve test kırmızı); (iii) beyan ≠ etkin modül kataloğu → `:252` eşitliği (sabotaj: depo kodu eşitlik bloğundan çıkarılınca test kırmızı); (iv) bilinmeyen anahtar (`warehouse.outbound-shipments.export`), büyük harfli anahtar ve joker (`warehouse.*`) → profilin K-3 küme kuralı (sabotaj: `ValidateDeclaredPermissionSet` bilinmeyeni kabul edince üç test kırmızı).
-- [ ] AC-8 (zorunlu) — Katalog tanımı denetimi: beyan anahtarlarından biri katalogda `Scope = PlatformAdmin`, başka `Module` ya da silinmiş ise profil mutasyonu yoktur. Sabotaj: `ValidatePermissionDefinitions` kaldırılınca `Scope = PlatformAdmin` anahtarla yazılan hak testi kırmızıya döner.
-- [ ] AC-9 (zorunlu) — Ad çakışması ön denetimi modüle sınırlıdır: kiracıda `WarehouseSupervisor` (ilk), `ShippingPlanner` (orta) ya da `WarehouseOperator` (son) adlı sistem dışı rol varsa depo profili ayrılmış rollere sıfır yazar, çakışan özel role dokunmaz ve hata fırlatır (parametreli); aynı kiracıda `product-item-sku-master` eşitlemesi bundan etkilenmez ve tersine `ProductAbbreviationRequester` adlı sistem dışı rol depo eşitlemesini durdurmaz. Sabotaj: şablon listesi modüle sınırlanmayınca (bugünkü `:804-822` birleşimi) ürün testi kırmızıya döner.
+- [ ] AC-7 (zorunlu) — Tanımlayıcı reddi; her test kendi guard'ıyla eşlenir ve her reddedilen durumda ayrılmış rollere ve Admin'e sıfır yazma olur: (i) yinelenen ve boş anahtar → `:179-184` deseninin depo uzantısı (sabotaj: depo kodu bu denetimden çıkarılınca test kırmızı); (ii) depo kataloğu varken boş küme → `:221-228` (`catalogContainsSpecialProfile` depo anahtarını tanır; sabotaj: depo öneki bu tanımadan çıkarılınca boş küme kural yoluna düşer ve test kırmızı); (iii) beyan ≠ etkin modül kataloğu → `:252` eşitliği (sabotaj: depo kodu eşitlik bloğundan çıkarılınca test kırmızı); (iv) bilinmeyen anahtar (`warehouse.outbound-shipments.export`), büyük harfli anahtar ve joker (`warehouse.*`) → profilin K-3 küme kuralı (sabotaj: `ValidateDeclaredPermissionSet` bilinmeyeni kabul edince üç test kırmızı). Her ret fikstüründe Viewer'da `Module` + `putaway-picking-packing` kaynaklı `warehouse.outbound-shipments.read` satırı vardır ve test ret sonrasında bu satırın **silindiğini** de iddia eder (güvenli daraltma adımı doğrulamadan önce koşar; son bakış R2-3); AC-15'in sabotajı bu iddiayı her fikstürde kırmızıya döndürür.
+- [ ] AC-8 (zorunlu) — Katalog tanımı denetimi: beyan anahtarlarından biri katalogda `Scope = PlatformAdmin`, başka `Module` ya da silinmiş ise profil mutasyonu yoktur. Fikstürde Viewer'ın eski `Module` + `putaway-picking-packing` outbound satırı vardır ve ret sonrasında silinmiş olmalıdır (R2-3). Sabotaj: `ValidatePermissionDefinitions` kaldırılınca `Scope = PlatformAdmin` anahtarla yazılan hak testi kırmızıya döner; AC-15'in sabotajı silinme iddiasını kırmızıya döndürür.
+- [ ] AC-9 (zorunlu) — Ad çakışması ön denetimi modüle sınırlıdır: kiracıda `WarehouseSupervisor` (ilk), `ShippingPlanner` (orta) ya da `WarehouseOperator` (son) adlı sistem dışı rol varsa depo profili ayrılmış rollere sıfır yazar, çakışan özel role dokunmaz ve hata fırlatır (parametreli); **K-1 şart 2:** özel rolün `Id`, `Name`, `DisplayName`, `Description`, `IsSystem = false` değerleri ve izin satırlarının kümesi (kimlik, kaynak, anahtar) eşitlemeden önce ve sonra birebir aynıdır, ona `Module` satırı yazılmaz ve onun için denetim satırı yazılmaz (gerçek Mongo'da da, AC-12); aynı kiracıda `product-item-sku-master` eşitlemesi bundan etkilenmez ve tersine `ProductAbbreviationRequester` adlı sistem dışı rol depo eşitlemesini durdurmaz. Sabotaj: (i) şablon listesi modüle sınırlanmayınca (bugünkü `:804-822` birleşimi) ürün testi kırmızıya döner; (ii) şart 2 için `ResolveDedicatedRolesAsync`'teki sistem dışı rol reddi (`:828-832`, `:857-861`) kaldırılınca özel rol benimsenir, ona depo izinleri yazılır ve "özel rol aynen" iddiası kırmızıya döner.
 - [ ] AC-10 (zorunlu) — Kiracı yalıtımı (gerçek Mongo, AC-12 fikstürü): A kiracısının eşitlemesi B kiracısında aynı adlı rollerin ve satırların hiçbirini yaratmaz, silmez, değiştirmez; A'nın bütün yeni `Module` satırlarının `TenantId`'si A'dır; B'deki Viewer'ın eski `Module` satırı A'nın eşitlemesinden sonra durur. Sabotaj (üretim kodu): depo planındaki `RolePermission.ModuleGrant(…, tenantId, …)` çağrısında kiracı `PlatformSystemTenant.Id` yapılınca satırlar yanlış kiracıyla yazılır ve gerçek Mongo testi kırmızıya döner.
 - [ ] AC-11 (zorunlu) — Modül kodu: profilin `ModuleCode` sabiti `putaway-picking-packing`'dir, `AdminModules`'te değildir; hak olmayan kiracının Admin'i varsayılan şablonla hiçbir `warehouse.*` anahtarı almaz; ürün modülü kodu depo profilini tetiklemez. Sabotaj: modül kodu `AdminModules`'e eklenince Admin taban testi kırmızıya döner.
 - [ ] AC-12 (zorunlu) — Gerçek Mongo testi (`diten_auth_fu31_itest`; ayrı sahipli loopback Mongo, uygulama portu 27017 yasak, FU20 deseni): AC-2 sayıları, tekrar oynatma, AC-5 eski satırın kalkması, AC-4 `Manual` koruma, AC-6 geri al / geri yükle, AC-10 yalıtım, AC-21 çakışmada daraltma, sıfır otomatik `userRoles`; sahte ya da bellek içi depo bu maddeyi kapatmaz, test atlanmaz. Sabotaj: profilin Viewer kümesi genel `read` kümesi yapılınca gerçek Mongo'da Viewer satırı kalır ve test kırmızıya döner.
 - [ ] AC-13 (zorunlu) — Gerileme: FU20 ABB (`1/1/3/5/3/2`), FU22 ve BL-592 ürün profillerinin rol matrisleri, genel modüllerin Admin-tam / Viewer-okuma davranışı ve iki mimari sabit test (`ClosedWriterInventory_WhenAuthorityMutationCallChanges_RequiresPackCorrection`, yalnız `:414` ölçülen değişiklikle; `Bootstrap_WhenOperationalPathExists_LeavesNormalPersistenceRegistrationUnchangedAndAvoidsNormalHost` değişmeden) yeşil; gerçek sayılar teslim kaydında. Sabotaj: `ReconcileSpecialProfilesAsync`'teki genel küme süzgecinden ABB koşulu (`:611`) kaldırılınca (bu paketin değiştirdiği yöntem) Admin 8 ABB anahtarı alır ve FU20 matris testi kırmızıya döner.
 - [ ] AC-14 (zorunlu) — Rol adı ve açıklaması, 7 dil: `WarehouseRoleNameL10nGuardTests` beklenen rol kümesini profilin kaynak dosyasından okur (elle yazılmış liste yok) ve her `RoleName` için şunları denetler: (i) `RoleName_{RoleName}` ve `RoleDescription_{RoleName}` yedi `SharedResource.{lang}.resx` dosyasında boş olmayan değerle vardır; (ii) İngilizce dışı altı dilde değer `en`'den farklıdır; (iii) Rol izinleri, Kullanıcı rolleri **ve Roller** ekranlarının `RoleNames` köprüsünde, açıklama gösteren iki ekranın (Kullanıcı rolleri, Roller) `RoleDescriptions` köprüsünde giriş vardır ve Roller ekranı sistem rolünün adını ve açıklamasını köprüden çizer; (iv) değerler K-2 / K-14 teyidinden sonra paketteki "Görünen adlar" ve "Açıklamalar" tablolarıyla eşittir (teyit bir değeri değiştirirse tablo ve yedi dosya birlikte düzeltilir). Sabotaj: bir satır `SharedResource.ar.resx`'ten silinince, bir değer `en` ile aynı yapılınca, Roller köprüsünden giriş kaldırılınca ya da profile kaynaksız yeni bir rol eklenince test kırmızıya döner.
-- [ ] AC-15 (zorunlu) — Elle atama 409 davranışı belgelenir: Viewer'da `Module` satırı dururken `AssignPermissionCommand` 409 `PermissionAlreadyGranted` döner ve `Manual` satırı yazılmaz; eşitleme `Module` satırını sildikten sonra aynı komut başarılı olur ve satır `Manual` olarak durur (K-12). Sabotaj: daraltma adımı kaldırılınca ikinci adımdaki komut yine 409 döner ve test kırmızıya döner.
+- [ ] AC-15 (zorunlu) — Elle atama 409 davranışı belgelenir: Viewer'da `Module` satırı dururken `AssignPermissionCommand` 409 `PermissionAlreadyGranted` döner ve `Manual` satırı yazılmaz; eşitleme `Module` satırını sildikten sonra aynı komut başarılı olur ve satır `Manual` olarak durur (K-12). Sabotaj: güvenli daraltma adımı (eşitlemenin ilk adımı, Runtime Constraints "Depo eşitlemesinin sırası" adım 2) kaldırılınca bu testin ikinci adımı ret yolunda yine 409 döner; aynı sabotaj AC-7'nin dört ret fikstüründe, AC-8'de ve AC-21'de "Viewer satırı silindi" iddiasını kırmızıya döndürür (son bakış R2-3). Testin ilk eşitlemesi bir ret fikstürüyle (bilinmeyen anahtar) koşar, böylece silmeyi yalnız daraltma adımı yapabilir.
 - [ ] AC-16 (zorunlu) — Kod kapısı: kod bu paket `approved` ya da `ready-for-dev` olduktan ve CT-APR-01 onay satırı main'e girdikten sonra yazılır; teslim kaydı `python3 scripts/pack_approval.py check <paket>` çıktısını (çıkış 0) ve paket sha256'sını taşır. Sabotaj: paketin bir boşlukla değiştirilmiş kopyasında `check` çıkış 0 vermez; bu ret çıktısı da kayda yazılır.
 - [ ] AC-17 (zorunlu) — Kapsam sınırı: her dilimin dosya listesi o dilimin Repo Scope listesinin alt kümesidir (`git diff --name-only <taban>..HEAD` teslim kaydında); `services/Diten.InventoryService/**`, `services/Diten.Platform/**`, `gateway/**`, `Persistence/DependencyInjection.cs`, `Infrastructure/DependencyInjection.cs`, `DataSeeder.cs`, `FullCatalogPermissionGrantService.cs`, `appsettings*` ve token üretimi değişmez. Sabotaj: listede olmayan bir dosya eklenmiş dalda karşılaştırma farkı gösterir ve teslim kabul edilmez.
-- [ ] AC-18 (zorunlu) — Viewer geri alma koşucusu (DL-2, gerçek Mongo): Viewer'da `System` kaynaklı (ve alanı olmayan eski belge) `warehouse.outbound-shipments.read` satırı olan iki kiracı, A'da ayrıca Viewer'da `Manual` başka satır, Admin'de `System` aynı anahtar: (i) `Off` → hiçbir okuma ve yazma yok; (ii) `DryRun` → plan iki satırı `SoftDelete` diye döner, sıfır yazma, sıfır denetim satırı; (iii) `Apply` → iki satır `IsDeleted = true`, `DeletedAt` dolu; her biri için değişiklikten önce `role_permission_revoked` denetim satırı (deterministik kimlik, `roleName = Viewer`, karar dosyası ve kaynak alanları); iki kiracının rol atama sürümü artar; Admin satırı, `Manual` satır ve öbür anahtarlar değişmez; hak durumu hiç okunmaz; (iv) ikinci `Apply` → sıfır değişiklik, yeni denetim satırı yok. Sabotaj: tanımın rol adı `Admin` bırakılınca (genelleşme yapılmamış gibi) Viewer satırları kalır, Admin satırı silinir ve test kırmızıya döner.
+- [ ] AC-18 (zorunlu) — Viewer geri alma koşucusu (DL-2, gerçek Mongo): Viewer'da `System` kaynaklı (ve alanı olmayan eski belge) `warehouse.outbound-shipments.read` satırı olan iki kiracı, A'da ayrıca Viewer'da `Manual` başka satır, Admin'de `System` aynı anahtar: (i) `Off` → hiçbir okuma ve yazma yok; (ii) `DryRun` → plan iki satırı `SoftDelete` diye döner, sıfır yazma, sıfır denetim satırı; (iii) `Apply` → iki satır `IsDeleted = true`, `DeletedAt` dolu; her biri için değişiklikten önce `role_permission_revoked` denetim satırı (deterministik kimlik, `roleName = Viewer`, karar dosyası ve kaynak alanları; `before.grantSource = System`, eski belgede de `System`); iki kiracının rol atama sürümü artar; Admin satırı, `Manual` satır ve öbür anahtarlar değişmez; hak durumu hiç okunmaz; (iv) ikinci `Apply` → sıfır değişiklik, yeni denetim satırı yok. Sabotaj: tanımın rol adı `Admin` bırakılınca (genelleşme yapılmamış gibi) Viewer satırları kalır, Admin satırı silinir ve test kırmızıya döner.
 - [ ] AC-19 (zorunlu) — Q358 ve G7 değişmez: `Q358ShipmentGrantRetractionTests` ve `G7SandopCapacityGrantRetractionTests` (plan + gerçek Mongo) yeşil; iki tanımın hedef rolü `Admin`, ilkesi `EntitlementAware`, kaynağı yalnız `System`; barındırılan servisin `Definitions` listesi üç tanımdır. Sabotaj: `Plan` ilke ayrımını yok sayıp her tanıma `AlwaysRevoke` uygulayınca Q358'in "hak var → ConvertToModule" testi kırmızıya döner.
-- [ ] AC-20 (zorunlu) — Olay gelmeyen kiracı (K-5 (c)): Viewer'da `Module` + `putaway-picking-packing` kaynaklı anahtar satırı olan kiracıda `Apply` satırı soft delete eder ve denetim satırı yazar; Viewer'da `Module` + başka kaynak modüllü aynı anahtar ve `Manual` satır değişmez. Sahip K-5'te (c)'yi seçmezse bu madde onay satırından önce paket revizyonuyla kaldırılır. Sabotaj: koşullu güncelleme süzgecinden `SourceModuleCode` koşulu kaldırılınca başka kaynaklı satır silinir ve test kırmızıya döner.
+- [ ] AC-20 (zorunlu) — Olay gelmeyen kiracı (K-5 (c)): Viewer'da **yalnız** `Module` + `putaway-picking-packing` kaynaklı anahtar satırı olan (hiç `System` satırı olmayan) kiracıda `Apply` satırı soft delete eder ve bir denetim satırı yazar (`before.grantSource = Module`, `before.sourceModuleCode = putaway-picking-packing`; koşucunun kiracı atlama koşulu `:111` bu kiracıyı atlamaz, R2-2); aynı kiracıda Viewer'daki `Module` + başka kaynak modüllü aynı anahtar ve `Manual` satır değişmez ve **onlar için hiçbir denetim satırı (ne `role_permission_revoked` ne `…_not_applied`) yazılmaz**; `Plan` çıktısında yalnız `putaway-picking-packing` kaynaklı satır vardır (R2-1). Sahip K-5'te (c)'yi seçmezse bu madde onay satırından önce paket revizyonuyla kaldırılır. Sabotaj: `BaselineGrantRetraction.Plan`'daki kaynak modül süzgeci kaldırılınca başka kaynaklı satır plana girer; koşullu güncelleme onu değiştirmese de `role_permission_revoked` + `…_not_applied` çifti yazılır ve "denetim satırı yok" iddiası kırmızıya döner.
 - [ ] AC-21 (zorunlu) — Çakışmada güvenli daraltma (F-2): kiracıda `WarehouseOperator` adlı sistem dışı rol (MOD-0178 AC-34 test rolüyle aynı yedi anahtar, `Manual`) ve Viewer'da `Module` + `putaway-picking-packing` kaynaklı anahtar satırı varken eşitleme koşar → Viewer satırı silinir, Admin / Viewer planı uygulanır, ayrılmış rollere yazılmaz, özel rolün yedi `Manual` satırı aynen kalır, hata fırlatılır. Sabotaj: daraltma ve Admin / Viewer planı ad ön denetiminin arkasına taşınınca (bugünkü sıra `:639-645` → `:648`) Viewer satırı kalır ve test kırmızıya döner.
 - [ ] AC-22 (zorunlu) — Çakışmada hak düşüşü (F-2): aynı fikstürde hak düşer → `RevokeModuleAsync` hata fırlatmaz; Admin ve Viewer'daki `Module` + `putaway-picking-packing` satırları kalkar; özel `WarehouseOperator` rolüne dokunulmaz. Sabotaj: depo kodunda ayrılmış rolleri bugünkü fırlatan ön denetimle (`:826-832`) Admin / Viewer'dan önce toplamak geri getirilince `RevokeModuleAsync` fırlatır, Admin / Viewer satırları kalır ve test kırmızıya döner.
 - [ ] AC-23 (zorunlu) — Depo hatası öbür modülleri durdurmaz (F-3), iki yolda: (i) `SyncTenantModulesAsync(["putaway-picking-packing", "goldenslim"])` ve (ii) `SyncTenantModulesWithKeysAsync` aynı iki modülle, depo profili tanım hatası verirken çağrılır → `goldenslim` Admin / Viewer'a verilir, listede olmayan bayat bir modülün `Module` satırları geri alınır, sonra çağrı hata fırlatır (depo hatası adıyla). Ürün kodu için aynı test (i) yolunda da geçer. Sabotaj: (i) yolunda depo hatası anında yeniden fırlatılınca (bugünkü `:457-460` davranışı) `goldenslim` verilmez, bayat modül kalır ve test kırmızıya döner.
 - [ ] AC-24 (zorunlu) — Kişisel veri anahtarı başka modülden Viewer'a gitmez (F-5 (i)): test kataloğunda `warehouse.outbound-shipments.read`'i bildiren ikinci bir modül kodu (ör. `other-module`) genel döngüyle eşitlenir → Admin anahtarı alır, Viewer almaz; `ViewerAutoGrantExcludedPermissions` tam olarak bu tek anahtardır. Sabotaj: `SelectForRole` Viewer dalından dışlama kaldırılınca Viewer anahtarı alır ve test kırmızıya döner.
 - [ ] AC-25 (zorunlu) — Sürüm farkı (K-3): beyan yalnız S1'in 9 anahtarıysa (ör. eski InventoryService) eşitleme hata vermez ve roller kesişimi alır (Authorization Convention "Kısmi beyan örneği": Admin 9, Viewer 2, `WarehouseSupervisor` 9, `ShippingPlanner` 1, `WarehouseOperator` 2); Viewer outbound okumasını almaz. Sabotaj: küme kuralına "20 çekirdek anahtarın hepsi var" şartı eklenince eşitleme fırlatır ve test kırmızıya döner.
+- [ ] AC-26 (zorunlu) — K-1 şart 1, roller yalnız hakkı olan kiracıda: katalogda 20 depo anahtarı varken (i) `SyncTenantModulesWithKeysAsync` hak listesinde depo olmayan B kiracısı için koşar; (ii) `EntitlementSyncConsumer` depo `Grant` olayını, kesin okuması depoyu listelemeyen B kiracısı için işler (`EntitlementSyncConsumer.cs:157-162`); (iii) B'de daraltma adımı ve `RevokeModuleAsync` koşar; (iv) DL-2 koşucusu `Apply` ile koşar → B'de üç depo rolünden hiçbiri oluşmaz (rol sayısı önce / sonra eşit, gerçek Mongo'da da); aynı testte depo hakkı olan A'da üç rol oluşur. Sabotaj (üretim kodu, iki ayrı koşu): (a) tüketicinin `grantedModule is null` dalı kesin okumadaki listeyi yok sayıp katalogdan `GrantModuleAsync` yapınca B'de roller oluşur ve test kırmızıya döner; (b) `RevokeModuleAsync`'in depo dalında `createMissing: true` verilince B'de roller oluşur ve test kırmızıya döner.
+- [ ] AC-27 (zorunlu) — K-1 şart 3, kullanıcı ataması yok: (i) `ProductIdentityEntitlementReconciliationCommandContractTests` içinde yeni bir test, yazıcı envanterinde `EntitlementPermissionSyncService.cs` ve `PutawayPickingPackingEntitlementGrantProfile.cs` için `UserRole` ya da `IUserRoleRepository` alıcılı hiçbir satır olmadığını iddia eder (kullanıcı-rol yazıcılarının çağrı sayısı bu dosyalarda 0); (ii) eşitleme servisinin kurucusu `IUserRoleRepository` almaz (yansımayla); (iii) gerçek Mongo testinde (AC-12) depo eşitlemesi, geri alma ve tekrar koşudan sonra `userRoles` koleksiyonunun belge sayısı değişmez. Sabotaj: eşitleme servisine `IUserRoleRepository` eklenip bir `AssignAsync` çağrısı konunca (i), (ii) ve `ClosedWriterInventory_WhenAuthorityMutationCallChanges_RequiresPackCorrection` kırmızıya döner.
+- [ ] AC-28 (zorunlu) — K-1 şart 4, her kurulum denetim kaydına düşer: depo eşitlemesi ilk kez koşunca (i) üç rol için birer `role_created`; (ii) Admin, Viewer ve üç role eklenen her izin için birer `role_permission_granted` (20 + 4 + 20 + 6 + 7 = 57); (iii) daraltmayla ya da plan farkıyla silinen her izin için birer `role_permission_revoked` satırı yerel `authAuditLogs`'a yazılır (tenant, rol kimliği, `permissionKey`, `roleName`, `grantSource = Module`, `sourceModuleCode`, `trigger = entitlement-sync`) ve her biri için sahte forwarder bir kez çağrılır (`EntityType = Role`, işlem `RoleAuditEvents.cs:37-44`'e göre); forwarder hata verince izin değişikliği durur ve yerel satır yine vardır; değişiklik olmayan rol ya da izin için satır yoktur. Gerçek Mongo testi yerel satır sayısını ölçer. Sabotaj: depo planında `AssignAsync` sonrasındaki `RecordAsync` çağrısı kaldırılınca (ii) kırmızıya döner; rol yaratımında `created` bayrağı yerine her çağrıda `role_created` yazılınca tekrar koşuda yeni satır oluşur ve AC-29 (i) kırmızıya döner.
+- [ ] AC-29 (zorunlu) — K-1 şart 5, kopya yok (gerçek Mongo, `diten_auth_fu31_itest`): (i) aynı eşitleme ikinci kez koşar → `roles`, `rolePermissions` ve `authAuditLogs` belge sayıları değişmez; (ii) iki eşitleme aynı kiracıya bir bariyerle aynı anda girer (iki servis örneği, bariyer `ResolveDedicatedRolesAsync`'ten sonra ve ilk yazımdan önce; test kancası) → her rol adından bir etkin rol (`uq_roles_tenant_name_active`), her (rol, izin, kiracı) için bir satır (`(RoleId, PermissionId, TenantId)` benzersiz dizini), her gerçek değişiklik için tam bir denetim satırı (toplam AC-28'deki sayı); kaybeden koşu `DuplicateRolePermissionException`'ı "zaten var" sayar ve hata vermeden biter; (iii) test, iki dizinin üretim dizin kurulumundan (`MongoDbIndexConfigurations.cs:135-142`, `:166`) geldiğini, dizinler silinmiş bir veritabanında aynı koşunun kopya ürettiğini göstererek kanıtlar. Sabotaj (üretim kodu): ekleme sonrasındaki denetim yazımı `AssignAsync` başarısına değil "istenen kümede eksikti" bilgisine bağlanınca bariyerli koşuda iki `role_permission_granted` yazılır ve test kırmızıya döner; `DuplicateRolePermissionException` yakalaması kaldırılınca kaybeden koşu hata verir ve test kırmızıya döner.
 
 ## Test Expectations
 
@@ -589,6 +644,16 @@ AC durumu kabul kaydında (`scripts/acceptance_record.py`) izlenir; bu paketteki
 | (c) elle atama → yetkili kullanıcı `GET /outbound-shipments/search` 200 → eşitleme → atama durur | Auth yarısı: AC-4, AC-15. HTTP 200 yarısı: MOD-0178 DL-4 kabulü | Auth yarısı FU31; HTTP yarısı MOD-0178 CT (servisler arası, E5) | FU31 InventoryService'e dokunmaz |
 | (d) Viewer'da `Module` kaynaklı eski atama geri alma koşusunda kalkar, elle atamaya dokunulmaz | AC-5, AC-21, AC-12 (eşitleme koşusu); AC-20 (koşucu, olay gelmeyen kiracı); `System` satırı için ayrıca AC-18 | FU31 testleri | Q-10a'nın tamamı DL-1 + DL-2 ile kapanır |
 | (e) 0178: Viewer token'ıyla search / view 403; pick ve koli cevaplarında `shipTo` yok | — | MOD-0178 (DL-4 / DL-6) | Kapsam dışı; FU31 yalnız Viewer'ın anahtarı taşımamasını sağlar |
+
+**MOD-0178 K-1 şartları (karar kaydı `docs/records/decisions/2026-11/mod-0018-fu31-decisions-01.md`; MOD-0178 kabulünde AC-76 ile birlikte ölçülür):**
+
+| Şart | Bu paketteki karşılığı | Sabotaj (üretim kodu) | Kim ölçer |
+|---|---|---|---|
+| 1. Yalnız `PUTAWAY-PICKING-PACKING` hakkı olan kiracı | AC-26 | tüketicinin hak dalı katalogdan verir; geri almada `createMissing: true` | FU31 testleri; MOD-0178 CT kabulde okur |
+| 2. Aynı adlı kendi rolüne dokunulmaz | AC-9 (genişletildi), AC-21, AC-22 | sistem dışı rol reddi kaldırılır | FU31 testleri |
+| 3. Kullanıcı ataması yok | AC-27 | eşitlemeye `IUserRoleRepository.AssignAsync` eklenir | FU31 testleri (envanter + gerçek Mongo) |
+| 4. Her kurulum denetim kaydına düşer | AC-28 (DL-2 geri alması için AC-18, AC-20) | `RecordAsync` çağrısı kaldırılır | FU31 testleri; merkezi günlük satırı canlı ortamda MOD-0178 CT |
+| 5. Tekrar ve eşzamanlı koşuda kopya yok | AC-29 | denetim yazımı tek kazanana bağlanmaz; yinelenen anahtar yakalaması kaldırılır | FU31 testleri (bariyerli gerçek Mongo) |
 
 | Alan | Gerekli kanıt |
 |---|---|
@@ -623,7 +688,8 @@ Yeni sayfa yok, sayfa yardımı yok. Bu paket mevcut rol ekranlarına yalnız ro
 - [x] İnceleme 1 bulguları F-1…F-10 işlendi (Implementation Notes).
 - [ ] **Kayıt satırı (K-10):** `MOD-0018-FU31` satırı ayrı değişiklikle yazıldı, `verify_module_id.py --check-id` yeniden koşuldu.
 - [ ] **XMC-001 kaydı (K-13)** ve **geri alma karar dosyası (K-17)**.
-- [ ] MOD-0018 sahibi teyidi: K-1, K-2, K-3, K-4 (b), K-5 (c), K-14, K-15.
+- [x] K-1 kapandı (`docs/records/decisions/2026-11/mod-0018-fu31-decisions-01.md`); beş şart AC-9, AC-21, AC-22, AC-26…AC-29.
+- [ ] MOD-0018 sahibi teyidi: K-2, K-3, K-4 (b), K-5 (c), K-14, K-15, K-18.
 - [ ] K-6, K-7, K-12 teyit edildi; K-16 dev ölçümü yapıldı.
 - [ ] MOD-0178 sahibinin teyidi: Authorization Convention tablosu §14.2 / §14.3 ile aynı (Viewer 4, `ShippingPlanner` 6); AC-34 test rolünün adı (K-16).
 - [ ] CT-APR-02 bağımsız inceleme (ikinci tur, yazandan ayrı oturum), `reviews.tsv` satırı, açık ENGEL yok.
@@ -645,7 +711,15 @@ Yeni sayfa yok, sayfa yardımı yok. Bu paket mevcut rol ekranlarına yalnız ro
 | F-7 DÜŞÜK (fiziksel silme, denetimsiz) | Yeni K-15 | K-15 |
 | F-8 DÜŞÜK (ölçüm tabanı) | HEAD `98d27bc7d`, `38 0`; MOD-0178 satır 62, FU29 satır 68 | Künye notu, Dependencies |
 | F-9 DÜŞÜK (tr biçimi) | tr başlık harfi; AC-14 (iv) K-2 teyidine bağlı | Authorization Convention, AC-14 |
-| F-10 DÜŞÜK (tahmin) | Yeniden yapıldı: ~28 saat | Aşağıda |
+| F-10 DÜŞÜK (tahmin) | Yeniden yapıldı: ~28 saat (revizyon 3'te ~36) | Aşağıda |
+
+**Son bakış bulgularının kapanışı (`docs/records/reviews/MOD-0018-FU31/2026-11-11-337eb0305.md`):**
+
+| Bulgu | Kapanış | Paketteki yer |
+|---|---|---|
+| R2-1 ORTA (AC-20 sabotajı yeşil kalır) | Koşucunun `Grant` kaydına `SourceModuleCode` (`BaselineGrantRetraction.cs:46`, `Q358ShipmentGrantRetractionRunner.cs:91`); `Plan` adayları kaynak modül koduna göre süzer (`:66-69`); AC-20 sabotajı plandaki süzgeci bozar ve "başka kaynaklı satır için denetim satırı yok" iddiası kırmızı verir. Yazıcı envanteri değişmez (yeni çağrı yok); parmak izi değişmez (`AddPersistence` bu dosyalara dokunmaz) | Repo Scope DL-2, AC-20 |
+| R2-2 DÜŞÜK (`:111`, `:200`) | `:111` kiracı atlama koşulu "tanımın adayı yok" olur; `:200` `before.grantSource` / `before.sourceModuleCode` gerçek kaynağı yazar; AC-18 (`System`) ve AC-20 (`Module`) bu alanları ölçer | Repo Scope DL-2, AC-18, AC-20 |
+| R2-3 ORTA (daraltma sabotajı yeşil kalır) | AC-7'nin dört ret fikstürü ve AC-8 "Viewer'daki eski Module satırı silindi" iddiasını taşır; AC-15'in sabotajı daraltma adımını kaldırır ve bu iddiaları kırmızıya döndürür | AC-7, AC-8, AC-15 |
 
 **Okunan kaynaklar (tam yol; numaralı okuma ya da `grep -n`):**
 
@@ -696,6 +770,17 @@ Yeni sayfa yok, sayfa yardımı yok. Bu paket mevcut rol ekranlarına yalnız ro
 16. Paketler: `execution/domains/platform-shared-services/module-packs/MOD-0018-FU20-product-abbreviation-register-abb-permission-onboarding.md`,
     `…/MOD-0018-FU22-product-legal-entity-scope-permission-onboarding.md` (FU30'un anıştırdığı §8 satır 167-185),
     `…/MOD-0018-FU30-tagging-taxonomy-permission-onboarding.md`.
+18. Revizyon 3: `docs/records/decisions/2026-11/mod-0018-fu31-decisions-01.md` (tamamı); `docs/records/reviews/MOD-0018-FU31/2026-11-11-337eb0305.md`;
+    `services/Diten.AuthService/src/Diten.AuthService.Application/Common/Services/RbacAuditRecorder.cs` 1-43;
+    `…/Application/Common/Services/RoleAuditRecorder.cs` 1-74; `…/Application/Features/Roles/RoleAuditEvents.cs:16-45`;
+    `…/Infrastructure/Services/PlatformAuditForwarder.cs:11-19`, `:40-110`, `:141-161`; `…/Application/DependencyInjection.cs:29`, `:34-35`;
+    `…/Infrastructure/DependencyInjection.cs:136`; `…/Application/Common/Interfaces/IRolePermissionRepository.cs` 1-28;
+    `…/Application/Common/Interfaces/IRoleRepository.cs:11`, `:19-20`; `…/Persistence/Repositories/RoleRepository.cs:53-121`;
+    `…/Persistence/Repositories/RolePermissionRepository.cs:43-73`; `…/Persistence/Repositories/AuthAuditService.cs:23-50`;
+    `…/Persistence/Configurations/MongoDbIndexConfigurations.cs:130-145`, `:162-167`;
+    `…/Application/Common/Exceptions/DuplicateRolePermissionException.cs:9`; `…/Api/Operational/EntitlementReconciliationOperationalRunner.cs:234-235`;
+    yazıcı envanteri `ProductIdentityEntitlementReconciliationCommandContractTests.cs:300-312` (`NonAuthorityBindings`), `:360-510`
+    (kullanıcı-rol ve rol-izin satırları); FU29 paketi satır 140-147, 185-188, 207-219, 283-302.
 17. Kurallar: `.antigravity/rules/module-pack-standard.md` Bölüm 6 (satır 255-284), Bölüm 16 (satır 520-556);
     `.antigravity/rules/permission-key-standard.md:90-111`; `.antigravity/rules/multi-tenancy.md` 1-65; `.antigravity/rules/security-jwt.md` 1-54;
     `execution/domains/platform-shared-services/domain-config.md:26`, `:51`; AGENTS.md §3.
@@ -725,7 +810,7 @@ uydurulmadı: `plan kimliği yok` / `plan satırı yok`.
 **Neden ayrı FU.** FU20 / FU22 / BL-592 ürün modülüne, FU27 Hazine'ye, FU30 Etiketleme'ye aittir. MOD-0178 başka domain'in modül
 kodunu, kişisel veri okuması kuralını ve üç rolü getirir. Q-10a'nın sahibi MOD-0178 sahibidir; Auth tarafı MOD-0018 sahibinindir.
 
-**Tahmini kod süresi: ~28 saat (aralık 24–32; K-4 (b) ve K-14 (a) dahil).**
+**Tahmini kod süresi: ~36 saat (aralık 32–40; K-4 (b), K-14 (a) ve K-1 beş şartı dahil).**
 
 | İş | Dilim | Saat | Gerekçe |
 |---|---|---|---|
@@ -737,9 +822,12 @@ kodunu, kişisel veri okuması kuralını ve üç rolü getirir. Q-10a'nın sahi
 | 7 dil (adlar + açıklamalar, 42 resx satırı), üç köprü, Roller ve Kullanıcı rolleri JS, guard testi | DL-1 | 3.5 | Roller köprüsü yeni |
 | Geri alma genelleşmesi (tanım, plan ilkesi, koşucu, barındırılan servis) | DL-2 | 2.5 | Yeni yazma çağrısı yok; mevcut koşucu |
 | Geri alma testleri (plan + gerçek Mongo, Q358 / G7 gerilemesi) | DL-2 | 3 | `Q358ShipmentGrantRetractionTests` deseni |
-| Sabotaj koşuları (~28), tam takımlar, iki teslim kaydı, dev DryRun | DL-1 + DL-2 | 3 | |
+| K-1 şart 4–5: eşitlemede denetim yazımı (tek kazanan), `TryRemoveByIdAsync`, `CreateSystemRoleIfMissingAsync`, yinelenen anahtar yakalaması, beş test yerinin kurucu güncellemesi, envanter satırları | DL-1 | 3 | Yeni depo üyesi + envanter sayımı |
+| K-1 şart testleri (AC-26…AC-29; bariyerli gerçek Mongo dahil) | DL-1 | 4 | Bariyer ve dizin kanıtı yeni fikstür ister |
+| Son bakış R2-1…R2-3 (koşucu `Grant` alanı, `:111`, `:200`, ret fikstürleri) | DL-1 + DL-2 | 1 | |
+| Sabotaj koşuları (~36), tam takımlar, iki teslim kaydı, dev DryRun | DL-1 + DL-2 | 3 | |
 
-K-14 (b) seçilirse ~2 saat düşer. K-5 (c) seçilmezse ~1 saat düşer.
+K-14 (b) seçilirse ~2 saat düşer. K-5 (c) seçilmezse ~1 saat düşer. K-18 (b) seçilirse FU29 DL-1'e bağımlılık ve ~2 saat eklenir.
 
 ## Follow-up Items
 
@@ -750,6 +838,8 @@ K-14 (b) seçilirse ~2 saat düşer. K-5 (c) seçilmezse ~1 saat düşer.
 - Eşitlemenin rol-izin silmesi fiziksel silmedir (`RolePermissionRepository.cs:102-109`); soft delete kuralıyla hizalama ve denetim
   izi (K-15).
 - Staging / Production'da DryRun sayımı ve `Apply` kararı: operasyon kapısı.
+- FU29 DL-1 birleştikten sonra depo eşitlemesi denetim satırlarına `EntityType = Role` / `EntityId` (K-18); öteki modüllerin eşitlemesine
+  denetim satırı; merkezi iletim için kuyruk (bugün yok, `PlatformAuditForwarder.cs:17-18`).
 - PKS-001 §4 tablosuna `warehouse.*` → MOD-0178 satırı (korumalı yol, sahip onayı, ayrı değişiklik).
 - Koşucunun dosya / tür adı (`Q358ShipmentGrantRetractionRunner`) artık üç tanımı koşuyor; yeniden adlandırma yazıcı envanteri
   satırlarını değiştirir, ayrı iş.
@@ -763,7 +853,10 @@ K-14 (b) seçilirse ~2 saat düşer. K-5 (c) seçilmezse ~1 saat düşer.
 işleyiciden geçmez ve FU29 onları "sistem yolu" diye kapsam dışı bırakır (FU29 paketi satır 164):
 
 - **Hak eşitlemesi** (`EntitlementPermissionSyncService`): bugün denetim satırı yazmaz (kurucusu yazıcı almaz, `:118-130`); silmesi
-  fiziksel silmedir. Bu paketin daraltma adımı da bu yoldadır. Karar K-15.
+  fiziksel silmedir. Bu paketten sonra **depo yolunda** (K-1 şart 4) her rol yaratımı ve izin ekleme / silme (daraltma dahil)
+  `IRoleAuditRecorder.RecordAsync` ile yerel `authAuditLogs`'a ve Platform merkezi günlüğüne gider (`role_created`,
+  `role_permission_granted`, `role_permission_revoked`; tek kazanan; en iyi çaba). Öteki modüllerin eşitlemesi değişmez. Silme
+  yine fiziksel silmedir (K-15). `RecordAttemptAsync` (FU29 önce-yaz) çağrılmaz (K-18).
 - **Geri alma koşucusu** (`Q358ShipmentGrantRetractionRunner`): her değişiklikten önce `authAuditLogs`'a deterministik kimlikli
   `role_permission_revoked` satırı yazar (`:136-137`, `:188-211`), değişmeyen için `role_permission_retraction_not_applied`
   (`:38`, `:213-226`); soft delete yapar. Satır `AuthAuditLog`'a doğrudan yazılır, `IRbacAuditRecorder` üzerinden değil; bu yüzden
@@ -786,7 +879,7 @@ kapsamıdır (bugün `## Bilinen borç`).
 
 | dilim | ad | kapsadığı bölümler | gerekli kanıt seviyesi | plan yetenek kimliği | plan MVP |
 |---|---|---|---|---|---|
-| DL-1 | çekirdek dilim — Viewer dışlaması ve depo hak profili: şablon listesi, ViewerAutoGrantExcludedPermissions, putaway-picking-packing profili (Admin 20, Viewer 4) ve 3 rol, güvenli daraltma adımı, çakışmada ve hak düşüşünde daraltma, depo hatasında öbür modüller, 3 rolün 7 dilli adı ve açıklaması (Roller köprüsü dahil); AC-1…AC-17, AC-21…AC-25; MOD-0178 AC-76 (a)–(d) eşitleme tarafı | Module Summary, Ownership and Boundaries, Owned Objects, Entity Fields, Repo Scope, Dependencies, Runtime Constraints, Frontend File Contract, Validation Rules, Failure Path to Verify, Authorization Convention, Acceptance Criteria, Test Expectations, Audited Events | E4 | plan kimliği yok | plan satırı yok |
+| DL-1 | çekirdek dilim — Viewer dışlaması ve depo hak profili: şablon listesi, ViewerAutoGrantExcludedPermissions, putaway-picking-packing profili (Admin 20, Viewer 4) ve 3 rol, güvenli daraltma adımı, çakışmada ve hak düşüşünde daraltma, depo hatasında öbür modüller, 3 rolün 7 dilli adı ve açıklaması (Roller köprüsü dahil), K-1 beş şartı (hak olan kiracı, özel rol korunur, kullanıcı ataması yok, denetim kaydı, kopya yok); AC-1…AC-17, AC-21…AC-29; MOD-0178 AC-76 (a)–(d) eşitleme tarafı | Module Summary, Ownership and Boundaries, Owned Objects, Entity Fields, Repo Scope, Dependencies, Runtime Constraints, Frontend File Contract, Validation Rules, Failure Path to Verify, Authorization Convention, Acceptance Criteria, Test Expectations, Audited Events | E4 | plan kimliği yok | plan satırı yok |
 | DL-2 | Viewer geri alma koşucusu (DL-1'e dayanır): BaselineGrantRetraction Viewer ve tek anahtar için genelleşir, Q10a tanımı, Off / DryRun / Apply, soft delete ve önce denetim satırı, System ve (K-5 (c)) Module kaynaklı eski Viewer satırları, dev DryRun sayımı; AC-18…AC-20; Q358 ve G7 değişmez | Owned Objects, Entity Fields, Repo Scope, Runtime Constraints, Validation Rules, Failure Path to Verify, Acceptance Criteria, Test Expectations, Audited Events | E4 | plan kimliği yok | plan satırı yok |
 
 DL-1 bu paketin çekirdek dilimidir. DL-2, DL-1'den sonra birleşir: DL-1 olmadan koşucunun kaldırdığı `Module` satırı bir sonraki
@@ -799,7 +892,7 @@ Plan hücreleri Implementation Notes "Plan hizalaması"ndadır.
 
 | # | Konu | Seçenekler | CT önerisi (bu paketin önerisi; karar değil) | Sahip | Bağımlılık / son tarih |
 |---|---|---|---|---|---|
-| K-1 | Rollerin yeri ve adları | (a) kiracı modül hakkı açılınca profil 3 sistem rolünü oluşturur, üyelik elle (FU20 / FU22 / FU30 deseni) · (b) varsayılan şablonla her kiracıda · (c) elle | **(a)**, adlar `WarehouseSupervisor` / `ShippingPlanner` / `WarehouseOperator` (MOD-0178 §14.2 "rol adları öneri"). MOD-0178 §14.3 satır 2134 "yalnız yeni kiracılar, ROLE1" der; ROLE1 (`DefaultRoleProvisioningRule.cs:6-15`) varsayılan rol şablonunu yönetir; profil `Module` kaynaklıdır ve var olan kiracılarda da hak olayıyla çalışır (FU20 emsali). Bu farkın teyidi gerekir | MOD-0018 sahibi; teyit MOD-0178 sahibi | DL-1 başlamadan |
+| K-1 | Rollerin yeri ve adları | — | **Kapandı** (`docs/records/decisions/2026-11/mod-0018-fu31-decisions-01.md`, karar 1, 2026-11-11): MOD-0178 sahibi üç rolün (`WarehouseSupervisor`, `ShippingPlanner`, `WarehouseOperator`) modül hakkı gelen her kiracıda, var olanlar dahil, hibe profiliyle kurulmasını beş şartla onayladı; şartlar AC-9, AC-21, AC-22, AC-26…AC-29. MOD-0178 §14.3 satır 2134'teki "yalnız yeni kiracılar" ifadesini MOD-0178 sahibi kendi paketinin bir sonraki sürümünde günceller; FU31 o dosyaya dokunmaz (XMC-001) | MOD-0178 sahibi (karar); MOD-0018 sahibi | Kapandı |
 | K-2 | 7 dilli adlar ve açıklamalar | Authorization Convention tabloları · başka metin | **Tablolar.** tr başlık harfli (mevcut biçim). Teyit bir değeri değiştirirse tablo ve yedi dosya birlikte düzeltilir; AC-14 (iv) teyitten sonraki değerlerle ölçer | MOD-0018 sahibi | DL-1 başlamadan |
 | K-3 | Beyan kümesi kuralı (S3 ve sürüm farkı) | (a) tam küme = 20; eksik ya da fazla → ret · (b) bilinen küme = 20 + 3 S3; beyan bilinen kümenin alt kümesi olmalı (en az bir anahtar); eksik anahtar hata değildir, roller kesişimi alır; bilinmeyen → ret · (c) (b) + "20 çekirdek anahtarın hepsi var" şartı | **(b).** Sürüm farkında (beyan 20'den az, ör. eski InventoryService; AC-25) (a) ve (c) depo eşitlemesini kapalı-başarısız yapar ve Viewer'ın eski satırını bekletirdi; daraltma adımı yine koşsa da Admin / Viewer planı uygulanmazdı. MOD-0178 S3'ü açtığında Auth teslimi beklenmez. Bilinmeyen anahtar kapalı-başarısızdır. S3 adları MOD-0178'de "öneri"; ad değişirse revizyon | MOD-0018 sahibi; teyit MOD-0178 sahibi | DL-1 başlamadan |
 | K-4 | Viewer'da şablondan gelen `System` satırı | (a) dokunma, ölç, ayrı iş · (b) bu pakette `BaselineGrantRetraction`'ı Viewer ve tek anahtar için genelleştir (soft delete, önce denetim satırı, Off / DryRun / Apply, varsayılan Off) · (c) hiçbir şey yapma | **(b)** (CT kararı 2026-11-11, inceleme F-1; sahip teyidi gerekir). (a) "Viewer'a otomatik ulaşmaz" özelliğini her kiracıda bozar: token izinleri rol satırlarından süzülmeden gelir (`TenantEffectivePermissionResolver.cs:33-36`). ROLE1 "sistem rol içeriğine kendiliğinden dokunmaz" der; Q358 / G7 emsali sahip kararıyla aynı türden geri almadır, bu yüzden K-17 karar dosyası gerekir. `Apply` her ortamda ayrı karar | MOD-0018 sahibi + MOD-0178 sahibi | Onay satırından önce |
@@ -813,6 +906,7 @@ Plan hücreleri Implementation Notes "Plan hizalaması"ndadır.
 | K-12 | Elle atama 409 davranışı | (a) belgelenir, kod değişmez · (b) `AssignPermissionCommand` var olan `Module` satırını `Manual`'a çevirir | **(a).** (b) FU29'un işleyicisine dokunur | MOD-0018 sahibi | DL-1 başlamadan |
 | K-13 | XMC-001 izninin kaydı | İzin yalnız MOD-0178 paket metninde (§7 satır 605, §19.5 satır 2914-2915) | Onay satırının notu MOD-0178 satırlarını ve tarihi anar; sahip isterse ayrı karar dosyası | CT · Auth + MOD-0178 sahibi | Onay satırından önce |
 | K-14 | Rol açıklamasının dili (`Role.Description`) | (a) üç yeni rol için `RoleDescription_{RoleName}` × 7 dil ve köprü; saklı değer İngilizce · (b) saklı İngilizce, kapsam dışı | **(a).** Ölçüm: açıklama iki kiracı ekranında görünür (`UserRoleAssignments/index.js:147`, `Roles/index.js:111`); saklı tek dilli değer çekirdek kural 4'e aykırıdır. Var olan rollerin açıklamaları Follow-up | MOD-0018 sahibi | DL-1 başlamadan |
-| K-15 | Kişisel veri iznini geri alan eşitleme silmesi fiziksel ve denetimsiz (inceleme F-7) | (a) kabul: eşitlemenin daraltma adımı fiziksel siler, denetim satırı yazmaz; bilgi günlüğü (kiracı, rol, anahtar, sayı; kişisel veri yok) · (b) eşitleme `IRbacAuditRecorder` ile satır yazar (kurucu değişir, testler güncellenir) · (c) daraltma da soft delete (`RolePermissionRepository` değişir; FU31 kapsamı dışı) | **(a)** + K-4 (b) + K-5 (c). Var olan satırların geri alınması (System ve olay gelmeyen kiracıdaki Module) denetimli ve soft delete koşucudan geçer; eşitleme yalnız sürmekte olan durumu düzeltir. (b) bütün modüllerin eşitleme davranışını değiştirir, ayrı iştir (Follow-up) | MOD-0018 sahibi | Onay satırından önce |
+| K-15 | Kişisel veri iznini geri alan eşitleme silmesi fiziksel ve denetimsiz (inceleme F-7) | (a) kabul: eşitlemenin daraltma adımı fiziksel siler, denetim satırı yazmaz; bilgi günlüğü (kiracı, rol, anahtar, sayı; kişisel veri yok) · (b) eşitleme `IRbacAuditRecorder` ile satır yazar (kurucu değişir, testler güncellenir) · (c) daraltma da soft delete (`RolePermissionRepository` değişir; FU31 kapsamı dışı) | **(b) yalnız depo yolunda** + K-4 (b) + K-5 (c) (revizyon 3, K-1 şart 4 ile): depo eşitlemesinin daraltma ve plan silmeleri `IRoleAuditRecorder` ile denetim satırı yazar (AC-28); silme fiziksel kalır, soft delete (c) kapsam dışı. Var olan satırların geri alınması denetimli ve soft delete koşucudan geçer. Öteki modüllerin eşitlemesine denetim eklemek ayrı iştir (Follow-up) | MOD-0018 sahibi | Onay satırından önce |
 | K-16 | Kiracıda aynı adlı özel rol (`WarehouseOperator` vb.) | (a) DL-1 dağıtımından önce dev'de salt okunur sayım; varsa sahip yeniden adlandırır ya da siler · (b) profil özel rolü benimser | **(a).** MOD-0178 AC-34 test rolünü "kendisi kurar" (satır 2204); canlı dev'de bu adla kurulduysa depo eşitlemesi o kiracıda ayrılmış rollere yazmaz (AC-21: Viewer yine güvenli). Benimseme FU20 kuralına aykırıdır (sessiz benimseme yok) | MOD-0018 sahibi + MOD-0178 sahibi | DL-1 dağıtımından önce |
 | K-17 | Geri alma tanımının karar dosyası (`DecisionRef`) | — | `docs/records/decisions/2026-11/` altında sahip kararı (Q358 / G7 deseni): Viewer + tek anahtar, kaynaklar, ortam başına DryRun ve `Apply` kuralı. Yol dosya yazılınca tanıma girer | MOD-0018 sahibi + CT · Auth | DL-2 kodundan önce |
+| K-18 | Depo eşitlemesinin denetim düzeyi ve FU29 ile ilişkisi (K-1 şart 4) | (a) bugünkü `IRoleAuditRecorder.RecordAsync`: yerel satır + merkezi iletim, ikisi de en iyi çaba (yazıcı hatayı yutar, `RbacAuditRecorder.cs:37-41`; forwarder anahtar yoksa atlar, `PlatformAuditForwarder.cs:53-57`; kuyruk yok, `:17-18`); FU29'dan bağımsız · (b) FU29 DL-1'i bekle; satırlar `EntityType = Role` / `EntityId` taşısın ve Auth rol geçmişinde görünsün (sıra bağımlılığı) · (c) sistem yolu için FU29 tarzı önce-yaz (FU29'un çağıran sabit listesi revize edilir) | **(a).** Şart 4'ün "merkezi denetim kaydı" Platform merkezi günlüğüdür ve bugünkü rol komutlarıyla aynı yoldan gider; FU29'un kapsamına ve sabit listesine dokunmaz, sıra bağımlılığı yaratmaz. İletim garantisi (kuyruk) yok: bu MOD-0178 sahibine açıkça söylenir; garanti istenirse (c) ayrı iştir. FU29 DL-1 önce birleşirse bu paketin satırlarına `EntityType` / `EntityId` eklemek küçük bir izleme işidir (Follow-up) | MOD-0018 sahibi; bilgi MOD-0178 sahibi | Onay satırından önce |
