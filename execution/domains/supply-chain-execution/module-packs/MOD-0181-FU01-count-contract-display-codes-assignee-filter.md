@@ -12,8 +12,8 @@ entity_base: EntityBase
 form_field_count: 0
 status: ready-for-dev
 approval_status: pending
-revision: "r3 (2026-11-13) — r2 bağımsız incelemesi (docs/records/reviews/MOD-0181-FU01/2026-11-13-96648a74.md, KOŞULLU; 1 engel, 4 orta, 4 düşük) kapatıldı; kapanış tablosu §19.5. F-1 (engel): submit (WithVariance) ve — r3 ölçümüyle — giriş (RecordCountLineHandler) satırı alan alan yeniden kurup dört üyeyi siliyordu; iki dosya DL-1 Repo Scope'ta, §4.1 düzeltildi, yeni AC-16 + S-FU01-16a / S-FU01-16b. F-2: AC-14 ve S-FU01-14 DL-1'e taşındı. F-3: CT dondurma adımı listesi tamamlandı (1.1.0 fikstürü sha256 sabitiyle, başlık testi, açıklama değişikliği çıkarıldı, contracts README satırı, Gateway testinin dört 1.1.0 metni). F-4: AC-7'ye kendi sabotajı S-FU01-7 (Accept-Language'e göre SkuName seçimi), eski metin AC-4 (a) olarak düzeltildi. F-5: sahip kararı (Beste, 'İkisi de SKU adı', docs/records/decisions/2026-11/mvp5-wms-ct-owner-decisions-2026-11-13.md:64-66) — skuName mobil yüzeylerinde her yerde getSku name; MOD-0182 ScanResolved FIX-01'de hizalanır (§2.3 kural 3, §8.2, §20). F-6…F-9: release okumalarının yeri, sahte PRODUCT-MASTER dosyası (X-3), tüketici toleransı, AC-12 ölçüm testleri. Künye ready-for-dev / pending kaldı. AC-1…AC-15 kimlikleri ve anlamları değişmedi (AC-7 sabotajı, AC-12 ölçüm adları, AC-13 izin listesi, AC-14 dilimi değişti); yeni AC-16. Kimlik ön kontrolü yeniden koşulmadı (kimlik ve ad değişmedi). r2 (2026-11-13, cd8e2641f) — sahip ve CT kararları işlendi (karar kaydı docs/records/decisions/2026-11/mvp5-wms-ct-owner-decisions-2026-11-13.md:60-63, commit a1979335f): Q-1 = A (dört görünen üye satır açılırken bir kez yazılır, kanıt kopyası); Q-2 = MDM getSku name aynen (tek değerli, dil yok, yoksa üye yazılmaz; K-4 aynı kuralı kullanır); X-1 = evet (XMC-001 sahip onayı: MOD-0173 SkuReference.cs ve ProductMasterHttpClient.cs eklemeli SKU name okuması, Repo Scope); Q-3 = A (önce CT sözleşme dondurma, sonra DL-1); Q-4 = sürüm dondurulma sırasıyla numaralanır. §19.4 açık sorular tablosu karar tablosuna çevrildi. Künye status ready-for-dev (S-49), approval_status pending. AC, sabotaj, dilim ve kapsam değişmedi; değişen yalnız seçimlerin yazımı (§1, §2.3, §5, §7, §8.2, §8.5, §18, §19, §23, §24). Kimlik ön kontrolü yeniden koşulmadı (kimlik ve ad değişmedi). r1 (2026-11-13, b91577c74) — ilk taslak. Girdi: sahip kararı K-2 (Beste, 2026-11-13; docs/records/decisions/2026-11/mod0181-owner-decisions-2026-11-12.md 'Ek — 2026-11-13'), mobil sayım cevapları (work-packs/mobile/2026-11-13-cycle-count/, soru 2 ve 3; mobilin K-2 / K-3 diye andığı iki madde K-2 kararında birlikte kabul edildi), donmuş WMS-COUNT-BUNDLE 1.1.0, Inventory servis kodu (HEAD ca36b19be). Kimlik ön kontrolü bu oturumda koşuldu (§0). Bağımsız inceleme (CT-APR-02) ve onay satırı (CT-APR-01) yok."
-status_note: "ready-for-dev r3 — approval_status pending; kod izni yok. r2 incelemesinin (KOŞULLU) F-1…F-9 bulguları r3'te kapandı (§19.5); r3 için kısa yeniden inceleme (CT-APR-02) önerilir. Dilim başlamadan sahip teyidi bekleyen XMC-001 satırı: X-3 (paylaşılan sahte PRODUCT-MASTER, test altyapısı). Önceki durum (r2): Q-1…Q-4 ve X-1 seçildi (§19.4, docs/records/decisions/2026-11/mvp5-wms-ct-owner-decisions-2026-11-13.md:60-63). Sırada: bağımsız inceleme (CT-APR-02), içerik onayı ve onay satırı (CT-APR-01, onaylayan Ali / GitHub GMG-ERP; satırları yazan hesap Beste'nin — yazan ≠ onaylayan, MOD-0181 D-1 emsali). XMC-001 X-1 (MOD-0173 PRODUCT-MASTER istemcisine SKU adı) sahip onaylı. Registry satırını CT yazar. target: TBD — sahip tarihi yok, plan satırı verilmedi."
+revision: "r4 (2026-11-13) — yalnız r3 incelemesinin F-10 bulgusu (docs/records/reviews/MOD-0181-FU01/2026-11-13-a78a6bbb.md, KOŞULLU) kapatıldı: release'in bin kodu ve lot numarası okuması işlem öncesi ön okumaya taşındı (ScopeSkusAsync yerine bin'leri, SKU anahtarlarını ve lot kimliklerini döndüren ön okuma), NeedsFlags yalnız ön okuma ile anlık görüntü arasında gelen değerler için yedek; ebeveynin AC52a testi (tek anlık görüntü işlemi) koruyucu olarak AC-5'te, yeni sabotaj S-FU01-5b (§5, §8.1, §16, §17, §19.6, §24). X-3 sahip teyidi kaydedildi (commit 4fa71d957, docs/records/decisions/2026-11/mvp5-wms-ct-owner-decisions-2026-11-13.md:67). Başka metin, AC kimliği ve dilim değişmedi. r3 (2026-11-13, c6a2b800f) — r2 bağımsız incelemesi (docs/records/reviews/MOD-0181-FU01/2026-11-13-96648a74.md, KOŞULLU; 1 engel, 4 orta, 4 düşük) kapatıldı; kapanış tablosu §19.5. F-1 (engel): submit (WithVariance) ve — r3 ölçümüyle — giriş (RecordCountLineHandler) satırı alan alan yeniden kurup dört üyeyi siliyordu; iki dosya DL-1 Repo Scope'ta, §4.1 düzeltildi, yeni AC-16 + S-FU01-16a / S-FU01-16b. F-2: AC-14 ve S-FU01-14 DL-1'e taşındı. F-3: CT dondurma adımı listesi tamamlandı (1.1.0 fikstürü sha256 sabitiyle, başlık testi, açıklama değişikliği çıkarıldı, contracts README satırı, Gateway testinin dört 1.1.0 metni). F-4: AC-7'ye kendi sabotajı S-FU01-7 (Accept-Language'e göre SkuName seçimi), eski metin AC-4 (a) olarak düzeltildi. F-5: sahip kararı (Beste, 'İkisi de SKU adı', docs/records/decisions/2026-11/mvp5-wms-ct-owner-decisions-2026-11-13.md:64-66) — skuName mobil yüzeylerinde her yerde getSku name; MOD-0182 ScanResolved FIX-01'de hizalanır (§2.3 kural 3, §8.2, §20). F-6…F-9: release okumalarının yeri, sahte PRODUCT-MASTER dosyası (X-3), tüketici toleransı, AC-12 ölçüm testleri. Künye ready-for-dev / pending kaldı. AC-1…AC-15 kimlikleri ve anlamları değişmedi (AC-7 sabotajı, AC-12 ölçüm adları, AC-13 izin listesi, AC-14 dilimi değişti); yeni AC-16. Kimlik ön kontrolü yeniden koşulmadı (kimlik ve ad değişmedi). r2 (2026-11-13, cd8e2641f) — sahip ve CT kararları işlendi (karar kaydı docs/records/decisions/2026-11/mvp5-wms-ct-owner-decisions-2026-11-13.md:60-63, commit a1979335f): Q-1 = A (dört görünen üye satır açılırken bir kez yazılır, kanıt kopyası); Q-2 = MDM getSku name aynen (tek değerli, dil yok, yoksa üye yazılmaz; K-4 aynı kuralı kullanır); X-1 = evet (XMC-001 sahip onayı: MOD-0173 SkuReference.cs ve ProductMasterHttpClient.cs eklemeli SKU name okuması, Repo Scope); Q-3 = A (önce CT sözleşme dondurma, sonra DL-1); Q-4 = sürüm dondurulma sırasıyla numaralanır. §19.4 açık sorular tablosu karar tablosuna çevrildi. Künye status ready-for-dev (S-49), approval_status pending. AC, sabotaj, dilim ve kapsam değişmedi; değişen yalnız seçimlerin yazımı (§1, §2.3, §5, §7, §8.2, §8.5, §18, §19, §23, §24). Kimlik ön kontrolü yeniden koşulmadı (kimlik ve ad değişmedi). r1 (2026-11-13, b91577c74) — ilk taslak. Girdi: sahip kararı K-2 (Beste, 2026-11-13; docs/records/decisions/2026-11/mod0181-owner-decisions-2026-11-12.md 'Ek — 2026-11-13'), mobil sayım cevapları (work-packs/mobile/2026-11-13-cycle-count/, soru 2 ve 3; mobilin K-2 / K-3 diye andığı iki madde K-2 kararında birlikte kabul edildi), donmuş WMS-COUNT-BUNDLE 1.1.0, Inventory servis kodu (HEAD ca36b19be). Kimlik ön kontrolü bu oturumda koşuldu (§0). Bağımsız inceleme (CT-APR-02) ve onay satırı (CT-APR-01) yok."
+status_note: "ready-for-dev r4 — approval_status pending; kod izni yok. r3 incelemesinin tek bulgusu F-10 r4'te kapandı (§19.6); r4 için fark üzerinden kısa yeniden inceleme (CT-APR-02), sonra onay satırı (CT-APR-01, onaylayan Ali). XMC-001 X-1, X-3 sahip onaylı; dondurmadan önce mobil bilinmeyen üye toleransı teyidi (CT). Önceki durum (r3): r2 incelemesinin F-1…F-9 bulguları r3'te kapandı (§19.5). Önceki durum (r2): Q-1…Q-4 ve X-1 seçildi (§19.4, docs/records/decisions/2026-11/mvp5-wms-ct-owner-decisions-2026-11-13.md:60-63). Sırada: bağımsız inceleme (CT-APR-02), içerik onayı ve onay satırı (CT-APR-01, onaylayan Ali / GitHub GMG-ERP; satırları yazan hesap Beste'nin — yazan ≠ onaylayan, MOD-0181 D-1 emsali). XMC-001 X-1 (MOD-0173 PRODUCT-MASTER istemcisine SKU adı) sahip onaylı. Registry satırını CT yazar. target: TBD — sahip tarihi yok, plan satırı verilmedi."
 risk: LOW
 risk_reason: "Yalnız eklemeli: dört isteğe bağlı görünen kod üyesi ve iki isteğe bağlı liste süzgeci. Yeni uç, yeni izin, yeni yazma komutu, yeni hata kodu yok. Kör sayım kuralına ve defter yazımına dokunmaz. Risk iki noktada: PRODUCT-MASTER okumasının release'e yük getirmemesi (aynı çağrı, AC-5) ve sözleşme sürüm numarasının MOD-0182 eki ile sırası (Q-4: dondurulma sırasıyla)."
 owner: supply-chain-execution / merkez (Beste) — MVP-5
@@ -27,10 +27,11 @@ dependencies: [MOD-0181 (ebeveyn; DL-1…DL-5 kodu, WMS-COUNT-BUNDLE 1.1.0 FROZE
 
 # MOD-0181-FU01 — Sayım sözleşmesi 1.2: satırda görünen kodlar ve atanan süzgeci
 
-> **ready-for-dev (r3, 2026-11-13).** Bu paket `status: ready-for-dev`, `approval_status: pending`'dir; bağımsız inceleme (CT-APR-02) ve
+> **ready-for-dev (r4, 2026-11-13).** Bu paket `status: ready-for-dev`, `approval_status: pending`'dir; bağımsız inceleme (CT-APR-02) ve
 > onay satırı (CT-APR-01, onaylayan Ali) olmadan **kod yazılmaz** (AGENTS.md Çekirdek madde 7). r2: Q-1…Q-4 ve X-1 seçildi (§19.4,
 > `docs/records/decisions/2026-11/mvp5-wms-ct-owner-decisions-2026-11-13.md:60-63`). r3: r2 incelemesinin bulguları kapandı (§19.5) — en önemlisi, satırı alan alan yeniden kuran giriş ve submit
-> işleyicileri de dört üyeyi korur (§4.1, AC-16).
+> işleyicileri de dört üyeyi korur (§4.1, AC-16). r4: release'in görünen değer okumaları anlık görüntü işleminden önce yapılır; release yine tek
+> anlık görüntü işlemi açar (§8.1, AC-5, ebeveynin AC52a testi).
 > Kapsam K-2 kararıyla sınırlıdır: WMS-COUNT-BUNDLE'ın eklemeli sürümünde `CycleCountLine`'a dört isteğe bağlı görünen üye
 > (`locationCode`, `skuCode`, `skuName`, `lotNumber`) ve `listCycleCounts`'a iki isteğe bağlı süzgeç (`assignedTo`, `unassigned`).
 > 1.1.0 FROZEN değişmez. Rol yetkisi genişletilmez. Kör sayım kuralı aynen kalır.
@@ -179,12 +180,12 @@ Hepsi `services/Diten.InventoryService/` altında (aksi yazılmadıkça):
 | Dosya | Değişiklik | Dilim |
 |---|---|---|
 | `src/Diten.InventoryService.Domain/CycleCount/Entities/CycleCountEntities.cs` | `CycleCountLine`'a dört alan | DL-1 |
-| `src/Diten.InventoryService.Domain/CycleCount/Repositories/ICycleCountRepository.cs` | `CycleCountQuery`'ye iki alan | DL-1 |
-| `src/Diten.InventoryService.Persistence/CycleCount/CycleCountRepository.cs` | `ListAsync` süzgeci; bin kodu okuması mevcut `LocationNamesAsync` ile (işlem dışında, §8.1) | DL-1 |
+| `src/Diten.InventoryService.Domain/CycleCount/Repositories/ICycleCountRepository.cs` | `CycleCountQuery`'ye iki alan; ön okuma imzası (`ScopeSkusAsync` yerine `ScopePreviewAsync`, §8.1 — r4, F-10) | DL-1 |
+| `src/Diten.InventoryService.Persistence/CycleCount/CycleCountRepository.cs` | `ListAsync` süzgeci; ön okuma `ScopeSkusAsync` (bugün `:266-280`) → `ScopePreviewAsync`: aynı iki sorgu (kapsam bin'leri + bakiye satırları), bin'leri, SKU anahtarlarını ve kayıtlı lot kimliklerini döndürür (r4, F-10); bin kodu mevcut `LocationNamesAsync` ile (işlem dışında, §8.1) | DL-1 |
 | `src/Diten.InventoryService.Persistence/CycleCount/CycleCountIndexConfiguration.cs` | §4.2 indeksi | DL-1 |
 | `src/Diten.InventoryService.Application/Features/CycleCounts/Queries/GetCycleCountListQuery.cs` | iki parametre | DL-1 |
 | `src/Diten.InventoryService.Application/Features/CycleCounts/Handlers/QueryHandlers/GetCycleCountListHandler.cs` | çözüm + doğrulama | DL-1 |
-| `src/Diten.InventoryService.Application/Features/CycleCounts/Handlers/CommandHandlers/ReleaseCycleCountHandler.cs` | Snapshot satırlarına dört üye; yeni kurucu bağımlılığı `ILotRepository`; görünen değer önbelleği ve işlem dışı okuma (§8.1) | DL-1 |
+| `src/Diten.InventoryService.Application/Features/CycleCounts/Handlers/CommandHandlers/ReleaseCycleCountHandler.cs` | Snapshot satırlarına dört üye; yeni kurucu bağımlılığı `ILotRepository`; görünen değer önbelleği **anlık görüntü işleminden önce** ön okumadan doldurulur, `NeedsFlags` yalnız arada gelen değerler için yedek (§8.1; r4, F-10) | DL-1 |
 | `src/Diten.InventoryService.Application/Features/CycleCounts/Handlers/CommandHandlers/RecordCountLineHandler.cs` | giriş satırını yeniden kurarken dört üyeyi taşır (r3, F-1 ölçümü) | DL-1 |
 | `src/Diten.InventoryService.Application/Features/CycleCounts/Handlers/CommandHandlers/SubmitCycleCountHandler.cs` | `WithVariance` dört üyeyi taşır (r3, F-1) | DL-1 |
 | `src/Diten.InventoryService.Application/Features/CycleCounts/Handlers/CommandHandlers/AddCountLineHandler.cs` | bulunan satıra dört üye | DL-1 |
@@ -233,13 +234,23 @@ Hepsi `services/Diten.InventoryService/` altında (aksi yazılmadıkça):
   (`services/Diten.InventoryService/src/Diten.InventoryService.Application/Features/CycleCount/Services/CycleCountProductFlags.cs:32`;
   çağıran `services/Diten.InventoryService/src/Diten.InventoryService.Application/Features/CycleCounts/Handlers/CommandHandlers/ReleaseCycleCountHandler.cs:90`)
   — **ek HTTP çağrısı yok**, çağrı yine anlık görüntü işleminin **dışında**. Satır kurucusu `ReleaseCycleCountHandler.cs:152-160`.
-  **Okumaların yeri (r3, F-6):** bin'ler ve lot kimlikleri ancak anlık görüntü okumasında (işlem içinde, `ReleaseCycleCountHandler.cs:115-160`)
-  bilinir. Bugünkü seri bayrağı deseni aynen kullanılır (`NeedsFlags`, `:89-93`): deneme, önbellekte görünen değeri olmayan bin'leri,
-  kayıtlı lot kimliklerini ve SKU'ları adlandırıp işlemi yazmadan bırakır; işleyici **işlem dışında** bin kodlarını tek
-  `LocationNamesAsync` çağrısıyla, lot numaralarını tek `ILotRepository.FindManyAsync` çağrısıyla (yeni kurucu bağımlılığı) okur ve SKU
-  kod / adını seri bayrağıyla aynı `GetSkuAsync`'ten alır; bulunamayan değer de "yok" olarak önbelleğe girer (sonsuz döngü yok), sonraki
-  deneme satırları önbellekten yazar. Okuma işlemin içinde yapılmaz, yeni oturum yöntemi (`ICycleCountWriteSession`) eklenmez; deneme
-  sayısı üst sınırı (`MaxAttempts`) değişmez. Kapsam deneme arasında değişirse eksikler yeniden adlandırılır (bugünkü bayrak davranışı).
+  **Okumaların yeri (r3 F-6, r4 F-10 — ön okuma):** release bugün seri bayraklarını anlık görüntü işleminden **önce** okur: işlem dışı ön
+  okuma `ScopeSkusAsync` (`services/Diten.InventoryService/src/Diten.InventoryService.Persistence/CycleCount/CycleCountRepository.cs:266-280`) kapsamın bin'lerini ve bakiye satırlarını okuyup yalnız SKU anahtarlarını döndürür,
+  bayraklar ondan alınır (`services/Diten.InventoryService/src/Diten.InventoryService.Application/Features/CycleCounts/Handlers/CommandHandlers/ReleaseCycleCountHandler.cs:50-53`, "normally ONE snapshot attempt" `:51`). FU01 bu ön okumayı genişletir:
+  1. `ScopeSkusAsync` yerine `ScopePreviewAsync` — **aynı iki sorgu** (ek veritabanı turu yok), dönüşü `{ BinIds, Skus, LotIds }`: kapsam bin'leri,
+     bakiye satırlarının SKU anahtarları ve kayıtlı lot biçimindeki (`LotPostingRules.IsRegisteredLotForm`) lot kimlikleri; elle yazılmış lot metni
+     kimlik değil, numaranın kendisidir (§4.1). Tek çağıran release'tir (`:52`); imza değişir, `ScopeSkusAsync` kalmaz.
+  2. İşlemden önce, sırayla: seri bayrağı + SKU kod / adı (aynı `GetSkuAsync`, SKU başına bir çağrı — AC-5), bin kodları (tek
+     `LocationNamesAsync`), lot numaraları (tek `ILotRepository.FindManyAsync`; yeni kurucu bağımlılığı). Hepsi önbelleğe yazılır;
+     ön okumada adı geçip değeri bulunamayan anahtar "yok" olarak önbelleğe girer (bir daha okunmaz, deneme doğurmaz).
+  3. Anlık görüntü işlemi satırları **yalnız önbellekten** yazar; işlem içinde okuma ya da HTTP çağrısı yoktur, yeni oturum yöntemi
+     (`ICycleCountWriteSession`) eklenmez.
+  4. **Yedek (yalnız yarış):** ön okuma ile anlık görüntü arasında kapsama yeni bir SKU, bin ya da lot gelirse (önbellekte hiç adı geçmeyen
+     anahtar) deneme bugünkü `NeedsFlags` yoluyla (`:89-93`) eksikleri adlandırıp işlemi yazmadan bırakır, eksikler işlem dışında okunur,
+     sonraki deneme yazar. Bu bugünkü bayrak yarışıyla aynı davranıştır; `MaxAttempts` (3, `:25`) değişmez.
+  **Koruyucu test:** ebeveynin `AC52a_a_posting_during_the_release_is_in_both_reads_or_in_neither`
+  (`services/Diten.InventoryService/tests/Diten.InventoryService.Tests/CycleCount/CycleCountReleaseTests.cs:222`, iddia `:250` `Assert.Equal(1, probeCalls)`) değişmeden yeşil kalır — stoklu, lotlu bir release **tek** anlık görüntü
+  işlemi açar (AC-5, S-FU01-5b).
 - **Bulunan satır (`addCycleCountLine`):** `SkuCode` / `SkuName` aynı `LineBehaviourAsync` içindeki `GetSkuAsync`'ten (`CycleCountProductFlags.cs:62`);
   `LotNumber` lot doğrulamasının zaten okuduğu lottan (`services/Diten.InventoryService/src/Diten.InventoryService.Application/Features/CycleCounts/Handlers/CommandHandlers/AddCountLineHandler.cs:133-135`);
   `LocationCode` isteğin `locationId`'sinin kodundan (tek `LocationNamesAsync`, yazma döngüsünden önce, işlem dışında). Satır kurucusu
@@ -399,7 +410,11 @@ sahibi integration-agent (ebeveyn DL-6), değişiklik sürüm metniyle sınırl�
   `lotNumber` olarak aynen gelir; (d) hiçbir üye UUID, boş metin ya da JSON null değildir. Sabotaj **S-FU01-4a:** ad yokken `SkuName = SkuId`
   yaz → (d) kırmızı; **S-FU01-4b:** ad yokken release'i 422 ile reddet → (a) kırmızı.
 - [ ] AC-5 (zorunlu) — Kodlar ek PRODUCT-MASTER çağrısı doğurmaz: N farklı SKU'lu release'te sahte istemcinin `GetSkuAsync` çağrı sayısı FU
-  öncesindeki ile aynıdır (N); bulunan satırda 1. Sabotaj **S-FU01-5:** kod / ad için ayrı bir `GetSkuAsync` çağrısı ekle → sayı iddiası kırmızı.
+  öncesindeki ile aynıdır (N); bulunan satırda 1. Release yine **tek anlık görüntü işlemi** açar (r4, F-10): ebeveynin
+  `AC52a_a_posting_during_the_release_is_in_both_reads_or_in_neither` testi (`Assert.Equal(1, probeCalls)`) değişmeden yeşil kalır ve FU01'in
+  lotlu, birden çok bin'li release vakası aynı sayıyı iddia eder. Sabotaj **S-FU01-5:** kod / ad için ayrı bir `GetSkuAsync` çağrısı ekle → sayı
+  iddiası kırmızı; **S-FU01-5b:** ön okumadan bin kodlarının önbelleğe yazılmasını kaldır (yalnız `NeedsFlags` yedeği kalsın) → AC52a ve FU01
+  vakası kırmızı (`probeCalls` 2).
 - [ ] AC-6 (zorunlu) — Kör sayım kuralı korunur: kör sayımda submit öncesi (ve submit sonrası `variances.read` olmayan çağırana) satır cevabı
   dört görünen üyeyi taşır, beş kör üyeden hiçbirini taşımaz; kör olmayan sayımda ikisi birden gelir. Sabotaj **S-FU01-6a:** dört üyeyi
   `showExpected` koşuluna bağla → kör vakada üye eksik, kırmızı; **S-FU01-6b:** `Line` eşlemesinde `ExpectedQuantity`'yi koşulsuz yaz → kör
@@ -445,6 +460,7 @@ sahibi integration-agent (ebeveyn DL-6), değişiklik sürüm metniyle sınırl�
 
 | Test | Yer | AC |
 |---|---|---|
+| Tek anlık görüntü işlemi (koruyucu) | ebeveynin `CycleCountReleaseTests.cs` `AC52a_a_posting_during_the_release_is_in_both_reads_or_in_neither` (değişmez) + `CycleCountDisplayCodesTests.cs` lotlu çok bin'li vaka | AC-5 |
 | Release / bulunan satır / yeniden sayım kod yazımı, eksik kaynak, çağrı sayısı | yeni `CycleCountDisplayCodesTests.cs`; sahte PRODUCT-MASTER paylaşılan `services/Diten.InventoryService/tests/Diten.InventoryService.Tests/TestInfrastructure/StubProductMaster.cs` (`SetDisplay` adı → `getSku` `name`; `GetSkuCalls` sayacı — X-3) | AC-1, AC-2, AC-3, AC-4, AC-5, AC-7 |
 | Sonraki yazımlarda korunma (giriş, submit, onay, ret, yeniden sayım, retry, resolve) | `CycleCountDisplayCodesTests.cs` | AC-16 |
 | Kör sayım iki yön | `CycleCountDisplayCodesTests.cs` (mevcut kör testleri değişmeden yeşil) | AC-6 |
@@ -478,8 +494,9 @@ Her sabotaj tek satırdır, koşulur, kırmızı görülür ve geri alınır; ka
 - [x] X-1 sahip onayı (XMC-001, Beste, 2026-11-13)
 - [ ] CT: registry satırı `MOD-0181-FU01`; dondurmadan sonra mobil sözleşme notu (§8.4 süzgeç uyarısı dahil)
 - [ ] CT: dondurmadan önce mobil ekipten bilinmeyen üye toleransı teyidi (§8.4, r3 F-8)
-- [ ] X-3 sahip teyidi (paylaşılan `StubProductMaster.cs`, dilim başlamadan)
+- [x] X-3 sahip teyidi (paylaşılan `StubProductMaster.cs`; Beste, `docs/records/decisions/2026-11/mvp5-wms-ct-owner-decisions-2026-11-13.md:67`, commit `4fa71d957`)
 - [x] r2 inceleme bulguları F-1…F-9 kapandı (§19.5)
+- [x] r3 inceleme bulgusu F-10 kapandı (§19.6)
 
 ## 19. Implementation Notes
 
@@ -548,6 +565,12 @@ Kaynak: `docs/records/decisions/2026-11/mvp5-wms-ct-owner-decisions-2026-11-13.m
 | F-8 | DÜŞÜK | "kırılmaz" yalnız ölçülen tüketici için; Web koddan okundu, mobil teyidi CT'de | §8.4, §18 |
 | F-9 | DÜŞÜK | AC-12'ye iki test adı, satırları ve koşu komutu | §16 |
 
+### 19.6 r3 → r4 kapanış tablosu (inceleme `docs/records/reviews/MOD-0181-FU01/2026-11-13-a78a6bbb.md`)
+
+| Bulgu | Önem | Kapanış | Yer |
+|---|---|---|---|
+| F-10 | ORTA | bin kodu ve lot numarası işlemden önce, genişletilmiş ön okumadan (`ScopePreviewAsync`: aynı iki sorgu, bin + SKU + lot kimliği) önbelleğe; anlık görüntü işlemi yalnız önbellekten yazar; `NeedsFlags` yalnız arada gelen değerler için yedek; ebeveynin AC52a testi koruyucu olarak AC-5'te, S-FU01-5b | §5, §8.1, §16, §17, §24 |
+
 ## 20. Follow-up Items
 
 - **FU-0181-FU01-WEB** — Web sayım formu ve Variance Trace adları saklanan dört üyeden okur (`MasterLabelResolver` ana veri okumaları yerine);
@@ -594,13 +617,13 @@ Paket onaylanmadan (künye `approved` / `ready-for-dev` + CT-APR-02 inceleme kay
 | Adım | Başlamadan kapanması gereken | Seam'ler (XMC-001) | AC | Sabotajlar |
 |---|---|---|---|---|
 | CT dondurma | seçimler yapıldı (Q-1…Q-4); paket onayı; mobil bilinmeyen üye toleransı teyidi (§8.4) | X-2 `Mod0181CycleCountRouteTests.cs` dört sürüm metni (integration-agent dosyası; yalnız sürüm metni, aynı commit) | AC-13 | S-FU01-13 |
-| DL-1 | CT dondurması (Q-3 = A); X-1 onaylı; X-3 teyidi | X-1 MOD-0173 `SkuReference.cs` + `ProductMasterHttpClient.cs` (sona isteğe bağlı `Name`; mevcut çağıranlar değişmez — konumlu kurucu korunur); X-3 paylaşılan `StubProductMaster.cs` | AC-1…AC-12, AC-14, AC-15, AC-16 | S-FU01-1, S-FU01-2, S-FU01-3, S-FU01-4a, S-FU01-4b, S-FU01-5, S-FU01-6a, S-FU01-6b, S-FU01-7, S-FU01-8, S-FU01-9, S-FU01-10, S-FU01-11, S-FU01-12, S-FU01-14, S-FU01-16a, S-FU01-16b (AC-15 kanıt maddesi — kendi sabotajı yok) |
+| DL-1 | CT dondurması (Q-3 = A); X-1 ve X-3 onaylı | X-1 MOD-0173 `SkuReference.cs` + `ProductMasterHttpClient.cs` (sona isteğe bağlı `Name`; mevcut çağıranlar değişmez — konumlu kurucu korunur); X-3 paylaşılan `StubProductMaster.cs` | AC-1…AC-12, AC-14, AC-15, AC-16 | S-FU01-1, S-FU01-2, S-FU01-3, S-FU01-4a, S-FU01-4b, S-FU01-5, S-FU01-5b, S-FU01-6a, S-FU01-6b, S-FU01-7, S-FU01-8, S-FU01-9, S-FU01-10, S-FU01-11, S-FU01-12, S-FU01-14, S-FU01-16a, S-FU01-16b (AC-15 kanıt maddesi — kendi sabotajı yok) |
 
 | XMC | Dosya | Değişiklik | Sahip | Durum |
 |---|---|---|---|---|
 | X-1 | `services/Diten.InventoryService/src/Diten.InventoryService.Application/Common/Upstream/SkuReference.cs`, `services/Diten.InventoryService/src/Diten.InventoryService.Infrastructure/Upstream/ProductMasterHttpClient.cs` | `SkuReference`'a sona `string? Name = null`; istemci `getSku` cevabından `name`'i `OptionalString` ile okur (`canonicalCode` satırının yanında). Yalnız gösterim; hiçbir kural okumaz. Emsal: "owner step MOD-0173 (upstream okumaları): SKU kodu" (`bd50db68b`) | MOD-0173 (merkez, Beste) | sahip onaylı (XMC-001, Beste, 2026-11-13, `docs/records/decisions/2026-11/mvp5-wms-ct-owner-decisions-2026-11-13.md:60-63`) |
 | X-2 | `gateway/Diten.ApiGateway.Tests/Mod0181CycleCountRouteTests.cs` | dört "1.1.0" metni (`:11`, `:40`, `:120` `ContractVersion`, `:149`) yeni sürüm; uç sayısı 25 değişmez | integration-agent (ebeveyn DL-6) | CT dondurma commit'inde |
-| X-3 | `services/Diten.InventoryService/tests/Diten.InventoryService.Tests/TestInfrastructure/StubProductMaster.cs` | eklemeli: `GetSkuAsync` cevabına `SetDisplay` adı (`Name`, `:103` yanında) ve `GetSkuCalls` sayacı; mevcut testler değişmeden yeşil | paylaşılan test altyapısı (MOD-0173 kökenli; merkez, Beste) | dilim başlamadan sahip teyidi bekliyor (r3, F-7) |
+| X-3 | `services/Diten.InventoryService/tests/Diten.InventoryService.Tests/TestInfrastructure/StubProductMaster.cs` | eklemeli: `GetSkuAsync` cevabına `SetDisplay` adı (`Name`, `:103` yanında) ve `GetSkuCalls` sayacı; mevcut testler değişmeden yeşil | paylaşılan test altyapısı (MOD-0173 kökenli; merkez, Beste) | sahip onaylı (XMC-001 X-1 onayının kapsamında; Beste, "Evet", `docs/records/decisions/2026-11/mvp5-wms-ct-owner-decisions-2026-11-13.md:67`, commit `4fa71d957`) |
 
 Tek çalışma dalı: `feature/sce/mod-0173-inventory-ledger-valuation` (ebeveyn Q-23 = A).
 
