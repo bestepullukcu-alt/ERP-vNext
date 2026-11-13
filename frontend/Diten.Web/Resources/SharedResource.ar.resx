@@ -1300,4 +1300,13 @@
   <data name="Perm.Entity.BARCODESETTINGS" xml:space="preserve">
     <value>إعدادات الباركود</value>
   </data>
+  <data name="Nav.Module.BUSINESSPARTNERMASTER" xml:space="preserve">
+    <value>البيانات الرئيسية لشركاء الأعمال</value>
+  </data>
+  <data name="Nav.Page.BUSINESSPARTNERS" xml:space="preserve">
+    <value>شركاء الأعمال</value>
+  </data>
+  <data name="Perm.Entity.BUSINESSPARTNERS" xml:space="preserve">
+    <value>شركاء الأعمال</value>
+  </data>
 </root>

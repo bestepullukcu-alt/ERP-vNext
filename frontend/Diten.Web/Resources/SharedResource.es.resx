@@ -1301,4 +1301,13 @@
   <data name="Perm.Entity.BARCODESETTINGS" xml:space="preserve">
     <value>Configuración de códigos de barras</value>
   </data>
+  <data name="Nav.Module.BUSINESSPARTNERMASTER" xml:space="preserve">
+    <value>Maestro de Socios Comerciales</value>
+  </data>
+  <data name="Nav.Page.BUSINESSPARTNERS" xml:space="preserve">
+    <value>Socios comerciales</value>
+  </data>
+  <data name="Perm.Entity.BUSINESSPARTNERS" xml:space="preserve">
+    <value>Socios comerciales</value>
+  </data>
 </root>

@@ -1359,4 +1359,13 @@
   <data name="Perm.Entity.BARCODESETTINGS" xml:space="preserve">
     <value>Barkod Ayarları</value>
   </data>
+  <data name="Nav.Module.BUSINESSPARTNERMASTER" xml:space="preserve">
+    <value>İş Ortağı Ana Verisi</value>
+  </data>
+  <data name="Nav.Page.BUSINESSPARTNERS" xml:space="preserve">
+    <value>İş Ortakları</value>
+  </data>
+  <data name="Perm.Entity.BUSINESSPARTNERS" xml:space="preserve">
+    <value>İş Ortakları</value>
+  </data>
 </root>
