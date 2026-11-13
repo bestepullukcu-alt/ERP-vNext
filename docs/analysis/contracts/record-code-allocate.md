@@ -383,6 +383,13 @@ sonradan yalnız eklemeli değişiklikle gelir (§13). KAPANDI satırları (N-1,
 
 ## 14. Değişiklik geçmişi
 
+- Bilgi notu (2026-11-13, MOD-0040-FU02 DL-3; sürüm açılmadı, istek / cevap / kod listesi değişmedi): §4'te `RECORD_TYPE_UNKNOWN`
+  "tür katalogda yok (KALSIN, İKİSİ DE, …)" diye tanımlıdır. DL-3 ile İKİSİ DE türü `TTY` (Görev Türü) Platform kataloğuna yalnız süreç içi
+  çağıranla (Diten.Platform) girdi; iç uçta hiçbir kimlik bilgisi bağlamasında `TTY` yoktur. Bu nedenle iç uçtan `TTY` isteği artık 422
+  `RECORD_TYPE_UNKNOWN` değil, adım 7'de 403 `RECORD_CODE_FORBIDDEN` alır (Denied ret satırı). Öteki İKİSİ DE türleri (PFL, PRG, PRJ, INI,
+  INV) 422 kalır. Normatif metin FU-RCS-20 sürümünde "bağlanmamış İKİSİ DE" diye daraltılır. Tüketici etkisi yok: `TTY` hiçbir HTTP
+  tüketicisinin listesinde değildi. Bildirim: Treasury CT ve MDM sahibi (CT, 2026-11-13).
+
 - 1.0.0 rev 9 (2026-11-02) — paket r10, son bakış 01 tur 4 F-1: §12'ye "Bekletir" sütunu ve dondurma kuralı (N-2, N-3, N-4, N-7,
   N-9, N-10 bekletir; N-8, N-11, N-12 bekletmez); başlık cümlesi buna göre. İstek, cevap ve hata kodları değişmedi.
 
