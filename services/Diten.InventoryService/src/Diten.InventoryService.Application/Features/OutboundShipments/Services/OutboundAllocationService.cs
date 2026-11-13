@@ -205,9 +205,9 @@ public sealed class OutboundAllocationService
                 {
                     foreach (var bin in a.PlannedBins)
                     {
-                        var task = PickTask(copy, line, a, bin, numbers[(a.AllocSeq, bin.LocationId)], now);
+                        var task = OutboundPickTaskFactory.PickTask(copy, line, a, bin, numbers[(a.AllocSeq, bin.LocationId)], now);
                         tasks.Add(task);
-                        taskEvents.Add(TaskCreated(task, now));
+                        taskEvents.Add(OutboundPickTaskFactory.TaskCreated(task, now, _support));
                     }
                 }
             }
@@ -244,66 +244,6 @@ public sealed class OutboundAllocationService
         => current.Status == OutboundStatus.AllocationFailed && current.AllocationFailure is { } failure
             ? FailureResponse<OutboundShipmentViewDto>(failure)
             : Response<OutboundShipmentViewDto>.Success(await _reads.ViewAsync(current, ct), createdStatus);
-
-    private static WarehouseTask PickTask(OutboundShipment o, OutboundLine line, OutboundAllocation a, OutboundPlannedBin bin, string number, DateTimeOffset now)
-        => new()
-        {
-            Id = Guid.NewGuid(),
-            CreatedAt = now,
-            Version = 1,
-            Number = number,
-            CompanyCodePrefix = o.CompanyCodePrefix,
-            WarehouseCode = o.WarehouseCode,
-            Kind = WarehouseTaskKind.Pick,
-            Status = WarehouseTaskStatus.Open,
-            Origin = WarehouseTaskOrigin.Outbound,
-            SourceRef = new WarehouseTaskSourceRef
-            {
-                SourceModule = WarehouseContract.ReservationSourceModule, SourceType = OutboundAllocationRules.ReservationType,
-                SourceDocumentId = o.Id.ToString("D"), SourceLineId = line.LineSeq.ToString(CultureInfo.InvariantCulture)
-            },
-            WarehouseId = o.WarehouseId,
-            ItemId = line.ItemId,
-            SkuId = line.SkuId,
-            SkuLevel = line.SkuLevel,
-            LotId = a.LotId,
-            LotNumber = a.LotNumber,
-            SerialControlled = line.SerialControlled,
-            StockStatus = StockStatus.Available,
-            FromLocationId = bin.LocationId,
-            ToLocationId = o.StagingLocationId,
-            PlannedQuantity = bin.Quantity,
-            BaseUomId = line.BaseUomId,
-            CreatedBy = o.CreatedBy,
-            CreatedByName = o.CreatedByName,
-            CorrelationId = o.CorrelationId,
-            OutboundId = o.Id,
-            LineSeq = line.LineSeq,
-            AllocSeq = a.AllocSeq,
-            ReservationId = a.ReservationId,
-            FefoRank = a.FefoRank,
-            OutboundNumber = o.OutboundNumber // DL-5: the pick movement's documentGroupId (§8.19)
-        };
-
-    private WarehouseTaskEvent TaskCreated(WarehouseTask task, DateTimeOffset now) => new()
-    {
-        Id = Guid.NewGuid(),
-        CreatedAt = now,
-        TaskId = task.Id,
-        Seq = ++task.EventSeq,
-        Kind = WarehouseTaskEventKind.Created,
-        ActorUserId = _support.UserId,
-        ActorName = _support.ActorName,
-        AtUtc = now,
-        CorrelationId = _support.CorrelationId,
-        Data = new Dictionary<string, string?>(StringComparer.Ordinal)
-        {
-            ["number"] = task.Number, ["origin"] = task.Origin.ToString(), ["outboundId"] = task.OutboundId?.ToString("D"),
-            ["allocSeq"] = task.AllocSeq?.ToString(CultureInfo.InvariantCulture), ["fromLocationId"] = task.FromLocationId.ToString("D"),
-            ["toLocationId"] = task.ToLocationId?.ToString("D"), ["lotId"] = task.LotId, ["plannedQuantity"] = InventoryQuantity.ToWire(task.PlannedQuantity),
-            ["reservationId"] = task.ReservationId?.ToString("D")
-        }
-    };
 
     // ── AllocationFailed ─────────────────────────────────────────────────────────────────────────────────
 
