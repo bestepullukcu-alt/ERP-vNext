@@ -29,7 +29,7 @@ public sealed class RecallFu01NodeTests
         var output = await node.StandardOutput.ReadToEndAsync();
         await node.WaitForExitAsync();
         Assert.True(node.ExitCode == 0, $"{output}\n{await error}");
-        Assert.Matches(new Regex(@"^# pass 7$", RegexOptions.Multiline), output);
+        Assert.Matches(new Regex(@"^# pass 8$", RegexOptions.Multiline), output);
         Assert.Matches(new Regex(@"^# fail 0$", RegexOptions.Multiline), output);
     }
 }

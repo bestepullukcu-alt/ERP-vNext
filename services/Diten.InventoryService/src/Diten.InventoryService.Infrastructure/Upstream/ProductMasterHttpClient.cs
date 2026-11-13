@@ -81,7 +81,9 @@ public sealed class ProductMasterHttpClient : IProductMasterClient
                 // WP-MVP1-FIX-LIVE2: the SKU code for display (evidence packs); absent stays null.
                 UpstreamHttp.OptionalString(root, "canonicalCode"),
                 // MOD-0178 DL-1 (pack §5, §8.12): the storage conditions — absent / not a list of codes stays null (unknown), never [].
-                StorageConditions(root)),
+                StorageConditions(root),
+                // XMC-001 X-1 (owner decision 2026-11-13): the SKU's own name for display; absent stays null.
+                UpstreamHttp.OptionalString(root, "name")),
             Unavailable,
             cancellationToken);
 

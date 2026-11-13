@@ -41,6 +41,9 @@ public static class WaveReads
             CancelledAt = WaveSupport.Wire(w.CancelledAt),
             CancelReason = w.CancelReason,
             CompletedAt = WaveSupport.Wire(w.CompletedAt),
+            RouteSummary = w.RouteSummary is { } r
+                ? new WaveRouteSummaryDto(r.TaskCount, r.FallbackCount, r.ProxyDistance, WaveSupport.Wire(r.ComputedAtUtc), r.Algorithm)
+                : null,
             Version = w.Version
         };
     }
@@ -60,6 +63,8 @@ public static class WaveReads
         ClosedBy = o.ClosedBy?.ToString("D"),
         ClosedAt = WaveSupport.Wire(o.ClosedAt),
         CloseReason = o.CloseReason,
+        IssuedTaskNumbers = o.IssuedAtUtc is null ? null : o.IssuedTaskNumbers.Order(StringComparer.Ordinal).ToList(),
+        IssuedAtUtc = WaveSupport.Wire(o.IssuedAtUtc),
         Version = o.Version
     };
 

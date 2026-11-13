@@ -14,7 +14,14 @@ public sealed record WaveShipTo(string Name, string Country, string? City, strin
 /// limit warnings (lines, allocations, planned bins — pack §4.2). Read only.
 /// </summary>
 public sealed record WaveOutbound(Guid Id, string Number, Guid WarehouseId, string? OrderRef, WaveShipTo ShipTo, string Status, string? PickIssuanceState,
-    int LineCount, int AllocationCount, int PlannedTaskCount, IReadOnlyList<Guid> PlannedBinIds, DateTimeOffset CreatedAt);
+    int LineCount, int AllocationCount, int PlannedTaskCount, IReadOnlyList<Guid> PlannedBinIds, DateTimeOffset CreatedAt)
+{
+    /// <summary>DL-2: the persisted pick plan — every planned bin of every allocation (pack §8.6 step 2, the route's input).</summary>
+    public IReadOnlyList<WaveOutboundPick> Plan { get; init; } = [];
+}
+
+/// <summary>One planned pick of an outbound: the allocation and the bin MOD-0178 planned for it.</summary>
+public sealed record WaveOutboundPick(int LineSeq, int AllocSeq, Guid LocationId);
 
 public sealed record WaveCandidateQuery(Guid WarehouseId, string? Search, string? ShipTo, bool IncludeAllocating, IReadOnlyCollection<Guid> ExcludedOutboundIds,
     int Page, int PageSize);
@@ -47,4 +54,11 @@ public interface IWaveInventoryReader
     Task<long> DeferredCountAsync(Guid warehouseId, CancellationToken cancellationToken = default);
 
     Task<IReadOnlyList<WaveBin>> BinsAsync(IReadOnlyCollection<Guid> binIds, CancellationToken cancellationToken = default);
+
+    /// <summary>DL-2: the MOD-0178 pick tasks with these ids, of the caller's company (the tasks a wave's members name).</summary>
+    Task<IReadOnlyList<WavePickTask>> TasksAsync(IReadOnlyCollection<Guid> taskIds, CancellationToken cancellationToken = default);
 }
+
+/// <summary>A MOD-0178 pick task as a wave shows it (draft §3.9 <c>WaveTask</c>): read only.</summary>
+public sealed record WavePickTask(Guid Id, string Number, string Status, Guid? OutboundId, string? OutboundNumber, int? AllocSeq, Guid FromLocationId,
+    decimal PlannedQuantity, decimal ConfirmedQuantity, string BaseUomId, Guid? AssigneeUserId);

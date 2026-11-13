@@ -13,4 +13,7 @@ public sealed record SetSupervisorPinCommand(string? Pin, string IdempotencyKey)
 {
     public CentralAuditMetadata CentralAudit => BarcodeCentralAudit.For("Update", "SupervisorPin");
     public Guid? CentralAuditEntityId(object? response) => null;
+
+    /// <summary>The PIN is never printed (a log line, an exception text, a debugger — CT FIX-01).</summary>
+    public override string ToString() => $"{nameof(SetSupervisorPinCommand)} {{ Pin = ***, IdempotencyKey = {IdempotencyKey} }}";
 }

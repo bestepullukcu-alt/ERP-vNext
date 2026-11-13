@@ -91,7 +91,7 @@ public sealed class OutboundShipmentReads
             tasks.OrderBy(t => t.AllocSeq).ThenBy(t => t.Number, StringComparer.Ordinal).Select(t => new OutboundPickTaskDto(
                 t.Id.ToString("D"), t.Number, t.Status.ToString(), t.LineSeq ?? 0, t.AllocSeq ?? 0, t.FromLocationId.ToString("D"),
                 codes.GetValueOrDefault(t.FromLocationId), (t.ToLocationId ?? Guid.Empty).ToString("D"), t.LotId, t.LotNumber, Q(t.PlannedQuantity),
-                Q(t.ConfirmedQuantity), t.AssigneeUserId?.ToString("D"), t.Version)).ToList(),
+                Q(t.ConfirmedQuantity), t.AssigneeUserId?.ToString("D"), t.Version, PutawayTasks.Services.PutawayTaskReads.WaveRef(t))).ToList(),
             o.ReadyAtUtc is { } ready ? Wire(ready) : null,
             Wire(o.CreatedAt),
             new OutboundPersonDto(o.CreatedBy.ToString("D"), o.CreatedByName),
@@ -103,8 +103,21 @@ public sealed class OutboundShipmentReads
             o.ShortDispatchUnresolved.Count == 0 ? null : o.ShortDispatchUnresolved.Select(u => new ShortDispatchUnresolvedDto(u.SkuId.ToString("D"), u.LotId,
                 Q(u.Expected), Q(u.Issued), u.Reason)).ToList(),
             CustomerRefWire(o.CustomerRef),
-            o.CustomerAddressId);
+            o.CustomerAddressId,
+            PickIssuanceWire(o.PickIssuance));
     }
+
+    /// <summary>
+    /// WMS-BUNDLE 1.2.0 <c>pickIssuance</c> (MOD-0180 X-8): absent when the tasks were opened at allocation; <c>Deferred</c> carries the state
+    /// only; <c>Issued</c> carries the time and — when a wave opened the tasks — the wave.
+    /// </summary>
+    public static PickIssuanceDto? PickIssuanceWire(OutboundPickIssuance? issuance) => issuance switch
+    {
+        null => null,
+        { State: PickIssuanceState.Deferred } => new PickIssuanceDto(nameof(PickIssuanceState.Deferred)),
+        _ => new PickIssuanceDto(issuance.State.ToString(), issuance.WaveId?.ToString("D"), issuance.WaveNumber,
+            issuance.IssuedAtUtc is { } at ? Wire(at) : null)
+    };
 
     /// <summary>FU01 DL-2 (pack §4.1): the canonical lower-case "D" form; null (not written — rule 4) when the recipient was entered by hand.</summary>
     public static string? CustomerRefWire(Guid? customerRef) => customerRef?.ToString("D");

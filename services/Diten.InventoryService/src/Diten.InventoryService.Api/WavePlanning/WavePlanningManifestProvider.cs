@@ -34,6 +34,7 @@ public sealed class WavePlanningManifestProvider : IModuleManifestProvider
                 new ModuleManifestPermission(WavePermissions.Create, "Create a wave", "Tenant"),
                 new ModuleManifestPermission(WavePermissions.Update, "Edit a draft wave and its orders", "Tenant"),
                 new ModuleManifestPermission(WavePermissions.SettingsConfigure, "Configure the warehouse wave setting", "Tenant"),
-                new ModuleManifestPermission(WavePermissions.Cancel, "Cancel a draft wave", "Tenant")
+                new ModuleManifestPermission(WavePermissions.Cancel, "Cancel a draft wave", "Tenant"),
+                new ModuleManifestPermission(WavePermissions.Release, "Release a wave", "Tenant")
             ]);
 }

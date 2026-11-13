@@ -8,6 +8,9 @@ namespace Diten.InventoryService.Application.Features.Waves;
 /// <summary>Draft §3.1 <c>limitWarnings[]</c> — an exceeded business limit (written, never refused — D-7).</summary>
 public sealed record WaveLimitWarningDto(string Kind, int Limit, int Actual);
 
+/// <summary>Draft §3.1 DL-2 member <c>routeSummary</c> — written with the release, absent before.</summary>
+public sealed record WaveRouteSummaryDto(int TaskCount, int FallbackCount, int ProxyDistance, string ComputedAtUtc, string Algorithm);
+
 /// <summary>Draft §3.1 <c>Wave</c>.</summary>
 public sealed record WaveDto
 {
@@ -45,6 +48,7 @@ public sealed record WaveDto
     public string? CancelledAt { get; init; }
     public string? CancelReason { get; init; }
     public string? CompletedAt { get; init; }
+    public WaveRouteSummaryDto? RouteSummary { get; init; }
     public required int Version { get; init; }
     public string ContractVersion { get; init; } = WaveContract.ContractVersion;
 }
@@ -65,6 +69,8 @@ public sealed record WaveOrderDto
     public string? ClosedBy { get; init; }
     public string? ClosedAt { get; init; }
     public string? CloseReason { get; init; }
+    public IReadOnlyList<string>? IssuedTaskNumbers { get; init; }
+    public string? IssuedAtUtc { get; init; }
     public required int Version { get; init; }
 }
 
@@ -160,3 +166,33 @@ public sealed record WaveFormInput(Guid WarehouseId, string WaveType, string Cut
 
 /// <summary>The warehouse setting a user writes (draft §4.1 <c>updateWaveWarehouseSettings</c> without key and reason).</summary>
 public sealed record WaveSettingsInput(bool WaveManaged, string? TimeZoneId, int RiskMinutesBeforeCutoff, int RiskProgressPercent, int PendingTaskMinutes);
+
+// ── DL-2: the release (draft §3.9) ──
+
+/// <summary>An order the release could not open tasks for, with the port's code (draft §3.9 <c>excludedOrders[]</c>).</summary>
+public sealed record WaveExcludedOrderDto(string OutboundId, string OutboundNumber, string Code);
+
+/// <summary>Draft §3.9 <c>WaveTask</c>: a pick task of the wave in route order — MOD-0178's task with the stored plan's place and bin.</summary>
+public sealed record WaveTaskDto
+{
+    public required string TaskId { get; init; }
+    public required string TaskNumber { get; init; }
+    public required string OutboundId { get; init; }
+    public required string OutboundNumber { get; init; }
+    public required int Sequence { get; init; }
+    public required string FromLocationId { get; init; }
+    public required string BinCode { get; init; }
+    public required string ZoneKey { get; init; }
+    public bool? RouteFallback { get; init; }
+    public required string Status { get; init; }
+    public string? AssigneeUserId { get; init; }
+    public required string PlannedQuantity { get; init; }
+    public required string ConfirmedQuantity { get; init; }
+    public required string BaseUomId { get; init; }
+}
+
+public sealed record WaveTaskPageDto(IReadOnlyList<WaveTaskDto> Items, long Total, int Page, int PageSize, string ContractVersion = WaveContract.ContractVersion);
+
+/// <summary>Draft §3.9 <c>WaveReleaseResult</c>.</summary>
+public sealed record WaveReleaseResultDto(WaveDto Wave, int IssuedOrderCount, int IssuedTaskCount, IReadOnlyList<WaveExcludedOrderDto> ExcludedOrders,
+    string ContractVersion = WaveContract.ContractVersion);

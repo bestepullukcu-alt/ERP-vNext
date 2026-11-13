@@ -17,7 +17,9 @@ namespace Diten.InventoryService.Tests.Warehouse;
 /// <item>its outbound part is WAREHOUSE-OUTBOUND 1.0.0 (Q-06 superset rule): the 1.0.0 file (kept as the fixture
 /// <c>wms-bundle-v1.0.0.openapi.yaml</c>) path-for-path and schema-for-schema EQUAL to <c>warehouse-outbound.openapi.yaml</c>; the current
 /// file equal but for the proposal §2.3 optional members (its single list) and the S2 methods on the two frozen path items;</item>
-/// <item>1.1.0 is additive over 1.0.0 (nothing of 1.0.0 removed or changed but the named widenings);</item>
+/// <item>1.1.0 is additive over 1.0.0 (nothing of 1.0.0 removed or changed but the named widenings); both compared as the frozen
+/// fixtures <c>wms-bundle-v1.0.0</c> / <c>wms-bundle-v1.1.0.openapi.yaml</c>;</item>
+/// <item>1.2.0 (MOD-0180 wave members, pack r11 §5.1 X-8 / CT-1) is additive over the 1.1.0 fixture;</item>
 /// <item>the operations are the routes the warehouse controllers serve, with their permission keys;</item>
 /// <item>JSON null is admitted at exactly the two named §8.23 members (rule 4 exception) and nowhere else in the WMS part.</item>
 /// </list>
@@ -29,6 +31,12 @@ public sealed class WmsBundleContractTests
 
     /// <summary>The 1.0.0 file as frozen by the CT step (commit 3adf141da), LF line ends — the 1.1.0 comparison base.</summary>
     private const string FrozenV10Sha256 = "3d60be9bd2427a689a05545a65c1032503f727110750acd5f5b788d038056a2c";
+
+    private static string FixtureV11Path
+        => Path.Combine(RepoPaths.ServiceRoot, "tests", "Diten.InventoryService.Tests", "Contract", "Fixtures", "wms-bundle-v1.1.0.openapi.yaml");
+
+    /// <summary>The 1.1.0 file as frozen (commits aff1cb49e + f46906485; taken at bc067110b), LF line ends — the 1.2.0 comparison base.</summary>
+    private const string FrozenV11Sha256 = "20be50d5f4778376e1d1f58d93a435f2dcbddf51cf8c0e3c837115566c6ef3f0";
 
     /// <summary>The schemas, responses and paths WAREHOUSE-OUTBOUND 1.0.0 defines (copied unchanged into WMS-BUNDLE).</summary>
     private static readonly string[] OutboundSchemas =
@@ -57,12 +65,12 @@ public sealed class WmsBundleContractTests
             .ToLowerInvariant();
 
     [Fact]
-    public void The_contract_is_WMS_BUNDLE_1_1_0_frozen_owned_by_MOD_0178()
+    public void The_contract_is_WMS_BUNDLE_1_2_0_frozen_owned_by_MOD_0178()
     {
         var file = Current;
         var info = file["info"]!;
         Assert.Equal("WMS-BUNDLE", info["title"]!.GetValue<string>());
-        Assert.Equal("1.1.0", info["version"]!.GetValue<string>());
+        Assert.Equal("1.2.0", info["version"]!.GetValue<string>());
         Assert.Equal("FROZEN", info["x-status"]!.GetValue<string>());
         Assert.Equal("MOD-0178", info["x-owner"]!.GetValue<string>());
         Assert.Equal("Diten.InventoryService", info["x-owner-service"]!.GetValue<string>());
@@ -70,9 +78,10 @@ public sealed class WmsBundleContractTests
         Assert.Equal("3.1.0", file["openapi"]!.GetValue<string>());
         Assert.Equal(WarehouseContract.BasePath, file["servers"]![0]!["url"]!.GetValue<string>());
         var changelog = info["x-changelog"]!.AsArray().Select(v => v!.GetValue<string>()).ToList();
-        Assert.Equal(2, changelog.Count);
+        Assert.Equal(3, changelog.Count);
         Assert.StartsWith("1.0.0 — CT freeze of S1", changelog[0], StringComparison.Ordinal);
         Assert.StartsWith("1.1.0 — additive", changelog[1], StringComparison.Ordinal);
+        Assert.StartsWith("1.2.0 — additive", changelog[2], StringComparison.Ordinal);
     }
 
     [Fact]
@@ -81,6 +90,15 @@ public sealed class WmsBundleContractTests
         Assert.Equal(FrozenV10Sha256, Sha256(FixtureV10Path));
         var fixture = Load(FixtureV10Path);
         Assert.Equal("1.0.0", fixture["info"]!["version"]!.GetValue<string>());
+        Assert.Equal("FROZEN", fixture["info"]!["x-status"]!.GetValue<string>());
+    }
+
+    [Fact]
+    public void The_v1_1_fixture_is_the_1_1_0_file_byte_for_byte()
+    {
+        Assert.Equal(FrozenV11Sha256, Sha256(FixtureV11Path));
+        var fixture = Load(FixtureV11Path);
+        Assert.Equal("1.1.0", fixture["info"]!["version"]!.GetValue<string>());
         Assert.Equal("FROZEN", fixture["info"]!["x-status"]!.GetValue<string>());
     }
 
@@ -160,7 +178,7 @@ public sealed class WmsBundleContractTests
     public void The_1_1_0_change_is_additive_over_1_0_0()
     {
         var before = Load(FixtureV10Path);
-        var after = Current;
+        var after = Load(FixtureV11Path);
         var allowed = new Dictionary<string, string>(StringComparer.Ordinal)
         {
             ["$.components.schemas.WarehouseTaskMembers.properties.number.pattern"] = "^[A-Z]{2,5}-(PUT|PCK)-\\d{6,}$",
@@ -174,13 +192,52 @@ public sealed class WmsBundleContractTests
         Assert.Equal(1, after["info"]!["x-changelog"]!.AsArray().Count - before["info"]!["x-changelog"]!.AsArray().Count);
     }
 
+    /// <summary>
+    /// 1.2.0 (MOD-0180 pack r11 §5.1 X-8 / X-7, CT-1) is additive over the 1.1.0 fixture under the same rules as above. Named changes: only
+    /// info.version and one more x-changelog entry (descriptions are free text). Named growth: listPickTasks gains the optional waveId query
+    /// parameter appended at the end of its parameter list. The X-8 members are there, optional and never required.
+    /// </summary>
+    [Fact]
+    public void The_1_2_0_change_is_additive_over_1_1_0()
+    {
+        var before = Load(FixtureV11Path);
+        var after = Current;
+        var allowed = new Dictionary<string, string>(StringComparer.Ordinal) { ["$.info.version"] = "1.2.0" };
+        var growing = new HashSet<string>(StringComparer.Ordinal) { "$.paths./pick-tasks.get.parameters" };
+        var problems = new List<string>();
+        Compare(before, after, "$", allowed, problems, growing);
+        Assert.True(problems.Count == 0, string.Join("\n", problems));
+        Assert.Equal(1, after["info"]!["x-changelog"]!.AsArray().Count - before["info"]!["x-changelog"]!.AsArray().Count);
+
+        var schemas = after["components"]!["schemas"]!;
+        foreach (var (schema, member, target) in new[]
+                 {
+                     ("WarehouseTaskMembers", "wave", "WaveRef"), ("OutboundPickTask", "wave", "WaveRef"),
+                     ("OutboundShipmentView", "pickIssuance", "PickIssuance")
+                 })
+        {
+            Assert.Equal($"#/components/schemas/{target}", schemas[schema]!["properties"]![member]!["$ref"]!.GetValue<string>());
+            Assert.DoesNotContain(member, schemas[schema]!["required"]!.AsArray().Select(r => r!.GetValue<string>()));
+        }
+
+        Assert.Equal(["PickTasksIssued", "PickTasksWithdrawn"],
+            schemas["OutboundEventKind"]!["enum"]!.AsArray().Select(v => v!.GetValue<string>()).Skip(15).ToArray());
+        var parameters = after["paths"]!["/pick-tasks"]!["get"]!["parameters"]!.AsArray();
+        Assert.Equal(before["paths"]!["/pick-tasks"]!["get"]!["parameters"]!.AsArray().Count + 1, parameters.Count);
+        Assert.Equal("waveId", parameters[^1]!["name"]!.GetValue<string>());
+        Assert.Equal("false", parameters[^1]!["required"]!.GetValue<string>());
+        Assert.Contains("waveSequence", parameters.Single(p => p!["name"]?.GetValue<string>() == "orderBy")!["schema"]!["enum"]!.AsArray()
+            .Select(v => v!.GetValue<string>()));
+    }
+
     private static readonly HashSet<string> Constraints = new(StringComparer.Ordinal)
     {
         "type", "format", "pattern", "enum", "const", "required", "minimum", "maximum", "minLength", "maxLength", "minItems", "maxItems",
         "additionalProperties", "unevaluatedProperties", "$ref", "items", "nullable"
     };
 
-    private static void Compare(JsonNode? before, JsonNode? after, string at, IReadOnlyDictionary<string, string> allowed, List<string> problems)
+    private static void Compare(JsonNode? before, JsonNode? after, string at, IReadOnlyDictionary<string, string> allowed, List<string> problems,
+        IReadOnlySet<string>? growingLists = null)
     {
         var key = at[(at.LastIndexOf('.') + 1)..];
         if (allowed.TryGetValue(at, out var expected))
@@ -193,18 +250,18 @@ public sealed class WmsBundleContractTests
         switch (before)
         {
             case JsonObject b when after is JsonObject a:
-                foreach (var (name, value) in b) Compare(value, a[name], $"{at}.{name}", allowed, problems);
+                foreach (var (name, value) in b) Compare(value, a[name], $"{at}.{name}", allowed, problems, growingLists);
                 foreach (var (name, _) in a.Where(p => !b.ContainsKey(p.Key)))
                 {
                     if (Constraints.Contains(name) && !allowed.ContainsKey($"{at}.{name}")) problems.Add($"{at}: new constraint '{name}' on an existing schema");
-                    else if (allowed.ContainsKey($"{at}.{name}")) Compare(null, a[name], $"{at}.{name}", allowed, problems);
+                    else if (allowed.ContainsKey($"{at}.{name}")) Compare(null, a[name], $"{at}.{name}", allowed, problems, growingLists);
                 }
 
                 break;
             case JsonArray b when after is JsonArray a:
-                var growing = key == "enum" || key.StartsWith("x-", StringComparison.Ordinal);
+                var growing = key == "enum" || key.StartsWith("x-", StringComparison.Ordinal) || growingLists?.Contains(at) == true;
                 if (growing ? a.Count < b.Count : a.Count != b.Count) problems.Add($"{at}: list changed ({b.Count} -> {a.Count})");
-                for (var i = 0; i < Math.Min(a.Count, b.Count); i++) Compare(b[i], a[i], $"{at}[{i}]", allowed, problems);
+                for (var i = 0; i < Math.Min(a.Count, b.Count); i++) Compare(b[i], a[i], $"{at}[{i}]", allowed, problems, growingLists);
                 break;
             default:
                 if (!JsonNode.DeepEquals(before, after)) problems.Add($"{at}: {before?.ToJsonString() ?? "absent"} -> {after?.ToJsonString() ?? "removed"}");

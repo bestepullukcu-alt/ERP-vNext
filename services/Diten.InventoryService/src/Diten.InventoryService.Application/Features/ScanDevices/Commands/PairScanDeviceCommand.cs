@@ -13,4 +13,8 @@ public sealed record PairScanDeviceCommand(string? PairingCode, string? Installa
 {
     public CentralAuditMetadata CentralAudit => BarcodeCentralAudit.For("Update", "ScanDevice");
     public Guid? CentralAuditEntityId(object? response) => Id(Data<ScanDeviceResultDto>(response)?.Device.DeviceId);
+
+    /// <summary>The pairing code is never printed (CT FIX-01).</summary>
+    public override string ToString()
+        => $"{nameof(PairScanDeviceCommand)} {{ PairingCode = ***, InstallationId = {InstallationId}, IdempotencyKey = {IdempotencyKey} }}";
 }

@@ -60,6 +60,14 @@ public static class WaveRules
     public const string AllocatingOutboundStatus = "Allocating";
     public const string DeferredPickIssuance = "Deferred";
 
+    /// <summary>Pack §4.2 <c>CloseReason</c> of a system close: the release attempt was aborted / wave management was switched off.</summary>
+    public const string CloseReasonReleaseAborted = "ReleaseAborted";
+
+    public const string CloseReasonWaveManagementDisabled = "WaveManagementDisabled";
+
+    /// <summary>Pack §8.6 step 3: the recovery lock of a release (<c>Warehouse:Wave:ReleaseLeaseSeconds</c>).</summary>
+    public const int DefaultReleaseLeaseSeconds = 120;
+
     /// <summary>Draft edits, membership changes, suggestions and cancel are allowed only on a Draft (pack §8.3).</summary>
     public static bool IsDraft(Wave wave) => wave.Status == WaveStatus.Draft;
 

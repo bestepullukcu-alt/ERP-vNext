@@ -1283,4 +1283,7 @@
   <data name="Nav.Module.WAVEPLANNING" xml:space="preserve">
     <value>Planification des vagues</value>
   </data>
+  <data name="Nav.Module.BARCODERFID" xml:space="preserve">
+    <value>Code-barres / RFID</value>
+  </data>
 </root>

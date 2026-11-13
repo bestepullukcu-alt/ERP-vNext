@@ -20,6 +20,7 @@ public sealed class WaveInventoryReader : IWaveInventoryReader
 {
     private readonly IMongoCollection<WaveOutboundDocument> _outbounds;
     private readonly IMongoCollection<Location> _locations;
+    private readonly IMongoCollection<WaveTaskDocument> _tasks;
     private readonly Guid _tenantId;
     private readonly Guid _legalEntityId;
 
@@ -27,6 +28,7 @@ public sealed class WaveInventoryReader : IWaveInventoryReader
     {
         _outbounds = database.GetCollection<WaveOutboundDocument>(WarehouseCollections.OutboundShipments);
         _locations = database.GetCollection<Location>(InventoryCollections.Locations);
+        _tasks = database.GetCollection<WaveTaskDocument>(WarehouseCollections.Tasks);
         _tenantId = tenant.TenantId;
         _legalEntityId = tenant.LegalEntityId;
     }
@@ -99,6 +101,14 @@ public sealed class WaveInventoryReader : IWaveInventoryReader
         }).ToList();
     }
 
+    public async Task<IReadOnlyList<WavePickTask>> TasksAsync(IReadOnlyCollection<Guid> taskIds, CancellationToken cancellationToken = default)
+    {
+        if (taskIds.Count == 0) return [];
+        var documents = await Read(() => _tasks.Find(Company<WaveTaskDocument>() & Builders<WaveTaskDocument>.Filter.In(x => x.Id, taskIds)).ToListAsync(cancellationToken));
+        return documents.Select(t => new WavePickTask(t.Id, t.Number, t.Status, t.OutboundId, t.OutboundNumber, t.AllocSeq, t.FromLocationId, t.PlannedQuantity,
+            t.ConfirmedQuantity, t.BaseUomId, t.AssigneeUserId)).ToList();
+    }
+
     /// <summary>Pack §8.2 rule 2 / §4.5: <c>Status = Allocated</c> AND <c>PickIssuance.State = Deferred</c> — both, because a cancelled outbound keeps its mark.</summary>
     private static FilterDefinition<WaveOutboundDocument> Deferred()
         => Builders<WaveOutboundDocument>.Filter.Eq(x => x.Status, WaveRules.EligibleOutboundStatus)
@@ -110,8 +120,9 @@ public sealed class WaveInventoryReader : IWaveInventoryReader
     {
         var allocations = d.Lines.SelectMany(l => l.Allocations).ToList();
         var bins = allocations.SelectMany(a => a.PlannedBins).Select(b => b.LocationId).ToList();
+        var plan = d.Lines.SelectMany(l => l.Allocations.SelectMany(a => a.PlannedBins.Select(b => new WaveOutboundPick(l.LineSeq, a.AllocSeq, b.LocationId)))).ToList();
         return new WaveOutbound(d.Id, d.OutboundNumber, d.WarehouseId, d.OrderRef, new WaveShipTo(d.ShipTo.Name, d.ShipTo.Country, d.ShipTo.City, d.ShipTo.PostalCode),
-            d.Status, d.PickIssuance?.State, d.Lines.Count, allocations.Count, bins.Count, bins, d.CreatedAt);
+            d.Status, d.PickIssuance?.State, d.Lines.Count, allocations.Count, bins.Count, bins, d.CreatedAt) { Plan = plan };
     }
 
     private static async Task<T> Read<T>(Func<Task<T>> read)

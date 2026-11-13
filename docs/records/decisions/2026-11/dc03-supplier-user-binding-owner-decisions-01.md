@@ -41,3 +41,19 @@
   (3) v1 parola belirleme bugünkü anonim `/api/users/set-password` + kiracı Web sayfasıyla.
   SQ-15 son aktif bağ kaldırılınca hesap **pasif**; kişisel veri saklama kiracının kullanıcı saklama kuralını izler.
   Açık kalanlar: SQ-7, SQ-8, SQ-11, SQ-14 (Natig), SQ-9, SQ-10 (Cihan).
+
+## 2026-11-13 akşam — Natig'i beklemeden ilerleme (Beste: "Natig'i beklemeden ilerleyelim, o bizim yaptığımıza göre yapsın")
+
+- **SQ-7 = öneri:** `supplier_user` token'ına `supplychain.supplier-portal.read` / `.submit` sabit küme olarak girer (kiracı rolü yok, D2).
+- **SQ-8:** iki adımlı doğrulamayı Auth zorlar (token yalnız OTP adımından sonra verilir, `amr` taşır); MOD-0148'in `amr`'yi yeniden
+  denetlemesi isteğe bağlı savunmadır, bu paketin kapısı değildir.
+- **SQ-11:** Auth `binding_rev` ucunu (AC-19) bu paket her durumda sunar. MOD-0148 yazmadan önce çağırırsa bağ kaldırma anında
+  etkili olur (uyuşmazlık 403, Auth yok 503 — D8); çağırmazsa erişim token'ı ömrü içinde (en çok 15 dk). D3 bu iki durumla yazılır;
+  MOD-0148'in seçimi kendi paketinde (Natig) kayda geçer, bu paketi bekletmez.
+- **SQ-14:** portal izin anahtarlarının kataloğa tek yazarı MOD-0148 manifestidir (Natig); DL-2 başlama kapısı olarak kalır, DL-1'i bekletmez.
+- **S0 kapanışı:** SQ-1, SQ-3, SQ-4, SQ-12, SQ-13 daha önce karara bağlandı; SQ-7 ve SQ-11 bu satırla kapandı. S0 kapalı.
+- **MOD-0140 DL-3 (Cihan):** DL-1 başlama kapısı olmaktan çıkar, **kabul kapısı** olur. DL-1 uygunluk okumasını donmuş
+  `supplier.openapi.yaml` 1.3.0'a karşı sözleşme ikiziyle kodlar; DL-1 ACCEPTED için MOD-0140 DL-3 main'de ve Gateway üzerinden canlı
+  kanıt (gerçek 200, 404 `UNKNOWN_SUPPLIER`, token reddi) gerekir. Hata kodu yeri (sözleşme `error.code`; bugün kodda `Errors[]`): okuyucu
+  sözleşmeye göre yazılır, MOD-0140 sözleşmeye uyar (Cihan'a iletildi).
+- Natig'e bilgi metni gönderilir (MVP-6, kararlar ve MOD-0148'den beklenenler).

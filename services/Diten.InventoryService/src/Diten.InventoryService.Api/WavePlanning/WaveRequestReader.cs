@@ -41,6 +41,18 @@ public static class WaveRequestReader
             };
         }
 
+        /// <summary>An optional flag: absent = false; present it must be a JSON boolean.</summary>
+        public bool OptionalBool(string name)
+        {
+            if (!root.TryGetProperty(name, out var value)) return false;
+            return value.ValueKind switch
+            {
+                JsonValueKind.True => true,
+                JsonValueKind.False => false,
+                _ => throw new FormatException($"{name} must be true or false.")
+            };
+        }
+
         public int? OptionalInt(string name)
         {
             if (!root.TryGetProperty(name, out var value) || value.ValueKind == JsonValueKind.Null) return null;
@@ -124,6 +136,9 @@ public static class WaveRequestReader
     public static readonly HashSet<string> RemoveOrdersMembers = new(StringComparer.Ordinal) { "idempotencyKey", "outboundIds", "reason" };
 
     public static readonly HashSet<string> ReasonMembers = new(StringComparer.Ordinal) { "idempotencyKey", "reason" };
+
+    /// <summary>Draft §4.2 <c>releaseWave</c>.</summary>
+    public static readonly HashSet<string> ReleaseMembers = new(StringComparer.Ordinal) { "idempotencyKey", "confirmLimitOverride" };
 
     public static readonly HashSet<string> SettingsMembers = new(StringComparer.Ordinal)
         { "idempotencyKey", "waveManaged", "timeZoneId", "riskMinutesBeforeCutoff", "riskProgressPercent", "pendingTaskMinutes", "reason" };
