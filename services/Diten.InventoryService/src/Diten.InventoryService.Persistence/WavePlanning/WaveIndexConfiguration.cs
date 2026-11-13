@@ -22,6 +22,9 @@ public static class WaveIndexConfiguration
     public const string EventKeyIndex = "ux_wms_wave_event_key";
     public const string SettingsWarehouseIndex = "ux_wms_wave_settings_warehouse";
 
+    /// <summary>DL-2 (pack §4.6 "bakım"): the release-recovery scan — not unique.</summary>
+    public const string MaintenanceIndex = "ix_wms_wave_status_release_lease";
+
     public static readonly IReadOnlyList<string> UniqueIndexes =
         [NumberIndex, CreateKeyIndex, ActiveOrderIndex, EventSeqIndex, EventKeyIndex, SettingsWarehouseIndex];
 
@@ -36,7 +39,8 @@ public static class WaveIndexConfiguration
             new(waves.Ascending(x => x.TenantId).Ascending(x => x.LegalEntityId).Ascending(x => x.CreatedBy).Ascending(x => x.IdempotencyKey),
                 new CreateIndexOptions<Wave> { Name = CreateKeyIndex, Unique = true, PartialFilterExpression = IsString(nameof(Wave.IdempotencyKey)) }),
             new(waves.Ascending(x => x.TenantId).Ascending(x => x.LegalEntityId).Ascending(x => x.WarehouseId).Ascending(x => x.Status).Ascending(x => x.CutoffAtUtc),
-                new CreateIndexOptions { Name = "ix_wms_wave_warehouse_status_cutoff" })
+                new CreateIndexOptions { Name = "ix_wms_wave_warehouse_status_cutoff" }),
+            new(waves.Ascending(x => x.TenantId).Ascending(x => x.Status).Ascending(x => x.ReleaseLeaseUntilUtc), new CreateIndexOptions { Name = MaintenanceIndex })
         ], ct);
 
         var orders = Builders<WaveOrder>.IndexKeys;

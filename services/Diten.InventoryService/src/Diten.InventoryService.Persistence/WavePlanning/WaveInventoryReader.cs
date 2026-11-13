@@ -110,8 +110,9 @@ public sealed class WaveInventoryReader : IWaveInventoryReader
     {
         var allocations = d.Lines.SelectMany(l => l.Allocations).ToList();
         var bins = allocations.SelectMany(a => a.PlannedBins).Select(b => b.LocationId).ToList();
+        var plan = d.Lines.SelectMany(l => l.Allocations.SelectMany(a => a.PlannedBins.Select(b => new WaveOutboundPick(l.LineSeq, a.AllocSeq, b.LocationId)))).ToList();
         return new WaveOutbound(d.Id, d.OutboundNumber, d.WarehouseId, d.OrderRef, new WaveShipTo(d.ShipTo.Name, d.ShipTo.Country, d.ShipTo.City, d.ShipTo.PostalCode),
-            d.Status, d.PickIssuance?.State, d.Lines.Count, allocations.Count, bins.Count, bins, d.CreatedAt);
+            d.Status, d.PickIssuance?.State, d.Lines.Count, allocations.Count, bins.Count, bins, d.CreatedAt) { Plan = plan };
     }
 
     private static async Task<T> Read<T>(Func<Task<T>> read)

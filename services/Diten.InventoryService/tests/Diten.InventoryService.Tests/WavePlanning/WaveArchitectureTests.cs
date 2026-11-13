@@ -176,13 +176,13 @@ public sealed class WaveArchitectureTests(WaveApiFactory factory) : IClassFixtur
     }
 
     [Fact]
-    public async Task AC12_a_maintenance_round_sends_nothing_in_DL1_and_creates_no_wave()
+    public async Task AC12_a_maintenance_round_with_nothing_to_recover_sends_nothing_and_creates_no_wave()
     {
         var s = await WaveScenario.ManagedAsync(factory);
         s.SeedOutbound();
         var service = (Diten.InventoryService.Persistence.WavePlanning.WaveMaintenanceHostedService)factory.Services.GetService(typeof(Diten.InventoryService.Persistence.WavePlanning.WaveMaintenanceHostedService))!;
 
-        Assert.Equal(0, await service.RunOnceAsync());
+        Assert.Equal(0, await service.RunReconcileOnceAsync(default, [s.Tenant]));
 
         Assert.Empty(s.Stored(Diten.InventoryService.Persistence.WavePlanning.WaveCollections.Waves));
         Assert.Empty(s.Stored(Diten.InventoryService.Persistence.WavePlanning.WaveCollections.Orders));
@@ -196,7 +196,8 @@ public sealed class WaveArchitectureTests(WaveApiFactory factory) : IClassFixtur
         var types = typeof(Wave).Assembly.GetTypes()
             .Where(t => t.Namespace?.StartsWith("Diten.InventoryService.Domain.WavePlanning", StringComparison.Ordinal) == true && typeof(EntityBase).IsAssignableFrom(t))
             .ToList();
-        Assert.Equal(["Wave", "WaveEvent", "WaveOrder", "WaveOutboundDocument", "WaveWarehouseSettings"], types.Select(t => t.Name).Order(StringComparer.Ordinal));
+        Assert.Equal(["Wave", "WaveEvent", "WaveOrder", "WaveOutboundDocument", "WaveTaskDocument", "WaveWarehouseSettings"],
+            types.Select(t => t.Name).Order(StringComparer.Ordinal));
         var all = typeof(Wave).Assembly.GetTypes().Where(t => t.Namespace?.StartsWith("Diten.InventoryService.Domain.WavePlanning", StringComparison.Ordinal) == true);
         var carriers = all.Where(t => t.GetProperties().Any(p => p.Name is "OnHand" or "Available" or "Reserved")).Select(t => t.Name).ToList();
         Assert.True(carriers.Count == 0, "a MOD-0180 type carries a stock total: " + string.Join(", ", carriers));

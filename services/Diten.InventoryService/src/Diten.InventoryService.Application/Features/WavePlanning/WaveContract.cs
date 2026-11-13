@@ -27,6 +27,9 @@ public static class WaveContract
     public const string OpCancelWave = "cancelWave";
     public const string OpUpdateWaveWarehouseSettings = "updateWaveWarehouseSettings";
 
+    // DL-2 (draft §4.2)
+    public const string OpReleaseWave = "releaseWave";
+
     // addWaveOrders / removeWaveOrders row outcomes (draft §3.6)
     public const string RowAdded = "Added";
     public const string RowRemoved = "Removed";

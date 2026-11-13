@@ -67,6 +67,20 @@ public sealed partial class WaveSupport
         RequestFingerprint = fingerprint
     };
 
+    /// <summary>A working copy of the stored wave (the stored instance stays as read for the compare-and-set).</summary>
+    public static Wave Copy(Wave w) => new()
+    {
+        Id = w.Id, TenantId = w.TenantId, LegalEntityId = w.LegalEntityId, CreatedAt = w.CreatedAt, UpdatedAt = w.UpdatedAt, Version = w.Version,
+        IsDeleted = w.IsDeleted, DeletedAt = w.DeletedAt, Number = w.Number, CompanyCodePrefix = w.CompanyCodePrefix, WarehouseId = w.WarehouseId,
+        WarehouseCode = w.WarehouseCode, WaveType = w.WaveType, CutoffLocal = w.CutoffLocal, CutoffAtUtc = w.CutoffAtUtc, TimeZoneId = w.TimeZoneId,
+        CutoffAmbiguousResolved = w.CutoffAmbiguousResolved, ShipToFilter = w.ShipToFilter, MaxOrders = w.MaxOrders, MaxLines = w.MaxLines,
+        ResponsibleUserId = w.ResponsibleUserId, Note = w.Note, Status = w.Status, CreatedBy = w.CreatedBy, ReleasedBy = w.ReleasedBy, ReleasedAt = w.ReleasedAt,
+        CancelledBy = w.CancelledBy, CancelledAt = w.CancelledAt, CancelReason = w.CancelReason, CompletedAt = w.CompletedAt, IdempotencyKey = w.IdempotencyKey,
+        RequestFingerprint = w.RequestFingerprint, EventSeq = w.EventSeq, CorrelationId = w.CorrelationId,
+        PickPlan = w.PickPlan.Select(p => p.Copy()).ToList(), RouteSummary = w.RouteSummary?.Copy(), ReleaseLeaseUntilUtc = w.ReleaseLeaseUntilUtc,
+        ReleaseRequest = w.ReleaseRequest?.Copy()
+    };
+
     // ── refusals ──────────────────────────────────────────────────────────────────────────────────────────
 
     public static Response<T> Fail<T>(string code, string message, int status, IReadOnlyDictionary<string, object?>? details = null)
@@ -98,6 +112,9 @@ public sealed partial class WaveSupport
 
     public static Response<T> InventoryUnavailable<T>()
         => Response<T>.Fail(WaveErrorCodes.InventoryUnavailable, "The warehouse data could not be read; nothing was written.", 503);
+
+    public static Response<T> ReleaseInProgress<T>()
+        => Response<T>.Fail(WaveErrorCodes.ReleaseInProgress, "The wave is being released; wait for it to finish.", 409);
 
     // ── request rules ─────────────────────────────────────────────────────────────────────────────────────
 

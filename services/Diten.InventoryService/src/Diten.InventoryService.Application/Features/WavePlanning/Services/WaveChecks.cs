@@ -78,6 +78,16 @@ public sealed class WaveChecks
     }
 
     /// <summary>
+    /// Pack §8.2 rule 1 with the record itself: the warehouse's setting when it is wave managed with a time zone — the caller keeps its
+    /// version for the gate write of its own transaction (§8.19 "Sıralama"); otherwise 422 <c>WAVE_SETTINGS_REQUIRED</c>.
+    /// </summary>
+    public async Task<(Domain.WavePlanning.Entities.WaveWarehouseSettings? Settings, Response<T>? Refusal)> ManagedSettingsAsync<T>(Guid warehouseId, CancellationToken ct)
+    {
+        var settings = await _waves.FindSettingsAsync(warehouseId, ct);
+        return settings is { WaveManaged: true, TimeZoneId.Length: > 0 } ? (settings, null) : (null, WaveSupport.SettingsRequired<T>());
+    }
+
+    /// <summary>
     /// Pack §8.4: the local cutoff in <paramref name="timeZoneId"/> — never the server's zone. A local time in the daylight-saving gap, or a
     /// cutoff more than one hour in the past, is 400 <c>WAVE_CUTOFF_INVALID</c>.
     /// </summary>

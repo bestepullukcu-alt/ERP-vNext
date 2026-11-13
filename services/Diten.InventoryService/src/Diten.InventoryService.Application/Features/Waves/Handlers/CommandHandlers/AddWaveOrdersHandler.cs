@@ -31,6 +31,9 @@ public sealed class AddWaveOrdersHandler : WaveCommandHandler, IRequestHandler<A
     }
 
     public async Task<Response<WaveOrdersResultDto>> Handle(AddWaveOrdersCommand request, CancellationToken ct)
+        => await AttemptAsync(request, retryGate: true, ct);
+
+    private async Task<Response<WaveOrdersResultDto>> AttemptAsync(AddWaveOrdersCommand request, bool retryGate, CancellationToken ct)
     {
         const string op = WaveContract.OpAddWaveOrders;
         var via = Enum.Parse<WaveOrderAddedVia>(request.Via ?? nameof(WaveOrderAddedVia.Manual), ignoreCase: false);
@@ -44,8 +47,8 @@ public sealed class AddWaveOrdersHandler : WaveCommandHandler, IRequestHandler<A
         if (wave is null) return WaveSupport.NotFound<WaveOrdersResultDto>();
         if (wave.Version != request.ExpectedVersion) return WaveSupport.Conflict<WaveOrdersResultDto>();
         if (!WaveRules.IsDraft(wave)) return WaveSupport.InvalidState<WaveOrdersResultDto>(wave.Status);
-        var (_, settingsRefusal) = await _checks.ManagedTimeZoneAsync<WaveOrdersResultDto>(wave.WarehouseId, ct);
-        if (settingsRefusal is not null) return settingsRefusal;
+        var (settings, settingsRefusal) = await _checks.ManagedSettingsAsync<WaveOrdersResultDto>(wave.WarehouseId, ct);
+        if (settings is null) return settingsRefusal!;
 
         Dictionary<Guid, WaveOutbound> outbounds;
         try
@@ -117,8 +120,8 @@ public sealed class AddWaveOrdersHandler : WaveCommandHandler, IRequestHandler<A
         {
             var saved = await SaveKeyedAsync(copy, wave.Version, [ordersAdded], async (session, tx) =>
             {
-                // pack §8.19 "Sıralama": the warehouse must STILL be wave managed inside this transaction
-                await session.PassGateAsync(wave.WarehouseId, tx);
+                // pack §8.19 "Sıralama": the warehouse must STILL be wave managed, at the version the pre-check read, inside this transaction
+                await session.PassGateAsync(wave.WarehouseId, settings.Version, tx);
                 await session.InsertOrdersAsync(added, tx);
             }, ct);
             if (saved)
@@ -129,7 +132,10 @@ public sealed class AddWaveOrdersHandler : WaveCommandHandler, IRequestHandler<A
         }
         catch (WaveGateClosedException)
         {
-            return WaveSupport.SettingsRequired<WaveOrdersResultDto>();
+            // nothing was written. Switched off meanwhile → 422; only a threshold changed → the command once more, then 409
+            var (still, _) = await _checks.ManagedSettingsAsync<WaveOrdersResultDto>(wave.WarehouseId, ct);
+            if (still is null) return WaveSupport.SettingsRequired<WaveOrdersResultDto>();
+            return retryGate ? await AttemptAsync(request, retryGate: false, ct) : WaveSupport.Conflict<WaveOrdersResultDto>();
         }
         catch (WaveDuplicateException ex) when (ex.Index == WaveUniqueIndex.ActiveOrder)
         {

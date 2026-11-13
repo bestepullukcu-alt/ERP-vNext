@@ -207,6 +207,9 @@ public sealed class SeamedWaveRepository(WaveRepository inner, ITenantContext te
 
     public Task<IReadOnlyList<WaveOrder>> ActiveOrdersAsync(Guid waveId, CancellationToken cancellationToken = default) => inner.ActiveOrdersAsync(waveId, cancellationToken);
 
+    public Task<IReadOnlyList<WaveOrder>> OrdersInStatesAsync(Guid waveId, IReadOnlyCollection<WaveOrderState> states, CancellationToken cancellationToken = default)
+        => inner.OrdersInStatesAsync(waveId, states, cancellationToken);
+
     public Task<IReadOnlyList<WaveOrder>> MembershipsAsync(Guid waveId, IReadOnlyCollection<Guid> outboundIds, CancellationToken cancellationToken = default)
         => inner.MembershipsAsync(waveId, outboundIds, cancellationToken);
 
@@ -258,7 +261,16 @@ public sealed class SeamedWaveRepository(WaveRepository inner, ITenantContext te
         public Task<bool> UpdateSettingsAsync(WaveWarehouseSettings settings, int expectedVersion, CancellationToken cancellationToken = default)
             => inner.UpdateSettingsAsync(settings, expectedVersion, cancellationToken);
 
-        public Task PassGateAsync(Guid warehouseId, CancellationToken cancellationToken = default) => inner.PassGateAsync(warehouseId, cancellationToken);
+        public Task PassGateAsync(Guid warehouseId, int expectedSettingsVersion, CancellationToken cancellationToken = default)
+            => inner.PassGateAsync(warehouseId, expectedSettingsVersion, cancellationToken);
+
+        public Task<bool> MarkOrderIssuedAsync(Guid orderId, int expectedVersion, IReadOnlyList<Guid> taskIds, IReadOnlyList<string> taskNumbers, DateTimeOffset at,
+            CancellationToken cancellationToken = default)
+            => inner.MarkOrderIssuedAsync(orderId, expectedVersion, taskIds, taskNumbers, at, cancellationToken);
+
+        public Task<bool> CloseOrderAsync(Guid orderId, int expectedVersion, WaveOrderState from, WaveOrderState to, string? reason, Guid? closedBy, DateTimeOffset at,
+            CancellationToken cancellationToken = default)
+            => inner.CloseOrderAsync(orderId, expectedVersion, from, to, reason, closedBy, at, cancellationToken);
     }
 }
 

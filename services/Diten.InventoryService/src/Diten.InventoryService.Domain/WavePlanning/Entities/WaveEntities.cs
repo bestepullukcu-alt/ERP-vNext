@@ -69,6 +69,33 @@ public sealed class Wave : EntityBase
     public int EventSeq { get; set; }
 
     public Guid CorrelationId { get; set; }
+
+    // ── DL-2: the release (pack §4.1, §8.6, §8.7) ──
+
+    /// <summary>The pick route, written ONCE by the release that makes the wave Released and never recomputed (AC-28); empty before.</summary>
+    public List<WavePickPlanItem> PickPlan { get; set; } = [];
+
+    public WaveRouteSummary? RouteSummary { get; set; }
+
+    /// <summary>Only while <see cref="WaveStatus.Releasing"/>: the recovery lock — the maintenance service waits until it has passed (pack §8.6).</summary>
+    public DateTimeOffset? ReleaseLeaseUntilUtc { get; set; }
+
+    /// <summary>Only while <see cref="WaveStatus.Releasing"/> / after the release: the request the maintenance service completes as it was sent.</summary>
+    public WaveReleaseRequest? ReleaseRequest { get; set; }
+}
+
+/// <summary>Pack §4.1 <c>ReleaseRequest</c>: the release request as sent, so a recovery finishes the SAME request.</summary>
+public sealed class WaveReleaseRequest
+{
+    public string IdempotencyKey { get; set; } = string.Empty;
+
+    public string RequestFingerprint { get; set; } = string.Empty;
+
+    public Guid ActorUserId { get; set; }
+
+    public bool ConfirmLimitOverride { get; set; }
+
+    public WaveReleaseRequest Copy() => (WaveReleaseRequest)MemberwiseClone();
 }
 
 /// <summary>
@@ -160,6 +187,14 @@ public sealed class WaveOrder : EntityBase
     public DateTimeOffset? ClosedAt { get; set; }
 
     public string? CloseReason { get; set; }
+
+    // ── DL-2: what MOD-0178's port opened for this order (pack §4.2); written once with <see cref="WaveOrderState.Issued"/> ──
+
+    public List<Guid> IssuedTaskIds { get; set; } = [];
+
+    public List<string> IssuedTaskNumbers { get; set; } = [];
+
+    public DateTimeOffset? IssuedAtUtc { get; set; }
 }
 
 /// <summary>
@@ -256,6 +291,31 @@ public sealed class WaveOutboundPickIssuance
     public string? State { get; set; }
 
     public Guid? WaveId { get; set; }
+}
+
+/// <summary>MOD-0180's READ-ONLY view of a MOD-0178 pick task (<c>wms_tasks</c>) a wave opened: the members the wave's task list shows.</summary>
+public sealed class WaveTaskDocument : EntityBase
+{
+    public string Number { get; set; } = string.Empty;
+
+    /// <summary>MOD-0178 <c>WarehouseTaskStatus</c> by name.</summary>
+    public string Status { get; set; } = string.Empty;
+
+    public Guid? OutboundId { get; set; }
+
+    public string? OutboundNumber { get; set; }
+
+    public int? AllocSeq { get; set; }
+
+    public Guid FromLocationId { get; set; }
+
+    public decimal PlannedQuantity { get; set; }
+
+    public decimal ConfirmedQuantity { get; set; }
+
+    public string BaseUomId { get; set; } = string.Empty;
+
+    public Guid? AssigneeUserId { get; set; }
 }
 
 /// <summary>

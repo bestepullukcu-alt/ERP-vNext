@@ -98,6 +98,11 @@ public sealed class WaveRepository : IWaveRepository
         => await _orders.Find(Company<WaveOrder>() & Builders<WaveOrder>.Filter.Eq(x => x.WaveId, waveId)
                               & Builders<WaveOrder>.Filter.Eq(x => x.Active, true)).ToListAsync(cancellationToken);
 
+    public async Task<IReadOnlyList<WaveOrder>> OrdersInStatesAsync(Guid waveId, IReadOnlyCollection<WaveOrderState> states, CancellationToken cancellationToken = default)
+        => await _orders.Find(Company<WaveOrder>() & Builders<WaveOrder>.Filter.Eq(x => x.WaveId, waveId)
+                              & Builders<WaveOrder>.Filter.In(x => x.State, states))
+            .Sort(Builders<WaveOrder>.Sort.Ascending(x => x.AddedAt).Ascending(x => x.OutboundNumber).Ascending(x => x.Id)).ToListAsync(cancellationToken);
+
     public async Task<IReadOnlyList<WaveOrder>> MembershipsAsync(Guid waveId, IReadOnlyCollection<Guid> outboundIds, CancellationToken cancellationToken = default)
         => outboundIds.Count == 0
             ? []
@@ -220,6 +225,28 @@ public sealed class WaveRepository : IWaveRepository
             return result.ModifiedCount;
         }
 
+        public async Task<bool> MarkOrderIssuedAsync(Guid orderId, int expectedVersion, IReadOnlyList<Guid> taskIds, IReadOnlyList<string> taskNumbers,
+            DateTimeOffset at, CancellationToken cancellationToken = default)
+        {
+            var f = Builders<WaveOrder>.Filter;
+            var filter = owner.Company<WaveOrder>() & f.Eq(x => x.Id, orderId) & f.Eq(x => x.Version, expectedVersion) & f.Eq(x => x.State, WaveOrderState.Planned);
+            var update = Builders<WaveOrder>.Update.Set(x => x.State, WaveOrderState.Issued).Set(x => x.IssuedTaskIds, taskIds.ToList())
+                .Set(x => x.IssuedTaskNumbers, taskNumbers.ToList()).Set(x => x.IssuedAtUtc, at).Set(x => x.UpdatedAt, at).Inc(x => x.Version, 1);
+            var result = await owner._orders.UpdateOneAsync(session, filter, update, cancellationToken: cancellationToken);
+            return result.MatchedCount == 1;
+        }
+
+        public async Task<bool> CloseOrderAsync(Guid orderId, int expectedVersion, WaveOrderState from, WaveOrderState to, string? reason, Guid? closedBy,
+            DateTimeOffset at, CancellationToken cancellationToken = default)
+        {
+            var f = Builders<WaveOrder>.Filter;
+            var filter = owner.Company<WaveOrder>() & f.Eq(x => x.Id, orderId) & f.Eq(x => x.Version, expectedVersion) & f.Eq(x => x.State, from);
+            var update = Builders<WaveOrder>.Update.Set(x => x.State, to).Set(x => x.Active, false).Set(x => x.ClosedBy, closedBy).Set(x => x.ClosedAt, at)
+                .Set(x => x.CloseReason, reason).Set(x => x.UpdatedAt, at).Inc(x => x.Version, 1);
+            var result = await owner._orders.UpdateOneAsync(session, filter, update, cancellationToken: cancellationToken);
+            return result.MatchedCount == 1;
+        }
+
         public Task InsertEventsAsync(IReadOnlyList<WaveEvent> events, CancellationToken cancellationToken = default)
         {
             if (events.Count == 0) return Task.CompletedTask;
@@ -245,10 +272,11 @@ public sealed class WaveRepository : IWaveRepository
             return result.MatchedCount == 1;
         }
 
-        public async Task PassGateAsync(Guid warehouseId, CancellationToken cancellationToken = default)
+        public async Task PassGateAsync(Guid warehouseId, int expectedSettingsVersion, CancellationToken cancellationToken = default)
         {
             var f = Builders<WaveWarehouseSettings>.Filter;
-            var filter = owner.Company<WaveWarehouseSettings>() & f.Eq(x => x.WarehouseId, warehouseId) & f.Eq(x => x.WaveManaged, true);
+            var filter = owner.Company<WaveWarehouseSettings>() & f.Eq(x => x.WarehouseId, warehouseId) & f.Eq(x => x.WaveManaged, true)
+                         & f.Eq(x => x.Version, expectedSettingsVersion);
             var result = await owner._settings.UpdateOneAsync(session, filter, Builders<WaveWarehouseSettings>.Update.Inc(x => x.GateSeq, 1),
                 cancellationToken: cancellationToken);
             if (result.MatchedCount != 1) throw new WaveGateClosedException();

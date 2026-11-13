@@ -1,6 +1,13 @@
+using System.Runtime.CompilerServices;
 using System.Text.Json;
+using System.Text.Json.Serialization;
 using Diten.InventoryService.Application.Common;
+using Diten.InventoryService.Application.Common.Models;
 using Diten.InventoryService.Application.Features.Warehouse.Ports;
+using Diten.InventoryService.Application.Features.Waves;
+using Diten.InventoryService.Application.Features.Waves.Commands;
+using Diten.InventoryService.Persistence.WavePlanning;
+using MediatR;
 using Diten.InventoryService.Persistence.Warehouse;
 using Diten.InventoryService.Tests.Warehouse;
 using Microsoft.Extensions.DependencyInjection;
@@ -8,6 +15,20 @@ using MongoDB.Bson;
 using MongoDB.Driver;
 
 namespace Diten.InventoryService.Tests.WavePlanning;
+
+/// <summary>
+/// The wave maintenance LOOPS are off in the test process: every test host shares one database, so a timer of any host would complete
+/// releases and open pending orders of another test's tenant in the middle of its staged case. Set once, before the first host is built
+/// (<c>Warehouse:Wave:MaintenanceEnabled</c> through the environment — production code has no test branch). The single-round methods are
+/// what the tests call, for their own tenant.
+/// </summary>
+internal static class WaveTestProcess
+{
+#pragma warning disable CA2255 // a test assembly: the initializer is the one place that runs before every WebApplicationFactory
+    [ModuleInitializer]
+    internal static void DisableWaveMaintenanceLoops() => Environment.SetEnvironmentVariable("Warehouse__Wave__MaintenanceEnabled", "false");
+#pragma warning restore CA2255
+}
 
 /// <summary>
 /// DL-2 fixture: ONE tenant with the REAL MOD-0178 outbound world (<see cref="OutboundScenario"/> — real location tree, real stock through
@@ -110,4 +131,79 @@ public sealed class WaveSeam
     public async Task<JsonElement> ViewAsync(Guid outboundId) => await WarehouseScenario.Expect(O.ViewAsync(outboundId.ToString("D")), 200);
 
     public IReadOnlyList<WaveIssuanceCall> Calls => Factory.IssuanceCalls.TryGetValue(Tenant, out var q) ? q.ToArray() : [];
+
+    // ── DL-2: waves over real outbounds ───────────────────────────────────────────────────────────────────
+
+    private static readonly JsonSerializerOptions WireOptions = new(JsonSerializerDefaults.Web) { DefaultIgnoreCondition = JsonIgnoreCondition.WhenWritingNull };
+
+    /// <summary>A Draft wave with these outbounds as members (through the REAL wave API).</summary>
+    public async Task<JsonElement> WaveWithAsync(Dictionary<string, object?>? form, params Guid[] outbounds)
+    {
+        var wave = await W.CreatedAsync(form);
+        return outbounds.Length == 0 ? wave : await W.AddedAsync(wave, outbounds);
+    }
+
+    public Task<JsonElement> WaveWithAsync(params Guid[] outbounds) => WaveWithAsync(null, outbounds);
+
+    /// <summary>
+    /// Sends a command through the host's REAL MediatR pipeline (validation, central audit) in a scope bound to this tenant, company and
+    /// user, and renders the answer as the controller would: the status, and the success body or <c>{ error: { code, details } }</c>.
+    /// </summary>
+    public async Task<(int Status, JsonElement Body)> SendAsync<T>(IRequest<Response<T>> command, Guid? user = null, Guid? legalEntity = null)
+    {
+        using var scope = Factory.Services.CreateScope();
+        scope.ServiceProvider.GetRequiredService<ITenantContext>().SetScope(O.Tenant, legalEntity ?? O.LegalEntity, user ?? O.User);
+        scope.ServiceProvider.GetRequiredService<ICorrelationContext>().Set(Guid.NewGuid());
+        var response = await scope.ServiceProvider.GetRequiredService<IMediator>().Send(command);
+        return response.IsSuccessful
+            ? (response.StatusCode, JsonSerializer.SerializeToElement(response.Data, WireOptions))
+            : (response.StatusCode, JsonSerializer.SerializeToElement(new { error = new { code = response.ErrorCode, details = response.ErrorDetails } }, WireOptions));
+    }
+
+    /// <summary><c>releaseWave</c> for the wave as read (its version is the If-Match); a 200 body is checked against the draft's <c>WaveReleaseResult</c>.</summary>
+    public async Task<(int Status, JsonElement Body)> ReleaseAsync(JsonElement wave, bool confirm = false, string? key = null, int? version = null)
+    {
+        var answer = await SendAsync(new ReleaseWaveCommand(Guid.Parse(WaveScenario.Id(wave)), confirm, key ?? WaveScenario.NewKey(),
+            version ?? wave.GetProperty("version").GetInt32()));
+        if (answer.Status == 200)
+        {
+            var errors = WaveDraftContract.Validate(WaveDraftContract.ReleaseResult, answer.Body.GetRawText());
+            if (errors.Count > 0) throw new Xunit.Sdk.XunitException("releaseWave 200 does not match the draft's WaveReleaseResult:\n  " + string.Join("\n  ", errors));
+        }
+
+        return answer;
+    }
+
+    public async Task<JsonElement> ReleasedAsync(JsonElement wave, bool confirm = false)
+    {
+        var (status, body) = await ReleaseAsync(wave, confirm);
+        Xunit.Assert.True(status == 200, $"release: expected 200, got {status}: {body.GetRawText()}");
+        return body;
+    }
+
+    public static string Code((int Status, JsonElement Body) answer) => answer.Body.GetProperty("error").GetProperty("code").GetString()!;
+
+    /// <summary>One reconcile round of the PRODUCTION maintenance service, for this tenant only; how many commands it sent.</summary>
+    public Task<int> ReconcileAsync()
+        => Factory.Services.GetRequiredService<WaveMaintenanceHostedService>().RunReconcileOnceAsync(default, [Tenant]);
+
+    public BsonDocument StoredWave(JsonElement wave) => W.StoredWave(WaveScenario.Id(wave));
+
+    public List<BsonDocument> Members(JsonElement wave) => W.Orders(WaveScenario.Id(wave));
+
+    public BsonDocument Member(JsonElement wave, Guid outboundId) => Members(wave).Single(m => m["OutboundId"].ToString() == outboundId.ToString("D") && m["State"].AsString != "Removed");
+
+    public List<string> EventKinds(JsonElement wave) => W.Events(WaveScenario.Id(wave)).Select(e => e["Kind"].AsString).ToList();
+
+    public (int Forwarded, int Abandoned) Central(string requestType) => O.Central(requestType);
+
+    /// <summary>Gives a LOCATION bin a code in the bulk format (the scenario's own codes are random and outside it — the route's fallback).</summary>
+    public void SetBinCode(Guid binId, string code)
+        => Xunit.Assert.Equal(1, Factory.Collection("inventory_locations").UpdateOne(new BsonDocument("_id", binId.ToString("D")),
+            new BsonDocument("$set", new BsonDocument("Code", code))).MatchedCount);
+
+    /// <summary>Cancels the outbound through MOD-0178's REAL cancel API.</summary>
+    public async Task CancelOutboundAsync(Guid outboundId)
+        => await WarehouseScenario.Expect(Flow.ReasonedAsync($"/api/warehouse/outbound-shipments/{outboundId:D}/cancel", OutboundFlow.Reason,
+            await Flow.ETagOfOutboundAsync(outboundId.ToString("D"))), 200);
 }

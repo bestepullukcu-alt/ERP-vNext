@@ -14,7 +14,14 @@ public sealed record WaveShipTo(string Name, string Country, string? City, strin
 /// limit warnings (lines, allocations, planned bins — pack §4.2). Read only.
 /// </summary>
 public sealed record WaveOutbound(Guid Id, string Number, Guid WarehouseId, string? OrderRef, WaveShipTo ShipTo, string Status, string? PickIssuanceState,
-    int LineCount, int AllocationCount, int PlannedTaskCount, IReadOnlyList<Guid> PlannedBinIds, DateTimeOffset CreatedAt);
+    int LineCount, int AllocationCount, int PlannedTaskCount, IReadOnlyList<Guid> PlannedBinIds, DateTimeOffset CreatedAt)
+{
+    /// <summary>DL-2: the persisted pick plan — every planned bin of every allocation (pack §8.6 step 2, the route's input).</summary>
+    public IReadOnlyList<WaveOutboundPick> Plan { get; init; } = [];
+}
+
+/// <summary>One planned pick of an outbound: the allocation and the bin MOD-0178 planned for it.</summary>
+public sealed record WaveOutboundPick(int LineSeq, int AllocSeq, Guid LocationId);
 
 public sealed record WaveCandidateQuery(Guid WarehouseId, string? Search, string? ShipTo, bool IncludeAllocating, IReadOnlyCollection<Guid> ExcludedOutboundIds,
     int Page, int PageSize);

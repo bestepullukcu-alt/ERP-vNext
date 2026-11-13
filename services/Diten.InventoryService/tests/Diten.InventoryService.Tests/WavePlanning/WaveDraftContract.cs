@@ -29,6 +29,7 @@ public static class WaveDraftContract
     public const string OrdersResult = "WaveOrdersResult";
     public const string Load = "WaveLoad";
     public const string Settings = "WaveWarehouseSettings";
+    public const string ReleaseResult = "WaveReleaseResult";
 
     private const string Defs = """
     {
@@ -87,7 +88,31 @@ public static class WaveDraftContract
           "releasedBy": { "$ref": "#/$defs/Uuid" }, "releasedAt": { "$ref": "#/$defs/DateTime" },
           "cancelledBy": { "$ref": "#/$defs/Uuid" }, "cancelledAt": { "$ref": "#/$defs/DateTime" }, "cancelReason": { "$ref": "#/$defs/Text" },
           "completedAt": { "$ref": "#/$defs/DateTime" },
+          "routeSummary": {
+            "type": "object", "additionalProperties": false, "required": ["taskCount", "fallbackCount", "proxyDistance", "computedAtUtc", "algorithm"],
+            "properties": {
+              "taskCount": { "type": "integer", "minimum": 1 }, "fallbackCount": { "$ref": "#/$defs/Count" }, "proxyDistance": { "$ref": "#/$defs/Count" },
+              "computedAtUtc": { "$ref": "#/$defs/DateTime" }, "algorithm": { "const": "S-SHAPE-v1" }
+            }
+          },
           "version": { "type": "integer", "minimum": 1 }, "contractVersion": { "$ref": "#/$defs/ContractVersion" }
+        }
+      },
+      "WaveReleaseResult": {
+        "type": "object", "additionalProperties": false, "required": ["wave", "issuedOrderCount", "issuedTaskCount", "excludedOrders", "contractVersion"],
+        "properties": {
+          "wave": { "$ref": "#/$defs/Wave" }, "issuedOrderCount": { "type": "integer", "minimum": 1 }, "issuedTaskCount": { "type": "integer", "minimum": 1 },
+          "excludedOrders": {
+            "type": "array",
+            "items": {
+              "type": "object", "additionalProperties": false, "required": ["outboundId", "outboundNumber", "code"],
+              "properties": {
+                "outboundId": { "$ref": "#/$defs/Uuid" }, "outboundNumber": { "$ref": "#/$defs/Text" },
+                "code": { "enum": ["OutboundCancelled", "NotDeferred", "IssuedToOtherWave", "PlanMismatch", "NotAllocated"] }
+              }
+            }
+          },
+          "contractVersion": { "$ref": "#/$defs/ContractVersion" }
         }
       },
       "WaveOrder": {
@@ -99,6 +124,8 @@ public static class WaveDraftContract
           "state": { "enum": ["Planned", "Issued", "Withdrawn", "Excluded", "Removed", "OrderCancelled"] },
           "addedBy": { "$ref": "#/$defs/Uuid" }, "addedAt": { "$ref": "#/$defs/DateTime" }, "addedVia": { "enum": ["Manual", "Suggestion"] },
           "closedBy": { "$ref": "#/$defs/Uuid" }, "closedAt": { "$ref": "#/$defs/DateTime" }, "closeReason": { "$ref": "#/$defs/Text" },
+          "issuedTaskNumbers": { "type": "array", "items": { "type": "string", "pattern": "^[A-Z]{2,5}-PCK-\\d{6,}$" } },
+          "issuedAtUtc": { "$ref": "#/$defs/DateTime" },
           "version": { "type": "integer", "minimum": 1 }
         }
       },
