@@ -41,6 +41,12 @@ public sealed class WaveDuplicateException(WaveUniqueIndex index, Exception? inn
 }
 
 /// <summary>
+/// A membership a command read as Planned was changed before the command's own write closed it (pack §8.12; CT decision 9: a close is
+/// conditional on the state AND the version read) — the transaction is abandoned and the command answers its conflict / replay.
+/// </summary>
+public sealed class WaveMembershipChangedException() : Exception("A wave membership changed inside the write that closes it.");
+
+/// <summary>
 /// The membership write found the warehouse no longer wave managed inside its own transaction (pack §8.2 rule 1, §8.19 "Sıralama") — the
 /// transaction is abandoned, nothing is written (422 <c>WAVE_SETTINGS_REQUIRED</c>).
 /// </summary>
@@ -111,13 +117,6 @@ public interface IWaveWriteSession
     Task<bool> ReplaceWaveAsync(Wave wave, int expectedVersion, CancellationToken cancellationToken = default);
 
     Task InsertOrdersAsync(IReadOnlyList<WaveOrder> orders, CancellationToken cancellationToken = default);
-
-    /// <summary>
-    /// Closes the wave's <see cref="WaveOrderState.Planned"/> memberships (all of them when <paramref name="outboundIds"/> is null) as
-    /// <see cref="WaveOrderState.Removed"/>, <c>Active = false</c> — never a delete — and returns how many it closed.
-    /// </summary>
-    Task<long> RemovePlannedOrdersAsync(Guid waveId, IReadOnlyCollection<Guid>? outboundIds, Guid closedBy, DateTimeOffset at, string? reason,
-        CancellationToken cancellationToken = default);
 
     /// <summary>
     /// DL-2 (pack §8.6 step 4): the membership becomes <see cref="WaveOrderState.Issued"/> with the tasks MOD-0178's port opened — only if it is

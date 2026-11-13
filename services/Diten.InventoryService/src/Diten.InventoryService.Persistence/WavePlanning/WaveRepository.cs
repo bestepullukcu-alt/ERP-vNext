@@ -228,18 +228,6 @@ public sealed class WaveRepository : IWaveRepository
             return owner._orders.InsertManyAsync(session, orders, new InsertManyOptions { IsOrdered = true }, cancellationToken);
         }
 
-        public async Task<long> RemovePlannedOrdersAsync(Guid waveId, IReadOnlyCollection<Guid>? outboundIds, Guid closedBy, DateTimeOffset at, string? reason,
-            CancellationToken cancellationToken = default)
-        {
-            var f = Builders<WaveOrder>.Filter;
-            var filter = owner.Company<WaveOrder>() & f.Eq(x => x.WaveId, waveId) & f.Eq(x => x.State, WaveOrderState.Planned);
-            if (outboundIds is not null) filter &= f.In(x => x.OutboundId, outboundIds);
-            var update = Builders<WaveOrder>.Update.Set(x => x.State, WaveOrderState.Removed).Set(x => x.Active, false).Set(x => x.ClosedBy, closedBy)
-                .Set(x => x.ClosedAt, at).Set(x => x.CloseReason, reason).Set(x => x.UpdatedAt, at).Inc(x => x.Version, 1);
-            var result = await owner._orders.UpdateManyAsync(session, filter, update, cancellationToken: cancellationToken);
-            return result.ModifiedCount;
-        }
-
         public async Task<bool> MarkOrderIssuedAsync(Guid orderId, int expectedVersion, IReadOnlyList<Guid> taskIds, IReadOnlyList<string> taskNumbers,
             DateTimeOffset at, CancellationToken cancellationToken = default)
         {

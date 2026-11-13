@@ -48,8 +48,7 @@ public sealed class CancelWaveHandler : WaveCommandHandler, IRequestHandler<Canc
             ["removedOutboundNumbers"] = WaveSupport.List(members.Select(m => m.OutboundNumber).OrderBy(x => x, StringComparer.Ordinal))
         };
         var cancelled = Support.Event(copy, WaveEventKind.Cancelled, now, data, request.IdempotencyKey, op, fingerprint);
-        var saved = await SaveKeyedAsync(copy, wave.Version, [cancelled],
-            async (session, tx) => await session.RemovePlannedOrdersAsync(wave.Id, null, Support.UserId, now, reason, tx), ct);
+        var saved = await SaveKeyedAsync(copy, wave.Version, [cancelled], (session, tx) => RemovePlannedAsync(session, members, Support.UserId, now, reason, tx), ct);
         if (saved) return Response<WaveDto>.Success(WaveReads.Dto(copy, WaveTotals.Empty));
         return await ReplayAsync(request.WaveId, op, request.IdempotencyKey, fingerprint, ct) ?? WaveSupport.Conflict<WaveDto>();
     }

@@ -320,10 +320,6 @@ public sealed class SeamedWaveRepository(WaveRepository inner, ITenantContext te
 
         public Task InsertOrdersAsync(IReadOnlyList<WaveOrder> orders, CancellationToken cancellationToken = default) => inner.InsertOrdersAsync(orders, cancellationToken);
 
-        public Task<long> RemovePlannedOrdersAsync(Guid waveId, IReadOnlyCollection<Guid>? outboundIds, Guid closedBy, DateTimeOffset at, string? reason,
-            CancellationToken cancellationToken = default)
-            => inner.RemovePlannedOrdersAsync(waveId, outboundIds, closedBy, at, reason, cancellationToken);
-
         public Task InsertEventsAsync(IReadOnlyList<WaveEvent> events, CancellationToken cancellationToken = default)
             => throw new InvalidOperationException("timeline insert failed (test seam)");
 

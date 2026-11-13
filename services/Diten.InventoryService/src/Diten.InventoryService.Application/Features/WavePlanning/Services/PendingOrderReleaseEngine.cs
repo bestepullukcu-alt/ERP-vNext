@@ -170,8 +170,8 @@ public sealed class PendingOrderReleaseEngine
                 w.HadResult = true;
                 memory.Orders.TryRemove(order.Id, out _);
                 consecutiveErrors = 0;
-                if (result.Issued) issued.Add((order, result));
-                else failed.Add(new WavePendingFailureDto(order.Id.ToString("D"), order.Number, result.Code?.ToString() ?? string.Empty));
+                if (result.Issued && !result.Replay) issued.Add((order, result)); // a replay: another writer opened it — nothing of this batch
+                else if (!result.Issued) failed.Add(new WavePendingFailureDto(order.Id.ToString("D"), order.Number, result.Code?.ToString() ?? string.Empty));
                 if (kind == Kind.Stuck) leaving[order.Id] = result.Issued ? WaveRules.StuckLeftIssued : WaveRules.StuckLeftNoLongerPending;
             }
             catch (Exception ex) when (ex is OperationCanceledException && ct.IsCancellationRequested && tour.Maintenance)
