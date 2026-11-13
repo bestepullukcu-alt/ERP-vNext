@@ -67,6 +67,7 @@
 .vq-modal .modal-content { background: var(--vq-card); border: 0; border-radius: 8px; box-shadow: 0 10px 40px rgba(0, 0, 0, .25); color: var(--vq-t); }
 .vq-modal .modal-dialog { max-width: 540px; }
 .vq-dlg-head { padding: 22px 24px 0; display: flex; align-items: center; gap: 12px; }
+.vq-dlg-head--history { padding-bottom: 6px; }
 .vq-dlg-title { flex: 1; font-size: 19px; font-weight: 500; color: var(--vq-h); margin: 0; }
 .vq-x { background: none; border: 0; color: var(--vq-t); font-size: 22px; cursor: pointer; padding: 0; line-height: 1; }
 .vq-dlg-sub { padding: 0 24px 6px; font-size: 13.5px; color: var(--vq-m); }
@@ -99,6 +100,9 @@
 .vq-crumb { font-size: 14px; color: var(--vq-m); }
 .vq-crumb b { color: var(--vq-h); font-weight: 400; }
 .vq-title { margin: 0; font-size: 22px; font-weight: 500; color: var(--vq-h); }
+.vq-title--page { margin-top: 4px; }
+/* the bulk list's quick view (Q5): the standard offcanvas frame, its width only */
+.vq-drawer { --bs-offcanvas-width: 480px; }
 .vq-skel { color: var(--vq-m); padding: 24px; text-align: center; }
 
 /* ── the print page (Q2) ── */

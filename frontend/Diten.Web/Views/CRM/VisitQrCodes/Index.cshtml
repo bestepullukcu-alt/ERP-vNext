@@ -74,7 +74,7 @@
 <partial name="~/Views/CRM/VisitQrCodes/_DataTable.cshtml" />
 
 @* ④ Quick view — the row's QR state (no extra request; never a payload) *@
-<div class="offcanvas offcanvas-end" tabindex="-1" id="offcanvasDetailsPreview" aria-labelledby="oc-title" style="width: 480px;">
+<div class="offcanvas offcanvas-end vq-drawer" tabindex="-1" id="offcanvasDetailsPreview" aria-labelledby="oc-title">
     <div class="offcanvas-header border-bottom">
         <div class="d-flex align-items-center">
             <div class="avatar avatar-md bg-primary-subtle text-primary rounded-circle d-flex align-items-center justify-content-center me-3">
@@ -110,6 +110,10 @@
         <a id="oc-btn-edit" href="#" class="btn btn-primary flex-grow-1">@QrLocalizer["RowOpen"]</a>
     </div>
 </div>
+
+@section Styles {
+    <link rel="stylesheet" href="~/assets/js/CRM/VisitQrCodes/visit-qr.css" asp-append-version="true" />
+}
 
 @section Scripts {
     @* Contract marker: <partial name="_IndexL10n" /> *@

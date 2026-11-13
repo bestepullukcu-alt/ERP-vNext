@@ -65,7 +65,7 @@
 .pt-input-sm { width: 100px; height: 34px; }
 .pt-preview { border: 1px dashed var(--pt-bd2); border-radius: 8px; padding: 12px 14px; display: flex; flex-direction: column; gap: 10px; }
 
-.pt-drawer { background: var(--pt-card); }
+.pt-drawer { background: var(--pt-card); --bs-offcanvas-width: 420px; }
 .pt-drawer-head { display: flex; justify-content: space-between; align-items: center; padding: 16px 20px; border-block-end: 1px solid var(--pt-bd); }
 .pt-drawer-foot { display: flex; justify-content: flex-end; gap: 8px; padding: 14px 20px; border-block-start: 1px solid var(--pt-bd); }
 .pt-dlg { padding: 20px; display: flex; flex-direction: column; gap: 16px; background: var(--pt-card); border-radius: 8px; }

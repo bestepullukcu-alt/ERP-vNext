@@ -60,7 +60,7 @@
 .vf-empty i { width: 52px; height: 52px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-size: 26px; background: var(--vf-sub); color: var(--vf-su); margin-bottom: 6px; }
 
 /* ── M2 the quick view's sections (the offcanvas frame is the standard's) ── */
-.vf-drawer { color: var(--vf-tx); }
+.vf-drawer { color: var(--vf-tx); --bs-offcanvas-width: 480px; }
 .vf-sec { display: flex; flex-direction: column; }
 .vf-sec-title { display: flex; align-items: center; gap: 6px; font-size: 12.5px; font-weight: 600; text-transform: uppercase; letter-spacing: .3px; color: var(--vf-h); margin-bottom: 6px; }
 .vf-kv { display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; border-bottom: 1px solid var(--vf-bd); font-size: 14px; }
