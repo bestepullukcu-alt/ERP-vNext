@@ -409,6 +409,39 @@ public sealed class WaveSwitchOffTests : IClassFixture<WaveApiFactory>
         Assert.False(Assert.Single(s.Tasks(o)).Contains("WaveRef"));
     }
 
+    /// <summary>
+    /// AC-15 (n3) — the gate write of R1 on its own (S-15k): the first round of the switch-off stops BEFORE it reaches the wave's member (an
+    /// older pending order times out), so the wave is unchanged and only the gate write stands between R1 and a wave released in a
+    /// switched-off warehouse.
+    /// </summary>
+    [Fact]
+    public async Task AC15_n3_the_gate_write_alone_refuses_R1_when_the_first_round_did_not_touch_the_wave()
+    {
+        var s = await WaveSeam.ReadyAsync(_factory);
+        var older = await s.OutboundAsync(10);
+        var member = await s.OutboundAsync(10);
+        var w4 = await s.WaveWithAsync(member);
+        s.Poison(id => id == older ? new TimeoutException("test: the port timed out") : null);
+        var armed = true;
+        _factory.BeforeWaveTransaction[s.Tenant] = async () =>
+        {
+            if (!armed) return;
+            armed = false;
+            await s.CloseAsync();                                                             // C1; the first round stops at the older order
+        };
+
+        var release = await s.ReleaseAsync(w4);
+        _factory.BeforeWaveTransaction.TryRemove(s.Tenant, out _);
+        s.Unpoison();
+
+        Assert.Equal((422, "WAVE_SETTINGS_REQUIRED"), (release.Status, WaveSeam.Code(release)));
+        var stored = s.StoredWave(w4);
+        Assert.Equal(("Draft", w4.GetProperty("version").GetInt32()), (stored["Status"].AsString, stored["Version"].AsInt32));   // the round never touched it
+        Assert.Equal("Planned", s.Member(w4, member)["State"].AsString);
+        Assert.DoesNotContain("ReleaseStarted", s.EventKinds(w4));
+        Assert.DoesNotContain(s.Calls, c => c.Kind == "Issue");
+    }
+
     /// <summary>AC-15 (g) "Version": a threshold change of a closed warehouse does not stop the round and is not blocked by it.</summary>
     [Fact]
     public async Task False_to_true_clears_nothing_when_nothing_is_stuck_and_is_always_accepted()
