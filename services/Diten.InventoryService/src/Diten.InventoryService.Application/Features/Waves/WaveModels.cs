@@ -172,6 +172,27 @@ public sealed record WaveSettingsInput(bool WaveManaged, string? TimeZoneId, int
 /// <summary>An order the release could not open tasks for, with the port's code (draft §3.9 <c>excludedOrders[]</c>).</summary>
 public sealed record WaveExcludedOrderDto(string OutboundId, string OutboundNumber, string Code);
 
+/// <summary>Draft §3.9 <c>WaveTask</c>: a pick task of the wave in route order — MOD-0178's task with the stored plan's place and bin.</summary>
+public sealed record WaveTaskDto
+{
+    public required string TaskId { get; init; }
+    public required string TaskNumber { get; init; }
+    public required string OutboundId { get; init; }
+    public required string OutboundNumber { get; init; }
+    public required int Sequence { get; init; }
+    public required string FromLocationId { get; init; }
+    public required string BinCode { get; init; }
+    public required string ZoneKey { get; init; }
+    public bool? RouteFallback { get; init; }
+    public required string Status { get; init; }
+    public string? AssigneeUserId { get; init; }
+    public required string PlannedQuantity { get; init; }
+    public required string ConfirmedQuantity { get; init; }
+    public required string BaseUomId { get; init; }
+}
+
+public sealed record WaveTaskPageDto(IReadOnlyList<WaveTaskDto> Items, long Total, int Page, int PageSize, string ContractVersion = WaveContract.ContractVersion);
+
 /// <summary>Draft §3.9 <c>WaveReleaseResult</c>.</summary>
 public sealed record WaveReleaseResultDto(WaveDto Wave, int IssuedOrderCount, int IssuedTaskCount, IReadOnlyList<WaveExcludedOrderDto> ExcludedOrders,
     string ContractVersion = WaveContract.ContractVersion);

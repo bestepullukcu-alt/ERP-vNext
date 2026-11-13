@@ -54,4 +54,11 @@ public interface IWaveInventoryReader
     Task<long> DeferredCountAsync(Guid warehouseId, CancellationToken cancellationToken = default);
 
     Task<IReadOnlyList<WaveBin>> BinsAsync(IReadOnlyCollection<Guid> binIds, CancellationToken cancellationToken = default);
+
+    /// <summary>DL-2: the MOD-0178 pick tasks with these ids, of the caller's company (the tasks a wave's members name).</summary>
+    Task<IReadOnlyList<WavePickTask>> TasksAsync(IReadOnlyCollection<Guid> taskIds, CancellationToken cancellationToken = default);
 }
+
+/// <summary>A MOD-0178 pick task as a wave shows it (draft §3.9 <c>WaveTask</c>): read only.</summary>
+public sealed record WavePickTask(Guid Id, string Number, string Status, Guid? OutboundId, string? OutboundNumber, int? AllocSeq, Guid FromLocationId,
+    decimal PlannedQuantity, decimal ConfirmedQuantity, string BaseUomId, Guid? AssigneeUserId);

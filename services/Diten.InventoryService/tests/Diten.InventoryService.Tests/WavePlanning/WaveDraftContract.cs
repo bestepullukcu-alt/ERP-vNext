@@ -30,6 +30,7 @@ public static class WaveDraftContract
     public const string Load = "WaveLoad";
     public const string Settings = "WaveWarehouseSettings";
     public const string ReleaseResult = "WaveReleaseResult";
+    public const string TaskPage = "WaveTaskPage";
 
     private const string Defs = """
     {
@@ -96,6 +97,20 @@ public static class WaveDraftContract
             }
           },
           "version": { "type": "integer", "minimum": 1 }, "contractVersion": { "$ref": "#/$defs/ContractVersion" }
+        }
+      },
+      "WaveTask": {
+        "type": "object", "additionalProperties": false,
+        "required": ["taskId", "taskNumber", "outboundId", "outboundNumber", "sequence", "fromLocationId", "binCode", "zoneKey", "status", "plannedQuantity",
+                     "confirmedQuantity", "baseUomId"],
+        "properties": {
+          "taskId": { "$ref": "#/$defs/Uuid" }, "taskNumber": { "type": "string", "pattern": "^[A-Z]{2,5}-PCK-\\d{6,}$" },
+          "outboundId": { "$ref": "#/$defs/Uuid" }, "outboundNumber": { "$ref": "#/$defs/Text" }, "sequence": { "type": "integer", "minimum": 1 },
+          "fromLocationId": { "$ref": "#/$defs/Uuid" }, "binCode": { "$ref": "#/$defs/Text" }, "zoneKey": { "type": "string" },
+          "routeFallback": { "const": true },
+          "status": { "enum": ["Open", "InProgress", "Completed", "Cancelled"] }, "assigneeUserId": { "$ref": "#/$defs/Uuid" },
+          "plannedQuantity": { "type": "string", "pattern": "^\\d+(\\.\\d+)?$" }, "confirmedQuantity": { "type": "string", "pattern": "^\\d+(\\.\\d+)?$" },
+          "baseUomId": { "$ref": "#/$defs/Text" }
         }
       },
       "WaveReleaseResult": {
@@ -237,6 +252,7 @@ public static class WaveDraftContract
         defs[OrderPage] = Page("WaveOrder");
         defs[EventPage] = Page("WaveEvent");
         defs[CandidatePage] = Page("WaveCandidate");
+        defs[TaskPage] = Page("WaveTask");
         return defs;
     });
 
@@ -297,7 +313,10 @@ public static class WaveDraftContract
         => new(method, template, operationId,
             new Regex("^/api/warehouse/" + Regex.Replace(Regex.Escape(template), @"\\\{[a-zA-Z]+}", "[^/]+") + "/?$", RegexOptions.Compiled), success);
 
-    /// <summary>Draft §4.1 — the 14 DL-1 operations (fixed segments first so a path parameter never shadows them).</summary>
+    /// <summary>
+    /// Draft §4.1 — the 14 DL-1 operations — and the two DL-2 operations of §4.2 that are binding from DL-2 on (fixed segments first so a
+    /// path parameter never shadows them).
+    /// </summary>
     internal static readonly Operation[] Operations =
     [
         Op("GET", "waves", "listWaves", WavePage),
@@ -313,19 +332,29 @@ public static class WaveDraftContract
         Op("GET", "waves/{waveId}/suggestions", "listWaveSuggestions", Suggestions),
         Op("POST", "waves/{waveId}/cancel", "cancelWave", Wave),
         Op("GET", "waves/{waveId}/load", "getWaveLoad", Load),
-        Op("GET", "waves/{waveId}/events", "listWaveEvents", EventPage)
+        Op("GET", "waves/{waveId}/events", "listWaveEvents", EventPage),
+        Op("POST", "waves/{waveId}/release", "releaseWave", ReleaseResult),
+        Op("GET", "waves/{waveId}/tasks", "listWaveTasks", TaskPage)
     ];
 
-    /// <summary>The operation rows of the draft FILE: (method, path, operationId, x-permission, slice table) — read, never hand-copied.</summary>
-    internal static IReadOnlyList<(string Method, string Path, string OperationId, string Permission, bool Dl1)> DraftRows()
+    /// <summary>
+    /// The operation rows of the draft FILE: (method, path, operationId, x-permission, in the §4.1 table, the slice) — read, never
+    /// hand-copied. The slice of a §4.1 row is DL-1; a §4.2 row names its own in its last column.
+    /// </summary>
+    internal static IReadOnlyList<(string Method, string Path, string OperationId, string Permission, bool Dl1, string Slice)> DraftRows()
     {
         var text = File.ReadAllText(System.IO.Path.Combine(RepoPaths.Root, DraftPath.Replace('/', System.IO.Path.DirectorySeparatorChar)));
         var binding = text.IndexOf("### 4.1", StringComparison.Ordinal);
         var preliminary = text.IndexOf("### 4.2", StringComparison.Ordinal);
         var end = text.IndexOf("## 5.", StringComparison.Ordinal);
-        return Regex.Matches(text, @"^\| `(GET|POST|PUT|DELETE|PATCH) (/[^`]+)` \| `([A-Za-z]+)` \| `([a-z.\-]+)` \|", RegexOptions.Multiline)
+        return Regex.Matches(text, @"^\| `(GET|POST|PUT|DELETE|PATCH) (/[^`]+)` \| `([A-Za-z]+)` \| `([a-z.\-]+)` \|(.*)$", RegexOptions.Multiline)
             .Where(m => m.Index > binding && m.Index < end)
-            .Select(m => (m.Groups[1].Value, m.Groups[2].Value, m.Groups[3].Value, m.Groups[4].Value, m.Index < preliminary)).ToList();
+            .Select(m =>
+            {
+                var dl1 = m.Index < preliminary;
+                var lastCell = m.Groups[5].Value.TrimEnd().TrimEnd('|').Split('|')[^1];
+                return (m.Groups[1].Value, m.Groups[2].Value, m.Groups[3].Value, m.Groups[4].Value, dl1, dl1 ? "DL-1" : Regex.Match(lastCell, @"DL-\d").Value);
+            }).ToList();
     }
 }
 

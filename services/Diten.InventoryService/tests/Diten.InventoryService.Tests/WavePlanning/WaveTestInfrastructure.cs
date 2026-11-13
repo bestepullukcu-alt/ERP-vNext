@@ -187,6 +187,12 @@ public sealed class SeamedWaveInventoryReader(WaveInventoryReader inner, ITenant
         Guard();
         return inner.BinsAsync(binIds, cancellationToken);
     }
+
+    public Task<IReadOnlyList<WavePickTask>> TasksAsync(IReadOnlyCollection<Guid> taskIds, CancellationToken cancellationToken = default)
+    {
+        Guard();
+        return inner.TasksAsync(taskIds, cancellationToken);
+    }
 }
 
 /// <summary>The production repository; only a barrier before the transaction and a failing timeline insert inside it can be staged.</summary>
@@ -288,10 +294,11 @@ public sealed class WaveScenario
     public const string Update = "warehouse.waves.update";
     public const string Configure = "warehouse.waves.settings.configure";
     public const string Cancel = "warehouse.waves.cancel";
+    public const string Release = "warehouse.waves.release";
     public const string Reason = "Plan degisti - DEV-2026-180";
     public const string Istanbul = "Europe/Istanbul";
 
-    public static readonly string[] AllKeys = [Read, Create, Update, Configure, Cancel];
+    public static readonly string[] AllKeys = [Read, Create, Update, Configure, Cancel, Release];
 
     private readonly HttpClient _http;
     private int _outboundSeq;
@@ -480,6 +487,15 @@ public sealed class WaveScenario
         var body = new Dictionary<string, object?> { ["idempotencyKey"] = k };
         if (reason is not null) body["reason"] = reason;
         return Send(HttpMethod.Post, $"/api/warehouse/waves/{waveId}/cancel", body, k, ifMatch, token);
+    }
+
+    /// <summary><c>releaseWave</c> (DL-2). <paramref name="confirm"/> null = the member is not sent.</summary>
+    public Task<HttpResponseMessage> ReleaseAsync(string waveId, string? ifMatch, bool? confirm = null, string? key = null, string? token = null)
+    {
+        var k = key ?? NewKey();
+        var body = new Dictionary<string, object?> { ["idempotencyKey"] = k };
+        if (confirm is { } c) body["confirmLimitOverride"] = c;
+        return Send(HttpMethod.Post, $"/api/warehouse/waves/{waveId}/release", body, k, ifMatch, token);
     }
 
     public Task<HttpResponseMessage> GetAsync(string pathAndQuery, string? token = null) => Send(HttpMethod.Get, pathAndQuery, null, null, null, token);

@@ -16,7 +16,7 @@ namespace Diten.InventoryService.Api.Controllers.WavePlanning;
 /// <summary>
 /// WMS-WAVE-BUNDLE v1 (draft §4.1) — MOD-0180 waves under <c>/api/warehouse</c> (pack §3: the base is the controller's, the template names the
 /// whole path segment; the namespace is <c>Controllers.WavePlanning</c>, never MOD-0178's <c>Controllers.Warehouse</c>). GET / POST only:
-/// update, cancel and the setting write are POST commands — no PUT, no DELETE (AC-8). Every action carries its <c>warehouse.waves.*</c> key;
+/// update, cancel, release (DL-2, draft §4.2) and the setting write are POST commands — no PUT, no DELETE (AC-8). Every action carries its <c>warehouse.waves.*</c> key;
 /// the scope is the token's tenant + the selected company (another company's or tenant's wave is 404). No business rule here: the body is
 /// parsed, the key / If-Match headers read, and the handler decides. The fixed segments (<c>candidates</c>, <c>settings</c>) match before
 /// <c>{waveId:guid}</c>.
@@ -65,6 +65,11 @@ public sealed class WavesController : CustomBaseController
     [HttpGet("waves/{waveId:guid}/load")]
     [HasPermission(WavePermissions.Read)]
     public async Task<IActionResult> Load(Guid waveId, CancellationToken ct) => CreateActionResultInstance(await _mediator.Send(new GetWaveLoadQuery(waveId), ct));
+
+    [HttpGet("waves/{waveId:guid}/tasks")]
+    [HasPermission(WavePermissions.Read)]
+    public async Task<IActionResult> Tasks(Guid waveId, [FromQuery] string? page, [FromQuery] string? pageSize, CancellationToken ct)
+        => CreateActionResultInstance(await _mediator.Send(new GetWaveTaskListQuery(waveId, page, pageSize), ct));
 
     [HttpGet("waves/{waveId:guid}/events")]
     [HasPermission(WavePermissions.Read)]
@@ -131,6 +136,18 @@ public sealed class WavesController : CustomBaseController
         return WithETag(await _mediator.Send(new CancelWaveCommand(waveId, body.Reason, key, version), ct));
     }
 
+    [HttpPost("waves/{waveId:guid}/release")]
+    [HasPermission(WavePermissions.Release)]
+    public async Task<IActionResult> Release(Guid waveId, CancellationToken ct)
+    {
+        var read = await WaveRequestReader.ReadAsync(Request.Body, WaveRequestReader.ReleaseMembers,
+            b => new ReleaseBody(b.OptionalBool("confirmLimitOverride"), b.String("idempotencyKey")), ct);
+        if (read.Value is not { } body) return Invalid(read.Error);
+        if (KeyError(body.Key, out var key) is { } keyError) return Invalid(keyError);
+        if (IfMatch() is not { } version) return Invalid("If-Match is required.");
+        return WithETag(await _mediator.Send(new ReleaseWaveCommand(waveId, body.ConfirmLimitOverride, key, version), ct));
+    }
+
     [HttpPost("waves/settings/{warehouseId}/update")]
     [HasPermission(WavePermissions.SettingsConfigure)]
     public async Task<IActionResult> UpdateSettings(string warehouseId, CancellationToken ct)
@@ -152,6 +169,8 @@ public sealed class WavesController : CustomBaseController
 
     private sealed record ReasonBody(string? Reason, string? Key);
 
+    private sealed record ReleaseBody(bool ConfirmLimitOverride, string? Key);
+
     private sealed record SettingsBody(WaveSettingsInput Settings, string? Reason, string? Key);
 
     private IActionResult WithETag(Response<WaveDto> response)
@@ -161,6 +180,12 @@ public sealed class WavesController : CustomBaseController
     }
 
     private IActionResult WithETag(Response<WaveOrdersResultDto> response)
+    {
+        if (response.IsSuccessful && response.Data is not null) Response.Headers.ETag = $"W/\"{response.Data.Wave.Version}\"";
+        return CreateActionResultInstance(response);
+    }
+
+    private IActionResult WithETag(Response<WaveReleaseResultDto> response)
     {
         if (response.IsSuccessful && response.Data is not null) Response.Headers.ETag = $"W/\"{response.Data.Wave.Version}\"";
         return CreateActionResultInstance(response);

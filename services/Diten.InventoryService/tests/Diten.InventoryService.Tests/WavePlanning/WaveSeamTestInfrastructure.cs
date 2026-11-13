@@ -160,18 +160,15 @@ public sealed class WaveSeam
             : (response.StatusCode, JsonSerializer.SerializeToElement(new { error = new { code = response.ErrorCode, details = response.ErrorDetails } }, WireOptions));
     }
 
-    /// <summary><c>releaseWave</c> for the wave as read (its version is the If-Match); a 200 body is checked against the draft's <c>WaveReleaseResult</c>.</summary>
+    /// <summary>
+    /// <c>releaseWave</c> through the REAL endpoint for the wave as read (its version is the If-Match); every answer is checked against the
+    /// draft by <see cref="WaveDraftContractHandler"/>. The status and the body (the success body or the <c>Error</c> envelope).
+    /// </summary>
     public async Task<(int Status, JsonElement Body)> ReleaseAsync(JsonElement wave, bool confirm = false, string? key = null, int? version = null)
     {
-        var answer = await SendAsync(new ReleaseWaveCommand(Guid.Parse(WaveScenario.Id(wave)), confirm, key ?? WaveScenario.NewKey(),
-            version ?? wave.GetProperty("version").GetInt32()));
-        if (answer.Status == 200)
-        {
-            var errors = WaveDraftContract.Validate(WaveDraftContract.ReleaseResult, answer.Body.GetRawText());
-            if (errors.Count > 0) throw new Xunit.Sdk.XunitException("releaseWave 200 does not match the draft's WaveReleaseResult:\n  " + string.Join("\n  ", errors));
-        }
-
-        return answer;
+        using var response = await W.ReleaseAsync(WaveScenario.Id(wave), $"W/\"{version ?? wave.GetProperty("version").GetInt32()}\"", confirm ? true : null, key);
+        var text = await response.Content.ReadAsStringAsync();
+        return ((int)response.StatusCode, JsonDocument.Parse(text).RootElement.Clone());
     }
 
     public async Task<JsonElement> ReleasedAsync(JsonElement wave, bool confirm = false)
