@@ -114,6 +114,10 @@ public static class DependencyInjection
         services.AddScoped<IBrandRepository, BrandRepository>();
         services.AddScoped<IProductRepository, ProductRepository>();
 
+        // MOD-0049-FU01 — Business Partner master (tenant-wide party record; conditional writes with their history, no delete).
+        services.AddScoped<IBusinessPartnerRepository, BusinessPartnerRepository>();
+        services.AddScoped<IBusinessPartnerHistoryRepository, BusinessPartnerHistoryRepository>();
+
         // MOD-0290-FU04 S3 — GSKU / LSKU / Finished Good stock-behaviour writes (one conditional write each).
         services.AddScoped<IProductStockBehaviourRepository, ProductStockBehaviourRepository>();
 
