@@ -101,6 +101,20 @@ public sealed class WaveInventoryReader : IWaveInventoryReader
         }).ToList();
     }
 
+    public async Task<IReadOnlyList<WaveOutbound>> PendingAsync(Guid warehouseId, IReadOnlyCollection<Guid> excludedOutboundIds, int limit,
+        WavePendingPosition? after = null, WavePendingPosition? upTo = null, CancellationToken cancellationToken = default)
+    {
+        if (limit <= 0) return [];
+        var f = Builders<WaveOutboundDocument>.Filter;
+        var filter = Company<WaveOutboundDocument>() & f.Eq(x => x.WarehouseId, warehouseId) & Deferred();
+        if (excludedOutboundIds.Count > 0) filter &= f.Nin(x => x.Id, excludedOutboundIds);
+        if (after is not null) filter &= f.Or(f.Gt(x => x.CreatedAt, after.CreatedAt), f.Eq(x => x.CreatedAt, after.CreatedAt) & f.Gt(x => x.Id, after.OutboundId));
+        if (upTo is not null) filter &= f.Or(f.Lt(x => x.CreatedAt, upTo.CreatedAt), f.Eq(x => x.CreatedAt, upTo.CreatedAt) & f.Lte(x => x.Id, upTo.OutboundId));
+        var documents = await Read(() => _outbounds.Find(filter)
+            .Sort(Builders<WaveOutboundDocument>.Sort.Ascending(x => x.CreatedAt).Ascending(x => x.Id)).Limit(limit).ToListAsync(cancellationToken));
+        return documents.Select(Map).ToList();
+    }
+
     public async Task<IReadOnlyList<WavePickTask>> TasksAsync(IReadOnlyCollection<Guid> taskIds, CancellationToken cancellationToken = default)
     {
         if (taskIds.Count == 0) return [];

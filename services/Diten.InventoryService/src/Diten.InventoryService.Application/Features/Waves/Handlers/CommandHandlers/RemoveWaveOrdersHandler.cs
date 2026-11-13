@@ -56,9 +56,7 @@ public sealed class RemoveWaveOrdersHandler : WaveCommandHandler, IRequestHandle
             ["reason"] = reason
         };
         var removed = Support.Event(copy, WaveEventKind.OrdersRemoved, now, data, request.IdempotencyKey, op, fingerprint);
-        var removedIds = members.Select(m => m.OutboundId).ToList();
-        var saved = await SaveKeyedAsync(copy, wave.Version, [removed],
-            async (session, tx) => await session.RemovePlannedOrdersAsync(wave.Id, removedIds, Support.UserId, now, reason, tx), ct);
+        var saved = await SaveKeyedAsync(copy, wave.Version, [removed], (session, tx) => RemovePlannedAsync(session, members, Support.UserId, now, reason, tx), ct);
         if (!saved) return await ReplayAsync(request.WaveId, ids, op, request.IdempotencyKey, fingerprint, ct) ?? WaveSupport.Conflict<WaveOrdersResultDto>();
 
         var totals = new WaveTotals(current.OrderCount - members.Count, current.LineCount - members.Sum(o => o.LineCount),

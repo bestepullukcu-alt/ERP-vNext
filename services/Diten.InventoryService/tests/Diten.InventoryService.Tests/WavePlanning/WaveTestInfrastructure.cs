@@ -31,9 +31,21 @@ namespace Diten.InventoryService.Tests.WavePlanning;
 /// code and changes no decision: MOD-0180's own clock, a failing record counter (AC-10), a barrier / failing timeline insert around the wave
 /// transaction (AC-2, AC-7, AC-11) and a failing warehouse-data read (503). The <c>wms_wave_*</c> records of its tenants are removed on dispose.
 /// </summary>
-public sealed class WaveApiFactory : WarehouseApiFactory
+public class WaveApiFactory : WarehouseApiFactory
 {
     private readonly ConcurrentBag<Guid> _waveTenants = [];
+
+    public WaveApiFactory()
+    {
+    }
+
+    /// <summary>A host with its own <c>Warehouse:Wave:*</c> settings (the pending-order budgets of pack AC-15 p / q).</summary>
+    protected WaveApiFactory(IReadOnlyDictionary<string, string> settings) : base(settings)
+    {
+    }
+
+    /// <summary>Every log line the wave code of this host wrote (level, template, named values).</summary>
+    public WaveLogCapture Logs { get; } = new();
 
     /// <summary>MOD-0180's own clock (only this one moves).</summary>
     public MovableClock WaveClock { get; } = new();
@@ -73,6 +85,7 @@ public sealed class WaveApiFactory : WarehouseApiFactory
         base.ConfigureWebHost(builder);
         builder.ConfigureTestServices(services =>
         {
+            services.AddSingleton<Microsoft.Extensions.Logging.ILoggerProvider>(Logs);
             services.AddSingleton(new WaveTime(WaveClock));
             services.AddScoped<WarehouseRecordCodeAllocator>();
             services.AddScoped<IWarehouseRecordCodeAllocator>(sp => new SeamedWaveAllocator(sp.GetRequiredService<WarehouseRecordCodeAllocator>(),
@@ -112,6 +125,46 @@ public sealed class SeamedWaveAllocator(WarehouseRecordCodeAllocator inner, ITen
         => factory.CounterDown.ContainsKey(tenant.TenantId)
             ? throw new WarehouseRecordCodeUnavailableException("counter down (test seam)")
             : inner.NextAsync(companyCodePrefix, typePrefix, cancellationToken);
+}
+
+/// <summary>A wave host with test-chosen <c>Warehouse:Wave:*</c> values (created inside the test that needs them).</summary>
+public sealed class ConfiguredWaveApiFactory(IReadOnlyDictionary<string, string> settings) : WaveApiFactory(settings)
+{
+    public static ConfiguredWaveApiFactory With(params (string Key, int Value)[] settings)
+        => new(settings.ToDictionary(s => "Warehouse:Wave:" + s.Key, s => s.Value.ToString(CultureInfo.InvariantCulture)));
+}
+
+public sealed record WaveLogEntry(string Category, Microsoft.Extensions.Logging.LogLevel Level, string Template, IReadOnlyDictionary<string, string?> Values);
+
+/// <summary>Captures the wave code's log lines (categories with "Wave" or "PendingOrderRelease") with their named values.</summary>
+public sealed class WaveLogCapture : Microsoft.Extensions.Logging.ILoggerProvider
+{
+    public ConcurrentQueue<WaveLogEntry> Entries { get; } = new();
+
+    public Microsoft.Extensions.Logging.ILogger CreateLogger(string categoryName) => new Sink(categoryName, this);
+
+    public void Dispose()
+    {
+    }
+
+    /// <summary>The lines of one template (its event name, e.g. <c>wms.wave.pending_release_order_error</c>) that name this warehouse.</summary>
+    public List<WaveLogEntry> Of(string eventName, Guid warehouseId)
+        => Entries.Where(e => e.Template.StartsWith(eventName + " ", StringComparison.Ordinal) && e.Values.GetValueOrDefault("warehouseId") == warehouseId.ToString("D")).ToList();
+
+    private sealed class Sink(string category, WaveLogCapture owner) : Microsoft.Extensions.Logging.ILogger
+    {
+        public IDisposable? BeginScope<TState>(TState state) where TState : notnull => null;
+
+        public bool IsEnabled(Microsoft.Extensions.Logging.LogLevel logLevel) => category.Contains("Wave", StringComparison.Ordinal) || category.Contains("PendingOrderRelease", StringComparison.Ordinal);
+
+        public void Log<TState>(Microsoft.Extensions.Logging.LogLevel logLevel, Microsoft.Extensions.Logging.EventId eventId, TState state, Exception? exception,
+            Func<TState, Exception?, string> formatter)
+        {
+            if (!IsEnabled(logLevel) || state is not IEnumerable<KeyValuePair<string, object?>> pairs) return;
+            var values = pairs.ToDictionary(p => p.Key, p => p.Value?.ToString());
+            owner.Entries.Enqueue(new WaveLogEntry(category, logLevel, values.GetValueOrDefault("{OriginalFormat}") ?? string.Empty, values));
+        }
+    }
 }
 
 /// <summary>One call of the issuance port: <c>Issue</c> (wave), <c>Immediate</c> (no wave) or <c>Withdraw</c>, and the outbound.</summary>
@@ -193,6 +246,13 @@ public sealed class SeamedWaveInventoryReader(WaveInventoryReader inner, ITenant
         Guard();
         return inner.TasksAsync(taskIds, cancellationToken);
     }
+
+    public Task<IReadOnlyList<WaveOutbound>> PendingAsync(Guid warehouseId, IReadOnlyCollection<Guid> excludedOutboundIds, int limit,
+        WavePendingPosition? after = null, WavePendingPosition? upTo = null, CancellationToken cancellationToken = default)
+    {
+        Guard();
+        return inner.PendingAsync(warehouseId, excludedOutboundIds, limit, after, upTo, cancellationToken);
+    }
 }
 
 /// <summary>The production repository; only a barrier before the transaction and a failing timeline insert inside it can be staged.</summary>
@@ -228,6 +288,12 @@ public sealed class SeamedWaveRepository(WaveRepository inner, ITenantContext te
     public Task<long> ReleasingOrderCountAsync(Guid warehouseId, CancellationToken cancellationToken = default)
         => inner.ReleasingOrderCountAsync(warehouseId, cancellationToken);
 
+    public Task<IReadOnlyList<Guid>> ReleasingOutboundIdsAsync(Guid warehouseId, CancellationToken cancellationToken = default)
+        => inner.ReleasingOutboundIdsAsync(warehouseId, cancellationToken);
+
+    public Task<WaveEvent?> LastSettingsUpdateAsync(Guid settingsId, CancellationToken cancellationToken = default)
+        => inner.LastSettingsUpdateAsync(settingsId, cancellationToken);
+
     public Task<WaveEventPage> EventsAsync(Guid streamId, WaveEventStream stream, int page, int pageSize, CancellationToken cancellationToken = default)
         => inner.EventsAsync(streamId, stream, page, pageSize, cancellationToken);
 
@@ -254,10 +320,6 @@ public sealed class SeamedWaveRepository(WaveRepository inner, ITenantContext te
 
         public Task InsertOrdersAsync(IReadOnlyList<WaveOrder> orders, CancellationToken cancellationToken = default) => inner.InsertOrdersAsync(orders, cancellationToken);
 
-        public Task<long> RemovePlannedOrdersAsync(Guid waveId, IReadOnlyCollection<Guid>? outboundIds, Guid closedBy, DateTimeOffset at, string? reason,
-            CancellationToken cancellationToken = default)
-            => inner.RemovePlannedOrdersAsync(waveId, outboundIds, closedBy, at, reason, cancellationToken);
-
         public Task InsertEventsAsync(IReadOnlyList<WaveEvent> events, CancellationToken cancellationToken = default)
             => throw new InvalidOperationException("timeline insert failed (test seam)");
 
@@ -269,6 +331,18 @@ public sealed class SeamedWaveRepository(WaveRepository inner, ITenantContext te
 
         public Task PassGateAsync(Guid warehouseId, int expectedSettingsVersion, CancellationToken cancellationToken = default)
             => inner.PassGateAsync(warehouseId, expectedSettingsVersion, cancellationToken);
+
+        public Task<int> TakeSettingsEventSeqAsync(Guid settingsId, int count, CancellationToken cancellationToken = default)
+            => inner.TakeSettingsEventSeqAsync(settingsId, count, cancellationToken);
+
+        public Task<bool> PassClosedGateAsync(Guid warehouseId, CancellationToken cancellationToken = default) => inner.PassClosedGateAsync(warehouseId, cancellationToken);
+
+        public Task<WaveStuckWrite> ApplyStuckDeltaAsync(Guid settingsId, IReadOnlyList<WaveStuckOrder> entering, IReadOnlyCollection<Guid> leaving, int max,
+            CancellationToken cancellationToken = default)
+            => inner.ApplyStuckDeltaAsync(settingsId, entering, leaving, max, cancellationToken);
+
+        public Task<IReadOnlyList<WaveStuckOrder>> ClearStuckAsync(Guid settingsId, CancellationToken cancellationToken = default)
+            => inner.ClearStuckAsync(settingsId, cancellationToken);
 
         public Task<bool> MarkOrderIssuedAsync(Guid orderId, int expectedVersion, IReadOnlyList<Guid> taskIds, IReadOnlyList<string> taskNumbers, DateTimeOffset at,
             CancellationToken cancellationToken = default)

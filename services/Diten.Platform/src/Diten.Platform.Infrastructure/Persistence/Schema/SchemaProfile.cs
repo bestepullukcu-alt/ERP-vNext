@@ -50,5 +50,8 @@ public enum SchemaProfile
     ESignature = 13,
 
     /// <summary>MOD-0040-FU02 Record Code Service (RCS-001): counters, the allocation ledger, group-prefix settings.</summary>
-    RecordCodes = 14
+    RecordCodes = 14,
+
+    /// <summary>MOD-0012-FU01 Tenant Runtime Secret Vault: tenant secrets (envelope-encrypted) and their idempotency rows.</summary>
+    TenantSecrets = 15
 }

@@ -250,8 +250,33 @@ public sealed class WaveWarehouseSettings : EntityBase
 
     public int GateSeq { get; set; }
 
-    /// <summary>The last timeline <c>Seq</c> of this setting's stream.</summary>
+    /// <summary>
+    /// The last timeline <c>Seq</c> of this setting's stream. Taken INSIDE the writing transaction from the stored record (never from a
+    /// copy read earlier): a pending-order round and a setting write may add rows to the same stream at the same time.
+    /// </summary>
     public int EventSeq { get; set; }
+
+    /// <summary>
+    /// SYSTEM list (pack §4.5 r4 / r5): the pending orders of a warehouse that is NOT wave managed whose automatic task opening failed for a
+    /// reason of the order itself. Written only when the list changes, only while <see cref="WaveManaged"/> is false, never raising
+    /// <see cref="EntityBase.Version"/>; emptied when the warehouse becomes wave managed again.
+    /// </summary>
+    public List<WaveStuckOrder> PendingReleaseStuck { get; set; } = [];
+}
+
+/// <summary>
+/// One stuck pending order (pack §4.5): <see cref="Code"/> is a STABLE category — <c>OutboundUnreadable</c>, <c>PlanInconsistent</c>,
+/// <c>Unexpected</c> or <c>RepeatedConnectionError</c> — of the order's FIRST failure, never an exception type's name.
+/// </summary>
+public sealed class WaveStuckOrder
+{
+    public Guid OutboundId { get; set; }
+
+    public string OutboundNumber { get; set; } = string.Empty;
+
+    public string Code { get; set; } = string.Empty;
+
+    public DateTimeOffset FirstFailedAtUtc { get; set; }
 }
 
 /// <summary>The shipping address members a wave candidate shows (WAREHOUSE-OUTBOUND <c>Address</c> without its street lines).</summary>

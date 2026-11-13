@@ -153,7 +153,7 @@ public sealed class WaveOrderTests(WaveApiFactory factory) : IClassFixture<WaveA
     }
 
     [Fact]
-    public async Task An_add_into_a_warehouse_that_is_no_longer_wave_managed_is_422_and_removing_still_works()
+    public async Task An_add_into_a_warehouse_that_is_no_longer_wave_managed_is_422_and_editing_still_works()
     {
         var s = await WaveScenario.ManagedAsync(factory);
         var wave = await s.AddedAsync(await s.CreatedAsync(), s.SeedOutbound());
@@ -162,13 +162,18 @@ public sealed class WaveOrderTests(WaveApiFactory factory) : IClassFixture<WaveA
         Assert.Equal(1, gateBefore); // the add passed the gate once, in its own transaction (pack §8.19 "Sıralama")
         await s.ConfiguredAsync(false, Istanbul);
 
-        Assert.Equal("WAVE_SETTINGS_REQUIRED", await ErrorCode(s.AddAsync(Id(wave), [s.SeedOutbound()], ETag(wave)), 422));
+        // DL-2 (pack §8.19 step 2 ii): the switch-off's first round closed the Draft's Planned membership — the wave itself stays a Draft
+        var closed = Assert.Single(s.Orders(Id(wave)));
+        Assert.Equal((member.ToString("D"), "Removed", "WaveManagementDisabled"), (closed["OutboundId"].AsString, closed["State"].AsString, closed["CloseReason"].AsString));
+        var current = await s.WaveAsync(Id(wave));
+        Assert.Equal(("Draft", 0), (current.GetProperty("status").GetString(), current.GetProperty("orderCount").GetInt32()));
+
+        Assert.Equal("WAVE_SETTINGS_REQUIRED", await ErrorCode(s.AddAsync(Id(wave), [s.SeedOutbound()], ETag(current)), 422));
         Assert.Equal("WAVE_SETTINGS_REQUIRED", await ErrorCode(s.CreateAsync(), 422));
-        Assert.Single(s.Orders(Id(wave)));
 
         // remove, edit and cancel stay allowed (pack §8.2 rule 1)
-        var removed = await Expect(s.RemoveAsync(Id(wave), [member], ETag(wave)), 200);
-        Assert.Equal("Removed", removed.GetProperty("orders")[0].GetProperty("outcome").GetString());
+        var removed = await Expect(s.RemoveAsync(Id(wave), [member], ETag(current)), 200);
+        Assert.Equal("NotMember", removed.GetProperty("orders")[0].GetProperty("outcome").GetString());
         var edited = await Expect(s.UpdateAsync(Id(wave), s.Form(note: "kapali depoda"), ETag(removed.GetProperty("wave"))), 200);
         Assert.Equal(200, (int)(await s.CancelAsync(Id(wave), ETag(edited))).StatusCode);
     }

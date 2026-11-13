@@ -102,6 +102,9 @@ public sealed record WaveWarehouseSettingsDto
     public required long DeferredOrderCount { get; init; }
     public required long ReleasingOrderCount { get; init; }
     public required IReadOnlyList<WaveStuckOrderDto> StuckOrders { get; init; }
+
+    /// <summary>DL-2 (draft §3.9 <c>PendingRelease</c>): only on the answer of the write that switched wave management off.</summary>
+    public WavePendingReleaseDto? PendingRelease { get; init; }
     public required int Version { get; init; }
     public string ContractVersion { get; init; } = WaveContract.ContractVersion;
 }
@@ -166,6 +169,15 @@ public sealed record WaveFormInput(Guid WarehouseId, string WaveType, string Cut
 
 /// <summary>The warehouse setting a user writes (draft §4.1 <c>updateWaveWarehouseSettings</c> without key and reason).</summary>
 public sealed record WaveSettingsInput(bool WaveManaged, string? TimeZoneId, int RiskMinutesBeforeCutoff, int RiskProgressPercent, int PendingTaskMinutes);
+
+// ── DL-2: switching wave management off (draft §3.9 PendingRelease) ──
+
+public sealed record WavePendingFailureDto(string OutboundId, string OutboundNumber, string Code);
+
+public sealed record WavePendingReleaseDto(int IssuedCount, IReadOnlyList<WavePendingFailureDto> Failed, long RemainingCount, string? StopReason = null);
+
+/// <summary>What one batch of a pending-order round did (the internal answer of <c>ReleasePendingOrdersCommand</c>).</summary>
+public sealed record WavePendingBatchDto(string SettingsId, int IssuedCount, IReadOnlyList<WavePendingFailureDto> Failed, string? StopReason, bool Changed);
 
 // ── DL-2: the release (draft §3.9) ──
 

@@ -237,7 +237,8 @@ public sealed class WaveArchitectureTests(WaveApiFactory factory) : IClassFixtur
         var named = files.SelectMany(f => repositories.Where(r => Regex.IsMatch(SourceScan.WithoutComments(f.Body), $@"\b{r}\b")).Select(r => $"{f.RelativePath}: {r}")).ToList();
         Assert.True(named.Count == 0, "MOD-0180 names a repository of another module:\n" + string.Join("\n", named));
 
-        var literals = files.SelectMany(f => Regex.Matches(SourceScan.WithoutComments(f.Body), "\"(wms_(?!wave_)[a-z_]+|inventory_[a-z_]+)\"")
+        // (MOD-0180's own metric names start with inventory_wave_ — the service's metric prefix, pack §8.19 — and are not collections)
+        var literals = files.SelectMany(f => Regex.Matches(SourceScan.WithoutComments(f.Body), "\"(wms_(?!wave_)[a-z_]+|inventory_(?!wave_)[a-z_]+)\"")
             .Select(m => $"{f.RelativePath}: {m.Groups[1].Value}")).ToList();
         Assert.True(literals.Count == 0, "MOD-0180 names another module's collection by a literal:\n" + string.Join("\n", literals));
 

@@ -55,9 +55,20 @@ public interface IWaveInventoryReader
 
     Task<IReadOnlyList<WaveBin>> BinsAsync(IReadOnlyCollection<Guid> binIds, CancellationToken cancellationToken = default);
 
+    /// <summary>
+    /// DL-2 (pack §4.5 "bekleyen sipariş", §8.19): the PENDING orders of the warehouse — <c>Allocated</c> with deferred pick issuance — that
+    /// are not excluded, oldest first (created, then id), at most <paramref name="limit"/>; with <paramref name="after"/> only those after
+    /// that position, with <paramref name="upTo"/> only those up to and including it (the two halves of the circular read).
+    /// </summary>
+    Task<IReadOnlyList<WaveOutbound>> PendingAsync(Guid warehouseId, IReadOnlyCollection<Guid> excludedOutboundIds, int limit,
+        WavePendingPosition? after = null, WavePendingPosition? upTo = null, CancellationToken cancellationToken = default);
+
     /// <summary>DL-2: the MOD-0178 pick tasks with these ids, of the caller's company (the tasks a wave's members name).</summary>
     Task<IReadOnlyList<WavePickTask>> TasksAsync(IReadOnlyCollection<Guid> taskIds, CancellationToken cancellationToken = default);
 }
+
+/// <summary>A place in the oldest-first order of a warehouse's pending orders.</summary>
+public sealed record WavePendingPosition(DateTimeOffset CreatedAt, Guid OutboundId);
 
 /// <summary>A MOD-0178 pick task as a wave shows it (draft §3.9 <c>WaveTask</c>): read only.</summary>
 public sealed record WavePickTask(Guid Id, string Number, string Status, Guid? OutboundId, string? OutboundNumber, int? AllocSeq, Guid FromLocationId,

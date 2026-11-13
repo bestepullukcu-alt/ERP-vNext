@@ -142,7 +142,14 @@ public sealed class ReleaseWaveHandler : WaveCommandHandler, IRequestHandler<Rel
         {
             // pack §8.19 "Sıralama": no wave becomes Releasing in a warehouse switched off meanwhile — the gate write decides in THIS transaction
             var saved = await SaveKeyedAsync(copy, wave.Version, [started], (session, tx) => session.PassGateAsync(wave.WarehouseId, settings.Version, tx), ct);
-            if (!saved) return await ReplayAsync(request.WaveId, op, request.IdempotencyKey, fingerprint, ct) ?? WaveSupport.Conflict<WaveReleaseResultDto>();
+            if (!saved)
+            {
+                if (await ReplayAsync(request.WaveId, op, request.IdempotencyKey, fingerprint, ct) is { } twin) return twin;
+                // lost: when the warehouse was switched off meanwhile (its first round changed the wave) the answer is the switch's 422
+                return (await _checks.ManagedSettingsAsync<WaveReleaseResultDto>(wave.WarehouseId, ct)).Settings is null
+                    ? WaveSupport.SettingsRequired<WaveReleaseResultDto>()
+                    : WaveSupport.Conflict<WaveReleaseResultDto>();
+            }
         }
         catch (WaveGateClosedException)
         {

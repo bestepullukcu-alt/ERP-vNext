@@ -1286,4 +1286,28 @@
   <data name="Nav.Module.BARCODERFID" xml:space="preserve">
     <value>Code-barres / RFID</value>
   </data>
+  <data name="Perm.Entity.BARCODEDEVICES" xml:space="preserve">
+    <value>Appareils de lecture</value>
+  </data>
+  <data name="Perm.Entity.BARCODESCANEVENTS" xml:space="preserve">
+    <value>Événements de lecture</value>
+  </data>
+  <data name="Perm.Entity.BARCODESCANOVERRIDES" xml:space="preserve">
+    <value>Dérogations de lecture</value>
+  </data>
+  <data name="Perm.Entity.BARCODESCANS" xml:space="preserve">
+    <value>Lectures</value>
+  </data>
+  <data name="Perm.Entity.BARCODESETTINGS" xml:space="preserve">
+    <value>Paramètres des codes-barres</value>
+  </data>
+  <data name="Nav.Module.BUSINESSPARTNERMASTER" xml:space="preserve">
+    <value>Référentiel Partenaires commerciaux</value>
+  </data>
+  <data name="Nav.Page.BUSINESSPARTNERS" xml:space="preserve">
+    <value>Partenaires commerciaux</value>
+  </data>
+  <data name="Perm.Entity.BUSINESSPARTNERS" xml:space="preserve">
+    <value>Partenaires commerciaux</value>
+  </data>
 </root>

@@ -1285,4 +1285,28 @@
   <data name="Nav.Module.BARCODERFID" xml:space="preserve">
     <value>Штрихкод / RFID</value>
   </data>
+  <data name="Perm.Entity.BARCODEDEVICES" xml:space="preserve">
+    <value>Устройства сканирования</value>
+  </data>
+  <data name="Perm.Entity.BARCODESCANEVENTS" xml:space="preserve">
+    <value>События сканирования</value>
+  </data>
+  <data name="Perm.Entity.BARCODESCANOVERRIDES" xml:space="preserve">
+    <value>Исключения сканирования</value>
+  </data>
+  <data name="Perm.Entity.BARCODESCANS" xml:space="preserve">
+    <value>Сканирования</value>
+  </data>
+  <data name="Perm.Entity.BARCODESETTINGS" xml:space="preserve">
+    <value>Настройки штрихкодов</value>
+  </data>
+  <data name="Nav.Module.BUSINESSPARTNERMASTER" xml:space="preserve">
+    <value>Справочник деловых партнёров</value>
+  </data>
+  <data name="Nav.Page.BUSINESSPARTNERS" xml:space="preserve">
+    <value>Деловые партнёры</value>
+  </data>
+  <data name="Perm.Entity.BUSINESSPARTNERS" xml:space="preserve">
+    <value>Деловые партнёры</value>
+  </data>
 </root>

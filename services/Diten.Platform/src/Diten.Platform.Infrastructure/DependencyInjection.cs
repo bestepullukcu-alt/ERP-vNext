@@ -2,6 +2,7 @@ using Diten.Platform.Application.Features.Tasks;
 using System.Text;
 using Diten.BuildingBlocks.BackgroundJobs;
 using Diten.BuildingBlocks.Security.Secrets;
+using Diten.Platform.Infrastructure.Services.TenantSecrets;
 using Diten.Platform.Application.Contracts;
 using Diten.Platform.Application.Authorization;
 using Diten.Platform.Application.Contracts.Audit;
@@ -497,6 +498,8 @@ public static class DependencyInjection
         services.AddScoped<IRecordCodeGroupPrefixRepository, RecordCodeGroupPrefixRepository>();
         services.AddScoped<IRecordCodeClaimRepository, RecordCodeClaimRepository>();
         services.AddScoped<IRecordCodeCounterReader, RecordCodeCounterRepository>();
+        // MOD-0012-FU01 — tenant secret vault: KEK options (validated at start-up), KEK provider, cipher, repository.
+        services.AddTenantSecretVault();
         services.AddHttpClient<Diten.Platform.Application.Contracts.RecordCodes.ILegalEntityShortCodeReader, MdmLegalEntityShortCodeReader>(
             client => client.Timeout = Timeout.InfiniteTimeSpan);
         services.AddScoped<IExternalDocumentMonitoringCheckRepository, ExternalDocumentMonitoringCheckRepository>();

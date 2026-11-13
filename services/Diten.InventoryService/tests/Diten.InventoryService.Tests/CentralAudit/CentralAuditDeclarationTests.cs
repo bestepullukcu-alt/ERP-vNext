@@ -59,7 +59,9 @@ public sealed class CentralAuditDeclarationTests
         // 135 after MOD-0180 DL-2 release (pack §5.1 X-10, the slice's 0180 write commands; XMC-001, Beste 2026-11-13): ReleaseWave,
         // CompleteWaveRelease — 8 of 0180's 12; measured 133 at a01a96432. Both write through WaveRepository.InTransactionAsync and MOD-0178's
         // port through OutboundShipmentRepository.InTransactionAsync: the callback count below is unchanged.
-        Assert.Equal(135, WriteCommands.Length);
+        // 136 after MOD-0180 DL-2 switch-off (pack §24 DL-2 seam "X-10 (ReleasePendingOrdersCommand +1)"): ReleasePendingOrders — 9 of 0180's 12;
+        // measured 135 at ca35eb21c. It writes through WaveRepository.InTransactionAsync: the callback count below is unchanged.
+        Assert.Equal(136, WriteCommands.Length);
         Assert.Empty(WriteCommands.Where(t => !typeof(ICentralAuditDeclaration).IsAssignableFrom(t)).Select(t => t.Name));
     }
 

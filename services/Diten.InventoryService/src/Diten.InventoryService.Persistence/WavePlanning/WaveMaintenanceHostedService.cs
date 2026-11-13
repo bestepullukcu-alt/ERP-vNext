@@ -17,8 +17,14 @@ namespace Diten.InventoryService.Persistence.WavePlanning;
 /// <c>CompleteWaveReleaseCommand</c>, <c>ReleasePendingOrdersCommand</c> (DL-2) and <c>ReconcileWaveCommand</c> (DL-3) — an architecture test
 /// pins that list. The reconcile round (<see cref="RunReconcileOnceAsync"/>, every <c>Warehouse:Wave:ReconcileSeconds</c>) completes the
 /// releases that stayed Releasing after their recovery lock passed: per wave a fresh scope in the wave's tenant + company with the release
-/// request's user as actor and a new correlation id. One wave's failure never stops the others. The loop does not start when
-/// <c>Warehouse:Wave:MaintenanceEnabled</c> is false; the single-round method is what the tests drive.
+/// request's user as actor and a new correlation id. One wave's failure never stops the others.
+/// <para>The pending-order round (<see cref="RunPendingReleaseOnceAsync"/>, its OWN loop, every <c>Warehouse:Wave:PendingReleaseSeconds</c>;
+/// pack §8.19 step 4) opens the pending orders of the warehouses whose wave management is off. A round is made of passes: at the start of
+/// EVERY pass the closed warehouses are read again, and each one that has something to try gets ONE batch
+/// (<c>ReleasePendingOrdersCommand</c>), in tenant, company, warehouse order — a crowded warehouse never starves the others, a warehouse
+/// closed during the round joins the next pass. A warehouse leaves the round at 50 batches or on a stop the batch reports; a round ends
+/// when a pass sent nothing. The next round starts after this one has ended.</para>
+/// <para>The loops do not start when <c>Warehouse:Wave:MaintenanceEnabled</c> is false; the single-round methods are what the tests drive.</para>
 /// </summary>
 public sealed class WaveMaintenanceHostedService : BackgroundService
 {
@@ -35,21 +41,28 @@ public sealed class WaveMaintenanceHostedService : BackgroundService
         _logger = logger;
     }
 
-    protected override async Task ExecuteAsync(CancellationToken stoppingToken)
+    protected override Task ExecuteAsync(CancellationToken stoppingToken)
+        => !_options.MaintenanceEnabled
+            ? Task.CompletedTask
+            : Task.WhenAll(
+                LoopAsync("reconcile", _options.ReconcileSeconds, ct => RunReconcileOnceAsync(ct), stoppingToken),
+                LoopAsync("pending-order", _options.PendingReleaseSeconds, ct => RunPendingReleaseOnceAsync(ct), stoppingToken));
+
+    /// <summary>One of the two independent loops: a round, then the wait — a long round never delays the other loop.</summary>
+    private async Task LoopAsync(string name, int seconds, Func<CancellationToken, Task<int>> round, CancellationToken stoppingToken)
     {
-        if (!_options.MaintenanceEnabled) return;
-        using var timer = new PeriodicTimer(TimeSpan.FromSeconds(_options.ReconcileSeconds));
+        using var timer = new PeriodicTimer(TimeSpan.FromSeconds(seconds));
         try
         {
             while (await timer.WaitForNextTickAsync(stoppingToken))
             {
                 try
                 {
-                    await RunReconcileOnceAsync(stoppingToken);
+                    await round(stoppingToken);
                 }
                 catch (Exception ex) when (ex is not OperationCanceledException)
                 {
-                    _logger.LogError(ex, "MOD-0180 wave reconcile round failed; the next round retries.");
+                    _logger.LogError(ex, "MOD-0180 wave {Loop} round failed; the next round retries.", name);
                 }
             }
         }
@@ -57,6 +70,66 @@ public sealed class WaveMaintenanceHostedService : BackgroundService
         {
             // host shutdown
         }
+    }
+
+    /// <summary>
+    /// One pending-order round (the method the tests drive). Returns how many commands it sent; <paramref name="onlyTenants"/> narrows the
+    /// scan (the shared test database).
+    /// </summary>
+    public async Task<int> RunPendingReleaseOnceAsync(CancellationToken cancellationToken = default, IReadOnlyCollection<Guid>? onlyTenants = null)
+    {
+        var tour = new WavePendingTour(maintenance: true);
+        var sent = 0;
+        while (!cancellationToken.IsCancellationRequested)
+        {
+            // every pass reads the closed warehouses again: one closed during the round joins it here
+            IReadOnlyList<WaveClosedWarehouseRow> rows;
+            using (var scan = _scopeFactory.CreateScope())
+            {
+                rows = await scan.ServiceProvider.GetRequiredService<IWaveMaintenanceScan>().ClosedWarehousesAsync(onlyTenants, cancellationToken);
+            }
+
+            var sentInPass = 0;
+            foreach (var row in rows)
+            {
+                var state = tour.For(new WavePendingWarehouseKey(row.TenantId, row.LegalEntityId, row.WarehouseId));
+                // "opened again" is not kept: a warehouse closed again during the round is in the scan again and goes on where it was
+                if (state.Stopped is not null && state.Stopped != Diten.InventoryService.Domain.WavePlanning.Rules.WaveRules.StopReopened) continue;
+                try
+                {
+                    using var scope = _scopeFactory.CreateScope();
+                    scope.ServiceProvider.GetRequiredService<ITenantContext>().SetScope(row.TenantId, row.LegalEntityId, row.ActorUserId);
+                    scope.ServiceProvider.GetRequiredService<ICorrelationContext>().Set(Guid.NewGuid());
+                    if (!await scope.ServiceProvider.GetRequiredService<PendingOrderReleaseEngine>().HasWorkAsync(row.WarehouseId, tour, cancellationToken)) continue;
+                    if (state.Batches >= _options.PendingReleaseMaxBatchesPerTour)
+                    {
+                        state.Stopped = Diten.InventoryService.Domain.WavePlanning.Rules.WaveRules.StopRoundBudgetReached;
+                        _logger.LogInformation("wms.wave.pending_release_stopped {warehouseId} {stopReason}", row.WarehouseId, state.Stopped);
+                        continue;
+                    }
+
+                    state.Stopped = null;
+                    await scope.ServiceProvider.GetRequiredService<IMediator>().Send(new ReleasePendingOrdersCommand(row.WarehouseId, tour), cancellationToken);
+                    sent++;
+                    sentInPass++;
+                }
+                catch (Exception ex) when (!(ex is OperationCanceledException && cancellationToken.IsCancellationRequested))
+                {
+                    state.Stopped = Diten.InventoryService.Domain.WavePlanning.Rules.WaveRules.StopConnectionError;
+                    _logger.LogError(ex, "wms.wave.pending_release_failed {WarehouseId} tenant {TenantId} company {LegalEntityId}", row.WarehouseId, row.TenantId,
+                        row.LegalEntityId);
+                }
+            }
+
+            if (sentInPass == 0) break;
+        }
+
+        using (var end = _scopeFactory.CreateScope())
+        {
+            end.ServiceProvider.GetRequiredService<WavePendingReleaseMemory>().EndTour(tour);
+        }
+
+        return sent;
     }
 
     /// <summary>

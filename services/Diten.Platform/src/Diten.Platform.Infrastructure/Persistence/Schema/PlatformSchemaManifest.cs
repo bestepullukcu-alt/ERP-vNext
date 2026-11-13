@@ -50,6 +50,7 @@ public static partial class PlatformSchemaManifest
             .Concat(ESignatureCollections)
             .Concat(TimeEntryCollections)
             .Concat(RecordCodesCollections)
+            .Concat(TenantSecretsCollections)
             .ToArray());
 
     /// <summary>Every collection in every profile — what the production path builds.</summary>

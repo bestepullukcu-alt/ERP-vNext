@@ -144,8 +144,11 @@ public sealed class AddWaveOrdersHandler : WaveCommandHandler, IRequestHandler<A
         }
 
         if (await ReplayAsync(request.WaveId, ids, op, request.IdempotencyKey, fingerprint, ct) is { } twin) return twin;
-        return lostToAnotherWave
-            ? WaveSupport.Fail<WaveOrdersResultDto>(WaveErrorCodes.OrderInOtherWave, "An order was added to another wave meanwhile; nothing was added.", 409)
+        if (lostToAnotherWave)
+            return WaveSupport.Fail<WaveOrdersResultDto>(WaveErrorCodes.OrderInOtherWave, "An order was added to another wave meanwhile; nothing was added.", 409);
+        // lost: when the warehouse was switched off meanwhile (its first round changed the wave) the answer is the switch's 422
+        return (await _checks.ManagedSettingsAsync<WaveOrdersResultDto>(wave.WarehouseId, ct)).Settings is null
+            ? WaveSupport.SettingsRequired<WaveOrdersResultDto>()
             : WaveSupport.Conflict<WaveOrdersResultDto>();
     }
 

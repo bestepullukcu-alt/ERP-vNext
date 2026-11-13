@@ -1344,4 +1344,28 @@
   <data name="Nav.Module.BARCODERFID" xml:space="preserve">
     <value>Barcode / RFID</value>
   </data>
+  <data name="Perm.Entity.BARCODEDEVICES" xml:space="preserve">
+    <value>Scan Devices</value>
+  </data>
+  <data name="Perm.Entity.BARCODESCANEVENTS" xml:space="preserve">
+    <value>Scan Events</value>
+  </data>
+  <data name="Perm.Entity.BARCODESCANOVERRIDES" xml:space="preserve">
+    <value>Scan Overrides</value>
+  </data>
+  <data name="Perm.Entity.BARCODESCANS" xml:space="preserve">
+    <value>Scans</value>
+  </data>
+  <data name="Perm.Entity.BARCODESETTINGS" xml:space="preserve">
+    <value>Barcode Settings</value>
+  </data>
+  <data name="Nav.Module.BUSINESSPARTNERMASTER" xml:space="preserve">
+    <value>Business Partner Master</value>
+  </data>
+  <data name="Nav.Page.BUSINESSPARTNERS" xml:space="preserve">
+    <value>Business Partners</value>
+  </data>
+  <data name="Perm.Entity.BUSINESSPARTNERS" xml:space="preserve">
+    <value>Business Partners</value>
+  </data>
 </root>

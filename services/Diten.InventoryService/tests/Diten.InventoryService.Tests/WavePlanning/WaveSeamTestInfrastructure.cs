@@ -39,10 +39,10 @@ internal static class WaveTestProcess
 /// </summary>
 public sealed class WaveSeam
 {
-    private WaveSeam(WaveApiFactory factory)
+    private WaveSeam(WaveApiFactory factory, OutboundScenario? onTenantOf = null)
     {
         Factory = factory;
-        O = new OutboundScenario(factory);
+        O = onTenantOf ?? new OutboundScenario(factory);
         factory.TrackWaveTenant(O.Tenant);
         W = new WaveScenario(factory, O.P.Inventory);
         Flow = new OutboundFlow(O);
@@ -198,6 +198,70 @@ public sealed class WaveSeam
     public void SetBinCode(Guid binId, string code)
         => Xunit.Assert.Equal(1, Factory.Collection("inventory_locations").UpdateOne(new BsonDocument("_id", binId.ToString("D")),
             new BsonDocument("$set", new BsonDocument("Code", code))).MatchedCount);
+
+    // ── DL-2: switching wave management off ───────────────────────────────────────────────────────────────
+
+    public BsonDocument StoredSettings() => Xunit.Assert.Single(W.Stored(WaveCollections.Settings), d => d["WarehouseId"].ToString() == W.Warehouse.ToString("D"));
+
+    public async Task<JsonElement> SettingsAsync() => await WaveScenario.Expect(W.GetSettingsAsync(), 200);
+
+    /// <summary>Switches wave management OFF through the REAL endpoint (C1 + the first round); the answer with <c>pendingRelease</c>.</summary>
+    public async Task<JsonElement> CloseAsync(string? key = null)
+    {
+        var current = await SettingsAsync();
+        return await WaveScenario.Expect(W.PutSettingsAsync(W.SettingsBody(false), WaveScenario.ETag(current), key: key), 200);
+    }
+
+    public async Task<JsonElement> ReopenAsync()
+    {
+        var current = await SettingsAsync();
+        return await WaveScenario.Expect(W.PutSettingsAsync(W.SettingsBody(true), WaveScenario.ETag(current)), 200);
+    }
+
+    /// <summary>
+    /// FIXTURE: flips the stored setting's flag directly — no command, no round. A CLOSED warehouse with pending orders is what a first
+    /// round leaves behind (budget, failure, race); the fixture arranges that state without replaying one.
+    /// </summary>
+    public void SetManagedRaw(bool managed)
+        => Xunit.Assert.Equal(1, Factory.Collection(WaveCollections.Settings).UpdateOne(new BsonDocument("_id", StoredSettings()["_id"]),
+            new BsonDocument("$set", new BsonDocument("WaveManaged", managed))).MatchedCount);
+
+    /// <summary>
+    /// A PENDING order (Allocated + Deferred) written by MOD-0178's REAL create API; when the warehouse is closed the fixture opens the flag
+    /// for the create only (a pending order in a closed warehouse — pack §8.19 "Yarış (b)" — is what the round exists for).
+    /// </summary>
+    public async Task<Guid> PendingAsync(decimal quantity = 5)
+    {
+        var closed = !StoredSettings()["WaveManaged"].AsBoolean;
+        if (closed) SetManagedRaw(true);
+        try
+        {
+            return await OutboundAsync(quantity);
+        }
+        finally
+        {
+            if (closed) SetManagedRaw(false);
+        }
+    }
+
+    /// <summary>One pending-order round of the PRODUCTION maintenance service for this tenant only; how many commands (batches) it sent.</summary>
+    public Task<int> PendingRoundAsync()
+        => Factory.Services.GetRequiredService<WaveMaintenanceHostedService>().RunPendingReleaseOnceAsync(default, [Tenant]);
+
+    public List<Guid> StuckIds() => StoredSettings()["PendingReleaseStuck"].AsBsonArray.Select(s => Guid.Parse(s["OutboundId"].ToString()!)).ToList();
+
+    public List<BsonDocument> SettingsEvents() => W.Events(StoredSettings()["_id"].ToString()!);
+
+    public List<string> SettingsEventKinds() => SettingsEvents().Select(e => e["Kind"].AsString).ToList();
+
+    /// <summary>The outbounds the port was asked to open without a wave, in call order.</summary>
+    public List<Guid> ImmediateCalls => Calls.Where(c => c.Kind == "Immediate").Select(c => c.OutboundId).ToList();
+
+    /// <summary>Makes the port fail for these outbounds — the wrapper throws INSTEAD of calling MOD-0178 (it decides nothing else).</summary>
+    public void Poison(Func<Guid, Exception?> failure)
+        => Factory.AroundIssuance[Tenant] = (call, work) => call.Kind == "Immediate" && failure(call.OutboundId) is { } ex ? throw ex : work();
+
+    public void Unpoison() => Factory.AroundIssuance.TryRemove(Tenant, out _);
 
     /// <summary>Cancels the outbound through MOD-0178's REAL cancel API.</summary>
     public async Task CancelOutboundAsync(Guid outboundId)

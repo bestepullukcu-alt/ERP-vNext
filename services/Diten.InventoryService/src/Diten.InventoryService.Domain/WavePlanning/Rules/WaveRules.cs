@@ -65,6 +65,24 @@ public static class WaveRules
 
     public const string CloseReasonWaveManagementDisabled = "WaveManagementDisabled";
 
+    // pack §4.5 (e): the stable categories of a stuck pending order
+    public const string StuckOutboundUnreadable = "OutboundUnreadable";
+    public const string StuckPlanInconsistent = "PlanInconsistent";
+    public const string StuckUnexpected = "Unexpected";
+    public const string StuckRepeatedConnectionError = "RepeatedConnectionError";
+
+    // pack §8.19 step 3: why a pending-order round stopped for a warehouse
+    public const string StopConnectionError = "ConnectionError";
+    public const string StopRepeatedOrderErrors = "RepeatedOrderErrors";
+    public const string StopNewStuckLimit = "NewStuckLimit";
+    public const string StopReopened = "Reopened";
+    public const string StopRoundBudgetReached = "RoundBudgetReached";
+    public const string StopListFullSkipLimit = "ListFullSkipLimit";
+
+    // pack §4.5 (d), §8.19: why a stuck order left the list
+    public const string StuckLeftIssued = "Issued";
+    public const string StuckLeftNoLongerPending = "NoLongerPending";
+
     /// <summary>Pack §8.6 step 3: the recovery lock of a release (<c>Warehouse:Wave:ReleaseLeaseSeconds</c>).</summary>
     public const int DefaultReleaseLeaseSeconds = 120;
 

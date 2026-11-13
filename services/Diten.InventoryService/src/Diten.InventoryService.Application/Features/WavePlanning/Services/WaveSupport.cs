@@ -49,8 +49,20 @@ public sealed partial class WaveSupport
         string? key = null, string? op = null, string? fingerprint = null)
         => Row(settings.Id, WaveEventStream.Settings, ++settings.EventSeq, kind, at, data, key, op, fingerprint);
 
+    /// <summary>A SYSTEM row of <paramref name="wave"/>'s timeline (no acting user — a pending-order round closing a membership).</summary>
+    public WaveEvent SystemEvent(Wave wave, WaveEventKind kind, DateTimeOffset at, IReadOnlyDictionary<string, string?>? data = null)
+        => Row(wave.Id, WaveEventStream.Wave, ++wave.EventSeq, kind, at, data, null, null, null, system: true);
+
+    /// <summary>
+    /// A row of a setting's stream whose <c>Seq</c> the caller sets INSIDE its transaction from the stored record
+    /// (<c>TakeSettingsEventSeqAsync</c>) — never from a copy read earlier.
+    /// </summary>
+    public WaveEvent SettingsEvent(Guid settingsId, WaveEventKind kind, DateTimeOffset at, IReadOnlyDictionary<string, string?>? data = null, bool system = false,
+        string? key = null, string? op = null, string? fingerprint = null)
+        => Row(settingsId, WaveEventStream.Settings, 0, kind, at, data, key, op, fingerprint, system);
+
     private WaveEvent Row(Guid streamId, WaveEventStream stream, int seq, WaveEventKind kind, DateTimeOffset at, IReadOnlyDictionary<string, string?>? data,
-        string? key, string? op, string? fingerprint) => new()
+        string? key, string? op, string? fingerprint, bool system = false) => new()
     {
         Id = Guid.NewGuid(),
         CreatedAt = at,
@@ -58,7 +70,8 @@ public sealed partial class WaveSupport
         Stream = stream,
         Seq = seq,
         Kind = kind,
-        ActorUserId = UserId,
+        ActorUserId = system ? null : UserId,
+        System = system,
         At = at,
         Data = data is null ? [] : new Dictionary<string, string?>(data, StringComparer.Ordinal),
         CorrelationId = CorrelationId,

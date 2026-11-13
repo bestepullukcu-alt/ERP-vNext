@@ -40,6 +40,10 @@ public static class WavePlanningServiceCollectionExtensions
         services.AddOptions<WaveOptions>().BindConfiguration(WaveOptions.SectionName).ValidateOnStart();
         services.AddSingleton<IValidateOptions<WaveOptions>, WaveOptionsValidator>();
         services.AddScoped<WaveReleaseEngine>();
+
+        // DL-2 — switching wave management off (pack §8.19): the engine (its counters, cursor and gauges live in one process-wide memory).
+        services.AddSingleton<WavePendingReleaseMemory>();
+        services.AddScoped<PendingOrderReleaseEngine>();
         services.AddScoped<IWaveMaintenanceScan, WaveMaintenanceScan>();
 
         // Index gate (fail-closed): the unique indexes carry the number, the request keys and "an order in one active wave" (D-8).

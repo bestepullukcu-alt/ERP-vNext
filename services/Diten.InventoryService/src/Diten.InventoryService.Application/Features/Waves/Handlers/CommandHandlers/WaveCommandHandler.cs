@@ -78,6 +78,26 @@ public abstract class WaveCommandHandler
             // a concurrent twin of this request committed its key event
             return false;
         }
+        catch (WaveMembershipChangedException)
+        {
+            // a membership this command read was changed by another writer: nothing of this command was written
+            return false;
+        }
+    }
+
+    /// <summary>
+    /// Closes the memberships as they were READ — each one only if it is still Planned at the version read (pack §8.12, CT decision 9); one
+    /// that changed abandons the whole transaction.
+    /// </summary>
+    protected static async Task RemovePlannedAsync(IWaveWriteSession session, IReadOnlyList<WaveOrder> planned, Guid closedBy, DateTimeOffset at, string? reason,
+        CancellationToken ct)
+    {
+        foreach (var member in planned)
+        {
+            if (!await session.CloseOrderAsync(member.Id, member.Version, Domain.WavePlanning.Enums.WaveOrderState.Planned,
+                    Domain.WavePlanning.Enums.WaveOrderState.Removed, reason, closedBy, at, ct))
+                throw new WaveMembershipChangedException();
+        }
     }
 
     /// <summary>A working copy of the stored wave (the stored instance stays as read for the compare-and-set).</summary>

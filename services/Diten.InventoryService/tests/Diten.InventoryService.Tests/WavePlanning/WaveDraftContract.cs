@@ -177,6 +177,24 @@ public static class WaveDraftContract
               }
             }
           },
+          "pendingRelease": {
+            "type": "object", "additionalProperties": false, "required": ["issuedCount", "failed", "remainingCount"],
+            "properties": {
+              "issuedCount": { "$ref": "#/$defs/Count" }, "remainingCount": { "$ref": "#/$defs/Count" },
+              "failed": {
+                "type": "array",
+                "items": {
+                  "type": "object", "additionalProperties": false, "required": ["outboundId", "outboundNumber", "code"],
+                  "properties": {
+                    "outboundId": { "$ref": "#/$defs/Uuid" }, "outboundNumber": { "$ref": "#/$defs/Text" },
+                    "code": { "enum": ["WAVE_INVENTORY_UNAVAILABLE", "WAVE_PENDING_ORDER_ERROR",
+                                       "OutboundCancelled", "NotAllocated", "NotDeferred", "IssuedToOtherWave"] }
+                  }
+                }
+              },
+              "stopReason": { "enum": ["ConnectionError", "RepeatedOrderErrors", "NewStuckLimit", "Reopened"] }
+            }
+          },
           "version": { "type": "integer", "minimum": 0 }, "contractVersion": { "$ref": "#/$defs/ContractVersion" }
         }
       },
