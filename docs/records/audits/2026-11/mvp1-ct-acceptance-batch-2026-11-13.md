@@ -102,3 +102,20 @@ Ortam: ana checkout Web 5001 (dotnet watch), hat `73b632263` (`ct/line-ff-2026-1
 - Açık: CT sözleşme adımı (WMS-BUNDLE / WAREHOUSE-OUTBOUND eklemeli `customerRef`, `customerAddressId`, üç kod; o gün
   `WmsContractPendingDl2` ve `OutboundCustomerRefBodyTests.Pending` listeleri silinir; `updateOutboundShipment`'a 422 / 503); kabul kapıları
   XMC-CRM-01 (CRM §5a satırı, Beste) ve Q-5 (Ali).
+
+## Ek — MOD-0049-FU01 DL-1 (iş ortağı ana verisi) · KOŞULLU (2026-11-14)
+
+- Commit'ler: `4cba4d69e` sözleşme taslağı (AC-1), `ec1cbd139` Platform X-4 / X-5 / X-6, `54e24a94c` MDM kodu, `f7a2a7d46` testler,
+  `916f207a8` Web anahtarları (Nav.Module / Nav.Page / Perm.Entity 7 dil; CT onayı).
+- Geliştirici: AC-1…AC-14, AC-16, AC-26 yeşil (birim 123, HTTP / gerçek Mongo 47); 37 sabotaj kırmızı → geri al → yeşil; F-1…F-5 kapandı.
+  Filtresiz: MDM App 72 / 3056 (tabanın 125'inin alt kümesi, yeni kırmızı 0), MDM Api 0 / 1268, Platform 19 / 9420 (taban aynı; 16 fazla
+  kırmızı replica init zaman aşımı, sınıf tek başına tabanla aynı), TenantArchitecture 5 / 229 (DocsPathGuardTests, taban), Web 3 / 4554,
+  vitest label-ledger 28/28.
+- CT kararları (açık noktalar): (1) `ExportTooLarge` sabit + `ListExportContract.TooLargeCode` eşitlik testi kabul (csproj değişmez);
+  (2) `MDM_BP_STORE_UNAVAILABLE` (503) ve `MDM_BP_UNEXPECTED_ERROR` (500) kabul, paket §8.5'e sonraki revizyonda; DL-2'de 19 kodun hepsi
+  için `Error.{KOD}`; (3) `UpdatedAtTicks` ve `ResultVersion` sistem alanları kabul; (4) kişilerin tek tek yazımı kabul; (5) tokensız
+  istek 400 (MDM'nin mevcut kiracı çözümü) — bilgi; (6)–(9) kabul. **Menü:** modül kiracı planına (A-3, Ali) DL-2 ekranından önce
+  eklenmez; plan girişi açılmadıkça menü satırı görünmez.
+- Kalan (kabul kapıları): X-7 RECORD-CODE-ALLOCATE 1.1.0 (CT), BUSINESS-PARTNER-READ 1.0.0 dondurma (CT), X-8 Gateway rotası
+  (integration-agent), A-5 ortam (Platform `TrustedRecordCode:Mdm` + `AllowedRecordTypes` "BPT", MDM `RecordCodeAllocator__*`),
+  ardından AC-15 + S-15 canlı kanıt. CT kendi tam koşusunu makine boşalınca yapar.
