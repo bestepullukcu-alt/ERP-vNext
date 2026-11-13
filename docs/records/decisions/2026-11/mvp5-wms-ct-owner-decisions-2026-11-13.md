@@ -64,3 +64,5 @@
 - **`skuName` anlamı (Beste, "İkisi de SKU adı"; MOD-0181-FU01 r2 inceleme F-5):** mobil yüzeylerinde `skuName` her yerde PRODUCT-MASTER
   `getSku` `name`'idir (SKU'ya özgü ad): MOD-0181-FU01 sayım satırı, MOD-0182 `ScanResolved` (bugün `getProduct` `name` — FIX-01'de
   hizalanır; SCAN-BUNDLE henüz dondurulmadı) ve K-4 görevleri. Yoksa üye yazılmaz.
+- **MOD-0181-FU01 X-3 (Beste, "Evet"):** XMC-001 onayı ortak test dosyası `StubProductMaster.cs`'i de kapsar (eklemeli: SKU `name` ve
+  `GetSkuCalls` sayacı; mevcut testlerin davranışı değişmez).

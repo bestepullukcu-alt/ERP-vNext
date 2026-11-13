@@ -61,7 +61,27 @@ info:
     difference was not computed, differenceDeferredBy names why; differenceDeferredBy null = it was computed). These two members of
     WarehouseExceptionDetails are the ONLY places of this contract's WMS part that admit JSON null. They belong to the S3 read-only UI
     endpoint GET /exceptions, which MVP-6 does not consume (the MVP-6 reader's no-null rule, GAP-0183-03, is unaffected).
-  version: 1.1.0
+
+    1.2.0 (MOD-0180 Wave Planning, additive — pack execution/domains/supply-chain-execution/module-packs/MOD-0180-wave-planning.md r11 §5.1
+    X-8 and X-7, decision CT-1; the CT single-writer step BEFORE the MOD-0180 DL-2 slice starts: the service contract tests read every
+    schema closed, so a wave / pickIssuance member on a MOD-0178 DTO is red until it is in this file). In a wave-managed warehouse MOD-0178
+    allocates but opens no pick task: the outbound stays Allocated with pickIssuance.state = Deferred until a MOD-0180 wave release opens its
+    tasks (in-process port IWavePickIssuance, MOD-0178 code, pack §8.6) or wave management is switched off (tasks opened without a wave,
+    pack §8.19). The port is in-process, not a wire contract; its wire traces are the members below. Added, all optional and ABSENT when
+    they do not apply (rule 4 — never null): WarehouseTask.wave and OutboundPickTask.wave (WaveRef — only on a pick task a wave release
+    opened); OutboundShipmentView.pickIssuance (PickIssuance — absent = the 1.1.0 behaviour, tasks opened at allocation); OutboundEventKind
+    values PickTasksIssued and PickTasksWithdrawn (appended); listPickTasks query waveId and orderBy value waveSequence (appended; pack X-7,
+    Q-12 = A, AC-50); the pickIssuance state machine. Nothing of 1.1.0 changed: no path, parameter, property, type, required list, status
+    code or enum value was altered or removed, and no WAREHOUSE-OUTBOUND 1.0.0 path or schema (the MVP-6 / MOD-0183 reads) was touched.
+    MOD-0180's own wave endpoints are not here: they are WMS-WAVE-BUNDLE (own file; draft
+    docs/analysis/contracts/drafts/wms-wave-bundle-v1-proposal.md until its freeze).
+
+    CT DECISIONS AT THE 1.2.0 STEP (2026-11-13). (1) CT-1: 1.2.0 = the wave members. Versions are numbered in the order they are frozen;
+    the MVP-6 step the MOD-0178 parent pack calls the "WMS-BUNDLE 1.2.0 Item step" (Item contracts, together with WAREHOUSE-OUTBOUND
+    1.1.0) is the NEXT additive version of this file (the pack text is aligned in its next revision). (2) The K-4 members (shelf / product
+    code on tasks, decisions 2026-11-13) and the MOD-0178-FU01 DL-2 customerRef members are not in this version; each comes with its own
+    version.
+  version: 1.2.0
   x-status: FROZEN
   x-owner: MOD-0178
   x-owner-service: Diten.InventoryService
@@ -72,6 +92,7 @@ info:
   x-changelog:
     - "1.0.0 — CT freeze of S1 (MOD-0178 pack §19.7, AC-60): proposal §1 rules, §2 WAREHOUSE-OUTBOUND 1.0.0 paths and schemas unchanged, §3 S1 schemas, §4 S1 operations, §5 S1 error codes, §6.1 state machine. No S1 event is published (pack §8.9; WarehouseTaskCompleted is internal, not a contract). Additions over the proposal: TaskConfirmation.error.reason, BulkAssignResult.contractVersion, BulkDeleteLocationRolesResult.contractVersion."
     - "1.1.0 — additive (MOD-0178 S2 DL-4 / DL-5 + S3 DL-7, CT single-writer step): proposal §2.3 optional members on OutboundShipment (outboundNumber, legalEntityId), OutboundLine (lotId, fromWarehouseId, fromLocationId, stockStatus, reservationId, fefoBypassReason) and OutboundShipmentReadyEvent (eventId, tenantId, legalEntityId, outboundNumber; correlationId a UUID); the frozen list example's outboundId is a UUID (proposal §2 note); §11 S2 operations (outbound create / preview / search / view / update / cancel / release / sync-dispatch / events, packages, pick tasks), §9 S3 reads (GET /exceptions, /activity, /integration/status) with their schemas; WarehouseTaskKind + Pick; WarehouseTask + outbound / allocSeq / reservationId (pick reads); the task number and postingKey patterns admit the pick kind (PCK / wms:pck); §5 S2 error codes; §6.2 state machine. Named exception to rule 4: WarehouseExceptionDetails.stagingDifference / differenceDeferredBy may be null (pack §8.23). No existing path, parameter, property, type, required list, status code or enum value of 1.0.0 changed or was removed."
+    - "1.2.0 — additive (MOD-0180 Wave Planning pack r11 §5.1 X-8 / X-7, decision CT-1; CT single-writer step before MOD-0180 DL-2): new schemas WaveRef, PickIssuanceState, PickIssuance; WarehouseTaskMembers + wave (so WarehouseTask and ConfirmPutawayTaskResult), OutboundPickTask + wave, OutboundShipmentView + pickIssuance — all optional, absent when they do not apply, never null; OutboundEventKind + PickTasksIssued, PickTasksWithdrawn (appended); listPickTasks + query waveId (appended) and orderBy + waveSequence (appended); x-state-machines.pickIssuance. CT decisions: (1) 1.2.0 = the wave members — versions are numbered in freeze order; the MVP-6 'WMS-BUNDLE 1.2.0 Item step' of the MOD-0178 parent pack is the next additive version (pack text aligned in its next revision); (2) K-4 (shelf / product code on tasks) and MOD-0178-FU01 DL-2 customerRef are not in 1.2.0, each comes with its own version. No existing path, parameter, property, type, required list, status code or enum value of 1.1.0 changed or was removed; WAREHOUSE-OUTBOUND 1.0.0 paths and schemas untouched."
   x-state-machines:
     putawayTask:
       - "— -> Open: createPutawayTask (§4 rules)"
@@ -102,6 +123,13 @@ info:
       - "Allocated / Picked / Packed -> Cancelled: cancelOutboundShipment — no Pending pick confirmation, reason; reservations released, a Cancellation putaway task for the stock at Staging"
     pickTask:
       - "The putaway machine (kind Pick, postingKey wms:pck:{taskId}:{seq}); source and target fixed (target = the outbound's Staging node; the confirmation body takes no target), the movement carries reservationId, no edit, no own cancel (the outbound's cancel closes it)"
+    pickIssuance:
+      - "(absent) — the 1.1.0 behaviour: the warehouse is not wave-managed, pick tasks are opened at allocation; the member never appears later"
+      - "— -> Deferred: allocation (transaction B) in a wave-managed warehouse (IPickIssuancePolicy answers Deferred): outbound Allocated, no task number taken, no pick task; the Allocated event's data carries pickIssuance = Deferred"
+      - "Deferred -> Issued (wave): MOD-0180 wave release — IWavePickIssuance.IssueAsync, one MOD-0178 transaction per outbound, all or nothing: one pick task per planned (allocSeq, locationId) item with wave { waveId, waveNumber, sequence }, pickIssuance waveId / waveNumber / issuedAtUtc, event PickTasksIssued + a task Created event each; the same wave again -> replay (no write)"
+      - "Deferred -> Issued (no wave): wave management switched off (pack §8.19) — IWavePickIssuance.IssueImmediateAsync: tasks from the outbound's own plan, no wave member, pickIssuance issuedAtUtc without waveId; PickTasksIssued data.reason = WaveManagementDisabled"
+      - "Issued (wave) -> Deferred: MOD-0180 wave recall — IWavePickIssuance.WithdrawAsync when every task of that wave is Open with no Posted / Pending confirmation and no in-flight lock: the tasks Cancelled (cancelReason = the reason, task event data.waveRecalled = true), waveId cleared, event PickTasksWithdrawn; a started task -> no write; already withdrawn -> replay"
+      - "cancelOutboundShipment does not change pickIssuance (pack §5.1 X-1)"
 servers: [{ url: /api/warehouse }]
 security: [{ bearerAuth: [] }]
 paths:
@@ -395,6 +423,9 @@ paths:
     get:
       operationId: listPickTasks
       summary: Pick tasks (§3.1 kind Pick + outbound { outboundId, outboundNumber, status }, allocSeq; no ship-to)
+      description: >-
+        1.2.0 (MOD-0180 X-7, Q-12 = A, AC-50): waveId — only the tasks whose wave.waveId is that wave; orderBy=waveSequence — wave.sequence
+        ascending (the wave's pick route), used together with waveId. Without orderBy the order stays -createdAt.
       x-permission: warehouse.pick-tasks.read
       x-error-codes: [INVALID_REQUEST]
       parameters:
@@ -403,9 +434,10 @@ paths:
         - { name: outboundId, in: query, required: false, schema: { type: string, format: uuid } }
         - { name: assigneeUserId, in: query, required: false, schema: { type: string, format: uuid } }
         - { name: q, in: query, required: false, schema: { type: string } }
-        - { name: orderBy, in: query, required: false, schema: { type: string, enum: [createdAt, -createdAt] } }
+        - { name: orderBy, in: query, required: false, schema: { type: string, enum: [createdAt, -createdAt, waveSequence] } }
         - { $ref: '#/components/parameters/Page' }
         - { $ref: '#/components/parameters/PageSize' }
+        - { name: waveId, in: query, required: false, description: "1.2.0 — the MOD-0180 wave (WaveRef.waveId)", schema: { type: string, format: uuid } }
       responses:
         '200':
           description: Task page
@@ -1349,6 +1381,7 @@ components:
         outbound: { $ref: '#/components/schemas/PickTaskOutbound' }
         allocSeq: { type: integer, minimum: 1, description: "1.1.0 — a pick task's allocation in its outbound" }
         reservationId: { $ref: '#/components/schemas/Uuid' }
+        wave: { $ref: '#/components/schemas/WaveRef' }
     WarehouseTask:
       description: §3.1 — closed (no member besides WarehouseTaskMembers)
       $ref: '#/components/schemas/WarehouseTaskMembers'
@@ -1711,6 +1744,7 @@ components:
         confirmedQuantity: { $ref: '#/components/schemas/Quantity' }
         assigneeUserId: { $ref: '#/components/schemas/Uuid' }
         version: { type: integer, minimum: 1 }
+        wave: { $ref: '#/components/schemas/WaveRef' }
     OutboundShipmentLink:
       type: object
       additionalProperties: false
@@ -1783,6 +1817,7 @@ components:
         packages: { type: array, items: { $ref: '#/components/schemas/WarehousePackage' } }
         cancelReason: { type: string }
         shortDispatchUnresolved: { type: array, items: { $ref: '#/components/schemas/ShortDispatchUnresolvedRow' } }
+        pickIssuance: { $ref: '#/components/schemas/PickIssuance' }
     OutboundShipmentSummary:
       type: object
       additionalProperties: false
@@ -1811,7 +1846,11 @@ components:
         contractVersion: { $ref: '#/components/schemas/ContractVersion' }
     OutboundEventKind:
       type: string
-      enum: [Created, AllocationFailed, Allocated, Updated, PickCompleted, PackageCreated, PackageUpdated, PackageClosed, PackageCancelled, Packed, Released, Shipped, ReservationsReleased, ReservationReleaseFailed, Cancelled]
+      description: >-
+        1.2.0 appends PickTasksIssued (the deferred outbound's pick tasks were opened — by a MOD-0180 wave release, or without a wave when
+        wave management was switched off: data.reason = WaveManagementDisabled) and PickTasksWithdrawn (a MOD-0180 wave recall cancelled the
+        outbound's open tasks of that wave; pickIssuance back to Deferred). See x-state-machines.pickIssuance.
+      enum: [Created, AllocationFailed, Allocated, Updated, PickCompleted, PackageCreated, PackageUpdated, PackageClosed, PackageCancelled, Packed, Released, Shipped, ReservationsReleased, ReservationReleaseFailed, Cancelled, PickTasksIssued, PickTasksWithdrawn]
     OutboundEvent:
       type: object
       additionalProperties: false
@@ -1938,6 +1977,37 @@ components:
         outboundId: { $ref: '#/components/schemas/Uuid' }
         outboundNumber: { $ref: '#/components/schemas/OutboundNumber' }
         status: { $ref: '#/components/schemas/OutboundStatus' }
+
+    # ── 1.2.0 — MOD-0180 wave members (pack r11 §5.1 X-1, X-2, X-8) ──
+    WaveRef:
+      type: object
+      additionalProperties: false
+      description: >-
+        1.2.0 — the MOD-0180 wave that opened a pick task (domain WarehouseTask.WaveRef, pack §5.1 X-2, §8.6). Only on kind Pick and only
+        when a wave release opened the task; absent on every other task (putaway; a pick task opened at allocation or after wave
+        management was switched off). Written when the task is created.
+      required: [waveId, waveNumber, sequence]
+      properties:
+        waveId: { $ref: '#/components/schemas/Uuid' }
+        waveNumber: { type: string, description: '{companyCodePrefix}-WAV-{000001} (MOD-0180 record code, type WAV)', pattern: '^[A-Z]{2,5}-WAV-\d{6,}$' }
+        sequence: { type: integer, minimum: 1, description: "the task's place in the wave's pick route (MOD-0180 PickPlan Sequence 1..n; listPickTasks orderBy=waveSequence)" }
+    PickIssuanceState:
+      type: string
+      enum: [Deferred, Issued]
+    PickIssuance:
+      type: object
+      additionalProperties: false
+      description: >-
+        1.2.0 — how the outbound's pick tasks are opened (domain OutboundShipment.PickIssuance, pack §5.1 X-1, §8.6, §8.19). Absent = the
+        1.1.0 behaviour (tasks opened at allocation). Deferred = allocated in a wave-managed warehouse, no pick task yet (or withdrawn by a
+        wave recall): state only. Issued by a wave release: waveId + waveNumber + issuedAtUtc. Issued after wave management was switched
+        off: issuedAtUtc, no waveId / waveNumber. The outbound's cancel does not change it.
+      required: [state]
+      properties:
+        state: { $ref: '#/components/schemas/PickIssuanceState' }
+        waveId: { $ref: '#/components/schemas/Uuid' }
+        waveNumber: { type: string, pattern: '^[A-Z]{2,5}-WAV-\d{6,}$' }
+        issuedAtUtc: { $ref: '#/components/schemas/DateTime' }
 
     # ── 1.1.0 — §11 S2 request bodies ──
     ShipToAddressInput:
