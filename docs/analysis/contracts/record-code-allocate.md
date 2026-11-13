@@ -1,15 +1,18 @@
-# RECORD-CODE-ALLOCATE 1.0.0 — ortak kayıt kodu ayırma sözleşmesi (FROZEN)
+# RECORD-CODE-ALLOCATE 1.1.0 — ortak kayıt kodu ayırma sözleşmesi (FROZEN)
 
     contract       : RECORD-CODE-ALLOCATE
-    version        : 1.0.0 (önceki: v0 — yazılı sözleşme belgesi yoktu; KARAR D59/1 metni, Beste Y-8 2026-10-28)
-    x-status       : FROZEN 1.0.0 (2026-11-04, MVP-1 CT dondurma adımı; §12 "Bekletir: evet" noktaları N-2, N-3, N-4, N-7, N-9, N-10 kapandı) — değişiklik yalnız yeni sürümle ve yalnız ekleme (K16); önceki taslak durumu: DRAFT (rev 9 — paket r10, son bakış 01 tur 4 (özet 0e25482b) §12 ayrımı; rev 8 — paket r9, inceleme 03 tur 6 (özet f9c26991) ve son bakış 01 tur 3 (özet ec0346bb) sözleşme payı; rev 7 — paket r8, son bakış 01 tur 2 (özet 8a63c4e5) ve inceleme 03 tur 5 (özet e6dd4cd8) sözleşme payı; rev 6 — paket r7, bağımsız son bakış 01 (özet a52313ba) ve inceleme 03 tur 4 sözleşme payı işlendi; rev 5 — paket r5, inceleme 03 tur 2 F-3 işlendi; rev 4 — paket r4, bağımsız inceleme 03 F-2 / F-3 / F-9 sözleşme payı işlendi; rev 3 — bağımsız inceleme 02 KOŞULLU bulguları işlendi; rev 2 — inceleme 01 ve sahip kararları K-8r, K-9…K-12) —
+    version        : 1.1.0 (önceki: 1.0.0 FROZEN 2026-11-04 — 1.1.0 yalnız ekleme, §14; 1.0.0'ın öncesi: v0 — yazılı sözleşme
+                     belgesi yoktu; KARAR D59/1 metni, Beste Y-8 2026-10-28)
+    x-status       : FROZEN 1.1.0 (2026-11-14, MVP-1 CT; MOD-0049-FU01 X-7 — yalnız ekleme: `BPT` türü, sahip kararı Q-1
+                     docs/records/decisions/2026-11/mvp5-wms-ct-owner-decisions-2026-11-13.md; istek, yanıt ve hata kodları
+                     değişmedi); FROZEN 1.0.0 (2026-11-04, MVP-1 CT dondurma adımı; §12 "Bekletir: evet" noktaları N-2, N-3, N-4, N-7, N-9, N-10 kapandı) — değişiklik yalnız yeni sürümle ve yalnız ekleme (K16); önceki taslak durumu: DRAFT (rev 9 — paket r10, son bakış 01 tur 4 (özet 0e25482b) §12 ayrımı; rev 8 — paket r9, inceleme 03 tur 6 (özet f9c26991) ve son bakış 01 tur 3 (özet ec0346bb) sözleşme payı; rev 7 — paket r8, son bakış 01 tur 2 (özet 8a63c4e5) ve inceleme 03 tur 5 (özet e6dd4cd8) sözleşme payı; rev 6 — paket r7, bağımsız son bakış 01 (özet a52313ba) ve inceleme 03 tur 4 sözleşme payı işlendi; rev 5 — paket r5, inceleme 03 tur 2 F-3 işlendi; rev 4 — paket r4, bağımsız inceleme 03 F-2 / F-3 / F-9 sözleşme payı işlendi; rev 3 — bağımsız inceleme 02 KOŞULLU bulguları işlendi; rev 2 — inceleme 01 ve sahip kararları K-8r, K-9…K-12) —
                      öneri; MOD-0040-FU02 paketi CT-APR-02 / CT-APR-01'den geçmeden ve **dondurmayı bekleten** açık noktalar (§12, "Bekletir")
                      kapanmadan dondurulmaz; bekletmeyen noktalar dondurmadan sonra da açık kalabilir (rev 9); dondurma ayrı CT adımıdır
                      (hedef 2026-11-03), dondurulmuş dosyanın yeri o adımda belirlenir
     x-owner        : MOD-0040-FU02 Record Code Service (platform-shared-services, Diten.Platform 5057) — sahip Beste (K2)
     x-module-pack  : execution/domains/platform-shared-services/module-packs/MOD-0040-FU02-record-code-service.md
     x-consumers    : Diten.FinanceTreasuryService (MOD-0126 PAY, MOD-0119 APD, MOD-0120 ARI, MOD-0124 CPS / CTP);
-                     Diten.MdmService (MOD-0289 BNK / BAC, MOD-0217 AGR); sonra Diten.InventoryService (MOD-0178, paket DL-8)
+                     Diten.MdmService (MOD-0289 BNK / BAC, MOD-0217 AGR, MOD-0049-FU01 BPT — 1.1.0); sonra Diten.InventoryService (MOD-0178, paket DL-8)
     x-decision     : sahip kararları K-3, K-4, K-5, K-7, K-8r, K-9, K-10, K-11, K-12 (Beste 2026-10-30; paket Bölüm 0.1);
                      KARAR D59/1 (docs/records/decisions/2026-10/treasury-intake-owner-decisions-05.md:605-610); KARAR D91
     x-rule         : RCS-001 (.antigravity/rules/record-coding-standard.md) §1, §3, §5.1–§5.12
@@ -48,7 +51,7 @@ Treasury sonradan en üst düzey biçimi isterse bu büyük sürümdür (§13). 
 | Kimlik bilgisi bağlaması | Servis adı (denetimde `SourceService`) | İzinli `recordType` |
 |---|---|---|
 | `FinanceTreasury` | `Diten.FinanceTreasuryService` | `PAY`, `APD`, `ARI`, `CPS`, `CTP` |
-| `Mdm` | `Diten.MdmService` | `BNK`, `BAC`, `AGR` |
+| `Mdm` | `Diten.MdmService` | `BNK`, `BAC`, `AGR`, `BPT` |
 
   Servis adı gövdeden ya da başlıktan **asla** alınmaz.
 - **Kullanıcı izni:** kullanıcı token'ı türün oluşturma iznini taşımalıdır (yoksa 403 `RECORD_CODE_PERMISSION_MISSING`):
@@ -63,6 +66,7 @@ Treasury sonradan en üst düzey biçimi isterse bu büyük sürümdür (§13). 
 | `BNK` | `mdm.banks.create` |
 | `BAC` | `mdm.bank-accounts.create` |
 | `AGR` | `mdm.contracts.create` |
+| `BPT` | `mdm.business-partners.create` |
 
 - LegalEntity kapsamında Platform, kullanıcı token'ını MDM lookup-validation'a iletir; kullanıcı `mdm.legal-entities.read`
   taşımalıdır (yoksa MDM 403 → bu uçta **403 `LEGAL_ENTITY_READ_PERMISSION_MISSING`**, kalıcı — rev 6).
@@ -167,6 +171,7 @@ zaman iki kez verilmez.
 | `BNK` | Banka (MOD-0289) | **yalnız Group** | Mdm |
 | `BAC` | Banka Hesabı (MOD-0289) | LegalEntity (şirketin kendi hesabı; `legalEntityId` = sahip şirket) **ve** Group (tedarikçi hesabı) — **seçim çağıranda** (MDM bağdaştırıcısı) | Mdm |
 | `AGR` | Sözleşme (MOD-0217) | LegalEntity (yöneten şirket) | Mdm |
+| `BPT` | İş Ortağı (MOD-0049-FU01) | **yalnız Group** (`legalEntityId` boş) — 1.1.0 | Mdm |
 | `ORG`, `POS` | Organizasyon Birimi, Pozisyon (MOD-0288) | 1.0.0'da boş küme (karar A-8, paket DL-2; öneri LegalEntity) — rev 6 | yok (paket DL-2) → 403 |
 | `PLN` | Abonelik Planı | Platform | yok (paket DL-4) → 403 |
 
@@ -264,6 +269,15 @@ Grup öneki (banka; tedarikçi banka hesabı da aynı biçimde `BAC` ile):
   "idempotencyKey": "bank:create:2a6d1f3c-7b8e-4c90-8d12-5e4f3a2b1c0d" }
 
 200 { "data": { "code": "GMG-BNK-000001", "sequence": 1 }, … }
+```
+
+İş ortağı (1.1.0; `idempotencyKey` = MDM'deki yeni kaydın `Id`'si):
+
+```json
+{ "recordType": "BPT", "prefixScope": "Group", "legalEntityId": null,
+  "idempotencyKey": "<yeni kaydın Id'si>" }
+
+200 { "data": { "code": "GMG-BPT-000001", "sequence": 1 }, … }
 ```
 
 Hatalar:
@@ -382,6 +396,13 @@ sonradan yalnız eklemeli değişiklikle gelir (§13). KAPANDI satırları (N-1,
 - Yeni tür eklemek sözleşme değişikliği değildir; katalog RCS-001 §3'e bağlıdır.
 
 ## 14. Değişiklik geçmişi
+
+- 1.1.0 (2026-11-14, MVP-1 CT; MOD-0049-FU01 paketi r4 X-7, DL-1 kabul kapısı) — **yalnız ekleme: `BPT`** (İş Ortağı,
+  MOD-0049-FU01): §1 `Mdm` bağlamasının izinli türlerine `BPT`; §1 tür → izin tablosuna `BPT` → `mdm.business-partners.create`;
+  §6 tür kataloğuna `BPT` (yalnız Group, `legalEntityId` boş; çağıran Mdm); §10'a `BPT` örneği (`GMG-BPT-000001`); `x-consumers`.
+  İstek gövdesi, yanıt, durum kodları ve neden kodları değişmedi; 1.0.0 tüketicileri değişmeden çalışır (§13). Platform
+  kataloğu ve kimlik bilgisi bağlaması aynı ekleme ile (MOD-0049-FU01 X-4 / X-5, `ec1cbd139`); RCS-001 §3 `BPT` satırı
+  `63f046c92`.
 
 - Bilgi notu (2026-11-13, MOD-0040-FU02 DL-3; sürüm açılmadı, istek / cevap / kod listesi değişmedi): §4'te `RECORD_TYPE_UNKNOWN`
   "tür katalogda yok (KALSIN, İKİSİ DE, …)" diye tanımlıdır. DL-3 ile İKİSİ DE türü `TTY` (Görev Türü) Platform kataloğuna yalnız süreç içi
