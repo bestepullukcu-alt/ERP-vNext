@@ -95,6 +95,12 @@ public sealed class SingleSystemOfRecordArchitectureTests
         // wave settings, prefix wms_wave_ (pack §3, own WaveCollections). None is stock: a membership's counts are copied plan sizes, not balances.
         Assert.Equal(["wms_wave_events", "wms_wave_orders", "wms_wave_settings", "wms_wave_waves"],
             Diten.InventoryService.Persistence.WavePlanning.WaveCollections.All.OrderBy(x => x, StringComparer.Ordinal).ToList());
+        // MOD-0182 (DL-1, XMC-001 X-5 decision Beste 2026-11-13) — the device registrations, the insert-only scan events and overrides, the
+        // supervisor PINs (hash only), the company setting, the command idempotency records and the failed-override trail, prefix wms_barcode_
+        // (pack §3, own BarcodeCollections). None is stock: no document carries a quantity.
+        Assert.Equal(["wms_barcode_command_requests", "wms_barcode_devices", "wms_barcode_override_attempts", "wms_barcode_scan_events",
+                "wms_barcode_scan_overrides", "wms_barcode_settings", "wms_barcode_supervisor_pins"],
+            Diten.InventoryService.Persistence.Barcode.BarcodeCollections.All.OrderBy(x => x, StringComparer.Ordinal).ToList());
     }
 
     [Fact]
@@ -117,7 +123,8 @@ public sealed class SingleSystemOfRecordArchitectureTests
             .Concat(Diten.InventoryService.Persistence.Warehouse.WarehouseCollections.SinceDl5) // MOD-0178 (DL-5)
             .Concat(Diten.InventoryService.Persistence.CycleCounting.CycleCountCollections.All) // MOD-0181 (DL-1)
             .Concat(Diten.InventoryService.Persistence.CycleCounting.CycleCountCollections.Evidence) // MOD-0181 (DL-5, XMC-001)
-            .Concat(Diten.InventoryService.Persistence.WavePlanning.WaveCollections.All).ToList(); // MOD-0180 (DL-1, XMC-001 X-9)
+            .Concat(Diten.InventoryService.Persistence.WavePlanning.WaveCollections.All) // MOD-0180 (DL-1, XMC-001 X-9)
+            .Concat(Diten.InventoryService.Persistence.Barcode.BarcodeCollections.All).ToList(); // MOD-0182 (DL-1, XMC-001 X-5)
         var named = persistence
             .SelectMany(f => CollectionName.Matches(f.Body).Select(m => m.Groups[1].Value))
             .Where(n => n.StartsWith("inventory_", StringComparison.Ordinal) || n.StartsWith("trace_", StringComparison.Ordinal)
@@ -139,6 +146,7 @@ public sealed class SingleSystemOfRecordArchitectureTests
             || arg.StartsWith("WarehouseCollections.", StringComparison.Ordinal) // MOD-0178 (DL-1)
             || arg.StartsWith("CycleCountCollections.", StringComparison.Ordinal) // MOD-0181 (DL-1, F-2)
             || arg.StartsWith("WaveCollections.", StringComparison.Ordinal) // MOD-0180 (DL-1, XMC-001 X-9)
+            || arg.StartsWith("BarcodeCollections.", StringComparison.Ordinal) // MOD-0182 (DL-1, XMC-001 X-5)
             || arg.StartsWith("QuarantineCollections.", StringComparison.Ordinal) || arg.StartsWith("ExpiryCollections.", StringComparison.Ordinal),
             $"GetCollection({arg}) does not name a declared collection constant."));
     }
@@ -183,7 +191,15 @@ public sealed class SingleSystemOfRecordArchitectureTests
     [Fact]
     public void No_Model_B_Product_type_is_used()
     {
+        // MOD-0182 (XMC-001, owner's OK Beste 2026-11-13): "Product" is the SCAN-BUNDLE scan STEP (context.step, pack §4.2) — a wire value
+        // and the rule that compares it, not a Model B type. Only the three files that name the step are left out.
+        string[] scanStepFiles =
+        [
+            "Diten.InventoryService.Domain/Barcode/Enums/BarcodeEnums.cs", "Diten.InventoryService.Domain/Barcode/Rules/ScanContextRules.cs",
+            "Diten.InventoryService.Application/Features/Barcode/Services/ScanVerifier.cs"
+        ];
         var offenders = SourceScan.Production()
+            .Where(f => !scanStepFiles.Contains(f.RelativePath.Replace('\\', '/'), StringComparer.Ordinal))
             .Where(f => Regex.IsMatch(f.Body, @"\bProduct\b(?!Ref|Reference|Master|RefQuery|RefValidation)"))
             .Select(f => f.RelativePath)
             .ToList();

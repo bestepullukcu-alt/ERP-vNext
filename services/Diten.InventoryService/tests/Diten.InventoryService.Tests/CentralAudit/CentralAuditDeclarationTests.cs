@@ -52,7 +52,11 @@ public sealed class CentralAuditDeclarationTests
         // 16 of 0181's 16; measured 116 at 200c1a71a. It writes inside CycleCountRepository.InTransactionAsync: the callback count below is unchanged.
         // 123 after MOD-0180 DL-1 (pack §5.1 X-10 "dilim başında ölçülen sayı + dilimin 0180 yazma komutları"; XMC-001, Beste 2026-11-13): CreateWave,
         // UpdateWave, AddWaveOrders, RemoveWaveOrders, CancelWave, UpdateWaveWarehouseSettings — 6 of 0180's 12; measured 117 at 4a64b9119.
-        Assert.Equal(123, WriteCommands.Length);
+        // 133 after MOD-0182 DL-1 (pack §5.1 X-6 (a) "dilim başında ölçülen sayı + dilimin 0182 komutları"; XMC-001, Beste 2026-11-13):
+        // RegisterScanDevice, UpdateScanDevice, ActivateScanDevice, DeactivateScanDevice, PairScanDevice, RecordDeviceHeartbeat, RecordScan,
+        // OverrideScan, SetSupervisorPin, UpdateBarcodeSettings — 10 of 0182's 17; measured 123 at 5591b1213. The heartbeat carries the mark and
+        // files no record (it opens no transaction).
+        Assert.Equal(133, WriteCommands.Length);
         Assert.Empty(WriteCommands.Where(t => !typeof(ICentralAuditDeclaration).IsAssignableFrom(t)).Select(t => t.Name));
     }
 
@@ -68,7 +72,8 @@ public sealed class CentralAuditDeclarationTests
             new RecallReadinessManifestProvider(),
             new PutawayPickingPackingManifestProvider(), // MOD-0178 (pack §14.4)
             new Diten.InventoryService.Api.CycleCounting.CycleCountingManifestProvider(), // MOD-0181 (pack §14, XMC-001)
-            new Diten.InventoryService.Api.WavePlanning.WavePlanningManifestProvider() // MOD-0180 (pack §14, XMC-001 X-10)
+            new Diten.InventoryService.Api.WavePlanning.WavePlanningManifestProvider(), // MOD-0180 (pack §14, XMC-001 X-10)
+            new Diten.InventoryService.Api.Barcode.BarcodeRfidManifestProvider() // MOD-0182 (pack §14, XMC-001 X-6)
         }.Select(p => p.GetManifest().ModuleCode).ToHashSet(StringComparer.Ordinal);
 
         foreach (var type in WriteCommands)
@@ -131,7 +136,8 @@ public sealed class CentralAuditDeclarationTests
         // + WarehouseTaskRepository.InTransactionAsync (MOD-0178 DL-2) + OutboundShipmentRepository.InTransactionAsync (MOD-0178 DL-4)
         // + CycleCountRepository.InTransactionAsync (MOD-0181 DL-1, XMC-001)
         // + WaveRepository.InTransactionAsync (MOD-0180 DL-1, XMC-001 X-10)
-        Assert.Equal(15, seen);
+        // + BarcodeTransactions.InTransactionAsync (MOD-0182 DL-1, XMC-001) — measured 15 at 5591b1213
+        Assert.Equal(16, seen);
         Assert.Empty(failures);
     }
 }

@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Scan.Accepted" xml:space="preserve"><value>Kabul edildi.</value></data>
+  <data name="Scan.FoundStock" xml:space="preserve"><value>Kabul edildi — bu stok sayım satırlarında yok; bulunan stok olarak kaydedin.</value></data>
+  <data name="Scan.Query" xml:space="preserve"><value>Bilgi okundu.</value></data>
+  <data name="Scan.UNREADABLE" xml:space="preserve"><value>Kod okunamadı.</value></data>
+  <data name="Scan.UNKNOWN_BARCODE" xml:space="preserve"><value>Bilinmeyen barkod.</value></data>
+  <data name="Scan.WRONG_PRODUCT" xml:space="preserve"><value>Yanlış ürün.</value></data>
+  <data name="Scan.PRODUCT_NOT_VERIFIABLE" xml:space="preserve"><value>Ürün doğrulanamadı — ana veride barkod numarası yok.</value></data>
+  <data name="Scan.PRODUCT_NOT_VERIFIABLE.Label" xml:space="preserve"><value>Bu bir koli / palet etiketi — ürünün kendi barkodunu okutun.</value></data>
+  <data name="Scan.WRONG_LOCATION" xml:space="preserve"><value>Yanlış raf.</value></data>
+  <data name="Scan.WRONG_LOCATION.Pick" xml:space="preserve"><value>Yanlış raf. Sorumluya başvurun — tahsis değişmeli.</value></data>
+  <data name="Scan.DIFFERENT_LOT" xml:space="preserve"><value>Farklı lot.</value></data>
+  <data name="Scan.DIFFERENT_LOT.Pick" xml:space="preserve"><value>Farklı lot. Sorumluya başvurun — tahsis değişmeli.</value></data>
+  <data name="Scan.LOT_EXPIRED" xml:space="preserve"><value>Lotun son kullanma tarihi geçmiş.</value></data>
+  <data name="Scan.LOT_RECALLED" xml:space="preserve"><value>Lot geri çağırmada.</value></data>
+  <data name="Scan.LOT_DATA_MISMATCH" xml:space="preserve"><value>Koddaki son kullanma tarihi lot kaydıyla uyuşmuyor.</value></data>
+  <data name="Scan.SERIAL_DUPLICATE" xml:space="preserve"><value>Bu seri numarası zaten okutuldu.</value></data>
+  <data name="Scan.DEVICE_PENDING" xml:space="preserve"><value>Cihaz onay bekliyor.</value></data>
+  <data name="Scan.DEVICE_BLOCKED" xml:space="preserve"><value>Cihaz engellenmiş.</value></data>
+  <data name="Scan.DEVICE_WRONG_WAREHOUSE" xml:space="preserve"><value>Cihaz başka bir depoya kayıtlı.</value></data>
+  <data name="Scan.CONTEXT_CLOSED" xml:space="preserve"><value>Görev ya da sayım kapanmış.</value></data>
+  <data name="Scan.Overridden" xml:space="preserve"><value>Aşıldı — {0}</value></data>
+  <data name="Notice.BARCODE_DEVICE_KEY_NOT_REPLAYED" xml:space="preserve"><value>Anahtar yalnız ilk cevapta verildi; kaybolduysa cihazı Web'den yeniden etkinleştirin.</value></data>
+  <data name="Notice.BARCODE_PAIRING_CODE_NOT_REPLAYED" xml:space="preserve"><value>Eşleştirme kodu yalnız ilk cevapta gösterildi; yeni kod için cihazı engelleyip yeniden etkinleştirin.</value></data>
+  <data name="Error.INVALID_REQUEST" xml:space="preserve"><value>İstek geçersiz: {0}</value></data>
+  <data name="Error.IDEMPOTENCY_KEY_REUSED" xml:space="preserve"><value>Bu tekrar anahtarı başka bir istek için kullanılmış.</value></data>
+  <data name="Error.UNKNOWN_LOCATION" xml:space="preserve"><value>Depo, seçili şirketin etkin bir deposu değil.</value></data>
+  <data name="Error.BARCODE_DEVICE_KEY_INVALID" xml:space="preserve"><value>Cihaz tanınmadı.</value></data>
+  <data name="Error.BARCODE_DEVICE_NOT_FOUND" xml:space="preserve"><value>Cihaz bulunamadı.</value></data>
+  <data name="Error.BARCODE_SCAN_NOT_FOUND" xml:space="preserve"><value>Okutma bulunamadı.</value></data>
+  <data name="Error.BARCODE_CONTEXT_NOT_FOUND" xml:space="preserve"><value>Görev, sayım ya da sevkiyat bulunamadı.</value></data>
+  <data name="Error.BARCODE_PAIRING_NOT_FOUND" xml:space="preserve"><value>Kod bulunamadı — seçili şirketi kontrol edin.</value></data>
+  <data name="Error.BARCODE_CONFLICT" xml:space="preserve"><value>Kayıt değişti, yenileyin.</value></data>
+  <data name="Error.BARCODE_INVALID_STATE" xml:space="preserve"><value>Cihazın bu durumunda bu işlem yapılamaz.</value></data>
+  <data name="Error.BARCODE_DEVICE_ALREADY_REGISTERED" xml:space="preserve"><value>Bu cihaz zaten kayıtlı.</value></data>
+  <data name="Error.BARCODE_DEVICE_NAME_TAKEN" xml:space="preserve"><value>Bu adı başka bir cihaz kullanıyor.</value></data>
+  <data name="Error.BARCODE_ALREADY_OVERRIDDEN" xml:space="preserve"><value>Bu okutma zaten aşılmış.</value></data>
+  <data name="Error.BARCODE_REASON_REQUIRED" xml:space="preserve"><value>10–500 karakterlik bir gerekçe zorunludur.</value></data>
+  <data name="Error.BARCODE_OVERRIDE_NOT_ALLOWED" xml:space="preserve"><value>Bu sonuç aşılamaz.</value></data>
+  <data name="Error.BARCODE_OVERRIDE_SELF" xml:space="preserve"><value>Kendi okutmanızı aşamazsınız.</value></data>
+  <data name="Error.BARCODE_PIN_NOT_SET" xml:space="preserve"><value>Sorumlunun geçerli bir PIN'i yok.</value></data>
+  <data name="Error.BARCODE_PIN_INVALID" xml:space="preserve"><value>PIN yanlış.</value></data>
+  <data name="Error.BARCODE_PIN_LOCKED" xml:space="preserve"><value>PIN kilitlendi; daha sonra yeniden deneyin.</value></data>
+  <data name="Error.BARCODE_SESSION_INVALID" xml:space="preserve"><value>Bu okutma oturumu başka bir kullanıcıya ait.</value></data>
+  <data name="Error.BARCODE_PAIRING_EXPIRED" xml:space="preserve"><value>Eşleştirme kodunun süresi doldu; yeni kod gerekir.</value></data>
+  <data name="Error.BARCODE_PAIRING_INVALID" xml:space="preserve"><value>Kod bu cihaza ait değil ya da cihaz engellenmiş.</value></data>
+  <data name="Error.BARCODE_COMPANY_CODE_INVALID" xml:space="preserve"><value>Cihaz kaydetmeden önce şirket kodunu düzeltin (2–5 büyük harf, A–Z).</value></data>
+  <data name="Error.BARCODE_RECORD_CODE_UNAVAILABLE" xml:space="preserve"><value>Cihaz numarası üretilemedi; yeniden deneyin.</value></data>
+  <data name="Error.BARCODE_INVENTORY_UNAVAILABLE" xml:space="preserve"><value>Depo servisine ulaşılamadı; hiçbir şey kaydedilmedi.</value></data>
+  <data name="Error.LEGAL_ENTITY_MASTER_UNAVAILABLE" xml:space="preserve"><value>Şirket kodu okunamadı; hiçbir şey kaydedilmedi.</value></data>
+</root>
