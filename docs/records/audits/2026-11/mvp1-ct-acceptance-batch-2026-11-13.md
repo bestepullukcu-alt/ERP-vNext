@@ -63,3 +63,18 @@ Ortam: ana checkout Web 5001 (dotnet watch), hat `73b632263` (`ct/line-ff-2026-1
   Sayfa taşmıyor; tablo `table-responsive` içinde kayıyor (CT kararı). Başlıklar ve düğmeler üç dilde çevrili.
 - Ölçülmeyen: gerçek telefon; Edit / Details canlı turu; kaydetme ve tahsis yazımı (DL-1 kapsamı önizleme ve gövde; yazım servis testleriyle).
   Dil, tur sonunda tr'ye geri alındı.
+
+## Ek — MOD-0177-FU01 DL-2 yeniden ölçüm (WP-0177-FU01-DL2) · VERIFIED (canlı tur ve D-4 hariç)
+
+- DL-2 kodu `a872e8c56` (2026-11-06 VERIFIED, main'de) paket r9'a (`c12df7b7…`) göre yeniden ölçüldü: AC-21…AC-24, AC-27, AC-31 hepsi
+  "vardı" (dosya:satır ve test adlarıyla geliştirici raporunda); üretim kodu değişmedi.
+- F-1 kapandı: `182f5b88e` (recall-fu01.test.mjs, GUID biçimli Legacy / Manual etiket vakası; CT-4 sabotajı kırmızı) ve `6f8481efe`
+  (RecallFu01NodeTests sarmalayıcısında Node test sayısı 7 → 8).
+- 25 sabotaj (S-21, S-22a–d, S-23a–e, S-24a–b, S-27a–g, S-31a–d, CT-4) kırmızı → geri al → yeşil.
+- Web.Tests filtresiz: dal 4554 / 5 kırmızı, taban 4547 / 6; beş kırmızı tabanda da var: main'in 3'ü + MOD-0182'nin
+  `NavManifestL10nGuardTests` 2'si (MOD-0182 FIX-01 madde 7'de düzeltiliyor). vitest: 14 Windows kırmızısı (dal = taban; pvg süre testi
+  bir kez daha, tek başına 34/34).
+- Not: geliştiricinin ilk vitest denemesinde npx npm'den vitest 5.1.0 indirdi (repo dışı önbellek); o koşu sayılmadı. CT kuralı: vitest
+  yalnız repodaki node_modules ile koşulur.
+- Kalan: CT canlı turu (en / tr / ar, 375 px) ve DL-1 kabul kapısı D-4 (Ali, `crm.account.lookup-validation` rol eşlemesi) — modül ACCEPTED
+  bu ikisinden sonra.
