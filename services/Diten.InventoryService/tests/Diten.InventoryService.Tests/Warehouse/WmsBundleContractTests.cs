@@ -326,7 +326,8 @@ public sealed class WmsBundleContractTests
         var catalogue = Current["components"]!["x-error-codes"]!.AsObject().Select(c => c.Key).Where(k => !k.StartsWith("reused", StringComparison.Ordinal)).ToHashSet(StringComparer.Ordinal);
         string[] written = [.. WarehouseErrorCodes.All, WarehouseErrorCodes.AssigneeDirectoryUnavailable];
         Assert.All(catalogue, code => Assert.Contains(code, written));
-        Assert.Empty(written.Except(catalogue));
+        // MOD-0178-FU01 DL-2 (AC-23): the three customer codes are written before the CT contract step lists them — exactly those, no other gap
+        Assert.Equal(WmsContractPendingDl2.Codes.Order(StringComparer.Ordinal), written.Except(catalogue).Order(StringComparer.Ordinal));
         AssertListed(WarehouseErrorCodes.PackageNotFound, "updatePackage", "closePackage");
         AssertListed(WarehouseErrorCodes.AssigneeDirectoryUnavailable, "createPutawayTask", "updatePutawayTask", "bulkAssignPutawayTasks", "bulkAssignPickTasks");
     }
