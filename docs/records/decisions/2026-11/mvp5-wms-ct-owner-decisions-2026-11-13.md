@@ -42,3 +42,10 @@
   aynı komut "yalnız ekleme — bozulma yok", çıkış 0. a1aba4066'dan sonraki her ihlal yine ihlaldir. Neden: append-only zorunlu kontrol;
   ortak dalda geçmiş yeniden yazılmaz, istisna dosyası yalnız kayıp satırı affeder. Ders: CT zinciri ↔ hat birleştirmelerinde defterler
   hattın sırasıyla yazılır (ana satırlar önce, sonra hattın satırları hattın sırasıyla).
+- **MOD-0182 — sayımda süresi geçmiş / geri çağrılmış lot (Beste, "Kabul + uyarı"):** Count bağlamında LOT_EXPIRED / LOT_RECALLED okutma
+  reddedilmez; okutma kabul edilir ve sonuç uyarı taşır (süresi geçmiş / geri çağrılmış). Toplama, paketleme ve yerleştirmede ret aynen kalır.
+  Paket metni r8'de (PIN okuma ucuyla birlikte) hizalanır; DL-1 kodu küçük düzeltme (FIX) ile.
+- **MOD-0182 DL-1 — iki mimari test istisnası (Beste, geliştirici oturumunda onaylandı, 2026-11-13):** (1)
+  `SingleSystemOfRecordArchitectureTests.No_Model_B_Product_type_is_used` — okutma adımı adı "Product" için üç dosyalık istisna; (2)
+  `TraceArchitectureTests.Only_LotIdentityPolicy_builds_a_lot_or_serial_key` — `ScanContextReader.cs` "Bu nedir?" lot numarası okuması istisnası.
+  Kapsamları CT kabulünde dar olduğu ölçülür.
