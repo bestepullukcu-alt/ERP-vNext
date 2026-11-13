@@ -132,6 +132,9 @@ public static class PlatformCollections
     public const string RecordCodeGroupPrefixes = "record_code_group_prefixes";
     /// <summary>MOD-0040-FU02 DL-3 — the İKİSİ DE ownership ledger (claims, retirements, usage locks).</summary>
     public const string RecordCodeClaims = "record_code_claims";
+    /// <summary>MOD-0012-FU01 Tenant Runtime Secret Vault — tenant secrets (envelopes only, never a plain value) and their idempotency rows.</summary>
+    public const string TenantSecrets = "platform_tenant_secrets";
+    public const string TenantSecretCommandRequests = "platform_tenant_secret_command_requests";
     public const string InterfaceActiveSnapshots = "platform_interface_active_snapshots";
     public const string InterfaceDefinitions = "platform_interface_definitions";
     public const string InterfaceDiscoveryBatches = "platform_interface_discovery_batches";

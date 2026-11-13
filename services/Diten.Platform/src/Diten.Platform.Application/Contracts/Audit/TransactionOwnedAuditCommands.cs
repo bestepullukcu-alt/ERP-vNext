@@ -2,6 +2,7 @@ using Diten.Platform.Application.Features.ModuleCatalog.Commands;
 using Diten.Platform.Application.Features.ModuleRegistration;
 using Diten.Platform.Application.Features.RecordCodes.Commands;
 using Diten.Platform.Application.Features.SubscriptionPlans.Commands;
+using Diten.Platform.Application.Features.TenantSecrets.Commands;
 using Diten.Platform.Application.Features.Tenants.Commercial.Entitlements.Commands;
 using Diten.Platform.Application.Features.Tenants.Commercial.Subscriptions.Commands;
 
@@ -53,6 +54,10 @@ public static class TransactionOwnedAuditCommands
         typeof(BulkDeleteModuleCatalogItemsCommand),
         typeof(RegisterModuleManifestCommand),
         // record codes — MOD-0040-FU02, CT kararı 2026-11-02, AUD-001 §4.4
-        typeof(AlignRecordCodeGroupPrefixCommand)
+        typeof(AlignRecordCodeGroupPrefixCommand),
+        // tenant secret vault — MOD-0012-FU01 DL-1, CT kararı Q-5 (2026-11-13), AUD-001 §4.4
+        typeof(WriteTenantSecretCommand),
+        typeof(RotateTenantSecretCommand),
+        typeof(RevokeTenantSecretCommand)
     };
 }

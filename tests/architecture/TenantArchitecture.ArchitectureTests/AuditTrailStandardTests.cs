@@ -162,6 +162,7 @@ public sealed class AuditTrailStandardTests(ITestOutputHelper output)
         // not the ITransactionOwnedAuditCommand marker (a marked command that calls none of these is unaudited).
         // Owner decision A-10 (Beste, 2026-11-03, CT-DECISIONS.md): MOD-0040-FU02 record codes through the same door.
         // CT decision A-20 (accepted 2026-11-13, CT-DECISIONS.md): the DL-3 İKİSİ DE engine's claim / change / lock and refusal.
+        // CT decision Q-5 / X-2 (2026-11-13, MOD-0012-FU01 DL-1): the tenant secret vault's write / rotate / revoke and refusal.
         ("Diten.Platform", "platform-islem-ici", "a",
             "PhysicalEntitlementAuditIntent.EnqueueAsync/TenantSubscriptionTransactionWriter.UpdateAsync"
             + "/TenantSubscriptionCommandSupport.CreateAsync/IGlobalApplicabilityTransactionCoordinator.ExecuteAsync"
@@ -169,7 +170,8 @@ public sealed class AuditTrailStandardTests(ITestOutputHelper output)
             + "/RecordCodeAuditIntent.EnqueueAsync/RecordCodeAuditIntent.EnqueueRefusalAsync"
             + "/RecordCodeAuditIntent.EnqueueGroupPrefixAlignedAsync/RecordCodeAuditIntent.EnqueueGroupPrefixAlignRefusalAsync"
             + "/RecordCodeAuditIntent.EnqueueClaimedAsync/RecordCodeAuditIntent.EnqueueChangedAsync"
-            + "/RecordCodeAuditIntent.EnqueueLockedAsync/RecordCodeAuditIntent.EnqueueAssignmentRefusalAsync"),
+            + "/RecordCodeAuditIntent.EnqueueLockedAsync/RecordCodeAuditIntent.EnqueueAssignmentRefusalAsync"
+            + "/TenantSecretAuditIntent.EnqueueAsync/TenantSecretAuditIntent.EnqueueRefusalAsync"),
         ("Diten.Platform", "gorev-etkinlik-akisi", "c", "TaskItem.Declare"),
         ("Diten.Platform", "is-akisi-gecis-gunlugu", "c",
             "IWorkflowTransitionLogRepository.CreateAsync/IWorkflowTransitionLogRepository.AppendAsync"

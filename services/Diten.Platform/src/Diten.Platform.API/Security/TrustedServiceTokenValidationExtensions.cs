@@ -30,6 +30,15 @@ public static class TrustedServiceTokenValidationExtensions
     public const string DocumentRepositoryRequiredAudience = "TRUSTED_DOCUMENT_REPOSITORY_CONSUMER";
     public const string DelegatedAuthorizationHeader = "X-Delegated-Authorization";
 
+    /// <summary>
+    /// MOD-0012-FU01 — the tenant secret vault's service scheme / audience. The service NAME is not pinned here: any
+    /// well-formed <c>service_name</c> authenticates and the closed consumer list decides (403), so a listed consumer other
+    /// than <c>Diten.MDM</c> can call (<c>TrustedSecretVaultConsumerRequestExecutor</c>). The delegated user of the writing
+    /// endpoints is the existing <see cref="WorkflowDelegatedUserAuthenticationScheme"/> — no new scheme.
+    /// </summary>
+    public const string SecretVaultAuthenticationScheme = "TrustedSecretVaultConsumerService";
+    public const string SecretVaultRequiredAudience = "TRUSTED_SECRET_VAULT_CONSUMER";
+
     private static readonly HashSet<string> RequiredClaimTypes = new(StringComparer.Ordinal)
     {
         JwtRegisteredClaimNames.Iss,
@@ -144,6 +153,30 @@ public static class TrustedServiceTokenValidationExtensions
                             || !HasExactDocumentRepositoryServiceClaims(context.SecurityToken, validationOptions.Issuer))
                         {
                             context.Fail("The trusted document repository service identity token claim contract is invalid.");
+                        }
+
+                        return Task.CompletedTask;
+                    }
+                };
+            })
+            .AddJwtBearer(SecretVaultAuthenticationScheme, options =>
+            {
+                options.MapInboundClaims = false;
+                var validationOptions = configuration
+                    .GetSection(TrustedServiceTokenValidationOptions.SectionName)
+                    .Get<TrustedServiceTokenValidationOptions>() ?? new TrustedServiceTokenValidationOptions();
+                options.TokenValidationParameters = CreateTokenValidationParameters(
+                    validationOptions,
+                    clock,
+                    SecretVaultRequiredAudience);
+                options.Events = new JwtBearerEvents
+                {
+                    OnTokenValidated = context =>
+                    {
+                        if (context.Principal?.Identity?.IsAuthenticated != true
+                            || !HasExactSecretVaultServiceClaims(context.SecurityToken, validationOptions.Issuer))
+                        {
+                            context.Fail("The trusted secret vault service identity token claim contract is invalid.");
                         }
 
                         return Task.CompletedTask;
@@ -270,10 +303,15 @@ public static class TrustedServiceTokenValidationExtensions
     public static bool HasExactDocumentRepositoryServiceClaims(SecurityToken? securityToken, string issuer)
         => HasExactServiceClaims(securityToken, issuer, DocumentRepositoryRequiredAudience);
 
+    /// <summary>The ten-claim contract with the vault audience; <c>service_name</c> is any exact identifier (the consumer list decides).</summary>
+    public static bool HasExactSecretVaultServiceClaims(SecurityToken? securityToken, string issuer)
+        => HasExactServiceClaims(securityToken, issuer, SecretVaultRequiredAudience, requiredServiceName: null);
+
     private static bool HasExactServiceClaims(
         SecurityToken? securityToken,
         string issuer,
-        string requiredAudience)
+        string requiredAudience,
+        string? requiredServiceName = RequiredServiceName)
     {
         if (!IsExactIdentifier(issuer, 256) || !IsExactIdentifier(requiredAudience))
         {
@@ -306,7 +344,10 @@ public static class TrustedServiceTokenValidationExtensions
             && HasOneExact(claims, JwtRegisteredClaimNames.Aud, requiredAudience)
             && HasOneGuid(claims, JwtRegisteredClaimNames.Sub)
             && HasOneExact(claims, "actor_type", "service")
-            && HasOneExact(claims, "service_name", RequiredServiceName)
+            && (requiredServiceName is null
+                ? claims.Count(claim => string.Equals(claim.Type, "service_name", StringComparison.Ordinal)) == 1
+                    && IsExactIdentifier(claims.Single(claim => string.Equals(claim.Type, "service_name", StringComparison.Ordinal)).Value)
+                : HasOneExact(claims, "service_name", requiredServiceName))
             && HasOneGuid(claims, "tenant_id")
             && HasOneGuid(claims, JwtRegisteredClaimNames.Jti);
     }
