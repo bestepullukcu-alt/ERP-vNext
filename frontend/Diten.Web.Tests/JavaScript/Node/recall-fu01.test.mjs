@@ -243,6 +243,33 @@ test('legacy and no-crm rows stay separate with badge', async () => {
     assert.doesNotMatch(unwarned.byId('rc-scope-table').querySelector('tbody').innerHTML, /data-customer-badge/);
 });
 
+// F-1 (CT acceptance 2026-11-06, pack §8.8): the label of a row without a CRM id may itself be a "D"-shaped GUID (an old ship-to, a manual
+// key). It is never visible text or a title; the row keeps its badge and hint, and the key stays only as a command value.
+test('a GUID-shaped legacy or manual label is never shown', async () => {
+    const G1 = '8a4e5b6c-3d7f-4a9b-9c0d-2e3f4a5b6c7d';
+    const G2 = '9b5f6c7d-4e8a-4b0c-8d1e-3f4a5b6c7d8e';
+    const legacy = { source: 'Unknown', state: 'Legacy', label: G1 };
+    const manual = { source: 'Manual', state: 'NoCrm', label: G2 };
+    const dom = await casePage({ scope: { items: [], excludedCount: 0, revision: 1 }, customers: [row(G1, legacy, 'G001'), row(G2, manual, 'G002')],
+        effectiveness: { rows: [], totals: [] } });
+    await openTab(dom, 'customers');
+    const html = dom.byId('rc-cust-table').querySelector('tbody').innerHTML;
+    for (const g of [G1, G2]) {
+        assert.ok(!strip(html).includes(g), `${g} is visible text`);
+        assert.ok(!titles(html).some((x) => x.includes(g)), `${g} is a title`);
+        assert.ok(html.includes(`data-notify="${g}"`), 'the key stays as a command value');
+    }
+    const badges = [...html.matchAll(/data-customer-badge="([^"]+)" title="([^"]*)"/g)].map((m) => [m[1], decodeXml(m[2])]);
+    assert.deepEqual(badges, [['Recall.Customer.LegacyBadge', TR['Recall.Customer.LegacyHint']], ['Recall.Customer.NoCrmBadge', TR['Recall.Customer.ManualHint']]]);
+    for (const key of ['Recall.Customer.LegacyBadge', 'Recall.Customer.NoCrmBadge']) assert.ok(strip(html).includes(TR[key]), key);
+    // the two dialogs opened from these rows name no GUID either
+    const cust = dom.byId('rc-cust-table');
+    await cust.querySelectorAll('[data-notify]').find((b) => b.dataset.notify === G1).fire('click'); await settle();
+    assert.equal(visible(dom.byId('rc-notify-customer')), '');
+    await cust.querySelectorAll('[data-consume]').find((b) => b.dataset.consume === G2).fire('click'); await settle();
+    assert.equal(visible(dom.byId('rc-consume-customer')), '');
+});
+
 test('texts come from l10n', async () => {
     const t = fmt(AR);
     const cv = (await casePage({ scope: { items: [], excludedCount: 0, revision: 1 } }, AR)).context.window.RecallCustomerView;
