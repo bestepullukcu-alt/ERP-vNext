@@ -2,14 +2,16 @@ using System.Globalization;
 using Diten.Platform.Application.Contracts.Audit;
 using Diten.Platform.Domain.Entities.RecordCodes;
 using Diten.Platform.Domain.Enums;
+using Diten.Platform.Domain.Enums.RecordCodes;
 using Diten.Platform.Domain.Repositories;
 
 namespace Diten.Platform.Application.Features.RecordCodes;
 
 /// <summary>
-/// MOD-0040-FU02 §21.3 — the record-code audit records, said as INTENTS on the in-transaction door
+/// MOD-0040-FU02 §21.3, §21.5 — the record-code audit records, said as INTENTS on the in-transaction door
 /// (<c>CanonicalTransactionalAuditOutboxWriter</c>): the canonical payload and the actor are built there. One method per
-/// table — A (allocation), B (allocation refusal), C (group-prefix alignment), D (alignment refusal). Public because the
+/// table — A (allocation), B (allocation refusal), C (group-prefix alignment), D (alignment refusal) and, from DL-3, E (claim),
+/// F (reasoned change), G (usage lock), H (claim / change / lock refusal). Public because the
 /// trusted executor in the API layer writes the platform-actor refusal too (pack §8.5 (a)). No outbox key ever derives
 /// from the client's idempotency key: an allocation's from the allocation id, a refusal's from a new Guid.
 /// </summary>
@@ -217,6 +219,219 @@ public static class RecordCodeAuditIntent
             cancellationToken);
     }
 
+    // ── DL-3 (§21.5) — the İKİSİ DE engine: Tables E, F, G in the business transaction, H in its own short transaction ──
+
+    public const string ClaimRequestType = "ClaimRecordCodeCommand";
+    public const string ChangeRequestType = "ChangeRecordCodeCommand";
+    public const string LockRequestType = "LockRecordCodeCommand";
+    public const string ClaimEntityType = "RecordCodeClaim";
+    public const string ClaimedEventName = "platform.record-code.claimed";
+    public const string ChangedEventName = "platform.record-code.changed";
+    public const string LockedEventName = "platform.record-code.locked";
+    public const string ClaimRefusedEventName = "platform.record-code.claim-refused";
+    public const string ChangeRefusedEventName = "platform.record-code.change-refused";
+    public const string LockRefusedEventName = "platform.record-code.lock-refused";
+
+    /// <summary>
+    /// Table E — a claim, in the claim row's transaction. <c>EntityId</c> is the RECORD (the claim id is in the metadata and
+    /// the outbox key); the reason only for a typed code, the DL-1 ledger key only for a system code.
+    /// </summary>
+    public static Task<bool> EnqueueClaimedAsync(
+        ITransactionalAuditOutboxWriter writer,
+        IPlatformTransactionSession session,
+        RecordCodeClaim claim,
+        string callerService,
+        string? allocationIdempotencyKey,
+        CancellationToken cancellationToken)
+    {
+        ArgumentNullException.ThrowIfNull(writer);
+        ArgumentNullException.ThrowIfNull(claim);
+        var metadata = new Dictionary<string, object?>
+        {
+            ["EventName"] = ClaimedEventName,
+            ["RecordType"] = claim.RecordType,
+            ["ClaimId"] = claim.Id.ToString("D")
+        };
+        if (claim.Origin == RecordCodeClaimOrigin.Manual)
+        {
+            metadata["Reason"] = claim.Reason;
+        }
+        else
+        {
+            metadata["AllocationIdempotencyKey"] = allocationIdempotencyKey;
+        }
+
+        return writer.TryEnqueueAsync(session, new AuditOutboxWriteRequest
+        {
+            TenantId = claim.TenantId,
+            CorrelationId = CorrelationOf(claim.CorrelationId),
+            IdempotencyKey = $"record-code:claimed:{claim.Id:N}",
+            RequestType = ClaimRequestType,
+            Operation = AuditOperation.Create,
+            EntityType = ClaimEntityType,
+            EntityId = claim.RecordId,
+            Intent = new TransactionOwnedAuditIntent
+            {
+                Category = AuditCategory.PlatformConfiguration,
+                TargetTenantId = claim.TenantId,
+                SourceService = callerService,
+                SourceModule = SourceModule,
+                AfterState = new Dictionary<string, object?>
+                {
+                    ["Code"] = claim.Code,
+                    ["Origin"] = claim.Origin.ToString(),
+                    ["Status"] = RecordCodeClaimStatus.Active.ToString(),
+                    ["RecordType"] = claim.RecordType,
+                    ["RecordId"] = claim.RecordId.ToString("D")
+                },
+                Metadata = metadata
+            }
+        }, cancellationToken);
+    }
+
+    /// <summary>
+    /// Table F — a reasoned change, in the retirement's and the new row's transaction: old code, new code, reason, person
+    /// (the door's actor), time (the door's <c>OccurredAtUtc</c>) on one row (RCS-001 §2).
+    /// </summary>
+    public static Task<bool> EnqueueChangedAsync(
+        ITransactionalAuditOutboxWriter writer,
+        IPlatformTransactionSession session,
+        RecordCodeClaim retired,
+        RecordCodeClaim replacement,
+        string callerService,
+        CancellationToken cancellationToken)
+    {
+        ArgumentNullException.ThrowIfNull(writer);
+        ArgumentNullException.ThrowIfNull(retired);
+        ArgumentNullException.ThrowIfNull(replacement);
+        return writer.TryEnqueueAsync(session, new AuditOutboxWriteRequest
+        {
+            TenantId = replacement.TenantId,
+            CorrelationId = CorrelationOf(replacement.CorrelationId),
+            IdempotencyKey = $"record-code:changed:{replacement.Id:N}",
+            RequestType = ChangeRequestType,
+            Operation = AuditOperation.Update,
+            EntityType = ClaimEntityType,
+            EntityId = replacement.RecordId,
+            Intent = new TransactionOwnedAuditIntent
+            {
+                Category = AuditCategory.PlatformConfiguration,
+                TargetTenantId = replacement.TenantId,
+                SourceService = callerService,
+                SourceModule = SourceModule,
+                BeforeState = new Dictionary<string, object?> { ["Code"] = retired.Code },
+                AfterState = new Dictionary<string, object?> { ["Code"] = replacement.Code },
+                Metadata = new Dictionary<string, object?>
+                {
+                    ["EventName"] = ChangedEventName,
+                    ["RecordType"] = replacement.RecordType,
+                    ["Reason"] = replacement.Reason,
+                    ["RetiredClaimId"] = retired.Id.ToString("D"),
+                    ["NewClaimId"] = replacement.Id.ToString("D")
+                }
+            }
+        }, cancellationToken);
+    }
+
+    /// <summary>Table G — the usage lock, only when this transaction wrote it (an already-locked row writes nothing).</summary>
+    public static Task<bool> EnqueueLockedAsync(
+        ITransactionalAuditOutboxWriter writer,
+        IPlatformTransactionSession session,
+        RecordCodeClaim claim,
+        DateTime lockedAtUtc,
+        string callerService,
+        CancellationToken cancellationToken)
+    {
+        ArgumentNullException.ThrowIfNull(writer);
+        ArgumentNullException.ThrowIfNull(claim);
+        return writer.TryEnqueueAsync(session, new AuditOutboxWriteRequest
+        {
+            TenantId = claim.TenantId,
+            CorrelationId = CorrelationOf(claim.CorrelationId),
+            IdempotencyKey = $"record-code:locked:{claim.Id:N}",
+            RequestType = LockRequestType,
+            Operation = AuditOperation.Update,
+            EntityType = ClaimEntityType,
+            EntityId = claim.RecordId,
+            Intent = new TransactionOwnedAuditIntent
+            {
+                Category = AuditCategory.PlatformConfiguration,
+                TargetTenantId = claim.TenantId,
+                SourceService = callerService,
+                SourceModule = SourceModule,
+                BeforeState = new Dictionary<string, object?> { ["LockedAtUtc"] = null },
+                AfterState = new Dictionary<string, object?> { ["LockedAtUtc"] = Iso(lockedAtUtc) },
+                Metadata = new Dictionary<string, object?>
+                {
+                    ["EventName"] = LockedEventName,
+                    ["RecordType"] = claim.RecordType,
+                    ["Code"] = claim.Code
+                }
+            }
+        }, cancellationToken);
+    }
+
+    /// <summary>
+    /// Table H — a refused claim, change or lock, in its OWN short transaction; never the reason text. <c>RecordType</c> only
+    /// once step 2 passed, <c>AttemptedCode</c> only once step 11 passed (the normalised code).
+    /// </summary>
+    public static Task<bool> EnqueueAssignmentRefusalAsync(
+        ITransactionalAuditRefusalWriter writer,
+        IPlatformTransactionExecutor transactions,
+        RecordCodeAssignmentRefusal refusal,
+        CancellationToken cancellationToken)
+    {
+        ArgumentNullException.ThrowIfNull(writer);
+        ArgumentNullException.ThrowIfNull(transactions);
+        ArgumentNullException.ThrowIfNull(refusal);
+        var metadata = new Dictionary<string, object?>
+        {
+            ["EventName"] = refusal.RequestType switch
+            {
+                ChangeRequestType => ChangeRefusedEventName,
+                LockRequestType => LockRefusedEventName,
+                _ => ClaimRefusedEventName
+            },
+            ["ReasonCode"] = refusal.ReasonCode,
+            ["EvaluationStep"] = refusal.EvaluationStep
+        };
+        if (refusal.RecordType is not null)
+        {
+            metadata["RecordType"] = refusal.RecordType;
+        }
+
+        if (refusal.AttemptedCode is not null)
+        {
+            metadata["AttemptedCode"] = refusal.AttemptedCode;
+        }
+
+        var request = new AuditOutboxWriteRequest
+        {
+            TenantId = refusal.RecordTenantId,
+            CorrelationId = CorrelationOf(refusal.CorrelationId),
+            IdempotencyKey = $"record-code:assignment-refused:{Guid.NewGuid():N}",
+            RequestType = refusal.RequestType,
+            Operation = refusal.Operation,
+            EntityType = ClaimEntityType,
+            EntityId = refusal.RecordId,
+            Intent = new TransactionOwnedAuditIntent
+            {
+                Category = AuditCategory.PlatformConfiguration,
+                TargetTenantId = refusal.TargetTenantId,
+                SourceService = refusal.SourceService,
+                SourceModule = SourceModule,
+                Metadata = metadata
+            }
+        };
+        return transactions.ExecuteAsync(
+            (session, token) => writer.TryEnqueueRefusalAsync(session, request, refusal.Outcome, token),
+            cancellationToken);
+    }
+
+    /// <summary>The command's correlation when it is a Guid; the door uses the request's own when one is in scope anyway.</summary>
+    private static Guid CorrelationOf(string? correlationId) =>
+        Guid.TryParse(correlationId, out var parsed) && parsed != Guid.Empty ? parsed : Guid.NewGuid();
+
     private static string? Iso(DateTime? value) =>
         value is { } utc ? DateTime.SpecifyKind(utc, DateTimeKind.Utc).ToString("O", CultureInfo.InvariantCulture) : null;
 }
@@ -234,3 +449,22 @@ public sealed record RecordCodeAllocationRefusal(
     int EvaluationStep,
     AllocateRecordCodeRequest? Body,
     string? Prefix);
+
+/// <summary>
+/// MOD-0040-FU02 DL-3 — one refused claim, change or lock as Table H records it. <see cref="RecordTenantId"/> is where the row is
+/// filed (the token tenant; the platform audit tenant when the tenant record is absent); <see cref="RecordId"/> is null for an
+/// empty record id; the reason text is never carried.
+/// </summary>
+public sealed record RecordCodeAssignmentRefusal(
+    Guid RecordTenantId,
+    Guid TargetTenantId,
+    string SourceService,
+    AuditOutcome Outcome,
+    string RequestType,
+    AuditOperation Operation,
+    string ReasonCode,
+    int EvaluationStep,
+    string? RecordType,
+    Guid? RecordId,
+    string? AttemptedCode,
+    string CorrelationId);

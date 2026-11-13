@@ -16,12 +16,16 @@ public static class RecordCodeFormat
     private static readonly Regex PrefixPattern = new(@"^[A-Z]{2,5}\z", RegexOptions.CultureInvariant);
     private static readonly Regex RecordTypePattern = new(@"^[A-Z]{3}\z", RegexOptions.CultureInvariant);
     private static readonly Regex CodePattern = new(@"^[A-Z]{2,5}-[A-Z]{3}-[0-9]{6,}\z", RegexOptions.CultureInvariant);
+    private static readonly Regex PlatformCodePattern = new(@"^[A-Z]{3}-[0-9]{6,}\z", RegexOptions.CultureInvariant);
 
     public static bool IsValidPrefix(string? value) => value is not null && PrefixPattern.IsMatch(value);
 
     public static bool IsValidRecordType(string? value) => value is not null && RecordTypePattern.IsMatch(value);
 
     public static bool IsValidCode(string? value) => value is not null && CodePattern.IsMatch(value);
+
+    /// <summary>DL-3 — a Platform-scope code, <c>{TYPE}-{COUNTER}</c> with no prefix (RCS-001 §5.3 <c>PLN-000001</c>).</summary>
+    public static bool IsValidPlatformCode(string? value) => value is not null && PlatformCodePattern.IsMatch(value);
 
     public static string Format(string prefix, string recordType, long sequence)
     {

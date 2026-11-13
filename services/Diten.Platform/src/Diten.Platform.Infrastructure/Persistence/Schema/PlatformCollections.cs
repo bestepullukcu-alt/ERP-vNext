@@ -130,6 +130,8 @@ public static class PlatformCollections
     public const string RecordCodeAllocations = "record_code_allocations";
     public const string RecordCodeCounters = "record_code_counters";
     public const string RecordCodeGroupPrefixes = "record_code_group_prefixes";
+    /// <summary>MOD-0040-FU02 DL-3 — the İKİSİ DE ownership ledger (claims, retirements, usage locks).</summary>
+    public const string RecordCodeClaims = "record_code_claims";
     public const string InterfaceActiveSnapshots = "platform_interface_active_snapshots";
     public const string InterfaceDefinitions = "platform_interface_definitions";
     public const string InterfaceDiscoveryBatches = "platform_interface_discovery_batches";

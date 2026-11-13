@@ -1,4 +1,5 @@
 using Diten.Platform.Domain.Entities.RecordCodes;
+using Diten.Platform.Domain.Enums.RecordCodes;
 using MongoDB.Driver;
 
 namespace Diten.Platform.Infrastructure.Persistence.Schema;
@@ -51,6 +52,28 @@ public static partial class PlatformSchemaManifest
                 new CreateIndexModel<RecordCodeGroupPrefix>(
                     Builders<RecordCodeGroupPrefix>.IndexKeys.Ascending(x => x.TenantId),
                     new CreateIndexOptions { Name = "ux_record_code_group_prefixes_tenant", Unique = true })
+            }),
+        // DL-3 §4.5 — the İKİSİ DE ownership ledger: a code is unique per (tenant, type) in EVERY status (a retired code is
+        // still taken), a record has one active code, and the history reads a record's rows in claim order.
+        Collection<RecordCodeClaim>(
+            SchemaProfile.RecordCodes,
+            PlatformCollections.RecordCodeClaims,
+            () => new[]
+            {
+                new CreateIndexModel<RecordCodeClaim>(
+                    Builders<RecordCodeClaim>.IndexKeys.Ascending(x => x.TenantId).Ascending(x => x.RecordType).Ascending(x => x.Code),
+                    new CreateIndexOptions { Name = "ux_record_code_claims_tenant_type_code", Unique = true }),
+                new CreateIndexModel<RecordCodeClaim>(
+                    Builders<RecordCodeClaim>.IndexKeys.Ascending(x => x.TenantId).Ascending(x => x.RecordType).Ascending(x => x.RecordId),
+                    new CreateIndexOptions<RecordCodeClaim>
+                    {
+                        Name = "ux_record_code_claims_tenant_type_record_active",
+                        Unique = true,
+                        PartialFilterExpression = Builders<RecordCodeClaim>.Filter.Eq(x => x.Status, RecordCodeClaimStatus.Active)
+                    }),
+                new CreateIndexModel<RecordCodeClaim>(
+                    Builders<RecordCodeClaim>.IndexKeys.Ascending(x => x.TenantId).Ascending(x => x.RecordType).Ascending(x => x.RecordId).Ascending(x => x.ClaimedAtUtc),
+                    new CreateIndexOptions { Name = "ix_record_code_claims_tenant_type_record_time" })
             })
     };
 }

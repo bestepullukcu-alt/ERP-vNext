@@ -1,5 +1,6 @@
 using System.Text.RegularExpressions;
 using System.Reflection;
+using Diten.Platform.API.Controllers;
 using Diten.Platform.API.Controllers.Platform;
 using Diten.Platform.API.Security;
 using Diten.Platform.Application.Features.Audit;
@@ -51,12 +52,13 @@ public sealed class RecordCodeTypeCatalogTests
             Assert.False(RecordCodeTypeCatalog.TryGet(type, out _), $"{type} is in the catalogue now ({slice}): remove it from RuleAheadOfCatalogue");
         }
 
+        // DL-3 (AC-62): TTY is the İKİSİ DE type the engine is measured with; every row's class is §3's class.
         var expected = automatic.Where(type => !RuleAheadOfCatalogue.ContainsKey(type))
-            .Select(type => type == NamedException.Rule ? NamedException.Catalog : type).Append("PLN")
+            .Select(type => type == NamedException.Rule ? NamedException.Catalog : type).Append("PLN").Append("TTY")
             .OrderBy(type => type, StringComparer.Ordinal).ToArray();
         Assert.Equal(expected, RecordCodeTypeCatalog.All.Select(d => d.RecordType).OrderBy(type => type, StringComparer.Ordinal).ToArray());
-        Assert.All(RecordCodeTypeCatalog.All.Where(d => d.RecordType != "PLN"), d => Assert.Equal("OTOMATİK", d.Class));
-        Assert.Equal("İKİSİ DE", Assert.Single(RecordCodeTypeCatalog.All, d => d.RecordType == "PLN").Class);
+        var classes = ClassesInTheRule();
+        Assert.All(RecordCodeTypeCatalog.All, d => Assert.Equal(classes[d.RecordType], d.Class));
     }
 
     [Theory]
@@ -65,7 +67,7 @@ public sealed class RecordCodeTypeCatalogTests
     [InlineData("GP")]
     [InlineData("UID")]
     [InlineData("IT")]
-    [InlineData("TTY")]
+    [InlineData("PFL")]
     [InlineData("PUT")]
     [InlineData("CTR")]
     [InlineData("XYZ")]
@@ -150,6 +152,52 @@ public sealed class RecordCodeTypeCatalogTests
         Assert.Equal(key, definition.RequiredPermission);
     }
 
+    // ── AC-62 (DL-3) ────────────────────────────────────────────────────────────────────────────────────────
+
+    [Fact]
+    public void AC62_tty_is_a_both_type_with_group_scope_and_only_the_in_process_caller()
+    {
+        var tty = Assert.Single(RecordCodeTypeCatalog.All, d => d.RecordType == "TTY");
+
+        Assert.Equal(("İKİSİ DE", "MOD-0024", InProcessCaller, "platform.tasks.task-types.manage"),
+            (tty.Class, tty.OwnerModule, tty.AllowedCaller, tty.RequiredPermission));
+        Assert.Equal([RecordCodePrefixScope.Group], tty.AllowedScopes);
+        Assert.DoesNotContain(TrustedRecordCodeCredentialAuthenticator.Consumers, c => c.RecordTypes.Contains("TTY"));
+    }
+
+    [Fact]
+    public void AC62_the_tty_permission_is_the_task_type_controller_key()
+    {
+        var keys = new[] { "CreateTaskType", "UpdateTaskType" }
+            .Select(name => Assert.Single(typeof(TasksController).GetMethods(BindingFlags.Public | BindingFlags.Instance), m => m.Name == name))
+            .Select(action => Assert.Single(action.GetCustomAttributes<HasPermissionAttribute>()).Permission)
+            .ToArray();
+
+        Assert.True(RecordCodeTypeCatalog.TryGet("TTY", out var tty));
+        Assert.All(keys, key => Assert.Equal(key, tty.RequiredPermission));
+    }
+
+    /// <summary>
+    /// Every catalogue row's class is the class of its §3 row, matched on the TYPE prefix column (r15, F-6). Two named exceptions:
+    /// AGR is §3's CTR row (K-7), PLN is the "Abonelik Planı" row matched by its name (§3 writes "(bkz. §5.3)" for the prefix).
+    /// A catalogue row that cannot be matched is red.
+    /// </summary>
+    [Fact]
+    public void AC62_every_catalogue_class_is_the_rule_s_class()
+    {
+        var classes = ClassesInTheRule();
+
+        foreach (var definition in RecordCodeTypeCatalog.All)
+        {
+            Assert.True(classes.TryGetValue(definition.RecordType, out var ruleClass), $"{definition.RecordType} has no §3 row");
+            Assert.Equal(ruleClass, definition.Class);
+        }
+
+        Assert.Equal("İKİSİ DE", classes["TTY"]);
+        Assert.Equal("İKİSİ DE", classes["PLN"]);
+        Assert.Equal("OTOMATİK", classes["AGR"]);
+    }
+
     [Fact]
     public void AC40_every_mapped_service_name_is_in_the_door_s_closed_set_with_the_Platform_itself()
     {
@@ -157,6 +205,40 @@ public sealed class RecordCodeTypeCatalogTests
         Assert.All(TrustedRecordCodeCredentialAuthenticator.Consumers,
             consumer => Assert.Contains(consumer.SourceService, TransactionOwnedAuditSourceServices.Names));
         Assert.Equal(TrustedRecordCodeCredentialAuthenticator.Consumers.Count + 1, TransactionOwnedAuditSourceServices.Names.Count);
+    }
+
+    /// <summary>§3's class per catalogue type: the TYPE prefix column, AGR for §3's CTR (K-7), PLN for "Abonelik Planı".</summary>
+    private static Dictionary<string, string> ClassesInTheRule()
+    {
+        var classes = new Dictionary<string, string>(StringComparer.Ordinal);
+        foreach (var cells in RuleRows())
+        {
+            var ruleClass = cells[2].StartsWith("İKİSİ DE", StringComparison.Ordinal) ? "İKİSİ DE" : cells[2];
+            if (cells[1] == "Abonelik Planı")
+            {
+                classes["PLN"] = ruleClass;
+                continue;
+            }
+
+            foreach (Match prefix in Regex.Matches(cells[3], "`([A-Z]+)`"))
+            {
+                var type = prefix.Groups[1].Value == NamedException.Rule ? NamedException.Catalog : prefix.Groups[1].Value;
+                classes[type] = ruleClass;
+            }
+        }
+
+        return classes;
+    }
+
+    private static IEnumerable<string[]> RuleRows()
+    {
+        var rule = File.ReadAllLines(Path.Combine(RepoPaths.Root(), ".antigravity", "rules", "record-coding-standard.md"));
+        var start = Array.FindIndex(rule, line => line.StartsWith("## 3.", StringComparison.Ordinal));
+        var end = Array.FindIndex(rule, start + 1, line => line.StartsWith("## ", StringComparison.Ordinal));
+        return rule[start..end]
+            .Where(line => line.StartsWith('|'))
+            .Select(line => line.Split('|').Select(cell => cell.Trim()).ToArray())
+            .Where(cells => cells.Length > 4 && cells[2] is not ("Sınıf" or "---"));
     }
 
     private static string[] AutomaticTypesInTheRule()

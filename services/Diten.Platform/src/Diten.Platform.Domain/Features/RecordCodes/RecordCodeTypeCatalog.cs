@@ -4,13 +4,16 @@ namespace Diten.Platform.Domain.Features.RecordCodes;
 
 /// <summary>
 /// MOD-0040-FU02 §4.4 (K-12 b) — the record types the shared service issues: every AUTOMATIC row of RCS-001 §3 (with
-/// <c>AGR</c> in place of <c>CTR</c>, K-7) and <c>PLN</c> (§5.3). A test pins it to the rule file. Anything else — the
-/// KALSIN types, the İKİSİ DE types, the old <c>CTR</c>, WMS types not yet in §3 — is unknown (422).
+/// <c>AGR</c> in place of <c>CTR</c>, K-7), <c>PLN</c> (§5.3) and, from DL-3 (Q-8 A), <c>TTY</c> — the İKİSİ DE type the
+/// engine is measured with. A test pins every row and its class to the rule file. Anything else — the KALSIN types, the
+/// İKİSİ DE types no slice has bound yet (<c>PFL</c>, <c>PRG</c>, <c>PRJ</c>, <c>INI</c>, <c>INV</c>), the old <c>CTR</c>,
+/// WMS types not yet in §3 — is unknown (422).
 ///
 /// <para><see cref="RecordCodeTypeDefinition.AllowedCaller"/> is the audit source-service name of the only consumer that
 /// may ask for the type. <c>ORG</c> / <c>POS</c> (DL-2, A-8 = LegalEntity, K-15) are asked for by <c>Diten.Platform</c>
 /// itself through the in-process port only: no HTTP credential binding carries them, so the internal endpoint still
-/// answers 403 (contract 1.0.0 §6). <c>PLN</c> has no caller (403) until DL-4.</para>
+/// answers 403 (contract 1.0.0 §6). <c>PLN</c> has no caller (403) until DL-4. <c>TTY</c> (DL-3, Group only) is asked for by
+/// <c>Diten.Platform</c> through the İKİSİ DE engine's in-process port only; over HTTP it is 403 as well.</para>
 /// </summary>
 public static class RecordCodeTypeCatalog
 {
@@ -38,7 +41,9 @@ public static class RecordCodeTypeCatalog
         new("BAC", "Banka Hesabı", "OTOMATİK", "MOD-0289", [RecordCodePrefixScope.LegalEntity, RecordCodePrefixScope.Group], Mdm,
             "mdm.bank-accounts.create"),
         new("AGR", "Sözleşme", "OTOMATİK", "MOD-0217", [RecordCodePrefixScope.LegalEntity], Mdm, "mdm.contracts.create"),
-        new("PLN", "Abonelik Planı", "İKİSİ DE", "Platform", [RecordCodePrefixScope.Platform], null, null)
+        new("PLN", "Abonelik Planı", "İKİSİ DE", "Platform", [RecordCodePrefixScope.Platform], null, null),
+        new("TTY", "Görev Türü", "İKİSİ DE", "MOD-0024", [RecordCodePrefixScope.Group], Platform,
+            "platform.tasks.task-types.manage")
     ];
 
     private static readonly IReadOnlyDictionary<string, RecordCodeTypeDefinition> ByType =

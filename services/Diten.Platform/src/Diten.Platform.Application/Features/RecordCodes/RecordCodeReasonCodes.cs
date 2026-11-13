@@ -32,4 +32,16 @@ public static class RecordCodeReasonCodes
     public const string SystemAssigned = "RECORD_CODE_SYSTEM_ASSIGNED";
     public const string Immutable = "RECORD_CODE_IMMUTABLE";
     public const string Collision = "RECORD_CODE_COLLISION";
+
+    // DL-3 — the İKİSİ DE engine's answers (pack §3); never produced by the internal endpoint. RECORD_CODE_IMMUTABLE above
+    // is reused for an OTOMATİK type.
+    public const string ManualFormatInvalid = "RECORD_CODE_MANUAL_FORMAT_INVALID";
+    public const string PatternReserved = "RECORD_CODE_PATTERN_RESERVED";
+    public const string ReasonRequired = "RECORD_CODE_REASON_REQUIRED";
+    public const string Unchanged = "RECORD_CODE_UNCHANGED";
+    public const string NotAssigned = "RECORD_CODE_NOT_ASSIGNED";
+    public const string Taken = "RECORD_CODE_TAKEN";
+    public const string AlreadyAssigned = "RECORD_CODE_ALREADY_ASSIGNED";
+    public const string Conflict = "RECORD_CODE_CONFLICT";
+    public const string Locked = "RECORD_CODE_LOCKED";
 }
