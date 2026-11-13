@@ -277,6 +277,66 @@ public sealed class BarcodeDeviceTests : IClassFixture<BarcodeApiFactory>
         Assert.Empty(s.CentralRows("PairScanDeviceCommand"));
     }
 
+    // ── CT FIX-01 D-1, D-2 ────────────────────────────────────────────────────────────────────────────────
+
+    private static string? CacheControl(HttpResponseMessage response) => response.Headers.CacheControl?.ToString();
+
+    [Fact]
+    public async Task FIX01_an_answer_that_carries_the_key_or_the_pairing_code_is_marked_no_store()
+    {
+        var s = new BarcodeScenario(_factory);
+        var installation = s.NewInstallationId();
+
+        // Direct registration: the key
+        var directKey = BarcodeScenario.NewKey();
+        var directBody = s.DeviceBody();
+        using var direct = await s.Post(Devices, directBody, directKey, token: s.Worker);
+        Assert.Equal(201, (int)direct.StatusCode);
+        Assert.Equal("no-store", CacheControl(direct));
+        // its replay carries no secret — and is not marked
+        using var replay = await s.Post(Devices, directBody, directKey, token: s.Worker);
+        Assert.NotEqual("no-store", CacheControl(replay));
+
+        // Web registration: the pairing code and its QR
+        using var web = await s.Post(Devices, s.DeviceBody(installationId: installation, keyDelivery: "Pairing"));
+        Assert.Equal("no-store", CacheControl(web));
+        var registered = JsonDocument.Parse(await web.Content.ReadAsStringAsync()).RootElement;
+        var deviceId = registered.GetProperty("device").GetProperty("deviceId").GetString()!;
+
+        // pairing: the key
+        using var paired = await Pair(s, registered.GetProperty("pairing").GetProperty("code").GetString()!, installation);
+        Assert.Equal(200, (int)paired.StatusCode);
+        Assert.Equal("no-store", CacheControl(paired));
+
+        // approval carries no secret; re-activation carries a new pairing code
+        using var approved = await s.Post($"{Devices}/{deviceId}/activate", [], ifMatch: BarcodeScenario.ETag(registered.GetProperty("device")));
+        Assert.Equal(200, (int)approved.StatusCode);
+        Assert.NotEqual("no-store", CacheControl(approved));
+        var blocked = await BarcodeScenario.Expect(s.Post($"{Devices}/{deviceId}/deactivate", new() { ["reason"] = BarcodeScenario.Reason },
+            ifMatch: BarcodeScenario.ETag(await s.DeviceAsync(deviceId))), 200);
+        using var reactivated = await s.Post($"{Devices}/{deviceId}/activate", new() { ["reason"] = BarcodeScenario.Reason }, ifMatch: BarcodeScenario.ETag(blocked.GetProperty("device")));
+        Assert.Equal(200, (int)reactivated.StatusCode);
+        Assert.Equal("no-store", CacheControl(reactivated));
+    }
+
+    [Fact]
+    public async Task FIX01_a_record_marked_deleted_is_not_read()
+    {
+        var s = new BarcodeScenario(_factory);
+        var device = await s.ActiveDeviceAsync();
+        var kept = await s.ActiveDeviceAsync();
+        Assert.Equal(2, (await BarcodeScenario.Expect(s.GetAsync(Devices), 200)).GetProperty("total").GetInt64());
+
+        // no code path of MOD-0182 deletes; a document marked deleted by an operator is nonetheless invisible to every read
+        _factory.Collection(BarcodeCollections.Devices).UpdateOne(new BsonDocument("_id", device.Id), new BsonDocument("$set", new BsonDocument("IsDeleted", true)));
+
+        Assert.Equal("BARCODE_DEVICE_NOT_FOUND", await BarcodeScenario.ErrorCode(s.GetAsync($"{Devices}/{device.Id}"), 404));
+        var list = await BarcodeScenario.Expect(s.GetAsync(Devices), 200);
+        Assert.Equal(kept.Id, Assert.Single(list.GetProperty("items").EnumerateArray()).GetProperty("deviceId").GetString());
+        // its key identifies nothing any more
+        Assert.Equal("BARCODE_DEVICE_KEY_INVALID", await BarcodeScenario.ErrorCode(Heartbeat(s, device), 403));
+    }
+
     // ── AC-3: state machine ───────────────────────────────────────────────────────────────────────────────
 
     [Fact]

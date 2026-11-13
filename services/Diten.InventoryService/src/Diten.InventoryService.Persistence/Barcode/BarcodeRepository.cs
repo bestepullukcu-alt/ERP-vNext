@@ -44,7 +44,8 @@ public sealed class BarcodeRepository : IBarcodeRepository
     }
 
     private FilterDefinition<T> Company<T>() where T : EntityBase
-        => Builders<T>.Filter.Eq(x => x.TenantId, _tenantId) & Builders<T>.Filter.Eq(x => x.LegalEntityId, _legalEntityId);
+        => Builders<T>.Filter.Eq(x => x.TenantId, _tenantId) & Builders<T>.Filter.Eq(x => x.LegalEntityId, _legalEntityId)
+           & Builders<T>.Filter.Eq(x => x.IsDeleted, false);
 
     private void Stamp(EntityBase entity)
     {
@@ -231,13 +232,20 @@ public sealed class BarcodeRepository : IBarcodeRepository
     public Task<SupervisorPin?> FindPinAsync(Guid userId, CancellationToken cancellationToken = default)
         => ReadAsync(async () => (SupervisorPin?)await _pins.Find(PinOf(userId)).FirstOrDefaultAsync(cancellationToken));
 
-    public Task<int> IncrementPinFailuresAsync(Guid userId, CancellationToken cancellationToken = default)
+    /// <summary>Not locked at <paramref name="now"/>: no lock was ever set, or the lock has passed.</summary>
+    private static FilterDefinition<SupervisorPin> Unlocked(DateTimeOffset now)
+        => Builders<SupervisorPin>.Filter.Eq(x => x.LockedUntil, null) | Builders<SupervisorPin>.Filter.Lte(x => x.LockedUntil, now);
+
+    public Task<int?> ReservePinAttemptAsync(Guid userId, int maxAttempts, DateTimeOffset now, CancellationToken cancellationToken = default)
         => ReadAsync(async () =>
         {
-            // atomic $inc — no read-then-write, so N concurrent wrong tries raise the counter by exactly N (pack §8.5, AC-18)
-            var after = await _pins.FindOneAndUpdateAsync(PinOf(userId), Builders<SupervisorPin>.Update.Inc(x => x.FailedAttempts, 1),
+            // ONE conditional atomic $inc — the filter is the gate: not locked AND a try is left. No read-then-write, so N concurrent
+            // requests reserve at most maxAttempts tries and each reserved try has its own number (pack §8.5, AC-18; CT FIX-01 O-1).
+            var after = await _pins.FindOneAndUpdateAsync(
+                PinOf(userId) & Unlocked(now) & Builders<SupervisorPin>.Filter.Lt(x => x.FailedAttempts, maxAttempts),
+                Builders<SupervisorPin>.Update.Inc(x => x.FailedAttempts, 1),
                 new FindOneAndUpdateOptions<SupervisorPin> { ReturnDocument = ReturnDocument.After }, cancellationToken);
-            return after?.FailedAttempts ?? 0;
+            return after?.FailedAttempts;
         });
 
     public Task<bool> LockPinAsync(Guid userId, int maxAttempts, DateTimeOffset lockedUntil, CancellationToken cancellationToken = default)
@@ -246,13 +254,6 @@ public sealed class BarcodeRepository : IBarcodeRepository
             var result = await _pins.UpdateOneAsync(PinOf(userId) & Builders<SupervisorPin>.Filter.Gte(x => x.FailedAttempts, maxAttempts),
                 Builders<SupervisorPin>.Update.Set(x => x.LockedUntil, lockedUntil).Set(x => x.FailedAttempts, 0), cancellationToken: cancellationToken);
             return result.ModifiedCount == 1;
-        });
-
-    public Task ResetPinFailuresAsync(Guid userId, CancellationToken cancellationToken = default)
-        => ReadAsync(async () =>
-        {
-            await _pins.UpdateOneAsync(PinOf(userId), Builders<SupervisorPin>.Update.Set(x => x.FailedAttempts, 0), cancellationToken: cancellationToken);
-            return true;
         });
 
     // ── setting and command idempotency ───────────────────────────────────────────────────────────────────
@@ -357,6 +358,13 @@ public sealed class BarcodeRepository : IBarcodeRepository
         {
             owner.Stamp(scanOverride);
             return owner._overrides.InsertOneAsync(session, scanOverride, cancellationToken: cancellationToken);
+        }
+
+        public async Task<bool> ClearPinAttemptsIfUnlockedAsync(Guid userId, DateTimeOffset now, CancellationToken cancellationToken = default)
+        {
+            var result = await owner._pins.UpdateOneAsync(session, owner.PinOf(userId) & Unlocked(now),
+                Builders<SupervisorPin>.Update.Set(x => x.FailedAttempts, 0), cancellationToken: cancellationToken);
+            return result.MatchedCount == 1;
         }
 
         public async Task SavePinAsync(SupervisorPin pin, CancellationToken cancellationToken = default)

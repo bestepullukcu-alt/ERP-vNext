@@ -201,6 +201,36 @@ public sealed class BarcodeArchitectureTests
         }
     }
 
+    // ── CT FIX-01: a record that carries a secret never prints it ────────────────────────────────────────
+
+    [Fact]
+    public void FIX01_no_record_prints_a_pin_a_device_key_or_a_pairing_code()
+    {
+        const string secret = "S3CR3T-VALUE-0182";
+        var credentials = new DeviceCredentials(Guid.NewGuid().ToString("D"), secret);
+        var pairing = new Application.Features.ScanDevices.ScanDevicePairingDto(secret, secret, "2026-11-13T00:00:00.000Z");
+        var overrideInput = new Application.Features.BarcodeScans.OverrideScanInput(Guid.NewGuid(), secret, "not");
+        object[] carriers =
+        [
+            new Application.Features.BarcodeScans.Commands.SetSupervisorPinCommand(secret, "key-12345678"),
+            new Application.Features.ScanDevices.Commands.PairScanDeviceCommand(secret, "installation-1", "key-12345678"),
+            credentials, pairing, overrideInput,
+            // … and the commands that CARRY one of them print it through the carrier's own ToString
+            new Application.Features.BarcodeScans.Commands.OverrideScanCommand(Guid.NewGuid(), credentials, overrideInput, null, "key-12345678"),
+            new Application.Features.BarcodeScans.Commands.RecordScanCommand(credentials, null, null, "key-12345678"),
+            new Application.Features.ScanDevices.Commands.RecordDeviceHeartbeatCommand(Guid.NewGuid(), credentials, null, null)
+        ];
+
+        Assert.All(carriers, carrier =>
+        {
+            var printed = carrier.ToString()!;
+            Assert.DoesNotContain(secret, printed, StringComparison.Ordinal);
+            Assert.Contains(carrier.GetType().Name, printed, StringComparison.Ordinal); // it still says what it is
+        });
+        // what is not secret is still printed
+        Assert.Contains("installation-1", carriers[1].ToString(), StringComparison.Ordinal);
+    }
+
     // ── AC-26 ────────────────────────────────────────────────────────────────────────────────────────────
 
     [Fact]

@@ -474,8 +474,8 @@ Diğer her geçiş (`Pending → Blocked`, `Active → Active`, `Blocked → Blo
 | `PRODUCT_NOT_VERIFIABLE` | **Warning** (bilgi) / **Rejected** | `Warning`: (01) okundu ama beklenen SKU'nun ana veride GTIN'i yok; `Rejected`: `Product` adımında okunan GS1 dizgesinde (01) **yok** (koli / palet etiketi) — asla `Accepted` değil |
 | `WRONG_LOCATION` | Warning (yalnız `Putaway`, öneri varken, bin 0178 kurallarından geçiyorsa) / Rejected | §6.3 |
 | `DIFFERENT_LOT` | **Rejected** | okunan lot bağlamın lotu değil — **her bağlamda `Rejected`, `overridable = false`** |
-| `LOT_EXPIRED` | Rejected | lotun kayıttaki SKT'si MOD-0176 gün sınırı kuralına göre geçmiş |
-| `LOT_RECALLED` | Rejected | lot geri çağırmada (MOD-0177) |
+| `LOT_EXPIRED` | Rejected (`Count`'ta **Warning**) | lotun kayıttaki SKT'si MOD-0176 gün sınırı kuralına göre geçmiş |
+| `LOT_RECALLED` | Rejected (`Count`'ta **Warning**) | lot geri çağırmada (MOD-0177) |
 | `LOT_DATA_MISMATCH` | Rejected | karekoddaki (17) SKT lot kaydındakiyle uyuşmuyor |
 | `SERIAL_DUPLICATE` | Warning | aynı oturumda aynı seri ikinci kez (ikinci okutma sayılmaz) |
 | `DEVICE_PENDING`, `DEVICE_BLOCKED`, `DEVICE_WRONG_WAREHOUSE` | Rejected | cihaz durumu / deposu (§4.1 okutma sırası 4) |
@@ -498,6 +498,9 @@ Diğer her geçiş (`Pending → Blocked`, `Active → Active`, `Blocked → Blo
   `PRODUCT_NOT_VERIFIABLE` (aşılamaz, bilgi). Düz (GS1 olmayan) dizge `Product` adımında → `UNKNOWN_BARCODE`; `Lot` adımında beklenen SKU içinde lot
   numarası; `Location` adımında depo içinde bin kodu tam eşleşmesi.
 - Lot çözülen her okutmada (`Query` hariç) sırayla: `LOT_RECALLED` → `LOT_EXPIRED` → `LOT_DATA_MISMATCH` → bağlam lotu (`DIFFERENT_LOT`).
+  **`Count` istisnası (sahip kararı 2026-11-13, CT FIX-01):** sayım rafta olanı sayar — `Count` bağlamında `LOT_EXPIRED` / `LOT_RECALLED`
+  **reddedilmez**; okutma alınır, `outcome = Warning`, aynı `reasonCode`, `overridable = false`; satırda yoksa `foundStock: true` de taşır.
+  Putaway / Pick / Pack'te ikisi de `Rejected` kalır.
 - **DL-3'te gelir (burada uygulanmaz — bilgi):** (c) yerleştirmede PIN aşımından sonra MOD-0178 onayında `deviationReason`'ı **sunucu**
   "Sorumlu onayı — {sorumlu}, {zaman}" olarak yazar, istemci değeri yok sayılır; (d) okutma ile onay arasındaki bağ
   `scanRef = scan-session:{sessionId}`'dir — bu önekli değer depo ayarından bağımsız oturum kapısında doğrulanır, öneksiz değer opaktır;
@@ -597,6 +600,17 @@ merkezi kayıt doğurmaz (yerel iz `ScanOverrideAttempt`). Kayıt PIN, anahtar, 
   DL-1'i bekletmez. Bu taslak ucu **eklemez**.
 - **ZXing.Net — CT kararı B-4 = A:** `Diten.InventoryService.Api` (çizici `Api/Barcode/PairingQrRenderer.cs`, portu
   `Application/Features/Barcode/Ports/IPairingQrRenderer.cs`) — paket §5 lafzından sapma, emsal PDFsharp.
+
+**CT kabulü FIX-01 (2026-11-13) ile gelenler:** (1) **sahip kararı** — `Count` bağlamında süresi geçmiş / geri çağrılmış lot reddedilmez, uyarıyla
+alınır (§6.2, §6.3); (2) anahtar ya da eşleştirme kodu / QR taşıyan cevaplar (`registerScanDevice`, `pairScanDevice`, yeniden etkinleştirme)
+`Cache-Control: no-store` başlığı taşır; replay cevabı (sır yok) taşımaz; (3) aşımda PIN denemesi PIN'e bakılmadan **önce** atomik olarak ayrılır
+(kilit yok VE sayaç < `pinMaxAttempts`); ayrılamayan istek değerlendirilmeden 423 alır — hak, uçuştaki isteklerce tüketilmişse kilit o anda kurulur;
+doğru PIN'de kilit aşım işleminin içinde yeniden doğrulanır (arada kilit kurulduysa 423, aşım yazılmaz). Kablo şekli değişmedi.
+
+**`skuName` anlamı — sahip kararı (Beste, 2026-11-13; kayıt `docs/records/decisions/2026-11/mvp5-wms-ct-owner-decisions-2026-11-13.md`):**
+`resolved.skuName` PRODUCT-MASTER **`getSku` `name`**'idir — SKU'ya özgü ad (tek değerli, dil yok); ürünün (`getProduct`) adı değildir. SKU adı
+yoksa üye **yazılmaz**. Aynı anlam MOD-0181-FU01 sayım satırında ve K-4 görevlerinde kullanılır. Okuma eklemelidir (XMC-001 X-1:
+`SkuReference.Name`, `ProductMasterHttpClient` `name`).
 
 **Mobil ekip akışı — `Count` bağlamı (CT bilgisi, 2026-11-13):** mobil "raf okut → ürün okut → sunucu satırı ya da bulunan stoğu söyler" akışını ve
 sayım girişinde `scanRef = scan-session:{sessionId}` gönderimini bekliyor.

@@ -162,7 +162,11 @@ public sealed record RecordScanInput(Guid? SessionId, Guid? WarehouseId, string?
     string? Step, bool HasManual, string? ManualReasonCode, string? ManualNote, string? CapturedAt);
 
 /// <summary>The override body as it arrived (draft §4.1 <c>overrideScan</c>).</summary>
-public sealed record OverrideScanInput(Guid? SupervisorUserId, string? Pin, string? Note);
+public sealed record OverrideScanInput(Guid? SupervisorUserId, string? Pin, string? Note)
+{
+    /// <summary>The PIN is never printed (CT FIX-01).</summary>
+    public override string ToString() => $"{nameof(OverrideScanInput)} {{ SupervisorUserId = {SupervisorUserId}, Pin = ***, Note = {Note} }}";
+}
 
 /// <summary>Stored scan records → wire.</summary>
 public static class BarcodeScanReads

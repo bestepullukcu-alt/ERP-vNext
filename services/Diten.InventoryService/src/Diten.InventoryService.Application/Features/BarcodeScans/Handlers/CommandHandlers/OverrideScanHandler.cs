@@ -84,26 +84,28 @@ public sealed class OverrideScanHandler : IRequestHandler<OverrideScanCommand, R
                 return Locked(pin.LockedUntil!.Value);
             }
 
-            // (10) the PIN
+            // (10) the PIN. A try is RESERVED first — atomically, against the record as it is NOW, not as it was read above: only while
+            // it is not locked and a try is left. So N concurrent requests get at most PinMaxAttempts evaluations (CT FIX-01 O-1).
+            var settings = await _repository.FindSettingsAsync(ct) ?? BarcodeSettingsRules.Defaults();
+            var reserved = await _repository.ReservePinAttemptAsync(supervisorId, settings.PinMaxAttempts, now, ct);
+            if (reserved is not { } failures)
+            {
+                // locked since the read above, or every try is taken by requests in flight: no evaluation — the lock stands (or is set now)
+                return await LockAsync(scan, device, pin, settings, settings.PinMaxAttempts, now, ct);
+            }
+
             if (!SupervisorPinHasher.Verify(pin, request.Override.Pin!))
             {
-                var settings = await _repository.FindSettingsAsync(ct) ?? BarcodeSettingsRules.Defaults();
-                var failures = await _repository.IncrementPinFailuresAsync(supervisorId, ct);
                 if (failures < settings.PinMaxAttempts)
                 {
                     await _repository.InsertAttemptAsync(Attempt(scan, device, pin, OverrideAttemptResult.PinInvalid, failures, null, now), ct);
                     return _support.Fail<ScanOverrideResultDto>(BarcodeErrorCodes.PinInvalid, 422);
                 }
 
-                var lockedUntil = now.AddMinutes(settings.PinLockMinutes);
-                if (!await _repository.LockPinAsync(supervisorId, settings.PinMaxAttempts, lockedUntil, ct))
-                    lockedUntil = (await _repository.FindPinAsync(supervisorId, ct))?.LockedUntil ?? lockedUntil; // a concurrent try set it
-                await _repository.InsertAttemptAsync(Attempt(scan, device, pin, OverrideAttemptResult.LockSet, failures, lockedUntil, now), ct);
-                return Locked(lockedUntil);
+                return await LockAsync(scan, device, pin, settings, failures, now, ct);
             }
 
             // (11) the override
-            await _repository.ResetPinFailuresAsync(supervisorId, ct);
             var scanOverride = new ScanOverride
             {
                 Id = Guid.NewGuid(),
@@ -127,12 +129,15 @@ public sealed class OverrideScanHandler : IRequestHandler<OverrideScanCommand, R
 
             try
             {
-                await _repository.InTransactionAsync(async (session, tx) =>
+                var outcome = await _repository.InTransactionAsync(async (session, tx) =>
                 {
+                    // the lock is verified AGAIN, in the override's own transaction: a lock set since the try was reserved refuses the write
+                    if (!await session.ClearPinAttemptsIfUnlockedAsync(supervisorId, now, tx)) return new BarcodeWriteOutcome(0, scan.Id);
                     await session.InsertOverrideAsync(scanOverride, tx);
                     await session.InsertRequestAsync(record, tx);
                     return new BarcodeWriteOutcome(1, scan.Id);
                 }, ct);
+                if (outcome.Affected == 0) return await LockAsync(scan, device, pin, settings, settings.PinMaxAttempts, now, ct);
             }
             catch (BarcodeDuplicateException ex)
             {
@@ -158,6 +163,20 @@ public sealed class OverrideScanHandler : IRequestHandler<OverrideScanCommand, R
         // the first answer; its message is produced again in the language of THIS request (CT decision 2026-11-13)
         var stored = BarcodeSupport.FromStored<ScanOverrideResultDto>(earlier.ResponseBody);
         return Response<ScanOverrideResultDto>.Success(stored with { Message = _support.Text("Scan.Overridden", stored.Override.SupervisorName) }, earlier.ResponseStatus);
+    }
+
+    /// <summary>
+    /// No try is left: the lock is set by ONE conditional write (it matches only while the counter stands at the limit) — or it already
+    /// stands. The try is trailed (<c>LockSet</c> when this request set the lock, <c>Locked</c> otherwise) and answered 423.
+    /// </summary>
+    private async Task<Response<ScanOverrideResultDto>> LockAsync(ScanEvent scan, ScanDevice device, SupervisorPin pin, Domain.Barcode.Entities.BarcodeSettings settings,
+        int failures, DateTimeOffset now, CancellationToken ct)
+    {
+        var lockedUntil = now.AddMinutes(settings.PinLockMinutes);
+        var set = await _repository.LockPinAsync(pin.UserId, settings.PinMaxAttempts, lockedUntil, ct);
+        if (!set) lockedUntil = (await _repository.FindPinAsync(pin.UserId, ct))?.LockedUntil ?? lockedUntil; // a concurrent try set it
+        await _repository.InsertAttemptAsync(Attempt(scan, device, pin, set ? OverrideAttemptResult.LockSet : OverrideAttemptResult.Locked, failures, lockedUntil, now), ct);
+        return Locked(lockedUntil);
     }
 
     /// <summary>423: the body says until when — and nothing about how many tries there were or are left.</summary>
