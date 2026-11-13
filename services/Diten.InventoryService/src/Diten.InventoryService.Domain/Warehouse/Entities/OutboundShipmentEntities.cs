@@ -202,6 +202,26 @@ public sealed class OutboundShortDispatchUnresolved
     public OutboundShortDispatchUnresolved Copy() => (OutboundShortDispatchUnresolved)MemberwiseClone();
 }
 
+/// <summary>
+/// MOD-0180 seam (pack §5.1 X-1, §8.6, §8.19; WMS-BUNDLE 1.2.0 <c>PickIssuance</c>) — how the outbound's pick tasks are opened. The member is
+/// ABSENT on an outbound whose tasks were opened at allocation (the warehouse was not wave managed — the behaviour before MOD-0180).
+/// <see cref="PickIssuanceState.Deferred"/>: state only. Issued by a wave release: <see cref="WaveId"/>, <see cref="WaveNumber"/>,
+/// <see cref="IssuedAtUtc"/>. Issued after wave management was switched off: <see cref="IssuedAtUtc"/> only. The outbound's cancel never
+/// touches it.
+/// </summary>
+public sealed class OutboundPickIssuance
+{
+    public PickIssuanceState State { get; set; }
+
+    public Guid? WaveId { get; set; }
+
+    public string? WaveNumber { get; set; }
+
+    public DateTimeOffset? IssuedAtUtc { get; set; }
+
+    public OutboundPickIssuance Copy() => (OutboundPickIssuance)MemberwiseClone();
+}
+
 /// <summary>§4.5 <c>OutboundShipment</c> (<c>wms_outbound_shipments</c>; the source of WAREHOUSE-OUTBOUND <c>OutboundShipment</c>).</summary>
 public sealed class OutboundShipment : EntityBase
 {
@@ -261,6 +281,9 @@ public sealed class OutboundShipment : EntityBase
     /// </summary>
     public int PickProgress { get; set; }
 
+    /// <summary>MOD-0180 seam (pack §5.1 X-1): null = the pick tasks were opened at allocation (the member is not stored then).</summary>
+    public OutboundPickIssuance? PickIssuance { get; set; }
+
     public Guid CreatedBy { get; set; }
 
     public string? CreatedByName { get; set; }
@@ -293,6 +316,7 @@ public sealed class OutboundShipment : EntityBase
         copy.AllocationFailure = AllocationFailure?.Copy();
         copy.Shipment = Shipment?.Copy();
         copy.ShortDispatchUnresolved = ShortDispatchUnresolved.Select(u => u.Copy()).ToList();
+        copy.PickIssuance = PickIssuance?.Copy();
         return copy;
     }
 }

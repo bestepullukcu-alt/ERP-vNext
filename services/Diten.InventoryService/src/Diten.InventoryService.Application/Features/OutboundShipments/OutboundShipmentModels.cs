@@ -97,7 +97,14 @@ public sealed record OutboundPickTaskDto(
     string PlannedQuantity,
     string ConfirmedQuantity,
     string? AssigneeUserId,
-    int Version);
+    int Version,
+    PutawayTasks.TaskWaveRefDto? Wave = null);
+
+/// <summary>
+/// WMS-BUNDLE 1.2.0 <c>PickIssuance</c> (MOD-0180 X-8). <c>Deferred</c>: the state only. Issued by a wave release: wave id + number + time.
+/// Issued after wave management was switched off: the time only.
+/// </summary>
+public sealed record PickIssuanceDto(string State, string? WaveId = null, string? WaveNumber = null, string? IssuedAtUtc = null);
 
 /// <summary><c>getOutboundShipmentView</c> / create / update answer (WMS draft §11): the outbound with allocations and pick tasks.</summary>
 public sealed record OutboundShipmentViewDto(
@@ -125,7 +132,8 @@ public sealed record OutboundShipmentViewDto(
     string? CancelReason = null,
     IReadOnlyList<ShortDispatchUnresolvedDto>? ShortDispatchUnresolved = null,
     string? CustomerRef = null,
-    string? CustomerAddressId = null);
+    string? CustomerAddressId = null,
+    PickIssuanceDto? PickIssuance = null);
 
 // ── DL-5 ─────────────────────────────────────────────────────────────────────────────────────────────────
 

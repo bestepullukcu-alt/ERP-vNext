@@ -18,6 +18,7 @@ public static class WavePlanningServiceCollectionExtensions
 {
     public static IServiceCollection AddWavePlanning(this IServiceCollection services)
     {
+        WaveSeamBsonMappings.Register(); // DL-2: the seam members are not stored while null (AC-18)
         services.TryAddSingleton(new WaveTime(TimeProvider.System));
         services.AddScoped<WaveSupport>();
         services.AddScoped<IWaveRepository, WaveRepository>();
