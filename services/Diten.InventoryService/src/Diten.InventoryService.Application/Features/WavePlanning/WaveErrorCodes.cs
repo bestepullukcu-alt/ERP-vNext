@@ -58,4 +58,7 @@ public static class WaveErrorCodes
     public const string ReleaseInProgress = "WAVE_RELEASE_IN_PROGRESS";
     public const string ReleaseOutcomeUnknown = "WAVE_RELEASE_OUTCOME_UNKNOWN";
     public const string NothingIssued = "WAVE_NOTHING_ISSUED";
+
+    /// <summary>Row code only (pack §8.17): a pending order failed for a reason of its own while wave management is off; the HTTP answer stays 200.</summary>
+    public const string PendingOrderError = "WAVE_PENDING_ORDER_ERROR";
 }

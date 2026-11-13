@@ -129,6 +129,21 @@ public sealed class WaveRepository : IWaveRepository
                                                  & Builders<WaveOrder>.Filter.Eq(x => x.State, WaveOrderState.Planned), cancellationToken: cancellationToken);
     }
 
+    public async Task<IReadOnlyList<Guid>> ReleasingOutboundIdsAsync(Guid warehouseId, CancellationToken cancellationToken = default)
+    {
+        var releasing = await _waves.Find(Company<Wave>() & Builders<Wave>.Filter.Eq(x => x.WarehouseId, warehouseId)
+                                          & Builders<Wave>.Filter.Eq(x => x.Status, WaveStatus.Releasing)).Project(x => x.Id).ToListAsync(cancellationToken);
+        if (releasing.Count == 0) return [];
+        return await _orders.Find(Company<WaveOrder>() & Builders<WaveOrder>.Filter.In(x => x.WaveId, releasing)
+                                  & Builders<WaveOrder>.Filter.Eq(x => x.Active, true)).Project(x => x.OutboundId).ToListAsync(cancellationToken);
+    }
+
+    public async Task<WaveEvent?> LastSettingsUpdateAsync(Guid settingsId, CancellationToken cancellationToken = default)
+        => await _events.Find(Company<WaveEvent>() & Builders<WaveEvent>.Filter.Eq(x => x.WaveId, settingsId)
+                              & Builders<WaveEvent>.Filter.Eq(x => x.Stream, WaveEventStream.Settings)
+                              & Builders<WaveEvent>.Filter.Eq(x => x.Kind, WaveEventKind.SettingsUpdated))
+            .SortByDescending(x => x.Seq).FirstOrDefaultAsync(cancellationToken);
+
     public async Task<WaveEventPage> EventsAsync(Guid streamId, WaveEventStream stream, int page, int pageSize, CancellationToken cancellationToken = default)
     {
         var filter = Company<WaveEvent>() & Builders<WaveEvent>.Filter.Eq(x => x.WaveId, streamId) & Builders<WaveEvent>.Filter.Eq(x => x.Stream, stream);
@@ -264,12 +279,67 @@ public sealed class WaveRepository : IWaveRepository
         {
             var f = Builders<WaveWarehouseSettings>.Filter;
             var filter = owner.Company<WaveWarehouseSettings>() & f.Eq(x => x.Id, settings.Id) & f.Eq(x => x.Version, expectedVersion);
+            // EventSeq is NOT written here: the stream's seq is taken from the stored record (TakeSettingsEventSeqAsync)
             var update = Builders<WaveWarehouseSettings>.Update.Set(x => x.WaveManaged, settings.WaveManaged).Set(x => x.TimeZoneId, settings.TimeZoneId)
                 .Set(x => x.RiskMinutesBeforeCutoff, settings.RiskMinutesBeforeCutoff).Set(x => x.RiskProgressPercent, settings.RiskProgressPercent)
-                .Set(x => x.PendingTaskMinutes, settings.PendingTaskMinutes).Set(x => x.EventSeq, settings.EventSeq).Set(x => x.UpdatedAt, settings.UpdatedAt)
+                .Set(x => x.PendingTaskMinutes, settings.PendingTaskMinutes).Set(x => x.UpdatedAt, settings.UpdatedAt)
                 .Set(x => x.Version, settings.Version);
             var result = await owner._settings.UpdateOneAsync(session, filter, update, cancellationToken: cancellationToken);
             return result.MatchedCount == 1;
+        }
+
+        public async Task<int> TakeSettingsEventSeqAsync(Guid settingsId, int count, CancellationToken cancellationToken = default)
+        {
+            var f = Builders<WaveWarehouseSettings>.Filter;
+            var after = await owner._settings.FindOneAndUpdateAsync(session, owner.Company<WaveWarehouseSettings>() & f.Eq(x => x.Id, settingsId),
+                Builders<WaveWarehouseSettings>.Update.Inc(x => x.EventSeq, count),
+                new FindOneAndUpdateOptions<WaveWarehouseSettings> { ReturnDocument = ReturnDocument.After }, cancellationToken);
+            return after?.EventSeq ?? throw new InvalidOperationException("The wave setting vanished inside its own transaction.");
+        }
+
+        public async Task<bool> PassClosedGateAsync(Guid warehouseId, CancellationToken cancellationToken = default)
+        {
+            var f = Builders<WaveWarehouseSettings>.Filter;
+            var filter = owner.Company<WaveWarehouseSettings>() & f.Eq(x => x.WarehouseId, warehouseId) & f.Eq(x => x.WaveManaged, false);
+            var result = await owner._settings.UpdateOneAsync(session, filter, Builders<WaveWarehouseSettings>.Update.Inc(x => x.GateSeq, 1),
+                cancellationToken: cancellationToken);
+            return result.MatchedCount == 1;
+        }
+
+        public async Task<WaveStuckWrite> ApplyStuckDeltaAsync(Guid settingsId, IReadOnlyList<WaveStuckOrder> entering, IReadOnlyCollection<Guid> leaving, int max,
+            CancellationToken cancellationToken = default)
+        {
+            var f = Builders<WaveWarehouseSettings>.Filter;
+            // read INSIDE the transaction: the delta is applied to the list as it is stored now, not as the round read it earlier
+            var current = await owner._settings.Find(session, owner.Company<WaveWarehouseSettings>() & f.Eq(x => x.Id, settingsId)).FirstOrDefaultAsync(cancellationToken);
+            if (current is null || current.WaveManaged) return new WaveStuckWrite(false, [], [], current?.PendingReleaseStuck.Count ?? 0);
+            var left = current.PendingReleaseStuck.Where(s => leaving.Contains(s.OutboundId)).ToList();
+            var list = current.PendingReleaseStuck.Where(s => !leaving.Contains(s.OutboundId)).ToList();
+            var entered = new List<WaveStuckOrder>();
+            foreach (var order in entering)
+            {
+                if (list.Count >= max) break;
+                if (list.Any(s => s.OutboundId == order.OutboundId)) continue;
+                list.Add(order);
+                entered.Add(order);
+            }
+
+            if (entered.Count == 0 && left.Count == 0) return new WaveStuckWrite(true, [], [], list.Count);
+            var written = await owner._settings.UpdateOneAsync(session,
+                owner.Company<WaveWarehouseSettings>() & f.Eq(x => x.Id, settingsId) & f.Eq(x => x.WaveManaged, false),
+                Builders<WaveWarehouseSettings>.Update.Set(x => x.PendingReleaseStuck, list), cancellationToken: cancellationToken);
+            return written.MatchedCount == 1 ? new WaveStuckWrite(true, entered, left, list.Count) : new WaveStuckWrite(false, [], [], current.PendingReleaseStuck.Count);
+        }
+
+        public async Task<IReadOnlyList<WaveStuckOrder>> ClearStuckAsync(Guid settingsId, CancellationToken cancellationToken = default)
+        {
+            var f = Builders<WaveWarehouseSettings>.Filter;
+            var filter = owner.Company<WaveWarehouseSettings>() & f.Eq(x => x.Id, settingsId);
+            var current = await owner._settings.Find(session, filter).FirstOrDefaultAsync(cancellationToken);
+            if (current is null || current.PendingReleaseStuck.Count == 0) return [];
+            await owner._settings.UpdateOneAsync(session, filter, Builders<WaveWarehouseSettings>.Update.Set(x => x.PendingReleaseStuck, new List<WaveStuckOrder>()),
+                cancellationToken: cancellationToken);
+            return current.PendingReleaseStuck;
         }
 
         public async Task PassGateAsync(Guid warehouseId, int expectedSettingsVersion, CancellationToken cancellationToken = default)

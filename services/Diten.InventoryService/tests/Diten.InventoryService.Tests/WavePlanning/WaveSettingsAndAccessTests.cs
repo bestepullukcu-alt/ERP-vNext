@@ -134,7 +134,10 @@ public sealed class WaveSettingsAndAccessTests(WaveApiFactory factory) : IClassF
         var offAgain = await Expect(s.PutSettingsAsync(s.SettingsBody(managed: false), ETag(tuned)), 200); // true → false is not refused (Y-1 = A)
 
         Assert.Equal(4, offAgain.GetProperty("version").GetInt32());
-        Assert.False(offAgain.TryGetProperty("pendingRelease", out _)); // DL-1: no pending-order round yet (DL-2)
+        // DL-2: the switch-off answer carries the first round's result — here nothing was pending
+        Assert.Equal((0, 0, 0L), (offAgain.GetProperty("pendingRelease").GetProperty("issuedCount").GetInt32(),
+            offAgain.GetProperty("pendingRelease").GetProperty("failed").GetArrayLength(), offAgain.GetProperty("pendingRelease").GetProperty("remainingCount").GetInt64()));
+        Assert.False(offAgain.GetProperty("pendingRelease").TryGetProperty("stopReason", out _));
         Assert.Equal("WAVE_CONFLICT", await ErrorCode(s.PutSettingsAsync(s.SettingsBody(), ETag(on)), 409));         // stale
         Assert.Equal("WAVE_CONFLICT", await ErrorCode(s.PutSettingsAsync(s.SettingsBody(), "W/\"0\""), 409));        // the record exists now
         var record = s.Stored(WaveCollections.Settings).Single();

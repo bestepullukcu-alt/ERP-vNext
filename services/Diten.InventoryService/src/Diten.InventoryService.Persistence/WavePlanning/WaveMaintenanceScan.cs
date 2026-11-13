@@ -13,8 +13,37 @@ namespace Diten.InventoryService.Persistence.WavePlanning;
 public sealed class WaveMaintenanceScan : IWaveMaintenanceScan
 {
     private readonly IMongoCollection<Wave> _waves;
+    private readonly IMongoCollection<WaveWarehouseSettings> _settings;
+    private readonly IMongoCollection<WaveEvent> _events;
 
-    public WaveMaintenanceScan(IMongoDatabase database) => _waves = database.GetCollection<Wave>(WaveCollections.Waves);
+    public WaveMaintenanceScan(IMongoDatabase database)
+    {
+        _waves = database.GetCollection<Wave>(WaveCollections.Waves);
+        _settings = database.GetCollection<WaveWarehouseSettings>(WaveCollections.Settings);
+        _events = database.GetCollection<WaveEvent>(WaveCollections.Events);
+    }
+
+    public async Task<IReadOnlyList<WaveClosedWarehouseRow>> ClosedWarehousesAsync(IReadOnlyCollection<Guid>? onlyTenants = null,
+        CancellationToken cancellationToken = default)
+    {
+        var f = Builders<WaveWarehouseSettings>.Filter;
+        var filter = f.Eq(x => x.WaveManaged, false);
+        if (onlyTenants is not null) filter = f.In(x => x.TenantId, onlyTenants.Select(t => (Guid?)t)) & filter;
+        var closed = await _settings.Find(filter)
+            .Sort(Builders<WaveWarehouseSettings>.Sort.Ascending(x => x.TenantId).Ascending(x => x.LegalEntityId).Ascending(x => x.WarehouseId))
+            .ToListAsync(cancellationToken);
+        var rows = new List<WaveClosedWarehouseRow>(closed.Count);
+        foreach (var s in closed.Where(s => s.TenantId is not null && s.LegalEntityId is not null))
+        {
+            // the round acts for the user who switched wave management off: the actor of the setting's last SettingsUpdated row
+            var e = Builders<WaveEvent>.Filter;
+            var last = await _events.Find(e.Eq(x => x.TenantId, s.TenantId) & e.Eq(x => x.WaveId, s.Id) & e.Eq(x => x.Stream, WaveEventStream.Settings)
+                                          & e.Eq(x => x.Kind, WaveEventKind.SettingsUpdated)).SortByDescending(x => x.Seq).FirstOrDefaultAsync(cancellationToken);
+            if (last?.ActorUserId is { } actor) rows.Add(new WaveClosedWarehouseRow(s.WarehouseId, s.TenantId!.Value, s.LegalEntityId!.Value, s.Id, actor));
+        }
+
+        return rows;
+    }
 
     public async Task<IReadOnlyList<WaveMaintenanceRow>> ExpiredReleasesAsync(DateTimeOffset now, int limit, IReadOnlyCollection<Guid>? onlyTenants = null,
         CancellationToken cancellationToken = default)

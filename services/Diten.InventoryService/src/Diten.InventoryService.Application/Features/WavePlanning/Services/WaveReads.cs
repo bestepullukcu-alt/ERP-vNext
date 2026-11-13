@@ -104,8 +104,10 @@ public static class WaveReads
         => o.Status == WaveRules.EligibleOutboundStatus && o.PickIssuanceState == WaveRules.DeferredPickIssuance;
 
     /// <summary>The setting as stored, or — no record — the defaults with version 0 (draft §3.4).</summary>
-    public static WaveWarehouseSettingsDto Settings(Guid warehouseId, WaveWarehouseSettings? s, long deferredOrderCount, long releasingOrderCount) => new()
+    public static WaveWarehouseSettingsDto Settings(Guid warehouseId, WaveWarehouseSettings? s, long deferredOrderCount, long releasingOrderCount,
+        WavePendingReleaseDto? pendingRelease = null) => new()
     {
+        PendingRelease = pendingRelease,
         WarehouseId = warehouseId.ToString("D"),
         WaveManaged = s?.WaveManaged ?? false,
         TimeZoneId = s?.TimeZoneId,
@@ -114,7 +116,8 @@ public static class WaveReads
         PendingTaskMinutes = s?.PendingTaskMinutes ?? WaveRules.DefaultPendingTaskMinutes,
         DeferredOrderCount = deferredOrderCount,
         ReleasingOrderCount = releasingOrderCount,
-        StuckOrders = [],
+        StuckOrders = (s?.PendingReleaseStuck ?? []).Select(x => new WaveStuckOrderDto(x.OutboundId.ToString("D"), x.OutboundNumber, x.Code,
+            WaveSupport.Wire(x.FirstFailedAtUtc))).ToList(),
         Version = s?.Version ?? 0
     };
 }

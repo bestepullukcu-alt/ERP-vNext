@@ -420,9 +420,9 @@ public sealed class WaveReleaseTests : IClassFixture<WaveApiFactory>
         Assert.Equal((422, "WAVE_SETTINGS_REQUIRED"), (answer.Status, WaveSeam.Code(answer)));
         var stored = s.StoredWave(wave);
         Assert.Equal("Draft", stored["Status"].AsString);
-        Assert.Equal(wave.GetProperty("version").GetInt32(), stored["Version"].AsInt32);
         Assert.Empty(Plan(stored));
-        Assert.DoesNotContain("ReleaseStarted", s.EventKinds(wave));
+        Assert.True(stored["ReleaseRequest"].IsBsonNull);
+        Assert.DoesNotContain("ReleaseStarted", s.EventKinds(wave));                         // R1 wrote nothing
         Assert.DoesNotContain(s.Calls, c => c.Kind == "Issue");                              // no order was opened FOR THE WAVE
     }
 

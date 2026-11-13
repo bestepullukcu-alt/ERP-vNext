@@ -81,6 +81,15 @@ public interface IWaveRepository
     /// <summary>How many active memberships of the warehouse sit in a wave that is <see cref="WaveStatus.Releasing"/>.</summary>
     Task<long> ReleasingOrderCountAsync(Guid warehouseId, CancellationToken cancellationToken = default);
 
+    /// <summary>
+    /// The outbounds of the warehouse whose ACTIVE membership sits in a <see cref="WaveStatus.Releasing"/> wave — the release (or its
+    /// recovery) opens them with their wave, so a pending-order round skips them (pack §8.19 "Etkilenmeyenler").
+    /// </summary>
+    Task<IReadOnlyList<Guid>> ReleasingOutboundIdsAsync(Guid warehouseId, CancellationToken cancellationToken = default);
+
+    /// <summary>The last <see cref="WaveEventKind.SettingsUpdated"/> row of a setting's stream (the switch the pending-order rounds refer to).</summary>
+    Task<WaveEvent?> LastSettingsUpdateAsync(Guid settingsId, CancellationToken cancellationToken = default);
+
     Task<WaveEventPage> EventsAsync(Guid streamId, WaveEventStream stream, int page, int pageSize, CancellationToken cancellationToken = default);
 
     Task<WaveEvent?> FindKeyEventAsync(Guid streamId, Guid actorUserId, string requestOp, string idempotencyKey, CancellationToken cancellationToken = default);
@@ -136,6 +145,30 @@ public interface IWaveWriteSession
     Task<bool> UpdateSettingsAsync(WaveWarehouseSettings settings, int expectedVersion, CancellationToken cancellationToken = default);
 
     /// <summary>
+    /// The next <paramref name="count"/> timeline <c>Seq</c> values of a setting's stream, taken from the STORED record inside this
+    /// transaction (one atomic increment): the LAST value taken. Two writers of the same stream are ordered by the record.
+    /// </summary>
+    Task<int> TakeSettingsEventSeqAsync(Guid settingsId, int count, CancellationToken cancellationToken = default);
+
+    /// <summary>
+    /// Pack §8.19 step 2 (ii) — the mirror of <see cref="PassGateAsync"/> for a pending-order round's membership close: matches only while
+    /// the warehouse is NOT wave managed and raises <see cref="WaveWarehouseSettings.GateSeq"/> only (no version condition — a threshold
+    /// change in a closed warehouse must not stop the round). False = the warehouse was opened again: the caller abandons its transaction.
+    /// </summary>
+    Task<bool> PassClosedGateAsync(Guid warehouseId, CancellationToken cancellationToken = default);
+
+    /// <summary>
+    /// Pack §4.5 (b): applies a round's delta to <see cref="WaveWarehouseSettings.PendingReleaseStuck"/> — read INSIDE this transaction,
+    /// written only while the warehouse is not wave managed, never raising the version, at most <paramref name="max"/> entries. Answers what
+    /// actually entered and left; <c>Applied = false</c> = the warehouse was opened again (nothing written).
+    /// </summary>
+    Task<WaveStuckWrite> ApplyStuckDeltaAsync(Guid settingsId, IReadOnlyList<WaveStuckOrder> entering, IReadOnlyCollection<Guid> leaving, int max,
+        CancellationToken cancellationToken = default);
+
+    /// <summary>Pack §4.5 (c): empties the stuck list in this transaction (the warehouse becomes wave managed again) and answers what it held.</summary>
+    Task<IReadOnlyList<WaveStuckOrder>> ClearStuckAsync(Guid settingsId, CancellationToken cancellationToken = default);
+
+    /// <summary>
     /// Pack §8.19 "Sıralama": the conditional write on the warehouse's setting record IN this transaction — it matches only while the warehouse
     /// is wave managed AND the setting is still at the version the command's pre-check read; it raises
     /// <see cref="WaveWarehouseSettings.GateSeq"/> only (never the version — the user's If-Match stays valid). No match →
@@ -143,6 +176,12 @@ public interface IWaveWriteSession
     /// </summary>
     Task PassGateAsync(Guid warehouseId, int expectedSettingsVersion, CancellationToken cancellationToken = default);
 }
+
+/// <summary>What <see cref="IWaveWriteSession.ApplyStuckDeltaAsync"/> did.</summary>
+public sealed record WaveStuckWrite(bool Applied, IReadOnlyList<WaveStuckOrder> Entered, IReadOnlyList<WaveStuckOrder> Left, int Count);
+
+/// <summary>A warehouse that is not wave managed, with the scope a pending-order round runs in (the actor = the user who switched it off).</summary>
+public sealed record WaveClosedWarehouseRow(Guid WarehouseId, Guid TenantId, Guid LegalEntityId, Guid SettingsId, Guid ActorUserId);
 
 /// <summary>A Releasing wave whose recovery lock has passed, with the scope it is completed in (the actor = the release request's user).</summary>
 public sealed record WaveMaintenanceRow(Guid WaveId, Guid TenantId, Guid LegalEntityId, Guid ActorUserId);
@@ -156,4 +195,10 @@ public interface IWaveMaintenanceScan
     /// <summary><see cref="WaveStatus.Releasing"/> waves whose lock ended before <paramref name="now"/>, at most <paramref name="limit"/>.</summary>
     Task<IReadOnlyList<WaveMaintenanceRow>> ExpiredReleasesAsync(DateTimeOffset now, int limit, IReadOnlyCollection<Guid>? onlyTenants = null,
         CancellationToken cancellationToken = default);
+
+    /// <summary>
+    /// Every warehouse whose setting says NOT wave managed, in tenant, company, warehouse order (pack §8.19 "Depolar arası sıra") — read
+    /// again at the start of every pass of a round.
+    /// </summary>
+    Task<IReadOnlyList<WaveClosedWarehouseRow>> ClosedWarehousesAsync(IReadOnlyCollection<Guid>? onlyTenants = null, CancellationToken cancellationToken = default);
 }
