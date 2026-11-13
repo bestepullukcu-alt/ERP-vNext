@@ -49,3 +49,11 @@
   `SingleSystemOfRecordArchitectureTests.No_Model_B_Product_type_is_used` — okutma adımı adı "Product" için üç dosyalık istisna; (2)
   `TraceArchitectureTests.Only_LotIdentityPolicy_builds_a_lot_or_serial_key` — `ScanContextReader.cs` "Bu nedir?" lot numarası okuması istisnası.
   Kapsamları CT kabulünde dar olduğu ölçülür.
+- **Sahip kararı (Beste, akşam):** MOD-0180 DL-2, MOD-0012-FU01 DL-1, MOD-0049-FU01 DL-1 başlatılır; MOD-0181 1.2.0 ek işi (K-2 / K-3) için
+  paket yazılır. MOD-0175-FU01 ACCEPTED (main, PR #424).
+- **CT kararları — MOD-0180 DL-2 (WP-0180-DL2 §2):** (1) AC-22 (b)/(c): DL-2'de `Excluded` üyelik ve olay verisi ölçülür, `WaveException`
+  kaydı DL-3 kabulünde tamamlanır; (2) AC-15 (k) "sonraki dalgaya taşı" ve geri çekme parçaları DL-3 kabulüne kalır; (3) yarım kalan
+  serbest bırakmayı yalnız uzlaştırma döngüsü (`RunReconcileOnceAsync`) tamamlar. Paket metni sonraki revizyonda hizalanır.
+- **CT kararı — WMS-BUNDLE sürüm sırası:** sürümler dondurulma sırasıyla numaralanır. 1.2.0 = MOD-0180 dalga üyeleri (X-8 / CT-1). MOD-0178
+  ebeveyninde "1.2.0 Item adımı" diye anılan MVP-6 adımı, K-4 (görevlere raf / ürün kodu) ve MOD-0178-FU01 DL-2 `customerRef` sonraki
+  eklemeli sürümlerdir; paket metinleri sonraki revizyonlarda hizalanır.
