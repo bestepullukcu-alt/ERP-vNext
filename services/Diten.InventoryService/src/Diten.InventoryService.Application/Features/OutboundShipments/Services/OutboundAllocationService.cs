@@ -43,9 +43,11 @@ public sealed class OutboundAllocationService
     private readonly OutboundShipmentReads _reads;
     private readonly WarehouseSupport _support;
     private readonly ILogger<OutboundAllocationService> _logger;
+    private readonly IPickIssuancePolicy _issuance;
 
+    /// <param name="issuance">MOD-0180 seam (pack §5.1 X-3 (b)): none registered → MOD-0178's default, every warehouse Immediate.</param>
     public OutboundAllocationService(IOutboundShipmentRepository outbounds, IInventoryReservationPort reservations, IWarehouseRecordCodeAllocator numbers,
-        OutboundShipmentReads reads, WarehouseSupport support, ILogger<OutboundAllocationService> logger)
+        OutboundShipmentReads reads, WarehouseSupport support, ILogger<OutboundAllocationService> logger, IPickIssuancePolicy? issuance = null)
     {
         _outbounds = outbounds;
         _reservations = reservations;
@@ -53,6 +55,7 @@ public sealed class OutboundAllocationService
         _reads = reads;
         _support = support;
         _logger = logger;
+        _issuance = issuance ?? new ImmediatePickIssuancePolicy();
     }
 
     /// <summary>The FU03 lines of the persisted plan (§8.10 FU03 Q-07: type, source, no <c>expiresAt</c>, no priority) — the same on every attempt.</summary>
@@ -169,11 +172,24 @@ public sealed class OutboundAllocationService
             return OutcomeUnknown();
         }
 
+        // MOD-0180 seam (pack §5.1 X-3 (b), §8.6): a wave-managed warehouse defers the pick tasks — no number is taken, no task is opened,
+        // the outbound becomes Allocated + PickIssuance Deferred. Immediate (the default) keeps the path below as it was.
+        bool deferred;
+        try
+        {
+            deferred = await _issuance.ForWarehouseAsync(outbound.WarehouseId, ct) == PickIssuanceMode.Deferred;
+        }
+        catch (Exception ex) when (!(ex is OperationCanceledException && ct.IsCancellationRequested))
+        {
+            _logger.LogWarning(ex, "wms.outbound.pick_issuance_policy_unreadable {OutboundId} {OutboundNumber}", outbound.Id, outbound.OutboundNumber);
+            return OutcomeUnknown(); // the reservations exist; the maintenance service completes the outbound with the same request
+        }
+
         // the pick task numbers come from the counter, outside the transaction (a number taken by a write that later fails is skipped, Q-07 B)
         var numbers = new Dictionary<(int AllocSeq, Guid Bin), string>();
         try
         {
-            foreach (var a in outbound.AllAllocations())
+            foreach (var a in deferred ? [] : outbound.AllAllocations())
             {
                 foreach (var bin in a.PlannedBins) numbers[(a.AllocSeq, bin.LocationId)] = await _numbers.NextAsync(outbound.CompanyCodePrefix, WarehouseRecordCodeRules.PickTask, ct);
             }
@@ -196,10 +212,11 @@ public sealed class OutboundAllocationService
             copy.Version = current.Version + 1;
             copy.UpdatedAt = now;
             foreach (var a in copy.AllAllocations()) a.ReservationId = byKey[a.ReservationKey];
+            if (deferred) copy.PickIssuance = new OutboundPickIssuance { State = PickIssuanceState.Deferred };
 
             var tasks = new List<WarehouseTask>();
             var taskEvents = new List<WarehouseTaskEvent>();
-            foreach (var line in copy.Lines)
+            foreach (var line in deferred ? [] : copy.Lines)
             {
                 foreach (var a in line.Allocations)
                 {
@@ -212,17 +229,16 @@ public sealed class OutboundAllocationService
                 }
             }
 
-            var events = new List<OutboundShipmentEvent>
+            var allocated = new Dictionary<string, string?>
             {
-                _reads.NewEvent(copy, OutboundEventKind.Allocated, now, new Dictionary<string, string?>
+                ["allocations"] = JsonSerializer.Serialize(copy.AllAllocations().Select(a => new
                 {
-                    ["allocations"] = JsonSerializer.Serialize(copy.AllAllocations().Select(a => new
-                    {
-                        a.AllocSeq, a.LotId, quantity = InventoryQuantity.ToWire(a.Quantity), reservationId = a.ReservationId?.ToString("D"), a.ReservationKey
-                    })),
-                    ["pickTasks"] = string.Join(",", tasks.Select(t => t.Number))
-                })
+                    a.AllocSeq, a.LotId, quantity = InventoryQuantity.ToWire(a.Quantity), reservationId = a.ReservationId?.ToString("D"), a.ReservationKey
+                })),
+                ["pickTasks"] = string.Join(",", tasks.Select(t => t.Number))
             };
+            if (deferred) allocated["pickIssuance"] = nameof(PickIssuanceState.Deferred);
+            var events = new List<OutboundShipmentEvent> { _reads.NewEvent(copy, OutboundEventKind.Allocated, now, allocated) };
 
             var outcome = await _outbounds.InTransactionAsync(async (session, tx) =>
             {

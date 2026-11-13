@@ -1,3 +1,5 @@
+using Diten.InventoryService.Application.Features.OutboundShipments.Services;
+using Diten.InventoryService.Application.Features.Warehouse.Ports;
 using Diten.InventoryService.Application.Features.WavePlanning.Ports;
 using Diten.InventoryService.Application.Features.WavePlanning.Services;
 using Diten.InventoryService.Domain.WavePlanning.Repositories;
@@ -25,6 +27,12 @@ public static class WavePlanningServiceCollectionExtensions
         services.AddScoped<IWaveInventoryReader, WaveInventoryReader>();
         services.AddScoped<IWaveResponsibleDirectory, WaveResponsibleDirectory>();
         services.AddScoped<WaveChecks>();
+
+        // DL-2 — the MOD-0178 seam (pack §5.1 X-4, X-11): MOD-0180's policy IS the service's IPickIssuancePolicy (the warehouse's wave
+        // setting decides; without it MOD-0178 falls back to its own Immediate default), and MOD-0178's own issuance service is the port
+        // MOD-0180 calls.
+        services.AddScoped<IPickIssuancePolicy, WavePickIssuancePolicy>();
+        services.AddScoped<IWavePickIssuance, WavePickIssuanceService>();
 
         // Index gate (fail-closed): the unique indexes carry the number, the request keys and "an order in one active wave" (D-8).
         services.AddHostedService<WaveIndexInitializerHostedService>();
