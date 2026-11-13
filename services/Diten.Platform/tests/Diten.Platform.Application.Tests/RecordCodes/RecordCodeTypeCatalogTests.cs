@@ -1,4 +1,6 @@
 using System.Text.RegularExpressions;
+using System.Reflection;
+using Diten.Platform.API.Controllers.Platform;
 using Diten.Platform.API.Security;
 using Diten.Platform.Application.Features.Audit;
 using Diten.Platform.Domain.Enums.RecordCodes;
@@ -16,11 +18,27 @@ public sealed class RecordCodeTypeCatalogTests
     /// <summary>The one named difference from §3 (K-7): MOD-0217 is AGR, §3 still says CTR until DL-7 (A-3).</summary>
     private static readonly (string Rule, string Catalog) NamedException = ("CTR", "AGR");
 
-    /// <summary>The second named difference (SYNC S1, CT decision 2026-11-13, K-1) — the types §3 lists as automatic that
-    /// the catalogue DELIBERATELY does not hold; a closed set, only <c>ORD</c>. RCS-001 §3 ORD (MOD-0168, kullanıcı onayı
-    /// 2026-10-20): ortak üretici gelene kadar CRM kendi sayacıyla üretir; MOD-0040-FU02 §4.4 / AC-16 listesinde yok —
-    /// FU-0040-FU02-ORD (paket revizyonu + CRM geçişi) ile kalkar.</summary>
-    private static readonly string[] InTheRuleButNotInTheCatalogue = ["ORD"];
+    /// <summary>
+    /// §3 rows that are ahead of the catalogue: the type is OTOMATİK in the rule and its code is issued today by another counter, the
+    /// catalogue entry comes with a later slice. Each row names that slice; the test turns red when the rule row is gone or the catalogue
+    /// gains the type, so the row is removed then. CNT (MOD-0181 count number): MOD-0178's temporary counter (Q-7 = B) until MOD-0040-FU02
+    /// DL-8 (owner decision 2026-11-10, option a).
+    /// ORD (RCS-001 §3, MOD-0168, kullanıcı onayı 2026-10-20): ortak üretici gelene kadar CRM kendi sayacıyla üretir; FU-0040-FU02-ORD ile kalkar.
+    /// </summary>
+    private static readonly IReadOnlyDictionary<string, string> RuleAheadOfCatalogue = new Dictionary<string, string>(StringComparer.Ordinal)
+    {
+        ["CNT"] = "MOD-0040-FU02 DL-8",
+        ["WAV"] = "MOD-0040-FU02 DL-8",
+        ["DVC"] = "MOD-0040-FU02 DL-8",
+        ["LBL"] = "MOD-0040-FU02 DL-8",
+        ["TPX"] = "MOD-0040-FU02 DL-8",
+        ["BPT"] = "MOD-0049-FU01 DL-1",
+        ["PUT"] = "MOD-0040-FU02 DL-8",
+        ["PCK"] = "MOD-0040-FU02 DL-8",
+        ["OUT"] = "MOD-0040-FU02 DL-8",
+        ["PKG"] = "MOD-0040-FU02 DL-8",
+        ["ORD"] = "FU-0040-FU02-ORD",
+    };
 
     [Fact]
     public void AC16_the_catalogue_holds_every_automatic_row_of_RCS001_section_3_and_PLN_and_nothing_else()
@@ -29,13 +47,14 @@ public sealed class RecordCodeTypeCatalogTests
 
         Assert.Contains(NamedException.Rule, automatic); // §3 changed: remove the named exception from this test (DL-7)
         Assert.DoesNotContain(NamedException.Catalog, automatic);
-        Assert.All(InTheRuleButNotInTheCatalogue, type =>
+        foreach (var (type, slice) in RuleAheadOfCatalogue)
         {
-            Assert.Contains(type, automatic); // the §3 row is gone: remove the type from the named set too
-            Assert.False(RecordCodeTypeCatalog.TryGet(type, out _), $"{type} joined the catalogue: remove it from the named set (FU-0040-FU02-ORD).");
-        });
-        automatic = automatic.Except(InTheRuleButNotInTheCatalogue, StringComparer.Ordinal).ToArray();
-        var expected = automatic.Select(type => type == NamedException.Rule ? NamedException.Catalog : type).Append("PLN")
+            Assert.True(automatic.Contains(type), $"{type} is no longer an OTOMATİK row of §3: remove it from RuleAheadOfCatalogue");
+            Assert.False(RecordCodeTypeCatalog.TryGet(type, out _), $"{type} is in the catalogue now ({slice}): remove it from RuleAheadOfCatalogue");
+        }
+
+        var expected = automatic.Where(type => !RuleAheadOfCatalogue.ContainsKey(type))
+            .Select(type => type == NamedException.Rule ? NamedException.Catalog : type).Append("PLN")
             .OrderBy(type => type, StringComparer.Ordinal).ToArray();
         Assert.Equal(expected, RecordCodeTypeCatalog.All.Select(d => d.RecordType).OrderBy(type => type, StringComparer.Ordinal).ToArray());
         Assert.All(RecordCodeTypeCatalog.All.Where(d => d.RecordType != "PLN"), d => Assert.Equal("OTOMATİK", d.Class));
@@ -57,7 +76,7 @@ public sealed class RecordCodeTypeCatalogTests
         Assert.False(RecordCodeTypeCatalog.TryGet(recordType, out _));
 
     [Fact]
-    public void AC09_each_type_allows_exactly_its_scopes_and_ORG_POS_have_no_caller_and_no_scope()
+    public void AC09_each_type_allows_exactly_its_scopes_and_PLN_has_no_caller()
     {
         var scopes = RecordCodeTypeCatalog.All.ToDictionary(d => d.RecordType, d => d.AllowedScopes.OrderBy(s => s).ToArray());
         Assert.Equal([RecordCodePrefixScope.Group], scopes["BNK"]);
@@ -68,15 +87,13 @@ public sealed class RecordCodeTypeCatalogTests
         }
 
         Assert.Equal([RecordCodePrefixScope.Platform], scopes["PLN"]);
-        foreach (var type in new[] { "ORG", "POS", "PLN" })
-        {
-            var definition = Assert.Single(RecordCodeTypeCatalog.All, d => d.RecordType == type);
-            Assert.Null(definition.AllowedCaller);
-            Assert.Null(definition.RequiredPermission);
-        }
+        var pln = Assert.Single(RecordCodeTypeCatalog.All, d => d.RecordType == "PLN");
+        Assert.Null(pln.AllowedCaller);
+        Assert.Null(pln.RequiredPermission);
 
-        Assert.Empty(scopes["ORG"]);
-        Assert.Empty(scopes["POS"]);
+        // DL-2 (AC-48 replaces this test's ORG / POS sentence): one scope, LegalEntity.
+        Assert.Equal([RecordCodePrefixScope.LegalEntity], scopes["ORG"]);
+        Assert.Equal([RecordCodePrefixScope.LegalEntity], scopes["POS"]);
     }
 
     [Fact]
@@ -93,11 +110,47 @@ public sealed class RecordCodeTypeCatalogTests
 
         var mapped = TrustedRecordCodeCredentialAuthenticator.Consumers.SelectMany(c => c.RecordTypes).ToArray();
         Assert.Equal(mapped.Length, mapped.Distinct(StringComparer.Ordinal).Count());
-        Assert.Equal(RecordCodeTypeCatalog.All.Where(d => d.AllowedCaller is not null).Select(d => d.RecordType).OrderBy(t => t),
+        // DL-2: Diten.Platform is the in-process caller (ORG / POS) and has no HTTP binding; every other caller is the map.
+        Assert.Equal(RecordCodeTypeCatalog.All
+                .Where(d => d.AllowedCaller is not null && d.AllowedCaller != InProcessCaller)
+                .Select(d => d.RecordType).OrderBy(t => t),
             mapped.OrderBy(t => t));
         Assert.DoesNotContain("ORG", mapped);
         Assert.DoesNotContain("POS", mapped);
         Assert.DoesNotContain("PLN", mapped);
+    }
+
+    // ── AC-48 (DL-2) ────────────────────────────────────────────────────────────────────────────────────────
+
+    private const string InProcessCaller = "Diten.Platform";
+
+    [Theory]
+    [InlineData("ORG", "platform.organization-units.create")]
+    [InlineData("POS", "platform.positions.create")]
+    public void AC48_org_and_pos_allow_only_legal_entity_and_only_the_in_process_caller(string recordType, string permission)
+    {
+        var definition = Assert.Single(RecordCodeTypeCatalog.All, d => d.RecordType == recordType);
+
+        Assert.Equal([RecordCodePrefixScope.LegalEntity], definition.AllowedScopes);
+        Assert.Equal(InProcessCaller, definition.AllowedCaller);
+        Assert.Equal(permission, definition.RequiredPermission);
+        Assert.DoesNotContain(TrustedRecordCodeCredentialAuthenticator.Consumers, c => c.RecordTypes.Contains(recordType));
+        Assert.DoesNotContain(TrustedRecordCodeCredentialAuthenticator.Consumers, c => c.SourceService == InProcessCaller);
+        Assert.Equal(3, TransactionOwnedAuditSourceServices.Names.Count);
+        Assert.Contains(InProcessCaller, TransactionOwnedAuditSourceServices.Names);
+    }
+
+    [Theory]
+    [InlineData("ORG", typeof(OrganizationUnitsController))]
+    [InlineData("POS", typeof(PositionsController))]
+    public void AC48_the_catalogue_permission_is_the_controller_s_has_permission_key(string recordType, Type controller)
+    {
+        var create = controller.GetMethods(BindingFlags.Public | BindingFlags.Instance)
+            .Single(m => m.GetCustomAttribute<Microsoft.AspNetCore.Mvc.HttpPostAttribute>() is { Template: null });
+        var key = Assert.Single(create.GetCustomAttributes<HasPermissionAttribute>()).Permission;
+
+        Assert.True(RecordCodeTypeCatalog.TryGet(recordType, out var definition));
+        Assert.Equal(key, definition.RequiredPermission);
     }
 
     [Fact]
