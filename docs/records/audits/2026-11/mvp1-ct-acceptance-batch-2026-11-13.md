@@ -78,3 +78,27 @@ Ortam: ana checkout Web 5001 (dotnet watch), hat `73b632263` (`ct/line-ff-2026-1
   yalnız repodaki node_modules ile koşulur.
 - Kalan: CT canlı turu (en / tr / ar, 375 px) ve DL-1 kabul kapısı D-4 (Ali, `crm.account.lookup-validation` rol eşlemesi) — modül ACCEPTED
   bu ikisinden sonra.
+
+## Ek — MOD-0182 DL-1 (3395f5cd7 + FIX-01 b19765ef2) · VERIFIED (2026-11-14)
+
+- İlk CT ölçümü (3395f5cd7): Inventory 2283 / 0 kırmızı, Gateway 375/375; Web.Tests koşulmamıştı (CT eksiği) — sonradan 2 kırmızı
+  (`NavManifestL10nGuardTests`, Nav.Module.BARCODERFID) görüldü. Bağımsız güvenlik incelemesi: engel yok, O-1 orta (PIN deneme yarışı).
+- FIX-01 (`b19765ef2`, WP-0182-DL1-FIX-01, 7 madde): O-1 atomik hak ayırma + işlem içi kilit doğrulaması; sayımda süresi geçmiş /
+  geri çağrılmış lot kabul + uyarı (sahip kararı); `no-store`; `IsDeleted` süzgeci; sırlı record'ların `ToString` maskesi; `skuName` =
+  getSku name (sahip kararı); Nav.Module.BARCODERFID 7 dil + PagelessUntil. Geliştirici: 12 sabotaj kırmızı, DL-1 sabotajları yeniden
+  koşuldu (S-4a/b, S-18b/f/g).
+- CT ölçümü (ayrık worktree, `b19765ef2`, 2026-11-14): Web.Tests 4554 = 4551 / 3 kırmızı (yalnız main'de de kırmızı olan üçü; nav
+  kırmızıları kapandı). Inventory 2363 = 2357 / 2 kırmızı / 4 atlandı; iki kırmızı (`BarcodeScanTests.Two_hundred_consecutive_scans_stay_under_
+  the_p95_bound`, `CancelReleaseTests.AC32_…`) tek başına iki kez yeşil — yük altında süre testleri. Bir önceki deneme ortam yüzünden
+  geçersiz (Mongo bağlantı zaman aşımı, 1620 kırmızı) — sayılmadı.
+- Risk notu: Barkod p95 testi yük altında üç kez düştü (geliştirici iki, CT bir). CI'da tek iş koşarken yeşil beklenir; tekrarlarsa
+  bütçe ya da ölçüm yöntemi FU olarak ele alınır.
+- Paket r8'e gidenler: PIN okuma ucu, sayım kararı, D-3 (engelli cihazdan aşım), O-2 (başarısız PIN merkezi denetimde değil), PIN canlılığı.
+
+## Ek — MOD-0178-FU01 DL-2 (9922f2b8f + 321b9a40d) · VERIFIED (sözleşme adımı ve kapılar hariç)
+
+- Geliştirici: AC-14…AC-23 testli ve yeşil; 23 sabotaj kırmızı → geri al → yeşil; Inventory 2328 / 1 (barkod p95, yük).
+- CT ölçümü (`b19765ef2`, DL-2'yi içerir): yukarıdaki Inventory ve Web koşuları — DL-2'ye ait kırmızı yok.
+- Açık: CT sözleşme adımı (WMS-BUNDLE / WAREHOUSE-OUTBOUND eklemeli `customerRef`, `customerAddressId`, üç kod; o gün
+  `WmsContractPendingDl2` ve `OutboundCustomerRefBodyTests.Pending` listeleri silinir; `updateOutboundShipment`'a 422 / 503); kabul kapıları
+  XMC-CRM-01 (CRM §5a satırı, Beste) ve Q-5 (Ali).
