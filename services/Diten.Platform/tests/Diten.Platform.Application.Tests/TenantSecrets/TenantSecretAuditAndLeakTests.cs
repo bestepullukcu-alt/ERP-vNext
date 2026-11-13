@@ -206,7 +206,7 @@ public sealed class TenantSecretAuditDeliveryMongoTests : IClassFixture<ReplicaS
 
 /// <summary>
 /// MOD-0012-FU01 AC-11 — the write path leaks the value nowhere. A random 48-character sentinel goes through a write, a
-/// rotation, a revocation and the error paths (400, 409, 422, an injected 500); afterwards it is searched — as UTF-8 and in
+/// rotation, a revocation and the error paths (400 — also with the value pasted into a meta field —, 409, 422, an injected 500); afterwards it is searched — as UTF-8 and in
 /// its base64 forms — in every HTTP answer, every log line of every level (with exception text), and the raw BSON of every
 /// document of every collection (<c>audit_outbox</c>, <c>audit_events</c> and the idempotency store among them).
 /// </summary>
@@ -272,6 +272,7 @@ public sealed class TenantSecretLeakScanTests : IClassFixture<ReplicaSetClassFix
             written.Status,
             (await host.WriteAsync(Http.A, Http.UserA, Http.Body(name: "InboundSigningSecret", value: sentinel))).Status,               // 409
             (await host.WriteAsync(Http.A, Http.UserA, Host.WriteBody(Http.LegalEntity, "bad scope!", "ApiKey", sentinel))).Status,      // 400
+            (await host.WriteAsync(Http.A, Http.UserA, Host.WriteBody(Http.LegalEntity, sentinel + "!", "ApiKey", sentinel))).Status,   // 400, the value pasted into scopeRef too
             (await host.WriteAsync(Http.A, Http.UserA, Http.Body(name: "SftpPassword", value: sentinel))).Status,                        // 422
             (await host.WriteAsync(Http.A, Http.UserA, "{\"scopeRef\":\"c\",\"name\":\"ApiKey\",\"value\":\"" + sentinel)).Status,          // 400, broken JSON
             (await host.WriteAsync(Http.B, Http.UserB, Http.Body(value: sentinel), serviceToken: Host.ServiceToken(Http.B, Guid.NewGuid()))).Status, // 403
@@ -283,7 +284,7 @@ public sealed class TenantSecretLeakScanTests : IClassFixture<ReplicaSetClassFix
             (await host.RevokeAsync(Http.A, Http.UserA, written.VaultRef, 2)).Status,                                                     // 200
             (await host.MetadataAsync(Http.A, written.VaultRef)).Status
         };
-        Assert.Equal(new[] { 201, 409, 400, 422, 400, 403, 409, 400, 200, 500, 500, 200, 200 }, statuses);
+        Assert.Equal(new[] { 201, 409, 400, 400, 422, 400, 403, 409, 400, 200, 500, 500, 200, 200 }, statuses);
         await host.DeliveredAuditEventsAsync();   // audit_outbox → audit_events, so both are in the dump
 
         foreach (var response in host.Responses.Concat(failing.Responses))
