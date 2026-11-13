@@ -1344,4 +1344,19 @@
   <data name="Nav.Module.BARCODERFID" xml:space="preserve">
     <value>Barkod / RFID</value>
   </data>
+  <data name="Perm.Entity.BARCODEDEVICES" xml:space="preserve">
+    <value>Okutma Cihazları</value>
+  </data>
+  <data name="Perm.Entity.BARCODESCANEVENTS" xml:space="preserve">
+    <value>Okutma Olayları</value>
+  </data>
+  <data name="Perm.Entity.BARCODESCANOVERRIDES" xml:space="preserve">
+    <value>Okutma Onayları</value>
+  </data>
+  <data name="Perm.Entity.BARCODESCANS" xml:space="preserve">
+    <value>Okutmalar</value>
+  </data>
+  <data name="Perm.Entity.BARCODESETTINGS" xml:space="preserve">
+    <value>Barkod Ayarları</value>
+  </data>
 </root>

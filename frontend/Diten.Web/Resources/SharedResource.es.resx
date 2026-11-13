@@ -1286,4 +1286,19 @@
   <data name="Nav.Module.BARCODERFID" xml:space="preserve">
     <value>Código de barras / RFID</value>
   </data>
+  <data name="Perm.Entity.BARCODEDEVICES" xml:space="preserve">
+    <value>Dispositivos de escaneo</value>
+  </data>
+  <data name="Perm.Entity.BARCODESCANEVENTS" xml:space="preserve">
+    <value>Eventos de escaneo</value>
+  </data>
+  <data name="Perm.Entity.BARCODESCANOVERRIDES" xml:space="preserve">
+    <value>Excepciones de escaneo</value>
+  </data>
+  <data name="Perm.Entity.BARCODESCANS" xml:space="preserve">
+    <value>Escaneos</value>
+  </data>
+  <data name="Perm.Entity.BARCODESETTINGS" xml:space="preserve">
+    <value>Configuración de códigos de barras</value>
+  </data>
 </root>
