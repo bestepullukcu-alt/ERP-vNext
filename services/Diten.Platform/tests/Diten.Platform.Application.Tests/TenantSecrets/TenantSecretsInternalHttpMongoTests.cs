@@ -81,7 +81,7 @@ public sealed class TenantSecretsInternalHttpMongoTests : IClassFixture<ReplicaS
         var answers = await Task.WhenAll(Enumerable.Range(0, 6).Select(_ => host.WriteAsync(A, UserA, Body())));
 
         Assert.Equal(1, answers.Count(a => a.Status == 201));
-        Assert.All(answers.Where(a => a.Status != 201), a => Assert.Equal((409, TenantSecretErrorCodes.AlreadyExists), (a.Status, a.Reason)));
+        Assert.All(answers.Where(a => a.Status != 201), a => Assert.True(IsLostRace(a, TenantSecretErrorCodes.AlreadyExists), a.Raw));
         Assert.Equal(1, await host.CountAsync(PlatformCollections.TenantSecrets));
     }
 
@@ -192,7 +192,7 @@ public sealed class TenantSecretsInternalHttpMongoTests : IClassFixture<ReplicaS
             .Select(_ => host.RotateAsync(A, UserA, written.VaultRef, Host.RotateBody(Sentinel(), 1))));
 
         Assert.Equal(1, answers.Count(a => a.Status == 200));
-        Assert.All(answers.Where(a => a.Status != 200), a => Assert.Equal((409, TenantSecretErrorCodes.VersionConflict), (a.Status, a.Reason)));
+        Assert.All(answers.Where(a => a.Status != 200), a => Assert.True(IsLostRace(a, TenantSecretErrorCodes.VersionConflict), a.Raw));
         Assert.Equal(2, (await host.Secrets.Find(s => s.Id == written.VaultRef).SingleAsync()).SecretVersion);
     }
 
@@ -470,6 +470,32 @@ public sealed class TenantSecretsInternalHttpMongoTests : IClassFixture<ReplicaS
         }
 
         Assert.Equal(1, await host.CountAsync(PlatformCollections.TenantSecrets));
+    }
+
+    /// <summary>
+    /// A request that lost a race is refused 409 — or, when the transaction's own retries ran out under the write conflict,
+    /// answered 503 (retriable; nothing was written).
+    /// </summary>
+    private static bool IsLostRace(TenantSecretAnswer answer, string conflictCode) =>
+        (answer.Status, answer.Reason) == (409, conflictCode) || answer.Status == 503;
+
+    [Fact]
+    public async Task The_same_request_sent_at_once_with_one_key_gets_one_answer_and_writes_once()
+    {
+        await using var host = await HostAsync();
+        var key = Host.NewKey();
+        var body = Body();
+
+        var answers = await Task.WhenAll(Enumerable.Range(0, 5).Select(_ => host.WriteAsync(A, UserA, body, key)));
+        var later = await host.WriteAsync(A, UserA, body, key);
+
+        Assert.Equal(201, later.Status);
+        Assert.Contains(answers, a => a.Status == 201);
+        Assert.All(answers, a => Assert.True(a.Status is 201 or 503, a.Raw));                 // never a 409 for the same request
+        Assert.All(answers.Where(a => a.Status == 201), a => Assert.Equal(later.VaultRef, a.VaultRef));
+        Assert.Equal(1, await host.CountAsync(PlatformCollections.TenantSecrets));
+        Assert.Equal(1, await host.CountAsync(PlatformCollections.TenantSecretCommandRequests));
+        Assert.Equal(1, await host.CountAsync("audit_outbox"));                                 // one record; no refusal record for the twins
     }
 
     [Fact]

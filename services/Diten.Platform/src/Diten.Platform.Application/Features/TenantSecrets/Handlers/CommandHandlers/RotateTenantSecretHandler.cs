@@ -81,6 +81,13 @@ public sealed class RotateTenantSecretHandler : IRequestHandler<RotateTenantSecr
 
         if (outcome.Refusal is not null)
         {
+            // Two identical requests at once: the one that lost the race is not refused — it gets the winner's answer.
+            // A refusal is final only when no request with this idempotency key has committed meanwhile.
+            if (await ReplayAsync(command, cancellationToken) is { } committedTwin)
+            {
+                return committedTwin;
+            }
+
             await TenantSecretCommandSupport.RecordRefusalAsync(_refusalWriter, _transactions, _logger, outcome.Refusal, cancellationToken);
         }
 
