@@ -10,12 +10,12 @@ shell: none
 golden_reference: none
 entity_base: EntityBase
 form_field_count: 0
-status: draft
+status: ready-for-dev
 approval_status: pending
-revision: "r1 (2026-11-13) — ilk taslak. Girdi: sahip kararı K-2 (Beste, 2026-11-13; docs/records/decisions/2026-11/mod0181-owner-decisions-2026-11-12.md 'Ek — 2026-11-13'), mobil sayım cevapları (work-packs/mobile/2026-11-13-cycle-count/, soru 2 ve 3; mobilin K-2 / K-3 diye andığı iki madde K-2 kararında birlikte kabul edildi), donmuş WMS-COUNT-BUNDLE 1.1.0, Inventory servis kodu (HEAD ca36b19be). Kimlik ön kontrolü bu oturumda koşuldu (§0). Bağımsız inceleme (CT-APR-02) ve onay satırı (CT-APR-01) yok."
-status_note: "draft r1 — approval_status pending; kod izni yok. Sırada: sahip seçimi bekleyen Q-1…Q-4 (§19.4), bağımsız inceleme (CT-APR-02), içerik onayı ve onay satırı (CT-APR-01, onaylayan Ali / GitHub GMG-ERP; satırları yazan hesap Beste'nin — yazan ≠ onaylayan, MOD-0181 D-1 emsali). Dilim başlamadan sahip onayı isteyen XMC-001 satırı: X-1 (MOD-0173 PRODUCT-MASTER istemcisine SKU adı). target: TBD — sahip tarihi yok, plan satırı verilmedi."
+revision: "r2 (2026-11-13) — sahip ve CT kararları işlendi (karar kaydı docs/records/decisions/2026-11/mvp5-wms-ct-owner-decisions-2026-11-13.md:60-63, commit a1979335f): Q-1 = A (dört görünen üye satır açılırken bir kez yazılır, kanıt kopyası); Q-2 = MDM getSku name aynen (tek değerli, dil yok, yoksa üye yazılmaz; K-4 aynı kuralı kullanır); X-1 = evet (XMC-001 sahip onayı: MOD-0173 SkuReference.cs ve ProductMasterHttpClient.cs eklemeli SKU name okuması, Repo Scope); Q-3 = A (önce CT sözleşme dondurma, sonra DL-1); Q-4 = sürüm dondurulma sırasıyla numaralanır. §19.4 açık sorular tablosu karar tablosuna çevrildi. Künye status ready-for-dev (S-49), approval_status pending. AC, sabotaj, dilim ve kapsam değişmedi; değişen yalnız seçimlerin yazımı (§1, §2.3, §5, §7, §8.2, §8.5, §18, §19, §23, §24). Kimlik ön kontrolü yeniden koşulmadı (kimlik ve ad değişmedi). r1 (2026-11-13, b91577c74) — ilk taslak. Girdi: sahip kararı K-2 (Beste, 2026-11-13; docs/records/decisions/2026-11/mod0181-owner-decisions-2026-11-12.md 'Ek — 2026-11-13'), mobil sayım cevapları (work-packs/mobile/2026-11-13-cycle-count/, soru 2 ve 3; mobilin K-2 / K-3 diye andığı iki madde K-2 kararında birlikte kabul edildi), donmuş WMS-COUNT-BUNDLE 1.1.0, Inventory servis kodu (HEAD ca36b19be). Kimlik ön kontrolü bu oturumda koşuldu (§0). Bağımsız inceleme (CT-APR-02) ve onay satırı (CT-APR-01) yok."
+status_note: "ready-for-dev r2 — approval_status pending; kod izni yok. Q-1…Q-4 ve X-1 seçildi (§19.4, docs/records/decisions/2026-11/mvp5-wms-ct-owner-decisions-2026-11-13.md:60-63). Sırada: bağımsız inceleme (CT-APR-02), içerik onayı ve onay satırı (CT-APR-01, onaylayan Ali / GitHub GMG-ERP; satırları yazan hesap Beste'nin — yazan ≠ onaylayan, MOD-0181 D-1 emsali). XMC-001 X-1 (MOD-0173 PRODUCT-MASTER istemcisine SKU adı) sahip onaylı. Registry satırını CT yazar. target: TBD — sahip tarihi yok, plan satırı verilmedi."
 risk: LOW
-risk_reason: "Yalnız eklemeli: dört isteğe bağlı görünen kod üyesi ve iki isteğe bağlı liste süzgeci. Yeni uç, yeni izin, yeni yazma komutu, yeni hata kodu yok. Kör sayım kuralına ve defter yazımına dokunmaz. Risk iki noktada: PRODUCT-MASTER okumasının release'e yük getirmemesi (aynı çağrı, AC-5) ve sözleşme dondurma sırasının MOD-0182 eki ile çakışması (Q-4)."
+risk_reason: "Yalnız eklemeli: dört isteğe bağlı görünen kod üyesi ve iki isteğe bağlı liste süzgeci. Yeni uç, yeni izin, yeni yazma komutu, yeni hata kodu yok. Kör sayım kuralına ve defter yazımına dokunmaz. Risk iki noktada: PRODUCT-MASTER okumasının release'e yük getirmemesi (aynı çağrı, AC-5) ve sözleşme sürüm numarasının MOD-0182 eki ile sırası (Q-4: dondurulma sırasıyla)."
 owner: supply-chain-execution / merkez (Beste) — MVP-5
 approver: Ali (GitHub GMG-ERP)
 branch: feature/sce/mod-0173-inventory-ledger-valuation
@@ -27,7 +27,9 @@ dependencies: [MOD-0181 (ebeveyn; DL-1…DL-5 kodu, WMS-COUNT-BUNDLE 1.1.0 FROZE
 
 # MOD-0181-FU01 — Sayım sözleşmesi 1.2: satırda görünen kodlar ve atanan süzgeci
 
-> **draft (r1, 2026-11-13).** Bu paket `status: draft`, `approval_status: pending`'dir; **kod yazılmaz** (AGENTS.md Çekirdek madde 7).
+> **ready-for-dev (r2, 2026-11-13).** Bu paket `status: ready-for-dev`, `approval_status: pending`'dir; bağımsız inceleme (CT-APR-02) ve
+> onay satırı (CT-APR-01, onaylayan Ali) olmadan **kod yazılmaz** (AGENTS.md Çekirdek madde 7). r2: Q-1…Q-4 ve X-1 seçildi (§19.4,
+> `docs/records/decisions/2026-11/mvp5-wms-ct-owner-decisions-2026-11-13.md:60-63`); AC, sabotaj ve dilim değişmedi.
 > Kapsam K-2 kararıyla sınırlıdır: WMS-COUNT-BUNDLE'ın eklemeli sürümünde `CycleCountLine`'a dört isteğe bağlı görünen üye
 > (`locationCode`, `skuCode`, `skuName`, `lotNumber`) ve `listCycleCounts`'a iki isteğe bağlı süzgeç (`assignedTo`, `unassigned`).
 > 1.1.0 FROZEN değişmez. Rol yetkisi genişletilmez. Kör sayım kuralı aynen kalır.
@@ -70,9 +72,9 @@ Liste ucunda "bana atanan" süzgeci yoktur (soru 3: aynı dosya `:136-155`).
 Bu paket:
 
 1. `CycleCountLine`'a dört **isteğe bağlı** görünen üye ekler: `locationCode`, `skuCode`, `skuName`, `lotNumber`. Satır yaratılırken
-   (release, bulunan satır, yeniden sayım) **bir kez** yazılır, `expectedQuantity` gibi değişmez (Q-1, öneri A).
+   (release, bulunan satır, yeniden sayım) **bir kez** yazılır, `expectedQuantity` gibi değişmez (Q-1 = A).
 2. `listCycleCounts`'a iki **isteğe bağlı** süzgeç ekler: `assignedTo` (uuid) ve `unassigned` (boolean).
-3. WMS-COUNT-BUNDLE'ın sıradaki eklemeli sürümünü (beklenen **1.2.0**, Q-4) CT tek yazıcı adımıyla dondurur.
+3. WMS-COUNT-BUNDLE'ın sıradaki eklemeli sürümünü (dondurulma sırasıyla numaralanır; bugün sıradaki **1.2.0**, Q-4) CT tek yazıcı adımıyla dondurur.
 
 Hedef kullanıcı: sayan çalışan (mobil ve Web), sayım sorumlusu (liste süzgeci). Kapasite: yeni uç yok; satır başına ek veri ≈ dört kısa metin.
 
@@ -109,7 +111,7 @@ Hedef kullanıcı: sayan çalışan (mobil ve Web), sayım sorumlusu (liste süz
    iş kuralı onları okumaz, güncellenmez, yalnız satırın yaratıldığı andaki görünen değeri kanıt olarak taşır (`expectedQuantity`'nin anlık
    görüntü olması gibi). Kimlik (`itemId` / `skuId` / `lotId` / `locationId`) yetkili kalır. Emsal: MOD-0182 okutma olayı aynı dört adı
    okutma anında kopyalar (`services/Diten.InventoryService/src/Diten.InventoryService.Domain/Barcode/Entities/ScanEvent.cs:25-48`);
-   WMS-BUNDLE görevi `warehouseCode` ve `lotNumber` taşır. Bu yorum Q-1'in parçasıdır (sahip seçimi).
+   WMS-BUNDLE görevi `warehouseCode` ve `lotNumber` taşır. Bu yorum Q-1 = A ile seçildi (Beste, 2026-11-13).
 4. **Yetki genişlemez:** Sayan rolü kodları satır cevabından görür; MDM / Location / Lot okuma izni verilmez (K-2). Açılan bilgi yalnız o
    sayımın satır anahtarlarının kodlarıdır.
 
@@ -173,7 +175,7 @@ Hepsi `services/Diten.InventoryService/` altında (aksi yazılmadıkça):
 | `src/Diten.InventoryService.Application/Features/CycleCount/Services/CycleCountReads.cs` | `Line` eşlemesi | DL-1 |
 | `src/Diten.InventoryService.Application/Features/CycleCounts/CycleCountModels.cs` | `CycleCountLineDto` dört üye | DL-1 |
 | `src/Diten.InventoryService.Api/Controllers/CycleCount/CycleCountsController.cs` | `List` eylemine iki `[FromQuery]` | DL-1 |
-| `src/Diten.InventoryService.Application/Common/Upstream/SkuReference.cs`, `src/Diten.InventoryService.Infrastructure/Upstream/ProductMasterHttpClient.cs` | `Name` (sona isteğe bağlı parametre) — **X-1, MOD-0173** | DL-1 |
+| `src/Diten.InventoryService.Application/Common/Upstream/SkuReference.cs`, `src/Diten.InventoryService.Infrastructure/Upstream/ProductMasterHttpClient.cs` | eklemeli SKU `name` okuması: `SkuReference`'a sona `string? Name = null`, istemci `getSku` cevabından `name`'i okur — **X-1, MOD-0173; XMC-001 sahip onayı (Beste, 2026-11-13, `docs/records/decisions/2026-11/mvp5-wms-ct-owner-decisions-2026-11-13.md:60-63`)** | DL-1 |
 | `tests/Diten.InventoryService.Tests/CycleCount/` altında yeni `CycleCountDisplayCodesTests.cs`, `CycleCountListFilterTests.cs`; `CycleCountTestInfrastructure.cs` sahte PRODUCT-MASTER'a `name` | testler | DL-1 |
 | `docs/analysis/contracts/wms-count-bundle.openapi.yaml` | eklemeli sürüm | CT dondurma adımı |
 | `tests/Diten.InventoryService.Tests/Contract/Fixtures/wms-count-bundle-v1.1.0.openapi.yaml` (yeni, 1.1.0'ın birebir kopyası), `tests/Diten.InventoryService.Tests/CycleCount/WmsCountBundleContractTests.cs` | eklemeli sürüm testi | CT dondurma adımı |
@@ -198,7 +200,7 @@ Hepsi `services/Diten.InventoryService/` altında (aksi yazılmadıkça):
 | PRODUCT-MASTER `getSku` `name` (v1.1) | sözleşmede var; MDM'in canlıda gönderdiği **ölçülmedi** | gönderilmezse `skuName` yok (AC-4); DL-1 canlı ölçümü (§17) |
 | Location `Code`, Lot `LotNumber` | aynı servis, aynı veritabanı | ek servis çağrısı yok |
 | Merkezi denetim altyapısı | var (`tests/architecture/audit-ledger/Diten.InventoryService.md`, `inventory-merkezi-iletim`, yol b) | yeni komut yok (§21) |
-| MOD-0182 X-14 (WMS-COUNT-BUNDLE eklemeli sürümünde `scanRef` önek notu) | MOD-0182 DL-3'e bağlı | sürüm numarası sırası — Q-4 |
+| MOD-0182 X-14 (WMS-COUNT-BUNDLE eklemeli sürümünde `scanRef` önek notu) | MOD-0182 DL-3'e bağlı | sürüm numarası dondurulma sırasıyla (Q-4) |
 
 ## 8. Runtime Constraints
 
@@ -224,7 +226,7 @@ Hepsi `services/Diten.InventoryService/` altında (aksi yazılmadıkça):
 
 ### 8.2 `skuName` dil kuralı (K-2 "dil kuralıyla"; K-4 bu kuralı kullanır)
 
-Öneri (Q-2, sahip seçimi bekliyor):
+Seçim (Q-2: MDM `getSku` `name` aynen — Beste, 2026-11-13):
 
 1. `skuName` = PRODUCT-MASTER `getSku` `name`'in **olduğu gibi** kopyası. PRODUCT-MASTER adı tek değerlidir, dil boyutu yoktur
    (`product-master-bundle.openapi.yaml:742`: "yalnız gösterim içindir; ayrıştırılmaz") — ana veri, kullanıcının girdiği dilde durur.
@@ -261,7 +263,7 @@ Mevcut Evidence kuralı (`name, SKU or lot that cannot be read is the localized 
 
 ### 8.5 Sözleşme eki (CT tek yazıcı adımı)
 
-Eklemeli sürüm (beklenen **1.2.0**; numara dondurulma sırasıyla verilir — Q-4; emsal CT kararı WMS-BUNDLE sürüm sırası,
+Eklemeli sürüm (numara dondurulma sırasıyla verilir — Q-4; bugün sıradaki **1.2.0**; MOD-0182 X-14 eki önce donarsa bir sonraki; emsal CT kararı WMS-BUNDLE sürüm sırası,
 `docs/records/decisions/2026-11/mvp5-wms-ct-owner-decisions-2026-11-13.md:57-59`):
 
 | Yer | Ek |
@@ -409,9 +411,9 @@ Her sabotaj tek satırdır, koşulur, kırmızı görülür ve geri alınır; ka
 - [x] Test expectations (§17)
 - [x] Audited Events tablosu (§21)
 - [x] Sayfa yardımı: sayfa yok; tur yok (§25)
-- [ ] Q-1…Q-4 sahip / CT seçimi (§19.4)
+- [x] Q-1…Q-4 sahip / CT seçimi (§19.4; `docs/records/decisions/2026-11/mvp5-wms-ct-owner-decisions-2026-11-13.md:60-63`)
 - [ ] Bağımsız inceleme (CT-APR-02) ve onay satırı (CT-APR-01, onaylayan Ali)
-- [ ] X-1 sahip onayı (dilim başlamadan)
+- [x] X-1 sahip onayı (XMC-001, Beste, 2026-11-13)
 - [ ] CT: registry satırı `MOD-0181-FU01`; dondurmadan sonra mobil sözleşme notu (§8.4 süzgeç uyarısı dahil)
 
 ## 19. Implementation Notes
@@ -437,7 +439,7 @@ Her sabotaj tek satırdır, koşulur, kırmızı görülür ve geri alınır; ka
 - Bin kodu okuması var: `LocationNamesAsync` (`CycleCountRepository.cs:321-328`, TenantId + LegalEntityId süzgeçli).
 - Evidence aynı adları dosya için okuyup "okunamadı" sözcüğüne düşer (`services/Diten.InventoryService/src/Diten.InventoryService.Application/Features/CountEvidenceExports/CountEvidenceDocumentBuilder.cs:76-105`).
 - Servis cevapları entegrasyon testlerinde donmuş dosyanın kapalı şemasına göre doğrulanır (`services/Diten.InventoryService/tests/Diten.InventoryService.Tests/CycleCount/CycleCountContract.cs:9-14`)
-  — dosyada olmayan bir üyeyi yazan servis cevabı kırmızı olur; Q-3 bu yüzden sıra sorusudur.
+  — dosyada olmayan bir üyeyi yazan servis cevabı kırmızı olur; Q-3 = A (önce dondurma) bu yüzden taslak doğrulayıcıyı gereksiz kılar.
 - Gateway testi sürüm metnini sabitler (`Mod0181CycleCountRouteTests.cs:120` `"1.1.0"`) ve uç sayısını (`:32` 25).
 
 ### 19.3 Çıkarımlar ve varsayımlar
@@ -445,17 +447,20 @@ Her sabotaj tek satırdır, koşulur, kırmızı görülür ve geri alınır; ka
 - Ebeveynin DL-1…DL-5 kodu yalnız MVP-1 hattında ve canlıda değil; bu yüzden eski satırlar için doldurma gerekmez (varsayım: FU, hat main'e
   gelmeden ya da kiracı sayımı başlamadan canlıya çıkar; değilse eski satırlarda üyeler yoktur ve istemci kuralı §8.4 bunu karşılar).
 - PRODUCT-MASTER `getSku` `name` canlı MDM'de gönderiliyor mu ölçülmedi; gönderilmiyorsa `skuName` gelmez, diğer üç üye gelir (AC-4, AC-15).
-- Seçilen sıra A ise (Q-3) servis 1.1 cevapları yeni dosyaya göre de geçerlidir — bütün ekler isteğe bağlı (çıkarım, şemadan); dondurma
+- Seçilen sıra A (Q-3) ile servis 1.1 cevapları yeni dosyaya göre de geçerlidir — bütün ekler isteğe bağlı (çıkarım, şemadan); dondurma
   commit'inde mevcut testlerin yeşil kalması bunun ölçüsüdür.
 
-### 19.4 Açık sorular (sahip / CT seçimi bekliyor)
+### 19.4 Seçimler (r1'de açık sorulardı; r2'de seçildi)
 
-| # | Soru | Seçenekler | Öneri | Kim |
+Kaynak: `docs/records/decisions/2026-11/mvp5-wms-ct-owner-decisions-2026-11-13.md:60-63` (commit `a1979335f`).
+
+| # | Soru | Seçim | Kim | Pakette |
 |---|---|---|---|---|
-| Q-1 | Görünen üyeler ne zaman yazılır? | A: satır yaratılırken bir kez (release / bulunan / yeniden sayım), kanıt kopyası (§2.3 kural 3) · B: her okumada çözülür (satır listesinde PRODUCT-MASTER toplu okuma, Location / Lot okuması; güncel ad, ama her liste okumasında servis çağrısı ve başarısızlıkta eksik üye) | A — MOD-0182 `Resolved` ve WMS-BUNDLE `warehouseCode` emsali; release'e ek çağrı yok; domain-config "lokal kopya" sınırı §2.3 kural 3 ile yorumlanır | Beste |
-| Q-2 | `skuName` dil kuralı | A: §8.2 (ana veri adı olduğu gibi, dilden bağımsız, yoksa üye yok; SKU düzeyi adı) · B: Global Ürün adı (`getProduct`) · C: çok dilli ad PRODUCT-MASTER'a gelene kadar `skuName` hiç eklenmez | A — K-4 FU'su aynı kuralı kullanır | Beste |
-| Q-3 | Sözleşme ile kodun sırası | A: CT önce dondurur (1.1 cevapları yeni dosyaya göre geçerli), sonra DL-1 donmuş dosyaya göre ölçülür; mobil sözleşmeyi hemen alır · B: önce DL-1, taslak doğrulayıcıyla (1.1.0 emsali `CountEvidenceDraftContract`), sonra dondurma | A — ekler küçük ve tam yazılı; mobil bekliyor; taslak doğrulayıcı gerekmez | CT (Beste) |
-| Q-4 | Sürüm numarası | MOD-0182 X-14'ün WMS-COUNT-BUNDLE eki (`scanRef` önek notu) önce donarsa bu ek 1.3.0 olur; değilse 1.2.0 | dondurma sırası (WMS-BUNDLE emsali); paket metni "sıradaki eklemeli sürüm" der, mobil notu numarayı dondurmada yazar | CT |
+| Q-1 | Görünen üyeler ne zaman yazılır? | A — satır açılırken (release / bulunan / yeniden sayım) bir kez yazılır, sonra değişmez; kanıt kopyası (§2.3 kural 3). B (her okumada çözme) seçilmedi | Beste | §1, §2.3, §4.1, §8.1 |
+| Q-2 | `skuName` dil kuralı | MDM `getSku` `name` aynen: tek değerli, dil boyutu yok, `Accept-Language` etkilemez, yoksa üye yazılmaz; K-4 aynı kuralı kullanır | Beste | §8.2, AC-4, AC-7 |
+| Q-3 | Sözleşme ile kodun sırası | A — önce CT sözleşme dondurma, sonra DL-1 (donmuş dosyaya göre ölçülür; taslak doğrulayıcı yok) | CT | §8.5, §23, §24 |
+| Q-4 | Sürüm numarası | dondurulma sırasıyla numaralanır (WMS-BUNDLE kararı emsal); bugün sıradaki 1.2.0, MOD-0182 X-14 eki önce donarsa bir sonraki | CT | §1, §8.5 |
+| X-1 | MOD-0173 iki dosyaya eklemeli SKU `name` okuması | evet — XMC-001 sahip onayı | Beste | §5, §24 |
 
 ## 20. Follow-up Items
 
@@ -489,7 +494,7 @@ Yeni kayıt türü yok; kod üretilmez. `locationCode` ve `skuCode` başka modü
 | DL-1 | çekirdek: satırda dört görünen üye (release / bulunan / yeniden sayım yazımı, okuma eşlemesi, dil kuralı) + liste `assignedTo` / `unassigned` süzgeci + indeks (arka uç; izin ve uç değişmez) | Owned Objects, Entity Fields, Indexes, Görünen kodların yazımı, `skuName` dil kuralı (K-2 "dil kuralıyla"; K-4 bu kuralı kullanır), Liste süzgeci (`listCycleCounts`), Geriye uyum ve tüketiciler, Backend File Convention, Validation Rules, Failure Path to Verify, Authorization Convention, Audited Events | E4 | plan kimliği yok | plan satırı yok |
 
 **CT sözleşme dondurma adımı** (dilim değildir; CT tek yazıcı): §8.5 — Sözleşme eki (CT tek yazıcı adımı), Gateway / API Routing Decision
-(X-2 sürüm sabiti), AC-13, AC-14. Sırası Q-3'e bağlıdır (öneri: DL-1'den önce).
+(X-2 sürüm sabiti), AC-13, AC-14. Sıra Q-3 = A: CT dondurması DL-1'den **önce**.
 
 Plan hizalaması: plan satırı bu oturuma verilmedi; plan dosyası depoda değil — "plan satırı yok" (`module-pack-standard.md` §16).
 
@@ -499,12 +504,12 @@ Paket onaylanmadan (künye `approved` / `ready-for-dev` + CT-APR-02 inceleme kay
 
 | Adım | Başlamadan kapanması gereken | Seam'ler (XMC-001) | AC | Sabotajlar |
 |---|---|---|---|---|
-| CT dondurma | Q-3, Q-4; Q-1 / Q-2 (üye adları ve açıklama metni bunlara bağlı) | X-2 `Mod0181CycleCountRouteTests.cs` `ContractVersion` (integration-agent dosyası; yalnız sürüm metni, aynı commit) | AC-13, AC-14 | S-FU01-13, S-FU01-14 |
-| DL-1 | Q-1, Q-2; X-1 sahip onayı; Q-3 = A seçilirse CT dondurması | X-1 MOD-0173 `SkuReference.cs` + `ProductMasterHttpClient.cs` (sona isteğe bağlı `Name`; mevcut çağıranlar değişmez — konumlu kurucu korunur) | AC-1…AC-12, AC-15 | S-FU01-1, S-FU01-2, S-FU01-3, S-FU01-4a, S-FU01-4b, S-FU01-5, S-FU01-6a, S-FU01-6b, S-FU01-7, S-FU01-8, S-FU01-9, S-FU01-10, S-FU01-11, S-FU01-12 (AC-15 kanıt maddesi — kendi sabotajı yok) |
+| CT dondurma | seçimler yapıldı (Q-1…Q-4); paket onayı | X-2 `Mod0181CycleCountRouteTests.cs` `ContractVersion` (integration-agent dosyası; yalnız sürüm metni, aynı commit) | AC-13, AC-14 | S-FU01-13, S-FU01-14 |
+| DL-1 | CT dondurması (Q-3 = A); X-1 onaylı | X-1 MOD-0173 `SkuReference.cs` + `ProductMasterHttpClient.cs` (sona isteğe bağlı `Name`; mevcut çağıranlar değişmez — konumlu kurucu korunur) | AC-1…AC-12, AC-15 | S-FU01-1, S-FU01-2, S-FU01-3, S-FU01-4a, S-FU01-4b, S-FU01-5, S-FU01-6a, S-FU01-6b, S-FU01-7, S-FU01-8, S-FU01-9, S-FU01-10, S-FU01-11, S-FU01-12 (AC-15 kanıt maddesi — kendi sabotajı yok) |
 
 | XMC | Dosya | Değişiklik | Sahip | Durum |
 |---|---|---|---|---|
-| X-1 | `services/Diten.InventoryService/src/Diten.InventoryService.Application/Common/Upstream/SkuReference.cs`, `services/Diten.InventoryService/src/Diten.InventoryService.Infrastructure/Upstream/ProductMasterHttpClient.cs` | `SkuReference`'a sona `string? Name = null`; istemci `getSku` cevabından `name`'i `OptionalString` ile okur (`canonicalCode` satırının yanında). Yalnız gösterim; hiçbir kural okumaz. Emsal: "owner step MOD-0173 (upstream okumaları): SKU kodu" (`bd50db68b`) | MOD-0173 (merkez, Beste) | dilim başlamadan sahip onayı bekliyor |
+| X-1 | `services/Diten.InventoryService/src/Diten.InventoryService.Application/Common/Upstream/SkuReference.cs`, `services/Diten.InventoryService/src/Diten.InventoryService.Infrastructure/Upstream/ProductMasterHttpClient.cs` | `SkuReference`'a sona `string? Name = null`; istemci `getSku` cevabından `name`'i `OptionalString` ile okur (`canonicalCode` satırının yanında). Yalnız gösterim; hiçbir kural okumaz. Emsal: "owner step MOD-0173 (upstream okumaları): SKU kodu" (`bd50db68b`) | MOD-0173 (merkez, Beste) | sahip onaylı (XMC-001, Beste, 2026-11-13, `docs/records/decisions/2026-11/mvp5-wms-ct-owner-decisions-2026-11-13.md:60-63`) |
 | X-2 | `gateway/Diten.ApiGateway.Tests/Mod0181CycleCountRouteTests.cs` | `ContractVersion` sabiti yeni sürüm; uç sayısı 25 değişmez | integration-agent (ebeveyn DL-6) | CT dondurma commit'inde |
 
 Tek çalışma dalı: `feature/sce/mod-0173-inventory-ledger-valuation` (ebeveyn Q-23 = A).
