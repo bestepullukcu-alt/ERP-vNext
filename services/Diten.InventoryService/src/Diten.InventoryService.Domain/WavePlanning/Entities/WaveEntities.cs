@@ -72,6 +72,57 @@ public sealed class Wave : EntityBase
 }
 
 /// <summary>
+/// One planned pick of a released wave in route order (pack §4.1 <c>PickPlan[]</c>, §8.7): an allocation's planned bin of a member order and
+/// its <see cref="Sequence"/> 1..n. Written ONCE by the release and never changed or recomputed (AC-28) — a recovery reads it as it is.
+/// </summary>
+public sealed class WavePickPlanItem
+{
+    public int Sequence { get; set; }
+
+    public Guid OutboundId { get; set; }
+
+    public int LineSeq { get; set; }
+
+    public int AllocSeq { get; set; }
+
+    public Guid LocationId { get; set; }
+
+    public string BinCode { get; set; } = string.Empty;
+
+    public string ZoneKey { get; set; } = string.Empty;
+
+    public string? Aisle { get; set; }
+
+    public int? Rack { get; set; }
+
+    public int? Level { get; set; }
+
+    public int? Position { get; set; }
+
+    /// <summary>The bin code is not in the bulk format: the pick is placed after the zone's parsed picks, in code order (pack §8.7 rule 5).</summary>
+    public bool RouteFallback { get; set; }
+
+    public WavePickPlanItem Copy() => (WavePickPlanItem)MemberwiseClone();
+}
+
+/// <summary>Pack §4.1 <c>RouteSummary</c>: what the route computation produced, stored with the plan.</summary>
+public sealed class WaveRouteSummary
+{
+    public int TaskCount { get; set; }
+
+    public int FallbackCount { get; set; }
+
+    /// <summary>Sum of the Manhattan steps between consecutive parsed picks (pack §8.7 "Ölçü"); fallback picks are not measured.</summary>
+    public int ProxyDistance { get; set; }
+
+    public DateTimeOffset ComputedAtUtc { get; set; }
+
+    public string Algorithm { get; set; } = string.Empty;
+
+    public WaveRouteSummary Copy() => (WaveRouteSummary)MemberwiseClone();
+}
+
+/// <summary>
 /// One wave–outbound membership (pack §4.2). The order enters WHOLE (D-8); the counts are copied from the MOD-0178 outbound when it is added
 /// (lines, allocations, planned bins) and feed the limit warnings only — they are not stock. A partial unique index on
 /// (tenant, company, outbound) where <see cref="Active"/> keeps an order in at most one active wave.
