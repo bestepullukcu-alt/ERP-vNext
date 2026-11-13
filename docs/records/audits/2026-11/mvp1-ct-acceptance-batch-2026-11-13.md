@@ -119,3 +119,19 @@ Ortam: ana checkout Web 5001 (dotnet watch), hat `73b632263` (`ct/line-ff-2026-1
 - Kalan (kabul kapıları): X-7 RECORD-CODE-ALLOCATE 1.1.0 (CT), BUSINESS-PARTNER-READ 1.0.0 dondurma (CT), X-8 Gateway rotası
   (integration-agent), A-5 ortam (Platform `TrustedRecordCode:Mdm` + `AllowedRecordTypes` "BPT", MDM `RecordCodeAllocator__*`),
   ardından AC-15 + S-15 canlı kanıt. CT kendi tam koşusunu makine boşalınca yapar.
+
+## Ek — MOD-0012-FU01 DL-1 (kiracı sır kasası) · KOŞULLU (2026-11-14)
+
+- Commit'ler: `c85d3b35f` (kod, testler, X-3, X-2 defter + AcceptedTrails aynı commit), `b7096e8e6` (sızıntı taraması ek vakası),
+  `80b54d844` (eşzamanlı ikiz istekte kaybeden ilk cevabı alır), `e6b4d487e` (hattı alma).
+- Geliştirici: AC-1…AC-15 yeşil (AC-3 (b)/(d), AC-7 ve AC-9 resolve bacakları DL-2); 26 sabotaj kırmızı → geri al → yeşil (S-11a iki maske
+  notuyla); test vektörleri üretim kodundan bağımsız (Node.js crypto). Filtresiz: Platform 9509 / 22 (20 taban + 2 guard), BackgroundJobs
+  93 / 1 (taban), CompositionGuard 12 / 0, Eventing 68 / 0, TenantArchitecture 229 / 5 (taban), Gateway 384 / 0. KEK'siz dev başlangıcı
+  ölçüldü; appsettings değişmedi.
+- Kalan kırmızı: `LoginOnlyEndpointGuardTests` 2 vaka — yeni iç denetleyici `TrustedServiceSchemeControllers`'a eklenmeli; CT onayı verildi
+  (tek satır + sabotaj), FIX bekleniyor.
+- CT kararları (sapmalar 1–8 kabul): SourceService = Diten.Platform (çağıran metadata'da), denetim anahtarı `Version`, özel host + kompozisyon
+  sabitleme, iki ek dosya, 503 `SECRET_AUDIT_UNAVAILABLE`, 401 gövdesi bir kez ölçülecek, `Open` DL-2'de, 404 / 409 ret kayıtları. Paket metni
+  sonraki revizyonda hizalanır.
+- Kabul kapıları: Ali Q-1, Q-2, Q-3, Q-4, Q-13 (kod Q-1'i ISecretsProvider + IKeyEncryptionKeyProvider dikişiyle karşılıyor); CT Q-12
+  domain-config Vault satırı.
