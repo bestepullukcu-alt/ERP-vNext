@@ -105,6 +105,8 @@ public sealed class OutboundAllocationPlanner
             return address;
         }
 
+        if (CustomerLinkError(input.CustomerRef, input.CustomerAddressId) is { } link) return link;
+
         var orderLines = new HashSet<string>(StringComparer.Ordinal);
         foreach (var line in input.Lines)
         {
@@ -130,9 +132,27 @@ public sealed class OutboundAllocationPlanner
     public static string? AddressError(OutboundAddressInput address)
     {
         if (string.IsNullOrWhiteSpace(address.Name) || string.IsNullOrWhiteSpace(address.Country)) return "shipTo.name and shipTo.country are required.";
-        return new[] { address.Name, address.Country, address.City, address.PostalCode, address.Line1, address.Line2 }.Any(v => v is { Length: > 200 })
-            ? "shipTo members must be at most 200 characters."
+        if (new[] { address.Name, address.Country, address.City, address.PostalCode, address.Line1, address.Line2, address.CountryName, address.District }
+            .Any(v => v is { Length: > 200 }))
+            return "shipTo members must be at most 200 characters.";
+        // MOD-0178-FU01 DL-2 (pack §12): the CRM code members are at most 100
+        return new[] { address.CityRef, address.DistrictRef }.Any(v => v is { Length: > MaxCustomerCodeLength })
+            ? "shipTo.cityRef and shipTo.districtRef must be at most 100 characters."
             : null;
+    }
+
+    /// <summary>FU01 DL-2 (pack §4.1 / §12): <c>customerAddressId</c>, <c>cityRef</c>, <c>districtRef</c> — at most 100 characters.</summary>
+    public const int MaxCustomerCodeLength = 100;
+
+    /// <summary>
+    /// MOD-0178-FU01 DL-2 (pack §8.5 item 1, §12): <c>customerAddressId</c> is 1–100 characters and is sent only together with <c>customerRef</c>
+    /// (create, preview and update alike) — else 400 <c>INVALID_REQUEST</c>, before the key lookup and before any CRM call.
+    /// </summary>
+    public static string? CustomerLinkError(Guid? customerRef, string? customerAddressId)
+    {
+        if (customerAddressId is null) return null;
+        if (customerRef is null) return "customerAddressId is sent only together with customerRef.";
+        return customerAddressId.Trim().Length is 0 or > MaxCustomerCodeLength ? "customerAddressId must be 1-100 characters." : null;
     }
 
     // ── step 1: warehouse and Staging ───────────────────────────────────────────────────────────────────────

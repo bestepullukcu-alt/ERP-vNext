@@ -72,7 +72,7 @@ public sealed class OutboundShipmentReads
             o.StagingLocationId.ToString("D"),
             o.StagingLocationCode,
             o.OrderRef,
-            new OutboundAddressDto(o.ShipTo.Name, o.ShipTo.Country, o.ShipTo.City, o.ShipTo.PostalCode, o.ShipTo.Line1, o.ShipTo.Line2),
+            Address(o.ShipTo),
             o.Note,
             o.Status.ToString(),
             o.IsItemLevel(),
@@ -101,8 +101,17 @@ public sealed class OutboundShipmentReads
             packages is null ? null : packages.OrderBy(p => p.PackageNumber, StringComparer.Ordinal).Select(Package).ToList(),
             o.CancelReason,
             o.ShortDispatchUnresolved.Count == 0 ? null : o.ShortDispatchUnresolved.Select(u => new ShortDispatchUnresolvedDto(u.SkuId.ToString("D"), u.LotId,
-                Q(u.Expected), Q(u.Issued), u.Reason)).ToList());
+                Q(u.Expected), Q(u.Issued), u.Reason)).ToList(),
+            CustomerRefWire(o.CustomerRef),
+            o.CustomerAddressId);
     }
+
+    /// <summary>FU01 DL-2 (pack §4.1): the canonical lower-case "D" form; null (not written — rule 4) when the recipient was entered by hand.</summary>
+    public static string? CustomerRefWire(Guid? customerRef) => customerRef?.ToString("D");
+
+    /// <summary>The ship-to copy as the wire carries it; the FU01 DL-2 code / name members only when set (pack §4.1a).</summary>
+    public static OutboundAddressDto Address(OutboundAddress a)
+        => new(a.Name, a.Country, a.City, a.PostalCode, a.Line1, a.Line2, a.CountryName, a.CityRef, a.District, a.DistrictRef);
 
     public static OutboundShipmentSummaryDto Summary(OutboundShipment o)
         => new(o.Id.ToString("D"), o.OutboundNumber, o.Status.ToString(), o.WarehouseId.ToString("D"), o.WarehouseCode, o.OrderRef, o.ShipTo.Name,
