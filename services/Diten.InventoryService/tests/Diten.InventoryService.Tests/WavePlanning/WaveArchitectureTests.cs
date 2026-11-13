@@ -41,7 +41,7 @@ public sealed class WaveArchitectureTests(WaveApiFactory factory) : IClassFixtur
     // ── AC-1 ─────────────────────────────────────────────────────────────────────────────────────────────
 
     [Fact]
-    public void AC1_the_draft_names_23_operations_and_its_DL1_table_is_the_controllers_routes_and_keys()
+    public void AC1_the_draft_names_23_operations_and_its_DL1_and_DL2_rows_are_the_controllers_routes_and_keys()
     {
         var rows = WaveDraftContract.DraftRows();
         Assert.Equal(23, rows.Count);
@@ -51,14 +51,33 @@ public sealed class WaveArchitectureTests(WaveApiFactory factory) : IClassFixtur
         Assert.All(rows, r => Assert.Contains(r.Method, new[] { "GET", "POST" })); // no PUT / DELETE anywhere in the bundle
         Assert.Contains("1.0.0-draft", File.ReadAllText(Path.Combine(TestInfrastructure.RepoPaths.Root, WaveDraftContract.DraftPath.Replace('/', Path.DirectorySeparatorChar))));
 
-        var binding = rows.Where(r => r.Dl1).Select(r => $"{r.Method} {r.Path} {r.Permission}").Order(StringComparer.Ordinal).ToList();
+        Assert.Equal(14, rows.Count(r => r.Dl1));
+        Assert.Equal(["releaseWave", "listWaveTasks"], rows.Where(r => r.Slice == "DL-2").Select(r => r.OperationId));
+        var delivered = rows.Where(r => r.Slice is "DL-1" or "DL-2").ToList();   // the slices delivered so far (DL-2: release, tasks)
+        var binding = delivered.Select(r => $"{r.Method} {r.Path} {r.Permission}").Order(StringComparer.Ordinal).ToList();
         var served = Actions().SelectMany(a => a.GetCustomAttributes<HttpMethodAttribute>().Select(h => $"{Route(h)} {Key(a)}")).Order(StringComparer.Ordinal).ToList();
-        Assert.Equal(14, binding.Count);
-        Assert.Equal(binding, served); // the draft's binding table = what the service serves (route, verb, key)
+        Assert.Equal(16, binding.Count);
+        Assert.Equal(binding, served); // the draft's rows of the delivered slices = what the service serves (route, verb, key)
 
-        // the test's own operation table (what the contract handler validates) is the draft's DL-1 table too
-        Assert.Equal(rows.Where(r => r.Dl1).Select(r => $"{r.Method} {r.Path} {r.OperationId}").Order(StringComparer.Ordinal),
+        // the test's own operation table (what the contract handler validates) is those rows too
+        Assert.Equal(delivered.Select(r => $"{r.Method} {r.Path} {r.OperationId}").Order(StringComparer.Ordinal),
             WaveDraftContract.Operations.Select(o => $"{o.Method} /{o.Template} {o.OperationId}").Order(StringComparer.Ordinal));
+    }
+
+    /// <summary>The two DL-2 operations answer in the draft's shape, over real MOD-0178 outbounds (the release needs a deferred order).</summary>
+    [Fact]
+    public async Task AC1_the_DL2_operations_answer_in_the_draft_shape()
+    {
+        var s = await WaveSeam.ReadyAsync(factory);
+        var wave = await s.WaveWithAsync(await s.OutboundAsync(40));
+
+        var released = await s.ReleasedAsync(wave);
+        var tasks = await Expect(s.W.GetAsync($"/api/warehouse/waves/{Id(wave)}/tasks"), 200);
+
+        Assert.Equal("Released", released.GetProperty("wave").GetProperty("status").GetString());
+        Assert.Equal(2, tasks.GetProperty("total").GetInt32());
+        Assert.True(WaveDraftContract.Validated.ContainsKey("releaseWave 200"));
+        Assert.True(WaveDraftContract.Validated.ContainsKey("listWaveTasks 200"));
     }
 
     /// <summary>Every DL-1 operation answers in the draft's shape — one walk through all 14, each validated by the contract handler.</summary>
@@ -81,7 +100,7 @@ public sealed class WaveArchitectureTests(WaveApiFactory factory) : IClassFixtur
         await Expect(s.GetAsync($"/api/warehouse/waves/{Id(wave)}/events"), 200);
         await Expect(s.GetSettingsAsync(), 200);
 
-        foreach (var operation in WaveDraftContract.Operations)
+        foreach (var operation in WaveDraftContract.Operations.Where(o => o.OperationId is not ("releaseWave" or "listWaveTasks")))
         {
             Assert.True(WaveDraftContract.Validated.Keys.Any(k => k.StartsWith(operation.OperationId + " 20", StringComparison.Ordinal)),
                 $"{operation.OperationId} was never validated against the draft");
@@ -107,7 +126,7 @@ public sealed class WaveArchitectureTests(WaveApiFactory factory) : IClassFixtur
         Assert.NotEmpty(WaveControllers());
         Assert.All(WaveControllers(), t => Assert.Equal("Diten.InventoryService.Api.Controllers.WavePlanning", t.Namespace));
         var enforced = Actions().Select(Key).ToList();
-        Assert.Equal(14, enforced.Count);
+        Assert.Equal(16, enforced.Count);
         Assert.All(enforced, k => Assert.NotEqual(string.Empty, k)); // every action carries [HasPermission]
         Assert.Equal(declared.Order(StringComparer.Ordinal), enforced.Distinct().Order(StringComparer.Ordinal));
     }
@@ -130,7 +149,7 @@ public sealed class WaveArchitectureTests(WaveApiFactory factory) : IClassFixtur
         Assert.DoesNotContain(warehouse, k => k.StartsWith(WavePermissions.Prefix, StringComparison.Ordinal));
 
         var waves = Keys(new WavePlanningManifestProvider().GetManifest());
-        Assert.True(waves.Count >= 5, $"vacuous scan: {waves.Count} MOD-0180 keys");
+        Assert.True(waves.Count >= 6, $"vacuous scan: {waves.Count} MOD-0180 keys");
         Assert.All(waves, k => Assert.StartsWith(WavePermissions.Prefix, k, StringComparison.Ordinal));
     }
 
@@ -146,9 +165,9 @@ public sealed class WaveArchitectureTests(WaveApiFactory factory) : IClassFixtur
         Assert.Equal(
             [
                 "GET waves", "GET waves/candidates", "GET waves/settings/{warehouseId}", "GET waves/{waveId:guid}", "GET waves/{waveId:guid}/events",
-                "GET waves/{waveId:guid}/load", "GET waves/{waveId:guid}/orders", "GET waves/{waveId:guid}/suggestions", "POST waves",
-                "POST waves/settings/{warehouseId}/update", "POST waves/{waveId:guid}/cancel", "POST waves/{waveId:guid}/orders",
-                "POST waves/{waveId:guid}/orders/remove", "POST waves/{waveId:guid}/update"
+                "GET waves/{waveId:guid}/load", "GET waves/{waveId:guid}/orders", "GET waves/{waveId:guid}/suggestions", "GET waves/{waveId:guid}/tasks",
+                "POST waves", "POST waves/settings/{warehouseId}/update", "POST waves/{waveId:guid}/cancel", "POST waves/{waveId:guid}/orders",
+                "POST waves/{waveId:guid}/orders/remove", "POST waves/{waveId:guid}/release", "POST waves/{waveId:guid}/update"
             ],
             routes);
     }
@@ -176,13 +195,13 @@ public sealed class WaveArchitectureTests(WaveApiFactory factory) : IClassFixtur
     }
 
     [Fact]
-    public async Task AC12_a_maintenance_round_sends_nothing_in_DL1_and_creates_no_wave()
+    public async Task AC12_a_maintenance_round_with_nothing_to_recover_sends_nothing_and_creates_no_wave()
     {
         var s = await WaveScenario.ManagedAsync(factory);
         s.SeedOutbound();
         var service = (Diten.InventoryService.Persistence.WavePlanning.WaveMaintenanceHostedService)factory.Services.GetService(typeof(Diten.InventoryService.Persistence.WavePlanning.WaveMaintenanceHostedService))!;
 
-        Assert.Equal(0, await service.RunOnceAsync());
+        Assert.Equal(0, await service.RunReconcileOnceAsync(default, [s.Tenant]));
 
         Assert.Empty(s.Stored(Diten.InventoryService.Persistence.WavePlanning.WaveCollections.Waves));
         Assert.Empty(s.Stored(Diten.InventoryService.Persistence.WavePlanning.WaveCollections.Orders));
@@ -196,7 +215,8 @@ public sealed class WaveArchitectureTests(WaveApiFactory factory) : IClassFixtur
         var types = typeof(Wave).Assembly.GetTypes()
             .Where(t => t.Namespace?.StartsWith("Diten.InventoryService.Domain.WavePlanning", StringComparison.Ordinal) == true && typeof(EntityBase).IsAssignableFrom(t))
             .ToList();
-        Assert.Equal(["Wave", "WaveEvent", "WaveOrder", "WaveOutboundDocument", "WaveWarehouseSettings"], types.Select(t => t.Name).Order(StringComparer.Ordinal));
+        Assert.Equal(["Wave", "WaveEvent", "WaveOrder", "WaveOutboundDocument", "WaveTaskDocument", "WaveWarehouseSettings"],
+            types.Select(t => t.Name).Order(StringComparer.Ordinal));
         var all = typeof(Wave).Assembly.GetTypes().Where(t => t.Namespace?.StartsWith("Diten.InventoryService.Domain.WavePlanning", StringComparison.Ordinal) == true);
         var carriers = all.Where(t => t.GetProperties().Any(p => p.Name is "OnHand" or "Available" or "Reserved")).Select(t => t.Name).ToList();
         Assert.True(carriers.Count == 0, "a MOD-0180 type carries a stock total: " + string.Join(", ", carriers));

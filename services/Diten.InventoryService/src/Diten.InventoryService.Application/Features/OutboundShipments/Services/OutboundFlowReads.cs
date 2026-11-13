@@ -66,7 +66,15 @@ public static class OutboundFlowReads
         Put(shipTo, "postalCode", o.ShipTo.PostalCode);
         Put(shipTo, "line1", o.ShipTo.Line1);
         Put(shipTo, "line2", o.ShipTo.Line2);
+        // MOD-0178-FU01 DL-2 (pack §4.1a, §8.5 item 6): the code / name members and the CRM link — written only when set (a hand-entered
+        // outbound's bytes do not change); none of them changes after ReadyToShip (the update refuses), so the drift hash stays stable
+        Put(shipTo, "countryName", o.ShipTo.CountryName);
+        Put(shipTo, "cityRef", o.ShipTo.CityRef);
+        Put(shipTo, "district", o.ShipTo.District);
+        Put(shipTo, "districtRef", o.ShipTo.DistrictRef);
         body["shipTo"] = shipTo;
+        Put(body, "customerRef", OutboundShipmentReads.CustomerRefWire(o.CustomerRef));
+        Put(body, "customerAddressId", o.CustomerAddressId);
         body["lines"] = lines;
         body["packages"] = packages.Where(p => p.Status == HandlingUnitStatus.Closed).OrderBy(p => p.PackageNumber, StringComparer.Ordinal).Select(p =>
         {

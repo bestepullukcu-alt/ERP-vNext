@@ -81,14 +81,5 @@ public abstract class WaveCommandHandler
     }
 
     /// <summary>A working copy of the stored wave (the stored instance stays as read for the compare-and-set).</summary>
-    protected static Wave Copy(Wave w) => new()
-    {
-        Id = w.Id, TenantId = w.TenantId, LegalEntityId = w.LegalEntityId, CreatedAt = w.CreatedAt, UpdatedAt = w.UpdatedAt, Version = w.Version,
-        IsDeleted = w.IsDeleted, DeletedAt = w.DeletedAt, Number = w.Number, CompanyCodePrefix = w.CompanyCodePrefix, WarehouseId = w.WarehouseId,
-        WarehouseCode = w.WarehouseCode, WaveType = w.WaveType, CutoffLocal = w.CutoffLocal, CutoffAtUtc = w.CutoffAtUtc, TimeZoneId = w.TimeZoneId,
-        CutoffAmbiguousResolved = w.CutoffAmbiguousResolved, ShipToFilter = w.ShipToFilter, MaxOrders = w.MaxOrders, MaxLines = w.MaxLines,
-        ResponsibleUserId = w.ResponsibleUserId, Note = w.Note, Status = w.Status, CreatedBy = w.CreatedBy, ReleasedBy = w.ReleasedBy, ReleasedAt = w.ReleasedAt,
-        CancelledBy = w.CancelledBy, CancelledAt = w.CancelledAt, CancelReason = w.CancelReason, CompletedAt = w.CompletedAt, IdempotencyKey = w.IdempotencyKey,
-        RequestFingerprint = w.RequestFingerprint, EventSeq = w.EventSeq, CorrelationId = w.CorrelationId
-    };
+    protected static Wave Copy(Wave w) => WaveSupport.Copy(w);
 }

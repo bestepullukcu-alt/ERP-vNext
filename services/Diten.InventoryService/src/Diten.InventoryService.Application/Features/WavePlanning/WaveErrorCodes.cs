@@ -50,4 +50,12 @@ public static class WaveErrorCodes
 
     /// <summary>503 — the user directory did not answer; nothing written.</summary>
     public const string ResponsibleDirectoryUnavailable = "WAVE_RESPONSIBLE_DIRECTORY_UNAVAILABLE";
+
+    // DL-2 — the release (pack §8.6, §8.17)
+    public const string Empty = "WAVE_EMPTY";
+    public const string OrdersIneligible = "WAVE_ORDERS_INELIGIBLE";
+    public const string LimitConfirmationRequired = "WAVE_LIMIT_CONFIRMATION_REQUIRED";
+    public const string ReleaseInProgress = "WAVE_RELEASE_IN_PROGRESS";
+    public const string ReleaseOutcomeUnknown = "WAVE_RELEASE_OUTCOME_UNKNOWN";
+    public const string NothingIssued = "WAVE_NOTHING_ISSUED";
 }

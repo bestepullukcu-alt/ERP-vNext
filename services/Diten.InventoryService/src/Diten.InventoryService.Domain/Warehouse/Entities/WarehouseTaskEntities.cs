@@ -152,6 +152,22 @@ public sealed class TaskConfirmation
     }
 }
 
+/// <summary>
+/// MOD-0180 seam (pack §5.1 X-2, §8.6; WMS-BUNDLE 1.2.0 <c>WaveRef</c>) — the wave that opened a pick task and the task's place in the wave's
+/// pick route. Written when the task is created, never changed; only on <see cref="WarehouseTaskKind.Pick"/> and only when a wave release
+/// opened the task.
+/// </summary>
+public sealed class WarehouseTaskWaveRef
+{
+    public Guid WaveId { get; set; }
+
+    public string WaveNumber { get; set; } = string.Empty;
+
+    public int Sequence { get; set; }
+
+    public WarehouseTaskWaveRef Copy() => (WarehouseTaskWaveRef)MemberwiseClone();
+}
+
 /// <summary>§4.1 — a putaway task (S1; S2 pick tasks share the head record with <see cref="Kind"/> Pick).</summary>
 public sealed class WarehouseTask : EntityBase
 {
@@ -260,10 +276,14 @@ public sealed class WarehouseTask : EntityBase
     /// <summary>DL-5: the outbound's number — the pick movement's <c>documentGroupId</c> (pack §8.19).</summary>
     public string? OutboundNumber { get; set; }
 
+    /// <summary>MOD-0180 seam (pack §5.1 X-2): the wave that opened this pick task; null (the member is not stored) on every other task.</summary>
+    public WarehouseTaskWaveRef? WaveRef { get; set; }
+
     public WarehouseTask Copy()
     {
         var copy = (WarehouseTask)MemberwiseClone();
         copy.Confirmations = Confirmations.Select(c => c.Copy()).ToList();
+        copy.WaveRef = WaveRef?.Copy();
         return copy;
     }
 }

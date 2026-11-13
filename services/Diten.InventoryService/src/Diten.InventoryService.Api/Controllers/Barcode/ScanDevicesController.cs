@@ -129,6 +129,8 @@ public sealed class ScanDevicesController : BarcodeControllerBase
     private IActionResult WithETag(Response<ScanDeviceResultDto> response)
     {
         if (response.IsSuccessful && response.Data is not null) Response.Headers.ETag = $"W/\"{response.Data.Device.Version}\"";
+        // an answer that carries the device key or the pairing code / QR is never stored by a cache or a proxy (CT FIX-01 D-1)
+        if (response.Data is { DeviceKey: not null } or { Pairing: not null }) Response.Headers.CacheControl = "no-store";
         return CreateActionResultInstance(response);
     }
 }

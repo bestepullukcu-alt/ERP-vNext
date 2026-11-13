@@ -1,8 +1,13 @@
+using Diten.InventoryService.Application.Common;
+using Diten.InventoryService.Application.Features.WavePlanning;
+using Diten.InventoryService.Application.Features.WavePlanning.Services;
+using Diten.InventoryService.Application.Features.Waves.Commands;
+using Diten.InventoryService.Domain.WavePlanning.Repositories;
 using MediatR;
-using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Logging;
+using Microsoft.Extensions.Options;
 
 namespace Diten.InventoryService.Persistence.WavePlanning;
 
@@ -10,40 +15,41 @@ namespace Diten.InventoryService.Persistence.WavePlanning;
 /// MOD-0180's background service (pack §5 Persistence row, §8.8; AC-12). It only ever SENDS wave commands through <see cref="IMediator"/> — it
 /// opens no transaction of its own and it never creates a wave (no periodic wave building, D-1): the commands it may send are
 /// <c>CompleteWaveReleaseCommand</c>, <c>ReleasePendingOrdersCommand</c> (DL-2) and <c>ReconcileWaveCommand</c> (DL-3) — an architecture test
-/// pins that list. <b>DL-1:</b> none of the three exists yet, so a round sends NOTHING; the loop, the interval setting
-/// (<c>Warehouse:Wave:ReconcileSeconds</c>, default 60) and the single-round method the tests call are in place for the later slices.
+/// pins that list. The reconcile round (<see cref="RunReconcileOnceAsync"/>, every <c>Warehouse:Wave:ReconcileSeconds</c>) completes the
+/// releases that stayed Releasing after their recovery lock passed: per wave a fresh scope in the wave's tenant + company with the release
+/// request's user as actor and a new correlation id. One wave's failure never stops the others. The loop does not start when
+/// <c>Warehouse:Wave:MaintenanceEnabled</c> is false; the single-round method is what the tests drive.
 /// </summary>
 public sealed class WaveMaintenanceHostedService : BackgroundService
 {
-    public const string IntervalSetting = "Warehouse:Wave:ReconcileSeconds";
-    public const int DefaultIntervalSeconds = 60;
-
     private readonly IServiceScopeFactory _scopeFactory;
+    private readonly WaveOptions _options;
+    private readonly WaveTime _clock;
     private readonly ILogger<WaveMaintenanceHostedService> _logger;
-    private readonly TimeSpan _interval;
 
-    public WaveMaintenanceHostedService(IServiceScopeFactory scopeFactory, IConfiguration configuration, ILogger<WaveMaintenanceHostedService> logger)
+    public WaveMaintenanceHostedService(IServiceScopeFactory scopeFactory, IOptions<WaveOptions> options, WaveTime clock, ILogger<WaveMaintenanceHostedService> logger)
     {
         _scopeFactory = scopeFactory;
+        _options = options.Value;
+        _clock = clock;
         _logger = logger;
-        var seconds = configuration.GetValue<int?>(IntervalSetting) ?? DefaultIntervalSeconds;
-        _interval = TimeSpan.FromSeconds(seconds > 0 ? seconds : DefaultIntervalSeconds);
     }
 
     protected override async Task ExecuteAsync(CancellationToken stoppingToken)
     {
-        using var timer = new PeriodicTimer(_interval);
+        if (!_options.MaintenanceEnabled) return;
+        using var timer = new PeriodicTimer(TimeSpan.FromSeconds(_options.ReconcileSeconds));
         try
         {
             while (await timer.WaitForNextTickAsync(stoppingToken))
             {
                 try
                 {
-                    await RunOnceAsync(stoppingToken);
+                    await RunReconcileOnceAsync(stoppingToken);
                 }
                 catch (Exception ex) when (ex is not OperationCanceledException)
                 {
-                    _logger.LogError(ex, "MOD-0180 wave maintenance round failed; the next round retries.");
+                    _logger.LogError(ex, "MOD-0180 wave reconcile round failed; the next round retries.");
                 }
             }
         }
@@ -54,14 +60,35 @@ public sealed class WaveMaintenanceHostedService : BackgroundService
     }
 
     /// <summary>
-    /// One maintenance round (the method the tests drive). Returns how many commands it sent. DL-1 sends none: the release recovery and the
-    /// pending-order round arrive with DL-2, the reconciliation with DL-3 — each adds its own send here, through the mediator.
+    /// One reconcile round (the method the tests drive): the release recovery. Returns how many commands it sent;
+    /// <paramref name="onlyTenants"/> narrows the scan (the shared test database).
     /// </summary>
-    public async Task<int> RunOnceAsync(CancellationToken cancellationToken = default)
+    public async Task<int> RunReconcileOnceAsync(CancellationToken cancellationToken = default, IReadOnlyCollection<Guid>? onlyTenants = null)
     {
-        using var scope = _scopeFactory.CreateScope();
-        _ = scope.ServiceProvider.GetRequiredService<IMediator>();
-        await Task.CompletedTask;
-        return 0;
+        IReadOnlyList<WaveMaintenanceRow> rows;
+        using (var scan = _scopeFactory.CreateScope())
+        {
+            rows = await scan.ServiceProvider.GetRequiredService<IWaveMaintenanceScan>()
+                .ExpiredReleasesAsync(_clock.Now(), _options.MaintenanceBatchSize, onlyTenants, cancellationToken);
+        }
+
+        var sent = 0;
+        foreach (var row in rows)
+        {
+            try
+            {
+                using var scope = _scopeFactory.CreateScope();
+                scope.ServiceProvider.GetRequiredService<ITenantContext>().SetScope(row.TenantId, row.LegalEntityId, row.ActorUserId);
+                scope.ServiceProvider.GetRequiredService<ICorrelationContext>().Set(Guid.NewGuid());
+                await scope.ServiceProvider.GetRequiredService<IMediator>().Send(new CompleteWaveReleaseCommand(row.WaveId), cancellationToken);
+                sent++;
+            }
+            catch (Exception ex) when (!(ex is OperationCanceledException && cancellationToken.IsCancellationRequested))
+            {
+                _logger.LogError(ex, "wms.wave.release_recovery_failed {WaveId} tenant {TenantId} company {LegalEntityId}", row.WaveId, row.TenantId, row.LegalEntityId);
+            }
+        }
+
+        return sent;
     }
 }

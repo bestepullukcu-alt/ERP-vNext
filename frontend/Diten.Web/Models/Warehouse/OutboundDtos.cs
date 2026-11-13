@@ -276,7 +276,16 @@ public sealed class OutboundWriteRequest
     public string? Reason { get; set; }
     public List<OutboundReleaseReason>? FefoBypassReasons { get; set; }
 
-    /// <summary>Edit: the header members the reader changed (absent = unchanged) — <c>orderRef</c>, <c>shipTo</c>, <c>note</c>.</summary>
+    /// <summary>MOD-0178-FU01 DL-2: Create / preview — the CRM account the recipient was picked from (a UUID; absent = entered by hand).</summary>
+    public string? CustomerRef { get; set; }
+
+    /// <summary>MOD-0178-FU01 DL-2: Create / preview — the CRM ship-to address id of the copy (only with <see cref="CustomerRef"/>).</summary>
+    public string? CustomerAddressId { get; set; }
+
+    /// <summary>
+    /// Edit: the header members the reader changed (absent = unchanged) — <c>orderRef</c>, <c>shipTo</c>, <c>note</c>; FU01 DL-2 also
+    /// <c>customerRef</c> + <c>customerAddressId</c> and <c>removeCustomerRef: true</c>.
+    /// </summary>
     public JsonElement Changes { get; set; }
 }
 

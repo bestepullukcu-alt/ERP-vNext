@@ -66,6 +66,9 @@ public interface IWaveRepository
     /// <summary>The ACTIVE memberships of one wave.</summary>
     Task<IReadOnlyList<WaveOrder>> ActiveOrdersAsync(Guid waveId, CancellationToken cancellationToken = default);
 
+    /// <summary>Every membership of one wave that is in one of <paramref name="states"/>.</summary>
+    Task<IReadOnlyList<WaveOrder>> OrdersInStatesAsync(Guid waveId, IReadOnlyCollection<WaveOrderState> states, CancellationToken cancellationToken = default);
+
     /// <summary>Every membership (any state, newest first) the named outbounds have or had in ONE wave.</summary>
     Task<IReadOnlyList<WaveOrder>> MembershipsAsync(Guid waveId, IReadOnlyCollection<Guid> outboundIds, CancellationToken cancellationToken = default);
 
@@ -107,6 +110,21 @@ public interface IWaveWriteSession
     Task<long> RemovePlannedOrdersAsync(Guid waveId, IReadOnlyCollection<Guid>? outboundIds, Guid closedBy, DateTimeOffset at, string? reason,
         CancellationToken cancellationToken = default);
 
+    /// <summary>
+    /// DL-2 (pack §8.6 step 4): the membership becomes <see cref="WaveOrderState.Issued"/> with the tasks MOD-0178's port opened — only if it is
+    /// still <see cref="WaveOrderState.Planned"/> at <paramref name="expectedVersion"/>; false = 0 records.
+    /// </summary>
+    Task<bool> MarkOrderIssuedAsync(Guid orderId, int expectedVersion, IReadOnlyList<Guid> taskIds, IReadOnlyList<string> taskNumbers, DateTimeOffset at,
+        CancellationToken cancellationToken = default);
+
+    /// <summary>
+    /// Closes ONE membership (<c>Active = false</c>, never a delete) from <paramref name="from"/> to <paramref name="to"/> — only if it is still
+    /// in <paramref name="from"/> at <paramref name="expectedVersion"/> (pack §8.12: state AND version); false = 0 records. A system close
+    /// passes no <paramref name="closedBy"/>.
+    /// </summary>
+    Task<bool> CloseOrderAsync(Guid orderId, int expectedVersion, WaveOrderState from, WaveOrderState to, string? reason, Guid? closedBy, DateTimeOffset at,
+        CancellationToken cancellationToken = default);
+
     Task InsertEventsAsync(IReadOnlyList<WaveEvent> events, CancellationToken cancellationToken = default);
 
     Task InsertSettingsAsync(WaveWarehouseSettings settings, CancellationToken cancellationToken = default);
@@ -119,7 +137,23 @@ public interface IWaveWriteSession
 
     /// <summary>
     /// Pack §8.19 "Sıralama": the conditional write on the warehouse's setting record IN this transaction — it matches only while the warehouse
-    /// is wave managed and raises <see cref="WaveWarehouseSettings.GateSeq"/>; no match → <see cref="WaveGateClosedException"/>.
+    /// is wave managed AND the setting is still at the version the command's pre-check read; it raises
+    /// <see cref="WaveWarehouseSettings.GateSeq"/> only (never the version — the user's If-Match stays valid). No match →
+    /// <see cref="WaveGateClosedException"/>: the transaction is abandoned.
     /// </summary>
-    Task PassGateAsync(Guid warehouseId, CancellationToken cancellationToken = default);
+    Task PassGateAsync(Guid warehouseId, int expectedSettingsVersion, CancellationToken cancellationToken = default);
+}
+
+/// <summary>A Releasing wave whose recovery lock has passed, with the scope it is completed in (the actor = the release request's user).</summary>
+public sealed record WaveMaintenanceRow(Guid WaveId, Guid TenantId, Guid LegalEntityId, Guid ActorUserId);
+
+/// <summary>
+/// The maintenance service's scan (pack §8.6, §8.8; index <c>(TenantId, Status, ReleaseLeaseUntilUtc)</c>): an EXPLICIT cross-tenant read, used
+/// by the hosted service only — every row is then processed in its own Tenant + company scope. Read-only.
+/// </summary>
+public interface IWaveMaintenanceScan
+{
+    /// <summary><see cref="WaveStatus.Releasing"/> waves whose lock ended before <paramref name="now"/>, at most <paramref name="limit"/>.</summary>
+    Task<IReadOnlyList<WaveMaintenanceRow>> ExpiredReleasesAsync(DateTimeOffset now, int limit, IReadOnlyCollection<Guid>? onlyTenants = null,
+        CancellationToken cancellationToken = default);
 }

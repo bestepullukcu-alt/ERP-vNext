@@ -4,6 +4,7 @@ using System.Net.Http.Headers;
 using System.Net.Http.Json;
 using System.Text.Json;
 using Diten.InventoryService.Application.Common;
+using Diten.InventoryService.Application.Features.OutboundShipments.Services;
 using Diten.InventoryService.Application.Features.Warehouse.Ports;
 using Diten.InventoryService.Application.Features.WavePlanning.Ports;
 using Diten.InventoryService.Application.Features.WavePlanning.Services;
@@ -49,6 +50,18 @@ public sealed class WaveApiFactory : WarehouseApiFactory
     /// <summary>tenants whose MOD-0178 / LOCATION reads fail (503 <c>WAVE_INVENTORY_UNAVAILABLE</c>).</summary>
     public ConcurrentDictionary<Guid, bool> InventoryDown { get; } = new();
 
+    /// <summary>DL-2: tenant → runs AFTER the production pick-issuance policy read the warehouse (the allocation race of pack §8.19 (b)).</summary>
+    public ConcurrentDictionary<Guid, Func<Guid, Task>> AfterPolicyRead { get; } = new();
+
+    /// <summary>
+    /// DL-2: tenant → a wrapper around each call of MOD-0178's REAL issuance port (the "sarmalayıcı" of pack AC-15: it only delays a call or
+    /// throws instead of / after it — it never decides an outcome).
+    /// </summary>
+    public ConcurrentDictionary<Guid, Func<WaveIssuanceCall, Func<Task<WaveIssueResult>>, Task<WaveIssueResult>>> AroundIssuance { get; } = new();
+
+    /// <summary>DL-2: every call of the issuance port, in order (kind + outbound), per tenant.</summary>
+    public ConcurrentDictionary<Guid, ConcurrentQueue<WaveIssuanceCall>> IssuanceCalls { get; } = new();
+
     public void TrackWaveTenant(Guid tenant)
     {
         _waveTenants.Add(tenant);
@@ -68,6 +81,12 @@ public sealed class WaveApiFactory : WarehouseApiFactory
             services.AddScoped<IWaveRepository>(sp => new SeamedWaveRepository(sp.GetRequiredService<WaveRepository>(), sp.GetRequiredService<ITenantContext>(), this));
             services.AddScoped<WaveInventoryReader>();
             services.AddScoped<IWaveInventoryReader>(sp => new SeamedWaveInventoryReader(sp.GetRequiredService<WaveInventoryReader>(),
+                sp.GetRequiredService<ITenantContext>(), this));
+            services.AddScoped<WavePickIssuancePolicy>();
+            services.AddScoped<IPickIssuancePolicy>(sp => new SeamedPickIssuancePolicy(sp.GetRequiredService<WavePickIssuancePolicy>(),
+                sp.GetRequiredService<ITenantContext>(), this));
+            services.AddScoped<WavePickIssuanceService>();
+            services.AddScoped<IWavePickIssuance>(sp => new SeamedWavePickIssuance(sp.GetRequiredService<WavePickIssuanceService>(),
                 sp.GetRequiredService<ITenantContext>(), this));
         });
     }
@@ -93,6 +112,42 @@ public sealed class SeamedWaveAllocator(WarehouseRecordCodeAllocator inner, ITen
         => factory.CounterDown.ContainsKey(tenant.TenantId)
             ? throw new WarehouseRecordCodeUnavailableException("counter down (test seam)")
             : inner.NextAsync(companyCodePrefix, typePrefix, cancellationToken);
+}
+
+/// <summary>One call of the issuance port: <c>Issue</c> (wave), <c>Immediate</c> (no wave) or <c>Withdraw</c>, and the outbound.</summary>
+public sealed record WaveIssuanceCall(string Kind, Guid OutboundId);
+
+/// <summary>The production policy; a test can only run something right after it read the warehouse's setting.</summary>
+public sealed class SeamedPickIssuancePolicy(WavePickIssuancePolicy inner, ITenantContext tenant, WaveApiFactory factory) : IPickIssuancePolicy
+{
+    public async Task<PickIssuanceMode> ForWarehouseAsync(Guid warehouseId, CancellationToken cancellationToken = default)
+    {
+        var mode = await inner.ForWarehouseAsync(warehouseId, cancellationToken);
+        if (factory.AfterPolicyRead.TryGetValue(tenant.TenantId, out var after)) await after(warehouseId);
+        return mode;
+    }
+}
+
+/// <summary>MOD-0178's production issuance service; every call is logged and can be wrapped (delay / failure injection only).</summary>
+public sealed class SeamedWavePickIssuance(WavePickIssuanceService inner, ITenantContext tenant, WaveApiFactory factory) : IWavePickIssuance
+{
+    private Task<WaveIssueResult> Around(WaveIssuanceCall call, Func<Task<WaveIssueResult>> work)
+    {
+        factory.IssuanceCalls.GetOrAdd(tenant.TenantId, _ => new ConcurrentQueue<WaveIssuanceCall>()).Enqueue(call);
+        return factory.AroundIssuance.TryGetValue(tenant.TenantId, out var around) ? around(call, work) : work();
+    }
+
+    public Task<WaveIssueResult> IssueAsync(WaveIssueRequest request, CancellationToken cancellationToken = default)
+        => Around(new WaveIssuanceCall("Issue", request.OutboundId), () => inner.IssueAsync(request, cancellationToken));
+
+    public Task<WaveIssueResult> IssueImmediateAsync(WaveImmediateIssueRequest request, CancellationToken cancellationToken = default)
+        => Around(new WaveIssuanceCall("Immediate", request.OutboundId), () => inner.IssueImmediateAsync(request, cancellationToken));
+
+    public Task<WaveWithdrawResult> WithdrawAsync(WaveWithdrawRequest request, CancellationToken cancellationToken = default)
+    {
+        factory.IssuanceCalls.GetOrAdd(tenant.TenantId, _ => new ConcurrentQueue<WaveIssuanceCall>()).Enqueue(new WaveIssuanceCall("Withdraw", request.OutboundId));
+        return inner.WithdrawAsync(request, cancellationToken);
+    }
 }
 
 /// <summary>The production reader; only an outage can be staged.</summary>
@@ -132,6 +187,12 @@ public sealed class SeamedWaveInventoryReader(WaveInventoryReader inner, ITenant
         Guard();
         return inner.BinsAsync(binIds, cancellationToken);
     }
+
+    public Task<IReadOnlyList<WavePickTask>> TasksAsync(IReadOnlyCollection<Guid> taskIds, CancellationToken cancellationToken = default)
+    {
+        Guard();
+        return inner.TasksAsync(taskIds, cancellationToken);
+    }
 }
 
 /// <summary>The production repository; only a barrier before the transaction and a failing timeline insert inside it can be staged.</summary>
@@ -151,6 +212,9 @@ public sealed class SeamedWaveRepository(WaveRepository inner, ITenantContext te
         => inner.OrdersAsync(waveId, states, page, pageSize, cancellationToken);
 
     public Task<IReadOnlyList<WaveOrder>> ActiveOrdersAsync(Guid waveId, CancellationToken cancellationToken = default) => inner.ActiveOrdersAsync(waveId, cancellationToken);
+
+    public Task<IReadOnlyList<WaveOrder>> OrdersInStatesAsync(Guid waveId, IReadOnlyCollection<WaveOrderState> states, CancellationToken cancellationToken = default)
+        => inner.OrdersInStatesAsync(waveId, states, cancellationToken);
 
     public Task<IReadOnlyList<WaveOrder>> MembershipsAsync(Guid waveId, IReadOnlyCollection<Guid> outboundIds, CancellationToken cancellationToken = default)
         => inner.MembershipsAsync(waveId, outboundIds, cancellationToken);
@@ -203,7 +267,16 @@ public sealed class SeamedWaveRepository(WaveRepository inner, ITenantContext te
         public Task<bool> UpdateSettingsAsync(WaveWarehouseSettings settings, int expectedVersion, CancellationToken cancellationToken = default)
             => inner.UpdateSettingsAsync(settings, expectedVersion, cancellationToken);
 
-        public Task PassGateAsync(Guid warehouseId, CancellationToken cancellationToken = default) => inner.PassGateAsync(warehouseId, cancellationToken);
+        public Task PassGateAsync(Guid warehouseId, int expectedSettingsVersion, CancellationToken cancellationToken = default)
+            => inner.PassGateAsync(warehouseId, expectedSettingsVersion, cancellationToken);
+
+        public Task<bool> MarkOrderIssuedAsync(Guid orderId, int expectedVersion, IReadOnlyList<Guid> taskIds, IReadOnlyList<string> taskNumbers, DateTimeOffset at,
+            CancellationToken cancellationToken = default)
+            => inner.MarkOrderIssuedAsync(orderId, expectedVersion, taskIds, taskNumbers, at, cancellationToken);
+
+        public Task<bool> CloseOrderAsync(Guid orderId, int expectedVersion, WaveOrderState from, WaveOrderState to, string? reason, Guid? closedBy, DateTimeOffset at,
+            CancellationToken cancellationToken = default)
+            => inner.CloseOrderAsync(orderId, expectedVersion, from, to, reason, closedBy, at, cancellationToken);
     }
 }
 
@@ -221,18 +294,25 @@ public sealed class WaveScenario
     public const string Update = "warehouse.waves.update";
     public const string Configure = "warehouse.waves.settings.configure";
     public const string Cancel = "warehouse.waves.cancel";
+    public const string Release = "warehouse.waves.release";
     public const string Reason = "Plan degisti - DEV-2026-180";
     public const string Istanbul = "Europe/Istanbul";
 
-    public static readonly string[] AllKeys = [Read, Create, Update, Configure, Cancel];
+    public static readonly string[] AllKeys = [Read, Create, Update, Configure, Cancel, Release];
 
     private readonly HttpClient _http;
     private int _outboundSeq;
 
     public WaveScenario(WaveApiFactory factory, string companyCode = "GMG")
+        : this(factory, new InventoryScenario(factory, Diten.InventoryService.Domain.Enums.SkuLevel.Lsku, false), companyCode)
+    {
+    }
+
+    /// <summary>The wave world of an EXISTING tenant (DL-2: the tenant of a MOD-0178 <see cref="OutboundScenario"/> — real outbounds, real tasks).</summary>
+    public WaveScenario(WaveApiFactory factory, InventoryScenario inventory, string companyCode = "GMG")
     {
         Factory = factory;
-        Inventory = new InventoryScenario(factory, Diten.InventoryService.Domain.Enums.SkuLevel.Lsku, false);
+        Inventory = inventory;
         factory.TrackWaveTenant(Inventory.Tenant);
         factory.LegalEntities.RegisterName(LegalEntity, companyCode, "Grand Medical " + companyCode);
         _http = factory.CreateDefaultClient(new WaveDraftContractHandler());
@@ -407,6 +487,15 @@ public sealed class WaveScenario
         var body = new Dictionary<string, object?> { ["idempotencyKey"] = k };
         if (reason is not null) body["reason"] = reason;
         return Send(HttpMethod.Post, $"/api/warehouse/waves/{waveId}/cancel", body, k, ifMatch, token);
+    }
+
+    /// <summary><c>releaseWave</c> (DL-2). <paramref name="confirm"/> null = the member is not sent.</summary>
+    public Task<HttpResponseMessage> ReleaseAsync(string waveId, string? ifMatch, bool? confirm = null, string? key = null, string? token = null)
+    {
+        var k = key ?? NewKey();
+        var body = new Dictionary<string, object?> { ["idempotencyKey"] = k };
+        if (confirm is { } c) body["confirmLimitOverride"] = c;
+        return Send(HttpMethod.Post, $"/api/warehouse/waves/{waveId}/release", body, k, ifMatch, token);
     }
 
     public Task<HttpResponseMessage> GetAsync(string pathAndQuery, string? token = null) => Send(HttpMethod.Get, pathAndQuery, null, null, null, token);

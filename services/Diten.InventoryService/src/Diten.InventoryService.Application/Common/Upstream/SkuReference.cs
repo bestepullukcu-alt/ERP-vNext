@@ -25,4 +25,7 @@ public sealed record SkuReference(
     int? RetestDays = null,
     int? MinRemainingShelfLifeDays = null,
     string? CanonicalCode = null,
-    IReadOnlyList<string>? StorageConditions = null);
+    IReadOnlyList<string>? StorageConditions = null,
+    // PRODUCT-MASTER getSku `name` — the SKU's own name (single value, no language); absent stays null and no surface writes the member.
+    // Additive (XMC-001 X-1, owner decision Beste 2026-11-13: MOD-0181-FU01 count lines, MOD-0182 ScanResolved, K-4 tasks share this meaning).
+    string? Name = null);

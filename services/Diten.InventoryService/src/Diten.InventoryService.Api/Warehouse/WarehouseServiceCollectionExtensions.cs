@@ -73,6 +73,17 @@ public static class WarehouseServiceCollectionExtensions
         services.AddScoped<OutboundAllocationPlanner>();
         services.AddScoped<OutboundAllocationService>();
         services.AddScoped<IOutboundMaintenanceScan, OutboundMaintenanceScan>();
+        // MOD-0178-FU01 DL-2 (pack §8.5): the outbound's CRM account check — CRM-ACCOUNT-LOOKUP U-1 through the Gateway with the caller's token
+        // + correlation id (no service identity); Warehouse's own reader (Q-9 — the Recall reader is not shared)
+        services.AddHttpClient<IWarehouseCustomerDirectory, WarehouseCustomerDirectory>((sp, http) =>
+            {
+                var gateway = sp.GetRequiredService<IConfiguration>().GetSection(GatewayOptions.SectionName).Get<GatewayOptions>() ?? new GatewayOptions();
+                http.BaseAddress = Uri.TryCreate(gateway.BaseUrl, UriKind.Absolute, out var uri)
+                    ? uri
+                    : throw new InvalidOperationException($"Configuration error: '{GatewayOptions.SectionName}:BaseUrl' must be an absolute URL.");
+                http.Timeout = TimeSpan.FromSeconds(10); // the 2 s bound is the directory's own
+            })
+            .AddHttpMessageHandler<ForwardCallerHeadersHandler>();
 
         // DL-5 — pick / pack / ship / cancel (pack §8.19–§8.22): a pick task's terminal write moves its outbound in the task's transaction; the ONE
         // reservation release rule (cancel, post-dispatch remainder, maintenance). The MVP-6 shipment read is MOD-0177's IShipmentReader (its DI

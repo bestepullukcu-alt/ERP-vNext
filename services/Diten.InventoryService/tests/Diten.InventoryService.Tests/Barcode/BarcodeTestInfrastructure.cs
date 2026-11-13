@@ -46,7 +46,7 @@ public sealed class BarcodeApiFactory : WarehouseApiFactory
     /// <summary>tenant → runs before each barcode transaction of that tenant (a barrier for the concurrency cases).</summary>
     public ConcurrentDictionary<Guid, Func<Task>> BeforeBarcodeTransaction { get; } = new();
 
-    /// <summary>tenant → runs before each PIN-counter increment of that tenant (a barrier for the concurrent wrong-PIN case).</summary>
+    /// <summary>tenant → runs before each PIN-try RESERVATION of that tenant, i.e. after the handler read the PIN record (a barrier for the concurrent cases).</summary>
     public ConcurrentDictionary<Guid, Func<Task>> BeforePinIncrement { get; } = new();
 
     /// <summary>tenants whose MOD-0178 / MOD-0181 / LOCATION reads fail (503 <c>BARCODE_INVENTORY_UNAVAILABLE</c>).</summary>
@@ -114,8 +114,8 @@ public class SeamedBarcodeRepository : DispatchProxy
     {
         if (targetMethod!.Name == nameof(IBarcodeRepository.InTransactionAsync) && _factory.BeforeBarcodeTransaction.TryGetValue(_tenant.TenantId, out var before))
             return After(before, () => (Task<BarcodeWriteOutcome>)targetMethod.Invoke(_inner, args)!);
-        if (targetMethod.Name == nameof(IBarcodeRepository.IncrementPinFailuresAsync) && _factory.BeforePinIncrement.TryGetValue(_tenant.TenantId, out var gate))
-            return After(gate, () => (Task<int>)targetMethod.Invoke(_inner, args)!);
+        if (targetMethod.Name == nameof(IBarcodeRepository.ReservePinAttemptAsync) && _factory.BeforePinIncrement.TryGetValue(_tenant.TenantId, out var gate))
+            return After(gate, () => (Task<int?>)targetMethod.Invoke(_inner, args)!);
         return targetMethod.Invoke(_inner, args);
     }
 

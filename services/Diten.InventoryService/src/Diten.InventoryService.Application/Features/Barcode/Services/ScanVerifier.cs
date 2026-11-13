@@ -143,8 +143,9 @@ public sealed class ScanVerifier
             var mismatch = parsed.Expiry is { } scanned && lot.ExpiryDate is { } stored && DateOnly.FromDateTime(stored.UtcDateTime) != scanned;
             var lotVerdict = ScanContextRules.Lot(kind, await RecalledAsync(lotId, ct), LotPostingRules.IsExpiredOn(lot, now), mismatch,
                 matches || kind == ScanContextKind.Count);
-            if (!lotVerdict.IsAccepted) return await DoneAsync(lotVerdict, parsed, resolved, sku, false, ct);
             foundStock = kind == ScanContextKind.Count && !matches;
+            // a rejection ends here; a Count's expired / recalled WARNING is a taken scan — it keeps its found-stock mark
+            if (!lotVerdict.IsAccepted) return await DoneAsync(lotVerdict, parsed, resolved, sku, foundStock && lotVerdict.Outcome == ScanOutcome.Warning, ct);
         }
 
         if (serial is not null && sessionId is { } session && await _repository.SerialSeenInSessionAsync(session, serial, ct))
@@ -332,11 +333,9 @@ public sealed class ScanVerifier
         {
             var reference = await _products.GetSkuAsync(sku.SkuId, sku.Level, ct);
             resolved.SkuCode = reference?.CanonicalCode;
-            if (Guid.TryParse(reference?.ItemId, out var itemId))
-            {
-                resolved.ItemId = itemId;
-                resolved.SkuName = (await _products.GetProductAsync(itemId, ct))?.Name;
-            }
+            // the SKU's OWN name (PRODUCT-MASTER getSku name — owner decision 2026-11-13), never the product's; none → the member is not written
+            resolved.SkuName = string.IsNullOrWhiteSpace(reference?.Name) ? null : reference.Name;
+            if (Guid.TryParse(reference?.ItemId, out var itemId)) resolved.ItemId = itemId;
         }
         catch (ProductMasterUnavailableException ex)
         {

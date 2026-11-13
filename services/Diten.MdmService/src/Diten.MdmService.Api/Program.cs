@@ -454,6 +454,10 @@ builder.Services.AddSingleton<IModuleManifestProvider, LegalEntityManifestProvid
 builder.Services.AddSingleton<IModuleManifestProvider, ProductItemSkuMasterManifestProvider>();
 // WP-MDM-BRAND-ACCEPT-01 FIX2 (item 1, CT model A) — Brand and Product are their own module (brand-product-master).
 builder.Services.AddSingleton<IModuleManifestProvider, BrandProductMasterManifestProvider>();
+// MOD-0049-FU01 — Business Partner master is its own module (business-partner-master).
+builder.Services.AddSingleton<IModuleManifestProvider, BusinessPartnerMasterManifestProvider>();
+// MOD-0049-FU01 (X-3) — MdmService's one record-code port and its HTTP adapter to Platform (RECORD-CODE-ALLOCATE).
+Diten.MdmService.Infrastructure.RecordCodes.PlatformRecordCodeAllocatorClient.Register(builder.Services, builder.Configuration);
 apiStartupExecutionMode.AddModuleRegistrationHostedService(builder.Services);
 
 // MOD-0021 Faz 2 — forward MDM audit events to Platform's central store (S2S), reusing the same Platform base URL +

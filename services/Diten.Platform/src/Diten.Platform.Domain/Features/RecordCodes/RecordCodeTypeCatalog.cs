@@ -41,6 +41,7 @@ public static class RecordCodeTypeCatalog
         new("BAC", "Banka Hesabı", "OTOMATİK", "MOD-0289", [RecordCodePrefixScope.LegalEntity, RecordCodePrefixScope.Group], Mdm,
             "mdm.bank-accounts.create"),
         new("AGR", "Sözleşme", "OTOMATİK", "MOD-0217", [RecordCodePrefixScope.LegalEntity], Mdm, "mdm.contracts.create"),
+        new("BPT", "İş Ortağı", "OTOMATİK", "MOD-0049-FU01", [RecordCodePrefixScope.Group], Mdm, "mdm.business-partners.create"),
         new("PLN", "Abonelik Planı", "İKİSİ DE", "Platform", [RecordCodePrefixScope.Platform], null, null),
         new("TTY", "Görev Türü", "İKİSİ DE", "MOD-0024", [RecordCodePrefixScope.Group], Platform,
             "platform.tasks.task-types.manage")

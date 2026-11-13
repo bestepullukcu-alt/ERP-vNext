@@ -34,11 +34,13 @@ public sealed class CreateOutboundShipmentHandler : IRequestHandler<CreateOutbou
     private readonly IWarehouseRecordCodeAllocator _numbers;
     private readonly WarehouseSupport _support;
     private readonly WarehouseOutboundOptions _options;
+    private readonly IWarehouseCustomerDirectory _customers;
 
     public CreateOutboundShipmentHandler(IOutboundShipmentRepository outbounds, OutboundAllocationPlanner planner, OutboundAllocationService allocation,
         OutboundShipmentReads reads, ILegalEntityMasterClient legalEntities, IWarehouseRecordCodeAllocator numbers, WarehouseSupport support,
-        IOptions<WarehouseOutboundOptions> options)
+        IOptions<WarehouseOutboundOptions> options, IWarehouseCustomerDirectory customers)
     {
+        _customers = customers;
         _outbounds = outbounds;
         _planner = planner;
         _allocation = allocation;
@@ -56,6 +58,11 @@ public sealed class CreateOutboundShipmentHandler : IRequestHandler<CreateOutbou
 
         var fingerprint = Fingerprint(input);
         if (await ReplayAsync(request.IdempotencyKey, fingerprint, ct) is { } replay) return replay;
+
+        // ── MOD-0178-FU01 DL-2 (pack §8.5 item 3 – 4): after the shape and the key (a replay never calls CRM, AC-19), before every other check;
+        //    no customerRef → CRM is never called (AC-18). A refusal writes nothing (0 / 0 / 0).
+        if (input.CustomerRef is { } customerRef && CustomerRefusal<OutboundShipmentViewDto>(await _customers.ValidateAsync(customerRef, ct)) is { } customer)
+            return customer;
 
         // ── step 1: warehouse, Staging, company prefix (M-2) ──
         var (staging, stagingRefusal) = await _planner.StagingAsync(input.WarehouseId, input.StagingLocationId, ct);
@@ -114,11 +121,9 @@ public sealed class CreateOutboundShipmentHandler : IRequestHandler<CreateOutbou
             StagingLocationId = staging.Staging.Id,
             StagingLocationCode = staging.Staging.Code,
             OrderRef = WarehouseSupport.Trimmed(input.OrderRef),
-            ShipTo = new OutboundAddress
-            {
-                Name = shipTo.Name!.Trim(), Country = shipTo.Country!.Trim(), City = WarehouseSupport.Trimmed(shipTo.City),
-                PostalCode = WarehouseSupport.Trimmed(shipTo.PostalCode), Line1 = WarehouseSupport.Trimmed(shipTo.Line1), Line2 = WarehouseSupport.Trimmed(shipTo.Line2)
-            },
+            ShipTo = Address(shipTo),
+            CustomerRef = input.CustomerRef,
+            CustomerAddressId = WarehouseSupport.Trimmed(input.CustomerAddressId),
             Note = WarehouseSupport.Trimmed(input.Note),
             Status = OutboundStatus.Allocating,
             AllocationLeaseUntilUtc = now.AddSeconds(_options.AllocationLeaseSeconds),
@@ -129,7 +134,7 @@ public sealed class CreateOutboundShipmentHandler : IRequestHandler<CreateOutbou
             RequestFingerprint = fingerprint,
             CorrelationId = _support.CorrelationId
         };
-        var created = _reads.NewEvent(outbound, OutboundEventKind.Created, now, new Dictionary<string, string?>
+        var createdData = new Dictionary<string, string?>
         {
             ["outboundNumber"] = number,
             ["warehouseId"] = outbound.WarehouseId.ToString("D"),
@@ -147,7 +152,9 @@ public sealed class CreateOutboundShipmentHandler : IRequestHandler<CreateOutbou
                 a.AllocSeq, a.LotId, quantity = InventoryQuantity.ToWire(a.Quantity), a.FefoRank, a.FefoBypassReason, a.ReservationKey,
                 bins = a.PlannedBins.Select(b => new { locationId = b.LocationId.ToString("D"), quantity = InventoryQuantity.ToWire(b.Quantity) })
             }))
-        }, request.IdempotencyKey, WarehouseContract.OpCreateOutboundShipment, fingerprint);
+        };
+        if (outbound.CustomerRef is not null) createdData["customerRefEntered"] = "true"; // FU01 DL-2: a mark only — the account id never enters the timeline
+        var created = _reads.NewEvent(outbound, OutboundEventKind.Created, now, createdData, request.IdempotencyKey, WarehouseContract.OpCreateOutboundShipment, fingerprint);
 
         try
         {
@@ -187,6 +194,39 @@ public sealed class CreateOutboundShipmentHandler : IRequestHandler<CreateOutbou
         };
     }
 
+    /// <summary>The ship-to copy as the request sent it, trimmed (FU01 Q-3: the user's edited value is written as it is; CRM never fills it).</summary>
+    internal static OutboundAddress Address(OutboundAddressInput s) => new()
+    {
+        Name = s.Name!.Trim(), Country = s.Country!.Trim(), City = WarehouseSupport.Trimmed(s.City), PostalCode = WarehouseSupport.Trimmed(s.PostalCode),
+        Line1 = WarehouseSupport.Trimmed(s.Line1), Line2 = WarehouseSupport.Trimmed(s.Line2), CountryName = WarehouseSupport.Trimmed(s.CountryName),
+        CityRef = WarehouseSupport.Trimmed(s.CityRef), District = WarehouseSupport.Trimmed(s.District), DistrictRef = WarehouseSupport.Trimmed(s.DistrictRef)
+    };
+
+    /// <summary>
+    /// The ship-to as one fingerprint value. The FU01 DL-2 members are appended only when one of them is sent, so a body without them keeps its
+    /// pre-FU01 fingerprint (a key stored before the release still replays).
+    /// </summary>
+    internal static string? ShipToPrint(OutboundAddressInput? s)
+    {
+        if (s is null) return null;
+        var print = string.Join("|", s.Name?.Trim(), s.Country?.Trim(), s.City?.Trim(), s.PostalCode?.Trim(), s.Line1?.Trim(), s.Line2?.Trim());
+        return s.CountryName is null && s.CityRef is null && s.District is null && s.DistrictRef is null
+            ? print
+            : print + "|" + string.Join("|", s.CountryName?.Trim(), s.CityRef?.Trim(), s.District?.Trim(), s.DistrictRef?.Trim());
+    }
+
+    /// <summary>FU01 DL-2 (pack §8.5 item 4): the CRM verdict as the WMS answer; null = the account may be linked. Nothing is written on a refusal.</summary>
+    internal static Response<T>? CustomerRefusal<T>(CustomerCheck check) => check switch
+    {
+        CustomerCheck.Valid => null,
+        CustomerCheck.NotFound => WarehouseSupport.Fail<T>(WarehouseErrorCodes.CustomerNotFound,
+            "The CRM account was not found; link another account or enter the recipient by hand.", 422),
+        CustomerCheck.NotActive => WarehouseSupport.Fail<T>(WarehouseErrorCodes.CustomerNotActive,
+            "The CRM account is not active; link an active account or enter the recipient by hand.", 422),
+        _ => WarehouseSupport.Fail<T>(WarehouseErrorCodes.CustomerDirectoryUnavailable,
+            "CRM could not confirm the account; nothing was saved. Remove the link and save by hand, or retry later.", 503)
+    };
+
     /// <summary>§8.1: operation + normalized body (the key and the headers do not enter).</summary>
     public static string Fingerprint(CreateOutboundShipmentInput input)
     {
@@ -196,10 +236,15 @@ public sealed class CreateOutboundShipmentHandler : IRequestHandler<CreateOutbou
             return string.Join("|", l.OrderLineId?.Trim(), l.ItemId.ToString("D"), l.SkuId?.ToString("D"), WireNames.ToWire(l.SkuLevel), l.UomId?.Trim(), quantity,
                 l.LotOverride?.LotId?.Trim(), OutboundAllocationRules.Reason(l.LotOverride?.FefoBypassReason));
         });
-        var s = input.ShipTo;
-        return WarehouseSupport.Fingerprint(("op", WarehouseContract.OpCreateOutboundShipment), ("warehouseId", input.WarehouseId.ToString("D")),
+        var fields = new List<(string Name, string? Value)>
+        {
+            ("op", WarehouseContract.OpCreateOutboundShipment), ("warehouseId", input.WarehouseId.ToString("D")),
             ("stagingLocationId", input.StagingLocationId?.ToString("D")), ("orderRef", WarehouseSupport.Trimmed(input.OrderRef)),
-            ("shipTo", s is null ? null : string.Join("|", s.Name?.Trim(), s.Country?.Trim(), s.City?.Trim(), s.PostalCode?.Trim(), s.Line1?.Trim(), s.Line2?.Trim())),
-            ("note", WarehouseSupport.Trimmed(input.Note)), ("lines", WarehouseSupport.List(lines.Select(x => x ?? string.Empty))));
+            ("shipTo", ShipToPrint(input.ShipTo)), ("note", WarehouseSupport.Trimmed(input.Note)), ("lines", WarehouseSupport.List(lines.Select(x => x ?? string.Empty)))
+        };
+        // FU01 DL-2 (AC-19): the CRM link enters only when sent — a body without it keeps its pre-FU01 fingerprint
+        if (input.CustomerRef is { } customerRef) fields.Add(("customerRef", customerRef.ToString("D")));
+        if (input.CustomerAddressId is { } addressId) fields.Add(("customerAddressId", addressId.Trim()));
+        return WarehouseSupport.Fingerprint([.. fields]);
     }
 }

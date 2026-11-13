@@ -67,6 +67,9 @@ public sealed record TaskConfirmationDto(
 
 public sealed record DisabledActionDto(string Action, string ReasonCode);
 
+/// <summary>WMS-BUNDLE 1.2.0 <c>WaveRef</c> (MOD-0180 X-8): the wave that opened a pick task and the task's place in the wave's pick route.</summary>
+public sealed record TaskWaveRefDto(string WaveId, string WaveNumber, int Sequence);
+
 /// <summary>
 /// §3.1 <c>WarehouseTask</c>. <see cref="ConfirmationSeq"/> is present only on the answer of a confirmation / retry (§3.9
 /// <c>ConfirmPutawayTaskResult</c> = WarehouseTask + confirmationSeq) — the request's own confirmation, a replay included.
@@ -119,6 +122,9 @@ public sealed record WarehouseTaskDto
     public int? AllocSeq { get; init; }
 
     public string? ReservationId { get; init; }
+
+    /// <summary>1.2.0 (MOD-0180 X-8): only on a pick task a wave release opened; absent otherwise (never null on the wire).</summary>
+    public TaskWaveRefDto? Wave { get; init; }
 
     public string ContractVersion { get; init; } = Warehouse.WarehouseContract.ContractVersion;
 }

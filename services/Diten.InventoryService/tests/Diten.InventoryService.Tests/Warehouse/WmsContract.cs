@@ -101,7 +101,9 @@ public sealed class WmsContractHandler : DelegatingHandler
         var key = $"{operation.OperationId} {status}";
         var schema = WmsContract.SchemaFor(operation, status)
                      ?? throw new ContractViolationException($"{key}: the frozen WMS-BUNDLE declares no {status} answer for {operation.Method} {operation.Template}. Body: {body}");
-        var errors = WmsContract.Validate(schema, body);
+        // MOD-0178-FU01 DL-2: the named additive members the CT contract step has not written yet are taken out first (and only those, only as
+        // strings — a null stays and fails rule 4); WmsContractPendingDl2Tests turns red the day the contract defines them
+        var errors = WmsContract.Validate(schema, WmsContractPendingDl2.Strip(body));
         if (errors.Count > 0)
         {
             throw new ContractViolationException($"{key} body does not match the frozen WMS-BUNDLE '{schema}':\n  {string.Join("\n  ", errors)}\nBody: {body}");

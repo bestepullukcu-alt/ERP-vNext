@@ -151,7 +151,38 @@ public static class WarehouseRequestReader
                     Id(item, "itemId") ?? throw new FormatException("lines[].item.itemId is required and must be a canonical UUID."),
                     Id(item, "skuId"), level, Str(e, "uomId"), Str(e, "quantity"), lot);
             }).ToList();
-            return new CreateOutboundShipmentInput(Uuid("warehouseId"), OptionalUuid("stagingLocationId"), String("orderRef"), Address("shipTo"), String("note"), lines);
+            return new CreateOutboundShipmentInput(Uuid("warehouseId"), OptionalUuid("stagingLocationId"), String("orderRef"), Address("shipTo"), String("note"), lines,
+                CustomerRef(), NotNull("customerAddressId"));
+        }
+
+        /// <summary>
+        /// MOD-0178-FU01 DL-2 (pack §8.5 item 1): <c>customerRef</c> — a UUID in the "D" form, either letter case (RECALL 1.10.0 precedent; stored and
+        /// written lower-case). JSON null is not a value here (WMS-BUNDLE rule 4; the removal is <c>removeCustomerRef</c>) → 400.
+        /// </summary>
+        private Guid? CustomerRef()
+        {
+            var raw = NotNull("customerRef");
+            if (raw is null) return null;
+            return Guid.TryParseExact(raw, "D", out var id) ? id : throw new FormatException("customerRef must be a UUID.");
+        }
+
+        /// <summary>A string member that may be absent but never JSON null (FU01 DL-2 members).</summary>
+        private string? NotNull(string name)
+        {
+            if (!Root.TryGetProperty(name, out var v)) return null;
+            return v.ValueKind == JsonValueKind.String ? v.GetString() : throw new FormatException($"{name} must be a string (JSON null is not accepted).");
+        }
+
+        /// <summary>FU01 DL-2 <c>removeCustomerRef</c> — a JSON boolean when present.</summary>
+        private bool RemoveCustomerRef()
+        {
+            if (!Root.TryGetProperty("removeCustomerRef", out var v)) return false;
+            return v.ValueKind switch
+            {
+                JsonValueKind.True => true,
+                JsonValueKind.False => false,
+                _ => throw new FormatException("removeCustomerRef must be a boolean.")
+            };
         }
 
         /// <summary>DL-5 <c>createPackage</c> / <c>updatePackage</c> — <c>weightKg?</c>, <c>dimensionsCm?</c>, <c>contents?: [{ allocSeq, quantity }]</c>.</summary>
@@ -191,14 +222,16 @@ public static class WarehouseRequestReader
 
         /// <summary>S2 <c>updateOutboundShipment</c> — header members only; each one's presence is kept (absent = unchanged).</summary>
         public UpdateOutboundShipmentInput OutboundChange()
-            => new(Has("orderRef"), String("orderRef"), Has("shipTo"), Address("shipTo"), Has("note"), String("note"));
+            => new(Has("orderRef"), String("orderRef"), Has("shipTo"), Address("shipTo"), Has("note"), String("note"), CustomerRef(), NotNull("customerAddressId"),
+                RemoveCustomerRef());
 
         private OutboundAddressInput? Address(string name)
         {
             if (!Root.TryGetProperty(name, out var a) || a.ValueKind == JsonValueKind.Null) return null;
             if (a.ValueKind != JsonValueKind.Object) throw new FormatException($"{name} must be an object.");
-            Closed(a, name, "name", "country", "city", "postalCode", "line1", "line2");
-            return new OutboundAddressInput(Str(a, "name"), Str(a, "country"), Str(a, "city"), Str(a, "postalCode"), Str(a, "line1"), Str(a, "line2"));
+            Closed(a, name, "name", "country", "city", "postalCode", "line1", "line2", "countryName", "cityRef", "district", "districtRef");
+            return new OutboundAddressInput(Str(a, "name"), Str(a, "country"), Str(a, "city"), Str(a, "postalCode"), Str(a, "line1"), Str(a, "line2"),
+                Str(a, "countryName"), Str(a, "cityRef"), Str(a, "district"), Str(a, "districtRef"));
         }
 
         private static void Closed(JsonElement e, string path, params string[] members)
@@ -287,15 +320,17 @@ public static class WarehouseRequestReader
     public static readonly HashSet<string> KeyMembers = new(StringComparer.Ordinal) { "idempotencyKey" };
 
     // ── S2 outbound (WMS draft §11) ──
+    /// <summary>createOutboundShipment — + MOD-0178-FU01 DL-2 <c>customerRef</c>, <c>customerAddressId</c> (pack §8.5 item 1).</summary>
     public static readonly HashSet<string> CreateOutboundMembers = new(StringComparer.Ordinal)
-        { "idempotencyKey", "warehouseId", "stagingLocationId", "orderRef", "shipTo", "note", "lines" };
+        { "idempotencyKey", "warehouseId", "stagingLocationId", "orderRef", "shipTo", "note", "lines", "customerRef", "customerAddressId" };
 
-    /// <summary>previewOutboundAllocation — the create body without a key (a preview writes nothing).</summary>
+    /// <summary>previewOutboundAllocation — the create body without a key (a preview writes nothing; FU01 DL-2: it never calls CRM either).</summary>
     public static readonly HashSet<string> PreviewOutboundMembers = new(StringComparer.Ordinal)
-        { "warehouseId", "stagingLocationId", "orderRef", "shipTo", "note", "lines" };
+        { "warehouseId", "stagingLocationId", "orderRef", "shipTo", "note", "lines", "customerRef", "customerAddressId" };
 
-    /// <summary>updateOutboundShipment — the header only; the lines / allocation are not members (400).</summary>
-    public static readonly HashSet<string> UpdateOutboundMembers = new(StringComparer.Ordinal) { "idempotencyKey", "orderRef", "shipTo", "note" };
+    /// <summary>updateOutboundShipment — the header only; the lines / allocation are not members (400). FU01 DL-2: the CRM link pair + its removal.</summary>
+    public static readonly HashSet<string> UpdateOutboundMembers = new(StringComparer.Ordinal)
+        { "idempotencyKey", "orderRef", "shipTo", "note", "customerRef", "customerAddressId", "removeCustomerRef" };
 
     public static readonly HashSet<string> ReasonMembers = new(StringComparer.Ordinal) { "idempotencyKey", "reason" };
 

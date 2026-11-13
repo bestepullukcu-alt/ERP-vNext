@@ -45,6 +45,8 @@ public static class MdmDocumentClassMaps
         typeof(LskuRetirementRequestOperation), typeof(ProductAbbreviationAllocationLedger),
         typeof(ProductAbbreviationHistoryEntry), typeof(ProductAbbreviationRegisterEntry), typeof(ProductDefinitionRevision),
         typeof(Brand), typeof(Product), typeof(LocalAuditIntent), typeof(LocalAuditIntentReceipt),
+        // MOD-0049-FU01: the business partner (the walk reaches its address, contacts and role assignments) and its trail.
+        typeof(BusinessPartner), typeof(BusinessPartnerHistoryEntry),
         // CT merge reconciliation (BL-576 → takeover, 2026-10-08): FU04 S1's Item. ItemMasterClassMaps maps it first (same
         // AutoMap + flag); the walk then covers what it embeds.
         typeof(Item),
