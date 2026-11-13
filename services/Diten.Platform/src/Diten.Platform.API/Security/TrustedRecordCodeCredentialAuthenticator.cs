@@ -18,7 +18,7 @@ public sealed class TrustedRecordCodeCredentialAuthenticator : ITrustedRecordCod
     public static readonly IReadOnlyList<TrustedRecordCodeConsumer> Consumers =
     [
         new("FinanceTreasury", "DITENFINANCETREASURYSERVICE", "Diten.FinanceTreasuryService", ["PAY", "APD", "ARI", "CPS", "CTP"]),
-        new("Mdm", "DITENMDMSERVICE", "Diten.MdmService", ["BNK", "BAC", "AGR"])
+        new("Mdm", "DITENMDMSERVICE", "Diten.MdmService", ["BNK", "BAC", "AGR", "BPT"])
     ];
 
     private readonly IReadOnlyList<(TrustedRecordCodeConsumer Consumer, TrustedRecordCodeCredentialBinding Binding)> _bindings;

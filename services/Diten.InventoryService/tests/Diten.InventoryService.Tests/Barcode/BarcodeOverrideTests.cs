@@ -3,6 +3,7 @@ using System.Text;
 using System.Text.Json;
 using Diten.InventoryService.Persistence.Barcode;
 using MongoDB.Bson;
+using MongoDB.Driver;
 using Xunit;
 using static Diten.InventoryService.Tests.Barcode.BarcodeScanFixtures;
 
@@ -212,6 +213,114 @@ public sealed class BarcodeOverrideTests : IClassFixture<BarcodeApiFactory>
         Assert.Equal(9, Failed(s)); // no lost increment
         Assert.Equal("BARCODE_PIN_LOCKED", await BarcodeScenario.ErrorCode(s.OverrideRaw(device, ScanId(scan), pin: WrongPin), 423)); // the tenth sets the lock
         Assert.Equal(10, Attempts(s).Count);
+    }
+
+    // ── CT FIX-01 O-1: the try is reserved atomically before the PIN is looked at ─────────────────────────
+
+    private async Task<HttpResponseMessage[]> TenAtOnce(BarcodeScenario s, TestDevice device, string scanId, string pin)
+    {
+        // all ten have READ the supervisor's record (not locked, counter 0) and wait in front of the reservation until all are there
+        var arrived = 0;
+        var gate = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+        _factory.BeforePinIncrement[s.Tenant] = async () =>
+        {
+            if (Interlocked.Increment(ref arrived) == 10) gate.TrySetResult();
+            await gate.Task.WaitAsync(TimeSpan.FromSeconds(30));
+        };
+        try
+        {
+            return await Task.WhenAll(Enumerable.Range(0, 10).Select(_ => s.OverrideRaw(device, scanId, pin: pin)));
+        }
+        finally
+        {
+            _factory.BeforePinIncrement.TryRemove(s.Tenant, out _);
+        }
+    }
+
+    [Fact]
+    public async Task FIX01_ten_concurrent_wrong_pins_get_at_most_the_limit_of_evaluations_and_set_the_lock()
+    {
+        var s = new BarcodeScenario(_factory);
+        var device = await s.ActiveDeviceAsync();
+        await s.PinSetAsync();
+        var (scan, _) = await s.OverridableScanAsync(device);
+
+        var statuses = (await TenAtOnce(s, device, ScanId(scan), WrongPin)).Select(c => (int)c.StatusCode).ToList();
+
+        // limit 3: at most two wrong tries are answered 422, the try reaching the limit and every other request are 423
+        Assert.All(statuses, status => Assert.Contains(status, new[] { 422, 423 }));
+        Assert.InRange(statuses.Count(x => x == 422), 0, 2);
+        Assert.InRange(statuses.Count(x => x == 423), 8, 10);
+        var results = Attempts(s).Select(a => a["Result"].AsString).ToList();
+        Assert.Equal(10, results.Count);
+        Assert.InRange(results.Count(r => r == "PinInvalid"), 0, 2); // never a third evaluated wrong try below the limit
+        Assert.Contains("LockSet", results);
+        Assert.True(s.StoredPin(s.SupervisorId)["LockedUntil"].ToUniversalTime() > DateTime.UtcNow);
+        Assert.Empty(s.Stored(BarcodeCollections.ScanOverrides));
+    }
+
+    [Fact]
+    public async Task FIX01_the_limit_bounds_the_evaluations_whatever_the_requests_read_before()
+    {
+        var s = new BarcodeScenario(_factory);
+        var device = await s.ActiveDeviceAsync();
+        await s.PinSetAsync();
+        var (scan, _) = await s.OverridableScanAsync(device);
+
+        // ten requests with the RIGHT PIN: only three tries exist — the other seven are refused without their PIN being looked at
+        var statuses = (await TenAtOnce(s, device, ScanId(scan), BarcodeScenario.Pin)).Select(c => (int)c.StatusCode).ToList();
+
+        Assert.InRange(statuses.Count(x => x == 423), 7, 10);
+        Assert.InRange(s.Stored(BarcodeCollections.ScanOverrides).Count, 0, 1);
+        Assert.InRange(s.CentralRows("OverrideScanCommand").Count, 0, 1);
+    }
+
+    [Fact]
+    public async Task FIX01_a_right_pin_is_refused_when_the_lock_was_set_after_the_record_was_read()
+    {
+        var s = new BarcodeScenario(_factory);
+        var device = await s.ActiveDeviceAsync();
+        await s.PinSetAsync();
+        var (scan, _) = await s.OverridableScanAsync(device);
+        var pins = _factory.Collection(BarcodeCollections.SupervisorPins);
+        var mine = new BsonDocument("UserId", s.SupervisorId.ToString("D"));
+        var until = _factory.BarcodeClock.GetUtcNow().UtcDateTime.AddMinutes(5); // the module's own clock (other cases of the class moved it)
+
+        // (b) the lock arrives between the handler's read and its reservation: the reservation does not match → 423, no override
+        _factory.BeforePinIncrement[s.Tenant] = () =>
+        {
+            pins.UpdateOne(mine, new BsonDocument("$set", new BsonDocument("LockedUntil", until)));
+            return Task.CompletedTask;
+        };
+        try
+        {
+            Assert.Equal("BARCODE_PIN_LOCKED", await BarcodeScenario.ErrorCode(s.OverrideRaw(device, ScanId(scan)), 423));
+        }
+        finally
+        {
+            _factory.BeforePinIncrement.TryRemove(s.Tenant, out _);
+        }
+
+        Assert.Empty(s.Stored(BarcodeCollections.ScanOverrides));
+
+        // the lock arrives AFTER the try was reserved and the PIN verified, right before the override's transaction: verified again → 423
+        pins.UpdateOne(mine, new BsonDocument("$set", new BsonDocument { { "LockedUntil", BsonNull.Value }, { "FailedAttempts", 0 } }));
+        _factory.BeforeBarcodeTransaction[s.Tenant] = () =>
+        {
+            pins.UpdateOne(mine, new BsonDocument("$set", new BsonDocument("LockedUntil", until)));
+            return Task.CompletedTask;
+        };
+        try
+        {
+            Assert.Equal("BARCODE_PIN_LOCKED", await BarcodeScenario.ErrorCode(s.OverrideRaw(device, ScanId(scan)), 423));
+        }
+        finally
+        {
+            _factory.BeforeBarcodeTransaction.TryRemove(s.Tenant, out _);
+        }
+
+        Assert.Empty(s.Stored(BarcodeCollections.ScanOverrides));
+        Assert.Empty(s.CentralRows("OverrideScanCommand"));
     }
 
     // ── AC-19 ─────────────────────────────────────────────────────────────────────────────────────────────

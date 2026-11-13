@@ -6,7 +6,10 @@ namespace Diten.InventoryService.Application.Features.OutboundShipments;
 // MOD-0178 S2 outbound — request inputs (parsed by the API reader, decided by the handlers) and the wire bodies (WMS draft §11; rule 4: an
 // empty optional member is NOT written — the service's JSON options drop nulls). No body carries a stock total (pack §2 boundary rule 1).
 
-public sealed record OutboundAddressInput(string? Name, string? Country, string? City, string? PostalCode, string? Line1, string? Line2);
+/// <summary>The <c>shipTo</c> body; the four FU01 DL-2 members (pack §4.1a) are optional — <c>countryName</c> / <c>district</c> ≤ 200,
+/// <c>cityRef</c> / <c>districtRef</c> ≤ 100.</summary>
+public sealed record OutboundAddressInput(string? Name, string? Country, string? City, string? PostalCode, string? Line1, string? Line2,
+    string? CountryName = null, string? CityRef = null, string? District = null, string? DistrictRef = null);
 
 public sealed record OutboundLotOverrideInput(string? LotId, string? FefoBypassReason);
 
@@ -20,23 +23,36 @@ public sealed record OutboundLineInput(
     string? Quantity,
     OutboundLotOverrideInput? LotOverride);
 
-/// <summary><c>createOutboundShipment</c> / <c>previewOutboundAllocation</c> body (the preview has no key and may omit <c>shipTo</c>).</summary>
+/// <summary>
+/// <c>createOutboundShipment</c> / <c>previewOutboundAllocation</c> body (the preview has no key and may omit <c>shipTo</c>). FU01 DL-2 (pack
+/// §8.5): <c>customerRef</c> (a CRM <c>Account.Id</c>, any letter case) and <c>customerAddressId</c> (1–100, only with <c>customerRef</c>); the
+/// preview accepts both and never calls CRM.
+/// </summary>
 public sealed record CreateOutboundShipmentInput(
     Guid WarehouseId,
     Guid? StagingLocationId,
     string? OrderRef,
     OutboundAddressInput? ShipTo,
     string? Note,
-    IReadOnlyList<OutboundLineInput> Lines);
+    IReadOnlyList<OutboundLineInput> Lines,
+    Guid? CustomerRef = null,
+    string? CustomerAddressId = null);
 
-/// <summary><c>updateOutboundShipment</c> — header only (order ref, ship-to, note); the allocation never changes. Has* = the member was sent.</summary>
-public sealed record UpdateOutboundShipmentInput(bool HasOrderRef, string? OrderRef, bool HasShipTo, OutboundAddressInput? ShipTo, bool HasNote, string? Note);
+/// <summary>
+/// <c>updateOutboundShipment</c> — header only (order ref, ship-to, note); the allocation never changes. Has* = the member was sent. FU01 DL-2
+/// (pack §8.5): <c>customerRef</c> + <c>customerAddressId</c> are a pair (a sent <c>customerRef</c> replaces both — an absent
+/// <c>customerAddressId</c> clears it); <c>removeCustomerRef: true</c> clears both (JSON null is never a removal, WMS-BUNDLE rule 4).
+/// </summary>
+public sealed record UpdateOutboundShipmentInput(bool HasOrderRef, string? OrderRef, bool HasShipTo, OutboundAddressInput? ShipTo, bool HasNote, string? Note,
+    Guid? CustomerRef = null, string? CustomerAddressId = null, bool RemoveCustomerRef = false);
 
 // ── wire ─────────────────────────────────────────────────────────────────────────────────────────────────
 
 public sealed record OutboundItemDto(string ItemId, string SkuId, string SkuLevel);
 
-public sealed record OutboundAddressDto(string Name, string Country, string? City, string? PostalCode, string? Line1, string? Line2);
+/// <summary>The ship-to copy; the FU01 DL-2 members are written only when set (rule 4: never null).</summary>
+public sealed record OutboundAddressDto(string Name, string Country, string? City, string? PostalCode, string? Line1, string? Line2,
+    string? CountryName = null, string? CityRef = null, string? District = null, string? DistrictRef = null);
 
 public sealed record OutboundPersonDto(string UserId, string? Name);
 
@@ -81,7 +97,14 @@ public sealed record OutboundPickTaskDto(
     string PlannedQuantity,
     string ConfirmedQuantity,
     string? AssigneeUserId,
-    int Version);
+    int Version,
+    PutawayTasks.TaskWaveRefDto? Wave = null);
+
+/// <summary>
+/// WMS-BUNDLE 1.2.0 <c>PickIssuance</c> (MOD-0180 X-8). <c>Deferred</c>: the state only. Issued by a wave release: wave id + number + time.
+/// Issued after wave management was switched off: the time only.
+/// </summary>
+public sealed record PickIssuanceDto(string State, string? WaveId = null, string? WaveNumber = null, string? IssuedAtUtc = null);
 
 /// <summary><c>getOutboundShipmentView</c> / create / update answer (WMS draft §11): the outbound with allocations and pick tasks.</summary>
 public sealed record OutboundShipmentViewDto(
@@ -107,7 +130,10 @@ public sealed record OutboundShipmentViewDto(
     OutboundShipmentLinkDto? Shipment = null,
     IReadOnlyList<PackageDto>? Packages = null,
     string? CancelReason = null,
-    IReadOnlyList<ShortDispatchUnresolvedDto>? ShortDispatchUnresolved = null);
+    IReadOnlyList<ShortDispatchUnresolvedDto>? ShortDispatchUnresolved = null,
+    string? CustomerRef = null,
+    string? CustomerAddressId = null,
+    PickIssuanceDto? PickIssuance = null);
 
 // ── DL-5 ─────────────────────────────────────────────────────────────────────────────────────────────────
 

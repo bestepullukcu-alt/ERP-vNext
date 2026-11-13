@@ -8,12 +8,15 @@ namespace Diten.InventoryService.Domain.Warehouse.Entities;
 // quantities of the shipment, the stock itself is the MOD-0173 ledger's and the hold is the MOD-0173-FU03 reservation's (pack §2 boundary
 // rule 1). Every write is a compare-and-set on EntityBase.Version.
 
-/// <summary>WAREHOUSE-OUTBOUND 1.0.0 <c>Address</c> (frozen required members <c>name</c>, <c>country</c>). KVKK: never in a log, an OTel
-/// attribute or a local event's <c>Data</c> — only a "changed" mark (pack §21).</summary>
+/// <summary>WAREHOUSE-OUTBOUND 1.0.0 <c>Address</c> (frozen required members <c>name</c>, <c>country</c>) + the MOD-0178-FU01 DL-2 code / name
+/// members (pack §4.1a). KVKK: no member — <c>Name</c>, <c>Country</c>, <c>City</c>, <c>PostalCode</c>, <c>Line1</c>, <c>Line2</c>,
+/// <c>CountryName</c>, <c>CityRef</c>, <c>District</c>, <c>DistrictRef</c> — is ever in a log, an OTel attribute or a local event's
+/// <c>Data</c>; only a "changed" mark (pack §21).</summary>
 public sealed class OutboundAddress
 {
     public string Name { get; set; } = string.Empty;
 
+    /// <summary>The lower-case country code (frozen <c>Address.country</c>); a value saved before FU01 may be free text.</summary>
     public string Country { get; set; } = string.Empty;
 
     public string? City { get; set; }
@@ -24,11 +27,24 @@ public sealed class OutboundAddress
 
     public string? Line2 { get; set; }
 
+    /// <summary>FU01 DL-2: the country's display name in the saver's language at the time of the save (≤ 200).</summary>
+    public string? CountryName { get; set; }
+
+    /// <summary>FU01 DL-2: the CRM <c>CityRef</c> code — only for a recipient picked from CRM (≤ 100).</summary>
+    public string? CityRef { get; set; }
+
+    /// <summary>FU01 DL-2: the district's display name in the saver's language (≤ 200).</summary>
+    public string? District { get; set; }
+
+    /// <summary>FU01 DL-2: the CRM <c>DistrictRef</c> code — only for a recipient picked from CRM (≤ 100).</summary>
+    public string? DistrictRef { get; set; }
+
     public OutboundAddress Copy() => (OutboundAddress)MemberwiseClone();
 
     public bool SameAs(OutboundAddress? other)
         => other is not null && Name == other.Name && Country == other.Country && City == other.City && PostalCode == other.PostalCode
-           && Line1 == other.Line1 && Line2 == other.Line2;
+           && Line1 == other.Line1 && Line2 == other.Line2 && CountryName == other.CountryName && CityRef == other.CityRef
+           && District == other.District && DistrictRef == other.DistrictRef;
 }
 
 /// <summary>§4.5 <c>LotOverride</c> — the lot the line must come from (§8.17 step 3) and the FEFO bypass reason the request sent.</summary>
@@ -186,6 +202,26 @@ public sealed class OutboundShortDispatchUnresolved
     public OutboundShortDispatchUnresolved Copy() => (OutboundShortDispatchUnresolved)MemberwiseClone();
 }
 
+/// <summary>
+/// MOD-0180 seam (pack §5.1 X-1, §8.6, §8.19; WMS-BUNDLE 1.2.0 <c>PickIssuance</c>) — how the outbound's pick tasks are opened. The member is
+/// ABSENT on an outbound whose tasks were opened at allocation (the warehouse was not wave managed — the behaviour before MOD-0180).
+/// <see cref="PickIssuanceState.Deferred"/>: state only. Issued by a wave release: <see cref="WaveId"/>, <see cref="WaveNumber"/>,
+/// <see cref="IssuedAtUtc"/>. Issued after wave management was switched off: <see cref="IssuedAtUtc"/> only. The outbound's cancel never
+/// touches it.
+/// </summary>
+public sealed class OutboundPickIssuance
+{
+    public PickIssuanceState State { get; set; }
+
+    public Guid? WaveId { get; set; }
+
+    public string? WaveNumber { get; set; }
+
+    public DateTimeOffset? IssuedAtUtc { get; set; }
+
+    public OutboundPickIssuance Copy() => (OutboundPickIssuance)MemberwiseClone();
+}
+
 /// <summary>§4.5 <c>OutboundShipment</c> (<c>wms_outbound_shipments</c>; the source of WAREHOUSE-OUTBOUND <c>OutboundShipment</c>).</summary>
 public sealed class OutboundShipment : EntityBase
 {
@@ -205,6 +241,16 @@ public sealed class OutboundShipment : EntityBase
     public string? OrderRef { get; set; }
 
     public OutboundAddress ShipTo { get; set; } = new();
+
+    /// <summary>
+    /// MOD-0178-FU01 DL-2 (pack §4.1, §8.5): the MOD-0149 CRM <c>Account.Id</c> of the recipient; null = entered by hand or saved before FU01 (not
+    /// told apart). Checked with CRM-ACCOUNT-LOOKUP U-1 when it is set or changed, never again afterwards. Never in a local event's <c>Data</c>
+    /// (only <c>customerRefEntered</c> / <c>customerRefChanged</c>).
+    /// </summary>
+    public Guid? CustomerRef { get; set; }
+
+    /// <summary>FU01 DL-2: the CRM ship-to <c>addressId</c> the <see cref="ShipTo"/> copy came from (≤ 100); only with <see cref="CustomerRef"/>.</summary>
+    public string? CustomerAddressId { get; set; }
 
     public string? Note { get; set; }
 
@@ -234,6 +280,9 @@ public sealed class OutboundShipment : EntityBase
     /// pack §8.19 "eşzamanlı iki son onay"). Not a quantity and not the version (a header edit's If-Match is not touched).
     /// </summary>
     public int PickProgress { get; set; }
+
+    /// <summary>MOD-0180 seam (pack §5.1 X-1): null = the pick tasks were opened at allocation (the member is not stored then).</summary>
+    public OutboundPickIssuance? PickIssuance { get; set; }
 
     public Guid CreatedBy { get; set; }
 
@@ -267,6 +316,7 @@ public sealed class OutboundShipment : EntityBase
         copy.AllocationFailure = AllocationFailure?.Copy();
         copy.Shipment = Shipment?.Copy();
         copy.ShortDispatchUnresolved = ShortDispatchUnresolved.Select(u => u.Copy()).ToList();
+        copy.PickIssuance = PickIssuance?.Copy();
         return copy;
     }
 }

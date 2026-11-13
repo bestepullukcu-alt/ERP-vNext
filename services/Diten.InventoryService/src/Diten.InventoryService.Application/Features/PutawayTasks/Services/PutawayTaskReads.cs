@@ -65,9 +65,14 @@ public sealed class PutawayTaskReads
                 ? new PickTaskOutboundDto(outboundId.ToString("D"), task.OutboundNumber, null)
                 : null,
             AllocSeq = task.Kind == WarehouseTaskKind.Pick ? task.AllocSeq : null,
-            ReservationId = task.Kind == WarehouseTaskKind.Pick ? task.ReservationId?.ToString("D") : null
+            ReservationId = task.Kind == WarehouseTaskKind.Pick ? task.ReservationId?.ToString("D") : null,
+            Wave = WaveRef(task)
         };
     }
+
+    /// <summary>WMS-BUNDLE 1.2.0 <c>wave</c> (MOD-0180 X-8): the pick task's wave; null (not written) on every other task.</summary>
+    public static TaskWaveRefDto? WaveRef(WarehouseTask task)
+        => task.Kind == WarehouseTaskKind.Pick && task.WaveRef is { } w ? new TaskWaveRefDto(w.WaveId.ToString("D"), w.WaveNumber, w.Sequence) : null;
 
     private static TaskConfirmationDto Confirmation(TaskConfirmation c) => new(
         c.Seq,

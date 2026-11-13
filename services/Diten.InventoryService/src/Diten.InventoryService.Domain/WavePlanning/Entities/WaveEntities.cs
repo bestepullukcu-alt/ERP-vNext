@@ -69,6 +69,84 @@ public sealed class Wave : EntityBase
     public int EventSeq { get; set; }
 
     public Guid CorrelationId { get; set; }
+
+    // ── DL-2: the release (pack §4.1, §8.6, §8.7) ──
+
+    /// <summary>The pick route, written ONCE by the release that makes the wave Released and never recomputed (AC-28); empty before.</summary>
+    public List<WavePickPlanItem> PickPlan { get; set; } = [];
+
+    public WaveRouteSummary? RouteSummary { get; set; }
+
+    /// <summary>Only while <see cref="WaveStatus.Releasing"/>: the recovery lock — the maintenance service waits until it has passed (pack §8.6).</summary>
+    public DateTimeOffset? ReleaseLeaseUntilUtc { get; set; }
+
+    /// <summary>Only while <see cref="WaveStatus.Releasing"/> / after the release: the request the maintenance service completes as it was sent.</summary>
+    public WaveReleaseRequest? ReleaseRequest { get; set; }
+}
+
+/// <summary>Pack §4.1 <c>ReleaseRequest</c>: the release request as sent, so a recovery finishes the SAME request.</summary>
+public sealed class WaveReleaseRequest
+{
+    public string IdempotencyKey { get; set; } = string.Empty;
+
+    public string RequestFingerprint { get; set; } = string.Empty;
+
+    public Guid ActorUserId { get; set; }
+
+    public bool ConfirmLimitOverride { get; set; }
+
+    public WaveReleaseRequest Copy() => (WaveReleaseRequest)MemberwiseClone();
+}
+
+/// <summary>
+/// One planned pick of a released wave in route order (pack §4.1 <c>PickPlan[]</c>, §8.7): an allocation's planned bin of a member order and
+/// its <see cref="Sequence"/> 1..n. Written ONCE by the release and never changed or recomputed (AC-28) — a recovery reads it as it is.
+/// </summary>
+public sealed class WavePickPlanItem
+{
+    public int Sequence { get; set; }
+
+    public Guid OutboundId { get; set; }
+
+    public int LineSeq { get; set; }
+
+    public int AllocSeq { get; set; }
+
+    public Guid LocationId { get; set; }
+
+    public string BinCode { get; set; } = string.Empty;
+
+    public string ZoneKey { get; set; } = string.Empty;
+
+    public string? Aisle { get; set; }
+
+    public int? Rack { get; set; }
+
+    public int? Level { get; set; }
+
+    public int? Position { get; set; }
+
+    /// <summary>The bin code is not in the bulk format: the pick is placed after the zone's parsed picks, in code order (pack §8.7 rule 5).</summary>
+    public bool RouteFallback { get; set; }
+
+    public WavePickPlanItem Copy() => (WavePickPlanItem)MemberwiseClone();
+}
+
+/// <summary>Pack §4.1 <c>RouteSummary</c>: what the route computation produced, stored with the plan.</summary>
+public sealed class WaveRouteSummary
+{
+    public int TaskCount { get; set; }
+
+    public int FallbackCount { get; set; }
+
+    /// <summary>Sum of the Manhattan steps between consecutive parsed picks (pack §8.7 "Ölçü"); fallback picks are not measured.</summary>
+    public int ProxyDistance { get; set; }
+
+    public DateTimeOffset ComputedAtUtc { get; set; }
+
+    public string Algorithm { get; set; } = string.Empty;
+
+    public WaveRouteSummary Copy() => (WaveRouteSummary)MemberwiseClone();
 }
 
 /// <summary>
@@ -109,6 +187,14 @@ public sealed class WaveOrder : EntityBase
     public DateTimeOffset? ClosedAt { get; set; }
 
     public string? CloseReason { get; set; }
+
+    // ── DL-2: what MOD-0178's port opened for this order (pack §4.2); written once with <see cref="WaveOrderState.Issued"/> ──
+
+    public List<Guid> IssuedTaskIds { get; set; } = [];
+
+    public List<string> IssuedTaskNumbers { get; set; } = [];
+
+    public DateTimeOffset? IssuedAtUtc { get; set; }
 }
 
 /// <summary>
@@ -205,6 +291,31 @@ public sealed class WaveOutboundPickIssuance
     public string? State { get; set; }
 
     public Guid? WaveId { get; set; }
+}
+
+/// <summary>MOD-0180's READ-ONLY view of a MOD-0178 pick task (<c>wms_tasks</c>) a wave opened: the members the wave's task list shows.</summary>
+public sealed class WaveTaskDocument : EntityBase
+{
+    public string Number { get; set; } = string.Empty;
+
+    /// <summary>MOD-0178 <c>WarehouseTaskStatus</c> by name.</summary>
+    public string Status { get; set; } = string.Empty;
+
+    public Guid? OutboundId { get; set; }
+
+    public string? OutboundNumber { get; set; }
+
+    public int? AllocSeq { get; set; }
+
+    public Guid FromLocationId { get; set; }
+
+    public decimal PlannedQuantity { get; set; }
+
+    public decimal ConfirmedQuantity { get; set; }
+
+    public string BaseUomId { get; set; } = string.Empty;
+
+    public Guid? AssigneeUserId { get; set; }
 }
 
 /// <summary>

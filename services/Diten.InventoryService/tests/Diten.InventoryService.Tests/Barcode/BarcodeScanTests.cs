@@ -258,6 +258,67 @@ public sealed class BarcodeScanTests : IClassFixture<BarcodeApiFactory>
         Assert.Equal(("Rejected", "CONTEXT_CLOSED"), (Outcome(ended), Reason(ended)));
     }
 
+    // ── CT FIX-01: owner decision 2026-11-13 — a count takes an expired / recalled lot with a warning ─────
+
+    [Fact]
+    public async Task FIX01_a_count_takes_an_expired_or_recalled_lot_with_a_warning_and_a_pick_still_rejects_it()
+    {
+        var s = new BarcodeScenario(_factory);
+        var device = await s.ActiveDeviceAsync();
+        var lots = s.Factory.Database.GetCollection<Lot>(TraceCollections.Lots);
+        var expired = s.RegisterLot("LOT-CX", InDays(400));
+        var recalled = s.RegisterLot("LOT-CR", InDays(400));
+        await s.ReceiveAsync(4m, expired, s.P.A01);
+        var count = await s.ReleasedCountAsync(blind: false, s.P.A01);
+        lots.UpdateOne(l => l.Id == expired, Builders<Lot>.Update.Set(l => l.ExpiryDate, InDays(-1)));
+        s.P.Recall(recalled.ToString("D"));
+        var session = Guid.NewGuid();
+
+        // Count: the scan is TAKEN (not rejected) and carries the code as a warning; it cannot be overridden
+        var onLine = await s.ScanAsync(device, s.ScanBody("Count", "Product", BarcodeScenario.Gs1(lot: "LOT-CX"), CountId(count), session));
+        Assert.Equal(("Warning", "LOT_EXPIRED", false), (Outcome(onLine), Reason(onLine), Overridable(onLine)));
+        Assert.False(onLine.TryGetProperty("foundStock", out _));
+        Assert.Equal(expired.ToString("D"), onLine.GetProperty("resolved").GetProperty("lotId").GetString());
+        // a recalled lot that is on no line: taken with the warning AND marked as found stock
+        var found = await s.ScanAsync(device, s.ScanBody("Count", "Product", BarcodeScenario.Gs1(lot: "LOT-CR"), CountId(count), session));
+        Assert.Equal(("Warning", "LOT_RECALLED", false), (Outcome(found), Reason(found), Overridable(found)));
+        Assert.True(found.GetProperty("foundStock").GetBoolean());
+
+        // Pick (and Putaway, Pack): the same lots are rejected as before
+        var pickExpired = await s.ScanAsync(device, s.ScanBody("Pick", "Product", BarcodeScenario.Gs1(lot: "LOT-CX"), s.SeedPickTask(expired, s.P.A01)));
+        Assert.Equal(("Rejected", "LOT_EXPIRED", false), (Outcome(pickExpired), Reason(pickExpired), Overridable(pickExpired)));
+        var pickRecalled = await s.ScanAsync(device, s.ScanBody("Pick", "Product", BarcodeScenario.Gs1(lot: "LOT-CR"), s.SeedPickTask(recalled, s.P.A01)));
+        Assert.Equal(("Rejected", "LOT_RECALLED", false), (Outcome(pickRecalled), Reason(pickRecalled), Overridable(pickRecalled)));
+        var packed = await s.ScanAsync(device, s.ScanBody("Pack", "Product", BarcodeScenario.Gs1(lot: "LOT-CX"), s.SeedPickedOutbound(expired)));
+        Assert.Equal(("Rejected", "LOT_EXPIRED"), (Outcome(packed), Reason(packed)));
+    }
+
+    // ── CT FIX-01 (6): owner decision 2026-11-13 — skuName is the SKU's own name ──────────────────────────
+
+    [Fact]
+    public async Task FIX01_the_resolved_sku_name_is_the_skus_own_name_not_the_products()
+    {
+        var s = new BarcodeScenario(_factory);
+        var device = await s.ActiveDeviceAsync();
+        var lot = s.RegisterLot("LOT-NM", InDays(400));
+        var task = TaskId(await s.PutawayTaskAsync(lot, s.P.A01));
+
+        // no SKU name published: the member is not written (the product's name is not a stand-in)
+        _factory.Products.SetDisplay(s.P.Item, "ITM-0182", "Parasetamol");
+        var unnamed = await s.ScanAsync(device, s.ScanBody("Putaway", "Product", BarcodeScenario.Gs1(lot: "LOT-NM"), task));
+        Assert.Equal("Accepted", Outcome(unnamed));
+        Assert.False(unnamed.GetProperty("resolved").TryGetProperty("skuName", out _));
+
+        // the SKU has its own name, different from the product's
+        _factory.Products.SetDisplay(s.P.Sku, "SKU-0182-20", "Parasetamol 500 mg 20 tablet");
+        var named = await s.ScanAsync(device, s.ScanBody("Putaway", "Product", BarcodeScenario.Gs1(lot: "LOT-NM"), task));
+        Assert.Equal("Parasetamol 500 mg 20 tablet", named.GetProperty("resolved").GetProperty("skuName").GetString());
+        Assert.Equal("SKU-0182-20", named.GetProperty("resolved").GetProperty("skuCode").GetString());
+        // … and it is what the event keeps
+        var stored = Assert.Single(s.Scans(), e => e["_id"].ToString() == ScanId(named));
+        Assert.Equal("Parasetamol 500 mg 20 tablet", stored["Resolved"]["SkuName"].AsString);
+    }
+
     // ── AC-7 ──────────────────────────────────────────────────────────────────────────────────────────────
 
     [Fact]

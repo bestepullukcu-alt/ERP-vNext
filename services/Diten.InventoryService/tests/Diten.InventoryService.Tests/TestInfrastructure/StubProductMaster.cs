@@ -100,7 +100,9 @@ public sealed class StubProductMaster : IProductMasterClient
         {
             LifecycleStatus = Lifecycle(skuId), LotControlled = lot, SerialControlled = serial,
             Stockable = _stockable.TryGetValue(skuId, out var stockable) ? stockable : null,
-            CanonicalCode = _display.TryGetValue(skuId, out var display) ? display.Code : null
+            CanonicalCode = _display.TryGetValue(skuId, out var display) ? display.Code : null,
+            // getSku name (MOD-0181-FU01 X-1 / MOD-0182 FIX-01): the SKU's own name, when one was published for the SKU id
+            Name = _display.TryGetValue(skuId, out var named) ? named.Name : null
         });
     }
 

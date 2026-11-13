@@ -65,6 +65,17 @@ public static class WarehouseErrorCodes
     public const string DispatchReadForbidden = "WMS_DISPATCH_READ_FORBIDDEN";
     public const string DispatchSourceUnavailable = "WMS_DISPATCH_SOURCE_UNAVAILABLE";
 
+    // MOD-0178-FU01 DL-2 (pack §8.5 item 4, r3 F-2 — three codes; no *_FORBIDDEN: CRM 401 / 403 is "unavailable", CRM-ACCOUNT-LOOKUP §5)
+
+    /// <summary>CRM U-1 404 (unknown, deleted or another tenant's account — CRM answers them alike) → 422; nothing written.</summary>
+    public const string CustomerNotFound = "WMS_CUSTOMER_NOT_FOUND";
+
+    /// <summary>CRM U-1 200, consistent, <c>isBillable = false</c> (Q-2: only <c>active</c> = <c>isBillable</c>) → 422; nothing written.</summary>
+    public const string CustomerNotActive = "WMS_CUSTOMER_NOT_ACTIVE";
+
+    /// <summary>CRM U-1 invalid / contradictory body, 400 / 401 / 403 / 5xx, timeout, unreachable → 503; nothing written.</summary>
+    public const string CustomerDirectoryUnavailable = "WMS_CUSTOMER_DIRECTORY_UNAVAILABLE";
+
     /// <summary>The frozen WAREHOUSE-OUTBOUND 1.0.0 not-found code; the S2 outbound paths use it too (WMS draft §5.1 — no WMS_* twin).</summary>
     public const string UnknownOutbound = "UNKNOWN_OUTBOUND";
 
@@ -79,6 +90,7 @@ public static class WarehouseErrorCodes
         AllocationFailed, AllocationTooManyLines, OutboundAllocationInProgress, OutboundImmutable, StagingNotConfigured, UomNotBase, LotNotAllocatable,
         ItemNotResolvable, OutboundLevelMixed, UnknownOutbound,
         OutboundCancelNotAllowed, ItemLevelNotPublishable, PackageExceedsPicked, PackageEmpty, PackageNotFound, DispatchAmbiguous, DispatchReadForbidden,
-        DispatchSourceUnavailable
+        DispatchSourceUnavailable,
+        CustomerNotFound, CustomerNotActive, CustomerDirectoryUnavailable
     };
 }

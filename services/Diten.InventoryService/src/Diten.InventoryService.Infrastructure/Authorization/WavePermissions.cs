@@ -26,9 +26,15 @@ public static class WavePermissions
     /// <summary>Cancel a Draft wave (Tier 3, reason required).</summary>
     public const string Cancel = "warehouse.waves.cancel";
 
-    /// <summary>The keys DL-1's controller enforces (pack §14 "Dilim" column) — exactly the manifest's.</summary>
+    /// <summary>DL-2 (pack §14, Tier 3): release a Draft wave — the route and MOD-0178's pick tasks.</summary>
+    public const string Release = "warehouse.waves.release";
+
+    /// <summary>The keys DL-1's controller enforces (pack §14 "Dilim" column).</summary>
     public static readonly IReadOnlyList<string> Dl1 = [Read, Create, Update, SettingsConfigure, Cancel];
 
-    /// <summary>Every key the controllers enforce so far.</summary>
-    public static IReadOnlyList<string> Implemented => Dl1;
+    /// <summary>The key DL-2 adds.</summary>
+    public static readonly IReadOnlyList<string> Dl2 = [Release];
+
+    /// <summary>Every key the controllers enforce so far — exactly the manifest's.</summary>
+    public static IReadOnlyList<string> Implemented => [.. Dl1, .. Dl2];
 }

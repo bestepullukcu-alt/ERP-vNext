@@ -405,6 +405,7 @@ public sealed class OutboundShipmentsController : Controller
         if (shipTo is null && requireShipTo) return null;
         if (shipTo is not null) body["shipTo"] = shipTo;
         if (!string.IsNullOrWhiteSpace(model.Note)) body["note"] = model.Note.Trim();
+        if (!CustomerLink(model.CustomerRef, model.CustomerAddressId, body)) return null;
 
         var lines = new List<object>();
         foreach (var line in model.Lines)
@@ -445,16 +446,49 @@ public sealed class OutboundShipmentsController : Controller
         return address;
     }
 
-    /// <summary>The PUT body: only <c>orderRef</c>, <c>shipTo</c>, <c>note</c> (a line or an allocation member is refused here, 400 at the service too).</summary>
+    /// <summary>
+    /// MOD-0178-FU01 DL-2 (pack §8.5 item 1) — body pass-through only, no picker (DL-3): a non-empty <c>customerRef</c> goes as a canonical UUID,
+    /// <c>customerAddressId</c> (trimmed, 1–100) only together with it; an empty value is not sent (rule 4: never null). False = not the contract
+    /// shape (the action answers 400). The service checks the account with CRM; the proxy never calls CRM.
+    /// </summary>
+    private static bool CustomerLink(string? customerRef, string? customerAddressId, Dictionary<string, object?> body)
+    {
+        var hasRef = !string.IsNullOrWhiteSpace(customerRef);
+        var hasAddress = !string.IsNullOrWhiteSpace(customerAddressId);
+        if (!hasRef) return !hasAddress;
+        if (!WarehouseProxy.TryId(customerRef, out var account)) return false;
+        body["customerRef"] = account;
+        if (!hasAddress) return true;
+        var addressId = customerAddressId!.Trim();
+        if (addressId.Length > 100) return false;
+        body["customerAddressId"] = addressId;
+        return true;
+    }
+
+    /// <summary>
+    /// The PUT body: only <c>orderRef</c>, <c>shipTo</c>, <c>note</c> (a line or an allocation member is refused here, 400 at the service too); FU01
+    /// DL-2: <c>customerRef</c> (+ <c>customerAddressId</c>) or <c>removeCustomerRef: true</c> — never both.
+    /// </summary>
     public static Dictionary<string, object?>? EditBody(JsonElement changes)
     {
         if (changes.ValueKind != JsonValueKind.Object) return null;
         var body = new Dictionary<string, object?>(StringComparer.Ordinal);
+        string? customerRef = null, customerAddressId = null;
+        var remove = false;
         foreach (var member in changes.EnumerateObject())
         {
             var value = member.Value;
             switch (member.Name)
             {
+                case "customerRef" when value.ValueKind == JsonValueKind.String:
+                    customerRef = value.GetString();
+                    break;
+                case "customerAddressId" when value.ValueKind == JsonValueKind.String:
+                    customerAddressId = value.GetString();
+                    break;
+                case "removeCustomerRef" when value.ValueKind == JsonValueKind.True:
+                    remove = true;
+                    break;
                 case "orderRef" or "note" when value.ValueKind == JsonValueKind.Null || value.ValueKind == JsonValueKind.String:
                     body[member.Name] = value.ValueKind == JsonValueKind.Null || string.IsNullOrWhiteSpace(value.GetString()) ? null : value.GetString()!.Trim();
                     break;
@@ -468,7 +502,14 @@ public sealed class OutboundShipmentsController : Controller
             }
         }
 
-        return body;
+        if (remove)
+        {
+            if (customerRef is not null || customerAddressId is not null) return null;
+            body["removeCustomerRef"] = true;
+            return body;
+        }
+
+        return CustomerLink(customerRef, customerAddressId, body) ? body : null;
     }
 
     private async Task<IActionResult> WriteAsync(string operation, HttpMethod method, string path, object body, string key, string? ifMatch, string savedKey, CancellationToken ct)

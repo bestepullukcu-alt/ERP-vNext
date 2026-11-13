@@ -83,8 +83,10 @@ public static class ScanContextRules
     /// </summary>
     public static ScanVerdict Lot(ScanContextKind kind, bool recalled, bool expired, bool expiryMismatch, bool matchesContextLot)
     {
-        if (recalled) return Rejected(kind, ScanReasonCodes.LotRecalled);
-        if (expired) return Rejected(kind, ScanReasonCodes.LotExpired);
+        // Owner decision 2026-11-13 (CT FIX-01): a COUNT counts what is on the shelf — an expired or recalled lot is not refused there; the
+        // scan is taken and carries the same code as a warning. Putaway / Pick / Pack refuse it as before.
+        if (recalled) return kind == ScanContextKind.Count ? Warning(kind, ScanReasonCodes.LotRecalled) : Rejected(kind, ScanReasonCodes.LotRecalled);
+        if (expired) return kind == ScanContextKind.Count ? Warning(kind, ScanReasonCodes.LotExpired) : Rejected(kind, ScanReasonCodes.LotExpired);
         if (expiryMismatch) return Rejected(kind, ScanReasonCodes.LotDataMismatch);
         return matchesContextLot ? ScanVerdict.Accepted : Rejected(kind, ScanReasonCodes.DifferentLot);
     }

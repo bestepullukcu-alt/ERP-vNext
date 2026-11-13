@@ -1,9 +1,13 @@
+using Diten.InventoryService.Application.Features.OutboundShipments.Services;
+using Diten.InventoryService.Application.Features.Warehouse.Ports;
+using Diten.InventoryService.Application.Features.WavePlanning;
 using Diten.InventoryService.Application.Features.WavePlanning.Ports;
 using Diten.InventoryService.Application.Features.WavePlanning.Services;
 using Diten.InventoryService.Domain.WavePlanning.Repositories;
 using Diten.InventoryService.Infrastructure.WavePlanning;
 using Diten.InventoryService.Persistence.WavePlanning;
 using Microsoft.Extensions.DependencyInjection.Extensions;
+using Microsoft.Extensions.Options;
 
 namespace Diten.InventoryService.Api.WavePlanning;
 
@@ -18,12 +22,25 @@ public static class WavePlanningServiceCollectionExtensions
 {
     public static IServiceCollection AddWavePlanning(this IServiceCollection services)
     {
+        WaveSeamBsonMappings.Register(); // DL-2: the seam members are not stored while null (AC-18)
         services.TryAddSingleton(new WaveTime(TimeProvider.System));
         services.AddScoped<WaveSupport>();
         services.AddScoped<IWaveRepository, WaveRepository>();
         services.AddScoped<IWaveInventoryReader, WaveInventoryReader>();
         services.AddScoped<IWaveResponsibleDirectory, WaveResponsibleDirectory>();
         services.AddScoped<WaveChecks>();
+
+        // DL-2 — the MOD-0178 seam (pack §5.1 X-4, X-11): MOD-0180's policy IS the service's IPickIssuancePolicy (the warehouse's wave
+        // setting decides; without it MOD-0178 falls back to its own Immediate default), and MOD-0178's own issuance service is the port
+        // MOD-0180 calls.
+        services.AddScoped<IPickIssuancePolicy, WavePickIssuancePolicy>();
+        services.AddScoped<IWavePickIssuance, WavePickIssuanceService>();
+
+        // DL-2 — the release: its settings (checked at start), the engine the request and the recovery share, and the recovery scan.
+        services.AddOptions<WaveOptions>().BindConfiguration(WaveOptions.SectionName).ValidateOnStart();
+        services.AddSingleton<IValidateOptions<WaveOptions>, WaveOptionsValidator>();
+        services.AddScoped<WaveReleaseEngine>();
+        services.AddScoped<IWaveMaintenanceScan, WaveMaintenanceScan>();
 
         // Index gate (fail-closed): the unique indexes carry the number, the request keys and "an order in one active wave" (D-8).
         services.AddHostedService<WaveIndexInitializerHostedService>();

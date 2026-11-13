@@ -32,7 +32,6 @@ public sealed class RecordCodeTypeCatalogTests
         ["DVC"] = "MOD-0040-FU02 DL-8",
         ["LBL"] = "MOD-0040-FU02 DL-8",
         ["TPX"] = "MOD-0040-FU02 DL-8",
-        ["BPT"] = "MOD-0049-FU01 DL-1",
         ["PUT"] = "MOD-0040-FU02 DL-8",
         ["PCK"] = "MOD-0040-FU02 DL-8",
         ["OUT"] = "MOD-0040-FU02 DL-8",
@@ -80,6 +79,8 @@ public sealed class RecordCodeTypeCatalogTests
         var scopes = RecordCodeTypeCatalog.All.ToDictionary(d => d.RecordType, d => d.AllowedScopes.OrderBy(s => s).ToArray());
         Assert.Equal([RecordCodePrefixScope.Group], scopes["BNK"]);
         Assert.Equal([RecordCodePrefixScope.LegalEntity, RecordCodePrefixScope.Group], scopes["BAC"]);
+        // MOD-0049-FU01 DL-1: the business partner is tenant-wide — group prefix only.
+        Assert.Equal([RecordCodePrefixScope.Group], scopes["BPT"]);
         foreach (var type in new[] { "PAY", "APD", "ARI", "CPS", "CTP", "AGR" })
         {
             Assert.Equal([RecordCodePrefixScope.LegalEntity], scopes[type]);

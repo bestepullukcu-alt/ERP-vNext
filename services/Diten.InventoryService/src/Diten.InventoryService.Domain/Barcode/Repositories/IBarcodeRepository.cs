@@ -108,19 +108,19 @@ public interface IBarcodeRepository
     Task<SupervisorPin?> FindPinAsync(Guid userId, CancellationToken cancellationToken = default);
 
     /// <summary>
-    /// A wrong PIN (pack §8.5, r3 F-10): ONE atomic <c>$inc</c> on the supervisor's record, outside any transaction, no version change; the
-    /// counter after the write is returned (N concurrent wrong tries raise it by exactly N).
+    /// RESERVES one PIN try BEFORE the PIN is looked at (pack §8.5, r3 F-10; CT FIX-01 O-1): ONE conditional atomic <c>$inc</c> on the
+    /// supervisor's record — it matches only while the record is not locked AND the counter is below <paramref name="maxAttempts"/>. The
+    /// counter after the write is returned; null = no try is left (locked, or every try is taken by requests in flight). So N concurrent
+    /// requests get at most <paramref name="maxAttempts"/> evaluations, whatever each of them read before. Outside any transaction, no
+    /// version change.
     /// </summary>
-    Task<int> IncrementPinFailuresAsync(Guid userId, CancellationToken cancellationToken = default);
+    Task<int?> ReservePinAttemptAsync(Guid userId, int maxAttempts, DateTimeOffset now, CancellationToken cancellationToken = default);
 
     /// <summary>
     /// Sets the lock when the counter reached the limit (pack §8.5): a conditional atomic write (<c>FailedAttempts &gt;= maxAttempts</c>) that
     /// writes <c>LockedUntil</c> and resets the counter. True = this call set the lock.
     /// </summary>
     Task<bool> LockPinAsync(Guid userId, int maxAttempts, DateTimeOffset lockedUntil, CancellationToken cancellationToken = default);
-
-    /// <summary>A right PIN resets the counter atomically.</summary>
-    Task ResetPinFailuresAsync(Guid userId, CancellationToken cancellationToken = default);
 
     // ── setting ──
     Task<BarcodeSettings?> FindSettingsAsync(CancellationToken cancellationToken = default);
@@ -158,6 +158,12 @@ public interface IBarcodeWriteSession
     Task InsertScanEventAsync(ScanEvent scan, CancellationToken cancellationToken = default);
 
     Task InsertOverrideAsync(ScanOverride scanOverride, CancellationToken cancellationToken = default);
+
+    /// <summary>
+    /// A right PIN, inside the override's transaction (CT FIX-01 O-1): clears the supervisor's counter ONLY while the record is still not
+    /// locked. False = a lock was set since the try was reserved — the override must not be written.
+    /// </summary>
+    Task<bool> ClearPinAttemptsIfUnlockedAsync(Guid userId, DateTimeOffset now, CancellationToken cancellationToken = default);
 
     /// <summary>The caller's PIN record: created, or its hash / dates replaced and its counter and lock cleared.</summary>
     Task SavePinAsync(SupervisorPin pin, CancellationToken cancellationToken = default);

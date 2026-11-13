@@ -35,7 +35,23 @@ public enum OutboundEventKind
     Shipped,
     ReservationsReleased,
     ReservationReleaseFailed,
-    Cancelled
+    Cancelled,
+
+    /// <summary>MOD-0180 (pack §5.1 X-5, WMS-BUNDLE 1.2.0): the deferred outbound's pick tasks were opened — by a wave release, or without a wave.</summary>
+    PickTasksIssued,
+
+    /// <summary>MOD-0180 (X-5): a wave recall cancelled the outbound's open tasks of that wave; the pick issuance is <c>Deferred</c> again.</summary>
+    PickTasksWithdrawn
+}
+
+/// <summary>
+/// MOD-0180 seam (pack §5.1 X-1, WMS-BUNDLE 1.2.0 <c>PickIssuanceState</c>): <see cref="Deferred"/> = allocated in a wave-managed warehouse,
+/// no pick task yet; <see cref="Issued"/> = the tasks were opened after the allocation (by a wave release, or without a wave).
+/// </summary>
+public enum PickIssuanceState
+{
+    Deferred,
+    Issued
 }
 
 /// <summary>§4.5 <c>ReservationReleaseState</c> of one allocation (§8.17 step 6, §8.21, §8.22).</summary>

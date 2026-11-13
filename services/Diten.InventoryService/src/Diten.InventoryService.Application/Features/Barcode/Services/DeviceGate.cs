@@ -4,7 +4,11 @@ using Diten.InventoryService.Domain.Barcode.Repositories;
 namespace Diten.InventoryService.Application.Features.Barcode.Services;
 
 /// <summary>The device headers of a request (pack §8.1): <c>X-Scan-Device-Id</c> and <c>X-Scan-Device-Key</c>, as they arrived.</summary>
-public sealed record DeviceCredentials(string? DeviceId, string? DeviceKey);
+public sealed record DeviceCredentials(string? DeviceId, string? DeviceKey)
+{
+    /// <summary>The device key is never printed (CT FIX-01) — also not through a command that carries these credentials.</summary>
+    public override string ToString() => $"{nameof(DeviceCredentials)} {{ DeviceId = {DeviceId}, DeviceKey = *** }}";
+}
 
 /// <summary>
 /// The device IDENTITY gate (pack §8.2; AC-7, AC-4): the header names a device of the caller's tenant + company whose stored key hash matches

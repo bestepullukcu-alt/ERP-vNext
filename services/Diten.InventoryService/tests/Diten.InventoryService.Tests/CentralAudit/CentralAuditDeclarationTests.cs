@@ -56,7 +56,10 @@ public sealed class CentralAuditDeclarationTests
         // RegisterScanDevice, UpdateScanDevice, ActivateScanDevice, DeactivateScanDevice, PairScanDevice, RecordDeviceHeartbeat, RecordScan,
         // OverrideScan, SetSupervisorPin, UpdateBarcodeSettings — 10 of 0182's 17; measured 123 at 5591b1213. The heartbeat carries the mark and
         // files no record (it opens no transaction).
-        Assert.Equal(133, WriteCommands.Length);
+        // 135 after MOD-0180 DL-2 release (pack §5.1 X-10, the slice's 0180 write commands; XMC-001, Beste 2026-11-13): ReleaseWave,
+        // CompleteWaveRelease — 8 of 0180's 12; measured 133 at a01a96432. Both write through WaveRepository.InTransactionAsync and MOD-0178's
+        // port through OutboundShipmentRepository.InTransactionAsync: the callback count below is unchanged.
+        Assert.Equal(135, WriteCommands.Length);
         Assert.Empty(WriteCommands.Where(t => !typeof(ICentralAuditDeclaration).IsAssignableFrom(t)).Select(t => t.Name));
     }
 

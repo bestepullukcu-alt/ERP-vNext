@@ -65,7 +65,11 @@ public sealed record ScanDeviceDto
 }
 
 /// <summary>Draft §3.2 <c>pairing</c> — the one-time code, its QR (PNG, base64) and its expiry. Exists in ONE answer only.</summary>
-public sealed record ScanDevicePairingDto(string Code, string QrPng, string ExpiresAt);
+public sealed record ScanDevicePairingDto(string Code, string QrPng, string ExpiresAt)
+{
+    /// <summary>The code and its QR are never printed (CT FIX-01).</summary>
+    public override string ToString() => $"{nameof(ScanDevicePairingDto)} {{ Code = ***, QrPng = ***, ExpiresAt = {ExpiresAt} }}";
+}
 
 /// <summary>
 /// Draft §3.2 <c>ScanDeviceResult</c> — the answer of every device write. <see cref="DeviceKey"/> and <see cref="Pairing"/> are set only in
@@ -80,6 +84,10 @@ public sealed record ScanDeviceResultDto
     public string? PairingCodeNotice { get; init; }
     public string? NoticeMessage { get; init; }
     public string ContractVersion { get; init; } = BarcodeContract.ContractVersion;
+
+    /// <summary>The key and the pairing code are never printed (CT FIX-01).</summary>
+    public override string ToString()
+        => $"{nameof(ScanDeviceResultDto)} {{ DeviceId = {Device.DeviceId}, DeviceKey = {(DeviceKey is null ? "-" : "***")}, Pairing = {(Pairing is null ? "-" : "***")} }}";
 }
 
 /// <summary>
