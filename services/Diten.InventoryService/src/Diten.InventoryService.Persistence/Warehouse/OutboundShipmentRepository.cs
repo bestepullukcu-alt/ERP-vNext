@@ -199,10 +199,12 @@ public sealed class OutboundShipmentRepository : IOutboundShipmentRepository
 
         public async Task InsertPickTasksAsync(IReadOnlyList<WarehouseTask> tasks, IReadOnlyList<WarehouseTaskEvent> events, CancellationToken cancellationToken = default)
         {
-            if (tasks.Count == 0) return;
+            // MOD-0180 DL-2 (XMC-001, Beste 2026-11-13): timeline rows are written also when no NEW task comes with them — the Cancelled rows
+            // of pick tasks an outbound cancel or a wave recall closes (before, they were dropped with an empty task list).
+            if (tasks.Count == 0 && events.Count == 0) return;
             foreach (var t in tasks) _owner.Stamp(t);
             foreach (var e in events) _owner.Stamp(e);
-            await _owner._tasks.InsertManyAsync(_session, tasks, new InsertManyOptions { IsOrdered = true }, cancellationToken);
+            if (tasks.Count > 0) await _owner._tasks.InsertManyAsync(_session, tasks, new InsertManyOptions { IsOrdered = true }, cancellationToken);
             if (events.Count > 0) await _owner._taskEvents.InsertManyAsync(_session, events, new InsertManyOptions { IsOrdered = true }, cancellationToken);
         }
 
