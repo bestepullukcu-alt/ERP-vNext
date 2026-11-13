@@ -42,6 +42,9 @@ public sealed class TraceArchitectureTests
                             && !x.Line.Contains("Task<", StringComparison.Ordinal)
                             && !x.Line.Contains("LotIdentityPolicy.", StringComparison.Ordinal)))
             .Concat(production.SelectMany(f => f.Body.Split('\n').Select(l => (f.RelativePath, Line: l.Trim())))
+                // MOD-0182 (XMC-001, owner's OK Beste 2026-11-13): the "what is this?" query reads a lot by its number alone (no SKU is known
+                // before DL-5's GTIN resolution) — a read-only Find in MOD-0182's own reader; every other MOD-0182 lot read uses the identity key.
+                .Where(x => !x.RelativePath.Replace('\\', '/').EndsWith("Diten.InventoryService.Persistence/Barcode/ScanContextReader.cs", StringComparison.Ordinal))
                 .Where(x => Regex.IsMatch(x.Line, @"Filter\.(Eq|In)\(x => x\.(LotNumber|Number)\b")))
             .Select(x => $"{x.RelativePath}: {x.Line}")
             .ToList();

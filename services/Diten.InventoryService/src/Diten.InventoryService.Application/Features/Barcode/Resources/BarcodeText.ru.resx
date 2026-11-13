@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Scan.Accepted" xml:space="preserve"><value>Принято.</value></data>
+  <data name="Scan.FoundStock" xml:space="preserve"><value>Принято — этого запаса нет в строках подсчёта; зарегистрируйте его как найденный запас.</value></data>
+  <data name="Scan.Query" xml:space="preserve"><value>Информация считана.</value></data>
+  <data name="Scan.UNREADABLE" xml:space="preserve"><value>Код не удалось прочитать.</value></data>
+  <data name="Scan.UNKNOWN_BARCODE" xml:space="preserve"><value>Неизвестный штрихкод.</value></data>
+  <data name="Scan.WRONG_PRODUCT" xml:space="preserve"><value>Неверный товар.</value></data>
+  <data name="Scan.PRODUCT_NOT_VERIFIABLE" xml:space="preserve"><value>Товар не удалось проверить — в основных данных нет номера штрихкода.</value></data>
+  <data name="Scan.PRODUCT_NOT_VERIFIABLE.Label" xml:space="preserve"><value>Это этикетка короба / паллеты — отсканируйте штрихкод самого товара.</value></data>
+  <data name="Scan.WRONG_LOCATION" xml:space="preserve"><value>Неверная ячейка.</value></data>
+  <data name="Scan.WRONG_LOCATION.Pick" xml:space="preserve"><value>Неверная ячейка. Обратитесь к руководителю — распределение нужно изменить.</value></data>
+  <data name="Scan.DIFFERENT_LOT" xml:space="preserve"><value>Другая партия.</value></data>
+  <data name="Scan.DIFFERENT_LOT.Pick" xml:space="preserve"><value>Другая партия. Обратитесь к руководителю — распределение нужно изменить.</value></data>
+  <data name="Scan.LOT_EXPIRED" xml:space="preserve"><value>Срок годности партии истёк.</value></data>
+  <data name="Scan.LOT_RECALLED" xml:space="preserve"><value>Партия отзывается.</value></data>
+  <data name="Scan.LOT_DATA_MISMATCH" xml:space="preserve"><value>Срок годности в коде не совпадает с записью партии.</value></data>
+  <data name="Scan.SERIAL_DUPLICATE" xml:space="preserve"><value>Этот серийный номер уже отсканирован.</value></data>
+  <data name="Scan.DEVICE_PENDING" xml:space="preserve"><value>Устройство ожидает подтверждения.</value></data>
+  <data name="Scan.DEVICE_BLOCKED" xml:space="preserve"><value>Устройство заблокировано.</value></data>
+  <data name="Scan.DEVICE_WRONG_WAREHOUSE" xml:space="preserve"><value>Устройство зарегистрировано для другого склада.</value></data>
+  <data name="Scan.CONTEXT_CLOSED" xml:space="preserve"><value>Задание или подсчёт закрыт.</value></data>
+  <data name="Scan.Overridden" xml:space="preserve"><value>Переопределено — {0}</value></data>
+  <data name="Notice.BARCODE_DEVICE_KEY_NOT_REPLAYED" xml:space="preserve"><value>Ключ выдаётся только в первом ответе; если он утерян, повторно активируйте устройство в веб-приложении.</value></data>
+  <data name="Notice.BARCODE_PAIRING_CODE_NOT_REPLAYED" xml:space="preserve"><value>Код сопряжения показан только в первом ответе; для нового кода заблокируйте и повторно активируйте устройство.</value></data>
+  <data name="Error.INVALID_REQUEST" xml:space="preserve"><value>Недопустимый запрос: {0}</value></data>
+  <data name="Error.IDEMPOTENCY_KEY_REUSED" xml:space="preserve"><value>Этот ключ идемпотентности уже использован для другого запроса.</value></data>
+  <data name="Error.UNKNOWN_LOCATION" xml:space="preserve"><value>Склад не является активным складом выбранной компании.</value></data>
+  <data name="Error.BARCODE_DEVICE_KEY_INVALID" xml:space="preserve"><value>Устройство не распознано.</value></data>
+  <data name="Error.BARCODE_DEVICE_NOT_FOUND" xml:space="preserve"><value>Устройство не найдено.</value></data>
+  <data name="Error.BARCODE_SCAN_NOT_FOUND" xml:space="preserve"><value>Сканирование не найдено.</value></data>
+  <data name="Error.BARCODE_CONTEXT_NOT_FOUND" xml:space="preserve"><value>Задание, подсчёт или отгрузка не найдены.</value></data>
+  <data name="Error.BARCODE_PAIRING_NOT_FOUND" xml:space="preserve"><value>Код не найден — проверьте выбранную компанию.</value></data>
+  <data name="Error.BARCODE_CONFLICT" xml:space="preserve"><value>Запись изменилась; обновите её и повторите попытку.</value></data>
+  <data name="Error.BARCODE_INVALID_STATE" xml:space="preserve"><value>Это действие недопустимо в текущем состоянии устройства.</value></data>
+  <data name="Error.BARCODE_DEVICE_ALREADY_REGISTERED" xml:space="preserve"><value>Это устройство уже зарегистрировано.</value></data>
+  <data name="Error.BARCODE_DEVICE_NAME_TAKEN" xml:space="preserve"><value>Это имя уже используется другим устройством.</value></data>
+  <data name="Error.BARCODE_ALREADY_OVERRIDDEN" xml:space="preserve"><value>Это сканирование уже переопределено.</value></data>
+  <data name="Error.BARCODE_REASON_REQUIRED" xml:space="preserve"><value>Требуется причина длиной от 10 до 500 символов.</value></data>
+  <data name="Error.BARCODE_OVERRIDE_NOT_ALLOWED" xml:space="preserve"><value>Этот результат нельзя переопределить.</value></data>
+  <data name="Error.BARCODE_OVERRIDE_SELF" xml:space="preserve"><value>Нельзя переопределить собственное сканирование.</value></data>
+  <data name="Error.BARCODE_PIN_NOT_SET" xml:space="preserve"><value>У руководителя нет действующего PIN-кода.</value></data>
+  <data name="Error.BARCODE_PIN_INVALID" xml:space="preserve"><value>Неверный PIN-код.</value></data>
+  <data name="Error.BARCODE_PIN_LOCKED" xml:space="preserve"><value>PIN-код заблокирован; повторите попытку позже.</value></data>
+  <data name="Error.BARCODE_SESSION_INVALID" xml:space="preserve"><value>Этот сеанс сканирования принадлежит другому пользователю.</value></data>
+  <data name="Error.BARCODE_PAIRING_EXPIRED" xml:space="preserve"><value>Срок действия кода сопряжения истёк; нужен новый код.</value></data>
+  <data name="Error.BARCODE_PAIRING_INVALID" xml:space="preserve"><value>Код не относится к этому устройству, либо устройство заблокировано.</value></data>
+  <data name="Error.BARCODE_COMPANY_CODE_INVALID" xml:space="preserve"><value>Перед регистрацией устройства исправьте код компании (2–5 заглавных букв A–Z).</value></data>
+  <data name="Error.BARCODE_RECORD_CODE_UNAVAILABLE" xml:space="preserve"><value>Не удалось выдать номер устройства; повторите попытку.</value></data>
+  <data name="Error.BARCODE_INVENTORY_UNAVAILABLE" xml:space="preserve"><value>Сервис склада недоступен; ничего не сохранено.</value></data>
+  <data name="Error.LEGAL_ENTITY_MASTER_UNAVAILABLE" xml:space="preserve"><value>Не удалось прочитать код компании; ничего не сохранено.</value></data>
+</root>

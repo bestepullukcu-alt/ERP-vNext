@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Scan.Accepted" xml:space="preserve"><value>已接受。</value></data>
+  <data name="Scan.FoundStock" xml:space="preserve"><value>已接受——此库存不在盘点行中；请登记为发现的库存。</value></data>
+  <data name="Scan.Query" xml:space="preserve"><value>已读取信息。</value></data>
+  <data name="Scan.UNREADABLE" xml:space="preserve"><value>无法读取该条码。</value></data>
+  <data name="Scan.UNKNOWN_BARCODE" xml:space="preserve"><value>未知条码。</value></data>
+  <data name="Scan.WRONG_PRODUCT" xml:space="preserve"><value>产品错误。</value></data>
+  <data name="Scan.PRODUCT_NOT_VERIFIABLE" xml:space="preserve"><value>无法验证产品——主数据中没有条码编号。</value></data>
+  <data name="Scan.PRODUCT_NOT_VERIFIABLE.Label" xml:space="preserve"><value>这是箱/托盘标签——请扫描产品自身的条码。</value></data>
+  <data name="Scan.WRONG_LOCATION" xml:space="preserve"><value>库位错误。</value></data>
+  <data name="Scan.WRONG_LOCATION.Pick" xml:space="preserve"><value>库位错误。请联系主管——需要更改分配。</value></data>
+  <data name="Scan.DIFFERENT_LOT" xml:space="preserve"><value>批次不同。</value></data>
+  <data name="Scan.DIFFERENT_LOT.Pick" xml:space="preserve"><value>批次不同。请联系主管——需要更改分配。</value></data>
+  <data name="Scan.LOT_EXPIRED" xml:space="preserve"><value>批次已过期。</value></data>
+  <data name="Scan.LOT_RECALLED" xml:space="preserve"><value>该批次正在召回中。</value></data>
+  <data name="Scan.LOT_DATA_MISMATCH" xml:space="preserve"><value>条码中的有效期与批次记录不一致。</value></data>
+  <data name="Scan.SERIAL_DUPLICATE" xml:space="preserve"><value>该序列号已扫描过。</value></data>
+  <data name="Scan.DEVICE_PENDING" xml:space="preserve"><value>设备正在等待批准。</value></data>
+  <data name="Scan.DEVICE_BLOCKED" xml:space="preserve"><value>设备已被阻止。</value></data>
+  <data name="Scan.DEVICE_WRONG_WAREHOUSE" xml:space="preserve"><value>设备登记在另一个仓库。</value></data>
+  <data name="Scan.CONTEXT_CLOSED" xml:space="preserve"><value>任务或盘点已关闭。</value></data>
+  <data name="Scan.Overridden" xml:space="preserve"><value>已越权 — {0}</value></data>
+  <data name="Notice.BARCODE_DEVICE_KEY_NOT_REPLAYED" xml:space="preserve"><value>密钥仅在首次响应中提供；如已丢失，请在网页端重新启用设备。</value></data>
+  <data name="Notice.BARCODE_PAIRING_CODE_NOT_REPLAYED" xml:space="preserve"><value>配对码仅在首次响应中显示；如需新码，请阻止并重新启用设备。</value></data>
+  <data name="Error.INVALID_REQUEST" xml:space="preserve"><value>请求无效：{0}</value></data>
+  <data name="Error.IDEMPOTENCY_KEY_REUSED" xml:space="preserve"><value>此幂等键已用于其他请求。</value></data>
+  <data name="Error.UNKNOWN_LOCATION" xml:space="preserve"><value>该仓库不是所选公司的有效仓库。</value></data>
+  <data name="Error.BARCODE_DEVICE_KEY_INVALID" xml:space="preserve"><value>设备未被识别。</value></data>
+  <data name="Error.BARCODE_DEVICE_NOT_FOUND" xml:space="preserve"><value>未找到设备。</value></data>
+  <data name="Error.BARCODE_SCAN_NOT_FOUND" xml:space="preserve"><value>未找到扫描记录。</value></data>
+  <data name="Error.BARCODE_CONTEXT_NOT_FOUND" xml:space="preserve"><value>未找到任务、盘点或发货单。</value></data>
+  <data name="Error.BARCODE_PAIRING_NOT_FOUND" xml:space="preserve"><value>未找到配对码——请检查所选公司。</value></data>
+  <data name="Error.BARCODE_CONFLICT" xml:space="preserve"><value>记录已更改；请刷新后重试。</value></data>
+  <data name="Error.BARCODE_INVALID_STATE" xml:space="preserve"><value>设备当前状态下不允许此操作。</value></data>
+  <data name="Error.BARCODE_DEVICE_ALREADY_REGISTERED" xml:space="preserve"><value>此设备已登记。</value></data>
+  <data name="Error.BARCODE_DEVICE_NAME_TAKEN" xml:space="preserve"><value>已有其他设备使用此名称。</value></data>
+  <data name="Error.BARCODE_ALREADY_OVERRIDDEN" xml:space="preserve"><value>此扫描已被越权处理。</value></data>
+  <data name="Error.BARCODE_REASON_REQUIRED" xml:space="preserve"><value>必须填写 10 到 500 个字符的原因。</value></data>
+  <data name="Error.BARCODE_OVERRIDE_NOT_ALLOWED" xml:space="preserve"><value>此结果无法越权处理。</value></data>
+  <data name="Error.BARCODE_OVERRIDE_SELF" xml:space="preserve"><value>不能对自己的扫描进行越权处理。</value></data>
+  <data name="Error.BARCODE_PIN_NOT_SET" xml:space="preserve"><value>主管没有有效的 PIN。</value></data>
+  <data name="Error.BARCODE_PIN_INVALID" xml:space="preserve"><value>PIN 错误。</value></data>
+  <data name="Error.BARCODE_PIN_LOCKED" xml:space="preserve"><value>PIN 已锁定；请稍后再试。</value></data>
+  <data name="Error.BARCODE_SESSION_INVALID" xml:space="preserve"><value>此扫描会话属于其他用户。</value></data>
+  <data name="Error.BARCODE_PAIRING_EXPIRED" xml:space="preserve"><value>配对码已过期；需要新的配对码。</value></data>
+  <data name="Error.BARCODE_PAIRING_INVALID" xml:space="preserve"><value>该配对码不属于此设备，或设备已被阻止。</value></data>
+  <data name="Error.BARCODE_COMPANY_CODE_INVALID" xml:space="preserve"><value>登记设备前请先更正公司代码（2–5 个大写字母 A–Z）。</value></data>
+  <data name="Error.BARCODE_RECORD_CODE_UNAVAILABLE" xml:space="preserve"><value>无法生成设备编号；请重试。</value></data>
+  <data name="Error.BARCODE_INVENTORY_UNAVAILABLE" xml:space="preserve"><value>无法连接仓库服务；未保存任何内容。</value></data>
+  <data name="Error.LEGAL_ENTITY_MASTER_UNAVAILABLE" xml:space="preserve"><value>无法读取公司代码；未保存任何内容。</value></data>
+</root>

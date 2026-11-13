@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Scan.Accepted" xml:space="preserve"><value>تم القبول.</value></data>
+  <data name="Scan.FoundStock" xml:space="preserve"><value>تم القبول — هذا المخزون غير موجود في بنود الجرد؛ سجّله كمخزون تم العثور عليه.</value></data>
+  <data name="Scan.Query" xml:space="preserve"><value>تمت قراءة المعلومات.</value></data>
+  <data name="Scan.UNREADABLE" xml:space="preserve"><value>تعذّرت قراءة الرمز.</value></data>
+  <data name="Scan.UNKNOWN_BARCODE" xml:space="preserve"><value>رمز شريطي غير معروف.</value></data>
+  <data name="Scan.WRONG_PRODUCT" xml:space="preserve"><value>منتج خاطئ.</value></data>
+  <data name="Scan.PRODUCT_NOT_VERIFIABLE" xml:space="preserve"><value>تعذّر التحقق من المنتج — لا يوجد رقم رمز شريطي في البيانات الرئيسية.</value></data>
+  <data name="Scan.PRODUCT_NOT_VERIFIABLE.Label" xml:space="preserve"><value>هذا ملصق صندوق / منصة — امسح الرمز الشريطي الخاص بالمنتج.</value></data>
+  <data name="Scan.WRONG_LOCATION" xml:space="preserve"><value>موقع خاطئ.</value></data>
+  <data name="Scan.WRONG_LOCATION.Pick" xml:space="preserve"><value>موقع خاطئ. راجع المشرف — يجب تغيير التخصيص.</value></data>
+  <data name="Scan.DIFFERENT_LOT" xml:space="preserve"><value>تشغيلة مختلفة.</value></data>
+  <data name="Scan.DIFFERENT_LOT.Pick" xml:space="preserve"><value>تشغيلة مختلفة. راجع المشرف — يجب تغيير التخصيص.</value></data>
+  <data name="Scan.LOT_EXPIRED" xml:space="preserve"><value>انتهت صلاحية التشغيلة.</value></data>
+  <data name="Scan.LOT_RECALLED" xml:space="preserve"><value>التشغيلة قيد الاستدعاء.</value></data>
+  <data name="Scan.LOT_DATA_MISMATCH" xml:space="preserve"><value>تاريخ الانتهاء في الرمز لا يطابق سجل التشغيلة.</value></data>
+  <data name="Scan.SERIAL_DUPLICATE" xml:space="preserve"><value>تم مسح هذا الرقم التسلسلي من قبل.</value></data>
+  <data name="Scan.DEVICE_PENDING" xml:space="preserve"><value>الجهاز بانتظار الموافقة.</value></data>
+  <data name="Scan.DEVICE_BLOCKED" xml:space="preserve"><value>الجهاز محظور.</value></data>
+  <data name="Scan.DEVICE_WRONG_WAREHOUSE" xml:space="preserve"><value>الجهاز مسجّل لمستودع آخر.</value></data>
+  <data name="Scan.CONTEXT_CLOSED" xml:space="preserve"><value>المهمة أو الجرد مغلق.</value></data>
+  <data name="Scan.Overridden" xml:space="preserve"><value>تم التجاوز — {0}</value></data>
+  <data name="Notice.BARCODE_DEVICE_KEY_NOT_REPLAYED" xml:space="preserve"><value>أُعطي المفتاح في الرد الأول فقط؛ إذا فُقد فأعد تفعيل الجهاز من الويب.</value></data>
+  <data name="Notice.BARCODE_PAIRING_CODE_NOT_REPLAYED" xml:space="preserve"><value>عُرض رمز الاقتران في الرد الأول فقط؛ احظر الجهاز ثم أعد تفعيله للحصول على رمز جديد.</value></data>
+  <data name="Error.INVALID_REQUEST" xml:space="preserve"><value>الطلب غير صالح: {0}</value></data>
+  <data name="Error.IDEMPOTENCY_KEY_REUSED" xml:space="preserve"><value>استُخدم مفتاح عدم التكرار هذا لطلب آخر.</value></data>
+  <data name="Error.UNKNOWN_LOCATION" xml:space="preserve"><value>المستودع ليس مستودعًا نشطًا للشركة المحددة.</value></data>
+  <data name="Error.BARCODE_DEVICE_KEY_INVALID" xml:space="preserve"><value>لم يتم التعرف على الجهاز.</value></data>
+  <data name="Error.BARCODE_DEVICE_NOT_FOUND" xml:space="preserve"><value>الجهاز غير موجود.</value></data>
+  <data name="Error.BARCODE_SCAN_NOT_FOUND" xml:space="preserve"><value>عملية المسح غير موجودة.</value></data>
+  <data name="Error.BARCODE_CONTEXT_NOT_FOUND" xml:space="preserve"><value>المهمة أو الجرد أو الشحنة غير موجودة.</value></data>
+  <data name="Error.BARCODE_PAIRING_NOT_FOUND" xml:space="preserve"><value>الرمز غير موجود — تحقق من الشركة المحددة.</value></data>
+  <data name="Error.BARCODE_CONFLICT" xml:space="preserve"><value>تغيّر السجل؛ أعد تحميله وحاول مرة أخرى.</value></data>
+  <data name="Error.BARCODE_INVALID_STATE" xml:space="preserve"><value>هذا الإجراء غير مسموح في حالة الجهاز الحالية.</value></data>
+  <data name="Error.BARCODE_DEVICE_ALREADY_REGISTERED" xml:space="preserve"><value>هذا الجهاز مسجّل مسبقًا.</value></data>
+  <data name="Error.BARCODE_DEVICE_NAME_TAKEN" xml:space="preserve"><value>يستخدم جهاز آخر هذا الاسم.</value></data>
+  <data name="Error.BARCODE_ALREADY_OVERRIDDEN" xml:space="preserve"><value>تم تجاوز عملية المسح هذه من قبل.</value></data>
+  <data name="Error.BARCODE_REASON_REQUIRED" xml:space="preserve"><value>يلزم إدخال سبب من 10 إلى 500 حرف.</value></data>
+  <data name="Error.BARCODE_OVERRIDE_NOT_ALLOWED" xml:space="preserve"><value>لا يمكن تجاوز هذه النتيجة.</value></data>
+  <data name="Error.BARCODE_OVERRIDE_SELF" xml:space="preserve"><value>لا يمكنك تجاوز عملية المسح الخاصة بك.</value></data>
+  <data name="Error.BARCODE_PIN_NOT_SET" xml:space="preserve"><value>ليس لدى المشرف رمز PIN صالح.</value></data>
+  <data name="Error.BARCODE_PIN_INVALID" xml:space="preserve"><value>رمز PIN غير صحيح.</value></data>
+  <data name="Error.BARCODE_PIN_LOCKED" xml:space="preserve"><value>رمز PIN مقفل؛ حاول لاحقًا.</value></data>
+  <data name="Error.BARCODE_SESSION_INVALID" xml:space="preserve"><value>جلسة المسح هذه تخص مستخدمًا آخر.</value></data>
+  <data name="Error.BARCODE_PAIRING_EXPIRED" xml:space="preserve"><value>انتهت صلاحية رمز الاقتران؛ يلزم رمز جديد.</value></data>
+  <data name="Error.BARCODE_PAIRING_INVALID" xml:space="preserve"><value>الرمز لا يخص هذا الجهاز أو أن الجهاز محظور.</value></data>
+  <data name="Error.BARCODE_COMPANY_CODE_INVALID" xml:space="preserve"><value>صحّح رمز الشركة (من 2 إلى 5 أحرف كبيرة A-Z) قبل تسجيل جهاز.</value></data>
+  <data name="Error.BARCODE_RECORD_CODE_UNAVAILABLE" xml:space="preserve"><value>تعذّر إصدار رقم الجهاز؛ حاول مرة أخرى.</value></data>
+  <data name="Error.BARCODE_INVENTORY_UNAVAILABLE" xml:space="preserve"><value>تعذّر الوصول إلى خدمة المستودع؛ لم يُحفظ شيء.</value></data>
+  <data name="Error.LEGAL_ENTITY_MASTER_UNAVAILABLE" xml:space="preserve"><value>تعذّرت قراءة رمز الشركة؛ لم يُحفظ شيء.</value></data>
+</root>

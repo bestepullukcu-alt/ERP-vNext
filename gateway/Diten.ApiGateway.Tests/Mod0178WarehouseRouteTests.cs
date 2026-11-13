@@ -100,7 +100,14 @@ public sealed class Mod0178WarehouseRouteTests
         // GET /waves/candidates, GET /waves/{waveId}/load, GET /waves/{waveId}/events, GET /waves/settings/{warehouseId},
         // POST /waves/settings/{warehouseId}/update (87). All GET / POST, every one served by the single /api/warehouse/{everything} route;
         // ocelot.json unchanged.
-        Assert.Equal(87, endpoints.Count);
+        // MOD-0182 DL-1 (pack §5.1 X-12, XMC-001 Beste 2026-11-13 `ad1100158`; measured 87 at 5591b1213): + 16 — the endpoints of
+        // BarcodeScansController, ScanDevicesController and BarcodeSettingsController (Controllers/Barcode/, [Route("api/warehouse")]):
+        // POST /barcode/scans, POST /barcode/scans/{scanId}/override, GET /barcode/scan-events, GET /barcode/scan-events/dashboard,
+        // GET /barcode/scan-events/{scanId}, GET + POST /barcode/devices, POST /barcode/devices/pair, GET /barcode/devices/{deviceId},
+        // POST /barcode/devices/{deviceId}/update | /activate | /deactivate | /heartbeat, GET /barcode/settings,
+        // POST /barcode/settings/update, POST /barcode/supervisor-pin (103). All GET / POST, every one served by the single
+        // /api/warehouse/{everything} route; ocelot.json unchanged.
+        Assert.Equal(103, endpoints.Count);
         Assert.All(endpoints, ep =>
         {
             var route = Assert.Single(Matching(ep.Path));

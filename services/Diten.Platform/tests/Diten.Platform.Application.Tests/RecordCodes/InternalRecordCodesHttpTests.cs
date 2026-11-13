@@ -79,6 +79,26 @@ public sealed class InternalRecordCodesHttpTests : IClassFixture<ReplicaSetClass
         });
     }
 
+    // ── AC-62 (DL-3) ────────────────────────────────────────────────────────────────────────────────────────
+
+    [Fact]
+    public async Task AC62_tty_over_http_is_forbidden()
+    {
+        using var host = await HostAsync();
+        await host.SeedGroupPrefixAsync(TenantA, "GMG");
+        var token = RecordCodeHttpHost.TenantUserToken(TenantA, User, "platform.tasks.task-types.manage");
+
+        var finance = await RecordCodeHttpHost.ReadAsync(await host.AllocateAsync(token, RecordCodeHttpHost.Body("TTY", "Group", null, "k-tty-finance")));
+        var mdm = await RecordCodeHttpHost.ReadAsync(await host.AllocateAsMdmAsync(token, RecordCodeHttpHost.Body("TTY", "Group", null, "k-tty-mdm")));
+
+        Assert.Equal((403, "RECORD_CODE_FORBIDDEN"), (finance.Status, finance.Reason));
+        Assert.Equal((403, "RECORD_CODE_FORBIDDEN"), (mdm.Status, mdm.Reason));
+        await AssertNothingIssuedAsync(host);
+        var refusals = (await host.DeliveredAuditEventsAsync()).Where(e => e.RequestType == "AllocateRecordCodeCommand").ToList();
+        Assert.Equal(2, refusals.Count);
+        Assert.All(refusals, refusal => Assert.Equal((AuditOutcome.Denied, 7), (refusal.Outcome, Convert.ToInt32(refusal.Metadata["EvaluationStep"]))));
+    }
+
     // ── AC-1 ────────────────────────────────────────────────────────────────────────────────────────────────
 
     [Fact]

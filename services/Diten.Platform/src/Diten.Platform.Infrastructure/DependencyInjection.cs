@@ -495,6 +495,8 @@ public static class DependencyInjection
         services.AddScoped<IRecordCodeCounterRepository, RecordCodeCounterRepository>();
         services.AddScoped<IRecordCodeAllocationRepository, RecordCodeAllocationRepository>();
         services.AddScoped<IRecordCodeGroupPrefixRepository, RecordCodeGroupPrefixRepository>();
+        services.AddScoped<IRecordCodeClaimRepository, RecordCodeClaimRepository>();
+        services.AddScoped<IRecordCodeCounterReader, RecordCodeCounterRepository>();
         services.AddHttpClient<Diten.Platform.Application.Contracts.RecordCodes.ILegalEntityShortCodeReader, MdmLegalEntityShortCodeReader>(
             client => client.Timeout = Timeout.InfiniteTimeSpan);
         services.AddScoped<IExternalDocumentMonitoringCheckRepository, ExternalDocumentMonitoringCheckRepository>();

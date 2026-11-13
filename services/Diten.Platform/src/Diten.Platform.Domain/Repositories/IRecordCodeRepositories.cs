@@ -88,6 +88,72 @@ public interface IRecordCodeGroupPrefixRepository
 
 public sealed record RecordCodeGroupPrefixLockResult(bool Matched, bool LockedNow);
 
+/// <summary>
+/// DL-3 §4.5 — the İKİSİ DE ownership ledger. Add, retire once, lock once; no delete, replace, unlock or re-activation. Every
+/// call takes the tenant explicitly (the same predicate as the three stores above).
+/// </summary>
+public interface IRecordCodeClaimRepository
+{
+    /// <summary>Inside the business transaction. An E11000 becomes <c>RecordCodeClaimConflictException</c> naming the index.</summary>
+    Task InsertAsync(IPlatformTransactionSession session, Guid tenantId, RecordCodeClaim claim, CancellationToken cancellationToken = default);
+
+    /// <summary>
+    /// Inside the change's transaction: retires the record's active row only while it still holds <paramref name="expectedCode"/>
+    /// and is unlocked. <c>true</c> = MatchedCount == 1.
+    /// </summary>
+    Task<bool> RetireIfActiveAsync(
+        IPlatformTransactionSession session,
+        Guid tenantId,
+        string recordType,
+        Guid recordId,
+        string expectedCode,
+        Guid retiredBy,
+        string replacedByCode,
+        DateTime retiredAtUtc,
+        CancellationToken cancellationToken = default);
+
+    /// <summary>
+    /// Inside the lock's transaction: on the record's active row that still holds <paramref name="expectedCode"/> (CT decision
+    /// on review F-1), writes the lock only when it is empty (<c>$ifNull</c>). Matched = MatchedCount == 1; LockedNow = ModifiedCount == 1.
+    /// </summary>
+    Task<RecordCodeClaimLockResult> LockIfUnlockedAsync(
+        IPlatformTransactionSession session,
+        Guid tenantId,
+        string recordType,
+        Guid recordId,
+        string expectedCode,
+        Guid lockedBy,
+        DateTime lockedAtUtc,
+        CancellationToken cancellationToken = default);
+
+    Task<RecordCodeClaim?> FindActiveAsync(Guid tenantId, string recordType, Guid recordId, CancellationToken cancellationToken = default);
+
+    Task<RecordCodeClaim?> FindActiveAsync(
+        IPlatformTransactionSession session,
+        Guid tenantId,
+        string recordType,
+        Guid recordId,
+        CancellationToken cancellationToken = default);
+
+    /// <summary>Whether any row of this tenant and type — every status, every record — holds <paramref name="code"/>.</summary>
+    Task<bool> CodeExistsAsync(Guid tenantId, string recordType, string code, CancellationToken cancellationToken = default);
+
+    /// <summary>Every row of the record, oldest first.</summary>
+    Task<IReadOnlyList<RecordCodeClaim>> ListHistoryAsync(Guid tenantId, string recordType, Guid recordId, CancellationToken cancellationToken = default);
+}
+
+public sealed record RecordCodeClaimLockResult(bool Matched, bool LockedNow);
+
+/// <summary>
+/// DL-3 — the preview's read of a counter. A separate interface: <see cref="IRecordCodeCounterRepository"/> (only
+/// <c>NextAsync</c>) does not change, so no store gains a way to touch an issued number.
+/// </summary>
+public interface IRecordCodeCounterReader
+{
+    /// <summary>The last number taken for (tenant, prefix, type); 0 when no counter document exists. Never creates one.</summary>
+    Task<long> PeekLastNumberAsync(Guid tenantId, string prefix, string recordType, CancellationToken cancellationToken = default);
+}
+
 public enum RecordCodeGroupPrefixAlignment
 {
     Inserted = 1,

@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Scan.Accepted" xml:space="preserve"><value>Accepté.</value></data>
+  <data name="Scan.FoundStock" xml:space="preserve"><value>Accepté — ce stock n'est pas dans les lignes du comptage ; enregistrez-le comme stock trouvé.</value></data>
+  <data name="Scan.Query" xml:space="preserve"><value>Information lue.</value></data>
+  <data name="Scan.UNREADABLE" xml:space="preserve"><value>Le code n'a pas pu être lu.</value></data>
+  <data name="Scan.UNKNOWN_BARCODE" xml:space="preserve"><value>Code-barres inconnu.</value></data>
+  <data name="Scan.WRONG_PRODUCT" xml:space="preserve"><value>Mauvais produit.</value></data>
+  <data name="Scan.PRODUCT_NOT_VERIFIABLE" xml:space="preserve"><value>Le produit n'a pas pu être vérifié — aucun numéro de code-barres dans les données de base.</value></data>
+  <data name="Scan.PRODUCT_NOT_VERIFIABLE.Label" xml:space="preserve"><value>Ceci est une étiquette de colis / palette — scannez le code-barres du produit.</value></data>
+  <data name="Scan.WRONG_LOCATION" xml:space="preserve"><value>Mauvais emplacement.</value></data>
+  <data name="Scan.WRONG_LOCATION.Pick" xml:space="preserve"><value>Mauvais emplacement. Contactez votre responsable — l'affectation doit être modifiée.</value></data>
+  <data name="Scan.DIFFERENT_LOT" xml:space="preserve"><value>Lot différent.</value></data>
+  <data name="Scan.DIFFERENT_LOT.Pick" xml:space="preserve"><value>Lot différent. Contactez votre responsable — l'affectation doit être modifiée.</value></data>
+  <data name="Scan.LOT_EXPIRED" xml:space="preserve"><value>Le lot est périmé.</value></data>
+  <data name="Scan.LOT_RECALLED" xml:space="preserve"><value>Le lot fait l'objet d'un rappel.</value></data>
+  <data name="Scan.LOT_DATA_MISMATCH" xml:space="preserve"><value>La date de péremption du code ne correspond pas à l'enregistrement du lot.</value></data>
+  <data name="Scan.SERIAL_DUPLICATE" xml:space="preserve"><value>Ce numéro de série a déjà été scanné.</value></data>
+  <data name="Scan.DEVICE_PENDING" xml:space="preserve"><value>L'appareil est en attente d'approbation.</value></data>
+  <data name="Scan.DEVICE_BLOCKED" xml:space="preserve"><value>L'appareil est bloqué.</value></data>
+  <data name="Scan.DEVICE_WRONG_WAREHOUSE" xml:space="preserve"><value>L'appareil est enregistré pour un autre entrepôt.</value></data>
+  <data name="Scan.CONTEXT_CLOSED" xml:space="preserve"><value>La tâche ou le comptage est clôturé.</value></data>
+  <data name="Scan.Overridden" xml:space="preserve"><value>Dérogation — {0}</value></data>
+  <data name="Notice.BARCODE_DEVICE_KEY_NOT_REPLAYED" xml:space="preserve"><value>La clé n'a été fournie que dans la première réponse ; si elle est perdue, réactivez l'appareil sur le Web.</value></data>
+  <data name="Notice.BARCODE_PAIRING_CODE_NOT_REPLAYED" xml:space="preserve"><value>Le code d'appairage n'a été affiché que dans la première réponse ; bloquez puis réactivez l'appareil pour un nouveau code.</value></data>
+  <data name="Error.INVALID_REQUEST" xml:space="preserve"><value>La requête n'est pas valide : {0}</value></data>
+  <data name="Error.IDEMPOTENCY_KEY_REUSED" xml:space="preserve"><value>Cette clé d'idempotence a déjà été utilisée pour une autre requête.</value></data>
+  <data name="Error.UNKNOWN_LOCATION" xml:space="preserve"><value>L'entrepôt n'existe pas comme entrepôt actif de la société sélectionnée.</value></data>
+  <data name="Error.BARCODE_DEVICE_KEY_INVALID" xml:space="preserve"><value>L'appareil n'est pas reconnu.</value></data>
+  <data name="Error.BARCODE_DEVICE_NOT_FOUND" xml:space="preserve"><value>Appareil introuvable.</value></data>
+  <data name="Error.BARCODE_SCAN_NOT_FOUND" xml:space="preserve"><value>Lecture introuvable.</value></data>
+  <data name="Error.BARCODE_CONTEXT_NOT_FOUND" xml:space="preserve"><value>La tâche, le comptage ou l'expédition est introuvable.</value></data>
+  <data name="Error.BARCODE_PAIRING_NOT_FOUND" xml:space="preserve"><value>Code introuvable — vérifiez la société sélectionnée.</value></data>
+  <data name="Error.BARCODE_CONFLICT" xml:space="preserve"><value>L'enregistrement a changé ; rechargez-le et réessayez.</value></data>
+  <data name="Error.BARCODE_INVALID_STATE" xml:space="preserve"><value>Cette action n'est pas autorisée dans l'état actuel de l'appareil.</value></data>
+  <data name="Error.BARCODE_DEVICE_ALREADY_REGISTERED" xml:space="preserve"><value>Cet appareil est déjà enregistré.</value></data>
+  <data name="Error.BARCODE_DEVICE_NAME_TAKEN" xml:space="preserve"><value>Un autre appareil utilise déjà ce nom.</value></data>
+  <data name="Error.BARCODE_ALREADY_OVERRIDDEN" xml:space="preserve"><value>Cette lecture a déjà fait l'objet d'une dérogation.</value></data>
+  <data name="Error.BARCODE_REASON_REQUIRED" xml:space="preserve"><value>Un motif de 10 à 500 caractères est requis.</value></data>
+  <data name="Error.BARCODE_OVERRIDE_NOT_ALLOWED" xml:space="preserve"><value>Ce résultat ne peut pas faire l'objet d'une dérogation.</value></data>
+  <data name="Error.BARCODE_OVERRIDE_SELF" xml:space="preserve"><value>Vous ne pouvez pas déroger à votre propre lecture.</value></data>
+  <data name="Error.BARCODE_PIN_NOT_SET" xml:space="preserve"><value>Le responsable n'a pas de code PIN valide.</value></data>
+  <data name="Error.BARCODE_PIN_INVALID" xml:space="preserve"><value>Code PIN incorrect.</value></data>
+  <data name="Error.BARCODE_PIN_LOCKED" xml:space="preserve"><value>Le code PIN est verrouillé ; réessayez plus tard.</value></data>
+  <data name="Error.BARCODE_SESSION_INVALID" xml:space="preserve"><value>Cette session de lecture appartient à un autre utilisateur.</value></data>
+  <data name="Error.BARCODE_PAIRING_EXPIRED" xml:space="preserve"><value>Le code d'appairage a expiré ; un nouveau code est nécessaire.</value></data>
+  <data name="Error.BARCODE_PAIRING_INVALID" xml:space="preserve"><value>Le code n'appartient pas à cet appareil, ou l'appareil est bloqué.</value></data>
+  <data name="Error.BARCODE_COMPANY_CODE_INVALID" xml:space="preserve"><value>Corrigez le code de la société (2 à 5 majuscules A-Z) avant d'enregistrer un appareil.</value></data>
+  <data name="Error.BARCODE_RECORD_CODE_UNAVAILABLE" xml:space="preserve"><value>Le numéro de l'appareil n'a pas pu être attribué ; réessayez.</value></data>
+  <data name="Error.BARCODE_INVENTORY_UNAVAILABLE" xml:space="preserve"><value>Le service d'entrepôt est injoignable ; rien n'a été enregistré.</value></data>
+  <data name="Error.LEGAL_ENTITY_MASTER_UNAVAILABLE" xml:space="preserve"><value>Le code de la société n'a pas pu être lu ; rien n'a été enregistré.</value></data>
+</root>
