@@ -441,7 +441,6 @@ public sealed class CrmManifestProvider : IModuleManifestProvider
                 .Select(name => new ModuleManifestNotificationVariable(name, IsRequired: false))
                 .ToList(),
             TargetPageCode: null,
-            RequiredPermissionKey: null,
             CanTenantOverride: true,
             UsageType: "SystemEvent",
             SeverityDefault: severity,

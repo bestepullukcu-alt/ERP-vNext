@@ -450,7 +450,6 @@ const MAIN_SYNC_UNMARKED = {
   "CRM/KnowledgePaths/Workspace.cshtml": { owner: CRM, why: MAIN_SYNC_WHY },
   "CRM/VisitPlanning/_DoctorPanel.cshtml": { owner: CRM, why: MAIN_SYNC_WHY },
   "CRM/VisitPlanning/_NewPlanDrawer.cshtml": { owner: CRM, why: MAIN_SYNC_WHY },
-  "Inventory/Locations/_CreateEditOffcanvas.cshtml": { owner: STOCK, why: MAIN_SYNC_2_WHY },
   "Manufacturing/Boms/Details.cshtml": { owner: MANUFACTURING, why: MAIN_SYNC_2_WHY },
   "SupplyChain/Carriers/_ChangeStatusOffcanvas.cshtml": { owner: SCE, why: MAIN_SYNC_WHY },
   "SupplyChain/Carriers/_CreateEditOffcanvas.cshtml": { owner: SCE, why: MAIN_SYNC_WHY },

@@ -1324,6 +1324,21 @@
   <data name="Perm.Entity.WAVESSETTINGS" xml:space="preserve">
     <value>إعدادات الموجات</value>
   </data>
+  <data name="Perm.Entity.FXRATES" xml:space="preserve">
+    <value>أسعار الصرف</value>
+  </data>
+  <data name="Perm.Entity.PRICELISTS" xml:space="preserve">
+    <value>قوائم الأسعار</value>
+  </data>
+  <data name="Perm.Entity.PRICINGRULES" xml:space="preserve">
+    <value>قواعد التسعير</value>
+  </data>
+  <data name="Perm.Entity.VISITNOTIFICATIONS" xml:space="preserve">
+    <value>رسائل الزيارات</value>
+  </data>
+  <data name="Perm.Entity.VISITNOTIFICATIONSSETTINGS" xml:space="preserve">
+    <value>إعدادات رسائل الزيارات</value>
+  </data>
   <data name="Nav.Module.WAVEPLANNING" xml:space="preserve">
     <value>تخطيط الموجات</value>
   </data>

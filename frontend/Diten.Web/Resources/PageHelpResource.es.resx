@@ -2546,7 +2546,7 @@
     <value>Trae una lista de precios desde un archivo Excel / CSV en tres pasos.</value>
   </data>
   <data name="Help.COMPRICELISTIMPORT.Audience" xml:space="preserve">
-    <value>Marketing.</value>
+    <value>Equipo de marketing.</value>
   </data>
   <data name="Help.COMPRICELISTIMPORT.Step1Title" xml:space="preserve">
     <value>Elija el archivo</value>
@@ -2606,7 +2606,7 @@
     <value>Escribe un borrador de regla: su clave y sus límites flexibles / estrictos.</value>
   </data>
   <data name="Help.COMPRICINGRULEFORM.Audience" xml:space="preserve">
-    <value>Marketing.</value>
+    <value>Equipo de marketing.</value>
   </data>
   <data name="Help.COMPRICINGRULEFORM.Step1Title" xml:space="preserve">
     <value>Elija la clave</value>

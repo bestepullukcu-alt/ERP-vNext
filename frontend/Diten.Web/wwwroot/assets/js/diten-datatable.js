@@ -1309,6 +1309,11 @@ window.DitenDataTable = (function () {
             }).filter(Boolean);
         }
 
+        // A LIVE accessor, defined on the handle itself: Object.assign below would copy a getter's value once, at
+        // assign time — handle.appliedFilters stayed the initial (empty / saved-view) filters after every Apply,
+        // Reset and saved view (measured live 2026-10-15 on /CRM/VisitEvidenceFlags). lastResponse needs no
+        // accessor: dataFilter writes handle.lastResponse itself on every envelope.
+        Object.defineProperty(handle, 'appliedFilters', { get: function () { return appliedFilters; }, enumerable: true, configurable: true });
         Object.assign(handle, {
             dt: dt,
             tableEl: tableEl,
@@ -1381,11 +1386,6 @@ window.DitenDataTable = (function () {
                 }
             }
         });
-        // A LIVE accessor, defined on the handle itself: Object.assign above would copy a getter's value once, at
-        // assign time — handle.appliedFilters stayed the initial (empty / saved-view) filters after every Apply,
-        // Reset and saved view (measured live 2026-10-15 on /CRM/VisitEvidenceFlags). lastResponse needs no
-        // accessor: dataFilter writes handle.lastResponse itself on every envelope.
-        Object.defineProperty(handle, 'appliedFilters', { get: function () { return appliedFilters; }, enumerable: true, configurable: true });
 
         return handle;
     }

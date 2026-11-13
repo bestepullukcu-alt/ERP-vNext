@@ -1324,6 +1324,21 @@
   <data name="Perm.Entity.WAVESSETTINGS" xml:space="preserve">
     <value>Настройки волн</value>
   </data>
+  <data name="Perm.Entity.FXRATES" xml:space="preserve">
+    <value>Курсы валют</value>
+  </data>
+  <data name="Perm.Entity.PRICELISTS" xml:space="preserve">
+    <value>Прайс-листы</value>
+  </data>
+  <data name="Perm.Entity.PRICINGRULES" xml:space="preserve">
+    <value>Правила ценообразования</value>
+  </data>
+  <data name="Perm.Entity.VISITNOTIFICATIONS" xml:space="preserve">
+    <value>Письма о визитах</value>
+  </data>
+  <data name="Perm.Entity.VISITNOTIFICATIONSSETTINGS" xml:space="preserve">
+    <value>Настройки писем о визитах</value>
+  </data>
   <data name="Nav.Module.WAVEPLANNING" xml:space="preserve">
     <value>Планирование волн</value>
   </data>

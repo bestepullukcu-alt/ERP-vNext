@@ -215,8 +215,8 @@ const W3E_FIELD_VIEWS = {
   "vq-paper-single-select": ["Views", "CRM", "VisitQrCodes", "Print.cshtml"],
   "vq-paper-labels-select": ["Views", "CRM", "VisitQrCodes", "Print.cshtml"],
   "vq-copies": ["Views", "CRM", "VisitQrCodes", "Print.cshtml"],
-  "vf-from": ["Views", "CRM", "VisitEvidenceFlags", "Index.cshtml"],
-  "vf-to": ["Views", "CRM", "VisitEvidenceFlags", "Index.cshtml"],
+  "vf-from": ["Views", "CRM", "VisitEvidenceFlags", "_Filter.cshtml"],
+  "vf-to": ["Views", "CRM", "VisitEvidenceFlags", "_Filter.cshtml"],
 };
 
 describe("WP-VW-W3E — every W3E field carries its icon (U-2)", () => {
