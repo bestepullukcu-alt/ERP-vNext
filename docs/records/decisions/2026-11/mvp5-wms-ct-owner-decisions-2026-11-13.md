@@ -61,3 +61,6 @@
   yazılır — kanıt kopyası); Q-2 = MDM `getSku` `name` aynen (tek değerli, dil yok; yoksa üye yazılmaz; K-4 aynı kuralı kullanır); X-1 = evet
   (XMC-001: MOD-0173 `SkuReference.cs` ve `ProductMasterHttpClient.cs`'e eklemeli SKU `name` okuması). CT kararları: Q-3 = A (önce sözleşme
   dondurma, sonra DL-1); Q-4 = sürüm dondurulma sırasıyla numaralanır (WMS-BUNDLE kararı emsal).
+- **`skuName` anlamı (Beste, "İkisi de SKU adı"; MOD-0181-FU01 r2 inceleme F-5):** mobil yüzeylerinde `skuName` her yerde PRODUCT-MASTER
+  `getSku` `name`'idir (SKU'ya özgü ad): MOD-0181-FU01 sayım satırı, MOD-0182 `ScanResolved` (bugün `getProduct` `name` — FIX-01'de
+  hizalanır; SCAN-BUNDLE henüz dondurulmadı) ve K-4 görevleri. Yoksa üye yazılmaz.
