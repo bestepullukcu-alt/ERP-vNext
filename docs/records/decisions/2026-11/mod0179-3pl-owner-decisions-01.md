@@ -75,3 +75,11 @@ Sahip: Beste (MVP-5 WMS CT oturumu `ca7382cf`).
   dışlama listesi) ve pakette olmayan X-W (Web `Nav.Module.THIRDPARTYLOGISTICS` 7 dil + `NavManifestL10nGuardTests` PagelessUntil
   `THIRD-PARTY-LOGISTICS`; MOD-0180 / MOD-0182 emsali). CT kararları B-1…B-8 WP-0179-DL1'deki önerilerle kabul. Dilim sırası tutuldu:
   MOD-0182 DL-1 VERIFIED (2026-11-14) → MOD-0179 DL-1.
+
+## Ek — DL-1 XMC-001 X-P (Beste, 2026-11-14)
+
+- **X-P onaylı:** `services/Diten.InventoryService/tests/Diten.InventoryService.Tests/Architecture/SingleSystemOfRecordArchitectureTests.cs`
+  (`No_Model_B_Product_type_is_used`) hariç listesine yalnız
+  `services/Diten.InventoryService/src/Diten.InventoryService.Domain/ThirdPartyLogistics/Enums/ThirdPartyEnums.cs` yolu eklenir (yalnız ekleme,
+  yorumla; MOD-0182 `scanStepFiles` emsali, 2026-11-13). Paketin kablo adı `Product` (§4.3) aynen kalır; 0179'da `Product` sözcüğü yalnız bu
+  dosyada geçer. Satır, eşleme commit'iyle aynı commit'te; sabotaj: hariç satırını kaldır → test kırmızı.
