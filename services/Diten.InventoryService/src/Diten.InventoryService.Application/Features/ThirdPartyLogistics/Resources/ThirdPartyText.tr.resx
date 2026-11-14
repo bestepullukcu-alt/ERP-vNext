@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Error.VALIDATION_FAILED" xml:space="preserve"><value>İstek geçerli değil: {0}</value></data>
+  <data name="Error.IDEMPOTENCY_KEY_REUSED" xml:space="preserve"><value>Bu işlem anahtarı daha önce farklı bir istekle kullanıldı.</value></data>
+  <data name="Error.TPL_NOT_FOUND" xml:space="preserve"><value>Kayıt bulunamadı.</value></data>
+  <data name="Error.TPL_CONFLICT" xml:space="preserve"><value>Kayıt başkası tarafından değiştirildi. Yenileyip tekrar deneyin.</value></data>
+  <data name="Error.TPL_INVALID_STATE" xml:space="preserve"><value>Kaydın durumu bu işleme izin vermiyor.</value></data>
+  <data name="Error.TPL_PARTNER_ALREADY_LINKED" xml:space="preserve"><value>Bu iş ortağı zaten 3PL ortağı olarak bağlı.</value></data>
+  <data name="Error.TPL_WAREHOUSE_TAKEN" xml:space="preserve"><value>Depo başka bir etkin 3PL ortağına bağlı.</value></data>
+  <data name="Error.TPL_CHANNEL_NAME_TAKEN" xml:space="preserve"><value>Ortakta bu adla bir kanal zaten var.</value></data>
+  <data name="Error.TPL_MAPPING_TAKEN" xml:space="preserve"><value>Etkin bir eşleme bu ortak değerini ya da bu başvuruyu zaten kullanıyor.</value></data>
+  <data name="Error.TPL_PARTNER_NOT_3PL" xml:space="preserve"><value>İş ortağı etkin değil ya da 3PL rolü yok.</value></data>
+  <data name="Error.TPL_WAREHOUSE_NOT_EXTERNAL" xml:space="preserve"><value>Depo bu şirketin dışarıdan işletilen bir deposu değil.</value></data>
+  <data name="Error.TPL_WAREHOUSE_STOCK_LOCATION" xml:space="preserve"><value>Depoda tam olarak bir etkin stoklanabilir lokasyon olmalı.</value></data>
+  <data name="Error.TPL_CHANNEL_TYPE_NOT_ENABLED" xml:space="preserve"><value>Bu kanal türü bu sürümde kullanılamıyor.</value></data>
+  <data name="Error.TPL_MAPPING_REF_UNKNOWN" xml:space="preserve"><value>Eşlenen ürün, depo ya da stok durumu bulunamadı.</value></data>
+  <data name="Error.TPL_MDM_UNAVAILABLE" xml:space="preserve"><value>İş ortağı ana verisine ulaşılamadı. Daha sonra tekrar deneyin.</value></data>
+  <data name="Error.TPL_INVENTORY_UNAVAILABLE" xml:space="preserve"><value>Stok verisine ulaşılamadı. Hiçbir şey kaydedilmedi. Daha sonra tekrar deneyin.</value></data>
+</root>

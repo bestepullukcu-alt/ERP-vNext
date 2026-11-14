@@ -191,6 +191,10 @@ public sealed class NavManifestL10nGuardTests
         // MOD-0180 DL-1 (WP-0180-DL1-FIX-01; XMC-001 Beste 2026-11-13): WAVE-PLANNING ships its API keys first (the 0178 / 0181 "page-less first
         // slice" pattern) — its pages WAVES, WAVEPLANNER, WAVEEXCEPTIONS come with the DL-4 screens, and this entry is deleted then
         ["WAVE-PLANNING"] = "MOD-0180 Wave Planning ekran işi (DL-4: pano, planlayıcı, istisna kuyruğu — pack §23) bekleniyor",
+        // MOD-0179 DL-1 (WP-0179-DL1 X-W; XMC-001 Beste 2026-11-14): THIRD-PARTY-LOGISTICS ships its API keys first (the "page-less first
+        // slice" pattern) — its pages TPLHEALTH, TPLCHANNELS, TPLMAPPINGS, TPLMESSAGES, TPLEXCEPTIONS, TPLSETTINGS come with the DL-3 screens
+        // (TPLRECON with DL-8), and this entry is deleted then
+        ["THIRD-PARTY-LOGISTICS"] = "MOD-0179 3PL ekran işi (DL-3: sağlık, kanallar, eşlemeler, mesajlar, istisna kutusu, ayarlar — pack §23) bekleniyor",
         // WP-0177-R6: RECALL-READINESS declares its first pages — its entry was deleted (the guard below forced it)
         ["mrp-replenishment"] = "MOD-0189 MRP Monitor / Exception Queue / Evidence Pack ekran işi (pack §11) bekleniyor",
         ["safety-stock-optimization"] = "MOD-0191 Safety Stock Optimization tenant çalışma alanı ekran işi (AC-S09) bekleniyor"

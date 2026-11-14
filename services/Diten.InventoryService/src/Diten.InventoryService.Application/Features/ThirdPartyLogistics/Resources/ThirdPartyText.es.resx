@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Error.VALIDATION_FAILED" xml:space="preserve"><value>La solicitud no es válida: {0}</value></data>
+  <data name="Error.IDEMPOTENCY_KEY_REUSED" xml:space="preserve"><value>Esta clave de idempotencia ya se usó con una solicitud distinta.</value></data>
+  <data name="Error.TPL_NOT_FOUND" xml:space="preserve"><value>Registro no encontrado.</value></data>
+  <data name="Error.TPL_CONFLICT" xml:space="preserve"><value>Otra persona modificó el registro. Vuelva a cargarlo e inténtelo de nuevo.</value></data>
+  <data name="Error.TPL_INVALID_STATE" xml:space="preserve"><value>El estado del registro no permite esta acción.</value></data>
+  <data name="Error.TPL_PARTNER_ALREADY_LINKED" xml:space="preserve"><value>Este socio comercial ya está vinculado como socio 3PL.</value></data>
+  <data name="Error.TPL_WAREHOUSE_TAKEN" xml:space="preserve"><value>El almacén ya está vinculado a otro socio 3PL activo.</value></data>
+  <data name="Error.TPL_CHANNEL_NAME_TAKEN" xml:space="preserve"><value>El socio ya tiene un canal con este nombre.</value></data>
+  <data name="Error.TPL_MAPPING_TAKEN" xml:space="preserve"><value>Una asignación activa ya usa este valor del socio o esta referencia.</value></data>
+  <data name="Error.TPL_PARTNER_NOT_3PL" xml:space="preserve"><value>El socio comercial no está activo o no tiene el rol 3PL.</value></data>
+  <data name="Error.TPL_WAREHOUSE_NOT_EXTERNAL" xml:space="preserve"><value>El almacén no es un almacén de esta empresa operado externamente.</value></data>
+  <data name="Error.TPL_WAREHOUSE_STOCK_LOCATION" xml:space="preserve"><value>El almacén debe tener exactamente una ubicación almacenable activa.</value></data>
+  <data name="Error.TPL_CHANNEL_TYPE_NOT_ENABLED" xml:space="preserve"><value>Este tipo de canal no está disponible en esta versión.</value></data>
+  <data name="Error.TPL_MAPPING_REF_UNKNOWN" xml:space="preserve"><value>No se encontró el producto, el almacén o el estado de existencias asignado.</value></data>
+  <data name="Error.TPL_MDM_UNAVAILABLE" xml:space="preserve"><value>No se pudo acceder a los datos maestros del socio comercial. Inténtelo más tarde.</value></data>
+  <data name="Error.TPL_INVENTORY_UNAVAILABLE" xml:space="preserve"><value>No se pudo acceder a los datos de existencias. No se guardó nada. Inténtelo más tarde.</value></data>
+</root>

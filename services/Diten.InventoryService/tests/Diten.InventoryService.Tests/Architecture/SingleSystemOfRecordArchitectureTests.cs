@@ -101,6 +101,11 @@ public sealed class SingleSystemOfRecordArchitectureTests
         Assert.Equal(["wms_barcode_command_requests", "wms_barcode_devices", "wms_barcode_override_attempts", "wms_barcode_scan_events",
                 "wms_barcode_scan_overrides", "wms_barcode_settings", "wms_barcode_supervisor_pins"],
             Diten.InventoryService.Persistence.Barcode.BarcodeCollections.All.OrderBy(x => x, StringComparer.Ordinal).ToList());
+        // MOD-0179 (DL-1, XMC-001 X-5 decision Beste 2026-11-14) — the 3PL partner links, channels (secret references only, no secret value),
+        // mappings and the command idempotency records, prefix wms_tpl_ (pack §3, own ThirdPartyLogisticsCollections). None is stock: no
+        // document carries a quantity or a balance.
+        Assert.Equal(["wms_tpl_channels", "wms_tpl_command_requests", "wms_tpl_mappings", "wms_tpl_partners"],
+            Diten.InventoryService.Persistence.ThirdPartyLogistics.ThirdPartyLogisticsCollections.All.OrderBy(x => x, StringComparer.Ordinal).ToList());
     }
 
     [Fact]
@@ -124,7 +129,8 @@ public sealed class SingleSystemOfRecordArchitectureTests
             .Concat(Diten.InventoryService.Persistence.CycleCounting.CycleCountCollections.All) // MOD-0181 (DL-1)
             .Concat(Diten.InventoryService.Persistence.CycleCounting.CycleCountCollections.Evidence) // MOD-0181 (DL-5, XMC-001)
             .Concat(Diten.InventoryService.Persistence.WavePlanning.WaveCollections.All) // MOD-0180 (DL-1, XMC-001 X-9)
-            .Concat(Diten.InventoryService.Persistence.Barcode.BarcodeCollections.All).ToList(); // MOD-0182 (DL-1, XMC-001 X-5)
+            .Concat(Diten.InventoryService.Persistence.Barcode.BarcodeCollections.All) // MOD-0182 (DL-1, XMC-001 X-5)
+            .Concat(Diten.InventoryService.Persistence.ThirdPartyLogistics.ThirdPartyLogisticsCollections.All).ToList(); // MOD-0179 (DL-1, XMC-001 X-5)
         var named = persistence
             .SelectMany(f => CollectionName.Matches(f.Body).Select(m => m.Groups[1].Value))
             .Where(n => n.StartsWith("inventory_", StringComparison.Ordinal) || n.StartsWith("trace_", StringComparison.Ordinal)
@@ -147,6 +153,7 @@ public sealed class SingleSystemOfRecordArchitectureTests
             || arg.StartsWith("CycleCountCollections.", StringComparison.Ordinal) // MOD-0181 (DL-1, F-2)
             || arg.StartsWith("WaveCollections.", StringComparison.Ordinal) // MOD-0180 (DL-1, XMC-001 X-9)
             || arg.StartsWith("BarcodeCollections.", StringComparison.Ordinal) // MOD-0182 (DL-1, XMC-001 X-5)
+            || arg.StartsWith("ThirdPartyLogisticsCollections.", StringComparison.Ordinal) // MOD-0179 (DL-1, XMC-001 X-5)
             || arg.StartsWith("QuarantineCollections.", StringComparison.Ordinal) || arg.StartsWith("ExpiryCollections.", StringComparison.Ordinal),
             $"GetCollection({arg}) does not name a declared collection constant."));
     }
@@ -196,7 +203,10 @@ public sealed class SingleSystemOfRecordArchitectureTests
         string[] scanStepFiles =
         [
             "Diten.InventoryService.Domain/Barcode/Enums/BarcodeEnums.cs", "Diten.InventoryService.Domain/Barcode/Rules/ScanContextRules.cs",
-            "Diten.InventoryService.Application/Features/Barcode/Services/ScanVerifier.cs"
+            "Diten.InventoryService.Application/Features/Barcode/Services/ScanVerifier.cs",
+            // MOD-0179 (XMC-001 X-P, owner's OK Beste 2026-11-14, decision d8b017faa): "Product" is the 3PL-BUNDLE wire name of the SKU mapping
+            // kind (ThirdPartyMapping.Kind, pack §4.3) — an enum member, not a Model B type. Only this ONE file of MOD-0179 spells it.
+            "Diten.InventoryService.Domain/ThirdPartyLogistics/Enums/ThirdPartyEnums.cs"
         ];
         var offenders = SourceScan.Production()
             .Where(f => !scanStepFiles.Contains(f.RelativePath.Replace('\\', '/'), StringComparer.Ordinal))

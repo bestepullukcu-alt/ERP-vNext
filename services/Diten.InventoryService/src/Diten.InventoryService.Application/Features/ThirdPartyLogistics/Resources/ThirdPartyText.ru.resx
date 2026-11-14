@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Error.VALIDATION_FAILED" xml:space="preserve"><value>Запрос недействителен: {0}</value></data>
+  <data name="Error.IDEMPOTENCY_KEY_REUSED" xml:space="preserve"><value>Этот ключ идемпотентности уже использован с другим запросом.</value></data>
+  <data name="Error.TPL_NOT_FOUND" xml:space="preserve"><value>Запись не найдена.</value></data>
+  <data name="Error.TPL_CONFLICT" xml:space="preserve"><value>Запись изменена другим пользователем. Обновите страницу и повторите попытку.</value></data>
+  <data name="Error.TPL_INVALID_STATE" xml:space="preserve"><value>Статус записи не допускает это действие.</value></data>
+  <data name="Error.TPL_PARTNER_ALREADY_LINKED" xml:space="preserve"><value>Этот деловой партнёр уже привязан как 3PL-партнёр.</value></data>
+  <data name="Error.TPL_WAREHOUSE_TAKEN" xml:space="preserve"><value>Склад уже привязан к другому активному 3PL-партнёру.</value></data>
+  <data name="Error.TPL_CHANNEL_NAME_TAKEN" xml:space="preserve"><value>У партнёра уже есть канал с таким названием.</value></data>
+  <data name="Error.TPL_MAPPING_TAKEN" xml:space="preserve"><value>Активное сопоставление уже использует это значение партнёра или эту ссылку.</value></data>
+  <data name="Error.TPL_PARTNER_NOT_3PL" xml:space="preserve"><value>Деловой партнёр не активен или не имеет роли 3PL.</value></data>
+  <data name="Error.TPL_WAREHOUSE_NOT_EXTERNAL" xml:space="preserve"><value>Склад не является складом этой компании под внешним управлением.</value></data>
+  <data name="Error.TPL_WAREHOUSE_STOCK_LOCATION" xml:space="preserve"><value>На складе должна быть ровно одна активная складируемая ячейка.</value></data>
+  <data name="Error.TPL_CHANNEL_TYPE_NOT_ENABLED" xml:space="preserve"><value>Этот тип канала недоступен в этой версии.</value></data>
+  <data name="Error.TPL_MAPPING_REF_UNKNOWN" xml:space="preserve"><value>Сопоставляемый товар, склад или статус запаса не найден.</value></data>
+  <data name="Error.TPL_MDM_UNAVAILABLE" xml:space="preserve"><value>Основные данные делового партнёра недоступны. Повторите попытку позже.</value></data>
+  <data name="Error.TPL_INVENTORY_UNAVAILABLE" xml:space="preserve"><value>Данные о запасах недоступны. Ничего не сохранено. Повторите попытку позже.</value></data>
+</root>

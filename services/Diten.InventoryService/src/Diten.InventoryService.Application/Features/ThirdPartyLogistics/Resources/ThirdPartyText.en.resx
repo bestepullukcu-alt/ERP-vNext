@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Error.VALIDATION_FAILED" xml:space="preserve"><value>The request is not valid: {0}</value></data>
+  <data name="Error.IDEMPOTENCY_KEY_REUSED" xml:space="preserve"><value>This idempotency key was already used with a different request.</value></data>
+  <data name="Error.TPL_NOT_FOUND" xml:space="preserve"><value>Record not found.</value></data>
+  <data name="Error.TPL_CONFLICT" xml:space="preserve"><value>The record was changed by someone else. Reload and try again.</value></data>
+  <data name="Error.TPL_INVALID_STATE" xml:space="preserve"><value>The status of the record does not allow this action.</value></data>
+  <data name="Error.TPL_PARTNER_ALREADY_LINKED" xml:space="preserve"><value>This business partner is already linked as a 3PL partner.</value></data>
+  <data name="Error.TPL_WAREHOUSE_TAKEN" xml:space="preserve"><value>The warehouse is already linked to another active 3PL partner.</value></data>
+  <data name="Error.TPL_CHANNEL_NAME_TAKEN" xml:space="preserve"><value>The partner already has a channel with this name.</value></data>
+  <data name="Error.TPL_MAPPING_TAKEN" xml:space="preserve"><value>An active mapping already uses this partner value or this reference.</value></data>
+  <data name="Error.TPL_PARTNER_NOT_3PL" xml:space="preserve"><value>The business partner is not active or does not have the 3PL role.</value></data>
+  <data name="Error.TPL_WAREHOUSE_NOT_EXTERNAL" xml:space="preserve"><value>The warehouse is not an externally operated warehouse of this company.</value></data>
+  <data name="Error.TPL_WAREHOUSE_STOCK_LOCATION" xml:space="preserve"><value>The warehouse must have exactly one active stockable location.</value></data>
+  <data name="Error.TPL_CHANNEL_TYPE_NOT_ENABLED" xml:space="preserve"><value>This channel type is not available in this version.</value></data>
+  <data name="Error.TPL_MAPPING_REF_UNKNOWN" xml:space="preserve"><value>The mapped product, warehouse or stock status was not found.</value></data>
+  <data name="Error.TPL_MDM_UNAVAILABLE" xml:space="preserve"><value>Business partner master data could not be reached. Try again later.</value></data>
+  <data name="Error.TPL_INVENTORY_UNAVAILABLE" xml:space="preserve"><value>Inventory data could not be reached. Nothing was saved. Try again later.</value></data>
+</root>

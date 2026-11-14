@@ -11,6 +11,7 @@ using Diten.InventoryService.Api.Warehouse;
 using Diten.InventoryService.Api.CycleCounting;
 using Diten.InventoryService.Api.WavePlanning;
 using Diten.InventoryService.Api.Barcode;
+using Diten.InventoryService.Api.ThirdPartyLogistics;
 using Diten.InventoryService.Application;
 using Diten.InventoryService.Application.Common;
 using Diten.InventoryService.Application.Common.Models;
@@ -67,6 +68,8 @@ builder.Services.AddSingleton<IModuleManifestProvider, WavePlanningManifestProvi
 builder.Services.AddWavePlanning(); // MOD-0180 slice DL-1 (XMC-001 X-11, Beste 2026-11-13)
 builder.Services.AddSingleton<IModuleManifestProvider, BarcodeRfidManifestProvider>(); // MOD-0182 (pack §14)
 builder.Services.AddBarcode(); // MOD-0182 slice DL-1 (XMC-001 X-7, Beste 2026-11-13)
+builder.Services.AddSingleton<IModuleManifestProvider, ThirdPartyLogisticsManifestProvider>(); // MOD-0179 (pack §14)
+builder.Services.AddThirdPartyLogistics(); // MOD-0179 slice DL-1 (XMC-001 X-4, Beste 2026-11-14)
 builder.Services.AddHostedService<ModuleRegistrationHostedService>();
 // BL-501 (AUD-001 K4): every marked write command also lands in Platform's central audit log — outbox in this database, written in
 // the command's own transaction (RequireEnlistment: every Inventory write runs in an enlisting transaction, so a success that enlisted

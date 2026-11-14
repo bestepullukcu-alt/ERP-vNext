@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Error.VALIDATION_FAILED" xml:space="preserve"><value>请求无效：{0}</value></data>
+  <data name="Error.IDEMPOTENCY_KEY_REUSED" xml:space="preserve"><value>此幂等键已用于另一个不同的请求。</value></data>
+  <data name="Error.TPL_NOT_FOUND" xml:space="preserve"><value>未找到记录。</value></data>
+  <data name="Error.TPL_CONFLICT" xml:space="preserve"><value>记录已被他人修改。请刷新后重试。</value></data>
+  <data name="Error.TPL_INVALID_STATE" xml:space="preserve"><value>记录的状态不允许此操作。</value></data>
+  <data name="Error.TPL_PARTNER_ALREADY_LINKED" xml:space="preserve"><value>该业务伙伴已关联为第三方物流伙伴。</value></data>
+  <data name="Error.TPL_WAREHOUSE_TAKEN" xml:space="preserve"><value>该仓库已关联到另一个启用的第三方物流伙伴。</value></data>
+  <data name="Error.TPL_CHANNEL_NAME_TAKEN" xml:space="preserve"><value>该伙伴已有同名渠道。</value></data>
+  <data name="Error.TPL_MAPPING_TAKEN" xml:space="preserve"><value>已有启用的映射使用了此伙伴值或此引用。</value></data>
+  <data name="Error.TPL_PARTNER_NOT_3PL" xml:space="preserve"><value>该业务伙伴未启用或没有第三方物流角色。</value></data>
+  <data name="Error.TPL_WAREHOUSE_NOT_EXTERNAL" xml:space="preserve"><value>该仓库不是本公司的外部运营仓库。</value></data>
+  <data name="Error.TPL_WAREHOUSE_STOCK_LOCATION" xml:space="preserve"><value>该仓库必须恰好有一个启用的可存货库位。</value></data>
+  <data name="Error.TPL_CHANNEL_TYPE_NOT_ENABLED" xml:space="preserve"><value>此版本不支持该渠道类型。</value></data>
+  <data name="Error.TPL_MAPPING_REF_UNKNOWN" xml:space="preserve"><value>未找到所映射的产品、仓库或库存状态。</value></data>
+  <data name="Error.TPL_MDM_UNAVAILABLE" xml:space="preserve"><value>无法访问业务伙伴主数据。请稍后重试。</value></data>
+  <data name="Error.TPL_INVENTORY_UNAVAILABLE" xml:space="preserve"><value>无法访问库存数据。未保存任何内容。请稍后重试。</value></data>
+</root>

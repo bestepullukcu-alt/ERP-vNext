@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Error.VALIDATION_FAILED" xml:space="preserve"><value>La demande n'est pas valide : {0}</value></data>
+  <data name="Error.IDEMPOTENCY_KEY_REUSED" xml:space="preserve"><value>Cette clé d'idempotence a déjà été utilisée avec une autre demande.</value></data>
+  <data name="Error.TPL_NOT_FOUND" xml:space="preserve"><value>Enregistrement introuvable.</value></data>
+  <data name="Error.TPL_CONFLICT" xml:space="preserve"><value>L'enregistrement a été modifié par quelqu'un d'autre. Rechargez et réessayez.</value></data>
+  <data name="Error.TPL_INVALID_STATE" xml:space="preserve"><value>Le statut de l'enregistrement ne permet pas cette action.</value></data>
+  <data name="Error.TPL_PARTNER_ALREADY_LINKED" xml:space="preserve"><value>Ce partenaire commercial est déjà lié comme partenaire 3PL.</value></data>
+  <data name="Error.TPL_WAREHOUSE_TAKEN" xml:space="preserve"><value>L'entrepôt est déjà lié à un autre partenaire 3PL actif.</value></data>
+  <data name="Error.TPL_CHANNEL_NAME_TAKEN" xml:space="preserve"><value>Le partenaire a déjà un canal portant ce nom.</value></data>
+  <data name="Error.TPL_MAPPING_TAKEN" xml:space="preserve"><value>Une correspondance active utilise déjà cette valeur partenaire ou cette référence.</value></data>
+  <data name="Error.TPL_PARTNER_NOT_3PL" xml:space="preserve"><value>Le partenaire commercial n'est pas actif ou n'a pas le rôle 3PL.</value></data>
+  <data name="Error.TPL_WAREHOUSE_NOT_EXTERNAL" xml:space="preserve"><value>L'entrepôt n'est pas un entrepôt de cette société exploité en externe.</value></data>
+  <data name="Error.TPL_WAREHOUSE_STOCK_LOCATION" xml:space="preserve"><value>L'entrepôt doit avoir exactement un emplacement stockable actif.</value></data>
+  <data name="Error.TPL_CHANNEL_TYPE_NOT_ENABLED" xml:space="preserve"><value>Ce type de canal n'est pas disponible dans cette version.</value></data>
+  <data name="Error.TPL_MAPPING_REF_UNKNOWN" xml:space="preserve"><value>Le produit, l'entrepôt ou le statut de stock mis en correspondance est introuvable.</value></data>
+  <data name="Error.TPL_MDM_UNAVAILABLE" xml:space="preserve"><value>Les données de base du partenaire commercial sont inaccessibles. Réessayez plus tard.</value></data>
+  <data name="Error.TPL_INVENTORY_UNAVAILABLE" xml:space="preserve"><value>Les données de stock sont inaccessibles. Rien n'a été enregistré. Réessayez plus tard.</value></data>
+</root>

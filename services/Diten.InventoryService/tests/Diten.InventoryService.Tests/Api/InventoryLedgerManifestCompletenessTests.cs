@@ -225,6 +225,8 @@ public sealed class InventoryLedgerManifestCompletenessTests
             .Where(t => t.Namespace?.EndsWith(".Controllers.WavePlanning", StringComparison.Ordinal) != true)
             // MOD-0182: the barcode controllers belong to BARCODE-RFID (own completeness test, AC-6)
             .Where(t => t.Namespace?.EndsWith(".Controllers.Barcode", StringComparison.Ordinal) != true)
+            // MOD-0179: the 3PL controllers belong to THIRD-PARTY-LOGISTICS (own completeness test, AC-7)
+            .Where(t => t.Namespace?.EndsWith(".Controllers.ThirdPartyLogistics", StringComparison.Ordinal) != true)
             .SelectMany(t => t.GetCustomAttributes<HasPermissionAttribute>(inherit: true)
                 .Concat(t.GetMethods(BindingFlags.Public | BindingFlags.Instance | BindingFlags.DeclaredOnly)
                     .SelectMany(m => m.GetCustomAttributes<HasPermissionAttribute>(inherit: true))))
