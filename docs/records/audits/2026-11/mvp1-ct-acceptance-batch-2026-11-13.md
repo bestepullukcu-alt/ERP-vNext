@@ -189,3 +189,21 @@ Ortam: ana checkout Web 5001 (dotnet watch), hat `73b632263` (`ct/line-ff-2026-1
 - Açık noktalar paket sonraki revizyonda: CT önerisi eşleme satırları (404 kodsuz / 401 / relationshipExists false → 503; 403 gövdesiz →
   403) ve paket dışı ret kodları (CONCURRENT_WRITE 409, COMMIT_UNCONFIRMED 503, ACCOUNT_NAME_REQUIRED 400, HISTORY_AUDIT_UNAVAILABLE
   503, NOT_FOUND 404, ACTOR_FORBIDDEN 403) — CT kabul; `UpdateUserCommandValidator.cs` ileti listesi kozmetik (dokunulmadı).
+
+## Ek — MOD-0180 DL-2 (dalga serbest bırakma + seam) · VERIFIED (2026-11-14)
+
+- Paket r11 (226ab7f9…), WP-0180-DL2-release-route-seam. Commit'ler a5500a23a … 1309b27e3 (13; her biri filtresiz ölçüldü, geliştirici
+  WP §5 raporu). Hat dalda; CT zincirinde.
+- Geliştirici: Inventory 2330 → 2430 / 2426 / 0 / 4; WavePlanning + Warehouse 574/574; Gateway 384/384; AC-18 son sha referansla aynı
+  (57491f99…, çıktılar bayt bayt aynı); AC-27 a p95 32,9 ms, b 7,0 s, c 59 ms, d 6,9 s (bütçe içinde); 74 sabotaj — 72 doğrudan kırmızı,
+  S-15f / S-15at güçlendirilmiş varyantlarla (S-15f2, S-15at2) kırmızı; 0178 Warehouse test klasöründe diff yok; X-14 103→105, X-10
+  133→136.
+- CT ölçümü (filtresiz, ayrı worktree, `1309b27e3`, Mongo 27017 yok): Diten.InventoryService.Tests 2430 / 2426 / 0 kırmızı / 4 atlandı
+  (6 dk); Diten.ApiGateway.Tests 384 / 384.
+- CT kararları: S1 (X-7 → DL-4; waveId'siz orderBy=waveSequence 400), S2, S3, S4 (0178 InsertPickTasksAsync erken dönüş — sahip onaylı),
+  B1 (taslak failed[].code), B4 kabul. B2 (planlayıcı Deferred outbound PlannedBins) sahip kararı bekliyor (ayrı).
+- Açık 1 (DL-3 başında geliştirici inceler): merkezi denetim satırı durumunun cevaptan hemen sonra okunduğu iki vaka (WaveReleaseTests
+  AC22_c, 0178 PutawayAccessAuditTests AC15_AC48) birer kez kırmızı, tek başına 5/5 yeşil. 0178 dosyası gerekirse XMC-001 sorusu.
+- Bekleyen DL-3 parçaları: AC-22 (b)/(c) WaveException kayıtları, AC-15 (k) "sonraki dalgaya taşı" 422 + W2 geri çekme; X-7 → DL-4.
+- vitest (geliştirici, uç): 14 kırmızı / 11 dosya, hiçbiri DL-2 dosyası değil (page-help-ledger BUSINESSPARTNERS → MOD-0049-FU01 DL-2
+  ile kapanır; diğerleri wcn / governance / gsku — main karşılaştırması ölçülmedi; CRLF olabilir).
