@@ -142,7 +142,8 @@ public sealed class CentralAuditDeclarationTests
         // + CycleCountRepository.InTransactionAsync (MOD-0181 DL-1, XMC-001)
         // + WaveRepository.InTransactionAsync (MOD-0180 DL-1, XMC-001 X-10)
         // + BarcodeTransactions.InTransactionAsync (MOD-0182 DL-1, XMC-001) — measured 15 at 5591b1213
-        Assert.Equal(16, seen);
+        // + ThirdPartyTransactions.InTransactionAsync (MOD-0179 DL-1, XMC-001) — measured 16 at 60379b0c1
+        Assert.Equal(17, seen);
         Assert.Empty(failures);
     }
 }
