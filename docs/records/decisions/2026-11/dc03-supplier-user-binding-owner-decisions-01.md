@@ -75,3 +75,11 @@ Geliştirici oturumu (WP-0360-FU01-DL1) başlangıç ölçümünde dört XMC-001
   `Task<bool> TryForwardAsync(...)` (mevcut `ForwardAsync` onu çağırıp sonucu yok sayar; davranış aynen) ve `PlatformAuditEvent.IsMetaAudit`
   (varsayılan `false`) — FU27 D99/1, D106/1 emsali. Teslim edilmezse geçmiş ucu 503.
 - Not: Auth MOD-0018 sahibi Ali; bu satırlar FU27 tasarımıyla aynı biçimde olduğundan çakışmaz, Ali'ye toplu bilgilendirmede bildirilir.
+
+### S-3 uygulama notu ve S-5 (Beste, 2026-11-14)
+
+- **S-3 uygulaması:** geliştirici `AuthAuditLog.cs`'e dokunmadan kendi satır tipiyle `authAuditLogs`'a aynı alanlar + `EntityType`, `EntityId`,
+  `BindingId`, `AttemptId`, `Phase` yazıyor (`IgnoreExtraElementsConvention(true)` ölçüldü; satır `AuthAuditLog` olarak da okunuyor — testli).
+  Onaylanan seçenekten daha dar; CT kabul. İndeks `MongoDbIndexConfigurations.cs`'te.
+- **S-5 onaylı:** `tests/.../Users/AdminResetPathGuardTests.cs` `NonResetLinks` listesine tek satır
+  `(…/CreateSupplierActorBindingHandler.cs, "NewSupplierAccountAsync")` (yalnız ekleme; `CreateUser` / `CreateByInvitationAsync` emsali).
