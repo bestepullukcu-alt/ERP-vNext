@@ -57,3 +57,21 @@
   kanıt (gerçek 200, 404 `UNKNOWN_SUPPLIER`, token reddi) gerekir. Hata kodu yeri (sözleşme `error.code`; bugün kodda `Errors[]`): okuyucu
   sözleşmeye göre yazılır, MOD-0140 sözleşmeye uyar (Cihan'a iletildi).
 - Natig'e bilgi metni gönderilir (MVP-6, kararlar ve MOD-0148'den beklenenler).
+
+## Ek — DL-1 kapsam soruları S-1…S-4 (Beste, 2026-11-14)
+
+Geliştirici oturumu (WP-0360-FU01-DL1) başlangıç ölçümünde dört XMC-001 / kapsam sorusu sordu; sahip (Beste) önerilenleri seçti:
+
+- **S-1:** `frontend/Diten.Web/Resources/SharedResource.{en,tr,fr,es,zh,ar,ru}.resx`'e tek `Perm.Entity.SUPPLIER_BINDINGS` satırı (yalnız
+  ekleme; fiiller `manage` / `read` köprüde var, yeni fiil yok). Katalog tohumu `DataSeeder.BuildCanonicalPermissions()`'da yazılır. Platform
+  `AccessGovernanceManifestProvider.cs` bir testle zorlanırsa geliştirici ayrıca yazar (o dosya için ayrı soru).
+- **S-2:** `Supplier` hesap türünü yalnız bağ komutu açar; şu dosyalarda yalnız `Supplier`'ı reddeden satırlar onaylı:
+  `Features/Users/Services/AccountKindWriter.cs` (`TryParse` tanımaz + `Apply` tedarikçi hesabında türü değiştirmez),
+  `SetAccountKindCommandValidator` (`IsDefinedKindName`), `CreateUserCommandHandler.ResolveInitialKind` (ya da `CreateUserCommandValidator`).
+  Ters yön (tedarikçi → `Human`) de kapalı. AC + sabotaj.
+- **S-3:** `Domain/Entities/AuthAuditLog.cs`'e yalnız ekleme `EntityType` (string?) + `EntityId` (Guid?) ve indeks
+  `(TenantId, EntityType, EntityId, OccurredAt)` (`MongoDbIndexConfigurations.cs`) — FU27 (D98 öneri 2) biçimiyle aynı.
+- **S-4:** `Application/Common/Interfaces/IPlatformAuditForwarder.cs` + `Infrastructure/Services/PlatformAuditForwarder.cs`'e yalnız ekleme
+  `Task<bool> TryForwardAsync(...)` (mevcut `ForwardAsync` onu çağırıp sonucu yok sayar; davranış aynen) ve `PlatformAuditEvent.IsMetaAudit`
+  (varsayılan `false`) — FU27 D99/1, D106/1 emsali. Teslim edilmezse geçmiş ucu 503.
+- Not: Auth MOD-0018 sahibi Ali; bu satırlar FU27 tasarımıyla aynı biçimde olduğundan çakışmaz, Ali'ye toplu bilgilendirmede bildirilir.
