@@ -125,9 +125,14 @@ public sealed partial class VisitEvidenceFlagsWebTests
         Assert.Equal("server", s.GetProperty("historyDataMode").GetString());
         Assert.True(s.GetProperty("historyServerSide").GetBoolean());
         Assert.False(s.GetProperty("historySearching").GetBoolean());
-        // SYNC S1B (step 3): their own page keys, their own (read-only) toolbars, the history's server export
+        // SYNC S1B (step 3) + owner decision 2026-11-14: their own page keys; the factory's standard toolbar WITH Save View,
+        // without the filter button and Add New; the history's server export
         Assert.Equal(("VisitEvidenceSettingsReps", "VisitEvidenceSettingsHistory"), (s.GetProperty("repsPageKey").GetString(), s.GetProperty("historyPageKey").GetString()));
-        Assert.True(s.GetProperty("repsOwnButtons").GetBoolean() && s.GetProperty("historyOwnButtons").GetBoolean());
+        Assert.False(s.GetProperty("repsOwnButtons").GetBoolean() || s.GetProperty("historyOwnButtons").GetBoolean());
+        foreach (var name in new[] { "repsToolbar", "historyToolbar" })
+        {
+            Assert.Equal(("", true), (s.GetProperty(name).GetProperty("addNew").GetString(), s.GetProperty(name).GetProperty("noFilterButton").GetBoolean()));
+        }
         Assert.StartsWith("server /api/policy/history/export", s.GetProperty("historyExport").GetString());   // + the scope filter of the moment, when one is chosen
 
         // the wire: the list contract (start · length · draw), the answer's draw kept

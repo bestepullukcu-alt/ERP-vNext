@@ -90,7 +90,9 @@ public sealed partial class VwW4PharmacyThresholdsWebTests
         Assert.Contains("root: el('pt-pane-history')", index);
         Assert.Contains("dataMode: 'server'", history);
         Assert.Contains("export: { mode: 'server', url: o.endpoint + '/thresholds/history/export', fileName: 'potential-threshold-history' }", history);
-        Assert.Contains("serverExport: (format) => (list ? list.exportToServer(format) : null)", history);
+        // owner decision 2026-11-14: the standard toolbar WITH Save View (the factory's own), never a filter button or Add New
+        Assert.DoesNotContain("buttons:", history);
+        Assert.Contains("toolbar: { addNewText: '', exportColumns: DATA_COLUMNS, colvisColumns: DATA_COLUMNS, extraButtons: { filterBtn: null } },", history);
         Assert.Contains("pageKey: 'PotentialThresholdsHistory'", history);                                  // never the thresholds list's saved view
         Assert.DoesNotContain("toServerQuery", history);                                                    // the wire is the factory's, not a page copy
         Assert.DoesNotMatch(@"pageSize=\d", history);
@@ -107,6 +109,8 @@ public sealed partial class VwW4PharmacyThresholdsWebTests
         Assert.Equal("/CRM/PotentialThresholds/api/thresholds/history?start=0&length=10&draw=1", o.GetProperty("historyUrl").GetString());
         Assert.True(o.GetProperty("historyServerExport").GetBoolean());
         Assert.True(o.GetProperty("historyRoot").GetBoolean());                                             // its own scope: the history pane
+        var toolbar = o.GetProperty("historyToolbar");
+        Assert.Equal(("", true, "[1,2,3,4,5]"), (toolbar.GetProperty("addNew").GetString(), toolbar.GetProperty("noFilterButton").GetBoolean(), toolbar.GetProperty("colvisColumns").GetRawText()));
         Assert.NotEqual(o.GetProperty("listPageKey").GetString(), o.GetProperty("historyPageKey").GetString());
         Assert.Equal("Ürün ekle", o.GetProperty("addNewText").GetString());
         Assert.True(o.GetProperty("drawerShown").GetBoolean());

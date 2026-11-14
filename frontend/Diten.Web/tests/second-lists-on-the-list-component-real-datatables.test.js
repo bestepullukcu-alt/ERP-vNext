@@ -11,7 +11,8 @@ const vm = require("vm");
  * Each case mounts a PRIMARY list (the standard toolbar: filter, Save View, Add New — no root, as every page's own list)
  * and the page's second table in its own pane, then checks:
  *   · the wire is what it was before the move (the request, the rows, the page's callbacks);
- *   · the second table's toolbar is its own and read-only where it was (no filter button, no Save View, no Add New);
+ *   · the second table's toolbar is its own: no filter button, no Add New — and (owner decision 2026-11-14) the standard
+ *     Save View button, which saves under the table's OWN page key and never touches the primary list's;
  *   · nothing the reader does on the second table reaches the primary list's buttons, and the reverse.
  */
 const repoRoot = path.resolve(__dirname, "..", "..", "..");
@@ -122,10 +123,10 @@ const mountPage = async (secondHtml, answer) => {
 const tableHtml = (id, cls, headers) => `<div class="card"><div class="card-datatable"><table id="${id}" data-dt-standard="v2" class="${cls} table border-top">`
   + "<thead><tr>" + headers.map((h) => `<th>${h}</th>`).join("") + "</tr></thead></table></div></div>";
 
-/** What every second table must leave alone, and what it must not have. */
-const expectReadOnlyAndApart = (page, { saveView = false } = {}) => {
+/** What every second table must leave alone, and what it must (not) have: Save View yes, a filter button / Add New no. */
+const expectReadOnlyAndApart = (page, { tables = 1 } = {}) => {
   expect(page.secondPane.querySelectorAll(".dt-filter-btn").length).toBe(0);
-  expect(page.secondPane.querySelectorAll(".dt-save-filter-btn").length).toBe(saveView ? 1 : 0);
+  expect(page.secondPane.querySelectorAll(".dt-save-filter-btn").length).toBe(tables);
   expect(page.secondPane.querySelectorAll(".add-new").length).toBe(0);
   expect(page.primaryPane.querySelectorAll(".dt-filter-btn").length).toBe(1);
   expect(page.primaryPane.querySelectorAll(".dt-save-filter-btn").length).toBe(1);
@@ -133,6 +134,27 @@ const expectReadOnlyAndApart = (page, { saveView = false } = {}) => {
   // the primary's filter bar stayed under the primary's toolbar
   expect(page.primaryPane.querySelector("#inlineFilterHost")).not.toBeNull();
   expect(page.secondPane.querySelector("#inlineFilterHost")).toBeNull();
+};
+
+/**
+ * Owner decision 2026-11-14 — the second table's own Save View: hiding one of ITS columns shows ITS button only; the click
+ * saves under ITS page key (never the primary's "Test/Primary") and hides the button again; the primary's stays hidden.
+ */
+const expectOwnSaveView = async (page, table, card, pageKey, columnIndex) => {
+  const button = card.querySelector(".dt-save-filter-btn");
+  expect(button, pageKey).not.toBeNull();
+  expect(button.classList.contains("d-none"), pageKey + " clean").toBe(true);
+  table.column(columnIndex).visible(false);
+  await tick();
+  expect(button.classList.contains("d-none"), pageKey + " dirty").toBe(false);
+  expect(page.primarySaveHidden(), pageKey + " primary").toBe(true);
+  const before = page.personalization.saves.length;
+  button.click();
+  await tick();
+  expect(page.personalization.saves.slice(before)).toEqual(["CRM/" + pageKey]);
+  expect(page.personalization.saves).not.toContain("Test/Primary");
+  expect(button.classList.contains("d-none"), pageKey + " saved").toBe(true);
+  expect(page.primarySaveHidden(), pageKey + " primary after").toBe(true);
 };
 
 describe("step 1 — CRM/PotentialThresholds: the change history (server mode)", () => {
@@ -178,14 +200,12 @@ describe("step 1 — CRM/PotentialThresholds: the change history (server mode)",
     expect(typeof history.table.ajax.reload).toBe("function");
   });
 
-  test("its toolbar is read-only and its own; hiding one of its columns never shows the primary's Save View", async () => {
+  test("its toolbar is its own; its Save View saves under its own page key and never shows or uses the primary's", async () => {
     const { page, history } = await mountHistory();
     expectReadOnlyAndApart(page);
     expect(page.secondPane.querySelectorAll(".dt-buttons").length).toBeGreaterThan(0);   // its own Action menu / column visibility
     expect(page.primarySaveHidden()).toBe(true);
-    history.table.column(2).visible(false);
-    await tick();
-    expect(page.primarySaveHidden()).toBe(true);
+    await expectOwnSaveView(page, history.table, page.secondPane, "PotentialThresholdsHistory", 2);
     // and the primary still answers its own buttons
     page.primaryPane.querySelector(".add-new").click();
     expect(page.added()).toBe(1);
@@ -195,7 +215,11 @@ describe("step 1 — CRM/PotentialThresholds: the change history (server mode)",
     expect(page.primaryNames()).toEqual(["Beta"]);
     expect(page.primarySaveHidden()).toBe(false);
     expect(document.querySelectorAll("#dt-pt-history tbody tr").length).toBe(2);
-    expect(page.requests.filter((u) => u.includes("/history")).length).toBe(2);   // the primary's Apply asked the history nothing more
+    // the primary's Apply asked the history nothing (the history's own colvis redraw is its own request)
+    const historyRequests = page.requests.filter((u) => u.includes("/history")).length;
+    page.primaryPane.querySelector("#btnFilterReset").click();
+    await tick();
+    expect(page.requests.filter((u) => u.includes("/history")).length).toBe(historyRequests);
   });
 });
 
@@ -248,16 +272,14 @@ describe("step 2 — CRM/VisitEvidenceFlags: the rep summary (client mode)", () 
     expect(repRequests(page)).toEqual(["/CRM/VisitEvidenceFlags/api/summary?period=last30", "/CRM/VisitEvidenceFlags/api/summary?period=custom&from=2026-09-01&to=2026-09-30"]);
   });
 
-  test("its toolbar is read-only and its own; a rep row filters the visits; the primary list is untouched", async () => {
+  test("its toolbar is its own with its own Save View; a rep row filters the visits; the primary list is untouched", async () => {
     const { page, summary, reps } = await mountReps();
     summary.sync("?period=last30");
     await until(() => document.querySelectorAll("#dt-vf-reps tbody tr").length === 3);
     await tick();
     expectReadOnlyAndApart(page);
     expect(page.primarySaveHidden()).toBe(true);
-    summary.table.column(2).visible(false);
-    await tick();
-    expect(page.primarySaveHidden()).toBe(true);
+    await expectOwnSaveView(page, summary.table, page.secondPane, "VisitEvidenceFlagsReps", 2);
     document.querySelector("#dt-vf-reps tbody tr td:nth-child(2)").click();
     expect(reps).toEqual(["r2"]);
     page.primaryPane.querySelector("#filterKind").value = "x";
@@ -341,19 +363,19 @@ describe("step 3 — CRM/VisitEvidenceSettings: the change history and the rep r
     expect(page.personalization.loads).toEqual(["Test/Primary", "CRM/VisitEvidenceSettingsHistory", "CRM/VisitEvidenceSettingsReps"]);
   });
 
-  test("each table's toolbar is read-only and its own; nothing reaches the primary list or the other table", async () => {
+  test("each table's toolbar and Save View are its own; nothing reaches the primary list or the other table", async () => {
     const { page, history, reps, of } = await mountSettings();
-    expectReadOnlyAndApart(page);
+    expectReadOnlyAndApart(page, { tables: 2 });
     const historyCard = document.getElementById("dt-ve-history").closest(".card");
     const repsCard = document.getElementById("dt-ve-reps").closest(".card");
     expect(historyCard.querySelectorAll(".dt-buttons").length).toBeGreaterThan(0);
     expect(repsCard.querySelectorAll(".dt-buttons").length).toBeGreaterThan(0);
     expect(historyCard.querySelector(".dt-search")).toBeNull();          // the history has no search
     expect(repsCard.querySelector(".dt-search")).not.toBeNull();         // the roster has its own
-    history.table.column(2).visible(false);
-    reps.table.column(3).visible(false);
-    await tick();
-    expect(page.primarySaveHidden()).toBe(true);
+    await expectOwnSaveView(page, history.table, historyCard, "VisitEvidenceSettingsHistory", 2);
+    expect(repsCard.querySelector(".dt-save-filter-btn").classList.contains("d-none")).toBe(true);     // the roster's stayed hidden
+    await expectOwnSaveView(page, reps.table, repsCard, "VisitEvidenceSettingsReps", 3);
+    expect(page.personalization.saves).toEqual(["CRM/VisitEvidenceSettingsHistory", "CRM/VisitEvidenceSettingsReps"]);
     const before = [of("/policy/history?").length, of("/roster").length];
     page.primaryPane.querySelector("#filterKind").value = "y";
     page.primaryPane.querySelector("#btnFilterApply").click();

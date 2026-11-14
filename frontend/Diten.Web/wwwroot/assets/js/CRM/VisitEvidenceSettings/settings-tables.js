@@ -9,8 +9,9 @@
  * CRM's order), the answer ({ items, total, filteredTotal } → DataTables) and — the history only — the export (EVERY
  * change, BL-452: the proxy's /policy/history/export; print / PDF read the same CSV).
  * The rep roster has no file export (its cells are the page's rule over the policy + the exception list: a file would need
- * a server twin of that rule — K13), only the column choice. Read only, as before: no selection, no actions, no filter
- * bar, no Save View button — the toolbar is the page length, the search (roster), the Action menu and column visibility.
+ * a server twin of that rule — K13), only the column choice. Read only: no selection, no actions, no filter bar. Owner
+ * decision 2026-11-14: each HAS the standard Save View button (its own page key) — the toolbar is the page length, the
+ * search (roster), the Action menu, column visibility and Save View; never a filter button or Add New.
  *
  * FU-DT-SKELETON-ID — every DtDefaults table removes the FIRST shaped placeholder of the document when it is ready; these
  * tables sit before the exceptions list, so each one removes ITS OWN placeholder when it is built (it is built when its
@@ -64,20 +65,15 @@ window.VisitEvidenceSettingsTables = (function () {
             ajax: { url: url, type: 'GET' },
             onResponse: (json) => { if (typeof o.onNames === 'function') { o.onNames((json && json.data && json.data.displayNames) || {}); } },
             export: exportSpec,
-            toolbar: { exportColumns: DATA_COLUMNS, colvisColumns: DATA_COLUMNS },
-            // its own page key (no Save View button here): never the exceptions list's stored view, never the roster's
+            // the factory's standard toolbar without the filter button (the scope filter is the pane's own select) and Add New
+            toolbar: { addNewText: '', exportColumns: DATA_COLUMNS, colvisColumns: DATA_COLUMNS, extraButtons: { filterBtn: null } },
+            // its own page key: never the exceptions list's saved view, never the roster's
             savedView: { moduleKey: 'CRM', pageKey: 'VisitEvidenceSettingsHistory', saveViewColumnIndexes: DATA_COLUMNS, defaultVisibleColumnIndexes: DATA_COLUMNS, baseOrder: [] },
             config: {
                 // the history has no search and no sort of its own (newest first, the CRM's order)
                 searching: false,
                 ordering: false,
                 order: [],
-                buttons: window.DtDefaults.exportButtons('', {}, {}, {
-                    exportColumns: DATA_COLUMNS,
-                    colvisColumns: DATA_COLUMNS,
-                    serverExport: (format) => (list ? list.exportToServer(format) : null),
-                    controlledCopy: { rows: () => (list ? list.controlledCopyRows() : null), meta: () => ({ filters: [], search: '' }) }
-                }),
                 columns: [
                     { data: 'at', name: 'control' },
                     { data: 'at', name: 'at' },
@@ -125,8 +121,10 @@ window.VisitEvidenceSettingsTables = (function () {
             root: rootOf(o),
             dataMode: 'server',
             ajax: { url: o.endpoint + '/policy/reps/roster', type: 'GET' },
-            toolbar: { exportColumns: DATA_COLUMNS, colvisColumns: DATA_COLUMNS, exportPermitted: false },
-            // its own page key (no Save View button here): never the exceptions list's stored view, never the history's
+            // the factory's standard toolbar without the filter button and Add New; no file of its own (the cells are this
+            // page's rule) — the column choice and Save View only
+            toolbar: { addNewText: '', exportColumns: DATA_COLUMNS, colvisColumns: DATA_COLUMNS, exportPermitted: false, extraButtons: { filterBtn: null } },
+            // its own page key: never the exceptions list's saved view, never the history's
             savedView: { moduleKey: 'CRM', pageKey: 'VisitEvidenceSettingsReps', saveViewColumnIndexes: DATA_COLUMNS, defaultVisibleColumnIndexes: DATA_COLUMNS, baseOrder: [] },
             config: {
                 // the search box asks the CRM (q: the name or the resource id); the order is the CRM's (name, then id)
@@ -134,12 +132,6 @@ window.VisitEvidenceSettingsTables = (function () {
                 searchDelay: 300,
                 ordering: false,
                 order: [],
-                // no file of its own (the cells are this page's rule) — the column choice only
-                buttons: window.DtDefaults.exportButtons('', {}, {}, {
-                    exportColumns: DATA_COLUMNS,
-                    colvisColumns: DATA_COLUMNS,
-                    exportPermitted: false
-                }),
                 columns: [{ data: 'resourceId', name: 'control' }, { data: 'displayName', name: 'displayName' }, { data: 'resourceId', name: 'scope' }]
                     .concat(FIELDS.map((f) => ({ data: 'resourceId', name: f }))),
                 columnDefs: [

@@ -103,9 +103,9 @@ public sealed partial class VisitEvidenceFlagsWebTests
         Assert.Contains("root: byId('vf-pane-reps')", js);
         Assert.Contains("dataMode: 'client'", rep);
         Assert.DoesNotContain("pageSize", rep);                                                                // client mode: never a page size
-        // no Save View of its own (no button: it follows the list); its own page key only keeps the list's stored view away
+        // owner decision 2026-11-14: its own Save View under its own page key (the factory's standard button); no filter bar
         Assert.Contains("pageKey: 'VisitEvidenceFlagsReps'", rep);
-        Assert.DoesNotContain("saveFilterBtn", rep);
+        Assert.Contains("extraButtons: { filterBtn: null }", rep);
         Assert.DoesNotContain("filters:", rep);
     }
 
@@ -288,7 +288,7 @@ public sealed partial class VisitEvidenceFlagsWebTests
 
         // the rep summary: client mode, built on the first answer, the SAME filter state; no Save View / filter of its own
         var repTable = s.GetProperty("repTable");
-        Assert.Equal((1, "client", "/CRM/VisitEvidenceFlags/api/summary?", false, false), (repTable.GetProperty("count").GetInt32(), repTable.GetProperty("dataMode").GetString(),
+        Assert.Equal((1, "client", "/CRM/VisitEvidenceFlags/api/summary?", true, false), (repTable.GetProperty("count").GetInt32(), repTable.GetProperty("dataMode").GetString(),
             repTable.GetProperty("url").GetString(), repTable.GetProperty("savedView").GetBoolean(), repTable.GetProperty("filters").GetBoolean()));
         Assert.Equal(2, s.GetProperty("repRows").GetInt32());
         var card = s.GetProperty("card");

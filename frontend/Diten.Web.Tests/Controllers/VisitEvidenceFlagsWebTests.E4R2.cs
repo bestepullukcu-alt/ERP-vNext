@@ -45,21 +45,21 @@ public sealed partial class VisitEvidenceFlagsWebTests
     }
 
     [Fact]
-    public void E2_the_rep_summary_is_on_the_golden_look_client_mode_with_the_standard_toolbar_and_no_filter_or_save_view_of_its_own()
+    public void E2_the_rep_summary_is_on_the_golden_look_client_mode_with_the_standard_toolbar_its_own_save_view_and_no_filter()
     {
         var r = FlagsSmoke("team");
         if (r is null) { return; }
         var t = r.Value.GetProperty("repTable");
         Assert.Equal("client", t.GetProperty("dataMode").GetString());
-        Assert.False(t.GetProperty("savedView").GetBoolean());
+        Assert.True(t.GetProperty("savedView").GetBoolean());                                              // owner decision 2026-11-14: its own Save View
         Assert.False(t.GetProperty("filters").GetBoolean());
         // SYNC S1B (step 2): on the list component with its own root, its own page key and the same first order
         Assert.True(t.GetProperty("rooted").GetBoolean());
         Assert.Equal(("VisitEvidenceFlagsReps", "[[3,\"desc\"]]"), (t.GetProperty("pageKey").GetString(), t.GetProperty("baseOrder").GetString()));
-        // DtDefaults' own toolbar: the Action menu (print / CSV / Excel / PDF / copy) + column visibility, no add-new, no
-        // filter / Save View buttons (those are the visits list's)
+        // the factory's standard toolbar: the Action menu (print / CSV / Excel / PDF / copy) + column visibility + Save View,
+        // no add-new, no filter button (the filter bar is the visits list's)
         var b = t.GetProperty("buttons");
-        Assert.Equal(("DtDefaults.exportButtons", "", 0), (b.GetProperty("toolbar").GetString(), b.GetProperty("addNew").GetString(), b.GetProperty("extra").GetArrayLength()));
+        Assert.Equal(("", true), (b.GetProperty("addNew").GetString(), b.GetProperty("noFilterButton").GetBoolean()));
         Assert.Equal("[1,2,3,4,5]", b.GetProperty("exportColumns").GetRawText());
         Assert.Equal("[1,2,3,4,5]", b.GetProperty("colvisColumns").GetRawText());
         // the standard layout, info line and paging (nothing switched off any more)
@@ -69,7 +69,8 @@ public sealed partial class VisitEvidenceFlagsWebTests
         Assert.DoesNotContain("pageSize", t.GetProperty("url").GetString());                                // client mode: the whole set
 
         var rep = FlagsScript("rep-summary.js");
-        Assert.Contains("buttons: window.DtDefaults.exportButtons('', {}, {}, { exportColumns: DATA_COLUMNS, colvisColumns: DATA_COLUMNS }),", rep);
+        Assert.Contains("toolbar: { addNewText: '', exportColumns: DATA_COLUMNS, colvisColumns: DATA_COLUMNS, extraButtons: { filterBtn: null } },", rep);
+        Assert.DoesNotContain("buttons:", rep);                                                             // the toolbar is the factory's own
         Assert.DoesNotContain("layout:", rep);
         Assert.DoesNotContain("paging: false", rep);
         Assert.DoesNotContain("info: false", rep);

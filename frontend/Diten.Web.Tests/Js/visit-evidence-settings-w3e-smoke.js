@@ -161,7 +161,8 @@ const target = map => ({ closest: q => (map[q] ? Object.assign({ disabled: !!map
     out.repsFirst = { url: reps.urls[0], draw: reps.last.draw, total: reps.last.recordsTotal, filtered: reps.last.recordsFiltered, rows: reps.last.rows };
     out.repsDataMode = reps.options.dataMode; out.repsServerSide = reps.options.dataMode === 'server'; out.repsSearching = reps.options.config.searching;
     out.repsPageKey = reps.options.savedView.pageKey; out.repsOwnButtons = !!reps.options.config.buttons;
-    out.repsExportPermitted = reps.options.config.buttons.options.exportPermitted;
+    out.repsExportPermitted = reps.options.toolbar.exportPermitted;
+    out.repsToolbar = (t => ({ addNew: t.addNewText, noFilterButton: !!t.extraButtons && t.extraButtons.filterBtn === null, exportColumns: t.exportColumns, colvisColumns: t.colvisColumns, exportPermitted: t.exportPermitted }))(reps.options.toolbar || {});
     const p3 = await draw(reps, 20, 10, '');
     out.repsPage3 = { url: reps.urls[reps.urls.length - 1], rows: p3.rows, total: p3.recordsTotal, html: p3.html };
     const s = await draw(reps, 0, 10, 'elif');
@@ -177,6 +178,7 @@ const target = map => ({ closest: q => (map[q] ? Object.assign({ disabled: !!map
     out.historyFirst = { url: hist.urls[0], draw: hist.last.draw, total: hist.last.recordsTotal };
     out.historyDataMode = hist.options.dataMode; out.historyServerSide = hist.options.dataMode === 'server'; out.historySearching = hist.options.config.searching;
     out.historyPageKey = hist.options.savedView.pageKey; out.historyOwnButtons = !!hist.options.config.buttons;
+    out.historyToolbar = (t => ({ addNew: t.addNewText, noFilterButton: !!t.extraButtons && t.extraButtons.filterBtn === null, exportColumns: t.exportColumns, colvisColumns: t.colvisColumns, exportPermitted: t.exportPermitted }))(hist.options.toolbar || {});
     out.historyExport = hist.options.export ? hist.options.export.mode + ' ' + hist.options.export.url : null;
     out.historyAdjusted = hist.adjusted;
   }

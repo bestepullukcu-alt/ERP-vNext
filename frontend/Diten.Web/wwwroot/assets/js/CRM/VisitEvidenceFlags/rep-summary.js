@@ -6,9 +6,10 @@
  * step 2): the second table is the SHARED LIST COMPONENT too — DitenDataTable.createList in client mode with its own
  * `root` (the reps pane), so its lookups stay inside that pane and never reach the visits list's buttons. The Golden
  * Compact look is unchanged (W3E-E4R2-FIX-a, U-6): the shared table card (_ListShell), the toolbar (page length · the
- * Action menu with CSV / Excel · column visibility), the info line and the paging. It carries no filter bar and no Save
- * View button of its own: it FOLLOWS the visits list's applied filter state (index.js hands it the summary query), so the
- * one Save View of the page keeps it; its own page key only keeps a stored view of the visits list away from it.
+ * Action menu with CSV / Excel · column visibility · Save View), the info line and the paging. It carries no filter bar:
+ * it FOLLOWS the visits list's applied filter state (index.js hands it the summary query). Owner decision 2026-11-14: it
+ * HAS the standard Save View button — its own column choice and order are kept under ITS OWN page key, apart from the
+ * visits list's saved view (which keeps the filters).
  * The same read answers the summary card (onSummary) — one request for the card and the table.
  *
  * window.VisitEvidenceFlagsRepSummary.create({ tableEl, root, endpoint, onSummary(data) → reps, onRep(resourceId), cells }) →
@@ -34,13 +35,14 @@ window.VisitEvidenceFlagsRepSummary = (function () {
             dataMode: 'client',
             ajax: { url: url, type: 'GET', dataSrc: (json) => o.onSummary((json && json.data) || {}) },
             actions: { onRowAction: { filterRep: ({ row }) => { if (row && row.resourceId) { o.onRep(row.resourceId); } } } },
-            // its own page key (no Save View button here): a stored view of the visits list never lands on this table
+            // the factory's standard toolbar without the filter button (the filter bar is the visits list's) and without Add New
+            toolbar: { addNewText: '', exportColumns: DATA_COLUMNS, colvisColumns: DATA_COLUMNS, extraButtons: { filterBtn: null } },
+            // its own page key: this table's saved view (columns, order) never meets the visits list's
             savedView: { moduleKey: 'CRM', pageKey: 'VisitEvidenceFlagsReps', saveViewColumnIndexes: DATA_COLUMNS, defaultVisibleColumnIndexes: DATA_COLUMNS, baseOrder: [[3, 'desc']] },
             config: {
                 // no search box of its own: the one filter state is the visits list's (the rep filter included)
                 searching: false,
                 order: [[3, 'desc']],
-                buttons: window.DtDefaults.exportButtons('', {}, {}, { exportColumns: DATA_COLUMNS, colvisColumns: DATA_COLUMNS }),
                 language: { emptyTable: cells.esc(L().RepsEmpty), zeroRecords: cells.esc(L().RepsEmpty) },
                 columns: [
                     { data: 'resourceId', name: 'control' },

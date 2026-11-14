@@ -173,11 +173,11 @@ const tick = () => new Promise(r => setTimeout(r, 15));
   out.priorities = Object.fromEntries(defs.filter(d => typeof d.targets === 'number').map(d => [d.targets, (d.className || '').indexOf('all') > -1 ? 'all' : (d.responsivePriority == null ? null : d.responsivePriority)]));
   out.range = { from: get('vf-from')._flatpickr && get('vf-from')._flatpickr.config, to: get('vf-to')._flatpickr && get('vf-to')._flatpickr.config, guards: guards.slice(), iconOpens: get('vf-from-icon').listeners.some(l => l.type === 'click') };
   out.repTable = crud.length ? { count: crud.length, dataMode: crud[0].dataMode, url: crud[0].ajax.url,
-    // "no Save View of its own" = no Save View BUTTON: the factory's standard toolbar (which carries it) is used only when
-    // the page hands no buttons of its own; the page key only separates the stored views
+    // owner decision 2026-11-14: the rep summary HAS Save View — the factory's standard toolbar (which carries it) is used
+    // when the page hands no buttons of its own; its page key keeps its view apart from the visits list's
     savedView: !crud[0].config.buttons, pageKey: crud[0].savedView && crud[0].savedView.pageKey, baseOrder: JSON.stringify(crud[0].savedView && crud[0].savedView.baseOrder),
     rooted: !!crud[0].root, filters: 'filters' in crud[0],
-    buttons: crud[0].config.buttons, layout: 'layout' in crud[0].config, info: crud[0].config.info, pagingOff: crud[0].config.paging === false,
+    buttons: (t => ({ addNew: t.addNewText, noFilterButton: !!t.extraButtons && t.extraButtons.filterBtn === null, exportColumns: t.exportColumns, colvisColumns: t.colvisColumns, exportPermitted: t.exportPermitted }))(crud[0].toolbar || {}), layout: 'layout' in crud[0].config, info: crud[0].config.info, pagingOff: crud[0].config.paging === false,
     priorities: Object.fromEntries(crud[0].config.columnDefs.filter(d => typeof d.targets === 'number').map(d => [d.targets, (d.className || '').indexOf('all') > -1 ? 'all' : (d.responsivePriority == null ? null : d.responsivePriority)])),
     paging: crud[0].config.paging, searching: crud[0].config.searching, columns: crud[0].config.columns.map(c => c.data).join(',') } : null;
   out.accountOptions = get('filterAccount').children.map(c => c.value + '=' + c.textContent);

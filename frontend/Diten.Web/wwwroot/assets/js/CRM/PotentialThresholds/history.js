@@ -6,8 +6,9 @@
  * its toolbar and its lookups stay inside that pane and never reach the thresholds list's buttons. The factory owns the
  * server wire (start · length · draw; the history has no search and no sort), the answer ({ items, total, filteredTotal }
  * → DataTables), the export (CSV / Excel = EVERY change, BL-452: the proxy's /history/export) and print / PDF (the same
- * export's CSV). Read only, as before: no selection, no actions, no filter bar, no Save View button — the toolbar is the
- * page length, the Action menu and the column visibility.
+ * export's CSV). Read only: no selection, no actions, no filter bar. Owner decision 2026-11-14: it HAS the standard Save
+ * View button (its column choice is kept under its own page key) — the toolbar is the page length, the Action menu, the
+ * column visibility and Save View; never a filter button (there is no filter bar) or Add New.
  *
  * window.PotentialThresholdsHistory.create({ tableEl, root, endpoint, cells, onNames(displayNames) }) → { reload(), table, ready }
  */
@@ -29,21 +30,15 @@ window.PotentialThresholdsHistory = (function () {
             ajax: { url: o.endpoint + '/thresholds/history', type: 'GET' },
             onResponse: (json) => { if (typeof o.onNames === 'function') { o.onNames((json && json.data && json.data.displayNames) || {}); } },
             export: { mode: 'server', url: o.endpoint + '/thresholds/history/export', fileName: 'potential-threshold-history' },
-            toolbar: { exportColumns: DATA_COLUMNS, colvisColumns: DATA_COLUMNS },
-            // its own page key: a saved view (none can be saved from this read-only table) never meets the thresholds list's
+            // the factory's standard toolbar without the filter button (no filter bar here) and without Add New
+            toolbar: { addNewText: '', exportColumns: DATA_COLUMNS, colvisColumns: DATA_COLUMNS, extraButtons: { filterBtn: null } },
+            // its own page key: this table's saved view never meets the thresholds list's
             savedView: { moduleKey: 'CRM', pageKey: 'PotentialThresholdsHistory', saveViewColumnIndexes: DATA_COLUMNS, defaultVisibleColumnIndexes: DATA_COLUMNS, baseOrder: [] },
             config: {
                 // the history has no search and no sort of its own (newest first, the CRM's order)
                 searching: false,
                 ordering: false,
                 order: [],
-                // read only: page length · the Action menu · column visibility — no filter button, no Save View, no Add New
-                buttons: window.DtDefaults.exportButtons('', {}, {}, {
-                    exportColumns: DATA_COLUMNS,
-                    colvisColumns: DATA_COLUMNS,
-                    serverExport: (format) => (list ? list.exportToServer(format) : null),
-                    controlledCopy: { rows: () => (list ? list.controlledCopyRows() : null), meta: () => ({ filters: [], search: '' }) }
-                }),
                 // the empty / no-match line is the shared DataTables wording (dt-defaults' _DataTableL10n), as on every list
                 columns: [
                     { data: 'at', name: 'control' },

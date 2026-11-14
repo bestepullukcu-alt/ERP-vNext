@@ -124,7 +124,9 @@ const tick = () => new Promise(r => setTimeout(r, 15));
   out.listPageKey = listOptions.savedView.pageKey;
   out.historyServerExport = !!historyOptions.export && historyOptions.export.mode === 'server'
     && historyOptions.export.url === '/CRM/PotentialThresholds/api/thresholds/history/export'
-    && typeof historyOptions.config.buttons.options.serverExport === 'function';
+    && !historyOptions.config.buttons;                       // the factory's own toolbar wires the server export
+  // owner decision 2026-11-14: the standard toolbar WITH Save View, without the filter button and Add New
+  out.historyToolbar = (t => ({ addNew: t.addNewText, noFilterButton: !!t.extraButtons && t.extraButtons.filterBtn === null, exportColumns: t.exportColumns, colvisColumns: t.colvisColumns, exportPermitted: t.exportPermitted }))(historyOptions.toolbar || {});
   out.rows = el('rows').innerHTML;
   out.historyRows = el('history').innerHTML;
   out.historyUrl = historyUrls[0];
