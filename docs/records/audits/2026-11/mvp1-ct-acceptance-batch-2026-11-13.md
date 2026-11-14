@@ -135,3 +135,14 @@ Ortam: ana checkout Web 5001 (dotnet watch), hat `73b632263` (`ct/line-ff-2026-1
   sonraki revizyonda hizalanır.
 - Kabul kapıları: Ali Q-1, Q-2, Q-3, Q-4, Q-13 (kod Q-1'i ISecretsProvider + IKeyEncryptionKeyProvider dikişiyle karşılıyor); CT Q-12
   domain-config Vault satırı.
+
+### MOD-0049-FU01 DL-1 — kapılar (2026-11-14)
+
+- CT kapıları kapandı (`28e2e9f2e`): RECORD-CODE-ALLOCATE 1.1.0 (BPT), BUSINESS-PARTNER-READ 1.0.0 FROZEN, Gateway iki MDM rotası
+  (Gateway 384/384, MDM AC01 12/12 donmuş dosyayı okuyor, Platform RecordCode 400/400).
+- A-5 (dev, bu bilgisayar): yalnız bu PC'de geçerli test kimlik bilgisi üretildi (oturum scratchpad'i, repoda ve sohbette yok); Platform
+  `TrustedRecordCodeCredential:Mdm` (DITENMDMSERVICE, TRUSTED_RECORD_CODE_ALLOCATE, BNK/BAC/AGR/BPT) ve MDM `RecordCodeAllocator:*` ortam
+  değişkeniyle verildi; Platform / MDM / Gateway yeniden başlatıldı (2026-11-14 08:25–08:28). Canlı ortam için sahip (Beste) yapacak.
+- **CT kararı — AC-15 canlı kanıt DL-2 kabulüne taşındı:** Web jetonu tarayıcıya vermiyor (HttpOnly) ve modülün DL-1'de ekranı / Web
+  vekili yok; kullanıcı adına Gateway yolu DL-2 ile açılır. Ayrıca A-2 (rol izni) ve A-3 (kiracı planı, DL-2 sonrası) gerekir. DL-1 kodu
+  ve sabotajları tam; DL-1 DL-2 ile birlikte ACCEPTED olur.
