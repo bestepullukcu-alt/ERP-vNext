@@ -1,0 +1,50 @@
+using System.Globalization;
+using System.Resources;
+
+namespace Diten.InventoryService.Application.Features.ThirdPartyLogistics.Services;
+
+/// <summary>
+/// MOD-0179's user-facing texts in the seven tenant languages (pack §1, §3 "Dil", M-7): the HTTP error messages, from
+/// <c>Resources/ThirdPartyText.{lang}.resx</c>. The language comes from the request's <c>Accept-Language</c>; an unknown or missing
+/// language is English. No text is hard-coded in a handler — a handler names a code.
+/// </summary>
+public static class ThirdPartyText
+{
+    public const string Default = "en";
+
+    public static readonly IReadOnlyList<string> Languages = ["en", "tr", "fr", "es", "zh", "ar", "ru"];
+
+    private static readonly ResourceManager Resources =
+        new("Diten.InventoryService.Application.Features.ThirdPartyLogistics.Resources.ThirdPartyText", typeof(ThirdPartyText).Assembly);
+
+    /// <summary>The first language tag of an <c>Accept-Language</c> value, by its primary subtag; anything else → English.</summary>
+    public static string Normal(string? acceptLanguage)
+    {
+        if (string.IsNullOrWhiteSpace(acceptLanguage)) return Default;
+        var first = acceptLanguage.Split(',')[0].Split(';')[0].Trim();
+        var primary = first.Split('-', '_')[0].ToLowerInvariant();
+        return Languages.Contains(primary, StringComparer.Ordinal) ? primary : Default;
+    }
+
+    /// <summary>The text of <paramref name="key"/> in <paramref name="language"/>; null when the key does not exist in that language.</summary>
+    public static string? Find(string language, string key)
+    {
+        try
+        {
+            return Resources.GetString(key, CultureInfo.GetCultureInfo(language));
+        }
+        catch (MissingManifestResourceException)
+        {
+            return null;
+        }
+    }
+
+    /// <summary>The text in the language, falling back to English and then to the key itself; arguments are formatted invariantly.</summary>
+    public static string Of(string language, string key, params object?[] args)
+    {
+        var text = Find(language, key) ?? Find(Default, key) ?? key;
+        return args.Length == 0 ? text : string.Format(CultureInfo.InvariantCulture, text, args);
+    }
+
+    public static string ErrorKey(string code) => "Error." + code;
+}

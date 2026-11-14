@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Error.VALIDATION_FAILED" xml:space="preserve"><value>الطلب غير صالح: {0}</value></data>
+  <data name="Error.IDEMPOTENCY_KEY_REUSED" xml:space="preserve"><value>تم استخدام مفتاح عدم التكرار هذا من قبل مع طلب مختلف.</value></data>
+  <data name="Error.TPL_NOT_FOUND" xml:space="preserve"><value>السجل غير موجود.</value></data>
+  <data name="Error.TPL_CONFLICT" xml:space="preserve"><value>تم تغيير السجل من قبل شخص آخر. أعد التحميل وحاول مرة أخرى.</value></data>
+  <data name="Error.TPL_INVALID_STATE" xml:space="preserve"><value>حالة السجل لا تسمح بهذا الإجراء.</value></data>
+  <data name="Error.TPL_PARTNER_ALREADY_LINKED" xml:space="preserve"><value>شريك الأعمال هذا مرتبط بالفعل كشريك لوجستي خارجي.</value></data>
+  <data name="Error.TPL_WAREHOUSE_TAKEN" xml:space="preserve"><value>المستودع مرتبط بالفعل بشريك لوجستي خارجي نشط آخر.</value></data>
+  <data name="Error.TPL_CHANNEL_NAME_TAKEN" xml:space="preserve"><value>لدى الشريك قناة بهذا الاسم بالفعل.</value></data>
+  <data name="Error.TPL_MAPPING_TAKEN" xml:space="preserve"><value>يوجد ربط نشط يستخدم قيمة الشريك هذه أو هذا المرجع بالفعل.</value></data>
+  <data name="Error.TPL_PARTNER_NOT_3PL" xml:space="preserve"><value>شريك الأعمال غير نشط أو ليس لديه دور الشريك اللوجستي الخارجي.</value></data>
+  <data name="Error.TPL_WAREHOUSE_NOT_EXTERNAL" xml:space="preserve"><value>المستودع ليس مستودعاً لهذه الشركة يُدار خارجياً.</value></data>
+  <data name="Error.TPL_WAREHOUSE_STOCK_LOCATION" xml:space="preserve"><value>يجب أن يحتوي المستودع على موقع تخزين نشط واحد بالضبط.</value></data>
+  <data name="Error.TPL_CHANNEL_TYPE_NOT_ENABLED" xml:space="preserve"><value>نوع القناة هذا غير متاح في هذا الإصدار.</value></data>
+  <data name="Error.TPL_MAPPING_REF_UNKNOWN" xml:space="preserve"><value>لم يتم العثور على المنتج أو المستودع أو حالة المخزون المرتبطة.</value></data>
+  <data name="Error.TPL_MDM_UNAVAILABLE" xml:space="preserve"><value>تعذر الوصول إلى البيانات الرئيسية لشريك الأعمال. حاول مرة أخرى لاحقاً.</value></data>
+  <data name="Error.TPL_INVENTORY_UNAVAILABLE" xml:space="preserve"><value>تعذر الوصول إلى بيانات المخزون. لم يتم حفظ أي شيء. حاول مرة أخرى لاحقاً.</value></data>
+</root>

@@ -1285,6 +1285,9 @@
   <data name="Nav.Module.BARCODERFID" xml:space="preserve">
     <value>条码 / RFID</value>
   </data>
+  <data name="Nav.Module.THIRDPARTYLOGISTICS" xml:space="preserve">
+    <value>第三方物流集成</value>
+  </data>
   <data name="Perm.Entity.BARCODEDEVICES" xml:space="preserve">
     <value>扫描设备</value>
   </data>

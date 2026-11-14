@@ -1285,6 +1285,9 @@
   <data name="Nav.Module.BARCODERFID" xml:space="preserve">
     <value>Штрихкод / RFID</value>
   </data>
+  <data name="Nav.Module.THIRDPARTYLOGISTICS" xml:space="preserve">
+    <value>Интеграция 3PL</value>
+  </data>
   <data name="Perm.Entity.BARCODEDEVICES" xml:space="preserve">
     <value>Устройства сканирования</value>
   </data>

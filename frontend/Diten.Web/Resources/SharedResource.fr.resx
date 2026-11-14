@@ -1286,6 +1286,9 @@
   <data name="Nav.Module.BARCODERFID" xml:space="preserve">
     <value>Code-barres / RFID</value>
   </data>
+  <data name="Nav.Module.THIRDPARTYLOGISTICS" xml:space="preserve">
+    <value>Intégration 3PL</value>
+  </data>
   <data name="Perm.Entity.BARCODEDEVICES" xml:space="preserve">
     <value>Appareils de lecture</value>
   </data>

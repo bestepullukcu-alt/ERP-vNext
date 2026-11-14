@@ -61,7 +61,11 @@ public sealed class CentralAuditDeclarationTests
         // port through OutboundShipmentRepository.InTransactionAsync: the callback count below is unchanged.
         // 136 after MOD-0180 DL-2 switch-off (pack §24 DL-2 seam "X-10 (ReleasePendingOrdersCommand +1)"): ReleasePendingOrders — 9 of 0180's 12;
         // measured 135 at ca35eb21c. It writes through WaveRepository.InTransactionAsync: the callback count below is unchanged.
-        Assert.Equal(136, WriteCommands.Length);
+        // 148 after MOD-0179 DL-1 (pack §5.1 X-6 (a) "dilim başı + DL-1 +12"; XMC-001, Beste 2026-11-14): CreateThirdPartyPartner,
+        // UpdateThirdPartyPartner, SuspendThirdPartyPartner, ActivateThirdPartyPartner, UpdateThirdPartyThresholds, CreateThirdPartyChannel,
+        // UpdateThirdPartyChannel, CloseThirdPartyChannel, OpenThirdPartyChannel, CreateThirdPartyMapping, UpdateThirdPartyMapping,
+        // DeactivateThirdPartyMapping — 12 of 0179's 26; measured 136 at 60379b0c1. All write through ThirdPartyTransactions.InTransactionAsync.
+        Assert.Equal(148, WriteCommands.Length);
         Assert.Empty(WriteCommands.Where(t => !typeof(ICentralAuditDeclaration).IsAssignableFrom(t)).Select(t => t.Name));
     }
 
@@ -78,7 +82,8 @@ public sealed class CentralAuditDeclarationTests
             new PutawayPickingPackingManifestProvider(), // MOD-0178 (pack §14.4)
             new Diten.InventoryService.Api.CycleCounting.CycleCountingManifestProvider(), // MOD-0181 (pack §14, XMC-001)
             new Diten.InventoryService.Api.WavePlanning.WavePlanningManifestProvider(), // MOD-0180 (pack §14, XMC-001 X-10)
-            new Diten.InventoryService.Api.Barcode.BarcodeRfidManifestProvider() // MOD-0182 (pack §14, XMC-001 X-6)
+            new Diten.InventoryService.Api.Barcode.BarcodeRfidManifestProvider(), // MOD-0182 (pack §14, XMC-001 X-6)
+            new Diten.InventoryService.Api.ThirdPartyLogistics.ThirdPartyLogisticsManifestProvider() // MOD-0179 (pack §14, XMC-001 X-6)
         }.Select(p => p.GetManifest().ModuleCode).ToHashSet(StringComparer.Ordinal);
 
         foreach (var type in WriteCommands)
