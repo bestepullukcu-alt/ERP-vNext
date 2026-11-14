@@ -460,6 +460,12 @@ public static class DataSeeder
             // NO role — SuperAdmin included — receives it here or in any automatic path. Both Scope=Tenant.
             new("auth", "users", "lookup", "Lookup Users", "Permission to search active tenant users by name and read the account assertion (no email, no roles)", moduleOverride: "access-governance"),
             new("auth", "users.account-kind", "manage", "Manage Account Kind", "Permission to classify a tenant user account as Unknown, Human or Service (explicit grant only; never granted automatically)", moduleOverride: "access-governance"),
+            // MOD-0360-FU01 (DC-03, owner decisions D6 / SQ-6) — supplier actor bindings: who may act for which supplier in
+            // which legal entity. `manage` covers the three commands (bind, remove, correct the code); `read` is its own
+            // key (list, single, history, drift) so a read-only role can hold it alone. Both Scope=Tenant; the tenant Admin
+            // receives them through the access-governance breadth like the sibling auth.users keys.
+            new("auth", "supplier-bindings", "manage", "Manage Supplier Bindings", "Permission to bind a supplier's person to a supplier in a legal entity, remove the binding and correct its supplier code", moduleOverride: "access-governance"),
+            new("auth", "supplier-bindings", "read", "Read Supplier Bindings", "Permission to view supplier bindings and their access history", moduleOverride: "access-governance"),
 
             new("auth", "roles", "create", "Create Role", "Permission to create a new role", moduleOverride: "access-governance"),
             new("auth", "roles", "read", "Read Role", "Permission to view role lists", moduleOverride: "access-governance"),

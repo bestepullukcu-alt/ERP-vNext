@@ -35,7 +35,7 @@ public sealed class CreateUserCommandValidator : AbstractValidator<CreateUserCom
         RuleFor(x => x.AccountKind)
             .Must(value => SetAccountKindCommandValidator.IsDefinedKindName(value))
             .WithErrorCode(UserErrorCodes.AccountKindInvalid)
-            .WithMessage("AccountKind must be one of: " + string.Join(", ", Enum.GetNames<AccountKind>()) + ".")
+            .WithMessage("AccountKind must be one of: " + string.Join(", ", SetAccountKindCommandValidator.AssignableKindNames) + ".")
             .When(x => !string.IsNullOrWhiteSpace(x.AccountKind));
     }
 }
