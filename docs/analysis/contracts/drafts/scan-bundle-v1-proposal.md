@@ -14,10 +14,16 @@
 > `execution/domains/supply-chain-execution/work-packs/mvp5-wms/WP-0182-DL1-scan-core-backend.md`. Kararlar:
 > `docs/records/decisions/2026-11/mod0182-mod0365-owner-decisions-03.md` (Q-18 = eşleştirme kodu; Q-16 = yol b, CT).
 >
-> **Dilim durumu:** paket §3'teki **33 işlemin hepsi** burada. **§4.1 (DL-1, 16 işlem) bağlayıcı taslaktır** — kod bu tabloya karşı yazılır
+> **DL-2 eki (2026-11-14, CT):** `getSupervisorPinStatus` (`GET /barcode/supervisor-pin`) paket **r9**'a karşı eklendi (LF sha256
+> `6838d3973246347770f424dd7fc3d75b476dc19f0ea5b00a43cc9403eef0d05d`, onay satırı `execution/approvals/approvals.tsv:99` — onaylayan
+> Ali / `GMG-ERP`, commit `8042883fc`; paket §3, §4.3, §8.5, §12, §13, AC-37). DL-1'in 16 işlemi ve r7'ye karşı yazılmış metni **değişmedi**;
+> değişiklik notu §10'da. İş paketi: `execution/domains/supply-chain-execution/work-packs/mvp5-wms/WP-0182-DL2-web-screens-pin-status.md`.
+>
+> **Dilim durumu:** paket §3'teki **34 işlemin hepsi** burada (r8 / r9: DL-2 +1). **§4.1 (DL-1, 16 işlem) bağlayıcı taslaktır** — kod bu tabloya karşı yazılır
 > ve sözleşme testi (`INVT/Barcode/` altında; emsal `INVT/WavePlanning/WaveDraftContract.cs`) her `/api/warehouse/barcode/*` DL-1 cevabını §3
 > şemalarına karşı kapalı (bilinmeyen üye = kırmızı) doğrular (paket AC-1, S-1). **§4.2 (DL-4, DL-6, DL-7; 17 işlem)** paketin §3 / §8'inden
-> çıkarılmış **ön taslaktır**; her dilim kendi satırlarını ilk adımında bağlayıcı yapar (yalnız eklemeli). DL-3 ve DL-5 servis ucu eklemez;
+> çıkarılmış **ön taslaktır**; her dilim kendi satırlarını ilk adımında bağlayıcı yapar (yalnız eklemeli). **§4.3 (DL-2, 1 işlem) bağlayıcı
+> taslaktır** (paket r9 metninden; DL-2 sözleşme testi bu işlemi de kapalı şemayla doğrular — paket §17). DL-3 ve DL-5 servis ucu eklemez;
 > onların kablo ekleri §7'dedir (bilgi).
 
 ## 1. Rules
@@ -283,6 +289,24 @@
 ### 3.12 Sayfalar
 `{ items, total, page, pageSize, contractVersion }`, `pageSize ≤ 200`.
 
+### 3.13 `SupervisorPinStatus` (`getSupervisorPinStatus` cevabı — DL-2; paket r9 §8.5)
+```json
+{ "setAt": "date-time?", "expiresAt": "date-time?", "lockedUntil": "date-time?", "lastLockedUntil": "date-time?", "contractVersion": "v1" }
+```
+- **Kapalı anahtar listesi:** yalnız `setAt?`, `expiresAt?`, `lockedUntil?`, `lastLockedUntil?` (+ `contractVersion`). `pin`, `pinHash`, `salt`,
+  `iterations`, `failedAttempts`, `remainingAttempts`, `version` **yoktur** (paket §4.3, §8.5, AC-37 (c)). Sözleşme testi bilinmeyen üyeyi kırmızı sayar.
+- Kaynak yalnız **çağıranın kendi** kaydıdır: kiracı + şirket + JWT `UserId` (paket §8.5).
+- `setAt` / `expiresAt`: çağıranın `SupervisorPin` kaydı varsa — **süresi dolmuşsa da** (ekran "süresi doldu" gösterir).
+- `lockedUntil`: yalnız kayıttaki `LockedUntil` > şimdi iken; değeri `SupervisorPin.LockedUntil`'dir (AC-37 (a)).
+- `lastLockedUntil` (r9, F-1 — sahip kararı `222446efe`): **en son kurulan kilidin bitişi**, kilit sürse de bitse de. Kaynak: çağıranın en son
+  `LockSet` izinin `lockedUntil`'i (`ScanOverrideAttempt` — §3.6; süzgeç kiracı + şirket + `supervisorUserId` = JWT `UserId` + `result = LockSet`,
+  en yeni `at`). Değer, izdeki değer ile kayıttaki `SupervisorPin.LockedUntil`'in **büyüğüdür** — kilit sürerken `lastLockedUntil = lockedUntil`
+  (iz yazımı 503 ile düşmüş olsa bile, paket §8.5 iz kuralı). PIN yeniden belirlenince kayıttaki `LockedUntil` silinir; iz insert-only olduğu için
+  değer kalır. Hiç kilit kurulmadıysa üye yazılmaz. Başka sorumlunun kilidi ve başka şirketteki kendi kilidi dönmez.
+- **Kayıt yoksa** 200 ve dört üye de yok (`{ "contractVersion": "v1" }`; 404 değil — kişinin kendi durumudur).
+- Sır değildir: `lockedUntil` / `lastLockedUntil` değeri 423 `BARCODE_PIN_LOCKED` gövdesinde (`details.lockedUntil`) zaten verilir; sayaç, kalan
+  hak ya da deneyen bilgisi taşımaz.
+
 ## 4. Operations
 
 ### 4.1 DL-1 — bağlayıcı (16 işlem)
@@ -398,8 +422,25 @@ sayacı ve kilidi sıfırlar. Zayıf PIN (§2) → 400 `INVALID_REQUEST`.
 | `POST /barcode/trace/exports` | `createScanTraceExport` | `warehouse.barcode.trace.export` | 201 `ScanTraceExport` | DL-7 |
 | `GET /barcode/trace/exports/{exportId}/file` | `getScanTraceExportFile` | `warehouse.barcode.trace.export` | 200 PDF / CSV | DL-7 |
 
-**İşlem sayımı:** §4.1 16 + §4.2 17 = **33** (paket §3 uç listesiyle birebir). DL-2 (yalnız Web), DL-3 (0178 / 0181 içinde port), DL-5 ve
-DL-8 (yalnız test) servis ucu eklemez. `getRfidSweep` izni paket §14'te adsızdır — ön taslak `scans.create` yazar; DL-6'da kesinleşir.
+**İşlem sayımı:** §4.1 16 + §4.2 17 = **33** (paket r7 §3 uç listesiyle birebir). **2026-11-14 (paket r8 / r9):** + §4.3 DL-2 1 = **34**
+(paket r9 §3: DL-1 16, DL-2 1, DL-4 11, DL-6 2, DL-7 4). DL-3 (0178 / 0181 içinde port), DL-5 ve DL-8 (yalnız test) servis ucu eklemez; r7'nin
+"DL-2 yalnız Web" ifadesi r8 ile değişti. `getRfidSweep` izni paket §14'te adsızdır — ön taslak `scans.create` yazar; DL-6'da kesinleşir.
+
+### 4.3 DL-2 — bağlayıcı (1 işlem; paket r9 §3, §8.5)
+
+| Yöntem + yol | operationId | x-permission | Gövde / parametre | Başarı | x-error-codes |
+|---|---|---|---|---|---|
+| `GET /barcode/supervisor-pin` | `getSupervisorPinStatus` | `warehouse.barcode.scan-overrides.approve` | — (parametre yok; **başka kullanıcıyı seçen parametre yoktur**); cihaz başlığı yok, `Idempotency-Key` / `If-Match` yok | 200 `SupervisorPinStatus` (§3.13; kayıt yoksa dört üye de yok); `ETag` **yok** (paket §12: `version` döndürmez) | BARCODE_INVENTORY_UNAVAILABLE |
+
+**PIN durumu (`getSupervisorPinStatus`; paket §8.5, §13, AC-37):** sorgu `GetSupervisorPinStatusQuery` (paket §3, §10 — `Features/BarcodeScans/`).
+Uç `BarcodeScansController`'da, `POST /barcode/supervisor-pin` ile aynı yol (yöntem farklı) ve aynı izinle (`[HasPermission(BarcodePermissions.ScanOverridesApprove)]`);
+`scan-events.read` taşıyan ama `scan-overrides.approve` taşımayan kullanıcı 403 alır (AC-37 (d)). Web ucudur (`/Warehouse/SupervisorPin` sayfası
+son kullanma tarihini, süren kilidin bitişini ve son kilit zamanını bu uçtan gösterir — paket §8.14). Okumadır: merkezi kayıt ve idempotency kaydı
+**yazmaz** (AC-37 (e)); işlem açmaz. Hata durumları paket §8.15'e göre: izin yok → 403 (kural 15; gövde servis genelinin yetki cevabı); sorguda
+`tenantId` / `legalEntityId` → 400 `INVALID_REQUEST` ve şirket uyuşmazlığı → 403 `CROSS_LE_FORBIDDEN` (kural 2, scope middleware — servis geneli,
+§5.2); kayıt yokluğu hata değildir (404 yok); PIN kaydı ya da iz okunamazsa → 503 `BARCODE_INVENTORY_UNAVAILABLE` (§8.15 503 "bağımlılık erişilemez").
+Gateway: aynı `/api/warehouse/{everything}` rotası (`ocelot.json` değişmez); `Mod0178WarehouseRouteTests` uç sayısı DL-2'de +1 (paket X-12, sahip
+onaylı `222446efe`; dilim başında ölçülür).
 
 ## 5. Error codes
 
@@ -542,7 +583,8 @@ merkezi kayıt doğurmaz (yerel iz `ScanOverrideAttempt`). Kayıt PIN, anahtar, 
    Taslak `setSupervisorPin`'i `If-Match`'siz yazar (kişi yalnız kendi kaydını yazar; son yazım geçerli) — **üçüncü adlı muafiyet, CT kararı
    ister**. Bağlı konu: `/Warehouse/SupervisorPin` sayfasının (DL-2) son kullanma tarihi ve son kilit zamanı için bir okuma gerekir; paket §5.1
    X-12 "DL-1 bir GET eklerse sayı ölçümden gelir" der. WP DL-1'i 16 uçla sabitlediği için taslak bu GET'i **eklemez**; DL-2'nin ilk adımında
-   karar verilmeli (ör. `GET /barcode/supervisor-pin` → `{ setAt?, expiresAt?, lockedUntil? }`; Gateway sayısı +1).
+   karar verilmeli (ör. `GET /barcode/supervisor-pin` → `{ setAt?, expiresAt?, lockedUntil? }`; Gateway sayısı +1). **Bağlı konu kapandı
+   (2026-11-14):** paket r8 ucu DL-2'ye ekledi, r9 cevaba `lastLockedUntil?` ekledi — §3.13, §4.3, aşağıda "CT kararları 2026-11-14".
 3. **`VALIDATION_FAILED` ↔ `INVALID_REQUEST`:** paket §8.15 biçim hatasını `VALIDATION_FAILED` diye adlandırır; InventoryService'in bütün
    sözleşmeleri (INVENTORY, WMS-BUNDLE, WMS-COUNT-BUNDLE, WMS-WAVE-BUNDLE) ve istek okuyucuları `INVALID_REQUEST` kullanır, `VALIDATION_FAILED`
    kodu serviste yoktur. Taslak `INVALID_REQUEST` yazar. Paket adı isteniyorsa dondurmadan önce söylenmeli (servis genelinden ayrışır).
@@ -597,7 +639,7 @@ merkezi kayıt doğurmaz (yerel iz `ScanOverrideAttempt`). Kayıt PIN, anahtar, 
 - **`warehouseId` ↔ bağlam deposu uyuşmazlığı 404 `BARCODE_CONTEXT_NOT_FOUND` — CT yorumu:** paket §12 "bağlamın deposuyla aynı" der, durum kodunu
   yazmaz; uyuşmayan depo için bağlam kaydı yok sayılır.
 - **`SupervisorPin` okuma ucu yok** (son kullanma ve son kilit zamanı — paket §8.14): paket değişikliği ister (CT paket r8'i açacak); DL-2'yi etkiler,
-  DL-1'i bekletmez. Bu taslak ucu **eklemez**.
+  DL-1'i bekletmez. Bu taslak ucu **eklemez**. **(2026-11-14: kapandı — paket r8 / r9, §4.3.)**
 - **ZXing.Net — CT kararı B-4 = A:** `Diten.InventoryService.Api` (çizici `Api/Barcode/PairingQrRenderer.cs`, portu
   `Application/Features/Barcode/Ports/IPairingQrRenderer.cs`) — paket §5 lafzından sapma, emsal PDFsharp.
 
@@ -622,6 +664,17 @@ sayım girişinde `scanRef = scan-session:{sessionId}` gönderimini bekliyor.
   mobil satırı WMS-COUNT-BUNDLE'dan aldığı satır listesinde (lokasyon + SKU + lot) kendisi eşler. Mobil satır kimliğini cevapta isterse eklemeli bir üye
   (`resolved.lineId` — yalnız `Count`, miktar taşımadan) eklenebilir; kör sayım kuralını bozmaz (kimlik miktar değildir). **Karar CT / mobil ekip.**
 
+**CT kararları 2026-11-14 (MVP-5 WMS CT; paket r9 `6838d397…`, Ali onaylı; r9 incelemesi `docs/records/reviews/MOD-0182/2026-11-14-6838d397.md`):**
+- **Madde 2'nin bağlı konusu ve "SupervisorPin okuma ucu yok" ek bulgusu — kapandı:** `getSupervisorPinStatus` §4.3'te DL-2 işlemi olarak eklendi;
+  şema §3.13, paket r9 §8.5 metninden birebir. `setSupervisorPin`'in `If-Match` muafiyeti (madde 2 kararı) değişmez: okuma ucu `version` / `ETag`
+  döndürmez (paket §12).
+- **`lastLockedUntil` kuralı — paketten aynen:** iz (`LockSet`) ile kayıttaki `LockedUntil`'in büyüğü; hiç kilit yoksa üye yok. r9 incelemesinin F-1
+  bulgusu (düşük) "büyüğü" kuralını ölçen vaka olmadığını söyler; kural taslakta aynen kalır, ölçümü DL-2 iş paketinin **CT ek şartıdır**
+  (AC-37 (g) "kayıtta kilit var, iz yok" vakası + sabotaj S-37f-WP). Kablo şeklini değiştirmez.
+- **Parametre:** işlem sorgu parametresi tanımlamaz; cevap her durumda yalnız çağıranın kaydıdır (paket §13 "uç parametre almaz"; AC-37 (b) ölçer).
+- **Hata listesi:** `getBarcodeSettings` emsaliyle yalnız `BARCODE_INVENTORY_UNAVAILABLE`; 403 (izin), 400 / 403 scope middleware kodları servis
+  geneli (kural 2, 15; §5.2). Yeni hata kodu yok; §5.1 değişmedi.
+
 ## 10. Doğrulama kaydı (geliştirici oturumu, 2026-11-13)
 
 Bu dosya paket r7'ye (LF sha256 `9f8fcc33…ce1e7`) karşı yazıldı: §3 uç listesi (33 işlem; DL-1 16 = WP §2), §4.1–§4.4, §4.10, §4.11,
@@ -630,3 +683,12 @@ Bu dosya paket r7'ye (LF sha256 `9f8fcc33…ce1e7`) karşı yazıldı: §3 uç l
 yazılıdır. Dilim başı: `5591b1213` (`ct/line-ff-2026-11-13i`). **İkinci sürüm (CT incelemesi sonrası):** §9'daki CT kararları, sahip kararı
 (pano penceresi) ve ek bulgular işlendi; §4.1 hata listeleri, kural 6 / 14, §3.8, §3.9 güncellendi. Üretim kodu bu sürümle aynıdır: sözleşme testi
 (`INVT/Barcode/BarcodeDraftContract.cs` + `BarcodeArchitectureTests.AC1_*` + `BarcodeAccessTests.AC1_*`) 16 işlemi kapalı şemayla doğrular.
+
+**Değişiklik notu — üçüncü sürüm (DL-2 eki, CT 2026-11-14; kaynak paket r9 LF sha256 `6838d397…0d05d`, HEAD `8042883fc`):**
+- Eklendi: §3.13 `SupervisorPinStatus` şeması (kapalı liste `setAt?`, `expiresAt?`, `lockedUntil?`, `lastLockedUntil?` + `contractVersion`);
+  §4.3 DL-2 tablosu (`GET /barcode/supervisor-pin`, `getSupervisorPinStatus`, `warehouse.barcode.scan-overrides.approve`, kayıt yoksa 200 boş,
+  ETag yok, hata `BARCODE_INVENTORY_UNAVAILABLE`); §9 "CT kararları 2026-11-14".
+- Güncellendi: başlık (DL-2 eki ve dilim durumu 33 → 34), §4.2 işlem sayımı (34; "DL-2 yalnız Web" ifadesi r8 ile geçersiz), §9 madde 2 ve
+  "SupervisorPin okuma ucu yok" ek bulgusu "kapandı" notuyla.
+- Değişmedi: §4.1 DL-1 16 işlemi, §5 hata kodları, kurallar 1–17, DL-1 doğrulama kaydı. Üretim kodu bu sürümde **henüz** §4.3'ü uygulamaz —
+  uygulama ve sözleşme testinin genişletilmesi WP-0182-DL2'dedir. Dondurma ayrı CT adımıdır.
