@@ -268,3 +268,97 @@ describe("step 2 — CRM/VisitEvidenceFlags: the rep summary (client mode)", () 
     expect(repRequests(page).length).toBe(1);
   });
 });
+
+describe("step 3 — CRM/VisitEvidenceSettings: the change history and the rep roster (server mode, a root each)", () => {
+  const HISTORY = { data: { items: [{ at: "2026-10-11T09:00:00Z", scope: "tenant", scopeRef: null, by: "u2", field: "qrMode", oldValue: "off", newValue: "required" }], total: 1, filteredTotal: 1, displayNames: { u2: "Ayse Demir" } } };
+  const ROSTER = { data: { items: [{ resourceId: "rep-1", displayName: "Elif" }, { resourceId: "rep-2", displayName: "Mert" }], total: 26, filteredTotal: 26 } };
+  const mountSettings = async () => {
+    const page = await mountPage(
+      tableHtml("dt-ve-history", "datatables-ve-history", ["", "Date", "Scope", "Person", "Field", "Change"])
+        + tableHtml("dt-ve-reps", "datatables-ve-reps", ["", "Rep", "Scope", "Location", "Photo", "QR", "Device"]),
+      (url) => (url.includes("/roster") ? ROSTER : HISTORY));
+    page.run("wwwroot/assets/js/CRM/VisitEvidenceSettings/settings-tables.js");
+    const exported = [];
+    window.fetch = page.ctx.fetch = async (url) => { exported.push(String(url)); return { ok: true, status: 200, headers: { get: () => null }, blob: async () => ({}), text: async () => "a,b\n1,2" }; };
+    const state = { filter: { scope: "tenant" }, names: [] };
+    const history = window.VisitEvidenceSettingsTables.history({
+      tableEl: document.getElementById("dt-ve-history"),
+      endpoint: "/api",
+      onNames: (n) => state.names.push(n),
+      query: () => state.filter,
+      cells: { esc: (s) => String(s), when: (d) => "@" + d, person: (id) => "person:" + id, field: (f) => "field:" + f, change: (row) => row.oldValue + ">" + row.newValue, scope: (row) => "scope:" + row.scope }
+    });
+    const reps = window.VisitEvidenceSettingsTables.reps({
+      tableEl: document.getElementById("dt-ve-reps"),
+      endpoint: "/api",
+      cells: { rep: (row) => "rep:" + row.displayName, scope: () => "layers", value: (row, f) => f + ":" + row.resourceId, isNew: (f) => f === "qrMode" }
+    });
+    const historyList = await history.ready;
+    await reps.ready;
+    await until(() => document.querySelectorAll("#dt-ve-history tbody tr").length === 1 && document.querySelectorAll("#dt-ve-reps tbody tr").length === 2);
+    await tick();
+    const of = (part) => page.requests.filter((u) => u.includes(part));
+    return { page, history, reps, historyList, state, exported, of };
+  };
+
+  test("the wire of both tables: the scope filter and the list contract, the search asks the CRM, a new scope starts a new query", async () => {
+    const { history, reps, state, of } = await mountSettings();
+    expect(of("/policy/history?")).toEqual(["/api/policy/history?scope=tenant&start=0&length=10&draw=1", "/api/policy/history?scope=tenant&start=0&length=10&draw=2"]);
+    expect(of("/roster")).toEqual(["/api/policy/reps/roster?start=0&length=10&draw=1", "/api/policy/reps/roster?start=0&length=10&draw=2"]);
+    expect(state.names.at(-1)).toEqual({ u2: "Ayse Demir" });
+    expect([...document.querySelectorAll("#dt-ve-history tbody tr td")].map((td) => td.textContent)).toEqual(["", "@2026-10-11T09:00:00Z", "scope:tenant", "person:u2", "field:qrMode", "off>required"]);
+    expect([...document.querySelectorAll("#dt-ve-reps tbody tr:first-child td")].map((td) => td.textContent)).toEqual(["", "rep:Elif", "layers", "locationMode:rep-1", "photoMode:rep-1", "qrMode:rep-1", "antiFraudMode:rep-1"]);
+    expect(document.querySelector("#dt-ve-reps tbody tr td:nth-child(6)").classList.contains("ve-col-new")).toBe(true);
+
+    // the roster's search box asks the CRM
+    reps.table.search("elif").draw();
+    await until(() => of("/roster").length === 3);
+    expect(of("/roster").at(-1)).toBe("/api/policy/reps/roster?start=0&length=10&search=elif&draw=3");
+
+    // a plain reload keeps the query; a changed scope filter is a new one
+    history.reload();
+    await until(() => of("/policy/history?").length === 3);
+    expect(of("/policy/history?").at(-1)).toBe("/api/policy/history?scope=tenant&start=0&length=10&draw=3");
+    state.filter = { scope: "team", scopeRef: "t1" };
+    history.reload();
+    await until(() => of("/policy/history?").length === 4);
+    expect(of("/policy/history?").at(-1)).toBe("/api/policy/history?scope=team&scopeRef=t1&start=0&length=10&draw=4");
+    state.filter = {};
+    history.reload();
+    await until(() => of("/policy/history?").length === 5);
+    expect(of("/policy/history?").at(-1)).toBe("/api/policy/history?start=0&length=10&draw=5");
+  });
+
+  test("the history's export is the factory's and follows the scope filter; the roster has no file export", async () => {
+    const { history, historyList, state, exported, page } = await mountSettings();
+    await historyList.exportToServer("csv");
+    expect(exported.at(-1)).toBe("/api/policy/history/export?scope=tenant&format=csv&columns=at%2Cscope%2Cby%2Cfield%2CnewValue");
+    state.filter = { scope: "team", scopeRef: "t1" };
+    history.reload();
+    await tick();
+    await historyList.exportToServer("xlsx");
+    expect(exported.at(-1)).toBe("/api/policy/history/export?scope=team&scopeRef=t1&format=xlsx&columns=at%2Cscope%2Cby%2Cfield%2CnewValue");
+    expect(page.personalization.loads).toEqual(["Test/Primary", "CRM/VisitEvidenceSettingsHistory", "CRM/VisitEvidenceSettingsReps"]);
+  });
+
+  test("each table's toolbar is read-only and its own; nothing reaches the primary list or the other table", async () => {
+    const { page, history, reps, of } = await mountSettings();
+    expectReadOnlyAndApart(page);
+    const historyCard = document.getElementById("dt-ve-history").closest(".card");
+    const repsCard = document.getElementById("dt-ve-reps").closest(".card");
+    expect(historyCard.querySelectorAll(".dt-buttons").length).toBeGreaterThan(0);
+    expect(repsCard.querySelectorAll(".dt-buttons").length).toBeGreaterThan(0);
+    expect(historyCard.querySelector(".dt-search")).toBeNull();          // the history has no search
+    expect(repsCard.querySelector(".dt-search")).not.toBeNull();         // the roster has its own
+    history.table.column(2).visible(false);
+    reps.table.column(3).visible(false);
+    await tick();
+    expect(page.primarySaveHidden()).toBe(true);
+    const before = [of("/policy/history?").length, of("/roster").length];
+    page.primaryPane.querySelector("#filterKind").value = "y";
+    page.primaryPane.querySelector("#btnFilterApply").click();
+    await tick();
+    expect(page.primaryNames()).toEqual(["Beta"]);
+    expect([of("/policy/history?").length, of("/roster").length]).toEqual(before);
+  });
+});

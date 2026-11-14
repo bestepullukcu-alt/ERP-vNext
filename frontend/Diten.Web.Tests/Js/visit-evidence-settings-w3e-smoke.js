@@ -82,7 +82,9 @@ global.fetch = (url, o) => {
 const shown = [];
 global.window = { document: global.document, location: { search: '' }, showToast: () => {},
   bootstrap: { Modal: { getOrCreateInstance: m => ({ show() { shown.push(m.id); }, hide() {} }) }, Offcanvas: { getOrCreateInstance: m => ({ show() { shown.push(m.id); }, hide() {} }) } } };
-// W3E-E4R2-FIX-d — the REAL factory (its wire pieces); the table builder becomes a fake that draws through the proxy
+// W3E-E4R2-FIX-d — the REAL factory (its wire pieces); the list builder becomes a fake that draws through the proxy.
+// SYNC S1B (step 3): the two tables are createList calls (server mode, each with its own root) — the fake draws them
+// through the factory's REAL server wire pieces (toServerQuery / toDataTablesResponse), as the factory itself does.
 require(dir + '/../diten-datatable.js');
 const real = global.window.DitenDataTable;
 const tables = {};
@@ -93,20 +95,30 @@ const renderRows = (config, rows) => rows.map(row => '<tr>' + config.columns.map
 }).join('') + '</tr>').join('');
 async function draw(t, start, length, search) {
   const o = t.options;
-  const query = o.ajax.data({ draw: t.urls.length + 1, start, length, search: { value: search || '' }, order: [], columns: o.config.columns.map(c => ({ data: c.data, orderable: false })) });
-  const url = o.ajax.url + '?' + query;
+  const drawNo = t.urls.length + 1;
+  const query = real.toServerQuery({ draw: drawNo, start, length, search: { value: search || '' }, order: [], columns: o.config.columns.map(c => ({ data: c.data, orderable: false })) }, [], {});
+  const url = o.ajax.url + (o.ajax.url.indexOf('?') === -1 ? '?' : '&') + query;
   t.urls.push(url);
   const r = await fetch(url, { method: 'GET' });
-  const json = JSON.parse(o.ajax.dataFilter.call({ url: url }, await r.text()));
+  const answer = JSON.parse(await r.text());
+  if (typeof o.onResponse === 'function') { o.onResponse(answer); }
+  const json = real.toDataTablesResponse(answer, drawNo);
   t.last = { html: renderRows(o.config, json.data.map(x => x)), draw: json.draw, recordsTotal: json.recordsTotal, recordsFiltered: json.recordsFiltered, rows: json.data.length };
   return t.last;
 }
 global.window.DitenDataTable = Object.assign({}, real, {
-  createCrudTable: o => {
+  createList: async o => {
     const t = tables[o.tableEl.id] = { options: o, urls: [], adjusted: 0, last: null };
     t.drawn = draw(t, 0, 10, '');
-    return { ajax: { reload: () => { t.drawn = draw(t, 0, 10, ''); } }, columns: Object.assign(() => ({ indexes: () => ({ toArray: () => [] }) }), { adjust: () => { t.adjusted++; } }) };
-  }
+    return {
+      dt: {
+        ajax: { reload: () => { t.drawn = draw(t, 0, 10, ''); }, url: u => ({ load: () => { o.ajax.url = u; t.drawn = draw(t, 0, 10, ''); } }) },
+        columns: Object.assign(() => ({ indexes: () => ({ toArray: () => [] }) }), { adjust: () => { t.adjusted++; } })
+      },
+      exportToServer: () => null, controlledCopyRows: () => null
+    };
+  },
+  createCrudTable: () => { throw new Error('createCrudTable is not used by this page any more (SYNC S1B step 3)'); }
 });
 global.window.DtDefaults = { exportButtons: (addNew, attr, extra, options) => ({ options }) };
 require(dir + '/VisitPlanning/format.js');
@@ -147,7 +159,8 @@ const target = map => ({ closest: q => (map[q] ? Object.assign({ disabled: !!map
     await reps.drawn;
     out.reps = reps.last.html;
     out.repsFirst = { url: reps.urls[0], draw: reps.last.draw, total: reps.last.recordsTotal, filtered: reps.last.recordsFiltered, rows: reps.last.rows };
-    out.repsDataMode = reps.options.dataMode; out.repsServerSide = reps.options.config.serverSide; out.repsSearching = reps.options.config.searching;
+    out.repsDataMode = reps.options.dataMode; out.repsServerSide = reps.options.dataMode === 'server'; out.repsSearching = reps.options.config.searching;
+    out.repsPageKey = reps.options.savedView.pageKey; out.repsOwnButtons = !!reps.options.config.buttons;
     out.repsExportPermitted = reps.options.config.buttons.options.exportPermitted;
     const p3 = await draw(reps, 20, 10, '');
     out.repsPage3 = { url: reps.urls[reps.urls.length - 1], rows: p3.rows, total: p3.recordsTotal, html: p3.html };
@@ -162,7 +175,9 @@ const target = map => ({ closest: q => (map[q] ? Object.assign({ disabled: !!map
     await hist.drawn;
     out.history = hist.last.html;
     out.historyFirst = { url: hist.urls[0], draw: hist.last.draw, total: hist.last.recordsTotal };
-    out.historyDataMode = hist.options.dataMode; out.historyServerSide = hist.options.config.serverSide; out.historySearching = hist.options.config.searching;
+    out.historyDataMode = hist.options.dataMode; out.historyServerSide = hist.options.dataMode === 'server'; out.historySearching = hist.options.config.searching;
+    out.historyPageKey = hist.options.savedView.pageKey; out.historyOwnButtons = !!hist.options.config.buttons;
+    out.historyExport = hist.options.export ? hist.options.export.mode + ' ' + hist.options.export.url : null;
     out.historyAdjusted = hist.adjusted;
   }
   // back to the form, then the outer tabs: coming back to settings measures the pane's table again

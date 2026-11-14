@@ -91,15 +91,20 @@ public sealed partial class VisitEvidenceFlagsWebTests
         Assert.DoesNotContain("ve-history-rows", view);
         Assert.Contains("<partial name=\"~/Views/CRM/VisitEvidenceSettings/_RepsTable.cshtml\" />", view);
 
-        // FIX-c's method: the factory's table builder + its OWN wire pieces; the shared file untouched; FU-DT-SKELETON-ID
+        // SYNC S1B (step 3): both tables are the list component too — createList, each with ITS OWN root; the factory owns the
+        // wire and the export (no copy of them in the page), the legacy builder is gone; FU-DT-SKELETON-ID stays
         var tables = VeScript("settings-tables.js");
-        Assert.Contains("D.createCrudTable({", tables);
-        Assert.Contains("D.toServerQuery(request, [], {})", tables);
-        Assert.Contains("D.toDataTablesResponse(json, drawOf(this, lastDraw))", tables);
-        Assert.Contains("D.toExportQuery({}, [], {}, format, keys)", tables);
-        Assert.DoesNotContain(".createList(", tables);                                       // the page's one createList is the exceptions list
+        Assert.DoesNotContain("createCrudTable(", tables);
+        Assert.Equal(2, Regex.Matches(tables, @"root: rootOf\(o\),").Count);                     // one root per table (the table's card)
+        Assert.Contains("o.tableEl.closest('.card')", tables);
+        Assert.DoesNotContain("toServerQuery", tables);                                          // the wire is the factory's
+        Assert.DoesNotContain("toDataTablesResponse", tables);
+        Assert.DoesNotContain("toExportQuery", tables);
+        Assert.Contains("export: exportSpec,", tables);                                          // the history's server export (BL-452) through the factory
+        Assert.Contains("pageKey: 'VisitEvidenceSettingsHistory'", tables);                      // three lists on the page, three page keys
+        Assert.Contains("pageKey: 'VisitEvidenceSettingsReps'", tables);
         Assert.Contains("card.querySelector('[data-table-skeleton]')", tables);
-        Assert.Equal(2, Regex.Matches(tables, @"dropOwnSkeleton\(o\.tableEl\);\n\s*dt = D\.createCrudTable").Count);
+        Assert.Equal(2, Regex.Matches(tables, @"dropOwnSkeleton\(o\.tableEl\);\n\s*const ready = D\.createList\(").Count);
         Assert.DoesNotContain("VisitEvidenceSettings", File.ReadAllText(Path.Combine(WebRoot(), "wwwroot", "assets", "js", "diten-datatable.js")));
     }
 
@@ -120,11 +125,16 @@ public sealed partial class VisitEvidenceFlagsWebTests
         Assert.Equal("server", s.GetProperty("historyDataMode").GetString());
         Assert.True(s.GetProperty("historyServerSide").GetBoolean());
         Assert.False(s.GetProperty("historySearching").GetBoolean());
+        // SYNC S1B (step 3): their own page keys, their own (read-only) toolbars, the history's server export
+        Assert.Equal(("VisitEvidenceSettingsReps", "VisitEvidenceSettingsHistory"), (s.GetProperty("repsPageKey").GetString(), s.GetProperty("historyPageKey").GetString()));
+        Assert.True(s.GetProperty("repsOwnButtons").GetBoolean() && s.GetProperty("historyOwnButtons").GetBoolean());
+        Assert.StartsWith("server /api/policy/history/export", s.GetProperty("historyExport").GetString());   // + the scope filter of the moment, when one is chosen
 
         // the wire: the list contract (start · length · draw), the answer's draw kept
         Assert.Equal("/api/policy/reps/roster?start=0&length=10&draw=1", s.GetProperty("repsFirst").GetProperty("url").GetString());
         Assert.Equal(1, s.GetProperty("repsFirst").GetProperty("draw").GetInt32());
-        Assert.Equal("/api/policy/history?start=0&length=10&draw=1", s.GetProperty("historyFirst").GetProperty("url").GetString());
+        // SYNC S1B (step 3): the scope filter of the moment (the tenant, by default — WP-VW-W3L) is ON the wire, before the list contract
+        Assert.Equal("/api/policy/history?scope=tenant&start=0&length=10&draw=1", s.GetProperty("historyFirst").GetProperty("url").GetString());
         Assert.Equal(3, s.GetProperty("historyFirst").GetProperty("total").GetInt32());
 
         // diten:tab-change: each pane's table measured when it shows, again when the settings tab comes back

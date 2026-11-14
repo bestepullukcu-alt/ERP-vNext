@@ -228,4 +228,4 @@ describe("no page hands a root today except a page with a second list", () => {
 });
 
 /** The pages whose SECOND list stands on createList with its own root (SYNC S1B steps 1–3). Grows only with such a page. */
-const ROOTED_CALLERS = ["CRM/PotentialThresholds/history.js", "CRM/PotentialThresholds/index.js", "CRM/VisitEvidenceFlags/index.js", "CRM/VisitEvidenceFlags/rep-summary.js"];
+const ROOTED_CALLERS = ["CRM/PotentialThresholds/history.js", "CRM/PotentialThresholds/index.js", "CRM/VisitEvidenceFlags/index.js", "CRM/VisitEvidenceFlags/rep-summary.js", "CRM/VisitEvidenceSettings/settings-tables.js"];

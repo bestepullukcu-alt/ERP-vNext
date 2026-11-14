@@ -2,35 +2,27 @@
  * WP-VW-W3E · the visit evidence settings — W3E-E4R2-FIX-d (U-7, K-STD): the settings tab's CHANGE HISTORY and REP ROSTER,
  * the page's second and third tables.
  *
- * data_mode: server — the CRM pages both (the history newest first; the roster by name, then id). The factory allows ONE
- * createList per page (the exceptions list is it, index.js), so these tables stand on the factory's own table builder
- * (createCrudTable → DtDefaults: the shared card, the standard toolbar — page length · search · the Action menu · column
- * visibility —, the info line and the paging) and carry the server mode with the factory's OWN wire pieces (FIX-c's
- * method, FU-DT-MULTI-LIST), never a copy of them:
- *   the request  — DitenDataTable.toServerQuery (start · length · search · draw; no sort: both keep the CRM's order),
- *   the answer   — DitenDataTable.toDataTablesResponse ({ items, total, filteredTotal } → DataTables, the draw of the request),
- *   the export   — the history only: DitenDataTable.toExportQuery + the proxy's /policy/history/export (EVERY change,
- *                  BL-452); print / PDF read the same CSV through DitenDataTable.parseCsv.
+ * data_mode: server — the CRM pages both (the history newest first; the roster by name, then id). SYNC S1B (CT decision
+ * 2026-11-14, step 3): both are the SHARED LIST COMPONENT too — DitenDataTable.createList, each with ITS OWN `root` (the
+ * table's card), so a table's toolbar and lookups stay inside its card and never reach the exceptions list's buttons
+ * (index.js) or each other's. The factory owns the server wire (start · length · search · draw; no sort: both keep the
+ * CRM's order), the answer ({ items, total, filteredTotal } → DataTables) and — the history only — the export (EVERY
+ * change, BL-452: the proxy's /policy/history/export; print / PDF read the same CSV).
  * The rep roster has no file export (its cells are the page's rule over the policy + the exception list: a file would need
- * a server twin of that rule — K13), only the column choice. Read only: no selection, no actions, no filter bar, no Save View.
+ * a server twin of that rule — K13), only the column choice. Read only, as before: no selection, no actions, no filter
+ * bar, no Save View button — the toolbar is the page length, the search (roster), the Action menu and column visibility.
  *
  * FU-DT-SKELETON-ID — every DtDefaults table removes the FIRST shaped placeholder of the document when it is ready; these
  * tables sit before the exceptions list, so each one removes ITS OWN placeholder when it is built (it is built when its
  * pane is first shown) and the shared rule is left with the exceptions list's own.
  *
- * window.VisitEvidenceSettingsTables.history({ tableEl, endpoint, cells, onNames, query }) → { reload(), table }
+ * window.VisitEvidenceSettingsTables.history({ tableEl, root, endpoint, cells, onNames, query }) → { reload(), table, ready }
  *   (WP-VW-W3L: query() → the scope filter { scope, scopeRef } of every read and of the export)
- * window.VisitEvidenceSettingsTables.reps({ tableEl, endpoint, cells })              → { reload(), redraw(), table }
+ * window.VisitEvidenceSettingsTables.reps({ tableEl, root, endpoint, cells })              → { reload(), redraw(), table, ready }
  */
 'use strict';
 
 window.VisitEvidenceSettingsTables = (function () {
-    // jQuery has appended the query to the GET url when dataFilter runs: the answer keeps ITS request's draw
-    const drawOf = (settings, fallback) => {
-        const m = /[?&]draw=(\d+)/.exec(String((settings && settings.url) || ''));
-        return m ? Number(m[1]) : fallback;
-    };
-
     /** FU-DT-SKELETON-ID — the table's own shaped placeholder goes when the table is built (never another list's). */
     const dropOwnSkeleton = (tableEl) => {
         const card = tableEl && tableEl.closest ? tableEl.closest('.card') : null;
@@ -38,24 +30,13 @@ window.VisitEvidenceSettingsTables = (function () {
         if (own) { own.remove(); }
     };
 
-    /** The server-mode ajax of a second table: the factory's request / answer pieces, the list contract of the proxy. */
-    const serverAjax = (url, onJson, extraQuery) => {
-        const D = window.DitenDataTable;
-        let lastDraw = 0;
-        return {
-            url: url,
-            type: 'GET',
-            headers: D.getAuthHeaders(),
-            // WP-VW-W3L — the history's scope filter rides on the same request (the proxy's ?scope=&scopeRef=)
-            data: (request) => { lastDraw = Number(request && request.draw) || lastDraw; return Object.assign(D.toServerQuery(request, [], {}), typeof extraQuery === 'function' ? extraQuery() : {}); },
-            dataSrc: 'data',
-            dataFilter: function (raw) {
-                let json;
-                try { json = typeof raw === 'string' ? JSON.parse(raw) : raw; } catch (e) { return raw; }
-                if (typeof onJson === 'function') { onJson(json); }
-                return JSON.stringify(D.toDataTablesResponse(json, drawOf(this, lastDraw)));
-            }
-        };
+    /** The table's own scope for the list component: the root the page hands, else the card that holds the table. */
+    const rootOf = (o) => o.root || (o.tableEl && o.tableEl.closest ? o.tableEl.closest('.card') : null) || undefined;
+
+    /** The table is measured once it stands (it is built when its pane first shows). */
+    const measured = (handle) => {
+        try { handle.dt.columns.adjust(); handle.dt.responsive?.recalc?.(); } catch (e) { /* not drawn yet: nothing to measure */ }
+        return handle;
     };
 
     function history(options) {
@@ -64,66 +45,29 @@ window.VisitEvidenceSettingsTables = (function () {
         const D = window.DitenDataTable;
         // 0 = the responsive control · date 1 · scope 2 (WP-VW-W3L) · person 3 · field 4 · change 5
         const DATA_COLUMNS = [1, 2, 3, 4, 5];
-        const EXPORT_KEYS = ['at', 'scope', 'by', 'field', 'newValue'];
-        const scopeQuery = () => (typeof o.query === 'function' ? o.query() || {} : {});
-        let dt = null;
-
-        const exportUrl = (format) => {
-            const keys = [];
-            if (dt) {
-                dt.columns(':visible').indexes().toArray().forEach((i) => {
-                    const key = dt.column(i).dataSrc();
-                    if (EXPORT_KEYS.indexOf(key) > -1 && keys.indexOf(key) === -1) { keys.push(key); }
-                });
-            }
-            const scope = new URLSearchParams(scopeQuery()).toString();
-            return o.endpoint + '/policy/history/export?' + D.toExportQuery({}, [], {}, format, keys) + (scope ? '&' + scope : '');
+        // WP-VW-W3L — the history's scope filter rides on every read and on the export (the proxy's ?scope=&scopeRef=)
+        const scopeSuffix = () => {
+            const query = new URLSearchParams(typeof o.query === 'function' ? o.query() || {} : {}).toString();
+            return query ? '?' + query : '';
         };
-
-        const fetchExport = async (url) => {
-            const headers = Object.assign({}, D.getAuthHeaders());
-            if (window.CurrentLanguage) { headers['Accept-Language'] = window.CurrentLanguage; }
-            const response = await fetch(url, { method: 'GET', credentials: 'include', headers: headers });
-            if (response.status === 413) { window.showToast?.('ExportTooLarge', 'warning'); return null; }
-            if (response.status === 403) { window.showToast?.('AccessDenied', 'error'); return null; }
-            if (!response.ok) { window.showToast?.('ErrorOccurred', 'error'); return null; }
-            return response;
-        };
-
-        const exportToServer = async (format) => {
-            const response = await fetchExport(exportUrl(format));
-            if (!response) { return; }
-            const blob = await response.blob();
-            const header = response.headers.get('Content-Disposition') || '';
-            const named = /filename\*?=(?:UTF-8'')?"?([^";]+)"?/i.exec(header);
-            const link = document.createElement('a');
-            link.href = URL.createObjectURL(blob);
-            link.download = named ? decodeURIComponent(named[1]) : 'visit-evidence-policy-history.' + (format === 'xlsx' ? 'xlsx' : 'csv');
-            link.classList.add('d-none');
-            document.body.appendChild(link);
-            link.click();
-            link.remove();
-            setTimeout(() => URL.revokeObjectURL(link.href), 60000);
-        };
-
-        const controlledCopyRows = async () => {
-            const response = await fetchExport(exportUrl('csv'));
-            if (!response) { return null; }
-            const rows = D.parseCsv(await response.text());
-            return { header: rows[0] || [], body: rows.slice(1) };
-        };
+        const listUrl = () => o.endpoint + '/policy/history' + scopeSuffix();
+        // the SAME object the factory keeps: its url follows the scope filter (refreshed with every reload)
+        const exportSpec = { mode: 'server', url: o.endpoint + '/policy/history/export' + scopeSuffix(), fileName: 'visit-evidence-policy-history' };
+        let url = listUrl();
+        let list = null;
 
         dropOwnSkeleton(o.tableEl);
-        dt = D.createCrudTable({
+        const ready = D.createList({
             tableEl: o.tableEl,
+            root: rootOf(o),
             dataMode: 'server',
-            ajax: serverAjax(o.endpoint + '/policy/history', (json) => {
-                if (typeof o.onNames === 'function') { o.onNames((json && json.data && json.data.displayNames) || {}); }
-            }, scopeQuery),
+            ajax: { url: url, type: 'GET' },
+            onResponse: (json) => { if (typeof o.onNames === 'function') { o.onNames((json && json.data && json.data.displayNames) || {}); } },
+            export: exportSpec,
+            toolbar: { exportColumns: DATA_COLUMNS, colvisColumns: DATA_COLUMNS },
+            // its own page key (no Save View button here): never the exceptions list's stored view, never the roster's
+            savedView: { moduleKey: 'CRM', pageKey: 'VisitEvidenceSettingsHistory', saveViewColumnIndexes: DATA_COLUMNS, defaultVisibleColumnIndexes: DATA_COLUMNS, baseOrder: [] },
             config: {
-                serverSide: true,
-                processing: true,
-                stateSave: false,
                 // the history has no search and no sort of its own (newest first, the CRM's order)
                 searching: false,
                 ordering: false,
@@ -131,8 +75,8 @@ window.VisitEvidenceSettingsTables = (function () {
                 buttons: window.DtDefaults.exportButtons('', {}, {}, {
                     exportColumns: DATA_COLUMNS,
                     colvisColumns: DATA_COLUMNS,
-                    serverExport: (format) => exportToServer(format),
-                    controlledCopy: { rows: () => controlledCopyRows(), meta: () => ({ filters: [], search: '' }) }
+                    serverExport: (format) => (list ? list.exportToServer(format) : null),
+                    controlledCopy: { rows: () => (list ? list.controlledCopyRows() : null), meta: () => ({ filters: [], search: '' }) }
                 }),
                 columns: [
                     { data: 'at', name: 'control' },
@@ -151,11 +95,18 @@ window.VisitEvidenceSettingsTables = (function () {
                     { targets: 5, className: 'all', render: (d, type, full) => (type === 'display' ? cells.change(full) : full.oldValue + ' → ' + full.newValue) }
                 ]
             }
-        });
+        }).then((handle) => { list = handle; return measured(handle); });
 
         return {
-            reload: () => { if (dt) { dt.ajax.reload(null, false); } },
-            get table() { return dt; }
+            // the same page again; a changed scope filter is a NEW query (it starts on its first page) and the export follows it
+            reload: () => {
+                if (!list) { return; }
+                const next = listUrl();
+                exportSpec.url = o.endpoint + '/policy/history/export' + scopeSuffix();
+                if (next !== url) { url = next; list.dt.ajax.url(url).load(); } else { list.dt.ajax.reload(null, false); }
+            },
+            get table() { return list ? list.dt : null; },
+            ready: ready
         };
     }
 
@@ -166,17 +117,18 @@ window.VisitEvidenceSettingsTables = (function () {
         // 0 = the responsive control · rep 1 · scope 2 (WP-VW-W3L) · location 3 · photo 4 · QR 5 · device 6
         const DATA_COLUMNS = [1, 2, 3, 4, 5, 6];
         const FIELDS = ['locationMode', 'photoMode', 'qrMode', 'antiFraudMode'];
-        let dt = null;
+        let list = null;
 
         dropOwnSkeleton(o.tableEl);
-        dt = D.createCrudTable({
+        const ready = D.createList({
             tableEl: o.tableEl,
+            root: rootOf(o),
             dataMode: 'server',
-            ajax: serverAjax(o.endpoint + '/policy/reps/roster'),
+            ajax: { url: o.endpoint + '/policy/reps/roster', type: 'GET' },
+            toolbar: { exportColumns: DATA_COLUMNS, colvisColumns: DATA_COLUMNS, exportPermitted: false },
+            // its own page key (no Save View button here): never the exceptions list's stored view, never the history's
+            savedView: { moduleKey: 'CRM', pageKey: 'VisitEvidenceSettingsReps', saveViewColumnIndexes: DATA_COLUMNS, defaultVisibleColumnIndexes: DATA_COLUMNS, baseOrder: [] },
             config: {
-                serverSide: true,
-                processing: true,
-                stateSave: false,
                 // the search box asks the CRM (q: the name or the resource id); the order is the CRM's (name, then id)
                 searching: true,
                 searchDelay: 300,
@@ -202,13 +154,14 @@ window.VisitEvidenceSettingsTables = (function () {
                     render: (d, type, full) => cells.value(full, f, type)
                 })))
             }
-        });
+        }).then((handle) => { list = handle; return measured(handle); });
 
         return {
-            reload: () => { if (dt) { dt.ajax.reload(null, false); } },
+            reload: () => { if (list) { list.dt.ajax.reload(null, false); } },
             // the policy / the exception list changed: the same page, its cells again (one CRM read, never per rep)
-            redraw: () => { if (dt) { dt.ajax.reload(null, false); } },
-            get table() { return dt; }
+            redraw: () => { if (list) { list.dt.ajax.reload(null, false); } },
+            get table() { return list ? list.dt : null; },
+            ready: ready
         };
     }
 
