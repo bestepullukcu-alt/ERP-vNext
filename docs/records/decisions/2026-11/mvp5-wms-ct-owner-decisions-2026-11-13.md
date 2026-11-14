@@ -159,3 +159,12 @@ Kaynak: `docs/records/reviews/MOD-0040-FU02/2026-11-14-f4a52ff2.md` (KOŞULLU). 
 - **r18 incelemesi F-1 (DÜŞÜK, CT kararı):** deftere alınmış desene uyan eski plan kodu (ör. `PLN-000007`) sistem kodu atlamasında
   görülmüyor. Kapanış (a): DL-4 WP'sinde CT ek şartı — platform kolunda atlama koşulu "dış yoklama veya defter `CodeExistsAsync`";
   AC-88'e adım + sabotaj (paket metni sonraki revizyonda hizalanır). Ayrıca kabulde canlı sayım `^PLN-[0-9]{6,}$`.
+
+## Ek — B2 Deferred outbound PlannedBins (Beste, 2026-11-14)
+
+- **Karar: dolu sayılır.** Ertelenmiş (`Deferred`) ya da dalgadan geri çekilip `Deferred`'a dönen çıkış siparişinin `PlannedBins`'i,
+  yeni bin dağıtımında (MOD-0178 `OutboundAllocationPlanner.WorldAsync`) açık görevlerin kalanı gibi düşülür; başka sipariş aynı bin
+  miktarını planlamaz. İptal edilen ya da kapanan siparişin `PlannedBins`'i düşülmez.
+- **XMC-001 onaylı:** MOD-0178 `OutboundAllocationPlanner.cs` (yalnız `WorldAsync` düşüm kuralı) ve gerekirse okuma için
+  `OutboundShipmentRepository.cs`'e yalnız eklemeli sorgu. Uygulama MOD-0180 DL-3 içinde (WP-0180-DL3 eki), AC vakası + sabotajla; 0178
+  test klasöründe yalnız yeni vaka eklenir, mevcut vakalar değişmez.

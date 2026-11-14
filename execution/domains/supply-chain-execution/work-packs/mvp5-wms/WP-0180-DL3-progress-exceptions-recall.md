@@ -231,3 +231,13 @@ kısmi hatayı `failed[] { outboundId, code }` ile 200'de taşır (paket §8.9 "
 8. `git diff --stat` kanıtları (AC-18, X-14).
 9. **B2 ölçümü (§1.5)** — vaka sonucu ve DL-3 fikstürlerinin B2'ye dayanıp dayanmadığı.
 10. Açık noktalar ve CT'ye sorular (taslak sözleşme düzeltme önerileri, `Perm.Entity` kesin kodu, `perm-label.js` aile teyidi dahil).
+
+## Ek — B2 sahip kararı: Deferred PlannedBins dolu sayılır (CT, 2026-11-14)
+
+Karar kaydı: `docs/records/decisions/2026-11/mvp5-wms-ct-owner-decisions-2026-11-13.md` "Ek — B2 Deferred outbound PlannedBins".
+- DL-3'e ek iş (CT-B2): `OutboundAllocationPlanner.WorldAsync` bin dağıtımında `Deferred` outbound'ların `PlannedBins`'ini düşer
+  (iptal / kapanmış düşülmez). XMC-001 onaylı dosyalar: `OutboundAllocationPlanner.cs`, gerekirse `OutboundShipmentRepository.cs`
+  (yalnız eklemeli okuma).
+- Kabul: yeni vaka "Deferred O1'in PlannedBins'i B1'de 5 iken O2 yalnız kalan miktarı B1'den planlar"; geri çekme sonrası aynı kural.
+  Sabotaj S-B2-WP: düşümü kaldır → kırmızı. Önceki "B2 gözlem vakası" bu vakayla değişir.
+- 0178 mevcut testleri değişmez; değişmesi gerekirse dur ve sor. Commit ayrı: `fix(sce): MOD-0178 planner counts Deferred PlannedBins (B2, owner decision)`.
