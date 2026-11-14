@@ -1324,6 +1324,15 @@
   <data name="Perm.Entity.BUSINESSPARTNERS" xml:space="preserve">
     <value>业务伙伴</value>
   </data>
+  <data name="Perm.Entity.CHANNELS" xml:space="preserve">
+    <value>渠道</value>
+  </data>
+  <data name="Perm.Entity.MAPPINGS" xml:space="preserve">
+    <value>映射</value>
+  </data>
+  <data name="Perm.Entity.PARTNERS" xml:space="preserve">
+    <value>合作伙伴</value>
+  </data>
   <data name="Perm.Entity.SUPPLIERBINDINGS" xml:space="preserve">
     <value>供应商用户绑定</value>
   </data>

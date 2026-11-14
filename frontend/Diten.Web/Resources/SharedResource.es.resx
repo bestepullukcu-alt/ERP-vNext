@@ -1325,6 +1325,15 @@
   <data name="Perm.Entity.BUSINESSPARTNERS" xml:space="preserve">
     <value>Socios comerciales</value>
   </data>
+  <data name="Perm.Entity.CHANNELS" xml:space="preserve">
+    <value>Canales</value>
+  </data>
+  <data name="Perm.Entity.MAPPINGS" xml:space="preserve">
+    <value>Asignaciones</value>
+  </data>
+  <data name="Perm.Entity.PARTNERS" xml:space="preserve">
+    <value>Socios</value>
+  </data>
   <data name="Perm.Entity.SUPPLIERBINDINGS" xml:space="preserve">
     <value>Vinculaciones de usuarios de proveedor</value>
   </data>

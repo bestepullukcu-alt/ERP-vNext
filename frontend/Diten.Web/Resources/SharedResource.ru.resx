@@ -1324,6 +1324,15 @@
   <data name="Perm.Entity.BUSINESSPARTNERS" xml:space="preserve">
     <value>Деловые партнёры</value>
   </data>
+  <data name="Perm.Entity.CHANNELS" xml:space="preserve">
+    <value>Каналы</value>
+  </data>
+  <data name="Perm.Entity.MAPPINGS" xml:space="preserve">
+    <value>Сопоставления</value>
+  </data>
+  <data name="Perm.Entity.PARTNERS" xml:space="preserve">
+    <value>Партнёры</value>
+  </data>
   <data name="Perm.Entity.SUPPLIERBINDINGS" xml:space="preserve">
     <value>Привязки пользователей поставщиков</value>
   </data>

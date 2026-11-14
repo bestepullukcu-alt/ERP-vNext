@@ -1383,6 +1383,15 @@
   <data name="Perm.Entity.BUSINESSPARTNERS" xml:space="preserve">
     <value>İş Ortakları</value>
   </data>
+  <data name="Perm.Entity.CHANNELS" xml:space="preserve">
+    <value>Kanallar</value>
+  </data>
+  <data name="Perm.Entity.MAPPINGS" xml:space="preserve">
+    <value>Eşlemeler</value>
+  </data>
+  <data name="Perm.Entity.PARTNERS" xml:space="preserve">
+    <value>Ortaklar</value>
+  </data>
   <data name="Perm.Entity.SUPPLIERBINDINGS" xml:space="preserve">
     <value>Tedarikçi Kullanıcı Bağları</value>
   </data>
