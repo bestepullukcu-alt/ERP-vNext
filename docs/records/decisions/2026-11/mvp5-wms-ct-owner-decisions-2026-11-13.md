@@ -88,3 +88,83 @@ oturumda seçti:
   satır adları, 7 dil, yalnız ekleme, yeni fiil yok.
 - **`NavManifestL10nGuardTests` `PagelessUntil["BARCODE-RFID"]` girdisinin silinmesi onaylı** (yalnız o girdi ve iki satırlık yorumu;
   `NavVisiblePageKeyFloor` ve başka satır değişmez). Emsal MOD-0177 R6, MOD-0181 DL-4. WP-0182-DL2 B-1 kapısı kapandı.
+
+## Ek — MOD-0012-FU01 Q-1, Q-2, Q-4, Q-13 ve MOD-0181-FU01 / MOD-0178-FU01 başlatma (Beste, 2026-11-14)
+
+Sahip (Beste) "Ali'den bekleme, soruları bana sor" dedi ve bu oturumda seçti (paket
+`execution/domains/platform-shared-services/module-packs/MOD-0012-FU01-tenant-runtime-secret-vault.md` §19 açık sorular):
+
+- **Q-1 — ana KEK yeri:** v1 Platform sunucusunda ortam değişkeni (`TenantSecretVault__Kek__*`, `ISecretsProvider`); anahtarı sistem
+  yöneticisi üretir, yalnız sunucu yöneticisi erişir; `IKeyEncryptionKeyProvider` dikişi ileride KMS / HSM'e açık (paket önerisi).
+- **Q-2 — yedek / kurtarma:** KEK'in şifreli çevrimdışı yedeği şirket kasasında / parola yöneticisinde iki yetkiliyle saklanır; buna rağmen
+  kayıpta kiracılar sırlarını yeniden girer (kabul).
+- **Q-4 — servisler arası TLS:** canlıda zorunlu; geliştirme makinesinde zorunlu değil; mTLS sonraki iş (DL-2 canlı kullanım kapısı bu
+  kararla tanımlı).
+- **Q-13:** FU01 onayı ana MOD-0012 paketinin `review` durumunu beklemez.
+- Açık kalan: Q-3 (Inventory servis istemcisi + kiracı grant'leri, X-1 izni) — DL-5 kapısı, DL-5'ten önce sorulur.
+- Bu kararlar DL-1 kabul kapısını (Q-1, Q-2, Q-13) kapatır; Q-12 CT tarafından 23f25bca5 ile kapanmıştı.
+
+Ayrıca: **MOD-0181-FU01** — mobil bilinmeyen üye toleransı teyidi beklenmeden CT sözleşme dondurma + DL-1 başlar; teyit kabul kapısı
+olarak açık kalır. **MOD-0178-FU01 DL-3** — Q-5 (Ali), XMC-CRM-01 (Beste), Q-6 (Natig) beklenmeden başlar; kapıya bağlı parçalar
+geldiğinde ek adım olarak eklenir.
+
+## Ek — MOD-0049-FU01 DL-2 ve MOD-0178-FU01 DL-3 kapıları (Beste, 2026-11-14)
+
+- **MOD-0049-FU01 DL-2 B-1 (X-9b):** `PageHelpResource.{7}.resx` `Help.BUSINESSPARTNERS.*` anahtarları yalnız eklemeyle yazılır — onaylı.
+- **MOD-0049-FU01 DL-2 B-2:** ekran brief / mockup şartından **muaf**; ekran mevcut Compact datatable kalıbıyla (verify_datatable
+  `--reference compact --data-mode server --api-profile proxy`) yapılır. Muafiyet bu kayıtla.
+- **MOD-0178-FU01 DL-3 B-1:** B parçası (CRM teslimat adresi seçicisi, `customer-ship-to` proxy, Q-12 uyarısı) CRM 1.1 donmasını
+  beklemeden **taslak r7'ye göre** kodlanır (`docs/analysis/contracts/drafts/crm-account-lookup-v1.1-ship-to-proposal.md`). Riskler kabul:
+  donmada taslak değişirse yeniden iş; CRM U-4 ucu yokken canlıda 404 → paketin "kayıt bulunamadı, bağlantı kurulmaz" yolu. Testler CRM
+  ikiziyle (taslağın şemasına karşı); canlı AC-31 (a) ve donma uyumu kabul kapısı (G-1) olarak kalır.
+
+## Ek — MOD-0040-FU02 r16 DL-4 kararları Q-17…Q-26 (Beste, 2026-11-14)
+
+Kaynak: paket r16 (`15bc15c34`, LF sha256 fcb6d1f6…) §24.3. Sahip (Beste) tek tek seçti:
+
+- **Q-17 — kapsam:** DL-4 = görev türü (TTY) + abonelik planı (PLN), merkez (biz) yapar. **PPM'i (MOD-0117) biz yapmayız**: PPM sahibi
+  geliştirici ekibe bağlanma metni verilir, onlar kendi servisinde yapar (DL-11 bizim tarafta yalnız sözleşme / tüketici bağlama kapısı).
+- **Q-18 — A:** kiracısız kod satırları ayrı küresel koleksiyonda (`GlobalEntity`).
+- **Q-19 — A:** platform-global denetim mevcut `AuditTenantIds.PlatformSystemTenantId` + `TargetTenantId = null` yolu; yazıcı değişmez.
+- **Q-20 — A:** tüketici yazımı kodla aynı işlemde (oturumlu port).
+- **Q-21 — C:** TTY kilidi yalnız kod değişikliği anında görev sayımıyla; `CreateTaskItemHandler`'a dokunulmaz.
+- **Q-22 — A:** eski kodlar deftere alınmaz ve değişmez; DL-4 yalnız çakışma savunması + canlı veride sayım; defter alımı DL-6.
+- **Q-23 — A:** FU-RCS-04 (kodu kayda bağlama / kullanılmayan kod raporu) DL-4 dışında, DL-10'a.
+- **Q-24 — B (öneri A'dan farklı):** PLN'de bugünkü davranış korunur — güncelleme kodu değiştirebilir, bugünkü normalleştirici aynen
+  (CodeChange ayrı alanı / boşluk-alt çizgi reddi yok). Paket r17'de hizalanır (AC-88 ve ilgili sabotaj).
+- **Q-25 — B (öneri A'dan farklı):** grup öneki tanımlı değilse TTY formu kodu zorunlu tutar (kullanıcı elle girer, RCS-001 elle kod
+  kuralları ve gerekçesiyle); canlıya alma kapısı değil. Paket r17'de hizalanır (AC-83 ve ilgili sabotaj).
+- **Q-26 — onay (XMC-001):** MOD-0024 ve MOD-0361 / CAND-CAP-0002 dosyalarına yalnız paket r16 §5 "DL-4" listesiyle sınırlı dokunma onaylı;
+  liste dışı dokunuş yine sorulur.
+- **A-21 (CT):** yeni denetim belirteci açılmaz; DL-3 yöntemleri aşırı yüklemeyle kullanılır (CT kararı, öneri).
+
+## Ek — MOD-0040-FU02 r17 incelemesi kararları (Beste, 2026-11-14)
+
+Kaynak: `docs/records/reviews/MOD-0040-FU02/2026-11-14-f4a52ff2.md` (KOŞULLU). Sahip (Beste) seçti:
+
+- **F-1 — (c) ilk değişiklikte deftere alım:** DL-4'ten önce açılmış (tohumlar dahil) abonelik planlarının kodu güncellemede
+  değiştirilirse, değişiklik gerekçeyle (RCS-001 §2, 10–500) kayıt kodu defterine alınır: eski kod o anda deftere "eski kod" sahipliği
+  olarak yazılır ve emekliye ayrılır, yeni kod Manual sahiplikle yazılır; aynı koordinatör işleminde. Değiştirilmeyen eski kodlar
+  deftere alınmaz (Q-22 A korunur). 409 `RECORD_CODE_IMMUTABLE` eski planlar için kalkar. AC-88 / AC-90 / §8.18 / sürüm notu hizalanır.
+- **F-2 — 400 korunur:** plan güncellemesinde boş kod bugünkü gibi 400 "Code is required." (Q-24 B "bugünkü davranış korunur").
+- **A-22 — PPM ekibi:** PPM'in kullanacağı Platform tarafı kayıt kodu uçlarını (sözleşme eki + Platform kodu) PPM ekibi yazar; Platform
+  koduna dokunma XMC-001 kapsamındadır ve DL-11 revizyonunda dosya listesiyle sahip onayı alınır. Merkez yalnız inceleme / kabul ölçümü.
+- **r17 yorumları (1) CodeReason, (3) PLN daralmaları (üst sınır 40, nokta reddi), (4) MISMATCH genişletmesi:** CT kabul (inceleme
+  bunları kabul edilebilir buldu); onay satırında adlarıyla anılır. F-3 (atıf `GlobalApplicabilityStateRepository.cs:33`) r18'de düzeltilir.
+
+## Ek — MOD-0040-FU02 r18 XMC ek onayı ve inceleme F-1 (2026-11-14)
+
+- **XMC-001 ek onay (Beste):** `UpdateSubscriptionPlanCommandValidator.cs` (MOD-0361 / CAND-CAP-0002) — boş kod 400 kuralı ortak
+  `SubscriptionPlanRequestValidator`'dan bu dosyaya aynen taşınır; davranış değişmez. Q-26 listesine eklenir.
+- **r18 incelemesi F-1 (DÜŞÜK, CT kararı):** deftere alınmış desene uyan eski plan kodu (ör. `PLN-000007`) sistem kodu atlamasında
+  görülmüyor. Kapanış (a): DL-4 WP'sinde CT ek şartı — platform kolunda atlama koşulu "dış yoklama veya defter `CodeExistsAsync`";
+  AC-88'e adım + sabotaj (paket metni sonraki revizyonda hizalanır). Ayrıca kabulde canlı sayım `^PLN-[0-9]{6,}$`.
+
+## Ek — B2 Deferred outbound PlannedBins (Beste, 2026-11-14)
+
+- **Karar: dolu sayılır.** Ertelenmiş (`Deferred`) ya da dalgadan geri çekilip `Deferred`'a dönen çıkış siparişinin `PlannedBins`'i,
+  yeni bin dağıtımında (MOD-0178 `OutboundAllocationPlanner.WorldAsync`) açık görevlerin kalanı gibi düşülür; başka sipariş aynı bin
+  miktarını planlamaz. İptal edilen ya da kapanan siparişin `PlannedBins`'i düşülmez.
+- **XMC-001 onaylı:** MOD-0178 `OutboundAllocationPlanner.cs` (yalnız `WorldAsync` düşüm kuralı) ve gerekirse okuma için
+  `OutboundShipmentRepository.cs`'e yalnız eklemeli sorgu. Uygulama MOD-0180 DL-3 içinde (WP-0180-DL3 eki), AC vakası + sabotajla; 0178
+  test klasöründe yalnız yeni vaka eklenir, mevcut vakalar değişmez.

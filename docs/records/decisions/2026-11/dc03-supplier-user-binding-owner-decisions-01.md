@@ -57,3 +57,43 @@
   kanıt (gerçek 200, 404 `UNKNOWN_SUPPLIER`, token reddi) gerekir. Hata kodu yeri (sözleşme `error.code`; bugün kodda `Errors[]`): okuyucu
   sözleşmeye göre yazılır, MOD-0140 sözleşmeye uyar (Cihan'a iletildi).
 - Natig'e bilgi metni gönderilir (MVP-6, kararlar ve MOD-0148'den beklenenler).
+
+## Ek — DL-1 kapsam soruları S-1…S-4 (Beste, 2026-11-14)
+
+Geliştirici oturumu (WP-0360-FU01-DL1) başlangıç ölçümünde dört XMC-001 / kapsam sorusu sordu; sahip (Beste) önerilenleri seçti:
+
+- **S-1:** `frontend/Diten.Web/Resources/SharedResource.{en,tr,fr,es,zh,ar,ru}.resx`'e tek `Perm.Entity.SUPPLIER_BINDINGS` satırı (yalnız
+  ekleme; fiiller `manage` / `read` köprüde var, yeni fiil yok). Katalog tohumu `DataSeeder.BuildCanonicalPermissions()`'da yazılır. Platform
+  `AccessGovernanceManifestProvider.cs` bir testle zorlanırsa geliştirici ayrıca yazar (o dosya için ayrı soru).
+- **S-2:** `Supplier` hesap türünü yalnız bağ komutu açar; şu dosyalarda yalnız `Supplier`'ı reddeden satırlar onaylı:
+  `Features/Users/Services/AccountKindWriter.cs` (`TryParse` tanımaz + `Apply` tedarikçi hesabında türü değiştirmez),
+  `SetAccountKindCommandValidator` (`IsDefinedKindName`), `CreateUserCommandHandler.ResolveInitialKind` (ya da `CreateUserCommandValidator`).
+  Ters yön (tedarikçi → `Human`) de kapalı. AC + sabotaj.
+- **S-3:** `Domain/Entities/AuthAuditLog.cs`'e yalnız ekleme `EntityType` (string?) + `EntityId` (Guid?) ve indeks
+  `(TenantId, EntityType, EntityId, OccurredAt)` (`MongoDbIndexConfigurations.cs`) — FU27 (D98 öneri 2) biçimiyle aynı.
+- **S-4:** `Application/Common/Interfaces/IPlatformAuditForwarder.cs` + `Infrastructure/Services/PlatformAuditForwarder.cs`'e yalnız ekleme
+  `Task<bool> TryForwardAsync(...)` (mevcut `ForwardAsync` onu çağırıp sonucu yok sayar; davranış aynen) ve `PlatformAuditEvent.IsMetaAudit`
+  (varsayılan `false`) — FU27 D99/1, D106/1 emsali. Teslim edilmezse geçmiş ucu 503.
+- Not: Auth MOD-0018 sahibi Ali; bu satırlar FU27 tasarımıyla aynı biçimde olduğundan çakışmaz, Ali'ye toplu bilgilendirmede bildirilir.
+
+### S-3 uygulama notu ve S-5 (Beste, 2026-11-14)
+
+- **S-3 uygulaması:** geliştirici `AuthAuditLog.cs`'e dokunmadan kendi satır tipiyle `authAuditLogs`'a aynı alanlar + `EntityType`, `EntityId`,
+  `BindingId`, `AttemptId`, `Phase` yazıyor (`IgnoreExtraElementsConvention(true)` ölçüldü; satır `AuthAuditLog` olarak da okunuyor — testli).
+  Onaylanan seçenekten daha dar; CT kabul. İndeks `MongoDbIndexConfigurations.cs`'te.
+- **S-5 onaylı:** `tests/.../Users/AdminResetPathGuardTests.cs` `NonResetLinks` listesine tek satır
+  `(…/CreateSupplierActorBindingHandler.cs, "NewSupplierAccountAsync")` (yalnız ekleme; `CreateUser` / `CreateByInvitationAsync` emsali).
+
+### S-6…S-9 ve dev Mongo olayı (Beste, 2026-11-14)
+
+- **S-6 onaylı:** `AccessGovernanceManifestSeedParityTests.ApiOnlyKeys`'e `auth.supplier-bindings.manage` ve `auth.supplier-bindings.read`
+  (emsal `auth.users.lookup`; v1 ekransız; DL-4 ekranıyla manifeste taşınır). Platform `AccessGovernanceManifestProvider.cs`'e dokunulmaz.
+- **S-7 onaylı:** `permission-scope-baseline.csv`'ye iki satır, kapsam 0 (Tenant).
+- **S-8 onaylı:** `ProductIdentityEntitlementReconciliationCommandContractTests` `AddPersistence` parmak izi sabiti yeni değere (yalnız
+  `Persistence/DependencyInjection.cs`'in dört kayıt satırı yüzünden).
+- **S-9 onaylı:** aynı dosyada `ClosedWriterInventory` envanterine yeni yazar çağrıları elle, satır satır gerekçeli (yeniden üretim yok);
+  tam liste raporda.
+- **Dev Mongo olayı:** geliştiricinin geçici A-2 testi paylaşılan dev Auth veritabanında (`localhost:27017/diten_auth_v3`) boş
+  `supplierActorBindings` koleksiyonu + 3 indeks oluşturdu (veri yazılmadı; salt-okunur ölçüm). Sahip kararı: **koleksiyon silinir**
+  (önce belge sayısının 0 olduğu doğrulanır). Ders: `WithWebHostBuilder` kopyası izole Mongo ayarını taşımıyor — testler paylaşılan dev
+  Mongo'ya hiç açılmamalı.

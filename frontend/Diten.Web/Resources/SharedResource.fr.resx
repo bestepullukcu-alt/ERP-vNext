@@ -1313,4 +1313,7 @@
   <data name="Perm.Entity.BUSINESSPARTNERS" xml:space="preserve">
     <value>Partenaires commerciaux</value>
   </data>
+  <data name="Perm.Entity.SUPPLIERBINDINGS" xml:space="preserve">
+    <value>Liaisons des utilisateurs fournisseurs</value>
+  </data>
 </root>

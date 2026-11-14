@@ -1371,4 +1371,7 @@
   <data name="Perm.Entity.BUSINESSPARTNERS" xml:space="preserve">
     <value>Business Partners</value>
   </data>
+  <data name="Perm.Entity.SUPPLIERBINDINGS" xml:space="preserve">
+    <value>Supplier User Bindings</value>
+  </data>
 </root>

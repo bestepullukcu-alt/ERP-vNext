@@ -8,7 +8,7 @@ namespace Diten.ApiGateway.Tests;
 /// EXISTING <c>/api/warehouse/{everything}</c> route (Q-15 = A: no route of its own, <c>ocelot.json</c> unchanged). The endpoint list is read
 /// from the production source — the <c>[Route]</c> of every controller in the <c>Controllers.CycleCounting</c> namespace plus each action's
 /// <c>[HttpX("…")]</c> template (an action template starting with <c>/</c> or <c>~/</c> is absolute and replaces the class route, as in
-/// ASP.NET Core) — never typed by hand, and it equals the operation list of the frozen WMS-COUNT-BUNDLE 1.1.0
+/// ASP.NET Core) — never typed by hand, and it equals the operation list of the frozen WMS-COUNT-BUNDLE 1.2.0
 /// (<c>docs/analysis/contracts/wms-count-bundle.openapi.yaml</c>, server <c>/api/warehouse</c>) in count and in method + path, both ways.
 /// Each endpoint is matched by exactly one route, the warehouse catch-all, whose downstream is the same <c>/api/warehouse/…</c> path on
 /// localhost:5067 with the method allowed; through the REAL gateway (<see cref="Mod0181CycleCountForwardingTests"/>) each endpoint arrives
@@ -37,7 +37,7 @@ public sealed class Mod0181CycleCountRouteTests
         var notInContract = fromCode.Except(fromContract).Order(StringComparer.Ordinal).ToList();
         var notServed = fromContract.Except(fromCode).Order(StringComparer.Ordinal).ToList();
         Assert.True(notInContract.Count == 0 && notServed.Count == 0,
-            $"served but not in WMS-COUNT-BUNDLE 1.1.0: [{string.Join(", ", notInContract)}]; in the contract but not served: [{string.Join(", ", notServed)}]");
+            $"served but not in WMS-COUNT-BUNDLE 1.2.0: [{string.Join(", ", notInContract)}]; in the contract but not served: [{string.Join(", ", notServed)}]");
     }
 
     [Fact]
@@ -117,7 +117,7 @@ internal sealed record CycleCountEndpoint(string Controller, string Method, stri
 internal static class CycleCountEndpoints
 {
     private const string ControllerNamespace = "Diten.InventoryService.Api.Controllers.CycleCounting";
-    private const string ContractVersion = "1.1.0";
+    private const string ContractVersion = "1.2.0";
 
     private static readonly Regex Parameter = new(@"\{[^}]+}", RegexOptions.CultureInvariant);
 
@@ -146,7 +146,7 @@ internal static class CycleCountEndpoints
         return endpoints;
     }
 
-    /// <summary>The server + every path / method of the frozen <c>wms-count-bundle.openapi.yaml</c> (version 1.1.0, FROZEN).</summary>
+    /// <summary>The server + every path / method of the frozen <c>wms-count-bundle.openapi.yaml</c> (version 1.2.0, FROZEN).</summary>
     public static List<CycleCountEndpoint> FromContract()
     {
         var file = Path.Combine(RepoRoot().FullName, "docs", "analysis", "contracts", "wms-count-bundle.openapi.yaml");

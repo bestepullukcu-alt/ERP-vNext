@@ -103,6 +103,10 @@ public sealed class AuditTrailStandardTests(ITestOutputHelper output)
         // BL-529 (2026-10-04) — every administrator password reset writes the same user audit row from inside the shared
         // AdminPasswordReset.ResetAsync (in a finally); a handler that calls it is audited through it.
         ("Diten.AuthService", "auth-kullanici-iletimi", "b", "IUserAuditRecorder.RecordAsync/AdminPasswordReset.ResetAsync"),
+        // CT decision A-1 (2026-11-13, WP-0360-FU01-DL1, CT-DECISIONS.md) — MOD-0360-FU01 supplier actor bindings: the three
+        // commands write their attempt row ahead of the business write (create-if-absent), the outcome row in the SAME Mongo
+        // transaction (K2 fail-closed), no update/delete member, read on the binding's own history endpoint. Path c.
+        ("Diten.AuthService", "auth-tedarikci-erisim-gecmisi", "c", "ISupplierAccessAuditWriter.WriteAttemptOnceAsync"),
         ("Diten.MdmService", "mdm-merkezi-iletim", "b", "IAuditableCommand+IAuditMetadataProvider"),
         ("Diten.MdmService", "mdm-kisaltma-gecmisi", "c", "IProductAbbreviationHistoryRepository.AppendIfAbsentAsync"),
         // CT kararı 2026-10-07 (WP-MDM-SETTLE-CAP-01): niyet durum değişikliğiyle aynı yazımda / işlemde, Platform'a iletilir.
