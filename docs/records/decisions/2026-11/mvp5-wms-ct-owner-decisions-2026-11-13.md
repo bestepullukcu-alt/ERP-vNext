@@ -81,3 +81,10 @@ oturumda seçti:
   `SERIAL_DUPLICATE` denetimleri yine yapılır (uyarı erken dönüşü kaldırılır); kod düzeltmesi DL-3'te, AC + sabotajla.
 - **F-5 — GTIN'siz ürün uyarıyla geçer:** `PRODUCT_NOT_VERIFIABLE` uyarısı DL-3 kapısında geçerli adım sayılır ve olay kaydına yazılır;
   sorumlu aşımı gerekmez. "İstisna yalnız iki koddur" kuralı üç koda genişler.
+
+## Ek — MOD-0182 DL-2 XMC-001 (Beste, 2026-11-14)
+
+- **X-10 onaylı:** `Views/Governance/RoleAssignments/_IndexL10n.cshtml` ve `SharedResource.*.resx` `Perm.Entity.*` — yalnız MOD-0182 varlık
+  satır adları, 7 dil, yalnız ekleme, yeni fiil yok.
+- **`NavManifestL10nGuardTests` `PagelessUntil["BARCODE-RFID"]` girdisinin silinmesi onaylı** (yalnız o girdi ve iki satırlık yorumu;
+  `NavVisiblePageKeyFloor` ve başka satır değişmez). Emsal MOD-0177 R6, MOD-0181 DL-4. WP-0182-DL2 B-1 kapısı kapandı.

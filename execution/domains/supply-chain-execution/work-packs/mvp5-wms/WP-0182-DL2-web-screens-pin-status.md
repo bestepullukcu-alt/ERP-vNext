@@ -275,3 +275,9 @@ geri alınır, **commit'e girmez**; listede olmayan her kırmızı adıyla rapor
 - **B-3 (CT kararı):** SCAN-BUNDLE taslağının DL-2 eki CT'nindir (2026-11-14); geliştirici taslağa yazmaz, testini taslağa göre yazar.
 - **B-4 (ölçülmedi):** Modülün menüde görünmesi kiracının planına / rol izinlerine bağlıdır; Q-14 açıkken test kiracısında izinler elle verilir
   (canlı tur CT'de). Rol şablonu bu dilimin işi değildir.
+
+## Ek — B-1 kapandı (CT, 2026-11-14)
+
+Sahip (Beste) X-10'u ve `PagelessUntil["BARCODE-RFID"]` girdisinin silinmesini onayladı: karar kaydı
+`docs/records/decisions/2026-11/mvp5-wms-ct-owner-decisions-2026-11-13.md` "Ek — MOD-0182 DL-2 XMC-001". §1.2'deki "onay kaydı gelmeden
+dokunulmaz" şartı bu kayıtla karşılandı; kapsam yukarıdaki tablo satırlarıyla sınırlıdır. Rapor madde 9'da bu karar commit'ine atıf yapılır.
