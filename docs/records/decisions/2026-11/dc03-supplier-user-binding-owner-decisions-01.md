@@ -83,3 +83,17 @@ Geliştirici oturumu (WP-0360-FU01-DL1) başlangıç ölçümünde dört XMC-001
   Onaylanan seçenekten daha dar; CT kabul. İndeks `MongoDbIndexConfigurations.cs`'te.
 - **S-5 onaylı:** `tests/.../Users/AdminResetPathGuardTests.cs` `NonResetLinks` listesine tek satır
   `(…/CreateSupplierActorBindingHandler.cs, "NewSupplierAccountAsync")` (yalnız ekleme; `CreateUser` / `CreateByInvitationAsync` emsali).
+
+### S-6…S-9 ve dev Mongo olayı (Beste, 2026-11-14)
+
+- **S-6 onaylı:** `AccessGovernanceManifestSeedParityTests.ApiOnlyKeys`'e `auth.supplier-bindings.manage` ve `auth.supplier-bindings.read`
+  (emsal `auth.users.lookup`; v1 ekransız; DL-4 ekranıyla manifeste taşınır). Platform `AccessGovernanceManifestProvider.cs`'e dokunulmaz.
+- **S-7 onaylı:** `permission-scope-baseline.csv`'ye iki satır, kapsam 0 (Tenant).
+- **S-8 onaylı:** `ProductIdentityEntitlementReconciliationCommandContractTests` `AddPersistence` parmak izi sabiti yeni değere (yalnız
+  `Persistence/DependencyInjection.cs`'in dört kayıt satırı yüzünden).
+- **S-9 onaylı:** aynı dosyada `ClosedWriterInventory` envanterine yeni yazar çağrıları elle, satır satır gerekçeli (yeniden üretim yok);
+  tam liste raporda.
+- **Dev Mongo olayı:** geliştiricinin geçici A-2 testi paylaşılan dev Auth veritabanında (`localhost:27017/diten_auth_v3`) boş
+  `supplierActorBindings` koleksiyonu + 3 indeks oluşturdu (veri yazılmadı; salt-okunur ölçüm). Sahip kararı: **koleksiyon silinir**
+  (önce belge sayısının 0 olduğu doğrulanır). Ders: `WithWebHostBuilder` kopyası izole Mongo ayarını taşımıyor — testler paylaşılan dev
+  Mongo'ya hiç açılmamalı.
