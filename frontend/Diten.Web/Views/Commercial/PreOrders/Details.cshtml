@@ -40,35 +40,65 @@
 
 <div id="po-root" data-screen="details" data-order-id="@Model.OrderId">
     <div class="alert alert-danger d-none" id="po-alert" role="alert"></div>
-    <div class="row g-3 d-none" id="po-body">
-        <div class="col-12 col-xl-8">
-            <section class="card mb-3"><div class="card-body" id="po-facts"></div></section>
-            <section class="card mb-3">
-                <div class="card-body">
-                    <h6 class="card-section-title mb-3"><i class="bx bx-capsule"></i>@Localizer["LinesSection"]</h6>
-                    <div id="po-lines"></div>
-                </div>
-            </section>
-        </div>
-        <div class="col-12 col-xl-4">
-            <section class="card mb-3">
-                <div class="card-body">
-                    <h6 class="card-section-title mb-3"><i class="bx bx-receipt"></i>@Localizer["SummarySection"]</h6>
-                    <div id="po-summary"></div>
-                </div>
-            </section>
-            <section class="card mb-3">
-                <div class="card-body">
-                    <h6 class="card-section-title mb-3"><i class="bx bx-badge-check"></i>@Localizer["StateSection"]</h6>
-                    <div id="po-state"></div>
-                </div>
-            </section>
-            <section class="card mb-3">
-                <div class="card-body">
-                    <h6 class="card-section-title mb-3"><i class="bx bx-git-commit"></i>@Localizer["TimelineTitle"]</h6>
-                    <div id="po-timeline"></div>
-                </div>
-            </section>
+    <div class="d-none" id="po-body">
+        @* SYNC S1B (owner decision crm-sync-s1b-uic-01, 2026-11-14) — the details page follows the FORM's card map and order
+           (UIC CI-3: _Form.cshtml ↔ Details.cshtml): the head card (the order's own facts), then the status timeline, the
+           pharmacy, the lines, this pharmacy's previous orders | the delivery, the summary, "is approval needed?" and the
+           pharmacist's signature. View only: the same read, the same fields, the same abilities. *@
+        <section class="card mb-3"><div class="card-body" id="po-facts"></div></section>
+        <section class="card mb-3">
+            <div class="card-body">
+                <h6 class="card-section-title mb-3"><i class="bx bx-git-commit"></i>@Localizer["TimelineTitle"]</h6>
+                <div id="po-timeline"></div>
+            </div>
+        </section>
+        <div class="row g-3">
+            <div class="col-12 col-xl-8">
+                <section class="card mb-3">
+                    <div class="card-body">
+                        <h6 class="card-section-title mb-3"><i class="bx bx-store-alt"></i>@Localizer["PharmacySection"]</h6>
+                        <div id="po-pharmacy"></div>
+                    </div>
+                </section>
+                <section class="card mb-3">
+                    <div class="card-body">
+                        <h6 class="card-section-title mb-3"><i class="bx bx-capsule"></i>@Localizer["LinesSection"]</h6>
+                        <div id="po-lines"></div>
+                    </div>
+                </section>
+                <section class="card mb-3">
+                    <div class="card-body">
+                        <h6 class="card-section-title mb-3"><i class="bx bx-history"></i>@Localizer["PreviousOrders"]</h6>
+                        <div id="po-previous"><p class="text-muted small mb-0">@Localizer["PreviousOrdersNone"]</p></div>
+                    </div>
+                </section>
+            </div>
+            <div class="col-12 col-xl-4">
+                <section class="card mb-3">
+                    <div class="card-body">
+                        <h6 class="card-section-title mb-3"><i class="bx bx-buildings"></i>@Localizer["DeliverySection"]</h6>
+                        <div id="po-delivery"></div>
+                    </div>
+                </section>
+                <section class="card mb-3">
+                    <div class="card-body">
+                        <h6 class="card-section-title mb-3"><i class="bx bx-receipt"></i>@Localizer["SummarySection"]</h6>
+                        <div id="po-summary"></div>
+                    </div>
+                </section>
+                <section class="card mb-3">
+                    <div class="card-body">
+                        <h6 class="card-section-title mb-2"><i class="bx bx-user-check"></i>@Localizer["NeedTitle"]</h6>
+                        <div id="po-need"></div>
+                    </div>
+                </section>
+                <section class="card mb-3">
+                    <div class="card-body">
+                        <h6 class="card-section-title mb-3"><i class="bx bx-pen"></i>@Localizer["SignatureSection"]</h6>
+                        <div id="po-signed"></div>
+                    </div>
+                </section>
+            </div>
         </div>
     </div>
 </div>

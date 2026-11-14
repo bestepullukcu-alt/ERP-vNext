@@ -789,6 +789,29 @@ globalThis.showConfirm = (title, cb, o) => { asked.push({ title: title, text: o.
     }
 
     [Fact]
+    public void S1B_the_details_page_follows_the_forms_card_map_in_the_same_order()
+    {
+        // SYNC S1B (owner decision crm-sync-s1b-uic-01, UIC CI-3): Details shows the FORM's cards, in the form's order, read only
+        static string[] Cards(string view) => Regex.Matches(view, "<section[^>]*>[\\s\\S]*?</section>")
+            .Select(m => Regex.Match(m.Value, "<h[1-6][^>]*>[\\s\\S]*?Localizer\\[\"([^\"]+)\"\\]").Groups[1].Value).Where(k => k.Length > 0).ToArray();
+        var expected = new[] { "TimelineTitle", "PharmacySection", "LinesSection", "PreviousOrders", "DeliverySection", "SummarySection", "NeedTitle", "SignatureSection" };
+        Assert.Equal(expected, Cards(View("PreOrders/_Form.cshtml")));
+        Assert.Equal(expected, Cards(View("PreOrders/Details.cshtml")));
+        var details = View("PreOrders/Details.cshtml");
+        foreach (var id in new[] { "po-facts", "po-timeline", "po-pharmacy", "po-lines", "po-previous", "po-delivery", "po-summary", "po-need", "po-signed" })
+        {
+            Assert.Contains("id=\"" + id + "\"", details);
+            Assert.Contains("byId('" + id + "')", Script("details.js"));
+        }
+        Assert.DoesNotContain("StateSection", details);                                                  // the one "signature, approval and transmission" card is split
+        // the cards are the same lines the one state list carries — nothing new is read, the approval screen keeps its list
+        var ui = Script("preorders-ui.js");
+        Assert.Contains("const stateHtml = (order) => '<ul class=\"list-unstyled mb-0 po-state\">' + stateRows(order).map((r) => r.html).join('') + '</ul>';", ui);
+        Assert.Contains("const detailCards = (order) => {", ui);
+        Assert.Contains("endpoint + '/list?start=0&length=4&pharmacy='", Script("details.js"));        // the form's own source for the previous orders
+    }
+
+    [Fact]
     public void P21_after_send_the_order_opens_on_its_details_page_and_the_toast_travels_there()
     {
         // G-8 — the send handler leaves the form for Details; the Details page shows the carried toast once

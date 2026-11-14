@@ -263,35 +263,71 @@
     };
 
     /** Signature · approval (or "approved automatically") · transmission · cancellation · the depot's answer. */
-    const stateHtml = (order) => {
+    /** The order's state lines, each tagged with the card it belongs to on the details page (signature · approval · delivery). */
+    const stateRows = (order) => {
         const o = order || {};
         const rows = [];
-        const row = (icon, html) => rows.push('<li class="d-flex gap-2 mb-2"><i class="bx ' + icon + ' mt-1"></i><div>' + html + '</div></li>');
-        if (o.signature) row('bx-pen', Th('SignedBy', o.signature.signerName, moment(o.signature.signedAt)));
-        else row('bx-pen', '<span class="text-muted">' + esc(L().SignatureNone || '') + '</span>');
+        const row = (part, icon, html) => rows.push({ part: part, html: '<li class="d-flex gap-2 mb-2"><i class="bx ' + icon + ' mt-1"></i><div>' + html + '</div></li>' });
+        if (o.signature) row('signature', 'bx-pen', Th('SignedBy', o.signature.signerName, moment(o.signature.signedAt)));
+        else row('signature', 'bx-pen', '<span class="text-muted">' + esc(L().SignatureNone || '') + '</span>');
         const a = o.approval;
-        if (a && a.auto) row('bx-check-double', esc(L().AutoApproved || ''));
+        if (a && a.auto) row('approval', 'bx-check-double', esc(L().AutoApproved || ''));
         else if (a && a.decision) {
             const names = (o.approvalRequirement && o.approvalRequirement.approverNames) || {};
             const by = names[a.decidedByUserId] || '';
-            row(a.decision === 'approve' ? 'bx-check' : 'bx-x-circle', Th('Decision_' + String(a.decision).replace(/-/g, '_'), by, moment(a.decidedAt)) + (a.reason ? '<small class="d-block">' + Th('ReasonLine', a.reason) + '</small>' : ''));
+            row('approval', a.decision === 'approve' ? 'bx-check' : 'bx-x-circle', Th('Decision_' + String(a.decision).replace(/-/g, '_'), by, moment(a.decidedAt)) + (a.reason ? '<small class="d-block">' + Th('ReasonLine', a.reason) + '</small>' : ''));
         } else if (o.status === 'pending_approval') {
             const names = Object.values((o.approvalRequirement && o.approvalRequirement.approverNames) || {}).filter(Boolean).join(', ');
-            row('bx-time-five', names ? Th('AwaitingApprover', names) : esc(L().AwaitingApproverUnknown || ''));
+            row('approval', 'bx-time-five', names ? Th('AwaitingApprover', names) : esc(L().AwaitingApproverUnknown || ''));
         }
         const t = o.transmission;
-        if (t && t.transmittedAt) row('bx-send', Th('TransmittedAt', (o.depot || {}).name || '', moment(t.transmittedAt)));
-        else if (t && t.lastStatus === 'failed') row('bx-error text-danger', esc(L().TransmissionFailedLine || ''));
-        if (o.cancellation) row('bx-block', Th('CancelledLine', moment(o.cancellation.at)) + '<small class="d-block">' + Th('ReasonLine', o.cancellation.reason) + '</small>' + cancelNotices(o));
+        if (t && t.transmittedAt) row('delivery', 'bx-send', Th('TransmittedAt', (o.depot || {}).name || '', moment(t.transmittedAt)));
+        else if (t && t.lastStatus === 'failed') row('delivery', 'bx-error text-danger', esc(L().TransmissionFailedLine || ''));
+        if (o.cancellation) row('approval', 'bx-block', Th('CancelledLine', moment(o.cancellation.at)) + '<small class="d-block">' + Th('ReasonLine', o.cancellation.reason) + '</small>' + cancelNotices(o));
         if (o.depotResponse) {
             const lines = (o.depotResponse.partialLines || []).map((p) => {
                 const l = (o.lines || []).find((x) => x.lineNo === p.lineNo) || {};
                 return '<small class="d-block">' + Th('PartialLine', (l.sku || {}).name || '', C.num(p.deliveredQuantity, culture(), 0), C.num(l.quantity, culture(), 0)) + '</small>';
             }).join('');
-            row('bx-package', depotResponseBadge(o.depotResponse.status) + lines + (o.depotResponse.note ? '<small class="d-block">' + bidi(o.depotResponse.note) + '</small>' : ''));
+            row('delivery', 'bx-package', depotResponseBadge(o.depotResponse.status) + lines + (o.depotResponse.note ? '<small class="d-block">' + bidi(o.depotResponse.note) + '</small>' : ''));
         }
-        if (o.note) row('bx-note', Th('NoteLine', o.note));
-        return '<ul class="list-unstyled mb-0 po-state">' + rows.join('') + '</ul>';
+        if (o.note) row('delivery', 'bx-note', Th('NoteLine', o.note));
+        return rows;
+    };
+
+    /** Signature, approval and transmission in one list (the approval screen, the quick view) — the lines in their own order. */
+    const stateHtml = (order) => '<ul class="list-unstyled mb-0 po-state">' + stateRows(order).map((r) => r.html).join('') + '</ul>';
+
+    /**
+     * SYNC S1B (owner decision crm-sync-s1b-uic-01) — the details page follows the FORM's card map: the head card (the order's
+     * own facts — the pharmacy and the depot are in their own cards), the pharmacy, the delivery (depot · requested day ·
+     * the transmission, the depot's answer and the note), "is approval needed?" (the approval and a cancellation) and the
+     * pharmacist's signature. The same lines as stateHtml, card by card; nothing new is read.
+     */
+    const detailCards = (order) => {
+        const o = order || {};
+        // "is approval needed?" as the form says it for an order that has left the draft: the CRM's own answer, its reasons
+        // and the approvers by name; a draft's answer is not known yet (the form previews it)
+        const needHtml = (x) => {
+            const req = x.approvalRequirement;
+            if (!req) return '<p class="mb-0 text-muted">' + esc(L().Need_unknown || '') + '</p>';
+            const names = Object.values(req.approverNames || {}).filter(Boolean).join(', ');
+            return '<p class="mb-1 text-heading">' + esc(req.required ? L().Need_yes : L().Need_no) + '</p>'
+                + (req.reasons || []).map((r) => '<small class="d-block text-muted">' + esc(L()[r === 'tenant-setting' ? 'Need_tenant_setting' : 'Need_soft'] || '') + '</small>').join('')
+                + (names ? '<small class="d-block mt-1">' + Th('Approver_line', names) + '</small>' : '');
+        };
+        const ph = o.pharmacy || {};
+        const dl = (rows, cols) => '<dl class="po-facts row g-2 mb-0">' + rows.filter((r) => r[1]).map((r) => '<div class="' + cols + '"><dt class="small text-muted fw-normal">' + esc(L()[r[0]] || '') + '</dt><dd class="mb-0 text-heading">' + bidi(r[1]) + '</dd></div>').join('') + '</dl>';
+        const rows = stateRows(o);
+        const list = (part) => { const own = rows.filter((r) => r.part === part); return own.length ? '<ul class="list-unstyled mb-0 po-state">' + own.map((r) => r.html).join('') + '</ul>' : ''; };
+        return {
+            head: dl([['FactCode', o.code], ['FactDate', moment(o.createdAt)], ['FactRep', (o.rep || {}).displayName], ['FactSeller', (o.seller || {}).name],
+                ['FactMode', o.priceMode === 'priced' ? T('ModePriced', o.currency || '') : T('ModeQuantity')]], 'col-6 col-md-4'),
+            pharmacy: dl([['FactPharmacy', [ph.name, ph.cityName].filter(Boolean).join(' \u00b7 ')]], 'col-12'),
+            delivery: dl([['FactDepot', (o.depot || {}).name], ['FactDelivery', day(o.requestedDeliveryDate)]], 'col-6') + (list('delivery') ? '<div class="mt-3">' + list('delivery') + '</div>' : ''),
+            approval: needHtml(o) + (list('approval') ? '<div class="mt-3">' + list('approval') + '</div>' : ''),
+            signature: list('signature')
+        };
     };
 
     /** Screen C — "Neden onayımda?": the tenant setting and / or each line over a soft limit with its messages. */
@@ -376,7 +412,7 @@
         esc: esc, bidi: bidi, T: T, Th: Th, day: day, moment: moment, money: money, pct: pct, culture: culture, request: request, data: data,
         errorText: errorText, statusBadge: statusBadge, outcomeBadge: outcomeBadge, depotResponseBadge: depotResponseBadge, findingHtml: findingHtml,
         facts: facts, linesTable: linesTable, totals: totals, timelineHtml: timelineHtml, trailHtml: trailHtml, askReason: askReason, toast: toast,
-        formLineHtml: formLineHtml, lineResult: lineResult, stateHtml: stateHtml, whyHtml: whyHtml, limitsTable: limitsTable, historyHtml: historyHtml,
+        formLineHtml: formLineHtml, lineResult: lineResult, stateHtml: stateHtml, detailCards: detailCards, whyHtml: whyHtml, limitsTable: limitsTable, historyHtml: historyHtml,
         lineHeadHtml: lineHeadHtml, lineCells: lineCells, skuFactsText: skuFactsText, priceSourceHtml: priceSourceHtml,
         confirm: confirm, flashToast: flashToast, takeFlashToast: takeFlashToast
     };
