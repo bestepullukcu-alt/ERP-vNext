@@ -71,13 +71,30 @@ info:
     (status, decision, source, event, adjustment, movement type) are translated with the service resx (CycleCountEvidenceText_{lang}); a name,
     SKU or lot that cannot be read is the localized "could not be read" word, never an id (FIX-01). Insert-only: an export and its bytes are
     written once and never changed; a download is a read (service log), not an event.
-  version: 1.1.0
+
+    1.2.0 (CT single-writer step, additive over 1.1.0 — MOD-0181-FU01 r4, owner decision K-2; frozen before FU01 DL-1, Q-3 = A):
+    CycleCountLine gains four optional display members — locationCode (the bin's Location code), skuCode (PRODUCT-MASTER getSku
+    canonicalCode), skuName (PRODUCT-MASTER getSku name, copied as is) and lotNumber (the registered lot's LotNumber; when lotId is a
+    hand-written lot text, not the registered lot form, that text itself). They are written once, when the line is opened (release: the
+    Snapshot line; addCycleCountLine: the Found line; requestCountRecount: copied from the source line), and never change or disappear
+    afterwards (Q-1 = A): evidence of the value at that moment, not a master-data copy — the ids (locationId, item, lotId) stay authoritative
+    and no rule reads these members. They carry no quantity and are not derived from one, so blind rule 12 does not hide them: they are on
+    every answer that carries the line, blind or not. skuName is single-valued and not translated: Accept-Language does not change it and the
+    service writes no resx text into it (Q-2). A value that is empty or cannot be read is not written (rule 4: the member is absent — never an
+    id, a placeholder or a translated word). Request bodies do not accept them (an unknown member stays 400 INVALID_REQUEST).
+    listCycleCounts gains two optional query filters: assignedTo (uuid — only the counts assigned to that user; an unknown user gives an
+    empty page) and unassigned (boolean — true: only the counts without an assignee; false: no filter, as absent); both together
+    (assignedTo + unassigned=true) -> 400 INVALID_REQUEST. They are ANDed with status, warehouseId and q after the company and soft-delete
+    filter; total is the filtered count, paging and order are unchanged. No operation, permission, error code, enum, required list or event
+    changed; contractVersion stays "v1". The 1.1.0 text above is kept as written; nothing of 1.1.0 was changed or removed except
+    info.version, x-source-pack (appended), x-changelog (one line appended) and this appended paragraph.
+  version: 1.2.0
   x-status: FROZEN
   x-owner: MOD-0181
   x-owner-service: Diten.InventoryService
   x-authored-by: control-tower
   x-source-proposal: docs/analysis/contracts/drafts/wms-count-bundle-v1-proposal.md
-  x-source-pack: "execution/domains/supply-chain-execution/module-packs/MOD-0181-cycle-counting.md r8 (sha256 f943ab48c0bcdcab512cc1fd21dd80e0710649b29bb520fb90bae2f840eaa856)"
+  x-source-pack: "execution/domains/supply-chain-execution/module-packs/MOD-0181-cycle-counting.md r8 (sha256 f943ab48c0bcdcab512cc1fd21dd80e0710649b29bb520fb90bae2f840eaa856); MOD-0181-FU01 r4 (sha256 3ccd6397e5f011b2159c67c09b97a4b241653578205bf8b365cc30e0f607f7ba)"
   x-consumes: [INVENTORY-BUNDLE, LOCATION, TRACE-BUNDLE, PRODUCT-MASTER]
   x-implemented-by-slice:
     DL-1: [listCycleCounts, createCycleCount, getCycleCount, updateCycleCount, bulkDeleteCycleCounts, releaseCycleCount, cancelCycleCount, listCycleCountLines, listCycleCountEvents]
@@ -88,6 +105,7 @@ info:
   x-changelog:
     - "1.0.0 — CT freeze of DL-1…DL-4 (MOD-0181 pack r8; proposal §1 rules, §3 schemas, §4.1–§4.3 operations and the DL-4 row of §4.4, §5 error codes, §6 state machine). 22 operations, 25 COUNT_* codes. The DL-5 rows of §4.4 (Evidence Pack) are not frozen — they come in their own additive version. Code-truth notes (a)–(e) in the description."
     - "1.1.0 — additive (MOD-0181 DL-5 Evidence Pack, CT single-writer step after WP-0181-DL5-FIX-01 VERIFIED): proposal §3.11, the DL-5 rows of §4.4 and §5.3 — createCountEvidenceExport (POST /cycle-counts/{countId}/evidence-exports, cycle-count.evidence.export), listCountEvidenceExports (GET /count-evidence-exports) and getCountEvidenceExportFile (GET /count-evidence-exports/{exportId}/file, both cycle-count.evidence.read); CountEvidenceExport (closed, no null, 13 required members), CountEvidenceExportPage, CreateCountEvidenceExportRequest {idempotencyKey, format}, CountEvidenceFormat, CountEvidenceStatus, CountEvidenceLanguage; COUNT_EVIDENCE_NOT_FOUND (404), COUNT_EVIDENCE_INTEGRITY (500). Language rule written as the code does it (q-ordered Accept-Language, primary subtag, else en; CT DÜŞÜK-3). x-not-in-this-version removed. No existing path, parameter, property, type, required list, status code or enum value of 1.0.0 changed or was removed."
+    - "1.2.0 — additive (MOD-0181-FU01 r4 line display codes and assignee filter, CT single-writer step before FU01 DL-1, Q-3 = A): CycleCountLine + locationCode, skuCode, skuName, lotNumber (optional Text, not in required; written once when the line is opened; skuName = PRODUCT-MASTER getSku name as is, not translated); listCycleCounts + assignedTo (query, uuid) and unassigned (query, boolean; both together 400 INVALID_REQUEST). No existing path, parameter, property, type, required list, status code, enum value or error code of 1.1.0 changed or was removed and CycleCountLine.description is unchanged; 25 operations, 27 codes."
   x-state-machines:
     cycleCount:
       - "— -> Draft: createCycleCount"
@@ -124,6 +142,8 @@ paths:
         - { name: status, in: query, required: false, schema: { type: array, items: { $ref: '#/components/schemas/CycleCountStatus' } }, style: form, explode: true }
         - { name: warehouseId, in: query, required: false, schema: { type: string, format: uuid } }
         - { name: q, in: query, required: false, description: count number, schema: { type: string } }
+        - { name: assignedTo, in: query, required: false, description: "1.2.0 (MOD-0181-FU01): only the counts assigned to this user (an unknown user -> empty page); not with unassigned=true (400 INVALID_REQUEST)", schema: { type: string, format: uuid } }
+        - { name: unassigned, in: query, required: false, description: "1.2.0 (MOD-0181-FU01): true = only the counts without an assignee; false = no filter (as absent); with assignedTo -> 400 INVALID_REQUEST", schema: { type: boolean } }
         - { $ref: '#/components/parameters/Page' }
         - { $ref: '#/components/parameters/PageSize' }
       responses:
@@ -702,6 +722,11 @@ components:
         integrityResolution: { $ref: '#/components/schemas/CycleCountIntegrityResolution' }
         status: { $ref: '#/components/schemas/CycleCountLineStatus' }
         version: { type: integer, minimum: 1 }
+        # 1.2.0 (MOD-0181-FU01): display members, written once when the line is opened; not in required; not hidden by blind rule 12
+        locationCode: { $ref: '#/components/schemas/Text' }
+        skuCode: { $ref: '#/components/schemas/Text' }
+        skuName: { $ref: '#/components/schemas/Text' }
+        lotNumber: { $ref: '#/components/schemas/Text' }
     # ── §3.6 / §3.7 (DL-3) ──
     CycleCountDecision:
       type: object
