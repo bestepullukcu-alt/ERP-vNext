@@ -525,6 +525,45 @@ public sealed class WavePendingReleaseTests : IClassFixture<WaveApiFactory>, IDi
         Assert.Equal(("2", "Issued"), (Stops(s), s.IssuanceState(p[2])));
     }
 
+    /// <summary>
+    /// (p16d) S-15az: resetting the counter when the order cannot be listed (the list is full) makes it stop the round again.
+    /// </summary>
+    [Fact]
+    public async Task AC15_p16d_at_the_threshold_with_a_full_list_the_order_is_skipped_and_keeps_its_counter()
+    {
+        using var factory = ConfiguredWaveApiFactory.With(("PendingReleaseStuckMax", 1));
+        var (s, p) = await ClosedAsync(factory, 1);                                          // Q1
+        var failing = new Dictionary<Guid, Func<Exception>> { [p[0]] = OrderError };
+        s.Poison(id => failing.TryGetValue(id, out var f) ? f() : null);
+        await s.PendingRoundAsync();
+        Assert.Equal(p, s.StuckIds());                                                       // the list (max 1) is full: [Q1]
+        var p1 = await s.PendingAsync();
+        failing[p1] = Timeout;
+
+        await s.PendingRoundAsync();                                                         // round 1: P1 goes first and stops the round
+        Assert.Equal("0", Stops(s));
+        for (var round = 2; round <= 3; round++)
+        {
+            var n = await s.PendingAsync();
+            await s.PendingRoundAsync();
+            Assert.Equal(((round - 1).ToString(), "Issued"), (Stops(s), s.IssuanceState(n)));
+        }
+
+        var n4 = await s.PendingAsync();
+        await s.PendingRoundAsync();                                                         // round 4: the threshold — but the list is full
+        Assert.Equal(("Issued", 0), (s.IssuanceState(n4), _meters.ConnectionStoppedTours(s.W.Warehouse)));
+        Assert.Equal(p, s.StuckIds());
+        Assert.Contains(Log(s, "pending_release_list_full_skipped"), l => l.Values["skipped"] == "1");
+        var stopsBefore = Log(s, "pending_release_stopped").Count(l => l.Values["stopReason"] == "ConnectionError");
+
+        var n5 = await s.PendingAsync();
+        await s.PendingRoundAsync();                                                         // round 5: skipped again — the counter stayed at the threshold
+        Assert.Equal(("Issued", 0), (s.IssuanceState(n5), _meters.ConnectionStoppedTours(s.W.Warehouse)));
+        Assert.Equal(stopsBefore, Log(s, "pending_release_stopped").Count(l => l.Values["stopReason"] == "ConnectionError"));
+        Assert.Equal(p, s.StuckIds());
+        Assert.Equal("Deferred", s.IssuanceState(p1));
+    }
+
     /// <summary>(p16e) S-15bd: suspects before the stuck retries → the stuck list is starved by a suspect that stops every round first.</summary>
     [Fact]
     public async Task AC15_p16e_stuck_orders_are_retried_before_a_suspect()
@@ -640,22 +679,23 @@ public sealed class WavePendingReleaseTests : IClassFixture<WaveApiFactory>, IDi
     public async Task AC15_p18b_a_warehouse_that_ran_out_of_work_comes_back_when_a_pending_order_appears()
     {
         using var factory = ConfiguredWaveApiFactory.With(("PendingReleaseBatch", 1), ("PendingReleaseMaxBatchesPerTour", 3));
-        var (d8, e, d9, f, calls) = await TwoWarehousesAsync(factory, 2, 1);
+        var (d8, e, d9, f, calls) = await TwoWarehousesAsync(factory, 1, 3);
         d8.SetManagedRaw(false);
         d9.SetManagedRaw(false);
-        Guid f2 = default;
+        Guid e2 = default;
         var log = factory.AroundIssuance[d9.Tenant];
         factory.AroundIssuance[d9.Tenant] = async (call, work) =>
         {
             var result = await log(call, work);
-            if (call.OutboundId == f[0]) f2 = await d9.PendingAsync();                       // appears at the end of the first pass
+            // pass 2: D8 had nothing to do and was passed over; its new pending order appears while D9's second batch runs
+            if (call.OutboundId == f[1]) e2 = await d8.PendingAsync();
             return result;
         };
 
         await RoundAsync(factory, d8, d9);
 
-        Assert.Equal([e[0], f[0], e[1], f2], calls);
-        Assert.Equal("Issued", d9.IssuanceState(f2));
+        Assert.Equal([e[0], f[0], f[1], e2, f[2]], calls);                                   // D8 is back in pass 3 of the SAME round
+        Assert.Equal("Issued", d8.IssuanceState(e2));
     }
 
     /// <summary>(p19) S-15au (no skip ceiling), S-15av (no cursor), S-15aw (a Warning line per skipped order).</summary>

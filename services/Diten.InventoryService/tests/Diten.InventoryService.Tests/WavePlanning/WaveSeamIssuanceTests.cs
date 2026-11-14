@@ -347,6 +347,8 @@ public sealed class WaveSeamIssuanceTests : IClassFixture<WaveApiFactory>
             Assert.Equal("Cancelled", t["Status"].AsString);
             Assert.Equal(WaveScenario.Reason, t["CancelReason"].AsString);
         });
+        // each cancelled task has its Cancelled timeline row, marked as a wave recall (pack §8.6)
+        Assert.Equal(2, s.TaskEvents(id).Count(e => e["Kind"].AsString == "Cancelled" && e["Data"]["waveRecalled"].AsString == "true"));
         var stored = s.Stored(id);
         Assert.Equal("Allocated", stored["Status"].AsString);
         Assert.Equal("Deferred", stored["PickIssuance"]["State"].AsString);
@@ -365,6 +367,27 @@ public sealed class WaveSeamIssuanceTests : IClassFixture<WaveApiFactory>
         Assert.True((await s.IssueAsync(id, next)).Issued);
         Assert.Equal(4, s.Tasks(id).Count);
         Assert.Equal(2, s.Tasks(id).Count(t => t["Status"].AsString == "Open" && t["WaveRef"]["WaveId"].ToString() == next.ToString("D")));
+    }
+
+    /// <summary>
+    /// MOD-0178 defect fixed with the owner's approval (XMC-001, Beste 2026-11-13): cancelling an outbound that was never picked (no
+    /// put-back task is opened) closes its pick tasks — each of them now has its <c>Cancelled</c> timeline row (the store dropped the rows
+    /// when no new task came with them). Sabotage: put the early return back → this case and the withdrawal's rows are red.
+    /// </summary>
+    [Fact]
+    public async Task MOD0178_cancelling_an_unpicked_outbound_writes_a_Cancelled_row_for_each_pick_task_it_closes()
+    {
+        var s = await WaveSeam.ReadyAsync(_factory, managed: false);
+        var id = await s.OutboundAsync(40);                                                   // two pick tasks, opened at allocation
+        Assert.Equal(2, s.Tasks(id).Count);
+
+        await s.CancelOutboundAsync(id);
+
+        Assert.All(s.Tasks(id), t => Assert.Equal("Cancelled", t["Status"].AsString));
+        Assert.Equal(2, s.O.P.W.Stored(WarehouseCollections.Tasks).Count(t => t["Kind"].AsString == "Pick"));   // no put-back task was opened
+        var rows = s.TaskEvents(id).Where(e => e["Kind"].AsString == "Cancelled").ToList();
+        Assert.Equal(s.Tasks(id).Select(t => t["_id"].ToString()).Order(), rows.Select(e => e["TaskId"].ToString()).Order());
+        Assert.All(rows, e => Assert.Equal(OutboundFlow.Reason, e["Data"]["cancelReason"].AsString));
     }
 
     [Fact]

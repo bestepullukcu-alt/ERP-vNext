@@ -220,6 +220,7 @@ public sealed class WaveReleaseTests : IClassFixture<WaveApiFactory>
     [Fact]
     public void The_recovery_scan_uses_the_maintenance_index()
     {
+        _ = _factory.Services;      // the host first: serializers, class maps and the indexes exist before the scan is explained
         var tenant = Guid.NewGuid();
         var filter = WaveMaintenanceScan.ExpiredReleases(DateTimeOffset.UtcNow, [tenant])
             .Render(BsonSerializer.SerializerRegistry.GetSerializer<Wave>(), BsonSerializer.SerializerRegistry);

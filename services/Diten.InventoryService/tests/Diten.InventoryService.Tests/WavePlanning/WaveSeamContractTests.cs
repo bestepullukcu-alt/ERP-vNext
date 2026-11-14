@@ -48,6 +48,43 @@ public sealed class WaveSeamContractTests : IClassFixture<WaveApiFactory>
         Assert.False(read.TryGetProperty("wave", out _));
     }
 
+    /// <summary>
+    /// CT decision 2026-11-13 (S3): the rule lives in MOD-0180's <c>WaveSeamBsonMappings</c>, registered by <c>AddWavePlanning</c> — measured
+    /// here on the host (the case above) and, once, WITHOUT it: a class map without the rule stores both members as null, i.e. it adds a
+    /// member to every MOD-0178 outbound and task document. Sabotage: drop a SetIgnoreIfNull line → the case above and AC-18's sha are red.
+    /// </summary>
+    [Fact]
+    public void X1_X2_without_the_seam_mapping_a_null_member_would_be_stored()
+    {
+        _ = _factory.Services;      // the host first: the service registers its serializers and class maps once per process
+
+        static MongoDB.Bson.BsonDocument Stored<T>(T value, bool withRule) where T : class
+        {
+            var map = new MongoDB.Bson.Serialization.BsonClassMap<T>(m => m.AutoMap());
+            if (withRule)
+            {
+                foreach (var member in map.DeclaredMemberMaps.Where(m => m.MemberName is "PickIssuance" or "WaveRef")) member.SetIgnoreIfNull(true);
+            }
+
+            map.Freeze();
+            var document = new MongoDB.Bson.BsonDocument();
+            using var writer = new MongoDB.Bson.IO.BsonDocumentWriter(document);
+            new MongoDB.Bson.Serialization.BsonClassMapSerializer<T>(map).Serialize(MongoDB.Bson.Serialization.BsonSerializationContext.CreateRoot(writer), new MongoDB.Bson.Serialization.BsonSerializationArgs(typeof(T), true, false), value);
+            return document;
+        }
+
+        var outbound = new Diten.InventoryService.Domain.Warehouse.Entities.OutboundShipment();
+        var task = new Diten.InventoryService.Domain.Warehouse.Entities.WarehouseTask();
+
+        Assert.True(Stored(outbound, withRule: false)["PickIssuance"].IsBsonNull);            // no AddWavePlanning: a null member IS written
+        Assert.True(Stored(task, withRule: false)["WaveRef"].IsBsonNull);
+        Assert.False(Stored(outbound, withRule: true).Contains("PickIssuance"));
+        Assert.False(Stored(task, withRule: true).Contains("WaveRef"));
+        // … and the host's registered maps carry the rule
+        Assert.True(MongoDB.Bson.Serialization.BsonClassMap.LookupClassMap(typeof(Diten.InventoryService.Domain.Warehouse.Entities.OutboundShipment)).GetMemberMap("PickIssuance").IgnoreIfNull);
+        Assert.True(MongoDB.Bson.Serialization.BsonClassMap.LookupClassMap(typeof(Diten.InventoryService.Domain.Warehouse.Entities.WarehouseTask)).GetMemberMap("WaveRef").IgnoreIfNull);
+    }
+
     /// <summary>X-8 / CT rule "Deferred: the state only" — the stored wave members of a deferred outbound never reach the wire.</summary>
     [Fact]
     public async Task X8_a_deferred_outbound_answers_pickIssuance_with_the_state_only()

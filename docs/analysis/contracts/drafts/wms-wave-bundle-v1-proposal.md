@@ -216,7 +216,7 @@
   cutoffHitRate?, linesPerPickerHour? } }` (paket §8.16).
 - `PendingRelease` (DL-2, ayar kapatma cevabı eki): `{ issuedCount, failed[] { outboundId, outboundNumber, code }, remainingCount, stopReason? }`;
   `stopReason` ∈ `ConnectionError` \| `RepeatedOrderErrors` \| `NewStuckLimit` \| `Reopened` (ilk turda; `RoundBudgetReached` ve
-  `ListFullSkipLimit` yalnız bakım turunda, kabloya çıkmaz); `failed[].code` ∈ `WAVE_INVENTORY_UNAVAILABLE` \| `WAVE_PENDING_ORDER_ERROR` (paket §8.19 Akış adım 3).
+  `ListFullSkipLimit` yalnız bakım turunda, kabloya çıkmaz); `failed[].code` ∈ `WAVE_INVENTORY_UNAVAILABLE` \| `WAVE_PENDING_ORDER_ERROR` \| `OutboundCancelled` \| `NotAllocated` \| `NotDeferred` \| `IssuedToOtherWave` (paket §8.19 Akış adım 3 ve "Kısmi başarısızlık": tarama ile çağrı arasında MOD-0178'de değişen sipariş atlanır, satırı port kodunu taşır — CT kararı 2026-11-13).
 
 ## 4. Operations
 

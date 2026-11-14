@@ -207,8 +207,6 @@ public sealed class WavePickIssuanceService : IWavePickIssuance
                     }
 
                     await session.InsertEventsAsync(events, tx);
-                    // OPEN (reported to CT, WP-0180-DL2): MOD-0178's InsertTasksAsync writes timeline rows only together with a new task, so
-                    // these Cancelled rows are not stored yet — the store is not in this slice's XMC-001 table. Withdraw has no caller before DL-3.
                     await session.InsertTasksAsync([], taskEvents, tx);
                     return new WarehouseWriteOutcome(1, copy.Id);
                 }, cancellationToken);

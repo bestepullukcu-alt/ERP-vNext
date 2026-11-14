@@ -168,10 +168,18 @@ public sealed class LoginOnlyEndpointGuardTests
     /// and_rejects_delegated_header, Start_result_rejects_delegated_header_and_unknown_body_field,
     /// Cancellation_preflight_is_service_only_and_rejects_delegated_or_tenant_headers,
     /// Cancellation_dual_auth_binds_service_and_delegated_requester_without_generic_permission).</para>
+    ///
+    /// <para><b>InternalTenantSecretsController</b> (Write, Rotate, Revoke, Metadata; caller: a consumer service of the
+    /// tenant secret vault, MOD-0012-FU01 pack 14, CT approval 2026-11-14). The scheme validates an RS256 service token with
+    /// exact claims and the TRUSTED_SECRET_VAULT_CONSUMER audience. Inside, the gate requires the token's client and service
+    /// name to be an entry of the consumer list fixed in code and, on the three writing actions, a delegated user of the
+    /// SAME tenant holding the entry's permission (TenantSecretsInternalHttpMongoTests.UnauthorizedWriters_ZeroWrites,
+    /// The_metadata_endpoint_refuses_a_person_and_an_unlisted_service).</para>
     /// </summary>
     private static readonly Dictionary<string, string> TrustedServiceSchemeControllers = new(StringComparer.Ordinal)
     {
-        ["InternalTrustedWorkflowConsumerController"] = TrustedServiceTokenValidationExtensions.WorkflowAuthenticationScheme
+        ["InternalTrustedWorkflowConsumerController"] = TrustedServiceTokenValidationExtensions.WorkflowAuthenticationScheme,
+        ["InternalTenantSecretsController"] = TrustedServiceTokenValidationExtensions.SecretVaultAuthenticationScheme
     };
 
     [Fact]
