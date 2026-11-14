@@ -2722,6 +2722,12 @@
   <data name="Help.COMFXRATELIST.Step4" xml:space="preserve">
     <value>يستخدم الطلب أحدث سعر في يومه أو قبله؛ وبدونه لا يُعرض معادل محلي.</value>
   </data>
+  <data name="Help.COMFXRATELIST.Step5Title" xml:space="preserve">
+    <value>فتح السعر</value>
+  </data>
+  <data name="Help.COMFXRATELIST.Step5" xml:space="preserve">
+    <value>انقر على الشركة في الصف: يظهر السعر مع مصدره ووقت إنشائه وآخر تغيير عليه؛ و«تصحيح» موجود هناك أيضًا.</value>
+  </data>
   <data name="Help.PUTAWAYTASKS.Purpose" xml:space="preserve">
     <value>انقل المخزون المستلم من موقع الاستلام إلى رفّه وأكّد ذلك؛ ينقل التأكيد المخزون في دفتر المخزون.</value>
   </data>

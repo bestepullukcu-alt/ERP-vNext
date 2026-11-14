@@ -113,7 +113,8 @@ const FxRatesList = (function () {
                 columnDefs: [
                     { targets: '_all', orderable: false },
                     { targets: 0, className: 'control', searchable: false, responsivePriority: 1, render: () => '' },
-                    { targets: 1, className: 'all', render: (d, type, full) => U.bidi(PU.companyName(companies, full.legalEntityId) || full.legalEntityId || '') },
+                    // SYNC S1B — the row opens its details page (MOD-0156 §5 FxRates Details), as the rules list's product cell does
+                    { targets: 1, className: 'all', render: (d, type, full) => '<a class="fw-medium text-heading" href="/Commercial/Pricing/FxRates/Details/' + encodeURIComponent(full.id) + '">' + U.bidi(PU.companyName(companies, full.legalEntityId) || full.legalEntityId || '') + '</a>' },
                     { targets: 2, responsivePriority: 2, render: (d, type, full) => pair(full) },
                     { targets: 3, render: (d, type, full) => esc(U.day(full.rateDate)) },
                     { targets: 4, render: (d, type, full) => rate(full) },

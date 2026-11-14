@@ -2722,6 +2722,12 @@
   <data name="Help.COMFXRATELIST.Step4" xml:space="preserve">
     <value>An order uses the latest rate on or before its day; without one, no local equivalent is shown.</value>
   </data>
+  <data name="Help.COMFXRATELIST.Step5Title" xml:space="preserve">
+    <value>Open a rate</value>
+  </data>
+  <data name="Help.COMFXRATELIST.Step5" xml:space="preserve">
+    <value>Click the company in a row: the rate with its source, when it was created and its last change; “Correct” is there too.</value>
+  </data>
   <data name="Help.PUTAWAYTASKS.Purpose" xml:space="preserve">
     <value>Move received stock from the receiving location to its bin and confirm it; the confirmation moves the stock in the stock ledger.</value>
   </data>

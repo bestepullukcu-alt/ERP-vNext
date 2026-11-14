@@ -2722,6 +2722,12 @@
   <data name="Help.COMFXRATELIST.Step4" xml:space="preserve">
     <value>订单使用当日或之前的最新汇率；若无汇率则不显示本币等值。</value>
   </data>
+  <data name="Help.COMFXRATELIST.Step5Title" xml:space="preserve">
+    <value>打开汇率</value>
+  </data>
+  <data name="Help.COMFXRATELIST.Step5" xml:space="preserve">
+    <value>点击行中的公司：显示汇率及其来源、创建时间和最近修改；“更正”也在该页面。</value>
+  </data>
   <data name="Help.PUTAWAYTASKS.Purpose" xml:space="preserve">
     <value>将收货库位的库存移至其货位并确认；确认后库存在库存台账中移动。</value>
   </data>

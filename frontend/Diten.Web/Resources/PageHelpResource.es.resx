@@ -2722,6 +2722,12 @@
   <data name="Help.COMFXRATELIST.Step4" xml:space="preserve">
     <value>Un pedido usa el último tipo de su día o anterior; sin tipo, no se muestra equivalente local.</value>
   </data>
+  <data name="Help.COMFXRATELIST.Step5Title" xml:space="preserve">
+    <value>Abrir un tipo</value>
+  </data>
+  <data name="Help.COMFXRATELIST.Step5" xml:space="preserve">
+    <value>Haga clic en la empresa de una fila: el tipo con su fuente, su creación y su último cambio; «Corregir» también está ahí.</value>
+  </data>
   <data name="Help.PUTAWAYTASKS.Purpose" xml:space="preserve">
     <value>Mueva el stock recibido desde la ubicación de recepción a su hueco y confírmelo; la confirmación mueve el stock en el libro de stock.</value>
   </data>

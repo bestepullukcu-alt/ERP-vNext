@@ -96,7 +96,7 @@ public sealed class CommercialPricingController : CrmGatewayProxy
             ("rules", "create") => m.CanCreateRule,
             ("rules", "edit") => m.CanUpdateRule,
             ("history", _) => m.CanReadHistory,
-            ("fx", "index") => m.CanReadFx,
+            ("fx", "index") or ("fx", "details") => m.CanReadFx,
             ("fx", "create") => m.CanCreateFx,
             ("fx", "edit") => m.CanUpdateFx,
             _ => false
@@ -153,6 +153,9 @@ public sealed class CommercialPricingController : CrmGatewayProxy
 
     [HttpGet("FxRates/Edit/{id:guid}")]
     public IActionResult FxEditPage(Guid id) => Page("FxRates/Edit.cshtml", "fx", "edit", id);
+
+    [HttpGet("FxRates/Details/{id:guid}")]
+    public IActionResult FxDetailsPage(Guid id) => Page("FxRates/Details.cshtml", "fx", "details", id);
 
     // ═══ four eyes ═════════════════════════════════════════════════════════════════════════════════════════════
 

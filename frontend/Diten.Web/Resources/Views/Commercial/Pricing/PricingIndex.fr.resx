@@ -910,4 +910,10 @@
   <data name="Err_conflict" xml:space="preserve">
     <value>Quelqu'un d'autre l'a modifié entre-temps. Rechargez et réessayez.</value>
   </data>
+  <data name="FxDetailsTitle" xml:space="preserve">
+    <value>Taux de change</value>
+  </data>
+  <data name="ColCreated" xml:space="preserve">
+    <value>Création</value>
+  </data>
 </root>

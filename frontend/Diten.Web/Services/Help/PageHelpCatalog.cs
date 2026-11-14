@@ -60,7 +60,7 @@ public static class PageHelpCatalog
             ["COMPRICINGRULEFORM"] = ["bx-key", "bx-edit-alt", "bx-calculator", "bx-send"],
             ["COMPRICINGTRIAL"] = ["bx-edit", "bx-play", "bx-badge-check", "bx-list-check"],
             ["COMPRICINGHISTORY"] = ["bx-filter-alt", "bx-transfer-alt", "bx-shield-quarter", "bx-show"],
-            ["COMFXRATELIST"] = ["bx-plus-circle", "bx-edit-alt", "bx-lock-alt", "bx-calendar"],
+            ["COMFXRATELIST"] = ["bx-plus-circle", "bx-edit-alt", "bx-lock-alt", "bx-calendar", "bx-detail"],
             ["CRMDOCTORINSIGHTTHRESHOLDS"] = ["bx-table", "bx-edit-alt", "bx-check-circle", "bx-plus-circle", "bx-history"],
             ["OBJECTIONRESPONSES"] = ["bx-filter-alt", "bx-plus-circle", "bx-send", "bx-check-shield", "bx-archive"],
             ["COMPETITORPRODUCTS"] = ["bx-filter-alt", "bx-plus-circle", "bx-user-voice", "bx-task", "bx-git-merge"],

@@ -26,7 +26,7 @@ public sealed class PricingIndex
         "NewList", "NewRule", "NewRate", "QuickView", "EmptyTitle", "EmptyText", "ColCompany", "ColCountry", "ColCurrency", "ColKind",
         "ColValidity", "ColItems", "ColVersion", "ColSku", "ColBarcode", "ColDepotPrice", "ColPharmacistPrice", "ColPublicPrice", "ColVat",
         "ColDiff", "ColProduct", "ColMaxDiscount", "ColMaxMf", "ColMaxCombined", "ColQuantity", "ColUnitPrice", "ColPair", "ColRateDate",
-        "ColRate", "ColSource", "ColUpdated", "ColRowNo", "ColSourceCode", "ColRowStatus", "CompanyAll", "CountryAll", "CurrencyAll",
+        "ColRate", "ColSource", "ColUpdated", "ColCreated", "ColRowNo", "ColSourceCode", "ColRowStatus", "CompanyAll", "CountryAll", "CurrencyAll",
         "KindAll", "Kind_official", "Kind_company", "StatusAll", "ProductLabel", "ProductPlaceholder", "AllOption", "SearchHint",
         "Searching", "NoMatch", "TypeAll", "ItemsCount", "ItemsShown", "ValidityRange", "ValidityFrom", "AlwaysValid", "Badge_draft",
         "Badge_in_review", "Badge_planned", "Badge_in_force", "Badge_past", "Badge_discarded", "Badge_unknown", "RuleSt_draft",
@@ -66,7 +66,7 @@ public sealed class PricingIndex
         "RuleDetailsTitle", "RuleKeySection", "LimitsSection", "SegmentLabel", "SegmentSoon", "Optional", "MaxDiscountLabel", "MaxMfLabel",
         "MaxCombinedLabel", "QuantityLabel", "QuantityMin", "QuantitySoftMax", "QuantityHardMax", "MfRatioHelp", "Revise",
         "VersionsTitle", "TrialTitle", "TrialResult", "TrialEmpty", "TryButton", "AsOfLabel", "TierLabel",
-        "HistoryTitle", "FxTitle", "FxCreateTitle", "FxEditTitle", "RateSection", "SaveRate", "EditRate"
+        "HistoryTitle", "FxTitle", "FxCreateTitle", "FxEditTitle", "FxDetailsTitle", "RateSection", "SaveRate", "EditRate"
         // W6-FIX-b (G-1) / SYNC S1B — each tab says its OWN sentence under its title: PageDescription of the page's own resource
         // (PricingRulesIndex, PricingHistoryIndex, FxRatesIndex); this one's PageDescription is the price lists'.
     ];

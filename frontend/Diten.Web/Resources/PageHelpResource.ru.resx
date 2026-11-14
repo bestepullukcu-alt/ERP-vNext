@@ -2722,6 +2722,12 @@
   <data name="Help.COMFXRATELIST.Step4" xml:space="preserve">
     <value>Заказ берёт последний курс на свой день или ранее; без курса местный эквивалент не показывается.</value>
   </data>
+  <data name="Help.COMFXRATELIST.Step5Title" xml:space="preserve">
+    <value>Открыть курс</value>
+  </data>
+  <data name="Help.COMFXRATELIST.Step5" xml:space="preserve">
+    <value>Нажмите на компанию в строке: курс, его источник, время создания и последнее изменение; «Исправить» тоже там.</value>
+  </data>
   <data name="Help.PUTAWAYTASKS.Purpose" xml:space="preserve">
     <value>Переместите принятый товар из зоны приёмки в его ячейку и подтвердите; подтверждение проводит движение в складском журнале.</value>
   </data>

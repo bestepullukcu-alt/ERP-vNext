@@ -910,4 +910,10 @@
   <data name="Err_conflict" xml:space="preserve">
     <value>其他人在此期间已修改。请刷新后重试。</value>
   </data>
+  <data name="FxDetailsTitle" xml:space="preserve">
+    <value>汇率</value>
+  </data>
+  <data name="ColCreated" xml:space="preserve">
+    <value>创建</value>
+  </data>
 </root>

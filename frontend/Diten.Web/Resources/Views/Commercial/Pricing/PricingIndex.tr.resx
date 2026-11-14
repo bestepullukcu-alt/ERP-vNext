@@ -910,4 +910,10 @@
   <data name="Err_conflict" xml:space="preserve">
     <value>Bu arada başka biri değiştirdi. Yenileyip tekrar deneyin.</value>
   </data>
+  <data name="FxDetailsTitle" xml:space="preserve">
+    <value>Kur</value>
+  </data>
+  <data name="ColCreated" xml:space="preserve">
+    <value>Oluşturma</value>
+  </data>
 </root>

@@ -910,4 +910,10 @@
   <data name="Err_conflict" xml:space="preserve">
     <value>Someone else changed this in the meantime. Reload and try again.</value>
   </data>
+  <data name="FxDetailsTitle" xml:space="preserve">
+    <value>FX rate</value>
+  </data>
+  <data name="ColCreated" xml:space="preserve">
+    <value>Created</value>
+  </data>
 </root>

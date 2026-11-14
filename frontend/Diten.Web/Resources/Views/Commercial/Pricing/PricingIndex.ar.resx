@@ -910,4 +910,10 @@
   <data name="Err_conflict" xml:space="preserve">
     <value>قام شخص آخر بتغييره في الأثناء. أعد التحميل وحاول مجددًا.</value>
   </data>
+  <data name="FxDetailsTitle" xml:space="preserve">
+    <value>سعر الصرف</value>
+  </data>
+  <data name="ColCreated" xml:space="preserve">
+    <value>الإنشاء</value>
+  </data>
 </root>

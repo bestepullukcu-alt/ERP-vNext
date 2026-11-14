@@ -2722,6 +2722,12 @@
   <data name="Help.COMFXRATELIST.Step4" xml:space="preserve">
     <value>Une commande utilise le dernier taux du jour ou d'avant ; sans taux, aucun équivalent local n'est affiché.</value>
   </data>
+  <data name="Help.COMFXRATELIST.Step5Title" xml:space="preserve">
+    <value>Ouvrir un taux</value>
+  </data>
+  <data name="Help.COMFXRATELIST.Step5" xml:space="preserve">
+    <value>Cliquez sur la société d'une ligne : le taux avec sa source, sa création et sa dernière modification ; « Corriger » s'y trouve aussi.</value>
+  </data>
   <data name="Help.PUTAWAYTASKS.Purpose" xml:space="preserve">
     <value>Déplacez le stock reçu de la zone de réception vers son casier et confirmez-le ; la confirmation déplace le stock dans le registre des stocks.</value>
   </data>

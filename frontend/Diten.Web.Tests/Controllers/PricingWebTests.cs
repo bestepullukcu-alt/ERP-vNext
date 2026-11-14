@@ -46,7 +46,7 @@ public sealed class PricingWebTests
     [
         "PriceLists/Index.cshtml", "PriceLists/Create.cshtml", "PriceLists/Edit.cshtml", "PriceLists/Details.cshtml", "PriceLists/Import.cshtml",
         "PricingRules/Index.cshtml", "PricingRules/Create.cshtml", "PricingRules/Edit.cshtml", "PricingRules/Details.cshtml", "Pricing/Trial.cshtml",
-        "PricingHistory/Index.cshtml", "FxRates/Index.cshtml", "FxRates/Create.cshtml", "FxRates/Edit.cshtml"
+        "PricingHistory/Index.cshtml", "FxRates/Index.cshtml", "FxRates/Create.cshtml", "FxRates/Edit.cshtml", "FxRates/Details.cshtml"
     ];
 
     [Theory]
@@ -75,7 +75,7 @@ public sealed class PricingWebTests
         {
             ("lists", "index", ListsRead), ("lists", "details", ListsRead), ("lists", "create", "commercial.price-lists.create"), ("lists", "edit", "commercial.price-lists.update"),
             ("lists", "import", "commercial.price-lists.import"), ("rules", "index", RulesRead), ("rules", "details", RulesRead), ("rules", "create", "commercial.pricing-rules.create"),
-            ("rules", "edit", "commercial.pricing-rules.update"), ("trial", "index", RulesRead), ("fx", "index", FxRead), ("fx", "create", "commercial.fx-rates.create"),
+            ("rules", "edit", "commercial.pricing-rules.update"), ("trial", "index", RulesRead), ("fx", "index", FxRead), ("fx", "details", FxRead), ("fx", "create", "commercial.fx-rates.create"),
             ("fx", "edit", "commercial.fx-rates.update")
         };
         foreach (var (tab, screen, key) in cases)

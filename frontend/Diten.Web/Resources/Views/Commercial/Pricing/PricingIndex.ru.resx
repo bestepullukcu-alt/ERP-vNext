@@ -910,4 +910,10 @@
   <data name="Err_conflict" xml:space="preserve">
     <value>Кто-то изменил это тем временем. Обновите и повторите.</value>
   </data>
+  <data name="FxDetailsTitle" xml:space="preserve">
+    <value>Курс</value>
+  </data>
+  <data name="ColCreated" xml:space="preserve">
+    <value>Создание</value>
+  </data>
 </root>

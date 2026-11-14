@@ -2722,6 +2722,12 @@
   <data name="Help.COMFXRATELIST.Step4" xml:space="preserve">
     <value>Sipariş kendi günü ya da öncesindeki en son kuru kullanır; kur yoksa yerel karşılık gösterilmez.</value>
   </data>
+  <data name="Help.COMFXRATELIST.Step5Title" xml:space="preserve">
+    <value>Kuru aç</value>
+  </data>
+  <data name="Help.COMFXRATELIST.Step5" xml:space="preserve">
+    <value>Satırdaki şirkete tıklayın: kur, kaynağı, oluşturulma zamanı ve son değişikliği görünür; “Düzelt” de oradadır.</value>
+  </data>
   <data name="Help.PUTAWAYTASKS.Purpose" xml:space="preserve">
     <value>Mal kabul lokasyonundaki stoğu rafına taşıyın ve onaylayın; onay stoğu stok defterinde taşır.</value>
   </data>

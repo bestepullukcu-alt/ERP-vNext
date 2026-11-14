@@ -910,4 +910,10 @@
   <data name="Err_conflict" xml:space="preserve">
     <value>Otra persona lo cambió mientras tanto. Recargue e inténtelo de nuevo.</value>
   </data>
+  <data name="FxDetailsTitle" xml:space="preserve">
+    <value>Tipo de cambio</value>
+  </data>
+  <data name="ColCreated" xml:space="preserve">
+    <value>Creación</value>
+  </data>
 </root>
