@@ -485,13 +485,25 @@ process.stdout.write(JSON.stringify({ s: s, none: none, done: done }));")!;
             Assert.Contains("~/assets/js/Commercial/Pricing/pricing.css", View(page));                   // every tab page carries the fix
         }
 
-        // G-1 — the price lists' sentence stays on the price lists tab; rules, history and rates say their own
+        // G-1 — the price lists' sentence stays on the price lists tab; rules, history and rates say their own. SYNC S1B (UIC
+        // CI-3): each of the three shows the PageDescription of ITS OWN page resource (MOD-0156 §5), in seven languages.
         Assert.Contains("@Localizer[\"PageDescription\"]", View("PriceLists/Index.cshtml"));
-        foreach (var (page, key) in new[] { ("PricingRules/Index.cshtml", "RulesDescription"), ("PricingHistory/Index.cshtml", "HistoryDescription"), ("FxRates/Index.cshtml", "FxDescription") })
+        foreach (var (module, resource) in new[] { ("PricingRules", "PricingRulesIndex"), ("PricingHistory", "PricingHistoryIndex"), ("FxRates", "FxRatesIndex") })
         {
-            Assert.DoesNotContain("@Localizer[\"PageDescription\"]", View(page));
-            Assert.Contains("@Localizer[\"" + key + "\"]", View(page));
-            foreach (var language in Languages) Assert.NotEqual(Page(language)["PageDescription"], Page(language)[key]);
+            var page = View(module + "/Index.cshtml");
+            Assert.DoesNotContain("@Localizer[\"PageDescription\"]", page);
+            Assert.Contains("@inject IHtmlLocalizer<Diten.Web.Views.Commercial." + module + "." + resource + "> PageLocalizer", page);
+            Assert.Contains("@PageLocalizer[\"PageDescription\"]", page);
+            var english = Resx(Path.Combine("Views", "Commercial", module, resource + ".en.resx"));
+            Assert.Equal(english, Resx(Path.Combine("Views", "Commercial", module, resource + ".resx")));
+            foreach (var language in Languages)
+            {
+                var own = Resx(Path.Combine("Views", "Commercial", module, resource + "." + language + ".resx"));
+                Assert.Equal(["PageDescription"], own.Keys);
+                Assert.False(string.IsNullOrWhiteSpace(own["PageDescription"]), language + " " + module);
+                Assert.NotEqual(Page(language)["PageDescription"], own["PageDescription"]);
+                if (language != "en") Assert.NotEqual(english["PageDescription"], own["PageDescription"]);
+            }
         }
     }
 

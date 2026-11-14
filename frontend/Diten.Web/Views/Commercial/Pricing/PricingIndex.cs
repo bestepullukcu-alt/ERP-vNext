@@ -66,8 +66,8 @@ public sealed class PricingIndex
         "RuleDetailsTitle", "RuleKeySection", "LimitsSection", "SegmentLabel", "SegmentSoon", "Optional", "MaxDiscountLabel", "MaxMfLabel",
         "MaxCombinedLabel", "QuantityLabel", "QuantityMin", "QuantitySoftMax", "QuantityHardMax", "MfRatioHelp", "Revise",
         "VersionsTitle", "TrialTitle", "TrialResult", "TrialEmpty", "TryButton", "AsOfLabel", "TierLabel",
-        "HistoryTitle", "FxTitle", "FxCreateTitle", "FxEditTitle", "RateSection", "SaveRate", "EditRate",
-        // W6-FIX-b (G-1) — each tab says its OWN sentence under its title (they all said the price lists' one)
-        "RulesDescription", "HistoryDescription", "FxDescription"
+        "HistoryTitle", "FxTitle", "FxCreateTitle", "FxEditTitle", "RateSection", "SaveRate", "EditRate"
+        // W6-FIX-b (G-1) / SYNC S1B — each tab says its OWN sentence under its title: PageDescription of the page's own resource
+        // (PricingRulesIndex, PricingHistoryIndex, FxRatesIndex); this one's PageDescription is the price lists'.
     ];
 }
