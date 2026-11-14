@@ -105,3 +105,12 @@ XMC-001 onaylarının kaynağı; açık noktalar.
 Paket sha256 ve onay satırı; AC / sabotaj numaraları (AC-76…, S-117… — numaralar silinmez, yeniden numaralanmaz); Repo Scope (paket §5
 "DL-4" tam dosya yolları); XMC-001 onay kaynakları; DL-4'ün kendi başlama / kabul / canlıya alma kapıları; PPM'in bu dilimde mi ayrı bir
 dilimde mi olduğu (Q-8 B emsali: dilim büyüklüğü); D-1…D-11'in her birinin karar ve AC karşılığı.
+
+## Ek — r18 onay yolunda (CT, 2026-11-14)
+
+- Paket r18 (LF sha256 1dbd7180…, `b5450eb08`) bağımsız yeniden inceleme UYGUN (`docs/records/reviews/MOD-0040-FU02/2026-11-14-1dbd7180.md`);
+  Ali onay satırı bekleniyor. Onay satırı yazılınca bu WP r18'e göre yeniden üretilir; o zamana kadar BEKLEMEDE kalır.
+- XMC ek onayı `UpdateSubscriptionPlanCommandValidator.cs` verildi (karar kaydı "Ek — MOD-0040-FU02 r18 XMC ek onayı").
+- **CT ek şartı (inceleme F-1):** platform kolunda sistem kodu atlaması dış yoklamaya ek olarak defteri de sorar (`CodeExistsAsync`);
+  AC-88'e "deftere alınmış PLN-desenli eski kod atlanır" adımı ve sabotajı (S-139-WP: defter sorgusunu kaldır → kırmızı). Kabulde canlı
+  sayım `^PLN-[0-9]{6,}$`.

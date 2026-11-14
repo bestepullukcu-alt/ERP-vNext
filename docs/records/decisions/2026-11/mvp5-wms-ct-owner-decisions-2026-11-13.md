@@ -151,3 +151,11 @@ Kaynak: `docs/records/reviews/MOD-0040-FU02/2026-11-14-f4a52ff2.md` (KOŞULLU). 
   koduna dokunma XMC-001 kapsamındadır ve DL-11 revizyonunda dosya listesiyle sahip onayı alınır. Merkez yalnız inceleme / kabul ölçümü.
 - **r17 yorumları (1) CodeReason, (3) PLN daralmaları (üst sınır 40, nokta reddi), (4) MISMATCH genişletmesi:** CT kabul (inceleme
   bunları kabul edilebilir buldu); onay satırında adlarıyla anılır. F-3 (atıf `GlobalApplicabilityStateRepository.cs:33`) r18'de düzeltilir.
+
+## Ek — MOD-0040-FU02 r18 XMC ek onayı ve inceleme F-1 (2026-11-14)
+
+- **XMC-001 ek onay (Beste):** `UpdateSubscriptionPlanCommandValidator.cs` (MOD-0361 / CAND-CAP-0002) — boş kod 400 kuralı ortak
+  `SubscriptionPlanRequestValidator`'dan bu dosyaya aynen taşınır; davranış değişmez. Q-26 listesine eklenir.
+- **r18 incelemesi F-1 (DÜŞÜK, CT kararı):** deftere alınmış desene uyan eski plan kodu (ör. `PLN-000007`) sistem kodu atlamasında
+  görülmüyor. Kapanış (a): DL-4 WP'sinde CT ek şartı — platform kolunda atlama koşulu "dış yoklama veya defter `CodeExistsAsync`";
+  AC-88'e adım + sabotaj (paket metni sonraki revizyonda hizalanır). Ayrıca kabulde canlı sayım `^PLN-[0-9]{6,}$`.
