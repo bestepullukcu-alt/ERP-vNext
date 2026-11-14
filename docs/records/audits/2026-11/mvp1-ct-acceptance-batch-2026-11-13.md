@@ -161,3 +161,12 @@ Ortam: ana checkout Web 5001 (dotnet watch), hat `73b632263` (`ct/line-ff-2026-1
   süreç kırmızısı (main tabanı).
 - Sonuç: DL-3 VERIFIED. Uç / Gateway / ekran / yeni izin anahtarı yok (paket §3). Canlıya alma kapısı ayrı: MDM kısa kod kalıcı kilidi
   (Ali) ve onay satırının main'e girmesi.
+
+### MOD-0012-FU01 DL-1 — VERIFIED (2026-11-14)
+
+- Guard düzeltmesi `15fcfe67c` (`LoginOnlyEndpointGuardTests` sözlüğüne `InternalTenantSecretsController → TrustedSecretVaultConsumerService`;
+  geliştirici 7/7, satır silinince 2 kırmızı).
+- CT ölçümü (filtresiz, ayrı worktree, `15fcfe67c`): Diten.Platform.Application.Tests 9509 / 9490 geçti / 19 kırmızı / 0 atlandı (32 dk;
+  makine yüklü). 19 kırmızının adları DL-2 / DL-3 CT tabanıyla birebir aynı — yeni kırmızı 0; geliştiricinin 2 guard kırmızısı kapandı.
+- Kabul kapıları: Q-1, Q-2, Q-4, Q-13 sahip (Beste) kararıyla kapandı (`a974b20d5`; "Ali'den bekleme"); Q-12 `23f25bca5`. Q-3 DL-5 kapısı.
+- Sonuç: DL-1 VERIFIED. 401 gövdesi ölçümü (dev'de servis jetonu yapılandırması yok → 400) DL-2'de şemanın yapılandırıldığı ortamda yapılır.
