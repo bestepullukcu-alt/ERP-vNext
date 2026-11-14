@@ -146,3 +146,18 @@ Ortam: ana checkout Web 5001 (dotnet watch), hat `73b632263` (`ct/line-ff-2026-1
 - **CT kararı — AC-15 canlı kanıt DL-2 kabulüne taşındı:** Web jetonu tarayıcıya vermiyor (HttpOnly) ve modülün DL-1'de ekranı / Web
   vekili yok; kullanıcı adına Gateway yolu DL-2 ile açılır. Ayrıca A-2 (rol izni) ve A-3 (kiracı planı, DL-2 sonrası) gerekir. DL-1 kodu
   ve sabotajları tam; DL-1 DL-2 ile birlikte ACCEPTED olur.
+
+## Ek — MOD-0040-FU02 DL-3 (İKİSİ DE motoru) · VERIFIED (2026-11-14)
+
+- Commit: `07ad98464` ("İKİSİ DE engine: preview, claim, reasoned change, usage lock, history (AC-62..AC-75)"), MOD-0182 DL-1
+  `3395f5cd7` üstünde; 37 dosya; A-20 defter satırı aynı commit'te (`Diten.Platform.md`, `CT-DECISIONS.md`). Paket r15 (c4499f37, Ali onaylı),
+  WP-0040-FU02-DL3-both-engine.
+- Geliştirici (WP §5 raporu, DL-1 oturumu): AC-62…AC-75 yeşil; 44 üretim kodu sabotajı kırmızı → geri al → yeşil; 45. kontrol Skip
+  denemesi "atlandı" sayıldı ve kabulün "atlanan test sıfır" kuralına takılıyor (beklenen davranış). Bildirilen sapmalar: tarih alanları
+  DateTime (UTC, DL-1 emsali), AC-68 örneği eşdeğer ölçümle, kodla uyuşmayan birkaç sabotaj tarifi eşdeğeriyle — CT kabul; paket metni
+  sonraki revizyonda hizalanır.
+- CT ölçümü (filtresiz, ayrı worktree, `07ad98464`): Diten.Platform.Application.Tests 9420 / 9401 geçti / 19 kırmızı / 0 atlandı
+  (14 dk 32 sn). 19 kırmızının adları DL-2 CT tabanıyla (`ctv-0040dl2`) birebir aynı — yeni kırmızı 0, kaybolan 0; hepsi Mongo ortam /
+  süreç kırmızısı (main tabanı).
+- Sonuç: DL-3 VERIFIED. Uç / Gateway / ekran / yeni izin anahtarı yok (paket §3). Canlıya alma kapısı ayrı: MDM kısa kod kalıcı kilidi
+  (Ali) ve onay satırının main'e girmesi.
