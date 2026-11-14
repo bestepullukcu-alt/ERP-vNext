@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, ...</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, ...</value></resheader>
+  <data name="Barcode.Error.BARCODE_COMPANY_CODE_INVALID" xml:space="preserve"><value>公司代码无法用于设备编号。请让管理员更正公司记录。</value></data>
+  <data name="Barcode.Error.BARCODE_CONFLICT" xml:space="preserve"><value>记录已被他人更改。请刷新后重试。</value></data>
+  <data name="Barcode.Error.BARCODE_DEVICE_ALREADY_REGISTERED" xml:space="preserve"><value>此公司已注册具有该安装标识的设备。</value></data>
+  <data name="Barcode.Error.BARCODE_DEVICE_NAME_TAKEN" xml:space="preserve"><value>已有在用设备使用此名称。</value></data>
+  <data name="Barcode.Error.BARCODE_DEVICE_NOT_FOUND" xml:space="preserve"><value>未找到设备。</value></data>
+  <data name="Barcode.Error.BARCODE_INVALID_STATE" xml:space="preserve"><value>设备当前状态下无法执行此操作。</value></data>
+  <data name="Barcode.Error.BARCODE_INVENTORY_UNAVAILABLE" xml:space="preserve"><value>无法连接仓库服务。请重试。</value></data>
+  <data name="Barcode.Error.BARCODE_PIN_LOCKED" xml:space="preserve"><value>错误尝试次数过多，PIN 已暂时锁定。</value></data>
+  <data name="Barcode.Error.BARCODE_REASON_REQUIRED" xml:space="preserve"><value>请输入 10 至 500 个字符的原因。</value></data>
+  <data name="Barcode.Error.BARCODE_RECORD_CODE_UNAVAILABLE" xml:space="preserve"><value>目前无法生成设备编号。请稍后重试。</value></data>
+  <data name="Barcode.Error.BARCODE_SCAN_NOT_FOUND" xml:space="preserve"><value>未找到扫描记录。</value></data>
+  <data name="Barcode.Error.COMPANY_NOT_SELECTED" xml:space="preserve"><value>请先选择公司。</value></data>
+  <data name="Barcode.Error.Conflict" xml:space="preserve"><value>记录已更改。请刷新后重试。</value></data>
+  <data name="Barcode.Error.Generic" xml:space="preserve"><value>出了点问题。请重试。</value></data>
+  <data name="Barcode.Error.IDEMPOTENCY_KEY_REUSED" xml:space="preserve"><value>该请求已以不同内容发送过。请刷新页面后重试。</value></data>
+  <data name="Barcode.Error.INVALID_REQUEST" xml:space="preserve"><value>部分值无效。请检查后重试。</value></data>
+  <data name="Barcode.Error.Invalid" xml:space="preserve"><value>请求未被接受。请检查各项值。</value></data>
+  <data name="Barcode.Error.LEGAL_ENTITY_MASTER_UNAVAILABLE" xml:space="preserve"><value>目前无法读取公司记录。请稍后重试。</value></data>
+  <data name="Barcode.Error.NoPermission" xml:space="preserve"><value>您没有执行此操作的权限。</value></data>
+  <data name="Barcode.Error.NotFound" xml:space="preserve"><value>未找到记录。</value></data>
+  <data name="Barcode.Error.ServiceUnavailable" xml:space="preserve"><value>无法连接仓库服务。</value></data>
+  <data name="Barcode.Error.SessionExpired" xml:space="preserve"><value>会话已结束。请重新登录。</value></data>
+  <data name="Barcode.Error.TooLarge" xml:space="preserve"><value>要导出的行过多。请缩小筛选范围。</value></data>
+  <data name="Barcode.Error.UNKNOWN_LOCATION" xml:space="preserve"><value>该仓库不是此公司的启用仓库。</value></data>
+  <data name="Barcode.Error.VALIDATION_ERROR" xml:space="preserve"><value>请检查标出的值后重试。</value></data>
+  <data name="Barcode.Saved.Settings" xml:space="preserve"><value>设置已保存。</value></data>
+  <data name="BarcodeSettingsTitle" xml:space="preserve"><value>条码设置</value></data>
+  <data name="CompanyLabel" xml:space="preserve"><value>公司</value></data>
+  <data name="CompanyPlaceholder" xml:space="preserve"><value>选择公司</value></data>
+  <data name="CompanySelectHint" xml:space="preserve"><value>选择要查看设置的公司。</value></data>
+  <data name="CompanyUnavailable" xml:space="preserve"><value>目前无法加载公司。</value></data>
+  <data name="Field.lowBatteryPercent" xml:space="preserve"><value>低电量阈值（%）</value></data>
+  <data name="Field.pinLockMinutes" xml:space="preserve"><value>PIN 锁定时长（分钟）</value></data>
+  <data name="Field.pinMaxAttempts" xml:space="preserve"><value>锁定前的 PIN 错误次数</value></data>
+  <data name="Field.pinValidityDays" xml:space="preserve"><value>PIN 有效期（天）</value></data>
+  <data name="Field.scanSessionMaxMinutes" xml:space="preserve"><value>扫描会话时长（分钟）</value></data>
+  <data name="Field.silentDeviceHours" xml:space="preserve"><value>设备无信号阈值（小时）</value></data>
+  <data name="Hint.lowBatteryPercent" xml:space="preserve"><value>电量低于此值的设备标记为“电量低”。</value></data>
+  <data name="Hint.pinLockMinutes" xml:space="preserve"><value>PIN 被锁定后保持锁定的时长。</value></data>
+  <data name="Hint.pinMaxAttempts" xml:space="preserve"><value>PIN 错误达到此次数后，主管的 PIN 将被锁定。</value></data>
+  <data name="Hint.pinValidityDays" xml:space="preserve"><value>超过此天数后，主管必须设置新的 PIN。</value></data>
+  <data name="Hint.scanSessionMaxMinutes" xml:space="preserve"><value>扫描在此时长内可用于确认任务。</value></data>
+  <data name="Hint.silentDeviceHours" xml:space="preserve"><value>超过此时长未活动的设备标记为“无信号”。</value></data>
+  <data name="Loading" xml:space="preserve"><value>正在加载…</value></data>
+  <data name="NeverUpdated" xml:space="preserve"><value>这些是默认值；尚未作过更改。</value></data>
+  <data name="PageDescription" xml:space="preserve"><value>设置公司的设备健康阈值、主管 PIN 规则和扫描会话时长。</value></data>
+  <data name="ReadOnlyNote" xml:space="preserve"><value>您可以查看这些设置，但无法更改。</value></data>
+  <data name="Retry" xml:space="preserve"><value>重试</value></data>
+  <data name="UpdatedAt" xml:space="preserve"><value>上次更改：{0}</value></data>
+  <data name="ValidationRange" xml:space="preserve"><value>请输入 {0} 到 {1} 之间的整数。</value></data>
+</root>

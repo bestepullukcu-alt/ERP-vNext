@@ -1,0 +1,144 @@
+@model Diten.Web.Models.Warehouse.SupervisorPinWriteRequest
+@using Diten.Web.Views.Warehouse.SupervisorPin
+@using Diten.Web.Models.Warehouse
+@using Microsoft.AspNetCore.Mvc.Localization
+@inject IHtmlLocalizer<SupervisorPinIndex> Localizer
+@inject IHtmlLocalizer<Diten.Web.SharedResource> SharedLocalizer
+@inject Diten.Web.Services.IPermissionSnapshot Perms
+@inject HttpClient Http
+@inject Microsoft.Extensions.Configuration.IConfiguration Configuration
+@{
+    ViewData["Title"] = Localizer["SupervisorPinTitle"].Value;
+    ViewData["PageCode"] = "SUPERVISORPIN"; // UXH-001: the "?" panel shows THIS page's help
+    Layout = "_LayoutTenantShell";
+}
+
+@*
+    MOD-0182 DL-2 — Sorumlu PIN'i (a form, not a DataTable — pack §8.5, §8.14, §11; AC-37).
+
+    UAS-001 — nothing below is drawn without warehouse.barcode.scan-overrides.approve: no heading, no form. No redirect.
+
+    The reader's OWN PIN only: no user is named anywhere. The status lines come from GET /barcode/supervisor-pin through the proxy — the
+    expiry date ("expired" when it has passed), the end of a RUNNING lock (the line is absent when there is none) and the last lock time (the
+    line is absent when no lock was ever set; it stays after the lock ended and after a new PIN). The PIN fields are autocomplete="off"; the
+    PIN is never written to the page, to storage or to a log. The model directive names the write contract (SupervisorPinWriteRequest);
+    index.js fills and sends it (no asp-for binding).
+*@
+@if (!Perms.Has(BarcodePermissionKeys.ScanOverridesApprove))
+{
+    <partial name="_AccessDenied" model="@Localizer["SupervisorPinTitle"].Value" />
+    return;
+}
+
+@{
+    var company = await Diten.Web.Models.Inventory.CompanySelection.ResolveAsync(
+        Http, Configuration["GatewayUrl"] ?? string.Empty, Context.Request, User, Context.RequestAborted);
+    company.Label = Localizer["CompanyLabel"].Value;
+    company.Placeholder = Localizer["CompanyPlaceholder"].Value;
+    company.SelectHint = Localizer["CompanySelectHint"].Value;
+    company.UnavailableText = Localizer["CompanyUnavailable"].Value;
+}
+
+<div class="mb-3">
+    <h5 class="mb-0">@Localizer["SupervisorPinTitle"]</h5>
+    <p class="mb-0 text-muted">@Localizer["PageDescription"]</p>
+</div>
+
+<partial name="~/Views/Inventory/Shared/_CompanySelector.cshtml" model="company" />
+
+@if (company.Ready)
+{
+    <div class="row g-4">
+        <div class="col-12 col-lg-6">
+            <section class="card h-100" aria-labelledby="sp-status-title">
+                <div class="card-body">
+                    <h6 id="sp-status-title" class="mb-3">@Localizer["StatusTitle"]</h6>
+
+                    <div id="sp-loading" class="d-flex align-items-center gap-3" role="status" aria-live="polite">
+                        <span class="spinner-border spinner-border-sm text-primary" aria-hidden="true"></span>
+                        <span>@Localizer["Loading"]</span>
+                    </div>
+
+                    <div id="sp-error" class="alert alert-danger d-none d-flex flex-wrap align-items-center gap-3 mb-0" role="alert">
+                        <span data-sp-error-text></span>
+                        <button type="button" class="btn btn-sm btn-outline-danger" id="sp-retry">@Localizer["Retry"]</button>
+                    </div>
+
+                    <div id="sp-status" class="d-none" aria-live="polite">
+                        @* empty: no PIN yet *@
+                        <p id="sp-none" class="text-muted mb-0 d-none"><i class="bx bx-info-circle me-1" aria-hidden="true"></i>@Localizer["StatusNone"]</p>
+
+                        <dl class="row g-3 mb-0 d-none" id="sp-dates">
+                            <dt class="col-5 text-muted fw-normal">@Localizer["StatusState"]</dt>
+                            <dd class="col-7 mb-0" id="sp-state">-</dd>
+                            <dt class="col-5 text-muted fw-normal">@Localizer["StatusSetAt"]</dt>
+                            <dd class="col-7 mb-0" id="sp-setat">-</dd>
+                            <dt class="col-5 text-muted fw-normal">@Localizer["StatusExpiresAt"]</dt>
+                            <dd class="col-7 mb-0" id="sp-expiresat">-</dd>
+                        </dl>
+
+                        @* only while a lock is running *@
+                        <div id="sp-locked" class="alert alert-danger mt-3 mb-0 d-none" role="status">
+                            <i class="bx bx-lock-alt me-1" aria-hidden="true"></i><span id="sp-locked-text"></span>
+                        </div>
+
+                        @* only when a lock was ever set *@
+                        <p id="sp-lastlock" class="text-muted mt-3 mb-0 d-none"><i class="bx bx-history me-1" aria-hidden="true"></i><span id="sp-lastlock-text"></span></p>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <div class="col-12 col-lg-6">
+            <section class="card h-100" aria-labelledby="sp-form-title">
+                <div class="card-body">
+                    <h6 id="sp-form-title" class="mb-3">@Localizer["FormTitle"]</h6>
+                    <div id="sp-form-alert" class="alert alert-danger d-none" role="alert"></div>
+
+                    <form id="formSupervisorPin" class="pt-0" novalidate autocomplete="off">
+                        @Html.AntiForgeryToken()
+                        <div class="row g-4">
+                            <div class="col-12">
+                                <label for="sp-pin" class="form-label fw-medium">@Localizer["FieldPin"] <span class="text-danger">*</span></label>
+                                <div class="diten-field">
+                                    <i class="bx bx-key diten-field-icon" aria-hidden="true"></i>
+                                    <input id="sp-pin" type="password" inputmode="numeric" pattern="\d{4,8}" minlength="4" maxlength="8" class="form-control" required
+                                           autocomplete="off" data-pin />
+                                </div>
+                                <small class="text-muted d-block mt-1">@Localizer["PinHint"]</small>
+                                <div class="invalid-feedback d-block" id="sp-pin-error"></div>
+                            </div>
+                            <div class="col-12">
+                                <label for="sp-pin-repeat" class="form-label fw-medium">@Localizer["FieldPinRepeat"] <span class="text-danger">*</span></label>
+                                <div class="diten-field">
+                                    <i class="bx bx-key diten-field-icon" aria-hidden="true"></i>
+                                    <input id="sp-pin-repeat" type="password" inputmode="numeric" pattern="\d{4,8}" minlength="4" maxlength="8" class="form-control" required
+                                           autocomplete="off" data-pin />
+                                </div>
+                                <div class="invalid-feedback d-block" id="sp-pin-repeat-error"></div>
+                            </div>
+                        </div>
+                        <p class="text-muted mt-3 mb-0"><i class="bx bx-shield-quarter me-1" aria-hidden="true"></i>@Localizer["PinPrivacy"]</p>
+                        <div class="d-flex justify-content-end mt-4">
+                            <button type="submit" class="btn btn-primary" id="btnSaveSupervisorPin">@Localizer["Barcode.Action.SetPin"]</button>
+                        </div>
+                    </form>
+                </div>
+            </section>
+        </div>
+    </div>
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/assets/css/Warehouse/warehouse.css" asp-append-version="true" />
+}
+
+@section Scripts {
+    <partial name="~/Views/Shared/_PermissionBootstrap.cshtml" />
+    <partial name="~/Views/Warehouse/SupervisorPin/_IndexL10n.cshtml" />
+    <script src="~/assets/js/Warehouse/SupervisorPin/index.l10n.js" asp-append-version="true"></script>
+    @if (company.Ready)
+    {
+        <script src="~/assets/js/Warehouse/SupervisorPin/index.js" asp-append-version="true"></script>
+    }
+}

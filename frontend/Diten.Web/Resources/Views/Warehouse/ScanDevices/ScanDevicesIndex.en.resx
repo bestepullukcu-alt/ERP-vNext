@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, ...</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, ...</value></resheader>
+  <data name="Actions" xml:space="preserve"><value>Actions</value></data>
+  <data name="AddNewScanDevice" xml:space="preserve"><value>Register Device</value></data>
+  <data name="AnyWarehouse" xml:space="preserve"><value>Any warehouse</value></data>
+  <data name="ApproveConfirm" xml:space="preserve"><value>Approve the device “{0}”? It will be able to send scans.</value></data>
+  <data name="AttemptBy" xml:space="preserve"><value>Tried by {0} · supervisor {1}</value></data>
+  <data name="Barcode.Action.Approve" xml:space="preserve"><value>Approve</value></data>
+  <data name="Barcode.Action.Block" xml:space="preserve"><value>Block</value></data>
+  <data name="Barcode.Action.Edit" xml:space="preserve"><value>Edit</value></data>
+  <data name="Barcode.Action.Reactivate" xml:space="preserve"><value>Reactivate</value></data>
+  <data name="Barcode.Attempt.LockSet" xml:space="preserve"><value>Lock set</value></data>
+  <data name="Barcode.Attempt.Locked" xml:space="preserve"><value>Tried while locked</value></data>
+  <data name="Barcode.Attempt.PinInvalid" xml:space="preserve"><value>Wrong PIN</value></data>
+  <data name="Barcode.DeviceStatus.Active" xml:space="preserve"><value>Active</value></data>
+  <data name="Barcode.DeviceStatus.Blocked" xml:space="preserve"><value>Blocked</value></data>
+  <data name="Barcode.DeviceStatus.Pending" xml:space="preserve"><value>Awaiting approval</value></data>
+  <data name="Barcode.DeviceType.HandheldScanner" xml:space="preserve"><value>Handheld scanner</value></data>
+  <data name="Barcode.DeviceType.PhoneCamera" xml:space="preserve"><value>Phone camera</value></data>
+  <data name="Barcode.DeviceType.RfidReader" xml:space="preserve"><value>RFID reader</value></data>
+  <data name="Barcode.Error.BARCODE_COMPANY_CODE_INVALID" xml:space="preserve"><value>The company's code cannot be used for device numbers. Ask your administrator to correct the company record.</value></data>
+  <data name="Barcode.Error.BARCODE_CONFLICT" xml:space="preserve"><value>The record was changed by someone else. Reload and try again.</value></data>
+  <data name="Barcode.Error.BARCODE_DEVICE_ALREADY_REGISTERED" xml:space="preserve"><value>A device with this installation ID is already registered in this company.</value></data>
+  <data name="Barcode.Error.BARCODE_DEVICE_NAME_TAKEN" xml:space="preserve"><value>Another device in use already has this name.</value></data>
+  <data name="Barcode.Error.BARCODE_DEVICE_NOT_FOUND" xml:space="preserve"><value>The device was not found.</value></data>
+  <data name="Barcode.Error.BARCODE_INVALID_STATE" xml:space="preserve"><value>This action is not possible in the device's current status.</value></data>
+  <data name="Barcode.Error.BARCODE_INVENTORY_UNAVAILABLE" xml:space="preserve"><value>The warehouse service could not be reached. Try again.</value></data>
+  <data name="Barcode.Error.BARCODE_PIN_LOCKED" xml:space="preserve"><value>The PIN is locked for a while after too many wrong tries.</value></data>
+  <data name="Barcode.Error.BARCODE_REASON_REQUIRED" xml:space="preserve"><value>Enter a reason of 10 to 500 characters.</value></data>
+  <data name="Barcode.Error.BARCODE_RECORD_CODE_UNAVAILABLE" xml:space="preserve"><value>A device number could not be issued right now. Try again shortly.</value></data>
+  <data name="Barcode.Error.BARCODE_SCAN_NOT_FOUND" xml:space="preserve"><value>The scan was not found.</value></data>
+  <data name="Barcode.Error.COMPANY_NOT_SELECTED" xml:space="preserve"><value>Select a company first.</value></data>
+  <data name="Barcode.Error.Conflict" xml:space="preserve"><value>The record changed. Reload and try again.</value></data>
+  <data name="Barcode.Error.Generic" xml:space="preserve"><value>Something went wrong. Try again.</value></data>
+  <data name="Barcode.Error.IDEMPOTENCY_KEY_REUSED" xml:space="preserve"><value>This request was already sent with different content. Reload the page and try again.</value></data>
+  <data name="Barcode.Error.INVALID_REQUEST" xml:space="preserve"><value>Some of the values are not valid. Check them and try again.</value></data>
+  <data name="Barcode.Error.Invalid" xml:space="preserve"><value>The request could not be accepted. Check the values.</value></data>
+  <data name="Barcode.Error.LEGAL_ENTITY_MASTER_UNAVAILABLE" xml:space="preserve"><value>The company record could not be read right now. Try again shortly.</value></data>
+  <data name="Barcode.Error.NoPermission" xml:space="preserve"><value>You do not have permission for this action.</value></data>
+  <data name="Barcode.Error.NotFound" xml:space="preserve"><value>The record was not found.</value></data>
+  <data name="Barcode.Error.ServiceUnavailable" xml:space="preserve"><value>The warehouse service could not be reached.</value></data>
+  <data name="Barcode.Error.SessionExpired" xml:space="preserve"><value>Your session has ended. Sign in again.</value></data>
+  <data name="Barcode.Error.TooLarge" xml:space="preserve"><value>There are too many rows to export. Narrow the filters.</value></data>
+  <data name="Barcode.Error.UNKNOWN_LOCATION" xml:space="preserve"><value>The warehouse is not an active warehouse of this company.</value></data>
+  <data name="Barcode.Error.VALIDATION_ERROR" xml:space="preserve"><value>Check the highlighted values and try again.</value></data>
+  <data name="Barcode.Health.lowBattery" xml:space="preserve"><value>Low battery</value></data>
+  <data name="Barcode.Health.pinLock" xml:space="preserve"><value>PIN lock</value></data>
+  <data name="Barcode.Health.silent" xml:space="preserve"><value>Silent</value></data>
+  <data name="Barcode.Pairing.NotReplayed" xml:space="preserve"><value>Saved. The pairing code was already shown once and is not shown again; block and re-activate the device to get a new one.</value></data>
+  <data name="Barcode.Platform.Android" xml:space="preserve"><value>Android</value></data>
+  <data name="Barcode.Platform.Other" xml:space="preserve"><value>Other</value></data>
+  <data name="Barcode.Platform.iOS" xml:space="preserve"><value>iOS</value></data>
+  <data name="Barcode.Saved.DeviceActivated" xml:space="preserve"><value>The device is active.</value></data>
+  <data name="Barcode.Saved.DeviceBlocked" xml:space="preserve"><value>The device was blocked.</value></data>
+  <data name="Barcode.Saved.DeviceCreated" xml:space="preserve"><value>The device was registered and awaits approval.</value></data>
+  <data name="Barcode.Saved.DeviceUpdated" xml:space="preserve"><value>The device was saved.</value></data>
+  <data name="BatteryValue" xml:space="preserve"><value>{0}%</value></data>
+  <data name="BlockIntro" xml:space="preserve"><value>Scans from a blocked device are rejected. Say why the device is blocked.</value></data>
+  <data name="BlockTitle" xml:space="preserve"><value>Block “{0}”</value></data>
+  <data name="ColBattery" xml:space="preserve"><value>Battery</value></data>
+  <data name="ColDevice" xml:space="preserve"><value>Device</value></data>
+  <data name="ColHealth" xml:space="preserve"><value>Health</value></data>
+  <data name="ColLastSeen" xml:space="preserve"><value>Last seen</value></data>
+  <data name="ColLastUser" xml:space="preserve"><value>Last user</value></data>
+  <data name="ColNumber" xml:space="preserve"><value>Number</value></data>
+  <data name="ColStatus" xml:space="preserve"><value>Status</value></data>
+  <data name="ColType" xml:space="preserve"><value>Type</value></data>
+  <data name="ColVersion" xml:space="preserve"><value>App version</value></data>
+  <data name="ColWarehouse" xml:space="preserve"><value>Warehouse</value></data>
+  <data name="CompanyLabel" xml:space="preserve"><value>Company</value></data>
+  <data name="CompanyPlaceholder" xml:space="preserve"><value>Select a company</value></data>
+  <data name="CompanySelectHint" xml:space="preserve"><value>Select the company whose devices you want to manage.</value></data>
+  <data name="CompanyUnavailable" xml:space="preserve"><value>Companies cannot be loaded right now.</value></data>
+  <data name="FieldBlockedAt" xml:space="preserve"><value>Blocked at</value></data>
+  <data name="FieldCreated" xml:space="preserve"><value>Registered by</value></data>
+  <data name="FieldInstallation" xml:space="preserve"><value>Installation ID</value></data>
+  <data name="FieldName" xml:space="preserve"><value>Name</value></data>
+  <data name="FieldNote" xml:space="preserve"><value>Note</value></data>
+  <data name="FieldPlatform" xml:space="preserve"><value>Platform</value></data>
+  <data name="FieldReason" xml:space="preserve"><value>Reason</value></data>
+  <data name="FieldType" xml:space="preserve"><value>Device type</value></data>
+  <data name="FieldWarehouse" xml:space="preserve"><value>Warehouse</value></data>
+  <data name="FilterSearch" xml:space="preserve"><value>Name or number</value></data>
+  <data name="FilterType" xml:space="preserve"><value>Device type</value></data>
+  <data name="FilterWarehouse" xml:space="preserve"><value>Warehouse</value></data>
+  <data name="FormTitleCreate" xml:space="preserve"><value>Register Device</value></data>
+  <data name="FormTitleEdit" xml:space="preserve"><value>Edit Device</value></data>
+  <data name="HealthOk" xml:space="preserve"><value>No health warning.</value></data>
+  <data name="InstallationHint" xml:space="preserve"><value>Shown in the mobile app's settings as text and QR. 8–100 letters, digits, dot, dash, colon or underscore.</value></data>
+  <data name="Loading" xml:space="preserve"><value>Loading…</value></data>
+  <data name="NeverSeen" xml:space="preserve"><value>Never seen</value></data>
+  <data name="NoAttempts" xml:space="preserve"><value>No failed override attempt.</value></data>
+  <data name="NoResults" xml:space="preserve"><value>No results</value></data>
+  <data name="PageDescription" xml:space="preserve"><value>Register and approve the phones and scanners used in the warehouse, watch their health and block a lost device.</value></data>
+  <data name="Pairing.Code" xml:space="preserve"><value>Pairing code</value></data>
+  <data name="Pairing.Copied" xml:space="preserve"><value>The code was copied.</value></data>
+  <data name="Pairing.Copy" xml:space="preserve"><value>Copy</value></data>
+  <data name="Pairing.CopyFailed" xml:space="preserve"><value>The code could not be copied. Select it and copy by hand.</value></data>
+  <data name="Pairing.Expired" xml:space="preserve"><value>Not paired: the pairing code has expired. Block the device and re-activate it to get a new code.</value></data>
+  <data name="Pairing.ExpiredNow" xml:space="preserve"><value>The code has expired. Block the device and re-activate it to get a new code.</value></data>
+  <data name="Pairing.Hint" xml:space="preserve"><value>Open the mobile app on the phone and scan this QR code, or type the code. The phone then receives its own key.</value></data>
+  <data name="Pairing.Left" xml:space="preserve"><value>Time left: {0}:{1}</value></data>
+  <data name="Pairing.Once" xml:space="preserve"><value>The code is shown only now. When you close this panel it is not shown again.</value></data>
+  <data name="Pairing.QrAlt" xml:space="preserve"><value>Pairing QR code</value></data>
+  <data name="Pairing.Title" xml:space="preserve"><value>Pair the Phone</value></data>
+  <data name="Pairing.Waiting" xml:space="preserve"><value>Waiting for the phone to pair — the code is valid until {0}.</value></data>
+  <data name="PickerUnavailable" xml:space="preserve"><value>Some choices cannot be loaded right now.</value></data>
+  <data name="QuickView" xml:space="preserve"><value>Quick View</value></data>
+  <data name="ReactivateIntro" xml:space="preserve"><value>The old key stops working. The phone gets a new key by scanning the QR code shown next, within 10 minutes.</value></data>
+  <data name="ReactivateTitle" xml:space="preserve"><value>Re-activate “{0}”</value></data>
+  <data name="ReasonHint" xml:space="preserve"><value>10 to 500 characters. The reason is kept with the device's history.</value></data>
+  <data name="Retry" xml:space="preserve"><value>Try Again</value></data>
+  <data name="ScanDevicesTitle" xml:space="preserve"><value>Scan Devices</value></data>
+  <data name="Searching" xml:space="preserve"><value>Searching…</value></data>
+  <data name="SectionAttempts" xml:space="preserve"><value>Override Attempts</value></data>
+  <data name="SectionBlock" xml:space="preserve"><value>Block History</value></data>
+  <data name="SectionDevice" xml:space="preserve"><value>Device</value></data>
+  <data name="SectionHealth" xml:space="preserve"><value>Status and Health</value></data>
+  <data name="ValidationInstallation" xml:space="preserve"><value>Enter the installation ID shown in the mobile app (8–100 characters).</value></data>
+  <data name="ValidationName" xml:space="preserve"><value>Enter a name of 2 to 80 characters.</value></data>
+  <data name="ValidationReason" xml:space="preserve"><value>Enter a reason of 10 to 500 characters.</value></data>
+  <data name="WarehouseHint" xml:space="preserve"><value>Leave empty to let the device scan in every warehouse of the company.</value></data>
+  <data name="WarehousePlaceholder" xml:space="preserve"><value>Any warehouse</value></data>
+</root>

@@ -1,0 +1,30 @@
+@using Diten.Web.Views.Warehouse.ScanEvents
+@using Diten.Web.Models.DataTable
+@using Microsoft.AspNetCore.Mvc.Localization
+@inject IHtmlLocalizer<ScanEventsIndex> Localizer
+@inject IHtmlLocalizer<Diten.Web.SharedResource> SharedLocalizer
+@{
+    // SERVER data through the proxy profile (pack §11): /Warehouse/ScanEvents/api translates paging and the filters for listScanEvents (the
+    // list grows without bound — G-0182-01: data_mode server). No selection: an event is insert-only, there is no bulk action.
+    var listShell = new DataTableListShellViewModel
+    {
+        TableId = "dt-scanevents",
+        DataMode = "server",
+        Slug = "scanevents",
+        HasSelection = false,
+        Columns =
+        [
+            new DataTableColumnViewModel { Header = Localizer["ColTime"].Value, CssClass = "all" },
+            new DataTableColumnViewModel { Header = Localizer["ColUser"].Value },
+            new DataTableColumnViewModel { Header = Localizer["ColDevice"].Value },
+            new DataTableColumnViewModel { Header = Localizer["ColWarehouse"].Value },
+            new DataTableColumnViewModel { Header = Localizer["ColContext"].Value },
+            new DataTableColumnViewModel { Header = Localizer["ColValue"].Value },
+            new DataTableColumnViewModel { Header = Localizer["ColOutcome"].Value },
+            new DataTableColumnViewModel { Header = Localizer["ColTask"].Value }
+        ],
+        ActionsHeader = Localizer["Actions"].Value
+    };
+}
+
+<partial name="~/Views/Shared/Components/DataTable/_ListShell.cshtml" model="listShell" />

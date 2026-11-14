@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, ...</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, ...</value></resheader>
+  <data name="Actions" xml:space="preserve"><value>Действия</value></data>
+  <data name="AddNewScanDevice" xml:space="preserve"><value>Зарегистрировать Устройство</value></data>
+  <data name="AnyWarehouse" xml:space="preserve"><value>Любой склад</value></data>
+  <data name="ApproveConfirm" xml:space="preserve"><value>Одобрить устройство «{0}»? Оно сможет отправлять сканирования.</value></data>
+  <data name="AttemptBy" xml:space="preserve"><value>Пытался {0} · ответственный {1}</value></data>
+  <data name="Barcode.Action.Approve" xml:space="preserve"><value>Одобрить</value></data>
+  <data name="Barcode.Action.Block" xml:space="preserve"><value>Заблокировать</value></data>
+  <data name="Barcode.Action.Edit" xml:space="preserve"><value>Изменить</value></data>
+  <data name="Barcode.Action.Reactivate" xml:space="preserve"><value>Активировать Снова</value></data>
+  <data name="Barcode.Attempt.LockSet" xml:space="preserve"><value>Блокировка установлена</value></data>
+  <data name="Barcode.Attempt.Locked" xml:space="preserve"><value>Попытка во время блокировки</value></data>
+  <data name="Barcode.Attempt.PinInvalid" xml:space="preserve"><value>Неверный PIN</value></data>
+  <data name="Barcode.DeviceStatus.Active" xml:space="preserve"><value>Активно</value></data>
+  <data name="Barcode.DeviceStatus.Blocked" xml:space="preserve"><value>Заблокировано</value></data>
+  <data name="Barcode.DeviceStatus.Pending" xml:space="preserve"><value>Ожидает одобрения</value></data>
+  <data name="Barcode.DeviceType.HandheldScanner" xml:space="preserve"><value>Ручной сканер</value></data>
+  <data name="Barcode.DeviceType.PhoneCamera" xml:space="preserve"><value>Камера телефона</value></data>
+  <data name="Barcode.DeviceType.RfidReader" xml:space="preserve"><value>Считыватель RFID</value></data>
+  <data name="Barcode.Error.BARCODE_COMPANY_CODE_INVALID" xml:space="preserve"><value>Код компании нельзя использовать для номеров устройств. Попросите администратора исправить запись компании.</value></data>
+  <data name="Barcode.Error.BARCODE_CONFLICT" xml:space="preserve"><value>Запись изменена другим пользователем. Обновите страницу и повторите.</value></data>
+  <data name="Barcode.Error.BARCODE_DEVICE_ALREADY_REGISTERED" xml:space="preserve"><value>Устройство с таким идентификатором установки уже зарегистрировано в этой компании.</value></data>
+  <data name="Barcode.Error.BARCODE_DEVICE_NAME_TAKEN" xml:space="preserve"><value>Это имя уже носит другое используемое устройство.</value></data>
+  <data name="Barcode.Error.BARCODE_DEVICE_NOT_FOUND" xml:space="preserve"><value>Устройство не найдено.</value></data>
+  <data name="Barcode.Error.BARCODE_INVALID_STATE" xml:space="preserve"><value>Это действие невозможно в текущем состоянии устройства.</value></data>
+  <data name="Barcode.Error.BARCODE_INVENTORY_UNAVAILABLE" xml:space="preserve"><value>Не удалось связаться со службой склада. Повторите попытку.</value></data>
+  <data name="Barcode.Error.BARCODE_PIN_LOCKED" xml:space="preserve"><value>PIN временно заблокирован после слишком многих неверных попыток.</value></data>
+  <data name="Barcode.Error.BARCODE_REASON_REQUIRED" xml:space="preserve"><value>Укажите причину длиной от 10 до 500 символов.</value></data>
+  <data name="Barcode.Error.BARCODE_RECORD_CODE_UNAVAILABLE" xml:space="preserve"><value>Сейчас не удалось выдать номер устройства. Повторите чуть позже.</value></data>
+  <data name="Barcode.Error.BARCODE_SCAN_NOT_FOUND" xml:space="preserve"><value>Сканирование не найдено.</value></data>
+  <data name="Barcode.Error.COMPANY_NOT_SELECTED" xml:space="preserve"><value>Сначала выберите компанию.</value></data>
+  <data name="Barcode.Error.Conflict" xml:space="preserve"><value>Запись изменилась. Обновите страницу и повторите.</value></data>
+  <data name="Barcode.Error.Generic" xml:space="preserve"><value>Что-то пошло не так. Повторите попытку.</value></data>
+  <data name="Barcode.Error.IDEMPOTENCY_KEY_REUSED" xml:space="preserve"><value>Этот запрос уже был отправлен с другим содержимым. Обновите страницу и повторите.</value></data>
+  <data name="Barcode.Error.INVALID_REQUEST" xml:space="preserve"><value>Некоторые значения недопустимы. Проверьте их и повторите.</value></data>
+  <data name="Barcode.Error.Invalid" xml:space="preserve"><value>Запрос не принят. Проверьте значения.</value></data>
+  <data name="Barcode.Error.LEGAL_ENTITY_MASTER_UNAVAILABLE" xml:space="preserve"><value>Сейчас не удалось прочитать запись компании. Повторите чуть позже.</value></data>
+  <data name="Barcode.Error.NoPermission" xml:space="preserve"><value>У вас нет прав на это действие.</value></data>
+  <data name="Barcode.Error.NotFound" xml:space="preserve"><value>Запись не найдена.</value></data>
+  <data name="Barcode.Error.ServiceUnavailable" xml:space="preserve"><value>Не удалось связаться со службой склада.</value></data>
+  <data name="Barcode.Error.SessionExpired" xml:space="preserve"><value>Сеанс завершён. Войдите снова.</value></data>
+  <data name="Barcode.Error.TooLarge" xml:space="preserve"><value>Слишком много строк для экспорта. Сузьте фильтры.</value></data>
+  <data name="Barcode.Error.UNKNOWN_LOCATION" xml:space="preserve"><value>Склад не является действующим складом этой компании.</value></data>
+  <data name="Barcode.Error.VALIDATION_ERROR" xml:space="preserve"><value>Проверьте отмеченные значения и повторите.</value></data>
+  <data name="Barcode.Health.lowBattery" xml:space="preserve"><value>Низкий заряд</value></data>
+  <data name="Barcode.Health.pinLock" xml:space="preserve"><value>Блокировка PIN</value></data>
+  <data name="Barcode.Health.silent" xml:space="preserve"><value>Нет связи</value></data>
+  <data name="Barcode.Pairing.NotReplayed" xml:space="preserve"><value>Сохранено. Код сопряжения уже был показан один раз и больше не показывается; чтобы получить новый, заблокируйте и снова активируйте устройство.</value></data>
+  <data name="Barcode.Platform.Android" xml:space="preserve"><value>Android</value></data>
+  <data name="Barcode.Platform.Other" xml:space="preserve"><value>Другое</value></data>
+  <data name="Barcode.Platform.iOS" xml:space="preserve"><value>iOS</value></data>
+  <data name="Barcode.Saved.DeviceActivated" xml:space="preserve"><value>Устройство активно.</value></data>
+  <data name="Barcode.Saved.DeviceBlocked" xml:space="preserve"><value>Устройство заблокировано.</value></data>
+  <data name="Barcode.Saved.DeviceCreated" xml:space="preserve"><value>Устройство зарегистрировано и ожидает одобрения.</value></data>
+  <data name="Barcode.Saved.DeviceUpdated" xml:space="preserve"><value>Устройство сохранено.</value></data>
+  <data name="BatteryValue" xml:space="preserve"><value>{0} %</value></data>
+  <data name="BlockIntro" xml:space="preserve"><value>Сканирования с заблокированного устройства отклоняются. Укажите причину блокировки.</value></data>
+  <data name="BlockTitle" xml:space="preserve"><value>Заблокировать «{0}»</value></data>
+  <data name="ColBattery" xml:space="preserve"><value>Заряд</value></data>
+  <data name="ColDevice" xml:space="preserve"><value>Устройство</value></data>
+  <data name="ColHealth" xml:space="preserve"><value>Состояние</value></data>
+  <data name="ColLastSeen" xml:space="preserve"><value>Последняя активность</value></data>
+  <data name="ColLastUser" xml:space="preserve"><value>Последний пользователь</value></data>
+  <data name="ColNumber" xml:space="preserve"><value>Номер</value></data>
+  <data name="ColStatus" xml:space="preserve"><value>Статус</value></data>
+  <data name="ColType" xml:space="preserve"><value>Тип</value></data>
+  <data name="ColVersion" xml:space="preserve"><value>Версия приложения</value></data>
+  <data name="ColWarehouse" xml:space="preserve"><value>Склад</value></data>
+  <data name="CompanyLabel" xml:space="preserve"><value>Компания</value></data>
+  <data name="CompanyPlaceholder" xml:space="preserve"><value>Выберите компанию</value></data>
+  <data name="CompanySelectHint" xml:space="preserve"><value>Выберите компанию, устройствами которой хотите управлять.</value></data>
+  <data name="CompanyUnavailable" xml:space="preserve"><value>Сейчас не удаётся загрузить компании.</value></data>
+  <data name="FieldBlockedAt" xml:space="preserve"><value>Заблокировано</value></data>
+  <data name="FieldCreated" xml:space="preserve"><value>Зарегистрировал</value></data>
+  <data name="FieldInstallation" xml:space="preserve"><value>Идентификатор установки</value></data>
+  <data name="FieldName" xml:space="preserve"><value>Название</value></data>
+  <data name="FieldNote" xml:space="preserve"><value>Примечание</value></data>
+  <data name="FieldPlatform" xml:space="preserve"><value>Платформа</value></data>
+  <data name="FieldReason" xml:space="preserve"><value>Причина</value></data>
+  <data name="FieldType" xml:space="preserve"><value>Тип устройства</value></data>
+  <data name="FieldWarehouse" xml:space="preserve"><value>Склад</value></data>
+  <data name="FilterSearch" xml:space="preserve"><value>Название или номер</value></data>
+  <data name="FilterType" xml:space="preserve"><value>Тип устройства</value></data>
+  <data name="FilterWarehouse" xml:space="preserve"><value>Склад</value></data>
+  <data name="FormTitleCreate" xml:space="preserve"><value>Регистрация устройства</value></data>
+  <data name="FormTitleEdit" xml:space="preserve"><value>Изменение устройства</value></data>
+  <data name="HealthOk" xml:space="preserve"><value>Предупреждений о состоянии нет.</value></data>
+  <data name="InstallationHint" xml:space="preserve"><value>Показан в настройках мобильного приложения текстом и QR. 8–100 букв, цифр, точек, дефисов, двоеточий или подчёркиваний.</value></data>
+  <data name="Loading" xml:space="preserve"><value>Загрузка…</value></data>
+  <data name="NeverSeen" xml:space="preserve"><value>Ни разу не выходило на связь</value></data>
+  <data name="NoAttempts" xml:space="preserve"><value>Неудачных попыток переопределения нет.</value></data>
+  <data name="NoResults" xml:space="preserve"><value>Нет результатов</value></data>
+  <data name="PageDescription" xml:space="preserve"><value>Регистрируйте и одобряйте телефоны и сканеры склада, следите за их состоянием и блокируйте утерянные устройства.</value></data>
+  <data name="Pairing.Code" xml:space="preserve"><value>Код сопряжения</value></data>
+  <data name="Pairing.Copied" xml:space="preserve"><value>Код скопирован.</value></data>
+  <data name="Pairing.Copy" xml:space="preserve"><value>Копировать</value></data>
+  <data name="Pairing.CopyFailed" xml:space="preserve"><value>Не удалось скопировать код. Выделите его и скопируйте вручную.</value></data>
+  <data name="Pairing.Expired" xml:space="preserve"><value>Не сопряжено: срок действия кода истёк. Заблокируйте устройство и активируйте его снова, чтобы получить новый код.</value></data>
+  <data name="Pairing.ExpiredNow" xml:space="preserve"><value>Срок действия кода истёк. Заблокируйте устройство и активируйте его снова, чтобы получить новый код.</value></data>
+  <data name="Pairing.Hint" xml:space="preserve"><value>Откройте мобильное приложение на телефоне и отсканируйте этот QR-код или введите код. Телефон получит свой ключ.</value></data>
+  <data name="Pairing.Left" xml:space="preserve"><value>Осталось: {0}:{1}</value></data>
+  <data name="Pairing.Once" xml:space="preserve"><value>Код показывается только сейчас. После закрытия панели он больше не будет показан.</value></data>
+  <data name="Pairing.QrAlt" xml:space="preserve"><value>QR-код сопряжения</value></data>
+  <data name="Pairing.Title" xml:space="preserve"><value>Сопряжение телефона</value></data>
+  <data name="Pairing.Waiting" xml:space="preserve"><value>Ожидается сопряжение телефона — код действителен до {0}.</value></data>
+  <data name="PickerUnavailable" xml:space="preserve"><value>Некоторые варианты сейчас не загружаются.</value></data>
+  <data name="QuickView" xml:space="preserve"><value>Быстрый Просмотр</value></data>
+  <data name="ReactivateIntro" xml:space="preserve"><value>Старый ключ перестанет работать. Телефон получит новый ключ, отсканировав показанный далее QR-код в течение 10 минут.</value></data>
+  <data name="ReactivateTitle" xml:space="preserve"><value>Повторно активировать «{0}»</value></data>
+  <data name="ReasonHint" xml:space="preserve"><value>От 10 до 500 символов. Причина сохраняется в истории устройства.</value></data>
+  <data name="Retry" xml:space="preserve"><value>Повторить</value></data>
+  <data name="ScanDevicesTitle" xml:space="preserve"><value>Устройства сканирования</value></data>
+  <data name="Searching" xml:space="preserve"><value>Поиск…</value></data>
+  <data name="SectionAttempts" xml:space="preserve"><value>Попытки переопределения</value></data>
+  <data name="SectionBlock" xml:space="preserve"><value>История блокировки</value></data>
+  <data name="SectionDevice" xml:space="preserve"><value>Устройство</value></data>
+  <data name="SectionHealth" xml:space="preserve"><value>Статус и состояние</value></data>
+  <data name="ValidationInstallation" xml:space="preserve"><value>Введите идентификатор установки из мобильного приложения (8–100 символов).</value></data>
+  <data name="ValidationName" xml:space="preserve"><value>Введите название длиной от 2 до 80 символов.</value></data>
+  <data name="ValidationReason" xml:space="preserve"><value>Укажите причину длиной от 10 до 500 символов.</value></data>
+  <data name="WarehouseHint" xml:space="preserve"><value>Оставьте пустым, чтобы устройство могло сканировать на всех складах компании.</value></data>
+  <data name="WarehousePlaceholder" xml:space="preserve"><value>Любой склад</value></data>
+</root>

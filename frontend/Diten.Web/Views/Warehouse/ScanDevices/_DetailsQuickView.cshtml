@@ -1,0 +1,125 @@
+@model Diten.Web.Models.Warehouse.ScanDeviceWriteRequest
+@using Diten.Web.Views.Warehouse.ScanDevices
+@using Diten.Web.Models.Warehouse
+@using Microsoft.AspNetCore.Mvc.Localization
+@inject IHtmlLocalizer<ScanDevicesIndex> Localizer
+@inject IHtmlLocalizer<Diten.Web.SharedResource> SharedLocalizer
+@inject Diten.Web.Services.IPermissionSnapshot Perms
+@*
+    QuickView: the device, its health (silent / low battery / PIN lock — icon + text), its block history and — pack §8.5 visibility — its last
+    override attempts. Names and codes only: no id is drawn, and the device key has no place on this screen.
+
+    The reason panel ("Engelle" needs a reason of 10..500; "Yeniden etkinleştir" too) is drawn only for a reader who holds devices.activate or
+    devices.deactivate. A re-activation answers with a NEW one-time pairing code, shown in the same panel, once. The model directive names the
+    write contract the reason form produces (ScanDeviceWriteRequest); index.js fills and sends it (no asp-for binding).
+*@
+@{
+    var canActivate = Perms.Has(BarcodePermissionKeys.DevicesActivate);
+    var canDeactivate = Perms.Has(BarcodePermissionKeys.DevicesDeactivate);
+}
+<div class="offcanvas offcanvas-end backbone-preview-offcanvas" tabindex="-1" id="offcanvasDetailsPreview" aria-labelledby="offcanvasDetailsPreviewLabel">
+    <div class="offcanvas-header p-4">
+        <div class="d-flex align-items-center min-w-0">
+            <div class="backbone-preview-avatar d-flex align-items-center justify-content-center me-3 flex-shrink-0">
+                <i class="bx bx-mobile-alt fs-4" aria-hidden="true"></i>
+            </div>
+            <div class="min-w-0">
+                <h5 id="offcanvasDetailsPreviewLabel" class="offcanvas-title mb-0 text-truncate">-</h5>
+                <small id="oc-subtitle" class="text-muted d-block text-truncate">-</small>
+            </div>
+        </div>
+        <button type="button" class="btn-close text-reset wh-touch" data-bs-dismiss="offcanvas" aria-label="@SharedLocalizer["Cancel"]"></button>
+    </div>
+
+    <div class="offcanvas-body flex-grow-1 p-4 border-top">
+        <div id="oc-error" class="alert alert-danger d-none" role="alert"></div>
+        <div class="d-flex flex-column gap-4">
+            <section class="card backbone-preview-section p-4">
+                <h6 class="mb-3">@Localizer["SectionHealth"]</h6>
+                <div id="oc-status" class="mb-2">-</div>
+                <div id="oc-health" class="d-flex flex-wrap gap-2"></div>
+                <p id="oc-pairing-state" class="text-muted mb-0 mt-2"></p>
+            </section>
+
+            <section class="card backbone-preview-section p-4">
+                <h6 class="mb-3">@Localizer["SectionDevice"]</h6>
+                <dl class="row g-3 mb-0">
+                    <dt class="col-5 text-muted fw-normal">@Localizer["ColType"]</dt><dd class="col-7 mb-0" id="oc-type">-</dd>
+                    <dt class="col-5 text-muted fw-normal">@Localizer["FieldPlatform"]</dt><dd class="col-7 mb-0" id="oc-platform">-</dd>
+                    <dt class="col-5 text-muted fw-normal">@Localizer["ColWarehouse"]</dt><dd class="col-7 mb-0" id="oc-warehouse">-</dd>
+                    <dt class="col-5 text-muted fw-normal">@Localizer["FieldInstallation"]</dt><dd class="col-7 mb-0 text-break font-monospace" id="oc-installation">-</dd>
+                    <dt class="col-5 text-muted fw-normal">@Localizer["ColLastSeen"]</dt><dd class="col-7 mb-0" id="oc-lastseen">-</dd>
+                    <dt class="col-5 text-muted fw-normal">@Localizer["ColLastUser"]</dt><dd class="col-7 mb-0" id="oc-lastuser">-</dd>
+                    <dt class="col-5 text-muted fw-normal">@Localizer["ColVersion"]</dt><dd class="col-7 mb-0" id="oc-version">-</dd>
+                    <dt class="col-5 text-muted fw-normal">@Localizer["ColBattery"]</dt><dd class="col-7 mb-0" id="oc-battery">-</dd>
+                    <dt class="col-5 text-muted fw-normal">@Localizer["FieldCreated"]</dt><dd class="col-7 mb-0" id="oc-created">-</dd>
+                    <dt class="col-5 text-muted fw-normal">@Localizer["FieldNote"]</dt><dd class="col-7 mb-0 text-break" id="oc-note">-</dd>
+                </dl>
+            </section>
+
+            <section class="card backbone-preview-section p-4 d-none" id="oc-block-section">
+                <h6 class="mb-3">@Localizer["SectionBlock"]</h6>
+                <dl class="row g-3 mb-0">
+                    <dt class="col-5 text-muted fw-normal">@Localizer["FieldBlockedAt"]</dt><dd class="col-7 mb-0" id="oc-blockedat">-</dd>
+                    <dt class="col-5 text-muted fw-normal">@Localizer["FieldReason"]</dt><dd class="col-7 mb-0 text-break" id="oc-blockedreason">-</dd>
+                </dl>
+            </section>
+
+            <section class="card backbone-preview-section p-4">
+                <h6 class="mb-3">@Localizer["SectionAttempts"]</h6>
+                <div id="oc-attempts" class="d-flex flex-column gap-2"></div>
+            </section>
+        </div>
+    </div>
+
+    <div class="offcanvas-footer backbone-offcanvas-actions border-top p-4 d-flex flex-wrap justify-content-between gap-2 bg-white">
+        <button type="button" class="btn btn-label-secondary" data-bs-dismiss="offcanvas">@SharedLocalizer["Cancel"]</button>
+        <div class="d-flex flex-wrap gap-2 wh-details-actions" id="oc-actions"></div>
+    </div>
+</div>
+
+@if (canActivate || canDeactivate)
+{
+    <div class="offcanvas offcanvas-end" tabindex="-1" id="offcanvasDeviceReason" aria-labelledby="offcanvasDeviceReasonLabel">
+        <div class="offcanvas-header p-4">
+            <h5 id="offcanvasDeviceReasonLabel" class="offcanvas-title">-</h5>
+            <button type="button" class="btn-close text-reset wh-touch" data-bs-dismiss="offcanvas" aria-label="@SharedLocalizer["Cancel"]"></button>
+        </div>
+
+        <div class="offcanvas-body border-top p-4">
+            <div id="formDeviceReasonAlert" class="alert alert-danger d-none" role="alert"></div>
+
+            <form id="formDeviceReason" class="pt-0" novalidate>
+                @Html.AntiForgeryToken()
+                <p id="deviceReasonIntro" class="text-muted"></p>
+                <label for="deviceReason" class="form-label fw-medium">@Localizer["FieldReason"] <span class="text-danger">*</span></label>
+                <div class="diten-field">
+                    <i class="bx bx-comment-detail diten-field-icon diten-field-icon--top" aria-hidden="true"></i>
+                    <textarea id="deviceReason" class="form-control" rows="4" minlength="10" maxlength="500" required></textarea>
+                </div>
+                <small class="text-muted d-block mt-1">@Localizer["ReasonHint"]</small>
+                <div class="invalid-feedback d-block" id="deviceReasonError"></div>
+            </form>
+
+            @* The NEW one-time pairing code after a re-activation (pack §8.2). Wiped when the panel closes. *@
+            <section class="d-none" data-pairing aria-live="polite">
+                <div class="alert alert-success" role="status" data-pairing-saved></div>
+                <h6 class="mb-2">@Localizer["Pairing.Title"]</h6>
+                <p class="text-muted">@Localizer["Pairing.Hint"]</p>
+                <div class="text-center mb-3"><img data-pairing-qr class="img-fluid border rounded p-2 bg-white" alt="@Localizer["Pairing.QrAlt"]" /></div>
+                <label class="form-label fw-medium" for="pairingCodeReason">@Localizer["Pairing.Code"]</label>
+                <div class="input-group mb-2">
+                    <input id="pairingCodeReason" type="text" class="form-control font-monospace" readonly data-pairing-code autocomplete="off" />
+                    <button type="button" class="btn btn-outline-secondary" data-pairing-copy><i class="bx bx-copy me-1" aria-hidden="true"></i>@Localizer["Pairing.Copy"]</button>
+                </div>
+                <p class="mb-1"><i class="bx bx-time-five me-1" aria-hidden="true"></i><span data-pairing-left></span></p>
+                <small class="text-muted d-block">@Localizer["Pairing.Once"]</small>
+            </section>
+        </div>
+
+        <div class="offcanvas-footer backbone-offcanvas-actions border-top p-4 d-flex justify-content-between gap-2">
+            <button type="button" class="btn btn-label-secondary" data-bs-dismiss="offcanvas" id="btnCloseDeviceReason">@SharedLocalizer["Cancel"]</button>
+            <button data-dt-primary="chord" type="button" id="btnConfirmDeviceReason" class="btn btn-primary">-</button>
+        </div>
+    </div>
+}

@@ -1,0 +1,88 @@
+@using Diten.Web.Views.Warehouse.ScanDevices
+@using Diten.Web.Models.Warehouse
+@using Microsoft.AspNetCore.Mvc.Localization
+@inject IHtmlLocalizer<ScanDevicesIndex> Localizer
+@inject IHtmlLocalizer<Diten.Web.SharedResource> SharedLocalizer
+@inject Diten.Web.Services.IPermissionSnapshot Perms
+@inject HttpClient Http
+@inject Microsoft.Extensions.Configuration.IConfiguration Configuration
+@{
+    ViewData["Title"] = Localizer["ScanDevicesTitle"].Value;
+    ViewData["PageCode"] = "SCANDEVICES"; // UXH-001: the "?" panel shows THIS page's help
+    Layout = "_LayoutTenantShell";
+}
+
+@*
+    MOD-0182 DL-2 — Okutma Cihazları / Device Health (Golden Reference Slim, server mode, proxy profile — pack §8.2, §8.14, §11; AC-36).
+
+    UAS-001 — nothing below is drawn without warehouse.barcode.devices.read: no heading, no filter, no empty table, no button. No redirect.
+    Each action control is drawn only for its own key (absent, not disabled): Register → devices.create, Edit → devices.update,
+    Approve / Re-activate → devices.activate, Block → devices.deactivate. The service's [HasPermission] stays the authority.
+
+    There is NO delete (G-0182-01): a device is blocked with a reason. The device KEY is never on this screen: after a Web registration or a
+    re-activation the panel shows a one-time pairing QR + code + the time left, once.
+*@
+@if (!Perms.Has(BarcodePermissionKeys.DevicesRead))
+{
+    <partial name="_AccessDenied" model="@Localizer["ScanDevicesTitle"].Value" />
+    return;
+}
+
+@{
+    var company = await Diten.Web.Models.Inventory.CompanySelection.ResolveAsync(
+        Http, Configuration["GatewayUrl"] ?? string.Empty, Context.Request, User, Context.RequestAborted);
+    company.Label = Localizer["CompanyLabel"].Value;
+    company.Placeholder = Localizer["CompanyPlaceholder"].Value;
+    company.SelectHint = Localizer["CompanySelectHint"].Value;
+    company.UnavailableText = Localizer["CompanyUnavailable"].Value;
+    var canCreate = Perms.Has(BarcodePermissionKeys.DevicesCreate);
+    var canUpdate = Perms.Has(BarcodePermissionKeys.DevicesUpdate);
+}
+
+@* Contract marker: <partial name="_Filter" /> *@
+@if (company.Ready)
+{
+    <partial name="~/Views/Warehouse/ScanDevices/_Filter.cshtml" />
+}
+
+<div class="mb-3">
+    <h5 class="mb-0">@Localizer["ScanDevicesTitle"]</h5>
+    <p class="mb-0 text-muted">@Localizer["PageDescription"]</p>
+</div>
+
+<partial name="~/Views/Inventory/Shared/_CompanySelector.cshtml" model="company" />
+
+@if (company.Ready)
+{
+    @* The list's own failure surface (index.js writes the localized sentence + "Yeniden dene"). *@
+    <div id="sd-list-error" class="alert alert-danger d-none d-flex flex-wrap align-items-center gap-3" role="alert">
+        <span data-sd-error-text></span>
+        <button type="button" class="btn btn-sm btn-outline-danger" id="sd-retry">@Localizer["Retry"]</button>
+    </div>
+
+    @* Contract markers are rendered by _DataTable.cshtml: the shared <partial name="_TableSkeleton" /> (which carries id="skeleton-loader"), <table id="dt-scandevices" data-dt-standard="v2"> *@
+    <partial name="~/Views/Warehouse/ScanDevices/_DataTable.cshtml" />
+
+    @* Contract marker rendered by _DetailsQuickView.cshtml: id="offcanvasDetailsPreview" (+ the reason panel of "Engelle" / "Yeniden etkinleştir") *@
+    <partial name="~/Views/Warehouse/ScanDevices/_DetailsQuickView.cshtml" />
+
+    @if (canCreate || canUpdate)
+    {
+        <partial name="~/Views/Warehouse/ScanDevices/_CreateEditOffcanvas.cshtml" />
+    }
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/assets/css/Warehouse/warehouse.css" asp-append-version="true" />
+}
+
+@section Scripts {
+    <partial name="~/Views/Shared/_PermissionBootstrap.cshtml" />
+    @* Contract marker: <partial name="_IndexL10n" /> *@
+    <partial name="~/Views/Warehouse/ScanDevices/_IndexL10n.cshtml" />
+    <script src="~/assets/js/Warehouse/ScanDevices/index.l10n.js" asp-append-version="true"></script>
+    @if (company.Ready)
+    {
+        <script src="~/assets/js/Warehouse/ScanDevices/index.js" asp-append-version="true"></script>
+    }
+}

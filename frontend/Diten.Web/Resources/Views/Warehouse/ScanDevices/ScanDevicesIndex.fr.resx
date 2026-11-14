@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, ...</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, ...</value></resheader>
+  <data name="Actions" xml:space="preserve"><value>Actions</value></data>
+  <data name="AddNewScanDevice" xml:space="preserve"><value>Enregistrer Un Appareil</value></data>
+  <data name="AnyWarehouse" xml:space="preserve"><value>Tout entrepôt</value></data>
+  <data name="ApproveConfirm" xml:space="preserve"><value>Approuver l'appareil « {0} » ? Il pourra envoyer des lectures.</value></data>
+  <data name="AttemptBy" xml:space="preserve"><value>Essai par {0} · responsable {1}</value></data>
+  <data name="Barcode.Action.Approve" xml:space="preserve"><value>Approuver</value></data>
+  <data name="Barcode.Action.Block" xml:space="preserve"><value>Bloquer</value></data>
+  <data name="Barcode.Action.Edit" xml:space="preserve"><value>Modifier</value></data>
+  <data name="Barcode.Action.Reactivate" xml:space="preserve"><value>Réactiver</value></data>
+  <data name="Barcode.Attempt.LockSet" xml:space="preserve"><value>Verrouillage activé</value></data>
+  <data name="Barcode.Attempt.Locked" xml:space="preserve"><value>Essai pendant le verrouillage</value></data>
+  <data name="Barcode.Attempt.PinInvalid" xml:space="preserve"><value>Code PIN erroné</value></data>
+  <data name="Barcode.DeviceStatus.Active" xml:space="preserve"><value>Actif</value></data>
+  <data name="Barcode.DeviceStatus.Blocked" xml:space="preserve"><value>Bloqué</value></data>
+  <data name="Barcode.DeviceStatus.Pending" xml:space="preserve"><value>En attente d'approbation</value></data>
+  <data name="Barcode.DeviceType.HandheldScanner" xml:space="preserve"><value>Lecteur portable</value></data>
+  <data name="Barcode.DeviceType.PhoneCamera" xml:space="preserve"><value>Caméra de téléphone</value></data>
+  <data name="Barcode.DeviceType.RfidReader" xml:space="preserve"><value>Lecteur RFID</value></data>
+  <data name="Barcode.Error.BARCODE_COMPANY_CODE_INVALID" xml:space="preserve"><value>Le code de la société ne peut pas servir aux numéros d'appareil. Demandez à votre administrateur de corriger la fiche société.</value></data>
+  <data name="Barcode.Error.BARCODE_CONFLICT" xml:space="preserve"><value>L'enregistrement a été modifié par quelqu'un d'autre. Rechargez et réessayez.</value></data>
+  <data name="Barcode.Error.BARCODE_DEVICE_ALREADY_REGISTERED" xml:space="preserve"><value>Un appareil avec cet identifiant d'installation est déjà enregistré dans cette société.</value></data>
+  <data name="Barcode.Error.BARCODE_DEVICE_NAME_TAKEN" xml:space="preserve"><value>Un autre appareil en service porte déjà ce nom.</value></data>
+  <data name="Barcode.Error.BARCODE_DEVICE_NOT_FOUND" xml:space="preserve"><value>L'appareil est introuvable.</value></data>
+  <data name="Barcode.Error.BARCODE_INVALID_STATE" xml:space="preserve"><value>Cette action est impossible dans l'état actuel de l'appareil.</value></data>
+  <data name="Barcode.Error.BARCODE_INVENTORY_UNAVAILABLE" xml:space="preserve"><value>Le service d'entrepôt est injoignable. Réessayez.</value></data>
+  <data name="Barcode.Error.BARCODE_PIN_LOCKED" xml:space="preserve"><value>Le code PIN est verrouillé un moment après trop d'essais erronés.</value></data>
+  <data name="Barcode.Error.BARCODE_REASON_REQUIRED" xml:space="preserve"><value>Saisissez un motif de 10 à 500 caractères.</value></data>
+  <data name="Barcode.Error.BARCODE_RECORD_CODE_UNAVAILABLE" xml:space="preserve"><value>Impossible d'attribuer un numéro d'appareil pour le moment. Réessayez dans un instant.</value></data>
+  <data name="Barcode.Error.BARCODE_SCAN_NOT_FOUND" xml:space="preserve"><value>La lecture est introuvable.</value></data>
+  <data name="Barcode.Error.COMPANY_NOT_SELECTED" xml:space="preserve"><value>Sélectionnez d'abord une société.</value></data>
+  <data name="Barcode.Error.Conflict" xml:space="preserve"><value>L'enregistrement a changé. Rechargez et réessayez.</value></data>
+  <data name="Barcode.Error.Generic" xml:space="preserve"><value>Une erreur s'est produite. Réessayez.</value></data>
+  <data name="Barcode.Error.IDEMPOTENCY_KEY_REUSED" xml:space="preserve"><value>Cette demande a déjà été envoyée avec un autre contenu. Rechargez la page et réessayez.</value></data>
+  <data name="Barcode.Error.INVALID_REQUEST" xml:space="preserve"><value>Certaines valeurs ne sont pas valides. Vérifiez-les et réessayez.</value></data>
+  <data name="Barcode.Error.Invalid" xml:space="preserve"><value>La demande n'a pas pu être acceptée. Vérifiez les valeurs.</value></data>
+  <data name="Barcode.Error.LEGAL_ENTITY_MASTER_UNAVAILABLE" xml:space="preserve"><value>La fiche société n'a pas pu être lue pour le moment. Réessayez dans un instant.</value></data>
+  <data name="Barcode.Error.NoPermission" xml:space="preserve"><value>Vous n'avez pas l'autorisation d'effectuer cette action.</value></data>
+  <data name="Barcode.Error.NotFound" xml:space="preserve"><value>L'enregistrement est introuvable.</value></data>
+  <data name="Barcode.Error.ServiceUnavailable" xml:space="preserve"><value>Le service d'entrepôt est injoignable.</value></data>
+  <data name="Barcode.Error.SessionExpired" xml:space="preserve"><value>Votre session a expiré. Reconnectez-vous.</value></data>
+  <data name="Barcode.Error.TooLarge" xml:space="preserve"><value>Trop de lignes à exporter. Affinez les filtres.</value></data>
+  <data name="Barcode.Error.UNKNOWN_LOCATION" xml:space="preserve"><value>L'entrepôt n'est pas un entrepôt actif de cette société.</value></data>
+  <data name="Barcode.Error.VALIDATION_ERROR" xml:space="preserve"><value>Vérifiez les valeurs signalées et réessayez.</value></data>
+  <data name="Barcode.Health.lowBattery" xml:space="preserve"><value>Batterie faible</value></data>
+  <data name="Barcode.Health.pinLock" xml:space="preserve"><value>Verrouillage PIN</value></data>
+  <data name="Barcode.Health.silent" xml:space="preserve"><value>Silencieux</value></data>
+  <data name="Barcode.Pairing.NotReplayed" xml:space="preserve"><value>Enregistré. Le code d'association a déjà été affiché une fois et ne l'est plus ; bloquez puis réactivez l'appareil pour en obtenir un nouveau.</value></data>
+  <data name="Barcode.Platform.Android" xml:space="preserve"><value>Android</value></data>
+  <data name="Barcode.Platform.Other" xml:space="preserve"><value>Autre</value></data>
+  <data name="Barcode.Platform.iOS" xml:space="preserve"><value>iOS</value></data>
+  <data name="Barcode.Saved.DeviceActivated" xml:space="preserve"><value>L'appareil est actif.</value></data>
+  <data name="Barcode.Saved.DeviceBlocked" xml:space="preserve"><value>L'appareil a été bloqué.</value></data>
+  <data name="Barcode.Saved.DeviceCreated" xml:space="preserve"><value>L'appareil a été enregistré et attend l'approbation.</value></data>
+  <data name="Barcode.Saved.DeviceUpdated" xml:space="preserve"><value>L'appareil a été enregistré.</value></data>
+  <data name="BatteryValue" xml:space="preserve"><value>{0} %</value></data>
+  <data name="BlockIntro" xml:space="preserve"><value>Les lectures d'un appareil bloqué sont rejetées. Indiquez pourquoi l'appareil est bloqué.</value></data>
+  <data name="BlockTitle" xml:space="preserve"><value>Bloquer « {0} »</value></data>
+  <data name="ColBattery" xml:space="preserve"><value>Batterie</value></data>
+  <data name="ColDevice" xml:space="preserve"><value>Appareil</value></data>
+  <data name="ColHealth" xml:space="preserve"><value>État</value></data>
+  <data name="ColLastSeen" xml:space="preserve"><value>Dernière activité</value></data>
+  <data name="ColLastUser" xml:space="preserve"><value>Dernier utilisateur</value></data>
+  <data name="ColNumber" xml:space="preserve"><value>Numéro</value></data>
+  <data name="ColStatus" xml:space="preserve"><value>Statut</value></data>
+  <data name="ColType" xml:space="preserve"><value>Type</value></data>
+  <data name="ColVersion" xml:space="preserve"><value>Version de l'appli</value></data>
+  <data name="ColWarehouse" xml:space="preserve"><value>Entrepôt</value></data>
+  <data name="CompanyLabel" xml:space="preserve"><value>Société</value></data>
+  <data name="CompanyPlaceholder" xml:space="preserve"><value>Sélectionnez une société</value></data>
+  <data name="CompanySelectHint" xml:space="preserve"><value>Sélectionnez la société dont vous voulez gérer les appareils.</value></data>
+  <data name="CompanyUnavailable" xml:space="preserve"><value>Les sociétés ne peuvent pas être chargées pour le moment.</value></data>
+  <data name="FieldBlockedAt" xml:space="preserve"><value>Bloqué le</value></data>
+  <data name="FieldCreated" xml:space="preserve"><value>Enregistré par</value></data>
+  <data name="FieldInstallation" xml:space="preserve"><value>Identifiant d'installation</value></data>
+  <data name="FieldName" xml:space="preserve"><value>Nom</value></data>
+  <data name="FieldNote" xml:space="preserve"><value>Remarque</value></data>
+  <data name="FieldPlatform" xml:space="preserve"><value>Plateforme</value></data>
+  <data name="FieldReason" xml:space="preserve"><value>Motif</value></data>
+  <data name="FieldType" xml:space="preserve"><value>Type d'appareil</value></data>
+  <data name="FieldWarehouse" xml:space="preserve"><value>Entrepôt</value></data>
+  <data name="FilterSearch" xml:space="preserve"><value>Nom ou numéro</value></data>
+  <data name="FilterType" xml:space="preserve"><value>Type d'appareil</value></data>
+  <data name="FilterWarehouse" xml:space="preserve"><value>Entrepôt</value></data>
+  <data name="FormTitleCreate" xml:space="preserve"><value>Enregistrer un appareil</value></data>
+  <data name="FormTitleEdit" xml:space="preserve"><value>Modifier l'appareil</value></data>
+  <data name="HealthOk" xml:space="preserve"><value>Aucune alerte d'état.</value></data>
+  <data name="InstallationHint" xml:space="preserve"><value>Affiché dans les réglages de l'appli mobile en texte et QR. 8 à 100 lettres, chiffres, point, tiret, deux-points ou tiret bas.</value></data>
+  <data name="Loading" xml:space="preserve"><value>Chargement…</value></data>
+  <data name="NeverSeen" xml:space="preserve"><value>Jamais vu</value></data>
+  <data name="NoAttempts" xml:space="preserve"><value>Aucune tentative de dérogation échouée.</value></data>
+  <data name="NoResults" xml:space="preserve"><value>Aucun résultat</value></data>
+  <data name="PageDescription" xml:space="preserve"><value>Enregistrez et approuvez les téléphones et lecteurs utilisés dans l'entrepôt, suivez leur état et bloquez un appareil perdu.</value></data>
+  <data name="Pairing.Code" xml:space="preserve"><value>Code d'association</value></data>
+  <data name="Pairing.Copied" xml:space="preserve"><value>Le code a été copié.</value></data>
+  <data name="Pairing.Copy" xml:space="preserve"><value>Copier</value></data>
+  <data name="Pairing.CopyFailed" xml:space="preserve"><value>Le code n'a pas pu être copié. Sélectionnez-le et copiez-le à la main.</value></data>
+  <data name="Pairing.Expired" xml:space="preserve"><value>Non associé : le code d'association a expiré. Bloquez l'appareil puis réactivez-le pour obtenir un nouveau code.</value></data>
+  <data name="Pairing.ExpiredNow" xml:space="preserve"><value>Le code a expiré. Bloquez l'appareil puis réactivez-le pour obtenir un nouveau code.</value></data>
+  <data name="Pairing.Hint" xml:space="preserve"><value>Ouvrez l'appli mobile sur le téléphone et lisez ce code QR, ou saisissez le code. Le téléphone reçoit alors sa propre clé.</value></data>
+  <data name="Pairing.Left" xml:space="preserve"><value>Temps restant : {0}:{1}</value></data>
+  <data name="Pairing.Once" xml:space="preserve"><value>Le code n'est affiché que maintenant. Une fois ce panneau fermé, il ne sera plus affiché.</value></data>
+  <data name="Pairing.QrAlt" xml:space="preserve"><value>Code QR d'association</value></data>
+  <data name="Pairing.Title" xml:space="preserve"><value>Associer le téléphone</value></data>
+  <data name="Pairing.Waiting" xml:space="preserve"><value>En attente de l'association du téléphone — le code est valable jusqu'au {0}.</value></data>
+  <data name="PickerUnavailable" xml:space="preserve"><value>Certains choix ne peuvent pas être chargés pour le moment.</value></data>
+  <data name="QuickView" xml:space="preserve"><value>Aperçu Rapide</value></data>
+  <data name="ReactivateIntro" xml:space="preserve"><value>L'ancienne clé cesse de fonctionner. Le téléphone obtient une nouvelle clé en lisant le code QR affiché ensuite, sous 10 minutes.</value></data>
+  <data name="ReactivateTitle" xml:space="preserve"><value>Réactiver « {0} »</value></data>
+  <data name="ReasonHint" xml:space="preserve"><value>De 10 à 500 caractères. Le motif est conservé dans l'historique de l'appareil.</value></data>
+  <data name="Retry" xml:space="preserve"><value>Réessayer</value></data>
+  <data name="ScanDevicesTitle" xml:space="preserve"><value>Appareils de lecture</value></data>
+  <data name="Searching" xml:space="preserve"><value>Recherche…</value></data>
+  <data name="SectionAttempts" xml:space="preserve"><value>Tentatives de dérogation</value></data>
+  <data name="SectionBlock" xml:space="preserve"><value>Historique de blocage</value></data>
+  <data name="SectionDevice" xml:space="preserve"><value>Appareil</value></data>
+  <data name="SectionHealth" xml:space="preserve"><value>Statut et état</value></data>
+  <data name="ValidationInstallation" xml:space="preserve"><value>Saisissez l'identifiant d'installation affiché dans l'appli mobile (8 à 100 caractères).</value></data>
+  <data name="ValidationName" xml:space="preserve"><value>Saisissez un nom de 2 à 80 caractères.</value></data>
+  <data name="ValidationReason" xml:space="preserve"><value>Saisissez un motif de 10 à 500 caractères.</value></data>
+  <data name="WarehouseHint" xml:space="preserve"><value>Laissez vide pour que l'appareil puisse lire dans tous les entrepôts de la société.</value></data>
+  <data name="WarehousePlaceholder" xml:space="preserve"><value>Tout entrepôt</value></data>
+</root>

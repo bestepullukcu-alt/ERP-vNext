@@ -1,0 +1,25 @@
+@using Diten.Web.Views.Warehouse.SupervisorPin
+@using Microsoft.AspNetCore.Mvc.Localization
+@inject IHtmlLocalizer<SupervisorPinIndex> Localizer
+@inject IHtmlLocalizer<Diten.Web.SharedResource> SharedLocalizer
+@*
+    The supervisor PIN page's words for the browser: the shared vocabulary (SharedResource) and the page's own words (the page resx, enumerated → Words).
+    No hardcoded fallback text in the JS (localization §4).
+*@
+@{
+    // Bridge pattern A (dynamic-localization-standard "İKİ KÖPRÜ"): the page's whole resx (current culture + parents) goes to Words.
+    var words = new Dictionary<string, string>(StringComparer.Ordinal);
+    foreach (var entry in Localizer.GetAllStrings(true))
+    {
+        words[entry.Name] = entry.Value;
+    }
+}
+<script id="supervisorpin-l10n" type="application/json">
+    @Json.Serialize(new
+    {
+        Save = SharedLocalizer["Save"].Value,
+        Cancel = SharedLocalizer["Cancel"].Value,
+        ErrorOccurred = SharedLocalizer["ErrorOccurred"].Value,
+        Words = words
+    })
+</script>

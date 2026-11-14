@@ -1,0 +1,98 @@
+@using Diten.Web.Views.Warehouse.ScanEvents
+@using Diten.Web.Models.Warehouse
+@using Microsoft.AspNetCore.Mvc.Localization
+@inject IHtmlLocalizer<ScanEventsIndex> Localizer
+@inject IHtmlLocalizer<Diten.Web.SharedResource> SharedLocalizer
+@inject Diten.Web.Services.IPermissionSnapshot Perms
+@inject HttpClient Http
+@inject Microsoft.Extensions.Configuration.IConfiguration Configuration
+@{
+    ViewData["Title"] = Localizer["ScanEventsTitle"].Value;
+    ViewData["PageCode"] = "SCANEVENTS"; // UXH-001: the "?" panel shows THIS page's help
+    Layout = "_LayoutTenantShell";
+}
+
+@*
+    MOD-0182 DL-2 — Okutma Olayları / Scan Event Monitor (Golden Reference Slim, server mode, proxy profile — pack §8.14, §11; AC-35).
+
+    UAS-001 — nothing below is drawn without warehouse.barcode.scan-events.read: no heading, no cards, no filter, no empty table. No redirect.
+
+    A scan event is insert-only: this screen has no form, no edit and no delete (G-0182-01 — there is no _CreateEditOffcanvas here). The cards
+    count the LAST 24 HOURS back from the read (not the calendar day); there is no "offline pending" card (scans are online only).
+*@
+@if (!Perms.Has(BarcodePermissionKeys.ScanEventsRead))
+{
+    <partial name="_AccessDenied" model="@Localizer["ScanEventsTitle"].Value" />
+    return;
+}
+
+@{
+    var company = await Diten.Web.Models.Inventory.CompanySelection.ResolveAsync(
+        Http, Configuration["GatewayUrl"] ?? string.Empty, Context.Request, User, Context.RequestAborted);
+    company.Label = Localizer["CompanyLabel"].Value;
+    company.Placeholder = Localizer["CompanyPlaceholder"].Value;
+    company.SelectHint = Localizer["CompanySelectHint"].Value;
+    company.UnavailableText = Localizer["CompanyUnavailable"].Value;
+}
+
+@* Contract marker: <partial name="_Filter" /> *@
+@if (company.Ready)
+{
+    <partial name="~/Views/Warehouse/ScanEvents/_Filter.cshtml" />
+}
+
+<div class="mb-3">
+    <h5 class="mb-0">@Localizer["ScanEventsTitle"]</h5>
+    <p class="mb-0 text-muted">@Localizer["PageDescription"]</p>
+</div>
+
+<partial name="~/Views/Inventory/Shared/_CompanySelector.cshtml" model="company" />
+
+@if (company.Ready)
+{
+    @* AC-35 — the cards: counted at read time by the service (GET /barcode/scan-events/dashboard) over the last 24 hours; never stored. *@
+    <div class="d-flex align-items-baseline gap-2 mb-2">
+        <span class="fw-medium" id="se-kpi-window">@Localizer["Kpi.Window"]</span>
+        <small class="text-muted" id="se-kpi-range"></small>
+    </div>
+    <div class="row g-3 mb-4" id="se-kpis" aria-live="polite">
+        <div class="col-6 col-xl-3"><section class="card h-100" data-se-kpi="scanCount"><div class="card-body">
+            <small class="text-muted d-block">@Localizer["Kpi.Scans"]</small><span class="h4 mb-0" data-se-value>–</span></div></section></div>
+        <div class="col-6 col-xl-3"><section class="card h-100" data-se-kpi="rejectRatePercent"><div class="card-body">
+            <small class="text-muted d-block">@Localizer["Kpi.RejectRate"]</small><span class="h4 mb-0" data-se-value>–</span></div></section></div>
+        <div class="col-6 col-xl-3"><section class="card h-100" data-se-kpi="topRejectReason"><div class="card-body">
+            <small class="text-muted d-block">@Localizer["Kpi.TopReason"]</small><span class="h6 mb-0 text-break" data-se-value>–</span></div></section></div>
+        <div class="col-6 col-xl-3"><section class="card h-100" data-se-kpi="manualRatePercent"><div class="card-body">
+            <small class="text-muted d-block">@Localizer["Kpi.ManualRate"]</small><span class="h4 mb-0" data-se-value>–</span></div></section></div>
+    </div>
+
+    @* "Depo zorunlu": until a warehouse is chosen the list is empty and says why. *@
+    <div id="se-warehouse-required" class="alert alert-info d-none" role="status">@Localizer["WarehouseRequired"]</div>
+
+    @* The list's own failure surface (index.js writes the localized sentence + "Yeniden dene"). *@
+    <div id="se-list-error" class="alert alert-danger d-none d-flex flex-wrap align-items-center gap-3" role="alert">
+        <span data-se-error-text></span>
+        <button type="button" class="btn btn-sm btn-outline-danger" id="se-retry">@Localizer["Retry"]</button>
+    </div>
+
+    @* Contract markers are rendered by _DataTable.cshtml: the shared <partial name="_TableSkeleton" /> (which carries id="skeleton-loader"), <table id="dt-scanevents" data-dt-standard="v2"> *@
+    <partial name="~/Views/Warehouse/ScanEvents/_DataTable.cshtml" />
+
+    @* Contract marker rendered by _DetailsQuickView.cshtml: id="offcanvasDetailsPreview" *@
+    <partial name="~/Views/Warehouse/ScanEvents/_DetailsQuickView.cshtml" />
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/assets/css/Warehouse/warehouse.css" asp-append-version="true" />
+}
+
+@section Scripts {
+    <partial name="~/Views/Shared/_PermissionBootstrap.cshtml" />
+    @* Contract marker: <partial name="_IndexL10n" /> *@
+    <partial name="~/Views/Warehouse/ScanEvents/_IndexL10n.cshtml" />
+    <script src="~/assets/js/Warehouse/ScanEvents/index.l10n.js" asp-append-version="true"></script>
+    @if (company.Ready)
+    {
+        <script src="~/assets/js/Warehouse/ScanEvents/index.js" asp-append-version="true"></script>
+    }
+}

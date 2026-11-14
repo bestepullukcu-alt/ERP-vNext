@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, ...</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, ...</value></resheader>
+  <data name="Actions" xml:space="preserve"><value>İşlemler</value></data>
+  <data name="AddNewScanDevice" xml:space="preserve"><value>Cihaz Kaydet</value></data>
+  <data name="AnyWarehouse" xml:space="preserve"><value>Tüm depolar</value></data>
+  <data name="ApproveConfirm" xml:space="preserve"><value>“{0}” cihazı onaylansın mı? Cihaz okutma gönderebilecek.</value></data>
+  <data name="AttemptBy" xml:space="preserve"><value>Deneyen {0} · sorumlu {1}</value></data>
+  <data name="Barcode.Action.Approve" xml:space="preserve"><value>Onayla</value></data>
+  <data name="Barcode.Action.Block" xml:space="preserve"><value>Engelle</value></data>
+  <data name="Barcode.Action.Edit" xml:space="preserve"><value>Düzenle</value></data>
+  <data name="Barcode.Action.Reactivate" xml:space="preserve"><value>Yeniden Etkinleştir</value></data>
+  <data name="Barcode.Attempt.LockSet" xml:space="preserve"><value>Kilit kuruldu</value></data>
+  <data name="Barcode.Attempt.Locked" xml:space="preserve"><value>Kilitliyken deneme</value></data>
+  <data name="Barcode.Attempt.PinInvalid" xml:space="preserve"><value>Yanlış PIN</value></data>
+  <data name="Barcode.DeviceStatus.Active" xml:space="preserve"><value>Etkin</value></data>
+  <data name="Barcode.DeviceStatus.Blocked" xml:space="preserve"><value>Engelli</value></data>
+  <data name="Barcode.DeviceStatus.Pending" xml:space="preserve"><value>Onay bekliyor</value></data>
+  <data name="Barcode.DeviceType.HandheldScanner" xml:space="preserve"><value>El terminali</value></data>
+  <data name="Barcode.DeviceType.PhoneCamera" xml:space="preserve"><value>Telefon kamerası</value></data>
+  <data name="Barcode.DeviceType.RfidReader" xml:space="preserve"><value>RFID okuyucu</value></data>
+  <data name="Barcode.Error.BARCODE_COMPANY_CODE_INVALID" xml:space="preserve"><value>Şirket kodu cihaz numarası için kullanılamıyor. Yöneticinizden şirket kaydını düzeltmesini isteyin.</value></data>
+  <data name="Barcode.Error.BARCODE_CONFLICT" xml:space="preserve"><value>Kayıt başkası tarafından değiştirildi. Yenileyip yeniden deneyin.</value></data>
+  <data name="Barcode.Error.BARCODE_DEVICE_ALREADY_REGISTERED" xml:space="preserve"><value>Bu kurulum kimliğiyle bir cihaz bu şirkette zaten kayıtlı.</value></data>
+  <data name="Barcode.Error.BARCODE_DEVICE_NAME_TAKEN" xml:space="preserve"><value>Kullanımdaki başka bir cihaz bu adı taşıyor.</value></data>
+  <data name="Barcode.Error.BARCODE_DEVICE_NOT_FOUND" xml:space="preserve"><value>Cihaz bulunamadı.</value></data>
+  <data name="Barcode.Error.BARCODE_INVALID_STATE" xml:space="preserve"><value>Bu işlem cihazın şu anki durumunda yapılamaz.</value></data>
+  <data name="Barcode.Error.BARCODE_INVENTORY_UNAVAILABLE" xml:space="preserve"><value>Depo servisine ulaşılamadı. Yeniden deneyin.</value></data>
+  <data name="Barcode.Error.BARCODE_PIN_LOCKED" xml:space="preserve"><value>Çok sayıda yanlış denemeden sonra PIN bir süre kilitlendi.</value></data>
+  <data name="Barcode.Error.BARCODE_REASON_REQUIRED" xml:space="preserve"><value>10–500 karakterlik bir gerekçe yazın.</value></data>
+  <data name="Barcode.Error.BARCODE_RECORD_CODE_UNAVAILABLE" xml:space="preserve"><value>Şu anda cihaz numarası üretilemedi. Biraz sonra yeniden deneyin.</value></data>
+  <data name="Barcode.Error.BARCODE_SCAN_NOT_FOUND" xml:space="preserve"><value>Okutma bulunamadı.</value></data>
+  <data name="Barcode.Error.COMPANY_NOT_SELECTED" xml:space="preserve"><value>Önce bir şirket seçin.</value></data>
+  <data name="Barcode.Error.Conflict" xml:space="preserve"><value>Kayıt değişti. Yenileyip yeniden deneyin.</value></data>
+  <data name="Barcode.Error.Generic" xml:space="preserve"><value>Bir şeyler ters gitti. Yeniden deneyin.</value></data>
+  <data name="Barcode.Error.IDEMPOTENCY_KEY_REUSED" xml:space="preserve"><value>Bu istek farklı içerikle zaten gönderildi. Sayfayı yenileyip yeniden deneyin.</value></data>
+  <data name="Barcode.Error.INVALID_REQUEST" xml:space="preserve"><value>Bazı değerler geçerli değil. Kontrol edip yeniden deneyin.</value></data>
+  <data name="Barcode.Error.Invalid" xml:space="preserve"><value>İstek kabul edilemedi. Değerleri kontrol edin.</value></data>
+  <data name="Barcode.Error.LEGAL_ENTITY_MASTER_UNAVAILABLE" xml:space="preserve"><value>Şirket kaydı şu anda okunamadı. Biraz sonra yeniden deneyin.</value></data>
+  <data name="Barcode.Error.NoPermission" xml:space="preserve"><value>Bu işlem için yetkiniz yok.</value></data>
+  <data name="Barcode.Error.NotFound" xml:space="preserve"><value>Kayıt bulunamadı.</value></data>
+  <data name="Barcode.Error.ServiceUnavailable" xml:space="preserve"><value>Depo servisine ulaşılamadı.</value></data>
+  <data name="Barcode.Error.SessionExpired" xml:space="preserve"><value>Oturumunuz sona erdi. Yeniden giriş yapın.</value></data>
+  <data name="Barcode.Error.TooLarge" xml:space="preserve"><value>Dışa aktarılacak satır çok fazla. Süzgeçleri daraltın.</value></data>
+  <data name="Barcode.Error.UNKNOWN_LOCATION" xml:space="preserve"><value>Depo bu şirketin etkin bir deposu değil.</value></data>
+  <data name="Barcode.Error.VALIDATION_ERROR" xml:space="preserve"><value>İşaretli değerleri kontrol edip yeniden deneyin.</value></data>
+  <data name="Barcode.Health.lowBattery" xml:space="preserve"><value>Düşük pil</value></data>
+  <data name="Barcode.Health.pinLock" xml:space="preserve"><value>PIN kilidi</value></data>
+  <data name="Barcode.Health.silent" xml:space="preserve"><value>Sessiz</value></data>
+  <data name="Barcode.Pairing.NotReplayed" xml:space="preserve"><value>Kaydedildi. Eşleştirme kodu bir kez gösterildi, yeniden gösterilmez; yeni kod için cihazı engelleyip yeniden etkinleştirin.</value></data>
+  <data name="Barcode.Platform.Android" xml:space="preserve"><value>Android</value></data>
+  <data name="Barcode.Platform.Other" xml:space="preserve"><value>Diğer</value></data>
+  <data name="Barcode.Platform.iOS" xml:space="preserve"><value>iOS</value></data>
+  <data name="Barcode.Saved.DeviceActivated" xml:space="preserve"><value>Cihaz etkin.</value></data>
+  <data name="Barcode.Saved.DeviceBlocked" xml:space="preserve"><value>Cihaz engellendi.</value></data>
+  <data name="Barcode.Saved.DeviceCreated" xml:space="preserve"><value>Cihaz kaydedildi, onay bekliyor.</value></data>
+  <data name="Barcode.Saved.DeviceUpdated" xml:space="preserve"><value>Cihaz kaydedildi.</value></data>
+  <data name="BatteryValue" xml:space="preserve"><value>%{0}</value></data>
+  <data name="BlockIntro" xml:space="preserve"><value>Engellenen cihazdan gelen okutmalar reddedilir. Cihazın neden engellendiğini yazın.</value></data>
+  <data name="BlockTitle" xml:space="preserve"><value>“{0}” Cihazını Engelle</value></data>
+  <data name="ColBattery" xml:space="preserve"><value>Pil</value></data>
+  <data name="ColDevice" xml:space="preserve"><value>Cihaz</value></data>
+  <data name="ColHealth" xml:space="preserve"><value>Sağlık</value></data>
+  <data name="ColLastSeen" xml:space="preserve"><value>Son görülme</value></data>
+  <data name="ColLastUser" xml:space="preserve"><value>Son kullanıcı</value></data>
+  <data name="ColNumber" xml:space="preserve"><value>Numara</value></data>
+  <data name="ColStatus" xml:space="preserve"><value>Durum</value></data>
+  <data name="ColType" xml:space="preserve"><value>Tür</value></data>
+  <data name="ColVersion" xml:space="preserve"><value>Sürüm</value></data>
+  <data name="ColWarehouse" xml:space="preserve"><value>Depo</value></data>
+  <data name="CompanyLabel" xml:space="preserve"><value>Şirket</value></data>
+  <data name="CompanyPlaceholder" xml:space="preserve"><value>Şirket seçin</value></data>
+  <data name="CompanySelectHint" xml:space="preserve"><value>Cihazlarını yönetmek istediğiniz şirketi seçin.</value></data>
+  <data name="CompanyUnavailable" xml:space="preserve"><value>Şirketler şu anda yüklenemiyor.</value></data>
+  <data name="FieldBlockedAt" xml:space="preserve"><value>Engellenme zamanı</value></data>
+  <data name="FieldCreated" xml:space="preserve"><value>Kaydeden</value></data>
+  <data name="FieldInstallation" xml:space="preserve"><value>Kurulum kimliği</value></data>
+  <data name="FieldName" xml:space="preserve"><value>Ad</value></data>
+  <data name="FieldNote" xml:space="preserve"><value>Not</value></data>
+  <data name="FieldPlatform" xml:space="preserve"><value>Platform</value></data>
+  <data name="FieldReason" xml:space="preserve"><value>Gerekçe</value></data>
+  <data name="FieldType" xml:space="preserve"><value>Cihaz türü</value></data>
+  <data name="FieldWarehouse" xml:space="preserve"><value>Depo</value></data>
+  <data name="FilterSearch" xml:space="preserve"><value>Ad ya da numara</value></data>
+  <data name="FilterType" xml:space="preserve"><value>Cihaz türü</value></data>
+  <data name="FilterWarehouse" xml:space="preserve"><value>Depo</value></data>
+  <data name="FormTitleCreate" xml:space="preserve"><value>Cihaz Kaydet</value></data>
+  <data name="FormTitleEdit" xml:space="preserve"><value>Cihazı Düzenle</value></data>
+  <data name="HealthOk" xml:space="preserve"><value>Sağlık uyarısı yok.</value></data>
+  <data name="InstallationHint" xml:space="preserve"><value>Mobil uygulamanın ayarlarında metin ve QR olarak görünür. 8–100 harf, rakam, nokta, tire, iki nokta ya da alt çizgi.</value></data>
+  <data name="Loading" xml:space="preserve"><value>Yükleniyor…</value></data>
+  <data name="NeverSeen" xml:space="preserve"><value>Hiç görülmedi</value></data>
+  <data name="NoAttempts" xml:space="preserve"><value>Başarısız aşım denemesi yok.</value></data>
+  <data name="NoResults" xml:space="preserve"><value>Sonuç yok</value></data>
+  <data name="PageDescription" xml:space="preserve"><value>Depoda kullanılan telefon ve okuyucuları kaydedin ve onaylayın, sağlıklarını izleyin, kayıp cihazı engelleyin.</value></data>
+  <data name="Pairing.Code" xml:space="preserve"><value>Eşleştirme kodu</value></data>
+  <data name="Pairing.Copied" xml:space="preserve"><value>Kod kopyalandı.</value></data>
+  <data name="Pairing.Copy" xml:space="preserve"><value>Kopyala</value></data>
+  <data name="Pairing.CopyFailed" xml:space="preserve"><value>Kod kopyalanamadı. Seçip elle kopyalayın.</value></data>
+  <data name="Pairing.Expired" xml:space="preserve"><value>Eşleşmedi: eşleştirme kodunun süresi doldu. Yeni kod için cihazı engelleyip yeniden etkinleştirin.</value></data>
+  <data name="Pairing.ExpiredNow" xml:space="preserve"><value>Kodun süresi doldu. Yeni kod için cihazı engelleyip yeniden etkinleştirin.</value></data>
+  <data name="Pairing.Hint" xml:space="preserve"><value>Telefonda mobil uygulamayı açıp bu QR kodu okutun ya da kodu yazın. Telefon böylece kendi anahtarını alır.</value></data>
+  <data name="Pairing.Left" xml:space="preserve"><value>Kalan süre: {0}:{1}</value></data>
+  <data name="Pairing.Once" xml:space="preserve"><value>Kod yalnız şimdi gösterilir. Bu paneli kapatınca bir daha gösterilmez.</value></data>
+  <data name="Pairing.QrAlt" xml:space="preserve"><value>Eşleştirme QR kodu</value></data>
+  <data name="Pairing.Title" xml:space="preserve"><value>Telefonu Eşleştir</value></data>
+  <data name="Pairing.Waiting" xml:space="preserve"><value>Telefonun eşleşmesi bekleniyor — kod {0} tarihine kadar geçerli.</value></data>
+  <data name="PickerUnavailable" xml:space="preserve"><value>Bazı seçenekler şu anda yüklenemiyor.</value></data>
+  <data name="QuickView" xml:space="preserve"><value>Hızlı Bakış</value></data>
+  <data name="ReactivateIntro" xml:space="preserve"><value>Eski anahtar geçersiz olur. Telefon yeni anahtarını, birazdan gösterilecek QR kodu 10 dakika içinde okutarak alır.</value></data>
+  <data name="ReactivateTitle" xml:space="preserve"><value>“{0}” Cihazını Yeniden Etkinleştir</value></data>
+  <data name="ReasonHint" xml:space="preserve"><value>10–500 karakter. Gerekçe cihazın geçmişinde saklanır.</value></data>
+  <data name="Retry" xml:space="preserve"><value>Yeniden Dene</value></data>
+  <data name="ScanDevicesTitle" xml:space="preserve"><value>Okutma Cihazları</value></data>
+  <data name="Searching" xml:space="preserve"><value>Aranıyor…</value></data>
+  <data name="SectionAttempts" xml:space="preserve"><value>Aşım Denemeleri</value></data>
+  <data name="SectionBlock" xml:space="preserve"><value>Engelleme Geçmişi</value></data>
+  <data name="SectionDevice" xml:space="preserve"><value>Cihaz</value></data>
+  <data name="SectionHealth" xml:space="preserve"><value>Durum ve Sağlık</value></data>
+  <data name="ValidationInstallation" xml:space="preserve"><value>Mobil uygulamada görünen kurulum kimliğini yazın (8–100 karakter).</value></data>
+  <data name="ValidationName" xml:space="preserve"><value>2–80 karakterlik bir ad yazın.</value></data>
+  <data name="ValidationReason" xml:space="preserve"><value>10–500 karakterlik bir gerekçe yazın.</value></data>
+  <data name="WarehouseHint" xml:space="preserve"><value>Cihaz şirketin bütün depolarında okutabilsin diye boş bırakın.</value></data>
+  <data name="WarehousePlaceholder" xml:space="preserve"><value>Tüm depolar</value></data>
+</root>

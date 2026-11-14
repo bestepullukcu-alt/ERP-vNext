@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, ...</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, ...</value></resheader>
+  <data name="Barcode.Error.BARCODE_COMPANY_CODE_INVALID" xml:space="preserve"><value>Код компании нельзя использовать для номеров устройств. Попросите администратора исправить запись компании.</value></data>
+  <data name="Barcode.Error.BARCODE_CONFLICT" xml:space="preserve"><value>Запись изменена другим пользователем. Обновите страницу и повторите.</value></data>
+  <data name="Barcode.Error.BARCODE_DEVICE_ALREADY_REGISTERED" xml:space="preserve"><value>Устройство с таким идентификатором установки уже зарегистрировано в этой компании.</value></data>
+  <data name="Barcode.Error.BARCODE_DEVICE_NAME_TAKEN" xml:space="preserve"><value>Это имя уже носит другое используемое устройство.</value></data>
+  <data name="Barcode.Error.BARCODE_DEVICE_NOT_FOUND" xml:space="preserve"><value>Устройство не найдено.</value></data>
+  <data name="Barcode.Error.BARCODE_INVALID_STATE" xml:space="preserve"><value>Это действие невозможно в текущем состоянии устройства.</value></data>
+  <data name="Barcode.Error.BARCODE_INVENTORY_UNAVAILABLE" xml:space="preserve"><value>Не удалось связаться со службой склада. Повторите попытку.</value></data>
+  <data name="Barcode.Error.BARCODE_PIN_LOCKED" xml:space="preserve"><value>PIN временно заблокирован после слишком многих неверных попыток.</value></data>
+  <data name="Barcode.Error.BARCODE_REASON_REQUIRED" xml:space="preserve"><value>Укажите причину длиной от 10 до 500 символов.</value></data>
+  <data name="Barcode.Error.BARCODE_RECORD_CODE_UNAVAILABLE" xml:space="preserve"><value>Сейчас не удалось выдать номер устройства. Повторите чуть позже.</value></data>
+  <data name="Barcode.Error.BARCODE_SCAN_NOT_FOUND" xml:space="preserve"><value>Сканирование не найдено.</value></data>
+  <data name="Barcode.Error.COMPANY_NOT_SELECTED" xml:space="preserve"><value>Сначала выберите компанию.</value></data>
+  <data name="Barcode.Error.Conflict" xml:space="preserve"><value>Запись изменилась. Обновите страницу и повторите.</value></data>
+  <data name="Barcode.Error.Generic" xml:space="preserve"><value>Что-то пошло не так. Повторите попытку.</value></data>
+  <data name="Barcode.Error.IDEMPOTENCY_KEY_REUSED" xml:space="preserve"><value>Этот запрос уже был отправлен с другим содержимым. Обновите страницу и повторите.</value></data>
+  <data name="Barcode.Error.INVALID_REQUEST" xml:space="preserve"><value>Некоторые значения недопустимы. Проверьте их и повторите.</value></data>
+  <data name="Barcode.Error.Invalid" xml:space="preserve"><value>Запрос не принят. Проверьте значения.</value></data>
+  <data name="Barcode.Error.LEGAL_ENTITY_MASTER_UNAVAILABLE" xml:space="preserve"><value>Сейчас не удалось прочитать запись компании. Повторите чуть позже.</value></data>
+  <data name="Barcode.Error.NoPermission" xml:space="preserve"><value>У вас нет прав на это действие.</value></data>
+  <data name="Barcode.Error.NotFound" xml:space="preserve"><value>Запись не найдена.</value></data>
+  <data name="Barcode.Error.ServiceUnavailable" xml:space="preserve"><value>Не удалось связаться со службой склада.</value></data>
+  <data name="Barcode.Error.SessionExpired" xml:space="preserve"><value>Сеанс завершён. Войдите снова.</value></data>
+  <data name="Barcode.Error.TooLarge" xml:space="preserve"><value>Слишком много строк для экспорта. Сузьте фильтры.</value></data>
+  <data name="Barcode.Error.UNKNOWN_LOCATION" xml:space="preserve"><value>Склад не является действующим складом этой компании.</value></data>
+  <data name="Barcode.Error.VALIDATION_ERROR" xml:space="preserve"><value>Проверьте отмеченные значения и повторите.</value></data>
+  <data name="Barcode.Saved.Settings" xml:space="preserve"><value>Настройки сохранены.</value></data>
+  <data name="BarcodeSettingsTitle" xml:space="preserve"><value>Настройки штрихкодов</value></data>
+  <data name="CompanyLabel" xml:space="preserve"><value>Компания</value></data>
+  <data name="CompanyPlaceholder" xml:space="preserve"><value>Выберите компанию</value></data>
+  <data name="CompanySelectHint" xml:space="preserve"><value>Выберите компанию, настройки которой хотите увидеть.</value></data>
+  <data name="CompanyUnavailable" xml:space="preserve"><value>Сейчас не удаётся загрузить компании.</value></data>
+  <data name="Field.lowBatteryPercent" xml:space="preserve"><value>Низкий заряд ниже (%)</value></data>
+  <data name="Field.pinLockMinutes" xml:space="preserve"><value>Длительность блокировки PIN (минут)</value></data>
+  <data name="Field.pinMaxAttempts" xml:space="preserve"><value>Неверных попыток PIN до блокировки</value></data>
+  <data name="Field.pinValidityDays" xml:space="preserve"><value>Срок действия PIN (дней)</value></data>
+  <data name="Field.scanSessionMaxMinutes" xml:space="preserve"><value>Длительность сеанса сканирования (минут)</value></data>
+  <data name="Field.silentDeviceHours" xml:space="preserve"><value>Нет связи с устройством после (часов)</value></data>
+  <data name="Hint.lowBatteryPercent" xml:space="preserve"><value>Устройство с зарядом ниже этого помечается «Низкий заряд».</value></data>
+  <data name="Hint.pinLockMinutes" xml:space="preserve"><value>Как долго заблокированный PIN остаётся заблокированным.</value></data>
+  <data name="Hint.pinMaxAttempts" xml:space="preserve"><value>После стольких неверных PIN блокируется PIN ответственного.</value></data>
+  <data name="Hint.pinValidityDays" xml:space="preserve"><value>Через столько дней ответственный должен задать новый PIN.</value></data>
+  <data name="Hint.scanSessionMaxMinutes" xml:space="preserve"><value>Сканирование остаётся действительным для подтверждения задачи в течение этого времени.</value></data>
+  <data name="Hint.silentDeviceHours" xml:space="preserve"><value>Устройство, не выходившее на связь столько времени, помечается «Нет связи».</value></data>
+  <data name="Loading" xml:space="preserve"><value>Загрузка…</value></data>
+  <data name="NeverUpdated" xml:space="preserve"><value>Это значения по умолчанию; изменений ещё не было.</value></data>
+  <data name="PageDescription" xml:space="preserve"><value>Задайте пороги состояния устройств компании, правила PIN ответственного и длительность сеанса сканирования.</value></data>
+  <data name="ReadOnlyNote" xml:space="preserve"><value>Вы можете просматривать эти настройки, но не изменять их.</value></data>
+  <data name="Retry" xml:space="preserve"><value>Повторить</value></data>
+  <data name="UpdatedAt" xml:space="preserve"><value>Последнее изменение: {0}</value></data>
+  <data name="ValidationRange" xml:space="preserve"><value>Введите целое число от {0} до {1}.</value></data>
+</root>

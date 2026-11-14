@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, ...</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, ...</value></resheader>
+  <data name="Actions" xml:space="preserve"><value>İşlemler</value></data>
+  <data name="AttemptBy" xml:space="preserve"><value>Deneyen {0} · sorumlu {1}</value></data>
+  <data name="AttemptLockedUntil" xml:space="preserve"><value>{0} tarihine kadar kilitli</value></data>
+  <data name="Barcode.Attempt.LockSet" xml:space="preserve"><value>Kilit kuruldu</value></data>
+  <data name="Barcode.Attempt.Locked" xml:space="preserve"><value>Kilitliyken deneme</value></data>
+  <data name="Barcode.Attempt.PinInvalid" xml:space="preserve"><value>Yanlış PIN</value></data>
+  <data name="Barcode.Context.Count" xml:space="preserve"><value>Sayım</value></data>
+  <data name="Barcode.Context.Pack" xml:space="preserve"><value>Paketleme</value></data>
+  <data name="Barcode.Context.Pick" xml:space="preserve"><value>Toplama</value></data>
+  <data name="Barcode.Context.Putaway" xml:space="preserve"><value>Yerleştirme</value></data>
+  <data name="Barcode.Context.Query" xml:space="preserve"><value>Bu nedir?</value></data>
+  <data name="Barcode.Error.BARCODE_COMPANY_CODE_INVALID" xml:space="preserve"><value>Şirket kodu cihaz numarası için kullanılamıyor. Yöneticinizden şirket kaydını düzeltmesini isteyin.</value></data>
+  <data name="Barcode.Error.BARCODE_CONFLICT" xml:space="preserve"><value>Kayıt başkası tarafından değiştirildi. Yenileyip yeniden deneyin.</value></data>
+  <data name="Barcode.Error.BARCODE_DEVICE_ALREADY_REGISTERED" xml:space="preserve"><value>Bu kurulum kimliğiyle bir cihaz bu şirkette zaten kayıtlı.</value></data>
+  <data name="Barcode.Error.BARCODE_DEVICE_NAME_TAKEN" xml:space="preserve"><value>Kullanımdaki başka bir cihaz bu adı taşıyor.</value></data>
+  <data name="Barcode.Error.BARCODE_DEVICE_NOT_FOUND" xml:space="preserve"><value>Cihaz bulunamadı.</value></data>
+  <data name="Barcode.Error.BARCODE_INVALID_STATE" xml:space="preserve"><value>Bu işlem cihazın şu anki durumunda yapılamaz.</value></data>
+  <data name="Barcode.Error.BARCODE_INVENTORY_UNAVAILABLE" xml:space="preserve"><value>Depo servisine ulaşılamadı. Yeniden deneyin.</value></data>
+  <data name="Barcode.Error.BARCODE_PIN_LOCKED" xml:space="preserve"><value>Çok sayıda yanlış denemeden sonra PIN bir süre kilitlendi.</value></data>
+  <data name="Barcode.Error.BARCODE_REASON_REQUIRED" xml:space="preserve"><value>10–500 karakterlik bir gerekçe yazın.</value></data>
+  <data name="Barcode.Error.BARCODE_RECORD_CODE_UNAVAILABLE" xml:space="preserve"><value>Şu anda cihaz numarası üretilemedi. Biraz sonra yeniden deneyin.</value></data>
+  <data name="Barcode.Error.BARCODE_SCAN_NOT_FOUND" xml:space="preserve"><value>Okutma bulunamadı.</value></data>
+  <data name="Barcode.Error.COMPANY_NOT_SELECTED" xml:space="preserve"><value>Önce bir şirket seçin.</value></data>
+  <data name="Barcode.Error.Conflict" xml:space="preserve"><value>Kayıt değişti. Yenileyip yeniden deneyin.</value></data>
+  <data name="Barcode.Error.Generic" xml:space="preserve"><value>Bir şeyler ters gitti. Yeniden deneyin.</value></data>
+  <data name="Barcode.Error.IDEMPOTENCY_KEY_REUSED" xml:space="preserve"><value>Bu istek farklı içerikle zaten gönderildi. Sayfayı yenileyip yeniden deneyin.</value></data>
+  <data name="Barcode.Error.INVALID_REQUEST" xml:space="preserve"><value>Bazı değerler geçerli değil. Kontrol edip yeniden deneyin.</value></data>
+  <data name="Barcode.Error.Invalid" xml:space="preserve"><value>İstek kabul edilemedi. Değerleri kontrol edin.</value></data>
+  <data name="Barcode.Error.LEGAL_ENTITY_MASTER_UNAVAILABLE" xml:space="preserve"><value>Şirket kaydı şu anda okunamadı. Biraz sonra yeniden deneyin.</value></data>
+  <data name="Barcode.Error.NoPermission" xml:space="preserve"><value>Bu işlem için yetkiniz yok.</value></data>
+  <data name="Barcode.Error.NotFound" xml:space="preserve"><value>Kayıt bulunamadı.</value></data>
+  <data name="Barcode.Error.ServiceUnavailable" xml:space="preserve"><value>Depo servisine ulaşılamadı.</value></data>
+  <data name="Barcode.Error.SessionExpired" xml:space="preserve"><value>Oturumunuz sona erdi. Yeniden giriş yapın.</value></data>
+  <data name="Barcode.Error.TooLarge" xml:space="preserve"><value>Dışa aktarılacak satır çok fazla. Süzgeçleri daraltın.</value></data>
+  <data name="Barcode.Error.UNKNOWN_LOCATION" xml:space="preserve"><value>Depo bu şirketin etkin bir deposu değil.</value></data>
+  <data name="Barcode.Error.VALIDATION_ERROR" xml:space="preserve"><value>İşaretli değerleri kontrol edip yeniden deneyin.</value></data>
+  <data name="Barcode.ManualReason.DamagedBarcode" xml:space="preserve"><value>Barkod hasarlı</value></data>
+  <data name="Barcode.ManualReason.NoCameraPermission" xml:space="preserve"><value>Kamera izni yok</value></data>
+  <data name="Barcode.ManualReason.NoLabel" xml:space="preserve"><value>Etiket yok</value></data>
+  <data name="Barcode.ManualReason.Other" xml:space="preserve"><value>Diğer</value></data>
+  <data name="Barcode.ManualReason.ScannerFault" xml:space="preserve"><value>Okuyucu arızalı</value></data>
+  <data name="Barcode.Outcome.Accepted" xml:space="preserve"><value>Kabul</value></data>
+  <data name="Barcode.Outcome.Rejected" xml:space="preserve"><value>Ret</value></data>
+  <data name="Barcode.Outcome.Warning" xml:space="preserve"><value>Uyarı</value></data>
+  <data name="Barcode.Reason.CONTEXT_CLOSED" xml:space="preserve"><value>Görev kapanmış</value></data>
+  <data name="Barcode.Reason.DEVICE_BLOCKED" xml:space="preserve"><value>Cihaz engelli</value></data>
+  <data name="Barcode.Reason.DEVICE_PENDING" xml:space="preserve"><value>Cihaz onay bekliyor</value></data>
+  <data name="Barcode.Reason.DEVICE_WRONG_WAREHOUSE" xml:space="preserve"><value>Cihaz başka bir depoya ait</value></data>
+  <data name="Barcode.Reason.DIFFERENT_LOT" xml:space="preserve"><value>Farklı lot</value></data>
+  <data name="Barcode.Reason.LOT_DATA_MISMATCH" xml:space="preserve"><value>Lot verisi uyuşmuyor</value></data>
+  <data name="Barcode.Reason.LOT_EXPIRED" xml:space="preserve"><value>Lotun SKT'si geçmiş</value></data>
+  <data name="Barcode.Reason.LOT_RECALLED" xml:space="preserve"><value>Lot geri çağrılmış</value></data>
+  <data name="Barcode.Reason.PRODUCT_NOT_VERIFIABLE" xml:space="preserve"><value>Ürün doğrulanamadı</value></data>
+  <data name="Barcode.Reason.SERIAL_DUPLICATE" xml:space="preserve"><value>Seri daha önce okutulmuş</value></data>
+  <data name="Barcode.Reason.UNKNOWN_BARCODE" xml:space="preserve"><value>Bilinmeyen barkod</value></data>
+  <data name="Barcode.Reason.UNREADABLE" xml:space="preserve"><value>Barkod okunamadı</value></data>
+  <data name="Barcode.Reason.WRONG_LOCATION" xml:space="preserve"><value>Yanlış raf</value></data>
+  <data name="Barcode.Reason.WRONG_PRODUCT" xml:space="preserve"><value>Yanlış ürün</value></data>
+  <data name="Barcode.Source.Camera" xml:space="preserve"><value>Kamera</value></data>
+  <data name="Barcode.Source.Manual" xml:space="preserve"><value>Elle girildi</value></data>
+  <data name="Barcode.Source.Rfid" xml:space="preserve"><value>RFID okuyucu</value></data>
+  <data name="Barcode.Source.Scanner" xml:space="preserve"><value>Okuyucu</value></data>
+  <data name="Barcode.Step.Location" xml:space="preserve"><value>raf</value></data>
+  <data name="Barcode.Step.Lot" xml:space="preserve"><value>lot no</value></data>
+  <data name="Barcode.Step.Package" xml:space="preserve"><value>koli</value></data>
+  <data name="Barcode.Step.Product" xml:space="preserve"><value>ürün</value></data>
+  <data name="Barcode.Step.Serial" xml:space="preserve"><value>seri no</value></data>
+  <data name="Barcode.Task.Count" xml:space="preserve"><value>Sayım formu</value></data>
+  <data name="Barcode.Task.Pack" xml:space="preserve"><value>Toplama görevleri</value></data>
+  <data name="Barcode.Task.Pick" xml:space="preserve"><value>Toplama görevleri</value></data>
+  <data name="Barcode.Task.Putaway" xml:space="preserve"><value>Yerleştirme görevleri</value></data>
+  <data name="ColContext" xml:space="preserve"><value>İşlem türü</value></data>
+  <data name="ColDevice" xml:space="preserve"><value>Cihaz</value></data>
+  <data name="ColManual" xml:space="preserve"><value>Elle giriş</value></data>
+  <data name="ColOutcome" xml:space="preserve"><value>Sonuç</value></data>
+  <data name="ColOverride" xml:space="preserve"><value>Aşım</value></data>
+  <data name="ColReason" xml:space="preserve"><value>Neden</value></data>
+  <data name="ColTask" xml:space="preserve"><value>Bağlı görev</value></data>
+  <data name="ColTime" xml:space="preserve"><value>Zaman</value></data>
+  <data name="ColUser" xml:space="preserve"><value>Kullanıcı</value></data>
+  <data name="ColValue" xml:space="preserve"><value>Okunan değer</value></data>
+  <data name="ColWarehouse" xml:space="preserve"><value>Depo</value></data>
+  <data name="CompanyLabel" xml:space="preserve"><value>Şirket</value></data>
+  <data name="CompanyPlaceholder" xml:space="preserve"><value>Şirket seçin</value></data>
+  <data name="CompanySelectHint" xml:space="preserve"><value>Okutmalarını görmek istediğiniz şirketi seçin.</value></data>
+  <data name="CompanyUnavailable" xml:space="preserve"><value>Şirketler şu anda yüklenemiyor.</value></data>
+  <data name="FieldExpiry" xml:space="preserve"><value>SKT</value></data>
+  <data name="FieldGtin" xml:space="preserve"><value>GTIN</value></data>
+  <data name="FieldLocation" xml:space="preserve"><value>Raf</value></data>
+  <data name="FieldLot" xml:space="preserve"><value>Lot no</value></data>
+  <data name="FieldRawValue" xml:space="preserve"><value>Ham değer</value></data>
+  <data name="FieldSerial" xml:space="preserve"><value>Seri no</value></data>
+  <data name="FieldSku" xml:space="preserve"><value>Ürün</value></data>
+  <data name="FieldSource" xml:space="preserve"><value>Okuma yöntemi</value></data>
+  <data name="FieldSscc" xml:space="preserve"><value>SSCC</value></data>
+  <data name="FilterContext" xml:space="preserve"><value>İşlem türü</value></data>
+  <data name="FilterDevice" xml:space="preserve"><value>Cihaz</value></data>
+  <data name="FilterFrom" xml:space="preserve"><value>Başlangıç tarihi</value></data>
+  <data name="FilterOutcome" xml:space="preserve"><value>Sonuç</value></data>
+  <data name="FilterRangeHint" xml:space="preserve"><value>En çok 31 gün; tarih seçilmezse son 24 saat.</value></data>
+  <data name="FilterTo" xml:space="preserve"><value>Bitiş tarihi</value></data>
+  <data name="FilterUser" xml:space="preserve"><value>Kullanıcı</value></data>
+  <data name="FilterWarehouse" xml:space="preserve"><value>Depo</value></data>
+  <data name="Kpi.ManualRate" xml:space="preserve"><value>Elle giriş oranı</value></data>
+  <data name="Kpi.NoReject" xml:space="preserve"><value>Ret yok</value></data>
+  <data name="Kpi.PercentValue" xml:space="preserve"><value>%{0}</value></data>
+  <data name="Kpi.Range" xml:space="preserve"><value>{0} – {1}</value></data>
+  <data name="Kpi.RejectRate" xml:space="preserve"><value>Ret oranı</value></data>
+  <data name="Kpi.Scans" xml:space="preserve"><value>Okutma</value></data>
+  <data name="Kpi.TopReason" xml:space="preserve"><value>En sık ret nedeni</value></data>
+  <data name="Kpi.Window" xml:space="preserve"><value>Son 24 saat</value></data>
+  <data name="Loading" xml:space="preserve"><value>Yükleniyor…</value></data>
+  <data name="ManualBadge" xml:space="preserve"><value>elle</value></data>
+  <data name="NoAttempts" xml:space="preserve"><value>Başarısız aşım denemesi yok.</value></data>
+  <data name="NoResults" xml:space="preserve"><value>Sonuç yok</value></data>
+  <data name="NoTask" xml:space="preserve"><value>Görev yok</value></data>
+  <data name="Overridden" xml:space="preserve"><value>Aşıldı — {0}</value></data>
+  <data name="PageDescription" xml:space="preserve"><value>Depo cihazlarından gelen her okutmayı görün: kim, neyi, hangi cihazla okuttu ve kabul edildi mi.</value></data>
+  <data name="PickerUnavailable" xml:space="preserve"><value>Bazı seçenekler şu anda yüklenemiyor.</value></data>
+  <data name="QuickView" xml:space="preserve"><value>Hızlı Bakış</value></data>
+  <data name="Retry" xml:space="preserve"><value>Yeniden Dene</value></data>
+  <data name="ScanEventsTitle" xml:space="preserve"><value>Okutma Olayları</value></data>
+  <data name="Searching" xml:space="preserve"><value>Aranıyor…</value></data>
+  <data name="SectionAttempts" xml:space="preserve"><value>Aşım Denemeleri</value></data>
+  <data name="SectionContext" xml:space="preserve"><value>Nerede ve Ne Zaman</value></data>
+  <data name="SectionRead" xml:space="preserve"><value>Okunan Değer</value></data>
+  <data name="SectionResult" xml:space="preserve"><value>Sonuç</value></data>
+  <data name="UnknownWarehouse" xml:space="preserve"><value>Depo adı okunamadı</value></data>
+  <data name="WarehouseRequired" xml:space="preserve"><value>Okutmaları görmek için süzgeçten bir depo seçin.</value></data>
+</root>

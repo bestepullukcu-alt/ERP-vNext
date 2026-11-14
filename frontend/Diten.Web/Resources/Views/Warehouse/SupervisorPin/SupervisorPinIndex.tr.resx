@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, ...</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, ...</value></resheader>
+  <data name="Barcode.Action.SetPin" xml:space="preserve"><value>PIN'i Belirle</value></data>
+  <data name="Barcode.Error.BARCODE_COMPANY_CODE_INVALID" xml:space="preserve"><value>Şirket kodu cihaz numarası için kullanılamıyor. Yöneticinizden şirket kaydını düzeltmesini isteyin.</value></data>
+  <data name="Barcode.Error.BARCODE_CONFLICT" xml:space="preserve"><value>Kayıt başkası tarafından değiştirildi. Yenileyip yeniden deneyin.</value></data>
+  <data name="Barcode.Error.BARCODE_DEVICE_ALREADY_REGISTERED" xml:space="preserve"><value>Bu kurulum kimliğiyle bir cihaz bu şirkette zaten kayıtlı.</value></data>
+  <data name="Barcode.Error.BARCODE_DEVICE_NAME_TAKEN" xml:space="preserve"><value>Kullanımdaki başka bir cihaz bu adı taşıyor.</value></data>
+  <data name="Barcode.Error.BARCODE_DEVICE_NOT_FOUND" xml:space="preserve"><value>Cihaz bulunamadı.</value></data>
+  <data name="Barcode.Error.BARCODE_INVALID_STATE" xml:space="preserve"><value>Bu işlem cihazın şu anki durumunda yapılamaz.</value></data>
+  <data name="Barcode.Error.BARCODE_INVENTORY_UNAVAILABLE" xml:space="preserve"><value>Depo servisine ulaşılamadı. Yeniden deneyin.</value></data>
+  <data name="Barcode.Error.BARCODE_PIN_LOCKED" xml:space="preserve"><value>Çok sayıda yanlış denemeden sonra PIN bir süre kilitlendi.</value></data>
+  <data name="Barcode.Error.BARCODE_REASON_REQUIRED" xml:space="preserve"><value>10–500 karakterlik bir gerekçe yazın.</value></data>
+  <data name="Barcode.Error.BARCODE_RECORD_CODE_UNAVAILABLE" xml:space="preserve"><value>Şu anda cihaz numarası üretilemedi. Biraz sonra yeniden deneyin.</value></data>
+  <data name="Barcode.Error.BARCODE_SCAN_NOT_FOUND" xml:space="preserve"><value>Okutma bulunamadı.</value></data>
+  <data name="Barcode.Error.COMPANY_NOT_SELECTED" xml:space="preserve"><value>Önce bir şirket seçin.</value></data>
+  <data name="Barcode.Error.Conflict" xml:space="preserve"><value>Kayıt değişti. Yenileyip yeniden deneyin.</value></data>
+  <data name="Barcode.Error.Generic" xml:space="preserve"><value>Bir şeyler ters gitti. Yeniden deneyin.</value></data>
+  <data name="Barcode.Error.IDEMPOTENCY_KEY_REUSED" xml:space="preserve"><value>Bu istek farklı içerikle zaten gönderildi. Sayfayı yenileyip yeniden deneyin.</value></data>
+  <data name="Barcode.Error.INVALID_REQUEST" xml:space="preserve"><value>Bazı değerler geçerli değil. Kontrol edip yeniden deneyin.</value></data>
+  <data name="Barcode.Error.Invalid" xml:space="preserve"><value>İstek kabul edilemedi. Değerleri kontrol edin.</value></data>
+  <data name="Barcode.Error.LEGAL_ENTITY_MASTER_UNAVAILABLE" xml:space="preserve"><value>Şirket kaydı şu anda okunamadı. Biraz sonra yeniden deneyin.</value></data>
+  <data name="Barcode.Error.NoPermission" xml:space="preserve"><value>Bu işlem için yetkiniz yok.</value></data>
+  <data name="Barcode.Error.NotFound" xml:space="preserve"><value>Kayıt bulunamadı.</value></data>
+  <data name="Barcode.Error.ServiceUnavailable" xml:space="preserve"><value>Depo servisine ulaşılamadı.</value></data>
+  <data name="Barcode.Error.SessionExpired" xml:space="preserve"><value>Oturumunuz sona erdi. Yeniden giriş yapın.</value></data>
+  <data name="Barcode.Error.TooLarge" xml:space="preserve"><value>Dışa aktarılacak satır çok fazla. Süzgeçleri daraltın.</value></data>
+  <data name="Barcode.Error.UNKNOWN_LOCATION" xml:space="preserve"><value>Depo bu şirketin etkin bir deposu değil.</value></data>
+  <data name="Barcode.Error.VALIDATION_ERROR" xml:space="preserve"><value>İşaretli değerleri kontrol edip yeniden deneyin.</value></data>
+  <data name="Barcode.Pin.Invalid" xml:space="preserve"><value>Bu PIN kabul edilmedi. Aynı rakamın tekrarı ya da ardışık dizi olmayan 4–8 hane kullanın.</value></data>
+  <data name="Barcode.Saved.Pin" xml:space="preserve"><value>PIN'iniz belirlendi.</value></data>
+  <data name="CompanyLabel" xml:space="preserve"><value>Şirket</value></data>
+  <data name="CompanyPlaceholder" xml:space="preserve"><value>Şirket seçin</value></data>
+  <data name="CompanySelectHint" xml:space="preserve"><value>Okutmaları onayladığınız şirketi seçin.</value></data>
+  <data name="CompanyUnavailable" xml:space="preserve"><value>Şirketler şu anda yüklenemiyor.</value></data>
+  <data name="FieldPin" xml:space="preserve"><value>Yeni PIN</value></data>
+  <data name="FieldPinRepeat" xml:space="preserve"><value>Yeni PIN (tekrar)</value></data>
+  <data name="FormTitle" xml:space="preserve"><value>PIN Belirle ya da Değiştir</value></data>
+  <data name="Loading" xml:space="preserve"><value>Yükleniyor…</value></data>
+  <data name="PageDescription" xml:space="preserve"><value>Kendi PIN'inizi belirleyin. Sorumlu onayı isteyen bir okutmayı onaylamak için bu PIN'i çalışanın cihazına girersiniz.</value></data>
+  <data name="PinHint" xml:space="preserve"><value>4–8 hane. Kolay tahmin edilen PIN — aynı rakamın tekrarı (1111) ya da ardışık dizi (1234) — kabul edilmez.</value></data>
+  <data name="PinPrivacy" xml:space="preserve"><value>PIN'inizi kimseyle paylaşmayın; aşımlar sizin adınızla kaydedilir.</value></data>
+  <data name="Retry" xml:space="preserve"><value>Yeniden Dene</value></data>
+  <data name="StatusExpired" xml:space="preserve"><value>Süresi doldu — yeni PIN belirleyin</value></data>
+  <data name="StatusExpiresAt" xml:space="preserve"><value>Son kullanma tarihi</value></data>
+  <data name="StatusLastLock" xml:space="preserve"><value>Son kilit: {0} tarihine kadar</value></data>
+  <data name="StatusLockedUntil" xml:space="preserve"><value>PIN'iniz çok sayıda yanlış deneme nedeniyle {0} tarihine kadar kilitli.</value></data>
+  <data name="StatusNone" xml:space="preserve"><value>Bu şirkette henüz PIN belirlemediniz.</value></data>
+  <data name="StatusSetAt" xml:space="preserve"><value>Belirlenme tarihi</value></data>
+  <data name="StatusState" xml:space="preserve"><value>Durum</value></data>
+  <data name="StatusTitle" xml:space="preserve"><value>PIN'iniz</value></data>
+  <data name="StatusValid" xml:space="preserve"><value>Geçerli</value></data>
+  <data name="SupervisorPinTitle" xml:space="preserve"><value>Sorumlu PIN'i</value></data>
+  <data name="ValidationPin" xml:space="preserve"><value>4–8 hane girin.</value></data>
+  <data name="ValidationPinRepeat" xml:space="preserve"><value>İki PIN aynı değil.</value></data>
+</root>
