@@ -117,3 +117,23 @@ geldiğinde ek adım olarak eklenir.
   beklemeden **taslak r7'ye göre** kodlanır (`docs/analysis/contracts/drafts/crm-account-lookup-v1.1-ship-to-proposal.md`). Riskler kabul:
   donmada taslak değişirse yeniden iş; CRM U-4 ucu yokken canlıda 404 → paketin "kayıt bulunamadı, bağlantı kurulmaz" yolu. Testler CRM
   ikiziyle (taslağın şemasına karşı); canlı AC-31 (a) ve donma uyumu kabul kapısı (G-1) olarak kalır.
+
+## Ek — MOD-0040-FU02 r16 DL-4 kararları Q-17…Q-26 (Beste, 2026-11-14)
+
+Kaynak: paket r16 (`15bc15c34`, LF sha256 fcb6d1f6…) §24.3. Sahip (Beste) tek tek seçti:
+
+- **Q-17 — kapsam:** DL-4 = görev türü (TTY) + abonelik planı (PLN), merkez (biz) yapar. **PPM'i (MOD-0117) biz yapmayız**: PPM sahibi
+  geliştirici ekibe bağlanma metni verilir, onlar kendi servisinde yapar (DL-11 bizim tarafta yalnız sözleşme / tüketici bağlama kapısı).
+- **Q-18 — A:** kiracısız kod satırları ayrı küresel koleksiyonda (`GlobalEntity`).
+- **Q-19 — A:** platform-global denetim mevcut `AuditTenantIds.PlatformSystemTenantId` + `TargetTenantId = null` yolu; yazıcı değişmez.
+- **Q-20 — A:** tüketici yazımı kodla aynı işlemde (oturumlu port).
+- **Q-21 — C:** TTY kilidi yalnız kod değişikliği anında görev sayımıyla; `CreateTaskItemHandler`'a dokunulmaz.
+- **Q-22 — A:** eski kodlar deftere alınmaz ve değişmez; DL-4 yalnız çakışma savunması + canlı veride sayım; defter alımı DL-6.
+- **Q-23 — A:** FU-RCS-04 (kodu kayda bağlama / kullanılmayan kod raporu) DL-4 dışında, DL-10'a.
+- **Q-24 — B (öneri A'dan farklı):** PLN'de bugünkü davranış korunur — güncelleme kodu değiştirebilir, bugünkü normalleştirici aynen
+  (CodeChange ayrı alanı / boşluk-alt çizgi reddi yok). Paket r17'de hizalanır (AC-88 ve ilgili sabotaj).
+- **Q-25 — B (öneri A'dan farklı):** grup öneki tanımlı değilse TTY formu kodu zorunlu tutar (kullanıcı elle girer, RCS-001 elle kod
+  kuralları ve gerekçesiyle); canlıya alma kapısı değil. Paket r17'de hizalanır (AC-83 ve ilgili sabotaj).
+- **Q-26 — onay (XMC-001):** MOD-0024 ve MOD-0361 / CAND-CAP-0002 dosyalarına yalnız paket r16 §5 "DL-4" listesiyle sınırlı dokunma onaylı;
+  liste dışı dokunuş yine sorulur.
+- **A-21 (CT):** yeni denetim belirteci açılmaz; DL-3 yöntemleri aşırı yüklemeyle kullanılır (CT kararı, öneri).
