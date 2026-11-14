@@ -66,3 +66,18 @@
   hizalanır; SCAN-BUNDLE henüz dondurulmadı) ve K-4 görevleri. Yoksa üye yazılmaz.
 - **MOD-0181-FU01 X-3 (Beste, "Evet"):** XMC-001 onayı ortak test dosyası `StubProductMaster.cs`'i de kapsar (eklemeli: SKU `name` ve
   `GetSkuCalls` sayacı; mevcut testlerin davranışı değişmez).
+
+## Ek — MOD-0182 r8 incelemesi kararları (Beste, 2026-11-14)
+
+Kaynak: bağımsız inceleme `docs/records/reviews/MOD-0182/2026-11-14-8e7b465c.md` (KOŞULLU, `3c7a4782f` / `067b6f523`). Sahip (Beste) bu
+oturumda seçti:
+
+- **F-1 — son kilit alanı ekle:** `GET .../barcode/supervisor-pin` cevabına sır olmayan `lastLockedUntil?` üyesi eklenir (en son kurulan
+  kilidin bitişi; kilit sürse de bitse de). Kapalı anahtar listesi (AC-37 (c)) `setAt?`, `expiresAt?`, `lockedUntil?`, `lastLockedUntil?`
+  olur; PIN, özet, tuz, sayaç, `Version` yine yok. `/Warehouse/SupervisorPin` sayfası "son kilit zamanı"nı bu üyeden gösterir.
+- **F-2 — X-12 DL-2 onayı:** DL-2'nin tek uçluk Gateway artışı (PIN durumu okuma; değişikliği integration-agent yapar, XMC-001) sahip
+  onaylıdır. Önceki onay (`ad1100158`, DL-1 / DL-4 / DL-6 / DL-7) bu kayıtla DL-2'yi de kapsar.
+- **F-4 — sayımda iki denetim çalışır:** Count bağlamında `LOT_EXPIRED` / `LOT_RECALLED` uyarısından sonra `LOT_DATA_MISMATCH` ve
+  `SERIAL_DUPLICATE` denetimleri yine yapılır (uyarı erken dönüşü kaldırılır); kod düzeltmesi DL-3'te, AC + sabotajla.
+- **F-5 — GTIN'siz ürün uyarıyla geçer:** `PRODUCT_NOT_VERIFIABLE` uyarısı DL-3 kapısında geçerli adım sayılır ve olay kaydına yazılır;
+  sorumlu aşımı gerekmez. "İstisna yalnız iki koddur" kuralı üç koda genişler.
