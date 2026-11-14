@@ -63,3 +63,75 @@ Ortam: ana checkout Web 5001 (dotnet watch), hat `73b632263` (`ct/line-ff-2026-1
   Sayfa taşmıyor; tablo `table-responsive` içinde kayıyor (CT kararı). Başlıklar ve düğmeler üç dilde çevrili.
 - Ölçülmeyen: gerçek telefon; Edit / Details canlı turu; kaydetme ve tahsis yazımı (DL-1 kapsamı önizleme ve gövde; yazım servis testleriyle).
   Dil, tur sonunda tr'ye geri alındı.
+
+## Ek — MOD-0177-FU01 DL-2 yeniden ölçüm (WP-0177-FU01-DL2) · VERIFIED (canlı tur ve D-4 hariç)
+
+- DL-2 kodu `a872e8c56` (2026-11-06 VERIFIED, main'de) paket r9'a (`c12df7b7…`) göre yeniden ölçüldü: AC-21…AC-24, AC-27, AC-31 hepsi
+  "vardı" (dosya:satır ve test adlarıyla geliştirici raporunda); üretim kodu değişmedi.
+- F-1 kapandı: `182f5b88e` (recall-fu01.test.mjs, GUID biçimli Legacy / Manual etiket vakası; CT-4 sabotajı kırmızı) ve `6f8481efe`
+  (RecallFu01NodeTests sarmalayıcısında Node test sayısı 7 → 8).
+- 25 sabotaj (S-21, S-22a–d, S-23a–e, S-24a–b, S-27a–g, S-31a–d, CT-4) kırmızı → geri al → yeşil.
+- Web.Tests filtresiz: dal 4554 / 5 kırmızı, taban 4547 / 6; beş kırmızı tabanda da var: main'in 3'ü + MOD-0182'nin
+  `NavManifestL10nGuardTests` 2'si (MOD-0182 FIX-01 madde 7'de düzeltiliyor). vitest: 14 Windows kırmızısı (dal = taban; pvg süre testi
+  bir kez daha, tek başına 34/34).
+- Not: geliştiricinin ilk vitest denemesinde npx npm'den vitest 5.1.0 indirdi (repo dışı önbellek); o koşu sayılmadı. CT kuralı: vitest
+  yalnız repodaki node_modules ile koşulur.
+- Kalan: CT canlı turu (en / tr / ar, 375 px) ve DL-1 kabul kapısı D-4 (Ali, `crm.account.lookup-validation` rol eşlemesi) — modül ACCEPTED
+  bu ikisinden sonra.
+
+## Ek — MOD-0182 DL-1 (3395f5cd7 + FIX-01 b19765ef2) · VERIFIED (2026-11-14)
+
+- İlk CT ölçümü (3395f5cd7): Inventory 2283 / 0 kırmızı, Gateway 375/375; Web.Tests koşulmamıştı (CT eksiği) — sonradan 2 kırmızı
+  (`NavManifestL10nGuardTests`, Nav.Module.BARCODERFID) görüldü. Bağımsız güvenlik incelemesi: engel yok, O-1 orta (PIN deneme yarışı).
+- FIX-01 (`b19765ef2`, WP-0182-DL1-FIX-01, 7 madde): O-1 atomik hak ayırma + işlem içi kilit doğrulaması; sayımda süresi geçmiş /
+  geri çağrılmış lot kabul + uyarı (sahip kararı); `no-store`; `IsDeleted` süzgeci; sırlı record'ların `ToString` maskesi; `skuName` =
+  getSku name (sahip kararı); Nav.Module.BARCODERFID 7 dil + PagelessUntil. Geliştirici: 12 sabotaj kırmızı, DL-1 sabotajları yeniden
+  koşuldu (S-4a/b, S-18b/f/g).
+- CT ölçümü (ayrık worktree, `b19765ef2`, 2026-11-14): Web.Tests 4554 = 4551 / 3 kırmızı (yalnız main'de de kırmızı olan üçü; nav
+  kırmızıları kapandı). Inventory 2363 = 2357 / 2 kırmızı / 4 atlandı; iki kırmızı (`BarcodeScanTests.Two_hundred_consecutive_scans_stay_under_
+  the_p95_bound`, `CancelReleaseTests.AC32_…`) tek başına iki kez yeşil — yük altında süre testleri. Bir önceki deneme ortam yüzünden
+  geçersiz (Mongo bağlantı zaman aşımı, 1620 kırmızı) — sayılmadı.
+- Risk notu: Barkod p95 testi yük altında üç kez düştü (geliştirici iki, CT bir). CI'da tek iş koşarken yeşil beklenir; tekrarlarsa
+  bütçe ya da ölçüm yöntemi FU olarak ele alınır.
+- Paket r8'e gidenler: PIN okuma ucu, sayım kararı, D-3 (engelli cihazdan aşım), O-2 (başarısız PIN merkezi denetimde değil), PIN canlılığı.
+
+## Ek — MOD-0178-FU01 DL-2 (9922f2b8f + 321b9a40d) · VERIFIED (sözleşme adımı ve kapılar hariç)
+
+- Geliştirici: AC-14…AC-23 testli ve yeşil; 23 sabotaj kırmızı → geri al → yeşil; Inventory 2328 / 1 (barkod p95, yük).
+- CT ölçümü (`b19765ef2`, DL-2'yi içerir): yukarıdaki Inventory ve Web koşuları — DL-2'ye ait kırmızı yok.
+- Açık: CT sözleşme adımı (WMS-BUNDLE / WAREHOUSE-OUTBOUND eklemeli `customerRef`, `customerAddressId`, üç kod; o gün
+  `WmsContractPendingDl2` ve `OutboundCustomerRefBodyTests.Pending` listeleri silinir; `updateOutboundShipment`'a 422 / 503); kabul kapıları
+  XMC-CRM-01 (CRM §5a satırı, Beste) ve Q-5 (Ali).
+
+## Ek — MOD-0049-FU01 DL-1 (iş ortağı ana verisi) · KOŞULLU (2026-11-14)
+
+- Commit'ler: `4cba4d69e` sözleşme taslağı (AC-1), `ec1cbd139` Platform X-4 / X-5 / X-6, `54e24a94c` MDM kodu, `f7a2a7d46` testler,
+  `916f207a8` Web anahtarları (Nav.Module / Nav.Page / Perm.Entity 7 dil; CT onayı).
+- Geliştirici: AC-1…AC-14, AC-16, AC-26 yeşil (birim 123, HTTP / gerçek Mongo 47); 37 sabotaj kırmızı → geri al → yeşil; F-1…F-5 kapandı.
+  Filtresiz: MDM App 72 / 3056 (tabanın 125'inin alt kümesi, yeni kırmızı 0), MDM Api 0 / 1268, Platform 19 / 9420 (taban aynı; 16 fazla
+  kırmızı replica init zaman aşımı, sınıf tek başına tabanla aynı), TenantArchitecture 5 / 229 (DocsPathGuardTests, taban), Web 3 / 4554,
+  vitest label-ledger 28/28.
+- CT kararları (açık noktalar): (1) `ExportTooLarge` sabit + `ListExportContract.TooLargeCode` eşitlik testi kabul (csproj değişmez);
+  (2) `MDM_BP_STORE_UNAVAILABLE` (503) ve `MDM_BP_UNEXPECTED_ERROR` (500) kabul, paket §8.5'e sonraki revizyonda; DL-2'de 19 kodun hepsi
+  için `Error.{KOD}`; (3) `UpdatedAtTicks` ve `ResultVersion` sistem alanları kabul; (4) kişilerin tek tek yazımı kabul; (5) tokensız
+  istek 400 (MDM'nin mevcut kiracı çözümü) — bilgi; (6)–(9) kabul. **Menü:** modül kiracı planına (A-3, Ali) DL-2 ekranından önce
+  eklenmez; plan girişi açılmadıkça menü satırı görünmez.
+- Kalan (kabul kapıları): X-7 RECORD-CODE-ALLOCATE 1.1.0 (CT), BUSINESS-PARTNER-READ 1.0.0 dondurma (CT), X-8 Gateway rotası
+  (integration-agent), A-5 ortam (Platform `TrustedRecordCode:Mdm` + `AllowedRecordTypes` "BPT", MDM `RecordCodeAllocator__*`),
+  ardından AC-15 + S-15 canlı kanıt. CT kendi tam koşusunu makine boşalınca yapar.
+
+## Ek — MOD-0012-FU01 DL-1 (kiracı sır kasası) · KOŞULLU (2026-11-14)
+
+- Commit'ler: `c85d3b35f` (kod, testler, X-3, X-2 defter + AcceptedTrails aynı commit), `b7096e8e6` (sızıntı taraması ek vakası),
+  `80b54d844` (eşzamanlı ikiz istekte kaybeden ilk cevabı alır), `e6b4d487e` (hattı alma).
+- Geliştirici: AC-1…AC-15 yeşil (AC-3 (b)/(d), AC-7 ve AC-9 resolve bacakları DL-2); 26 sabotaj kırmızı → geri al → yeşil (S-11a iki maske
+  notuyla); test vektörleri üretim kodundan bağımsız (Node.js crypto). Filtresiz: Platform 9509 / 22 (20 taban + 2 guard), BackgroundJobs
+  93 / 1 (taban), CompositionGuard 12 / 0, Eventing 68 / 0, TenantArchitecture 229 / 5 (taban), Gateway 384 / 0. KEK'siz dev başlangıcı
+  ölçüldü; appsettings değişmedi.
+- Kalan kırmızı: `LoginOnlyEndpointGuardTests` 2 vaka — yeni iç denetleyici `TrustedServiceSchemeControllers`'a eklenmeli; CT onayı verildi
+  (tek satır + sabotaj), FIX bekleniyor.
+- CT kararları (sapmalar 1–8 kabul): SourceService = Diten.Platform (çağıran metadata'da), denetim anahtarı `Version`, özel host + kompozisyon
+  sabitleme, iki ek dosya, 503 `SECRET_AUDIT_UNAVAILABLE`, 401 gövdesi bir kez ölçülecek, `Open` DL-2'de, 404 / 409 ret kayıtları. Paket metni
+  sonraki revizyonda hizalanır.
+- Kabul kapıları: Ali Q-1, Q-2, Q-3, Q-4, Q-13 (kod Q-1'i ISecretsProvider + IKeyEncryptionKeyProvider dikişiyle karşılıyor); CT Q-12
+  domain-config Vault satırı.

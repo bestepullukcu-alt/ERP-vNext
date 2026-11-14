@@ -69,3 +69,9 @@ Sahip: Beste (MVP-5 WMS CT oturumu `ca7382cf`).
   eklenir. X-2 tek adımdır: denetim defteri (`tests/architecture/audit-ledger/Diten.Platform.md` :16) ile `AuditTrailStandardTests.AcceptedTrails`
   sabit satırı aynı commit'te güncellenir (`AcceptedTrails_ArePinned_ALedgerCellCannotGrantCredit` ikisini eşit ister). DL-1 WP'si bu
   satırı adıyla taşır; paket metni bir sonraki içerik revizyonunda hizalanır (r3 onayı geçersiz olmasın diye).
+- **2026-11-14 — DL-1 başlangıcı (Beste, XMC-001 "Evet"):** MOD-0179 DL-1 için yalnız eklemeli dokunuşlar onaylı: X-4 (Inventory
+  `Program.cs` manifest bloğu), X-5 (`SingleSystemOfRecordArchitectureTests` koleksiyon bildirimi), X-6 (`CentralAuditDeclarationTests`
+  sayıları, DL-1 +12), X-8 (Gateway `Mod0178WarehouseRouteTests` uç sayısı, DL-1 +17; integration-agent rolüyle), X-9 (manifest bütünlük
+  dışlama listesi) ve pakette olmayan X-W (Web `Nav.Module.THIRDPARTYLOGISTICS` 7 dil + `NavManifestL10nGuardTests` PagelessUntil
+  `THIRD-PARTY-LOGISTICS`; MOD-0180 / MOD-0182 emsali). CT kararları B-1…B-8 WP-0179-DL1'deki önerilerle kabul. Dilim sırası tutuldu:
+  MOD-0182 DL-1 VERIFIED (2026-11-14) → MOD-0179 DL-1.
