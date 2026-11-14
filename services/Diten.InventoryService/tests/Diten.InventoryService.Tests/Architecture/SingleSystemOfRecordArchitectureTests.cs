@@ -196,7 +196,10 @@ public sealed class SingleSystemOfRecordArchitectureTests
         string[] scanStepFiles =
         [
             "Diten.InventoryService.Domain/Barcode/Enums/BarcodeEnums.cs", "Diten.InventoryService.Domain/Barcode/Rules/ScanContextRules.cs",
-            "Diten.InventoryService.Application/Features/Barcode/Services/ScanVerifier.cs"
+            "Diten.InventoryService.Application/Features/Barcode/Services/ScanVerifier.cs",
+            // MOD-0179 (XMC-001 X-P, owner's OK Beste 2026-11-14, decision d8b017faa): "Product" is the 3PL-BUNDLE wire name of the SKU mapping
+            // kind (ThirdPartyMapping.Kind, pack §4.3) — an enum member, not a Model B type. Only this ONE file of MOD-0179 spells it.
+            "Diten.InventoryService.Domain/ThirdPartyLogistics/Enums/ThirdPartyEnums.cs"
         ];
         var offenders = SourceScan.Production()
             .Where(f => !scanStepFiles.Contains(f.RelativePath.Replace('\\', '/'), StringComparer.Ordinal))
