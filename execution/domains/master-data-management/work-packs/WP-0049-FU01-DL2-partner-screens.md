@@ -326,3 +326,9 @@ dokunuyor. Her commit'ten hemen önce hattı al (Adım 0 kuralı); çakışmada 
 - **B-6 (CT onayı):** AC-15 `run_record.py` komutu (salt okunur doğrulama — ör. MDM dev veritabanında `mdm_business_partners` ve `mdm_business_partner_history`
   sayımı ya da yeni bir kanıt betiği). Yeni betik repoya eklenecekse Repo Scope dışıdır → CT onayı ve yeri (`docs-organization`) gerekir.
 - **B-7 (ölçülmedi):** `MDM_BP_STORE_UNAVAILABLE` / `MDM_BP_UNEXPECTED_ERROR` paket §8.5'te yok (CT kararı (2): paket sonraki revizyonda); metinleri bu dilimde yazılır.
+
+## Ek — B-1 ve B-2 kapandı (CT, 2026-11-14)
+
+Sahip (Beste): X-9b `Help.BUSINESSPARTNERS.*` yalnız ekleme onaylı; ekran brief / mockup şartından muaf (Compact datatable kalıbı). Kayıt:
+`docs/records/decisions/2026-11/mvp5-wms-ct-owner-decisions-2026-11-13.md` "Ek — MOD-0049-FU01 DL-2 ve MOD-0178-FU01 DL-3 kapıları". DL-2
+başlamak için bekleyen kapı kalmadı; A-2 / A-3 kabul kapısıdır. Adım 0 etiketi: `ct/line-ff-2026-11-14e`.

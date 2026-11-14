@@ -286,3 +286,12 @@ testinde (emsal `WarehouseS2ScreensTests`), vitest vakaları gerçek `form.js` /
 - **Metin:** `localization-standard` (kiracı 7 dil, RTL), `dynamic-localization-standard` (`window.L10n` köprüsü).
 - **Yetki:** `permission-key-standard` (yeni anahtar yok; CRM anahtarları CRM'in).
 - **Kayıt:** `logging-observability` (CRM'den gelen değer günlüğe yazılmaz — paket §2), `status-reporting-and-evidence` (REP-001), `dev-runbook`.
+
+## Ek — B-1 kararı: B parçası taslağa göre (CT, 2026-11-14)
+
+Sahip (Beste): B parçası G-1'i (CRM 1.1 donması) beklemeden **taslak r7'ye göre** kodlanır; A ve B aynı dilimde. Kayıt:
+`docs/records/decisions/2026-11/mvp5-wms-ct-owner-decisions-2026-11-13.md` "Ek — MOD-0049-FU01 DL-2 ve MOD-0178-FU01 DL-3 kapıları".
+- B testleri CRM ikiziyle, taslağın §'lerindeki şemaya karşı yazılır; taslak sürümü (r7) ve sha'sı testte sabit olarak anılır.
+- U-4 ucu CRM'de yokken 404 → paketin "kayıt bulunamadı, bağlantı kurulmaz" yolu (kod bunu zaten karşılar); bu durum raporda "canlı ölçülemedi" diye yazılır.
+- G-1 kabul kapısıdır: donma geldiğinde fark varsa ek adım; canlı AC-31 (a) o zaman.
+- Adım 0 etiketi: `ct/line-ff-2026-11-14e`.

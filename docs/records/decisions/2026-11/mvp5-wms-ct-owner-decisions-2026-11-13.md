@@ -107,3 +107,13 @@ Sahip (Beste) "Ali'den bekleme, soruları bana sor" dedi ve bu oturumda seçti (
 Ayrıca: **MOD-0181-FU01** — mobil bilinmeyen üye toleransı teyidi beklenmeden CT sözleşme dondurma + DL-1 başlar; teyit kabul kapısı
 olarak açık kalır. **MOD-0178-FU01 DL-3** — Q-5 (Ali), XMC-CRM-01 (Beste), Q-6 (Natig) beklenmeden başlar; kapıya bağlı parçalar
 geldiğinde ek adım olarak eklenir.
+
+## Ek — MOD-0049-FU01 DL-2 ve MOD-0178-FU01 DL-3 kapıları (Beste, 2026-11-14)
+
+- **MOD-0049-FU01 DL-2 B-1 (X-9b):** `PageHelpResource.{7}.resx` `Help.BUSINESSPARTNERS.*` anahtarları yalnız eklemeyle yazılır — onaylı.
+- **MOD-0049-FU01 DL-2 B-2:** ekran brief / mockup şartından **muaf**; ekran mevcut Compact datatable kalıbıyla (verify_datatable
+  `--reference compact --data-mode server --api-profile proxy`) yapılır. Muafiyet bu kayıtla.
+- **MOD-0178-FU01 DL-3 B-1:** B parçası (CRM teslimat adresi seçicisi, `customer-ship-to` proxy, Q-12 uyarısı) CRM 1.1 donmasını
+  beklemeden **taslak r7'ye göre** kodlanır (`docs/analysis/contracts/drafts/crm-account-lookup-v1.1-ship-to-proposal.md`). Riskler kabul:
+  donmada taslak değişirse yeniden iş; CRM U-4 ucu yokken canlıda 404 → paketin "kayıt bulunamadı, bağlantı kurulmaz" yolu. Testler CRM
+  ikiziyle (taslağın şemasına karşı); canlı AC-31 (a) ve donma uyumu kabul kapısı (G-1) olarak kalır.
