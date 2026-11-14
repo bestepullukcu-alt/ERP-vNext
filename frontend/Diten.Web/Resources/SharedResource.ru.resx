@@ -1309,4 +1309,7 @@
   <data name="Perm.Entity.BUSINESSPARTNERS" xml:space="preserve">
     <value>Деловые партнёры</value>
   </data>
+  <data name="Perm.Entity.SUPPLIERBINDINGS" xml:space="preserve">
+    <value>Привязки пользователей поставщиков</value>
+  </data>
 </root>

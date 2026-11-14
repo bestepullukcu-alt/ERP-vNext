@@ -1310,4 +1310,7 @@
   <data name="Perm.Entity.BUSINESSPARTNERS" xml:space="preserve">
     <value>Socios comerciales</value>
   </data>
+  <data name="Perm.Entity.SUPPLIERBINDINGS" xml:space="preserve">
+    <value>Vinculaciones de usuarios de proveedor</value>
+  </data>
 </root>
