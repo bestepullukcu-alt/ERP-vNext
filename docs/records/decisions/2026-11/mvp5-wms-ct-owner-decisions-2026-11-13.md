@@ -88,3 +88,22 @@ oturumda seçti:
   satır adları, 7 dil, yalnız ekleme, yeni fiil yok.
 - **`NavManifestL10nGuardTests` `PagelessUntil["BARCODE-RFID"]` girdisinin silinmesi onaylı** (yalnız o girdi ve iki satırlık yorumu;
   `NavVisiblePageKeyFloor` ve başka satır değişmez). Emsal MOD-0177 R6, MOD-0181 DL-4. WP-0182-DL2 B-1 kapısı kapandı.
+
+## Ek — MOD-0012-FU01 Q-1, Q-2, Q-4, Q-13 ve MOD-0181-FU01 / MOD-0178-FU01 başlatma (Beste, 2026-11-14)
+
+Sahip (Beste) "Ali'den bekleme, soruları bana sor" dedi ve bu oturumda seçti (paket
+`execution/domains/platform-shared-services/module-packs/MOD-0012-FU01-tenant-runtime-secret-vault.md` §19 açık sorular):
+
+- **Q-1 — ana KEK yeri:** v1 Platform sunucusunda ortam değişkeni (`TenantSecretVault__Kek__*`, `ISecretsProvider`); anahtarı sistem
+  yöneticisi üretir, yalnız sunucu yöneticisi erişir; `IKeyEncryptionKeyProvider` dikişi ileride KMS / HSM'e açık (paket önerisi).
+- **Q-2 — yedek / kurtarma:** KEK'in şifreli çevrimdışı yedeği şirket kasasında / parola yöneticisinde iki yetkiliyle saklanır; buna rağmen
+  kayıpta kiracılar sırlarını yeniden girer (kabul).
+- **Q-4 — servisler arası TLS:** canlıda zorunlu; geliştirme makinesinde zorunlu değil; mTLS sonraki iş (DL-2 canlı kullanım kapısı bu
+  kararla tanımlı).
+- **Q-13:** FU01 onayı ana MOD-0012 paketinin `review` durumunu beklemez.
+- Açık kalan: Q-3 (Inventory servis istemcisi + kiracı grant'leri, X-1 izni) — DL-5 kapısı, DL-5'ten önce sorulur.
+- Bu kararlar DL-1 kabul kapısını (Q-1, Q-2, Q-13) kapatır; Q-12 CT tarafından 23f25bca5 ile kapanmıştı.
+
+Ayrıca: **MOD-0181-FU01** — mobil bilinmeyen üye toleransı teyidi beklenmeden CT sözleşme dondurma + DL-1 başlar; teyit kabul kapısı
+olarak açık kalır. **MOD-0178-FU01 DL-3** — Q-5 (Ali), XMC-CRM-01 (Beste), Q-6 (Natig) beklenmeden başlar; kapıya bağlı parçalar
+geldiğinde ek adım olarak eklenir.
