@@ -137,3 +137,17 @@ Kaynak: paket r16 (`15bc15c34`, LF sha256 fcb6d1f6…) §24.3. Sahip (Beste) tek
 - **Q-26 — onay (XMC-001):** MOD-0024 ve MOD-0361 / CAND-CAP-0002 dosyalarına yalnız paket r16 §5 "DL-4" listesiyle sınırlı dokunma onaylı;
   liste dışı dokunuş yine sorulur.
 - **A-21 (CT):** yeni denetim belirteci açılmaz; DL-3 yöntemleri aşırı yüklemeyle kullanılır (CT kararı, öneri).
+
+## Ek — MOD-0040-FU02 r17 incelemesi kararları (Beste, 2026-11-14)
+
+Kaynak: `docs/records/reviews/MOD-0040-FU02/2026-11-14-f4a52ff2.md` (KOŞULLU). Sahip (Beste) seçti:
+
+- **F-1 — (c) ilk değişiklikte deftere alım:** DL-4'ten önce açılmış (tohumlar dahil) abonelik planlarının kodu güncellemede
+  değiştirilirse, değişiklik gerekçeyle (RCS-001 §2, 10–500) kayıt kodu defterine alınır: eski kod o anda deftere "eski kod" sahipliği
+  olarak yazılır ve emekliye ayrılır, yeni kod Manual sahiplikle yazılır; aynı koordinatör işleminde. Değiştirilmeyen eski kodlar
+  deftere alınmaz (Q-22 A korunur). 409 `RECORD_CODE_IMMUTABLE` eski planlar için kalkar. AC-88 / AC-90 / §8.18 / sürüm notu hizalanır.
+- **F-2 — 400 korunur:** plan güncellemesinde boş kod bugünkü gibi 400 "Code is required." (Q-24 B "bugünkü davranış korunur").
+- **A-22 — PPM ekibi:** PPM'in kullanacağı Platform tarafı kayıt kodu uçlarını (sözleşme eki + Platform kodu) PPM ekibi yazar; Platform
+  koduna dokunma XMC-001 kapsamındadır ve DL-11 revizyonunda dosya listesiyle sahip onayı alınır. Merkez yalnız inceleme / kabul ölçümü.
+- **r17 yorumları (1) CodeReason, (3) PLN daralmaları (üst sınır 40, nokta reddi), (4) MISMATCH genişletmesi:** CT kabul (inceleme
+  bunları kabul edilebilir buldu); onay satırında adlarıyla anılır. F-3 (atıf `GlobalApplicabilityStateRepository.cs:33`) r18'de düzeltilir.
