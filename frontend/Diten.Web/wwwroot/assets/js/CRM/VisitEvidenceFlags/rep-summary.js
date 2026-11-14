@@ -2,16 +2,17 @@
  * WP-VW-W3E · the visit evidence flags — W3E-FLAGS-STD (K-STD): M3, the REP SUMMARY, the page's second table.
  *
  * data_mode: client — the summary read's rep set is bounded (my team, or the tenant's reps with read-all) and comes back
- * whole: no page size is ever in the URL, paging / sorting happen in the browser. The table stands on the shared layer
- * (DitenDataTable.createCrudTable → DtDefaults) with the Golden Compact look (W3E-E4R2-FIX-a, U-6): the shared table card
- * (_ListShell), the standard toolbar (page length · the Action menu with CSV / Excel · column visibility), the info line
- * and the paging — the factory allows ONE createList per page, so this second table uses the factory's own table builder
- * and DtDefaults' own toolbar, never a copy of either. It carries no filter bar and no Save View of its own: it FOLLOWS the
- * visits list's applied filter state (index.js hands it the summary query), so the one Save View of the page keeps it.
+ * whole: no page size is ever in the URL, paging / sorting happen in the browser. SYNC S1B (CT decision 2026-11-14,
+ * step 2): the second table is the SHARED LIST COMPONENT too — DitenDataTable.createList in client mode with its own
+ * `root` (the reps pane), so its lookups stay inside that pane and never reach the visits list's buttons. The Golden
+ * Compact look is unchanged (W3E-E4R2-FIX-a, U-6): the shared table card (_ListShell), the toolbar (page length · the
+ * Action menu with CSV / Excel · column visibility), the info line and the paging. It carries no filter bar and no Save
+ * View button of its own: it FOLLOWS the visits list's applied filter state (index.js hands it the summary query), so the
+ * one Save View of the page keeps it; its own page key only keeps a stored view of the visits list away from it.
  * The same read answers the summary card (onSummary) — one request for the card and the table.
  *
- * window.VisitEvidenceFlagsRepSummary.create({ tableEl, endpoint, onSummary(data) → reps, onRep(resourceId), cells }) →
- *   { sync(query) }  — a new query → one new read (the same query twice reads once).
+ * window.VisitEvidenceFlagsRepSummary.create({ tableEl, root, endpoint, onSummary(data) → reps, onRep(resourceId), cells }) →
+ *   { sync(query), table }  — a new query → one new read (the same query twice reads once).
  */
 'use strict';
 
@@ -21,17 +22,21 @@ window.VisitEvidenceFlagsRepSummary = (function () {
         const cells = o.cells || {};
         const L = () => window.L10n || {};
         let dt = null;
+        let building = null;
+        let latestUrl = null;
         let lastQuery = null;
         // rep 1 · started 2 · flagged 3 · rate 4 · top flag 5 (0 = the responsive control, 6 = the actions)
         const DATA_COLUMNS = [1, 2, 3, 4, 5];
 
-        const build = (url) => window.DitenDataTable.createCrudTable({
+        const build = (url) => window.DitenDataTable.createList({
             tableEl: o.tableEl,
+            root: o.root,
             dataMode: 'client',
             ajax: { url: url, type: 'GET', dataSrc: (json) => o.onSummary((json && json.data) || {}) },
             actions: { onRowAction: { filterRep: ({ row }) => { if (row && row.resourceId) { o.onRep(row.resourceId); } } } },
+            // its own page key (no Save View button here): a stored view of the visits list never lands on this table
+            savedView: { moduleKey: 'CRM', pageKey: 'VisitEvidenceFlagsReps', saveViewColumnIndexes: DATA_COLUMNS, defaultVisibleColumnIndexes: DATA_COLUMNS, baseOrder: [[3, 'desc']] },
             config: {
-                stateSave: false,
                 // no search box of its own: the one filter state is the visits list's (the rep filter included)
                 searching: false,
                 order: [[3, 'desc']],
@@ -77,7 +82,17 @@ window.VisitEvidenceFlagsRepSummary = (function () {
                 if (!o.tableEl || query == null || query === lastQuery) { return false; }
                 lastQuery = query;
                 const url = o.endpoint + '/summary' + query;
-                if (!dt) { dt = build(url); } else { dt.ajax.url(url).load(); }
+                latestUrl = url;
+                if (dt) { dt.ajax.url(url).load(); return true; }
+                // the list component is built once, on the first query; a query that arrives while it is being built is
+                // read as soon as the table stands
+                if (!building) {
+                    building = build(url).then((handle) => {
+                        dt = handle.dt;
+                        if (latestUrl !== url) { dt.ajax.url(latestUrl).load(); }
+                        return handle;
+                    });
+                }
                 return true;
             },
             get table() { return dt; }

@@ -123,12 +123,14 @@ global.window = {
     // like the real factory: handle.appliedFilters is a SNAPSHOT of the first moment (Object.assign copies the getter's
     // value); the live state is the last request's query (dt.ajax.params(), the factory's own string)
     createList: async o => {
+      // SYNC S1B (step 2): the rep summary is a createList too (client mode, its own root) — recorded like before
+      if (o.tableEl === repsTable) { crud.push(o); return { dt: repDt }; }
       listOptions = o;
       const handle = { dt: listDt };
       Object.defineProperty(handle, 'appliedFilters', { get: () => applied, enumerable: true });   // like the real factory (2de604edc)
       return handle;
     },
-    createCrudTable: o => { crud.push(o); return repDt; }
+    createCrudTable: () => { throw new Error('createCrudTable is not used by this page any more (SYNC S1B step 2)'); }
   },
   DitenTabs: { activate: el => { shownTabs.push(el.id); return true; } },
   DtDefaults: { exportButtons: (addNew, attr, extra, opts) => ({ toolbar: 'DtDefaults.exportButtons', addNew: addNew, extra: Object.keys(extra || {}), exportColumns: opts.exportColumns, colvisColumns: opts.colvisColumns }) },
@@ -170,7 +172,11 @@ const tick = () => new Promise(r => setTimeout(r, 15));
   o.onResponse({ data: { items: rows, total: 412, filteredTotal: 37 } }); await tick(); await tick(); await tick();
   out.priorities = Object.fromEntries(defs.filter(d => typeof d.targets === 'number').map(d => [d.targets, (d.className || '').indexOf('all') > -1 ? 'all' : (d.responsivePriority == null ? null : d.responsivePriority)]));
   out.range = { from: get('vf-from')._flatpickr && get('vf-from')._flatpickr.config, to: get('vf-to')._flatpickr && get('vf-to')._flatpickr.config, guards: guards.slice(), iconOpens: get('vf-from-icon').listeners.some(l => l.type === 'click') };
-  out.repTable = crud.length ? { count: crud.length, dataMode: crud[0].dataMode, url: crud[0].ajax.url, savedView: 'savedView' in crud[0], filters: 'filters' in crud[0],
+  out.repTable = crud.length ? { count: crud.length, dataMode: crud[0].dataMode, url: crud[0].ajax.url,
+    // "no Save View of its own" = no Save View BUTTON: the factory's standard toolbar (which carries it) is used only when
+    // the page hands no buttons of its own; the page key only separates the stored views
+    savedView: !crud[0].config.buttons, pageKey: crud[0].savedView && crud[0].savedView.pageKey, baseOrder: JSON.stringify(crud[0].savedView && crud[0].savedView.baseOrder),
+    rooted: !!crud[0].root, filters: 'filters' in crud[0],
     buttons: crud[0].config.buttons, layout: 'layout' in crud[0].config, info: crud[0].config.info, pagingOff: crud[0].config.paging === false,
     priorities: Object.fromEntries(crud[0].config.columnDefs.filter(d => typeof d.targets === 'number').map(d => [d.targets, (d.className || '').indexOf('all') > -1 ? 'all' : (d.responsivePriority == null ? null : d.responsivePriority)])),
     paging: crud[0].config.paging, searching: crud[0].config.searching, columns: crud[0].config.columns.map(c => c.data).join(',') } : null;

@@ -53,6 +53,9 @@ public sealed partial class VisitEvidenceFlagsWebTests
         Assert.Equal("client", t.GetProperty("dataMode").GetString());
         Assert.False(t.GetProperty("savedView").GetBoolean());
         Assert.False(t.GetProperty("filters").GetBoolean());
+        // SYNC S1B (step 2): on the list component with its own root, its own page key and the same first order
+        Assert.True(t.GetProperty("rooted").GetBoolean());
+        Assert.Equal(("VisitEvidenceFlagsReps", "[[3,\"desc\"]]"), (t.GetProperty("pageKey").GetString(), t.GetProperty("baseOrder").GetString()));
         // DtDefaults' own toolbar: the Action menu (print / CSV / Excel / PDF / copy) + column visibility, no add-new, no
         // filter / Save View buttons (those are the visits list's)
         var b = t.GetProperty("buttons");

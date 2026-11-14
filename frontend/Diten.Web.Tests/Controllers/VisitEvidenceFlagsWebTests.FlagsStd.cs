@@ -96,10 +96,17 @@ public sealed partial class VisitEvidenceFlagsWebTests
         Assert.DoesNotMatch(@"pageSize=\d", code);
 
         var rep = FlagsScript("rep-summary.js");
-        Assert.Contains("window.DitenDataTable.createCrudTable({", rep);
+        // SYNC S1B (step 2): the second table is the list component too — createList with ITS OWN root, never the legacy builder
+        Assert.Contains("window.DitenDataTable.createList({", rep);
+        Assert.DoesNotContain("createCrudTable(", rep);
+        Assert.Contains("root: o.root", rep);
+        Assert.Contains("root: byId('vf-pane-reps')", js);
         Assert.Contains("dataMode: 'client'", rep);
         Assert.DoesNotContain("pageSize", rep);                                                                // client mode: never a page size
-        Assert.DoesNotContain("savedView", rep);                                                               // no Save View of its own: it follows the list
+        // no Save View of its own (no button: it follows the list); its own page key only keeps the list's stored view away
+        Assert.Contains("pageKey: 'VisitEvidenceFlagsReps'", rep);
+        Assert.DoesNotContain("saveFilterBtn", rep);
+        Assert.DoesNotContain("filters:", rep);
     }
 
     // ═══ 2 · the proxy: the list contract → the CRM query ═════════════════════════════════════════════════════

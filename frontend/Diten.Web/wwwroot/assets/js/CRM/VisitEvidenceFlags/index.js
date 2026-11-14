@@ -380,6 +380,8 @@ const VisitEvidenceFlagsList = (function () {
         });
         repSummary = window.VisitEvidenceFlagsRepSummary?.create({
             tableEl: repsTableEl,
+            // its own scope: the reps pane (the list component looks for this table's toolbar inside it only)
+            root: byId('vf-pane-reps'),
             endpoint: endpoint,
             onSummary: summaryDataSrc,
             onRep: filterToRep,

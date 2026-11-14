@@ -198,3 +198,73 @@ describe("step 1 — CRM/PotentialThresholds: the change history (server mode)",
     expect(page.requests.filter((u) => u.includes("/history")).length).toBe(2);   // the primary's Apply asked the history nothing more
   });
 });
+
+describe("step 2 — CRM/VisitEvidenceFlags: the rep summary (client mode)", () => {
+  const SUMMARY = { data: { reps: [
+    { resourceId: "r1", repName: "Ada", started: 10, flagged: 1, topFlag: "geo" },
+    { resourceId: "r2", repName: "Bora", started: 8, flagged: 6, topFlag: "time" },
+    { resourceId: "r3", repName: "Cem", started: 5, flagged: 3, topFlag: null }] } };
+  const mountReps = async () => {
+    const page = await mountPage(tableHtml("dt-vf-reps", "datatables-vf-reps", ["", "Rep", "Started", "Flagged", "Rate", "Top", "Actions"]), () => SUMMARY);
+    page.run("wwwroot/assets/js/CRM/VisitEvidenceFlags/rep-summary.js");
+    const summaries = [];
+    const reps = [];
+    window.L10n.RepsEmpty = "No reps";
+    window.L10n.TabVisits = "Visits";
+    const summary = window.VisitEvidenceFlagsRepSummary.create({
+      tableEl: document.querySelector(".datatables-vf-reps"),
+      root: page.secondPane,
+      endpoint: "/CRM/VisitEvidenceFlags/api",
+      onSummary: (data) => { summaries.push(data); return data.reps || []; },
+      onRep: (id) => reps.push(id),
+      cells: { esc: (s) => String(s), num: (n) => "#" + n, rep: (name) => "rep:" + name, rate: (s, f) => f + "/" + s, rateValue: (s, f) => f / s, topFlag: (c) => "flag:" + c }
+    });
+    return { page, summary, summaries, reps };
+  };
+  const repRequests = (page) => page.requests.filter((u) => u.includes("/summary"));
+  const repNames = () => [...document.querySelectorAll("#dt-vf-reps tbody tr td:nth-child(2)")].map((td) => td.textContent);
+
+  test("one read per new query, the whole set, sorted by the flagged count as before", async () => {
+    const { page, summary, summaries } = await mountReps();
+    expect(summary.table).toBeNull();                                  // nothing is built before the first query
+    expect(summary.sync("?period=last30")).toBe(true);
+    await until(() => document.querySelectorAll("#dt-vf-reps tbody tr").length === 3);
+    await tick();
+    expect(repRequests(page)).toEqual(["/CRM/VisitEvidenceFlags/api/summary?period=last30"]);   // client mode: no start / length / page size
+    expect(summaries.length).toBe(1);
+    expect(repNames()).toEqual(["rep:Bora", "rep:Cem", "rep:Ada"]);    // flagged, descending
+    expect(page.personalization.loads).toEqual(["Test/Primary", "CRM/VisitEvidenceFlagsReps"]);
+    expect(summary.sync("?period=last30")).toBe(false);                 // the same query twice reads once
+    expect(summary.sync("?period=last7")).toBe(true);
+    await until(() => repRequests(page).length === 2);
+    expect(repRequests(page).at(-1)).toBe("/CRM/VisitEvidenceFlags/api/summary?period=last7");
+  });
+
+  test("a query that arrives while the table is being built is the one that is read last", async () => {
+    const { page, summary } = await mountReps();
+    summary.sync("?period=last30");
+    summary.sync("?period=custom&from=2026-09-01&to=2026-09-30");
+    await until(() => repRequests(page).length === 2);
+    expect(repRequests(page)).toEqual(["/CRM/VisitEvidenceFlags/api/summary?period=last30", "/CRM/VisitEvidenceFlags/api/summary?period=custom&from=2026-09-01&to=2026-09-30"]);
+  });
+
+  test("its toolbar is read-only and its own; a rep row filters the visits; the primary list is untouched", async () => {
+    const { page, summary, reps } = await mountReps();
+    summary.sync("?period=last30");
+    await until(() => document.querySelectorAll("#dt-vf-reps tbody tr").length === 3);
+    await tick();
+    expectReadOnlyAndApart(page);
+    expect(page.primarySaveHidden()).toBe(true);
+    summary.table.column(2).visible(false);
+    await tick();
+    expect(page.primarySaveHidden()).toBe(true);
+    document.querySelector("#dt-vf-reps tbody tr td:nth-child(2)").click();
+    expect(reps).toEqual(["r2"]);
+    page.primaryPane.querySelector("#filterKind").value = "x";
+    page.primaryPane.querySelector("#btnFilterApply").click();
+    await tick();
+    expect(page.primaryNames()).toEqual(["Alpha"]);
+    expect(repNames().length).toBe(3);
+    expect(repRequests(page).length).toBe(1);
+  });
+});
