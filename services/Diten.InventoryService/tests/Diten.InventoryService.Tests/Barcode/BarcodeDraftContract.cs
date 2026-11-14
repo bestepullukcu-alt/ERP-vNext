@@ -3,6 +3,7 @@ using System.Text.Json.Nodes;
 using System.Text.RegularExpressions;
 using Diten.InventoryService.Tests.TestInfrastructure;
 using Json.Schema;
+using Xunit;
 
 namespace Diten.InventoryService.Tests.Barcode;
 
@@ -31,6 +32,7 @@ public static class BarcodeDraftContract
     public const string Dashboard = "ScanEventDashboard";
     public const string Settings = "BarcodeSettings";
     public const string SupervisorPin = "SupervisorPin";
+    public const string SupervisorPinStatus = "SupervisorPinStatus";
 
     private const string Defs = """
     {
@@ -254,6 +256,14 @@ public static class BarcodeDraftContract
         "properties": {
           "setAt": { "$ref": "#/$defs/DateTime" }, "expiresAt": { "$ref": "#/$defs/DateTime" }, "contractVersion": { "$ref": "#/$defs/ContractVersion" }
         }
+      },
+      "SupervisorPinStatus": {
+        "type": "object", "additionalProperties": false, "required": ["contractVersion"],
+        "properties": {
+          "setAt": { "$ref": "#/$defs/DateTime" }, "expiresAt": { "$ref": "#/$defs/DateTime" }, "lockedUntil": { "$ref": "#/$defs/DateTime" },
+          "lastLockedUntil": { "$ref": "#/$defs/DateTime" }, "contractVersion": { "$ref": "#/$defs/ContractVersion" }
+        },
+        "dependentRequired": { "setAt": ["expiresAt"], "expiresAt": ["setAt"], "lockedUntil": ["lastLockedUntil"] }
       }
     }
     """;
@@ -326,7 +336,7 @@ public static class BarcodeDraftContract
         => new(method, template, operationId,
             new Regex("^/api/warehouse/" + Regex.Replace(Regex.Escape(template), @"\\\{[a-zA-Z]+}", "[^/]+") + "/?$", RegexOptions.Compiled), success);
 
-    /// <summary>Draft §4.1 — the 16 DL-1 operations (fixed segments first so a path parameter never shadows them).</summary>
+    /// <summary>Draft §4.1 + §4.3 — the 16 DL-1 operations and the DL-2 one (fixed segments first so a path parameter never shadows them).</summary>
     internal static readonly Operation[] Operations =
     [
         Op("POST", "barcode/scans", "recordScan", ScanResult),
@@ -344,19 +354,25 @@ public static class BarcodeDraftContract
         Op("POST", "barcode/devices/{deviceId}/heartbeat", "recordDeviceHeartbeat", Heartbeat),
         Op("GET", "barcode/settings", "getBarcodeSettings", Settings),
         Op("POST", "barcode/settings/update", "updateBarcodeSettings", Settings),
-        Op("POST", "barcode/supervisor-pin", "setSupervisorPin", SupervisorPin)
+        Op("POST", "barcode/supervisor-pin", "setSupervisorPin", SupervisorPin),
+        Op("GET", "barcode/supervisor-pin", "getSupervisorPinStatus", SupervisorPinStatus)
     ];
 
-    /// <summary>The operation rows of the draft FILE: (method, path, operationId, x-permission, slice table) — read, never hand-copied.</summary>
-    internal static IReadOnlyList<(string Method, string Path, string OperationId, string Permission, bool Dl1)> DraftRows()
+    /// <summary>
+    /// The operation rows of the draft FILE: (method, path, operationId, x-permission, binding) — read, never hand-copied. Binding = the
+    /// row stands in §4.1 (DL-1) or §4.3 (DL-2); §4.2 is the preliminary table of the later slices.
+    /// </summary>
+    internal static IReadOnlyList<(string Method, string Path, string OperationId, string Permission, bool Binding)> DraftRows()
     {
         var text = File.ReadAllText(System.IO.Path.Combine(RepoPaths.Root, DraftPath.Replace('/', System.IO.Path.DirectorySeparatorChar)));
         var binding = text.IndexOf("### 4.1", StringComparison.Ordinal);
         var preliminary = text.IndexOf("### 4.2", StringComparison.Ordinal);
+        var dl2 = text.IndexOf("### 4.3", StringComparison.Ordinal);
         var end = text.IndexOf("## 5.", StringComparison.Ordinal);
+        Assert.True(binding > 0 && preliminary > binding && dl2 > preliminary && end > dl2, "the draft's §4.1 / §4.2 / §4.3 / §5 headings moved");
         return Regex.Matches(text, @"^\| `(GET|POST|PUT|DELETE|PATCH) (/[^`]+)` \| `([A-Za-z]+)` \| `([a-z.\-]+)` \|", RegexOptions.Multiline)
             .Where(m => m.Index > binding && m.Index < end)
-            .Select(m => (m.Groups[1].Value, m.Groups[2].Value, m.Groups[3].Value, m.Groups[4].Value, m.Index < preliminary)).ToList();
+            .Select(m => (m.Groups[1].Value, m.Groups[2].Value, m.Groups[3].Value, m.Groups[4].Value, m.Index < preliminary || m.Index > dl2)).ToList();
     }
 }
 

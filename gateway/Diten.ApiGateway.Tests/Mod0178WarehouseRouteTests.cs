@@ -110,7 +110,10 @@ public sealed class Mod0178WarehouseRouteTests
         // MOD-0180 DL-2 (pack §5.1 X-14, XMC-001 Beste 2026-11-13; measured 103 at a01a96432): + 2 — WavesController +
         // POST /waves/{waveId}/release, GET /waves/{waveId}/tasks (105). Both GET / POST, served by the single
         // /api/warehouse/{everything} route; ocelot.json unchanged.
-        Assert.Equal(105, endpoints.Count);
+        // MOD-0182 DL-2 (pack §5.1 X-12, XMC-001 Beste `ad1100158` + `222446efe`; measured 105 at 60379b0c1): + 1 —
+        // BarcodeScansController + GET /barcode/supervisor-pin (106). A GET, served by the single
+        // /api/warehouse/{everything} route; ocelot.json unchanged.
+        Assert.Equal(106, endpoints.Count);
         Assert.All(endpoints, ep =>
         {
             var route = Assert.Single(Matching(ep.Path));

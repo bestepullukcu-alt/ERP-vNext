@@ -2418,4 +2418,100 @@
   <data name="Help.COUNTEVIDENCE.Step2" xml:space="preserve">
     <value>Ouvrez la ligne et cliquez sur « Télécharger » ; comparez le SHA-256 du fichier à celui affiché pour prouver qu'il s'agit de la preuve conservée.</value>
   </data>
+  <data name="Help.SCANEVENTS.Purpose" xml:space="preserve">
+    <value>Consultez chaque lecture envoyée par les appareils de l'entrepôt — acceptée, avec avertissement ou rejetée — et pourquoi.</value>
+  </data>
+  <data name="Help.SCANEVENTS.Audience" xml:space="preserve">
+    <value>Responsables d'équipe, responsables d'entrepôt et auditeurs qualité.</value>
+  </data>
+  <data name="Help.SCANEVENTS.Step1Title" xml:space="preserve">
+    <value>Choisissez l'entrepôt et les dates</value>
+  </data>
+  <data name="Help.SCANEVENTS.Step1" xml:space="preserve">
+    <value>Ouvrez « Filtrer », choisissez un entrepôt et une période de 31 jours au plus, puis appuyez sur « Appliquer ». Sans dates, vous voyez les dernières 24 heures.</value>
+  </data>
+  <data name="Help.SCANEVENTS.Step2Title" xml:space="preserve">
+    <value>Filtrez par résultat ou par appareil</value>
+  </data>
+  <data name="Help.SCANEVENTS.Step2" xml:space="preserve">
+    <value>Dans « Filtrer », choisissez « Résultat », « Appareil », « Utilisateur » ou « Opération » pour affiner la liste — par exemple les seules lectures rejetées d'un appareil.</value>
+  </data>
+  <data name="Help.SCANEVENTS.Step3Title" xml:space="preserve">
+    <value>Ouvrez une ligne</value>
+  </data>
+  <data name="Help.SCANEVENTS.Step3" xml:space="preserve">
+    <value>Appuyez sur l'icône œil d'une ligne pour voir la valeur lue, ce à quoi elle correspond, la tâche liée et les éventuelles tentatives de dérogation.</value>
+  </data>
+  <data name="Help.SCANEVENTS.Immediate" xml:space="preserve">
+    <value>Les lectures enregistrées ne peuvent pas être modifiées ; les dérogations apparaissent avec le nom du responsable.</value>
+  </data>
+  <data name="Help.SCANEVENTS.Related.SCANDEVICES" xml:space="preserve">
+    <value>Vérifiez l'appareil d'où vient une lecture</value>
+  </data>
+  <data name="Help.SCANDEVICES.Purpose" xml:space="preserve">
+    <value>Enregistrez, approuvez et surveillez les téléphones et lecteurs qui envoient des lectures ; bloquez un appareil perdu.</value>
+  </data>
+  <data name="Help.SCANDEVICES.Audience" xml:space="preserve">
+    <value>Responsables des appareils et responsables d'équipe.</value>
+  </data>
+  <data name="Help.SCANDEVICES.Step1Title" xml:space="preserve">
+    <value>Approuvez un appareil en attente</value>
+  </data>
+  <data name="Help.SCANDEVICES.Step1" xml:space="preserve">
+    <value>Un nouvel appareil est « En attente d'approbation ». Ouvrez le menu de la ligne et appuyez sur « Approuver » ; ses lectures ne sont acceptées qu'ensuite.</value>
+  </data>
+  <data name="Help.SCANDEVICES.Step2Title" xml:space="preserve">
+    <value>Vérifiez les appareils silencieux ou à batterie faible</value>
+  </data>
+  <data name="Help.SCANDEVICES.Step2" xml:space="preserve">
+    <value>Regardez la colonne « Statut » : les badges « Silencieux », « Batterie faible » et « Verrouillage PIN » indiquent quel appareil demande votre attention.</value>
+  </data>
+  <data name="Help.SCANDEVICES.Step3Title" xml:space="preserve">
+    <value>Bloquez un appareil perdu</value>
+  </data>
+  <data name="Help.SCANDEVICES.Step3" xml:space="preserve">
+    <value>Ouvrez le menu de la ligne, appuyez sur « Bloquer », saisissez le motif et confirmez.</value>
+  </data>
+  <data name="Help.SCANDEVICES.Immediate" xml:space="preserve">
+    <value>Les lectures d'un appareil bloqué sont rejetées ; à la réactivation, le téléphone reçoit sa nouvelle clé une seule fois, en lisant le code QR à l'écran sous 10 minutes.</value>
+  </data>
+  <data name="Help.BARCODESETTINGS.Purpose" xml:space="preserve">
+    <value>Définissez les seuils d'état des appareils et les règles du code PIN responsable de la société.</value>
+  </data>
+  <data name="Help.BARCODESETTINGS.Audience" xml:space="preserve">
+    <value>Responsables des appareils et responsables d'entrepôt.</value>
+  </data>
+  <data name="Help.BARCODESETTINGS.Step1Title" xml:space="preserve">
+    <value>Réglez les seuils</value>
+  </data>
+  <data name="Help.BARCODESETTINGS.Step1" xml:space="preserve">
+    <value>Indiquez après combien d'heures un appareil est considéré comme silencieux et sous quel niveau de batterie il est signalé, puis appuyez sur « Enregistrer ».</value>
+  </data>
+  <data name="Help.BARCODESETTINGS.Step2Title" xml:space="preserve">
+    <value>Réglez les règles du PIN</value>
+  </data>
+  <data name="Help.BARCODESETTINGS.Step2" xml:space="preserve">
+    <value>Indiquez combien de PIN erronés verrouillent un responsable, la durée du verrouillage et la validité du PIN en jours, puis appuyez sur « Enregistrer ».</value>
+  </data>
+  <data name="Help.SUPERVISORPIN.Purpose" xml:space="preserve">
+    <value>Définissez le code PIN que vous utilisez pour approuver la lecture d'un opérateur nécessitant un responsable.</value>
+  </data>
+  <data name="Help.SUPERVISORPIN.Audience" xml:space="preserve">
+    <value>Responsables d'équipe.</value>
+  </data>
+  <data name="Help.SUPERVISORPIN.Step1Title" xml:space="preserve">
+    <value>Définissez votre PIN</value>
+  </data>
+  <data name="Help.SUPERVISORPIN.Step1" xml:space="preserve">
+    <value>Saisissez de 4 à 8 chiffres dans « Nouveau PIN » et de nouveau en dessous, puis appuyez sur « Définir Le PIN ». Un PIN facile (1111, 1234) n'est pas accepté.</value>
+  </data>
+  <data name="Help.SUPERVISORPIN.Step2Title" xml:space="preserve">
+    <value>Renouvelez-le à l'expiration</value>
+  </data>
+  <data name="Help.SUPERVISORPIN.Step2" xml:space="preserve">
+    <value>« Valable jusqu'au » indique le dernier jour. Lorsque le statut indique « Expiré », définissez un nouveau PIN de la même manière.</value>
+  </data>
+  <data name="Help.SUPERVISORPIN.Immediate" xml:space="preserve">
+    <value>Ne partagez votre code PIN avec personne ; les dérogations sont enregistrées à votre nom.</value>
+  </data>
 </root>

@@ -2418,4 +2418,100 @@
   <data name="Help.COUNTEVIDENCE.Step2" xml:space="preserve">
     <value>افتح السطر واضغط « تنزيل »؛ قارن بصمة SHA-256 للملف بالمعروضة لإثبات أنه الدليل المحفوظ.</value>
   </data>
+  <data name="Help.SCANEVENTS.Purpose" xml:space="preserve">
+    <value>اعرض كل عملية مسح أرسلتها أجهزة المستودع — مقبولة أو بتحذير أو مرفوضة — وسببها.</value>
+  </data>
+  <data name="Help.SCANEVENTS.Audience" xml:space="preserve">
+    <value>مشرفو الورديات ومديرو المستودعات ومدققو الجودة.</value>
+  </data>
+  <data name="Help.SCANEVENTS.Step1Title" xml:space="preserve">
+    <value>اختر المستودع والتواريخ</value>
+  </data>
+  <data name="Help.SCANEVENTS.Step1" xml:space="preserve">
+    <value>افتح «تصفية» واختر مستودعًا ونطاق تواريخ لا يتجاوز 31 يومًا ثم اضغط «تطبيق». بدون تواريخ ترى آخر 24 ساعة.</value>
+  </data>
+  <data name="Help.SCANEVENTS.Step2Title" xml:space="preserve">
+    <value>صفِّ حسب النتيجة أو الجهاز</value>
+  </data>
+  <data name="Help.SCANEVENTS.Step2" xml:space="preserve">
+    <value>في «تصفية» اختر «النتيجة» أو «الجهاز» أو «المستخدم» أو «نوع العملية» لتضييق القائمة — مثلًا عمليات المسح المرفوضة لجهاز واحد فقط.</value>
+  </data>
+  <data name="Help.SCANEVENTS.Step3Title" xml:space="preserve">
+    <value>افتح صفًا</value>
+  </data>
+  <data name="Help.SCANEVENTS.Step3" xml:space="preserve">
+    <value>اضغط أيقونة العين في الصف لرؤية القيمة الممسوحة وما تطابقه والمهمة المرتبطة ومحاولات التجاوز إن وُجدت.</value>
+  </data>
+  <data name="Help.SCANEVENTS.Immediate" xml:space="preserve">
+    <value>لا يمكن تغيير سجلات المسح؛ تظهر التجاوزات باسم المشرف.</value>
+  </data>
+  <data name="Help.SCANEVENTS.Related.SCANDEVICES" xml:space="preserve">
+    <value>تحقق من الجهاز الذي جاءت منه عملية المسح</value>
+  </data>
+  <data name="Help.SCANDEVICES.Purpose" xml:space="preserve">
+    <value>سجّل الهواتف والقارئات التي ترسل عمليات المسح ووافق عليها وراقبها؛ واحظر الجهاز المفقود.</value>
+  </data>
+  <data name="Help.SCANDEVICES.Audience" xml:space="preserve">
+    <value>مسؤولو الأجهزة ومشرفو الورديات.</value>
+  </data>
+  <data name="Help.SCANDEVICES.Step1Title" xml:space="preserve">
+    <value>وافق على جهاز منتظر</value>
+  </data>
+  <data name="Help.SCANDEVICES.Step1" xml:space="preserve">
+    <value>الجهاز الجديد يكون «بانتظار الموافقة». افتح قائمة الصف واضغط «موافقة»؛ عندها فقط تُقبل عمليات مسحه.</value>
+  </data>
+  <data name="Help.SCANDEVICES.Step2Title" xml:space="preserve">
+    <value>افحص الأجهزة الصامتة أو منخفضة البطارية</value>
+  </data>
+  <data name="Help.SCANDEVICES.Step2" xml:space="preserve">
+    <value>انظر إلى عمود «الحالة»: شارات «صامت» و«بطارية منخفضة» و«قفل PIN» تبيّن أي جهاز يحتاج إلى اهتمام.</value>
+  </data>
+  <data name="Help.SCANDEVICES.Step3Title" xml:space="preserve">
+    <value>احظر الجهاز المفقود</value>
+  </data>
+  <data name="Help.SCANDEVICES.Step3" xml:space="preserve">
+    <value>افتح قائمة الصف واضغط «حظر» واكتب السبب ثم أكّد.</value>
+  </data>
+  <data name="Help.SCANDEVICES.Immediate" xml:space="preserve">
+    <value>تُرفض عمليات المسح من الجهاز المحظور؛ عند إعادة التفعيل يحصل الهاتف على مفتاحه الجديد مرة واحدة بمسح رمز QR على الشاشة خلال 10 دقائق.</value>
+  </data>
+  <data name="Help.BARCODESETTINGS.Purpose" xml:space="preserve">
+    <value>اضبط حدود سلامة الأجهزة وقواعد رمز PIN للمشرف في الشركة.</value>
+  </data>
+  <data name="Help.BARCODESETTINGS.Audience" xml:space="preserve">
+    <value>مسؤولو الأجهزة ومديرو المستودعات.</value>
+  </data>
+  <data name="Help.BARCODESETTINGS.Step1Title" xml:space="preserve">
+    <value>اضبط الحدود</value>
+  </data>
+  <data name="Help.BARCODESETTINGS.Step1" xml:space="preserve">
+    <value>أدخل بعد كم ساعة يُعدّ الجهاز صامتًا وتحت أي مستوى بطارية يوسم، ثم اضغط «حفظ».</value>
+  </data>
+  <data name="Help.BARCODESETTINGS.Step2Title" xml:space="preserve">
+    <value>اضبط قواعد الرمز</value>
+  </data>
+  <data name="Help.BARCODESETTINGS.Step2" xml:space="preserve">
+    <value>أدخل عدد الرموز الخاطئة التي تقفل المشرف ومدة القفل وعدد أيام صلاحية الرمز، ثم اضغط «حفظ».</value>
+  </data>
+  <data name="Help.SUPERVISORPIN.Purpose" xml:space="preserve">
+    <value>عيّن الرمز الذي تستخدمه للموافقة على عملية مسح لعامل تتطلب مشرفًا.</value>
+  </data>
+  <data name="Help.SUPERVISORPIN.Audience" xml:space="preserve">
+    <value>مشرفو الورديات.</value>
+  </data>
+  <data name="Help.SUPERVISORPIN.Step1Title" xml:space="preserve">
+    <value>عيّن رمزك</value>
+  </data>
+  <data name="Help.SUPERVISORPIN.Step1" xml:space="preserve">
+    <value>اكتب من 4 إلى 8 أرقام في «الرمز الجديد» ومرة أخرى أسفله ثم اضغط «تعيين الرمز». لا يُقبل رمز سهل (1111، 1234).</value>
+  </data>
+  <data name="Help.SUPERVISORPIN.Step2Title" xml:space="preserve">
+    <value>جدّده عند انتهاء صلاحيته</value>
+  </data>
+  <data name="Help.SUPERVISORPIN.Step2" xml:space="preserve">
+    <value>«صالح حتى» يبيّن آخر يوم. عندما تصبح الحالة «منتهي الصلاحية» عيّن رمزًا جديدًا بالطريقة نفسها.</value>
+  </data>
+  <data name="Help.SUPERVISORPIN.Immediate" xml:space="preserve">
+    <value>لا تشارك رمزك مع أحد؛ تُسجَّل التجاوزات باسمك.</value>
+  </data>
 </root>

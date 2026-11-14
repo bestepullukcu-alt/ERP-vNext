@@ -2418,4 +2418,100 @@
   <data name="Help.COUNTEVIDENCE.Step2" xml:space="preserve">
     <value>Satırı açın ve “İndir”e basın; saklanan kanıt olduğunu göstermek için dosyanın SHA-256 özetini gösterilenle karşılaştırın.</value>
   </data>
+  <data name="Help.SCANEVENTS.Purpose" xml:space="preserve">
+    <value>Depo cihazlarının gönderdiği her okutmayı — kabul, uyarı ya da ret — ve nedenini görün.</value>
+  </data>
+  <data name="Help.SCANEVENTS.Audience" xml:space="preserve">
+    <value>Vardiya sorumluları, depo yöneticileri ve kalite denetçileri.</value>
+  </data>
+  <data name="Help.SCANEVENTS.Step1Title" xml:space="preserve">
+    <value>Depoyu ve tarihi seçin</value>
+  </data>
+  <data name="Help.SCANEVENTS.Step1" xml:space="preserve">
+    <value>“Filtre”yi açın, bir depo ve en çok 31 günlük bir tarih aralığı seçip “Uygula”ya basın. Tarih seçmezseniz son 24 saati görürsünüz.</value>
+  </data>
+  <data name="Help.SCANEVENTS.Step2Title" xml:space="preserve">
+    <value>Sonuca ya da cihaza göre süzün</value>
+  </data>
+  <data name="Help.SCANEVENTS.Step2" xml:space="preserve">
+    <value>“Filtre”de “Sonuç”, “Cihaz”, “Kullanıcı” ya da “İşlem türü” seçerek listeyi daraltın — örneğin bir cihazın yalnız reddedilen okutmaları.</value>
+  </data>
+  <data name="Help.SCANEVENTS.Step3Title" xml:space="preserve">
+    <value>Satırı açın</value>
+  </data>
+  <data name="Help.SCANEVENTS.Step3" xml:space="preserve">
+    <value>Okunan değeri, neye çözümlendiğini, bağlı görevi ve varsa aşım denemelerini görmek için satırdaki göz simgesine basın.</value>
+  </data>
+  <data name="Help.SCANEVENTS.Immediate" xml:space="preserve">
+    <value>Okutma kayıtları değiştirilemez; aşımlar sorumlunun adıyla görünür.</value>
+  </data>
+  <data name="Help.SCANEVENTS.Related.SCANDEVICES" xml:space="preserve">
+    <value>Okutmanın geldiği cihazı kontrol edin</value>
+  </data>
+  <data name="Help.SCANDEVICES.Purpose" xml:space="preserve">
+    <value>Okutma gönderen telefon ve okuyucuları kaydedin, onaylayın ve izleyin; kaybolan cihazı engelleyin.</value>
+  </data>
+  <data name="Help.SCANDEVICES.Audience" xml:space="preserve">
+    <value>Cihaz sorumluları ve vardiya sorumluları.</value>
+  </data>
+  <data name="Help.SCANDEVICES.Step1Title" xml:space="preserve">
+    <value>Bekleyen cihazı onaylayın</value>
+  </data>
+  <data name="Help.SCANDEVICES.Step1" xml:space="preserve">
+    <value>Yeni cihaz “Onay bekliyor” durumundadır. Satır menüsünü açıp “Onayla”ya basın; okutmaları ancak bundan sonra kabul edilir.</value>
+  </data>
+  <data name="Help.SCANDEVICES.Step2Title" xml:space="preserve">
+    <value>Sessiz ya da düşük pilli cihazı kontrol edin</value>
+  </data>
+  <data name="Help.SCANDEVICES.Step2" xml:space="preserve">
+    <value>“Durum” sütununa bakın: “Sessiz”, “Düşük pil” ve “PIN kilidi” rozetleri hangi cihazın ilgi beklediğini gösterir.</value>
+  </data>
+  <data name="Help.SCANDEVICES.Step3Title" xml:space="preserve">
+    <value>Kayıp cihazı engelleyin</value>
+  </data>
+  <data name="Help.SCANDEVICES.Step3" xml:space="preserve">
+    <value>Satır menüsünü açın, “Engelle”ye basın, gerekçeyi yazıp onaylayın.</value>
+  </data>
+  <data name="Help.SCANDEVICES.Immediate" xml:space="preserve">
+    <value>Engellenen cihazdan okutma reddedilir; yeniden etkinleştirmede telefon yeni anahtarı ekrandaki QR kodu 10 dakika içinde okutarak bir kez alır.</value>
+  </data>
+  <data name="Help.BARCODESETTINGS.Purpose" xml:space="preserve">
+    <value>Şirketin cihaz sağlığı eşiklerini ve sorumlu PIN'i kurallarını ayarlayın.</value>
+  </data>
+  <data name="Help.BARCODESETTINGS.Audience" xml:space="preserve">
+    <value>Cihaz sorumluları ve depo yöneticileri.</value>
+  </data>
+  <data name="Help.BARCODESETTINGS.Step1Title" xml:space="preserve">
+    <value>Eşikleri ayarlayın</value>
+  </data>
+  <data name="Help.BARCODESETTINGS.Step1" xml:space="preserve">
+    <value>Cihazın kaç saat sonra sessiz sayılacağını ve hangi pil seviyesinin altında işaretleneceğini yazıp “Kaydet”e basın.</value>
+  </data>
+  <data name="Help.BARCODESETTINGS.Step2Title" xml:space="preserve">
+    <value>PIN kurallarını ayarlayın</value>
+  </data>
+  <data name="Help.BARCODESETTINGS.Step2" xml:space="preserve">
+    <value>Kaç yanlış PIN'in sorumluyu kilitleyeceğini, kilidin ne kadar süreceğini ve PIN'in kaç gün geçerli olacağını yazıp “Kaydet”e basın.</value>
+  </data>
+  <data name="Help.SUPERVISORPIN.Purpose" xml:space="preserve">
+    <value>Sorumlu onayı isteyen bir çalışan okutmasını onaylamakta kullandığınız PIN'i belirleyin.</value>
+  </data>
+  <data name="Help.SUPERVISORPIN.Audience" xml:space="preserve">
+    <value>Vardiya sorumluları.</value>
+  </data>
+  <data name="Help.SUPERVISORPIN.Step1Title" xml:space="preserve">
+    <value>PIN'inizi belirleyin</value>
+  </data>
+  <data name="Help.SUPERVISORPIN.Step1" xml:space="preserve">
+    <value>“Yeni PIN” alanına ve altındaki alana 4–8 hane yazıp “PIN'i Belirle”ye basın. Kolay tahmin edilen PIN (1111, 1234) kabul edilmez.</value>
+  </data>
+  <data name="Help.SUPERVISORPIN.Step2Title" xml:space="preserve">
+    <value>Süresi dolunca yenileyin</value>
+  </data>
+  <data name="Help.SUPERVISORPIN.Step2" xml:space="preserve">
+    <value>“Son kullanma tarihi” son günü gösterir. Durum “Süresi doldu” olduğunda aynı şekilde yeni bir PIN belirleyin.</value>
+  </data>
+  <data name="Help.SUPERVISORPIN.Immediate" xml:space="preserve">
+    <value>PIN'inizi kimseyle paylaşmayın; aşımlar sizin adınızla kaydedilir.</value>
+  </data>
 </root>

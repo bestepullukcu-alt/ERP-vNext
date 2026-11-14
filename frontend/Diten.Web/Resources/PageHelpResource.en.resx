@@ -2418,4 +2418,100 @@
   <data name="Help.COUNTEVIDENCE.Step2" xml:space="preserve">
     <value>Open the row and press “Download”; compare the file's SHA-256 with the one shown to prove it is the stored evidence.</value>
   </data>
+  <data name="Help.SCANEVENTS.Purpose" xml:space="preserve">
+    <value>See every scan the warehouse devices sent — accepted, warned or rejected — and why.</value>
+  </data>
+  <data name="Help.SCANEVENTS.Audience" xml:space="preserve">
+    <value>Shift supervisors, warehouse managers and quality auditors.</value>
+  </data>
+  <data name="Help.SCANEVENTS.Step1Title" xml:space="preserve">
+    <value>Choose the warehouse and the dates</value>
+  </data>
+  <data name="Help.SCANEVENTS.Step1" xml:space="preserve">
+    <value>Open “Filter”, choose a warehouse and a date range of at most 31 days, then press “Apply”. Without dates you see the last 24 hours.</value>
+  </data>
+  <data name="Help.SCANEVENTS.Step2Title" xml:space="preserve">
+    <value>Filter by result or device</value>
+  </data>
+  <data name="Help.SCANEVENTS.Step2" xml:space="preserve">
+    <value>In “Filter”, choose “Result”, “Device”, “User” or “Operation” to narrow the list — for example only rejected scans of one device.</value>
+  </data>
+  <data name="Help.SCANEVENTS.Step3Title" xml:space="preserve">
+    <value>Open a row</value>
+  </data>
+  <data name="Help.SCANEVENTS.Step3" xml:space="preserve">
+    <value>Press the eye icon on a row to see the scanned value, what it resolved to, the linked task and any override attempts.</value>
+  </data>
+  <data name="Help.SCANEVENTS.Immediate" xml:space="preserve">
+    <value>Scan records cannot be changed; overrides appear with the supervisor's name.</value>
+  </data>
+  <data name="Help.SCANEVENTS.Related.SCANDEVICES" xml:space="preserve">
+    <value>Check the device a scan came from</value>
+  </data>
+  <data name="Help.SCANDEVICES.Purpose" xml:space="preserve">
+    <value>Register, approve and watch the phones and scanners that send scans; block a device that is lost.</value>
+  </data>
+  <data name="Help.SCANDEVICES.Audience" xml:space="preserve">
+    <value>Device owners and shift supervisors.</value>
+  </data>
+  <data name="Help.SCANDEVICES.Step1Title" xml:space="preserve">
+    <value>Approve a waiting device</value>
+  </data>
+  <data name="Help.SCANDEVICES.Step1" xml:space="preserve">
+    <value>A new device is “Awaiting approval”. Open the row's menu and press “Approve”; only then are its scans accepted.</value>
+  </data>
+  <data name="Help.SCANDEVICES.Step2Title" xml:space="preserve">
+    <value>Check silent or low-battery devices</value>
+  </data>
+  <data name="Help.SCANDEVICES.Step2" xml:space="preserve">
+    <value>Look at the “Status” column: the “Silent”, “Low battery” and “PIN lock” badges show which device needs attention.</value>
+  </data>
+  <data name="Help.SCANDEVICES.Step3Title" xml:space="preserve">
+    <value>Block a lost device</value>
+  </data>
+  <data name="Help.SCANDEVICES.Step3" xml:space="preserve">
+    <value>Open the row's menu, press “Block”, write the reason and confirm.</value>
+  </data>
+  <data name="Help.SCANDEVICES.Immediate" xml:space="preserve">
+    <value>Scans from a blocked device are rejected; on re-activation the phone gets its new key once, by scanning the QR code on screen within 10 minutes.</value>
+  </data>
+  <data name="Help.BARCODESETTINGS.Purpose" xml:space="preserve">
+    <value>Set the company's device-health thresholds and supervisor PIN rules.</value>
+  </data>
+  <data name="Help.BARCODESETTINGS.Audience" xml:space="preserve">
+    <value>Device owners and warehouse managers.</value>
+  </data>
+  <data name="Help.BARCODESETTINGS.Step1Title" xml:space="preserve">
+    <value>Set the thresholds</value>
+  </data>
+  <data name="Help.BARCODESETTINGS.Step1" xml:space="preserve">
+    <value>Enter after how many hours a device counts as silent and below which battery level it is flagged, then press “Save”.</value>
+  </data>
+  <data name="Help.BARCODESETTINGS.Step2Title" xml:space="preserve">
+    <value>Set the PIN rules</value>
+  </data>
+  <data name="Help.BARCODESETTINGS.Step2" xml:space="preserve">
+    <value>Enter how many wrong PINs lock a supervisor, how long the lock lasts and for how many days a PIN is valid, then press “Save”.</value>
+  </data>
+  <data name="Help.SUPERVISORPIN.Purpose" xml:space="preserve">
+    <value>Set the PIN you use to approve a worker's scan that needs a supervisor.</value>
+  </data>
+  <data name="Help.SUPERVISORPIN.Audience" xml:space="preserve">
+    <value>Shift supervisors.</value>
+  </data>
+  <data name="Help.SUPERVISORPIN.Step1Title" xml:space="preserve">
+    <value>Set your PIN</value>
+  </data>
+  <data name="Help.SUPERVISORPIN.Step1" xml:space="preserve">
+    <value>Type 4 to 8 digits in “New PIN” and again below, then press “Set PIN”. An easy PIN (1111, 1234) is not accepted.</value>
+  </data>
+  <data name="Help.SUPERVISORPIN.Step2Title" xml:space="preserve">
+    <value>Renew it when it expires</value>
+  </data>
+  <data name="Help.SUPERVISORPIN.Step2" xml:space="preserve">
+    <value>“Valid until” shows the last day. When the status reads “Expired”, set a new PIN the same way.</value>
+  </data>
+  <data name="Help.SUPERVISORPIN.Immediate" xml:space="preserve">
+    <value>Do not share your PIN with anyone; overrides are recorded under your name.</value>
+  </data>
 </root>

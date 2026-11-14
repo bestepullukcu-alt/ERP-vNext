@@ -232,6 +232,16 @@ public sealed class BarcodeRepository : IBarcodeRepository
     public Task<SupervisorPin?> FindPinAsync(Guid userId, CancellationToken cancellationToken = default)
         => ReadAsync(async () => (SupervisorPin?)await _pins.Find(PinOf(userId)).FirstOrDefaultAsync(cancellationToken));
 
+    public Task<DateTimeOffset?> LastPinLockSetAsync(Guid supervisorUserId, CancellationToken cancellationToken = default)
+        => ReadAsync(async () =>
+        {
+            var f = Builders<ScanOverrideAttempt>.Filter;
+            var last = await _attempts
+                .Find(Company<ScanOverrideAttempt>() & f.Eq(x => x.SupervisorUserId, supervisorUserId) & f.Eq(x => x.Result, OverrideAttemptResult.LockSet))
+                .Sort(Builders<ScanOverrideAttempt>.Sort.Descending(x => x.At).Descending(x => x.Id)).Limit(1).FirstOrDefaultAsync(cancellationToken);
+            return last?.LockedUntil;
+        });
+
     /// <summary>Not locked at <paramref name="now"/>: no lock was ever set, or the lock has passed.</summary>
     private static FilterDefinition<SupervisorPin> Unlocked(DateTimeOffset now)
         => Builders<SupervisorPin>.Filter.Eq(x => x.LockedUntil, null) | Builders<SupervisorPin>.Filter.Lte(x => x.LockedUntil, now);

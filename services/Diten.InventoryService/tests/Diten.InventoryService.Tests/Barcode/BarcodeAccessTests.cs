@@ -25,9 +25,9 @@ public sealed class BarcodeAccessTests : IClassFixture<BarcodeApiFactory>
 
     // ── AC-1 ─────────────────────────────────────────────────────────────────────────────────────────────
 
-    /// <summary>Every DL-1 operation answers in the draft's shape — one walk through all 16, each validated by the contract handler.</summary>
+    /// <summary>Every binding operation answers in the draft's shape — one walk through all 17 (DL-1's 16 + DL-2's PIN status), each validated by the contract handler.</summary>
     [Fact]
-    public async Task AC1_every_DL1_operation_answers_in_the_draft_shape()
+    public async Task AC1_every_binding_operation_answers_in_the_draft_shape()
     {
         var s = new BarcodeScenario(_factory);
         var device = await s.ActiveDeviceAsync(s.Warehouse);                                                     // registerScanDevice, activateScanDevice
@@ -45,6 +45,7 @@ public sealed class BarcodeAccessTests : IClassFixture<BarcodeApiFactory>
         await BarcodeScenario.Expect(s.GetAsync($"{Base}/devices?status=Active&deviceType=PhoneCamera&q=Sozlesme"), 200); // listScanDevices
 
         await s.PinSetAsync();                                                                                  // setSupervisorPin
+        await BarcodeScenario.Expect(s.GetAsync($"{Base}/supervisor-pin", s.Supervisor), 200);                  // getSupervisorPinStatus (DL-2)
         var (scan, _) = await s.OverridableScanAsync(device);                                                   // recordScan
         await BarcodeScenario.Expect(s.OverrideRaw(device, ScanId(scan), pin: "9053"), 422);
         await BarcodeScenario.Expect(s.OverrideRaw(device, ScanId(scan), note: "sozlesme"), 201);               // overrideScan
@@ -59,7 +60,7 @@ public sealed class BarcodeAccessTests : IClassFixture<BarcodeApiFactory>
             ifMatch: BarcodeScenario.ETag(settings)), 200);                                                     // updateBarcodeSettings
         await s.BlockAsync(device with { Json = edited.GetProperty("device") });                                // deactivateScanDevice
 
-        // the handler validated a SUCCESS answer of each of the 16 operations (and the error envelope where one was asked for)
+        // the handler validated a SUCCESS answer of each of the 17 operations (and the error envelope where one was asked for)
         foreach (var operation in BarcodeDraftContract.Operations)
         {
             Assert.Contains(BarcodeDraftContract.Validated.Keys, k => k.StartsWith(operation.OperationId + " 20", StringComparison.Ordinal));
@@ -86,9 +87,10 @@ public sealed class BarcodeAccessTests : IClassFixture<BarcodeApiFactory>
             ("GET", $"/devices/{id}", BarcodeScenario.DevicesRead), ("POST", $"/devices/{id}/update", BarcodeScenario.DevicesUpdate),
             ("POST", $"/devices/{id}/activate", BarcodeScenario.DevicesActivate), ("POST", $"/devices/{id}/deactivate", BarcodeScenario.DevicesDeactivate),
             ("POST", $"/devices/{id}/heartbeat", BarcodeScenario.ScansCreate), ("GET", "/settings", BarcodeScenario.SettingsRead),
-            ("POST", "/settings/update", BarcodeScenario.SettingsConfigure), ("POST", "/supervisor-pin", BarcodeScenario.Approve)
+            ("POST", "/settings/update", BarcodeScenario.SettingsConfigure), ("POST", "/supervisor-pin", BarcodeScenario.Approve),
+            ("GET", "/supervisor-pin", BarcodeScenario.Approve)
         ];
-        Assert.Equal(16, operations.Length);
+        Assert.Equal(17, operations.Length);
 
         foreach (var (method, path, key) in operations)
         {

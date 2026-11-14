@@ -75,6 +75,12 @@ public sealed class BarcodeScansController : BarcodeControllerBase
     public async Task<IActionResult> Dashboard([FromQuery] string? warehouseId, CancellationToken ct)
         => CreateActionResultInstance(await _mediator.Send(new GetScanEventDashboardQuery(warehouseId), ct));
 
+    /// <summary>MOD-0182 DL-2 (draft §4.3): the caller's own PIN dates — no parameter names another user.</summary>
+    [HttpGet("barcode/supervisor-pin")]
+    [HasPermission(BarcodePermissions.ScanOverridesApprove)]
+    public async Task<IActionResult> SupervisorPinStatus(CancellationToken ct)
+        => CreateActionResultInstance(await _mediator.Send(new GetSupervisorPinStatusQuery(), ct));
+
     [HttpGet("barcode/scan-events/{scanId:guid}")]
     [HasPermission(BarcodePermissions.ScanEventsRead)]
     public async Task<IActionResult> Event(Guid scanId, CancellationToken ct)

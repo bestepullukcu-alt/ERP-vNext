@@ -2418,4 +2418,100 @@
   <data name="Help.COUNTEVIDENCE.Step2" xml:space="preserve">
     <value>Abra la fila y pulse « Descargar »; compare el SHA-256 del archivo con el mostrado para probar que es la evidencia guardada.</value>
   </data>
+  <data name="Help.SCANEVENTS.Purpose" xml:space="preserve">
+    <value>Consulte cada lectura enviada por los dispositivos del almacén —aceptada, con advertencia o rechazada— y por qué.</value>
+  </data>
+  <data name="Help.SCANEVENTS.Audience" xml:space="preserve">
+    <value>Supervisores de turno, responsables de almacén y auditores de calidad.</value>
+  </data>
+  <data name="Help.SCANEVENTS.Step1Title" xml:space="preserve">
+    <value>Elija el almacén y las fechas</value>
+  </data>
+  <data name="Help.SCANEVENTS.Step1" xml:space="preserve">
+    <value>Abra «Filtrar», elija un almacén y un intervalo de fechas de 31 días como máximo y pulse «Aplicar». Sin fechas verá las últimas 24 horas.</value>
+  </data>
+  <data name="Help.SCANEVENTS.Step2Title" xml:space="preserve">
+    <value>Filtre por resultado o dispositivo</value>
+  </data>
+  <data name="Help.SCANEVENTS.Step2" xml:space="preserve">
+    <value>En «Filtrar», elija «Resultado», «Dispositivo», «Usuario» u «Operación» para acotar la lista; por ejemplo, solo las lecturas rechazadas de un dispositivo.</value>
+  </data>
+  <data name="Help.SCANEVENTS.Step3Title" xml:space="preserve">
+    <value>Abra una fila</value>
+  </data>
+  <data name="Help.SCANEVENTS.Step3" xml:space="preserve">
+    <value>Pulse el icono del ojo de una fila para ver el valor leído, a qué corresponde, la tarea vinculada y los intentos de excepción.</value>
+  </data>
+  <data name="Help.SCANEVENTS.Immediate" xml:space="preserve">
+    <value>Los registros de lectura no se pueden cambiar; las excepciones aparecen con el nombre del supervisor.</value>
+  </data>
+  <data name="Help.SCANEVENTS.Related.SCANDEVICES" xml:space="preserve">
+    <value>Compruebe el dispositivo del que procede una lectura</value>
+  </data>
+  <data name="Help.SCANDEVICES.Purpose" xml:space="preserve">
+    <value>Registre, apruebe y vigile los teléfonos y lectores que envían lecturas; bloquee un dispositivo perdido.</value>
+  </data>
+  <data name="Help.SCANDEVICES.Audience" xml:space="preserve">
+    <value>Responsables de dispositivos y supervisores de turno.</value>
+  </data>
+  <data name="Help.SCANDEVICES.Step1Title" xml:space="preserve">
+    <value>Apruebe un dispositivo pendiente</value>
+  </data>
+  <data name="Help.SCANDEVICES.Step1" xml:space="preserve">
+    <value>Un dispositivo nuevo está «Pendiente de aprobación». Abra el menú de la fila y pulse «Aprobar»; solo entonces se aceptan sus lecturas.</value>
+  </data>
+  <data name="Help.SCANDEVICES.Step2Title" xml:space="preserve">
+    <value>Revise los dispositivos sin señal o con batería baja</value>
+  </data>
+  <data name="Help.SCANDEVICES.Step2" xml:space="preserve">
+    <value>Mire la columna «Estado»: las insignias «Sin señal», «Batería baja» y «Bloqueo de PIN» indican qué dispositivo requiere atención.</value>
+  </data>
+  <data name="Help.SCANDEVICES.Step3Title" xml:space="preserve">
+    <value>Bloquee un dispositivo perdido</value>
+  </data>
+  <data name="Help.SCANDEVICES.Step3" xml:space="preserve">
+    <value>Abra el menú de la fila, pulse «Bloquear», escriba el motivo y confirme.</value>
+  </data>
+  <data name="Help.SCANDEVICES.Immediate" xml:space="preserve">
+    <value>Las lecturas de un dispositivo bloqueado se rechazan; al reactivarlo, el teléfono recibe su nueva clave una sola vez leyendo el código QR en pantalla en 10 minutos.</value>
+  </data>
+  <data name="Help.BARCODESETTINGS.Purpose" xml:space="preserve">
+    <value>Defina los umbrales de salud de los dispositivos y las reglas del PIN de supervisor de la empresa.</value>
+  </data>
+  <data name="Help.BARCODESETTINGS.Audience" xml:space="preserve">
+    <value>Responsables de dispositivos y responsables de almacén.</value>
+  </data>
+  <data name="Help.BARCODESETTINGS.Step1Title" xml:space="preserve">
+    <value>Ajuste los umbrales</value>
+  </data>
+  <data name="Help.BARCODESETTINGS.Step1" xml:space="preserve">
+    <value>Indique tras cuántas horas un dispositivo se considera sin señal y por debajo de qué nivel de batería se marca, y pulse «Guardar».</value>
+  </data>
+  <data name="Help.BARCODESETTINGS.Step2Title" xml:space="preserve">
+    <value>Ajuste las reglas del PIN</value>
+  </data>
+  <data name="Help.BARCODESETTINGS.Step2" xml:space="preserve">
+    <value>Indique cuántos PIN erróneos bloquean a un supervisor, cuánto dura el bloqueo y cuántos días es válido un PIN, y pulse «Guardar».</value>
+  </data>
+  <data name="Help.SUPERVISORPIN.Purpose" xml:space="preserve">
+    <value>Defina el PIN que usa para aprobar la lectura de un operario que requiere un supervisor.</value>
+  </data>
+  <data name="Help.SUPERVISORPIN.Audience" xml:space="preserve">
+    <value>Supervisores de turno.</value>
+  </data>
+  <data name="Help.SUPERVISORPIN.Step1Title" xml:space="preserve">
+    <value>Defina su PIN</value>
+  </data>
+  <data name="Help.SUPERVISORPIN.Step1" xml:space="preserve">
+    <value>Escriba de 4 a 8 dígitos en «PIN nuevo» y otra vez debajo, y pulse «Definir PIN». No se acepta un PIN fácil (1111, 1234).</value>
+  </data>
+  <data name="Help.SUPERVISORPIN.Step2Title" xml:space="preserve">
+    <value>Renuévelo cuando caduque</value>
+  </data>
+  <data name="Help.SUPERVISORPIN.Step2" xml:space="preserve">
+    <value>«Válido hasta» muestra el último día. Cuando el estado indique «Caducado», defina un PIN nuevo del mismo modo.</value>
+  </data>
+  <data name="Help.SUPERVISORPIN.Immediate" xml:space="preserve">
+    <value>No comparta su PIN con nadie; las excepciones se registran a su nombre.</value>
+  </data>
 </root>

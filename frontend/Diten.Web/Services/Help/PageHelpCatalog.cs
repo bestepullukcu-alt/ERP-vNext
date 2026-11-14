@@ -31,6 +31,8 @@ public static class PageHelpCatalog
             // MOD-0181 DL-4 (pack §25): the dashboard and the variance trace point at each other (the count sheet opens from a count, not the menu)
             ["CYCLECOUNTS"] = [new("COUNTVARIANCES", "bx-git-compare")],
             ["COUNTVARIANCES"] = [new("CYCLECOUNTS", "bx-list-check")],
+            // MOD-0182 DL-2 (pack §25): the scan monitor points at the devices its scans came from (SCANTRACE joins with DL-7)
+            ["SCANEVENTS"] = [new("SCANDEVICES", "bx-mobile-alt")],
         };
 
     private static readonly IReadOnlyDictionary<string, IReadOnlyList<string>> StepIcons =
@@ -106,6 +108,11 @@ public static class PageHelpCatalog
             ["COUNTVARIANCES"] = ["bx-search-alt", "bx-check-shield", "bx-refresh", "bx-book-content"],
             // MOD-0181 DL-5 (pack §25, UXH-001): no tour — the Evidence Pack
             ["COUNTEVIDENCE"] = ["bx-export", "bx-download"],
+            // MOD-0182 DL-2 (pack §25, UXH-001): no tour — barcode / RFID
+            ["SCANEVENTS"] = ["bx-calendar", "bx-filter-alt", "bx-show"],
+            ["SCANDEVICES"] = ["bx-check-shield", "bx-battery", "bx-block"],
+            ["BARCODESETTINGS"] = ["bx-slider-alt", "bx-lock-alt"],
+            ["SUPERVISORPIN"] = ["bx-key", "bx-refresh"],
         };
 
     /// <summary>The icon of step <paramref name="step"/> (1-based) of a page, or <see cref="DefaultStepIcon"/>.</summary>

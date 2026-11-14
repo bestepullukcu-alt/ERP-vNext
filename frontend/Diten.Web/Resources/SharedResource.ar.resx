@@ -1300,6 +1300,18 @@
   <data name="Perm.Entity.BARCODESETTINGS" xml:space="preserve">
     <value>إعدادات الباركود</value>
   </data>
+  <data name="Nav.Page.SCANEVENTS" xml:space="preserve">
+    <value>أحداث المسح</value>
+  </data>
+  <data name="Nav.Page.SCANDEVICES" xml:space="preserve">
+    <value>أجهزة المسح</value>
+  </data>
+  <data name="Nav.Page.BARCODESETTINGS" xml:space="preserve">
+    <value>إعدادات الباركود</value>
+  </data>
+  <data name="Nav.Page.SUPERVISORPIN" xml:space="preserve">
+    <value>رمز PIN للمشرف</value>
+  </data>
   <data name="Nav.Module.BUSINESSPARTNERMASTER" xml:space="preserve">
     <value>البيانات الرئيسية لشركاء الأعمال</value>
   </data>

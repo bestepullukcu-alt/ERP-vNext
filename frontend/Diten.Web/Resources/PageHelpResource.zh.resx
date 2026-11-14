@@ -2418,4 +2418,100 @@
   <data name="Help.COUNTEVIDENCE.Step2" xml:space="preserve">
     <value>打开该行并点击“下载”；将文件的 SHA-256 与显示的值比较，以证明它就是保存的证据。</value>
   </data>
+  <data name="Help.SCANEVENTS.Purpose" xml:space="preserve">
+    <value>查看仓库设备发送的每次扫描（已接受、警告或已拒绝）及其原因。</value>
+  </data>
+  <data name="Help.SCANEVENTS.Audience" xml:space="preserve">
+    <value>班组主管、仓库经理和质量审核员。</value>
+  </data>
+  <data name="Help.SCANEVENTS.Step1Title" xml:space="preserve">
+    <value>选择仓库和日期</value>
+  </data>
+  <data name="Help.SCANEVENTS.Step1" xml:space="preserve">
+    <value>打开“筛选”，选择仓库和最多 31 天的日期范围，然后点“应用”。不选日期时显示最近 24 小时。</value>
+  </data>
+  <data name="Help.SCANEVENTS.Step2Title" xml:space="preserve">
+    <value>按结果或设备筛选</value>
+  </data>
+  <data name="Help.SCANEVENTS.Step2" xml:space="preserve">
+    <value>在“筛选”中选择“结果”“设备”“用户”或“作业类型”缩小列表，例如只看某台设备被拒绝的扫描。</value>
+  </data>
+  <data name="Help.SCANEVENTS.Step3Title" xml:space="preserve">
+    <value>打开一行</value>
+  </data>
+  <data name="Help.SCANEVENTS.Step3" xml:space="preserve">
+    <value>点击行上的眼睛图标，查看扫描值、解析结果、关联任务以及例外审批尝试。</value>
+  </data>
+  <data name="Help.SCANEVENTS.Immediate" xml:space="preserve">
+    <value>扫描记录不可更改；例外审批会显示主管姓名。</value>
+  </data>
+  <data name="Help.SCANEVENTS.Related.SCANDEVICES" xml:space="preserve">
+    <value>检查扫描来源设备</value>
+  </data>
+  <data name="Help.SCANDEVICES.Purpose" xml:space="preserve">
+    <value>登记、批准并监控发送扫描的手机和扫描枪；阻止丢失的设备。</value>
+  </data>
+  <data name="Help.SCANDEVICES.Audience" xml:space="preserve">
+    <value>设备负责人和班组主管。</value>
+  </data>
+  <data name="Help.SCANDEVICES.Step1Title" xml:space="preserve">
+    <value>批准待审设备</value>
+  </data>
+  <data name="Help.SCANDEVICES.Step1" xml:space="preserve">
+    <value>新设备处于“待批准”状态。打开行菜单并点“批准”；此后其扫描才会被接受。</value>
+  </data>
+  <data name="Help.SCANDEVICES.Step2Title" xml:space="preserve">
+    <value>检查无信号或低电量设备</value>
+  </data>
+  <data name="Help.SCANDEVICES.Step2" xml:space="preserve">
+    <value>查看“状态”列：“无信号”“电量低”和“PIN 锁定”标记表示哪些设备需要关注。</value>
+  </data>
+  <data name="Help.SCANDEVICES.Step3Title" xml:space="preserve">
+    <value>阻止丢失的设备</value>
+  </data>
+  <data name="Help.SCANDEVICES.Step3" xml:space="preserve">
+    <value>打开行菜单，点“阻止”，填写原因并确认。</value>
+  </data>
+  <data name="Help.SCANDEVICES.Immediate" xml:space="preserve">
+    <value>被阻止设备的扫描会被拒绝；重新启用时，手机需在 10 分钟内扫描屏幕上的二维码，一次性获取新密钥。</value>
+  </data>
+  <data name="Help.BARCODESETTINGS.Purpose" xml:space="preserve">
+    <value>设置公司的设备健康阈值和主管 PIN 规则。</value>
+  </data>
+  <data name="Help.BARCODESETTINGS.Audience" xml:space="preserve">
+    <value>设备负责人和仓库经理。</value>
+  </data>
+  <data name="Help.BARCODESETTINGS.Step1Title" xml:space="preserve">
+    <value>设置阈值</value>
+  </data>
+  <data name="Help.BARCODESETTINGS.Step1" xml:space="preserve">
+    <value>输入设备多少小时后视为无信号、电量低于多少时标记，然后点“保存”。</value>
+  </data>
+  <data name="Help.BARCODESETTINGS.Step2Title" xml:space="preserve">
+    <value>设置 PIN 规则</value>
+  </data>
+  <data name="Help.BARCODESETTINGS.Step2" xml:space="preserve">
+    <value>输入多少次错误 PIN 会锁定主管、锁定时长以及 PIN 有效天数，然后点“保存”。</value>
+  </data>
+  <data name="Help.SUPERVISORPIN.Purpose" xml:space="preserve">
+    <value>设置用于批准需要主管确认的员工扫描的 PIN。</value>
+  </data>
+  <data name="Help.SUPERVISORPIN.Audience" xml:space="preserve">
+    <value>班组主管。</value>
+  </data>
+  <data name="Help.SUPERVISORPIN.Step1Title" xml:space="preserve">
+    <value>设置您的 PIN</value>
+  </data>
+  <data name="Help.SUPERVISORPIN.Step1" xml:space="preserve">
+    <value>在“新 PIN”及其下方再次输入 4 至 8 位数字，然后点“设置 PIN”。不接受简单的 PIN（1111、1234）。</value>
+  </data>
+  <data name="Help.SUPERVISORPIN.Step2Title" xml:space="preserve">
+    <value>过期后更新</value>
+  </data>
+  <data name="Help.SUPERVISORPIN.Step2" xml:space="preserve">
+    <value>“有效期至”显示最后一天。状态显示“已过期”时，请按相同方式设置新 PIN。</value>
+  </data>
+  <data name="Help.SUPERVISORPIN.Immediate" xml:space="preserve">
+    <value>请勿与任何人共享您的 PIN；例外审批会记在您的名下。</value>
+  </data>
 </root>

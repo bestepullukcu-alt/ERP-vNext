@@ -2418,4 +2418,100 @@
   <data name="Help.COUNTEVIDENCE.Step2" xml:space="preserve">
     <value>Откройте строку и нажмите « Скачать »; сравните SHA-256 файла с показанным, чтобы доказать, что это сохранённое доказательство.</value>
   </data>
+  <data name="Help.SCANEVENTS.Purpose" xml:space="preserve">
+    <value>Просматривайте каждое сканирование складских устройств — принятое, с предупреждением или отклонённое — и его причину.</value>
+  </data>
+  <data name="Help.SCANEVENTS.Audience" xml:space="preserve">
+    <value>Начальники смен, руководители склада и аудиторы качества.</value>
+  </data>
+  <data name="Help.SCANEVENTS.Step1Title" xml:space="preserve">
+    <value>Выберите склад и даты</value>
+  </data>
+  <data name="Help.SCANEVENTS.Step1" xml:space="preserve">
+    <value>Откройте «Фильтр», выберите склад и период не более 31 дня и нажмите «Применить». Без дат показываются последние 24 часа.</value>
+  </data>
+  <data name="Help.SCANEVENTS.Step2Title" xml:space="preserve">
+    <value>Отфильтруйте по результату или устройству</value>
+  </data>
+  <data name="Help.SCANEVENTS.Step2" xml:space="preserve">
+    <value>В «Фильтре» выберите «Результат», «Устройство», «Пользователь» или «Операция», чтобы сузить список — например, только отклонённые сканирования одного устройства.</value>
+  </data>
+  <data name="Help.SCANEVENTS.Step3Title" xml:space="preserve">
+    <value>Откройте строку</value>
+  </data>
+  <data name="Help.SCANEVENTS.Step3" xml:space="preserve">
+    <value>Нажмите значок глаза в строке, чтобы увидеть считанное значение, чему оно соответствует, связанную задачу и попытки переопределения.</value>
+  </data>
+  <data name="Help.SCANEVENTS.Immediate" xml:space="preserve">
+    <value>Записи сканирований нельзя изменить; переопределения показываются с именем ответственного.</value>
+  </data>
+  <data name="Help.SCANEVENTS.Related.SCANDEVICES" xml:space="preserve">
+    <value>Проверьте устройство, с которого пришло сканирование</value>
+  </data>
+  <data name="Help.SCANDEVICES.Purpose" xml:space="preserve">
+    <value>Регистрируйте, одобряйте и контролируйте телефоны и сканеры, отправляющие сканирования; блокируйте утерянные устройства.</value>
+  </data>
+  <data name="Help.SCANDEVICES.Audience" xml:space="preserve">
+    <value>Ответственные за устройства и начальники смен.</value>
+  </data>
+  <data name="Help.SCANDEVICES.Step1Title" xml:space="preserve">
+    <value>Одобрите ожидающее устройство</value>
+  </data>
+  <data name="Help.SCANDEVICES.Step1" xml:space="preserve">
+    <value>Новое устройство имеет статус «Ожидает одобрения». Откройте меню строки и нажмите «Одобрить»; только после этого его сканирования принимаются.</value>
+  </data>
+  <data name="Help.SCANDEVICES.Step2Title" xml:space="preserve">
+    <value>Проверьте устройства без связи или с низким зарядом</value>
+  </data>
+  <data name="Help.SCANDEVICES.Step2" xml:space="preserve">
+    <value>Смотрите столбец «Статус»: метки «Нет связи», «Низкий заряд» и «Блокировка PIN» показывают, какое устройство требует внимания.</value>
+  </data>
+  <data name="Help.SCANDEVICES.Step3Title" xml:space="preserve">
+    <value>Заблокируйте утерянное устройство</value>
+  </data>
+  <data name="Help.SCANDEVICES.Step3" xml:space="preserve">
+    <value>Откройте меню строки, нажмите «Заблокировать», укажите причину и подтвердите.</value>
+  </data>
+  <data name="Help.SCANDEVICES.Immediate" xml:space="preserve">
+    <value>Сканирования с заблокированного устройства отклоняются; при повторной активации телефон получает новый ключ один раз, отсканировав QR-код на экране в течение 10 минут.</value>
+  </data>
+  <data name="Help.BARCODESETTINGS.Purpose" xml:space="preserve">
+    <value>Задайте пороги состояния устройств и правила PIN ответственного для компании.</value>
+  </data>
+  <data name="Help.BARCODESETTINGS.Audience" xml:space="preserve">
+    <value>Ответственные за устройства и руководители склада.</value>
+  </data>
+  <data name="Help.BARCODESETTINGS.Step1Title" xml:space="preserve">
+    <value>Задайте пороги</value>
+  </data>
+  <data name="Help.BARCODESETTINGS.Step1" xml:space="preserve">
+    <value>Укажите, через сколько часов устройство считается без связи и при каком заряде оно помечается, затем нажмите «Сохранить».</value>
+  </data>
+  <data name="Help.BARCODESETTINGS.Step2Title" xml:space="preserve">
+    <value>Задайте правила PIN</value>
+  </data>
+  <data name="Help.BARCODESETTINGS.Step2" xml:space="preserve">
+    <value>Укажите, сколько неверных PIN блокируют ответственного, сколько длится блокировка и сколько дней действует PIN, затем нажмите «Сохранить».</value>
+  </data>
+  <data name="Help.SUPERVISORPIN.Purpose" xml:space="preserve">
+    <value>Задайте PIN, которым вы одобряете сканирование работника, требующее ответственного.</value>
+  </data>
+  <data name="Help.SUPERVISORPIN.Audience" xml:space="preserve">
+    <value>Начальники смен.</value>
+  </data>
+  <data name="Help.SUPERVISORPIN.Step1Title" xml:space="preserve">
+    <value>Задайте свой PIN</value>
+  </data>
+  <data name="Help.SUPERVISORPIN.Step1" xml:space="preserve">
+    <value>Введите от 4 до 8 цифр в поле «Новый PIN» и ещё раз ниже, затем нажмите «Задать PIN». Простой PIN (1111, 1234) не принимается.</value>
+  </data>
+  <data name="Help.SUPERVISORPIN.Step2Title" xml:space="preserve">
+    <value>Обновите его по истечении срока</value>
+  </data>
+  <data name="Help.SUPERVISORPIN.Step2" xml:space="preserve">
+    <value>«Действует до» показывает последний день. Когда статус станет «Срок истёк», задайте новый PIN тем же способом.</value>
+  </data>
+  <data name="Help.SUPERVISORPIN.Immediate" xml:space="preserve">
+    <value>Никому не сообщайте свой PIN; переопределения записываются на ваше имя.</value>
+  </data>
 </root>
