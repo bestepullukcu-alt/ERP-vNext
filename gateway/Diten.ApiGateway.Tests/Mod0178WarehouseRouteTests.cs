@@ -110,7 +110,17 @@ public sealed class Mod0178WarehouseRouteTests
         // MOD-0180 DL-2 (pack §5.1 X-14, XMC-001 Beste 2026-11-13; measured 103 at a01a96432): + 2 — WavesController +
         // POST /waves/{waveId}/release, GET /waves/{waveId}/tasks (105). Both GET / POST, served by the single
         // /api/warehouse/{everything} route; ocelot.json unchanged.
-        Assert.Equal(105, endpoints.Count);
+        // MOD-0179 DL-1 (pack §5.1 X-8, XMC-001 Beste 2026-11-14; measured 105 at 60379b0c1): + 17 —
+        // ThirdPartyPartnersController: GET /third-party-logistics/partners, POST /third-party-logistics/partners,
+        // GET /third-party-logistics/partners/{partnerId},
+        // POST /third-party-logistics/partners/{partnerId}/update | /suspend | /activate | /thresholds (7);
+        // ThirdPartyChannelsController: GET /third-party-logistics/channels, POST /third-party-logistics/channels,
+        // GET /third-party-logistics/channels/{channelId},
+        // POST /third-party-logistics/channels/{channelId}/update | /close | /open (6);
+        // ThirdPartyMappingsController: GET /third-party-logistics/mappings, POST /third-party-logistics/mappings,
+        // POST /third-party-logistics/mappings/{mappingId}/update | /deactivate (4) (122). All GET / POST, every one served by
+        // the single /api/warehouse/{everything} route; ocelot.json unchanged.
+        Assert.Equal(122, endpoints.Count);
         Assert.All(endpoints, ep =>
         {
             var route = Assert.Single(Matching(ep.Path));
