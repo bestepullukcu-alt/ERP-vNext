@@ -19,7 +19,10 @@ namespace Diten.InventoryService.Tests.Warehouse;
 /// file equal but for the proposal §2.3 optional members (its single list) and the S2 methods on the two frozen path items;</item>
 /// <item>1.1.0 is additive over 1.0.0 (nothing of 1.0.0 removed or changed but the named widenings); both compared as the frozen
 /// fixtures <c>wms-bundle-v1.0.0</c> / <c>wms-bundle-v1.1.0.openapi.yaml</c>;</item>
-/// <item>1.2.0 (MOD-0180 wave members, pack r11 §5.1 X-8 / CT-1) is additive over the 1.1.0 fixture;</item>
+/// <item>1.2.0 (MOD-0180 wave members, pack r11 §5.1 X-8 / CT-1) is additive over the 1.1.0 fixture; both compared as the frozen fixtures
+/// <c>wms-bundle-v1.1.0</c> / <c>wms-bundle-v1.2.0.openapi.yaml</c>;</item>
+/// <item>1.3.0 (MOD-0178-FU01 DL-2 customerRef, pack §8.7 / AC-21) is additive over the 1.2.0 fixture, and WAREHOUSE-OUTBOUND 1.1.0 (the same CT
+/// step) is additive over its 1.0.0 fixture <c>warehouse-outbound-v1.0.0.openapi.yaml</c> with exactly the same superset members;</item>
 /// <item>the operations are the routes the warehouse controllers serve, with their permission keys;</item>
 /// <item>JSON null is admitted at exactly the two named §8.23 members (rule 4 exception) and nowhere else in the WMS part.</item>
 /// </list>
@@ -37,6 +40,26 @@ public sealed class WmsBundleContractTests
 
     /// <summary>The 1.1.0 file as frozen (commits aff1cb49e + f46906485; taken at bc067110b), LF line ends — the 1.2.0 comparison base.</summary>
     private const string FrozenV11Sha256 = "20be50d5f4778376e1d1f58d93a435f2dcbddf51cf8c0e3c837115566c6ef3f0";
+
+    private static string FixtureV12Path
+        => Path.Combine(RepoPaths.ServiceRoot, "tests", "Diten.InventoryService.Tests", "Contract", "Fixtures", "wms-bundle-v1.2.0.openapi.yaml");
+
+    /// <summary>The 1.2.0 file as frozen (taken at 98a5bb2c9), LF line ends — the 1.3.0 comparison base.</summary>
+    private const string FrozenV12Sha256 = "16e8c4836dcd5c57bc45bcf8ccf977f667234818e6042bf87d581fa7c7f1eedb";
+
+    private static string OutboundFixtureV10Path
+        => Path.Combine(RepoPaths.ServiceRoot, "tests", "Diten.InventoryService.Tests", "Contract", "Fixtures", "warehouse-outbound-v1.0.0.openapi.yaml");
+
+    /// <summary>WAREHOUSE-OUTBOUND 1.0.0 as frozen (the MVP-6 baseline hash, e.g. docs/records/audits/2026-09/mod-0183-readiness-and-acceptance-check-2026-09-15.md),
+    /// LF line ends — the WAREHOUSE-OUTBOUND 1.1.0 comparison base and the WMS-BUNDLE 1.0.0 equality partner.</summary>
+    private const string FrozenOutboundV10Sha256 = "2389ce2064570812b8f7efda249af0c1d261f21841443bd88414eda8fb72ba6c";
+
+    /// <summary>MOD-0178-FU01 DL-2 (pack §4.1a / §8.7): the WAREHOUSE-OUTBOUND 1.1.0 = WMS-BUNDLE 1.3.0 superset members.</summary>
+    private static readonly (string Schema, string[] Members)[] Fu01Superset =
+    [
+        ("OutboundShipment", ["customerRef", "customerAddressId"]),
+        ("Address", ["countryName", "cityRef", "district", "districtRef"])
+    ];
 
     /// <summary>The schemas, responses and paths WAREHOUSE-OUTBOUND 1.0.0 defines (copied unchanged into WMS-BUNDLE).</summary>
     private static readonly string[] OutboundSchemas =
@@ -60,17 +83,21 @@ public sealed class WmsBundleContractTests
 
     private static JsonObject Outbound => Load(RepoPaths.Contract("warehouse-outbound.openapi.yaml"));
 
+    private static readonly string[] CustomerCodes =
+        [WarehouseErrorCodes.CustomerNotFound, WarehouseErrorCodes.CustomerNotActive, WarehouseErrorCodes.CustomerDirectoryUnavailable];
+
     private static string Sha256(string path)
         => Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(System.Text.Encoding.UTF8.GetBytes(File.ReadAllText(path).Replace("\r\n", "\n"))))
             .ToLowerInvariant();
 
     [Fact]
-    public void The_contract_is_WMS_BUNDLE_1_2_0_frozen_owned_by_MOD_0178()
+    public void The_contract_is_WMS_BUNDLE_1_3_0_frozen_owned_by_MOD_0178()
     {
         var file = Current;
         var info = file["info"]!;
         Assert.Equal("WMS-BUNDLE", info["title"]!.GetValue<string>());
-        Assert.Equal("1.2.0", info["version"]!.GetValue<string>());
+        Assert.Equal("1.3.0", info["version"]!.GetValue<string>());
+        Assert.Equal("warehouse-outbound.openapi.yaml 1.1.0", info["x-superset-of"]!.GetValue<string>());
         Assert.Equal("FROZEN", info["x-status"]!.GetValue<string>());
         Assert.Equal("MOD-0178", info["x-owner"]!.GetValue<string>());
         Assert.Equal("Diten.InventoryService", info["x-owner-service"]!.GetValue<string>());
@@ -78,10 +105,22 @@ public sealed class WmsBundleContractTests
         Assert.Equal("3.1.0", file["openapi"]!.GetValue<string>());
         Assert.Equal(WarehouseContract.BasePath, file["servers"]![0]!["url"]!.GetValue<string>());
         var changelog = info["x-changelog"]!.AsArray().Select(v => v!.GetValue<string>()).ToList();
-        Assert.Equal(3, changelog.Count);
+        Assert.Equal(4, changelog.Count);
         Assert.StartsWith("1.0.0 — CT freeze of S1", changelog[0], StringComparison.Ordinal);
         Assert.StartsWith("1.1.0 — additive", changelog[1], StringComparison.Ordinal);
         Assert.StartsWith("1.2.0 — additive", changelog[2], StringComparison.Ordinal);
+        Assert.StartsWith("1.3.0 — additive (MOD-0178-FU01 DL-2 customerRef", changelog[3], StringComparison.Ordinal);
+        Assert.Contains("1.3.0 (MOD-0178-FU01 DL-2 customerRef", info["description"]!.GetValue<string>(), StringComparison.Ordinal);
+
+        var outbound = Outbound["info"]!;
+        Assert.Equal("WAREHOUSE-OUTBOUND", outbound["title"]!.GetValue<string>());
+        Assert.Equal("1.1.0", outbound["version"]!.GetValue<string>());
+        Assert.Equal("FROZEN", outbound["x-status"]!.GetValue<string>());
+        Assert.Equal("MOD-0178", outbound["x-owner"]!.GetValue<string>());
+        Assert.Equal("control-tower", outbound["x-authored-by"]!.GetValue<string>());
+        var outboundChangelog = outbound["x-changelog"]!.AsArray().Select(v => v!.GetValue<string>()).ToList();
+        Assert.Equal(2, outboundChangelog.Count);
+        Assert.StartsWith("1.1.0 — additive (MOD-0178-FU01 DL-2", outboundChangelog[1], StringComparison.Ordinal);
     }
 
     [Fact]
@@ -102,6 +141,24 @@ public sealed class WmsBundleContractTests
         Assert.Equal("FROZEN", fixture["info"]!["x-status"]!.GetValue<string>());
     }
 
+    [Fact]
+    public void The_v1_2_fixture_is_the_1_2_0_file_byte_for_byte()
+    {
+        Assert.Equal(FrozenV12Sha256, Sha256(FixtureV12Path));
+        var fixture = Load(FixtureV12Path);
+        Assert.Equal("1.2.0", fixture["info"]!["version"]!.GetValue<string>());
+        Assert.Equal("FROZEN", fixture["info"]!["x-status"]!.GetValue<string>());
+    }
+
+    [Fact]
+    public void The_warehouse_outbound_v1_0_fixture_is_the_1_0_0_file_byte_for_byte()
+    {
+        Assert.Equal(FrozenOutboundV10Sha256, Sha256(OutboundFixtureV10Path));
+        var fixture = Load(OutboundFixtureV10Path);
+        Assert.Equal("1.0.0", fixture["info"]!["version"]!.GetValue<string>());
+        Assert.Equal("FROZEN", fixture["info"]!["x-status"]!.GetValue<string>());
+    }
+
     /// <summary>
     /// AC-60 / Q-06 "uyum testi": the outbound part of WMS-BUNDLE 1.0.0 is WAREHOUSE-OUTBOUND 1.0.0 path-for-path (every method, parameter, response,
     /// status code, example) and schema-for-schema (every property, type, enum value, required list) — compared as data.
@@ -109,7 +166,7 @@ public sealed class WmsBundleContractTests
     [Fact]
     public void The_1_0_0_outbound_part_equals_WAREHOUSE_OUTBOUND_1_0_0()
     {
-        var outbound = Outbound;
+        var outbound = Load(OutboundFixtureV10Path);
         var wms = Load(FixtureV10Path);
         Assert.Equal("1.0.0", outbound["info"]!["version"]!.GetValue<string>());
         Assert.Equal(["/outbound-shipments", "/outbound-shipments/{outboundId}"], outbound["paths"]!.AsObject().Select(p => p.Key).ToArray());
@@ -126,7 +183,8 @@ public sealed class WmsBundleContractTests
     }
 
     /// <summary>
-    /// The current file's outbound part: WAREHOUSE-OUTBOUND 1.0.0 + exactly the proposal §2.3 optional members (none of them required;
+    /// The current file's outbound part: the current WAREHOUSE-OUTBOUND (1.1.0 — 1.0.0 + the FU01 superset members, present and optional in both
+    /// files) + exactly the proposal §2.3 optional members (none of them required;
     /// <c>Package</c> and <c>SkuLevel</c> untouched — <c>contents</c> / <c>Item</c> are "next contract version"), the event's correlationId a UUID,
     /// the list example's outboundId a UUID, and the S2 methods (POST on the list path, PUT on the detail path). Any other changed path,
     /// parameter, property, type, enum value, required list or status code turns this red.
@@ -150,6 +208,13 @@ public sealed class WmsBundleContractTests
             }
 
             Assert.True(JsonNode.DeepEquals(item, mine), $"path {path} differs from WAREHOUSE-OUTBOUND 1.0.0 beyond the 1.1.0 additions");
+        }
+
+        foreach (var (schema, members) in Fu01Superset)
+        foreach (var file in new[] { outbound, wms })
+        {
+            Assert.All(members, m => Assert.True(file["components"]!["schemas"]![schema]!["properties"]!.AsObject().ContainsKey(m), $"{schema}.{m} (FU01) missing"));
+            Assert.All(members, m => Assert.DoesNotContain(m, file["components"]!["schemas"]![schema]!["required"]!.AsArray().Select(r => r!.GetValue<string>())));
         }
 
         var schemas = (JsonObject)wms["components"]!["schemas"]!.DeepClone();
@@ -201,7 +266,7 @@ public sealed class WmsBundleContractTests
     public void The_1_2_0_change_is_additive_over_1_1_0()
     {
         var before = Load(FixtureV11Path);
-        var after = Current;
+        var after = Load(FixtureV12Path);
         var allowed = new Dictionary<string, string>(StringComparer.Ordinal) { ["$.info.version"] = "1.2.0" };
         var growing = new HashSet<string>(StringComparer.Ordinal) { "$.paths./pick-tasks.get.parameters" };
         var problems = new List<string>();
@@ -229,6 +294,95 @@ public sealed class WmsBundleContractTests
         Assert.Contains("waveSequence", parameters.Single(p => p!["name"]?.GetValue<string>() == "orderBy")!["schema"]!["enum"]!.AsArray()
             .Select(v => v!.GetValue<string>()));
     }
+
+    /// <summary>
+    /// 1.3.0 (MOD-0178-FU01 DL-2, pack §4.1a / §8.7, AC-21 / AC-23) is additive over the 1.2.0 fixture under the same rules. Named changes:
+    /// info.version, info.x-superset-of (WAREHOUSE-OUTBOUND 1.1.0) and one more x-changelog entry. The new members are there, optional and never
+    /// required; a stored customerRef is a lower-case GUID; the three codes are appended to the create / update x-error-codes; the update gains
+    /// 422 and 503; preview gets no customer code (it never calls CRM).
+    /// </summary>
+    [Fact]
+    public void The_1_3_0_change_is_additive_over_1_2_0()
+    {
+        var before = Load(FixtureV12Path);
+        var after = Current;
+        var allowed = new Dictionary<string, string>(StringComparer.Ordinal)
+        {
+            ["$.info.version"] = "1.3.0",
+            ["$.info.x-superset-of"] = "warehouse-outbound.openapi.yaml 1.1.0"
+        };
+        var problems = new List<string>();
+        Compare(before, after, "$", allowed, problems);
+        Assert.True(problems.Count == 0, string.Join("\n", problems));
+        Assert.Equal(1, after["info"]!["x-changelog"]!.AsArray().Count - before["info"]!["x-changelog"]!.AsArray().Count);
+
+        var schemas = after["components"]!["schemas"]!;
+        foreach (var (schema, members) in new (string, string[])[]
+                 {
+                     ("CreateOutboundShipmentRequest", ["customerRef", "customerAddressId"]),
+                     ("PreviewOutboundAllocationRequest", ["customerRef", "customerAddressId"]),
+                     ("UpdateOutboundShipmentRequest", ["customerRef", "customerAddressId", "removeCustomerRef"]),
+                     ("OutboundShipmentView", ["customerRef", "customerAddressId"]),
+                     ("OutboundShipment", ["customerRef", "customerAddressId"]),
+                     ("ShipToAddressInput", ["countryName", "cityRef", "district", "districtRef"]),
+                     ("ShipToAddress", ["countryName", "cityRef", "district", "districtRef"]),
+                     ("Address", ["countryName", "cityRef", "district", "districtRef"])
+                 })
+        {
+            var properties = schemas[schema]!["properties"]!.AsObject();
+            Assert.All(members, m => Assert.True(properties.ContainsKey(m), $"{schema}.{m} (1.3.0) missing"));
+            Assert.All(members, m => Assert.DoesNotContain(m, schemas[schema]!["required"]!.AsArray().Select(r => r!.GetValue<string>())));
+        }
+
+        Assert.Equal("boolean", schemas["UpdateOutboundShipmentRequest"]!["properties"]!["removeCustomerRef"]!["type"]!.GetValue<string>());
+        Assert.Empty(ContractSchemas.ValidateWms("CustomerRefValue", "\"3c9a1f2e-7b4d-4e61-9a2c-5d8e0f1a2b3c\""));
+        Assert.NotEmpty(ContractSchemas.ValidateWms("CustomerRefValue", "\"3C9A1F2E-7B4D-4E61-9A2C-5D8E0F1A2B3C\""));
+        Assert.Empty(ContractSchemas.ValidateWms("CustomerRefInput", "\"3C9A1F2E-7B4D-4E61-9A2C-5D8E0F1A2B3C\""));
+        Assert.NotEmpty(ContractSchemas.ValidateWms("CustomerAddressIdValue", "\"\""));
+        Assert.NotEmpty(ContractSchemas.ValidateWms("CustomerAddressIdValue", $"\"{new string('a', 101)}\""));
+
+        var catalogue = after["components"]!["x-error-codes"]!.AsObject();
+        Assert.Equal(["422", "422", "503"], CustomerCodes.Select(c => catalogue[c]!["status"]!.GetValue<string>()).ToArray());
+        AssertListed(CustomerCodes, "createOutboundShipment", "updateOutboundShipment");
+        var preview = Operation(after, "previewOutboundAllocation");
+        Assert.All(CustomerCodes, c => Assert.DoesNotContain(c, preview["x-error-codes"]!.AsArray().Select(v => v!.GetValue<string>())));
+        var update = Operation(after, "updateOutboundShipment");
+        foreach (var status in new[] { "422", "503" })
+            Assert.Equal("#/components/responses/WmsError", update["responses"]![status]!["$ref"]!.GetValue<string>());
+        var create = Operation(after, "createOutboundShipment")["x-error-codes"]!.AsArray().Select(v => v!.GetValue<string>()).ToArray();
+        Assert.Equal(CustomerCodes, create[^3..]);
+    }
+
+    /// <summary>
+    /// WAREHOUSE-OUTBOUND 1.1.0 (the same CT step, superset rule) is additive over its 1.0.0 fixture: only info.version changes (and an
+    /// x-changelog appears); OutboundShipment and Address gain exactly the FU01 superset members, optional; paths and the event are untouched.
+    /// </summary>
+    [Fact]
+    public void WAREHOUSE_OUTBOUND_1_1_0_is_additive_over_1_0_0_with_the_FU01_members_only()
+    {
+        var before = Load(OutboundFixtureV10Path);
+        var after = Outbound;
+        var problems = new List<string>();
+        Compare(before, after, "$", new Dictionary<string, string>(StringComparer.Ordinal) { ["$.info.version"] = "1.1.0" }, problems);
+        Assert.True(problems.Count == 0, string.Join("\n", problems));
+        Assert.True(JsonNode.DeepEquals(before["paths"], after["paths"]), "WAREHOUSE-OUTBOUND paths changed");
+        var oldSchemas = before["components"]!["schemas"]!.AsObject();
+        var newSchemas = (JsonObject)after["components"]!["schemas"]!.DeepClone();
+        Assert.Equal(oldSchemas.Select(s => s.Key).ToArray(), newSchemas.Select(s => s.Key).ToArray());
+        foreach (var (schema, members) in Fu01Superset)
+        {
+            var properties = newSchemas[schema]!["properties"]!.AsObject();
+            Assert.All(members, m => Assert.True(properties.ContainsKey(m), $"{schema}.{m} (WAREHOUSE-OUTBOUND 1.1.0) missing"));
+            foreach (var m in members) properties.Remove(m);
+        }
+
+        foreach (var (name, schema) in oldSchemas)
+            Assert.True(JsonNode.DeepEquals(schema, newSchemas[name]), $"schema {name} differs from WAREHOUSE-OUTBOUND 1.0.0 beyond the FU01 members");
+    }
+
+    private static JsonObject Operation(JsonObject file, string operationId)
+        => file["paths"]!.AsObject().SelectMany(p => p.Value!.AsObject().Select(o => o.Value)).OfType<JsonObject>()
+            .Single(op => op["operationId"]?.GetValue<string>() == operationId);
 
     private static readonly HashSet<string> Constraints = new(StringComparer.Ordinal)
     {
@@ -383,10 +537,16 @@ public sealed class WmsBundleContractTests
         var catalogue = Current["components"]!["x-error-codes"]!.AsObject().Select(c => c.Key).Where(k => !k.StartsWith("reused", StringComparison.Ordinal)).ToHashSet(StringComparer.Ordinal);
         string[] written = [.. WarehouseErrorCodes.All, WarehouseErrorCodes.AssigneeDirectoryUnavailable];
         Assert.All(catalogue, code => Assert.Contains(code, written));
-        // MOD-0178-FU01 DL-2 (AC-23): the three customer codes are written before the CT contract step lists them — exactly those, no other gap
-        Assert.Equal(WmsContractPendingDl2.Codes.Order(StringComparer.Ordinal), written.Except(catalogue).Order(StringComparer.Ordinal));
+        Assert.Empty(written.Except(catalogue));
         AssertListed(WarehouseErrorCodes.PackageNotFound, "updatePackage", "closePackage");
+        // MOD-0178-FU01 DL-2 (AC-23, WMS-BUNDLE 1.3.0): the three customer codes on create and update
+        AssertListed(CustomerCodes, "createOutboundShipment", "updateOutboundShipment");
         AssertListed(WarehouseErrorCodes.AssigneeDirectoryUnavailable, "createPutawayTask", "updatePutawayTask", "bulkAssignPutawayTasks", "bulkAssignPickTasks");
+    }
+
+    private static void AssertListed(string[] codes, params string[] operationIds)
+    {
+        foreach (var code in codes) AssertListed(code, operationIds);
     }
 
     private static void AssertListed(string code, params string[] operationIds)

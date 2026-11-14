@@ -12,16 +12,15 @@ namespace Diten.Web.Tests.Warehouse;
 /// MOD-0178-FU01 DL-2 (WP-0178-FU01-DL2 §1 / §4, pack §5 "DL-2" Web line) — the Web proxy only passes the CRM link through (no picker — DL-3):
 /// <c>customerRef</c> / <c>customerAddressId</c> on create and preview, <c>customerRef</c> + <c>customerAddressId</c> or <c>removeCustomerRef</c>
 /// on edit, built by the PRODUCTION builders (<see cref="OutboundShipmentsController.CreateBody"/>, <see cref="OutboundShipmentsController.EditBody"/>)
-/// and serialized as the Gateway call does (<see cref="InventoryGatewayClient.Json"/>). The frozen WMS-BUNDLE does not name these members yet (the
-/// CT contract step writes them, AC-21): each body is checked against the frozen request schema with exactly <see cref="Pending"/> taken out, and
-/// <see cref="The_contract_does_not_name_the_pending_request_members_yet"/> turns red the day it does — then the list goes.
+/// and serialized as the Gateway call does (<see cref="InventoryGatewayClient.Json"/>). Each body is checked, as it is, against the frozen
+/// WMS-BUNDLE 1.3.0 request schema that defines these members (the CT contract step, AC-21).
 /// </summary>
 public sealed class OutboundCustomerRefBodyTests
 {
     private static readonly WebContractSchemas.ContractFile Wms = new("wms-bundle.openapi.yaml", _ => new Dictionary<string, JsonNode>());
 
-    /// <summary>The DL-2 request members the CT step has not published yet.</summary>
-    private static readonly string[] Pending = ["customerRef", "customerAddressId", "removeCustomerRef"];
+    /// <summary>The DL-2 request members (WMS-BUNDLE 1.3.0).</summary>
+    private static readonly string[] LinkMembers = ["customerRef", "customerAddressId", "removeCustomerRef"];
 
     private const string Account = "3c9a1f2e-7b4d-4e61-9a2c-5d8e0f1a2b3c";
 
@@ -38,15 +37,9 @@ public sealed class OutboundCustomerRefBodyTests
 
     private static JsonObject Wire(Dictionary<string, object?> body) => JsonNode.Parse(JsonSerializer.Serialize(body, InventoryGatewayClient.Json))!.AsObject();
 
-    private static void AssertFrozenValidWithoutPending(string schema, JsonObject wire)
+    private static void AssertFrozenValid(string schema, JsonObject wire)
     {
-        var stripped = JsonNode.Parse(wire.ToJsonString())!.AsObject();
-        foreach (var member in Pending)
-        {
-            if (stripped[member] is JsonValue v && (v.TryGetValue<string>(out _) || v.TryGetValue<bool>(out _))) stripped.Remove(member);
-        }
-
-        var errors = Wms.Validate(schema, stripped.ToJsonString());
+        var errors = Wms.Validate(schema, wire.ToJsonString());
         Assert.True(errors.Count == 0, $"{schema}: {string.Join("; ", errors)}\n{wire.ToJsonString()}");
     }
 
@@ -59,19 +52,19 @@ public sealed class OutboundCustomerRefBodyTests
         var wire = Wire(create);
         Assert.Equal(Account, wire["customerRef"]!.GetValue<string>());
         Assert.Equal("primary", wire["customerAddressId"]!.GetValue<string>());
-        AssertFrozenValidWithoutPending("CreateOutboundShipmentRequest", wire);
+        AssertFrozenValid("CreateOutboundShipmentRequest", wire);
 
         var preview = Wire(OutboundShipmentsController.CreateBody(Model(Account), requireShipTo: false)!);
         Assert.Equal(Account, preview["customerRef"]!.GetValue<string>());
         Assert.False(preview.ContainsKey("customerAddressId"));
-        AssertFrozenValidWithoutPending("PreviewOutboundAllocationRequest", preview);
+        AssertFrozenValid("PreviewOutboundAllocationRequest", preview);
     }
 
     [Fact]
     public void A_hand_entered_recipient_sends_no_link_member_at_all()
     {
         var wire = Wire(OutboundShipmentsController.CreateBody(Model(" ", ""), requireShipTo: true)!);
-        Assert.All(Pending, m => Assert.False(wire.ContainsKey(m), m));
+        Assert.All(LinkMembers, m => Assert.False(wire.ContainsKey(m), m));
     }
 
     [Theory]
@@ -95,11 +88,13 @@ public sealed class OutboundCustomerRefBodyTests
         Assert.Equal(Account, linkWire["customerRef"]!.GetValue<string>());
         Assert.Equal("branch-2", linkWire["customerAddressId"]!.GetValue<string>());
         linkWire["idempotencyKey"] = "6f1c2a8e-1b7d-4c55-9a43-0d6b8f1e2c3a";
-        AssertFrozenValidWithoutPending("UpdateOutboundShipmentRequest", linkWire);
+        AssertFrozenValid("UpdateOutboundShipmentRequest", linkWire);
 
         var remove = Wire(Edit("""{"removeCustomerRef":true}""")!);
         Assert.True(remove["removeCustomerRef"]!.GetValue<bool>());
         Assert.Single(remove);
+        remove["idempotencyKey"] = "6f1c2a8e-1b7d-4c55-9a43-0d6b8f1e2c3a";
+        AssertFrozenValid("UpdateOutboundShipmentRequest", remove);
 
         Assert.Null(Edit($$"""{"customerRef":"{{Account}}","removeCustomerRef":true}"""));
         Assert.Null(Edit("""{"customerAddressId":"primary"}"""));
@@ -107,29 +102,48 @@ public sealed class OutboundCustomerRefBodyTests
         Assert.Null(Edit("""{"customerRef":null}"""));
     }
 
-    /// <summary>The tripwire of <see cref="Pending"/> (same rule as the service suite's <c>WmsContractPendingDl2</c>).</summary>
+    /// <summary>
+    /// WMS-BUNDLE 1.3.0 (AC-21) names the link members on the request schemas: a body valid but for one member is accepted with a well-formed
+    /// value and refused with JSON null (rule 4), a wrong type or an empty / over-long address id — so the full-body checks above are not vacuous.
+    /// </summary>
     [Fact]
-    public void The_contract_does_not_name_the_pending_request_members_yet()
+    public void The_contract_names_the_link_members_and_refuses_null()
     {
-        // a body that is valid but for ONE pending member is refused by the frozen schema today (so the strip above is not vacuous); the day the
-        // CT step adds the member, the schema accepts it and this test turns red
         var create = OutboundShipmentsController.CreateBody(Model(), requireShipTo: true)!;
         create["idempotencyKey"] = "6f1c2a8e-1b7d-4c55-9a43-0d6b8f1e2c3a";
-        Assert.Empty(Wms.Validate("CreateOutboundShipmentRequest", Wire(create).ToJsonString()));
-        foreach (var (member, value) in new (string, JsonNode)[] { ("customerRef", JsonValue.Create(Account)), ("customerAddressId", JsonValue.Create("primary")) })
-        {
-            var wire = Wire(create);
-            wire[member] = value;
-            Assert.True(Wms.Validate("CreateOutboundShipmentRequest", wire.ToJsonString()).Count > 0, $"the frozen create schema names '{member}' now");
-        }
-
         var update = new JsonObject { ["idempotencyKey"] = "6f1c2a8e-1b7d-4c55-9a43-0d6b8f1e2c3a", ["note"] = "x" };
+        Assert.Empty(Wms.Validate("CreateOutboundShipmentRequest", Wire(create).ToJsonString()));
         Assert.Empty(Wms.Validate("UpdateOutboundShipmentRequest", update.ToJsonString()));
-        foreach (var member in Pending)
+
+        var cases = new (string Schema, string Member, JsonNode Good, JsonNode?[] Bad)[]
         {
-            var wire = JsonNode.Parse(update.ToJsonString())!.AsObject();
-            wire[member] = member == "removeCustomerRef" ? JsonValue.Create(true) : JsonValue.Create(Account);
-            Assert.True(Wms.Validate("UpdateOutboundShipmentRequest", wire.ToJsonString()).Count > 0, $"the frozen update schema names '{member}' now");
+            ("CreateOutboundShipmentRequest", "customerRef", JsonValue.Create(Account), [null, JsonValue.Create("not-a-uuid"), JsonValue.Create(1)]),
+            ("CreateOutboundShipmentRequest", "customerAddressId", JsonValue.Create("primary"), [null, JsonValue.Create(""), JsonValue.Create(new string('a', 101))]),
+            ("PreviewOutboundAllocationRequest", "customerRef", JsonValue.Create(Account), [null, JsonValue.Create("not-a-uuid")]),
+            ("PreviewOutboundAllocationRequest", "customerAddressId", JsonValue.Create("primary"), [null]),
+            ("UpdateOutboundShipmentRequest", "customerRef", JsonValue.Create(Account), [null, JsonValue.Create("not-a-uuid")]),
+            ("UpdateOutboundShipmentRequest", "customerAddressId", JsonValue.Create("branch-2"), [null, JsonValue.Create("")]),
+            ("UpdateOutboundShipmentRequest", "removeCustomerRef", JsonValue.Create(true), [null, JsonValue.Create("true")])
+        };
+        foreach (var (schema, member, good, bad) in cases)
+        {
+            JsonObject Body()
+            {
+                if (schema == "UpdateOutboundShipmentRequest") return JsonNode.Parse(update.ToJsonString())!.AsObject();
+                var body = Wire(create);
+                if (schema == "PreviewOutboundAllocationRequest") body.Remove("idempotencyKey");
+                return body;
+            }
+
+            var ok = Body();
+            ok[member] = good.DeepClone();
+            Assert.True(Wms.Validate(schema, ok.ToJsonString()).Count == 0, $"{schema}.{member} = {good.ToJsonString()} refused");
+            foreach (var value in bad)
+            {
+                var wire = Body();
+                wire[member] = value?.DeepClone();
+                Assert.True(Wms.Validate(schema, wire.ToJsonString()).Count > 0, $"{schema}.{member} = {value?.ToJsonString() ?? "null"} accepted");
+            }
         }
     }
 }

@@ -9,12 +9,25 @@ info:
     event'i. POD/dispatch geri-akışı MVP-6'nın KENDİ Shipment contract'ının event'idir
     (bu contract'ta değil). Producer (MVP-5) bu frozen sözleşmeye UYARAK implemente
     eder; genişletme yalnız additive (K16). Tenant+LegalEntity scoped, read-only.
-  version: 1.0.0
+
+    1.1.0 (MOD-0178-FU01 DL-2, additive — pack execution/domains/supply-chain-execution/module-packs/MOD-0178-FU01-outbound-form-v2.md §4.1a,
+    §8.7, AC-21; the CT single-writer step together with WMS-BUNDLE 1.3.0, superset rule). OutboundShipment gains the optional customerRef
+    (MOD-0149 CRM Account.Id, lower-case "D" GUID — SHIPMENT-BUNDLE 3.5.0 customerRef, the same name and meaning, so the MVP-6 mapping needs no
+    conversion) and customerAddressId (the CRM ship-to addressId the shipTo copy was taken from); Address gains the optional countryName,
+    cityRef, district, districtRef (display names at save time / CRM codes; personal data like the other shipTo members). They are written
+    only when set — never JSON null — so a hand-entered outbound's answer is byte-equal to 1.0.0. OutboundShipmentReadyEvent, the paths, the
+    parameters, the required lists and every 1.0.0 member are unchanged. Numbered in freeze order (CT decision 2026-11-14): the MVP-6 Item
+    step of the MOD-0178 parent pack, once planned as 1.1.0 here, becomes 1.2.0. MVP-6 (MOD-0183, Natig — XMC-001, pack Q-6): written with
+    the pack default (accepted; customerRef / customerAddressId are identifiers, the address members personal data); MVP-6's answer is open.
+  version: 1.1.0
   x-status: FROZEN
   x-owner: MOD-0178
   x-authored-by: control-tower
   x-front-loaded-for: MOD-0183
   x-consumes: [PRODUCT-MASTER, LOCATION]
+  x-changelog:
+    - "1.0.0 — CT front-loaded freeze for MOD-0183 (the two GETs, OutboundShipment, OutboundShipmentReadyEvent)."
+    - "1.1.0 — additive (MOD-0178-FU01 DL-2, pack §4.1a / §8.7, AC-21; together with WMS-BUNDLE 1.3.0): OutboundShipment + customerRef (lower-case D GUID, MOD-0149 Account.Id = SHIPMENT-BUNDLE 3.5.0 customerRef), customerAddressId (1-100); Address + countryName (<= 200), cityRef (<= 100), district (<= 200), districtRef (<= 100) — all optional, written only when set, never null. Freeze-order numbering: the MVP-6 Item step becomes 1.2.0. Q-6 (MVP-6) pack default applied, answer open. No existing path, parameter, property, type, required list, status code or enum value of 1.0.0 changed or was removed; OutboundShipmentReadyEvent unchanged."
 servers: [{ url: /api/warehouse }]
 security: [{ bearerAuth: [] }]
 paths:
@@ -83,6 +96,10 @@ components:
         postalCode: { type: string, nullable: true }
         line1: { type: string, nullable: true }
         line2: { type: string, nullable: true }
+        countryName: { type: string, maxLength: 200, description: "WAREHOUSE-OUTBOUND 1.1.0 (MOD-0178-FU01 §4.1a) — the country's display name at save time; written only when set, never null" }
+        cityRef: { type: string, maxLength: 100, description: "WAREHOUSE-OUTBOUND 1.1.0 — the CRM CityRef code (a CRM-chosen recipient only); written only when set, never null" }
+        district: { type: string, maxLength: 200, description: "WAREHOUSE-OUTBOUND 1.1.0 — the district's display name at save time; written only when set, never null" }
+        districtRef: { type: string, maxLength: 100, description: "WAREHOUSE-OUTBOUND 1.1.0 — the CRM DistrictRef code (a CRM-chosen recipient only); written only when set, never null" }
     OutboundLine:
       type: object
       required: [itemId, skuId, skuLevel, quantity, uomId]
@@ -115,6 +132,8 @@ components:
         packages: { type: array, items: { $ref: '#/components/schemas/Package' }, nullable: true }
         readyAt: { type: string, format: date-time, nullable: true }
         contractVersion: { type: string }
+        customerRef: { type: string, format: uuid, pattern: '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$', description: "WAREHOUSE-OUTBOUND 1.1.0 (MOD-0178-FU01) — the CRM customer (MOD-0149 Account.Id; SHIPMENT-BUNDLE 3.5.0 customerRef, same name and meaning), lower-case; absent for a hand-entered recipient, never null" }
+        customerAddressId: { type: string, minLength: 1, maxLength: 100, description: "WAREHOUSE-OUTBOUND 1.1.0 — the CRM ship-to addressId the shipTo copy was taken from; only with customerRef, never null" }
     OutboundShipmentReadyEvent:
       description: "Event — MOD-0183 Shipment dinler; status=ReadyToShip'e geçince yayınlanır. correlationId shipment lifecycle boyunca taşınır."
       type: object

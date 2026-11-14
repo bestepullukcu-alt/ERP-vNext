@@ -8,7 +8,7 @@ namespace Diten.InventoryService.Tests.Warehouse;
 /// <summary>
 /// MOD-0178-FU01 DL-2 AC-14 … AC-22 (pack §8.5) through the REAL outbound API: the PRODUCTION <c>WarehouseCustomerDirectory</c> calls a fake
 /// CRM-ACCOUNT-LOOKUP U-1 (<see cref="FakeCrmLookup"/>) with the caller's forwarded token; every answer is checked against the frozen WMS-BUNDLE
-/// (the DL-2 members the CT step has not published yet taken out — <see cref="WmsContractPendingDl2"/>).
+/// 1.3.0 as it is (the CT contract step, AC-21, defines the DL-2 members — nothing is taken out).
 /// </summary>
 public sealed class OutboundCustomerRefTests : IClassFixture<CustomerWarehouseApiFactory>
 {
@@ -17,6 +17,11 @@ public sealed class OutboundCustomerRefTests : IClassFixture<CustomerWarehouseAp
     public OutboundCustomerRefTests(CustomerWarehouseApiFactory factory) => _factory = factory;
 
     private FakeCrmLookup Crm => _factory.Crm;
+
+    /// <summary>The DL-2 members of an outbound object and of its <c>shipTo</c> (WMS-BUNDLE 1.3.0 / WAREHOUSE-OUTBOUND 1.1.0).</summary>
+    private static readonly string[] OutboundMembers = ["customerRef", "customerAddressId"];
+
+    private static readonly string[] AddressMembers = ["countryName", "cityRef", "district", "districtRef"];
 
     private async Task<OutboundScenario> StockedAsync()
     {
@@ -122,13 +127,13 @@ public sealed class OutboundCustomerRefTests : IClassFixture<CustomerWarehouseAp
 
         var manualFrozen = await f.FrozenTextAsync(manual);
         var manualView = await Expect(s.ViewAsync(manual), 200);
-        foreach (var member in WmsContractPendingDl2.OutboundMembers)
+        foreach (var member in OutboundMembers)
         {
             Assert.DoesNotContain($"\"{member}\"", manualFrozen, StringComparison.Ordinal);
             Assert.False(manualView.TryGetProperty(member, out _), member);
         }
 
-        foreach (var member in WmsContractPendingDl2.AddressMembers)
+        foreach (var member in AddressMembers)
         {
             Assert.DoesNotContain($"\"{member}\"", manualFrozen, StringComparison.Ordinal);
             Assert.False(manualView.GetProperty("shipTo").TryGetProperty(member, out _), member);

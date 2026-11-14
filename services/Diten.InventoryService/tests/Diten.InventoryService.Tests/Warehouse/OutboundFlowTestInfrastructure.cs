@@ -183,11 +183,11 @@ public sealed class SeamedOutboundRepository(OutboundShipmentRepository inner, A
     }
 }
 
-// ── the frozen WAREHOUSE-OUTBOUND 1.0.0 schema, derived from the PRODUCTION contract file (Çekirdek 10) ──────────────────────────────
+// ── the frozen WAREHOUSE-OUTBOUND schema (1.1.0 since the MOD-0178-FU01 CT step), derived from the PRODUCTION contract file (Çekirdek 10) ──────────────────────────────
 
 /// <summary>
 /// AC-30 / AC-33 (v): the rules MVP-6's <c>FrozenReadSchema</c> applies, derived member by member from
-/// <c>docs/analysis/contracts/warehouse-outbound.openapi.yaml</c> (the frozen 1.0.0 file — not a copy): every <c>required</c> member present, NO JSON
+/// <c>docs/analysis/contracts/warehouse-outbound.openapi.yaml</c> (the frozen file — not a copy): every <c>required</c> member present, NO JSON
 /// null anywhere (OAS 3.1 <c>nullable</c> does not permit null — GAP-0183-03), the declared types, every <c>format: uuid</c> a canonical "D" UUID,
 /// <c>date-time</c> an RFC 3339 instant, enums (<c>SkuLevel</c> three values, <c>OutboundStatus</c> six) from the file, <c>Decimal</c> by its
 /// pattern. Members the file does not name are tolerated (MVP-6 tolerates the WMS draft §2.3 additive members).
@@ -196,8 +196,9 @@ public static class FrozenOutboundSchema
 {
     public static readonly string FilePath = Path.Combine(RepoPaths.Root, "docs", "analysis", "contracts", "warehouse-outbound.openapi.yaml");
 
-    /// <summary>The frozen file's SHA-256 (git blob of HEAD, LF) — AC-30 "byte-eşit (AC-18)".</summary>
-    public const string Sha256 = "2389ce2064570812b8f7efda249af0c1d261f21841443bd88414eda8fb72ba6c";
+    /// <summary>The frozen file's SHA-256 (LF) — AC-30 "byte-eşit (AC-18)". 1.0.0 was 2389ce20…72ba6c (kept as the fixture
+    /// <c>Contract/Fixtures/warehouse-outbound-v1.0.0.openapi.yaml</c>); 1.1.0 = the MOD-0178-FU01 DL-2 CT step (additive, AC-21).</summary>
+    public const string Sha256 = "486d90330be270ec67ebd2e0a3cfdcd3805686ff23ebb9729ccf14e45fc149a8";
 
     private static readonly Lazy<YamlMappingNode> Schemas = new(() =>
     {

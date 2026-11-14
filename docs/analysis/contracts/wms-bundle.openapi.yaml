@@ -81,18 +81,47 @@ info:
     1.1.0) is the NEXT additive version of this file (the pack text is aligned in its next revision). (2) The K-4 members (shelf / product
     code on tasks, decisions 2026-11-13) and the MOD-0178-FU01 DL-2 customerRef members are not in this version; each comes with its own
     version.
-  version: 1.2.0
+
+    1.3.0 (MOD-0178-FU01 DL-2 customerRef, additive — pack execution/domains/supply-chain-execution/module-packs/MOD-0178-FU01-outbound-form-v2.md
+    §4.1a, §8.5, §8.7, AC-21 / AC-23; the CT single-writer step after the DL-2 code, commits 9922f2b8f + 321b9a40d). An outbound may carry the
+    CRM customer it was chosen from: customerRef = MOD-0149 CRM Account.Id (SHIPMENT-BUNDLE 3.5.0 customerRef — same name and meaning; any letter
+    case accepted on input, stored and answered as the lower-case "D" GUID) and customerAddressId = the CRM ship-to addressId the shipTo copy was
+    taken from (1-100, only together with customerRef, not checked against CRM). The shipTo stays the user's saved COPY (D-2, Q-3); it gains the
+    code / name members countryName, cityRef, district, districtRef (pack §4.1a — names in the user's language at save time; codes only for a
+    CRM-chosen recipient; personal data like the other shipTo members). Create checks customerRef with CRM-ACCOUNT-LOOKUP U-1 (contract §5
+    classification; decision isBillable) after the key replay and before the allocation; preview accepts the members and never calls CRM; update
+    runs its local checks (404 / 409 / If-Match) first, does not ask CRM again for an unchanged customerRef (any case), replaces the pair when
+    customerRef is sent (an absent customerAddressId clears the stored one) and removes both with removeCustomerRef: true (with customerRef ->
+    400; false = no change; JSON null is never a removal — rule 4). A refusal writes nothing. Three codes: WMS_CUSTOMER_NOT_FOUND 422 (U-1 404:
+    unknown, deleted or another tenant's account), WMS_CUSTOMER_NOT_ACTIVE 422 (consistent U-1 200 with isBillable = false),
+    WMS_CUSTOMER_DIRECTORY_UNAVAILABLE 503 (invalid / contradictory U-1 body, 400 / 401 / 403 / 5xx, timeout, unreachable — there is no
+    *_FORBIDDEN code, pack r3 F-2). Added, all optional and ABSENT when not set (rule 4 — never null): CreateOutboundShipmentRequest /
+    PreviewOutboundAllocationRequest customerRef, customerAddressId; UpdateOutboundShipmentRequest customerRef, customerAddressId,
+    removeCustomerRef; OutboundShipmentView and the superset OutboundShipment customerRef, customerAddressId; ShipToAddressInput, ShipToAddress
+    and the superset Address countryName, cityRef, district, districtRef; createOutboundShipment / updateOutboundShipment x-error-codes + the
+    three codes (appended); updateOutboundShipment responses + 422 and 503 (WmsError); the catalogue + the three codes. The superset members are
+    WAREHOUSE-OUTBOUND 1.1.0 (the same CT step; superset rule: the two files together). OutboundShipmentReadyEvent is unchanged. Nothing of
+    1.2.0 changed: no path, parameter, property, type, required list, status code or enum value was altered or removed; a hand-entered outbound's
+    answers are byte-equal to 1.2.0.
+
+    CT DECISIONS AT THE 1.3.0 STEP (2026-11-14). (1) Version order: versions are numbered in the order they are frozen — 1.2.0 = the wave
+    members, 1.3.0 = customerRef; the MVP-6 "Item step" of the MOD-0178 parent pack (Item contracts) becomes the next additive version after
+    this one (WMS-BUNDLE 1.4.0 + WAREHOUSE-OUTBOUND 1.2.0), the pack texts are aligned in their next revisions. (2) WAREHOUSE-OUTBOUND 1.1.0
+    is written with the pack default of Q-6 (MVP-6 accepts; customerRef / customerAddressId are identifiers, the four address members personal
+    data like shipTo); MVP-6's own answer (Natig, XMC-001) is open and changes nothing of the wire shape.
+  version: 1.3.0
   x-status: FROZEN
   x-owner: MOD-0178
   x-owner-service: Diten.InventoryService
   x-authored-by: control-tower
   x-source-proposal: docs/analysis/contracts/drafts/wms-bundle-v1-proposal.md
-  x-superset-of: warehouse-outbound.openapi.yaml 1.0.0
+  x-superset-of: warehouse-outbound.openapi.yaml 1.1.0
   x-consumes: [INVENTORY-BUNDLE, LOCATION, TRACE-BUNDLE, QUARANTINE-BUNDLE, FEFO-BUNDLE, RECALL-BUNDLE, PRODUCT-MASTER]
   x-changelog:
     - "1.0.0 — CT freeze of S1 (MOD-0178 pack §19.7, AC-60): proposal §1 rules, §2 WAREHOUSE-OUTBOUND 1.0.0 paths and schemas unchanged, §3 S1 schemas, §4 S1 operations, §5 S1 error codes, §6.1 state machine. No S1 event is published (pack §8.9; WarehouseTaskCompleted is internal, not a contract). Additions over the proposal: TaskConfirmation.error.reason, BulkAssignResult.contractVersion, BulkDeleteLocationRolesResult.contractVersion."
     - "1.1.0 — additive (MOD-0178 S2 DL-4 / DL-5 + S3 DL-7, CT single-writer step): proposal §2.3 optional members on OutboundShipment (outboundNumber, legalEntityId), OutboundLine (lotId, fromWarehouseId, fromLocationId, stockStatus, reservationId, fefoBypassReason) and OutboundShipmentReadyEvent (eventId, tenantId, legalEntityId, outboundNumber; correlationId a UUID); the frozen list example's outboundId is a UUID (proposal §2 note); §11 S2 operations (outbound create / preview / search / view / update / cancel / release / sync-dispatch / events, packages, pick tasks), §9 S3 reads (GET /exceptions, /activity, /integration/status) with their schemas; WarehouseTaskKind + Pick; WarehouseTask + outbound / allocSeq / reservationId (pick reads); the task number and postingKey patterns admit the pick kind (PCK / wms:pck); §5 S2 error codes; §6.2 state machine. Named exception to rule 4: WarehouseExceptionDetails.stagingDifference / differenceDeferredBy may be null (pack §8.23). No existing path, parameter, property, type, required list, status code or enum value of 1.0.0 changed or was removed."
     - "1.2.0 — additive (MOD-0180 Wave Planning pack r11 §5.1 X-8 / X-7, decision CT-1; CT single-writer step before MOD-0180 DL-2): new schemas WaveRef, PickIssuanceState, PickIssuance; WarehouseTaskMembers + wave (so WarehouseTask and ConfirmPutawayTaskResult), OutboundPickTask + wave, OutboundShipmentView + pickIssuance — all optional, absent when they do not apply, never null; OutboundEventKind + PickTasksIssued, PickTasksWithdrawn (appended); listPickTasks + query waveId (appended) and orderBy + waveSequence (appended); x-state-machines.pickIssuance. CT decisions: (1) 1.2.0 = the wave members — versions are numbered in freeze order; the MVP-6 'WMS-BUNDLE 1.2.0 Item step' of the MOD-0178 parent pack is the next additive version (pack text aligned in its next revision); (2) K-4 (shelf / product code on tasks) and MOD-0178-FU01 DL-2 customerRef are not in 1.2.0, each comes with its own version. No existing path, parameter, property, type, required list, status code or enum value of 1.1.0 changed or was removed; WAREHOUSE-OUTBOUND 1.0.0 paths and schemas untouched."
+    - "1.3.0 — additive (MOD-0178-FU01 DL-2 customerRef, pack §4.1a / §8.5 / §8.7, AC-21 / AC-23; CT single-writer step after commits 9922f2b8f + 321b9a40d): CreateOutboundShipmentRequest / PreviewOutboundAllocationRequest + customerRef (Uuid, any letter case; MOD-0149 Account.Id = SHIPMENT-BUNDLE 3.5.0 customerRef), customerAddressId (1-100, only with customerRef); UpdateOutboundShipmentRequest + customerRef, customerAddressId, removeCustomerRef (boolean); OutboundShipmentView and the superset OutboundShipment + customerRef (lower-case D GUID), customerAddressId; ShipToAddressInput / ShipToAddress / the superset Address + countryName (<= 200), cityRef (<= 100), district (<= 200), districtRef (<= 100) — all optional, absent when not set, never null; createOutboundShipment / updateOutboundShipment x-error-codes + WMS_CUSTOMER_NOT_FOUND, WMS_CUSTOMER_NOT_ACTIVE, WMS_CUSTOMER_DIRECTORY_UNAVAILABLE (appended); updateOutboundShipment responses + 422, 503; components x-error-codes + the three codes; x-superset-of WAREHOUSE-OUTBOUND 1.1.0 (the same members, same step). CT decisions: (1) versions in freeze order — 1.2.0 the wave members, 1.3.0 customerRef; the MVP-6 Item step is the next additive version (WMS-BUNDLE 1.4.0 + WAREHOUSE-OUTBOUND 1.2.0); (2) WAREHOUSE-OUTBOUND 1.1.0 written with the Q-6 pack default, MVP-6's answer open. OutboundShipmentReadyEvent unchanged. No existing path, parameter, property, type, required list, status code or enum value of 1.2.0 changed or was removed."
   x-state-machines:
     putawayTask:
       - "— -> Open: createPutawayTask (§4 rules)"
@@ -175,7 +204,7 @@ paths:
         unreasoned FEFO deviation is 422 FEFO_BYPASS_REASON_REQUIRED). item.skuId is optional only at skuLevel Item (= itemId, §8.24).
         503 INVENTORY_UNAVAILABLE = allocation outcome unknown (record Allocating, the maintenance completes it).
       x-permission: warehouse.outbound-shipments.create
-      x-error-codes: [WMS_ALLOCATION_FAILED, WMS_ALLOCATION_TOO_MANY_LINES, WMS_OUTBOUND_ALLOCATION_IN_PROGRESS, WMS_STAGING_NOT_CONFIGURED, WMS_TARGET_NOT_ALLOWED, WMS_UOM_NOT_BASE, WMS_LOT_NOT_ALLOCATABLE, FEFO_ORDER_VIOLATION, FEFO_BYPASS_REASON_REQUIRED, WMS_ITEM_NOT_RESOLVABLE, WMS_OUTBOUND_LEVEL_MIXED, PRODUCT_MASTER_UNAVAILABLE, WMS_SERIAL_PARTIAL_NOT_SUPPORTED, WMS_COMPANY_CODE_INVALID, WMS_RECORD_CODE_UNAVAILABLE, INVENTORY_UNAVAILABLE, LOT_UNDER_RECALL, LOT_EXPIRED, LOT_BLOCKED, LOT_RETEST_DUE, UNKNOWN_LOCATION, INVALID_REQUEST, IDEMPOTENCY_KEY_REUSED, CROSS_LE_FORBIDDEN]
+      x-error-codes: [WMS_ALLOCATION_FAILED, WMS_ALLOCATION_TOO_MANY_LINES, WMS_OUTBOUND_ALLOCATION_IN_PROGRESS, WMS_STAGING_NOT_CONFIGURED, WMS_TARGET_NOT_ALLOWED, WMS_UOM_NOT_BASE, WMS_LOT_NOT_ALLOCATABLE, FEFO_ORDER_VIOLATION, FEFO_BYPASS_REASON_REQUIRED, WMS_ITEM_NOT_RESOLVABLE, WMS_OUTBOUND_LEVEL_MIXED, PRODUCT_MASTER_UNAVAILABLE, WMS_SERIAL_PARTIAL_NOT_SUPPORTED, WMS_COMPANY_CODE_INVALID, WMS_RECORD_CODE_UNAVAILABLE, INVENTORY_UNAVAILABLE, LOT_UNDER_RECALL, LOT_EXPIRED, LOT_BLOCKED, LOT_RETEST_DUE, UNKNOWN_LOCATION, INVALID_REQUEST, IDEMPOTENCY_KEY_REUSED, CROSS_LE_FORBIDDEN, WMS_CUSTOMER_NOT_FOUND, WMS_CUSTOMER_NOT_ACTIVE, WMS_CUSTOMER_DIRECTORY_UNAVAILABLE]
       parameters: [{ $ref: '#/components/parameters/IdempotencyKey' }]
       requestBody:
         required: true
@@ -205,9 +234,9 @@ paths:
         '404': { $ref: '#/components/responses/UnknownOutbound' }
     put:
       operationId: updateOutboundShipment
-      summary: 1.1.0 (S2) — the header only (orderRef, shipTo, note); the allocation never changes. ReadyToShip and after -> 409 WMS_OUTBOUND_IMMUTABLE.
+      summary: 1.1.0 (S2) — the header only (orderRef, shipTo, note); the allocation never changes. ReadyToShip and after -> 409 WMS_OUTBOUND_IMMUTABLE. 1.3.0 — + the CRM link (customerRef / customerAddressId / removeCustomerRef); local checks before CRM; 422 WMS_CUSTOMER_NOT_FOUND / WMS_CUSTOMER_NOT_ACTIVE, 503 WMS_CUSTOMER_DIRECTORY_UNAVAILABLE.
       x-permission: warehouse.outbound-shipments.update
-      x-error-codes: [WMS_OUTBOUND_IMMUTABLE, WMS_CONFLICT, INVALID_REQUEST, IDEMPOTENCY_KEY_REUSED, UNKNOWN_OUTBOUND]
+      x-error-codes: [WMS_OUTBOUND_IMMUTABLE, WMS_CONFLICT, INVALID_REQUEST, IDEMPOTENCY_KEY_REUSED, UNKNOWN_OUTBOUND, WMS_CUSTOMER_NOT_FOUND, WMS_CUSTOMER_NOT_ACTIVE, WMS_CUSTOMER_DIRECTORY_UNAVAILABLE]
       parameters: [{ $ref: '#/components/parameters/OutboundId' }, { $ref: '#/components/parameters/IdempotencyKey' }, { $ref: '#/components/parameters/IfMatch' }]
       requestBody:
         required: true
@@ -219,6 +248,8 @@ paths:
         '403': { $ref: '#/components/responses/AuthError' }
         '404': { $ref: '#/components/responses/WmsError' }
         '409': { $ref: '#/components/responses/WmsError' }
+        '422': { $ref: '#/components/responses/WmsError' }
+        '503': { $ref: '#/components/responses/WmsError' }
 
   # ── §11 S2 operations (1.1.0) — outbound shipments, packages, pick tasks. The literal segments (search, allocation-preview) match before the
   #    frozen {outboundId}; the frozen {outboundId} is a string (a non-UUID gets the frozen 404), the S2 paths' own ids are UUIDs (r23) ──
@@ -1092,6 +1123,10 @@ components:
         postalCode: { type: string, nullable: true }
         line1: { type: string, nullable: true }
         line2: { type: string, nullable: true }
+        countryName: { type: string, maxLength: 200, description: "WAREHOUSE-OUTBOUND 1.1.0 (MOD-0178-FU01 §4.1a) — the country's display name at save time; written only when set, never null" }
+        cityRef: { type: string, maxLength: 100, description: "WAREHOUSE-OUTBOUND 1.1.0 — the CRM CityRef code (a CRM-chosen recipient only); written only when set, never null" }
+        district: { type: string, maxLength: 200, description: "WAREHOUSE-OUTBOUND 1.1.0 — the district's display name at save time; written only when set, never null" }
+        districtRef: { type: string, maxLength: 100, description: "WAREHOUSE-OUTBOUND 1.1.0 — the CRM DistrictRef code (a CRM-chosen recipient only); written only when set, never null" }
     OutboundLine:
       type: object
       required: [itemId, skuId, skuLevel, quantity, uomId]
@@ -1130,6 +1165,8 @@ components:
         packages: { type: array, items: { $ref: '#/components/schemas/Package' }, nullable: true }
         readyAt: { type: string, format: date-time, nullable: true }
         contractVersion: { type: string }
+        customerRef: { type: string, format: uuid, pattern: '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$', description: "WAREHOUSE-OUTBOUND 1.1.0 (MOD-0178-FU01) — the CRM customer (MOD-0149 Account.Id; SHIPMENT-BUNDLE 3.5.0 customerRef, same name and meaning), lower-case; absent for a hand-entered recipient, never null" }
+        customerAddressId: { type: string, minLength: 1, maxLength: 100, description: "WAREHOUSE-OUTBOUND 1.1.0 — the CRM ship-to addressId the shipTo copy was taken from; only with customerRef, never null" }
         outboundNumber: { type: string, description: "1.1.0 (§2.3) — the display code {COMPANY}-OUT-000001 (RCS); outboundId stays the server UUID (ASSUMPTION-0178-06)" }
         legalEntityId: { type: string, format: uuid, description: "1.1.0 (§2.3) — the trusted company link for MVP-6 (GAP-0183-02)" }
     OutboundShipmentReadyEvent:
@@ -1680,6 +1717,10 @@ components:
         postalCode: { type: string }
         line1: { type: string }
         line2: { type: string }
+        countryName: { type: string, maxLength: 200, description: "1.3.0 (MOD-0178-FU01 §4.1a) — the country's display name at save time" }
+        cityRef: { type: string, maxLength: 100, description: "1.3.0 — the CRM CityRef code (a CRM-chosen recipient only)" }
+        district: { type: string, maxLength: 200, description: "1.3.0 — the district's display name at save time" }
+        districtRef: { type: string, maxLength: 100, description: "1.3.0 — the CRM DistrictRef code (a CRM-chosen recipient only)" }
     PlannedBin:
       type: object
       additionalProperties: false
@@ -1818,6 +1859,8 @@ components:
         cancelReason: { type: string }
         shortDispatchUnresolved: { type: array, items: { $ref: '#/components/schemas/ShortDispatchUnresolvedRow' } }
         pickIssuance: { $ref: '#/components/schemas/PickIssuance' }
+        customerRef: { $ref: '#/components/schemas/CustomerRefValue' }
+        customerAddressId: { $ref: '#/components/schemas/CustomerAddressIdValue' }
     OutboundShipmentSummary:
       type: object
       additionalProperties: false
@@ -2021,6 +2064,27 @@ components:
         postalCode: { type: string }
         line1: { type: string }
         line2: { type: string }
+        countryName: { type: string, maxLength: 200, description: "1.3.0 (MOD-0178-FU01 §4.1a) — the country's display name at save time" }
+        cityRef: { type: string, maxLength: 100, description: "1.3.0 — the CRM CityRef code (a CRM-chosen recipient only)" }
+        district: { type: string, maxLength: 200, description: "1.3.0 — the district's display name at save time" }
+        districtRef: { type: string, maxLength: 100, description: "1.3.0 — the CRM DistrictRef code (a CRM-chosen recipient only)" }
+    CustomerRefInput:
+      type: string
+      format: uuid
+      description: >-
+        1.3.0 (MOD-0178-FU01) — the CRM customer of the outbound: MOD-0149 CRM Account.Id (SHIPMENT-BUNDLE 3.5.0 customerRef, same name and
+        meaning), a "D" GUID in either letter case (stored and answered lower-case). Create / update check it with CRM-ACCOUNT-LOOKUP U-1
+        (422 WMS_CUSTOMER_NOT_FOUND, 422 WMS_CUSTOMER_NOT_ACTIVE, 503 WMS_CUSTOMER_DIRECTORY_UNAVAILABLE; nothing written); preview never calls CRM.
+    CustomerRefValue:
+      type: string
+      format: uuid
+      pattern: '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$'
+      description: 1.3.0 — the stored CRM customer (lower-case "D" GUID); absent for a hand-entered recipient, never null
+    CustomerAddressIdValue:
+      type: string
+      minLength: 1
+      maxLength: 100
+      description: 1.3.0 — the CRM ship-to addressId the shipTo copy was taken from; only together with customerRef (else 400 INVALID_REQUEST); not checked against CRM; never null
     OutboundLineRequest:
       type: object
       additionalProperties: false
@@ -2057,6 +2121,8 @@ components:
         shipTo: { $ref: '#/components/schemas/ShipToAddressInput' }
         note: { type: string }
         lines: { type: array, minItems: 1, maxItems: 100, items: { $ref: '#/components/schemas/OutboundLineRequest' } }
+        customerRef: { $ref: '#/components/schemas/CustomerRefInput' }
+        customerAddressId: { $ref: '#/components/schemas/CustomerAddressIdValue' }
     PreviewOutboundAllocationRequest:
       type: object
       additionalProperties: false
@@ -2069,6 +2135,8 @@ components:
         shipTo: { $ref: '#/components/schemas/ShipToAddressInput' }
         note: { type: string }
         lines: { type: array, minItems: 1, maxItems: 100, items: { $ref: '#/components/schemas/OutboundLineRequest' } }
+        customerRef: { $ref: '#/components/schemas/CustomerRefInput' }
+        customerAddressId: { $ref: '#/components/schemas/CustomerAddressIdValue' }
     UpdateOutboundShipmentRequest:
       type: object
       additionalProperties: false
@@ -2079,6 +2147,9 @@ components:
         orderRef: { type: string }
         shipTo: { $ref: '#/components/schemas/ShipToAddressInput' }
         note: { type: string }
+        customerRef: { $ref: '#/components/schemas/CustomerRefInput', description: "1.3.0 — sets / changes the link and replaces the pair (an absent customerAddressId clears the stored one); a value equal to the stored one (any case) is not checked with CRM again" }
+        customerAddressId: { $ref: '#/components/schemas/CustomerAddressIdValue' }
+        removeCustomerRef: { type: boolean, description: "1.3.0 — true removes customerRef and customerAddressId; together with customerRef -> 400 INVALID_REQUEST; false = no change (JSON null is never a removal, rule 4)" }
     ReleaseOutboundShipmentRequest:
       type: object
       additionalProperties: false
@@ -2337,5 +2408,9 @@ components:
     # 1.1.0 — CT freeze owner decision K-2 (Beste 2026-11-10): codes the service writes that neither the proposal nor the pack named
     WMS_PACKAGE_NOT_FOUND: { status: 404, meaning: "the package does not exist / another tenant or company (PUT /packages/{packageId}, POST /packages/{packageId}/close)" }
     WMS_ASSIGNEE_DIRECTORY_UNAVAILABLE: { status: 503, meaning: "AUTH could not confirm the assignee (no answer, 5xx, 401 / 403; Q-13 A) — nothing written" }
+    # 1.3.0 — MOD-0178-FU01 DL-2 (pack §8.5 item 4, r3 F-2: three codes, no *_FORBIDDEN) — createOutboundShipment, updateOutboundShipment
+    WMS_CUSTOMER_NOT_FOUND: { status: 422, meaning: "CRM-ACCOUNT-LOOKUP U-1 answered 404 for customerRef (unknown, deleted or another tenant's account — CRM answers them alike); nothing written" }
+    WMS_CUSTOMER_NOT_ACTIVE: { status: 422, meaning: "U-1 answered a consistent 200 with isBillable = false (Q-2: only an active, billable account may be linked); nothing written" }
+    WMS_CUSTOMER_DIRECTORY_UNAVAILABLE: { status: 503, meaning: "U-1 could not decide: invalid or contradictory body (contract §5 consistency), 400 / 401 / 403 / 5xx, 2 s timeout or unreachable; nothing written" }
     reused-s2:
       - "S2 also forwards unchanged: the MOD-0176 FEFO codes FEFO_ORDER_VIOLATION (mode Block) and FEFO_BYPASS_REASON_REQUIRED (details.deviations[] on release), INVENTORY 1.7.0 RESERVATION_NOT_ACTIVE / RESERVATION_MISMATCH (the pick movement's reservationId check) and the FU03 batch reservation's line codes (WMS_ALLOCATION_FAILED.details.lines[].code)."

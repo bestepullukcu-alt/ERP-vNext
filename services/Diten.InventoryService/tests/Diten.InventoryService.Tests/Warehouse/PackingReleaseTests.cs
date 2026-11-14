@@ -173,7 +173,7 @@ public sealed class PackingReleaseTests : IClassFixture<WarehouseApiFactory>
         Assert.Equal("WMS_OUTBOUND_IMMUTABLE", Code(await Expect(s.UpdateAsync(id, new Dictionary<string, object?> { ["note"] = "late" }, etag, token: f.Supervisor), 409)));
         Assert.Equal(FrozenOutboundSchema.Hash(text), FrozenOutboundSchema.Hash(await f.FrozenTextAsync(id)));
         Assert.Equal(1, s.Central("ReleaseOutboundShipmentCommand").Forwarded);
-        Assert.Equal(FrozenOutboundSchema.Sha256, FrozenOutboundSchema.FileSha256());   // the frozen 1.0.0 file is byte-equal (AC-18)
+        Assert.Equal(FrozenOutboundSchema.Sha256, FrozenOutboundSchema.FileSha256());   // the frozen file is byte-equal (AC-18; 1.1.0 since FU01 AC-21)
     }
 
     /// <summary>AC-30 frozen path (r23 F-14): non-UUID ids are the frozen 404 body; the fixed <c>search</c> segment is the search answer; internal states absent.</summary>
