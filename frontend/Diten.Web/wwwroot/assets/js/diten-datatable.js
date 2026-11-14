@@ -144,7 +144,7 @@ window.DitenDataTable = (function () {
     }
 
     function bindBulkActions(tableEl, dt, options) {
-        var bulkBar = document.querySelector(options?.bulkBarSelector || '#bulkActionBar');
+        var bulkBar = (options?.root || document).querySelector(options?.bulkBarSelector || '#bulkActionBar');
         var handlers = options?.onBulkAction || {};
         var selector = options?.bulkActionSelector || '[data-bulk-action]';
         if (!bulkBar || bulkBar.dataset.ditenBulkActionsBound === '1') return;
@@ -176,8 +176,8 @@ window.DitenDataTable = (function () {
 
     function updateBulkBar(tableEl, options) {
         var selectedIds = getSelectedIds(tableEl, options?.checkboxSelector);
-        var bulkBar = document.querySelector(options?.bulkBarSelector || '#bulkActionBar');
-        var bulkCount = document.querySelector(options?.bulkCountSelector || '#bulkSelectedCount');
+        var bulkBar = (options?.root || document).querySelector(options?.bulkBarSelector || '#bulkActionBar');
+        var bulkCount = (options?.root || document).querySelector(options?.bulkCountSelector || '#bulkSelectedCount');
         if (bulkBar) bulkBar.classList.toggle('d-none', selectedIds.length === 0);
         if (bulkCount) bulkCount.textContent = String(selectedIds.length);
 
@@ -226,7 +226,7 @@ window.DitenDataTable = (function () {
             updateBulkBar(tableEl, options);
         });
 
-        document.querySelector(options?.clearSelectionSelector || '#btnClearSelection')?.addEventListener('click', function () {
+        (options?.root || document).querySelector(options?.clearSelectionSelector || '#btnClearSelection')?.addEventListener('click', function () {
             clearSelection(tableEl, options);
         });
 
@@ -668,9 +668,31 @@ window.DitenDataTable = (function () {
         });
     }
 
-    function mountInlineFilter(hostId) {
-        var host = document.getElementById(hostId);
-        var filterBtn = document.querySelector('.dt-filter-btn');
+    // ── The list's scope (createList `root`, optional) ─────────────────────────────────────────────────────────
+    // A page with MORE THAN ONE list gives each list its own root element (the card / pane that holds the table, its
+    // toolbar and — when it has one — its filter bar and bulk bar). Every lookup the list makes for its OWN toolbar,
+    // filter bar and bulk bar then stays inside that root, so one list never drives another's buttons. No root = the
+    // document, exactly as before (every page with a single list). Elements the page names by an id of its own
+    // (quick view / form offcanvas, filter fields) are the page's and are not scoped.
+    function scopeOf(root) {
+        if (!root) {
+            return {
+                root: null,
+                query: function (selector) { return document.querySelector(selector); },
+                byId: function (id) { return document.getElementById(id); }
+            };
+        }
+        return {
+            root: root,
+            query: function (selector) { return root.querySelector(selector); },
+            byId: function (id) { return root.querySelector('[id="' + String(id).replace(/["\\]/g, '\\$&') + '"]'); }
+        };
+    }
+
+    function mountInlineFilter(hostId, scope) {
+        scope = scope || scopeOf(null);
+        var host = scope.byId(hostId);
+        var filterBtn = scope.query('.dt-filter-btn');
         var toolbarRow = filterBtn?.closest('.dt-layout-row') || filterBtn?.closest('.row') || filterBtn?.closest('.dt-layout-end')?.parentElement;
         if (host && toolbarRow) {
             toolbarRow.insertAdjacentElement('afterend', host);
@@ -679,14 +701,15 @@ window.DitenDataTable = (function () {
         }
     }
 
-    function collapseOf(collapseId) {
-        var el = document.getElementById(collapseId);
+    function collapseIn(scope, collapseId) {
+        var el = scope.byId(collapseId);
         return el ? bootstrap.Collapse.getOrCreateInstance(el, { toggle: false }) : null;
     }
 
-    function bindInlineFilterA11y(collapseId) {
-        var btn = document.querySelector('.dt-filter-btn');
-        var collapseEl = document.getElementById(collapseId);
+    function bindInlineFilterA11y(collapseId, scope) {
+        scope = scope || scopeOf(null);
+        var btn = scope.query('.dt-filter-btn');
+        var collapseEl = scope.byId(collapseId);
         if (!btn || !collapseEl || btn.dataset.bound) return;
         btn.dataset.bound = '1';
         collapseEl.addEventListener('shown.bs.collapse', function () { btn.setAttribute('aria-expanded', 'true'); });
@@ -955,7 +978,12 @@ window.DitenDataTable = (function () {
      *   filters:   { hostId, collapseId, applyBtn, resetBtn, fields: [{ id, key, kind, matches(row, value) }], loadOptions() },
      *   savedView: { moduleKey, pageKey, saveViewColumnIndexes, defaultVisibleColumnIndexes, baseOrder },
      *   quickView: { offcanvasId, populate(row), actionKey ('quickView') },
-     *   form:      { formId, offcanvasId, alertId, saveBtnId, labelId, submit(payload, isEdit, ctx), load(id, ctx), reset(), actionKey ('edit') }
+     *   form:      { formId, offcanvasId, alertId, saveBtnId, labelId, submit(payload, isEdit, ctx), load(id, ctx), reset(), actionKey ('edit') },
+     *   root:      Element — OPTIONAL. A page with more than one list gives each its own root (the element that holds the
+     *              table and, when the list has them, its filter bar and bulk bar): the list's toolbar buttons (filter,
+     *              Save View, Add New), its filter bar (host, collapse, Apply, Reset) and its bulk bar are then looked up
+     *              inside that root only. Left out = the document, as before. Two lists on a page also need two
+     *              different savedView.pageKey values (a saved view is stored per moduleKey + pageKey).
      * }
      */
     async function createList(options) {
@@ -963,6 +991,12 @@ window.DitenDataTable = (function () {
         assertDataMode(options.dataMode);
         if (!window.DtDefaults) throw new Error('DtDefaults is required before DitenDataTable.createList.');
         var exportSpec = normalizeExportSpec(options.export, options.dataMode);
+        if (options.root !== undefined && options.root !== null && typeof options.root.querySelector !== 'function') {
+            throw new Error('DitenDataTable.createList: root must be an element.');
+        }
+        var scope = scopeOf(options.root || null);
+        // this list's own filter panel (inside its root when it has one)
+        function collapseOf(collapseId) { return collapseIn(scope, collapseId); }
 
         var tableEl = options.tableEl;
         var filters = options.filters || {};
@@ -991,7 +1025,7 @@ window.DitenDataTable = (function () {
         function filterCount() { return state.appliedFilterCount(appliedFilters); }
         function refreshVisual(api) { window.DtDefaults.updateVisualState(api || dt, filterCount()); }
         function setSaveVisible(visible) {
-            var btn = document.querySelector('.dt-save-filter-btn');
+            var btn = scope.query('.dt-save-filter-btn');
             if (!btn) return;
             btn.classList.toggle('d-none', !visible);
             window.DtDefaults.refreshButtonGroupRadii?.();
@@ -1099,10 +1133,10 @@ window.DitenDataTable = (function () {
             ),
             initComplete: function (settings, json) {
                 var api = this.api();
-                mountInlineFilter(hostId);
-                bindInlineFilterA11y(collapseId);
+                mountInlineFilter(hostId, scope);
+                bindInlineFilterA11y(collapseId, scope);
                 void setupFilters(api);
-                var addNew = document.querySelector('.add-new');
+                var addNew = scope.query('.add-new');
                 if (addNew && typeof toolbar.onAddNew === 'function') {
                     addNew.addEventListener('click', function (e) { e.preventDefault(); toolbar.onAddNew(e); });
                 }
@@ -1124,7 +1158,7 @@ window.DitenDataTable = (function () {
             applyState(api, store.saved || { filters: appliedFilters });
 
             // Apply: staged → applied, redraw, close the panel; Save View follows the APPLIED state only.
-            document.getElementById(filters.applyBtn || 'btnFilterApply')?.addEventListener('click', function () {
+            scope.byId(filters.applyBtn || 'btnFilterApply')?.addEventListener('click', function () {
                 appliedFilters = state.normalizeFilters(readStagedFilters(fields));
                 api.draw();
                 refreshVisual(api);
@@ -1132,7 +1166,7 @@ window.DitenDataTable = (function () {
                 collapseOf(collapseId)?.hide();
             });
             // Reset: NEVER back to the saved view — always the factory baseline.
-            document.getElementById(filters.resetBtn || 'btnFilterReset')?.addEventListener('click', function (e) {
+            scope.byId(filters.resetBtn || 'btnFilterReset')?.addEventListener('click', function (e) {
                 e.preventDefault();
                 // Server mode: the baseline is a NEW query, so it starts on page one (applyViewToTable keeps the page).
                 if (isServer) api.page?.(0);
@@ -1190,7 +1224,7 @@ window.DitenDataTable = (function () {
         dt = createCrudTable({
             tableEl: tableEl,
             dataMode: options.dataMode,
-            bulk: options.bulk,
+            bulk: scope.root ? Object.assign({ root: scope.root }, options.bulk || {}) : options.bulk,
             ajax: ajax,
             actions: Object.assign({}, options.actions || {}, { onRowAction: rowHandlers }),
             config: config
