@@ -168,3 +168,9 @@ Kaynak: `docs/records/reviews/MOD-0040-FU02/2026-11-14-f4a52ff2.md` (KOŞULLU). 
 - **XMC-001 onaylı:** MOD-0178 `OutboundAllocationPlanner.cs` (yalnız `WorldAsync` düşüm kuralı) ve gerekirse okuma için
   `OutboundShipmentRepository.cs`'e yalnız eklemeli sorgu. Uygulama MOD-0180 DL-3 içinde (WP-0180-DL3 eki), AC vakası + sabotajla; 0178
   test klasöründe yalnız yeni vaka eklenir, mevcut vakalar değişmez.
+
+## Ek — MOD-0049-FU01 DL-2 UAS bekçisi (Beste, 2026-11-14)
+
+- **XMC-001 onaylı:** `frontend/Diten.Web/tests/unauthorized-surface.test.js` `GATED` haritasına yalnız ekleme dört satır —
+  `MasterData/BusinessPartners/{Index,Details}.cshtml` → `mdm.business-partners.read`, `Create.cshtml` → `mdm.business-partners.create`,
+  `Edit.cshtml` → `mdm.business-partners.update`. DL-2 commit'ine girer. Ders: yeni kiracı ekranı WP'lerine bu bekçi satırı da yazılır.
