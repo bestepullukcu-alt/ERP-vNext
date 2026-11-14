@@ -82,12 +82,17 @@ public sealed partial class VwW4PharmacyThresholdsWebTests
         Assert.True(index.IndexOf("createList({", StringComparison.Ordinal) < index.IndexOf("PotentialThresholdsHistory?.create(", StringComparison.Ordinal));
 
         var history = Script("PotentialThresholds", "history.js");
-        Assert.Contains("D.createCrudTable({", history);
+        // SYNC S1B (step 1): the second table is the list component too — createList in server mode with ITS OWN root; the
+        // factory owns the wire and the export (no copy of them in the page), the legacy builder is gone
+        Assert.Contains("D.createList({", history);
+        Assert.DoesNotContain("createCrudTable(", history);
+        Assert.Contains("root: o.root", history);
+        Assert.Contains("root: el('pt-pane-history')", index);
         Assert.Contains("dataMode: 'server'", history);
-        Assert.Contains("serverSide: true", history);
-        Assert.Contains("D.toServerQuery(request, [], {})", history);                                      // the factory's own wire pieces
-        Assert.Contains("D.toDataTablesResponse(json, drawOf(this, lastDraw))", history);
-        Assert.Contains("serverExport: (format) => exportToServer(format)", history);
+        Assert.Contains("export: { mode: 'server', url: o.endpoint + '/thresholds/history/export', fileName: 'potential-threshold-history' }", history);
+        Assert.Contains("serverExport: (format) => (list ? list.exportToServer(format) : null)", history);
+        Assert.Contains("pageKey: 'PotentialThresholdsHistory'", history);                                  // never the thresholds list's saved view
+        Assert.DoesNotContain("toServerQuery", history);                                                    // the wire is the factory's, not a page copy
         Assert.DoesNotMatch(@"pageSize=\d", history);
         var view = View("PotentialThresholds");
         Assert.True(view.IndexOf("PotentialThresholds/history.js", StringComparison.Ordinal) < view.IndexOf("PotentialThresholds/index.js", StringComparison.Ordinal));
@@ -101,6 +106,8 @@ public sealed partial class VwW4PharmacyThresholdsWebTests
         var o = r.Value;
         Assert.Equal("/CRM/PotentialThresholds/api/thresholds/history?start=0&length=10&draw=1", o.GetProperty("historyUrl").GetString());
         Assert.True(o.GetProperty("historyServerExport").GetBoolean());
+        Assert.True(o.GetProperty("historyRoot").GetBoolean());                                             // its own scope: the history pane
+        Assert.NotEqual(o.GetProperty("listPageKey").GetString(), o.GetProperty("historyPageKey").GetString());
         Assert.Equal("Ürün ekle", o.GetProperty("addNewText").GetString());
         Assert.True(o.GetProperty("drawerShown").GetBoolean());
         Assert.Contains("Ayşe Demir", o.GetProperty("historyRows").GetString());

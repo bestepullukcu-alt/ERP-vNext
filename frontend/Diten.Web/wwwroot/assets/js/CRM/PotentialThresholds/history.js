@@ -1,17 +1,15 @@
 /**
  * WP-VW-W4 · the potential thresholds — W3E-E4R2-FIX-c (U-5, K-STD): the CHANGE HISTORY, the page's second table.
  *
- * data_mode: server — the CRM pages the append-only history (newest first). The factory allows ONE createList per page
- * (the thresholds list is it), so this second table stands on the factory's own table builder (createCrudTable →
- * DtDefaults: the shared card, the standard toolbar — page length · the Action menu · column visibility —, the info line
- * and the paging) and carries the server mode with the factory's OWN wire pieces, never a copy of them:
- *   the request  — DitenDataTable.toServerQuery (start · length · draw; no search, no sort: the history has neither),
- *   the answer   — DitenDataTable.toDataTablesResponse ({ items, total, filteredTotal } → DataTables, the draw of the request),
- *   the export   — DitenDataTable.toExportQuery + the proxy's /history/export (CSV / Excel = EVERY change, BL-452),
- *   print / PDF  — the same export's CSV through DitenDataTable.parseCsv (the controlled copy holds every change).
- * Read only: no selection, no actions, no filter bar, no Save View. The thresholds list's save reloads it.
+ * data_mode: server — the CRM pages the append-only history (newest first). SYNC S1B (CT decision 2026-11-14, step 1): the
+ * second table is the SHARED LIST COMPONENT too — DitenDataTable.createList with its own `root` (the history pane), so
+ * its toolbar and its lookups stay inside that pane and never reach the thresholds list's buttons. The factory owns the
+ * server wire (start · length · draw; the history has no search and no sort), the answer ({ items, total, filteredTotal }
+ * → DataTables), the export (CSV / Excel = EVERY change, BL-452: the proxy's /history/export) and print / PDF (the same
+ * export's CSV). Read only, as before: no selection, no actions, no filter bar, no Save View button — the toolbar is the
+ * page length, the Action menu and the column visibility.
  *
- * window.PotentialThresholdsHistory.create({ tableEl, endpoint, cells, onNames(displayNames) }) → { reload(), table }
+ * window.PotentialThresholdsHistory.create({ tableEl, root, endpoint, cells, onNames(displayNames) }) → { reload(), table, ready }
  */
 'use strict';
 
@@ -22,88 +20,29 @@ window.PotentialThresholdsHistory = (function () {
         const D = window.DitenDataTable;
         // 0 = the responsive control · date 1 · person 2 · target 3 · field 4 · change 5
         const DATA_COLUMNS = [1, 2, 3, 4, 5];
-        const EXPORT_KEYS = ['at', 'by', 'productId', 'field', 'newValue'];
-        let lastDraw = 0;
-        let dt = null;
+        let list = null;
 
-        // jQuery has appended the query to the GET url when dataFilter runs: the answer keeps ITS request's draw
-        const drawOf = (settings, fallback) => {
-            const m = /[?&]draw=(\d+)/.exec(String((settings && settings.url) || ''));
-            return m ? Number(m[1]) : fallback;
-        };
-
-        const exportUrl = (format) => {
-            const keys = [];
-            if (dt) {
-                dt.columns(':visible').indexes().toArray().forEach((i) => {
-                    const key = dt.column(i).dataSrc();
-                    if (EXPORT_KEYS.indexOf(key) > -1 && keys.indexOf(key) === -1) { keys.push(key); }
-                });
-            }
-            return o.endpoint + '/thresholds/history/export?' + D.toExportQuery({}, [], {}, format, keys);
-        };
-
-        const fetchExport = async (url) => {
-            const headers = Object.assign({}, D.getAuthHeaders());
-            if (window.CurrentLanguage) { headers['Accept-Language'] = window.CurrentLanguage; }
-            const response = await fetch(url, { method: 'GET', credentials: 'include', headers: headers });
-            if (response.status === 413) { window.showToast?.('ExportTooLarge', 'warning'); return null; }
-            if (response.status === 403) { window.showToast?.('AccessDenied', 'error'); return null; }
-            if (!response.ok) { window.showToast?.('ErrorOccurred', 'error'); return null; }
-            return response;
-        };
-
-        const exportToServer = async (format) => {
-            const response = await fetchExport(exportUrl(format));
-            if (!response) { return; }
-            const blob = await response.blob();
-            const header = response.headers.get('Content-Disposition') || '';
-            const named = /filename\*?=(?:UTF-8'')?"?([^";]+)"?/i.exec(header);
-            const link = document.createElement('a');
-            link.href = URL.createObjectURL(blob);
-            link.download = named ? decodeURIComponent(named[1]) : 'potential-threshold-history.' + (format === 'xlsx' ? 'xlsx' : 'csv');
-            link.classList.add('d-none');
-            document.body.appendChild(link);
-            link.click();
-            link.remove();
-            setTimeout(() => URL.revokeObjectURL(link.href), 60000);
-        };
-
-        const controlledCopyRows = async () => {
-            const response = await fetchExport(exportUrl('csv'));
-            if (!response) { return null; }
-            const rows = D.parseCsv(await response.text());
-            return { header: rows[0] || [], body: rows.slice(1) };
-        };
-
-        dt = D.createCrudTable({
+        const ready = D.createList({
             tableEl: o.tableEl,
+            root: o.root,
             dataMode: 'server',
-            ajax: {
-                url: o.endpoint + '/thresholds/history',
-                type: 'GET',
-                data: (request) => { lastDraw = Number(request && request.draw) || lastDraw; return D.toServerQuery(request, [], {}); },
-                dataSrc: 'data',
-                dataFilter: function (raw) {
-                    let json;
-                    try { json = typeof raw === 'string' ? JSON.parse(raw) : raw; } catch (e) { return raw; }
-                    if (typeof o.onNames === 'function') { o.onNames((json && json.data && json.data.displayNames) || {}); }
-                    return JSON.stringify(D.toDataTablesResponse(json, drawOf(this, lastDraw)));
-                }
-            },
+            ajax: { url: o.endpoint + '/thresholds/history', type: 'GET' },
+            onResponse: (json) => { if (typeof o.onNames === 'function') { o.onNames((json && json.data && json.data.displayNames) || {}); } },
+            export: { mode: 'server', url: o.endpoint + '/thresholds/history/export', fileName: 'potential-threshold-history' },
+            toolbar: { exportColumns: DATA_COLUMNS, colvisColumns: DATA_COLUMNS },
+            // its own page key: a saved view (none can be saved from this read-only table) never meets the thresholds list's
+            savedView: { moduleKey: 'CRM', pageKey: 'PotentialThresholdsHistory', saveViewColumnIndexes: DATA_COLUMNS, defaultVisibleColumnIndexes: DATA_COLUMNS, baseOrder: [] },
             config: {
-                serverSide: true,
-                processing: true,
-                stateSave: false,
                 // the history has no search and no sort of its own (newest first, the CRM's order)
                 searching: false,
                 ordering: false,
                 order: [],
+                // read only: page length · the Action menu · column visibility — no filter button, no Save View, no Add New
                 buttons: window.DtDefaults.exportButtons('', {}, {}, {
                     exportColumns: DATA_COLUMNS,
                     colvisColumns: DATA_COLUMNS,
-                    serverExport: (format) => exportToServer(format),
-                    controlledCopy: { rows: () => controlledCopyRows(), meta: () => ({ filters: [], search: '' }) }
+                    serverExport: (format) => (list ? list.exportToServer(format) : null),
+                    controlledCopy: { rows: () => (list ? list.controlledCopyRows() : null), meta: () => ({ filters: [], search: '' }) }
                 }),
                 // the empty / no-match line is the shared DataTables wording (dt-defaults' _DataTableL10n), as on every list
                 columns: [
@@ -123,11 +62,12 @@ window.PotentialThresholdsHistory = (function () {
                     { targets: 5, className: 'all', render: (d, type, full) => (type === 'display' ? cells.change(full.oldValue, full.newValue) : full.oldValue + ' → ' + full.newValue) }
                 ]
             }
-        });
+        }).then((handle) => { list = handle; return handle; });
 
         return {
-            reload: () => { if (dt) { dt.ajax.reload(null, false); } },
-            get table() { return dt; }
+            reload: () => { if (list) { list.dt.ajax.reload(null, false); } },
+            get table() { return list ? list.dt : null; },
+            ready: ready
         };
     }
 

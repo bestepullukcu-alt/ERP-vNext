@@ -1,7 +1,8 @@
 /* WP-VW-W4 (W4-WEB-b) · W3E-E4R2-FIX-c - DOM smoke of the potential thresholds page (index.js + history.js) in Node: a fake
    document, a stub fetch, stub bootstrap, the REAL list factory's wire pieces (diten-datatable.js: renderActions,
-   toServerQuery, toDataTablesResponse, toExportQuery) with the two table builders replaced by fakes that run the page's own
-   ajax mapping and column renderers. Run by VwW4PharmacyThresholdsWebTests with the CRM script folder as argv[2], a JSON
+   toServerQuery, toDataTablesResponse, toExportQuery) with the list builder replaced by a fake that runs the page's own
+   ajax mapping and column renderers. SYNC S1B (step 1): the history is a createList too (server mode, its own root) — the
+   fake draws it through the factory's REAL server wire pieces, as the factory itself does. Run by VwW4PharmacyThresholdsWebTests with the CRM script folder as argv[2], a JSON
    file of the Turkish page texts (the real resx) as argv[3] and the mode as argv[4] ('manage' | 'readonly'); prints one
    JSON object.
    manage: the list (client mode, default first) → the Edit row action opens the drawer → High below Low is refused before
@@ -78,17 +79,28 @@ async function drawList() {
 }
 async function drawHistory() {
   const o = historyOptions;
-  const query = o.ajax.data({ draw: historyUrls.length + 1, start: 0, length: 10, search: { value: '' }, order: [], columns: o.config.columns.map(c => ({ data: c.data, orderable: false })) });
+  const draw = historyUrls.length + 1;
+  // the factory's own server wire (createList, server mode): toServerQuery with no fields → the answer through toDataTablesResponse
+  const query = real.toServerQuery({ draw: draw, start: 0, length: 10, search: { value: '' }, order: [], columns: o.config.columns.map(c => ({ data: c.data, orderable: false })) }, [], {});
   const url = o.ajax.url + '?' + query;
   historyUrls.push(url);
   const r = await fetch(url, { method: 'GET' });
-  const dtJson = JSON.parse(o.ajax.dataFilter.call({ url: url }, await r.text()));
+  const json = JSON.parse(await r.text());
+  o.onResponse(json);
+  const dtJson = real.toDataTablesResponse(json, draw);
   el('history').innerHTML = renderRows(o.config, dtJson.data);
   out.historyDraw = dtJson.draw; out.historyRecords = dtJson.recordsTotal;
 }
 global.window.DitenDataTable = Object.assign({}, real, {
-  createList: async o => { listOptions = o; await drawList(); return listHandle; },
-  createCrudTable: o => { historyOptions = o; void drawHistory(); return { ajax: { reload: () => { void drawHistory(); } }, columns: () => ({ indexes: () => ({ toArray: () => [] }) }) }; }
+  createList: async o => {
+    if (o.tableEl === tables['.datatables-pt-history']) {
+      historyOptions = o;
+      await drawHistory();
+      return { dt: { ajax: { reload: () => { void drawHistory(); } }, columns: () => ({ indexes: () => ({ toArray: () => [] }) }) }, exportToServer: () => null, controlledCopyRows: () => null };
+    }
+    listOptions = o; await drawList(); return listHandle;
+  },
+  createCrudTable: () => { throw new Error('createCrudTable is not used by this page any more (SYNC S1B step 1)'); }
 });
 global.window.DtDefaults = { exportButtons: (addNew, attr, extra, options) => ({ options }) };
 require(dir + '/VisitPlanning/format.js');
@@ -106,8 +118,13 @@ const tick = () => new Promise(r => setTimeout(r, 15));
   out.dataMode = listOptions.dataMode;
   out.addNewText = listOptions.toolbar.addNewText;
   out.historyMode = historyOptions.dataMode;
-  out.historyServerSide = historyOptions.config.serverSide === true;
-  out.historyServerExport = typeof historyOptions.config.buttons.options.serverExport === 'function';
+  out.historyServerSide = historyOptions.dataMode === 'server';
+  out.historyRoot = historyOptions.root === el('pt-pane-history');
+  out.historyPageKey = historyOptions.savedView.pageKey;
+  out.listPageKey = listOptions.savedView.pageKey;
+  out.historyServerExport = !!historyOptions.export && historyOptions.export.mode === 'server'
+    && historyOptions.export.url === '/CRM/PotentialThresholds/api/thresholds/history/export'
+    && typeof historyOptions.config.buttons.options.serverExport === 'function';
   out.rows = el('rows').innerHTML;
   out.historyRows = el('history').innerHTML;
   out.historyUrl = historyUrls[0];

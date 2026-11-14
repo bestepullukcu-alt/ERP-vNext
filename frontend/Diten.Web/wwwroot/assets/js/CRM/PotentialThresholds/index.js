@@ -288,6 +288,8 @@ const PotentialThresholdsList = (function () {
         // the second table AFTER the primary list (the shared placeholder the list removes is its own)
         history = window.PotentialThresholdsHistory?.create({
             tableEl: historyTableEl,
+            // its own scope: the history pane (the list component looks for this table's toolbar inside it only)
+            root: el('pt-pane-history'),
             endpoint: endpoint,
             onNames: rememberNames,
             cells: {
