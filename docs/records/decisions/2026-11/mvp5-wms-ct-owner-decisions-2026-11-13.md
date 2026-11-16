@@ -174,3 +174,27 @@ Kaynak: `docs/records/reviews/MOD-0040-FU02/2026-11-14-f4a52ff2.md` (KOŞULLU). 
 - **XMC-001 onaylı:** `frontend/Diten.Web/tests/unauthorized-surface.test.js` `GATED` haritasına yalnız ekleme dört satır —
   `MasterData/BusinessPartners/{Index,Details}.cshtml` → `mdm.business-partners.read`, `Create.cshtml` → `mdm.business-partners.create`,
   `Edit.cshtml` → `mdm.business-partners.update`. DL-2 commit'ine girer. Ders: yeni kiracı ekranı WP'lerine bu bekçi satırı da yazılır.
+
+## Ek — Ali kararları ve bilgileri (2026-11-16, Beste'ye e-posta)
+
+Kaynak: Ali'nin iki e-postası (Beste aktardı, 2026-11-16).
+
+- **MOD-0182 Q-13 (mobilde şirket bilgisi):** Auth token'a `legal_entities` koymuyor. Karar: mobil okutma depo servisindeki bugünkü
+  W-0173-02 kuralıyla başlar — `X-Legal-Entity-Id` başlığı zorunlu, MDM'de kiracının etkin şirketi olarak doğrulanır; kullanıcının şirket
+  üyeliği şimdilik denetlenmez. Üyelik denetimi ileride ayrı Auth işi; geldiğinde listede olmayan başlık 403 `CROSS_LE_FORBIDDEN`
+  (bugünkü sözleşmeyle uyumlu). MOD-0182 paketi sonraki revizyonda Q-13'ü bu kararla kapatır.
+- **MOD-0182 Q-14 + MOD-0178-FU01 Q-5 (rol şablonları):** `warehouse.barcode.*` izinleri ve sevkiyat rollerine iki CRM izni
+  (`crm.account.lookup-validation`, `crm.account-ship-to.read`) ayrı, küçük bir Auth paketiyle; FU31'e eklenmez (FU31 donduruldu), FU31'den
+  sonra gelir. Açık: paketi kim yazar; D-4 (geri çağırma rolleri), A-2 (3PL Operatörü) ve sayım rol şablonu bu pakete girer mi — Ali'ye
+  soruldu.
+- **Görev Merkezi'nde MDM bağlantısı:** evet, bağlanır; Platform ayar satırını merkez ekip ekler, MDM tarafı değişikliği Ali'de; acil değil,
+  MVP-5 sonrasına (backlog).
+- **Auth FU31 (AC-76):** paket donduruldu, Ali onayı bekliyor; onaydan sonra ~44 saat kod; tarih onay günü bildirilecek.
+- **MDM kısa kod kilidi (N-12 / A-18):** Ali kararı (a) ilk kayıt kodundan sonra kalıcı kilit; MOD-0220-FU01 rev 3 (origin/chore/ct/mdm-ct-02,
+  374732e11) incelemeden geçti, Beste onayını bekliyor.
+- **MOD-0290-FU07 (GTIN):** paket onaylı; `GET /product-master/identifiers/{gtin}` pakette; DL-1 başlamadı, tarih bildirilecek (MOD-0182
+  GTIN çözümlemesi buna bağlı).
+- **Q-7 / Q-8 (MOD-0178-FU01):** kapanmış — Q-8 Ali kabulü 13 Kasım (bc503498c), Q-7 CT kararı + sözleşme adımı (WMS-BUNDLE 1.3.0 /
+  WAREHOUSE-OUTBOUND 1.1.0, 2a1ce1c85). Ali'ye bildirildi.
+- **#417 ve #428** main'e merge commit ile girdi (Beste); "Require branches to be up to date" Ali kararıyla kapatılacak; şart: main'e her
+  birleştirmeden sonra tam kontrol, main kırmızıysa birleştirme durur. Açık: MOD-0288 kararsız testi (gerçek yarış, sahip kararı).
