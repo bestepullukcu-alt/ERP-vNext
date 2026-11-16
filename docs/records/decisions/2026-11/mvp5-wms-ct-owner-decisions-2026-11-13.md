@@ -198,3 +198,13 @@ Kaynak: Ali'nin iki e-postası (Beste aktardı, 2026-11-16).
   WAREHOUSE-OUTBOUND 1.1.0, 2a1ce1c85). Ali'ye bildirildi.
 - **#417 ve #428** main'e merge commit ile girdi (Beste); "Require branches to be up to date" Ali kararıyla kapatılacak; şart: main'e her
   birleştirmeden sonra tam kontrol, main kırmızıysa birleştirme durur. Açık: MOD-0288 kararsız testi (gerçek yarış, sahip kararı).
+
+## Ek — MOD-0182 Q-14 rol dağılımı ve Görüntüleyici (Beste, 2026-11-16)
+
+- **Rol dağılımı (MOD-0018-FU32 DL-2) uygun:** yeni rol yok; `WarehouseOperator` = scans.create, devices.create, label-prints.read /
+  .create; `WarehouseSupervisor` = operatör + scan-events.read, scan-overrides.approve, devices.*, settings.*, label-templates.*, trace.*;
+  yalnız BARCODE-RFID hakkı olan kiracılarda. Paket §14'teki beş rol önerisi bununla karşılanır (MOD-0182 sahibi teyidi).
+- **Kalite / denetçi rolü gerekmez.**
+- **Görüntüleyici altı okuma anahtarını alır** (scan-events.read, devices.read, settings.read, label-templates.read, label-prints.read,
+  trace.read); yazma anahtarları ve trace.export almaz. Okutma olayı ve izdeki okutan / sorumlu çalışan adı kabul — müşteri / alıcı verisi
+  değil (FU31'den farkı), görev atamalarında zaten görünür (paket §14 notu). Ayrı Auth işi açılmaz.
