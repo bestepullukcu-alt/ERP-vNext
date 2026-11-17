@@ -199,8 +199,8 @@ public sealed class PutawayPickingPackingPermissionOnboardingMongoTests(Disposab
             Assert.Equal([20, 4, 20, 6, 7], moduleCounts);
             Assert.All(await f.GrantRows.Find(g => g.GrantSource == GrantSource.Module && g.SourceModuleCode == Depot && g.TenantId != _tenantB).ToListAsync(),
                 g => Assert.Equal(_tenantA, g.TenantId));
-            Assert.Equivalent(tenantBRows.Select(g => g.Id), (await f.GrantRows.Find(g => g.TenantId == _tenantB).ToListAsync()).Select(g => g.Id));
-            Assert.Equivalent(tenantBRoles.Select(r => r.Id), (await f.RoleRows.Find(r => r.TenantId == _tenantB).ToListAsync()).Select(r => r.Id));
+            Assert.Equivalent(tenantBRows.Select(g => g.Id), (await f.GrantRows.Find(g => g.TenantId == _tenantB).ToListAsync()).Select(g => g.Id), strict: true);
+            Assert.Equivalent(tenantBRoles.Select(r => r.Id), (await f.RoleRows.Find(r => r.TenantId == _tenantB).ToListAsync()).Select(r => r.Id), strict: true);
             Assert.NotNull(await f.GrantRows.Find(g => g.Id == oldB.Id).FirstOrDefaultAsync());
             Assert.NotNull(await f.GrantRows.Find(g => g.Id == manualViewer.Id && g.GrantSource == GrantSource.Manual).FirstOrDefaultAsync());
             Assert.Single(await f.GrantRows.Find(g => g.RoleId == dispatch.Id && g.GrantSource == GrantSource.Manual).ToListAsync());
@@ -283,7 +283,7 @@ public sealed class PutawayPickingPackingPermissionOnboardingMongoTests(Disposab
             var after = await f.RoleRows.Find(r => r.Id == custom.Id).SingleAsync();
             Assert.Equal((custom.Name, custom.DisplayName, custom.Description, false), (after.Name, after.DisplayName, after.Description, after.IsSystem));
             Assert.Equivalent(before.Select(g => (g.Id, g.GrantSource, g.PermissionId)),
-                (await f.GrantRows.Find(g => g.RoleId == custom.Id).ToListAsync()).Select(g => (g.Id, g.GrantSource, g.PermissionId)));
+                (await f.GrantRows.Find(g => g.RoleId == custom.Id).ToListAsync()).Select(g => (g.Id, g.GrantSource, g.PermissionId)), strict: true);
             Assert.Null(await f.GrantRows.Find(g => g.Id == old.Id).FirstOrDefaultAsync());
             Assert.Equal(Expected["WarehouseSupervisor"], await f.KeysAsync(_tenantA, "WarehouseSupervisor"));
             Assert.Equal(Expected["WarehouseOperator"], await f.KeysAsync(_tenantA, "WarehouseOperator"));
