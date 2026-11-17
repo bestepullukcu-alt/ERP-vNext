@@ -224,3 +224,9 @@ doğrulamasından sonra.
 - **g)** Resolve gövde üst sınırı 1024 bayt.
 - **h)** Sözleşme testi x-status DRAFT ya da FROZEN kabul eder; dondurmada FROZEN'a çekilir.
 - **i)** Hata kodu → HTTP durumu eşlemesi testte kaynak taramasıyla ölçülür; tek eşleme tablosu ayrı küçük iş.
+
+## Ek — MOD-0178-FU01 DL-3 ülke alanı geri dönüşü (Beste, 2026-11-17)
+
+Kaynak: WP-0178-FU01-DL3 raporu (commit `365dbe851`). Paket, Reference Data `country` kümesi okunamaz ya da boş olduğunda ne olacağını
+söylemiyor. Sahip kararı **A**: ülke normalde yalnız listeden seçilir; küme okunamaz ya da boşsa alan elle yazılabilir olur ve formda uyarı
+görünür. Gerekçe: Reference Data kesintisi çıkış sevkiyatı açılmasını durdurmasın. Paket sonraki revizyonda bu davranışı yazar.
