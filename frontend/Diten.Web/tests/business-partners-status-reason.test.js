@@ -68,7 +68,7 @@ describe("AC-22: deactivate / activate ask for a reason of 10 to 500 characters"
     const { title, options } = confirms[0];
     expect(title).toBe(action === "deactivate" ? "L:DeactivateTitle" : "L:ActivateTitle");
     expect(options.showInput).toBe(true);
-    expect(options.inputType).toBe("textarea");
+    expect(options.inputType).toBeUndefined(); // prose: the shared confirmation's default textarea
     expect(options.inputRequired).toBe(true);
     expect(options.inputLabel).toBe("L:ReasonLabel");
     expect(options.inputValidationMessage).toBe("L:ReasonLength");

@@ -95,8 +95,8 @@ const BusinessPartnersList = (function () {
             subtext: deactivate ? L().DeactivateSubtext : L().ActivateSubtext,
             confirmButtonText: deactivate ? L().Deactivate : L().Activate,
             cancelButtonText: L().Cancel,
+            // A reason is prose: the shared confirmation's default box (a textarea) — no type is named.
             showInput: true,
-            inputType: 'textarea',
             inputLabel: L().ReasonLabel,
             inputAttributes: { maxlength: REASON_MAX },
             inputRequired: true,
