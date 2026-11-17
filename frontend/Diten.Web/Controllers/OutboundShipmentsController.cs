@@ -1,3 +1,5 @@
+using System.Globalization;
+using System.Net.Http.Json;
 using System.Text.Json;
 using Diten.Web.Models.Inventory;
 using Diten.Web.Models.Warehouse;
@@ -29,6 +31,27 @@ public sealed class OutboundShipmentsController : Controller
 
     /// <summary>The refusals whose <c>details</c> the screen shows (allocation line failures, FEFO deviations, item resolution).</summary>
     private static readonly string[] DetailedCodes = ["WMS_ALLOCATION_FAILED", "FEFO_BYPASS_REASON_REQUIRED", "FEFO_ORDER_VIOLATION", "WMS_ITEM_NOT_RESOLVABLE"];
+
+    // ── MOD-0178-FU01 DL-3 — the recipient from CRM (FU01 pack §8.4, §14; WP-0178-FU01-DL3) ──────────────────────────────────────────
+    // CRM's own keys (never a warehouse key — WarehousePermissionKeys carries none): the picker searches with the first (CRM-ACCOUNT-LOOKUP 1.0.0
+    // U-3), the delivery address list and the Q-12 status read need the second (1.1 U-4 `ship-to`, draft r7). The form draws a CRM control only
+    // for a reader who holds its key (UAS-001 — _Form.cshtml) and every proxy action asks for it again here. CRM's general account endpoints and
+    // its general account read key are not used anywhere in this screen (pack §8.7, CT finding).
+
+    /// <summary>CRM-ACCOUNT-LOOKUP U-1 / U-3 key: the "CRM müşterisi" picker.</summary>
+    public const string CrmLookupPermission = "crm.account.lookup-validation";
+
+    /// <summary>CRM-ACCOUNT-LOOKUP 1.1 U-4 key: the delivery address list, "CRM'den yeniden al" and the Q-12 status read.</summary>
+    public const string CrmShipToPermission = "crm.account-ship-to.read";
+
+    private const string CrmAccounts = "/api/crm/accounts";
+    private const string CrmContract = "crm-account-lookup/1.";
+    private const int CustomerPageSize = 20;
+
+    /// <summary>The proxy's own refusal codes about CRM (the Web's JSON, not a WMS code): search failed, account not found, address not readable.</summary>
+    public const string CustomerSearchFailed = "CUSTOMER_SEARCH_FAILED";
+    public const string CustomerNotFound = "CUSTOMER_NOT_FOUND";
+    public const string CustomerAddressFailed = "CUSTOMER_ADDRESS_FAILED";
 
     private readonly HttpClient _httpClient;
     private readonly string _gatewayUrl;
@@ -192,6 +215,9 @@ public sealed class OutboundShipmentsController : Controller
         o.StagingLocationId,
         o.OrderRef,
         shipTo = o.ShipTo,
+        // FU01 DL-3: the CRM link travels for the Edit form (a hidden field) and the Details badge — the UUID is never drawn on a page
+        o.CustomerRef,
+        o.CustomerAddressId,
         o.Note,
         o.ReadyAt,
         o.CreatedAtUtc,
@@ -284,6 +310,204 @@ public sealed class OutboundShipmentsController : Controller
         return Json(new { available = facts.Available, baseUom = facts.BaseUomId, lotControlled = facts.LotControlled });
     }
 
+    // ── MOD-0178-FU01 DL-3 — CRM customer picker, delivery addresses, country list (pack §8.4) ───────────────────────────────────────────
+    // Pack §14: an action takes ONE page key, so each read exists once per page — Create (`.create`) and Edit (`.update`); no action accepts either.
+
+    // "CRM müşterisi" picker (Create page): CRM-ACCOUNT-LOOKUP U-3 — billable (= active, Q-2) accounts by name / code; id, name, code only.
+    [HttpGet("customers")]
+    public Task<IActionResult> Customers([FromQuery] string? q, [FromQuery] int page = 1, CancellationToken ct = default) =>
+        CustomersAsync(WarehousePermissionKeys.OutboundShipmentsCreate, q, page, ct);
+
+    // The same picker on the Edit page.
+    [HttpGet("edit-customers")]
+    public Task<IActionResult> EditCustomers([FromQuery] string? q, [FromQuery] int page = 1, CancellationToken ct = default) =>
+        CustomersAsync(WarehousePermissionKeys.OutboundShipmentsUpdate, q, page, ct);
+
+    // The chosen account's delivery addresses (Create page): CRM 1.1 U-4, each code with its name in the reader's language (Reference Data).
+    [HttpGet("customer-ship-to/{accountId}")]
+    public Task<IActionResult> CustomerShipTo(string accountId, CancellationToken ct) =>
+        CustomerShipToAsync(WarehousePermissionKeys.OutboundShipmentsCreate, accountId, ct);
+
+    // The same list on the Edit page (a new choice and "CRM'den yeniden al").
+    [HttpGet("edit-customer-ship-to/{accountId}")]
+    public Task<IActionResult> EditCustomerShipTo(string accountId, CancellationToken ct) =>
+        CustomerShipToAsync(WarehousePermissionKeys.OutboundShipmentsUpdate, accountId, ct);
+
+    // The country picker (Create page; hand entry too — no CRM key): Reference Data `country`, lowercase code + the name in the reader's language.
+    [HttpGet("countries")]
+    public Task<IActionResult> Countries(CancellationToken ct) => CountriesAsync(WarehousePermissionKeys.OutboundShipmentsCreate, ct);
+
+    // The same list on the Edit page.
+    [HttpGet("edit-countries")]
+    public Task<IActionResult> EditCountries(CancellationToken ct) => CountriesAsync(WarehousePermissionKeys.OutboundShipmentsUpdate, ct);
+
+    private async Task<IActionResult> CustomersAsync(string pageKey, string? q, int page, CancellationToken ct)
+    {
+        if (!_permissions.Has(pageKey)) return Refuse(403, null, null);
+        // defence in depth (pack §8.4): the picker is not drawn without CRM's key; a direct call is refused here and CRM is never asked
+        if (!_permissions.Has(CrmLookupPermission)) return CrmRefusal(403, CustomerSearchFailed, "Customer.SearchFailed", null);
+        var term = q?.Trim() ?? string.Empty;
+        if (term.Length is < 2 or > 100 || page is < 1 or > 50) return Refuse(400, "VALIDATION_ERROR", null);
+        var gateway = WarehouseProxy.Gateway(_httpClient, _gatewayUrl, Request, User);
+        if (gateway is null) return Refuse(401, null, null);
+
+        var reply = await gateway.GetAsync($"{CrmAccounts}/lookup?search={Uri.EscapeDataString(term)}&page={page}&pageSize={CustomerPageSize}&billableOnly=true", ct);
+        var data = reply.StatusCode == 200 ? reply.Read<CrmLookupEnvelope>()?.Data : null;
+        if (data?.Items is null || data.ContractVersion?.StartsWith(CrmContract, StringComparison.Ordinal) != true)
+        {
+            // 400 / 401 / 403 / 5xx / timeout / unreadable body are one answer for the reader (contract §5); only the status and the correlation id are logged
+            _logger.LogWarning("Outbound customer search could not be read: status {Status} (correlation {CorrelationId}).", reply.StatusCode, reply.CorrelationId);
+            return CrmRefusal(503, CustomerSearchFailed, "Customer.SearchFailed", reply.CorrelationId);
+        }
+
+        var rows = data.Items.Where(r => Guid.TryParse(r.AccountId, out _) && !string.IsNullOrWhiteSpace(r.Name)).ToList();
+        return Json(new
+        {
+            items = rows.Select(r => new { value = Guid.Parse(r.AccountId!).ToString("D"), text = r.Name!.Trim(), sub = r.Code?.Trim() }),
+            hasMore = (long)page * CustomerPageSize < (data.Total ?? 0)
+        });
+    }
+
+    private async Task<IActionResult> CustomerShipToAsync(string pageKey, string accountId, CancellationToken ct)
+    {
+        if (!_permissions.Has(pageKey)) return Refuse(403, null, null);
+        if (!_permissions.Has(CrmShipToPermission)) return CrmRefusal(403, CustomerAddressFailed, "Customer.AddressFailed", null);
+        if (!WarehouseProxy.TryId(accountId, out var account)) return Refuse(400, "VALIDATION_ERROR", null);
+        var gateway = WarehouseProxy.Gateway(_httpClient, _gatewayUrl, Request, User);
+        if (gateway is null) return Refuse(401, null, null);
+
+        var reply = await gateway.GetAsync($"{CrmAccounts}/{account}/ship-to", ct);
+        var shipTo = ShipTo(reply, account);
+        if (shipTo is null)
+        {
+            _logger.LogWarning("Outbound customer ship-to read of account {AccountId} failed: status {Status} (correlation {CorrelationId}).",
+                account, reply.StatusCode, reply.CorrelationId);
+            // 404 = no such account for this tenant (no link); everything else — 400 / 401 / 403 / 5xx / timeout / a body outside the contract — is
+            // "the address could not be read" (the link stays, the address is typed by hand)
+            return reply.StatusCode == 404
+                ? CrmRefusal(404, CustomerNotFound, "Customer.NotFound", reply.CorrelationId)
+                : CrmRefusal(503, CustomerAddressFailed, "Customer.AddressFailed", reply.CorrelationId);
+        }
+
+        var addresses = shipTo.Addresses!;
+        var sets = await Task.WhenAll(
+            NamesOfAsync("country", addresses.Select(a => a.CountryRef), ct),
+            NamesOfAsync("city", addresses.Select(a => a.CityRef), ct),
+            NamesOfAsync("district", addresses.Select(a => a.DistrictRef), ct));
+        var language = Language();
+        return Json(new
+        {
+            accountId = account,
+            code = shipTo.Code!.Trim(),
+            name = shipTo.Name!.Trim(),
+            defaultAddressId = shipTo.DefaultAddressId,
+            addresses = addresses.Select(a => new
+            {
+                a.AddressId,
+                a.Kind,
+                label = Blank(a.Label),
+                a.IsDefault,
+                // the frozen Address.country is a lowercase code (ASSUMPTION-FU01-03)
+                country = Coded(Blank(a.CountryRef)?.ToLowerInvariant(), sets[0], language),
+                city = Coded(Blank(a.CityRef), sets[1], language),
+                district = Coded(Blank(a.DistrictRef), sets[2], language),
+                postalCode = Blank(a.PostalCode),
+                addressLine = Blank(a.AddressLine)
+            })
+        });
+    }
+
+    private async Task<IActionResult> CountriesAsync(string pageKey, CancellationToken ct)
+    {
+        if (!_permissions.Has(pageKey)) return Refuse(403, null, null);
+        var values = await ReferenceSetAsync("country", ct);
+        var language = Language();
+        var items = (values ?? [])
+            .Where(v => v.IsActive && !string.IsNullOrWhiteSpace(v.Value))
+            .Select(v => new { value = v.Value!.Trim().ToLowerInvariant(), text = Blank(v.TextFor(language)) ?? v.Value!.Trim() })
+            .GroupBy(v => v.value, StringComparer.Ordinal).Select(g => g.First())
+            .OrderBy(v => v.text, StringComparer.Create(CultureInfo.CurrentUICulture, ignoreCase: true))
+            .ToList();
+        return Json(new { items, available = values is not null });
+    }
+
+    /// <summary>
+    /// The U-4 answer as the contract draft (r7 §2.2, §4) allows it, or null: 200, the asked account, a 1.x contract version, a name, a code and a
+    /// status, an address list whose ids are filled, at most one default and a <c>defaultAddressId</c> that is in the list. Anything else is
+    /// "could not be read" — the caller decides by the HTTP status whether that means "not found".
+    /// </summary>
+    private static CrmShipToDto? ShipTo(GatewayReply reply, string account)
+    {
+        if (reply.StatusCode != 200) return null;
+        var data = reply.Read<CrmShipToEnvelope>()?.Data;
+        if (data?.Addresses is null || !Guid.TryParse(data.AccountId, out var answered) || answered.ToString("D") != account
+            || data.ContractVersion?.StartsWith(CrmContract, StringComparison.Ordinal) != true
+            || string.IsNullOrWhiteSpace(data.Name) || string.IsNullOrWhiteSpace(data.Code) || string.IsNullOrWhiteSpace(data.Status))
+            return null;
+        if (data.Addresses.Any(a => a is null || string.IsNullOrWhiteSpace(a.AddressId)) || data.Addresses.Count(a => a.IsDefault) > 1) return null;
+        if (!string.IsNullOrWhiteSpace(data.DefaultAddressId) && data.Addresses.All(a => a.AddressId != data.DefaultAddressId)) return null;
+        return data;
+    }
+
+    /// <summary>
+    /// Q-12 (pack §8.4): after a SUCCESSFUL Edit / "Sevke hazır" of an outbound with a CRM account, a reader who holds the ship-to key gets a
+    /// warning when the account is no longer active — the Web's own JSON, no second WMS call, never a refusal. An unreadable answer is no warning.
+    /// </summary>
+    private async Task<object?> CustomerWarningAsync(WarehouseGatewayClient gateway, WmsOutboundViewDto? view, CancellationToken ct)
+    {
+        if (!_permissions.Has(CrmShipToPermission) || !WarehouseProxy.TryId(view?.CustomerRef, out var account)) return null;
+        var reply = await gateway.GetAsync($"{CrmAccounts}/{account}/ship-to", ct);
+        var shipTo = ShipTo(reply, account);
+        if (shipTo is null)
+        {
+            _logger.LogInformation("Outbound {OutboundId}: the customer status of account {AccountId} could not be read: status {Status} (correlation {CorrelationId}).",
+                view!.OutboundId, account, reply.StatusCode, reply.CorrelationId);
+            return null;
+        }
+
+        // the 1.1 answer carries no isBillable; "active" ⇔ billable is the contract's invariant (crm-account-lookup §2.2)
+        return string.Equals(shipTo.Status!.Trim(), "active", StringComparison.Ordinal) ? null : new { code = "CustomerNotActive", accountCode = shipTo.Code!.Trim() };
+    }
+
+    /// <summary>A code with its name in the reader's language; <c>name</c> is null when Reference Data could not say (the form writes "Ad okunamadı").</summary>
+    private static object? Coded(string? code, List<ReferenceValueDto>? values, string language)
+    {
+        if (code is null) return null;
+        var name = values?.FirstOrDefault(v => string.Equals(v.Value?.Trim(), code, StringComparison.OrdinalIgnoreCase))?.TextFor(language);
+        return new { code, name = Blank(name) };
+    }
+
+    /// <summary>The set's values when at least one address names a code of it (no read otherwise); null when the set could not be read.</summary>
+    private Task<List<ReferenceValueDto>?> NamesOfAsync(string setCode, IEnumerable<string?> codes, CancellationToken ct) =>
+        codes.Any(c => !string.IsNullOrWhiteSpace(c)) ? ReferenceSetAsync(setCode, ct) : Task.FromResult<List<ReferenceValueDto>?>(null);
+
+    /// <summary>
+    /// A Reference Data set's published values for the signed-in tenant user (Platform consumable-sets route — any tenant role, no CRM key), read
+    /// with the Web's one reader, unchanged (WP-0178-FU01-DL3 K-2). Null = could not be read.
+    /// </summary>
+    private async Task<List<ReferenceValueDto>?> ReferenceSetAsync(string setCode, CancellationToken ct)
+    {
+        var tenantId = User.Claims.FirstOrDefault(x => x.Type == "tenantId" || x.Type == "tenant_id" || x.Type.EndsWith("/tenantId", StringComparison.OrdinalIgnoreCase))?.Value;
+        using var response = await new CrmReferenceSetReader(_httpClient, _gatewayUrl, _logger)
+            .ReadAsync(setCode, Diten.Web.Services.Auth.AuthTokenCookies.GetAccessToken(Request), tenantId, ct);
+        if (response is null || !response.IsSuccessStatusCode) return null;
+        try
+        {
+            return (await response.Content.ReadFromJsonAsync<ReferenceValuesEnvelope>(InventoryGatewayClient.Json, ct))?.Data?.Items;
+        }
+        catch (JsonException)
+        {
+            return null;
+        }
+    }
+
+    private static string Language() => CultureInfo.CurrentUICulture.TwoLetterISOLanguageName;
+
+    private static string? Blank(string? value) => string.IsNullOrWhiteSpace(value) ? null : value.Trim();
+
+    private IActionResult CrmRefusal(int status, string code, string wordKey, string? correlationId) =>
+        WarehouseProxy.Error(status, code, _localizer[wordKey].Value, correlationId);
+
     // ── writes (pack §11.3) ───────────────────────────────────────────────────────────────────────────────
 
     // "Tahsisi önizle" (§8.17 step 7): steps 1-4 without a write — lots in FEFO order, the allocatable quantity, a deviation's FEFO mode.
@@ -324,7 +548,7 @@ public sealed class OutboundShipmentsController : Controller
             return Refuse(400, "VALIDATION_ERROR", null);
         var key = Guid.Parse(model.IdempotencyKey!).ToString("D");
         changes["idempotencyKey"] = key;
-        return await WriteAsync("update", HttpMethod.Put, $"{Base}/{outboundId}", changes, key, model.IfMatch, "Warehouse.Outbound.Saved.Updated", ct);
+        return await WriteAsync("update", HttpMethod.Put, $"{Base}/{outboundId}", changes, key, model.IfMatch, "Warehouse.Outbound.Saved.Updated", ct, customerCheck: true);
     }
 
     // "Sevke hazır" (§8.21): Packed → ReadyToShip; a 422 FEFO_BYPASS_REASON_REQUIRED comes back with its deviations and the same dialog asks a reason
@@ -341,7 +565,7 @@ public sealed class OutboundShipmentsController : Controller
         var body = new Dictionary<string, object?> { ["idempotencyKey"] = key };
         if (model.FefoBypassReasons is { Count: > 0 } reasons)
             body["fefoBypassReasons"] = reasons.Select(r => new { allocSeq = r.AllocSeq, reason = r.Reason!.Trim() }).ToList(); // the service owns 10-1000
-        return await WriteAsync("release", HttpMethod.Post, $"{Base}/{outboundId}/release", body, key, model.IfMatch, "Warehouse.Outbound.Saved.Released", ct);
+        return await WriteAsync("release", HttpMethod.Post, $"{Base}/{outboundId}/release", body, key, model.IfMatch, "Warehouse.Outbound.Saved.Released", ct, customerCheck: true);
     }
 
     // "Sevkiyatı kontrol et" (§8.21): reads MVP-6's shipments for this outbound; Shipped when one is dispatched, else unchanged with the reason.
@@ -443,6 +667,14 @@ public sealed class OutboundShipmentsController : Controller
         var address = new Dictionary<string, object?> { ["name"] = a.Name.Trim(), ["country"] = a.Country.Trim() };
         foreach (var (name, value) in new[] { ("city", a.City), ("postalCode", a.PostalCode), ("line1", a.Line1), ("line2", a.Line2) })
             if (!string.IsNullOrWhiteSpace(value)) address[name] = value.Trim();
+        // FU01 DL-3 (pack §4.1a, §12): the optional code / name members — an empty one is not sent (rule 4); over its limit is not the contract shape
+        foreach (var (name, value, max) in new[] { ("countryName", a.CountryName, 200), ("cityRef", a.CityRef, 100), ("district", a.District, 200), ("districtRef", a.DistrictRef, 100) })
+        {
+            if (string.IsNullOrWhiteSpace(value)) continue;
+            if (value.Trim().Length > max) return null;
+            address[name] = value.Trim();
+        }
+
         return address;
     }
 
@@ -512,18 +744,22 @@ public sealed class OutboundShipmentsController : Controller
         return CustomerLink(customerRef, customerAddressId, body) ? body : null;
     }
 
-    private async Task<IActionResult> WriteAsync(string operation, HttpMethod method, string path, object body, string key, string? ifMatch, string savedKey, CancellationToken ct)
+    private async Task<IActionResult> WriteAsync(string operation, HttpMethod method, string path, object body, string key, string? ifMatch, string savedKey,
+        CancellationToken ct, bool customerCheck = false)
     {
         var gateway = WarehouseProxy.Gateway(_httpClient, _gatewayUrl, Request, User);
         if (gateway is null) return Refuse(401, null, null);
         var reply = await gateway.SendAsync(method, path, body, key, ifMatch, ct);
         if (!reply.IsSuccess) return Failed(operation, reply);
         var view = reply.Read<WmsOutboundViewDto>();
-        return Json(new
+        var answer = new Dictionary<string, object?>(StringComparer.Ordinal)
         {
-            success = true, id = view?.OutboundId, number = view?.OutboundNumber, status = view?.Status,
-            etag = reply.ETag ?? (view is null ? null : $"W/\"{view.Version}\""), message = _localizer[savedKey].Value
-        });
+            ["success"] = true, ["id"] = view?.OutboundId, ["number"] = view?.OutboundNumber, ["status"] = view?.Status,
+            ["etag"] = reply.ETag ?? (view is null ? null : $"W/\"{view.Version}\""), ["message"] = _localizer[savedKey].Value
+        };
+        // Q-12: only after the service said yes — the write is done whatever CRM answers
+        if (customerCheck && await CustomerWarningAsync(gateway, view, ct) is { } warning) answer["customerWarning"] = warning;
+        return Json(answer);
     }
 
     private async Task<MasterLabels> LabelsAsync(WmsOutboundViewDto view, CancellationToken ct)
@@ -546,7 +782,7 @@ public sealed class OutboundShipmentsController : Controller
         _logger.LogWarning("Outbound {Operation} refused with {Status} {Code} (correlation {CorrelationId}).",
             operation, reply.StatusCode, error?.Code, error?.CorrelationId ?? reply.CorrelationId);
         var details = error?.Code is { } code && DetailedCodes.Contains(code, StringComparer.Ordinal) ? error.Details : null;
-        var message = _localizer[WarehouseErrorMessages.KeyForS2(error?.Code, reply.StatusCode)].Value;
+        var message = _localizer[WarehouseErrorMessages.KeyForOutbound(error?.Code, reply.StatusCode)].Value;
         if (details is null) return WarehouseProxy.Error(reply.StatusCode, error?.Code, message, error?.CorrelationId ?? reply.CorrelationId);
         return new JsonResult(new
         {
@@ -556,5 +792,5 @@ public sealed class OutboundShipmentsController : Controller
     }
 
     private IActionResult Refuse(int status, string? code, string? correlationId) =>
-        WarehouseProxy.Error(status, code, _localizer[WarehouseErrorMessages.KeyForS2(code, status)].Value, correlationId);
+        WarehouseProxy.Error(status, code, _localizer[WarehouseErrorMessages.KeyForOutbound(code, status)].Value, correlationId);
 }

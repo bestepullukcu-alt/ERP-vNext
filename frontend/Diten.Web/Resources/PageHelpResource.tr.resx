@@ -2150,7 +2150,7 @@
     <value>Alıcı</value>
   </data>
   <data name="Help.OUTBOUNDSHIPMENTS.Step4" xml:space="preserve">
-    <value>Alıcının adını, ülkesini ve adresini elle yazın.</value>
+    <value>Alıcının adını, ülkesini ve adresini elle yazın ya da — CRM yetkiniz varsa — “CRM müşterisi” alanından seçin. Teslimat adresi listesi görünürse adresi onaylayın; alanları gerekirse düzenleyin.</value>
   </data>
   <data name="Help.OUTBOUNDSHIPMENTS.Step5Title" xml:space="preserve">
     <value>Kaydet</value>

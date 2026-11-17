@@ -594,15 +594,17 @@ describe('MOD-0178-FU01 DL-1 — the outbound lines table and the line panel', (
             expect(css).toMatch(/@media \(max-width: 575\.98px\)\s*\{\s*\.wh-confirm-panel\.offcanvas-end\s*\{\s*inline-size:\s*100%;/);
         });
 
-        it('page help (§25): step 2 is the side panel, step 3 the preview and "Lot Değiştir", step 4 promises the hand-written recipient only, Immediate says a preview reserves nothing', () => {
+        // DL-3 (WP-0178-FU01-DL3 A-10 / B-5): step 4 now offers the CRM pick too — conditionally (warehouse-fu01-dl3-customer.test.js holds its wording)
+        it('page help (§25): step 2 is the side panel, step 3 the preview and "Lot Değiştir", step 4 keeps the hand-written recipient and never promises CRM unconditionally, Immediate says a preview reserves nothing', () => {
             const help = resx('Resources/PageHelpResource.tr.resx');
             expect(help['Help.OUTBOUNDSHIPMENTS.Step2']).toContain(WORDS.LineAdd);
             expect(help['Help.OUTBOUNDSHIPMENTS.Step2']).toContain(WORDS['LinePanel.Save']);
             expect(help['Help.OUTBOUNDSHIPMENTS.Step3']).toContain(WORDS['Warehouse.Outbound.Action.Preview']);
             expect(help['Help.OUTBOUNDSHIPMENTS.Step3']).toContain(WORDS['LinePanel.ChangeLot']);
-            expect(help['Help.OUTBOUNDSHIPMENTS.Step4']).not.toMatch(/CRM/i);
+            expect(help['Help.OUTBOUNDSHIPMENTS.Step4']).toMatch(/elle yazın/);
+            expect(help['Help.OUTBOUNDSHIPMENTS.Step4']).toMatch(/CRM yetkiniz varsa/);
             expect(help['Help.OUTBOUNDSHIPMENTS.Immediate']).toMatch(/stok ayırmaz/);
-            LANGS.forEach((lang) => expect(resx(`Resources/PageHelpResource.${lang}.resx`)['Help.OUTBOUNDSHIPMENTS.Step4'], lang).not.toMatch(/CRM/i));
+            LANGS.forEach((lang) => expect(resx(`Resources/PageHelpResource.${lang}.resx`)['Help.OUTBOUNDSHIPMENTS.Step4'], lang).toMatch(/CRM/));
         });
     });
 

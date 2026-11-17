@@ -232,6 +232,21 @@ public static class WarehouseErrorMessages
     public static string KeyForS2(string? code, int status) =>
         code is not null && S2Codes.Contains(code, StringComparer.Ordinal) ? "Warehouse.Error." + code : KeyFor(code, status);
 
+    /// <summary>
+    /// MOD-0178-FU01 DL-3 (WP-0178-FU01-DL3 K-1) — the three CRM refusals of an outbound save (pack §8.5: 422 not found / not active, 503 directory
+    /// unavailable). Only the OUTBOUND screen meets them, so they are NOT in <see cref="S2Codes"/> (that list binds the PickTasks and Packing
+    /// families to seven languages too); only the OutboundShipmentsIndex family carries <see cref="OutboundCustomerKeys"/>.
+    /// </summary>
+    public static readonly IReadOnlyList<string> OutboundCustomerCodes =
+        ["WMS_CUSTOMER_NOT_FOUND", "WMS_CUSTOMER_NOT_ACTIVE", "WMS_CUSTOMER_DIRECTORY_UNAVAILABLE"];
+
+    /// <summary>The outbound family's extra error keys.</summary>
+    public static IEnumerable<string> OutboundCustomerKeys => OutboundCustomerCodes.Select(c => "Warehouse.Error." + c);
+
+    /// <summary>The outbound screen's lookup: its customer codes, then the S2 lookup.</summary>
+    public static string KeyForOutbound(string? code, int status) =>
+        code is not null && OutboundCustomerCodes.Contains(code, StringComparer.Ordinal) ? "Warehouse.Error." + code : KeyForS2(code, status);
+
     public static string KeyFor(string? code, int status)
     {
         if (code is not null && Codes.Contains(code, StringComparer.Ordinal)) return "Warehouse.Error." + code;

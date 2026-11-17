@@ -2150,7 +2150,7 @@
     <value>Destinatario</value>
   </data>
   <data name="Help.OUTBOUNDSHIPMENTS.Step4" xml:space="preserve">
-    <value>Escriba a mano el nombre, el país y la dirección del destinatario.</value>
+    <value>Escriba a mano el nombre, el país y la dirección del destinatario o, si tiene acceso a CRM, elíjalo en «Cliente de CRM». Si aparece una lista de direcciones de entrega, confirme la dirección; edite los campos si hace falta.</value>
   </data>
   <data name="Help.OUTBOUNDSHIPMENTS.Step5Title" xml:space="preserve">
     <value>Guardar</value>

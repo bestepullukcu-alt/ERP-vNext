@@ -258,4 +258,31 @@
   <data name="LineLimitReached" xml:space="preserve"><value>An outbound shipment holds at most 100 lines; no more lines can be added.</value></data>
   <data name="LotNoLongerEligible" xml:space="preserve"><value>The chosen lot is no longer eligible.</value></data>
   <data name="AllocFefoReason" xml:space="preserve"><value>FEFO reason</value></data>
+  <data name="FieldDistrict" xml:space="preserve"><value>District</value></data>
+  <data name="Customer.Picker" xml:space="preserve"><value>CRM customer</value></data>
+  <data name="Customer.PickerPlaceholder" xml:space="preserve"><value>Search by name or code (at least 2 characters)</value></data>
+  <data name="Customer.PickerHint" xml:space="preserve"><value>Optional. Without a choice, write the recipient by hand below.</value></data>
+  <data name="Customer.SearchFailed" xml:space="preserve"><value>The CRM search could not be made — enter the recipient by hand.</value></data>
+  <data name="Customer.Unlink" xml:space="preserve"><value>Remove Link</value></data>
+  <data name="Customer.SaveUnlinked" xml:space="preserve"><value>Remove Link and Save by Hand</value></data>
+  <data name="Customer.Badge" xml:space="preserve"><value>CRM customer</value></data>
+  <data name="Customer.SavedValueSuffix" xml:space="preserve"><value>(saved value)</value></data>
+  <data name="Customer.FilledFrom" xml:space="preserve"><value>Filled from the CRM record ({0}). A change is written to this shipment only.</value></data>
+  <data name="Customer.Linked" xml:space="preserve"><value>This shipment is linked to a CRM customer. A change is written to this shipment only.</value></data>
+  <data name="Customer.CountriesUnavailable" xml:space="preserve"><value>The country list could not be read — type the country.</value></data>
+  <data name="Customer.Address" xml:space="preserve"><value>Delivery address</value></data>
+  <data name="Customer.AddressKind.primary" xml:space="preserve"><value>Main address</value></data>
+  <data name="Customer.AddressKind.delivery" xml:space="preserve"><value>Delivery address</value></data>
+  <data name="Customer.NoAddress" xml:space="preserve"><value>This CRM record has no delivery address — enter the address by hand.</value></data>
+  <data name="Customer.NotFound" xml:space="preserve"><value>The CRM record was not found — enter the recipient by hand.</value></data>
+  <data name="Customer.AddressFailed" xml:space="preserve"><value>The CRM address could not be read — enter the address by hand.</value></data>
+  <data name="Customer.NameUnreadable" xml:space="preserve"><value>Name could not be read</value></data>
+  <data name="Customer.Refetch" xml:space="preserve"><value>Reload from CRM</value></data>
+  <data name="Customer.AddressChangeConfirm" xml:space="preserve"><value>The address you chose will replace the fields you edited. Continue?</value></data>
+  <data name="Customer.AddressChangeApply" xml:space="preserve"><value>Change Address</value></data>
+  <data name="Customer.NotActiveWarning" xml:space="preserve"><value>This CRM customer is no longer active ({0}). The shipment was saved and continues.</value></data>
+  <data name="Customer.Ok" xml:space="preserve"><value>OK</value></data>
+  <data name="Warehouse.Error.WMS_CUSTOMER_NOT_FOUND" xml:space="preserve"><value>The chosen CRM customer was not found. Choose another customer, or remove the link and enter the recipient by hand.</value></data>
+  <data name="Warehouse.Error.WMS_CUSTOMER_NOT_ACTIVE" xml:space="preserve"><value>The chosen CRM customer is not active; only an active customer can be chosen for a new shipment.</value></data>
+  <data name="Warehouse.Error.WMS_CUSTOMER_DIRECTORY_UNAVAILABLE" xml:space="preserve"><value>The customer could not be checked because CRM could not be reached. Try again later, or remove the link and save by hand.</value></data>
 </root>

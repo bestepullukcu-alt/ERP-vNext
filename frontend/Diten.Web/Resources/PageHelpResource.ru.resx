@@ -2150,7 +2150,7 @@
     <value>Получатель</value>
   </data>
   <data name="Help.OUTBOUNDSHIPMENTS.Step4" xml:space="preserve">
-    <value>Введите вручную имя, страну и адрес получателя.</value>
+    <value>Введите вручную имя, страну и адрес получателя или — если у вас есть доступ к CRM — выберите его в поле «Клиент CRM». Если появится список адресов доставки, подтвердите адрес; при необходимости измените поля.</value>
   </data>
   <data name="Help.OUTBOUNDSHIPMENTS.Step5Title" xml:space="preserve">
     <value>Сохранение</value>

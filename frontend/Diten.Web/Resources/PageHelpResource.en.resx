@@ -2150,7 +2150,7 @@
     <value>Recipient</value>
   </data>
   <data name="Help.OUTBOUNDSHIPMENTS.Step4" xml:space="preserve">
-    <value>Write the recipient's name, country and address by hand.</value>
+    <value>Write the recipient's name, country and address by hand or — if you have CRM access — pick the recipient in “CRM customer”. If a delivery address list appears, confirm the address; edit the fields if needed.</value>
   </data>
   <data name="Help.OUTBOUNDSHIPMENTS.Step5Title" xml:space="preserve">
     <value>Save</value>

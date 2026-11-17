@@ -2150,7 +2150,7 @@
     <value>收货人</value>
   </data>
   <data name="Help.OUTBOUNDSHIPMENTS.Step4" xml:space="preserve">
-    <value>手动填写收货人的名称、国家和地址。</value>
+    <value>手动填写收货人的名称、国家和地址；如果您有 CRM 权限，也可以在“CRM 客户”中选择。如果出现收货地址列表，请确认地址，必要时可修改字段。</value>
   </data>
   <data name="Help.OUTBOUNDSHIPMENTS.Step5Title" xml:space="preserve">
     <value>保存</value>

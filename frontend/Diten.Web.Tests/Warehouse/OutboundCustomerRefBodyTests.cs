@@ -103,6 +103,87 @@ public sealed class OutboundCustomerRefBodyTests
     }
 
     /// <summary>
+    /// MOD-0178-FU01 DL-3 (WP-0178-FU01-DL3 A-1, pack §4.1a, §12) — the four code / name members of the ship-to reach the wire (create, preview,
+    /// edit) trimmed, an empty one is not sent (rule 4), one over its limit is not the contract shape; each body is valid against the frozen
+    /// WMS-BUNDLE 1.3.0 request schema as it is.
+    /// </summary>
+    [Fact]
+    public void The_four_address_members_of_a_CRM_copy_reach_the_wire_and_the_frozen_schema()
+    {
+        var model = Model(Account, "primary");
+        model.ShipTo = new OutboundAddressRequest
+        {
+            Name = "Ada Hastanesi", Country = "tr", CountryName = " Türkiye ", City = "İstanbul", CityRef = "ist", District = "Kadıköy", DistrictRef = " kadikoy ",
+            PostalCode = "34710", Line1 = "Örnek Cad. No: 1"
+        };
+
+        var create = OutboundShipmentsController.CreateBody(model, requireShipTo: true)!;
+        create["idempotencyKey"] = "6f1c2a8e-1b7d-4c55-9a43-0d6b8f1e2c3a";
+        var wire = Wire(create);
+        var shipTo = wire["shipTo"]!.AsObject();
+        Assert.Equal("tr", shipTo["country"]!.GetValue<string>());
+        Assert.Equal("Türkiye", shipTo["countryName"]!.GetValue<string>());
+        Assert.Equal("ist", shipTo["cityRef"]!.GetValue<string>());
+        Assert.Equal("Kadıköy", shipTo["district"]!.GetValue<string>());
+        Assert.Equal("kadikoy", shipTo["districtRef"]!.GetValue<string>());
+        AssertFrozenValid("CreateOutboundShipmentRequest", wire);
+        AssertFrozenValid("PreviewOutboundAllocationRequest", Wire(OutboundShipmentsController.CreateBody(model, requireShipTo: false)!));
+
+        // a hand-entered recipient: none of the four is a member (never null, never empty)
+        model.ShipTo = new OutboundAddressRequest { Name = "Klinik", Country = "tr", CountryName = " ", CityRef = "", District = null };
+        var byHand = Wire(OutboundShipmentsController.CreateBody(model, requireShipTo: true)!)["shipTo"]!.AsObject();
+        Assert.Equal(["country", "name"], byHand.Select(p => p.Key).Order(StringComparer.Ordinal));
+
+        // the limits (pack §12): names 200, codes 100 — over the limit is refused by the proxy
+        foreach (var bad in new[]
+                 {
+                     new OutboundAddressRequest { Name = "K", Country = "tr", CountryName = new string('a', 201) },
+                     new OutboundAddressRequest { Name = "K", Country = "tr", District = new string('a', 201) },
+                     new OutboundAddressRequest { Name = "K", Country = "tr", CityRef = new string('a', 101) },
+                     new OutboundAddressRequest { Name = "K", Country = "tr", DistrictRef = new string('a', 101) }
+                 })
+        {
+            model.ShipTo = bad;
+            Assert.Null(OutboundShipmentsController.CreateBody(model, requireShipTo: true));
+        }
+
+        // Edit: the ship-to copy with its codes, an unchanged account with another address (F-8)
+        var edit = OutboundShipmentsController.EditBody(JsonDocument.Parse(
+            $$"""{"shipTo":{"name":"Ada","country":"Türkiye","countryName":null,"city":"Ankara","cityRef":"ank","district":"Çankaya","districtRef":"cankaya","postalCode":null,"line1":null,"line2":null},"customerRef":"{{Account}}","customerAddressId":"branch-2"}""").RootElement);
+        Assert.NotNull(edit);
+        var editWire = Wire(edit!);
+        Assert.Equal(["city", "cityRef", "country", "district", "districtRef", "name"], editWire["shipTo"]!.AsObject().Select(p => p.Key).Order(StringComparer.Ordinal));
+        Assert.Equal("Türkiye", editWire["shipTo"]!["country"]!.GetValue<string>()); // an old free-text country goes as it is (F-11)
+        editWire["idempotencyKey"] = "6f1c2a8e-1b7d-4c55-9a43-0d6b8f1e2c3a";
+        AssertFrozenValid("UpdateOutboundShipmentRequest", editWire);
+    }
+
+    /// <summary>
+    /// A-1 / AC-30: the view the Details and Edit pages read carries the CRM link and the four address members of the service's answer — the Web
+    /// DTOs dropped them before DL-3.
+    /// </summary>
+    [Fact]
+    public void The_view_the_pages_read_carries_the_link_and_the_four_address_members()
+    {
+        var view = JsonSerializer.Deserialize<WmsOutboundViewDto>(
+            """{"outboundId":"o","outboundNumber":"GMG-OUT-000001","status":"Allocated","version":1,"customerRef":"ACCOUNT","customerAddressId":"primary","shipTo":{"name":"Ada","country":"tr","countryName":"Türkiye","city":"İstanbul","cityRef":"ist","district":"Kadıköy","districtRef":"kadikoy"}}""".Replace("ACCOUNT", Account),
+            InventoryGatewayClient.Json)!;
+        var shaped = JsonNode.Parse(JsonSerializer.Serialize(OutboundShipmentsController.Shape(view, MasterLabels.None), new JsonSerializerOptions(JsonSerializerDefaults.Web)))!.AsObject();
+        Assert.Equal(Account, shaped["customerRef"]!.GetValue<string>());
+        Assert.Equal("primary", shaped["customerAddressId"]!.GetValue<string>());
+        var shipTo = shaped["shipTo"]!.AsObject();
+        Assert.Equal("Türkiye", shipTo["countryName"]!.GetValue<string>());
+        Assert.Equal("ist", shipTo["cityRef"]!.GetValue<string>());
+        Assert.Equal("Kadıköy", shipTo["district"]!.GetValue<string>());
+        Assert.Equal("kadikoy", shipTo["districtRef"]!.GetValue<string>());
+
+        var byHand = JsonSerializer.Deserialize<WmsOutboundViewDto>("""{"outboundId":"o","status":"Allocated","version":1,"shipTo":{"name":"Klinik","country":"Türkiye"}}""", InventoryGatewayClient.Json)!;
+        var plain = JsonNode.Parse(JsonSerializer.Serialize(OutboundShipmentsController.Shape(byHand, MasterLabels.None), new JsonSerializerOptions(JsonSerializerDefaults.Web)))!.AsObject();
+        Assert.Null(plain["customerRef"]);
+        Assert.Null(plain["shipTo"]!["countryName"]);
+    }
+
+    /// <summary>
     /// WMS-BUNDLE 1.3.0 (AC-21) names the link members on the request schemas: a body valid but for one member is accepted with a well-formed
     /// value and refused with JSON null (rule 4), a wrong type or an empty / over-long address id — so the full-body checks above are not vacuous.
     /// </summary>

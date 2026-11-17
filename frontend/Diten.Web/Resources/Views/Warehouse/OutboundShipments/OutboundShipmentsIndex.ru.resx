@@ -258,4 +258,31 @@
   <data name="LineLimitReached" xml:space="preserve"><value>Отгрузка содержит не более 100 строк; добавить строки нельзя.</value></data>
   <data name="LotNoLongerEligible" xml:space="preserve"><value>Выбранная партия больше не подходит.</value></data>
   <data name="AllocFefoReason" xml:space="preserve"><value>Причина FEFO</value></data>
+  <data name="FieldDistrict" xml:space="preserve"><value>Район</value></data>
+  <data name="Customer.Picker" xml:space="preserve"><value>Клиент CRM</value></data>
+  <data name="Customer.PickerPlaceholder" xml:space="preserve"><value>Поиск по названию или коду (не менее 2 символов)</value></data>
+  <data name="Customer.PickerHint" xml:space="preserve"><value>Необязательно. Если не выбрать, введите получателя вручную ниже.</value></data>
+  <data name="Customer.SearchFailed" xml:space="preserve"><value>Не удалось выполнить поиск в CRM — введите получателя вручную.</value></data>
+  <data name="Customer.Unlink" xml:space="preserve"><value>Убрать Связь</value></data>
+  <data name="Customer.SaveUnlinked" xml:space="preserve"><value>Убрать Связь и Сохранить Вручную</value></data>
+  <data name="Customer.Badge" xml:space="preserve"><value>Клиент CRM</value></data>
+  <data name="Customer.SavedValueSuffix" xml:space="preserve"><value>(сохранённое значение)</value></data>
+  <data name="Customer.FilledFrom" xml:space="preserve"><value>Заполнено из записи CRM ({0}). Изменение записывается только в эту отгрузку.</value></data>
+  <data name="Customer.Linked" xml:space="preserve"><value>Эта отгрузка связана с клиентом CRM. Изменение записывается только в эту отгрузку.</value></data>
+  <data name="Customer.CountriesUnavailable" xml:space="preserve"><value>Не удалось прочитать список стран — введите страну.</value></data>
+  <data name="Customer.Address" xml:space="preserve"><value>Адрес доставки</value></data>
+  <data name="Customer.AddressKind.primary" xml:space="preserve"><value>Основной адрес</value></data>
+  <data name="Customer.AddressKind.delivery" xml:space="preserve"><value>Адрес доставки</value></data>
+  <data name="Customer.NoAddress" xml:space="preserve"><value>В этой записи CRM нет адреса доставки — введите адрес вручную.</value></data>
+  <data name="Customer.NotFound" xml:space="preserve"><value>Запись CRM не найдена — введите получателя вручную.</value></data>
+  <data name="Customer.AddressFailed" xml:space="preserve"><value>Не удалось прочитать адрес из CRM — введите адрес вручную.</value></data>
+  <data name="Customer.NameUnreadable" xml:space="preserve"><value>Название не прочитано</value></data>
+  <data name="Customer.Refetch" xml:space="preserve"><value>Загрузить из CRM Заново</value></data>
+  <data name="Customer.AddressChangeConfirm" xml:space="preserve"><value>Выбранный адрес заменит изменённые вами поля. Продолжить?</value></data>
+  <data name="Customer.AddressChangeApply" xml:space="preserve"><value>Сменить Адрес</value></data>
+  <data name="Customer.NotActiveWarning" xml:space="preserve"><value>Этот клиент CRM больше не активен ({0}). Отгрузка сохранена и продолжается.</value></data>
+  <data name="Customer.Ok" xml:space="preserve"><value>Понятно</value></data>
+  <data name="Warehouse.Error.WMS_CUSTOMER_NOT_FOUND" xml:space="preserve"><value>Выбранный клиент CRM не найден. Выберите другого клиента либо уберите связь и введите получателя вручную.</value></data>
+  <data name="Warehouse.Error.WMS_CUSTOMER_NOT_ACTIVE" xml:space="preserve"><value>Выбранный клиент CRM не активен; для новой отгрузки можно выбрать только активного клиента.</value></data>
+  <data name="Warehouse.Error.WMS_CUSTOMER_DIRECTORY_UNAVAILABLE" xml:space="preserve"><value>Не удалось проверить клиента: CRM недоступна. Повторите попытку позже либо уберите связь и сохраните вручную.</value></data>
 </root>

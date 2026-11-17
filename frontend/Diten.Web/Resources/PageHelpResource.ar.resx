@@ -2150,7 +2150,7 @@
     <value>المستلم</value>
   </data>
   <data name="Help.OUTBOUNDSHIPMENTS.Step4" xml:space="preserve">
-    <value>اكتب اسم المستلم وبلده وعنوانه يدويًا.</value>
+    <value>اكتب اسم المستلم وبلده وعنوانه يدويًا، أو — إن كانت لديك صلاحية CRM — اختره من «عميل CRM». إذا ظهرت قائمة عناوين التسليم فأكّد العنوان، وعدّل الحقول عند الحاجة.</value>
   </data>
   <data name="Help.OUTBOUNDSHIPMENTS.Step5Title" xml:space="preserve">
     <value>الحفظ</value>

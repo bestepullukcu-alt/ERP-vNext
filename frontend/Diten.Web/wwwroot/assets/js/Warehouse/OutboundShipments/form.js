@@ -10,6 +10,11 @@
  * allocation is recomputed on save; 422 WMS_ALLOCATION_FAILED marks the failing lines).
  * EDIT: the header only (order ref, ship-to, note) — If-Match; the lines and the allocation never change: the same table, read-only.
  *
+ * MOD-0178-FU01 DL-3 (FU01 pack §8.4) — the RECIPIENT is typed by hand or picked from CRM: a "CRM müşterisi" picker (drawn only for a reader with
+ * CRM's lookup key), the account's delivery address list (ship-to key), the country as a Reference Data code picker for hand entry too, "Bağlantıyı
+ * kaldır", the save refusal when CRM cannot confirm the account, and the warning when the account went inactive after it was chosen (Q-12). The
+ * ship-to on the outbound is always the reader's own copy; the CRM account id / address id only travel in hidden fields.
+ *
  * WP-0178-E3-FIX-01 is carried, not rewritten: rules.lineBody (the chosen lot goes into the preview), rules.lotNeed, rules.quantityText, a lot
  * change previews at once, the deviation note, the Staging refusal on its field.
  * Every call goes to the same-origin proxy (/Warehouse/OutboundShipments/...); the browser never calls the Gateway. The rules are OutboundRules.
@@ -83,9 +88,28 @@ const OutboundShipmentForm = (function () {
         }, extra));
     };
 
+    let original = null; // edit: the outbound as read (for the changed members)
+    let countryTouched = false; // edit (F-11): the reader chose a country — until then the saved one goes as it was saved
+
+    /** The name of the chosen country when the option is a Reference Data value (a typed / old free-text country has none). */
+    const countryName = () => byId('ShipToCountry')?.selectedOptions?.[0]?.dataset?.name || null;
+
     const header = () => {
         const body = { warehouseId: value('WarehouseId'), stagingLocationId: value('StagingLocationId') || null, orderRef: value('OrderRef') || null, note: value('Note') || null };
-        const shipTo = { name: value('ShipToName'), country: value('ShipToCountry'), city: value('ShipToCity') || null, postalCode: value('ShipToPostalCode') || null, line1: value('ShipToLine1') || null, line2: value('ShipToLine2') || null };
+        // F-11: on Edit an untouched country is the SAVED value with the name it was saved with — a code, or an old free text ("Türkiye") as it is
+        const saved = mode === 'edit' && !countryTouched ? original?.outbound?.shipTo : null;
+        const shipTo = {
+            name: value('ShipToName'),
+            country: saved ? (saved.country || '') : value('ShipToCountry'),
+            countryName: saved ? (saved.countryName || null) : countryName(),
+            city: value('ShipToCity') || null,
+            cityRef: value('ShipToCityRef') || null,
+            district: value('ShipToDistrict') || null,
+            districtRef: value('ShipToDistrictRef') || null,
+            postalCode: value('ShipToPostalCode') || null,
+            line1: value('ShipToLine1') || null,
+            line2: value('ShipToLine2') || null
+        };
         return { body, shipTo };
     };
 
@@ -468,9 +492,280 @@ const OutboundShipmentForm = (function () {
         });
     };
 
+    // ─── The recipient: by hand or from CRM (FU01 DL-3, pack §8.4) ──────────────────────────────────────────────────────────────────
+    // Pack §14: each read exists once per page (Create → `.create`, Edit → `.update`). ALWAYS the same-origin proxy — the browser never calls
+    // the Gateway or CRM (AC-25).
+    const Proxy = '/Warehouse/OutboundShipments';
+    const Crm = mode === 'edit'
+        ? { customers: `${Proxy}/edit-customers`, shipTo: `${Proxy}/edit-customer-ship-to`, countries: `${Proxy}/edit-countries` }
+        : { customers: `${Proxy}/customers`, shipTo: `${Proxy}/customer-ship-to`, countries: `${Proxy}/countries` };
+    const AddressFields = ['ShipToCountry', 'ShipToCity', 'ShipToDistrict', 'ShipToPostalCode', 'ShipToLine1', 'ShipToLine2'];
+
+    const customers = new Map(); // account id → { name, code } of the rows the picker has listed
+    let shown = { id: '', text: '' }; // what the picker shows for the linked account
+    let addresses = []; // the linked account's delivery addresses
+    let filled = null; // the address fields as the last CRM address wrote them (an edit is seen before another address replaces it)
+
+    const setField = (id, v) => { const el = byId(id); if (el) el.value = v || ''; };
+    const setHint = (id, text) => { const el = byId(id); if (el) el.textContent = text || ''; };
+    const snapshot = () => AddressFields.map((id) => value(id)).join('\u0001');
+    const linkOf = () => ({ customerRef: value('CustomerRef'), customerAddressId: value('CustomerAddressId') });
+
+    const customerAlert = (text) => {
+        const box = byId('customer-alert');
+        if (box) box.textContent = text || '';
+        byId('customer-alert-block')?.classList.toggle('d-none', !text);
+    };
+
+    /** The link badge + its hint: "CRM kaydından dolduruldu ({kod})…" after a choice; on Edit a saved link has no code to show (no CRM call). */
+    const showLink = (code) => {
+        const linked = !!value('CustomerRef');
+        byId('customer-link')?.classList.toggle('d-none', !linked);
+        setHint('customer-link-hint', !linked ? '' : code ? format(W('Customer.FilledFrom'), code) : W('Customer.Linked'));
+    };
+
+    const saveRefused = (text) => {
+        setHint('outbound-crm-save-failed-text', text);
+        byId('outbound-crm-save-failed')?.classList.toggle('d-none', !text);
+    };
+
+    /** The country picker shows `code`: a listed Reference Data value, or a new option for a code the list does not carry ("Ad okunamadı"). */
+    const setCountry = (code, name) => {
+        const el = byId('ShipToCountry');
+        if (!el) return;
+        if (code && el.options && !Array.from(el.options).some((o) => o.value === code)) {
+            const option = new Option(name || `${code} — ${W('Customer.NameUnreadable')}`, code);
+            if (name) option.dataset.name = name;
+            el.add(option);
+        }
+        el.value = code || '';
+        resync(el);
+    };
+
+    /** Edit (F-11): the saved country is shown AS IT IS — a listed code, or the one extra option "<saved> (kayıtlı değer)"; never emptied. */
+    const showSavedCountry = (saved) => {
+        const el = byId('ShipToCountry');
+        if (!el || !saved) return;
+        if (el.options && !Array.from(el.options).some((o) => o.value === saved)) {
+            const option = new Option(`${saved} ${W('Customer.SavedValueSuffix')}`, saved);
+            option.dataset.saved = 'true';
+            el.add(option);
+        }
+        el.value = saved;
+        resync(el);
+    };
+
+    /** Reference Data `country` for hand entry too; when the list cannot be read the country is typed (the service only wants it filled). */
+    const loadCountries = async () => {
+        const el = byId('ShipToCountry');
+        if (!el || el.tagName !== 'SELECT') return;
+        const answer = await getJson(Crm.countries);
+        const items = answer.ok ? (answer.json?.items || []) : [];
+        items.forEach((item) => {
+            const option = new Option(item.text, item.value);
+            option.dataset.name = item.text;
+            el.add(option);
+        });
+        el.value = '';
+        byId('ShipToCountryHint')?.classList.toggle('d-none', items.length > 0);
+        if (window.jQuery?.fn?.select2) {
+            window.jQuery(el).select2({
+                placeholder: window.jQuery(el).data('placeholder') || '', allowClear: false, width: '100%', tags: !items.length,
+                language: { noResults: () => L().NoResults || '' }
+            });
+        }
+    };
+
+    const clearAddressFields = () => {
+        setCountry('', '');
+        ['ShipToCity', 'ShipToCityRef', 'ShipToDistrict', 'ShipToDistrictRef', 'ShipToPostalCode', 'ShipToLine1', 'ShipToLine2', 'CustomerAddressId'].forEach((id) => setField(id, ''));
+        setHint('ShipToCityHint', '');
+        setHint('ShipToDistrictHint', '');
+        countryTouched = true;
+        filled = null;
+    };
+
+    const addressText = (a) => {
+        const title = a.label || W(`Customer.AddressKind.${a.kind}`) || a.addressId;
+        const summary = [a.addressLine, a.district?.name || a.district?.code, a.city?.name || a.city?.code].filter(Boolean).join(', ');
+        return summary ? `${title} — ${summary}` : title;
+    };
+
+    /** Draws the address list (hidden when empty; one address is shown, not chosen) and returns the address that starts selected. */
+    const showAddresses = (list, defaultId, preferredId) => {
+        addresses = list || [];
+        const select = byId('CustomerAddress');
+        byId('customer-address-block')?.classList.toggle('d-none', !addresses.length);
+        if (!select) return null;
+        select.innerHTML = addresses.map((a) => `<option value="${esc(a.addressId)}">${esc(addressText(a))}</option>`).join('');
+        select.disabled = addresses.length === 1;
+        // a saved address id (Edit, "CRM'den yeniden al") when it is still listed, else CRM's default, else the first
+        const chosen = addresses.find((a) => a.addressId === preferredId) || addresses.find((a) => a.addressId === defaultId) || addresses[0] || null;
+        if (chosen) select.value = chosen.addressId;
+        return chosen;
+    };
+
+    /** The chosen CRM address into the form: codes resolved to names by the proxy; the codes and the address id in hidden fields. */
+    const fillAddress = (a) => {
+        setCountry(a.country?.code || '', a.country?.name || '');
+        setField('ShipToCity', a.city ? (a.city.name || a.city.code) : '');
+        setField('ShipToCityRef', a.city?.code);
+        setHint('ShipToCityHint', a.city && !a.city.name ? W('Customer.NameUnreadable') : '');
+        setField('ShipToDistrict', a.district ? (a.district.name || a.district.code) : '');
+        setField('ShipToDistrictRef', a.district?.code);
+        setHint('ShipToDistrictHint', a.district && !a.district.name ? W('Customer.NameUnreadable') : '');
+        setField('ShipToPostalCode', a.postalCode); // Q-10: empty when CRM has none — the reader may add one
+        setField('ShipToLine1', a.addressLine);
+        setField('ShipToLine2', '');
+        setField('CustomerAddressId', a.addressId);
+        countryTouched = true;
+        filled = snapshot();
+    };
+
+    /** The picker's search: CRM-ACCOUNT-LOOKUP U-3 through the proxy (billable accounts only), at least 2 characters. */
+    const searchCustomers = async (term, page) => {
+        const q = String(term ?? '').trim();
+        if (q.length < 2) return { results: [] };
+        const answer = await getJson(`${Crm.customers}?${new URLSearchParams({ q, page: String(page || 1) })}`);
+        if (!answer.ok) {
+            // AC-28: the search could not be made — said once, and the hand-entry fields stay as they are (open)
+            customerAlert(W('Customer.SearchFailed'));
+            return { results: [] };
+        }
+        customerAlert('');
+        const items = answer.json?.items || [];
+        items.forEach((i) => customers.set(i.value, { name: i.text, code: i.sub || '' }));
+        return { results: items.map((i) => ({ id: i.value, text: i.sub ? `${i.text} — ${i.sub}` : i.text })), pagination: { more: answer.json?.hasMore === true } };
+    };
+
+    /** A customer was picked: the link, the name, and — with the ship-to key — the account's delivery addresses. */
+    const onCustomerPicked = async () => {
+        const picker = byId('CustomerPicker');
+        const id = picker?.value || '';
+        if (!id || id === value('CustomerRef')) return; // emptying the picker is not "Bağlantıyı kaldır"
+        const row = customers.get(id) || { name: selectedText(picker), code: '' };
+        const withAddresses = !!byId('CustomerAddress'); // drawn only with the ship-to key (UAS-001)
+        customerAlert('');
+        saveRefused('');
+        let shipTo = null;
+        let unreadable = false;
+        if (withAddresses) {
+            const answer = await getJson(`${Crm.shipTo}/${encodeURIComponent(id)}`);
+            if (answer.status === 404) {
+                // no such CRM record for this tenant: NO link — the picker goes back to what was linked before
+                setChoice(picker, shown.id, shown.text);
+                customerAlert(W('Customer.NotFound'));
+                return;
+            }
+            if (answer.ok) shipTo = answer.json;
+            else unreadable = true; // 400 / 401 / 403 / 5xx / timeout / unreadable: the link stays (the save checks the account), the address is typed
+        }
+        setField('CustomerRef', id);
+        setField('CustomerAddressId', '');
+        shown = { id, text: selectedText(picker) };
+        setField('ShipToName', shipTo?.name || row.name);
+        showLink(shipTo?.code || row.code);
+        if (!withAddresses) return; // lookup key only: the name from the search row, the address by hand, no customerAddressId
+        clearAddressFields();
+        const chosen = showAddresses(unreadable ? [] : shipTo.addresses, shipTo?.defaultAddressId, null);
+        if (unreadable) { customerAlert(W('Customer.AddressFailed')); return; }
+        if (!chosen) { customerAlert(W('Customer.NoAddress')); return; } // empty list: linked, the address typed by hand, the save is not blocked
+        fillAddress(chosen);
+    };
+
+    /** Another delivery address: it replaces the address fields — asked first when the reader has edited them. */
+    const onAddressChange = () => {
+        const select = byId('CustomerAddress');
+        const next = addresses.find((a) => a.addressId === select?.value);
+        if (!next) return;
+        const apply = () => fillAddress(next);
+        const back = () => { select.value = value('CustomerAddressId'); };
+        if (filled !== null && snapshot() !== filled && window.showConfirm) {
+            window.showConfirm(W('Customer.AddressChangeConfirm'), apply, {
+                icon: 'bx-map', subtext: '', confirmButtonText: W('Customer.AddressChangeApply'), onCancel: back
+            });
+            return;
+        }
+        apply();
+    };
+
+    /** "CRM'den yeniden al" (Edit): the list is read again; the saved address when still listed, else the default; the link is untouched. */
+    const refetchAddresses = async () => {
+        const id = value('CustomerRef');
+        if (!id) return;
+        customerAlert('');
+        const answer = await getJson(`${Crm.shipTo}/${encodeURIComponent(id)}`);
+        if (!answer.ok) { customerAlert(W(answer.status === 404 ? 'Customer.NotFound' : 'Customer.AddressFailed')); return; }
+        const shipTo = answer.json;
+        const keep = value('CustomerAddressId');
+        showLink(shipTo.code);
+        clearAddressFields();
+        const chosen = showAddresses(shipTo.addresses, shipTo.defaultAddressId, keep);
+        if (!chosen) { customerAlert(W('Customer.NoAddress')); return; }
+        fillAddress(chosen);
+    };
+
+    /** "Bağlantıyı kaldır": the link members are gone, what is written in the fields stays (hand entry carries no CRM code). */
+    const unlinkCustomer = () => {
+        setField('CustomerRef', '');
+        setField('CustomerAddressId', '');
+        setField('ShipToCityRef', '');
+        setField('ShipToDistrictRef', '');
+        setChoice(byId('CustomerPicker'), '', '');
+        shown = { id: '', text: '' };
+        showAddresses([], null, null);
+        filled = null;
+        showLink('');
+        customerAlert('');
+        saveRefused('');
+    };
+
+    const initRecipient = () => {
+        onChange(byId('ShipToCountry'), () => { countryTouched = true; });
+        // a city / district name typed by hand carries no CRM code — the name and the code never disagree
+        byId('ShipToCity')?.addEventListener('input', () => { setField('ShipToCityRef', ''); setHint('ShipToCityHint', ''); });
+        byId('ShipToDistrict')?.addEventListener('input', () => { setField('ShipToDistrictRef', ''); setHint('ShipToDistrictHint', ''); });
+        byId('btnCustomerUnlink')?.addEventListener('click', unlinkCustomer);
+        byId('btnCustomerRefetch')?.addEventListener('click', refetchAddresses);
+        byId('CustomerAddress')?.addEventListener('change', onAddressChange);
+        byId('btnSaveUnlinked')?.addEventListener('click', () => {
+            // the same save without the link: a NEW idempotency key — the old one with another body would be refused (400)
+            unlinkCustomer();
+            saveKey = newKey();
+            (mode === 'edit' ? submitEdit : submitCreate)();
+        });
+        const picker = byId('CustomerPicker');
+        if (!picker) return;
+        onChange(picker, onCustomerPicked);
+        if (!window.jQuery?.fn?.select2) return;
+        const placeholder = window.jQuery(picker).data('placeholder') || '';
+        window.jQuery(picker).select2({
+            placeholder,
+            allowClear: true,
+            width: '100%',
+            minimumInputLength: 2,
+            language: { searching: () => L().Searching || '', noResults: () => L().NoResults || '', inputTooShort: () => placeholder, errorLoading: () => W('Customer.SearchFailed') },
+            ajax: {
+                delay: 250,
+                data: (params) => ({ q: params.term || '', page: params.page || 1 }),
+                transport: (params, success, failure) => {
+                    searchCustomers(params.data.q, params.data.page).then(success, failure);
+                    return { abort: () => {} };
+                },
+                processResults: (answer) => answer
+            }
+        });
+    };
+
     // ─── Save ────────────────────────────────────────────────────────────────
-    const saveKey = newKey();
-    let original = null; // edit: the outbound as read (for the changed members)
+    let saveKey = newKey();
+
+    /** 503 WMS_CUSTOMER_DIRECTORY_UNAVAILABLE on a save with a CRM link: the warning + "Bağlantıyı kaldırıp elle kaydet" (pack §8.4). */
+    const customerSaveRefused = (answer) => {
+        if (answer?.json?.error?.code !== 'WMS_CUSTOMER_DIRECTORY_UNAVAILABLE' || !value('CustomerRef') || !byId('outbound-crm-save-failed')) return false;
+        saveRefused(failure(answer));
+        return true;
+    };
 
     const allocationFailure = (answer) => {
         const failed = answer?.json?.error?.details?.lines || [];
@@ -498,8 +793,13 @@ const OutboundShipmentForm = (function () {
         const sent = linesBody();
         if (!sent) return;
         fieldError('StagingLocationIdError', '');
-        const answer = await post('/Warehouse/OutboundShipments/create', Object.assign({ idempotencyKey: saveKey, shipTo, lines: sent }, body));
+        saveRefused('');
+        // the CRM link only when an account is linked; an address id only with it (never an empty member)
+        const link = linkOf();
+        const linked = link.customerRef ? Object.assign({ customerRef: link.customerRef }, link.customerAddressId ? { customerAddressId: link.customerAddressId } : {}) : {};
+        const answer = await post('/Warehouse/OutboundShipments/create', Object.assign({ idempotencyKey: saveKey, shipTo, lines: sent }, body, linked));
         if (!answer.ok) {
+            if (customerSaveRefused(answer)) return;
             // AC-10: 422 WMS_ALLOCATION_FAILED (details.lines[]) and a one-line refusal (details.lineSeq) land on their rows; no outbound, no redirect
             const errors = rules.lineErrors(answer.json?.error);
             if (Object.keys(errors).length) {
@@ -523,12 +823,38 @@ const OutboundShipmentForm = (function () {
         if ((body.orderRef || null) !== (o.orderRef || null)) changes.orderRef = body.orderRef;
         if ((body.note || null) !== (o.note || null)) changes.note = body.note;
         const before = o.shipTo || {};
-        if (['name', 'country', 'city', 'postalCode', 'line1', 'line2'].some((k) => (shipTo[k] || null) !== (before[k] || null))) changes.shipTo = shipTo;
+        // FU01 DL-3 (pack §4.1a): the four code / name members count too — a changed district or code alone is a ship-to change
+        if (['name', 'country', 'countryName', 'city', 'cityRef', 'district', 'districtRef', 'postalCode', 'line1', 'line2'].some((k) => (shipTo[k] || null) !== (before[k] || null))) changes.shipTo = shipTo;
+        // the CRM link: another account or another address of the same account (the saved customerRef goes as it is — F-8), or its removal
+        const link = linkOf();
+        if (link.customerRef !== (o.customerRef || '') || link.customerAddressId !== (o.customerAddressId || '')) {
+            if (link.customerRef) {
+                changes.customerRef = link.customerRef;
+                if (link.customerAddressId) changes.customerAddressId = link.customerAddressId;
+            } else {
+                changes.removeCustomerRef = true;
+            }
+        }
         if (!Object.keys(changes).length) { showAlert(W('NoChanges')); return; }
+        saveRefused('');
         const answer = await post(`/Warehouse/OutboundShipments/edit/${encodeURIComponent(outboundId)}`, { idempotencyKey: saveKey, ifMatch: original.etag, changes });
-        if (!answer.ok) { showAlert(failure(answer)); return; }
+        if (!answer.ok) {
+            if (customerSaveRefused(answer)) return;
+            showAlert(failure(answer));
+            return;
+        }
+        const leave = () => { window.location.href = `/Warehouse/OutboundShipments/Details/${encodeURIComponent(outboundId)}`; };
+        const warning = answer.json?.customerWarning;
+        if (warning && window.showConfirm) {
+            // Q-12 (F-6): the outbound IS saved; the CRM account is no longer active. Said in the product's one dialog BEFORE the page leaves —
+            // a toast would be gone with the redirect. "Tamam" and closing do the same thing.
+            window.showConfirm(format(W('Customer.NotActiveWarning'), warning.accountCode), leave, {
+                icon: 'bx-error', entityName: answer.json?.number || o.number, subtext: '', confirmButtonText: W('Customer.Ok'), cancelButtonText: L().Close, onCancel: leave
+            });
+            return;
+        }
         window.showToast?.(answer.json?.message || '', 'success');
-        window.location.href = `/Warehouse/OutboundShipments/Details/${encodeURIComponent(outboundId)}`;
+        leave();
     };
 
     /** Edit: the saved lines in the same table, read-only (AC-11) — lot(s) with the saved FEFO reason under each, allocated, reservation state. */
@@ -559,6 +885,7 @@ const OutboundShipmentForm = (function () {
     };
 
     const loadEdit = async () => {
+        await loadCountries();
         const answer = await getJson(`/Warehouse/OutboundShipments/outbound/${encodeURIComponent(outboundId)}`);
         if (!answer.ok) { showAlert(failure(answer)); return; }
         original = answer.json;
@@ -571,8 +898,15 @@ const OutboundShipmentForm = (function () {
         setValue('OrderRef', o.orderRef);
         setValue('Note', o.note);
         setValue('ShipToName', o.shipTo?.name);
-        setValue('ShipToCountry', o.shipTo?.country);
+        showSavedCountry(o.shipTo?.country);
         setValue('ShipToCity', o.shipTo?.city);
+        setValue('ShipToCityRef', o.shipTo?.cityRef);
+        setValue('ShipToDistrict', o.shipTo?.district);
+        setValue('ShipToDistrictRef', o.shipTo?.districtRef);
+        // the saved CRM link (hidden): its badge and "Bağlantıyı kaldır" show for every reader; no CRM call is made to draw them
+        setValue('CustomerRef', o.customerRef);
+        setValue('CustomerAddressId', o.customerAddressId);
+        showLink('');
         setValue('ShipToPostalCode', o.shipTo?.postalCode);
         setValue('ShipToLine1', o.shipTo?.line1);
         setValue('ShipToLine2', o.shipTo?.line2);
@@ -587,7 +921,9 @@ const OutboundShipmentForm = (function () {
             showAlert('');
             (mode === 'edit' ? submitEdit : submitCreate)();
         });
+        initRecipient();
         if (mode === 'edit') { loadEdit(); return; }
+        loadCountries();
         select2(byId('WarehouseId'), '/Warehouse/OutboundShipments/warehouses', null, { allowClear: false });
         select2(byId('StagingLocationId'), '/Warehouse/OutboundShipments/stagings', () => ({ warehouseId: value('WarehouseId') }));
         onChange(byId('WarehouseId'), () => { window.jQuery?.(byId('StagingLocationId')).val(null).trigger('change'); staleAll(); });

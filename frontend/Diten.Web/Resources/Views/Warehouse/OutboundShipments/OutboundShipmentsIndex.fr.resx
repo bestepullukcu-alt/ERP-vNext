@@ -258,4 +258,31 @@
   <data name="LineLimitReached" xml:space="preserve"><value>Une expédition sortante contient au plus 100 lignes ; aucune ligne ne peut plus être ajoutée.</value></data>
   <data name="LotNoLongerEligible" xml:space="preserve"><value>Le lot choisi n'est plus éligible.</value></data>
   <data name="AllocFefoReason" xml:space="preserve"><value>Motif FEFO</value></data>
+  <data name="FieldDistrict" xml:space="preserve"><value>Arrondissement</value></data>
+  <data name="Customer.Picker" xml:space="preserve"><value>Client CRM</value></data>
+  <data name="Customer.PickerPlaceholder" xml:space="preserve"><value>Rechercher par nom ou code (2 caractères minimum)</value></data>
+  <data name="Customer.PickerHint" xml:space="preserve"><value>Facultatif. Sans sélection, saisissez le destinataire à la main ci-dessous.</value></data>
+  <data name="Customer.SearchFailed" xml:space="preserve"><value>La recherche CRM n'a pas pu être effectuée — saisissez le destinataire à la main.</value></data>
+  <data name="Customer.Unlink" xml:space="preserve"><value>Retirer le Lien</value></data>
+  <data name="Customer.SaveUnlinked" xml:space="preserve"><value>Retirer le Lien et Enregistrer à la Main</value></data>
+  <data name="Customer.Badge" xml:space="preserve"><value>Client CRM</value></data>
+  <data name="Customer.SavedValueSuffix" xml:space="preserve"><value>(valeur enregistrée)</value></data>
+  <data name="Customer.FilledFrom" xml:space="preserve"><value>Rempli à partir de la fiche CRM ({0}). Une modification n'est enregistrée que sur cette expédition.</value></data>
+  <data name="Customer.Linked" xml:space="preserve"><value>Cette expédition est liée à un client CRM. Une modification n'est enregistrée que sur cette expédition.</value></data>
+  <data name="Customer.CountriesUnavailable" xml:space="preserve"><value>La liste des pays n'a pas pu être lue — saisissez le pays.</value></data>
+  <data name="Customer.Address" xml:space="preserve"><value>Adresse de livraison</value></data>
+  <data name="Customer.AddressKind.primary" xml:space="preserve"><value>Adresse principale</value></data>
+  <data name="Customer.AddressKind.delivery" xml:space="preserve"><value>Adresse de livraison</value></data>
+  <data name="Customer.NoAddress" xml:space="preserve"><value>Cette fiche CRM n'a pas d'adresse de livraison — saisissez l'adresse à la main.</value></data>
+  <data name="Customer.NotFound" xml:space="preserve"><value>La fiche CRM est introuvable — saisissez le destinataire à la main.</value></data>
+  <data name="Customer.AddressFailed" xml:space="preserve"><value>L'adresse CRM n'a pas pu être lue — saisissez l'adresse à la main.</value></data>
+  <data name="Customer.NameUnreadable" xml:space="preserve"><value>Nom illisible</value></data>
+  <data name="Customer.Refetch" xml:space="preserve"><value>Recharger depuis le CRM</value></data>
+  <data name="Customer.AddressChangeConfirm" xml:space="preserve"><value>L'adresse choisie remplacera les champs que vous avez modifiés. Continuer ?</value></data>
+  <data name="Customer.AddressChangeApply" xml:space="preserve"><value>Changer l'Adresse</value></data>
+  <data name="Customer.NotActiveWarning" xml:space="preserve"><value>Ce client CRM n'est plus actif ({0}). L'expédition a été enregistrée et se poursuit.</value></data>
+  <data name="Customer.Ok" xml:space="preserve"><value>Compris</value></data>
+  <data name="Warehouse.Error.WMS_CUSTOMER_NOT_FOUND" xml:space="preserve"><value>Le client CRM choisi est introuvable. Choisissez un autre client, ou retirez le lien et saisissez le destinataire à la main.</value></data>
+  <data name="Warehouse.Error.WMS_CUSTOMER_NOT_ACTIVE" xml:space="preserve"><value>Le client CRM choisi n'est pas actif ; seul un client actif peut être choisi pour une nouvelle expédition.</value></data>
+  <data name="Warehouse.Error.WMS_CUSTOMER_DIRECTORY_UNAVAILABLE" xml:space="preserve"><value>Le client n'a pas pu être vérifié car le CRM est injoignable. Réessayez plus tard, ou retirez le lien et enregistrez à la main.</value></data>
 </root>

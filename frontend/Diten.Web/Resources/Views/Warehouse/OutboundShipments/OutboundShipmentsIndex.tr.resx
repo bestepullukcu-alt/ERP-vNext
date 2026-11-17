@@ -258,4 +258,31 @@
   <data name="LineLimitReached" xml:space="preserve"><value>Bir çıkış sevkiyatı en çok 100 satır taşır; daha fazla satır eklenemez.</value></data>
   <data name="LotNoLongerEligible" xml:space="preserve"><value>Seçilen lot artık uygun değil.</value></data>
   <data name="AllocFefoReason" xml:space="preserve"><value>FEFO gerekçesi</value></data>
+  <data name="FieldDistrict" xml:space="preserve"><value>İlçe</value></data>
+  <data name="Customer.Picker" xml:space="preserve"><value>CRM müşterisi</value></data>
+  <data name="Customer.PickerPlaceholder" xml:space="preserve"><value>Ad ya da kodla arayın (en az 2 karakter)</value></data>
+  <data name="Customer.PickerHint" xml:space="preserve"><value>İsteğe bağlı. Seçmezseniz alıcıyı aşağıya elle yazın.</value></data>
+  <data name="Customer.SearchFailed" xml:space="preserve"><value>CRM araması yapılamadı — alıcıyı elle girin.</value></data>
+  <data name="Customer.Unlink" xml:space="preserve"><value>Bağlantıyı Kaldır</value></data>
+  <data name="Customer.SaveUnlinked" xml:space="preserve"><value>Bağlantıyı Kaldırıp Elle Kaydet</value></data>
+  <data name="Customer.Badge" xml:space="preserve"><value>CRM müşterisi</value></data>
+  <data name="Customer.SavedValueSuffix" xml:space="preserve"><value>(kayıtlı değer)</value></data>
+  <data name="Customer.FilledFrom" xml:space="preserve"><value>CRM kaydından dolduruldu ({0}). Değişiklik yalnız bu sevkiyata yazılır.</value></data>
+  <data name="Customer.Linked" xml:space="preserve"><value>Bu sevkiyat bir CRM müşterisine bağlı. Değişiklik yalnız bu sevkiyata yazılır.</value></data>
+  <data name="Customer.CountriesUnavailable" xml:space="preserve"><value>Ülke listesi okunamadı — ülkeyi yazın.</value></data>
+  <data name="Customer.Address" xml:space="preserve"><value>Teslimat adresi</value></data>
+  <data name="Customer.AddressKind.primary" xml:space="preserve"><value>Ana adres</value></data>
+  <data name="Customer.AddressKind.delivery" xml:space="preserve"><value>Teslimat adresi</value></data>
+  <data name="Customer.NoAddress" xml:space="preserve"><value>Bu CRM kaydında teslimat adresi yok — adresi elle girin.</value></data>
+  <data name="Customer.NotFound" xml:space="preserve"><value>CRM kaydı bulunamadı — alıcıyı elle girin.</value></data>
+  <data name="Customer.AddressFailed" xml:space="preserve"><value>CRM adresi okunamadı — adresi elle girin.</value></data>
+  <data name="Customer.NameUnreadable" xml:space="preserve"><value>Ad okunamadı</value></data>
+  <data name="Customer.Refetch" xml:space="preserve"><value>CRM'den Yeniden Al</value></data>
+  <data name="Customer.AddressChangeConfirm" xml:space="preserve"><value>Seçtiğiniz adres, düzenlediğiniz alanların yerine yazılacak. Devam edilsin mi?</value></data>
+  <data name="Customer.AddressChangeApply" xml:space="preserve"><value>Adresi Değiştir</value></data>
+  <data name="Customer.NotActiveWarning" xml:space="preserve"><value>Bu CRM müşterisi artık aktif değil ({0}). Sevkiyat kaydedildi ve sürüyor.</value></data>
+  <data name="Customer.Ok" xml:space="preserve"><value>Tamam</value></data>
+  <data name="Warehouse.Error.WMS_CUSTOMER_NOT_FOUND" xml:space="preserve"><value>Seçilen CRM müşterisi bulunamadı. Başka bir müşteri seçin ya da bağlantıyı kaldırıp alıcıyı elle girin.</value></data>
+  <data name="Warehouse.Error.WMS_CUSTOMER_NOT_ACTIVE" xml:space="preserve"><value>Seçilen CRM müşterisi aktif değil; yeni sevkiyatta yalnız aktif müşteri seçilebilir.</value></data>
+  <data name="Warehouse.Error.WMS_CUSTOMER_DIRECTORY_UNAVAILABLE" xml:space="preserve"><value>CRM'e ulaşılamadığı için müşteri doğrulanamadı. Daha sonra yeniden deneyin ya da bağlantıyı kaldırıp elle kaydedin.</value></data>
 </root>
