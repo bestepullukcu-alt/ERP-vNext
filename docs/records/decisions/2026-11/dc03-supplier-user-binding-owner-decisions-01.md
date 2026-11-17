@@ -97,3 +97,15 @@ Geliştirici oturumu (WP-0360-FU01-DL1) başlangıç ölçümünde dört XMC-001
   `supplierActorBindings` koleksiyonu + 3 indeks oluşturdu (veri yazılmadı; salt-okunur ölçüm). Sahip kararı: **koleksiyon silinir**
   (önce belge sayısının 0 olduğu doğrulanır). Ders: `WithWebHostBuilder` kopyası izole Mongo ayarını taşımıyor — testler paylaşılan dev
   Mongo'ya hiç açılmamalı.
+
+## Ek — MOD-0360-FU01 kabulü MOD-0140 DL-3 ile (Beste, 2026-11-17)
+
+Kaynak: Cihan'ın MVP-2 devir notu §5 (PR #444, `docs/records/audits/2026-11/mvp2-mvp3-ct-handoff-01/MVP-2-DEVIR.md`). Başarılı bağ
+`onboardingStatus = Approved` ister (F-5); Procurement bu değeri ancak MOD-0140 DL-4'te yazar (S-3'e bağlı, tarihsiz). DL-3 ile yalnız
+"uygun değil → 422" ölçülebilir.
+
+- **Karar A — koşullu kabul:** MOD-0140 DL-3 main'e girince MOD-0360-FU01 kabulü "uygun değil → 422" yolu ölçülerek koşullu verilir;
+  başarılı bağ ölçütü DL-4'e kadar açık kalır ve DL-4 main'e girince ölçülüp kapanır. Test kiracısında Procurement verisine dışarıdan
+  `Approved` yazılmaz (B reddedildi); F-5 değiştirilmez (C reddedildi).
+- **Zarf ↔ sözleşme:** okuyucu hem MOD-0140 yanıt zarfını hem 1.3.0 sözleşme şeklini okur (devir notu önerisi); MOD-0140 §20 kararı
+  gelince sadeleşir.
