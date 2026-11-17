@@ -2840,6 +2840,39 @@ public sealed class PutawayPickingPackingEntitlementSyncTests
         AssertRefusedAndNarrowed(w, old, error, PutawayPickingPackingEntitlementGrantProfile.DefinitionMessage);
     }
 
+    // AC-8 (CT round 1, item 1) — the other two definition faults on the sync path: the declared key's catalog row belongs
+    // to another Module, or is deleted. The declaration then differs from the active module catalog and is refused after
+    // the narrowing, with no profile mutation. Sabotage: the depot code out of the :252 equality block → red.
+    [Theory]
+    [InlineData("other-module")]
+    [InlineData("deleted")]
+    public async Task AC8_a_declared_key_of_another_module_or_deleted_is_refused_after_the_narrowing(string kind)
+    {
+        var wrong = kind == "other-module"
+            ? WarehouseWorld.Warehouse("warehouse.packages.read", module: "other-module")
+            : WarehouseWorld.Warehouse("warehouse.packages.read");
+        if (kind == "deleted") wrong.IsDeleted = true;
+        var (w, old, _) = Refusal(WarehouseWorld.Catalog20().Where(p => p.Key != "warehouse.packages.read").Append(wrong));
+        var error = await Assert.ThrowsAsync<InvalidOperationException>(() => w.Service().GrantModuleWithKeysAsync(w.TenantA, Depot, Fixture20, "t"));
+        AssertRefusedAndNarrowed(w, old, error, "requires the complete active module descriptor set");
+    }
+
+    // AC-8 (CT round 1, item 1) — a key OUTSIDE the warehouse. namespace declared under the depot module code (here a
+    // PlatformAdmin-scoped one on the descriptor path, a Tenant-scoped one on the catalog path) is refused by K-3 and never
+    // reaches Admin. Sabotage: the K-3 unknown filter limited to IsWarehouseKey again → Admin gets the key → red.
+    [Theory]
+    [InlineData("GrantModuleWithKeysAsync", "platform.tenants.manage")]
+    [InlineData("GrantModuleAsync", "goldenslim.records.read")]
+    public async Task AC8_a_declared_key_outside_the_warehouse_namespace_is_refused_after_the_narrowing(string path, string outside)
+    {
+        var scope = outside.StartsWith("platform.", StringComparison.Ordinal) ? PermissionScope.PlatformAdmin : PermissionScope.Tenant;
+        var (w, old, _) = Refusal(WarehouseWorld.Catalog20().Append(WarehouseWorld.Warehouse(outside, scope: scope)));
+        var error = await Assert.ThrowsAsync<InvalidOperationException>(() => path == "GrantModuleAsync"
+            ? w.Service().GrantModuleAsync(w.TenantA, Depot, "t")
+            : w.Service().GrantModuleWithKeysAsync(w.TenantA, Depot, [.. Fixture20, outside], "t"));
+        AssertRefusedAndNarrowed(w, old, error, PutawayPickingPackingEntitlementGrantProfile.UnknownKeyMessage);
+    }
+
     // ── AC-9 / AC-21 / AC-30: same-named NON-system roles ────────────────────────────────────────────────────────────
     private static Role SeedCustom(WarehouseWorld w, Guid tenant, string name, params string[] manualKeys)
     {
@@ -3105,6 +3138,64 @@ public sealed class PutawayPickingPackingEntitlementSyncTests
         Assert.Equal(System.Text.Json.JsonValueKind.Null, WarehouseWorld.Body(late).GetProperty("occurredAt").ValueKind);
     }
 
+    // AC-28 (iii), plan-diff half (CT round 1, item 3): an old Module + depot row whose key is no longer in its role's desired
+    // set (ShippingPlanner holding the putaway confirm) is removed by the plan and recorded exactly once as
+    // role_permission_revoked under its derived id, forwarded once; a replay writes nothing more. Sabotage: the plan's stale
+    // removal done with TryRemoveByIdAsync alone (no RevokeWithAuditAsync) → the row goes unrecorded → red.
+    [Fact]
+    public async Task AC28_iii_a_plan_diff_removal_writes_one_role_permission_revoked_under_its_derived_id()
+    {
+        var w = World();
+        await w.Service().GrantModuleWithKeysAsync(w.TenantA, Depot, Fixture20, "t");
+        var extra = w.Seed(w.TenantA, "ShippingPlanner", "warehouse.putaway-tasks.confirm", GrantSource.Module, Depot);
+        Assert.Empty(w.Rows("role_permission_revoked", w.TenantA));
+
+        await w.Service().GrantModuleWithKeysAsync(w.TenantA, Depot, Fixture20, "t");
+
+        Assert.DoesNotContain(w.Grants.Rows, g => g.Id == extra.Id);
+        AssertTable(w, w.TenantA);
+        var revoked = Assert.Single(w.Rows("role_permission_revoked", w.TenantA));
+        Assert.Equal(PutawayPickingPackingAuditIds.Revoked(extra.Id, extra.AssignedAt, 0), revoked.Id);
+        var body = WarehouseWorld.Body(revoked);
+        Assert.Equal(("warehouse.putaway-tasks.confirm", "ShippingPlanner", "Module", Depot, extra.Id),
+            (body.GetProperty("permissionKey").GetString(), body.GetProperty("roleName").GetString(),
+             body.GetProperty("grantSource").GetString(), body.GetProperty("sourceModuleCode").GetString(), body.GetProperty("grantId").GetGuid()));
+        Assert.Single(w.Forwarder.Events, e => e.RequestType == "role_permission_revoked" && e.Operation == 9);
+
+        var rows = w.Audit.Rows.Count;
+        await w.Service().GrantModuleWithKeysAsync(w.TenantA, Depot, Fixture20, "t");
+        Assert.Equal(rows, w.Audit.Rows.Count);
+    }
+
+    // CT round 1, item 6 — the convention path SyncTenantModulesAsync retains the depot's revoke failure like the WithKeys
+    // path: the local revoked record fails → the depot rows stay, goldenslim still converges, the revoke failure is logged
+    // and the call fails; the next healthy run removes the rows. Sabotage: the failures list not passed to
+    // RevokeStaleModulesAsync on this path (the swallowed failure) → the call returns → red.
+    [Fact]
+    public async Task Sync_by_codes_returns_the_depot_revoke_failure_and_the_rows_stay()
+    {
+        var w = new WarehouseWorld(WarehouseWorld.Catalog20().Concat(WarehouseWorld.Generic("goldenslim", "records")));
+        await w.Service().GrantModuleAsync(w.TenantA, Depot, "t");
+        var depotRows = w.Grants.Rows.Where(g => g.SourceModuleCode == Depot).Select(g => g.Id).ToHashSet();
+        Assert.Equal(57, depotRows.Count);
+        w.Audit.FailWrite = (eventName, _) => eventName == "role_permission_revoked";
+
+        var error = await Assert.ThrowsAnyAsync<Exception>(() => w.Service().SyncTenantModulesAsync(w.TenantA, ["goldenslim"], "t"));
+
+        Assert.Contains($"Entitlement revoke reconciliation failed for module '{Depot}'.", error.Message, StringComparison.Ordinal);
+        Assert.Equal(57, w.Grants.Rows.Count(g => depotRows.Contains(g.Id)));
+        Assert.Empty(w.Rows("role_permission_revoked", w.TenantA));
+        Assert.Contains("goldenslim.records.read", w.Keys(w.TenantA, "Viewer"));
+        Assert.Contains(w.Logs.Entries, e => e.Level == Microsoft.Extensions.Logging.LogLevel.Error
+                                              && e.Message.Contains("entitlement.sync.revoke_failed", StringComparison.Ordinal)
+                                              && e.Message.Contains($"ModuleCode={Depot}", StringComparison.Ordinal));
+
+        w.Audit.FailWrite = null;
+        await w.Service().SyncTenantModulesAsync(w.TenantA, ["goldenslim"], "t");
+        Assert.DoesNotContain(w.Grants.Rows, g => g.SourceModuleCode == Depot);
+        AssertEveryLiveRowRecorded(w, w.TenantA);
+    }
+
     // F-4 — the first FU31 run writes the retroactive records of the Admin / Viewer depot rows the general loop gave
     // before FU31; they are counted apart (recordedLate = true, occurredAt = null) and forwarded as such.
     [Fact]
@@ -3212,6 +3303,14 @@ public sealed class PutawayPickingPackingEntitlementSyncTests
                                                      && e.Message.Contains("Role audit forwarding failed", StringComparison.Ordinal)));
     }
 
+    // AC-31 (CT round 1, item 2): every case asserts its ILogger record. Case 3: the Error the sync writes while it
+    // RETAINS the module's failure. Sabotage: that LogError removed from the WithKeys loop → 3a and 3b are red.
+    private static void AssertFailureRetainedAndLogged(WarehouseWorld w)
+        => Assert.Contains(w.Logs.Entries, e => e.Level == Microsoft.Extensions.Logging.LogLevel.Error
+                                                 && e.Category == typeof(EntitlementPermissionSyncService).FullName
+                                                 && e.Message.Contains("entitlement.sync.grant_failed", StringComparison.Ordinal)
+                                                 && e.Message.Contains($"ModuleCode={Depot}", StringComparison.Ordinal));
+
     // Case 3a — the local write of the removal's record fails: the row is NOT deleted, the module fails; the next healthy run
     // deletes it under the same id. Sabotage (3): the local failure swallowed in RecordOnceAsync → deleted unrecorded → red.
     [Fact]
@@ -3224,6 +3323,7 @@ public sealed class PutawayPickingPackingEntitlementSyncTests
         await Assert.ThrowsAnyAsync<Exception>(() => w.Service().SyncTenantModulesWithKeysAsync(w.TenantA, [new EntitledModulePermissionKeys(Depot, Fixture20)], "t"));
         Assert.Contains(w.Grants.Rows, g => g.Id == old.Id);
         Assert.Empty(w.Rows("role_permission_revoked", w.TenantA));
+        AssertFailureRetainedAndLogged(w);
 
         w.Audit.FailWrite = null;
         await w.Service().GrantModuleWithKeysAsync(w.TenantA, Depot, Fixture20, "t");
@@ -3240,9 +3340,10 @@ public sealed class PutawayPickingPackingEntitlementSyncTests
         var w = World();
         w.Audit.FailWrite = (eventName, _) => eventName == "role_permission_granted";
 
-        await Assert.ThrowsAnyAsync<Exception>(() => w.Service().GrantModuleWithKeysAsync(w.TenantA, Depot, Fixture20, "t"));
+        await Assert.ThrowsAnyAsync<Exception>(() => w.Service().SyncTenantModulesWithKeysAsync(w.TenantA, [new EntitledModulePermissionKeys(Depot, Fixture20)], "t"));
         Assert.Equal(20, w.Keys(w.TenantA, "Admin").Length);
         Assert.Empty(w.Rows("role_permission_granted", w.TenantA));
+        AssertFailureRetainedAndLogged(w);
 
         w.Audit.FailWrite = null;
         await w.Service().GrantModuleWithKeysAsync(w.TenantA, Depot, Fixture20, "t");

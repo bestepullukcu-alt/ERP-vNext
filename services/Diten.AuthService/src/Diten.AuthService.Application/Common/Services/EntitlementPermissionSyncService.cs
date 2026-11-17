@@ -538,7 +538,9 @@ public sealed class EntitlementPermissionSyncService : IEntitlementPermissionSyn
 
         // 2) Revoke Module-grants whose source module is no longer entitled (plan downgrade / removal). System
         //    (baseline) and Manual (operator) grants are never considered. Other modules' grants are preserved.
-        await RevokeStaleModulesAsync(tenantId, entitled, actor, ct);
+        //    MOD-0018-FU31 (CT round 1, item 6): the depot's revoke failure (its certain local audit) is retained like its
+        //    grant failure above and thrown after the pass; every other module's stays logged-only, as before.
+        await RevokeStaleModulesAsync(tenantId, entitled, actor, ct, failures, PutawayPickingPackingEntitlementGrantProfile.AppliesTo);
 
         if (failures.Count == 1)
         {
@@ -614,7 +616,8 @@ public sealed class EntitlementPermissionSyncService : IEntitlementPermissionSyn
         IReadOnlySet<string> entitled,
         string actor,
         CancellationToken ct,
-        ICollection<Exception>? failures = null)
+        ICollection<Exception>? failures = null,
+        Func<string, bool>? retainFailure = null)
     {
         foreach (var roleName in ReconciliationRoleNames)
         {
@@ -646,9 +649,12 @@ public sealed class EntitlementPermissionSyncService : IEntitlementPermissionSyn
                 {
                     _logger.LogError(ex,
                         "entitlement.sync.revoke_failed TenantId={TenantId} ModuleCode={ModuleCode}", tenantId, stale);
-                    failures?.Add(new InvalidOperationException(
-                        $"Entitlement revoke reconciliation failed for module '{stale}'.",
-                        ex));
+                    if (retainFailure?.Invoke(stale) ?? true)
+                    {
+                        failures?.Add(new InvalidOperationException(
+                            $"Entitlement revoke reconciliation failed for module '{stale}'.",
+                            ex));
+                    }
                 }
             }
         }

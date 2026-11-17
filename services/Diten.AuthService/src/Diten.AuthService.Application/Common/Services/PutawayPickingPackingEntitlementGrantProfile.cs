@@ -116,15 +116,16 @@ public static class PutawayPickingPackingEntitlementGrantProfile
         => DedicatedRoles.Any(template => string.Equals(template.RoleName, roleName, StringComparison.Ordinal));
 
     /// <summary>
-    /// K-3 (decision 02 / 3): the declaration's depot keys are a NON-EMPTY subset of <see cref="KnownKeys"/>. A missing
+    /// K-3 (decision 02 / 3): the module's declaration is a NON-EMPTY subset of <see cref="KnownKeys"/>. A missing
     /// key is not an error (an older InventoryService; the roles take the intersection). An unknown key — also an upper-case
-    /// spelling (<c>WAREHOUSE.…</c>) or a wildcard (<c>warehouse.*</c>) — is refused by name (Ordinal).
+    /// spelling (<c>WAREHOUSE.…</c>), a wildcard (<c>warehouse.*</c>) or any key outside the <c>warehouse.</c> namespace
+    /// declared under this module code (AC-8: e.g. a PlatformAdmin-scoped key) — is refused by name (Ordinal).
     /// </summary>
     public static void ValidateDeclaredPermissionSet(IEnumerable<string> permissionKeys)
     {
         var supplied = permissionKeys.ToList();
         var unknown = supplied
-            .Where(key => IsWarehouseKey(key) && !KnownKeys.Contains(key))
+            .Where(key => !KnownKeys.Contains(key))
             .Distinct(StringComparer.Ordinal)
             .Order(StringComparer.Ordinal)
             .ToList();
@@ -150,14 +151,20 @@ public static class PutawayPickingPackingEntitlementGrantProfile
         "Putaway / Picking / Packing permission catalog definitions do not match the approved contract.";
 
     /// <summary>
-    /// The catalog definition of every declared depot key: live, <c>Scope = Tenant</c>, <c>Module = putaway-picking-packing</c>,
-    /// resource and action exactly as the key spells them (Ordinal).
+    /// The catalog definition of EVERY declared key of the module (AC-8): a depot key, live, <c>Scope = Tenant</c>,
+    /// <c>Module = putaway-picking-packing</c>, resource and action exactly as the key spells them (Ordinal). A key outside
+    /// the <c>warehouse.</c> namespace is refused here too, not skipped.
     /// </summary>
     public static void ValidatePermissionDefinitions(IEnumerable<Permission> permissions)
     {
-        foreach (var permission in permissions.Where(permission => IsWarehouseKey(permission.Key)))
+        foreach (var permission in permissions)
         {
             var key = permission.Key;
+            if (string.IsNullOrEmpty(key) || !key.StartsWith(PermissionPrefix, StringComparison.Ordinal))
+            {
+                throw new InvalidOperationException(DefinitionMessage);
+            }
+
             var lastDot = key.LastIndexOf('.');
             var expectedResource = lastDot > PermissionPrefix.Length ? key[PermissionPrefix.Length..lastDot] : string.Empty;
             var expectedAction = key[(lastDot + 1)..];

@@ -170,6 +170,17 @@ public sealed class PutawayPickingPackingPermissionOnboardingMongoTests(Disposab
         foreach (var name in AllRoles.Skip(2)) Assert.True((await f.RoleAsync(tenant, name))!.IsSystem);
     }
 
+    // AC-10 content snapshots (CT round 1, item 4): every field the isolation claim covers, sorted, compared strictly.
+    private static async Task<string[]> RoleContentsAsync(Fixture f, Guid tenant)
+        => (await f.RoleRows.Find(r => r.TenantId == tenant).ToListAsync())
+            .Select(r => $"{r.Id}|{r.Name}|{r.DisplayName}|{r.Description}|{r.IsSystem}|{r.IsDeleted}")
+            .Order(StringComparer.Ordinal).ToArray();
+
+    private static async Task<string[]> GrantContentsAsync(Fixture f, Guid tenant)
+        => (await f.GrantRows.Find(g => g.TenantId == tenant).ToListAsync())
+            .Select(g => $"{g.Id}|{g.RoleId}|{f.KeyOf(g.PermissionId)}|{g.GrantSource}|{g.SourceModuleCode}|{g.AssignedAt:O}")
+            .Order(StringComparer.Ordinal).ToArray();
+
     private static bool Late(AuthAuditLog row) => JsonDocument.Parse(row.Metadata).RootElement.GetProperty("recordedLate").GetBoolean();
 
     // ── AC-12: counts, replay, AC-5, AC-4, AC-6, AC-10, AC-27 (iii), AC-28 (a) on real Mongo ───────────────────────────
@@ -187,8 +198,8 @@ public sealed class PutawayPickingPackingPermissionOnboardingMongoTests(Disposab
             var oldB = await f.SeedAsync(_tenantB, "Viewer", Outbound, GrantSource.Module);               // AC-10: B's own old row
             var manualViewer = await f.SeedAsync(_tenantA, "Viewer", viewerManualKey, GrantSource.Manual);
             var userRolesBefore = await f.CountAsync("userRoles", Builders<UserRole>.Filter.In(r => r.TenantId, [_tenantA, _tenantB]));
-            var tenantBRows = await f.GrantRows.Find(g => g.TenantId == _tenantB).ToListAsync();
-            var tenantBRoles = await f.RoleRows.Find(r => r.TenantId == _tenantB).ToListAsync();
+            var tenantBRows = await GrantContentsAsync(f, _tenantB);
+            var tenantBRoles = await RoleContentsAsync(f, _tenantB);
 
             await f.Service().GrantModuleWithKeysAsync(_tenantA, "PUTAWAY-PICKING-PACKING", Fixture20, "fu31-mongo");
 
@@ -199,8 +210,9 @@ public sealed class PutawayPickingPackingPermissionOnboardingMongoTests(Disposab
             Assert.Equal([20, 4, 20, 6, 7], moduleCounts);
             Assert.All(await f.GrantRows.Find(g => g.GrantSource == GrantSource.Module && g.SourceModuleCode == Depot && g.TenantId != _tenantB).ToListAsync(),
                 g => Assert.Equal(_tenantA, g.TenantId));
-            Assert.Equivalent(tenantBRows.Select(g => g.Id), (await f.GrantRows.Find(g => g.TenantId == _tenantB).ToListAsync()).Select(g => g.Id), strict: true);
-            Assert.Equivalent(tenantBRoles.Select(r => r.Id), (await f.RoleRows.Find(r => r.TenantId == _tenantB).ToListAsync()).Select(r => r.Id), strict: true);
+            // AC-10 "değiştirmez" (CT round 1, item 4): B's roles and rows compared by CONTENT, not only by id.
+            Assert.Equal(tenantBRoles, await RoleContentsAsync(f, _tenantB));
+            Assert.Equal(tenantBRows, await GrantContentsAsync(f, _tenantB));
             Assert.NotNull(await f.GrantRows.Find(g => g.Id == oldB.Id).FirstOrDefaultAsync());
             Assert.NotNull(await f.GrantRows.Find(g => g.Id == manualViewer.Id && g.GrantSource == GrantSource.Manual).FirstOrDefaultAsync());
             Assert.Single(await f.GrantRows.Find(g => g.RoleId == dispatch.Id && g.GrantSource == GrantSource.Manual).ToListAsync());
@@ -372,9 +384,17 @@ public sealed class PutawayPickingPackingPermissionOnboardingMongoTests(Disposab
             Assert.Equal(2, (await f.AuditAsync(_tenantA, "role_created")).Count);
             Assert.Equal(PutawayPickingPackingAuditIds.Revoked(old.Id, old.AssignedAt, 0), Assert.Single(await f.AuditAsync(_tenantA, "role_permission_revoked")).Id);
             Assert.Equal(PutawayPickingPackingAuditIds.Skipped(_tenantA, "ShippingPlanner", custom.Id), Assert.Single(await f.AuditAsync(_tenantA, "role_provisioning_skipped")).Id);
+            // CT round 1, item 5 — timing-free: whether a row's record was written by the inserting run or late by the
+            // other run's completion pass depends on the interleaving, so the late count is NOT asserted. Each live depot
+            // row has exactly one record under its derived id, the narrowed row has its one, and nothing else is there.
             var granted = await f.AuditAsync(_tenantA, "role_permission_granted");
-            Assert.Equal(51, granted.Count(r => !Late(r)));                       // one per real insert
-            Assert.Equal(52, granted.Count);                                      // + the narrowed row's late record
+            var expectedGranted = rows.Where(g => g.SourceModuleCode == Depot)
+                .Select(g => PutawayPickingPackingAuditIds.Granted(g.Id, g.AssignedAt))
+                .Append(PutawayPickingPackingAuditIds.Granted(old.Id, old.AssignedAt))
+                .ToHashSet();
+            Assert.Equal(52, expectedGranted.Count);
+            Assert.Equal(granted.Count, granted.Select(r => r.Id).Distinct().Count());
+            Assert.True(expectedGranted.SetEquals(granted.Select(r => r.Id)));
             Assert.Empty(await f.AuditAsync(_tenantA, PutawayPickingPackingAuditIds.NotAppliedEventName));
 
             var counts = (await f.RoleRows.CountDocumentsAsync(r => r.TenantId == _tenantA), await f.GrantRows.CountDocumentsAsync(g => g.TenantId == _tenantA),

@@ -200,6 +200,18 @@ public sealed class PutawayPickingPackingEntitlementGrantProfileTests
         Assert.Contains(unknown, error.Message);
     }
 
+    // AC-8 (CT round 1, item 1) — K-3 covers EVERY declared key of the module, not only the warehouse. namespace.
+    // Sabotage: the unknown filter limited to IsWarehouseKey again → both cases are red.
+    [Theory]
+    [InlineData("platform.tenants.manage")]
+    [InlineData("goldenslim.records.read")]
+    public void AC8_a_declared_key_outside_the_warehouse_namespace_is_refused_by_the_set_rule(string outside)
+    {
+        var error = Assert.Throws<InvalidOperationException>(() => Profile.ValidateDeclaredPermissionSet(Fixture20.Append(outside)));
+        Assert.StartsWith(Profile.UnknownKeyMessage, error.Message);
+        Assert.Contains(outside, error.Message);
+    }
+
     [Fact]
     public void K3_a_declaration_without_any_known_key_is_refused()
     {
@@ -215,6 +227,11 @@ public sealed class PutawayPickingPackingEntitlementGrantProfileTests
         var deleted = Definition("warehouse.packages.read");
         deleted.IsDeleted = true;
         yield return ["deleted", deleted];
+        // CT round 1, item 1: a key outside the warehouse. namespace under the module code is refused, not skipped.
+        yield return ["outside-namespace-platform-admin", new Permission("platform", "tenants", "manage", "platform.tenants.manage", null,
+            moduleOverride: Profile.ModuleCode, scope: PermissionScope.PlatformAdmin)];
+        yield return ["outside-namespace-tenant", new Permission("goldenslim", "records", "read", "goldenslim.records.read", null,
+            moduleOverride: Profile.ModuleCode)];
     }
 
     [Theory]
