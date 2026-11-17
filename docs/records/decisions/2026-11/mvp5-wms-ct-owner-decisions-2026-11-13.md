@@ -242,3 +242,12 @@ görünür. Gerekçe: Reference Data kesintisi çıkış sevkiyatı açılmasın
   çıkış formu DL-3 oturumunda ayrı commit; ürün kodu değişmez. Main'deki belge PR'larının ara sıra `inventory-tests` kırmızısının muhtemel
   nedeni.
 - **Sıra:** CT doğrulaması (MOD-0012-FU01 DL-2, MOD-0179 DL-1, MOD-0182 DL-2) MDM DL-2 dala girdikten sonra tek seferde.
+
+## Ek — MVP-4 sahipliği Beste'ye geçti (Beste, 2026-11-17)
+
+- MVP-4 geliştirici hattı (MOD-0188, MOD-0189, MOD-0191) 2026-11-17'de ElikPenco'dan devralındı; sahip **Beste** (merkez). Devir
+  envanteri: PR #445 (`docs/records/audits/2026-11/mvp4-developer-handoff-01/README.md`, main `cd76894cf`). Süreli R8 istisnası:
+  PR #411 (`docs/records/decisions/2026-11/mvp4-r8-time-limited-exception-owner-decision-01.md`, 2026-11-11 … 2026-12-31).
+- Sonuç: MVP-4 pack'lerinde `owner` Beste; pack onaylayıcısı Beste (`bestepullukcu-alt`), yazan ElikPenco (K5) — yazan ≠ onaylayan.
+  ElikPenco devralma süresince yalnız Beste'nin verdiği düzeltme işlerini yapar; merge yetkisi sahipte.
+- İlk uygulama: MOD-0188 #256 (AC-D07 birim modu revizyonu; kararlar D1–D6, PR #450).
