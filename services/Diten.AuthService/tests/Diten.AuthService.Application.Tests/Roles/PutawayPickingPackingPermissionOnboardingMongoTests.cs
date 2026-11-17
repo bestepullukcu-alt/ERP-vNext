@@ -203,6 +203,10 @@ public sealed class PutawayPickingPackingPermissionOnboardingMongoTests(Disposab
 
             await f.Service().GrantModuleWithKeysAsync(_tenantA, "PUTAWAY-PICKING-PACKING", Fixture20, "fu31-mongo");
 
+            // AC-10 "değiştirmez" (CT round 1, item 4): B's roles and rows compared by CONTENT, not only by id — first, so a
+            // run that reaches B is reported here and not by a later assertion about A.
+            Assert.Equal(tenantBRoles, await RoleContentsAsync(f, _tenantB));
+            Assert.Equal(tenantBRows, await GrantContentsAsync(f, _tenantB));
             Assert.Null(await f.GrantRows.Find(g => g.Id == oldA.Id).FirstOrDefaultAsync());
             await AssertTableAsync(f, _tenantA, Expected.ToDictionary(kv => kv.Key,
                 kv => kv.Key == "Viewer" ? kv.Value.Append(viewerManualKey).Order(StringComparer.Ordinal).ToArray() : kv.Value));
@@ -210,9 +214,6 @@ public sealed class PutawayPickingPackingPermissionOnboardingMongoTests(Disposab
             Assert.Equal([20, 4, 20, 6, 7], moduleCounts);
             Assert.All(await f.GrantRows.Find(g => g.GrantSource == GrantSource.Module && g.SourceModuleCode == Depot && g.TenantId != _tenantB).ToListAsync(),
                 g => Assert.Equal(_tenantA, g.TenantId));
-            // AC-10 "değiştirmez" (CT round 1, item 4): B's roles and rows compared by CONTENT, not only by id.
-            Assert.Equal(tenantBRoles, await RoleContentsAsync(f, _tenantB));
-            Assert.Equal(tenantBRows, await GrantContentsAsync(f, _tenantB));
             Assert.NotNull(await f.GrantRows.Find(g => g.Id == oldB.Id).FirstOrDefaultAsync());
             Assert.NotNull(await f.GrantRows.Find(g => g.Id == manualViewer.Id && g.GrantSource == GrantSource.Manual).FirstOrDefaultAsync());
             Assert.Single(await f.GrantRows.Find(g => g.RoleId == dispatch.Id && g.GrantSource == GrantSource.Manual).ToListAsync());
