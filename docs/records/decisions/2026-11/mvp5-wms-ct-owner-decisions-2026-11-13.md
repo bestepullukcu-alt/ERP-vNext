@@ -230,3 +230,15 @@ doğrulamasından sonra.
 Kaynak: WP-0178-FU01-DL3 raporu (commit `365dbe851`). Paket, Reference Data `country` kümesi okunamaz ya da boş olduğunda ne olacağını
 söylemiyor. Sahip kararı **A**: ülke normalde yalnız listeden seçilir; küme okunamaz ya da boşsa alan elle yazılabilir olur ve formda uyarı
 görünür. Gerekçe: Reference Data kesintisi çıkış sevkiyatı açılmasını durdurmasın. Paket sonraki revizyonda bu davranışı yazar.
+
+## Ek — İki XMC-001 onayı (Beste, 2026-11-17)
+
+- **MOD-0049-FU01 DL-2:** `frontend/Diten.Web/tests/global-confirm-input-type.test.js` SHOW_INPUT_CALLERS tablosuna yalnız ekleme tek
+  satır `"MasterData/BusinessPartners/index.js": { inputs: 1, typed: 0 }` (Pasifleştir / Etkinleştir gerekçe kutusu yeni çağıran). Ayrı
+  commit, satır kaldırılınca kırmızı sabotajı. Barkod X-10 ve 3PL Perm.Entity emsali.
+- **Inventory test kimliği (MOD-0178 test yardımcısı):** `OutboundTestScenario.cs:162` sipariş satır kimliği 16 bitlik GUID öneki
+  (`[..4]`) yüzünden 200 × 10 satırda koşu başına ≈ %13 çakışıyor → `WavePerformanceTests.AC27_d` / `AC27_b` ara sıra 400
+  (`lines[].orderLineId must be unique`). Bulan: MOD-0179 DL-1 oturumu. Düzeltme yalnız test kodunda (sıra numarası ya da tam GUID),
+  çıkış formu DL-3 oturumunda ayrı commit; ürün kodu değişmez. Main'deki belge PR'larının ara sıra `inventory-tests` kırmızısının muhtemel
+  nedeni.
+- **Sıra:** CT doğrulaması (MOD-0012-FU01 DL-2, MOD-0179 DL-1, MOD-0182 DL-2) MDM DL-2 dala girdikten sonra tek seferde.
