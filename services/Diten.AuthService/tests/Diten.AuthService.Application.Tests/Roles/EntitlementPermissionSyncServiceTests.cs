@@ -2204,6 +2204,8 @@ public sealed class EntitlementPermissionSyncServiceTests
             roles,
             rolePerms,
             new PpmEntitlementPermissionPolicy(),
+            WarehouseWorld.UnusedRoleAudit,
+            WarehouseWorld.UnusedAuthAudit,
             NullLogger<EntitlementPermissionSyncService>.Instance);
         return (svc, roles, rolePerms);
     }
@@ -2229,7 +2231,7 @@ public sealed class EntitlementPermissionSyncServiceTests
         var catalog = SharedCatalog;
         var roles = new FakeRoleRepository(TenantA, TenantB);
         var rolePerms = new FakeRolePermissionRepository();
-        var svc = new EntitlementPermissionSyncService(new FakePermissionRepository(catalog), roles, rolePerms, new PpmEntitlementPermissionPolicy(), NullLogger<EntitlementPermissionSyncService>.Instance);
+        var svc = new EntitlementPermissionSyncService(new FakePermissionRepository(catalog), roles, rolePerms, new PpmEntitlementPermissionPolicy(), WarehouseWorld.UnusedRoleAudit, WarehouseWorld.UnusedAuthAudit, NullLogger<EntitlementPermissionSyncService>.Instance);
         return (svc, roles, rolePerms, catalog);
     }
 
@@ -2349,5 +2351,943 @@ public sealed class EntitlementPermissionSyncServiceTests
         public Task<IEnumerable<string>> GetPermissionsByRolesAsync(List<Guid> roleIds, Guid tenantId, CancellationToken ct) => throw new NotSupportedException();
         public Task RevokeAsync(Guid roleId, Guid permissionId, Guid tenantId, CancellationToken ct) => throw new NotSupportedException();
         public Task<long> RemoveByPermissionIdAsync(Guid permissionId, CancellationToken ct) => Task.FromResult(0L);
+    }
+}
+
+// ════════════════════════════════════════════════════════════════════════════════════════════════════════════════════
+// MOD-0018-FU31 — the PUTAWAY-PICKING-PACKING depot path over in-memory repositories and the PRODUCTION audit recorders
+// (RoleAuditRecorder over RbacAuditRecorder over an in-memory IAuthAuditService). Real-Mongo evidence is in
+// PutawayPickingPackingPermissionOnboardingMongoTests.
+// ════════════════════════════════════════════════════════════════════════════════════════════════════════════════════
+
+/// <summary>An in-memory tenant world for the depot path: catalog, roles, grants with the unique (role, permission, tenant)
+/// index, the local audit log (create-if-absent by id) and a recording Platform forwarder.</summary>
+internal sealed class WarehouseWorld
+{
+    public const string Depot = PutawayPickingPackingEntitlementGrantProfile.ModuleCode;
+
+    public static readonly IRoleAuditRecorder UnusedRoleAudit = new RefusingRoleAudit();
+    public static readonly IAuthAuditService UnusedAuthAudit = new RefusingAuthAudit();
+
+    public Guid TenantA { get; } = Guid.NewGuid();
+    public Guid TenantB { get; } = Guid.NewGuid();
+    public MemPermissions Permissions { get; }
+    public MemRoles Roles { get; } = new();
+    public MemGrants Grants { get; } = new();
+    public MemAudit Audit { get; } = new();
+    public Testing.RecordingPlatformAuditForwarder Forwarder { get; } = new();
+    public IPlatformAuditForwarder? ForwarderOverride { get; set; }
+    public Testing.CapturingLoggerProvider Logs { get; } = new();
+
+    public WarehouseWorld(IEnumerable<Permission> catalog)
+    {
+        Permissions = new MemPermissions(catalog.ToList());
+        foreach (var tenant in new[] { TenantA, TenantB })
+        {
+            Roles.AddSystem(tenant, "Admin");
+            Roles.AddSystem(tenant, "Viewer");
+        }
+    }
+
+    public IRoleAuditRecorder Recorder() => new RoleAuditRecorder(
+        new RbacAuditRecorder(Audit, new NoUser(), Logs.CreateLogger<RbacAuditRecorder>()),
+        ForwarderOverride ?? Forwarder,
+        Logs.CreateLogger<RoleAuditRecorder>());
+
+    public EntitlementPermissionSyncService Service(IRoleAuditRecorder? recorder = null) => new(
+        Permissions, Roles, Grants, new PpmEntitlementPermissionPolicy(), recorder ?? Recorder(), Audit,
+        Logs.CreateLogger<EntitlementPermissionSyncService>());
+
+    // ── catalogs ────────────────────────────────────────────────────────────────────────────────────────────────────
+    public static Permission Warehouse(string key, string module = Depot, PermissionScope scope = PermissionScope.Tenant)
+    {
+        var lastDot = key.LastIndexOf('.');
+        var firstDot = key.IndexOf('.');
+        return new Permission(key[..firstDot], key[(firstDot + 1)..lastDot], key[(lastDot + 1)..], key, null, moduleOverride: module, scope: scope);
+    }
+
+    public static List<Permission> Catalog20() => PutawayPickingPackingEntitlementGrantProfileTests.Fixture20.Select(k => Warehouse(k)).ToList();
+
+    public static List<Permission> Generic(string module, string resource) =>
+    [
+        new(module, resource, "read", $"Read {resource}", null, moduleOverride: module),
+        new(module, resource, "create", $"Create {resource}", null, moduleOverride: module)
+    ];
+
+    public static List<Permission> ProductAbbreviation() =>
+    [
+        new("mdm", "global-products", "read", "Read Global Products", null, moduleOverride: ProductAbbreviationEntitlementGrantProfile.ModuleCode),
+        new("mdm", "global-products", "create", "Create Global Products", null, moduleOverride: ProductAbbreviationEntitlementGrantProfile.ModuleCode),
+        .. ProductAbbreviationEntitlementGrantProfile.PermissionKeys.Select(key => new Permission("mdm", "product-abbreviations",
+            key[(key.LastIndexOf('.') + 1)..], key, null, moduleOverride: ProductAbbreviationEntitlementGrantProfile.ModuleCode))
+    ];
+
+    // ── reads ───────────────────────────────────────────────────────────────────────────────────────────────────────
+    public string KeyOf(Guid permissionId) => Permissions.All.Single(p => p.Id == permissionId).Key;
+    public Guid IdOf(string key) => Permissions.All.Single(p => p.Key == key).Id;
+    public Role? Role(Guid tenant, string name) => Roles.Find(tenant, name);
+
+    public string[] Keys(Guid tenant, string roleName)
+    {
+        var role = Role(tenant, roleName);
+        return role is null
+            ? []
+            : Grants.Rows.Where(g => g.RoleId == role.Id && g.TenantId == tenant && !g.IsDeleted).Select(g => KeyOf(g.PermissionId)).Order(StringComparer.Ordinal).ToArray();
+    }
+
+    public List<RolePermission> RowsOf(Guid tenant, string roleName)
+    {
+        var role = Role(tenant, roleName);
+        return role is null ? [] : Grants.Rows.Where(g => g.RoleId == role.Id && g.TenantId == tenant && !g.IsDeleted).ToList();
+    }
+
+    public RolePermission Seed(Guid tenant, string roleName, string key, GrantSource source, string? sourceModule = null)
+    {
+        var role = Role(tenant, roleName) ?? throw new InvalidOperationException(roleName);
+        var row = source switch
+        {
+            GrantSource.Module => RolePermission.ModuleGrant(role.Id, IdOf(key), tenant, "seed", sourceModule ?? Depot),
+            GrantSource.Manual => RolePermission.ManualGrant(role.Id, IdOf(key), tenant, "seed"),
+            _ => RolePermission.SystemGrant(role.Id, IdOf(key), tenant, "seed")
+        };
+        Grants.Rows.Add(row);
+        return row;
+    }
+
+    public List<AuthAuditLog> Rows(string eventName, Guid tenant) => Audit.Rows.Where(r => r.EventName == eventName && r.TenantId == tenant).ToList();
+
+    public static System.Text.Json.JsonElement Body(AuthAuditLog row) => System.Text.Json.JsonDocument.Parse(row.Metadata).RootElement;
+
+    // ── fakes ───────────────────────────────────────────────────────────────────────────────────────────────────────
+    internal sealed class NoUser : ICurrentUserAccessor { public Guid? UserId => null; }
+
+    internal sealed class MemPermissions(List<Permission> catalog) : IPermissionRepository
+    {
+        public List<Permission> All { get; } = catalog;
+        public Task<IEnumerable<Permission>> GetAllAsync(CancellationToken ct) => Task.FromResult<IEnumerable<Permission>>(All.Where(p => !p.IsDeleted).ToList());
+        public Task<Permission?> GetByIdAsync(Guid id, CancellationToken ct) => Task.FromResult(All.FirstOrDefault(p => p.Id == id && !p.IsDeleted));
+        public Task<Permission?> GetByKeyAsync(string key, CancellationToken ct) => Task.FromResult(All.FirstOrDefault(p => p.Key == key && !p.IsDeleted));
+        public Task<Permission?> GetByKeyIncludingDeletedAsync(string key, CancellationToken ct) => throw new NotSupportedException();
+        public Task ReactivateAsync(Guid id, string displayName, string? description, CancellationToken ct) => throw new NotSupportedException();
+        public Task<IEnumerable<Permission>> GetByModuleAsync(string module, CancellationToken ct) => throw new NotSupportedException();
+        public Task<Permission> CreateAsync(Permission permission, CancellationToken ct) => throw new NotSupportedException();
+        public Task UpdateAsync(Permission permission, CancellationToken ct) => throw new NotSupportedException();
+        public Task DeleteAsync(Guid id, CancellationToken ct) { All.Single(p => p.Id == id).IsDeleted = true; return Task.CompletedTask; }
+    }
+
+    internal sealed class MemRoles : IRoleRepository
+    {
+        public List<Role> All { get; } = [];
+        public int Creations { get; private set; }
+
+        public Role AddSystem(Guid tenant, string name, string? displayName = null, string? description = null)
+        {
+            var role = new Role(name, displayName ?? name, description, tenant);
+            role.MarkAsSystem();
+            All.Add(role);
+            return role;
+        }
+
+        public Role AddCustom(Guid tenant, string name, string displayName, string description)
+        {
+            var role = new Role(name, displayName, description, tenant);
+            All.Add(role);
+            return role;
+        }
+
+        public Role? Find(Guid tenant, string name) => All.FirstOrDefault(r => r.TenantId == tenant && r.Name == name && !r.IsDeleted);
+
+        public Task<Role?> GetByNameAndTenantAsync(string name, Guid tenantId, CancellationToken ct) => Task.FromResult(Find(tenantId, name));
+        public Task<Role?> GetByIdAndTenantAsync(Guid id, Guid tenantId, CancellationToken ct)
+            => Task.FromResult(All.FirstOrDefault(r => r.Id == id && r.TenantId == tenantId && !r.IsDeleted));
+        public Task<IEnumerable<Role>> GetAllByTenantAsync(Guid tenantId, CancellationToken ct) => Task.FromResult<IEnumerable<Role>>(All.Where(r => r.TenantId == tenantId).ToList());
+        public Task<Role> CreateAsync(Role role, CancellationToken ct) => throw new NotSupportedException();
+        public Task<Role> UpsertSystemRoleAsync(string name, string displayName, string? description, Guid tenantId, CancellationToken ct)
+            => Task.FromResult(Find(tenantId, name) ?? AddSystem(tenantId, name, displayName, description));
+        public Task<SystemRoleProvisioning> CreateSystemRoleIfMissingAsync(string name, string displayName, string? description, Guid tenantId, CancellationToken ct)
+        {
+            var existing = Find(tenantId, name);
+            if (existing is not null) return Task.FromResult(new SystemRoleProvisioning(existing, false));
+            Creations++;
+            return Task.FromResult(new SystemRoleProvisioning(AddSystem(tenantId, name, displayName, description), true));
+        }
+        public Task<Role> UpdateAsync(Role role, CancellationToken ct) => throw new NotSupportedException();
+        public Task DeleteAsync(Guid id, Guid tenantId, string deletedBy, CancellationToken ct) => throw new NotSupportedException();
+    }
+
+    internal sealed class MemGrants : IRolePermissionRepository
+    {
+        public List<RolePermission> Rows { get; } = [];
+        public int Removals { get; private set; }
+
+        public Task AssignAsync(RolePermission rolePermission, CancellationToken ct)
+        {
+            if (Rows.Any(g => g.RoleId == rolePermission.RoleId && g.PermissionId == rolePermission.PermissionId && g.TenantId == rolePermission.TenantId))
+                throw new Diten.AuthService.Application.Common.Exceptions.DuplicateRolePermissionException(
+                    rolePermission.RoleId, rolePermission.PermissionId, new InvalidOperationException("E11000"));
+            Rows.Add(rolePermission);
+            return Task.CompletedTask;
+        }
+
+        public Task<IReadOnlyList<RolePermission>> GetByRoleAsync(Guid roleId, Guid tenantId, CancellationToken ct)
+            => Task.FromResult<IReadOnlyList<RolePermission>>(Rows.Where(g => g.RoleId == roleId && g.TenantId == tenantId && !g.IsDeleted).ToList());
+
+        public Task RemoveByIdAsync(Guid id, Guid tenantId, CancellationToken ct)
+        {
+            Rows.RemoveAll(g => g.Id == id && g.TenantId == tenantId);
+            return Task.CompletedTask;
+        }
+
+        public Task<bool> TryRemoveByIdAsync(Guid id, Guid tenantId, CancellationToken ct)
+        {
+            var removed = Rows.RemoveAll(g => g.Id == id && g.TenantId == tenantId) == 1;
+            if (removed) Removals++;
+            return Task.FromResult(removed);
+        }
+
+        public Task<IEnumerable<string>> GetPermissionsByRoleAsync(Guid roleId, Guid tenantId, CancellationToken ct) => throw new NotSupportedException();
+        public Task<IEnumerable<string>> GetPermissionsByRolesAsync(List<Guid> roleIds, Guid tenantId, CancellationToken ct) => throw new NotSupportedException();
+        public Task RevokeAsync(Guid roleId, Guid permissionId, Guid tenantId, CancellationToken ct) => throw new NotSupportedException();
+        public Task<long> RemoveByPermissionIdAsync(Guid permissionId, CancellationToken ct) => Task.FromResult((long)Rows.RemoveAll(g => g.PermissionId == permissionId));
+    }
+
+    /// <summary>The local audit log: create-if-absent by id (the Mongo _id), tenant-bounded reads, optional write failure.</summary>
+    internal sealed class MemAudit : IAuthAuditService
+    {
+        public List<AuthAuditLog> Rows { get; } = [];
+        public Func<string, string, bool>? FailWrite { get; set; }
+
+        public Task WriteEmptyRoleLoginAsync(Guid userId, Guid tenantId, string email, CancellationToken ct = default) => throw new NotSupportedException();
+        public Task WriteAsync(string eventName, Guid? userId, Guid tenantId, string metadata, CancellationToken ct = default)
+        {
+            Rows.Add(new AuthAuditLog(eventName, userId ?? Guid.Empty, tenantId, metadata));
+            return Task.CompletedTask;
+        }
+
+        public Task<bool> WriteOnceAsync(Guid auditId, string eventName, Guid? userId, Guid tenantId, string metadata, CancellationToken ct = default)
+        {
+            if (FailWrite?.Invoke(eventName, metadata) == true) throw new TimeoutException("authAuditLogs write failed (injected).");
+            if (Rows.Any(r => r.Id == auditId)) return Task.FromResult(false);
+            Rows.Add(new AuthAuditLog(eventName, userId ?? Guid.Empty, tenantId, metadata) { Id = auditId });
+            return Task.FromResult(true);
+        }
+
+        public Task<bool> ExistsAsync(Guid auditId, Guid tenantId, CancellationToken ct = default)
+            => Task.FromResult(Rows.Any(r => r.Id == auditId && r.TenantId == tenantId));
+
+        public Task<IReadOnlyList<AuthAuditLog>> ListByEventAsync(string eventName, Guid tenantId, CancellationToken ct = default)
+            => Task.FromResult<IReadOnlyList<AuthAuditLog>>(Rows.Where(r => r.EventName == eventName && r.TenantId == tenantId).ToList());
+    }
+
+    private sealed class RefusingRoleAudit : IRoleAuditRecorder
+    {
+        public Task RecordAsync(string eventName, Guid tenantId, Guid roleId, IReadOnlyDictionary<string, object?> metadata, CancellationToken ct = default)
+            => throw new NotSupportedException("The product paths of these tests never audit.");
+    }
+
+    private sealed class RefusingAuthAudit : IAuthAuditService
+    {
+        public Task WriteEmptyRoleLoginAsync(Guid userId, Guid tenantId, string email, CancellationToken ct = default) => throw new NotSupportedException();
+        public Task WriteAsync(string eventName, Guid? userId, Guid tenantId, string metadata, CancellationToken ct = default) => throw new NotSupportedException();
+    }
+}
+
+/// <summary>An IRoleAuditRecorder spy over the production recorder: which events passed through IRoleAuditRecorder.</summary>
+internal sealed class SpyRoleAudit(IRoleAuditRecorder inner) : IRoleAuditRecorder
+{
+    public List<string> Events { get; } = [];
+    public Task RecordAsync(string eventName, Guid tenantId, Guid roleId, IReadOnlyDictionary<string, object?> metadata, CancellationToken ct = default)
+    {
+        Events.Add(eventName);
+        return inner.RecordAsync(eventName, tenantId, roleId, metadata, ct);
+    }
+
+    public Task<bool> RecordOnceAsync(Guid auditId, string eventName, Guid tenantId, Guid roleId, IReadOnlyDictionary<string, object?> metadata, CancellationToken ct = default)
+    {
+        Events.Add(eventName);
+        return inner.RecordOnceAsync(auditId, eventName, tenantId, roleId, metadata, ct);
+    }
+}
+
+public sealed class PutawayPickingPackingEntitlementSyncTests
+{
+    private const string Depot = WarehouseWorld.Depot;
+    private const string Outbound = PutawayPickingPackingEntitlementGrantProfile.PersonalDataReadKey;
+    private static readonly IReadOnlyDictionary<string, string[]> Expected = PutawayPickingPackingEntitlementGrantProfileTests.Expected20;
+    private static readonly string[] Fixture20 = PutawayPickingPackingEntitlementGrantProfileTests.Fixture20.ToArray();
+    private static readonly string[] AllRoles = ["Admin", "Viewer", "WarehouseSupervisor", "ShippingPlanner", "WarehouseOperator"];
+
+    private static WarehouseWorld World(params IEnumerable<Permission>[] extra)
+        => new(WarehouseWorld.Catalog20().Concat(extra.SelectMany(e => e)));
+
+    private static void AssertTable(WarehouseWorld w, Guid tenant, IReadOnlyDictionary<string, string[]>? expected = null)
+    {
+        foreach (var role in AllRoles)
+        {
+            Assert.Equal((expected ?? Expected)[role], w.Keys(tenant, role));
+            Assert.All(w.RowsOf(tenant, role), g =>
+            {
+                Assert.Equal(GrantSource.Module, g.GrantSource);
+                Assert.Equal(Depot, g.SourceModuleCode);
+                Assert.Equal(tenant, g.TenantId);
+            });
+        }
+        foreach (var name in AllRoles.Skip(2)) Assert.True(w.Role(tenant, name)!.IsSystem);
+    }
+
+    // ── AC-2: three entry paths, the module code as the manifest spells it, padded; no user assignment ───────────────
+    // Sabotage (df): the profile branch in GrantPermissionsToRolesAsync removed → general loop, no dedicated roles → red.
+    [Theory]
+    [InlineData("GrantModuleAsync", "putaway-picking-packing")]
+    [InlineData("GrantModuleAsync", "PUTAWAY-PICKING-PACKING")]
+    [InlineData("GrantModuleWithKeysAsync", "PUTAWAY-PICKING-PACKING")]
+    [InlineData("GrantModuleWithKeysAsync", "  PUTAWAY-PICKING-PACKING  ")]
+    [InlineData("SyncTenantModulesWithKeysAsync", "PUTAWAY-PICKING-PACKING")]
+    [InlineData("SyncTenantModulesAsync", " putaway-picking-packing ")]
+    public async Task AC2_each_entry_path_reconciles_exactly_the_convention_table(string path, string code)
+    {
+        var w = World();
+        var svc = w.Service();
+        switch (path)
+        {
+            case "GrantModuleAsync": await svc.GrantModuleAsync(w.TenantA, code, "t"); break;
+            case "GrantModuleWithKeysAsync": await svc.GrantModuleWithKeysAsync(w.TenantA, code, Fixture20, "t"); break;
+            case "SyncTenantModulesWithKeysAsync": await svc.SyncTenantModulesWithKeysAsync(w.TenantA, [new EntitledModulePermissionKeys(code, Fixture20)], "t"); break;
+            default: await svc.SyncTenantModulesAsync(w.TenantA, [code], "t"); break;
+        }
+
+        AssertTable(w, w.TenantA);
+        Assert.Equal([20, 4, 20, 6, 7], AllRoles.Select(r => w.Keys(w.TenantA, r).Length).ToArray());
+        Assert.Empty(w.Grants.Rows.Where(g => g.TenantId == w.TenantB));
+        Assert.Null(w.Role(w.TenantB, "WarehouseSupervisor"));
+    }
+
+    // AC-27 (ii) — the sync service never takes a user-role repository: it cannot assign a user.
+    [Fact]
+    public void AC27_ii_the_sync_service_constructor_takes_no_user_role_repository()
+    {
+        var parameters = typeof(EntitlementPermissionSyncService).GetConstructors().Single().GetParameters();
+        Assert.DoesNotContain(parameters, p => p.ParameterType == typeof(IUserRoleRepository));
+        Assert.DoesNotContain(typeof(EntitlementPermissionSyncService).GetFields(System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic),
+            f => f.FieldType == typeof(IUserRoleRepository));
+    }
+
+    // AC-3 (sync half) — sabotage (dx): the outbound read added to the Operator template → red.
+    [Fact]
+    public async Task AC3_the_Operator_gets_exactly_seven_keys_and_never_the_outbound_read()
+    {
+        var w = World();
+        await w.Service().GrantModuleWithKeysAsync(w.TenantA, Depot, Fixture20, "t");
+        Assert.Equal(7, w.Keys(w.TenantA, "WarehouseOperator").Length);
+        Assert.DoesNotContain(Outbound, w.Keys(w.TenantA, "WarehouseOperator"));
+        Assert.DoesNotContain(Outbound, w.Keys(w.TenantA, "Viewer"));
+        foreach (var role in AllRoles)
+        {
+            var holdsResolve = w.Keys(w.TenantA, role).Any(k => k.EndsWith(".resolve", StringComparison.Ordinal));
+            Assert.Equal(role is "Admin" or "WarehouseSupervisor", holdsResolve);
+        }
+    }
+
+    // AC-4 — Manual rows survive two syncs with the same id and source.
+    // Sabotage: the plan's removal filter reduced to !desiredIds.Contains → the Viewer's Manual row is deleted → red.
+    [Fact]
+    public async Task AC4_manual_rows_on_the_Viewer_and_on_a_custom_role_are_kept_across_two_syncs()
+    {
+        var w = World();
+        w.Roles.AddCustom(w.TenantA, "Dispatch", "Dispatch", "custom");
+        var viewerManual = w.Seed(w.TenantA, "Viewer", Outbound, GrantSource.Manual);
+        var customManual = w.Seed(w.TenantA, "Dispatch", Outbound, GrantSource.Manual);
+        Assert.Null(viewerManual.SourceModuleCode);
+
+        await w.Service().GrantModuleWithKeysAsync(w.TenantA, Depot, Fixture20, "t");
+        await w.Service().GrantModuleWithKeysAsync(w.TenantA, Depot, Fixture20, "t");
+
+        var v = Assert.Single(w.RowsOf(w.TenantA, "Viewer"), g => g.PermissionId == w.IdOf(Outbound));
+        Assert.Equal((viewerManual.Id, GrantSource.Manual), (v.Id, v.GrantSource));
+        var c = Assert.Single(w.RowsOf(w.TenantA, "Dispatch"));
+        Assert.Equal((customManual.Id, GrantSource.Manual), (c.Id, c.GrantSource));
+    }
+
+    // AC-5 — the old Module row on the Viewer goes; Manual, the other four reads, System and other modules' rows stay.
+    // Sabotage: the Viewer exclusion removed from the profile's Viewer set → the row stays → red.
+    [Fact]
+    public async Task AC5_the_sync_removes_the_Viewers_old_module_outbound_row_and_keeps_everything_else()
+    {
+        var w = World(WarehouseWorld.Generic("goldenslim", "records"));
+        w.Roles.AddCustom(w.TenantA, "Dispatch", "Dispatch", "custom");
+        var old = w.Seed(w.TenantA, "Viewer", Outbound, GrantSource.Module, Depot);
+        var manual = w.Seed(w.TenantA, "Dispatch", Outbound, GrantSource.Manual);
+        var other = w.Seed(w.TenantA, "Viewer", "goldenslim.records.read", GrantSource.Module, "goldenslim");
+        var tenantBSystem = w.Seed(w.TenantB, "Viewer", Outbound, GrantSource.System);
+
+        await w.Service().GrantModuleWithKeysAsync(w.TenantA, Depot, Fixture20, "t");
+
+        Assert.DoesNotContain(w.Grants.Rows, g => g.Id == old.Id);
+        Assert.Contains(w.Grants.Rows, g => g.Id == manual.Id);
+        Assert.Contains(w.Grants.Rows, g => g.Id == other.Id);
+        Assert.Contains(w.Grants.Rows, g => g.Id == tenantBSystem.Id);
+        Assert.Equal(Expected["Viewer"].Append("goldenslim.records.read").Order(StringComparer.Ordinal), w.Keys(w.TenantA, "Viewer"));
+    }
+
+    [Fact]
+    public async Task AC5_a_System_outbound_row_on_the_Viewer_is_not_removed_by_the_sync_DL2_owns_it()
+    {
+        var w = World();
+        var system = w.Seed(w.TenantA, "Viewer", Outbound, GrantSource.System);
+        await w.Service().GrantModuleWithKeysAsync(w.TenantA, Depot, Fixture20, "t");
+        Assert.Contains(w.Grants.Rows, g => g.Id == system.Id);
+    }
+
+    // AC-6 — loss and restore on both paths. Sabotage: the 3 roles out of ReconciliationRoleNames AND the depot revoke
+    // branch → their rows stay → red.
+    [Theory]
+    [InlineData("RevokeModuleAsync")]
+    [InlineData("SyncTenantModulesWithKeysAsync")]
+    public async Task AC6_entitlement_loss_removes_every_depot_module_row_and_restore_rebuilds_the_table(string path)
+    {
+        var w = World(WarehouseWorld.Generic("goldenslim", "records"));
+        await w.Service().GrantModuleWithKeysAsync(w.TenantA, Depot, Fixture20, "t");
+        var manual = w.Seed(w.TenantA, "WarehouseOperator", Outbound, GrantSource.Manual);
+        var system = w.Seed(w.TenantA, "Viewer", Outbound, GrantSource.System);
+        var other = w.Seed(w.TenantA, "Admin", "goldenslim.records.read", GrantSource.Module, "goldenslim");
+
+        if (path == "RevokeModuleAsync") await w.Service().RevokeModuleAsync(w.TenantA, "PUTAWAY-PICKING-PACKING", "t");
+        else await w.Service().SyncTenantModulesWithKeysAsync(w.TenantA, [new EntitledModulePermissionKeys("goldenslim", ["goldenslim.records.read", "goldenslim.records.create"])], "t");
+
+        Assert.DoesNotContain(w.Grants.Rows, g => g.TenantId == w.TenantA && g.GrantSource == GrantSource.Module && g.SourceModuleCode == Depot);
+        Assert.Contains(w.Grants.Rows, g => g.Id == manual.Id);
+        Assert.Contains(w.Grants.Rows, g => g.Id == system.Id);
+        Assert.Contains(w.Grants.Rows, g => g.Id == other.Id);
+
+        w.Grants.Rows.RemoveAll(g => g.Id == manual.Id || g.Id == system.Id || g.Id == other.Id || g.SourceModuleCode == "goldenslim");
+        await w.Service().GrantModuleWithKeysAsync(w.TenantA, Depot, Fixture20, "t");
+        AssertTable(w, w.TenantA);
+    }
+
+    // ── AC-7 / AC-8 / AC-15 helpers: every refused declaration has the Viewer's old Module outbound row, which must be gone ─
+    private static (WarehouseWorld W, RolePermission Old, int AdminRowsBefore) Refusal(IEnumerable<Permission>? catalog = null)
+    {
+        var w = new WarehouseWorld(catalog ?? WarehouseWorld.Catalog20());
+        var old = w.Seed(w.TenantA, "Viewer", Outbound, GrantSource.Module, Depot);
+        return (w, old, w.RowsOf(w.TenantA, "Admin").Count);
+    }
+
+    private static void AssertRefusedAndNarrowed(WarehouseWorld w, RolePermission old, Exception error, string expectedMessage)
+    {
+        Assert.Contains(expectedMessage, error.Message, StringComparison.Ordinal);
+        Assert.DoesNotContain(w.Grants.Rows, g => g.Id == old.Id);                          // narrowed before the refusal (R2-3)
+        Assert.Empty(w.RowsOf(w.TenantA, "Admin"));                                          // no profile mutation
+        foreach (var name in AllRoles.Skip(2)) Assert.Null(w.Role(w.TenantA, name));         // no dedicated role
+        Assert.Single(w.Rows("role_permission_revoked", w.TenantA));                         // the narrowing is recorded
+    }
+
+    // AC-7 (i) — sabotage: the depot code out of the blank / duplicate check → red.
+    [Theory]
+    [InlineData("duplicate")]
+    [InlineData("blank")]
+    public async Task AC7_i_blank_or_duplicate_descriptors_are_refused_after_the_narrowing(string kind)
+    {
+        var (w, old, _) = Refusal();
+        string[] keys = kind == "duplicate" ? [.. Fixture20, Fixture20[0]] : [.. Fixture20, " "];
+        var error = await Assert.ThrowsAsync<InvalidOperationException>(() => w.Service().GrantModuleWithKeysAsync(w.TenantA, Depot, keys, "t"));
+        AssertRefusedAndNarrowed(w, old, error, "rejects blank or duplicate permission descriptors");
+    }
+
+    // AC-7 (ii) — sabotage: the depot recognition out of catalogContainsSpecialProfile → the empty set falls to the rule path → red.
+    [Fact]
+    public async Task AC7_ii_an_empty_descriptor_set_with_a_depot_catalog_is_refused()
+    {
+        var (w, old, _) = Refusal();
+        var error = await Assert.ThrowsAsync<InvalidOperationException>(() => w.Service().GrantModuleWithKeysAsync(w.TenantA, Depot, Array.Empty<string>(), "t"));
+        AssertRefusedAndNarrowed(w, old, error, "rejects an empty active module descriptor set");
+    }
+
+    // AC-7 (iii) — sabotage: the depot code out of the equality block → red.
+    [Fact]
+    public async Task AC7_iii_a_declaration_unequal_to_the_active_module_catalog_is_refused()
+    {
+        var (w, old, _) = Refusal();
+        var error = await Assert.ThrowsAsync<InvalidOperationException>(() => w.Service().GrantModuleWithKeysAsync(w.TenantA, Depot, Fixture20.Skip(1).ToArray(), "t"));
+        AssertRefusedAndNarrowed(w, old, error, "requires the complete active module descriptor set");
+    }
+
+    // AC-7 (iv) — sabotage: ValidateDeclaredPermissionSet accepts the unknown → the three cases are red.
+    [Theory]
+    [InlineData("warehouse.outbound-shipments.export")]
+    [InlineData("WAREHOUSE.PUTAWAY-TASKS.READ")]
+    [InlineData("warehouse.*")]
+    public async Task AC7_iv_unknown_upper_case_or_wildcard_keys_are_refused_by_the_K3_set_rule(string unknown)
+    {
+        // The unknown key is also in the module's catalog (as if the manifest declared it), so only the set rule refuses it;
+        // the upper-case spelling REPLACES its lower-case key so the descriptor stays free of case-insensitive duplicates.
+        var exported = unknown == "warehouse.outbound-shipments.export";
+        var (w, old, _) = Refusal(exported ? WarehouseWorld.Catalog20().Append(WarehouseWorld.Warehouse(unknown)) : null);
+        string[] keys = unknown == "WAREHOUSE.PUTAWAY-TASKS.READ"
+            ? [.. Fixture20.Where(k => k != "warehouse.putaway-tasks.read"), unknown]
+            : [.. Fixture20, unknown];
+        var error = await Assert.ThrowsAsync<InvalidOperationException>(() => w.Service().GrantModuleWithKeysAsync(w.TenantA, Depot, keys, "t"));
+        AssertRefusedAndNarrowed(w, old, error, PutawayPickingPackingEntitlementGrantProfile.UnknownKeyMessage);
+    }
+
+    // AC-8 — sabotage: ValidatePermissionDefinitions emptied → the PlatformAdmin key is granted → red.
+    [Fact]
+    public async Task AC8_a_platform_admin_scoped_definition_is_refused_after_the_narrowing()
+    {
+        var catalog = WarehouseWorld.Catalog20().Where(p => p.Key != "warehouse.packages.read")
+            .Append(WarehouseWorld.Warehouse("warehouse.packages.read", scope: PermissionScope.PlatformAdmin));
+        var (w, old, _) = Refusal(catalog);
+        var error = await Assert.ThrowsAsync<InvalidOperationException>(() => w.Service().GrantModuleWithKeysAsync(w.TenantA, Depot, Fixture20, "t"));
+        AssertRefusedAndNarrowed(w, old, error, PutawayPickingPackingEntitlementGrantProfile.DefinitionMessage);
+    }
+
+    // ── AC-9 / AC-21 / AC-30: same-named NON-system roles ────────────────────────────────────────────────────────────
+    private static Role SeedCustom(WarehouseWorld w, Guid tenant, string name, params string[] manualKeys)
+    {
+        var role = w.Roles.AddCustom(tenant, name, $"Our {name}", $"Kept as is: {name}");
+        foreach (var key in manualKeys) w.Seed(tenant, name, key, GrantSource.Manual);
+        return role;
+    }
+
+    private static object Snapshot(WarehouseWorld w, Role role)
+        => (role.Id, role.Name, role.DisplayName, role.Description, role.IsSystem,
+            string.Join(";", w.Grants.Rows.Where(g => g.RoleId == role.Id).Select(g => $"{g.Id}|{g.GrantSource}|{w.KeyOf(g.PermissionId)}").Order()));
+
+    // AC-9 — parameterised first / middle / last. Sabotage (ii): the IsSystem distinction removed on the depot path →
+    // the custom role is adopted → red; (iii) the throwing pre-check on the depot path → throws → red.
+    [Theory]
+    [InlineData("WarehouseSupervisor")]
+    [InlineData("ShippingPlanner")]
+    [InlineData("WarehouseOperator")]
+    public async Task AC9_a_same_named_custom_role_is_skipped_untouched_the_others_are_provisioned_and_nothing_throws(string name)
+    {
+        var w = World();
+        var custom = SeedCustom(w, w.TenantA, name, "warehouse.packages.read");
+        var before = Snapshot(w, custom);
+
+        await w.Service().GrantModuleWithKeysAsync(w.TenantA, Depot, Fixture20, "t");
+
+        Assert.Equal(before, Snapshot(w, custom));
+        foreach (var other in AllRoles.Skip(2).Where(r => r != name))
+        {
+            Assert.True(w.Role(w.TenantA, other)!.IsSystem);
+            Assert.Equal(Expected[other], w.Keys(w.TenantA, other));
+        }
+        Assert.Equal(Expected["Admin"], w.Keys(w.TenantA, "Admin"));
+        Assert.Equal(Expected["Viewer"], w.Keys(w.TenantA, "Viewer"));
+        Assert.Single(w.Rows("role_provisioning_skipped", w.TenantA));
+    }
+
+    // AC-9 — the resolution is bounded to the module. Sabotage (i): the depot templates joined into the product resolution
+    // (today's :804-822 union) → the product sync throws on the custom warehouse role → red.
+    [Fact]
+    public async Task AC9_a_custom_WarehouseOperator_does_not_affect_the_product_sync_and_a_custom_product_role_does_not_stop_the_depot()
+    {
+        var w = World(WarehouseWorld.ProductAbbreviation());
+        SeedCustom(w, w.TenantA, "WarehouseOperator");
+        var productKeys = WarehouseWorld.ProductAbbreviation().Select(p => p.Key).ToArray();
+        await w.Service().GrantModuleWithKeysAsync(w.TenantA, ProductAbbreviationEntitlementGrantProfile.ModuleCode, productKeys, "t");
+        Assert.True(w.Role(w.TenantA, ProductAbbreviationEntitlementGrantProfile.RequesterRole)!.IsSystem);
+
+        SeedCustom(w, w.TenantB, ProductAbbreviationEntitlementGrantProfile.RequesterRole);
+        await w.Service().GrantModuleWithKeysAsync(w.TenantB, Depot, Fixture20, "t");
+        Assert.Equal(Expected["WarehouseSupervisor"], w.Keys(w.TenantB, "WarehouseSupervisor"));
+    }
+
+    // AC-9 / AC-23 — the product profile still fails on ITS OWN collision, after the other modules converged.
+    [Fact]
+    public async Task AC9_AC23_the_product_collision_still_throws_after_goldenslim_is_granted_and_the_stale_module_revoked()
+    {
+        var w = World(WarehouseWorld.ProductAbbreviation(), WarehouseWorld.Generic("goldenslim", "records"), WarehouseWorld.Generic("stalemod", "items"));
+        SeedCustom(w, w.TenantA, ProductAbbreviationEntitlementGrantProfile.RequesterRole);
+        var stale = w.Seed(w.TenantA, "Admin", "stalemod.items.read", GrantSource.Module, "stalemod");
+
+        var error = await Assert.ThrowsAnyAsync<Exception>(() =>
+            w.Service().SyncTenantModulesAsync(w.TenantA, [ProductAbbreviationEntitlementGrantProfile.ModuleCode, "goldenslim"], "t"));
+
+        Assert.Contains(ProductAbbreviationEntitlementGrantProfile.ModuleCode, error.Message);
+        Assert.Contains("goldenslim.records.read", w.Keys(w.TenantA, "Viewer"));
+        Assert.DoesNotContain(w.Grants.Rows, g => g.Id == stale.Id);
+    }
+
+    // AC-21 — the MOD-0178 AC-34 custom WarehouseOperator (seven Manual keys) and the Viewer's old Module outbound row.
+    // Sabotage: the narrowing and the Admin / Viewer plan moved behind a throwing resolution → the Viewer row stays → red.
+    [Fact]
+    public async Task AC21_with_a_custom_WarehouseOperator_the_Viewer_is_narrowed_the_rest_provisioned_and_the_skip_recorded_once()
+    {
+        var w = World();
+        var custom = SeedCustom(w, w.TenantA, "WarehouseOperator", Expected["WarehouseOperator"]);
+        var old = w.Seed(w.TenantA, "Viewer", Outbound, GrantSource.Module, Depot);
+        var before = Snapshot(w, custom);
+
+        await w.Service().GrantModuleWithKeysAsync(w.TenantA, Depot, Fixture20, "t");
+
+        Assert.DoesNotContain(w.Grants.Rows, g => g.Id == old.Id);
+        Assert.Equal(Expected["Viewer"], w.Keys(w.TenantA, "Viewer"));
+        Assert.Equal(Expected["Admin"], w.Keys(w.TenantA, "Admin"));
+        Assert.Equal(Expected["WarehouseSupervisor"], w.Keys(w.TenantA, "WarehouseSupervisor"));
+        Assert.Equal(Expected["ShippingPlanner"], w.Keys(w.TenantA, "ShippingPlanner"));
+        Assert.Equal(before, Snapshot(w, custom));
+        Assert.Equal(7, w.Grants.Rows.Count(g => g.RoleId == custom.Id && g.GrantSource == GrantSource.Manual));
+        Assert.Single(w.Rows("role_provisioning_skipped", w.TenantA));
+
+        await w.Service().GrantModuleWithKeysAsync(w.TenantA, Depot, Fixture20, "t");
+        Assert.Single(w.Rows("role_provisioning_skipped", w.TenantA));
+    }
+
+    // AC-22 — same fixture, the entitlement goes. Sabotage: the throwing pre-check of the dedicated roles before Admin /
+    // Viewer on the depot revoke → RevokeModuleAsync throws, rows stay → red.
+    [Fact]
+    public async Task AC22_with_a_custom_WarehouseOperator_the_revoke_clears_the_rest_does_not_throw_and_writes_no_skip()
+    {
+        var w = World();
+        var custom = SeedCustom(w, w.TenantA, "WarehouseOperator", Expected["WarehouseOperator"]);
+        await w.Service().GrantModuleWithKeysAsync(w.TenantA, Depot, Fixture20, "t");
+        var before = Snapshot(w, custom);
+        var skipsBefore = w.Rows("role_provisioning_skipped", w.TenantA).Count;
+
+        await w.Service().RevokeModuleAsync(w.TenantA, Depot, "t");
+
+        foreach (var role in new[] { "Admin", "Viewer", "WarehouseSupervisor", "ShippingPlanner" }) Assert.Empty(w.Keys(w.TenantA, role));
+        Assert.Equal(before, Snapshot(w, custom));
+        Assert.Equal(skipsBefore, w.Rows("role_provisioning_skipped", w.TenantA).Count);
+    }
+
+    // ── AC-23: a depot failure does not stop the other modules (both rule paths) ──────────────────────────────────────
+    // Sabotage: on path (i) the depot failure rethrown at once (today's :457-460) → goldenslim not granted, stale kept → red.
+    [Theory]
+    [InlineData("SyncTenantModulesAsync")]
+    [InlineData("SyncTenantModulesWithKeysAsync")]
+    public async Task AC23_a_failing_depot_profile_lets_goldenslim_converge_and_the_stale_module_go_then_throws(string path)
+    {
+        var bad = WarehouseWorld.Warehouse("warehouse.outbound-shipments.export");
+        var w = World([bad], WarehouseWorld.Generic("goldenslim", "records"), WarehouseWorld.Generic("stalemod", "items"));
+        var stale = w.Seed(w.TenantA, "Admin", "stalemod.items.read", GrantSource.Module, "stalemod");
+
+        Exception error = path == "SyncTenantModulesAsync"
+            ? await Assert.ThrowsAnyAsync<Exception>(() => w.Service().SyncTenantModulesAsync(w.TenantA, [Depot, "goldenslim"], "t"))
+            : await Assert.ThrowsAnyAsync<Exception>(() => w.Service().SyncTenantModulesWithKeysAsync(w.TenantA,
+                [new EntitledModulePermissionKeys(Depot, [.. Fixture20, bad.Key]), new EntitledModulePermissionKeys("goldenslim", ["goldenslim.records.read", "goldenslim.records.create"])], "t"));
+
+        var messages = error is AggregateException aggregate ? string.Join("|", aggregate.InnerExceptions.Select(e => e.Message)) : error.Message;
+        Assert.Contains(Depot, messages);
+        Assert.Equal(["goldenslim.records.create", "goldenslim.records.read"], w.Keys(w.TenantA, "Admin"));
+        Assert.Equal(["goldenslim.records.read"], w.Keys(w.TenantA, "Viewer"));
+        Assert.DoesNotContain(w.Grants.Rows, g => g.Id == stale.Id);
+    }
+
+    // AC-24 — another module declaring the personal-data read: Admin gets it, Viewer never.
+    // Sabotage: the exclusion out of SelectForRole's Viewer branch → red.
+    [Fact]
+    public async Task AC24_another_module_declaring_the_outbound_read_never_gives_it_to_the_Viewer()
+    {
+        var w = new WarehouseWorld([WarehouseWorld.Warehouse(Outbound, module: "other-module"), new Permission("othermod", "things", "read", "r", null, moduleOverride: "other-module")]);
+        await w.Service().GrantModuleAsync(w.TenantA, "other-module", "t");
+        Assert.Contains(Outbound, w.Keys(w.TenantA, "Admin"));
+        Assert.Equal(["othermod.things.read"], w.Keys(w.TenantA, "Viewer"));
+        Assert.Equal([Outbound], DefaultRolePermissionTemplate.ViewerAutoGrantExcludedPermissions.ToArray());
+        Assert.Null(w.Role(w.TenantA, "WarehouseSupervisor"));
+    }
+
+    // AC-25 (sync half) — only S1 declared: no error, roles take the intersection.
+    [Fact]
+    public async Task AC25_an_S1_only_declaration_converges_to_the_partial_table()
+    {
+        var s1 = Fixture20.Where(k => k.StartsWith("warehouse.putaway-tasks.", StringComparison.Ordinal)
+                                      || k.StartsWith("warehouse.location-roles.", StringComparison.Ordinal) || k == Outbound).ToArray();
+        var w = new WarehouseWorld(s1.Select(k => WarehouseWorld.Warehouse(k)));
+        await w.Service().GrantModuleWithKeysAsync(w.TenantA, Depot, s1, "t");
+        Assert.Equal([9, 2, 9, 1, 2], AllRoles.Select(r => w.Keys(w.TenantA, r).Length).ToArray());
+        Assert.DoesNotContain(Outbound, w.Keys(w.TenantA, "Viewer"));
+    }
+
+    // Prompt NASIL (2) — WAVE-PLANNING declares warehouse.waves.* under its own code: the general loop, no depot profile.
+    // Sabotage: recognition bound to the prefix instead of the module code → K-3 refuses warehouse.waves.* → red.
+    [Theory]
+    [InlineData("GrantModuleWithKeysAsync")]
+    [InlineData("SyncTenantModulesWithKeysAsync")]
+    public async Task Wave_planning_warehouse_waves_keys_take_the_general_loop_and_never_the_depot_profile(string path)
+    {
+        string[] waves = ["warehouse.waves.read", "warehouse.waves.create", "warehouse.waves.update", "warehouse.waves.cancel", "warehouse.waves.settings.configure"];
+        var w = new WarehouseWorld([.. WarehouseWorld.Catalog20(), .. waves.Select(k => WarehouseWorld.Warehouse(k, module: "wave-planning"))]);
+        if (path == "GrantModuleWithKeysAsync") await w.Service().GrantModuleWithKeysAsync(w.TenantA, "WAVE-PLANNING", waves, "t");
+        else await w.Service().SyncTenantModulesWithKeysAsync(w.TenantA, [new EntitledModulePermissionKeys("WAVE-PLANNING", waves)], "t");
+
+        Assert.Equal(waves.Order(StringComparer.Ordinal), w.Keys(w.TenantA, "Admin"));
+        Assert.Equal(["warehouse.waves.read"], w.Keys(w.TenantA, "Viewer"));
+        foreach (var name in AllRoles.Skip(2)) Assert.Null(w.Role(w.TenantA, name));
+        Assert.Empty(w.Audit.Rows);
+    }
+
+    // ── AC-26: roles only where the entitlement is ───────────────────────────────────────────────────────────────────
+    // Sabotage (b): createMissing: true on the depot revoke branch → roles appear in B → red.
+    [Fact]
+    public async Task AC26_no_depot_role_appears_in_a_tenant_without_the_entitlement()
+    {
+        var w = World(WarehouseWorld.Generic("goldenslim", "records"));
+        var rolesBefore = w.Roles.All.Count(r => r.TenantId == w.TenantB);
+        await w.Service().SyncTenantModulesWithKeysAsync(w.TenantB, [new EntitledModulePermissionKeys("goldenslim", ["goldenslim.records.read", "goldenslim.records.create"])], "t"); // (i)
+        await w.Service().RevokeModuleAsync(w.TenantB, Depot, "t");                                                                                                           // (iii)
+        await w.Service().SyncTenantModulesWithKeysAsync(w.TenantB, [], "t");
+        Assert.Equal(rolesBefore, w.Roles.All.Count(r => r.TenantId == w.TenantB));
+
+        await w.Service().GrantModuleWithKeysAsync(w.TenantA, Depot, Fixture20, "t");
+        Assert.All(AllRoles.Skip(2), name => Assert.NotNull(w.Role(w.TenantA, name)));
+        Assert.Equal(rolesBefore, w.Roles.All.Count(r => r.TenantId == w.TenantB));
+    }
+
+    // ── AC-28: the local rows and the forwards ──────────────────────────────────────────────────────────────────────
+    // Sabotage (1): the post-insert RecordOnceAsync AND the completion pass removed → (ii) red; (3): the skip call removed
+    // → (iv) red; (4): forwarding without looking at WriteOnceAsync's answer → (b) red on the replay.
+    [Fact]
+    public async Task AC28_a_first_run_writes_3_role_created_and_57_granted_rows_each_forwarded_once_and_a_replay_writes_nothing()
+    {
+        var w = World();
+        await w.Service().GrantModuleWithKeysAsync(w.TenantA, Depot, Fixture20, "t");
+
+        var created = w.Rows("role_created", w.TenantA);
+        var granted = w.Rows("role_permission_granted", w.TenantA);
+        Assert.Equal(3, created.Count);
+        Assert.Equal(57, granted.Count);
+        Assert.Empty(w.Rows("role_permission_revoked", w.TenantA));
+        Assert.Empty(w.Rows("role_provisioning_skipped", w.TenantA));
+
+        // ids = the derivation of design record 01 / the pack: H(role id), H(grant lifetime)
+        foreach (var name in AllRoles.Skip(2))
+            Assert.Contains(created, r => r.Id == PutawayPickingPackingAuditIds.RoleCreated(w.Role(w.TenantA, name)!.Id));
+        var live = AllRoles.SelectMany(r => w.RowsOf(w.TenantA, r)).ToList();
+        Assert.Equal(57, live.Count);
+        Assert.Equal(live.Select(g => PutawayPickingPackingAuditIds.Granted(g.Id, g.AssignedAt)).Order(), granted.Select(r => r.Id).Order());
+        Assert.All(granted, r =>
+        {
+            var body = WarehouseWorld.Body(r);
+            Assert.Equal("Module", body.GetProperty("grantSource").GetString());
+            Assert.Equal(Depot, body.GetProperty("sourceModuleCode").GetString());
+            Assert.Equal("entitlement-sync", body.GetProperty("trigger").GetString());
+            Assert.False(body.GetProperty("recordedLate").GetBoolean());
+            Assert.False(string.IsNullOrEmpty(body.GetProperty("permissionKey").GetString()));
+        });
+
+        // (b) one forward per new local row, entity Role, operation by RoleAuditEvents
+        Assert.Equal(60, w.Forwarder.Events.Count);
+        Assert.All(w.Forwarder.Events, e => Assert.Equal("Role", e.EntityType));
+        Assert.Equal(57, w.Forwarder.Events.Count(e => e.RequestType == "role_permission_granted" && e.Operation == 8));
+        Assert.Equal(3, w.Forwarder.Events.Count(e => e.RequestType == "role_created" && e.Operation == 1));
+
+        var rows = w.Audit.Rows.Count;
+        await w.Service().GrantModuleWithKeysAsync(w.TenantA, Depot, Fixture20, "t");
+        Assert.Equal(rows, w.Audit.Rows.Count);
+        Assert.Equal(60, w.Forwarder.Events.Count);
+    }
+
+    [Fact]
+    public async Task AC28_iii_iv_narrowing_and_skip_rows_carry_their_derived_ids_and_the_skip_is_forwarded_as_Execute()
+    {
+        var w = World();
+        var custom = SeedCustom(w, w.TenantA, "ShippingPlanner");
+        var old = w.Seed(w.TenantA, "Viewer", Outbound, GrantSource.Module, Depot);
+
+        await w.Service().GrantModuleWithKeysAsync(w.TenantA, Depot, Fixture20, "t");
+
+        var revoked = Assert.Single(w.Rows("role_permission_revoked", w.TenantA));
+        Assert.Equal(PutawayPickingPackingAuditIds.Revoked(old.Id, old.AssignedAt, 0), revoked.Id);
+        Assert.Equal(Outbound, WarehouseWorld.Body(revoked).GetProperty("permissionKey").GetString());
+        var skip = Assert.Single(w.Rows("role_provisioning_skipped", w.TenantA));
+        Assert.Equal(PutawayPickingPackingAuditIds.Skipped(w.TenantA, "ShippingPlanner", custom.Id), skip.Id);
+        var body = WarehouseWorld.Body(skip);
+        Assert.Equal("name_conflict_non_system", body.GetProperty("reason").GetString());
+        Assert.Equal(custom.Id, body.GetProperty("roleId").GetGuid());
+        var sent = Assert.Single(w.Forwarder.Events, e => e.RequestType == "role_provisioning_skipped");
+        Assert.Equal((15, custom.Id, "Role"), (sent.Operation, sent.EntityId, sent.EntityType));
+        Assert.Single(w.Forwarder.Events, e => e.RequestType == "role_permission_revoked" && e.Operation == 9);
+        // F-4: the legacy row's missing "granted" record is written late (occurredAt null) before its removal
+        var late = Assert.Single(w.Rows("role_permission_granted", w.TenantA), r => r.Id == PutawayPickingPackingAuditIds.Granted(old.Id, old.AssignedAt));
+        Assert.True(WarehouseWorld.Body(late).GetProperty("recordedLate").GetBoolean());
+        Assert.Equal(System.Text.Json.JsonValueKind.Null, WarehouseWorld.Body(late).GetProperty("occurredAt").ValueKind);
+    }
+
+    // F-4 — the first FU31 run writes the retroactive records of the Admin / Viewer depot rows the general loop gave
+    // before FU31; they are counted apart (recordedLate = true, occurredAt = null) and forwarded as such.
+    [Fact]
+    public async Task F4_the_first_run_records_pre_FU31_admin_and_viewer_rows_late_and_counts_them_apart()
+    {
+        var w = World();
+        var legacy = Fixture20.Select(k => w.Seed(w.TenantA, "Admin", k, GrantSource.Module, Depot))
+            .Concat(Fixture20.Where(k => k.EndsWith(".read", StringComparison.Ordinal)).Select(k => w.Seed(w.TenantA, "Viewer", k, GrantSource.Module, Depot)))
+            .ToList();
+        Assert.Equal(25, legacy.Count);
+
+        await w.Service().GrantModuleWithKeysAsync(w.TenantA, Depot, Fixture20, "t");
+
+        var granted = w.Rows("role_permission_granted", w.TenantA);
+        var late = granted.Where(r => WarehouseWorld.Body(r).GetProperty("recordedLate").GetBoolean()).ToList();
+        Assert.Equal(25, late.Count);                     // 20 Admin + 4 Viewer kept + the Viewer outbound row (narrowed)
+        Assert.Equal(33, granted.Count - late.Count);     // 20 + 6 + 7 newly inserted on the dedicated roles
+        Assert.All(late, r => Assert.Equal(System.Text.Json.JsonValueKind.Null, WarehouseWorld.Body(r).GetProperty("occurredAt").ValueKind));
+        Assert.Equal(25, w.Forwarder.Events.Count(e => e.RequestType == "role_permission_granted" && e.Metadata["recordedLate"] is true));
+        AssertTable(w, w.TenantA);
+    }
+
+    // ── AC-30: the MOD-0178 r27 AC-76 (f) fixture ───────────────────────────────────────────────────────────────────
+    // Sabotage (ep): the depot keys added to the skipped role → (ii) red; IsSystem removed → (ii) red; the skip call removed
+    // → (iv) red; the throwing pre-check back on the depot path → (i), (iii), (v) red.
+    [Fact]
+    public async Task AC30_custom_ShippingPlanner_with_goldenslim_in_the_same_call_is_skipped_recorded_once_and_nothing_throws()
+    {
+        var w = World(WarehouseWorld.Generic("goldenslim", "records"));
+        var custom = SeedCustom(w, w.TenantA, "ShippingPlanner", "warehouse.packages.read", "warehouse.pick-tasks.read");
+        var before = Snapshot(w, custom);
+
+        await w.Service().SyncTenantModulesWithKeysAsync(w.TenantA,
+        [
+            new EntitledModulePermissionKeys("PUTAWAY-PICKING-PACKING", Fixture20),
+            new EntitledModulePermissionKeys("goldenslim", ["goldenslim.records.read", "goldenslim.records.create"])
+        ], "t");                                                                                                  // (i) no throw
+
+        Assert.Equal(before, Snapshot(w, custom));                                                                // (ii)
+        Assert.DoesNotContain(w.Grants.Rows, g => g.RoleId == custom.Id && g.PermissionId == w.IdOf(Outbound));
+        Assert.Equal(Expected["WarehouseSupervisor"], w.Keys(w.TenantA, "WarehouseSupervisor"));                  // (iii)
+        Assert.Equal(Expected["WarehouseOperator"], w.Keys(w.TenantA, "WarehouseOperator"));
+        Assert.Equal(Expected["Admin"].Concat(["goldenslim.records.create", "goldenslim.records.read"]).Order(StringComparer.Ordinal), w.Keys(w.TenantA, "Admin"));
+        Assert.Equal(Expected["Viewer"].Append("goldenslim.records.read").Order(StringComparer.Ordinal), w.Keys(w.TenantA, "Viewer"));
+        var skip = Assert.Single(w.Rows("role_provisioning_skipped", w.TenantA));                                 // (iv)
+        Assert.DoesNotContain("email", skip.Metadata, StringComparison.OrdinalIgnoreCase);
+        Assert.Single(w.Forwarder.Events, e => e.RequestType == "role_provisioning_skipped");
+    }
+
+    // ── AC-31: the error paths of the audit (decision 03 (c)) ────────────────────────────────────────────────────────
+    private sealed class StatusHandler(System.Net.HttpStatusCode? status) : HttpMessageHandler
+    {
+        protected override Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)
+            => status is { } code ? Task.FromResult(new HttpResponseMessage(code)) : throw new HttpRequestException("Platform is unreachable.");
+    }
+
+    private static IPlatformAuditForwarder RealForwarder(WarehouseWorld w, System.Net.HttpStatusCode? status, string apiKey = "key")
+        => new Diten.AuthService.Infrastructure.Services.PlatformAuditForwarder(
+            new HttpClient(new StatusHandler(status)) { BaseAddress = new Uri("http://platform.test") },
+            new Microsoft.AspNetCore.Http.HttpContextAccessor(),
+            Microsoft.Extensions.Options.Options.Create(new Diten.AuthService.Infrastructure.Settings.PlatformServiceOptions { InternalApiKey = apiKey }),
+            w.Logs.CreateLogger<Diten.AuthService.Infrastructure.Services.PlatformAuditForwarder>());
+
+    // Case 1 (real forwarder, 503 / unreachable) and case 2 (not configured): the setup completes, the local rows stand,
+    // the forwarder's Warning is logged, nothing throws.
+    [Theory]
+    [InlineData("503", "Audit forwarding got 503")]
+    [InlineData("unreachable", "Audit forwarding could not reach Platform")]
+    [InlineData("unconfigured", "Audit forwarding skipped")]
+    public async Task AC31_case1_case2_central_log_down_or_unconfigured_the_setup_completes_with_local_rows_and_a_warning(string kind, string warning)
+    {
+        var w = World();
+        w.ForwarderOverride = kind switch
+        {
+            "503" => RealForwarder(w, System.Net.HttpStatusCode.ServiceUnavailable),
+            "unreachable" => RealForwarder(w, null),
+            _ => RealForwarder(w, System.Net.HttpStatusCode.OK, apiKey: "")
+        };
+
+        await w.Service().GrantModuleWithKeysAsync(w.TenantA, Depot, Fixture20, "t");
+
+        AssertTable(w, w.TenantA);
+        Assert.Equal(60, w.Audit.Rows.Count);
+        Assert.Contains(w.Logs.Entries, e => e.Level == Microsoft.Extensions.Logging.LogLevel.Warning && e.Message.Contains(warning, StringComparison.Ordinal));
+    }
+
+    private sealed class ThrowingForwarder : IPlatformAuditForwarder
+    {
+        public Task ForwardAsync(PlatformAuditEvent auditEvent, CancellationToken ct = default) => throw new HttpRequestException("Platform is away.");
+    }
+
+    // F-2 — sabotages (1) and (2) of AC-31 measured where the behaviour lives: RoleAuditRecorder.RecordOnceAsync with a
+    // throwing forwarder (RoleAuditRecorderTests.cs:56-68 pattern). (1) rethrow → setup incomplete → red; (2) no Warning → red.
+    [Fact]
+    public async Task AC31_F2_a_throwing_forwarder_cannot_stop_the_setup_and_each_failure_is_a_warning()
+    {
+        var w = World();
+        w.ForwarderOverride = new ThrowingForwarder();
+
+        await w.Service().GrantModuleWithKeysAsync(w.TenantA, Depot, Fixture20, "t");
+
+        AssertTable(w, w.TenantA);
+        Assert.Equal(60, w.Audit.Rows.Count);
+        Assert.Equal(60, w.Logs.Entries.Count(e => e.Level == Microsoft.Extensions.Logging.LogLevel.Warning
+                                                     && e.Message.Contains("Role audit forwarding failed", StringComparison.Ordinal)));
+    }
+
+    // Case 3a — the local write of the removal's record fails: the row is NOT deleted, the module fails; the next healthy run
+    // deletes it under the same id. Sabotage (3): the local failure swallowed in RecordOnceAsync → deleted unrecorded → red.
+    [Fact]
+    public async Task AC31_case3_a_failed_local_revoked_record_stops_the_delete_and_the_next_run_completes_under_the_same_id()
+    {
+        var w = World();
+        var old = w.Seed(w.TenantA, "Viewer", Outbound, GrantSource.Module, Depot);
+        w.Audit.FailWrite = (eventName, _) => eventName == "role_permission_revoked";
+
+        await Assert.ThrowsAnyAsync<Exception>(() => w.Service().SyncTenantModulesWithKeysAsync(w.TenantA, [new EntitledModulePermissionKeys(Depot, Fixture20)], "t"));
+        Assert.Contains(w.Grants.Rows, g => g.Id == old.Id);
+        Assert.Empty(w.Rows("role_permission_revoked", w.TenantA));
+
+        w.Audit.FailWrite = null;
+        await w.Service().GrantModuleWithKeysAsync(w.TenantA, Depot, Fixture20, "t");
+        Assert.DoesNotContain(w.Grants.Rows, g => g.Id == old.Id);
+        Assert.Equal(PutawayPickingPackingAuditIds.Revoked(old.Id, old.AssignedAt, 0), Assert.Single(w.Rows("role_permission_revoked", w.TenantA)).Id);
+        AssertEveryLiveRowRecorded(w, w.TenantA);
+    }
+
+    // Case 3b — the local write of an insert's record fails: the row stands, the module fails; the next healthy run writes
+    // the missing record late through the completion pass. Sabotage (5): the completion pass removed → never written → red.
+    [Fact]
+    public async Task AC31_case3_a_failed_local_granted_record_leaves_the_insert_and_the_completion_pass_records_it_late()
+    {
+        var w = World();
+        w.Audit.FailWrite = (eventName, _) => eventName == "role_permission_granted";
+
+        await Assert.ThrowsAnyAsync<Exception>(() => w.Service().GrantModuleWithKeysAsync(w.TenantA, Depot, Fixture20, "t"));
+        Assert.Equal(20, w.Keys(w.TenantA, "Admin").Length);
+        Assert.Empty(w.Rows("role_permission_granted", w.TenantA));
+
+        w.Audit.FailWrite = null;
+        await w.Service().GrantModuleWithKeysAsync(w.TenantA, Depot, Fixture20, "t");
+        AssertTable(w, w.TenantA);
+        var granted = w.Rows("role_permission_granted", w.TenantA);
+        Assert.Equal(57, granted.Count);
+        Assert.Equal(20, granted.Count(r => WarehouseWorld.Body(r).GetProperty("recordedLate").GetBoolean()));
+        AssertEveryLiveRowRecorded(w, w.TenantA);
+    }
+
+    private static void AssertEveryLiveRowRecorded(WarehouseWorld w, Guid tenant)
+    {
+        foreach (var grant in w.Grants.Rows.Where(g => g.TenantId == tenant && g.SourceModuleCode == Depot))
+            Assert.Contains(w.Audit.Rows, r => r.Id == PutawayPickingPackingAuditIds.Granted(grant.Id, grant.AssignedAt));
+    }
+
+    // ── design record 01, T-4 and the two pinning tests ────────────────────────────────────────────────────────────
+    // T-4 — a withdrawal is never forwarded. Sabotage: the withdrawal routed through RecordOnceAsync with the event added to
+    // RoleAuditEvents.Operations → the forwarder is called → red (and the Operations pin is red).
+    [Fact]
+    public async Task T4_a_withdrawal_row_is_local_only_never_through_the_role_recorder_and_never_forwarded()
+    {
+        var w = World();
+        var spy = new SpyRoleAudit(w.Recorder());
+        var svc = w.Service(spy);
+        await svc.GrantModuleWithKeysAsync(w.TenantA, Depot, Fixture20, "t");
+        var row = w.RowsOf(w.TenantA, "Admin").First();
+        // A dangling "revoked" record of a LIVE row (design record 01, E-2): written, then the run "crashed" before the delete.
+        await w.Recorder().RecordOnceAsync(PutawayPickingPackingAuditIds.Revoked(row.Id, row.AssignedAt, 0), "role_permission_revoked", w.TenantA, row.RoleId,
+            new Dictionary<string, object?> { ["source"] = PutawayPickingPackingAuditIds.Source });
+        var forwardsBefore = w.Forwarder.Events.Count;
+
+        await svc.GrantModuleWithKeysAsync(w.TenantA, Depot, Fixture20, "t");   // K-C withdraws it
+
+        var withdrawal = Assert.Single(w.Rows(PutawayPickingPackingAuditIds.NotAppliedEventName, w.TenantA));
+        Assert.Equal(PutawayPickingPackingAuditIds.NotApplied(PutawayPickingPackingAuditIds.Revoked(row.Id, row.AssignedAt, 0)), withdrawal.Id);
+        Assert.Equal(forwardsBefore, w.Forwarder.Events.Count);
+        Assert.DoesNotContain(PutawayPickingPackingAuditIds.NotAppliedEventName, spy.Events);
+        Assert.DoesNotContain(w.Forwarder.Events, e => e.RequestType == PutawayPickingPackingAuditIds.NotAppliedEventName);
+    }
+
+    [Fact]
+    public void Pin_the_withdrawal_event_is_the_Q358_runner_name_and_not_in_the_forwarded_vocabulary()
+    {
+        Assert.Equal(Diten.AuthService.Persistence.Seed.Q358ShipmentGrantRetractionRunner.NotAppliedEventName, PutawayPickingPackingAuditIds.NotAppliedEventName);
+        Assert.DoesNotContain(PutawayPickingPackingAuditIds.NotAppliedEventName, Diten.AuthService.Application.Features.Roles.RoleAuditEvents.Operations.Keys);
     }
 }
