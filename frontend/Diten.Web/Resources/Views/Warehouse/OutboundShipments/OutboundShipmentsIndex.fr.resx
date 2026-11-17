@@ -263,7 +263,7 @@
   <data name="Customer.PickerPlaceholder" xml:space="preserve"><value>Rechercher par nom ou code (2 caractères minimum)</value></data>
   <data name="Customer.PickerHint" xml:space="preserve"><value>Facultatif. Sans sélection, saisissez le destinataire à la main ci-dessous.</value></data>
   <data name="Customer.SearchFailed" xml:space="preserve"><value>La recherche CRM n'a pas pu être effectuée — saisissez le destinataire à la main.</value></data>
-  <data name="Customer.Unlink" xml:space="preserve"><value>Retirer le Lien</value></data>
+  <data name="Customer.Unlink" xml:space="preserve"><value>Retirer le lien</value></data>
   <data name="Customer.SaveUnlinked" xml:space="preserve"><value>Retirer le Lien et Enregistrer à la Main</value></data>
   <data name="Customer.Badge" xml:space="preserve"><value>Client CRM</value></data>
   <data name="Customer.SavedValueSuffix" xml:space="preserve"><value>(valeur enregistrée)</value></data>

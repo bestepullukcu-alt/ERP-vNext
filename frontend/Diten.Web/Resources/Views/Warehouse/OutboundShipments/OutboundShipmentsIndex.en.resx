@@ -263,7 +263,7 @@
   <data name="Customer.PickerPlaceholder" xml:space="preserve"><value>Search by name or code (at least 2 characters)</value></data>
   <data name="Customer.PickerHint" xml:space="preserve"><value>Optional. Without a choice, write the recipient by hand below.</value></data>
   <data name="Customer.SearchFailed" xml:space="preserve"><value>The CRM search could not be made — enter the recipient by hand.</value></data>
-  <data name="Customer.Unlink" xml:space="preserve"><value>Remove Link</value></data>
+  <data name="Customer.Unlink" xml:space="preserve"><value>Remove link</value></data>
   <data name="Customer.SaveUnlinked" xml:space="preserve"><value>Remove Link and Save by Hand</value></data>
   <data name="Customer.Badge" xml:space="preserve"><value>CRM customer</value></data>
   <data name="Customer.SavedValueSuffix" xml:space="preserve"><value>(saved value)</value></data>

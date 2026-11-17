@@ -263,7 +263,7 @@
   <data name="Customer.PickerPlaceholder" xml:space="preserve"><value>Buscar por nombre o código (mínimo 2 caracteres)</value></data>
   <data name="Customer.PickerHint" xml:space="preserve"><value>Opcional. Si no elige ninguno, escriba el destinatario a mano más abajo.</value></data>
   <data name="Customer.SearchFailed" xml:space="preserve"><value>No se pudo realizar la búsqueda en CRM: introduzca el destinatario a mano.</value></data>
-  <data name="Customer.Unlink" xml:space="preserve"><value>Quitar Vínculo</value></data>
+  <data name="Customer.Unlink" xml:space="preserve"><value>Quitar vínculo</value></data>
   <data name="Customer.SaveUnlinked" xml:space="preserve"><value>Quitar Vínculo y Guardar a Mano</value></data>
   <data name="Customer.Badge" xml:space="preserve"><value>Cliente de CRM</value></data>
   <data name="Customer.SavedValueSuffix" xml:space="preserve"><value>(valor guardado)</value></data>
@@ -277,7 +277,7 @@
   <data name="Customer.NotFound" xml:space="preserve"><value>No se encontró el registro de CRM: introduzca el destinatario a mano.</value></data>
   <data name="Customer.AddressFailed" xml:space="preserve"><value>No se pudo leer la dirección de CRM: introduzca la dirección a mano.</value></data>
   <data name="Customer.NameUnreadable" xml:space="preserve"><value>No se pudo leer el nombre</value></data>
-  <data name="Customer.Refetch" xml:space="preserve"><value>Volver a Cargar desde CRM</value></data>
+  <data name="Customer.Refetch" xml:space="preserve"><value>Volver a cargar desde CRM</value></data>
   <data name="Customer.AddressChangeConfirm" xml:space="preserve"><value>La dirección elegida sustituirá los campos que ha editado. ¿Continuar?</value></data>
   <data name="Customer.AddressChangeApply" xml:space="preserve"><value>Cambiar Dirección</value></data>
   <data name="Customer.NotActiveWarning" xml:space="preserve"><value>Este cliente de CRM ya no está activo ({0}). El envío se guardó y continúa.</value></data>
