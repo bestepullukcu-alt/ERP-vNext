@@ -208,3 +208,19 @@ Kaynak: Ali'nin iki e-postası (Beste aktardı, 2026-11-16).
 - **Görüntüleyici altı okuma anahtarını alır** (scan-events.read, devices.read, settings.read, label-templates.read, label-prints.read,
   trace.read); yazma anahtarları ve trace.export almaz. Okutma olayı ve izdeki okutan / sorumlu çalışan adı kabul — müşteri / alıcı verisi
   değil (FU31'den farkı), görev atamalarında zaten görünür (paket §14 notu). Ayrı Auth işi açılmaz.
+
+## Ek — MOD-0012-FU01 DL-2 sözleşme açık noktaları a…i (Beste, 2026-11-17)
+
+Kaynak: WP-0012-FU01-DL2 raporu (dal `ed9fc24bf`, sözleşme `docs/analysis/contracts/tenant-secret-vault.openapi.yaml` LF sha256
+`853ade0e…040a`, x-status DRAFT). Sahip kararı: dokuzu da geliştiricinin bugünkü seçimiyle kalır; sözleşme böyle yazılır. Dondurma CT
+doğrulamasından sonra.
+
+- **a)** Hata zarfında `data`: işleyici retlerinde `null`, kapı / gövde retlerinde (400, 403) `{}` — DL-1 davranışı; tekleştirme ayrı iş.
+- **b)** `previous` = `{ value, secretVersion, validUntil }`; yokken üye yazılmaz (null değil).
+- **c)** Verify + geçiş penceresinde önceki zarf açılamazsa istek bütünüyle 500 / 503; kısmi cevap yok.
+- **d)** `"use": null` = Use (DL-1 TryParse deseni); başka geçersiz değer 400.
+- **e)** `Cache-Control: no-store` hata cevaplarında da var; sözleşmede yalnız 200 için bağlayıcı.
+- **f)** 401 gövdesiz; yazma uçlarında temsilî kullanıcı eksikliği gövdesiz 401, `WWW-Authenticate` yok (DL-1 davranışı).
+- **g)** Resolve gövde üst sınırı 1024 bayt.
+- **h)** Sözleşme testi x-status DRAFT ya da FROZEN kabul eder; dondurmada FROZEN'a çekilir.
+- **i)** Hata kodu → HTTP durumu eşlemesi testte kaynak taramasıyla ölçülür; tek eşleme tablosu ayrı küçük iş.
