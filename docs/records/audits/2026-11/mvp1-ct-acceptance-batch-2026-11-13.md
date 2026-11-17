@@ -207,3 +207,53 @@ Ortam: ana checkout Web 5001 (dotnet watch), hat `73b632263` (`ct/line-ff-2026-1
 - Bekleyen DL-3 parçaları: AC-22 (b)/(c) WaveException kayıtları, AC-15 (k) "sonraki dalgaya taşı" 422 + W2 geri çekme; X-7 → DL-4.
 - vitest (geliştirici, uç): 14 kırmızı / 11 dosya, hiçbiri DL-2 dosyası değil (page-help-ledger BUSINESSPARTNERS → MOD-0049-FU01 DL-2
   ile kapanır; diğerleri wcn / governance / gsku — main karşılaştırması ölçülmedi; CRLF olabilir).
+
+## Ek — 2026-11-17 CT doğrulaması (hat ucu `1a4475569` + `68d86449c`)
+
+Ortak ölçüm (filtresiz, ayrı worktree `erp-vnext-wt-ct-0180-verify`, kendi mongod'u, Mongo 27017 yok, `INVENTORY_TEST_MONGO` boş):
+
+| Koşu | Commit | Toplam / geçti / kırmızı / atlandı | Değerlendirme |
+|---|---|---|---|
+| Diten.Platform.Application.Tests | `1a4475569` | 9530 / 9511 / 19 / 0 | 19 = bilinen Mongo ortam sınıfları (AuditOutboxTemporalStorageMigration 8, BusinessReferenceDataVerifiedMarketOperational 7, PlatformMongoTestLock 1, VerifiedMarketOperationalConfiguredReferenceTenant 1, PpmAuditRetentionPolicySeed 1, PlatformTestMongo 1); yeni kırmızı 0 |
+| Diten.Web.Tests | `1a4475569` | 4750 / 4747 / 3 / 0 | taban: CapacityPlans / SandopPlans first-load, ReturnDetails DetailsJs; yeni 0 |
+| Diten.ApiGateway.Tests | `1a4475569` | 384 / 384 / 0 / 0 | temiz |
+| TenantArchitecture.ArchitectureTests | `1a4475569` | 229 / 224 / 5 / 0 | 5 = DocsPathGuardTests (main'de de kırmızı; sabitlenmiş özet tutmuyor → bekçi fiilen taramıyor; sahibine bildirilecek) |
+| vitest (tam) | `1a4475569` | 5671 / 5658 / 13 (10 dosya) | 10 dosyanın hepsi taban listesinde (dialog-one-implementation, global-products-register, governance-users-error-codes(-ct), gsku-register, platform-administrators-own-record, wcn-*); page-help-ledger artık yeşil |
+| Diten.InventoryService.Tests | `68d86449c` | 2574 / 2570 / 0 / 4 | 4 atlanan = performans testleri (Expiry*Performance vb.); temiz |
+
+`68d86449c` (test-only, sahip onayı 2026-11-17 XMC-001 kaydı `b73aca717`): `OutboundTestScenario.cs:162` varsayılan satır kimliği
+`"SO-1/" + tam GUID` — AC27_b / AC27_d'deki ~%13 çakışma (`lines[].orderLineId must be unique`) kapandı; geliştirici 10 yalıtılmış koşu 2/2.
+
+### MOD-0182 DL-2 (barkod ekranları) · VERIFIED (2026-11-17)
+
+- Commit'ler `a38e97c28` (SCE: supervisor-pin GET, dört manifest sayfası, Gateway 106), `f91aaf6aa` (Web 7 dil). Hatta.
+- CT: yukarıdaki tablo — Inventory 0 kırmızı, Gateway 384/384, Web / vitest yalnız taban. Canlı tur gerekmiyor (DL-2 kapsamı).
+
+### MOD-0179 DL-1 (3PL) · VERIFIED (2026-11-17)
+
+- Commit'ler `37fd11c46` … `04b8fefbc`, `66f7bdd59` (Rol İzinleri satır adları 7 dil); XMC-001 onayları `d8b017faa`, `424f9562b`.
+  Hatta (`3bc3a6746`).
+- CT: Inventory 2570 / 0 kırmızı (3PL test sınıfları ayrıca sayılmadı), Gateway 384/384, Web / vitest taban. Açık: Natig'in 3PL ücret mutabakatı sınırları `mod0179-3pl-owner-decisions-01.md`'ye yazılacak;
+  `ed61055e0` (Perm.Entity kararı) hatta alınacak.
+
+### MOD-0012-FU01 DL-2 (kiracı sır kasası resolve) · VERIFIED (2026-11-17), sözleşme dondurma açık
+
+- Commit'ler `6de190340` (TENANT-SECRET-VAULT 1.0.0 DRAFT), `ed9fc24bf` (resolve, doğrulama süresi okuma tarafı, sayaç, sızıntı
+  taraması, sözleşme testi). Sözleşme açık noktaları a…i "uygulandığı gibi" (sahip, `64b11b7e2`).
+- CT: Platform 9511 / 19 taban, yeni kırmızı 0; Gateway rotası yok (384/384). Kalan: sözleşmenin DRAFT → FROZEN kaydı (sahip onayı).
+
+### MOD-0049-FU01 DL-2 (iş ortağı ekranı) · KOŞULLU (2026-11-17)
+
+- Commit'ler `7279a0923`, `1a4475569`; XMC-001 MDM SHOW_INPUT_CALLERS satırı (`b73aca717`). Hatta.
+- CT: Web / vitest yalnız taban (page-help-ledger BUSINESSPARTNERS kapandı), Gateway 384/384.
+- VERIFIED için: canlı tur — AC-15 (kiracılar arası 404) + S-15, AC-24 tarayıcı turu; izinli test kullanıcısı (A-2/A-3), parolayı
+  kullanıcı girer. Küçük UX notları (salt-okur kullanıcıya ülke filtresi, GUID aktör için "—") sonraki revizyona.
+
+### MOD-0178-FU01 DL-3 (CRM'den alıcı) · KOŞULLU (2026-11-17)
+
+- Commit'ler `365dbe851`, `68d86449c` (test kimliği), `ec7c5c08e` (eylem metinleri). Ülke alanı kararı A (`5e4e62733`).
+- CT: Inventory 0 kırmızı, Web / vitest taban (`1a4475569`; `ec7c5c08e` henüz ölçülmedi).
+- `ec7c5c08e` geri alınacak: CT'nin "eylem metninde Title Case yasak" yönlendirmesi yanlıştı — `localization-standard` varsayılanı
+  Title Case; doğru düzeltme yalnız `Customer.Refetch` en / fr değerlerini Title Case'e çekmek. Revert + düzeltme sonrası Web.Tests
+  ve vitest tekrar.
+- VERIFIED için: AC-31 (a–c) canlı ölçüm, §4.3 Reference Data ilk ölçümü, ülke serbest metin uyarısı kontrolü.
