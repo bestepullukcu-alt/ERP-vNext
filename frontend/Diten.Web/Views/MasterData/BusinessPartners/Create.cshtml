@@ -1,0 +1,27 @@
+@model Diten.Web.Models.MasterData.BusinessPartnerFormViewModel
+@using Diten.Web.Views.MasterData.BusinessPartners
+@using Microsoft.AspNetCore.Mvc.Localization
+@inject IHtmlLocalizer<BusinessPartnersIndex> Localizer
+@inject Diten.Web.Services.IPermissionSnapshot Perms
+@{
+    ViewData["Title"] = Localizer["FormTitleCreate"].Value;
+    ViewData["PageCode"] = "BUSINESSPARTNERS";
+    Layout = "_LayoutTenantShell";
+}
+
+@* UAS-001 — without mdm.business-partners.create only the access-denied surface is drawn (403, no redirect). *@
+@if (ViewData["AccessDenied"] as bool? == true
+     || (!Perms.Has("mdm.business-partners.create") && !Diten.Web.Security.PermissionClaims.HasPermission(User, "mdm.business-partners.create")))
+{
+    <partial name="_AccessDenied" model="@Localizer["BusinessPartnersTitle"].Value" />
+    return;
+}
+
+<partial name="~/Views/MasterData/BusinessPartners/_Form.cshtml" model="Model" />
+
+@section Scripts {
+    <partial name="~/Views/MasterData/BusinessPartners/_IndexL10n.cshtml" />
+    <script src="~/assets/js/shared/diten-refusal.js" asp-append-version="true"></script>
+    <script src="~/assets/js/MasterData/BusinessPartners/index.l10n.js" asp-append-version="true"></script>
+    <script src="~/assets/js/MasterData/BusinessPartners/form.js" asp-append-version="true"></script>
+}

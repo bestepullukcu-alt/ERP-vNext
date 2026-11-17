@@ -2298,6 +2298,39 @@
   <data name="Help.SANDOPPLANDETAILS.Step2" xml:space="preserve"><value>Cliquez sur « Record sign-off », choisissez l’instantané, votre rôle et la décision, ajoutez un commentaire si besoin et confirmez. Les validations ne sont enregistrées que pendant la revue du plan.</value></data>
   <data name="Help.SANDOPPLANDETAILS.Step3Title" xml:space="preserve"><value>Savoir ce qui est définitif</value></data>
   <data name="Help.SANDOPPLANDETAILS.Step3" xml:space="preserve"><value>Une validation enregistrée est définitive : elle ne peut être ni modifiée ni supprimée, et une deuxième validation pour le même rôle et le même instantané est refusée.</value></data>
+  <data name="Help.BUSINESSPARTNERS.Purpose" xml:space="preserve">
+    <value>Cette page contient la fiche de référence unique des partenaires externes — dans cette version, les partenaires 3PL. Le code, les noms, l'adresse, les interlocuteurs et les rôles sont tenus ici, et les autres modules les lisent ici.</value>
+  </data>
+  <data name="Help.BUSINESSPARTNERS.Audience" xml:space="preserve">
+    <value>Le responsable des données de référence crée, modifie, désactive et active les partenaires. Toute personne disposant d'un accès en lecture — par exemple un opérateur 3PL — peut les consulter.</value>
+  </data>
+  <data name="Help.BUSINESSPARTNERS.Step1Title" xml:space="preserve">
+    <value>Ajouter un partenaire</value>
+  </data>
+  <data name="Help.BUSINESSPARTNERS.Step1" xml:space="preserve">
+    <value>Appuyez sur « Nouveau partenaire » et saisissez la raison sociale, le nom abrégé, le pays, la ville et le rôle. Le nom abrégé est celui que montrent les autres écrans ; il doit être unique.</value>
+  </data>
+  <data name="Help.BUSINESSPARTNERS.Step2Title" xml:space="preserve">
+    <value>Ajouter les interlocuteurs</value>
+  </data>
+  <data name="Help.BUSINESSPARTNERS.Step2" xml:space="preserve">
+    <value>Ajoutez jusqu'à 10 interlocuteurs avec un type, un nom et un courriel ou un numéro de téléphone. Saisissez uniquement des coordonnées professionnelles ; un interlocuteur retiré est supprimé définitivement.</value>
+  </data>
+  <data name="Help.BUSINESSPARTNERS.Step3Title" xml:space="preserve">
+    <value>Vérifier les rôles</value>
+  </data>
+  <data name="Help.BUSINESSPARTNERS.Step3" xml:space="preserve">
+    <value>Un rôle est attribué à la création du partenaire et n'est plus modifié ensuite dans cette version. L'onglet Rôles montre chaque rôle et la date de son attribution. Pour ne plus utiliser un partenaire, désactivez-le.</value>
+  </data>
+  <data name="Help.BUSINESSPARTNERS.Step4Title" xml:space="preserve">
+    <value>Désactiver un partenaire</value>
+  </data>
+  <data name="Help.BUSINESSPARTNERS.Step4" xml:space="preserve">
+    <value>Choisissez « Désactiver » et saisissez un motif de 10 à 500 caractères. Un partenaire inactif est en lecture seule et ne peut plus être choisi pour de nouveaux liens ; les liens existants demeurent. « Activer » le rétablit.</value>
+  </data>
+  <data name="Help.BUSINESSPARTNERS.Immediate" xml:space="preserve">
+    <value>Le code partenaire est attribué automatiquement et ne change jamais.</value>
+  </data>
   <data name="Help.CYCLECOUNTS.Purpose" xml:space="preserve">
     <value>Planifiez les comptages tournants et complets, lancez-les et suivez-les jusqu'à la décision sur leurs écarts.</value>
   </data>

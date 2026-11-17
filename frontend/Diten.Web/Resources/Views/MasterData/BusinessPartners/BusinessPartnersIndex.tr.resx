@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Code" xml:space="preserve"><value>Ortak Kodu</value></data>
+  <data name="LegalName" xml:space="preserve"><value>Ticari Unvan</value></data>
+  <data name="ShortName" xml:space="preserve"><value>Kısa Ad</value></data>
+  <data name="CountryCode" xml:space="preserve"><value>Ülke</value></data>
+  <data name="City" xml:space="preserve"><value>Şehir</value></data>
+  <data name="Roles" xml:space="preserve"><value>Roller</value></data>
+  <data name="Status" xml:space="preserve"><value>Durum</value></data>
+  <data name="UpdatedAt" xml:space="preserve"><value>Güncellenme Tarihi</value></data>
+  <data name="Status_Active" xml:space="preserve"><value>Aktif</value></data>
+  <data name="Status_Inactive" xml:space="preserve"><value>Pasif</value></data>
+  <data name="Role_ThirdPartyLogistics" xml:space="preserve"><value>3PL Ortağı</value></data>
+  <data name="BusinessPartnersTitle" xml:space="preserve"><value>İş Ortakları</value></data>
+  <data name="PageDescription" xml:space="preserve"><value>Dış iş ortaklarının — bu sürümde 3PL ortaklarının — tek ana kaydı. Diğer modüller ortakları buradan okur.</value></data>
+  <data name="DetailsTitle" xml:space="preserve"><value>İş Ortağı Ayrıntıları</value></data>
+  <data name="FormTitleCreate" xml:space="preserve"><value>Yeni İş Ortağı</value></data>
+  <data name="FormTitleEdit" xml:space="preserve"><value>İş Ortağını Düzenle</value></data>
+  <data name="AddNew" xml:space="preserve"><value>Yeni İş Ortağı</value></data>
+  <data name="Actions" xml:space="preserve"><value>İşlemler</value></data>
+  <data name="View" xml:space="preserve"><value>Görüntüle</value></data>
+  <data name="Edit" xml:space="preserve"><value>Düzenle</value></data>
+  <data name="Deactivate" xml:space="preserve"><value>Pasifleştir</value></data>
+  <data name="Activate" xml:space="preserve"><value>Etkinleştir</value></data>
+  <data name="Back" xml:space="preserve"><value>Geri</value></data>
+  <data name="Cancel" xml:space="preserve"><value>Vazgeç</value></data>
+  <data name="Save" xml:space="preserve"><value>Kaydet</value></data>
+  <data name="Apply" xml:space="preserve"><value>Uygula</value></data>
+  <data name="Reset" xml:space="preserve"><value>Sıfırla</value></data>
+  <data name="ShowAll" xml:space="preserve"><value>Tümünü Göster</value></data>
+  <data name="SelectPlaceholder" xml:space="preserve"><value>Seçiniz…</value></data>
+  <data name="OpenDetails" xml:space="preserve"><value>Ayrıntıları Aç</value></data>
+  <data name="Loading" xml:space="preserve"><value>Yükleniyor…</value></data>
+  <data name="EmptyState" xml:space="preserve"><value>Eşleşen iş ortağı yok.</value></data>
+  <data name="TaxNumber" xml:space="preserve"><value>Vergi No</value></data>
+  <data name="MaskedBadge" xml:space="preserve"><value>maskeli</value></data>
+  <data name="District" xml:space="preserve"><value>İlçe</value></data>
+  <data name="AddressLine" xml:space="preserve"><value>Adres Satırı</value></data>
+  <data name="PostalCode" xml:space="preserve"><value>Posta Kodu</value></data>
+  <data name="Contacts" xml:space="preserve"><value>İletişim Kişileri</value></data>
+  <data name="ContactType" xml:space="preserve"><value>Kişi Türü</value></data>
+  <data name="ContactName" xml:space="preserve"><value>Ad</value></data>
+  <data name="ContactEmail" xml:space="preserve"><value>E-posta</value></data>
+  <data name="ContactPhone" xml:space="preserve"><value>Telefon</value></data>
+  <data name="ContactType_Integration" xml:space="preserve"><value>Entegrasyon</value></data>
+  <data name="ContactType_Operations" xml:space="preserve"><value>Operasyon</value></data>
+  <data name="ContactType_Finance" xml:space="preserve"><value>Finans</value></data>
+  <data name="ContactType_Other" xml:space="preserve"><value>Diğer</value></data>
+  <data name="AddContact" xml:space="preserve"><value>Kişi Ekle</value></data>
+  <data name="RemoveContact" xml:space="preserve"><value>Kişiyi Kaldır</value></data>
+  <data name="NoContacts" xml:space="preserve"><value>İletişim kişisi eklenmedi.</value></data>
+  <data name="ContactsNote" xml:space="preserve"><value>Yalnız iş iletişim bilgileri, en çok 10 kişi. Kaldırılan kişi kalıcı olarak silinir.</value></data>
+  <data name="ContactsLimit" xml:space="preserve"><value>Bir ortağın en çok 10 iletişim kişisi olabilir.</value></data>
+  <data name="ContactRule" xml:space="preserve"><value>2–120 karakterlik bir ad ve geçerli bir e-posta ya da telefon girin.</value></data>
+  <data name="SectionIdentity" xml:space="preserve"><value>Kimlik</value></data>
+  <data name="SectionAddress" xml:space="preserve"><value>Adres</value></data>
+  <data name="TabGeneral" xml:space="preserve"><value>Genel</value></data>
+  <data name="TabHistory" xml:space="preserve"><value>Geçmiş</value></data>
+  <data name="CodeAutoNote" xml:space="preserve"><value>Ortak kodu kaydettiğinizde otomatik verilir ve değişmez.</value></data>
+  <data name="RolesReadOnlyNote" xml:space="preserve"><value>Roller ortak oluşturulurken verilir ve burada değiştirilemez. Bir ortağın kullanımını bitirmek için ortağı pasifleştirin.</value></data>
+  <data name="RoleAssignedAt" xml:space="preserve"><value>Atanma Zamanı</value></data>
+  <data name="RoleOther" xml:space="preserve"><value>Diğer rol</value></data>
+  <data name="StatusReason" xml:space="preserve"><value>Durum Gerekçesi</value></data>
+  <data name="StatusChangedAt" xml:space="preserve"><value>Durum Değişikliği Zamanı</value></data>
+  <data name="Hint_LegalName" xml:space="preserve"><value>2–200 karakterlik bir ticari unvan girin.</value></data>
+  <data name="Hint_ShortName" xml:space="preserve"><value>2–60 karakterlik bir kısa ad girin.</value></data>
+  <data name="Hint_TaxNumber" xml:space="preserve"><value>En çok 30 harf, rakam ya da tire kullanın.</value></data>
+  <data name="Hint_Country" xml:space="preserve"><value>Bir ülke seçin.</value></data>
+  <data name="Hint_City" xml:space="preserve"><value>En çok 100 karakterlik bir şehir girin.</value></data>
+  <data name="Hint_PostalCode" xml:space="preserve"><value>En çok 20 harf, rakam, boşluk ya da tire kullanın.</value></data>
+  <data name="Hint_Role" xml:space="preserve"><value>En az bir rol seçin.</value></data>
+  <data name="FormInvalid" xml:space="preserve"><value>İşaretli alanları kontrol edin.</value></data>
+  <data name="CountriesUnavailable" xml:space="preserve"><value>Ülke listesi yüklenemedi; bu yüzden ortak kaydedilemez. Yeniden denemek için sayfayı yenileyin.</value></data>
+  <data name="DeactivateTitle" xml:space="preserve"><value>Bu iş ortağı pasifleştirilsin mi?</value></data>
+  <data name="DeactivateSubtext" xml:space="preserve"><value>Pasif ortak salt okunur olur ve yeni bağlantılarda seçilemez. Mevcut bağlantılar etkilenmez.</value></data>
+  <data name="ActivateTitle" xml:space="preserve"><value>Bu iş ortağı etkinleştirilsin mi?</value></data>
+  <data name="ActivateSubtext" xml:space="preserve"><value>Etkin ortak yeniden düzenlenebilir ve yeni bağlantılarda seçilebilir.</value></data>
+  <data name="ReasonLabel" xml:space="preserve"><value>Gerekçe</value></data>
+  <data name="ReasonLength" xml:space="preserve"><value>10–500 karakterlik bir gerekçe girin.</value></data>
+  <data name="Deactivated" xml:space="preserve"><value>İş ortağı pasifleştirildi.</value></data>
+  <data name="Activated" xml:space="preserve"><value>İş ortağı etkinleştirildi.</value></data>
+  <data name="HistoryWhen" xml:space="preserve"><value>Zaman</value></data>
+  <data name="HistoryEvent" xml:space="preserve"><value>Olay</value></data>
+  <data name="HistoryActor" xml:space="preserve"><value>Yapan</value></data>
+  <data name="HistoryChangedFields" xml:space="preserve"><value>Değişen Alanlar</value></data>
+  <data name="HistoryChange" xml:space="preserve"><value>Değişiklik</value></data>
+  <data name="HistoryReason" xml:space="preserve"><value>Gerekçe</value></data>
+  <data name="HistoryEmpty" xml:space="preserve"><value>Henüz geçmiş kaydı yok.</value></data>
+  <data name="HistoryLoadFailed" xml:space="preserve"><value>Geçmiş yüklenemedi.</value></data>
+  <data name="Event_created" xml:space="preserve"><value>Oluşturuldu</value></data>
+  <data name="Event_updated" xml:space="preserve"><value>Güncellendi</value></data>
+  <data name="Event_deactivated" xml:space="preserve"><value>Pasifleştirildi</value></data>
+  <data name="Event_activated" xml:space="preserve"><value>Etkinleştirildi</value></data>
+  <data name="Refusal_Forbidden" xml:space="preserve"><value>Bu işlem için yetkiniz yok.</value></data>
+  <data name="Refusal_GatewayUnavailable" xml:space="preserve"><value>Servise ulaşılamadı. Biraz sonra yeniden deneyin.</value></data>
+  <data name="Refusal_TenantIdNotAllowed" xml:space="preserve"><value>İstek kabul edilmedi: kuruluş oturumunuzdan belirlenir, istekte gönderilemez.</value></data>
+  <data name="Error.MDM_BP_NOT_FOUND" xml:space="preserve"><value>İş ortağı bulunamadı.</value></data>
+  <data name="Error.MDM_BP_SHORT_NAME_DUPLICATE" xml:space="preserve"><value>Bu kısa ad başka bir iş ortağında kullanılıyor.</value></data>
+  <data name="Error.MDM_BP_TAX_NUMBER_DUPLICATE" xml:space="preserve"><value>Bu ülke ve vergi numarasıyla kayıtlı bir iş ortağı zaten var.</value></data>
+  <data name="Error.MDM_BP_EXPECTED_VERSION_REQUIRED" xml:space="preserve"><value>Sayfa güncel değil. Sayfayı yenileyip yeniden deneyin.</value></data>
+  <data name="Error.MDM_BP_VERSION_CONFLICT" xml:space="preserve"><value>İş ortağı başka biri tarafından değiştirildi. Güncel veriyi görmek için sayfayı yeniden yükleyin.</value></data>
+  <data name="Error.MDM_BP_INACTIVE" xml:space="preserve"><value>Pasif iş ortağı salt okunurdur. Önce etkinleştirin.</value></data>
+  <data name="Error.MDM_BP_ALREADY_ACTIVE" xml:space="preserve"><value>İş ortağı zaten etkin.</value></data>
+  <data name="Error.MDM_BP_ALREADY_INACTIVE" xml:space="preserve"><value>İş ortağı zaten pasif.</value></data>
+  <data name="Error.MDM_BP_REASON_REQUIRED" xml:space="preserve"><value>10–500 karakterlik bir gerekçe gerekir.</value></data>
+  <data name="Error.MDM_BP_ROLE_UNKNOWN" xml:space="preserve"><value>Rol tanımlı değil.</value></data>
+  <data name="Error.MDM_BP_STATUS_UNKNOWN" xml:space="preserve"><value>Durum tanımlı değil.</value></data>
+  <data name="Error.MDM_BP_ROLES_REQUIRED" xml:space="preserve"><value>En az bir rol seçin; aynı rol iki kez seçilemez.</value></data>
+  <data name="Error.MDM_BP_CONTACT_INVALID" xml:space="preserve"><value>İletişim kişilerini kontrol edin: her kişide 2–120 karakterlik ad ve e-posta ya da telefon gerekir; en çok 10 kişi olabilir.</value></data>
+  <data name="Error.MDM_BP_RECORD_CODE_UNAVAILABLE" xml:space="preserve"><value>Kod servisine ulaşılamadı; iş ortağı oluşturulmadı. Biraz sonra yeniden deneyin.</value></data>
+  <data name="Error.RECORD_CODE_PERMISSION_MISSING" xml:space="preserve"><value>Bu kayıt türü için kod alma yetkiniz yok.</value></data>
+  <data name="Error.MDM_BP_VALIDATION_FAILED" xml:space="preserve"><value>Girdiğiniz değerleri kontrol edin.</value></data>
+  <data name="Error.EXPORT_TOO_LARGE" xml:space="preserve"><value>Dışa aktarım 50.000 satırı aşıyor. Süzgeci daraltıp yeniden deneyin.</value></data>
+  <data name="Error.MDM_BP_STORE_UNAVAILABLE" xml:space="preserve"><value>Veri şu an kaydedilemiyor. Yeniden deneyin.</value></data>
+  <data name="Error.MDM_BP_UNEXPECTED_ERROR" xml:space="preserve"><value>Beklenmeyen bir hata oluştu.</value></data>
+</root>

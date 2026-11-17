@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Code" xml:space="preserve"><value>伙伴代码</value></data>
+  <data name="LegalName" xml:space="preserve"><value>法定名称</value></data>
+  <data name="ShortName" xml:space="preserve"><value>简称</value></data>
+  <data name="CountryCode" xml:space="preserve"><value>国家/地区</value></data>
+  <data name="City" xml:space="preserve"><value>城市</value></data>
+  <data name="Roles" xml:space="preserve"><value>角色</value></data>
+  <data name="Status" xml:space="preserve"><value>状态</value></data>
+  <data name="UpdatedAt" xml:space="preserve"><value>更新时间</value></data>
+  <data name="Status_Active" xml:space="preserve"><value>启用</value></data>
+  <data name="Status_Inactive" xml:space="preserve"><value>停用</value></data>
+  <data name="Role_ThirdPartyLogistics" xml:space="preserve"><value>第三方物流伙伴</value></data>
+  <data name="BusinessPartnersTitle" xml:space="preserve"><value>业务伙伴</value></data>
+  <data name="PageDescription" xml:space="preserve"><value>外部业务伙伴（本版本为第三方物流伙伴）的唯一主记录。其他模块从这里读取伙伴。</value></data>
+  <data name="DetailsTitle" xml:space="preserve"><value>业务伙伴详情</value></data>
+  <data name="FormTitleCreate" xml:space="preserve"><value>新建业务伙伴</value></data>
+  <data name="FormTitleEdit" xml:space="preserve"><value>编辑业务伙伴</value></data>
+  <data name="AddNew" xml:space="preserve"><value>新建伙伴</value></data>
+  <data name="Actions" xml:space="preserve"><value>操作</value></data>
+  <data name="View" xml:space="preserve"><value>查看</value></data>
+  <data name="Edit" xml:space="preserve"><value>编辑</value></data>
+  <data name="Deactivate" xml:space="preserve"><value>停用</value></data>
+  <data name="Activate" xml:space="preserve"><value>启用</value></data>
+  <data name="Back" xml:space="preserve"><value>返回</value></data>
+  <data name="Cancel" xml:space="preserve"><value>取消</value></data>
+  <data name="Save" xml:space="preserve"><value>保存</value></data>
+  <data name="Apply" xml:space="preserve"><value>应用</value></data>
+  <data name="Reset" xml:space="preserve"><value>重置</value></data>
+  <data name="ShowAll" xml:space="preserve"><value>显示全部</value></data>
+  <data name="SelectPlaceholder" xml:space="preserve"><value>请选择…</value></data>
+  <data name="OpenDetails" xml:space="preserve"><value>打开详情</value></data>
+  <data name="Loading" xml:space="preserve"><value>正在加载…</value></data>
+  <data name="EmptyState" xml:space="preserve"><value>没有匹配的业务伙伴。</value></data>
+  <data name="TaxNumber" xml:space="preserve"><value>税号</value></data>
+  <data name="MaskedBadge" xml:space="preserve"><value>已掩码</value></data>
+  <data name="District" xml:space="preserve"><value>区县</value></data>
+  <data name="AddressLine" xml:space="preserve"><value>地址行</value></data>
+  <data name="PostalCode" xml:space="preserve"><value>邮政编码</value></data>
+  <data name="Contacts" xml:space="preserve"><value>联系人</value></data>
+  <data name="ContactType" xml:space="preserve"><value>联系人类型</value></data>
+  <data name="ContactName" xml:space="preserve"><value>姓名</value></data>
+  <data name="ContactEmail" xml:space="preserve"><value>电子邮件</value></data>
+  <data name="ContactPhone" xml:space="preserve"><value>电话</value></data>
+  <data name="ContactType_Integration" xml:space="preserve"><value>集成</value></data>
+  <data name="ContactType_Operations" xml:space="preserve"><value>运营</value></data>
+  <data name="ContactType_Finance" xml:space="preserve"><value>财务</value></data>
+  <data name="ContactType_Other" xml:space="preserve"><value>其他</value></data>
+  <data name="AddContact" xml:space="preserve"><value>添加联系人</value></data>
+  <data name="RemoveContact" xml:space="preserve"><value>移除联系人</value></data>
+  <data name="NoContacts" xml:space="preserve"><value>尚未添加联系人。</value></data>
+  <data name="ContactsNote" xml:space="preserve"><value>仅限业务联系信息，最多 10 人。移除的联系人将被永久删除。</value></data>
+  <data name="ContactsLimit" xml:space="preserve"><value>一个伙伴最多可有 10 位联系人。</value></data>
+  <data name="ContactRule" xml:space="preserve"><value>请输入 2 至 120 个字符的姓名，以及有效的电子邮件或电话号码。</value></data>
+  <data name="SectionIdentity" xml:space="preserve"><value>身份信息</value></data>
+  <data name="SectionAddress" xml:space="preserve"><value>地址</value></data>
+  <data name="TabGeneral" xml:space="preserve"><value>常规</value></data>
+  <data name="TabHistory" xml:space="preserve"><value>历史记录</value></data>
+  <data name="CodeAutoNote" xml:space="preserve"><value>伙伴代码在保存时自动分配，且永不更改。</value></data>
+  <data name="RolesReadOnlyNote" xml:space="preserve"><value>角色在创建伙伴时指定，无法在此更改。若要停止使用某个伙伴，请将其停用。</value></data>
+  <data name="RoleAssignedAt" xml:space="preserve"><value>分配时间</value></data>
+  <data name="RoleOther" xml:space="preserve"><value>其他角色</value></data>
+  <data name="StatusReason" xml:space="preserve"><value>状态原因</value></data>
+  <data name="StatusChangedAt" xml:space="preserve"><value>状态变更时间</value></data>
+  <data name="Hint_LegalName" xml:space="preserve"><value>请输入 2 至 200 个字符的法定名称。</value></data>
+  <data name="Hint_ShortName" xml:space="preserve"><value>请输入 2 至 60 个字符的简称。</value></data>
+  <data name="Hint_TaxNumber" xml:space="preserve"><value>最多使用 30 个字母、数字或连字符。</value></data>
+  <data name="Hint_Country" xml:space="preserve"><value>请选择国家/地区。</value></data>
+  <data name="Hint_City" xml:space="preserve"><value>请输入不超过 100 个字符的城市。</value></data>
+  <data name="Hint_PostalCode" xml:space="preserve"><value>最多使用 20 个字母、数字、空格或连字符。</value></data>
+  <data name="Hint_Role" xml:space="preserve"><value>请至少选择一个角色。</value></data>
+  <data name="FormInvalid" xml:space="preserve"><value>请检查标记的字段。</value></data>
+  <data name="CountriesUnavailable" xml:space="preserve"><value>无法加载国家/地区列表，因此无法保存伙伴。请刷新页面重试。</value></data>
+  <data name="DeactivateTitle" xml:space="preserve"><value>停用此业务伙伴？</value></data>
+  <data name="DeactivateSubtext" xml:space="preserve"><value>停用的伙伴将变为只读，且无法在新关联中选择。现有关联不受影响。</value></data>
+  <data name="ActivateTitle" xml:space="preserve"><value>启用此业务伙伴？</value></data>
+  <data name="ActivateSubtext" xml:space="preserve"><value>启用的伙伴可以再次编辑，并可在新关联中选择。</value></data>
+  <data name="ReasonLabel" xml:space="preserve"><value>原因</value></data>
+  <data name="ReasonLength" xml:space="preserve"><value>请输入 10 至 500 个字符的原因。</value></data>
+  <data name="Deactivated" xml:space="preserve"><value>业务伙伴已停用。</value></data>
+  <data name="Activated" xml:space="preserve"><value>业务伙伴已启用。</value></data>
+  <data name="HistoryWhen" xml:space="preserve"><value>时间</value></data>
+  <data name="HistoryEvent" xml:space="preserve"><value>事件</value></data>
+  <data name="HistoryActor" xml:space="preserve"><value>操作人</value></data>
+  <data name="HistoryChangedFields" xml:space="preserve"><value>变更字段</value></data>
+  <data name="HistoryChange" xml:space="preserve"><value>变更</value></data>
+  <data name="HistoryReason" xml:space="preserve"><value>原因</value></data>
+  <data name="HistoryEmpty" xml:space="preserve"><value>尚无历史记录。</value></data>
+  <data name="HistoryLoadFailed" xml:space="preserve"><value>无法加载历史记录。</value></data>
+  <data name="Event_created" xml:space="preserve"><value>已创建</value></data>
+  <data name="Event_updated" xml:space="preserve"><value>已更新</value></data>
+  <data name="Event_deactivated" xml:space="preserve"><value>已停用</value></data>
+  <data name="Event_activated" xml:space="preserve"><value>已启用</value></data>
+  <data name="Refusal_Forbidden" xml:space="preserve"><value>您没有执行此操作的权限。</value></data>
+  <data name="Refusal_GatewayUnavailable" xml:space="preserve"><value>无法连接到服务。请稍后重试。</value></data>
+  <data name="Refusal_TenantIdNotAllowed" xml:space="preserve"><value>请求未被接受：组织由您的登录确定，不能随请求发送。</value></data>
+  <data name="Error.MDM_BP_NOT_FOUND" xml:space="preserve"><value>未找到该业务伙伴。</value></data>
+  <data name="Error.MDM_BP_SHORT_NAME_DUPLICATE" xml:space="preserve"><value>此简称已被其他业务伙伴使用。</value></data>
+  <data name="Error.MDM_BP_TAX_NUMBER_DUPLICATE" xml:space="preserve"><value>已存在具有相同国家/地区和税号的业务伙伴。</value></data>
+  <data name="Error.MDM_BP_EXPECTED_VERSION_REQUIRED" xml:space="preserve"><value>页面已过期。请刷新后重试。</value></data>
+  <data name="Error.MDM_BP_VERSION_CONFLICT" xml:space="preserve"><value>该业务伙伴已被他人更改。请刷新页面查看最新数据。</value></data>
+  <data name="Error.MDM_BP_INACTIVE" xml:space="preserve"><value>停用的业务伙伴为只读。请先启用。</value></data>
+  <data name="Error.MDM_BP_ALREADY_ACTIVE" xml:space="preserve"><value>该业务伙伴已处于启用状态。</value></data>
+  <data name="Error.MDM_BP_ALREADY_INACTIVE" xml:space="preserve"><value>该业务伙伴已处于停用状态。</value></data>
+  <data name="Error.MDM_BP_REASON_REQUIRED" xml:space="preserve"><value>需要填写 10 至 500 个字符的原因。</value></data>
+  <data name="Error.MDM_BP_ROLE_UNKNOWN" xml:space="preserve"><value>该角色未定义。</value></data>
+  <data name="Error.MDM_BP_STATUS_UNKNOWN" xml:space="preserve"><value>该状态未定义。</value></data>
+  <data name="Error.MDM_BP_ROLES_REQUIRED" xml:space="preserve"><value>请至少选择一个角色，且角色不得重复。</value></data>
+  <data name="Error.MDM_BP_CONTACT_INVALID" xml:space="preserve"><value>请检查联系人：每位联系人需有 2 至 120 个字符的姓名以及电子邮件或电话，且最多 10 位。</value></data>
+  <data name="Error.MDM_BP_RECORD_CODE_UNAVAILABLE" xml:space="preserve"><value>无法连接到编码服务，因此未创建业务伙伴。请稍后重试。</value></data>
+  <data name="Error.RECORD_CODE_PERMISSION_MISSING" xml:space="preserve"><value>您没有为此记录类型获取代码的权限。</value></data>
+  <data name="Error.MDM_BP_VALIDATION_FAILED" xml:space="preserve"><value>请检查您输入的值。</value></data>
+  <data name="Error.EXPORT_TOO_LARGE" xml:space="preserve"><value>导出超过 50,000 行。请缩小筛选范围后重试。</value></data>
+  <data name="Error.MDM_BP_STORE_UNAVAILABLE" xml:space="preserve"><value>当前无法保存数据。请重试。</value></data>
+  <data name="Error.MDM_BP_UNEXPECTED_ERROR" xml:space="preserve"><value>发生意外错误。</value></data>
+</root>

@@ -2298,6 +2298,39 @@
   <data name="Help.SANDOPPLANDETAILS.Step2" xml:space="preserve"><value>Click “Record sign-off”, choose the snapshot, your role and the decision, add a comment if needed and confirm. Sign-offs are recorded only while the plan is in review.</value></data>
   <data name="Help.SANDOPPLANDETAILS.Step3Title" xml:space="preserve"><value>Know what is final</value></data>
   <data name="Help.SANDOPPLANDETAILS.Step3" xml:space="preserve"><value>A recorded sign-off is final: it cannot be changed or deleted, and a second sign-off for the same role and snapshot is refused.</value></data>
+  <data name="Help.BUSINESSPARTNERS.Purpose" xml:space="preserve">
+    <value>This page holds the single master record of external business partners — in this version, 3PL partners. The code, names, address, contacts and roles are kept here, and other modules read them from here.</value>
+  </data>
+  <data name="Help.BUSINESSPARTNERS.Audience" xml:space="preserve">
+    <value>The master data owner creates, edits, deactivates and activates partners. Anyone with read access — for example a 3PL operator — can look partners up.</value>
+  </data>
+  <data name="Help.BUSINESSPARTNERS.Step1Title" xml:space="preserve">
+    <value>Add a partner</value>
+  </data>
+  <data name="Help.BUSINESSPARTNERS.Step1" xml:space="preserve">
+    <value>Press “New Business Partner” and enter the legal name, short name, country, city and role. The short name is what other screens show, and it must be unique.</value>
+  </data>
+  <data name="Help.BUSINESSPARTNERS.Step2Title" xml:space="preserve">
+    <value>Add the contacts</value>
+  </data>
+  <data name="Help.BUSINESSPARTNERS.Step2" xml:space="preserve">
+    <value>Add up to 10 contacts with a type, a name and an e-mail or a phone number. Enter business contact details only; a contact you remove is deleted permanently.</value>
+  </data>
+  <data name="Help.BUSINESSPARTNERS.Step3Title" xml:space="preserve">
+    <value>Check the roles</value>
+  </data>
+  <data name="Help.BUSINESSPARTNERS.Step3" xml:space="preserve">
+    <value>A role is given when the partner is created and is not changed afterwards in this version. The Roles tab shows each role and when it was given. To stop using a partner, deactivate it.</value>
+  </data>
+  <data name="Help.BUSINESSPARTNERS.Step4Title" xml:space="preserve">
+    <value>Deactivate a partner</value>
+  </data>
+  <data name="Help.BUSINESSPARTNERS.Step4" xml:space="preserve">
+    <value>Choose “Deactivate” and enter a reason of 10 to 500 characters. An inactive partner is read-only and cannot be chosen for new links; existing links stay. “Activate” brings it back.</value>
+  </data>
+  <data name="Help.BUSINESSPARTNERS.Immediate" xml:space="preserve">
+    <value>The partner code is given automatically and never changes.</value>
+  </data>
   <data name="Help.CYCLECOUNTS.Purpose" xml:space="preserve">
     <value>Plan cycle counts and full counts, release them and follow them until their variances are decided.</value>
   </data>

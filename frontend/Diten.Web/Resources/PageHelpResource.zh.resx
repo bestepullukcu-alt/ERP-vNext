@@ -2298,6 +2298,39 @@
   <data name="Help.SANDOPPLANDETAILS.Step2" xml:space="preserve"><value>点击“Record sign-off”，选择快照、您的角色和决定，必要时添加备注并确认。只有在计划处于审核中时才能记录签核。</value></data>
   <data name="Help.SANDOPPLANDETAILS.Step3Title" xml:space="preserve"><value>了解哪些内容不可更改</value></data>
   <data name="Help.SANDOPPLANDETAILS.Step3" xml:space="preserve"><value>已记录的签核为最终结果：不能更改或删除，同一角色和快照的第二次签核会被拒绝。</value></data>
+  <data name="Help.BUSINESSPARTNERS.Purpose" xml:space="preserve">
+    <value>此页面保存外部业务伙伴（本版本为第三方物流伙伴）的唯一主记录。代码、名称、地址、联系人和角色都在这里维护，其他模块从这里读取。</value>
+  </data>
+  <data name="Help.BUSINESSPARTNERS.Audience" xml:space="preserve">
+    <value>主数据负责人创建、编辑、停用和启用伙伴。任何具有读取权限的人（例如第三方物流操作员）都可以查看伙伴。</value>
+  </data>
+  <data name="Help.BUSINESSPARTNERS.Step1Title" xml:space="preserve">
+    <value>添加伙伴</value>
+  </data>
+  <data name="Help.BUSINESSPARTNERS.Step1" xml:space="preserve">
+    <value>点击“新建伙伴”，输入法定名称、简称、国家/地区、城市和角色。其他页面显示的是简称，且简称必须唯一。</value>
+  </data>
+  <data name="Help.BUSINESSPARTNERS.Step2Title" xml:space="preserve">
+    <value>添加联系人</value>
+  </data>
+  <data name="Help.BUSINESSPARTNERS.Step2" xml:space="preserve">
+    <value>最多添加 10 位联系人，包含类型、姓名以及电子邮件或电话。仅填写业务联系信息；移除的联系人将被永久删除。</value>
+  </data>
+  <data name="Help.BUSINESSPARTNERS.Step3Title" xml:space="preserve">
+    <value>查看角色</value>
+  </data>
+  <data name="Help.BUSINESSPARTNERS.Step3" xml:space="preserve">
+    <value>角色在创建伙伴时指定，本版本中之后不可更改。“角色”选项卡显示每个角色及其分配时间。若要停止使用某个伙伴，请将其停用。</value>
+  </data>
+  <data name="Help.BUSINESSPARTNERS.Step4Title" xml:space="preserve">
+    <value>停用伙伴</value>
+  </data>
+  <data name="Help.BUSINESSPARTNERS.Step4" xml:space="preserve">
+    <value>选择“停用”并输入 10 至 500 个字符的原因。停用的伙伴为只读，且无法在新关联中选择；现有关联保留。“启用”可将其恢复。</value>
+  </data>
+  <data name="Help.BUSINESSPARTNERS.Immediate" xml:space="preserve">
+    <value>伙伴代码自动分配，且永不更改。</value>
+  </data>
   <data name="Help.CYCLECOUNTS.Purpose" xml:space="preserve">
     <value>计划循环盘点和全面盘点，下达并跟踪，直到其差异得到处理。</value>
   </data>

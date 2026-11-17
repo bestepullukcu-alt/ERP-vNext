@@ -1,0 +1,38 @@
+@using Diten.Web.Views.MasterData.BusinessPartners
+@using Diten.Web.Models.DataTable
+@using Microsoft.AspNetCore.Mvc.Localization
+@inject IHtmlLocalizer<BusinessPartnersIndex> Localizer
+@{
+    // MOD-0049-FU01 DL-2 — the table card is the shared component (BL-440): the page describes it, _ListShell renders it
+    // (data-dt-standard="v2", data-dt-data-mode="server", the shared shaped skeleton). Every header is localized HERE.
+    //
+    // SERVER data: MDM pages, searches, filters and sorts (orderBy whitelist: code, shortName, legalName, status,
+    // updatedAt); index.js declares the same mode.
+    //
+    // NO SELECTION COLUMN, deliberately: a business partner is never deleted or changed in bulk (there is no delete at
+    // all; deactivating is one decision per partner, with its reason), so a checkbox would select into nothing.
+    //
+    // The tax number is shown masked for everyone in the list (Q-4); it is not an export column.
+    var listShell = new DataTableListShellViewModel
+    {
+        TableId = "dt-businesspartners",
+        DataMode = "server",
+        Slug = "businesspartners",
+        HasSelection = false,
+        Columns =
+        [
+            new DataTableColumnViewModel { Header = Localizer["Code"].Value },
+            new DataTableColumnViewModel { Header = Localizer["ShortName"].Value, CssClass = "all" },
+            new DataTableColumnViewModel { Header = Localizer["LegalName"].Value },
+            new DataTableColumnViewModel { Header = Localizer["CountryCode"].Value },
+            new DataTableColumnViewModel { Header = Localizer["City"].Value },
+            new DataTableColumnViewModel { Header = Localizer["TaxNumber"].Value },
+            new DataTableColumnViewModel { Header = Localizer["Roles"].Value },
+            new DataTableColumnViewModel { Header = Localizer["Status"].Value },
+            new DataTableColumnViewModel { Header = Localizer["UpdatedAt"].Value }
+        ],
+        ActionsHeader = Localizer["Actions"].Value
+    };
+}
+
+<partial name="~/Views/Shared/Components/DataTable/_ListShell.cshtml" model="listShell" />

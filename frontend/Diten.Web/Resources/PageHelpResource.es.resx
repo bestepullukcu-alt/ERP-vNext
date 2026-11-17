@@ -2298,6 +2298,39 @@
   <data name="Help.SANDOPPLANDETAILS.Step2" xml:space="preserve"><value>Haga clic en «Record sign-off», elija la instantánea, su rol y la decisión, añada un comentario si hace falta y confirme. Las aprobaciones solo se registran mientras el plan está en revisión.</value></data>
   <data name="Help.SANDOPPLANDETAILS.Step3Title" xml:space="preserve"><value>Sepa qué es definitivo</value></data>
   <data name="Help.SANDOPPLANDETAILS.Step3" xml:space="preserve"><value>Una aprobación registrada es definitiva: no se puede cambiar ni eliminar, y se rechaza una segunda aprobación para el mismo rol e instantánea.</value></data>
+  <data name="Help.BUSINESSPARTNERS.Purpose" xml:space="preserve">
+    <value>Esta página contiene el registro maestro único de los socios externos — en esta versión, los socios 3PL. El código, los nombres, la dirección, los contactos y los roles se mantienen aquí, y los demás módulos los leen desde aquí.</value>
+  </data>
+  <data name="Help.BUSINESSPARTNERS.Audience" xml:space="preserve">
+    <value>El responsable de datos maestros crea, edita, desactiva y activa los socios. Cualquier persona con acceso de lectura — por ejemplo, un operador 3PL — puede consultarlos.</value>
+  </data>
+  <data name="Help.BUSINESSPARTNERS.Step1Title" xml:space="preserve">
+    <value>Añadir un socio</value>
+  </data>
+  <data name="Help.BUSINESSPARTNERS.Step1" xml:space="preserve">
+    <value>Pulse «Nuevo socio» e introduzca la razón social, el nombre corto, el país, la ciudad y el rol. El nombre corto es el que muestran las demás pantallas y debe ser único.</value>
+  </data>
+  <data name="Help.BUSINESSPARTNERS.Step2Title" xml:space="preserve">
+    <value>Añadir los contactos</value>
+  </data>
+  <data name="Help.BUSINESSPARTNERS.Step2" xml:space="preserve">
+    <value>Añada hasta 10 contactos con un tipo, un nombre y un correo electrónico o un teléfono. Introduzca solo datos de contacto profesionales; un contacto que quite se elimina de forma permanente.</value>
+  </data>
+  <data name="Help.BUSINESSPARTNERS.Step3Title" xml:space="preserve">
+    <value>Revisar los roles</value>
+  </data>
+  <data name="Help.BUSINESSPARTNERS.Step3" xml:space="preserve">
+    <value>Un rol se asigna al crear el socio y no se cambia después en esta versión. La pestaña Roles muestra cada rol y cuándo se asignó. Para dejar de usar un socio, desactívelo.</value>
+  </data>
+  <data name="Help.BUSINESSPARTNERS.Step4Title" xml:space="preserve">
+    <value>Desactivar un socio</value>
+  </data>
+  <data name="Help.BUSINESSPARTNERS.Step4" xml:space="preserve">
+    <value>Elija «Desactivar» e introduzca un motivo de 10 a 500 caracteres. Un socio inactivo es de solo lectura y no puede elegirse para nuevos vínculos; los vínculos existentes se mantienen. «Activar» lo recupera.</value>
+  </data>
+  <data name="Help.BUSINESSPARTNERS.Immediate" xml:space="preserve">
+    <value>El código de socio se asigna automáticamente y nunca cambia.</value>
+  </data>
   <data name="Help.CYCLECOUNTS.Purpose" xml:space="preserve">
     <value>Planifique recuentos cíclicos y completos, libérelos y sígalos hasta decidir sus diferencias.</value>
   </data>

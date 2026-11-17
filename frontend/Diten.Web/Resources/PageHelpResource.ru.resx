@@ -2298,6 +2298,39 @@
   <data name="Help.SANDOPPLANDETAILS.Step2" xml:space="preserve"><value>Нажмите «Record sign-off», выберите снимок, свою роль и решение, при необходимости добавьте комментарий и подтвердите. Согласования записываются только пока план на рассмотрении.</value></data>
   <data name="Help.SANDOPPLANDETAILS.Step3Title" xml:space="preserve"><value>Знайте, что окончательно</value></data>
   <data name="Help.SANDOPPLANDETAILS.Step3" xml:space="preserve"><value>Записанное согласование окончательно: его нельзя изменить или удалить, повторное согласование для той же роли и снимка отклоняется.</value></data>
+  <data name="Help.BUSINESSPARTNERS.Purpose" xml:space="preserve">
+    <value>На этой странице ведётся единая основная запись внешних деловых партнёров — в этой версии 3PL-партнёров. Здесь хранятся код, наименования, адрес, контактные лица и роли; другие модули читают их отсюда.</value>
+  </data>
+  <data name="Help.BUSINESSPARTNERS.Audience" xml:space="preserve">
+    <value>Ответственный за основные данные создаёт, изменяет, деактивирует и активирует партнёров. Просматривать партнёров может любой, у кого есть доступ на чтение, например оператор 3PL.</value>
+  </data>
+  <data name="Help.BUSINESSPARTNERS.Step1Title" xml:space="preserve">
+    <value>Добавьте партнёра</value>
+  </data>
+  <data name="Help.BUSINESSPARTNERS.Step1" xml:space="preserve">
+    <value>Нажмите «Новый партнёр» и введите юридическое наименование, краткое наименование, страну, город и роль. Краткое наименование показывают другие экраны, и оно должно быть уникальным.</value>
+  </data>
+  <data name="Help.BUSINESSPARTNERS.Step2Title" xml:space="preserve">
+    <value>Добавьте контактные лица</value>
+  </data>
+  <data name="Help.BUSINESSPARTNERS.Step2" xml:space="preserve">
+    <value>Добавьте до 10 контактных лиц с типом, именем и адресом эл. почты или телефоном. Указывайте только рабочие контактные данные; удалённый контакт стирается безвозвратно.</value>
+  </data>
+  <data name="Help.BUSINESSPARTNERS.Step3Title" xml:space="preserve">
+    <value>Проверьте роли</value>
+  </data>
+  <data name="Help.BUSINESSPARTNERS.Step3" xml:space="preserve">
+    <value>Роль назначается при создании партнёра и в этой версии потом не меняется. На вкладке «Роли» показаны каждая роль и время её назначения. Чтобы прекратить использование партнёра, деактивируйте его.</value>
+  </data>
+  <data name="Help.BUSINESSPARTNERS.Step4Title" xml:space="preserve">
+    <value>Деактивируйте партнёра</value>
+  </data>
+  <data name="Help.BUSINESSPARTNERS.Step4" xml:space="preserve">
+    <value>Выберите «Деактивировать» и введите причину длиной от 10 до 500 символов. Неактивный партнёр доступен только для чтения, и его нельзя выбрать для новых связей; существующие связи сохраняются. «Активировать» возвращает его.</value>
+  </data>
+  <data name="Help.BUSINESSPARTNERS.Immediate" xml:space="preserve">
+    <value>Код партнёра присваивается автоматически и никогда не меняется.</value>
+  </data>
   <data name="Help.CYCLECOUNTS.Purpose" xml:space="preserve">
     <value>Планируйте циклические и полные инвентаризации, запускайте их и отслеживайте до решения по расхождениям.</value>
   </data>

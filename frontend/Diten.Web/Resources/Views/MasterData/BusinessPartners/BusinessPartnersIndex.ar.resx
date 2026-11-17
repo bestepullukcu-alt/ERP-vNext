@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Code" xml:space="preserve"><value>رمز الشريك</value></data>
+  <data name="LegalName" xml:space="preserve"><value>الاسم القانوني</value></data>
+  <data name="ShortName" xml:space="preserve"><value>الاسم المختصر</value></data>
+  <data name="CountryCode" xml:space="preserve"><value>البلد</value></data>
+  <data name="City" xml:space="preserve"><value>المدينة</value></data>
+  <data name="Roles" xml:space="preserve"><value>الأدوار</value></data>
+  <data name="Status" xml:space="preserve"><value>الحالة</value></data>
+  <data name="UpdatedAt" xml:space="preserve"><value>تاريخ التحديث</value></data>
+  <data name="Status_Active" xml:space="preserve"><value>نشط</value></data>
+  <data name="Status_Inactive" xml:space="preserve"><value>غير نشط</value></data>
+  <data name="Role_ThirdPartyLogistics" xml:space="preserve"><value>شريك 3PL</value></data>
+  <data name="BusinessPartnersTitle" xml:space="preserve"><value>شركاء الأعمال</value></data>
+  <data name="PageDescription" xml:space="preserve"><value>السجل الرئيسي الوحيد لشركاء الأعمال الخارجيين — في هذا الإصدار شركاء 3PL. تقرأ الوحدات الأخرى الشركاء من هنا.</value></data>
+  <data name="DetailsTitle" xml:space="preserve"><value>تفاصيل شريك الأعمال</value></data>
+  <data name="FormTitleCreate" xml:space="preserve"><value>شريك أعمال جديد</value></data>
+  <data name="FormTitleEdit" xml:space="preserve"><value>تعديل شريك الأعمال</value></data>
+  <data name="AddNew" xml:space="preserve"><value>شريك جديد</value></data>
+  <data name="Actions" xml:space="preserve"><value>الإجراءات</value></data>
+  <data name="View" xml:space="preserve"><value>عرض</value></data>
+  <data name="Edit" xml:space="preserve"><value>تعديل</value></data>
+  <data name="Deactivate" xml:space="preserve"><value>إلغاء التفعيل</value></data>
+  <data name="Activate" xml:space="preserve"><value>تفعيل</value></data>
+  <data name="Back" xml:space="preserve"><value>رجوع</value></data>
+  <data name="Cancel" xml:space="preserve"><value>إلغاء</value></data>
+  <data name="Save" xml:space="preserve"><value>حفظ</value></data>
+  <data name="Apply" xml:space="preserve"><value>تطبيق</value></data>
+  <data name="Reset" xml:space="preserve"><value>إعادة تعيين</value></data>
+  <data name="ShowAll" xml:space="preserve"><value>عرض الكل</value></data>
+  <data name="SelectPlaceholder" xml:space="preserve"><value>اختر…</value></data>
+  <data name="OpenDetails" xml:space="preserve"><value>فتح التفاصيل</value></data>
+  <data name="Loading" xml:space="preserve"><value>جارٍ التحميل…</value></data>
+  <data name="EmptyState" xml:space="preserve"><value>لا يوجد شريك أعمال مطابق.</value></data>
+  <data name="TaxNumber" xml:space="preserve"><value>الرقم الضريبي</value></data>
+  <data name="MaskedBadge" xml:space="preserve"><value>مُقنَّع</value></data>
+  <data name="District" xml:space="preserve"><value>المنطقة</value></data>
+  <data name="AddressLine" xml:space="preserve"><value>سطر العنوان</value></data>
+  <data name="PostalCode" xml:space="preserve"><value>الرمز البريدي</value></data>
+  <data name="Contacts" xml:space="preserve"><value>جهات الاتصال</value></data>
+  <data name="ContactType" xml:space="preserve"><value>نوع جهة الاتصال</value></data>
+  <data name="ContactName" xml:space="preserve"><value>الاسم</value></data>
+  <data name="ContactEmail" xml:space="preserve"><value>البريد الإلكتروني</value></data>
+  <data name="ContactPhone" xml:space="preserve"><value>الهاتف</value></data>
+  <data name="ContactType_Integration" xml:space="preserve"><value>التكامل</value></data>
+  <data name="ContactType_Operations" xml:space="preserve"><value>العمليات</value></data>
+  <data name="ContactType_Finance" xml:space="preserve"><value>المالية</value></data>
+  <data name="ContactType_Other" xml:space="preserve"><value>أخرى</value></data>
+  <data name="AddContact" xml:space="preserve"><value>إضافة جهة اتصال</value></data>
+  <data name="RemoveContact" xml:space="preserve"><value>إزالة جهة الاتصال</value></data>
+  <data name="NoContacts" xml:space="preserve"><value>لم تُضَف أي جهة اتصال.</value></data>
+  <data name="ContactsNote" xml:space="preserve"><value>بيانات الاتصال الخاصة بالعمل فقط، وبحد أقصى 10 أشخاص. تُحذف جهة الاتصال المُزالة نهائيًا.</value></data>
+  <data name="ContactsLimit" xml:space="preserve"><value>يمكن أن يكون للشريك 10 جهات اتصال كحد أقصى.</value></data>
+  <data name="ContactRule" xml:space="preserve"><value>أدخل اسمًا من 2 إلى 120 حرفًا وبريدًا إلكترونيًا أو رقم هاتف صالحًا.</value></data>
+  <data name="SectionIdentity" xml:space="preserve"><value>الهوية</value></data>
+  <data name="SectionAddress" xml:space="preserve"><value>العنوان</value></data>
+  <data name="TabGeneral" xml:space="preserve"><value>عام</value></data>
+  <data name="TabHistory" xml:space="preserve"><value>السجل</value></data>
+  <data name="CodeAutoNote" xml:space="preserve"><value>يُمنح رمز الشريك تلقائيًا عند الحفظ ولا يتغير أبدًا.</value></data>
+  <data name="RolesReadOnlyNote" xml:space="preserve"><value>تُمنح الأدوار عند إنشاء الشريك ولا يمكن تغييرها هنا. لإيقاف استخدام شريك، ألغِ تفعيله.</value></data>
+  <data name="RoleAssignedAt" xml:space="preserve"><value>تاريخ الإسناد</value></data>
+  <data name="RoleOther" xml:space="preserve"><value>دور آخر</value></data>
+  <data name="StatusReason" xml:space="preserve"><value>سبب الحالة</value></data>
+  <data name="StatusChangedAt" xml:space="preserve"><value>تاريخ تغيير الحالة</value></data>
+  <data name="Hint_LegalName" xml:space="preserve"><value>أدخل اسمًا قانونيًا من 2 إلى 200 حرف.</value></data>
+  <data name="Hint_ShortName" xml:space="preserve"><value>أدخل اسمًا مختصرًا من 2 إلى 60 حرفًا.</value></data>
+  <data name="Hint_TaxNumber" xml:space="preserve"><value>استخدم 30 حرفًا أو رقمًا أو شرطة كحد أقصى.</value></data>
+  <data name="Hint_Country" xml:space="preserve"><value>اختر بلدًا.</value></data>
+  <data name="Hint_City" xml:space="preserve"><value>أدخل مدينة لا تتجاوز 100 حرف.</value></data>
+  <data name="Hint_PostalCode" xml:space="preserve"><value>استخدم 20 حرفًا أو رقمًا أو مسافة أو شرطة كحد أقصى.</value></data>
+  <data name="Hint_Role" xml:space="preserve"><value>اختر دورًا واحدًا على الأقل.</value></data>
+  <data name="FormInvalid" xml:space="preserve"><value>تحقق من الحقول المُعلَّمة.</value></data>
+  <data name="CountriesUnavailable" xml:space="preserve"><value>تعذّر تحميل قائمة البلدان، لذلك لا يمكن حفظ الشريك. أعد تحميل الصفحة للمحاولة مجددًا.</value></data>
+  <data name="DeactivateTitle" xml:space="preserve"><value>هل تريد إلغاء تفعيل شريك الأعمال هذا؟</value></data>
+  <data name="DeactivateSubtext" xml:space="preserve"><value>يصبح الشريك غير النشط للقراءة فقط ولا يمكن اختياره في الروابط الجديدة. لا تتأثر الروابط القائمة.</value></data>
+  <data name="ActivateTitle" xml:space="preserve"><value>هل تريد تفعيل شريك الأعمال هذا؟</value></data>
+  <data name="ActivateSubtext" xml:space="preserve"><value>يمكن تعديل الشريك النشط واختياره في الروابط الجديدة من جديد.</value></data>
+  <data name="ReasonLabel" xml:space="preserve"><value>السبب</value></data>
+  <data name="ReasonLength" xml:space="preserve"><value>أدخل سببًا من 10 إلى 500 حرف.</value></data>
+  <data name="Deactivated" xml:space="preserve"><value>تم إلغاء تفعيل شريك الأعمال.</value></data>
+  <data name="Activated" xml:space="preserve"><value>تم تفعيل شريك الأعمال.</value></data>
+  <data name="HistoryWhen" xml:space="preserve"><value>الوقت</value></data>
+  <data name="HistoryEvent" xml:space="preserve"><value>الحدث</value></data>
+  <data name="HistoryActor" xml:space="preserve"><value>بواسطة</value></data>
+  <data name="HistoryChangedFields" xml:space="preserve"><value>الحقول المتغيرة</value></data>
+  <data name="HistoryChange" xml:space="preserve"><value>التغيير</value></data>
+  <data name="HistoryReason" xml:space="preserve"><value>السبب</value></data>
+  <data name="HistoryEmpty" xml:space="preserve"><value>لا توجد إدخالات في السجل بعد.</value></data>
+  <data name="HistoryLoadFailed" xml:space="preserve"><value>تعذّر تحميل السجل.</value></data>
+  <data name="Event_created" xml:space="preserve"><value>تم الإنشاء</value></data>
+  <data name="Event_updated" xml:space="preserve"><value>تم التحديث</value></data>
+  <data name="Event_deactivated" xml:space="preserve"><value>أُلغي التفعيل</value></data>
+  <data name="Event_activated" xml:space="preserve"><value>تم التفعيل</value></data>
+  <data name="Refusal_Forbidden" xml:space="preserve"><value>ليس لديك إذن لتنفيذ هذا الإجراء.</value></data>
+  <data name="Refusal_GatewayUnavailable" xml:space="preserve"><value>تعذّر الوصول إلى الخدمة. حاول مرة أخرى بعد قليل.</value></data>
+  <data name="Refusal_TenantIdNotAllowed" xml:space="preserve"><value>لم يُقبل الطلب: تُحدَّد المؤسسة من تسجيل دخولك ولا يمكن إرسالها.</value></data>
+  <data name="Error.MDM_BP_NOT_FOUND" xml:space="preserve"><value>لم يُعثر على شريك الأعمال.</value></data>
+  <data name="Error.MDM_BP_SHORT_NAME_DUPLICATE" xml:space="preserve"><value>هذا الاسم المختصر مستخدم بالفعل لدى شريك أعمال آخر.</value></data>
+  <data name="Error.MDM_BP_TAX_NUMBER_DUPLICATE" xml:space="preserve"><value>يوجد بالفعل شريك أعمال بهذا البلد وهذا الرقم الضريبي.</value></data>
+  <data name="Error.MDM_BP_EXPECTED_VERSION_REQUIRED" xml:space="preserve"><value>الصفحة غير محدّثة. أعد تحميلها وحاول مرة أخرى.</value></data>
+  <data name="Error.MDM_BP_VERSION_CONFLICT" xml:space="preserve"><value>تم تغيير شريك الأعمال من قِبل شخص آخر. أعد تحميل الصفحة لرؤية البيانات الحالية.</value></data>
+  <data name="Error.MDM_BP_INACTIVE" xml:space="preserve"><value>شريك الأعمال غير النشط للقراءة فقط. فعِّله أولًا.</value></data>
+  <data name="Error.MDM_BP_ALREADY_ACTIVE" xml:space="preserve"><value>شريك الأعمال نشط بالفعل.</value></data>
+  <data name="Error.MDM_BP_ALREADY_INACTIVE" xml:space="preserve"><value>شريك الأعمال غير نشط بالفعل.</value></data>
+  <data name="Error.MDM_BP_REASON_REQUIRED" xml:space="preserve"><value>يلزم إدخال سبب من 10 إلى 500 حرف.</value></data>
+  <data name="Error.MDM_BP_ROLE_UNKNOWN" xml:space="preserve"><value>الدور غير معرَّف.</value></data>
+  <data name="Error.MDM_BP_STATUS_UNKNOWN" xml:space="preserve"><value>الحالة غير معرَّفة.</value></data>
+  <data name="Error.MDM_BP_ROLES_REQUIRED" xml:space="preserve"><value>اختر دورًا واحدًا على الأقل، ولا تكرّر أي دور.</value></data>
+  <data name="Error.MDM_BP_CONTACT_INVALID" xml:space="preserve"><value>تحقق من جهات الاتصال: تحتاج كل جهة إلى اسم من 2 إلى 120 حرفًا وبريد إلكتروني أو هاتف، والحد الأقصى 10 جهات.</value></data>
+  <data name="Error.MDM_BP_RECORD_CODE_UNAVAILABLE" xml:space="preserve"><value>تعذّر الوصول إلى خدمة الرموز، لذلك لم يُنشأ شريك الأعمال. حاول مرة أخرى بعد قليل.</value></data>
+  <data name="Error.RECORD_CODE_PERMISSION_MISSING" xml:space="preserve"><value>ليس لديك إذن للحصول على رمز لهذا النوع من السجلات.</value></data>
+  <data name="Error.MDM_BP_VALIDATION_FAILED" xml:space="preserve"><value>تحقق من القيم التي أدخلتها.</value></data>
+  <data name="Error.EXPORT_TOO_LARGE" xml:space="preserve"><value>يتجاوز التصدير 50,000 صف. ضيِّق عامل التصفية وحاول مرة أخرى.</value></data>
+  <data name="Error.MDM_BP_STORE_UNAVAILABLE" xml:space="preserve"><value>تعذّر حفظ البيانات الآن. حاول مرة أخرى.</value></data>
+  <data name="Error.MDM_BP_UNEXPECTED_ERROR" xml:space="preserve"><value>حدث خطأ غير متوقع.</value></data>
+</root>

@@ -2298,6 +2298,39 @@
   <data name="Help.SANDOPPLANDETAILS.Step2" xml:space="preserve"><value>انقر «Record sign-off»، واختر اللقطة ودورك والقرار، وأضف تعليقًا عند الحاجة ثم أكّد. تُسجَّل الاعتمادات فقط أثناء مراجعة الخطة.</value></data>
   <data name="Help.SANDOPPLANDETAILS.Step3Title" xml:space="preserve"><value>اعرف ما هو نهائي</value></data>
   <data name="Help.SANDOPPLANDETAILS.Step3" xml:space="preserve"><value>الاعتماد المسجَّل نهائي: لا يمكن تغييره أو حذفه، ويُرفض اعتماد ثانٍ لنفس الدور واللقطة.</value></data>
+  <data name="Help.BUSINESSPARTNERS.Purpose" xml:space="preserve">
+    <value>تحتفظ هذه الصفحة بالسجل الرئيسي الوحيد لشركاء الأعمال الخارجيين — في هذا الإصدار شركاء 3PL. يُحفظ هنا الرمز والأسماء والعنوان وجهات الاتصال والأدوار، وتقرؤها الوحدات الأخرى من هنا.</value>
+  </data>
+  <data name="Help.BUSINESSPARTNERS.Audience" xml:space="preserve">
+    <value>ينشئ مسؤول البيانات الرئيسية الشركاء ويعدّلهم ويلغي تفعيلهم ويفعّلهم. ويمكن لكل من لديه صلاحية القراءة — مثل مشغّل 3PL — الاطلاع على الشركاء.</value>
+  </data>
+  <data name="Help.BUSINESSPARTNERS.Step1Title" xml:space="preserve">
+    <value>أضف شريكًا</value>
+  </data>
+  <data name="Help.BUSINESSPARTNERS.Step1" xml:space="preserve">
+    <value>اضغط «شريك جديد» وأدخل الاسم القانوني والاسم المختصر والبلد والمدينة والدور. الاسم المختصر هو ما تعرضه الشاشات الأخرى، ويجب أن يكون فريدًا.</value>
+  </data>
+  <data name="Help.BUSINESSPARTNERS.Step2Title" xml:space="preserve">
+    <value>أضف جهات الاتصال</value>
+  </data>
+  <data name="Help.BUSINESSPARTNERS.Step2" xml:space="preserve">
+    <value>أضف حتى 10 جهات اتصال مع النوع والاسم وبريد إلكتروني أو رقم هاتف. أدخل بيانات الاتصال الخاصة بالعمل فقط؛ وتُحذف جهة الاتصال التي تزيلها نهائيًا.</value>
+  </data>
+  <data name="Help.BUSINESSPARTNERS.Step3Title" xml:space="preserve">
+    <value>راجع الأدوار</value>
+  </data>
+  <data name="Help.BUSINESSPARTNERS.Step3" xml:space="preserve">
+    <value>يُمنح الدور عند إنشاء الشريك ولا يتغير بعد ذلك في هذا الإصدار. تعرض علامة تبويب «الأدوار» كل دور ووقت منحه. لإيقاف استخدام شريك، ألغِ تفعيله.</value>
+  </data>
+  <data name="Help.BUSINESSPARTNERS.Step4Title" xml:space="preserve">
+    <value>ألغِ تفعيل شريك</value>
+  </data>
+  <data name="Help.BUSINESSPARTNERS.Step4" xml:space="preserve">
+    <value>اختر «إلغاء التفعيل» وأدخل سببًا من 10 إلى 500 حرف. الشريك غير النشط للقراءة فقط ولا يمكن اختياره في الروابط الجديدة؛ وتبقى الروابط القائمة. «تفعيل» يعيده.</value>
+  </data>
+  <data name="Help.BUSINESSPARTNERS.Immediate" xml:space="preserve">
+    <value>يُمنح رمز الشريك تلقائيًا ولا يتغير أبدًا.</value>
+  </data>
   <data name="Help.CYCLECOUNTS.Purpose" xml:space="preserve">
     <value>خطّط للجرد الدوري والكامل، وأطلقه وتابعه حتى يُتخذ القرار بشأن فروقه.</value>
   </data>

@@ -2298,6 +2298,39 @@
   <data name="Help.SANDOPPLANDETAILS.Step2" xml:space="preserve"><value>“Record sign-off”a tıklayın; anlık görüntüyü, rolünüzü ve kararı seçin, gerekirse yorum ekleyip onaylayın. Onaylar yalnız plan incelemedeyken kaydedilir.</value></data>
   <data name="Help.SANDOPPLANDETAILS.Step3Title" xml:space="preserve"><value>Neyin kesin olduğunu bilin</value></data>
   <data name="Help.SANDOPPLANDETAILS.Step3" xml:space="preserve"><value>Kaydedilmiş bir onay kesindir: değiştirilemez ya da silinemez; aynı rol ve anlık görüntü için ikinci onay reddedilir.</value></data>
+  <data name="Help.BUSINESSPARTNERS.Purpose" xml:space="preserve">
+    <value>Bu sayfa dış iş ortaklarının — bu sürümde 3PL ortaklarının — tek ana kaydını tutar. Kod, adlar, adres, iletişim kişileri ve roller burada tutulur; diğer modüller buradan okur.</value>
+  </data>
+  <data name="Help.BUSINESSPARTNERS.Audience" xml:space="preserve">
+    <value>Ana veri sorumlusu ortakları oluşturur, düzenler, pasifleştirir ve etkinleştirir. Okuma yetkisi olan herkes — örneğin 3PL operatörü — ortaklara bakabilir.</value>
+  </data>
+  <data name="Help.BUSINESSPARTNERS.Step1Title" xml:space="preserve">
+    <value>Ortak ekleyin</value>
+  </data>
+  <data name="Help.BUSINESSPARTNERS.Step1" xml:space="preserve">
+    <value>“Yeni İş Ortağı”na basın; ticari unvanı, kısa adı, ülkeyi, şehri ve rolü girin. Diğer ekranlar kısa adı gösterir ve kısa ad tekil olmalıdır.</value>
+  </data>
+  <data name="Help.BUSINESSPARTNERS.Step2Title" xml:space="preserve">
+    <value>İletişim kişilerini ekleyin</value>
+  </data>
+  <data name="Help.BUSINESSPARTNERS.Step2" xml:space="preserve">
+    <value>Tür, ad ve e-posta ya da telefonla en çok 10 kişi ekleyin. Yalnız iş iletişim bilgilerini girin; kaldırdığınız kişi kalıcı olarak silinir.</value>
+  </data>
+  <data name="Help.BUSINESSPARTNERS.Step3Title" xml:space="preserve">
+    <value>Rolleri kontrol edin</value>
+  </data>
+  <data name="Help.BUSINESSPARTNERS.Step3" xml:space="preserve">
+    <value>Rol ortak oluşturulurken verilir ve bu sürümde sonradan değiştirilmez. Roller sekmesi her rolü ve ne zaman verildiğini gösterir. Bir ortağın kullanımını bitirmek için ortağı pasifleştirin.</value>
+  </data>
+  <data name="Help.BUSINESSPARTNERS.Step4Title" xml:space="preserve">
+    <value>Ortağı pasifleştirin</value>
+  </data>
+  <data name="Help.BUSINESSPARTNERS.Step4" xml:space="preserve">
+    <value>“Pasifleştir”i seçin ve 10–500 karakterlik bir gerekçe girin. Pasif ortak salt okunurdur ve yeni bağlantılarda seçilemez; mevcut bağlantılar kalır. “Etkinleştir” ortağı geri getirir.</value>
+  </data>
+  <data name="Help.BUSINESSPARTNERS.Immediate" xml:space="preserve">
+    <value>Ortak kodu otomatik verilir ve değişmez.</value>
+  </data>
   <data name="Help.CYCLECOUNTS.Purpose" xml:space="preserve">
     <value>Dönemsel ve tam sayımları planlayın, başlatın ve farklarına karar verilene kadar izleyin.</value>
   </data>
