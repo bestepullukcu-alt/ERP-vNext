@@ -59,6 +59,11 @@ const GATED = {
   "MasterData/Brands/Create.cshtml": "mdm.brands.create",
   "MasterData/Brands/Edit.cshtml": "mdm.brands.update",
   "MasterData/Brands/Details.cshtml": "mdm.brands.read",
+  // MOD-0049-FU01 DL-2 — the Business Partner pages answer their own 403 (owner-approved addition, XMC-001).
+  "MasterData/BusinessPartners/Index.cshtml": "mdm.business-partners.read",
+  "MasterData/BusinessPartners/Create.cshtml": "mdm.business-partners.create",
+  "MasterData/BusinessPartners/Edit.cshtml": "mdm.business-partners.update",
+  "MasterData/BusinessPartners/Details.cshtml": "mdm.business-partners.read",
   // WP-URA-FIX-01 FIX2 — the MDM screens whose controller answers the page's 403 itself (measured: the completeness
   // test below derives that set from the controllers and fails while any of them is missing here).
   "MasterDataManagement/GlobalProducts/Index.cshtml": "mdm.global-products.read",

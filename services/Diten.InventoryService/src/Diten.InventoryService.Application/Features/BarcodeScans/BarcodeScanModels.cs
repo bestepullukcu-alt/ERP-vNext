@@ -157,6 +157,19 @@ public sealed record SupervisorPinDto
     public string ContractVersion { get; init; } = BarcodeContract.ContractVersion;
 }
 
+/// <summary>
+/// Draft §3.13 <c>SupervisorPinStatus</c> (<c>getSupervisorPinStatus</c>) — the caller's own PIN dates. The closed list: these four optional
+/// members and the contract version. The type has no place for the PIN, its hash, its salt, its rounds, its counter or its version.
+/// </summary>
+public sealed record SupervisorPinStatusDto
+{
+    public string? SetAt { get; init; }
+    public string? ExpiresAt { get; init; }
+    public string? LockedUntil { get; init; }
+    public string? LastLockedUntil { get; init; }
+    public string ContractVersion { get; init; } = BarcodeContract.ContractVersion;
+}
+
 /// <summary>The scan body as it arrived (draft §4.1 <c>recordScan</c>).</summary>
 public sealed record RecordScanInput(Guid? SessionId, Guid? WarehouseId, string? Source, string? RawValue, string? ContextKind, Guid? RefId, string? LineRef,
     string? Step, bool HasManual, string? ManualReasonCode, string? ManualNote, string? CapturedAt);

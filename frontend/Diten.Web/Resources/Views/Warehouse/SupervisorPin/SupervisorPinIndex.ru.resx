@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, ...</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, ...</value></resheader>
+  <data name="Barcode.Action.SetPin" xml:space="preserve"><value>Задать PIN</value></data>
+  <data name="Barcode.Error.BARCODE_COMPANY_CODE_INVALID" xml:space="preserve"><value>Код компании нельзя использовать для номеров устройств. Попросите администратора исправить запись компании.</value></data>
+  <data name="Barcode.Error.BARCODE_CONFLICT" xml:space="preserve"><value>Запись изменена другим пользователем. Обновите страницу и повторите.</value></data>
+  <data name="Barcode.Error.BARCODE_DEVICE_ALREADY_REGISTERED" xml:space="preserve"><value>Устройство с таким идентификатором установки уже зарегистрировано в этой компании.</value></data>
+  <data name="Barcode.Error.BARCODE_DEVICE_NAME_TAKEN" xml:space="preserve"><value>Это имя уже носит другое используемое устройство.</value></data>
+  <data name="Barcode.Error.BARCODE_DEVICE_NOT_FOUND" xml:space="preserve"><value>Устройство не найдено.</value></data>
+  <data name="Barcode.Error.BARCODE_INVALID_STATE" xml:space="preserve"><value>Это действие невозможно в текущем состоянии устройства.</value></data>
+  <data name="Barcode.Error.BARCODE_INVENTORY_UNAVAILABLE" xml:space="preserve"><value>Не удалось связаться со службой склада. Повторите попытку.</value></data>
+  <data name="Barcode.Error.BARCODE_PIN_LOCKED" xml:space="preserve"><value>PIN временно заблокирован после слишком многих неверных попыток.</value></data>
+  <data name="Barcode.Error.BARCODE_REASON_REQUIRED" xml:space="preserve"><value>Укажите причину длиной от 10 до 500 символов.</value></data>
+  <data name="Barcode.Error.BARCODE_RECORD_CODE_UNAVAILABLE" xml:space="preserve"><value>Сейчас не удалось выдать номер устройства. Повторите чуть позже.</value></data>
+  <data name="Barcode.Error.BARCODE_SCAN_NOT_FOUND" xml:space="preserve"><value>Сканирование не найдено.</value></data>
+  <data name="Barcode.Error.COMPANY_NOT_SELECTED" xml:space="preserve"><value>Сначала выберите компанию.</value></data>
+  <data name="Barcode.Error.Conflict" xml:space="preserve"><value>Запись изменилась. Обновите страницу и повторите.</value></data>
+  <data name="Barcode.Error.Generic" xml:space="preserve"><value>Что-то пошло не так. Повторите попытку.</value></data>
+  <data name="Barcode.Error.IDEMPOTENCY_KEY_REUSED" xml:space="preserve"><value>Этот запрос уже был отправлен с другим содержимым. Обновите страницу и повторите.</value></data>
+  <data name="Barcode.Error.INVALID_REQUEST" xml:space="preserve"><value>Некоторые значения недопустимы. Проверьте их и повторите.</value></data>
+  <data name="Barcode.Error.Invalid" xml:space="preserve"><value>Запрос не принят. Проверьте значения.</value></data>
+  <data name="Barcode.Error.LEGAL_ENTITY_MASTER_UNAVAILABLE" xml:space="preserve"><value>Сейчас не удалось прочитать запись компании. Повторите чуть позже.</value></data>
+  <data name="Barcode.Error.NoPermission" xml:space="preserve"><value>У вас нет прав на это действие.</value></data>
+  <data name="Barcode.Error.NotFound" xml:space="preserve"><value>Запись не найдена.</value></data>
+  <data name="Barcode.Error.ServiceUnavailable" xml:space="preserve"><value>Не удалось связаться со службой склада.</value></data>
+  <data name="Barcode.Error.SessionExpired" xml:space="preserve"><value>Сеанс завершён. Войдите снова.</value></data>
+  <data name="Barcode.Error.TooLarge" xml:space="preserve"><value>Слишком много строк для экспорта. Сузьте фильтры.</value></data>
+  <data name="Barcode.Error.UNKNOWN_LOCATION" xml:space="preserve"><value>Склад не является действующим складом этой компании.</value></data>
+  <data name="Barcode.Error.VALIDATION_ERROR" xml:space="preserve"><value>Проверьте отмеченные значения и повторите.</value></data>
+  <data name="Barcode.Pin.Invalid" xml:space="preserve"><value>Этот PIN не принят. Используйте 4–8 цифр, не являющихся повтором одной цифры или последовательностью.</value></data>
+  <data name="Barcode.Saved.Pin" xml:space="preserve"><value>Ваш PIN задан.</value></data>
+  <data name="CompanyLabel" xml:space="preserve"><value>Компания</value></data>
+  <data name="CompanyPlaceholder" xml:space="preserve"><value>Выберите компанию</value></data>
+  <data name="CompanySelectHint" xml:space="preserve"><value>Выберите компанию, в которой вы одобряете сканирования.</value></data>
+  <data name="CompanyUnavailable" xml:space="preserve"><value>Сейчас не удаётся загрузить компании.</value></data>
+  <data name="FieldPin" xml:space="preserve"><value>Новый PIN</value></data>
+  <data name="FieldPinRepeat" xml:space="preserve"><value>Новый PIN ещё раз</value></data>
+  <data name="FormTitle" xml:space="preserve"><value>Задать или изменить PIN</value></data>
+  <data name="Loading" xml:space="preserve"><value>Загрузка…</value></data>
+  <data name="PageDescription" xml:space="preserve"><value>Задайте свой PIN. Вы вводите его на устройстве работника, чтобы одобрить сканирование, требующее ответственного.</value></data>
+  <data name="PinHint" xml:space="preserve"><value>От 4 до 8 цифр. Простой PIN — одна повторяющаяся цифра (1111) или последовательность (1234) — не принимается.</value></data>
+  <data name="PinPrivacy" xml:space="preserve"><value>Никому не сообщайте свой PIN; переопределения записываются на ваше имя.</value></data>
+  <data name="Retry" xml:space="preserve"><value>Повторить</value></data>
+  <data name="StatusExpired" xml:space="preserve"><value>Срок истёк — задайте новый PIN</value></data>
+  <data name="StatusExpiresAt" xml:space="preserve"><value>Действует до</value></data>
+  <data name="StatusLastLock" xml:space="preserve"><value>Последняя блокировка: до {0}</value></data>
+  <data name="StatusLockedUntil" xml:space="preserve"><value>Ваш PIN заблокирован до {0} после слишком многих неверных попыток.</value></data>
+  <data name="StatusNone" xml:space="preserve"><value>В этой компании вы ещё не задали PIN.</value></data>
+  <data name="StatusSetAt" xml:space="preserve"><value>Задан</value></data>
+  <data name="StatusState" xml:space="preserve"><value>Статус</value></data>
+  <data name="StatusTitle" xml:space="preserve"><value>Ваш PIN</value></data>
+  <data name="StatusValid" xml:space="preserve"><value>Действует</value></data>
+  <data name="SupervisorPinTitle" xml:space="preserve"><value>PIN ответственного</value></data>
+  <data name="ValidationPin" xml:space="preserve"><value>Введите от 4 до 8 цифр.</value></data>
+  <data name="ValidationPinRepeat" xml:space="preserve"><value>Два PIN не совпадают.</value></data>
+</root>

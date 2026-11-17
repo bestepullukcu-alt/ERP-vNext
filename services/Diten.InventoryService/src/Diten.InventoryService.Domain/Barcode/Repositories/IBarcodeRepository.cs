@@ -108,6 +108,13 @@ public interface IBarcodeRepository
     Task<SupervisorPin?> FindPinAsync(Guid userId, CancellationToken cancellationToken = default);
 
     /// <summary>
+    /// The end of the lock that was set LAST on this supervisor's PIN in this company (pack §8.5, <c>lastLockedUntil</c>): the
+    /// <c>LockedUntil</c> of the newest <c>LockSet</c> trail row whose supervisor is <paramref name="supervisorUserId"/>. The trail is
+    /// insert-only, so the value outlives the lock and a new PIN. Null when no lock was ever set. A read (<c>Find</c>) only.
+    /// </summary>
+    Task<DateTimeOffset?> LastPinLockSetAsync(Guid supervisorUserId, CancellationToken cancellationToken = default);
+
+    /// <summary>
     /// RESERVES one PIN try BEFORE the PIN is looked at (pack §8.5, r3 F-10; CT FIX-01 O-1): ONE conditional atomic <c>$inc</c> on the
     /// supervisor's record — it matches only while the record is not locked AND the counter is below <paramref name="maxAttempts"/>. The
     /// counter after the write is returned; null = no try is left (locked, or every try is taken by requests in flight). So N concurrent

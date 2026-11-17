@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, ...</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, ...</value></resheader>
+  <data name="Barcode.Error.BARCODE_COMPANY_CODE_INVALID" xml:space="preserve"><value>Şirket kodu cihaz numarası için kullanılamıyor. Yöneticinizden şirket kaydını düzeltmesini isteyin.</value></data>
+  <data name="Barcode.Error.BARCODE_CONFLICT" xml:space="preserve"><value>Kayıt başkası tarafından değiştirildi. Yenileyip yeniden deneyin.</value></data>
+  <data name="Barcode.Error.BARCODE_DEVICE_ALREADY_REGISTERED" xml:space="preserve"><value>Bu kurulum kimliğiyle bir cihaz bu şirkette zaten kayıtlı.</value></data>
+  <data name="Barcode.Error.BARCODE_DEVICE_NAME_TAKEN" xml:space="preserve"><value>Kullanımdaki başka bir cihaz bu adı taşıyor.</value></data>
+  <data name="Barcode.Error.BARCODE_DEVICE_NOT_FOUND" xml:space="preserve"><value>Cihaz bulunamadı.</value></data>
+  <data name="Barcode.Error.BARCODE_INVALID_STATE" xml:space="preserve"><value>Bu işlem cihazın şu anki durumunda yapılamaz.</value></data>
+  <data name="Barcode.Error.BARCODE_INVENTORY_UNAVAILABLE" xml:space="preserve"><value>Depo servisine ulaşılamadı. Yeniden deneyin.</value></data>
+  <data name="Barcode.Error.BARCODE_PIN_LOCKED" xml:space="preserve"><value>Çok sayıda yanlış denemeden sonra PIN bir süre kilitlendi.</value></data>
+  <data name="Barcode.Error.BARCODE_REASON_REQUIRED" xml:space="preserve"><value>10–500 karakterlik bir gerekçe yazın.</value></data>
+  <data name="Barcode.Error.BARCODE_RECORD_CODE_UNAVAILABLE" xml:space="preserve"><value>Şu anda cihaz numarası üretilemedi. Biraz sonra yeniden deneyin.</value></data>
+  <data name="Barcode.Error.BARCODE_SCAN_NOT_FOUND" xml:space="preserve"><value>Okutma bulunamadı.</value></data>
+  <data name="Barcode.Error.COMPANY_NOT_SELECTED" xml:space="preserve"><value>Önce bir şirket seçin.</value></data>
+  <data name="Barcode.Error.Conflict" xml:space="preserve"><value>Kayıt değişti. Yenileyip yeniden deneyin.</value></data>
+  <data name="Barcode.Error.Generic" xml:space="preserve"><value>Bir şeyler ters gitti. Yeniden deneyin.</value></data>
+  <data name="Barcode.Error.IDEMPOTENCY_KEY_REUSED" xml:space="preserve"><value>Bu istek farklı içerikle zaten gönderildi. Sayfayı yenileyip yeniden deneyin.</value></data>
+  <data name="Barcode.Error.INVALID_REQUEST" xml:space="preserve"><value>Bazı değerler geçerli değil. Kontrol edip yeniden deneyin.</value></data>
+  <data name="Barcode.Error.Invalid" xml:space="preserve"><value>İstek kabul edilemedi. Değerleri kontrol edin.</value></data>
+  <data name="Barcode.Error.LEGAL_ENTITY_MASTER_UNAVAILABLE" xml:space="preserve"><value>Şirket kaydı şu anda okunamadı. Biraz sonra yeniden deneyin.</value></data>
+  <data name="Barcode.Error.NoPermission" xml:space="preserve"><value>Bu işlem için yetkiniz yok.</value></data>
+  <data name="Barcode.Error.NotFound" xml:space="preserve"><value>Kayıt bulunamadı.</value></data>
+  <data name="Barcode.Error.ServiceUnavailable" xml:space="preserve"><value>Depo servisine ulaşılamadı.</value></data>
+  <data name="Barcode.Error.SessionExpired" xml:space="preserve"><value>Oturumunuz sona erdi. Yeniden giriş yapın.</value></data>
+  <data name="Barcode.Error.TooLarge" xml:space="preserve"><value>Dışa aktarılacak satır çok fazla. Süzgeçleri daraltın.</value></data>
+  <data name="Barcode.Error.UNKNOWN_LOCATION" xml:space="preserve"><value>Depo bu şirketin etkin bir deposu değil.</value></data>
+  <data name="Barcode.Error.VALIDATION_ERROR" xml:space="preserve"><value>İşaretli değerleri kontrol edip yeniden deneyin.</value></data>
+  <data name="Barcode.Saved.Settings" xml:space="preserve"><value>Ayarlar kaydedildi.</value></data>
+  <data name="BarcodeSettingsTitle" xml:space="preserve"><value>Barkod Ayarları</value></data>
+  <data name="CompanyLabel" xml:space="preserve"><value>Şirket</value></data>
+  <data name="CompanyPlaceholder" xml:space="preserve"><value>Şirket seçin</value></data>
+  <data name="CompanySelectHint" xml:space="preserve"><value>Ayarlarını görmek istediğiniz şirketi seçin.</value></data>
+  <data name="CompanyUnavailable" xml:space="preserve"><value>Şirketler şu anda yüklenemiyor.</value></data>
+  <data name="Field.lowBatteryPercent" xml:space="preserve"><value>Düşük pil eşiği (%)</value></data>
+  <data name="Field.pinLockMinutes" xml:space="preserve"><value>PIN kilit süresi (dakika)</value></data>
+  <data name="Field.pinMaxAttempts" xml:space="preserve"><value>Kilitten önceki yanlış PIN denemesi</value></data>
+  <data name="Field.pinValidityDays" xml:space="preserve"><value>PIN geçerlilik süresi (gün)</value></data>
+  <data name="Field.scanSessionMaxMinutes" xml:space="preserve"><value>Okutma oturumu süresi (dakika)</value></data>
+  <data name="Field.silentDeviceHours" xml:space="preserve"><value>Sessiz cihaz eşiği (saat)</value></data>
+  <data name="Hint.lowBatteryPercent" xml:space="preserve"><value>Bundan az pil bildiren cihaz “Düşük pil” olarak işaretlenir.</value></data>
+  <data name="Hint.pinLockMinutes" xml:space="preserve"><value>Kilitlenen PIN'in kilitli kalacağı süre.</value></data>
+  <data name="Hint.pinMaxAttempts" xml:space="preserve"><value>Bu kadar yanlış PIN'den sonra sorumlunun PIN'i kilitlenir.</value></data>
+  <data name="Hint.pinValidityDays" xml:space="preserve"><value>Sorumlu bu kadar gün sonra yeni bir PIN belirlemelidir.</value></data>
+  <data name="Hint.scanSessionMaxMinutes" xml:space="preserve"><value>Bir okutma, görevi onaylamak için bu süre boyunca geçerli kalır.</value></data>
+  <data name="Hint.silentDeviceHours" xml:space="preserve"><value>Bu süre boyunca görülmeyen cihaz “Sessiz” olarak işaretlenir.</value></data>
+  <data name="Loading" xml:space="preserve"><value>Yükleniyor…</value></data>
+  <data name="NeverUpdated" xml:space="preserve"><value>Bunlar varsayılan değerlerdir; henüz değişiklik yapılmadı.</value></data>
+  <data name="PageDescription" xml:space="preserve"><value>Şirketin cihaz sağlığı eşiklerini, sorumlu PIN'i kurallarını ve okutma oturumunun süresini ayarlayın.</value></data>
+  <data name="ReadOnlyNote" xml:space="preserve"><value>Bu ayarları görebilir ama değiştiremezsiniz.</value></data>
+  <data name="Retry" xml:space="preserve"><value>Yeniden Dene</value></data>
+  <data name="UpdatedAt" xml:space="preserve"><value>Son değişiklik: {0}</value></data>
+  <data name="ValidationRange" xml:space="preserve"><value>{0} ile {1} arasında bir tam sayı yazın.</value></data>
+</root>

@@ -1,0 +1,59 @@
+@using Diten.Web.Views.MasterData.BusinessPartners
+@using Microsoft.AspNetCore.Mvc.Localization
+@inject IHtmlLocalizer<BusinessPartnersIndex> Localizer
+@inject Diten.Web.Services.IPermissionSnapshot Perms
+@{
+    ViewData["Title"] = Localizer["BusinessPartnersTitle"].Value;
+    ViewData["PageCode"] = "BUSINESSPARTNERS";
+    Layout = "_LayoutTenantShell";
+}
+
+@*
+    MOD-0049-FU01 DL-2 (UAS-001) — nothing of the register is drawn without mdm.business-partners.read: no filter bar,
+    no heading, no skeleton, no button. BusinessPartnersController.Index answers 403 with this surface (never a
+    redirect). The snapshot OR the controller's own reader (PermissionClaims) admits, so this page never refuses someone
+    the controller let in. Display only — MDM's [HasPermission] decides.
+*@
+@if (!Perms.Has("mdm.business-partners.read") && !Diten.Web.Security.PermissionClaims.HasPermission(User, "mdm.business-partners.read"))
+{
+    <partial name="_AccessDenied" model="@Localizer["BusinessPartnersTitle"].Value" />
+    return;
+}
+
+@{
+    // Decided by the controller through PermissionClaims, the same gate the proxies use.
+    var canCreate = ViewData["CanCreate"] as bool? == true;
+    var canUpdate = ViewData["CanUpdate"] as bool? == true;
+    var canDeactivate = ViewData["CanDeactivate"] as bool? == true;
+    var canActivate = ViewData["CanActivate"] as bool? == true;
+    var canExport = ViewData["CanExport"] as bool? == true;
+}
+
+@* Contract marker: <partial name="_Filter" /> *@
+<partial name="~/Views/MasterData/BusinessPartners/_Filter.cshtml" />
+
+<div class="mb-3" id="businessPartnerRegister"
+     data-can-create="@canCreate.ToString().ToLowerInvariant()"
+     data-can-update="@canUpdate.ToString().ToLowerInvariant()"
+     data-can-deactivate="@canDeactivate.ToString().ToLowerInvariant()"
+     data-can-activate="@canActivate.ToString().ToLowerInvariant()"
+     data-can-export="@canExport.ToString().ToLowerInvariant()">
+    <h5 class="mb-0">@Localizer["BusinessPartnersTitle"]</h5>
+    <p class="mb-0 text-muted">@Localizer["PageDescription"]</p>
+</div>
+
+@* The deactivate / activate proxies validate this token; a cross-site POST cannot change a partner. *@
+<form id="businessPartnerToken" class="d-none" data-no-tracker>
+    @Html.AntiForgeryToken()
+</form>
+
+@* Contract markers rendered by _DataTable: list shell (server data) + shaped skeleton + data-dt-standard=v2 *@
+<partial name="~/Views/MasterData/BusinessPartners/_DataTable.cshtml" />
+
+@section Scripts {
+    @* Contract marker: <partial name="_IndexL10n" /> *@
+    <partial name="~/Views/MasterData/BusinessPartners/_IndexL10n.cshtml" />
+    <script src="~/assets/js/shared/diten-refusal.js" asp-append-version="true"></script>
+    <script src="~/assets/js/MasterData/BusinessPartners/index.l10n.js" asp-append-version="true"></script>
+    <script src="~/assets/js/MasterData/BusinessPartners/index.js" asp-append-version="true"></script>
+}

@@ -1,0 +1,43 @@
+@model Diten.Web.Models.MasterData.BusinessPartnerFormViewModel
+@using Diten.Web.Views.MasterData.BusinessPartners
+@using Microsoft.AspNetCore.Mvc.Localization
+@inject IHtmlLocalizer<BusinessPartnersIndex> Localizer
+@inject Diten.Web.Services.IPermissionSnapshot Perms
+@{
+    ViewData["Title"] = Localizer["FormTitleEdit"].Value;
+    ViewData["PageCode"] = "BUSINESSPARTNERS";
+    Layout = "_LayoutTenantShell";
+}
+
+@* UAS-001 — without mdm.business-partners.update only the access-denied surface is drawn (403, no redirect). *@
+@if (ViewData["AccessDenied"] as bool? == true
+     || (!Perms.Has("mdm.business-partners.update") && !Diten.Web.Security.PermissionClaims.HasPermission(User, "mdm.business-partners.update")))
+{
+    <partial name="_AccessDenied" model="@Localizer["BusinessPartnersTitle"].Value" />
+    return;
+}
+
+@* The partner could not be read (not there / another tenant's — the same sentence; or MDM unreachable). *@
+@if (ViewData["LoadError"] is string loadError)
+{
+    <div class="alert alert-danger" role="alert" id="businessPartnerLoadError">@loadError</div>
+    <a href="/MasterData/BusinessPartners" class="btn btn-label-secondary">@Localizer["Back"]</a>
+    return;
+}
+
+@* An inactive partner is read-only (Q-6): the sentence and the way to its details — no form. MDM answers 409 regardless. *@
+@if (Model.IsInactive)
+{
+    <div class="alert alert-warning" role="alert" id="businessPartnerInactive">@Localizer["Error.MDM_BP_INACTIVE"]</div>
+    <a href="/MasterData/BusinessPartners/Details/@Model.Partner.Id" class="btn btn-primary">@Localizer["OpenDetails"]</a>
+    return;
+}
+
+<partial name="~/Views/MasterData/BusinessPartners/_Form.cshtml" model="Model" />
+
+@section Scripts {
+    <partial name="~/Views/MasterData/BusinessPartners/_IndexL10n.cshtml" />
+    <script src="~/assets/js/shared/diten-refusal.js" asp-append-version="true"></script>
+    <script src="~/assets/js/MasterData/BusinessPartners/index.l10n.js" asp-append-version="true"></script>
+    <script src="~/assets/js/MasterData/BusinessPartners/form.js" asp-append-version="true"></script>
+}

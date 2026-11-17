@@ -1,0 +1,73 @@
+@using Diten.Web.Views.Warehouse.ScanEvents
+@using Microsoft.AspNetCore.Mvc.Localization
+@inject IHtmlLocalizer<ScanEventsIndex> Localizer
+@inject IHtmlLocalizer<Diten.Web.SharedResource> SharedLocalizer
+@*
+    QuickView: what was read (raw value, the parsed GTIN / lot / expiry / serial / SSCC, what it resolved to), the result, the bound task and —
+    pack §8.5 visibility — the event's override attempts (time, who tried, supervisor, result). Names and codes only: no id is drawn.
+*@
+<div class="offcanvas offcanvas-end backbone-preview-offcanvas" tabindex="-1" id="offcanvasDetailsPreview" aria-labelledby="offcanvasDetailsPreviewLabel">
+    <div class="offcanvas-header p-4">
+        <div class="d-flex align-items-center min-w-0">
+            <div class="backbone-preview-avatar d-flex align-items-center justify-content-center me-3 flex-shrink-0">
+                <i class="bx bx-barcode-reader fs-4" aria-hidden="true"></i>
+            </div>
+            <div class="min-w-0">
+                <h5 id="offcanvasDetailsPreviewLabel" class="offcanvas-title mb-0 text-truncate">-</h5>
+                <small id="oc-subtitle" class="text-muted d-block text-truncate">-</small>
+            </div>
+        </div>
+        <button type="button" class="btn-close text-reset wh-touch" data-bs-dismiss="offcanvas" aria-label="@SharedLocalizer["Cancel"]"></button>
+    </div>
+
+    <div class="offcanvas-body flex-grow-1 p-4 border-top">
+        <div id="oc-error" class="alert alert-danger d-none" role="alert"></div>
+        <div class="d-flex flex-column gap-4">
+            <section class="card backbone-preview-section p-4">
+                <h6 class="mb-3">@Localizer["SectionResult"]</h6>
+                <dl class="row g-3 mb-0">
+                    <dt class="col-5 text-muted fw-normal">@Localizer["ColOutcome"]</dt><dd class="col-7 mb-0" id="oc-outcome">-</dd>
+                    <dt class="col-5 text-muted fw-normal">@Localizer["ColReason"]</dt><dd class="col-7 mb-0" id="oc-reason">-</dd>
+                    <dt class="col-5 text-muted fw-normal">@Localizer["ColOverride"]</dt><dd class="col-7 mb-0" id="oc-override">-</dd>
+                    <dt class="col-5 text-muted fw-normal">@Localizer["ColManual"]</dt><dd class="col-7 mb-0 text-break" id="oc-manual">-</dd>
+                </dl>
+            </section>
+
+            <section class="card backbone-preview-section p-4">
+                <h6 class="mb-3">@Localizer["SectionRead"]</h6>
+                <dl class="row g-3 mb-0">
+                    <dt class="col-5 text-muted fw-normal">@Localizer["FieldRawValue"]</dt><dd class="col-7 mb-0 text-break font-monospace" id="oc-raw">-</dd>
+                    <dt class="col-5 text-muted fw-normal">@Localizer["FieldGtin"]</dt><dd class="col-7 mb-0" id="oc-gtin">-</dd>
+                    <dt class="col-5 text-muted fw-normal">@Localizer["FieldLot"]</dt><dd class="col-7 mb-0" id="oc-lot">-</dd>
+                    <dt class="col-5 text-muted fw-normal">@Localizer["FieldExpiry"]</dt><dd class="col-7 mb-0" id="oc-expiry">-</dd>
+                    <dt class="col-5 text-muted fw-normal">@Localizer["FieldSerial"]</dt><dd class="col-7 mb-0 text-break" id="oc-serial">-</dd>
+                    <dt class="col-5 text-muted fw-normal">@Localizer["FieldSscc"]</dt><dd class="col-7 mb-0" id="oc-sscc">-</dd>
+                    <dt class="col-5 text-muted fw-normal">@Localizer["FieldSku"]</dt><dd class="col-7 mb-0 text-break" id="oc-sku">-</dd>
+                    <dt class="col-5 text-muted fw-normal">@Localizer["FieldLocation"]</dt><dd class="col-7 mb-0" id="oc-location">-</dd>
+                </dl>
+            </section>
+
+            <section class="card backbone-preview-section p-4">
+                <h6 class="mb-3">@Localizer["SectionContext"]</h6>
+                <dl class="row g-3 mb-0">
+                    <dt class="col-5 text-muted fw-normal">@Localizer["ColTime"]</dt><dd class="col-7 mb-0" id="oc-time">-</dd>
+                    <dt class="col-5 text-muted fw-normal">@Localizer["ColUser"]</dt><dd class="col-7 mb-0" id="oc-user">-</dd>
+                    <dt class="col-5 text-muted fw-normal">@Localizer["ColDevice"]</dt><dd class="col-7 mb-0" id="oc-device">-</dd>
+                    <dt class="col-5 text-muted fw-normal">@Localizer["ColWarehouse"]</dt><dd class="col-7 mb-0" id="oc-warehouse">-</dd>
+                    <dt class="col-5 text-muted fw-normal">@Localizer["ColContext"]</dt><dd class="col-7 mb-0" id="oc-context">-</dd>
+                    <dt class="col-5 text-muted fw-normal">@Localizer["ColTask"]</dt><dd class="col-7 mb-0" id="oc-task">-</dd>
+                    <dt class="col-5 text-muted fw-normal">@Localizer["FieldSource"]</dt><dd class="col-7 mb-0" id="oc-source">-</dd>
+                </dl>
+            </section>
+
+            <section class="card backbone-preview-section p-4" id="oc-attempts-section">
+                <h6 class="mb-3">@Localizer["SectionAttempts"]</h6>
+                <div id="oc-attempts" class="d-flex flex-column gap-2"></div>
+            </section>
+        </div>
+    </div>
+
+    <div class="offcanvas-footer backbone-offcanvas-actions border-top p-4 d-flex justify-content-between gap-2 bg-white">
+        <button type="button" class="btn btn-label-secondary" data-bs-dismiss="offcanvas">@SharedLocalizer["Cancel"]</button>
+    </div>
+</div>

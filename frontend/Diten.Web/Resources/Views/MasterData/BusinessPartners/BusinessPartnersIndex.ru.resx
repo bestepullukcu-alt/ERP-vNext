@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Code" xml:space="preserve"><value>Код партнёра</value></data>
+  <data name="LegalName" xml:space="preserve"><value>Юридическое наименование</value></data>
+  <data name="ShortName" xml:space="preserve"><value>Краткое наименование</value></data>
+  <data name="CountryCode" xml:space="preserve"><value>Страна</value></data>
+  <data name="City" xml:space="preserve"><value>Город</value></data>
+  <data name="Roles" xml:space="preserve"><value>Роли</value></data>
+  <data name="Status" xml:space="preserve"><value>Статус</value></data>
+  <data name="UpdatedAt" xml:space="preserve"><value>Дата обновления</value></data>
+  <data name="Status_Active" xml:space="preserve"><value>Активен</value></data>
+  <data name="Status_Inactive" xml:space="preserve"><value>Неактивен</value></data>
+  <data name="Role_ThirdPartyLogistics" xml:space="preserve"><value>3PL-партнёр</value></data>
+  <data name="BusinessPartnersTitle" xml:space="preserve"><value>Деловые партнёры</value></data>
+  <data name="PageDescription" xml:space="preserve"><value>Единая основная запись внешних деловых партнёров — в этой версии 3PL-партнёров. Другие модули читают партнёров отсюда.</value></data>
+  <data name="DetailsTitle" xml:space="preserve"><value>Сведения о деловом партнёре</value></data>
+  <data name="FormTitleCreate" xml:space="preserve"><value>Новый деловой партнёр</value></data>
+  <data name="FormTitleEdit" xml:space="preserve"><value>Изменить делового партнёра</value></data>
+  <data name="AddNew" xml:space="preserve"><value>Новый партнёр</value></data>
+  <data name="Actions" xml:space="preserve"><value>Действия</value></data>
+  <data name="View" xml:space="preserve"><value>Просмотр</value></data>
+  <data name="Edit" xml:space="preserve"><value>Изменить</value></data>
+  <data name="Deactivate" xml:space="preserve"><value>Деактивировать</value></data>
+  <data name="Activate" xml:space="preserve"><value>Активировать</value></data>
+  <data name="Back" xml:space="preserve"><value>Назад</value></data>
+  <data name="Cancel" xml:space="preserve"><value>Отмена</value></data>
+  <data name="Save" xml:space="preserve"><value>Сохранить</value></data>
+  <data name="Apply" xml:space="preserve"><value>Применить</value></data>
+  <data name="Reset" xml:space="preserve"><value>Сбросить</value></data>
+  <data name="ShowAll" xml:space="preserve"><value>Показать все</value></data>
+  <data name="SelectPlaceholder" xml:space="preserve"><value>Выберите…</value></data>
+  <data name="OpenDetails" xml:space="preserve"><value>Открыть сведения</value></data>
+  <data name="Loading" xml:space="preserve"><value>Загрузка…</value></data>
+  <data name="EmptyState" xml:space="preserve"><value>Подходящих деловых партнёров нет.</value></data>
+  <data name="TaxNumber" xml:space="preserve"><value>Налоговый номер</value></data>
+  <data name="MaskedBadge" xml:space="preserve"><value>скрыт</value></data>
+  <data name="District" xml:space="preserve"><value>Район</value></data>
+  <data name="AddressLine" xml:space="preserve"><value>Строка адреса</value></data>
+  <data name="PostalCode" xml:space="preserve"><value>Почтовый индекс</value></data>
+  <data name="Contacts" xml:space="preserve"><value>Контактные лица</value></data>
+  <data name="ContactType" xml:space="preserve"><value>Тип контакта</value></data>
+  <data name="ContactName" xml:space="preserve"><value>Имя</value></data>
+  <data name="ContactEmail" xml:space="preserve"><value>Эл. почта</value></data>
+  <data name="ContactPhone" xml:space="preserve"><value>Телефон</value></data>
+  <data name="ContactType_Integration" xml:space="preserve"><value>Интеграция</value></data>
+  <data name="ContactType_Operations" xml:space="preserve"><value>Операции</value></data>
+  <data name="ContactType_Finance" xml:space="preserve"><value>Финансы</value></data>
+  <data name="ContactType_Other" xml:space="preserve"><value>Другое</value></data>
+  <data name="AddContact" xml:space="preserve"><value>Добавить контакт</value></data>
+  <data name="RemoveContact" xml:space="preserve"><value>Удалить контакт</value></data>
+  <data name="NoContacts" xml:space="preserve"><value>Контактные лица не добавлены.</value></data>
+  <data name="ContactsNote" xml:space="preserve"><value>Только рабочие контактные данные, не более 10 человек. Удалённый контакт стирается безвозвратно.</value></data>
+  <data name="ContactsLimit" xml:space="preserve"><value>У партнёра может быть не более 10 контактных лиц.</value></data>
+  <data name="ContactRule" xml:space="preserve"><value>Введите имя длиной от 2 до 120 символов и действительный адрес эл. почты или номер телефона.</value></data>
+  <data name="SectionIdentity" xml:space="preserve"><value>Идентификация</value></data>
+  <data name="SectionAddress" xml:space="preserve"><value>Адрес</value></data>
+  <data name="TabGeneral" xml:space="preserve"><value>Общее</value></data>
+  <data name="TabHistory" xml:space="preserve"><value>История</value></data>
+  <data name="CodeAutoNote" xml:space="preserve"><value>Код партнёра присваивается автоматически при сохранении и никогда не меняется.</value></data>
+  <data name="RolesReadOnlyNote" xml:space="preserve"><value>Роли назначаются при создании партнёра и здесь не изменяются. Чтобы прекратить использование партнёра, деактивируйте его.</value></data>
+  <data name="RoleAssignedAt" xml:space="preserve"><value>Дата назначения</value></data>
+  <data name="RoleOther" xml:space="preserve"><value>Другая роль</value></data>
+  <data name="StatusReason" xml:space="preserve"><value>Причина статуса</value></data>
+  <data name="StatusChangedAt" xml:space="preserve"><value>Дата изменения статуса</value></data>
+  <data name="Hint_LegalName" xml:space="preserve"><value>Введите юридическое наименование длиной от 2 до 200 символов.</value></data>
+  <data name="Hint_ShortName" xml:space="preserve"><value>Введите краткое наименование длиной от 2 до 60 символов.</value></data>
+  <data name="Hint_TaxNumber" xml:space="preserve"><value>Используйте не более 30 букв, цифр или дефисов.</value></data>
+  <data name="Hint_Country" xml:space="preserve"><value>Выберите страну.</value></data>
+  <data name="Hint_City" xml:space="preserve"><value>Введите город длиной не более 100 символов.</value></data>
+  <data name="Hint_PostalCode" xml:space="preserve"><value>Используйте не более 20 букв, цифр, пробелов или дефисов.</value></data>
+  <data name="Hint_Role" xml:space="preserve"><value>Выберите хотя бы одну роль.</value></data>
+  <data name="FormInvalid" xml:space="preserve"><value>Проверьте отмеченные поля.</value></data>
+  <data name="CountriesUnavailable" xml:space="preserve"><value>Не удалось загрузить список стран, поэтому партнёра нельзя сохранить. Обновите страницу, чтобы повторить попытку.</value></data>
+  <data name="DeactivateTitle" xml:space="preserve"><value>Деактивировать этого делового партнёра?</value></data>
+  <data name="DeactivateSubtext" xml:space="preserve"><value>Неактивный партнёр доступен только для чтения, и его нельзя выбрать для новых связей. Существующие связи не затрагиваются.</value></data>
+  <data name="ActivateTitle" xml:space="preserve"><value>Активировать этого делового партнёра?</value></data>
+  <data name="ActivateSubtext" xml:space="preserve"><value>Активного партнёра снова можно изменять и выбирать для новых связей.</value></data>
+  <data name="ReasonLabel" xml:space="preserve"><value>Причина</value></data>
+  <data name="ReasonLength" xml:space="preserve"><value>Введите причину длиной от 10 до 500 символов.</value></data>
+  <data name="Deactivated" xml:space="preserve"><value>Деловой партнёр деактивирован.</value></data>
+  <data name="Activated" xml:space="preserve"><value>Деловой партнёр активирован.</value></data>
+  <data name="HistoryWhen" xml:space="preserve"><value>Когда</value></data>
+  <data name="HistoryEvent" xml:space="preserve"><value>Событие</value></data>
+  <data name="HistoryActor" xml:space="preserve"><value>Кем</value></data>
+  <data name="HistoryChangedFields" xml:space="preserve"><value>Изменённые поля</value></data>
+  <data name="HistoryChange" xml:space="preserve"><value>Изменение</value></data>
+  <data name="HistoryReason" xml:space="preserve"><value>Причина</value></data>
+  <data name="HistoryEmpty" xml:space="preserve"><value>Записей истории пока нет.</value></data>
+  <data name="HistoryLoadFailed" xml:space="preserve"><value>Не удалось загрузить историю.</value></data>
+  <data name="Event_created" xml:space="preserve"><value>Создан</value></data>
+  <data name="Event_updated" xml:space="preserve"><value>Обновлён</value></data>
+  <data name="Event_deactivated" xml:space="preserve"><value>Деактивирован</value></data>
+  <data name="Event_activated" xml:space="preserve"><value>Активирован</value></data>
+  <data name="Refusal_Forbidden" xml:space="preserve"><value>У вас нет разрешения на это действие.</value></data>
+  <data name="Refusal_GatewayUnavailable" xml:space="preserve"><value>Не удалось связаться со службой. Повторите попытку чуть позже.</value></data>
+  <data name="Refusal_TenantIdNotAllowed" xml:space="preserve"><value>Запрос не принят: организация определяется вашим входом в систему и не может быть передана.</value></data>
+  <data name="Error.MDM_BP_NOT_FOUND" xml:space="preserve"><value>Деловой партнёр не найден.</value></data>
+  <data name="Error.MDM_BP_SHORT_NAME_DUPLICATE" xml:space="preserve"><value>Это краткое наименование уже используется другим деловым партнёром.</value></data>
+  <data name="Error.MDM_BP_TAX_NUMBER_DUPLICATE" xml:space="preserve"><value>Деловой партнёр с такой страной и налоговым номером уже существует.</value></data>
+  <data name="Error.MDM_BP_EXPECTED_VERSION_REQUIRED" xml:space="preserve"><value>Страница устарела. Обновите её и повторите попытку.</value></data>
+  <data name="Error.MDM_BP_VERSION_CONFLICT" xml:space="preserve"><value>Делового партнёра изменил другой пользователь. Обновите страницу, чтобы увидеть актуальные данные.</value></data>
+  <data name="Error.MDM_BP_INACTIVE" xml:space="preserve"><value>Неактивный деловой партнёр доступен только для чтения. Сначала активируйте его.</value></data>
+  <data name="Error.MDM_BP_ALREADY_ACTIVE" xml:space="preserve"><value>Деловой партнёр уже активен.</value></data>
+  <data name="Error.MDM_BP_ALREADY_INACTIVE" xml:space="preserve"><value>Деловой партнёр уже неактивен.</value></data>
+  <data name="Error.MDM_BP_REASON_REQUIRED" xml:space="preserve"><value>Требуется причина длиной от 10 до 500 символов.</value></data>
+  <data name="Error.MDM_BP_ROLE_UNKNOWN" xml:space="preserve"><value>Роль не определена.</value></data>
+  <data name="Error.MDM_BP_STATUS_UNKNOWN" xml:space="preserve"><value>Статус не определён.</value></data>
+  <data name="Error.MDM_BP_ROLES_REQUIRED" xml:space="preserve"><value>Выберите хотя бы одну роль; роли не должны повторяться.</value></data>
+  <data name="Error.MDM_BP_CONTACT_INVALID" xml:space="preserve"><value>Проверьте контактные лица: у каждого должно быть имя длиной от 2 до 120 символов и эл. почта или телефон; всего не более 10.</value></data>
+  <data name="Error.MDM_BP_RECORD_CODE_UNAVAILABLE" xml:space="preserve"><value>Не удалось связаться со службой кодов, поэтому деловой партнёр не создан. Повторите попытку чуть позже.</value></data>
+  <data name="Error.RECORD_CODE_PERMISSION_MISSING" xml:space="preserve"><value>У вас нет разрешения на получение кода для этого типа записи.</value></data>
+  <data name="Error.MDM_BP_VALIDATION_FAILED" xml:space="preserve"><value>Проверьте введённые значения.</value></data>
+  <data name="Error.EXPORT_TOO_LARGE" xml:space="preserve"><value>Экспорт превышает 50 000 строк. Сузьте фильтр и повторите попытку.</value></data>
+  <data name="Error.MDM_BP_STORE_UNAVAILABLE" xml:space="preserve"><value>Сейчас не удалось сохранить данные. Повторите попытку.</value></data>
+  <data name="Error.MDM_BP_UNEXPECTED_ERROR" xml:space="preserve"><value>Произошла непредвиденная ошибка.</value></data>
+</root>

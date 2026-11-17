@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, ...</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, ...</value></resheader>
+  <data name="Barcode.Action.SetPin" xml:space="preserve"><value>设置 PIN</value></data>
+  <data name="Barcode.Error.BARCODE_COMPANY_CODE_INVALID" xml:space="preserve"><value>公司代码无法用于设备编号。请让管理员更正公司记录。</value></data>
+  <data name="Barcode.Error.BARCODE_CONFLICT" xml:space="preserve"><value>记录已被他人更改。请刷新后重试。</value></data>
+  <data name="Barcode.Error.BARCODE_DEVICE_ALREADY_REGISTERED" xml:space="preserve"><value>此公司已注册具有该安装标识的设备。</value></data>
+  <data name="Barcode.Error.BARCODE_DEVICE_NAME_TAKEN" xml:space="preserve"><value>已有在用设备使用此名称。</value></data>
+  <data name="Barcode.Error.BARCODE_DEVICE_NOT_FOUND" xml:space="preserve"><value>未找到设备。</value></data>
+  <data name="Barcode.Error.BARCODE_INVALID_STATE" xml:space="preserve"><value>设备当前状态下无法执行此操作。</value></data>
+  <data name="Barcode.Error.BARCODE_INVENTORY_UNAVAILABLE" xml:space="preserve"><value>无法连接仓库服务。请重试。</value></data>
+  <data name="Barcode.Error.BARCODE_PIN_LOCKED" xml:space="preserve"><value>错误尝试次数过多，PIN 已暂时锁定。</value></data>
+  <data name="Barcode.Error.BARCODE_REASON_REQUIRED" xml:space="preserve"><value>请输入 10 至 500 个字符的原因。</value></data>
+  <data name="Barcode.Error.BARCODE_RECORD_CODE_UNAVAILABLE" xml:space="preserve"><value>目前无法生成设备编号。请稍后重试。</value></data>
+  <data name="Barcode.Error.BARCODE_SCAN_NOT_FOUND" xml:space="preserve"><value>未找到扫描记录。</value></data>
+  <data name="Barcode.Error.COMPANY_NOT_SELECTED" xml:space="preserve"><value>请先选择公司。</value></data>
+  <data name="Barcode.Error.Conflict" xml:space="preserve"><value>记录已更改。请刷新后重试。</value></data>
+  <data name="Barcode.Error.Generic" xml:space="preserve"><value>出了点问题。请重试。</value></data>
+  <data name="Barcode.Error.IDEMPOTENCY_KEY_REUSED" xml:space="preserve"><value>该请求已以不同内容发送过。请刷新页面后重试。</value></data>
+  <data name="Barcode.Error.INVALID_REQUEST" xml:space="preserve"><value>部分值无效。请检查后重试。</value></data>
+  <data name="Barcode.Error.Invalid" xml:space="preserve"><value>请求未被接受。请检查各项值。</value></data>
+  <data name="Barcode.Error.LEGAL_ENTITY_MASTER_UNAVAILABLE" xml:space="preserve"><value>目前无法读取公司记录。请稍后重试。</value></data>
+  <data name="Barcode.Error.NoPermission" xml:space="preserve"><value>您没有执行此操作的权限。</value></data>
+  <data name="Barcode.Error.NotFound" xml:space="preserve"><value>未找到记录。</value></data>
+  <data name="Barcode.Error.ServiceUnavailable" xml:space="preserve"><value>无法连接仓库服务。</value></data>
+  <data name="Barcode.Error.SessionExpired" xml:space="preserve"><value>会话已结束。请重新登录。</value></data>
+  <data name="Barcode.Error.TooLarge" xml:space="preserve"><value>要导出的行过多。请缩小筛选范围。</value></data>
+  <data name="Barcode.Error.UNKNOWN_LOCATION" xml:space="preserve"><value>该仓库不是此公司的启用仓库。</value></data>
+  <data name="Barcode.Error.VALIDATION_ERROR" xml:space="preserve"><value>请检查标出的值后重试。</value></data>
+  <data name="Barcode.Pin.Invalid" xml:space="preserve"><value>此 PIN 未被接受。请使用 4 至 8 位数字，且不能是重复数字或连续数字。</value></data>
+  <data name="Barcode.Saved.Pin" xml:space="preserve"><value>您的 PIN 已设置。</value></data>
+  <data name="CompanyLabel" xml:space="preserve"><value>公司</value></data>
+  <data name="CompanyPlaceholder" xml:space="preserve"><value>选择公司</value></data>
+  <data name="CompanySelectHint" xml:space="preserve"><value>选择您审批扫描的公司。</value></data>
+  <data name="CompanyUnavailable" xml:space="preserve"><value>目前无法加载公司。</value></data>
+  <data name="FieldPin" xml:space="preserve"><value>新 PIN</value></data>
+  <data name="FieldPinRepeat" xml:space="preserve"><value>再次输入新 PIN</value></data>
+  <data name="FormTitle" xml:space="preserve"><value>设置或更改 PIN</value></data>
+  <data name="Loading" xml:space="preserve"><value>正在加载…</value></data>
+  <data name="PageDescription" xml:space="preserve"><value>设置您自己的 PIN。在员工的设备上输入它，以批准需要主管确认的扫描。</value></data>
+  <data name="PinHint" xml:space="preserve"><value>4 至 8 位数字。不接受简单的 PIN — 重复同一数字（1111）或连续数字（1234）。</value></data>
+  <data name="PinPrivacy" xml:space="preserve"><value>请勿与任何人共享您的 PIN；例外审批会记在您的名下。</value></data>
+  <data name="Retry" xml:space="preserve"><value>重试</value></data>
+  <data name="StatusExpired" xml:space="preserve"><value>已过期 — 请设置新 PIN</value></data>
+  <data name="StatusExpiresAt" xml:space="preserve"><value>有效期至</value></data>
+  <data name="StatusLastLock" xml:space="preserve"><value>最近一次锁定：至 {0}</value></data>
+  <data name="StatusLockedUntil" xml:space="preserve"><value>因错误尝试过多，您的 PIN 已锁定至 {0}。</value></data>
+  <data name="StatusNone" xml:space="preserve"><value>您尚未在此公司设置 PIN。</value></data>
+  <data name="StatusSetAt" xml:space="preserve"><value>设置日期</value></data>
+  <data name="StatusState" xml:space="preserve"><value>状态</value></data>
+  <data name="StatusTitle" xml:space="preserve"><value>您的 PIN</value></data>
+  <data name="StatusValid" xml:space="preserve"><value>有效</value></data>
+  <data name="SupervisorPinTitle" xml:space="preserve"><value>主管 PIN</value></data>
+  <data name="ValidationPin" xml:space="preserve"><value>请输入 4 至 8 位数字。</value></data>
+  <data name="ValidationPinRepeat" xml:space="preserve"><value>两次输入的 PIN 不一致。</value></data>
+</root>

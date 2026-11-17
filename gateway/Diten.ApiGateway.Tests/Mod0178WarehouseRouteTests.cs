@@ -110,6 +110,9 @@ public sealed class Mod0178WarehouseRouteTests
         // MOD-0180 DL-2 (pack §5.1 X-14, XMC-001 Beste 2026-11-13; measured 103 at a01a96432): + 2 — WavesController +
         // POST /waves/{waveId}/release, GET /waves/{waveId}/tasks (105). Both GET / POST, served by the single
         // /api/warehouse/{everything} route; ocelot.json unchanged.
+        // MOD-0182 DL-2 (pack §5.1 X-12, XMC-001 Beste `ad1100158` + `222446efe`; measured 105 at 60379b0c1): + 1 —
+        // BarcodeScansController + GET /barcode/supervisor-pin (106). A GET, served by the single
+        // /api/warehouse/{everything} route; ocelot.json unchanged.
         // MOD-0179 DL-1 (pack §5.1 X-8, XMC-001 Beste 2026-11-14; measured 105 at 60379b0c1): + 17 —
         // ThirdPartyPartnersController: GET /third-party-logistics/partners, POST /third-party-logistics/partners,
         // GET /third-party-logistics/partners/{partnerId},
@@ -120,7 +123,8 @@ public sealed class Mod0178WarehouseRouteTests
         // ThirdPartyMappingsController: GET /third-party-logistics/mappings, POST /third-party-logistics/mappings,
         // POST /third-party-logistics/mappings/{mappingId}/update | /deactivate (4) (122). All GET / POST, every one served by
         // the single /api/warehouse/{everything} route; ocelot.json unchanged.
-        Assert.Equal(122, endpoints.Count);
+        // Both slices measured 105 at 60379b0c1 and landed side by side (CT tag 14i): 105 + 1 (MOD-0182 DL-2) + 17 (MOD-0179 DL-1) = 123.
+        Assert.Equal(123, endpoints.Count);
         Assert.All(endpoints, ep =>
         {
             var route = Assert.Single(Matching(ep.Path));

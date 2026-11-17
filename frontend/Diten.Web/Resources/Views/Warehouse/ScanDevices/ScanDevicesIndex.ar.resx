@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, ...</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, ...</value></resheader>
+  <data name="Actions" xml:space="preserve"><value>الإجراءات</value></data>
+  <data name="AddNewScanDevice" xml:space="preserve"><value>تسجيل جهاز</value></data>
+  <data name="AnyWarehouse" xml:space="preserve"><value>أي مستودع</value></data>
+  <data name="ApproveConfirm" xml:space="preserve"><value>هل توافق على الجهاز «{0}»؟ سيتمكن من إرسال عمليات المسح.</value></data>
+  <data name="AttemptBy" xml:space="preserve"><value>المحاول {0} · المشرف {1}</value></data>
+  <data name="Barcode.Action.Approve" xml:space="preserve"><value>موافقة</value></data>
+  <data name="Barcode.Action.Block" xml:space="preserve"><value>حظر</value></data>
+  <data name="Barcode.Action.Edit" xml:space="preserve"><value>تعديل</value></data>
+  <data name="Barcode.Action.Reactivate" xml:space="preserve"><value>إعادة التفعيل</value></data>
+  <data name="Barcode.Attempt.LockSet" xml:space="preserve"><value>تم تفعيل القفل</value></data>
+  <data name="Barcode.Attempt.Locked" xml:space="preserve"><value>محاولة أثناء القفل</value></data>
+  <data name="Barcode.Attempt.PinInvalid" xml:space="preserve"><value>رمز PIN خاطئ</value></data>
+  <data name="Barcode.DeviceStatus.Active" xml:space="preserve"><value>نشط</value></data>
+  <data name="Barcode.DeviceStatus.Blocked" xml:space="preserve"><value>محظور</value></data>
+  <data name="Barcode.DeviceStatus.Pending" xml:space="preserve"><value>بانتظار الموافقة</value></data>
+  <data name="Barcode.DeviceType.HandheldScanner" xml:space="preserve"><value>قارئ محمول</value></data>
+  <data name="Barcode.DeviceType.PhoneCamera" xml:space="preserve"><value>كاميرا الهاتف</value></data>
+  <data name="Barcode.DeviceType.RfidReader" xml:space="preserve"><value>قارئ RFID</value></data>
+  <data name="Barcode.Error.BARCODE_COMPANY_CODE_INVALID" xml:space="preserve"><value>لا يمكن استخدام رمز الشركة لأرقام الأجهزة. اطلب من المسؤول تصحيح سجل الشركة.</value></data>
+  <data name="Barcode.Error.BARCODE_CONFLICT" xml:space="preserve"><value>غيّر شخص آخر السجل. أعد التحميل وحاول مجددًا.</value></data>
+  <data name="Barcode.Error.BARCODE_DEVICE_ALREADY_REGISTERED" xml:space="preserve"><value>يوجد جهاز مسجّل بمعرّف التثبيت هذا في هذه الشركة.</value></data>
+  <data name="Barcode.Error.BARCODE_DEVICE_NAME_TAKEN" xml:space="preserve"><value>جهاز آخر قيد الاستخدام يحمل هذا الاسم.</value></data>
+  <data name="Barcode.Error.BARCODE_DEVICE_NOT_FOUND" xml:space="preserve"><value>لم يُعثر على الجهاز.</value></data>
+  <data name="Barcode.Error.BARCODE_INVALID_STATE" xml:space="preserve"><value>هذا الإجراء غير ممكن في حالة الجهاز الحالية.</value></data>
+  <data name="Barcode.Error.BARCODE_INVENTORY_UNAVAILABLE" xml:space="preserve"><value>تعذر الوصول إلى خدمة المستودع. حاول مجددًا.</value></data>
+  <data name="Barcode.Error.BARCODE_PIN_LOCKED" xml:space="preserve"><value>قُفل رمز PIN لفترة بعد محاولات خاطئة كثيرة.</value></data>
+  <data name="Barcode.Error.BARCODE_REASON_REQUIRED" xml:space="preserve"><value>اكتب سببًا من 10 إلى 500 حرف.</value></data>
+  <data name="Barcode.Error.BARCODE_RECORD_CODE_UNAVAILABLE" xml:space="preserve"><value>تعذر إصدار رقم جهاز الآن. حاول بعد قليل.</value></data>
+  <data name="Barcode.Error.BARCODE_SCAN_NOT_FOUND" xml:space="preserve"><value>لم يُعثر على عملية المسح.</value></data>
+  <data name="Barcode.Error.COMPANY_NOT_SELECTED" xml:space="preserve"><value>اختر شركة أولًا.</value></data>
+  <data name="Barcode.Error.Conflict" xml:space="preserve"><value>تغيّر السجل. أعد التحميل وحاول مجددًا.</value></data>
+  <data name="Barcode.Error.Generic" xml:space="preserve"><value>حدث خطأ ما. حاول مجددًا.</value></data>
+  <data name="Barcode.Error.IDEMPOTENCY_KEY_REUSED" xml:space="preserve"><value>أُرسل هذا الطلب من قبل بمحتوى مختلف. أعد تحميل الصفحة وحاول مجددًا.</value></data>
+  <data name="Barcode.Error.INVALID_REQUEST" xml:space="preserve"><value>بعض القيم غير صالحة. تحقق منها وحاول مجددًا.</value></data>
+  <data name="Barcode.Error.Invalid" xml:space="preserve"><value>تعذر قبول الطلب. تحقق من القيم.</value></data>
+  <data name="Barcode.Error.LEGAL_ENTITY_MASTER_UNAVAILABLE" xml:space="preserve"><value>تعذرت قراءة سجل الشركة الآن. حاول بعد قليل.</value></data>
+  <data name="Barcode.Error.NoPermission" xml:space="preserve"><value>ليست لديك صلاحية لهذا الإجراء.</value></data>
+  <data name="Barcode.Error.NotFound" xml:space="preserve"><value>لم يُعثر على السجل.</value></data>
+  <data name="Barcode.Error.ServiceUnavailable" xml:space="preserve"><value>تعذر الوصول إلى خدمة المستودع.</value></data>
+  <data name="Barcode.Error.SessionExpired" xml:space="preserve"><value>انتهت جلستك. سجّل الدخول مجددًا.</value></data>
+  <data name="Barcode.Error.TooLarge" xml:space="preserve"><value>عدد الصفوف المراد تصديرها كبير جدًا. ضيّق عوامل التصفية.</value></data>
+  <data name="Barcode.Error.UNKNOWN_LOCATION" xml:space="preserve"><value>المستودع ليس مستودعًا نشطًا لهذه الشركة.</value></data>
+  <data name="Barcode.Error.VALIDATION_ERROR" xml:space="preserve"><value>تحقق من القيم المميّزة وحاول مجددًا.</value></data>
+  <data name="Barcode.Health.lowBattery" xml:space="preserve"><value>بطارية منخفضة</value></data>
+  <data name="Barcode.Health.pinLock" xml:space="preserve"><value>قفل PIN</value></data>
+  <data name="Barcode.Health.silent" xml:space="preserve"><value>صامت</value></data>
+  <data name="Barcode.Pairing.NotReplayed" xml:space="preserve"><value>تم الحفظ. عُرض رمز الإقران مرة واحدة ولن يُعرض مجددًا؛ احظر الجهاز وأعد تفعيله للحصول على رمز جديد.</value></data>
+  <data name="Barcode.Platform.Android" xml:space="preserve"><value>Android</value></data>
+  <data name="Barcode.Platform.Other" xml:space="preserve"><value>أخرى</value></data>
+  <data name="Barcode.Platform.iOS" xml:space="preserve"><value>iOS</value></data>
+  <data name="Barcode.Saved.DeviceActivated" xml:space="preserve"><value>الجهاز نشط.</value></data>
+  <data name="Barcode.Saved.DeviceBlocked" xml:space="preserve"><value>تم حظر الجهاز.</value></data>
+  <data name="Barcode.Saved.DeviceCreated" xml:space="preserve"><value>تم تسجيل الجهاز وهو بانتظار الموافقة.</value></data>
+  <data name="Barcode.Saved.DeviceUpdated" xml:space="preserve"><value>تم حفظ الجهاز.</value></data>
+  <data name="BatteryValue" xml:space="preserve"><value>{0}٪</value></data>
+  <data name="BlockIntro" xml:space="preserve"><value>تُرفض عمليات المسح من الجهاز المحظور. اذكر سبب الحظر.</value></data>
+  <data name="BlockTitle" xml:space="preserve"><value>حظر «{0}»</value></data>
+  <data name="ColBattery" xml:space="preserve"><value>البطارية</value></data>
+  <data name="ColDevice" xml:space="preserve"><value>الجهاز</value></data>
+  <data name="ColHealth" xml:space="preserve"><value>الحالة الصحية</value></data>
+  <data name="ColLastSeen" xml:space="preserve"><value>آخر ظهور</value></data>
+  <data name="ColLastUser" xml:space="preserve"><value>آخر مستخدم</value></data>
+  <data name="ColNumber" xml:space="preserve"><value>الرقم</value></data>
+  <data name="ColStatus" xml:space="preserve"><value>الحالة</value></data>
+  <data name="ColType" xml:space="preserve"><value>النوع</value></data>
+  <data name="ColVersion" xml:space="preserve"><value>إصدار التطبيق</value></data>
+  <data name="ColWarehouse" xml:space="preserve"><value>المستودع</value></data>
+  <data name="CompanyLabel" xml:space="preserve"><value>الشركة</value></data>
+  <data name="CompanyPlaceholder" xml:space="preserve"><value>اختر شركة</value></data>
+  <data name="CompanySelectHint" xml:space="preserve"><value>اختر الشركة التي تريد إدارة أجهزتها.</value></data>
+  <data name="CompanyUnavailable" xml:space="preserve"><value>تعذر تحميل الشركات الآن.</value></data>
+  <data name="FieldBlockedAt" xml:space="preserve"><value>وقت الحظر</value></data>
+  <data name="FieldCreated" xml:space="preserve"><value>سجّله</value></data>
+  <data name="FieldInstallation" xml:space="preserve"><value>معرّف التثبيت</value></data>
+  <data name="FieldName" xml:space="preserve"><value>الاسم</value></data>
+  <data name="FieldNote" xml:space="preserve"><value>ملاحظة</value></data>
+  <data name="FieldPlatform" xml:space="preserve"><value>المنصة</value></data>
+  <data name="FieldReason" xml:space="preserve"><value>السبب</value></data>
+  <data name="FieldType" xml:space="preserve"><value>نوع الجهاز</value></data>
+  <data name="FieldWarehouse" xml:space="preserve"><value>المستودع</value></data>
+  <data name="FilterSearch" xml:space="preserve"><value>الاسم أو الرقم</value></data>
+  <data name="FilterType" xml:space="preserve"><value>نوع الجهاز</value></data>
+  <data name="FilterWarehouse" xml:space="preserve"><value>المستودع</value></data>
+  <data name="FormTitleCreate" xml:space="preserve"><value>تسجيل جهاز</value></data>
+  <data name="FormTitleEdit" xml:space="preserve"><value>تعديل الجهاز</value></data>
+  <data name="HealthOk" xml:space="preserve"><value>لا توجد تنبيهات.</value></data>
+  <data name="InstallationHint" xml:space="preserve"><value>يظهر في إعدادات تطبيق الجوال نصًا ورمز QR. من 8 إلى 100 حرف أو رقم أو نقطة أو شرطة أو نقطتين أو شرطة سفلية.</value></data>
+  <data name="Loading" xml:space="preserve"><value>جارٍ التحميل…</value></data>
+  <data name="NeverSeen" xml:space="preserve"><value>لم يظهر قط</value></data>
+  <data name="NoAttempts" xml:space="preserve"><value>لا توجد محاولات تجاوز فاشلة.</value></data>
+  <data name="NoResults" xml:space="preserve"><value>لا توجد نتائج</value></data>
+  <data name="PageDescription" xml:space="preserve"><value>سجّل ووافق على الهواتف والقارئات المستخدمة في المستودع، وراقب حالتها، واحظر الجهاز المفقود.</value></data>
+  <data name="Pairing.Code" xml:space="preserve"><value>رمز الإقران</value></data>
+  <data name="Pairing.Copied" xml:space="preserve"><value>تم نسخ الرمز.</value></data>
+  <data name="Pairing.Copy" xml:space="preserve"><value>نسخ</value></data>
+  <data name="Pairing.CopyFailed" xml:space="preserve"><value>تعذر نسخ الرمز. حدّده وانسخه يدويًا.</value></data>
+  <data name="Pairing.Expired" xml:space="preserve"><value>غير مقترن: انتهت صلاحية رمز الإقران. احظر الجهاز ثم أعد تفعيله للحصول على رمز جديد.</value></data>
+  <data name="Pairing.ExpiredNow" xml:space="preserve"><value>انتهت صلاحية الرمز. احظر الجهاز ثم أعد تفعيله للحصول على رمز جديد.</value></data>
+  <data name="Pairing.Hint" xml:space="preserve"><value>افتح تطبيق الجوال على الهاتف وامسح رمز QR هذا أو اكتب الرمز. عندها يستلم الهاتف مفتاحه الخاص.</value></data>
+  <data name="Pairing.Left" xml:space="preserve"><value>الوقت المتبقي: {0}:{1}</value></data>
+  <data name="Pairing.Once" xml:space="preserve"><value>يُعرض الرمز الآن فقط. عند إغلاق هذه اللوحة لن يُعرض مجددًا.</value></data>
+  <data name="Pairing.QrAlt" xml:space="preserve"><value>رمز QR للإقران</value></data>
+  <data name="Pairing.Title" xml:space="preserve"><value>إقران الهاتف</value></data>
+  <data name="Pairing.Waiting" xml:space="preserve"><value>بانتظار إقران الهاتف — الرمز صالح حتى {0}.</value></data>
+  <data name="PickerUnavailable" xml:space="preserve"><value>تعذر تحميل بعض الخيارات الآن.</value></data>
+  <data name="QuickView" xml:space="preserve"><value>عرض سريع</value></data>
+  <data name="ReactivateIntro" xml:space="preserve"><value>يتوقف المفتاح القديم عن العمل. يحصل الهاتف على مفتاح جديد بمسح رمز QR الذي سيظهر تاليًا خلال 10 دقائق.</value></data>
+  <data name="ReactivateTitle" xml:space="preserve"><value>إعادة تفعيل «{0}»</value></data>
+  <data name="ReasonHint" xml:space="preserve"><value>من 10 إلى 500 حرف. يُحفظ السبب في سجل الجهاز.</value></data>
+  <data name="Retry" xml:space="preserve"><value>أعد المحاولة</value></data>
+  <data name="ScanDevicesTitle" xml:space="preserve"><value>أجهزة المسح</value></data>
+  <data name="Searching" xml:space="preserve"><value>جارٍ البحث…</value></data>
+  <data name="SectionAttempts" xml:space="preserve"><value>محاولات التجاوز</value></data>
+  <data name="SectionBlock" xml:space="preserve"><value>سجل الحظر</value></data>
+  <data name="SectionDevice" xml:space="preserve"><value>الجهاز</value></data>
+  <data name="SectionHealth" xml:space="preserve"><value>الحالة والسلامة</value></data>
+  <data name="ValidationInstallation" xml:space="preserve"><value>اكتب معرّف التثبيت الظاهر في تطبيق الجوال (من 8 إلى 100 حرف).</value></data>
+  <data name="ValidationName" xml:space="preserve"><value>اكتب اسمًا من 2 إلى 80 حرفًا.</value></data>
+  <data name="ValidationReason" xml:space="preserve"><value>اكتب سببًا من 10 إلى 500 حرف.</value></data>
+  <data name="WarehouseHint" xml:space="preserve"><value>اتركه فارغًا ليتمكن الجهاز من المسح في كل مستودعات الشركة.</value></data>
+  <data name="WarehousePlaceholder" xml:space="preserve"><value>أي مستودع</value></data>
+</root>

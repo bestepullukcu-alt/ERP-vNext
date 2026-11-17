@@ -3,9 +3,14 @@
 @using Microsoft.AspNetCore.Mvc.Localization
 @inject IHtmlLocalizer<OutboundShipmentsIndex> Localizer
 @inject IHtmlLocalizer<Diten.Web.SharedResource> SharedLocalizer
+@inject Diten.Web.Services.IPermissionSnapshot Perms
 @{
     var isEdit = string.Equals(ViewData["FormMode"]?.ToString(), "edit", StringComparison.OrdinalIgnoreCase);
     var title = isEdit ? Localizer["FormTitleEdit"].Value : Localizer["FormTitleCreate"].Value;
+    // MOD-0178-FU01 DL-3 (pack §8.4, UAS-001): a CRM control is DRAWN only for a reader who holds CRM's own key — never disabled, never explained.
+    // The picker needs the lookup key; the delivery address list and "CRM'den yeniden al" need the ship-to key on top of it. The proxy asks again.
+    var canCrmLookup = Perms.Has(Diten.Web.Controllers.OutboundShipmentsController.CrmLookupPermission);
+    var canCrmShipTo = canCrmLookup && Perms.Has(Diten.Web.Controllers.OutboundShipmentsController.CrmShipToPermission);
 }
 @*
     MOD-0178 DL-6 — the Compact outbound form (pack §9: ≥ 12 fields → compact). Create: depo, Staging (only when the warehouse has several), sipariş
@@ -40,6 +45,16 @@
     <input type="hidden" asp-for="Id" />
 
     <div id="outbound-form-alert" class="alert alert-danger d-none" role="alert"></div>
+    @if (canCrmLookup || isEdit)
+    {
+        @* FU01 §8.4 "Kayıtta CRM hatası": a save with a CRM link that CRM could not confirm (503) offers the same save without the link *@
+        <div id="outbound-crm-save-failed" class="alert alert-warning d-none" role="alert">
+            <div class="d-flex flex-wrap align-items-center justify-content-between gap-2">
+                <span id="outbound-crm-save-failed-text"></span>
+                <button type="button" class="btn btn-warning wh-touch" id="btnSaveUnlinked">@Localizer["Customer.SaveUnlinked"]</button>
+            </div>
+        </div>
+    }
 
     <div class="row g-4">
         <div class="col-12 col-lg-8">
@@ -130,18 +145,71 @@
             <section class="card mb-4">
                 <div class="card-body p-4">
                     <h6 class="card-section-title mb-4"><i class="bx bx-user-pin"></i>@Localizer["SectionShipTo"]</h6>
+                    @*
+                        MOD-0178-FU01 DL-3 (pack §8.4): the recipient is typed by hand OR picked from CRM. The ship-to on the outbound is always the
+                        reader's own copy (editable — Q-3); the CRM account id and the chosen address id travel in hidden fields and are never drawn.
+                    *@
                     <div class="row g-3">
+                        @if (canCrmLookup)
+                        {
+                            <div class="col-12" id="customer-picker-block">
+                                <label for="CustomerPicker" class="form-label fw-medium">@Localizer["Customer.Picker"]</label>
+                                <select id="CustomerPicker" class="form-select" data-placeholder="@Localizer["Customer.PickerPlaceholder"]">
+                                    <option value=""></option>
+                                </select>
+                                <small class="text-muted">@Localizer["Customer.PickerHint"]</small>
+                            </div>
+                        }
+                        @if (canCrmLookup || isEdit)
+                        {
+                            @* the link of a chosen (or, on Edit, a saved) account: its badge and "Bağlantıyı kaldır" — removing calls no CRM *@
+                            <div class="col-12 d-none" id="customer-link">
+                                <input type="hidden" id="CustomerRef" />
+                                <input type="hidden" id="CustomerAddressId" />
+                                <span class="badge bg-label-primary"><i class="bx bx-link me-1" aria-hidden="true"></i>@Localizer["Customer.Badge"]</span>
+                                <small class="d-block text-muted mt-1" id="customer-link-hint"></small>
+                                <div class="d-flex flex-wrap gap-2 mt-2">
+                                    @if (canCrmShipTo && isEdit)
+                                    {
+                                        <button type="button" class="btn btn-label-primary wh-touch" id="btnCustomerRefetch"><i class="bx bx-refresh me-1" aria-hidden="true"></i>@Localizer["Customer.Refetch"]</button>
+                                    }
+                                    <button type="button" class="btn btn-label-secondary wh-touch" id="btnCustomerUnlink"><i class="bx bx-unlink me-1" aria-hidden="true"></i>@Localizer["Customer.Unlink"]</button>
+                                </div>
+                            </div>
+                            <div class="col-12 d-none" id="customer-alert-block">
+                                <div id="customer-alert" class="alert alert-warning mb-0" role="status"></div>
+                            </div>
+                        }
+                        @if (canCrmShipTo)
+                        {
+                            <div class="col-12 d-none" id="customer-address-block">
+                                <label for="CustomerAddress" class="form-label fw-medium">@Localizer["Customer.Address"]</label>
+                                <select id="CustomerAddress" class="form-select"></select>
+                            </div>
+                        }
                         <div class="col-12">
                             <label asp-for="ShipToName" class="form-label fw-medium">@Localizer["FieldShipToName"] <span class="text-danger">*</span></label>
                             <input asp-for="ShipToName" class="form-control" maxlength="200" autocomplete="off" required />
                         </div>
+                        @* the country is a Reference Data code picker for hand entry too (frozen Address.country is a code); Edit keeps an old free-text value as it is (F-11) *@
                         <div class="col-12 col-md-6 col-lg-12">
                             <label asp-for="ShipToCountry" class="form-label fw-medium">@Localizer["FieldCountry"] <span class="text-danger">*</span></label>
-                            <input asp-for="ShipToCountry" class="form-control" maxlength="200" autocomplete="off" required />
+                            <select asp-for="ShipToCountry" class="form-select" data-placeholder="@Localizer["FieldCountry"]" required>
+                                <option value=""></option>
+                            </select>
+                            <small class="text-warning d-none" id="ShipToCountryHint">@Localizer["Customer.CountriesUnavailable"]</small>
                         </div>
                         <div class="col-12 col-md-6 col-lg-12">
                             <label asp-for="ShipToCity" class="form-label fw-medium">@Localizer["FieldCity"]</label>
                             <input asp-for="ShipToCity" class="form-control" maxlength="200" autocomplete="off" />
+                            <input type="hidden" id="ShipToCityRef" />
+                            <small class="text-warning" id="ShipToCityHint"></small>
+                        </div>
+                        <div class="col-12 col-md-6 col-lg-12">
+                            <label asp-for="ShipToDistrict" class="form-label fw-medium">@Localizer["FieldDistrict"]</label>
+                            <input asp-for="ShipToDistrict" class="form-control" maxlength="200" autocomplete="off" />
+                            <input type="hidden" id="ShipToDistrictRef" />
+                            <small class="text-warning" id="ShipToDistrictHint"></small>
                         </div>
                         <div class="col-12">
                             <label asp-for="ShipToPostalCode" class="form-label fw-medium">@Localizer["FieldPostalCode"]</label>

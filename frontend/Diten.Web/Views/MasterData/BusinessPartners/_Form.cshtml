@@ -1,0 +1,226 @@
+@model Diten.Web.Models.MasterData.BusinessPartnerFormViewModel
+@using Diten.Web.Views.MasterData.BusinessPartners
+@using Diten.Web.Models.MasterData
+@using Microsoft.AspNetCore.Mvc.Localization
+@inject IHtmlLocalizer<BusinessPartnersIndex> Localizer
+@{
+    var isEdit = Model.IsEdit;
+    var partner = Model.Partner;
+    var title = isEdit ? Localizer["FormTitleEdit"].Value : Localizer["FormTitleCreate"].Value;
+    var backUrl = isEdit ? $"/MasterData/BusinessPartners/Details/{partner.Id}" : "/MasterData/BusinessPartners";
+}
+
+@*
+    MOD-0049-FU01 DL-2 — the Create / Edit form (10 fields: legal name, short name, tax number, country, city, district,
+    address line, postal code, roles, contacts). form.js sends it as JSON to the same-origin proxy with the anti-forgery
+    token below. There is NO code input: the code is given by the record-code service on create and never changes — on
+    edit it is shown as text. Roles are chosen on create only (C-5); the edit form has no role choice.
+*@
+<div class="d-flex align-items-center justify-content-between mb-3">
+    <div>
+        <h5 class="mb-0">@title</h5>
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb mb-0">
+                <li class="breadcrumb-item">
+                    <a href="/MasterData/BusinessPartners">@Localizer["BusinessPartnersTitle"]</a>
+                </li>
+                <li class="breadcrumb-item active text-primary">@title</li>
+            </ol>
+        </nav>
+    </div>
+    <div class="d-flex align-items-center gap-2">
+        <a href="@backUrl" class="btn btn-label-secondary">
+            @Localizer["Cancel"]
+        </a>
+        <button type="submit" form="businessPartnerForm" class="btn btn-primary" id="btnSaveBusinessPartner">
+            @Localizer["Save"]
+        </button>
+    </div>
+</div>
+
+<form id="businessPartnerForm" class="needs-validation" novalidate data-no-tracker
+      data-mode="@(isEdit ? "edit" : "create")"
+      data-id="@(isEdit ? partner.Id.ToString("D") : string.Empty)"
+      data-version="@(isEdit ? partner.Version.ToString(System.Globalization.CultureInfo.InvariantCulture) : string.Empty)">
+    @Html.AntiForgeryToken()
+
+    <div id="businessPartnerFormErrors" class="alert alert-danger d-none" role="alert"></div>
+
+    <div class="row g-4">
+        <div class="col-12 col-lg-8">
+            <section class="card mb-4">
+                <div class="card-body p-4">
+                    <h6 class="card-section-title mb-4"><i class="bx bx-id-card"></i>@Localizer["SectionIdentity"]</h6>
+                    <div class="row g-3">
+                        @if (isEdit)
+                        {
+                            <div class="col-12">
+                                <span class="form-label fw-medium d-block">@Localizer["Code"]</span>
+                                <span class="fw-medium text-heading" id="businessPartnerCodeText">@partner.Code</span>
+                            </div>
+                        }
+                        else
+                        {
+                            <div class="col-12">
+                                <p class="text-muted small mb-0"><i class="bx bx-info-circle me-1"></i>@Localizer["CodeAutoNote"]</p>
+                            </div>
+                        }
+                        <div class="col-12">
+                            <label for="bpLegalName" class="form-label fw-medium">@Localizer["LegalName"] <span class="text-danger">*</span></label>
+                            <div class="diten-field">
+                                <i class="bx bx-buildings diten-field-icon" aria-hidden="true"></i>
+                                <input id="bpLegalName" name="legalName" class="form-control" value="@partner.LegalName"
+                                       minlength="2" maxlength="200" required autocomplete="off" />
+                            </div>
+                            <div class="invalid-feedback d-block d-none" data-error-for="legalName">@Localizer["Hint_LegalName"]</div>
+                        </div>
+                        <div class="col-12 col-md-6">
+                            <label for="bpShortName" class="form-label fw-medium">@Localizer["ShortName"] <span class="text-danger">*</span></label>
+                            <div class="diten-field">
+                                <i class="bx bx-text diten-field-icon" aria-hidden="true"></i>
+                                <input id="bpShortName" name="shortName" class="form-control" value="@partner.ShortName"
+                                       minlength="2" maxlength="60" required autocomplete="off" />
+                            </div>
+                            <div class="invalid-feedback d-block d-none" data-error-for="shortName" data-hint="@Localizer["Hint_ShortName"].Value">@Localizer["Hint_ShortName"]</div>
+                        </div>
+                        <div class="col-12 col-md-6">
+                            <label for="bpTaxNumber" class="form-label fw-medium">@Localizer["TaxNumber"]</label>
+                            <div class="diten-field">
+                                <i class="bx bx-receipt diten-field-icon" aria-hidden="true"></i>
+                                <input id="bpTaxNumber" name="taxNumber" class="form-control" value="@partner.TaxNumber"
+                                       maxlength="30" pattern="[A-Za-z0-9\-]{1,30}" autocomplete="off" />
+                            </div>
+                            <div class="invalid-feedback d-block d-none" data-error-for="taxNumber" data-hint="@Localizer["Hint_TaxNumber"].Value">@Localizer["Hint_TaxNumber"]</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="card mb-4">
+                <div class="card-body p-4">
+                    <h6 class="card-section-title mb-4"><i class="bx bx-map"></i>@Localizer["SectionAddress"]</h6>
+                    <div class="row g-3">
+                        <div class="col-12 col-md-6">
+                            <label for="bpCountry" class="form-label fw-medium">@Localizer["CountryCode"] <span class="text-danger">*</span></label>
+                            <div class="diten-field">
+                                <i class="bx bx-globe diten-field-icon" aria-hidden="true"></i>
+                                @* The options come from the proxy (Platform's ISO list). There is no list in this page or in form.js. *@
+                                <select id="bpCountry" name="countryCode" class="select2 form-select" required
+                                        data-selected="@partner.Address.CountryCode">
+                                    <option value="">@Localizer["SelectPlaceholder"]</option>
+                                </select>
+                            </div>
+                            <div class="invalid-feedback d-block d-none" data-error-for="countryCode" data-hint="@Localizer["Hint_Country"].Value">@Localizer["Hint_Country"]</div>
+                        </div>
+                        <div class="col-12 col-md-6">
+                            <label for="bpCity" class="form-label fw-medium">@Localizer["City"] <span class="text-danger">*</span></label>
+                            <div class="diten-field">
+                                <i class="bx bx-building-house diten-field-icon" aria-hidden="true"></i>
+                                <input id="bpCity" name="city" class="form-control" value="@partner.Address.City" maxlength="100" required autocomplete="off" />
+                            </div>
+                            <div class="invalid-feedback d-block d-none" data-error-for="city">@Localizer["Hint_City"]</div>
+                        </div>
+                        <div class="col-12 col-md-6">
+                            <label for="bpDistrict" class="form-label fw-medium">@Localizer["District"]</label>
+                            <div class="diten-field">
+                                <i class="bx bx-map-pin diten-field-icon" aria-hidden="true"></i>
+                                <input id="bpDistrict" name="district" class="form-control" value="@partner.Address.District" maxlength="100" autocomplete="off" />
+                            </div>
+                        </div>
+                        <div class="col-12 col-md-6">
+                            <label for="bpPostalCode" class="form-label fw-medium">@Localizer["PostalCode"]</label>
+                            <div class="diten-field">
+                                <i class="bx bx-envelope diten-field-icon" aria-hidden="true"></i>
+                                <input id="bpPostalCode" name="postalCode" class="form-control" value="@partner.Address.PostalCode"
+                                       maxlength="20" pattern="[A-Za-z0-9 \-]{0,20}" autocomplete="off" />
+                            </div>
+                            <div class="invalid-feedback d-block d-none" data-error-for="postalCode">@Localizer["Hint_PostalCode"]</div>
+                        </div>
+                        <div class="col-12">
+                            <label for="bpAddressLine" class="form-label fw-medium">@Localizer["AddressLine"]</label>
+                            <div class="diten-field">
+                                <i class="bx bx-home diten-field-icon" aria-hidden="true"></i>
+                                <input id="bpAddressLine" name="addressLine" class="form-control" value="@partner.Address.AddressLine" maxlength="300" autocomplete="off" />
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="card mb-4">
+                <div class="card-body p-4">
+                    <div class="d-flex align-items-center justify-content-between mb-2">
+                        <h6 class="card-section-title mb-0"><i class="bx bx-group"></i>@Localizer["Contacts"]</h6>
+                        <button type="button" class="btn btn-sm btn-label-primary" id="btnAddContact">
+                            <i class="bx bx-plus me-1"></i>@Localizer["AddContact"]
+                        </button>
+                    </div>
+                    <p class="text-muted small">@Localizer["ContactsNote"]</p>
+                    <div class="invalid-feedback d-block d-none" data-error-for="contacts"></div>
+                    <div id="businessPartnerContacts" data-max="@BusinessPartnerVocabulary.MaxContacts"></div>
+                    <p class="text-muted small mb-0 d-none" id="businessPartnerNoContacts">@Localizer["NoContacts"]</p>
+                </div>
+            </section>
+        </div>
+
+        <div class="col-12 col-lg-4">
+            @if (!isEdit)
+            {
+                <section class="card mb-4">
+                    <div class="card-body p-4">
+                        <h6 class="card-section-title mb-4"><i class="bx bx-purchase-tag"></i>@Localizer["Roles"] <span class="text-danger">*</span></h6>
+                        @foreach (var role in BusinessPartnerVocabulary.Roles)
+                        {
+                            <div class="form-check mb-2">
+                                <input class="form-check-input" type="checkbox" name="roles" value="@role" id="bpRole_@role" checked />
+                                <label class="form-check-label" for="bpRole_@role">@Localizer[$"Role_{role}"]</label>
+                            </div>
+                        }
+                        <div class="invalid-feedback d-block d-none" data-error-for="roles">@Localizer["Hint_Role"]</div>
+                        <p class="text-muted small mb-0 mt-2">@Localizer["RolesReadOnlyNote"]</p>
+                    </div>
+                </section>
+            }
+        </div>
+    </div>
+</form>
+
+@* One contact row; form.js clones it. Words come from here (the resx), never from the script. *@
+<template id="businessPartnerContactTemplate">
+    <div class="row g-2 align-items-start border rounded p-2 mb-2" data-contact-row>
+        <input type="hidden" data-contact="contactId" />
+        <div class="col-12 col-md-3">
+            <label class="form-label small mb-1">@Localizer["ContactType"]</label>
+            <select class="form-select form-select-sm" data-contact="type" required>
+                @foreach (var type in BusinessPartnerVocabulary.ContactTypes)
+                {
+                    <option value="@type">@Localizer[$"ContactType_{type}"]</option>
+                }
+            </select>
+        </div>
+        <div class="col-12 col-md-3">
+            <label class="form-label small mb-1">@Localizer["ContactName"]</label>
+            <input class="form-control form-control-sm" data-contact="name" minlength="2" maxlength="120" required autocomplete="off" />
+        </div>
+        <div class="col-12 col-md-3">
+            <label class="form-label small mb-1">@Localizer["ContactEmail"]</label>
+            <input type="email" class="form-control form-control-sm" data-contact="email" maxlength="256" autocomplete="off" />
+        </div>
+        <div class="col-10 col-md-2">
+            <label class="form-label small mb-1">@Localizer["ContactPhone"]</label>
+            <input type="tel" class="form-control form-control-sm" data-contact="phone" maxlength="32" autocomplete="off" />
+        </div>
+        <div class="col-2 col-md-1 text-end">
+            <label class="form-label small mb-1 d-block">&nbsp;</label>
+            <button type="button" class="btn btn-sm btn-icon btn-label-danger" data-contact-remove
+                    title="@Localizer["RemoveContact"].Value" aria-label="@Localizer["RemoveContact"].Value">
+                <i class="bx bx-trash"></i>
+            </button>
+        </div>
+        <div class="col-12 invalid-feedback d-block d-none" data-contact-error>@Localizer["ContactRule"]</div>
+    </div>
+</template>
+
+<script id="businesspartner-contacts" type="application/json">
+    @Json.Serialize(partner.Contacts)
+</script>

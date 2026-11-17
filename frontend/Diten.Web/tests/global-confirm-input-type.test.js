@@ -48,6 +48,7 @@ const SHOW_INPUT_CALLERS = {
   "DocumentManagement/MasterRegister/details.js": { inputs: 1, typed: 0 },
   "DocumentManagement/TemplateMasters/index.js": { inputs: 1, typed: 0 },
   "MDM/ProductAbbreviationRegister/index.js": { inputs: 3, typed: 1 },
+  "MasterData/BusinessPartners/index.js": { inputs: 1, typed: 0 },
   "MasterDataManagement/GlobalProducts/index.js": { inputs: 2, typed: 1 },
   "MasterDataManagement/Gskus/index.js": { inputs: 1, typed: 1 },
   "MasterDataManagement/Items/index.js": { inputs: 1, typed: 1 },

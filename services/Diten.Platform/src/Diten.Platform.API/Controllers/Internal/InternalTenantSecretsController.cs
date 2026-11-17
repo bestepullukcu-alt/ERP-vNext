@@ -20,7 +20,7 @@ namespace Diten.Platform.API.Controllers.Internal;
 /// a person's permission is not this surface's identity (pack §14; emsal <c>InternalTrustedWorkflowConsumerController</c>).
 /// Authorisation is the consumer list fixed in code plus, on the writing endpoints, the delegated user's permission named
 /// in the consumer's entry (<see cref="TrustedSecretVaultConsumerRequestExecutor"/>). A person's token never passes.
-/// <para>No answer of this controller carries a value or an envelope. DL-2 adds <c>resolve</c>.</para>
+/// <para>No answer of this controller carries an envelope, and only one carries a value: 200 of <c>resolve</c> (DL-2).</para>
 /// </summary>
 [ApiController]
 [Authorize(AuthenticationSchemes = TrustedServiceTokenValidationExtensions.SecretVaultAuthenticationScheme)]
@@ -30,6 +30,10 @@ public sealed class InternalTenantSecretsController : CustomBaseController
     private static readonly HashSet<string> WriteMembers = new(StringComparer.Ordinal) { "legalEntityId", "scopeRef", "name", "value", "expiresAt" };
     private static readonly HashSet<string> RotateMembers = new(StringComparer.Ordinal) { "value", "expectedSecretVersion", "expiresAt", "previousValidForHours" };
     private static readonly HashSet<string> RevokeMembers = new(StringComparer.Ordinal) { "expectedSecretVersion", "reason" };
+    private static readonly HashSet<string> ResolveMembers = new(StringComparer.Ordinal) { "use" };
+
+    /// <summary>The resolve body is at most <c>{ "use": "Verify" }</c>.</summary>
+    public const int MaximumResolveBodyBytes = 1024;
 
     private readonly IMediator _mediator;
     private readonly TrustedSecretVaultConsumerRequestExecutor _executor;
@@ -140,6 +144,81 @@ public sealed class InternalTenantSecretsController : CustomBaseController
             cancellationToken,
             async (caller, token) => CreateActionResultInstance(await _mediator.Send(new GetTenantSecretMetadataQuery(caller, vaultRef), token)),
             Failure);
+
+    /// <summary>
+    /// DL-2 — the value. Service token only (the gate of the metadata read; a delegated user is not read here). The body is
+    /// optional: nothing, or <c>{ "use": "Use" | "Verify" }</c>. Every answer of this action says <c>Cache-Control: no-store</c>;
+    /// neither the request body nor the answer is logged. Not audited (Q-8) — counted, without the value or the reference.
+    /// </summary>
+    [HttpPost("{vaultRef}/resolve")]
+    public Task<IActionResult> Resolve(string vaultRef, CancellationToken cancellationToken)
+    {
+        Response.Headers.CacheControl = "no-store";
+        return _executor.ExecuteReadAsync(
+            HttpContext,
+            cancellationToken,
+            async (caller, token) =>
+            {
+                var use = await ReadUseAsync(token);
+                if (use is null)
+                {
+                    TenantSecretResolveMetrics.Record(caller.Consumer.ConsumerModule, TenantSecretResolveMetrics.ValidationFailed);
+                    return Invalid("The request body must be empty or a JSON object with the one optional member use (Use or Verify).");
+                }
+
+                return CreateActionResultInstance(await _mediator.Send(new ResolveTenantSecretQuery(caller, vaultRef, use.Value), token));
+            },
+            (statusCode, code, message) =>
+            {
+                TenantSecretResolveMetrics.Record(TenantSecretResolveMetrics.UnlistedOwnerModule, TenantSecretResolveMetrics.ConsumerNotAllowed);
+                return Failure(statusCode, code, message);
+            });
+    }
+
+    /// <summary>
+    /// The resolve body, read once and bounded: no body → <c>Use</c>; a JSON object whose only (optional) member is
+    /// <c>use</c> → that; anything else → null (400).
+    /// </summary>
+    private async Task<TenantSecretUse?> ReadUseAsync(CancellationToken cancellationToken)
+    {
+        var buffer = new byte[MaximumResolveBodyBytes + 1];
+        var length = 0;
+        while (length < buffer.Length)
+        {
+            var read = await Request.Body.ReadAsync(buffer.AsMemory(length), cancellationToken);
+            if (read == 0)
+            {
+                break;
+            }
+
+            length += read;
+        }
+
+        if (length == 0)
+        {
+            return TenantSecretUse.Use;
+        }
+
+        if (length > MaximumResolveBodyBytes || !TryParse(buffer.AsMemory(0, length), ResolveMembers, out var document, out _))
+        {
+            return null;
+        }
+
+        using (document)
+        {
+            if (!TryString(document!.RootElement, "use", out var use))
+            {
+                return null;
+            }
+
+            return use switch
+            {
+                null or nameof(TenantSecretUse.Use) => TenantSecretUse.Use,
+                nameof(TenantSecretUse.Verify) => TenantSecretUse.Verify,
+                _ => null
+            };
+        }
+    }
 
     /// <summary>Sends a command; a field-rule failure answers 400 in the envelope, with the rule messages (never a value).</summary>
     private async Task<IActionResult> SendAsync<T>(IRequest<Response<T>> command, CancellationToken cancellationToken)

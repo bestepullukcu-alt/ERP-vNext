@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, ...</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, ...</value></resheader>
+  <data name="Actions" xml:space="preserve"><value>Acciones</value></data>
+  <data name="AttemptBy" xml:space="preserve"><value>Intento de {0} · supervisor {1}</value></data>
+  <data name="AttemptLockedUntil" xml:space="preserve"><value>Bloqueado hasta {0}</value></data>
+  <data name="Barcode.Attempt.LockSet" xml:space="preserve"><value>Bloqueo activado</value></data>
+  <data name="Barcode.Attempt.Locked" xml:space="preserve"><value>Intento durante el bloqueo</value></data>
+  <data name="Barcode.Attempt.PinInvalid" xml:space="preserve"><value>PIN incorrecto</value></data>
+  <data name="Barcode.Context.Count" xml:space="preserve"><value>Recuento</value></data>
+  <data name="Barcode.Context.Pack" xml:space="preserve"><value>Embalaje</value></data>
+  <data name="Barcode.Context.Pick" xml:space="preserve"><value>Preparación</value></data>
+  <data name="Barcode.Context.Putaway" xml:space="preserve"><value>Ubicación de entrada</value></data>
+  <data name="Barcode.Context.Query" xml:space="preserve"><value>¿Qué es esto?</value></data>
+  <data name="Barcode.Error.BARCODE_COMPANY_CODE_INVALID" xml:space="preserve"><value>El código de la empresa no puede usarse para los números de dispositivo. Pida a su administrador que corrija el registro de la empresa.</value></data>
+  <data name="Barcode.Error.BARCODE_CONFLICT" xml:space="preserve"><value>Otra persona cambió el registro. Recargue e inténtelo de nuevo.</value></data>
+  <data name="Barcode.Error.BARCODE_DEVICE_ALREADY_REGISTERED" xml:space="preserve"><value>Ya hay un dispositivo registrado con este identificador de instalación en esta empresa.</value></data>
+  <data name="Barcode.Error.BARCODE_DEVICE_NAME_TAKEN" xml:space="preserve"><value>Otro dispositivo en uso ya tiene este nombre.</value></data>
+  <data name="Barcode.Error.BARCODE_DEVICE_NOT_FOUND" xml:space="preserve"><value>No se encontró el dispositivo.</value></data>
+  <data name="Barcode.Error.BARCODE_INVALID_STATE" xml:space="preserve"><value>Esta acción no es posible en el estado actual del dispositivo.</value></data>
+  <data name="Barcode.Error.BARCODE_INVENTORY_UNAVAILABLE" xml:space="preserve"><value>No se pudo acceder al servicio de almacén. Inténtelo de nuevo.</value></data>
+  <data name="Barcode.Error.BARCODE_PIN_LOCKED" xml:space="preserve"><value>El PIN queda bloqueado un tiempo tras demasiados intentos erróneos.</value></data>
+  <data name="Barcode.Error.BARCODE_REASON_REQUIRED" xml:space="preserve"><value>Escriba un motivo de 10 a 500 caracteres.</value></data>
+  <data name="Barcode.Error.BARCODE_RECORD_CODE_UNAVAILABLE" xml:space="preserve"><value>No se pudo emitir un número de dispositivo en este momento. Inténtelo de nuevo en breve.</value></data>
+  <data name="Barcode.Error.BARCODE_SCAN_NOT_FOUND" xml:space="preserve"><value>No se encontró la lectura.</value></data>
+  <data name="Barcode.Error.COMPANY_NOT_SELECTED" xml:space="preserve"><value>Seleccione primero una empresa.</value></data>
+  <data name="Barcode.Error.Conflict" xml:space="preserve"><value>El registro cambió. Recargue e inténtelo de nuevo.</value></data>
+  <data name="Barcode.Error.Generic" xml:space="preserve"><value>Algo salió mal. Inténtelo de nuevo.</value></data>
+  <data name="Barcode.Error.IDEMPOTENCY_KEY_REUSED" xml:space="preserve"><value>Esta solicitud ya se envió con otro contenido. Recargue la página e inténtelo de nuevo.</value></data>
+  <data name="Barcode.Error.INVALID_REQUEST" xml:space="preserve"><value>Algunos valores no son válidos. Revíselos e inténtelo de nuevo.</value></data>
+  <data name="Barcode.Error.Invalid" xml:space="preserve"><value>No se pudo aceptar la solicitud. Revise los valores.</value></data>
+  <data name="Barcode.Error.LEGAL_ENTITY_MASTER_UNAVAILABLE" xml:space="preserve"><value>No se pudo leer el registro de la empresa en este momento. Inténtelo de nuevo en breve.</value></data>
+  <data name="Barcode.Error.NoPermission" xml:space="preserve"><value>No tiene permiso para esta acción.</value></data>
+  <data name="Barcode.Error.NotFound" xml:space="preserve"><value>No se encontró el registro.</value></data>
+  <data name="Barcode.Error.ServiceUnavailable" xml:space="preserve"><value>No se pudo acceder al servicio de almacén.</value></data>
+  <data name="Barcode.Error.SessionExpired" xml:space="preserve"><value>Su sesión ha finalizado. Inicie sesión de nuevo.</value></data>
+  <data name="Barcode.Error.TooLarge" xml:space="preserve"><value>Hay demasiadas filas para exportar. Acote los filtros.</value></data>
+  <data name="Barcode.Error.UNKNOWN_LOCATION" xml:space="preserve"><value>El almacén no es un almacén activo de esta empresa.</value></data>
+  <data name="Barcode.Error.VALIDATION_ERROR" xml:space="preserve"><value>Revise los valores señalados e inténtelo de nuevo.</value></data>
+  <data name="Barcode.ManualReason.DamagedBarcode" xml:space="preserve"><value>Código de barras dañado</value></data>
+  <data name="Barcode.ManualReason.NoCameraPermission" xml:space="preserve"><value>Sin permiso de cámara</value></data>
+  <data name="Barcode.ManualReason.NoLabel" xml:space="preserve"><value>Sin etiqueta</value></data>
+  <data name="Barcode.ManualReason.Other" xml:space="preserve"><value>Otro</value></data>
+  <data name="Barcode.ManualReason.ScannerFault" xml:space="preserve"><value>Lector averiado</value></data>
+  <data name="Barcode.Outcome.Accepted" xml:space="preserve"><value>Aceptada</value></data>
+  <data name="Barcode.Outcome.Rejected" xml:space="preserve"><value>Rechazada</value></data>
+  <data name="Barcode.Outcome.Warning" xml:space="preserve"><value>Advertencia</value></data>
+  <data name="Barcode.Reason.CONTEXT_CLOSED" xml:space="preserve"><value>Tarea ya cerrada</value></data>
+  <data name="Barcode.Reason.DEVICE_BLOCKED" xml:space="preserve"><value>Dispositivo bloqueado</value></data>
+  <data name="Barcode.Reason.DEVICE_PENDING" xml:space="preserve"><value>Dispositivo pendiente de aprobación</value></data>
+  <data name="Barcode.Reason.DEVICE_WRONG_WAREHOUSE" xml:space="preserve"><value>El dispositivo pertenece a otro almacén</value></data>
+  <data name="Barcode.Reason.DIFFERENT_LOT" xml:space="preserve"><value>Lote diferente</value></data>
+  <data name="Barcode.Reason.LOT_DATA_MISMATCH" xml:space="preserve"><value>Los datos del lote no coinciden</value></data>
+  <data name="Barcode.Reason.LOT_EXPIRED" xml:space="preserve"><value>Lote caducado</value></data>
+  <data name="Barcode.Reason.LOT_RECALLED" xml:space="preserve"><value>Lote retirado</value></data>
+  <data name="Barcode.Reason.PRODUCT_NOT_VERIFIABLE" xml:space="preserve"><value>No se pudo verificar el producto</value></data>
+  <data name="Barcode.Reason.SERIAL_DUPLICATE" xml:space="preserve"><value>Serie ya leída</value></data>
+  <data name="Barcode.Reason.UNKNOWN_BARCODE" xml:space="preserve"><value>Código de barras desconocido</value></data>
+  <data name="Barcode.Reason.UNREADABLE" xml:space="preserve"><value>No se pudo leer el código de barras</value></data>
+  <data name="Barcode.Reason.WRONG_LOCATION" xml:space="preserve"><value>Ubicación incorrecta</value></data>
+  <data name="Barcode.Reason.WRONG_PRODUCT" xml:space="preserve"><value>Producto incorrecto</value></data>
+  <data name="Barcode.Source.Camera" xml:space="preserve"><value>Cámara</value></data>
+  <data name="Barcode.Source.Manual" xml:space="preserve"><value>Escrito a mano</value></data>
+  <data name="Barcode.Source.Rfid" xml:space="preserve"><value>Lector RFID</value></data>
+  <data name="Barcode.Source.Scanner" xml:space="preserve"><value>Lector</value></data>
+  <data name="Barcode.Step.Location" xml:space="preserve"><value>ubicación</value></data>
+  <data name="Barcode.Step.Lot" xml:space="preserve"><value>lote</value></data>
+  <data name="Barcode.Step.Package" xml:space="preserve"><value>bulto</value></data>
+  <data name="Barcode.Step.Product" xml:space="preserve"><value>producto</value></data>
+  <data name="Barcode.Step.Serial" xml:space="preserve"><value>n.º de serie</value></data>
+  <data name="Barcode.Task.Count" xml:space="preserve"><value>Hoja de recuento</value></data>
+  <data name="Barcode.Task.Pack" xml:space="preserve"><value>Tareas de preparación</value></data>
+  <data name="Barcode.Task.Pick" xml:space="preserve"><value>Tareas de preparación</value></data>
+  <data name="Barcode.Task.Putaway" xml:space="preserve"><value>Tareas de ubicación</value></data>
+  <data name="ColContext" xml:space="preserve"><value>Operación</value></data>
+  <data name="ColDevice" xml:space="preserve"><value>Dispositivo</value></data>
+  <data name="ColManual" xml:space="preserve"><value>Entrada manual</value></data>
+  <data name="ColOutcome" xml:space="preserve"><value>Resultado</value></data>
+  <data name="ColOverride" xml:space="preserve"><value>Excepción</value></data>
+  <data name="ColReason" xml:space="preserve"><value>Motivo</value></data>
+  <data name="ColTask" xml:space="preserve"><value>Tarea vinculada</value></data>
+  <data name="ColTime" xml:space="preserve"><value>Hora</value></data>
+  <data name="ColUser" xml:space="preserve"><value>Usuario</value></data>
+  <data name="ColValue" xml:space="preserve"><value>Valor leído</value></data>
+  <data name="ColWarehouse" xml:space="preserve"><value>Almacén</value></data>
+  <data name="CompanyLabel" xml:space="preserve"><value>Empresa</value></data>
+  <data name="CompanyPlaceholder" xml:space="preserve"><value>Seleccione una empresa</value></data>
+  <data name="CompanySelectHint" xml:space="preserve"><value>Seleccione la empresa cuyas lecturas desea ver.</value></data>
+  <data name="CompanyUnavailable" xml:space="preserve"><value>Las empresas no se pueden cargar en este momento.</value></data>
+  <data name="FieldExpiry" xml:space="preserve"><value>Caducidad</value></data>
+  <data name="FieldGtin" xml:space="preserve"><value>GTIN</value></data>
+  <data name="FieldLocation" xml:space="preserve"><value>Ubicación</value></data>
+  <data name="FieldLot" xml:space="preserve"><value>Lote</value></data>
+  <data name="FieldRawValue" xml:space="preserve"><value>Valor bruto</value></data>
+  <data name="FieldSerial" xml:space="preserve"><value>N.º de serie</value></data>
+  <data name="FieldSku" xml:space="preserve"><value>Producto</value></data>
+  <data name="FieldSource" xml:space="preserve"><value>Método de lectura</value></data>
+  <data name="FieldSscc" xml:space="preserve"><value>SSCC</value></data>
+  <data name="FilterContext" xml:space="preserve"><value>Operación</value></data>
+  <data name="FilterDevice" xml:space="preserve"><value>Dispositivo</value></data>
+  <data name="FilterFrom" xml:space="preserve"><value>Fecha desde</value></data>
+  <data name="FilterOutcome" xml:space="preserve"><value>Resultado</value></data>
+  <data name="FilterRangeHint" xml:space="preserve"><value>Como máximo 31 días; sin fechas, las últimas 24 horas.</value></data>
+  <data name="FilterTo" xml:space="preserve"><value>Fecha hasta</value></data>
+  <data name="FilterUser" xml:space="preserve"><value>Usuario</value></data>
+  <data name="FilterWarehouse" xml:space="preserve"><value>Almacén</value></data>
+  <data name="Kpi.ManualRate" xml:space="preserve"><value>Tasa de entrada manual</value></data>
+  <data name="Kpi.NoReject" xml:space="preserve"><value>Sin rechazos</value></data>
+  <data name="Kpi.PercentValue" xml:space="preserve"><value>{0} %</value></data>
+  <data name="Kpi.Range" xml:space="preserve"><value>{0} – {1}</value></data>
+  <data name="Kpi.RejectRate" xml:space="preserve"><value>Tasa de rechazo</value></data>
+  <data name="Kpi.Scans" xml:space="preserve"><value>Lecturas</value></data>
+  <data name="Kpi.TopReason" xml:space="preserve"><value>Motivo de rechazo más frecuente</value></data>
+  <data name="Kpi.Window" xml:space="preserve"><value>Últimas 24 horas</value></data>
+  <data name="Loading" xml:space="preserve"><value>Cargando…</value></data>
+  <data name="ManualBadge" xml:space="preserve"><value>manual</value></data>
+  <data name="NoAttempts" xml:space="preserve"><value>Ningún intento de excepción fallido.</value></data>
+  <data name="NoResults" xml:space="preserve"><value>Sin resultados</value></data>
+  <data name="NoTask" xml:space="preserve"><value>Sin tarea</value></data>
+  <data name="Overridden" xml:space="preserve"><value>Exceptuado — {0}</value></data>
+  <data name="PageDescription" xml:space="preserve"><value>Consulte cada lectura enviada desde los dispositivos del almacén: quién leyó qué, en qué dispositivo y si se aceptó.</value></data>
+  <data name="PickerUnavailable" xml:space="preserve"><value>Algunas opciones no se pueden cargar en este momento.</value></data>
+  <data name="QuickView" xml:space="preserve"><value>Vista Rápida</value></data>
+  <data name="Retry" xml:space="preserve"><value>Reintentar</value></data>
+  <data name="ScanEventsTitle" xml:space="preserve"><value>Eventos de escaneo</value></data>
+  <data name="Searching" xml:space="preserve"><value>Buscando…</value></data>
+  <data name="SectionAttempts" xml:space="preserve"><value>Intentos de excepción</value></data>
+  <data name="SectionContext" xml:space="preserve"><value>Dónde y cuándo</value></data>
+  <data name="SectionRead" xml:space="preserve"><value>Lo que se leyó</value></data>
+  <data name="SectionResult" xml:space="preserve"><value>Resultado</value></data>
+  <data name="UnknownWarehouse" xml:space="preserve"><value>Nombre del almacén no disponible</value></data>
+  <data name="WarehouseRequired" xml:space="preserve"><value>Elija un almacén en el filtro para ver sus lecturas.</value></data>
+</root>

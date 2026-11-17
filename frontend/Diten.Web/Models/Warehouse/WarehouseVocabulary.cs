@@ -111,7 +111,11 @@ public static class WarehouseVocabulary
          // WP-0178-E3-FIX-01: the Details dialogs are window.showConfirm now (their words come from the script), the preview names the chosen lot,
          // a Staging refusal points at its field
          "FieldReason", "ReasonHint", "ReleaseReasonsIntro", "Warehouse.Outbound.Action.Cancel.Confirm", "Warehouse.Outbound.Action.Release.Confirm",
-         "PreviewChosenLot", "StagingNotAllowed"];
+         "PreviewChosenLot", "StagingNotAllowed",
+         // MOD-0178-FU01 DL-3 (pack §8.4, §11): the recipient from CRM — picker, delivery address, country, link, save refusal, Q-12 warning
+         "FieldDistrict", "Customer.SearchFailed", "Customer.FilledFrom", "Customer.Linked", "Customer.SavedValueSuffix", "Customer.NameUnreadable",
+         "Customer.NotFound", "Customer.AddressFailed", "Customer.NoAddress", "Customer.AddressKind.primary", "Customer.AddressKind.delivery",
+         "Customer.AddressChangeConfirm", "Customer.AddressChangeApply", "Customer.NotActiveWarning", "Customer.Ok"];
 
     private static readonly string[] PackingPageWords =
         ["FormTitleCreate", "FormTitleEdit", "NotPicked", "PackedDone", "ValidationContents", "ValidationDimensions", "PackageContentLine", "PackageLeftHint",
@@ -149,6 +153,7 @@ public static class WarehouseVocabulary
         .. PackageStatuses.Select(s => "Warehouse.Package.Status." + s),
         .. WarehouseErrorMessages.AllKeys,
         .. WarehouseErrorMessages.S2Keys,
+        .. WarehouseErrorMessages.OutboundCustomerKeys,
         .. OutboundPageWords
     ];
 

@@ -159,7 +159,7 @@ public sealed class OutboundScenario
 
     /// <summary>A line of the scenario SKU.</summary>
     public Dictionary<string, object?> Line(decimal quantity, string? lotOverride = null, string? reason = null, string? orderLineId = null)
-        => Line(orderLineId ?? "SO-1/" + Guid.NewGuid().ToString("N")[..4], quantity, Item, P.Inventory.Level == SkuLevel.Item ? null : Sku, P.Inventory.Level,
+        => Line(orderLineId ?? "SO-1/" + Guid.NewGuid().ToString("N"), quantity, Item, P.Inventory.Level == SkuLevel.Item ? null : Sku, P.Inventory.Level,
             lotOverride, reason);
 
     public Dictionary<string, object?> Body(params Dictionary<string, object?>[] lines)

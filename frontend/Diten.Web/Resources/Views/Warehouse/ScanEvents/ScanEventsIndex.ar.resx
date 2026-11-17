@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, ...</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, ...</value></resheader>
+  <data name="Actions" xml:space="preserve"><value>الإجراءات</value></data>
+  <data name="AttemptBy" xml:space="preserve"><value>المحاول {0} · المشرف {1}</value></data>
+  <data name="AttemptLockedUntil" xml:space="preserve"><value>مقفل حتى {0}</value></data>
+  <data name="Barcode.Attempt.LockSet" xml:space="preserve"><value>تم تفعيل القفل</value></data>
+  <data name="Barcode.Attempt.Locked" xml:space="preserve"><value>محاولة أثناء القفل</value></data>
+  <data name="Barcode.Attempt.PinInvalid" xml:space="preserve"><value>رمز PIN خاطئ</value></data>
+  <data name="Barcode.Context.Count" xml:space="preserve"><value>الجرد</value></data>
+  <data name="Barcode.Context.Pack" xml:space="preserve"><value>التعبئة</value></data>
+  <data name="Barcode.Context.Pick" xml:space="preserve"><value>الالتقاط</value></data>
+  <data name="Barcode.Context.Putaway" xml:space="preserve"><value>التخزين</value></data>
+  <data name="Barcode.Context.Query" xml:space="preserve"><value>ما هذا؟</value></data>
+  <data name="Barcode.Error.BARCODE_COMPANY_CODE_INVALID" xml:space="preserve"><value>لا يمكن استخدام رمز الشركة لأرقام الأجهزة. اطلب من المسؤول تصحيح سجل الشركة.</value></data>
+  <data name="Barcode.Error.BARCODE_CONFLICT" xml:space="preserve"><value>غيّر شخص آخر السجل. أعد التحميل وحاول مجددًا.</value></data>
+  <data name="Barcode.Error.BARCODE_DEVICE_ALREADY_REGISTERED" xml:space="preserve"><value>يوجد جهاز مسجّل بمعرّف التثبيت هذا في هذه الشركة.</value></data>
+  <data name="Barcode.Error.BARCODE_DEVICE_NAME_TAKEN" xml:space="preserve"><value>جهاز آخر قيد الاستخدام يحمل هذا الاسم.</value></data>
+  <data name="Barcode.Error.BARCODE_DEVICE_NOT_FOUND" xml:space="preserve"><value>لم يُعثر على الجهاز.</value></data>
+  <data name="Barcode.Error.BARCODE_INVALID_STATE" xml:space="preserve"><value>هذا الإجراء غير ممكن في حالة الجهاز الحالية.</value></data>
+  <data name="Barcode.Error.BARCODE_INVENTORY_UNAVAILABLE" xml:space="preserve"><value>تعذر الوصول إلى خدمة المستودع. حاول مجددًا.</value></data>
+  <data name="Barcode.Error.BARCODE_PIN_LOCKED" xml:space="preserve"><value>قُفل رمز PIN لفترة بعد محاولات خاطئة كثيرة.</value></data>
+  <data name="Barcode.Error.BARCODE_REASON_REQUIRED" xml:space="preserve"><value>اكتب سببًا من 10 إلى 500 حرف.</value></data>
+  <data name="Barcode.Error.BARCODE_RECORD_CODE_UNAVAILABLE" xml:space="preserve"><value>تعذر إصدار رقم جهاز الآن. حاول بعد قليل.</value></data>
+  <data name="Barcode.Error.BARCODE_SCAN_NOT_FOUND" xml:space="preserve"><value>لم يُعثر على عملية المسح.</value></data>
+  <data name="Barcode.Error.COMPANY_NOT_SELECTED" xml:space="preserve"><value>اختر شركة أولًا.</value></data>
+  <data name="Barcode.Error.Conflict" xml:space="preserve"><value>تغيّر السجل. أعد التحميل وحاول مجددًا.</value></data>
+  <data name="Barcode.Error.Generic" xml:space="preserve"><value>حدث خطأ ما. حاول مجددًا.</value></data>
+  <data name="Barcode.Error.IDEMPOTENCY_KEY_REUSED" xml:space="preserve"><value>أُرسل هذا الطلب من قبل بمحتوى مختلف. أعد تحميل الصفحة وحاول مجددًا.</value></data>
+  <data name="Barcode.Error.INVALID_REQUEST" xml:space="preserve"><value>بعض القيم غير صالحة. تحقق منها وحاول مجددًا.</value></data>
+  <data name="Barcode.Error.Invalid" xml:space="preserve"><value>تعذر قبول الطلب. تحقق من القيم.</value></data>
+  <data name="Barcode.Error.LEGAL_ENTITY_MASTER_UNAVAILABLE" xml:space="preserve"><value>تعذرت قراءة سجل الشركة الآن. حاول بعد قليل.</value></data>
+  <data name="Barcode.Error.NoPermission" xml:space="preserve"><value>ليست لديك صلاحية لهذا الإجراء.</value></data>
+  <data name="Barcode.Error.NotFound" xml:space="preserve"><value>لم يُعثر على السجل.</value></data>
+  <data name="Barcode.Error.ServiceUnavailable" xml:space="preserve"><value>تعذر الوصول إلى خدمة المستودع.</value></data>
+  <data name="Barcode.Error.SessionExpired" xml:space="preserve"><value>انتهت جلستك. سجّل الدخول مجددًا.</value></data>
+  <data name="Barcode.Error.TooLarge" xml:space="preserve"><value>عدد الصفوف المراد تصديرها كبير جدًا. ضيّق عوامل التصفية.</value></data>
+  <data name="Barcode.Error.UNKNOWN_LOCATION" xml:space="preserve"><value>المستودع ليس مستودعًا نشطًا لهذه الشركة.</value></data>
+  <data name="Barcode.Error.VALIDATION_ERROR" xml:space="preserve"><value>تحقق من القيم المميّزة وحاول مجددًا.</value></data>
+  <data name="Barcode.ManualReason.DamagedBarcode" xml:space="preserve"><value>الباركود تالف</value></data>
+  <data name="Barcode.ManualReason.NoCameraPermission" xml:space="preserve"><value>لا يوجد إذن للكاميرا</value></data>
+  <data name="Barcode.ManualReason.NoLabel" xml:space="preserve"><value>لا يوجد ملصق</value></data>
+  <data name="Barcode.ManualReason.Other" xml:space="preserve"><value>أخرى</value></data>
+  <data name="Barcode.ManualReason.ScannerFault" xml:space="preserve"><value>القارئ معطّل</value></data>
+  <data name="Barcode.Outcome.Accepted" xml:space="preserve"><value>مقبول</value></data>
+  <data name="Barcode.Outcome.Rejected" xml:space="preserve"><value>مرفوض</value></data>
+  <data name="Barcode.Outcome.Warning" xml:space="preserve"><value>تحذير</value></data>
+  <data name="Barcode.Reason.CONTEXT_CLOSED" xml:space="preserve"><value>المهمة مغلقة</value></data>
+  <data name="Barcode.Reason.DEVICE_BLOCKED" xml:space="preserve"><value>الجهاز محظور</value></data>
+  <data name="Barcode.Reason.DEVICE_PENDING" xml:space="preserve"><value>الجهاز بانتظار الموافقة</value></data>
+  <data name="Barcode.Reason.DEVICE_WRONG_WAREHOUSE" xml:space="preserve"><value>الجهاز تابع لمستودع آخر</value></data>
+  <data name="Barcode.Reason.DIFFERENT_LOT" xml:space="preserve"><value>تشغيلة مختلفة</value></data>
+  <data name="Barcode.Reason.LOT_DATA_MISMATCH" xml:space="preserve"><value>بيانات التشغيلة غير متطابقة</value></data>
+  <data name="Barcode.Reason.LOT_EXPIRED" xml:space="preserve"><value>التشغيلة منتهية الصلاحية</value></data>
+  <data name="Barcode.Reason.LOT_RECALLED" xml:space="preserve"><value>التشغيلة مسحوبة</value></data>
+  <data name="Barcode.Reason.PRODUCT_NOT_VERIFIABLE" xml:space="preserve"><value>تعذر التحقق من المنتج</value></data>
+  <data name="Barcode.Reason.SERIAL_DUPLICATE" xml:space="preserve"><value>الرقم التسلسلي مُسح من قبل</value></data>
+  <data name="Barcode.Reason.UNKNOWN_BARCODE" xml:space="preserve"><value>باركود غير معروف</value></data>
+  <data name="Barcode.Reason.UNREADABLE" xml:space="preserve"><value>تعذرت قراءة الباركود</value></data>
+  <data name="Barcode.Reason.WRONG_LOCATION" xml:space="preserve"><value>موقع خاطئ</value></data>
+  <data name="Barcode.Reason.WRONG_PRODUCT" xml:space="preserve"><value>منتج خاطئ</value></data>
+  <data name="Barcode.Source.Camera" xml:space="preserve"><value>الكاميرا</value></data>
+  <data name="Barcode.Source.Manual" xml:space="preserve"><value>أُدخل يدويًا</value></data>
+  <data name="Barcode.Source.Rfid" xml:space="preserve"><value>قارئ RFID</value></data>
+  <data name="Barcode.Source.Scanner" xml:space="preserve"><value>قارئ</value></data>
+  <data name="Barcode.Step.Location" xml:space="preserve"><value>الموقع</value></data>
+  <data name="Barcode.Step.Lot" xml:space="preserve"><value>التشغيلة</value></data>
+  <data name="Barcode.Step.Package" xml:space="preserve"><value>الطرد</value></data>
+  <data name="Barcode.Step.Product" xml:space="preserve"><value>المنتج</value></data>
+  <data name="Barcode.Step.Serial" xml:space="preserve"><value>الرقم التسلسلي</value></data>
+  <data name="Barcode.Task.Count" xml:space="preserve"><value>ورقة الجرد</value></data>
+  <data name="Barcode.Task.Pack" xml:space="preserve"><value>مهام الالتقاط</value></data>
+  <data name="Barcode.Task.Pick" xml:space="preserve"><value>مهام الالتقاط</value></data>
+  <data name="Barcode.Task.Putaway" xml:space="preserve"><value>مهام التخزين</value></data>
+  <data name="ColContext" xml:space="preserve"><value>نوع العملية</value></data>
+  <data name="ColDevice" xml:space="preserve"><value>الجهاز</value></data>
+  <data name="ColManual" xml:space="preserve"><value>إدخال يدوي</value></data>
+  <data name="ColOutcome" xml:space="preserve"><value>النتيجة</value></data>
+  <data name="ColOverride" xml:space="preserve"><value>التجاوز</value></data>
+  <data name="ColReason" xml:space="preserve"><value>السبب</value></data>
+  <data name="ColTask" xml:space="preserve"><value>المهمة المرتبطة</value></data>
+  <data name="ColTime" xml:space="preserve"><value>الوقت</value></data>
+  <data name="ColUser" xml:space="preserve"><value>المستخدم</value></data>
+  <data name="ColValue" xml:space="preserve"><value>القيمة الممسوحة</value></data>
+  <data name="ColWarehouse" xml:space="preserve"><value>المستودع</value></data>
+  <data name="CompanyLabel" xml:space="preserve"><value>الشركة</value></data>
+  <data name="CompanyPlaceholder" xml:space="preserve"><value>اختر شركة</value></data>
+  <data name="CompanySelectHint" xml:space="preserve"><value>اختر الشركة التي تريد عرض عمليات مسحها.</value></data>
+  <data name="CompanyUnavailable" xml:space="preserve"><value>تعذر تحميل الشركات الآن.</value></data>
+  <data name="FieldExpiry" xml:space="preserve"><value>تاريخ الانتهاء</value></data>
+  <data name="FieldGtin" xml:space="preserve"><value>GTIN</value></data>
+  <data name="FieldLocation" xml:space="preserve"><value>موقع التخزين</value></data>
+  <data name="FieldLot" xml:space="preserve"><value>رقم التشغيلة</value></data>
+  <data name="FieldRawValue" xml:space="preserve"><value>القيمة الخام</value></data>
+  <data name="FieldSerial" xml:space="preserve"><value>الرقم التسلسلي</value></data>
+  <data name="FieldSku" xml:space="preserve"><value>المنتج</value></data>
+  <data name="FieldSource" xml:space="preserve"><value>طريقة القراءة</value></data>
+  <data name="FieldSscc" xml:space="preserve"><value>SSCC</value></data>
+  <data name="FilterContext" xml:space="preserve"><value>نوع العملية</value></data>
+  <data name="FilterDevice" xml:space="preserve"><value>الجهاز</value></data>
+  <data name="FilterFrom" xml:space="preserve"><value>من تاريخ</value></data>
+  <data name="FilterOutcome" xml:space="preserve"><value>النتيجة</value></data>
+  <data name="FilterRangeHint" xml:space="preserve"><value>31 يومًا كحد أقصى؛ وبدون تواريخ آخر 24 ساعة.</value></data>
+  <data name="FilterTo" xml:space="preserve"><value>إلى تاريخ</value></data>
+  <data name="FilterUser" xml:space="preserve"><value>المستخدم</value></data>
+  <data name="FilterWarehouse" xml:space="preserve"><value>المستودع</value></data>
+  <data name="Kpi.ManualRate" xml:space="preserve"><value>نسبة الإدخال اليدوي</value></data>
+  <data name="Kpi.NoReject" xml:space="preserve"><value>لا يوجد رفض</value></data>
+  <data name="Kpi.PercentValue" xml:space="preserve"><value>{0}٪</value></data>
+  <data name="Kpi.Range" xml:space="preserve"><value>{0} – {1}</value></data>
+  <data name="Kpi.RejectRate" xml:space="preserve"><value>نسبة الرفض</value></data>
+  <data name="Kpi.Scans" xml:space="preserve"><value>عمليات المسح</value></data>
+  <data name="Kpi.TopReason" xml:space="preserve"><value>أكثر أسباب الرفض تكرارًا</value></data>
+  <data name="Kpi.Window" xml:space="preserve"><value>آخر 24 ساعة</value></data>
+  <data name="Loading" xml:space="preserve"><value>جارٍ التحميل…</value></data>
+  <data name="ManualBadge" xml:space="preserve"><value>يدوي</value></data>
+  <data name="NoAttempts" xml:space="preserve"><value>لا توجد محاولات تجاوز فاشلة.</value></data>
+  <data name="NoResults" xml:space="preserve"><value>لا توجد نتائج</value></data>
+  <data name="NoTask" xml:space="preserve"><value>لا توجد مهمة</value></data>
+  <data name="Overridden" xml:space="preserve"><value>تم التجاوز — {0}</value></data>
+  <data name="PageDescription" xml:space="preserve"><value>اعرض كل عملية مسح مرسلة من أجهزة المستودع: من مسح ماذا، وعلى أي جهاز، وهل قُبلت.</value></data>
+  <data name="PickerUnavailable" xml:space="preserve"><value>تعذر تحميل بعض الخيارات الآن.</value></data>
+  <data name="QuickView" xml:space="preserve"><value>عرض سريع</value></data>
+  <data name="Retry" xml:space="preserve"><value>أعد المحاولة</value></data>
+  <data name="ScanEventsTitle" xml:space="preserve"><value>أحداث المسح</value></data>
+  <data name="Searching" xml:space="preserve"><value>جارٍ البحث…</value></data>
+  <data name="SectionAttempts" xml:space="preserve"><value>محاولات التجاوز</value></data>
+  <data name="SectionContext" xml:space="preserve"><value>أين ومتى</value></data>
+  <data name="SectionRead" xml:space="preserve"><value>ما تم مسحه</value></data>
+  <data name="SectionResult" xml:space="preserve"><value>النتيجة</value></data>
+  <data name="UnknownWarehouse" xml:space="preserve"><value>اسم المستودع غير متاح</value></data>
+  <data name="WarehouseRequired" xml:space="preserve"><value>اختر مستودعًا من عامل التصفية لعرض عمليات مسحه.</value></data>
+</root>

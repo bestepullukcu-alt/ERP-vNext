@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, ...</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, ...</value></resheader>
+  <data name="Actions" xml:space="preserve"><value>操作</value></data>
+  <data name="AttemptBy" xml:space="preserve"><value>尝试人 {0} · 主管 {1}</value></data>
+  <data name="AttemptLockedUntil" xml:space="preserve"><value>锁定至 {0}</value></data>
+  <data name="Barcode.Attempt.LockSet" xml:space="preserve"><value>已锁定</value></data>
+  <data name="Barcode.Attempt.Locked" xml:space="preserve"><value>锁定期间尝试</value></data>
+  <data name="Barcode.Attempt.PinInvalid" xml:space="preserve"><value>PIN 错误</value></data>
+  <data name="Barcode.Context.Count" xml:space="preserve"><value>盘点</value></data>
+  <data name="Barcode.Context.Pack" xml:space="preserve"><value>包装</value></data>
+  <data name="Barcode.Context.Pick" xml:space="preserve"><value>拣货</value></data>
+  <data name="Barcode.Context.Putaway" xml:space="preserve"><value>上架</value></data>
+  <data name="Barcode.Context.Query" xml:space="preserve"><value>这是什么？</value></data>
+  <data name="Barcode.Error.BARCODE_COMPANY_CODE_INVALID" xml:space="preserve"><value>公司代码无法用于设备编号。请让管理员更正公司记录。</value></data>
+  <data name="Barcode.Error.BARCODE_CONFLICT" xml:space="preserve"><value>记录已被他人更改。请刷新后重试。</value></data>
+  <data name="Barcode.Error.BARCODE_DEVICE_ALREADY_REGISTERED" xml:space="preserve"><value>此公司已注册具有该安装标识的设备。</value></data>
+  <data name="Barcode.Error.BARCODE_DEVICE_NAME_TAKEN" xml:space="preserve"><value>已有在用设备使用此名称。</value></data>
+  <data name="Barcode.Error.BARCODE_DEVICE_NOT_FOUND" xml:space="preserve"><value>未找到设备。</value></data>
+  <data name="Barcode.Error.BARCODE_INVALID_STATE" xml:space="preserve"><value>设备当前状态下无法执行此操作。</value></data>
+  <data name="Barcode.Error.BARCODE_INVENTORY_UNAVAILABLE" xml:space="preserve"><value>无法连接仓库服务。请重试。</value></data>
+  <data name="Barcode.Error.BARCODE_PIN_LOCKED" xml:space="preserve"><value>错误尝试次数过多，PIN 已暂时锁定。</value></data>
+  <data name="Barcode.Error.BARCODE_REASON_REQUIRED" xml:space="preserve"><value>请输入 10 至 500 个字符的原因。</value></data>
+  <data name="Barcode.Error.BARCODE_RECORD_CODE_UNAVAILABLE" xml:space="preserve"><value>目前无法生成设备编号。请稍后重试。</value></data>
+  <data name="Barcode.Error.BARCODE_SCAN_NOT_FOUND" xml:space="preserve"><value>未找到扫描记录。</value></data>
+  <data name="Barcode.Error.COMPANY_NOT_SELECTED" xml:space="preserve"><value>请先选择公司。</value></data>
+  <data name="Barcode.Error.Conflict" xml:space="preserve"><value>记录已更改。请刷新后重试。</value></data>
+  <data name="Barcode.Error.Generic" xml:space="preserve"><value>出了点问题。请重试。</value></data>
+  <data name="Barcode.Error.IDEMPOTENCY_KEY_REUSED" xml:space="preserve"><value>该请求已以不同内容发送过。请刷新页面后重试。</value></data>
+  <data name="Barcode.Error.INVALID_REQUEST" xml:space="preserve"><value>部分值无效。请检查后重试。</value></data>
+  <data name="Barcode.Error.Invalid" xml:space="preserve"><value>请求未被接受。请检查各项值。</value></data>
+  <data name="Barcode.Error.LEGAL_ENTITY_MASTER_UNAVAILABLE" xml:space="preserve"><value>目前无法读取公司记录。请稍后重试。</value></data>
+  <data name="Barcode.Error.NoPermission" xml:space="preserve"><value>您没有执行此操作的权限。</value></data>
+  <data name="Barcode.Error.NotFound" xml:space="preserve"><value>未找到记录。</value></data>
+  <data name="Barcode.Error.ServiceUnavailable" xml:space="preserve"><value>无法连接仓库服务。</value></data>
+  <data name="Barcode.Error.SessionExpired" xml:space="preserve"><value>会话已结束。请重新登录。</value></data>
+  <data name="Barcode.Error.TooLarge" xml:space="preserve"><value>要导出的行过多。请缩小筛选范围。</value></data>
+  <data name="Barcode.Error.UNKNOWN_LOCATION" xml:space="preserve"><value>该仓库不是此公司的启用仓库。</value></data>
+  <data name="Barcode.Error.VALIDATION_ERROR" xml:space="preserve"><value>请检查标出的值后重试。</value></data>
+  <data name="Barcode.ManualReason.DamagedBarcode" xml:space="preserve"><value>条码损坏</value></data>
+  <data name="Barcode.ManualReason.NoCameraPermission" xml:space="preserve"><value>无摄像头权限</value></data>
+  <data name="Barcode.ManualReason.NoLabel" xml:space="preserve"><value>无标签</value></data>
+  <data name="Barcode.ManualReason.Other" xml:space="preserve"><value>其他</value></data>
+  <data name="Barcode.ManualReason.ScannerFault" xml:space="preserve"><value>扫描枪故障</value></data>
+  <data name="Barcode.Outcome.Accepted" xml:space="preserve"><value>已接受</value></data>
+  <data name="Barcode.Outcome.Rejected" xml:space="preserve"><value>已拒绝</value></data>
+  <data name="Barcode.Outcome.Warning" xml:space="preserve"><value>警告</value></data>
+  <data name="Barcode.Reason.CONTEXT_CLOSED" xml:space="preserve"><value>任务已关闭</value></data>
+  <data name="Barcode.Reason.DEVICE_BLOCKED" xml:space="preserve"><value>设备已被阻止</value></data>
+  <data name="Barcode.Reason.DEVICE_PENDING" xml:space="preserve"><value>设备待批准</value></data>
+  <data name="Barcode.Reason.DEVICE_WRONG_WAREHOUSE" xml:space="preserve"><value>设备属于其他仓库</value></data>
+  <data name="Barcode.Reason.DIFFERENT_LOT" xml:space="preserve"><value>批号不同</value></data>
+  <data name="Barcode.Reason.LOT_DATA_MISMATCH" xml:space="preserve"><value>批次数据不一致</value></data>
+  <data name="Barcode.Reason.LOT_EXPIRED" xml:space="preserve"><value>批次已过期</value></data>
+  <data name="Barcode.Reason.LOT_RECALLED" xml:space="preserve"><value>批次已召回</value></data>
+  <data name="Barcode.Reason.PRODUCT_NOT_VERIFIABLE" xml:space="preserve"><value>无法核实产品</value></data>
+  <data name="Barcode.Reason.SERIAL_DUPLICATE" xml:space="preserve"><value>序列号已扫描过</value></data>
+  <data name="Barcode.Reason.UNKNOWN_BARCODE" xml:space="preserve"><value>未知条码</value></data>
+  <data name="Barcode.Reason.UNREADABLE" xml:space="preserve"><value>条码无法读取</value></data>
+  <data name="Barcode.Reason.WRONG_LOCATION" xml:space="preserve"><value>库位错误</value></data>
+  <data name="Barcode.Reason.WRONG_PRODUCT" xml:space="preserve"><value>产品错误</value></data>
+  <data name="Barcode.Source.Camera" xml:space="preserve"><value>摄像头</value></data>
+  <data name="Barcode.Source.Manual" xml:space="preserve"><value>手工输入</value></data>
+  <data name="Barcode.Source.Rfid" xml:space="preserve"><value>RFID 读写器</value></data>
+  <data name="Barcode.Source.Scanner" xml:space="preserve"><value>扫描枪</value></data>
+  <data name="Barcode.Step.Location" xml:space="preserve"><value>库位</value></data>
+  <data name="Barcode.Step.Lot" xml:space="preserve"><value>批号</value></data>
+  <data name="Barcode.Step.Package" xml:space="preserve"><value>包裹</value></data>
+  <data name="Barcode.Step.Product" xml:space="preserve"><value>产品</value></data>
+  <data name="Barcode.Step.Serial" xml:space="preserve"><value>序列号</value></data>
+  <data name="Barcode.Task.Count" xml:space="preserve"><value>盘点单</value></data>
+  <data name="Barcode.Task.Pack" xml:space="preserve"><value>拣货任务</value></data>
+  <data name="Barcode.Task.Pick" xml:space="preserve"><value>拣货任务</value></data>
+  <data name="Barcode.Task.Putaway" xml:space="preserve"><value>上架任务</value></data>
+  <data name="ColContext" xml:space="preserve"><value>作业类型</value></data>
+  <data name="ColDevice" xml:space="preserve"><value>设备</value></data>
+  <data name="ColManual" xml:space="preserve"><value>手工录入</value></data>
+  <data name="ColOutcome" xml:space="preserve"><value>结果</value></data>
+  <data name="ColOverride" xml:space="preserve"><value>例外审批</value></data>
+  <data name="ColReason" xml:space="preserve"><value>原因</value></data>
+  <data name="ColTask" xml:space="preserve"><value>关联任务</value></data>
+  <data name="ColTime" xml:space="preserve"><value>时间</value></data>
+  <data name="ColUser" xml:space="preserve"><value>用户</value></data>
+  <data name="ColValue" xml:space="preserve"><value>扫描值</value></data>
+  <data name="ColWarehouse" xml:space="preserve"><value>仓库</value></data>
+  <data name="CompanyLabel" xml:space="preserve"><value>公司</value></data>
+  <data name="CompanyPlaceholder" xml:space="preserve"><value>选择公司</value></data>
+  <data name="CompanySelectHint" xml:space="preserve"><value>选择要查看扫描记录的公司。</value></data>
+  <data name="CompanyUnavailable" xml:space="preserve"><value>目前无法加载公司。</value></data>
+  <data name="FieldExpiry" xml:space="preserve"><value>有效期</value></data>
+  <data name="FieldGtin" xml:space="preserve"><value>GTIN</value></data>
+  <data name="FieldLocation" xml:space="preserve"><value>库位</value></data>
+  <data name="FieldLot" xml:space="preserve"><value>批号</value></data>
+  <data name="FieldRawValue" xml:space="preserve"><value>原始值</value></data>
+  <data name="FieldSerial" xml:space="preserve"><value>序列号</value></data>
+  <data name="FieldSku" xml:space="preserve"><value>产品</value></data>
+  <data name="FieldSource" xml:space="preserve"><value>读取方式</value></data>
+  <data name="FieldSscc" xml:space="preserve"><value>SSCC</value></data>
+  <data name="FilterContext" xml:space="preserve"><value>作业类型</value></data>
+  <data name="FilterDevice" xml:space="preserve"><value>设备</value></data>
+  <data name="FilterFrom" xml:space="preserve"><value>开始日期</value></data>
+  <data name="FilterOutcome" xml:space="preserve"><value>结果</value></data>
+  <data name="FilterRangeHint" xml:space="preserve"><value>最多 31 天；未选日期时为最近 24 小时。</value></data>
+  <data name="FilterTo" xml:space="preserve"><value>结束日期</value></data>
+  <data name="FilterUser" xml:space="preserve"><value>用户</value></data>
+  <data name="FilterWarehouse" xml:space="preserve"><value>仓库</value></data>
+  <data name="Kpi.ManualRate" xml:space="preserve"><value>手工录入率</value></data>
+  <data name="Kpi.NoReject" xml:space="preserve"><value>无拒绝</value></data>
+  <data name="Kpi.PercentValue" xml:space="preserve"><value>{0}%</value></data>
+  <data name="Kpi.Range" xml:space="preserve"><value>{0} – {1}</value></data>
+  <data name="Kpi.RejectRate" xml:space="preserve"><value>拒绝率</value></data>
+  <data name="Kpi.Scans" xml:space="preserve"><value>扫描次数</value></data>
+  <data name="Kpi.TopReason" xml:space="preserve"><value>最常见的拒绝原因</value></data>
+  <data name="Kpi.Window" xml:space="preserve"><value>最近 24 小时</value></data>
+  <data name="Loading" xml:space="preserve"><value>正在加载…</value></data>
+  <data name="ManualBadge" xml:space="preserve"><value>手工</value></data>
+  <data name="NoAttempts" xml:space="preserve"><value>没有失败的例外审批尝试。</value></data>
+  <data name="NoResults" xml:space="preserve"><value>无结果</value></data>
+  <data name="NoTask" xml:space="preserve"><value>无任务</value></data>
+  <data name="Overridden" xml:space="preserve"><value>已例外放行 — {0}</value></data>
+  <data name="PageDescription" xml:space="preserve"><value>查看仓库设备发送的每次扫描：谁扫描了什么、使用哪台设备、是否被接受。</value></data>
+  <data name="PickerUnavailable" xml:space="preserve"><value>部分选项目前无法加载。</value></data>
+  <data name="QuickView" xml:space="preserve"><value>快速查看</value></data>
+  <data name="Retry" xml:space="preserve"><value>重试</value></data>
+  <data name="ScanEventsTitle" xml:space="preserve"><value>扫描事件</value></data>
+  <data name="Searching" xml:space="preserve"><value>正在搜索…</value></data>
+  <data name="SectionAttempts" xml:space="preserve"><value>例外审批尝试</value></data>
+  <data name="SectionContext" xml:space="preserve"><value>地点与时间</value></data>
+  <data name="SectionRead" xml:space="preserve"><value>扫描内容</value></data>
+  <data name="SectionResult" xml:space="preserve"><value>结果</value></data>
+  <data name="UnknownWarehouse" xml:space="preserve"><value>无法读取仓库名称</value></data>
+  <data name="WarehouseRequired" xml:space="preserve"><value>在筛选器中选择仓库以查看其扫描记录。</value></data>
+</root>

@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, ...</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, ...</value></resheader>
+  <data name="Actions" xml:space="preserve"><value>Acciones</value></data>
+  <data name="AddNewScanDevice" xml:space="preserve"><value>Registrar Dispositivo</value></data>
+  <data name="AnyWarehouse" xml:space="preserve"><value>Cualquier almacén</value></data>
+  <data name="ApproveConfirm" xml:space="preserve"><value>¿Aprobar el dispositivo «{0}»? Podrá enviar lecturas.</value></data>
+  <data name="AttemptBy" xml:space="preserve"><value>Intento de {0} · supervisor {1}</value></data>
+  <data name="Barcode.Action.Approve" xml:space="preserve"><value>Aprobar</value></data>
+  <data name="Barcode.Action.Block" xml:space="preserve"><value>Bloquear</value></data>
+  <data name="Barcode.Action.Edit" xml:space="preserve"><value>Editar</value></data>
+  <data name="Barcode.Action.Reactivate" xml:space="preserve"><value>Reactivar</value></data>
+  <data name="Barcode.Attempt.LockSet" xml:space="preserve"><value>Bloqueo activado</value></data>
+  <data name="Barcode.Attempt.Locked" xml:space="preserve"><value>Intento durante el bloqueo</value></data>
+  <data name="Barcode.Attempt.PinInvalid" xml:space="preserve"><value>PIN incorrecto</value></data>
+  <data name="Barcode.DeviceStatus.Active" xml:space="preserve"><value>Activo</value></data>
+  <data name="Barcode.DeviceStatus.Blocked" xml:space="preserve"><value>Bloqueado</value></data>
+  <data name="Barcode.DeviceStatus.Pending" xml:space="preserve"><value>Pendiente de aprobación</value></data>
+  <data name="Barcode.DeviceType.HandheldScanner" xml:space="preserve"><value>Lector de mano</value></data>
+  <data name="Barcode.DeviceType.PhoneCamera" xml:space="preserve"><value>Cámara del teléfono</value></data>
+  <data name="Barcode.DeviceType.RfidReader" xml:space="preserve"><value>Lector RFID</value></data>
+  <data name="Barcode.Error.BARCODE_COMPANY_CODE_INVALID" xml:space="preserve"><value>El código de la empresa no puede usarse para los números de dispositivo. Pida a su administrador que corrija el registro de la empresa.</value></data>
+  <data name="Barcode.Error.BARCODE_CONFLICT" xml:space="preserve"><value>Otra persona cambió el registro. Recargue e inténtelo de nuevo.</value></data>
+  <data name="Barcode.Error.BARCODE_DEVICE_ALREADY_REGISTERED" xml:space="preserve"><value>Ya hay un dispositivo registrado con este identificador de instalación en esta empresa.</value></data>
+  <data name="Barcode.Error.BARCODE_DEVICE_NAME_TAKEN" xml:space="preserve"><value>Otro dispositivo en uso ya tiene este nombre.</value></data>
+  <data name="Barcode.Error.BARCODE_DEVICE_NOT_FOUND" xml:space="preserve"><value>No se encontró el dispositivo.</value></data>
+  <data name="Barcode.Error.BARCODE_INVALID_STATE" xml:space="preserve"><value>Esta acción no es posible en el estado actual del dispositivo.</value></data>
+  <data name="Barcode.Error.BARCODE_INVENTORY_UNAVAILABLE" xml:space="preserve"><value>No se pudo acceder al servicio de almacén. Inténtelo de nuevo.</value></data>
+  <data name="Barcode.Error.BARCODE_PIN_LOCKED" xml:space="preserve"><value>El PIN queda bloqueado un tiempo tras demasiados intentos erróneos.</value></data>
+  <data name="Barcode.Error.BARCODE_REASON_REQUIRED" xml:space="preserve"><value>Escriba un motivo de 10 a 500 caracteres.</value></data>
+  <data name="Barcode.Error.BARCODE_RECORD_CODE_UNAVAILABLE" xml:space="preserve"><value>No se pudo emitir un número de dispositivo en este momento. Inténtelo de nuevo en breve.</value></data>
+  <data name="Barcode.Error.BARCODE_SCAN_NOT_FOUND" xml:space="preserve"><value>No se encontró la lectura.</value></data>
+  <data name="Barcode.Error.COMPANY_NOT_SELECTED" xml:space="preserve"><value>Seleccione primero una empresa.</value></data>
+  <data name="Barcode.Error.Conflict" xml:space="preserve"><value>El registro cambió. Recargue e inténtelo de nuevo.</value></data>
+  <data name="Barcode.Error.Generic" xml:space="preserve"><value>Algo salió mal. Inténtelo de nuevo.</value></data>
+  <data name="Barcode.Error.IDEMPOTENCY_KEY_REUSED" xml:space="preserve"><value>Esta solicitud ya se envió con otro contenido. Recargue la página e inténtelo de nuevo.</value></data>
+  <data name="Barcode.Error.INVALID_REQUEST" xml:space="preserve"><value>Algunos valores no son válidos. Revíselos e inténtelo de nuevo.</value></data>
+  <data name="Barcode.Error.Invalid" xml:space="preserve"><value>No se pudo aceptar la solicitud. Revise los valores.</value></data>
+  <data name="Barcode.Error.LEGAL_ENTITY_MASTER_UNAVAILABLE" xml:space="preserve"><value>No se pudo leer el registro de la empresa en este momento. Inténtelo de nuevo en breve.</value></data>
+  <data name="Barcode.Error.NoPermission" xml:space="preserve"><value>No tiene permiso para esta acción.</value></data>
+  <data name="Barcode.Error.NotFound" xml:space="preserve"><value>No se encontró el registro.</value></data>
+  <data name="Barcode.Error.ServiceUnavailable" xml:space="preserve"><value>No se pudo acceder al servicio de almacén.</value></data>
+  <data name="Barcode.Error.SessionExpired" xml:space="preserve"><value>Su sesión ha finalizado. Inicie sesión de nuevo.</value></data>
+  <data name="Barcode.Error.TooLarge" xml:space="preserve"><value>Hay demasiadas filas para exportar. Acote los filtros.</value></data>
+  <data name="Barcode.Error.UNKNOWN_LOCATION" xml:space="preserve"><value>El almacén no es un almacén activo de esta empresa.</value></data>
+  <data name="Barcode.Error.VALIDATION_ERROR" xml:space="preserve"><value>Revise los valores señalados e inténtelo de nuevo.</value></data>
+  <data name="Barcode.Health.lowBattery" xml:space="preserve"><value>Batería baja</value></data>
+  <data name="Barcode.Health.pinLock" xml:space="preserve"><value>Bloqueo de PIN</value></data>
+  <data name="Barcode.Health.silent" xml:space="preserve"><value>Sin señal</value></data>
+  <data name="Barcode.Pairing.NotReplayed" xml:space="preserve"><value>Guardado. El código de vinculación ya se mostró una vez y no vuelve a mostrarse; bloquee y reactive el dispositivo para obtener uno nuevo.</value></data>
+  <data name="Barcode.Platform.Android" xml:space="preserve"><value>Android</value></data>
+  <data name="Barcode.Platform.Other" xml:space="preserve"><value>Otro</value></data>
+  <data name="Barcode.Platform.iOS" xml:space="preserve"><value>iOS</value></data>
+  <data name="Barcode.Saved.DeviceActivated" xml:space="preserve"><value>El dispositivo está activo.</value></data>
+  <data name="Barcode.Saved.DeviceBlocked" xml:space="preserve"><value>El dispositivo se bloqueó.</value></data>
+  <data name="Barcode.Saved.DeviceCreated" xml:space="preserve"><value>El dispositivo se registró y espera aprobación.</value></data>
+  <data name="Barcode.Saved.DeviceUpdated" xml:space="preserve"><value>El dispositivo se guardó.</value></data>
+  <data name="BatteryValue" xml:space="preserve"><value>{0} %</value></data>
+  <data name="BlockIntro" xml:space="preserve"><value>Las lecturas de un dispositivo bloqueado se rechazan. Indique por qué se bloquea.</value></data>
+  <data name="BlockTitle" xml:space="preserve"><value>Bloquear «{0}»</value></data>
+  <data name="ColBattery" xml:space="preserve"><value>Batería</value></data>
+  <data name="ColDevice" xml:space="preserve"><value>Dispositivo</value></data>
+  <data name="ColHealth" xml:space="preserve"><value>Salud</value></data>
+  <data name="ColLastSeen" xml:space="preserve"><value>Última actividad</value></data>
+  <data name="ColLastUser" xml:space="preserve"><value>Último usuario</value></data>
+  <data name="ColNumber" xml:space="preserve"><value>Número</value></data>
+  <data name="ColStatus" xml:space="preserve"><value>Estado</value></data>
+  <data name="ColType" xml:space="preserve"><value>Tipo</value></data>
+  <data name="ColVersion" xml:space="preserve"><value>Versión de la app</value></data>
+  <data name="ColWarehouse" xml:space="preserve"><value>Almacén</value></data>
+  <data name="CompanyLabel" xml:space="preserve"><value>Empresa</value></data>
+  <data name="CompanyPlaceholder" xml:space="preserve"><value>Seleccione una empresa</value></data>
+  <data name="CompanySelectHint" xml:space="preserve"><value>Seleccione la empresa cuyos dispositivos desea gestionar.</value></data>
+  <data name="CompanyUnavailable" xml:space="preserve"><value>Las empresas no se pueden cargar en este momento.</value></data>
+  <data name="FieldBlockedAt" xml:space="preserve"><value>Bloqueado el</value></data>
+  <data name="FieldCreated" xml:space="preserve"><value>Registrado por</value></data>
+  <data name="FieldInstallation" xml:space="preserve"><value>Identificador de instalación</value></data>
+  <data name="FieldName" xml:space="preserve"><value>Nombre</value></data>
+  <data name="FieldNote" xml:space="preserve"><value>Nota</value></data>
+  <data name="FieldPlatform" xml:space="preserve"><value>Plataforma</value></data>
+  <data name="FieldReason" xml:space="preserve"><value>Motivo</value></data>
+  <data name="FieldType" xml:space="preserve"><value>Tipo de dispositivo</value></data>
+  <data name="FieldWarehouse" xml:space="preserve"><value>Almacén</value></data>
+  <data name="FilterSearch" xml:space="preserve"><value>Nombre o número</value></data>
+  <data name="FilterType" xml:space="preserve"><value>Tipo de dispositivo</value></data>
+  <data name="FilterWarehouse" xml:space="preserve"><value>Almacén</value></data>
+  <data name="FormTitleCreate" xml:space="preserve"><value>Registrar dispositivo</value></data>
+  <data name="FormTitleEdit" xml:space="preserve"><value>Editar dispositivo</value></data>
+  <data name="HealthOk" xml:space="preserve"><value>Sin avisos de salud.</value></data>
+  <data name="InstallationHint" xml:space="preserve"><value>Se muestra en los ajustes de la app móvil como texto y QR. De 8 a 100 letras, dígitos, punto, guion, dos puntos o guion bajo.</value></data>
+  <data name="Loading" xml:space="preserve"><value>Cargando…</value></data>
+  <data name="NeverSeen" xml:space="preserve"><value>Nunca visto</value></data>
+  <data name="NoAttempts" xml:space="preserve"><value>Ningún intento de excepción fallido.</value></data>
+  <data name="NoResults" xml:space="preserve"><value>Sin resultados</value></data>
+  <data name="PageDescription" xml:space="preserve"><value>Registre y apruebe los teléfonos y lectores usados en el almacén, vigile su estado y bloquee un dispositivo perdido.</value></data>
+  <data name="Pairing.Code" xml:space="preserve"><value>Código de vinculación</value></data>
+  <data name="Pairing.Copied" xml:space="preserve"><value>Se copió el código.</value></data>
+  <data name="Pairing.Copy" xml:space="preserve"><value>Copiar</value></data>
+  <data name="Pairing.CopyFailed" xml:space="preserve"><value>No se pudo copiar el código. Selecciónelo y cópielo a mano.</value></data>
+  <data name="Pairing.Expired" xml:space="preserve"><value>Sin vincular: el código de vinculación ha caducado. Bloquee el dispositivo y reactívelo para obtener un código nuevo.</value></data>
+  <data name="Pairing.ExpiredNow" xml:space="preserve"><value>El código ha caducado. Bloquee el dispositivo y reactívelo para obtener un código nuevo.</value></data>
+  <data name="Pairing.Hint" xml:space="preserve"><value>Abra la app móvil en el teléfono y lea este código QR, o escriba el código. El teléfono recibe entonces su propia clave.</value></data>
+  <data name="Pairing.Left" xml:space="preserve"><value>Tiempo restante: {0}:{1}</value></data>
+  <data name="Pairing.Once" xml:space="preserve"><value>El código solo se muestra ahora. Al cerrar este panel no volverá a mostrarse.</value></data>
+  <data name="Pairing.QrAlt" xml:space="preserve"><value>Código QR de vinculación</value></data>
+  <data name="Pairing.Title" xml:space="preserve"><value>Vincular el teléfono</value></data>
+  <data name="Pairing.Waiting" xml:space="preserve"><value>A la espera de que el teléfono se vincule: el código es válido hasta {0}.</value></data>
+  <data name="PickerUnavailable" xml:space="preserve"><value>Algunas opciones no se pueden cargar en este momento.</value></data>
+  <data name="QuickView" xml:space="preserve"><value>Vista Rápida</value></data>
+  <data name="ReactivateIntro" xml:space="preserve"><value>La clave anterior deja de funcionar. El teléfono obtiene una clave nueva leyendo el código QR que se muestra a continuación, en 10 minutos.</value></data>
+  <data name="ReactivateTitle" xml:space="preserve"><value>Reactivar «{0}»</value></data>
+  <data name="ReasonHint" xml:space="preserve"><value>De 10 a 500 caracteres. El motivo se guarda en el historial del dispositivo.</value></data>
+  <data name="Retry" xml:space="preserve"><value>Reintentar</value></data>
+  <data name="ScanDevicesTitle" xml:space="preserve"><value>Dispositivos de escaneo</value></data>
+  <data name="Searching" xml:space="preserve"><value>Buscando…</value></data>
+  <data name="SectionAttempts" xml:space="preserve"><value>Intentos de excepción</value></data>
+  <data name="SectionBlock" xml:space="preserve"><value>Historial de bloqueo</value></data>
+  <data name="SectionDevice" xml:space="preserve"><value>Dispositivo</value></data>
+  <data name="SectionHealth" xml:space="preserve"><value>Estado y salud</value></data>
+  <data name="ValidationInstallation" xml:space="preserve"><value>Escriba el identificador de instalación que muestra la app móvil (8 a 100 caracteres).</value></data>
+  <data name="ValidationName" xml:space="preserve"><value>Escriba un nombre de 2 a 80 caracteres.</value></data>
+  <data name="ValidationReason" xml:space="preserve"><value>Escriba un motivo de 10 a 500 caracteres.</value></data>
+  <data name="WarehouseHint" xml:space="preserve"><value>Déjelo vacío para que el dispositivo pueda leer en todos los almacenes de la empresa.</value></data>
+  <data name="WarehousePlaceholder" xml:space="preserve"><value>Cualquier almacén</value></data>
+</root>

@@ -57,12 +57,12 @@ public sealed class BarcodeArchitectureTests
     // ── AC-1 ─────────────────────────────────────────────────────────────────────────────────────────────
 
     [Fact]
-    public void AC1_the_draft_names_33_operations_and_its_DL1_table_is_the_controllers_routes_and_keys()
+    public void AC1_the_draft_names_34_operations_and_its_binding_tables_are_the_controllers_routes_and_keys()
     {
         var rows = BarcodeDraftContract.DraftRows();
-        Assert.Equal(33, rows.Count);
-        Assert.Equal(33, rows.Select(r => r.OperationId).Distinct(StringComparer.Ordinal).Count());
-        Assert.Equal(33, rows.Select(r => r.Method + " " + r.Path).Distinct(StringComparer.Ordinal).Count());
+        Assert.Equal(34, rows.Count); // r8: + getSupervisorPinStatus (DL-2)
+        Assert.Equal(34, rows.Select(r => r.OperationId).Distinct(StringComparer.Ordinal).Count());
+        Assert.Equal(34, rows.Select(r => r.Method + " " + r.Path).Distinct(StringComparer.Ordinal).Count());
         Assert.All(rows, r => Assert.StartsWith(BarcodePermissions.Prefix, r.Permission, StringComparison.Ordinal));
         Assert.All(rows, r => Assert.Contains(r.Method, new[] { "GET", "POST" })); // no PUT / DELETE anywhere in the bundle
         var draft = File.ReadAllText(Path.Combine(RepoPaths.Root, BarcodeDraftContract.DraftPath.Replace('/', Path.DirectorySeparatorChar)));
@@ -71,13 +71,14 @@ public sealed class BarcodeArchitectureTests
         foreach (var point in new[] { "diten-scan-pair:1:{code}", "keyDelivery", "pairingCodeNotice", "Şirket başına kayıt", "QR kiracı / şirket taşımaz", "`installationId` gösterimi" })
             Assert.Contains(point, draft);
 
-        var binding = rows.Where(r => r.Dl1).Select(r => $"{r.Method} {r.Path} {r.Permission}").Order(StringComparer.Ordinal).ToList();
+        var binding = rows.Where(r => r.Binding).Select(r => $"{r.Method} {r.Path} {r.Permission}").Order(StringComparer.Ordinal).ToList();
         var served = Actions().SelectMany(a => a.GetCustomAttributes<HttpMethodAttribute>().Select(h => $"{Route(h)} {Key(a)}")).Order(StringComparer.Ordinal).ToList();
-        Assert.Equal(16, binding.Count);
-        Assert.Equal(binding, served); // the draft's binding table = what the service serves (route, verb, key)
+        Assert.Equal(17, binding.Count); // §4.1 the 16 of DL-1 + §4.3 the one of DL-2
+        Assert.Equal(binding, served); // the draft's binding tables = what the service serves (route, verb, key)
+        Assert.Contains("GET /barcode/supervisor-pin " + BarcodePermissions.ScanOverridesApprove, binding);
 
-        // the test's own operation table (what the contract handler validates) is the draft's DL-1 table too
-        Assert.Equal(rows.Where(r => r.Dl1).Select(r => $"{r.Method} {r.Path} {r.OperationId}").Order(StringComparer.Ordinal),
+        // the test's own operation table (what the contract handler validates) is the draft's binding tables too
+        Assert.Equal(rows.Where(r => r.Binding).Select(r => $"{r.Method} {r.Path} {r.OperationId}").Order(StringComparer.Ordinal),
             BarcodeDraftContract.Operations.Select(o => $"{o.Method} /{o.Template} {o.OperationId}").Order(StringComparer.Ordinal));
     }
 
@@ -88,7 +89,7 @@ public sealed class BarcodeArchitectureTests
     {
         Assert.Equal(3, Controllers().Count());
         Assert.All(Actions(), a => Assert.StartsWith(BarcodePermissions.Prefix, Key(a), StringComparison.Ordinal)); // no action without [HasPermission]
-        Assert.Equal(16, Actions().Count());
+        Assert.Equal(17, Actions().Count());
 
         var enforced = Actions().Select(Key).Distinct(StringComparer.Ordinal).Order(StringComparer.Ordinal).ToList();
         var manifest = new BarcodeRfidManifestProvider().GetManifest();

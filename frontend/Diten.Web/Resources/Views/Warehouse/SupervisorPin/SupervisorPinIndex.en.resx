@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, ...</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, ...</value></resheader>
+  <data name="Barcode.Action.SetPin" xml:space="preserve"><value>Set PIN</value></data>
+  <data name="Barcode.Error.BARCODE_COMPANY_CODE_INVALID" xml:space="preserve"><value>The company's code cannot be used for device numbers. Ask your administrator to correct the company record.</value></data>
+  <data name="Barcode.Error.BARCODE_CONFLICT" xml:space="preserve"><value>The record was changed by someone else. Reload and try again.</value></data>
+  <data name="Barcode.Error.BARCODE_DEVICE_ALREADY_REGISTERED" xml:space="preserve"><value>A device with this installation ID is already registered in this company.</value></data>
+  <data name="Barcode.Error.BARCODE_DEVICE_NAME_TAKEN" xml:space="preserve"><value>Another device in use already has this name.</value></data>
+  <data name="Barcode.Error.BARCODE_DEVICE_NOT_FOUND" xml:space="preserve"><value>The device was not found.</value></data>
+  <data name="Barcode.Error.BARCODE_INVALID_STATE" xml:space="preserve"><value>This action is not possible in the device's current status.</value></data>
+  <data name="Barcode.Error.BARCODE_INVENTORY_UNAVAILABLE" xml:space="preserve"><value>The warehouse service could not be reached. Try again.</value></data>
+  <data name="Barcode.Error.BARCODE_PIN_LOCKED" xml:space="preserve"><value>The PIN is locked for a while after too many wrong tries.</value></data>
+  <data name="Barcode.Error.BARCODE_REASON_REQUIRED" xml:space="preserve"><value>Enter a reason of 10 to 500 characters.</value></data>
+  <data name="Barcode.Error.BARCODE_RECORD_CODE_UNAVAILABLE" xml:space="preserve"><value>A device number could not be issued right now. Try again shortly.</value></data>
+  <data name="Barcode.Error.BARCODE_SCAN_NOT_FOUND" xml:space="preserve"><value>The scan was not found.</value></data>
+  <data name="Barcode.Error.COMPANY_NOT_SELECTED" xml:space="preserve"><value>Select a company first.</value></data>
+  <data name="Barcode.Error.Conflict" xml:space="preserve"><value>The record changed. Reload and try again.</value></data>
+  <data name="Barcode.Error.Generic" xml:space="preserve"><value>Something went wrong. Try again.</value></data>
+  <data name="Barcode.Error.IDEMPOTENCY_KEY_REUSED" xml:space="preserve"><value>This request was already sent with different content. Reload the page and try again.</value></data>
+  <data name="Barcode.Error.INVALID_REQUEST" xml:space="preserve"><value>Some of the values are not valid. Check them and try again.</value></data>
+  <data name="Barcode.Error.Invalid" xml:space="preserve"><value>The request could not be accepted. Check the values.</value></data>
+  <data name="Barcode.Error.LEGAL_ENTITY_MASTER_UNAVAILABLE" xml:space="preserve"><value>The company record could not be read right now. Try again shortly.</value></data>
+  <data name="Barcode.Error.NoPermission" xml:space="preserve"><value>You do not have permission for this action.</value></data>
+  <data name="Barcode.Error.NotFound" xml:space="preserve"><value>The record was not found.</value></data>
+  <data name="Barcode.Error.ServiceUnavailable" xml:space="preserve"><value>The warehouse service could not be reached.</value></data>
+  <data name="Barcode.Error.SessionExpired" xml:space="preserve"><value>Your session has ended. Sign in again.</value></data>
+  <data name="Barcode.Error.TooLarge" xml:space="preserve"><value>There are too many rows to export. Narrow the filters.</value></data>
+  <data name="Barcode.Error.UNKNOWN_LOCATION" xml:space="preserve"><value>The warehouse is not an active warehouse of this company.</value></data>
+  <data name="Barcode.Error.VALIDATION_ERROR" xml:space="preserve"><value>Check the highlighted values and try again.</value></data>
+  <data name="Barcode.Pin.Invalid" xml:space="preserve"><value>This PIN was not accepted. Use 4 to 8 digits that are not one repeated digit or a run.</value></data>
+  <data name="Barcode.Saved.Pin" xml:space="preserve"><value>Your PIN was set.</value></data>
+  <data name="CompanyLabel" xml:space="preserve"><value>Company</value></data>
+  <data name="CompanyPlaceholder" xml:space="preserve"><value>Select a company</value></data>
+  <data name="CompanySelectHint" xml:space="preserve"><value>Select the company in which you approve scans.</value></data>
+  <data name="CompanyUnavailable" xml:space="preserve"><value>Companies cannot be loaded right now.</value></data>
+  <data name="FieldPin" xml:space="preserve"><value>New PIN</value></data>
+  <data name="FieldPinRepeat" xml:space="preserve"><value>New PIN again</value></data>
+  <data name="FormTitle" xml:space="preserve"><value>Set or Change the PIN</value></data>
+  <data name="Loading" xml:space="preserve"><value>Loading…</value></data>
+  <data name="PageDescription" xml:space="preserve"><value>Set your own PIN. You enter it on a worker's device to approve a scan that needs a supervisor.</value></data>
+  <data name="PinHint" xml:space="preserve"><value>4 to 8 digits. An easy PIN — the same digit repeated (1111) or a run (1234) — is not accepted.</value></data>
+  <data name="PinPrivacy" xml:space="preserve"><value>Do not share your PIN with anyone; overrides are recorded under your name.</value></data>
+  <data name="Retry" xml:space="preserve"><value>Try Again</value></data>
+  <data name="StatusExpired" xml:space="preserve"><value>Expired — set a new PIN</value></data>
+  <data name="StatusExpiresAt" xml:space="preserve"><value>Valid until</value></data>
+  <data name="StatusLastLock" xml:space="preserve"><value>Last lock: until {0}</value></data>
+  <data name="StatusLockedUntil" xml:space="preserve"><value>Your PIN is locked until {0} after too many wrong tries.</value></data>
+  <data name="StatusNone" xml:space="preserve"><value>You have not set a PIN in this company yet.</value></data>
+  <data name="StatusSetAt" xml:space="preserve"><value>Set on</value></data>
+  <data name="StatusState" xml:space="preserve"><value>Status</value></data>
+  <data name="StatusTitle" xml:space="preserve"><value>Your PIN</value></data>
+  <data name="StatusValid" xml:space="preserve"><value>Valid</value></data>
+  <data name="SupervisorPinTitle" xml:space="preserve"><value>Supervisor PIN</value></data>
+  <data name="ValidationPin" xml:space="preserve"><value>Enter 4 to 8 digits.</value></data>
+  <data name="ValidationPinRepeat" xml:space="preserve"><value>The two PINs are not the same.</value></data>
+</root>

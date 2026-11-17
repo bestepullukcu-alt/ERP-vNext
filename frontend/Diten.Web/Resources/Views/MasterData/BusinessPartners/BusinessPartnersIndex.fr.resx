@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Code" xml:space="preserve"><value>Code partenaire</value></data>
+  <data name="LegalName" xml:space="preserve"><value>Raison sociale</value></data>
+  <data name="ShortName" xml:space="preserve"><value>Nom abrégé</value></data>
+  <data name="CountryCode" xml:space="preserve"><value>Pays</value></data>
+  <data name="City" xml:space="preserve"><value>Ville</value></data>
+  <data name="Roles" xml:space="preserve"><value>Rôles</value></data>
+  <data name="Status" xml:space="preserve"><value>Statut</value></data>
+  <data name="UpdatedAt" xml:space="preserve"><value>Mis à jour le</value></data>
+  <data name="Status_Active" xml:space="preserve"><value>Actif</value></data>
+  <data name="Status_Inactive" xml:space="preserve"><value>Inactif</value></data>
+  <data name="Role_ThirdPartyLogistics" xml:space="preserve"><value>Partenaire 3PL</value></data>
+  <data name="BusinessPartnersTitle" xml:space="preserve"><value>Partenaires commerciaux</value></data>
+  <data name="PageDescription" xml:space="preserve"><value>La fiche de référence unique des partenaires externes — dans cette version, les partenaires 3PL. Les autres modules lisent les partenaires ici.</value></data>
+  <data name="DetailsTitle" xml:space="preserve"><value>Détails du partenaire commercial</value></data>
+  <data name="FormTitleCreate" xml:space="preserve"><value>Nouveau partenaire commercial</value></data>
+  <data name="FormTitleEdit" xml:space="preserve"><value>Modifier le partenaire commercial</value></data>
+  <data name="AddNew" xml:space="preserve"><value>Nouveau partenaire</value></data>
+  <data name="Actions" xml:space="preserve"><value>Actions</value></data>
+  <data name="View" xml:space="preserve"><value>Afficher</value></data>
+  <data name="Edit" xml:space="preserve"><value>Modifier</value></data>
+  <data name="Deactivate" xml:space="preserve"><value>Désactiver</value></data>
+  <data name="Activate" xml:space="preserve"><value>Activer</value></data>
+  <data name="Back" xml:space="preserve"><value>Retour</value></data>
+  <data name="Cancel" xml:space="preserve"><value>Annuler</value></data>
+  <data name="Save" xml:space="preserve"><value>Enregistrer</value></data>
+  <data name="Apply" xml:space="preserve"><value>Appliquer</value></data>
+  <data name="Reset" xml:space="preserve"><value>Réinitialiser</value></data>
+  <data name="ShowAll" xml:space="preserve"><value>Tout afficher</value></data>
+  <data name="SelectPlaceholder" xml:space="preserve"><value>Sélectionner…</value></data>
+  <data name="OpenDetails" xml:space="preserve"><value>Ouvrir les détails</value></data>
+  <data name="Loading" xml:space="preserve"><value>Chargement…</value></data>
+  <data name="EmptyState" xml:space="preserve"><value>Aucun partenaire commercial ne correspond.</value></data>
+  <data name="TaxNumber" xml:space="preserve"><value>Numéro fiscal</value></data>
+  <data name="MaskedBadge" xml:space="preserve"><value>masqué</value></data>
+  <data name="District" xml:space="preserve"><value>Arrondissement</value></data>
+  <data name="AddressLine" xml:space="preserve"><value>Ligne d'adresse</value></data>
+  <data name="PostalCode" xml:space="preserve"><value>Code postal</value></data>
+  <data name="Contacts" xml:space="preserve"><value>Interlocuteurs</value></data>
+  <data name="ContactType" xml:space="preserve"><value>Type d'interlocuteur</value></data>
+  <data name="ContactName" xml:space="preserve"><value>Nom</value></data>
+  <data name="ContactEmail" xml:space="preserve"><value>Courriel</value></data>
+  <data name="ContactPhone" xml:space="preserve"><value>Téléphone</value></data>
+  <data name="ContactType_Integration" xml:space="preserve"><value>Intégration</value></data>
+  <data name="ContactType_Operations" xml:space="preserve"><value>Opérations</value></data>
+  <data name="ContactType_Finance" xml:space="preserve"><value>Finances</value></data>
+  <data name="ContactType_Other" xml:space="preserve"><value>Autre</value></data>
+  <data name="AddContact" xml:space="preserve"><value>Ajouter un interlocuteur</value></data>
+  <data name="RemoveContact" xml:space="preserve"><value>Retirer l'interlocuteur</value></data>
+  <data name="NoContacts" xml:space="preserve"><value>Aucun interlocuteur n'a été ajouté.</value></data>
+  <data name="ContactsNote" xml:space="preserve"><value>Coordonnées professionnelles uniquement, 10 personnes au maximum. Un interlocuteur retiré est supprimé définitivement.</value></data>
+  <data name="ContactsLimit" xml:space="preserve"><value>Un partenaire peut avoir 10 interlocuteurs au maximum.</value></data>
+  <data name="ContactRule" xml:space="preserve"><value>Saisissez un nom de 2 à 120 caractères et un courriel ou un numéro de téléphone valide.</value></data>
+  <data name="SectionIdentity" xml:space="preserve"><value>Identité</value></data>
+  <data name="SectionAddress" xml:space="preserve"><value>Adresse</value></data>
+  <data name="TabGeneral" xml:space="preserve"><value>Général</value></data>
+  <data name="TabHistory" xml:space="preserve"><value>Historique</value></data>
+  <data name="CodeAutoNote" xml:space="preserve"><value>Le code partenaire est attribué automatiquement à l'enregistrement et ne change jamais.</value></data>
+  <data name="RolesReadOnlyNote" xml:space="preserve"><value>Les rôles sont attribués à la création du partenaire et ne peuvent pas être modifiés ici. Pour ne plus utiliser un partenaire, désactivez-le.</value></data>
+  <data name="RoleAssignedAt" xml:space="preserve"><value>Attribué le</value></data>
+  <data name="RoleOther" xml:space="preserve"><value>Autre rôle</value></data>
+  <data name="StatusReason" xml:space="preserve"><value>Motif du statut</value></data>
+  <data name="StatusChangedAt" xml:space="preserve"><value>Statut modifié le</value></data>
+  <data name="Hint_LegalName" xml:space="preserve"><value>Saisissez une raison sociale de 2 à 200 caractères.</value></data>
+  <data name="Hint_ShortName" xml:space="preserve"><value>Saisissez un nom abrégé de 2 à 60 caractères.</value></data>
+  <data name="Hint_TaxNumber" xml:space="preserve"><value>Utilisez au plus 30 lettres, chiffres ou tirets.</value></data>
+  <data name="Hint_Country" xml:space="preserve"><value>Choisissez un pays.</value></data>
+  <data name="Hint_City" xml:space="preserve"><value>Saisissez une ville de 100 caractères au plus.</value></data>
+  <data name="Hint_PostalCode" xml:space="preserve"><value>Utilisez au plus 20 lettres, chiffres, espaces ou tirets.</value></data>
+  <data name="Hint_Role" xml:space="preserve"><value>Choisissez au moins un rôle.</value></data>
+  <data name="FormInvalid" xml:space="preserve"><value>Vérifiez les champs signalés.</value></data>
+  <data name="CountriesUnavailable" xml:space="preserve"><value>La liste des pays n'a pas pu être chargée ; le partenaire ne peut donc pas être enregistré. Rechargez la page pour réessayer.</value></data>
+  <data name="DeactivateTitle" xml:space="preserve"><value>Désactiver ce partenaire commercial ?</value></data>
+  <data name="DeactivateSubtext" xml:space="preserve"><value>Un partenaire inactif passe en lecture seule et ne peut plus être choisi pour de nouveaux liens. Les liens existants ne sont pas touchés.</value></data>
+  <data name="ActivateTitle" xml:space="preserve"><value>Activer ce partenaire commercial ?</value></data>
+  <data name="ActivateSubtext" xml:space="preserve"><value>Un partenaire actif peut de nouveau être modifié et choisi pour de nouveaux liens.</value></data>
+  <data name="ReasonLabel" xml:space="preserve"><value>Motif</value></data>
+  <data name="ReasonLength" xml:space="preserve"><value>Saisissez un motif de 10 à 500 caractères.</value></data>
+  <data name="Deactivated" xml:space="preserve"><value>Le partenaire commercial a été désactivé.</value></data>
+  <data name="Activated" xml:space="preserve"><value>Le partenaire commercial a été activé.</value></data>
+  <data name="HistoryWhen" xml:space="preserve"><value>Date</value></data>
+  <data name="HistoryEvent" xml:space="preserve"><value>Événement</value></data>
+  <data name="HistoryActor" xml:space="preserve"><value>Par</value></data>
+  <data name="HistoryChangedFields" xml:space="preserve"><value>Champs modifiés</value></data>
+  <data name="HistoryChange" xml:space="preserve"><value>Modification</value></data>
+  <data name="HistoryReason" xml:space="preserve"><value>Motif</value></data>
+  <data name="HistoryEmpty" xml:space="preserve"><value>Aucune entrée d'historique pour l'instant.</value></data>
+  <data name="HistoryLoadFailed" xml:space="preserve"><value>L'historique n'a pas pu être chargé.</value></data>
+  <data name="Event_created" xml:space="preserve"><value>Créé</value></data>
+  <data name="Event_updated" xml:space="preserve"><value>Mis à jour</value></data>
+  <data name="Event_deactivated" xml:space="preserve"><value>Désactivé</value></data>
+  <data name="Event_activated" xml:space="preserve"><value>Activé</value></data>
+  <data name="Refusal_Forbidden" xml:space="preserve"><value>Vous n'avez pas l'autorisation d'effectuer cette action.</value></data>
+  <data name="Refusal_GatewayUnavailable" xml:space="preserve"><value>Le service est injoignable. Réessayez dans un instant.</value></data>
+  <data name="Refusal_TenantIdNotAllowed" xml:space="preserve"><value>La demande n'a pas été acceptée : l'organisation est déterminée par votre connexion et ne peut pas être envoyée.</value></data>
+  <data name="Error.MDM_BP_NOT_FOUND" xml:space="preserve"><value>Le partenaire commercial est introuvable.</value></data>
+  <data name="Error.MDM_BP_SHORT_NAME_DUPLICATE" xml:space="preserve"><value>Ce nom abrégé est déjà utilisé par un autre partenaire commercial.</value></data>
+  <data name="Error.MDM_BP_TAX_NUMBER_DUPLICATE" xml:space="preserve"><value>Un partenaire commercial avec ce pays et ce numéro fiscal existe déjà.</value></data>
+  <data name="Error.MDM_BP_EXPECTED_VERSION_REQUIRED" xml:space="preserve"><value>La page n'est plus à jour. Rechargez-la et réessayez.</value></data>
+  <data name="Error.MDM_BP_VERSION_CONFLICT" xml:space="preserve"><value>Le partenaire commercial a été modifié par quelqu'un d'autre. Rechargez la page pour voir les données actuelles.</value></data>
+  <data name="Error.MDM_BP_INACTIVE" xml:space="preserve"><value>Un partenaire commercial inactif est en lecture seule. Activez-le d'abord.</value></data>
+  <data name="Error.MDM_BP_ALREADY_ACTIVE" xml:space="preserve"><value>Le partenaire commercial est déjà actif.</value></data>
+  <data name="Error.MDM_BP_ALREADY_INACTIVE" xml:space="preserve"><value>Le partenaire commercial est déjà inactif.</value></data>
+  <data name="Error.MDM_BP_REASON_REQUIRED" xml:space="preserve"><value>Un motif de 10 à 500 caractères est requis.</value></data>
+  <data name="Error.MDM_BP_ROLE_UNKNOWN" xml:space="preserve"><value>Le rôle n'est pas défini.</value></data>
+  <data name="Error.MDM_BP_STATUS_UNKNOWN" xml:space="preserve"><value>Le statut n'est pas défini.</value></data>
+  <data name="Error.MDM_BP_ROLES_REQUIRED" xml:space="preserve"><value>Choisissez au moins un rôle, et aucun rôle en double.</value></data>
+  <data name="Error.MDM_BP_CONTACT_INVALID" xml:space="preserve"><value>Vérifiez les interlocuteurs : chacun doit avoir un nom de 2 à 120 caractères et un courriel ou un téléphone, et il peut y en avoir 10 au maximum.</value></data>
+  <data name="Error.MDM_BP_RECORD_CODE_UNAVAILABLE" xml:space="preserve"><value>Le service de codes est injoignable ; le partenaire commercial n'a pas été créé. Réessayez dans un instant.</value></data>
+  <data name="Error.RECORD_CODE_PERMISSION_MISSING" xml:space="preserve"><value>Vous n'avez pas l'autorisation d'obtenir un code pour ce type d'enregistrement.</value></data>
+  <data name="Error.MDM_BP_VALIDATION_FAILED" xml:space="preserve"><value>Vérifiez les valeurs saisies.</value></data>
+  <data name="Error.EXPORT_TOO_LARGE" xml:space="preserve"><value>L'export dépasse 50 000 lignes. Affinez le filtre et réessayez.</value></data>
+  <data name="Error.MDM_BP_STORE_UNAVAILABLE" xml:space="preserve"><value>Les données n'ont pas pu être enregistrées pour le moment. Réessayez.</value></data>
+  <data name="Error.MDM_BP_UNEXPECTED_ERROR" xml:space="preserve"><value>Une erreur inattendue s'est produite.</value></data>
+</root>

@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, ...</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, ...</value></resheader>
+  <data name="Actions" xml:space="preserve"><value>操作</value></data>
+  <data name="AddNewScanDevice" xml:space="preserve"><value>登记设备</value></data>
+  <data name="AnyWarehouse" xml:space="preserve"><value>任意仓库</value></data>
+  <data name="ApproveConfirm" xml:space="preserve"><value>批准设备“{0}”？批准后它可以发送扫描。</value></data>
+  <data name="AttemptBy" xml:space="preserve"><value>尝试人 {0} · 主管 {1}</value></data>
+  <data name="Barcode.Action.Approve" xml:space="preserve"><value>批准</value></data>
+  <data name="Barcode.Action.Block" xml:space="preserve"><value>阻止</value></data>
+  <data name="Barcode.Action.Edit" xml:space="preserve"><value>编辑</value></data>
+  <data name="Barcode.Action.Reactivate" xml:space="preserve"><value>重新启用</value></data>
+  <data name="Barcode.Attempt.LockSet" xml:space="preserve"><value>已锁定</value></data>
+  <data name="Barcode.Attempt.Locked" xml:space="preserve"><value>锁定期间尝试</value></data>
+  <data name="Barcode.Attempt.PinInvalid" xml:space="preserve"><value>PIN 错误</value></data>
+  <data name="Barcode.DeviceStatus.Active" xml:space="preserve"><value>已启用</value></data>
+  <data name="Barcode.DeviceStatus.Blocked" xml:space="preserve"><value>已阻止</value></data>
+  <data name="Barcode.DeviceStatus.Pending" xml:space="preserve"><value>待批准</value></data>
+  <data name="Barcode.DeviceType.HandheldScanner" xml:space="preserve"><value>手持扫描枪</value></data>
+  <data name="Barcode.DeviceType.PhoneCamera" xml:space="preserve"><value>手机摄像头</value></data>
+  <data name="Barcode.DeviceType.RfidReader" xml:space="preserve"><value>RFID 读写器</value></data>
+  <data name="Barcode.Error.BARCODE_COMPANY_CODE_INVALID" xml:space="preserve"><value>公司代码无法用于设备编号。请让管理员更正公司记录。</value></data>
+  <data name="Barcode.Error.BARCODE_CONFLICT" xml:space="preserve"><value>记录已被他人更改。请刷新后重试。</value></data>
+  <data name="Barcode.Error.BARCODE_DEVICE_ALREADY_REGISTERED" xml:space="preserve"><value>此公司已注册具有该安装标识的设备。</value></data>
+  <data name="Barcode.Error.BARCODE_DEVICE_NAME_TAKEN" xml:space="preserve"><value>已有在用设备使用此名称。</value></data>
+  <data name="Barcode.Error.BARCODE_DEVICE_NOT_FOUND" xml:space="preserve"><value>未找到设备。</value></data>
+  <data name="Barcode.Error.BARCODE_INVALID_STATE" xml:space="preserve"><value>设备当前状态下无法执行此操作。</value></data>
+  <data name="Barcode.Error.BARCODE_INVENTORY_UNAVAILABLE" xml:space="preserve"><value>无法连接仓库服务。请重试。</value></data>
+  <data name="Barcode.Error.BARCODE_PIN_LOCKED" xml:space="preserve"><value>错误尝试次数过多，PIN 已暂时锁定。</value></data>
+  <data name="Barcode.Error.BARCODE_REASON_REQUIRED" xml:space="preserve"><value>请输入 10 至 500 个字符的原因。</value></data>
+  <data name="Barcode.Error.BARCODE_RECORD_CODE_UNAVAILABLE" xml:space="preserve"><value>目前无法生成设备编号。请稍后重试。</value></data>
+  <data name="Barcode.Error.BARCODE_SCAN_NOT_FOUND" xml:space="preserve"><value>未找到扫描记录。</value></data>
+  <data name="Barcode.Error.COMPANY_NOT_SELECTED" xml:space="preserve"><value>请先选择公司。</value></data>
+  <data name="Barcode.Error.Conflict" xml:space="preserve"><value>记录已更改。请刷新后重试。</value></data>
+  <data name="Barcode.Error.Generic" xml:space="preserve"><value>出了点问题。请重试。</value></data>
+  <data name="Barcode.Error.IDEMPOTENCY_KEY_REUSED" xml:space="preserve"><value>该请求已以不同内容发送过。请刷新页面后重试。</value></data>
+  <data name="Barcode.Error.INVALID_REQUEST" xml:space="preserve"><value>部分值无效。请检查后重试。</value></data>
+  <data name="Barcode.Error.Invalid" xml:space="preserve"><value>请求未被接受。请检查各项值。</value></data>
+  <data name="Barcode.Error.LEGAL_ENTITY_MASTER_UNAVAILABLE" xml:space="preserve"><value>目前无法读取公司记录。请稍后重试。</value></data>
+  <data name="Barcode.Error.NoPermission" xml:space="preserve"><value>您没有执行此操作的权限。</value></data>
+  <data name="Barcode.Error.NotFound" xml:space="preserve"><value>未找到记录。</value></data>
+  <data name="Barcode.Error.ServiceUnavailable" xml:space="preserve"><value>无法连接仓库服务。</value></data>
+  <data name="Barcode.Error.SessionExpired" xml:space="preserve"><value>会话已结束。请重新登录。</value></data>
+  <data name="Barcode.Error.TooLarge" xml:space="preserve"><value>要导出的行过多。请缩小筛选范围。</value></data>
+  <data name="Barcode.Error.UNKNOWN_LOCATION" xml:space="preserve"><value>该仓库不是此公司的启用仓库。</value></data>
+  <data name="Barcode.Error.VALIDATION_ERROR" xml:space="preserve"><value>请检查标出的值后重试。</value></data>
+  <data name="Barcode.Health.lowBattery" xml:space="preserve"><value>电量低</value></data>
+  <data name="Barcode.Health.pinLock" xml:space="preserve"><value>PIN 锁定</value></data>
+  <data name="Barcode.Health.silent" xml:space="preserve"><value>无信号</value></data>
+  <data name="Barcode.Pairing.NotReplayed" xml:space="preserve"><value>已保存。配对代码已显示过一次，不会再次显示；如需新代码，请阻止后重新启用设备。</value></data>
+  <data name="Barcode.Platform.Android" xml:space="preserve"><value>Android</value></data>
+  <data name="Barcode.Platform.Other" xml:space="preserve"><value>其他</value></data>
+  <data name="Barcode.Platform.iOS" xml:space="preserve"><value>iOS</value></data>
+  <data name="Barcode.Saved.DeviceActivated" xml:space="preserve"><value>设备已启用。</value></data>
+  <data name="Barcode.Saved.DeviceBlocked" xml:space="preserve"><value>设备已被阻止。</value></data>
+  <data name="Barcode.Saved.DeviceCreated" xml:space="preserve"><value>设备已登记，等待批准。</value></data>
+  <data name="Barcode.Saved.DeviceUpdated" xml:space="preserve"><value>设备已保存。</value></data>
+  <data name="BatteryValue" xml:space="preserve"><value>{0}%</value></data>
+  <data name="BlockIntro" xml:space="preserve"><value>被阻止设备的扫描会被拒绝。请说明阻止原因。</value></data>
+  <data name="BlockTitle" xml:space="preserve"><value>阻止“{0}”</value></data>
+  <data name="ColBattery" xml:space="preserve"><value>电量</value></data>
+  <data name="ColDevice" xml:space="preserve"><value>设备</value></data>
+  <data name="ColHealth" xml:space="preserve"><value>健康状况</value></data>
+  <data name="ColLastSeen" xml:space="preserve"><value>最近活动</value></data>
+  <data name="ColLastUser" xml:space="preserve"><value>最近用户</value></data>
+  <data name="ColNumber" xml:space="preserve"><value>编号</value></data>
+  <data name="ColStatus" xml:space="preserve"><value>状态</value></data>
+  <data name="ColType" xml:space="preserve"><value>类型</value></data>
+  <data name="ColVersion" xml:space="preserve"><value>应用版本</value></data>
+  <data name="ColWarehouse" xml:space="preserve"><value>仓库</value></data>
+  <data name="CompanyLabel" xml:space="preserve"><value>公司</value></data>
+  <data name="CompanyPlaceholder" xml:space="preserve"><value>选择公司</value></data>
+  <data name="CompanySelectHint" xml:space="preserve"><value>选择要管理设备的公司。</value></data>
+  <data name="CompanyUnavailable" xml:space="preserve"><value>目前无法加载公司。</value></data>
+  <data name="FieldBlockedAt" xml:space="preserve"><value>阻止时间</value></data>
+  <data name="FieldCreated" xml:space="preserve"><value>登记人</value></data>
+  <data name="FieldInstallation" xml:space="preserve"><value>安装标识</value></data>
+  <data name="FieldName" xml:space="preserve"><value>名称</value></data>
+  <data name="FieldNote" xml:space="preserve"><value>备注</value></data>
+  <data name="FieldPlatform" xml:space="preserve"><value>平台</value></data>
+  <data name="FieldReason" xml:space="preserve"><value>原因</value></data>
+  <data name="FieldType" xml:space="preserve"><value>设备类型</value></data>
+  <data name="FieldWarehouse" xml:space="preserve"><value>仓库</value></data>
+  <data name="FilterSearch" xml:space="preserve"><value>名称或编号</value></data>
+  <data name="FilterType" xml:space="preserve"><value>设备类型</value></data>
+  <data name="FilterWarehouse" xml:space="preserve"><value>仓库</value></data>
+  <data name="FormTitleCreate" xml:space="preserve"><value>登记设备</value></data>
+  <data name="FormTitleEdit" xml:space="preserve"><value>编辑设备</value></data>
+  <data name="HealthOk" xml:space="preserve"><value>无健康告警。</value></data>
+  <data name="InstallationHint" xml:space="preserve"><value>在移动应用的设置中以文本和二维码显示。8–100 个字母、数字、点、连字符、冒号或下划线。</value></data>
+  <data name="Loading" xml:space="preserve"><value>正在加载…</value></data>
+  <data name="NeverSeen" xml:space="preserve"><value>从未活动</value></data>
+  <data name="NoAttempts" xml:space="preserve"><value>没有失败的例外审批尝试。</value></data>
+  <data name="NoResults" xml:space="preserve"><value>无结果</value></data>
+  <data name="PageDescription" xml:space="preserve"><value>登记并批准仓库使用的手机和扫描枪，查看其健康状况，并阻止丢失的设备。</value></data>
+  <data name="Pairing.Code" xml:space="preserve"><value>配对代码</value></data>
+  <data name="Pairing.Copied" xml:space="preserve"><value>代码已复制。</value></data>
+  <data name="Pairing.Copy" xml:space="preserve"><value>复制</value></data>
+  <data name="Pairing.CopyFailed" xml:space="preserve"><value>无法复制代码。请选中后手动复制。</value></data>
+  <data name="Pairing.Expired" xml:space="preserve"><value>未配对：配对代码已过期。请阻止设备后重新启用以获取新代码。</value></data>
+  <data name="Pairing.ExpiredNow" xml:space="preserve"><value>代码已过期。请阻止设备后重新启用以获取新代码。</value></data>
+  <data name="Pairing.Hint" xml:space="preserve"><value>在手机上打开移动应用并扫描此二维码，或输入代码。手机随后会收到自己的密钥。</value></data>
+  <data name="Pairing.Left" xml:space="preserve"><value>剩余时间：{0}:{1}</value></data>
+  <data name="Pairing.Once" xml:space="preserve"><value>代码仅此时显示。关闭此面板后不会再次显示。</value></data>
+  <data name="Pairing.QrAlt" xml:space="preserve"><value>配对二维码</value></data>
+  <data name="Pairing.Title" xml:space="preserve"><value>配对手机</value></data>
+  <data name="Pairing.Waiting" xml:space="preserve"><value>等待手机配对 — 代码有效期至 {0}。</value></data>
+  <data name="PickerUnavailable" xml:space="preserve"><value>部分选项目前无法加载。</value></data>
+  <data name="QuickView" xml:space="preserve"><value>快速查看</value></data>
+  <data name="ReactivateIntro" xml:space="preserve"><value>旧密钥将失效。手机需在 10 分钟内扫描接下来显示的二维码以获取新密钥。</value></data>
+  <data name="ReactivateTitle" xml:space="preserve"><value>重新启用“{0}”</value></data>
+  <data name="ReasonHint" xml:space="preserve"><value>10 至 500 个字符。原因会保存在设备历史中。</value></data>
+  <data name="Retry" xml:space="preserve"><value>重试</value></data>
+  <data name="ScanDevicesTitle" xml:space="preserve"><value>扫描设备</value></data>
+  <data name="Searching" xml:space="preserve"><value>正在搜索…</value></data>
+  <data name="SectionAttempts" xml:space="preserve"><value>例外审批尝试</value></data>
+  <data name="SectionBlock" xml:space="preserve"><value>阻止记录</value></data>
+  <data name="SectionDevice" xml:space="preserve"><value>设备</value></data>
+  <data name="SectionHealth" xml:space="preserve"><value>状态与健康</value></data>
+  <data name="ValidationInstallation" xml:space="preserve"><value>请输入移动应用中显示的安装标识（8–100 个字符）。</value></data>
+  <data name="ValidationName" xml:space="preserve"><value>请输入 2 至 80 个字符的名称。</value></data>
+  <data name="ValidationReason" xml:space="preserve"><value>请输入 10 至 500 个字符的原因。</value></data>
+  <data name="WarehouseHint" xml:space="preserve"><value>留空则设备可在公司所有仓库扫描。</value></data>
+  <data name="WarehousePlaceholder" xml:space="preserve"><value>任意仓库</value></data>
+</root>

@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, ...</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, ...</value></resheader>
+  <data name="Barcode.Error.BARCODE_COMPANY_CODE_INVALID" xml:space="preserve"><value>El código de la empresa no puede usarse para los números de dispositivo. Pida a su administrador que corrija el registro de la empresa.</value></data>
+  <data name="Barcode.Error.BARCODE_CONFLICT" xml:space="preserve"><value>Otra persona cambió el registro. Recargue e inténtelo de nuevo.</value></data>
+  <data name="Barcode.Error.BARCODE_DEVICE_ALREADY_REGISTERED" xml:space="preserve"><value>Ya hay un dispositivo registrado con este identificador de instalación en esta empresa.</value></data>
+  <data name="Barcode.Error.BARCODE_DEVICE_NAME_TAKEN" xml:space="preserve"><value>Otro dispositivo en uso ya tiene este nombre.</value></data>
+  <data name="Barcode.Error.BARCODE_DEVICE_NOT_FOUND" xml:space="preserve"><value>No se encontró el dispositivo.</value></data>
+  <data name="Barcode.Error.BARCODE_INVALID_STATE" xml:space="preserve"><value>Esta acción no es posible en el estado actual del dispositivo.</value></data>
+  <data name="Barcode.Error.BARCODE_INVENTORY_UNAVAILABLE" xml:space="preserve"><value>No se pudo acceder al servicio de almacén. Inténtelo de nuevo.</value></data>
+  <data name="Barcode.Error.BARCODE_PIN_LOCKED" xml:space="preserve"><value>El PIN queda bloqueado un tiempo tras demasiados intentos erróneos.</value></data>
+  <data name="Barcode.Error.BARCODE_REASON_REQUIRED" xml:space="preserve"><value>Escriba un motivo de 10 a 500 caracteres.</value></data>
+  <data name="Barcode.Error.BARCODE_RECORD_CODE_UNAVAILABLE" xml:space="preserve"><value>No se pudo emitir un número de dispositivo en este momento. Inténtelo de nuevo en breve.</value></data>
+  <data name="Barcode.Error.BARCODE_SCAN_NOT_FOUND" xml:space="preserve"><value>No se encontró la lectura.</value></data>
+  <data name="Barcode.Error.COMPANY_NOT_SELECTED" xml:space="preserve"><value>Seleccione primero una empresa.</value></data>
+  <data name="Barcode.Error.Conflict" xml:space="preserve"><value>El registro cambió. Recargue e inténtelo de nuevo.</value></data>
+  <data name="Barcode.Error.Generic" xml:space="preserve"><value>Algo salió mal. Inténtelo de nuevo.</value></data>
+  <data name="Barcode.Error.IDEMPOTENCY_KEY_REUSED" xml:space="preserve"><value>Esta solicitud ya se envió con otro contenido. Recargue la página e inténtelo de nuevo.</value></data>
+  <data name="Barcode.Error.INVALID_REQUEST" xml:space="preserve"><value>Algunos valores no son válidos. Revíselos e inténtelo de nuevo.</value></data>
+  <data name="Barcode.Error.Invalid" xml:space="preserve"><value>No se pudo aceptar la solicitud. Revise los valores.</value></data>
+  <data name="Barcode.Error.LEGAL_ENTITY_MASTER_UNAVAILABLE" xml:space="preserve"><value>No se pudo leer el registro de la empresa en este momento. Inténtelo de nuevo en breve.</value></data>
+  <data name="Barcode.Error.NoPermission" xml:space="preserve"><value>No tiene permiso para esta acción.</value></data>
+  <data name="Barcode.Error.NotFound" xml:space="preserve"><value>No se encontró el registro.</value></data>
+  <data name="Barcode.Error.ServiceUnavailable" xml:space="preserve"><value>No se pudo acceder al servicio de almacén.</value></data>
+  <data name="Barcode.Error.SessionExpired" xml:space="preserve"><value>Su sesión ha finalizado. Inicie sesión de nuevo.</value></data>
+  <data name="Barcode.Error.TooLarge" xml:space="preserve"><value>Hay demasiadas filas para exportar. Acote los filtros.</value></data>
+  <data name="Barcode.Error.UNKNOWN_LOCATION" xml:space="preserve"><value>El almacén no es un almacén activo de esta empresa.</value></data>
+  <data name="Barcode.Error.VALIDATION_ERROR" xml:space="preserve"><value>Revise los valores señalados e inténtelo de nuevo.</value></data>
+  <data name="Barcode.Saved.Settings" xml:space="preserve"><value>La configuración se guardó.</value></data>
+  <data name="BarcodeSettingsTitle" xml:space="preserve"><value>Configuración de códigos de barras</value></data>
+  <data name="CompanyLabel" xml:space="preserve"><value>Empresa</value></data>
+  <data name="CompanyPlaceholder" xml:space="preserve"><value>Seleccione una empresa</value></data>
+  <data name="CompanySelectHint" xml:space="preserve"><value>Seleccione la empresa cuya configuración desea ver.</value></data>
+  <data name="CompanyUnavailable" xml:space="preserve"><value>Las empresas no se pueden cargar en este momento.</value></data>
+  <data name="Field.lowBatteryPercent" xml:space="preserve"><value>Batería baja por debajo de (%)</value></data>
+  <data name="Field.pinLockMinutes" xml:space="preserve"><value>Duración del bloqueo de PIN (minutos)</value></data>
+  <data name="Field.pinMaxAttempts" xml:space="preserve"><value>Intentos de PIN erróneos antes del bloqueo</value></data>
+  <data name="Field.pinValidityDays" xml:space="preserve"><value>Validez del PIN (días)</value></data>
+  <data name="Field.scanSessionMaxMinutes" xml:space="preserve"><value>Duración de la sesión de lectura (minutos)</value></data>
+  <data name="Field.silentDeviceHours" xml:space="preserve"><value>Dispositivo sin señal tras (horas)</value></data>
+  <data name="Hint.lowBatteryPercent" xml:space="preserve"><value>Un dispositivo que informa menos que esto se marca como «Batería baja».</value></data>
+  <data name="Hint.pinLockMinutes" xml:space="preserve"><value>Cuánto tiempo permanece bloqueado un PIN.</value></data>
+  <data name="Hint.pinMaxAttempts" xml:space="preserve"><value>Tras este número de PIN erróneos, el PIN del supervisor se bloquea.</value></data>
+  <data name="Hint.pinValidityDays" xml:space="preserve"><value>Un supervisor debe definir un PIN nuevo tras estos días.</value></data>
+  <data name="Hint.scanSessionMaxMinutes" xml:space="preserve"><value>Una lectura sigue siendo válida para confirmar una tarea durante este tiempo.</value></data>
+  <data name="Hint.silentDeviceHours" xml:space="preserve"><value>Un dispositivo no visto durante este tiempo se marca como «Sin señal».</value></data>
+  <data name="Loading" xml:space="preserve"><value>Cargando…</value></data>
+  <data name="NeverUpdated" xml:space="preserve"><value>Estos son los valores predeterminados; aún no se ha cambiado nada.</value></data>
+  <data name="PageDescription" xml:space="preserve"><value>Defina los umbrales de salud de los dispositivos de la empresa, las reglas del PIN de supervisor y la duración de una sesión de lectura.</value></data>
+  <data name="ReadOnlyNote" xml:space="preserve"><value>Puede ver esta configuración pero no cambiarla.</value></data>
+  <data name="Retry" xml:space="preserve"><value>Reintentar</value></data>
+  <data name="UpdatedAt" xml:space="preserve"><value>Último cambio: {0}</value></data>
+  <data name="ValidationRange" xml:space="preserve"><value>Escriba un número entero de {0} a {1}.</value></data>
+</root>

@@ -307,6 +307,107 @@ public sealed class TenantSecretLeakScanTests : IClassFixture<ReplicaSetClassFix
         AssertAbsent(sentinel, await host.DumpAsync(), "the raw dump of every collection");
     }
 
+    /// <summary>
+    /// MOD-0012-FU01 AC-18 — the read path leaks the value nowhere but into the 200 body of resolve. Two sentinels (the
+    /// current value and, through a verification grace window, the previous one) are resolved (200, <c>Use</c> and
+    /// <c>Verify</c>) and run through resolve's error paths (400 — with the value pasted into the body —, 403, 404, 409, a real
+    /// 500 / 503 from the cipher and an injected 500); afterwards they are searched — UTF-8 and base64 — in every error
+    /// answer, every log line of every level, every <see cref="System.Diagnostics.Activity"/> of every source (tags, events,
+    /// baggage, names) and the raw dump of every collection. A resolve writes NO audit record (owner decision Q-8).
+    /// </summary>
+    [Fact]
+    public async Task ReadPath_SentinelAbsentFromLogsSpansAudit()
+    {
+        var previous = Http.Sentinel();
+        var sentinel = Http.Sentinel();
+        Assert.Equal(48, sentinel.Length);
+        using var spans = new TenantSecretActivityCapture();
+        await using var host = await Host.StartAsync(_mongo, "diten_tenant_secret_read_leak");
+        await using var failing = await Host.StartOnAsync(_mongo.Client, host.Database, new TenantSecretHostOptions
+        {
+            ConfigureServices = services =>
+            {
+                services.RemoveAll<ITenantSecretCipher>();
+                services.AddSingleton<ITenantSecretCipher, ThrowingCipher>();
+            }
+        });
+        await using var otherKeyBytes = await Host.StartOnAsync(_mongo.Client, host.Database, new TenantSecretHostOptions
+        {
+            KekCurrentId = Host.KekIdA,
+            KekCurrent = Host.TestOnlyKekB
+        });
+        await using var kekGone = await Host.StartOnAsync(_mongo.Client, host.Database, new TenantSecretHostOptions
+        {
+            KekCurrentId = Host.KekIdB,
+            KekCurrent = Host.TestOnlyKekB
+        });
+        var hosts = new[] { host, failing, otherKeyBytes, kekGone };
+
+        var written = await host.WriteAsync(Http.A, Http.UserA, Http.Body(name: "InboundSigningSecret", value: previous));
+        Assert.Equal(200, (await host.RotateAsync(Http.A, Http.UserA, written.VaultRef, Host.RotateBody(sentinel, 1, 24))).Status);
+        var recordsBefore = await host.CountAsync("audit_outbox");
+        Assert.Equal(2, recordsBefore);
+
+        var use = await host.ResolveAsync(Http.A, written.VaultRef);
+        var verify = await host.ResolveAsync(Http.A, written.VaultRef, Host.UseBody("Verify"));
+        var errors = new List<TenantSecretAnswer>
+        {
+            await host.ResolveAsync(Http.A, Guid.NewGuid().ToString("D")),                                                   // 404
+            await host.ResolveAsync(Http.B, written.VaultRef),                                                               // 404
+            await host.ResolveAsync(Http.A, written.VaultRef, "{\"use\":\"" + sentinel + "\"}"),                             // 400, the value pasted into the body
+            await host.ResolveAsync(Http.A, written.VaultRef, "{\"" + previous + "\":1"),                                    // 400, broken JSON
+            await host.ResolveAsync(Http.A, written.VaultRef, serviceToken: Host.ServiceToken(Http.A, Guid.NewGuid())),      // 403
+            await host.SendAsync(HttpMethod.Post, $"{Host.BasePath}/{written.VaultRef}/resolve", null),                      // 401
+            await otherKeyBytes.ResolveAsync(Http.A, written.VaultRef, Host.UseBody("Verify")),                              // 500, the tag does not verify
+            await kekGone.ResolveAsync(Http.A, written.VaultRef),                                                            // 503
+            await failing.ResolveAsync(Http.A, written.VaultRef, Host.UseBody("Verify"))                                     // 500 injected
+        };
+        Assert.Equal(recordsBefore, await host.CountAsync("audit_outbox"));                                                  // Q-8: reading records nothing
+        Assert.Equal(200, (await host.RevokeAsync(Http.A, Http.UserA, written.VaultRef, 2)).Status);
+        errors.Add(await host.ResolveAsync(Http.A, written.VaultRef, Host.UseBody("Verify")));                               // 409
+        Assert.Equal(recordsBefore + 1, await host.CountAsync("audit_outbox"));                                              // only the revocation's own record
+
+        // Control: the value DID travel — both sentinels were in the 200 answers, so the scans below are not vacuous.
+        Assert.Equal((200, sentinel), (use.Status, use.Value));
+        Assert.Equal((200, sentinel, previous), (verify.Status, verify.Value, verify.Data!.Value.GetProperty("previous").GetProperty("value").GetString()));
+        Assert.Equal(new[] { 404, 404, 400, 400, 403, 401, 500, 503, 500, 409 }, errors.Select(answer => answer.Status));
+
+        void Scan(byte[] haystack, string where)
+        {
+            AssertAbsent(sentinel, haystack, where);
+            AssertAbsent(previous, haystack, where);
+        }
+
+        foreach (var answer in errors)
+        {
+            Scan(Encoding.UTF8.GetBytes(answer.Printed), $"a {answer.Status} answer");
+        }
+
+        var logs = hosts.SelectMany(h => h.Logs.Entries).ToArray();
+        Assert.Contains(logs, entry => entry.Text.Contains("ResolveTenantSecretQuery", StringComparison.Ordinal));           // the pipeline did log
+        Assert.Contains(logs, entry => entry.Level >= LogLevel.Error && entry.Text.Contains("the cipher failed (test)", StringComparison.Ordinal));
+        Assert.Contains(logs, entry => entry.Level >= LogLevel.Error && entry.Text.Contains("failed its integrity check", StringComparison.Ordinal));
+        foreach (var entry in logs)
+        {
+            Scan(Encoding.UTF8.GetBytes(entry.Text), $"a log line ({entry.Level}, {entry.Category})");
+        }
+
+        var activities = spans.Activities.ToArray();
+        var requestSpans = activities.Count(activity => activity.OperationName == "Microsoft.AspNetCore.Hosting.HttpRequestIn");
+        Assert.True(requestSpans >= 12, $"only {requestSpans} of {activities.Length} activities are HTTP requests");   // every resolve above made a span
+        foreach (var activity in activities)
+        {
+            Scan(Encoding.UTF8.GetBytes(TenantSecretActivityCapture.Print(activity)), $"activity {activity.Source.Name} / {activity.OperationName}");
+        }
+
+        await host.DeliveredAuditEventsAsync();   // audit_outbox → audit_events, so both are in the dump
+        var collections = await (await host.Database.ListCollectionNamesAsync()).ToListAsync();
+        Assert.Contains("audit_outbox", collections);
+        Assert.Contains("audit_events", collections);
+        Scan(await host.DumpAsync(), "the raw dump of every collection");
+        Assert.Equal(3, (await host.DeliveredAuditEventsAsync()).Count);                                                     // written, rotated, revoked
+    }
+
     /// <summary>An injected failure after the value has reached the handler.</summary>
     private sealed class ThrowingCipher : ITenantSecretCipher
     {
@@ -341,17 +442,73 @@ public sealed class TenantSecretDtoShapeTests
             .ToArray();
 
         Assert.Equal(
-            new[] { nameof(TenantSecretMetadataDto), nameof(TenantSecretRevokeResult), nameof(TenantSecretWriteResult) },
+            new[]
+            {
+                nameof(TenantSecretMetadataDto), nameof(TenantSecretResolvePreviousResult), nameof(TenantSecretResolveResult),
+                nameof(TenantSecretRevokeResult), nameof(TenantSecretWriteResult)
+            },
             dtos.Select(type => type.Name).Order(StringComparer.Ordinal));
-        foreach (var property in dtos.SelectMany(type => type.GetProperties(BindingFlags.Public | BindingFlags.Instance)))
+
+        // DL-2 — the resolve answer and its previous-value part are the ONE exception, BY NAME (pack AC-15 "resolve cevabı
+        // dışında"). Every other DTO: no forbidden type, no forbidden name — exactly as before.
+        var valueCarriers = new[] { typeof(TenantSecretResolveResult), typeof(TenantSecretResolvePreviousResult) };
+        var others = dtos.Except(valueCarriers).ToArray();
+        Assert.Equal(3, others.Length);
+        foreach (var property in others.SelectMany(type => type.GetProperties(BindingFlags.Public | BindingFlags.Instance)))
         {
             Assert.DoesNotContain(property.PropertyType, forbiddenTypes);
             Assert.DoesNotContain(property.Name, forbiddenNames, StringComparer.OrdinalIgnoreCase);
+            Assert.DoesNotContain(property.PropertyType, valueCarriers);          // nor a value carrier nested in another DTO
         }
 
         Assert.Equal(
             new[] { "ExpiresAt", "Name", "SecretVersion", "SetAt", "SetBy", "State", "VaultRef" },
             typeof(TenantSecretMetadataDto).GetProperties().Select(property => property.Name).Order(StringComparer.Ordinal));
+
+        // The exception is pinned to its exact members and types: a value as text, never bytes or an envelope.
+        Assert.Equal(
+            new[] { "ExpiresAt:DateTime?", "Previous:TenantSecretResolvePreviousResult", "SecretVersion:Int32", "Value:String" },
+            Shape(typeof(TenantSecretResolveResult)));
+        Assert.Equal(
+            new[] { "SecretVersion:Int32", "ValidUntil:DateTime", "Value:String" },
+            Shape(typeof(TenantSecretResolvePreviousResult)));
+        foreach (var property in valueCarriers.SelectMany(type => type.GetProperties(BindingFlags.Public | BindingFlags.Instance)))
+        {
+            Assert.DoesNotContain(property.PropertyType, forbiddenTypes);
+        }
+    }
+
+    private static string[] Shape(Type type) =>
+        type.GetProperties(BindingFlags.Public | BindingFlags.Instance)
+            .Select(property => property.Name + ":" + (Nullable.GetUnderlyingType(property.PropertyType) is { } inner
+                ? inner.Name + "?"
+                : property.PropertyType.Name))
+            .Order(StringComparer.Ordinal)
+            .ToArray();
+
+    [Fact]
+    public void The_resolve_answer_prints_REDACTED_and_writes_previous_only_when_it_is_there()
+    {
+        var sentinel = Http.Sentinel();
+        var previousSentinel = Http.Sentinel();
+        var plain = new TenantSecretResolveResult(sentinel, 2, null);
+        var withPrevious = plain with { Previous = new TenantSecretResolvePreviousResult(previousSentinel, 1, DateTime.UtcNow) };
+
+        foreach (var printed in new[] { plain.ToString(), withPrevious.ToString(), $"{withPrevious}", withPrevious.Previous!.ToString() })
+        {
+            Assert.DoesNotContain(sentinel, printed);
+            Assert.DoesNotContain(previousSentinel, printed);
+            Assert.Contains("Value = " + SensitiveSecretValue.Redacted, printed);
+        }
+
+        var options = new JsonSerializerOptions(JsonSerializerDefaults.Web);
+        using var plainJson = JsonDocument.Parse(JsonSerializer.Serialize(plain, options));
+        using var previousJson = JsonDocument.Parse(JsonSerializer.Serialize(withPrevious, options));
+        Assert.Equal(new[] { "expiresAt", "secretVersion", "value" }, plainJson.RootElement.EnumerateObject().Select(m => m.Name).Order(StringComparer.Ordinal));
+        Assert.Equal(
+            new[] { "expiresAt", "previous", "secretVersion", "value" },
+            previousJson.RootElement.EnumerateObject().Select(m => m.Name).Order(StringComparer.Ordinal));
+        Assert.Equal(sentinel, plainJson.RootElement.GetProperty("value").GetString());
     }
 
     [Fact]

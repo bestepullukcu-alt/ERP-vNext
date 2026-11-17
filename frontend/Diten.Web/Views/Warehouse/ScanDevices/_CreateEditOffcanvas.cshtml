@@ -1,0 +1,116 @@
+@model Diten.Web.Models.Warehouse.ScanDeviceWriteRequest
+@using Diten.Web.Views.Warehouse.ScanDevices
+@using Diten.Web.Models.Warehouse
+@using Microsoft.AspNetCore.Mvc.Localization
+@inject IHtmlLocalizer<ScanDevicesIndex> Localizer
+@inject IHtmlLocalizer<Diten.Web.SharedResource> SharedLocalizer
+@*
+    Register / edit (pack §11: 6 fields — name, type, platform, warehouse, installation id, note). Type, platform and installation id are set
+    once: the edit form shows them read-only. The form is filled and sent by index.js (no asp-for binding, the Index passes no model); the
+    model directive names the write contract it produces — ScanDeviceWriteRequest, the body the proxy controller reads.
+
+    After a registration the SAME panel shows the one-time pairing QR + code + the time left (pack §8.2, AC-36). The device key is never here.
+    When the panel closes the code is wiped and is not shown again.
+*@
+<div class="offcanvas offcanvas-end" tabindex="-1" id="offcanvasCreateEdit" aria-labelledby="offcanvasCreateEditLabel">
+    <div class="offcanvas-header p-4">
+        <h5 id="offcanvasCreateEditLabel" class="offcanvas-title">-</h5>
+        <button type="button" class="btn-close text-reset wh-touch" data-bs-dismiss="offcanvas" aria-label="@SharedLocalizer["Cancel"]"></button>
+    </div>
+
+    <div class="offcanvas-body border-top p-4">
+        <div id="formScanDeviceAlert" class="alert alert-danger d-none" role="alert"></div>
+
+        <form id="formScanDevice" class="pt-0" novalidate>
+            @Html.AntiForgeryToken()
+
+            <div class="row g-4">
+                <div class="col-12">
+                    <label for="deviceName" class="form-label fw-medium">@Localizer["FieldName"] <span class="text-danger">*</span></label>
+                    <div class="diten-field">
+                        <i class="bx bx-mobile-alt diten-field-icon" aria-hidden="true"></i>
+                        <input id="deviceName" type="text" class="form-control" minlength="2" maxlength="80" required autocomplete="off" />
+                    </div>
+                    <div class="invalid-feedback d-block" id="deviceNameError"></div>
+                </div>
+
+                <div class="col-12 col-sm-6" data-create-only>
+                    <label for="deviceType" class="form-label fw-medium">@Localizer["FieldType"] <span class="text-danger">*</span></label>
+                    <select id="deviceType" class="form-select" required>
+                        @foreach (var type in BarcodeProxy.DeviceTypes)
+                        {
+                            <option value="@type">@Localizer["Barcode.DeviceType." + type]</option>
+                        }
+                    </select>
+                </div>
+
+                <div class="col-12 col-sm-6" data-create-only>
+                    <label for="devicePlatform" class="form-label fw-medium">@Localizer["FieldPlatform"] <span class="text-danger">*</span></label>
+                    <select id="devicePlatform" class="form-select" required>
+                        @foreach (var platform in BarcodeProxy.Platforms)
+                        {
+                            <option value="@platform">@Localizer["Barcode.Platform." + platform]</option>
+                        }
+                    </select>
+                </div>
+
+                <div class="col-12" data-create-only>
+                    <label for="deviceInstallation" class="form-label fw-medium">@Localizer["FieldInstallation"] <span class="text-danger">*</span></label>
+                    <div class="diten-field">
+                        <i class="bx bx-fingerprint diten-field-icon" aria-hidden="true"></i>
+                        <input id="deviceInstallation" type="text" class="form-control font-monospace" minlength="8" maxlength="100" required autocomplete="off" spellcheck="false" />
+                    </div>
+                    <small class="text-muted d-block mt-1">@Localizer["InstallationHint"]</small>
+                    <div class="invalid-feedback d-block" id="deviceInstallationError"></div>
+                </div>
+
+                <div class="col-12 d-none" data-edit-only>
+                    <dl class="row g-2 mb-0">
+                        <dt class="col-5 text-muted fw-normal">@Localizer["FieldType"]</dt><dd class="col-7 mb-0" id="deviceTypeText">-</dd>
+                        <dt class="col-5 text-muted fw-normal">@Localizer["FieldPlatform"]</dt><dd class="col-7 mb-0" id="devicePlatformText">-</dd>
+                        <dt class="col-5 text-muted fw-normal">@Localizer["FieldInstallation"]</dt><dd class="col-7 mb-0 text-break font-monospace" id="deviceInstallationText">-</dd>
+                    </dl>
+                </div>
+
+                <div class="col-12">
+                    <label for="deviceWarehouse" class="form-label fw-medium">@Localizer["FieldWarehouse"]</label>
+                    <div class="diten-field">
+                        <i class="bx bx-buildings diten-field-icon" aria-hidden="true"></i>
+                        <select id="deviceWarehouse" class="form-select" data-placeholder="@Localizer["WarehousePlaceholder"]">
+                            <option value=""></option>
+                        </select>
+                    </div>
+                    <small class="text-muted d-block mt-1">@Localizer["WarehouseHint"]</small>
+                </div>
+
+                <div class="col-12">
+                    <label for="deviceNote" class="form-label fw-medium">@Localizer["FieldNote"]</label>
+                    <div class="diten-field">
+                        <i class="bx bx-note diten-field-icon diten-field-icon--top" aria-hidden="true"></i>
+                        <textarea id="deviceNote" class="form-control" rows="3" maxlength="500"></textarea>
+                    </div>
+                </div>
+            </div>
+        </form>
+
+        @* The one-time pairing code (pack §8.2): QR + copyable code + the time left. Wiped when the panel closes. *@
+        <section class="d-none" data-pairing aria-live="polite">
+            <div class="alert alert-success" role="status" data-pairing-saved></div>
+            <h6 class="mb-2">@Localizer["Pairing.Title"]</h6>
+            <p class="text-muted">@Localizer["Pairing.Hint"]</p>
+            <div class="text-center mb-3"><img data-pairing-qr class="img-fluid border rounded p-2 bg-white" alt="@Localizer["Pairing.QrAlt"]" /></div>
+            <label class="form-label fw-medium" for="pairingCodeCreate">@Localizer["Pairing.Code"]</label>
+            <div class="input-group mb-2">
+                <input id="pairingCodeCreate" type="text" class="form-control font-monospace" readonly data-pairing-code autocomplete="off" />
+                <button type="button" class="btn btn-outline-secondary" data-pairing-copy><i class="bx bx-copy me-1" aria-hidden="true"></i>@Localizer["Pairing.Copy"]</button>
+            </div>
+            <p class="mb-1"><i class="bx bx-time-five me-1" aria-hidden="true"></i><span data-pairing-left></span></p>
+            <small class="text-muted d-block">@Localizer["Pairing.Once"]</small>
+        </section>
+    </div>
+
+    <div class="offcanvas-footer backbone-offcanvas-actions border-top p-4 d-flex justify-content-between gap-2">
+        <button type="button" class="btn btn-label-secondary" data-bs-dismiss="offcanvas" id="btnCloseScanDevice">@SharedLocalizer["Cancel"]</button>
+        <button data-dt-primary="enter" type="button" id="btnSaveScanDevice" class="btn btn-primary">@SharedLocalizer["Save"]</button>
+    </div>
+</div>

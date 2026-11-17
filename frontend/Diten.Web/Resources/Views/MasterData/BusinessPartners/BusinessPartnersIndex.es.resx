@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Code" xml:space="preserve"><value>Código de socio</value></data>
+  <data name="LegalName" xml:space="preserve"><value>Razón social</value></data>
+  <data name="ShortName" xml:space="preserve"><value>Nombre corto</value></data>
+  <data name="CountryCode" xml:space="preserve"><value>País</value></data>
+  <data name="City" xml:space="preserve"><value>Ciudad</value></data>
+  <data name="Roles" xml:space="preserve"><value>Roles</value></data>
+  <data name="Status" xml:space="preserve"><value>Estado</value></data>
+  <data name="UpdatedAt" xml:space="preserve"><value>Actualizado el</value></data>
+  <data name="Status_Active" xml:space="preserve"><value>Activo</value></data>
+  <data name="Status_Inactive" xml:space="preserve"><value>Inactivo</value></data>
+  <data name="Role_ThirdPartyLogistics" xml:space="preserve"><value>Socio 3PL</value></data>
+  <data name="BusinessPartnersTitle" xml:space="preserve"><value>Socios comerciales</value></data>
+  <data name="PageDescription" xml:space="preserve"><value>El registro maestro único de los socios externos — en esta versión, los socios 3PL. Los demás módulos leen los socios desde aquí.</value></data>
+  <data name="DetailsTitle" xml:space="preserve"><value>Detalles del socio comercial</value></data>
+  <data name="FormTitleCreate" xml:space="preserve"><value>Nuevo socio comercial</value></data>
+  <data name="FormTitleEdit" xml:space="preserve"><value>Editar socio comercial</value></data>
+  <data name="AddNew" xml:space="preserve"><value>Nuevo socio</value></data>
+  <data name="Actions" xml:space="preserve"><value>Acciones</value></data>
+  <data name="View" xml:space="preserve"><value>Ver</value></data>
+  <data name="Edit" xml:space="preserve"><value>Editar</value></data>
+  <data name="Deactivate" xml:space="preserve"><value>Desactivar</value></data>
+  <data name="Activate" xml:space="preserve"><value>Activar</value></data>
+  <data name="Back" xml:space="preserve"><value>Volver</value></data>
+  <data name="Cancel" xml:space="preserve"><value>Cancelar</value></data>
+  <data name="Save" xml:space="preserve"><value>Guardar</value></data>
+  <data name="Apply" xml:space="preserve"><value>Aplicar</value></data>
+  <data name="Reset" xml:space="preserve"><value>Restablecer</value></data>
+  <data name="ShowAll" xml:space="preserve"><value>Mostrar todo</value></data>
+  <data name="SelectPlaceholder" xml:space="preserve"><value>Seleccione…</value></data>
+  <data name="OpenDetails" xml:space="preserve"><value>Abrir detalles</value></data>
+  <data name="Loading" xml:space="preserve"><value>Cargando…</value></data>
+  <data name="EmptyState" xml:space="preserve"><value>Ningún socio comercial coincide.</value></data>
+  <data name="TaxNumber" xml:space="preserve"><value>Número fiscal</value></data>
+  <data name="MaskedBadge" xml:space="preserve"><value>enmascarado</value></data>
+  <data name="District" xml:space="preserve"><value>Distrito</value></data>
+  <data name="AddressLine" xml:space="preserve"><value>Línea de dirección</value></data>
+  <data name="PostalCode" xml:space="preserve"><value>Código postal</value></data>
+  <data name="Contacts" xml:space="preserve"><value>Contactos</value></data>
+  <data name="ContactType" xml:space="preserve"><value>Tipo de contacto</value></data>
+  <data name="ContactName" xml:space="preserve"><value>Nombre</value></data>
+  <data name="ContactEmail" xml:space="preserve"><value>Correo electrónico</value></data>
+  <data name="ContactPhone" xml:space="preserve"><value>Teléfono</value></data>
+  <data name="ContactType_Integration" xml:space="preserve"><value>Integración</value></data>
+  <data name="ContactType_Operations" xml:space="preserve"><value>Operaciones</value></data>
+  <data name="ContactType_Finance" xml:space="preserve"><value>Finanzas</value></data>
+  <data name="ContactType_Other" xml:space="preserve"><value>Otro</value></data>
+  <data name="AddContact" xml:space="preserve"><value>Añadir contacto</value></data>
+  <data name="RemoveContact" xml:space="preserve"><value>Quitar contacto</value></data>
+  <data name="NoContacts" xml:space="preserve"><value>No se ha añadido ningún contacto.</value></data>
+  <data name="ContactsNote" xml:space="preserve"><value>Solo datos de contacto profesionales, hasta 10 personas. Un contacto quitado se elimina de forma permanente.</value></data>
+  <data name="ContactsLimit" xml:space="preserve"><value>Un socio puede tener hasta 10 contactos.</value></data>
+  <data name="ContactRule" xml:space="preserve"><value>Introduzca un nombre de 2 a 120 caracteres y un correo electrónico o teléfono válido.</value></data>
+  <data name="SectionIdentity" xml:space="preserve"><value>Identidad</value></data>
+  <data name="SectionAddress" xml:space="preserve"><value>Dirección</value></data>
+  <data name="TabGeneral" xml:space="preserve"><value>Datos generales</value></data>
+  <data name="TabHistory" xml:space="preserve"><value>Historial</value></data>
+  <data name="CodeAutoNote" xml:space="preserve"><value>El código de socio se asigna automáticamente al guardar y nunca cambia.</value></data>
+  <data name="RolesReadOnlyNote" xml:space="preserve"><value>Los roles se asignan al crear el socio y no pueden cambiarse aquí. Para dejar de usar un socio, desactívelo.</value></data>
+  <data name="RoleAssignedAt" xml:space="preserve"><value>Asignado el</value></data>
+  <data name="RoleOther" xml:space="preserve"><value>Otro rol</value></data>
+  <data name="StatusReason" xml:space="preserve"><value>Motivo del estado</value></data>
+  <data name="StatusChangedAt" xml:space="preserve"><value>Estado cambiado el</value></data>
+  <data name="Hint_LegalName" xml:space="preserve"><value>Introduzca una razón social de 2 a 200 caracteres.</value></data>
+  <data name="Hint_ShortName" xml:space="preserve"><value>Introduzca un nombre corto de 2 a 60 caracteres.</value></data>
+  <data name="Hint_TaxNumber" xml:space="preserve"><value>Use hasta 30 letras, dígitos o guiones.</value></data>
+  <data name="Hint_Country" xml:space="preserve"><value>Elija un país.</value></data>
+  <data name="Hint_City" xml:space="preserve"><value>Introduzca una ciudad de hasta 100 caracteres.</value></data>
+  <data name="Hint_PostalCode" xml:space="preserve"><value>Use hasta 20 letras, dígitos, espacios o guiones.</value></data>
+  <data name="Hint_Role" xml:space="preserve"><value>Elija al menos un rol.</value></data>
+  <data name="FormInvalid" xml:space="preserve"><value>Revise los campos marcados.</value></data>
+  <data name="CountriesUnavailable" xml:space="preserve"><value>No se pudo cargar la lista de países, por lo que el socio no puede guardarse. Recargue la página para volver a intentarlo.</value></data>
+  <data name="DeactivateTitle" xml:space="preserve"><value>¿Desactivar este socio comercial?</value></data>
+  <data name="DeactivateSubtext" xml:space="preserve"><value>Un socio inactivo pasa a ser de solo lectura y no puede elegirse para nuevos vínculos. Los vínculos existentes no se ven afectados.</value></data>
+  <data name="ActivateTitle" xml:space="preserve"><value>¿Activar este socio comercial?</value></data>
+  <data name="ActivateSubtext" xml:space="preserve"><value>Un socio activo puede volver a editarse y elegirse para nuevos vínculos.</value></data>
+  <data name="ReasonLabel" xml:space="preserve"><value>Motivo</value></data>
+  <data name="ReasonLength" xml:space="preserve"><value>Introduzca un motivo de 10 a 500 caracteres.</value></data>
+  <data name="Deactivated" xml:space="preserve"><value>El socio comercial se desactivó.</value></data>
+  <data name="Activated" xml:space="preserve"><value>El socio comercial se activó.</value></data>
+  <data name="HistoryWhen" xml:space="preserve"><value>Fecha</value></data>
+  <data name="HistoryEvent" xml:space="preserve"><value>Evento</value></data>
+  <data name="HistoryActor" xml:space="preserve"><value>Por</value></data>
+  <data name="HistoryChangedFields" xml:space="preserve"><value>Campos modificados</value></data>
+  <data name="HistoryChange" xml:space="preserve"><value>Cambio</value></data>
+  <data name="HistoryReason" xml:space="preserve"><value>Motivo</value></data>
+  <data name="HistoryEmpty" xml:space="preserve"><value>Aún no hay entradas en el historial.</value></data>
+  <data name="HistoryLoadFailed" xml:space="preserve"><value>No se pudo cargar el historial.</value></data>
+  <data name="Event_created" xml:space="preserve"><value>Creado</value></data>
+  <data name="Event_updated" xml:space="preserve"><value>Actualizado</value></data>
+  <data name="Event_deactivated" xml:space="preserve"><value>Desactivado</value></data>
+  <data name="Event_activated" xml:space="preserve"><value>Activado</value></data>
+  <data name="Refusal_Forbidden" xml:space="preserve"><value>No tiene permiso para esta acción.</value></data>
+  <data name="Refusal_GatewayUnavailable" xml:space="preserve"><value>No se pudo contactar con el servicio. Inténtelo de nuevo en un momento.</value></data>
+  <data name="Refusal_TenantIdNotAllowed" xml:space="preserve"><value>La solicitud no fue aceptada: la organización se determina por su inicio de sesión y no puede enviarse.</value></data>
+  <data name="Error.MDM_BP_NOT_FOUND" xml:space="preserve"><value>No se encontró el socio comercial.</value></data>
+  <data name="Error.MDM_BP_SHORT_NAME_DUPLICATE" xml:space="preserve"><value>Este nombre corto ya lo usa otro socio comercial.</value></data>
+  <data name="Error.MDM_BP_TAX_NUMBER_DUPLICATE" xml:space="preserve"><value>Ya existe un socio comercial con este país y número fiscal.</value></data>
+  <data name="Error.MDM_BP_EXPECTED_VERSION_REQUIRED" xml:space="preserve"><value>La página no está actualizada. Recárguela e inténtelo de nuevo.</value></data>
+  <data name="Error.MDM_BP_VERSION_CONFLICT" xml:space="preserve"><value>Otra persona modificó el socio comercial. Recargue la página para ver los datos actuales.</value></data>
+  <data name="Error.MDM_BP_INACTIVE" xml:space="preserve"><value>Un socio comercial inactivo es de solo lectura. Actívelo primero.</value></data>
+  <data name="Error.MDM_BP_ALREADY_ACTIVE" xml:space="preserve"><value>El socio comercial ya está activo.</value></data>
+  <data name="Error.MDM_BP_ALREADY_INACTIVE" xml:space="preserve"><value>El socio comercial ya está inactivo.</value></data>
+  <data name="Error.MDM_BP_REASON_REQUIRED" xml:space="preserve"><value>Se requiere un motivo de 10 a 500 caracteres.</value></data>
+  <data name="Error.MDM_BP_ROLE_UNKNOWN" xml:space="preserve"><value>El rol no está definido.</value></data>
+  <data name="Error.MDM_BP_STATUS_UNKNOWN" xml:space="preserve"><value>El estado no está definido.</value></data>
+  <data name="Error.MDM_BP_ROLES_REQUIRED" xml:space="preserve"><value>Elija al menos un rol y ninguno repetido.</value></data>
+  <data name="Error.MDM_BP_CONTACT_INVALID" xml:space="preserve"><value>Revise los contactos: cada uno necesita un nombre de 2 a 120 caracteres y un correo electrónico o un teléfono, y puede haber 10 como máximo.</value></data>
+  <data name="Error.MDM_BP_RECORD_CODE_UNAVAILABLE" xml:space="preserve"><value>No se pudo contactar con el servicio de códigos, por lo que no se creó el socio comercial. Inténtelo de nuevo en un momento.</value></data>
+  <data name="Error.RECORD_CODE_PERMISSION_MISSING" xml:space="preserve"><value>No tiene permiso para obtener un código para este tipo de registro.</value></data>
+  <data name="Error.MDM_BP_VALIDATION_FAILED" xml:space="preserve"><value>Revise los valores introducidos.</value></data>
+  <data name="Error.EXPORT_TOO_LARGE" xml:space="preserve"><value>La exportación supera las 50 000 filas. Acote el filtro e inténtelo de nuevo.</value></data>
+  <data name="Error.MDM_BP_STORE_UNAVAILABLE" xml:space="preserve"><value>Los datos no se pudieron guardar en este momento. Inténtelo de nuevo.</value></data>
+  <data name="Error.MDM_BP_UNEXPECTED_ERROR" xml:space="preserve"><value>Se produjo un error inesperado.</value></data>
+</root>

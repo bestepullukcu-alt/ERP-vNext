@@ -1,0 +1,59 @@
+@using Diten.Web.Views.MasterData.BusinessPartners
+@using Diten.Web.Models.MasterData
+@using Microsoft.AspNetCore.Mvc.Localization
+@inject IHtmlLocalizer<BusinessPartnersIndex> Localizer
+@{
+    // The country list comes from the proxy, which answers only to a holder of the create or update key. A reader
+    // without either is not offered a country filter that could never be filled.
+    var canLoadCountries = ViewData["CanCreate"] as bool? == true || ViewData["CanUpdate"] as bool? == true;
+}
+
+@* Search is the list's own search box (code, short name, legal name); role, status and country are filtered here. *@
+<div id="inlineFilterHost">
+    <div class="collapse" id="inlineFilterCollapse">
+        <div class="pt-0 pb-3">
+            <form class="m-0" id="filterForm" data-no-tracker>
+                <div class="dt-filter-bar d-flex flex-wrap align-items-center gap-3">
+
+                    <div class="filter-chip filter-role">
+                        <select id="filterRole" class="form-select form-select-sm select2" data-placeholder="@Localizer["Roles"]">
+                            <option value="">@Localizer["ShowAll"]</option>
+                            @foreach (var role in BusinessPartnerVocabulary.Roles)
+                            {
+                                <option value="@role">@Localizer[$"Role_{role}"]</option>
+                            }
+                        </select>
+                    </div>
+
+                    <div class="filter-chip filter-status">
+                        <select id="filterStatus" class="form-select form-select-sm select2" data-placeholder="@Localizer["Status"]">
+                            <option value="">@Localizer["ShowAll"]</option>
+                            @foreach (var status in BusinessPartnerVocabulary.Statuses)
+                            {
+                                <option value="@status">@Localizer[$"Status_{status}"]</option>
+                            }
+                        </select>
+                    </div>
+
+                    @if (canLoadCountries)
+                    {
+                        <div class="filter-chip filter-country">
+                            <select id="filterCountry" class="form-select form-select-sm select2" data-placeholder="@Localizer["CountryCode"]">
+                                <option value="">@Localizer["ShowAll"]</option>
+                            </select>
+                        </div>
+                    }
+
+                    <div class="ms-auto d-flex gap-3">
+                        <button type="button" class="btn btn-sm btn-primary" id="btnFilterApply">
+                            @Localizer["Apply"]
+                        </button>
+                        <button type="reset" class="btn btn-sm btn-label-danger" id="btnFilterReset">
+                            @Localizer["Reset"]
+                        </button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

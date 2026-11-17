@@ -1,0 +1,274 @@
+@model Diten.Web.Models.MasterData.BusinessPartnerPageViewModel
+@using Diten.Web.Views.MasterData.BusinessPartners
+@using Microsoft.AspNetCore.Mvc.Localization
+@inject IHtmlLocalizer<BusinessPartnersIndex> Localizer
+@inject Diten.Web.Services.IPermissionSnapshot Perms
+@{
+    ViewData["Title"] = Localizer["DetailsTitle"].Value;
+    ViewData["PageCode"] = "BUSINESSPARTNERS";
+    Layout = "_LayoutTenantShell";
+}
+
+@* UAS-001 — without mdm.business-partners.read only the access-denied surface is drawn (403, no redirect). *@
+@if (ViewData["AccessDenied"] as bool? == true
+     || (!Perms.Has("mdm.business-partners.read") && !Diten.Web.Security.PermissionClaims.HasPermission(User, "mdm.business-partners.read")))
+{
+    <partial name="_AccessDenied" model="@Localizer["BusinessPartnersTitle"].Value" />
+    return;
+}
+
+@* The partner could not be read (not there / another tenant's — the same sentence; or MDM unreachable). *@
+@if (ViewData["LoadError"] is string loadError)
+{
+    <div class="alert alert-danger" role="alert" id="businessPartnerLoadError">@loadError</div>
+    <a href="/MasterData/BusinessPartners" class="btn btn-label-secondary">@Localizer["Back"]</a>
+    return;
+}
+
+@{
+    var partner = Model.Partner;
+    string Text(string? value) => string.IsNullOrWhiteSpace(value) ? "—" : value;
+    string Stamp(DateTimeOffset? value) => value is { } at
+        ? at.UtcDateTime.ToString("yyyy-MM-dd HH:mm", System.Globalization.CultureInfo.InvariantCulture) + " UTC"
+        : "—";
+    string Iso(DateTimeOffset? value) => value is { } at ? at.UtcDateTime.ToString("o", System.Globalization.CultureInfo.InvariantCulture) : string.Empty;
+}
+
+<div id="businessPartnerDetails"
+     data-id="@partner.Id.ToString("D")"
+     data-version="@partner.Version.ToString(System.Globalization.CultureInfo.InvariantCulture)"
+     data-status="@partner.Status">
+
+    <form id="businessPartnerToken" class="d-none" data-no-tracker>
+        @Html.AntiForgeryToken()
+    </form>
+
+    <div class="d-flex align-items-center justify-content-between mb-3">
+        <div>
+            <h5 class="mb-0">
+                @partner.ShortName
+                @if (partner.IsActive)
+                {
+                    <span class="badge bg-label-success ms-2">@Localizer["Status_Active"]</span>
+                }
+                else
+                {
+                    <span class="badge bg-label-secondary ms-2">@Localizer["Status_Inactive"]</span>
+                }
+            </h5>
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb mb-0">
+                    <li class="breadcrumb-item">
+                        <a href="/MasterData/BusinessPartners">@Localizer["BusinessPartnersTitle"]</a>
+                    </li>
+                    <li class="breadcrumb-item active text-primary">@partner.Code</li>
+                </ol>
+            </nav>
+        </div>
+        <div class="d-flex align-items-center gap-2">
+            <a href="/MasterData/BusinessPartners" class="btn btn-label-secondary">@Localizer["Back"]</a>
+            @if (Model.CanUpdate)
+            {
+                <a href="/MasterData/BusinessPartners/Edit/@partner.Id" class="btn btn-primary" id="btnEditBusinessPartner">@Localizer["Edit"]</a>
+            }
+            @if (Model.CanDeactivate)
+            {
+                <button type="button" class="btn btn-label-warning" data-status-action="deactivate">@Localizer["Deactivate"]</button>
+            }
+            @if (Model.CanActivate)
+            {
+                <button type="button" class="btn btn-label-success" data-status-action="activate">@Localizer["Activate"]</button>
+            }
+        </div>
+    </div>
+
+    <div class="nav-align-top">
+        <ul class="nav nav-tabs" role="tablist">
+            <li class="nav-item" role="presentation">
+                <button type="button" class="nav-link active" role="tab" data-bs-toggle="tab" data-bs-target="#bpTabGeneral" aria-controls="bpTabGeneral" aria-selected="true">@Localizer["TabGeneral"]</button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button type="button" class="nav-link" role="tab" data-bs-toggle="tab" data-bs-target="#bpTabContacts" aria-controls="bpTabContacts" aria-selected="false">@Localizer["Contacts"]</button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button type="button" class="nav-link" role="tab" data-bs-toggle="tab" data-bs-target="#bpTabRoles" aria-controls="bpTabRoles" aria-selected="false">@Localizer["Roles"]</button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button type="button" class="nav-link" role="tab" data-bs-toggle="tab" data-bs-target="#bpTabHistory" aria-controls="bpTabHistory" aria-selected="false" id="bpTabHistoryButton">@Localizer["TabHistory"]</button>
+            </li>
+        </ul>
+
+        <div class="tab-content">
+            @* ── General: the same two sections, in the same order, as the form (Identity, Address) ── *@
+            <div class="tab-pane fade show active" id="bpTabGeneral" role="tabpanel">
+                <section class="card backbone-preview-section p-4 mb-4 shadow-none border">
+                    <h6 class="text-uppercase text-heading fw-semibold mb-4">@Localizer["SectionIdentity"]</h6>
+                    <div class="row g-4">
+                        <div class="col-12 col-md-6">
+                            <div class="backbone-preview-label">@Localizer["Code"]</div>
+                            <div class="backbone-preview-value mt-1"><span class="fw-medium">@partner.Code</span></div>
+                        </div>
+                        <div class="col-12 col-md-6">
+                            <div class="backbone-preview-label">@Localizer["ShortName"]</div>
+                            <div class="backbone-preview-value mt-1">@partner.ShortName</div>
+                        </div>
+                        <div class="col-12 col-md-6">
+                            <div class="backbone-preview-label">@Localizer["LegalName"]</div>
+                            <div class="backbone-preview-value mt-1">@partner.LegalName</div>
+                        </div>
+                        <div class="col-12 col-md-6">
+                            <div class="backbone-preview-label">@Localizer["TaxNumber"]</div>
+                            <div class="backbone-preview-value mt-1">
+                                <span dir="ltr">@Text(partner.TaxNumber)</span>
+                                @if (partner.IsTaxNumberMasked)
+                                {
+                                    <span class="badge bg-label-secondary ms-2" id="businessPartnerTaxMasked">@Localizer["MaskedBadge"]</span>
+                                }
+                            </div>
+                        </div>
+                        <div class="col-12 col-md-6">
+                            <div class="backbone-preview-label">@Localizer["Status"]</div>
+                            <div class="backbone-preview-value mt-1">@Localizer[partner.IsActive ? "Status_Active" : "Status_Inactive"]</div>
+                        </div>
+                        <div class="col-12 col-md-6">
+                            <div class="backbone-preview-label">@Localizer["UpdatedAt"]</div>
+                            <div class="backbone-preview-value mt-1"><time data-bp-time="@Iso(partner.UpdatedAt ?? partner.CreatedAt)">@Stamp(partner.UpdatedAt ?? partner.CreatedAt)</time></div>
+                        </div>
+                        @if (!string.IsNullOrWhiteSpace(partner.StatusReason))
+                        {
+                        <div class="col-12 col-md-6">
+                                <div class="backbone-preview-label">@Localizer["StatusReason"]</div>
+                                <div class="backbone-preview-value mt-1">@partner.StatusReason</div>
+                            </div>
+                        <div class="col-12 col-md-6">
+                                <div class="backbone-preview-label">@Localizer["StatusChangedAt"]</div>
+                                <div class="backbone-preview-value mt-1"><time data-bp-time="@Iso(partner.StatusChangedAt)">@Stamp(partner.StatusChangedAt)</time></div>
+                            </div>
+                        }
+                    </div>
+                </section>
+
+                <section class="card backbone-preview-section p-4 shadow-none border">
+                    <h6 class="text-uppercase text-heading fw-semibold mb-4">@Localizer["SectionAddress"]</h6>
+                    <div class="row g-4">
+                        <div class="col-12 col-md-6">
+                            <div class="backbone-preview-label">@Localizer["CountryCode"]</div>
+                            <div class="backbone-preview-value mt-1">@Text(partner.Address.CountryCode)</div>
+                        </div>
+                        <div class="col-12 col-md-6">
+                            <div class="backbone-preview-label">@Localizer["City"]</div>
+                            <div class="backbone-preview-value mt-1">@Text(partner.Address.City)</div>
+                        </div>
+                        <div class="col-12 col-md-6">
+                            <div class="backbone-preview-label">@Localizer["District"]</div>
+                            <div class="backbone-preview-value mt-1">@Text(partner.Address.District)</div>
+                        </div>
+                        <div class="col-12 col-md-6">
+                            <div class="backbone-preview-label">@Localizer["PostalCode"]</div>
+                            <div class="backbone-preview-value mt-1">@Text(partner.Address.PostalCode)</div>
+                        </div>
+                        <div class="col-12">
+                            <div class="backbone-preview-label">@Localizer["AddressLine"]</div>
+                            <div class="backbone-preview-value mt-1">@Text(partner.Address.AddressLine)</div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            @* ── Contacts (business contact only: type, name, e-mail, phone) ── *@
+            <div class="tab-pane fade" id="bpTabContacts" role="tabpanel">
+                <section class="card backbone-preview-section p-4 shadow-none border">
+                    <h6 class="text-uppercase text-heading fw-semibold mb-4">@Localizer["Contacts"]</h6>
+                    @if (partner.Contacts.Count == 0)
+                    {
+                        <p class="text-muted mb-0">@Localizer["NoContacts"]</p>
+                    }
+                    else
+                    {
+                        <div class="table-responsive">
+                            <table class="table table-sm mb-0">
+                                <thead>
+                                    <tr>
+                                        <th>@Localizer["ContactType"]</th>
+                                        <th>@Localizer["ContactName"]</th>
+                                        <th>@Localizer["ContactEmail"]</th>
+                                        <th>@Localizer["ContactPhone"]</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach (var contact in partner.Contacts)
+                                    {
+                                        var typeLabel = Localizer[$"ContactType_{contact.Type}"];
+                                        <tr>
+                                            <td>@(typeLabel.IsResourceNotFound ? Localizer["ContactType_Other"] : typeLabel)</td>
+                                            <td>@Text(contact.Name)</td>
+                                            <td><span dir="ltr">@Text(contact.Email)</span></td>
+                                            <td><span dir="ltr">@Text(contact.Phone)</span></td>
+                                        </tr>
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+                    }
+                </section>
+            </div>
+
+            @* ── Roles — READ-ONLY (C-5): the roles and when they were given. Nothing here gives or removes a role. ── *@
+            <div class="tab-pane fade" id="bpTabRoles" role="tabpanel" data-roles-readonly="true">
+                <section class="card backbone-preview-section p-4 shadow-none border">
+                    <h6 class="text-uppercase text-heading fw-semibold mb-4">@Localizer["Roles"]</h6>
+                    <p class="text-muted small">@Localizer["RolesReadOnlyNote"]</p>
+                    <div class="table-responsive">
+                        <table class="table table-sm mb-0">
+                            <thead>
+                                <tr>
+                                    <th>@Localizer["Roles"]</th>
+                                    <th>@Localizer["RoleAssignedAt"]</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var role in partner.Roles)
+                                {
+                                    var roleLabel = Localizer[$"Role_{role.Role}"];
+                                    <tr>
+                                        <td><span class="badge bg-label-info">@(roleLabel.IsResourceNotFound ? Localizer["RoleOther"] : roleLabel)</span></td>
+                                        <td><time data-bp-time="@Iso(role.AssignedAt)">@Stamp(role.AssignedAt)</time></td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+            </div>
+
+            @* ── History — field names and non-personal values, read from the proxy when the tab opens ── *@
+            <div class="tab-pane fade" id="bpTabHistory" role="tabpanel">
+                <div class="alert alert-danger d-none" role="alert" id="bpHistoryError"></div>
+                <div class="table-responsive">
+                    <table class="table table-sm mb-0">
+                        <thead>
+                            <tr>
+                                <th>@Localizer["HistoryWhen"]</th>
+                                <th>@Localizer["HistoryEvent"]</th>
+                                <th>@Localizer["HistoryActor"]</th>
+                                <th>@Localizer["HistoryChangedFields"]</th>
+                                <th>@Localizer["HistoryChange"]</th>
+                                <th>@Localizer["HistoryReason"]</th>
+                            </tr>
+                        </thead>
+                        <tbody id="bpHistoryBody">
+                            <tr><td colspan="6" class="text-muted">@Localizer["Loading"]</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="~/Views/MasterData/BusinessPartners/_IndexL10n.cshtml" />
+    <script src="~/assets/js/shared/diten-refusal.js" asp-append-version="true"></script>
+    <script src="~/assets/js/MasterData/BusinessPartners/index.l10n.js" asp-append-version="true"></script>
+    <script src="~/assets/js/MasterData/BusinessPartners/index.js" asp-append-version="true"></script>
+}

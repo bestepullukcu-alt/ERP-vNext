@@ -2150,7 +2150,7 @@
     <value>收货人</value>
   </data>
   <data name="Help.OUTBOUNDSHIPMENTS.Step4" xml:space="preserve">
-    <value>手动填写收货人的名称、国家和地址。</value>
+    <value>手动填写收货人的名称、国家和地址；如果您有 CRM 权限，也可以在“CRM 客户”中选择。如果出现收货地址列表，请确认地址，必要时可修改字段。</value>
   </data>
   <data name="Help.OUTBOUNDSHIPMENTS.Step5Title" xml:space="preserve">
     <value>保存</value>
@@ -2298,6 +2298,39 @@
   <data name="Help.SANDOPPLANDETAILS.Step2" xml:space="preserve"><value>点击“Record sign-off”，选择快照、您的角色和决定，必要时添加备注并确认。只有在计划处于审核中时才能记录签核。</value></data>
   <data name="Help.SANDOPPLANDETAILS.Step3Title" xml:space="preserve"><value>了解哪些内容不可更改</value></data>
   <data name="Help.SANDOPPLANDETAILS.Step3" xml:space="preserve"><value>已记录的签核为最终结果：不能更改或删除，同一角色和快照的第二次签核会被拒绝。</value></data>
+  <data name="Help.BUSINESSPARTNERS.Purpose" xml:space="preserve">
+    <value>此页面保存外部业务伙伴（本版本为第三方物流伙伴）的唯一主记录。代码、名称、地址、联系人和角色都在这里维护，其他模块从这里读取。</value>
+  </data>
+  <data name="Help.BUSINESSPARTNERS.Audience" xml:space="preserve">
+    <value>主数据负责人创建、编辑、停用和启用伙伴。任何具有读取权限的人（例如第三方物流操作员）都可以查看伙伴。</value>
+  </data>
+  <data name="Help.BUSINESSPARTNERS.Step1Title" xml:space="preserve">
+    <value>添加伙伴</value>
+  </data>
+  <data name="Help.BUSINESSPARTNERS.Step1" xml:space="preserve">
+    <value>点击“新建伙伴”，输入法定名称、简称、国家/地区、城市和角色。其他页面显示的是简称，且简称必须唯一。</value>
+  </data>
+  <data name="Help.BUSINESSPARTNERS.Step2Title" xml:space="preserve">
+    <value>添加联系人</value>
+  </data>
+  <data name="Help.BUSINESSPARTNERS.Step2" xml:space="preserve">
+    <value>最多添加 10 位联系人，包含类型、姓名以及电子邮件或电话。仅填写业务联系信息；移除的联系人将被永久删除。</value>
+  </data>
+  <data name="Help.BUSINESSPARTNERS.Step3Title" xml:space="preserve">
+    <value>查看角色</value>
+  </data>
+  <data name="Help.BUSINESSPARTNERS.Step3" xml:space="preserve">
+    <value>角色在创建伙伴时指定，本版本中之后不可更改。“角色”选项卡显示每个角色及其分配时间。若要停止使用某个伙伴，请将其停用。</value>
+  </data>
+  <data name="Help.BUSINESSPARTNERS.Step4Title" xml:space="preserve">
+    <value>停用伙伴</value>
+  </data>
+  <data name="Help.BUSINESSPARTNERS.Step4" xml:space="preserve">
+    <value>选择“停用”并输入 10 至 500 个字符的原因。停用的伙伴为只读，且无法在新关联中选择；现有关联保留。“启用”可将其恢复。</value>
+  </data>
+  <data name="Help.BUSINESSPARTNERS.Immediate" xml:space="preserve">
+    <value>伙伴代码自动分配，且永不更改。</value>
+  </data>
   <data name="Help.CYCLECOUNTS.Purpose" xml:space="preserve">
     <value>计划循环盘点和全面盘点，下达并跟踪，直到其差异得到处理。</value>
   </data>
@@ -2417,5 +2450,101 @@
   </data>
   <data name="Help.COUNTEVIDENCE.Step2" xml:space="preserve">
     <value>打开该行并点击“下载”；将文件的 SHA-256 与显示的值比较，以证明它就是保存的证据。</value>
+  </data>
+  <data name="Help.SCANEVENTS.Purpose" xml:space="preserve">
+    <value>查看仓库设备发送的每次扫描（已接受、警告或已拒绝）及其原因。</value>
+  </data>
+  <data name="Help.SCANEVENTS.Audience" xml:space="preserve">
+    <value>班组主管、仓库经理和质量审核员。</value>
+  </data>
+  <data name="Help.SCANEVENTS.Step1Title" xml:space="preserve">
+    <value>选择仓库和日期</value>
+  </data>
+  <data name="Help.SCANEVENTS.Step1" xml:space="preserve">
+    <value>打开“筛选”，选择仓库和最多 31 天的日期范围，然后点“应用”。不选日期时显示最近 24 小时。</value>
+  </data>
+  <data name="Help.SCANEVENTS.Step2Title" xml:space="preserve">
+    <value>按结果或设备筛选</value>
+  </data>
+  <data name="Help.SCANEVENTS.Step2" xml:space="preserve">
+    <value>在“筛选”中选择“结果”“设备”“用户”或“作业类型”缩小列表，例如只看某台设备被拒绝的扫描。</value>
+  </data>
+  <data name="Help.SCANEVENTS.Step3Title" xml:space="preserve">
+    <value>打开一行</value>
+  </data>
+  <data name="Help.SCANEVENTS.Step3" xml:space="preserve">
+    <value>点击行上的眼睛图标，查看扫描值、解析结果、关联任务以及例外审批尝试。</value>
+  </data>
+  <data name="Help.SCANEVENTS.Immediate" xml:space="preserve">
+    <value>扫描记录不可更改；例外审批会显示主管姓名。</value>
+  </data>
+  <data name="Help.SCANEVENTS.Related.SCANDEVICES" xml:space="preserve">
+    <value>检查扫描来源设备</value>
+  </data>
+  <data name="Help.SCANDEVICES.Purpose" xml:space="preserve">
+    <value>登记、批准并监控发送扫描的手机和扫描枪；阻止丢失的设备。</value>
+  </data>
+  <data name="Help.SCANDEVICES.Audience" xml:space="preserve">
+    <value>设备负责人和班组主管。</value>
+  </data>
+  <data name="Help.SCANDEVICES.Step1Title" xml:space="preserve">
+    <value>批准待审设备</value>
+  </data>
+  <data name="Help.SCANDEVICES.Step1" xml:space="preserve">
+    <value>新设备处于“待批准”状态。打开行菜单并点“批准”；此后其扫描才会被接受。</value>
+  </data>
+  <data name="Help.SCANDEVICES.Step2Title" xml:space="preserve">
+    <value>检查无信号或低电量设备</value>
+  </data>
+  <data name="Help.SCANDEVICES.Step2" xml:space="preserve">
+    <value>查看“状态”列：“无信号”“电量低”和“PIN 锁定”标记表示哪些设备需要关注。</value>
+  </data>
+  <data name="Help.SCANDEVICES.Step3Title" xml:space="preserve">
+    <value>阻止丢失的设备</value>
+  </data>
+  <data name="Help.SCANDEVICES.Step3" xml:space="preserve">
+    <value>打开行菜单，点“阻止”，填写原因并确认。</value>
+  </data>
+  <data name="Help.SCANDEVICES.Immediate" xml:space="preserve">
+    <value>被阻止设备的扫描会被拒绝；重新启用时，手机需在 10 分钟内扫描屏幕上的二维码，一次性获取新密钥。</value>
+  </data>
+  <data name="Help.BARCODESETTINGS.Purpose" xml:space="preserve">
+    <value>设置公司的设备健康阈值和主管 PIN 规则。</value>
+  </data>
+  <data name="Help.BARCODESETTINGS.Audience" xml:space="preserve">
+    <value>设备负责人和仓库经理。</value>
+  </data>
+  <data name="Help.BARCODESETTINGS.Step1Title" xml:space="preserve">
+    <value>设置阈值</value>
+  </data>
+  <data name="Help.BARCODESETTINGS.Step1" xml:space="preserve">
+    <value>输入设备多少小时后视为无信号、电量低于多少时标记，然后点“保存”。</value>
+  </data>
+  <data name="Help.BARCODESETTINGS.Step2Title" xml:space="preserve">
+    <value>设置 PIN 规则</value>
+  </data>
+  <data name="Help.BARCODESETTINGS.Step2" xml:space="preserve">
+    <value>输入多少次错误 PIN 会锁定主管、锁定时长以及 PIN 有效天数，然后点“保存”。</value>
+  </data>
+  <data name="Help.SUPERVISORPIN.Purpose" xml:space="preserve">
+    <value>设置用于批准需要主管确认的员工扫描的 PIN。</value>
+  </data>
+  <data name="Help.SUPERVISORPIN.Audience" xml:space="preserve">
+    <value>班组主管。</value>
+  </data>
+  <data name="Help.SUPERVISORPIN.Step1Title" xml:space="preserve">
+    <value>设置您的 PIN</value>
+  </data>
+  <data name="Help.SUPERVISORPIN.Step1" xml:space="preserve">
+    <value>在“新 PIN”及其下方再次输入 4 至 8 位数字，然后点“设置 PIN”。不接受简单的 PIN（1111、1234）。</value>
+  </data>
+  <data name="Help.SUPERVISORPIN.Step2Title" xml:space="preserve">
+    <value>过期后更新</value>
+  </data>
+  <data name="Help.SUPERVISORPIN.Step2" xml:space="preserve">
+    <value>“有效期至”显示最后一天。状态显示“已过期”时，请按相同方式设置新 PIN。</value>
+  </data>
+  <data name="Help.SUPERVISORPIN.Immediate" xml:space="preserve">
+    <value>请勿与任何人共享您的 PIN；例外审批会记在您的名下。</value>
   </data>
 </root>

@@ -88,10 +88,15 @@
         <div class="col-12 col-lg-4 d-flex flex-column gap-4">
             <section class="card backbone-preview-section p-4">
                 <h6 class="text-uppercase text-heading fw-semibold mb-4">@Localizer["SectionShipTo"]</h6>
+                @* FU01 DL-3 (pack §8.4 Details): the recipient was picked from CRM — a badge only; no CRM call on this page, the account id is never drawn *@
+                <div class="mb-3 d-none" id="d-crm-badge">
+                    <span class="badge bg-label-primary"><i class="bx bx-link me-1" aria-hidden="true"></i>@Localizer["Customer.Badge"]</span>
+                </div>
                 <dl class="row g-3 mb-0 wh-fields">
                     <dt class="col-5 text-muted fw-normal">@Localizer["FieldShipToName"]</dt><dd class="col-7 mb-0 text-break" id="d-shipto-name">-</dd>
                     <dt class="col-5 text-muted fw-normal">@Localizer["FieldCountry"]</dt><dd class="col-7 mb-0" id="d-shipto-country">-</dd>
                     <dt class="col-5 text-muted fw-normal">@Localizer["FieldCity"]</dt><dd class="col-7 mb-0" id="d-shipto-city">-</dd>
+                    <dt class="col-5 text-muted fw-normal">@Localizer["FieldDistrict"]</dt><dd class="col-7 mb-0" id="d-shipto-district">-</dd>
                     <dt class="col-5 text-muted fw-normal">@Localizer["FieldPostalCode"]</dt><dd class="col-7 mb-0" id="d-shipto-postal">-</dd>
                     <dt class="col-5 text-muted fw-normal">@Localizer["FieldLine1"]</dt><dd class="col-7 mb-0 text-break" id="d-shipto-line1">-</dd>
                     <dt class="col-5 text-muted fw-normal">@Localizer["FieldLine2"]</dt><dd class="col-7 mb-0 text-break" id="d-shipto-line2">-</dd>

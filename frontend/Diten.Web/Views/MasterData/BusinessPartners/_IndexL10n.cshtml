@@ -1,0 +1,50 @@
+@using Diten.Web.Views.MasterData.BusinessPartners
+@using Microsoft.AspNetCore.Mvc.Localization
+@inject IHtmlLocalizer<BusinessPartnersIndex> Localizer
+@inject IHtmlLocalizer<Diten.Web.SharedResource> SharedLocalizer
+@{
+    // The screen's words for its scripts (index.js, form.js) — window.L10n. A dictionary, because the refusal sentences
+    // are stored under dotted keys (`Error.{CODE}`, one per MDM refusal code) that an anonymous object cannot name.
+    var labels = new Dictionary<string, string>(StringComparer.Ordinal);
+
+    // Every word of the screen's own resources, as it is named there: the labels, the status / role / contact type /
+    // event words and one sentence per MDM refusal code (index.l10n.js maps code → key for diten-refusal.js). A key
+    // added to the resx reaches the scripts without a second list to keep in step.
+    foreach (var entry in Localizer.GetAllStrings(true))
+    {
+        labels[entry.Name] = entry.Value;
+    }
+
+    // The list component's own vocabulary (toolbar, filter bar, status words), in the screen's words.
+    var listWords = new
+    {
+        Active = Localizer["Status_Active"].Value,
+        Passive = Localizer["Status_Inactive"].Value,
+        Unknown = SharedLocalizer["Unknown"].Value,
+        Actions = Localizer["Actions"].Value,
+        Edit = Localizer["Edit"].Value,
+        ViewDetails = SharedLocalizer["ViewDetails"].Value,
+        QuickView = Localizer["View"].Value,
+        AreYouSure = SharedLocalizer["AreYouSure"].Value,
+        Cancel = Localizer["Cancel"].Value,
+        Search = SharedLocalizer["Search"].Value,
+        Export = SharedLocalizer["Export"].Value,
+        Import = SharedLocalizer["Import"].Value,
+        Filter = SharedLocalizer["Filter"].Value,
+        Apply = Localizer["Apply"].Value,
+        Reset = Localizer["Reset"].Value,
+        ShowAll = Localizer["ShowAll"].Value,
+        SaveView = SharedLocalizer["SaveView"].Value,
+        ColumnVisibility = SharedLocalizer["ColumnVisibility"].Value,
+        Status = Localizer["Status"].Value,
+        ErrorOccurred = SharedLocalizer["ErrorOccurred"].Value
+    };
+    foreach (var word in listWords.GetType().GetProperties())
+    {
+        labels[word.Name] = (string)word.GetValue(listWords)!;
+    }
+}
+
+<script id="businesspartners-l10n" type="application/json">
+    @Json.Serialize(labels)
+</script>

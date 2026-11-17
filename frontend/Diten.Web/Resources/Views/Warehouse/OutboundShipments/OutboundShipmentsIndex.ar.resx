@@ -258,4 +258,31 @@
   <data name="LineLimitReached" xml:space="preserve"><value>تحمل شحنة الصادر 100 سطر على الأكثر؛ لا يمكن إضافة المزيد من الأسطر.</value></data>
   <data name="LotNoLongerEligible" xml:space="preserve"><value>التشغيلة المختارة لم تعد مؤهلة.</value></data>
   <data name="AllocFefoReason" xml:space="preserve"><value>سبب FEFO</value></data>
+  <data name="FieldDistrict" xml:space="preserve"><value>الحي</value></data>
+  <data name="Customer.Picker" xml:space="preserve"><value>عميل CRM</value></data>
+  <data name="Customer.PickerPlaceholder" xml:space="preserve"><value>ابحث بالاسم أو الرمز (حرفان على الأقل)</value></data>
+  <data name="Customer.PickerHint" xml:space="preserve"><value>اختياري. إن لم تختر، اكتب المستلم يدويًا في الأسفل.</value></data>
+  <data name="Customer.SearchFailed" xml:space="preserve"><value>تعذّر البحث في CRM — أدخل المستلم يدويًا.</value></data>
+  <data name="Customer.Unlink" xml:space="preserve"><value>إزالة الارتباط</value></data>
+  <data name="Customer.SaveUnlinked" xml:space="preserve"><value>إزالة الارتباط والحفظ يدويًا</value></data>
+  <data name="Customer.Badge" xml:space="preserve"><value>عميل CRM</value></data>
+  <data name="Customer.SavedValueSuffix" xml:space="preserve"><value>(القيمة المحفوظة)</value></data>
+  <data name="Customer.FilledFrom" xml:space="preserve"><value>تمت التعبئة من سجل CRM ({0}). أي تغيير يُكتب في هذه الشحنة فقط.</value></data>
+  <data name="Customer.Linked" xml:space="preserve"><value>هذه الشحنة مرتبطة بعميل CRM. أي تغيير يُكتب في هذه الشحنة فقط.</value></data>
+  <data name="Customer.CountriesUnavailable" xml:space="preserve"><value>تعذّرت قراءة قائمة الدول — اكتب الدولة.</value></data>
+  <data name="Customer.Address" xml:space="preserve"><value>عنوان التسليم</value></data>
+  <data name="Customer.AddressKind.primary" xml:space="preserve"><value>العنوان الرئيسي</value></data>
+  <data name="Customer.AddressKind.delivery" xml:space="preserve"><value>عنوان التسليم</value></data>
+  <data name="Customer.NoAddress" xml:space="preserve"><value>لا يوجد عنوان تسليم في سجل CRM هذا — أدخل العنوان يدويًا.</value></data>
+  <data name="Customer.NotFound" xml:space="preserve"><value>لم يُعثر على سجل CRM — أدخل المستلم يدويًا.</value></data>
+  <data name="Customer.AddressFailed" xml:space="preserve"><value>تعذّرت قراءة عنوان CRM — أدخل العنوان يدويًا.</value></data>
+  <data name="Customer.NameUnreadable" xml:space="preserve"><value>تعذّرت قراءة الاسم</value></data>
+  <data name="Customer.Refetch" xml:space="preserve"><value>إعادة الجلب من CRM</value></data>
+  <data name="Customer.AddressChangeConfirm" xml:space="preserve"><value>سيحلّ العنوان المختار محل الحقول التي عدّلتها. هل تريد المتابعة؟</value></data>
+  <data name="Customer.AddressChangeApply" xml:space="preserve"><value>تغيير العنوان</value></data>
+  <data name="Customer.NotActiveWarning" xml:space="preserve"><value>عميل CRM هذا لم يعد نشطًا ({0}). تم حفظ الشحنة وهي مستمرة.</value></data>
+  <data name="Customer.Ok" xml:space="preserve"><value>حسنًا</value></data>
+  <data name="Warehouse.Error.WMS_CUSTOMER_NOT_FOUND" xml:space="preserve"><value>لم يُعثر على عميل CRM المختار. اختر عميلًا آخر، أو أزل الارتباط وأدخل المستلم يدويًا.</value></data>
+  <data name="Warehouse.Error.WMS_CUSTOMER_NOT_ACTIVE" xml:space="preserve"><value>عميل CRM المختار غير نشط؛ لا يمكن اختيار إلا عميل نشط لشحنة جديدة.</value></data>
+  <data name="Warehouse.Error.WMS_CUSTOMER_DIRECTORY_UNAVAILABLE" xml:space="preserve"><value>تعذّر التحقق من العميل لأنه تعذّر الوصول إلى CRM. حاول لاحقًا، أو أزل الارتباط واحفظ يدويًا.</value></data>
 </root>

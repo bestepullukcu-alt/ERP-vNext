@@ -1304,6 +1304,18 @@
   <data name="Perm.Entity.BARCODESETTINGS" xml:space="preserve">
     <value>Paramètres des codes-barres</value>
   </data>
+  <data name="Nav.Page.SCANEVENTS" xml:space="preserve">
+    <value>Événements de lecture</value>
+  </data>
+  <data name="Nav.Page.SCANDEVICES" xml:space="preserve">
+    <value>Appareils de lecture</value>
+  </data>
+  <data name="Nav.Page.BARCODESETTINGS" xml:space="preserve">
+    <value>Paramètres des codes-barres</value>
+  </data>
+  <data name="Nav.Page.SUPERVISORPIN" xml:space="preserve">
+    <value>Code PIN responsable</value>
+  </data>
   <data name="Nav.Module.BUSINESSPARTNERMASTER" xml:space="preserve">
     <value>Référentiel Partenaires commerciaux</value>
   </data>
@@ -1312,6 +1324,15 @@
   </data>
   <data name="Perm.Entity.BUSINESSPARTNERS" xml:space="preserve">
     <value>Partenaires commerciaux</value>
+  </data>
+  <data name="Perm.Entity.CHANNELS" xml:space="preserve">
+    <value>Canaux</value>
+  </data>
+  <data name="Perm.Entity.MAPPINGS" xml:space="preserve">
+    <value>Correspondances</value>
+  </data>
+  <data name="Perm.Entity.PARTNERS" xml:space="preserve">
+    <value>Partenaires</value>
   </data>
   <data name="Perm.Entity.SUPPLIERBINDINGS" xml:space="preserve">
     <value>Liaisons des utilisateurs fournisseurs</value>

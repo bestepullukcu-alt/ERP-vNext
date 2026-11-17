@@ -141,8 +141,12 @@ const OutboundShipmentDetails = (function () {
         setText('d-created', [fmtDate(o.createdAtUtc), o.createdBy].filter(Boolean).join(' · '));
         setText('d-ready', fmtDate(o.readyAt));
         setText('d-shipto-name', o.shipTo?.name);
-        setText('d-shipto-country', o.shipTo?.country);
+        // MOD-0178-FU01 DL-3 (pack §8.4 Details, F-11): a CRM recipient shows a badge (never the account id); the country reads "ad (kod)" when the
+        // copy carries its name, else the saved value as it is (an old free-text country too); the district is its own row; the codes are not drawn
+        byId('d-crm-badge')?.classList.toggle('d-none', !o.customerRef);
+        setText('d-shipto-country', o.shipTo?.countryName ? `${o.shipTo.countryName} (${o.shipTo.country})` : o.shipTo?.country);
         setText('d-shipto-city', o.shipTo?.city);
+        setText('d-shipto-district', o.shipTo?.district);
         setText('d-shipto-postal', o.shipTo?.postalCode);
         setText('d-shipto-line1', o.shipTo?.line1);
         setText('d-shipto-line2', o.shipTo?.line2);
@@ -196,11 +200,22 @@ const OutboundShipmentDetails = (function () {
         });
     };
 
+    // MOD-0178-FU01 DL-3 (pack §8.4 Q-12, F-6): the CRM account went inactive after it was chosen — the outbound IS released; the reader is told
+    // in the product's one dialog, after the page has reloaded (a toast would be gone before it is read). Nothing is undone, nothing is asked.
+    const showCustomerWarning = (warning) => {
+        if (!warning || !window.showConfirm) return;
+        const done = () => {};
+        window.showConfirm(format(W('Customer.NotActiveWarning'), warning.accountCode), done, {
+            icon: 'bx-error', entityName: current?.outbound?.number, subtext: '', confirmButtonText: W('Customer.Ok'), cancelButtonText: L().Close, onCancel: done
+        });
+    };
+
     const sendRelease = async (key, rows) => {
         const answer = await post(`/Warehouse/OutboundShipments/release/${encodeURIComponent(outboundId)}`, rules.releaseBody(key, current.etag, rows));
         if (answer.ok) {
             window.showToast?.(answer.json?.message || '', 'success');
             await load();
+            showCustomerWarning(answer.json?.customerWarning);
             return;
         }
         // r22: a 422 FEFO_BYPASS_REASON_REQUIRED comes back with its deviations — a reason is asked for each, then ONE request sends them all

@@ -1,0 +1,30 @@
+@using Diten.Web.Views.Warehouse.ScanDevices
+@using Diten.Web.Models.DataTable
+@using Microsoft.AspNetCore.Mvc.Localization
+@inject IHtmlLocalizer<ScanDevicesIndex> Localizer
+@inject IHtmlLocalizer<Diten.Web.SharedResource> SharedLocalizer
+@{
+    // SERVER data through the proxy profile (pack §11): /Warehouse/ScanDevices/api translates paging and the filters for listScanDevices.
+    // No selection: there is no delete and no bulk action (G-0182-01 — a device is blocked one at a time, with a reason).
+    var listShell = new DataTableListShellViewModel
+    {
+        TableId = "dt-scandevices",
+        DataMode = "server",
+        Slug = "scandevices",
+        HasSelection = false,
+        Columns =
+        [
+            new DataTableColumnViewModel { Header = Localizer["ColDevice"].Value, CssClass = "all" },
+            new DataTableColumnViewModel { Header = Localizer["ColType"].Value },
+            new DataTableColumnViewModel { Header = Localizer["ColWarehouse"].Value },
+            new DataTableColumnViewModel { Header = Localizer["ColLastSeen"].Value },
+            new DataTableColumnViewModel { Header = Localizer["ColLastUser"].Value },
+            new DataTableColumnViewModel { Header = Localizer["ColVersion"].Value },
+            new DataTableColumnViewModel { Header = Localizer["ColBattery"].Value },
+            new DataTableColumnViewModel { Header = Localizer["ColStatus"].Value }
+        ],
+        ActionsHeader = Localizer["Actions"].Value
+    };
+}
+
+<partial name="~/Views/Shared/Components/DataTable/_ListShell.cshtml" model="listShell" />

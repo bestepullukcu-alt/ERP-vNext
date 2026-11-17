@@ -1,3 +1,5 @@
+using System.Diagnostics;
+using System.Diagnostics.Metrics;
 using System.Net.Http.Headers;
 using System.Security.Claims;
 using System.Text;
@@ -9,6 +11,7 @@ using Diten.Platform.API.Observability;
 using Diten.Platform.API.Security;
 using Diten.Platform.Application.Contracts;
 using Diten.Platform.Application.Contracts.Audit;
+using Diten.Platform.Application.Features.TenantSecrets;
 using Diten.Platform.Application.Tests.Audit;
 using Diten.Platform.Application.Tests.DocumentRepository;
 using Diten.Platform.Application.Tests.Persistence;
@@ -306,10 +309,20 @@ internal sealed class TenantSecretHttpHost : IAsyncDisposable
 
         edit?.Invoke(request);
         using var response = await _host.GetTestServer().CreateClient().SendAsync(request);
-        var raw = await response.Content.ReadAsStringAsync();
-        Responses.Add(raw + "\n" + string.Join("\n", response.Headers.Select(h => h.Key + ": " + string.Join(",", h.Value))));
-        return TenantSecretAnswer.Read((int)response.StatusCode, raw);
+        var body = await response.Content.ReadAsByteArrayAsync();
+        var raw = Encoding.UTF8.GetString(body);
+        var headers = response.Headers.Concat(response.Content.Headers)
+            .ToDictionary(h => h.Key, h => string.Join(",", h.Value), StringComparer.OrdinalIgnoreCase);
+        var printed = raw + "\n" + string.Join("\n", headers.Select(h => h.Key + ": " + h.Value));
+        Responses.Add(printed);
+        return TenantSecretAnswer.Read((int)response.StatusCode, raw) with { Body = body, Headers = headers, Printed = printed };
     }
+
+    /// <summary>DL-2 — <c>POST …/{vaultRef}/resolve</c> with the service token only; <paramref name="json"/> null sends no body.</summary>
+    public Task<TenantSecretAnswer> ResolveAsync(Guid tenantId, string vaultRef, string? json = null, string? serviceToken = null) =>
+        SendAsync(HttpMethod.Post, $"{BasePath}/{vaultRef}/resolve", serviceToken ?? ServiceToken(tenantId), json: json);
+
+    public static string UseBody(string use) => JsonSerializer.Serialize(new { use });
 
     /// <summary>Every response body and header set this host has answered with (the leak scan reads them).</summary>
     public List<string> Responses { get; } = [];
@@ -432,4 +445,94 @@ internal sealed record TenantSecretAnswer(int Status, string? Reason, JsonElemen
     public int SecretVersion => Data!.Value.GetProperty("secretVersion").GetInt32();
 
     public string[] DataMembers => Data is { } data ? data.EnumerateObject().Select(member => member.Name).ToArray() : [];
+
+    /// <summary>The body exactly as it came off the wire.</summary>
+    public byte[] Body { get; init; } = [];
+
+    /// <summary>The response and content headers (names case-insensitive).</summary>
+    public IReadOnlyDictionary<string, string> Headers { get; init; } = new Dictionary<string, string>();
+
+    /// <summary>Body and headers as one text (what the leak scan reads).</summary>
+    public string Printed { get; init; } = string.Empty;
+
+    /// <summary>The resolved value (200 of resolve).</summary>
+    public string Value => Data!.Value.GetProperty("value").GetString()!;
+}
+
+/// <summary>
+/// DL-2 (AC-18) — every <see cref="Activity"/> of every source started while this is alive, kept by reference so that tags
+/// added at any time before the scan are seen. No exporter package: <see cref="ActivityListener"/> is the BCL's own seam.
+/// </summary>
+internal sealed class TenantSecretActivityCapture : IDisposable
+{
+    private readonly ActivityListener _listener;
+
+    public TenantSecretActivityCapture()
+    {
+        _listener = new ActivityListener
+        {
+            ShouldListenTo = _ => true,
+            Sample = (ref ActivityCreationOptions<ActivityContext> _) => ActivitySamplingResult.AllDataAndRecorded,
+            SampleUsingParentId = (ref ActivityCreationOptions<string> _) => ActivitySamplingResult.AllDataAndRecorded,
+            ActivityStarted = activity => Activities.Enqueue(activity)
+        };
+        ActivitySource.AddActivityListener(_listener);
+    }
+
+    public System.Collections.Concurrent.ConcurrentQueue<Activity> Activities { get; } = new();
+
+    /// <summary>Everything an exporter would ship for one activity: names, status, tags, events with their tags, baggage.</summary>
+    public static string Print(Activity activity)
+    {
+        var text = new StringBuilder()
+            .Append(activity.Source.Name).Append('\n').Append(activity.OperationName).Append('\n')
+            .Append(activity.DisplayName).Append('\n').Append(activity.StatusDescription).Append('\n');
+        foreach (var tag in activity.TagObjects)
+        {
+            text.Append(tag.Key).Append('=').Append(tag.Value).Append('\n');
+        }
+
+        foreach (var item in activity.Baggage)
+        {
+            text.Append(item.Key).Append('=').Append(item.Value).Append('\n');
+        }
+
+        foreach (var activityEvent in activity.Events)
+        {
+            text.Append(activityEvent.Name).Append('\n');
+            foreach (var tag in activityEvent.Tags)
+            {
+                text.Append(tag.Key).Append('=').Append(tag.Value).Append('\n');
+            }
+        }
+
+        return text.ToString();
+    }
+
+    public void Dispose() => _listener.Dispose();
+}
+
+/// <summary>DL-2 — every measurement of <c>tenant_secret_resolve_total</c> made while this is alive, with its full tag set.</summary>
+internal sealed class TenantSecretResolveCounterCapture : IDisposable
+{
+    private readonly MeterListener _listener = new();
+
+    public TenantSecretResolveCounterCapture()
+    {
+        _listener.InstrumentPublished = (instrument, listener) =>
+        {
+            if (instrument.Meter.Name == TenantSecretResolveMetrics.MeterName)
+            {
+                listener.EnableMeasurementEvents(instrument);
+            }
+        };
+        _listener.SetMeasurementEventCallback<long>((instrument, measurement, tags, _) =>
+            Measurements.Enqueue((instrument.Name, measurement,
+                tags.ToArray().Select(tag => new KeyValuePair<string, string?>(tag.Key, tag.Value?.ToString())).ToArray())));
+        _listener.Start();
+    }
+
+    public System.Collections.Concurrent.ConcurrentQueue<(string Instrument, long Value, KeyValuePair<string, string?>[] Tags)> Measurements { get; } = new();
+
+    public void Dispose() => _listener.Dispose();
 }

@@ -1,0 +1,121 @@
+@model Diten.Web.Models.Warehouse.BarcodeSettingsWriteRequest
+@using Diten.Web.Views.Warehouse.BarcodeSettings
+@using Diten.Web.Models.Warehouse
+@using Diten.Web.Controllers
+@using Microsoft.AspNetCore.Mvc.Localization
+@inject IHtmlLocalizer<BarcodeSettingsIndex> Localizer
+@inject IHtmlLocalizer<Diten.Web.SharedResource> SharedLocalizer
+@inject Diten.Web.Services.IPermissionSnapshot Perms
+@inject HttpClient Http
+@inject Microsoft.Extensions.Configuration.IConfiguration Configuration
+@{
+    ViewData["Title"] = Localizer["BarcodeSettingsTitle"].Value;
+    ViewData["PageCode"] = "BARCODESETTINGS"; // UXH-001: the "?" panel shows THIS page's help
+    Layout = "_LayoutTenantShell";
+}
+
+@*
+    MOD-0182 DL-2 — Barkod Ayarları (a form, not a DataTable — pack §4.4, §8.14, §11; AC-37).
+
+    UAS-001 — nothing below is drawn without warehouse.barcode.settings.read: no heading, no form. No redirect. A reader without
+    warehouse.barcode.settings.configure sees the values read-only and gets NO save button (absent, not disabled).
+
+    One record per company; the form writes the WHOLE setting with If-Match: a form that went stale is refused ("the record changed") and
+    reloaded — never a silent overwrite. The model directive names the write contract the form produces (BarcodeSettingsWriteRequest);
+    index.js fills and sends it (no asp-for binding).
+*@
+@if (!Perms.Has(BarcodePermissionKeys.SettingsRead))
+{
+    <partial name="_AccessDenied" model="@Localizer["BarcodeSettingsTitle"].Value" />
+    return;
+}
+
+@{
+    var company = await Diten.Web.Models.Inventory.CompanySelection.ResolveAsync(
+        Http, Configuration["GatewayUrl"] ?? string.Empty, Context.Request, User, Context.RequestAborted);
+    company.Label = Localizer["CompanyLabel"].Value;
+    company.Placeholder = Localizer["CompanyPlaceholder"].Value;
+    company.SelectHint = Localizer["CompanySelectHint"].Value;
+    company.UnavailableText = Localizer["CompanyUnavailable"].Value;
+    var canConfigure = Perms.Has(BarcodePermissionKeys.SettingsConfigure);
+    var icons = new Dictionary<string, string>
+    {
+        ["silentDeviceHours"] = "bx-volume-mute", ["lowBatteryPercent"] = "bx-battery", ["pinMaxAttempts"] = "bx-lock-alt", ["pinLockMinutes"] = "bx-time-five",
+        ["pinValidityDays"] = "bx-calendar", ["scanSessionMaxMinutes"] = "bx-timer"
+    };
+}
+
+<div class="mb-3">
+    <h5 class="mb-0">@Localizer["BarcodeSettingsTitle"]</h5>
+    <p class="mb-0 text-muted">@Localizer["PageDescription"]</p>
+</div>
+
+<partial name="~/Views/Inventory/Shared/_CompanySelector.cshtml" model="company" />
+
+@if (company.Ready)
+{
+    <div id="bs-loading" class="card" role="status" aria-live="polite">
+        <div class="card-body d-flex align-items-center gap-3">
+            <span class="spinner-border spinner-border-sm text-primary" aria-hidden="true"></span>
+            <span>@Localizer["Loading"]</span>
+        </div>
+    </div>
+
+    <div id="bs-error" class="alert alert-danger d-none d-flex flex-wrap align-items-center gap-3" role="alert">
+        <span data-bs-error-text></span>
+        <button type="button" class="btn btn-sm btn-outline-danger" id="bs-retry">@Localizer["Retry"]</button>
+    </div>
+
+    <div id="bs-card" class="card d-none">
+        <div class="card-body">
+            @if (!canConfigure)
+            {
+                <div class="alert alert-info" role="note">@Localizer["ReadOnlyNote"]</div>
+            }
+            <div id="bs-form-alert" class="alert alert-danger d-none" role="alert"></div>
+
+            <form id="formBarcodeSettings" class="pt-0" novalidate data-can-configure="@(canConfigure ? "true" : "false")">
+                @Html.AntiForgeryToken()
+                <div class="row g-4">
+                    @foreach (var field in BarcodeSettingsController.Fields)
+                    {
+                        <div class="col-12 col-md-6">
+                            <label for="bs-@field.Name" class="form-label fw-medium">@Localizer["Field." + field.Name] <span class="text-danger">*</span></label>
+                            <div class="diten-field">
+                                <i class="bx @icons[field.Name] diten-field-icon" aria-hidden="true"></i>
+                                <input id="bs-@field.Name" type="number" inputmode="numeric" class="form-control" data-setting="@field.Name" min="@field.Min" max="@field.Max" step="1"
+                                       required @(canConfigure ? null : "disabled") />
+                            </div>
+                            <small class="text-muted d-block mt-1">@Localizer["Hint." + field.Name] (@field.Min–@field.Max)</small>
+                            <div class="invalid-feedback d-block" data-setting-error="@field.Name"></div>
+                        </div>
+                    }
+                </div>
+
+                <p class="text-muted mt-4 mb-0" id="bs-updated"></p>
+
+                @if (canConfigure)
+                {
+                    <div class="d-flex justify-content-end gap-2 mt-4">
+                        <button type="button" class="btn btn-label-secondary" id="btnResetBarcodeSettings">@SharedLocalizer["Reset"]</button>
+                        <button type="submit" class="btn btn-primary" id="btnSaveBarcodeSettings">@SharedLocalizer["Save"]</button>
+                    </div>
+                }
+            </form>
+        </div>
+    </div>
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/assets/css/Warehouse/warehouse.css" asp-append-version="true" />
+}
+
+@section Scripts {
+    <partial name="~/Views/Shared/_PermissionBootstrap.cshtml" />
+    <partial name="~/Views/Warehouse/BarcodeSettings/_IndexL10n.cshtml" />
+    <script src="~/assets/js/Warehouse/BarcodeSettings/index.l10n.js" asp-append-version="true"></script>
+    @if (company.Ready)
+    {
+        <script src="~/assets/js/Warehouse/BarcodeSettings/index.js" asp-append-version="true"></script>
+    }
+}

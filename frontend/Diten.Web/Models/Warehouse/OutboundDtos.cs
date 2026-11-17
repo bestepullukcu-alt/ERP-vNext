@@ -14,6 +14,12 @@ public sealed class WmsOutboundAddressDto
     public string? PostalCode { get; set; }
     public string? Line1 { get; set; }
     public string? Line2 { get; set; }
+
+    // MOD-0178-FU01 DL-3 (pack §4.1a, WMS-BUNDLE 1.3.0): the optional code / name members of the copy — absent on a hand-entered recipient
+    public string? CountryName { get; set; }
+    public string? CityRef { get; set; }
+    public string? District { get; set; }
+    public string? DistrictRef { get; set; }
 }
 
 public sealed class WmsPlannedBinDto
@@ -127,6 +133,12 @@ public sealed class WmsOutboundViewDto
     public List<WmsPackageDto>? Packages { get; set; }
     public string? CancelReason { get; set; }
     public List<WmsShortDispatchDto>? ShortDispatchUnresolved { get; set; }
+
+    /// <summary>MOD-0178-FU01 DL-3: the CRM account of the recipient (a UUID — for the Edit form and the Q-12 read; never drawn on a page).</summary>
+    public string? CustomerRef { get; set; }
+
+    /// <summary>MOD-0178-FU01 DL-3: the CRM ship-to address id the copy came from.</summary>
+    public string? CustomerAddressId { get; set; }
 }
 
 public sealed class WmsOutboundSummaryDto
@@ -254,6 +266,12 @@ public sealed class OutboundAddressRequest
     public string? PostalCode { get; set; }
     public string? Line1 { get; set; }
     public string? Line2 { get; set; }
+
+    // MOD-0178-FU01 DL-3 (pack §4.1a, §12): countryName / district ≤ 200, cityRef / districtRef ≤ 100; an empty one is not sent (rule 4)
+    public string? CountryName { get; set; }
+    public string? CityRef { get; set; }
+    public string? District { get; set; }
+    public string? DistrictRef { get; set; }
 }
 
 public sealed class OutboundReleaseReason
@@ -316,6 +334,94 @@ public sealed class PackageWriteRequest
     public List<PackageContentRequest>? Contents { get; set; }
 }
 
+// ── MOD-0178-FU01 DL-3 — the recipient from CRM (pack §8.4) ─────────────────────────────────────────────────────────
+// Read shapes of what the Web proxy asks through the Gateway with the reader's own token: CRM-ACCOUNT-LOOKUP 1.0.0 U-3 (search), the 1.1 U-4
+// ship-to DRAFT r7 (WP-0178-FU01-DL3 "Ek — B-1 kararı") and the Reference Data published values (country / city / district). Warehouse's own
+// DTOs — no CRM model class is shared (Q-9). Nothing read here is ever logged (pack §2, F-9).
+
+/// <summary>A Reference Data published value: <c>code</c> / <c>label</c> + optional <c>attributes["label_&lt;lang&gt;"]</c>.</summary>
+public sealed class ReferenceValueDto
+{
+    public string? Code { get; set; }
+    public string? ValueCode { get; set; }
+    public string? Label { get; set; }
+    public string? DisplayName { get; set; }
+    public bool IsActive { get; set; } = true;
+    public int SortOrder { get; set; }
+    public Dictionary<string, string>? Attributes { get; set; }
+
+    public string? Value => !string.IsNullOrWhiteSpace(Code) ? Code : ValueCode;
+
+    /// <summary>The label in <paramref name="language"/> (two letters): its <c>label_&lt;lang&gt;</c> attribute when present, else the label.</summary>
+    public string? TextFor(string? language)
+    {
+        if (!string.IsNullOrWhiteSpace(language) && Attributes is not null
+            && Attributes.TryGetValue("label_" + language.ToLowerInvariant(), out var localized) && !string.IsNullOrWhiteSpace(localized))
+            return localized;
+        return !string.IsNullOrWhiteSpace(Label) ? Label : DisplayName;
+    }
+}
+
+public sealed class ReferenceValuesDto
+{
+    public List<ReferenceValueDto>? Items { get; set; }
+}
+
+public sealed class ReferenceValuesEnvelope
+{
+    public ReferenceValuesDto? Data { get; set; }
+}
+
+/// <summary>One U-3 row — only what the picker shows (id, code, name); nothing else of the row is read.</summary>
+public sealed class CrmLookupRowDto
+{
+    public string? AccountId { get; set; }
+    public string? Code { get; set; }
+    public string? Name { get; set; }
+}
+
+public sealed class CrmLookupPageDto
+{
+    public List<CrmLookupRowDto>? Items { get; set; }
+    public long? Total { get; set; }
+    public string? ContractVersion { get; set; }
+}
+
+public sealed class CrmLookupEnvelope
+{
+    public CrmLookupPageDto? Data { get; set; }
+}
+
+/// <summary>One U-4 address (draft r7 §2.2): codes only — the proxy resolves the names.</summary>
+public sealed class CrmShipToAddressDto
+{
+    public string? AddressId { get; set; }
+    public string? Kind { get; set; }
+    public string? Label { get; set; }
+    public bool IsDefault { get; set; }
+    public string? CountryRef { get; set; }
+    public string? CityRef { get; set; }
+    public string? DistrictRef { get; set; }
+    public string? PostalCode { get; set; }
+    public string? AddressLine { get; set; }
+}
+
+public sealed class CrmShipToDto
+{
+    public string? AccountId { get; set; }
+    public string? Code { get; set; }
+    public string? Name { get; set; }
+    public string? Status { get; set; }
+    public string? DefaultAddressId { get; set; }
+    public List<CrmShipToAddressDto>? Addresses { get; set; }
+    public string? ContractVersion { get; set; }
+}
+
+public sealed class CrmShipToEnvelope
+{
+    public CrmShipToDto? Data { get; set; }
+}
+
 /// <summary>
 /// The Compact form's header (pack §9: depo, Staging, sipariş ref., alıcı adı, ülke, şehir, posta kodu, adres 1, adres 2, not — the lines are the
 /// form's table, written by form.js). Display only: the proxy builds the WMS body and the service validates it.
@@ -338,6 +444,9 @@ public sealed class OutboundShipmentFormViewModel
     public string? ShipToCountry { get; set; }
 
     public string? ShipToCity { get; set; }
+
+    /// <summary>MOD-0178-FU01 DL-3 (pack §4.1a): the district's visible name.</summary>
+    public string? ShipToDistrict { get; set; }
 
     public string? ShipToPostalCode { get; set; }
 

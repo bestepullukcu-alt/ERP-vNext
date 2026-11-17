@@ -93,6 +93,14 @@ public sealed class WarehouseProxyActionKeyTests
         ["OutboundShipments.Release"] = WarehousePermissionKeys.OutboundShipmentsRelease,
         ["OutboundShipments.Sync"] = WarehousePermissionKeys.OutboundShipmentsUpdate,
         ["OutboundShipments.Cancel"] = WarehousePermissionKeys.OutboundShipmentsCancel,
+        // MOD-0178-FU01 DL-3 (FU01 pack §14): each CRM / country read exists once per page — Create's key or Edit's, never either. CRM's own key
+        // is asked on top (OutboundCustomerPickerTests AC-28 (d)); its refusal is not the page's "no permission" answer.
+        ["OutboundShipments.Customers"] = WarehousePermissionKeys.OutboundShipmentsCreate,
+        ["OutboundShipments.EditCustomers"] = WarehousePermissionKeys.OutboundShipmentsUpdate,
+        ["OutboundShipments.CustomerShipTo"] = WarehousePermissionKeys.OutboundShipmentsCreate,
+        ["OutboundShipments.EditCustomerShipTo"] = WarehousePermissionKeys.OutboundShipmentsUpdate,
+        ["OutboundShipments.Countries"] = WarehousePermissionKeys.OutboundShipmentsCreate,
+        ["OutboundShipments.EditCountries"] = WarehousePermissionKeys.OutboundShipmentsUpdate,
         ["PickTasks.List"] = WarehousePermissionKeys.PickTasksRead,
         ["PickTasks.Export"] = WarehousePermissionKeys.PickTasksRead,
         ["PickTasks.Detail"] = WarehousePermissionKeys.PickTasksRead,
@@ -207,7 +215,7 @@ public sealed class WarehouseProxyActionKeyTests
     {
         var t when t == typeof(CancellationToken) => CancellationToken.None,
         var t when t == typeof(int) => 1,
-        var t when t == typeof(string) => p.Name is "id" or "warehouseId" or "outboundId" or "packageId" or "itemId" or "skuId" ? Id : p.Name == "skuLevel" ? "Lsku" : null,
+        var t when t == typeof(string) => p.Name is "id" or "warehouseId" or "outboundId" or "packageId" or "itemId" or "skuId" or "accountId" ? Id : p.Name == "skuLevel" ? "Lsku" : null,
         var t when t == typeof(OutboundWriteRequest) => new OutboundWriteRequest
         {
             IdempotencyKey = Key, IfMatch = "W/\"1\"", WarehouseId = Id, Reason = "a reason of ten",

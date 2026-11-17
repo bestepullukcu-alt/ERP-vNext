@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Code" xml:space="preserve"><value>Partner Code</value></data>
+  <data name="LegalName" xml:space="preserve"><value>Legal Name</value></data>
+  <data name="ShortName" xml:space="preserve"><value>Short Name</value></data>
+  <data name="CountryCode" xml:space="preserve"><value>Country</value></data>
+  <data name="City" xml:space="preserve"><value>City</value></data>
+  <data name="Roles" xml:space="preserve"><value>Roles</value></data>
+  <data name="Status" xml:space="preserve"><value>Status</value></data>
+  <data name="UpdatedAt" xml:space="preserve"><value>Updated At</value></data>
+  <data name="Status_Active" xml:space="preserve"><value>Active</value></data>
+  <data name="Status_Inactive" xml:space="preserve"><value>Inactive</value></data>
+  <data name="Role_ThirdPartyLogistics" xml:space="preserve"><value>3PL Partner</value></data>
+  <data name="BusinessPartnersTitle" xml:space="preserve"><value>Business Partners</value></data>
+  <data name="PageDescription" xml:space="preserve"><value>The single master record of external business partners — in this version, 3PL partners. Other modules read partners from here.</value></data>
+  <data name="DetailsTitle" xml:space="preserve"><value>Business Partner Details</value></data>
+  <data name="FormTitleCreate" xml:space="preserve"><value>New Business Partner</value></data>
+  <data name="FormTitleEdit" xml:space="preserve"><value>Edit Business Partner</value></data>
+  <data name="AddNew" xml:space="preserve"><value>New Business Partner</value></data>
+  <data name="Actions" xml:space="preserve"><value>Actions</value></data>
+  <data name="View" xml:space="preserve"><value>View</value></data>
+  <data name="Edit" xml:space="preserve"><value>Edit</value></data>
+  <data name="Deactivate" xml:space="preserve"><value>Deactivate</value></data>
+  <data name="Activate" xml:space="preserve"><value>Activate</value></data>
+  <data name="Back" xml:space="preserve"><value>Back</value></data>
+  <data name="Cancel" xml:space="preserve"><value>Cancel</value></data>
+  <data name="Save" xml:space="preserve"><value>Save</value></data>
+  <data name="Apply" xml:space="preserve"><value>Apply</value></data>
+  <data name="Reset" xml:space="preserve"><value>Reset</value></data>
+  <data name="ShowAll" xml:space="preserve"><value>Show All</value></data>
+  <data name="SelectPlaceholder" xml:space="preserve"><value>Select…</value></data>
+  <data name="OpenDetails" xml:space="preserve"><value>Open Details</value></data>
+  <data name="Loading" xml:space="preserve"><value>Loading…</value></data>
+  <data name="EmptyState" xml:space="preserve"><value>No business partner matches.</value></data>
+  <data name="TaxNumber" xml:space="preserve"><value>Tax Number</value></data>
+  <data name="MaskedBadge" xml:space="preserve"><value>masked</value></data>
+  <data name="District" xml:space="preserve"><value>District</value></data>
+  <data name="AddressLine" xml:space="preserve"><value>Address Line</value></data>
+  <data name="PostalCode" xml:space="preserve"><value>Postal Code</value></data>
+  <data name="Contacts" xml:space="preserve"><value>Contacts</value></data>
+  <data name="ContactType" xml:space="preserve"><value>Contact Type</value></data>
+  <data name="ContactName" xml:space="preserve"><value>Name</value></data>
+  <data name="ContactEmail" xml:space="preserve"><value>E-mail</value></data>
+  <data name="ContactPhone" xml:space="preserve"><value>Phone</value></data>
+  <data name="ContactType_Integration" xml:space="preserve"><value>Integration</value></data>
+  <data name="ContactType_Operations" xml:space="preserve"><value>Operations</value></data>
+  <data name="ContactType_Finance" xml:space="preserve"><value>Finance</value></data>
+  <data name="ContactType_Other" xml:space="preserve"><value>Other</value></data>
+  <data name="AddContact" xml:space="preserve"><value>Add Contact</value></data>
+  <data name="RemoveContact" xml:space="preserve"><value>Remove Contact</value></data>
+  <data name="NoContacts" xml:space="preserve"><value>No contact has been added.</value></data>
+  <data name="ContactsNote" xml:space="preserve"><value>Business contact details only, up to 10 people. A removed contact is deleted permanently.</value></data>
+  <data name="ContactsLimit" xml:space="preserve"><value>A partner can have up to 10 contacts.</value></data>
+  <data name="ContactRule" xml:space="preserve"><value>Enter a name of 2 to 120 characters and a valid e-mail or phone number.</value></data>
+  <data name="SectionIdentity" xml:space="preserve"><value>Identity</value></data>
+  <data name="SectionAddress" xml:space="preserve"><value>Address</value></data>
+  <data name="TabGeneral" xml:space="preserve"><value>General</value></data>
+  <data name="TabHistory" xml:space="preserve"><value>History</value></data>
+  <data name="CodeAutoNote" xml:space="preserve"><value>The partner code is given automatically when you save and never changes.</value></data>
+  <data name="RolesReadOnlyNote" xml:space="preserve"><value>Roles are given when the partner is created and cannot be changed here. To stop using a partner, deactivate it.</value></data>
+  <data name="RoleAssignedAt" xml:space="preserve"><value>Assigned At</value></data>
+  <data name="RoleOther" xml:space="preserve"><value>Other role</value></data>
+  <data name="StatusReason" xml:space="preserve"><value>Status Reason</value></data>
+  <data name="StatusChangedAt" xml:space="preserve"><value>Status Changed At</value></data>
+  <data name="Hint_LegalName" xml:space="preserve"><value>Enter a legal name of 2 to 200 characters.</value></data>
+  <data name="Hint_ShortName" xml:space="preserve"><value>Enter a short name of 2 to 60 characters.</value></data>
+  <data name="Hint_TaxNumber" xml:space="preserve"><value>Use up to 30 letters, digits or hyphens.</value></data>
+  <data name="Hint_Country" xml:space="preserve"><value>Choose a country.</value></data>
+  <data name="Hint_City" xml:space="preserve"><value>Enter a city of up to 100 characters.</value></data>
+  <data name="Hint_PostalCode" xml:space="preserve"><value>Use up to 20 letters, digits, spaces or hyphens.</value></data>
+  <data name="Hint_Role" xml:space="preserve"><value>Choose at least one role.</value></data>
+  <data name="FormInvalid" xml:space="preserve"><value>Check the marked fields.</value></data>
+  <data name="CountriesUnavailable" xml:space="preserve"><value>The country list could not be loaded, so the partner cannot be saved. Reload the page to try again.</value></data>
+  <data name="DeactivateTitle" xml:space="preserve"><value>Deactivate this business partner?</value></data>
+  <data name="DeactivateSubtext" xml:space="preserve"><value>An inactive partner becomes read-only and cannot be chosen for new links. Existing links are not affected.</value></data>
+  <data name="ActivateTitle" xml:space="preserve"><value>Activate this business partner?</value></data>
+  <data name="ActivateSubtext" xml:space="preserve"><value>An active partner can be edited and chosen for new links again.</value></data>
+  <data name="ReasonLabel" xml:space="preserve"><value>Reason</value></data>
+  <data name="ReasonLength" xml:space="preserve"><value>Enter a reason of 10 to 500 characters.</value></data>
+  <data name="Deactivated" xml:space="preserve"><value>The business partner was deactivated.</value></data>
+  <data name="Activated" xml:space="preserve"><value>The business partner was activated.</value></data>
+  <data name="HistoryWhen" xml:space="preserve"><value>When</value></data>
+  <data name="HistoryEvent" xml:space="preserve"><value>Event</value></data>
+  <data name="HistoryActor" xml:space="preserve"><value>By</value></data>
+  <data name="HistoryChangedFields" xml:space="preserve"><value>Changed Fields</value></data>
+  <data name="HistoryChange" xml:space="preserve"><value>Change</value></data>
+  <data name="HistoryReason" xml:space="preserve"><value>Reason</value></data>
+  <data name="HistoryEmpty" xml:space="preserve"><value>No history entry yet.</value></data>
+  <data name="HistoryLoadFailed" xml:space="preserve"><value>The history could not be loaded.</value></data>
+  <data name="Event_created" xml:space="preserve"><value>Created</value></data>
+  <data name="Event_updated" xml:space="preserve"><value>Updated</value></data>
+  <data name="Event_deactivated" xml:space="preserve"><value>Deactivated</value></data>
+  <data name="Event_activated" xml:space="preserve"><value>Activated</value></data>
+  <data name="Refusal_Forbidden" xml:space="preserve"><value>You do not have permission for this action.</value></data>
+  <data name="Refusal_GatewayUnavailable" xml:space="preserve"><value>The service could not be reached. Try again in a moment.</value></data>
+  <data name="Refusal_TenantIdNotAllowed" xml:space="preserve"><value>The request was not accepted: the organisation is determined by your sign-in and cannot be sent.</value></data>
+  <data name="Error.MDM_BP_NOT_FOUND" xml:space="preserve"><value>The business partner was not found.</value></data>
+  <data name="Error.MDM_BP_SHORT_NAME_DUPLICATE" xml:space="preserve"><value>This short name is already used by another business partner.</value></data>
+  <data name="Error.MDM_BP_TAX_NUMBER_DUPLICATE" xml:space="preserve"><value>A business partner with this country and tax number already exists.</value></data>
+  <data name="Error.MDM_BP_EXPECTED_VERSION_REQUIRED" xml:space="preserve"><value>The page is out of date. Reload it and try again.</value></data>
+  <data name="Error.MDM_BP_VERSION_CONFLICT" xml:space="preserve"><value>The business partner was changed by someone else. Reload the page to see the current data.</value></data>
+  <data name="Error.MDM_BP_INACTIVE" xml:space="preserve"><value>An inactive business partner is read-only. Activate it first.</value></data>
+  <data name="Error.MDM_BP_ALREADY_ACTIVE" xml:space="preserve"><value>The business partner is already active.</value></data>
+  <data name="Error.MDM_BP_ALREADY_INACTIVE" xml:space="preserve"><value>The business partner is already inactive.</value></data>
+  <data name="Error.MDM_BP_REASON_REQUIRED" xml:space="preserve"><value>A reason of 10 to 500 characters is required.</value></data>
+  <data name="Error.MDM_BP_ROLE_UNKNOWN" xml:space="preserve"><value>The role is not defined.</value></data>
+  <data name="Error.MDM_BP_STATUS_UNKNOWN" xml:space="preserve"><value>The status is not defined.</value></data>
+  <data name="Error.MDM_BP_ROLES_REQUIRED" xml:space="preserve"><value>Choose at least one role, and no role twice.</value></data>
+  <data name="Error.MDM_BP_CONTACT_INVALID" xml:space="preserve"><value>Check the contacts: each needs a name of 2 to 120 characters and an e-mail or a phone, and there can be at most 10.</value></data>
+  <data name="Error.MDM_BP_RECORD_CODE_UNAVAILABLE" xml:space="preserve"><value>The code service could not be reached, so the business partner was not created. Try again in a moment.</value></data>
+  <data name="Error.RECORD_CODE_PERMISSION_MISSING" xml:space="preserve"><value>You do not have permission to get a code for this record type.</value></data>
+  <data name="Error.MDM_BP_VALIDATION_FAILED" xml:space="preserve"><value>Check the values you entered.</value></data>
+  <data name="Error.EXPORT_TOO_LARGE" xml:space="preserve"><value>The export has more than 50,000 rows. Narrow the filter and try again.</value></data>
+  <data name="Error.MDM_BP_STORE_UNAVAILABLE" xml:space="preserve"><value>The data could not be saved right now. Try again.</value></data>
+  <data name="Error.MDM_BP_UNEXPECTED_ERROR" xml:space="preserve"><value>An unexpected error occurred.</value></data>
+</root>

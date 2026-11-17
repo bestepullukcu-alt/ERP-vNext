@@ -191,9 +191,6 @@ public sealed class NavManifestL10nGuardTests
         // MOD-0180 DL-1 (WP-0180-DL1-FIX-01; XMC-001 Beste 2026-11-13): WAVE-PLANNING ships its API keys first (the 0178 / 0181 "page-less first
         // slice" pattern) — its pages WAVES, WAVEPLANNER, WAVEEXCEPTIONS come with the DL-4 screens, and this entry is deleted then
         ["WAVE-PLANNING"] = "MOD-0180 Wave Planning ekran işi (DL-4: pano, planlayıcı, istisna kuyruğu — pack §23) bekleniyor",
-        // MOD-0182 DL-1 (WP-0182-DL1-FIX-01; XMC-001 Beste 2026-11-13): BARCODE-RFID ships its API keys first (the "page-less first slice"
-        // pattern) — its pages SCANEVENTS, SCANDEVICES, BARCODESETTINGS, SUPERVISORPIN come with the DL-2 screens, and this entry is deleted then
-        ["BARCODE-RFID"] = "MOD-0182 Barcode/RFID ekran işi (DL-2: okutma olayları, cihazlar, ayarlar, sorumlu PIN'i — pack §23) bekleniyor",
         // MOD-0179 DL-1 (WP-0179-DL1 X-W; XMC-001 Beste 2026-11-14): THIRD-PARTY-LOGISTICS ships its API keys first (the "page-less first
         // slice" pattern) — its pages TPLHEALTH, TPLCHANNELS, TPLMAPPINGS, TPLMESSAGES, TPLEXCEPTIONS, TPLSETTINGS come with the DL-3 screens
         // (TPLRECON with DL-8), and this entry is deleted then
