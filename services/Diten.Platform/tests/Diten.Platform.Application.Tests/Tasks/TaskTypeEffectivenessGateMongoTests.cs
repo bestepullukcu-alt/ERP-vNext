@@ -175,7 +175,7 @@ public sealed class TaskTypeEffectivenessGateMongoTests : IClassFixture<ReplicaS
             "GOV", "Governed at birth", null, TaskRecordClass.NOT_A_RECORD, null, null, false,
             GroupDocuments: ["DOC-DRAFT-2"], LocalDocuments: null);
 
-        var result = await new CreateTaskTypeHandler(types, tenant, new Mock<ICurrentUserContext>().Object, port)
+        var result = await TaskTypeTestHandlers.Create(types, tenant, new Mock<ICurrentUserContext>().Object, port)
             .Handle(new CreateTaskTypeCommand(request, "c"), CancellationToken.None);
 
         Assert.True(result.IsSuccessful, string.Join(" | ", result.Errors));
@@ -199,7 +199,7 @@ public sealed class TaskTypeEffectivenessGateMongoTests : IClassFixture<ReplicaS
             "GOVOK", "Governed at birth", null, TaskRecordClass.NOT_A_RECORD, null, null, false,
             GroupDocuments: ["DOC-OK"], LocalDocuments: null);
 
-        var result = await new CreateTaskTypeHandler(types, tenant, new Mock<ICurrentUserContext>().Object, port)
+        var result = await TaskTypeTestHandlers.Create(types, tenant, new Mock<ICurrentUserContext>().Object, port)
             .Handle(new CreateTaskTypeCommand(request, "c"), CancellationToken.None);
 
         Assert.True(result.IsSuccessful, string.Join(" | ", result.Errors));
@@ -223,7 +223,7 @@ public sealed class TaskTypeEffectivenessGateMongoTests : IClassFixture<ReplicaS
             "GOVUNK", "Governed, unverifiable", null, TaskRecordClass.NOT_A_RECORD, null, null, false,
             GroupDocuments: ["DOC-ANY"], LocalDocuments: null);
 
-        var result = await new CreateTaskTypeHandler(types, tenant, new Mock<ICurrentUserContext>().Object, throwingPort)
+        var result = await TaskTypeTestHandlers.Create(types, tenant, new Mock<ICurrentUserContext>().Object, throwingPort)
             .Handle(new CreateTaskTypeCommand(request, "c"), CancellationToken.None);
 
         Assert.True(result.IsSuccessful, string.Join(" | ", result.Errors));
@@ -246,7 +246,7 @@ public sealed class TaskTypeEffectivenessGateMongoTests : IClassFixture<ReplicaS
             "GOVNONE", "Ungoverned", null, TaskRecordClass.NOT_A_RECORD, null, null, false,
             GroupDocuments: null, LocalDocuments: null);
 
-        var result = await new CreateTaskTypeHandler(types, tenant, new Mock<ICurrentUserContext>().Object, port)
+        var result = await TaskTypeTestHandlers.Create(types, tenant, new Mock<ICurrentUserContext>().Object, port)
             .Handle(new CreateTaskTypeCommand(request, "c"), CancellationToken.None);
 
         Assert.True(result.IsSuccessful, string.Join(" | ", result.Errors));

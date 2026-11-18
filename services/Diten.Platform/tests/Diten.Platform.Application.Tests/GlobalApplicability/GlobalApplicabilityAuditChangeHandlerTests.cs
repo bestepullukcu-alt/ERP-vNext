@@ -136,7 +136,8 @@ public sealed class GlobalApplicabilityAuditChangeHandlerTests
     }
 
     private static Task Update(SubscriptionPlan plan, RecordingCoordinator recorder, IReadOnlyList<string> modules, IReadOnlyList<string>? features = null) =>
-        new UpdateSubscriptionPlanCommandHandler(PlanRepository(plan).Object, NullLogger<UpdateSubscriptionPlanCommandHandler>.Instance, recorder, NoState())
+        new UpdateSubscriptionPlanCommandHandler(PlanRepository(plan).Object, NullLogger<UpdateSubscriptionPlanCommandHandler>.Instance, recorder, NoState(),
+                new Moq.Mock<Diten.Platform.Application.Contracts.RecordCodes.IInProcessRecordCodeAssignments>(Moq.MockBehavior.Strict).Object)
             .Handle(new UpdateSubscriptionPlanCommand(plan.Id, new UpdateSubscriptionPlanRequest(
                 plan.Code, plan.Name, plan.Description, plan.IsActive, plan.IsDefault, plan.SortOrder, plan.PriceMonthly, plan.PriceYearly,
                 plan.Currency, plan.IsTrialPlan, plan.TrialDurationDays, plan.DefaultQuotas, features ?? plan.IncludedFeatures, modules)), CancellationToken.None);

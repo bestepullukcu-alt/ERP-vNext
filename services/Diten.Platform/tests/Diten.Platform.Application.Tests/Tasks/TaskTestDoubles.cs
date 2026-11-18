@@ -2142,3 +2142,100 @@ internal sealed class FakeCalendarMeetingReader(
         => Task.FromResult<IReadOnlyList<Diten.Platform.Application.Features.WorkAggregation.Calendar.CalendarMeeting>>(
             seed.Where(m => m.StartAt < toUtc && m.EndAt > fromUtc).ToList());
 }
+
+// ── MOD-0040-FU02 DL-4 — the task-type create handler's record-code collaborators, for handler-level tests whose subject is
+// NOT the code (the code path itself is measured over real HTTP and Mongo in TaskTypeRecordCodeHttpTests). ──
+
+/// <summary>The two narrow task-type interfaces over any <see cref="ITaskTypeRepository"/>: the session is not used.</summary>
+internal sealed class FakeTaskTypeTransactionalWriter(ITaskTypeRepository types) : ITaskTypeTransactionalWriter, ITaskTypeUsageReader
+{
+    public bool HasTasks { get; set; }
+
+    public async Task CreateAsync(IPlatformTransactionSession session, TaskType type, CancellationToken ct = default) =>
+        await types.CreateAsync(type, ct);
+
+    public async Task<bool> UpdateCodeAsync(
+        IPlatformTransactionSession session, Guid id, string code, int expectedVersion, CancellationToken ct = default)
+    {
+        var type = await types.GetByIdAsync(id, ct);
+        if (type is null)
+        {
+            return false;
+        }
+
+        type.Code = code;
+        return await types.UpdateAsync(type, expectedVersion, ct);
+    }
+
+    public Task<bool> HasTasksAsync(Guid typeId, CancellationToken ct = default) => Task.FromResult(HasTasks);
+}
+
+/// <summary>Runs the body once with a session nothing reads — no retry, no commit.</summary>
+internal sealed class InlinePlatformTransactionExecutor : IPlatformTransactionExecutor
+{
+    public Task<T> ExecuteAsync<T>(
+        Func<IPlatformTransactionSession, CancellationToken, Task<T>> body, CancellationToken cancellationToken = default) =>
+        body(new InlineSession(), cancellationToken);
+
+    private sealed class InlineSession : IPlatformTransactionSession
+    {
+        public Guid TransactionId { get; } = Guid.NewGuid();
+    }
+}
+
+/// <summary>
+/// A record-code port that says yes: a typed code comes back as the engine would store it (normalised), no code comes back
+/// as the next <c>TST-TTY-00000n</c>. It asks the consumer's probe, so a code another type holds is still 409.
+/// </summary>
+internal sealed class FakeTaskTypeRecordCodes : Diten.Platform.Application.Contracts.RecordCodes.IInProcessRecordCodeAssignments
+{
+    private int _sequence;
+
+    public async Task<Diten.Platform.Application.Common.Response<Diten.Platform.Application.Features.RecordCodes.RecordCodeClaimResult>> ClaimWithinAsync(
+        IPlatformTransactionSession session, Diten.Platform.Application.Contracts.RecordCodes.InProcessRecordCodeClaimRequest request, CancellationToken ct)
+    {
+        var manual = !string.IsNullOrWhiteSpace(request.ManualCode);
+        var code = manual
+            ? Diten.Platform.Domain.Features.RecordCodes.RecordCodeManualCode.Normalize(request.ManualCode)!
+            : $"TST-TTY-{++_sequence:D6}";
+        if (request.ExternalCodeTaken is { } probe && await probe(code, ct))
+        {
+            return Diten.Platform.Application.Common.Response<Diten.Platform.Application.Features.RecordCodes.RecordCodeClaimResult>.Fail(
+                "taken", 409, Diten.Platform.Application.Features.RecordCodes.RecordCodeReasonCodes.Taken);
+        }
+
+        return Diten.Platform.Application.Common.Response<Diten.Platform.Application.Features.RecordCodes.RecordCodeClaimResult>.Success(
+            new Diten.Platform.Application.Features.RecordCodes.RecordCodeClaimResult(
+                code,
+                manual ? Diten.Platform.Domain.Enums.RecordCodes.RecordCodeClaimOrigin.Manual : Diten.Platform.Domain.Enums.RecordCodes.RecordCodeClaimOrigin.System,
+                Replayed: false));
+    }
+
+    public Task<Diten.Platform.Application.Common.Response<Diten.Platform.Application.Features.RecordCodes.RecordCodePreviewResult>> PreviewAsync(string recordType, CancellationToken ct) =>
+        throw new NotSupportedException();
+
+    public Task<Diten.Platform.Application.Common.Response<Diten.Platform.Application.Features.RecordCodes.RecordCodeClaimResult>> ClaimAsync(
+        Diten.Platform.Application.Contracts.RecordCodes.InProcessRecordCodeClaimRequest request, CancellationToken ct) => throw new NotSupportedException();
+
+    public Task<Diten.Platform.Application.Common.Response<Diten.Platform.Application.Features.RecordCodes.RecordCodeChangeResult>> ChangeAsync(
+        Diten.Platform.Application.Contracts.RecordCodes.InProcessRecordCodeChangeRequest request, CancellationToken ct) => throw new NotSupportedException();
+
+    public Task<Diten.Platform.Application.Common.Response<Diten.Platform.Application.Features.RecordCodes.RecordCodeLockResult>> LockAsync(
+        string recordType, Guid recordId, CancellationToken ct) => throw new NotSupportedException();
+
+    public Task<Diten.Platform.Application.Common.Response<IReadOnlyList<Diten.Platform.Application.Features.RecordCodes.RecordCodeHistoryEntry>>> GetHistoryAsync(
+        string recordType, Guid recordId, CancellationToken ct) => throw new NotSupportedException();
+
+    public Task<Diten.Platform.Application.Common.Response<Diten.Platform.Application.Features.RecordCodes.RecordCodeChangeResult>> ChangeWithinAsync(
+        IPlatformTransactionSession session, Diten.Platform.Application.Contracts.RecordCodes.InProcessRecordCodeChangeRequest request, CancellationToken ct) =>
+        throw new NotSupportedException();
+}
+
+/// <summary>The create handler as the task-type tests build it: the four collaborators they care about, the code path faked.</summary>
+internal static class TaskTypeTestHandlers
+{
+    public static CreateTaskTypeHandler Create(
+        ITaskTypeRepository types, ITenantContext tenant, ICurrentUserContext currentUser, IControlledDocumentEffectivenessPort effectiveness) =>
+        new(types, tenant, currentUser, effectiveness, new FakeTaskTypeRecordCodes(), new InlinePlatformTransactionExecutor(),
+            new FakeTaskTypeTransactionalWriter(types));
+}

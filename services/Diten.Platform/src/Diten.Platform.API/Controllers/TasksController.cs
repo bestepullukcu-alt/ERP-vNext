@@ -844,6 +844,40 @@ public sealed class TasksController : CustomBaseController
         return CreateActionResultInstance(response);
     }
 
+    /// <summary>
+    /// MOD-0040-FU02 DL-4 — the system code a new type would get if none is typed: a suggestion, never reserved. A LITERAL
+    /// segment beside <c>task-types/{id:guid}</c>, like the catalogue above.
+    /// </summary>
+    [HttpGet("task-types/code-preview")]
+    [HasPermission(TaskPermissions.TaskTypesManage)]
+    public async Task<IActionResult> GetTaskTypeCodePreview(CancellationToken ct)
+    {
+        var response = await _mediator.Send(new GetTaskTypeCodePreviewQuery(CorrelationId), ct);
+        return CreateActionResultInstance(response);
+    }
+
+    /// <summary>MOD-0040-FU02 DL-4 — every code the type held, oldest first.</summary>
+    [HttpGet("task-types/{id:guid}/code-history")]
+    [HasPermission(TaskPermissions.TaskTypesManage)]
+    public async Task<IActionResult> GetTaskTypeCodeHistory(Guid id, CancellationToken ct)
+    {
+        var response = await _mediator.Send(new GetTaskTypeCodeHistoryQuery(id, CorrelationId), ct);
+        return CreateActionResultInstance(response);
+    }
+
+    /// <summary>
+    /// MOD-0040-FU02 DL-4 — a reasoned change of the type's code. The ordinary edit below still refuses a different code;
+    /// this is the only way one changes, and only while no task was ever opened with the type.
+    /// </summary>
+    [HttpPut("task-types/{id:guid}/code")]
+    [HasPermission(TaskPermissions.TaskTypesManage)]
+    public async Task<IActionResult> ChangeTaskTypeCode(
+        Guid id, [FromBody] ChangeTaskTypeCodeRequest request, CancellationToken ct)
+    {
+        var response = await _mediator.Send(new ChangeTaskTypeCodeCommand(id, request, CorrelationId), ct);
+        return CreateActionResultInstance(response);
+    }
+
     [HttpGet("task-types/{id:guid}")]
     [HasPermission(TaskPermissions.TaskTypesManage)]
     public async Task<IActionResult> GetTaskType(Guid id, CancellationToken ct)

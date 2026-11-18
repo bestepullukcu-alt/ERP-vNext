@@ -254,4 +254,53 @@ public sealed class RecordCodeTypeCatalogTests
             .Select(cells => Regex.Match(cells[3], "`([A-Z]+)`").Groups[1].Value)
             .ToArray();
     }
+
+    // ── AC-76, AC-85 (DL-4) ─────────────────────────────────────────────────────────────────────────────────
+
+    [Fact]
+    public void AC76_pln_is_a_platform_type_bound_to_the_in_process_platform_caller()
+    {
+        var pln = Assert.Single(RecordCodeTypeCatalog.All, d => d.RecordType == "PLN");
+
+        Assert.Equal("İKİSİ DE", pln.Class);
+        Assert.Equal([RecordCodePrefixScope.Platform], pln.AllowedScopes);
+        Assert.Null(pln.AllowedCaller);
+        Assert.Null(pln.RequiredPermission);
+        Assert.Equal(new RecordCodePlatformBinding("Diten.Platform", "platform.subscription-plans.create"), pln.PlatformBinding);
+        // No other row reaches the tenant-less arm, and no HTTP credential binding carries the type.
+        Assert.All(RecordCodeTypeCatalog.All.Where(d => d.RecordType != "PLN"), d => Assert.Null(d.PlatformBinding));
+        Assert.DoesNotContain("PLN", TrustedRecordCodeCredentialAuthenticator.Consumers.SelectMany(c => c.RecordTypes));
+    }
+
+    [Fact]
+    public void AC76_the_pln_permission_is_the_plan_controller_key()
+    {
+        var create = typeof(SubscriptionPlansController).GetMethod(nameof(SubscriptionPlansController.Create))!;
+        var key = Assert.Single(create.GetCustomAttributes<HasPermissionAttribute>()).Permission;
+
+        Assert.True(RecordCodeTypeCatalog.TryGet("PLN", out var pln));
+        Assert.Equal(key, pln.PlatformBinding!.RequiredPermission);
+    }
+
+    [Fact]
+    public void AC85_the_task_type_code_actions_carry_the_task_type_key()
+    {
+        Assert.True(RecordCodeTypeCatalog.TryGet("TTY", out var tty));
+        var actions = new[]
+        {
+            nameof(TasksController.GetTaskTypeCodePreview), nameof(TasksController.GetTaskTypeCodeHistory), nameof(TasksController.ChangeTaskTypeCode)
+        };
+
+        foreach (var action in actions)
+        {
+            var method = typeof(TasksController).GetMethod(action)!;
+            Assert.Equal(tty.RequiredPermission, Assert.Single(method.GetCustomAttributes<HasPermissionAttribute>()).Permission);
+        }
+
+        // The plan's two code reads carry the plan family's own keys.
+        Assert.Equal("platform.subscription-plans.create", Assert.Single(typeof(SubscriptionPlansController)
+            .GetMethod(nameof(SubscriptionPlansController.GetCodePreview))!.GetCustomAttributes<HasPermissionAttribute>()).Permission);
+        Assert.Equal("platform.subscription-plans.read", Assert.Single(typeof(SubscriptionPlansController)
+            .GetMethod(nameof(SubscriptionPlansController.GetCodeHistory))!.GetCustomAttributes<HasPermissionAttribute>()).Permission);
+    }
 }

@@ -326,6 +326,15 @@ public sealed record UpdateTaskTypeCommand(
 public sealed record SetTaskTypeActiveCommand(
     Guid Id, SetTaskTypeActiveRequest Request, string CorrelationId) : IRequest<Response<NoContent>>;
 
+/// <summary>
+/// MOD-0040-FU02 DL-4 (§8.18 item 3) — a reasoned change of a task type's code. Not <c>IAuditableCommand</c> and not
+/// <c>ITransactionOwnedAuditCommand</c>: the audit record is the record-code engine's Table F, written in the same
+/// transaction as the type's new code.
+/// </summary>
+public sealed record ChangeTaskTypeCodeCommand(
+    Guid Id, ChangeTaskTypeCodeRequest Request, string CorrelationId)
+    : IRequest<Response<Diten.Platform.Application.Features.RecordCodes.RecordCodeChangeResult>>;
+
 
 // WP-DM-DCP005-DEADCODE-01 — DryRunDocumentReferenceListCommand, ImportDocumentReferenceListCommand and
 // WithdrawDocumentListVersionCommand (DCP-005 slice 2, the CSV document reference list) were removed here:

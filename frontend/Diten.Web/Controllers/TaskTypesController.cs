@@ -64,6 +64,7 @@ public sealed class TaskTypesController : Controller
     {
         var model = new TaskTypeEditViewModel();
         model.SystemOutcomes = await LoadSystemOutcomesAsync();
+        await ApplyCodePreviewAsync(model);
         return View($"{ViewRoot}/Create.cshtml", model);
     }
 
@@ -77,6 +78,16 @@ public sealed class TaskTypesController : Controller
          * and silently offer only custom outcomes. Same class of omission as the GroupDocumentsText rehydration.
          */
         model.SystemOutcomes = await LoadSystemOutcomesAsync();
+
+        // MOD-0040-FU02 DL-4 — the code input's state is not posted either: it is read again, so a redisplayed form
+        // still knows whether a typed code is demanded and what the placeholder is.
+        await ApplyCodePreviewAsync(model);
+        if (model.CodeRequired
+            && (string.IsNullOrWhiteSpace(model.Code) || string.IsNullOrWhiteSpace(model.CodeReason)))
+        {
+            // Q-25 B — no group prefix, so no system code: the form asks for both before the server has to refuse.
+            ModelState.AddModelError(string.Empty, _localizer["RecordCodeManualRequired"].Value);
+        }
 
         if (!ModelState.IsValid)
             return View($"{ViewRoot}/Create.cshtml", model);
@@ -139,6 +150,136 @@ public sealed class TaskTypesController : Controller
         return blocking is null ? blockedDocumentsText : $"{blockedDocumentsText} {blocking}";
     }
 
+    /// <summary>
+    /// MOD-0040-FU02 DL-4 (Q-25 B) — the code preview's answer, as the create form's state. Pure values in, pure value
+    /// out (measured by reflection, like the payload builders):
+    /// <list type="bullet">
+    /// <item>409 <c>GROUP_PREFIX_MISSING</c> / <c>GROUP_PREFIX_MISMATCH</c> — no system code can be given: the code and
+    /// its reason are REQUIRED, no placeholder, the <c>RecordCodeManualRequired</c> warning;</item>
+    /// <item>200 — the code is optional and the suggested code is the placeholder;</item>
+    /// <item>anything else (503, another refusal) — the code stays optional with no placeholder; the save shows the
+    /// server's own answer.</item>
+    /// </list>
+    /// </summary>
+    private static TaskTypeCodeFormState ToCodeFormState(int statusCode, string? reasonCode, string? suggestedCode)
+    {
+        if (statusCode == StatusCodes.Status409Conflict
+            && reasonCode is "GROUP_PREFIX_MISSING" or "GROUP_PREFIX_MISMATCH")
+        {
+            return new TaskTypeCodeFormState(CodeRequired: true, Placeholder: null, WarningKey: "RecordCodeManualRequired");
+        }
+
+        return statusCode == StatusCodes.Status200OK && !string.IsNullOrWhiteSpace(suggestedCode)
+            ? new TaskTypeCodeFormState(CodeRequired: false, Placeholder: suggestedCode, WarningKey: null)
+            : new TaskTypeCodeFormState(CodeRequired: false, Placeholder: null, WarningKey: null);
+    }
+
+    /// <summary>Reads the code preview and writes its form state onto the model. A preview that cannot be read is "anything else".</summary>
+    private async Task ApplyCodePreviewAsync(TaskTypeEditViewModel model)
+    {
+        var state = ToCodeFormState(0, null, null);
+        if (AddAuthHeaders())
+        {
+            try
+            {
+                var response = await _httpClient.GetAsync($"{_gatewayUrl}{ApiPath}/code-preview");
+                var payload = await ReadEnvelopeAsync<TaskTypeCodePreviewApiModel>(response);
+                state = ToCodeFormState((int)response.StatusCode, payload?.ReasonCode, payload?.Data?.SuggestedCode);
+            }
+            catch (Exception ex)
+            {
+                _logger.LogWarning(ex, "Task type code preview could not be read; the code stays optional with no placeholder.");
+            }
+        }
+
+        model.CodeRequired = state.CodeRequired;
+        model.SuggestedCode = state.Placeholder;
+    }
+
+    /// <summary>
+    /// The type's code history onto the model: the rows, or — 404 <c>RECORD_CODE_NOT_ASSIGNED</c> — the fact that the code
+    /// predates the record-code service. Anything else leaves both empty; the screen then draws neither.
+    /// </summary>
+    private async Task ApplyCodeHistoryAsync(TaskTypeEditViewModel model, Guid id)
+    {
+        if (!AddAuthHeaders())
+            return;
+
+        try
+        {
+            var response = await _httpClient.GetAsync($"{_gatewayUrl}{ApiPath}/{id}/code-history");
+            var payload = await ReadEnvelopeAsync<List<TaskTypeCodeHistoryRow>>(response);
+            if (response.IsSuccessStatusCode)
+            {
+                model.CodeHistory = payload?.Data ?? [];
+            }
+            else if (response.StatusCode == System.Net.HttpStatusCode.NotFound && payload?.ReasonCode == "RECORD_CODE_NOT_ASSIGNED")
+            {
+                model.CodeIsLegacy = true;
+            }
+        }
+        catch (Exception ex)
+        {
+            _logger.LogWarning(ex, "Task type code history could not be read for {TaskTypeId}.", id);
+        }
+    }
+
+    /// <summary>The Platform envelope of a response, success or refusal; null when the body is not one.</summary>
+    private async Task<GatewayResponse<T>?> ReadEnvelopeAsync<T>(HttpResponseMessage response)
+    {
+        try
+        {
+            return await response.Content.ReadFromJsonAsync<GatewayResponse<T>>(_jsonOptions);
+        }
+        catch (Exception ex) when (ex is JsonException or NotSupportedException)
+        {
+            return null;
+        }
+    }
+
+    /// <summary>
+    /// MOD-0040-FU02 DL-4 — the "change the code" section of the edit screen. A reasoned change is its own request: the
+    /// ordinary edit below still sends the code read-only and the server still refuses a different one there.
+    /// </summary>
+    [HttpPost("Edit/{id:guid}/Code")]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> ChangeCode(Guid id, [FromForm] TaskTypeCodeChangeForm form)
+    {
+        if (!AddAuthHeaders())
+        {
+            TempData["ErrorMessage"] = _sharedLocalizer["Unauthorized"].Value;
+            return RedirectToAction(nameof(Edit), new { id });
+        }
+
+        try
+        {
+            var response = await _httpClient.PutAsJsonAsync($"{_gatewayUrl}{ApiPath}/{id}/code", ToCodeChangePayload(form), _jsonOptions);
+            if (response.IsSuccessStatusCode)
+            {
+                TempData["SuccessMessage"] = _sharedLocalizer["RecordUpdated"].Value;
+                return RedirectToAction(nameof(Details), new { id });
+            }
+
+            TempData["ErrorMessage"] = string.Join(" ", await ExtractGatewayErrorsAsync(response));
+        }
+        catch (Exception ex)
+        {
+            _logger.LogError(ex, "Task type code change failed for {TaskTypeId}.", id);
+            TempData["ErrorMessage"] = string.Join(" ", BuildExceptionErrors(ex));
+        }
+
+        return RedirectToAction(nameof(Edit), new { id });
+    }
+
+    /// <summary>The code change as the API reads it: the code and version the page was drawn with, the new code, the reason.</summary>
+    private static object ToCodeChangePayload(TaskTypeCodeChangeForm form) => new
+    {
+        expectedCurrentCode = form.ExpectedCurrentCode ?? string.Empty,
+        newCode = form.NewCode ?? string.Empty,
+        reason = form.Reason ?? string.Empty,
+        expectedVersion = form.ExpectedVersion
+    };
+
     [HttpGet("Edit/{id:guid}")]
     public async Task<IActionResult> Edit(Guid id)
     {
@@ -146,6 +287,7 @@ public sealed class TaskTypesController : Controller
         if (detail is not null)
         {
             detail.SystemOutcomes = await LoadSystemOutcomesAsync();
+            await ApplyCodeHistoryAsync(detail, id);
         }
 
         if (detail is null)
@@ -167,6 +309,7 @@ public sealed class TaskTypesController : Controller
             return RedirectToAction(nameof(Index));
         }
 
+        await ApplyCodeHistoryAsync(detail, id);
         return View($"{ViewRoot}/Details.cshtml", detail);
     }
 
@@ -176,6 +319,8 @@ public sealed class TaskTypesController : Controller
     {
         model.Id = id;
         model.SystemOutcomes = await LoadSystemOutcomesAsync();
+        // Not posted: read again so a redisplayed edit form still draws its code section the same way.
+        await ApplyCodeHistoryAsync(model, id);
         if (!ModelState.IsValid)
             return View($"{ViewRoot}/Edit.cshtml", model);
 
@@ -295,7 +440,10 @@ public sealed class TaskTypesController : Controller
     /// </summary>
     private static object ToCreatePayload(TaskTypeEditViewModel model) => new
     {
-        code = model.Code,
+        // MOD-0040-FU02 DL-4 — a blank code is sent as null (the service gives the system code); the reason travels
+        // only with a typed code, because the server refuses a reason that comes with none.
+        code = Nullable(model.Code),
+        codeReason = string.IsNullOrWhiteSpace(model.Code) ? null : Nullable(model.CodeReason),
         name = model.Name,
         description = Nullable(model.Description),
         recordClass = model.RecordClass,
@@ -440,7 +588,27 @@ public sealed class TaskTypesController : Controller
         ["task_type_enable_blocked_documents"] = "ErrorTaskTypeActiveDocumentBlocked",
         // Shared with index.js's own /active mapping — identical wording either way ("could not verify, try again"
         // is the same sentence whether it was activation or an edit that could not reach the register).
-        ["task_type_enable_register_unavailable"] = "ErrorTaskTypeEnableRegisterUnavailable"
+        ["task_type_enable_register_unavailable"] = "ErrorTaskTypeEnableRegisterUnavailable",
+        // MOD-0040-FU02 DL-4 — the record-code service's refusals (create with / without a typed code, the reasoned
+        // code change, the preview). Its English sentence is never shown for these.
+        ["RECORD_CODE_REASON_REQUIRED"] = "RecordCodeReasonRequired",
+        ["RECORD_CODE_MANUAL_FORMAT_INVALID"] = "RecordCodeManualFormatInvalid",
+        ["RECORD_CODE_PATTERN_RESERVED"] = "RecordCodePatternReserved",
+        ["RECORD_CODE_TAKEN"] = "RecordCodeTaken",
+        ["RECORD_CODE_ALREADY_ASSIGNED"] = "RecordCodeAlreadyAssigned",
+        ["RECORD_CODE_CONFLICT"] = "RecordCodeConflict",
+        ["RECORD_CODE_LOCKED"] = "RecordCodeLocked",
+        ["RECORD_CODE_UNCHANGED"] = "RecordCodeUnchanged",
+        ["RECORD_CODE_IMMUTABLE"] = "RecordCodeImmutable",
+        ["RECORD_CODE_COLLISION"] = "RecordCodeCollision",
+        ["RECORD_CODE_NOT_ASSIGNED"] = "RecordCodeNotAssigned",
+        ["RECORD_CODE_REQUEST_INVALID"] = "RecordCodeRequestInvalid",
+        ["RECORD_CODE_PERMISSION_MISSING"] = "RecordCodePermissionMissing",
+        ["RECORD_CODE_FORBIDDEN"] = "RecordCodeForbidden",
+        ["RECORD_CODE_UNAVAILABLE"] = "RecordCodeUnavailable",
+        ["GROUP_PREFIX_MISSING"] = "RecordCodeGroupPrefixMissing",
+        ["GROUP_PREFIX_MISMATCH"] = "RecordCodeGroupPrefixMismatch",
+        ["RECORD_CODE_TENANT_NOT_ACTIVE"] = "RecordCodeTenantNotActive"
     };
 
     private async Task<List<string>> ExtractGatewayErrorsAsync(HttpResponseMessage response)

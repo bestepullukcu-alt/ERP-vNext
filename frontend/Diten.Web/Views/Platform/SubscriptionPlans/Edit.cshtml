@@ -10,6 +10,66 @@
 
 <partial name="~/Views/Platform/SubscriptionPlans/_Form.cshtml" model="Model" />
 
+@* MOD-0040-FU02 DL-4 — every code the plan held, oldest first (this module has no details view, so the history lives
+   here). Origin and status arrive as CODE values and are printed through the resx, never raw. A plan whose code
+   predates the record-code service has no rows yet: it gets the legacy note in place of the table; after its first
+   change the table lists the old code (origin: legacy) and the new one. *@
+<section class="card mt-4" id="subscriptionPlanCodeHistory">
+    <div class="card-body p-4">
+        <h6 class="text-uppercase text-heading fw-semibold mb-4">@Localizer["RecordCodeHistory"]</h6>
+        @if (Model.CodeIsLegacy)
+        {
+            <p class="text-muted mb-0">@Localizer["RecordCodeLegacy"]</p>
+        }
+        else if (Model.CodeHistory is { Count: > 0 })
+        {
+            <div class="table-responsive">
+                <table class="table table-sm mb-0">
+                    <thead>
+                        <tr>
+                            <th>@Localizer["Code"]</th>
+                            <th>@Localizer["RecordCodeOrigin"]</th>
+                            <th>@Localizer["RecordCodeStatus"]</th>
+                            <th>@Localizer["RecordCodeReason"]</th>
+                            <th>@Localizer["RecordCodeChangedBy"]</th>
+                            <th>@Localizer["RecordCodeChangedAt"]</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var row in Model.CodeHistory)
+                        {
+                            <tr>
+                                <td class="fw-medium">@row.Code</td>
+                                <td>@(row.Origin switch
+                                    {
+                                        "System" => Localizer["RecordCodeOriginSystem"].Value,
+                                        "Manual" => Localizer["RecordCodeOriginManual"].Value,
+                                        "Legacy" => Localizer["RecordCodeOriginLegacy"].Value,
+                                        _ => "-"
+                                    })</td>
+                                <td>
+                                    <span class="badge @(row.Status == "Active" ? "bg-label-success" : "bg-label-secondary")">
+                                        @(row.Status == "Active"
+                                            ? Localizer["RecordCodeStatusActive"].Value
+                                            : Localizer["RecordCodeStatusRetired"].Value)
+                                    </span>
+                                </td>
+                                <td>@(string.IsNullOrWhiteSpace(row.Reason) ? "-" : row.Reason)</td>
+                                <td class="text-muted small">@row.ClaimedBy</td>
+                                <td class="text-muted small">@row.ClaimedAtUtc.ToString("u")</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+        else
+        {
+            <span class="text-muted">-</span>
+        }
+    </div>
+</section>
+
 @section Scripts {
     <partial name="_ValidationScriptsPartial" />
     <partial name="_IndexL10n" />

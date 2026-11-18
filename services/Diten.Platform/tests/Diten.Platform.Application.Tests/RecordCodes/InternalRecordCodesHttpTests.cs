@@ -160,6 +160,36 @@ public sealed class InternalRecordCodesHttpTests : IClassFixture<ReplicaSetClass
         Assert.Equal((200, "MYG-PAY-000002", 2L), (second.Status, second.Code, second.Sequence!.Value));
     }
 
+    // ── AC-76 (DL-4) ────────────────────────────────────────────────────────────────────────────────────────
+
+    [Fact]
+    public async Task AC76_platform_scope_stays_closed_over_http()
+    {
+        using var host = await HostAsync();
+        var bank = RecordCodeHttpHost.TenantUserToken(TenantA, User, "mdm.banks.create");
+        const string PlnBody = "{ \"recordType\": \"PLN\", \"prefixScope\": \"Platform\", \"legalEntityId\": null, \"idempotencyKey\": \"dl4-pln\" }";
+
+        var asFinance = await RecordCodeHttpHost.ReadAsync(await host.AllocateAsync(PayToken(), PlnBody));
+        var asMdm = await RecordCodeHttpHost.ReadAsync(await host.AllocateAsMdmAsync(bank, PlnBody));
+        var payOnPlatform = await RecordCodeHttpHost.ReadAsync(await host.AllocateAsync(PayToken(),
+            "{ \"recordType\": \"PAY\", \"prefixScope\": \"Platform\", \"legalEntityId\": null, \"idempotencyKey\": \"dl4-pay\" }"));
+        var bnkOnPlatform = await RecordCodeHttpHost.ReadAsync(await host.AllocateAsMdmAsync(bank,
+            "{ \"recordType\": \"BNK\", \"prefixScope\": \"Platform\", \"legalEntityId\": null, \"idempotencyKey\": \"dl4-bnk\" }"));
+
+        Assert.Equal((403, "RECORD_CODE_FORBIDDEN"), (asFinance.Status, asFinance.Reason));
+        Assert.Equal((403, "RECORD_CODE_FORBIDDEN"), (asMdm.Status, asMdm.Reason));
+        Assert.Equal((422, "RECORD_CODE_SCOPE_INVALID"), (payOnPlatform.Status, payOnPlatform.Reason));
+        Assert.Equal((422, "RECORD_CODE_SCOPE_INVALID"), (bnkOnPlatform.Status, bnkOnPlatform.Reason));
+        foreach (var collection in new[]
+                 {
+                     "record_code_counters", "record_code_allocations", "record_code_claims",
+                     "record_code_platform_counters", "record_code_platform_claims"
+                 })
+        {
+            Assert.Equal(0, await host.CountAsync(collection));
+        }
+    }
+
     // ── AC-8 ────────────────────────────────────────────────────────────────────────────────────────────────
 
     [Theory]

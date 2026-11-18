@@ -621,11 +621,60 @@ public sealed class TaskFieldDefinitionRepository
 /// Task types (DCP-005 slice 1). Shaped after <see cref="TaskFieldDefinitionRepository"/> above — the sibling
 /// this whole slice is modelled on.
 /// </summary>
-public sealed class TaskTypeRepository : TenantRepository<TaskType>, ITaskTypeRepository
+public sealed class TaskTypeRepository : TenantRepository<TaskType>, ITaskTypeRepository,
+    ITaskTypeTransactionalWriter, ITaskTypeUsageReader
 {
+    private readonly IPlatformDbContext _dbContext;
+
     public TaskTypeRepository(IPlatformDbContext dbContext, ITenantContext tenantContext)
         : base(dbContext.Database, tenantContext, PlatformCollections.TaskTypes)
     {
+        _dbContext = dbContext;
+    }
+
+    // ── MOD-0040-FU02 DL-4 (Q-20 A, Q-21 C; XMC-001 Q-26) — the two narrow interfaces. ──
+
+    /// <summary>The insert of <see cref="TenantRepository{TEntity}.CreateAsync"/>, inside the record-code engine's transaction.</summary>
+    async Task ITaskTypeTransactionalWriter.CreateAsync(IPlatformTransactionSession session, TaskType type, CancellationToken ct)
+    {
+        ArgumentNullException.ThrowIfNull(type);
+        if (type.TenantId != TenantContext.TenantId)
+        {
+            throw new InvalidOperationException("A task type is written for the current tenant only.");
+        }
+
+        var handle = PlatformMongoTransactionSession.Require(session, _dbContext);
+        await Collection.InsertOneAsync(handle, type, cancellationToken: ct);
+    }
+
+    /// <summary>The code alone, on the document the caller read; the version moves on by one as every other edit's does.</summary>
+    async Task<bool> ITaskTypeTransactionalWriter.UpdateCodeAsync(
+        IPlatformTransactionSession session, Guid id, string code, int expectedVersion, CancellationToken ct)
+    {
+        var handle = PlatformMongoTransactionSession.Require(session, _dbContext);
+        var filter = Builders<TaskType>.Filter.And(
+            ExecutionFilter,
+            Builders<TaskType>.Filter.Eq(x => x.Id, id),
+            Builders<TaskType>.Filter.Eq(x => x.DeletedAt, null),
+            Builders<TaskType>.Filter.Eq(x => x.Version, expectedVersion));
+        var result = await Collection.UpdateOneAsync(
+            handle,
+            filter,
+            Builders<TaskType>.Update
+                .Set(x => x.Code, code)
+                .Set(x => x.Version, expectedVersion + 1)
+                .Set(x => x.UpdatedAt, DateTimeOffset.UtcNow),
+            cancellationToken: ct);
+        return result.IsAcknowledged && result.ModifiedCount == 1;
+    }
+
+    /// <summary>Soft-deleted tasks count: a type that was ever used keeps its code (the tenant filter alone, not IsDeleted).</summary>
+    async Task<bool> ITaskTypeUsageReader.HasTasksAsync(Guid typeId, CancellationToken ct)
+    {
+        var tasks = _dbContext.GetCollection<TaskItem>(PlatformCollections.TaskItems);
+        var filter = Builders<TaskItem>.Filter.Eq(x => x.TenantId, TenantContext.TenantId)
+            & Builders<TaskItem>.Filter.Eq(x => x.TaskTypeId, typeId);
+        return await tasks.Find(filter).Limit(1).AnyAsync(ct);
     }
 
     public Task<TaskType?> GetByCodeAsync(string code, CancellationToken ct = default)

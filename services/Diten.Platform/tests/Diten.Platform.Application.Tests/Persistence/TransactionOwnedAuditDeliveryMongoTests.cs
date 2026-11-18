@@ -201,7 +201,8 @@ public sealed class TransactionOwnedAuditDeliveryMongoTests : IClassFixture<Repl
         var handler = new Diten.Platform.Application.Features.SubscriptionPlans.Handlers.CommandHandlers.UpdateSubscriptionPlanCommandHandler(
             new SubscriptionPlanRepository(world.Context, new TenantContext()),
             NullLogger<Diten.Platform.Application.Features.SubscriptionPlans.Handlers.CommandHandlers.UpdateSubscriptionPlanCommandHandler>.Instance,
-            world.Coordinator(Person("platform_admin")), new GlobalApplicabilityStateRepository(world.Context));
+            world.Coordinator(Person("platform_admin")), new GlobalApplicabilityStateRepository(world.Context),
+            new Moq.Mock<Diten.Platform.Application.Contracts.RecordCodes.IInProcessRecordCodeAssignments>(Moq.MockBehavior.Strict).Object);
 
         var result = await handler.Handle(new Diten.Platform.Application.Features.SubscriptionPlans.Commands.UpdateSubscriptionPlanCommand(plan.Id,
             new Diten.Platform.Application.Features.SubscriptionPlans.UpdateSubscriptionPlanRequest(

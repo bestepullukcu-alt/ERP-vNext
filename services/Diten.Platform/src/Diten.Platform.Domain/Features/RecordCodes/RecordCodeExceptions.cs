@@ -37,3 +37,9 @@ public sealed class RecordCodeClaimConflictException(string indexName, Exception
 
     public string IndexName { get; } = indexName;
 }
+
+/// <summary>
+/// DL-4 §4.6 — a tenant-less (Platform) record-code store was called outside the platform context. A programming error
+/// (500, no inner sentence is sent): nothing was read or written.
+/// </summary>
+public sealed class RecordCodePlatformScopeViolationException(string message) : Exception(message);

@@ -122,6 +122,63 @@
                     }
                 </span>
             </div>
+            @* MOD-0040-FU02 DL-4 — every code the type held, oldest first, as the record-code service keeps them. Origin
+               and status arrive as CODE values and are printed through the resx, never raw. A type whose code predates
+               the service has no rows: it gets the legacy note — that code does not change. *@
+            <div class="col-12 backbone-preview-field" id="taskTypeCodeHistory">
+                <span class="backbone-preview-label"><i class="bx bx-history"></i> @Localizer["RecordCodeHistory"]</span>
+                <span class="backbone-preview-value">
+                    @if (Model.CodeIsLegacy)
+                    {
+                        <span class="text-muted">@Localizer["RecordCodeLegacy"]</span>
+                    }
+                    else if (Model.CodeHistory is { Count: > 0 })
+                    {
+                        <div class="table-responsive">
+                            <table class="table table-sm mb-0">
+                                <thead>
+                                    <tr>
+                                        <th>@Localizer["Code"]</th>
+                                        <th>@Localizer["RecordCodeOrigin"]</th>
+                                        <th>@Localizer["RecordCodeStatus"]</th>
+                                        <th>@Localizer["RecordCodeReason"]</th>
+                                        <th>@Localizer["RecordCodeChangedBy"]</th>
+                                        <th>@Localizer["RecordCodeChangedAt"]</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach (var row in Model.CodeHistory)
+                                    {
+                                        <tr>
+                                            <td class="fw-medium">@row.Code</td>
+                                            <td>@(row.Origin switch
+                                                {
+                                                    "System" => Localizer["RecordCodeOriginSystem"].Value,
+                                                    "Manual" => Localizer["RecordCodeOriginManual"].Value,
+                                                    _ => "-"
+                                                })</td>
+                                            <td>
+                                                <span class="badge @(row.Status == "Active" ? "bg-label-success" : "bg-label-secondary")">
+                                                    @(row.Status == "Active"
+                                                        ? Localizer["RecordCodeStatusActive"].Value
+                                                        : Localizer["RecordCodeStatusRetired"].Value)
+                                                </span>
+                                            </td>
+                                            <td>@(string.IsNullOrWhiteSpace(row.Reason) ? "-" : row.Reason)</td>
+                                            <td class="text-muted small">@row.ClaimedBy</td>
+                                            <td class="text-muted small">@row.ClaimedAtUtc.ToString("u")</td>
+                                        </tr>
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+                    }
+                    else
+                    {
+                        <span class="text-muted">-</span>
+                    }
+                </span>
+            </div>
             <div class="col-12 col-md-6 backbone-preview-field">
                 <span class="backbone-preview-label"><i class="bx bx-toggle-left"></i> @SharedLocalizer["Status"]</span>
                 <span class="backbone-preview-value">

@@ -57,6 +57,36 @@ public static class RecordCodeInProcessGuard
         return !string.IsNullOrWhiteSpace(key) && permissions.Has(key);
     }
 
+    private const string PlatformAdminActorType = "platform_admin";
+
+    /// <summary>
+    /// DL-4 §8.18 item 2 — the Platform arm's defence: the request runs in the platform context (the middleware sets it for
+    /// <c>/api/platform/*</c>) and the actor is a platform administrator with a subject. Otherwise the port answers 403
+    /// <c>RECORD_CODE_FORBIDDEN</c> without sending anything (no refusal row). The tenant defence above is unchanged.
+    /// </summary>
+    public static bool DefendPlatform(ITenantContext tenantContext, ITenantAuthorizationContext authorization)
+    {
+        ArgumentNullException.ThrowIfNull(tenantContext);
+        ArgumentNullException.ThrowIfNull(authorization);
+        return tenantContext.IsPlatformContext
+               && authorization.UserId != Guid.Empty
+               && IsPlatformAdministrator(authorization);
+    }
+
+    /// <summary>Whether the actor is a platform administrator — the port's choice of arm (the tenant arm serves everyone else).</summary>
+    public static bool IsPlatformAdministrator(ITenantAuthorizationContext authorization)
+    {
+        ArgumentNullException.ThrowIfNull(authorization);
+        return string.Equals(authorization.ActorType, PlatformAdminActorType, StringComparison.OrdinalIgnoreCase);
+    }
+
+    /// <summary>
+    /// DL-4 — step 4's verdict on the Platform arm: the binding's key, asked of the same evaluator. A blank key is CLOSED here
+    /// too. (A platform actor passes every key — the protection is <see cref="DefendPlatform"/>, pack §14.)
+    /// </summary>
+    public static bool HoldsPlatformPermission(RecordCodePlatformBinding? binding, IActorPermissionContext permissions) =>
+        HoldsRequiredPermission(binding?.RequiredPermission, permissions);
+
     /// <summary>The types this caller may ask for: the one requested, when the catalogue names <see cref="CallerService"/> for it.</summary>
     public static IReadOnlySet<string> AllowedRecordTypes(string? recordType, out RecordCodeTypeDefinition? definition)
     {

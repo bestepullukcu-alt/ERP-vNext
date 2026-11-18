@@ -74,6 +74,37 @@ public static partial class PlatformSchemaManifest
                 new CreateIndexModel<RecordCodeClaim>(
                     Builders<RecordCodeClaim>.IndexKeys.Ascending(x => x.TenantId).Ascending(x => x.RecordType).Ascending(x => x.RecordId).Ascending(x => x.ClaimedAtUtc),
                     new CreateIndexOptions { Name = "ix_record_code_claims_tenant_type_record_time" })
+            }),
+        // DL-4 §4.6 (Q-18 A) — the tenant-less (Platform) rows live in their own GlobalEntity collections: no index starts with
+        // a tenant because the documents have none. One counter per type; the ledger mirrors the tenant ledger's three indexes.
+        Collection<RecordCodePlatformCounter>(
+            SchemaProfile.RecordCodes,
+            PlatformCollections.RecordCodePlatformCounters,
+            () => new[]
+            {
+                new CreateIndexModel<RecordCodePlatformCounter>(
+                    Builders<RecordCodePlatformCounter>.IndexKeys.Ascending(x => x.RecordType),
+                    new CreateIndexOptions { Name = "ux_record_code_platform_counters_type", Unique = true })
+            }),
+        Collection<RecordCodePlatformClaim>(
+            SchemaProfile.RecordCodes,
+            PlatformCollections.RecordCodePlatformClaims,
+            () => new[]
+            {
+                new CreateIndexModel<RecordCodePlatformClaim>(
+                    Builders<RecordCodePlatformClaim>.IndexKeys.Ascending(x => x.RecordType).Ascending(x => x.Code),
+                    new CreateIndexOptions { Name = RecordCodePlatformClaim.CodeIndex, Unique = true }),
+                new CreateIndexModel<RecordCodePlatformClaim>(
+                    Builders<RecordCodePlatformClaim>.IndexKeys.Ascending(x => x.RecordType).Ascending(x => x.RecordId),
+                    new CreateIndexOptions<RecordCodePlatformClaim>
+                    {
+                        Name = RecordCodePlatformClaim.ActiveRecordIndex,
+                        Unique = true,
+                        PartialFilterExpression = Builders<RecordCodePlatformClaim>.Filter.Eq(x => x.Status, RecordCodeClaimStatus.Active)
+                    }),
+                new CreateIndexModel<RecordCodePlatformClaim>(
+                    Builders<RecordCodePlatformClaim>.IndexKeys.Ascending(x => x.RecordType).Ascending(x => x.RecordId).Ascending(x => x.ClaimedAtUtc),
+                    new CreateIndexOptions { Name = "ix_record_code_platform_claims_type_record_time" })
             })
     };
 }

@@ -12,7 +12,8 @@ namespace Diten.Platform.Domain.Features.RecordCodes;
 /// <para><see cref="RecordCodeTypeDefinition.AllowedCaller"/> is the audit source-service name of the only consumer that
 /// may ask for the type. <c>ORG</c> / <c>POS</c> (DL-2, A-8 = LegalEntity, K-15) are asked for by <c>Diten.Platform</c>
 /// itself through the in-process port only: no HTTP credential binding carries them, so the internal endpoint still
-/// answers 403 (contract 1.0.0 §6). <c>PLN</c> has no caller (403) until DL-4. <c>TTY</c> (DL-3, Group only) is asked for by
+/// answers 403 (contract 1.0.0 §6). <c>PLN</c> has no tenant caller (403); from DL-4 its
+/// <see cref="RecordCodeTypeDefinition.PlatformBinding"/> opens the tenant-less Platform arm to the in-process port only. <c>TTY</c> (DL-3, Group only) is asked for by
 /// <c>Diten.Platform</c> through the İKİSİ DE engine's in-process port only; over HTTP it is 403 as well.</para>
 /// </summary>
 public static class RecordCodeTypeCatalog
@@ -42,7 +43,8 @@ public static class RecordCodeTypeCatalog
             "mdm.bank-accounts.create"),
         new("AGR", "Sözleşme", "OTOMATİK", "MOD-0217", [RecordCodePrefixScope.LegalEntity], Mdm, "mdm.contracts.create"),
         new("BPT", "İş Ortağı", "OTOMATİK", "MOD-0049-FU01", [RecordCodePrefixScope.Group], Mdm, "mdm.business-partners.create"),
-        new("PLN", "Abonelik Planı", "İKİSİ DE", "Platform", [RecordCodePrefixScope.Platform], null, null),
+        new("PLN", "Abonelik Planı", "İKİSİ DE", "Platform", [RecordCodePrefixScope.Platform], null, null,
+            new RecordCodePlatformBinding(Platform, "platform.subscription-plans.create")),
         new("TTY", "Görev Türü", "İKİSİ DE", "MOD-0024", [RecordCodePrefixScope.Group], Platform,
             "platform.tasks.task-types.manage")
     ];
@@ -70,7 +72,16 @@ public sealed record RecordCodeTypeDefinition(
     string OwnerModule,
     IReadOnlyList<RecordCodePrefixScope> AllowedScopes,
     string? AllowedCaller,
-    string? RequiredPermission)
+    string? RequiredPermission,
+    RecordCodePlatformBinding? PlatformBinding = null)
 {
     public bool Allows(RecordCodePrefixScope scope) => AllowedScopes.Contains(scope);
 }
+
+/// <summary>
+/// DL-4 §4.4 (Q-18 A, Q-19 A) — the tenant-less Platform arm of a type: the only in-process caller and the key of the consumer
+/// action that creates the record. Filled for <c>PLN</c> alone; <see cref="RecordCodeTypeDefinition.AllowedCaller"/> and
+/// <see cref="RecordCodeTypeDefinition.RequiredPermission"/> stay <c>null</c> there, so no tenant caller and no HTTP
+/// credential ever reaches the type.
+/// </summary>
+public sealed record RecordCodePlatformBinding(string Caller, string RequiredPermission);

@@ -10,6 +10,41 @@
 
 <partial name="~/Views/Tasks/TaskTypes/_Form.cshtml" model="Model" />
 
+@* MOD-0040-FU02 DL-4 — "change the code": its OWN form (POST Edit/{id}/Code, anti-forgery), never the read-only input
+   above. The new code and its reason are typed; the code and version this page was drawn with travel hidden, so the
+   server refuses a change made against a page that is no longer current. A type whose code predates the record-code
+   service has no history and does not change: it gets the note instead of the form. *@
+<section class="card mt-4" id="taskTypeCodeChange">
+    <div class="card-body p-4">
+        <h6 class="text-uppercase text-heading fw-semibold mb-4">@Localizer["RecordCodeChange"]</h6>
+        @if (Model.CodeIsLegacy)
+        {
+            <p class="text-muted mb-0">@Localizer["RecordCodeLegacy"]</p>
+        }
+        else
+        {
+            <form asp-controller="TaskTypes" asp-action="ChangeCode" asp-route-id="@Model.Id" method="post">
+                @Html.AntiForgeryToken()
+                <input type="hidden" name="ExpectedCurrentCode" value="@Model.Code" />
+                <input type="hidden" name="ExpectedVersion" value="@Model.Version" />
+                <div class="row g-3">
+                    <div class="col-12 col-md-4">
+                        <label for="taskTypeNewCode" class="form-label fw-medium">@Localizer["RecordCodeNewCode"] <span class="text-danger">*</span></label>
+                        <input id="taskTypeNewCode" name="NewCode" class="form-control" maxlength="40" required />
+                    </div>
+                    <div class="col-12 col-md-8">
+                        <label for="taskTypeCodeChangeReason" class="form-label fw-medium">@Localizer["RecordCodeReason"] <span class="text-danger">*</span></label>
+                        <textarea id="taskTypeCodeChangeReason" name="Reason" class="form-control" rows="2" maxlength="500" required></textarea>
+                    </div>
+                    <div class="col-12">
+                        <button type="submit" class="btn btn-outline-primary">@Localizer["RecordCodeChange"]</button>
+                    </div>
+                </div>
+            </form>
+        }
+    </div>
+</section>
+
 @section Scripts {
     <partial name="_ValidationScriptsPartial" />
     @* The closure outcome repeater. No vendor dependency — see the file for why jquery.repeater is not used. *@

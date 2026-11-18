@@ -1,6 +1,7 @@
 using Diten.Platform.Application.Common;
 using Diten.Platform.Application.Features.DocumentManagementMasterRegister.Models;
 using Diten.Platform.Application.Features.DocumentManagementMasterRegister.Services;
+using Diten.Platform.Application.Features.Tasks.Handlers.CommandHandlers;
 using Diten.Platform.Application.Features.Tasks.Queries;
 using Diten.Platform.Application.Features.Tasks.Services;
 using Diten.Platform.Domain.Entities.Tasks;
@@ -63,6 +64,68 @@ public sealed class GetTaskTypeByIdHandler : IRequestHandler<GetTaskTypeByIdQuer
         return type is null || type.DeletedAt is not null
             ? Response<TaskTypeDto>.Fail("Task type not found.", 404, TaskReasonCodes.NotFound, query.CorrelationId)
             : Response<TaskTypeDto>.Success(TaskTypeMapping.ToDto(type), 200, query.CorrelationId);
+    }
+}
+
+/// <summary>
+/// MOD-0040-FU02 DL-4 — the code a new task type would be given if none is typed. The engine's read: no counter moves,
+/// nothing is written, nothing is audited. Its refusals (no group prefix: 409 <c>GROUP_PREFIX_MISSING</c>) pass through.
+/// </summary>
+public sealed class GetTaskTypeCodePreviewHandler
+    : IRequestHandler<GetTaskTypeCodePreviewQuery, Response<Diten.Platform.Application.Features.RecordCodes.RecordCodePreviewResult>>
+{
+    private readonly Diten.Platform.Application.Contracts.RecordCodes.IInProcessRecordCodeAssignments _recordCodes;
+
+    public GetTaskTypeCodePreviewHandler(Diten.Platform.Application.Contracts.RecordCodes.IInProcessRecordCodeAssignments recordCodes)
+        => _recordCodes = recordCodes;
+
+    public Task<Response<Diten.Platform.Application.Features.RecordCodes.RecordCodePreviewResult>> Handle(
+        GetTaskTypeCodePreviewQuery query, CancellationToken ct)
+        => _recordCodes.PreviewAsync(TaskTypeRecordCodes.RecordType, ct);
+}
+
+/// <summary>
+/// MOD-0040-FU02 DL-4 — the codes one task type held. The type is read from THIS tenant first: another tenant's id, an
+/// absent one or a deleted one is the one 404 body (<c>TASK_NOT_FOUND</c>). A type whose code was given before the engine
+/// has no ownership row: the engine's 404 <c>RECORD_CODE_NOT_ASSIGNED</c> passes through.
+/// </summary>
+public sealed class GetTaskTypeCodeHistoryHandler
+    : IRequestHandler<GetTaskTypeCodeHistoryQuery, Response<IReadOnlyList<TaskTypeCodeHistoryEntryDto>>>
+{
+    private readonly ITaskTypeRepository _types;
+    private readonly Diten.Platform.Application.Contracts.RecordCodes.IInProcessRecordCodeAssignments _recordCodes;
+
+    public GetTaskTypeCodeHistoryHandler(
+        ITaskTypeRepository types, Diten.Platform.Application.Contracts.RecordCodes.IInProcessRecordCodeAssignments recordCodes)
+    {
+        _types = types;
+        _recordCodes = recordCodes;
+    }
+
+    public async Task<Response<IReadOnlyList<TaskTypeCodeHistoryEntryDto>>> Handle(
+        GetTaskTypeCodeHistoryQuery query, CancellationToken ct)
+    {
+        var type = await _types.GetByIdAsync(query.Id, ct);
+        if (type is null || type.DeletedAt is not null)
+        {
+            return Response<IReadOnlyList<TaskTypeCodeHistoryEntryDto>>.Fail(
+                "Task type not found.", 404, TaskReasonCodes.NotFound, query.CorrelationId);
+        }
+
+        var history = await _recordCodes.GetHistoryAsync(TaskTypeRecordCodes.RecordType, type.Id, ct);
+        if (!history.IsSuccessful || history.Data is not { } rows)
+        {
+            return Response<IReadOnlyList<TaskTypeCodeHistoryEntryDto>>.Fail(
+                history.Errors, history.StatusCode, history.ReasonCode, history.CorrelationId ?? query.CorrelationId);
+        }
+
+        // The engine's rows as this module's wire shape: the same members, origin and status by name.
+        IReadOnlyList<TaskTypeCodeHistoryEntryDto> entries = rows
+            .Select(row => new TaskTypeCodeHistoryEntryDto(
+                row.Code, row.Origin.ToString(), row.Status.ToString(), row.Reason, row.ClaimedAtUtc, row.ClaimedBy,
+                row.RetiredAtUtc, row.RetiredBy, row.ReplacedByCode, row.LockedAtUtc, row.LockedBy))
+            .ToList();
+        return Response<IReadOnlyList<TaskTypeCodeHistoryEntryDto>>.Success(entries, 200, history.CorrelationId ?? query.CorrelationId);
     }
 }
 

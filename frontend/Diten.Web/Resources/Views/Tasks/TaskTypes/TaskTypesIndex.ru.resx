@@ -135,4 +135,106 @@
   <data name="ClosureDispositionCancelled" xml:space="preserve">
     <value>Отмене</value>
   </data>
+  <data name="RecordCodeAssignedOnSave" xml:space="preserve">
+    <value>Если оставить пустым, система присвоит код при сохранении записи.</value>
+  </data>
+  <data name="RecordCodeSuggested" xml:space="preserve">
+    <value>Предлагаемый код</value>
+  </data>
+  <data name="RecordCodeReason" xml:space="preserve">
+    <value>Причина кода</value>
+  </data>
+  <data name="RecordCodeHistory" xml:space="preserve">
+    <value>История кода</value>
+  </data>
+  <data name="RecordCodeOrigin" xml:space="preserve">
+    <value>Источник</value>
+  </data>
+  <data name="RecordCodeOriginSystem" xml:space="preserve">
+    <value>Присвоен системой</value>
+  </data>
+  <data name="RecordCodeOriginManual" xml:space="preserve">
+    <value>Введён пользователем</value>
+  </data>
+  <data name="RecordCodeStatus" xml:space="preserve">
+    <value>Статус кода</value>
+  </data>
+  <data name="RecordCodeStatusActive" xml:space="preserve">
+    <value>Используется</value>
+  </data>
+  <data name="RecordCodeStatusRetired" xml:space="preserve">
+    <value>Выведен из обращения</value>
+  </data>
+  <data name="RecordCodeChangedBy" xml:space="preserve">
+    <value>Кем записано</value>
+  </data>
+  <data name="RecordCodeChangedAt" xml:space="preserve">
+    <value>Время записи</value>
+  </data>
+  <data name="RecordCodeLegacy" xml:space="preserve">
+    <value>Старый код: присвоен до появления службы кодов и не может быть изменён.</value>
+  </data>
+  <data name="RecordCodeChange" xml:space="preserve">
+    <value>Изменить код</value>
+  </data>
+  <data name="RecordCodeNewCode" xml:space="preserve">
+    <value>Новый код</value>
+  </data>
+  <data name="RecordCodeManualRequired" xml:space="preserve">
+    <value>Для этого арендатора не задан префикс группы, поэтому системный код выдать нельзя. Введите код вручную; причина обязательна.</value>
+  </data>
+  <data name="RecordCodeGroupPrefixMissing" xml:space="preserve">
+    <value>Для этого арендатора не задан префикс группы; системный код выдать нельзя.</value>
+  </data>
+  <data name="RecordCodeGroupPrefixMismatch" xml:space="preserve">
+    <value>Префикс группы этого арендатора не совпадает с префиксом кодирования документов; системный код выдать нельзя.</value>
+  </data>
+  <data name="RecordCodeTenantNotActive" xml:space="preserve">
+    <value>Арендатор не активен; коды назначать нельзя.</value>
+  </data>
+  <data name="RecordCodeReasonRequired" xml:space="preserve">
+    <value>Для введённого вручную кода нужна причина длиной от 10 до 500 символов.</value>
+  </data>
+  <data name="RecordCodeManualFormatInvalid" xml:space="preserve">
+    <value>Код может содержать только буквы, цифры и одиночные дефисы между ними, от 2 до 40 символов.</value>
+  </data>
+  <data name="RecordCodePatternReserved" xml:space="preserve">
+    <value>Этот код имеет вид системного кода, и его нельзя ввести вручную.</value>
+  </data>
+  <data name="RecordCodeTaken" xml:space="preserve">
+    <value>Этот код используется или использовался ранее; код никогда не выдаётся дважды.</value>
+  </data>
+  <data name="RecordCodeAlreadyAssigned" xml:space="preserve">
+    <value>У этой записи уже есть код.</value>
+  </data>
+  <data name="RecordCodeConflict" xml:space="preserve">
+    <value>Код тем временем изменился. Обновите страницу и повторите попытку.</value>
+  </data>
+  <data name="RecordCodeLocked" xml:space="preserve">
+    <value>Код используется, и изменить его больше нельзя.</value>
+  </data>
+  <data name="RecordCodeUnchanged" xml:space="preserve">
+    <value>Новый код совпадает с текущим.</value>
+  </data>
+  <data name="RecordCodeImmutable" xml:space="preserve">
+    <value>Этот код нельзя изменить.</value>
+  </data>
+  <data name="RecordCodeCollision" xml:space="preserve">
+    <value>Свободный системный код не найден. Введите код вручную или повторите попытку.</value>
+  </data>
+  <data name="RecordCodeNotAssigned" xml:space="preserve">
+    <value>У этой записи нет кода в истории кодов.</value>
+  </data>
+  <data name="RecordCodeRequestInvalid" xml:space="preserve">
+    <value>Запрос кода недействителен. Причина указывается только вместе с введённым вручную кодом.</value>
+  </data>
+  <data name="RecordCodePermissionMissing" xml:space="preserve">
+    <value>У вас нет разрешения назначать или изменять этот код.</value>
+  </data>
+  <data name="RecordCodeForbidden" xml:space="preserve">
+    <value>Этот код нельзя назначить отсюда.</value>
+  </data>
+  <data name="RecordCodeUnavailable" xml:space="preserve">
+    <value>Сейчас не удалось сохранить код; ничего не изменено. Повторите попытку.</value>
+  </data>
 </root>
