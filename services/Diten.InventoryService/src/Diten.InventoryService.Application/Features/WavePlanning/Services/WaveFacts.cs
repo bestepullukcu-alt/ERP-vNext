@@ -78,7 +78,8 @@ public sealed class WaveFacts
         var progress = WaveReconcileRules.Progress(facts.Orders, facts.Tasks);
         return dto with
         {
-            Progress = new Waves.WaveProgressDto(progress.PickPercent, progress.PackPercent, progress.ShipPercent, progress.ReadyToShipCount),
+            Progress = new Waves.WaveProgressDto(progress.PickPercent, progress.PackPercent, progress.ShipPercent, progress.ReadyToShipCount,
+                progress.CompletedTaskCount, progress.TotalTaskCount),
             AtRisk = WaveReconcileRules.AtRisk(wave.Status, wave.CutoffAtUtc, now, progress.PickPercent,
                 settings?.RiskMinutesBeforeCutoff ?? WaveRules.DefaultRiskMinutesBeforeCutoff, settings?.RiskProgressPercent ?? WaveRules.DefaultRiskProgressPercent)
         };

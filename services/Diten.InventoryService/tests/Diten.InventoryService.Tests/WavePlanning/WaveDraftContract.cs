@@ -97,10 +97,11 @@ public static class WaveDraftContract
           "cancelledBy": { "$ref": "#/$defs/Uuid" }, "cancelledAt": { "$ref": "#/$defs/DateTime" }, "cancelReason": { "$ref": "#/$defs/Text" },
           "completedAt": { "$ref": "#/$defs/DateTime" },
           "progress": {
-            "type": "object", "additionalProperties": false, "required": ["pickPercent", "packPercent", "shipPercent", "readyToShipCount"],
+            "type": "object", "additionalProperties": false, "required": ["pickPercent", "packPercent", "shipPercent", "readyToShipCount", "pickTasksDone", "pickTasksTotal"],
             "properties": {
               "pickPercent": { "type": "integer", "minimum": 0, "maximum": 100 }, "packPercent": { "type": "integer", "minimum": 0, "maximum": 100 },
-              "shipPercent": { "type": "integer", "minimum": 0, "maximum": 100 }, "readyToShipCount": { "$ref": "#/$defs/Count" }
+              "shipPercent": { "type": "integer", "minimum": 0, "maximum": 100 }, "readyToShipCount": { "$ref": "#/$defs/Count" },
+              "pickTasksDone": { "$ref": "#/$defs/Count" }, "pickTasksTotal": { "$ref": "#/$defs/Count" }
             }
           },
           "atRisk": { "type": "boolean" },
@@ -218,6 +219,8 @@ public static class WaveDraftContract
           "closedBy": { "$ref": "#/$defs/Uuid" }, "closedAt": { "$ref": "#/$defs/DateTime" }, "closeReason": { "$ref": "#/$defs/Text" },
           "issuedTaskNumbers": { "type": "array", "items": { "type": "string", "pattern": "^[A-Z]{2,5}-PCK-\\d{6,}$" } },
           "issuedAtUtc": { "$ref": "#/$defs/DateTime" }, "movedToWaveId": { "$ref": "#/$defs/Uuid" },
+          "pickStatus": { "enum": ["NotStarted", "InProgress", "Done"] }, "packStatus": { "enum": ["Pending", "Packed"] },
+          "shipStatus": { "enum": ["Pending", "ReadyToShip", "Shipped"] },
           "version": { "type": "integer", "minimum": 1 }
         }
       },

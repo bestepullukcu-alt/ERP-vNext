@@ -39,6 +39,9 @@ public sealed class GetWaveListHandler(IWaveRepository repository, WaveFacts fac
         if (!Instant(request.CutoffFrom, out var from) || !Instant(request.CutoffTo, out var to))
             return WaveSupport.Invalid<WavePageDto>("cutoffFrom and cutoffTo must be UTC instants (yyyy-MM-ddTHH:mm:ss[.fff]Z).");
 
+        if (request.AtRisk is not (null or "true" or "false")) return WaveSupport.Invalid<WavePageDto>("atRisk must be true or false.");
+        if (request.AtRisk == "true") return await AtRiskAsync(warehouse, statuses, type, WaveSupport.Trimmed(request.Q), from, to, paging.Page, paging.PageSize, ct);
+
         var page = await repository.ListAsync(new WaveQuery(warehouse, statuses, type, WaveSupport.Trimmed(request.Q), from, to, paging.Page, paging.PageSize), ct);
         var totals = await repository.TotalsAsync(page.Items.Select(w => w.Id).ToList(), ct);
         var items = new List<WaveDto>(page.Items.Count);
@@ -56,6 +59,46 @@ public sealed class GetWaveListHandler(IWaveRepository repository, WaveFacts fac
         }
 
         return Response<WavePageDto>.Success(new WavePageDto(items, page.Total, paging.Page, paging.PageSize));
+    }
+
+    /// <summary>
+    /// K-6: risk is never stored (pack §8.11), so it cannot be a store filter. Only an open wave can be at risk: the Released / Picking
+    /// waves of the warehouse that pass the other filters are read (a <c>status</c> filter narrows them — the intersection), the risk of
+    /// each is computed NOW, and the page is cut from the risky ones. <c>total</c> is the number of risky waves.
+    /// </summary>
+    private async Task<Response<WavePageDto>> AtRiskAsync(Guid warehouse, IReadOnlyCollection<WaveStatus> statuses, WaveType? type, string? search, DateTimeOffset? from,
+        DateTimeOffset? to, int pageNumber, int pageSize, CancellationToken ct)
+    {
+        WaveStatus[] open = [WaveStatus.Released, WaveStatus.Picking];
+        var wanted = statuses.Count == 0 ? open : open.Where(statuses.Contains).ToArray();
+        if (wanted.Length == 0) return Response<WavePageDto>.Success(new WavePageDto([], 0, pageNumber, pageSize));
+
+        var waves = new List<Domain.WavePlanning.Entities.Wave>();
+        for (var n = 1; ; n++)
+        {
+            var batch = await repository.ListAsync(new WaveQuery(warehouse, wanted, type, search, from, to, n, WaveContract.MaxPageSize), ct);
+            waves.AddRange(batch.Items);
+            if (batch.Items.Count < WaveContract.MaxPageSize || waves.Count >= batch.Total) break;
+        }
+
+        var risky = new List<WaveDto>();
+        try
+        {
+            var settings = waves.Count == 0 ? null : await repository.FindSettingsAsync(warehouse, ct);
+            var totals = await repository.TotalsAsync(waves.Select(w => w.Id).ToList(), ct);
+            var now = support.Now();
+            foreach (var w in waves)
+            {
+                var dto = await facts.WithProgressAsync(WaveReads.Dto(w, totals.GetValueOrDefault(w.Id, WaveTotals.Empty)), w, settings, now, ct);
+                if (dto.AtRisk == true) risky.Add(dto);
+            }
+        }
+        catch (WavePlanning.Ports.WaveInventoryUnavailableException)
+        {
+            return WaveSupport.InventoryUnavailable<WavePageDto>();
+        }
+
+        return Response<WavePageDto>.Success(new WavePageDto(risky.Skip((pageNumber - 1) * pageSize).Take(pageSize).ToList(), risky.Count, pageNumber, pageSize));
     }
 
     private static bool Instant(string? raw, out DateTimeOffset? value)

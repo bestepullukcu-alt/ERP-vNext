@@ -34,8 +34,9 @@ public sealed class WavesController : CustomBaseController
     [HttpGet("waves")]
     [HasPermission(WavePermissions.Read)]
     public async Task<IActionResult> List([FromQuery] string? warehouseId, [FromQuery] string[]? status, [FromQuery] string? waveType, [FromQuery] string? q,
-        [FromQuery] string? cutoffFrom, [FromQuery] string? cutoffTo, [FromQuery] string? page, [FromQuery] string? pageSize, CancellationToken ct)
-        => CreateActionResultInstance(await _mediator.Send(new GetWaveListQuery(warehouseId, status ?? [], waveType, q, cutoffFrom, cutoffTo, page, pageSize), ct));
+        [FromQuery] string? cutoffFrom, [FromQuery] string? cutoffTo, [FromQuery] string? page, [FromQuery] string? pageSize, [FromQuery] string? atRisk,
+        CancellationToken ct)
+        => CreateActionResultInstance(await _mediator.Send(new GetWaveListQuery(warehouseId, status ?? [], waveType, q, cutoffFrom, cutoffTo, page, pageSize, atRisk), ct));
 
     [HttpGet("waves/candidates")]
     [HasPermission(WavePermissions.Read)]

@@ -76,6 +76,31 @@ public static class WaveReconcileRules
     /// <summary>The <c>CloseReason</c> of a membership the round closed because MOD-0178 had already withdrawn its outbound.</summary>
     public const string CloseReasonWithdrawnInWarehouse = "WithdrawnInWarehouse";
 
+    public const string OrderPickNotStarted = "NotStarted";
+    public const string OrderPickInProgress = "InProgress";
+    public const string OrderPickDone = "Done";
+    public const string OrderPending = "Pending";
+
+    /// <summary>
+    /// DL-4 (owner decision K-5): an order's picking in a wave from its pick tasks of that wave — Done when every task is terminal
+    /// (Completed / closed short / Cancelled), NotStarted when no task was started (all Open, no confirmation), else InProgress. An order
+    /// without a readable task has not started.
+    /// </summary>
+    public static string OrderPickStatus(IReadOnlyCollection<(string Status, int ConfirmationCount)> tasks)
+    {
+        if (tasks.Count == 0) return OrderPickNotStarted;
+        if (tasks.All(t => t.Status is TaskCompleted or TaskCancelled)) return OrderPickDone;
+        return tasks.All(t => t.Status == TaskOpen && t.ConfirmationCount == 0) ? OrderPickNotStarted : OrderPickInProgress;
+    }
+
+    /// <summary>DL-4 (K-5): the order level of the wave's packing percentage — Packed, ReadyToShip and Shipped outbounds are packed.</summary>
+    public static string OrderPackStatus(string? outboundStatus)
+        => outboundStatus is OutboundPacked or OutboundReadyToShip or OutboundShipped ? OutboundPacked : OrderPending;
+
+    /// <summary>DL-4 (K-5): Shipped, ReadyToShip, or Pending for every other outbound status.</summary>
+    public static string OrderShipStatus(string? outboundStatus)
+        => outboundStatus is OutboundShipped or OutboundReadyToShip ? outboundStatus : OrderPending;
+
     /// <summary>A whole percentage, halves away from zero (4 of 6 is 67); nothing of nothing is 0.</summary>
     public static int Percent(int part, int whole) => whole <= 0 ? 0 : (int)Math.Round(part * 100m / whole, MidpointRounding.AwayFromZero);
 

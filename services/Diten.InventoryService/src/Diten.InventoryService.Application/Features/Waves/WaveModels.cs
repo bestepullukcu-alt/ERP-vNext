@@ -85,11 +85,27 @@ public sealed record WaveOrderDto
     /// <summary>DL-3 (D-13): the wave the order was moved to; absent otherwise.</summary>
     public string? MovedToWaveId { get; init; }
 
+    /// <summary>
+    /// DL-4 (owner decision K-5, Beste 2026-11-18; draft §3.2): computed at read time for an <c>Issued</c> membership, absent otherwise —
+    /// <c>NotStarted | InProgress | Done</c> from the order's pick tasks of THIS wave. MOD-0178's own status is never put on the wire.
+    /// </summary>
+    public string? PickStatus { get; init; }
+
+    /// <summary>DL-4 (K-5): <c>Packed</c> when the outbound is Packed, ReadyToShip or Shipped, else <c>Pending</c>; absent unless Issued.</summary>
+    public string? PackStatus { get; init; }
+
+    /// <summary>DL-4 (K-5): <c>Shipped | ReadyToShip | Pending</c>; absent unless Issued.</summary>
+    public string? ShipStatus { get; init; }
+
     public required int Version { get; init; }
 }
 
-/// <summary>Draft §3.1 DL-3 <c>progress</c> — whole percentages of counts (pack §8.8), never of quantities.</summary>
-public sealed record WaveProgressDto(int PickPercent, int PackPercent, int ShipPercent, int ReadyToShipCount);
+/// <summary>
+/// Draft §3.1 DL-3 <c>progress</c> — whole percentages of counts (pack §8.8), never of quantities. DL-4 (owner decision K-3, Beste
+/// 2026-11-18): <c>pickTasksDone</c> / <c>pickTasksTotal</c> — the numerator and the denominator of the picking percentage (the tasks of
+/// withdrawn orders left out), read at the same moment.
+/// </summary>
+public sealed record WaveProgressDto(int PickPercent, int PackPercent, int ShipPercent, int ReadyToShipCount, int PickTasksDone, int PickTasksTotal);
 
 /// <summary>Pack §4.1 <c>Recalls[]</c>.</summary>
 public sealed record WaveRecallDto(string By, string At, string Reason, IReadOnlyList<string> WithdrawnOutboundIds, IReadOnlyList<string> StartedOutboundIds);
