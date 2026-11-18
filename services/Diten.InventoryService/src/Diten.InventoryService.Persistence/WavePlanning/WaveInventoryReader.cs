@@ -21,6 +21,7 @@ public sealed class WaveInventoryReader : IWaveInventoryReader
     private readonly IMongoCollection<WaveOutboundDocument> _outbounds;
     private readonly IMongoCollection<Location> _locations;
     private readonly IMongoCollection<WaveTaskDocument> _tasks;
+    private readonly IMongoCollection<WaveTaskEventDocument> _taskEvents;
     private readonly Guid _tenantId;
     private readonly Guid _legalEntityId;
 
@@ -29,6 +30,7 @@ public sealed class WaveInventoryReader : IWaveInventoryReader
         _outbounds = database.GetCollection<WaveOutboundDocument>(WarehouseCollections.OutboundShipments);
         _locations = database.GetCollection<Location>(InventoryCollections.Locations);
         _tasks = database.GetCollection<WaveTaskDocument>(WarehouseCollections.Tasks);
+        _taskEvents = database.GetCollection<WaveTaskEventDocument>(WarehouseCollections.TaskEvents);
         _tenantId = tenant.TenantId;
         _legalEntityId = tenant.LegalEntityId;
     }
@@ -120,8 +122,25 @@ public sealed class WaveInventoryReader : IWaveInventoryReader
         if (taskIds.Count == 0) return [];
         var documents = await Read(() => _tasks.Find(Company<WaveTaskDocument>() & Builders<WaveTaskDocument>.Filter.In(x => x.Id, taskIds)).ToListAsync(cancellationToken));
         return documents.Select(t => new WavePickTask(t.Id, t.Number, t.Status, t.OutboundId, t.OutboundNumber, t.AllocSeq, t.FromLocationId, t.PlannedQuantity,
-            t.ConfirmedQuantity, t.BaseUomId, t.AssigneeUserId)).ToList();
+            t.ConfirmedQuantity, t.BaseUomId, t.AssigneeUserId)
+        {
+            Confirmations = t.Confirmations.Select(c => new WaveTaskConfirmation(c.Seq, c.Status, c.ErrorCode)).ToList()
+        }).ToList();
     }
+
+    public async Task<IReadOnlyDictionary<Guid, WaveTaskEnd>> TaskEndsAsync(IReadOnlyCollection<Guid> taskIds, CancellationToken cancellationToken = default)
+    {
+        if (taskIds.Count == 0) return new Dictionary<Guid, WaveTaskEnd>();
+        var f = Builders<WaveTaskEventDocument>.Filter;
+        var rows = await Read(() => _taskEvents.Find(Company<WaveTaskEventDocument>() & f.In(x => x.TaskId, taskIds) & f.In(x => x.Kind, TerminalKinds))
+            .ToListAsync(cancellationToken));
+        return rows.GroupBy(r => r.TaskId).ToDictionary(g => g.Key, g => new WaveTaskEnd(g.Any(r => r.Kind == ClosedShortKind), g.Max(r => r.AtUtc)));
+    }
+
+    private const string ClosedShortKind = "ClosedShort";
+
+    /// <summary>The terminal rows of MOD-0178's task timeline (pack §8.8 <c>CompletedAt</c>).</summary>
+    private static readonly string[] TerminalKinds = ["Completed", ClosedShortKind, "Cancelled"];
 
     /// <summary>Pack §8.2 rule 2 / §4.5: <c>Status = Allocated</c> AND <c>PickIssuance.State = Deferred</c> — both, because a cancelled outbound keeps its mark.</summary>
     private static FilterDefinition<WaveOutboundDocument> Deferred()

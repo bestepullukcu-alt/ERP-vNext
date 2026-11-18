@@ -65,11 +65,25 @@ public interface IWaveInventoryReader
 
     /// <summary>DL-2: the MOD-0178 pick tasks with these ids, of the caller's company (the tasks a wave's members name).</summary>
     Task<IReadOnlyList<WavePickTask>> TasksAsync(IReadOnlyCollection<Guid> taskIds, CancellationToken cancellationToken = default);
+
+    /// <summary>
+    /// DL-3: how the given tasks ended according to MOD-0178's timeline — whether a <c>ClosedShort</c> row exists and the latest of the
+    /// <c>Completed</c> / <c>ClosedShort</c> / <c>Cancelled</c> rows. A task without such a row is not in the answer. Read with <c>Find</c> only.
+    /// </summary>
+    Task<IReadOnlyDictionary<Guid, WaveTaskEnd>> TaskEndsAsync(IReadOnlyCollection<Guid> taskIds, CancellationToken cancellationToken = default);
 }
+
+public sealed record WaveTaskEnd(bool ClosedShort, DateTimeOffset TerminalAtUtc);
+
+public sealed record WaveTaskConfirmation(int Seq, string Status, string? ErrorCode);
 
 /// <summary>A place in the oldest-first order of a warehouse's pending orders.</summary>
 public sealed record WavePendingPosition(DateTimeOffset CreatedAt, Guid OutboundId);
 
 /// <summary>A MOD-0178 pick task as a wave shows it (draft §3.9 <c>WaveTask</c>): read only.</summary>
 public sealed record WavePickTask(Guid Id, string Number, string Status, Guid? OutboundId, string? OutboundNumber, int? AllocSeq, Guid FromLocationId,
-    decimal PlannedQuantity, decimal ConfirmedQuantity, string BaseUomId, Guid? AssigneeUserId);
+    decimal PlannedQuantity, decimal ConfirmedQuantity, string BaseUomId, Guid? AssigneeUserId)
+{
+    /// <summary>DL-3: the task's confirmations as MOD-0178 stores them (sequence, status, refusal code).</summary>
+    public IReadOnlyList<WaveTaskConfirmation> Confirmations { get; init; } = [];
+}

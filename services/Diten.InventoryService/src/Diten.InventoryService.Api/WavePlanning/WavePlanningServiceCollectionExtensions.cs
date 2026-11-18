@@ -40,6 +40,7 @@ public static class WavePlanningServiceCollectionExtensions
         services.AddOptions<WaveOptions>().BindConfiguration(WaveOptions.SectionName).ValidateOnStart();
         services.AddSingleton<IValidateOptions<WaveOptions>, WaveOptionsValidator>();
         services.AddScoped<WaveReleaseEngine>();
+        services.AddScoped<WaveFacts>(); // DL-3: the wave facts read from MOD-0178 (progress, risk, reconcile)
 
         // DL-2 — switching wave management off (pack §8.19): the engine (its counters, cursor and gauges live in one process-wide memory).
         services.AddSingleton<WavePendingReleaseMemory>();

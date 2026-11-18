@@ -133,7 +133,8 @@ public sealed class WaveMaintenanceHostedService : BackgroundService
     }
 
     /// <summary>
-    /// One reconcile round (the method the tests drive): the release recovery. Returns how many commands it sent;
+    /// One reconcile round (the method the tests drive): the release recovery, then the open waves. Returns how many commands it sent
+    /// that wrote (a recovery always counts);
     /// <paramref name="onlyTenants"/> narrows the scan (the shared test database).
     /// </summary>
     public async Task<int> RunReconcileOnceAsync(CancellationToken cancellationToken = default, IReadOnlyCollection<Guid>? onlyTenants = null)
@@ -159,6 +160,31 @@ public sealed class WaveMaintenanceHostedService : BackgroundService
             catch (Exception ex) when (!(ex is OperationCanceledException && cancellationToken.IsCancellationRequested))
             {
                 _logger.LogError(ex, "wms.wave.release_recovery_failed {WaveId} tenant {TenantId} company {LegalEntityId}", row.WaveId, row.TenantId, row.LegalEntityId);
+            }
+        }
+
+        // DL-3 (pack §8.8): every open wave (Released / Picking) is reconciled with what MOD-0178 stores now — one command per wave, in
+        // the wave's own scope. A wave with nothing to write costs reads only; it is counted here only when the command wrote.
+        IReadOnlyList<WaveMaintenanceRow> open;
+        using (var scan = _scopeFactory.CreateScope())
+        {
+            open = await scan.ServiceProvider.GetRequiredService<IWaveMaintenanceScan>().OpenWavesAsync(onlyTenants, cancellationToken);
+        }
+
+        foreach (var row in open)
+        {
+            if (cancellationToken.IsCancellationRequested) break;
+            try
+            {
+                using var scope = _scopeFactory.CreateScope();
+                scope.ServiceProvider.GetRequiredService<ITenantContext>().SetScope(row.TenantId, row.LegalEntityId, row.ActorUserId);
+                scope.ServiceProvider.GetRequiredService<ICorrelationContext>().Set(Guid.NewGuid());
+                var answer = await scope.ServiceProvider.GetRequiredService<IMediator>().Send(new ReconcileWaveCommand(row.WaveId), cancellationToken);
+                if (answer.Data is { Written: true }) sent++;
+            }
+            catch (Exception ex) when (!(ex is OperationCanceledException && cancellationToken.IsCancellationRequested))
+            {
+                _logger.LogError(ex, "wms.wave.reconcile_failed {WaveId} tenant {TenantId} company {LegalEntityId}", row.WaveId, row.TenantId, row.LegalEntityId);
             }
         }
 

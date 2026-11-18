@@ -16,6 +16,12 @@ public sealed record WaveEventPage(IReadOnlyList<WaveEvent> Items, long Total);
 /// <summary>What a write transaction did: how many records it changed and the entity the central record names.</summary>
 public sealed record WaveWriteOutcome(int Affected, Guid? EntityId);
 
+/// <summary>DL-3 — the exception queue's list (pack §3 <c>GetWaveExceptionListQuery</c>): a warehouse's rows, newest detection first.</summary>
+public sealed record WaveExceptionQuery(Guid WarehouseId, IReadOnlyCollection<WaveExceptionStatus> Statuses, IReadOnlyCollection<WaveExceptionKind> Kinds,
+    Guid? WaveId, int Page, int PageSize);
+
+public sealed record WaveExceptionPage(IReadOnlyList<WaveException> Items, long Total);
+
 /// <summary>The unique indexes a MOD-0180 write can hit (pack §4.6).</summary>
 public enum WaveUniqueIndex
 {
@@ -32,7 +38,10 @@ public enum WaveUniqueIndex
     Event,
 
     /// <summary><c>(TenantId, LegalEntityId, WarehouseId)</c> of <c>wms_wave_settings</c>.</summary>
-    Settings
+    Settings,
+
+    /// <summary>DL-3: the detection key of the exception queue (pack §4.4).</summary>
+    Exception
 }
 
 public sealed class WaveDuplicateException(WaveUniqueIndex index, Exception? inner = null) : Exception($"Duplicate on {index}.", inner)
@@ -102,6 +111,23 @@ public interface IWaveRepository
 
     Task<WaveWarehouseSettings?> FindSettingsAsync(Guid warehouseId, CancellationToken cancellationToken = default);
 
+    // ── DL-3: the exception queue ──
+
+    Task<WaveException?> FindExceptionAsync(Guid exceptionId, CancellationToken cancellationToken = default);
+
+    /// <summary>Every exception of the wave in ANY status (the detection reads the keys the queue already holds).</summary>
+    Task<IReadOnlyList<WaveException>> WaveExceptionsAsync(Guid waveId, CancellationToken cancellationToken = default);
+
+    Task<WaveExceptionPage> ExceptionsAsync(WaveExceptionQuery query, CancellationToken cancellationToken = default);
+
+    Task<long> OpenExceptionCountAsync(Guid warehouseId, CancellationToken cancellationToken = default);
+
+    /// <summary>The warehouse's waves in the given statuses (the dashboard's counts; a warehouse holds few open waves).</summary>
+    Task<IReadOnlyList<Wave>> WavesInStatusesAsync(Guid warehouseId, IReadOnlyCollection<WaveStatus> statuses, DateTimeOffset? completedSince = null,
+        CancellationToken cancellationToken = default);
+
+    Task<long> ReleasedCountAsync(Guid warehouseId, DateTimeOffset from, DateTimeOffset to, CancellationToken cancellationToken = default);
+
     /// <summary>
     /// Runs <paramref name="work"/> in ONE multi-document transaction; the central-audit event is enlisted only when the work changed a record
     /// (<see cref="WaveWriteOutcome.Affected"/> &gt; 0). A unique-index refusal surfaces as <see cref="WaveDuplicateException"/>.
@@ -134,6 +160,13 @@ public interface IWaveWriteSession
         CancellationToken cancellationToken = default);
 
     Task InsertEventsAsync(IReadOnlyList<WaveEvent> events, CancellationToken cancellationToken = default);
+
+    /// <summary>DL-3: opens exceptions. A detection key the queue already holds is a <see cref="WaveDuplicateException"/> (the transaction aborts).</summary>
+    Task InsertExceptionsAsync(IReadOnlyList<WaveException> exceptions, CancellationToken cancellationToken = default);
+
+    /// <summary>DL-3: closes an OPEN exception as Resolved / Ignored, conditional on its Version; false when it changed or is not Open.</summary>
+    Task<bool> CloseExceptionAsync(Guid exceptionId, int expectedVersion, WaveExceptionStatus to, WaveExceptionResolution resolution,
+        CancellationToken cancellationToken = default);
 
     Task InsertSettingsAsync(WaveWarehouseSettings settings, CancellationToken cancellationToken = default);
 
@@ -200,4 +233,7 @@ public interface IWaveMaintenanceScan
     /// again at the start of every pass of a round.
     /// </summary>
     Task<IReadOnlyList<WaveClosedWarehouseRow>> ClosedWarehousesAsync(IReadOnlyCollection<Guid>? onlyTenants = null, CancellationToken cancellationToken = default);
+
+    /// <summary>DL-3: the open waves (Released / Picking) the reconcile round visits, each with the scope it runs in.</summary>
+    Task<IReadOnlyList<WaveMaintenanceRow>> OpenWavesAsync(IReadOnlyCollection<Guid>? onlyTenants = null, CancellationToken cancellationToken = default);
 }

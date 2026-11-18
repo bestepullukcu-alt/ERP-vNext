@@ -395,6 +395,29 @@ public sealed class WaveTaskDocument : EntityBase
     public string BaseUomId { get; set; } = string.Empty;
 
     public Guid? AssigneeUserId { get; set; }
+
+    /// <summary>DL-3: the confirmations MOD-0178 recorded on the task (read only — the refusal code and "was it touched").</summary>
+    public List<WaveTaskConfirmationDocument> Confirmations { get; set; } = [];
+}
+
+/// <summary>DL-3 read class: one confirmation of a MOD-0178 task — only the members the reconcile round reads.</summary>
+public sealed class WaveTaskConfirmationDocument
+{
+    public int Seq { get; set; }
+
+    public string Status { get; set; } = string.Empty;
+
+    public string? ErrorCode { get; set; }
+}
+
+/// <summary>DL-3 read class: a row of MOD-0178's task timeline (<c>wms_task_events</c>) — only its task, kind and time. Never written here.</summary>
+public sealed class WaveTaskEventDocument : EntityBase
+{
+    public Guid TaskId { get; set; }
+
+    public string Kind { get; set; } = string.Empty;
+
+    public DateTimeOffset AtUtc { get; set; }
 }
 
 /// <summary>

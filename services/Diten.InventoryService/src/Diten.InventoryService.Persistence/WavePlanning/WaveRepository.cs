@@ -25,6 +25,7 @@ public sealed class WaveRepository : IWaveRepository
     private readonly IMongoCollection<WaveOrder> _orders;
     private readonly IMongoCollection<WaveEvent> _events;
     private readonly IMongoCollection<WaveWarehouseSettings> _settings;
+    private readonly IMongoCollection<WaveException> _exceptions;
     private readonly Guid _tenantId;
     private readonly Guid _legalEntityId;
 
@@ -35,6 +36,7 @@ public sealed class WaveRepository : IWaveRepository
         _orders = database.GetCollection<WaveOrder>(WaveCollections.Orders);
         _events = database.GetCollection<WaveEvent>(WaveCollections.Events);
         _settings = database.GetCollection<WaveWarehouseSettings>(WaveCollections.Settings);
+        _exceptions = database.GetCollection<WaveException>(WaveCollections.Exceptions);
         _tenantId = tenant.TenantId;
         _legalEntityId = tenant.LegalEntityId;
     }
@@ -163,6 +165,50 @@ public sealed class WaveRepository : IWaveRepository
         => await _settings.Find(Company<WaveWarehouseSettings>() & Builders<WaveWarehouseSettings>.Filter.Eq(x => x.WarehouseId, warehouseId))
             .FirstOrDefaultAsync(cancellationToken);
 
+    // ── DL-3: the exception queue and the dashboard's counts ──
+
+    public async Task<WaveException?> FindExceptionAsync(Guid exceptionId, CancellationToken cancellationToken = default)
+        => await _exceptions.Find(Company<WaveException>() & Builders<WaveException>.Filter.Eq(x => x.Id, exceptionId)).FirstOrDefaultAsync(cancellationToken);
+
+    public async Task<IReadOnlyList<WaveException>> WaveExceptionsAsync(Guid waveId, CancellationToken cancellationToken = default)
+        => await _exceptions.Find(Company<WaveException>() & Builders<WaveException>.Filter.Eq(x => x.WaveId, waveId)).ToListAsync(cancellationToken);
+
+    public async Task<WaveExceptionPage> ExceptionsAsync(WaveExceptionQuery query, CancellationToken cancellationToken = default)
+    {
+        var f = Builders<WaveException>.Filter;
+        var filter = Company<WaveException>() & f.Eq(x => x.WarehouseId, query.WarehouseId);
+        if (query.Statuses.Count > 0) filter &= f.In(x => x.Status, query.Statuses);
+        if (query.Kinds.Count > 0) filter &= f.In(x => x.Kind, query.Kinds);
+        if (query.WaveId is { } waveId) filter &= f.Eq(x => x.WaveId, waveId);
+        var total = await _exceptions.CountDocumentsAsync(filter, cancellationToken: cancellationToken);
+        var items = await _exceptions.Find(filter).Sort(Builders<WaveException>.Sort.Descending(x => x.DetectedAt).Ascending(x => x.SubjectKey))
+            .Skip((query.Page - 1) * query.PageSize).Limit(query.PageSize).ToListAsync(cancellationToken);
+        return new WaveExceptionPage(items, total);
+    }
+
+    public async Task<long> OpenExceptionCountAsync(Guid warehouseId, CancellationToken cancellationToken = default)
+    {
+        var f = Builders<WaveException>.Filter;
+        return await _exceptions.CountDocumentsAsync(Company<WaveException>() & f.Eq(x => x.WarehouseId, warehouseId) & f.Eq(x => x.Status, WaveExceptionStatus.Open),
+            cancellationToken: cancellationToken);
+    }
+
+    public async Task<IReadOnlyList<Wave>> WavesInStatusesAsync(Guid warehouseId, IReadOnlyCollection<WaveStatus> statuses, DateTimeOffset? completedSince = null,
+        CancellationToken cancellationToken = default)
+    {
+        var f = Builders<Wave>.Filter;
+        var filter = Company<Wave>() & f.Eq(x => x.WarehouseId, warehouseId) & f.In(x => x.Status, statuses);
+        if (completedSince is { } since) filter &= f.Gte(x => x.CompletedAt, since);
+        return await _waves.Find(filter).ToListAsync(cancellationToken);
+    }
+
+    public async Task<long> ReleasedCountAsync(Guid warehouseId, DateTimeOffset from, DateTimeOffset to, CancellationToken cancellationToken = default)
+    {
+        var f = Builders<Wave>.Filter;
+        return await _waves.CountDocumentsAsync(Company<Wave>() & f.Eq(x => x.WarehouseId, warehouseId) & f.Gte(x => x.ReleasedAt, from) & f.Lt(x => x.ReleasedAt, to),
+            cancellationToken: cancellationToken);
+    }
+
     // ── writes ────────────────────────────────────────────────────────────────────────────────────────────
 
     public async Task<WaveWriteOutcome> InTransactionAsync(Func<IWaveWriteSession, CancellationToken, Task<WaveWriteOutcome>> work,
@@ -199,6 +245,7 @@ public sealed class WaveRepository : IWaveRepository
         if (message.Contains(WaveIndexConfiguration.NumberIndex, StringComparison.Ordinal)) return WaveUniqueIndex.Number;
         if (message.Contains(WaveIndexConfiguration.CreateKeyIndex, StringComparison.Ordinal)) return WaveUniqueIndex.CreateKey;
         if (message.Contains(WaveIndexConfiguration.SettingsWarehouseIndex, StringComparison.Ordinal)) return WaveUniqueIndex.Settings;
+        if (message.Contains(WaveIndexConfiguration.ExceptionSubjectIndex, StringComparison.Ordinal)) return WaveUniqueIndex.Exception;
         return message.Contains(WaveIndexConfiguration.EventSeqIndex, StringComparison.Ordinal)
                || message.Contains(WaveIndexConfiguration.EventKeyIndex, StringComparison.Ordinal)
             ? WaveUniqueIndex.Event
@@ -255,6 +302,25 @@ public sealed class WaveRepository : IWaveRepository
             if (events.Count == 0) return Task.CompletedTask;
             foreach (var e in events) owner.Stamp(e);
             return owner._events.InsertManyAsync(session, events, new InsertManyOptions { IsOrdered = true }, cancellationToken);
+        }
+
+        public Task InsertExceptionsAsync(IReadOnlyList<WaveException> exceptions, CancellationToken cancellationToken = default)
+        {
+            if (exceptions.Count == 0) return Task.CompletedTask;
+            foreach (var e in exceptions) owner.Stamp(e);
+            return owner._exceptions.InsertManyAsync(session, exceptions, new InsertManyOptions { IsOrdered = true }, cancellationToken);
+        }
+
+        public async Task<bool> CloseExceptionAsync(Guid exceptionId, int expectedVersion, WaveExceptionStatus to, WaveExceptionResolution resolution,
+            CancellationToken cancellationToken = default)
+        {
+            var f = Builders<WaveException>.Filter;
+            var filter = owner.Company<WaveException>() & f.Eq(x => x.Id, exceptionId) & f.Eq(x => x.Version, expectedVersion)
+                         & f.Eq(x => x.Status, WaveExceptionStatus.Open);
+            var update = Builders<WaveException>.Update.Set(x => x.Status, to).Set(x => x.Resolution, resolution).Set(x => x.UpdatedAt, resolution.At)
+                .Inc(x => x.Version, 1);
+            var result = await owner._exceptions.UpdateOneAsync(session, filter, update, cancellationToken: cancellationToken);
+            return result.MatchedCount == 1;
         }
 
         public Task InsertSettingsAsync(WaveWarehouseSettings settings, CancellationToken cancellationToken = default)

@@ -65,7 +65,9 @@ public sealed class CentralAuditDeclarationTests
         // UpdateThirdPartyPartner, SuspendThirdPartyPartner, ActivateThirdPartyPartner, UpdateThirdPartyThresholds, CreateThirdPartyChannel,
         // UpdateThirdPartyChannel, CloseThirdPartyChannel, OpenThirdPartyChannel, CreateThirdPartyMapping, UpdateThirdPartyMapping,
         // DeactivateThirdPartyMapping — 12 of 0179's 26; measured 136 at 60379b0c1. All write through ThirdPartyTransactions.InTransactionAsync.
-        Assert.Equal(148, WriteCommands.Length);
+        // 149 after MOD-0180 DL-3 reconcile (pack §5.1 X-10; XMC-001, Beste 2026-11-13): ReconcileWave — 10 of 0180's 12; measured 148 at
+        // 027e29185. It writes through WaveRepository.InTransactionAsync: the callback count below is unchanged.
+        Assert.Equal(149, WriteCommands.Length);
         Assert.Empty(WriteCommands.Where(t => !typeof(ICentralAuditDeclaration).IsAssignableFrom(t)).Select(t => t.Name));
     }
 

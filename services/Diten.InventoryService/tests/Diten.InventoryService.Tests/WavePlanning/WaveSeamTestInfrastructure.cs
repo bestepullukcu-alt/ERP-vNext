@@ -245,6 +245,11 @@ public sealed class WaveSeam
     /// FIXTURE: flips the stored setting's flag directly — no command, no round. A CLOSED warehouse with pending orders is what a first
     /// round leaves behind (budget, failure, race); the fixture arranges that state without replaying one.
     /// </summary>
+    /// <summary>The warehouse's <c>PendingTaskMinutes</c> written RAW (the threshold itself is a DL-1 setting; the case is about its use).</summary>
+    public void SetPendingTaskMinutes(int minutes)
+        => Xunit.Assert.Equal(1, Factory.Collection(WaveCollections.Settings).UpdateOne(new BsonDocument("_id", StoredSettings()["_id"]),
+            new BsonDocument("$set", new BsonDocument("PendingTaskMinutes", minutes))).MatchedCount);
+
     public void SetManagedRaw(bool managed)
         => Xunit.Assert.Equal(1, Factory.Collection(WaveCollections.Settings).UpdateOne(new BsonDocument("_id", StoredSettings()["_id"]),
             new BsonDocument("$set", new BsonDocument("WaveManaged", managed))).MatchedCount);

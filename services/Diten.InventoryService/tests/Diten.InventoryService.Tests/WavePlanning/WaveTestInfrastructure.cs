@@ -247,6 +247,12 @@ public sealed class SeamedWaveInventoryReader(WaveInventoryReader inner, ITenant
         return inner.TasksAsync(taskIds, cancellationToken);
     }
 
+    public Task<IReadOnlyDictionary<Guid, WaveTaskEnd>> TaskEndsAsync(IReadOnlyCollection<Guid> taskIds, CancellationToken cancellationToken = default)
+    {
+        Guard();
+        return inner.TaskEndsAsync(taskIds, cancellationToken);
+    }
+
     public Task<IReadOnlyList<WaveOutbound>> PendingAsync(Guid warehouseId, IReadOnlyCollection<Guid> excludedOutboundIds, int limit,
         WavePendingPosition? after = null, WavePendingPosition? upTo = null, CancellationToken cancellationToken = default)
     {
@@ -303,6 +309,25 @@ public sealed class SeamedWaveRepository(WaveRepository inner, ITenantContext te
     public Task<WaveWarehouseSettings?> FindSettingsAsync(Guid warehouseId, CancellationToken cancellationToken = default)
         => inner.FindSettingsAsync(warehouseId, cancellationToken);
 
+    public Task<WaveException?> FindExceptionAsync(Guid exceptionId, CancellationToken cancellationToken = default)
+        => inner.FindExceptionAsync(exceptionId, cancellationToken);
+
+    public Task<IReadOnlyList<WaveException>> WaveExceptionsAsync(Guid waveId, CancellationToken cancellationToken = default)
+        => inner.WaveExceptionsAsync(waveId, cancellationToken);
+
+    public Task<WaveExceptionPage> ExceptionsAsync(WaveExceptionQuery query, CancellationToken cancellationToken = default)
+        => inner.ExceptionsAsync(query, cancellationToken);
+
+    public Task<long> OpenExceptionCountAsync(Guid warehouseId, CancellationToken cancellationToken = default)
+        => inner.OpenExceptionCountAsync(warehouseId, cancellationToken);
+
+    public Task<IReadOnlyList<Wave>> WavesInStatusesAsync(Guid warehouseId, IReadOnlyCollection<WaveStatus> statuses, DateTimeOffset? completedSince = null,
+        CancellationToken cancellationToken = default)
+        => inner.WavesInStatusesAsync(warehouseId, statuses, completedSince, cancellationToken);
+
+    public Task<long> ReleasedCountAsync(Guid warehouseId, DateTimeOffset from, DateTimeOffset to, CancellationToken cancellationToken = default)
+        => inner.ReleasedCountAsync(warehouseId, from, to, cancellationToken);
+
     public async Task<WaveWriteOutcome> InTransactionAsync(Func<IWaveWriteSession, CancellationToken, Task<WaveWriteOutcome>> work,
         CancellationToken cancellationToken = default)
     {
@@ -331,6 +356,13 @@ public sealed class SeamedWaveRepository(WaveRepository inner, ITenantContext te
 
         public Task PassGateAsync(Guid warehouseId, int expectedSettingsVersion, CancellationToken cancellationToken = default)
             => inner.PassGateAsync(warehouseId, expectedSettingsVersion, cancellationToken);
+
+        public Task InsertExceptionsAsync(IReadOnlyList<WaveException> exceptions, CancellationToken cancellationToken = default)
+            => inner.InsertExceptionsAsync(exceptions, cancellationToken);
+
+        public Task<bool> CloseExceptionAsync(Guid exceptionId, int expectedVersion, WaveExceptionStatus to, WaveExceptionResolution resolution,
+            CancellationToken cancellationToken = default)
+            => inner.CloseExceptionAsync(exceptionId, expectedVersion, to, resolution, cancellationToken);
 
         public Task<int> TakeSettingsEventSeqAsync(Guid settingsId, int count, CancellationToken cancellationToken = default)
             => inner.TakeSettingsEventSeqAsync(settingsId, count, cancellationToken);

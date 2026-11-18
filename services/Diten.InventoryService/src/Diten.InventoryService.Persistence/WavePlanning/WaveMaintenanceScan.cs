@@ -57,6 +57,19 @@ public sealed class WaveMaintenanceScan : IWaveMaintenanceScan
             .ToList();
     }
 
+    public async Task<IReadOnlyList<WaveMaintenanceRow>> OpenWavesAsync(IReadOnlyCollection<Guid>? onlyTenants = null, CancellationToken cancellationToken = default)
+    {
+        var f = Builders<Wave>.Filter;
+        var filter = f.In(x => x.Status, new[] { WaveStatus.Released, WaveStatus.Picking });
+        if (onlyTenants is not null) filter = f.In(x => x.TenantId, onlyTenants.Select(t => (Guid?)t)) & filter;
+        var rows = await _waves.Find(filter).Sort(Builders<Wave>.Sort.Ascending(x => x.TenantId).Ascending(x => x.CutoffAtUtc).Ascending(x => x.Id))
+            .ToListAsync(cancellationToken);
+        // the round acts in the scope of the wave and for the user who released it (system rows carry no actor)
+        return rows.Where(w => w.TenantId is not null && w.LegalEntityId is not null)
+            .Select(w => new WaveMaintenanceRow(w.Id, w.TenantId!.Value, w.LegalEntityId!.Value, w.ReleasedBy ?? w.CreatedBy))
+            .ToList();
+    }
+
     /// <summary>The recovery scan's filter (also what the index evidence explains).</summary>
     public static FilterDefinition<Wave> ExpiredReleases(DateTimeOffset now, IReadOnlyCollection<Guid>? onlyTenants)
     {
