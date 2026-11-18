@@ -433,6 +433,39 @@ class RealGenerator(unittest.TestCase):
         self.assertEqual(code, 1, out)
         self.assertIn("DRIFT .claude/skills/ees-module-research/SKILL.md", out)
 
+    def test_a_tiered_agent_output_without_its_model_fields_is_refused(self):
+        # the output check alone: the planned Claude Code output of a tiered agent loses the fields the tier gives
+        self.probe_agent()
+        real = sa.render
+
+        def stripped(item, target):
+            out = real(item, target)
+            if target["path"] == ".claude/agents/ees-probe.md":
+                self.assertIn("model: sonnet\neffort: medium\n", out)
+                out = out.replace("model: sonnet\neffort: medium\n", "", 1)
+            return out
+        sa.render = stripped
+        try:
+            self.refused("differ from what tier 'standard' gives")
+        finally:
+            sa.render = real
+
+    def test_the_output_check_alone_keeps_the_pilot_boundary(self):
+        # the manifest check refuses these paths first; with it bypassed the output check must still refuse them
+        real = sa.validate_manifest
+        sa.validate_manifest = lambda data: None
+        try:
+            for tool, path in (("codex+antigravity", ".agents/skills/ees-ct/SKILL.md"),
+                               ("claude-code", ".claude/rules/ees-ct.md")):
+                with self.subTest(path=path):
+                    self.manifest(lambda d: self.item(d, "ees-ct")["targets"].append(
+                        {"tool": tool, "format": "markdown", "path": path,
+                         "frontmatter": {"name": "ees-ct", "description": "d", "disable-model-invocation": True}}))
+                    self.refused("would be written to")
+                    self.manifest(lambda d: self.item(d, "ees-ct")["targets"].pop())
+        finally:
+            sa.validate_manifest = real
+
     def test_an_agent_with_a_tier_gets_the_mapped_model_fields(self):
         self.probe_agent()
         code, out = self.run_main()

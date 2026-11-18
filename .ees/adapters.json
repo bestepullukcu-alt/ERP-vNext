@@ -10,7 +10,7 @@
     ".agents/rules"
   ],
   "instruction_budget": {
-    "about": "İ5-B: Codex ve Antigravity'nin AGENTS.md'yi tam yüklediği varsayılır, canlı ölçülmedi (24000 bayt Antigravity'nin kesme sınırı olarak alındı, ölçülmedi); Claude Code için yalnız Çekirdek bloğu .claude/rules/agents-core.md olarak üretilir (yüklenmesi yalnız başsız CLI'da ölçüldü, 2026-10-17). CLAUDE.md AGENTS.md'yi içe aktarmaz: yalnız Çekirdek hedeflenir; tam içe aktarmanın token maliyeti ölçülmedi. EES yeniden kurulumu (2026-11-18): iki EES kartı için bayt sınırı (.ees/cards/core.md 10400, .ees/cards/ct.md 10000).",
+    "about": "İ5-B: Codex ve Antigravity'nin AGENTS.md'yi tam yüklediği varsayılır, canlı ölçülmedi (24000 bayt Antigravity'nin kesme sınırı olarak alındı, ölçülmedi); Claude Code için yalnız Çekirdek bloğu .claude/rules/agents-core.md olarak üretilir (yüklenmesi yalnız başsız CLI'da ölçüldü, 2026-10-17). CLAUDE.md AGENTS.md'yi içe aktarmaz: yalnız Çekirdek hedeflenir; tam içe aktarmanın token maliyeti ölçülmedi. EES yeniden kurulumu (2026-11-18): iki EES kartı için satır ve bayt sınırı (.ees/cards/core.md 70 satır / 10000 bayt, sahip kararı 16 Kasım; .ees/cards/ct.md 90 satır / 10000 bayt, eski kule kartının sınırı).",
     "files": [
       {
         "path": "AGENTS.md",
@@ -160,10 +160,12 @@
       },
       {
         "path": ".ees/cards/core.md",
-        "max_bytes": 10400
+        "max_lines": 70,
+        "max_bytes": 10000
       },
       {
         "path": ".ees/cards/ct.md",
+        "max_lines": 90,
         "max_bytes": 10000
       }
     ],

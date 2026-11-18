@@ -20,7 +20,7 @@ SPEC = importlib.util.spec_from_file_location("sync_adapters", REPO / "scripts" 
 sa = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(sa)
 
-CARD_BYTES = {"core": 10400, "ct": 10000}   # EES rebuild, 2026-11-18 (core raised to 10400 by the coordinator)
+CARD_LIMITS = {"core": (70, 10000), "ct": (90, 10000)}   # (max_lines, max_bytes): owner 2026-11-16; ct = old tower card
 OLD_ITEMS = {"agents-core", "l10n-agent", "security-agent", "module-pack-author", "resx-check", "control-tower",
              "localization-standard"}   # the 13 adapters from before the wiring
 EES_SKILLS = {   # id -> (source, compose, the one target)
@@ -91,6 +91,16 @@ class PilotBoundary(unittest.TestCase):
                                "compose": [".ees/cards/core.md"],
                                "targets": [{"tool": "claude-code", "format": "markdown", "path": ".claude/rules/probe.md"}]})
         self.refused(change, "pilot boundary")
+
+    def test_an_upper_case_ees_path_still_counts_as_ees(self):
+        # a case-insensitive file system serves .EES/ as .ees/: the boundary compares without letter case
+        for source, compose in ((".EES/cards/core.md", []), (".antigravity/rules/localization-standard.md",
+                                                               [".EES/cards/core.md"])):
+            with self.subTest(source=source, compose=compose):
+                self.refused(lambda d: d["items"].append(
+                    {"id": "x", "kind": "rule", "source": source, "compose": compose,
+                     "targets": [{"tool": "claude-code", "format": "markdown", "path": ".claude/rules/x.md"}]}),
+                    "pilot boundary")
 
     def test_a_codex_skill_target_is_refused(self):
         self.refused(lambda d: self.item(d, "ees-ct")["targets"].append(
@@ -189,12 +199,12 @@ class PilotBoundary(unittest.TestCase):
         for name in OLD_ITEMS:
             self.assertFalse(from_ees(items[name]), name)
 
-    def test_every_card_has_its_byte_budget(self):
+    def test_every_card_has_its_line_and_byte_budget(self):
         files = {f["path"]: f for f in self.manifest["instruction_budget"]["files"]}
-        for card, limit in CARD_BYTES.items():
+        for card, (lines, size) in CARD_LIMITS.items():
             spec = files.get(f".ees/cards/{card}.md")
             self.assertIsNotNone(spec, card)
-            self.assertEqual(spec.get("max_bytes"), limit, card)
+            self.assertEqual((spec.get("max_lines"), spec.get("max_bytes")), (lines, size), card)
         # every card an item composes has a budget, so no card grows unmeasured
         for item in self.manifest["items"]:
             for part in item.get("compose", []):
@@ -388,15 +398,19 @@ class Features(unittest.TestCase):
                               {"tool": "other", "format": "markdown", "path": "p"})
 
     def test_an_unknown_tier_in_the_tier_map_fails(self):
+        # every tool of the tier map is read, not only claude-code (an unverified Codex or Gemini entry included)
         saved = sa.read_text
-        sa.read_text = lambda path: json.dumps({**json.loads(saved(path)), "tier_map": {"claude-code": {"ust": {}}}}) \
-            if path == sa.MANIFEST else saved(path)
-        try:
-            with self.assertRaises(sa.ConfigError) as ctx:
-                sa.load_manifest()
-            self.assertIn("unknown tier ust", str(ctx.exception))
-        finally:
-            sa.read_text = saved
+        for tool in ("claude-code", "codex", "gemini"):
+            with self.subTest(tool=tool):
+                tier_map = {"claude-code": {"top": {"model": "opus"}}, tool: {"ust": {}}}
+                sa.read_text = lambda path: json.dumps({**json.loads(saved(path)), "tier_map": tier_map}) \
+                    if path == sa.MANIFEST else saved(path)
+                try:
+                    with self.assertRaises(sa.ConfigError) as ctx:
+                        sa.load_manifest()
+                    self.assertIn(f"tier_map.{tool} has unknown tier ust", str(ctx.exception))
+                finally:
+                    sa.read_text = saved
 
     def test_a_skill_tier_switches_no_model(self):
         self.files(src="---\ntier: top\n---\nGövde\n")
