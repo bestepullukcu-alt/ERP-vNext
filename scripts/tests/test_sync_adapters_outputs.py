@@ -665,25 +665,42 @@ class RealGenerator(unittest.TestCase):
             sa.validate_manifest, sa.input_text = real, real_input
 
 
-    # --- review round 4: an import of an .ees/ file is a way into a place a session loads by itself -------------
+    # --- review rounds 4 and 5 (P1): no import chain from a file a session loads by itself reaches .ees/ ----------
+    BOUNDARY = "pilot boundary — "
+
     def importer(self, text: str, path: str = ".claude/rules/imp.md", tool: str = "claude-code") -> None:
         (self.root / ".antigravity" / "rules" / "imp.md").write_text(text, encoding="utf-8")
         target = {"tool": tool, "format": "markdown", "path": path}
         if "/skills/" in path:
             target["frontmatter"] = {"name": "imp", "description": "d"}
+        elif tool == "antigravity":
+            target["frontmatter"] = {"trigger": "always_on"}
         self.manifest(lambda d: d["items"].append({"id": "imp", "kind": "skill" if "/skills/" in path else "rule",
                                                    "source": ".antigravity/rules/imp.md", "targets": [target]}))
+
+    def write(self, rel: str, text: str) -> None:
+        p = self.root / rel
+        p.parent.mkdir(parents=True, exist_ok=True)
+        p.write_text(text, encoding="utf-8")
+
+    def allowed_in_both_modes(self) -> None:
+        code, out = self.run_main()
+        self.assertEqual(code, 0, out)
+        code, out = self.run_main("--check")
+        self.assertEqual(code, 0, out)
 
     def test_an_ees_import_into_an_auto_loaded_place_is_refused(self):
         forms = ("@.ees/cards/core.md\n", "Bkz. @.ees/cards/core.md.\n", "@./.ees/cards/core.md\n",
                  "@.EES/Cards/core.md\n", "@../../.ees/cards/core.md\n", "@.ees//cards/core.md\n",
                  "@x/../.ees/cards/core.md\n", "@/other/checkout/.ees/cards/core.md\n")   # the last: another worktree
+        places = (("claude-code", ".claude/rules/imp.md"), ("antigravity", ".agents/rules/imp.md"),
+                  ("codex+antigravity", ".agents/skills/imp/SKILL.md"), ("claude-code", ".claude/skills/imp/SKILL.md"))
         for text in forms:
-            for tool, path in (("claude-code", ".claude/rules/imp.md"), ("codex+antigravity", ".agents/skills/imp/SKILL.md")):
+            for tool, path in places:
                 with self.subTest(text=text, path=path):
                     self.importer(text, path, tool)
                     try:
-                        self.refused_in_both_modes("an .ees/ file, and a session loads or calls it by itself")
+                        self.refused_in_both_modes(self.BOUNDARY + path + " reaches")
                     finally:
                         self.manifest(lambda d: d["items"].pop())
 
@@ -692,47 +709,119 @@ class RealGenerator(unittest.TestCase):
             self.skipTest("symbolic links are not available here")
         os.symlink(Path("..") / ".." / ".ees" / "cards", self.root / ".antigravity" / "rules" / "cards-link")
         self.importer("@../../.antigravity/rules/cards-link/core.md\n")
-        self.refused_in_both_modes("an .ees/ file, and a session loads or calls it by itself")
+        self.refused_in_both_modes(".ees/cards/core.md under .ees/")
+
+    def test_an_escaped_space_in_an_import_path_is_read(self):
+        # Codex round 4, ENGEL-2 B: '@cards\ link/core.md' is one path (memory docs: a backslash before a space)
+        if not can_symlink(self.root):
+            self.skipTest("symbolic links are not available here")
+        os.symlink(Path(".ees") / "cards", self.root / "cards link")
+        self.append("CLAUDE.md", "\n@cards\\ link/core.md\n")
+        self.refused_in_both_modes(self.BOUNDARY + "CLAUDE.md reaches .ees/cards/core.md under .ees/")
+
+    def test_an_import_resolved_from_the_repository_root_is_refused_too(self):
+        # the docs resolve from the importing file's folder; the root reading is the cautious side
+        if not can_symlink(self.root):
+            self.skipTest("symbolic links are not available here")
+        os.symlink(Path(".ees") / "cards", self.root / "cards-link")
+        self.importer("@cards-link/core.md\n")
+        self.refused_in_both_modes(self.BOUNDARY + ".claude/rules/imp.md reaches .ees/cards/core.md under .ees/")
+
+    def test_an_import_chain_into_ees_is_refused(self):
+        # Codex round 4, ENGEL-2 A: CLAUDE.md -> relay.md -> .ees/; and a chain deeper than the docs' four hops
+        self.write("relay.md", "@.ees/cards/core.md\n")
+        self.append("CLAUDE.md", "\n@relay.md\n")
+        self.refused_in_both_modes(self.BOUNDARY + "CLAUDE.md reaches an .ees/ path through @relay.md -> @.ees/cards/core.md")
+        self.write("relay.md", "@hop/one.md\n")
+        for k, name in enumerate(("one", "two", "three", "four", "five")):
+            self.write(f"hop/{name}.md", f"@{('two', 'three', 'four', 'five', '../.ees/cards/core.md')[k]}"
+                       + ("" if k == 4 else ".md") + "\n")
+        self.refused_in_both_modes("@hop/one.md -> @two.md -> @three.md -> @four.md -> @five.md -> @../.ees/cards/core.md")
+
+    def test_a_trailing_punctuation_mark_does_not_hide_an_import(self):
+        self.write("relay.md", "@.ees/cards/core.md\n")
+        self.append("CLAUDE.md", "\nBkz. @relay.md.\n")
+        self.refused_in_both_modes("through @relay.md -> @.ees/cards/core.md")
+
+    def test_an_import_cycle_ends(self):
+        self.write("a.md", "@b.md\n")
+        self.write("b.md", "@a.md\n")
+        self.append("CLAUDE.md", "\n@a.md\n")
+        self.allowed_in_both_modes()
+
+    def test_an_import_of_a_generated_ees_copy_is_refused(self):
+        # not asked by Codex, the same class: an EES skill's generated copy is EES text too
+        self.append("CLAUDE.md", "\n@.claude/skills/ees-ct/SKILL.md\n")
+        self.refused_in_both_modes(self.BOUNDARY + "CLAUDE.md reaches .claude/skills/ees-ct/SKILL.md, a generated EES copy")
+
+    def test_an_import_of_an_old_generated_copy_is_allowed(self):
+        self.append("CLAUDE.md", "\n@.claude/rules/localization-standard.md\n")
+        self.allowed_in_both_modes()
+
+    def test_every_instruction_file_by_name_is_a_starting_point(self):
+        for rel in ("CLAUDE.md", "AGENTS.md", "CLAUDE.local.md", "sub/CLAUDE.md", "sub/deeper/AGENTS.md"):
+            with self.subTest(rel=rel):
+                p = self.root / rel
+                original = p.read_text(encoding="utf-8") if p.exists() else None
+                self.write(rel, (original or "") + "\n@./.ees/cards/core.md\n")
+                try:
+                    self.refused_in_both_modes(self.BOUNDARY + rel + " reaches an .ees/ path")
+                finally:
+                    if original is None:
+                        p.unlink()
+                    else:
+                        p.write_text(original, encoding="utf-8")
+
+    def test_the_check_does_not_depend_on_the_budget_list(self):
+        # Codex round 4, ENGEL-3: taking CLAUDE.md off instruction_budget switched the import check off
+        self.append("CLAUDE.md", "\n@.ees/cards/core.md\n")
+        self.manifest(lambda d: d.pop("instruction_budget"))
+        self.refused_in_both_modes(self.BOUNDARY + "CLAUDE.md reaches an .ees/ path")
+
+    def test_a_pilot_skill_only_a_person_calls_may_import_ees(self):
+        self.append(".ees/skills/module-research/SKILL.md", "\n@.ees/cards/core.md\n")
+        self.allowed_in_both_modes()
+
+    def test_an_import_in_a_code_span_across_lines_is_still_refused(self):
+        # the docs do not say how a span across lines is read: the cautious side keeps it an import
+        self.append("CLAUDE.md", "\nExample: `text\n@.ees/cards/core.md\nend`\n")
+        self.refused_in_both_modes(self.BOUNDARY + "CLAUDE.md reaches an .ees/ path")
 
     def test_an_ees_import_in_code_or_a_prose_mention_is_allowed(self):
         self.importer("Kart `.ees/cards/core.md` dosyasındadır; .ees/cards/core.md okunur.\n\n"
                       "```text\n@.ees/cards/core.md\n```\n\nSatır içi kod: `@.ees/cards/core.md`.\n")
-        code, out = self.run_main()
-        self.assertEqual(code, 0, out)
-        code, out = self.run_main("--check")
-        self.assertEqual(code, 0, out)
+        self.allowed_in_both_modes()
 
     def test_an_ees_import_into_a_place_no_session_loads_by_itself_is_allowed(self):
         self.importer("@.ees/cards/core.md\n", ".claude/agents/imp.md")
         self.manifest(lambda d: self.item(d, "imp")["targets"][0].update(frontmatter={"name": "imp", "description": "d"}))
         self.manifest(lambda d: self.item(d, "imp").update(kind="agent"))
-        code, out = self.run_main()
-        self.assertEqual(code, 0, out)
-
-    def test_an_ees_import_in_claude_md_or_agents_md_is_refused(self):
-        for name in ("CLAUDE.md", "AGENTS.md"):
-            with self.subTest(name=name):
-                original = (self.root / name).read_text(encoding="utf-8")
-                self.append(name, "\n@./.ees/cards/core.md\n")
-                lines = (self.root / name).read_text(encoding="utf-8").count("\n")
-                try:
-                    code, out = self.real_check_with_budget({"files": [{"path": name, "max_bytes": 100000}]})
-                    self.assertEqual(code, 1, out)
-                    self.assertIn(f"FORBIDDEN {name}:{lines} imports @./.ees/cards/core.md, an .ees/ file", out)
-                    before = self.snapshot()
-                    code, out = self.run_main()
-                    self.assertEqual(code, 1, out)
-                    self.assertIn("nothing written", out)
-                    self.assertEqual(self.snapshot(), before)
-                finally:
-                    (self.root / name).write_text(original, encoding="utf-8")
-                    sa.check_instruction_budget = lambda manifest: ([], [])
+        self.allowed_in_both_modes()
 
     def test_a_prose_mention_of_ees_in_claude_md_is_allowed(self):
         self.append("CLAUDE.md", "\nYeni düzenin kartları .ees/cards/ altındadır; `@.ees/cards/core.md` örnektir.\n")
         code, out = self.real_check_with_budget({"files": [{"path": "CLAUDE.md", "max_bytes": 100000}]})
         self.assertEqual(code, 0, out)
 
+    # --- review round 5: every input goes through input_text ---------------------------------------------------
+    def header_copy(self, extra: str = "") -> str:
+        text = (self.root / ".claude" / "skills" / "ees-ct" / "SKILL.md").read_text(encoding="utf-8") + extra
+        self.write(".antigravity/rules/copy.md", text)
+        return ".antigravity/rules/copy.md"
+
+    def test_a_generated_copy_is_no_core_source(self):
+        # Codex round 4, ENGEL-1: extract=core read its source past the header-line check
+        source = self.header_copy("\n<!-- core:start -->\n1. Probe kuralı\n<!-- core:end -->\n")
+        self.manifest(lambda d: d["items"].append(
+            {"id": "relay", "kind": "rule", "source": source, "extract": "core",
+             "targets": [{"tool": "claude-code", "format": "markdown", "path": ".claude/rules/relay.md"}]}))
+        self.refused_in_both_modes("holds a generated copy's header line")
+
+    def test_a_plain_copy_of_a_generated_file_is_no_compose_part(self):
+        # Codex round 4, ÖNEMLİ-4: the compose reading kept no test
+        part = self.header_copy()
+        self.relay(".antigravity/rules/localization-standard.md", compose=[part])
+        self.refused_in_both_modes("holds a generated copy's header line")
 
 if __name__ == "__main__":
     unittest.main()
