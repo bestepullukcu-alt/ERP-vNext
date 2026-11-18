@@ -138,6 +138,22 @@ class PilotBoundary(unittest.TestCase):
             {"tool": "claude-code", "format": "markdown", "path": ".claude/skills/ees-x/SKILL.md",
              "frontmatter": {"name": "ees-x", "description": "d"}}), "disable-model-invocation")
 
+    def test_a_pilot_skill_lives_in_its_own_ees_skill_folder(self):
+        # blind review after round 5, Ö2: the prefix was read on the file name only
+        self.refused(lambda d: d["items"].append(
+            {"id": "ees-ref", "kind": "skill", "source": ".ees/cards/core.md",
+             "targets": [{"tool": "claude-code", "format": "markdown", "path": ".claude/skills/control-tower/ees-ref.md",
+                          "frontmatter": {"name": "ees-ref", "description": "d", "disable-model-invocation": True}}]}),
+            "a pilot skill lives in its own 'ees-' skill folder")
+
+    def test_an_ees_core_block_is_refused_whatever_its_target(self):
+        # the always-loaded core block never comes from .ees/, also when the target itself is not auto-loaded
+        self.refused(lambda d: d["items"].append(
+            {"id": "ees-core", "kind": "core-block", "source": ".ees/cards/core.md", "extract": "core",
+             "targets": [{"tool": "claude-code", "format": "markdown", "path": ".claude/agents/ees-core.md",
+                          "frontmatter": {"name": "ees-core", "description": "d"}}]}),
+            "the always-loaded core block may not come from .ees/")
+
     def test_an_unknown_kind_is_refused(self):
         self.refused(lambda d: self.item(d, "ees-ct").update(kind="helper"), "unknown kind")
 
@@ -293,6 +309,14 @@ class Features(unittest.TestCase):
         self.files(**{".ees__cards__x.md": "a" * 11})
         budget = {"instruction_budget": {"files": [{"path": ".ees/cards/x.md", "max_bytes": 10}]}}
         self.assertEqual(sa.check_instruction_budget(budget)[0], ["OVERSIZE .ees/cards/x.md is 11 bytes; limit 10"])
+
+    def test_a_lone_carriage_return_ends_a_line(self):
+        # blind review after round 5, D2: 'rule\r' * 80 counted as one line
+        p = Path(self.tmp.name) / "cr.md"
+        p.write_bytes(b"a\rb\rc\rd\r")
+        sa.rel = lambda path: p if path == "x.md" else self.real_rel(path)
+        budget = {"instruction_budget": {"files": [{"path": "x.md", "max_lines": 3}]}}
+        self.assertIn("OVERLINES x.md has 4 lines; limit 3", sa.check_instruction_budget(budget)[0])
 
     def test_line_count_ignores_windows_line_ends(self):
         p = Path(self.tmp.name) / "crlf.md"

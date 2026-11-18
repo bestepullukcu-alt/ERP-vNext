@@ -134,6 +134,17 @@ Rules this script enforces (İ5-A pilot):
   ('~/', an absolute path elsewhere); there only an '.ees' segment is refused. A code span across lines is not treated
   as code (the docs do not say how such a span is read), so an import inside one is refused — the cautious side. Every
   input, the extract=core one too, goes through input_text, so a plain copy of a generated file is never a source.
+- EES rebuild, blind review after round 5: the scan reads the whole text — no code span, fence, indented block,
+  comment or quote hides an import any more (the reader's code grammar differed from CommonMark's and hid real
+  imports); this is knowingly strict: an example import of an .ees/ path in code is refused too, write the path
+  without '@'. A start file is refused when its real path is under .ees/ or its text is a generated EES copy (a symbolic
+  link or a plain copy). Start files are found at any depth: an instruction file by name (AGENTS.md, AGENTS.override.md,
+  CLAUDE.md, CLAUDE.local.md), anything in a .claude/rules/, .claude/commands/, .agents/rules/ or .agents/skills/
+  folder, and every SKILL.md in a .claude/skills/ folder except the repository's own 'ees-' skill that only a person
+  calls. A relative import is read from the importing file's folder as written and as resolved (a symbolic link), and
+  from the repository root. '~' is expanded; a file outside the repository is followed too; an unreadable file is an error (exit 2). An
+  EES skill's skill folder carries the 'ees-' prefix. The two cards keep a floor fixed here (CARD_FLOORS): the
+  manifest may only tighten it; lines are counted with splitlines (a lone CR ends a line too).
   Known limit: EES text copied by hand into another source, without the generated header line, cannot be told apart by
   path or import; it is left to human review of the manifest and the sources.
 
@@ -903,27 +914,35 @@ def forbidden_imports(text: str, names: list[str]) -> list[tuple[int, str]]:
     return hits
 
 
-INSTRUCTION_NAMES = AUTO_LOADED_FILES + ("claude.local.md",)   # loaded by name, in any folder (lower case)
+INSTRUCTION_NAMES = AUTO_LOADED_FILES + ("claude.local.md", "agents.override.md")   # by name, any folder (lower case)
+START_FOLDERS = ((".claude", "rules"), (".claude", "commands"), (".agents", "rules"), (".agents", "skills"))
 PILOT_SKILL_LINE = re.compile(r"(?m)^disable-model-invocation: true$")
+CARD_FLOORS = {".ees/cards/core.md": (70, 10000), ".ees/cards/ct.md": (90, 10000)}   # (lines, bytes); owner limits
 
 
 def loads_by_itself(path: str, text_of) -> bool:
-    """Review round 5 (P1): a file a session loads or calls by itself — an instruction file by name in any folder,
-    anything in .claude/rules/, .agents/rules/ or .agents/skills/, and a .claude/skills/<name>/SKILL.md unless it is an
-    'ees-' skill that only a person calls. text_of(path) gives the file's text (planned or on disk)."""
-    low = path.lower()
-    if low.rsplit("/", 1)[-1] in INSTRUCTION_NAMES or low.startswith(AUTO_LOADED_PREFIXES + IMPLICIT_SKILL_PREFIXES):
+    """P1: a file a session loads or calls by itself, at any depth — an instruction file by name, anything inside a
+    .claude/rules, .claude/commands, .agents/rules or .agents/skills folder, and every SKILL.md inside a .claude/skills
+    folder except the repository's own '.claude/skills/ees-<x>/SKILL.md' that only a person calls (disable-model-invocation:
+    true). text_of(path) gives the file's text (planned or on disk)."""
+    parts = path.lower().split("/")
+    if parts[-1] in INSTRUCTION_NAMES:
         return True
-    parts = low.split("/")
-    if len(parts) == 4 and parts[:2] == [".claude", "skills"] and parts[3] == "skill.md":
-        text = text_of(path) or ""
-        head = text[4:text.find("\n---\n", 4)] if text.startswith("---\n") and "\n---\n" in text[4:] else ""
-        return not (parts[2].startswith(PILOT_PREFIX) and PILOT_SKILL_LINE.search(head))
+    for k in range(len(parts) - 1):
+        if tuple(parts[k:k + 2]) in START_FOLDERS:
+            return True
+        if (parts[k], parts[k + 1]) == (".claude", "skills") and parts[-1] == "skill.md":
+            if len(parts) == 4 and parts[2].startswith(PILOT_PREFIX):   # only the repository's own .claude/skills/<x>/
+                text = text_of(path) or ""
+                head = text[4:text.find("\n---\n", 4)] if text.startswith("---\n") and "\n---\n" in text[4:] else ""
+                return not PILOT_SKILL_LINE.search(head)
+            return True
     return False
 
 
 def import_paths(line: str) -> list[str]:
-    """Review round 5: the import paths on one line outside code, as the Claude Code memory docs read them — '@' not after
+    """Review round 5: the import paths on one line (check_imports reads every line, code too), as the Claude Code
+    memory docs read them — '@' not after
     a word character, then the path up to the first space that has no backslash before it ('\\ ' is a space) or a
     backtick."""
     out = []
@@ -948,69 +967,81 @@ def generated_from_ees(text: str) -> bool:
 
 
 def check_imports(planned: list) -> None:
-    """Review round 5 (P1): from every file a session loads or calls by itself, follow the imports outside code to any
-    depth; refuse one that reaches .ees/ or a generated EES copy. Planned outputs are read as they will be written."""
+    """P1: every file a session loads or calls by itself (loads_by_itself, found anywhere in the repository and among the
+    planned outputs) is refused when its real path is under .ees/ or its text is a generated EES copy; from each, every
+    import in the whole text is followed to any depth (cycles stopped) and refused when it reaches .ees/ or a generated
+    EES copy. Planned outputs are read as they will be written; an unreadable file is an error."""
     root_real = Path(os.path.realpath(ROOT))
 
-    def rel_of(path: str) -> str | None:
-        real = Path(os.path.realpath(path))
+    def in_repo(real: str) -> str | None:
         try:
-            return real.relative_to(root_real).as_posix()
+            return Path(real).relative_to(root_real).as_posix()
         except ValueError:
             return None
 
-    overlay = {}
-    for _, target, content in planned:
-        r = rel_of(str(ROOT.joinpath(*target["path"].split("/"))))
-        if r is not None:
-            overlay[r.lower()] = content
+    # exact keys: on a case-sensitive file system 'X.md' and 'x.md' are two files, and each is read as itself
+    overlay = {os.path.realpath(ROOT.joinpath(*t["path"].split("/"))): content for _, t, content in planned}
+
+    def text_at(real: str) -> str | None:
+        if real in overlay:
+            return overlay[real]
+        if not os.path.isfile(real):
+            return None
+        try:
+            data = Path(real).read_bytes()
+        except OSError as e:
+            shown = in_repo(real) or real
+            raise ConfigError(f"{shown}: cannot be read ({e.strerror}); the pilot boundary check reads every file a "
+                              "session may load") from None
+        return data.decode("utf-8", "replace").replace("\r\n", "\n")
 
     def text_of(rel: str) -> str | None:
-        if rel.lower() in overlay:
-            return overlay[rel.lower()]
-        p = ROOT.joinpath(*rel.split("/"))
-        return p.read_bytes().decode("utf-8", "replace").replace("\r\n", "\n") if p.is_file() else None
+        return text_at(os.path.realpath(ROOT.joinpath(*rel.split("/"))))
 
-    roots: dict[str, str] = {}
+    starts: set[str] = {t["path"] for _, t, _ in planned}   # a planned output that is not written yet counts too
     for folder, dirs, files in os.walk(ROOT):
         dirs[:] = [d for d in dirs if d != ".git" and not (d == "worktrees" and os.path.basename(folder) == ".claude")]
-        for f in files:
-            r = Path(folder, f).relative_to(ROOT).as_posix()
-            roots.setdefault(r.lower(), r)
-    for _, target, _ in planned:                # a planned output that is not written yet is a starting point too
-        roots.setdefault(target["path"].lower(), target["path"])
-    for start in sorted(roots.values()):
+        starts.update(Path(folder, f).relative_to(ROOT).as_posix() for f in files)
+    for start in sorted(starts):
         if not loads_by_itself(start, text_of):
             continue
-        seen = {start.lower()}
-        stack = [(start, text_of(start) or "", [])]
+        real = os.path.realpath(ROOT.joinpath(*start.split("/")))
+        text = text_at(real)
+        if text is None:
+            continue
+        where = in_repo(real)
+        if where is not None and is_ees(where):
+            raise ConfigError(f"pilot boundary — {start} is itself {where} under .ees/; a session loads or calls it by itself")
+        if generated_from_ees(text):
+            raise ConfigError(f"pilot boundary — {start} is itself a generated EES copy; a session loads or calls it by "
+                              "itself")
+        seen = {real}
+        stack = [(str(ROOT.joinpath(*start.split("/"))), real, text, [])]
         while stack:
-            rel, text, chain = stack.pop()
-            for _, line in outside_code(text):
+            logical, current, text, chain = stack.pop()   # a path is read from where it is written and where it lives
+            for line in text.split("\n"):
                 for written in import_paths(line):
                     for path in dict.fromkeys((written, written.rstrip(".,;:!?)]}>'\""))):
-                        why = None
-                        if any(seg.lower() == ".ees" for seg in re.split(r"[/\\]", path)):
-                            why = "an .ees/ path"
                         hop = chain + ["@" + path]
-                        for base in (os.path.join(ROOT, posixpath.dirname(rel)), str(ROOT)):
+                        why = "an .ees/ path" if any(seg.lower() == ".ees" for seg in re.split(r"[/\\]", path)) else None
+                        for base in dict.fromkeys((os.path.dirname(logical), os.path.dirname(current), str(ROOT))):
                             if why:
                                 break
-                            target = rel_of(os.path.join(base, path))
-                            if target is None:
-                                continue
-                            if is_ees(target):
-                                why = f"{target} under .ees/"
+                            written_at = os.path.normpath(os.path.join(base, os.path.expanduser(path)))
+                            target = os.path.realpath(written_at)
+                            where = in_repo(target)
+                            if where is not None and is_ees(where):
+                                why = f"{where} under .ees/"
                                 break
-                            sub = text_of(target)
+                            sub = text_at(target)
                             if sub is None:
                                 continue
                             if generated_from_ees(sub):
-                                why = f"{target}, a generated EES copy"
+                                why = f"{where or target}, a generated EES copy"
                                 break
-                            if target.lower() not in seen:
-                                seen.add(target.lower())
-                                stack.append((target, sub, hop))
+                            if target not in seen:
+                                seen.add(target)
+                                stack.append((written_at, target, sub, hop))
                         if why:
                             raise ConfigError(f"pilot boundary — {start} reaches {why} through {' -> '.join(hop)}; a "
                                               "session loads or calls it by itself")
@@ -1372,7 +1403,15 @@ def check_instruction_budget(manifest: dict) -> tuple[list[str], list[str]]:
     budget = manifest.get("instruction_budget") or {}
     problems: list[str] = []
     warnings: list[str] = []
-    for spec in budget.get("files", []):
+    specs = [dict(spec) for spec in budget.get("files", [])]
+    for path, (max_lines, max_bytes) in CARD_FLOORS.items():   # the cards' floor: the manifest may only tighten it
+        spec = next((x for x in specs if x["path"] == path), None)
+        if spec is None:
+            specs.append({"path": path, "max_lines": max_lines, "max_bytes": max_bytes})
+        else:
+            spec["max_lines"] = min(spec.get("max_lines", max_lines), max_lines)
+            spec["max_bytes"] = min(spec.get("max_bytes", max_bytes), max_bytes)
+    for spec in specs:
         path = spec["path"]
         p = rel(path)
         if not p.is_file():
@@ -1381,7 +1420,7 @@ def check_instruction_budget(manifest: dict) -> tuple[list[str], list[str]]:
         raw = p.read_bytes().replace(b"\r\n", b"\n")
         text = raw.decode("utf-8")
         size = len(raw)
-        lines = text.count("\n") + (0 if text.endswith("\n") or not text else 1)
+        lines = len(text.splitlines())   # a lone CR (or another line separator) ends a line too
         if lines > spec.get("max_lines", 10 ** 9):
             problems.append(f"OVERLINES {path} has {lines} lines; limit {spec['max_lines']}")
         if size > spec.get("max_bytes", 10 ** 9):
@@ -1583,6 +1622,9 @@ def validate_manifest(data: dict) -> None:
                         and entry.startswith(PILOT_PREFIX)):
                     raise ConfigError(f"{MANIFEST}: {path}: a pilot entry point needs the '{PILOT_PREFIX}' prefix in its id, "
                                       f"name ({name!r}) and path")
+                if low.startswith(".claude/skills/") and not segments[2].lower().startswith(PILOT_PREFIX):
+                    raise ConfigError(f"{MANIFEST}: {path}: a pilot skill lives in its own '{PILOT_PREFIX}' skill folder, not "
+                                      f"in {segments[2]!r}")
             if name:
                 for tool in t["tool"].split("+"):   # 'codex+antigravity' shares the name space of 'codex'
                     key = (tool, str(name).lower())   # one name per tool, whatever the kind or letter case

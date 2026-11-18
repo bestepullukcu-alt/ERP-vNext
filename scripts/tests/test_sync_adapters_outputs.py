@@ -21,6 +21,7 @@ import io
 import json
 import os
 import shutil
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -787,11 +788,177 @@ class RealGenerator(unittest.TestCase):
         self.append("CLAUDE.md", "\nExample: `text\n@.ees/cards/core.md\nend`\n")
         self.refused_in_both_modes(self.BOUNDARY + "CLAUDE.md reaches an .ees/ path")
 
-    def test_an_ees_import_in_code_or_a_prose_mention_is_allowed(self):
-        self.importer("Kart `.ees/cards/core.md` dosyasındadır; .ees/cards/core.md okunur.\n\n"
-                      "```text\n@.ees/cards/core.md\n```\n\nSatır içi kod: `@.ees/cards/core.md`.\n")
+    def test_a_prose_mention_of_ees_is_allowed(self):
+        self.importer("Kart `.ees/cards/core.md` dosyasındadır; .ees/cards/core.md okunur; e-posta ad@ees.example.\n")
         self.allowed_in_both_modes()
 
+    def test_an_ees_import_inside_any_code_is_refused_knowingly_strict(self):
+        # blind review after round 5, E1: the reader's code grammar hid real imports (A1-A4, M4); nothing hides one now
+        bt = "`"
+        forms = {"A1 double opener": f"{bt * 2}x @.ees/cards/core.md {bt}",
+                 "A2 fence info string": f"{bt * 3} x{bt}y\n@.ees/cards/core.md\n{bt * 4}",
+                 "A3 span across lines": f"a {bt}b\nc{bt} @.ees/cards/core.md {bt}d",
+                 "A4 escaped backticks": f"\\{bt} @.ees/cards/core.md \\{bt}",
+                 "fenced block": f"{bt * 3}text\n@.ees/cards/core.md\n{bt * 3}",
+                 "inline code": f"{bt}@.ees/cards/core.md{bt}",
+                 "indented block": "    @.ees/cards/core.md",
+                 "HTML comment": "<!-- @.ees/cards/core.md -->",
+                 "quote with a fence": f"> {bt * 3}\n> @.ees/cards/core.md\n> {bt * 3}"}
+        for name, text in forms.items():
+            with self.subTest(form=name):
+                original = (self.root / "CLAUDE.md").read_text(encoding="utf-8")
+                self.append("CLAUDE.md", "\n" + text + "\n")
+                try:
+                    self.refused_in_both_modes(self.BOUNDARY + "CLAUDE.md reaches an .ees/ path")
+                finally:
+                    (self.root / "CLAUDE.md").write_text(original, encoding="utf-8")
+        self.importer(f"x\n{bt * 2}y @../../.ees/cards/core.md {bt}\n")   # M4: the same form in a generated rule
+        self.refused_in_both_modes(self.BOUNDARY + ".claude/rules/imp.md reaches an .ees/ path")
+
+    # --- blind review after round 5, E2: the start file itself ----------------------------------------------------
+    def test_a_start_file_that_links_into_ees_is_refused(self):
+        if not can_symlink(self.root):
+            self.skipTest("symbolic links are not available here")
+        (self.root / "sub").mkdir()
+        os.symlink(Path("..") / ".ees" / "cards" / "core.md", self.root / "sub" / "CLAUDE.md")
+        self.refused_in_both_modes(self.BOUNDARY + "sub/CLAUDE.md is itself .ees/cards/core.md under .ees/")
+
+    def test_a_start_file_that_is_a_generated_ees_copy_is_refused(self):
+        (self.root / "sub").mkdir()
+        if can_symlink(self.root):
+            os.symlink(Path("..") / ".claude" / "skills" / "ees-ct" / "SKILL.md", self.root / "sub" / "AGENTS.md")
+            self.refused_in_both_modes(self.BOUNDARY + "sub/AGENTS.md is itself a generated EES copy")
+            (self.root / "sub" / "AGENTS.md").unlink()
+        shutil.copy2(self.root / ".claude" / "skills" / "ees-ct" / "SKILL.md", self.root / "sub" / "CLAUDE.md")
+        self.refused_in_both_modes(self.BOUNDARY + "sub/CLAUDE.md is itself a generated EES copy")
+
+    def test_a_generated_copy_with_ees_in_any_header_part_is_ees(self):
+        # the header names its parts 'a + b + c'; an .ees/ part that is not the last one counts too
+        mark = sa.GENERATED_MARK + ".ees/cards/core.md + .antigravity/rules/x.md` · kaynak özeti: `sha256:0` · yeniden üret: `x`\n"
+        self.write("notes/relay.md", mark + "metin\n")
+        self.append("CLAUDE.md", "\n@notes/relay.md\n")
+        self.refused_in_both_modes("notes/relay.md, a generated EES copy")
+
+    # --- blind review after round 5, Ö1: start files at any depth --------------------------------------------------
+    def test_start_files_are_found_at_any_depth(self):
+        cases = {"sub/.claude/rules/x.md": "Kurallar: @../../../.ees/cards/core.md\n",
+                 ".claude/commands/k.md": "@../../.ees/cards/core.md\n",
+                 "sub/.claude/commands/k.md": "@../../../.ees/cards/core.md\n",
+                 "sub/.agents/rules/x.md": "@../../../.ees/cards/core.md\n",
+                 "sub/.claude/skills/x/SKILL.md": "---\nname: x\ndescription: d\n---\n@../../../../.ees/cards/core.md\n",
+                 "AGENTS.override.md": "@.ees/cards/core.md\n",
+                 "sub/AGENTS.override.md": "@../.ees/cards/core.md\n"}
+        for rel, text in cases.items():
+            with self.subTest(rel=rel):
+                self.write(rel, text)
+                try:
+                    self.refused_in_both_modes(self.BOUNDARY + rel + " reaches")
+                finally:
+                    (self.root / rel).unlink()
+
+    def test_every_skill_md_is_a_start_file_except_the_repositorys_own_person_called_ees_skill(self):
+        dmi = "---\nname: s\ndescription: d\ndisable-model-invocation: true\n---\n"
+        open_ = "---\nname: s\ndescription: d\n---\n"
+        cases = {".claude/skills/ees-open/SKILL.md": (open_, "@../../../.ees/cards/core.md"),        # prefix, model-open
+                 ".claude/skills/plain/SKILL.md": (dmi, "@../../../.ees/cards/core.md"),            # person-called, no prefix
+                 "sub/.claude/skills/ees-x/SKILL.md": (dmi, "@../../../../.ees/cards/core.md"),     # not this repository's own
+                 ".claude/skills/ees-x/deeper/SKILL.md": (dmi, "@../../../../.ees/cards/core.md")}  # not a skill's own file
+        for rel, (head, body) in cases.items():
+            with self.subTest(rel=rel):
+                self.write(rel, head + body + "\n")
+                try:
+                    self.refused_in_both_modes(self.BOUNDARY + rel + " reaches")
+                finally:
+                    (self.root / rel).unlink()
+
+    def test_other_checkouts_and_git_internals_are_no_start_files(self):
+        # a nested worktree is another checkout with its own generator; .git is never loaded as instructions
+        self.write(".claude/worktrees/other/CLAUDE.md", "@../../../.ees/cards/core.md\n")
+        self.write(".git/CLAUDE.md", "@../.ees/cards/core.md\n")
+        self.allowed_in_both_modes()
+
+    # --- imports read from every place they can mean -------------------------------------------------------------
+    def test_a_home_relative_import_is_expanded(self):
+        # blind review after round 5, D1: '@~/link.md' with a link in HOME to the card
+        if not can_symlink(self.root):
+            self.skipTest("symbolic links are not available here")
+        home = Path(self.tmp.name) / "home"
+        home.mkdir()
+        os.symlink(self.root / ".ees" / "cards" / "core.md", home / "link.md")
+        self.append("CLAUDE.md", "\n@~/link.md\n")
+        saved = os.environ.get("HOME")
+        os.environ["HOME"] = str(home)
+        try:
+            self.refused_in_both_modes(self.BOUNDARY + "CLAUDE.md reaches .ees/cards/core.md under .ees/ through @~/link.md")
+        finally:
+            if saved is None:
+                os.environ.pop("HOME")
+            else:
+                os.environ["HOME"] = saved
+
+    def test_a_file_outside_the_repository_is_followed(self):
+        outside = Path(self.tmp.name) / "outside.md"
+        outside.write_text("@x/../.ees/cards/core.md\n", encoding="utf-8")
+        self.append("CLAUDE.md", f"\n@{outside}\n")
+        self.refused_in_both_modes(f"through @{outside} -> @x/../.ees/cards/core.md")
+
+    def test_a_linked_start_file_reads_imports_where_it_is_written_and_where_it_lives(self):
+        if not can_symlink(self.root):
+            self.skipTest("symbolic links are not available here")
+        self.write("docs-src/CLAUDE-src.md", "@sib.md\n")
+        (self.root / "sub").mkdir()
+        os.symlink(Path("..") / "docs-src" / "CLAUDE-src.md", self.root / "sub" / "CLAUDE.md")
+        for where in ("sub", "docs-src"):
+            with self.subTest(sibling_in=where):
+                self.write(f"{where}/sib.md", "@../.ees/cards/core.md\n")
+                try:
+                    self.refused_in_both_modes(self.BOUNDARY + "sub/CLAUDE.md reaches an .ees/ path through @sib.md")
+                finally:
+                    (self.root / where / "sib.md").unlink()
+
+    def test_an_unreadable_start_file_is_an_error_not_a_crash(self):
+        # blind review after round 5, D3: a traceback and exit 1; the contract is exit 2
+        if hasattr(os, "geteuid") and os.geteuid() == 0:
+            self.skipTest("root reads every file")
+        self.write("sub/CLAUDE.md", "metin\n")
+        p = self.root / "sub" / "CLAUDE.md"
+        p.chmod(0)
+        try:
+            if os.access(p, os.R_OK):
+                self.skipTest("file permissions are not enforced here")
+            for args in ((), ("--check",)):     # no snapshot: the helper itself could not read the file
+                code, out = self.run_main(*args)
+                self.assertEqual(code, 2, out)
+                self.assertIn("sub/CLAUDE.md: cannot be read", out)
+        finally:
+            p.chmod(0o644)
+
+    # --- blind review after round 5, Ö3: the cards' floor is fixed in the generator ------------------------------
+    def pad_card(self, lines: int = 0, size: int = 0) -> None:
+        p = self.root / ".ees" / "cards" / "core.md"
+        p.write_text(p.read_text(encoding="utf-8") + "satır\n" * lines + "x" * size, encoding="utf-8")
+
+    def test_the_card_floor_holds_without_a_budget_row(self):
+        text = (self.root / ".ees" / "cards" / "core.md").read_text(encoding="utf-8")
+        self.pad_card(lines=71 - len(text.splitlines()))
+        code, out = self.real_check_with_budget({"files": []})
+        self.assertEqual(code, 1, out)
+        self.assertIn("OVERLINES .ees/cards/core.md has 71 lines; limit 70", out)
+
+    def test_the_manifest_may_only_tighten_the_card_floor(self):
+        card = self.root / ".ees" / "cards" / "core.md"
+        original = card.read_text(encoding="utf-8")
+        looser = {"files": [{"path": ".ees/cards/core.md", "max_lines": 500, "max_bytes": 50000}]}
+        self.pad_card(lines=71 - len(original.splitlines()))
+        code, out = self.real_check_with_budget(looser)
+        self.assertEqual(code, 1, out)
+        self.assertIn("OVERLINES .ees/cards/core.md has 71 lines; limit 70", out)
+        card.write_text(original, encoding="utf-8")
+        self.pad_card(size=10001 - len(card.read_bytes()))
+        code, out = self.run_main("--check")
+        self.assertEqual(code, 1, out)
+        self.assertIn("OVERSIZE .ees/cards/core.md is 10001 bytes; limit 10000", out)
+        self.assertNotIn("OVERLINES", out)
     def test_an_ees_import_into_a_place_no_session_loads_by_itself_is_allowed(self):
         self.importer("@.ees/cards/core.md\n", ".claude/agents/imp.md")
         self.manifest(lambda d: self.item(d, "imp")["targets"][0].update(frontmatter={"name": "imp", "description": "d"}))
@@ -799,7 +966,7 @@ class RealGenerator(unittest.TestCase):
         self.allowed_in_both_modes()
 
     def test_a_prose_mention_of_ees_in_claude_md_is_allowed(self):
-        self.append("CLAUDE.md", "\nYeni düzenin kartları .ees/cards/ altındadır; `@.ees/cards/core.md` örnektir.\n")
+        self.append("CLAUDE.md", "\nYeni düzenin kartları .ees/cards/ altındadır; çekirdek kart `.ees/cards/core.md`.\n")
         code, out = self.real_check_with_budget({"files": [{"path": "CLAUDE.md", "max_bytes": 100000}]})
         self.assertEqual(code, 0, out)
 
@@ -822,6 +989,74 @@ class RealGenerator(unittest.TestCase):
         part = self.header_copy()
         self.relay(".antigravity/rules/localization-standard.md", compose=[part])
         self.refused_in_both_modes("holds a generated copy's header line")
+
+
+class CommandLine(unittest.TestCase):
+    """Blind review after round 5: one case per guard family through the real command line ('python3
+    scripts/ees/sync_adapters.py --check' in a subprocess) on a temporary copy — no ROOT change, no stubbed budget. The
+    copy's manifest keeps no instruction_budget rows (the copy has no docs/ for the link check); the cards' floor is in
+    the script and still applies."""
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.root = Path(self.tmp.name) / "repo"
+        self.root.mkdir()
+        for name in ("AGENTS.md", "CLAUDE.md"):
+            shutil.copy2(REPO / name, self.root / name)
+        for rel in COPIED + ["scripts/ees"]:
+            shutil.copytree(REPO / rel, self.root / rel, symlinks=True)
+        p = self.root / ".ees" / "adapters.json"
+        data = json.loads(p.read_text(encoding="utf-8"))
+        data["instruction_budget"] = {"files": []}
+        p.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def cli(self, *args: str) -> tuple[int, str]:
+        r = subprocess.run([sys.executable, str(self.root / "scripts" / "ees" / "sync_adapters.py"), *args],
+                           cwd=self.root, capture_output=True, text=True, timeout=120)
+        return r.returncode, r.stdout + r.stderr
+
+    def test_the_copy_passes_the_command_line_check(self):
+        code, out = self.cli("--check")
+        self.assertEqual((code, out.strip().splitlines()[-1]), (0, "OK 15 adapter(s) match their sources"), out)
+
+    def test_a_direct_ees_target_in_an_auto_loaded_place_is_refused(self):
+        p = self.root / ".ees" / "adapters.json"
+        data = json.loads(p.read_text(encoding="utf-8"))
+        data["items"].append({"id": "ees-relay", "kind": "rule", "source": ".ees/cards/core.md",
+                              "targets": [{"tool": "claude-code", "format": "markdown", "path": ".claude/rules/ees-relay.md"}]})
+        p.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        code, out = self.cli("--check")
+        self.assertEqual(code, 2, out)
+        self.assertIn("pilot boundary", out)
+
+    def test_an_ees_import_is_refused(self):
+        with open(self.root / "CLAUDE.md", "a", encoding="utf-8") as fh:
+            fh.write("\n@.ees/cards/core.md\n")
+        code, out = self.cli("--check")
+        self.assertEqual(code, 2, out)
+        self.assertIn("pilot boundary — CLAUDE.md reaches an .ees/ path", out)
+
+    def test_a_start_file_linked_into_ees_is_refused(self):
+        try:
+            (self.root / "sub").mkdir()
+            os.symlink(Path("..") / ".ees" / "cards" / "core.md", self.root / "sub" / "CLAUDE.md")
+        except (OSError, NotImplementedError):
+            self.skipTest("symbolic links are not available here")
+        code, out = self.cli("--check")
+        self.assertEqual(code, 2, out)
+        self.assertIn("pilot boundary — sub/CLAUDE.md is itself .ees/cards/core.md under .ees/", out)
+
+    def test_the_card_floor_applies_without_a_budget_row(self):
+        card = self.root / ".ees" / "cards" / "core.md"
+        text = card.read_text(encoding="utf-8")
+        card.write_text(text + "satır\n" * (71 - len(text.splitlines())), encoding="utf-8")
+        code, out = self.cli("--check")
+        self.assertEqual(code, 1, out)
+        self.assertIn("OVERLINES .ees/cards/core.md has 71 lines; limit 70", out)
+
 
 if __name__ == "__main__":
     unittest.main()
