@@ -436,6 +436,67 @@ class RealGenerator(unittest.TestCase):
                       "run python3 scripts/ees/sync_adapters.py)", out)
         self.assertNotIn("OK ", out)
 
+    # --- the instruction budget wired into the real --check (every merge point of main and the budget function) ---
+    def real_check_with_budget(self, budget: dict) -> tuple[int, str]:
+        """Regenerate the copy (budget off, as in setUp), so every generated copy matches; then make the given dict the
+        copy's whole instruction budget and run the real --check with the real budget function."""
+        code, out = self.run_main()
+        self.assertEqual(code, 0, out)
+        self.manifest(lambda d: d.update(instruction_budget=budget))
+        sa.check_instruction_budget = self.saved[1]
+        return self.run_main("--check")
+
+    def budget_on_the_card(self, **limits) -> tuple[int, str]:
+        return self.real_check_with_budget({"files": [{"path": ".ees/cards/core.md", **limits}]})
+
+    def test_a_missing_instruction_file_fails_the_check(self):
+        code, out = self.real_check_with_budget({"files": [{"path": ".ees/cards/absent.md", "max_bytes": 10000}]})
+        self.assertEqual(code, 1, out)
+        self.assertIn("MISSING .ees/cards/absent.md (instruction file)", out)
+        self.assertNotIn("OK ", out)
+
+    def test_a_warning_threshold_is_reported_without_failing_the_check(self):
+        size = len((self.root / ".ees" / "cards" / "core.md").read_bytes())
+        code, out = self.budget_on_the_card(max_bytes=size, warn_bytes=size - 1)
+        self.assertEqual(code, 0, out)
+        self.assertIn(f"WARN .ees/cards/core.md is {size} bytes; warning threshold {size - 1}", out)
+
+    def test_a_forbidden_pattern_fails_the_check(self):
+        code, out = self.budget_on_the_card(forbidden_regex=["(?m)^# "])
+        self.assertEqual(code, 1, out)
+        self.assertIn("FORBIDDEN .ees/cards/core.md matches '(?m)^# '", out)
+        self.assertNotIn("OK ", out)
+
+    def test_a_core_source_without_its_block_fails_the_check(self):
+        code, out = self.real_check_with_budget({"files": [], "core": {"source": ".ees/cards/core.md", "required_text": []}})
+        self.assertEqual(code, 1, out)
+        self.assertIn("CORE .ees/cards/core.md: needs exactly one", out)
+        self.assertNotIn("OK ", out)
+
+    def test_an_oversize_card_fails_the_check_although_its_copy_matches(self):
+        size = len((self.root / ".ees" / "cards" / "core.md").read_bytes())
+        code, out = self.budget_on_the_card(max_bytes=size - 1)
+        self.assertEqual(code, 1, out)
+        self.assertIn(f"OVERSIZE .ees/cards/core.md is {size} bytes; limit {size - 1}", out)
+        self.assertNotIn("DRIFT", out)
+        self.assertNotIn("MISSING", out)
+        self.assertNotIn("OK ", out)
+
+    def test_an_over_long_card_fails_the_check_although_its_copy_matches(self):
+        text = (self.root / ".ees" / "cards" / "core.md").read_text(encoding="utf-8")
+        lines = text.count("\n") + (0 if text.endswith("\n") else 1)
+        code, out = self.budget_on_the_card(max_lines=lines - 1)
+        self.assertEqual(code, 1, out)
+        self.assertIn(f"OVERLINES .ees/cards/core.md has {lines} lines; limit {lines - 1}", out)
+        self.assertNotIn("DRIFT", out)
+        self.assertNotIn("OK ", out)
+
+    def test_a_card_within_its_budget_passes_the_check(self):
+        # the control: the same fixture with the card inside its limits is green
+        size = len((self.root / ".ees" / "cards" / "core.md").read_bytes())
+        code, out = self.budget_on_the_card(max_bytes=size)
+        self.assertEqual(code, 0, out)
+
     def test_a_hand_edited_generated_copy_fails_the_check(self):
         self.append(".claude/skills/ees-module-research/SKILL.md", "elle eklendi\n")
         code, out = self.run_main("--check")
