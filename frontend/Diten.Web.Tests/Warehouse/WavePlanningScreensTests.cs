@@ -33,6 +33,7 @@ public sealed class WavePlanningScreensTests(WebApplicationFactory<Program> fact
 {
     private const string Dashboard = "/Views/Warehouse/Waves/Index.cshtml";
     private const string Detail = "/Views/Warehouse/Waves/Details.cshtml";
+    private const string Planner = "/Views/Warehouse/WavePlanner/Index.cshtml";
     private const string WaveId = "b1111111-0000-0000-0000-000000000001";
     private static readonly string Web = TraceViewRenderer.WebRoot;
 
@@ -48,7 +49,8 @@ public sealed class WavePlanningScreensTests(WebApplicationFactory<Program> fact
     public static TheoryData<string, string, string> Pages => new()
     {
         { Dashboard, WavePermissionKeys.Read, WavePermissionKeys.ExceptionsRead },
-        { Detail, WavePermissionKeys.Read, WavePermissionKeys.ExceptionsRead }
+        { Detail, WavePermissionKeys.Read, WavePermissionKeys.ExceptionsRead },
+        { Planner, WavePermissionKeys.Read, WavePermissionKeys.ExceptionsRead }
     };
 
     /// <summary>S-42: draw the page for a reader without its key → red.</summary>
@@ -167,6 +169,30 @@ public sealed class WavePlanningScreensTests(WebApplicationFactory<Program> fact
         // X-7: the link to MOD-0178's Toplama Görevleri — filtered by this wave — only for a reader of that page
         var picker = await RenderAsync(Detail, "en", false, WavePermissionKeys.Read, WarehousePermissionKeys.PickTasksRead);
         Assert.Contains($"href=\"/Warehouse/PickTasks?waveId={WaveId}\"", picker, StringComparison.Ordinal);
+    }
+
+    /// <summary>The planner is a board, not a DataTable (Q-19): two columns, an aria-live result line, and the write controls only for update.</summary>
+    [Fact]
+    public async Task The_planner_draws_the_board_for_a_reader_and_the_keyboard_hints_and_the_antiforgery_form_only_for_an_editor()
+    {
+        var reader = await RenderAsync(Planner, "tr", false, WavePermissionKeys.Read);
+        foreach (var marker in new[] { "id=\"wp-board\"", "id=\"wp-candidates\"", "id=\"wp-waves\"", "id=\"wp-warehouse\"", "id=\"wp-search\"", "id=\"wp-shipto\"", "id=\"wp-error\"",
+                     "id=\"wp-readonly\"", "data-can-update=\"false\"" })
+            Assert.Contains(marker, reader, StringComparison.Ordinal);
+        Assert.Matches("<p id=\"wp-live\"[^>]*role=\"status\"[^>]*aria-live=\"polite\"", reader);                // every result is read out
+        Assert.Contains("Dalgaya girmemiş siparişler", reader, StringComparison.Ordinal);
+        foreach (var marker in new[] { "formWavePlanner", "wp-hint-wide", "wp-hint-narrow", "data-dt-data-mode", "skeleton-loader" })
+            Assert.False(reader.Contains(marker, StringComparison.Ordinal), $"a read-only planner reader gets {marker}");
+
+        var editor = await RenderAsync(Planner, "tr", false, WavePermissionKeys.Read, WavePermissionKeys.Update);
+        foreach (var marker in new[] { "formWavePlanner", "wp-hint-wide", "wp-hint-narrow", "data-can-update=\"true\"", "Shift+Enter", "Delete" })
+            Assert.Contains(marker, editor, StringComparison.Ordinal);
+        Assert.DoesNotContain("wp-readonly", editor, StringComparison.Ordinal);
+
+        var page = await RenderAsync(Planner, "en", true, WavePermissionKeys.Read, WavePermissionKeys.Update);
+        foreach (var asset in new[] { "css/Warehouse/waveplanner.css", "WavePlanner/index.l10n.js", "WavePlanner/planner.js", "WavePlanner/index.js", "waveplanner-l10n" })
+            Assert.Contains(asset, page, StringComparison.Ordinal);
+        Assert.True(page.IndexOf("WavePlanner/planner.js", StringComparison.Ordinal) < page.IndexOf("WavePlanner/index.js", StringComparison.Ordinal), "planner.js must load before index.js");
     }
 
     [Theory]

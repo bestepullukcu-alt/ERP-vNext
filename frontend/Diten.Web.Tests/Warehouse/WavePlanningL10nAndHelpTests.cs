@@ -27,7 +27,8 @@ public sealed class WavePlanningL10nAndHelpTests
     private static readonly (string Folder, string Marker)[] FamilyList =
     [
         ("Waves", "WavesIndex"),
-        ("Waves", "WavesDetails")
+        ("Waves", "WavesDetails"),
+        ("WavePlanner", "WavePlannerIndex")
     ];
 
     public static TheoryData<string, string> Families
@@ -46,6 +47,7 @@ public sealed class WavePlanningL10nAndHelpTests
         ["Wave.Status."] = [.. WaveProxy.Statuses],
         ["Wave.Type."] = [.. WaveProxy.WaveTypes],
         ["Wave.LimitWarning."] = ["MaxOrders", "MaxLines"],
+        ["Planner.Ineligible."] = ["AllocationPending"],
         ["Wave.OrderState."] = ["Planned", "Issued", "Withdrawn", "Excluded", "Removed", "OrderCancelled"],
         ["Wave.TaskStatus."] = ["Open", "InProgress", "Completed", "Cancelled"],
         ["Wave.Event."] =
@@ -85,6 +87,9 @@ public sealed class WavePlanningL10nAndHelpTests
             "WavesIndex" => Directory.GetFiles(Path.Combine(views, "Waves"), "*.cshtml").Where(f => !f.EndsWith("Details.cshtml", StringComparison.Ordinal))
                 .Append(Path.Combine(js, "Waves", "index.js")).Append(Path.Combine(Web, "Controllers", "WavesController.cs")),
             "WavesDetails" => [Path.Combine(views, "Waves", "Details.cshtml"), Path.Combine(js, "Waves", "details.js")],
+            "WavePlannerIndex" => Directory.GetFiles(Path.Combine(views, "WavePlanner"), "*.cshtml")
+                .Append(Path.Combine(js, "WavePlanner", "index.js")).Append(Path.Combine(js, "WavePlanner", "planner.js"))
+                .Append(Path.Combine(Web, "Controllers", "WavePlannerController.cs")),
             _ => throw new ArgumentOutOfRangeException(nameof(marker), marker, "unknown family")
         };
     }
