@@ -108,6 +108,17 @@ public sealed class RolePermissionRepository : RepositoryBase<RolePermission>, I
         await Collection.DeleteOneAsync(filter, ct);
     }
 
+    // MOD-0018-FU31 — RemoveByIdAsync with the answer: DeletedCount == 1 only for the call that removed the row.
+    public async Task<bool> TryRemoveByIdAsync(Guid id, Guid tenantId, CancellationToken ct)
+    {
+        var filter = Builders<RolePermission>.Filter.And(
+            Builders<RolePermission>.Filter.Eq(rp => rp.Id, id),
+            Builders<RolePermission>.Filter.Eq(rp => rp.TenantId, tenantId));
+
+        var result = await Collection.DeleteOneAsync(filter, ct);
+        return result.IsAcknowledged && result.DeletedCount == 1;
+    }
+
     // FEAT-CATALOG-PERM-DELETE-SYNC — a catalog permission is global, so removing it clears its grants in every
     // tenant/role (RevokeAsync/RemoveByIdAsync are hard-deletes; this mirrors that across all rows for the id).
     public async Task<long> RemoveByPermissionIdAsync(Guid permissionId, CancellationToken ct)

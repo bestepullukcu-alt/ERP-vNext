@@ -1,5 +1,8 @@
+using System.Text.Json;
+using Diten.AuthService.Application.Common.Exceptions;
 using Diten.AuthService.Application.Common.Interfaces;
 using Diten.AuthService.Application.Common.Authorization;
+using Diten.AuthService.Application.Features.Roles;
 using Diten.AuthService.Domain.Authorization;
 using Diten.AuthService.Domain.Entities;
 using Microsoft.Extensions.Logging;
@@ -106,13 +109,22 @@ public sealed class EntitlementPermissionSyncService : IEntitlementPermissionSyn
         ProductLegalEntityScopeEntitlementGrantProfile.RolloutOperatorRole,
         ProductIdentityLifecycleEntitlementGrantProfile.StewardRole,
         ProductIdentityLifecycleEntitlementGrantProfile.ApproverRole,
-        ProductIdentityLifecycleEntitlementGrantProfile.RetirementStewardRole
+        ProductIdentityLifecycleEntitlementGrantProfile.RetirementStewardRole,
+        // MOD-0018-FU31: without them a lost depot entitlement would leave these roles' Module rows behind.
+        PutawayPickingPackingEntitlementGrantProfile.SupervisorRole,
+        PutawayPickingPackingEntitlementGrantProfile.ShippingPlannerRole,
+        PutawayPickingPackingEntitlementGrantProfile.OperatorRole
     ];
+
+    private const string SyncTrigger = "entitlement-sync";
+    private const string SystemActor = "system";
 
     private readonly IPermissionRepository _permissions;
     private readonly IRoleRepository _roles;
     private readonly IRolePermissionRepository _rolePermissions;
     private readonly IPpmEntitlementPermissionPolicy _ppmPolicy;
+    private readonly IRoleAuditRecorder _roleAudit;
+    private readonly IAuthAuditService _authAudit;
     private readonly ILogger<EntitlementPermissionSyncService> _logger;
 
     public EntitlementPermissionSyncService(
@@ -120,14 +132,26 @@ public sealed class EntitlementPermissionSyncService : IEntitlementPermissionSyn
         IRoleRepository roles,
         IRolePermissionRepository rolePermissions,
         IPpmEntitlementPermissionPolicy ppmPolicy,
+        IRoleAuditRecorder roleAudit,
+        IAuthAuditService authAudit,
         ILogger<EntitlementPermissionSyncService> logger)
     {
         _permissions = permissions;
         _roles = roles;
         _rolePermissions = rolePermissions;
         _ppmPolicy = ppmPolicy;
+        _roleAudit = roleAudit;
+        _authAudit = authAudit;
         _logger = logger;
     }
+
+    /// <summary>
+    /// MOD-0018-FU31 TEST SEAM (the <c>Q358ShipmentGrantRetractionRunner</c> hook pattern): called at fixed points of the
+    /// depot path with the subject (tenant, role or grant id). Production never sets it. A test that simulates a crash throws
+    /// an <see cref="OperationCanceledException"/> from it, which every per-module catch of this service lets through, so the
+    /// whole run stops (design record 01, K-E hook rule).
+    /// </summary>
+    public Func<WarehouseSyncPoint, Guid, Task>? WarehouseTestHook { get; set; }
 
     public async Task GrantModuleAsync(Guid tenantId, string moduleCode, string actor, CancellationToken ct = default)
     {
@@ -143,6 +167,15 @@ public sealed class EntitlementPermissionSyncService : IEntitlementPermissionSyn
         }
 
         var catalog = await _permissions.GetAllAsync(ct);
+        if (PutawayPickingPackingEntitlementGrantProfile.AppliesTo(code))
+        {
+            // MOD-0018-FU31 depot order: the catalog first, then the safe narrowing step, before anything can refuse.
+            var depotCatalog = catalog.ToList();
+            await WarehouseHookAsync(WarehouseSyncPoint.CatalogRead, tenantId);
+            await NarrowViewerPersonalDataReadAsync(tenantId, code, depotCatalog, ct);
+            catalog = depotCatalog;
+        }
+
         var modulePermissions = ModulePermissionResolver.ResolvePermissions(moduleCode, catalog);
         // unmatched / platform module → no-op (resolver already excludes platform)
         await GrantPermissionsToRolesAsync(tenantId, code, modulePermissions, catalog.ToList(), actor, ct);
@@ -170,13 +203,26 @@ public sealed class EntitlementPermissionSyncService : IEntitlementPermissionSyn
             .ToList();
         var keySet = normalizedKeys.ToHashSet(StringComparer.OrdinalIgnoreCase);
 
+        // MOD-0018-FU31 — the depot profile is recognised by the MODULE CODE (never by the warehouse. prefix alone).
+        // Order (pack Runtime Constraints "Depo eşitlemesinin sırası"): 1. catalog read, 2. the safe narrowing step —
+        // both BEFORE any descriptor or catalog validation, so a refused declaration still narrows the Viewer.
+        var isWarehouseProfile = PutawayPickingPackingEntitlementGrantProfile.AppliesTo(code);
+        IReadOnlyList<Permission>? depotCatalog = null;
+        if (isWarehouseProfile)
+        {
+            depotCatalog = (await _permissions.GetAllAsync(ct)).ToList();
+            await WarehouseHookAsync(WarehouseSyncPoint.CatalogRead, tenantId);
+            await NarrowViewerPersonalDataReadAsync(tenantId, code, depotCatalog, ct);
+        }
+
         var isProductAbbreviationProfile =
             ProductAbbreviationEntitlementGrantProfile.AppliesTo(code, keySet);
         var isProductLegalEntityScopeProfile =
             ProductLegalEntityScopeEntitlementGrantProfile.AppliesTo(code, keySet);
         var isProductIdentityLifecycleProfile =
             ProductIdentityLifecycleEntitlementGrantProfile.AppliesTo(code, keySet);
-        if ((isProductAbbreviationProfile || isProductLegalEntityScopeProfile || isProductIdentityLifecycleProfile)
+        if ((isProductAbbreviationProfile || isProductLegalEntityScopeProfile || isProductIdentityLifecycleProfile
+             || isWarehouseProfile)
             && (normalizedKeys.Count != suppliedKeys.Count || keySet.Count != normalizedKeys.Count))
         {
             throw new InvalidOperationException(
@@ -195,8 +241,13 @@ public sealed class EntitlementPermissionSyncService : IEntitlementPermissionSyn
         {
             ProductIdentityLifecycleEntitlementGrantProfile.ValidateExactDeclaredPermissionSet(keySet);
         }
+        if (isWarehouseProfile && normalizedKeys.Count > 0)
+        {
+            // K-3 on the declaration as sent (Ordinal): an upper-case or wildcard spelling is an unknown key.
+            PutawayPickingPackingEntitlementGrantProfile.ValidateDeclaredPermissionSet(normalizedKeys);
+        }
 
-        var catalog = await _permissions.GetAllAsync(ct);
+        var catalog = depotCatalog ?? await _permissions.GetAllAsync(ct);
         var activeModuleCatalog = catalog
             .Where(permission => !permission.IsDeleted
                                  && string.Equals(
@@ -204,10 +255,14 @@ public sealed class EntitlementPermissionSyncService : IEntitlementPermissionSyn
                                      code,
                                      StringComparison.OrdinalIgnoreCase))
             .ToList();
-        var catalogContainsSpecialProfile = activeModuleCatalog.Any(permission =>
+        var catalogContainsProductProfile = activeModuleCatalog.Any(permission =>
             ProductAbbreviationEntitlementGrantProfile.IsProductAbbreviationKey(permission.Key)
             || ProductLegalEntityScopeEntitlementGrantProfile.IsProductLegalEntityScopeKey(permission.Key)
             || ProductIdentityLifecycleEntitlementGrantProfile.IsOwnedPermissionKey(permission.Key));
+        var catalogContainsSpecialProfile = catalogContainsProductProfile
+            // MOD-0018-FU31: the depot module's own catalog carries warehouse keys (module code first, then the prefix).
+            || (isWarehouseProfile
+                && activeModuleCatalog.Any(permission => PutawayPickingPackingEntitlementGrantProfile.IsWarehouseKey(permission.Key)));
         var lifecycleDeactivationSnapshot = !isProductIdentityLifecycleProfile
             && activeModuleCatalog.Any(permission =>
                 ProductIdentityLifecycleEntitlementGrantProfile.IsOwnedPermissionKey(permission.Key))
@@ -234,7 +289,8 @@ public sealed class EntitlementPermissionSyncService : IEntitlementPermissionSyn
         // so organization's platform.organization-units.* / platform.positions.* keys resolve where the convention
         // (Module==ModuleCode) could not. Per-role selection (Admin=full, Viewer=read) is preserved.
         if (isProductAbbreviationProfile || isProductLegalEntityScopeProfile
-            || isProductIdentityLifecycleProfile || catalogContainsSpecialProfile)
+            || isProductIdentityLifecycleProfile || catalogContainsProductProfile
+            || isWarehouseProfile)
         {
             var authoritativeKeys = activeModuleCatalog
                 .Select(permission => permission.Key)
@@ -296,6 +352,14 @@ public sealed class EntitlementPermissionSyncService : IEntitlementPermissionSyn
 
         if (modulePermissions.Count == 0)
         {
+            return;
+        }
+
+        // MOD-0018-FU31 — the PUTAWAY-PICKING-PACKING profile (module code only): Admin all, Viewer reads minus the
+        // personal-data read, three dedicated system roles; audited, write-ahead on every removal.
+        if (PutawayPickingPackingEntitlementGrantProfile.AppliesTo(code))
+        {
+            await ReconcileWarehouseProfileAsync(tenantId, code, modulePermissions, globalCatalog, actor, ct);
             return;
         }
 
@@ -380,6 +444,12 @@ public sealed class EntitlementPermissionSyncService : IEntitlementPermissionSyn
             return;
         }
 
+        if (PutawayPickingPackingEntitlementGrantProfile.AppliesTo(code))
+        {
+            await RevokeWarehouseModuleAsync(tenantId, code, ct);
+            return;
+        }
+
         IReadOnlyList<Role> dedicatedRoles = Array.Empty<Role>();
         if (string.Equals(
                 code,
@@ -440,6 +510,9 @@ public sealed class EntitlementPermissionSyncService : IEntitlementPermissionSyn
         // 1) Grant every currently-entitled module (idempotent; no-op for already-granted). Best-effort PER
         //    module: one module's failure (e.g. a transient repo error) must not abort the rest — workflow must
         //    still be granted even if goldenslim hiccuped.
+        //    MOD-0018-FU31 (F-3): a special profile's failure (product legal-entity scope, depot) is RETAINED, not thrown at
+        //    once — the loop and the stale revoke pass finish first, then the failure is thrown (the WithKeys pattern).
+        var failures = new List<Exception>();
         foreach (var code in entitled)
         {
             try
@@ -456,14 +529,28 @@ public sealed class EntitlementPermissionSyncService : IEntitlementPermissionSyn
                     "entitlement.sync.grant_failed TenantId={TenantId} ModuleCode={ModuleCode}", tenantId, code);
                 if (IsCompositeSpecialModule(code))
                 {
-                    throw;
+                    failures.Add(new InvalidOperationException(
+                        $"Entitlement grant reconciliation failed for module '{code}'.",
+                        ex));
                 }
             }
         }
 
         // 2) Revoke Module-grants whose source module is no longer entitled (plan downgrade / removal). System
         //    (baseline) and Manual (operator) grants are never considered. Other modules' grants are preserved.
-        await RevokeStaleModulesAsync(tenantId, entitled, actor, ct);
+        //    MOD-0018-FU31 (CT round 1, item 6): the depot's revoke failure (its certain local audit) is retained like its
+        //    grant failure above and thrown after the pass; every other module's stays logged-only, as before.
+        await RevokeStaleModulesAsync(tenantId, entitled, actor, ct, failures, PutawayPickingPackingEntitlementGrantProfile.AppliesTo);
+
+        if (failures.Count == 1)
+        {
+            throw failures[0];
+        }
+
+        if (failures.Count > 1)
+        {
+            throw new AggregateException("One or more entitlement module reconciliations failed.", failures);
+        }
     }
 
     public async Task SyncTenantModulesWithKeysAsync(
@@ -529,7 +616,8 @@ public sealed class EntitlementPermissionSyncService : IEntitlementPermissionSyn
         IReadOnlySet<string> entitled,
         string actor,
         CancellationToken ct,
-        ICollection<Exception>? failures = null)
+        ICollection<Exception>? failures = null,
+        Func<string, bool>? retainFailure = null)
     {
         foreach (var roleName in ReconciliationRoleNames)
         {
@@ -561,9 +649,12 @@ public sealed class EntitlementPermissionSyncService : IEntitlementPermissionSyn
                 {
                     _logger.LogError(ex,
                         "entitlement.sync.revoke_failed TenantId={TenantId} ModuleCode={ModuleCode}", tenantId, stale);
-                    failures?.Add(new InvalidOperationException(
-                        $"Entitlement revoke reconciliation failed for module '{stale}'.",
-                        ex));
+                    if (retainFailure?.Invoke(stale) ?? true)
+                    {
+                        failures?.Add(new InvalidOperationException(
+                            $"Entitlement revoke reconciliation failed for module '{stale}'.",
+                            ex));
+                    }
                 }
             }
         }
@@ -574,7 +665,9 @@ public sealed class EntitlementPermissionSyncService : IEntitlementPermissionSyn
         {
             DefaultRolePermissionTemplate.AdminRole => modulePermissions,
             DefaultRolePermissionTemplate.ViewerRole => modulePermissions
-                .Where(p => string.Equals(p.Action, DefaultRolePermissionTemplate.ReadAction, StringComparison.OrdinalIgnoreCase))
+                .Where(p => string.Equals(p.Action, DefaultRolePermissionTemplate.ReadAction, StringComparison.OrdinalIgnoreCase)
+                            // MOD-0018-FU31 (F-5 (i)): never auto-granted to the Viewer, whatever module declares it.
+                            && !DefaultRolePermissionTemplate.ViewerAutoGrantExcludedPermissions.Contains(p.Key))
                 .ToList(),
             _ => Array.Empty<Permission>()
         };
@@ -671,6 +764,8 @@ public sealed class EntitlementPermissionSyncService : IEntitlementPermissionSyn
                     .Concat(includeProductAbbreviation
                         ? [abbreviationPermissions[ProductAbbreviationEntitlementGrantProfile.Read]]
                         : Array.Empty<Permission>())
+                    // MOD-0018-FU31 (F-5 (i)): the Viewer plan of every special profile excludes it too.
+                    .Where(permission => !DefaultRolePermissionTemplate.ViewerAutoGrantExcludedPermissions.Contains(permission.Key))
                     .ToList(),
                 _ => Array.Empty<Permission>()
             };
@@ -921,7 +1016,594 @@ public sealed class EntitlementPermissionSyncService : IEntitlementPermissionSyn
 
     private static bool IsCompositeSpecialModule(string? moduleCode)
         => string.Equals(
-            ModulePermissionResolver.NormalizeModuleCode(moduleCode),
-            ProductLegalEntityScopeEntitlementGrantProfile.ModuleCode,
-            StringComparison.OrdinalIgnoreCase);
+               ModulePermissionResolver.NormalizeModuleCode(moduleCode),
+               ProductLegalEntityScopeEntitlementGrantProfile.ModuleCode,
+               StringComparison.OrdinalIgnoreCase)
+           || PutawayPickingPackingEntitlementGrantProfile.AppliesTo(moduleCode);
+
+    // ────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+    // MOD-0018-FU31 — the PUTAWAY-PICKING-PACKING depot path (pack Runtime Constraints; design record 01 K-A…K-D).
+    // Every change of this path is recorded in the local authAuditLogs with a deterministic id (certain) and forwarded to
+    // Platform (best effort): a removal is recorded BEFORE it happens, an insert or a role creation right AFTER it and, if
+    // that record was lost, by the completion pass at the end of every run. A row's ids carry its lifetime (Id, AssignedAt).
+    // ────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+    private Task WarehouseHookAsync(WarehouseSyncPoint point, Guid subject)
+        => WarehouseTestHook?.Invoke(point, subject) ?? Task.CompletedTask;
+
+    /// <summary>Step 2 — the safe narrowing step: the Viewer's Module (putaway-picking-packing) personal-data read goes,
+    /// recorded first. Only narrows: no insert, Manual and System rows untouched.</summary>
+    private async Task NarrowViewerPersonalDataReadAsync(
+        Guid tenantId, string code, IReadOnlyList<Permission> catalog, CancellationToken ct)
+    {
+        var personalDataIds = catalog
+            .Where(permission => string.Equals(permission.Key, PutawayPickingPackingEntitlementGrantProfile.PersonalDataReadKey, StringComparison.Ordinal))
+            .Select(permission => permission.Id)
+            .ToHashSet();
+        if (personalDataIds.Count == 0)
+        {
+            return;
+        }
+
+        var viewer = await _roles.GetByNameAndTenantAsync(DefaultRolePermissionTemplate.ViewerRole, tenantId, ct);
+        if (viewer is null)
+        {
+            return;
+        }
+
+        var grants = await _rolePermissions.GetByRoleAsync(viewer.Id, tenantId, ct);
+        foreach (var grant in grants.Where(grant => IsSourceGrant(grant, code) && personalDataIds.Contains(grant.PermissionId)))
+        {
+            await RevokeWithAuditAsync(tenantId, viewer, grant, PutawayPickingPackingEntitlementGrantProfile.PersonalDataReadKey, code, ct);
+        }
+    }
+
+    /// <summary>Steps 3–7 after the narrowing: K-3 and catalog definitions, Admin / Viewer plan (independent of any name
+    /// conflict), then the dedicated roles (a same-named NON-system role is skipped and recorded, never adopted).</summary>
+    private async Task ReconcileWarehouseProfileAsync(
+        Guid tenantId,
+        string code,
+        IReadOnlyList<Permission> modulePermissions,
+        IReadOnlyList<Permission> globalCatalog,
+        string actor,
+        CancellationToken ct)
+    {
+        var declared = modulePermissions.Select(permission => permission.Key).ToList();
+        PutawayPickingPackingEntitlementGrantProfile.ValidateDeclaredPermissionSet(declared);
+        PutawayPickingPackingEntitlementGrantProfile.ValidatePermissionDefinitions(modulePermissions);
+
+        var byKey = modulePermissions
+            .GroupBy(permission => permission.Key, StringComparer.Ordinal)
+            .ToDictionary(group => group.Key, group => group.First(), StringComparer.Ordinal);
+        var keyOf = KeyIndex(globalCatalog);
+
+        // Step 5 — Admin / Viewer, before and independent of the dedicated-role resolution.
+        foreach (var roleName in TargetRoleNames)
+        {
+            var role = await _roles.GetByNameAndTenantAsync(roleName, tenantId, ct);
+            if (role is null)
+            {
+                continue;
+            }
+
+            var keys = roleName == DefaultRolePermissionTemplate.AdminRole
+                ? PutawayPickingPackingEntitlementGrantProfile.AdminKeys(declared)
+                : PutawayPickingPackingEntitlementGrantProfile.ViewerKeys(declared);
+            await ApplyWarehousePlanAsync(tenantId, code, role, keys.Select(key => byKey[key]).ToList(), keyOf, actor, ct);
+        }
+
+        // Steps 6–7 — the dedicated roles: template ∩ declaration.
+        foreach (var (role, template) in await ResolveWarehouseRolesAsync(tenantId, code, createMissing: true, ct))
+        {
+            var keys = PutawayPickingPackingEntitlementGrantProfile.RoleKeys(template, declared);
+            await ApplyWarehousePlanAsync(tenantId, code, role, keys.Select(key => byKey[key]).ToList(), keyOf, actor, ct);
+        }
+
+        await CompleteWarehouseAuditAsync(tenantId, code, ct);
+    }
+
+    /// <summary>The entitlement went: Admin and Viewer first, then the dedicated SYSTEM roles, collected without creating
+    /// anything and without throwing on a same-named custom role (which is left alone and not recorded).</summary>
+    private async Task RevokeWarehouseModuleAsync(Guid tenantId, string code, CancellationToken ct)
+    {
+        var keyOf = KeyIndex((await _permissions.GetAllAsync(ct)).ToList());
+        var roles = new List<Role>();
+        foreach (var roleName in TargetRoleNames)
+        {
+            var role = await _roles.GetByNameAndTenantAsync(roleName, tenantId, ct);
+            if (role is not null)
+            {
+                roles.Add(role);
+            }
+        }
+
+        foreach (var role in roles)
+        {
+            await RevokeSourceGrantsAsync(tenantId, code, role, keyOf, ct);
+        }
+
+        foreach (var (role, _) in await ResolveWarehouseRolesAsync(tenantId, code, createMissing: false, ct))
+        {
+            await RevokeSourceGrantsAsync(tenantId, code, role, keyOf, ct);
+        }
+
+        await CompleteWarehouseAuditAsync(tenantId, code, ct);
+    }
+
+    private async Task RevokeSourceGrantsAsync(
+        Guid tenantId, string code, Role role, IReadOnlyDictionary<Guid, string> keyOf, CancellationToken ct)
+    {
+        var existing = await _rolePermissions.GetByRoleAsync(role.Id, tenantId, ct);
+        foreach (var grant in existing.Where(grant => IsSourceGrant(grant, code)))
+        {
+            await RevokeWithAuditAsync(tenantId, role, grant, keyOf.GetValueOrDefault(grant.PermissionId), code, ct);
+        }
+    }
+
+    /// <summary>The dedicated depot roles of the tenant, by the depot templates ONLY (product templates are not looked at).
+    /// <c>Role.IsSystem</c> decides: a same-named NON-system role is skipped — nothing is written to it — and, on the grant
+    /// path, recorded once as <c>role_provisioning_skipped</c>. Never throws on a name conflict.</summary>
+    private async Task<IReadOnlyList<(Role Role, PutawayPickingPackingRoleGrantTemplate Template)>> ResolveWarehouseRolesAsync(
+        Guid tenantId, string code, bool createMissing, CancellationToken ct)
+    {
+        var resolved = new List<(Role, PutawayPickingPackingRoleGrantTemplate)>();
+        foreach (var template in PutawayPickingPackingEntitlementGrantProfile.DedicatedRoles)
+        {
+            var role = await _roles.GetByNameAndTenantAsync(template.RoleName, tenantId, ct);
+            if (role is null)
+            {
+                if (!createMissing)
+                {
+                    continue;
+                }
+
+                var provisioning = await _roles.CreateSystemRoleIfMissingAsync(
+                    template.RoleName, template.DisplayName, template.Description, tenantId, ct);
+                role = provisioning.Role;
+                if (role.IsSystem && provisioning.Created)
+                {
+                    await RecordRoleCreatedAsync(tenantId, code, role, recordedLate: false, ct);
+                }
+            }
+
+            if (!role.IsSystem)
+            {
+                if (createMissing)
+                {
+                    await RecordSkippedAsync(tenantId, code, role, ct);
+                }
+
+                continue;
+            }
+
+            resolved.Add((role, template));
+        }
+
+        return resolved;
+    }
+
+    /// <summary>One role's plan: this source's surplus rows go (recorded first), the missing desired rows are inserted
+    /// (recorded right after). A row the role already holds from any source is left as it is.</summary>
+    private async Task ApplyWarehousePlanAsync(
+        Guid tenantId,
+        string code,
+        Role role,
+        IReadOnlyList<Permission> desired,
+        IReadOnlyDictionary<Guid, string> keyOf,
+        string actor,
+        CancellationToken ct)
+    {
+        var existing = await _rolePermissions.GetByRoleAsync(role.Id, tenantId, ct);
+        await WarehouseHookAsync(WarehouseSyncPoint.PlanRead, role.Id);
+        var desiredIds = desired.Select(permission => permission.Id).ToHashSet();
+
+        foreach (var stale in existing.Where(grant => IsSourceGrant(grant, code) && !desiredIds.Contains(grant.PermissionId)).ToList())
+        {
+            await RevokeWithAuditAsync(tenantId, role, stale, keyOf.GetValueOrDefault(stale.PermissionId), code, ct);
+        }
+
+        var inserted = new HashSet<Guid>();
+        foreach (var permission in desired)
+        {
+            if (existing.Any(grant => grant.PermissionId == permission.Id))
+            {
+                continue;
+            }
+
+            try
+            {
+                await _rolePermissions.AssignAsync(
+                    RolePermission.ModuleGrant(role.Id, permission.Id, tenantId, actor, code),
+                    ct);
+                inserted.Add(permission.Id);
+            }
+            catch (DuplicateRolePermissionException)
+            {
+                // A concurrent run inserted it first (unique (role, permission, tenant) index): already there.
+            }
+        }
+
+        if (inserted.Count == 0)
+        {
+            return;
+        }
+
+        await WarehouseHookAsync(WarehouseSyncPoint.GrantInserted, role.Id);
+
+        // The record is derived from the row as stored (a revived soft-deleted row keeps its old id).
+        var stored = await _rolePermissions.GetByRoleAsync(role.Id, tenantId, ct);
+        foreach (var grant in stored.Where(grant => IsSourceGrant(grant, code) && inserted.Contains(grant.PermissionId)))
+        {
+            await RecordGrantedAsync(tenantId, code, role, grant, keyOf.GetValueOrDefault(grant.PermissionId), recordedLate: false, ct);
+        }
+    }
+
+    /// <summary>
+    /// Design record 01, K-B — every removal of a depot row: (1) the missing "granted" record (late), (2) the "revoked"
+    /// record of the lowest generation k that is absent or not withdrawn, (3) the hard delete, (4) a quick check that the
+    /// record was not withdrawn meanwhile, (5) when nothing was deleted, F-3: a "not applied" row only for a record THIS call
+    /// wrote and only when the permission left the catalog. A local write failure in (1) or (2) stops before the delete.
+    /// </summary>
+    private async Task RevokeWithAuditAsync(
+        Guid tenantId, Role role, RolePermission grant, string? permissionKey, string code, CancellationToken ct)
+    {
+        await RecordGrantedAsync(tenantId, code, role, grant, permissionKey, recordedLate: true, ct);
+
+        var generation = await SelectRevocationGenerationAsync(tenantId, grant, ct);
+        var revokedId = PutawayPickingPackingAuditIds.Revoked(grant.Id, grant.AssignedAt, generation);
+        var ownRow = await _roleAudit.RecordOnceAsync(
+            revokedId,
+            RoleAuditEvents.PermissionRevoked,
+            tenantId,
+            role.Id,
+            GrantMetadata(role, grant, permissionKey, code, recordedLate: false, generation),
+            ct);
+        await WarehouseHookAsync(WarehouseSyncPoint.RevocationRecorded, grant.Id);
+
+        if (await _rolePermissions.TryRemoveByIdAsync(grant.Id, tenantId, ct))
+        {
+            await WarehouseHookAsync(WarehouseSyncPoint.GrantRemoved, grant.Id);
+            if (await _authAudit.ExistsAsync(PutawayPickingPackingAuditIds.NotApplied(revokedId), tenantId, ct))
+            {
+                await _roleAudit.RecordOnceAsync(
+                    PutawayPickingPackingAuditIds.Revoked(grant.Id, grant.AssignedAt, generation + 1),
+                    RoleAuditEvents.PermissionRevoked,
+                    tenantId,
+                    role.Id,
+                    GrantMetadata(role, grant, permissionKey, code, recordedLate: true, generation + 1),
+                    ct);
+            }
+
+            return;
+        }
+
+        // Nothing deleted: the row was already gone. Another depot run that deleted it holds a true record — no withdrawal.
+        // Only the catalog removal (it deletes every grant row of the permission and records permission_catalog_removed,
+        // not role_permission_revoked) leaves THIS call's record without its change.
+        if (ownRow && await IsPermissionRemovedFromCatalogAsync(grant.PermissionId, ct))
+        {
+            await WriteNotAppliedAsync(tenantId, role, grant, permissionKey, revokedId, generation, recordedLate: false, ct);
+        }
+    }
+
+    private async Task<int> SelectRevocationGenerationAsync(Guid tenantId, RolePermission grant, CancellationToken ct)
+    {
+        for (var generation = 0; generation < MaxRevocationGenerations; generation++)
+        {
+            var revokedId = PutawayPickingPackingAuditIds.Revoked(grant.Id, grant.AssignedAt, generation);
+            if (!await _authAudit.ExistsAsync(revokedId, tenantId, ct)
+                || !await _authAudit.ExistsAsync(PutawayPickingPackingAuditIds.NotApplied(revokedId), tenantId, ct))
+            {
+                return generation;
+            }
+        }
+
+        throw new InvalidOperationException("Depot revocation generations exhausted for one grant lifetime.");
+    }
+
+    private async Task<int> LatestRevocationGenerationAsync(Guid tenantId, RolePermission grant, CancellationToken ct)
+    {
+        var generation = 0;
+        while (generation < MaxRevocationGenerations
+               && await _authAudit.ExistsAsync(PutawayPickingPackingAuditIds.Revoked(grant.Id, grant.AssignedAt, generation), tenantId, ct))
+        {
+            generation++;
+        }
+
+        return generation - 1;
+    }
+
+    private const int MaxRevocationGenerations = 1024;
+
+    /// <summary>
+    /// End of every depot run, in this fixed order: the completion pass + K-C over the live depot rows of the target roles
+    /// (a missing "granted" / "role_created" record is written late; a live row's latest not-withdrawn "revoked" record of
+    /// THIS lifetime is withdrawn), then K-D (a withdrawn "revoked" record whose row's lifetime ended is repaired by the
+    /// next generation, unless the permission left the catalog).
+    /// </summary>
+    private async Task CompleteWarehouseAuditAsync(Guid tenantId, string code, CancellationToken ct)
+    {
+        var catalog = (await _permissions.GetAllAsync(ct)).ToList();
+        var keyOf = KeyIndex(catalog);
+        var roles = new List<Role>();
+        foreach (var roleName in TargetRoleNames)
+        {
+            var role = await _roles.GetByNameAndTenantAsync(roleName, tenantId, ct);
+            if (role is not null)
+            {
+                roles.Add(role);
+            }
+        }
+
+        foreach (var (role, _) in await ResolveWarehouseRolesAsync(tenantId, code, createMissing: false, ct))
+        {
+            await RecordRoleCreatedAsync(tenantId, code, role, recordedLate: true, ct);
+            roles.Add(role);
+        }
+
+        foreach (var role in roles)
+        {
+            var grants = await _rolePermissions.GetByRoleAsync(role.Id, tenantId, ct);
+            foreach (var grant in grants.Where(grant => IsSourceGrant(grant, code)))
+            {
+                var permissionKey = keyOf.GetValueOrDefault(grant.PermissionId);
+                await RecordGrantedAsync(tenantId, code, role, grant, permissionKey, recordedLate: true, ct);
+
+                var latest = await LatestRevocationGenerationAsync(tenantId, grant, ct);
+                if (latest < 0)
+                {
+                    continue;
+                }
+
+                var revokedId = PutawayPickingPackingAuditIds.Revoked(grant.Id, grant.AssignedAt, latest);
+                if (!await _authAudit.ExistsAsync(PutawayPickingPackingAuditIds.NotApplied(revokedId), tenantId, ct))
+                {
+                    await WriteNotAppliedAsync(tenantId, role, grant, permissionKey, revokedId, latest, recordedLate: true, ct);
+                }
+            }
+        }
+
+        await RepairWithdrawnRevocationsAsync(tenantId, ct);
+    }
+
+    /// <summary>Design record 01, K-D — repair from the audit log, not from the rows (a hard-deleted row is in no plan).</summary>
+    private async Task RepairWithdrawnRevocationsAsync(Guid tenantId, CancellationToken ct)
+    {
+        var withdrawals = await _authAudit.ListByEventAsync(PutawayPickingPackingAuditIds.NotAppliedEventName, tenantId, ct);
+        foreach (var withdrawal in withdrawals)
+        {
+            if (!TryReadWithdrawal(withdrawal.Metadata, out var body))
+            {
+                continue; // not a depot row (Q358 / G7 write the same event name with their own source)
+            }
+
+            if (body.Withdraws != PutawayPickingPackingAuditIds.Revoked(body.GrantId, body.AssignedAt, body.Generation))
+            {
+                continue;
+            }
+
+            var nextId = PutawayPickingPackingAuditIds.Revoked(body.GrantId, body.AssignedAt, body.Generation + 1);
+            if (await _authAudit.ExistsAsync(nextId, tenantId, ct))
+            {
+                continue;
+            }
+
+            var live = (await _rolePermissions.GetByRoleAsync(body.RoleId, tenantId, ct))
+                .FirstOrDefault(grant => grant.Id == body.GrantId);
+            var lifetimeEnded = live is null
+                || PutawayPickingPackingAuditIds.Lifetime(live.AssignedAt) != PutawayPickingPackingAuditIds.Lifetime(body.AssignedAt);
+            if (!lifetimeEnded || await IsPermissionRemovedFromCatalogAsync(body.PermissionId, ct))
+            {
+                continue;
+            }
+
+            await _roleAudit.RecordOnceAsync(
+                nextId,
+                RoleAuditEvents.PermissionRevoked,
+                tenantId,
+                body.RoleId,
+                new Dictionary<string, object?>(StringComparer.Ordinal)
+                {
+                    ["roleName"] = body.RoleName,
+                    ["permissionId"] = body.PermissionId,
+                    ["permissionKey"] = body.PermissionKey,
+                    ["grantId"] = body.GrantId,
+                    ["assignedAt"] = PutawayPickingPackingAuditIds.LifetimeText(body.AssignedAt),
+                    ["grantSource"] = GrantSource.Module.ToString(),
+                    ["sourceModuleCode"] = body.SourceModuleCode,
+                    ["generation"] = body.Generation + 1,
+                    ["trigger"] = SyncTrigger,
+                    ["source"] = PutawayPickingPackingAuditIds.Source,
+                    ["recordedLate"] = true,
+                    ["occurredAt"] = null,
+                    ["recordedAt"] = DateTimeOffset.UtcNow.ToString("O"),
+                    ["actor"] = SystemActor
+                },
+                ct);
+        }
+    }
+
+    private async Task<bool> IsPermissionRemovedFromCatalogAsync(Guid permissionId, CancellationToken ct)
+    {
+        var permission = await _permissions.GetByIdAsync(permissionId, ct);
+        return permission is null || permission.IsDeleted;
+    }
+
+    private Task<bool> RecordGrantedAsync(
+        Guid tenantId, string code, Role role, RolePermission grant, string? permissionKey, bool recordedLate, CancellationToken ct)
+        => _roleAudit.RecordOnceAsync(
+            PutawayPickingPackingAuditIds.Granted(grant.Id, grant.AssignedAt),
+            RoleAuditEvents.PermissionGranted,
+            tenantId,
+            role.Id,
+            GrantMetadata(role, grant, permissionKey, code, recordedLate, generation: null),
+            ct);
+
+    private Task<bool> RecordRoleCreatedAsync(Guid tenantId, string code, Role role, bool recordedLate, CancellationToken ct)
+        => _roleAudit.RecordOnceAsync(
+            PutawayPickingPackingAuditIds.RoleCreated(role.Id),
+            RoleAuditEvents.Created,
+            tenantId,
+            role.Id,
+            new Dictionary<string, object?>(StringComparer.Ordinal)
+            {
+                ["roleName"] = role.Name,
+                ["displayName"] = role.DisplayName,
+                ["isSystem"] = true,
+                ["sourceModuleCode"] = code,
+                ["trigger"] = SyncTrigger,
+                ["source"] = PutawayPickingPackingAuditIds.Source,
+                ["recordedLate"] = recordedLate,
+                ["occurredAt"] = recordedLate ? null : DateTimeOffset.UtcNow.ToString("O"),
+                ["recordedAt"] = DateTimeOffset.UtcNow.ToString("O"),
+                ["actor"] = SystemActor
+            },
+            ct);
+
+    private Task<bool> RecordSkippedAsync(Guid tenantId, string code, Role customRole, CancellationToken ct)
+        => _roleAudit.RecordOnceAsync(
+            PutawayPickingPackingAuditIds.Skipped(tenantId, customRole.Name, customRole.Id),
+            RoleAuditEvents.ProvisioningSkipped,
+            tenantId,
+            customRole.Id,
+            new Dictionary<string, object?>(StringComparer.Ordinal)
+            {
+                ["roleName"] = customRole.Name,
+                ["reason"] = PutawayPickingPackingAuditIds.SkipReason,
+                ["sourceModuleCode"] = code,
+                ["trigger"] = SyncTrigger
+            },
+            ct);
+
+    private Task<bool> WriteNotAppliedAsync(
+        Guid tenantId,
+        Role role,
+        RolePermission grant,
+        string? permissionKey,
+        Guid revokedId,
+        int generation,
+        bool recordedLate,
+        CancellationToken ct)
+        // Local only (F-3): straight to authAuditLogs through WriteOnceAsync — not through the role recorder, not in
+        // RoleAuditEvents.Operations, so it is never forwarded to Platform.
+        => _authAudit.WriteOnceAsync(
+            PutawayPickingPackingAuditIds.NotApplied(revokedId),
+            PutawayPickingPackingAuditIds.NotAppliedEventName,
+            null,
+            tenantId,
+            JsonSerializer.Serialize(new Dictionary<string, object?>(StringComparer.Ordinal)
+            {
+                ["roleId"] = role.Id,
+                ["roleName"] = role.Name,
+                ["permissionId"] = grant.PermissionId,
+                ["permissionKey"] = permissionKey,
+                ["grantId"] = grant.Id,
+                ["assignedAt"] = PutawayPickingPackingAuditIds.LifetimeText(grant.AssignedAt),
+                ["sourceModuleCode"] = grant.SourceModuleCode,
+                ["generation"] = generation,
+                ["withdraws"] = revokedId,
+                ["source"] = PutawayPickingPackingAuditIds.Source,
+                ["recordedLate"] = recordedLate,
+                ["actor"] = SystemActor,
+                ["actorId"] = null
+            }),
+            ct);
+
+    private static Dictionary<string, object?> GrantMetadata(
+        Role role, RolePermission grant, string? permissionKey, string code, bool recordedLate, int? generation)
+    {
+        var metadata = new Dictionary<string, object?>(StringComparer.Ordinal)
+        {
+            ["roleName"] = role.Name,
+            ["permissionId"] = grant.PermissionId,
+            ["permissionKey"] = permissionKey,
+            ["grantId"] = grant.Id,
+            ["assignedAt"] = PutawayPickingPackingAuditIds.LifetimeText(grant.AssignedAt),
+            ["grantSource"] = GrantSource.Module.ToString(),
+            ["sourceModuleCode"] = code,
+            ["trigger"] = SyncTrigger,
+            ["source"] = PutawayPickingPackingAuditIds.Source,
+            // F-4: a late record carries its own record time; the change time is unknown, so occurredAt is null.
+            ["recordedLate"] = recordedLate,
+            ["occurredAt"] = recordedLate ? null : DateTimeOffset.UtcNow.ToString("O"),
+            ["recordedAt"] = DateTimeOffset.UtcNow.ToString("O"),
+            ["actor"] = SystemActor
+        };
+        if (generation is { } value)
+        {
+            metadata["generation"] = value;
+        }
+
+        return metadata;
+    }
+
+    private static bool IsSourceGrant(RolePermission grant, string code)
+        => grant.GrantSource == GrantSource.Module
+           && string.Equals(grant.SourceModuleCode, code, StringComparison.OrdinalIgnoreCase);
+
+    private static IReadOnlyDictionary<Guid, string> KeyIndex(IEnumerable<Permission> catalog)
+        => catalog.GroupBy(permission => permission.Id).ToDictionary(group => group.Key, group => group.First().Key);
+
+    private sealed record WithdrawalBody(
+        Guid RoleId,
+        string? RoleName,
+        Guid PermissionId,
+        string? PermissionKey,
+        Guid GrantId,
+        DateTime AssignedAt,
+        string? SourceModuleCode,
+        int Generation,
+        Guid Withdraws);
+
+    private static bool TryReadWithdrawal(string metadata, out WithdrawalBody body)
+    {
+        body = null!;
+        try
+        {
+            using var document = JsonDocument.Parse(metadata);
+            var root = document.RootElement;
+            if (root.ValueKind != JsonValueKind.Object
+                || !root.TryGetProperty("source", out var source)
+                || source.ValueKind != JsonValueKind.String
+                || source.GetString() != PutawayPickingPackingAuditIds.Source)
+            {
+                return false;
+            }
+
+            body = new WithdrawalBody(
+                root.GetProperty("roleId").GetGuid(),
+                root.TryGetProperty("roleName", out var roleName) ? roleName.GetString() : null,
+                root.GetProperty("permissionId").GetGuid(),
+                root.TryGetProperty("permissionKey", out var key) && key.ValueKind == JsonValueKind.String ? key.GetString() : null,
+                root.GetProperty("grantId").GetGuid(),
+                DateTime.Parse(root.GetProperty("assignedAt").GetString()!, null, System.Globalization.DateTimeStyles.RoundtripKind),
+                root.TryGetProperty("sourceModuleCode", out var module) && module.ValueKind == JsonValueKind.String ? module.GetString() : null,
+                root.GetProperty("generation").GetInt32(),
+                root.GetProperty("withdraws").GetGuid());
+            return true;
+        }
+        catch (Exception ex) when (ex is JsonException or FormatException or InvalidOperationException or KeyNotFoundException)
+        {
+            return false;
+        }
+    }
+}
+
+/// <summary>MOD-0018-FU31 — the fixed points of the depot path at which <see cref="EntitlementPermissionSyncService.WarehouseTestHook"/> is called.</summary>
+public enum WarehouseSyncPoint
+{
+    /// <summary>The catalog was read; nothing narrowed, resolved or validated yet (subject: tenant).</summary>
+    CatalogRead,
+
+    /// <summary>A role's current grants were read for its plan (subject: role).</summary>
+    PlanRead,
+
+    /// <summary>Rows were inserted into a role; their "granted" records are not written yet (subject: role).</summary>
+    GrantInserted,
+
+    /// <summary>A removal's "revoked" record is written; the row is not deleted yet (subject: grant).</summary>
+    RevocationRecorded,
+
+    /// <summary>The row is deleted; the quick check has not run yet (subject: grant).</summary>
+    GrantRemoved
 }

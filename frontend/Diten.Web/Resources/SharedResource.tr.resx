@@ -568,6 +568,12 @@
   <data name="RoleName_Admin" xml:space="preserve"><value>Yönetici</value></data>
   <data name="RoleName_Viewer" xml:space="preserve"><value>İzleyici</value></data>
   <data name="RoleName_ReadOnly" xml:space="preserve"><value>Salt Okunur</value></data>
+  <data name="RoleName_WarehouseSupervisor" xml:space="preserve"><value>Depo Sorumlusu</value></data>
+  <data name="RoleName_ShippingPlanner" xml:space="preserve"><value>Sevkiyat Planlayıcısı</value></data>
+  <data name="RoleName_WarehouseOperator" xml:space="preserve"><value>Depo Operatörü</value></data>
+  <data name="RoleDescription_WarehouseSupervisor" xml:space="preserve"><value>Bütün depo görevlerini, lokasyon rollerini, outbound sevkiyatları ve kolileri yönetir; bütünlük hatalarını uzlaştırır.</value></data>
+  <data name="RoleDescription_ShippingPlanner" xml:space="preserve"><value>Outbound sevkiyatları planlar ve sevke hazırlar, kolileri okur; alıcı adresini görür.</value></data>
+  <data name="RoleDescription_WarehouseOperator" xml:space="preserve"><value>Yerleştirme ve toplama görevlerini onaylar, koli hazırlar; alıcı adresini görmez.</value></data>
   <data name="WorkCenterNextMenu" xml:space="preserve">
     <value>Görev Merkezi (Yeni)</value>
   </data>
