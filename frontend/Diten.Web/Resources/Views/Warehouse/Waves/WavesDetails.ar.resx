@@ -1,0 +1,188 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, ...</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, ...</value></resheader>
+  <data name="Actions" xml:space="preserve"><value>الإجراءات</value></data>
+  <data name="ActorSystem" xml:space="preserve"><value>النظام</value></data>
+  <data name="BackToList" xml:space="preserve"><value>العودة إلى لوحة الموجات</value></data>
+  <data name="CancelLead" xml:space="preserve"><value>تُحفظ الموجة المسودة كملغاة وتعود طلباتها مؤهلة. لا يُحذف شيء.</value></data>
+  <data name="CancelTitle" xml:space="preserve"><value>إلغاء الموجة {0}</value></data>
+  <data name="ColAisle" xml:space="preserve"><value>الممر</value></data>
+  <data name="ColBin" xml:space="preserve"><value>الرف / المنطقة</value></data>
+  <data name="ColLines" xml:space="preserve"><value>السطور / الالتقاطات</value></data>
+  <data name="ColMembership" xml:space="preserve"><value>حالته في الموجة</value></data>
+  <data name="ColOrder" xml:space="preserve"><value>الطلب</value></data>
+  <data name="ColOrders" xml:space="preserve"><value>الطلبات</value></data>
+  <data name="ColPack" xml:space="preserve"><value>التعبئة</value></data>
+  <data name="ColPick" xml:space="preserve"><value>الالتقاط</value></data>
+  <data name="ColPicker" xml:space="preserve"><value>عامل الالتقاط</value></data>
+  <data name="ColPlannedTasks" xml:space="preserve"><value>الالتقاطات المخططة</value></data>
+  <data name="ColQuantity" xml:space="preserve"><value>الملتقط / المخطط</value></data>
+  <data name="ColSequence" xml:space="preserve"><value>الترتيب</value></data>
+  <data name="ColShip" xml:space="preserve"><value>الشحن</value></data>
+  <data name="ColTask" xml:space="preserve"><value>المهمة</value></data>
+  <data name="ColTaskCount" xml:space="preserve"><value>عدد المهام</value></data>
+  <data name="ColTaskStatus" xml:space="preserve"><value>حالة المهمة</value></data>
+  <data name="ColZone" xml:space="preserve"><value>المنطقة</value></data>
+  <data name="CompanyLabel" xml:space="preserve"><value>الشركة</value></data>
+  <data name="CompanyPlaceholder" xml:space="preserve"><value>اختر شركة</value></data>
+  <data name="CompanySelectHint" xml:space="preserve"><value>اختر الشركة التي تعمل في مستودعها.</value></data>
+  <data name="CompanyUnavailable" xml:space="preserve"><value>تعذرت قراءة قائمة الشركات.</value></data>
+  <data name="Cutoff" xml:space="preserve"><value>وقت الإغلاق</value></data>
+  <data name="Cutoff.Left" xml:space="preserve"><value>بقي {0} س و{1} د على الإغلاق</value></data>
+  <data name="Cutoff.Passed" xml:space="preserve"><value>انقضى وقت الإغلاق منذ {0} س و{1} د</value></data>
+  <data name="Cutoff.WarehouseClock" xml:space="preserve"><value>بتوقيت المستودع ({0})</value></data>
+  <data name="Cutoff.YourTime" xml:space="preserve"><value>بتوقيتك: {0}</value></data>
+  <data name="EmptyEvents" xml:space="preserve"><value>لا توجد أحداث بعد.</value></data>
+  <data name="EmptyLoad" xml:space="preserve"><value>لا يوجد التقاط مخطط لعدّه بعد.</value></data>
+  <data name="EmptyOrders" xml:space="preserve"><value>لا توجد طلبات في هذه الموجة بعد.</value></data>
+  <data name="EmptyPickers" xml:space="preserve"><value>لم تُسند أي مهمة إلى عامل التقاط بعد.</value></data>
+  <data name="EmptyRows" xml:space="preserve"><value>لا يوجد ما يُعرض</value></data>
+  <data name="EmptyTasks" xml:space="preserve"><value>تُفتح مهام الالتقاط عند إطلاق الموجة.</value></data>
+  <data name="FieldNote" xml:space="preserve"><value>ملاحظة</value></data>
+  <data name="FieldReason" xml:space="preserve"><value>السبب</value></data>
+  <data name="FieldResponsible" xml:space="preserve"><value>المسؤول</value></data>
+  <data name="FieldShipTo" xml:space="preserve"><value>مرشّح وجهة الشحن</value></data>
+  <data name="FieldType" xml:space="preserve"><value>نوع الموجة</value></data>
+  <data name="FieldWarehouse" xml:space="preserve"><value>المستودع</value></data>
+  <data name="FilterWarehouse" xml:space="preserve"><value>المستودع</value></data>
+  <data name="LinesTasksValue" xml:space="preserve"><value>{0} / {1}</value></data>
+  <data name="Load.Pickers" xml:space="preserve"><value>حسب عامل الالتقاط</value></data>
+  <data name="Load.Zones" xml:space="preserve"><value>حسب المنطقة والممر</value></data>
+  <data name="Loading" xml:space="preserve"><value>جارٍ التحميل…</value></data>
+  <data name="NameUnknown" xml:space="preserve"><value>تعذرت قراءة الاسم</value></data>
+  <data name="NoResults" xml:space="preserve"><value>لا توجد نتائج</value></data>
+  <data name="OpenPickTasks" xml:space="preserve"><value>فتح في مهام الالتقاط</value></data>
+  <data name="PageDescription" xml:space="preserve"><value>اجمع طلبات الإخراج المؤهلة في موجات بحسب وقت الإغلاق، ثم أطلقها وتابع الالتقاط.</value></data>
+  <data name="PercentValue" xml:space="preserve"><value>{0}٪</value></data>
+  <data name="Progress" xml:space="preserve"><value>التقدّم</value></data>
+  <data name="Progress.Pack" xml:space="preserve"><value>التعبئة</value></data>
+  <data name="Progress.Pick" xml:space="preserve"><value>الالتقاط</value></data>
+  <data name="Progress.Ship" xml:space="preserve"><value>الشحن</value></data>
+  <data name="ProgressSource" xml:space="preserve"><value>يُقرأ التقدّم من مهام الالتقاط وشحنات الإخراج عند تحميل الصفحة؛ لا يُخزَّن شيء.</value></data>
+  <data name="QuantityValue" xml:space="preserve"><value>{0} / {1} {2}</value></data>
+  <data name="QuickView" xml:space="preserve"><value>عرض سريع</value></data>
+  <data name="ReadonlyCancelled" xml:space="preserve"><value>أُلغيت هذه الموجة. السبب: {0}</value></data>
+  <data name="ReadonlyCompleted" xml:space="preserve"><value>انتهت هذه الموجة؛ لا يمكن تعديلها بعد الآن.</value></data>
+  <data name="ReadonlyReleasing" xml:space="preserve"><value>يجري إطلاق الموجة. حدّث الصفحة بعد قليل.</value></data>
+  <data name="ReadyToShipValue" xml:space="preserve"><value>{0} جاهزة للشحن</value></data>
+  <data name="ReasonHint" xml:space="preserve"><value>من 10 إلى 500 حرف. يُحفظ السبب في سجل الموجة.</value></data>
+  <data name="RecallLead" xml:space="preserve"><value>الطلبات التي لم يبدأ التقاطها تخرج من الموجة وتُلغى مهامها المفتوحة. الطلبات التي بدأت تبقى في الموجة.</value></data>
+  <data name="RecallResult" xml:space="preserve"><value>سُحب {0} طلبًا، و{1} كانت قد بدأت، وتعذر سحب {2}.</value></data>
+  <data name="RecallTitle" xml:space="preserve"><value>سحب المهام المتبقية للموجة {0}</value></data>
+  <data name="ReleaseConfirm" xml:space="preserve"><value>هل تريد إطلاق هذه الموجة؟ يُحسب مسار الالتقاط وتُفتح مهام الالتقاط. الموجة المُطلقة لا يمكن إلغاؤها.</value></data>
+  <data name="ReleaseLimitConfirm" xml:space="preserve"><value>تتجاوز الموجة حدّ الطلبات أو السطور. هل تريد إطلاقها رغم ذلك؟</value></data>
+  <data name="ReleaseResult" xml:space="preserve"><value>أُطلق {0} طلبًا وفُتحت {1} مهمة التقاط.</value></data>
+  <data name="ReleaseResultExcluded" xml:space="preserve"><value>أُطلق {0} طلبًا وفُتحت {1} مهمة؛ تعذر إطلاق {2} طلبًا — راجع قائمة الاستثناءات.</value></data>
+  <data name="RouteFallback" xml:space="preserve"><value>خارج نمط الممرات</value></data>
+  <data name="RouteNone" xml:space="preserve"><value>يُحسب المسار عند إطلاق الموجة.</value></data>
+  <data name="RouteSummary" xml:space="preserve"><value>المسار المقترح: {0} التقاطًا، مؤشر المسافة {1}؛ {2} رفًا خارج نمط الممرات تُزار في النهاية.</value></data>
+  <data name="Searching" xml:space="preserve"><value>جارٍ البحث…</value></data>
+  <data name="SelectWarehouse" xml:space="preserve"><value>اختر مستودعًا لعرض موجاته.</value></data>
+  <data name="StatusLine" xml:space="preserve"><value>الحالة</value></data>
+  <data name="StatusLine.Current" xml:space="preserve"><value>الحالة الحالية</value></data>
+  <data name="Tab.Events" xml:space="preserve"><value>سجل الأحداث</value></data>
+  <data name="Tab.Load" xml:space="preserve"><value>الحِمل</value></data>
+  <data name="Tab.Orders" xml:space="preserve"><value>الطلبات</value></data>
+  <data name="Tab.Tasks" xml:space="preserve"><value>المهام</value></data>
+  <data name="TasksDoneOfTotal" xml:space="preserve"><value>اكتملت {0} من {1} مهمة</value></data>
+  <data name="Totals" xml:space="preserve"><value>الإجماليات</value></data>
+  <data name="TotalsValue" xml:space="preserve"><value>{0} طلب · {1} سطر · {2} التقاط مخطط</value></data>
+  <data name="Wave.Action.Cancel" xml:space="preserve"><value>إلغاء الموجة</value></data>
+  <data name="Wave.Action.Confirm" xml:space="preserve"><value>تأكيد</value></data>
+  <data name="Wave.Action.Recall" xml:space="preserve"><value>سحب المهام المتبقية</value></data>
+  <data name="Wave.Action.Release" xml:space="preserve"><value>إطلاق</value></data>
+  <data name="Wave.Error.COMPANY_NOT_SELECTED" xml:space="preserve"><value>اختر شركة أولًا.</value></data>
+  <data name="Wave.Error.CROSS_LE_FORBIDDEN" xml:space="preserve"><value>هذا السجل يخص شركة أخرى.</value></data>
+  <data name="Wave.Error.Conflict" xml:space="preserve"><value>تغيّر السجل، يُرجى التحديث.</value></data>
+  <data name="Wave.Error.Generic" xml:space="preserve"><value>حدث خطأ ما. حاول مجددًا.</value></data>
+  <data name="Wave.Error.IDEMPOTENCY_KEY_REUSED" xml:space="preserve"><value>أُرسل هذا الطلب سابقًا بمحتوى مختلف. حدّث الصفحة وحاول مجددًا.</value></data>
+  <data name="Wave.Error.INVALID_REQUEST" xml:space="preserve"><value>الطلب غير صالح. تحقق من الحقول وحاول مجددًا.</value></data>
+  <data name="Wave.Error.Invalid" xml:space="preserve"><value>تعذر قبول الطلب. تحقق من القيم.</value></data>
+  <data name="Wave.Error.LEGAL_ENTITY_MASTER_UNAVAILABLE" xml:space="preserve"><value>تعذرت قراءة سجل الشركة. حاول مجددًا.</value></data>
+  <data name="Wave.Error.NoPermission" xml:space="preserve"><value>ليس لديك صلاحية لهذا الإجراء. اطلب الصلاحية من مسؤولك.</value></data>
+  <data name="Wave.Error.NotFound" xml:space="preserve"><value>لم يُعثر على السجل.</value></data>
+  <data name="Wave.Error.ServiceUnavailable" xml:space="preserve"><value>تعذر الوصول إلى خدمة المخزون.</value></data>
+  <data name="Wave.Error.SessionExpired" xml:space="preserve"><value>انتهت جلستك. سجّل الدخول مجددًا.</value></data>
+  <data name="Wave.Error.UNKNOWN_LOCATION" xml:space="preserve"><value>لم يُعثر على المستودع أو أنه غير نشط.</value></data>
+  <data name="Wave.Error.VALIDATION_ERROR" xml:space="preserve"><value>بعض القيم ناقصة أو غير صالحة.</value></data>
+  <data name="Wave.Error.WAVE_COMPANY_CODE_INVALID" xml:space="preserve"><value>رمز الشركة غير صالح لأرقام السجلات.</value></data>
+  <data name="Wave.Error.WAVE_CONFLICT" xml:space="preserve"><value>تغيّر السجل، يُرجى التحديث.</value></data>
+  <data name="Wave.Error.WAVE_CUTOFF_INVALID" xml:space="preserve"><value>وقت الإغلاق غير صالح: إمّا أنه مضى أو غير موجود بتوقيت المستودع.</value></data>
+  <data name="Wave.Error.WAVE_EMPTY" xml:space="preserve"><value>لا يمكن إطلاق موجة بلا طلبات.</value></data>
+  <data name="Wave.Error.WAVE_EXCEPTION_NOT_FOUND" xml:space="preserve"><value>لم يُعثر على الاستثناء.</value></data>
+  <data name="Wave.Error.WAVE_INVALID_STATE" xml:space="preserve"><value>هذا الإجراء غير مسموح في حالة الموجة الحالية.</value></data>
+  <data name="Wave.Error.WAVE_INVENTORY_UNAVAILABLE" xml:space="preserve"><value>تعذر الوصول إلى خدمة المخزون.</value></data>
+  <data name="Wave.Error.WAVE_LIMIT_CONFIRMATION_REQUIRED" xml:space="preserve"><value>تتجاوز الموجة حدودها؛ أكّد لإطلاقها رغم ذلك.</value></data>
+  <data name="Wave.Error.WAVE_NOTHING_ISSUED" xml:space="preserve"><value>تعذر فتح أي مهمة التقاط؛ عادت الموجة مسودة.</value></data>
+  <data name="Wave.Error.WAVE_NOT_FOUND" xml:space="preserve"><value>لم يُعثر على الموجة.</value></data>
+  <data name="Wave.Error.WAVE_ORDERS_INELIGIBLE" xml:space="preserve"><value>بعض طلبات الموجة لم تعد مؤهلة؛ أزلها ثم أطلق الموجة مجددًا.</value></data>
+  <data name="Wave.Error.WAVE_ORDER_IN_OTHER_WAVE" xml:space="preserve"><value>الطلب موجود بالفعل في موجة أخرى.</value></data>
+  <data name="Wave.Error.WAVE_ORDER_NOT_ELIGIBLE" xml:space="preserve"><value>تعذرت إضافة طلب أو أكثر إلى الموجة.</value></data>
+  <data name="Wave.Error.WAVE_ORDER_STARTED" xml:space="preserve"><value>بدأ التقاط هذا الطلب؛ لا يمكن إزالته أو نقله.</value></data>
+  <data name="Wave.Error.WAVE_REASON_REQUIRED" xml:space="preserve"><value>اكتب سببًا من 10 إلى 500 حرف.</value></data>
+  <data name="Wave.Error.WAVE_RECORD_CODE_UNAVAILABLE" xml:space="preserve"><value>تعذر إصدار رقم للموجة؛ لم يُنشأ شيء. حاول مجددًا.</value></data>
+  <data name="Wave.Error.WAVE_RELEASE_IN_PROGRESS" xml:space="preserve"><value>يجري إطلاق الموجة؛ انتظر حتى ينتهي.</value></data>
+  <data name="Wave.Error.WAVE_RELEASE_OUTCOME_UNKNOWN" xml:space="preserve"><value>نتيجة الإطلاق غير معروفة بعد؛ سيُكملها النظام. حدّث الصفحة بعد دقيقة.</value></data>
+  <data name="Wave.Error.WAVE_RESPONSIBLE_DIRECTORY_UNAVAILABLE" xml:space="preserve"><value>لم يستجب دليل المستخدمين؛ لم يُحفظ شيء.</value></data>
+  <data name="Wave.Error.WAVE_RESPONSIBLE_INVALID" xml:space="preserve"><value>الشخص المسؤول ليس مستخدمًا نشطًا في هذه الشركة.</value></data>
+  <data name="Wave.Error.WAVE_SETTINGS_REQUIRED" xml:space="preserve"><value>إدارة الموجات غير مفعّلة لهذا المستودع أو أن منطقته الزمنية غير محددة.</value></data>
+  <data name="Wave.Error.WAVE_TARGET_INVALID" xml:space="preserve"><value>لا توجد موجة مسودة لنقل الطلب إليها. أنشئ موجة أولًا.</value></data>
+  <data name="Wave.Error.WAVE_TOO_LARGE" xml:space="preserve"><value>ستتجاوز الموجة الحد التقني (500 طلب / 2000 مهمة).</value></data>
+  <data name="Wave.Error.WAVE_WAREHOUSE_IMMUTABLE" xml:space="preserve"><value>لا يمكن تغيير مستودع الموجة.</value></data>
+  <data name="Wave.Event.Cancelled" xml:space="preserve"><value>أُلغيت الموجة</value></data>
+  <data name="Wave.Event.Completed" xml:space="preserve"><value>اكتملت الموجة</value></data>
+  <data name="Wave.Event.Created" xml:space="preserve"><value>أُنشئت الموجة</value></data>
+  <data name="Wave.Event.ExceptionCleared" xml:space="preserve"><value>أغلق النظام الاستثناء</value></data>
+  <data name="Wave.Event.ExceptionIgnored" xml:space="preserve"><value>تم تجاهل الاستثناء</value></data>
+  <data name="Wave.Event.ExceptionRaised" xml:space="preserve"><value>فُتح استثناء</value></data>
+  <data name="Wave.Event.ExceptionResolved" xml:space="preserve"><value>حُلّ الاستثناء</value></data>
+  <data name="Wave.Event.OrderCancelledUpstream" xml:space="preserve"><value>أُلغي الطلب في الإخراج</value></data>
+  <data name="Wave.Event.OrderExcluded" xml:space="preserve"><value>تعذر إطلاق الطلب</value></data>
+  <data name="Wave.Event.OrderMoved" xml:space="preserve"><value>نُقل الطلب إلى موجة أخرى</value></data>
+  <data name="Wave.Event.OrderWithdrawn" xml:space="preserve"><value>أُزيل الطلب من الموجة</value></data>
+  <data name="Wave.Event.OrdersAdded" xml:space="preserve"><value>أُضيفت طلبات</value></data>
+  <data name="Wave.Event.OrdersRemoved" xml:space="preserve"><value>أُزيلت طلبات</value></data>
+  <data name="Wave.Event.PartiallyCompleted" xml:space="preserve"><value>اكتملت الموجة جزئيًا</value></data>
+  <data name="Wave.Event.PickingStarted" xml:space="preserve"><value>بدأ الالتقاط</value></data>
+  <data name="Wave.Event.ReleaseAborted" xml:space="preserve"><value>أُلغي الإطلاق</value></data>
+  <data name="Wave.Event.ReleaseStarted" xml:space="preserve"><value>بدأ الإطلاق</value></data>
+  <data name="Wave.Event.Released" xml:space="preserve"><value>أُطلقت الموجة</value></data>
+  <data name="Wave.Event.RemainingRecalled" xml:space="preserve"><value>سُحبت المهام المتبقية</value></data>
+  <data name="Wave.Event.Updated" xml:space="preserve"><value>عُدّلت الموجة</value></data>
+  <data name="Wave.LimitWarning.MaxLines" xml:space="preserve"><value>تحتوي الموجة على {0} سطرًا؛ حدّها {1}.</value></data>
+  <data name="Wave.LimitWarning.MaxOrders" xml:space="preserve"><value>تحتوي الموجة على {0} طلبًا؛ حدّها {1}.</value></data>
+  <data name="Wave.OrderState.Excluded" xml:space="preserve"><value>لم يُطلق</value></data>
+  <data name="Wave.OrderState.Issued" xml:space="preserve"><value>فُتحت مهامه</value></data>
+  <data name="Wave.OrderState.OrderCancelled" xml:space="preserve"><value>أُلغي الطلب</value></data>
+  <data name="Wave.OrderState.Planned" xml:space="preserve"><value>مخطَّط</value></data>
+  <data name="Wave.OrderState.Removed" xml:space="preserve"><value>أُزيل</value></data>
+  <data name="Wave.OrderState.Withdrawn" xml:space="preserve"><value>مسحوب</value></data>
+  <data name="Wave.PackStatus.Packed" xml:space="preserve"><value>تمت التعبئة</value></data>
+  <data name="Wave.PackStatus.Pending" xml:space="preserve"><value>قيد الانتظار</value></data>
+  <data name="Wave.PickStatus.Done" xml:space="preserve"><value>تم</value></data>
+  <data name="Wave.PickStatus.InProgress" xml:space="preserve"><value>قيد التنفيذ</value></data>
+  <data name="Wave.PickStatus.NotStarted" xml:space="preserve"><value>لم يبدأ</value></data>
+  <data name="Wave.Risk.AtRisk" xml:space="preserve"><value>معرّضة للخطر</value></data>
+  <data name="Wave.ShipStatus.Pending" xml:space="preserve"><value>قيد الانتظار</value></data>
+  <data name="Wave.ShipStatus.ReadyToShip" xml:space="preserve"><value>جاهز للشحن</value></data>
+  <data name="Wave.ShipStatus.Shipped" xml:space="preserve"><value>تم الشحن</value></data>
+  <data name="Wave.Status.Cancelled" xml:space="preserve"><value>ملغاة</value></data>
+  <data name="Wave.Status.Completed" xml:space="preserve"><value>مكتملة</value></data>
+  <data name="Wave.Status.Draft" xml:space="preserve"><value>مسودة</value></data>
+  <data name="Wave.Status.PartiallyCompleted" xml:space="preserve"><value>مكتملة جزئيًا</value></data>
+  <data name="Wave.Status.Picking" xml:space="preserve"><value>قيد الالتقاط</value></data>
+  <data name="Wave.Status.Released" xml:space="preserve"><value>تم الإطلاق</value></data>
+  <data name="Wave.Status.Releasing" xml:space="preserve"><value>قيد الإطلاق</value></data>
+  <data name="Wave.TaskStatus.Cancelled" xml:space="preserve"><value>ملغاة</value></data>
+  <data name="Wave.TaskStatus.Completed" xml:space="preserve"><value>مكتملة</value></data>
+  <data name="Wave.TaskStatus.InProgress" xml:space="preserve"><value>قيد التنفيذ</value></data>
+  <data name="Wave.TaskStatus.Open" xml:space="preserve"><value>مفتوحة</value></data>
+  <data name="Wave.Type.Cargo" xml:space="preserve"><value>شركة الشحن</value></data>
+  <data name="Wave.Type.Customer" xml:space="preserve"><value>العميل</value></data>
+  <data name="Wave.Type.Manual" xml:space="preserve"><value>يدوي</value></data>
+  <data name="Wave.Type.Region" xml:space="preserve"><value>المنطقة</value></data>
+  <data name="WaveDetailTitle" xml:space="preserve"><value>تفاصيل الموجة</value></data>
+</root>

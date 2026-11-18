@@ -1,0 +1,257 @@
+using System.Globalization;
+using System.Security.Claims;
+using System.Text.RegularExpressions;
+using Diten.Web.Models.Warehouse;
+using Diten.Web.Tests.Traceability;
+using Microsoft.AspNetCore.Http;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.Abstractions;
+using Microsoft.AspNetCore.Mvc.ModelBinding;
+using Microsoft.AspNetCore.Mvc.Razor;
+using Microsoft.AspNetCore.Mvc.Rendering;
+using Microsoft.AspNetCore.Mvc.Testing;
+using Microsoft.AspNetCore.Mvc.ViewFeatures;
+using Microsoft.AspNetCore.Routing;
+using Microsoft.Extensions.DependencyInjection;
+using Xunit;
+
+namespace Diten.Web.Tests.Warehouse;
+
+/// <summary>
+/// MOD-0180 DL-4 — the wave screens rendered by the REAL Razor views (pack §8.15, §9, §11; AC-41 RTL half, AC-42, AC-47 markup half):
+/// <list type="bullet">
+/// <item>UAS-001 (AC-42): without its page key a screen draws <c>_AccessDenied</c> and NOTHING else — no heading, card, filter, table, skeleton,
+/// tab, panel or button; no redirect;</item>
+/// <item>every control whose key the reader lacks is ABSENT (not disabled): the Draft form, "Serbest bırak", "İptal", "Kalan görevleri geri çek";
+/// there is no delete anywhere (G-0180-01);</item>
+/// <item>status, risk and progress are an icon AND a word — never colour alone (AC-47; the live look is measured in the live tour);</item>
+/// <item>the shell turns <c>ar</c> right-to-left on every screen.</item>
+/// </list>
+/// Display decisions only — InventoryService's [HasPermission] and state rules stay the authority (UAS-001 §4).
+/// </summary>
+public sealed class WavePlanningScreensTests(WebApplicationFactory<Program> factory) : IClassFixture<WebApplicationFactory<Program>>
+{
+    private const string Dashboard = "/Views/Warehouse/Waves/Index.cshtml";
+    private const string Detail = "/Views/Warehouse/Waves/Details.cshtml";
+    private const string WaveId = "b1111111-0000-0000-0000-000000000001";
+    private static readonly string Web = TraceViewRenderer.WebRoot;
+
+    // What a page must not draw for a reader without its key (heading, cards, filter, table, skeleton, tabs, panels, buttons, selector, scripts).
+    private static readonly string[] Skeleton =
+    [
+        "inlineFilterHost", "skeleton-loader", "data-dt-data-mode", "<h5 class=\"mb-0", "offcanvasDetailsPreview", "offcanvasCreateEdit", "dt-waves", "dt-waveexceptions",
+        "data-wv-kpi", "wd-body", "wd-tabs", "wd-btn-", "wvReasonModal", "wdReasonModal", "inventory-company-selector", "Waves/index.js", "Waves/details.js",
+        "WavePlanner/planner.js", "WaveExceptions/index.js", "wp-board", "formWave"
+    ];
+
+    // (view, the page's own key, a key that is NOT the page's)
+    public static TheoryData<string, string, string> Pages => new()
+    {
+        { Dashboard, WavePermissionKeys.Read, WavePermissionKeys.ExceptionsRead },
+        { Detail, WavePermissionKeys.Read, WavePermissionKeys.ExceptionsRead }
+    };
+
+    /// <summary>S-42: draw the page for a reader without its key → red.</summary>
+    [Theory]
+    [MemberData(nameof(Pages))]
+    public async Task AC42_UAS001_without_the_page_key_only_the_access_explanation_is_drawn(string view, string pageKey, string otherKey)
+    {
+        // every wave key except the page's own, and MOD-0178's keys: none of them opens the page
+        var others = new[] { otherKey, WavePermissionKeys.Create, WavePermissionKeys.Update, WavePermissionKeys.Cancel, WavePermissionKeys.Release, WavePermissionKeys.Recall,
+            WavePermissionKeys.ExceptionsResolve, WarehousePermissionKeys.PickTasksRead }.Where(k => k != pageKey).ToArray();
+        var html = await RenderAsync(view, "en", false, others);
+
+        Assert.Contains("diten-access-denied", html, StringComparison.Ordinal);
+        foreach (var marker in Skeleton) Assert.False(html.Contains(marker, StringComparison.Ordinal), $"{view} draws {marker} for a reader without its key");
+        Assert.DoesNotContain("Forbidden", html, StringComparison.Ordinal);
+        Assert.DoesNotContain("location.href", html, StringComparison.Ordinal); // no redirect
+    }
+
+    [Fact]
+    public async Task A_read_only_wave_reader_gets_the_list_and_the_cards_but_no_write_control()
+    {
+        var html = await RenderAsync(Dashboard, "en", false, WavePermissionKeys.Read);
+
+        Assert.Contains("dt-waves", html, StringComparison.Ordinal);
+        Assert.Contains("data-dt-data-mode=\"server\"", html, StringComparison.Ordinal);
+        Assert.Contains("data-dt-standard=\"v2\"", html, StringComparison.Ordinal);
+        Assert.Equal(["releasedToday", "open", "atRisk", "avgCompletionMinutes7d", "openExceptions"], Regex.Matches(html, "data-wv-kpi=\"(\\w+)\"").Select(m => m.Groups[1].Value));
+        Assert.Contains("id=\"oc-btn-open\"", html, StringComparison.Ordinal);                     // the detail page is a read
+        foreach (var marker in new[] { "offcanvasCreateEdit", "formWave", "btnSuggestOrders", "oc-btn-cancel", "oc-btn-edit", "oc-btn-release", "oc-btn-recall", "wvReasonModal" })
+            Assert.False(html.Contains(marker, StringComparison.Ordinal), $"a read-only reader gets {marker}");
+    }
+
+    [Fact]
+    public async Task A_planner_gets_the_eight_field_form_and_release_and_cancel_and_no_recall_and_nobody_gets_a_delete()
+    {
+        var html = await RenderAsync(Dashboard, "en", false, WavePermissionKeys.Read, WavePermissionKeys.Create, WavePermissionKeys.Update, WavePermissionKeys.Cancel,
+            WavePermissionKeys.Release);
+
+        foreach (var marker in new[] { "formWave", "btnSuggestOrders", "oc-btn-cancel", "oc-btn-edit", "oc-btn-release", "wvReasonModal" }) Assert.Contains(marker, html, StringComparison.Ordinal);
+        Assert.DoesNotContain("oc-btn-recall", html, StringComparison.Ordinal);                     // recall is the shift supervisor's key
+        Assert.Equal(["wvWarehouse", "wvType", "wvCutoff", "wvShipTo", "wvMaxOrders", "wvMaxLines", "wvResponsible", "wvNote"],
+            Regex.Matches(Between(html, "id=\"formWave\"", "</form>"), "<(?:input|select|textarea)[^>]*\\sid=\"(wv\\w+)\"").Select(m => m.Groups[1].Value));   // 8 fields (pack §4.1)
+        Assert.Contains("type=\"datetime-local\" id=\"wvCutoff\"", html, StringComparison.Ordinal);    // a wall-clock minute: the zone is the warehouse's, never the browser's
+        // BL-586: Save answers Enter; the consequential confirmation needs the chord
+        Assert.Matches("<button[^>]*data-dt-primary=\"enter\"[^>]*id=\"btnSaveWave\"", html);
+        Assert.Matches("<button[^>]*id=\"wvReasonConfirm\"[^>]*data-dt-primary=\"chord\"", html);
+        // G-0180-01: nothing is deleted — no key, no bin icon, no bulk bar
+        foreach (var marker in new[] { "waves.delete", "bulk-delete", "bulkActionBar", "dt-checkboxes" }) Assert.DoesNotContain(marker, html, StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public async Task A_shift_supervisor_gets_recall_with_its_reason_dialog_and_no_form()
+    {
+        var html = await RenderAsync(Dashboard, "tr", false, WavePermissionKeys.Read, WavePermissionKeys.Recall);
+
+        foreach (var marker in new[] { "oc-btn-recall", "wvReasonModal", "wvReason" }) Assert.Contains(marker, html, StringComparison.Ordinal);
+        foreach (var marker in new[] { "formWave", "oc-btn-cancel", "oc-btn-edit", "oc-btn-release" }) Assert.DoesNotContain(marker, html, StringComparison.Ordinal);
+        Assert.Contains("Kalan Görevleri Geri Çek", html, StringComparison.Ordinal);
+        Assert.Contains("minlength=\"10\" maxlength=\"500\"", html, StringComparison.Ordinal);       // the reason: 10–500 (the service owns the rule)
+    }
+
+    [Fact]
+    public async Task The_dashboard_filters_are_the_listWaves_parameters_with_the_warehouse_first_and_the_risk_filter()
+    {
+        var html = await RenderAsync(Dashboard, "tr", false, WavePermissionKeys.Read);
+        var filter = Between(html, "id=\"filterForm\"", "</form>");
+
+        Assert.Equal(["filterWarehouse", "filterStatus", "filterType", "filterCutoffFrom", "filterCutoffTo", "filterRisk"],
+            Regex.Matches(filter, "<(?:input|select)[^>]*\\sid=\"(filter\\w+)\"").Select(m => m.Groups[1].Value));
+        Assert.Equal(WaveProxy.Statuses, Regex.Matches(Between(filter, "id=\"filterStatus\"", "</select>"), "<option value=\"(\\w+)\"").Select(m => m.Groups[1].Value));
+        Assert.Contains("<option value=\"true\">Riskli olanlar</option>", filter, StringComparison.Ordinal);
+        Assert.Contains("Bu depoda", await ScriptWordAsync("EmptyList", "tr"), StringComparison.Ordinal);      // "Bu depoda henüz dalga yok."
+        Assert.Contains("id=\"wv-warehouse-required\"", html, StringComparison.Ordinal);
+        Assert.Contains("id=\"wv-list-error\"", html, StringComparison.Ordinal);
+    }
+
+    /// <summary>AC-47 (markup half): status and risk are an icon AND a word on the list, the quick view and the detail page.</summary>
+    [Fact]
+    public async Task AC47_status_risk_and_cards_carry_an_icon_and_a_word_never_colour_alone()
+    {
+        var html = await RenderAsync(Dashboard, "en", false, WavePermissionKeys.Read);
+        Assert.Equal(5, Regex.Matches(Between(html, "id=\"wv-kpis\"", "id=\"wv-warehouse-required\""), "<i class=\"bx [^\"]+\" aria-hidden=\"true\"></i>").Count);
+
+        foreach (var script in new[] { "index.js", "details.js" })
+        {
+            var source = File.ReadAllText(Path.Combine(Web, "wwwroot", "assets", "js", "Warehouse", "Waves", script));
+            var looks = Regex.Match(source, @"const statusLook = \{(.*?)\};", RegexOptions.Singleline).Groups[1].Value;
+            foreach (var status in WaveProxy.Statuses) Assert.Matches($@"{status}: \['\w+', 'bx-[\w-]+'\]", looks);    // every status has its own icon
+            Assert.Contains("W(`Wave.Status.${status}`)", source, StringComparison.Ordinal);                             // … and its word
+            Assert.Matches(@"bx-error[^`]*\$\{esc\(W\('Wave\.Risk\.AtRisk'\)\)\}|badge\('danger', 'bx-error', W\('Wave\.Risk\.AtRisk'\)\)", source);
+            Assert.DoesNotContain("window.confirm", source, StringComparison.Ordinal);                                    // the premium dialog only
+        }
+
+        var detail = File.ReadAllText(Path.Combine(Web, "wwwroot", "assets", "js", "Warehouse", "Waves", "details.js"));
+        foreach (var look in new[] { "orderLook", "stateLook", "taskLook" }) Assert.Matches($@"const {look} = \{{[^;]*'bx-[\w-]+'", detail);
+        Assert.Contains("aria-current=\"step\"", detail, StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public async Task The_detail_page_draws_the_head_the_four_tabs_and_each_action_only_behind_its_key()
+    {
+        var reader = await RenderAsync(Detail, "en", false, WavePermissionKeys.Read);
+        Assert.Contains($"data-wave-id=\"{WaveId}\"", reader, StringComparison.Ordinal);
+        Assert.Equal(["wd-tab-orders", "wd-tab-tasks", "wd-tab-load", "wd-tab-events"], Regex.Matches(reader, "<button class=\"nav-link[^\"]*\" id=\"(wd-tab-\\w+)\"").Select(m => m.Groups[1].Value));
+        foreach (var marker in new[] { "wd-statusline", "wd-cutoff-warehouse", "wd-cutoff-user", "wd-countdown", "wd-progress", "wd-orders", "wd-tasks", "wd-zones", "wd-pickers", "wd-events",
+                     "wd-conflict", "wd-error" })
+            Assert.Contains($"id=\"{marker}\"", reader, StringComparison.Ordinal);
+        foreach (var marker in new[] { "wd-btn-release", "wd-btn-cancel", "wd-btn-recall", "wdReasonModal", "formWaveDetail", "wd-link-picktasks" })
+            Assert.False(reader.Contains(marker, StringComparison.Ordinal), $"a read-only reader gets {marker}");
+
+        var planner = await RenderAsync(Detail, "en", false, WavePermissionKeys.Read, WavePermissionKeys.Release, WavePermissionKeys.Cancel);
+        foreach (var marker in new[] { "wd-btn-release", "wd-btn-cancel", "wdReasonModal", "formWaveDetail" }) Assert.Contains(marker, planner, StringComparison.Ordinal);
+        Assert.DoesNotContain("wd-btn-recall", planner, StringComparison.Ordinal);
+        Assert.Matches("<button[^>]*id=\"wdReasonConfirm\"[^>]*data-dt-primary=\"chord\"", planner);
+
+        // X-7: the link to MOD-0178's Toplama Görevleri — filtered by this wave — only for a reader of that page
+        var picker = await RenderAsync(Detail, "en", false, WavePermissionKeys.Read, WarehousePermissionKeys.PickTasksRead);
+        Assert.Contains($"href=\"/Warehouse/PickTasks?waveId={WaveId}\"", picker, StringComparison.Ordinal);
+    }
+
+    [Theory]
+    [InlineData("ar", "rtl")]
+    [InlineData("en", "ltr")]
+    [InlineData("tr", "ltr")]
+    [InlineData("zh", "ltr")]
+    public async Task AC41_the_shell_turns_only_arabic_right_to_left_on_every_wave_screen(string culture, string direction)
+    {
+        foreach (var row in Pages)
+        {
+            var html = await RenderAsync((string)row[0], culture, true, (string)row[1]);
+            Assert.Matches($"<html lang=\"{culture}\"[^>]*dir=\"{direction}\"", html);
+        }
+    }
+
+    /// <summary>The detail page hands the browser its whole resx as Words — in the page's language (no hardcoded or fallback text in the script).</summary>
+    [Fact]
+    public async Task The_detail_pages_l10n_payload_carries_its_words_in_the_pages_language()
+    {
+        var html = await RenderAsync(Detail, "tr", true, WavePermissionKeys.Read);
+        var json = Regex.Match(html, "<script id=\"waves-l10n\" type=\"application/json\">(.*?)</script>", RegexOptions.Singleline);
+        Assert.True(json.Success, "the detail page renders no waves-l10n payload");
+        using var payload = System.Text.Json.JsonDocument.Parse(System.Net.WebUtility.HtmlDecode(json.Groups[1].Value));
+        var words = payload.RootElement.GetProperty("words");
+        Assert.Equal("Dalga Ayrıntısı", words.GetProperty("WaveDetailTitle").GetString());
+        Assert.Equal("Kayıt değişti, yenileyin.", words.GetProperty("Wave.Error.WAVE_CONFLICT").GetString());
+        Assert.Equal("Sevke hazır", words.GetProperty("Wave.ShipStatus.ReadyToShip").GetString());
+        Assert.Contains("Waves/details.js", html, StringComparison.Ordinal);
+        Assert.Contains("ViewData[\"PageCode\"] = \"WAVEDETAIL\";", File.ReadAllText(Path.Combine(Web, "Views", "Warehouse", "Waves", "Details.cshtml")), StringComparison.Ordinal);
+    }
+
+    private async Task<string> ScriptWordAsync(string key, string culture)
+    {
+        var html = await RenderAsync(Dashboard, culture, true, WavePermissionKeys.Read);
+        var json = Regex.Match(html, "<script id=\"waves-l10n\" type=\"application/json\">(.*?)</script>", RegexOptions.Singleline);
+        Assert.True(json.Success, "the dashboard renders no waves-l10n payload");
+        using var payload = System.Text.Json.JsonDocument.Parse(System.Net.WebUtility.HtmlDecode(json.Groups[1].Value));
+        return payload.RootElement.GetProperty("words").GetProperty(key).GetString() ?? string.Empty;
+    }
+
+    private static string Between(string html, string start, string end)
+    {
+        var from = html.IndexOf(start, StringComparison.Ordinal);
+        Assert.True(from >= 0, $"no {start}");
+        var to = html.IndexOf(end, from, StringComparison.Ordinal);
+        return to < 0 ? html[from..] : html[from..to];
+    }
+
+    private async Task<string> RenderAsync(string viewPath, string culture, bool mainPage, params string[] permissions)
+    {
+        CultureInfo.CurrentCulture = CultureInfo.GetCultureInfo(culture);
+        CultureInfo.CurrentUICulture = CultureInfo.GetCultureInfo(culture);
+        try
+        {
+            using var scope = factory.Services.CreateScope();
+            var services = scope.ServiceProvider;
+            // The token names its company, so the page needs no selector and makes no MDM call while rendering (W-0173-02).
+            var claims = new List<Claim>
+            {
+                new("tenantId", Guid.NewGuid().ToString()), new("tenant_id", Guid.NewGuid().ToString()), new("actor_type", "tenant_user"),
+                new("sub", Guid.NewGuid().ToString()), new("legal_entity_id", Guid.NewGuid().ToString())
+            };
+            claims.AddRange(permissions.Select(p => new Claim("permission", p)));
+            var httpContext = new DefaultHttpContext { RequestServices = services, User = new ClaimsPrincipal(new ClaimsIdentity(claims, "test")) };
+            httpContext.Request.Scheme = "https";
+            httpContext.Request.Host = new HostString("tenant.test");
+            httpContext.Request.Path = "/Warehouse/Waves";
+            services.GetRequiredService<IHttpContextAccessor>().HttpContext = httpContext;
+
+            var engine = services.GetRequiredService<IRazorViewEngine>();
+            var found = engine.GetView(executingFilePath: null, viewPath: viewPath, isMainPage: mainPage);
+            if (!found.Success) throw new InvalidOperationException($"Could not load {viewPath}.");
+            var actionContext = new ActionContext(httpContext, new RouteData { Values = { ["controller"] = "Waves", ["action"] = "Index" } },
+                new ActionDescriptor(), new ModelStateDictionary());
+            var viewData = new ViewDataDictionary(services.GetRequiredService<IModelMetadataProvider>(), actionContext.ModelState) { ["WaveId"] = WaveId };
+            var tempData = new TempDataDictionary(httpContext, services.GetRequiredService<ITempDataProvider>());
+            await using var writer = new StringWriter();
+            await found.View.RenderAsync(new ViewContext(actionContext, found.View, viewData, tempData, writer, new HtmlHelperOptions()));
+            return writer.ToString();
+        }
+        finally
+        {
+            CultureInfo.CurrentCulture = CultureInfo.GetCultureInfo("en");
+            CultureInfo.CurrentUICulture = CultureInfo.GetCultureInfo("en");
+        }
+    }
+}

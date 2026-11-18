@@ -1,0 +1,30 @@
+@using Diten.Web.Views.Warehouse.Waves
+@using Diten.Web.Models.DataTable
+@using Microsoft.AspNetCore.Mvc.Localization
+@inject IHtmlLocalizer<WavesIndex> Localizer
+@inject IHtmlLocalizer<Diten.Web.SharedResource> SharedLocalizer
+@{
+    // SERVER data through the proxy profile (pack §11): /Warehouse/Waves/api translates paging, search and filters for listWaves. No selection
+    // column: a wave has no bulk action (G-0180-01 — nothing is deleted, each cancel / release / recall is its own confirmed act).
+    var listShell = new DataTableListShellViewModel
+    {
+        TableId = "dt-waves",
+        DataMode = "server",
+        Slug = "waves",
+        HasSelection = false,
+        Columns =
+        [
+            new DataTableColumnViewModel { Header = Localizer["ColNumber"].Value, CssClass = "all" },
+            new DataTableColumnViewModel { Header = Localizer["ColStatus"].Value },
+            new DataTableColumnViewModel { Header = Localizer["ColType"].Value },
+            new DataTableColumnViewModel { Header = Localizer["ColCutoff"].Value },
+            new DataTableColumnViewModel { Header = Localizer["ColOrders"].Value },
+            new DataTableColumnViewModel { Header = Localizer["ColPickTasks"].Value },
+            new DataTableColumnViewModel { Header = Localizer["ColResponsible"].Value },
+            new DataTableColumnViewModel { Header = Localizer["ColCreated"].Value }
+        ],
+        ActionsHeader = Localizer["Actions"].Value
+    };
+}
+
+<partial name="~/Views/Shared/Components/DataTable/_ListShell.cshtml" model="listShell" />

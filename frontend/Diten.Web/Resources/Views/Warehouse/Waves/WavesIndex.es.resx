@@ -1,0 +1,165 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, ...</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, ...</value></resheader>
+  <data name="Actions" xml:space="preserve"><value>Acciones</value></data>
+  <data name="ActorSystem" xml:space="preserve"><value>Sistema</value></data>
+  <data name="AddNewWave" xml:space="preserve"><value>Nueva Oleada</value></data>
+  <data name="CancelLead" xml:space="preserve"><value>La oleada en borrador se conserva como cancelada y sus pedidos vuelven a ser aptos. No se elimina nada.</value></data>
+  <data name="CancelReason" xml:space="preserve"><value>Motivo de cancelación</value></data>
+  <data name="CancelTitle" xml:space="preserve"><value>Cancelar la oleada {0}</value></data>
+  <data name="ColCreated" xml:space="preserve"><value>Creación</value></data>
+  <data name="ColCutoff" xml:space="preserve"><value>Corte (hora del almacén)</value></data>
+  <data name="ColNumber" xml:space="preserve"><value>N.º de oleada</value></data>
+  <data name="ColOrders" xml:space="preserve"><value>Pedidos</value></data>
+  <data name="ColPickTasks" xml:space="preserve"><value>Tareas de picking (hechas / total)</value></data>
+  <data name="ColResponsible" xml:space="preserve"><value>Persona responsable</value></data>
+  <data name="ColStatus" xml:space="preserve"><value>Estado</value></data>
+  <data name="ColType" xml:space="preserve"><value>Tipo</value></data>
+  <data name="CompanyLabel" xml:space="preserve"><value>Empresa</value></data>
+  <data name="CompanyPlaceholder" xml:space="preserve"><value>Seleccione una empresa</value></data>
+  <data name="CompanySelectHint" xml:space="preserve"><value>Seleccione la empresa en cuyo almacén trabaja.</value></data>
+  <data name="CompanyUnavailable" xml:space="preserve"><value>No se pudo leer la lista de empresas.</value></data>
+  <data name="Cutoff.AmbiguousResolved" xml:space="preserve"><value>Esa hora ocurre dos veces ese día en el reloj del almacén; se tomó la primera.</value></data>
+  <data name="Cutoff.YourTime" xml:space="preserve"><value>Su hora: {0}</value></data>
+  <data name="CutoffHint" xml:space="preserve"><value>En el reloj del almacén, no en el suyo.</value></data>
+  <data name="EmptyList" xml:space="preserve"><value>Aún no hay ninguna oleada en este almacén.</value></data>
+  <data name="FieldCutoff" xml:space="preserve"><value>Hora de corte</value></data>
+  <data name="FieldMaxLines" xml:space="preserve"><value>Máx. de líneas</value></data>
+  <data name="FieldMaxOrders" xml:space="preserve"><value>Máx. de pedidos</value></data>
+  <data name="FieldNote" xml:space="preserve"><value>Nota interna</value></data>
+  <data name="FieldReason" xml:space="preserve"><value>Motivo</value></data>
+  <data name="FieldResponsible" xml:space="preserve"><value>Persona responsable</value></data>
+  <data name="FieldShipTo" xml:space="preserve"><value>Filtro de destino</value></data>
+  <data name="FieldType" xml:space="preserve"><value>Tipo de oleada</value></data>
+  <data name="FieldWarehouse" xml:space="preserve"><value>Almacén</value></data>
+  <data name="FilterCutoffFrom" xml:space="preserve"><value>Corte desde</value></data>
+  <data name="FilterCutoffTo" xml:space="preserve"><value>hasta</value></data>
+  <data name="FilterRisk" xml:space="preserve"><value>Riesgo</value></data>
+  <data name="FilterRiskAll" xml:space="preserve"><value>Todas las oleadas</value></data>
+  <data name="FilterRiskOnly" xml:space="preserve"><value>Solo en riesgo</value></data>
+  <data name="FilterType" xml:space="preserve"><value>Tipo de oleada</value></data>
+  <data name="FilterTypeAll" xml:space="preserve"><value>Todos los tipos</value></data>
+  <data name="FilterWarehouse" xml:space="preserve"><value>Almacén</value></data>
+  <data name="FormTitleCreate" xml:space="preserve"><value>Nueva oleada</value></data>
+  <data name="FormTitleEdit" xml:space="preserve"><value>Editar la oleada {0}</value></data>
+  <data name="Kpi.AtRisk" xml:space="preserve"><value>En riesgo</value></data>
+  <data name="Kpi.AvgCompletion" xml:space="preserve"><value>Tiempo medio de finalización</value></data>
+  <data name="Kpi.AvgCompletionHint" xml:space="preserve"><value>Últimos 7 días</value></data>
+  <data name="Kpi.MinutesValue" xml:space="preserve"><value>{0} minutos</value></data>
+  <data name="Kpi.Open" xml:space="preserve"><value>Oleadas abiertas</value></data>
+  <data name="Kpi.OpenExceptions" xml:space="preserve"><value>Excepciones abiertas</value></data>
+  <data name="Kpi.ReleasedToday" xml:space="preserve"><value>Liberadas hoy</value></data>
+  <data name="Limits" xml:space="preserve"><value>Límites</value></data>
+  <data name="LimitsHint" xml:space="preserve"><value>Límites de negocio opcionales. Superarlos es un aviso, no un rechazo; la liberación pide entonces una confirmación.</value></data>
+  <data name="LimitsValue" xml:space="preserve"><value>{0} pedidos · {1} líneas</value></data>
+  <data name="Loading" xml:space="preserve"><value>Cargando…</value></data>
+  <data name="NameUnknown" xml:space="preserve"><value>No se pudo leer el nombre</value></data>
+  <data name="NoResults" xml:space="preserve"><value>Sin resultados</value></data>
+  <data name="OrdersLinesShort" xml:space="preserve"><value>{0} pedidos · {1} líneas</value></data>
+  <data name="OrdersLinesValue" xml:space="preserve"><value>{0} pedidos · {1} líneas · {2} recogidas previstas</value></data>
+  <data name="PageDescription" xml:space="preserve"><value>Agrupe los pedidos de salida aptos en oleadas según la hora de corte, libérelas y siga el picking.</value></data>
+  <data name="PercentValue" xml:space="preserve"><value>{0} %</value></data>
+  <data name="PickTasksValue" xml:space="preserve"><value>{0} / {1} ({2} %)</value></data>
+  <data name="Progress" xml:space="preserve"><value>Progreso</value></data>
+  <data name="Progress.Pack" xml:space="preserve"><value>Embalaje</value></data>
+  <data name="Progress.Pick" xml:space="preserve"><value>Preparación</value></data>
+  <data name="Progress.Ship" xml:space="preserve"><value>Envío</value></data>
+  <data name="QuickView" xml:space="preserve"><value>Vista rápida</value></data>
+  <data name="ReadonlyCancelled" xml:space="preserve"><value>Esta oleada fue cancelada; ya no se puede modificar.</value></data>
+  <data name="ReadonlyCompleted" xml:space="preserve"><value>Esta oleada ha terminado; ya no se puede modificar.</value></data>
+  <data name="ReadonlyReleasing" xml:space="preserve"><value>La oleada se está liberando. Actualice en un momento.</value></data>
+  <data name="ReadyToShipValue" xml:space="preserve"><value>{0} listos para enviar</value></data>
+  <data name="ReasonHint" xml:space="preserve"><value>De 10 a 500 caracteres. El motivo se guarda en el historial de la oleada.</value></data>
+  <data name="RecallLead" xml:space="preserve"><value>Los pedidos cuyo picking no ha comenzado salen de la oleada y sus tareas abiertas se cancelan. Los pedidos ya iniciados permanecen en la oleada.</value></data>
+  <data name="RecallResult" xml:space="preserve"><value>{0} pedidos retirados, {1} ya iniciados, {2} no se pudieron retirar.</value></data>
+  <data name="RecallTitle" xml:space="preserve"><value>Retirar las tareas restantes de {0}</value></data>
+  <data name="ReleaseConfirm" xml:space="preserve"><value>¿Liberar esta oleada? Se calcula la ruta de picking y se abren las tareas. Una oleada liberada no se puede cancelar.</value></data>
+  <data name="ReleaseLimitConfirm" xml:space="preserve"><value>La oleada supera su límite de pedidos o de líneas. ¿Liberarla de todos modos?</value></data>
+  <data name="ReleaseResult" xml:space="preserve"><value>Se liberaron {0} pedidos; se abrieron {1} tareas de picking.</value></data>
+  <data name="ReleaseResultExcluded" xml:space="preserve"><value>Se liberaron {0} pedidos y se abrieron {1} tareas; {2} pedidos no se pudieron liberar — consulte la cola de excepciones.</value></data>
+  <data name="ResponsiblePlaceholder" xml:space="preserve"><value>Buscar personas</value></data>
+  <data name="Searching" xml:space="preserve"><value>Buscando…</value></data>
+  <data name="SelectWarehouse" xml:space="preserve"><value>Seleccione un almacén para ver sus oleadas.</value></data>
+  <data name="ShipToHint" xml:space="preserve"><value>Opcional. Las sugerencias solo toman pedidos cuyo nombre, ciudad, código postal o país de destino contenga este texto.</value></data>
+  <data name="SuggestAdded" xml:space="preserve"><value>Se añadieron {0} pedidos a la oleada.</value></data>
+  <data name="SuggestConfirm" xml:space="preserve"><value>¿Añadir los {0} pedidos sugeridos a la oleada?</value></data>
+  <data name="SuggestHint" xml:space="preserve"><value>Los pedidos aptos más antiguos que coinciden con el filtro de destino, hasta los límites de la oleada. Guarde primero sus cambios.</value></data>
+  <data name="SuggestNone" xml:space="preserve"><value>No hay ningún pedido apto que sugerir.</value></data>
+  <data name="SuggestTitle" xml:space="preserve"><value>Sugerir pedidos</value></data>
+  <data name="TasksDoneOfTotal" xml:space="preserve"><value>{0} de {1} tareas terminadas</value></data>
+  <data name="ValidationCutoff" xml:space="preserve"><value>Introduzca la hora de corte.</value></data>
+  <data name="ValidationLimits" xml:space="preserve"><value>Un límite debe ser un número entero igual o mayor que 1.</value></data>
+  <data name="ValidationWarehouse" xml:space="preserve"><value>Seleccione un almacén.</value></data>
+  <data name="WarehouseImmutableHint" xml:space="preserve"><value>El almacén de una oleada no se puede cambiar después de crearla.</value></data>
+  <data name="WarehousePlaceholder" xml:space="preserve"><value>Seleccione un almacén</value></data>
+  <data name="Wave.Action.Cancel" xml:space="preserve"><value>Cancelar Oleada</value></data>
+  <data name="Wave.Action.Confirm" xml:space="preserve"><value>Confirmar</value></data>
+  <data name="Wave.Action.Edit" xml:space="preserve"><value>Editar</value></data>
+  <data name="Wave.Action.Open" xml:space="preserve"><value>Abrir</value></data>
+  <data name="Wave.Action.Recall" xml:space="preserve"><value>Retirar Tareas Restantes</value></data>
+  <data name="Wave.Action.Release" xml:space="preserve"><value>Liberar</value></data>
+  <data name="Wave.Action.Suggest" xml:space="preserve"><value>Sugerir Pedidos</value></data>
+  <data name="Wave.Error.COMPANY_NOT_SELECTED" xml:space="preserve"><value>Seleccione primero una empresa.</value></data>
+  <data name="Wave.Error.CROSS_LE_FORBIDDEN" xml:space="preserve"><value>Este registro pertenece a otra empresa.</value></data>
+  <data name="Wave.Error.Conflict" xml:space="preserve"><value>El registro ha cambiado, actualice.</value></data>
+  <data name="Wave.Error.Generic" xml:space="preserve"><value>Algo salió mal. Inténtelo de nuevo.</value></data>
+  <data name="Wave.Error.IDEMPOTENCY_KEY_REUSED" xml:space="preserve"><value>Esta solicitud ya se envió con otro contenido. Actualice e inténtelo de nuevo.</value></data>
+  <data name="Wave.Error.INVALID_REQUEST" xml:space="preserve"><value>La solicitud no es válida. Revise los campos e inténtelo de nuevo.</value></data>
+  <data name="Wave.Error.Invalid" xml:space="preserve"><value>No se pudo aceptar la solicitud. Revise los valores.</value></data>
+  <data name="Wave.Error.LEGAL_ENTITY_MASTER_UNAVAILABLE" xml:space="preserve"><value>No se pudo leer el registro de la empresa. Inténtelo de nuevo.</value></data>
+  <data name="Wave.Error.NoPermission" xml:space="preserve"><value>No tiene acceso a esta acción. Solicite el permiso a su administrador.</value></data>
+  <data name="Wave.Error.NotFound" xml:space="preserve"><value>No se encontró el registro.</value></data>
+  <data name="Wave.Error.ServiceUnavailable" xml:space="preserve"><value>No se pudo acceder al servicio de existencias.</value></data>
+  <data name="Wave.Error.SessionExpired" xml:space="preserve"><value>Su sesión ha finalizado. Inicie sesión de nuevo.</value></data>
+  <data name="Wave.Error.UNKNOWN_LOCATION" xml:space="preserve"><value>No se encontró el almacén o no está activo.</value></data>
+  <data name="Wave.Error.VALIDATION_ERROR" xml:space="preserve"><value>Faltan valores o no son válidos.</value></data>
+  <data name="Wave.Error.WAVE_COMPANY_CODE_INVALID" xml:space="preserve"><value>El código de la empresa no es válido para los números de registro.</value></data>
+  <data name="Wave.Error.WAVE_CONFLICT" xml:space="preserve"><value>El registro ha cambiado, actualice.</value></data>
+  <data name="Wave.Error.WAVE_CUTOFF_INVALID" xml:space="preserve"><value>La hora de corte no es válida: ya pasó o no existe en el reloj del almacén.</value></data>
+  <data name="Wave.Error.WAVE_EMPTY" xml:space="preserve"><value>No se puede liberar una oleada sin pedidos.</value></data>
+  <data name="Wave.Error.WAVE_EXCEPTION_NOT_FOUND" xml:space="preserve"><value>No se encontró la excepción.</value></data>
+  <data name="Wave.Error.WAVE_INVALID_STATE" xml:space="preserve"><value>Esta acción no está permitida en el estado actual de la oleada.</value></data>
+  <data name="Wave.Error.WAVE_INVENTORY_UNAVAILABLE" xml:space="preserve"><value>No se pudo acceder al servicio de existencias.</value></data>
+  <data name="Wave.Error.WAVE_LIMIT_CONFIRMATION_REQUIRED" xml:space="preserve"><value>La oleada supera sus límites; confirme para liberarla de todos modos.</value></data>
+  <data name="Wave.Error.WAVE_NOTHING_ISSUED" xml:space="preserve"><value>No se pudo abrir ninguna tarea de picking; la oleada vuelve a ser un borrador.</value></data>
+  <data name="Wave.Error.WAVE_NOT_FOUND" xml:space="preserve"><value>No se encontró la oleada.</value></data>
+  <data name="Wave.Error.WAVE_ORDERS_INELIGIBLE" xml:space="preserve"><value>Algunos pedidos de la oleada ya no son aptos; quítelos y libere de nuevo.</value></data>
+  <data name="Wave.Error.WAVE_ORDER_IN_OTHER_WAVE" xml:space="preserve"><value>El pedido ya está en otra oleada.</value></data>
+  <data name="Wave.Error.WAVE_ORDER_NOT_ELIGIBLE" xml:space="preserve"><value>Uno o más pedidos no se pueden añadir a una oleada.</value></data>
+  <data name="Wave.Error.WAVE_ORDER_STARTED" xml:space="preserve"><value>El picking de este pedido ya comenzó; no se puede quitar ni mover.</value></data>
+  <data name="Wave.Error.WAVE_REASON_REQUIRED" xml:space="preserve"><value>Escriba un motivo de 10 a 500 caracteres.</value></data>
+  <data name="Wave.Error.WAVE_RECORD_CODE_UNAVAILABLE" xml:space="preserve"><value>No se pudo emitir un número de oleada; no se creó nada. Inténtelo de nuevo.</value></data>
+  <data name="Wave.Error.WAVE_RELEASE_IN_PROGRESS" xml:space="preserve"><value>La oleada se está liberando; espere a que termine.</value></data>
+  <data name="Wave.Error.WAVE_RELEASE_OUTCOME_UNKNOWN" xml:space="preserve"><value>Aún no se conoce el resultado de la liberación; el sistema la completará. Actualice en un minuto.</value></data>
+  <data name="Wave.Error.WAVE_RESPONSIBLE_DIRECTORY_UNAVAILABLE" xml:space="preserve"><value>El directorio de usuarios no respondió; no se guardó nada.</value></data>
+  <data name="Wave.Error.WAVE_RESPONSIBLE_INVALID" xml:space="preserve"><value>La persona responsable no es un usuario activo de esta empresa.</value></data>
+  <data name="Wave.Error.WAVE_SETTINGS_REQUIRED" xml:space="preserve"><value>La gestión por oleadas no está activada en este almacén, o falta su zona horaria.</value></data>
+  <data name="Wave.Error.WAVE_TARGET_INVALID" xml:space="preserve"><value>No hay ninguna oleada en borrador a la que mover el pedido. Cree primero una oleada.</value></data>
+  <data name="Wave.Error.WAVE_TOO_LARGE" xml:space="preserve"><value>La oleada superaría el límite técnico (500 pedidos / 2.000 tareas).</value></data>
+  <data name="Wave.Error.WAVE_WAREHOUSE_IMMUTABLE" xml:space="preserve"><value>El almacén de una oleada no se puede cambiar.</value></data>
+  <data name="Wave.LimitWarning.MaxLines" xml:space="preserve"><value>La oleada tiene {0} líneas; su límite es {1}.</value></data>
+  <data name="Wave.LimitWarning.MaxOrders" xml:space="preserve"><value>La oleada tiene {0} pedidos; su límite es {1}.</value></data>
+  <data name="Wave.Risk.AtRisk" xml:space="preserve"><value>En riesgo</value></data>
+  <data name="Wave.Saved.Cancelled" xml:space="preserve"><value>Se canceló la oleada.</value></data>
+  <data name="Wave.Saved.Created" xml:space="preserve"><value>Se creó la oleada.</value></data>
+  <data name="Wave.Saved.OrdersAdded" xml:space="preserve"><value>Los pedidos se añadieron a la oleada.</value></data>
+  <data name="Wave.Saved.OrdersRemoved" xml:space="preserve"><value>Los pedidos se quitaron de la oleada.</value></data>
+  <data name="Wave.Saved.Recalled" xml:space="preserve"><value>Se retiraron las tareas restantes.</value></data>
+  <data name="Wave.Saved.Released" xml:space="preserve"><value>Se liberó la oleada.</value></data>
+  <data name="Wave.Saved.Updated" xml:space="preserve"><value>Se guardó la oleada.</value></data>
+  <data name="Wave.Status.Cancelled" xml:space="preserve"><value>Cancelada</value></data>
+  <data name="Wave.Status.Completed" xml:space="preserve"><value>Completada</value></data>
+  <data name="Wave.Status.Draft" xml:space="preserve"><value>Borrador</value></data>
+  <data name="Wave.Status.PartiallyCompleted" xml:space="preserve"><value>Completada parcialmente</value></data>
+  <data name="Wave.Status.Picking" xml:space="preserve"><value>En preparación</value></data>
+  <data name="Wave.Status.Released" xml:space="preserve"><value>Liberada</value></data>
+  <data name="Wave.Status.Releasing" xml:space="preserve"><value>Liberando</value></data>
+  <data name="Wave.Type.Cargo" xml:space="preserve"><value>Transportista</value></data>
+  <data name="Wave.Type.Customer" xml:space="preserve"><value>Cliente</value></data>
+  <data name="Wave.Type.Manual" xml:space="preserve"><value>A mano</value></data>
+  <data name="Wave.Type.Region" xml:space="preserve"><value>Región</value></data>
+  <data name="WavesTitle" xml:space="preserve"><value>Panel de Oleadas</value></data>
+</root>

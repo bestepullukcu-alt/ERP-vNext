@@ -1,0 +1,119 @@
+@model Diten.Web.Models.Warehouse.WaveWriteRequest
+@using Diten.Web.Views.Warehouse.Waves
+@using Diten.Web.Models.Warehouse
+@using Microsoft.AspNetCore.Mvc.Localization
+@inject IHtmlLocalizer<WavesIndex> Localizer
+@inject IHtmlLocalizer<Diten.Web.SharedResource> SharedLocalizer
+@inject Diten.Web.Services.IPermissionSnapshot Perms
+@*
+    Create / edit a Draft wave — the EIGHT form fields of pack §4.1 (form_field_count = 8, slim): warehouse, type, cutoff (the WAREHOUSE's local
+    time — pack §8.4), ship-to filter, max orders, max lines, responsible, note. "Serbest bırak" is NOT here: it is its own confirmed action.
+    "Siparişleri öner" (edit only — the wave must exist) adds what the service suggests for the wave's filter and limits. The form is filled and sent
+    by index.js (no asp-for binding); the model directive names the write contract it produces (WaveWriteRequest).
+*@
+<div class="offcanvas offcanvas-end" tabindex="-1" id="offcanvasCreateEdit" aria-labelledby="offcanvasCreateEditLabel">
+    <div class="offcanvas-header p-4">
+        <h5 id="offcanvasCreateEditLabel" class="offcanvas-title">-</h5>
+        <button type="button" class="btn-close text-reset wh-touch" data-bs-dismiss="offcanvas" aria-label="@SharedLocalizer["Cancel"]"></button>
+    </div>
+
+    <div class="offcanvas-body border-top p-4">
+        <div id="formWaveAlert" class="alert alert-danger d-none" role="alert"></div>
+
+        <form id="formWave" class="pt-0" novalidate>
+            @Html.AntiForgeryToken()
+            <div class="row g-4">
+                <div class="col-12">
+                    <label for="wvWarehouse" class="form-label fw-medium">@Localizer["FieldWarehouse"] <span class="text-danger">*</span></label>
+                    <div class="diten-field">
+                        <i class="bx bx-buildings diten-field-icon" aria-hidden="true"></i>
+                        <select id="wvWarehouse" class="form-select" data-placeholder="@Localizer["WarehousePlaceholder"]" required><option value=""></option></select>
+                    </div>
+                    <small class="text-muted d-block mt-1" id="wvWarehouseHint">@Localizer["WarehouseImmutableHint"]</small>
+                    <div class="invalid-feedback d-block" id="wvWarehouseError"></div>
+                </div>
+
+                <div class="col-12 col-sm-6">
+                    <label for="wvType" class="form-label fw-medium">@Localizer["FieldType"] <span class="text-danger">*</span></label>
+                    <div class="diten-field">
+                        <i class="bx bx-category diten-field-icon" aria-hidden="true"></i>
+                        <select id="wvType" class="form-select" required>
+                            @foreach (var type in WaveProxy.WaveTypes)
+                            {
+                                <option value="@type">@Localizer["Wave.Type." + type]</option>
+                            }
+                        </select>
+                    </div>
+                </div>
+
+                <div class="col-12 col-sm-6">
+                    <label for="wvCutoff" class="form-label fw-medium">@Localizer["FieldCutoff"] <span class="text-danger">*</span></label>
+                    <div class="diten-field">
+                        <i class="bx bx-time diten-field-icon" aria-hidden="true"></i>
+                        <input type="datetime-local" id="wvCutoff" class="form-control" required />
+                    </div>
+                    <small class="text-muted d-block mt-1">@Localizer["CutoffHint"]</small>
+                    <div class="invalid-feedback d-block" id="wvCutoffError"></div>
+                </div>
+
+                <div class="col-12">
+                    <label for="wvShipTo" class="form-label fw-medium">@Localizer["FieldShipTo"]</label>
+                    <div class="diten-field">
+                        <i class="bx bx-map diten-field-icon" aria-hidden="true"></i>
+                        <input type="text" id="wvShipTo" class="form-control" maxlength="100" />
+                    </div>
+                    <small class="text-muted d-block mt-1">@Localizer["ShipToHint"]</small>
+                </div>
+
+                <div class="col-6">
+                    <label for="wvMaxOrders" class="form-label fw-medium">@Localizer["FieldMaxOrders"]</label>
+                    <div class="diten-field">
+                        <i class="bx bx-receipt diten-field-icon" aria-hidden="true"></i>
+                        <input type="number" id="wvMaxOrders" class="form-control" min="1" step="1" inputmode="numeric" />
+                    </div>
+                </div>
+
+                <div class="col-6">
+                    <label for="wvMaxLines" class="form-label fw-medium">@Localizer["FieldMaxLines"]</label>
+                    <div class="diten-field">
+                        <i class="bx bx-list-ol diten-field-icon" aria-hidden="true"></i>
+                        <input type="number" id="wvMaxLines" class="form-control" min="1" step="1" inputmode="numeric" />
+                    </div>
+                </div>
+                <div class="col-12 mt-1"><small class="text-muted d-block">@Localizer["LimitsHint"]</small></div>
+
+                <div class="col-12">
+                    <label for="wvResponsible" class="form-label fw-medium">@Localizer["FieldResponsible"]</label>
+                    <div class="diten-field">
+                        <i class="bx bx-user diten-field-icon" aria-hidden="true"></i>
+                        <select id="wvResponsible" class="form-select" data-placeholder="@Localizer["ResponsiblePlaceholder"]"><option value=""></option></select>
+                    </div>
+                </div>
+
+                <div class="col-12">
+                    <label for="wvNote" class="form-label fw-medium">@Localizer["FieldNote"]</label>
+                    <div class="diten-field">
+                        <i class="bx bx-note diten-field-icon diten-field-icon--top" aria-hidden="true"></i>
+                        <textarea id="wvNote" class="form-control" rows="3" maxlength="500"></textarea>
+                    </div>
+                </div>
+            </div>
+        </form>
+
+        @if (Perms.Has(WavePermissionKeys.Update))
+        {
+            @* "Siparişleri öner" — only on an existing Draft wave: the service proposes (its own read), the reader confirms, then the orders are added. *@
+            <section class="card backbone-preview-section p-4 mt-4 d-none" id="wvSuggestBlock">
+                <h6 class="mb-2">@Localizer["SuggestTitle"]</h6>
+                <p class="text-muted small mb-3">@Localizer["SuggestHint"]</p>
+                <div id="wvSuggestResult" class="small mb-3" aria-live="polite"></div>
+                <button type="button" id="btnSuggestOrders" class="btn btn-label-primary"><i class="bx bx-bulb me-1" aria-hidden="true"></i>@Localizer["Wave.Action.Suggest"]</button>
+            </section>
+        }
+    </div>
+
+    <div class="offcanvas-footer backbone-offcanvas-actions border-top p-4 d-flex justify-content-between gap-2">
+        <button type="button" class="btn btn-label-secondary" data-bs-dismiss="offcanvas">@SharedLocalizer["Cancel"]</button>
+        <button data-dt-primary="enter" type="button" id="btnSaveWave" class="btn btn-primary">@SharedLocalizer["Save"]</button>
+    </div>
+</div>

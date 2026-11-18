@@ -1,0 +1,188 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, ...</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, ...</value></resheader>
+  <data name="Actions" xml:space="preserve"><value>Действия</value></data>
+  <data name="ActorSystem" xml:space="preserve"><value>Система</value></data>
+  <data name="BackToList" xml:space="preserve"><value>Назад к панели волн</value></data>
+  <data name="CancelLead" xml:space="preserve"><value>Черновая волна сохраняется как отменённая, а её заказы снова становятся доступными. Ничего не удаляется.</value></data>
+  <data name="CancelTitle" xml:space="preserve"><value>Отмена волны {0}</value></data>
+  <data name="ColAisle" xml:space="preserve"><value>Проход</value></data>
+  <data name="ColBin" xml:space="preserve"><value>Ячейка / зона</value></data>
+  <data name="ColLines" xml:space="preserve"><value>Строки / отборы</value></data>
+  <data name="ColMembership" xml:space="preserve"><value>В волне</value></data>
+  <data name="ColOrder" xml:space="preserve"><value>Заказ</value></data>
+  <data name="ColOrders" xml:space="preserve"><value>Заказы</value></data>
+  <data name="ColPack" xml:space="preserve"><value>Упаковка</value></data>
+  <data name="ColPick" xml:space="preserve"><value>Отбор</value></data>
+  <data name="ColPicker" xml:space="preserve"><value>Комплектовщик</value></data>
+  <data name="ColPlannedTasks" xml:space="preserve"><value>Плановые отборы</value></data>
+  <data name="ColQuantity" xml:space="preserve"><value>Отобрано / план</value></data>
+  <data name="ColSequence" xml:space="preserve"><value>Порядок</value></data>
+  <data name="ColShip" xml:space="preserve"><value>Отгрузка</value></data>
+  <data name="ColTask" xml:space="preserve"><value>Задание</value></data>
+  <data name="ColTaskCount" xml:space="preserve"><value>Заданий</value></data>
+  <data name="ColTaskStatus" xml:space="preserve"><value>Статус задания</value></data>
+  <data name="ColZone" xml:space="preserve"><value>Зона</value></data>
+  <data name="CompanyLabel" xml:space="preserve"><value>Компания</value></data>
+  <data name="CompanyPlaceholder" xml:space="preserve"><value>Выберите компанию</value></data>
+  <data name="CompanySelectHint" xml:space="preserve"><value>Выберите компанию, на складе которой вы работаете.</value></data>
+  <data name="CompanyUnavailable" xml:space="preserve"><value>Не удалось прочитать список компаний.</value></data>
+  <data name="Cutoff" xml:space="preserve"><value>Отсечка</value></data>
+  <data name="Cutoff.Left" xml:space="preserve"><value>До отсечки {0} ч {1} мин</value></data>
+  <data name="Cutoff.Passed" xml:space="preserve"><value>Отсечка прошла {0} ч {1} мин назад</value></data>
+  <data name="Cutoff.WarehouseClock" xml:space="preserve"><value>время склада ({0})</value></data>
+  <data name="Cutoff.YourTime" xml:space="preserve"><value>Ваше время: {0}</value></data>
+  <data name="EmptyEvents" xml:space="preserve"><value>Событий пока нет.</value></data>
+  <data name="EmptyLoad" xml:space="preserve"><value>Пока нет плановых отборов для подсчёта.</value></data>
+  <data name="EmptyOrders" xml:space="preserve"><value>В этой волне пока нет заказов.</value></data>
+  <data name="EmptyPickers" xml:space="preserve"><value>Ни одно задание ещё не назначено комплектовщику.</value></data>
+  <data name="EmptyRows" xml:space="preserve"><value>Нечего показывать</value></data>
+  <data name="EmptyTasks" xml:space="preserve"><value>Задания на отбор открываются при выпуске волны.</value></data>
+  <data name="FieldNote" xml:space="preserve"><value>Примечание</value></data>
+  <data name="FieldReason" xml:space="preserve"><value>Причина</value></data>
+  <data name="FieldResponsible" xml:space="preserve"><value>Ответственный</value></data>
+  <data name="FieldShipTo" xml:space="preserve"><value>Фильтр получателя</value></data>
+  <data name="FieldType" xml:space="preserve"><value>Тип волны</value></data>
+  <data name="FieldWarehouse" xml:space="preserve"><value>Склад</value></data>
+  <data name="FilterWarehouse" xml:space="preserve"><value>Склад</value></data>
+  <data name="LinesTasksValue" xml:space="preserve"><value>{0} / {1}</value></data>
+  <data name="Load.Pickers" xml:space="preserve"><value>По комплектовщикам</value></data>
+  <data name="Load.Zones" xml:space="preserve"><value>По зонам и проходам</value></data>
+  <data name="Loading" xml:space="preserve"><value>Загрузка…</value></data>
+  <data name="NameUnknown" xml:space="preserve"><value>Имя не удалось прочитать</value></data>
+  <data name="NoResults" xml:space="preserve"><value>Нет результатов</value></data>
+  <data name="OpenPickTasks" xml:space="preserve"><value>Открыть в Заданиях на Отбор</value></data>
+  <data name="PageDescription" xml:space="preserve"><value>Объединяйте подходящие исходящие заказы в волны по времени отсечки, выпускайте их и следите за отбором.</value></data>
+  <data name="PercentValue" xml:space="preserve"><value>{0} %</value></data>
+  <data name="Progress" xml:space="preserve"><value>Ход выполнения</value></data>
+  <data name="Progress.Pack" xml:space="preserve"><value>Упаковка</value></data>
+  <data name="Progress.Pick" xml:space="preserve"><value>Отбор</value></data>
+  <data name="Progress.Ship" xml:space="preserve"><value>Отгрузка</value></data>
+  <data name="ProgressSource" xml:space="preserve"><value>Ход выполнения читается из заданий на отбор и отгрузок при загрузке страницы; ничего не хранится.</value></data>
+  <data name="QuantityValue" xml:space="preserve"><value>{0} / {1} {2}</value></data>
+  <data name="QuickView" xml:space="preserve"><value>Быстрый просмотр</value></data>
+  <data name="ReadonlyCancelled" xml:space="preserve"><value>Эта волна отменена. Причина: {0}</value></data>
+  <data name="ReadonlyCompleted" xml:space="preserve"><value>Эта волна завершена; изменить её больше нельзя.</value></data>
+  <data name="ReadonlyReleasing" xml:space="preserve"><value>Волна выпускается. Обновите страницу чуть позже.</value></data>
+  <data name="ReadyToShipValue" xml:space="preserve"><value>Готово к отгрузке: {0}</value></data>
+  <data name="ReasonHint" xml:space="preserve"><value>От 10 до 500 символов. Причина сохраняется в истории волны.</value></data>
+  <data name="RecallLead" xml:space="preserve"><value>Заказы, отбор по которым не начат, покидают волну, их открытые задания отменяются. Уже начатые заказы остаются в волне.</value></data>
+  <data name="RecallResult" xml:space="preserve"><value>Отозвано заказов: {0}; уже начато: {1}; не удалось отозвать: {2}.</value></data>
+  <data name="RecallTitle" xml:space="preserve"><value>Отзыв оставшихся заданий волны {0}</value></data>
+  <data name="ReleaseConfirm" xml:space="preserve"><value>Выпустить эту волну? Будет рассчитан маршрут отбора и открыты задания. Выпущенную волну отменить нельзя.</value></data>
+  <data name="ReleaseLimitConfirm" xml:space="preserve"><value>Волна превышает лимит заказов или строк. Всё равно выпустить?</value></data>
+  <data name="ReleaseResult" xml:space="preserve"><value>Выпущено заказов: {0}; открыто заданий на отбор: {1}.</value></data>
+  <data name="ReleaseResultExcluded" xml:space="preserve"><value>Выпущено заказов: {0}, открыто заданий: {1}; не удалось выпустить заказов: {2} — см. очередь исключений.</value></data>
+  <data name="RouteFallback" xml:space="preserve"><value>вне схемы проходов</value></data>
+  <data name="RouteNone" xml:space="preserve"><value>Маршрут рассчитывается при выпуске волны.</value></data>
+  <data name="RouteSummary" xml:space="preserve"><value>Предложенный маршрут: отборов — {0}, показатель расстояния — {1}; ячейки вне схемы проходов ({2}) посещаются последними.</value></data>
+  <data name="Searching" xml:space="preserve"><value>Поиск…</value></data>
+  <data name="SelectWarehouse" xml:space="preserve"><value>Выберите склад, чтобы увидеть его волны.</value></data>
+  <data name="StatusLine" xml:space="preserve"><value>Статус</value></data>
+  <data name="StatusLine.Current" xml:space="preserve"><value>текущий статус</value></data>
+  <data name="Tab.Events" xml:space="preserve"><value>История событий</value></data>
+  <data name="Tab.Load" xml:space="preserve"><value>Нагрузка</value></data>
+  <data name="Tab.Orders" xml:space="preserve"><value>Заказы</value></data>
+  <data name="Tab.Tasks" xml:space="preserve"><value>Задания</value></data>
+  <data name="TasksDoneOfTotal" xml:space="preserve"><value>Выполнено заданий: {0} из {1}</value></data>
+  <data name="Totals" xml:space="preserve"><value>Итоги</value></data>
+  <data name="TotalsValue" xml:space="preserve"><value>Заказов: {0} · строк: {1} · плановых отборов: {2}</value></data>
+  <data name="Wave.Action.Cancel" xml:space="preserve"><value>Отменить Волну</value></data>
+  <data name="Wave.Action.Confirm" xml:space="preserve"><value>Подтвердить</value></data>
+  <data name="Wave.Action.Recall" xml:space="preserve"><value>Отозвать Оставшиеся Задания</value></data>
+  <data name="Wave.Action.Release" xml:space="preserve"><value>Выпустить</value></data>
+  <data name="Wave.Error.COMPANY_NOT_SELECTED" xml:space="preserve"><value>Сначала выберите компанию.</value></data>
+  <data name="Wave.Error.CROSS_LE_FORBIDDEN" xml:space="preserve"><value>Эта запись принадлежит другой компании.</value></data>
+  <data name="Wave.Error.Conflict" xml:space="preserve"><value>Запись изменилась, обновите страницу.</value></data>
+  <data name="Wave.Error.Generic" xml:space="preserve"><value>Что-то пошло не так. Повторите попытку.</value></data>
+  <data name="Wave.Error.IDEMPOTENCY_KEY_REUSED" xml:space="preserve"><value>Этот запрос уже отправлялся с другим содержимым. Обновите страницу и повторите попытку.</value></data>
+  <data name="Wave.Error.INVALID_REQUEST" xml:space="preserve"><value>Запрос недопустим. Проверьте поля и повторите попытку.</value></data>
+  <data name="Wave.Error.Invalid" xml:space="preserve"><value>Запрос не принят. Проверьте значения.</value></data>
+  <data name="Wave.Error.LEGAL_ENTITY_MASTER_UNAVAILABLE" xml:space="preserve"><value>Не удалось прочитать запись компании. Повторите попытку.</value></data>
+  <data name="Wave.Error.NoPermission" xml:space="preserve"><value>У вас нет доступа к этому действию. Запросите разрешение у администратора.</value></data>
+  <data name="Wave.Error.NotFound" xml:space="preserve"><value>Запись не найдена.</value></data>
+  <data name="Wave.Error.ServiceUnavailable" xml:space="preserve"><value>Сервис запасов недоступен.</value></data>
+  <data name="Wave.Error.SessionExpired" xml:space="preserve"><value>Ваш сеанс завершён. Войдите снова.</value></data>
+  <data name="Wave.Error.UNKNOWN_LOCATION" xml:space="preserve"><value>Склад не найден или неактивен.</value></data>
+  <data name="Wave.Error.VALIDATION_ERROR" xml:space="preserve"><value>Некоторые значения отсутствуют или недопустимы.</value></data>
+  <data name="Wave.Error.WAVE_COMPANY_CODE_INVALID" xml:space="preserve"><value>Код компании не подходит для номеров записей.</value></data>
+  <data name="Wave.Error.WAVE_CONFLICT" xml:space="preserve"><value>Запись изменилась, обновите страницу.</value></data>
+  <data name="Wave.Error.WAVE_CUTOFF_INVALID" xml:space="preserve"><value>Время отсечки недопустимо: оно в прошлом или не существует по часам склада.</value></data>
+  <data name="Wave.Error.WAVE_EMPTY" xml:space="preserve"><value>Волну без заказов выпустить нельзя.</value></data>
+  <data name="Wave.Error.WAVE_EXCEPTION_NOT_FOUND" xml:space="preserve"><value>Исключение не найдено.</value></data>
+  <data name="Wave.Error.WAVE_INVALID_STATE" xml:space="preserve"><value>Это действие недопустимо в текущем статусе волны.</value></data>
+  <data name="Wave.Error.WAVE_INVENTORY_UNAVAILABLE" xml:space="preserve"><value>Сервис запасов недоступен.</value></data>
+  <data name="Wave.Error.WAVE_LIMIT_CONFIRMATION_REQUIRED" xml:space="preserve"><value>Волна превышает свои лимиты; подтвердите, чтобы всё равно выпустить её.</value></data>
+  <data name="Wave.Error.WAVE_NOTHING_ISSUED" xml:space="preserve"><value>Не удалось открыть ни одного задания на отбор; волна снова черновик.</value></data>
+  <data name="Wave.Error.WAVE_NOT_FOUND" xml:space="preserve"><value>Волна не найдена.</value></data>
+  <data name="Wave.Error.WAVE_ORDERS_INELIGIBLE" xml:space="preserve"><value>Некоторые заказы волны больше не подходят; уберите их и выпустите волну снова.</value></data>
+  <data name="Wave.Error.WAVE_ORDER_IN_OTHER_WAVE" xml:space="preserve"><value>Заказ уже находится в другой волне.</value></data>
+  <data name="Wave.Error.WAVE_ORDER_NOT_ELIGIBLE" xml:space="preserve"><value>Один или несколько заказов нельзя добавить в волну.</value></data>
+  <data name="Wave.Error.WAVE_ORDER_STARTED" xml:space="preserve"><value>Отбор по этому заказу уже начат; его нельзя убрать или перенести.</value></data>
+  <data name="Wave.Error.WAVE_REASON_REQUIRED" xml:space="preserve"><value>Укажите причину длиной от 10 до 500 символов.</value></data>
+  <data name="Wave.Error.WAVE_RECORD_CODE_UNAVAILABLE" xml:space="preserve"><value>Не удалось выдать номер волны; ничего не создано. Повторите попытку.</value></data>
+  <data name="Wave.Error.WAVE_RELEASE_IN_PROGRESS" xml:space="preserve"><value>Волна выпускается; дождитесь завершения.</value></data>
+  <data name="Wave.Error.WAVE_RELEASE_OUTCOME_UNKNOWN" xml:space="preserve"><value>Результат выпуска пока неизвестен; система завершит его. Обновите страницу через минуту.</value></data>
+  <data name="Wave.Error.WAVE_RESPONSIBLE_DIRECTORY_UNAVAILABLE" xml:space="preserve"><value>Каталог пользователей не ответил; ничего не сохранено.</value></data>
+  <data name="Wave.Error.WAVE_RESPONSIBLE_INVALID" xml:space="preserve"><value>Ответственный не является активным пользователем этой компании.</value></data>
+  <data name="Wave.Error.WAVE_SETTINGS_REQUIRED" xml:space="preserve"><value>Для этого склада не включено управление волнами или не задан часовой пояс.</value></data>
+  <data name="Wave.Error.WAVE_TARGET_INVALID" xml:space="preserve"><value>Нет черновой волны, в которую можно перенести заказ. Сначала создайте волну.</value></data>
+  <data name="Wave.Error.WAVE_TOO_LARGE" xml:space="preserve"><value>Волна превысит технический предел (500 заказов / 2000 заданий).</value></data>
+  <data name="Wave.Error.WAVE_WAREHOUSE_IMMUTABLE" xml:space="preserve"><value>Склад волны изменить нельзя.</value></data>
+  <data name="Wave.Event.Cancelled" xml:space="preserve"><value>Волна отменена</value></data>
+  <data name="Wave.Event.Completed" xml:space="preserve"><value>Волна завершена</value></data>
+  <data name="Wave.Event.Created" xml:space="preserve"><value>Волна создана</value></data>
+  <data name="Wave.Event.ExceptionCleared" xml:space="preserve"><value>Исключение снято системой</value></data>
+  <data name="Wave.Event.ExceptionIgnored" xml:space="preserve"><value>Исключение проигнорировано</value></data>
+  <data name="Wave.Event.ExceptionRaised" xml:space="preserve"><value>Открыто исключение</value></data>
+  <data name="Wave.Event.ExceptionResolved" xml:space="preserve"><value>Исключение решено</value></data>
+  <data name="Wave.Event.OrderCancelledUpstream" xml:space="preserve"><value>Заказ отменён в отгрузке</value></data>
+  <data name="Wave.Event.OrderExcluded" xml:space="preserve"><value>Заказ не удалось выпустить</value></data>
+  <data name="Wave.Event.OrderMoved" xml:space="preserve"><value>Заказ перенесён в другую волну</value></data>
+  <data name="Wave.Event.OrderWithdrawn" xml:space="preserve"><value>Заказ убран из волны</value></data>
+  <data name="Wave.Event.OrdersAdded" xml:space="preserve"><value>Заказы добавлены</value></data>
+  <data name="Wave.Event.OrdersRemoved" xml:space="preserve"><value>Заказы убраны</value></data>
+  <data name="Wave.Event.PartiallyCompleted" xml:space="preserve"><value>Волна завершена частично</value></data>
+  <data name="Wave.Event.PickingStarted" xml:space="preserve"><value>Отбор начат</value></data>
+  <data name="Wave.Event.ReleaseAborted" xml:space="preserve"><value>Выпуск прерван</value></data>
+  <data name="Wave.Event.ReleaseStarted" xml:space="preserve"><value>Выпуск начат</value></data>
+  <data name="Wave.Event.Released" xml:space="preserve"><value>Волна выпущена</value></data>
+  <data name="Wave.Event.RemainingRecalled" xml:space="preserve"><value>Оставшиеся задания отозваны</value></data>
+  <data name="Wave.Event.Updated" xml:space="preserve"><value>Волна изменена</value></data>
+  <data name="Wave.LimitWarning.MaxLines" xml:space="preserve"><value>В волне {0} строк; её лимит — {1}.</value></data>
+  <data name="Wave.LimitWarning.MaxOrders" xml:space="preserve"><value>В волне {0} заказов; её лимит — {1}.</value></data>
+  <data name="Wave.OrderState.Excluded" xml:space="preserve"><value>Не выпущен</value></data>
+  <data name="Wave.OrderState.Issued" xml:space="preserve"><value>Задания открыты</value></data>
+  <data name="Wave.OrderState.OrderCancelled" xml:space="preserve"><value>Заказ отменён</value></data>
+  <data name="Wave.OrderState.Planned" xml:space="preserve"><value>Запланирован</value></data>
+  <data name="Wave.OrderState.Removed" xml:space="preserve"><value>Убран</value></data>
+  <data name="Wave.OrderState.Withdrawn" xml:space="preserve"><value>Отозван</value></data>
+  <data name="Wave.PackStatus.Packed" xml:space="preserve"><value>Упакован</value></data>
+  <data name="Wave.PackStatus.Pending" xml:space="preserve"><value>Ожидает</value></data>
+  <data name="Wave.PickStatus.Done" xml:space="preserve"><value>Готово</value></data>
+  <data name="Wave.PickStatus.InProgress" xml:space="preserve"><value>В работе</value></data>
+  <data name="Wave.PickStatus.NotStarted" xml:space="preserve"><value>Не начат</value></data>
+  <data name="Wave.Risk.AtRisk" xml:space="preserve"><value>Под угрозой</value></data>
+  <data name="Wave.ShipStatus.Pending" xml:space="preserve"><value>Ожидает</value></data>
+  <data name="Wave.ShipStatus.ReadyToShip" xml:space="preserve"><value>Готов к отгрузке</value></data>
+  <data name="Wave.ShipStatus.Shipped" xml:space="preserve"><value>Отгружен</value></data>
+  <data name="Wave.Status.Cancelled" xml:space="preserve"><value>Отменена</value></data>
+  <data name="Wave.Status.Completed" xml:space="preserve"><value>Завершена</value></data>
+  <data name="Wave.Status.Draft" xml:space="preserve"><value>Черновик</value></data>
+  <data name="Wave.Status.PartiallyCompleted" xml:space="preserve"><value>Завершена частично</value></data>
+  <data name="Wave.Status.Picking" xml:space="preserve"><value>Идёт отбор</value></data>
+  <data name="Wave.Status.Released" xml:space="preserve"><value>Выпущена</value></data>
+  <data name="Wave.Status.Releasing" xml:space="preserve"><value>Выпускается</value></data>
+  <data name="Wave.TaskStatus.Cancelled" xml:space="preserve"><value>Отменено</value></data>
+  <data name="Wave.TaskStatus.Completed" xml:space="preserve"><value>Завершено</value></data>
+  <data name="Wave.TaskStatus.InProgress" xml:space="preserve"><value>В работе</value></data>
+  <data name="Wave.TaskStatus.Open" xml:space="preserve"><value>Открыто</value></data>
+  <data name="Wave.Type.Cargo" xml:space="preserve"><value>Перевозчик</value></data>
+  <data name="Wave.Type.Customer" xml:space="preserve"><value>Клиент</value></data>
+  <data name="Wave.Type.Manual" xml:space="preserve"><value>Вручную</value></data>
+  <data name="Wave.Type.Region" xml:space="preserve"><value>Регион</value></data>
+  <data name="WaveDetailTitle" xml:space="preserve"><value>Сведения о Волне</value></data>
+</root>

@@ -1,0 +1,102 @@
+@using Diten.Web.Views.Warehouse.Waves
+@using Diten.Web.Models.Warehouse
+@using Microsoft.AspNetCore.Mvc.Localization
+@inject IHtmlLocalizer<WavesIndex> Localizer
+@inject IHtmlLocalizer<Diten.Web.SharedResource> SharedLocalizer
+@inject Diten.Web.Services.IPermissionSnapshot Perms
+@inject HttpClient Http
+@inject Microsoft.Extensions.Configuration.IConfiguration Configuration
+@{
+    ViewData["Title"] = Localizer["WavesTitle"].Value;
+    ViewData["PageCode"] = "WAVES"; // UXH-001: the "?" panel shows THIS page's help
+    Layout = "_LayoutTenantShell";
+}
+
+@*
+    MOD-0180 DL-4 — Dalga Panosu / Wave Dashboard (Golden Reference Slim, server mode, proxy profile — pack §8.15, §9, §11).
+
+    UAS-001 — nothing below is drawn without warehouse.waves.read: no heading, no KPI card, no filter, no empty table, no button. No redirect.
+
+    ⚠ Display only. InventoryService's [HasPermission] and its state rules stay the authority (UAS-001 §4): a control whose key the reader lacks is
+    ABSENT (not disabled). The Draft row action is "İptal" (warehouse.waves.cancel; the wave is kept as Cancelled) — there is no "Sil" (G-0180-01).
+*@
+@if (!Perms.Has(WavePermissionKeys.Read))
+{
+    <partial name="_AccessDenied" model="@Localizer["WavesTitle"].Value" />
+    return;
+}
+
+@{
+    // W-0173-02 company selector (MOD-0173 FU01 component, reused as is): /api/warehouse is company scoped like the ledger.
+    var company = await Diten.Web.Models.Inventory.CompanySelection.ResolveAsync(
+        Http, Configuration["GatewayUrl"] ?? string.Empty, Context.Request, User, Context.RequestAborted);
+    company.Label = Localizer["CompanyLabel"].Value;
+    company.Placeholder = Localizer["CompanyPlaceholder"].Value;
+    company.SelectHint = Localizer["CompanySelectHint"].Value;
+    company.UnavailableText = Localizer["CompanyUnavailable"].Value;
+    var canCreate = Perms.Has(WavePermissionKeys.Create);
+    var canUpdate = Perms.Has(WavePermissionKeys.Update);
+}
+
+@* Contract marker: <partial name="_Filter" /> *@
+@if (company.Ready)
+{
+    <partial name="~/Views/Warehouse/Waves/_Filter.cshtml" />
+}
+
+<div class="mb-3">
+    <h5 class="mb-0">@Localizer["WavesTitle"]</h5>
+    <p class="mb-0 text-muted">@Localizer["PageDescription"]</p>
+</div>
+
+<partial name="~/Views/Inventory/Shared/_CompanySelector.cshtml" model="company" />
+
+@if (company.Ready)
+{
+    @* The KPI cards (pack §8.15): counted at read time by the service (GET /waves/dashboard) for the chosen warehouse — never stored. *@
+    <div class="row g-3 mb-4" id="wv-kpis" aria-live="polite">
+        <div class="col-6 col-md-4 col-xl"><section class="card h-100" data-wv-kpi="releasedToday"><div class="card-body">
+            <small class="text-muted d-block"><i class="bx bx-play-circle me-1" aria-hidden="true"></i>@Localizer["Kpi.ReleasedToday"]</small><span class="h4 mb-0" data-wv-value>–</span></div></section></div>
+        <div class="col-6 col-md-4 col-xl"><section class="card h-100" data-wv-kpi="open"><div class="card-body">
+            <small class="text-muted d-block"><i class="bx bx-loader-circle me-1" aria-hidden="true"></i>@Localizer["Kpi.Open"]</small><span class="h4 mb-0" data-wv-value>–</span></div></section></div>
+        <div class="col-6 col-md-4 col-xl"><section class="card h-100" data-wv-kpi="atRisk"><div class="card-body">
+            <small class="text-muted d-block"><i class="bx bx-error me-1" aria-hidden="true"></i>@Localizer["Kpi.AtRisk"]</small><span class="h4 mb-0" data-wv-value>–</span></div></section></div>
+        <div class="col-6 col-md-6 col-xl"><section class="card h-100" data-wv-kpi="avgCompletionMinutes7d"><div class="card-body">
+            <small class="text-muted d-block"><i class="bx bx-time-five me-1" aria-hidden="true"></i>@Localizer["Kpi.AvgCompletion"]</small><span class="h4 mb-0" data-wv-value>–</span>
+            <small class="text-muted d-block">@Localizer["Kpi.AvgCompletionHint"]</small></div></section></div>
+        <div class="col-12 col-md-6 col-xl"><section class="card h-100" data-wv-kpi="openExceptions"><div class="card-body">
+            <small class="text-muted d-block"><i class="bx bx-bell me-1" aria-hidden="true"></i>@Localizer["Kpi.OpenExceptions"]</small><span class="h4 mb-0" data-wv-value>–</span></div></section></div>
+    </div>
+
+    @* The service lists the waves of ONE warehouse (pack §8.1): until one is chosen the list is empty and says why. *@
+    <div id="wv-warehouse-required" class="alert alert-info d-none" role="status"><i class="bx bx-buildings me-1" aria-hidden="true"></i>@Localizer["SelectWarehouse"]</div>
+
+    @* The list's own failure surface (index.js writes the localized sentence — "Stok servisine ulaşılamadı." on 503). *@
+    <div id="wv-list-error" class="alert alert-danger d-none" role="alert"></div>
+
+    @* Contract markers are rendered by _DataTable.cshtml: the shared <partial name="_TableSkeleton" /> (which carries id="skeleton-loader"), <table id="dt-waves" data-dt-standard="v2"> *@
+    <partial name="~/Views/Warehouse/Waves/_DataTable.cshtml" />
+
+    @* Contract marker rendered by _DetailsQuickView.cshtml: id="offcanvasDetailsPreview" (+ the reason dialog of "İptal" / "Kalan görevleri geri çek") *@
+    <partial name="~/Views/Warehouse/Waves/_DetailsQuickView.cshtml" />
+
+    @if (canCreate || canUpdate)
+    {
+        <partial name="~/Views/Warehouse/Waves/_CreateEditOffcanvas.cshtml" />
+    }
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/assets/css/Warehouse/warehouse.css" asp-append-version="true" />
+}
+
+@section Scripts {
+    <partial name="~/Views/Shared/_PermissionBootstrap.cshtml" />
+    @* Contract marker: <partial name="_IndexL10n" /> *@
+    <partial name="~/Views/Warehouse/Waves/_IndexL10n.cshtml" />
+    <script src="~/assets/js/Warehouse/Waves/index.l10n.js" asp-append-version="true"></script>
+    @if (company.Ready)
+    {
+        <script src="~/assets/js/Warehouse/Waves/index.js" asp-append-version="true"></script>
+    }
+}

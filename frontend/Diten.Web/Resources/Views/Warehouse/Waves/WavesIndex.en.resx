@@ -1,0 +1,165 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, ...</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, ...</value></resheader>
+  <data name="Actions" xml:space="preserve"><value>Actions</value></data>
+  <data name="ActorSystem" xml:space="preserve"><value>System</value></data>
+  <data name="AddNewWave" xml:space="preserve"><value>New Wave</value></data>
+  <data name="CancelLead" xml:space="preserve"><value>The draft wave is kept as cancelled and its orders become eligible again. Nothing is deleted.</value></data>
+  <data name="CancelReason" xml:space="preserve"><value>Cancel reason</value></data>
+  <data name="CancelTitle" xml:space="preserve"><value>Cancel wave {0}</value></data>
+  <data name="ColCreated" xml:space="preserve"><value>Created</value></data>
+  <data name="ColCutoff" xml:space="preserve"><value>Cutoff (warehouse time)</value></data>
+  <data name="ColNumber" xml:space="preserve"><value>Wave no.</value></data>
+  <data name="ColOrders" xml:space="preserve"><value>Orders</value></data>
+  <data name="ColPickTasks" xml:space="preserve"><value>Pick tasks (done / total)</value></data>
+  <data name="ColResponsible" xml:space="preserve"><value>Responsible</value></data>
+  <data name="ColStatus" xml:space="preserve"><value>Status</value></data>
+  <data name="ColType" xml:space="preserve"><value>Type</value></data>
+  <data name="CompanyLabel" xml:space="preserve"><value>Company</value></data>
+  <data name="CompanyPlaceholder" xml:space="preserve"><value>Select a company</value></data>
+  <data name="CompanySelectHint" xml:space="preserve"><value>Select the company whose warehouse you work in.</value></data>
+  <data name="CompanyUnavailable" xml:space="preserve"><value>The company list could not be read.</value></data>
+  <data name="Cutoff.AmbiguousResolved" xml:space="preserve"><value>This hour occurs twice on the warehouse's clock that day; the earlier one was taken.</value></data>
+  <data name="Cutoff.YourTime" xml:space="preserve"><value>Your time: {0}</value></data>
+  <data name="CutoffHint" xml:space="preserve"><value>On the warehouse's clock, not yours.</value></data>
+  <data name="EmptyList" xml:space="preserve"><value>There is no wave in this warehouse yet.</value></data>
+  <data name="FieldCutoff" xml:space="preserve"><value>Cutoff time</value></data>
+  <data name="FieldMaxLines" xml:space="preserve"><value>Max lines</value></data>
+  <data name="FieldMaxOrders" xml:space="preserve"><value>Max orders</value></data>
+  <data name="FieldNote" xml:space="preserve"><value>Note</value></data>
+  <data name="FieldReason" xml:space="preserve"><value>Reason</value></data>
+  <data name="FieldResponsible" xml:space="preserve"><value>Responsible</value></data>
+  <data name="FieldShipTo" xml:space="preserve"><value>Ship-to filter</value></data>
+  <data name="FieldType" xml:space="preserve"><value>Wave type</value></data>
+  <data name="FieldWarehouse" xml:space="preserve"><value>Warehouse</value></data>
+  <data name="FilterCutoffFrom" xml:space="preserve"><value>Cutoff from</value></data>
+  <data name="FilterCutoffTo" xml:space="preserve"><value>to</value></data>
+  <data name="FilterRisk" xml:space="preserve"><value>Risk</value></data>
+  <data name="FilterRiskAll" xml:space="preserve"><value>All waves</value></data>
+  <data name="FilterRiskOnly" xml:space="preserve"><value>At risk only</value></data>
+  <data name="FilterType" xml:space="preserve"><value>Wave type</value></data>
+  <data name="FilterTypeAll" xml:space="preserve"><value>All types</value></data>
+  <data name="FilterWarehouse" xml:space="preserve"><value>Warehouse</value></data>
+  <data name="FormTitleCreate" xml:space="preserve"><value>New wave</value></data>
+  <data name="FormTitleEdit" xml:space="preserve"><value>Edit wave {0}</value></data>
+  <data name="Kpi.AtRisk" xml:space="preserve"><value>At risk</value></data>
+  <data name="Kpi.AvgCompletion" xml:space="preserve"><value>Average completion time</value></data>
+  <data name="Kpi.AvgCompletionHint" xml:space="preserve"><value>Last 7 days</value></data>
+  <data name="Kpi.MinutesValue" xml:space="preserve"><value>{0} min</value></data>
+  <data name="Kpi.Open" xml:space="preserve"><value>Open waves</value></data>
+  <data name="Kpi.OpenExceptions" xml:space="preserve"><value>Open exceptions</value></data>
+  <data name="Kpi.ReleasedToday" xml:space="preserve"><value>Released today</value></data>
+  <data name="Limits" xml:space="preserve"><value>Limits</value></data>
+  <data name="LimitsHint" xml:space="preserve"><value>Optional business limits. Going over one is a warning, not a refusal; the release then asks for a confirmation.</value></data>
+  <data name="LimitsValue" xml:space="preserve"><value>{0} orders · {1} lines</value></data>
+  <data name="Loading" xml:space="preserve"><value>Loading…</value></data>
+  <data name="NameUnknown" xml:space="preserve"><value>Name could not be read</value></data>
+  <data name="NoResults" xml:space="preserve"><value>No results</value></data>
+  <data name="OrdersLinesShort" xml:space="preserve"><value>{0} orders · {1} lines</value></data>
+  <data name="OrdersLinesValue" xml:space="preserve"><value>{0} orders · {1} lines · {2} planned picks</value></data>
+  <data name="PageDescription" xml:space="preserve"><value>Group eligible outbound orders into waves by cutoff time, release them and follow picking.</value></data>
+  <data name="PercentValue" xml:space="preserve"><value>{0}%</value></data>
+  <data name="PickTasksValue" xml:space="preserve"><value>{0} / {1} ({2}%)</value></data>
+  <data name="Progress" xml:space="preserve"><value>Progress</value></data>
+  <data name="Progress.Pack" xml:space="preserve"><value>Packing</value></data>
+  <data name="Progress.Pick" xml:space="preserve"><value>Picking</value></data>
+  <data name="Progress.Ship" xml:space="preserve"><value>Shipping</value></data>
+  <data name="QuickView" xml:space="preserve"><value>Quick view</value></data>
+  <data name="ReadonlyCancelled" xml:space="preserve"><value>This wave was cancelled; it can no longer be changed.</value></data>
+  <data name="ReadonlyCompleted" xml:space="preserve"><value>This wave is finished; it can no longer be changed.</value></data>
+  <data name="ReadonlyReleasing" xml:space="preserve"><value>The wave is being released. Refresh in a moment.</value></data>
+  <data name="ReadyToShipValue" xml:space="preserve"><value>{0} ready to ship</value></data>
+  <data name="ReasonHint" xml:space="preserve"><value>10 to 500 characters. The reason is kept in the wave's history.</value></data>
+  <data name="RecallLead" xml:space="preserve"><value>Orders whose picking has not started leave the wave and their open tasks are cancelled. Orders already started stay in the wave.</value></data>
+  <data name="RecallResult" xml:space="preserve"><value>{0} orders were withdrawn, {1} had already started, {2} could not be withdrawn.</value></data>
+  <data name="RecallTitle" xml:space="preserve"><value>Recall the remaining tasks of {0}</value></data>
+  <data name="ReleaseConfirm" xml:space="preserve"><value>Release this wave? The pick route is computed and the pick tasks are opened. A released wave cannot be cancelled.</value></data>
+  <data name="ReleaseLimitConfirm" xml:space="preserve"><value>The wave exceeds its order or line limit. Release it anyway?</value></data>
+  <data name="ReleaseResult" xml:space="preserve"><value>{0} orders were released; {1} pick tasks were opened.</value></data>
+  <data name="ReleaseResultExcluded" xml:space="preserve"><value>{0} orders were released, {1} pick tasks were opened; {2} orders could not be released — see the exception queue.</value></data>
+  <data name="ResponsiblePlaceholder" xml:space="preserve"><value>Search people</value></data>
+  <data name="Searching" xml:space="preserve"><value>Searching…</value></data>
+  <data name="SelectWarehouse" xml:space="preserve"><value>Select a warehouse to see its waves.</value></data>
+  <data name="ShipToHint" xml:space="preserve"><value>Optional. Suggestions take only orders whose ship-to name, city, postal code or country contains this text.</value></data>
+  <data name="SuggestAdded" xml:space="preserve"><value>{0} orders were added to the wave.</value></data>
+  <data name="SuggestConfirm" xml:space="preserve"><value>Add the {0} suggested orders to the wave?</value></data>
+  <data name="SuggestHint" xml:space="preserve"><value>The oldest eligible orders that match the ship-to filter, up to the wave's limits. Save your changes first.</value></data>
+  <data name="SuggestNone" xml:space="preserve"><value>There is no eligible order to suggest.</value></data>
+  <data name="SuggestTitle" xml:space="preserve"><value>Suggest orders</value></data>
+  <data name="TasksDoneOfTotal" xml:space="preserve"><value>{0} of {1} tasks done</value></data>
+  <data name="ValidationCutoff" xml:space="preserve"><value>Enter the cutoff time.</value></data>
+  <data name="ValidationLimits" xml:space="preserve"><value>A limit must be a whole number of 1 or more.</value></data>
+  <data name="ValidationWarehouse" xml:space="preserve"><value>Select a warehouse.</value></data>
+  <data name="WarehouseImmutableHint" xml:space="preserve"><value>A wave's warehouse cannot be changed after it is created.</value></data>
+  <data name="WarehousePlaceholder" xml:space="preserve"><value>Select a warehouse</value></data>
+  <data name="Wave.Action.Cancel" xml:space="preserve"><value>Cancel Wave</value></data>
+  <data name="Wave.Action.Confirm" xml:space="preserve"><value>Confirm</value></data>
+  <data name="Wave.Action.Edit" xml:space="preserve"><value>Edit</value></data>
+  <data name="Wave.Action.Open" xml:space="preserve"><value>Open</value></data>
+  <data name="Wave.Action.Recall" xml:space="preserve"><value>Recall Remaining Tasks</value></data>
+  <data name="Wave.Action.Release" xml:space="preserve"><value>Release</value></data>
+  <data name="Wave.Action.Suggest" xml:space="preserve"><value>Suggest Orders</value></data>
+  <data name="Wave.Error.COMPANY_NOT_SELECTED" xml:space="preserve"><value>Select a company first.</value></data>
+  <data name="Wave.Error.CROSS_LE_FORBIDDEN" xml:space="preserve"><value>This record belongs to another company.</value></data>
+  <data name="Wave.Error.Conflict" xml:space="preserve"><value>The record has changed, please refresh.</value></data>
+  <data name="Wave.Error.Generic" xml:space="preserve"><value>Something went wrong. Try again.</value></data>
+  <data name="Wave.Error.IDEMPOTENCY_KEY_REUSED" xml:space="preserve"><value>This request was already sent with different content. Refresh and try again.</value></data>
+  <data name="Wave.Error.INVALID_REQUEST" xml:space="preserve"><value>The request is not valid. Check the fields and try again.</value></data>
+  <data name="Wave.Error.Invalid" xml:space="preserve"><value>The request could not be accepted. Check the values.</value></data>
+  <data name="Wave.Error.LEGAL_ENTITY_MASTER_UNAVAILABLE" xml:space="preserve"><value>The company record could not be read. Try again.</value></data>
+  <data name="Wave.Error.NoPermission" xml:space="preserve"><value>You do not have access to this action. Ask your administrator for the permission.</value></data>
+  <data name="Wave.Error.NotFound" xml:space="preserve"><value>The record was not found.</value></data>
+  <data name="Wave.Error.ServiceUnavailable" xml:space="preserve"><value>The stock service could not be reached.</value></data>
+  <data name="Wave.Error.SessionExpired" xml:space="preserve"><value>Your session has ended. Sign in again.</value></data>
+  <data name="Wave.Error.UNKNOWN_LOCATION" xml:space="preserve"><value>The warehouse was not found or is not active.</value></data>
+  <data name="Wave.Error.VALIDATION_ERROR" xml:space="preserve"><value>Some values are missing or not valid.</value></data>
+  <data name="Wave.Error.WAVE_COMPANY_CODE_INVALID" xml:space="preserve"><value>The company's code is not valid for record numbers.</value></data>
+  <data name="Wave.Error.WAVE_CONFLICT" xml:space="preserve"><value>The record has changed, please refresh.</value></data>
+  <data name="Wave.Error.WAVE_CUTOFF_INVALID" xml:space="preserve"><value>The cutoff time is not valid: it is in the past or does not exist on the warehouse's clock.</value></data>
+  <data name="Wave.Error.WAVE_EMPTY" xml:space="preserve"><value>A wave without orders cannot be released.</value></data>
+  <data name="Wave.Error.WAVE_EXCEPTION_NOT_FOUND" xml:space="preserve"><value>The exception was not found.</value></data>
+  <data name="Wave.Error.WAVE_INVALID_STATE" xml:space="preserve"><value>This action is not allowed in the wave's current status.</value></data>
+  <data name="Wave.Error.WAVE_INVENTORY_UNAVAILABLE" xml:space="preserve"><value>The stock service could not be reached.</value></data>
+  <data name="Wave.Error.WAVE_LIMIT_CONFIRMATION_REQUIRED" xml:space="preserve"><value>The wave exceeds its limits; confirm to release it anyway.</value></data>
+  <data name="Wave.Error.WAVE_NOTHING_ISSUED" xml:space="preserve"><value>No pick task could be opened; the wave is a draft again.</value></data>
+  <data name="Wave.Error.WAVE_NOT_FOUND" xml:space="preserve"><value>The wave was not found.</value></data>
+  <data name="Wave.Error.WAVE_ORDERS_INELIGIBLE" xml:space="preserve"><value>Some orders of the wave are no longer eligible; remove them and release again.</value></data>
+  <data name="Wave.Error.WAVE_ORDER_IN_OTHER_WAVE" xml:space="preserve"><value>The order is already in another wave.</value></data>
+  <data name="Wave.Error.WAVE_ORDER_NOT_ELIGIBLE" xml:space="preserve"><value>One or more orders cannot be added to a wave.</value></data>
+  <data name="Wave.Error.WAVE_ORDER_STARTED" xml:space="preserve"><value>Picking has started for this order; it cannot be removed or moved.</value></data>
+  <data name="Wave.Error.WAVE_REASON_REQUIRED" xml:space="preserve"><value>Write a reason of 10 to 500 characters.</value></data>
+  <data name="Wave.Error.WAVE_RECORD_CODE_UNAVAILABLE" xml:space="preserve"><value>A wave number could not be issued; nothing was created. Try again.</value></data>
+  <data name="Wave.Error.WAVE_RELEASE_IN_PROGRESS" xml:space="preserve"><value>The wave is being released; wait for it to finish.</value></data>
+  <data name="Wave.Error.WAVE_RELEASE_OUTCOME_UNKNOWN" xml:space="preserve"><value>The result of the release is not known yet; the system will complete it. Refresh in a minute.</value></data>
+  <data name="Wave.Error.WAVE_RESPONSIBLE_DIRECTORY_UNAVAILABLE" xml:space="preserve"><value>The user directory did not answer; nothing was saved.</value></data>
+  <data name="Wave.Error.WAVE_RESPONSIBLE_INVALID" xml:space="preserve"><value>The responsible person is not an active user of this company.</value></data>
+  <data name="Wave.Error.WAVE_SETTINGS_REQUIRED" xml:space="preserve"><value>Wave management is not switched on for this warehouse, or its time zone is missing.</value></data>
+  <data name="Wave.Error.WAVE_TARGET_INVALID" xml:space="preserve"><value>There is no draft wave to move the order to. Create a wave first.</value></data>
+  <data name="Wave.Error.WAVE_TOO_LARGE" xml:space="preserve"><value>The wave would exceed the technical limit (500 orders / 2,000 tasks).</value></data>
+  <data name="Wave.Error.WAVE_WAREHOUSE_IMMUTABLE" xml:space="preserve"><value>A wave's warehouse cannot be changed.</value></data>
+  <data name="Wave.LimitWarning.MaxLines" xml:space="preserve"><value>The wave holds {0} lines; its limit is {1}.</value></data>
+  <data name="Wave.LimitWarning.MaxOrders" xml:space="preserve"><value>The wave holds {0} orders; its limit is {1}.</value></data>
+  <data name="Wave.Risk.AtRisk" xml:space="preserve"><value>At risk</value></data>
+  <data name="Wave.Saved.Cancelled" xml:space="preserve"><value>The wave was cancelled.</value></data>
+  <data name="Wave.Saved.Created" xml:space="preserve"><value>The wave was created.</value></data>
+  <data name="Wave.Saved.OrdersAdded" xml:space="preserve"><value>The orders were added to the wave.</value></data>
+  <data name="Wave.Saved.OrdersRemoved" xml:space="preserve"><value>The orders were removed from the wave.</value></data>
+  <data name="Wave.Saved.Recalled" xml:space="preserve"><value>The remaining tasks were recalled.</value></data>
+  <data name="Wave.Saved.Released" xml:space="preserve"><value>The wave was released.</value></data>
+  <data name="Wave.Saved.Updated" xml:space="preserve"><value>The wave was saved.</value></data>
+  <data name="Wave.Status.Cancelled" xml:space="preserve"><value>Cancelled</value></data>
+  <data name="Wave.Status.Completed" xml:space="preserve"><value>Completed</value></data>
+  <data name="Wave.Status.Draft" xml:space="preserve"><value>Draft</value></data>
+  <data name="Wave.Status.PartiallyCompleted" xml:space="preserve"><value>Partially completed</value></data>
+  <data name="Wave.Status.Picking" xml:space="preserve"><value>Picking</value></data>
+  <data name="Wave.Status.Released" xml:space="preserve"><value>Released</value></data>
+  <data name="Wave.Status.Releasing" xml:space="preserve"><value>Releasing</value></data>
+  <data name="Wave.Type.Cargo" xml:space="preserve"><value>Carrier</value></data>
+  <data name="Wave.Type.Customer" xml:space="preserve"><value>Customer</value></data>
+  <data name="Wave.Type.Manual" xml:space="preserve"><value>Manual</value></data>
+  <data name="Wave.Type.Region" xml:space="preserve"><value>Region</value></data>
+  <data name="WavesTitle" xml:space="preserve"><value>Wave Dashboard</value></data>
+</root>

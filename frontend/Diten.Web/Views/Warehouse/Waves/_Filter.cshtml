@@ -1,0 +1,71 @@
+@using Diten.Web.Views.Warehouse.Waves
+@using Diten.Web.Models.Warehouse
+@using Microsoft.AspNetCore.Mvc.Localization
+@inject IHtmlLocalizer<WavesIndex> Localizer
+@inject IHtmlLocalizer<Diten.Web.SharedResource> SharedLocalizer
+@*
+    Filters = the listWaves parameters (pack §8.15, §11): warehouse (REQUIRED by the service — LOCATION master; it also feeds the KPI cards), status
+    (multi chip — the contract's wave status enum), type, the cutoff range (two days of the WAREHOUSE's calendar; the proxy turns them into instants
+    with the warehouse's time zone) and "Riskli olanlar" (atRisk=true — owner decision K-6: the service computes the risk, then pages). The number
+    search lives in the toolbar search box (q).
+*@
+<div id="inlineFilterHost">
+    <div class="collapse" id="inlineFilterCollapse">
+        <div class="pt-0 pb-3">
+            <form class="m-0" id="filterForm" data-no-tracker>
+                <div class="dt-filter-bar d-flex flex-wrap align-items-center gap-3">
+
+                    <div class="filter-chip filter-warehouse">
+                        <select id="filterWarehouse" class="form-select form-select-sm" data-placeholder="@Localizer["FilterWarehouse"]" aria-label="@Localizer["FilterWarehouse"]">
+                            <option value=""></option>
+                        </select>
+                    </div>
+
+                    <div class="filter-chip filter-status">
+                        <select id="filterStatus" class="form-select form-select-sm select2" multiple="multiple" data-placeholder="@SharedLocalizer["Status"]">
+                            @foreach (var status in WaveProxy.Statuses)
+                            {
+                                <option value="@status">@Localizer["Wave.Status." + status]</option>
+                            }
+                        </select>
+                    </div>
+
+                    <div class="filter-chip filter-type">
+                        <select id="filterType" class="form-select form-select-sm" aria-label="@Localizer["FilterType"]">
+                            <option value="">@Localizer["FilterTypeAll"]</option>
+                            @foreach (var type in WaveProxy.WaveTypes)
+                            {
+                                <option value="@type">@Localizer["Wave.Type." + type]</option>
+                            }
+                        </select>
+                    </div>
+
+                    <div class="filter-chip filter-cutoff d-flex align-items-center gap-2">
+                        <label for="filterCutoffFrom" class="form-label mb-0 small text-muted">@Localizer["FilterCutoffFrom"]</label>
+                        <input type="date" id="filterCutoffFrom" class="form-control form-control-sm" />
+                        <label for="filterCutoffTo" class="form-label mb-0 small text-muted">@Localizer["FilterCutoffTo"]</label>
+                        <input type="date" id="filterCutoffTo" class="form-control form-control-sm" />
+                    </div>
+
+                    <div class="filter-chip filter-risk">
+                        <select id="filterRisk" class="form-select form-select-sm" aria-label="@Localizer["FilterRisk"]">
+                            <option value="">@Localizer["FilterRiskAll"]</option>
+                            <option value="true">@Localizer["FilterRiskOnly"]</option>
+                        </select>
+                    </div>
+
+                    <small id="wv-picker-unavailable" class="text-muted d-none"></small>
+
+                    <div class="ms-auto d-flex gap-3">
+                        <button type="button" class="btn btn-sm btn-primary" id="btnFilterApply">
+                            @SharedLocalizer["Apply"]
+                        </button>
+                        <button type="reset" class="btn btn-sm btn-label-danger" id="btnFilterReset">
+                            @SharedLocalizer["Reset"]
+                        </button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
