@@ -257,3 +257,66 @@ Ortak ölçüm (filtresiz, ayrı worktree `erp-vnext-wt-ct-0180-verify`, kendi m
   Title Case; doğru düzeltme yalnız `Customer.Refetch` en / fr değerlerini Title Case'e çekmek. Revert + düzeltme sonrası Web.Tests
   ve vitest tekrar.
 - VERIFIED için: AC-31 (a–c) canlı ölçüm, §4.3 Reference Data ilk ölçümü, ülke serbest metin uyarısı kontrolü.
+
+## Ek — 2026-11-18 CT doğrulaması
+
+Hat `feature/sce/mod-0173-inventory-ledger-valuation`: origin/main `f21ab5891` hatta alındı (`027e29185`; çakışma yalnız
+`approvals.tsv` / `reviews.tsv`, main satırları önce, satır değişmedi). CT koşuları ayrık worktree'de, `INVENTORY_TEST_MONGO` boş,
+27017 yok. Kırmızılar adlarıyla 2026-11-17 tabanıyla karşılaştırıldı: yeni 0, kaybolan 0.
+
+| Takım | Ref | Toplam / geçen / kırmızı / atlanan | Not |
+|---|---|---|---|
+| Diten.Web.Tests | `5ae87dab7` | 4750 / 4747 / 3 / 0 | taban 3 (CapacityPlans, SandopPlans, ReturnDetails) |
+| vitest (tam) | `5ae87dab7` | 5671 / 5658 / 13 / 0 | taban 10 dosya |
+| Diten.InventoryService.Tests | `47c0d4f78` | 2652 / 2648 / 0 / 4 | 4 = performans |
+| Diten.Platform.Application.Tests | `2a9a21759` | 9603 / 9584 / 19 / 0 | taban 19 (Mongo ortamı) |
+| Diten.Web.Tests | `2a9a21759` | 4768 / 4765 / 3 / 0 | taban 3 |
+| TenantArchitecture.ArchitectureTests | `2a9a21759` | 231 / 226 / 5 / 0 | taban 5 (DocsPathGuardTests) |
+| vitest (tam) | `2a9a21759` | 5757 / 5744 / 13 / 0 | taban 10 dosya |
+| Diten.InventoryService.Tests | `2a9a21759` | 2660 / 2656 / 0 / 4 | 4 = performans |
+| Diten.ApiGateway.Tests | `2a9a21759` | 384 / 384 / 0 / 0 | X-14 128 rota |
+
+### MOD-0178-FU01 DL-3 (CRM'den alıcı) · KOŞULLU (güncelleme 2026-11-18)
+
+- `ec7c5c08e` geri alındı (`d9fa1c9c8`, revert; `ec7c5c08e` öncesiyle fark 0); `5ae87dab7` yalnız `Customer.Refetch` en "Reload From
+  CRM", fr "Recharger Depuis le CRM". es "Volver a Cargar desde CRM" olduğu gibi kalır (sahip, 2026-11-18: edat küçük, fr "le" ile aynı
+  çizgi). Web.Tests / vitest tam: yalnız taban.
+- VERIFIED için kalan: canlı tur (AC-31 a–c, §4.3 ilk ölçüm, ülke serbest metin uyarısı).
+
+### MOD-0181-FU01 DL-1 (sayım satırı görünen kodları, atanan süzgeci) · VERIFIED kod (2026-11-18), canlı ölçüm açık
+
+- Commit `47c0d4f78` (20 dosya, yalnız InventoryService; frontend / gateway / sözleşme / execution / .antigravity farkı 0). F-11
+  (ScopeSkusAsync kalmadı) kapandı. Geliştirici sabotajı 18 / 18 kırmızı.
+- CT: Inventory 2648 / 0 / 4 (`47c0d4f78`), hat ucunda 2656 / 0 / 4. Atanan süzgeci şirket + soft delete süzgecine AND (S-FU01-10
+  kanıtı); yeni indeks `ix_wms_count_assignee_status` TenantId ile başlar.
+- Açık: AC-15 E4 canlı ölçümü (Gateway üzerinden dört üye; canlı PRODUCT-MASTER getSku `name`, B-4). Mobil bilinmeyen üye toleransı
+  teyidi mobil yayın öncesi (karar kaydı :107-108).
+- DÜŞÜK not: AC-7 ("skuName dilden bağımsız") için paketin tek satırlık sabotajı kırmızı vermiyor — Application katmanı isteğin diline
+  erişmediği için kural yapısal olarak sağlanıyor, test bunu kanıtlamıyor. Düzeltme gerekmiyor; dil taşıma eklenirse test güçlendirilir.
+
+### MOD-0040-FU02 DL-4 (TTY + PLN kayıt kodu) · VERIFIED kod (2026-11-18), CT-2 canlı sayım açık
+
+- Commit `2a9a21759` (73 dosya; Platform + Web; gateway / sözleşme / .antigravity / tests/architecture / execution farkı 0; yeni izin
+  anahtarı yok). Paket r18 `1dbd7180` onaylı. Geliştirici sabotajı S-117…S-139-WP kırmızı.
+- CT: Platform 9584 / 19, Web 4765 / 3, Architecture 226 / 5, vitest 5744 / 13 — hepsi taban adlarıyla aynı; yeni testler yeşil.
+- Sapmalar: (b) `TaskTypeCodeHistoryEntryDto` (MOD-0024 TaskJsonContractTests gereği; JSON aynı) kabul; (g) üç deneme dolunca sayaç
+  artışının commit olması kabul; (h) tek aktif varsayılan plan denetiminin koddan önceye alınması kabul; (d) `code: null` cevabı
+  çerçevenin zorunlu üye metni (DL-4 öncesi davranış) not. (e) plan işlemi commit olamazsa 500 (503 değil; GlobalExceptionHandler,
+  DL-4 öncesi) — açık, sahip kararı bekliyor.
+- Açık: CT-2 canlı sayımları (`^[A-Z]{2,5}-TTY-[0-9]{6,}$`, `^PLN-[0-9]{6,}$`, CreatedAt'siz plan sayısı) canlı turda.
+
+### MOD-0180 DL-3 (dalga ilerleme / risk / istisna / recall) · VERIFIED kod (2026-11-18)
+
+- Commit'ler `924620695`, `9793aadbe`, `a4f2d49db`, `88e0a465f`, `4f580660b`, `887df7c07`, `bf70a9995`, `d52110e14`, `f419641ac`
+  (B2). Paket r11 `226ab7f9`. Gateway X-14 123 → 128 (yalnız test sayısı; `ocelot.json` farkı 0), X-10 148 → 151, X-9 4 → 5.
+  Geliştirici sabotajı 21 / 21 kırmızı.
+- CT: Inventory 2656 / 0 / 4, Gateway 384 / 384 (`2a9a21759`); Web / Architecture / vitest aynı uçta yalnız taban.
+- B2: `OutboundShipmentRepository.DeferredPlannedBinsAsync` şirket süzgeciyle okur; `DeferredPickPlanRegistration` opsiyonel
+  bağımlılık — kabul (sahip, 2026-11-18).
+- Sahip kararları (Beste, 2026-11-18; CT önerileri): (1) Açık 1 — BL-501 merkezi denetim sayacı kırmızıları test altyapısı kusuru
+  (paylaşılan test DB'sinde kiracısız `ReleaseOrphansAsync` süpürmesi); MOD-0178 ortak test host'unda ayrı test-only commit ile
+  düzeltilir (XMC-001 izni Beste), üretim koduna dokunulmaz; (2) taslak sözleşmede WaveException `outboundId` / `outboundNumber`
+  opsiyonel ve `progress` görev sayıları DL-4 sözleşme dondurmasında; (3) WaveOrder pick/pack/shipStatus anlamı DL-4 ekran işinde;
+  (4) "Riskli olanlar" süzgeci DL-4; (5) perm-label ailesi `secondary`, Perm.Entity `WAVESEXCEPTIONS` kabul; (6) tasarım notları
+  (anahtarda onay sıra numarası, başarısız recall anahtar saklamaz, istisna eylemi dalga Version'ını artırır, yeniden Ineligible ikinci
+  kayıt açmaz) kabul; (7) geliştirme worktree'leri bu kayıttan sonra kaldırılır.
