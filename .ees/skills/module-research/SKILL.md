@@ -1,5 +1,5 @@
 ---
-seviye: standart
+tier: standard
 ---
 
 # Modül araştırması — adı verilen yeni modül ya da kapsam için salt-okunur keşif (asıl tanım)

@@ -2,8 +2,8 @@
 """
 Generate tool adapters (Claude Code, Codex, Antigravity) from their sources in .antigravity/ (old) and .ees/ (new).
 
-    python3 .antigravity/scripts/sync_adapters.py           # write every adapter listed in .ees/adapters.json
-    python3 .antigravity/scripts/sync_adapters.py --check   # write nothing; exit 1 if any adapter differs from its source
+    python3 scripts/ees/sync_adapters.py           # write every adapter listed in .ees/adapters.json
+    python3 scripts/ees/sync_adapters.py --check   # write nothing; exit 1 if any adapter differs from its source
 
 Rules this script enforces (İ5-A pilot):
 - The sources (.antigravity/ and .ees/) stay the only place a human edits. Every adapter carries a visible "generated" line with the
@@ -80,28 +80,27 @@ Rules this script enforces (İ5-A pilot):
   complete open or closing tag in CommonMark's grammar, then only SPACE or TAB; an opening tag not pre / script /
   style / textarea.
 
-- EES-BAGLAMA-01 (2026-11-16, EES owner approval in the lane-cards chat): the manifest lives in .ees/adapters.json; the
-  script itself stays here, so REGENERATE and every existing adapter stay byte-identical. Three new manifest features,
-  each a no-op for an item that does not use it:
+- EES-BAGLAMA-01 (2026-11-16, EES owner approval in the lane-cards chat): the manifest lives in .ees/adapters.json. Three
+  new manifest features, each a no-op for an item that does not use it:
   (1) "compose": a list of files (the EES role cards) placed before the source body, in order; the generated line names
       every part ("a + b + c") and the source hash covers all of them, so a card change is drift in every adapter that
       carries it;
-  (2) tier: an agent source whose frontmatter says 'seviye: ust | standart | hafif' gets the tool's model fields from the
-      manifest's tier_map[tool][seviye]; a target that also writes those fields itself, or an unknown seviye, is an
+  (2) tier: an agent source whose frontmatter says 'tier: top | standard | light' gets the tool's model fields from the
+      manifest's tier_map[tool][tier]; a target that also writes those fields itself, or an unknown tier, is an
       error; a tool with no tier_map entry gets no model field (Codex and Gemini mappings are not verified yet);
   (3) instruction_budget 'max_lines': a listed file with more lines (LF, after CRLF→LF) than its limit fails --check.
   Codex round 1 (2026-11-16): validate_manifest, before any write, refuses a non-canonical source / compose / target path,
   an .ees/ item generated to a place every session loads or calls by itself (.claude/rules, .agents/rules, AGENTS.md,
   CLAUDE.md, an .agents/skills skill), a pilot entry point without the 'ees-' prefix in id, name and path, and a name used
-  twice for one tool and kind; an EES frontmatter key (seviye, kart) is exact or an error, never silently skipped; a
-  target with a seviye source may not write any model field itself, mapped tool or not. Codex round 2 (blind check 3):
+  twice for one tool and kind; an EES frontmatter key (tier, card) is exact or an error, never silently skipped; a
+  target with a tier source may not write any model field itself, mapped tool or not. Codex round 2 (blind check 3):
   the skills rules follow the target path, not the item's kind (kind is an allow-list); a source path through a symbolic
   link is refused; a quoted EES key is an error; the prefix is read on the entry's own file or folder name; one name per
   tool family ('codex+antigravity' counts as codex too); no adapter may be named CLAUDE.md or AGENTS.md at any depth.
   Codex round 2 (structural): validate_outputs checks the planned outputs themselves before the first write, in --check
   too — the real resolved path (no symbolic link in the target or its parents, inside the repository and the managed
   folders, forbidden places judged after resolution), the generated name (read back from the frontmatter or TOML), and
-  the generated model fields against the seviye; a target may not carry the field set its format does not use; an EES
+  the generated model fields against the tier; a target may not carry the field set its format does not use; an EES
   frontmatter key mentioned anywhere in any form other than the one exact line is an error.
   Blind check 4: every generated header line must be understood (a line the reader cannot read is an error, never
   skipped); header keys are plain names and values carry no line break or control character; paths are ASCII; the
@@ -111,7 +110,11 @@ Rules this script enforces (İ5-A pilot):
   and moved into place (a fresh, exclusive temporary name; '.sync-tmp' targets are reserved). Re-check: names and
   header keys are compared without letter case; 'profile' and any 'model*' key count as model fields.
   A boolean frontmatter value is written as YAML true / false (Claude Code's disable-model-invocation). A source that
-  says 'kart: <ad>' must be composed with .ees/kartlar/<ad>.md last, so the frontmatter and the manifest cannot disagree.
+  says 'card: <name>' must be composed with .ees/cards/<name>.md last, so the frontmatter and the manifest cannot disagree.
+- EES rebuild (2026-11-18, owner approval "Evet, düzelt"): the script moved from .antigravity/scripts/ to scripts/ees/, so
+  REGENERATE and the generated header of every adapter changed once; the EES names are English (cards in .ees/cards/,
+  frontmatter keys 'card' and 'tier', tiers 'top', 'standard', 'light', tier map in .ees/standards/model-tiers.md). Every
+  rule above is unchanged.
 
 Standard library only. Exit codes: 0 = in sync, 1 = drift, 2 = manifest or source error.
 """
@@ -128,11 +131,13 @@ import re
 import sys
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[2]
+ROOT = Path(__file__).resolve().parents[2]   # scripts/ees/sync_adapters.py -> the repository root
 MANIFEST = ".ees/adapters.json"
-REGENERATE = "python3 .antigravity/scripts/sync_adapters.py"
+SCRIPT = "scripts/ees/sync_adapters.py"
+REGENERATE = f"python3 {SCRIPT}"            # printed into every generated copy's header
 ANTIGRAVITY_TRIGGERS = {"always_on", "model_decision", "glob", "manual"}
-TIERS = ("ust", "standart", "hafif")
+TIERS = ("top", "standard", "light")
+CARDS_DIR = ".ees/cards"                     # a source's 'card: <name>' is .ees/cards/<name>.md
 SKILL_ROOTS = [".antigravity/skills"]   # load_manifest replaces it with the manifest's skill_roots
 TIER_MAP: dict = {}                     # load_manifest replaces it with the manifest's tier_map
 # EES-BAGLAMA-01 (Codex round 1): the pilot boundary is checked by validate_manifest before anything is written.
@@ -1133,21 +1138,21 @@ def ees_key(block: str | None, key: str, source: str) -> str | None:
 
 
 def source_tier(block: str | None, source: str) -> str | None:
-    tier = ees_key(block, "seviye", source)
+    tier = ees_key(block, "tier", source)
     if tier is not None and tier not in TIERS:
-        raise ConfigError(f"{source}: unknown seviye '{tier}' (one of {', '.join(TIERS)})")
+        raise ConfigError(f"{source}: unknown tier '{tier}' (one of {', '.join(TIERS)})")
     return tier
 
 
 def tier_fields(tool: str, tier: str | None, own: dict, where: str) -> dict:
-    """EES-BAGLAMA-01: the tool's model fields for the source's seviye; nothing when the tool has no mapping."""
+    """EES-BAGLAMA-01: the tool's model fields for the source's tier; nothing when the tool has no mapping."""
     if tier is None:
         return {}
     fields = ((TIER_MAP.get(tool) or {}).get(tier) or {}) if tool else {}
     # Codex round 1: the target may not write a model field itself, whether or not the tool has a mapping
     clash = sorted(k for k in own if k in fields or is_model_key(k))
     if clash:
-        raise ConfigError(f"{where}: writes {', '.join(clash)} itself although the source has a seviye (tier_map decides)")
+        raise ConfigError(f"{where}: writes {', '.join(clash)} itself although the source has a tier (tier_map decides)")
     return dict(fields)
 
 
@@ -1165,11 +1170,11 @@ def render(item: dict, target: dict) -> str:
         source = " + ".join(parts + [source])
     else:
         digest = source_hash(text)
-    card = ees_key(block, "kart", item["source"])
-    if card and (not parts or parts[-1] != f".ees/kartlar/{card}.md"):
-        raise ConfigError(f"{item['source']}: says 'kart: {card}' but the manifest composes {parts or 'no card'}")
+    card = ees_key(block, "card", item["source"])
+    if card and (not parts or parts[-1] != f"{CARDS_DIR}/{card}.md"):
+        raise ConfigError(f"{item['source']}: says 'card: {card}' but the manifest composes {parts or 'no card'}")
     tier = source_tier(block, item["source"])
-    # Codex round 2 (finding 4): a seviye forbids the target's own model fields for every kind; only an agent gets mapped
+    # Codex round 2 (finding 4): a tier forbids the target's own model fields for every kind; only an agent gets mapped
     # fields (a skill runs in the session that calls it)
     tool_for_map = target["tool"] if item["kind"] == "agent" else None
     fmt = target.get("format")
@@ -1190,7 +1195,7 @@ def render(item: dict, target: dict) -> str:
         instructions = generated_line(source, digest) + "\n" + body
         if "'''" in instructions:
             raise ConfigError(f"{source}: body contains ''' and cannot be a TOML literal string")
-        out = [f"# Generated by .antigravity/scripts/sync_adapters.py from {source} (sha256:{digest}). Do not edit.",
+        out = [f"# Generated by {SCRIPT} from {source} (sha256:{digest}). Do not edit.",
                f"# Regenerate: {REGENERATE}"]
         out += [f"{k} = {toml_basic(str(v))}" for k, v in fields.items()]
         out.append("developer_instructions = '''")
@@ -1205,7 +1210,7 @@ def render(item: dict, target: dict) -> str:
     if isinstance(fm, dict):
         fm = {**fm, **tier_fields(tool_for_map, tier, fm, target["path"])}
     elif tier is not None and fm == "from-source":
-        raise ConfigError(f"{target['path']}: a source with a seviye needs a frontmatter dict in the manifest")
+        raise ConfigError(f"{target['path']}: a source with a tier needs a frontmatter dict in the manifest")
     if fm == "from-source":
         if block is None:
             raise ConfigError(f"{source}: target asks for the source frontmatter but the source has none")
@@ -1466,7 +1471,7 @@ def validate_outputs(manifest: dict, planned: list) -> None:
     (a) the real path: no symbolic link in the target or any parent, the resolved path inside the repository and inside a
         managed folder, and for an .ees item the forbidden places judged on the resolved path; (b) the real name: read
         from the generated text, 'ees-' for a pilot entry point, one name per tool family and kind; (c) the model: when
-        the source has a seviye, the generated model fields are exactly the ones the seviye gives (none for a skill)."""
+        the source has a tier, the generated model fields are exactly the ones the tier gives (none for a skill)."""
     root_real = Path(os.path.realpath(ROOT))
     managed_real = [Path(os.path.realpath(ROOT.joinpath(*d.split("/")))) for d in manifest["managed_dirs"]]
     names: dict = {}
@@ -1515,7 +1520,7 @@ def validate_outputs(manifest: dict, planned: list) -> None:
             want = ((TIER_MAP.get(target["tool"]) or {}).get(tier) or {}) if item["kind"] == "agent" else {}
             have = {k: v for k, v in header.items() if is_model_key(k)}
             if have != {k: str(v) for k, v in want.items()}:
-                raise ConfigError(f"{path}: model fields {have} differ from what seviye '{tier}' gives ({want})")
+                raise ConfigError(f"{path}: model fields {have} differ from what tier '{tier}' gives ({want})")
 
 
 def load_manifest() -> dict:
@@ -1532,7 +1537,7 @@ def load_manifest() -> dict:
             continue
         unknown = sorted(set(tiers) - set(TIERS))
         if unknown:
-            raise ConfigError(f"{MANIFEST}: tier_map.{tool} has unknown seviye {', '.join(unknown)}")
+            raise ConfigError(f"{MANIFEST}: tier_map.{tool} has unknown tier {', '.join(unknown)}")
     return data
 
 

@@ -5,7 +5,7 @@ paths:
   - "frontend/Diten.Web/wwwroot/assets/js/**/*.l10n.js"
 ---
 
-> **Üretilmiş kopya — elle düzenlemeyin.** Kaynak: `.antigravity/rules/localization-standard.md` · kaynak özeti: `sha256:0d4c2dba2af6` · yeniden üret: `python3 .antigravity/scripts/sync_adapters.py`
+> **Üretilmiş kopya — elle düzenlemeyin.** Kaynak: `.antigravity/rules/localization-standard.md` · kaynak özeti: `sha256:0d4c2dba2af6` · yeniden üret: `python3 scripts/ees/sync_adapters.py`
 
 # GOLDEN RULE: Strict Localization (L10n) Standard
 

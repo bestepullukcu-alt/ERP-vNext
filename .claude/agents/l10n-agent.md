@@ -5,7 +5,7 @@ tools: "Read, Grep, Glob, Bash, Edit, Write"
 model: sonnet
 ---
 
-> **Üretilmiş kopya — elle düzenlemeyin.** Kaynak: `.antigravity/agents/l10n-agent.md` · kaynak özeti: `sha256:a822996573f6` · yeniden üret: `python3 .antigravity/scripts/sync_adapters.py`
+> **Üretilmiş kopya — elle düzenlemeyin.** Kaynak: `.antigravity/agents/l10n-agent.md` · kaynak özeti: `sha256:a822996573f6` · yeniden üret: `python3 scripts/ees/sync_adapters.py`
 
 # L10n Agent (Localization - Diten ERP vNext)
 

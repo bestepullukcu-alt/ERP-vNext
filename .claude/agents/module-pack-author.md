@@ -6,7 +6,7 @@ model: inherit
 effort: high
 ---
 
-> **Üretilmiş kopya — elle düzenlemeyin.** Kaynak: `.antigravity/agents/module-pack-author.md` · kaynak özeti: `sha256:a52a09b5cca6` · yeniden üret: `python3 .antigravity/scripts/sync_adapters.py`
+> **Üretilmiş kopya — elle düzenlemeyin.** Kaynak: `.antigravity/agents/module-pack-author.md` · kaynak özeti: `sha256:a52a09b5cca6` · yeniden üret: `python3 scripts/ees/sync_adapters.py`
 
 # Module Pack Author
 

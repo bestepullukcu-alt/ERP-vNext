@@ -3,7 +3,7 @@ name: resx-check
 description: "SharedResource çeviri denetimi (resx). Yalnız frontend/Diten.Web/Resources/SharedResource.{dil}.resx dosyalarını kontrol eder: eksik anahtar, İngilizceyle aynı bırakılmış değer, eylem metinlerinde Title Case. Platform (en, tr) veya kiracı (7 dil) bağlamında çalışır. SharedResource anahtarı eklendiğinde ya da değiştiğinde veya ortak çevirilerin kontrolü istendiğinde kullan. Sayfaya özel .resx dosyalarını, .cshtml metnini ve *.l10n.js dosyalarını KONTROL ETMEZ. Yalnız raporlar; dosya değiştirmez; yayın kapısı değildir."
 ---
 
-> **Üretilmiş kopya — elle düzenlemeyin.** Kaynak: `.antigravity/skills/resx-check/SKILL.md` · kaynak özeti: `sha256:d7e47b453173` · yeniden üret: `python3 .antigravity/scripts/sync_adapters.py`
+> **Üretilmiş kopya — elle düzenlemeyin.** Kaynak: `.antigravity/skills/resx-check/SKILL.md` · kaynak özeti: `sha256:d7e47b453173` · yeniden üret: `python3 scripts/ees/sync_adapters.py`
 
 # resx-check — SharedResource çeviri denetimi
 

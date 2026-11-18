@@ -6,7 +6,7 @@ disallowedTools: "Edit, Write, NotebookEdit"
 model: sonnet
 ---
 
-> **Üretilmiş kopya — elle düzenlemeyin.** Kaynak: `.antigravity/agents/security-agent.md` · kaynak özeti: `sha256:28c642388ccf` · yeniden üret: `python3 .antigravity/scripts/sync_adapters.py`
+> **Üretilmiş kopya — elle düzenlemeyin.** Kaynak: `.antigravity/agents/security-agent.md` · kaynak özeti: `sha256:28c642388ccf` · yeniden üret: `python3 scripts/ees/sync_adapters.py`
 
 # Security Agent (Diten ERP vNext)
 

@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "about": "Üretim listesi (EES-BAGLAMA-01, 2026-11-16: .antigravity/adapters.json'dan taşındı). Kaynaklar: .antigravity/ (eski akışın ajan, beceri ve kuralları; yerinde kalır) ve .ees/ (yeni akışın kartları, ajanları ve becerileri). Aşağıdaki hedefler sync_adapters.py ile üretilir ve elle düzenlenmez. Burada listelenmeyen hiçbir ajan, skill ya da kural platformların otomatik keşfine girmez. Yeni akışın kartları (.ees/kartlar/) yalnız yeni ajan ve becerilerin gövdesine eklenir; her oturumun kendiliğinden yüklediği .claude/rules/ ve kökteki AGENTS.md/CLAUDE.md'ye girmez (pilot geçene dek eski kart yürürlükte).",
+  "about": "Üretim listesi (EES-BAGLAMA-01, 2026-11-16: .antigravity/adapters.json'dan taşındı). Kaynaklar: .antigravity/ (eski akışın ajan, beceri ve kuralları; yerinde kalır) ve .ees/ (yeni akışın kartları, ajanları ve becerileri). Aşağıdaki hedefler sync_adapters.py ile üretilir ve elle düzenlenmez. Burada listelenmeyen hiçbir ajan, skill ya da kural platformların otomatik keşfine girmez. Yeni akışın kartları (.ees/cards/) yalnız yeni ajan ve becerilerin gövdesine eklenir; her oturumun kendiliğinden yüklediği .claude/rules/ ve kökteki AGENTS.md/CLAUDE.md'ye girmez (pilot geçene dek eski kart yürürlükte).",
   "managed_dirs": [
     ".claude/agents",
     ".claude/skills",
@@ -10,7 +10,7 @@
     ".agents/rules"
   ],
   "instruction_budget": {
-    "about": "İ5-B: Codex ve Antigravity'nin AGENTS.md'yi tam yüklediği varsayılır, canlı ölçülmedi (24000 bayt Antigravity'nin kesme sınırı olarak alındı, ölçülmedi); Claude Code için yalnız Çekirdek bloğu .claude/rules/agents-core.md olarak üretilir (yüklenmesi yalnız başsız CLI'da ölçüldü, 2026-10-17). CLAUDE.md AGENTS.md'yi içe aktarmaz: yalnız Çekirdek hedeflenir; tam içe aktarmanın token maliyeti ölçülmedi. EES-BAGLAMA-01: beş EES kartı için satır ve bayt sınırı (sahip kararı 16 Kasım: 70/90/110/60/50 satır; bayt satır × ~120, çekirdek 10000).",
+    "about": "İ5-B: Codex ve Antigravity'nin AGENTS.md'yi tam yüklediği varsayılır, canlı ölçülmedi (24000 bayt Antigravity'nin kesme sınırı olarak alındı, ölçülmedi); Claude Code için yalnız Çekirdek bloğu .claude/rules/agents-core.md olarak üretilir (yüklenmesi yalnız başsız CLI'da ölçüldü, 2026-10-17). CLAUDE.md AGENTS.md'yi içe aktarmaz: yalnız Çekirdek hedeflenir; tam içe aktarmanın token maliyeti ölçülmedi. EES yeniden kurulumu (2026-11-18): iki EES kartı için bayt sınırı (.ees/cards/core.md 10400, .ees/cards/ct.md 10000).",
     "files": [
       {
         "path": "AGENTS.md",
@@ -157,6 +157,14 @@
             ]
           }
         ]
+      },
+      {
+        "path": ".ees/cards/core.md",
+        "max_bytes": 10400
+      },
+      {
+        "path": ".ees/cards/ct.md",
+        "max_bytes": 10000
       }
     ],
     "core": {
@@ -364,23 +372,62 @@
           }
         }
       ]
+    },
+    {
+      "id": "ees-ct",
+      "kind": "skill",
+      "source": ".ees/skills/ct/SKILL.md",
+      "compose": [
+        ".ees/cards/core.md",
+        ".ees/cards/ct.md"
+      ],
+      "targets": [
+        {
+          "tool": "claude-code",
+          "format": "markdown",
+          "path": ".claude/skills/ees-ct/SKILL.md",
+          "frontmatter": {
+            "name": "ees-ct",
+            "description": "EES kulesi (yeni düzen): kule sohbetini çekirdek kart ve kule kartıyla başlatır. Yalnız kişi çağırır ve yalnız pilot hat içindir; eski kule oturumları control-tower becerisini kullanır.",
+            "disable-model-invocation": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "ees-module-research",
+      "kind": "skill",
+      "source": ".ees/skills/module-research/SKILL.md",
+      "targets": [
+        {
+          "tool": "claude-code",
+          "format": "markdown",
+          "path": ".claude/skills/ees-module-research/SKILL.md",
+          "frontmatter": {
+            "name": "ees-module-research",
+            "description": "EES modül araştırması (salt-okunur): adı verilen yeni modül ya da kapsam için Blueprint, kimlik keşfi, paket ve geçmiş kararlar; dört parçalı yanıt. Yeni düzenin kulesi kullanır.",
+            "disable-model-invocation": true
+          }
+        }
+      ]
     }
   ],
   "skill_roots": [
-    ".antigravity/skills"
+    ".antigravity/skills",
+    ".ees/skills"
   ],
   "tier_map": {
-    "about": "Seviye → araç alanları (.ees/model-seviyeleri.md). Codex ve Gemini eşlemesi doğrulanmadı; listede yoksa model alanı yazılmaz.",
+    "about": "Seviye → araç alanları (.ees/standards/model-tiers.md). Codex ve Gemini eşlemesi doğrulanmadı; listede yoksa model alanı yazılmaz.",
     "claude-code": {
-      "ust": {
+      "top": {
         "model": "opus",
         "effort": "high"
       },
-      "standart": {
+      "standard": {
         "model": "sonnet",
         "effort": "medium"
       },
-      "hafif": {
+      "light": {
         "model": "haiku",
         "effort": "low"
       }

@@ -1,8 +1,9 @@
 name: agent-adapters
 
-# İ5-A — the tool adapters under .claude/, .codex/ and .agents/ are generated from .antigravity/ by
-# .antigravity/scripts/sync_adapters.py. This job fails when an adapter no longer matches its source, when an
-# adapter was edited by hand, or when an unlisted file sits in a tool discovery folder. It runs on Linux and on
+# İ5-A — the tool adapters under .claude/, .codex/ and .agents/ are generated from .antigravity/ and .ees/ by
+# scripts/ees/sync_adapters.py (moved from .antigravity/scripts/ in the EES rebuild, 2026-11-18). This job fails when
+# an adapter no longer matches its source, when an adapter was edited by hand, or when an unlisted file sits in a tool
+# discovery folder. It runs on Linux and on
 # Windows (the Windows runner checks out with core.autocrlf=true; no symlinks are used). It reads no secret.
 # Written to the CiServiceTestsGuardTests rules: one read-only token, actions pinned to a commit, no shell override.
 
@@ -16,6 +17,7 @@ on:
       - "CLAUDE.md"
       - ".antigravity/**"
       - ".ees/**"
+      - "scripts/ees/**"
       - ".claude/agents/**"
       - ".claude/skills/**"
       - ".claude/rules/**"
@@ -28,6 +30,7 @@ on:
       - "CLAUDE.md"
       - ".antigravity/**"
       - ".ees/**"
+      - "scripts/ees/**"
       - ".claude/agents/**"
       - ".claude/skills/**"
       - ".claude/rules/**"
@@ -70,4 +73,4 @@ jobs:
         run: git ls-files --eol -- .claude/agents .claude/skills .claude/rules .codex .agents
 
       - name: Adapters match their sources
-        run: ${{ matrix.python }} .antigravity/scripts/sync_adapters.py --check
+        run: ${{ matrix.python }} scripts/ees/sync_adapters.py --check

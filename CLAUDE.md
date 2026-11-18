@@ -7,6 +7,6 @@ Proje sözleşmesi `AGENTS.md`'dedir. Claude Code, `CLAUDE.md` varken `AGENTS.md
 - Çekirdek kurallar her zaman bağlayıcıdır. Ayrıntı gerektiğinde `AGENTS.md`'nin ilgili bölümünü (§N), §6.1 kural haritasındaki
   kural dosyalarını ve `.antigravity/AGENTS-REFERENCE.md`'yi aç.
 - Çakışmada `AGENTS.md` kazanır. Bu dosyaya kural yazılmaz: kural `AGENTS.md`'ye yazılır, ardından
-  `python3 .antigravity/scripts/sync_adapters.py` çalıştırılır.
+  `python3 scripts/ees/sync_adapters.py` çalıştırılır.
 - `AGENTS.md`'yi bu dosyaya içe aktarmayın (`@AGENTS.md`): Claude Code için yalnız Çekirdek bloğu hedeflenir; tam içe
   aktarmanın token maliyeti ölçülmedi.

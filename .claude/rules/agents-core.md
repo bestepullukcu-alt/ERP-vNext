@@ -1,4 +1,4 @@
-> **Üretilmiş kopya — elle düzenlemeyin.** Kaynak: `AGENTS.md` · kaynak özeti: `sha256:3358e7bb081b` · yeniden üret: `python3 .antigravity/scripts/sync_adapters.py`
+> **Üretilmiş kopya — elle düzenlemeyin.** Kaynak: `AGENTS.md` · kaynak özeti: `sha256:3358e7bb081b` · yeniden üret: `python3 scripts/ees/sync_adapters.py`
 
 ## Çekirdek — her işte geçerli davranış kuralları
 

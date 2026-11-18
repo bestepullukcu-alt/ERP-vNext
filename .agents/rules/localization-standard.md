@@ -4,7 +4,7 @@ globs: "**/*.resx, frontend/Diten.Web/Views/**/*.cshtml, frontend/Diten.Web/wwwr
 description: "Yerelleştirme standardı: Platform 2 dil, kiracı 7 dil; .resx yolu ve SharedResource ayrımı."
 ---
 
-> **Üretilmiş kopya — elle düzenlemeyin.** Kaynak: `.antigravity/rules/localization-standard.md` · kaynak özeti: `sha256:0d4c2dba2af6` · yeniden üret: `python3 .antigravity/scripts/sync_adapters.py`
+> **Üretilmiş kopya — elle düzenlemeyin.** Kaynak: `.antigravity/rules/localization-standard.md` · kaynak özeti: `sha256:0d4c2dba2af6` · yeniden üret: `python3 scripts/ees/sync_adapters.py`
 
 # GOLDEN RULE: Strict Localization (L10n) Standard
 

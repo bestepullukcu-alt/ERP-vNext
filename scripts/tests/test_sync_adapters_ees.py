@@ -1,6 +1,8 @@
-"""EES-BAGLAMA-01 (2026-11-16) — the EES lane cards are wired through sync_adapters without touching what every existing
-session loads by itself. Each test names the rule it guards; each was shown red by breaking that rule once (sabotage
-record in .ees/gecis/baglama-kaniti.md). Run by scripts/run_phase1_gates.sh:
+"""EES-BAGLAMA-01 (2026-11-16) — the EES cards are wired through sync_adapters without touching what every existing
+session loads by itself. Each test names the rule it guards. EES rebuild (2026-11-18): the generator lives in
+scripts/ees/, the EES names are English (.ees/cards/, 'card', 'tier', top / standard / light) and the manifest carries
+two pilot skills, ees-ct and ees-module-research; the cases that used the old pilot agents now use those two skills or an
+in-memory EES agent (probe_agent). Run by scripts/run_phase1_gates.sh:
 
     python3 -m unittest discover -s scripts/tests -p 'test_*.py'
 """
@@ -14,17 +16,33 @@ import unittest
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[2]
-SPEC = importlib.util.spec_from_file_location("sync_adapters", REPO / ".antigravity" / "scripts" / "sync_adapters.py")
+SPEC = importlib.util.spec_from_file_location("sync_adapters", REPO / "scripts" / "ees" / "sync_adapters.py")
 sa = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(sa)
 
-CARD_LIMITS = {"cekirdek": 70, "kule": 90, "hat": 110, "isci": 60, "denetci": 50}   # owner decision 2026-11-16
+CARD_BYTES = {"core": 10400, "ct": 10000}   # EES rebuild, 2026-11-18 (core raised to 10400 by the coordinator)
 OLD_ITEMS = {"agents-core", "l10n-agent", "security-agent", "module-pack-author", "resx-check", "control-tower",
              "localization-standard"}   # the 13 adapters from before the wiring
+EES_SKILLS = {   # id -> (source, compose, the one target)
+    "ees-ct": (".ees/skills/ct/SKILL.md", [".ees/cards/core.md", ".ees/cards/ct.md"], ".claude/skills/ees-ct/SKILL.md"),
+    "ees-module-research": (".ees/skills/module-research/SKILL.md", [], ".claude/skills/ees-module-research/SKILL.md"),
+}
 
 
 def from_ees(item: dict) -> bool:
     return sa.is_ees(item["source"]) or any(sa.is_ees(p) for p in item.get("compose", []))
+
+
+def probe_agent(data: dict) -> dict:
+    """An EES agent with a Claude Code and a Codex target, in memory only (validate_manifest reads no source for a
+    manifest frontmatter): the agent-only and Codex-only rules stay tested while the manifest has no EES agent."""
+    item = {"id": "ees-probe", "kind": "agent", "source": ".ees/agents/probe.md", "compose": [".ees/cards/core.md"],
+            "targets": [{"tool": "claude-code", "format": "markdown", "path": ".claude/agents/ees-probe.md",
+                         "frontmatter": {"name": "ees-probe", "description": "d", "tools": "Read"}},
+                        {"tool": "codex", "format": "codex-agent-toml", "path": ".codex/agents/ees-probe.toml",
+                         "fields": {"name": "ees-probe", "description": "d"}}]}
+    data["items"].append(item)
+    return item
 
 
 class PilotBoundary(unittest.TestCase):
@@ -54,64 +72,70 @@ class PilotBoundary(unittest.TestCase):
         sa.validate_manifest(self.manifest)
 
     def test_a_rules_target_from_ees_is_refused(self):
-        self.refused(lambda d: self.item(d, "ees-isci")["targets"].append(
-            {"tool": "claude-code", "format": "markdown", "path": ".claude/rules/ees-cekirdek.md"}), "pilot boundary")
+        self.refused(lambda d: self.item(d, "ees-ct")["targets"].append(
+            {"tool": "claude-code", "format": "markdown", "path": ".claude/rules/ees-core.md"}), "pilot boundary")
+        self.refused(lambda d: probe_agent(d)["targets"].append(
+            {"tool": "claude-code", "format": "markdown", "path": ".claude/rules/ees-core.md"}), "pilot boundary")
 
     def test_a_dot_slash_source_is_refused(self):
-        # Codex: './.ees/kartlar/cekirdek.md' passed the old text-prefix test and was written to .claude/rules
+        # Codex: './.ees/kartlar/cekirdek.md' (now .ees/cards/core.md) passed the old text-prefix test and was written to
+        # .claude/rules
         def change(d):
-            d["items"].append({"id": "ees-probe", "kind": "rule", "source": "./.ees/kartlar/cekirdek.md",
+            d["items"].append({"id": "ees-probe", "kind": "rule", "source": "./.ees/cards/core.md",
                                "targets": [{"tool": "claude-code", "format": "markdown", "path": ".claude/rules/ees-probe.md"}]})
         self.refused(change, "not a canonical repository path")
 
     def test_a_card_hidden_in_compose_still_counts_as_ees(self):
         def change(d):
             d["items"].append({"id": "probe", "kind": "rule", "source": ".antigravity/rules/localization-standard.md",
-                               "compose": [".ees/kartlar/cekirdek.md"],
+                               "compose": [".ees/cards/core.md"],
                                "targets": [{"tool": "claude-code", "format": "markdown", "path": ".claude/rules/probe.md"}]})
         self.refused(change, "pilot boundary")
 
     def test_a_codex_skill_target_is_refused(self):
-        self.refused(lambda d: self.item(d, "ees-hat")["targets"].append(
-            {"tool": "codex+antigravity", "format": "markdown", "path": ".agents/skills/ees-hat/SKILL.md",
-             "frontmatter": {"name": "ees-hat", "description": "d"}}), "pilot boundary")
+        self.refused(lambda d: self.item(d, "ees-ct")["targets"].append(
+            {"tool": "codex+antigravity", "format": "markdown", "path": ".agents/skills/ees-ct/SKILL.md",
+             "frontmatter": {"name": "ees-ct", "description": "d", "disable-model-invocation": True}}), "pilot boundary")
 
     def test_a_pilot_name_without_the_prefix_is_refused(self):
-        # Codex: id and paths kept, the real name fields set to the old agent's name
+        # Codex: id and paths kept, the real name fields set to an old name
+        self.refused(lambda d: self.item(d, "ees-module-research")["targets"][0]["frontmatter"].update(
+            name="module-research"), "prefix")
+
         def change(d):
-            for t in self.item(d, "ees-l10n-agent")["targets"]:
+            for t in probe_agent(d)["targets"]:
                 (t.get("frontmatter") or t.get("fields"))["name"] = "l10n-agent"
         self.refused(change, "prefix")
 
     def test_a_name_used_twice_for_one_tool_is_refused(self):
-        def change(d):
-            for t in self.item(d, "ees-belge-ajani")["targets"]:
-                (t.get("frontmatter") or t.get("fields"))["name"] = "ees-isci"
-        self.refused(change, "is used by")
+        self.refused(lambda d: self.item(d, "ees-module-research")["targets"][0]["frontmatter"].update(name="ees-ct"),
+                     "is used by")
 
     def test_a_pilot_skill_open_to_the_model_is_refused(self):
-        def change(d):
-            self.item(d, "ees-kule")["targets"][0]["frontmatter"]["disable-model-invocation"] = False
-        self.refused(change, "disable-model-invocation")
+        for name in EES_SKILLS:
+            with self.subTest(name=name):
+                self.refused(lambda d: self.item(d, name)["targets"][0]["frontmatter"].update(
+                    {"disable-model-invocation": False}), "disable-model-invocation")
+                self.refused(lambda d: self.item(d, name)["targets"][0]["frontmatter"].pop("disable-model-invocation"),
+                             "disable-model-invocation")
 
     def test_skill_rules_follow_the_target_path_not_the_kind(self):
         # blind check 3, Y1: an .ees 'agent' item sent to a skills folder escaped both skill rules
-        self.refused(lambda d: self.item(d, "ees-isci")["targets"].append(
+        self.refused(lambda d: probe_agent(d)["targets"].append(
             {"tool": "codex+antigravity", "format": "markdown", "path": ".agents/skills/ees-x/SKILL.md",
-             "frontmatter": {"name": "ees-isci", "description": "d"}}), "pilot boundary")
-        self.refused(lambda d: self.item(d, "ees-isci")["targets"].append(
+             "frontmatter": {"name": "ees-probe", "description": "d"}}), "pilot boundary")
+        self.refused(lambda d: probe_agent(d)["targets"].append(
             {"tool": "claude-code", "format": "markdown", "path": ".claude/skills/ees-x/SKILL.md",
              "frontmatter": {"name": "ees-x", "description": "d"}}), "disable-model-invocation")
 
     def test_an_unknown_kind_is_refused(self):
-        self.refused(lambda d: self.item(d, "ees-isci").update(kind="helper"), "unknown kind")
+        self.refused(lambda d: self.item(d, "ees-ct").update(kind="helper"), "unknown kind")
 
     def test_the_prefix_is_read_on_the_entry_name(self):
         # Y4: '/ees-' anywhere in the path was enough
-        def change(d):
-            t = self.item(d, "ees-isci")["targets"][0]
-            t["path"] = ".claude/agents/ees-dir/isci.md"
-        self.refused(change, "prefix")
+        self.refused(lambda d: self.item(d, "ees-ct")["targets"][0].update(path=".claude/skills/ees-dir/ct/SKILL.md"),
+                     "prefix")
+        self.refused(lambda d: probe_agent(d)["targets"][0].update(path=".claude/agents/ees-dir/probe.md"), "prefix")
 
     def test_codex_and_codex_antigravity_share_one_name_space(self):
         def change(d):
@@ -133,8 +157,8 @@ class PilotBoundary(unittest.TestCase):
         tmp = tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
         bad = Path(tmp.name) / "adapters.json"
-        data = self.broken(lambda d: self.item(d, "ees-isci")["targets"].append(
-            {"tool": "claude-code", "format": "markdown", "path": ".claude/rules/ees-cekirdek.md"}))
+        data = self.broken(lambda d: self.item(d, "ees-ct")["targets"].append(
+            {"tool": "claude-code", "format": "markdown", "path": ".claude/rules/ees-core.md"}))
         bad.write_text(json.dumps(data), encoding="utf-8")
         out = Path(tmp.name) / "out"
         targets = {t["path"] for i in data["items"] for t in i["targets"]}
@@ -152,8 +176,8 @@ class PilotBoundary(unittest.TestCase):
         self.assertIn("pilot boundary", buf.getvalue())
         self.assertFalse(out.exists() and any(out.rglob("*")), "an adapter was written despite a refused manifest")
 
-    def test_old_sources_carry_no_seviye(self):
-        # a seviye in an old source would change an old adapter's model field on the next regeneration
+    def test_old_sources_carry_no_tier(self):
+        # a tier in an old source would change an old adapter's model field on the next regeneration
         for item in self.manifest["items"]:
             if not from_ees(item):
                 block, _ = sa.split_frontmatter(sa.read_text(item["source"]) if item.get("extract") != "core" else "")
@@ -165,12 +189,68 @@ class PilotBoundary(unittest.TestCase):
         for name in OLD_ITEMS:
             self.assertFalse(from_ees(items[name]), name)
 
-    def test_every_card_has_the_owner_line_limit(self):
+    def test_every_card_has_its_byte_budget(self):
         files = {f["path"]: f for f in self.manifest["instruction_budget"]["files"]}
-        for card, limit in CARD_LIMITS.items():
-            spec = files.get(f".ees/kartlar/{card}.md")
+        for card, limit in CARD_BYTES.items():
+            spec = files.get(f".ees/cards/{card}.md")
             self.assertIsNotNone(spec, card)
-            self.assertEqual(spec.get("max_lines"), limit, card)
+            self.assertEqual(spec.get("max_bytes"), limit, card)
+        # every card an item composes has a budget, so no card grows unmeasured
+        for item in self.manifest["items"]:
+            for part in item.get("compose", []):
+                self.assertIn(part, files, f"{item['id']} composes {part} without a budget")
+
+    # --- EES rebuild (2026-11-18): the new wiring itself ---------------------------------------------------------
+    def test_the_generator_lives_in_scripts_ees(self):
+        self.assertEqual(Path(sa.__file__).resolve(), REPO / "scripts" / "ees" / "sync_adapters.py")
+        self.assertEqual(sa.ROOT, REPO)
+        self.assertEqual(sa.REGENERATE, "python3 scripts/ees/sync_adapters.py")
+        self.assertFalse((REPO / ".antigravity" / "scripts" / "sync_adapters.py").exists(), "two generators would disagree")
+
+    def test_the_two_pilot_skills_are_wired_as_decided(self):
+        items = {i["id"]: i for i in self.manifest["items"]}
+        self.assertEqual({i for i in items if from_ees(items[i])}, set(EES_SKILLS))
+        for name, (source, compose, path) in EES_SKILLS.items():
+            with self.subTest(name=name):
+                item = items[name]
+                self.assertEqual((item["kind"], item["source"], item.get("compose", [])), ("skill", source, compose))
+                # one Claude Code target only: Codex and Gemini read the sources directly
+                self.assertEqual([(t["tool"], t["path"]) for t in item["targets"]], [("claude-code", path)])
+                fm = item["targets"][0]["frontmatter"]
+                self.assertEqual(fm["name"], name)
+                self.assertIs(fm["disable-model-invocation"], True)
+                self.assertFalse(any(sa.is_model_key(k) for k in fm), "a skill's model comes from no field")
+        self.assertIn(".ees/skills", self.manifest["skill_roots"])
+
+    def test_the_tier_map_uses_the_english_tiers(self):
+        self.assertEqual(sa.TIERS, ("top", "standard", "light"))
+        tier_map = self.manifest["tier_map"]
+        self.assertIn(".ees/standards/model-tiers.md", tier_map["about"])
+        for tool, tiers in tier_map.items():
+            if tool != "about":
+                self.assertEqual(set(tiers), set(sa.TIERS), tool)
+
+    def test_the_ees_sources_say_card_and_tier_in_agreement_with_the_manifest(self):
+        items = {i["id"]: i for i in self.manifest["items"]}
+        for name in EES_SKILLS:
+            item = items[name]
+            block = sa.split_frontmatter(sa.read_text(item["source"]))[0]
+            self.assertIn(sa.source_tier(block, item["source"]), sa.TIERS, name)
+            card = sa.ees_key(block, "card", item["source"])
+            if card:
+                self.assertEqual(item["compose"][-1], f".ees/cards/{card}.md", name)
+            sa.render(item, item["targets"][0])   # the generator's own agreement check passes
+
+    def test_the_ct_card_must_be_composed_last(self):
+        # the ees-ct source says 'card: ct': a manifest that puts the ct card anywhere but last disagrees with it
+        item = json.loads(json.dumps(next(i for i in self.manifest["items"] if i["id"] == "ees-ct")))
+        self.assertEqual(sa.ees_key(sa.split_frontmatter(sa.read_text(item["source"]))[0], "card", item["source"]), "ct")
+        for compose in ([".ees/cards/ct.md", ".ees/cards/core.md"], [".ees/cards/core.md"], []):
+            with self.subTest(compose=compose):
+                item["compose"] = compose
+                with self.assertRaises(sa.ConfigError) as ctx:
+                    sa.render(item, item["targets"][0])
+                self.assertIn("says 'card: ct'", str(ctx.exception))
 
 
 class Features(unittest.TestCase):
@@ -195,9 +275,14 @@ class Features(unittest.TestCase):
         sa.rel = lambda path: paths.get(path) or self.real_rel(path)
 
     def test_too_many_lines_in_a_card_fails(self):
-        self.files(**{".ees__kartlar__x.md": "a\n" * 4})
-        budget = {"instruction_budget": {"files": [{"path": ".ees/kartlar/x.md", "max_lines": 3}]}}
-        self.assertEqual(sa.check_instruction_budget(budget)[0], ["OVERLINES .ees/kartlar/x.md has 4 lines; limit 3"])
+        self.files(**{".ees__cards__x.md": "a\n" * 4})
+        budget = {"instruction_budget": {"files": [{"path": ".ees/cards/x.md", "max_lines": 3}]}}
+        self.assertEqual(sa.check_instruction_budget(budget)[0], ["OVERLINES .ees/cards/x.md has 4 lines; limit 3"])
+
+    def test_too_many_bytes_in_a_card_fails(self):
+        self.files(**{".ees__cards__x.md": "a" * 11})
+        budget = {"instruction_budget": {"files": [{"path": ".ees/cards/x.md", "max_bytes": 10}]}}
+        self.assertEqual(sa.check_instruction_budget(budget)[0], ["OVERSIZE .ees/cards/x.md is 11 bytes; limit 10"])
 
     def test_line_count_ignores_windows_line_ends(self):
         p = Path(self.tmp.name) / "crlf.md"
@@ -207,13 +292,13 @@ class Features(unittest.TestCase):
         self.assertEqual(sa.check_instruction_budget(budget), ([], []))
 
     def test_composed_cards_come_first_and_are_named(self):
-        self.files(c1="# Kart 1\n", c2="# Kart 2\n", src="---\nseviye: standart\n---\n\nGövde\n")
+        self.files(c1="# Kart 1\n", c2="# Kart 2\n", src="---\ntier: standard\n---\n\nGövde\n")
         item = {"id": "x", "kind": "agent", "source": "src", "compose": ["c1", "c2"]}
         out = sa.render(item, {"tool": "other", "format": "markdown", "path": "p"})
         self.assertIn("Kaynak: `c1 + c2 + src`", out)
         self.assertLess(out.index("# Kart 1"), out.index("# Kart 2"))
         self.assertLess(out.index("# Kart 2"), out.index("Gövde"))
-        self.assertNotIn("seviye", out)
+        self.assertNotIn("tier", out)
 
     def test_a_card_change_changes_every_adapter_that_carries_it(self):
         item = {"id": "x", "kind": "agent", "source": "src", "compose": ["c1"]}
@@ -224,9 +309,9 @@ class Features(unittest.TestCase):
         after = sa.render(item, target)
         self.assertNotEqual(before.split("sha256:")[1][:12], after.split("sha256:")[1][:12])
 
-    def test_seviye_becomes_the_tools_model_fields(self):
-        self.files(src="---\nseviye: ust\n---\nGövde\n")
-        sa.TIER_MAP = {"claude-code": {"ust": {"model": "opus", "effort": "high"}}}
+    def test_tier_becomes_the_tools_model_fields(self):
+        self.files(src="---\ntier: top\n---\nGövde\n")
+        sa.TIER_MAP = {"claude-code": {"top": {"model": "opus", "effort": "high"}}}
         item = {"id": "x", "kind": "agent", "source": "src"}
         out = sa.render(item, {"tool": "claude-code", "format": "markdown", "path": ".claude/agents/x.md",
                                "frontmatter": {"name": "x", "description": "d"}})
@@ -235,17 +320,18 @@ class Features(unittest.TestCase):
                                  "fields": {"name": "x", "description": "d"}})
         self.assertNotIn("model", codex.split("developer_instructions")[0])   # no verified Codex mapping: no field
 
-    def test_a_commented_seviye_or_kart_line_fails(self):
+    def test_a_commented_tier_or_card_line_fails(self):
         # Codex: 'seviye: cok-ust # typo', 'kart: denetci # selected role' and 'seviye: standart # note' were skipped
-        for front in ("seviye: cok-ust # typo", "seviye: standart # note", "kart: denetci # selected role",
-                      "Seviye: ust", "  seviye: ust", 'seviye: "ust"', "seviye: ust\nseviye: hafif"):
+        # (the keys are 'tier' and 'card' since the EES rebuild)
+        for front in ("tier: very-top # typo", "tier: standard # note", "card: checker # selected role",
+                      "Tier: top", "  tier: top", 'tier: "top"', "tier: top\ntier: light"):
             self.files(c1="# Kart\n", src=f"---\n{front}\n---\nGövde\n")
             with self.assertRaises(sa.ConfigError, msg=front):
                 sa.render({"id": "x", "kind": "agent", "source": "src", "compose": ["c1"]},
                           {"tool": "other", "format": "markdown", "path": "p"})
 
     def test_a_quoted_ees_key_fails(self):
-        for front in ('"seviye": ust', "'kart': denetci", "{seviye: ust}"):
+        for front in ('"tier": top', "'card': checker", "{tier: top}"):
             self.files(c1="# Kart\n", src=f"---\n{front}\n---\nGövde\n")
             with self.assertRaises(sa.ConfigError, msg=front):
                 sa.render({"id": "x", "kind": "agent", "source": "src", "compose": ["c1"]},
@@ -272,35 +358,49 @@ class Features(unittest.TestCase):
 
     def test_an_unmapped_tool_target_may_not_write_its_own_model(self):
         # Codex: Codex has no mapping, so model = "test-model" in fields went into the TOML unchecked
-        self.files(src="---\nseviye: standart\n---\nGövde\n")
-        sa.TIER_MAP = {"claude-code": {"standart": {"model": "sonnet"}}}
+        self.files(src="---\ntier: standard\n---\nGövde\n")
+        sa.TIER_MAP = {"claude-code": {"standard": {"model": "sonnet"}}}
         with self.assertRaises(sa.ConfigError):
             sa.render({"id": "x", "kind": "agent", "source": "src"},
                       {"tool": "codex", "format": "codex-agent-toml", "path": "p",
                        "fields": {"name": "x", "description": "d", "model": "test-model"}})
 
-    def test_a_target_that_writes_its_own_model_beside_a_seviye_fails(self):
-        self.files(src="---\nseviye: ust\n---\nGövde\n")
-        sa.TIER_MAP = {"claude-code": {"ust": {"model": "opus"}}}
+    def test_a_target_that_writes_its_own_model_beside_a_tier_fails(self):
+        self.files(src="---\ntier: top\n---\nGövde\n")
+        sa.TIER_MAP = {"claude-code": {"top": {"model": "opus"}}}
         with self.assertRaises(sa.ConfigError):
             sa.render({"id": "x", "kind": "agent", "source": "src"},
                       {"tool": "claude-code", "format": "markdown", "path": "p",
                        "frontmatter": {"name": "x", "description": "d", "model": "haiku"}})
 
-    def test_a_kart_field_that_disagrees_with_the_manifest_fails(self):
-        self.files(**{"c1": "# Kart\n", "src": "---\nkart: denetci\n---\nGövde\n"})
+    def test_a_card_field_that_disagrees_with_the_manifest_fails(self):
+        self.files(**{"c1": "# Kart\n", "src": "---\ncard: checker\n---\nGövde\n"})
         with self.assertRaises(sa.ConfigError):
             sa.render({"id": "x", "kind": "agent", "source": "src", "compose": ["c1"]},
                       {"tool": "other", "format": "markdown", "path": "p"})
 
-    def test_an_unknown_seviye_fails(self):
-        self.files(src="---\nseviye: cok-ust\n---\nGövde\n")
-        with self.assertRaises(sa.ConfigError):
-            sa.render({"id": "x", "kind": "agent", "source": "src"}, {"tool": "other", "format": "markdown", "path": "p"})
+    def test_an_unknown_tier_fails(self):
+        for tier in ("very-top", "ust", "standart", "hafif"):   # the old Turkish tiers are unknown now
+            with self.subTest(tier=tier):
+                self.files(src=f"---\ntier: {tier}\n---\nGövde\n")
+                with self.assertRaises(sa.ConfigError):
+                    sa.render({"id": "x", "kind": "agent", "source": "src"},
+                              {"tool": "other", "format": "markdown", "path": "p"})
 
-    def test_a_skill_seviye_switches_no_model(self):
-        self.files(src="---\nseviye: ust\n---\nGövde\n")
-        sa.TIER_MAP = {"claude-code": {"ust": {"model": "opus"}}}
+    def test_an_unknown_tier_in_the_tier_map_fails(self):
+        saved = sa.read_text
+        sa.read_text = lambda path: json.dumps({**json.loads(saved(path)), "tier_map": {"claude-code": {"ust": {}}}}) \
+            if path == sa.MANIFEST else saved(path)
+        try:
+            with self.assertRaises(sa.ConfigError) as ctx:
+                sa.load_manifest()
+            self.assertIn("unknown tier ust", str(ctx.exception))
+        finally:
+            sa.read_text = saved
+
+    def test_a_skill_tier_switches_no_model(self):
+        self.files(src="---\ntier: top\n---\nGövde\n")
+        sa.TIER_MAP = {"claude-code": {"top": {"model": "opus"}}}
         out = sa.render({"id": "x", "kind": "skill", "source": "src"},
                         {"tool": "claude-code", "format": "markdown", "path": "p",
                          "frontmatter": {"name": "x", "description": "d", "disable-model-invocation": True}})

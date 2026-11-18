@@ -2,7 +2,7 @@
 
 **Durum:** yeniden kurulum sürüyor (Kasım 2026) ve yalnız bu dalda. Ana daldaki `.ees` bugüne kadarki pilot sürümüdür.
 
-Bu klasörde yalnız insanın yazdığı metinler durur. Kökte yalnız bu tabela ve dağıtım listesi bulunur; her şey bir klasörün içindedir: `cards/` (kartlar), `skills/` (komut metinleri), `templates/` (şablonlar), `standards/` (çizelge ve standartlar). Araçların okuduğu kopyaları kopyalama aracı üretir; kopyalar elle
+Bu klasörde yalnız insanın yazdığı metinler durur. Kökte yalnız bu tabela ve dağıtım listesi bulunur; her şey bir klasörün içindedir: `cards/` (kartlar), `skills/` (komut metinleri), `templates/` (şablonlar), `standards/` (çizelge ve standartlar). Araçların okuduğu kopyaları kopyalama aracı üretir (`python3 scripts/ees/sync_adapters.py`; denetim için `--check`); kopyalar elle
 düzenlenmez. Dosya, klasör ve kimlik adları İngilizce, metinler Türkçedir.
 
 | Yol | Ne | Durum |
@@ -14,7 +14,7 @@ düzenlenmez. Dosya, klasör ve kimlik adları İngilizce, metinler Türkçedir.
 | `templates/ct-summary.md` | Kulenin sahibe raporu | taslak |
 | `templates/owner-question.md` | Sahibe soru biçimi | taşındı; henüz gözden geçirilmedi |
 | `standards/model-tiers.md` | Model seviyeleri çizelgesi | taşındı; henüz gözden geçirilmedi |
-| `adapters.json` | Dağıtım listesi (kopyalama aracı okur) | yalnız eski düzenin 7 kaydı; yeni kayıtlar bağlanınca eklenir |
+| `adapters.json` | Dağıtım listesi (kopyalama aracı okur) | eski düzenin 7 kaydı ve kulenin 2 kaydı (kule komutu, modül araştırması) |
 
 Taşınan dosyaların içinde eski yollara ve eski kural numaralarına göndermeler durur; her dosya kendi başlığında gözden
 geçirilirken düzeltilir.

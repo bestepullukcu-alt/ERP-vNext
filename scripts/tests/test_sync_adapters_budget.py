@@ -18,7 +18,7 @@ import unittest
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[2]
-SPEC = importlib.util.spec_from_file_location("sync_adapters", REPO / ".antigravity" / "scripts" / "sync_adapters.py")
+SPEC = importlib.util.spec_from_file_location("sync_adapters", REPO / "scripts" / "ees" / "sync_adapters.py")
 sa = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(sa)
 
