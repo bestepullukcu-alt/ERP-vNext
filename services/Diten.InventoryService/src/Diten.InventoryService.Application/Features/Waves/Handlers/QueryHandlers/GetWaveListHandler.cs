@@ -14,7 +14,7 @@ namespace Diten.InventoryService.Application.Features.Waves.Handlers.QueryHandle
 /// <c>listWaves</c> (draft §4.1): the caller's company and the warehouse asked for — the warehouse is required (pack §8.1); earliest cutoff
 /// first; a bad parameter is 400.
 /// </summary>
-public sealed class GetWaveListHandler(IWaveRepository repository) : IRequestHandler<GetWaveListQuery, Response<WavePageDto>>
+public sealed class GetWaveListHandler(IWaveRepository repository, WaveFacts facts, WaveSupport support) : IRequestHandler<GetWaveListQuery, Response<WavePageDto>>
 {
     public async Task<Response<WavePageDto>> Handle(GetWaveListQuery request, CancellationToken ct)
     {
@@ -41,8 +41,21 @@ public sealed class GetWaveListHandler(IWaveRepository repository) : IRequestHan
 
         var page = await repository.ListAsync(new WaveQuery(warehouse, statuses, type, WaveSupport.Trimmed(request.Q), from, to, paging.Page, paging.PageSize), ct);
         var totals = await repository.TotalsAsync(page.Items.Select(w => w.Id).ToList(), ct);
-        return Response<WavePageDto>.Success(new WavePageDto(
-            page.Items.Select(w => WaveReads.Dto(w, totals.GetValueOrDefault(w.Id, WaveTotals.Empty))).ToList(), page.Total, paging.Page, paging.PageSize));
+        var items = new List<WaveDto>(page.Items.Count);
+        try
+        {
+            // DL-3: the list answers progress and risk too (the dashboard's "at risk" filter reads them); the warehouse is one, so is its setting
+            var settings = page.Items.Count == 0 ? null : await repository.FindSettingsAsync(warehouse, ct);
+            var now = support.Now();
+            foreach (var w in page.Items)
+                items.Add(await facts.WithProgressAsync(WaveReads.Dto(w, totals.GetValueOrDefault(w.Id, WaveTotals.Empty)), w, settings, now, ct));
+        }
+        catch (WavePlanning.Ports.WaveInventoryUnavailableException)
+        {
+            return WaveSupport.InventoryUnavailable<WavePageDto>();
+        }
+
+        return Response<WavePageDto>.Success(new WavePageDto(items, page.Total, paging.Page, paging.PageSize));
     }
 
     private static bool Instant(string? raw, out DateTimeOffset? value)

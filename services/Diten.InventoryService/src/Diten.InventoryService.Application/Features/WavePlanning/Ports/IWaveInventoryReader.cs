@@ -18,6 +18,9 @@ public sealed record WaveOutbound(Guid Id, string Number, Guid WarehouseId, stri
 {
     /// <summary>DL-2: the persisted pick plan — every planned bin of every allocation (pack §8.6 step 2, the route's input).</summary>
     public IReadOnlyList<WaveOutboundPick> Plan { get; init; } = [];
+
+    /// <summary>DL-3: the wave MOD-0178 holds the outbound's pick tasks issued for (null: none, or issued without a wave).</summary>
+    public Guid? PickIssuanceWaveId { get; init; }
 }
 
 /// <summary>One planned pick of an outbound: the allocation and the bin MOD-0178 planned for it.</summary>

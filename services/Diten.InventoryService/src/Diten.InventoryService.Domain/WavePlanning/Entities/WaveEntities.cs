@@ -82,6 +82,29 @@ public sealed class Wave : EntityBase
 
     /// <summary>Only while <see cref="WaveStatus.Releasing"/> / after the release: the request the maintenance service completes as it was sent.</summary>
     public WaveReleaseRequest? ReleaseRequest { get; set; }
+
+    // ── DL-3: every "recall the remaining tasks" of the wave (pack §4.1, §8.9, D-9) ──
+
+    public List<WaveRecall> Recalls { get; set; } = [];
+}
+
+/// <summary>One recall of a released wave: who, when, why, and which orders were withdrawn or had already started (pack §4.1).</summary>
+public sealed class WaveRecall
+{
+    public Guid By { get; set; }
+
+    public DateTimeOffset At { get; set; }
+
+    public string Reason { get; set; } = string.Empty;
+
+    public List<Guid> WithdrawnOutboundIds { get; set; } = [];
+
+    public List<Guid> StartedOutboundIds { get; set; } = [];
+
+    public WaveRecall Copy() => new()
+    {
+        By = By, At = At, Reason = Reason, WithdrawnOutboundIds = [.. WithdrawnOutboundIds], StartedOutboundIds = [.. StartedOutboundIds]
+    };
 }
 
 /// <summary>Pack §4.1 <c>ReleaseRequest</c>: the release request as sent, so a recovery finishes the SAME request.</summary>
@@ -195,6 +218,9 @@ public sealed class WaveOrder : EntityBase
     public List<string> IssuedTaskNumbers { get; set; } = [];
 
     public DateTimeOffset? IssuedAtUtc { get; set; }
+
+    /// <summary>DL-3 (D-13): the wave the order was moved to by "move to the next wave"; null otherwise.</summary>
+    public Guid? MovedToWaveId { get; set; }
 }
 
 /// <summary>

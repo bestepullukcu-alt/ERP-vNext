@@ -304,6 +304,14 @@ public sealed class WaveRepository : IWaveRepository
             return owner._events.InsertManyAsync(session, events, new InsertManyOptions { IsOrdered = true }, cancellationToken);
         }
 
+        public async Task MarkOrderMovedAsync(Guid orderId, Guid targetWaveId, DateTimeOffset at, CancellationToken cancellationToken = default)
+        {
+            var f = Builders<WaveOrder>.Filter;
+            await owner._orders.UpdateOneAsync(session, owner.Company<WaveOrder>() & f.Eq(x => x.Id, orderId) & f.Eq(x => x.Active, false),
+                Builders<WaveOrder>.Update.Set(x => x.MovedToWaveId, targetWaveId).Set(x => x.UpdatedAt, at).Inc(x => x.Version, 1),
+                cancellationToken: cancellationToken);
+        }
+
         public Task InsertExceptionsAsync(IReadOnlyList<WaveException> exceptions, CancellationToken cancellationToken = default)
         {
             if (exceptions.Count == 0) return Task.CompletedTask;

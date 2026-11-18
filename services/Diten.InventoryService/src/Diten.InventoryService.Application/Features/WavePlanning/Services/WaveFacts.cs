@@ -45,8 +45,16 @@ public sealed class WaveFacts
         var owner = opened.SelectMany(m => m.IssuedTaskIds.Select(id => (id, m.OutboundId))).GroupBy(x => x.id).ToDictionary(g => g.Key, g => g.First().OutboundId);
         var lineSeq = wave.PickPlan.GroupBy(p => (p.OutboundId, p.AllocSeq)).ToDictionary(g => g.Key, g => g.First().LineSeq);
 
-        var orderFacts = members.Select(m => new WaveOrderFact(m.OutboundId, m.OutboundNumber, m.State, outbounds.GetValueOrDefault(m.OutboundId)?.Status, m.IssuedAtUtc))
-            .ToList();
+        var orderFacts = members.Select(m =>
+        {
+            var outbound = outbounds.GetValueOrDefault(m.OutboundId);
+            return new WaveOrderFact(m.OutboundId, m.OutboundNumber, m.State, outbound?.Status, m.IssuedAtUtc)
+            {
+                // MOD-0178 no longer holds it as issued by this wave and did not cancel it: the port withdrew it
+                Detached = m.State == WaveOrderState.Issued && outbound is not null && outbound.Status != WaveReconcileRules.OutboundCancelled
+                           && !(outbound.PickIssuanceState == WaveReconcileRules.PickIssued && outbound.PickIssuanceWaveId == wave.Id)
+            };
+        }).ToList();
         var taskFacts = tasks.Select(t =>
         {
             var outboundId = owner[t.Id];
@@ -57,5 +65,22 @@ public sealed class WaveFacts
         }).ToList();
         var complete = tasks.Count == taskIds.Count && opened.All(m => outbounds.ContainsKey(m.OutboundId));
         return new WaveFactSet(members, orderFacts, taskFacts, complete);
+    }
+
+    /// <summary>
+    /// The wave as a read answers it (pack §8.8, §8.11): with the progress and the risk computed NOW for a wave that issued tasks. Nothing
+    /// is stored. Throws <c>WaveInventoryUnavailableException</c> when MOD-0178's data cannot be read.
+    /// </summary>
+    public async Task<Waves.WaveDto> WithProgressAsync(Waves.WaveDto dto, Wave wave, WaveWarehouseSettings? settings, DateTimeOffset now, CancellationToken ct)
+    {
+        if (wave.Status is not (WaveStatus.Released or WaveStatus.Picking or WaveStatus.Completed or WaveStatus.PartiallyCompleted)) return dto;
+        var facts = await ReadAsync(wave, ct);
+        var progress = WaveReconcileRules.Progress(facts.Orders, facts.Tasks);
+        return dto with
+        {
+            Progress = new Waves.WaveProgressDto(progress.PickPercent, progress.PackPercent, progress.ShipPercent, progress.ReadyToShipCount),
+            AtRisk = WaveReconcileRules.AtRisk(wave.Status, wave.CutoffAtUtc, now, progress.PickPercent,
+                settings?.RiskMinutesBeforeCutoff ?? WaveRules.DefaultRiskMinutesBeforeCutoff, settings?.RiskProgressPercent ?? WaveRules.DefaultRiskProgressPercent)
+        };
     }
 }

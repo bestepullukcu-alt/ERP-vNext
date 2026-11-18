@@ -89,6 +89,25 @@ public static class WaveDraftContract
           "releasedBy": { "$ref": "#/$defs/Uuid" }, "releasedAt": { "$ref": "#/$defs/DateTime" },
           "cancelledBy": { "$ref": "#/$defs/Uuid" }, "cancelledAt": { "$ref": "#/$defs/DateTime" }, "cancelReason": { "$ref": "#/$defs/Text" },
           "completedAt": { "$ref": "#/$defs/DateTime" },
+          "progress": {
+            "type": "object", "additionalProperties": false, "required": ["pickPercent", "packPercent", "shipPercent", "readyToShipCount"],
+            "properties": {
+              "pickPercent": { "type": "integer", "minimum": 0, "maximum": 100 }, "packPercent": { "type": "integer", "minimum": 0, "maximum": 100 },
+              "shipPercent": { "type": "integer", "minimum": 0, "maximum": 100 }, "readyToShipCount": { "$ref": "#/$defs/Count" }
+            }
+          },
+          "atRisk": { "type": "boolean" },
+          "recalls": {
+            "type": "array", "minItems": 1,
+            "items": {
+              "type": "object", "additionalProperties": false, "required": ["by", "at", "reason", "withdrawnOutboundIds", "startedOutboundIds"],
+              "properties": {
+                "by": { "$ref": "#/$defs/Uuid" }, "at": { "$ref": "#/$defs/DateTime" }, "reason": { "type": "string", "minLength": 10, "maxLength": 500 },
+                "withdrawnOutboundIds": { "type": "array", "items": { "$ref": "#/$defs/Uuid" } },
+                "startedOutboundIds": { "type": "array", "items": { "$ref": "#/$defs/Uuid" } }
+              }
+            }
+          },
           "routeSummary": {
             "type": "object", "additionalProperties": false, "required": ["taskCount", "fallbackCount", "proxyDistance", "computedAtUtc", "algorithm"],
             "properties": {
@@ -140,7 +159,7 @@ public static class WaveDraftContract
           "addedBy": { "$ref": "#/$defs/Uuid" }, "addedAt": { "$ref": "#/$defs/DateTime" }, "addedVia": { "enum": ["Manual", "Suggestion"] },
           "closedBy": { "$ref": "#/$defs/Uuid" }, "closedAt": { "$ref": "#/$defs/DateTime" }, "closeReason": { "$ref": "#/$defs/Text" },
           "issuedTaskNumbers": { "type": "array", "items": { "type": "string", "pattern": "^[A-Z]{2,5}-PCK-\\d{6,}$" } },
-          "issuedAtUtc": { "$ref": "#/$defs/DateTime" },
+          "issuedAtUtc": { "$ref": "#/$defs/DateTime" }, "movedToWaveId": { "$ref": "#/$defs/Uuid" },
           "version": { "type": "integer", "minimum": 1 }
         }
       },

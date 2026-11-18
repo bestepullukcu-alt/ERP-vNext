@@ -44,9 +44,36 @@ public static class WaveReads
             RouteSummary = w.RouteSummary is { } r
                 ? new WaveRouteSummaryDto(r.TaskCount, r.FallbackCount, r.ProxyDistance, WaveSupport.Wire(r.ComputedAtUtc), r.Algorithm)
                 : null,
+            Recalls = w.Recalls.Count == 0
+                ? null
+                : w.Recalls.Select(r => new WaveRecallDto(r.By.ToString("D"), WaveSupport.Wire(r.At), r.Reason,
+                    r.WithdrawnOutboundIds.Select(x => x.ToString("D")).ToList(), r.StartedOutboundIds.Select(x => x.ToString("D")).ToList())).ToList(),
             Version = w.Version
         };
     }
+
+    public static WaveExceptionDto Exception(WaveException e) => new()
+    {
+        ExceptionId = e.Id.ToString("D"),
+        WaveId = e.WaveId.ToString("D"),
+        WaveNumber = e.WaveNumber,
+        WarehouseId = e.WarehouseId.ToString("D"),
+        Kind = e.Kind.ToString(),
+        OutboundId = e.OutboundId?.ToString("D"),
+        OutboundNumber = e.OutboundNumber,
+        TaskId = e.TaskId?.ToString("D"),
+        TaskNumber = e.TaskNumber,
+        LineSeq = e.LineSeq,
+        DetectedAt = WaveSupport.Wire(e.DetectedAt),
+        Status = e.Status.ToString(),
+        Resolution = e.Resolution is { } r
+            ? new WaveExceptionResolutionDto
+            {
+                Action = r.Action.ToString(), TargetWaveId = r.TargetWaveId?.ToString("D"), By = r.By?.ToString("D"), At = WaveSupport.Wire(r.At), Reason = r.Reason
+            }
+            : null,
+        Version = e.Version
+    };
 
     public static WaveOrderDto Order(WaveOrder o) => new()
     {
@@ -65,6 +92,7 @@ public static class WaveReads
         CloseReason = o.CloseReason,
         IssuedTaskNumbers = o.IssuedAtUtc is null ? null : o.IssuedTaskNumbers.Order(StringComparer.Ordinal).ToList(),
         IssuedAtUtc = WaveSupport.Wire(o.IssuedAtUtc),
+        MovedToWaveId = o.MovedToWaveId?.ToString("D"),
         Version = o.Version
     };
 

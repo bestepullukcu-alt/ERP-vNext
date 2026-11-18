@@ -49,6 +49,16 @@ public sealed record WaveDto
     public string? CancelReason { get; init; }
     public string? CompletedAt { get; init; }
     public WaveRouteSummaryDto? RouteSummary { get; init; }
+
+    /// <summary>DL-3 (draft §3.1): computed at read time for a wave that issued tasks; absent otherwise. Never stored.</summary>
+    public WaveProgressDto? Progress { get; init; }
+
+    /// <summary>DL-3 (pack §8.11): computed at read time together with <see cref="Progress"/>; absent otherwise.</summary>
+    public bool? AtRisk { get; init; }
+
+    /// <summary>DL-3 (pack §4.1): the recalls of the wave; absent when there is none.</summary>
+    public IReadOnlyList<WaveRecallDto>? Recalls { get; init; }
+
     public required int Version { get; init; }
     public string ContractVersion { get; init; } = WaveContract.ContractVersion;
 }
@@ -71,7 +81,76 @@ public sealed record WaveOrderDto
     public string? CloseReason { get; init; }
     public IReadOnlyList<string>? IssuedTaskNumbers { get; init; }
     public string? IssuedAtUtc { get; init; }
+
+    /// <summary>DL-3 (D-13): the wave the order was moved to; absent otherwise.</summary>
+    public string? MovedToWaveId { get; init; }
+
     public required int Version { get; init; }
+}
+
+/// <summary>Draft §3.1 DL-3 <c>progress</c> — whole percentages of counts (pack §8.8), never of quantities.</summary>
+public sealed record WaveProgressDto(int PickPercent, int PackPercent, int ShipPercent, int ReadyToShipCount);
+
+/// <summary>Pack §4.1 <c>Recalls[]</c>.</summary>
+public sealed record WaveRecallDto(string By, string At, string Reason, IReadOnlyList<string> WithdrawnOutboundIds, IReadOnlyList<string> StartedOutboundIds);
+
+/// <summary>Draft §3.9 <c>WaveRecallResult</c> rows.</summary>
+public sealed record WaveRecallOrderDto(string OutboundId, string OutboundNumber);
+
+public sealed record WaveRecallFailureDto(string OutboundId, string Code);
+
+/// <summary>Draft §3.9 <c>WaveRecallResult</c>: a partial failure is a 200 with its rows in <see cref="Failed"/> (pack §8.9).</summary>
+public sealed record WaveRecallResultDto(WaveDto Wave, IReadOnlyList<WaveRecallOrderDto> Withdrawn, IReadOnlyList<WaveRecallOrderDto> Started,
+    IReadOnlyList<WaveRecallFailureDto> Failed);
+
+/// <summary>Draft §3.9 <c>WaveException.resolution</c>.</summary>
+public sealed record WaveExceptionResolutionDto
+{
+    public required string Action { get; init; }
+    public string? TargetWaveId { get; init; }
+    public string? By { get; init; }
+    public required string At { get; init; }
+    public string? Reason { get; init; }
+}
+
+/// <summary>Draft §3.9 <c>WaveException</c> (pack §4.4). <c>outboundId</c> / <c>outboundNumber</c> are absent for <c>CutoffMissed</c> — the subject is the wave.</summary>
+public sealed record WaveExceptionDto
+{
+    public required string ExceptionId { get; init; }
+    public required string WaveId { get; init; }
+    public required string WaveNumber { get; init; }
+    public required string WarehouseId { get; init; }
+    public required string Kind { get; init; }
+    public string? OutboundId { get; init; }
+    public string? OutboundNumber { get; init; }
+    public string? TaskId { get; init; }
+    public string? TaskNumber { get; init; }
+    public int? LineSeq { get; init; }
+    public required string DetectedAt { get; init; }
+    public required string Status { get; init; }
+    public WaveExceptionResolutionDto? Resolution { get; init; }
+    public required int Version { get; init; }
+}
+
+public sealed record WaveExceptionPageDto(IReadOnlyList<WaveExceptionDto> Items, long Total, int Page, int PageSize, string ContractVersion = WaveContract.ContractVersion);
+
+/// <summary>Draft §4.2 <c>resolveWaveException</c> answer: the exception and, when the action touched them, the wave and the target wave.</summary>
+public sealed record WaveResolveResultDto
+{
+    public required WaveExceptionDto Exception { get; init; }
+    public WaveDto? Wave { get; init; }
+    public WaveDto? TargetWave { get; init; }
+}
+
+/// <summary>Draft §3.9 <c>WaveDashboard</c> (pack §8.15): the KPI counts of a warehouse, computed at read time.</summary>
+public sealed record WaveDashboardDto
+{
+    public required long ReleasedToday { get; init; }
+    public required int Open { get; init; }
+    public required int AtRisk { get; init; }
+    public int? AvgCompletionMinutes7d { get; init; }
+    public required long OpenExceptions { get; init; }
+    public required long DeferredNotInWave { get; init; }
 }
 
 /// <summary>Draft §3.3 <c>WaveEvent</c> — the actor is a user (<see cref="ActorUserId"/>) or the system (<see cref="System"/> = true).</summary>

@@ -77,6 +77,16 @@ public sealed class ReconcileWaveHandler : WaveCommandHandler, IRequestHandler<R
             }));
         }
 
+        var detached = facts.Members.Where(m => m.State == WaveOrderState.Issued && plan.DetachedOutboundIds.Contains(m.OutboundId)).ToList();
+        foreach (var member in detached)
+        {
+            events.Add(Support.SystemEvent(copy, WaveEventKind.OrderWithdrawn, now, new Dictionary<string, string?>(StringComparer.Ordinal)
+            {
+                ["outboundId"] = member.OutboundId.ToString("D"), ["outboundNumber"] = member.OutboundNumber,
+                ["reason"] = WaveReconcileRules.CloseReasonWithdrawnInWarehouse
+            }));
+        }
+
         var raised = plan.Raise.Select(r => WaveExceptions.New(wave, r, now)).ToList();
         foreach (var exception in raised) events.Add(Support.SystemEvent(copy, WaveEventKind.ExceptionRaised, now, WaveExceptions.Data(exception)));
 
@@ -114,6 +124,13 @@ public sealed class ReconcileWaveHandler : WaveCommandHandler, IRequestHandler<R
                 {
                     if (!await session.CloseOrderAsync(member.Id, member.Version, WaveOrderState.Issued, WaveOrderState.OrderCancelled,
                             WaveReconcileRules.OutboundCancelled, null, now, tx))
+                        throw new WaveMembershipChangedException();
+                }
+
+                foreach (var member in detached)
+                {
+                    if (!await session.CloseOrderAsync(member.Id, member.Version, WaveOrderState.Issued, WaveOrderState.Withdrawn,
+                            WaveReconcileRules.CloseReasonWithdrawnInWarehouse, null, now, tx))
                         throw new WaveMembershipChangedException();
                 }
 

@@ -71,6 +71,9 @@ public class WaveApiFactory : WarehouseApiFactory
     /// </summary>
     public ConcurrentDictionary<Guid, Func<WaveIssuanceCall, Func<Task<WaveIssueResult>>, Task<WaveIssueResult>>> AroundIssuance { get; } = new();
 
+    /// <summary>DL-3 seam, per tenant: a failure MOD-0178's port throws INSTEAD of withdrawing the given outbound (a technical failure of one order).</summary>
+    public ConcurrentDictionary<Guid, Func<Guid, Exception?>> WithdrawFailure { get; } = new();
+
     /// <summary>DL-2: every call of the issuance port, in order (kind + outbound), per tenant.</summary>
     public ConcurrentDictionary<Guid, ConcurrentQueue<WaveIssuanceCall>> IssuanceCalls { get; } = new();
 
@@ -199,6 +202,7 @@ public sealed class SeamedWavePickIssuance(WavePickIssuanceService inner, ITenan
     public Task<WaveWithdrawResult> WithdrawAsync(WaveWithdrawRequest request, CancellationToken cancellationToken = default)
     {
         factory.IssuanceCalls.GetOrAdd(tenant.TenantId, _ => new ConcurrentQueue<WaveIssuanceCall>()).Enqueue(new WaveIssuanceCall("Withdraw", request.OutboundId));
+        if (factory.WithdrawFailure.TryGetValue(tenant.TenantId, out var failure) && failure(request.OutboundId) is { } thrown) throw thrown;
         return inner.WithdrawAsync(request, cancellationToken);
     }
 }
@@ -359,6 +363,9 @@ public sealed class SeamedWaveRepository(WaveRepository inner, ITenantContext te
 
         public Task InsertExceptionsAsync(IReadOnlyList<WaveException> exceptions, CancellationToken cancellationToken = default)
             => inner.InsertExceptionsAsync(exceptions, cancellationToken);
+
+        public Task MarkOrderMovedAsync(Guid orderId, Guid targetWaveId, DateTimeOffset at, CancellationToken cancellationToken = default)
+            => inner.MarkOrderMovedAsync(orderId, targetWaveId, at, cancellationToken);
 
         public Task<bool> CloseExceptionAsync(Guid exceptionId, int expectedVersion, WaveExceptionStatus to, WaveExceptionResolution resolution,
             CancellationToken cancellationToken = default)

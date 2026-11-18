@@ -29,6 +29,8 @@ public static class WaveContract
 
     // DL-2 (draft §4.2)
     public const string OpReleaseWave = "releaseWave";
+    public const string OpRecallWaveRemaining = "recallWaveRemaining";
+    public const string OpResolveWaveException = "resolveWaveException";
 
     // addWaveOrders / removeWaveOrders row outcomes (draft §3.6)
     public const string RowAdded = "Added";

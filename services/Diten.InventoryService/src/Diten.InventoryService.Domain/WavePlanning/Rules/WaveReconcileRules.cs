@@ -18,7 +18,14 @@ public sealed record WaveTaskFact(Guid TaskId, string Number, Guid OutboundId, s
 }
 
 /// <summary>A membership of the wave with the status of its outbound in MOD-0178 (null when the outbound could not be read).</summary>
-public sealed record WaveOrderFact(Guid OutboundId, string OutboundNumber, WaveOrderState State, string? OutboundStatus, DateTimeOffset? IssuedAtUtc);
+public sealed record WaveOrderFact(Guid OutboundId, string OutboundNumber, WaveOrderState State, string? OutboundStatus, DateTimeOffset? IssuedAtUtc)
+{
+    /// <summary>
+    /// The membership says Issued but MOD-0178 no longer holds the outbound as issued by THIS wave (and did not cancel it): the port
+    /// withdrew it and the 0180 write that follows the port call did not happen (a stopped request). The round closes it as Withdrawn.
+    /// </summary>
+    public bool Detached { get; init; }
+}
 
 /// <summary>The three percentages of pack §8.8 — counts, never quantities — and the orders that are ready to ship.</summary>
 public sealed record WaveProgress(int PickPercent, int PackPercent, int ShipPercent, int ReadyToShipCount, int CompletedTaskCount, int TotalTaskCount)
@@ -36,7 +43,10 @@ public sealed record WaveExceptionFinding(WaveExceptionKind Kind, string Subject
 public sealed record WaveReconcilePlan(WaveStatus? NewStatus, DateTimeOffset? CompletedAt, IReadOnlyList<Guid> CancelledOutboundIds,
     IReadOnlyList<WaveExceptionFinding> Raise, IReadOnlyList<string> ClearSubjectKeys)
 {
-    public bool Empty => NewStatus is null && CancelledOutboundIds.Count == 0 && Raise.Count == 0 && ClearSubjectKeys.Count == 0;
+    /// <summary>Issued memberships whose outbound MOD-0178 already withdrew from this wave: closed as Withdrawn by the round.</summary>
+    public IReadOnlyList<Guid> DetachedOutboundIds { get; init; } = [];
+
+    public bool Empty => NewStatus is null && CancelledOutboundIds.Count == 0 && Raise.Count == 0 && ClearSubjectKeys.Count == 0 && DetachedOutboundIds.Count == 0;
 }
 
 /// <summary>
@@ -59,6 +69,12 @@ public static class WaveReconcileRules
     public const string OutboundReadyToShip = "ReadyToShip";
     public const string OutboundShipped = "Shipped";
     public const string OutboundCancelled = "Cancelled";
+
+    /// <summary>MOD-0178 <c>PickIssuance.State</c> of an outbound whose pick tasks are open.</summary>
+    public const string PickIssued = "Issued";
+
+    /// <summary>The <c>CloseReason</c> of a membership the round closed because MOD-0178 had already withdrawn its outbound.</summary>
+    public const string CloseReasonWithdrawnInWarehouse = "WithdrawnInWarehouse";
 
     /// <summary>A whole percentage, halves away from zero (4 of 6 is 67); nothing of nothing is 0.</summary>
     public static int Percent(int part, int whole) => whole <= 0 ? 0 : (int)Math.Round(part * 100m / whole, MidpointRounding.AwayFromZero);
@@ -126,6 +142,8 @@ public static class WaveReconcileRules
         foreach (var order in cancelled) Raise(WaveExceptionKind.OrderCancelledInWave, Key(WaveExceptionKind.OrderCancelledInWave, waveId, order.OutboundId), order, null);
 
         var cancelledIds = cancelled.Select(o => o.OutboundId).ToHashSet();
+        var detached = orders.Where(o => o.State == WaveOrderState.Issued && o.Detached && !cancelledIds.Contains(o.OutboundId)).Select(o => o.OutboundId).ToList();
+        cancelledIds.UnionWith(detached);       // neither group is an Issued order of the wave any more
         var issued = orders.Where(o => o.State == WaveOrderState.Issued && !cancelledIds.Contains(o.OutboundId)).ToDictionary(o => o.OutboundId);
         var issuedTasks = tasks.Where(t => issued.ContainsKey(t.OutboundId)).ToList();
         var stillWaiting = new HashSet<string>(StringComparer.Ordinal);
@@ -157,7 +175,7 @@ public static class WaveReconcileRules
         DateTimeOffset? completedAt = null;
         if (issuedTasks.All(t => t.Terminal))
         {
-            var partial = cancelled.Count > 0
+            var partial = cancelled.Count > 0 || detached.Count > 0
                           || orders.Any(o => o.State is WaveOrderState.Withdrawn or WaveOrderState.Excluded or WaveOrderState.OrderCancelled);
             next = partial ? WaveStatus.PartiallyCompleted : WaveStatus.Completed;
             var ends = tasks.Where(t => t.TerminalAtUtc is not null).Select(t => t.TerminalAtUtc!.Value).ToList();
@@ -172,7 +190,7 @@ public static class WaveReconcileRules
         if (now > cutoffAtUtc && next is not (WaveStatus.Completed or WaveStatus.PartiallyCompleted))
             Raise(WaveExceptionKind.CutoffMissed, Key(WaveExceptionKind.CutoffMissed, waveId), null, null);
 
-        return new WaveReconcilePlan(next, completedAt, cancelled.Select(o => o.OutboundId).ToList(), raise, clear);
+        return new WaveReconcilePlan(next, completedAt, cancelled.Select(o => o.OutboundId).ToList(), raise, clear) { DetachedOutboundIds = detached };
     }
 
     /// <summary>The actions an Open exception of a kind accepts (pack §8.10 table).</summary>

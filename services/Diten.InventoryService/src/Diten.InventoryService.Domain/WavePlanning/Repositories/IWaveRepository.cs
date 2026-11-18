@@ -161,6 +161,9 @@ public interface IWaveWriteSession
 
     Task InsertEventsAsync(IReadOnlyList<WaveEvent> events, CancellationToken cancellationToken = default);
 
+    /// <summary>DL-3 (D-13): notes on a CLOSED membership the wave its order was moved to. A display fact — the membership stays closed.</summary>
+    Task MarkOrderMovedAsync(Guid orderId, Guid targetWaveId, DateTimeOffset at, CancellationToken cancellationToken = default);
+
     /// <summary>DL-3: opens exceptions. A detection key the queue already holds is a <see cref="WaveDuplicateException"/> (the transaction aborts).</summary>
     Task InsertExceptionsAsync(IReadOnlyList<WaveException> exceptions, CancellationToken cancellationToken = default);
 
