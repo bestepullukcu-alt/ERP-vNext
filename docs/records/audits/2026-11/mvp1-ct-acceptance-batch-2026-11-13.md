@@ -320,3 +320,7 @@ Hat `feature/sce/mod-0173-inventory-ledger-valuation`: origin/main `f21ab5891` h
   (4) "Riskli olanlar" süzgeci DL-4; (5) perm-label ailesi `secondary`, Perm.Entity `WAVESEXCEPTIONS` kabul; (6) tasarım notları
   (anahtarda onay sıra numarası, başarısız recall anahtar saklamaz, istisna eylemi dalga Version'ını artırır, yeniden Ineligible ikinci
   kayıt açmaz) kabul; (7) geliştirme worktree'leri bu kayıttan sonra kaldırılır.
+- Açık 1 kapandı (2026-11-18): `6cdb92e43` (test-only, XMC-001 Beste) — ortak `InventoryApiFactory` her test host'unda
+  `CentralAudit:DispatcherEnabled=false` (üretim varsayılanı `true`, `CentralAuditOptions.cs:49`, değişmedi); iki açık-sweep testi
+  zaten `PutawayCentralAuditAloneCollection`'da. Yeni `SharedTestHostCentralAuditTests` (2 test); sabotaj (ayar kaldırıldı) 2 / 2 kırmızı
+  ("Expected AwaitingCommand, Actual Pending" — kök neden doğrudan). CT: Inventory 2662 / 2658 / 0 / 4 (`6cdb92e43`).
