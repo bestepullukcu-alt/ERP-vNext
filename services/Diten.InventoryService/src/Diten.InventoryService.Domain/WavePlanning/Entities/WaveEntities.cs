@@ -234,6 +234,60 @@ public sealed class WaveEvent : EntityBase
 /// thresholds, no time zone. <see cref="GateSeq"/> is a SYSTEM counter raised by every membership write of the warehouse in its own transaction
 /// (pack §8.19 "Sıralama") — it is not <see cref="EntityBase.Version"/> and does not disturb the user's If-Match.
 /// </summary>
+/// <summary>
+/// MOD-0180 DL-3 — one row of the exception queue (pack §4.4; collection <c>wms_wave_exceptions</c>). <see cref="SubjectKey"/> is the
+/// detection key <c>{Kind}:{waveId}[:{outboundId}[:{taskId}[:{seq}]]]</c>, unique per tenant + company: the same condition never opens a
+/// second row, also not after the first one was Ignored. Never deleted; <see cref="EntityBase.Version"/> is the If-Match of its actions.
+/// It carries no stock and no quantity — the subject is named by ids and display copies of numbers only.
+/// </summary>
+public sealed class WaveException : EntityBase
+{
+    public Guid WaveId { get; set; }
+
+    /// <summary>Display copy of the wave's number (the queue lists it without reading the wave).</summary>
+    public string WaveNumber { get; set; } = string.Empty;
+
+    public Guid WarehouseId { get; set; }
+
+    public WaveExceptionKind Kind { get; set; }
+
+    public string SubjectKey { get; set; } = string.Empty;
+
+    /// <summary>The order the exception is about; none for <see cref="WaveExceptionKind.CutoffMissed"/> (the wave itself).</summary>
+    public Guid? OutboundId { get; set; }
+
+    public string? OutboundNumber { get; set; }
+
+    public Guid? TaskId { get; set; }
+
+    public string? TaskNumber { get; set; }
+
+    public int? LineSeq { get; set; }
+
+    /// <summary>When it was detected: the reconcile round's time, or the release's time for an exception the release opens (CT decision 2026-11-14).</summary>
+    public DateTimeOffset DetectedAt { get; set; }
+
+    public WaveExceptionStatus Status { get; set; } = WaveExceptionStatus.Open;
+
+    public WaveExceptionResolution? Resolution { get; set; }
+}
+
+/// <summary>How and by whom an exception was closed (pack §4.4); <see cref="By"/> is null for the system's own close.</summary>
+public sealed class WaveExceptionResolution
+{
+    public WaveExceptionAction Action { get; set; }
+
+    public Guid? TargetWaveId { get; set; }
+
+    public Guid? By { get; set; }
+
+    public DateTimeOffset At { get; set; }
+
+    public string? Reason { get; set; }
+
+    public WaveExceptionResolution Copy() => (WaveExceptionResolution)MemberwiseClone();
+}
+
 public sealed class WaveWarehouseSettings : EntityBase
 {
     public Guid WarehouseId { get; set; }

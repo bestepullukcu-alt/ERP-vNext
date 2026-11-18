@@ -215,7 +215,7 @@ public sealed class WaveArchitectureTests(WaveApiFactory factory) : IClassFixtur
         var types = typeof(Wave).Assembly.GetTypes()
             .Where(t => t.Namespace?.StartsWith("Diten.InventoryService.Domain.WavePlanning", StringComparison.Ordinal) == true && typeof(EntityBase).IsAssignableFrom(t))
             .ToList();
-        Assert.Equal(["Wave", "WaveEvent", "WaveOrder", "WaveOutboundDocument", "WaveTaskDocument", "WaveWarehouseSettings"],
+        Assert.Equal(["Wave", "WaveEvent", "WaveException", "WaveOrder", "WaveOutboundDocument", "WaveTaskDocument", "WaveWarehouseSettings"],
             types.Select(t => t.Name).Order(StringComparer.Ordinal));
         var all = typeof(Wave).Assembly.GetTypes().Where(t => t.Namespace?.StartsWith("Diten.InventoryService.Domain.WavePlanning", StringComparison.Ordinal) == true);
         var carriers = all.Where(t => t.GetProperties().Any(p => p.Name is "OnHand" or "Available" or "Reserved")).Select(t => t.Name).ToList();

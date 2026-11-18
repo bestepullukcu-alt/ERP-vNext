@@ -81,6 +81,36 @@ public enum WaveEventKind
 }
 
 /// <summary>The business limits a wave can exceed (pack §8.5, D-7): a warning, never a refusal.</summary>
+/// <summary>What the exception queue holds (pack §4.4, §8.10). The first five are detected by the reconcile round from MOD-0178's data; the
+/// last two are also opened by the release when MOD-0178's port answers <c>Ineligible</c> (§8.6 steps 4–5).</summary>
+public enum WaveExceptionKind
+{
+    ShortPick,
+    StockMissing,
+    LotUnderRecall,
+    CutoffMissed,
+    TaskWaitingLong,
+    OrderCancelledInWave,
+    OrderNotIssuable
+}
+
+/// <summary>An exception is never deleted: it is Open, or closed as Resolved / Ignored (pack §4.4).</summary>
+public enum WaveExceptionStatus
+{
+    Open,
+    Resolved,
+    Ignored
+}
+
+/// <summary>How an exception was closed; <c>SystemCleared</c> is the reconcile round's own close of a <c>TaskWaitingLong</c> (pack §8.10).</summary>
+public enum WaveExceptionAction
+{
+    RemoveOrder,
+    MoveToNextWave,
+    Ignore,
+    SystemCleared
+}
+
 public enum WaveLimitKind
 {
     MaxOrders,
