@@ -548,5 +548,122 @@ class RealGenerator(unittest.TestCase):
         self.assertEqual(self.run_main("--check")[0], 0)
 
 
+    # --- review round 3: a generated file is never an input (the pilot boundary through a relay) -----------------
+    GENERATED = ".claude/skills/ees-ct/SKILL.md"
+
+    def relay(self, source: str, path: str = ".claude/rules/relay.md", compose=None, frontmatter=None) -> None:
+        item = {"id": "relay", "kind": "skill" if "/skills/" in path else "rule", "source": source,
+                "targets": [{"tool": "claude-code", "format": "markdown", "path": path}]}
+        if compose is not None:
+            item["compose"] = compose
+        if frontmatter is not None:
+            item["targets"][0]["frontmatter"] = frontmatter
+        self.manifest(lambda d: d["items"].append(item))
+
+    def refused_in_both_modes(self, needle: str) -> None:
+        self.refused(needle)                       # the write run: exit 2, nothing written
+        before = self.snapshot()
+        code, out = self.run_main("--check")
+        self.assertEqual(code, 2, out)
+        self.assertIn(needle, out)
+        self.assertNotIn("OK ", out)
+        self.assertEqual(self.snapshot(), before)
+
+    def test_a_generated_ees_copy_is_no_source_for_an_auto_loaded_rule(self):
+        # counter-example 1: the core and tower cards relayed into a rule every session loads
+        self.relay(self.GENERATED)
+        self.refused_in_both_modes("is a generated file")
+
+    def test_a_generated_ees_copy_is_no_source_for_an_open_skill(self):
+        # counter-example 2: no 'ees-' prefix, no disable-model-invocation
+        self.relay(self.GENERATED, ".claude/skills/relay/SKILL.md", frontmatter={"name": "relay", "description": "d"})
+        self.refused_in_both_modes("is a generated file")
+
+    def test_a_generated_copy_is_no_compose_part(self):
+        self.relay(".antigravity/rules/localization-standard.md", compose=[self.GENERATED])
+        self.refused_in_both_modes("is a generated file")
+
+    def test_an_old_generated_copy_is_no_source_either(self):
+        for source in (".agents/skills/control-tower/SKILL.md", ".claude/rules/agents-core.md", ".codex/agents/l10n-agent.toml"):
+            with self.subTest(source=source):
+                self.relay(source)
+                try:
+                    self.refused_in_both_modes("is a generated file")
+                finally:
+                    self.manifest(lambda d: d["items"].pop())
+
+    def test_any_file_in_a_managed_folder_is_no_source(self):
+        # not only a listed target: anything the generator's folders hold (a stray, or a file still to be listed)
+        (self.root / ".claude" / "skills" / "ees-ct" / "notes.md").write_text("# not listed\n", encoding="utf-8")
+        for source in (".claude/skills/ees-ct/notes.md", ".agents/rules/notes.md", ".claude/agents/notes.md"):
+            with self.subTest(source=source):
+                self.relay(source)
+                try:
+                    self.refused_in_both_modes("it lies in a managed folder the generator writes")
+                finally:
+                    self.manifest(lambda d: d["items"].pop())
+
+    def test_a_letter_case_variant_of_a_managed_folder_is_still_generated(self):
+        for source in (".CLAUDE/skills/ees-ct/SKILL.md", ".Claude/Skills/ees-ct/SKILL.md", ".claude/skills/EES-CT/SKILL.md"):
+            with self.subTest(source=source):
+                self.relay(source)
+                try:
+                    self.refused_in_both_modes("is a generated file")
+                finally:
+                    self.manifest(lambda d: d["items"].pop())
+
+    def test_a_non_canonical_spelling_of_an_input_is_refused(self):
+        for source in ("./" + self.GENERATED, ".claude//skills/ees-ct/SKILL.md", "x/../" + self.GENERATED,
+                       "/" + self.GENERATED, "../repo/" + self.GENERATED, ".ees//cards/core.md", "x/../.ees/cards/core.md",
+                       ".ees/cards/../cards/core.md"):
+            with self.subTest(source=source):
+                self.relay(source)
+                try:
+                    self.refused_in_both_modes("not a canonical repository path")
+                finally:
+                    self.manifest(lambda d: d["items"].pop())
+
+    def test_a_symbolic_link_is_no_way_into_ees_or_a_managed_folder(self):
+        if not can_symlink(self.root):
+            self.skipTest("symbolic links are not available here")
+        rules = self.root / ".antigravity" / "rules"
+        os.symlink(Path("..") / ".." / ".ees" / "cards", rules / "cards-link")
+        os.symlink(Path("..") / ".." / ".claude" / "skills", rules / "skills-link")
+        os.symlink(Path("..") / ".." / ".claude" / "skills" / "ees-ct" / "SKILL.md", rules / "relay.md")
+        for source in (".antigravity/rules/cards-link/core.md", ".antigravity/rules/skills-link/ees-ct/SKILL.md",
+                       ".antigravity/rules/relay.md"):
+            with self.subTest(source=source):
+                self.relay(source)
+                try:
+                    self.refused_in_both_modes("symbolic link")
+                finally:
+                    self.manifest(lambda d: d["items"].pop())
+
+    def test_a_hard_link_to_a_generated_copy_is_no_source(self):
+        try:
+            os.link(self.root / ".claude" / "skills" / "ees-ct" / "SKILL.md", self.root / ".antigravity" / "rules" / "relay.md")
+        except (OSError, NotImplementedError):
+            self.skipTest("hard links are not available here")
+        self.relay(".antigravity/rules/relay.md")
+        self.refused_in_both_modes("hard link")
+
+    def test_a_plain_copy_of_a_generated_file_is_no_source(self):
+        # a copy under a source folder keeps the generated header line: it is refused as an input
+        shutil.copy2(self.root / ".claude" / "skills" / "ees-ct" / "SKILL.md", self.root / ".antigravity" / "rules" / "relay.md")
+        self.relay(".antigravity/rules/relay.md")
+        self.refused_in_both_modes("holds a generated copy's header line")
+
+    def test_the_output_check_alone_refuses_a_generated_input(self):
+        # the manifest check and the header-line check are bypassed on purpose: the output check must refuse the same
+        # relay on the resolved path
+        self.relay(self.GENERATED)
+        real, real_input = sa.validate_manifest, sa.input_text
+        sa.validate_manifest, sa.input_text = (lambda data: None), sa.read_text
+        try:
+            self.refused_in_both_modes("resolves to a generated file")
+        finally:
+            sa.validate_manifest, sa.input_text = real, real_input
+
+
 if __name__ == "__main__":
     unittest.main()

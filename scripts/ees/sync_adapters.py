@@ -115,6 +115,12 @@ Rules this script enforces (İ5-A pilot):
   REGENERATE and the generated header of every adapter changed once; the EES names are English (cards in .ees/cards/,
   frontmatter keys 'card' and 'tier', tiers 'top', 'standard', 'light', tier map in .ees/standards/model-tiers.md). Every
   rule above is unchanged.
+- EES rebuild, review round 3: a generated file is never an input. EES origin was read on the written source and compose
+  paths only, so a generated EES copy used as a source (.claude/skills/ees-ct/SKILL.md -> .claude/rules/relay.md) carried
+  the cards into an auto-loaded rule, past the 'ees-' prefix and disable-model-invocation. Now a source or compose path
+  that lies in a managed folder is refused (every target lies in one, so a target is covered) (in lower case, on the one canonical spelling) by
+  validate_manifest, the same on the resolved path by validate_outputs, and an input that holds a generated header line
+  (a plain copy of a generated file) is refused when it is read.
 
 Standard library only. Exit codes: 0 = in sync, 1 = drift, 2 = manifest or source error.
 """
@@ -152,6 +158,7 @@ CONTROL_CHARS = re.compile(r"[\x00-\x1f\x7f\u2028\u2029\ufeff]")
 AUTO_LOADED_PREFIXES = (".claude/rules/", ".agents/rules/")   # every session loads these by itself
 AUTO_LOADED_FILES = ("agents.md", "claude.md")                 # compared in lower case (case-insensitive file systems)
 IMPLICIT_SKILL_PREFIXES = (".agents/skills/",)                  # Codex / Antigravity may call these skills by themselves
+GENERATED_MARK = "> **Üretilmiş kopya — elle düzenlemeyin.** Kaynak: `"   # generated_line's start, in every adapter
 MODEL_KEYS = frozenset({"model", "effort", "model_reasoning_effort", "reasoning_effort", "model_provider", "profile"})
 
 
@@ -1158,13 +1165,13 @@ def tier_fields(tool: str, tier: str | None, own: dict, where: str) -> dict:
 
 def render(item: dict, target: dict) -> str:
     source = item["source"]
-    text = extract_core(source) if item.get("extract") == "core" else read_text(source)
+    text = extract_core(source) if item.get("extract") == "core" else input_text(source)
     block, body = split_frontmatter(text)
     body = body.lstrip("\n")
     parts = item.get("compose") or []
     if parts:
         # EES-BAGLAMA-01: the role cards first, then the source body; the hash covers every part
-        cards = [read_text(p) for p in parts]
+        cards = [input_text(p) for p in parts]
         body = "\n".join(c.rstrip("\n") + "\n" for c in cards) + "\n" + body
         digest = source_hash("".join(cards) + text)
         source = " + ".join(parts + [source])
@@ -1344,6 +1351,25 @@ def is_ees(path: str) -> bool:
     return path.lower().startswith(".ees/")
 
 
+def generated_input(path: str) -> str | None:
+    """Review round 3: why an input path (source or compose part) is a generated file, or None. Compared in lower case, as
+    the boundary is (case-insensitive file systems); the path is already canonical."""
+    low = path.lower()
+    if any(low == d or low.startswith(d + "/") for d in MANAGED_DIRS):
+        return "it lies in a managed folder the generator writes"
+    return None
+
+
+def input_text(path: str) -> str:
+    """Review round 3: an input as read_text gives it, refused when it holds a generated header line (a copy of an
+    adapter would carry its cards and its origin out of the pilot boundary under a source's name)."""
+    text = read_text(path)
+    if GENERATED_MARK in text:
+        raise ConfigError(f"{path}: holds a generated copy's header line; a source is never generated — use the file it was "
+                          "generated from")
+    return text
+
+
 def target_name(item: dict, target: dict) -> str | None:
     fm = target.get("frontmatter")
     if isinstance(target.get("fields"), dict):
@@ -1376,6 +1402,12 @@ def validate_manifest(data: dict) -> None:
             raise ConfigError(f"{MANIFEST}: item {item.get('id')} compose must be a list")
         for part in parts:
             canonical(part, f"item {item.get('id')} compose part")
+        # review round 3: a generated file is never an input — its origin (.ees/ or not) would be lost
+        for role, inp in [("source", item["source"])] + [("compose part", p) for p in parts]:
+            why = generated_input(inp)
+            if why:
+                raise ConfigError(f"{MANIFEST}: item {item.get('id')} {role} {inp} is a generated file ({why}); a source is "
+                                  "never generated — use the file it was generated from")
         ees = is_ees(item["source"]) or any(is_ees(p) for p in parts)
         if ees and item.get("extract") == "core":
             raise ConfigError(f"{MANIFEST}: pilot boundary — the always-loaded core block may not come from .ees/")
@@ -1475,6 +1507,22 @@ def validate_outputs(manifest: dict, planned: list) -> None:
     root_real = Path(os.path.realpath(ROOT))
     managed_real = [Path(os.path.realpath(ROOT.joinpath(*d.split("/")))) for d in manifest["managed_dirs"]]
     names: dict = {}
+
+    def resolved(path: str, what: str) -> str:
+        real = Path(os.path.realpath(ROOT.joinpath(*path.split("/"))))
+        try:
+            return real.relative_to(root_real).as_posix()
+        except ValueError:
+            raise ConfigError(f"{path}: the {what} resolves outside the repository ({real})") from None
+
+    # review round 3: the inputs on their resolved paths — never in a managed folder (every target lies in one)
+    managed_low = {m.relative_to(root_real).as_posix().lower() for m in managed_real if root_real in m.parents}
+    for item in {id(i): i for i, _, _ in planned}.values():
+        for inp in [item["source"]] + list(item.get("compose", [])):
+            low = resolved(inp, "input").lower()
+            if any(low == m or low.startswith(m + "/") for m in managed_low):
+                raise ConfigError(f"{inp}: an input of {item.get('id')} resolves to a generated file ({low}); a source is "
+                                  "never generated")
     for item, target, content in planned:
         path = target["path"]
         probe = ROOT
