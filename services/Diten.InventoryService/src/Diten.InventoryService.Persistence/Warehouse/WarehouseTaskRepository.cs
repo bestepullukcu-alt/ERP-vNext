@@ -73,6 +73,7 @@ public sealed class WarehouseTaskRepository : IWarehouseTaskRepository
         var f = Builders<WarehouseTask>.Filter;
         var filter = Company<WarehouseTask>() & f.Eq(x => x.Kind, query.Kind);
         if (query.OutboundId is { } outbound) filter &= f.Eq(x => x.OutboundId, outbound);
+        if (query.WaveId is { } wave) filter &= f.Eq(x => x.WaveRef!.WaveId, wave);                // MOD-0180 X-7 (additive)
         if (query.Statuses.Count > 0) filter &= f.In(x => x.Status, query.Statuses);
         if (query.WarehouseId is { } warehouse) filter &= f.Eq(x => x.WarehouseId, warehouse);
         if (query.AssigneeUserId is { } assignee) filter &= f.Eq(x => x.AssigneeUserId, assignee);
@@ -83,7 +84,9 @@ public sealed class WarehouseTaskRepository : IWarehouseTaskRepository
             filter &= f.Or(f.Regex(x => x.Number, pattern), f.Regex(x => x.LotNumber, pattern));
         }
 
-        var sort = query.OldestFirst
+        var sort = query.WaveSequence
+            ? Builders<WarehouseTask>.Sort.Ascending(x => x.WaveRef!.Sequence).Ascending(x => x.Number)   // MOD-0180 X-7: the wave's pick route
+            : query.OldestFirst
             ? Builders<WarehouseTask>.Sort.Ascending(x => x.CreatedAt).Ascending(x => x.Number)
             : Builders<WarehouseTask>.Sort.Descending(x => x.CreatedAt).Descending(x => x.Number);
         var total = await _tasks.CountDocumentsAsync(filter, cancellationToken: cancellationToken);
