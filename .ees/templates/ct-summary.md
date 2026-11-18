@@ -5,20 +5,20 @@ Sizden istenen · Kule · Hatlar · MVP · Biten · Sırada · Ayrıntı. Hat ta
 
 ## Doldurma kuralları
 - **Sayılar elle yazılmaz, tahmin edilmez.** Her sayı hattın ortak kayda yazdığı bildirimden aynen alınır; hat bildirmediyse
-  o alana "bildirilmedi" yazılır. Yaklaşık işareti (~) kullanılmaz.
-- **Sizden istenen:** tek iş, tek bağlantı; onaysa yazılacak cümle de. Yoksa "Şu an sizden bir şey gerekmiyor."
-- **Kule:** tek satır: izlenen hat sayısı (atama kaydından), ortak kayıt en son ne zaman okundu, devir yakın mı.
+  o alana "bildirilmedi" yazılır. Yaklaşık işareti (~) yok.
+- **Sizden istenen:** tek iş, tek bağlantı; onaysa cümlesi de. Yoksa "Şu an sizden bir şey gerekmiyor."
+- **Kule:** tek satır: izlenen hat sayısı (atama kaydından), kaydın son okunduğu saat, devir yakın mı.
 - **Hatlar tablosu:** hat başına bir satır.
   - Hat: modülün sade adı; kod yazılırsa ne olduğu da.
   - İlerleme: 8 kutulu çubuk ve "n/N parça", hattın bildirdiği gibi.
-  - Durum: 🟡 sizi bekliyor · 🟢 çalışıyor · 🔴 haber alınamadı (kulenin belirlediği süreden uzun sessiz) · ⏸ durdurma istendi
+  - Durum: 🟡 sizi bekliyor · 🟢 çalışıyor · 🔴 haber alınamadı (kayıttaki süreden uzun sessiz) · ⏸ durdurma istendi
     (durduğu teyit edilmedi) · ✅ bitti (hattın "bitti" bildirimi; kabul değildir, kabulü adı belli kişi verir).
   - Son haber: hattın son bildiriminin saati.
   - Tahmini bitiş: yalnız hat bildirdiyse, "tahmini" diye; bitmiş adımların ölçülen süresine dayanır. Yoksa "—".
-- **MVP:** grup varsa grup başına bir satır ("MVP-…: 3 modülden 1'i bitti"); sayı GitHub kilometre taşından okunur.
+- **MVP:** grup varsa grup başına bir satır ("MVP-…: 3 modülden 1'i bitti"); sayı kule kaydındaki gruptan okunur (canlıda kilometre taşı).
   Grup yoksa bölüm yazılmaz.
-- **Biten:** son rapordan beri bitenler, her biri saatiyle. **Sırada:** tabloda görünen her hat için bir satır.
-- **Ayrıntı (isteyen için):** hat başına biten iş · hata · süre · token · maliyet, bildirimin bağlantısıyla. Altında tek satır
+- **Biten:** son rapordan beri bitenler, saatiyle. **Sırada:** tabloda görünen her hat için bir satır.
+- **Ayrıntı (isteyen için):** hat başına biten iş · hata · süre · token · maliyet, bildirimin yeriyle (bağlantı ya da dosya). Altında tek satır
   pilot hedefleri: dilim (modülün bir iş parçası) ≤5 iş günü · ≤3 dokunuş (insanın araya girdiği an) · otomatik kontroller
   (CI) ilk denemede yeşil; her hat için hattın bildirdiği "tuttu", "tutmadı: <hangisi>" ya da "bildirilmedi".
 - **Eski bilgi:** bu turda okunmayan bilgiye, geçtiği her yerde aynı biçimde "eski bilgi, <saat>" yazılır.

@@ -1,6 +1,6 @@
 # Model seviyeleri ve araç eşlemesi
 
-Kural (çekirdek Ç30, kule T7/T30/T31): model seçimi araca değil **seviyeye** bağlıdır; iş türüne, riske ve token maliyetine
+Kural (çekirdek Ç30, kule T30/T31): model seçimi araca değil **seviyeye** bağlıdır; iş türüne, riske ve token maliyetine
 göre seviye seçilir, her araç seviyeyi kendi modeline ve eforuna eşler. Bu dosya yalnız eşlemeyi tutar; fiyat ya da model
 değişince yalnız bu dosya ve üreticideki eşleme tablosu değişir, kartlar değişmez.
 
@@ -22,8 +22,8 @@ değişince yalnız bu dosya ve üreticideki eşleme tablosu değişir, kartlar 
 4. Geçici hata seviye değiştirmez; en çok 2 yeniden deneme (Ç15).
 5. Araç destekliyorsa önce eforu artırmayı dene; aynı modelde yüksek efor çoğu zaman bir üst modelden ucuzdur (araç
    belgesinin önerisi; bizim işlerimizde **ölçülmedi**).
-6. Seviye ve efor kulenin önerisidir, kararı geliştirici verir (neden yazması gerekmez); en pahalı seviye adı belli kişinin
-   onayını ister (kule T7, T31).
+6. Seviye ve efor kulenin önerisidir, kararı geliştirici verir; neden yazması gerekmez, en pahalı seviye için bile onay
+   gerekmez (kule T31).
 
 ## 3. Araç eşlemesi
 
@@ -32,7 +32,7 @@ değişince yalnız bu dosya ve üreticideki eşleme tablosu değişir, kartlar 
 | Seviye | Model | Efor | Not |
 |---|---|---|---|
 | Üst | Opus 5.5 | `high` (gerekirse `xhigh`) | Varsayılan efor `medium`; açıkça yazılmalı |
-| Üst+ (M2: yalnız üst seviye bir kez başarısız olursa ya da sahip isterse) | Fable 5.2 | `high` | En yetenekli ve en pahalı; varsayılan değil |
+| Üst+ (öneri: yalnız üst seviye bir kez başarısız olursa; seçim geliştiricinindir, onay gerekmez) | Fable 5.2 | `high` | En yetenekli ve en pahalı; varsayılan değil |
 | Standart | Sonnet 5.5 | `medium`–`high` | Kodlama ve çok adımlı araç işinde `medium` ile başla |
 | Hafif | Haiku 5.5 | `low`–`medium` | |
 
