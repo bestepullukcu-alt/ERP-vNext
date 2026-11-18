@@ -4,9 +4,10 @@ Kim yazar: kule (kart T37). Ne zaman: açılışta ve durum sorulunca; her sefer
 Sizden istenen · Kule · Hatlar · MVP · Biten · Sırada · Ayrıntı. Hat tablosu "Çalışan"ın yerini tutar.
 
 ## Doldurma kuralları
-- **Sayılar elle yazılmaz, tahmin edilmez.** Her sayı hattın ortak kayda yazdığı bildirimden aynen alınır; hat bildirmediyse
-  o alana "bildirilmedi" yazılır. Yaklaşık işareti (~) yok.
-- **Sizden istenen:** tek iş, tek bağlantı; onaysa cümlesi de. Yoksa "Şu an sizden bir şey gerekmiyor."
+- **Sayılar elle yazılmaz, tahmin edilmez.** Hat başına sayılar hattın kayda yazdığı bildirimden aynen alınır; hat
+  bildirmediyse o alana "bildirilmedi" yazılır (başka araçtaki hat yalnız ölçebildiğini bildirir). Hat sayısı ve MVP sayısı
+  kayıttan okunur. Yaklaşık işareti (~) yok.
+- **Sizden istenen:** tek iş, tek bağlantı ya da dosya yolu; onaysa cümlesi ve nereye yazılacağı da. Yoksa "Şu an sizden bir şey gerekmiyor."
 - **Kule:** tek satır: izlenen hat sayısı (atama kaydından), kaydın son okunduğu saat, devir yakın mı.
 - **Hatlar tablosu:** hat başına bir satır.
   - Hat: modülün sade adı; kod yazılırsa ne olduğu da.
@@ -27,7 +28,7 @@ Sizden istenen · Kule · Hatlar · MVP · Biten · Sırada · Ayrıntı. Hat ta
 ## Biçim
 
 ```
-**Sizden istenen:** <tek iş> → <bağlantı>
+**Sizden istenen:** <tek iş> → <bağlantı ya da dosya yolu>
 **Kule:** <n> hat izleniyor · ortak kayıt <saat>'te okundu · devir: <gerekmiyor | yakın, öneriyorum>
 
 | Hat | İlerleme | Durum | Son haber | Tahmini bitiş |
@@ -45,7 +46,7 @@ Ayrıntı (isteyen için): <kurallardaki gibi>
 ## Örnek (uydurma değerler)
 
 ```
-**Sizden istenen:** Kurullar modülünün paketini onaylamak: birleştirme isteğine (PR) "paketi onaylıyorum" yazın → <bağlantı>
+**Sizden istenen:** Kurullar modülünün paketini onaylamak: hat sohbetinde "paketi onaylıyorum" yazın → <paket dosyasının yolu>
 **Kule:** 3 hat izleniyor · ortak kayıt 14:20'de okundu · devir: gerekmiyor
 
 | Hat | İlerleme | Durum | Son haber | Tahmini bitiş |
@@ -55,14 +56,14 @@ Ayrıntı (isteyen için): <kurallardaki gibi>
 | Masraf formu | ▓▓▓░░░░░ 2/6 parça | 🔴 haber alınamadı | dün 22:10 | — |
 
 **MVP:** MVP-Örnek: 3 modülden 0'ı bitti
-**Biten:** İzin talepleri: onay ekranı birleşti (11:40).
+**Biten:** İzin talepleri: onay ekranı parçası bitti (11:40).
 **Sırada:**
 - Kurullar ve komiteler: onaydan sonra ilk parçanın kodu.
 - İzin talepleri: raporlama ekranı.
 - Masraf formu: geliştiriciye durum sorulur.
 
 Ayrıntı (isteyen için):
-İzin talepleri: 5 biten iş · 1 hata · 6 sa 40 dk · 2,1 milyon token · maliyet bildirilmedi (<bağlantı>)
+İzin talepleri: 5 biten iş · 1 hata · 6 sa 40 dk · 2,1 milyon token · maliyet bildirilmedi (<dosya yolu>)
 Kurullar ve komiteler: bildirilmedi
 Masraf formu: bildirilmedi
 Pilot hedefleri: İzin talepleri: tuttu · Kurullar ve komiteler: bildirilmedi · Masraf formu: bildirilmedi

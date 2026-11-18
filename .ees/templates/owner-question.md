@@ -13,4 +13,4 @@ satırı değil, biçim. Araç düğme kutusu sunuyorsa düğme; sunmuyorsa ceva
    edilir ("Seçiminiz: …").
 5. Mesaj düz metindir; kod bloğu yalnız kişinin kopyalayacağı metin içindir. Soru için HTML ya da görsel kart kullanılmaz.
 6. Kritik çakışma ve engel hiçbir satır sınırına gizlenmez; mesajın başında yazılır.
-7. Ortak kayda (hattın kaydına) yazılan mesajda ilk 400 karakter sonucu ve isteği taşır (karşı taraf yalnız bu kadarını görebilir).
+7. Ortak kayda (hattın kaydına) yazılan mesajda ilk 400 karakter sonucu ve isteği taşır (okuyan önce başı görür; çoğu zaman yalnız onu okur).

@@ -15,8 +15,7 @@ değişince yalnız bu dosya ve üreticideki eşleme tablosu değişir, kartlar 
 ## 2. Seçim ve yükseltme
 
 1. En ucuz yeterli seviyeden başla; iş tablodaki bir örneğe benzemiyorsa standart.
-2. Yüksek riskte (güvenlik, kiracı ayrımı, yetki, geri alınamaz etki, kulenin "yüksek etkili" saydığı değişiklik) doğrudan
-   bir üst seviye.
+2. Yüksek riskte (kule kartının risk kuralı, T30) doğrudan bir üst seviye.
 3. Bir kalite hatasından sonra tek düzeltme hakkı bir üst seviyede kullanılır; ikinci başarısızlık kişiye gider, üçüncü
    seviyeye değil (çekirdek Ç16).
 4. Geçici hata seviye değiştirmez; en çok 2 yeniden deneme (Ç15).
@@ -73,8 +72,7 @@ Yeni araç EES sahibinin önerisi ve Karar Kurulu onayıyla eklenir (rehber §5,
 
 | Ne | Nereden | Kim |
 |---|---|---|
-| İş başına token, süre, seviye, model, efor | çalıştırma kaydı | araç (iş 5–6); o güne dek kule |
-| Hat başına haftalık toplam | durum sayfası | araç; o güne dek kule |
+| İş başına token, süre, seviye, model, efor | çalıştırma kaydı | araç |
 
 Ölçüt istek başına değil **tamamlanan iş başına** maliyettir: iki tur tekrar eden ucuz seviye pahalıdır. Başlangıç tabanı
 (12 Kasım ölçümü): işçi 95–155 bin token, yeni kule ~150 bin token okuyordu.
