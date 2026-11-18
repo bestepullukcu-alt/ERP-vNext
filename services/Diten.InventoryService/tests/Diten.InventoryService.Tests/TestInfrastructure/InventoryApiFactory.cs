@@ -71,6 +71,10 @@ public class InventoryApiFactory : WebApplicationFactory<Program>
     protected override void ConfigureWebHost(IWebHostBuilder builder)
     {
         builder.UseEnvironment(HostEnvironment);
+        // XMC-001 Beste 2026-11-18: no background central-audit dispatcher in a test host. All hosts share one outbox collection and the
+        // orphan release has no tenant filter — a background cycle of a host with an advanced clock released other hosts' in-flight rows.
+        // A test that needs a cycle drives CentralAuditDispatcher.RunOnceAsync (SharedTestHostCentralAuditTests measures this).
+        builder.UseSetting("CentralAudit:DispatcherEnabled", "false");
         builder.ConfigureTestServices(services =>
         {
             services.AddSingleton<IProductMasterClient>(Products);
