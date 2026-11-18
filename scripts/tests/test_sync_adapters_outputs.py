@@ -427,6 +427,15 @@ class RealGenerator(unittest.TestCase):
                       out)
         self.assertNotIn("DRIFT .claude/skills/ees-module-research", out)   # it carries no card
 
+    def test_a_deleted_generated_copy_fails_the_check(self):
+        # the real --check entry point: a listed target that is gone is MISSING, never a clean "OK"
+        (self.root / ".claude" / "skills" / "ees-module-research" / "SKILL.md").unlink()
+        code, out = self.run_main("--check")
+        self.assertEqual(code, 1, out)
+        self.assertIn("MISSING .claude/skills/ees-module-research/SKILL.md (source .ees/skills/module-research/SKILL.md; "
+                      "run python3 scripts/ees/sync_adapters.py)", out)
+        self.assertNotIn("OK ", out)
+
     def test_a_hand_edited_generated_copy_fails_the_check(self):
         self.append(".claude/skills/ees-module-research/SKILL.md", "elle eklendi\n")
         code, out = self.run_main("--check")
