@@ -192,7 +192,30 @@ public sealed class WaveSeam
 
     public List<string> EventKinds(JsonElement wave) => W.Events(WaveScenario.Id(wave)).Select(e => e["Kind"].AsString).ToList();
 
-    public (int Forwarded, int Abandoned) Central(string requestType) => O.Central(requestType);
+    /// <summary>
+    /// The tenant's central rows of one command class as (forwarded, abandoned). DIAGNOSIS (MOD-0180 DL-3, CT open point 1): every test host
+    /// of the suite shares one database, and <c>ReleaseOrphansAsync</c> has no tenant in its filter — a dispatcher cycle of ANOTHER host whose
+    /// clock is past <c>OrphanAfter</c> turns a row of a command that is still in flight here into <c>Pending</c> /
+    /// <c>ConfirmedByCommand = false</c>, and the command's own confirmation or abandonment then matches nothing. Such a row measures the
+    /// other host, not this command: it is named here, with its fields, instead of a bare count mismatch at the caller.
+    /// </summary>
+    public (int Forwarded, int Abandoned) Central(string requestType)
+    {
+        var released = O.CentralRows(requestType)
+            .Where(r => r.Contains("ConfirmedByCommand") && !r["ConfirmedByCommand"].AsBoolean
+                        && r.GetValue("LastError", BsonNull.Value) is BsonString error && error.Value.StartsWith("Released by the dispatcher", StringComparison.Ordinal))
+            .ToList();
+        if (released.Count > 0)
+        {
+            var hostNow = Factory.Services.GetRequiredService<TimeProvider>().GetUtcNow().UtcDateTime;
+            Xunit.Assert.Fail($"central audit interference: {released.Count} {requestType} row(s) of this tenant were released by a dispatcher while the command "
+                              + $"was in flight (not by this command). utcNow {DateTime.UtcNow:O}, host clock {hostNow:O}; "
+                              + string.Join(" | ", released.Select(r => $"Status {r["Status"]}, ConfirmedByCommand {r["ConfirmedByCommand"]}, "
+                                                                        + $"CreatedAtUtc {r["CreatedAtUtc"]}, LastError {r["LastError"]}")));
+        }
+
+        return O.Central(requestType);
+    }
 
     /// <summary>Gives a LOCATION bin a code in the bulk format (the scenario's own codes are random and outside it — the route's fallback).</summary>
     public void SetBinCode(Guid binId, string code)
