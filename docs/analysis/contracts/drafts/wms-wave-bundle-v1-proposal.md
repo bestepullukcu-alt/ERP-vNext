@@ -111,7 +111,8 @@
 - `limitWarnings` yalnız aşım varken yazılır; aşım yazımı engellemez (D-7).
 - `Releasing` iç durumdur; listede görünür (rozet), istemci yazma yapmaz (DL-2). DL-2 eki: `routeSummary { taskCount, fallbackCount,
   proxyDistance, computedAtUtc, algorithm: "S-SHAPE-v1" }`; DL-3 eki: `progress { pickPercent, packPercent, shipPercent, readyToShipCount }`,
-  `atRisk`, `recalls[]` (eklemeli, aynı kural 4).
+  `atRisk`, `recalls[]` (eklemeli, aynı kural 4). DL-4 eki (sahip kararı K-3, Beste 2026-11-18; paket §8.8 "tamamlanan / toplam görev"):
+  `progress.pickTasksDone`, `progress.pickTasksTotal` (tamsayı, okuma anında; dalganın toplama görevlerinden).
 
 ### 3.2 `WaveOrder`
 ```json
@@ -127,6 +128,9 @@
 - Sayımlar eklemede MOD-0178 outbound'undan okunur (satır, tahsis, `PlannedBins` sayısı — paket §4.2).
 - `closedBy` sistem kapanışında yazılmaz, `closeReason` `ReleaseAborted` \| `WaveManagementDisabled` olur (paket §4.2).
 - DL-2 ekleri: `issuedTaskNumbers[]`, `issuedAtUtc`; DL-3 eki: `movedToWaveId`, `pickStatus`, `packStatus`, `shipStatus`.
+  Anlamları (sahip kararı K-5, Beste 2026-11-18; DL-4'te uygulanır, okuma anında hesaplanır): `pickStatus` = `NotStarted | InProgress | Done`
+  (siparişin bu dalgadaki toplama görevlerinden); `packStatus` = outbound `Packed | ReadyToShip | Shipped` ise `Packed`, değilse `Pending`;
+  `shipStatus` = `Shipped | ReadyToShip | Pending`. MOD-0178 outbound durumu dalga teline aynen konmaz.
 
 ### 3.3 `WaveEvent`
 ```json
@@ -209,7 +213,7 @@
   assigneeUserId?, plannedQuantity, confirmedQuantity, baseUomId }` — MOD-0178 görevinden okunur.
 - `WaveRecallResult` (DL-3): `{ wave, withdrawn[] { outboundId, outboundNumber }, started[] { outboundId, outboundNumber }, failed[] { outboundId, code } }`.
 - `WaveDashboard` (DL-3 / DL-4): `{ releasedToday, open, atRisk, avgCompletionMinutes7d?, openExceptions, deferredNotInWave }` (paket §8.15; KPI'lar okuma anında).
-- `WaveException` (DL-3): paket §4.4 alanları — `{ exceptionId, waveId, waveNumber, warehouseId, kind, outboundId, outboundNumber, taskId?, taskNumber?,
+- `WaveException` (DL-3): paket §4.4 alanları — `{ exceptionId, waveId, waveNumber, warehouseId, kind, outboundId?, outboundNumber?, taskId?, taskNumber?,
   lineSeq?, detectedAt, status: Open | Resolved | Ignored, resolution? { action: RemoveOrder | MoveToNextWave | Ignore | SystemCleared,
   targetWaveId?, by?, at, reason? }, version }`.
 - `WaveKpiSeries` (DL-5): `{ warehouseId, from, to, waveType?, days[] { date (depo yerel günü), releasedCount, avgCompletionMinutes?,
@@ -224,7 +228,7 @@
 
 | Yöntem + yol | operationId | x-permission | Gövde / parametre | Başarı | x-error-codes |
 |---|---|---|---|---|---|
-| `GET /waves` | `listWaves` | `warehouse.waves.read` | `warehouseId` (zorunlu), `status*` (tekrarlanabilir), `waveType?`, `q?` (numara), `cutoffFrom?`, `cutoffTo?` (`date-time`), `page`, `pageSize` | 200 sayfa `Wave` (sıra: `cutoffAtUtc` artan, sonra `number`) | INVALID_REQUEST |
+| `GET /waves` | `listWaves` | `warehouse.waves.read` | `warehouseId` (zorunlu), `status*` (tekrarlanabilir), `waveType?`, `q?` (numara), `cutoffFrom?`, `cutoffTo?` (`date-time`), `atRisk?` (`true` → yalnız `Released` / `Picking` dalgalarından risklileri; risk okuma anında hesaplanır, sonra sayfalanır — DL-4, sahip kararı K-6, Beste 2026-11-18), `page`, `pageSize` | 200 sayfa `Wave` (sıra: `cutoffAtUtc` artan, sonra `number`) | INVALID_REQUEST |
 | `POST /waves` | `createWave` | `warehouse.waves.create` | `{ idempotencyKey, warehouseId, waveType, cutoffLocal, shipToFilter?, maxOrders?, maxLines?, responsibleUserId?, note? }` | 201 `Wave` + ETag (replay 200) | INVALID_REQUEST, IDEMPOTENCY_KEY_REUSED, UNKNOWN_LOCATION, WAVE_SETTINGS_REQUIRED, WAVE_CUTOFF_INVALID, WAVE_RESPONSIBLE_INVALID, WAVE_RESPONSIBLE_DIRECTORY_UNAVAILABLE, WAVE_COMPANY_CODE_INVALID, LEGAL_ENTITY_MASTER_UNAVAILABLE, WAVE_RECORD_CODE_UNAVAILABLE, WAVE_INVENTORY_UNAVAILABLE |
 | `GET /waves/{waveId}` | `getWave` | `warehouse.waves.read` | — | 200 `Wave` + ETag | WAVE_NOT_FOUND |
 | `POST /waves/{waveId}/update` | `updateWave` | `warehouse.waves.update` | If-Match; `{ idempotencyKey, warehouseId, waveType, cutoffLocal, shipToFilter?, maxOrders?, maxLines?, responsibleUserId?, note?, reason? }` — **Taslak formunun tamamı** (yok olan isteğe bağlı üye temizlenir); `warehouseId` dalganınkine eşit olmalı; yalnız `Draft` | 200 `Wave` + ETag (replay 200) | INVALID_REQUEST, IDEMPOTENCY_KEY_REUSED, WAVE_NOT_FOUND, WAVE_CONFLICT, WAVE_INVALID_STATE, WAVE_WAREHOUSE_IMMUTABLE, WAVE_CUTOFF_INVALID, WAVE_RESPONSIBLE_INVALID, WAVE_RESPONSIBLE_DIRECTORY_UNAVAILABLE |
