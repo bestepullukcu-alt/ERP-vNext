@@ -30,7 +30,26 @@ public sealed class GetCycleCountListHandler(ICycleCountRepository repository) :
             warehouse = w;
         }
 
-        var page = await repository.ListAsync(new CycleCountQuery(statuses, warehouse, CycleCountSupport.Trimmed(request.Q), paging.Page, paging.PageSize), ct);
+        // MOD-0181-FU01 (pack §8.3, §12): assignedTo is a canonical UUID (a filter — the user is not looked up); unassigned is exactly
+        // "true" or "false" (false = no filter); the two together are refused
+        Guid? assignedTo = null;
+        if (request.AssignedTo is not null)
+        {
+            if (!CycleCountSupport.TryParseId(request.AssignedTo, out var a)) return CycleCountSupport.Invalid<CycleCountPageDto>("assignedTo must be a canonical UUID.");
+            assignedTo = a;
+        }
+
+        var unassigned = false;
+        if (request.Unassigned is not null)
+        {
+            if (request.Unassigned is not ("true" or "false")) return CycleCountSupport.Invalid<CycleCountPageDto>("unassigned must be true or false.");
+            unassigned = request.Unassigned == "true";
+        }
+
+        if (assignedTo is not null && unassigned) return CycleCountSupport.Invalid<CycleCountPageDto>("assignedTo and unassigned=true cannot be combined.");
+
+        var page = await repository.ListAsync(new CycleCountQuery(statuses, warehouse, CycleCountSupport.Trimmed(request.Q), paging.Page, paging.PageSize,
+            assignedTo, unassigned), ct);
         return Response<CycleCountPageDto>.Success(new CycleCountPageDto(page.Items.Select(CycleCountReads.Dto).ToList(), page.Total, paging.Page, paging.PageSize));
     }
 }

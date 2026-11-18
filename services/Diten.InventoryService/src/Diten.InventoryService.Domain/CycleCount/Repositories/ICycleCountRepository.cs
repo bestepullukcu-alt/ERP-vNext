@@ -4,7 +4,12 @@ using Diten.InventoryService.Domain.Enums;
 
 namespace Diten.InventoryService.Domain.CycleCounting.Repositories;
 
-public sealed record CycleCountQuery(IReadOnlyCollection<CycleCountStatus> Statuses, Guid? WarehouseId, string? Search, int Page, int PageSize);
+/// <summary>
+/// <c>listCycleCounts</c> filters. MOD-0181-FU01 (pack §8.3): <see cref="AssignedTo"/> = only the counts assigned to that user;
+/// <see cref="Unassigned"/> = only the counts assigned to nobody. Both are ANDed to the company + soft-delete filter, never instead of it.
+/// </summary>
+public sealed record CycleCountQuery(IReadOnlyCollection<CycleCountStatus> Statuses, Guid? WarehouseId, string? Search, int Page, int PageSize,
+    Guid? AssignedTo = null, bool Unassigned = false);
 
 public sealed record CycleCountPage(IReadOnlyList<CycleCount> Items, long Total);
 
@@ -58,6 +63,13 @@ public sealed record CycleCountSnapshotRow(Guid LocationId, Guid ItemId, Guid Sk
 
 /// <summary>The snapshot: the scope bins, their balance rows and the ids of the window's movements on them — all from ONE snapshot transaction.</summary>
 public sealed record CycleCountScopeSnapshot(IReadOnlyList<Guid> BinIds, IReadOnlyList<CycleCountSnapshotRow> Rows, IReadOnlyList<Guid> TransactionIds);
+
+/// <summary>
+/// MOD-0181-FU01 (pack §8.1): what the release reads BEFORE its snapshot transaction — the scope's bins, the SKU keys of their AVAILABLE balance
+/// rows with stock and the lot ids of those rows that are in the registered-lot form (a typed lot text is the number itself, not an id).
+/// </summary>
+public sealed record CycleCountScopePreview(IReadOnlyList<Guid> BinIds, IReadOnlyList<(Guid ItemId, Guid SkuId, SkuLevel Level)> Skus,
+    IReadOnlyList<Guid> LotIds);
 
 /// <summary>The key of a count line (pack §4.2): bin, SKU, level, lot, stock status.</summary>
 public sealed record CycleCountLineKey(Guid LocationId, Guid SkuId, SkuLevel SkuLevel, string? LotId, StockStatus StockStatus)
@@ -182,10 +194,11 @@ public interface ICycleCountRepository
     Task<IReadOnlyList<CycleCountLocationName>> LocationNamesAsync(IReadOnlyCollection<Guid> locationIds, CancellationToken cancellationToken = default);
 
     /// <summary>
-    /// The SKUs with AVAILABLE stock in the scope, read OUTSIDE any transaction — only so the release can fetch their PRODUCT-MASTER flags before
-    /// its snapshot transaction opens. A read that cannot be done is <see cref="CycleCountInventoryUnavailableException"/>.
+    /// The scope's bins and the SKUs / registered lots with AVAILABLE stock on them, read OUTSIDE any transaction — only so the release can fetch
+    /// the PRODUCT-MASTER flags and the display values (SKU code / name, bin codes, lot numbers) before its snapshot transaction opens. A read that
+    /// cannot be done is <see cref="CycleCountInventoryUnavailableException"/>.
     /// </summary>
-    Task<IReadOnlyList<(Guid ItemId, Guid SkuId, SkuLevel Level)>> ScopeSkusAsync(CycleCountScopeRequest request, CancellationToken cancellationToken = default);
+    Task<CycleCountScopePreview> ScopePreviewAsync(CycleCountScopeRequest request, CancellationToken cancellationToken = default);
 
     /// <summary>
     /// Runs <paramref name="work"/> in ONE multi-document transaction (<c>ReadConcern.Snapshot</c>, majority); the central-audit event is

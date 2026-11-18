@@ -57,6 +57,11 @@ public sealed class RecordCountLineHandler : CycleCountLineCommandHandler, IRequ
                 SkuLevel = line.SkuLevel, LotId = line.LotId, StockStatus = line.StockStatus, BaseUomId = line.BaseUomId, Origin = line.Origin,
                 RecountOfLineId = line.RecountOfLineId, RecountDepth = line.RecountDepth, ExpectedQuantity = line.ExpectedQuantity,
                 SerialControlled = line.SerialControlled, CountedQuantity = counted, CountedBy = Support.UserId, CountedAt = now, ScanRef = scanRef,
+                // MOD-0181-FU01 (pack §4.1, AC-16): the display values are written once and carried by every later write
+                LocationCode = line.LocationCode,
+                SkuCode = line.SkuCode,
+                SkuName = line.SkuName,
+                LotNumber = line.LotNumber,
                 Status = CycleCountLineStatus.Counted
             };
             var (head, lineCounted) = Head(count, 0, CycleCountEventKind.LineCounted, now, line.Id, new Dictionary<string, string?>(StringComparer.Ordinal)

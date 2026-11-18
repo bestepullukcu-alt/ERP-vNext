@@ -50,6 +50,15 @@ public sealed record CycleCountLineDto
     public required string LocationId { get; init; }
     public required CycleCountItemRefDto Item { get; init; }
     public string? LotId { get; init; }
+
+    /// <summary>
+    /// MOD-0181-FU01 (contract 1.2.0, additive): the display values written once when the line was opened — never a quantity, so a blind count
+    /// carries them too; an unknown value has no member. <c>SkuName</c> is PRODUCT-MASTER <c>getSku</c> <c>name</c> as it is (no language).
+    /// </summary>
+    public string? LocationCode { get; init; }
+    public string? SkuCode { get; init; }
+    public string? SkuName { get; init; }
+    public string? LotNumber { get; init; }
     public required string StockStatus { get; init; }
     public required string BaseUomId { get; init; }
     public required string Origin { get; init; }

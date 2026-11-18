@@ -238,7 +238,12 @@ public sealed class RequestCountRecountHandler : CycleCountCommandHandler, IRequ
         Id = Guid.NewGuid(), CreatedAt = now, Version = 1, CountId = recount.Id, WarehouseId = recount.WarehouseId, LocationId = source.LocationId,
         ItemId = source.ItemId, SkuId = source.SkuId, SkuLevel = source.SkuLevel, LotId = source.LotId, StockStatus = source.StockStatus,
         BaseUomId = source.BaseUomId, Origin = CycleCountLineOrigin.Recount, RecountOfLineId = source.Id, RecountDepth = source.RecountDepth + 1,
-        ExpectedQuantity = expected, SerialControlled = source.SerialControlled, Status = CycleCountLineStatus.Open
+        ExpectedQuantity = expected, SerialControlled = source.SerialControlled, Status = CycleCountLineStatus.Open,
+        // MOD-0181-FU01 (pack §8.1): the same key, the same evidence — copied from the source line (absent there, absent here)
+        LocationCode = source.LocationCode,
+        SkuCode = source.SkuCode,
+        SkuName = source.SkuName,
+        LotNumber = source.LotNumber
     };
 
     private sealed class RecountLostException() : Exception("A selected line changed since it was read.");

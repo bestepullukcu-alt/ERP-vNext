@@ -87,8 +87,14 @@ public sealed class StubProductMaster : IProductMasterClient
             : null);
     }
 
+    private readonly ConcurrentDictionary<Guid, int> _getSkuCalls = new();
+
+    /// <summary>MOD-0181-FU01 X-3 (AC-5): how many times <c>getSku</c> was called for this SKU id (every call counts — answered, 404 or down).</summary>
+    public int GetSkuCalls(Guid skuId) => _getSkuCalls.GetValueOrDefault(skuId);
+
     public Task<SkuReference?> GetSkuAsync(Guid skuId, SkuLevel level, CancellationToken cancellationToken = default)
     {
+        _getSkuCalls.AddOrUpdate(skuId, 1, (_, n) => n + 1);
         ThrowIfDown([skuId]);
         if (!_skus.TryGetValue(skuId, out var s) || s.SkuLevel != WireNames.ToWire(level))
         {

@@ -8,6 +8,7 @@ using Diten.InventoryService.Domain.CycleCounting.Repositories;
 using Diten.InventoryService.Domain.Entities;
 using Diten.InventoryService.Domain.Enums;
 using Diten.InventoryService.Domain.Rules;
+using Diten.InventoryService.Domain.Traceability.Rules;
 using MongoDB.Bson;
 using MongoDB.Driver;
 
@@ -89,6 +90,9 @@ public sealed class CycleCountRepository : ICycleCountRepository
         if (query.Statuses.Count > 0) filter &= f.In(x => x.Status, query.Statuses);
         if (query.WarehouseId is { } warehouse) filter &= f.Eq(x => x.WarehouseId, warehouse);
         if (query.Search is not null) filter &= f.Regex(x => x.Number, new BsonRegularExpression(Regex.Escape(query.Search), "i"));
+        // MOD-0181-FU01 (pack §8.3): ANDed to the company + soft-delete filter above — never instead of it
+        if (query.AssignedTo is { } assignee) filter &= f.Eq(x => x.AssignedTo, assignee);
+        if (query.Unassigned) filter &= f.Eq(x => x.AssignedTo, null);
 
         var total = await _counts.CountDocumentsAsync(filter, cancellationToken: cancellationToken);
         var items = await _counts.Find(filter).Sort(Builders<CycleCount>.Sort.Descending(x => x.CreatedAt).Descending(x => x.Number))
@@ -260,18 +264,25 @@ public sealed class CycleCountRepository : ICycleCountRepository
         t.CorrelationId);
 
     /// <summary>
-    /// The SKUs with AVAILABLE stock in the scope, read OUTSIDE any transaction — only to fetch their PRODUCT-MASTER serial flags before the
-    /// release's snapshot transaction opens (no HTTP call while it is open). The snapshot itself is read again inside that transaction.
+    /// The scope's bins and the SKUs / registered lots with AVAILABLE stock on them, read OUTSIDE any transaction — only to fetch the
+    /// PRODUCT-MASTER serial flags and the display values before the release's snapshot transaction opens (no HTTP call and no extra read while it
+    /// is open). The same two reads as before MOD-0181-FU01 (bins, balance rows); the snapshot itself is read again inside that transaction.
     /// </summary>
-    public async Task<IReadOnlyList<(Guid ItemId, Guid SkuId, SkuLevel Level)>> ScopeSkusAsync(CycleCountScopeRequest request, CancellationToken cancellationToken = default)
+    public async Task<CycleCountScopePreview> ScopePreviewAsync(CycleCountScopeRequest request, CancellationToken cancellationToken = default)
     {
         try
         {
             var bins = await _database.GetCollection<Location>(InventoryCollections.Locations).Find(ScopeNodes(request)).Project(x => x.Id).ToListAsync(cancellationToken);
-            if (bins.Count == 0) return [];
+            if (bins.Count == 0) return new CycleCountScopePreview([], [], []);
             var rows = WriteSession.Rows(await _database.GetCollection<InventoryBalance>(InventoryCollections.Balances)
                 .Find(ScopeBalances(bins.Select(b => b.ToString("D")).ToList(), request)).ToListAsync(cancellationToken));
-            return rows.Select(r => (r.ItemId, r.SkuId, r.SkuLevel)).Distinct().ToList();
+            var lots = new HashSet<Guid>();
+            foreach (var row in rows)
+            {
+                if (LotPostingRules.IsRegisteredLotForm(row.LotId, out var lot)) lots.Add(lot);
+            }
+
+            return new CycleCountScopePreview(bins, rows.Select(r => (r.ItemId, r.SkuId, r.SkuLevel)).Distinct().ToList(), [.. lots]);
         }
         catch (MongoException ex)
         {
