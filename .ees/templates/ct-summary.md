@@ -7,7 +7,7 @@ Sizden istenen · Kule · Hatlar · MVP · Biten · Sırada · Ayrıntı. Hat ta
 - **Sayılar elle yazılmaz, tahmin edilmez.** Hat başına sayılar hattın kayda yazdığı bildirimden aynen alınır; hat
   bildirmediyse o alana "bildirilmedi" yazılır (başka araçtaki hat yalnız ölçebildiğini bildirir). Hat sayısı ve MVP sayısı
   kayıttan okunur. Yaklaşık işareti (~) yok.
-- **Sizden istenen:** tek iş, tek bağlantı ya da dosya yolu; onaysa cümlesi ve nereye yazılacağı da. Yoksa "Şu an sizden bir şey gerekmiyor."
+- **Sizden istenen:** tek iş, dosya yoluyla; onaysa cümlesi ve nereye yazılacağı da. Yoksa "Şu an sizden bir şey gerekmiyor."
 - **Kule:** tek satır: izlenen hat sayısı (atama kaydından), kaydın son okunduğu saat, devir yakın mı.
 - **Hatlar tablosu:** hat başına bir satır.
   - Hat: modülün sade adı; kod yazılırsa ne olduğu da.
@@ -16,10 +16,10 @@ Sizden istenen · Kule · Hatlar · MVP · Biten · Sırada · Ayrıntı. Hat ta
     (durduğu teyit edilmedi) · ✅ bitti (hattın "bitti" bildirimi; kabul değildir, kabulü adı belli kişi verir).
   - Son haber: hattın son bildiriminin saati.
   - Tahmini bitiş: yalnız hat bildirdiyse, "tahmini" diye; bitmiş adımların ölçülen süresine dayanır. Yoksa "—".
-- **MVP:** grup varsa grup başına bir satır ("MVP-…: 3 modülden 1'i bitti"); sayı kule kaydındaki gruptan okunur (canlıda kilometre taşı).
+- **MVP:** grup varsa grup başına bir satır ("MVP-…: 3 modülden 1'i bitti"); sayı kule kaydındaki MVP listesinden okunur.
   Grup yoksa bölüm yazılmaz.
 - **Biten:** kayıttaki son rapor saatinden beri bitenler, saatiyle. **Sırada:** tabloda görünen her hat için bir satır.
-- **Ayrıntı (isteyen için):** hat başına biten iş · hata · süre · token · maliyet, bildirimin yeriyle (bağlantı ya da dosya). Altında tek satır
+- **Ayrıntı (isteyen için):** hat başına biten iş · hata · süre · token · maliyet, bildirimin dosya yoluyla; ayrıca kulenin kendi oturumunun süresi ve token'ı, ölçüm aracından. Altında tek satır
   pilot hedefleri: dilim (modülün bir iş parçası) ≤5 iş günü · ≤3 dokunuş (insanın araya girdiği an) · otomatik kontroller
   (CI) ilk denemede yeşil; her hat için hattın bildirdiği "tuttu", "tutmadı: <hangisi>" ya da "bildirilmedi".
 - **Eski bilgi:** bu turda okunmayan bilgiye, geçtiği her yerde aynı biçimde "eski bilgi, <saat>" yazılır.
@@ -28,7 +28,7 @@ Sizden istenen · Kule · Hatlar · MVP · Biten · Sırada · Ayrıntı. Hat ta
 ## Biçim
 
 ```
-**Sizden istenen:** <tek iş> → <bağlantı ya da dosya yolu>
+**Sizden istenen:** <tek iş> → <dosya yolu>
 **Kule:** <n> hat izleniyor · ortak kayıt <saat>'te okundu · devir: <gerekmiyor | yakın, öneriyorum>
 
 | Hat | İlerleme | Durum | Son haber | Tahmini bitiş |
@@ -46,7 +46,7 @@ Ayrıntı (isteyen için): <kurallardaki gibi>
 ## Örnek (uydurma değerler)
 
 ```
-**Sizden istenen:** Kurullar modülünün paketini onaylamak: hat sohbetinde "paketi onaylıyorum" yazın → <paket dosyasının yolu>
+**Sizden istenen:** Kurullar hattının sorusunu cevaplamak: toplantı tutanağı zorunlu mu? → <hat kaydının yolu>
 **Kule:** 3 hat izleniyor · ortak kayıt 14:20'de okundu · devir: gerekmiyor
 
 | Hat | İlerleme | Durum | Son haber | Tahmini bitiş |
@@ -58,7 +58,7 @@ Ayrıntı (isteyen için): <kurallardaki gibi>
 **MVP:** MVP-Örnek: 3 modülden 0'ı bitti
 **Biten:** İzin talepleri: onay ekranı parçası bitti (11:40).
 **Sırada:**
-- Kurullar ve komiteler: onaydan sonra ilk parçanın kodu.
+- Kurullar ve komiteler: cevaptan sonra paket taslağı.
 - İzin talepleri: raporlama ekranı.
 - Masraf formu: geliştiriciye durum sorulur.
 
@@ -66,5 +66,6 @@ Ayrıntı (isteyen için):
 İzin talepleri: 5 biten iş · 1 hata · 6 sa 40 dk · 2,1 milyon token · maliyet bildirilmedi (<dosya yolu>)
 Kurullar ve komiteler: bildirilmedi
 Masraf formu: bildirilmedi
+Kule: 25 dk · 310 bin token
 Pilot hedefleri: İzin talepleri: tuttu · Kurullar ve komiteler: bildirilmedi · Masraf formu: bildirilmedi
 ```
