@@ -32,6 +32,13 @@ public static class WaveDraftContract
     public const string ReleaseResult = "WaveReleaseResult";
     public const string TaskPage = "WaveTaskPage";
 
+    // DL-3 (draft §3.9, §4.2)
+    public const string RecallResult = "WaveRecallResult";
+    public const string Dashboard = "WaveDashboard";
+    public const string Exception = "WaveException";
+    public const string ExceptionPage = "WaveExceptionPage";
+    public const string ResolveResult = "WaveResolveResult";
+
     private const string Defs = """
     {
       "Uuid": { "type": "string", "format": "uuid" },
@@ -148,6 +155,57 @@ public static class WaveDraftContract
           },
           "contractVersion": { "$ref": "#/$defs/ContractVersion" }
         }
+      },
+      "WaveRecallRow": {
+        "type": "object", "additionalProperties": false, "required": ["outboundId", "outboundNumber"],
+        "properties": { "outboundId": { "$ref": "#/$defs/Uuid" }, "outboundNumber": { "$ref": "#/$defs/Text" } }
+      },
+      "WaveRecallResult": {
+        "type": "object", "additionalProperties": false, "required": ["wave", "withdrawn", "started", "failed"],
+        "properties": {
+          "wave": { "$ref": "#/$defs/Wave" },
+          "withdrawn": { "type": "array", "items": { "$ref": "#/$defs/WaveRecallRow" } },
+          "started": { "type": "array", "items": { "$ref": "#/$defs/WaveRecallRow" } },
+          "failed": {
+            "type": "array",
+            "items": {
+              "type": "object", "additionalProperties": false, "required": ["outboundId", "code"],
+              "properties": { "outboundId": { "$ref": "#/$defs/Uuid" }, "code": { "$ref": "#/$defs/Text" } }
+            }
+          }
+        }
+      },
+      "WaveDashboard": {
+        "type": "object", "additionalProperties": false, "required": ["releasedToday", "open", "atRisk", "openExceptions", "deferredNotInWave"],
+        "properties": {
+          "releasedToday": { "$ref": "#/$defs/Count" }, "open": { "$ref": "#/$defs/Count" }, "atRisk": { "$ref": "#/$defs/Count" },
+          "avgCompletionMinutes7d": { "$ref": "#/$defs/Count" }, "openExceptions": { "$ref": "#/$defs/Count" }, "deferredNotInWave": { "$ref": "#/$defs/Count" }
+        }
+      },
+      "WaveException": {
+        "type": "object", "additionalProperties": false,
+        "required": ["exceptionId", "waveId", "waveNumber", "warehouseId", "kind", "detectedAt", "status", "version"],
+        "properties": {
+          "exceptionId": { "$ref": "#/$defs/Uuid" }, "waveId": { "$ref": "#/$defs/Uuid" },
+          "waveNumber": { "type": "string", "pattern": "^[A-Z]{2,5}-WAV-\\d{6,}$" }, "warehouseId": { "$ref": "#/$defs/Uuid" },
+          "kind": { "enum": ["ShortPick", "StockMissing", "LotUnderRecall", "CutoffMissed", "TaskWaitingLong", "OrderCancelledInWave", "OrderNotIssuable"] },
+          "outboundId": { "$ref": "#/$defs/Uuid" }, "outboundNumber": { "$ref": "#/$defs/Text" },
+          "taskId": { "$ref": "#/$defs/Uuid" }, "taskNumber": { "type": "string", "pattern": "^[A-Z]{2,5}-PCK-\\d{6,}$" },
+          "lineSeq": { "type": "integer", "minimum": 1 }, "detectedAt": { "$ref": "#/$defs/DateTime" },
+          "status": { "enum": ["Open", "Resolved", "Ignored"] },
+          "resolution": {
+            "type": "object", "additionalProperties": false, "required": ["action", "at"],
+            "properties": {
+              "action": { "enum": ["RemoveOrder", "MoveToNextWave", "Ignore", "SystemCleared"] }, "targetWaveId": { "$ref": "#/$defs/Uuid" },
+              "by": { "$ref": "#/$defs/Uuid" }, "at": { "$ref": "#/$defs/DateTime" }, "reason": { "type": "string", "minLength": 10, "maxLength": 500 }
+            }
+          },
+          "version": { "type": "integer", "minimum": 1 }
+        }
+      },
+      "WaveResolveResult": {
+        "type": "object", "additionalProperties": false, "required": ["exception"],
+        "properties": { "exception": { "$ref": "#/$defs/WaveException" }, "wave": { "$ref": "#/$defs/Wave" }, "targetWave": { "$ref": "#/$defs/Wave" } }
       },
       "WaveOrder": {
         "type": "object", "additionalProperties": false,
@@ -290,6 +348,7 @@ public static class WaveDraftContract
         defs[EventPage] = Page("WaveEvent");
         defs[CandidatePage] = Page("WaveCandidate");
         defs[TaskPage] = Page("WaveTask");
+        defs[ExceptionPage] = Page(Exception);
         return defs;
     });
 
@@ -351,8 +410,8 @@ public static class WaveDraftContract
             new Regex("^/api/warehouse/" + Regex.Replace(Regex.Escape(template), @"\\\{[a-zA-Z]+}", "[^/]+") + "/?$", RegexOptions.Compiled), success);
 
     /// <summary>
-    /// Draft §4.1 — the 14 DL-1 operations — and the two DL-2 operations of §4.2 that are binding from DL-2 on (fixed segments first so a
-    /// path parameter never shadows them).
+    /// Draft §4.1 — the 14 DL-1 operations — and the §4.2 operations of the slices delivered so far: two of DL-2, five of DL-3 (fixed
+    /// segments first so a path parameter never shadows them).
     /// </summary>
     internal static readonly Operation[] Operations =
     [
@@ -361,6 +420,10 @@ public static class WaveDraftContract
         Op("GET", "waves/candidates", "listWaveCandidates", CandidatePage),
         Op("GET", "waves/settings/{warehouseId}", "getWaveWarehouseSettings", Settings),
         Op("POST", "waves/settings/{warehouseId}/update", "updateWaveWarehouseSettings", Settings),
+        Op("GET", "waves/dashboard", "getWaveDashboard", Dashboard),
+        Op("GET", "waves/exceptions", "listWaveExceptions", ExceptionPage),
+        Op("GET", "waves/exceptions/{exceptionId}", "getWaveException", Exception),
+        Op("POST", "waves/exceptions/{exceptionId}/resolve", "resolveWaveException", ResolveResult),
         Op("GET", "waves/{waveId}", "getWave", Wave),
         Op("POST", "waves/{waveId}/update", "updateWave", Wave),
         Op("GET", "waves/{waveId}/orders", "listWaveOrders", OrderPage),
@@ -371,7 +434,8 @@ public static class WaveDraftContract
         Op("GET", "waves/{waveId}/load", "getWaveLoad", Load),
         Op("GET", "waves/{waveId}/events", "listWaveEvents", EventPage),
         Op("POST", "waves/{waveId}/release", "releaseWave", ReleaseResult),
-        Op("GET", "waves/{waveId}/tasks", "listWaveTasks", TaskPage)
+        Op("GET", "waves/{waveId}/tasks", "listWaveTasks", TaskPage),
+        Op("POST", "waves/{waveId}/recall", "recallWaveRemaining", RecallResult)
     ];
 
     /// <summary>

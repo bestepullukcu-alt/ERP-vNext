@@ -43,6 +43,12 @@ public sealed class WavesController : CustomBaseController
         [FromQuery] string? pageSize, CancellationToken ct)
         => CreateActionResultInstance(await _mediator.Send(new GetWaveCandidateListQuery(warehouseId, q, shipTo, page, pageSize), ct));
 
+    /// <summary>DL-3 (draft <c>getWaveDashboard</c>): the fixed segment matches before <c>{waveId:guid}</c>.</summary>
+    [HttpGet("waves/dashboard")]
+    [HasPermission(WavePermissions.Read)]
+    public async Task<IActionResult> Dashboard([FromQuery] string? warehouseId, CancellationToken ct)
+        => CreateActionResultInstance(await _mediator.Send(new GetWaveDashboardQuery(warehouseId), ct));
+
     [HttpGet("waves/settings/{warehouseId}")]
     [HasPermission(WavePermissions.Read)]
     public async Task<IActionResult> Settings(string warehouseId, CancellationToken ct)
@@ -146,6 +152,21 @@ public sealed class WavesController : CustomBaseController
         if (KeyError(body.Key, out var key) is { } keyError) return Invalid(keyError);
         if (IfMatch() is not { } version) return Invalid("If-Match is required.");
         return WithETag(await _mediator.Send(new ReleaseWaveCommand(waveId, body.ConfirmLimitOverride, key, version), ct));
+    }
+
+    /// <summary>DL-3 (draft <c>recallWaveRemaining</c>): the reason is mandatory; a partial failure is a 200 with <c>failed[]</c>.</summary>
+    [HttpPost("waves/{waveId:guid}/recall")]
+    [HasPermission(WavePermissions.Recall)]
+    public async Task<IActionResult> Recall(Guid waveId, CancellationToken ct)
+    {
+        var read = await WaveRequestReader.ReadAsync(Request.Body, WaveRequestReader.ReasonMembers,
+            b => new ReasonBody(b.String("reason"), b.String("idempotencyKey")), ct);
+        if (read.Value is not { } body) return Invalid(read.Error);
+        if (KeyError(body.Key, out var key) is { } keyError) return Invalid(keyError);
+        if (IfMatch() is not { } version) return Invalid("If-Match is required.");
+        var response = await _mediator.Send(new RecallWaveRemainingCommand(waveId, body.Reason, key, version), ct);
+        if (response.IsSuccessful && response.Data is not null) Response.Headers.ETag = $"W/\"{response.Data.Wave.Version}\"";
+        return CreateActionResultInstance(response);
     }
 
     [HttpPost("waves/settings/{warehouseId}/update")]

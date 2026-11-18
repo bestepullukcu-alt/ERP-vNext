@@ -1335,6 +1335,9 @@
   <data name="Perm.Entity.WAVES" xml:space="preserve">
     <value>Dalgalar</value>
   </data>
+  <data name="Perm.Entity.WAVESEXCEPTIONS" xml:space="preserve">
+    <value>Dalga İstisnaları</value>
+  </data>
   <data name="Perm.Entity.WAVESSETTINGS" xml:space="preserve">
     <value>Dalga Ayarları</value>
   </data>

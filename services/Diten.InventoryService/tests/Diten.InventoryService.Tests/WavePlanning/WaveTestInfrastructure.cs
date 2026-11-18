@@ -408,10 +408,13 @@ public sealed class WaveScenario
     public const string Configure = "warehouse.waves.settings.configure";
     public const string Cancel = "warehouse.waves.cancel";
     public const string Release = "warehouse.waves.release";
+    public const string Recall = "warehouse.waves.recall";
+    public const string ExceptionsRead = "warehouse.waves.exceptions.read";
+    public const string ExceptionsResolve = "warehouse.waves.exceptions.resolve";
     public const string Reason = "Plan degisti - DEV-2026-180";
     public const string Istanbul = "Europe/Istanbul";
 
-    public static readonly string[] AllKeys = [Read, Create, Update, Configure, Cancel, Release];
+    public static readonly string[] AllKeys = [Read, Create, Update, Configure, Cancel, Release, Recall, ExceptionsRead, ExceptionsResolve];
 
     private readonly HttpClient _http;
     private int _outboundSeq;

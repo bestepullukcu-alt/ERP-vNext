@@ -1335,6 +1335,9 @@
   <data name="Perm.Entity.WAVES" xml:space="preserve">
     <value>Waves</value>
   </data>
+  <data name="Perm.Entity.WAVESEXCEPTIONS" xml:space="preserve">
+    <value>Wave Exceptions</value>
+  </data>
   <data name="Perm.Entity.WAVESSETTINGS" xml:space="preserve">
     <value>Wave Settings</value>
   </data>

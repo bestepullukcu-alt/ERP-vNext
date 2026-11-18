@@ -1277,6 +1277,9 @@
   <data name="Perm.Entity.WAVES" xml:space="preserve">
     <value>Olas</value>
   </data>
+  <data name="Perm.Entity.WAVESEXCEPTIONS" xml:space="preserve">
+    <value>Excepciones de olas</value>
+  </data>
   <data name="Perm.Entity.WAVESSETTINGS" xml:space="preserve">
     <value>Configuración de olas</value>
   </data>

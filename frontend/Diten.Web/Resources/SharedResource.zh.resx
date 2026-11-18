@@ -1276,6 +1276,9 @@
   <data name="Perm.Entity.WAVES" xml:space="preserve">
     <value>波次</value>
   </data>
+  <data name="Perm.Entity.WAVESEXCEPTIONS" xml:space="preserve">
+    <value>波次异常</value>
+  </data>
   <data name="Perm.Entity.WAVESSETTINGS" xml:space="preserve">
     <value>波次设置</value>
   </data>

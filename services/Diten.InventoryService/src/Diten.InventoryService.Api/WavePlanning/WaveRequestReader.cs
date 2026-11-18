@@ -137,6 +137,9 @@ public static class WaveRequestReader
 
     public static readonly HashSet<string> ReasonMembers = new(StringComparer.Ordinal) { "idempotencyKey", "reason" };
 
+    /// <summary>Draft §4.2 <c>resolveWaveException</c>.</summary>
+    public static readonly HashSet<string> ResolveMembers = new(StringComparer.Ordinal) { "idempotencyKey", "action", "targetWaveId", "reason" };
+
     /// <summary>Draft §4.2 <c>releaseWave</c>.</summary>
     public static readonly HashSet<string> ReleaseMembers = new(StringComparer.Ordinal) { "idempotencyKey", "confirmLimitOverride" };
 

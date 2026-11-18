@@ -1276,6 +1276,9 @@
   <data name="Perm.Entity.WAVES" xml:space="preserve">
     <value>الموجات</value>
   </data>
+  <data name="Perm.Entity.WAVESEXCEPTIONS" xml:space="preserve">
+    <value>استثناءات الموجات</value>
+  </data>
   <data name="Perm.Entity.WAVESSETTINGS" xml:space="preserve">
     <value>إعدادات الموجات</value>
   </data>

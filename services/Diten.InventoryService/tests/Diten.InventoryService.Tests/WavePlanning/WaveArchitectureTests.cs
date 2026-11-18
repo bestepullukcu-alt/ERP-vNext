@@ -53,10 +53,12 @@ public sealed class WaveArchitectureTests(WaveApiFactory factory) : IClassFixtur
 
         Assert.Equal(14, rows.Count(r => r.Dl1));
         Assert.Equal(["releaseWave", "listWaveTasks"], rows.Where(r => r.Slice == "DL-2").Select(r => r.OperationId));
-        var delivered = rows.Where(r => r.Slice is "DL-1" or "DL-2").ToList();   // the slices delivered so far (DL-2: release, tasks)
+        Assert.Equal(["recallWaveRemaining", "getWaveDashboard", "listWaveExceptions", "getWaveException", "resolveWaveException"],
+            rows.Where(r => r.Slice == "DL-3").Select(r => r.OperationId));
+        var delivered = rows.Where(r => r.Slice is "DL-1" or "DL-2" or "DL-3").ToList();   // the slices delivered so far
         var binding = delivered.Select(r => $"{r.Method} {r.Path} {r.Permission}").Order(StringComparer.Ordinal).ToList();
         var served = Actions().SelectMany(a => a.GetCustomAttributes<HttpMethodAttribute>().Select(h => $"{Route(h)} {Key(a)}")).Order(StringComparer.Ordinal).ToList();
-        Assert.Equal(16, binding.Count);
+        Assert.Equal(21, binding.Count);
         Assert.Equal(binding, served); // the draft's rows of the delivered slices = what the service serves (route, verb, key)
 
         // the test's own operation table (what the contract handler validates) is those rows too
@@ -100,7 +102,9 @@ public sealed class WaveArchitectureTests(WaveApiFactory factory) : IClassFixtur
         await Expect(s.GetAsync($"/api/warehouse/waves/{Id(wave)}/events"), 200);
         await Expect(s.GetSettingsAsync(), 200);
 
-        foreach (var operation in WaveDraftContract.Operations.Where(o => o.OperationId is not ("releaseWave" or "listWaveTasks")))
+        // the DL-2 and DL-3 operations are validated by their own cases (the next test; WaveDl3ApiTests)
+        string[] later = ["releaseWave", "listWaveTasks", "recallWaveRemaining", "getWaveDashboard", "listWaveExceptions", "getWaveException", "resolveWaveException"];
+        foreach (var operation in WaveDraftContract.Operations.Where(o => !later.Contains(o.OperationId)))
         {
             Assert.True(WaveDraftContract.Validated.Keys.Any(k => k.StartsWith(operation.OperationId + " 20", StringComparison.Ordinal)),
                 $"{operation.OperationId} was never validated against the draft");
@@ -126,7 +130,7 @@ public sealed class WaveArchitectureTests(WaveApiFactory factory) : IClassFixtur
         Assert.NotEmpty(WaveControllers());
         Assert.All(WaveControllers(), t => Assert.Equal("Diten.InventoryService.Api.Controllers.WavePlanning", t.Namespace));
         var enforced = Actions().Select(Key).ToList();
-        Assert.Equal(16, enforced.Count);
+        Assert.Equal(21, enforced.Count);
         Assert.All(enforced, k => Assert.NotEqual(string.Empty, k)); // every action carries [HasPermission]
         Assert.Equal(declared.Order(StringComparer.Ordinal), enforced.Distinct().Order(StringComparer.Ordinal));
     }
@@ -164,10 +168,12 @@ public sealed class WaveArchitectureTests(WaveApiFactory factory) : IClassFixtur
         var routes = Actions().SelectMany(a => a.GetCustomAttributes<HttpMethodAttribute>().Select(h => $"{h.HttpMethods.Single()} {h.Template}")).Order(StringComparer.Ordinal);
         Assert.Equal(
             [
-                "GET waves", "GET waves/candidates", "GET waves/settings/{warehouseId}", "GET waves/{waveId:guid}", "GET waves/{waveId:guid}/events",
+                "GET waves", "GET waves/candidates", "GET waves/dashboard", "GET waves/exceptions", "GET waves/exceptions/{exceptionId:guid}",
+                "GET waves/settings/{warehouseId}", "GET waves/{waveId:guid}", "GET waves/{waveId:guid}/events",
                 "GET waves/{waveId:guid}/load", "GET waves/{waveId:guid}/orders", "GET waves/{waveId:guid}/suggestions", "GET waves/{waveId:guid}/tasks",
-                "POST waves", "POST waves/settings/{warehouseId}/update", "POST waves/{waveId:guid}/cancel", "POST waves/{waveId:guid}/orders",
-                "POST waves/{waveId:guid}/orders/remove", "POST waves/{waveId:guid}/release", "POST waves/{waveId:guid}/update"
+                "POST waves", "POST waves/exceptions/{exceptionId:guid}/resolve", "POST waves/settings/{warehouseId}/update", "POST waves/{waveId:guid}/cancel",
+                "POST waves/{waveId:guid}/orders", "POST waves/{waveId:guid}/orders/remove", "POST waves/{waveId:guid}/recall", "POST waves/{waveId:guid}/release",
+                "POST waves/{waveId:guid}/update"
             ],
             routes);
     }
