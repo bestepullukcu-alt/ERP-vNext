@@ -173,6 +173,26 @@ public sealed class WavePlanningScreensTests(WebApplicationFactory<Program> fact
         Assert.Contains($"href=\"/Warehouse/PickTasks?waveId={WaveId}\"", picker, StringComparison.Ordinal);
     }
 
+    /// <summary>X-7 (AC-50, the screen half): MOD-0178's Pick Tasks page shows the "Dalga" column and the wave filter; its script reads the wave of a link.</summary>
+    [Fact]
+    public async Task X7_the_pick_tasks_page_has_the_wave_column_last_and_the_wave_filter()
+    {
+        var html = await RenderAsync("/Views/Warehouse/PickTasks/Index.cshtml", "tr", false, WarehousePermissionKeys.PickTasksRead);
+
+        var headers = Regex.Matches(Between(html, "id=\"dt-picktasks\"", "</thead>"), "<th[^>]*>\\s*([^<]+?)\\s*</th>").Select(m => m.Groups[1].Value.Trim()).Where(h => h.Length > 0).ToList();
+        Assert.Contains("Dalga", headers);
+        Assert.True(headers.IndexOf("Dalga") > headers.IndexOf("Atanan"), "the wave column comes after the assignee: saved views keep their column order");
+        var filter = Between(html, "id=\"filterForm\"", "</form>");
+        Assert.Equal(["filterStatus", "filterWarehouse", "filterAssignee", "filterWave"], Regex.Matches(filter, "<select[^>]*\\sid=\"(filter\\w+)\"").Select(m => m.Groups[1].Value));
+        Assert.Contains("<option value=\"\">Bütün dalgalar</option>", filter, StringComparison.Ordinal);
+
+        var script = File.ReadAllText(Path.Combine(Web, "wwwroot", "assets", "js", "Warehouse", "PickTasks", "index.js"));
+        Assert.Contains("{ id: 'filterWave', key: 'waveId', kind: 'text' }", script, StringComparison.Ordinal);
+        Assert.Contains("{ data: 'wave', name: 'wave', defaultContent: '' }", script, StringComparison.Ordinal);
+        Assert.Contains("params.get('waveId')", script, StringComparison.Ordinal);                                        // the link from the wave's detail page
+        Assert.Contains("/Warehouse/PickTasks?waveId=${encodeURIComponent(wave.waveId)}", script, StringComparison.Ordinal);
+    }
+
     /// <summary>The queue: a server list for its reader; the ACTION form (3 fields, no creation) only for the resolver; the links only behind their keys.</summary>
     [Fact]
     public async Task The_exception_queue_draws_the_list_for_a_reader_and_the_action_form_only_for_the_resolver()

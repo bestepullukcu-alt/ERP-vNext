@@ -105,17 +105,21 @@ public sealed class PickTasksController : Controller
         return File(WarehouseCsv.Write(header, rows), "text/csv; charset=utf-8", $"pick-tasks-{DateTime.UtcNow:yyyyMMdd}.csv");
     }
 
-    /// <summary>The list filters as the WMS query tail (<c>&amp;…</c>, newest first), or null when one is outside the contract.</summary>
+    /// <summary>
+    /// The list filters as the WMS query tail (<c>&amp;…</c>, newest first), or null when one is outside the contract. MOD-0180 X-7 (WMS-BUNDLE
+    /// 1.2.0): with <c>waveId</c> the order is the wave's pick route (<c>orderBy=waveSequence</c>) — for the list AND the CSV export; without it
+    /// the order stays <c>-createdAt</c>.
+    /// </summary>
     public static string? ListQuery(IQueryCollection source)
     {
-        var query = new List<string> { "orderBy=-createdAt" };
+        var query = new List<string> { WarehouseProxy.Single(source["waveId"]) is null ? "orderBy=-createdAt" : "orderBy=waveSequence" };
         foreach (var status in source["status"].Where(s => !string.IsNullOrWhiteSpace(s)))
         {
             if (!Statuses.Contains(status!, StringComparer.Ordinal)) return null;
             query.Add("status=" + status);
         }
 
-        foreach (var name in new[] { "warehouseId", "assigneeUserId", "outboundId" })
+        foreach (var name in new[] { "warehouseId", "assigneeUserId", "outboundId", "waveId" })
         {
             var value = WarehouseProxy.Single(source[name]);
             if (value is null) continue;
@@ -339,6 +343,8 @@ public sealed class PickTasksController : Controller
         warehouse = t.WarehouseCode ?? labels.Location(t.WarehouseId) ?? t.WarehouseId,
         t.WarehouseId,
         outbound = Outbound(t.Outbound),
+        // MOD-0180 X-7: the wave that opened the task (number + its stop in the wave's pick route); null for a task no wave opened
+        wave = t.Wave?.WaveId is null ? null : new { waveId = t.Wave.WaveId, number = t.Wave.WaveNumber, sequence = t.Wave.Sequence },
         sku = labels.Sku(t.Item?.SkuId) ?? labels.Product(t.Item?.ItemId) ?? t.Item?.SkuId,
         t.LotNumber,
         fromLocation = labels.Location(t.FromLocationId) ?? t.FromLocationId,

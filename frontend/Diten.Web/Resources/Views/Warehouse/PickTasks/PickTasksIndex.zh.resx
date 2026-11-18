@@ -212,4 +212,10 @@
   <data name="Warehouse.Pick.ConfirmHint" xml:space="preserve"><value>库存从任务库位移至出库单的暂存位置；两者均不能在此更改。</value></data>
   <data name="Warehouse.Disabled.SerialControlled" xml:space="preserve"><value>序列号管控产品须整件拣货</value></data>
   <data name="Warehouse.Action.CloseShort.Confirm" xml:space="preserve"><value>剩余部分关闭；任务按已拣数量完成。预留在发运或取消后释放。</value></data>
+  <data name="ColWave" xml:space="preserve"><value>波次</value></data>
+  <data name="FilterWave" xml:space="preserve"><value>波次</value></data>
+  <data name="FilterWaveAll" xml:space="preserve"><value>全部波次</value></data>
+  <data name="FilterWaveActive" xml:space="preserve"><value>所选波次</value></data>
+  <data name="WaveStopValue" xml:space="preserve"><value>第 {0} 站</value></data>
+  <data name="WaveOrderHint" xml:space="preserve"><value>已按波次筛选：任务按该波次的拣货路径顺序排列。</value></data>
 </root>

@@ -6,6 +6,8 @@ using System.Text.Json;
 using Diten.Web.Controllers;
 using Diten.Web.Models.Warehouse;
 using Diten.Web.Services;
+using Diten.Web.Models.Inventory;
+using Diten.Web.Views.Warehouse.PickTasks;
 using Diten.Web.Views.Warehouse.WaveExceptions;
 using Diten.Web.Views.Warehouse.WavePlanner;
 using Diten.Web.Views.Warehouse.Waves;
@@ -531,6 +533,95 @@ public sealed class WavePlanningProxyControllerTests
         Assert.False(without.GetProperty("available").GetBoolean());       // the service then takes the default target (D-13)
         Assert.Single(gateway.Requests);
     }
+
+    // ── X-7 (AC-50, Web half): MOD-0178's Pick Tasks proxy filtered by a wave, in the wave's route order ─────────────────
+
+    private const string Picks = "/api/warehouse/pick-tasks";
+
+    private static string Task(string number, int? sequence) =>
+        $$"""{"taskId":"{{Guid.NewGuid():D}}","number":"{{number}}","status":"Open","origin":"Outbound","warehouseId":"{{WarehouseId}}","warehouseCode":"WH-01","plannedQuantity":"5","confirmedQuantity":"0","baseUomId":"EA","version":1{{(sequence is null ? "" : $",\"wave\":{{\"waveId\":\"{WaveId}\",\"waveNumber\":\"GMG-WAV-000001\",\"sequence\":{sequence}}}")}} }""";
+
+    /// <summary>S-50b: drop <c>waveId</c> from the white list → the tail has no waveId (red). S-50c: keep <c>-createdAt</c> with a waveId → red.</summary>
+    [Fact]
+    public void X7_the_pick_task_query_takes_waveId_and_orders_by_the_wave_route_only_with_it()
+    {
+        Assert.Equal("&orderBy=-createdAt", PickTasksController.ListQuery(Query()));                                     // MOD-0178's list as before
+        Assert.Equal($"&orderBy=-createdAt&status=Open&warehouseId={WarehouseId}",
+            PickTasksController.ListQuery(Query(("status", "Open"), ("warehouseId", WarehouseId))));
+        Assert.Equal($"&orderBy=waveSequence&waveId={WaveId}", PickTasksController.ListQuery(Query(("waveId", WaveId.ToUpperInvariant()))));
+        Assert.Equal($"&orderBy=waveSequence&status=Open&warehouseId={WarehouseId}&waveId={WaveId}&q=PCK",
+            PickTasksController.ListQuery(Query(("status", "Open"), ("warehouseId", WarehouseId), ("waveId", WaveId), ("search", "PCK"))));
+        Assert.Null(PickTasksController.ListQuery(Query(("waveId", "not-a-uuid"))));                                     // outside the contract: refused before the Gateway
+    }
+
+    [Fact]
+    public async Task X7_the_pick_list_proxy_sends_waveId_in_route_order_and_each_row_carries_its_wave()
+    {
+        var gateway = new FakeGateway();
+        gateway.On(Picks, 200, $$"""{"items":[{{Task("GMG-PCK-000007", 1)}},{{Task("GMG-PCK-000003", 2)}}],"total":2,"page":1,"pageSize":25,"contractVersion":"v1"}""");
+
+        var json = Body(await PickOf(gateway, ("start", "0"), ("length", "25"), ("waveId", WaveId)).List(CancellationToken.None));
+
+        Assert.Equal($"{Picks}?page=1&pageSize=25&orderBy=waveSequence&waveId={WaveId}", gateway.Requests.First(r => r.PathAndQuery.StartsWith(Picks, StringComparison.Ordinal)).PathAndQuery);
+        var rows = json.GetProperty("data").GetProperty("items").EnumerateArray().ToList();
+        Assert.Equal(["GMG-PCK-000007", "GMG-PCK-000003"], rows.Select(r => r.GetProperty("number").GetString()));       // the service's order (the route) is kept
+        Assert.Equal([1, 2], rows.Select(r => r.GetProperty("wave").GetProperty("sequence").GetInt32()));
+        Assert.All(rows, r => Assert.Equal((WaveId, "GMG-WAV-000001"), (r.GetProperty("wave").GetProperty("waveId").GetString(), r.GetProperty("wave").GetProperty("number").GetString())));
+
+        // a task no wave opened has no wave member, and the list without waveId stays newest first
+        var plain = new FakeGateway();
+        plain.On(Picks, 200, $$"""{"items":[{{Task("GMG-PCK-000009", null)}}],"total":1,"page":1,"pageSize":25,"contractVersion":"v1"}""");
+        var without = Body(await PickOf(plain, ("start", "0"), ("length", "25")).List(CancellationToken.None));
+        Assert.Equal($"{Picks}?page=1&pageSize=25&orderBy=-createdAt", plain.Requests.First(r => r.PathAndQuery.StartsWith(Picks, StringComparison.Ordinal)).PathAndQuery);
+        Assert.Equal(JsonValueKind.Null, without.GetProperty("data").GetProperty("items")[0].GetProperty("wave").ValueKind);
+
+        var refused = new FakeGateway();
+        Assert.Equal(400, Assert.IsType<JsonResult>(await PickOf(refused, ("start", "0"), ("length", "25"), ("waveId", "x")).List(CancellationToken.None)).StatusCode);
+        Assert.Empty(refused.Requests);
+    }
+
+    [Fact]
+    public void X7_Row_reads_the_wave_from_the_DTO()
+    {
+        var withWave = new WmsPickTaskDto { TaskId = "t1", Number = "GMG-PCK-000001", Wave = new WmsTaskWaveDto { WaveId = WaveId, WaveNumber = "GMG-WAV-000001", Sequence = 4 } };
+        var row = JsonDocument.Parse(JsonSerializer.Serialize(PickTasksController.Row(withWave, MasterLabels.None, new Dictionary<string, string>()),
+            new JsonSerializerOptions(JsonSerializerDefaults.Web))).RootElement;
+        Assert.Equal((WaveId, "GMG-WAV-000001", 4), (row.GetProperty("wave").GetProperty("waveId").GetString(), row.GetProperty("wave").GetProperty("number").GetString(),
+            row.GetProperty("wave").GetProperty("sequence").GetInt32()));
+
+        var none = JsonDocument.Parse(JsonSerializer.Serialize(PickTasksController.Row(new WmsPickTaskDto { TaskId = "t2" }, MasterLabels.None, new Dictionary<string, string>()),
+            new JsonSerializerOptions(JsonSerializerDefaults.Web))).RootElement;
+        Assert.Equal(JsonValueKind.Null, none.GetProperty("wave").ValueKind);
+    }
+
+    [Fact]
+    public async Task X7_the_CSV_of_a_wave_is_in_route_order_and_its_columns_are_unchanged()
+    {
+        var gateway = new FakeGateway();
+        gateway.On(Picks, 200, $$"""{"items":[{{Task("GMG-PCK-000007", 1)}},{{Task("GMG-PCK-000003", 2)}}],"total":2,"page":1,"pageSize":200,"contractVersion":"v1"}""");
+
+        var file = Assert.IsType<FileContentResult>(await PickOf(gateway, ("waveId", WaveId)).Export(CancellationToken.None));
+
+        Assert.Equal($"{Picks}?page=1&pageSize=200&orderBy=waveSequence&waveId={WaveId}", gateway.Requests.First(r => r.PathAndQuery.StartsWith(Picks, StringComparison.Ordinal)).PathAndQuery);
+        var lines = Encoding.UTF8.GetString(file.FileContents).TrimStart('\uFEFF').Split('\n', StringSplitOptions.RemoveEmptyEntries).Select(l => l.TrimEnd('\r')).ToList();
+        // the ten columns of MOD-0178's export, in its order — no "Dalga" column in v1 (the KeyLocalizer answers each header with its key)
+        Assert.Matches("^\"?ColNumber\"?[;,]\"?ColStatus\"?[;,]\"?ColFlag\"?[;,]\"?ColOutbound\"?[;,]\"?ColProduct\"?[;,]\"?ColLot\"?[;,]\"?ColFrom\"?[;,]\"?FieldPlanned\"?[;,]\"?FieldConfirmed\"?[;,]\"?ColAssignee\"?$", lines[0]);
+        Assert.DoesNotContain("ColWave", lines[0], StringComparison.Ordinal);
+        Assert.Equal(3, lines.Count);
+        Assert.Contains("GMG-PCK-000007", lines[1], StringComparison.Ordinal);                                           // the route's first stop first
+        Assert.Contains("GMG-PCK-000003", lines[2], StringComparison.Ordinal);
+
+        var plain = new FakeGateway();
+        plain.On(Picks, 200, """{"items":[],"total":0,"page":1,"pageSize":200,"contractVersion":"v1"}""");
+        Assert.IsType<FileContentResult>(await PickOf(plain).Export(CancellationToken.None));
+        Assert.Equal($"{Picks}?page=1&pageSize=200&orderBy=-createdAt", plain.Requests.First(r => r.PathAndQuery.StartsWith(Picks, StringComparison.Ordinal)).PathAndQuery);
+    }
+
+    private static PickTasksController PickOf(FakeGateway gateway, params (string Key, string Value)[] query)
+        => new(new HttpClient(gateway), Configuration(), new Permissions([WarehousePermissionKeys.PickTasksRead]), new KeyLocalizer<PickTasksIndex>(), NullLogger<PickTasksController>.Instance)
+        {
+            ControllerContext = Context(query, null)
+        };
 
     // ── helpers ──────────────────────────────────────────────────────────────────────────────────────────
 

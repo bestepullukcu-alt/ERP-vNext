@@ -25,7 +25,9 @@
             new DataTableColumnViewModel { Header = Localizer["ColLot"].Value },
             new DataTableColumnViewModel { Header = Localizer["ColFrom"].Value },
             new DataTableColumnViewModel { Header = Localizer["ColQuantity"].Value },
-            new DataTableColumnViewModel { Header = Localizer["ColAssignee"].Value }
+            new DataTableColumnViewModel { Header = Localizer["ColAssignee"].Value },
+            // MOD-0180 X-7: the wave that opened the task and its stop in the wave's pick route (added last: saved views keep their column order)
+            new DataTableColumnViewModel { Header = Localizer["ColWave"].Value }
         ],
         ActionsHeader = Localizer["Actions"].Value
     };

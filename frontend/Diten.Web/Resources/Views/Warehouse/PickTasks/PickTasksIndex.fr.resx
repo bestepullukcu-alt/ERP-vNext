@@ -212,4 +212,10 @@
   <data name="Warehouse.Pick.ConfirmHint" xml:space="preserve"><value>Le stock passe de l'emplacement de la tâche à la zone de préparation de la sortie ; aucun des deux ne peut être modifié ici.</value></data>
   <data name="Warehouse.Disabled.SerialControlled" xml:space="preserve"><value>Les produits suivis par numéro de série sont prélevés en totalité</value></data>
   <data name="Warehouse.Action.CloseShort.Confirm" xml:space="preserve"><value>Le reste est clôturé ; la tâche se termine avec la quantité prélevée. La réservation est libérée après l'expédition ou l'annulation.</value></data>
+  <data name="ColWave" xml:space="preserve"><value>Vague</value></data>
+  <data name="FilterWave" xml:space="preserve"><value>Vague</value></data>
+  <data name="FilterWaveAll" xml:space="preserve"><value>Toutes les vagues</value></data>
+  <data name="FilterWaveActive" xml:space="preserve"><value>Vague sélectionnée</value></data>
+  <data name="WaveStopValue" xml:space="preserve"><value>arrêt {0}</value></data>
+  <data name="WaveOrderHint" xml:space="preserve"><value>Filtré par vague : les tâches suivent l'ordre de l'itinéraire de prélèvement de la vague.</value></data>
 </root>

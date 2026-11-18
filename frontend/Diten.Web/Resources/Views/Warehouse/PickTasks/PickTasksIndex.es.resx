@@ -212,4 +212,10 @@
   <data name="Warehouse.Pick.ConfirmHint" xml:space="preserve"><value>El stock pasa de la ubicación de la tarea a la zona de preparación de la salida; ninguna de las dos se puede cambiar aquí.</value></data>
   <data name="Warehouse.Disabled.SerialControlled" xml:space="preserve"><value>Los productos con número de serie se preparan completos</value></data>
   <data name="Warehouse.Action.CloseShort.Confirm" xml:space="preserve"><value>Se cierra el resto; la tarea termina con la cantidad preparada. La reserva se libera tras el envío o la cancelación.</value></data>
+  <data name="ColWave" xml:space="preserve"><value>Oleada</value></data>
+  <data name="FilterWave" xml:space="preserve"><value>Oleada</value></data>
+  <data name="FilterWaveAll" xml:space="preserve"><value>Todas las oleadas</value></data>
+  <data name="FilterWaveActive" xml:space="preserve"><value>Oleada seleccionada</value></data>
+  <data name="WaveStopValue" xml:space="preserve"><value>parada {0}</value></data>
+  <data name="WaveOrderHint" xml:space="preserve"><value>Filtrado por oleada: las tareas siguen el orden de la ruta de picking de la oleada.</value></data>
 </root>

@@ -212,4 +212,10 @@
   <data name="Warehouse.Pick.ConfirmHint" xml:space="preserve"><value>ينتقل المخزون من موقع المهمة إلى موقع تجهيز الصادر؛ لا يمكن تغيير أيٍّ منهما هنا.</value></data>
   <data name="Warehouse.Disabled.SerialControlled" xml:space="preserve"><value>تُنتقى المنتجات الخاضعة للرقم التسلسلي بالكامل</value></data>
   <data name="Warehouse.Action.CloseShort.Confirm" xml:space="preserve"><value>يُغلق المتبقي؛ تكتمل المهمة بالكمية المنتقاة. يُحرَّر الحجز بعد الشحن أو الإلغاء.</value></data>
+  <data name="ColWave" xml:space="preserve"><value>الموجة</value></data>
+  <data name="FilterWave" xml:space="preserve"><value>الموجة</value></data>
+  <data name="FilterWaveAll" xml:space="preserve"><value>كل الموجات</value></data>
+  <data name="FilterWaveActive" xml:space="preserve"><value>الموجة المحددة</value></data>
+  <data name="WaveStopValue" xml:space="preserve"><value>المحطة {0}</value></data>
+  <data name="WaveOrderHint" xml:space="preserve"><value>مُرشَّح حسب الموجة: المهام بترتيب مسار التقاط الموجة.</value></data>
 </root>
