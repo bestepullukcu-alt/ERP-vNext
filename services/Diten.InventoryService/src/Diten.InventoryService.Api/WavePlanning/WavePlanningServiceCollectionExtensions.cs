@@ -40,6 +40,9 @@ public static class WavePlanningServiceCollectionExtensions
         services.AddOptions<WaveOptions>().BindConfiguration(WaveOptions.SectionName).ValidateOnStart();
         services.AddSingleton<IValidateOptions<WaveOptions>, WaveOptionsValidator>();
         services.AddScoped<WaveReleaseEngine>();
+        // B2 (owner decision 2026-11-14): MOD-0178's planner counts the planned bins of DEFERRED outbounds as taken — deferral exists only
+        // with wave planning, so the reader is registered here (the planner's dependency is optional)
+        Diten.InventoryService.Persistence.Warehouse.DeferredPickPlanRegistration.AddDeferredPickPlanReader(services);
         services.AddScoped<WaveFacts>(); // DL-3: the wave facts read from MOD-0178 (progress, risk, reconcile)
 
         // DL-2 — switching wave management off (pack §8.19): the engine (its counters, cursor and gauges live in one process-wide memory).
