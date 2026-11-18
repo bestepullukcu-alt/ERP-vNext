@@ -277,7 +277,7 @@
   <data name="Customer.NotFound" xml:space="preserve"><value>La fiche CRM est introuvable — saisissez le destinataire à la main.</value></data>
   <data name="Customer.AddressFailed" xml:space="preserve"><value>L'adresse CRM n'a pas pu être lue — saisissez l'adresse à la main.</value></data>
   <data name="Customer.NameUnreadable" xml:space="preserve"><value>Nom illisible</value></data>
-  <data name="Customer.Refetch" xml:space="preserve"><value>Recharger depuis le CRM</value></data>
+  <data name="Customer.Refetch" xml:space="preserve"><value>Recharger Depuis le CRM</value></data>
   <data name="Customer.AddressChangeConfirm" xml:space="preserve"><value>L'adresse choisie remplacera les champs que vous avez modifiés. Continuer ?</value></data>
   <data name="Customer.AddressChangeApply" xml:space="preserve"><value>Changer l'Adresse</value></data>
   <data name="Customer.NotActiveWarning" xml:space="preserve"><value>Ce client CRM n'est plus actif ({0}). L'expédition a été enregistrée et se poursuit.</value></data>
