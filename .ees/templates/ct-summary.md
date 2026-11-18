@@ -1,0 +1,69 @@
+# Şablon — kulenin sahibe raporu
+
+Kim yazar: kule (kart T37). Ne zaman: açılışta ve durum sorulunca; her seferinde tek mesaj. Sıra değişmez:
+Sizden istenen · Kule · Hatlar · MVP · Biten · Sırada · Ayrıntı. Hat tablosu "Çalışan"ın yerini tutar.
+
+## Doldurma kuralları
+- **Sayılar elle yazılmaz, tahmin edilmez.** Her sayı hattın ortak kayda yazdığı bildirimden aynen alınır; hat bildirmediyse
+  o alana "bildirilmedi" yazılır. Yaklaşık işareti (~) kullanılmaz.
+- **Sizden istenen:** tek iş, tek bağlantı; onaysa yazılacak cümle de. Yoksa "Şu an sizden bir şey gerekmiyor."
+- **Kule:** tek satır: izlenen hat sayısı (atama kaydından), ortak kayıt en son ne zaman okundu, devir yakın mı.
+- **Hatlar tablosu:** hat başına bir satır.
+  - Hat: modülün sade adı; kod yazılırsa ne olduğu da.
+  - İlerleme: 8 kutulu çubuk ve "n/N parça", hattın bildirdiği gibi.
+  - Durum: 🟡 sizi bekliyor · 🟢 çalışıyor · 🔴 haber alınamadı (kulenin belirlediği süreden uzun sessiz) · ⏸ durdurma istendi
+    (durduğu teyit edilmedi) · ✅ bitti (hattın "bitti" bildirimi; kabul değildir, kabulü adı belli kişi verir).
+  - Son haber: hattın son bildiriminin saati.
+  - Tahmini bitiş: yalnız hat bildirdiyse, "tahmini" diye; bitmiş adımların ölçülen süresine dayanır. Yoksa "—".
+- **MVP:** grup varsa grup başına bir satır ("MVP-…: 3 modülden 1'i bitti"); sayı GitHub kilometre taşından okunur.
+  Grup yoksa bölüm yazılmaz.
+- **Biten:** son rapordan beri bitenler, her biri saatiyle. **Sırada:** tabloda görünen her hat için bir satır.
+- **Ayrıntı (isteyen için):** hat başına biten iş · hata · süre · token · maliyet, bildirimin bağlantısıyla. Altında tek satır
+  pilot hedefleri: dilim (modülün bir iş parçası) ≤5 iş günü · ≤3 dokunuş (insanın araya girdiği an) · otomatik kontroller
+  (CI) ilk denemede yeşil; her hat için hattın bildirdiği "tuttu", "tutmadı: <hangisi>" ya da "bildirilmedi".
+- **Eski bilgi:** bu turda okunmayan bilgiye, geçtiği her yerde aynı biçimde "eski bilgi, <saat>" yazılır.
+- **Dil:** sade Türkçe; kısaltma ilk geçtiği yerde açılır: birleştirme isteği (PR), otomatik kontroller (CI).
+
+## Biçim
+
+```
+**Sizden istenen:** <tek iş> → <bağlantı>
+**Kule:** <n> hat izleniyor · ortak kayıt <saat>'te okundu · devir: <gerekmiyor | yakın, öneriyorum>
+
+| Hat | İlerleme | Durum | Son haber | Tahmini bitiş |
+|---|---|---|---|---|
+| <modül adı> | ▓▓▓▓░░░░ n/N parça | <durum> | <saat> | <tahmini gün | —> |
+
+**MVP:** <MVP adı>: <N> modülden <n>'i bitti
+**Biten:** <iş> (<saat>) | yok
+**Sırada:**
+- <hat>: <bir sonraki adım>
+
+Ayrıntı (isteyen için): <kurallardaki gibi>
+```
+
+## Örnek (uydurma değerler)
+
+```
+**Sizden istenen:** Kurullar modülünün paketini onaylamak: birleştirme isteğine (PR) "paketi onaylıyorum" yazın → <bağlantı>
+**Kule:** 3 hat izleniyor · ortak kayıt 14:20'de okundu · devir: gerekmiyor
+
+| Hat | İlerleme | Durum | Son haber | Tahmini bitiş |
+|---|---|---|---|---|
+| Kurullar ve komiteler | ▓▓░░░░░░ 1/4 parça | 🟡 sizi bekliyor | 13:55 | — |
+| İzin talepleri | ▓▓▓▓▓░░░ 5/8 parça | 🟢 çalışıyor | 14:05 | tahmini Perşembe |
+| Masraf formu | ▓▓▓░░░░░ 2/6 parça | 🔴 haber alınamadı | dün 22:10 | — |
+
+**MVP:** MVP-Örnek: 3 modülden 0'ı bitti
+**Biten:** İzin talepleri: onay ekranı birleşti (11:40).
+**Sırada:**
+- Kurullar ve komiteler: onaydan sonra ilk parçanın kodu.
+- İzin talepleri: raporlama ekranı.
+- Masraf formu: geliştiriciye durum sorulur.
+
+Ayrıntı (isteyen için):
+İzin talepleri: 5 biten iş · 1 hata · 6 sa 40 dk · 2,1 milyon token · maliyet bildirilmedi (<bağlantı>)
+Kurullar ve komiteler: bildirilmedi
+Masraf formu: bildirilmedi
+Pilot hedefleri: İzin talepleri: tuttu · Kurullar ve komiteler: bildirilmedi · Masraf formu: bildirilmedi
+```

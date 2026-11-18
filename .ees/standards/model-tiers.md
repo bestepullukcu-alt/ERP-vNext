@@ -1,6 +1,6 @@
 # Model seviyeleri ve araç eşlemesi
 
-Kural (çekirdek Ç30, kule K4/K5/K16): model seçimi araca değil **seviyeye** bağlıdır; iş türüne, riske ve token maliyetine
+Kural (çekirdek Ç30, kule T7/T30/T31): model seçimi araca değil **seviyeye** bağlıdır; iş türüne, riske ve token maliyetine
 göre seviye seçilir, her araç seviyeyi kendi modeline ve eforuna eşler. Bu dosya yalnız eşlemeyi tutar; fiyat ya da model
 değişince yalnız bu dosya ve üreticideki eşleme tablosu değişir, kartlar değişmez.
 
@@ -22,8 +22,8 @@ değişince yalnız bu dosya ve üreticideki eşleme tablosu değişir, kartlar 
 4. Geçici hata seviye değiştirmez; en çok 2 yeniden deneme (Ç15).
 5. Araç destekliyorsa önce eforu artırmayı dene; aynı modelde yüksek efor çoğu zaman bir üst modelden ucuzdur (araç
    belgesinin önerisi; bizim işlerimizde **ölçülmedi**).
-6. Seviye seçimi ve tablo içinde bir üst seviyeye çıkış kulenin M1 kararıdır; en üst seviye model ve "yüksek etkili mi"
-   anlaşmazlığı M2'dir (kule K4, K5).
+6. Seviye ve efor kulenin önerisidir, kararı geliştirici verir (neden yazması gerekmez); en pahalı seviye adı belli kişinin
+   onayını ister (kule T7, T31).
 
 ## 3. Araç eşlemesi
 
@@ -75,7 +75,6 @@ Yeni araç EES sahibinin önerisi ve Karar Kurulu onayıyla eklenir (rehber §5,
 |---|---|---|
 | İş başına token, süre, seviye, model, efor | çalıştırma kaydı | araç (iş 5–6); o güne dek kule |
 | Hat başına haftalık toplam | durum sayfası | araç; o güne dek kule |
-| Seviye yükseltme sayısı, tamamlanan iş başına maliyet | haftalık özet | kule (K21) |
 
 Ölçüt istek başına değil **tamamlanan iş başına** maliyettir: iki tur tekrar eden ucuz seviye pahalıdır. Başlangıç tabanı
 (12 Kasım ölçümü): işçi 95–155 bin token, yeni kule ~150 bin token okuyordu.

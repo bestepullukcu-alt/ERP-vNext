@@ -1,6 +1,6 @@
-# Şablon — sahibe soru ve sohbetler arası mesaj
+# Şablon — sahibe soru ve ortak kayıt mesajı
 
-Kim kullanır: kule (K19) ve kişiye soru soran hat. Eski kartın soru ve mesaj biçimi kurallarının sadeleşmiş hâli; kart
+Kim kullanır: kule (T37) ve kişiye soru soran hat. Eski kartın soru ve mesaj biçimi kurallarının sadeleşmiş hâli; kart
 satırı değil, biçim. Araç düğme kutusu sunuyorsa düğme; sunmuyorsa cevap sözcükleri.
 
 1. Sormadan önce hâlâ beklediğini ve engelin ana dalda sürdüğünü ölç (Ç18).
@@ -13,4 +13,4 @@ satırı değil, biçim. Araç düğme kutusu sunuyorsa düğme; sunmuyorsa ceva
    edilir ("Seçiminiz: …").
 5. Mesaj düz metindir; kod bloğu yalnız kişinin kopyalayacağı metin içindir. Soru için HTML ya da görsel kart kullanılmaz.
 6. Kritik çakışma ve engel hiçbir satır sınırına gizlenmez; mesajın başında yazılır.
-7. Sohbetler arası mesajda ilk 400 karakter sonucu ve isteği taşır (karşı taraf yalnız bu kadarını görebilir).
+7. Ortak kayda (hattın iş kaydına) yazılan mesajda ilk 400 karakter sonucu ve isteği taşır (karşı taraf yalnız bu kadarını görebilir).
