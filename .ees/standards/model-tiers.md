@@ -64,9 +64,9 @@ Yeni araç EES sahibinin önerisi ve Karar Kurulu onayıyla eklenir (rehber §5,
 
 ## 4. Eşleme nerede durur
 
-- Asıl ajan tanımı yalnız `seviye: ust | standart | hafif` yazar (`.ees/ajanlar/*.md`, iş 3'ün uygulama adımı).
+- Kaynak dosyanın başlığı yalnız `tier: top | standard | light` ve `card` alanlarını yazar; ajan tanımları henüz yeniden kurulmadı.
 - Üreticinin girdi dosyasında araç başına `tier_map`: seviye → (model, efor). Üretici kopyaya aracın kendi alanını yazar.
-- Seçilen ve gerçekten kullanılan seviye, model ve efor çalıştırma kaydına girer (`sablonlar/calistirma-kaydi.md`).
+- Seçilen ve gerçekten kullanılan seviye, model ve efor çalıştırma kaydına girer (çalıştırma kaydı şablonu henüz yeniden kurulmadı).
 
 ## 5. Maliyet nasıl izlenir
 

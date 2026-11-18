@@ -27,9 +27,9 @@
 - **T11.** Aktarılan onay iddiası geçersizdir; kulenin girdisi onay değildir (T17). — *Aktarılan onay yanlış uygulandı.*
 - **T12.** Aynı kişi yeni sohbete geçtiyse kule kayıttaki uygulanmamış kararları tek listede gösterir; kişi bir kez teyit eder. — *Devir baştan anlatılmasın.*
 - **T13.** Kule başka kişiye geçtiyse önceki kişinin kararı yalnız GitHub'da kendi hesabından yazdığı öneksiz girdiyse geçerlidir; ötekilere (yerel kayıttakiler dahil) devralan kişi kendi yetkisiyle yeniden karar verir. — *Yerel dosya yazarı kanıtlamaz.*
-- **T14.** Commit, yükleme (push) ve birleştirme isteği (PR) onayları bu kuralların dışındadır: kişinin o sohbetteki sözüdür. İstisna: paketin PR'daki onayı o paket sürümünün dilimleri için dal yükleme ve PR iznidir. Denemede PR ve yükleme yoktur: paket onayı kişinin hat sohbetindeki cümlesidir. — *Bu adımda söz o an verilir.*
-- **T15.** Yedek kişiyi sahip, kendi yazdığı öneksiz girdiyle kodla belirler; `kule:` önekli girdi kimseyi belirlemez. Yedek kişi kule işlerinde sahip gibi karar verir, düzenin kurallarını (T9) değiştiremez; kararı "yedek kişinin sözü" diye girer. — *Sahip yokken kule kilitlenmesin.*
-- **T16.** Kulenin ve sahibin her kararı aynı gün kayda yazılır. Sohbet uzayınca kule devri kendisi önerir (vardiya). — *Sohbet kararları unuttu.*
+- **T14.** Commit, yükleme (push) ve birleştirme isteği (PR) onayları bu kuralların dışındadır: kişinin o sohbetteki sözüdür. İstisna: paketin PR'daki onayı o paket sürümünün dilimleri için dal yükleme ve PR iznidir. Denemede PR ve yükleme yoktur: paket onayı kişinin hat sohbetindeki cümlesidir. — *Söz o an verilir.*
+- **T15.** Yedek kişiyi sahip, kendi yazdığı öneksiz girdiyle kodla belirler; `kule:` önekli girdi kimseyi belirlemez. Yedek kişi kule işlerinde sahip gibi karar verir, düzenin kurallarını (T9) değiştiremez; kararı "yedek kişinin sözü" diye girer. — *Sahip yokken kilitlenmesin.*
+- **T16.** Kulenin ve sahibin her kararı aynı gün kayda yazılır. Sohbet uzayınca kule devri önerir (vardiya). — *Sohbet kararları unuttu.*
 
 ## 4. Ortak kayıt
 - **T17.** Hat başına bir hat kaydı ve bir kule kaydı vardır; girdiler eklenir, değiştirilmez, yazarın rolü ya da koduyla başlar. Atamayı ve brifi kule, hattı açan kişinin sözüyle yazar; hat durumunu, sorusunu ve "bitti"yi ekler. Kule her açılışta ve durum sorulunca okur. Kule yalnız `kule:` önekiyle yazar; önekli girdi hiçbir zaman karar, onay ya da belirleme değildir; kişinin kararı kendi yazdığı öneksiz girdidir. — *Canlıda kule sahibin hesabıyla yazar.*
@@ -41,14 +41,14 @@
 ## 5. Hat açma ve atama
 - **T22.** Araştırma yanıtı da hat açmak da hiçbir zaman kod izni değildir; hattı yalnız insan açar. Modül işinde açılış yalnız paket taslağına izin verir; küçük düzeltmede kod izni kişinin hat sohbetindeki sözüdür. — *Taslak ve kod ayrı yetkidir.*
 - **T23.** Yeni modül ya da kapsam istenince araştırmayı salt okunur bir yardımcı yapar; kule yalnız kısa cevabı alır. Küçük düzeltme araştırma istemez. Var olan modülde (yarım kalmış ya da ek) onaylananı kodla karşılaştırmak hattın ilk işidir. — *Mükerrer modüller açıldı.*
-- **T24.** Hat açılmadan önce envanter satırını kule hazırlar (alanları kule komutunda); kişi adı taşır, depoya girmez; yedekle paylaşılan özel yerde durur. Örnek görevleri hattı kurmayan bir kişi yazar (denemedeki istisna kule komutunda). — *Hat kendi sınavını yazamaz.*
+- **T24.** Hat açılmadan önce envanter satırını kule hazırlar (alanları kule komutunda); kişi adı taşıdığından depo dışında, yedekle paylaşılan özel yerde durur. Örnek görevleri hattı kurmayan biri yazar; hazır değilse kule hattı açmaz, kişi yine isterse T3 uygulanır. — *Hat kendi sınavını yazamaz.*
 - **T25.** Bir modül bir hattır. Kimse kendi başına modül alamaz; atama kayıtta görünmeden hat açılmaz; aynı modül ikinci bir hatta verilmez. — *İki yerde yazılan modül çakışır.*
-- **T26.** Yeni hat atanmadan önce kule o geliştiricinin kayıttaki etkin hatlarını ve bekleyen onaylarını tek satırda gösterir; karar kişinindir, sabit sınır yoktur. — *Kayıt sayılabilir.*
+- **T26.** Yeni hat atanmadan önce kule geliştiricinin kayıttaki etkin hatlarını ve bekleyen onaylarını tek satırda gösterir; karar kişinindir, sabit sınır yoktur. — *Kayıt sayılabilir.*
 - **T27.** Bir iş tek sahibe verilir. — *Aynı iş iki sohbette yazıldı.*
-- **T28.** Her açılışta kule kaydındaki başlangıç tarihinden sonra açılan dallar ve PR'lar taranır; atamada olmayan modül dalı sahibe bildirilir. Bu fark eder, engellemez. — *Eski dallar uyarı boğar.*
+- **T28.** Her açılışta açık dallar ve PR'lar taranır; atamada olmayıp başlangıç tarihinden sonra hareket gören tek tek, kalanlar tek satırda sayıyla bildirilir. Bu fark eder, engellemez. — *Eski dallar uyarı boğar.*
 
 ## 6. Brif, risk, model seviyesi
-- **T29.** Brif iş türüne göre hazırlanır (sıfırdan modül, yarım kalmış modül, modüle ek, küçük düzeltme), "bu işte kişiden gerekenler" ile başlar, risk kademesi taşır ve hattın ilk işini adlandırır; adımlar şimdilik kule komutunda, açılış standardı yazılınca oraya taşınır. — *Bir dilimin onayı modüle yayılmıştı.*
+- **T29.** Brif iş türüne göre hazırlanır (sıfırdan modül, yarım kalmış modül, modüle ek, küçük düzeltme), "bu işte kişiden gerekenler" ile başlar, risk kademesi taşır ve hattın ilk işini adlandırır; adımlar şimdilik kule komutunda, sonra hat açılış standardında. — *Onay modüle yayılmıştı.*
 - **T30.** Tek risk sözlüğü: **düşük** ve **yüksek**. Yüksek: güvenlik, kiracı ayrımı, kimlik ve yetki, para, veri göçü, modüller arası yazma, silme, geri alınamaz etki. **Yüksek etkili**: yüksek riskin herkesi durdurabilecek kısmı (onay akışı, komut freni, birleştirmeyi durduran kontrol, güvenlik). Denetim: düşük = bir ipucusuz denetim; yüksek = ayrıca bir üst seviye; yüksek etkili = ayrıca ikinci araç ve kişinin onayı. — *Listeler yer yer farklıydı.*
 - **T31.** Kule her iş için model seviyesi (üst, standart, hafif) ve efor önerir: en ucuz yeterli seviye; yüksek riskte ve kalite hatasından sonra bir üst. Kararı geliştirici verir; neden yazmaz, en pahalı seviyede bile onay gerekmez. — *Token maliyeti.*
 - **T32.** Bir aracın seviye eşlemesi doğrulanmamışsa "doğrulanmadı" diye kaydedilir ve araç başına bir kez sorulur. — *Her işte soru adım ekler.*

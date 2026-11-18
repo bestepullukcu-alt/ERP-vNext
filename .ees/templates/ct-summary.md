@@ -18,7 +18,7 @@ Sizden istenen · Kule · Hatlar · MVP · Biten · Sırada · Ayrıntı. Hat ta
   - Tahmini bitiş: yalnız hat bildirdiyse, "tahmini" diye; bitmiş adımların ölçülen süresine dayanır. Yoksa "—".
 - **MVP:** grup varsa grup başına bir satır ("MVP-…: 3 modülden 1'i bitti"); sayı kule kaydındaki gruptan okunur (canlıda kilometre taşı).
   Grup yoksa bölüm yazılmaz.
-- **Biten:** son rapordan beri bitenler, saatiyle. **Sırada:** tabloda görünen her hat için bir satır.
+- **Biten:** kayıttaki son rapor saatinden beri bitenler, saatiyle. **Sırada:** tabloda görünen her hat için bir satır.
 - **Ayrıntı (isteyen için):** hat başına biten iş · hata · süre · token · maliyet, bildirimin yeriyle (bağlantı ya da dosya). Altında tek satır
   pilot hedefleri: dilim (modülün bir iş parçası) ≤5 iş günü · ≤3 dokunuş (insanın araya girdiği an) · otomatik kontroller
   (CI) ilk denemede yeşil; her hat için hattın bildirdiği "tuttu", "tutmadı: <hangisi>" ya da "bildirilmedi".
