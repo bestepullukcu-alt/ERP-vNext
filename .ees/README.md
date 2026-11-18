@@ -1,23 +1,23 @@
-# .ees — EES'in yeni evi
+# .ees — EES kaynak klasörü (yeniden kuruluyor)
 
-**Durum: sürüm 1, sahip onayı 2026-11-16 — yalnız yeni akışın pilot hattında yürürlükte.** Pilot hat bu kartlarla geçene
-kadar her başka işte eski kule kartı (`docs/guides/operations/control-tower-operating-card.md`), SOP ve `AGENTS.md`
-geçerlidir. Kartlar yalnız `ees-` önekli pilot giriş noktalarından yüklenir: `/ees-kule` ve `/ees-hat` becerileri ile 8 ajan
-(`ees-isci`, `ees-denetci`, `ees-module-pack-author`, `ees-l10n-agent`, `ees-security-agent`, `ees-integration-agent`,
-`ees-belge-ajani`, `ees-is-analisti`). Her oturumun kendiliğinden yüklediği ya da çağırdığı yerlere (`CLAUDE.md`, kökteki
-`AGENTS.md`, `.claude/rules/`, `.agents/`) girmez; bunu üretici yazmadan önce denetler.
+**Durum:** yeniden kurulum sürüyor (Kasım 2026) ve yalnız bu dalda. Ana daldaki `.ees` bugüne kadarki pilot sürümüdür.
 
-| Yol | Ne | Kim değiştirir |
+Bu klasörde yalnız insanın yazdığı metinler durur. Araçların okuduğu kopyaları kopyalama aracı üretir; kopyalar elle
+düzenlenmez. Dosya, klasör ve kimlik adları İngilizce, metinler Türkçedir.
+
+| Yol | Ne | Durum |
 |---|---|---|
-| `kartlar/` | Beş rol kartı: `cekirdek` (herkes), `kule` (Unit CT orchestrator), `hat` (Reporter + tek hat), `isci` (Step Operator), `denetci` (Quality Checker) | EES sahibinin onayladığı PR |
-| `ajanlar/` | 8 ajanın asıl tanımı (araçtan bağımsız; `seviye:` alanı) | aynı |
-| `beceriler/` | 4 yeni becerinin asıl tanımı (`kule`, `hat`, `modul-arastir`, `kullanim-kilavuzu`; kopyaları `ees-` önekli) | aynı |
-| `adapters.json` | Üretim listesi: hangi kaynaktan hangi araç kopyası üretilir, seviye eşlemesi, kart sınırları | aynı |
-| `standartlar/` | Kısa paket standardı (`paket-standardi.md`, `pack_standard: kisa-v1`) ve koşullu bölümler (`kosullu-bolumler.md`); denetimi `scripts/pack_contract_check.py` (yalnız uyarır) | aynı |
-| `sablonlar/` | Paket ve iş süreci şablonları, teslim notu, modül bloğu, özet satırı, PR açıklaması, çalıştırma kaydı alanları, sahibe soru | aynı |
-| `model-seviyeleri.md` | Üst / standart / hafif seviye ve araç başına eşleme | aynı |
-| `gecis/` | Geçiş belgeleri: eski 667 kuralın akıbeti, rehber eşlemesi, kör kontroller, uygulama planı | geçiş bitince arşive |
+| `cards/core.md` | Herkesin okuduğu ortak kart | taşındı; içeriği henüz gözden geçirilmedi |
+| `cards/ct.md` | Kule kartı | taslak |
+| `skills/ct/SKILL.md` | Kule komutu: kule sohbeti açılınca yapılanlar | taslak |
+| `skills/module-research/SKILL.md` | Modül araştırma talimatı | taşındı; henüz gözden geçirilmedi |
+| `templates/ct-summary.md` | Kulenin sahibe raporu | taslak |
+| `templates/owner-question.md` | Sahibe soru biçimi | taşındı; henüz gözden geçirilmedi |
+| `model-tiers.md` | Model seviyeleri çizelgesi | taşındı; henüz gözden geçirilmedi |
+| `adapters.json` | Dağıtım listesi (kopyalama aracı okur) | yalnız eski düzenin 7 kaydı; yeni kayıtlar bağlanınca eklenir |
 
-Araç kopyaları elle düzenlenmez: `python3 .antigravity/scripts/sync_adapters.py` üretir, `--check` CI'da denetler.
-Sonraki adımda gelecekler: `HARITA.md` (EES haritası), `YERLESIM.md` (yerleşim kuralı), `kural-haritasi.md`,
-`hatlar/<LANE-nnn>/` (örnek görevler).
+Taşınan dosyaların içinde eski yollara ve eski kural numaralarına göndermeler durur; her dosya kendi başlığında gözden
+geçirilirken düzeltilir.
+
+Her başlık bitince bu dosyaya o başlığın bir sayfalık bölümü eklenir: hangi dosyalar o başlığa ait, her biri ne işe yarar ve
+kim okur, bir şeyi düzeltirken hangi dosya değişir, hangi komut çalışır ve nasıl denenir, hangi kararlara dayanır.
