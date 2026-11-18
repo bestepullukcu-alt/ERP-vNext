@@ -2547,4 +2547,124 @@
   <data name="Help.SUPERVISORPIN.Immediate" xml:space="preserve">
     <value>请勿与任何人共享您的 PIN；例外审批会记在您的名下。</value>
   </data>
+  <data name="Help.WAVES.Purpose" xml:space="preserve">
+    <value>按截止时间将仓库中符合条件的出库订单编入波次，释放为拣货任务，并跟踪每个波次的进度。</value>
+  </data>
+  <data name="Help.WAVES.Audience" xml:space="preserve">
+    <value>波次计划员和班组长。</value>
+  </data>
+  <data name="Help.WAVES.Step1Title" xml:space="preserve">
+    <value>选择仓库</value>
+  </data>
+  <data name="Help.WAVES.Step1" xml:space="preserve">
+    <value>打开筛选并选择一个仓库。卡片和列表仅显示该仓库。</value>
+  </data>
+  <data name="Help.WAVES.Step2Title" xml:space="preserve">
+    <value>创建波次</value>
+  </data>
+  <data name="Help.WAVES.Step2" xml:space="preserve">
+    <value>点击“新建波次”。截止时间按仓库时间填写，而非您的本地时间；类型、收货地筛选和上限为可选项。</value>
+  </data>
+  <data name="Help.WAVES.Step3Title" xml:space="preserve">
+    <value>添加订单或让系统推荐</value>
+  </data>
+  <data name="Help.WAVES.Step3" xml:space="preserve">
+    <value>编辑草稿波次并使用“推荐订单”，或在“波次计划”中逐个放入订单。</value>
+  </data>
+  <data name="Help.WAVES.Step4Title" xml:space="preserve">
+    <value>释放并跟踪</value>
+  </data>
+  <data name="Help.WAVES.Step4" xml:space="preserve">
+    <value>“释放”会按路径顺序创建拣货任务。此后列表显示已完成 / 总任务数，并标记在截止前有风险的波次。</value>
+  </data>
+  <data name="Help.WAVES.Immediate" xml:space="preserve">
+    <value>已释放的波次无法取消；其剩余任务需填写原因后撤回。</value>
+  </data>
+  <data name="Help.WAVES.Related.WAVEPLANNER" xml:space="preserve">
+    <value>在看板上将订单放入草稿波次。</value>
+  </data>
+  <data name="Help.WAVES.Related.WAVEEXCEPTIONS" xml:space="preserve">
+    <value>处理拣货过程中出现的问题。</value>
+  </data>
+  <data name="Help.WAVEDETAIL.Purpose" xml:space="preserve">
+    <value>完整查看一个波次：当前进度、订单、按路径排序的拣货任务、负载和历史。</value>
+  </data>
+  <data name="Help.WAVEDETAIL.Audience" xml:space="preserve">
+    <value>波次计划员、班组长以及任何跟踪波次的人员。</value>
+  </data>
+  <data name="Help.WAVEDETAIL.Step1Title" xml:space="preserve">
+    <value>查看进度</value>
+  </data>
+  <data name="Help.WAVEDETAIL.Step1" xml:space="preserve">
+    <value>状态线显示波次所处阶段；截止时间按仓库时间显示，若与您的时间不同则在旁标注您的时间。</value>
+  </data>
+  <data name="Help.WAVEDETAIL.Step2Title" xml:space="preserve">
+    <value>查看任务和建议路径</value>
+  </data>
+  <data name="Help.WAVEDETAIL.Step2" xml:space="preserve">
+    <value>“任务”选项卡按路径顺序列出拣货任务；在“拣货任务”中打开可查看拣货员的操作。</value>
+  </data>
+  <data name="Help.WAVEDETAIL.Step3Title" xml:space="preserve">
+    <value>查看事件历史</value>
+  </data>
+  <data name="Help.WAVEDETAIL.Step3" xml:space="preserve">
+    <value>波次的每次变更都记录了操作者、时间和原因；不会删除任何内容。</value>
+  </data>
+  <data name="Help.WAVEDETAIL.Note.ProgressSource" xml:space="preserve">
+    <value>进度读取自“拣货任务”。</value>
+  </data>
+  <data name="Help.WAVEPLANNER.Purpose" xml:space="preserve">
+    <value>将尚未入波次的订单放入草稿波次；波次仍为草稿时可再次移出。</value>
+  </data>
+  <data name="Help.WAVEPLANNER.Audience" xml:space="preserve">
+    <value>波次计划员。</value>
+  </data>
+  <data name="Help.WAVEPLANNER.Step1Title" xml:space="preserve">
+    <value>在左侧选择订单</value>
+  </data>
+  <data name="Help.WAVEPLANNER.Step1" xml:space="preserve">
+    <value>请先选择仓库。左侧列表按时间先后显示该仓库未入波次的订单。</value>
+  </data>
+  <data name="Help.WAVEPLANNER.Step2Title" xml:space="preserve">
+    <value>添加——按钮、键盘或拖放</value>
+  </data>
+  <data name="Help.WAVEPLANNER.Step2" xml:space="preserve">
+    <value>“添加”将其放入目标波次；键盘上按 Enter 效果相同，Shift+Enter 可选择波次。也可将其拖到波次卡片上。</value>
+  </data>
+  <data name="Help.WAVEPLANNER.Step3Title" xml:space="preserve">
+    <value>检查上限警告</value>
+  </data>
+  <data name="Help.WAVEPLANNER.Step3" xml:space="preserve">
+    <value>波次卡片显示其填充情况。超出上限仅为警告；释放时会要求确认。</value>
+  </data>
+  <data name="Help.WAVEPLANNER.Note.GreyOrders" xml:space="preserve">
+    <value>灰色订单的预留尚未完成。</value>
+  </data>
+  <data name="Help.WAVEEXCEPTIONS.Purpose" xml:space="preserve">
+    <value>查看波次拣货过程中出现的问题，并决定每个订单的处理方式。</value>
+  </data>
+  <data name="Help.WAVEEXCEPTIONS.Audience" xml:space="preserve">
+    <value>班组长。</value>
+  </data>
+  <data name="Help.WAVEEXCEPTIONS.Step1Title" xml:space="preserve">
+    <value>查看异常</value>
+  </data>
+  <data name="Help.WAVEEXCEPTIONS.Step1" xml:space="preserve">
+    <value>选择仓库并打开一行：快速查看会说明发生了什么、涉及哪个订单和任务以及时间。</value>
+  </data>
+  <data name="Help.WAVEEXCEPTIONS.Step2Title" xml:space="preserve">
+    <value>移除、移动或忽略——需填写原因</value>
+  </data>
+  <data name="Help.WAVEEXCEPTIONS.Step2" xml:space="preserve">
+    <value>“处理”仅提供该异常类型允许的操作：将订单移出波次、移至下一波次或忽略。每次都必须填写原因。</value>
+  </data>
+  <data name="Help.WAVEEXCEPTIONS.Step3Title" xml:space="preserve">
+    <value>在专用页面更正库存</value>
+  </data>
+  <data name="Help.WAVEEXCEPTIONS.Step3" xml:space="preserve">
+    <value>此处不更正库存。请使用快速查看中的链接打开任务或库存移动。</value>
+  </data>
+  <data name="Help.WAVEEXCEPTIONS.Immediate" xml:space="preserve">
+    <value>移除订单会取消其未完成的拣货任务。</value>
+  </data>
 </root>

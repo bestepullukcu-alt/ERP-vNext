@@ -1398,4 +1398,16 @@
   <data name="Perm.Entity.SUPPLIERBINDINGS" xml:space="preserve">
     <value>Supplier User Bindings</value>
   </data>
+  <data name="Nav.Page.WAVES" xml:space="preserve">
+    <value>Wave Dashboard</value>
+  </data>
+  <data name="Nav.Page.WAVEDETAIL" xml:space="preserve">
+    <value>Wave Detail</value>
+  </data>
+  <data name="Nav.Page.WAVEPLANNER" xml:space="preserve">
+    <value>Wave Planner</value>
+  </data>
+  <data name="Nav.Page.WAVEEXCEPTIONS" xml:space="preserve">
+    <value>Wave Exceptions</value>
+  </data>
 </root>

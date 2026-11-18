@@ -2547,4 +2547,124 @@
   <data name="Help.SUPERVISORPIN.Immediate" xml:space="preserve">
     <value>Ne partagez votre code PIN avec personne ; les dérogations sont enregistrées à votre nom.</value>
   </data>
+  <data name="Help.WAVES.Purpose" xml:space="preserve">
+    <value>Regroupez les commandes sortantes admissibles de l'entrepôt en vagues selon l'heure limite, libérez-les en tâches de prélèvement et suivez l'avancement de chaque vague.</value>
+  </data>
+  <data name="Help.WAVES.Audience" xml:space="preserve">
+    <value>Planificateurs de vagues et chefs d'équipe.</value>
+  </data>
+  <data name="Help.WAVES.Step1Title" xml:space="preserve">
+    <value>Choisissez l'entrepôt</value>
+  </data>
+  <data name="Help.WAVES.Step1" xml:space="preserve">
+    <value>Ouvrez le filtre et choisissez un entrepôt. Les cartes et la liste ne montrent que cet entrepôt.</value>
+  </data>
+  <data name="Help.WAVES.Step2Title" xml:space="preserve">
+    <value>Créez une vague</value>
+  </data>
+  <data name="Help.WAVES.Step2" xml:space="preserve">
+    <value>Utilisez Nouvelle Vague. Saisissez l'heure limite à l'heure de l'entrepôt, pas à la vôtre ; le type, le filtre de destination et les limites sont facultatifs.</value>
+  </data>
+  <data name="Help.WAVES.Step3Title" xml:space="preserve">
+    <value>Ajoutez des commandes ou laissez le système proposer</value>
+  </data>
+  <data name="Help.WAVES.Step3" xml:space="preserve">
+    <value>Modifiez la vague en brouillon et utilisez Proposer des Commandes, ou placez les commandes une à une dans le Planificateur de Vagues.</value>
+  </data>
+  <data name="Help.WAVES.Step4Title" xml:space="preserve">
+    <value>Libérez et suivez</value>
+  </data>
+  <data name="Help.WAVES.Step4" xml:space="preserve">
+    <value>Libérer ouvre les tâches de prélèvement dans l'ordre de l'itinéraire. La liste affiche ensuite les tâches terminées / totales et signale une vague à risque avant son heure limite.</value>
+  </data>
+  <data name="Help.WAVES.Immediate" xml:space="preserve">
+    <value>Une vague libérée ne peut pas être annulée ; ses tâches restantes sont rappelées avec un motif.</value>
+  </data>
+  <data name="Help.WAVES.Related.WAVEPLANNER" xml:space="preserve">
+    <value>Placez les commandes dans les vagues en brouillon sur le tableau.</value>
+  </data>
+  <data name="Help.WAVES.Related.WAVEEXCEPTIONS" xml:space="preserve">
+    <value>Décidez de ce qui s'est mal passé pendant le prélèvement.</value>
+  </data>
+  <data name="Help.WAVEDETAIL.Purpose" xml:space="preserve">
+    <value>Consultez une vague en entier : où elle en est, ses commandes, ses tâches de prélèvement dans l'ordre de l'itinéraire, sa charge et son historique.</value>
+  </data>
+  <data name="Help.WAVEDETAIL.Audience" xml:space="preserve">
+    <value>Planificateurs de vagues, chefs d'équipe et toute personne suivant une vague.</value>
+  </data>
+  <data name="Help.WAVEDETAIL.Step1Title" xml:space="preserve">
+    <value>Lisez l'avancement</value>
+  </data>
+  <data name="Help.WAVEDETAIL.Step1" xml:space="preserve">
+    <value>La ligne de statut montre où en est la vague ; l'heure limite est à l'heure de l'entrepôt, avec la vôtre à côté si elle diffère.</value>
+  </data>
+  <data name="Help.WAVEDETAIL.Step2Title" xml:space="preserve">
+    <value>Examinez les tâches et l'itinéraire proposé</value>
+  </data>
+  <data name="Help.WAVEDETAIL.Step2" xml:space="preserve">
+    <value>L'onglet Tâches liste les tâches de prélèvement dans l'ordre de l'itinéraire ; ouvrez-les dans Tâches de Prélèvement pour les voir avec les actions du préparateur.</value>
+  </data>
+  <data name="Help.WAVEDETAIL.Step3Title" xml:space="preserve">
+    <value>Consultez l'historique des événements</value>
+  </data>
+  <data name="Help.WAVEDETAIL.Step3" xml:space="preserve">
+    <value>Chaque modification de la vague est conservée avec son auteur, sa date et son motif ; rien n'est supprimé.</value>
+  </data>
+  <data name="Help.WAVEDETAIL.Note.ProgressSource" xml:space="preserve">
+    <value>L'avancement est lu dans les Tâches de Prélèvement.</value>
+  </data>
+  <data name="Help.WAVEPLANNER.Purpose" xml:space="preserve">
+    <value>Placez les commandes hors vague dans des vagues en brouillon, et retirez-les tant que la vague est un brouillon.</value>
+  </data>
+  <data name="Help.WAVEPLANNER.Audience" xml:space="preserve">
+    <value>Planificateurs de vagues.</value>
+  </data>
+  <data name="Help.WAVEPLANNER.Step1Title" xml:space="preserve">
+    <value>Choisissez une commande à gauche</value>
+  </data>
+  <data name="Help.WAVEPLANNER.Step1" xml:space="preserve">
+    <value>Choisissez d'abord l'entrepôt. La liste de gauche montre ses commandes hors vague, les plus anciennes d'abord.</value>
+  </data>
+  <data name="Help.WAVEPLANNER.Step2Title" xml:space="preserve">
+    <value>Ajoutez-la — bouton, clavier ou glisser</value>
+  </data>
+  <data name="Help.WAVEPLANNER.Step2" xml:space="preserve">
+    <value>Ajouter la place dans la vague cible ; au clavier, Entrée fait de même et Maj+Entrée permet de choisir la vague. Vous pouvez aussi la glisser sur une carte de vague.</value>
+  </data>
+  <data name="Help.WAVEPLANNER.Step3Title" xml:space="preserve">
+    <value>Vérifiez les avertissements de limite</value>
+  </data>
+  <data name="Help.WAVEPLANNER.Step3" xml:space="preserve">
+    <value>La carte d'une vague montre son remplissage. Dépasser une limite est un avertissement ; la libération demande alors une confirmation.</value>
+  </data>
+  <data name="Help.WAVEPLANNER.Note.GreyOrders" xml:space="preserve">
+    <value>La réservation d'une commande grisée n'est pas encore terminée.</value>
+  </data>
+  <data name="Help.WAVEEXCEPTIONS.Purpose" xml:space="preserve">
+    <value>Voyez ce qui s'est mal passé pendant le prélèvement des vagues et décidez du sort de chaque commande.</value>
+  </data>
+  <data name="Help.WAVEEXCEPTIONS.Audience" xml:space="preserve">
+    <value>Chefs d'équipe.</value>
+  </data>
+  <data name="Help.WAVEEXCEPTIONS.Step1Title" xml:space="preserve">
+    <value>Examinez l'exception</value>
+  </data>
+  <data name="Help.WAVEEXCEPTIONS.Step1" xml:space="preserve">
+    <value>Choisissez l'entrepôt et ouvrez une ligne : l'aperçu rapide indique ce qui s'est passé, pour quelle commande et quelle tâche, et quand.</value>
+  </data>
+  <data name="Help.WAVEEXCEPTIONS.Step2Title" xml:space="preserve">
+    <value>Retirez, déplacez ou ignorez — avec un motif</value>
+  </data>
+  <data name="Help.WAVEEXCEPTIONS.Step2" xml:space="preserve">
+    <value>Traiter ne propose que ce que le type de l'exception permet : retirer la commande de la vague, la déplacer vers la vague suivante ou l'ignorer. Un motif est exigé à chaque fois.</value>
+  </data>
+  <data name="Help.WAVEEXCEPTIONS.Step3Title" xml:space="preserve">
+    <value>Corrigez le stock sur son propre écran</value>
+  </data>
+  <data name="Help.WAVEEXCEPTIONS.Step3" xml:space="preserve">
+    <value>Le stock n'est pas corrigé ici. Utilisez les liens de l'aperçu rapide pour ouvrir la tâche ou les mouvements de stock.</value>
+  </data>
+  <data name="Help.WAVEEXCEPTIONS.Immediate" xml:space="preserve">
+    <value>Retirer une commande annule ses tâches de prélèvement ouvertes.</value>
+  </data>
 </root>

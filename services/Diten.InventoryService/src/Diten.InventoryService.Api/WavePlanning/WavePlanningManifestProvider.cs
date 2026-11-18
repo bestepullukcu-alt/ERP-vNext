@@ -7,9 +7,10 @@ namespace Diten.InventoryService.Api.WavePlanning;
 /// <summary>
 /// MOD-0180 Wave Planning self-registration manifest (pack §14): module code <c>WAVE-PLANNING</c> (= the central audit records' source module,
 /// <c>WaveCentralAudit.Module</c>), SortOrder 180, sub-namespace <c>warehouse.waves.*</c> ONLY — none of MOD-0178's <c>warehouse.*</c> keys.
-/// <para><b>DL-1</b> has no page (the 0178 DL-1 / 0181 DL-1 "sayfasız ilk dilim" pattern): the enforced keys are <c>ApiPermissions</c>. The
-/// pages <c>WAVES</c>, <c>WAVEDETAIL</c>, <c>WAVEPLANNER</c>, <c>WAVEEXCEPTIONS</c> (DL-4) and <c>WAVEKPIS</c> (DL-5) take their keys over with
-/// their screens; <c>warehouse.waves.settings.configure</c> stays an API permission (no settings screen in v1, Q-6 = B).</para>
+/// <para><b>DL-4</b>: the pages <c>WAVES</c> (menu), <c>WAVEDETAIL</c> (not in the menu — opened from a wave), <c>WAVEPLANNER</c> (menu) and
+/// <c>WAVEEXCEPTIONS</c> (menu) carry the keys their screens enforce — one action per real button, no delete (G-0180-01).
+/// <c>warehouse.waves.settings.configure</c> is the ONLY API permission (no settings screen in v1, Q-6 = B — pack AC-48). <c>WAVEKPIS</c> comes
+/// with DL-5.</para>
 /// </summary>
 public sealed class WavePlanningManifestProvider : IModuleManifestProvider
 {
@@ -27,17 +28,70 @@ public sealed class WavePlanningManifestProvider : IModuleManifestProvider
             ModuleVersion: "1.0.0",
             IsTenantAssignable: true,
             SortOrder: 180,
-            Pages: [],
+            Pages:
+            [
+                new ModuleManifestPage(
+                    PageCode: "WAVES",
+                    DisplayName: "Wave dashboard",
+                    RoutePath: "/Warehouse/Waves",
+                    RequiredPermission: WavePermissions.Read,
+                    ParentPageCode: null,
+                    IsNavigationVisible: true,
+                    PageType: "List",
+                    SortOrder: 10,
+                    Actions:
+                    [
+                        new ModuleManifestAction("WAVE_CREATE", "New wave", WavePermissions.Create, "Toolbar", 10, IsDangerous: false, IsToolbarAction: true, IsRowAction: false),
+                        new ModuleManifestAction("WAVE_UPDATE", "Edit a draft wave and its orders", WavePermissions.Update, "RowAction", 20, IsDangerous: false, IsToolbarAction: false, IsRowAction: true),
+                        new ModuleManifestAction("WAVE_RELEASE", "Release wave", WavePermissions.Release, "RowAction", 30, IsDangerous: true, IsToolbarAction: false, IsRowAction: true),
+                        new ModuleManifestAction("WAVE_CANCEL", "Cancel a draft wave", WavePermissions.Cancel, "RowAction", 40, IsDangerous: true, IsToolbarAction: false, IsRowAction: true),
+                        new ModuleManifestAction("WAVE_RECALL", "Recall the remaining tasks", WavePermissions.Recall, "RowAction", 50, IsDangerous: true, IsToolbarAction: false, IsRowAction: true)
+                    ]),
+                new ModuleManifestPage(
+                    PageCode: "WAVEDETAIL",
+                    DisplayName: "Wave detail",
+                    RoutePath: "/Warehouse/Waves/Details/{waveId}",
+                    RequiredPermission: WavePermissions.Read,
+                    ParentPageCode: "WAVES",
+                    IsNavigationVisible: false,
+                    PageType: "Detail",
+                    SortOrder: 20,
+                    Actions:
+                    [
+                        new ModuleManifestAction("WAVE_DETAIL_RELEASE", "Release wave", WavePermissions.Release, "Toolbar", 10, IsDangerous: true, IsToolbarAction: true, IsRowAction: false),
+                        new ModuleManifestAction("WAVE_DETAIL_CANCEL", "Cancel a draft wave", WavePermissions.Cancel, "Toolbar", 20, IsDangerous: true, IsToolbarAction: true, IsRowAction: false),
+                        new ModuleManifestAction("WAVE_DETAIL_RECALL", "Recall the remaining tasks", WavePermissions.Recall, "Toolbar", 30, IsDangerous: true, IsToolbarAction: true, IsRowAction: false)
+                    ]),
+                new ModuleManifestPage(
+                    PageCode: "WAVEPLANNER",
+                    DisplayName: "Wave planner",
+                    RoutePath: "/Warehouse/WavePlanner",
+                    RequiredPermission: WavePermissions.Read,
+                    ParentPageCode: null,
+                    IsNavigationVisible: true,
+                    PageType: "Workspace",
+                    SortOrder: 30,
+                    Actions:
+                    [
+                        new ModuleManifestAction("WAVE_PLANNER_ORDERS", "Add and remove orders of a draft wave", WavePermissions.Update, "RowAction", 10, IsDangerous: false, IsToolbarAction: false, IsRowAction: true)
+                    ]),
+                new ModuleManifestPage(
+                    PageCode: "WAVEEXCEPTIONS",
+                    DisplayName: "Wave exceptions",
+                    RoutePath: "/Warehouse/WaveExceptions",
+                    RequiredPermission: WavePermissions.ExceptionsRead,
+                    ParentPageCode: null,
+                    IsNavigationVisible: true,
+                    PageType: "List",
+                    SortOrder: 40,
+                    Actions:
+                    [
+                        new ModuleManifestAction("WAVE_EXCEPTION_RESOLVE", "Resolve a wave exception", WavePermissions.ExceptionsResolve, "RowAction", 10, IsDangerous: true, IsToolbarAction: false, IsRowAction: true)
+                    ])
+            ],
             ApiPermissions:
             [
-                new ModuleManifestPermission(WavePermissions.Read, "Read waves", "Tenant"),
-                new ModuleManifestPermission(WavePermissions.Create, "Create a wave", "Tenant"),
-                new ModuleManifestPermission(WavePermissions.Update, "Edit a draft wave and its orders", "Tenant"),
-                new ModuleManifestPermission(WavePermissions.SettingsConfigure, "Configure the warehouse wave setting", "Tenant"),
-                new ModuleManifestPermission(WavePermissions.Cancel, "Cancel a draft wave", "Tenant"),
-                new ModuleManifestPermission(WavePermissions.Release, "Release a wave", "Tenant"),
-                new ModuleManifestPermission(WavePermissions.Recall, "Recall the remaining tasks of a wave", "Tenant"),
-                new ModuleManifestPermission(WavePermissions.ExceptionsRead, "Read wave exceptions", "Tenant"),
-                new ModuleManifestPermission(WavePermissions.ExceptionsResolve, "Resolve a wave exception", "Tenant")
+                // no settings screen in v1 (Q-6 = B): the one key that is enforced on an endpoint and belongs to no page
+                new ModuleManifestPermission(WavePermissions.SettingsConfigure, "Configure the warehouse wave setting", "Tenant")
             ]);
 }

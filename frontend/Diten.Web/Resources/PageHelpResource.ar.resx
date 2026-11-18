@@ -2547,4 +2547,124 @@
   <data name="Help.SUPERVISORPIN.Immediate" xml:space="preserve">
     <value>لا تشارك رمزك مع أحد؛ تُسجَّل التجاوزات باسمك.</value>
   </data>
+  <data name="Help.WAVES.Purpose" xml:space="preserve">
+    <value>اجمع طلبات الإخراج المؤهلة في المستودع ضمن موجات بحسب وقت الإغلاق، وأطلقها كمهام التقاط وتابع تقدّم كل موجة.</value>
+  </data>
+  <data name="Help.WAVES.Audience" xml:space="preserve">
+    <value>مخططو الموجات ومشرفو الورديات.</value>
+  </data>
+  <data name="Help.WAVES.Step1Title" xml:space="preserve">
+    <value>اختر المستودع</value>
+  </data>
+  <data name="Help.WAVES.Step1" xml:space="preserve">
+    <value>افتح المرشّح واختر مستودعًا. البطاقات والقائمة تعرض ذلك المستودع فقط.</value>
+  </data>
+  <data name="Help.WAVES.Step2Title" xml:space="preserve">
+    <value>أنشئ موجة</value>
+  </data>
+  <data name="Help.WAVES.Step2" xml:space="preserve">
+    <value>استخدم «موجة جديدة». أدخل وقت الإغلاق بتوقيت المستودع لا بتوقيتك؛ النوع ومرشّح الوجهة والحدود اختيارية.</value>
+  </data>
+  <data name="Help.WAVES.Step3Title" xml:space="preserve">
+    <value>أضِف الطلبات أو دع النظام يقترح</value>
+  </data>
+  <data name="Help.WAVES.Step3" xml:space="preserve">
+    <value>عدّل الموجة المسودة واستخدم «اقتراح الطلبات»، أو ضع الطلبات واحدًا واحدًا في «مخطِّط الموجات».</value>
+  </data>
+  <data name="Help.WAVES.Step4Title" xml:space="preserve">
+    <value>أطلِق وتابع</value>
+  </data>
+  <data name="Help.WAVES.Step4" xml:space="preserve">
+    <value>«إطلاق» يفتح مهام الالتقاط بترتيب المسار. بعدها تعرض القائمة المهام المنجزة / الإجمالية وتُعلّم الموجة المعرّضة للخطر قبل إغلاقها.</value>
+  </data>
+  <data name="Help.WAVES.Immediate" xml:space="preserve">
+    <value>الموجة المُطلقة لا تُلغى؛ تُسحب مهامها المتبقية مع ذكر السبب.</value>
+  </data>
+  <data name="Help.WAVES.Related.WAVEPLANNER" xml:space="preserve">
+    <value>ضع الطلبات في الموجات المسودة على اللوحة.</value>
+  </data>
+  <data name="Help.WAVES.Related.WAVEEXCEPTIONS" xml:space="preserve">
+    <value>قرّر بشأن ما تعثّر أثناء الالتقاط.</value>
+  </data>
+  <data name="Help.WAVEDETAIL.Purpose" xml:space="preserve">
+    <value>اقرأ موجة واحدة بالكامل: موقعها الحالي وطلباتها ومهام التقاطها بترتيب المسار وحِملها وسجلها.</value>
+  </data>
+  <data name="Help.WAVEDETAIL.Audience" xml:space="preserve">
+    <value>مخططو الموجات ومشرفو الورديات وكل من يتابع موجة.</value>
+  </data>
+  <data name="Help.WAVEDETAIL.Step1Title" xml:space="preserve">
+    <value>اقرأ التقدّم</value>
+  </data>
+  <data name="Help.WAVEDETAIL.Step1" xml:space="preserve">
+    <value>خط الحالة يبيّن موقع الموجة؛ وقت الإغلاق بتوقيت المستودع، ويُعرض توقيتك بجانبه إن اختلف.</value>
+  </data>
+  <data name="Help.WAVEDETAIL.Step2Title" xml:space="preserve">
+    <value>افحص المهام والمسار المقترح</value>
+  </data>
+  <data name="Help.WAVEDETAIL.Step2" xml:space="preserve">
+    <value>تبويب «المهام» يسرد مهام الالتقاط بترتيب المسار؛ افتحها في «مهام الالتقاط» لرؤيتها مع إجراءات عامل الالتقاط.</value>
+  </data>
+  <data name="Help.WAVEDETAIL.Step3Title" xml:space="preserve">
+    <value>راجع سجل الأحداث</value>
+  </data>
+  <data name="Help.WAVEDETAIL.Step3" xml:space="preserve">
+    <value>كل تغيير في الموجة يُحفظ مع صاحبه ووقته وسببه؛ لا يُحذف شيء.</value>
+  </data>
+  <data name="Help.WAVEDETAIL.Note.ProgressSource" xml:space="preserve">
+    <value>يُقرأ التقدّم من «مهام الالتقاط».</value>
+  </data>
+  <data name="Help.WAVEPLANNER.Purpose" xml:space="preserve">
+    <value>ضع الطلبات غير المدرجة في موجة داخل موجات مسودة، وأخرِجها ما دامت الموجة مسودة.</value>
+  </data>
+  <data name="Help.WAVEPLANNER.Audience" xml:space="preserve">
+    <value>مخططو الموجات.</value>
+  </data>
+  <data name="Help.WAVEPLANNER.Step1Title" xml:space="preserve">
+    <value>اختر طلبًا من اليسار</value>
+  </data>
+  <data name="Help.WAVEPLANNER.Step1" xml:space="preserve">
+    <value>اختر المستودع أولًا. القائمة اليسرى تعرض طلباته غير المدرجة في أي موجة، الأقدم أولًا.</value>
+  </data>
+  <data name="Help.WAVEPLANNER.Step2Title" xml:space="preserve">
+    <value>أضِفه — بالزر أو لوحة المفاتيح أو السحب</value>
+  </data>
+  <data name="Help.WAVEPLANNER.Step2" xml:space="preserve">
+    <value>«إضافة» يضعه في الموجة الهدف؛ وبلوحة المفاتيح يفعل Enter الشيء نفسه و Shift+Enter يتيح اختيار الموجة. يمكنك أيضًا سحبه إلى بطاقة موجة.</value>
+  </data>
+  <data name="Help.WAVEPLANNER.Step3Title" xml:space="preserve">
+    <value>تحقق من تحذيرات الحدود</value>
+  </data>
+  <data name="Help.WAVEPLANNER.Step3" xml:space="preserve">
+    <value>بطاقة الموجة تُظهر مدى امتلائها. تجاوز الحد تحذير؛ وعندها يطلب الإطلاق تأكيدًا.</value>
+  </data>
+  <data name="Help.WAVEPLANNER.Note.GreyOrders" xml:space="preserve">
+    <value>حجز الطلبات الرمادية لم يكتمل بعد.</value>
+  </data>
+  <data name="Help.WAVEEXCEPTIONS.Purpose" xml:space="preserve">
+    <value>اطّلع على ما تعثّر أثناء التقاط الموجات وقرّر مصير كل طلب.</value>
+  </data>
+  <data name="Help.WAVEEXCEPTIONS.Audience" xml:space="preserve">
+    <value>مشرفو الورديات.</value>
+  </data>
+  <data name="Help.WAVEEXCEPTIONS.Step1Title" xml:space="preserve">
+    <value>افحص الاستثناء</value>
+  </data>
+  <data name="Help.WAVEEXCEPTIONS.Step1" xml:space="preserve">
+    <value>اختر المستودع وافتح صفًا: العرض السريع يبيّن ما حدث ولأي طلب ومهمة ومتى.</value>
+  </data>
+  <data name="Help.WAVEEXCEPTIONS.Step2Title" xml:space="preserve">
+    <value>أزِل أو انقل أو تجاهل — مع ذكر السبب</value>
+  </data>
+  <data name="Help.WAVEEXCEPTIONS.Step2" xml:space="preserve">
+    <value>«اتخاذ إجراء» يعرض فقط ما يسمح به نوع الاستثناء: إزالة الطلب من الموجة أو نقله إلى الموجة التالية أو تجاهله. السبب إلزامي في كل مرة.</value>
+  </data>
+  <data name="Help.WAVEEXCEPTIONS.Step3Title" xml:space="preserve">
+    <value>صحّح المخزون في شاشته الخاصة</value>
+  </data>
+  <data name="Help.WAVEEXCEPTIONS.Step3" xml:space="preserve">
+    <value>لا يُصحَّح المخزون هنا. استخدم روابط العرض السريع لفتح المهمة أو حركات المخزون.</value>
+  </data>
+  <data name="Help.WAVEEXCEPTIONS.Immediate" xml:space="preserve">
+    <value>إزالة الطلب تُلغي مهام التقاطه المفتوحة.</value>
+  </data>
 </root>

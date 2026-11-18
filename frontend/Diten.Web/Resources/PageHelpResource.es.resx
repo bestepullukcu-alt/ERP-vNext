@@ -2547,4 +2547,124 @@
   <data name="Help.SUPERVISORPIN.Immediate" xml:space="preserve">
     <value>No comparta su PIN con nadie; las excepciones se registran a su nombre.</value>
   </data>
+  <data name="Help.WAVES.Purpose" xml:space="preserve">
+    <value>Agrupe los pedidos de salida aptos del almacén en oleadas según la hora de corte, libérelas como tareas de picking y siga el avance de cada oleada.</value>
+  </data>
+  <data name="Help.WAVES.Audience" xml:space="preserve">
+    <value>Planificadores de oleadas y jefes de turno.</value>
+  </data>
+  <data name="Help.WAVES.Step1Title" xml:space="preserve">
+    <value>Elija el almacén</value>
+  </data>
+  <data name="Help.WAVES.Step1" xml:space="preserve">
+    <value>Abra el filtro y elija un almacén. Las tarjetas y la lista muestran solo ese almacén.</value>
+  </data>
+  <data name="Help.WAVES.Step2Title" xml:space="preserve">
+    <value>Cree una oleada</value>
+  </data>
+  <data name="Help.WAVES.Step2" xml:space="preserve">
+    <value>Use Nueva Oleada. Introduzca el corte en el reloj del almacén, no en el suyo; el tipo, el filtro de destino y los límites son opcionales.</value>
+  </data>
+  <data name="Help.WAVES.Step3Title" xml:space="preserve">
+    <value>Añada pedidos o deje que el sistema sugiera</value>
+  </data>
+  <data name="Help.WAVES.Step3" xml:space="preserve">
+    <value>Edite la oleada en borrador y use Sugerir Pedidos, o coloque los pedidos uno a uno en el Planificador de Oleadas.</value>
+  </data>
+  <data name="Help.WAVES.Step4Title" xml:space="preserve">
+    <value>Libere y siga</value>
+  </data>
+  <data name="Help.WAVES.Step4" xml:space="preserve">
+    <value>Liberar abre las tareas de picking en el orden de la ruta. La lista muestra luego las tareas hechas / totales y señala una oleada en riesgo antes de su corte.</value>
+  </data>
+  <data name="Help.WAVES.Immediate" xml:space="preserve">
+    <value>Una oleada liberada no se puede cancelar; sus tareas restantes se retiran con un motivo.</value>
+  </data>
+  <data name="Help.WAVES.Related.WAVEPLANNER" xml:space="preserve">
+    <value>Coloque los pedidos en oleadas en borrador en el tablero.</value>
+  </data>
+  <data name="Help.WAVES.Related.WAVEEXCEPTIONS" xml:space="preserve">
+    <value>Decida sobre lo que salió mal durante el picking.</value>
+  </data>
+  <data name="Help.WAVEDETAIL.Purpose" xml:space="preserve">
+    <value>Lea una oleada completa: su estado, sus pedidos, sus tareas de picking en orden de ruta, su carga y su historial.</value>
+  </data>
+  <data name="Help.WAVEDETAIL.Audience" xml:space="preserve">
+    <value>Planificadores de oleadas, jefes de turno y quien siga una oleada.</value>
+  </data>
+  <data name="Help.WAVEDETAIL.Step1Title" xml:space="preserve">
+    <value>Lea el progreso</value>
+  </data>
+  <data name="Help.WAVEDETAIL.Step1" xml:space="preserve">
+    <value>La línea de estado muestra dónde está la oleada; el corte está en el reloj del almacén, con su hora al lado si es distinta.</value>
+  </data>
+  <data name="Help.WAVEDETAIL.Step2Title" xml:space="preserve">
+    <value>Revise las tareas y la ruta sugerida</value>
+  </data>
+  <data name="Help.WAVEDETAIL.Step2" xml:space="preserve">
+    <value>La pestaña Tareas lista las tareas de picking en el orden de la ruta; ábralas en Tareas de Picking para verlas con las acciones del preparador.</value>
+  </data>
+  <data name="Help.WAVEDETAIL.Step3Title" xml:space="preserve">
+    <value>Consulte el historial de eventos</value>
+  </data>
+  <data name="Help.WAVEDETAIL.Step3" xml:space="preserve">
+    <value>Cada cambio de la oleada se conserva con quién lo hizo, cuándo y por qué; nada se elimina.</value>
+  </data>
+  <data name="Help.WAVEDETAIL.Note.ProgressSource" xml:space="preserve">
+    <value>El progreso se lee de Tareas de Picking.</value>
+  </data>
+  <data name="Help.WAVEPLANNER.Purpose" xml:space="preserve">
+    <value>Coloque los pedidos que aún no están en una oleada en oleadas en borrador, y quítelos mientras la oleada sea un borrador.</value>
+  </data>
+  <data name="Help.WAVEPLANNER.Audience" xml:space="preserve">
+    <value>Planificadores de oleadas.</value>
+  </data>
+  <data name="Help.WAVEPLANNER.Step1Title" xml:space="preserve">
+    <value>Elija un pedido a la izquierda</value>
+  </data>
+  <data name="Help.WAVEPLANNER.Step1" xml:space="preserve">
+    <value>Elija primero el almacén. La lista izquierda muestra sus pedidos sin oleada, primero los más antiguos.</value>
+  </data>
+  <data name="Help.WAVEPLANNER.Step2Title" xml:space="preserve">
+    <value>Añádalo — botón, teclado o arrastre</value>
+  </data>
+  <data name="Help.WAVEPLANNER.Step2" xml:space="preserve">
+    <value>Añadir lo coloca en la oleada destino; con el teclado, Intro hace lo mismo y Mayús+Intro permite elegir la oleada. También puede arrastrarlo a una tarjeta de oleada.</value>
+  </data>
+  <data name="Help.WAVEPLANNER.Step3Title" xml:space="preserve">
+    <value>Revise los avisos de límite</value>
+  </data>
+  <data name="Help.WAVEPLANNER.Step3" xml:space="preserve">
+    <value>La tarjeta de una oleada muestra su ocupación. Superar un límite es un aviso; la liberación pide entonces una confirmación.</value>
+  </data>
+  <data name="Help.WAVEPLANNER.Note.GreyOrders" xml:space="preserve">
+    <value>La reserva de un pedido en gris aún no ha terminado.</value>
+  </data>
+  <data name="Help.WAVEEXCEPTIONS.Purpose" xml:space="preserve">
+    <value>Vea lo que salió mal durante el picking de las oleadas y decida qué ocurre con cada pedido.</value>
+  </data>
+  <data name="Help.WAVEEXCEPTIONS.Audience" xml:space="preserve">
+    <value>Jefes de turno.</value>
+  </data>
+  <data name="Help.WAVEEXCEPTIONS.Step1Title" xml:space="preserve">
+    <value>Revise la excepción</value>
+  </data>
+  <data name="Help.WAVEEXCEPTIONS.Step1" xml:space="preserve">
+    <value>Elija el almacén y abra una fila: la vista rápida indica qué ocurrió, en qué pedido y tarea, y cuándo.</value>
+  </data>
+  <data name="Help.WAVEEXCEPTIONS.Step2Title" xml:space="preserve">
+    <value>Quite, mueva o ignore — con un motivo</value>
+  </data>
+  <data name="Help.WAVEEXCEPTIONS.Step2" xml:space="preserve">
+    <value>Tomar Acción ofrece solo lo que el tipo de excepción permite: quitar el pedido de la oleada, moverlo a la siguiente oleada o ignorarla. Siempre se exige un motivo.</value>
+  </data>
+  <data name="Help.WAVEEXCEPTIONS.Step3Title" xml:space="preserve">
+    <value>Corrija las existencias en su propia pantalla</value>
+  </data>
+  <data name="Help.WAVEEXCEPTIONS.Step3" xml:space="preserve">
+    <value>Las existencias no se corrigen aquí. Use los enlaces de la vista rápida para abrir la tarea o los movimientos de existencias.</value>
+  </data>
+  <data name="Help.WAVEEXCEPTIONS.Immediate" xml:space="preserve">
+    <value>Quitar un pedido cancela sus tareas de picking abiertas.</value>
+  </data>
 </root>

@@ -1339,4 +1339,16 @@
   <data name="Perm.Entity.SUPPLIERBINDINGS" xml:space="preserve">
     <value>روابط مستخدمي المورّدين</value>
   </data>
+  <data name="Nav.Page.WAVES" xml:space="preserve">
+    <value>لوحة الموجات</value>
+  </data>
+  <data name="Nav.Page.WAVEDETAIL" xml:space="preserve">
+    <value>تفاصيل الموجة</value>
+  </data>
+  <data name="Nav.Page.WAVEPLANNER" xml:space="preserve">
+    <value>مخطِّط الموجات</value>
+  </data>
+  <data name="Nav.Page.WAVEEXCEPTIONS" xml:space="preserve">
+    <value>استثناءات الموجات</value>
+  </data>
 </root>

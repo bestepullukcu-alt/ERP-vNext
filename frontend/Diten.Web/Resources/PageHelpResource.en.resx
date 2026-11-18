@@ -2547,4 +2547,124 @@
   <data name="Help.SUPERVISORPIN.Immediate" xml:space="preserve">
     <value>Do not share your PIN with anyone; overrides are recorded under your name.</value>
   </data>
+  <data name="Help.WAVES.Purpose" xml:space="preserve">
+    <value>Group the warehouse's eligible outbound orders into waves by cutoff time, release them as pick tasks and follow how far each wave is.</value>
+  </data>
+  <data name="Help.WAVES.Audience" xml:space="preserve">
+    <value>Wave planners and shift supervisors.</value>
+  </data>
+  <data name="Help.WAVES.Step1Title" xml:space="preserve">
+    <value>Choose the warehouse</value>
+  </data>
+  <data name="Help.WAVES.Step1" xml:space="preserve">
+    <value>Open the filter and pick a warehouse. The cards and the list show that warehouse only.</value>
+  </data>
+  <data name="Help.WAVES.Step2Title" xml:space="preserve">
+    <value>Create a wave</value>
+  </data>
+  <data name="Help.WAVES.Step2" xml:space="preserve">
+    <value>Use New Wave. Enter the cutoff on the warehouse's clock, not yours; the type, the ship-to filter and the limits are optional.</value>
+  </data>
+  <data name="Help.WAVES.Step3Title" xml:space="preserve">
+    <value>Add orders or let the system suggest</value>
+  </data>
+  <data name="Help.WAVES.Step3" xml:space="preserve">
+    <value>Edit the draft wave and use Suggest Orders, or place orders one by one in the Wave Planner.</value>
+  </data>
+  <data name="Help.WAVES.Step4Title" xml:space="preserve">
+    <value>Release and follow</value>
+  </data>
+  <data name="Help.WAVES.Step4" xml:space="preserve">
+    <value>Release opens the pick tasks in route order. The list then shows done / total tasks and marks a wave that is at risk before its cutoff.</value>
+  </data>
+  <data name="Help.WAVES.Immediate" xml:space="preserve">
+    <value>A released wave cannot be cancelled; its remaining tasks are recalled with a reason.</value>
+  </data>
+  <data name="Help.WAVES.Related.WAVEPLANNER" xml:space="preserve">
+    <value>Place orders into draft waves on the board.</value>
+  </data>
+  <data name="Help.WAVES.Related.WAVEEXCEPTIONS" xml:space="preserve">
+    <value>Decide on what went wrong during picking.</value>
+  </data>
+  <data name="Help.WAVEDETAIL.Purpose" xml:space="preserve">
+    <value>Read one wave in full: where it stands, its orders, its pick tasks in route order, its load and its history.</value>
+  </data>
+  <data name="Help.WAVEDETAIL.Audience" xml:space="preserve">
+    <value>Wave planners, shift supervisors and anyone following a wave.</value>
+  </data>
+  <data name="Help.WAVEDETAIL.Step1Title" xml:space="preserve">
+    <value>Read the progress</value>
+  </data>
+  <data name="Help.WAVEDETAIL.Step1" xml:space="preserve">
+    <value>The status line shows where the wave is; the cutoff is on the warehouse's clock, with your own time next to it when it differs.</value>
+  </data>
+  <data name="Help.WAVEDETAIL.Step2Title" xml:space="preserve">
+    <value>Inspect the tasks and the suggested route</value>
+  </data>
+  <data name="Help.WAVEDETAIL.Step2" xml:space="preserve">
+    <value>The Tasks tab lists the pick tasks in the order of the route; open them in Pick Tasks to see them with the picker's actions.</value>
+  </data>
+  <data name="Help.WAVEDETAIL.Step3Title" xml:space="preserve">
+    <value>Look at the event history</value>
+  </data>
+  <data name="Help.WAVEDETAIL.Step3" xml:space="preserve">
+    <value>Every change of the wave is kept with who made it, when and why; nothing is deleted.</value>
+  </data>
+  <data name="Help.WAVEDETAIL.Note.ProgressSource" xml:space="preserve">
+    <value>Progress is read from Pick Tasks.</value>
+  </data>
+  <data name="Help.WAVEPLANNER.Purpose" xml:space="preserve">
+    <value>Put the orders that are not in a wave yet into draft waves, and take them out again while the wave is a draft.</value>
+  </data>
+  <data name="Help.WAVEPLANNER.Audience" xml:space="preserve">
+    <value>Wave planners.</value>
+  </data>
+  <data name="Help.WAVEPLANNER.Step1Title" xml:space="preserve">
+    <value>Choose an order on the left</value>
+  </data>
+  <data name="Help.WAVEPLANNER.Step1" xml:space="preserve">
+    <value>Choose the warehouse first. The left list shows its orders that are in no wave, oldest first.</value>
+  </data>
+  <data name="Help.WAVEPLANNER.Step2Title" xml:space="preserve">
+    <value>Add it — button, keyboard or drag</value>
+  </data>
+  <data name="Help.WAVEPLANNER.Step2" xml:space="preserve">
+    <value>Add puts it into the target wave; with the keyboard, Enter does the same and Shift+Enter lets you choose the wave. You can also drag it onto a wave card.</value>
+  </data>
+  <data name="Help.WAVEPLANNER.Step3Title" xml:space="preserve">
+    <value>Check the limit warnings</value>
+  </data>
+  <data name="Help.WAVEPLANNER.Step3" xml:space="preserve">
+    <value>A wave card shows how full it is. Going over a limit is a warning; the release then asks for a confirmation.</value>
+  </data>
+  <data name="Help.WAVEPLANNER.Note.GreyOrders" xml:space="preserve">
+    <value>The reservation of a grey order is not finished yet.</value>
+  </data>
+  <data name="Help.WAVEEXCEPTIONS.Purpose" xml:space="preserve">
+    <value>See what went wrong while waves were picked and decide what happens to each order.</value>
+  </data>
+  <data name="Help.WAVEEXCEPTIONS.Audience" xml:space="preserve">
+    <value>Shift supervisors.</value>
+  </data>
+  <data name="Help.WAVEEXCEPTIONS.Step1Title" xml:space="preserve">
+    <value>Inspect the exception</value>
+  </data>
+  <data name="Help.WAVEEXCEPTIONS.Step1" xml:space="preserve">
+    <value>Choose the warehouse and open a row: the quick view says what happened, to which order and task, and when.</value>
+  </data>
+  <data name="Help.WAVEEXCEPTIONS.Step2Title" xml:space="preserve">
+    <value>Remove, move or ignore — with a reason</value>
+  </data>
+  <data name="Help.WAVEEXCEPTIONS.Step2" xml:space="preserve">
+    <value>Take Action offers only what the exception's type allows: remove the order from the wave, move it to the next wave or ignore it. A reason is required every time.</value>
+  </data>
+  <data name="Help.WAVEEXCEPTIONS.Step3Title" xml:space="preserve">
+    <value>Correct stock on its own screen</value>
+  </data>
+  <data name="Help.WAVEEXCEPTIONS.Step3" xml:space="preserve">
+    <value>Stock is not corrected here. Use the links in the quick view to open the task or the stock movements.</value>
+  </data>
+  <data name="Help.WAVEEXCEPTIONS.Immediate" xml:space="preserve">
+    <value>Removing an order cancels its open pick tasks.</value>
+  </data>
 </root>

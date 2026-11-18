@@ -120,9 +120,12 @@ public sealed class WaveArchitectureTests(WaveApiFactory factory) : IClassFixtur
         Assert.Equal("WAVE-PLANNING", manifest.ModuleCode);
         Assert.Equal(WaveCentralAudit.Module, manifest.ModuleCode);
         Assert.Equal(180, manifest.SortOrder);
-        Assert.Empty(manifest.Pages); // DL-1: no page yet (the screens come with DL-4 / DL-5)
 
-        var declared = (manifest.ApiPermissions ?? []).Select(p => p.PermissionKey).ToList();
+        // DL-4: the keys are declared by the pages, their actions and the one API permission — together exactly the implemented keys
+        var declared = manifest.Pages.Select(p => p.RequiredPermission)
+            .Concat(manifest.Pages.SelectMany(p => p.Actions ?? []).Select(a => a.PermissionKey))
+            .Concat((manifest.ApiPermissions ?? []).Select(p => p.PermissionKey))
+            .Where(k => !string.IsNullOrEmpty(k)).Select(k => k!).Distinct().ToList();
         Assert.All(manifest.ApiPermissions ?? [], p => Assert.Equal("Tenant", p.Scope));
         Assert.Equal(WavePermissions.Implemented.Order(StringComparer.Ordinal), declared.Order(StringComparer.Ordinal));
         Assert.DoesNotContain(declared, k => k.EndsWith(".delete", StringComparison.Ordinal)); // G-0180-01: no delete key
@@ -133,6 +136,38 @@ public sealed class WaveArchitectureTests(WaveApiFactory factory) : IClassFixtur
         Assert.Equal(21, enforced.Count);
         Assert.All(enforced, k => Assert.NotEqual(string.Empty, k)); // every action carries [HasPermission]
         Assert.Equal(declared.Order(StringComparer.Ordinal), enforced.Distinct().Order(StringComparer.Ordinal));
+    }
+
+    /// <summary>
+    /// AC-48 (DL-4; S-48: declare <c>warehouse.waves.delete</c> → the AC-5 case above is red): the four pages with the key each needs, the menu
+    /// flags, an action for every real button of the screens, and <c>settings.configure</c> as the ONLY API permission.
+    /// </summary>
+    [Fact]
+    public void AC48_the_manifest_declares_the_four_pages_an_action_per_button_and_only_the_setting_key_as_an_API_permission()
+    {
+        var manifest = new WavePlanningManifestProvider().GetManifest();
+
+        Assert.Equal(["WAVES", "WAVEDETAIL", "WAVEPLANNER", "WAVEEXCEPTIONS"], manifest.Pages.OrderBy(p => p.SortOrder).Select(p => p.PageCode));
+        var pages = manifest.Pages.ToDictionary(p => p.PageCode);
+        string?[] Shape(string code) => [pages[code].RoutePath, pages[code].RequiredPermission, pages[code].IsNavigationVisible ? "menu" : "hidden", pages[code].ParentPageCode];
+        Assert.Equal(["/Warehouse/Waves", WavePermissions.Read, "menu", null], Shape("WAVES"));
+        Assert.Equal(["/Warehouse/Waves/Details/{waveId}", WavePermissions.Read, "hidden", "WAVES"], Shape("WAVEDETAIL"));
+        Assert.Equal(["/Warehouse/WavePlanner", WavePermissions.Read, "menu", null], Shape("WAVEPLANNER"));
+        Assert.Equal(["/Warehouse/WaveExceptions", WavePermissions.ExceptionsRead, "menu", null], Shape("WAVEEXCEPTIONS"));
+
+        List<string> Keys(string code) => (pages[code].Actions ?? []).OrderBy(a => a.SortOrder).Select(a => a.PermissionKey!).ToList();
+        Assert.Equal([WavePermissions.Create, WavePermissions.Update, WavePermissions.Release, WavePermissions.Cancel, WavePermissions.Recall], Keys("WAVES"));
+        Assert.Equal([WavePermissions.Release, WavePermissions.Cancel, WavePermissions.Recall], Keys("WAVEDETAIL"));
+        Assert.Equal([WavePermissions.Update], Keys("WAVEPLANNER"));
+        Assert.Equal([WavePermissions.ExceptionsResolve], Keys("WAVEEXCEPTIONS"));
+
+        var actions = manifest.Pages.SelectMany(p => p.Actions ?? []).ToList();
+        Assert.Equal(actions.Count, actions.Select(a => a.ActionCode).Distinct(StringComparer.Ordinal).Count());      // every action code is its own
+        Assert.DoesNotContain(actions, a => a.PermissionKey!.Contains("delete", StringComparison.OrdinalIgnoreCase)); // no delete, no bulk-delete (G-0180-01)
+        Assert.DoesNotContain(actions, a => a.ActionCode.Contains("DELETE", StringComparison.Ordinal));
+        Assert.DoesNotContain(actions, a => a.PermissionKey == WavePermissions.SettingsConfigure);                     // no screen offers the setting (Q-6 = B)
+
+        Assert.Equal([WavePermissions.SettingsConfigure], (manifest.ApiPermissions ?? []).Select(p => p.PermissionKey));
     }
 
     /// <summary>

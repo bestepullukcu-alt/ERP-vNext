@@ -1,7 +1,10 @@
 using System.Text.RegularExpressions;
 using System.Xml.Linq;
 using Diten.Web.Models.Warehouse;
+using Diten.Web.Services.Help;
+using Diten.Web.Tests.Controllers;
 using Diten.Web.Tests.Traceability;
+using Microsoft.AspNetCore.Mvc.Testing;
 using Xunit;
 
 namespace Diten.Web.Tests.Warehouse;
@@ -15,10 +18,14 @@ namespace Diten.Web.Tests.Warehouse;
 /// <item>every key a view, a controller or a script reads is in all seven — the scripts' literal <c>W('…')</c> keys and their enumerated
 /// <c>W(`Prefix.${…}`)</c> families, the error text of every code (<see cref="WaveErrorMessages.AllKeys"/>) and of every exception kind;</item>
 /// <item>action texts are Title Case in English;</item>
-/// <item>AC-39: every page view names the tenant shell itself; no partial sets a layout.</item>
+/// <item>AC-39: every page view names the tenant shell itself; no partial sets a layout;</item>
+/// <item>AC-48 (Web half): the nav keys of the four manifest pages are in SharedResource in all seven;</item>
+/// <item>AC-49: <c>Help.WAVES</c> (4 steps + Immediate), <c>Help.WAVEDETAIL</c> (3 steps + a note), <c>Help.WAVEPLANNER</c> (3 steps + a note) and
+/// <c>Help.WAVEEXCEPTIONS</c> (3 steps + Immediate) in all seven, one catalog icon per step, the related pages' sentences, no tour; the shell panel
+/// draws them.</item>
 /// </list>
 /// </summary>
-public sealed class WavePlanningL10nAndHelpTests
+public sealed class WavePlanningL10nAndHelpTests(WebApplicationFactory<Program> factory) : IClassFixture<WebApplicationFactory<Program>>
 {
     private static readonly string Web = TraceViewRenderer.WebRoot;
     private static readonly string[] Languages = ["en", "tr", "fr", "es", "zh", "ar", "ru"];
@@ -207,4 +214,99 @@ public sealed class WavePlanningL10nAndHelpTests
     }
 
     private static readonly string[] ExpectedPages = ["Waves/Details.cshtml", "Waves/Index.cshtml", "WavePlanner/Index.cshtml", "WaveExceptions/Index.cshtml"];
+
+    // ── AC-48 (Web half) ─────────────────────────────────────────────────────────────────────────────────
+
+    [Fact]
+    public void AC48_the_manifest_nav_keys_are_in_all_seven_languages()
+    {
+        var en = Rows(Path.Combine(Web, "Resources", "SharedResource.en.resx"));
+        string[] keys = ["Nav.Module.WAVEPLANNING", "Nav.Page.WAVES", "Nav.Page.WAVEDETAIL", "Nav.Page.WAVEPLANNER", "Nav.Page.WAVEEXCEPTIONS", "Perm.Entity.WAVES",
+            "Perm.Entity.WAVESEXCEPTIONS", "Perm.Entity.WAVESSETTINGS"];
+        foreach (var lang in Languages)
+        {
+            var shared = Rows(Path.Combine(Web, "Resources", $"SharedResource.{lang}.resx"));
+            foreach (var key in keys)
+            {
+                Assert.False(string.IsNullOrWhiteSpace(shared.GetValueOrDefault(key)), $"{lang}: {key}");
+                if (lang != "en" && key.StartsWith("Nav.Page.", StringComparison.Ordinal)) Assert.NotEqual(en[key], shared[key]);
+            }
+        }
+
+        Assert.Equal("Dalga Panosu", Rows(Path.Combine(Web, "Resources", "SharedResource.tr.resx"))["Nav.Page.WAVES"]);
+        // every page view says which page it is — the shell's menu highlight and the "?" panel read it
+        foreach (var (view, code) in new[] { ("Waves/Index.cshtml", "WAVES"), ("Waves/Details.cshtml", "WAVEDETAIL"), ("WavePlanner/Index.cshtml", "WAVEPLANNER"),
+                     ("WaveExceptions/Index.cshtml", "WAVEEXCEPTIONS") })
+            Assert.Contains($"ViewData[\"PageCode\"] = \"{code}\";", File.ReadAllText(Path.Combine([Web, "Views", "Warehouse", .. view.Split('/')])), StringComparison.Ordinal);
+    }
+
+    // ── AC-49 ────────────────────────────────────────────────────────────────────────────────────────────
+
+    // page code, steps, has Immediate, the note key (or null)
+    public static readonly TheoryData<string, int, bool, string?> HelpPages = new()
+    {
+        { "WAVES", 4, true, null },
+        { "WAVEDETAIL", 3, false, "ProgressSource" },
+        { "WAVEPLANNER", 3, false, "GreyOrders" },
+        { "WAVEEXCEPTIONS", 3, true, null }
+    };
+
+    /// <summary>S-49: delete <c>Help.WAVES.Step2</c> from <c>PageHelpResource.zh.resx</c> → red.</summary>
+    [Theory]
+    [MemberData(nameof(HelpPages))]
+    public void AC49_the_page_help_has_purpose_audience_and_titled_steps_in_all_seven_languages_and_no_tour(string code, int steps, bool immediate, string? note)
+    {
+        var en = Rows(Path.Combine(Web, "Resources", "PageHelpResource.en.resx"));
+        foreach (var lang in Languages)
+        {
+            var help = Rows(Path.Combine(Web, "Resources", $"PageHelpResource.{lang}.resx"));
+            var parts = new[] { "Purpose", "Audience" }.Concat(Enumerable.Range(1, steps).SelectMany(n => new[] { $"Step{n}", $"Step{n}Title" })).ToList();
+            if (immediate) parts.Add("Immediate");
+            if (note is not null) parts.Add("Note." + note);
+            parts.AddRange((PageHelpCatalog.RelatedCodes.GetValueOrDefault(code) ?? []).Select(related => "Related." + related));
+            foreach (var part in parts)
+            {
+                var key = $"Help.{code}.{part}";
+                Assert.False(string.IsNullOrWhiteSpace(help.GetValueOrDefault(key)), $"{lang}: {key}");
+                if (lang != "en") Assert.True(help[key] != en[key], $"{lang}: {key} repeats the English text");
+            }
+
+            Assert.False(help.ContainsKey($"Help.{code}.Step{steps + 1}"), $"{lang}: Help.{code} has more than {steps} steps");
+            Assert.Equal(immediate, help.ContainsKey($"Help.{code}.Immediate"));
+            // exactly the keys of pack §25 — no Tour key, nothing left over
+            Assert.Equal(parts.Select(p => $"Help.{code}.{p}").Order(StringComparer.Ordinal),
+                help.Keys.Where(k => k.StartsWith($"Help.{code}.", StringComparison.Ordinal)).Order(StringComparer.Ordinal));
+        }
+
+        for (var n = 1; n <= steps; n++) Assert.NotEqual(PageHelpCatalog.DefaultStepIcon, PageHelpCatalog.StepIcon(code, n));
+        Assert.Equal(PageHelpCatalog.DefaultStepIcon, PageHelpCatalog.StepIcon(code, steps + 1));
+    }
+
+    [Fact]
+    public void AC49_the_dashboard_points_at_the_planner_and_the_queue_and_the_help_says_what_the_pack_says()
+    {
+        Assert.Equal(["WAVEPLANNER", "WAVEEXCEPTIONS"], PageHelpCatalog.RelatedCodes["WAVES"]);
+        foreach (var code in new[] { "WAVEDETAIL", "WAVEPLANNER", "WAVEEXCEPTIONS" }) Assert.False(PageHelpCatalog.RelatedCodes.ContainsKey(code), $"{code} names related pages");
+        var tr = Rows(Path.Combine(Web, "Resources", "PageHelpResource.tr.resx"));
+        Assert.Equal("Serbest bırakılan dalga iptal edilmez; kalan görevler gerekçeyle geri çekilir.", tr["Help.WAVES.Immediate"]);
+        Assert.Equal("Siparişi çıkarmak açık görevlerini iptal eder.", tr["Help.WAVEEXCEPTIONS.Immediate"]);
+        Assert.Equal("İlerleme Toplama Görevleri'nden okunur.", tr["Help.WAVEDETAIL.Note.ProgressSource"]);
+        Assert.Equal("Gri siparişlerin rezervasyonu bitmedi.", tr["Help.WAVEPLANNER.Note.GreyOrders"]);
+    }
+
+    [Theory]
+    [MemberData(nameof(HelpPages))]
+    public async Task AC49_the_shell_panel_draws_the_pages_purpose_and_its_step_cards(string code, int steps, bool immediate, string? note)
+    {
+        _ = immediate;
+        _ = note;
+        var page = await LayoutRenderer.RenderAsync(factory, "/Views/MasterDataManagement/Lskus/Index.cshtml", "Lskus", "mdm.lskus.read",
+            new Dictionary<string, object?> { ["PageCode"] = code });
+        var start = page.IndexOf("id=\"diten-help-panel\"", StringComparison.Ordinal);
+        Assert.True(start >= 0, $"{code}: no help panel");
+        var panel = page[start..];
+        Assert.Contains("data-diten-help-purpose", panel, StringComparison.Ordinal);
+        Assert.DoesNotContain("data-diten-help-preparing", panel, StringComparison.Ordinal);
+        Assert.Equal(steps, Regex.Matches(panel, "data-diten-help-step=\"").Count);
+    }
 }

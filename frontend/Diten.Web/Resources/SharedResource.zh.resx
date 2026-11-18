@@ -1339,4 +1339,16 @@
   <data name="Perm.Entity.SUPPLIERBINDINGS" xml:space="preserve">
     <value>供应商用户绑定</value>
   </data>
+  <data name="Nav.Page.WAVES" xml:space="preserve">
+    <value>波次看板</value>
+  </data>
+  <data name="Nav.Page.WAVEDETAIL" xml:space="preserve">
+    <value>波次详情</value>
+  </data>
+  <data name="Nav.Page.WAVEPLANNER" xml:space="preserve">
+    <value>波次计划</value>
+  </data>
+  <data name="Nav.Page.WAVEEXCEPTIONS" xml:space="preserve">
+    <value>波次异常</value>
+  </data>
 </root>

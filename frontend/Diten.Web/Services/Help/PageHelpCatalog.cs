@@ -31,6 +31,8 @@ public static class PageHelpCatalog
             // MOD-0181 DL-4 (pack §25): the dashboard and the variance trace point at each other (the count sheet opens from a count, not the menu)
             ["CYCLECOUNTS"] = [new("COUNTVARIANCES", "bx-git-compare")],
             ["COUNTVARIANCES"] = [new("CYCLECOUNTS", "bx-list-check")],
+            // MOD-0180 DL-4 (pack §25): the wave dashboard points at the planner and at the exception queue (the detail page opens from a wave)
+            ["WAVES"] = [new("WAVEPLANNER", "bx-grid-alt"), new("WAVEEXCEPTIONS", "bx-bell")],
             // MOD-0182 DL-2 (pack §25): the scan monitor points at the devices its scans came from (SCANTRACE joins with DL-7)
             ["SCANEVENTS"] = [new("SCANDEVICES", "bx-mobile-alt")],
         };
@@ -108,6 +110,11 @@ public static class PageHelpCatalog
             ["COUNTVARIANCES"] = ["bx-search-alt", "bx-check-shield", "bx-refresh", "bx-book-content"],
             // MOD-0181 DL-5 (pack §25, UXH-001): no tour — the Evidence Pack
             ["COUNTEVIDENCE"] = ["bx-export", "bx-download"],
+            // MOD-0180 DL-4 (pack §25, UXH-001): no tour — wave planning
+            ["WAVES"] = ["bx-buildings", "bx-plus-circle", "bx-bulb", "bx-play-circle"],
+            ["WAVEDETAIL"] = ["bx-line-chart", "bx-task", "bx-history"],
+            ["WAVEPLANNER"] = ["bx-pointer", "bx-plus", "bx-error"],
+            ["WAVEEXCEPTIONS"] = ["bx-search-alt", "bx-check-shield", "bx-link-external"],
             // MOD-0182 DL-2 (pack §25, UXH-001): no tour — barcode / RFID
             ["SCANEVENTS"] = ["bx-calendar", "bx-filter-alt", "bx-show"],
             ["SCANDEVICES"] = ["bx-check-shield", "bx-battery", "bx-block"],

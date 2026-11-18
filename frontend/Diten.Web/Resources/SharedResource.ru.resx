@@ -1339,4 +1339,16 @@
   <data name="Perm.Entity.SUPPLIERBINDINGS" xml:space="preserve">
     <value>Привязки пользователей поставщиков</value>
   </data>
+  <data name="Nav.Page.WAVES" xml:space="preserve">
+    <value>Панель Волн</value>
+  </data>
+  <data name="Nav.Page.WAVEDETAIL" xml:space="preserve">
+    <value>Сведения о Волне</value>
+  </data>
+  <data name="Nav.Page.WAVEPLANNER" xml:space="preserve">
+    <value>Планировщик Волн</value>
+  </data>
+  <data name="Nav.Page.WAVEEXCEPTIONS" xml:space="preserve">
+    <value>Исключения Волн</value>
+  </data>
 </root>

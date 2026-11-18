@@ -1340,4 +1340,16 @@
   <data name="Perm.Entity.SUPPLIERBINDINGS" xml:space="preserve">
     <value>Vinculaciones de usuarios de proveedor</value>
   </data>
+  <data name="Nav.Page.WAVES" xml:space="preserve">
+    <value>Panel de Oleadas</value>
+  </data>
+  <data name="Nav.Page.WAVEDETAIL" xml:space="preserve">
+    <value>Detalle de la Oleada</value>
+  </data>
+  <data name="Nav.Page.WAVEPLANNER" xml:space="preserve">
+    <value>Planificador de Oleadas</value>
+  </data>
+  <data name="Nav.Page.WAVEEXCEPTIONS" xml:space="preserve">
+    <value>Excepciones de Oleada</value>
+  </data>
 </root>

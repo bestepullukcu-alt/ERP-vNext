@@ -1340,4 +1340,16 @@
   <data name="Perm.Entity.SUPPLIERBINDINGS" xml:space="preserve">
     <value>Liaisons des utilisateurs fournisseurs</value>
   </data>
+  <data name="Nav.Page.WAVES" xml:space="preserve">
+    <value>Tableau des Vagues</value>
+  </data>
+  <data name="Nav.Page.WAVEDETAIL" xml:space="preserve">
+    <value>Détail de la Vague</value>
+  </data>
+  <data name="Nav.Page.WAVEPLANNER" xml:space="preserve">
+    <value>Planificateur de Vagues</value>
+  </data>
+  <data name="Nav.Page.WAVEEXCEPTIONS" xml:space="preserve">
+    <value>Exceptions de Vague</value>
+  </data>
 </root>

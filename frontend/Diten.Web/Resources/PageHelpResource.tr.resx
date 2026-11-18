@@ -2547,4 +2547,124 @@
   <data name="Help.SUPERVISORPIN.Immediate" xml:space="preserve">
     <value>PIN'inizi kimseyle paylaşmayın; aşımlar sizin adınızla kaydedilir.</value>
   </data>
+  <data name="Help.WAVES.Purpose" xml:space="preserve">
+    <value>Deponun uygun çıkış siparişlerini kesim saatine göre dalgalara toplayın, toplama görevi olarak serbest bırakın ve her dalganın nereye geldiğini izleyin.</value>
+  </data>
+  <data name="Help.WAVES.Audience" xml:space="preserve">
+    <value>Dalga planlayıcılar ve vardiya sorumluları.</value>
+  </data>
+  <data name="Help.WAVES.Step1Title" xml:space="preserve">
+    <value>Depoyu seçin</value>
+  </data>
+  <data name="Help.WAVES.Step1" xml:space="preserve">
+    <value>Süzgeci açıp bir depo seçin. Kartlar ve liste yalnız o depoyu gösterir.</value>
+  </data>
+  <data name="Help.WAVES.Step2Title" xml:space="preserve">
+    <value>Dalga oluşturun</value>
+  </data>
+  <data name="Help.WAVES.Step2" xml:space="preserve">
+    <value>Yeni Dalga'yı kullanın. Kesim saatini kendi saatinizle değil depo saatiyle girin; tür, sevk adresi süzgeci ve sınırlar isteğe bağlıdır.</value>
+  </data>
+  <data name="Help.WAVES.Step3Title" xml:space="preserve">
+    <value>Sipariş ekleyin ya da önerin</value>
+  </data>
+  <data name="Help.WAVES.Step3" xml:space="preserve">
+    <value>Taslak dalgayı düzenleyip Siparişleri Öner'i kullanın ya da Dalga Planlayıcı'da siparişleri tek tek yerleştirin.</value>
+  </data>
+  <data name="Help.WAVES.Step4Title" xml:space="preserve">
+    <value>Serbest bırakın ve izleyin</value>
+  </data>
+  <data name="Help.WAVES.Step4" xml:space="preserve">
+    <value>Serbest Bırak toplama görevlerini rota sırasıyla açar. Liste bundan sonra tamamlanan / toplam görevi gösterir ve kesiminden önce riskli olan dalgayı işaretler.</value>
+  </data>
+  <data name="Help.WAVES.Immediate" xml:space="preserve">
+    <value>Serbest bırakılan dalga iptal edilmez; kalan görevler gerekçeyle geri çekilir.</value>
+  </data>
+  <data name="Help.WAVES.Related.WAVEPLANNER" xml:space="preserve">
+    <value>Siparişleri panoda Taslak dalgalara yerleştirin.</value>
+  </data>
+  <data name="Help.WAVES.Related.WAVEEXCEPTIONS" xml:space="preserve">
+    <value>Toplama sırasında ters gidenler için karar verin.</value>
+  </data>
+  <data name="Help.WAVEDETAIL.Purpose" xml:space="preserve">
+    <value>Tek bir dalgayı bütünüyle okuyun: nerede olduğu, siparişleri, rota sırasındaki toplama görevleri, yükü ve geçmişi.</value>
+  </data>
+  <data name="Help.WAVEDETAIL.Audience" xml:space="preserve">
+    <value>Dalga planlayıcılar, vardiya sorumluları ve bir dalgayı izleyen herkes.</value>
+  </data>
+  <data name="Help.WAVEDETAIL.Step1Title" xml:space="preserve">
+    <value>İlerlemeyi okuyun</value>
+  </data>
+  <data name="Help.WAVEDETAIL.Step1" xml:space="preserve">
+    <value>Durum çizgisi dalganın nerede olduğunu gösterir; kesim depo saatiyledir, sizin saatiniz farklıysa yanında yazar.</value>
+  </data>
+  <data name="Help.WAVEDETAIL.Step2Title" xml:space="preserve">
+    <value>Görevleri ve önerilen yolu inceleyin</value>
+  </data>
+  <data name="Help.WAVEDETAIL.Step2" xml:space="preserve">
+    <value>Görevler sekmesi toplama görevlerini rota sırasıyla listeler; toplayıcı eylemleriyle görmek için Toplama Görevleri'nde açın.</value>
+  </data>
+  <data name="Help.WAVEDETAIL.Step3Title" xml:space="preserve">
+    <value>Olay geçmişine bakın</value>
+  </data>
+  <data name="Help.WAVEDETAIL.Step3" xml:space="preserve">
+    <value>Dalgadaki her değişiklik kimin, ne zaman ve neden yaptığıyla saklanır; hiçbir şey silinmez.</value>
+  </data>
+  <data name="Help.WAVEDETAIL.Note.ProgressSource" xml:space="preserve">
+    <value>İlerleme Toplama Görevleri'nden okunur.</value>
+  </data>
+  <data name="Help.WAVEPLANNER.Purpose" xml:space="preserve">
+    <value>Henüz dalgaya girmemiş siparişleri Taslak dalgalara yerleştirin; dalga Taslakken yeniden çıkarın.</value>
+  </data>
+  <data name="Help.WAVEPLANNER.Audience" xml:space="preserve">
+    <value>Dalga planlayıcılar.</value>
+  </data>
+  <data name="Help.WAVEPLANNER.Step1Title" xml:space="preserve">
+    <value>Soldan siparişi seçin</value>
+  </data>
+  <data name="Help.WAVEPLANNER.Step1" xml:space="preserve">
+    <value>Önce depoyu seçin. Sol liste o deponun hiçbir dalgada olmayan siparişlerini en eskisi önce gösterir.</value>
+  </data>
+  <data name="Help.WAVEPLANNER.Step2Title" xml:space="preserve">
+    <value>Ekleyin — düğme, klavye ya da sürükleme</value>
+  </data>
+  <data name="Help.WAVEPLANNER.Step2" xml:space="preserve">
+    <value>Ekle onu hedef dalgaya koyar; klavyede Enter aynısını yapar, Shift+Enter dalga seçtirir. Bir dalga kartının üstüne de sürükleyebilirsiniz.</value>
+  </data>
+  <data name="Help.WAVEPLANNER.Step3Title" xml:space="preserve">
+    <value>Sınır uyarılarını kontrol edin</value>
+  </data>
+  <data name="Help.WAVEPLANNER.Step3" xml:space="preserve">
+    <value>Dalga kartı doluluğunu gösterir. Sınırı aşmak bir uyarıdır; serbest bırakma o zaman onay ister.</value>
+  </data>
+  <data name="Help.WAVEPLANNER.Note.GreyOrders" xml:space="preserve">
+    <value>Gri siparişlerin rezervasyonu bitmedi.</value>
+  </data>
+  <data name="Help.WAVEEXCEPTIONS.Purpose" xml:space="preserve">
+    <value>Dalgalar toplanırken ters gidenleri görün ve her sipariş için ne olacağına karar verin.</value>
+  </data>
+  <data name="Help.WAVEEXCEPTIONS.Audience" xml:space="preserve">
+    <value>Vardiya sorumluları.</value>
+  </data>
+  <data name="Help.WAVEEXCEPTIONS.Step1Title" xml:space="preserve">
+    <value>İstisnayı inceleyin</value>
+  </data>
+  <data name="Help.WAVEEXCEPTIONS.Step1" xml:space="preserve">
+    <value>Depoyu seçip bir satırı açın: hızlı görünüm ne olduğunu, hangi sipariş ve görevde, ne zaman olduğunu söyler.</value>
+  </data>
+  <data name="Help.WAVEEXCEPTIONS.Step2Title" xml:space="preserve">
+    <value>Çıkarın, taşıyın ya da yok sayın — gerekçeyle</value>
+  </data>
+  <data name="Help.WAVEEXCEPTIONS.Step2" xml:space="preserve">
+    <value>İşlem Yap yalnız istisna türünün izin verdiklerini sunar: siparişi dalgadan çıkarmak, sonraki dalgaya taşımak ya da yok saymak. Her seferinde gerekçe zorunludur.</value>
+  </data>
+  <data name="Help.WAVEEXCEPTIONS.Step3Title" xml:space="preserve">
+    <value>Stoku kendi ekranında düzeltin</value>
+  </data>
+  <data name="Help.WAVEEXCEPTIONS.Step3" xml:space="preserve">
+    <value>Stok burada düzeltilmez. Görevi ya da stok hareketlerini açmak için hızlı görünümdeki bağlantıları kullanın.</value>
+  </data>
+  <data name="Help.WAVEEXCEPTIONS.Immediate" xml:space="preserve">
+    <value>Siparişi çıkarmak açık görevlerini iptal eder.</value>
+  </data>
 </root>

@@ -2547,4 +2547,124 @@
   <data name="Help.SUPERVISORPIN.Immediate" xml:space="preserve">
     <value>Никому не сообщайте свой PIN; переопределения записываются на ваше имя.</value>
   </data>
+  <data name="Help.WAVES.Purpose" xml:space="preserve">
+    <value>Объединяйте подходящие исходящие заказы склада в волны по времени отсечки, выпускайте их как задания на отбор и следите за ходом каждой волны.</value>
+  </data>
+  <data name="Help.WAVES.Audience" xml:space="preserve">
+    <value>Планировщики волн и начальники смен.</value>
+  </data>
+  <data name="Help.WAVES.Step1Title" xml:space="preserve">
+    <value>Выберите склад</value>
+  </data>
+  <data name="Help.WAVES.Step1" xml:space="preserve">
+    <value>Откройте фильтр и выберите склад. Карточки и список показывают только его.</value>
+  </data>
+  <data name="Help.WAVES.Step2Title" xml:space="preserve">
+    <value>Создайте волну</value>
+  </data>
+  <data name="Help.WAVES.Step2" xml:space="preserve">
+    <value>Нажмите «Новая Волна». Укажите отсечку по часам склада, а не по вашим; тип, фильтр получателя и лимиты необязательны.</value>
+  </data>
+  <data name="Help.WAVES.Step3Title" xml:space="preserve">
+    <value>Добавьте заказы или воспользуйтесь предложением</value>
+  </data>
+  <data name="Help.WAVES.Step3" xml:space="preserve">
+    <value>Измените черновую волну и нажмите «Предложить Заказы» либо размещайте заказы по одному в «Планировщике Волн».</value>
+  </data>
+  <data name="Help.WAVES.Step4Title" xml:space="preserve">
+    <value>Выпустите и следите</value>
+  </data>
+  <data name="Help.WAVES.Step4" xml:space="preserve">
+    <value>«Выпустить» открывает задания на отбор в порядке маршрута. После этого список показывает выполнено / всего заданий и отмечает волну под угрозой до отсечки.</value>
+  </data>
+  <data name="Help.WAVES.Immediate" xml:space="preserve">
+    <value>Выпущенную волну отменить нельзя; её оставшиеся задания отзываются с указанием причины.</value>
+  </data>
+  <data name="Help.WAVES.Related.WAVEPLANNER" xml:space="preserve">
+    <value>Размещайте заказы по черновым волнам на доске.</value>
+  </data>
+  <data name="Help.WAVES.Related.WAVEEXCEPTIONS" xml:space="preserve">
+    <value>Принимайте решения по сбоям во время отбора.</value>
+  </data>
+  <data name="Help.WAVEDETAIL.Purpose" xml:space="preserve">
+    <value>Просмотрите одну волну целиком: её состояние, заказы, задания на отбор в порядке маршрута, нагрузку и историю.</value>
+  </data>
+  <data name="Help.WAVEDETAIL.Audience" xml:space="preserve">
+    <value>Планировщики волн, начальники смен и все, кто следит за волной.</value>
+  </data>
+  <data name="Help.WAVEDETAIL.Step1Title" xml:space="preserve">
+    <value>Оцените ход выполнения</value>
+  </data>
+  <data name="Help.WAVEDETAIL.Step1" xml:space="preserve">
+    <value>Строка статуса показывает, на каком этапе волна; отсечка указана по часам склада, рядом — ваше время, если оно отличается.</value>
+  </data>
+  <data name="Help.WAVEDETAIL.Step2Title" xml:space="preserve">
+    <value>Изучите задания и предложенный маршрут</value>
+  </data>
+  <data name="Help.WAVEDETAIL.Step2" xml:space="preserve">
+    <value>Вкладка «Задания» перечисляет задания на отбор в порядке маршрута; откройте их в «Заданиях на Отбор», чтобы увидеть действия комплектовщика.</value>
+  </data>
+  <data name="Help.WAVEDETAIL.Step3Title" xml:space="preserve">
+    <value>Посмотрите историю событий</value>
+  </data>
+  <data name="Help.WAVEDETAIL.Step3" xml:space="preserve">
+    <value>Каждое изменение волны сохраняется с автором, временем и причиной; ничего не удаляется.</value>
+  </data>
+  <data name="Help.WAVEDETAIL.Note.ProgressSource" xml:space="preserve">
+    <value>Ход выполнения читается из «Заданий на Отбор».</value>
+  </data>
+  <data name="Help.WAVEPLANNER.Purpose" xml:space="preserve">
+    <value>Размещайте заказы, ещё не вошедшие в волну, по черновым волнам и убирайте их, пока волна остаётся черновиком.</value>
+  </data>
+  <data name="Help.WAVEPLANNER.Audience" xml:space="preserve">
+    <value>Планировщики волн.</value>
+  </data>
+  <data name="Help.WAVEPLANNER.Step1Title" xml:space="preserve">
+    <value>Выберите заказ слева</value>
+  </data>
+  <data name="Help.WAVEPLANNER.Step1" xml:space="preserve">
+    <value>Сначала выберите склад. Слева показаны его заказы вне волн, сначала самые ранние.</value>
+  </data>
+  <data name="Help.WAVEPLANNER.Step2Title" xml:space="preserve">
+    <value>Добавьте — кнопкой, с клавиатуры или перетаскиванием</value>
+  </data>
+  <data name="Help.WAVEPLANNER.Step2" xml:space="preserve">
+    <value>«Добавить» помещает его в целевую волну; с клавиатуры то же делает Enter, а Shift+Enter позволяет выбрать волну. Можно и перетащить заказ на карточку волны.</value>
+  </data>
+  <data name="Help.WAVEPLANNER.Step3Title" xml:space="preserve">
+    <value>Проверьте предупреждения о лимитах</value>
+  </data>
+  <data name="Help.WAVEPLANNER.Step3" xml:space="preserve">
+    <value>Карточка волны показывает её заполнение. Превышение лимита — предупреждение; при выпуске потребуется подтверждение.</value>
+  </data>
+  <data name="Help.WAVEPLANNER.Note.GreyOrders" xml:space="preserve">
+    <value>Резервирование серых заказов ещё не завершено.</value>
+  </data>
+  <data name="Help.WAVEEXCEPTIONS.Purpose" xml:space="preserve">
+    <value>Смотрите, что пошло не так при отборе волн, и решайте судьбу каждого заказа.</value>
+  </data>
+  <data name="Help.WAVEEXCEPTIONS.Audience" xml:space="preserve">
+    <value>Начальники смен.</value>
+  </data>
+  <data name="Help.WAVEEXCEPTIONS.Step1Title" xml:space="preserve">
+    <value>Изучите исключение</value>
+  </data>
+  <data name="Help.WAVEEXCEPTIONS.Step1" xml:space="preserve">
+    <value>Выберите склад и откройте строку: быстрый просмотр покажет, что произошло, с каким заказом и заданием и когда.</value>
+  </data>
+  <data name="Help.WAVEEXCEPTIONS.Step2Title" xml:space="preserve">
+    <value>Уберите, перенесите или проигнорируйте — с причиной</value>
+  </data>
+  <data name="Help.WAVEEXCEPTIONS.Step2" xml:space="preserve">
+    <value>«Принять Меры» предлагает только то, что допускает тип исключения: убрать заказ из волны, перенести в следующую волну или проигнорировать. Причина обязательна всегда.</value>
+  </data>
+  <data name="Help.WAVEEXCEPTIONS.Step3Title" xml:space="preserve">
+    <value>Исправляйте запас на его экране</value>
+  </data>
+  <data name="Help.WAVEEXCEPTIONS.Step3" xml:space="preserve">
+    <value>Запас здесь не исправляется. Воспользуйтесь ссылками в быстром просмотре, чтобы открыть задание или движения запасов.</value>
+  </data>
+  <data name="Help.WAVEEXCEPTIONS.Immediate" xml:space="preserve">
+    <value>Удаление заказа отменяет его открытые задания на отбор.</value>
+  </data>
 </root>

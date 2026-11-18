@@ -1398,4 +1398,16 @@
   <data name="Perm.Entity.SUPPLIERBINDINGS" xml:space="preserve">
     <value>Tedarikçi Kullanıcı Bağları</value>
   </data>
+  <data name="Nav.Page.WAVES" xml:space="preserve">
+    <value>Dalga Panosu</value>
+  </data>
+  <data name="Nav.Page.WAVEDETAIL" xml:space="preserve">
+    <value>Dalga Ayrıntısı</value>
+  </data>
+  <data name="Nav.Page.WAVEPLANNER" xml:space="preserve">
+    <value>Dalga Planlayıcı</value>
+  </data>
+  <data name="Nav.Page.WAVEEXCEPTIONS" xml:space="preserve">
+    <value>Dalga İstisnaları</value>
+  </data>
 </root>

@@ -188,9 +188,7 @@ public sealed class NavManifestL10nGuardTests
     // and asks for the entry to be deleted. A page-less manifest that is NOT listed here stays red; nothing else is relaxed.
     private static readonly IReadOnlyDictionary<string, string> PagelessUntil = new Dictionary<string, string>(StringComparer.Ordinal)
     {
-        // MOD-0180 DL-1 (WP-0180-DL1-FIX-01; XMC-001 Beste 2026-11-13): WAVE-PLANNING ships its API keys first (the 0178 / 0181 "page-less first
-        // slice" pattern) — its pages WAVES, WAVEPLANNER, WAVEEXCEPTIONS come with the DL-4 screens, and this entry is deleted then
-        ["WAVE-PLANNING"] = "MOD-0180 Wave Planning ekran işi (DL-4: pano, planlayıcı, istisna kuyruğu — pack §23) bekleniyor",
+        // MOD-0180 DL-4: WAVE-PLANNING declares its pages WAVES, WAVEDETAIL, WAVEPLANNER, WAVEEXCEPTIONS — its entry was deleted (the guard below forced it)
         // MOD-0179 DL-1 (WP-0179-DL1 X-W; XMC-001 Beste 2026-11-14): THIRD-PARTY-LOGISTICS ships its API keys first (the "page-less first
         // slice" pattern) — its pages TPLHEALTH, TPLCHANNELS, TPLMAPPINGS, TPLMESSAGES, TPLEXCEPTIONS, TPLSETTINGS come with the DL-3 screens
         // (TPLRECON with DL-8), and this entry is deleted then
