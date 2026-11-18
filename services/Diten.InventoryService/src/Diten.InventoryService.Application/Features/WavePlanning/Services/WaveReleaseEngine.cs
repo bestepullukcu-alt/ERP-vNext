@@ -48,6 +48,9 @@ public sealed class WaveReleaseEngine
         var actor = wave.ReleaseRequest?.ActorUserId ?? _support.UserId;
         var planned = await _waves.OrdersInStatesAsync(waveId, [WaveOrderState.Planned], ct);
         var firstPick = wave.PickPlan.GroupBy(p => p.OutboundId).ToDictionary(g => g.Key, g => g.Min(p => p.Sequence));
+        // DL-3 (pack §8.6 steps 4–5): an order the port answers Ineligible leaves the wave WITH an exception — the same detection key is
+        // never opened twice (an order re-added after an aborted attempt keeps its first row, also when that row was Ignored)
+        var knownExceptions = (await _waves.WaveExceptionsAsync(waveId, ct)).Select(e => e.SubjectKey).ToHashSet(StringComparer.Ordinal);
         foreach (var order in planned.OrderBy(o => firstPick.GetValueOrDefault(o.OutboundId, int.MaxValue)).ThenBy(o => o.OutboundId.ToString("D"), StringComparer.Ordinal))
         {
             var items = wave.PickPlan.Where(p => p.OutboundId == order.OutboundId).Select(p => new WaveIssueItem(p.AllocSeq, p.LocationId, p.Sequence)).ToList();
@@ -55,11 +58,22 @@ public sealed class WaveReleaseEngine
             {
                 var result = await _issuance.IssueAsync(new WaveIssueRequest(wave.Id, wave.Number, actor, order.OutboundId, items), ct);
                 var at = _support.Now();
+                WaveException? exception = null;
+                if (!result.Issued)
+                {
+                    var kind = result.Code == WaveIssueIneligibleCode.OutboundCancelled ? WaveExceptionKind.OrderCancelledInWave : WaveExceptionKind.OrderNotIssuable;
+                    var key = WaveReconcileRules.Key(kind, wave.Id, order.OutboundId);
+                    if (knownExceptions.Add(key))
+                        exception = WaveExceptions.New(wave, new WaveExceptionFinding(kind, key, order.OutboundId, order.OutboundNumber, null, null, null), at);
+                }
+
                 await _waves.InTransactionAsync(async (session, tx) =>
                 {
                     var written = result.Issued
                         ? await session.MarkOrderIssuedAsync(order.Id, order.Version, result.TaskIds, result.TaskNumbers, at, tx)
                         : await session.CloseOrderAsync(order.Id, order.Version, WaveOrderState.Planned, WaveOrderState.Excluded, result.Code?.ToString(), null, at, tx);
+                    // the exception is written with the Excluded membership, in the same transaction (DetectedAt = the release's time)
+                    if (written && exception is not null) await session.InsertExceptionsAsync([exception], tx);
                     return new WaveWriteOutcome(written ? 1 : 0, wave.Id);
                 }, ct);
             }
@@ -95,6 +109,10 @@ public sealed class WaveReleaseEngine
         copy.UpdatedAt = now;
         copy.ReleaseLeaseUntilUtc = null;
         var events = new List<WaveEvent>();
+        // the exceptions THIS attempt opened (written with the Excluded membership: the same instant) get their timeline row here — R2 does
+        // not write the wave, so the wave's event sequence is taken in R3
+        var opened = (await _waves.WaveExceptionsAsync(wave.Id, ct))
+            .Where(x => excluded.Any(e => e.OutboundId == x.OutboundId && e.ClosedAt == x.DetectedAt)).ToDictionary(x => x.OutboundId!.Value);
         if (issued.Count > 0)
         {
             copy.Status = WaveStatus.Released;
@@ -106,6 +124,7 @@ public sealed class WaveReleaseEngine
                 {
                     ["outboundId"] = e.OutboundId.ToString("D"), ["outboundNumber"] = e.OutboundNumber, ["code"] = e.CloseReason
                 }));
+                if (opened.TryGetValue(e.OutboundId, out var raised)) events.Add(_support.Event(copy, WaveEventKind.ExceptionRaised, now, WaveExceptions.Data(raised)));
             }
 
             events.Add(_support.Event(copy, WaveEventKind.Released, now, new Dictionary<string, string?>(StringComparer.Ordinal)
@@ -125,6 +144,12 @@ public sealed class WaveReleaseEngine
             copy.PickPlan = [];
             copy.RouteSummary = null;
             copy.ReleaseRequest = null;
+            // the attempt's exceptions stay Open although its Excluded memberships are closed as Removed (pack §8.6 step 5)
+            foreach (var e in excluded)
+            {
+                if (opened.TryGetValue(e.OutboundId, out var raised)) events.Add(_support.Event(copy, WaveEventKind.ExceptionRaised, now, WaveExceptions.Data(raised)));
+            }
+
             events.Add(_support.Event(copy, WaveEventKind.ReleaseAborted, now, new Dictionary<string, string?>(StringComparer.Ordinal)
             {
                 ["excludedOrderCount"] = WaveSupport.Int(excluded.Count), ["orders"] = excludedText
