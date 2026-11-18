@@ -1,0 +1,68 @@
+@model Diten.Web.Models.Warehouse.WaveWriteRequest
+@using Diten.Web.Views.Warehouse.WaveExceptions
+@using Diten.Web.Models.Warehouse
+@using Microsoft.AspNetCore.Mvc.Localization
+@inject IHtmlLocalizer<WaveExceptionsIndex> Localizer
+@inject IHtmlLocalizer<Diten.Web.SharedResource> SharedLocalizer
+@*
+    The ACTION form of an exception — nothing is created here (pack §11): the action (remove the order from the wave / move it to the next wave /
+    ignore — only those the exception's kind allows, pack §8.10), the target wave of a move (optional: the default is the Draft wave with the
+    nearest cutoff, D-13) and the reason (10–500, required for every action). Three fields. The form is filled and sent by index.js (no asp-for
+    binding); the model directive names the write contract it produces (WaveWriteRequest).
+*@
+<div class="offcanvas offcanvas-end" tabindex="-1" id="offcanvasCreateEdit" aria-labelledby="offcanvasCreateEditLabel">
+    <div class="offcanvas-header p-4">
+        <h5 id="offcanvasCreateEditLabel" class="offcanvas-title">-</h5>
+        <button type="button" class="btn-close text-reset wh-touch" data-bs-dismiss="offcanvas" aria-label="@SharedLocalizer["Cancel"]"></button>
+    </div>
+
+    <div class="offcanvas-body border-top p-4">
+        <div id="formWaveExceptionAlert" class="alert alert-danger d-none" role="alert"></div>
+        <p class="text-muted small" id="wxSubject"></p>
+
+        <form id="formWaveException" class="pt-0" novalidate>
+            @Html.AntiForgeryToken()
+            <div class="row g-4">
+                <div class="col-12">
+                    <fieldset>
+                        <legend class="form-label fw-medium fs-6">@Localizer["FieldAction"] <span class="text-danger">*</span></legend>
+                        @foreach (var action in WaveProxy.ExceptionActions)
+                        {
+                            <div class="form-check mb-2" data-wx-action="@action">
+                                <input class="form-check-input" type="radio" name="wxAction" id="wxAction@(action)" value="@action" />
+                                <label class="form-check-label" for="wxAction@(action)">@Localizer["WaveException.Action." + action]</label>
+                                <small class="text-muted d-block">@Localizer["WaveException.ActionHint." + action]</small>
+                            </div>
+                        }
+                    </fieldset>
+                    <div class="invalid-feedback d-block" id="wxActionError"></div>
+                </div>
+
+                <div class="col-12 d-none" id="wxTargetBlock">
+                    <label for="wxTarget" class="form-label fw-medium">@Localizer["FieldTarget"]</label>
+                    <div class="diten-field">
+                        <i class="bx bx-water diten-field-icon" aria-hidden="true"></i>
+                        <select id="wxTarget" class="form-select"><option value="">@Localizer["TargetDefault"]</option></select>
+                    </div>
+                    <small class="text-muted d-block mt-1" id="wxTargetHint">@Localizer["TargetHint"]</small>
+                </div>
+
+                <div class="col-12">
+                    <label for="wxReason" class="form-label fw-medium">@Localizer["FieldReason"] <span class="text-danger">*</span></label>
+                    <div class="diten-field">
+                        <i class="bx bx-note diten-field-icon diten-field-icon--top" aria-hidden="true"></i>
+                        <textarea id="wxReason" class="form-control" rows="4" minlength="10" maxlength="500" required></textarea>
+                    </div>
+                    <small class="text-muted d-block mt-1">@Localizer["ReasonHint"]</small>
+                    <div class="invalid-feedback d-block" id="wxReasonError"></div>
+                </div>
+            </div>
+        </form>
+    </div>
+
+    <div class="offcanvas-footer backbone-offcanvas-actions border-top p-4 d-flex justify-content-between gap-2">
+        <button type="button" class="btn btn-label-secondary" data-bs-dismiss="offcanvas">@SharedLocalizer["Cancel"]</button>
+        @* BL-586: a consequential act — the chord (Ctrl+Enter), never a bare Enter *@
+        <button data-dt-primary="chord" type="button" id="btnApplyWaveException" class="btn btn-primary">@Localizer["WaveException.Action.Apply"]</button>
+    </div>
+</div>

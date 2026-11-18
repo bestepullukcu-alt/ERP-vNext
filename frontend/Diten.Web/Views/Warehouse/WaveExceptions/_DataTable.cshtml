@@ -1,0 +1,29 @@
+@using Diten.Web.Views.Warehouse.WaveExceptions
+@using Diten.Web.Models.DataTable
+@using Microsoft.AspNetCore.Mvc.Localization
+@inject IHtmlLocalizer<WaveExceptionsIndex> Localizer
+@inject IHtmlLocalizer<Diten.Web.SharedResource> SharedLocalizer
+@{
+    // SERVER data through the proxy profile (pack §11): /Warehouse/WaveExceptions/api translates paging and filters for listWaveExceptions (newest
+    // detection first). No selection column: every action is taken on ONE exception, with its own reason.
+    var listShell = new DataTableListShellViewModel
+    {
+        TableId = "dt-waveexceptions",
+        DataMode = "server",
+        Slug = "waveexceptions",
+        HasSelection = false,
+        Columns =
+        [
+            new DataTableColumnViewModel { Header = Localizer["ColWave"].Value, CssClass = "all" },
+            new DataTableColumnViewModel { Header = Localizer["ColOrder"].Value },
+            new DataTableColumnViewModel { Header = Localizer["ColLine"].Value },
+            new DataTableColumnViewModel { Header = Localizer["ColKind"].Value },
+            new DataTableColumnViewModel { Header = Localizer["ColDetected"].Value },
+            new DataTableColumnViewModel { Header = Localizer["ColStatus"].Value },
+            new DataTableColumnViewModel { Header = Localizer["ColResolvedBy"].Value }
+        ],
+        ActionsHeader = Localizer["Actions"].Value
+    };
+}
+
+<partial name="~/Views/Shared/Components/DataTable/_ListShell.cshtml" model="listShell" />

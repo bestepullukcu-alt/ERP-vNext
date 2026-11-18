@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, ...</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, ...</value></resheader>
+  <data name="Actions" xml:space="preserve"><value>操作</value></data>
+  <data name="ActorSystem" xml:space="preserve"><value>系统</value></data>
+  <data name="ColDetected" xml:space="preserve"><value>发现时间</value></data>
+  <data name="ColKind" xml:space="preserve"><value>类型</value></data>
+  <data name="ColLine" xml:space="preserve"><value>行</value></data>
+  <data name="ColOrder" xml:space="preserve"><value>订单</value></data>
+  <data name="ColResolvedBy" xml:space="preserve"><value>处理人</value></data>
+  <data name="ColStatus" xml:space="preserve"><value>状态</value></data>
+  <data name="ColWave" xml:space="preserve"><value>波次编号</value></data>
+  <data name="CompanyLabel" xml:space="preserve"><value>公司</value></data>
+  <data name="CompanyPlaceholder" xml:space="preserve"><value>选择公司</value></data>
+  <data name="CompanySelectHint" xml:space="preserve"><value>请选择您所在仓库所属的公司。</value></data>
+  <data name="CompanyUnavailable" xml:space="preserve"><value>无法读取公司列表。</value></data>
+  <data name="Cutoff.YourTime" xml:space="preserve"><value>您的时间：{0}</value></data>
+  <data name="EmptyList" xml:space="preserve"><value>没有未处理的异常。</value></data>
+  <data name="FieldAction" xml:space="preserve"><value>处理方式</value></data>
+  <data name="FieldReason" xml:space="preserve"><value>原因</value></data>
+  <data name="FieldTarget" xml:space="preserve"><value>目标波次</value></data>
+  <data name="FieldTask" xml:space="preserve"><value>拣货任务</value></data>
+  <data name="FilterKind" xml:space="preserve"><value>异常类型</value></data>
+  <data name="FilterWarehouse" xml:space="preserve"><value>仓库</value></data>
+  <data name="Loading" xml:space="preserve"><value>加载中…</value></data>
+  <data name="MovedTo" xml:space="preserve"><value>订单已移至 {0}。</value></data>
+  <data name="NameUnknown" xml:space="preserve"><value>无法读取名称</value></data>
+  <data name="NoActions" xml:space="preserve"><value>此异常已关闭；无需再作处理。</value></data>
+  <data name="NoResults" xml:space="preserve"><value>无结果</value></data>
+  <data name="PageDescription" xml:space="preserve"><value>波次拣货过程中出现的问题：对每个异常作出决定——移除订单、移至下一波次或忽略。</value></data>
+  <data name="PercentValue" xml:space="preserve"><value>{0}%</value></data>
+  <data name="QuickView" xml:space="preserve"><value>快速查看</value></data>
+  <data name="ReasonHint" xml:space="preserve"><value>10 至 500 个字符。原因保存在波次的事件历史中。</value></data>
+  <data name="Resolution" xml:space="preserve"><value>处理结果</value></data>
+  <data name="ResolutionAction" xml:space="preserve"><value>决定</value></data>
+  <data name="ResolutionAt" xml:space="preserve"><value>处理时间</value></data>
+  <data name="Searching" xml:space="preserve"><value>搜索中…</value></data>
+  <data name="SelectWarehouse" xml:space="preserve"><value>请选择仓库以查看其波次。</value></data>
+  <data name="SubjectOrder" xml:space="preserve"><value>波次 {0}，订单 {1}</value></data>
+  <data name="SubjectWave" xml:space="preserve"><value>波次 {0}</value></data>
+  <data name="TargetDefault" xml:space="preserve"><value>截止时间最近的草稿波次</value></data>
+  <data name="TargetHint" xml:space="preserve"><value>可选。若不更改，订单将进入同一仓库中截止时间最近的草稿波次。</value></data>
+  <data name="TargetOption" xml:space="preserve"><value>{0} · 截止 {1}</value></data>
+  <data name="TargetUnavailable" xml:space="preserve"><value>无法读取草稿波次列表；订单将进入截止时间最近的草稿波次。</value></data>
+  <data name="ValidationAction" xml:space="preserve"><value>请选择处理方式。</value></data>
+  <data name="Wave.Error.COMPANY_NOT_SELECTED" xml:space="preserve"><value>请先选择公司。</value></data>
+  <data name="Wave.Error.CROSS_LE_FORBIDDEN" xml:space="preserve"><value>此记录属于另一家公司。</value></data>
+  <data name="Wave.Error.Conflict" xml:space="preserve"><value>记录已更改，请刷新。</value></data>
+  <data name="Wave.Error.Generic" xml:space="preserve"><value>出现问题。请重试。</value></data>
+  <data name="Wave.Error.IDEMPOTENCY_KEY_REUSED" xml:space="preserve"><value>该请求已以不同内容发送过。请刷新后重试。</value></data>
+  <data name="Wave.Error.INVALID_REQUEST" xml:space="preserve"><value>请求无效。请检查字段后重试。</value></data>
+  <data name="Wave.Error.Invalid" xml:space="preserve"><value>请求未被接受。请检查各项值。</value></data>
+  <data name="Wave.Error.LEGAL_ENTITY_MASTER_UNAVAILABLE" xml:space="preserve"><value>无法读取公司记录。请重试。</value></data>
+  <data name="Wave.Error.NoPermission" xml:space="preserve"><value>您无权执行此操作。请向管理员申请权限。</value></data>
+  <data name="Wave.Error.NotFound" xml:space="preserve"><value>未找到记录。</value></data>
+  <data name="Wave.Error.ServiceUnavailable" xml:space="preserve"><value>无法连接库存服务。</value></data>
+  <data name="Wave.Error.SessionExpired" xml:space="preserve"><value>您的会话已结束。请重新登录。</value></data>
+  <data name="Wave.Error.UNKNOWN_LOCATION" xml:space="preserve"><value>未找到仓库或仓库未启用。</value></data>
+  <data name="Wave.Error.VALIDATION_ERROR" xml:space="preserve"><value>部分值缺失或无效。</value></data>
+  <data name="Wave.Error.WAVE_COMPANY_CODE_INVALID" xml:space="preserve"><value>公司代码不能用于记录编号。</value></data>
+  <data name="Wave.Error.WAVE_CONFLICT" xml:space="preserve"><value>记录已更改，请刷新。</value></data>
+  <data name="Wave.Error.WAVE_CUTOFF_INVALID" xml:space="preserve"><value>截止时间无效：已过去或在仓库时钟上不存在。</value></data>
+  <data name="Wave.Error.WAVE_EMPTY" xml:space="preserve"><value>没有订单的波次无法释放。</value></data>
+  <data name="Wave.Error.WAVE_EXCEPTION_NOT_FOUND" xml:space="preserve"><value>未找到异常。</value></data>
+  <data name="Wave.Error.WAVE_INVALID_STATE" xml:space="preserve"><value>波次当前状态下不允许此操作。</value></data>
+  <data name="Wave.Error.WAVE_INVENTORY_UNAVAILABLE" xml:space="preserve"><value>无法连接库存服务。</value></data>
+  <data name="Wave.Error.WAVE_LIMIT_CONFIRMATION_REQUIRED" xml:space="preserve"><value>波次超出其限制；确认后仍可释放。</value></data>
+  <data name="Wave.Error.WAVE_NOTHING_ISSUED" xml:space="preserve"><value>未能创建任何拣货任务；波次恢复为草稿。</value></data>
+  <data name="Wave.Error.WAVE_NOT_FOUND" xml:space="preserve"><value>未找到波次。</value></data>
+  <data name="Wave.Error.WAVE_ORDERS_INELIGIBLE" xml:space="preserve"><value>波次中的部分订单已不符合条件；请移除后重新释放。</value></data>
+  <data name="Wave.Error.WAVE_ORDER_IN_OTHER_WAVE" xml:space="preserve"><value>订单已在另一个波次中。</value></data>
+  <data name="Wave.Error.WAVE_ORDER_NOT_ELIGIBLE" xml:space="preserve"><value>一个或多个订单无法加入波次。</value></data>
+  <data name="Wave.Error.WAVE_ORDER_STARTED" xml:space="preserve"><value>此订单的拣货已开始；无法移除或移动。</value></data>
+  <data name="Wave.Error.WAVE_REASON_REQUIRED" xml:space="preserve"><value>请填写 10 至 500 个字符的原因。</value></data>
+  <data name="Wave.Error.WAVE_RECORD_CODE_UNAVAILABLE" xml:space="preserve"><value>无法生成波次编号；未创建任何记录。请重试。</value></data>
+  <data name="Wave.Error.WAVE_RELEASE_IN_PROGRESS" xml:space="preserve"><value>波次正在释放；请等待完成。</value></data>
+  <data name="Wave.Error.WAVE_RELEASE_OUTCOME_UNKNOWN" xml:space="preserve"><value>释放结果尚未确定；系统将自动完成。请一分钟后刷新。</value></data>
+  <data name="Wave.Error.WAVE_RESPONSIBLE_DIRECTORY_UNAVAILABLE" xml:space="preserve"><value>用户目录未响应；未保存任何内容。</value></data>
+  <data name="Wave.Error.WAVE_RESPONSIBLE_INVALID" xml:space="preserve"><value>负责人不是该公司的有效用户。</value></data>
+  <data name="Wave.Error.WAVE_SETTINGS_REQUIRED" xml:space="preserve"><value>此仓库未开启波次管理，或缺少时区。</value></data>
+  <data name="Wave.Error.WAVE_TARGET_INVALID" xml:space="preserve"><value>没有可供移入订单的草稿波次。请先创建波次。</value></data>
+  <data name="Wave.Error.WAVE_TOO_LARGE" xml:space="preserve"><value>波次将超出技术上限（500 个订单 / 2,000 个任务）。</value></data>
+  <data name="Wave.Error.WAVE_WAREHOUSE_IMMUTABLE" xml:space="preserve"><value>波次的仓库不可更改。</value></data>
+  <data name="Wave.LimitWarning.MaxLines" xml:space="preserve"><value>波次包含 {0} 行；上限为 {1}。</value></data>
+  <data name="Wave.LimitWarning.MaxOrders" xml:space="preserve"><value>波次包含 {0} 个订单；上限为 {1}。</value></data>
+  <data name="Wave.Risk.AtRisk" xml:space="preserve"><value>有风险</value></data>
+  <data name="Wave.Status.Cancelled" xml:space="preserve"><value>已取消</value></data>
+  <data name="Wave.Status.Completed" xml:space="preserve"><value>已完成</value></data>
+  <data name="Wave.Status.Draft" xml:space="preserve"><value>草稿</value></data>
+  <data name="Wave.Status.PartiallyCompleted" xml:space="preserve"><value>部分完成</value></data>
+  <data name="Wave.Status.Picking" xml:space="preserve"><value>拣货中</value></data>
+  <data name="Wave.Status.Released" xml:space="preserve"><value>已释放</value></data>
+  <data name="Wave.Status.Releasing" xml:space="preserve"><value>释放中</value></data>
+  <data name="Wave.Type.Cargo" xml:space="preserve"><value>承运商</value></data>
+  <data name="Wave.Type.Customer" xml:space="preserve"><value>客户</value></data>
+  <data name="Wave.Type.Manual" xml:space="preserve"><value>手动</value></data>
+  <data name="Wave.Type.Region" xml:space="preserve"><value>区域</value></data>
+  <data name="WaveException.Action.Apply" xml:space="preserve"><value>应用</value></data>
+  <data name="WaveException.Action.Ignore" xml:space="preserve"><value>忽略</value></data>
+  <data name="WaveException.Action.MoveToNextWave" xml:space="preserve"><value>移至下一波次</value></data>
+  <data name="WaveException.Action.RemoveOrder" xml:space="preserve"><value>将订单移出波次</value></data>
+  <data name="WaveException.Action.Resolve" xml:space="preserve"><value>处理</value></data>
+  <data name="WaveException.ActionHint.Ignore" xml:space="preserve"><value>异常以“已忽略”关闭；波次和订单保持不变。</value></data>
+  <data name="WaveException.ActionHint.MoveToNextWave" xml:space="preserve"><value>订单退出此波次，并加入同一仓库的草稿波次。</value></data>
+  <data name="WaveException.ActionHint.RemoveOrder" xml:space="preserve"><value>订单退出波次，其未完成的拣货任务被取消；订单重新变为可选。拣货开始后无法执行。</value></data>
+  <data name="WaveException.Kind.CutoffMissed" xml:space="preserve"><value>已错过截止时间</value></data>
+  <data name="WaveException.Kind.LotUnderRecall" xml:space="preserve"><value>批次召回中</value></data>
+  <data name="WaveException.Kind.OrderCancelledInWave" xml:space="preserve"><value>订单在波次中被取消</value></data>
+  <data name="WaveException.Kind.OrderNotIssuable" xml:space="preserve"><value>订单无法释放</value></data>
+  <data name="WaveException.Kind.ShortPick" xml:space="preserve"><value>拣货不足</value></data>
+  <data name="WaveException.Kind.StockMissing" xml:space="preserve"><value>库存不足</value></data>
+  <data name="WaveException.Kind.TaskWaitingLong" xml:space="preserve"><value>任务等待过久</value></data>
+  <data name="WaveException.Link.Stock" xml:space="preserve"><value>库存移动（在该页面更正库存）</value></data>
+  <data name="WaveException.Link.Task" xml:space="preserve"><value>打开任务（拣货任务）</value></data>
+  <data name="WaveException.Link.Wave" xml:space="preserve"><value>打开波次</value></data>
+  <data name="WaveException.Meaning.CutoffMissed" xml:space="preserve"><value>波次已过截止时间但尚未完成。不会自动关闭任何内容。</value></data>
+  <data name="WaveException.Meaning.LotUnderRecall" xml:space="preserve"><value>拣货确认被拒绝：批次正在召回。不会自动移除任何内容。</value></data>
+  <data name="WaveException.Meaning.OrderCancelledInWave" xml:space="preserve"><value>订单在波次中时已在出库端被取消；其任务已关闭。</value></data>
+  <data name="WaveException.Meaning.OrderNotIssuable" xml:space="preserve"><value>波次释放时，未能为此订单创建拣货任务。</value></data>
+  <data name="WaveException.Meaning.ShortPick" xml:space="preserve"><value>某个拣货任务以少于计划的数量关闭。</value></data>
+  <data name="WaveException.Meaning.StockMissing" xml:space="preserve"><value>拣货确认被拒绝：库位库存不足。</value></data>
+  <data name="WaveException.Meaning.TaskWaitingLong" xml:space="preserve"><value>某个拣货任务长时间处于未开始状态。任务开始后会自动关闭。</value></data>
+  <data name="WaveException.Resolution.Ignore" xml:space="preserve"><value>已忽略</value></data>
+  <data name="WaveException.Resolution.MoveToNextWave" xml:space="preserve"><value>订单已移至另一波次</value></data>
+  <data name="WaveException.Resolution.RemoveOrder" xml:space="preserve"><value>订单已移出波次</value></data>
+  <data name="WaveException.Resolution.SystemCleared" xml:space="preserve"><value>系统已关闭</value></data>
+  <data name="WaveException.Saved.Ignore" xml:space="preserve"><value>异常已忽略。</value></data>
+  <data name="WaveException.Saved.MoveToNextWave" xml:space="preserve"><value>订单已移至下一波次。</value></data>
+  <data name="WaveException.Saved.RemoveOrder" xml:space="preserve"><value>订单已移出波次。</value></data>
+  <data name="WaveException.Status.Ignored" xml:space="preserve"><value>已忽略</value></data>
+  <data name="WaveException.Status.Open" xml:space="preserve"><value>未处理</value></data>
+  <data name="WaveException.Status.Resolved" xml:space="preserve"><value>已解决</value></data>
+  <data name="WaveExceptionsTitle" xml:space="preserve"><value>波次异常队列</value></data>
+</root>

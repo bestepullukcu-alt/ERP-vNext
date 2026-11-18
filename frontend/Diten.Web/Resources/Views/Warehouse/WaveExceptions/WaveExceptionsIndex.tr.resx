@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, ...</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, ...</value></resheader>
+  <data name="Actions" xml:space="preserve"><value>İşlemler</value></data>
+  <data name="ActorSystem" xml:space="preserve"><value>Sistem</value></data>
+  <data name="ColDetected" xml:space="preserve"><value>Oluşma</value></data>
+  <data name="ColKind" xml:space="preserve"><value>Tür</value></data>
+  <data name="ColLine" xml:space="preserve"><value>Satır</value></data>
+  <data name="ColOrder" xml:space="preserve"><value>Sipariş</value></data>
+  <data name="ColResolvedBy" xml:space="preserve"><value>Çözen</value></data>
+  <data name="ColStatus" xml:space="preserve"><value>Durum</value></data>
+  <data name="ColWave" xml:space="preserve"><value>Dalga no.</value></data>
+  <data name="CompanyLabel" xml:space="preserve"><value>Şirket</value></data>
+  <data name="CompanyPlaceholder" xml:space="preserve"><value>Şirket seçin</value></data>
+  <data name="CompanySelectHint" xml:space="preserve"><value>Deposunda çalıştığınız şirketi seçin.</value></data>
+  <data name="CompanyUnavailable" xml:space="preserve"><value>Şirket listesi okunamadı.</value></data>
+  <data name="Cutoff.YourTime" xml:space="preserve"><value>Sizin saatiniz: {0}</value></data>
+  <data name="EmptyList" xml:space="preserve"><value>Açık istisna yok.</value></data>
+  <data name="FieldAction" xml:space="preserve"><value>Eylem</value></data>
+  <data name="FieldReason" xml:space="preserve"><value>Gerekçe</value></data>
+  <data name="FieldTarget" xml:space="preserve"><value>Hedef dalga</value></data>
+  <data name="FieldTask" xml:space="preserve"><value>Toplama görevi</value></data>
+  <data name="FilterKind" xml:space="preserve"><value>İstisna türü</value></data>
+  <data name="FilterWarehouse" xml:space="preserve"><value>Depo</value></data>
+  <data name="Loading" xml:space="preserve"><value>Yükleniyor…</value></data>
+  <data name="MovedTo" xml:space="preserve"><value>Sipariş {0} dalgasına taşındı.</value></data>
+  <data name="NameUnknown" xml:space="preserve"><value>Ad okunamadı</value></data>
+  <data name="NoActions" xml:space="preserve"><value>Bu istisna kapalı; yapılacak eylem kalmadı.</value></data>
+  <data name="NoResults" xml:space="preserve"><value>Sonuç yok</value></data>
+  <data name="PageDescription" xml:space="preserve"><value>Dalga toplanırken ters giden her şey: her istisna için karar verin — siparişi çıkarın, sonraki dalgaya taşıyın ya da yok sayın.</value></data>
+  <data name="PercentValue" xml:space="preserve"><value>%{0}</value></data>
+  <data name="QuickView" xml:space="preserve"><value>Hızlı görünüm</value></data>
+  <data name="ReasonHint" xml:space="preserve"><value>10–500 karakter. Gerekçe dalganın olay geçmişinde saklanır.</value></data>
+  <data name="Resolution" xml:space="preserve"><value>Nasıl kapandı</value></data>
+  <data name="ResolutionAction" xml:space="preserve"><value>Karar</value></data>
+  <data name="ResolutionAt" xml:space="preserve"><value>Çözülme zamanı</value></data>
+  <data name="Searching" xml:space="preserve"><value>Aranıyor…</value></data>
+  <data name="SelectWarehouse" xml:space="preserve"><value>Dalgalarını görmek için bir depo seçin.</value></data>
+  <data name="SubjectOrder" xml:space="preserve"><value>{0} dalgası, {1} siparişi</value></data>
+  <data name="SubjectWave" xml:space="preserve"><value>{0} dalgası</value></data>
+  <data name="TargetDefault" xml:space="preserve"><value>Kesimi en yakın Taslak dalga</value></data>
+  <data name="TargetHint" xml:space="preserve"><value>İsteğe bağlı. Değiştirmezseniz sipariş aynı depoda kesimi en yakın Taslak dalgaya gider.</value></data>
+  <data name="TargetOption" xml:space="preserve"><value>{0} · kesim {1}</value></data>
+  <data name="TargetUnavailable" xml:space="preserve"><value>Taslak dalga listesi okunamadı; sipariş kesimi en yakın Taslak dalgaya gidecek.</value></data>
+  <data name="ValidationAction" xml:space="preserve"><value>Bir eylem seçin.</value></data>
+  <data name="Wave.Error.COMPANY_NOT_SELECTED" xml:space="preserve"><value>Önce bir şirket seçin.</value></data>
+  <data name="Wave.Error.CROSS_LE_FORBIDDEN" xml:space="preserve"><value>Bu kayıt başka bir şirkete ait.</value></data>
+  <data name="Wave.Error.Conflict" xml:space="preserve"><value>Kayıt değişti, yenileyin.</value></data>
+  <data name="Wave.Error.Generic" xml:space="preserve"><value>Bir şeyler ters gitti. Yeniden deneyin.</value></data>
+  <data name="Wave.Error.IDEMPOTENCY_KEY_REUSED" xml:space="preserve"><value>Bu istek farklı içerikle zaten gönderildi. Yenileyip yeniden deneyin.</value></data>
+  <data name="Wave.Error.INVALID_REQUEST" xml:space="preserve"><value>İstek geçerli değil. Alanları kontrol edip yeniden deneyin.</value></data>
+  <data name="Wave.Error.Invalid" xml:space="preserve"><value>İstek kabul edilemedi. Değerleri kontrol edin.</value></data>
+  <data name="Wave.Error.LEGAL_ENTITY_MASTER_UNAVAILABLE" xml:space="preserve"><value>Şirket kaydı okunamadı. Yeniden deneyin.</value></data>
+  <data name="Wave.Error.NoPermission" xml:space="preserve"><value>Bu işlem için yetkiniz yok. Yöneticinizden yetki isteyin.</value></data>
+  <data name="Wave.Error.NotFound" xml:space="preserve"><value>Kayıt bulunamadı.</value></data>
+  <data name="Wave.Error.ServiceUnavailable" xml:space="preserve"><value>Stok servisine ulaşılamadı.</value></data>
+  <data name="Wave.Error.SessionExpired" xml:space="preserve"><value>Oturumunuz sona erdi. Yeniden giriş yapın.</value></data>
+  <data name="Wave.Error.UNKNOWN_LOCATION" xml:space="preserve"><value>Depo bulunamadı ya da etkin değil.</value></data>
+  <data name="Wave.Error.VALIDATION_ERROR" xml:space="preserve"><value>Bazı değerler eksik ya da geçersiz.</value></data>
+  <data name="Wave.Error.WAVE_COMPANY_CODE_INVALID" xml:space="preserve"><value>Şirket kodu kayıt numarası için geçerli değil.</value></data>
+  <data name="Wave.Error.WAVE_CONFLICT" xml:space="preserve"><value>Kayıt değişti, yenileyin.</value></data>
+  <data name="Wave.Error.WAVE_CUTOFF_INVALID" xml:space="preserve"><value>Kesim saati geçerli değil: geçmişte ya da depo saatinde yok.</value></data>
+  <data name="Wave.Error.WAVE_EMPTY" xml:space="preserve"><value>Siparişi olmayan dalga serbest bırakılamaz.</value></data>
+  <data name="Wave.Error.WAVE_EXCEPTION_NOT_FOUND" xml:space="preserve"><value>İstisna bulunamadı.</value></data>
+  <data name="Wave.Error.WAVE_INVALID_STATE" xml:space="preserve"><value>Dalganın şu anki durumunda bu işlem yapılamaz.</value></data>
+  <data name="Wave.Error.WAVE_INVENTORY_UNAVAILABLE" xml:space="preserve"><value>Stok servisine ulaşılamadı.</value></data>
+  <data name="Wave.Error.WAVE_LIMIT_CONFIRMATION_REQUIRED" xml:space="preserve"><value>Dalga sınırlarını aşıyor; yine de serbest bırakmak için onaylayın.</value></data>
+  <data name="Wave.Error.WAVE_NOTHING_ISSUED" xml:space="preserve"><value>Hiç toplama görevi açılamadı; dalga yeniden Taslak.</value></data>
+  <data name="Wave.Error.WAVE_NOT_FOUND" xml:space="preserve"><value>Dalga bulunamadı.</value></data>
+  <data name="Wave.Error.WAVE_ORDERS_INELIGIBLE" xml:space="preserve"><value>Dalgadaki bazı siparişler artık uygun değil; çıkarıp yeniden serbest bırakın.</value></data>
+  <data name="Wave.Error.WAVE_ORDER_IN_OTHER_WAVE" xml:space="preserve"><value>Sipariş zaten başka bir dalgada.</value></data>
+  <data name="Wave.Error.WAVE_ORDER_NOT_ELIGIBLE" xml:space="preserve"><value>Bir ya da daha fazla sipariş dalgaya eklenemez.</value></data>
+  <data name="Wave.Error.WAVE_ORDER_STARTED" xml:space="preserve"><value>Bu siparişin toplaması başladı; çıkarılamaz ya da taşınamaz.</value></data>
+  <data name="Wave.Error.WAVE_REASON_REQUIRED" xml:space="preserve"><value>10–500 karakterlik bir gerekçe yazın.</value></data>
+  <data name="Wave.Error.WAVE_RECORD_CODE_UNAVAILABLE" xml:space="preserve"><value>Dalga numarası üretilemedi; kayıt oluşturulmadı. Yeniden deneyin.</value></data>
+  <data name="Wave.Error.WAVE_RELEASE_IN_PROGRESS" xml:space="preserve"><value>Dalga serbest bırakılıyor; bitmesini bekleyin.</value></data>
+  <data name="Wave.Error.WAVE_RELEASE_OUTCOME_UNKNOWN" xml:space="preserve"><value>Serbest bırakmanın sonucu henüz bilinmiyor; sistem tamamlayacak. Bir dakika sonra yenileyin.</value></data>
+  <data name="Wave.Error.WAVE_RESPONSIBLE_DIRECTORY_UNAVAILABLE" xml:space="preserve"><value>Kullanıcı dizini yanıt vermedi; kayıt yapılmadı.</value></data>
+  <data name="Wave.Error.WAVE_RESPONSIBLE_INVALID" xml:space="preserve"><value>Sorumlu kişi bu şirketin etkin kullanıcısı değil.</value></data>
+  <data name="Wave.Error.WAVE_SETTINGS_REQUIRED" xml:space="preserve"><value>Bu depoda dalga yönetimi açık değil ya da saat dilimi tanımlı değil.</value></data>
+  <data name="Wave.Error.WAVE_TARGET_INVALID" xml:space="preserve"><value>Siparişin taşınacağı Taslak dalga yok. Önce bir dalga oluşturun.</value></data>
+  <data name="Wave.Error.WAVE_TOO_LARGE" xml:space="preserve"><value>Dalga teknik sınırı aşar (500 sipariş / 2.000 görev).</value></data>
+  <data name="Wave.Error.WAVE_WAREHOUSE_IMMUTABLE" xml:space="preserve"><value>Dalganın deposu değiştirilemez.</value></data>
+  <data name="Wave.LimitWarning.MaxLines" xml:space="preserve"><value>Dalgada {0} satır var; sınırı {1}.</value></data>
+  <data name="Wave.LimitWarning.MaxOrders" xml:space="preserve"><value>Dalgada {0} sipariş var; sınırı {1}.</value></data>
+  <data name="Wave.Risk.AtRisk" xml:space="preserve"><value>Riskli</value></data>
+  <data name="Wave.Status.Cancelled" xml:space="preserve"><value>İptal edildi</value></data>
+  <data name="Wave.Status.Completed" xml:space="preserve"><value>Tamamlandı</value></data>
+  <data name="Wave.Status.Draft" xml:space="preserve"><value>Taslak</value></data>
+  <data name="Wave.Status.PartiallyCompleted" xml:space="preserve"><value>Kısmen tamamlandı</value></data>
+  <data name="Wave.Status.Picking" xml:space="preserve"><value>Toplanıyor</value></data>
+  <data name="Wave.Status.Released" xml:space="preserve"><value>Serbest bırakıldı</value></data>
+  <data name="Wave.Status.Releasing" xml:space="preserve"><value>Serbest bırakılıyor</value></data>
+  <data name="Wave.Type.Cargo" xml:space="preserve"><value>Kargo</value></data>
+  <data name="Wave.Type.Customer" xml:space="preserve"><value>Müşteri</value></data>
+  <data name="Wave.Type.Manual" xml:space="preserve"><value>Elle</value></data>
+  <data name="Wave.Type.Region" xml:space="preserve"><value>Bölge</value></data>
+  <data name="WaveException.Action.Apply" xml:space="preserve"><value>Uygula</value></data>
+  <data name="WaveException.Action.Ignore" xml:space="preserve"><value>Yok Say</value></data>
+  <data name="WaveException.Action.MoveToNextWave" xml:space="preserve"><value>Sonraki Dalgaya Taşı</value></data>
+  <data name="WaveException.Action.RemoveOrder" xml:space="preserve"><value>Siparişi Dalgadan Çıkar</value></data>
+  <data name="WaveException.Action.Resolve" xml:space="preserve"><value>İşlem Yap</value></data>
+  <data name="WaveException.ActionHint.Ignore" xml:space="preserve"><value>İstisna yok sayılarak kapanır; dalga ve sipariş olduğu gibi kalır.</value></data>
+  <data name="WaveException.ActionHint.MoveToNextWave" xml:space="preserve"><value>Sipariş bu dalgadan çıkar ve aynı deponun bir Taslak dalgasına eklenir.</value></data>
+  <data name="WaveException.ActionHint.RemoveOrder" xml:space="preserve"><value>Sipariş dalgadan çıkar ve açık toplama görevleri iptal edilir; yeniden uygun olur. Toplama başladıysa yapılamaz.</value></data>
+  <data name="WaveException.Kind.CutoffMissed" xml:space="preserve"><value>Kesim kaçırıldı</value></data>
+  <data name="WaveException.Kind.LotUnderRecall" xml:space="preserve"><value>Lot geri çağırmada</value></data>
+  <data name="WaveException.Kind.OrderCancelledInWave" xml:space="preserve"><value>Sipariş dalgadayken iptal edildi</value></data>
+  <data name="WaveException.Kind.OrderNotIssuable" xml:space="preserve"><value>Sipariş serbest bırakılamadı</value></data>
+  <data name="WaveException.Kind.ShortPick" xml:space="preserve"><value>Eksik toplama</value></data>
+  <data name="WaveException.Kind.StockMissing" xml:space="preserve"><value>Stok yok</value></data>
+  <data name="WaveException.Kind.TaskWaitingLong" xml:space="preserve"><value>Görev uzun süredir bekliyor</value></data>
+  <data name="WaveException.Link.Stock" xml:space="preserve"><value>Stok Hareketleri (stok orada düzeltilir)</value></data>
+  <data name="WaveException.Link.Task" xml:space="preserve"><value>Görevi Aç (Toplama Görevleri)</value></data>
+  <data name="WaveException.Link.Wave" xml:space="preserve"><value>Dalgayı Aç</value></data>
+  <data name="WaveException.Meaning.CutoffMissed" xml:space="preserve"><value>Dalganın kesim saati geçti ve dalga bitmedi. Hiçbir şey kendiliğinden kapanmaz.</value></data>
+  <data name="WaveException.Meaning.LotUnderRecall" xml:space="preserve"><value>Bir toplama onayı reddedildi: lot geri çağırmada. Hiçbir şey kendiliğinden çıkarılmaz.</value></data>
+  <data name="WaveException.Meaning.OrderCancelledInWave" xml:space="preserve"><value>Sipariş dalgadayken çıkışta iptal edildi; görevleri zaten kapatıldı.</value></data>
+  <data name="WaveException.Meaning.OrderNotIssuable" xml:space="preserve"><value>Dalga serbest bırakılırken bu sipariş için toplama görevi açılamadı.</value></data>
+  <data name="WaveException.Meaning.ShortPick" xml:space="preserve"><value>Bir toplama görevi planlanandan az miktarla kapatıldı.</value></data>
+  <data name="WaveException.Meaning.StockMissing" xml:space="preserve"><value>Bir toplama onayı reddedildi: rafta yeterli stok yok.</value></data>
+  <data name="WaveException.Meaning.TaskWaitingLong" xml:space="preserve"><value>Bir toplama görevi uzun süredir açık ve dokunulmamış. Görev başlayınca kendiliğinden kapanır.</value></data>
+  <data name="WaveException.Resolution.Ignore" xml:space="preserve"><value>Yok sayıldı</value></data>
+  <data name="WaveException.Resolution.MoveToNextWave" xml:space="preserve"><value>Sipariş başka dalgaya taşındı</value></data>
+  <data name="WaveException.Resolution.RemoveOrder" xml:space="preserve"><value>Sipariş dalgadan çıkarıldı</value></data>
+  <data name="WaveException.Resolution.SystemCleared" xml:space="preserve"><value>Sistemce kapatıldı</value></data>
+  <data name="WaveException.Saved.Ignore" xml:space="preserve"><value>İstisna yok sayıldı.</value></data>
+  <data name="WaveException.Saved.MoveToNextWave" xml:space="preserve"><value>Sipariş sonraki dalgaya taşındı.</value></data>
+  <data name="WaveException.Saved.RemoveOrder" xml:space="preserve"><value>Sipariş dalgadan çıkarıldı.</value></data>
+  <data name="WaveException.Status.Ignored" xml:space="preserve"><value>Yok sayıldı</value></data>
+  <data name="WaveException.Status.Open" xml:space="preserve"><value>Açık</value></data>
+  <data name="WaveException.Status.Resolved" xml:space="preserve"><value>Çözüldü</value></data>
+  <data name="WaveExceptionsTitle" xml:space="preserve"><value>Dalga İstisna Kuyruğu</value></data>
+</root>

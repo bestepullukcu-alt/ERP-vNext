@@ -28,7 +28,8 @@ public sealed class WavePlanningL10nAndHelpTests
     [
         ("Waves", "WavesIndex"),
         ("Waves", "WavesDetails"),
-        ("WavePlanner", "WavePlannerIndex")
+        ("WavePlanner", "WavePlannerIndex"),
+        ("WaveExceptions", "WaveExceptionsIndex")
     ];
 
     public static TheoryData<string, string> Families
@@ -48,6 +49,13 @@ public sealed class WavePlanningL10nAndHelpTests
         ["Wave.Type."] = [.. WaveProxy.WaveTypes],
         ["Wave.LimitWarning."] = ["MaxOrders", "MaxLines"],
         ["Planner.Ineligible."] = ["AllocationPending"],
+        ["WaveException.Status."] = [.. WaveProxy.ExceptionStatuses],
+        ["WaveException.Kind."] = [.. WaveProxy.ExceptionKinds],
+        ["WaveException.Meaning."] = [.. WaveProxy.ExceptionKinds],
+        ["WaveException.Action."] = [.. WaveProxy.ExceptionActions],
+        ["WaveException.ActionHint."] = [.. WaveProxy.ExceptionActions],
+        ["WaveException.Saved."] = [.. WaveProxy.ExceptionActions],
+        ["WaveException.Resolution."] = [.. WaveProxy.ExceptionActions, "SystemCleared"],
         ["Wave.OrderState."] = ["Planned", "Issued", "Withdrawn", "Excluded", "Removed", "OrderCancelled"],
         ["Wave.TaskStatus."] = ["Open", "InProgress", "Completed", "Cancelled"],
         ["Wave.Event."] =
@@ -90,6 +98,8 @@ public sealed class WavePlanningL10nAndHelpTests
             "WavePlannerIndex" => Directory.GetFiles(Path.Combine(views, "WavePlanner"), "*.cshtml")
                 .Append(Path.Combine(js, "WavePlanner", "index.js")).Append(Path.Combine(js, "WavePlanner", "planner.js"))
                 .Append(Path.Combine(Web, "Controllers", "WavePlannerController.cs")),
+            "WaveExceptionsIndex" => Directory.GetFiles(Path.Combine(views, "WaveExceptions"), "*.cshtml")
+                .Append(Path.Combine(js, "WaveExceptions", "index.js")).Append(Path.Combine(Web, "Controllers", "WaveExceptionsController.cs")),
             _ => throw new ArgumentOutOfRangeException(nameof(marker), marker, "unknown family")
         };
     }

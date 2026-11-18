@@ -34,6 +34,7 @@ public sealed class WavePlanningScreensTests(WebApplicationFactory<Program> fact
     private const string Dashboard = "/Views/Warehouse/Waves/Index.cshtml";
     private const string Detail = "/Views/Warehouse/Waves/Details.cshtml";
     private const string Planner = "/Views/Warehouse/WavePlanner/Index.cshtml";
+    private const string Queue = "/Views/Warehouse/WaveExceptions/Index.cshtml";
     private const string WaveId = "b1111111-0000-0000-0000-000000000001";
     private static readonly string Web = TraceViewRenderer.WebRoot;
 
@@ -50,7 +51,8 @@ public sealed class WavePlanningScreensTests(WebApplicationFactory<Program> fact
     {
         { Dashboard, WavePermissionKeys.Read, WavePermissionKeys.ExceptionsRead },
         { Detail, WavePermissionKeys.Read, WavePermissionKeys.ExceptionsRead },
-        { Planner, WavePermissionKeys.Read, WavePermissionKeys.ExceptionsRead }
+        { Planner, WavePermissionKeys.Read, WavePermissionKeys.ExceptionsRead },
+        { Queue, WavePermissionKeys.ExceptionsRead, WavePermissionKeys.Read }
     };
 
     /// <summary>S-42: draw the page for a reader without its key → red.</summary>
@@ -169,6 +171,46 @@ public sealed class WavePlanningScreensTests(WebApplicationFactory<Program> fact
         // X-7: the link to MOD-0178's Toplama Görevleri — filtered by this wave — only for a reader of that page
         var picker = await RenderAsync(Detail, "en", false, WavePermissionKeys.Read, WarehousePermissionKeys.PickTasksRead);
         Assert.Contains($"href=\"/Warehouse/PickTasks?waveId={WaveId}\"", picker, StringComparison.Ordinal);
+    }
+
+    /// <summary>The queue: a server list for its reader; the ACTION form (3 fields, no creation) only for the resolver; the links only behind their keys.</summary>
+    [Fact]
+    public async Task The_exception_queue_draws_the_list_for_a_reader_and_the_action_form_only_for_the_resolver()
+    {
+        var reader = await RenderAsync(Queue, "tr", false, WavePermissionKeys.ExceptionsRead);
+        Assert.Contains("dt-waveexceptions", reader, StringComparison.Ordinal);
+        Assert.Contains("data-dt-data-mode=\"server\"", reader, StringComparison.Ordinal);
+        Assert.Contains("data-dt-standard=\"v2\"", reader, StringComparison.Ordinal);
+        var filter = Between(reader, "id=\"filterForm\"", "</form>");
+        Assert.Equal(["filterWarehouse", "filterStatus", "filterKind"], Regex.Matches(filter, "<select[^>]*\\sid=\"(filter\\w+)\"").Select(m => m.Groups[1].Value));
+        Assert.Equal(WaveProxy.ExceptionKinds, Regex.Matches(Between(filter, "id=\"filterKind\"", "</select>"), "<option value=\"(\\w+)\"").Select(m => m.Groups[1].Value));
+        Assert.Equal(WaveProxy.ExceptionStatuses, Regex.Matches(Between(filter, "id=\"filterStatus\"", "</select>"), "<option value=\"(\\w+)\"").Select(m => m.Groups[1].Value));
+        Assert.Contains("Stok yok", filter, StringComparison.Ordinal);                               // the kinds in the reader's language
+        foreach (var marker in new[] { "offcanvasCreateEdit", "formWaveException", "btnApplyWaveException", "oc-btn-resolve", "oc-link-wave", "oc-link-task", "oc-link-stock", "bulkActionBar",
+                     "dt-checkboxes" })
+            Assert.False(reader.Contains(marker, StringComparison.Ordinal), $"a queue reader gets {marker}");
+
+        var resolver = await RenderAsync(Queue, "en", false, WavePermissionKeys.ExceptionsRead, WavePermissionKeys.ExceptionsResolve);
+        foreach (var marker in new[] { "formWaveException", "oc-btn-resolve" }) Assert.Contains(marker, resolver, StringComparison.Ordinal);
+        var form = Between(resolver, "id=\"formWaveException\"", "</form>");
+        // the action form: the three actions (one radio group), the optional target, the reason — nothing that creates an exception
+        Assert.Equal(WaveProxy.ExceptionActions, Regex.Matches(form, "<input class=\"form-check-input\" type=\"radio\" name=\"wxAction\"[^>]*value=\"(\\w+)\"").Select(m => m.Groups[1].Value));
+        Assert.Equal(["wxTarget", "wxReason"], Regex.Matches(form, "<(?:select|textarea)[^>]*\\sid=\"(wx\\w+)\"").Select(m => m.Groups[1].Value));
+        Assert.Contains("minlength=\"10\" maxlength=\"500\"", form, StringComparison.Ordinal);
+        Assert.Matches("<button[^>]*data-dt-primary=\"chord\"[^>]*id=\"btnApplyWaveException\"", resolver);       // BL-586: a consequential act needs the chord
+        Assert.DoesNotContain("kind", Regex.Replace(form, "wx\\w+", string.Empty), StringComparison.OrdinalIgnoreCase);    // no field chooses a kind: nothing is created here
+
+        // each link only for the reader of the page it opens
+        var linked = await RenderAsync(Queue, "en", false, WavePermissionKeys.ExceptionsRead, WavePermissionKeys.Read, WarehousePermissionKeys.PickTasksRead,
+            Diten.Web.Models.Inventory.InventoryPermissionKeys.Read);
+        foreach (var marker in new[] { "id=\"oc-link-wave\"", "id=\"oc-link-task\"", "id=\"oc-link-stock\"" }) Assert.Contains(marker, linked, StringComparison.Ordinal);
+        Assert.Contains("href=\"/StockMovements\"", linked, StringComparison.Ordinal);                 // stock is corrected on its own screen, never here
+
+        var script = File.ReadAllText(Path.Combine(Web, "wwwroot", "assets", "js", "Warehouse", "WaveExceptions", "index.js"));
+        foreach (var kind in WaveProxy.ExceptionKinds) Assert.Matches($@"{kind}: \['\w+', 'bx-[\w-]+'\]", script);     // AC-47: every kind has an icon … and its word
+        Assert.Contains("W(`WaveException.Kind.${kind}`)", script, StringComparison.Ordinal);
+        Assert.Contains("data ? `<span class=\"font-monospace\">${esc(data)}</span>` : '—'", script, StringComparison.Ordinal);   // CutoffMissed: no order — "—"
+        Assert.DoesNotContain("window.confirm", script, StringComparison.Ordinal);
     }
 
     /// <summary>The planner is a board, not a DataTable (Q-19): two columns, an aria-live result line, and the write controls only for update.</summary>

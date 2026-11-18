@@ -1,0 +1,74 @@
+@using Diten.Web.Views.Warehouse.WaveExceptions
+@using Diten.Web.Models.Warehouse
+@using Diten.Web.Models.Inventory
+@using Microsoft.AspNetCore.Mvc.Localization
+@inject IHtmlLocalizer<WaveExceptionsIndex> Localizer
+@inject IHtmlLocalizer<Diten.Web.SharedResource> SharedLocalizer
+@inject Diten.Web.Services.IPermissionSnapshot Perms
+@*
+    QuickView: the exception — its wave, order, line and task, when it was found, how it ended — with the links the reader's keys open: the wave's
+    detail page (warehouse.waves.read), "Görevi aç (MOD-0178)" (warehouse.pick-tasks.read) and the stock movements (inventory.stock.read — stock is
+    never corrected on this screen, pack §8.10). "İşlem yap" opens the action form — only for warehouse.waves.exceptions.resolve.
+*@
+<div class="offcanvas offcanvas-end backbone-preview-offcanvas" tabindex="-1" id="offcanvasDetailsPreview" aria-labelledby="offcanvasDetailsPreviewLabel">
+    <div class="offcanvas-header p-4">
+        <div class="d-flex align-items-center min-w-0">
+            <div class="backbone-preview-avatar d-flex align-items-center justify-content-center me-3 flex-shrink-0">
+                <i class="bx bx-bell fs-4"></i>
+            </div>
+            <div class="min-w-0">
+                <h5 id="offcanvasDetailsPreviewLabel" class="offcanvas-title mb-0 text-truncate">-</h5>
+                <small id="oc-subtitle" class="text-muted d-block text-truncate">-</small>
+            </div>
+        </div>
+        <button type="button" class="btn-close text-reset wh-touch" data-bs-dismiss="offcanvas" aria-label="@SharedLocalizer["Cancel"]"></button>
+    </div>
+
+    <div class="offcanvas-body flex-grow-1 p-4 border-top">
+        <div class="d-flex flex-column gap-4">
+            <div id="oc-error" class="alert alert-danger d-none mb-0" role="alert"></div>
+            <p class="mb-0" id="oc-meaning"></p>
+            <section class="card backbone-preview-section p-4">
+                <dl class="row g-3 mb-0">
+                    <dt class="col-5 text-muted fw-normal">@Localizer["ColWave"]</dt><dd class="col-7 mb-0 font-monospace" id="oc-wave">-</dd>
+                    <dt class="col-5 text-muted fw-normal">@Localizer["ColOrder"]</dt><dd class="col-7 mb-0 font-monospace" id="oc-order">-</dd>
+                    <dt class="col-5 text-muted fw-normal">@Localizer["ColLine"]</dt><dd class="col-7 mb-0" id="oc-line">-</dd>
+                    <dt class="col-5 text-muted fw-normal">@Localizer["FieldTask"]</dt><dd class="col-7 mb-0 font-monospace" id="oc-task">-</dd>
+                    <dt class="col-5 text-muted fw-normal">@Localizer["ColDetected"]</dt><dd class="col-7 mb-0" id="oc-detected">-</dd>
+                </dl>
+            </section>
+            <section class="card backbone-preview-section p-4 d-none" id="oc-resolution-block">
+                <h6 class="mb-3">@Localizer["Resolution"]</h6>
+                <dl class="row g-3 mb-0">
+                    <dt class="col-5 text-muted fw-normal">@Localizer["ResolutionAction"]</dt><dd class="col-7 mb-0" id="oc-res-action">-</dd>
+                    <dt class="col-5 text-muted fw-normal">@Localizer["ColResolvedBy"]</dt><dd class="col-7 mb-0" id="oc-res-by">-</dd>
+                    <dt class="col-5 text-muted fw-normal">@Localizer["ResolutionAt"]</dt><dd class="col-7 mb-0" id="oc-res-at">-</dd>
+                    <dt class="col-5 text-muted fw-normal">@Localizer["FieldReason"]</dt><dd class="col-7 mb-0 text-break" id="oc-res-reason">-</dd>
+                </dl>
+            </section>
+            <div class="d-flex flex-column gap-2" id="oc-links">
+                @if (Perms.Has(WavePermissionKeys.Read))
+                {
+                    <a id="oc-link-wave" class="btn btn-label-secondary d-none" href="#"><i class="bx bx-water me-1" aria-hidden="true"></i>@Localizer["WaveException.Link.Wave"]</a>
+                }
+                @if (Perms.Has(WarehousePermissionKeys.PickTasksRead))
+                {
+                    <a id="oc-link-task" class="btn btn-label-secondary d-none" href="#"><i class="bx bx-task me-1" aria-hidden="true"></i>@Localizer["WaveException.Link.Task"]</a>
+                }
+                @if (Perms.Has(InventoryPermissionKeys.Read))
+                {
+                    @* Stock is corrected on its own screen (MOD-0173) — never here. *@
+                    <a id="oc-link-stock" class="btn btn-label-secondary d-none" href="/StockMovements"><i class="bx bx-transfer me-1" aria-hidden="true"></i>@Localizer["WaveException.Link.Stock"]</a>
+                }
+            </div>
+        </div>
+    </div>
+
+    <div class="offcanvas-footer backbone-offcanvas-actions border-top p-4 d-flex flex-wrap justify-content-between gap-2 bg-white">
+        <button type="button" class="btn btn-label-secondary" data-bs-dismiss="offcanvas">@SharedLocalizer["Cancel"]</button>
+        @if (Perms.Has(WavePermissionKeys.ExceptionsResolve))
+        {
+            <button type="button" id="oc-btn-resolve" class="btn btn-primary d-none" data-bs-dismiss="offcanvas">@Localizer["WaveException.Action.Resolve"]</button>
+        }
+    </div>
+</div>

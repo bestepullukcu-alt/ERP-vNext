@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, ...</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, ...</value></resheader>
+  <data name="Actions" xml:space="preserve"><value>Opérations</value></data>
+  <data name="ActorSystem" xml:space="preserve"><value>Système</value></data>
+  <data name="ColDetected" xml:space="preserve"><value>Détectée le</value></data>
+  <data name="ColKind" xml:space="preserve"><value>Catégorie</value></data>
+  <data name="ColLine" xml:space="preserve"><value>Ligne</value></data>
+  <data name="ColOrder" xml:space="preserve"><value>Commande</value></data>
+  <data name="ColResolvedBy" xml:space="preserve"><value>Résolue par</value></data>
+  <data name="ColStatus" xml:space="preserve"><value>Statut</value></data>
+  <data name="ColWave" xml:space="preserve"><value>N° de vague</value></data>
+  <data name="CompanyLabel" xml:space="preserve"><value>Société</value></data>
+  <data name="CompanyPlaceholder" xml:space="preserve"><value>Sélectionnez une société</value></data>
+  <data name="CompanySelectHint" xml:space="preserve"><value>Sélectionnez la société dont vous gérez l'entrepôt.</value></data>
+  <data name="CompanyUnavailable" xml:space="preserve"><value>La liste des sociétés n'a pas pu être lue.</value></data>
+  <data name="Cutoff.YourTime" xml:space="preserve"><value>Votre heure : {0}</value></data>
+  <data name="EmptyList" xml:space="preserve"><value>Aucune exception ouverte.</value></data>
+  <data name="FieldAction" xml:space="preserve"><value>Décision</value></data>
+  <data name="FieldReason" xml:space="preserve"><value>Motif</value></data>
+  <data name="FieldTarget" xml:space="preserve"><value>Vague cible</value></data>
+  <data name="FieldTask" xml:space="preserve"><value>Tâche de prélèvement</value></data>
+  <data name="FilterKind" xml:space="preserve"><value>Type d'exception</value></data>
+  <data name="FilterWarehouse" xml:space="preserve"><value>Entrepôt</value></data>
+  <data name="Loading" xml:space="preserve"><value>Chargement…</value></data>
+  <data name="MovedTo" xml:space="preserve"><value>La commande a été déplacée vers {0}.</value></data>
+  <data name="NameUnknown" xml:space="preserve"><value>Nom illisible</value></data>
+  <data name="NoActions" xml:space="preserve"><value>Cette exception est close ; il ne reste aucune action à entreprendre.</value></data>
+  <data name="NoResults" xml:space="preserve"><value>Aucun résultat</value></data>
+  <data name="PageDescription" xml:space="preserve"><value>Ce qui s'est mal passé pendant le prélèvement d'une vague : décidez pour chaque exception — retirer la commande, la déplacer vers la vague suivante ou l'ignorer.</value></data>
+  <data name="PercentValue" xml:space="preserve"><value>{0} %</value></data>
+  <data name="QuickView" xml:space="preserve"><value>Aperçu rapide</value></data>
+  <data name="ReasonHint" xml:space="preserve"><value>10 à 500 caractères. Le motif est conservé dans l'historique de la vague.</value></data>
+  <data name="Resolution" xml:space="preserve"><value>Issue</value></data>
+  <data name="ResolutionAction" xml:space="preserve"><value>Décision prise</value></data>
+  <data name="ResolutionAt" xml:space="preserve"><value>Résolue le</value></data>
+  <data name="Searching" xml:space="preserve"><value>Recherche…</value></data>
+  <data name="SelectWarehouse" xml:space="preserve"><value>Sélectionnez un entrepôt pour voir ses vagues.</value></data>
+  <data name="SubjectOrder" xml:space="preserve"><value>Vague {0}, commande {1}</value></data>
+  <data name="SubjectWave" xml:space="preserve"><value>Vague {0}</value></data>
+  <data name="TargetDefault" xml:space="preserve"><value>La vague en brouillon à l'heure limite la plus proche</value></data>
+  <data name="TargetHint" xml:space="preserve"><value>Facultatif. Sans choix, la commande rejoint la vague en brouillon du même entrepôt dont l'heure limite est la plus proche.</value></data>
+  <data name="TargetOption" xml:space="preserve"><value>{0} · heure limite {1}</value></data>
+  <data name="TargetUnavailable" xml:space="preserve"><value>La liste des vagues en brouillon n'a pas pu être lue ; la commande ira vers celle dont l'heure limite est la plus proche.</value></data>
+  <data name="ValidationAction" xml:space="preserve"><value>Choisissez une action.</value></data>
+  <data name="Wave.Error.COMPANY_NOT_SELECTED" xml:space="preserve"><value>Sélectionnez d'abord une société.</value></data>
+  <data name="Wave.Error.CROSS_LE_FORBIDDEN" xml:space="preserve"><value>Cet enregistrement appartient à une autre société.</value></data>
+  <data name="Wave.Error.Conflict" xml:space="preserve"><value>L'enregistrement a changé, actualisez.</value></data>
+  <data name="Wave.Error.Generic" xml:space="preserve"><value>Une erreur s'est produite. Réessayez.</value></data>
+  <data name="Wave.Error.IDEMPOTENCY_KEY_REUSED" xml:space="preserve"><value>Cette demande a déjà été envoyée avec un autre contenu. Actualisez et réessayez.</value></data>
+  <data name="Wave.Error.INVALID_REQUEST" xml:space="preserve"><value>La demande n'est pas valide. Vérifiez les champs et réessayez.</value></data>
+  <data name="Wave.Error.Invalid" xml:space="preserve"><value>La demande n'a pas pu être acceptée. Vérifiez les valeurs.</value></data>
+  <data name="Wave.Error.LEGAL_ENTITY_MASTER_UNAVAILABLE" xml:space="preserve"><value>La fiche de la société n'a pas pu être lue. Réessayez.</value></data>
+  <data name="Wave.Error.NoPermission" xml:space="preserve"><value>Vous n'avez pas accès à cette action. Demandez l'autorisation à votre administrateur.</value></data>
+  <data name="Wave.Error.NotFound" xml:space="preserve"><value>L'enregistrement est introuvable.</value></data>
+  <data name="Wave.Error.ServiceUnavailable" xml:space="preserve"><value>Le service de stock est injoignable.</value></data>
+  <data name="Wave.Error.SessionExpired" xml:space="preserve"><value>Votre session a expiré. Reconnectez-vous.</value></data>
+  <data name="Wave.Error.UNKNOWN_LOCATION" xml:space="preserve"><value>L'entrepôt est introuvable ou inactif.</value></data>
+  <data name="Wave.Error.VALIDATION_ERROR" xml:space="preserve"><value>Certaines valeurs manquent ou ne sont pas valides.</value></data>
+  <data name="Wave.Error.WAVE_COMPANY_CODE_INVALID" xml:space="preserve"><value>Le code de la société n'est pas valide pour les numéros d'enregistrement.</value></data>
+  <data name="Wave.Error.WAVE_CONFLICT" xml:space="preserve"><value>L'enregistrement a changé, actualisez.</value></data>
+  <data name="Wave.Error.WAVE_CUTOFF_INVALID" xml:space="preserve"><value>L'heure limite n'est pas valide : elle est passée ou n'existe pas à l'heure de l'entrepôt.</value></data>
+  <data name="Wave.Error.WAVE_EMPTY" xml:space="preserve"><value>Une vague sans commande ne peut pas être libérée.</value></data>
+  <data name="Wave.Error.WAVE_EXCEPTION_NOT_FOUND" xml:space="preserve"><value>L'exception est introuvable.</value></data>
+  <data name="Wave.Error.WAVE_INVALID_STATE" xml:space="preserve"><value>Cette action n'est pas permise dans l'état actuel de la vague.</value></data>
+  <data name="Wave.Error.WAVE_INVENTORY_UNAVAILABLE" xml:space="preserve"><value>Le service de stock est injoignable.</value></data>
+  <data name="Wave.Error.WAVE_LIMIT_CONFIRMATION_REQUIRED" xml:space="preserve"><value>La vague dépasse ses limites ; confirmez pour la libérer malgré tout.</value></data>
+  <data name="Wave.Error.WAVE_NOTHING_ISSUED" xml:space="preserve"><value>Aucune tâche de prélèvement n'a pu être ouverte ; la vague est de nouveau un brouillon.</value></data>
+  <data name="Wave.Error.WAVE_NOT_FOUND" xml:space="preserve"><value>La vague est introuvable.</value></data>
+  <data name="Wave.Error.WAVE_ORDERS_INELIGIBLE" xml:space="preserve"><value>Certaines commandes de la vague ne sont plus admissibles ; retirez-les puis libérez à nouveau.</value></data>
+  <data name="Wave.Error.WAVE_ORDER_IN_OTHER_WAVE" xml:space="preserve"><value>La commande est déjà dans une autre vague.</value></data>
+  <data name="Wave.Error.WAVE_ORDER_NOT_ELIGIBLE" xml:space="preserve"><value>Une ou plusieurs commandes ne peuvent pas être ajoutées à une vague.</value></data>
+  <data name="Wave.Error.WAVE_ORDER_STARTED" xml:space="preserve"><value>Le prélèvement de cette commande a commencé ; elle ne peut être ni retirée ni déplacée.</value></data>
+  <data name="Wave.Error.WAVE_REASON_REQUIRED" xml:space="preserve"><value>Saisissez un motif de 10 à 500 caractères.</value></data>
+  <data name="Wave.Error.WAVE_RECORD_CODE_UNAVAILABLE" xml:space="preserve"><value>Aucun numéro de vague n'a pu être attribué ; rien n'a été créé. Réessayez.</value></data>
+  <data name="Wave.Error.WAVE_RELEASE_IN_PROGRESS" xml:space="preserve"><value>La vague est en cours de libération ; attendez la fin.</value></data>
+  <data name="Wave.Error.WAVE_RELEASE_OUTCOME_UNKNOWN" xml:space="preserve"><value>Le résultat de la libération n'est pas encore connu ; le système la terminera. Actualisez dans une minute.</value></data>
+  <data name="Wave.Error.WAVE_RESPONSIBLE_DIRECTORY_UNAVAILABLE" xml:space="preserve"><value>L'annuaire des utilisateurs n'a pas répondu ; rien n'a été enregistré.</value></data>
+  <data name="Wave.Error.WAVE_RESPONSIBLE_INVALID" xml:space="preserve"><value>Le responsable n'est pas un utilisateur actif de cette société.</value></data>
+  <data name="Wave.Error.WAVE_SETTINGS_REQUIRED" xml:space="preserve"><value>La gestion par vagues n'est pas activée pour cet entrepôt, ou son fuseau horaire manque.</value></data>
+  <data name="Wave.Error.WAVE_TARGET_INVALID" xml:space="preserve"><value>Il n'y a aucune vague en brouillon où déplacer la commande. Créez d'abord une vague.</value></data>
+  <data name="Wave.Error.WAVE_TOO_LARGE" xml:space="preserve"><value>La vague dépasserait la limite technique (500 commandes / 2 000 tâches).</value></data>
+  <data name="Wave.Error.WAVE_WAREHOUSE_IMMUTABLE" xml:space="preserve"><value>L'entrepôt d'une vague ne peut pas être modifié.</value></data>
+  <data name="Wave.LimitWarning.MaxLines" xml:space="preserve"><value>La vague contient {0} lignes ; sa limite est {1}.</value></data>
+  <data name="Wave.LimitWarning.MaxOrders" xml:space="preserve"><value>La vague contient {0} commandes ; sa limite est {1}.</value></data>
+  <data name="Wave.Risk.AtRisk" xml:space="preserve"><value>À risque</value></data>
+  <data name="Wave.Status.Cancelled" xml:space="preserve"><value>Annulée</value></data>
+  <data name="Wave.Status.Completed" xml:space="preserve"><value>Terminée</value></data>
+  <data name="Wave.Status.Draft" xml:space="preserve"><value>Brouillon</value></data>
+  <data name="Wave.Status.PartiallyCompleted" xml:space="preserve"><value>Partiellement terminée</value></data>
+  <data name="Wave.Status.Picking" xml:space="preserve"><value>Prélèvement en cours</value></data>
+  <data name="Wave.Status.Released" xml:space="preserve"><value>Libérée</value></data>
+  <data name="Wave.Status.Releasing" xml:space="preserve"><value>Libération en cours</value></data>
+  <data name="Wave.Type.Cargo" xml:space="preserve"><value>Transporteur</value></data>
+  <data name="Wave.Type.Customer" xml:space="preserve"><value>Client</value></data>
+  <data name="Wave.Type.Manual" xml:space="preserve"><value>Manuelle</value></data>
+  <data name="Wave.Type.Region" xml:space="preserve"><value>Région</value></data>
+  <data name="WaveException.Action.Apply" xml:space="preserve"><value>Appliquer</value></data>
+  <data name="WaveException.Action.Ignore" xml:space="preserve"><value>Ignorer</value></data>
+  <data name="WaveException.Action.MoveToNextWave" xml:space="preserve"><value>Déplacer vers la Vague Suivante</value></data>
+  <data name="WaveException.Action.RemoveOrder" xml:space="preserve"><value>Retirer la Commande de la Vague</value></data>
+  <data name="WaveException.Action.Resolve" xml:space="preserve"><value>Traiter</value></data>
+  <data name="WaveException.ActionHint.Ignore" xml:space="preserve"><value>L'exception est close comme ignorée ; la vague et la commande restent telles quelles.</value></data>
+  <data name="WaveException.ActionHint.MoveToNextWave" xml:space="preserve"><value>La commande quitte cette vague et est ajoutée à une vague en brouillon du même entrepôt.</value></data>
+  <data name="WaveException.ActionHint.RemoveOrder" xml:space="preserve"><value>La commande quitte la vague et ses tâches de prélèvement ouvertes sont annulées ; elle redevient admissible. Impossible une fois le prélèvement commencé.</value></data>
+  <data name="WaveException.Kind.CutoffMissed" xml:space="preserve"><value>Heure limite dépassée</value></data>
+  <data name="WaveException.Kind.LotUnderRecall" xml:space="preserve"><value>Lot en rappel</value></data>
+  <data name="WaveException.Kind.OrderCancelledInWave" xml:space="preserve"><value>Commande annulée dans la vague</value></data>
+  <data name="WaveException.Kind.OrderNotIssuable" xml:space="preserve"><value>Commande non libérable</value></data>
+  <data name="WaveException.Kind.ShortPick" xml:space="preserve"><value>Prélèvement incomplet</value></data>
+  <data name="WaveException.Kind.StockMissing" xml:space="preserve"><value>Stock manquant</value></data>
+  <data name="WaveException.Kind.TaskWaitingLong" xml:space="preserve"><value>Tâche en attente depuis trop longtemps</value></data>
+  <data name="WaveException.Link.Stock" xml:space="preserve"><value>Mouvements de Stock (corrigez le stock là-bas)</value></data>
+  <data name="WaveException.Link.Task" xml:space="preserve"><value>Ouvrir la Tâche (Tâches de Prélèvement)</value></data>
+  <data name="WaveException.Link.Wave" xml:space="preserve"><value>Ouvrir la Vague</value></data>
+  <data name="WaveException.Meaning.CutoffMissed" xml:space="preserve"><value>L'heure limite de la vague est dépassée et la vague n'est pas terminée. Rien n'est clôturé automatiquement.</value></data>
+  <data name="WaveException.Meaning.LotUnderRecall" xml:space="preserve"><value>Une confirmation de prélèvement a été refusée : le lot est en rappel. Rien n'est retiré automatiquement.</value></data>
+  <data name="WaveException.Meaning.OrderCancelledInWave" xml:space="preserve"><value>La commande a été annulée côté expédition alors qu'elle était dans la vague ; ses tâches sont déjà closes.</value></data>
+  <data name="WaveException.Meaning.OrderNotIssuable" xml:space="preserve"><value>À la libération de la vague, aucune tâche de prélèvement n'a pu être ouverte pour cette commande.</value></data>
+  <data name="WaveException.Meaning.ShortPick" xml:space="preserve"><value>Une tâche de prélèvement a été clôturée avec moins que prévu.</value></data>
+  <data name="WaveException.Meaning.StockMissing" xml:space="preserve"><value>Une confirmation de prélèvement a été refusée : l'emplacement ne contient pas assez de stock.</value></data>
+  <data name="WaveException.Meaning.TaskWaitingLong" xml:space="preserve"><value>Une tâche de prélèvement est ouverte et intacte depuis trop longtemps. Elle se clôt d'elle-même dès que la tâche démarre.</value></data>
+  <data name="WaveException.Resolution.Ignore" xml:space="preserve"><value>Ignorée</value></data>
+  <data name="WaveException.Resolution.MoveToNextWave" xml:space="preserve"><value>Commande déplacée vers une autre vague</value></data>
+  <data name="WaveException.Resolution.RemoveOrder" xml:space="preserve"><value>Commande retirée de la vague</value></data>
+  <data name="WaveException.Resolution.SystemCleared" xml:space="preserve"><value>Levée par le système</value></data>
+  <data name="WaveException.Saved.Ignore" xml:space="preserve"><value>L'exception a été ignorée.</value></data>
+  <data name="WaveException.Saved.MoveToNextWave" xml:space="preserve"><value>La commande a été déplacée vers la vague suivante.</value></data>
+  <data name="WaveException.Saved.RemoveOrder" xml:space="preserve"><value>La commande a été retirée de la vague.</value></data>
+  <data name="WaveException.Status.Ignored" xml:space="preserve"><value>Ignorée</value></data>
+  <data name="WaveException.Status.Open" xml:space="preserve"><value>Ouverte</value></data>
+  <data name="WaveException.Status.Resolved" xml:space="preserve"><value>Résolue</value></data>
+  <data name="WaveExceptionsTitle" xml:space="preserve"><value>File des Exceptions de Vague</value></data>
+</root>
