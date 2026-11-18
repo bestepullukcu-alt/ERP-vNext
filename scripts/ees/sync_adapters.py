@@ -121,6 +121,15 @@ Rules this script enforces (İ5-A pilot):
   that lies in a managed folder is refused (every target lies in one, so a target is covered) (in lower case, on the one canonical spelling) by
   validate_manifest, the same on the resolved path by validate_outputs, and an input that holds a generated header line
   (a plain copy of a generated file) is refused when it is read.
+- EES rebuild, review round 4: an import is a way in too. A non-.ees source holding '@.ees/cards/core.md', generated to an
+  auto-loaded rule, made every session load the card by reference. Now a target a session loads or calls by itself
+  (.claude/rules/, .agents/rules/, .agents/skills/, AGENTS.md, CLAUDE.md) may not import anything under .ees/ outside code
+  (validate_outputs, on the rendered text), and the instruction files of the budget that sessions load (AGENTS.md,
+  CLAUDE.md) may not either (check_instruction_budget). An import counts when any of its path segments is '.ees' in any
+  letter case, or when it resolves into .ees/ from the repository root or from the importing file's folder (after './',
+  '//', '..' and symbolic links); the import forms are the ones forbidden_imports reads. A prose mention is no import.
+  Known limit: EES text copied by hand into another source, without the generated header line, cannot be told apart by
+  path or import; it is left to human review of the manifest and the sources.
 
 Standard library only. Exit codes: 0 = in sync, 1 = drift, 2 = manifest or source error.
 """
@@ -888,6 +897,34 @@ def forbidden_imports(text: str, names: list[str]) -> list[tuple[int, str]]:
     return hits
 
 
+def loads_by_itself(path: str) -> bool:
+    """Review round 4: a place a session loads or calls by itself (the pilot boundary's set), in lower case."""
+    low = path.lower()
+    return (low.startswith(AUTO_LOADED_PREFIXES) or low.startswith(IMPLICIT_SKILL_PREFIXES)
+            or low.rsplit("/", 1)[-1] in AUTO_LOADED_FILES)
+
+
+def ees_imports(text: str, at: str) -> list[tuple[int, str]]:
+    """Review round 4: (line, '@token') for every import outside code (forbidden_imports' forms) that reaches .ees/ — any
+    path segment '.ees' in any letter case, or a path that resolves into .ees/ from the repository root or from the
+    importing file's folder at (after './', '//', '..' and symbolic links)."""
+    root_real = Path(os.path.realpath(ROOT))
+    hits = []
+    for n, line in outside_code(text):
+        for m in IMPORT.finditer(line):
+            token = m.group(1).split("#", 1)[0].rstrip(".,;:!?)]}>'\"")
+            reached = any(seg.lower() == ".ees" for seg in re.split(r"[/\\]", token))
+            for base in (ROOT, ROOT.joinpath(*at.split("/")) if at else ROOT):
+                real = Path(os.path.realpath(os.path.join(base, os.path.expanduser(token))))
+                try:
+                    reached = reached or is_ees(real.relative_to(root_real).as_posix())
+                except ValueError:
+                    pass
+            if reached:
+                hits.append((n, "@" + m.group(1)))
+    return hits
+
+
 def split_frontmatter(text: str) -> tuple[str | None, str]:
     """Return (frontmatter block without the --- lines, body). Frontmatter must start on line 1."""
     if not text.startswith("---\n"):
@@ -1275,6 +1312,10 @@ def check_instruction_budget(manifest: dict) -> tuple[list[str], list[str]]:
                 problems.append(f"FORBIDDEN {path} matches {pattern!r}")
         for line, token in forbidden_imports(text, spec.get("forbidden_import", [])):
             problems.append(f"FORBIDDEN {path}:{line} imports {token} (only the core block is loaded; see adapters.json)")
+        if loads_by_itself(path):   # review round 4: a hand-written import of an .ees/ file in a file sessions load
+            for line, token in ees_imports(text, posixpath.dirname(path)):
+                problems.append(f"FORBIDDEN {path}:{line} imports {token}, an .ees/ file, into a file every session loads "
+                                "(pilot boundary)")
     core = budget.get("core")
     if core:
         try:
@@ -1549,6 +1590,11 @@ def validate_outputs(manifest: dict, planned: list) -> None:
         if ees and (low.startswith(AUTO_LOADED_PREFIXES) or low.startswith(IMPLICIT_SKILL_PREFIXES)):
             raise ConfigError(f"pilot boundary — {item.get('id')} (.ees/) would be written to {real_rel}, which a session "
                               "loads or calls by itself")
+        if loads_by_itself(real_rel):   # review round 4: whatever the item's origin, no import of an .ees/ file
+            hits = ees_imports(content, posixpath.dirname(real_rel))
+            if hits:
+                raise ConfigError(f"pilot boundary — {path} imports {hits[0][1]} (line {hits[0][0]}), an .ees/ file, and a "
+                                  "session loads or calls it by itself")
         try:
             header = generated_header(content, target.get("format", ""))
         except ConfigError as e:

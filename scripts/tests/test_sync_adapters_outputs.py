@@ -665,5 +665,74 @@ class RealGenerator(unittest.TestCase):
             sa.validate_manifest, sa.input_text = real, real_input
 
 
+    # --- review round 4: an import of an .ees/ file is a way into a place a session loads by itself -------------
+    def importer(self, text: str, path: str = ".claude/rules/imp.md", tool: str = "claude-code") -> None:
+        (self.root / ".antigravity" / "rules" / "imp.md").write_text(text, encoding="utf-8")
+        target = {"tool": tool, "format": "markdown", "path": path}
+        if "/skills/" in path:
+            target["frontmatter"] = {"name": "imp", "description": "d"}
+        self.manifest(lambda d: d["items"].append({"id": "imp", "kind": "skill" if "/skills/" in path else "rule",
+                                                   "source": ".antigravity/rules/imp.md", "targets": [target]}))
+
+    def test_an_ees_import_into_an_auto_loaded_place_is_refused(self):
+        forms = ("@.ees/cards/core.md\n", "Bkz. @.ees/cards/core.md.\n", "@./.ees/cards/core.md\n",
+                 "@.EES/Cards/core.md\n", "@../../.ees/cards/core.md\n", "@.ees//cards/core.md\n",
+                 "@x/../.ees/cards/core.md\n", "@/other/checkout/.ees/cards/core.md\n")   # the last: another worktree
+        for text in forms:
+            for tool, path in (("claude-code", ".claude/rules/imp.md"), ("codex+antigravity", ".agents/skills/imp/SKILL.md")):
+                with self.subTest(text=text, path=path):
+                    self.importer(text, path, tool)
+                    try:
+                        self.refused_in_both_modes("an .ees/ file, and a session loads or calls it by itself")
+                    finally:
+                        self.manifest(lambda d: d["items"].pop())
+
+    def test_an_import_through_a_symbolic_link_into_ees_is_refused(self):
+        if not can_symlink(self.root):
+            self.skipTest("symbolic links are not available here")
+        os.symlink(Path("..") / ".." / ".ees" / "cards", self.root / ".antigravity" / "rules" / "cards-link")
+        self.importer("@../../.antigravity/rules/cards-link/core.md\n")
+        self.refused_in_both_modes("an .ees/ file, and a session loads or calls it by itself")
+
+    def test_an_ees_import_in_code_or_a_prose_mention_is_allowed(self):
+        self.importer("Kart `.ees/cards/core.md` dosyasındadır; .ees/cards/core.md okunur.\n\n"
+                      "```text\n@.ees/cards/core.md\n```\n\nSatır içi kod: `@.ees/cards/core.md`.\n")
+        code, out = self.run_main()
+        self.assertEqual(code, 0, out)
+        code, out = self.run_main("--check")
+        self.assertEqual(code, 0, out)
+
+    def test_an_ees_import_into_a_place_no_session_loads_by_itself_is_allowed(self):
+        self.importer("@.ees/cards/core.md\n", ".claude/agents/imp.md")
+        self.manifest(lambda d: self.item(d, "imp")["targets"][0].update(frontmatter={"name": "imp", "description": "d"}))
+        self.manifest(lambda d: self.item(d, "imp").update(kind="agent"))
+        code, out = self.run_main()
+        self.assertEqual(code, 0, out)
+
+    def test_an_ees_import_in_claude_md_or_agents_md_is_refused(self):
+        for name in ("CLAUDE.md", "AGENTS.md"):
+            with self.subTest(name=name):
+                original = (self.root / name).read_text(encoding="utf-8")
+                self.append(name, "\n@./.ees/cards/core.md\n")
+                lines = (self.root / name).read_text(encoding="utf-8").count("\n")
+                try:
+                    code, out = self.real_check_with_budget({"files": [{"path": name, "max_bytes": 100000}]})
+                    self.assertEqual(code, 1, out)
+                    self.assertIn(f"FORBIDDEN {name}:{lines} imports @./.ees/cards/core.md, an .ees/ file", out)
+                    before = self.snapshot()
+                    code, out = self.run_main()
+                    self.assertEqual(code, 1, out)
+                    self.assertIn("nothing written", out)
+                    self.assertEqual(self.snapshot(), before)
+                finally:
+                    (self.root / name).write_text(original, encoding="utf-8")
+                    sa.check_instruction_budget = lambda manifest: ([], [])
+
+    def test_a_prose_mention_of_ees_in_claude_md_is_allowed(self):
+        self.append("CLAUDE.md", "\nYeni düzenin kartları .ees/cards/ altındadır; `@.ees/cards/core.md` örnektir.\n")
+        code, out = self.real_check_with_budget({"files": [{"path": "CLAUDE.md", "max_bytes": 100000}]})
+        self.assertEqual(code, 0, out)
+
+
 if __name__ == "__main__":
     unittest.main()
