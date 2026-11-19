@@ -917,7 +917,7 @@ this pack's frontmatter/status. Contract:
 (LEGAL-ENTITY-LOOKUP 1.1.0, rev 3). Queue: `mdm`, WP `MDM-0220-DL1`; TRM-14 stays a tracking row in Treasury
 (`treasury-intake`). The contract draft's header still reads `x-queue: treasury-intake TRM-14`; that file is not changed
 by this revision (follow-up, §22.6a Consumer-test follow-ups (owners, not this amendment)). This pack's existing `ready-for-dev` status covers
-the earlier slices only and does **not** approve §22; TRM-14 is not closed until §22 is approved, AC-T1…T10 have **passed** (running a test is not passing
+the earlier slices only and does **not** approve §22; TRM-14 is not closed until §22 is approved, AC-T1…T11 have **passed** (running a test is not passing
 it), the MdmService build is green (AC-T5) and every AC-T4 consumer result is bound to that service owner's evidence
 (§22.6a).
 
@@ -933,8 +933,8 @@ a read-only count script, under the owner decisions of 2026-11-19
 in `mdm_legal_entities` (41 Active, 1 Suspended), none carries the `ApprovalStatus` element; read with the type default
 `Draft` (`LegalEntity.cs:50`) every one would answer `DRAFT` after DL-1, and Platform's `MdmLegalEntityShortCodeReader`
 would refuse record code, unit and position creation for all of them. Changed parts: this heading and paragraph, the
-TRM-14 closure list above (AC-T1…T10), §22.3 (item 2 and the allowed paths), new §22.3.1, §22.4 (AC-T4 read point 14,
-new AC-T6…AC-T10), §22.5 (acceptance list, D82/2 bullet, release order, open decisions), §22.6a (three rows), §22.6 and
+TRM-14 closure list above (AC-T1…T11), §22.3 (item 2 and the allowed paths), new §22.3.1, §22.4 (AC-T4 read point 14,
+new AC-T6…AC-T11), §22.5 (acceptance list, D82/2 bullet, release order, open decisions), §22.6a (three rows), §22.6 and
 `Teslim dilimleri`. AC-T1…AC-T5 keep their numbers and meaning. The pack hash changes, so the 2026-11-09 approval does
 **not** carry over: no §22 code is written until a new CT-APR-02 review and a new CT-APR-01 row bound to this hash
 (Karar 1: "bağımsız incelemeden geçer ve Beste yeniden onaylar"). The D84/4 / D97/5 hold text of §22.5 is not changed by
@@ -979,7 +979,8 @@ Allowed paths (rev 2026-11-19; `(new)` = file created by the WP):
 - `services/Diten.MdmService/src/Diten.MdmService.Application/Features/LegalEntity/Handlers/CommandHandlers/BackfillLegacyLegalEntityApprovalStatusHandler.cs` (new)
 - `services/Diten.MdmService/src/Diten.MdmService.Domain/Repositories/ILegalEntityApprovalStatusBackfillStore.cs` (new)
 - `services/Diten.MdmService/src/Diten.MdmService.Persistence/Repositories/LegalEntityApprovalStatusBackfillStore.cs` (new)
-- `services/Diten.MdmService/src/Diten.MdmService.Persistence/DependencyInjection.cs` (one scoped registration of the store)
+- `services/Diten.MdmService/src/Diten.MdmService.Persistence/DependencyInjection.cs` (one scoped registration of the store;
+  the store also writes the per-tenant completion marker in the new collection `mdm_maintenance_markers`, §22.3.1 B.4)
 - `services/Diten.MdmService/src/Diten.MdmService.Api/Services/LegalEntities/LegalEntityApprovalStatusBackfillRunner.cs` (new)
 - `services/Diten.MdmService/src/Diten.MdmService.Api/Program.cs` (runner registration and the one startup call of §22.3.1 B.1)
 - `services/Diten.MdmService/tests/**` (new test files; existing test files are not changed — AC-T4, AC-T10)
@@ -990,6 +991,39 @@ Nothing else in MdmService (in particular not `Domain/Entities/LegalEntity.cs`, 
 `Persistence/Configurations/LegalEntityOperationalStatusMigration.cs`,
 `Application/Features/ProductLegalEntityScopes/ProductLegalEntityScopeActivationDebt.cs`); not
 `tests/architecture/audit-ledger/**`; no other service (Platform and Auth are outside this scope).
+
+Read-only references (dayanak, rev 2026-11-19 — files §22.3.1 and AC-T6…AC-T11 rely on; **not** changed by the WP; listed
+in full so a review package can carry them):
+
+- `services/Diten.MdmService/src/Diten.MdmService.Domain/Entities/LegalEntity.cs`
+- `services/Diten.MdmService/src/Diten.MdmService.Domain/Entities/EntityBase.cs`
+- `services/Diten.MdmService/src/Diten.MdmService.Domain/Enums/LegalEntityApprovalStatus.cs`
+- `services/Diten.MdmService/src/Diten.MdmService.Domain/Enums/LegalEntityOperationalStatus.cs`
+- `services/Diten.MdmService/src/Diten.MdmService.Persistence/Configurations/MdmDocumentClassMaps.cs`
+- `services/Diten.MdmService/src/Diten.MdmService.Persistence/Configurations/LegalEntityOperationalStatusMigration.cs`
+- `services/Diten.MdmService/src/Diten.MdmService.Persistence/Repositories/RepositoryBase.cs`
+- `services/Diten.MdmService/src/Diten.MdmService.Persistence/Repositories/LegalEntityRepository.cs`
+- `services/Diten.MdmService/src/Diten.MdmService.Api/Configuration/ApiStartupExecutionMode.cs`
+- `services/Diten.MdmService/src/Diten.MdmService.Api/Audit/PlatformAuditForwarder.cs`
+- `services/Diten.MdmService/src/Diten.MdmService.Api/Services/ProductLegalEntityScopes/ProductLegalEntityScopeProofIndexInitializer.cs`
+- `services/Diten.MdmService/src/Diten.MdmService.Application/Behaviors/AuditForwardingBehavior.cs`
+- `services/Diten.MdmService/src/Diten.MdmService.Application/Contracts/Audit/IPlatformAuditForwarder.cs`
+- `services/Diten.MdmService/src/Diten.MdmService.Application/Contracts/Audit/IAuditDetailsProvider.cs`
+- `services/Diten.MdmService/src/Diten.MdmService.Application/Features/ItemMaster/Commands/ApplyItemActivationDecisionCommand.cs`
+- `services/Diten.MdmService/src/Diten.MdmService.Application/Features/LegalEntity/Commands/ActivateLegalEntityCommand.cs`
+- `services/Diten.MdmService/src/Diten.MdmService.Application/Features/LegalEntity/Handlers/CommandHandlers/CreateLegalEntityHandler.cs`
+- `services/Diten.MdmService/src/Diten.MdmService.Application/Features/LegalEntity/Handlers/CommandHandlers/ActivateLegalEntityHandler.cs`
+- `services/Diten.MdmService/src/Diten.MdmService.Application/Features/LegalEntity/Handlers/CommandHandlers/SuspendLegalEntityHandler.cs`
+- `services/Diten.MdmService/src/Diten.MdmService.Application/Features/LegalEntity/Handlers/CommandHandlers/ArchiveLegalEntityHandler.cs`
+- `services/Diten.MdmService/tests/Diten.MdmService.Application.Tests/ApiStartupExecutionModeTests.cs`
+- `services/Diten.MdmService/tests/Diten.MdmService.Application.Tests/MdmTestMongo.cs`
+- `services/Diten.MdmService/tests/Diten.MdmService.Application.Tests/ProductLegalEntityScopeWriteAdmissionContractTests.cs`
+- `services/Diten.MdmService/tests/Diten.MdmService.Api.Tests/MdmHttpHost.cs`
+- `tests/architecture/audit-ledger/Diten.MdmService.md`
+- `services/Diten.Platform/src/Diten.Platform.Infrastructure/Services/Mdm/MdmLegalEntityShortCodeReader.cs`
+- `services/Diten.Platform/src/Diten.Platform.Application/Features/RecordCodes/Handlers/CommandHandlers/AllocateRecordCodeHandler.cs`
+- `scripts/data-load/load_global_products.py`
+- `execution/domains/master-data-management/module-packs/MOD-0220-FU01-legal-entity-short-code-lock.md`
 
 ### 22.3.1 Legacy approval backfill and count script
 
@@ -1044,14 +1078,20 @@ precedent (i) (before serving) with the audit of precedent (iii).
    (`Program.cs:617-619`), only when `apiStartupExecutionMode.RunStartupMaintenance` is true:
    `await app.Services.GetRequiredService<LegalEntityApprovalStatusBackfillRunner>().RunAsync(app.Lifetime.ApplicationStopping)`.
    A replica opens its port only after the backfill finished for every tenant; any exception stops the process (fail
-   closed — that replica never serves). One-shot commands and the Development no-maintenance mode do not run it. It runs
-   on every normal start; after one complete run it finds nothing (idempotent) and it also covers a restored backup.
+   closed — that replica never serves). One-shot commands and the Development no-maintenance mode do not run it. It is
+   called on every normal start, but it writes in a tenant **only until that tenant's completion marker exists** (B.4,
+   B.6): the transfer is one-time per tenant (review F-2), not a rule applied on every start.
 2. **Runner** (`Api/Services/LegalEntities/LegalEntityApprovalStatusBackfillRunner.cs`, singleton): asks the store for the
-   tenants that have legacy rows, then per tenant for the legacy row ids, and per id sends
+   candidate tenants — every tenant with at least one row whose `ApprovalStatus` element is absent, whatever its
+   `OperationalStatus` or `IsDeleted` (so a tenant whose absent-element rows are all never-activated also gets its marker,
+   B.6) — and skips each tenant that already has a marker. A missing or empty `TenantId` among the candidates → throws
+   `LEGAL_ENTITY_APPROVAL_BACKFILL_FAILED` (start stops; the count catches this first, E and §22.5 steps 3–4). For an
+   unmarked tenant it lists the legacy row ids (B.3) and per id sends
    `BackfillLegacyLegalEntityApprovalStatusCommand(LegalEntityId, TenantId)` through `IMediator` in its own scope. Success
    → transferred; `LEGAL_ENTITY_APPROVAL_BACKFILL_NOT_APPLICABLE` → already done (another replica or a concurrent write);
-   any other result → throws `LEGAL_ENTITY_APPROVAL_BACKFILL_FAILED`. One log line per tenant: tenant id, transferred
-   count, not-applicable count (no connection data, no company data).
+   any other result → throws `LEGAL_ENTITY_APPROVAL_BACKFILL_FAILED` and writes no marker. After every listed id is
+   transferred or not applicable, it writes the tenant's marker (B.4). One log line per tenant: tenant id, transferred
+   count, not-applicable count, marker written or already present (no connection data, no company data).
 3. **Legacy row — one rule for runner, store and script:** `IsDeleted == false` AND the `ApprovalStatus` element **does
    not exist** (`$exists: false`; never `Eq(ApprovalStatus, Draft)`, which renders `{ApprovalStatus: 1}` and misses absent
    elements — known Diten trap) AND `OperationalStatus ∈ {4 Active, 5 Suspended, 6 Archived}`. Rows with
@@ -1061,12 +1101,17 @@ precedent (i) (before serving) with the audit of precedent (iii).
    `Persistence/Repositories/LegalEntityApprovalStatusBackfillStore.cs`, scoped): the typed collection
    `IMongoCollection<LegalEntity>` on `mdm_legal_entities` (so Guid, enum and `DateTimeOffset` representations are the
    repository's own, `Persistence/DependencyInjection.cs:38-45`) with an explicit tenant (no `ITenantContext` exists at
-   start-up). Three members: tenants with legacy rows (`Distinct(TenantId, legacy filter)`); legacy ids of one tenant
-   (`TenantId == t` + legacy filter, id projection only); one conditional write
+   start-up). Members on `mdm_legal_entities`: candidate tenants (`Distinct(TenantId, ApprovalStatus $exists: false)`);
+   legacy ids of one tenant (`TenantId == t` + legacy filter, id projection only); one conditional write
    `UpdateOne(TenantId == t AND Id == id AND legacy filter; Set ApprovalStatus = Approved, Set UpdatedAt = now, Inc Version 1)`
    returning whether one document was modified. The server re-evaluates the filter atomically, so two replicas cannot both
    transfer one row. No other element is written (`Code` included — the MOD-0220-FU01 N-10 rule "a writer never writes
-   the code" holds).
+   the code" holds). Members on the **new collection `mdm_maintenance_markers`** (outside the strict Legal Entity document,
+   untyped `BsonDocument`, so no class map and no index is added): marker exists for tenant `t`; insert marker
+   `{ _id: "mdm-0220-dl1-legacy-approval-backfill:" + t (Guid "D" form), Key: "mdm-0220-dl1-legacy-approval-backfill",
+   TenantId: t (binary subtype 4, Standard), CompletedAtUtc, TransferredCount }`. The `_id` is unique by itself; a
+   duplicate-key error means another replica marked the tenant first and counts as marked. The marker is never updated
+   or deleted by the WP.
 5. **Command and handler** (`Application/Features/LegalEntity/Commands/BackfillLegacyLegalEntityApprovalStatusCommand.cs`,
    `Application/Features/LegalEntity/Handlers/CommandHandlers/BackfillLegacyLegalEntityApprovalStatusHandler.cs`):
    `sealed record BackfillLegacyLegalEntityApprovalStatusCommand(Guid LegalEntityId, Guid TenantId) : IRequest<Response<NoContent>>,
@@ -1080,6 +1125,17 @@ precedent (i) (before serving) with the audit of precedent (iii).
    `LEGAL_ENTITY_APPROVAL_BACKFILL_NOT_APPLICABLE` (a replica that lost the race records nothing); other refusals are
    forwarded as failed. No controller action, no HTTP route, no permission, no validator file (system command, no user
    input).
+6. **One-time per tenant and the MOD-0220-FU01 targeted write (review F-2).** MOD-0220-FU01 (approved,
+   `execution/approvals/approvals.tsv:103`) Ö-6 changes Activate / Suspend / Archive to a targeted write of
+   `OperationalStatus`, `UpdatedAt` and `Version + 1` only (`MOD-0220-FU01-legal-entity-short-code-lock.md:117`). After
+   FU01 an activation therefore no longer writes `ApprovalStatus`: a never-activated legacy row (element absent,
+   `OperationalStatus` 1) that is activated later keeps the element absent and matches B.3. A start-up rule applied on
+   every start would then approve it without any approval. The marker prevents that: in a marked tenant no row is
+   written, and such a row reads `DRAFT` — never-activated rows stay `DRAFT` (Karar 2). Before FU01 (today's whole
+   replace, `RepositoryBase.cs:40-52`) the same activation writes `ApprovalStatus = 1` explicitly; the result is the same.
+   The behaviour does not depend on whether FU01 or DL-1 merges first. A crash before the marker leaves the tenant
+   unmarked; the next start finishes it (per-row writes are conditional), then marks it. The count script reports such
+   rows separately (`isaretli_alansiz_etkin`, E).
 
 **C. Audit — one path.** Path b, trace `mdm-merkezi-iletim` (`tests/architecture/audit-ledger/Diten.MdmService.md:12`):
 the command carries the markers, so `AuditTrailStandardTests` classifies it without a ledger change. Record: actor system,
@@ -1112,28 +1168,52 @@ MOD-0021-FU01 mapping (§21.5 item 2). Secondary trace: the runner's per-tenant 
   §21.5 item 3). It is not silently invented: owner decision 2026-11-19. A1b stays `BLOCKED`; any all-writer-fence claim
   must list it.
 
-**E. Count script (read-only)**
+**E. Count script (read-only; format by tower decision 2026-11-19)**
 
 - Path: `scripts/data-load/mdm_legal_entity_approval_backfill_count.py` (beside the MDM Mongo scripts that read
   `MONGO_URI` / `MDM_DB`, `scripts/data-load/load_global_products.py:13-18`); test
   `scripts/tests/test_mdm_legal_entity_approval_backfill_count.py`.
 - Connection: the MDM database the service uses (`Mongo:ConnectionString`, `Mongo:DatabaseName`,
   `Persistence/DependencyInjection.cs:33-36`), given only through the environment variables `MONGO_URI` and `MDM_DB` — both
-  required, no default, never in argv; missing → exit 5. Python 3 + `pymongo`, imported inside `main` (the test runs
-  without it). Optional `--tenant <guid>` (one tenant) and `--json` (same numbers as JSON).
-- Run: `MONGO_URI=… MDM_DB=… python3 scripts/data-load/mdm_legal_entity_approval_backfill_count.py`. Who: local and
-  test — Beste's team; live — Beste (Karar 2 "Sonuç"). When: before release in every environment and again after MDM runs
-  the new version (§22.5 release order).
-- Output, `IsDeleted == false` rows only, one line per tenant: `tenant`; `aktarilacak` — legacy rows by B.3 (before
-  release: what the backfill will transfer; after release: must be 0); `onay_bekleyen_etkin` — `OperationalStatus == 4`
-  and `ApprovalStatus` present and `≠ 3`, the companies Platform will refuse (Suspended / Archived are refused by
-  Platform's active condition anyway); `toplam` — all rows of the tenant. Then one `TOPLAM` line summing each column. The
-  number actually transferred in a release is the runner's log line per tenant plus the audit records; the script proves
-  completion (`aktarilacak = 0`).
-- Prints tenant ids and counts only — never the connection string, host, user, password or company data; on a connection
-  or query error it prints the exception type name only and exits 2. Exit 0 = counted.
-- Writes nothing: on Mongo objects it calls only `count_documents` and `distinct` (no `aggregate`, no `command`, no write,
-  index or drop method); measured by the static test and by `dbHash` before / after on a disposable mongod (AC-T9).
+  required, no default, never in argv. Python 3 + `pymongo`, imported inside `main` (the static test runs without it).
+  The client is opened with `uuidRepresentation="standard"` — the service stores `TenantId` / `Id` as binary subtype 4
+  (`Persistence/DependencyInjection.cs:38-44`); without it a tenant filter matches nothing and gives a false zero.
+- Arguments: exactly one mode — `--dry-run` (before release: what the backfill will do) or `--verify` (after release:
+  the same counts, and `aktarilacak = 0` is required); `--env <label>` (environment name printed in the header, required);
+  `--out <path>` (JSON file, required, must not exist); optional `--tenant <guid>` — parsed as `uuid.UUID` (a malformed
+  value is a usage error) and passed as a UUID, never as a string. There is **no** `--apply`: the script never writes.
+- Header (screen and JSON): environment label, database name (`MDM_DB`), UTC time of the run, mode.
+- Per tenant (`IsDeleted == false` rows only), one table row and one JSON object:
+  - `tenant` — the tenant id. No tenant code: measured, the MDM database holds no tenant collection (no tenant
+    collection in MdmService; Platform keeps `tenants` in its own database, `PlatformCollections.cs:212`, Platform
+    `appsettings.json:20`, MDM `appsettings.json:9`); the script does not connect to Platform.
+  - `toplam` — all non-deleted rows.
+  - `APPROVED`, `DRAFT`, `SUBMITTED`, `REJECTED`, `TANIMSIZ` — rows whose element is present, by value 3 / 1 / 2 / 4 /
+    anything else.
+  - `aktarilacak_ACTIVE`, `aktarilacak_SUSPENDED`, `aktarilacak_ARCHIVED` — legacy rows by B.3 in a tenant **without** a
+    completion marker.
+  - `draft_kalan` — element absent, `OperationalStatus` 1 / 2 / 3 (never activated; reads `DRAFT`).
+  - `isaretli_alansiz_etkin` — element absent, `OperationalStatus` 4 / 5 / 6, tenant **with** a marker (activated after
+    the transfer; reads `DRAFT`; not transferred, B.6).
+  - `gercekten_onay_bekleyen` — `OperationalStatus` 4 Active and read value `DRAFT` or `SUBMITTED` (element 1 / 2, or
+    element absent in a marked tenant). Legacy rows still waiting for the transfer are not counted here.
+  - Then one `TOPLAM` row summing every column, and `bos_kiracili` — rows with the element absent whose `TenantId` is
+    missing, null or the empty Guid (the runner refuses them and the start stops, B.2).
+- List of the `gercekten_onay_bekleyen` companies per tenant: short code (`Code`), legal name, operational status — no
+  internal id, no personal data.
+- Output: the table on screen and the same content in the `--out` JSON file. Never printed or written: the connection
+  string, host, user or password; on a connection or query error the script prints the exception type name only.
+- Exit codes: 0 counted (companies waiting for approval are **not** an error); 2 connection or query error; 3 `--verify`
+  and some `aktarilacak_*` > 0; 4 `bos_kiracili` > 0; 5 usage or environment error (missing variable, two or no modes,
+  malformed `--tenant`, `--out` exists).
+- Writes nothing to the database: on Mongo objects it calls only `count_documents`, `distinct` and `find` with a
+  projection of `Code`, `LegalName`, `OperationalStatus` (no `aggregate`, no `command`, no write, index or drop method);
+  the only file it writes is `--out`. Measured by the static test and by `dbHash` before / after on a disposable mongod
+  (AC-T9).
+- Run (example): `MONGO_URI=… MDM_DB=… python3 scripts/data-load/mdm_legal_entity_approval_backfill_count.py --dry-run
+  --env test --out <path>.json`. Who: local and test — Beste's team; live — Beste (Karar 2 "Sonuç"). When: `--dry-run`
+  before release in every environment, `--verify` after MDM runs the new version (§22.5 release order). The number
+  actually transferred in a release is the runner's log line per tenant plus the audit records (C).
 
 **F. Stop conditions for the worker (WP `MDM-0220-DL1`)**
 
@@ -1145,6 +1225,8 @@ MOD-0021-FU01 mapping (§21.5 item 2). Secondary trace: the runner's per-tenant 
 - `AuditTrailStandardTests` or `ProductLegalEntityScopeWriteAdmissionContractTests` would need a change → stop.
 - AC-T7 cannot seed the database before the shipped host is built → stop; AC-T7 is not weakened to a unit test.
 - `pymongo` or the disposable mongod is missing for AC-T9 (c) → AC-T9 is "koşmadı" and the WP is not accepted.
+- A test that enumerates collections, class maps or start-up writers would need a change because of `mdm_maintenance_markers`
+  or the runner → stop and report.
 
 ### 22.4 Acceptance criteria (defined; not implemented or run)
 
@@ -1185,7 +1267,7 @@ MOD-0021-FU01 mapping (§21.5 item 2). Secondary trace: the runner's per-tenant 
   reads `lookup-validation` and **reacts** to `approvalStatus`: absent → its own pre-check (`:124`); `DRAFT` /
   `SUBMITTED` / `REJECTED` → NotEligible (`:23, 125-131`); `APPROVED` → continues; anything else → unavailable
   (`:133-136`). NotEligible becomes 422 `LEGAL_ENTITY_NOT_ELIGIBLE` in `AllocateRecordCodeHandler`
-  (`services/Diten.Platform/src/Diten.Platform.Application/Features/RecordCodes/Handlers/CommandHandlers/AllocateRecordCodeHandler.cs:41, 53`);
+  (`services/Diten.Platform/src/Diten.Platform.Application/Features/RecordCodes/Handlers/CommandHandlers/AllocateRecordCodeHandler.cs:164-165`);
   record code allocation, including unit and position creation, uses it (owner decision record
   `docs/records/decisions/2026-11/mdm-0220-dl1-platform-reader-owner-decision-01.md`, "Durum"). This behaviour change
   is intended by the contract and is released together with Beste's MOD-0040-FU02 FU-RCS-15 (§22.5 release order). The
@@ -1228,13 +1310,18 @@ red, reverted, and the red result is recorded in the MDM WP evidence.
   | 5 | present 1, `OperationalStatus` 4 | 1 |
   | 6 | present 2 and present 4, `OperationalStatus` 4 (two rows) | unchanged |
   | 7 | absent, `OperationalStatus` 4, `IsDeleted` true | element still absent |
-  | 8 | absent, `OperationalStatus` 4, tenant B | 3 only through tenant B's own call; the command with this row's id and tenant A → 409 `LEGAL_ENTITY_APPROVAL_BACKFILL_NOT_APPLICABLE`, row unchanged |
+  | 8 | absent, `OperationalStatus` 4, tenant B | 3, only through tenant B's own run |
 
-  On a changed row only `ApprovalStatus`, `UpdatedAt` and `Version` (+1) differ; every other element (`Code` included) is
-  equal before and after. A second full run modifies 0 rows. Every changed row reads through `LegalEntityRepository` and
-  the unchanged strict `LegalEntity` type, and `ToLookupDto` gives `APPROVED`. Sabotage: (a) the legacy filter
-  `$exists: false` replaced by `Eq(ApprovalStatus, Draft)` → rows 1–3 keep no element and row 5 becomes 3 → red;
-  (b) `IsDeleted == false` removed → row 7 red; (c) the tenant condition removed from the write → row 8 red.
+  Cross-tenant call (review F-5): on a **fresh** seed, **before** any runner run, the command with row 8's id and tenant A
+  → 409 `LEGAL_ENTITY_APPROVAL_BACKFILL_NOT_APPLICABLE` and row 8 unchanged (still legacy, so a write without the tenant
+  condition would change it). Then the runner runs. On a changed row only `ApprovalStatus`, `UpdatedAt` and `Version` (+1)
+  differ; every other element (`Code` included) is equal before and after. After the run, tenants A and B each have one
+  marker in `mdm_maintenance_markers`; a second full run modifies 0 rows. Every changed row reads through
+  `LegalEntityRepository` and the unchanged strict `LegalEntity` type, and `ToLookupDto` gives `APPROVED`. Sabotage:
+  (a) the legacy filter `$exists: false` replaced by `Eq(ApprovalStatus, Draft)` → rows 1–3 keep no element and row 5
+  becomes 3 → red; (b) `IsDeleted == false` removed → row 7 red; (c) the tenant condition removed from the write → the
+  cross-tenant call changes row 8 → red; (d) the `OperationalStatus` condition removed → row 4 red; (e) the condition
+  narrowed to `{4}` → rows 2–3 red (review F-7).
 - [ ] AC-T7 (zorunlu) — No `DRAFT` window, through the shipped host (`MdmHttpHost`, `Program.cs` as shipped): row 1 of
   AC-T6 seeded before the host is built; the host's first `GET /api/legal-entities/{id}/lookup-validation` answers 200 with
   `approvalStatus = "APPROVED"`, and the row's `/lookup` item carries `APPROVED`. A store failure injected at start → the
@@ -1246,23 +1333,47 @@ red, reverted, and the red result is recorded in the MDM WP evidence.
   forward per transferred row — `RequestType BackfillLegacyLegalEntityApprovalStatusCommand`, `Category MasterData`,
   `Operation Update`, `EntityType LegalEntity`, `SourceModule legal-entity`, `EntityId` = row id, `TenantId` = row tenant,
   `SystemActor true`, outcome succeeded, `BeforeState {approvalStatus: null}`, `AfterState {approvalStatus: "APPROVED"}`,
-  `Metadata {reason: "LEGACY_RECORD_BACKFILL"}`; no forward for a not-applicable call. Two runners started together on the
-  AC-T6 seed: each legacy row transferred once, exactly one forward per row. `AuditTrailStandardTests` passes with
+  `Metadata {reason: "LEGACY_RECORD_BACKFILL"}`. Direct check "no forward on a not-applicable call": the command sent
+  once more for an already transferred row → 409 `LEGAL_ENTITY_APPROVAL_BACKFILL_NOT_APPLICABLE` and zero forwards. Two
+  runners started together on the AC-T6 seed: each legacy row transferred once, exactly one forward per row (information;
+  not a sabotage target, because its outcome depends on timing). `AuditTrailStandardTests` passes with
   `tests/architecture/audit-ledger/Diten.MdmService.md` unchanged. Sabotage: (a) `IAuditSystemActor` removed →
-  `SystemActor false` → red; (b) `ShouldAuditFailure` returns true for the not-applicable code → the two-runner test sees
-  extra forwards → red.
-- [ ] AC-T9 (zorunlu) — Count script read-only and correct: (a) a static test parses the script (AST): on Mongo objects
-  the only calls are `count_documents` and `distinct`; no write, admin or aggregation name appears (`insert`, `update`,
-  `replace`, `delete`, `bulk_write`, `find_one_and_`, `create_index`, `drop`, `rename`, `aggregate`, `command`, `$out`,
-  `$merge`); the connection string is read only from `os.environ`; (b) the script's filters equal §22.3.1 B.3 and E;
-  (c) on a disposable mongod with the AC-T6 seed: tenant A `aktarilacak 3`, `onay_bekleyen_etkin 3`, `toplam 9`; tenant B
-  `1`, `0`, `1`; `TOPLAM 4`, `3`, `10`; after the backfill runs, `aktarilacak 0` for both; the database `dbHash` is equal
-  before and after the script; a connection string carrying a marker password never appears in stdout or stderr, also
-  with an unreachable host (exit 2). Sabotage: one `update_one` call added to the script → (a) red.
+  `SystemActor false` → red; (b) `ShouldAuditFailure` returns true for the not-applicable code → the direct check sees one
+  forward → red (review F-5).
+- [ ] AC-T9 (zorunlu) — Count script read-only and correct (§22.3.1 E): (a) a static test parses the script (AST): on
+  Mongo objects the only calls are `count_documents`, `distinct` and `find` with the `Code` / `LegalName` /
+  `OperationalStatus` projection; no write, admin or aggregation name appears (`insert`, `update`, `replace`, `delete`,
+  `bulk_write`, `find_one_and_`, `create_index`, `drop`, `rename`, `aggregate`, `command`, `$out`, `$merge`); there is no
+  `--apply`; the connection string is read only from `os.environ`; the client is opened with
+  `uuidRepresentation="standard"`; (b) the script's filters equal §22.3.1 B.3 and E; (c) on a disposable mongod with the
+  AC-T6 seed plus one tenant-A row with the element present as 7 and `OperationalStatus` 4, `--dry-run`: tenant A
+  `toplam 10`, `APPROVED 0`, `DRAFT 1`, `SUBMITTED 1`, `REJECTED 1`, `TANIMSIZ 1`, `aktarilacak_ACTIVE 1`,
+  `aktarilacak_SUSPENDED 1`, `aktarilacak_ARCHIVED 1`, `draft_kalan 3`, `isaretli_alansiz_etkin 0`,
+  `gercekten_onay_bekleyen 2` (list: rows 5 and the `SUBMITTED` row of 6 — code, legal name, operational status only);
+  tenant B `toplam 1`, `aktarilacak_ACTIVE 1`, every other column 0; `TOPLAM` is the column sum; `bos_kiracili 0`; exit
+  0; the screen table and the `--out` JSON carry the same numbers and the header (environment label, database name, UTC
+  time, mode). **Known-tenant filter (review F-9):** `--tenant <tenant B id>` gives `toplam 1`, `aktarilacak_ACTIVE 1` —
+  a non-zero number. After the runner has run, `--verify` gives every `aktarilacak_*` 0 and exit 0; after AC-T11's late
+  activation, `isaretli_alansiz_etkin 1` and `gercekten_onay_bekleyen 3`, `--verify` still exit 0. The database `dbHash`
+  is equal before and after every script run. (d) Separate seeds: one absent-element Active row without `TenantId` →
+  `bos_kiracili 1`, exit 4; the AC-T6 seed with `--verify` before the runner → exit 3. (e) A connection string carrying
+  a marker password never appears in stdout, stderr or the JSON file, also with an unreachable host (exit 2). Sabotage:
+  (a) one `update_one` call added to the script → static test red; (b) the `--tenant` value passed as a string instead of
+  a UUID → the known-tenant filter gives 0 → red; (c) `uuidRepresentation` removed → the known-tenant filter gives 0 → red.
 - [ ] AC-T10 (zorunlu) — Scope and rollback: the WP diff touches only the §22.3 allowed paths; `Domain/Entities/LegalEntity.cs`,
   `Persistence/Configurations/MdmDocumentClassMaps.cs` and every existing test file are unchanged (so the pre-DL-1 binary
   reads a backfilled row, §22.3.1 D); the runner's file name does not end in `RecoveryRunner` and
   `ProductLegalEntityScopeWriteAdmissionContractTests` passes unchanged; the MdmService build is green (with AC-T5).
+
+- [ ] AC-T11 (zorunlu) — One-time transfer per tenant (review F-2; §22.3.1 B.4, B.6), real mongod and the real runner:
+  after the runner has run on the AC-T6 seed, one tenant-A row of AC-T6 row 4 (element absent, `OperationalStatus` 1) is
+  activated by a targeted write `$set OperationalStatus = 4` only (the MOD-0220-FU01 Ö-6 shape, written raw in the test,
+  so the result does not depend on whether FU01 has merged); the runner runs again (restart) → the element is still
+  absent, `lookup-validation` for the row answers `approvalStatus = "DRAFT"`, no forward is sent, and tenant A's marker is
+  unchanged. Interrupted run: a failure injected after the first transferred row of tenant A → the start fails and no
+  marker is written for A; the next run transfers the remaining legacy rows and then writes the marker. A tenant whose
+  absent-element rows are all `OperationalStatus` 1 / 2 / 3 also gets a marker on the first run. Sabotage: the runner
+  ignores the marker → the late-activated row becomes 3 → red.
 
 ### 22.5 Delivery
 
@@ -1272,7 +1383,7 @@ red, reverted, and the red result is recorded in the MDM WP evidence.
   "Code lands together with MOD-0126 DL-1 (first Treasury consumer), as a separate commit inside the MdmService allowed
   paths above". The MDM WP's acceptance is measured by the MDM WP: AC-T1, AC-T2, AC-T3, AC-T4 (MDM WP part: the
   consumer read-form test of AC-T3 with its sabotage, and the existing MdmService tests unchanged), AC-T5 and — rev
-  2026-11-19 — AC-T6…AC-T10 (§22.4 Acceptance criteria (defined; not implemented or run)); the WP's allowed paths are the
+  2026-11-19 — AC-T6…AC-T11 (§22.4 Acceptance criteria (defined; not implemented or run)); the WP's allowed paths are the
   §22.3 list (MdmService files plus the two script paths). The existing consumer tests are also run unchanged and
   recorded as regression smoke, not compatibility evidence. AC-T4 (follow-up part) is a follow-up (§22.6a
   Consumer-test follow-ups (owners, not this amendment)), not an MDM WP gate.
@@ -1299,7 +1410,7 @@ red, reverted, and the red result is recorded in the MDM WP evidence.
   MDM change cannot land inside MOD-0126 DL-1. Owner decision record:
   `docs/records/decisions/2026-11/mdm-mod0220-s22-delivery-owner-decision-01.md`.
 - **D82/2 gate — what the MDM side delivers:** for the Treasury DL-1 slice gate (D82/2, D135/2), the MDM side's delivery
-  is the MDM WP `MDM-0220-DL1` accepted: code on main, AC-T1…T10 passed (AC-T6…AC-T10 rev 2026-11-19), including the
+  is the MDM WP `MDM-0220-DL1` accepted: code on main, AC-T1…T11 passed (AC-T6…AC-T11 rev 2026-11-19), including the
   consumer read-form test (AC-T3, AC-T4 (MDM WP part)); the existing consumer tests' run is recorded as regression smoke.
   - **Recommendation (not a decision):** TRM-14's full closure (consumer results bound to their owners' evidence,
     §22.6a Consumer-test follow-ups (owners, not this amendment)) should not hold Treasury DL-1.
@@ -1313,14 +1424,16 @@ red, reverted, and the red result is recorded in the MDM WP evidence.
   1. `MDM-0220-DL1` (with §22.3.1) merges to main first; PR target 26 November 2026 (legacy-backfill record, Karar 1).
   2. Beste's MOD-0040-FU02 FU-RCS-15 merges after DL-1; both go live in the **same release** (platform-reader record).
      DL-1 is not released to live without it.
-  3. Before release, in every environment, the count script (§22.3.1 E) runs — local and test: Beste's team; live: Beste.
-     The per-tenant numbers are recorded without connection data.
-  4. `onay_bekleyen_etkin > 0` in an environment → that environment's release stops until the owner decides how those
-     companies are approved (open decision O-1; platform-reader record: "varsa önce onaylanır").
+  3. Before release, in every environment, the count script (§22.3.1 E) runs with `--dry-run` — local and test: Beste's
+     team; live: Beste. The per-tenant numbers and the JSON file are recorded without connection data. `bos_kiracili > 0`
+     (exit 4) → that environment's release stops: the runner would stop the MDM start (§22.3.1 B.2; review F-10).
+  4. `gercekten_onay_bekleyen > 0` in an environment → that environment's release stops until the owner decides how those
+     companies are approved (open decision O-1; platform-reader record: "varsa önce onaylanır"). `bos_kiracili > 0` → stop
+     as in step 3.
   5. Release. Each new MDM replica serves only after its own backfill (§22.3.1 B.1).
-  6. After MDM runs the new version, the count runs again: `aktarilacak = 0` for every tenant and `onay_bekleyen_etkin` not
-     above the step-3 number plus companies activated in between; otherwise stop and report to the owner (residual window,
-     §22.3.1 D).
+  6. After MDM runs the new version, the count runs again with `--verify`: every `aktarilacak_*` = 0 for every tenant
+     (otherwise exit 3) and `gercekten_onay_bekleyen` not above the step-3 number plus companies activated in between;
+     otherwise stop and report to the owner (residual window, §22.3.1 D).
   Rollback: §22.3.1 D — the backfill is not reversed; the pre-DL-1 binary reads backfilled rows.
 - **Open decisions (rev 2026-11-19; owner = MDM domain owner, Ali, unless named):**
   - O-1 — How are Active companies whose `ApprovalStatus` is present and not `APPROVED` approved before go-live? Measured:
@@ -1369,7 +1482,7 @@ Bu tablo **yalnız §22 ekini** kapsar (CT-APR-02 bulgusu F-1, 2026-10-25). §1�
 içinde ölçülür): AC-T1, AC-T2, AC-T3, AC-T4 (MDM WP kısmı: kabul şartı, AC-T3'teki yeni MdmService tüketici okuma
 biçimi testinin sabotajıyla birlikte geçmesi ve var olan MdmService testlerinin değiştirilmeden geçmesidir; AC-T4'te adı
 geçen var olan tüketici testleri de değiştirilmeden koşulur ve sonuçları MDM WP kanıtına "regresyon dumanı; uyumluluk
-kanıtı değildir" diye yazılır), AC-T5 ve (rev 2026-11-19, eski kayıt aktarımı ve sayım betiği) AC-T6…AC-T10. AC-T4 (takip
+kanıtı değildir" diye yazılır), AC-T5 ve (rev 2026-11-19, eski kayıt aktarımı ve sayım betiği) AC-T6…AC-T11. AC-T4 (takip
 kısmı: tüketici sonuçlarının sahiplerinin kanıtına bağlanması ve gövdeye `approvalStatus` koyan tüketici testleri) bu
 dilimin kabul şartı değildir; Consumer-test follow-ups (owners, not this amendment) bölümünde takip edilir ve TRM-14
 kapanışının şartı olarak kalır. Tek dilim olduğu için onay satırı `note` alanında `whole_pack=<WP>` taşır (onaylayanın
