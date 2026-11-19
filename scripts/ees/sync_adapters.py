@@ -153,7 +153,7 @@ Rules this script enforces (İ5-A pilot):
   loads_by_itself says a session loads it (nested start folders too); a budget limit is an integer (NaN, text, null
   and true / false are errors).
 - Second-tool review, round 5: every character of the trailing-punctuation set an import path is also tried
-  without is guarded by a test of its own. A file is visited once per (resolved folder it was reached from, real
+  without is guarded by a test of its own; an import with a '#anchor' is also tried without the anchor. A file is visited once per (resolved folder it was reached from, real
   path), not once per real path, so a file linked into two folders is read in each folder's context; the walk still
   ends on import cycles, through links too. Its limit: two folders that resolve to the same real folder count as one,
   so a relative '..' after a linked folder is read from the first of them only.
@@ -1058,7 +1058,9 @@ def check_imports(planned: list) -> None:
             logical, current, text, chain = stack.pop()   # a path is read from where it is written and where it lives
             for line in text.split("\n"):
                 for written in import_paths(line):
-                    for path in dict.fromkeys((written, written.rstrip(".,;:!?)]}>'\""))):
+                    bare = written.split("#", 1)[0]   # '@file.md#heading' is read as the file too (fail closed)
+                    for path in dict.fromkeys(p for p in (written, written.rstrip(".,;:!?)]}>'\""), bare,
+                                                          bare.rstrip(".,;:!?)]}>'\"")) if p):
                         hop = chain + ["@" + path]
                         why = "an .ees/ path" if any(seg.lower() == ".ees" for seg in re.split(r"[/\\]", path)) else None
                         for base in dict.fromkeys((os.path.dirname(logical), os.path.dirname(current), str(ROOT))):

@@ -1112,6 +1112,16 @@ class RealGenerator(unittest.TestCase):
                 finally:
                     (self.root / "CLAUDE.md").write_text(original, encoding="utf-8")
 
+    def test_an_import_with_an_anchor_is_followed(self):
+        # blind review after round 5: '@audit-relay.md#rules' was read as a file named 'audit-relay.md#rules'
+        self.write("audit-relay.md", "@.ees/cards/core.md\n")
+        self.append("CLAUDE.md", "\nSee (@audit-relay.md#rules).\n")
+        self.refused_in_both_modes(self.BOUNDARY + "CLAUDE.md reaches an .ees/ path through @audit-relay.md -> @.ees/cards/core.md")
+
+    def test_an_anchor_on_a_generated_copy_is_followed(self):
+        self.append("CLAUDE.md", "\nSee @.claude/skills/ees-ct/SKILL.md#rules\n")
+        self.refused_in_both_modes("a generated EES copy through @.claude/skills/ees-ct/SKILL.md")
+
     def two_folder_relay(self, second_next: str) -> None:
         """f1/relay.md and f2/relay.md are links to one physical shared/relay.md holding '@next.md'; CLAUDE.md imports
         f1's first. f1/next.md is plain text; f2/next.md is second_next."""
@@ -1244,6 +1254,24 @@ class CommandLine(unittest.TestCase):
         code, out = self.cli("--check")
         self.assertEqual(code, 2, out)
         self.assertIn("pilot boundary — sub/.claude/worktrees/x/CLAUDE.md reaches an .ees/ path", out)
+
+    def test_an_import_cycle_ends_on_the_command_line(self):
+        # blind review after round 5: in-process, a walk that no longer ends is a hang, not a red test; the helper's
+        # timeout makes it a failure
+        for rel, text in (("a/r.md", "@../b/r.md\n"), ("b/r.md", "@../a/r.md\n"), ("x.md", "@b/up/x.md\n")):
+            p = self.root / rel
+            p.parent.mkdir(parents=True, exist_ok=True)
+            p.write_text(text, encoding="utf-8")
+        imports = "\n@a/r.md\n"
+        try:
+            os.symlink(Path(".."), self.root / "b" / "up")
+            imports += "@x.md\n"
+        except (OSError, NotImplementedError):
+            pass
+        with open(self.root / "CLAUDE.md", "a", encoding="utf-8") as f:
+            f.write(imports)
+        code, out = self.cli("--check")
+        self.assertEqual((code, out.strip().splitlines()[-1]), (0, "OK 15 adapter(s) match their sources"), out)
 
     def test_the_copy_passes_the_command_line_check(self):
         code, out = self.cli("--check")
