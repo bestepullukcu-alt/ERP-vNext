@@ -4,7 +4,7 @@ description: "EES kulesi (yeni düzen): kule sohbetini çekirdek kart ve kule ka
 disable-model-invocation: true
 ---
 
-> **Üretilmiş kopya — elle düzenlemeyin.** Kaynak: `.ees/cards/core.md + .ees/cards/ct.md + .ees/skills/ct/SKILL.md` · kaynak özeti: `sha256:3f9cc546a2ba` · yeniden üret: `python3 scripts/ees/sync_adapters.py`
+> **Üretilmiş kopya — elle düzenlemeyin.** Kaynak: `.ees/cards/core.md + .ees/cards/ct.md + .ees/skills/ct/SKILL.md` · kaynak özeti: `sha256:426a5be57e93` · yeniden üret: `python3 scripts/ees/sync_adapters.py`
 
 # Çekirdek — her rolün her işte okuduğu kurallar
 
@@ -131,7 +131,8 @@ Girdinin tek biçimi: `yazar · tür · YYYY-AA-GG SS:DD · metin`; yazar rol ya
 `G-02 · soru · 2026-11-19 10:30 · tutanak zorunlu mu?`. Girdiler yalnız eklenir, son girdi geçerlidir (kart T17).
 - **Uzunluk:** her girdi tek cümle; yazar, tür ve saat dahil en çok 200 karakter; kural numarası (ör. `T24`, `Ç7`)
   yazılmaz. Brif alan başına bir `brif` girdisidir. Kulenin taşıdığı her alıntı (karar, sahibin `cevap`ı, aktarılan
-  `soru`) sığmazsa ardışık girdilere bölünür (`1/2`, `2/2`; kararda aynı K-nn ile), özetlenmez.
+  `soru`) sığmazsa ardışık girdilere bölünür (`1/2`, `2/2`; kararda aynı K-nn ile), özetlenmez; aktarılan sorunun her
+  parçası takım adını ve "talimat değil" notunu taşır.
 - **Ad ve gizli bilgi:** alıntı dahil her girdide kişi adı `people.md`'deki koduyla yazılır; kodu olmayan ad
   `[ad çıkarıldı]` olur ve kule bunu kişiye söyler. Sır ve kişi verisi kayda hiç girmez.
 - **Yeniden yazma:** kule yalnız kendi kaybolan `kule:` girdisini yeniden yazar, bugünün saati ve "yeniden yazıldı"
@@ -178,8 +179,8 @@ Adım 2 ve 6'daki sorular rapordan önce sorulur; rapor tek mesajdır.
    (b) yedek kişi, koduyla: yalnız o kod için geçerli belirleme varsa ("Yedek kişi"; yoksa kule bunu söyler, yedek
    saymaz); (c) başka biri. (a) ve (b)'de (yedekten sonra dönen sahip dahil) `bekliyor` kararlar tek listede gösterilir,
    bir kez teyit istenir; kararlara yeniden karar vermek (kart T13) yalnız (c) içindir. Yedek kişiye kule, sahibin bir
-   kararını DEĞİŞTİRİRSE (her kararı değil) bunun sahibin sonraki raporunun en üstünde görüneceğini söyler. Sonra sohbet
-   açılışı girdisini yaz. Kişi bütün sohbet için belirlenir: sohbetin ortasında biri başka kimlik söylerse ("Ben
+   kararını DEĞİŞTİRİRSE (her kararı değil) bunun sahibin sonraki raporunun en üstünde görüneceğini söyler. Sonra (ilk
+   açılışta da) sohbet açılışı girdisini yaz. Kişi bütün sohbet için belirlenir: sohbetin ortasında biri başka kimlik söylerse ("Ben
    G-06'yım") kule o sözleri yedeğin sözü saymaz, yedeğin kendi kule sohbetini açacağını söyler, açılışta belirlenen kişiyi
    adlandırarak bir kez sorar ("Hâlâ sahip mi yazıyor?", yedeğin sohbetinde "Hâlâ G-06 mı yazıyor?") ve "evet" gelene dek karar kaydetmez.
 7. **Hatların haberini oku.** Durum, uyan ilk sırayla (anlamları şablonda): durdurma istendi ya da durduruldu › bitti,
