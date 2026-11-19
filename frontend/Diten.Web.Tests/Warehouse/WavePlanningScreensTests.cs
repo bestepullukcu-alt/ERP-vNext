@@ -124,6 +124,17 @@ public sealed class WavePlanningScreensTests(WebApplicationFactory<Program> fact
             Regex.Matches(filter, "<(?:input|select)[^>]*\\sid=\"(filter\\w+)\"").Select(m => m.Groups[1].Value));
         Assert.Equal(WaveProxy.Statuses, Regex.Matches(Between(filter, "id=\"filterStatus\"", "</select>"), "<option value=\"(\\w+)\"").Select(m => m.Groups[1].Value));
         Assert.Contains("<option value=\"true\">Riskli olanlar</option>", filter, StringComparison.Ordinal);
+
+        // No horizontal overflow (live tour 2026-11-19, 800 px): the bar wraps, and every chip — the unit that wraps — holds exactly ONE control and
+        // no visible label, so no chip is wider than one field. S-LT1: put the two cutoff dates back into one chip → red.
+        Assert.Matches("class=\"dt-filter-bar[^\"]*\\bflex-wrap\\b", filter);
+        var chips = Regex.Matches(filter, "<div class=\"filter-chip[^\"]*\">(.*?)</div>", RegexOptions.Singleline).Select(m => m.Groups[1].Value).ToList();
+        Assert.Equal(6, chips.Count);
+        Assert.All(chips, chip => Assert.Single(Regex.Matches(chip, "<(?:input|select)\\b")));
+        Assert.DoesNotContain("<label", filter, StringComparison.Ordinal);
+        Assert.DoesNotContain("flex-nowrap", filter, StringComparison.Ordinal);
+        Assert.Matches("<input type=\"date\" id=\"filterCutoffFrom\"[^>]*aria-label=\"Kesim başlangıcı\"[^>]*title=\"Kesim başlangıcı\"", filter);
+        Assert.Matches("<input type=\"date\" id=\"filterCutoffTo\"[^>]*aria-label=\"Kesim bitişi\"[^>]*title=\"Kesim bitişi\"", filter);
         Assert.Contains("Bu depoda", await ScriptWordAsync("EmptyList", "tr"), StringComparison.Ordinal);      // "Bu depoda henüz dalga yok."
         Assert.Contains("id=\"wv-warehouse-required\"", html, StringComparison.Ordinal);
         Assert.Contains("id=\"wv-list-error\"", html, StringComparison.Ordinal);
@@ -352,6 +363,40 @@ public sealed class WavePlanningScreensTests(WebApplicationFactory<Program> fact
         Assert.NotEqual(english, word);
         if (culture == "tr") Assert.Equal("Önce bir depo seçin.", word);
         Assert.NotEqual(await ScriptWordAsync("Settings.Stop.RoundBudgetReached", "en"), await ScriptWordAsync("Settings.Stop.RoundBudgetReached", culture));
+    }
+
+    /// <summary>
+    /// Live tour 2026-11-19: each screen asks for a warehouse in its OWN words — the dashboard and the planner's right column for waves, the planner's
+    /// left column for orders, the queue for exceptions. S-LT2: take Planner.SelectWarehouseOrders out of a language → the family test is red.
+    /// </summary>
+    [Fact]
+    public async Task Each_screen_asks_for_a_warehouse_in_its_own_words()
+    {
+        var dashboard = await RenderAsync(Dashboard, "tr", false, WavePermissionKeys.Read);
+        Assert.Contains("Dalgaları görmek için bir depo seçin.", dashboard, StringComparison.Ordinal);
+        Assert.DoesNotContain("Dalgalarını", dashboard, StringComparison.Ordinal);
+
+        var queue = await RenderAsync(Queue, "tr", false, WavePermissionKeys.ExceptionsRead);
+        Assert.Contains("İstisnaları görmek için bir depo seçin.", queue, StringComparison.Ordinal);
+        Assert.DoesNotContain("Dalgaları görmek", queue, StringComparison.Ordinal);
+
+        string Word(string family, string folder, string lang, string key) =>
+            System.Xml.Linq.XDocument.Load(Path.Combine(Web, "Resources", "Views", "Warehouse", folder, $"{family}.{lang}.resx")).Root!.Elements("data")
+                .Single(d => (string)d.Attribute("name")! == key).Element("value")!.Value;
+        Assert.Equal("Siparişleri görmek için bir depo seçin.", Word("WavePlannerIndex", "WavePlanner", "tr", "Planner.SelectWarehouseOrders"));
+        Assert.Equal("Dalgaları görmek için bir depo seçin.", Word("WavePlannerIndex", "WavePlanner", "tr", "SelectWarehouse"));
+        foreach (var lang in new[] { "en", "tr", "fr", "es", "zh", "ar", "ru" })
+        {
+            // three different sentences in every language: orders, waves, exceptions
+            var three = new[] { Word("WavePlannerIndex", "WavePlanner", lang, "Planner.SelectWarehouseOrders"), Word("WavePlannerIndex", "WavePlanner", lang, "SelectWarehouse"),
+                Word("WaveExceptionsIndex", "WaveExceptions", lang, "SelectWarehouse") };
+            Assert.Equal(3, three.Distinct(StringComparer.Ordinal).Count());
+            Assert.Equal(Word("WavesIndex", "Waves", lang, "SelectWarehouse"), three[1]);
+        }
+
+        var planner = File.ReadAllText(Path.Combine(Web, "wwwroot", "assets", "js", "Warehouse", "WavePlanner", "planner.js"));
+        Assert.Contains("W('Planner.EmptyCandidates') : W('Planner.SelectWarehouseOrders')", planner, StringComparison.Ordinal);
+        Assert.Contains("W('Planner.EmptyWaves') : W('SelectWarehouse')", planner, StringComparison.Ordinal);
     }
 
     private async Task<string> ScriptWordAsync(string key, string culture)

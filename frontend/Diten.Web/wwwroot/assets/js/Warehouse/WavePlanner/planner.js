@@ -125,7 +125,7 @@ window.WavePlanner = (function () {
         const cards = byId('wp-waves');
         if (list) {
             list.innerHTML = state.candidates.length ? state.candidates.map(candidateHtml).join('')
-                : `<li class="list-group-item text-muted">${esc(state.warehouseId ? W('Planner.EmptyCandidates') : W('SelectWarehouse'))}</li>`;
+                : `<li class="list-group-item text-muted">${esc(state.warehouseId ? W('Planner.EmptyCandidates') : W('Planner.SelectWarehouseOrders'))}</li>`;
         }
         if (cards) {
             cards.innerHTML = state.waves.length ? state.waves.map(waveHtml).join('')

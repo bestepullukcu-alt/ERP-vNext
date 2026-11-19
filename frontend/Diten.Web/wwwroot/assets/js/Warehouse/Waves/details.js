@@ -311,6 +311,8 @@ const WaveDetail = (function () {
             bindEvents();
             loadWave();
             timer = window.setInterval(renderCountdown, 30000);
+            // a browser slows or stops the timers of a tab nobody looks at: the countdown is written again the moment the reader comes back
+            document.addEventListener('visibilitychange', () => { if (!document.hidden) renderCountdown(); });
         },
         stop: function () { if (timer) window.clearInterval(timer); }
     };

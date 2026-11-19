@@ -38,7 +38,7 @@
   <data name="ResolutionAction" xml:space="preserve"><value>Décision prise</value></data>
   <data name="ResolutionAt" xml:space="preserve"><value>Résolue le</value></data>
   <data name="Searching" xml:space="preserve"><value>Recherche…</value></data>
-  <data name="SelectWarehouse" xml:space="preserve"><value>Sélectionnez un entrepôt pour voir ses vagues.</value></data>
+  <data name="SelectWarehouse" xml:space="preserve"><value>Sélectionnez un entrepôt pour voir ses exceptions.</value></data>
   <data name="SubjectOrder" xml:space="preserve"><value>Vague {0}, commande {1}</value></data>
   <data name="SubjectWave" xml:space="preserve"><value>Vague {0}</value></data>
   <data name="TargetDefault" xml:space="preserve"><value>La vague en brouillon à l'heure limite la plus proche</value></data>

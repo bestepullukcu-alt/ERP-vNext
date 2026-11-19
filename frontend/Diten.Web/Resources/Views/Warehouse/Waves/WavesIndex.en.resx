@@ -36,7 +36,7 @@
   <data name="FieldType" xml:space="preserve"><value>Wave type</value></data>
   <data name="FieldWarehouse" xml:space="preserve"><value>Warehouse</value></data>
   <data name="FilterCutoffFrom" xml:space="preserve"><value>Cutoff from</value></data>
-  <data name="FilterCutoffTo" xml:space="preserve"><value>to</value></data>
+  <data name="FilterCutoffTo" xml:space="preserve"><value>Cutoff to</value></data>
   <data name="FilterRisk" xml:space="preserve"><value>Risk</value></data>
   <data name="FilterRiskAll" xml:space="preserve"><value>All waves</value></data>
   <data name="FilterRiskOnly" xml:space="preserve"><value>At risk only</value></data>

@@ -36,7 +36,7 @@
   <data name="FieldType" xml:space="preserve"><value>Тип волны</value></data>
   <data name="FieldWarehouse" xml:space="preserve"><value>Склад</value></data>
   <data name="FilterCutoffFrom" xml:space="preserve"><value>Отсечка с</value></data>
-  <data name="FilterCutoffTo" xml:space="preserve"><value>по</value></data>
+  <data name="FilterCutoffTo" xml:space="preserve"><value>Отсечка по</value></data>
   <data name="FilterRisk" xml:space="preserve"><value>Угроза</value></data>
   <data name="FilterRiskAll" xml:space="preserve"><value>Все волны</value></data>
   <data name="FilterRiskOnly" xml:space="preserve"><value>Только под угрозой</value></data>

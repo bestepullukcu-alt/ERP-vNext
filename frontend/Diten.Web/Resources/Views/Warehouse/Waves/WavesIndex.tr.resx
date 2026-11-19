@@ -36,7 +36,7 @@
   <data name="FieldType" xml:space="preserve"><value>Dalga türü</value></data>
   <data name="FieldWarehouse" xml:space="preserve"><value>Depo</value></data>
   <data name="FilterCutoffFrom" xml:space="preserve"><value>Kesim başlangıcı</value></data>
-  <data name="FilterCutoffTo" xml:space="preserve"><value>bitişi</value></data>
+  <data name="FilterCutoffTo" xml:space="preserve"><value>Kesim bitişi</value></data>
   <data name="FilterRisk" xml:space="preserve"><value>Risk durumu</value></data>
   <data name="FilterRiskAll" xml:space="preserve"><value>Bütün dalgalar</value></data>
   <data name="FilterRiskOnly" xml:space="preserve"><value>Riskli olanlar</value></data>
@@ -82,7 +82,7 @@
   <data name="ReleaseResultExcluded" xml:space="preserve"><value>{0} sipariş serbest bırakıldı, {1} toplama görevi açıldı; {2} sipariş serbest bırakılamadı — istisna kuyruğuna bakın.</value></data>
   <data name="ResponsiblePlaceholder" xml:space="preserve"><value>Kişi arayın</value></data>
   <data name="Searching" xml:space="preserve"><value>Aranıyor…</value></data>
-  <data name="SelectWarehouse" xml:space="preserve"><value>Dalgalarını görmek için bir depo seçin.</value></data>
+  <data name="SelectWarehouse" xml:space="preserve"><value>Dalgaları görmek için bir depo seçin.</value></data>
   <data name="Settings.CloseHint" xml:space="preserve"><value>Açıkken toplama görevleri yalnız dalga serbest bırakılınca açılır. Kapatırsanız bekleyen siparişlerin toplama görevleri dalgasız açılır.</value></data>
   <data name="Settings.Deferred" xml:space="preserve"><value>Dalga bekleyen sipariş: {0}</value></data>
   <data name="Settings.FieldManaged" xml:space="preserve"><value>Dalga yönetimi açık</value></data>

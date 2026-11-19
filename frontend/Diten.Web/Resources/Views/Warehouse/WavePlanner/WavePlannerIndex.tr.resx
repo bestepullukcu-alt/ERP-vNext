@@ -45,6 +45,7 @@
   <data name="Planner.Saved.Removed" xml:space="preserve"><value>Sipariş dalgadan çıkarıldı.</value></data>
   <data name="Planner.SearchLabel" xml:space="preserve"><value>Sipariş</value></data>
   <data name="Planner.SearchPlaceholder" xml:space="preserve"><value>Sipariş no. ya da referans</value></data>
+  <data name="Planner.SelectWarehouseOrders" xml:space="preserve"><value>Siparişleri görmek için bir depo seçin.</value></data>
   <data name="Planner.ShipToLabel" xml:space="preserve"><value>Sevk adresi</value></data>
   <data name="Planner.ShipToPlaceholder" xml:space="preserve"><value>Ad, şehir, posta kodu ya da ülke</value></data>
   <data name="Planner.TargetBadge" xml:space="preserve"><value>Hedef dalga</value></data>
@@ -55,7 +56,7 @@
   <data name="QuickView" xml:space="preserve"><value>Hızlı görünüm</value></data>
   <data name="ReasonHint" xml:space="preserve"><value>10–500 karakter. Gerekçe dalganın olay geçmişinde saklanır.</value></data>
   <data name="Searching" xml:space="preserve"><value>Aranıyor…</value></data>
-  <data name="SelectWarehouse" xml:space="preserve"><value>Dalgalarını görmek için bir depo seçin.</value></data>
+  <data name="SelectWarehouse" xml:space="preserve"><value>Dalgaları görmek için bir depo seçin.</value></data>
   <data name="WarehousePlaceholder" xml:space="preserve"><value>Depo seçin</value></data>
   <data name="Wave.Error.COMPANY_NOT_SELECTED" xml:space="preserve"><value>Önce bir şirket seçin.</value></data>
   <data name="Wave.Error.CROSS_LE_FORBIDDEN" xml:space="preserve"><value>Bu kayıt başka bir şirkete ait.</value></data>

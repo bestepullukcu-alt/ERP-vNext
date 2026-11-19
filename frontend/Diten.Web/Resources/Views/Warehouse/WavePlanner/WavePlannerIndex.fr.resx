@@ -45,6 +45,7 @@
   <data name="Planner.Saved.Removed" xml:space="preserve"><value>La commande a été retirée de la vague.</value></data>
   <data name="Planner.SearchLabel" xml:space="preserve"><value>Commande</value></data>
   <data name="Planner.SearchPlaceholder" xml:space="preserve"><value>N° de commande ou référence</value></data>
+  <data name="Planner.SelectWarehouseOrders" xml:space="preserve"><value>Sélectionnez un entrepôt pour voir ses commandes.</value></data>
   <data name="Planner.ShipToLabel" xml:space="preserve"><value>Destination</value></data>
   <data name="Planner.ShipToPlaceholder" xml:space="preserve"><value>Nom, ville, code postal ou pays</value></data>
   <data name="Planner.TargetBadge" xml:space="preserve"><value>Vague cible</value></data>

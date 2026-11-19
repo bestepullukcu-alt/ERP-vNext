@@ -38,7 +38,7 @@
   <data name="ResolutionAction" xml:space="preserve"><value>Решение</value></data>
   <data name="ResolutionAt" xml:space="preserve"><value>Время решения</value></data>
   <data name="Searching" xml:space="preserve"><value>Поиск…</value></data>
-  <data name="SelectWarehouse" xml:space="preserve"><value>Выберите склад, чтобы увидеть его волны.</value></data>
+  <data name="SelectWarehouse" xml:space="preserve"><value>Выберите склад, чтобы увидеть его исключения.</value></data>
   <data name="SubjectOrder" xml:space="preserve"><value>Волна {0}, заказ {1}</value></data>
   <data name="SubjectWave" xml:space="preserve"><value>Волна {0}</value></data>
   <data name="TargetDefault" xml:space="preserve"><value>Черновая волна с ближайшей отсечкой</value></data>

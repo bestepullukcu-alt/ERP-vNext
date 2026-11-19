@@ -36,7 +36,7 @@
   <data name="FieldType" xml:space="preserve"><value>Type de vague</value></data>
   <data name="FieldWarehouse" xml:space="preserve"><value>Entrepôt</value></data>
   <data name="FilterCutoffFrom" xml:space="preserve"><value>Heure limite du</value></data>
-  <data name="FilterCutoffTo" xml:space="preserve"><value>au</value></data>
+  <data name="FilterCutoffTo" xml:space="preserve"><value>Heure limite au</value></data>
   <data name="FilterRisk" xml:space="preserve"><value>Risque</value></data>
   <data name="FilterRiskAll" xml:space="preserve"><value>Toutes les vagues</value></data>
   <data name="FilterRiskOnly" xml:space="preserve"><value>À risque uniquement</value></data>

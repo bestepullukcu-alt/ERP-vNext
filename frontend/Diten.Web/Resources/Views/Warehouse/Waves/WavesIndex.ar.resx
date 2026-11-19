@@ -36,7 +36,7 @@
   <data name="FieldType" xml:space="preserve"><value>نوع الموجة</value></data>
   <data name="FieldWarehouse" xml:space="preserve"><value>المستودع</value></data>
   <data name="FilterCutoffFrom" xml:space="preserve"><value>الإغلاق من</value></data>
-  <data name="FilterCutoffTo" xml:space="preserve"><value>إلى</value></data>
+  <data name="FilterCutoffTo" xml:space="preserve"><value>الإغلاق إلى</value></data>
   <data name="FilterRisk" xml:space="preserve"><value>الخطر</value></data>
   <data name="FilterRiskAll" xml:space="preserve"><value>كل الموجات</value></data>
   <data name="FilterRiskOnly" xml:space="preserve"><value>المعرّضة للخطر فقط</value></data>

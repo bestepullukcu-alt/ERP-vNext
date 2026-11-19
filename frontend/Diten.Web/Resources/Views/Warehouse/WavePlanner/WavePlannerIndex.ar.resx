@@ -45,6 +45,7 @@
   <data name="Planner.Saved.Removed" xml:space="preserve"><value>أُزيل الطلب من الموجة.</value></data>
   <data name="Planner.SearchLabel" xml:space="preserve"><value>الطلب</value></data>
   <data name="Planner.SearchPlaceholder" xml:space="preserve"><value>رقم الطلب أو المرجع</value></data>
+  <data name="Planner.SelectWarehouseOrders" xml:space="preserve"><value>اختر مستودعًا لعرض طلباته.</value></data>
   <data name="Planner.ShipToLabel" xml:space="preserve"><value>وجهة الشحن</value></data>
   <data name="Planner.ShipToPlaceholder" xml:space="preserve"><value>الاسم أو المدينة أو الرمز البريدي أو البلد</value></data>
   <data name="Planner.TargetBadge" xml:space="preserve"><value>الموجة الهدف</value></data>

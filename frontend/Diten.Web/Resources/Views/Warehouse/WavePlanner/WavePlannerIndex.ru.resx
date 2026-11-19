@@ -45,6 +45,7 @@
   <data name="Planner.Saved.Removed" xml:space="preserve"><value>Заказ убран из волны.</value></data>
   <data name="Planner.SearchLabel" xml:space="preserve"><value>Заказ</value></data>
   <data name="Planner.SearchPlaceholder" xml:space="preserve"><value>№ заказа или ссылка</value></data>
+  <data name="Planner.SelectWarehouseOrders" xml:space="preserve"><value>Выберите склад, чтобы увидеть его заказы.</value></data>
   <data name="Planner.ShipToLabel" xml:space="preserve"><value>Получатель</value></data>
   <data name="Planner.ShipToPlaceholder" xml:space="preserve"><value>Имя, город, индекс или страна</value></data>
   <data name="Planner.TargetBadge" xml:space="preserve"><value>Целевая волна</value></data>

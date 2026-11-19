@@ -80,7 +80,7 @@
   <data name="RouteNone" xml:space="preserve"><value>Rota dalga serbest bırakılınca hesaplanır.</value></data>
   <data name="RouteSummary" xml:space="preserve"><value>Önerilen yol: {0} toplama, mesafe ölçüsü {1}; koridor düzeni dışındaki {2} raf en sona bırakıldı.</value></data>
   <data name="Searching" xml:space="preserve"><value>Aranıyor…</value></data>
-  <data name="SelectWarehouse" xml:space="preserve"><value>Dalgalarını görmek için bir depo seçin.</value></data>
+  <data name="SelectWarehouse" xml:space="preserve"><value>Dalgaları görmek için bir depo seçin.</value></data>
   <data name="StatusLine" xml:space="preserve"><value>Durum</value></data>
   <data name="StatusLine.Current" xml:space="preserve"><value>şu anki durum</value></data>
   <data name="Tab.Events" xml:space="preserve"><value>Olay geçmişi</value></data>

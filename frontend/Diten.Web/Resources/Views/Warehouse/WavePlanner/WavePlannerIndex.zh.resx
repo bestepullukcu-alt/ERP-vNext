@@ -45,6 +45,7 @@
   <data name="Planner.Saved.Removed" xml:space="preserve"><value>订单已移出波次。</value></data>
   <data name="Planner.SearchLabel" xml:space="preserve"><value>订单</value></data>
   <data name="Planner.SearchPlaceholder" xml:space="preserve"><value>订单号或参考号</value></data>
+  <data name="Planner.SelectWarehouseOrders" xml:space="preserve"><value>请选择仓库以查看其订单。</value></data>
   <data name="Planner.ShipToLabel" xml:space="preserve"><value>收货地</value></data>
   <data name="Planner.ShipToPlaceholder" xml:space="preserve"><value>名称、城市、邮编或国家</value></data>
   <data name="Planner.TargetBadge" xml:space="preserve"><value>目标波次</value></data>

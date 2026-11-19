@@ -38,7 +38,7 @@
   <data name="ResolutionAction" xml:space="preserve"><value>Decision</value></data>
   <data name="ResolutionAt" xml:space="preserve"><value>Resolved at</value></data>
   <data name="Searching" xml:space="preserve"><value>Searching…</value></data>
-  <data name="SelectWarehouse" xml:space="preserve"><value>Select a warehouse to see its waves.</value></data>
+  <data name="SelectWarehouse" xml:space="preserve"><value>Select a warehouse to see its exceptions.</value></data>
   <data name="SubjectOrder" xml:space="preserve"><value>Wave {0}, order {1}</value></data>
   <data name="SubjectWave" xml:space="preserve"><value>Wave {0}</value></data>
   <data name="TargetDefault" xml:space="preserve"><value>The draft wave with the nearest cutoff</value></data>

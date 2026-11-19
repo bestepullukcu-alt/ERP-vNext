@@ -38,7 +38,7 @@
   <data name="ResolutionAction" xml:space="preserve"><value>القرار</value></data>
   <data name="ResolutionAt" xml:space="preserve"><value>وقت المعالجة</value></data>
   <data name="Searching" xml:space="preserve"><value>جارٍ البحث…</value></data>
-  <data name="SelectWarehouse" xml:space="preserve"><value>اختر مستودعًا لعرض موجاته.</value></data>
+  <data name="SelectWarehouse" xml:space="preserve"><value>اختر مستودعًا لعرض استثناءاته.</value></data>
   <data name="SubjectOrder" xml:space="preserve"><value>الموجة {0}، الطلب {1}</value></data>
   <data name="SubjectWave" xml:space="preserve"><value>الموجة {0}</value></data>
   <data name="TargetDefault" xml:space="preserve"><value>الموجة المسودة ذات أقرب وقت إغلاق</value></data>

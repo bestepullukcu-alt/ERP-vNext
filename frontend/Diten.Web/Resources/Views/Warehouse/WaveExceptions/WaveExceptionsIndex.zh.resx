@@ -38,7 +38,7 @@
   <data name="ResolutionAction" xml:space="preserve"><value>决定</value></data>
   <data name="ResolutionAt" xml:space="preserve"><value>处理时间</value></data>
   <data name="Searching" xml:space="preserve"><value>搜索中…</value></data>
-  <data name="SelectWarehouse" xml:space="preserve"><value>请选择仓库以查看其波次。</value></data>
+  <data name="SelectWarehouse" xml:space="preserve"><value>请选择仓库以查看其异常。</value></data>
   <data name="SubjectOrder" xml:space="preserve"><value>波次 {0}，订单 {1}</value></data>
   <data name="SubjectWave" xml:space="preserve"><value>波次 {0}</value></data>
   <data name="TargetDefault" xml:space="preserve"><value>截止时间最近的草稿波次</value></data>

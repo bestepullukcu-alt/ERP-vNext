@@ -36,7 +36,7 @@
   <data name="FieldType" xml:space="preserve"><value>Tipo de oleada</value></data>
   <data name="FieldWarehouse" xml:space="preserve"><value>Almacén</value></data>
   <data name="FilterCutoffFrom" xml:space="preserve"><value>Corte desde</value></data>
-  <data name="FilterCutoffTo" xml:space="preserve"><value>hasta</value></data>
+  <data name="FilterCutoffTo" xml:space="preserve"><value>Corte hasta</value></data>
   <data name="FilterRisk" xml:space="preserve"><value>Riesgo</value></data>
   <data name="FilterRiskAll" xml:space="preserve"><value>Todas las oleadas</value></data>
   <data name="FilterRiskOnly" xml:space="preserve"><value>Solo en riesgo</value></data>

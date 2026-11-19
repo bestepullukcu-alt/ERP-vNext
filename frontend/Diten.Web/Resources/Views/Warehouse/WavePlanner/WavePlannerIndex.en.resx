@@ -45,6 +45,7 @@
   <data name="Planner.Saved.Removed" xml:space="preserve"><value>The order was removed from the wave.</value></data>
   <data name="Planner.SearchLabel" xml:space="preserve"><value>Order</value></data>
   <data name="Planner.SearchPlaceholder" xml:space="preserve"><value>Order no. or reference</value></data>
+  <data name="Planner.SelectWarehouseOrders" xml:space="preserve"><value>Select a warehouse to see its orders.</value></data>
   <data name="Planner.ShipToLabel" xml:space="preserve"><value>Ship-to</value></data>
   <data name="Planner.ShipToPlaceholder" xml:space="preserve"><value>Name, city, postal code or country</value></data>
   <data name="Planner.TargetBadge" xml:space="preserve"><value>Target wave</value></data>

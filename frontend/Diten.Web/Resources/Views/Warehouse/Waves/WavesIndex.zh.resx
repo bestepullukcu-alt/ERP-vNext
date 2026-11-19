@@ -36,7 +36,7 @@
   <data name="FieldType" xml:space="preserve"><value>波次类型</value></data>
   <data name="FieldWarehouse" xml:space="preserve"><value>仓库</value></data>
   <data name="FilterCutoffFrom" xml:space="preserve"><value>截止起始日</value></data>
-  <data name="FilterCutoffTo" xml:space="preserve"><value>至</value></data>
+  <data name="FilterCutoffTo" xml:space="preserve"><value>截止结束日</value></data>
   <data name="FilterRisk" xml:space="preserve"><value>风险</value></data>
   <data name="FilterRiskAll" xml:space="preserve"><value>全部波次</value></data>
   <data name="FilterRiskOnly" xml:space="preserve"><value>仅有风险</value></data>

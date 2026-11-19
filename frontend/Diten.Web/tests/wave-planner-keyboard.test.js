@@ -30,7 +30,7 @@ const WORDS = {
     'Planner.NoTarget': 'Önce bir hedef dalga seçin.', 'Planner.ChooserLabel': 'Şu dalgaya ekle', 'Planner.ChooserPlaceholder': 'Dalga seçin…',
     'Planner.RemoveLabel': '{0} siparişini dalgadan çıkar', 'Planner.Added': '{0}, {1} dalgasına eklendi.', 'Planner.Removed': '{0}, {1} dalgasından çıkarıldı.',
     'Planner.EmptyCandidates': 'Dalgaya girmemiş sipariş yok.', 'Planner.EmptyWaves': 'Bu depoda Taslak dalga yok.', 'Planner.EmptyOrders': 'Henüz sipariş yok.',
-    SelectWarehouse: 'Dalgalarını görmek için bir depo seçin.', Loading: 'Yükleniyor…', 'Wave.Type.Cargo': 'Kargo', 'Wave.Error.Generic': 'Bir şeyler ters gitti.',
+    SelectWarehouse: 'Dalgaları görmek için bir depo seçin.', 'Planner.SelectWarehouseOrders': 'Siparişleri görmek için bir depo seçin.', Loading: 'Yükleniyor…', 'Wave.Type.Cargo': 'Kargo', 'Wave.Error.Generic': 'Bir şeyler ters gitti.',
     'Wave.LimitWarning.MaxOrders': 'Dalgada {0} sipariş var; sınırı {1}.'
 };
 
@@ -331,7 +331,9 @@ describe('MOD-0180 wave planner — states (AC-43, script half)', () => {
         const calls = proxy(world());
         new Function(plannerSource)();
         await window.WavePlanner.load('');
-        expect(document.getElementById('wp-candidates').textContent).toBe('Dalgalarını görmek için bir depo seçin.');
+        // each column asks in its OWN words (live tour 2026-11-19): the left one lists orders, the right one waves
+        expect(document.getElementById('wp-candidates').textContent).toBe('Siparişleri görmek için bir depo seçin.');
+        expect(document.getElementById('wp-waves').textContent).toBe('Dalgaları görmek için bir depo seçin.');
         expect(calls).toHaveLength(0);
     });
 

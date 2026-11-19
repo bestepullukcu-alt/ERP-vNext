@@ -40,11 +40,14 @@
                         </select>
                     </div>
 
-                    <div class="filter-chip filter-cutoff d-flex align-items-center gap-2">
-                        <label for="filterCutoffFrom" class="form-label mb-0 small text-muted">@Localizer["FilterCutoffFrom"]</label>
-                        <input type="date" id="filterCutoffFrom" class="form-control form-control-sm" />
-                        <label for="filterCutoffTo" class="form-label mb-0 small text-muted">@Localizer["FilterCutoffTo"]</label>
-                        <input type="date" id="filterCutoffTo" class="form-control form-control-sm" />
+                    @* ONE control per chip (live tour 2026-11-19): a chip is a flex item that wraps as a whole — two dates and their labels in one chip
+                       could not wrap and ran past the right edge at 800 px. The name of each date is its accessible name and its tooltip. *@
+                    <div class="filter-chip filter-cutoff-from">
+                        <input type="date" id="filterCutoffFrom" class="form-control form-control-sm" aria-label="@Localizer["FilterCutoffFrom"]" title="@Localizer["FilterCutoffFrom"]" />
+                    </div>
+
+                    <div class="filter-chip filter-cutoff-to">
+                        <input type="date" id="filterCutoffTo" class="form-control form-control-sm" aria-label="@Localizer["FilterCutoffTo"]" title="@Localizer["FilterCutoffTo"]" />
                     </div>
 
                     <div class="filter-chip filter-risk">

@@ -38,7 +38,7 @@
   <data name="ResolutionAction" xml:space="preserve"><value>Decisión</value></data>
   <data name="ResolutionAt" xml:space="preserve"><value>Resuelta el</value></data>
   <data name="Searching" xml:space="preserve"><value>Buscando…</value></data>
-  <data name="SelectWarehouse" xml:space="preserve"><value>Seleccione un almacén para ver sus oleadas.</value></data>
+  <data name="SelectWarehouse" xml:space="preserve"><value>Seleccione un almacén para ver sus excepciones.</value></data>
   <data name="SubjectOrder" xml:space="preserve"><value>Oleada {0}, pedido {1}</value></data>
   <data name="SubjectWave" xml:space="preserve"><value>Oleada {0}</value></data>
   <data name="TargetDefault" xml:space="preserve"><value>La oleada en borrador con el corte más próximo</value></data>
