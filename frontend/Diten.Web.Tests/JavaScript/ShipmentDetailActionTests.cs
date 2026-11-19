@@ -13,7 +13,9 @@ public sealed class ShipmentDetailActionTests
     // a key re-minted whenever the payload changed, so a corrected retry after an unknown commit created a duplicate.
     [Fact] public void StableIntentPreservesPayloadAndKey() { Assert.Contains("previous?.body === body", _details); Assert.Contains("'Idempotency-Key': intent.key", _details); Assert.Contains("const intentKey = crypto.randomUUID();", _create); Assert.Contains("'Idempotency-Key': intentKey", _create); Assert.DoesNotContain("intent.payload !== serialized", _create); }
     [Fact] public void UsesSharedModalAndDoesNotUploadOrStoreSecrets() { Assert.Contains("window.showConfirm?.", _details); Assert.Contains("window.showToast?.", _details); Assert.DoesNotContain("Swal.fire", _details); Assert.DoesNotContain("window.confirm", _details); Assert.DoesNotContain("FormData", _details); Assert.DoesNotContain("localStorage", _details + _create); Assert.DoesNotContain(":5061", _details + _create); }
-    [Fact] public void CorrelationAndLifecycleRootRemainSeparate() { Assert.Contains("data.lifecycleCorrelationId", _details); Assert.Contains("body?.error?.correlationId", _details); Assert.DoesNotContain("lifecycleCorrelationId ||", _details); }
+    // MOD-0183 r11 CR-6 (DL-9): the page no longer reads the lifecycle root at all (before DL-9 this pin required
+    // data.lifecycleCorrelationId for the Lifecycle Root cell). The request's own correlation stays the support reference.
+    [Fact] public void TheLifecycleRootIsNotReadAndTheErrorCorrelationIsTheSupportReference() { Assert.DoesNotContain("lifecycleCorrelationId", _details); Assert.Contains("body?.error?.correlationId", _details); }
     // MOD-0183 r11 R11-7 / CR-7 (DL-8): the reverse of the old pin (MutationsUseOnlyValidatedAuthoritativeRoot). The page no
     // longer sends the lifecycle root: an intent mints one UUID and keeps it for its retries. The only place the root is
     // still read is the DL-9 display cell; the behaviour is measured by the Node test below.
@@ -80,6 +82,95 @@ public sealed class ShipmentDetailActionTests
         Assert.Contains("Details/${encodeURIComponent(result.shipmentId)}?legalEntityId=${encodeURIComponent(company())}", _create);
         Assert.Contains("data-legal-entity-id=\"@ViewBag.LegalEntityId\"", _detailsView);
         Assert.Contains("ViewBag.LegalEntityId = LegalEntityScopeRequest.TryResolve(Request, out var legalEntityId)", _controller);
+    }
+    // ---- MOD-0183 r11 §26.3 / CR-6 (DL-9): the Details page shows no GUID --------------------------------------------------
+    private static readonly string[] Languages = ["en", "tr", "fr", "es", "zh", "ar", "ru"];
+    private static readonly string[] RemovedKeys = ["LifecycleRoot", "CarrierId", "LoadId"];
+    private static Dictionary<string, string> Resx(string language) =>
+        System.Xml.Linq.XDocument.Load(Path.Combine(Root(), "frontend", "Diten.Web", "Resources", "Views", "SupplyChain", "Shipments", $"ShipmentsIndex.{language}.resx"))
+            .Root!.Elements("data").ToDictionary(e => e.Attribute("name")!.Value, e => e.Element("value")?.Value ?? "");
+
+    [Fact]
+    public void DetailsShowsNoLifecycleRootCarrierOrLoadCell()
+    {
+        foreach (var cell in new[] { "detailRoot", "detailCarrier", "detailLoad" })
+        {
+            Assert.DoesNotContain(cell, _detailsView);
+            Assert.DoesNotContain(cell, _details);
+        }
+        foreach (var key in RemovedKeys) Assert.DoesNotContain($"Localizer[\"{key}\"]", _detailsView);
+        foreach (var field in new[] { "lifecycleCorrelationId", "carrierId", "loadId", ".issueTransactionId", ".itemId", ".skuId", ".lotId", ".fromLocationId", "warehouseReferenceId" })
+            Assert.DoesNotContain(field, _details);
+    }
+
+    // SB-10 is replaced: an unresolved name is the localized text alone. No stored reference is read by the page, and no
+    // title or tooltip is written by it.
+    [Fact]
+    public void AnUnresolvedNameShowsOnlyTheLocalizedTextNeverTheReference()
+    {
+        Assert.Contains("const nameCell = (cell) => cell?.state === 'resolved' ? cell.label : L.nameUnavailable;", _details);
+        Assert.DoesNotContain(".reference", _details);
+        Assert.DoesNotContain(".title", _details);
+        Assert.DoesNotContain("'title'", _details);
+        Assert.DoesNotContain(" title=", _detailsView);
+        Assert.DoesNotContain("data-bs-toggle=\"tooltip\"", _detailsView);
+    }
+
+    // The one allowed id-like text besides the shipment number: the labelled support reference, in an alert only.
+    [Fact]
+    public void TheSupportReferenceIsLabelledAndWrittenOnlyThroughAnAlert()
+    {
+        Assert.Equal(2, Regex.Matches(_details, Regex.Escape("${L.supportReference}: ${correlation}")).Count);
+        Assert.Contains("showError(`${message}${correlation ? ` ${L.supportReference}: ${correlation}` : ''}`, alertId);", _details);
+        Assert.Contains("renderSafeNotFound(`${L.notFound}${correlation ? ` ${L.supportReference}: ${correlation}` : ''}`)", _details);
+        Assert.DoesNotMatch(new Regex(@"text\('[A-Za-z]+',[^;]*correlation", RegexOptions.IgnoreCase), _details);
+        Assert.DoesNotMatch(new Regex(@"fillCell\([^;]*correlation", RegexOptions.IgnoreCase), _details);
+    }
+
+    [Fact]
+    public void TheSevenLanguagesDropTheThreeKeysAndStillHoldEveryTextTheDetailsPageReads()
+    {
+        var used = Regex.Matches(_detailsView, "(?<!Shared)Localizer\\[\"([A-Za-z0-9]+)\"\\]").Select(m => m.Groups[1].Value).Distinct().ToArray();
+        Assert.Contains("SourceAndDestination", used); Assert.Contains("Schedule", used);
+        var english = Resx("en");
+        foreach (var language in Languages)
+        {
+            var resx = Resx(language);
+            foreach (var key in RemovedKeys) Assert.False(resx.ContainsKey(key), $"{language}: {key} is still in the resx");
+            foreach (var key in used.Append("NameUnavailable").Append("SupportReference"))
+                Assert.False(string.IsNullOrWhiteSpace(resx.GetValueOrDefault(key)), $"{language}: no text for {key}");
+            Assert.True(english.Keys.OrderBy(k => k, StringComparer.Ordinal).SequenceEqual(resx.Keys.OrderBy(k => k, StringComparer.Ordinal)), $"{language}: key set differs from en");
+            if (language != "en") Assert.NotEqual(english["NameUnavailable"], resx["NameUnavailable"]);
+        }
+    }
+
+    // ar (RTL): the three removed cells were the page's only forced-LTR islands (dir="ltr" for a raw id), and the small LTR
+    // reference after "name unavailable" was the only one the script created. With them gone every cell follows the page.
+    [Fact]
+    public void NoForcedLtrIslandIsLeftForRightToLeftLanguages()
+    {
+        Assert.DoesNotContain("dir=\"ltr\"", _detailsView);
+        Assert.DoesNotContain("dir = 'ltr'", _details);
+        Assert.DoesNotContain("text-start", _detailsView); Assert.DoesNotContain("text-end", _detailsView);
+        Assert.False(string.IsNullOrWhiteSpace(Resx("ar")["NameUnavailable"]));
+    }
+
+    [Fact]
+    public async Task DetailsJsWritesNoGuidToThePageUnderNode()
+    {
+        var start = new ProcessStartInfo("node") { WorkingDirectory = Root(), RedirectStandardOutput = true, RedirectStandardError = true, UseShellExecute = false };
+        start.ArgumentList.Add("--test");
+        start.ArgumentList.Add("--test-reporter=tap");
+        start.ArgumentList.Add(Path.Combine("frontend", "Diten.Web.Tests", "JavaScript", "Node", "shipment-details-no-guid.test.mjs"));
+        using var node = Process.Start(start)!;
+        var error = node.StandardError.ReadToEndAsync();
+        var output = await node.StandardOutput.ReadToEndAsync();
+        await node.WaitForExitAsync();
+        var report = $"{output}\n{await error}";
+        Assert.True(node.ExitCode == 0, report);
+        // A run that found no tests also exits 0; require the five cases the file defines.
+        Assert.Matches(new Regex(@"^# pass 5$", RegexOptions.Multiline), output);
+        Assert.Matches(new Regex(@"^# fail 0$", RegexOptions.Multiline), output);
     }
     private readonly string _index = Read("frontend/Diten.Web/wwwroot/assets/js/SupplyChain/Shipments/index.js");
     private readonly string _detailsView = Read("frontend/Diten.Web/Views/SupplyChain/Shipments/Details.cshtml");
