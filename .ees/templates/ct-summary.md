@@ -18,8 +18,7 @@ Dikkat (yalnız varsa) · Ayrıntı (yalnız sahip "ayrıntı" deyince).
   (2) bütün takımları durduran bir engel; (3) sır ya da kişi verisi bulgusu;
   (4) yedek kişi sahibin bir kararını değiştirmiş: "Yedek kişi şu kararınızı değiştirdi: …" (sahibe giden son rapordan
   sonraki her değişiklik).
-  Bu dört durum yalnız raporun en üst satırını belirler. Çekirdek Ç17'deki kritik hata rapor beklenmeden, rapor dışında
-  hemen söylenir.
+  Bu dört durum yalnız raporun en üst satırını belirler (kritik hata: kule komutu, Rapor adımı).
 - **Sizden beklenenler:** sahibi bekleyen işlerin hepsi; sayı sınırı yok, en eski üstte; tablo değil, her iş ayrı bir kutu:
   - üst satır (soluk): tür (Soru · Karar · Teyit · İstek · Onay · Kabul) · MVP (varsa) · modül numarası ve adı · kim için
     (ad ve kod) · ne zamandan beri; ardından neden beklediği ve varsa öneri, kimin önerisi olduğuyla. Neden ve takımın
@@ -35,7 +34,7 @@ Dikkat (yalnız varsa) · Ayrıntı (yalnız sahip "ayrıntı" deyince).
   - Takımı belli olmayan istek de bir kutudur: "Bu istek hangi takıma gitsin?"; kulenin önerdiği takım ilk buton.
   - Başka takıma sorulmuş soru yalnız süresi geçince kutu olur; üst satırında "süresi geçti" yazar (kule komutu).
   - Araç kutu ve buton sunmuyorsa: aynı içerik düz metin, işler arasında çizgi; her seçeneğin cevap metni butonun
-    yazısıyla birebir aynıdır ve kendini açıklar (ör. "Örnek masraf formu (KURGU-03): öne alınsın"); `owner-question.md`
+    yazısıyla birebir aynıdır ve kendini açıklar (ör. "Masraf formu (KURGU-02): öne alınsın"); `owner-question.md`
     madde 4'ün kısa sözcüğü yerine budur.
 - **Kule:** tek satır: "N takım açık (en çok 12) · kayıt SS:DD'de okundu"; N kapanmamış her takımdır, durdurulmuş dahil.
 - **Takımlar tablosu:** sütunlar tam olarak MVP | Modül | Kimde | İlerleme | Durum | Son haber.
@@ -44,16 +43,17 @@ Dikkat (yalnız varsa) · Ayrıntı (yalnız sahip "ayrıntı" deyince).
   - İlerleme: 8 kutulu çubuk ve "n/N parça", takımın bildirdiği gibi; bildirmediyse "bildirilmedi".
   - Durum (birden çoğu uyarsa bu sıradaki ilki yazılır, kule komutu adım 7): ⏸ durdurma istendi (teyit yok; teyit =
     durduranın "durduruldu" girdisi ya da sahibin aktarımıyla kulenin notu) ya da ⏸ durduruldu · ✅ bitti, kabule hazır
-    (kabulü adı belli kişi verir) · 🟡 sizi bekliyor (takım sizin cevabınızı bekliyor) · 🟡 cevap verildi, takım okumadı
-    (cevap takımın kaydında, takım o zamandan beri yazmadı) · 🟡 onay bekliyor · 🔴 bekliyor (N saattir) (sizi değil başka
-    bir şeyi bekliyor ve sessizlik süresi aşıldı) · 🟡 bekliyor (başka bir şeyi bekliyor, süre aşılmadı) · 🔴 haber
-    alınamadı (kayıttaki süreden uzun sessiz) · 🟢 çalışıyor.
+    (kabulü adı belli kişi verir) · 🟡 sizi bekliyor (takım sizin cevabınızı bekliyor) · 🟡 onay bekliyor · 🟡 bekliyor
+    (sizi değil başka bir şeyi bekliyor) · 🟡 cevap verildi, takım okumadı (cevap takımın kaydında, takım o zamandan beri
+    yazmadı) · 🟢 çalışıyor. Kayıttaki süre aşılınca bekleme durumları (bitti, kabule hazır; sizi bekliyor; onay
+    bekliyor; bekliyor) sözünü korur, 🔴 ve "(N saattir)" alır (ör. "🔴 bekliyor (5 saattir)"); öteki her durum, "cevap
+    verildi, takım okumadı" dahil, 🔴 haber alınamadı olur.
   - Son haber: takımın son girdisinin saati.
 - **MVP:** yalnız MVP varsa, MVP başına bir satır ("MVP-…: 3 modülden 0'ı bitti").
 - **Biten:** kayıttaki son rapor saatinden beri bitenler, saatiyle; yoksa satır yazılmaz.
 - **Sırada:** takım başına bir sonraki adım, tek satır.
 - **Dikkat:** yalnız varsa: (a) kayıtta ataması olmayan `lane/` dalı: dal adı, son kayıtlı değişikliği kimin ne zaman
-  yaptığı, "kendisine sorulmalı"; (b) sohbet uzadı, devir önerisi; (c) bakım denetiminin zamanı geldi (son denetimin
+  yaptığı, "kendisine sorulmalı"; (b) devir: sohbet uzadı, devir önerisi; ya da yedek kişi kendi kule sohbetini açtı (kodu, saati); (c) bakım denetiminin zamanı geldi (son denetimin
   tarihi) — denetim henüz kurulmadı, sonraki başlıkta kurulacak; (d) kulenin çalıştığı kopya ana dalın gerisinde: kule
   eski kural dosyalarıyla çalışıyor olabilir (kaç kayıtlı değişiklik geride olduğu bir kez).
 - **Ayrıntı:** yalnız sahip "ayrıntı" deyince; varsayılan raporda yoktur. Takım başına biten iş · hata · süre · token ·

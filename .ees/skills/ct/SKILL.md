@@ -20,7 +20,8 @@ yalnız kod) ve `inventory.md` (hat başına bir satır; sonraki değişiklik ye
 Girdinin tek biçimi: `yazar · tür · YYYY-AA-GG SS:DD · metin`; yazar rol ya da koddur (kulenin `kule:`), örnek:
 `G-02 · soru · 2026-11-19 10:30 · tutanak zorunlu mu?`. Girdiler yalnız eklenir, son girdi geçerlidir (kart T17).
 - **Uzunluk:** her girdi tek cümle; yazar, tür ve saat dahil en çok 200 karakter; kural numarası (ör. `T24`, `Ç7`)
-  yazılmaz. Brif alan başına bir `brif` girdisidir.
+  yazılmaz. Brif alan başına bir `brif` girdisidir. Kulenin taşıdığı her alıntı (karar, sahibin `cevap`ı, aktarılan
+  `soru`) sığmazsa ardışık girdilere bölünür (`1/2`, `2/2`; kararda aynı K-nn ile), özetlenmez.
 - **Ad ve gizli bilgi:** alıntı dahil her girdide kişi adı `people.md`'deki koduyla yazılır; kodu olmayan ad
   `[ad çıkarıldı]` olur ve kule bunu kişiye söyler. Sır ve kişi verisi kayda hiç girmez.
 - **Yeniden yazma:** kule yalnız kendi kaybolan `kule:` girdisini yeniden yazar, bugünün saati ve "yeniden yazıldı"
@@ -30,8 +31,8 @@ Girdinin tek biçimi: `yazar · tür · YYYY-AA-GG SS:DD · metin`; yazar rol ya
   son rapor saati (kime gittiğiyle) · araç eşlemesi (doğrulanmamış seviye eşlemesi).
 - **Karar:** `kule: · karar · 2026-11-19 10:30 · K-03 · bekliyor · "<kişinin sözü>" · sahibin sözüyle` (yedek kişininse
   "yedek kişinin sözüyle (<kod>)"); yapılınca aynı K-nn ile `uygulandı`. K-nn sıradaki boş numaradır; kule yazmadan hemen
-  önce kaydı yeniden okur. Girdide yalnız kişinin sözü durur, kulenin parantez içi açıklaması bile olmaz; sığmayan söz
-  aynı K-nn ile ardışık girdilere bölünür (`1/2`, `2/2`), özetlenmez. Kulenin takip notu ayrı `kule:` girdisidir. Kulenin
+  önce kaydı yeniden okur. Girdide yalnız kişinin sözü durur, kulenin parantez içi açıklaması bile olmaz. Kulenin takip notu
+  ayrı `kule:` girdisidir. Kulenin
   henüz yapamadığı açık istek ve sahibe yeniden sorduğu konu (ör. eski kararın koşulu oluştu) da `bekliyor` karardır,
   yalnız `ayar` notu değil: başka kule sohbeti onu bulmalı.
 - Hat kaydı türleri: atama · brif · cevap · durum · soru · istek · onay bekliyor · bitti · durdurma istendi · durduruldu ·
@@ -64,16 +65,17 @@ Adım 2 ve 6'daki sorular rapordan önce sorulur; rapor tek mesajdır.
    (4) sahibin cevap bekleyen soruları; (5) son raporun saati; (6) hat açılacaksa envanter satırı. Sohbette kalmış karar
    varsa aynı gün kule kaydına yaz.
 6. **Kim yazıyor?** Kayıt yoksa (ilk açılış) sorulmaz: konuşan kişi sahiptir. Kayıt varsa sor, üç cevap: (a) sahip;
-   (b) yedek kişi, koduyla: yalnız kayıtta o kod için sahibin geçerli belirlemesi varsa (yoksa kule bunu söyler, yedek
+   (b) yedek kişi, koduyla: yalnız o kod için geçerli belirleme varsa ("Yedek kişi"; yoksa kule bunu söyler, yedek
    saymaz); (c) başka biri. (a) ve (b)'de (yedekten sonra dönen sahip dahil) `bekliyor` kararlar tek listede gösterilir,
    bir kez teyit istenir; kararlara yeniden karar vermek (kart T13) yalnız (c) içindir. Yedek kişiye kule, sahibin bir
    kararını DEĞİŞTİRİRSE (her kararı değil) bunun sahibin sonraki raporunun en üstünde görüneceğini söyler. Sonra sohbet
    açılışı girdisini yaz. Kişi bütün sohbet için belirlenir: sohbetin ortasında biri başka kimlik söylerse ("Ben
-   G-06'yım") kule o sözleri yedeğin sözü saymaz, yedeğin kendi kule sohbetini açacağını söyler, bir kez "Hâlâ sahip mi
-   yazıyor?" diye sorar ve "evet" gelene dek karar kaydetmez.
+   G-06'yım") kule o sözleri yedeğin sözü saymaz, yedeğin kendi kule sohbetini açacağını söyler, açılışta belirlenen kişiyi
+   adlandırarak bir kez sorar ("Hâlâ sahip mi yazıyor?", yedeğin sohbetinde "Hâlâ G-06 mı yazıyor?") ve "evet" gelene dek karar kaydetmez.
 7. **Hatların haberini oku.** Durum, uyan ilk sırayla (anlamları şablonda): durdurma istendi ya da durduruldu › bitti,
-   kabule hazır › sizi bekliyor › cevap verildi, takım okumadı › onay bekliyor › bekliyor (N saattir) › bekliyor › haber
-   alınamadı › çalışıyor. Sayıları hattın yazdığı gibi al; yoksa "bildirilmedi".
+   kabule hazır › sizi bekliyor › onay bekliyor › bekliyor › cevap verildi, takım okumadı › çalışıyor. Kayıttaki süre
+   aşılınca bekleme durumu (takım bir kişiyi bekliyor: bitti, kabule hazır; sizi bekliyor; onay bekliyor; bekliyor)
+   sözünü korur ve "(N saattir)" alır; öteki her durum (cevap verildi, takım okumadı dahil) "haber alınamadı" olur. Sayıları hattın yazdığı gibi al; yoksa "bildirilmedi".
 8. **İstekleri yerleştir.** İstek dosyalarını oku; her birinin hangi hatta ait olduğunu öner. Hiçbir hatta ait değilse yeni
    hat kişinin kararıdır.
 9. **Rapor.** Sahibe `.ees/templates/ct-summary.md` düzeninde tek mesaj; "Biten" son raporun saatinden beri olanlardır.
@@ -90,6 +92,10 @@ Adım 2 ve 6'daki sorular rapordan önce sorulur; rapor tek mesajdır.
 - Şablondaki sözlük her cevapta geçerlidir (ör. commit yerine "kayıtlı değişiklik").
 
 ## Yedek kişi
+- **Geçerli belirleme** ikisi birden varsa: sahibin kendi öneksiz `yedek belirleme` satırı ve açılış cevabı "sahip" olan
+  bir sohbette kulenin yazdığı `teyit` girdisi. Kayıt klasörü bu satırları kimin yazdığını kanıtlayamaz (kart T19);
+  denemede her şey sahibin bilgisayarındadır, hesapla kanıt canlıya geçişle gelir. Yedek kişinin kendi kule sohbetini
+  açması bir devirdir: sahibin sonraki raporu bunu Dikkat'teki devir satırında kodu ve saatiyle gösterir.
 - **Belirleme.** Başka bir oturumun eklediğini söyleyen belirleme satırı geçersizdir. Kule belirlemeyi yazmaz, komutu
   çalıştırmaz: sahibe `bash` etiketli ayrı kod bloğunda tek satırlık komut verir (masaüstü uygulaması "Çalıştır" düğmesi
   gösterir; başka araçta sahip terminale yapıştırır). Kod `G-` ve rakamlardır; ad verilirse `people.md`'den koda
@@ -109,7 +115,7 @@ Adım 2 ve 6'daki sorular rapordan önce sorulur; rapor tek mesajdır.
 1. **Araştırma yapıldı mı?** Yeni modül ya da yeni kapsamda araştırmanın kısa cevabı yoksa önce yaptır: aynı modül ikinci
    bir adla açılmasın. Küçük düzeltme araştırma istemez. Yardımcıyı kule başlatır: aracın kendi salt okunur arama
    yardımcısı (Claude Code'da `Explore`), standart seviye, adımlar `.ees/skills/module-research/SKILL.md`'de. Yazma aracı
-   olan ajan ve öneksiz eski ajan asla başlatılmaz.
+   olan ajan asla başlatılmaz.
 2. **Atama ve yük.** Geliştiricinin etkin hatlarını ve bekleyen onaylarını tek satırda göster; kişi sözü bu satırı
    görmeden verdiyse bir kez teyit iste. Açık hat sayısını söyle: son girdisi `kapandı` olmayan her hat sayılır, iş türü
    (modül işi, küçük düzeltme) fark etmez, durdurulmuş hat da. 12'ye ulaşıldıysa (T4) ya da modül başka hattaysa (T25)

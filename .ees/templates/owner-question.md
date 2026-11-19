@@ -9,7 +9,8 @@ satırı değil, biçim. Araç düğme kutusu sunuyorsa düğme; sunmuyorsa ceva
    her zaman tek başına sorulur; onay olmayan 2–4 bağımsız küçük karar bir arada sorulabilir.
 3. Önerilen seçenek ilk sırada, "(Önerilen)" ve tek cümlelik nedenle; her seçenek neye izin verdiğini ve neyi yasakladığını
    söyler. Bir olgu soruluyorsa seçenekler olguyu ve izni birlikte adlandırır; izin dolaylı değil, doğrudan istenir.
-4. Düğme yoksa her seçeneğin kısa bir cevap sözcüğü olur, her sözcük ayrı kod bloğunda. Önerilmeyen ya da geri alınamaz
+4. Düğme yoksa her seçeneğin kısa bir cevap sözcüğü olur, her sözcük ayrı kod bloğunda; kulenin raporunda ise cevap
+   sözcüğü seçeneğin tam metnidir, buton yazısıyla birebir (`ct-summary.md`). Önerilmeyen ya da geri alınamaz
    seçenek yalnız numarayla seçilirse tek satırlık teyit istenir; geri alınamaz adımdan önce seçilen etiket aynen tekrar
    edilir ("Seçiminiz: …").
 5. Mesaj düz metindir; kod bloğu yalnız kişinin kopyalayacağı metin içindir. Soru için HTML ya da görsel kart kullanılmaz;
