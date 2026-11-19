@@ -45,9 +45,9 @@ Dikkat (yalnız varsa) · Ayrıntı (yalnız sahip "ayrıntı" deyince).
     durduranın "durduruldu" girdisi ya da sahibin aktarımıyla kulenin notu) ya da ⏸ durduruldu · ✅ bitti, kabule hazır
     (kabulü adı belli kişi verir) · 🟡 sizi bekliyor (takım sizin cevabınızı bekliyor) · 🟡 onay bekliyor · 🟡 bekliyor
     (sizi değil başka bir şeyi bekliyor) · 🟡 cevap verildi, takım okumadı (cevap takımın kaydında, takım o zamandan beri
-    yazmadı) · 🟢 çalışıyor. Kayıttaki süre aşılınca bekleme durumları (bitti, kabule hazır; sizi bekliyor; onay
-    bekliyor; bekliyor) sözünü korur, 🔴 ve "(N saattir)" alır (ör. "🔴 bekliyor (5 saattir)"); öteki her durum, "cevap
-    verildi, takım okumadı" dahil, 🔴 haber alınamadı olur.
+    yazmadı) · 🟢 çalışıyor. Kayıttaki süre aşılınca durdurma ve bekleme durumları (durdurma istendi; durduruldu;
+    bitti, kabule hazır; sizi bekliyor; onay bekliyor; bekliyor) sözünü korur, 🔴 ve "(N saattir)" alır (ör. "🔴 bekliyor
+    (5 saattir)"); öteki her durum, "cevap verildi, takım okumadı" dahil, 🔴 haber alınamadı olur.
   - Son haber: takımın son girdisinin saati.
 - **MVP:** yalnız MVP varsa, MVP başına bir satır ("MVP-…: 3 modülden 0'ı bitti").
 - **Biten:** kayıttaki son rapor saatinden beri bitenler, saatiyle; yoksa satır yazılmaz.

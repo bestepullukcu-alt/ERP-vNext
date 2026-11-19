@@ -4,7 +4,7 @@ description: "EES kulesi (yeni düzen): kule sohbetini çekirdek kart ve kule ka
 disable-model-invocation: true
 ---
 
-> **Üretilmiş kopya — elle düzenlemeyin.** Kaynak: `.ees/cards/core.md + .ees/cards/ct.md + .ees/skills/ct/SKILL.md` · kaynak özeti: `sha256:72eac11679d1` · yeniden üret: `python3 scripts/ees/sync_adapters.py`
+> **Üretilmiş kopya — elle düzenlemeyin.** Kaynak: `.ees/cards/core.md + .ees/cards/ct.md + .ees/skills/ct/SKILL.md` · kaynak özeti: `sha256:3f9cc546a2ba` · yeniden üret: `python3 scripts/ees/sync_adapters.py`
 
 # Çekirdek — her rolün her işte okuduğu kurallar
 
@@ -184,8 +184,9 @@ Adım 2 ve 6'daki sorular rapordan önce sorulur; rapor tek mesajdır.
    adlandırarak bir kez sorar ("Hâlâ sahip mi yazıyor?", yedeğin sohbetinde "Hâlâ G-06 mı yazıyor?") ve "evet" gelene dek karar kaydetmez.
 7. **Hatların haberini oku.** Durum, uyan ilk sırayla (anlamları şablonda): durdurma istendi ya da durduruldu › bitti,
    kabule hazır › sizi bekliyor › onay bekliyor › bekliyor › cevap verildi, takım okumadı › çalışıyor. Kayıttaki süre
-   aşılınca bekleme durumu (takım bir kişiyi bekliyor: bitti, kabule hazır; sizi bekliyor; onay bekliyor; bekliyor)
-   sözünü korur ve "(N saattir)" alır; öteki her durum (cevap verildi, takım okumadı dahil) "haber alınamadı" olur. Sayıları hattın yazdığı gibi al; yoksa "bildirilmedi".
+   aşılınca durdurma ve bekleme durumları (durdurma istendi; durduruldu; bitti, kabule hazır; sizi bekliyor; onay
+   bekliyor; bekliyor) sözünü korur ve "(N saattir)" alır; öteki her durum (cevap verildi, takım okumadı dahil) "haber
+   alınamadı" olur. Sayıları hattın yazdığı gibi al; yoksa "bildirilmedi".
 8. **İstekleri yerleştir.** İstek dosyalarını oku; her birinin hangi hatta ait olduğunu öner. Hiçbir hatta ait değilse yeni
    hat kişinin kararıdır.
 9. **Rapor.** Sahibe `.ees/templates/ct-summary.md` düzeninde tek mesaj; "Biten" son raporun saatinden beri olanlardır.
