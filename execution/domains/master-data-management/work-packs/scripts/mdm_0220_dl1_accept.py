@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-MDM-0220-DL1 — tek koşuluk kabul kanıtı (MOD-0220 §22 AC-T1…AC-T5; talimat MDM-0220-DL1-P v1.1, kart S-83, kule betiği).
+MDM-0220-DL1 — tek koşuluk kabul kanıtı (MOD-0220 §22 AC-T1…AC-T5; talimat MDM-0220-DL1-P v1.4, kart S-83, kule betiği).
 
 Kule yazar; işçi DEĞİŞTİRMEZ, KOPYALAMAZ, yerine başka betik koşmaz. Tek koşu, run_record altında, temiz ağaçta (aynı
 dizin iki kez verilir):
@@ -27,7 +27,7 @@ geri alınır, bekleme sırasında ağaç sabotajlı kalmaz.
         içerdiği için betiğe yazılamaz (döngü). Kapı: değişen her yol İzinli (LegalEntityModels.cs,
         services/Diten.MdmService/tests/**, docs/records/audits/2026-11/mdm-0220-dl1/**); src altında yalnız
         LegalEntityModels.cs; tests altında silinen / değişen yok (--diff-filter=DM boş); betik tabanda var ve taban..HEAD
-        arasında değişmedi. Talimat v1.1'in Expected HEAD'i (f304329e8) tabanın atası mı, bilgi olarak yazılır.
+        arasında değişmedi. Talimat v1.4 tabanının atası 30927094a tabanın atası mı, bilgi olarak yazılır.
   1  tests-app.trx/.log · tests-api.trx/.log · tests-summary.json
         DOĞRULA 1–2 süzgeci (FILTER, -c Debug; iki projede aynı), DITEN_TEST_MONGOD=/opt/homebrew/bin/mongod. Süzgeç
         §22'ye daraltılmıştır: yalnız AC-T1…T3 ve S1a…S6 beklenen kırmızılarının sınıfları ve
@@ -112,7 +112,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[5]
 SCRIPT = "execution/domains/master-data-management/work-packs/scripts/mdm_0220_dl1_accept.py"
 EVIDENCE_PREFIX = "docs/records/audits/2026-11/mdm-0220-dl1/"
-PROMPT_EXPECTED_HEAD = "f304329e88600a6d3f9d7c486a6c740497b8b52d"   # talimat v1.1 Expected HEAD (yalnız bilgi)
+PROMPT_EXPECTED_HEAD = "30927094acd618c73fc2b63d9ffbb6709f4c545e"   # talimat v1.4 tabanının atası (main 171bf8906 birleşmesi; yalnız bilgi)
 MONGOD = "/opt/homebrew/bin/mongod"
 FILTER_CLASSES = (
     "LegalEntityLookupApprovalStatusTests", "LegalEntityReferenceValidationTests", "LegalEntitiesControllerPermissionTests",
@@ -628,7 +628,7 @@ def sabotage_step() -> None:
             entry["tuttu"] = all(v["tuttu"] for v in entry["projeler"].values()) and len(entry["projeler"]) == len(sab.projects)
     finally:
         write_json("sabotage-summary.json", {
-            "kaynak": "execution/domains/master-data-management/work-packs/prompts/MDM-0220-DL1-v1.1.md DOĞRULA 8–14 (S1a…S6)",
+            "kaynak": "execution/domains/master-data-management/work-packs/prompts/MDM-0220-DL1-v1.4.md DOĞRULA 8–14 (S1a…S6)",
             "süzgeç": FILTER, "ölçüt": "adı verilen testler en az Failed kümesinde; toplam = taban toplamı; derleme hatası kırmızı sayılmaz",
             "ölçülen": sum(1 for e in entries if "tuttu" in e), "tanımlı": len(SABOTAGES),
             "hepsi_tuttu": len(entries) == len(SABOTAGES) and all(e.get("tuttu") for e in entries),
@@ -801,7 +801,7 @@ def sabotage_part(ac: str) -> tuple:
     entries = {e["sabotaj"]: e for e in (STATE.get("sabotage") or []) if "tuttu" in e}
     measured = all(k in entries for k in keys)
     ok = measured and all(entries[k]["tuttu"] for k in keys)
-    evidence = [{"artefakt": rel("sabotage-summary.json"), "satır": f"sabotajlar[{k}].tuttu"}]
+    evidence = [{"artefakt": rel("sabotage-summary.json"), "satır": f"sabotajlar[{', '.join(keys)}].tuttu"}]
     for s in SABOTAGES:
         if s.key in keys:
             evidence += [{"artefakt": rel(f"sabotage-{s.key}-{p}.trx"), "test": "outcome=Failed: " + ", ".join(
