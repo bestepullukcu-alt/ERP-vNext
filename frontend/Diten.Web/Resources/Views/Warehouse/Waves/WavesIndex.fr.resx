@@ -83,6 +83,33 @@
   <data name="ResponsiblePlaceholder" xml:space="preserve"><value>Rechercher une personne</value></data>
   <data name="Searching" xml:space="preserve"><value>Recherche…</value></data>
   <data name="SelectWarehouse" xml:space="preserve"><value>Sélectionnez un entrepôt pour voir ses vagues.</value></data>
+  <data name="Settings.CloseHint" xml:space="preserve"><value>Lorsqu'elle est activée, les tâches de prélèvement ne s'ouvrent qu'à la libération d'une vague. Si vous la désactivez, les tâches des commandes en attente s'ouvrent sans vague.</value></data>
+  <data name="Settings.Deferred" xml:space="preserve"><value>Commandes en attente d'une vague : {0}</value></data>
+  <data name="Settings.FieldManaged" xml:space="preserve"><value>Gestion par vagues activée</value></data>
+  <data name="Settings.FieldPendingMinutes" xml:space="preserve"><value>Seuil de tâche en attente (minutes)</value></data>
+  <data name="Settings.FieldRiskMinutes" xml:space="preserve"><value>Risque : minutes avant l'heure limite</value></data>
+  <data name="Settings.FieldRiskPercent" xml:space="preserve"><value>Risque : avancement du prélèvement (%)</value></data>
+  <data name="Settings.FieldTimeZone" xml:space="preserve"><value>Fuseau horaire</value></data>
+  <data name="Settings.PendingFailed" xml:space="preserve"><value>Les tâches de {0} commandes n'ont pas pu être ouvertes : {1}</value></data>
+  <data name="Settings.PendingRelease" xml:space="preserve"><value>La gestion par vagues a été désactivée : les tâches de {0} commandes ont été ouvertes sans vague ; {1} commandes attendent encore et seront ouvertes aux prochains passages.</value></data>
+  <data name="Settings.ReasonHint" xml:space="preserve"><value>10 à 500 caractères. Le motif est conservé dans l'historique du réglage.</value></data>
+  <data name="Settings.Releasing" xml:space="preserve"><value>Commandes en cours de libération : {0}</value></data>
+  <data name="Settings.SelectWarehouse" xml:space="preserve"><value>Sélectionnez d'abord un entrepôt.</value></data>
+  <data name="Settings.Stop.ConnectionError" xml:space="preserve"><value>Le passage s'est arrêté : le service de stock est injoignable. Les commandes restantes seront reprises au prochain passage.</value></data>
+  <data name="Settings.Stop.ListFullSkipLimit" xml:space="preserve"><value>Le passage s'est arrêté : la liste des commandes non ouvertes est pleine. Résolvez-les, puis les commandes restantes seront reprises.</value></data>
+  <data name="Settings.Stop.NewStuckLimit" xml:space="preserve"><value>Le passage s'est arrêté : trop de commandes n'ont pas pu être ouvertes en un passage. Les commandes restantes seront reprises au prochain passage.</value></data>
+  <data name="Settings.Stop.Reopened" xml:space="preserve"><value>Le passage s'est arrêté : la gestion par vagues a été réactivée entre-temps.</value></data>
+  <data name="Settings.Stop.RepeatedOrderErrors" xml:space="preserve"><value>Le passage s'est arrêté après des erreurs de commande répétées. Les commandes restantes seront reprises au prochain passage.</value></data>
+  <data name="Settings.Stop.RoundBudgetReached" xml:space="preserve"><value>Le passage a atteint sa limite. Les commandes restantes seront ouvertes au prochain passage.</value></data>
+  <data name="Settings.StopOther" xml:space="preserve"><value>Le passage s'est arrêté avant l'ouverture de toutes les commandes. Les commandes restantes seront reprises au prochain passage.</value></data>
+  <data name="Settings.StuckTitle" xml:space="preserve"><value>Commandes dont les tâches n'ont pas pu être ouvertes</value></data>
+  <data name="Settings.ThresholdsHint" xml:space="preserve"><value>Une vague est à risque lorsque son heure limite est plus proche que les minutes ci-dessus et que son prélèvement est sous le pourcentage. Une tâche qui attend plus que le seuil ouvre une exception.</value></data>
+  <data name="Settings.TimeZoneHint" xml:space="preserve"><value>Les heures limites sont lues sur cette horloge. Obligatoire tant que la gestion par vagues est activée.</value></data>
+  <data name="Settings.TimeZonePlaceholder" xml:space="preserve"><value>Sélectionnez un fuseau horaire</value></data>
+  <data name="Settings.Title" xml:space="preserve"><value>Réglages de vagues de l'entrepôt</value></data>
+  <data name="Settings.ValidationReason" xml:space="preserve"><value>Saisissez un motif de 10 à 500 caractères.</value></data>
+  <data name="Settings.ValidationThresholds" xml:space="preserve"><value>Saisissez des nombres entiers : minutes de 1 à 1440, pourcentage de 1 à 100.</value></data>
+  <data name="Settings.ValidationTimeZone" xml:space="preserve"><value>Sélectionnez le fuseau horaire : il est obligatoire tant que la gestion par vagues est activée.</value></data>
   <data name="ShipToHint" xml:space="preserve"><value>Facultatif. Les propositions ne retiennent que les commandes dont le nom, la ville, le code postal ou le pays de destination contient ce texte.</value></data>
   <data name="SuggestAdded" xml:space="preserve"><value>{0} commandes ont été ajoutées à la vague.</value></data>
   <data name="SuggestConfirm" xml:space="preserve"><value>Ajouter les {0} commandes proposées à la vague ?</value></data>
@@ -99,8 +126,10 @@
   <data name="Wave.Action.Confirm" xml:space="preserve"><value>Confirmer</value></data>
   <data name="Wave.Action.Edit" xml:space="preserve"><value>Modifier</value></data>
   <data name="Wave.Action.Open" xml:space="preserve"><value>Ouvrir</value></data>
+  <data name="Wave.Action.OpenSettings" xml:space="preserve"><value>Ouvrir Les Réglages</value></data>
   <data name="Wave.Action.Recall" xml:space="preserve"><value>Rappeler les Tâches Restantes</value></data>
   <data name="Wave.Action.Release" xml:space="preserve"><value>Libérer</value></data>
+  <data name="Wave.Action.Settings" xml:space="preserve"><value>Réglages Des Vagues</value></data>
   <data name="Wave.Action.Suggest" xml:space="preserve"><value>Proposer des Commandes</value></data>
   <data name="Wave.Error.COMPANY_NOT_SELECTED" xml:space="preserve"><value>Sélectionnez d'abord une société.</value></data>
   <data name="Wave.Error.CROSS_LE_FORBIDDEN" xml:space="preserve"><value>Cet enregistrement appartient à une autre société.</value></data>
@@ -149,6 +178,7 @@
   <data name="Wave.Saved.OrdersRemoved" xml:space="preserve"><value>Les commandes ont été retirées de la vague.</value></data>
   <data name="Wave.Saved.Recalled" xml:space="preserve"><value>Les tâches restantes ont été rappelées.</value></data>
   <data name="Wave.Saved.Released" xml:space="preserve"><value>La vague a été libérée.</value></data>
+  <data name="Wave.Saved.Settings" xml:space="preserve"><value>Les réglages de vagues de l'entrepôt ont été enregistrés.</value></data>
   <data name="Wave.Saved.Updated" xml:space="preserve"><value>La vague a été enregistrée.</value></data>
   <data name="Wave.Status.Cancelled" xml:space="preserve"><value>Annulée</value></data>
   <data name="Wave.Status.Completed" xml:space="preserve"><value>Terminée</value></data>

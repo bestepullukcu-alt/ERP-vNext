@@ -83,6 +83,33 @@
   <data name="ResponsiblePlaceholder" xml:space="preserve"><value>Kişi arayın</value></data>
   <data name="Searching" xml:space="preserve"><value>Aranıyor…</value></data>
   <data name="SelectWarehouse" xml:space="preserve"><value>Dalgalarını görmek için bir depo seçin.</value></data>
+  <data name="Settings.CloseHint" xml:space="preserve"><value>Açıkken toplama görevleri yalnız dalga serbest bırakılınca açılır. Kapatırsanız bekleyen siparişlerin toplama görevleri dalgasız açılır.</value></data>
+  <data name="Settings.Deferred" xml:space="preserve"><value>Dalga bekleyen sipariş: {0}</value></data>
+  <data name="Settings.FieldManaged" xml:space="preserve"><value>Dalga yönetimi açık</value></data>
+  <data name="Settings.FieldPendingMinutes" xml:space="preserve"><value>Bekleyen görev eşiği (dakika)</value></data>
+  <data name="Settings.FieldRiskMinutes" xml:space="preserve"><value>Risk: kesime kalan dakika</value></data>
+  <data name="Settings.FieldRiskPercent" xml:space="preserve"><value>Risk: toplama ilerlemesi (%)</value></data>
+  <data name="Settings.FieldTimeZone" xml:space="preserve"><value>Saat dilimi</value></data>
+  <data name="Settings.PendingFailed" xml:space="preserve"><value>{0} siparişin görevleri açılamadı: {1}</value></data>
+  <data name="Settings.PendingRelease" xml:space="preserve"><value>Dalga yönetimi kapatıldı: {0} siparişin toplama görevleri dalgasız açıldı; {1} sipariş hâlâ bekliyor ve sonraki turlarda açılacak.</value></data>
+  <data name="Settings.ReasonHint" xml:space="preserve"><value>10–500 karakter. Gerekçe ayarın olay geçmişinde saklanır.</value></data>
+  <data name="Settings.Releasing" xml:space="preserve"><value>Serbest bırakılmakta olan sipariş: {0}</value></data>
+  <data name="Settings.SelectWarehouse" xml:space="preserve"><value>Önce bir depo seçin.</value></data>
+  <data name="Settings.Stop.ConnectionError" xml:space="preserve"><value>Tur durdu: stok servisine ulaşılamadı. Kalan siparişler sonraki turda denenecek.</value></data>
+  <data name="Settings.Stop.ListFullSkipLimit" xml:space="preserve"><value>Tur durdu: açılamayan siparişler listesi dolu. Onları çözün; kalan siparişler yeniden denenecek.</value></data>
+  <data name="Settings.Stop.NewStuckLimit" xml:space="preserve"><value>Tur durdu: tek turda açılamayan sipariş sınırına ulaşıldı. Kalan siparişler sonraki turda denenecek.</value></data>
+  <data name="Settings.Stop.Reopened" xml:space="preserve"><value>Tur durdu: dalga yönetimi bu arada yeniden açıldı.</value></data>
+  <data name="Settings.Stop.RepeatedOrderErrors" xml:space="preserve"><value>Tur art arda sipariş hataları nedeniyle durdu. Kalan siparişler sonraki turda denenecek.</value></data>
+  <data name="Settings.Stop.RoundBudgetReached" xml:space="preserve"><value>Tur sınırına ulaştı. Kalan siparişler sonraki turda açılacak.</value></data>
+  <data name="Settings.StopOther" xml:space="preserve"><value>Tur bütün siparişler açılmadan durdu. Kalan siparişler sonraki turda denenecek.</value></data>
+  <data name="Settings.StuckTitle" xml:space="preserve"><value>Görevi açılamayan siparişler</value></data>
+  <data name="Settings.ThresholdsHint" xml:space="preserve"><value>Kesime yukarıdaki dakikadan az kalmış ve toplaması yüzdenin altında olan dalga risklidir. Eşikten uzun bekleyen görev istisna açar.</value></data>
+  <data name="Settings.TimeZoneHint" xml:space="preserve"><value>Kesim saatleri bu saat dilimine göre okunur. Dalga yönetimi açıkken zorunludur.</value></data>
+  <data name="Settings.TimeZonePlaceholder" xml:space="preserve"><value>Saat dilimi seçin</value></data>
+  <data name="Settings.Title" xml:space="preserve"><value>Depo dalga ayarı</value></data>
+  <data name="Settings.ValidationReason" xml:space="preserve"><value>10–500 karakterlik bir gerekçe yazın.</value></data>
+  <data name="Settings.ValidationThresholds" xml:space="preserve"><value>Tam sayı girin: dakikalar 1–1440, yüzde 1–100.</value></data>
+  <data name="Settings.ValidationTimeZone" xml:space="preserve"><value>Saat dilimini seçin: dalga yönetimi açıkken zorunludur.</value></data>
   <data name="ShipToHint" xml:space="preserve"><value>İsteğe bağlı. Öneriler yalnız sevk adı, şehri, posta kodu ya da ülkesi bu metni içeren siparişleri alır.</value></data>
   <data name="SuggestAdded" xml:space="preserve"><value>{0} sipariş dalgaya eklendi.</value></data>
   <data name="SuggestConfirm" xml:space="preserve"><value>Önerilen {0} sipariş dalgaya eklensin mi?</value></data>
@@ -99,8 +126,10 @@
   <data name="Wave.Action.Confirm" xml:space="preserve"><value>Onayla</value></data>
   <data name="Wave.Action.Edit" xml:space="preserve"><value>Düzenle</value></data>
   <data name="Wave.Action.Open" xml:space="preserve"><value>Aç</value></data>
+  <data name="Wave.Action.OpenSettings" xml:space="preserve"><value>Dalga Ayarını Aç</value></data>
   <data name="Wave.Action.Recall" xml:space="preserve"><value>Kalan Görevleri Geri Çek</value></data>
   <data name="Wave.Action.Release" xml:space="preserve"><value>Serbest Bırak</value></data>
+  <data name="Wave.Action.Settings" xml:space="preserve"><value>Dalga Ayarı</value></data>
   <data name="Wave.Action.Suggest" xml:space="preserve"><value>Siparişleri Öner</value></data>
   <data name="Wave.Error.COMPANY_NOT_SELECTED" xml:space="preserve"><value>Önce bir şirket seçin.</value></data>
   <data name="Wave.Error.CROSS_LE_FORBIDDEN" xml:space="preserve"><value>Bu kayıt başka bir şirkete ait.</value></data>
@@ -149,6 +178,7 @@
   <data name="Wave.Saved.OrdersRemoved" xml:space="preserve"><value>Siparişler dalgadan çıkarıldı.</value></data>
   <data name="Wave.Saved.Recalled" xml:space="preserve"><value>Kalan görevler geri çekildi.</value></data>
   <data name="Wave.Saved.Released" xml:space="preserve"><value>Dalga serbest bırakıldı.</value></data>
+  <data name="Wave.Saved.Settings" xml:space="preserve"><value>Depo dalga ayarı kaydedildi.</value></data>
   <data name="Wave.Saved.Updated" xml:space="preserve"><value>Dalga kaydedildi.</value></data>
   <data name="Wave.Status.Cancelled" xml:space="preserve"><value>İptal edildi</value></data>
   <data name="Wave.Status.Completed" xml:space="preserve"><value>Tamamlandı</value></data>

@@ -214,6 +214,21 @@ public sealed class WavesController : Controller
         return reply.IsSuccess ? Content(reply.Body, "application/json") : Failed("dashboard", reply);
     }
 
+    // The settings panel (FU-0180-SETTINGS-UI): the warehouse's wave setting (+ its ETag; W/"0" while nothing is stored yet) and what the service
+    // counts for the warehouse. A read of the page: warehouse.waves.read.
+    [HttpGet("settings/{warehouseId}")]
+    public async Task<IActionResult> Settings(string warehouseId, CancellationToken ct)
+    {
+        if (!_permissions.Has(WavePermissionKeys.Read)) return Refuse(403, null, null);
+        if (!WarehouseProxy.TryId(warehouseId, out var id)) return Refuse(400, "VALIDATION_ERROR", null);
+        var gateway = WaveProxy.Gateway(_httpClient, _gatewayUrl, Request, User);
+        if (gateway is null) return Refuse(401, null, null);
+        var reply = await gateway.GetAsync($"{Base}/settings/{id}", ct);
+        if (!reply.IsSuccess) return Failed("settings", reply);
+        if (WaveProxy.Node(reply) is not JsonObject settings) return Refuse(503, null, reply.CorrelationId);
+        return Json(new { settings, etag = WaveProxy.ETag(reply, settings), contractVersion = WaveProxy.ContractVersion });
+    }
+
     // QuickView / the detail page's head: the wave (+ its ETag) with the names of its people.
     [HttpGet("wave/{id}")]
     public async Task<IActionResult> Detail(string id, CancellationToken ct)
@@ -397,7 +412,50 @@ public sealed class WavesController : Controller
     public Task<IActionResult> RemoveOrders(string id, [FromBody] WaveWriteRequest? model, CancellationToken ct)
         => OrdersAsync("remove-orders", id, model, w => $"{Base}/{w}/orders/remove", "Wave.Saved.OrdersRemoved", ct);
 
+    // The settings panel's one write (pack §4.5, §8.13): the WHOLE setting of the warehouse with a reason, its own key
+    // (warehouse.waves.settings.configure), a compare-and-set on the setting's version. Switching wave management off makes the service open the
+    // pending orders' tasks in the same request: its pendingRelease travels back inside the setting, untouched.
+    [HttpPost("settings/{warehouseId}")]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> SaveSettings(string warehouseId, [FromBody] WaveWriteRequest? model, CancellationToken ct)
+    {
+        if (!_permissions.Has(WavePermissionKeys.SettingsConfigure)) return Refuse(403, null, null);
+        if (!WarehouseProxy.TryId(warehouseId, out var id) || model is null || !WarehouseProxy.IsKey(model.IdempotencyKey) || !WarehouseProxy.IsETag(model.IfMatch)
+            || SettingsBody(model) is not { } body)
+            return Refuse(400, "VALIDATION_ERROR", null);
+        var key = Guid.Parse(model.IdempotencyKey!).ToString("D");
+        body["idempotencyKey"] = key;
+        if (!string.IsNullOrWhiteSpace(model.Reason)) body["reason"] = model.Reason.Trim(); // the service owns WAVE_REASON_REQUIRED (10–500)
+        var gateway = WaveProxy.Gateway(_httpClient, _gatewayUrl, Request, User);
+        if (gateway is null) return Refuse(401, null, null);
+        var reply = await gateway.SendAsync(HttpMethod.Post, $"{Base}/settings/{id}/update", body, key, model.IfMatch, ct);
+        if (!reply.IsSuccess) return Failed("settings-update", reply);
+        var settings = WaveProxy.Node(reply);
+        return Json(new { success = true, settings, etag = WaveProxy.ETag(reply, settings), message = _localizer["Wave.Saved.Settings"].Value });
+    }
+
     // ── helpers ──────────────────────────────────────────────────────────────────────────────────────────
+
+    /// <summary>
+    /// The warehouse setting (draft §3.4: five members, all of them every time) as the service's body; null when a member is missing or outside
+    /// the contract's ranges, or when wave management is on without a time zone (the service's rule, refused here before the Gateway).
+    /// </summary>
+    public static Dictionary<string, object?>? SettingsBody(WaveWriteRequest model)
+    {
+        if (model.WaveManaged is not { } managed) return null;
+        if (model.RiskMinutesBeforeCutoff is not (>= 1 and <= 1440) || model.RiskProgressPercent is not (>= 1 and <= 100) || model.PendingTaskMinutes is not (>= 1 and <= 1440))
+            return null;
+        var zone = string.IsNullOrWhiteSpace(model.TimeZoneId) ? null : model.TimeZoneId.Trim();
+        if (managed && zone is null) return null;
+        if (zone is { Length: > 64 }) return null;
+        var body = new Dictionary<string, object?>
+        {
+            ["waveManaged"] = managed, ["riskMinutesBeforeCutoff"] = model.RiskMinutesBeforeCutoff, ["riskProgressPercent"] = model.RiskProgressPercent,
+            ["pendingTaskMinutes"] = model.PendingTaskMinutes
+        };
+        if (zone is not null) body["timeZoneId"] = zone;
+        return body;
+    }
 
     /// <summary>The Draft form (8 fields, pack §4.1) as the service's body; null when a member is outside the contract's shapes.</summary>
     public static Dictionary<string, object?>? FormBody(WaveWriteRequest model)

@@ -1,0 +1,104 @@
+@model Diten.Web.Models.Warehouse.WaveWriteRequest
+@using Diten.Web.Views.Warehouse.Waves
+@using Microsoft.AspNetCore.Mvc.Localization
+@inject IHtmlLocalizer<WavesIndex> Localizer
+@inject IHtmlLocalizer<Diten.Web.SharedResource> SharedLocalizer
+@*
+    The warehouse's wave setting (FU-0180-SETTINGS-UI; pack §4.5, §8.13; draft §3.4 WaveWarehouseSettings): the warehouse (shown, never chosen here
+    — it is the dashboard's warehouse), wave management on / off, the time zone (IANA; required while wave management is on), the three thresholds
+    and the reason every setting write needs. Index.cshtml draws this panel ONLY for a reader holding warehouse.waves.settings.configure. The form
+    is filled and sent by settings.js (no asp-for binding); the model directive names the write contract it produces (WaveWriteRequest).
+*@
+<div class="offcanvas offcanvas-end" tabindex="-1" id="offcanvasWaveSettings" aria-labelledby="offcanvasWaveSettingsLabel">
+    <div class="offcanvas-header p-4">
+        <h5 id="offcanvasWaveSettingsLabel" class="offcanvas-title">@Localizer["Settings.Title"]</h5>
+        <button type="button" class="btn-close text-reset wh-touch" data-bs-dismiss="offcanvas" aria-label="@SharedLocalizer["Cancel"]"></button>
+    </div>
+
+    <div class="offcanvas-body border-top p-4">
+        <div id="wsAlert" class="alert alert-danger d-none" role="alert"></div>
+        <div id="wsResult" class="alert alert-info d-none" role="status" aria-live="polite"></div>
+
+        <form id="formWaveSettings" class="pt-0" novalidate>
+            @Html.AntiForgeryToken()
+            <div class="row g-4">
+                <div class="col-12">
+                    <label for="wsWarehouse" class="form-label fw-medium">@Localizer["FieldWarehouse"]</label>
+                    <div class="diten-field">
+                        <i class="bx bx-buildings diten-field-icon" aria-hidden="true"></i>
+                        <input type="text" id="wsWarehouse" class="form-control" readonly />
+                    </div>
+                </div>
+
+                <div class="col-12">
+                    <div class="form-check form-switch">
+                        <input class="form-check-input" type="checkbox" role="switch" id="wsManaged" />
+                        <label class="form-check-label fw-medium" for="wsManaged">@Localizer["Settings.FieldManaged"]</label>
+                    </div>
+                    <small class="text-muted d-block mt-1">@Localizer["Settings.CloseHint"]</small>
+                </div>
+
+                <div class="col-12">
+                    <label for="wsTimeZone" class="form-label fw-medium">@Localizer["Settings.FieldTimeZone"] <span class="text-danger">*</span></label>
+                    <div class="diten-field">
+                        <i class="bx bx-globe diten-field-icon" aria-hidden="true"></i>
+                        <select id="wsTimeZone" class="form-select" data-placeholder="@Localizer["Settings.TimeZonePlaceholder"]"><option value=""></option></select>
+                    </div>
+                    <small class="text-muted d-block mt-1">@Localizer["Settings.TimeZoneHint"]</small>
+                    <div class="invalid-feedback d-block" id="wsTimeZoneError"></div>
+                </div>
+
+                <div class="col-12 col-sm-6">
+                    <label for="wsRiskMinutes" class="form-label fw-medium">@Localizer["Settings.FieldRiskMinutes"] <span class="text-danger">*</span></label>
+                    <div class="diten-field">
+                        <i class="bx bx-time-five diten-field-icon" aria-hidden="true"></i>
+                        <input type="number" id="wsRiskMinutes" class="form-control" min="1" max="1440" step="1" inputmode="numeric" required />
+                    </div>
+                </div>
+
+                <div class="col-12 col-sm-6">
+                    <label for="wsRiskPercent" class="form-label fw-medium">@Localizer["Settings.FieldRiskPercent"] <span class="text-danger">*</span></label>
+                    <div class="diten-field">
+                        <i class="bx bx-bar-chart-alt-2 diten-field-icon" aria-hidden="true"></i>
+                        <input type="number" id="wsRiskPercent" class="form-control" min="1" max="100" step="1" inputmode="numeric" required />
+                    </div>
+                </div>
+
+                <div class="col-12">
+                    <label for="wsPendingMinutes" class="form-label fw-medium">@Localizer["Settings.FieldPendingMinutes"] <span class="text-danger">*</span></label>
+                    <div class="diten-field">
+                        <i class="bx bx-hourglass diten-field-icon" aria-hidden="true"></i>
+                        <input type="number" id="wsPendingMinutes" class="form-control" min="1" max="1440" step="1" inputmode="numeric" required />
+                    </div>
+                    <small class="text-muted d-block mt-1">@Localizer["Settings.ThresholdsHint"]</small>
+                    <div class="invalid-feedback d-block" id="wsThresholdError"></div>
+                </div>
+
+                <div class="col-12">
+                    <label for="wsReason" class="form-label fw-medium">@Localizer["FieldReason"] <span class="text-danger">*</span></label>
+                    <div class="diten-field">
+                        <i class="bx bx-note diten-field-icon diten-field-icon--top" aria-hidden="true"></i>
+                        <textarea id="wsReason" class="form-control" rows="3" minlength="10" maxlength="500" required></textarea>
+                    </div>
+                    <small class="text-muted d-block mt-1">@Localizer["Settings.ReasonHint"]</small>
+                    <div class="invalid-feedback d-block" id="wsReasonError"></div>
+                </div>
+            </div>
+        </form>
+
+        @* What the service counts for this warehouse — read only. *@
+        <section class="card backbone-preview-section p-4 mt-4">
+            <p class="small mb-1" id="wsDeferred"></p>
+            <p class="small mb-0" id="wsReleasing"></p>
+            <div class="d-none mt-3" id="wsStuckBlock">
+                <h6 class="mb-2"><i class="bx bx-error me-1" aria-hidden="true"></i>@Localizer["Settings.StuckTitle"]</h6>
+                <ul class="small mb-0 ps-3" id="wsStuck"></ul>
+            </div>
+        </section>
+    </div>
+
+    <div class="offcanvas-footer backbone-offcanvas-actions border-top p-4 d-flex justify-content-between gap-2">
+        <button type="button" class="btn btn-label-secondary" data-bs-dismiss="offcanvas">@SharedLocalizer["Cancel"]</button>
+        <button data-dt-primary="chord" type="button" id="btnSaveWaveSettings" class="btn btn-primary">@SharedLocalizer["Save"]</button>
+    </div>
+</div>

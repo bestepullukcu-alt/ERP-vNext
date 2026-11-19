@@ -43,7 +43,7 @@ public sealed class WavePlanningScreensTests(WebApplicationFactory<Program> fact
     [
         "inlineFilterHost", "skeleton-loader", "data-dt-data-mode", "<h5 class=\"mb-0", "offcanvasDetailsPreview", "offcanvasCreateEdit", "dt-waves", "dt-waveexceptions",
         "data-wv-kpi", "wd-body", "wd-tabs", "wd-btn-", "wvReasonModal", "wdReasonModal", "inventory-company-selector", "Waves/index.js", "Waves/details.js",
-        "WavePlanner/planner.js", "WaveExceptions/index.js", "wp-board", "formWave"
+        "WavePlanner/planner.js", "WaveExceptions/index.js", "wp-board", "formWave", "btnWaveSettings", "offcanvasWaveSettings", "Waves/settings.js"
     ];
 
     // (view, the page's own key, a key that is NOT the page's)
@@ -62,7 +62,7 @@ public sealed class WavePlanningScreensTests(WebApplicationFactory<Program> fact
     {
         // every wave key except the page's own, and MOD-0178's keys: none of them opens the page
         var others = new[] { otherKey, WavePermissionKeys.Create, WavePermissionKeys.Update, WavePermissionKeys.Cancel, WavePermissionKeys.Release, WavePermissionKeys.Recall,
-            WavePermissionKeys.ExceptionsResolve, WarehousePermissionKeys.PickTasksRead }.Where(k => k != pageKey).ToArray();
+            WavePermissionKeys.ExceptionsResolve, WavePermissionKeys.SettingsConfigure, WarehousePermissionKeys.PickTasksRead }.Where(k => k != pageKey).ToArray();
         var html = await RenderAsync(view, "en", false, others);
 
         Assert.Contains("diten-access-denied", html, StringComparison.Ordinal);
@@ -285,6 +285,73 @@ public sealed class WavePlanningScreensTests(WebApplicationFactory<Program> fact
         Assert.Equal("Sevke hazır", words.GetProperty("Wave.ShipStatus.ReadyToShip").GetString());
         Assert.Contains("Waves/details.js", html, StringComparison.Ordinal);
         Assert.Contains("ViewData[\"PageCode\"] = \"WAVEDETAIL\";", File.ReadAllText(Path.Combine(Web, "Views", "Warehouse", "Waves", "Details.cshtml")), StringComparison.Ordinal);
+    }
+
+    // ── the warehouse's wave setting (FU-0180-SETTINGS-UI): its own key draws the button and the panel ───────────────────
+
+    private static readonly string[] SettingsMarkers = ["btnWaveSettings", "offcanvasWaveSettings", "formWaveSettings", "btnSaveWaveSettings", "Waves/settings.js", "btnOpenWaveSettings"];
+
+    [Fact]
+    public async Task Without_the_configure_key_there_is_no_settings_button_no_panel_and_no_script_whatever_else_the_reader_holds()
+    {
+        var html = await RenderAsync(Dashboard, "en", true, WavePermissionKeys.Read, WavePermissionKeys.Create, WavePermissionKeys.Update, WavePermissionKeys.Cancel,
+            WavePermissionKeys.Release, WavePermissionKeys.Recall, WavePermissionKeys.ExceptionsRead, WavePermissionKeys.ExceptionsResolve);
+
+        Assert.Contains("formWave", html, StringComparison.Ordinal);
+        foreach (var marker in SettingsMarkers) Assert.False(html.Contains(marker, StringComparison.Ordinal), $"a reader without the configure key gets {marker}");
+    }
+
+    /// <summary>S-ST5: draw the panel without asking for the configure key → the test above is red.</summary>
+    [Fact]
+    public async Task The_configure_key_draws_the_settings_button_and_the_panel_with_the_settings_fields_and_the_reason()
+    {
+        var html = await RenderAsync(Dashboard, "tr", true, WavePermissionKeys.Read, WavePermissionKeys.SettingsConfigure);
+
+        Assert.Matches("<button[^>]*id=\"btnWaveSettings\"[^>]*>.*?Dalga Ayarı</button>", html);
+        Assert.Contains(">Depo dalga ayarı</h5>", html, StringComparison.Ordinal);
+        var form = Between(html, "id=\"formWaveSettings\"", "</form>");
+        // draft §3.4 WaveWarehouseSettings: the warehouse (shown), the five members a user writes, and the reason — nothing else
+        Assert.Equal(["wsWarehouse", "wsManaged", "wsTimeZone", "wsRiskMinutes", "wsRiskPercent", "wsPendingMinutes", "wsReason"],
+            Regex.Matches(form, "<(?:input|select|textarea)[^>]*\\sid=\"(ws\\w+)\"").Select(m => m.Groups[1].Value));
+        Assert.Matches("<input[^>]*id=\"wsWarehouse\"[^>]*readonly", form);                                  // the dashboard's warehouse: shown, not chosen here
+        Assert.Contains("__RequestVerificationToken", form, StringComparison.Ordinal);                        // this reader has no other form on the page
+        Assert.Matches("<input[^>]*id=\"wsRiskMinutes\"[^>]*min=\"1\" max=\"1440\"", form);
+        Assert.Matches("<input[^>]*id=\"wsRiskPercent\"[^>]*min=\"1\" max=\"100\"", form);
+        Assert.Matches("<textarea[^>]*id=\"wsReason\"[^>]*minlength=\"10\" maxlength=\"500\"", form);
+        Assert.Matches("<button[^>]*data-dt-primary=\"chord\"[^>]*id=\"btnSaveWaveSettings\"", html);      // BL-586: switching wave management is consequential
+        Assert.Contains("id=\"wsResult\"", html, StringComparison.Ordinal);                                  // where the pendingRelease answer is written
+        Assert.True(html.IndexOf("Waves/settings.js", StringComparison.Ordinal) < html.IndexOf("Waves/index.js", StringComparison.Ordinal), "settings.js must load before index.js");
+        // this reader may not create a wave: no wave form, so no link from its refusal either
+        foreach (var marker in new[] { "formWave\"", "btnOpenWaveSettings", "offcanvasCreateEdit" }) Assert.DoesNotContain(marker, html, StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public async Task The_wave_form_offers_the_way_to_the_setting_only_to_a_reader_who_may_configure()
+    {
+        var planner = await RenderAsync(Dashboard, "tr", false, WavePermissionKeys.Read, WavePermissionKeys.Create, WavePermissionKeys.SettingsConfigure);
+        Assert.Matches("<button[^>]*id=\"btnOpenWaveSettings\"[^>]*class=\"[^\"]*d-none[^\"]*\"[^>]*>.*?Dalga Ayarını Aç</button>", planner);   // hidden until WAVE_SETTINGS_REQUIRED
+
+        var script = File.ReadAllText(Path.Combine(Web, "wwwroot", "assets", "js", "Warehouse", "Waves", "index.js"));
+        Assert.Contains("answer.json?.error?.code !== 'WAVE_SETTINGS_REQUIRED'", script, StringComparison.Ordinal);
+    }
+
+    [Theory]
+    [InlineData("tr", "Saat dilimi", "Dalga yönetimi açık")]
+    [InlineData("ar", "المنطقة الزمنية", "إدارة الموجات مفعّلة")]
+    [InlineData("zh", "时区", "已开启波次管理")]
+    public async Task The_settings_panel_is_drawn_in_the_pages_language(string culture, string zone, string managed)
+    {
+        var html = await RenderAsync(Dashboard, culture, false, WavePermissionKeys.Read, WavePermissionKeys.SettingsConfigure);
+        Assert.Contains(zone, html, StringComparison.Ordinal);
+        Assert.Contains(managed, html, StringComparison.Ordinal);
+        // the script's words travel in the page's language too (the l10n payload carries the whole family)
+        var english = await ScriptWordAsync("Settings.SelectWarehouse", "en");
+        var word = await ScriptWordAsync("Settings.SelectWarehouse", culture);
+        Assert.Equal("Select a warehouse first.", english);
+        Assert.False(string.IsNullOrWhiteSpace(word));
+        Assert.NotEqual(english, word);
+        if (culture == "tr") Assert.Equal("Önce bir depo seçin.", word);
+        Assert.NotEqual(await ScriptWordAsync("Settings.Stop.RoundBudgetReached", "en"), await ScriptWordAsync("Settings.Stop.RoundBudgetReached", culture));
     }
 
     private async Task<string> ScriptWordAsync(string key, string culture)

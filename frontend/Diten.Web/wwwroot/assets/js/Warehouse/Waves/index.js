@@ -270,8 +270,19 @@ const WavesList = (function () {
         $el.trigger('change');
     };
 
+    // ─── The warehouse's wave setting (settings.js; the button and the panel exist only with warehouse.waves.settings.configure) ───
+    const chosenWarehouse = (selectId) => {
+        const chosen = window.jQuery?.(byId(selectId))?.select2?.('data')?.[0];
+        return chosen?.id ? { id: chosen.id, text: chosen.text } : null;
+    };
+    const openSettings = (warehouse) => {
+        if (!warehouse) { window.showToast?.(W('Settings.SelectWarehouse'), 'warning'); return; }
+        window.WaveSettings?.open(warehouse, { onSaved: reload });
+    };
+
     const clearFormErrors = () => {
         showAlert('formWaveAlert', '');
+        byId('btnOpenWaveSettings')?.classList.add('d-none');
         ['wvWarehouseError', 'wvCutoffError'].forEach((id) => { const el = byId(id); if (el) el.textContent = ''; });
     };
 
@@ -345,7 +356,12 @@ const WavesList = (function () {
         const answer = formState.mode === 'create'
             ? await post(`${root}/create`, body)
             : await post(`${root}/edit/${encodeURIComponent(formState.wave.waveId)}`, Object.assign(body, { ifMatch: formState.etag }));
-        if (!answer.ok) { showAlert('formWaveAlert', failure(answer)); return; }
+        if (!answer.ok) {
+            showAlert('formWaveAlert', failure(answer));
+            // the warehouse takes no waves yet: the reader who may configure it gets the way to its setting
+            byId('btnOpenWaveSettings')?.classList.toggle('d-none', answer.json?.error?.code !== 'WAVE_SETTINGS_REQUIRED');
+            return;
+        }
         offcanvas('offcanvasCreateEdit')?.hide();
         window.showToast?.(answer.json?.message || '', 'success');
         reload();
@@ -442,6 +458,12 @@ const WavesList = (function () {
     const bindEvents = () => {
         byId('btnSaveWave')?.addEventListener('click', submitForm);
         byId('btnSuggestOrders')?.addEventListener('click', suggestOrders);
+        byId('btnWaveSettings')?.addEventListener('click', () => openSettings(chosenWarehouse('filterWarehouse')));
+        byId('btnOpenWaveSettings')?.addEventListener('click', () => {
+            const warehouse = chosenWarehouse('wvWarehouse');
+            offcanvas('offcanvasCreateEdit')?.hide();
+            openSettings(warehouse);
+        });
         byId('oc-btn-edit')?.addEventListener('click', () => current && openEdit(current.wave.waveId));
         byId('oc-btn-release')?.addEventListener('click', () => current && release({ waveId: current.wave.waveId, etag: current.etag, number: current.wave.number }));
         byId('oc-btn-cancel')?.addEventListener('click', () => current && cancelRow({ waveId: current.wave.waveId, etag: current.etag, number: current.wave.number }));

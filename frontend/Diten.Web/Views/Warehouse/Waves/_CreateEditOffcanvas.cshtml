@@ -19,6 +19,11 @@
 
     <div class="offcanvas-body border-top p-4">
         <div id="formWaveAlert" class="alert alert-danger d-none" role="alert"></div>
+        @if (Perms.Has(WavePermissionKeys.SettingsConfigure))
+        {
+            @* WAVE_SETTINGS_REQUIRED: the reader who may configure the warehouse gets the way to the setting next to the refusal (index.js shows it). *@
+            <button type="button" id="btnOpenWaveSettings" class="btn btn-sm btn-label-primary d-none mb-3"><i class="bx bx-cog me-1" aria-hidden="true"></i>@Localizer["Wave.Action.OpenSettings"]</button>
+        }
 
         <form id="formWave" class="pt-0" novalidate>
             @Html.AntiForgeryToken()

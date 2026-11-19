@@ -55,6 +55,8 @@ public sealed class WavePlanningL10nAndHelpTests(WebApplicationFactory<Program> 
         ["Wave.Status."] = [.. WaveProxy.Statuses],
         ["Wave.Type."] = [.. WaveProxy.WaveTypes],
         ["Wave.LimitWarning."] = ["MaxOrders", "MaxLines"],
+        // FU-0180-SETTINGS-UI: why a pending-order round stopped (WaveRules.Stop*; draft §3.9 PendingRelease.stopReason)
+        ["Settings.Stop."] = ["ConnectionError", "RepeatedOrderErrors", "NewStuckLimit", "Reopened", "RoundBudgetReached", "ListFullSkipLimit"],
         ["Planner.Ineligible."] = ["AllocationPending"],
         ["WaveException.Status."] = [.. WaveProxy.ExceptionStatuses],
         ["WaveException.Kind."] = [.. WaveProxy.ExceptionKinds],
@@ -100,7 +102,7 @@ public sealed class WavePlanningL10nAndHelpTests(WebApplicationFactory<Program> 
         return marker switch
         {
             "WavesIndex" => Directory.GetFiles(Path.Combine(views, "Waves"), "*.cshtml").Where(f => !f.EndsWith("Details.cshtml", StringComparison.Ordinal))
-                .Append(Path.Combine(js, "Waves", "index.js")).Append(Path.Combine(Web, "Controllers", "WavesController.cs")),
+                .Append(Path.Combine(js, "Waves", "index.js")).Append(Path.Combine(js, "Waves", "settings.js")).Append(Path.Combine(Web, "Controllers", "WavesController.cs")),
             "WavesDetails" => [Path.Combine(views, "Waves", "Details.cshtml"), Path.Combine(js, "Waves", "details.js")],
             "WavePlannerIndex" => Directory.GetFiles(Path.Combine(views, "WavePlanner"), "*.cshtml")
                 .Append(Path.Combine(js, "WavePlanner", "index.js")).Append(Path.Combine(js, "WavePlanner", "planner.js"))

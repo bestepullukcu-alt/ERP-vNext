@@ -18,6 +18,9 @@ public static class WavePermissionKeys
     public const string Recall = "warehouse.waves.recall";
     public const string ExceptionsRead = "warehouse.waves.exceptions.read";
     public const string ExceptionsResolve = "warehouse.waves.exceptions.resolve";
+
+    /// <summary>The warehouse's wave setting (pack §4.5; Q-6 = B: its own key). It gates the settings panel of the Wave Dashboard.</summary>
+    public const string SettingsConfigure = "warehouse.waves.settings.configure";
 }
 
 /// <summary>
@@ -160,4 +163,11 @@ public sealed class WaveWriteRequest
     public string? Via { get; set; }
     public string? Action { get; set; }
     public string? TargetWaveId { get; set; }
+
+    // the warehouse's wave setting (draft §3.4 WaveWarehouseSettings; the reason above is required by the service)
+    public bool? WaveManaged { get; set; }
+    public string? TimeZoneId { get; set; }
+    public int? RiskMinutesBeforeCutoff { get; set; }
+    public int? RiskProgressPercent { get; set; }
+    public int? PendingTaskMinutes { get; set; }
 }

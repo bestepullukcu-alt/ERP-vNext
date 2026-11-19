@@ -65,7 +65,7 @@ public sealed class WavePlanningProxyControllerTests
     // ── antiforgery and permissions ──────────────────────────────────────────────────────────────────────
 
     [Theory]
-    [InlineData(typeof(WavesController), 7)]
+    [InlineData(typeof(WavesController), 8)]                  // 7 wave writes + the warehouse setting
     [InlineData(typeof(WavePlannerController), 2)]
     [InlineData(typeof(WaveExceptionsController), 1)]
     public void Every_write_carries_the_antiforgery_check_every_action_one_verb_and_there_is_no_delete(Type controller, int writes)
@@ -92,6 +92,7 @@ public sealed class WavePlanningProxyControllerTests
             await WavesOf(gateway, others, ("start", "0"), ("length", "25"), ("warehouseId", WarehouseId)).List(CancellationToken.None),
             await WavesOf(gateway, others, ("warehouseId", WarehouseId)).Export(CancellationToken.None),                // S-EX5: the file needs the page's read key
             await WavesOf(gateway, others).Dashboard(WarehouseId, CancellationToken.None),
+            await WavesOf(gateway, [.. others, WavePermissionKeys.SettingsConfigure]).Settings(WarehouseId, CancellationToken.None),   // the setting is read with the page's key
             await WavesOf(gateway, others).Detail(WaveId, CancellationToken.None),
             await WavesOf(gateway, others).Orders(WaveId, 1, CancellationToken.None),
             await WavesOf(gateway, others).Tasks(WaveId, 1, CancellationToken.None),
@@ -128,6 +129,7 @@ public sealed class WavePlanningProxyControllerTests
     [InlineData("planner-add", WavePermissionKeys.Update)]
     [InlineData("planner-remove", WavePermissionKeys.Update)]
     [InlineData("resolve", WavePermissionKeys.ExceptionsResolve)]
+    [InlineData("settings", WavePermissionKeys.SettingsConfigure)]
     public async Task Every_write_is_refused_without_its_own_key_and_passes_with_it(string action, string ownKey)
     {
         async Task<IActionResult> SendAsync(FakeGateway gateway, string[] keys) => action switch
@@ -141,6 +143,7 @@ public sealed class WavePlanningProxyControllerTests
             "remove-orders" => await WavesOf(gateway, keys).RemoveOrders(WaveId, Form(), CancellationToken.None),
             "planner-add" => await PlannerOf(gateway, keys).AddOrders(WaveId, Form(), CancellationToken.None),
             "planner-remove" => await PlannerOf(gateway, keys).RemoveOrders(WaveId, Form(), CancellationToken.None),
+            "settings" => await WavesOf(gateway, keys).SaveSettings(WarehouseId, SettingsForm("W/\"3\""), CancellationToken.None),
             _ => await ExceptionsOf(gateway, keys).Resolve(ExceptionId, Form(), CancellationToken.None)
         };
 
@@ -534,6 +537,140 @@ public sealed class WavePlanningProxyControllerTests
         var without = Body(await ExceptionsOf(gateway, [WavePermissionKeys.ExceptionsResolve]).Targets(WarehouseId, CancellationToken.None));
         Assert.False(without.GetProperty("available").GetBoolean());       // the service then takes the default target (D-13)
         Assert.Single(gateway.Requests);
+    }
+
+    // ── the warehouse's wave setting (FU-0180-SETTINGS-UI; pack §4.5, §8.13, §8.19) ──────────────────────────────────────
+
+    private static string Settings(int version, bool managed = true, string? extra = null) =>
+        "{\"warehouseId\":\"" + WarehouseId + "\",\"waveManaged\":" + (managed ? "true" : "false") + (managed ? ",\"timeZoneId\":\"Europe/Istanbul\"" : "")
+        + ",\"riskMinutesBeforeCutoff\":90,\"riskProgressPercent\":70,\"pendingTaskMinutes\":30,\"deferredOrderCount\":4,\"releasingOrderCount\":0,\"stuckOrders\":[]"
+        + (extra ?? "") + ",\"version\":" + version + ",\"contractVersion\":\"v1\"}";
+
+    private static WaveWriteRequest SettingsForm(string ifMatch = "W/\"0\"") => new()
+    {
+        IdempotencyKey = Key, IfMatch = ifMatch, WaveManaged = true, TimeZoneId = " Europe/Istanbul ", RiskMinutesBeforeCutoff = 90, RiskProgressPercent = 70,
+        PendingTaskMinutes = 30, Reason = " D01 deposunda dalga planlama aciliyor. "
+    };
+
+    [Fact]
+    public async Task The_setting_read_answers_the_stored_setting_with_its_ETag_and_a_warehouse_without_a_record_is_version_zero()
+    {
+        var gateway = new FakeGateway();
+        gateway.On($"{Waves}/settings/{WarehouseId}", 200, Settings(0, managed: false));
+
+        var json = Body(await WavesOf(gateway, [WavePermissionKeys.Read]).Settings(WarehouseId.ToUpperInvariant(), CancellationToken.None));
+
+        var call = Assert.Single(gateway.Requests);
+        Assert.Equal(("GET", $"{Waves}/settings/{WarehouseId}"), (call.Method, call.PathAndQuery));
+        Assert.Equal("W/\"0\"", json.GetProperty("etag").GetString());                                        // the first write's If-Match
+        Assert.False(json.GetProperty("settings").GetProperty("waveManaged").GetBoolean());
+        Assert.False(json.GetProperty("settings").TryGetProperty("timeZoneId", out _));                       // not set yet: the panel then requires it
+        Assert.Equal(4, json.GetProperty("settings").GetProperty("deferredOrderCount").GetInt32());
+
+        var refused = new FakeGateway();
+        Assert.Equal(400, Assert.IsType<JsonResult>(await WavesOf(refused, [WavePermissionKeys.Read]).Settings("not-a-uuid", CancellationToken.None)).StatusCode);
+        Assert.Empty(refused.Requests);
+    }
+
+    /// <summary>S-ST2: do not pass If-Match on → red. S-ST1: delete the configure check → the own-key theory is red.</summary>
+    [Fact]
+    public async Task The_setting_write_sends_the_whole_setting_the_reason_the_key_and_If_Match_to_the_services_own_endpoint()
+    {
+        var gateway = new FakeGateway();
+        gateway.On($"{Waves}/settings/{WarehouseId}/update", 200, Settings(1), etag: "W/\"1\"");
+
+        var saved = Body(await WavesOf(gateway, [WavePermissionKeys.SettingsConfigure]).SaveSettings(WarehouseId, SettingsForm(), CancellationToken.None));
+
+        var call = Assert.Single(gateway.Requests);
+        Assert.Equal(("POST", $"{Waves}/settings/{WarehouseId}/update", "W/\"0\"", Key), (call.Method, call.PathAndQuery, call.IfMatch, call.IdempotencyKey));
+        using (var sent = JsonDocument.Parse(call.Body))
+        {
+            // exactly the service's SettingsMembers — no tenant, no company, no warehouse in the body
+            Assert.Equal(["idempotencyKey", "pendingTaskMinutes", "reason", "riskMinutesBeforeCutoff", "riskProgressPercent", "timeZoneId", "waveManaged"],
+                sent.RootElement.EnumerateObject().Select(p => p.Name).Order(StringComparer.Ordinal));
+            Assert.Equal((true, "Europe/Istanbul", 90, 70, 30, "D01 deposunda dalga planlama aciliyor."), (sent.RootElement.GetProperty("waveManaged").GetBoolean(),
+                sent.RootElement.GetProperty("timeZoneId").GetString(), sent.RootElement.GetProperty("riskMinutesBeforeCutoff").GetInt32(),
+                sent.RootElement.GetProperty("riskProgressPercent").GetInt32(), sent.RootElement.GetProperty("pendingTaskMinutes").GetInt32(),
+                sent.RootElement.GetProperty("reason").GetString()));
+        }
+
+        Assert.Equal((true, "W/\"1\"", "Wave.Saved.Settings", 1), (saved.GetProperty("success").GetBoolean(), saved.GetProperty("etag").GetString(),
+            saved.GetProperty("message").GetString(), saved.GetProperty("settings").GetProperty("version").GetInt32()));
+    }
+
+    [Fact]
+    public async Task Switching_wave_management_off_needs_no_time_zone_and_the_services_pendingRelease_comes_back_untouched()
+    {
+        var gateway = new FakeGateway();
+        gateway.On($"{Waves}/settings/{WarehouseId}/update", 200, Settings(4, managed: false,
+            ",\"pendingRelease\":{\"issuedCount\":12,\"failed\":[{\"outboundId\":\"" + Outbound + "\",\"outboundNumber\":\"GMG-OUT-000123\",\"code\":\"StockMissing\"}],\"remainingCount\":7,\"stopReason\":\"RoundBudgetReached\"}"));
+
+        var form = SettingsForm("W/\"3\"");
+        form.WaveManaged = false;
+        form.TimeZoneId = null;
+        var saved = Body(await WavesOf(gateway, [WavePermissionKeys.SettingsConfigure]).SaveSettings(WarehouseId, form, CancellationToken.None));
+
+        var call = Assert.Single(gateway.Requests);
+        Assert.Contains("\"waveManaged\":false", call.Body, StringComparison.Ordinal);
+        Assert.DoesNotContain("timeZoneId", call.Body, StringComparison.Ordinal);
+        var pending = saved.GetProperty("settings").GetProperty("pendingRelease");
+        Assert.Equal((12, 7, "RoundBudgetReached", "GMG-OUT-000123"), (pending.GetProperty("issuedCount").GetInt32(), pending.GetProperty("remainingCount").GetInt32(),
+            pending.GetProperty("stopReason").GetString(), pending.GetProperty("failed")[0].GetProperty("outboundNumber").GetString()));
+        Assert.Equal("W/\"4\"", saved.GetProperty("etag").GetString());
+    }
+
+    [Theory]
+    [InlineData(409, "WAVE_CONFLICT", "Wave.Error.WAVE_CONFLICT")]                 // somebody else wrote the setting
+    [InlineData(400, "WAVE_REASON_REQUIRED", "Wave.Error.WAVE_REASON_REQUIRED")]
+    [InlineData(400, "INVALID_REQUEST", "Wave.Error.INVALID_REQUEST")]            // e.g. a zone the service does not know
+    [InlineData(404, "UNKNOWN_LOCATION", "Wave.Error.UNKNOWN_LOCATION")]
+    [InlineData(503, "WAVE_INVENTORY_UNAVAILABLE", "Wave.Error.WAVE_INVENTORY_UNAVAILABLE")]
+    public async Task A_refused_setting_write_comes_back_as_its_sentence_with_the_status_and_the_code_kept(int status, string code, string sentence)
+    {
+        var gateway = new FakeGateway();
+        gateway.On($"{Waves}/settings", status, "{\"error\":{\"code\":\"" + code + "\",\"message\":\"x\",\"correlationId\":\"c-9\"},\"contractVersion\":\"v1\"}");
+
+        var result = await WavesOf(gateway, [WavePermissionKeys.SettingsConfigure]).SaveSettings(WarehouseId, SettingsForm("W/\"2\""), CancellationToken.None);
+
+        Assert.Equal(status, Assert.IsType<JsonResult>(result).StatusCode);
+        Assert.Equal((code, sentence), (Body(result).GetProperty("error").GetProperty("code").GetString(), Body(result).GetProperty("error").GetProperty("message").GetString()));
+    }
+
+    /// <summary>S-ST3: do not require the time zone while wave management is on → the "zone" row reaches the Gateway (red).</summary>
+    [Theory]
+    [InlineData("zone")]
+    [InlineData("blank-zone")]
+    [InlineData("managed")]
+    [InlineData("risk-minutes")]
+    [InlineData("risk-percent")]
+    [InlineData("pending-minutes")]
+    [InlineData("pending-missing")]
+    [InlineData("if-match")]
+    [InlineData("key")]
+    [InlineData("warehouse")]
+    public async Task A_setting_outside_the_contracts_shapes_is_refused_before_the_gateway(string broken)
+    {
+        var form = SettingsForm();
+        var warehouse = WarehouseId;
+        switch (broken)
+        {
+            case "zone": form.TimeZoneId = null; break;                      // wave management on without a time zone
+            case "blank-zone": form.TimeZoneId = "   "; break;
+            case "managed": form.WaveManaged = null; break;                  // the whole setting, every time
+            case "risk-minutes": form.RiskMinutesBeforeCutoff = 1441; break;
+            case "risk-percent": form.RiskProgressPercent = 101; break;
+            case "pending-minutes": form.PendingTaskMinutes = 0; break;
+            case "pending-missing": form.PendingTaskMinutes = null; break;
+            case "if-match": form.IfMatch = null; break;
+            case "key": form.IdempotencyKey = "not-a-key"; break;
+            default: warehouse = "x"; break;
+        }
+
+        var gateway = new FakeGateway();
+        var result = await WavesOf(gateway, [WavePermissionKeys.SettingsConfigure]).SaveSettings(warehouse, form, CancellationToken.None);
+        Assert.Equal(400, Assert.IsType<JsonResult>(result).StatusCode);
+        Assert.Equal("Wave.Error.VALIDATION_ERROR", Body(result).GetProperty("error").GetProperty("message").GetString());
+        Assert.Empty(gateway.Requests);
     }
 
     // ── server export (BL-452; owner decision 2026-11-18): the file is the list — every matching row, the same filters ─────

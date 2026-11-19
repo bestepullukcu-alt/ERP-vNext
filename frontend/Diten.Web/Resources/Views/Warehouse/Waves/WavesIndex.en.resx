@@ -83,6 +83,33 @@
   <data name="ResponsiblePlaceholder" xml:space="preserve"><value>Search people</value></data>
   <data name="Searching" xml:space="preserve"><value>Searching…</value></data>
   <data name="SelectWarehouse" xml:space="preserve"><value>Select a warehouse to see its waves.</value></data>
+  <data name="Settings.CloseHint" xml:space="preserve"><value>While it is on, pick tasks are opened only when a wave is released. If you switch it off, the pick tasks of the waiting orders are opened without a wave.</value></data>
+  <data name="Settings.Deferred" xml:space="preserve"><value>Orders waiting for a wave: {0}</value></data>
+  <data name="Settings.FieldManaged" xml:space="preserve"><value>Wave management is on</value></data>
+  <data name="Settings.FieldPendingMinutes" xml:space="preserve"><value>Waiting task threshold (minutes)</value></data>
+  <data name="Settings.FieldRiskMinutes" xml:space="preserve"><value>Risk: minutes before cutoff</value></data>
+  <data name="Settings.FieldRiskPercent" xml:space="preserve"><value>Risk: picking progress (%)</value></data>
+  <data name="Settings.FieldTimeZone" xml:space="preserve"><value>Time zone</value></data>
+  <data name="Settings.PendingFailed" xml:space="preserve"><value>The tasks of {0} orders could not be opened: {1}</value></data>
+  <data name="Settings.PendingRelease" xml:space="preserve"><value>Wave management was switched off: the pick tasks of {0} orders were opened without a wave; {1} orders are still waiting and will be opened in the next rounds.</value></data>
+  <data name="Settings.ReasonHint" xml:space="preserve"><value>10 to 500 characters. The reason is kept in the setting's history.</value></data>
+  <data name="Settings.Releasing" xml:space="preserve"><value>Orders being released: {0}</value></data>
+  <data name="Settings.SelectWarehouse" xml:space="preserve"><value>Select a warehouse first.</value></data>
+  <data name="Settings.Stop.ConnectionError" xml:space="preserve"><value>The round stopped: the stock service could not be reached. The remaining orders will be tried in the next round.</value></data>
+  <data name="Settings.Stop.ListFullSkipLimit" xml:space="preserve"><value>The round stopped: the list of orders that could not be opened is full. Resolve them, then the remaining orders will be tried again.</value></data>
+  <data name="Settings.Stop.NewStuckLimit" xml:space="preserve"><value>The round stopped: too many orders could not be opened in one round. The remaining orders will be tried in the next round.</value></data>
+  <data name="Settings.Stop.Reopened" xml:space="preserve"><value>The round stopped: wave management was switched on again in the meantime.</value></data>
+  <data name="Settings.Stop.RepeatedOrderErrors" xml:space="preserve"><value>The round stopped after repeated order errors. The remaining orders will be tried in the next round.</value></data>
+  <data name="Settings.Stop.RoundBudgetReached" xml:space="preserve"><value>The round reached its limit. The remaining orders will be opened in the next round.</value></data>
+  <data name="Settings.StopOther" xml:space="preserve"><value>The round stopped before every order was opened. The remaining orders will be tried in the next round.</value></data>
+  <data name="Settings.StuckTitle" xml:space="preserve"><value>Orders whose tasks could not be opened</value></data>
+  <data name="Settings.ThresholdsHint" xml:space="preserve"><value>A wave is at risk when its cutoff is closer than the minutes above and its picking is below the percentage. A task that waits longer than the threshold opens an exception.</value></data>
+  <data name="Settings.TimeZoneHint" xml:space="preserve"><value>Cutoff times are read on this clock. Required while wave management is on.</value></data>
+  <data name="Settings.TimeZonePlaceholder" xml:space="preserve"><value>Select a time zone</value></data>
+  <data name="Settings.Title" xml:space="preserve"><value>Warehouse wave settings</value></data>
+  <data name="Settings.ValidationReason" xml:space="preserve"><value>Write a reason of 10 to 500 characters.</value></data>
+  <data name="Settings.ValidationThresholds" xml:space="preserve"><value>Enter whole numbers: minutes from 1 to 1440, percentage from 1 to 100.</value></data>
+  <data name="Settings.ValidationTimeZone" xml:space="preserve"><value>Select the time zone: it is required while wave management is on.</value></data>
   <data name="ShipToHint" xml:space="preserve"><value>Optional. Suggestions take only orders whose ship-to name, city, postal code or country contains this text.</value></data>
   <data name="SuggestAdded" xml:space="preserve"><value>{0} orders were added to the wave.</value></data>
   <data name="SuggestConfirm" xml:space="preserve"><value>Add the {0} suggested orders to the wave?</value></data>
@@ -99,8 +126,10 @@
   <data name="Wave.Action.Confirm" xml:space="preserve"><value>Confirm</value></data>
   <data name="Wave.Action.Edit" xml:space="preserve"><value>Edit</value></data>
   <data name="Wave.Action.Open" xml:space="preserve"><value>Open</value></data>
+  <data name="Wave.Action.OpenSettings" xml:space="preserve"><value>Open Wave Settings</value></data>
   <data name="Wave.Action.Recall" xml:space="preserve"><value>Recall Remaining Tasks</value></data>
   <data name="Wave.Action.Release" xml:space="preserve"><value>Release</value></data>
+  <data name="Wave.Action.Settings" xml:space="preserve"><value>Wave Settings</value></data>
   <data name="Wave.Action.Suggest" xml:space="preserve"><value>Suggest Orders</value></data>
   <data name="Wave.Error.COMPANY_NOT_SELECTED" xml:space="preserve"><value>Select a company first.</value></data>
   <data name="Wave.Error.CROSS_LE_FORBIDDEN" xml:space="preserve"><value>This record belongs to another company.</value></data>
@@ -149,6 +178,7 @@
   <data name="Wave.Saved.OrdersRemoved" xml:space="preserve"><value>The orders were removed from the wave.</value></data>
   <data name="Wave.Saved.Recalled" xml:space="preserve"><value>The remaining tasks were recalled.</value></data>
   <data name="Wave.Saved.Released" xml:space="preserve"><value>The wave was released.</value></data>
+  <data name="Wave.Saved.Settings" xml:space="preserve"><value>The warehouse's wave settings were saved.</value></data>
   <data name="Wave.Saved.Updated" xml:space="preserve"><value>The wave was saved.</value></data>
   <data name="Wave.Status.Cancelled" xml:space="preserve"><value>Cancelled</value></data>
   <data name="Wave.Status.Completed" xml:space="preserve"><value>Completed</value></data>

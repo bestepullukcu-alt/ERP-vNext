@@ -83,6 +83,33 @@
   <data name="ResponsiblePlaceholder" xml:space="preserve"><value>ابحث عن شخص</value></data>
   <data name="Searching" xml:space="preserve"><value>جارٍ البحث…</value></data>
   <data name="SelectWarehouse" xml:space="preserve"><value>اختر مستودعًا لعرض موجاته.</value></data>
+  <data name="Settings.CloseHint" xml:space="preserve"><value>عند التفعيل لا تُفتح مهام الالتقاط إلا عند إطلاق موجة. إذا أوقفتها تُفتح مهام الطلبات المنتظرة بلا موجة.</value></data>
+  <data name="Settings.Deferred" xml:space="preserve"><value>الطلبات المنتظرة لموجة: {0}</value></data>
+  <data name="Settings.FieldManaged" xml:space="preserve"><value>إدارة الموجات مفعّلة</value></data>
+  <data name="Settings.FieldPendingMinutes" xml:space="preserve"><value>حدّ انتظار المهمة (بالدقائق)</value></data>
+  <data name="Settings.FieldRiskMinutes" xml:space="preserve"><value>الخطر: الدقائق قبل الإغلاق</value></data>
+  <data name="Settings.FieldRiskPercent" xml:space="preserve"><value>الخطر: تقدّم الالتقاط (%)</value></data>
+  <data name="Settings.FieldTimeZone" xml:space="preserve"><value>المنطقة الزمنية</value></data>
+  <data name="Settings.PendingFailed" xml:space="preserve"><value>تعذّر فتح مهام {0} طلبًا: {1}</value></data>
+  <data name="Settings.PendingRelease" xml:space="preserve"><value>أُوقفت إدارة الموجات: فُتحت مهام {0} طلبًا بلا موجة؛ ما زال {1} طلبًا ينتظر وسيُفتح في الجولات القادمة.</value></data>
+  <data name="Settings.ReasonHint" xml:space="preserve"><value>من 10 إلى 500 حرف. يُحفظ السبب في سجل الإعداد.</value></data>
+  <data name="Settings.Releasing" xml:space="preserve"><value>الطلبات قيد الإطلاق: {0}</value></data>
+  <data name="Settings.SelectWarehouse" xml:space="preserve"><value>اختر مستودعًا أولًا.</value></data>
+  <data name="Settings.Stop.ConnectionError" xml:space="preserve"><value>توقفت الجولة: تعذّر الوصول إلى خدمة المخزون. ستُجرَّب الطلبات المتبقية في الجولة القادمة.</value></data>
+  <data name="Settings.Stop.ListFullSkipLimit" xml:space="preserve"><value>توقفت الجولة: قائمة الطلبات التي تعذّر فتحها ممتلئة. عالجها ثم تُجرَّب الطلبات المتبقية من جديد.</value></data>
+  <data name="Settings.Stop.NewStuckLimit" xml:space="preserve"><value>توقفت الجولة: تعذّر فتح عدد كبير من الطلبات في جولة واحدة. ستُجرَّب الطلبات المتبقية في الجولة القادمة.</value></data>
+  <data name="Settings.Stop.Reopened" xml:space="preserve"><value>توقفت الجولة: أُعيد تفعيل إدارة الموجات في الأثناء.</value></data>
+  <data name="Settings.Stop.RepeatedOrderErrors" xml:space="preserve"><value>توقفت الجولة بعد أخطاء متكررة في الطلبات. ستُجرَّب الطلبات المتبقية في الجولة القادمة.</value></data>
+  <data name="Settings.Stop.RoundBudgetReached" xml:space="preserve"><value>بلغت الجولة حدّها. ستُفتح الطلبات المتبقية في الجولة القادمة.</value></data>
+  <data name="Settings.StopOther" xml:space="preserve"><value>توقفت الجولة قبل فتح جميع الطلبات. ستُجرَّب الطلبات المتبقية في الجولة القادمة.</value></data>
+  <data name="Settings.StuckTitle" xml:space="preserve"><value>طلبات تعذّر فتح مهامها</value></data>
+  <data name="Settings.ThresholdsHint" xml:space="preserve"><value>تكون الموجة معرّضة للخطر عندما يقترب إغلاقها أكثر من الدقائق أعلاه ويكون التقاطها دون النسبة. المهمة التي تنتظر أطول من الحدّ تفتح استثناءً.</value></data>
+  <data name="Settings.TimeZoneHint" xml:space="preserve"><value>تُقرأ أوقات الإغلاق بهذا التوقيت. مطلوبة ما دامت إدارة الموجات مفعّلة.</value></data>
+  <data name="Settings.TimeZonePlaceholder" xml:space="preserve"><value>اختر منطقة زمنية</value></data>
+  <data name="Settings.Title" xml:space="preserve"><value>إعدادات الموجات للمستودع</value></data>
+  <data name="Settings.ValidationReason" xml:space="preserve"><value>اكتب سببًا من 10 إلى 500 حرف.</value></data>
+  <data name="Settings.ValidationThresholds" xml:space="preserve"><value>أدخل أعدادًا صحيحة: الدقائق من 1 إلى 1440 والنسبة من 1 إلى 100.</value></data>
+  <data name="Settings.ValidationTimeZone" xml:space="preserve"><value>اختر المنطقة الزمنية: مطلوبة ما دامت إدارة الموجات مفعّلة.</value></data>
   <data name="ShipToHint" xml:space="preserve"><value>اختياري. تأخذ الاقتراحات فقط الطلبات التي يحتوي اسم وجهتها أو مدينتها أو رمزها البريدي أو بلدها على هذا النص.</value></data>
   <data name="SuggestAdded" xml:space="preserve"><value>أُضيف {0} طلبًا إلى الموجة.</value></data>
   <data name="SuggestConfirm" xml:space="preserve"><value>هل تريد إضافة الطلبات المقترحة ({0}) إلى الموجة؟</value></data>
@@ -99,8 +126,10 @@
   <data name="Wave.Action.Confirm" xml:space="preserve"><value>تأكيد</value></data>
   <data name="Wave.Action.Edit" xml:space="preserve"><value>تعديل</value></data>
   <data name="Wave.Action.Open" xml:space="preserve"><value>فتح</value></data>
+  <data name="Wave.Action.OpenSettings" xml:space="preserve"><value>فتح إعدادات الموجات</value></data>
   <data name="Wave.Action.Recall" xml:space="preserve"><value>سحب المهام المتبقية</value></data>
   <data name="Wave.Action.Release" xml:space="preserve"><value>إطلاق</value></data>
+  <data name="Wave.Action.Settings" xml:space="preserve"><value>إعدادات الموجات</value></data>
   <data name="Wave.Action.Suggest" xml:space="preserve"><value>اقتراح الطلبات</value></data>
   <data name="Wave.Error.COMPANY_NOT_SELECTED" xml:space="preserve"><value>اختر شركة أولًا.</value></data>
   <data name="Wave.Error.CROSS_LE_FORBIDDEN" xml:space="preserve"><value>هذا السجل يخص شركة أخرى.</value></data>
@@ -149,6 +178,7 @@
   <data name="Wave.Saved.OrdersRemoved" xml:space="preserve"><value>أُزيلت الطلبات من الموجة.</value></data>
   <data name="Wave.Saved.Recalled" xml:space="preserve"><value>سُحبت المهام المتبقية.</value></data>
   <data name="Wave.Saved.Released" xml:space="preserve"><value>أُطلقت الموجة.</value></data>
+  <data name="Wave.Saved.Settings" xml:space="preserve"><value>تم حفظ إعدادات الموجات للمستودع.</value></data>
   <data name="Wave.Saved.Updated" xml:space="preserve"><value>حُفظت الموجة.</value></data>
   <data name="Wave.Status.Cancelled" xml:space="preserve"><value>ملغاة</value></data>
   <data name="Wave.Status.Completed" xml:space="preserve"><value>مكتملة</value></data>

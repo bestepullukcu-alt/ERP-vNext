@@ -83,6 +83,33 @@
   <data name="ResponsiblePlaceholder" xml:space="preserve"><value>搜索人员</value></data>
   <data name="Searching" xml:space="preserve"><value>搜索中…</value></data>
   <data name="SelectWarehouse" xml:space="preserve"><value>请选择仓库以查看其波次。</value></data>
+  <data name="Settings.CloseHint" xml:space="preserve"><value>开启时，仅在波次释放后才创建拣货任务。关闭后，等待中的订单将不经波次直接创建拣货任务。</value></data>
+  <data name="Settings.Deferred" xml:space="preserve"><value>等待波次的订单：{0}</value></data>
+  <data name="Settings.FieldManaged" xml:space="preserve"><value>已开启波次管理</value></data>
+  <data name="Settings.FieldPendingMinutes" xml:space="preserve"><value>任务等待阈值（分钟）</value></data>
+  <data name="Settings.FieldRiskMinutes" xml:space="preserve"><value>风险：距截止的分钟数</value></data>
+  <data name="Settings.FieldRiskPercent" xml:space="preserve"><value>风险：拣货进度 (%)</value></data>
+  <data name="Settings.FieldTimeZone" xml:space="preserve"><value>时区</value></data>
+  <data name="Settings.PendingFailed" xml:space="preserve"><value>{0} 个订单的任务未能创建：{1}</value></data>
+  <data name="Settings.PendingRelease" xml:space="preserve"><value>已关闭波次管理：{0} 个订单的拣货任务已不经波次创建；仍有 {1} 个订单在等待，将在后续轮次中创建。</value></data>
+  <data name="Settings.ReasonHint" xml:space="preserve"><value>10 至 500 个字符。原因保存在设置的历史记录中。</value></data>
+  <data name="Settings.Releasing" xml:space="preserve"><value>释放中的订单：{0}</value></data>
+  <data name="Settings.SelectWarehouse" xml:space="preserve"><value>请先选择仓库。</value></data>
+  <data name="Settings.Stop.ConnectionError" xml:space="preserve"><value>本轮已停止：无法连接库存服务。其余订单将在下一轮重试。</value></data>
+  <data name="Settings.Stop.ListFullSkipLimit" xml:space="preserve"><value>本轮已停止：未能创建任务的订单列表已满。请先处理这些订单，其余订单将重新尝试。</value></data>
+  <data name="Settings.Stop.NewStuckLimit" xml:space="preserve"><value>本轮已停止：单轮内未能创建的订单过多。其余订单将在下一轮重试。</value></data>
+  <data name="Settings.Stop.Reopened" xml:space="preserve"><value>本轮已停止：其间波次管理已重新开启。</value></data>
+  <data name="Settings.Stop.RepeatedOrderErrors" xml:space="preserve"><value>因订单连续出错，本轮已停止。其余订单将在下一轮重试。</value></data>
+  <data name="Settings.Stop.RoundBudgetReached" xml:space="preserve"><value>本轮已达上限。其余订单将在下一轮创建。</value></data>
+  <data name="Settings.StopOther" xml:space="preserve"><value>本轮在全部订单创建前已停止。其余订单将在下一轮重试。</value></data>
+  <data name="Settings.StuckTitle" xml:space="preserve"><value>未能创建任务的订单</value></data>
+  <data name="Settings.ThresholdsHint" xml:space="preserve"><value>当距截止少于上述分钟数且拣货进度低于该百分比时，波次有风险。等待超过阈值的任务会产生异常。</value></data>
+  <data name="Settings.TimeZoneHint" xml:space="preserve"><value>截止时间按此时区解读。开启波次管理时必填。</value></data>
+  <data name="Settings.TimeZonePlaceholder" xml:space="preserve"><value>选择时区</value></data>
+  <data name="Settings.Title" xml:space="preserve"><value>仓库波次设置</value></data>
+  <data name="Settings.ValidationReason" xml:space="preserve"><value>请填写 10 至 500 个字符的原因。</value></data>
+  <data name="Settings.ValidationThresholds" xml:space="preserve"><value>请输入整数：分钟 1–1440，百分比 1–100。</value></data>
+  <data name="Settings.ValidationTimeZone" xml:space="preserve"><value>请选择时区：开启波次管理时必填。</value></data>
   <data name="ShipToHint" xml:space="preserve"><value>可选。推荐仅包含收货名称、城市、邮编或国家含此文本的订单。</value></data>
   <data name="SuggestAdded" xml:space="preserve"><value>已将 {0} 个订单加入波次。</value></data>
   <data name="SuggestConfirm" xml:space="preserve"><value>将推荐的 {0} 个订单加入波次？</value></data>
@@ -99,8 +126,10 @@
   <data name="Wave.Action.Confirm" xml:space="preserve"><value>确认</value></data>
   <data name="Wave.Action.Edit" xml:space="preserve"><value>编辑</value></data>
   <data name="Wave.Action.Open" xml:space="preserve"><value>打开</value></data>
+  <data name="Wave.Action.OpenSettings" xml:space="preserve"><value>打开波次设置</value></data>
   <data name="Wave.Action.Recall" xml:space="preserve"><value>撤回剩余任务</value></data>
   <data name="Wave.Action.Release" xml:space="preserve"><value>释放</value></data>
+  <data name="Wave.Action.Settings" xml:space="preserve"><value>波次设置</value></data>
   <data name="Wave.Action.Suggest" xml:space="preserve"><value>推荐订单</value></data>
   <data name="Wave.Error.COMPANY_NOT_SELECTED" xml:space="preserve"><value>请先选择公司。</value></data>
   <data name="Wave.Error.CROSS_LE_FORBIDDEN" xml:space="preserve"><value>此记录属于另一家公司。</value></data>
@@ -149,6 +178,7 @@
   <data name="Wave.Saved.OrdersRemoved" xml:space="preserve"><value>订单已移出波次。</value></data>
   <data name="Wave.Saved.Recalled" xml:space="preserve"><value>已撤回剩余任务。</value></data>
   <data name="Wave.Saved.Released" xml:space="preserve"><value>波次已释放。</value></data>
+  <data name="Wave.Saved.Settings" xml:space="preserve"><value>仓库的波次设置已保存。</value></data>
   <data name="Wave.Saved.Updated" xml:space="preserve"><value>波次已保存。</value></data>
   <data name="Wave.Status.Cancelled" xml:space="preserve"><value>已取消</value></data>
   <data name="Wave.Status.Completed" xml:space="preserve"><value>已完成</value></data>

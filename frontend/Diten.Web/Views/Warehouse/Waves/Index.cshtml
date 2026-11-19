@@ -36,6 +36,8 @@
     company.UnavailableText = Localizer["CompanyUnavailable"].Value;
     var canCreate = Perms.Has(WavePermissionKeys.Create);
     var canUpdate = Perms.Has(WavePermissionKeys.Update);
+    // FU-0180-SETTINGS-UI: the warehouse's wave setting has its own key (Q-6 = B) — without it the button and the panel are absent.
+    var canConfigure = Perms.Has(WavePermissionKeys.SettingsConfigure);
 }
 
 @* Contract marker: <partial name="_Filter" /> *@
@@ -44,9 +46,15 @@
     <partial name="~/Views/Warehouse/Waves/_Filter.cshtml" />
 }
 
-<div class="mb-3">
-    <h5 class="mb-0">@Localizer["WavesTitle"]</h5>
-    <p class="mb-0 text-muted">@Localizer["PageDescription"]</p>
+<div class="mb-3 d-flex flex-wrap justify-content-between align-items-start gap-2">
+    <div>
+        <h5 class="mb-0">@Localizer["WavesTitle"]</h5>
+        <p class="mb-0 text-muted">@Localizer["PageDescription"]</p>
+    </div>
+    @if (company.Ready && canConfigure)
+    {
+        <button type="button" id="btnWaveSettings" class="btn btn-label-secondary wh-touch"><i class="bx bx-cog me-1" aria-hidden="true"></i>@Localizer["Wave.Action.Settings"]</button>
+    }
 </div>
 
 <partial name="~/Views/Inventory/Shared/_CompanySelector.cshtml" model="company" />
@@ -84,6 +92,11 @@
     {
         <partial name="~/Views/Warehouse/Waves/_CreateEditOffcanvas.cshtml" />
     }
+
+    @if (canConfigure)
+    {
+        <partial name="~/Views/Warehouse/Waves/_SettingsOffcanvas.cshtml" />
+    }
 }
 
 @section Styles {
@@ -97,6 +110,10 @@
     <script src="~/assets/js/Warehouse/Waves/index.l10n.js" asp-append-version="true"></script>
     @if (company.Ready)
     {
+        @if (canConfigure)
+        {
+            <script src="~/assets/js/Warehouse/Waves/settings.js" asp-append-version="true"></script>
+        }
         <script src="~/assets/js/Warehouse/Waves/index.js" asp-append-version="true"></script>
     }
 }

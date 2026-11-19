@@ -83,6 +83,33 @@
   <data name="ResponsiblePlaceholder" xml:space="preserve"><value>Buscar personas</value></data>
   <data name="Searching" xml:space="preserve"><value>Buscando…</value></data>
   <data name="SelectWarehouse" xml:space="preserve"><value>Seleccione un almacén para ver sus oleadas.</value></data>
+  <data name="Settings.CloseHint" xml:space="preserve"><value>Mientras está activada, las tareas de picking solo se abren al liberar una oleada. Si la desactiva, las tareas de los pedidos en espera se abren sin oleada.</value></data>
+  <data name="Settings.Deferred" xml:space="preserve"><value>Pedidos en espera de oleada: {0}</value></data>
+  <data name="Settings.FieldManaged" xml:space="preserve"><value>Gestión por oleadas activada</value></data>
+  <data name="Settings.FieldPendingMinutes" xml:space="preserve"><value>Umbral de tarea en espera (minutos)</value></data>
+  <data name="Settings.FieldRiskMinutes" xml:space="preserve"><value>Riesgo: minutos antes del corte</value></data>
+  <data name="Settings.FieldRiskPercent" xml:space="preserve"><value>Riesgo: avance del picking (%)</value></data>
+  <data name="Settings.FieldTimeZone" xml:space="preserve"><value>Zona horaria</value></data>
+  <data name="Settings.PendingFailed" xml:space="preserve"><value>No se pudieron abrir las tareas de {0} pedidos: {1}</value></data>
+  <data name="Settings.PendingRelease" xml:space="preserve"><value>Se desactivó la gestión por oleadas: se abrieron sin oleada las tareas de {0} pedidos; {1} pedidos siguen en espera y se abrirán en las próximas rondas.</value></data>
+  <data name="Settings.ReasonHint" xml:space="preserve"><value>De 10 a 500 caracteres. El motivo se guarda en el historial del ajuste.</value></data>
+  <data name="Settings.Releasing" xml:space="preserve"><value>Pedidos en liberación: {0}</value></data>
+  <data name="Settings.SelectWarehouse" xml:space="preserve"><value>Seleccione primero un almacén.</value></data>
+  <data name="Settings.Stop.ConnectionError" xml:space="preserve"><value>La ronda se detuvo: no se pudo contactar con el servicio de stock. Los pedidos restantes se intentarán en la próxima ronda.</value></data>
+  <data name="Settings.Stop.ListFullSkipLimit" xml:space="preserve"><value>La ronda se detuvo: la lista de pedidos no abiertos está llena. Resuélvalos y los pedidos restantes se volverán a intentar.</value></data>
+  <data name="Settings.Stop.NewStuckLimit" xml:space="preserve"><value>La ronda se detuvo: demasiados pedidos no se pudieron abrir en una ronda. Los pedidos restantes se intentarán en la próxima ronda.</value></data>
+  <data name="Settings.Stop.Reopened" xml:space="preserve"><value>La ronda se detuvo: la gestión por oleadas se volvió a activar entretanto.</value></data>
+  <data name="Settings.Stop.RepeatedOrderErrors" xml:space="preserve"><value>La ronda se detuvo tras errores repetidos de pedidos. Los pedidos restantes se intentarán en la próxima ronda.</value></data>
+  <data name="Settings.Stop.RoundBudgetReached" xml:space="preserve"><value>La ronda alcanzó su límite. Los pedidos restantes se abrirán en la próxima ronda.</value></data>
+  <data name="Settings.StopOther" xml:space="preserve"><value>La ronda se detuvo antes de abrir todos los pedidos. Los pedidos restantes se intentarán en la próxima ronda.</value></data>
+  <data name="Settings.StuckTitle" xml:space="preserve"><value>Pedidos cuyas tareas no se pudieron abrir</value></data>
+  <data name="Settings.ThresholdsHint" xml:space="preserve"><value>Una oleada está en riesgo cuando su corte está más cerca que los minutos indicados y su picking está por debajo del porcentaje. Una tarea que espera más que el umbral abre una excepción.</value></data>
+  <data name="Settings.TimeZoneHint" xml:space="preserve"><value>Las horas de corte se leen en este reloj. Obligatoria mientras la gestión por oleadas esté activada.</value></data>
+  <data name="Settings.TimeZonePlaceholder" xml:space="preserve"><value>Seleccione una zona horaria</value></data>
+  <data name="Settings.Title" xml:space="preserve"><value>Ajustes de oleadas del almacén</value></data>
+  <data name="Settings.ValidationReason" xml:space="preserve"><value>Escriba un motivo de 10 a 500 caracteres.</value></data>
+  <data name="Settings.ValidationThresholds" xml:space="preserve"><value>Introduzca números enteros: minutos de 1 a 1440, porcentaje de 1 a 100.</value></data>
+  <data name="Settings.ValidationTimeZone" xml:space="preserve"><value>Seleccione la zona horaria: es obligatoria mientras la gestión por oleadas esté activada.</value></data>
   <data name="ShipToHint" xml:space="preserve"><value>Opcional. Las sugerencias solo toman pedidos cuyo nombre, ciudad, código postal o país de destino contenga este texto.</value></data>
   <data name="SuggestAdded" xml:space="preserve"><value>Se añadieron {0} pedidos a la oleada.</value></data>
   <data name="SuggestConfirm" xml:space="preserve"><value>¿Añadir los {0} pedidos sugeridos a la oleada?</value></data>
@@ -99,8 +126,10 @@
   <data name="Wave.Action.Confirm" xml:space="preserve"><value>Confirmar</value></data>
   <data name="Wave.Action.Edit" xml:space="preserve"><value>Editar</value></data>
   <data name="Wave.Action.Open" xml:space="preserve"><value>Abrir</value></data>
+  <data name="Wave.Action.OpenSettings" xml:space="preserve"><value>Abrir Los Ajustes</value></data>
   <data name="Wave.Action.Recall" xml:space="preserve"><value>Retirar Tareas Restantes</value></data>
   <data name="Wave.Action.Release" xml:space="preserve"><value>Liberar</value></data>
+  <data name="Wave.Action.Settings" xml:space="preserve"><value>Ajustes De Oleadas</value></data>
   <data name="Wave.Action.Suggest" xml:space="preserve"><value>Sugerir Pedidos</value></data>
   <data name="Wave.Error.COMPANY_NOT_SELECTED" xml:space="preserve"><value>Seleccione primero una empresa.</value></data>
   <data name="Wave.Error.CROSS_LE_FORBIDDEN" xml:space="preserve"><value>Este registro pertenece a otra empresa.</value></data>
@@ -149,6 +178,7 @@
   <data name="Wave.Saved.OrdersRemoved" xml:space="preserve"><value>Los pedidos se quitaron de la oleada.</value></data>
   <data name="Wave.Saved.Recalled" xml:space="preserve"><value>Se retiraron las tareas restantes.</value></data>
   <data name="Wave.Saved.Released" xml:space="preserve"><value>Se liberó la oleada.</value></data>
+  <data name="Wave.Saved.Settings" xml:space="preserve"><value>Se guardaron los ajustes de oleadas del almacén.</value></data>
   <data name="Wave.Saved.Updated" xml:space="preserve"><value>Se guardó la oleada.</value></data>
   <data name="Wave.Status.Cancelled" xml:space="preserve"><value>Cancelada</value></data>
   <data name="Wave.Status.Completed" xml:space="preserve"><value>Completada</value></data>

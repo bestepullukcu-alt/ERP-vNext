@@ -83,6 +83,33 @@
   <data name="ResponsiblePlaceholder" xml:space="preserve"><value>Поиск сотрудника</value></data>
   <data name="Searching" xml:space="preserve"><value>Поиск…</value></data>
   <data name="SelectWarehouse" xml:space="preserve"><value>Выберите склад, чтобы увидеть его волны.</value></data>
+  <data name="Settings.CloseHint" xml:space="preserve"><value>Пока оно включено, задания на отбор открываются только при выпуске волны. Если выключить, задания ожидающих заказов откроются без волны.</value></data>
+  <data name="Settings.Deferred" xml:space="preserve"><value>Заказов, ожидающих волну: {0}</value></data>
+  <data name="Settings.FieldManaged" xml:space="preserve"><value>Управление волнами включено</value></data>
+  <data name="Settings.FieldPendingMinutes" xml:space="preserve"><value>Порог ожидания задания (минуты)</value></data>
+  <data name="Settings.FieldRiskMinutes" xml:space="preserve"><value>Риск: минут до отсечки</value></data>
+  <data name="Settings.FieldRiskPercent" xml:space="preserve"><value>Риск: ход отбора (%)</value></data>
+  <data name="Settings.FieldTimeZone" xml:space="preserve"><value>Часовой пояс</value></data>
+  <data name="Settings.PendingFailed" xml:space="preserve"><value>Не удалось открыть задания {0} заказов: {1}</value></data>
+  <data name="Settings.PendingRelease" xml:space="preserve"><value>Управление волнами выключено: задания {0} заказов открыты без волны; {1} заказов ещё ждут и будут открыты в следующих проходах.</value></data>
+  <data name="Settings.ReasonHint" xml:space="preserve"><value>От 10 до 500 символов. Причина сохраняется в истории настройки.</value></data>
+  <data name="Settings.Releasing" xml:space="preserve"><value>Заказов в процессе выпуска: {0}</value></data>
+  <data name="Settings.SelectWarehouse" xml:space="preserve"><value>Сначала выберите склад.</value></data>
+  <data name="Settings.Stop.ConnectionError" xml:space="preserve"><value>Проход остановлен: сервис запасов недоступен. Оставшиеся заказы будут обработаны в следующем проходе.</value></data>
+  <data name="Settings.Stop.ListFullSkipLimit" xml:space="preserve"><value>Проход остановлен: список неоткрытых заказов заполнен. Разберите их, после чего оставшиеся заказы будут обработаны снова.</value></data>
+  <data name="Settings.Stop.NewStuckLimit" xml:space="preserve"><value>Проход остановлен: слишком много заказов не удалось открыть за один проход. Оставшиеся заказы будут обработаны в следующем проходе.</value></data>
+  <data name="Settings.Stop.Reopened" xml:space="preserve"><value>Проход остановлен: управление волнами тем временем снова включили.</value></data>
+  <data name="Settings.Stop.RepeatedOrderErrors" xml:space="preserve"><value>Проход остановлен из-за повторяющихся ошибок заказов. Оставшиеся заказы будут обработаны в следующем проходе.</value></data>
+  <data name="Settings.Stop.RoundBudgetReached" xml:space="preserve"><value>Проход достиг предела. Оставшиеся заказы будут открыты в следующем проходе.</value></data>
+  <data name="Settings.StopOther" xml:space="preserve"><value>Проход остановлен до открытия всех заказов. Оставшиеся заказы будут обработаны в следующем проходе.</value></data>
+  <data name="Settings.StuckTitle" xml:space="preserve"><value>Заказы, задания которых не удалось открыть</value></data>
+  <data name="Settings.ThresholdsHint" xml:space="preserve"><value>Волна под угрозой, когда до отсечки осталось меньше указанных минут, а отбор ниже процента. Задание, ожидающее дольше порога, открывает исключение.</value></data>
+  <data name="Settings.TimeZoneHint" xml:space="preserve"><value>Время отсечки читается по этим часам. Обязателен, пока управление волнами включено.</value></data>
+  <data name="Settings.TimeZonePlaceholder" xml:space="preserve"><value>Выберите часовой пояс</value></data>
+  <data name="Settings.Title" xml:space="preserve"><value>Настройки волн склада</value></data>
+  <data name="Settings.ValidationReason" xml:space="preserve"><value>Укажите причину длиной от 10 до 500 символов.</value></data>
+  <data name="Settings.ValidationThresholds" xml:space="preserve"><value>Введите целые числа: минуты от 1 до 1440, процент от 1 до 100.</value></data>
+  <data name="Settings.ValidationTimeZone" xml:space="preserve"><value>Выберите часовой пояс: он обязателен, пока управление волнами включено.</value></data>
   <data name="ShipToHint" xml:space="preserve"><value>Необязательно. В предложения попадают только заказы, у которых имя, город, индекс или страна получателя содержат этот текст.</value></data>
   <data name="SuggestAdded" xml:space="preserve"><value>В волну добавлено заказов: {0}.</value></data>
   <data name="SuggestConfirm" xml:space="preserve"><value>Добавить предложенные заказы ({0}) в волну?</value></data>
@@ -99,8 +126,10 @@
   <data name="Wave.Action.Confirm" xml:space="preserve"><value>Подтвердить</value></data>
   <data name="Wave.Action.Edit" xml:space="preserve"><value>Изменить</value></data>
   <data name="Wave.Action.Open" xml:space="preserve"><value>Открыть</value></data>
+  <data name="Wave.Action.OpenSettings" xml:space="preserve"><value>Открыть Настройки Волн</value></data>
   <data name="Wave.Action.Recall" xml:space="preserve"><value>Отозвать Оставшиеся Задания</value></data>
   <data name="Wave.Action.Release" xml:space="preserve"><value>Выпустить</value></data>
+  <data name="Wave.Action.Settings" xml:space="preserve"><value>Настройки Волн</value></data>
   <data name="Wave.Action.Suggest" xml:space="preserve"><value>Предложить Заказы</value></data>
   <data name="Wave.Error.COMPANY_NOT_SELECTED" xml:space="preserve"><value>Сначала выберите компанию.</value></data>
   <data name="Wave.Error.CROSS_LE_FORBIDDEN" xml:space="preserve"><value>Эта запись принадлежит другой компании.</value></data>
@@ -149,6 +178,7 @@
   <data name="Wave.Saved.OrdersRemoved" xml:space="preserve"><value>Заказы убраны из волны.</value></data>
   <data name="Wave.Saved.Recalled" xml:space="preserve"><value>Оставшиеся задания отозваны.</value></data>
   <data name="Wave.Saved.Released" xml:space="preserve"><value>Волна выпущена.</value></data>
+  <data name="Wave.Saved.Settings" xml:space="preserve"><value>Настройки волн склада сохранены.</value></data>
   <data name="Wave.Saved.Updated" xml:space="preserve"><value>Волна сохранена.</value></data>
   <data name="Wave.Status.Cancelled" xml:space="preserve"><value>Отменена</value></data>
   <data name="Wave.Status.Completed" xml:space="preserve"><value>Завершена</value></data>
