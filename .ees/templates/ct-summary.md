@@ -36,7 +36,7 @@ Dikkat (yalnız varsa) · Ayrıntı (yalnız sahip "ayrıntı" deyince).
   - Araç kutu ve buton sunmuyorsa: aynı içerik düz metin, işler arasında çizgi; her seçeneğin cevap metni butonun
     yazısıyla birebir aynıdır ve kendini açıklar (ör. "Masraf formu (KURGU-02): öne alınsın"); `owner-question.md`
     madde 4'ün kısa sözcüğü yerine budur.
-- **Kule:** tek satır: "N takım açık (en çok 12) · kayıt SS:DD'de okundu"; N kapanmamış her takımdır, durdurulmuş dahil.
+- **Kule:** tek satır: "N takım açık (en çok 12) · kayıt SS:DD'de okundu"; N kapanmamış her takımdır (tanımı kule komutunda), durdurulmuş dahil.
 - **Takımlar tablosu:** sütunlar tam olarak MVP | Modül | Kimde | İlerleme | Durum | Son haber.
   - MVP: takımın MVP'si; yoksa "—". Modül: "MOD-0359 · Kurullar ve komiteler" biçiminde, numara ve ad.
   - Kimde: "Ad (G-02)"; ad özel yerdeki kod–kişi listesinden okunur; liste yoksa ya da kod listede yoksa yalnız kod.

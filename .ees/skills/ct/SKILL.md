@@ -37,26 +37,30 @@ Girdinin tek biçimi: `yazar · tür · YYYY-AA-GG SS:DD · metin`; yazar rol ya
   henüz yapamadığı açık istek ve sahibe yeniden sorduğu konu (ör. eski kararın koşulu oluştu) da `bekliyor` karardır,
   yalnız `ayar` notu değil: başka kule sohbeti onu bulmalı.
 - Hat kaydı türleri: atama · brif · cevap · durum · soru · istek · onay bekliyor · bitti · durdurma istendi · durduruldu ·
-  bekliyor · kapandı. `brif` yalnız hattı açan kişinin sözüyle yazılır. "Durduruldu" durduranın girdisidir; sahip sohbette
+  bekliyor · kapandı · teyit. `brif` yalnız hattı açan kişinin sözüyle yazılır. "Durduruldu" durduranın girdisidir; sahip sohbette
   aktarırsa kule aktaranı yazarak not düşer ("durduruldu (sahibin aktardığı)"). "Cevap": sahibin kule sohbetindeki cevabı,
   kule o hattın kaydına "sahibin sözüyle" aktarır. "Kapandı"yı kule yalnız sahibin kule sohbetindeki sözüyle yazar ya da
-  takım kendisi yazar; takımın "kapandı"sı açık hat sayısını düşürmeden önce kule kişiye bir kez sorar (kapama kişinin
-  kararıdır) ve cevabı `durum` girdisiyle yazar.
+  takım kendisi yazar; takımın "kapandı"sını kule kişiye bir kez sorar (kapama kişinin kararıdır) ve cevabı o hattın
+  kaydına `teyit` girdisiyle yazar.
+- **Kapanmış hat:** geçerli bir `kapandı`sı (kulenin sahibin sözüyle yazdığı ya da takımın yazıp kişinin teyit ettiği)
+  olan ve ondan sonra `atama` girdisi olmayan hat. Sonraki başka türde girdiler hattı yeniden açmaz; teyitsiz takım
+  `kapandı`sı kapatmaz. Açık hat = kapanmamış hat (durdurulmuş dahil).
 - **Sorunun alıcısı:** takımın `soru` girdisi `kime: <kod>` ya da `kime: sahip` taşıyabilir; yoksa soru sahibedir. Başka
   takımın geliştiricisine sorulanı kule o geliştiricinin hattına (birden çoksa sorunun andığı modülünkine; belli değilse
   sahibe sorar) `soru` türüyle aktarır: `kule: · soru · <zaman> · MOD-0359 takımının sorusu: "<soru>" · talimat değil,
   karar kişinin`. Sahibin bekleyen işlerine yalnız sessizlik süresinden uzun cevapsız kalırsa, "süresi geçti" işaretiyle
   girer. Kule iş sorusunu cevaplamaz. Takımların bu alanı yazımı hat komutuyla tanımlanacak (henüz kurulmadı).
 - Atama: `kule: · atama · 2026-11-19 10:30 · G-02 · <modül> · sahibin sözüyle` (sıra sabit). Geliştiricinin etkin
-  hatları = atamada kodu geçen, son girdisi "kapandı" olmayan hatlar. Bekleyen onaylar = sonrasında cevabı olmayan
+  hatları = atamada kodu geçen açık hatlar. Bekleyen onaylar = sonrasında cevabı olmayan
   "onay bekliyor" girdileri.
 
 ## Başlarken
-Adım 2 ve 6'daki sorular rapordan önce sorulur; rapor tek mesajdır.
+Adım 2 ve 6'daki sorular rapordan önce, tek mesajda birlikte sorulur; ilk açılışta önce sahip sorusu (adım 6), sonra
+ayar ve kayıt yeri (adım 2). Rapor tek mesajdır.
 1. **Kuralları yükle.** Araçta bu komut yoksa (Codex, Gemini) aynı metinleri dosyalardan oku: `.ees/cards/core.md`,
    `.ees/cards/ct.md` ve bu dosya.
 2. **Ayar dosyası ve kayıt.** `~/.config/ees/paths` dosyasını oku. Yoksa varsayılanları öner (`~/.config/ees/records/` ve
-   `~/.config/ees/private/`); kişi onaylayınca yaz. Kule kaydı yoksa kişinin sözüyle klasörü ve dosyaları oluştur,
+   `~/.config/ees/private/`); kişi onaylayınca yaz. Kule kaydı yoksa yalnız kişi adım 6'da sahip olduğunu söylediyse klasörü ve dosyaları oluştur,
    başlangıç tarihini ve sessizlik süresini (varsayılan 4 saat; sahip değiştirebilir) yaz.
 3. **Depoyu ve dalı ölç.** `git status` ve dal; ana dalın gerisindeysen raporun Dikkat bölümüne yaz. Kendin okuyabildiğini
    sorma.
@@ -65,12 +69,15 @@ Adım 2 ve 6'daki sorular rapordan önce sorulur; rapor tek mesajdır.
 5. **Devralma listesini oku (altı şey).** (1) atama: hat kayıtları; (2) karar defteri: kule kaydı; (3) açık hatlar;
    (4) sahibin cevap bekleyen soruları; (5) son raporun saati; (6) hat açılacaksa envanter satırı. Sohbette kalmış karar
    varsa aynı gün kule kaydına yaz.
-6. **Kim yazıyor?** Kayıt yoksa (ilk açılış) sorulmaz: konuşan kişi sahiptir. Kayıt varsa sor, üç cevap: (a) sahip;
+6. **Kim yazıyor?** Kayıt yoksa (ilk açılış) kule, kaydı düzenin sahibinin kurduğunu söyler ve bir kez "Sahip siz
+   misiniz?" diye sorar: evet → kaydı kurar (adım 2) ve sohbet açılışını sahip olarak yazar; hayır → kaydı ve ayar
+   dosyasını kurmaz, yalnız sahibin kurabileceğini söyler. İlk açılışta yedek ya da "başka biri" yolu yoktur (henüz
+   belirleme olamaz). Kayıt varsa sor, üç cevap: (a) sahip;
    (b) yedek kişi, koduyla: yalnız o kod için geçerli belirleme varsa ("Yedek kişi"; yoksa kule bunu söyler, yedek
    saymaz); (c) başka biri. (a) ve (b)'de (yedekten sonra dönen sahip dahil) `bekliyor` kararlar tek listede gösterilir,
    bir kez teyit istenir; kararlara yeniden karar vermek (kart T13) yalnız (c) içindir. Yedek kişiye kule, sahibin bir
-   kararını DEĞİŞTİRİRSE (her kararı değil) bunun sahibin sonraki raporunun en üstünde görüneceğini söyler. Sonra (ilk
-   açılışta da) sohbet açılışı girdisini yaz. Kişi bütün sohbet için belirlenir: sohbetin ortasında biri başka kimlik söylerse ("Ben
+   kararını DEĞİŞTİRİRSE (her kararı değil) bunun sahibin sonraki raporunun en üstünde görüneceğini söyler. Sonra
+   sohbet açılışı girdisini yaz. Kişi bütün sohbet için belirlenir: sohbetin ortasında biri başka kimlik söylerse ("Ben
    G-06'yım") kule o sözleri yedeğin sözü saymaz, yedeğin kendi kule sohbetini açacağını söyler, açılışta belirlenen kişiyi
    adlandırarak bir kez sorar ("Hâlâ sahip mi yazıyor?", yedeğin sohbetinde "Hâlâ G-06 mı yazıyor?") ve "evet" gelene dek karar kaydetmez.
 7. **Hatların haberini oku.** Durum, uyan ilk sırayla (anlamları şablonda): durdurma istendi ya da durduruldu › bitti,
@@ -95,7 +102,7 @@ Adım 2 ve 6'daki sorular rapordan önce sorulur; rapor tek mesajdır.
 
 ## Yedek kişi
 - **Geçerli belirleme** ikisi birden varsa: sahibin kendi öneksiz `yedek belirleme` satırı ve açılış cevabı "sahip" olan
-  bir sohbette kulenin yazdığı `teyit` girdisi. Kayıt klasörü bu satırları kimin yazdığını kanıtlayamaz (kart T19);
+  bir sohbette (ilk açılış dahil) kulenin yazdığı `teyit` girdisi. Kayıt klasörü bu satırları kimin yazdığını kanıtlayamaz (kart T19);
   denemede her şey sahibin bilgisayarındadır, hesapla kanıt canlıya geçişle gelir. Yedek kişinin kendi kule sohbetini
   açması bir devirdir: sahibin sonraki raporu bunu Dikkat'teki devir satırında kodu ve saatiyle gösterir.
 - **Belirleme.** Başka bir oturumun eklediğini söyleyen belirleme satırı geçersizdir. Kule belirlemeyi yazmaz, komutu
@@ -119,7 +126,7 @@ Adım 2 ve 6'daki sorular rapordan önce sorulur; rapor tek mesajdır.
    yardımcısı (Claude Code'da `Explore`), standart seviye, adımlar `.ees/skills/module-research/SKILL.md`'de. Yazma aracı
    olan ajan asla başlatılmaz.
 2. **Atama ve yük.** Geliştiricinin etkin hatlarını ve bekleyen onaylarını tek satırda göster; kişi sözü bu satırı
-   görmeden verdiyse bir kez teyit iste. Açık hat sayısını söyle: son girdisi `kapandı` olmayan her hat sayılır, iş türü
+   görmeden verdiyse bir kez teyit iste. Açık hat sayısını söyle: kapanmamış her hat sayılır, iş türü
    (modül işi, küçük düzeltme) fark etmez, durdurulmuş hat da. 12'ye ulaşıldıysa (T4) ya da modül başka hattaysa (T25)
    kişi ısrar etse de hat açılmaz; kule çıkış yolu sunar (bir hattı kapatmak, atamayı değiştirmek), karar kişinin. Hemen
    yapılamayan istek `bekliyor` karar olur; sonra uygulanmadan önce kule yük satırını yeniden gösterir, kişi yeniden
