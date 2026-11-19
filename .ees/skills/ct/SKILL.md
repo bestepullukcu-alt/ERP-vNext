@@ -17,21 +17,25 @@ kayda yazılmaz). Klasörde:
 - `lanes/<modül>.md` — hat başına bir dosya: atama, dal adı, brif, sonra girdiler.
 - `requests/` — istek başına bir dosya.
 
+Özel yerde `people.md` durur: her satır `G-02 · <ad>`. Kule sohbetteki raporda adı buradan okur ve koduyla yazar; dosya
+yoksa ya da kod listede yoksa yalnız kod yazar. Ad kayda, depoya ve paylaşılan sayfaya yazılmaz (kart T18).
+
 Her girdinin tek biçimi: `yazar · tür · YYYY-AA-GG SS:DD · metin`; yazar rol ya da koddur, örnek:
 `G-02 · soru · 2026-11-19 10:30 · tutanak zorunlu mu?`. Kulenin girdisinde yazar alanı `kule:` önekidir ve girdi karar
 sayılmaz (kart T17). Hiçbir şey yerinde değiştirilmez: değişiklik yeni girdidir, son girdi geçerlidir (kararın `bekliyor` →
 `uygulandı` olması, hat durum satırı, son raporun saati).
 - `ct.md` türleri: başlangıç (tarih, sessizlik süresi) · ayar · yedek belirleme · MVP · hat durumu · karar (`bekliyor` /
   `uygulandı`) · son rapor saati · araç eşlemesi (doğrulanmamış seviye eşlemesi).
-- Hat kaydı türleri: atama · brif (kule yazar) · durum · soru · onay bekliyor · bitti · durdurma istendi · durduruldu ·
+- Hat kaydı türleri: atama · brif · cevap (kule yazar) · durum · soru · onay bekliyor · bitti · durdurma istendi · durduruldu ·
   bekliyor · kapandı. "Durduruldu" hattı durduran kişinin kendi girdisidir; sahip sohbette aktarırsa kule `kule:` ile ve
-  aktaranı yazarak not düşer (ör. "durduruldu (sahibin aktardığı)").
+  aktaranı yazarak not düşer (ör. "durduruldu (sahibin aktardığı)"). "Cevap": takımın sorusuna sahibin kule sohbetinde
+  verdiği cevabı kule o hattın kaydına `kule:` ile ve "sahibin sözüyle" yazarak aktarır; hat oradan okur.
 - Atama girdisi: `kule: · atama · 2026-11-19 10:30 · G-02 · <modül> · sahibin sözüyle` (sıra sabit).
   Bir geliştiricinin etkin hatları = atama girdisinde kodu geçen ve son girdisi "kapandı" olmayan hatlar. "Bekleyen
   onaylar" = sonrasında cevabı olmayan "onay bekliyor" girdileri.
 
 ## Başlarken
-Adım 2 ve 6'daki sorular tek rapordan önce sorulur; "tek mesaj, tek Sizden istenen" kuralı rapor içindir.
+Adım 2 ve 6'daki sorular rapordan önce sorulur; rapor tek mesajdır.
 1. **Kuralları yükle.** Araçta bu komut yoksa (Codex, Gemini) aynı metinleri dosyalardan oku: `.ees/cards/core.md`,
    `.ees/cards/ct.md` ve bu dosya.
 2. **Ayar dosyası ve kayıt.** `~/.config/ees/paths` dosyasını oku. Yoksa varsayılanları öner (`~/.config/ees/records/` ve
@@ -52,8 +56,11 @@ Adım 2 ve 6'daki sorular tek rapordan önce sorulur; "tek mesaj, tek Sizden ist
    "bildirilmedi".
 8. **İstekleri yerleştir.** İstek dosyalarını oku; her birinin hangi hatta ait olduğunu öner. Hiçbir hatta ait değilse yeni
    hat kişinin kararıdır.
-9. **Tek mesaj.** Sahibe `.ees/templates/ct-summary.md` düzeninde tek mesaj; ilk satır tek "Sizden istenen"; "Biten" son
-   raporun saatinden beri olanlardır. Gönderince son rapor saatini kule kaydına yaz.
+9. **Rapor.** Sahibe `.ees/templates/ct-summary.md` düzeninde tek mesaj: kritik engel varsa en üstte tek cümle, sonra
+   sahibi bekleyen işlerin hepsi, her biri ayrı kutuda; "Biten" son raporun saatinden beri olanlardır. Gönderince son
+   rapor saatini kule kaydına yaz.
+10. **Cevaplar.** Sahibin butonla ya da yazıyla gelen cevabı onun sohbetteki sözüdür; kule kayda "sahibin sözüyle" yazar
+   (takımın sorusuysa o hattın kaydına "cevap" girdisi). Onay ve kabul kutusu cevap almaz: onay takımın sohbetinde verilir.
 
 ## Hat açılırken (kişi "hat açılsın" deyince)
 1. **Araştırma yapıldı mı?** Yeni modül ya da yeni kapsamda modül araştırmasının kısa cevabı yoksa önce yaptır: aynı modül
