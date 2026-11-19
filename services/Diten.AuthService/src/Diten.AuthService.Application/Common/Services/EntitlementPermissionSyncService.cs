@@ -1260,7 +1260,7 @@ public sealed class EntitlementPermissionSyncService : IEntitlementPermissionSyn
             ct);
         await WarehouseHookAsync(WarehouseSyncPoint.RevocationRecorded, grant.Id);
 
-        if (await _rolePermissions.TryRemoveByIdAsync(grant.Id, tenantId, ct))
+        if (await _rolePermissions.TryRemoveByIdAsync(grant.Id, tenantId, grant.AssignedAt, ct))
         {
             await WarehouseHookAsync(WarehouseSyncPoint.GrantRemoved, grant.Id);
             if (await _authAudit.ExistsAsync(PutawayPickingPackingAuditIds.NotApplied(revokedId), tenantId, ct))

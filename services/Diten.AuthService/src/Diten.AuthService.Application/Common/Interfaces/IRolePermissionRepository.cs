@@ -21,9 +21,11 @@ public interface IRolePermissionRepository
 
     /// <summary>
     /// MOD-0018-FU31 — hard-deletes a single grant row by id within the tenant scope and says whether THIS call deleted it
-    /// (false: the row was already gone). Implemented by the Mongo repository; test doubles that never call it need not.
+    /// (false: the row was already gone). Bound to the row's lifetime (owner decisions 10, D-9): only a LIVE row whose
+    /// <see cref="RolePermission.AssignedAt"/> is still <paramref name="assignedAt"/> is removed — a soft-deleted row, or one
+    /// revived with a new lifetime, is not. Implemented by the Mongo repository; test doubles that never call it need not.
     /// </summary>
-    Task<bool> TryRemoveByIdAsync(Guid id, Guid tenantId, CancellationToken ct)
+    Task<bool> TryRemoveByIdAsync(Guid id, Guid tenantId, DateTime assignedAt, CancellationToken ct)
         => throw new NotSupportedException("TryRemoveByIdAsync is implemented by the Mongo role-permission repository.");
 
     /// <summary>

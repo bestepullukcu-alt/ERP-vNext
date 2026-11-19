@@ -108,12 +108,15 @@ public sealed class RolePermissionRepository : RepositoryBase<RolePermission>, I
         await Collection.DeleteOneAsync(filter, ct);
     }
 
-    // MOD-0018-FU31 — RemoveByIdAsync with the answer: DeletedCount == 1 only for the call that removed the row.
-    public async Task<bool> TryRemoveByIdAsync(Guid id, Guid tenantId, CancellationToken ct)
+    // MOD-0018-FU31 — RemoveByIdAsync with the answer: DeletedCount == 1 only for the call that removed the row. Bound to
+    // the row's lifetime (owner decisions 10, D-9): live and the same AssignedAt, so a row revived after a soft delete is safe.
+    public async Task<bool> TryRemoveByIdAsync(Guid id, Guid tenantId, DateTime assignedAt, CancellationToken ct)
     {
         var filter = Builders<RolePermission>.Filter.And(
             Builders<RolePermission>.Filter.Eq(rp => rp.Id, id),
-            Builders<RolePermission>.Filter.Eq(rp => rp.TenantId, tenantId));
+            Builders<RolePermission>.Filter.Eq(rp => rp.TenantId, tenantId),
+            Builders<RolePermission>.Filter.Eq(rp => rp.IsDeleted, false),
+            Builders<RolePermission>.Filter.Eq(rp => rp.AssignedAt, assignedAt));
 
         var result = await Collection.DeleteOneAsync(filter, ct);
         return result.IsAcknowledged && result.DeletedCount == 1;
