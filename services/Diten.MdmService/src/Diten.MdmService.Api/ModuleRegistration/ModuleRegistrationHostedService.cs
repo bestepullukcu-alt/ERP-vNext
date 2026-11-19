@@ -130,8 +130,9 @@ public sealed class ModuleRegistrationHostedService : BackgroundService
                 return false;
             }
 
-            // 4xx (e.g. 401 bad key) is not transient — stop without retrying.
-            _logger.LogWarning(
+            // 4xx (e.g. 401 bad key) is not transient — stop without retrying. An Error, not a Warning: the module is
+            // NOT in Platform's catalogue and nothing else will say so (MOD-0049-FU01 FIX-01).
+            _logger.LogError(
                 "Module self-registration got non-retryable {StatusCode}. ModuleCode={ModuleCode}",
                 (int)response.StatusCode,
                 manifest.ModuleCode);

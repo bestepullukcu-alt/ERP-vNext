@@ -82,11 +82,128 @@ public sealed class InternalModuleRegistrationControllerTests
         var mediator = SuccessfulMediator();
         var controller = BuildController(mediator, new(true, "DITENMDMSERVICE"));
 
-        await controller.RegisterManifest(ProductManifest() with { Service = "untrusted-body-value" }, CancellationToken.None);
+        // MOD-0049-FU01 FIX-01 — the owner is what the CREDENTIAL says; the body's Service only has to agree with it
+        // (in any spelling the catalogue's canonical key reads the same).
+        await controller.RegisterManifest(ProductManifest() with { Service = "Diten-Mdm Service" }, CancellationToken.None);
 
         mediator.Verify(x => x.Send(
             It.Is<RegisterModuleManifestCommand>(c => c.TrustedProducerOwnerCode == "DITENMDMSERVICE"),
             It.IsAny<CancellationToken>()), Times.Once);
+    }
+
+    // ── MOD-0049-FU01 FIX-01 — the credential is for every manifest of ITS service, and for no other service's ──
+
+    [Theory]
+    [InlineData("business-partner-master", "BusinessPartnerMaster")]
+    [InlineData("brand-product-master", "BrandProductMaster")]
+    [InlineData("a-module-mdm-adds-tomorrow", "Tomorrow")]
+    public async Task FIX01_the_mdm_credential_registers_every_manifest_of_the_mdm_service(string moduleCode, string moduleName)
+    {
+        var mediator = SuccessfulMediator();
+        var controller = BuildController(mediator, new(true, "DITENMDMSERVICE"));
+        controller.Request.Headers["X-Module-Registration-Credential-Id"] = $"test-{Guid.NewGuid():N}";
+        controller.Request.Headers["X-Module-Registration-Credential"] = Convert.ToBase64String(Guid.NewGuid().ToByteArray());
+        var manifest = ProductManifest() with { ModuleCode = moduleCode, ModuleName = moduleName };
+
+        var result = await controller.RegisterManifest(manifest, CancellationToken.None);
+
+        Assert.Equal(200, Assert.IsAssignableFrom<ObjectResult>(result).StatusCode);
+        mediator.Verify(x => x.Send(
+            It.Is<RegisterModuleManifestCommand>(c => c.Manifest == manifest && c.TrustedProducerOwnerCode == "DITENMDMSERVICE"),
+            It.IsAny<CancellationToken>()), Times.Once);
+    }
+
+    [Theory]
+    [InlineData("DitenInventoryService")]
+    [InlineData("untrusted-body-value")]
+    [InlineData("")]
+    public async Task FIX01_the_mdm_credential_cannot_register_another_services_manifest(string service)
+    {
+        var mediator = SuccessfulMediator();
+        var controller = BuildController(mediator, new(true, "DITENMDMSERVICE"));
+        controller.Request.Headers["X-Module-Registration-Credential-Id"] = $"test-{Guid.NewGuid():N}";
+        var manifest = ProductManifest() with { ModuleCode = "inventory-ledger", Service = service };
+
+        var result = await controller.RegisterManifest(manifest, CancellationToken.None);
+
+        Assert.Equal(403, Assert.IsAssignableFrom<ObjectResult>(result).StatusCode);
+        mediator.Verify(x => x.Send(It.IsAny<RegisterModuleManifestCommand>(), It.IsAny<CancellationToken>()), Times.Never);
+    }
+
+    [Fact]
+    public async Task FIX01_a_protected_module_whose_body_names_another_service_is_refused_too()
+    {
+        var mediator = SuccessfulMediator();
+        var controller = BuildController(mediator, new(true, "DITENMDMSERVICE"));
+
+        var result = await controller.RegisterManifest(ProductManifest() with { Service = "untrusted-body-value" }, CancellationToken.None);
+
+        Assert.Equal(403, Assert.IsAssignableFrom<ObjectResult>(result).StatusCode);
+        mediator.Verify(x => x.Send(It.IsAny<RegisterModuleManifestCommand>(), It.IsAny<CancellationToken>()), Times.Never);
+    }
+
+    [Theory]
+    [InlineData(true, 200)]
+    [InlineData(false, 401)]
+    public async Task FIX01_the_secret_decides_with_the_real_authenticator(bool rightSecret, int expectedStatus)
+    {
+        var identifier = $"test-{Guid.NewGuid():N}";
+        var secret = Convert.ToBase64String(Guid.NewGuid().ToByteArray());
+        var authenticator = new ModuleRegistrationCredentialAuthenticator(
+            Microsoft.Extensions.Options.Options.Create(new Diten.Platform.API.Configuration.ModuleRegistrationCredentialOptions
+            {
+                Mdm = new() { Identifier = identifier, ActiveSecret = secret }
+            }),
+            TimeProvider.System);
+        var mediator = SuccessfulMediator();
+        // The shared key is valid AND sent: a credential that was offered and refused never falls back to it.
+        var sharedSecret = Convert.ToBase64String(Guid.NewGuid().ToByteArray());
+        var controller = BuildControllerWith(mediator, authenticator, sharedSecret);
+        controller.Request.Headers["X-Internal-Api-Key"] = sharedSecret;
+        controller.Request.Headers["X-Module-Registration-Credential-Id"] = identifier;
+        controller.Request.Headers["X-Module-Registration-Credential"] =
+            rightSecret ? secret : Convert.ToBase64String(Guid.NewGuid().ToByteArray());
+        var manifest = ProductManifest() with { ModuleCode = "business-partner-master", ModuleName = "BusinessPartnerMaster" };
+
+        var result = await controller.RegisterManifest(manifest, CancellationToken.None);
+
+        Assert.Equal(expectedStatus, Assert.IsAssignableFrom<ObjectResult>(result).StatusCode);
+        mediator.Verify(
+            x => x.Send(It.IsAny<RegisterModuleManifestCommand>(), It.IsAny<CancellationToken>()),
+            rightSecret ? Times.Once : Times.Never);
+    }
+
+    [Fact]
+    public async Task FIX01_the_headerless_shared_key_path_is_unchanged_for_an_mdm_module_code()
+    {
+        // Not narrowed by FIX-01 (reported as a separate finding): the shared key registers any code but the two
+        // credential-only ones, with no producer attached.
+        var mediator = SuccessfulMediator();
+        var sharedSecret = Convert.ToBase64String(Guid.NewGuid().ToByteArray());
+        var controller = BuildController(mediator, ModuleRegistrationAuthenticationResult.Rejected, sharedSecret);
+        controller.Request.Headers["X-Internal-Api-Key"] = sharedSecret;
+        var manifest = ProductManifest() with { ModuleCode = "business-partner-master" };
+
+        var result = await controller.RegisterManifest(manifest, CancellationToken.None);
+
+        Assert.Equal(200, Assert.IsAssignableFrom<ObjectResult>(result).StatusCode);
+        mediator.Verify(x => x.Send(
+            It.Is<RegisterModuleManifestCommand>(c => c.TrustedProducerOwnerCode == null),
+            It.IsAny<CancellationToken>()), Times.Once);
+    }
+
+    [Fact]
+    public async Task FIX01_a_wrong_shared_key_without_credential_headers_is_still_401()
+    {
+        var mediator = SuccessfulMediator();
+        var controller = BuildController(mediator, new(true, "DITENMDMSERVICE"));
+        controller.Request.Headers["X-Internal-Api-Key"] = Convert.ToBase64String(Guid.NewGuid().ToByteArray());
+
+        var result = await controller.RegisterManifest(
+            ProductManifest() with { ModuleCode = "business-partner-master" }, CancellationToken.None);
+
+        Assert.Equal(401, Assert.IsAssignableFrom<ObjectResult>(result).StatusCode);
+        mediator.Verify(x => x.Send(It.IsAny<RegisterModuleManifestCommand>(), It.IsAny<CancellationToken>()), Times.Never);
     }
 
     [Fact]
@@ -104,16 +221,18 @@ public sealed class InternalModuleRegistrationControllerTests
     }
 
     [Fact]
-    public async Task Authenticated_mdm_credential_cannot_register_an_unknown_module_mapping()
+    public async Task Authenticated_mdm_credential_cannot_register_a_module_of_a_service_it_is_not_bound_to()
     {
+        // MOD-0049-FU01 FIX-01 (Beste 2026-11-19) — was "…cannot_register_an_unknown_module_mapping" (401 for every
+        // code but two). The boundary is now the SERVICE, not a list of codes: an unknown code of another service.
         var mediator = SuccessfulMediator();
         var controller = BuildController(mediator, new(true, "DITENMDMSERVICE"));
-        var unknown = ProductManifest() with { ModuleCode = "unknown-module" };
+        var unknown = ProductManifest() with { ModuleCode = "unknown-module", Service = "SomeOtherService" };
         controller.Request.Headers["X-Module-Registration-Credential-Id"] = $"test-{Guid.NewGuid():N}";
 
         var result = await controller.RegisterManifest(unknown, CancellationToken.None);
 
-        Assert.Equal(401, Assert.IsAssignableFrom<ObjectResult>(result).StatusCode);
+        Assert.Equal(403, Assert.IsAssignableFrom<ObjectResult>(result).StatusCode);
         mediator.Verify(x => x.Send(It.IsAny<RegisterModuleManifestCommand>(), It.IsAny<CancellationToken>()), Times.Never);
     }
 
@@ -141,6 +260,15 @@ public sealed class InternalModuleRegistrationControllerTests
     {
         var authenticator = new Mock<IModuleRegistrationCredentialAuthenticator>();
         authenticator.Setup(x => x.Authenticate(It.IsAny<string?>(), It.IsAny<string?>())).Returns(authentication);
+        return BuildControllerWith(mediator, authenticator.Object, sharedSecret, logger);
+    }
+
+    private static InternalModuleRegistrationController BuildControllerWith(
+        Mock<IMediator> mediator,
+        IModuleRegistrationCredentialAuthenticator authenticator,
+        string? sharedSecret = null,
+        ILogger<InternalModuleRegistrationController>? logger = null)
+    {
         var configuration = new ConfigurationBuilder()
             .AddInMemoryCollection(new Dictionary<string, string?>
             {
@@ -149,7 +277,7 @@ public sealed class InternalModuleRegistrationControllerTests
             .Build();
         var controller = new InternalModuleRegistrationController(
             mediator.Object,
-            authenticator.Object,
+            authenticator,
             configuration,
             new TenantContext(),
             logger ?? NullLogger<InternalModuleRegistrationController>.Instance)

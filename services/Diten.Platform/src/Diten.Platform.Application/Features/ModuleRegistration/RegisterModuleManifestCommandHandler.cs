@@ -86,6 +86,17 @@ public sealed class RegisterModuleManifestCommandHandler
                 return Response<ModuleManifestReconcileResult>.Fail(ownerGuardFailure, 409);
             }
         }
+        else if (!string.IsNullOrWhiteSpace(request.TrustedProducerOwnerCode))
+        {
+            // MOD-0049-FU01 FIX-01 — a push authenticated by a service credential may create a module code nobody
+            // holds, and re-push one its own service holds. A code another service already holds is refused before
+            // anything is written: the manifest's Service is only what the body SAYS.
+            var foreignOwnerFailure = await ValidateCatalogServiceOwnershipAsync(manifest, moduleCode, request.TrustedProducerOwnerCode, ct);
+            if (foreignOwnerFailure is not null)
+            {
+                return Response<ModuleManifestReconcileResult>.Fail(foreignOwnerFailure, 409);
+            }
+        }
 
         // WP-PLATFORM-AUDIT-INTX-01 FIX1 — the permission surface this push will add and take away, read BEFORE anything
         // is written so it can travel in the catalogue's audit record (the page/action writes below are not in that
@@ -269,6 +280,39 @@ public sealed class RegisterModuleManifestCommandHandler
         return Response<ModuleManifestReconcileResult>.Success(
             new ModuleManifestReconcileResult(
                 moduleCode, catalogAction, pagesUpserted, actionsUpserted, permissionsSynced, pagesSkipped, pagesPruned, actionsPruned));
+    }
+
+    /// <summary>
+    /// The catalogue row of <paramref name="moduleCode"/> (live or soft-deleted), if there is one, must belong to the
+    /// authenticated producer: by its recorded owner, or by its Service — the producer's own code, or the code the
+    /// manifest's Service was seeded as (the lookup's canonical code, which need not spell the producer's).
+    /// </summary>
+    private async Task<string?> ValidateCatalogServiceOwnershipAsync(
+        ModuleManifestDocument manifest,
+        string moduleCode,
+        string trustedProducerOwnerCode,
+        CancellationToken ct)
+    {
+        var existing = await _catalogRepository.GetByCodeIncludingDeletedAsync(moduleCode, ct);
+        if (existing is null)
+        {
+            return null;
+        }
+
+        var owner = ModuleTaxonomyCanonicalizer.NormalizeKey(trustedProducerOwnerCode);
+        if (string.Equals(ModuleTaxonomyCanonicalizer.NormalizeKey(existing.ProducerOwnerCode), owner, StringComparison.Ordinal))
+        {
+            return null;
+        }
+
+        var existingService = ModuleTaxonomyCanonicalizer.NormalizeKey(existing.Service);
+        var seededService = ModuleTaxonomyCanonicalizer.NormalizeKey(
+            await _taxonomyResolver.ResolveServiceCodeAsync(manifest.Service, ct));
+        return existingService.Length > 0
+               && (string.Equals(existingService, owner, StringComparison.Ordinal)
+                   || string.Equals(existingService, seededService, StringComparison.Ordinal))
+            ? null
+            : "Module code belongs to another service in the catalog.";
     }
 
     private async Task<string?> ValidateProtectedOwnerIdentityAsync(

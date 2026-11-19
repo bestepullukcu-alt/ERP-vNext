@@ -360,6 +360,73 @@ public sealed class RegisterModuleManifestCommandHandlerTests
         Assert.Equal("updated", result.Data!.CatalogAction);
     }
 
+    // ── MOD-0049-FU01 FIX-01 — a credentialed push never takes over a code another service holds ──
+
+    private static ModuleManifestDocument BusinessPartnerManifest() =>
+        ProductManifest() with { ModuleCode = "business-partner-master", ModuleName = "BusinessPartnerMaster" };
+
+    [Fact]
+    public async Task FIX01_a_credentialed_push_creates_a_new_module_of_its_service_and_replays()
+    {
+        var (handler, catalog, pages, _, _) = Build();
+        var command = new RegisterModuleManifestCommand(BusinessPartnerManifest(), "DITENMDMSERVICE");
+
+        var first = await handler.Handle(command, CancellationToken.None);
+        var second = await handler.Handle(command, CancellationToken.None);
+
+        Assert.True(first.IsSuccessful);
+        Assert.Equal("created", first.Data!.CatalogAction);
+        Assert.True(second.IsSuccessful);
+        Assert.Equal("updated", second.Data!.CatalogAction);
+        Assert.Equal("BUSINESS-PARTNER-MASTER", Assert.Single(catalog.Items).ModuleCode);
+        Assert.Single(pages.Items);
+    }
+
+    [Theory]
+    [InlineData("DITENINVENTORYSERVICE", false)]
+    [InlineData("DITENINVENTORYSERVICE", true)]
+    [InlineData("", false)]
+    public async Task FIX01_a_credentialed_push_onto_another_services_code_fails_before_mutation(string holderService, bool softDeleted)
+    {
+        var (handler, catalog, pages, _, sync) = Build();
+        var held = new ModuleCatalogItem
+        {
+            ModuleCode = "BUSINESS-PARTNER-MASTER",
+            ModuleName = "Held By Someone Else",
+            ModuleVersion = "9.9.9",
+            Service = holderService,
+            IsDeleted = softDeleted
+        };
+        catalog.Items.Add(held);
+
+        var result = await handler.Handle(
+            new RegisterModuleManifestCommand(BusinessPartnerManifest(), "DITENMDMSERVICE"), CancellationToken.None);
+
+        Assert.False(result.IsSuccessful);
+        Assert.Equal(409, result.StatusCode);
+        Assert.Equal("Held By Someone Else", held.ModuleName);
+        Assert.Equal("9.9.9", held.ModuleVersion);
+        Assert.Equal(softDeleted, held.IsDeleted);
+        Assert.Empty(pages.Items);
+        Assert.Empty(sync.SyncedKeys);
+    }
+
+    [Fact]
+    public async Task FIX01_the_same_push_without_a_credential_keeps_the_shared_key_semantics()
+    {
+        // The headerless path is not narrowed by FIX-01: no producer, no ownership check.
+        var (handler, catalog, _, _, _) = Build();
+        catalog.Items.Add(new ModuleCatalogItem
+        {
+            ModuleCode = "BUSINESS-PARTNER-MASTER", ModuleName = "Stale", Service = "DITENINVENTORYSERVICE"
+        });
+
+        var result = await handler.Handle(new RegisterModuleManifestCommand(BusinessPartnerManifest()), CancellationToken.None);
+
+        Assert.True(result.IsSuccessful);
+        Assert.Equal("BusinessPartnerMaster", Assert.Single(catalog.Items).ModuleName);
+    }
+
     // ── WP-PLATFORM-AUDIT-INTX-01 FIX1 — what the catalogue's audit record says about a push ──
 
     [Fact]
