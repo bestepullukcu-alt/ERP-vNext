@@ -1105,8 +1105,11 @@ precedent (i) (before serving) with the audit of precedent (iii).
    B.6): the transfer is one-time per tenant (review F-2), not a rule applied on every start.
 2. **Runner** (`Api/Services/LegalEntities/LegalEntityApprovalStatusBackfillRunner.cs`, singleton): asks the store for the
    candidate tenants — every tenant with at least one eligible row (B.3) — and skips each tenant that already has a
-   marker. A missing or empty `TenantId` among the candidates → throws
-   `LEGAL_ENTITY_APPROVAL_BACKFILL_FAILED` (start stops; the count catches this first, E and §22.5 steps 3–4). For an
+   marker. Rows without a usable `TenantId` (review F-15): a row with **no** `TenantId` element is not returned by
+   `Distinct` and is never reached (it stays as it is; the application cannot see it either, `RepositoryBase.cs:69-71`);
+   an explicit `null` fails the typed `Distinct` with a deserialization exception and the empty Guid is refused by the
+   runner with `LEGAL_ENTITY_APPROVAL_BACKFILL_FAILED` — in both cases the start stops. All three shapes are counted
+   first as `bos_kiracili` (exit 4; E and §22.5 step 3). For an
    unmarked tenant it lists the eligible row ids (B.3) and per id sends
    `BackfillLegacyLegalEntityApprovalStatusCommand(LegalEntityId, TenantId)` through `IMediator` in its own scope. Success
    → transferred; `LEGAL_ENTITY_APPROVAL_BACKFILL_NOT_APPLICABLE` → already done (another replica or a concurrent write);
@@ -1149,8 +1152,8 @@ precedent (i) (before serving) with the audit of precedent (iii).
    untyped `BsonDocument`, so no class map and no index is added): marker exists for tenant `t`; insert marker
    `{ _id: "mdm-0220-dl1-legacy-approval-backfill:" + t (Guid "D" form), Key: "mdm-0220-dl1-legacy-approval-backfill",
    TenantId: t (binary subtype 4, Standard), CompletedAtUtc, TransferredCount }`. The `_id` is unique by itself; a
-   duplicate-key error means another replica marked the tenant first and counts as marked. The marker is never updated
-   or deleted by the WP.
+   duplicate-key error means another replica marked the tenant first and counts as marked. The code never updates or
+   deletes a marker; only the manual remedy of §22.5 step 8 (owner decision) deletes one.
 5. **Command and handler** (`Application/Features/LegalEntity/Commands/BackfillLegacyLegalEntityApprovalStatusCommand.cs`,
    `Application/Features/LegalEntity/Handlers/CommandHandlers/BackfillLegacyLegalEntityApprovalStatusHandler.cs`):
    `sealed record BackfillLegacyLegalEntityApprovalStatusCommand(Guid LegalEntityId, Guid TenantId) : IRequest<Response<NoContent>>,
@@ -1247,8 +1250,9 @@ touched. Tertiary: the runner's per-tenant log line and the count script (`aktar
   - `aktarilan_makbuz` — receipts of the tenant in `mdm_legal_entity_approval_backfill_receipts` (C): the durable number
     of transferred rows.
   - Then one `TOPLAM` row summing every column (the script also reads `mdm_maintenance_markers` and the receipts
-    collection, read-only), and `bos_kiracili` — eligible rows whose `TenantId` is missing, null or the empty Guid (the
-    runner refuses them and the start stops, B.2).
+    collection, read-only), and `bos_kiracili` — eligible rows whose `TenantId` element is missing, `null` or the empty
+    Guid (B.2: a missing element is skipped by the runner, `null` and the empty Guid stop the start; all three stop the
+    release, exit 4).
 - List of the `dokunulmayan` companies per tenant: short code (`Code`), legal name, operational status, approval value —
   no internal id, no personal data.
 - Output: the table on screen and the same content in the `--out` JSON file. Never printed or written: the connection
@@ -1256,10 +1260,13 @@ touched. Tertiary: the runner's per-tenant log line and the count script (`aktar
 - Exit codes: 0 counted (`dokunulmayan` rows are **not** an error); 2 connection or query error; 3 `--verify` and some
   `aktarilacak_*` > 0 or `kalan_draft` > 0; 4 `bos_kiracili` > 0; 5 usage or environment error (missing variable, two or no modes,
   malformed `--tenant`, `--out` exists).
-- Writes nothing to the database: on Mongo objects it calls only `count_documents`, `distinct` and `find` with a
-  projection of `Code`, `LegalName`, `OperationalStatus` (no `aggregate`, no `command`, no write, index or drop method);
-  the only file it writes is `--out`. Measured by the static test and by `dbHash` before / after on a disposable mongod
-  (AC-T9).
+- Writes nothing **to the database**: on Mongo objects it calls only `count_documents`, `distinct` and `find` with a
+  projection of `Code`, `LegalName`, `OperationalStatus` (no `aggregate`, no `command`, no write, index or drop method).
+  Measured by the static test and by `dbHash` before / after on a disposable mongod (AC-T9).
+- The `--out` JSON file is a **local file** (review F-16). It holds counts, tenant ids and, for `dokunulmayan` companies,
+  short code, legal name, operational status and approval value — company data, no personal data, no connection data.
+  The person who runs the count keeps it with that environment's release record (outside the repository — never
+  committed) and shares it only with the owner and the MDM Control Tower.
 - Run (example): `MONGO_URI=… MDM_DB=… python3 scripts/data-load/mdm_legal_entity_approval_backfill_count.py --dry-run
   --env test --out <path>.json`. Who: local and test — Beste's team; live — Beste (legacy-backfill record, "Sonuç"). When: `--dry-run`
   before release in every environment, `--verify` after every old copy is closed (§22.5 release order). The number
@@ -1332,7 +1339,10 @@ touched. Tertiary: the runner's per-tenant log line and the count script (`aktar
   item 4) and every existing non-deleted company except explicit `SUBMITTED` / `REJECTED` is transferred to `APPROVED`
   (§22.3.1), so Treasury's "Active and
   Approved" gate (§22.1) is in practice the same as "Active" until the real approval flow (O-4) exists; it tightens then,
-  with no contract change (§22.6a).
+  with no contract change (§22.6a). **Condition (review F-12):** before the Treasury DL-1s (MOD-0126, MOD-0119,
+  MOD-0120, MOD-0124) rely on `approvalStatus`, a record is needed in which the Treasury Control Tower accepts this interim
+  period (`APPROVED` ≈ Active until the real approval flow). This is a Treasury deployment precondition, **not** an
+  acceptance condition of this MDM WP (open decision O-5).
   **Split for the separate MDM WP (rev 2026-11-06):**
   - AC-T4 (MDM WP part) — **acceptance condition:** the consumer read-form test of AC-T3 (new MdmService test, with its
     sabotage) passes; it is the MDM WP's compatibility evidence, because it reads the real `ToLookupDto` output. The
@@ -1400,8 +1410,9 @@ red, reverted, and the red result is recorded in the MDM WP evidence.
   `Metadata {reason: "LEGACY_RECORD_BACKFILL"}`. Direct check "no forward on a not-applicable call": the command sent
   once more for an already transferred row → 409 `LEGAL_ENTITY_APPROVAL_BACKFILL_NOT_APPLICABLE` and zero forwards. Two
   runners started together on the AC-T6 seed: each eligible row transferred once, exactly one forward per row (information;
-  not a sabotage target, because its outcome depends on timing). `AuditTrailStandardTests` passes with
-  `tests/architecture/audit-ledger/Diten.MdmService.md` unchanged. Sabotage: (a) `IAuditSystemActor` removed →
+  not a sabotage target, because its outcome depends on timing). `AuditTrailStandardTests` passes; in
+  `tests/architecture/audit-ledger/Diten.MdmService.md` only the one receipt-trace row of AC-T13 (and its note) is added,
+  every other row unchanged. Sabotage: (a) `IAuditSystemActor` removed →
   `SystemActor false` → red; (b) `ShouldAuditFailure` returns true for the not-applicable code → the direct check sees one
   forward → red (review F-5).
 - [ ] AC-T9 (zorunlu) — Count script read-only and correct (§22.3.1 E): (a) a static test parses the script (AST): on
@@ -1437,8 +1448,10 @@ red, reverted, and the red result is recorded in the MDM WP evidence.
   the element absent (a restored row) are inserted raw; the runner runs again (restart) → both keep their value, both read
   `DRAFT` through `lookup-validation`, no receipt and no forward are written, and tenant A's marker is
   unchanged. Interrupted run: a failure injected after the first transferred row of tenant A → the start fails and no
-  marker is written for A; the next run transfers the remaining eligible rows and then writes the marker. Sabotage: the
-  runner ignores the marker → both late rows become 3 → red.
+  marker is written for A; the next run transfers the remaining eligible rows and then writes the marker. Remedy (§22.5
+  step 8): tenant A's marker document deleted in the test → the next run transfers both late rows, writes two receipts
+  and writes the marker again. Sabotage: the runner ignores the marker → both late rows become 3 before the deletion →
+  red.
 
 - [ ] AC-T12 (zorunlu) — Create writes `APPROVED` (§22.3 item 4; approval-path decision Karar 1), through the real
   `CreateLegalEntityHandler` and through `POST /api/legal-entities` on `MdmHttpHost`: with the request's `approvalStatus`
@@ -1506,9 +1519,15 @@ red, reverted, and the red result is recorded in the MDM WP evidence.
   1. `MDM-0220-DL1` (with §22.3.1) merges to main first; PR target 26 November 2026 (legacy-backfill record, Karar 1).
   2. Beste's MOD-0040-FU02 FU-RCS-15 merges after DL-1; both go live in the **same release** (platform-reader record).
      DL-1 is not released to live without it.
-  3. Before release, in every environment, the count script (§22.3.1 E) runs with `--dry-run` — local and test: Beste's
-     team; live: Beste. The per-tenant numbers and the JSON file are recorded without connection data. `bos_kiracili > 0`
-     (exit 4) → that environment's release stops: the runner would stop the MDM start (§22.3.1 B.2; review F-10).
+  3. Before release, in every environment, two checks:
+     (a) **transactions (review F-14):** the target Mongo must run transactions (a replica set) — the person who runs the
+     release checks it read-only, for example `mongosh "$MONGO_URI" --quiet --eval 'db.hello().setName'` (empty = not a
+     replica set). Without transactions, outside Development every transfer answers `Unavailable` → the handler fails with
+     `LEGAL_ENTITY_APPROVAL_BACKFILL_FAILED` and MDM does not start while an eligible row exists (§22.3.1 B.4) → that
+     environment's release stops;
+     (b) the count script (§22.3.1 E) with `--dry-run` — local and test: Beste's team; live: Beste. The per-tenant numbers
+     and the JSON file are kept as §22.3.1 E says. `bos_kiracili > 0` (exit 4) → that environment's release stops (the
+     runner would stop the MDM start or skip the row, §22.3.1 B.2; review F-10, F-15).
   4. After the transfer nothing explicitly `DRAFT` may remain: in the `--dry-run` count `kalan_draft` must be 0 (it can be
      above 0 only after an earlier partial release) — otherwise that environment's release stops. `dokunulmayan > 0`
      (explicit `SUBMITTED` / `REJECTED` or an undefined number, left untouched by scope decision-02) → the CT reports the
@@ -1516,11 +1535,26 @@ red, reverted, and the red result is recorded in the MDM WP evidence.
   5. **Short freeze (approval-path decision Karar 2; operational instruction, code unchanged):** from the step-3 count
      until every old MDM copy is closed, no company is created, activated, suspended or archived in that environment.
   6. Release. Each new MDM replica serves only after its own backfill (§22.3.1 B.1).
-  7. After every old copy is closed, the count runs again with `--verify`: every `aktarilacak_*` = 0 (otherwise exit 3);
+  7. After every old copy is closed, the count runs again with `--verify`. Required: every `aktarilacak_*` = 0, and
      `kalan_draft` = 0 and `DRAFT` = 0 (an explicit `DRAFT` after the transfer can only come from an old copy, §22.3.1
-     B.6; otherwise exit 3); no column above its step-3 number except `APPROVED` and `aktarilan_makbuz`; `dokunulmayan`
-     above its step-3 number → report to the owner. Otherwise the release to live stops and the CT reports to the owner (§22.3.1 D). Then
-     the freeze ends.
+     B.6) — otherwise exit 3; no column above its step-3 number except `APPROVED` and `aktarilan_makbuz`. If a requirement
+     fails, the release stops and the CT reports to the owner (§22.3.1 D); `dokunulmayan` above its step-3 number is
+     reported to the owner. When all hold, the freeze ends.
+     **What "stops" means (review F-11).** Before live (steps 3–4, and step 7 in local / test): the release does not go
+     on to the next environment. In live, step 7 runs after the new version is already serving: "stops" means the release
+     is not declared complete and the freeze stays in force; rows that still read `DRAFT` there are handled by step 8, not
+     by rolling back.
+  8. **Remedy for a marked tenant (owner decision `docs/records/decisions/2026-11/mdm-0220-dl1-backfill-remedy-owner-decision-01.md`,
+     "İşareti sil, yeniden aktar"; operational step, code unchanged).** Marked and unmarked tenants differ: in an unmarked
+     tenant an eligible row is transferred automatically on the next start (§22.3.1 B.6); in a marked tenant it never is —
+     the transfer is one-time — so a `kalan_draft` row there (an old copy after a rollback or a freeze breach) stays
+     `DRAFT` and Platform answers 422. The remedy, per tenant: (i) the owner decides and a decision record names the
+     tenant; (ii) `--dry-run` count (the rows show as `kalan_draft`); (iii) the person who runs the release in that
+     environment (live: Beste) deletes exactly that tenant's marker document in `mdm_maintenance_markers`
+     (`_id` = `mdm-0220-dl1-legacy-approval-backfill:<tenant id>`) — a manual database write, never done by the count
+     script, which stays read-only; (iv) MDM restarts with only new-version copies running; on that start the runner
+     transfers the tenant's eligible rows, writes a receipt for each and writes the marker again; (v) `--verify` count:
+     the tenant's `kalan_draft` = 0 and `aktarilan_makbuz` grew by the number of transferred rows.
   Rollback: §22.3.1 D — the backfill is not reversed; the pre-DL-1 binary reads backfilled rows. After a rollback the old
   binary creates companies as `Draft` again (§22.3 item 4 is in DL-1 only).
 - **Open decisions (rev 2026-11-19; owner = MDM domain owner, Ali, unless named):**
@@ -1532,6 +1566,9 @@ red, reverted, and the red result is recorded in the MDM WP evidence.
     transaction (§22.3.1 B.4, C).
   - O-4 — The real approval flow pack (producing `DRAFT` / `SUBMITTED` / `REJECTED` and approving existing companies):
     owner (Ali), date TBD. Until it exists Treasury's gate is in practice "Active" (§22.4 AC-T4 Treasury line).
+  - O-5 — Treasury's acceptance of the interim period (`APPROVED` ≈ Active until O-4) before its DL-1s (MOD-0126, 0119,
+    0120, 0124) rely on `approvalStatus`: owner Treasury Control Tower (Natig), date TBD. Treasury deployment
+    precondition, not an MDM WP acceptance condition (§22.4 AC-T4 Treasury line, §22.6a).
 
 ### 22.6a Consumer-test follow-ups (owners, not this amendment)
 
@@ -1543,7 +1580,7 @@ red, reverted, and the red result is recorded in the MDM WP evidence.
 | Contract draft (MDM) | `docs/analysis/contracts/drafts/legal-entity-lookup-validation-v1.1-proposal.md` header `x-queue: treasury-intake TRM-14` → queue `mdm`, WP `MDM-0220-DL1` (TRM-14 tracking in Treasury); not changed by this revision | MDM |
 | Platform — read point 14 (rev 2026-11-19) | `MdmLegalEntityShortCodeReader` (MOD-0040-FU02) reacts to `approvalStatus` (§22.4 AC-T4, read point 14): test with an `approvalStatus` body and release with FU-RCS-15 in the same release as DL-1 (§22.5 release order) | Platform owner (Beste) |
 | Contract draft — read point 14 (rev 2026-11-19) | add `MdmLegalEntityShortCodeReader` to the contract §3 consumer list (13 → 14); not changed by this revision | MDM |
-| Treasury (rev 2026-11-19) | the "Active and Approved" gate (D10/1, D14/4) is in practice "Active" while new companies are created `APPROVED` and every existing company except explicit `SUBMITTED` / `REJECTED` is transferred (§22.3 item 4, §22.3.1); it tightens when the real approval flow (O-4) lands — no contract change; to be reported to the Treasury Intake Control Tower | Treasury (CT report: MDM) |
+| Treasury (rev 2026-11-19) | the "Active and Approved" gate (D10/1, D14/4) is in practice "Active" while new companies are created `APPROVED` and every existing company except explicit `SUBMITTED` / `REJECTED` is transferred (§22.3 item 4, §22.3.1); it tightens when the real approval flow (O-4) lands — no contract change; to be reported to the Treasury Intake Control Tower. Before the Treasury DL-1s (MOD-0126, 0119, 0120, 0124) rely on `approvalStatus`, the Treasury Control Tower records that it accepts this interim period — a Treasury deployment precondition, not an MDM WP acceptance condition (O-5) | Treasury Control Tower (Natig); CT report: MDM |
 | MOD-0220-FU01 (rev 2026-11-19) | `execution/domains/master-data-management/module-packs/MOD-0220-FU01-legal-entity-short-code-lock.md` §0.3 / N-10 writer list gains the backfill store (writes no code; §22.3.1 B.4); not changed by this revision | MDM |
 
 Rev 2026-11-06: each consumer result counts only when bound to that service owner's evidence. Running the existing
