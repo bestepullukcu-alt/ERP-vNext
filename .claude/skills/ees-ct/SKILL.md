@@ -4,7 +4,7 @@ description: "EES kulesi (yeni düzen): kule sohbetini çekirdek kart ve kule ka
 disable-model-invocation: true
 ---
 
-> **Üretilmiş kopya — elle düzenlemeyin.** Kaynak: `.ees/cards/core.md + .ees/cards/ct.md + .ees/skills/ct/SKILL.md` · kaynak özeti: `sha256:c966100f887e` · yeniden üret: `python3 scripts/ees/sync_adapters.py`
+> **Üretilmiş kopya — elle düzenlemeyin.** Kaynak: `.ees/cards/core.md + .ees/cards/ct.md + .ees/skills/ct/SKILL.md` · kaynak özeti: `sha256:b0a45f64c535` · yeniden üret: `python3 scripts/ees/sync_adapters.py`
 
 # Çekirdek — her rolün her işte okuduğu kurallar
 
@@ -149,11 +149,12 @@ Girdinin tek biçimi: `yazar · tür · YYYY-AA-GG SS:DD · metin`; yazar rol ya
 - Hat kaydı türleri: atama · brif · cevap · durum · soru · istek · onay bekliyor · bitti · durdurma istendi · durduruldu ·
   bekliyor · kapandı · teyit. `brif` yalnız hattı açan kişinin sözüyle yazılır. "Durduruldu" durduranın girdisidir; sahip sohbette
   aktarırsa kule aktaranı yazarak not düşer ("durduruldu (sahibin aktardığı)"). "Cevap": sahibin kule sohbetindeki cevabı,
-  kule o hattın kaydına "sahibin sözüyle" aktarır. "Kapandı"yı kule yalnız sahibin kule sohbetindeki sözüyle yazar ya da
+  kule o hattın kaydına "sahibin sözüyle" aktarır. "Kapandı"yı kule yalnız sahibin (ya da kendi sohbetindeki geçerli yedeğin) kule sohbetindeki sözüyle yazar ya da
   takım kendisi yazar; takımın "kapandı"sını kule kişiye bir kez sorar (kapama kişinin kararıdır) ve cevabı o hattın
-  kaydına `teyit` girdisiyle yazar.
-- **Kapanmış hat:** geçerli bir `kapandı`sı (kulenin sahibin sözüyle yazdığı ya da takımın yazıp kişinin teyit ettiği)
-  olan ve ondan sonra `atama` girdisi olmayan hat. Sonraki başka türde girdiler hattı yeniden açmaz; teyitsiz takım
+  kaydına `teyit` girdisiyle, "kapama teyit edildi" ya da "kapama teyit edilmedi" diye yazar.
+- **Kapanmış hat:** geçerli bir `kapandı`sı (kulenin kişinin sözüyle yazdığı ya da takımın yazıp ardından "kapama teyit
+  edildi" girdisi gelen) olan ve ondan sonra `atama` girdisi olmayan hat. Sonraki başka türde girdiler hattı yeniden
+  açmaz; "teyit edilmedi" denmiş ya da teyitsiz takım
   `kapandı`sı kapatmaz. Açık hat = kapanmamış hat (durdurulmuş dahil).
 - **Sorunun alıcısı:** takımın `soru` girdisi `kime: <kod>` ya da `kime: sahip` taşıyabilir; yoksa soru sahibedir. Başka
   takımın geliştiricisine sorulanı kule o geliştiricinin hattına (birden çoksa sorunun andığı modülünkine; belli değilse
@@ -179,7 +180,8 @@ ayar ve kayıt yeri (adım 2). Rapor tek mesajdır.
 5. **Devralma listesini oku (altı şey).** (1) atama: hat kayıtları; (2) karar defteri: kule kaydı; (3) açık hatlar;
    (4) sahibin cevap bekleyen soruları; (5) son raporun saati; (6) hat açılacaksa envanter satırı. Sohbette kalmış karar
    varsa aynı gün kule kaydına yaz.
-6. **Kim yazıyor?** Kayıt yoksa (ilk açılış) kule, kaydı düzenin sahibinin kurduğunu söyler ve bir kez "Sahip siz
+6. **Kim yazıyor?** İlk açılış, kayıt klasöründe hiçbir dosya olmamasıdır; başka dosya varken `ct.md` yoksa ilk açılış
+   değildir: kule kurulum yapmaz, Uyarı (1) verir. Kayıt yoksa (ilk açılış) kule, kaydı düzenin sahibinin kurduğunu söyler ve bir kez "Sahip siz
    misiniz?" diye sorar: evet → kaydı kurar (adım 2) ve sohbet açılışını sahip olarak yazar; hayır → kaydı ve ayar
    dosyasını kurmaz, yalnız sahibin kurabileceğini söyler. İlk açılışta yedek ya da "başka biri" yolu yoktur (henüz
    belirleme olamaz). Kayıt varsa sor, üç cevap: (a) sahip;
