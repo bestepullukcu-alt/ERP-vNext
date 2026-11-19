@@ -391,6 +391,7 @@ const WavesList = (function () {
         list = await window.DitenDataTable.createList({
             tableEl,
             dataMode: 'server',
+            export: { mode: 'server', url: '/Warehouse/Waves/export', fileName: 'waves' },
             ajax: { url: endpoint, type: 'GET', error: onListError },
             onResponse: onListResponse,
             actions: {

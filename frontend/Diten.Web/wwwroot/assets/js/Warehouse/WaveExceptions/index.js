@@ -233,6 +233,7 @@ const WaveExceptionsList = (function () {
         list = await window.DitenDataTable.createList({
             tableEl,
             dataMode: 'server',
+            export: { mode: 'server', url: '/Warehouse/WaveExceptions/export', fileName: 'wave-exceptions' },
             ajax: { url: endpoint, type: 'GET', error: onListError },
             onResponse: onListResponse,
             actions: { onRowAction: { resolve: ({ row }) => row?.exceptionId && openForm(row.exceptionId) } },

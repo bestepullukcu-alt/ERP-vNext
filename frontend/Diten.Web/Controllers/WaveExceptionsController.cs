@@ -62,6 +62,56 @@ public sealed class WaveExceptionsController : Controller
         return Json(new { data = new { items = rows, total, filteredTotal = total }, draw = paging.Draw, warehouseRequired = false, contractVersion = WaveProxy.ContractVersion });
     }
 
+    // Server export (BL-452; owner decision 2026-11-18): every matching exception as CSV - the same filters as the queue, read from
+    // listWaveExceptions in pages of 200, at most WarehouseCsv.MaxRows (413 beyond). Without a warehouse the queue is empty, and so is the file
+    // (its header only). The read key of the page is the key of the file; no new service endpoint, no new permission.
+    [HttpGet("export")]
+    public async Task<IActionResult> Export(CancellationToken ct)
+    {
+        if (!_permissions.Has(WavePermissionKeys.ExceptionsRead)) return Refuse(403, null, null);
+        if (ListQuery(Request.Query) is not { } filters) return Refuse(400, "VALIDATION_ERROR", null);
+
+        var rows = new List<JsonObject>();
+        if (filters.Length > 0)
+        {
+            var gateway = WaveProxy.Gateway(_httpClient, _gatewayUrl, Request, User);
+            if (gateway is null) return Refuse(401, null, null);
+            for (var page = 1; ; page++)
+            {
+                var reply = await gateway.GetAsync($"{Base}?page={page}&pageSize={ExportPageSize}{filters}", ct);
+                if (!reply.IsSuccess) return Failed("export", reply);
+                var body = WaveProxy.Node(reply);
+                var total = body?["total"]?.GetValue<long>() ?? 0;
+                if (total > WarehouseCsv.MaxRows) return Refuse(413, null, reply.CorrelationId);
+                var items = WaveProxy.Items(body);
+                rows.AddRange(items);
+                if (items.Count < ExportPageSize || rows.Count >= total) break;
+            }
+
+            var people = await WaveProxy.PeopleAsync(gateway, rows.Select(r => WaveProxy.Text(r["resolution"], "by")), ct);
+            foreach (var row in rows) Decorate(row, people);
+        }
+
+        string W(string key) => _localizer[key].Value;
+        var header = new[] { "ColWave", "ColOrder", "ColLine", "ColKind", "ColDetected", "ColStatus", "ColResolvedBy" }.Select(W);
+        var lines = rows.Select(r => new[]
+        {
+            WaveProxy.Text(r, "waveNumber"), WaveProxy.Text(r, "outboundNumber"), r["lineSeq"]?.ToString(), W("WaveException.Kind." + WaveProxy.Text(r, "kind")),
+            WaveProxy.Text(r, "detectedAt"), W("WaveException.Status." + WaveProxy.Text(r, "status")), Resolver(r["resolution"] as JsonObject, W)
+        });
+        return File(WarehouseCsv.Write(header, lines), "text/csv; charset=utf-8", $"wave-exceptions-{DateTime.UtcNow:yyyyMMdd}.csv");
+    }
+
+    private const int ExportPageSize = 200;
+
+    /// <summary>Who closed the exception, as the queue's column says it: nobody yet = empty; the reconcile round = "Sistem"; a person = the name.</summary>
+    private static string? Resolver(JsonObject? resolution, Func<string, string> word)
+    {
+        if (resolution is null) return null;
+        if (WaveProxy.Text(resolution, "action") == "SystemCleared" || WaveProxy.Text(resolution, "by") is null) return word("ActorSystem");
+        return WaveProxy.Text(resolution, "byName") ?? word("NameUnknown");
+    }
+
     /// <summary>The queue filters as the query tail (<c>&amp;…</c>); empty without a warehouse; null when a value is outside the contract.</summary>
     public static string? ListQuery(IQueryCollection source)
     {

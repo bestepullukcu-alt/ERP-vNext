@@ -90,6 +90,7 @@ public sealed class WavePlanningProxyControllerTests
         var results = new[]
         {
             await WavesOf(gateway, others, ("start", "0"), ("length", "25"), ("warehouseId", WarehouseId)).List(CancellationToken.None),
+            await WavesOf(gateway, others, ("warehouseId", WarehouseId)).Export(CancellationToken.None),                // S-EX5: the file needs the page's read key
             await WavesOf(gateway, others).Dashboard(WarehouseId, CancellationToken.None),
             await WavesOf(gateway, others).Detail(WaveId, CancellationToken.None),
             await WavesOf(gateway, others).Orders(WaveId, 1, CancellationToken.None),
@@ -104,6 +105,7 @@ public sealed class WavePlanningProxyControllerTests
             await PlannerOf(gateway, others).Orders(WaveId, CancellationToken.None),
             await PlannerOf(gateway, others).Warehouses(CancellationToken.None),
             await ExceptionsOf(gateway, waveOnly, ("start", "0"), ("length", "25"), ("warehouseId", WarehouseId)).List(CancellationToken.None),
+            await ExceptionsOf(gateway, waveOnly, ("warehouseId", WarehouseId)).Export(CancellationToken.None),
             await ExceptionsOf(gateway, waveOnly).Detail(ExceptionId, CancellationToken.None),
             await ExceptionsOf(gateway, waveOnly).Warehouses(CancellationToken.None),
             await ExceptionsOf(gateway, [WavePermissionKeys.Read, WavePermissionKeys.ExceptionsRead]).Targets(WarehouseId, CancellationToken.None)
@@ -532,6 +534,144 @@ public sealed class WavePlanningProxyControllerTests
         var without = Body(await ExceptionsOf(gateway, [WavePermissionKeys.ExceptionsResolve]).Targets(WarehouseId, CancellationToken.None));
         Assert.False(without.GetProperty("available").GetBoolean());       // the service then takes the default target (D-13)
         Assert.Single(gateway.Requests);
+    }
+
+    // ── server export (BL-452; owner decision 2026-11-18): the file is the list — every matching row, the same filters ─────
+
+    private static string Page(IEnumerable<string> items, long total, int page) =>
+        "{\"items\":[" + string.Join(",", items) + "],\"total\":" + total + ",\"page\":" + page + ",\"pageSize\":200,\"contractVersion\":\"v1\"}";
+
+    private static List<string> Csv(IActionResult result)
+    {
+        var file = Assert.IsType<FileContentResult>(result);
+        Assert.Equal("text/csv; charset=utf-8", file.ContentType);
+        Assert.Equal(0xEF, file.FileContents[0]);                                                            // UTF-8 BOM: Excel reads the seven languages
+        return Encoding.UTF8.GetString(file.FileContents).TrimStart('﻿').Split('\n', StringSplitOptions.RemoveEmptyEntries).Select(l => l.TrimEnd('\r')).ToList();
+    }
+
+    /// <summary>S-EX1: drop the filters from the export's request → the path assertion is red. S-EX7: resolve the cutoff days on UTC → red.</summary>
+    [Fact]
+    public async Task The_wave_export_asks_listWaves_with_the_lists_own_filters_and_writes_the_screens_columns()
+    {
+        var gateway = new FakeGateway();
+        gateway.On($"{Waves}/settings/{WarehouseId}", 200, "{\"warehouseId\":\"" + WarehouseId + "\",\"timeZoneId\":\"Europe/Istanbul\",\"version\":1,\"contractVersion\":\"v1\"}");
+        var rich = Wave("Released").Replace("\"version\":3",
+            "\"atRisk\":true,\"responsibleUserId\":\"" + Me + "\",\"progress\":{\"pickTasksDone\":2,\"pickTasksTotal\":6,\"pickPercent\":33},\"version\":3");
+        gateway.On($"{Waves}?", 200, Page([rich, Wave("Draft", 1, TargetId)], 2, 1));
+
+        // the factory's export request: format + the visible columns + search + the applied filters — and no start / length / draw
+        var lines = Csv(await WavesOf(gateway, [WavePermissionKeys.Read], ("format", "csv"), ("columns", "number,status"), ("warehouseId", WarehouseId), ("status", "Released"),
+            ("status", "Draft"), ("waveType", "Cargo"), ("cutoffFromDay", "2026-11-20"), ("cutoffToDay", "2026-11-21"), ("atRisk", "true"), ("search", "WAV 0001")).Export(CancellationToken.None));
+
+        Assert.Equal(2, gateway.Requests.Count);
+        Assert.Equal($"{Waves}/settings/{WarehouseId}", gateway.Requests[0].PathAndQuery);
+        Assert.Equal($"{Waves}?page=1&pageSize=200&warehouseId={WarehouseId}&status=Released&status=Draft&waveType=Cargo"
+            + "&cutoffFrom=2026-11-19T21%3A00%3A00Z&cutoffTo=2026-11-21T20%3A59%3A59Z&atRisk=true&q=WAV%200001", gateway.Requests[1].PathAndQuery);
+        Assert.All(gateway.Requests, r => Assert.Equal("GET", r.Method));                                    // an export is a read: nothing is written
+        Assert.Equal("ColNumber,ColStatus,ColType,ColCutoff,ColOrders,ColPickTasks,ColResponsible,ColCreated", lines[0]);
+        Assert.Equal("GMG-WAV-000001,Wave.Status.Released · Wave.Risk.AtRisk,Wave.Type.Cargo,2026-11-20T14:30 Europe/Istanbul,OrdersLinesShort,PickTasksValue,NameUnknown,2026-11-18T08:00:00.000Z",
+            lines[1]);
+        // no risk, no progress and nobody responsible: the cells are empty — never an id, never a "false"
+        Assert.Equal("GMG-WAV-000001,Wave.Status.Draft,Wave.Type.Cargo,2026-11-20T14:30 Europe/Istanbul,OrdersLinesShort,,,2026-11-18T08:00:00.000Z", lines[2]);
+        Assert.Equal(3, lines.Count);
+        Assert.DoesNotContain(Me, string.Join('\n', lines), StringComparison.OrdinalIgnoreCase);
+    }
+
+    /// <summary>S-EX2 / S-EX4: delete the MaxRows check → a file comes back instead of 413 (red). S-EX8: stop after the first page → 200 rows (red).</summary>
+    [Fact]
+    public async Task The_exports_read_every_page_and_refuse_more_than_MaxRows_without_a_file()
+    {
+        var gateway = new FakeGateway();
+        gateway.On($"{Waves}?page=1&", 200, Page(Enumerable.Range(0, 200).Select(_ => Wave()), 201, 1));
+        gateway.On($"{Waves}?page=2&", 200, Page([Wave("Picking")], 201, 2));
+        var lines = Csv(await WavesOf(gateway, [WavePermissionKeys.Read], ("warehouseId", WarehouseId)).Export(CancellationToken.None));
+        Assert.Equal(202, lines.Count);                                                                      // the header + every matching wave, not the page
+        Assert.Contains("Wave.Status.Picking", lines[201], StringComparison.Ordinal);
+        Assert.Equal([$"{Waves}?page=1&pageSize=200&warehouseId={WarehouseId}", $"{Waves}?page=2&pageSize=200&warehouseId={WarehouseId}"], gateway.Requests.Select(r => r.PathAndQuery));
+
+        var queue = new FakeGateway();
+        queue.On($"{Waves}/exceptions?page=1&", 200, Page(Enumerable.Range(0, 200).Select(_ => Exception("ShortPick")), 201, 1));
+        queue.On($"{Waves}/exceptions?page=2&", 200, Page([Exception("StockMissing")], 201, 2));
+        Assert.Equal(202, Csv(await ExceptionsOf(queue, [WavePermissionKeys.ExceptionsRead], ("warehouseId", WarehouseId)).Export(CancellationToken.None)).Count);
+        Assert.Equal(2, queue.Requests.Count);
+
+        var large = new FakeGateway();
+        large.On($"{Waves}?", 200, Page([Wave()], WarehouseCsv.MaxRows + 1, 1));
+        large.On($"{Waves}/exceptions?", 200, Page([Exception("ShortPick")], WarehouseCsv.MaxRows + 1, 1));
+        var refusals = new[]
+        {
+            await WavesOf(large, [WavePermissionKeys.Read], ("warehouseId", WarehouseId)).Export(CancellationToken.None),
+            await ExceptionsOf(large, [WavePermissionKeys.ExceptionsRead], ("warehouseId", WarehouseId)).Export(CancellationToken.None)
+        };
+        Assert.All(refusals, r => Assert.Equal(413, Assert.IsType<JsonResult>(r).StatusCode));
+        Assert.Equal(2, large.Requests.Count);                                                               // refused on the first page — the rest is not read
+
+        // exactly MaxRows is still a file
+        var edge = new FakeGateway();
+        edge.On($"{Waves}?", 200, Page([Wave()], 1, 1).Replace("\"total\":1,", "\"total\":" + WarehouseCsv.MaxRows + ","));
+        Assert.IsType<FileContentResult>(await WavesOf(edge, [WavePermissionKeys.Read], ("warehouseId", WarehouseId)).Export(CancellationToken.None));
+    }
+
+    /// <summary>S-EX3: drop the filters from the queue export's request → red.</summary>
+    [Fact]
+    public async Task The_queue_export_keeps_the_queues_filters_and_says_who_closed_each_exception()
+    {
+        var gateway = new FakeGateway();
+        var byPerson = Exception("StockMissing", "Resolved").Replace("\"version\":2", "\"lineSeq\":3,\"resolution\":{\"action\":\"RemoveOrder\",\"by\":\"" + Me + "\"},\"version\":2");
+        var bySystem = Exception("ShortPick", "Resolved").Replace("\"version\":2", "\"resolution\":{\"action\":\"SystemCleared\"},\"version\":2");
+        gateway.On($"{Waves}/exceptions", 200, Page([byPerson, bySystem, Exception("CutoffMissed", "Open", false)], 3, 1));
+
+        var lines = Csv(await ExceptionsOf(gateway, [WavePermissionKeys.ExceptionsRead], ("format", "csv"), ("warehouseId", WarehouseId), ("status", "Open"), ("status", "Resolved"),
+            ("kind", "StockMissing"), ("kind", "ShortPick"), ("waveId", WaveId)).Export(CancellationToken.None));
+
+        Assert.Equal($"{Waves}/exceptions?page=1&pageSize=200&warehouseId={WarehouseId}&status=Open&status=Resolved&kind=StockMissing&kind=ShortPick&waveId={WaveId}",
+            Assert.Single(gateway.Requests).PathAndQuery);
+        Assert.Equal("ColWave,ColOrder,ColLine,ColKind,ColDetected,ColStatus,ColResolvedBy", lines[0]);
+        Assert.Equal("GMG-WAV-000001,GMG-OUT-000123,3,WaveException.Kind.StockMissing,2026-11-18T09:00:00.000Z,WaveException.Status.Resolved,NameUnknown", lines[1]);
+        Assert.Equal("GMG-WAV-000001,GMG-OUT-000123,,WaveException.Kind.ShortPick,2026-11-18T09:00:00.000Z,WaveException.Status.Resolved,ActorSystem", lines[2]);
+        Assert.Equal("GMG-WAV-000001,,,WaveException.Kind.CutoffMissed,2026-11-18T09:00:00.000Z,WaveException.Status.Open,", lines[3]);
+        Assert.DoesNotContain(Me, string.Join('\n', lines), StringComparison.OrdinalIgnoreCase);              // never the id in a display cell
+    }
+
+    [Fact]
+    public async Task Without_a_warehouse_an_export_is_the_header_alone_and_a_query_outside_the_contract_is_refused_before_the_gateway()
+    {
+        var gateway = new FakeGateway();
+        Assert.Equal(["ColNumber,ColStatus,ColType,ColCutoff,ColOrders,ColPickTasks,ColResponsible,ColCreated"],
+            Csv(await WavesOf(gateway, [WavePermissionKeys.Read], ("format", "csv")).Export(CancellationToken.None)));
+        Assert.Equal(["ColWave,ColOrder,ColLine,ColKind,ColDetected,ColStatus,ColResolvedBy"],
+            Csv(await ExceptionsOf(gateway, [WavePermissionKeys.ExceptionsRead], ("format", "csv")).Export(CancellationToken.None)));
+
+        var refusals = new[]
+        {
+            await WavesOf(gateway, [WavePermissionKeys.Read], ("warehouseId", WarehouseId), ("status", "Deleted")).Export(CancellationToken.None),
+            await WavesOf(gateway, [WavePermissionKeys.Read], ("warehouseId", WarehouseId), ("atRisk", "yes")).Export(CancellationToken.None),
+            await ExceptionsOf(gateway, [WavePermissionKeys.ExceptionsRead], ("warehouseId", WarehouseId), ("kind", "Lost")).Export(CancellationToken.None),
+            await ExceptionsOf(gateway, [WavePermissionKeys.ExceptionsRead], ("warehouseId", "x")).Export(CancellationToken.None)
+        };
+        Assert.All(refusals, r => Assert.Equal(400, Assert.IsType<JsonResult>(r).StatusCode));
+        Assert.Empty(gateway.Requests);
+
+        // a service refusal is the refusal's sentence — never half a file
+        var down = new FakeGateway();
+        down.On(Waves, 503, "");
+        var failed = await WavesOf(down, [WavePermissionKeys.Read], ("warehouseId", WarehouseId)).Export(CancellationToken.None);
+        Assert.Equal(503, Assert.IsType<JsonResult>(failed).StatusCode);
+        Assert.Equal("Wave.Error.ServiceUnavailable", Body(failed).GetProperty("error").GetProperty("message").GetString());
+    }
+
+    /// <summary>S-EX6: take the declaration out of a list script → CSV / Excel would write only the page DataTables holds (red).</summary>
+    [Theory]
+    [InlineData("Waves", "/Warehouse/Waves/export")]
+    [InlineData("WaveExceptions", "/Warehouse/WaveExceptions/export")]
+    public void Each_list_script_declares_the_server_export_of_its_own_proxy(string screen, string url)
+    {
+        var directory = new DirectoryInfo(AppContext.BaseDirectory);
+        while (directory is not null && !Directory.Exists(Path.Combine(directory.FullName, "frontend", "Diten.Web", "wwwroot"))) directory = directory.Parent;
+        Assert.NotNull(directory);
+        var script = File.ReadAllText(Path.Combine(directory!.FullName, "frontend", "Diten.Web", "wwwroot", "assets", "js", "Warehouse", screen, "index.js"));
+        Assert.Contains("export: { mode: 'server', url: '" + url + "'", script, StringComparison.Ordinal);
+        Assert.Contains("dataMode: 'server'", script, StringComparison.Ordinal);
     }
 
     // ── X-7 (AC-50, Web half): MOD-0178's Pick Tasks proxy filtered by a wave, in the wave's route order ─────────────────

@@ -63,15 +63,8 @@ public sealed class WavesController : Controller
         var gateway = WaveProxy.Gateway(_httpClient, _gatewayUrl, Request, User);
         if (gateway is null) return Refuse(401, null, null);
 
-        // the cutoff range is given in days of the WAREHOUSE's calendar: its time zone (the warehouse's wave setting) turns them into instants
-        var filters = probe;
-        if (HasCutoffDays(Request.Query))
-        {
-            WarehouseProxy.TryId(WarehouseProxy.Single(Request.Query["warehouseId"]), out var warehouseId);
-            var settings = await gateway.GetAsync($"{Base}/settings/{warehouseId}", ct);
-            if (!settings.IsSuccess) return Failed("list", settings);
-            filters = ListQuery(Request.Query, Zone(WaveProxy.Text(WaveProxy.Node(settings), "timeZoneId"))) ?? probe;
-        }
+        var (filters, refusal) = await FiltersAsync(gateway, probe, "list", ct);
+        if (refusal is not null) return refusal;
 
         var reply = await gateway.GetAsync($"{Base}?page={paging.Page}&pageSize={paging.PageSize}{filters}", ct);
         if (!reply.IsSuccess) return Failed("list", reply);
@@ -81,6 +74,73 @@ public sealed class WavesController : Controller
         foreach (var row in rows) Decorate(row, people);
         var total = page?["total"]?.GetValue<long>() ?? rows.Count;
         return Json(new { data = new { items = rows, total, filteredTotal = total }, draw = paging.Draw, warehouseRequired = false, contractVersion = WaveProxy.ContractVersion });
+    }
+
+    // Server export (BL-452; owner decision 2026-11-18): every matching wave as CSV - the same filters and search as the list (one resolution,
+    // FiltersAsync), read from listWaves in pages of 200, at most WarehouseCsv.MaxRows (413 beyond). Without a warehouse the list is empty, and
+    // so is the file (its header only). The read key of the page is the key of the file; no new service endpoint, no new permission.
+    [HttpGet("export")]
+    public async Task<IActionResult> Export(CancellationToken ct)
+    {
+        if (!_permissions.Has(WavePermissionKeys.Read)) return Refuse(403, null, null);
+        if (ListQuery(Request.Query, TimeZoneInfo.Utc) is not { } probe) return Refuse(400, "VALIDATION_ERROR", null);
+
+        var rows = new List<JsonObject>();
+        if (probe.Length > 0)
+        {
+            var gateway = WaveProxy.Gateway(_httpClient, _gatewayUrl, Request, User);
+            if (gateway is null) return Refuse(401, null, null);
+            var (filters, refusal) = await FiltersAsync(gateway, probe, "export", ct);
+            if (refusal is not null) return refusal;
+
+            for (var page = 1; ; page++)
+            {
+                var reply = await gateway.GetAsync($"{Base}?page={page}&pageSize={ExportPageSize}{filters}", ct);
+                if (!reply.IsSuccess) return Failed("export", reply);
+                var body = WaveProxy.Node(reply);
+                var total = body?["total"]?.GetValue<long>() ?? 0;
+                if (total > WarehouseCsv.MaxRows) return Refuse(413, null, reply.CorrelationId);
+                var items = WaveProxy.Items(body);
+                rows.AddRange(items);
+                if (items.Count < ExportPageSize || rows.Count >= total) break;
+            }
+
+            var people = await WaveProxy.PeopleAsync(gateway, rows.Select(r => WaveProxy.Text(r, "responsibleUserId")), ct);
+            foreach (var row in rows) Decorate(row, people);
+        }
+
+        string W(string key) => _localizer[key].Value;
+        var header = new[] { "ColNumber", "ColStatus", "ColType", "ColCutoff", "ColOrders", "ColPickTasks", "ColResponsible", "ColCreated" }.Select(W);
+        var lines = rows.Select(r => new[]
+        {
+            WaveProxy.Text(r, "number"),
+            W("Wave.Status." + WaveProxy.Text(r, "status")) + (r["atRisk"] is JsonValue risk && risk.TryGetValue<bool>(out var atRisk) && atRisk ? " · " + W("Wave.Risk.AtRisk") : string.Empty),
+            W("Wave.Type." + WaveProxy.Text(r, "waveType")),
+            // the cutoff on the WAREHOUSE's clock with its zone - the same instant for every reader of the file
+            string.Join(' ', new[] { WaveProxy.Text(r, "cutoffLocal"), WaveProxy.Text(r, "timeZoneId") }.Where(s => !string.IsNullOrEmpty(s))),
+            _localizer["OrdersLinesShort", r["orderCount"]?.ToString() ?? "0", r["lineCount"]?.ToString() ?? "0"].Value,
+            r["progress"] is JsonObject progress
+                ? _localizer["PickTasksValue", progress["pickTasksDone"]?.ToString() ?? "0", progress["pickTasksTotal"]?.ToString() ?? "0", progress["pickPercent"]?.ToString() ?? "0"].Value
+                : null,
+            WaveProxy.Text(r, "responsibleUserId") is null ? null : WaveProxy.Text(r, "responsibleName") ?? W("NameUnknown"),
+            WaveProxy.Text(r, "createdAt")
+        });
+        return File(WarehouseCsv.Write(header, lines), "text/csv; charset=utf-8", $"waves-{DateTime.UtcNow:yyyyMMdd}.csv");
+    }
+
+    private const int ExportPageSize = 200;
+
+    /// <summary>
+    /// The filters the service is asked with - for the list AND for its export. The cutoff range is given in days of the WAREHOUSE's calendar: its
+    /// time zone (the warehouse's wave setting) turns them into instants, so the setting is read first when the range is used.
+    /// </summary>
+    private async Task<(string Filters, IActionResult? Refusal)> FiltersAsync(CycleCountGatewayClient gateway, string probe, string operation, CancellationToken ct)
+    {
+        if (!HasCutoffDays(Request.Query)) return (probe, null);
+        WarehouseProxy.TryId(WarehouseProxy.Single(Request.Query["warehouseId"]), out var warehouseId);
+        var settings = await gateway.GetAsync($"{Base}/settings/{warehouseId}", ct);
+        if (!settings.IsSuccess) return (probe, Failed(operation, settings));
+        return (ListQuery(Request.Query, Zone(WaveProxy.Text(WaveProxy.Node(settings), "timeZoneId"))) ?? probe, null);
     }
 
     public static bool HasCutoffDays(IQueryCollection source) =>

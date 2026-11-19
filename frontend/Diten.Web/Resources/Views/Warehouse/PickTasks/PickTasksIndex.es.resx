@@ -217,5 +217,4 @@
   <data name="FilterWaveAll" xml:space="preserve"><value>Todas las oleadas</value></data>
   <data name="FilterWaveActive" xml:space="preserve"><value>Oleada seleccionada</value></data>
   <data name="WaveStopValue" xml:space="preserve"><value>parada {0}</value></data>
-  <data name="WaveOrderHint" xml:space="preserve"><value>Filtrado por oleada: las tareas siguen el orden de la ruta de picking de la oleada.</value></data>
 </root>
