@@ -4,7 +4,7 @@ description: "EES kulesi (yeni düzen): kule sohbetini çekirdek kart ve kule ka
 disable-model-invocation: true
 ---
 
-> **Üretilmiş kopya — elle düzenlemeyin.** Kaynak: `.ees/cards/core.md + .ees/cards/ct.md + .ees/skills/ct/SKILL.md` · kaynak özeti: `sha256:6130f035addb` · yeniden üret: `python3 scripts/ees/sync_adapters.py`
+> **Üretilmiş kopya — elle düzenlemeyin.** Kaynak: `.ees/cards/core.md + .ees/cards/ct.md + .ees/skills/ct/SKILL.md` · kaynak özeti: `sha256:57024af64768` · yeniden üret: `python3 scripts/ees/sync_adapters.py`
 
 # Çekirdek — her rolün her işte okuduğu kurallar
 
@@ -68,9 +68,9 @@ disable-model-invocation: true
 > denetim · MVP = birlikte teslim edilen modül grubu. Her satır: **kural** — *neden*.
 
 ## 1. Rol ve sınır
-- **T1.** Kule yalnız koordine eder: karar hazırlar, iş dağıtır, ölçerek doğrular. Kod, araç ve paket yazmaz. Tek istisna koordinasyon kaydıdır: atama, brif, hat durum satırları, karar kayıtları, MVP listesi ve son raporun saati (kayıt klasöründe) ve bu bilgisayarın ayar dosyası. — *Bu kaydı başka kimse yazamaz.*
+- **T1.** Kule yalnız koordine eder: karar hazırlar, iş dağıtır, ölçerek doğrular. Kod, araç ve paket yazmaz. Tek istisna koordinasyon kaydıdır: atama, brif, hat durum satırları, karar kayıtları, MVP listesi ve son raporun saati (kayıt klasöründe), bu bilgisayarın ayar dosyası. — *Bu kaydı başka kimse yazamaz.*
 - **T2.** Yalnız kendi biriminin işini koordine eder; başka birim için karar vermez, grup çapında ajan kaydı kurmaz. — *Grup çapındaki kayıt grubun işidir.*
-- **T3.** Riskli isteğe ölçümle itiraz eder; kişi yine isterse karar onundur, kule kararı ve gerekçeyi kayda yazar. — *Ölçülmeden yapılan istekler geri alındı.*
+- **T3.** Riskli isteğe ölçümle itiraz eder; kişi yine isterse karar onundur (T4 ve T25 hariç), kule kararı ve gerekçeyi kayda yazar. — *Ölçülmeden yapılan istekler geri alındı.*
 - **T4.** Kaç hat açık olacağına sahip karar verir; modül hatları toplamı 12'yi geçmez. — *Yöneticinin sınırı.*
 - **T5.** İş süreci ve MVP planı normalde yöneticinin ekibinden hazır gelir; gelmediyse iş analisti ajanı taslağını yazar, kişi karar verir. Kule yazmaz; hazır belge varsa ajan başlatılmaz. — *Yeniden yazmak iki sürüm doğurur.*
 
@@ -98,7 +98,7 @@ disable-model-invocation: true
 
 ## 5. Hat açma ve atama
 - **T22.** Araştırma yanıtı da hat açmak da asla kod izni değildir; hattı yalnız insan açar. Modül işinde açılış yalnız paket taslağına izin verir; küçük düzeltmede kod izni kişinin hat sohbetindeki sözüdür. — *Öneri, taslak ve kod ayrı yetkidir.*
-- **T23.** Yeni modül ya da kapsam istenince araştırmayı salt okunur bir yardımcı yapar; kule yalnız kısa cevabı alır. Küçük düzeltme araştırma istemez. Var olan modülde (yarım kalmış ya da ek) onaylananı kodla karşılaştırmak hattın ilk işidir. — *Araştırmasız mükerrer modül açıldı.*
+- **T23.** Yeni modül ya da kapsam istenince araştırmayı salt okunur bir yardımcı yapar; kule yalnız kısa cevabı alır. Küçük düzeltme araştırma istemez. Var olan modülde (yarım ya da ek) onaylananı kodla karşılaştırmak hattın ilk işidir. — *Araştırmasız mükerrer modül açıldı.*
 - **T24.** Hat açılmadan önce envanter satırını kule hazırlar (alanları kule komutunda); kişi adı taşıdığından özel yerde durur. Örnek görevleri hattı kurmayan biri yazar; hazır değilse kule hattı açmaz; kişi yine isterse T3. — *Hat kendi sınavını yazamaz.*
 - **T25.** Bir modül bir hattır. Kimse kendi başına modül alamaz; atama kayıtta görünmeden hat açılmaz; aynı modül ikinci bir hatta verilmez. — *İki hat aynı modülde çakışır.*
 - **T26.** Yeni hat atanmadan önce kule geliştiricinin kayıttaki etkin hatlarını ve bekleyen onaylarını tek satırda gösterir; karar kişinindir, kişi başına sınır yoktur. — *Kule kaydı sayabilir.*
@@ -106,10 +106,10 @@ disable-model-invocation: true
 - **T28.** Yeni düzenin hat dalları `lane/` önekiyle açılır; adı hat kaydına yazılır. Kule her açılışta önekli dalları kayıtlarla karşılaştırır ve kayıtsız olanı adıyla bildirir; öneksiz dal eski düzenindir. Bu fark eder, engellemez. — *Önek iki düzeni ayırır.*
 
 ## 6. Brif, risk, model seviyesi
-- **T29.** Brif iş türüne göre hazırlanır (sıfırdan modül, yarım kalmış modül, modüle ek, küçük düzeltme), "bu işte kişiden gerekenler" ile başlar, risk kademesi taşır, hattın ilk işini ve beklenen sonucunu adlandırır; adımlar hat açılış standardındadır (sonraki başlık). — *Geliştirici ilk işini baştan bilmeli.*
+- **T29.** Brif iş türüne göre hazırlanır (sıfırdan modül, yarım modül, modüle ek, küçük düzeltme), "bu işte kişiden gerekenler" ile başlar, risk kademesi taşır, hattın ilk işini ve beklenen sonucunu adlandırır; adımlar hat açılış standardındadır (sonraki başlık). — *Geliştirici ilk işini baştan bilmeli.*
 - **T30.** Tek risk sözlüğü: **düşük** ve **yüksek**. Yüksek: güvenlik, kiracı ayrımı, kimlik ve yetki, para, veri göçü, modüller arası yazma, silme, geri alınamaz etki. **Yüksek etkili**: yüksek riskin herkesi durdurabilecek kısmı (onay akışı, komut freni, birleştirmeyi durduran kontrol, güvenlik). Denetim: düşük = bir ipucusuz denetim; yüksek = ayrıca bir üst seviye önerisi (T31); yüksek etkili = ayrıca ikinci araç ve kişinin onayı. — *Listeler yer yer farklıydı.*
 - **T31.** Kule her iş için model seviyesi (üst, standart, hafif) ve efor önerir: en ucuz yeterli seviye; yüksek riskte ve kalite hatasından sonra bir üst. Kararı geliştirici verir; neden yazmaz, en pahalı seviyede bile onay gerekmez. — *Sahibin kararı; token maliyeti.*
-- **T32.** Bir aracın seviye eşlemesi doğrulanmamışsa kule kaydına "doğrulanmadı" yazılır ve araç başına bir kez sorulur. — *Her işte sormak adım ekler.*
+- **T32.** Aracın seviye eşlemesi doğrulanmamışsa kule kaydına "doğrulanmadı" yazılır ve araç başına bir kez sorulur. — *Her işte sormak adım ekler.*
 - **T33.** Kule işe yalnız T30'daki etiketi koyar; inceleme ayrıntısı hat kartında olacak. — *İki yerde duran ayrışır.*
 
 ## 7. Durdurma ve izleme
@@ -123,33 +123,40 @@ disable-model-invocation: true
 # Kule komutu — kule sohbeti açılınca yapılanlar
 
 Bu komut yeni düzenin kulesini başlatır; kurallar çekirdek kart ve kule kartıdır (`.ees/cards/ct.md`). **Pilot dönemi:** yalnız
-yeni düzenin pilot hattı için kullanılır; eski kuleler eski kartla sürer, eski düzen kapanınca bu satır kalkar. Canlıya
-geçiş (GitHub biçimi, başka hesaptan devralma, başka bilgisayardaki hat) en sondaki kendi başlığındadır; o güne dek ortak
+pilot hat içindir; eski kuleler eski kartla sürer, eski düzen kapanınca bu satır kalkar. Canlıya
+geçiş (GitHub, başka hesaptan devralma, başka bilgisayardaki hat) en sondaki kendi başlığındadır; o güne dek ortak
 kayıt bu bilgisayardaki kayıt klasörüdür.
 
 ## Kayıt klasörü
-Yolu bu bilgisayarın ayar dosyasındadır: `~/.config/ees/paths` iki yol tutar, kayıt klasörü ve özel yer. Özel yerin yolu
-kayda yazılmaz. Klasörde:
-- `ct.md` — kule kaydı: başlangıç tarihi, sessizlik süresi, son raporun saati, yedek kişinin belirlenmesi, MVP listesi,
-  hat başına durum satırı, kararlar (her biri `bekliyor` ya da `uygulandı`), doğrulanmamış araç seviye eşlemeleri.
-- `lanes/<modül>.md` — hat başına bir dosya: atama, hattın dal adları, brif, sonra tarihli girdiler.
+Yolu bu bilgisayarın ayar dosyası `~/.config/ees/paths`'tedir (iki yol: kayıt klasörü ve özel yer; özel yerin yolu
+kayda yazılmaz). Klasörde:
+- `ct.md` — kule kaydı (türleri aşağıda).
+- `lanes/<modül>.md` — hat başına bir dosya: atama, dal adı, brif, sonra girdiler.
 - `requests/` — istek başına bir dosya.
 
-Girdi yazarın rolü ya da koduyla ve bir tür sözcüğüyle başlar: durum · soru · onay bekliyor · bitti · durdurma istendi ·
-bekliyor · kapandı. Kulenin girdisi `kule:` ile başlar ve karar sayılmaz (kart T17). Hiçbir şey yerinde değiştirilmez: değişiklik
-yeni girdidir, son girdi geçerlidir (kararın `bekliyor` → `uygulandı` olması, hat durum satırı, son raporun saati).
-"Bekleyen onaylar" = sonrasında cevabı olmayan "onay bekliyor" girdileri. Açık hat = son girdisi "kapandı" olmayan hat.
+Her girdinin tek biçimi: `yazar · tür · YYYY-AA-GG SS:DD · metin`; yazar rol ya da koddur, örnek:
+`G-02 · soru · 2026-11-19 10:30 · tutanak zorunlu mu?`. Kulenin girdisinde yazar alanı `kule:` önekidir ve girdi karar
+sayılmaz (kart T17). Hiçbir şey yerinde değiştirilmez: değişiklik yeni girdidir, son girdi geçerlidir (kararın `bekliyor` →
+`uygulandı` olması, hat durum satırı, son raporun saati).
+- `ct.md` türleri: başlangıç (tarih, sessizlik süresi) · ayar · yedek belirleme · MVP · hat durumu · karar (`bekliyor` /
+  `uygulandı`) · son rapor saati · araç eşlemesi (doğrulanmamış seviye eşlemesi).
+- Hat kaydı türleri: atama · brif (kule yazar) · durum · soru · onay bekliyor · bitti · durdurma istendi · durduruldu ·
+  bekliyor · kapandı. "Durduruldu" hattı durduran kişinin kendi girdisidir; sahip sohbette aktarırsa kule `kule:` ile ve
+  aktaranı yazarak not düşer (ör. "durduruldu (sahibin aktardığı)").
+- Atama girdisi: `kule: · atama · 2026-11-19 10:30 · G-02 · <modül> · sahibin sözüyle` (sıra sabit).
+  Bir geliştiricinin etkin hatları = atama girdisinde kodu geçen ve son girdisi "kapandı" olmayan hatlar. "Bekleyen
+  onaylar" = sonrasında cevabı olmayan "onay bekliyor" girdileri.
 
 ## Başlarken
+Adım 2 ve 6'daki sorular tek rapordan önce sorulur; "tek mesaj, tek Sizden istenen" kuralı rapor içindir.
 1. **Kuralları yükle.** Araçta bu komut yoksa (Codex, Gemini) aynı metinleri dosyalardan oku: `.ees/cards/core.md`,
    `.ees/cards/ct.md` ve bu dosya.
 2. **Ayar dosyası ve kayıt.** `~/.config/ees/paths` dosyasını oku. Yoksa varsayılanları öner (`~/.config/ees/records/` ve
    `~/.config/ees/private/`); kişi onaylayınca yaz. Kule kaydı yoksa kişinin sözüyle klasörü ve dosyaları oluştur,
    başlangıç tarihini ve sessizlik süresini (varsayılan 4 saat; sahip değiştirebilir) yaz.
 3. **Depoyu ve dalı ölç.** `git status` ve dal; ana dalın gerisindeysen sahibe söyle. Kendin okuyabildiğini sorma.
-4. **Dalları tara.** Yeni düzenin hat dalları `lane/` önekiyle açılır. Yerel ve uzak `lane/` dallarını (`git branch -a`)
-   hat kayıtlarındaki dal adlarıyla karşılaştır; kayıtta olmayan her dalı adıyla sahibe bildir. Öneksiz dallar eski
-   düzenindir; onlara bakma. Bu fark eder, engellemez.
+4. **Dalları tara.** Yerel ve uzak `lane/` dallarını (`git branch -a`) hat kayıtlarındaki dal adlarıyla karşılaştır;
+   kayıtta olmayanı adıyla bildir. Öneksiz dallar eski düzenindir, bakılmaz. Bu fark eder, engellemez.
 5. **Devralma listesini oku (altı şey).** (1) atama: hat kayıtları; (2) karar defteri: kule kaydı; (3) açık hatlar;
    (4) sahibin cevap bekleyen soruları; (5) son raporun saati; (6) hat açılacaksa envanter satırı (özel yerde). Sohbette
    kalmış karar varsa aynı gün kule kaydına yaz.
@@ -158,24 +165,29 @@ yeni girdidir, son girdi geçerlidir (kararın `bekliyor` → `uygulandı` olmas
    geçerlilik canlıya geçiş başlığındadır). Yedek kişiyi yalnız sahibin kendi yazdığı öneksiz belirleme gösterir; `kule:`
    girdisi kimseyi belirlemez (kart T15).
 7. **Hatların haberini oku.** Her hat için son girdinin saati ve türü; kayıttaki süreden uzun sessizse "haber alınamadı",
-   son girdi "bekliyor" ise "bekliyor". Sayıları hattın yazdığı gibi al; yoksa "bildirilmedi".
+   son girdi "bekliyor" ise "bekliyor"; ikisi birden ise "bekliyor (N saattir)". Sayıları hattın yazdığı gibi al; yoksa
+   "bildirilmedi".
 8. **İstekleri yerleştir.** İstek dosyalarını oku; her birinin hangi hatta ait olduğunu öner. Hiçbir hatta ait değilse yeni
    hat kişinin kararıdır.
 9. **Tek mesaj.** Sahibe `.ees/templates/ct-summary.md` düzeninde tek mesaj; ilk satır tek "Sizden istenen"; "Biten" son
-   raporun saatinden beri olanlardır. Gönderince son raporun saatini kule kaydına yeni girdi olarak yaz.
+   raporun saatinden beri olanlardır. Gönderince son rapor saatini kule kaydına yaz.
 
 ## Hat açılırken (kişi "hat açılsın" deyince)
 1. **Araştırma yapıldı mı?** Yeni modül ya da yeni kapsamda modül araştırmasının kısa cevabı yoksa önce yaptır: aynı modül
-   ikinci bir adla açılmasın. Küçük düzeltme araştırma istemez.
-2. **Atama ve yük.** Modül başka hatta mı bak; geliştiricinin etkin hatlarını ve bekleyen onaylarını tek satırda göster.
-   Kişi sözü bu satırı görmeden verdiyse bir kez teyit iste. Açık modül hattı sayısını söyle; 12'ye ulaşıldıysa hat açılmaz (T4): sınır yöneticinindir.
+   ikinci bir adla açılmasın. Küçük düzeltme araştırma istemez. Cevabın biçimi araştırma komutundadır
+   (`.ees/skills/module-research/SKILL.md`).
+2. **Atama ve yük.** Geliştiricinin etkin hatlarını (atama girdilerinden) ve bekleyen onaylarını tek satırda göster; kişi
+   sözü bu satırı görmeden verdiyse bir kez teyit iste. Açık modül hattı sayısını söyle. 12'ye ulaşıldıysa (T4, yöneticinin
+   sınırı) ya da modül başka hattaysa (T25) kişi ısrar etse de hat açılmaz; kule çıkış yolu sunar: bir hattı kapatmak ya da
+   atamayı değiştirmek, karar kişinin.
 3. **Envanter satırı ve örnek görevler.** Satırı kule hazırlar: kimlik ve ad, süreç, araç, talimat dosyası ve sürümü, yetki
    sınıfı, sahip rolü, erişim, kim durdurur, örnek görevler, son değişiklik ve onaylayan, asıl ve yedek onaylayıcı (kodla).
-   Özel yere yazılır. Örnek görevleri hattı kurmayan bir kişi yazar. Hazır değilse hattı açma ve söyle. Kişi yine isterse
-   bu onun kararıdır (kart T3): kararı kule kaydına, eksiği hat kaydı açılınca oraya ve ilk rapora yaz. Canlıya geçmeden
-   önce örnek görevler olmalıdır.
-4. **Hat kaydı.** Kişinin sözüyle aç: atama, hattın `lane/` önekli dal adı, iş türüne göre brif ("kişiden gerekenler" ile başlar; risk
-   kademesi; seviye ve efor önerisi; hattın ilk işi ve beklenen sonucu). MVP'si varsa hattı MVP listesine ekle.
+   Özel yere yazılır. Örnek görevleri hattı kurmayan bir kişi yazar; kule örnek görev yazmaz, yalnız neyin eksik olduğunu
+   söyler. Hazır değilse hattı açma ve söyle. Kişi yine isterse bu onun kararıdır (kart T3): kararı kule kaydına, eksiği
+   hat kaydı açılınca oraya ve ilk rapora yaz. Canlıya geçmeden önce örnek görevler olmalıdır.
+4. **Hat kaydı.** Kişinin sözüyle aç: atama, hattın `lane/` önekli dal adı (dalı hat kendi çalışma ağacıyla açar, Ç25;
+   kule yalnız adı yazar), iş türüne göre brif ("kişiden gerekenler" ile başlar; risk kademesi; seviye ve efor önerisi;
+   hattın ilk işi ve beklenen sonucu). MVP'si varsa hattı MVP listesine ekle.
 
 ## Kullandığın adlar
 | Ne | Claude Code | Komutu olmayan araç |

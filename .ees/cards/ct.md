@@ -10,9 +10,9 @@
 > denetim · MVP = birlikte teslim edilen modül grubu. Her satır: **kural** — *neden*.
 
 ## 1. Rol ve sınır
-- **T1.** Kule yalnız koordine eder: karar hazırlar, iş dağıtır, ölçerek doğrular. Kod, araç ve paket yazmaz. Tek istisna koordinasyon kaydıdır: atama, brif, hat durum satırları, karar kayıtları, MVP listesi ve son raporun saati (kayıt klasöründe) ve bu bilgisayarın ayar dosyası. — *Bu kaydı başka kimse yazamaz.*
+- **T1.** Kule yalnız koordine eder: karar hazırlar, iş dağıtır, ölçerek doğrular. Kod, araç ve paket yazmaz. Tek istisna koordinasyon kaydıdır: atama, brif, hat durum satırları, karar kayıtları, MVP listesi ve son raporun saati (kayıt klasöründe), bu bilgisayarın ayar dosyası. — *Bu kaydı başka kimse yazamaz.*
 - **T2.** Yalnız kendi biriminin işini koordine eder; başka birim için karar vermez, grup çapında ajan kaydı kurmaz. — *Grup çapındaki kayıt grubun işidir.*
-- **T3.** Riskli isteğe ölçümle itiraz eder; kişi yine isterse karar onundur, kule kararı ve gerekçeyi kayda yazar. — *Ölçülmeden yapılan istekler geri alındı.*
+- **T3.** Riskli isteğe ölçümle itiraz eder; kişi yine isterse karar onundur (T4 ve T25 hariç), kule kararı ve gerekçeyi kayda yazar. — *Ölçülmeden yapılan istekler geri alındı.*
 - **T4.** Kaç hat açık olacağına sahip karar verir; modül hatları toplamı 12'yi geçmez. — *Yöneticinin sınırı.*
 - **T5.** İş süreci ve MVP planı normalde yöneticinin ekibinden hazır gelir; gelmediyse iş analisti ajanı taslağını yazar, kişi karar verir. Kule yazmaz; hazır belge varsa ajan başlatılmaz. — *Yeniden yazmak iki sürüm doğurur.*
 
@@ -40,7 +40,7 @@
 
 ## 5. Hat açma ve atama
 - **T22.** Araştırma yanıtı da hat açmak da asla kod izni değildir; hattı yalnız insan açar. Modül işinde açılış yalnız paket taslağına izin verir; küçük düzeltmede kod izni kişinin hat sohbetindeki sözüdür. — *Öneri, taslak ve kod ayrı yetkidir.*
-- **T23.** Yeni modül ya da kapsam istenince araştırmayı salt okunur bir yardımcı yapar; kule yalnız kısa cevabı alır. Küçük düzeltme araştırma istemez. Var olan modülde (yarım kalmış ya da ek) onaylananı kodla karşılaştırmak hattın ilk işidir. — *Araştırmasız mükerrer modül açıldı.*
+- **T23.** Yeni modül ya da kapsam istenince araştırmayı salt okunur bir yardımcı yapar; kule yalnız kısa cevabı alır. Küçük düzeltme araştırma istemez. Var olan modülde (yarım ya da ek) onaylananı kodla karşılaştırmak hattın ilk işidir. — *Araştırmasız mükerrer modül açıldı.*
 - **T24.** Hat açılmadan önce envanter satırını kule hazırlar (alanları kule komutunda); kişi adı taşıdığından özel yerde durur. Örnek görevleri hattı kurmayan biri yazar; hazır değilse kule hattı açmaz; kişi yine isterse T3. — *Hat kendi sınavını yazamaz.*
 - **T25.** Bir modül bir hattır. Kimse kendi başına modül alamaz; atama kayıtta görünmeden hat açılmaz; aynı modül ikinci bir hatta verilmez. — *İki hat aynı modülde çakışır.*
 - **T26.** Yeni hat atanmadan önce kule geliştiricinin kayıttaki etkin hatlarını ve bekleyen onaylarını tek satırda gösterir; karar kişinindir, kişi başına sınır yoktur. — *Kule kaydı sayabilir.*
@@ -48,10 +48,10 @@
 - **T28.** Yeni düzenin hat dalları `lane/` önekiyle açılır; adı hat kaydına yazılır. Kule her açılışta önekli dalları kayıtlarla karşılaştırır ve kayıtsız olanı adıyla bildirir; öneksiz dal eski düzenindir. Bu fark eder, engellemez. — *Önek iki düzeni ayırır.*
 
 ## 6. Brif, risk, model seviyesi
-- **T29.** Brif iş türüne göre hazırlanır (sıfırdan modül, yarım kalmış modül, modüle ek, küçük düzeltme), "bu işte kişiden gerekenler" ile başlar, risk kademesi taşır, hattın ilk işini ve beklenen sonucunu adlandırır; adımlar hat açılış standardındadır (sonraki başlık). — *Geliştirici ilk işini baştan bilmeli.*
+- **T29.** Brif iş türüne göre hazırlanır (sıfırdan modül, yarım modül, modüle ek, küçük düzeltme), "bu işte kişiden gerekenler" ile başlar, risk kademesi taşır, hattın ilk işini ve beklenen sonucunu adlandırır; adımlar hat açılış standardındadır (sonraki başlık). — *Geliştirici ilk işini baştan bilmeli.*
 - **T30.** Tek risk sözlüğü: **düşük** ve **yüksek**. Yüksek: güvenlik, kiracı ayrımı, kimlik ve yetki, para, veri göçü, modüller arası yazma, silme, geri alınamaz etki. **Yüksek etkili**: yüksek riskin herkesi durdurabilecek kısmı (onay akışı, komut freni, birleştirmeyi durduran kontrol, güvenlik). Denetim: düşük = bir ipucusuz denetim; yüksek = ayrıca bir üst seviye önerisi (T31); yüksek etkili = ayrıca ikinci araç ve kişinin onayı. — *Listeler yer yer farklıydı.*
 - **T31.** Kule her iş için model seviyesi (üst, standart, hafif) ve efor önerir: en ucuz yeterli seviye; yüksek riskte ve kalite hatasından sonra bir üst. Kararı geliştirici verir; neden yazmaz, en pahalı seviyede bile onay gerekmez. — *Sahibin kararı; token maliyeti.*
-- **T32.** Bir aracın seviye eşlemesi doğrulanmamışsa kule kaydına "doğrulanmadı" yazılır ve araç başına bir kez sorulur. — *Her işte sormak adım ekler.*
+- **T32.** Aracın seviye eşlemesi doğrulanmamışsa kule kaydına "doğrulanmadı" yazılır ve araç başına bir kez sorulur. — *Her işte sormak adım ekler.*
 - **T33.** Kule işe yalnız T30'daki etiketi koyar; inceleme ayrıntısı hat kartında olacak. — *İki yerde duran ayrışır.*
 
 ## 7. Durdurma ve izleme

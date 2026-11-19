@@ -4,26 +4,26 @@ Kim yazar: kule (kart T37). Ne zaman: açılışta ve durum sorulunca; her sefer
 Sizden istenen · Kule · Hatlar · MVP · Biten · Sırada · Ayrıntı. Hat tablosu "Çalışan"ın yerini tutar.
 
 ## Doldurma kuralları
-- **Sayılar elle yazılmaz, tahmin edilmez.** Hat başına sayılar hattın kayda yazdığı bildirimden aynen alınır; hat
-  bildirmediyse o alana "bildirilmedi" yazılır (başka araçtaki hat yalnız ölçebildiğini bildirir). Hat sayısı ve MVP sayısı
+- **Sayılar elle yazılmaz, tahmin edilmez.** Hat başına sayılar hattın kayda yazdığı bildirimden aynen alınır; bildirilmeyen
+  alana "bildirilmedi" yazılır (başka araçtaki hat yalnız ölçebildiğini bildirir). Hat sayısı ve MVP sayısı
   kayıttan okunur. Yaklaşık işareti (~) yok.
 - **Sizden istenen:** tek iş, dosya yoluyla; onaysa cümlesi ve nereye yazılacağı da. Yoksa "Şu an sizden bir şey gerekmiyor."
-- **Kule:** tek satır: izlenen hat sayısı (atama kaydından), kaydın son okunduğu saat, devir yakın mı.
+- **Kule:** tek satır: izlenen hat sayısı, kaydın son okunduğu saat, devir yakın mı.
 - **Hatlar tablosu:** hat başına bir satır.
   - Hat: modülün sade adı; kod yazılırsa ne olduğu da.
-  - İlerleme: 8 kutulu çubuk ve "n/N parça", hattın bildirdiği gibi.
-  - Durum: 🟡 sizi bekliyor · 🟢 çalışıyor · 🔴 haber alınamadı (kayıttaki süreden uzun sessiz) · ⏸ durdurma istendi
-    (durduğu teyit edilmedi) · ✅ bitti (hattın "bitti" bildirimi; kabul değildir, kabulü adı belli kişi verir).
+  - İlerleme: 8 kutulu çubuk ve "n/N parça", hattın bildirdiği gibi; bildirmediyse "bildirilmedi".
+  - Durum: 🟡 sizi bekliyor · 🟢 çalışıyor · 🔴 haber alınamadı (kayıttaki süreden uzun sessiz; son girdi
+    "bekliyor" ise "bekliyor (N saattir)") · ⏸ durdurma istendi (teyit gelene dek: durduranın "durduruldu" girdisi ya da
+    sahibin aktarımıyla kulenin notu) · ✅ bitti (hattın "bitti" bildirimi; kabul değildir, kabulü adı belli kişi verir).
   - Son haber: hattın son bildiriminin saati.
   - Tahmini bitiş: yalnız hat bildirdiyse, "tahmini" diye; bitmiş adımların ölçülen süresine dayanır. Yoksa "—".
-- **MVP:** grup varsa grup başına bir satır ("MVP-…: 3 modülden 1'i bitti"); sayı kule kaydındaki MVP listesinden okunur.
-  Grup yoksa bölüm yazılmaz.
+- **MVP:** grup varsa grup başına bir satır ("MVP-…: 3 modülden 1'i bitti"); grup yoksa bölüm yazılmaz.
 - **Biten:** kayıttaki son rapor saatinden beri bitenler, saatiyle. **Sırada:** tabloda görünen her hat için bir satır.
 - **Ayrıntı (isteyen için):** hat başına biten iş · hata · süre · token · maliyet, bildirimin dosya yoluyla; ayrıca kulenin kendi oturumunun süresi ve token'ı, ölçüm aracından. Altında tek satır
   pilot hedefleri: dilim (modülün bir iş parçası) ≤5 iş günü · ≤3 dokunuş (insanın araya girdiği an) · otomatik kontroller
   (CI) ilk denemede yeşil; her hat için hattın bildirdiği "tuttu", "tutmadı: <hangisi>" ya da "bildirilmedi".
 - **Eski bilgi:** bu turda okunmayan bilgiye, geçtiği her yerde aynı biçimde "eski bilgi, <saat>" yazılır.
-- **Dil:** sade Türkçe; kısaltma ilk geçtiği yerde açılır: birleştirme isteği (PR), otomatik kontroller (CI).
+- **Dil:** sade Türkçe; kısaltma ilk geçtiği yerde açılır.
 
 ## Biçim
 
@@ -53,7 +53,7 @@ Ayrıntı (isteyen için): <kurallardaki gibi>
 |---|---|---|---|---|
 | Kurullar ve komiteler | ▓▓░░░░░░ 1/4 parça | 🟡 sizi bekliyor | 13:55 | — |
 | İzin talepleri | ▓▓▓▓▓░░░ 5/8 parça | 🟢 çalışıyor | 14:05 | tahmini Perşembe |
-| Masraf formu | ▓▓▓░░░░░ 2/6 parça | 🔴 haber alınamadı | dün 22:10 | — |
+| Masraf formu | bildirilmedi | 🔴 haber alınamadı | dün 22:10 | — |
 
 **MVP:** MVP-Örnek: 3 modülden 0'ı bitti
 **Biten:** İzin talepleri: onay ekranı parçası bitti (11:40).
