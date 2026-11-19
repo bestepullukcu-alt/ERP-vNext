@@ -152,6 +152,11 @@ Rules this script enforces (İ5-A pilot):
   manifest path holds no backtick and a manifest value no generated header phrase; an EES target is refused wherever
   loads_by_itself says a session loads it (nested start folders too); a budget limit is an integer (NaN, text, null
   and true / false are errors).
+- Second-tool review, round 5: every character of the trailing-punctuation set an import path is also tried
+  without is guarded by a test of its own. A file is visited once per (resolved folder it was reached from, real
+  path), not once per real path, so a file linked into two folders is read in each folder's context; the walk still
+  ends on import cycles, through links too. Its limit: two folders that resolve to the same real folder count as one,
+  so a relative '..' after a linked folder is read from the first of them only.
   Known limit: EES text copied by hand into another source, without the generated header line, cannot be told apart by
   path or import; it is left to human review of the manifest and the sources.
 
@@ -1044,8 +1049,11 @@ def check_imports(planned: list) -> None:
         if os.path.isfile(real) and os.stat(real).st_nlink > 1:
             raise ConfigError(f"pilot boundary — {start} is a hard link (another name for a file elsewhere, perhaps under "
                               ".ees/); a session loads or calls it by itself")
-        seen = {real}
-        stack = [(str(ROOT.joinpath(*start.split("/"))), real, text, [])]
+        # a visit is (the resolved folder the file was reached from, the file's real path): one physical file reached
+        # through links in two folders is read once per folder, since its relative imports resolve there
+        logical_start = str(ROOT.joinpath(*start.split("/")))
+        seen = {(os.path.realpath(os.path.dirname(logical_start)), real)}
+        stack = [(logical_start, real, text, [])]
         while stack:
             logical, current, text, chain = stack.pop()   # a path is read from where it is written and where it lives
             for line in text.split("\n"):
@@ -1073,8 +1081,9 @@ def check_imports(planned: list) -> None:
                             if generated_from_ees(sub):
                                 why = f"{where or target}, a generated EES copy"
                                 break
-                            if target not in seen:
-                                seen.add(target)
+                            visit = (os.path.realpath(os.path.dirname(written_at)), target)
+                            if visit not in seen:   # finite pairs of real folders and files: an import cycle ends
+                                seen.add(visit)
                                 stack.append((written_at, target, sub, hop))
                         if why:
                             raise ConfigError(f"pilot boundary — {start} reaches {why} through {' -> '.join(hop)}; a "

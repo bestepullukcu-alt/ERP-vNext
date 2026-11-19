@@ -21,7 +21,6 @@ import io
 import json
 import os
 import shutil
-import signal
 import subprocess
 import sys
 import tempfile
@@ -1092,6 +1091,66 @@ class RealGenerator(unittest.TestCase):
                     files=[{"path": ".ees/cards/core.md", "max_lines": value}]))
                 self.refused_in_both_modes("max_lines must be an integer")
 
+    # --- second-tool review, round 5 ------------------------------------------------------------------------------
+    TRAILING = ".,;:!?)]}>'\""   # the characters an import path is also tried without (sync_adapters.check_imports)
+
+    def test_an_import_in_parentheses_is_followed(self):
+        # F1: 'See (@audit-relay.md).' passed once ')' was no longer stripped
+        self.write("audit-relay.md", "@.ees/cards/core.md\n")
+        self.append("CLAUDE.md", "\nSee (@audit-relay.md).\n")
+        self.refused_in_both_modes(self.BOUNDARY + "CLAUDE.md reaches an .ees/ path through @audit-relay.md -> @.ees/cards/core.md")
+
+    def test_every_trailing_character_of_an_import_path_is_stripped(self):
+        # F1: one case per character, so that dropping any one of them from the strip set turns a case red
+        self.write("audit-relay.md", "@.ees/cards/core.md\n")
+        original = (self.root / "CLAUDE.md").read_text(encoding="utf-8")
+        for char in self.TRAILING:
+            with self.subTest(char=char):
+                (self.root / "CLAUDE.md").write_text(original + f"\nBkz. @audit-relay.md{char}\n", encoding="utf-8")
+                try:
+                    self.refused_in_both_modes("through @audit-relay.md -> @.ees/cards/core.md")
+                finally:
+                    (self.root / "CLAUDE.md").write_text(original, encoding="utf-8")
+
+    def two_folder_relay(self, second_next: str) -> None:
+        """f1/relay.md and f2/relay.md are links to one physical shared/relay.md holding '@next.md'; CLAUDE.md imports
+        f1's first. f1/next.md is plain text; f2/next.md is second_next."""
+        if not can_symlink(self.root):
+            self.skipTest("symbolic links are not available here")
+        self.write("shared/relay.md", "@next.md\n")
+        for folder in ("f1", "f2"):
+            (self.root / folder).mkdir()
+            os.symlink(Path("..") / "shared" / "relay.md", self.root / folder / "relay.md")
+        self.write("f1/next.md", "Düz metin.\n")
+        self.write("f2/next.md", second_next)
+        self.append("CLAUDE.md", "\n@f1/relay.md\n@f2/relay.md\n")
+
+    def test_a_file_linked_into_two_folders_is_read_in_each_folder(self):
+        # F2 (a): the relay's real path was seen from f1, so f2's next.md (a generated EES copy) was never read
+        self.two_folder_relay((self.root / ".claude" / "skills" / "ees-ct" / "SKILL.md").read_text(encoding="utf-8"))
+        self.refused_in_both_modes(self.BOUNDARY + "CLAUDE.md reaches f2/next.md, a generated EES copy through "
+                                   "@f2/relay.md -> @next.md")
+
+    def test_a_plain_chain_reached_from_two_folders_is_accepted(self):
+        # F2 (c)
+        self.two_folder_relay("Düz metin.\n")
+        self.allowed_in_both_modes()
+
+    def test_an_import_cycle_through_two_folders_ends(self):
+        # F2 (b): a cycle between two folders, and one through a link back up the tree, ends with the right answer
+        self.write("a/r.md", "@../b/r.md\n")
+        self.write("b/r.md", "@../a/r.md\n")
+        self.append("CLAUDE.md", "\n@a/r.md\n")
+        if can_symlink(self.root):
+            os.symlink(Path(".."), self.root / "b" / "up")
+            self.write("x.md", "@b/up/x.md\n")
+            self.append("CLAUDE.md", "@x.md\n")
+        self.allowed_in_both_modes()
+        shutil.copy2(self.root / ".claude" / "skills" / "ees-ct" / "SKILL.md", self.root / "b" / "copy.md")
+        self.write("b/r.md", "@../a/r.md\n@copy.md\n")
+        self.refused_in_both_modes(self.BOUNDARY + "CLAUDE.md reaches b/copy.md, a generated EES copy through "
+                                   "@a/r.md -> @../b/r.md -> @copy.md")
+
     # --- review round 5: every input goes through input_text ---------------------------------------------------
     def header_copy(self, extra: str = "") -> str:
         text = (self.root / ".claude" / "skills" / "ees-ct" / "SKILL.md").read_text(encoding="utf-8") + extra
@@ -1136,14 +1195,14 @@ class CommandLine(unittest.TestCase):
         self.tmp.cleanup()
 
     def cli(self, *args: str) -> tuple[int, str]:
-        # own process group; on a timeout the whole group is killed, so no generator process is left behind
+        # the child stays in the test run's process group, so a runner that kills that group on a timeout kills it
+        # too (a session of its own left it running); its own timeout kills it here (it starts no process itself)
         p = subprocess.Popen([sys.executable, str(self.root / "scripts" / "ees" / "sync_adapters.py"), *args],
-                             cwd=self.root, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True,
-                             start_new_session=True)
+                             cwd=self.root, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
         try:
             out, _ = p.communicate(timeout=120)
         except subprocess.TimeoutExpired:
-            os.killpg(p.pid, signal.SIGKILL)
+            p.kill()
             p.communicate()
             self.fail("the generator did not end within 120 s")
         return p.returncode, out
