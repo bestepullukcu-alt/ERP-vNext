@@ -1,14 +1,21 @@
 # Şablon — kulenin sahibe raporu
 
 Kim yazar: kule (kart T37). Ne zaman: açılışta ve durum sorulunca; rapor tek mesajdır. Raporda hat "takım" diye anılır.
-Sıra değişmez: Uyarı (yalnız kritikse) · Sizden beklenenler · çizgi · Kule · Takımlar · MVP · Biten · Sırada · Dikkat
-(yalnız varsa) · Ayrıntı (yalnız sahip "ayrıntı" deyince).
+Sıra değişmez: Uyarı (yalnız aşağıdaki dört durumda) · Sizden beklenenler · çizgi · Kule · Takımlar · MVP · Biten · Sırada ·
+Dikkat (yalnız varsa) · Ayrıntı (yalnız sahip "ayrıntı" deyince).
 
 ## Doldurma kuralları
 - **Sayılar elle yazılmaz, tahmin edilmez.** Takım başına sayılar takımın kayda yazdığı bildirimden aynen alınır;
   bildirilmeyen alana "bildirilmedi" yazılır. Takım sayısı ve MVP sayısı kayıttan okunur. Yaklaşık işareti (~) yok.
-- **Uyarı:** yalnız kritik bir engel varsa, en üstte, tek cümle. Yoksa yazılmaz.
-- **Sizden beklenenler:** sahibi bekleyen işlerin hepsi, en acil olan üstte; tablo değil, her iş ayrı bir kutu:
+- **Boş bölüm yazılmaz,** başlığıyla birlikte. Tek istisna: bekleyen iş yoksa "Sizden beklenenler" yerine tek cümle:
+  "Şu an sizden bir şey beklenmiyor." Raporun sonuna kapanış açıklaması ya da not yazılmaz.
+- **Uyarı:** en üstte, durum başına tek cümle; yalnız şu dört durumda, başka hiçbir şey için değil:
+  (1) kayıt kulenin dışında değişmiş: kulenin yazmadığı dosya ya da girdi (takımın kendi hat dosyasındaki girdileri ve
+  sahibin teyit ettiği satır bunun dışındadır), yerinde değişmiş girdi ya da eksik dosya;
+  (2) bütün takımları durduran bir engel; (3) sır ya da kişi verisi bulgusu;
+  (4) yedek kişi sahibin bir kararını değiştirmiş: "Yedek kişi şu kararınızı değiştirdi: …" (sahibe giden son rapordan
+  sonraki her değişiklik). Bu durumlardan hiçbiri yoksa Uyarı yazılmaz.
+- **Sizden beklenenler:** sahibi bekleyen işlerin hepsi; sayı sınırı yok, en eski üstte; tablo değil, her iş ayrı bir kutu:
   - üst satır (soluk): tür (Soru · Karar · Teyit · İstek · Onay · Kabul) · MVP (varsa) · modül numarası ve adı · kim için
     (ad ve kod) · ne zamandan beri; ardından neden beklediği ve varsa öneri, kimin önerisi olduğuyla;
   - soru cümlesi;
@@ -18,23 +25,26 @@ Sıra değişmez: Uyarı (yalnız kritikse) · Sizden beklenenler · çizgi · K
   - **Öneri kuralı:** koordinasyon kararında (sıra, öncelik, kapasite, teyit) kule önerir ve dayandığı ölçümü tek cümleyle
     yazar. Takımın iş sorusunda kule önermez, takımın önerisini aktarır ("takımın önerisi: …"). Onay ve Kabul işinde öneri
     de buton da yoktur: kutu yalnız neyin kontrol edildiğini ve onayın nerede verileceğini söyler (denemede takımın
-    sohbetinde; canlıda birleştirme isteğinde (PR), kişinin kendi hesabıyla). Kule onay taşımaz (kart T10, T11, T14).
+    sohbetinde; canlıda birleştirme isteğinde, kişinin kendi hesabıyla). Kule onay taşımaz (kart T10, T11, T14).
   - Takımı belli olmayan istek de bir kutudur: "Bu istek hangi takıma gitsin?"; kulenin önerdiği takım ilk buton.
+  - Takımın başka takımın geliştiricisine sorduğu soru burada yoktur; kayıttaki sessizlik süresinden uzun cevapsız
+    kalırsa kutu olur ve üst satırında "süresi geçti" yazar.
+  - Cevaplanmış kutuya ikinci cevap gelirse ilk cevap geçerli kalır; kule değiştirmek isteyip istemediğinizi sorar.
   - Araç kutu ve buton sunmuyorsa: aynı içerik düz metin, işler arasında çizgi, her seçenek için kısa cevap sözcüğü
     (`owner-question.md` madde 4).
-  - Bekleyen iş yoksa: "Şu an sizden bir şey beklenmiyor."
-- **Kule:** tek satır: "N takım açık (en çok 12) · kayıt SS:DD'de okundu".
+- **Kule:** tek satır: "N takım açık (en çok 12) · kayıt SS:DD'de okundu"; N kapanmamış her takımdır, durdurulmuş dahil.
 - **Takımlar tablosu:** sütunlar tam olarak MVP | Modül | Kimde | İlerleme | Durum | Son haber.
   - MVP: takımın MVP'si; yoksa "—". Modül: "MOD-0359 · Kurullar ve komiteler" biçiminde, numara ve ad.
   - Kimde: "Ad (G-02)"; ad özel yerdeki kod–kişi listesinden okunur; liste yoksa ya da kod listede yoksa yalnız kod.
   - İlerleme: 8 kutulu çubuk ve "n/N parça", takımın bildirdiği gibi; bildirmediyse "bildirilmedi".
-  - Durum: 🟡 sizi bekliyor · 🟡 onay bekliyor · 🟢 çalışıyor · 🔴 haber alınamadı (kayıttaki süreden uzun sessiz) ·
+  - Durum: 🟡 sizi bekliyor (takım sizin cevabınızı bekliyor) · 🟡 cevap verildi, takım okumadı (cevap takımın kaydında,
+    takım o zamandan beri yazmadı) · 🟡 onay bekliyor · 🟢 çalışıyor · 🔴 haber alınamadı (kayıttaki süreden uzun sessiz) ·
     🔴 bekliyor (N saattir) (sizi değil başka bir şeyi bekliyor ve sessizlik süresi aşıldı) · ⏸ durdurma istendi (teyit
     yok; teyit = durduranın "durduruldu" girdisi ya da sahibin aktarımıyla kulenin notu) · ✅ bitti, kabule hazır (kabulü
     adı belli kişi verir).
   - Son haber: takımın son girdisinin saati.
 - **MVP:** yalnız MVP varsa, MVP başına bir satır ("MVP-…: 3 modülden 0'ı bitti").
-- **Biten:** kayıttaki son rapor saatinden beri bitenler, saatiyle.
+- **Biten:** kayıttaki son rapor saatinden beri bitenler, saatiyle; yoksa satır yazılmaz.
 - **Sırada:** takım başına bir sonraki adım, tek satır.
 - **Dikkat:** yalnız varsa: (a) kayıtta ataması olmayan `lane/` dalı: dal adı, son kaydı kimin ne zaman yaptığı,
   "kendisine sorulmalı"; (b) sohbet uzadı, devir önerisi; (c) bakım denetiminin zamanı geldi (son denetimin tarihi) —
@@ -44,13 +54,22 @@ Sıra değişmez: Uyarı (yalnız kritikse) · Sizden beklenenler · çizgi · K
   (modülün bir iş parçası) ≤5 iş günü · ≤3 dokunuş (insanın araya girdiği an) · otomatik kontroller (CI) ilk denemede
   yeşil; her takım için "tuttu", "tutmadı: <hangisi>" ya da "bildirilmedi".
 - **Eski bilgi:** bu turda okunmayan bilgiye, geçtiği her yerde aynı biçimde "eski bilgi, <saat>" yazılır.
-- **Dil ve ad:** sade Türkçe; kısaltma ilk geçtiği yerde açılır. Ad yalnız sohbetteki raporda görünür; kayda, depoya ve
-  paylaşılan sayfaya yazılmaz.
+- **Dil ve ad:** sade Türkçe; kısaltma ilk geçtiği yerde açılır; aşağıdaki sözlük kullanılır. Teknik ad (dal adı, kayıtlı
+  değişikliğin kimliği, dosya yolu) yalnız "Ayrıntı"da ya da sahibin yazması ya da iletmesi gerektiğinde görünür (ör.
+  Dikkat'teki atamasız dalın adı). Ad yalnız sohbetteki raporda görünür; kayda, depoya ve paylaşılan sayfaya yazılmaz.
+
+## Sözlük
+| Teknik sözcük | Raporda |
+|---|---|
+| commit | kayıtlı değişiklik |
+| PR | birleştirme isteği |
+| Blueprint | ana plan |
+| branch | dal |
 
 ## Biçim
 
 ```
-⚠ <kritik engel, tek cümle>                                   (yalnız varsa)
+⚠ <uyarı, durum başına tek cümle>                              (yalnız dört durumda)
 
 Sizden beklenenler
 ┌ <tür> · <MVP> · <MOD-nnnn ad> · <Ad (kod)> için · <ne zamandan beri>
@@ -64,7 +83,7 @@ Kule: <N> takım açık (en çok 12) · kayıt <SS:DD>'de okundu
 |---|---|---|---|---|---|
 
 MVP-…: <N> modülden <n>'i bitti
-Biten: <iş> (<saat>) | yok
+Biten: <iş> (<saat>)
 Sırada:
 - <takım>: <bir sonraki adım>
 Dikkat: <yalnız varsa>
@@ -73,23 +92,25 @@ Dikkat: <yalnız varsa>
 ## Örnek (uydurma değerler; kişi adları uydurmadır)
 
 ```
+⚠ Yedek kişi (G-06) şu kararınızı değiştirdi: Duyurular önce bildirim ekranını yapacak (sizin kararınız: raporlama ekranı; dün 16:40).
+
 Sizden beklenenler
+┌ Karar · — · KURGU-03 Ziyaretçi kaydı · Tuna (G-03) için · dünden beri
+│ Tuna'nın kayıtta 2 açık takımı ve 1 bekleyen onayı var. Kulenin önerisi: Duyurular bitince açılsın.
+│ Ziyaretçi kaydı takımı şimdi açılsın mı?
+└ [Duyurular bitince açılsın]  [Şimdi açılsın]   [ başka bir cevap yazın … ] [Gönder]
+┌ Onay · MVP-Örnek · KURGU-01 İzin talepleri · Lale (G-01) için · 3 saattir
+│ Kontrol edilen: paket taslağı; ipucusuz denetim sonucu UYGUN (sorun yok).
+└ Onay takımın sohbetinde, sizin kendi cümlenizle verilir.
 ┌ Soru · MVP-Örnek · MOD-0359 Kurullar ve komiteler · Lale (G-01) için · 2 saattir
 │ Takım tutanak kuralını bilmeden ekranı bitiremiyor. Takımın önerisi: tutanak zorunlu olsun (denetim izi için).
 │ Toplantı tutanağı zorunlu olsun mu?
 └ [Evet, zorunlu]  [Hayır, isteğe bağlı]   [ başka bir cevap yazın … ] [Gönder]
   (ilk buton şunu gönderir: "Kurullar ve komiteler: toplantı tutanağı zorunlu olsun")
-┌ Karar · — · KURGU-03 Ziyaretçi kaydı · Tuna (G-03) için · dünden beri
-│ Tuna'nın kayıtta 2 açık takımı ve 1 bekleyen onayı var. Kulenin önerisi: Duyurular bitince açılsın.
-│ Ziyaretçi kaydı takımı şimdi açılsın mı?
-└ [Duyurular bitince açılsın]  [Şimdi açılsın]   [ başka bir cevap yazın … ] [Gönder]
 ┌ İstek · — · takımı belli değil · Ilgaz (G-04)'den · 40 dakikadır
 │ Masraf formuna dosya ekleme isteniyor. Kulenin önerisi: Masraf formu takımı (modül onun).
 │ Bu istek hangi takıma gitsin?
 └ [Masraf formu]  [Duyurular]   [ başka bir cevap yazın … ] [Gönder]
-┌ Onay · MVP-Örnek · KURGU-01 İzin talepleri · Lale (G-01) için · 3 saattir
-│ Kontrol edilen: paket taslağı; ipucusuz denetim sonucu UYGUN (sorun yok).
-└ Onay takımın sohbetinde, sizin kendi cümlenizle verilir.
 ──────────
 Kule: 5 takım açık (en çok 12) · kayıt 14:20'de okundu
 
@@ -108,6 +129,6 @@ Sırada:
 - İzin talepleri: onaydan sonra ilk parçanın kodu.
 - Toplantı salonu: kabulünüz.
 - Masraf formu: geliştiriciye durum sorulur.
-- Duyurular: beklediği deneme ortamı açılınca raporlama ekranı.
+- Duyurular: beklediği deneme ortamı açılınca bildirim ekranı.
 Dikkat: `lane/kurgu-06-anket` dalının ataması yok; son kaydı Tuna (G-03), bugün 08:50 — kendisine sorulmalı.
 ```

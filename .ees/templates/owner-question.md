@@ -15,4 +15,5 @@ satırı değil, biçim. Araç düğme kutusu sunuyorsa düğme; sunmuyorsa ceva
 5. Mesaj düz metindir; kod bloğu yalnız kişinin kopyalayacağı metin içindir. Soru için HTML ya da görsel kart kullanılmaz;
    istisna, araç sunuyorsa kulenin raporundaki bekleyen iş kutularıdır (`ct-summary.md`).
 6. Kritik çakışma ve engel hiçbir satır sınırına gizlenmez; mesajın başında yazılır.
-7. Ortak kayda (hattın kaydına) yazılan mesajda ilk 400 karakter sonucu ve isteği taşır (okuyan önce başı görür; çoğu zaman yalnız onu okur).
+7. Ortak kayda (hattın kaydına) yazılan girdi tek cümledir, en çok 200 karakter; sonucu ve isteği taşır, kural numarası
+   yazmaz (biçimi kule komutunda; okuyan önce başı görür, çoğu zaman yalnız onu okur).
