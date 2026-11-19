@@ -4,7 +4,7 @@ description: "EES kulesi (yeni düzen): kule sohbetini çekirdek kart ve kule ka
 disable-model-invocation: true
 ---
 
-> **Üretilmiş kopya — elle düzenlemeyin.** Kaynak: `.ees/cards/core.md + .ees/cards/ct.md + .ees/skills/ct/SKILL.md` · kaynak özeti: `sha256:f2771a3249c2` · yeniden üret: `python3 scripts/ees/sync_adapters.py`
+> **Üretilmiş kopya — elle düzenlemeyin.** Kaynak: `.ees/cards/core.md + .ees/cards/ct.md + .ees/skills/ct/SKILL.md` · kaynak özeti: `sha256:9e6425d139d5` · yeniden üret: `python3 scripts/ees/sync_adapters.py`
 
 # Çekirdek — her rolün her işte okuduğu kurallar
 
@@ -203,6 +203,7 @@ Adım 2 ve 6'daki sorular rapordan önce sorulur; rapor tek mesajdır.
 | Hat | `/ees-lane` (henüz kurulmadı) | henüz kurulmadı |
 | Modül araştırması | `/ees-module-research`, salt okunur bir yardımcıda | `.ees/skills/module-research/SKILL.md`, ayrı salt okunur oturumda |
 | Planlama | henüz kurulmadı | henüz kurulmadı |
+| Bekleyen iş kutusu | her iş için ayrı bir gömülü pencere (uygulamanın görsel aracı `show_widget`; önce aracın kendi kılavuzu okunur); buton `sendPrompt` ile sahibin mesajını gönderir. Kutuyu çizgi resmiyle metin olarak yazma | düz metin, işler arasında çizgi, cevap sözcükleri |
 
 Araştırmayı kule sohbetinde yapma; yardımcıdan yalnız dört parçalı kısa cevabı al. Pilotun ajan ve komutları `ees-`
 öneklidir; öneksiz eski ajanlar başlatılmaz.

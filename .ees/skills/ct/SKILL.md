@@ -86,6 +86,7 @@ Adım 2 ve 6'daki sorular rapordan önce sorulur; rapor tek mesajdır.
 | Hat | `/ees-lane` (henüz kurulmadı) | henüz kurulmadı |
 | Modül araştırması | `/ees-module-research`, salt okunur bir yardımcıda | `.ees/skills/module-research/SKILL.md`, ayrı salt okunur oturumda |
 | Planlama | henüz kurulmadı | henüz kurulmadı |
+| Bekleyen iş kutusu | her iş için ayrı bir gömülü pencere (uygulamanın görsel aracı `show_widget`; önce aracın kendi kılavuzu okunur); buton `sendPrompt` ile sahibin mesajını gönderir. Kutuyu çizgi resmiyle metin olarak yazma | düz metin, işler arasında çizgi, cevap sözcükleri |
 
 Araştırmayı kule sohbetinde yapma; yardımcıdan yalnız dört parçalı kısa cevabı al. Pilotun ajan ve komutları `ees-`
 öneklidir; öneksiz eski ajanlar başlatılmaz.
