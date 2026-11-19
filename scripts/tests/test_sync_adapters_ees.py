@@ -122,12 +122,18 @@ class PilotBoundary(unittest.TestCase):
                      "is used by")
 
     def test_a_pilot_skill_open_to_the_model_is_refused(self):
+        # a model-open ees- SKILL.md is a place a session calls by itself: the pilot boundary refuses it (round 7); any
+        # other file in a skills folder still needs disable-model-invocation itself
         for name in EES_SKILLS:
             with self.subTest(name=name):
                 self.refused(lambda d: self.item(d, name)["targets"][0]["frontmatter"].update(
-                    {"disable-model-invocation": False}), "disable-model-invocation")
+                    {"disable-model-invocation": False}), "pilot boundary")
                 self.refused(lambda d: self.item(d, name)["targets"][0]["frontmatter"].pop("disable-model-invocation"),
-                             "disable-model-invocation")
+                             "pilot boundary")
+                self.refused(lambda d: self.item(d, name)["targets"][0].update(
+                    path=f".claude/skills/{name}/notes.md",
+                    frontmatter={"name": name, "description": "d", "disable-model-invocation": False}),
+                    "disable-model-invocation")
 
     def test_skill_rules_follow_the_target_path_not_the_kind(self):
         # blind check 3, Y1: an .ees 'agent' item sent to a skills folder escaped both skill rules
@@ -136,6 +142,9 @@ class PilotBoundary(unittest.TestCase):
              "frontmatter": {"name": "ees-probe", "description": "d"}}), "pilot boundary")
         self.refused(lambda d: probe_agent(d)["targets"].append(
             {"tool": "claude-code", "format": "markdown", "path": ".claude/skills/ees-x/SKILL.md",
+             "frontmatter": {"name": "ees-x", "description": "d"}}), "pilot boundary")
+        self.refused(lambda d: probe_agent(d)["targets"].append(
+            {"tool": "claude-code", "format": "markdown", "path": ".claude/skills/ees-x/notes.md",
              "frontmatter": {"name": "ees-x", "description": "d"}}), "disable-model-invocation")
 
     def test_a_pilot_skill_lives_in_its_own_ees_skill_folder(self):
@@ -159,8 +168,10 @@ class PilotBoundary(unittest.TestCase):
 
     def test_the_prefix_is_read_on_the_entry_name(self):
         # Y4: '/ees-' anywhere in the path was enough
-        self.refused(lambda d: self.item(d, "ees-ct")["targets"][0].update(path=".claude/skills/ees-dir/ct/SKILL.md"),
+        self.refused(lambda d: self.item(d, "ees-ct")["targets"][0].update(path=".claude/skills/ees-dir/ct/notes.md"),
                      "prefix")
+        self.refused(lambda d: self.item(d, "ees-ct")["targets"][0].update(path=".claude/skills/ees-dir/ct/SKILL.md"),
+                     "pilot boundary")   # a nested SKILL.md is a start file (round 7)
         self.refused(lambda d: probe_agent(d)["targets"][0].update(path=".claude/agents/ees-dir/probe.md"), "prefix")
 
     def test_codex_and_codex_antigravity_share_one_name_space(self):

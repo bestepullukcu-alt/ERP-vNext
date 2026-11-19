@@ -21,6 +21,7 @@ import io
 import json
 import os
 import shutil
+import signal
 import subprocess
 import sys
 import tempfile
@@ -970,6 +971,127 @@ class RealGenerator(unittest.TestCase):
         code, out = self.real_check_with_budget({"files": [{"path": "CLAUDE.md", "max_bytes": 100000}]})
         self.assertEqual(code, 0, out)
 
+    # --- blind review after round 6 -------------------------------------------------------------------------------
+    def test_a_linked_folder_is_walked_like_a_real_one(self):
+        # E1: the walk did not enter linked folders, so start files inside them were never read
+        if not can_symlink(self.root):
+            self.skipTest("symbolic links are not available here")
+        cases = {".claude/commands": (Path("..") / ".ees" / "cards", ".claude/commands/core.md"),
+                 "sub/.claude/rules": (Path("..") / ".." / ".ees" / "cards", "sub/.claude/rules/core.md"),
+                 "sub/.claude/skills/ct": (Path("..") / ".." / ".." / ".ees" / "skills" / "ct", "sub/.claude/skills/ct/SKILL.md")}
+        for link, (target, start) in cases.items():
+            with self.subTest(link=link):
+                (self.root / link).parent.mkdir(parents=True, exist_ok=True)
+                os.symlink(target, self.root / link)
+                try:
+                    self.refused_in_both_modes(self.BOUNDARY + start + " is itself")
+                finally:
+                    (self.root / link).unlink()
+
+    def test_a_link_back_up_the_tree_is_not_followed_twice(self):
+        if not can_symlink(self.root):
+            self.skipTest("symbolic links are not available here")
+        (self.root / "sub").mkdir()
+        os.symlink(Path(".."), self.root / "sub" / "loop")
+        self.allowed_in_both_modes()
+
+    def test_a_linked_folder_outside_the_repository_is_not_walked(self):
+        # a known limit: a folder outside the repository is not walked (a link to '/' would read the whole disk)
+        if not can_symlink(self.root):
+            self.skipTest("symbolic links are not available here")
+        outside = Path(self.tmp.name) / "outside"
+        outside.mkdir()
+        (outside / "CLAUDE.md").write_text("@x/../.ees/cards/core.md\n", encoding="utf-8")
+        os.symlink(outside, self.root / "ext")
+        self.allowed_in_both_modes()
+
+    def test_an_unreadable_folder_is_an_error_not_a_crash(self):
+        if hasattr(os, "geteuid") and os.geteuid() == 0:
+            self.skipTest("root reads every folder")
+        folder = self.root / "sub"
+        folder.mkdir()
+        folder.chmod(0)
+        try:
+            if os.access(folder, os.R_OK):
+                self.skipTest("folder permissions are not enforced here")
+            for args in ((), ("--check",)):
+                code, out = self.run_main(*args)
+                self.assertEqual(code, 2, out)
+                self.assertIn("sub: the folder cannot be read", out)
+        finally:
+            folder.chmod(0o755)
+
+    def test_only_the_repositorys_own_worktrees_folder_is_skipped(self):
+        # D1: 'worktrees' was skipped at any depth
+        self.write("sub/.claude/worktrees/x/CLAUDE.md", "@../../../../.ees/cards/core.md\n")
+        self.refused_in_both_modes(self.BOUNDARY + "sub/.claude/worktrees/x/CLAUDE.md reaches an .ees/ path")
+
+    def test_a_start_file_that_is_a_hard_link_is_refused(self):
+        # D2: a hard link of an .ees/ file under a start file's name (no checkout holds one)
+        (self.root / "sub").mkdir()
+        try:
+            os.link(self.root / ".ees" / "standards" / "model-tiers.md", self.root / "sub" / "CLAUDE.md")
+        except (OSError, NotImplementedError):
+            self.skipTest("hard links are not available here")
+        self.refused_in_both_modes(self.BOUNDARY + "sub/CLAUDE.md is a hard link")
+
+    def test_an_import_path_with_a_nul_byte_is_an_error_not_a_crash(self):
+        # D3: binary data read as text gave a traceback and exit 1
+        (self.root / "bin-data.md").write_bytes(b"x @~a\x00b y\n")   # '~' + NUL: the home lookup itself fails
+        self.append("CLAUDE.md", "\n@bin-data.md\n")
+        self.refused_in_both_modes("a path the check cannot resolve")
+
+    def test_every_generated_header_in_a_file_is_read(self):
+        # Ö1 (A10): a fake header line before the real one hid the EES origin
+        fake = sa.GENERATED_MARK + ".antigravity/skills/control-tower/SKILL.md` · kaynak özeti: `sha256:0` · yeniden üret: `x`\n"
+        self.write("sub/.claude/rules/relay.md", fake + (self.root / ".claude" / "skills" / "ees-ct" / "SKILL.md")
+                   .read_text(encoding="utf-8"))
+        self.refused_in_both_modes(self.BOUNDARY + "sub/.claude/rules/relay.md is itself a generated EES copy")
+
+    def test_a_manifest_value_with_the_generated_header_phrase_is_refused(self):
+        # Ö1 (A4): a fake header in a description came before the real one in the generated copy
+        self.manifest(lambda d: self.item(d, "ees-ct")["targets"][0]["frontmatter"].update(
+            description=sa.GENERATED_MARK + ".antigravity/skills/control-tower/SKILL.md`"))
+        self.append("CLAUDE.md", "\n@.claude/skills/ees-ct/SKILL.md\n")
+        self.refused_in_both_modes("holds the generated header phrase")
+
+    def test_a_backtick_in_a_manifest_path_is_refused(self):
+        # Ö1 (A7): a backtick ended the source name in the generated header
+        self.write(".antigravity/notes/a`b.md", "# not\n")
+        self.manifest(lambda d: self.item(d, "ees-ct").update(compose=[".antigravity/notes/a`b.md"]
+                                                              + self.item(d, "ees-ct")["compose"]))
+        self.append("CLAUDE.md", "\n@.claude/skills/ees-ct/SKILL.md\n")
+        self.refused_in_both_modes("is not a canonical repository path")
+
+    def nested_ees_target(self, d: dict) -> None:
+        d["items"].append({"id": "ees-x", "kind": "skill", "source": ".ees/cards/core.md",
+                           "targets": [{"tool": "claude-code", "format": "markdown",
+                                        "path": ".claude/skills/ees-ct/.claude/rules/ees-x.md",
+                                        "frontmatter": {"name": "ees-x", "description": "d",
+                                                        "disable-model-invocation": True}}]})
+
+    def test_an_ees_target_in_a_nested_start_folder_is_refused(self):
+        # Ö1 (A6b): the manifest and output checks read only the top-level start folders
+        self.manifest(self.nested_ees_target)
+        self.refused_in_both_modes("pilot boundary — ees-x (.ees/) may not be generated to")
+
+    def test_the_output_check_alone_refuses_an_ees_target_in_a_nested_start_folder(self):
+        self.manifest(self.nested_ees_target)
+        real = sa.validate_manifest
+        sa.validate_manifest = lambda data: None
+        try:
+            self.refused_in_both_modes("pilot boundary — ees-x (.ees/) would be written to")
+        finally:
+            sa.validate_manifest = real
+
+    def test_a_budget_limit_must_be_an_integer(self):
+        # Ö2 / D4: NaN switched the floor off; text and null crashed
+        for value in (float("nan"), float("inf"), "70", None, True):
+            with self.subTest(value=value):
+                self.manifest(lambda d: d["instruction_budget"].update(
+                    files=[{"path": ".ees/cards/core.md", "max_lines": value}]))
+                self.refused_in_both_modes("max_lines must be an integer")
+
     # --- review round 5: every input goes through input_text ---------------------------------------------------
     def header_copy(self, extra: str = "") -> str:
         text = (self.root / ".claude" / "skills" / "ees-ct" / "SKILL.md").read_text(encoding="utf-8") + extra
@@ -1014,9 +1136,55 @@ class CommandLine(unittest.TestCase):
         self.tmp.cleanup()
 
     def cli(self, *args: str) -> tuple[int, str]:
-        r = subprocess.run([sys.executable, str(self.root / "scripts" / "ees" / "sync_adapters.py"), *args],
-                           cwd=self.root, capture_output=True, text=True, timeout=120)
-        return r.returncode, r.stdout + r.stderr
+        # own process group; on a timeout the whole group is killed, so no generator process is left behind
+        p = subprocess.Popen([sys.executable, str(self.root / "scripts" / "ees" / "sync_adapters.py"), *args],
+                             cwd=self.root, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True,
+                             start_new_session=True)
+        try:
+            out, _ = p.communicate(timeout=120)
+        except subprocess.TimeoutExpired:
+            os.killpg(p.pid, signal.SIGKILL)
+            p.communicate()
+            self.fail("the generator did not end within 120 s")
+        return p.returncode, out
+
+    def manifest(self, change) -> None:
+        p = self.root / ".ees" / "adapters.json"
+        data = json.loads(p.read_text(encoding="utf-8"))
+        change(data)
+        p.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+    def test_a_linked_start_folder_into_ees_is_refused(self):
+        try:
+            os.symlink(Path("..") / ".ees" / "cards", self.root / ".claude" / "commands")
+        except (OSError, NotImplementedError):
+            self.skipTest("symbolic links are not available here")
+        code, out = self.cli("--check")
+        self.assertEqual(code, 2, out)
+        self.assertIn("pilot boundary — .claude/commands/core.md is itself .ees/cards/core.md under .ees/", out)
+
+    def test_a_generated_header_phrase_in_a_manifest_value_is_refused(self):
+        fake = sa.GENERATED_MARK + ".antigravity/skills/control-tower/SKILL.md`"
+        self.manifest(lambda d: next(i for i in d["items"] if i["id"] == "ees-ct")["targets"][0]["frontmatter"].update(
+            description=fake))
+        code, out = self.cli("--check")
+        self.assertEqual(code, 2, out)
+        self.assertIn("holds the generated header phrase", out)
+
+    def test_a_budget_limit_that_is_not_an_integer_is_refused(self):
+        self.manifest(lambda d: d["instruction_budget"].update(
+            files=[{"path": ".ees/cards/core.md", "max_lines": float("nan"), "max_bytes": float("nan")}]))
+        code, out = self.cli("--check")
+        self.assertEqual(code, 2, out)
+        self.assertIn("max_lines must be an integer, not nan", out)
+
+    def test_a_nested_worktrees_folder_is_scanned(self):
+        p = self.root / "sub" / ".claude" / "worktrees" / "x" / "CLAUDE.md"
+        p.parent.mkdir(parents=True)
+        p.write_text("@../../../../.ees/cards/core.md\n", encoding="utf-8")
+        code, out = self.cli("--check")
+        self.assertEqual(code, 2, out)
+        self.assertIn("pilot boundary — sub/.claude/worktrees/x/CLAUDE.md reaches an .ees/ path", out)
 
     def test_the_copy_passes_the_command_line_check(self):
         code, out = self.cli("--check")

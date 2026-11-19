@@ -145,6 +145,13 @@ Rules this script enforces (İ5-A pilot):
   from the repository root. '~' is expanded; a file outside the repository is followed too; an unreadable file is an error (exit 2). An
   EES skill's skill folder carries the 'ees-' prefix. The two cards keep a floor fixed here (CARD_FLOORS): the
   manifest may only tighten it; lines are counted with splitlines (a lone CR ends a line too).
+- EES rebuild, blind review after round 6: the walk follows linked folders inside the repository (a link back to a
+  folder above it is not followed twice); only ROOT/.claude/worktrees is skipped (other checkouts), and .git folders.
+  A start file that is a hard link is refused (none exists in a checkout); an import path no file can have (NUL) or a
+  folder that cannot be read is an error (exit 2). Every generated header in a file is read, not the first one; a
+  manifest path holds no backtick and a manifest value no generated header phrase; an EES target is refused wherever
+  loads_by_itself says a session loads it (nested start folders too); a budget limit is an integer (NaN, text, null
+  and true / false are errors).
   Known limit: EES text copied by hand into another source, without the generated header line, cannot be told apart by
   path or import; it is left to human review of the manifest and the sources.
 
@@ -181,10 +188,9 @@ TOOL_PREFIXES = {"claude-code": (".claude/",), "codex": (".codex/agents/",), "co
                  "antigravity": (".agents/rules/",)}
 HEADER_KEY = re.compile(r"[A-Za-z_][A-Za-z0-9_-]*")
 CONTROL_CHARS = re.compile(r"[\x00-\x1f\x7f\u2028\u2029\ufeff]")
-AUTO_LOADED_PREFIXES = (".claude/rules/", ".agents/rules/")   # every session loads these by itself
 AUTO_LOADED_FILES = ("agents.md", "claude.md")                 # compared in lower case (case-insensitive file systems)
-IMPLICIT_SKILL_PREFIXES = (".agents/skills/",)                  # Codex / Antigravity may call these skills by themselves
 GENERATED_MARK = "> **Üretilmiş kopya — elle düzenlemeyin.** Kaynak: `"   # generated_line's start, in every adapter
+GENERATED_PHRASE = "Üretilmiş kopya"   # no manifest value may carry it (a fake header in a description)
 MODEL_KEYS = frozenset({"model", "effort", "model_reasoning_effort", "reasoning_effort", "model_provider", "profile"})
 
 
@@ -962,8 +968,9 @@ def import_paths(line: str) -> list[str]:
 
 def generated_from_ees(text: str) -> bool:
     """Review round 5: the text is a generated copy whose header names an .ees/ source (a card or an EES skill)."""
-    m = re.search(re.escape(GENERATED_MARK) + r"([^`\n]*)`", text)
-    return bool(m) and any(is_ees(part.strip()) for part in m.group(1).split(" + "))
+    # every header in the text counts, not the first one (a fake header before the real one hid it)
+    return any(is_ees(part.strip()) for m in re.finditer(re.escape(GENERATED_MARK) + r"([^`\n]*)`", text)
+               for part in m.group(1).split(" + "))
 
 
 def check_imports(planned: list) -> None:
@@ -999,9 +1006,28 @@ def check_imports(planned: list) -> None:
         return text_at(os.path.realpath(ROOT.joinpath(*rel.split("/"))))
 
     starts: set[str] = {t["path"] for _, t, _ in planned}   # a planned output that is not written yet counts too
-    for folder, dirs, files in os.walk(ROOT):
-        dirs[:] = [d for d in dirs if d != ".git" and not (d == "worktrees" and os.path.basename(folder) == ".claude")]
-        starts.update(Path(folder, f).relative_to(ROOT).as_posix() for f in files)
+    # the walk follows a linked folder inside the repository (its files sit at the link's path, where a session finds
+    # them); a link to a folder already on the way down is not followed again; .git folders and the repository's own
+    # .claude/worktrees (other checkouts) are skipped
+    folders = [("", str(root_real), frozenset({str(root_real)}))]
+    while folders:
+        rel_dir, real_dir, above = folders.pop()
+        try:
+            entries = sorted(os.scandir(ROOT.joinpath(*rel_dir.split("/")) if rel_dir else ROOT), key=lambda e: e.name)
+        except OSError as e:
+            raise ConfigError(f"{rel_dir or '.'}: the folder cannot be read ({e.strerror}); the pilot boundary check "
+                              "reads every folder a session may load from") from None
+        for entry in entries:
+            rel = f"{rel_dir}/{entry.name}" if rel_dir else entry.name
+            if entry.is_dir(follow_symlinks=True):
+                if entry.name == ".git" or rel == ".claude/worktrees":
+                    continue
+                real = os.path.realpath(entry.path)
+                if in_repo(real) is None or real in above:
+                    continue
+                folders.append((rel, real, above | {real}))
+            elif entry.is_file(follow_symlinks=True):
+                starts.add(rel)
     for start in sorted(starts):
         if not loads_by_itself(start, text_of):
             continue
@@ -1015,6 +1041,9 @@ def check_imports(planned: list) -> None:
         if generated_from_ees(text):
             raise ConfigError(f"pilot boundary — {start} is itself a generated EES copy; a session loads or calls it by "
                               "itself")
+        if os.path.isfile(real) and os.stat(real).st_nlink > 1:
+            raise ConfigError(f"pilot boundary — {start} is a hard link (another name for a file elsewhere, perhaps under "
+                              ".ees/); a session loads or calls it by itself")
         seen = {real}
         stack = [(str(ROOT.joinpath(*start.split("/"))), real, text, [])]
         while stack:
@@ -1027,13 +1056,18 @@ def check_imports(planned: list) -> None:
                         for base in dict.fromkeys((os.path.dirname(logical), os.path.dirname(current), str(ROOT))):
                             if why:
                                 break
-                            written_at = os.path.normpath(os.path.join(base, os.path.expanduser(path)))
-                            target = os.path.realpath(written_at)
-                            where = in_repo(target)
+                            try:
+                                written_at = os.path.normpath(os.path.join(base, os.path.expanduser(path)))
+                                target = os.path.realpath(written_at)
+                                where = in_repo(target)
+                                sub = None if where is not None and is_ees(where) else text_at(target)
+                            except (ValueError, OSError) as e:   # a NUL byte (binary data read as text), a bad name
+                                shown = ascii(" -> ".join(hop))[:160]   # binary data stays readable in the message
+                                raise ConfigError(f"pilot boundary — {start} imports {shown}, a path the check cannot "
+                                                  f"resolve ({e}); a session loads or calls it by itself") from None
                             if where is not None and is_ees(where):
                                 why = f"{where} under .ees/"
                                 break
-                            sub = text_at(target)
                             if sub is None:
                                 continue
                             if generated_from_ees(sub):
@@ -1506,9 +1540,10 @@ def check_instruction_budget(manifest: dict) -> tuple[list[str], list[str]]:
 
 
 def canonical(path, where: str) -> str:
-    """A repository path in its one written form: no './', '..', '//', trailing '/', backslash or absolute path."""
+    """A repository path in its one written form: no './', '..', '//', trailing '/', backslash, backtick (it ends the
+    source name in a generated header) or absolute path."""
     if (not isinstance(path, str) or not path or not path.isascii() or CONTROL_CHARS.search(path) or "\\" in path
-            or path.startswith("/") or re.match(r"^[A-Za-z]:", path) or posixpath.normpath(path) != path
+            or "`" in path or path.startswith("/") or re.match(r"^[A-Za-z]:", path) or posixpath.normpath(path) != path
             or path.split("/")[0] == ".."):
         raise ConfigError(f"{MANIFEST}: {where} {path!r} is not a canonical repository path")
     return path
@@ -1598,6 +1633,9 @@ def validate_manifest(data: dict) -> None:
                             if not isinstance(x, (str, bool)) or (isinstance(x, str) and CONTROL_CHARS.search(x)):
                                 raise ConfigError(f"{MANIFEST}: {path}: {field}.{k} must be text without line breaks or "
                                                   "control characters (or true / false)")
+                            if isinstance(x, str) and GENERATED_PHRASE.lower() in x.lower():
+                                raise ConfigError(f"{MANIFEST}: {path}: {field}.{k} holds the generated header phrase "
+                                                  f"'{GENERATED_PHRASE}'; only the generator writes it")
             unused = {"markdown": "fields", "codex-agent-toml": "frontmatter"}.get(t.get("format"))
             if unused and unused in t:
                 raise ConfigError(f"{MANIFEST}: {path}: format {t['format']} does not use '{unused}' — remove it")
@@ -1605,7 +1643,8 @@ def validate_manifest(data: dict) -> None:
             leaf = low.rsplit("/", 1)[-1]
             if leaf in AUTO_LOADED_FILES:
                 raise ConfigError(f"{MANIFEST}: {path}: no adapter is generated under the name of a file tools load by itself")
-            if ees and (low.startswith(AUTO_LOADED_PREFIXES) or low.startswith(IMPLICIT_SKILL_PREFIXES)):
+            head = emit_frontmatter(t["frontmatter"]) if isinstance(t.get("frontmatter"), dict) else None
+            if ees and loads_by_itself(path, lambda _p: head):   # any start place, nested start folders too
                 raise ConfigError(f"{MANIFEST}: pilot boundary — {item.get('id')} (.ees/) may not be generated to {path}, "
                                   "which a session loads or calls by itself")
             name = target_name(item, t)
@@ -1716,7 +1755,7 @@ def validate_outputs(manifest: dict, planned: list) -> None:
         ees = is_ees(item["source"]) or any(is_ees(p) for p in item.get("compose", []))
         if low.rsplit("/", 1)[-1] in AUTO_LOADED_FILES:
             raise ConfigError(f"{path}: the target resolves to a file tools load by itself ({real_rel})")
-        if ees and (low.startswith(AUTO_LOADED_PREFIXES) or low.startswith(IMPLICIT_SKILL_PREFIXES)):
+        if ees and loads_by_itself(real_rel, lambda _p: content):   # the planned text decides a pilot skill
             raise ConfigError(f"pilot boundary — {item.get('id')} (.ees/) would be written to {real_rel}, which a session "
                               "loads or calls by itself")
         try:
@@ -1741,12 +1780,23 @@ def validate_outputs(manifest: dict, planned: list) -> None:
                 raise ConfigError(f"{path}: model fields {have} differ from what tier '{tier}' gives ({want})")
 
 
+def check_budget_types(data: dict) -> None:
+    """Blind review after round 6, Ö2/D4: a budget limit is an integer — NaN, Infinity, text, null or true / false would
+    switch the comparison off or crash it."""
+    for spec in (data.get("instruction_budget") or {}).get("files", []):
+        for key in ("max_lines", "max_bytes", "warn_bytes"):
+            if key in spec and type(spec[key]) is not int:
+                raise ConfigError(f"{MANIFEST}: instruction_budget {spec.get('path')!r} {key} must be an integer, not "
+                                  f"{spec[key]!r}")
+
+
 def load_manifest() -> dict:
     try:
         data = json.loads(read_text(MANIFEST))
     except json.JSONDecodeError as e:
         raise ConfigError(f"{MANIFEST}: invalid JSON ({e})") from e
     validate_manifest(data)
+    check_budget_types(data)
     global SKILL_ROOTS, TIER_MAP
     SKILL_ROOTS = list(data.get("skill_roots") or [".antigravity/skills"])
     TIER_MAP = data.get("tier_map") or {}
