@@ -470,3 +470,14 @@ tabanıyla karşılaştırıldı.
 - L-1 (`SHP-{guid}` numara → RCS-001) ayrı FU; paket revizyonu gerekir.
 - Sevkiyat okumasının aralıklı Unavailable'ı (MOD-0177-FU01): 4 dk boşta bekleme sonrası ilk okuma 133 ms, Ok — "soğuk ilk çağrı" varsayımı
   doğrulanmadı; yeniden üretilemedi, izlemede.
+
+### MOD-0049-FU01 FIX-02 (Auth kataloğu, `e478ea496`, XMC-001 Ali 2026-11-20) · VERIFIED kod (2026-11-20)
+
+- Kapsam 3 dosya: `DataSeeder.cs` (6 anahtar `mdm.business-partners.read|export|create|update|deactivate|activate`, moduleOverride
+  `business-partner-master`), `permission-scope-baseline.csv` (6 satır, Tenant), yeni `BusinessPartnerPermissionCatalogTests` (anahtar kümesi,
+  modül, Tenant, silme anahtarı yok, Admin şablonu vermez). Rol şablonu / kiracıya otomatik atama yok; MDM / Platform / gateway / execution
+  farkı 0. Etiket gerekmedi (`Perm.Entity.BUSINESSPARTNERS` 7 dilde, fiiller `perm-label.js`'te var).
+- CT: `Diten.AuthService.Application.Tests` (ayrık LF worktree) 3083 / 3012 / 52 / 19; 52 kırmızı dört ortam sınıfında, `ea8554906`'da aynı
+  52 ad — yeni kırmızı 0. Sabotaj: `activate` satırı silindi → 3 kırmızı; `update` moduleOverride değişti → 1 kırmızı.
+- Canlı: `SeedPermissionsAsync` her açılışta eksik anahtarları ekler (`DataSeeder.cs:235-245`) → Auth yeniden başlatılınca 6 izin katalogda,
+  hiçbir role atanmadan. Ardından canlı AC-15 / AC-24.
