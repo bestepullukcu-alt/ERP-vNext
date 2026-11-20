@@ -12,6 +12,7 @@ Yolu bu bilgisayarın ayar dosyası `~/.config/ees/paths`'tedir (iki yol: kayıt
 kayda yazılmaz). Klasörde:
 - `ct.md` — kule kaydı (türleri aşağıda).
 - `lanes/<modül kodu, küçük harf>.md` (ör. `lanes/mod-0359.md`) — hat başına bir dosya: atama, dal adı, brif, girdiler.
+- `lanes/plan.md` — `/ees-plan` sohbetinin tek kaydı (takım değil).
 - `requests/YYYY-AA-GG-<kısa-ad>.md` — hattı belli olmayan istek başına bir dosya; girdileri `istek` türündedir.
 
 Özel yerde: `people.md` (her satır `G-02 · <ad>`; raporda ad buradan okunur, koduyla yazılır; dosya ya da kod yoksa
@@ -28,8 +29,8 @@ Girdinin tek biçimi: `yazar · tür · YYYY-AA-GG SS:DD · metin`; yazar rol ya
 - **Yeniden yazma:** kule yalnız kendi kaybolan `kule:` girdisini yeniden yazar, bugünün saati ve "yeniden yazıldı"
   notuyla; eski saatle asla. Başkasının kaybolan girdisi (sahibin belirlemesi, takımın `bitti`si) yeniden yazılmaz: Uyarı (1).
 - `ct.md` türleri: başlangıç (tarih, sessizlik süresi) · sohbet açılışı ("yeni kule sohbeti açıldı" ve kim: sahip, yedek
-  kişinin kodu ya da başka biri) · ayar · yedek belirleme · teyit (kulenin sorup yazdığı not) · MVP · hat durumu · karar ·
-  son rapor saati (kime gittiğiyle) · araç eşlemesi (doğrulanmamış seviye eşlemesi).
+  kişinin kodu ya da başka biri) · ayar · yedek belirleme · teyit (kulenin sorup yazdığı not) · MVP · belge · hat
+  durumu · karar · son rapor saati (kime gittiğiyle) · araç eşlemesi (doğrulanmamış seviye eşlemesi).
 - **Karar:** `kule: · karar · 2026-11-19 10:30 · K-03 · bekliyor · "<kişinin sözü>" · sahibin sözüyle` (yedek kişininse
   "yedek kişinin sözüyle (<kod>)"); yapılınca aynı K-nn ile `uygulandı`. K-nn sıradaki boş numaradır; kule yazmadan hemen
   önce kaydı yeniden okur. Girdide yalnız kişinin sözü durur, kulenin parantez içi açıklaması bile olmaz. Kulenin takip notu
@@ -37,7 +38,8 @@ Girdinin tek biçimi: `yazar · tür · YYYY-AA-GG SS:DD · metin`; yazar rol ya
   henüz yapamadığı açık istek ve sahibe yeniden sorduğu konu (ör. eski kararın koşulu oluştu) da `bekliyor` karardır,
   yalnız `ayar` notu değil: başka kule sohbeti onu bulmalı.
 - Hat kaydı türleri: atama · brif · cevap · durum · soru · istek · onay bekliyor · bitti · durdurma istendi · durduruldu ·
-  bekliyor · kapandı · teyit. `brif` yalnız hattı açan kişinin sözüyle yazılır. "Durduruldu" durduranın girdisidir; sahip sohbette
+  bekliyor · kapandı · teyit · sürüm (yeni belge sürümü notu). `brif` yalnız hattı açan kişinin sözüyle yazılır.
+  "Durduruldu" durduranın girdisidir; sahip sohbette
   aktarırsa kule aktaranı yazarak not düşer ("durduruldu (sahibin aktardığı)"). "Cevap": sahibin kule sohbetindeki cevabı,
   kule o hattın kaydına "sahibin sözüyle" aktarır. "Kapandı"yı kule yalnız sahibin (ya da kendi sohbetindeki geçerli yedeğin) kule sohbetindeki sözüyle yazar ya da
   takım kendisi yazar; takımın "kapandı"sını kule kişiye bir kez sorar (kapama kişinin kararıdır) ve cevabı o hattın
@@ -123,17 +125,22 @@ ayar ve kayıt yeri (adım 2). Rapor tek mesajdır.
   şablondaki Uyarı (4)'tür.
 
 ## Hat açılırken (kişi "hat açılsın" deyince)
-1. **Araştırma yapıldı mı?** Yeni modül ya da yeni kapsamda araştırmanın kısa cevabı yoksa önce yaptır: aynı modül ikinci
-   bir adla açılmasın. Küçük düzeltme araştırma istemez. Yardımcıyı kule başlatır: aracın kendi salt okunur arama
-   yardımcısı (Claude Code'da `Explore`), standart seviye, adımlar `.ees/skills/module-research/SKILL.md`'de. Yazma aracı
-   olan ajan asla başlatılmaz.
+1. **Araştırma yapıldı mı?** Yeni modül ya da yeni kapsamda araştırmanın kısa cevabı yoksa önce yaptır: aynı modül
+   ikinci bir adla açılmasın. Yardımcıyı kule başlatır: aracın kendi salt okunur arama yardımcısı (Claude Code'da
+   `Explore`), standart seviye, adımlar `.ees/skills/module-research/SKILL.md`'de. Yazma aracı olan ajan asla
+   başlatılmaz. Yeni modülde, yeni kapsamda ya da planda olan modüle ekte modül VE kapsam geçerli planda mı, süreç
+   asgariyi taşıyor mu söyle (eksik engel değil). Karşılığını gösteremezsen "bu kapsam planda görünmüyor" de; sahip
+   "küçük ek iş" ya da "plan dışı da olsa açılsın" der; kule sınıflandırmaz, beklerken açmaz. Hiçbir planda yoksa isteği
+   yaz, araştırma brifine "Blueprint'te / SAP'de / Oracle'da nasıl" satırını şart koy, "onaylı planda yok" de: plan
+   sahibine gider ya da sahibin sözüyle "plan dışı" karar olur; kule plana eklemez. Küçük düzeltme araştırma ve plan
+   istemez; süreç yoksa yalnız bunu söyle.
 2. **Atama ve yük.** Geliştiricinin etkin hatlarını ve bekleyen onaylarını tek satırda göster; kişi sözü bu satırı
-   görmeden verdiyse bir kez teyit iste. Açık hat sayısını söyle: kapanmamış her hat sayılır, iş türü
-   (modül işi, küçük düzeltme) fark etmez, durdurulmuş hat da. 12'ye ulaşıldıysa (T4) ya da modül başka hattaysa (T25)
-   kişi ısrar etse de hat açılmaz; kule çıkış yolu sunar (bir hattı kapatmak, atamayı değiştirmek), karar kişinin. Hemen
-   yapılamayan istek `bekliyor` karar olur; sonra uygulanmadan önce kule yük satırını yeniden gösterir, kişi yeniden
-   teyit eder. Kişi yük satırını ve eksikleri gördükten sonra "yine de aç" derse bu cümle atama teyidi de sayılır; kule
-   bunu söyler (12 ve aynı modül sınırı yine geçerlidir).
+   görmeden verdiyse bir kez teyit iste. Açık hat sayısını söyle: kapanmamış her hat sayılır, iş türü (modül işi, küçük
+   düzeltme) fark etmez, durdurulmuş hat da; `lanes/plan.md` sayılmaz (sahibin onayladığı istisna). 12'ye ulaşıldıysa
+   (T4) ya da modül başka hattaysa (T25) kişi ısrar etse de hat açılmaz; kule çıkış yolu sunar (bir hattı kapatmak,
+   atamayı değiştirmek), karar kişinin. Hemen yapılamayan istek `bekliyor` karar olur; sonra uygulanmadan önce kule yük
+   satırını yeniden gösterir, kişi yeniden teyit eder. Kişi yük satırını ve eksikleri gördükten sonra "yine de aç" derse
+   bu cümle atama teyidi de sayılır; kule bunu söyler (12 ve aynı modül sınırı yine geçerlidir).
 3. **Envanter satırı ve örnek görevler.** Satırı kule hazırlar: kimlik ve ad, süreç, araç, talimat dosyası ve sürümü, yetki
    sınıfı, sahip rolü, erişim, kim durdurur, örnek görevler, son değişiklik ve onaylayan, asıl ve yedek onaylayıcı (kodla);
    `inventory.md`'ye yazar. Örnek görevleri hattı kurmayan bir kişi yazar; kule yazmaz, eksiği söyler. Hazır değilse hattı
@@ -143,13 +150,30 @@ ayar ve kayıt yeri (adım 2). Rapor tek mesajdır.
    kule yalnız adı yazar), iş türüne göre brif ("kişiden gerekenler" ile başlar; risk kademesi; seviye ve efor önerisi;
    hattın ilk işi ve beklenen sonucu). MVP'si varsa hattı MVP listesine ekle.
 
+## Süreç ve plan
+Belgeler `execution/portfolio/inputs/<mvp>/` (MVP'siz süreç `inputs/no-mvp/`) klasöründedir; yalnız `/ees-plan` yazar,
+kule okur ve düzeltmez. Önce yalnız ilk satırı okur; sınıf Confidential, Restricted ya da yoksa ötesini okumaz,
+"okunabilir sürüm gerekiyor" der.
+- **Geçerlilik:** `lanes/plan.md`'deki girdi yol, sürüm ve kayıtlı değişikliğin kimliğini taşır; kule belgeyi o kayıtlı
+  değişiklikten (canlıda ana daldan) okur. Denemede girdiyi sahibe bir kez sorar, orada `teyit` yazar; sonra planda
+  `kule: · MVP · <zaman> · MVP-1 sürüm 2 · MOD-0288, MOD-0359 · inputs/mvp-1/plan.md` (sırayla), süreç ya da ekte `belge` girdisi
+  (yol, sürüm). Asgarideki (`/ees-plan`) eksik bekleyen iştir.
+- **Kimlik geçişi:** plan başına bir kez araştırma yardımcısı yalnız MOD kimliği olmayan ya da adı Blueprint'tekiyle
+  tutmayan satırlarda `verify_module_id.py --discover` koşar; Blueprint'te olmayan "aday" kalır; iki satır aynı modüle
+  düşerse sahibe tek soru.
+- **Yeni sürüm:** belgeyi yalnız yazan taraf değiştirir; takımın değişiklik isteği sahibe sorudur. Kule, belgeyi
+  künyedeki `plan_row` ya da `business_process` alanında anan her takımın kaydına `sürüm` yazar: "sürüm N geldi;
+  paketiniz kendiliğinden değişmez, elinizdeki parçayı eski sürümle bitirin". Ek, takımın cevabı ve sahibin bulgusu
+  düşmez; farklar (adım kimliği eşleşmesi dahil) sahibe tek sorudur. Sahibin bulgusu hemen K-nn karardır, takım kaydı
+  numarayı anar. Diğer birime ya da yöneticiye notu bir kişi gönderir; kule taslağını yazar ya da hatırlatır.
+
 ## Kullandığın adlar
 | Ne | Claude Code | Komutu olmayan araç |
 |---|---|---|
 | Kule | `/ees-ct` | `.ees/skills/ct/SKILL.md` |
 | Hat | `/ees-lane` (henüz kurulmadı) | henüz kurulmadı |
 | Modül araştırması | `Explore` yardımcısında `/ees-module-research` adımları | `.ees/skills/module-research/SKILL.md`, ayrı salt okunur oturumda |
-| Planlama | henüz kurulmadı | henüz kurulmadı |
+| Planlama | `/ees-plan` | `.ees/skills/plan/SKILL.md` |
 | Bekleyen iş kutusu | her iş için ayrı gömülü pencere (görsel araç `show_widget`; önce aracın kılavuzu okunur); buton `sendPrompt` ile sahibin mesajını gönderir; kutu çizgi resmiyle metin olarak yazılmaz | düz metin, işler arasında çizgi, cevap metinleri |
 
 Pilotun ajan ve komutları `ees-` öneklidir; öneksiz eski ajanlar başlatılmaz.

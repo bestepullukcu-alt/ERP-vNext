@@ -8,19 +8,36 @@ düzenlenmez. Dosya, klasör ve kimlik adları İngilizce, metinler Türkçedir.
 | Yol | Ne | Durum |
 |---|---|---|
 | `cards/core.md` | Herkesin okuduğu ortak kart | taşındı; içeriği henüz gözden geçirilmedi |
-| `cards/ct.md` | Kule kartı | yazıldı, 19 Kasım'da denendi, iki araçla incelendi |
-| `skills/ct/SKILL.md` | Kule komutu: sohbet açılınca yapılanlar | yazıldı, 19 Kasım'da denendi, iki araçla incelendi |
+| `cards/ct.md` | Kule kartı | yazıldı, 19 Kasım'da denendi, iki araçla incelendi; T5 başlık 2'de değişti (henüz incelenmedi) |
+| `skills/ct/SKILL.md` | Kule komutu: sohbet açılınca yapılanlar | yazıldı, 19 Kasım'da denendi, iki araçla incelendi; "Süreç ve plan" eki başlık 2'de yazıldı (henüz denenmedi, incelenmedi) |
+| `skills/plan/SKILL.md` | Planlama komutu: "AT · Süreç ve plan" sohbeti (`/ees-plan`) | başlık 2'de yazıldı; henüz denenmedi, incelenmedi |
 | `skills/module-research/SKILL.md` | Modül araştırma talimatı | taşındı; henüz gözden geçirilmedi |
-| `templates/ct-summary.md` | Kulenin sahibe raporu | yazıldı, 19 Kasım'da denendi, iki araçla incelendi |
+| `templates/ct-summary.md` | Kulenin sahibe raporu | yazıldı, 19 Kasım'da denendi, iki araçla incelendi; MVP satırı ve süreç–plan kutuları başlık 2'de eklendi (henüz incelenmedi) |
 | `templates/owner-question.md` | Sahibe soru biçimi | kulenin kullandığı kadarı denendi, incelendi; hatlarınki hat başlığında |
 | `standards/model-tiers.md` | Model seviyeleri çizelgesi | taşındı; henüz gözden geçirilmedi |
-| `adapters.json` | Dağıtım listesi (kopyalama aracı okur) | 9 kayıt: eski düzen 7, kule 2 (komut, modül araştırması); 15 kopya |
+| `adapters.json` | Dağıtım listesi (kopyalama aracı okur) | 10 kayıt: eski düzen 7, kule 2 (komut, modül araştırması), planlama 1; 16 kopya |
 
 Taşınan dosyaların içinde eski yollara ve eski kural numaralarına göndermeler durur; her dosya kendi başlığında gözden
 geçirilirken düzeltilir.
 
 Her başlık bitince bu dosyaya o başlığın bir sayfalık bölümü eklenir: hangi dosyalar o başlığa ait, her biri ne işe yarar ve
 kim okur, bir şeyi düzeltirken hangi dosya değişir, hangi komut çalışır ve nasıl denenir, hangi kararlara dayanır.
+
+## Ne nerede durur (süreç ve plan)
+
+Diğer birimden (DOM CT) gelen her belge ve bizim eklerimiz tek klasördedir: `execution/portfolio/inputs/`, MVP başına
+bir alt klasör (ör. `mvp-1/`). `execution/portfolio/` altındaki eski dosyalar taşınmaz. Her bilginin tek yeri vardır.
+
+| Ne | Nerede | Kim yazar | Kim okur |
+|---|---|---|---|
+| MVP planı | `execution/portfolio/inputs/<mvp>/plan.md` | "AT · Süreç ve plan" (`/ees-plan`), sahibin "geçerli"siyle | kule, takımlar |
+| Plan eki | `…/<mvp>/plan-supplement-<n>.md` | aynı | kule, takımlar |
+| İş süreci | `…/<mvp>/process-<ad>.md`; MVP'siz süreç `execution/portfolio/inputs/no-mvp/` | aynı | kule, takımlar |
+| Süreç eki | `…/<mvp>/process-<ad>-supplement-<n>.md` | aynı | kule, takımlar |
+| Modül paketi | alanın `module-packs/` klasörü; künye belgeyi ad, sürüm ve adımla anar, metni kopyalamaz | takım | kule, takım |
+| Planlama sohbetinin kaydı (geçerlilik girdisi: yol, sürüm, kayıtlı değişiklik) | kayıt klasöründe `lanes/plan.md` (depo dışı) | `/ees-plan`; kule `teyit` | kule |
+| MVP listesi, geçerli belge, sahibin bulgusu (karar numarasıyla) | kule kaydı `ct.md` (depo dışı) | kule | kule |
+| Takımın cevabı; yeni sürüm notu | takımın kaydı `lanes/<modül>.md` (depo dışı) | takım; not kule | takım, kule |
 
 ## Kule (başlık 1)
 

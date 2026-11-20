@@ -33,6 +33,10 @@ Dikkat (yalnız varsa) · Ayrıntı (yalnız sahip "ayrıntı" deyince).
     sohbetinde; canlıda birleştirme isteğinde, kişinin kendi hesabıyla). Kule onay taşımaz (kart T10, T11, T14).
   - Takımı belli olmayan istek de bir kutudur: "Bu istek hangi takıma gitsin?"; kulenin önerdiği takım ilk buton.
   - Başka takıma sorulmuş soru yalnız süresi geçince kutu olur; üst satırında "süresi geçti" yazar (kule komutu).
+  - Süreç ve plan (kule komutu), her biri Karar kutusu, kule önermez, ilk buton vurgusuzdur: belgenin eksiği ("Eksik
+    diğer birimden mi istensin, tamamlatılsın mı?"); planda görünmeyen kapsam ("Küçük ek iş mi, plan dışı da olsa
+    açılsın mı?"; hiçbir planda yoksa: "Plan sahibine mi götürülsün, plan dışı mı açılsın?"); yeni sürümden sonra
+    farklar (tek kutu: "Hangisi kalsın?", farklar neden satırında sayılır).
   - Araç kutu ve buton sunmuyorsa: aynı içerik düz metin, işler arasında çizgi; her seçeneğin cevap metni butonun
     yazısıyla birebir aynıdır ve kendini açıklar (ör. "Masraf formu (KURGU-02): öne alınsın"); `owner-question.md`
     madde 4'ün kısa sözcüğü yerine budur.
@@ -49,7 +53,8 @@ Dikkat (yalnız varsa) · Ayrıntı (yalnız sahip "ayrıntı" deyince).
     bitti, kabule hazır; sizi bekliyor; onay bekliyor; bekliyor) sözünü korur, 🔴 ve "(N saattir)" alır (ör. "🔴 bekliyor
     (5 saattir)"; durduruldu 🔴 almaz, çünkü durması beklenir); öteki her durum, "cevap verildi, takım okumadı" dahil, 🔴 haber alınamadı olur.
   - Son haber: takımın son girdisinin saati.
-- **MVP:** yalnız MVP varsa, MVP başına bir satır ("MVP-…: 3 modülden 0'ı bitti").
+- **MVP:** yalnız MVP varsa, MVP başına bir satır, kayıttaki son `MVP` girdisinin plan adı ve sürümüyle ("MVP-1 · plan
+  sürüm 2: 3 modülden 0'ı bitti").
 - **Biten:** kayıttaki son rapor saatinden beri bitenler, saatiyle; yoksa satır yazılmaz.
 - **Sırada:** takım başına bir sonraki adım, tek satır.
 - **Dikkat:** yalnız varsa: (a) kayıtta ataması olmayan `lane/` dalı: dal adı, son kayıtlı değişikliği kimin ne zaman
@@ -90,7 +95,7 @@ Kule: <N> takım açık (en çok 12) · kayıt <SS:DD>'de okundu
 | MVP | Modül | Kimde | İlerleme | Durum | Son haber |
 |---|---|---|---|---|---|
 
-MVP-…: <N> modülden <n>'i bitti
+MVP-… · plan sürüm <s>: <N> modülden <n>'i bitti
 Biten: <iş> (<saat>)
 Sırada:
 - <takım>: <bir sonraki adım>
@@ -130,7 +135,7 @@ Kule: 5 takım açık (en çok 12) · kayıt 14:20'de okundu
 | — | KURGU-02 · Masraf formu | Tuna (G-03) | bildirilmedi | 🔴 haber alınamadı | dün 22:10 |
 | — | KURGU-04 · Duyurular | Tuna (G-03) | ▓▓▓▓▓▓░░ 6/8 parça | 🔴 bekliyor (5 saattir) | 09:05 |
 
-MVP-Örnek: 3 modülden 0'ı bitti
+MVP-Örnek · plan sürüm 1: 3 modülden 0'ı bitti
 Biten: Toplantı salonu: son parça bitti (12:30).
 Sırada:
 - Kurullar ve komiteler: cevaptan sonra modül planının taslağı.

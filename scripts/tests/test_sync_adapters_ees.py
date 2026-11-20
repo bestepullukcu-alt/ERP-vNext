@@ -26,6 +26,7 @@ OLD_ITEMS = {"agents-core", "l10n-agent", "security-agent", "module-pack-author"
 EES_SKILLS = {   # id -> (source, compose, the one target)
     "ees-ct": (".ees/skills/ct/SKILL.md", [".ees/cards/core.md", ".ees/cards/ct.md"], ".claude/skills/ees-ct/SKILL.md"),
     "ees-module-research": (".ees/skills/module-research/SKILL.md", [], ".claude/skills/ees-module-research/SKILL.md"),
+    "ees-plan": (".ees/skills/plan/SKILL.md", [".ees/cards/core.md"], ".claude/skills/ees-plan/SKILL.md"),
 }
 
 

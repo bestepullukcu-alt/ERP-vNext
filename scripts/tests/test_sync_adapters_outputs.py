@@ -1271,11 +1271,11 @@ class CommandLine(unittest.TestCase):
         with open(self.root / "CLAUDE.md", "a", encoding="utf-8") as f:
             f.write(imports)
         code, out = self.cli("--check")
-        self.assertEqual((code, out.strip().splitlines()[-1]), (0, "OK 15 adapter(s) match their sources"), out)
+        self.assertEqual((code, out.strip().splitlines()[-1]), (0, "OK 16 adapter(s) match their sources"), out)
 
     def test_the_copy_passes_the_command_line_check(self):
         code, out = self.cli("--check")
-        self.assertEqual((code, out.strip().splitlines()[-1]), (0, "OK 15 adapter(s) match their sources"), out)
+        self.assertEqual((code, out.strip().splitlines()[-1]), (0, "OK 16 adapter(s) match their sources"), out)
 
     def test_a_direct_ees_target_in_an_auto_loaded_place_is_refused(self):
         p = self.root / ".ees" / "adapters.json"
