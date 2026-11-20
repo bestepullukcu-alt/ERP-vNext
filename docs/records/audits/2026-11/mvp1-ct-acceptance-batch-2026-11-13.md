@@ -386,3 +386,27 @@ tabanıyla karşılaştırıldı.
   `lotNumber` AMX-2604 / G1-20261020; `namesAvailable` true.
 - Sonuç: canlı PRODUCT-MASTER `getSku` `name` gönderiyor — paketin :538 belirsizliği kapandı. AC-15 kanıt maddesinin canlı kısmı tamam.
 - Açık kalan: mobil bilinmeyen üye toleransı teyidi mobil yayın öncesi (karar kaydı :107-108).
+
+### MOD-0177-FU01 DL-2 canlı tur (CT, 2026-11-20) · kısmi
+
+- SupplyChain (5066) filoda yeniden başlatıldı (sahip onayı, 2026-11-20). Sahip onayıyla test vakası açıldı: **RC-2026-0002** (Draft,
+  sınıf 3, Toptan, kök lot AMX-2604, ileri iz; gerekçe "CT-TEST — … gerçek geri çağırma değildir", referans CT-TEST).
+- İz: tek sevkiyat (`1bf316a3-…`, Delivered, `shipToReference` CT-TUR-MUSTERI-01, `customer.state` NoCrm). Dev verisinde CRM `customerRef`
+  taşıyan sevkiyat yok.
+- Müşteriler ve sevkiyatlar sekmesi 375 px'te en / tr / ar ölçüldü: yatay kaydırma yok (scrollWidth 375); ar `dir=rtl`; CRM'siz satır üç dilde
+  doğru rozetle ("No CRM identity" / "CRM kimliği yok" / "بلا هوية CRM"); tarih biçimleri dile göre.
+- Açık: CRM adlı satırın (ad + kod) ekranı — CRM hesabına bağlı (`customerRef` = CRM `Account.Id`) bir sevkiyat ve o lotun mal çıkışı
+  gerekiyor; D-4 (`crm.account.lookup-validation` rol eşlemesi) Ali'de.
+
+### MOD-0178-FU01 DL-3 — §4.3 / Q-11 Reference Data ölçümü ve eski serbest metin ülke (CT, 2026-11-20)
+
+- Q-11 ölçümü: ülke listesi Web `GET /Warehouse/OutboundShipments/countries` → Platform consumable-sets (`country`), 15 değer. en / tr / ar /
+  ru / zh / fr / es isteklerinin hepsinde adlar **Türkçe** ("Almanya", "Türkiye"): dev `country` kümesinde `label_<dil>` öznitelikleri yok,
+  `ReferenceValueDto.TextFor` kümenin tek etiketine düşüyor. Kod paketle uyumlu; paketin Q-11 önerisi ("7 dilde ad yoksa en'e düşülür")
+  karşılanmıyor — veri eksiği. Açık: `country` (ve `city`, `district`) kümelerine 7 dilli etiket yüklenmesi ya da Q-11 kararının "kümenin
+  etiketi" olarak yazılması (sahip kararı).
+- Eski serbest metin ülke (AC-26, F-11): FU01 öncesi GMG-OUT-000001 / 000003 (`country` "TR", `countryName` null). GMG-OUT-000003 Edit'inde
+  ülke seçicisi "TR (kayıtlı değer)" önceden seçili ek seçenek olarak geliyor; sevke hazır olduğu için form "artık değiştirilemez" uyarısını
+  gösteriyor. Davranış pakete uygun.
+- Sonuç: AC-31 (a–c) kapalı (2026-11-19); §4.3 / Q-11 ölçüldü (veri eksiği açık); eski ülke davranışı doğru. DL-3 VERIFIED için kalan tek
+  nokta Q-11 sahip kararı.
