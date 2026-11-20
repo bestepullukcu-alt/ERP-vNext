@@ -62,7 +62,7 @@ Dikkat (yalnız varsa) · Ayrıntı (yalnız sahip "ayrıntı" deyince).
   sürüm 2: 3 modülden 0'ı bitti").
 - **Biten:** kayıttaki son rapor saatinden beri bitenler, saatiyle; yoksa satır yazılmaz.
 - **Sırada:** takım başına bir sonraki adım, tek satır.
-- **Dikkat:** yalnız varsa: (a) kayıtta ataması olmayan `lane/` dalı: dal adı, son kayıtlı değişikliği kimin ne zaman
+- **Dikkat:** yalnız varsa: (a) kayıtta `dal` girdisi olmayan `lane/` dalı: dal adı, son kayıtlı değişikliği kimin ne zaman
   yaptığı, "kendisine sorulmalı"; (b) devir: sohbet uzadı, devir önerisi; ya da yedek kişi kendi kule sohbetini açtı (kodu, saati); (c) bakım denetiminin zamanı geldi (son denetimin
   tarihi) — denetim henüz kurulmadı, sonraki başlıkta kurulacak; (d) kulenin çalıştığı kopya ana dalın gerisinde: kule
   eski kural dosyalarıyla çalışıyor olabilir (kaç kayıtlı değişiklik geride olduğu bir kez).
@@ -73,7 +73,7 @@ Dikkat (yalnız varsa) · Ayrıntı (yalnız sahip "ayrıntı" deyince).
 - **Eski bilgi:** bu turda okunmayan bilgiye, geçtiği her yerde aynı biçimde "eski bilgi, <saat>" yazılır.
 - **Dil ve ad:** sade Türkçe; kısaltma ilk geçtiği yerde açılır; aşağıdaki sözlük kullanılır. Teknik ad (dal adı, kayıtlı
   değişikliğin kimliği, dosya yolu) yalnız "Ayrıntı"da ya da sahibin yazması ya da iletmesi gerektiğinde görünür (ör.
-  Dikkat'teki atamasız dalın adı). "Kayıt" yalnız ortak kayıt içindir; commit için "kayıtlı değişiklik" yazılır. Ad
+  Dikkat'teki kayıtsız dalın adı). "Kayıt" yalnız ortak kayıt içindir; commit için "kayıtlı değişiklik" yazılır. Ad
   yalnız sohbetteki raporda görünür; kayda, depoya ve paylaşılan sayfaya yazılmaz.
 
 ## Sözlük
