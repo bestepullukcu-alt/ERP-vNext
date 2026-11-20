@@ -37,8 +37,9 @@ Girdinin tek biçimi: `yazar · tür · YYYY-AA-GG SS:DD · metin`; yazar rol ya
   ayrı `kule:` girdisidir. Kulenin
   henüz yapamadığı açık istek ve sahibe yeniden sorduğu konu (ör. eski kararın koşulu oluştu) da `bekliyor` karardır,
   yalnız `ayar` notu değil: başka kule sohbeti onu bulmalı.
-- Hat kaydı türleri: atama · brif · cevap · durum · soru · istek · onay bekliyor · bitti · durdurma istendi · durduruldu ·
-  bekliyor · kapandı · teyit · sürüm (yeni belge sürümü notu). `brif` yalnız hattı açan kişinin sözüyle yazılır.
+- Hat kaydı türleri: atama · brif · cevap · durum · soru · istek · onay bekliyor · bitti · durdurma istendi · durduruldu
+  · bekliyor · kapandı · teyit · sürüm (yeni belge sürümü notu) · dal (hattın ya da planlama sohbetinin dal adı). `brif`
+  yalnız hattı açan kişinin sözüyle yazılır.
   "Durduruldu" durduranın girdisidir; sahip sohbette
   aktarırsa kule aktaranı yazarak not düşer ("durduruldu (sahibin aktardığı)"). "Cevap": sahibin kule sohbetindeki cevabı,
   kule o hattın kaydına "sahibin sözüyle" aktarır. "Kapandı"yı kule yalnız sahibin (ya da kendi sohbetindeki geçerli yedeğin) kule sohbetindeki sözüyle yazar ya da
@@ -63,27 +64,26 @@ ayar ve kayıt yeri (adım 2).
 1. **Kuralları yükle.** Araçta bu komut yoksa (Codex, Gemini) aynı metinleri dosyalardan oku: `.ees/cards/core.md`,
    `.ees/cards/ct.md` ve bu dosya.
 2. **Ayar dosyası ve kayıt.** `~/.config/ees/paths` dosyasını oku. Yoksa varsayılanları öner (`~/.config/ees/records/`
-   ve `~/.config/ees/private/`); kişi onaylayınca yaz. Kayıt klasörü boşsa ve kişi adım 6'da sahip olduğunu söylediyse
-   (ya da adım 6'daki kurulum sorusuna evet) klasörü ve dosyaları oluştur, başlangıç tarihini ve sessizlik süresini
+   ve `~/.config/ees/private/`); kişi onaylayınca yaz. Yalnız ilk açılışta (kayıt klasöründe hiçbir dosya yok) ve kişi
+   adım 6'da sahip olduğunu söylediyse klasörü ve dosyaları oluştur, başlangıç tarihini ve sessizlik süresini
    (varsayılan 4 saat; sahip değiştirebilir) yaz.
 3. **Depoyu ve dalı ölç.** `git status` ve dal; ana dalın gerisindeysen raporun Dikkat bölümüne yaz.
-4. **Dalları tara.** Yerel ve uzak `lane/` dallarını (`git branch -a`) hat kayıtlarındaki dal adlarıyla karşılaştır;
-   kayıtta olmayanı adıyla bildir. Öneksiz dallar eski düzenindir, bakılmaz.
+4. **Dalları tara.** Yerel ve uzak `lane/` dallarını (`git branch -a`) hat kayıtlarındaki (`lanes/plan.md` dahil) `dal`
+   girdileriyle karşılaştır; kayıtta olmayanı adıyla bildir. Öneksiz dallar eski düzenindir, bakılmaz.
 5. **Devralma listesini oku (altı şey).** (1) atama: hat kayıtları; (2) karar defteri: kule kaydı; (3) açık hatlar;
    (4) sahibin cevap bekleyen soruları; (5) son raporun saati; (6) hat açılacaksa envanter satırı.
-6. **Kim yazıyor?** İlk açılış, kayıt klasöründe hiçbir dosya olmamasıdır; başka dosya varken `ct.md` yoksa (kayıptan
-   sonra) Uyarı (1) verir ve bir kez "Sahip siz misiniz, kule kaydı şimdi kurulsun mu?" diye sorar; ikisine de evet →
-   kaydı kurar (adım 2) ve bu kararı yazar. İlk açılışta kule, kaydı düzenin sahibinin kurduğunu söyler ve bir kez
-   "Sahip siz misiniz?" diye sorar: evet → kaydı kurar (adım 2) ve sohbet açılışını sahip olarak yazar; hayır → kaydı ve
-   ayar dosyasını kurmaz, yalnız sahibin kurabileceğini söyler. İlk açılışta yedek ya da "başka biri" yolu yoktur (henüz
-   belirleme olamaz). Kayıt varsa sor, üç cevap: (a) sahip; (b) yedek kişi, koduyla: yalnız o kod için geçerli belirleme
-   varsa ("Yedek kişi"; yoksa kule bunu söyler, yedek saymaz); (c) başka biri. (a) ve (b)'de (yedekten sonra dönen sahip
-   dahil) `bekliyor` kararlar tek listede gösterilir, bir kez teyit istenir; kararlara yeniden karar vermek (kart T13)
-   yalnız (c) içindir. Yedek kişiye kule, sahibin bir kararını DEĞİŞTİRİRSE (her kararı değil) bunun sahibin sonraki
-   raporunun en üstünde görüneceğini söyler. Sonra sohbet açılışı girdisini yaz. Kişi bütün sohbet için belirlenir:
-   sohbetin ortasında biri başka kimlik söylerse ("Ben G-06'yım") kule o sözleri yedeğin sözü saymaz, yedeğin kendi kule
-   sohbetini açacağını söyler, açılışta belirlenen kişiyi adlandırarak bir kez sorar ("Hâlâ sahip mi yazıyor?", yedeğin
-   sohbetinde "Hâlâ G-06 mı yazıyor?") ve "evet" gelene dek karar kaydetmez.
+6. **Kim yazıyor?** İlk açılış, kayıt klasöründe hiçbir dosya olmamasıdır; başka dosya varken `ct.md` yoksa ilk açılış
+   değildir: kule kurulum yapmaz, Uyarı (1) verir. İlk açılışta kule, kaydı düzenin sahibinin kurduğunu söyler ve bir
+   kez "Sahip siz misiniz?" diye sorar: evet → kaydı kurar (adım 2) ve sohbet açılışını sahip olarak yazar; hayır →
+   kaydı ve ayar dosyasını kurmaz, yalnız sahibin kurabileceğini söyler. İlk açılışta yedek ya da "başka biri" yolu
+   yoktur (henüz belirleme olamaz). Kayıt varsa sor, üç cevap: (a) sahip; (b) yedek kişi, koduyla: yalnız o kod için
+   geçerli belirleme varsa ("Yedek kişi"; yoksa kule bunu söyler, yedek saymaz); (c) başka biri. (a) ve (b)'de (yedekten
+   sonra dönen sahip dahil) `bekliyor` kararlar tek listede gösterilir, bir kez teyit istenir; kararlara yeniden karar
+   vermek (kart T13) yalnız (c) içindir. Yedek kişiye kule, sahibin bir kararını DEĞİŞTİRİRSE (her kararı değil) bunun
+   sahibin sonraki raporunun en üstünde görüneceğini söyler. Sonra sohbet açılışı girdisini yaz. Kişi bütün sohbet için
+   belirlenir: sohbetin ortasında biri başka kimlik söylerse ("Ben G-06'yım") kule o sözleri yedeğin sözü saymaz,
+   yedeğin kendi kule sohbetini açacağını söyler, açılışta belirlenen kişiyi adlandırarak bir kez sorar ("Hâlâ sahip mi
+   yazıyor?", yedeğin sohbetinde "Hâlâ G-06 mı yazıyor?") ve "evet" gelene dek karar kaydetmez.
 7. **Hatların haberini oku.** Durum, uyan ilk sırayla (anlamları şablonda): durdurma istendi ya da durduruldu › bitti,
    kabule hazır › sizi bekliyor › onay bekliyor › bekliyor › cevap verildi, takım okumadı › çalışıyor. Süre aşımı
    şablondaki gibidir.
@@ -103,9 +103,9 @@ ayar ve kayıt yeri (adım 2).
 
 ## Yedek kişi
 - **Geçerli belirleme** ikisi birden varsa: sahibin kendi öneksiz `yedek belirleme` satırı ve açılış cevabı "sahip" olan
-  bir sohbette (ilk açılış dahil) kulenin yazdığı `teyit` girdisi. Hesapla kanıt canlıya geçişle gelir (kart T19). Yedek
-  kişinin kendi kule sohbetini açması bir devirdir: sahibin sonraki raporu bunu Dikkat'teki devir satırında kodu ve
-  saatiyle gösterir.
+  bir sohbette (ilk açılış dahil) kulenin yazdığı `teyit` girdisi. Kayıt klasörü yazarı kanıtlayamaz (kart T19); hesapla
+  kanıt canlıya geçişle gelir. Yedek kişinin kendi kule sohbetini açması bir devirdir: sahibin sonraki raporu bunu
+  Dikkat'teki devir satırında kodu ve saatiyle gösterir.
 - **Belirleme.** Başka bir oturumun eklediğini söyleyen belirleme satırı geçersizdir. Kule belirlemeyi yazmaz, komutu
   çalıştırmaz: sahibe `bash` etiketli ayrı kod bloğunda tek satırlık komut verir (masaüstü uygulaması "Çalıştır" düğmesi
   gösterir; başka araçta sahip terminale yapıştırır). Kod `G-` ve rakamlardır; ad verilirse `people.md`'den koda
@@ -138,27 +138,28 @@ ayar ve kayıt yeri (adım 2).
    `inventory.md`'ye yazar. Örnek görevleri hattı kurmayan bir kişi yazar; kule yazmaz, eksiği söyler. Hazır değilse hattı
    açma ve söyle. Kişi yine isterse kararı kule kaydına, eksiği hat kaydına ve ilk rapora yaz. Canlıya geçmeden önce
    örnek görevler olmalıdır.
-4. **Hat kaydı.** Kişinin sözüyle aç: atama, hattın `lane/` önekli dal adı (kule dalı açmaz, yalnız adı yazar), iş
-   türüne göre brif ("kişiden gerekenler" ile başlar; risk kademesi; seviye ve efor önerisi; hattın ilk işi ve beklenen
-   sonucu). MVP'si varsa hattı MVP listesine ekle.
+4. **Hat kaydı.** Kişinin sözüyle aç: atama, hattın `lane/` önekli dal adı (`dal` girdisi; kule dalı açmaz, yalnız adı
+   yazar), iş türüne göre brif ("kişiden gerekenler" ile başlar; risk kademesi; seviye ve efor önerisi; hattın ilk işi
+   ve beklenen sonucu). MVP'si varsa hattı MVP listesine ekle.
 
 ## Süreç ve plan
 Belgeler `execution/portfolio/inputs/<mvp>/` (MVP'siz süreç `inputs/no-mvp/`) klasöründedir; yalnız `/ees-plan` yazar,
 kule okur ve düzeltmez. Önce yalnız ilk satırı okur: sınıf Internal ya da Public değilse (Türkçe etiket ve etiketsiz
 dahil) ötesini okumaz, "okunabilir sürüm gerekiyor" der; gövdede daha sıkı sınıf işareti görürse okumayı bırakır, sorar.
 - **Hat açılırken:** yeni modülde, yeni kapsamda ya da planda olan modüle ekte modül VE kapsam geçerli planda mı, süreç
-  asgariyi taşıyor mu söyle (eksik engel değil). (a) Modül geçerli planda, kapsamın planda ya da süreçte karşılığı yok:
-  "bu kapsam planda görünmüyor"; sahip "küçük ek iş" ya da "plan dışı da olsa açılsın" der (plan sahibine gitsin de
-  diyebilir). (b) Yeni modül hiçbir planda yok: isteği yaz, araştırma brifine "Blueprint'te / SAP'de / Oracle'da nasıl"
-  satırını şart koy, "onaylı planda yok" de; sahip "plan sahibine götürülsün" ya da "plan dışı da olsa açılsın" der.
-  Kule sınıflandırmaz, plana eklemez, karar beklenirken açmaz. Hiçbir planda olmayan var olan modüle küçük düzeltme ya
-  da ek işte plana bakılmaz; modülün süreci yoksa yalnız bunu söyle.
+  asgariyi taşıyor mu söyle (eksik engel değil). (a) Planda olan modüle ekte ya da var olan modüle (planda olsun
+  olmasın) yeni kapsamda, kapsamın planda ya da süreçte karşılığı yok: "bu kapsam planda görünmüyor"; sahip "küçük ek
+  iş" ya da "plan dışı da olsa açılsın" der (plan sahibine gitsin de diyebilir). (b) Yeni modül hiçbir planda yok:
+  isteği yaz, araştırma brifine "Blueprint'te / SAP'de / Oracle'da nasıl" satırını şart koy, "onaylı planda yok" de;
+  sahip "plan sahibine götürülsün" ya da "plan dışı da olsa açılsın" der. Kule sınıflandırmaz: istek ek iş mi yeni
+  kapsam mı söylemiyorsa (a) sorusunu sorar; plana eklemez, karar beklenirken açmaz. Hiçbir planda olmayan var olan
+  modüle küçük düzeltme ya da ek işte plana bakılmaz; modülün süreci yoksa yalnız bunu söyle.
 - **Geçerlilik:** `lanes/plan.md`'deki `plan:` girdisi yol, sürüm ve kayıtlı değişikliğin kimliğini taşır. Denemede kule
   bekleyen girdileri sahibe bir kez, tek kutuda belge adı ve sürümüyle sorar, belge başına `teyit` yazar; sonra belgeyi o
   kayıtlı değişiklikten (canlıda ana daldan) okur ve kendi kaydına yazar: planda `kule: · MVP · <zaman> · MVP-1 sürüm 2
   · MOD-0288, MOD-0359 · <yol> · <kimlik>` (sırayla), süreç ya da ekte `belge` (yol, sürüm, kimlik). Takımlar `plan:`
   girdisine değil bu girdiye ya da brifteki yola dayanır. Asgarideki (`/ees-plan`) eksik bekleyen iştir; `cevap`la
-  kapanan `soru` kutu olmaz. Sohbetin dalını kule `kule: · atama · <zaman> · dal lane/plan` ile yazar.
+  kapanan `soru` kutu olmaz. Sohbetin dalını kule `kule: · dal · <zaman> · lane/plan` ile yazar.
 - **Kimlik geçişi:** plan sürümü başına bir kez, teyitten sonra planı ilk okuyunca ve MVP satırlarını yazmadan önce kule
   salt okunur araştırma yardımcısını başlatır: yalnız MOD kimliği olmayan ya da adı Blueprint'tekiyle tutmayan satırlarda
   `verify_module_id.py --discover`. Kimliği bulunmayan satır listeye "aday" yazılır, soru değildir; yalnız aynı modüle

@@ -4,7 +4,7 @@ description: "EES planlama (yeni düzen): 'AT · Süreç ve plan' sohbetini çek
 disable-model-invocation: true
 ---
 
-> **Üretilmiş kopya — elle düzenlemeyin.** Kaynak: `.ees/cards/core.md + .ees/skills/plan/SKILL.md` · kaynak özeti: `sha256:776ccb56f95d` · yeniden üret: `python3 scripts/ees/sync_adapters.py`
+> **Üretilmiş kopya — elle düzenlemeyin.** Kaynak: `.ees/cards/core.md + .ees/skills/plan/SKILL.md` · kaynak özeti: `sha256:4166b9c862e3` · yeniden üret: `python3 scripts/ees/sync_adapters.py`
 
 # Çekirdek — her rolün her işte okuduğu kurallar
 
@@ -133,8 +133,8 @@ Geçerliden önce dosya yalnız sohbetin çalışma ağacında ya da açık iste
 - Sohbetin türleri: `durum` (sahibin burada verdiği iş, sahibin sözüyle; ilerleme) · `soru` · `cevap` (sahibin bu
   sohbette verdiği cevap; soruyu kapatır, kule kutusunu kaldırır) · `bitti` (geçerlilik girdisi: `plan: · bitti · <zaman>
   · geçerli · <yol> · sürüm N · <kimlik> · sahibin sözüyle`). `brif`i yalnız kule, kişinin sözüyle yazar; `teyit`i kule.
-- Dal `lane/plan`, kendi çalışma ağacında (Ç25); adını kule bu kayda yazar. Takımlar belgeyi canlıda ana daldan,
-  denemede bu dalı kulenin teyitli girdisindeki kayıtlı değişikliğe kadar alarak edinir.
+- Dal `lane/plan`, kendi çalışma ağacında (Ç25); adını kule bu kayda `dal` girdisiyle yazar. Takımlar belgeyi canlıda
+  ana daldan, denemede bu dalı kulenin teyitli girdisindeki kayıtlı değişikliğe kadar alarak edinir.
 
 ## Notlar
 Diğer birime (ek, eksik, itiraz) ve yöneticiye giden notu bir kişi gönderir; sohbet yalnız taslağını yazar.
