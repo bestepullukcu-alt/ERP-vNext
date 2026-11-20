@@ -450,3 +450,23 @@ tabanıyla karşılaştırıldı.
 - 0186: C yolu sahip kararı (`mod-0186-correlation-c-path-owner-decision-01.md`) + paket r11 (`b1573204b`, DL-6, AC RC-1…RC-9) — CT-APR-02 /
   CT-APR-01 bekliyor. 0187 ve 0185 için aynı revizyon gerekir; ayrıca GUID gösteren liste sütunları (0186 F-13, 0187 Claims/index.js:1051,
   0185 Loads/index.js:527-528), 0187 adlı kiracılar arası 404 testi, canlı turlar.
+
+### MOD-0180 dalga akışı canlı turu (CT, 2026-11-20) · tamam — DL-4 VERIFIED
+
+- GMG-WAV-000001 (D01, Kargo, kesim 20.11.2026 16:00 depo saati Europe/Istanbul, Released): detay sayfası 10:14:55Z "Kesime 2 sa 45 dk kaldı",
+  sayfa yenilenmeden 10:16:15Z "Kesime 2 sa 44 dk kaldı" (AC-46 geri sayım canlı).
+- Toplama görevi GMG-PCK-000007 (GMG-OUT-000007, AMX-2604, A-01-01-01 → A-01-01-02, 1 EA) Web `confirm` → 200, defter cevabıyla Completed
+  (confirmed 1.000). Dalga detayı: "Toplama %100 · 1 görevden 1 tamam"; sipariş satırı Toplama "Tamam", Paketleme / Sevk "Bekliyor" (K-3, K-5).
+- MOD-0180 için açık yalnız X-13 rol şablonu (Ali, FU32). D01'de dalga yönetimi açık kalıyor (sahip bilgisi).
+
+### MOD-0183 FIX-LIVE-01 sonucu (2026-11-20)
+
+- L-2 kök nedeni geliştirme ortamı: Web `Inventory__ProductMasterBaseUrl` = CT dev köprüsü 4010; köprü `POST /skus/bulk-read` sözleşmenin
+  `skuIds` alanını okumuyordu (`{"items":[]}`). Denetleyici ve MDM sözleşmeye uygun. CT köprüyü düzeltti (skuIds + notFound) ve yeniden başlattı;
+  canlı detay "LSKU-TR-000045 · Amoksisilin 500mg Kapsül · TR". Repo değişikliği yok.
+- L-3 geliştirici oturumunda gerçek arayüz akışıyla yeniden üretilemedi (başarıda panel kapanıyor, toast, yeniden okuma); gözlem CT'nin betikle
+  tetiklediği gönderimden — kapatıldı.
+- L-4 CT zincirinde düzeltildi (`3aea5924c`, Platform Guid'leri STANDARD UUID olarak okunur; canlı sevkiyat için 5 / 5 olay).
+- L-1 (`SHP-{guid}` numara → RCS-001) ayrı FU; paket revizyonu gerekir.
+- Sevkiyat okumasının aralıklı Unavailable'ı (MOD-0177-FU01): 4 dk boşta bekleme sonrası ilk okuma 133 ms, Ok — "soğuk ilk çağrı" varsayımı
+  doğrulanmadı; yeniden üretilemedi, izlemede.
