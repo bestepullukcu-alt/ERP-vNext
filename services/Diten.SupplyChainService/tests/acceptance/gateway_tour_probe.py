@@ -139,7 +139,9 @@ def mongo_find(uri, db, collection, flt):
     except ImportError:
         pymongo = None
     if pymongo is not None:
-        client = pymongo.MongoClient(uri, serverSelectionTimeoutMS=10000)
+        # Platform stores Guids as BSON binary subtype 4 (STANDARD): decode them as uuid.UUID so str() is the "D" form the checks
+        # compare with (without it they come back as raw bytes and no shipment id ever matches — CT live tour 2026-11-20, L-4).
+        client = pymongo.MongoClient(uri, serverSelectionTimeoutMS=10000, uuidRepresentation="standard")
         try:
             return [{k: (str(v) if not isinstance(v, (str, int, float, bool, type(None))) else v) for k, v in d.items()}
                     for d in client[db][collection].find(flt)]
