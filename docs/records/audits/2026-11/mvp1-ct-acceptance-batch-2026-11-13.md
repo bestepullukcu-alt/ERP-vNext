@@ -324,3 +324,65 @@ Hat `feature/sce/mod-0173-inventory-ledger-valuation`: origin/main `f21ab5891` h
   `CentralAudit:DispatcherEnabled=false` (üretim varsayılanı `true`, `CentralAuditOptions.cs:49`, değişmedi); iki açık-sweep testi
   zaten `PutawayCentralAuditAloneCollection`'da. Yeni `SharedTestHostCentralAuditTests` (2 test); sabotaj (ayar kaldırıldı) 2 / 2 kırmızı
   ("Expected AwaitingCommand, Actual Pending" — kök neden doğrudan). CT: Inventory 2662 / 2658 / 0 / 4 (`6cdb92e43`).
+
+## Ek — 2026-11-19 / 2026-11-20 CT doğrulaması
+
+CT koşuları satır sonu LF ayrık worktree'lerde, süzgeçsiz; `INVENTORY_TEST_MONGO` boş, 27017 yok. Kırmızılar adlarıyla aynı günün
+tabanıyla karşılaştırıldı.
+
+| Takım | Ref | Kırmızı / toplam | Taban | Not |
+|---|---|---|---|---|
+| Platform.Application | `ea8554906` | 19 / 9619 | 19 / 9603 (`a39a9c644`) | aynı adlar; 16 yeni test yeşil |
+| Platform.BackgroundJobs | `ea8554906` | 1 / 93 | 1 / 93 | aynı |
+| Platform.CompositionGuard | `ea8554906` | 0 / 12 | — | |
+| Platform.Eventing | `ea8554906` | 0 / 68 | — | |
+| MDM.Application | `ea8554906` | 75 / 3057 | 73 / 3056 | +2 zamanlama testi (Mongo başlatma, zaman aşımı iptali); tek başına 2 / 2 yeşil, modül kaydıyla ilgisiz |
+| MDM.Api | `ea8554906` | 0 / 1283 | 1 / 1283 | tabandaki kırmızı kararsız yarış testi |
+| TenantArchitecture.ArchitectureTests | `ea8554906` | 0 / 231 | — | |
+| Diten.Web.Tests | `a39a9c644` | 1 / 4911 | taban | ReturnDetailsBehaviorTests (MOD-0186) |
+| vitest (tam) | `a39a9c644` | 2 / 5802 | taban | iki diyalog dosyası, Windows yol ayracı |
+| SupplyChain (MOD-0183) | `af4a3a9a9` | 0 / 1050 geçen, 1 atlanan | — | test Mongo'su ayrı replica set (27023); DL-8'in 14 yeni testi dahil |
+| TenantArchitecture.ArchitectureTests | `af4a3a9a9` | 231 / 231 geçen | — | DocsPathGuard repin `9b89fd8c3` sonrası |
+| Diten.Web.Tests | `af4a3a9a9` | 1 kırmızı, 4884 geçen | taban | MOD-0186 konsol kodlaması |
+| vitest (tam) | `af4a3a9a9` | 2 kırmızı, 5788 geçen | taban | Windows yol ayracı |
+
+### MOD-0049-FU01 FIX-01 (kayıt sahipliği 403 / 409) · VERIFIED kod + canlı kayıt (2026-11-19)
+
+- Commit `ea8554906` (hat ucu): `InternalModuleRegistrationController` sahiplik denetimi (403) ve
+  `RegisterModuleManifestCommandHandler.ValidateCatalogServiceOwnershipAsync` (409). CT sayıları yukarıdaki tabloda.
+- Canlı: MDM yeniden başlayınca `business-partner-master` ve `brand-product-master` kataloğa kaydoldu (ürün modülünün isteği 100 sn'de
+  zaman aşımı; o modül zaten katalogdaydı). GMG kiracısının STARTER planına Business Partner Master eklendi (sahip, 2026-11-19).
+- Açık: Auth izin kataloğunda (`DataSeeder.cs`) altı `mdm.business-partners.read|export|create|update|deactivate|activate` anahtarı
+  yok, bu yüzden RoleAssignments'ta görünmüyorlar → **FIX-02** (Auth; XMC-001, Ali onayı bekleniyor). Ardından canlı AC-15
+  (kiracılar arası 404) + S-15 ve AC-24 tarayıcı turu; DL-2 bundan sonra VERIFIED olur.
+
+### MOD-0180 DL-4 canlı tur düzeltmeleri · VERIFIED (2026-11-19)
+
+- Commit `a39a9c644`. CT: Web 1 / 4911, vitest 2 / 5802 — yalnız taban.
+- Canlı ölçüm: 375 / 800 / 1280 px'te üç sayfada yatay taşma yok; süzgeçteki iki tarih ayrı kutularda ve adları doğru; üç sayfanın
+  "depo seçin" metinleri doğru.
+- Açık: dalga akışının uçtan uca canlı turu (geri sayım, 1 / 1 görev) — CT yapacak; X-13 rol şablonu Ali (FU32).
+
+### MOD-0178-FU01 DL-3 (CRM'den alıcı) · AC-31 canlı kapandı (2026-11-19)
+
+- AC-31 (a) CRM müşterisiyle, (b) elle, (c) CRM kapalıyken kayıt — üçü de canlıda geçti ((c) negatif deneme dahil).
+- Sahip turu (Beste, 2026-11-19): Enter tuşu, "?" yardım metni, tur yok — üçüne "tamam". Yeni çıkış sevkiyatı formu 375 px'te tr / en / ar
+  görüntülerinde yatay kaydırma yok, ar sağdan sola.
+- Bu kayıtta ayrıca ölçülmüş olarak yazılamayanlar: §4.3 Reference Data ilk ölçümü ve ülke serbest metin uyarısı kontrolü (2026-11-18
+  ekinde VERIFIED koşulu olarak sayılmıştı). DL-3 VERIFIED ilanı bu iki maddenin ölçümüne bağlı kalır.
+
+### MOD-0183 DL-8 + DL-9 · VERIFIED kod (2026-11-19)
+
+- DL-8 commit'leri `20aaffc78`, `43e880b67`, `c0636fa99`; DL-9 (detay ekranında GUID yok, metinler 7 dil) aynı hat ucunda. CT
+  `af4a3a9a9` ucunda: SupplyChain 1050 / 0 (1 atlanan), Architecture 231 / 231 (CT repin `9b89fd8c3`), Web / vitest yalnız taban.
+- Açık: DL-8 CR-5 canlı Gateway ölçümü (MVP-6 `gateway_tour_probe.py`, #456 main'de); DL-9'un depo girişi vakaları DL-5'ten sonra;
+  DL-5.
+
+### MOD-0181-FU01 DL-1 AC-15 E4 · canlı ölçüm (2026-11-20, CT)
+
+- Sayım GMG-CNT-000002 (countId `c008125e-8ec1-44e0-b7ab-fd1a469a9901`, D01 · İstanbul Merkez Depo, Released
+  2026-11-19T07:52Z, 2 satır). Web proxy `GET /Warehouse/CycleCounts/lines/{id}` → 200.
+- İki satırda da dört görünen üye dolu: `locationCode` A-01-01-02, `skuCode` LSKU-TR-000045, `skuName` "Amoksisilin 500mg Kapsül · TR",
+  `lotNumber` AMX-2604 / G1-20261020; `namesAvailable` true.
+- Sonuç: canlı PRODUCT-MASTER `getSku` `name` gönderiyor — paketin :538 belirsizliği kapandı. AC-15 kanıt maddesinin canlı kısmı tamam.
+- Açık kalan: mobil bilinmeyen üye toleransı teyidi mobil yayın öncesi (karar kaydı :107-108).
