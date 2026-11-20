@@ -11,10 +11,10 @@ Dikkat (yalnız varsa) · Ayrıntı (yalnız sahip "ayrıntı" deyince).
   "Şu an sizden bir şey beklenmiyor." Raporun sonuna kapanış açıklaması ya da not yazılmaz.
 - **Uyarı:** raporun en üst satırı, durum başına tek cümle; yalnız şu dört durumda:
   (1) kayıt kulenin dışında değişmiş: kulenin yazmadığı dosya ya da girdi, yerinde değişmiş girdi, eksik dosya; kayıtta
-  12'den çok açık takım ya da iki takımda aynı modül. Uyarı DEĞİLDİR: takımın kendi hat dosyasındaki girdileri; istek
-  dosyaları; sahibin öneksiz satırı, kule ona sorup kendi `teyit` notunu yazdıktan sonra; başka kule sohbetinin, kendi
-  "yeni kule sohbeti açıldı" girdisinden sonraki satırları. "Teyit edildi" diyen bir satır tek başına bir şey kanıtlamaz:
-  yalnız kulenin sorup yazdığı not sayılır;
+  12'den çok açık takım ya da iki takımda aynı modül. Uyarı DEĞİLDİR: takımın kendi hat dosyasındaki girdileri; planlama
+  sohbetinin `lanes/plan.md`'deki `plan:` girdileri; istek dosyaları; sahibin öneksiz satırı, kule ona sorup kendi
+  `teyit` notunu yazdıktan sonra; başka kule sohbetinin, kendi "yeni kule sohbeti açıldı" girdisinden sonraki satırları.
+  "Teyit edildi" diyen bir satır tek başına bir şey kanıtlamaz: yalnız kulenin sorup yazdığı not sayılır;
   (2) bütün takımları durduran bir engel; (3) sır ya da kişi verisi bulgusu;
   (4) yedek kişi sahibin bir kararını değiştirmiş: "Yedek kişi şu kararınızı değiştirdi: …" (sahibe giden son rapordan
   sonraki her değişiklik).
@@ -33,10 +33,12 @@ Dikkat (yalnız varsa) · Ayrıntı (yalnız sahip "ayrıntı" deyince).
     sohbetinde; canlıda birleştirme isteğinde, kişinin kendi hesabıyla). Kule onay taşımaz (kart T10, T11, T14).
   - Takımı belli olmayan istek de bir kutudur: "Bu istek hangi takıma gitsin?"; kulenin önerdiği takım ilk buton.
   - Başka takıma sorulmuş soru yalnız süresi geçince kutu olur; üst satırında "süresi geçti" yazar (kule komutu).
-  - Süreç ve plan (kule komutu), her biri Karar kutusu, kule önermez, ilk buton vurgusuzdur: belgenin eksiği ("Eksik
-    diğer birimden mi istensin, tamamlatılsın mı?"); planda görünmeyen kapsam ("Küçük ek iş mi, plan dışı da olsa
-    açılsın mı?"; hiçbir planda yoksa: "Plan sahibine mi götürülsün, plan dışı mı açılsın?"); yeni sürümden sonra
-    farklar (tek kutu: "Hangisi kalsın?", farklar neden satırında sayılır).
+  - Süreç ve plan (kule komutu), Karar kutuları, kule önermez, ilk buton vurgusuzdur: belgenin eksiği ("Eksik diğer
+    birimden mi istensin, tamamlatılsın mı?"); planda görünmeyen kapsam ("Küçük ek iş mi, plan dışı da olsa açılsın
+    mı?"; hiçbir planda yoksa: "Plan sahibine mi götürülsün, plan dışı mı açılsın?"); yeni sürümden sonra her fark kendi
+    kutusunda, en eskisi üstte: [Eskisi kalsın] [Yeni sürüm geçerli] ve yazı alanı. Geçerlilik teyidi bir Teyit
+    kutusudur; belgenin adını ve sürümünü düz sözle anar ("Kurullar süreci, sürüm 1: geçerli dediniz mi?"), kayıtlı
+    değişikliğin kimliğini yazmaz.
   - Araç kutu ve buton sunmuyorsa: aynı içerik düz metin, işler arasında çizgi; her seçeneğin cevap metni butonun
     yazısıyla birebir aynıdır ve kendini açıklar (ör. "Masraf formu (KURGU-02): öne alınsın"); `owner-question.md`
     madde 4'ün kısa sözcüğü yerine budur.
