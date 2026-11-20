@@ -58,6 +58,18 @@ FLEET_DEFAULTS = {
 NAMES = ("AUTH_URL", "GW_URL", "TENANT", "LEGAL_ENTITY_ID", "SC_MONGO_URI", "SC_DB", "PLATFORM_MONGO_URI", "PLATFORM_DB",
          "USER_EMAIL", "EVIDENCE_DIR")
 ENV = {k: os.environ.get(k) or ("" if LANE else FLEET_DEFAULTS.get(k, "")) for k in NAMES}
+# Fleet stock and customer of the shipment line (Beste 2026-11-20): dispatch issues real stock (3.4.0 needs skuLevel + fromLocationId,
+# else 422 SHIPMENT_LINE_STOCK_INCOMPLETE), and the CRM customerRef (3.5.0) gives MOD-0177-FU01 a customer with a CRM identity.
+# GMG D01 · lot AMX-2604 on A-01-01-01 · CRM account "5M MİGROS ALIŞVERİŞ MAĞAZASI" (PH-192739). Optional in --lane.
+STOCK_DEFAULTS = {
+    "WAREHOUSE_ID": "7ee4d561-7ab9-40ee-9d6c-22ee9648702b",
+    "LOT_ID": "da7bfb2a-66c4-4c2b-b5ce-9660ab28f56d",
+    "FROM_LOCATION_ID": "859b9c62-f27f-43ce-89ab-be7cb68bf10d",
+    "CUSTOMER_REF": "ec1106de-0d00-4c74-a7d6-9a828dbfd659",
+    "QUANTITY": "1.000",
+}
+STOCK = {k: os.environ.get(k) or ("" if LANE else v) for k, v in STOCK_DEFAULTS.items()}
+FEFO_BYPASS_REASON = os.environ.get("FEFO_BYPASS_REASON", "")
 missing = [k for k, v in ENV.items() if not v]
 if missing:
     sys.exit("missing environment: " + ", ".join(missing))
@@ -176,10 +188,20 @@ def main():
 
     now = datetime.now(timezone.utc)
     shipment = {"sourceModule": "MOD-0141", "sourceType": "SALES_ORDER", "sourceDocumentId": "SO-GT-" + tag,
-                "warehouseReferenceId": "wh-01", "shipToReference": "Gateway Tour",
+                "warehouseReferenceId": STOCK["WAREHOUSE_ID"] or "wh-01", "shipToReference": "Gateway Tour",
                 "plannedShipAt": iso(now + timedelta(days=1)), "plannedDeliverAt": iso(now + timedelta(days=2)),
                 "lines": [{"lineNumber": "1", "itemId": "b1f2c3d4-0000-0000-0000-000000000001",
-                           "skuId": "c3d4e5f6-0000-0000-0000-000000000002", "quantity": "30.000", "uomId": "EA"}]}
+                           "skuId": "c3d4e5f6-0000-0000-0000-000000000002", "quantity": STOCK["QUANTITY"] or "30.000",
+                           "uomId": "EA"}]}
+    line = shipment["lines"][0]
+    if STOCK["FROM_LOCATION_ID"]:
+        line.update({"skuLevel": "Lsku", "fromLocationId": STOCK["FROM_LOCATION_ID"]})
+    if STOCK["LOT_ID"]:
+        line["lotId"] = STOCK["LOT_ID"]
+    if FEFO_BYPASS_REASON:
+        line["fefoBypassReason"] = FEFO_BYPASS_REASON
+    if STOCK["CUSTOMER_REF"]:
+        shipment["customerRef"] = STOCK["CUSTOMER_REF"].lower()
     status, body, hdrs = gw("POST", "/shipments", shipment, key="gt-create-" + tag)
     shipment_id = (body or {}).get("shipmentId")
     root = hdrs.get("x-correlation-id")
