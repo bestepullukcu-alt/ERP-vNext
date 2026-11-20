@@ -34,11 +34,14 @@ Dikkat (yalnız varsa) · Ayrıntı (yalnız sahip "ayrıntı" deyince).
   - Takımı belli olmayan istek de bir kutudur: "Bu istek hangi takıma gitsin?"; kulenin önerdiği takım ilk buton.
   - Başka takıma sorulmuş soru yalnız süresi geçince kutu olur; üst satırında "süresi geçti" yazar (kule komutu).
   - Süreç ve plan (kule komutu), Karar kutuları, kule önermez, ilk buton vurgusuzdur: belgenin eksiği ("Eksik diğer
-    birimden mi istensin, tamamlatılsın mı?"); planda görünmeyen kapsam ("Küçük ek iş mi, plan dışı da olsa açılsın
-    mı?"; hiçbir planda yoksa: "Plan sahibine mi götürülsün, plan dışı mı açılsın?"); yeni sürümden sonra farklar TEK kutuda
-    madde madde sayılır: [Yeni sürüm geçerli] [Eskiler kalsın] ve yazı alanı (ayrı ayrı karar için: "1 yeni, 2 eski"). Geçerlilik teyidi bir Teyit
-    kutusudur; belgenin adını ve sürümünü düz sözle anar ("Kurullar süreci, sürüm 1: geçerli dediniz mi?"), kayıtlı
-    değişikliğin kimliğini yazmaz.
+    birimden mi istensin, tamamlatılsın mı?"); (a) modül geçerli planda, istenen kapsamın planda ya da süreçte karşılığı
+    yok: [Küçük ek iş] [Plan dışı da olsa açılsın] (yazı alanına "plan sahibine gitsin" de yazılabilir); (b) hiçbir
+    planda olmayan yeni modül: [Plan sahibine götürülsün] [Plan dışı da olsa açılsın]; yeni sürümden sonra farklar TEK
+    kutuda madde madde sayılır: [Yeni sürümdeki kalsın] [Bizim ek ve cevaplar kalsın] ve yazı alanı (ayrı ayrı karar
+    için: "1 yeni, 2 bizimki"). "Geçerli" sözcüğü yalnız teyit kutusundadır: bekleyen bütün geçerlilik girdileri TEK
+    Teyit kutusudur, belgeleri adı ve sürümüyle düz sözle sayar ("Kurullar süreci, sürüm 1; MVP-1 planı, sürüm 2:
+    geçerli dediniz mi?"); "evet" hepsini kapsar, yazı alanıyla biri dışarıda bırakılır; kayıtlı değişikliğin kimliği
+    yazılmaz.
   - Araç kutu ve buton sunmuyorsa: aynı içerik düz metin, işler arasında çizgi; her seçeneğin cevap metni butonun
     yazısıyla birebir aynıdır ve kendini açıklar (ör. "Masraf formu (KURGU-02): öne alınsın"); `owner-question.md`
     madde 4'ün kısa sözcüğü yerine budur.

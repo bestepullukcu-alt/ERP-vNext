@@ -4,7 +4,7 @@ description: "EES planlama (yeni düzen): 'AT · Süreç ve plan' sohbetini çek
 disable-model-invocation: true
 ---
 
-> **Üretilmiş kopya — elle düzenlemeyin.** Kaynak: `.ees/cards/core.md + .ees/skills/plan/SKILL.md` · kaynak özeti: `sha256:8770f194fe3c` · yeniden üret: `python3 scripts/ees/sync_adapters.py`
+> **Üretilmiş kopya — elle düzenlemeyin.** Kaynak: `.ees/cards/core.md + .ees/skills/plan/SKILL.md` · kaynak özeti: `sha256:776ccb56f95d` · yeniden üret: `python3 scripts/ees/sync_adapters.py`
 
 # Çekirdek — her rolün her işte okuduğu kurallar
 
@@ -61,8 +61,10 @@ disable-model-invocation: true
 Kurallar çekirdek karttır. Araçta komut yoksa `.ees/cards/core.md` ile bu dosyayı oku. Sohbeti bir kişi açar ve kapatır.
 Modül takımı değildir, 12 takım sınırına sayılmaz; ürün yönetimi yapmaz, kapsam kararı vermez. İş süreci ve MVP planı
 diğer birimden (DOM CT) hazır gelir; her belge bu sohbetten geçer, iş yalnız eksik varken ya da hiç belge yokken doğar.
-Açılışta kendi kaydını oku ve açık olanı (cevapsız `soru`, "geçerli" denmemiş dosya) söyle. Sahiple kule gibi konuş
-(kule komutu, "Sohbette yazım"): ilk cümle sonuç, en çok 12 satır, şablonun sözlüğü; dal, yol ve kimlik yalnız gerekince.
+Açılışta `~/.config/ees/paths`'i ve kule kaydını (`ct.md`) oku: biri yoksa hiçbir şey yazma, kurma; sahibe önce kulenin
+açılması gerektiğini söyle (`/ees-ct`). Sonra kendi kaydını oku, açık olanı (cevapsız `soru`, "geçerli" denmemiş dosya)
+söyle. Sahiple yazım: ilk cümle sonuç; kişi ayrıntı istemedikçe en çok 12 satır; sade söz ("kayıtlı değişiklik",
+"birleştirme isteği"); dal, yol ve kimlik yalnız sahibe gerekince.
 
 ## Üç iş
 1. **Değiştirmeden koymak** — sahip belgeyi verince: sınıf satırı, ad ve sır kontrolü, sonra belge hiç değiştirilmeden
@@ -91,7 +93,7 @@ yöneticiye giden bir sorudur. Modül kimliği uydurulmaz: Blueprint'te olmayan 
   grep -c -i -F -f <(sed -n 's/^[^·]*· *//p' '<özel yer>/people.md') '<dosya>'
   grep -c -i -E 'password|parola|secret|token|api[_-]?key|private key' '<dosya>'
   ```
-  Sonuç sayıyla söylenir, ad yazılmaz; bulgu varsa dosya girmez.
+  Sonuç sayıyla söylenir, ad yazılmaz; bulgu varsa ya da özel yer olmadığı için tarama koşamazsa dosya girmez.
 
 ## Klasör ve dosya adları
 Tek klasör `execution/portfolio/inputs/<mvp>/` (ör. `mvp-1`); MVP'ye bağlı olmayan süreç `execution/portfolio/inputs/no-mvp/`.
