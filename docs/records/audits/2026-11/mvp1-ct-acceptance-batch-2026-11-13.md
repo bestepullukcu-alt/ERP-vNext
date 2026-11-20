@@ -410,3 +410,6 @@ tabanıyla karşılaştırıldı.
   gösteriyor. Davranış pakete uygun.
 - Sonuç: AC-31 (a–c) kapalı (2026-11-19); §4.3 / Q-11 ölçüldü (veri eksiği açık); eski ülke davranışı doğru. DL-3 VERIFIED için kalan tek
   nokta Q-11 sahip kararı.
+
+- Q-11 sahip kararı (Beste, 2026-11-20, karar (b) — kümenin kendi etiketi): `mod0178-fu01-outbound-form-v2-owner-decisions-01.md` son ek.
+  **MOD-0178-FU01 DL-3 · VERIFIED (2026-11-20).**
