@@ -35,8 +35,8 @@ Dikkat (yalnız varsa) · Ayrıntı (yalnız sahip "ayrıntı" deyince).
   - Başka takıma sorulmuş soru yalnız süresi geçince kutu olur; üst satırında "süresi geçti" yazar (kule komutu).
   - Süreç ve plan (kule komutu), Karar kutuları, kule önermez, ilk buton vurgusuzdur: belgenin eksiği ("Eksik diğer
     birimden mi istensin, tamamlatılsın mı?"); planda görünmeyen kapsam ("Küçük ek iş mi, plan dışı da olsa açılsın
-    mı?"; hiçbir planda yoksa: "Plan sahibine mi götürülsün, plan dışı mı açılsın?"); yeni sürümden sonra her fark kendi
-    kutusunda, en eskisi üstte: [Eskisi kalsın] [Yeni sürüm geçerli] ve yazı alanı. Geçerlilik teyidi bir Teyit
+    mı?"; hiçbir planda yoksa: "Plan sahibine mi götürülsün, plan dışı mı açılsın?"); yeni sürümden sonra farklar TEK kutuda
+    madde madde sayılır: [Yeni sürüm geçerli] [Eskiler kalsın] ve yazı alanı (ayrı ayrı karar için: "1 yeni, 2 eski"). Geçerlilik teyidi bir Teyit
     kutusudur; belgenin adını ve sürümünü düz sözle anar ("Kurullar süreci, sürüm 1: geçerli dediniz mi?"), kayıtlı
     değişikliğin kimliğini yazmaz.
   - Araç kutu ve buton sunmuyorsa: aynı içerik düz metin, işler arasında çizgi; her seçeneğin cevap metni butonun
