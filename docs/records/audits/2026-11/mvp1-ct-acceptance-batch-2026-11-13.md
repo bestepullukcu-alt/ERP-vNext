@@ -481,3 +481,17 @@ tabanıyla karşılaştırıldı.
   52 ad — yeni kırmızı 0. Sabotaj: `activate` satırı silindi → 3 kırmızı; `update` moduleOverride değişti → 1 kırmızı.
 - Canlı: `SeedPermissionsAsync` her açılışta eksik anahtarları ekler (`DataSeeder.cs:235-245`) → Auth yeniden başlatılınca 6 izin katalogda,
   hiçbir role atanmadan. Ardından canlı AC-15 / AC-24.
+
+### AUTH-HDR-01 (Auth başlık tavanı 64 → 128 KB, `f85d819a5`, XMC-001 Ali 2026-11-20) · VERIFIED kod (2026-11-20)
+
+- Canlı bulgu (CT): `/RoleAssignments` (direct-gateway-profile) `GET :5000/api/roles` ve `/api/permissions/tenant-assignable` → 431. Kiracı 97c59330
+  Admin rolü 681 izin → access token ≈ 42 KB; gateway çerezi `Authorization`'a kopyalar (`gateway/Diten.ApiGateway/Program.cs:173-183`), Ocelot
+  çerezle birlikte Auth'a iletir → ≈ 85 KB > 64 KB. Tavan ölçümü: 5000 / 5056 60 KB X-Pad → 401, 5000 70 KB → 431; aynı çerezlerle 5001 → 200.
+  Kalıcı çözüm backlog'da (yetkiler token'dan çıkar; Ali). Seçenek kararı Beste: Auth tavanı (2026-11-20).
+- Kapsam 2 dosya (+53 / −1): `Diten.AuthService.Api/Program.cs` `MaxRequestHeadersTotalSize = 128 * 1024` + ölçüm yorumu;
+  `CompositionRootGuardTests.Auth_kestrel_header_limit_takes_a_100KB_header_over_the_wire` (gerçek host'un Kestrel tavanı ≥ 128 KB; gerçek dinleyicide
+  ~100 KB başlık: Auth tavanı 200, 64 KB 431). Token / izin modeli / başka servis farkı 0.
+- CT (ayrık LF worktree `erp-vnext-wt-ct-lf`, `f85d819a5`): `Diten.AuthService.Application.Tests` 3084 / 3013 geçen / 52 kırmızı / 19 atlanan;
+  52 ad geliştirici tabanıyla (`e478ea496`) birebir — yeni kırmızı 0; yeni test yeşil. Sabotaj: tavan 64 KB → 1 kırmızı (yeni test); geri alındı, ağaç temiz.
+- Risk notu: direct-gateway sayfalarından Platform / MDM / CRM gibi diğer servislere giden istekler aynı ≈ 85 KB ile o servislerin 64 KB tavanına
+  çarpabilir — ölçülmedi.
