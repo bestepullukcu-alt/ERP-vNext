@@ -413,3 +413,40 @@ tabanıyla karşılaştırıldı.
 
 - Q-11 sahip kararı (Beste, 2026-11-20, karar (b) — kümenin kendi etiketi): `mod0178-fu01-outbound-form-v2-owner-decisions-01.md` son ek.
   **MOD-0178-FU01 DL-3 · VERIFIED (2026-11-20).**
+
+### MOD-0183 CR-5 canlı (CT, 2026-11-20) · PASS — ekran yolu, betiksiz
+
+- Sahip kararı (Beste, 2026-11-20): CR-5 canlıda, normal filo portlarında, ekran yolu (Web → Gateway 5000 → SupplyChain 5066) ile ölçülür;
+  betikte parola / tüzel kişi / rol adımları kaldırıldı (`36326dcdf`, `6679516ae`).
+- Sevkiyat `db807cf3-090c-4eed-9149-fdf40348eb97` (CT-TEST-SO-0177FU01-01; GMG D01; CRM `customerRef` 5M MİGROS PH-192739; AMX-2604,
+  A-01-01-01, 1 EA): oluşturma 201 (gönderilen `X-Correlation-Id` e7353849-… yerine Gateway 4a863050-… üretti; saklı
+  `LifecycleCorrelationId` = 4a863050-…) → Planned 200 → Dispatched 200 (Inventory mal çıkışı **INV-2026-0000023**) → InTransit 200 → POD 201,
+  Delivered. C yolu (r11) canlıda doğrulandı.
+- Merkezi denetim: `central_audit_outbox` 5 satır (Create, 3 × LifecycleTransition, Update), hepsi Delivered; Platform
+  `diten_personalization_dev.audit_events` 5 olay (EntityId ikili GUID, STANDARD).
+- Bulgular → MOD-0183 düzeltme işi (Beste, 2026-11-20):
+  - L-1 Sevkiyat numarası `SHP-{guid:N}` (`CreateShipmentHandler.cs:33`, `WarehouseShipmentMapper.cs:48`) — RCS-001 görünen kodu değil;
+    kayıt kodu türü + paket revizyonu gerekir.
+  - L-2 Detay satırında ürün adı "Ad alınamadı" (Web `FillDetailAsync` SKU etiketi çözülmüyor; MOD-0181-FU01 aynı SKU için adı alıyor).
+  - L-3 Durum değiştirme ve POD panelleri başarılı işlemden sonra kapanmıyor, durum yenilenmiyor (istek 200 / 201).
+  - L-4 Betiğin Platform denetim kontrolü EntityId'yi metin arıyor; Platform ikili GUID saklar → yanlış kırmızı.
+- Ek gözlem: 0187 / 0185 incelemesi canlı Gateway'in `Observability:Correlation:SigningKey` olmadan çalıştığını ölçtü (kendi kökünü de
+  benimsemez); C yolu kararı bu durumdan bağımsız geçerli.
+
+### MOD-0177-FU01 DL-2 CRM satırı (CT, 2026-11-20) · açık bulgu
+
+- Recall izi (AMX-2604 ileri) yeni sevkiyatı `customer.source` Crm, `state` Resolved, "5M MİGROS ALIŞVERİŞ MAĞAZASI · PH-192739" olarak
+  gösteriyor (ikinci okumada; ilk okumada `shipment.read` Unavailable).
+- RC-2026-0002 sahip onayıyla iptal edildi (kapsam yeni sevkiyattan önceydi); **RC-2026-0003** açıldı (CT-TEST). Kapsamda yeni sevkiyat
+  `customerRef` = `DOC:db807cf3-…`, `source` Document, NoCrm; ekranda "TR, TR-35-IZMIR, ÇİĞLİ · No CRM identity".
+- Çıkarım: vaka açılırken sevkiyat okuması geçici olarak Unavailable döndü ve anahtar `DOC:` olarak saklandı; paket kuralı gereği sonradan
+  CRM'e yükseltilmiyor. Açık: (1) Inventory → SupplyChain sevkiyat okumasının aralıklı Unavailable nedeni (ilk çağrı / zaman aşımı) ölçülmeli;
+  (2) CRM adlı satırın vaka ekranında ölçümü bu düzeltmeden sonra.
+
+### MOD-0186 / 0187 / 0185 bağımsız CT incelemesi (2026-11-20, main `2de950edc`) · KOŞULLU
+
+- SupplyChain tam koşu 1037 / 1036 / 0 / 1 (atlanan taban). Kiracı ve izin sabotajları kırmızı (0186 25 / 2; 0187 11 / 1; 0185 23 / 5);
+  korelasyon kök kontrollerinin koruyucusu yok (0186 S3, 0187 C3 / C4, 0185 L3 → 0 kırmızı).
+- 0186: C yolu sahip kararı (`mod-0186-correlation-c-path-owner-decision-01.md`) + paket r11 (`b1573204b`, DL-6, AC RC-1…RC-9) — CT-APR-02 /
+  CT-APR-01 bekliyor. 0187 ve 0185 için aynı revizyon gerekir; ayrıca GUID gösteren liste sütunları (0186 F-13, 0187 Claims/index.js:1051,
+  0185 Loads/index.js:527-528), 0187 adlı kiracılar arası 404 testi, canlı turlar.
