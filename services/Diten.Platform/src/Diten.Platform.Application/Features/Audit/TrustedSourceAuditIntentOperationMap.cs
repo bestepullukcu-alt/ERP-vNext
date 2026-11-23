@@ -96,6 +96,17 @@ public static class TrustedSourceAuditIntentOperationMap
             [("ProductLegalEntityScopePolicy", "ProductLegalEntityScopePolicyReplaced")] = ("ProductLegalEntityScopePolicy", AuditOperation.Update),
             [("ProductLegalEntityScopePolicy", "ProductLegalEntityScopePolicyEnded")] = ("ProductLegalEntityScopePolicy", AuditOperation.Deactivate),
             [("ProductLegalEntityScopeRolloutState", "ProductLegalEntityScopeEnforcementActivated")] = ("ProductLegalEntityScopeRolloutState", AuditOperation.Activate),
+            // MOD-0289 DL-1 (P-12, D142/D143): bank / branch master
+            [("Bank", "BankCreated")] = ("Bank", AuditOperation.Create),
+            [("Bank", "BankUpdated")] = ("Bank", AuditOperation.Update),
+            [("Bank", "BankActivated")] = ("Bank", AuditOperation.Activate),
+            [("Bank", "BankDeactivated")] = ("Bank", AuditOperation.Deactivate),
+            [("Bank", "BankDeleted")] = ("Bank", AuditOperation.Delete),
+            [("BankBranch", "BankBranchCreated")] = ("BankBranch", AuditOperation.Create),
+            [("BankBranch", "BankBranchUpdated")] = ("BankBranch", AuditOperation.Update),
+            [("BankBranch", "BankBranchActivated")] = ("BankBranch", AuditOperation.Activate),
+            [("BankBranch", "BankBranchDeactivated")] = ("BankBranch", AuditOperation.Deactivate),
+            [("BankBranch", "BankBranchDeleted")] = ("BankBranch", AuditOperation.Delete),
             [("ProductLegalEntityScopeRolloutState", "ProductLegalEntityScopeEnforcementSuspended")] = ("ProductLegalEntityScopeRolloutState", AuditOperation.Suspend)
         };
 
