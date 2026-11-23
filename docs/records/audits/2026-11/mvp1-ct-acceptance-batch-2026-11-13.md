@@ -545,3 +545,18 @@ tabanıyla karşılaştırıldı.
   `CreatedAt`'siz 0. Admin'e `platform.tasks.task-types.manage` Beste tarafından verildi.
 - Gözlem: kiracı kullanıcısına dönüşte bir giriş denemesi `/account/login?reason=tenant-unavailable`'a düştü (Platform kiracıyı Aktif gösteriyor);
   sonraki giriş çalıştı. Neden ölçülmedi (Web liveness önbelleği şüphesi) — izlemede.
+
+### MOD-0177-FU01 CRM müşteri satırı canlı ölçümü (CT, Beste onayı 2026-11-23) · DL-2 canlı PASS + kök neden bulundu
+
+- RC-2026-0003 (DOC anahtarlı) iptal edildi (gerekçe kayıtlı); aynı lot AMX-2604 (GMG şirketi) için **RC-2026-0004** açıldı
+  (id 2c2740d2-6cf0-4c42-a85d-e3fc51c65954, 3. sınıf, Taslak, neden "CT-TEST").
+- Vaka "Müşteriler ve sevkiyatlar": `5M MİGROS ALIŞVERİŞ MAĞAZASI · PH-192739` (CRM, INV-2026-0000023) ve `CT-TUR-MUSTERI-01` "CRM kimliği yok"
+  (shipToReference, INV-2026-0000014) — anahtar sırası customerRef → shipToReference → DOC canlıda doğrulandı.
+- **Kök neden (RC-2026-0003'ün DOC anahtarı):** günün ilk izleme sorgusu `durationMs` 2168 — iki sevkiyat okuması da `Unavailable`
+  (`ShipmentBundleHttpReader` istek başına 2 s), müşteri `DOC:` düştü. Hemen ardından aynı sorgu 76 ms, iki okuma `Ok`, CRM Resolved. Yani
+  "aralıklı Unavailable" = soğuk ilk çağrının 2 s'yi aşması (2026-11-20 "4 dk boşta" denemesi soğuk durumu üretmemişti).
+- Yan bulgu: izleme ekranı `read != Ok` için "Sevkiyat ayrıntıları okunamadı (eksik alan)" diyor (`trace-view.js:65`, `Recall.Shipment.Unreadable`);
+  gerçek durum "erişilemedi" — metin yanıltıcı.
+- **Önerilen FU (Beste kararı bekliyor):** (a) vaka açılışında herhangi bir sevkiyat okuması `Unavailable` ise vakayı DOC anahtarıyla dondurmak yerine
+  açmayı reddet / uyar ve yeniden denet (kapsam açılışta donuyor); (b) okuma için tek yeniden deneme ya da soğuk başlangıçta daha geniş bütçe;
+  (c) ekran metnini `Unavailable` / `Forbidden` / `NotFound` için ayrı yaz (7 dil).
