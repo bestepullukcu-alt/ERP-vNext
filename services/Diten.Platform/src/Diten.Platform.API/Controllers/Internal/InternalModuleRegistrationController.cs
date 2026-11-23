@@ -56,13 +56,16 @@ public sealed class InternalModuleRegistrationController : CustomBaseController
         }
 
         var normalizedModuleCode = ModuleCatalogCodeNormalizer.Normalize(manifest.ModuleCode);
-        var isMdmCredentialModule = string.Equals(normalizedModuleCode, "PRODUCT-ITEM-SKU-MASTER", StringComparison.Ordinal)
+        // MOD-0049-FU01 FIX-01 — these two never fall back to the shared internal key: with or without credential
+        // headers they are registered only by the per-service credential. (The list no longer says which modules the
+        // credential is FOR — that is decided by the manifest's Service below.)
+        var isCredentialOnlyModule = string.Equals(normalizedModuleCode, "PRODUCT-ITEM-SKU-MASTER", StringComparison.Ordinal)
             || string.Equals(normalizedModuleCode, "LEGAL-ENTITY", StringComparison.Ordinal);
-        var hasMdmCredentialHeaders = Request.Headers.ContainsKey(CredentialIdHeader)
+        var hasCredentialHeaders = Request.Headers.ContainsKey(CredentialIdHeader)
             || Request.Headers.ContainsKey(CredentialSecretHeader);
 
         string? trustedProducerOwnerCode = null;
-        if (isMdmCredentialModule)
+        if (hasCredentialHeaders || isCredentialOnlyModule)
         {
             var authentication = _credentialAuthenticator.Authenticate(
                 Request.Headers[CredentialIdHeader].FirstOrDefault(),
@@ -72,9 +75,21 @@ public sealed class InternalModuleRegistrationController : CustomBaseController
                 return CreateActionResultInstance(Response<ModuleManifestReconcileResult>.Fail("Unauthorized.", 401));
             }
 
+            // A service credential registers the manifests of ITS OWN service, whatever their module code: the
+            // manifest's Service must be the service the credential is bound to. (A code that already belongs to
+            // another service in the catalogue is refused by the reconcile — 409.)
+            if (!ManifestServiceIsOwnedBy(manifest, authentication.ProducerOwnerCode))
+            {
+                _logger.LogWarning(
+                    "Module manifest refused: its service is not the authenticated producer's. ModuleCode={ModuleCode} Producer={Producer}",
+                    normalizedModuleCode,
+                    authentication.ProducerOwnerCode);
+                return CreateActionResultInstance(Response<ModuleManifestReconcileResult>.Fail("Forbidden.", 403));
+            }
+
             trustedProducerOwnerCode = authentication.ProducerOwnerCode;
         }
-        else if (hasMdmCredentialHeaders || !IsLegacyInternalRequestAuthorized())
+        else if (!IsLegacyInternalRequestAuthorized())
         {
             return CreateActionResultInstance(Response<ModuleManifestReconcileResult>.Fail("Unauthorized.", 401));
         }
@@ -91,6 +106,16 @@ public sealed class InternalModuleRegistrationController : CustomBaseController
             manifest.ModuleCode,
             response.IsSuccessful);
         return CreateActionResultInstance(response);
+    }
+
+    private static bool ManifestServiceIsOwnedBy(ModuleManifestDocument manifest, string producerOwnerCode)
+    {
+        var service = Diten.Platform.Domain.Catalog.ModuleTaxonomyCanonicalizer.NormalizeKey(manifest.Service);
+        return service.Length > 0
+            && string.Equals(
+                service,
+                Diten.Platform.Domain.Catalog.ModuleTaxonomyCanonicalizer.NormalizeKey(producerOwnerCode),
+                StringComparison.Ordinal);
     }
 
     private bool IsLegacyInternalRequestAuthorized()

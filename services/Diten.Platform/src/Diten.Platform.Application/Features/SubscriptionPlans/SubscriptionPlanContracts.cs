@@ -44,8 +44,11 @@ public sealed record SubscriptionPlanSummaryDto(
     long TrialPlans,
     long PaidPlans);
 
+/// <param name="Code">MOD-0040-FU02 DL-4 — optional: blank takes the system code (<c>PLN-000001</c>) from the record-code
+/// engine; a typed code is normalised as before and then is the engine's manual code, and needs <paramref name="CodeReason"/>.</param>
+/// <param name="CodeReason">MOD-0040-FU02 DL-4 — why a code was typed (10–500 characters); refused when no code is typed.</param>
 public sealed record CreateSubscriptionPlanRequest(
-    string Code,
+    string? Code,
     string Name,
     string? Description,
     bool IsActive,
@@ -58,8 +61,11 @@ public sealed record CreateSubscriptionPlanRequest(
     int? TrialDurationDays,
     IReadOnlyDictionary<string, decimal>? DefaultQuotas,
     IReadOnlyList<string>? IncludedFeatures,
-    IReadOnlyList<string>? IncludedModuleKeys);
+    IReadOnlyList<string>? IncludedModuleKeys,
+    string? CodeReason = null);
 
+/// <param name="CodeReason">MOD-0040-FU02 DL-4 (Q-24 B) — why the code changes (10–500 characters): required when
+/// <paramref name="Code"/> differs from the stored code after normalisation, refused when it does not.</param>
 public sealed record UpdateSubscriptionPlanRequest(
     string Code,
     string Name,
@@ -74,7 +80,8 @@ public sealed record UpdateSubscriptionPlanRequest(
     int? TrialDurationDays,
     IReadOnlyDictionary<string, decimal>? DefaultQuotas,
     IReadOnlyList<string>? IncludedFeatures,
-    IReadOnlyList<string>? IncludedModuleKeys);
+    IReadOnlyList<string>? IncludedModuleKeys,
+    string? CodeReason = null);
 
 public sealed record SubscriptionPlanFilterRequest(
     string? Search,

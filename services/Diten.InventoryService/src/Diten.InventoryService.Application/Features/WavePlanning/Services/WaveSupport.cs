@@ -91,7 +91,7 @@ public sealed partial class WaveSupport
         CancelledBy = w.CancelledBy, CancelledAt = w.CancelledAt, CancelReason = w.CancelReason, CompletedAt = w.CompletedAt, IdempotencyKey = w.IdempotencyKey,
         RequestFingerprint = w.RequestFingerprint, EventSeq = w.EventSeq, CorrelationId = w.CorrelationId,
         PickPlan = w.PickPlan.Select(p => p.Copy()).ToList(), RouteSummary = w.RouteSummary?.Copy(), ReleaseLeaseUntilUtc = w.ReleaseLeaseUntilUtc,
-        ReleaseRequest = w.ReleaseRequest?.Copy()
+        ReleaseRequest = w.ReleaseRequest?.Copy(), Recalls = w.Recalls.Select(r => r.Copy()).ToList()
     };
 
     // ── refusals ──────────────────────────────────────────────────────────────────────────────────────────

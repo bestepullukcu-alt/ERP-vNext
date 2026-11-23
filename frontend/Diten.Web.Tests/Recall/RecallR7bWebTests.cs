@@ -84,7 +84,8 @@ public sealed class RecallR7bWebTests : IClassFixture<WebApplicationFactory<Prog
 
         var detail = await TraceViewRenderer.RenderAsync(_factory, "/Views/Recall/CaseDetails.cshtml", RunId, RecallKeys.CasesRead);
         var head = Regex.Match(detail, @"id=""rc-ret-links""[\s\S]*?</thead>").Value;
-        Assert.Equal(7, Regex.Matches(head, "<th[ >]").Count); // R7a's six + the quarantine record (D-28)
+        // R7a's six + the quarantine record (D-28) + the shared list's responsive control column (MOD-0177 FIX-UI-01, _ListShell)
+        Assert.Equal(8, Regex.Matches(head, "<th[ >]").Count);
         var caseScript = Code(File.ReadAllText(Path.Combine(Web, "wwwroot", "assets", "js", "Recall", "case-detail.js")));
         Assert.Contains("/Quarantine/Details/${encodeURIComponent(l.holdId)}", caseScript, StringComparison.Ordinal); // D-28
     }

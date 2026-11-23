@@ -28,7 +28,9 @@ public sealed class BusinessPartnerMasterManifestProvider : IModuleManifestProvi
             Service: "DitenMdmService",
             ModuleVersion: "1.0.0",
             IsTenantAssignable: true,
-            SortOrder: 336,
+            // INT-MAIN-SYNC-01 (2026-11-23): 336 is main's Bank Master (MOD-0289, merged first); the pack measures the slot at
+            // slice time (after Brand 335), so the business partner takes the next free one.
+            SortOrder: 337,
             Pages:
             [
                 new ModuleManifestPage(

@@ -21,10 +21,35 @@ public sealed class TaskTypeEditViewModel
     /// <summary>
     /// Tenant-unique and IMMUTABLE. The Edit screen renders it read-only; the server refuses a changed one
     /// rather than ignoring it, so the two ends agree instead of one of them being polite.
+    ///
+    /// <para>MOD-0040-FU02 DL-4 — no longer required on create: a blank code takes the system code from the record-code
+    /// service. Nullable so the framework does not imply the requirement either; the one case where the form demands it
+    /// is <see cref="CodeRequired"/>.</para>
     /// </summary>
-    [Required(ErrorMessage = "CodeRequired")]
     [StringLength(40, ErrorMessage = "CodeTooLong")]
-    public string Code { get; set; } = string.Empty;
+    public string? Code { get; set; } = string.Empty;
+
+    /// <summary>
+    /// MOD-0040-FU02 DL-4 — why a code was typed on create. Sent only together with a typed code; its length rule
+    /// (10–500) is the server's.
+    /// </summary>
+    [StringLength(500)]
+    public string? CodeReason { get; set; }
+
+    /// <summary>
+    /// MOD-0040-FU02 DL-4 (Q-25 B) — set by the controller from the code preview, never posted: the tenant has no usable
+    /// group prefix, so no system code can be given and the form demands a typed code and its reason.
+    /// </summary>
+    public bool CodeRequired { get; set; }
+
+    /// <summary>The code the service would give if none is typed — the input's placeholder. Never posted, never reserved.</summary>
+    public string? SuggestedCode { get; set; }
+
+    /// <summary>Every code the type held, oldest first — the details screen. Null when it could not be read.</summary>
+    public IReadOnlyList<TaskTypeCodeHistoryRow>? CodeHistory { get; set; }
+
+    /// <summary>The type's code was given before the record-code service: it has no history and does not change.</summary>
+    public bool CodeIsLegacy { get; set; }
 
     [Required(ErrorMessage = "NameRequired")]
     [StringLength(160, ErrorMessage = "NameTooLong")]
@@ -169,6 +194,52 @@ public sealed class CreateTaskTypeResultApiModel
     public bool IsActive { get; set; }
     public List<string>? BlockingDocuments { get; set; }
     public bool EffectivenessUnavailable { get; set; }
+
+    /// <summary>MOD-0040-FU02 DL-4 — the code the type was given: the system code, or the typed code as it was stored.</summary>
+    public string? Code { get; set; }
+}
+
+/// <summary>
+/// MOD-0040-FU02 DL-4 (Q-25 B) — what the create form does with its code input, decided from the code preview's answer
+/// by <c>TaskTypesController.ToCodeFormState</c>: whether a typed code is demanded, the placeholder to show, and the resx
+/// key of the warning (null: none).
+/// </summary>
+public sealed record TaskTypeCodeFormState(bool CodeRequired, string? Placeholder, string? WarningKey);
+
+/// <summary>The code preview's wire shape: the next system code, not reserved.</summary>
+public sealed class TaskTypeCodePreviewApiModel
+{
+    public string? SuggestedCode { get; set; }
+    public bool IsReserved { get; set; }
+}
+
+/// <summary>MOD-0040-FU02 DL-4 — the "change the code" section of the edit screen, posted to <c>Edit/{id}/Code</c>.</summary>
+public sealed class TaskTypeCodeChangeForm
+{
+    public string? NewCode { get; set; }
+    public string? Reason { get; set; }
+
+    /// <summary>The code the page was drawn with — the server refuses the change if it is no longer the active one.</summary>
+    public string? ExpectedCurrentCode { get; set; }
+
+    /// <summary>The version the page was drawn with (BL-375's guard, carried here too).</summary>
+    public int ExpectedVersion { get; set; }
+}
+
+/// <summary>One row of a type's code history as the record-code service returns it. Origin and status are CODE values.</summary>
+public sealed class TaskTypeCodeHistoryRow
+{
+    public string Code { get; set; } = string.Empty;
+    public string? Origin { get; set; }
+    public string? Status { get; set; }
+    public string? Reason { get; set; }
+    public DateTime ClaimedAtUtc { get; set; }
+    public Guid ClaimedBy { get; set; }
+    public DateTime? RetiredAtUtc { get; set; }
+    public Guid? RetiredBy { get; set; }
+    public string? ReplacedByCode { get; set; }
+    public DateTime? LockedAtUtc { get; set; }
+    public Guid? LockedBy { get; set; }
 }
 
 /// <summary>

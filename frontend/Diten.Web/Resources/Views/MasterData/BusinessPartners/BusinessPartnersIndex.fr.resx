@@ -117,4 +117,8 @@
   <data name="Error.EXPORT_TOO_LARGE" xml:space="preserve"><value>L'export dépasse 50 000 lignes. Affinez le filtre et réessayez.</value></data>
   <data name="Error.MDM_BP_STORE_UNAVAILABLE" xml:space="preserve"><value>Les données n'ont pas pu être enregistrées pour le moment. Réessayez.</value></data>
   <data name="Error.MDM_BP_UNEXPECTED_ERROR" xml:space="preserve"><value>Une erreur inattendue s'est produite.</value></data>
+  <data name="TabsLabel" xml:space="preserve"><value>Sections du partenaire commercial</value></data>
+  <data name="EditContact" xml:space="preserve"><value>Modifier l'interlocuteur</value></data>
+  <data name="ContactPanelNote" xml:space="preserve"><value>L'interlocuteur est enregistré avec le partenaire commercial.</value></data>
+  <data name="HistoryActorUnknown" xml:space="preserve"><value>Utilisateur inconnu</value></data>
 </root>

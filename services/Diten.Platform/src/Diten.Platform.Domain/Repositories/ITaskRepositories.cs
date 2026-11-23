@@ -348,6 +348,31 @@ public interface ITaskTypeRepository
     Task<bool> UpdateAsync(TaskType type, int expectedVersion, CancellationToken ct = default);
 }
 
+/// <summary>
+/// MOD-0040-FU02 DL-4 (Q-20 A; XMC-001 Q-26) — the two task-type writes that join the record-code engine's transaction: the
+/// type and its ownership row commit together or not at all. A separate narrow interface — <see cref="ITaskTypeRepository"/>
+/// is unchanged.
+/// </summary>
+public interface ITaskTypeTransactionalWriter
+{
+    /// <summary>Inserts the type inside <paramref name="session"/>'s transaction; the tenant comes from the context.</summary>
+    Task CreateAsync(IPlatformTransactionSession session, TaskType type, CancellationToken ct = default);
+
+    /// <summary>
+    /// Writes the new code inside <paramref name="session"/>'s transaction, only on the document the caller read
+    /// (<paramref name="expectedVersion"/>); the version moves on by one. <c>false</c> = another edit landed meanwhile.
+    /// </summary>
+    Task<bool> UpdateCodeAsync(
+        IPlatformTransactionSession session, Guid id, string code, int expectedVersion, CancellationToken ct = default);
+}
+
+/// <summary>MOD-0040-FU02 DL-4 (Q-21 C) — whether any task was ever opened with a type; the code change's usage lock reads it.</summary>
+public interface ITaskTypeUsageReader
+{
+    /// <summary>True when the tenant holds at least one task of this type — soft-deleted tasks included.</summary>
+    Task<bool> HasTasksAsync(Guid typeId, CancellationToken ct = default);
+}
+
 // WP-DM-DCP005-DEADCODE-01 — IDocumentReferenceListRepository (DCP-005 slice 2, the CSV document reference
 // list) was removed here: its one implementation's every method had zero live callers (measured — including
 // GetEntriesByUidsAsync, whose own doc comment claimed it was "used to freeze a citation and to resolve a task

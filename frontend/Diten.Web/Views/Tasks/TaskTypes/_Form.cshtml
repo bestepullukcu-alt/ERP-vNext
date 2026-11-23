@@ -75,19 +75,40 @@
                     <h6 class="text-uppercase text-heading fw-semibold mb-4">@Localizer["IdentitySection"]</h6>
                     <div class="row g-3">
                         <div class="col-12 col-md-4">
-                            <label asp-for="Code" class="form-label fw-medium">@Localizer["Code"] <span class="text-danger">*</span></label>
                             @if (isEdit)
                             {
-                                @* ⚠ READ-ONLY ONCE CREATED. Tasks already opened under this type carry the code as
+                                @* ⚠ READ-ONLY ON THIS FORM. Tasks already opened under this type carry the code as
                                    their identity; changing it rewrites what those records say they are. The value
                                    still posts so the server can COMPARE it — and it refuses a different one rather
-                                   than quietly keeping the stored one. *@
+                                   than quietly keeping the stored one. MOD-0040-FU02 DL-4: a reasoned change is its
+                                   own section on the edit screen (Edit.cshtml), never this input. *@
+                                <label asp-for="Code" class="form-label fw-medium">@Localizer["Code"]</label>
                                 <input asp-for="Code" class="form-control" readonly />
                                 <div class="form-text">@Localizer["CodeImmutableHint"]</div>
                             }
+                            else if (Model.CodeRequired)
+                            {
+                                @* MOD-0040-FU02 DL-4 (Q-25 B) — the tenant has no usable group prefix, so the service
+                                   cannot give a system code: the code is typed, and it is required. No placeholder —
+                                   there is no code to suggest. This is the ONLY branch that marks the input. *@
+                                <label asp-for="Code" class="form-label fw-medium">@Localizer["Code"] <span class="text-danger">*</span></label>
+                                <input asp-for="Code" class="form-control" maxlength="40" required data-required="true" />
+                                <span asp-validation-for="Code" class="text-danger small mt-1"></span>
+                            }
                             else
                             {
-                                <input asp-for="Code" class="form-control" maxlength="40" placeholder="@Localizer["CodePlaceholder"]" required />
+                                @* MOD-0040-FU02 DL-4 — optional: left blank, the type gets the system code on save. The
+                                   placeholder is the code the service suggests now (a suggestion, not a reservation);
+                                   none when the preview could not be read. *@
+                                <label asp-for="Code" class="form-label fw-medium">@Localizer["Code"]</label>
+                                <input asp-for="Code" class="form-control" maxlength="40" placeholder="@Model.SuggestedCode" />
+                                <div class="form-text">
+                                    @Localizer["RecordCodeAssignedOnSave"]
+                                    @if (!string.IsNullOrWhiteSpace(Model.SuggestedCode))
+                                    {
+                                        <span class="d-block">@Localizer["RecordCodeSuggested"]: <span class="fw-medium">@Model.SuggestedCode</span></span>
+                                    }
+                                </div>
                                 <span asp-validation-for="Code" class="text-danger small mt-1"></span>
                             }
                         </div>
@@ -96,6 +117,25 @@
                             <input asp-for="Name" class="form-control" maxlength="160" required />
                             <span asp-validation-for="Name" class="text-danger small mt-1"></span>
                         </div>
+                        @if (!isEdit)
+                        {
+                            @* MOD-0040-FU02 DL-4 — a typed code needs a reason (sent only when a code is typed; its
+                               length rule is the server's). Required only where the code is. *@
+                            <div class="col-12">
+                                @if (Model.CodeRequired)
+                                {
+                                    <div class="alert alert-warning mb-3" role="alert">@Localizer["RecordCodeManualRequired"]</div>
+                                    <label asp-for="CodeReason" class="form-label fw-medium">@Localizer["RecordCodeReason"] <span class="text-danger">*</span></label>
+                                    <textarea asp-for="CodeReason" class="form-control" rows="2" maxlength="500" required data-required="true"></textarea>
+                                }
+                                else
+                                {
+                                    <label asp-for="CodeReason" class="form-label fw-medium">@Localizer["RecordCodeReason"]</label>
+                                    <textarea asp-for="CodeReason" class="form-control" rows="2" maxlength="500"></textarea>
+                                }
+                                <span asp-validation-for="CodeReason" class="text-danger small mt-1"></span>
+                            </div>
+                        }
                         <div class="col-12">
                             <label asp-for="Description" class="form-label fw-medium">@Localizer["Description"]</label>
                             <textarea asp-for="Description" class="form-control" rows="2" maxlength="1000"></textarea>

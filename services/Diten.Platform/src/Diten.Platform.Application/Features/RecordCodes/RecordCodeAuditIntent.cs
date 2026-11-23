@@ -244,6 +244,25 @@ public static class RecordCodeAuditIntent
         string? allocationIdempotencyKey,
         CancellationToken cancellationToken)
     {
+        ArgumentNullException.ThrowIfNull(claim);
+        return EnqueueClaimedAsync(writer, session, claim, claim.TenantId, claim.TenantId, callerService, allocationIdempotencyKey, cancellationToken);
+    }
+
+    /// <summary>
+    /// DL-4 (§21.6) — Table E with the tenant the row is filed under and its target named by the caller: the tenant arm
+    /// passes the claim's tenant twice; the Platform arm (Table E-P) files under the platform audit tenant with no target
+    /// and has no DL-1 ledger key (a tenant-less system code comes from the platform counter).
+    /// </summary>
+    public static Task<bool> EnqueueClaimedAsync(
+        ITransactionalAuditOutboxWriter writer,
+        IPlatformTransactionSession session,
+        RecordCodeClaim claim,
+        Guid recordTenantId,
+        Guid? targetTenantId,
+        string callerService,
+        string? allocationIdempotencyKey,
+        CancellationToken cancellationToken)
+    {
         ArgumentNullException.ThrowIfNull(writer);
         ArgumentNullException.ThrowIfNull(claim);
         var metadata = new Dictionary<string, object?>
@@ -256,14 +275,14 @@ public static class RecordCodeAuditIntent
         {
             metadata["Reason"] = claim.Reason;
         }
-        else
+        else if (targetTenantId is not null)
         {
             metadata["AllocationIdempotencyKey"] = allocationIdempotencyKey;
         }
 
         return writer.TryEnqueueAsync(session, new AuditOutboxWriteRequest
         {
-            TenantId = claim.TenantId,
+            TenantId = recordTenantId,
             CorrelationId = CorrelationOf(claim.CorrelationId),
             IdempotencyKey = $"record-code:claimed:{claim.Id:N}",
             RequestType = ClaimRequestType,
@@ -273,7 +292,7 @@ public static class RecordCodeAuditIntent
             Intent = new TransactionOwnedAuditIntent
             {
                 Category = AuditCategory.PlatformConfiguration,
-                TargetTenantId = claim.TenantId,
+                TargetTenantId = targetTenantId,
                 SourceService = callerService,
                 SourceModule = SourceModule,
                 AfterState = new Dictionary<string, object?>
@@ -301,12 +320,27 @@ public static class RecordCodeAuditIntent
         string callerService,
         CancellationToken cancellationToken)
     {
+        ArgumentNullException.ThrowIfNull(replacement);
+        return EnqueueChangedAsync(writer, session, retired, replacement, replacement.TenantId, replacement.TenantId, callerService, cancellationToken);
+    }
+
+    /// <summary>DL-4 (§21.6) — Table F with the filing tenant and the target named by the caller (Table F-P: platform audit tenant, no target).</summary>
+    public static Task<bool> EnqueueChangedAsync(
+        ITransactionalAuditOutboxWriter writer,
+        IPlatformTransactionSession session,
+        RecordCodeClaim retired,
+        RecordCodeClaim replacement,
+        Guid recordTenantId,
+        Guid? targetTenantId,
+        string callerService,
+        CancellationToken cancellationToken)
+    {
         ArgumentNullException.ThrowIfNull(writer);
         ArgumentNullException.ThrowIfNull(retired);
         ArgumentNullException.ThrowIfNull(replacement);
         return writer.TryEnqueueAsync(session, new AuditOutboxWriteRequest
         {
-            TenantId = replacement.TenantId,
+            TenantId = recordTenantId,
             CorrelationId = CorrelationOf(replacement.CorrelationId),
             IdempotencyKey = $"record-code:changed:{replacement.Id:N}",
             RequestType = ChangeRequestType,
@@ -316,7 +350,7 @@ public static class RecordCodeAuditIntent
             Intent = new TransactionOwnedAuditIntent
             {
                 Category = AuditCategory.PlatformConfiguration,
-                TargetTenantId = replacement.TenantId,
+                TargetTenantId = targetTenantId,
                 SourceService = callerService,
                 SourceModule = SourceModule,
                 BeforeState = new Dictionary<string, object?> { ["Code"] = retired.Code },
@@ -342,11 +376,26 @@ public static class RecordCodeAuditIntent
         string callerService,
         CancellationToken cancellationToken)
     {
+        ArgumentNullException.ThrowIfNull(claim);
+        return EnqueueLockedAsync(writer, session, claim, lockedAtUtc, claim.TenantId, claim.TenantId, callerService, cancellationToken);
+    }
+
+    /// <summary>DL-4 (§21.6) — Table G with the filing tenant and the target named by the caller.</summary>
+    public static Task<bool> EnqueueLockedAsync(
+        ITransactionalAuditOutboxWriter writer,
+        IPlatformTransactionSession session,
+        RecordCodeClaim claim,
+        DateTime lockedAtUtc,
+        Guid recordTenantId,
+        Guid? targetTenantId,
+        string callerService,
+        CancellationToken cancellationToken)
+    {
         ArgumentNullException.ThrowIfNull(writer);
         ArgumentNullException.ThrowIfNull(claim);
         return writer.TryEnqueueAsync(session, new AuditOutboxWriteRequest
         {
-            TenantId = claim.TenantId,
+            TenantId = recordTenantId,
             CorrelationId = CorrelationOf(claim.CorrelationId),
             IdempotencyKey = $"record-code:locked:{claim.Id:N}",
             RequestType = LockRequestType,
@@ -356,7 +405,7 @@ public static class RecordCodeAuditIntent
             Intent = new TransactionOwnedAuditIntent
             {
                 Category = AuditCategory.PlatformConfiguration,
-                TargetTenantId = claim.TenantId,
+                TargetTenantId = targetTenantId,
                 SourceService = callerService,
                 SourceModule = SourceModule,
                 BeforeState = new Dictionary<string, object?> { ["LockedAtUtc"] = null },
@@ -379,6 +428,22 @@ public static class RecordCodeAuditIntent
         ITransactionalAuditRefusalWriter writer,
         IPlatformTransactionExecutor transactions,
         RecordCodeAssignmentRefusal refusal,
+        CancellationToken cancellationToken)
+    {
+        ArgumentNullException.ThrowIfNull(refusal);
+        return EnqueueAssignmentRefusalAsync(writer, transactions, refusal, refusal.RecordTenantId, refusal.TargetTenantId, cancellationToken);
+    }
+
+    /// <summary>
+    /// DL-4 (§21.6) — Table H with the filing tenant and the target named by the caller; the two tenant members of
+    /// <paramref name="refusal"/> are not read. The Platform arm files under the platform audit tenant with no target.
+    /// </summary>
+    public static Task<bool> EnqueueAssignmentRefusalAsync(
+        ITransactionalAuditRefusalWriter writer,
+        IPlatformTransactionExecutor transactions,
+        RecordCodeAssignmentRefusal refusal,
+        Guid recordTenantId,
+        Guid? targetTenantId,
         CancellationToken cancellationToken)
     {
         ArgumentNullException.ThrowIfNull(writer);
@@ -407,7 +472,7 @@ public static class RecordCodeAuditIntent
 
         var request = new AuditOutboxWriteRequest
         {
-            TenantId = refusal.RecordTenantId,
+            TenantId = recordTenantId,
             CorrelationId = CorrelationOf(refusal.CorrelationId),
             IdempotencyKey = $"record-code:assignment-refused:{Guid.NewGuid():N}",
             RequestType = refusal.RequestType,
@@ -417,7 +482,7 @@ public static class RecordCodeAuditIntent
             Intent = new TransactionOwnedAuditIntent
             {
                 Category = AuditCategory.PlatformConfiguration,
-                TargetTenantId = refusal.TargetTenantId,
+                TargetTenantId = targetTenantId,
                 SourceService = refusal.SourceService,
                 SourceModule = SourceModule,
                 Metadata = metadata

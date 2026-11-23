@@ -7,5 +7,11 @@ public enum RecordCodeClaimOrigin
     System = 1,
 
     /// <summary>A code the user typed, with a reason (RCS-001 §2, §5.9, §5.10).</summary>
-    Manual = 2
+    Manual = 2,
+
+    /// <summary>
+    /// DL-4 (F-1 c) — a code given before the engine existed, taken into the ledger afterwards. In DL-4 only when a
+    /// subscription plan's stored code is changed: written and retired in that change's transaction.
+    /// </summary>
+    Legacy = 3
 }

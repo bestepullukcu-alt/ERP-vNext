@@ -135,4 +135,106 @@
   <data name="ClosureDispositionCancelled" xml:space="preserve">
     <value>Cancelar</value>
   </data>
+  <data name="RecordCodeAssignedOnSave" xml:space="preserve">
+    <value>Si se deja en blanco, el sistema asigna el código al guardar el registro.</value>
+  </data>
+  <data name="RecordCodeSuggested" xml:space="preserve">
+    <value>Código sugerido</value>
+  </data>
+  <data name="RecordCodeReason" xml:space="preserve">
+    <value>Motivo del código</value>
+  </data>
+  <data name="RecordCodeHistory" xml:space="preserve">
+    <value>Historial del código</value>
+  </data>
+  <data name="RecordCodeOrigin" xml:space="preserve">
+    <value>Origen</value>
+  </data>
+  <data name="RecordCodeOriginSystem" xml:space="preserve">
+    <value>Asignado por el sistema</value>
+  </data>
+  <data name="RecordCodeOriginManual" xml:space="preserve">
+    <value>Introducido por un usuario</value>
+  </data>
+  <data name="RecordCodeStatus" xml:space="preserve">
+    <value>Estado del código</value>
+  </data>
+  <data name="RecordCodeStatusActive" xml:space="preserve">
+    <value>En uso</value>
+  </data>
+  <data name="RecordCodeStatusRetired" xml:space="preserve">
+    <value>Retirado</value>
+  </data>
+  <data name="RecordCodeChangedBy" xml:space="preserve">
+    <value>Registrado por</value>
+  </data>
+  <data name="RecordCodeChangedAt" xml:space="preserve">
+    <value>Registrado el</value>
+  </data>
+  <data name="RecordCodeLegacy" xml:space="preserve">
+    <value>Código antiguo: se asignó antes del servicio de códigos y no puede cambiarse.</value>
+  </data>
+  <data name="RecordCodeChange" xml:space="preserve">
+    <value>Cambiar el código</value>
+  </data>
+  <data name="RecordCodeNewCode" xml:space="preserve">
+    <value>Nuevo código</value>
+  </data>
+  <data name="RecordCodeManualRequired" xml:space="preserve">
+    <value>No hay un prefijo de grupo definido para este inquilino, por lo que no puede asignarse un código del sistema. Introduzca el código; el motivo es obligatorio.</value>
+  </data>
+  <data name="RecordCodeGroupPrefixMissing" xml:space="preserve">
+    <value>No hay un prefijo de grupo definido para este inquilino; no puede asignarse un código del sistema.</value>
+  </data>
+  <data name="RecordCodeGroupPrefixMismatch" xml:space="preserve">
+    <value>El prefijo de grupo de este inquilino no coincide con el prefijo de codificación de documentos; no puede asignarse un código del sistema.</value>
+  </data>
+  <data name="RecordCodeTenantNotActive" xml:space="preserve">
+    <value>El inquilino no está activo; no pueden asignarse códigos.</value>
+  </data>
+  <data name="RecordCodeReasonRequired" xml:space="preserve">
+    <value>Un código introducido requiere un motivo de 10 a 500 caracteres.</value>
+  </data>
+  <data name="RecordCodeManualFormatInvalid" xml:space="preserve">
+    <value>El código solo puede contener letras, dígitos y guiones simples entre ellos, de 2 a 40 caracteres.</value>
+  </data>
+  <data name="RecordCodePatternReserved" xml:space="preserve">
+    <value>Este código tiene la forma de un código del sistema y no puede introducirse a mano.</value>
+  </data>
+  <data name="RecordCodeTaken" xml:space="preserve">
+    <value>Este código está en uso o ya se usó; un código nunca se asigna dos veces.</value>
+  </data>
+  <data name="RecordCodeAlreadyAssigned" xml:space="preserve">
+    <value>Este registro ya tiene un código.</value>
+  </data>
+  <data name="RecordCodeConflict" xml:space="preserve">
+    <value>El código cambió mientras tanto. Recargue la página e inténtelo de nuevo.</value>
+  </data>
+  <data name="RecordCodeLocked" xml:space="preserve">
+    <value>El código está en uso y ya no puede cambiarse.</value>
+  </data>
+  <data name="RecordCodeUnchanged" xml:space="preserve">
+    <value>El nuevo código es igual al actual.</value>
+  </data>
+  <data name="RecordCodeImmutable" xml:space="preserve">
+    <value>Este código no puede cambiarse.</value>
+  </data>
+  <data name="RecordCodeCollision" xml:space="preserve">
+    <value>No se encontró un código del sistema libre. Introduzca un código o inténtelo de nuevo.</value>
+  </data>
+  <data name="RecordCodeNotAssigned" xml:space="preserve">
+    <value>Este registro no tiene un código en el historial.</value>
+  </data>
+  <data name="RecordCodeRequestInvalid" xml:space="preserve">
+    <value>La solicitud de código no es válida. El motivo solo se indica junto con un código introducido.</value>
+  </data>
+  <data name="RecordCodePermissionMissing" xml:space="preserve">
+    <value>No tiene permiso para asignar o cambiar este código.</value>
+  </data>
+  <data name="RecordCodeForbidden" xml:space="preserve">
+    <value>Este código no puede asignarse desde aquí.</value>
+  </data>
+  <data name="RecordCodeUnavailable" xml:space="preserve">
+    <value>El código no pudo guardarse en este momento; no se cambió nada. Inténtelo de nuevo.</value>
+  </data>
 </root>

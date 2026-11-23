@@ -58,6 +58,24 @@ public sealed class SubscriptionPlansController : CustomBaseController
         return CreateActionResultInstance(response);
     }
 
+    /// <summary>MOD-0040-FU02 DL-4 — the system code a new plan would get if none is typed (<c>PLN-…</c>): a suggestion, never reserved.</summary>
+    [HttpGet("code-preview")]
+    [HasPermission("platform.subscription-plans.create")]
+    public async Task<IActionResult> GetCodePreview(CancellationToken ct)
+    {
+        var response = await _mediator.Send(new GetSubscriptionPlanCodePreviewQuery(), ct);
+        return CreateActionResultInstance(response);
+    }
+
+    /// <summary>MOD-0040-FU02 DL-4 — every code the plan held, oldest first.</summary>
+    [HttpGet("{id:guid}/code-history")]
+    [HasPermission("platform.subscription-plans.read")]
+    public async Task<IActionResult> GetCodeHistory(Guid id, CancellationToken ct)
+    {
+        var response = await _mediator.Send(new GetSubscriptionPlanCodeHistoryQuery(id), ct);
+        return CreateActionResultInstance(response);
+    }
+
     [HttpGet("{id:guid}")]
     [HasPermission("platform.subscription-plans.read")]
     public async Task<IActionResult> GetById(Guid id, CancellationToken ct)

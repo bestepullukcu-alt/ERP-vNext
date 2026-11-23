@@ -41,7 +41,10 @@ public static class CycleCountIndexConfiguration
             new(counts.Ascending(x => x.TenantId).Ascending(x => x.LegalEntityId).Ascending(x => x.Status).Ascending(x => x.PlannedDate),
                 new CreateIndexOptions { Name = "ix_wms_count_status_planned" }),
             new(counts.Ascending(x => x.TenantId).Ascending(x => x.LegalEntityId).Ascending(x => x.WarehouseId).Ascending(x => x.Status),
-                new CreateIndexOptions { Name = "ix_wms_count_warehouse_status" })
+                new CreateIndexOptions { Name = "ix_wms_count_warehouse_status" }),
+            // MOD-0181-FU01 (pack §4.2): the list's assignedTo / unassigned filter with status
+            new(counts.Ascending(x => x.TenantId).Ascending(x => x.LegalEntityId).Ascending(x => x.AssignedTo).Ascending(x => x.Status),
+                new CreateIndexOptions { Name = "ix_wms_count_assignee_status" })
         ], ct);
 
         var lines = Builders<CycleCountLine>.IndexKeys;

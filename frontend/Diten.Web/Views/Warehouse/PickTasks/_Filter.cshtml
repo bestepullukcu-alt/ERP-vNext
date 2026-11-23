@@ -33,6 +33,14 @@
                         </select>
                     </div>
 
+                    @* MOD-0180 X-7: the wave filter (listPickTasks waveId). A wave gets here from the link on the wave's detail page, from the
+                       wave exception queue or from a wave number in the list's "Dalga" column; with it the list is in the wave's route order. *@
+                    <div class="filter-chip filter-wave">
+                        <select id="filterWave" class="form-select form-select-sm" aria-label="@Localizer["FilterWave"]">
+                            <option value="">@Localizer["FilterWaveAll"]</option>
+                        </select>
+                    </div>
+
                     <small id="pick-picker-unavailable" class="text-muted d-none"></small>
 
                     <div class="ms-auto d-flex gap-3">

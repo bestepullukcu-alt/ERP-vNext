@@ -7,6 +7,8 @@ using Diten.InventoryService.Domain.CycleCounting.Enums;
 using Diten.InventoryService.Domain.CycleCounting.Repositories;
 using Diten.InventoryService.Domain.CycleCounting.Rules;
 using Diten.InventoryService.Domain.Enums;
+using Diten.InventoryService.Domain.Traceability.Repositories;
+using Diten.InventoryService.Domain.Traceability.Rules;
 using MediatR;
 
 namespace Diten.InventoryService.Application.Features.CycleCounts.Handlers.CommandHandlers;
@@ -19,15 +21,26 @@ namespace Diten.InventoryService.Application.Features.CycleCounts.Handlers.Comma
 /// <c>Snapshot</c> lines and the <c>Released</c> event (counts only — no expected quantity, F-13). PRODUCT-MASTER's serial flags are read
 /// OUTSIDE the transaction, from a plain pre-read of the scope's SKUs: a SKU that arrives between that pre-read and the snapshot ends the attempt
 /// without a write and its flags are read before the next attempt (at most three). No ledger movement is ever blocked (Q-6 = B).
+/// <para>MOD-0181-FU01 (pack §8.1, AC-5): the same pre-read (<c>ScopePreviewAsync</c> — the scope's bins, SKU keys and registered lot ids) also
+/// fills the display values before the transaction opens: SKU code / name from the SAME <c>getSku</c> call as the serial flag, the bin codes
+/// from ONE location read, the lot numbers from ONE lot read. A key that was read and has no value is cached as "none" (never read again). The
+/// snapshot transaction writes the lines from that cache only — no read and no HTTP call inside it; a SKU, bin or lot that arrives in between
+/// takes the same fallback as a late SKU flag. A display value that cannot be read never refuses the release. The <c>Released</c> event does not
+/// carry them.</para>
 /// </summary>
 public sealed class ReleaseCycleCountHandler : CycleCountCommandHandler, IRequestHandler<ReleaseCycleCountCommand, Response<CycleCountDto>>
 {
     private const int MaxAttempts = 3;
 
     private readonly CycleCountProductFlags _products;
+    private readonly ILotRepository _lots;
 
-    public ReleaseCycleCountHandler(ICycleCountRepository repository, CycleCountSupport support, CycleCountProductFlags products)
-        : base(repository, support) => _products = products;
+    public ReleaseCycleCountHandler(ICycleCountRepository repository, CycleCountSupport support, CycleCountProductFlags products, ILotRepository lots)
+        : base(repository, support)
+    {
+        _products = products;
+        _lots = lots;
+    }
 
     public async Task<Response<CycleCountDto>> Handle(ReleaseCycleCountCommand request, CancellationToken ct)
     {
@@ -43,15 +56,15 @@ public sealed class ReleaseCycleCountHandler : CycleCountCommandHandler, IReques
         var snapshotAt = Support.Now();
         var scope = new CycleCountScopeRequest(count.WarehouseId, count.CountType == CycleCountType.Full, count.ScopeLocationIds, count.ScopeSkuIds,
             CycleCountRules.WindowStart(snapshotAt));
-        var flags = new Dictionary<(Guid ItemId, Guid SkuId, SkuLevel Level), bool>();
+        var shown = new DisplayCache();
         // DL-3 (Q-24 = A): the line limit is the company setting (default 2000)
         var limit = CycleCountPolicy.Of(await Repository.FindSettingsAsync(ct)).MaxLinesPerCount;
         try
         {
-            // the flags of the scope's SKUs BEFORE the snapshot transaction (no HTTP call while it is open): normally ONE snapshot attempt
-            var (known, refusal) = await _products.SerialFlagsAsync<CycleCountDto>(await Repository.ScopeSkusAsync(scope, ct), ct);
-            if (refusal is not null) return refusal;
-            foreach (var (key, value) in known!) flags[key] = value;
+            // the flags of the scope's SKUs — and the display values of its SKUs, bins and lots — BEFORE the snapshot transaction (no HTTP call
+            // and no extra read while it is open): normally ONE snapshot attempt
+            var preview = await Repository.ScopePreviewAsync(scope, ct);
+            if (await FillAsync(shown, preview.Skus, preview.BinIds, preview.LotIds, ct) is { } refusal) return refusal;
         }
         catch (CycleCountInventoryUnavailableException)
         {
@@ -63,7 +76,7 @@ public sealed class ReleaseCycleCountHandler : CycleCountCommandHandler, IReques
             Attempt result;
             try
             {
-                result = await TryReleaseAsync(count, scope, snapshotAt, flags, limit, request.IdempotencyKey, fingerprint, ct);
+                result = await TryReleaseAsync(count, scope, snapshotAt, shown, limit, request.IdempotencyKey, fingerprint, ct);
             }
             catch (CycleCountDuplicateException ex)
             {
@@ -87,9 +100,8 @@ public sealed class ReleaseCycleCountHandler : CycleCountCommandHandler, IReques
                 case AttemptKind.Lost:
                     return await ReplayAsync(count.Id, op, request.IdempotencyKey, fingerprint, ct) ?? CycleCountSupport.Conflict<CycleCountDto>();
                 case AttemptKind.NeedsFlags:
-                    var (read, refusal) = await _products.SerialFlagsAsync<CycleCountDto>(result.MissingFlags!, ct);
-                    if (refusal is not null) return refusal;
-                    foreach (var (key, value) in read!) flags[key] = value;
+                    // only a race: a SKU, bin or lot that reached the scope after the pre-read — read outside the transaction, then try again
+                    if (await FillAsync(shown, result.MissingFlags!, result.MissingBins!, result.MissingLots!, ct) is { } refusal) return refusal;
                     break;
             }
         }
@@ -106,10 +118,55 @@ public sealed class ReleaseCycleCountHandler : CycleCountCommandHandler, IReques
     }
 
     private sealed record Attempt(AttemptKind Kind, CycleCount? Count = null, Response<CycleCountDto>? Refusal = null,
-        IReadOnlyList<(Guid ItemId, Guid SkuId, SkuLevel Level)>? MissingFlags = null);
+        IReadOnlyList<(Guid ItemId, Guid SkuId, SkuLevel Level)>? MissingFlags = null, IReadOnlyList<Guid>? MissingBins = null,
+        IReadOnlyList<Guid>? MissingLots = null);
 
-    private async Task<Attempt> TryReleaseAsync(CycleCount count, CycleCountScopeRequest scope, DateTimeOffset snapshotAt,
-        IReadOnlyDictionary<(Guid ItemId, Guid SkuId, SkuLevel Level), bool> flags, int limit, string key, string fingerprint, CancellationToken ct)
+    /// <summary>
+    /// What the release read OUTSIDE its snapshot transaction, by key: the SKU's serial flag with its code / name, the bin's code and the
+    /// registered lot's number. A key that is present with a null value was read and has none — it is not read again.
+    /// </summary>
+    private sealed class DisplayCache
+    {
+        public Dictionary<(Guid ItemId, Guid SkuId, SkuLevel Level), CycleCountProductFlags.CycleCountSkuFlags> Skus { get; } = [];
+
+        public Dictionary<Guid, string?> BinCodes { get; } = [];
+
+        public Dictionary<Guid, string?> LotNumbers { get; } = [];
+
+        /// <summary>Pack §4.1: a registered lot's number from the cache; a typed lot text is the number itself; no lot, no number.</summary>
+        public string? LotNumber(string? lotId)
+            => LotPostingRules.IsRegisteredLotForm(lotId, out var id) ? LotNumbers.GetValueOrDefault(id) : CycleCountSupport.Trimmed(lotId);
+    }
+
+    /// <summary>
+    /// Reads — outside any transaction, in this order — the PRODUCT-MASTER flags + code / name of <paramref name="skus"/> (one <c>getSku</c> per
+    /// SKU), the codes of <paramref name="bins"/> (one read) and the numbers of <paramref name="lots"/> (one read) into the cache. Only the
+    /// PRODUCT-MASTER read can refuse (as before MOD-0181-FU01); a bin or lot without a value is cached as none.
+    /// </summary>
+    private async Task<Response<CycleCountDto>?> FillAsync(DisplayCache shown, IReadOnlyCollection<(Guid ItemId, Guid SkuId, SkuLevel Level)> skus,
+        IReadOnlyCollection<Guid> bins, IReadOnlyCollection<Guid> lots, CancellationToken ct)
+    {
+        var (read, refusal) = await _products.SerialFlagsAsync<CycleCountDto>(skus, ct);
+        if (refusal is not null) return refusal;
+        foreach (var (key, value) in read!) shown.Skus[key] = value;
+
+        if (bins.Count > 0)
+        {
+            var codes = (await Repository.LocationNamesAsync(bins, ct)).ToDictionary(x => x.Id, x => CycleCountSupport.Trimmed(x.Code));
+            foreach (var bin in bins) shown.BinCodes[bin] = codes.GetValueOrDefault(bin);
+        }
+
+        if (lots.Count > 0)
+        {
+            var numbers = (await _lots.FindManyAsync(lots, ct)).ToDictionary(x => x.Id, x => CycleCountSupport.Trimmed(x.LotNumber));
+            foreach (var lot in lots) shown.LotNumbers[lot] = numbers.GetValueOrDefault(lot);
+        }
+
+        return null;
+    }
+
+    private async Task<Attempt> TryReleaseAsync(CycleCount count, CycleCountScopeRequest scope, DateTimeOffset snapshotAt, DisplayCache shown, int limit,
+        string key, string fingerprint, CancellationToken ct)
     {
         Attempt result = new(AttemptKind.Lost);
         await Repository.InTransactionAsync(async (session, tx) =>
@@ -132,10 +189,14 @@ public sealed class ReleaseCycleCountHandler : CycleCountCommandHandler, IReques
                 return new CycleCountWriteOutcome(0, count.Id);
             }
 
-            var missing = snapshot.Rows.Select(r => (r.ItemId, r.SkuId, r.SkuLevel)).Distinct().Where(k => !flags.ContainsKey(k)).ToList();
-            if (missing.Count > 0)
+            // a key the pre-read never named (it reached the scope since): name it, write nothing, read it outside the transaction
+            var missing = snapshot.Rows.Select(r => (r.ItemId, r.SkuId, r.SkuLevel)).Distinct().Where(k => !shown.Skus.ContainsKey(k)).ToList();
+            var missingBins = snapshot.Rows.Select(r => r.LocationId).Distinct().Where(b => !shown.BinCodes.ContainsKey(b)).ToList();
+            var missingLots = snapshot.Rows.Select(r => LotPostingRules.IsRegisteredLotForm(r.LotId, out var lot) ? lot : (Guid?)null)
+                .Where(l => l is not null && !shown.LotNumbers.ContainsKey(l.Value)).Select(l => l!.Value).Distinct().ToList();
+            if (missing.Count > 0 || missingBins.Count > 0 || missingLots.Count > 0)
             {
-                result = new Attempt(AttemptKind.NeedsFlags, MissingFlags: missing);
+                result = new Attempt(AttemptKind.NeedsFlags, MissingFlags: missing, MissingBins: missingBins, MissingLots: missingLots);
                 return new CycleCountWriteOutcome(0, count.Id);
             }
 
@@ -151,12 +212,21 @@ public sealed class ReleaseCycleCountHandler : CycleCountCommandHandler, IReques
 
             var lines = snapshot.Rows
                 .OrderBy(r => r.LocationId).ThenBy(r => r.SkuId).ThenBy(r => r.LotId, StringComparer.Ordinal)
-                .Select(r => new CycleCountLine
+                .Select(r =>
                 {
-                    Id = Guid.NewGuid(), CreatedAt = now, Version = 1, CountId = count.Id, WarehouseId = count.WarehouseId, LocationId = r.LocationId,
-                    ItemId = r.ItemId, SkuId = r.SkuId, SkuLevel = r.SkuLevel, LotId = r.LotId, StockStatus = r.StockStatus, BaseUomId = r.BaseUomId,
-                    Origin = CycleCountLineOrigin.Snapshot, ExpectedQuantity = r.OnHand, SerialControlled = flags[(r.ItemId, r.SkuId, r.SkuLevel)],
-                    Status = CycleCountLineStatus.Open
+                    var sku = shown.Skus[(r.ItemId, r.SkuId, r.SkuLevel)];
+                    return new CycleCountLine
+                    {
+                        Id = Guid.NewGuid(), CreatedAt = now, Version = 1, CountId = count.Id, WarehouseId = count.WarehouseId, LocationId = r.LocationId,
+                        ItemId = r.ItemId, SkuId = r.SkuId, SkuLevel = r.SkuLevel, LotId = r.LotId, StockStatus = r.StockStatus, BaseUomId = r.BaseUomId,
+                        Origin = CycleCountLineOrigin.Snapshot, ExpectedQuantity = r.OnHand, SerialControlled = sku.SerialControlled,
+                        Status = CycleCountLineStatus.Open,
+                        // MOD-0181-FU01 (pack §4.1): written once, from the cache only — nothing is read inside this transaction
+                        LocationCode = shown.BinCodes[r.LocationId],
+                        SkuCode = sku.SkuCode,
+                        SkuName = sku.SkuName,
+                        LotNumber = shown.LotNumber(r.LotId)
+                    };
                 }).ToList();
             var claims = snapshot.BinIds.Select(bin => new CycleCountBinClaim
             {

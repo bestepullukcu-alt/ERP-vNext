@@ -19,8 +19,6 @@ const ShipmentDetails = (function () {
     const uuid = () => crypto.randomUUID();
     // Q371: status names are shown localized; the value sent and compared stays the contract's English name.
     const statusLabel = (status) => (L.statuses || {})[status] || status;
-    const authoritativeRoot = () => typeof shipment?.lifecycleCorrelationId === 'string'
-        && uuidPattern.test(shipment.lifecycleCorrelationId) ? shipment.lifecycleCorrelationId : null;
     const token = (form) => form.querySelector('input[name="__RequestVerificationToken"]')?.value || '';
     const text = (id, value) => { document.getElementById(id).textContent = value ?? L.unavailable; };
     const date = (value) => value ? new Intl.DateTimeFormat(document.documentElement.lang || 'en', { dateStyle: 'medium', timeStyle: 'short' }).format(new Date(value)) : L.unavailable;
@@ -112,19 +110,11 @@ const ShipmentDetails = (function () {
         return true;
     };
     // The stock fields as the response carries them. issueTransactionId is INVENTORY's id: the response has no INV- number.
-    // MOD-0183 r9 §24.4 (SB-10, SB-12): names the adapter resolved; a failed or denied read says "name unavailable" with the
-    // reference as stored; never a blank. Product / SKU is one name + canonicalCode pair; issueTransactionId is not a column.
-    // VER F-3: an unresolved reference is returned apart, so the page shows it small and LTR after the text (SB-10).
-    const nameCell = (cell) => cell?.state === 'resolved' ? cell.label
-        : (cell?.reference ? { text: L.nameUnavailable, reference: cell.reference } : L.nameUnavailable);
-    const fillCell = (element, value) => {
-        element.replaceChildren();
-        if (value && typeof value === 'object') {
-            const reference = document.createElement('small');
-            reference.className = 'text-muted ms-1'; reference.dir = 'ltr'; reference.textContent = value.reference;
-            element.append(document.createTextNode(value.text), reference);
-        } else element.textContent = value ?? L.unavailable;
-    };
+    // MOD-0183 r9 §24.4 (SB-12): names the adapter resolved; never a blank. Product / SKU is one name + canonicalCode pair;
+    // issueTransactionId is not a column. r11 §26.3 / CR-6 (DL-9, replaces SB-10): a failed or denied read shows ONLY the
+    // localized "name unavailable" text — the stored id is never shown, for a SKU, a lot, a location or the warehouse.
+    const nameCell = (cell) => cell?.state === 'resolved' ? cell.label : L.nameUnavailable;
+    const fillCell = (element, value) => { element.replaceChildren(); element.textContent = value ?? L.unavailable; };
     const lineCells = (line) => [line.lineNumber, nameCell(line.sku), line.lot ? nameCell(line.lot) : '—',
         nameCell(line.fromLocation), line.quantity, line.uomId || L.unavailable, line.fefoBypassReason || '—'];
     // SB-10 / SB-11a / SB-25: the customer cell never shows an id — a name and code, "old record", "not found" or "name unavailable".
@@ -181,8 +171,8 @@ const ShipmentDetails = (function () {
         shipment = data; text('shipmentNumber', data.shipmentNumber); text('detailStatus', statusText(data.status, data.dispatchState));
         text('detailSource', data.sourceDocumentId); fillCell(document.getElementById('detailWarehouse'), nameCell(data.warehouse)); text('detailCustomer', customerText(data.customer));
         text('detailShipTo', data.shipToReference); void loadCompany();
-        text('detailRoot', data.lifecycleCorrelationId); text('detailPlannedShip', date(data.plannedShipAt)); text('detailPlannedDeliver', date(data.plannedDeliverAt));
-        text('detailCarrier', data.carrierId); text('detailLoad', data.loadId); renderLines(data.lines); renderPod(data.pod); renderActions();
+        text('detailPlannedShip', date(data.plannedShipAt)); text('detailPlannedDeliver', date(data.plannedDeliverAt));
+        renderLines(data.lines); renderPod(data.pod); renderActions();
     };
     const load = async () => {
         const version = ++loadVersion;
@@ -202,12 +192,11 @@ const ShipmentDetails = (function () {
             render(await response.json()); }
         catch (_) { hideSkeleton(); text('shipmentNumber', L.unavailable); showError(L.persistenceUnavailable); }
     };
+    // MOD-0183 r11 R11-7 (DL-8): the service decides the root, so the page does not send it. An intent (one payload of
+    // one kind) mints its X-Correlation-Id with its Idempotency-Key and keeps both for its retries, as create.js does.
     const send = async (kind, payload, form, alertId) => {
-        const correlationId = authoritativeRoot();
-        if (!correlationId) { showError(L.validationError, alertId); return; }
         const body = JSON.stringify(payload); const previous = intents.get(kind);
-        const intent = previous?.body === body && previous?.correlationId === correlationId
-            ? previous : { body, key: uuid(), correlationId }; intents.set(kind, intent);
+        const intent = previous?.body === body ? previous : { body, key: uuid(), correlationId: uuid() }; intents.set(kind, intent);
         const execute = async () => {
             try { const response = await fetch(scoped(`/SupplyChain/Shipments/api/${shipmentId}/${kind}`), { method: 'POST', credentials: 'same-origin',
                 headers: { 'Content-Type': 'application/json', 'RequestVerificationToken': token(form), 'Idempotency-Key': intent.key, 'X-Correlation-Id': intent.correlationId }, body: intent.body });
@@ -245,6 +234,6 @@ const ShipmentDetails = (function () {
     };
     document.addEventListener('DOMContentLoaded', init);
     // localInputValue, parseLocalInput, errorText, statusText and lineCells touch no DOM; they are returned for the Node tests
-    // (Q382, MOD-0183 DL-2), nothing else uses them.
-    return { init, allowedTargets, localInputValue, parseLocalInput, errorText, statusText, lineCells, customerText };
+    // (Q382, MOD-0183 DL-2), nothing else uses them. send is returned for shipment-details-intent.test.mjs (DL-8, CR-7).
+    return { init, allowedTargets, localInputValue, parseLocalInput, errorText, statusText, lineCells, customerText, send };
 })();

@@ -14,6 +14,13 @@ public sealed class CreateBusinessPartnerHandler : IRequestHandler<Commands.Crea
     /// <summary>RCS-001: a group-prefixed BPT code (AC-3). Anything else is not a code this service may store.</summary>
     public static readonly Regex CodeShape = new(@"^[A-Z]{2,5}-BPT-\d{6,}$", RegexOptions.CultureInvariant);
 
+    /// <summary>
+    /// The one refusal that is the create's 403 (AC-3). INT-MAIN-SYNC-01 (Beste 2026-11-23): the port's result type is
+    /// MOD-0289's <see cref="RecordCodeAllocationResult"/>; a business partner keeps its own mapping — only this reason is
+    /// a 403, every other outcome (LEGAL_ENTITY_READ_PERMISSION_MISSING and LEGAL_ENTITY_NOT_FOUND included) is a 503.
+    /// </summary>
+    private const string RecordCodePermissionMissing = "RECORD_CODE_PERMISSION_MISSING";
+
     private readonly IBusinessPartnerRepository _repository;
     private readonly IRecordCodeAllocator _codes;
     private readonly ILogger<CreateBusinessPartnerHandler> _logger;
@@ -60,9 +67,9 @@ public sealed class CreateBusinessPartnerHandler : IRequestHandler<Commands.Crea
         // §8.3 — the code comes from the shared service, group prefix, keyed by the new record's id. No code, no record:
         // there is no fallback code and no local counter (RCS-001 §6).
         var allocation = await AllocateAsync(entity.Id, cancellationToken);
-        if (!allocation.IsSuccessful || allocation.Code is null || !CodeShape.IsMatch(allocation.Code))
+        if (allocation.Outcome != RecordCodeAllocationOutcome.Allocated || allocation.Code is null || !CodeShape.IsMatch(allocation.Code))
         {
-            return allocation is { StatusCode: 403, ReasonCode: RecordCodeAllocation.PermissionMissing }
+            return allocation is { Outcome: RecordCodeAllocationOutcome.PermissionMissing, ReasonCode: RecordCodePermissionMissing }
                 ? BusinessPartnerRefusal.Fail<Guid>(BusinessPartnerErrorCodes.RecordCodePermissionMissing)
                 : BusinessPartnerRefusal.Fail<Guid>(BusinessPartnerErrorCodes.RecordCodeUnavailable);
         }
@@ -102,7 +109,7 @@ public sealed class CreateBusinessPartnerHandler : IRequestHandler<Commands.Crea
         };
     }
 
-    private async Task<RecordCodeAllocation> AllocateAsync(Guid partnerId, CancellationToken cancellationToken)
+    private async Task<RecordCodeAllocationResult> AllocateAsync(Guid partnerId, CancellationToken cancellationToken)
     {
         try
         {
@@ -117,7 +124,7 @@ public sealed class CreateBusinessPartnerHandler : IRequestHandler<Commands.Crea
         {
             // A timeout, a broken connection, a port that is not wired: all "no code" (§8.3).
             _logger.LogWarning(exception, "Record code allocation for a business partner failed; nothing was created.");
-            return RecordCodeAllocation.Unreachable;
+            return RecordCodeAllocationResult.Unavailable("RECORD_CODE_UNREACHABLE");
         }
     }
 

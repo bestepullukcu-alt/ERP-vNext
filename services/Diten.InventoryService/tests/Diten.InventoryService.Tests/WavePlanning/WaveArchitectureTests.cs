@@ -53,10 +53,12 @@ public sealed class WaveArchitectureTests(WaveApiFactory factory) : IClassFixtur
 
         Assert.Equal(14, rows.Count(r => r.Dl1));
         Assert.Equal(["releaseWave", "listWaveTasks"], rows.Where(r => r.Slice == "DL-2").Select(r => r.OperationId));
-        var delivered = rows.Where(r => r.Slice is "DL-1" or "DL-2").ToList();   // the slices delivered so far (DL-2: release, tasks)
+        Assert.Equal(["recallWaveRemaining", "getWaveDashboard", "listWaveExceptions", "getWaveException", "resolveWaveException"],
+            rows.Where(r => r.Slice == "DL-3").Select(r => r.OperationId));
+        var delivered = rows.Where(r => r.Slice is "DL-1" or "DL-2" or "DL-3").ToList();   // the slices delivered so far
         var binding = delivered.Select(r => $"{r.Method} {r.Path} {r.Permission}").Order(StringComparer.Ordinal).ToList();
         var served = Actions().SelectMany(a => a.GetCustomAttributes<HttpMethodAttribute>().Select(h => $"{Route(h)} {Key(a)}")).Order(StringComparer.Ordinal).ToList();
-        Assert.Equal(16, binding.Count);
+        Assert.Equal(21, binding.Count);
         Assert.Equal(binding, served); // the draft's rows of the delivered slices = what the service serves (route, verb, key)
 
         // the test's own operation table (what the contract handler validates) is those rows too
@@ -100,7 +102,9 @@ public sealed class WaveArchitectureTests(WaveApiFactory factory) : IClassFixtur
         await Expect(s.GetAsync($"/api/warehouse/waves/{Id(wave)}/events"), 200);
         await Expect(s.GetSettingsAsync(), 200);
 
-        foreach (var operation in WaveDraftContract.Operations.Where(o => o.OperationId is not ("releaseWave" or "listWaveTasks")))
+        // the DL-2 and DL-3 operations are validated by their own cases (the next test; WaveDl3ApiTests)
+        string[] later = ["releaseWave", "listWaveTasks", "recallWaveRemaining", "getWaveDashboard", "listWaveExceptions", "getWaveException", "resolveWaveException"];
+        foreach (var operation in WaveDraftContract.Operations.Where(o => !later.Contains(o.OperationId)))
         {
             Assert.True(WaveDraftContract.Validated.Keys.Any(k => k.StartsWith(operation.OperationId + " 20", StringComparison.Ordinal)),
                 $"{operation.OperationId} was never validated against the draft");
@@ -116,9 +120,12 @@ public sealed class WaveArchitectureTests(WaveApiFactory factory) : IClassFixtur
         Assert.Equal("WAVE-PLANNING", manifest.ModuleCode);
         Assert.Equal(WaveCentralAudit.Module, manifest.ModuleCode);
         Assert.Equal(180, manifest.SortOrder);
-        Assert.Empty(manifest.Pages); // DL-1: no page yet (the screens come with DL-4 / DL-5)
 
-        var declared = (manifest.ApiPermissions ?? []).Select(p => p.PermissionKey).ToList();
+        // DL-4: the keys are declared by the pages, their actions and the one API permission — together exactly the implemented keys
+        var declared = manifest.Pages.Select(p => p.RequiredPermission)
+            .Concat(manifest.Pages.SelectMany(p => p.Actions ?? []).Select(a => a.PermissionKey))
+            .Concat((manifest.ApiPermissions ?? []).Select(p => p.PermissionKey))
+            .Where(k => !string.IsNullOrEmpty(k)).Select(k => k!).Distinct().ToList();
         Assert.All(manifest.ApiPermissions ?? [], p => Assert.Equal("Tenant", p.Scope));
         Assert.Equal(WavePermissions.Implemented.Order(StringComparer.Ordinal), declared.Order(StringComparer.Ordinal));
         Assert.DoesNotContain(declared, k => k.EndsWith(".delete", StringComparison.Ordinal)); // G-0180-01: no delete key
@@ -126,9 +133,41 @@ public sealed class WaveArchitectureTests(WaveApiFactory factory) : IClassFixtur
         Assert.NotEmpty(WaveControllers());
         Assert.All(WaveControllers(), t => Assert.Equal("Diten.InventoryService.Api.Controllers.WavePlanning", t.Namespace));
         var enforced = Actions().Select(Key).ToList();
-        Assert.Equal(16, enforced.Count);
+        Assert.Equal(21, enforced.Count);
         Assert.All(enforced, k => Assert.NotEqual(string.Empty, k)); // every action carries [HasPermission]
         Assert.Equal(declared.Order(StringComparer.Ordinal), enforced.Distinct().Order(StringComparer.Ordinal));
+    }
+
+    /// <summary>
+    /// AC-48 (DL-4; S-48: declare <c>warehouse.waves.delete</c> → the AC-5 case above is red): the four pages with the key each needs, the menu
+    /// flags, an action for every real button of the screens, and <c>settings.configure</c> as the ONLY API permission.
+    /// </summary>
+    [Fact]
+    public void AC48_the_manifest_declares_the_four_pages_an_action_per_button_and_only_the_setting_key_as_an_API_permission()
+    {
+        var manifest = new WavePlanningManifestProvider().GetManifest();
+
+        Assert.Equal(["WAVES", "WAVEDETAIL", "WAVEPLANNER", "WAVEEXCEPTIONS"], manifest.Pages.OrderBy(p => p.SortOrder).Select(p => p.PageCode));
+        var pages = manifest.Pages.ToDictionary(p => p.PageCode);
+        string?[] Shape(string code) => [pages[code].RoutePath, pages[code].RequiredPermission, pages[code].IsNavigationVisible ? "menu" : "hidden", pages[code].ParentPageCode];
+        Assert.Equal(["/Warehouse/Waves", WavePermissions.Read, "menu", null], Shape("WAVES"));
+        Assert.Equal(["/Warehouse/Waves/Details/{waveId}", WavePermissions.Read, "hidden", "WAVES"], Shape("WAVEDETAIL"));
+        Assert.Equal(["/Warehouse/WavePlanner", WavePermissions.Read, "menu", null], Shape("WAVEPLANNER"));
+        Assert.Equal(["/Warehouse/WaveExceptions", WavePermissions.ExceptionsRead, "menu", null], Shape("WAVEEXCEPTIONS"));
+
+        List<string> Keys(string code) => (pages[code].Actions ?? []).OrderBy(a => a.SortOrder).Select(a => a.PermissionKey!).ToList();
+        Assert.Equal([WavePermissions.Create, WavePermissions.Update, WavePermissions.Release, WavePermissions.Cancel, WavePermissions.Recall], Keys("WAVES"));
+        Assert.Equal([WavePermissions.Release, WavePermissions.Cancel, WavePermissions.Recall], Keys("WAVEDETAIL"));
+        Assert.Equal([WavePermissions.Update], Keys("WAVEPLANNER"));
+        Assert.Equal([WavePermissions.ExceptionsResolve], Keys("WAVEEXCEPTIONS"));
+
+        var actions = manifest.Pages.SelectMany(p => p.Actions ?? []).ToList();
+        Assert.Equal(actions.Count, actions.Select(a => a.ActionCode).Distinct(StringComparer.Ordinal).Count());      // every action code is its own
+        Assert.DoesNotContain(actions, a => a.PermissionKey!.Contains("delete", StringComparison.OrdinalIgnoreCase)); // no delete, no bulk-delete (G-0180-01)
+        Assert.DoesNotContain(actions, a => a.ActionCode.Contains("DELETE", StringComparison.Ordinal));
+        Assert.DoesNotContain(actions, a => a.PermissionKey == WavePermissions.SettingsConfigure);                     // no screen offers the setting (Q-6 = B)
+
+        Assert.Equal([WavePermissions.SettingsConfigure], (manifest.ApiPermissions ?? []).Select(p => p.PermissionKey));
     }
 
     /// <summary>
@@ -164,10 +203,12 @@ public sealed class WaveArchitectureTests(WaveApiFactory factory) : IClassFixtur
         var routes = Actions().SelectMany(a => a.GetCustomAttributes<HttpMethodAttribute>().Select(h => $"{h.HttpMethods.Single()} {h.Template}")).Order(StringComparer.Ordinal);
         Assert.Equal(
             [
-                "GET waves", "GET waves/candidates", "GET waves/settings/{warehouseId}", "GET waves/{waveId:guid}", "GET waves/{waveId:guid}/events",
+                "GET waves", "GET waves/candidates", "GET waves/dashboard", "GET waves/exceptions", "GET waves/exceptions/{exceptionId:guid}",
+                "GET waves/settings/{warehouseId}", "GET waves/{waveId:guid}", "GET waves/{waveId:guid}/events",
                 "GET waves/{waveId:guid}/load", "GET waves/{waveId:guid}/orders", "GET waves/{waveId:guid}/suggestions", "GET waves/{waveId:guid}/tasks",
-                "POST waves", "POST waves/settings/{warehouseId}/update", "POST waves/{waveId:guid}/cancel", "POST waves/{waveId:guid}/orders",
-                "POST waves/{waveId:guid}/orders/remove", "POST waves/{waveId:guid}/release", "POST waves/{waveId:guid}/update"
+                "POST waves", "POST waves/exceptions/{exceptionId:guid}/resolve", "POST waves/settings/{warehouseId}/update", "POST waves/{waveId:guid}/cancel",
+                "POST waves/{waveId:guid}/orders", "POST waves/{waveId:guid}/orders/remove", "POST waves/{waveId:guid}/recall", "POST waves/{waveId:guid}/release",
+                "POST waves/{waveId:guid}/update"
             ],
             routes);
     }
@@ -215,7 +256,7 @@ public sealed class WaveArchitectureTests(WaveApiFactory factory) : IClassFixtur
         var types = typeof(Wave).Assembly.GetTypes()
             .Where(t => t.Namespace?.StartsWith("Diten.InventoryService.Domain.WavePlanning", StringComparison.Ordinal) == true && typeof(EntityBase).IsAssignableFrom(t))
             .ToList();
-        Assert.Equal(["Wave", "WaveEvent", "WaveOrder", "WaveOutboundDocument", "WaveTaskDocument", "WaveWarehouseSettings"],
+        Assert.Equal(["Wave", "WaveEvent", "WaveException", "WaveOrder", "WaveOutboundDocument", "WaveTaskDocument", "WaveTaskEventDocument", "WaveWarehouseSettings"],
             types.Select(t => t.Name).Order(StringComparer.Ordinal));
         var all = typeof(Wave).Assembly.GetTypes().Where(t => t.Namespace?.StartsWith("Diten.InventoryService.Domain.WavePlanning", StringComparison.Ordinal) == true);
         var carriers = all.Where(t => t.GetProperties().Any(p => p.Name is "OnHand" or "Available" or "Reserved")).Select(t => t.Name).ToList();
@@ -261,7 +302,7 @@ public sealed class WaveArchitectureTests(WaveApiFactory factory) : IClassFixtur
 
         // the wave store itself writes only its own collections
         var store = Assert.Single(files, f => f.RelativePath.Replace('\\', '/').EndsWith("/WaveRepository.cs", StringComparison.Ordinal));
-        Assert.Equal(["WaveCollections.Events", "WaveCollections.Orders", "WaveCollections.Settings", "WaveCollections.Waves"],
+        Assert.Equal(["WaveCollections.Events", "WaveCollections.Exceptions", "WaveCollections.Orders", "WaveCollections.Settings", "WaveCollections.Waves"],
             Regex.Matches(SourceScan.WithoutComments(store.Body), @"GetCollection<\w+>\((\w+\.\w+)\)").Select(m => m.Groups[1].Value).Order(StringComparer.Ordinal));
     }
 }

@@ -2,6 +2,7 @@ using System.Globalization;
 using System.Net;
 using System.Net.Http.Json;
 using System.Text.Json;
+using System.Text.Json.Nodes;
 using Diten.Web.Models.MasterData;
 using Diten.Web.Views.MasterData.BusinessPartners;
 using Microsoft.AspNetCore.Authorization;
@@ -247,9 +248,71 @@ public sealed class BusinessPartnersController : MasterDataGatewayController
     public Task<IActionResult> Detail(Guid id, CancellationToken ct)
         => ForwardAsync(HttpMethod.Get, $"{ServicePath}/{id}", null, ct, ReadPermission);
 
+    /// <summary>
+    /// The partner's history as MDM answered it — plus, WEB-ACTOR-NAME-01 (Beste 2026-11-23), <c>actorName</c> on every entry whose
+    /// actor is a user id the READER's tenant can name. MDM's trail carries only the id; the name is read here, in this one read,
+    /// through the Web's existing per-id label resolver (<see cref="Diten.Web.Models.Quarantine.QuarantinePeople.ResolveAsync"/>:
+    /// AuthService <c>GET /api/users/{id}/display-label</c>, the CALLER's token, tenant-scoped — another tenant's user is the same
+    /// 404 —, at most 40 distinct ids, label only, no e-mail). An id that does not resolve (the reader lacks AuthService's
+    /// <c>auth.users.lookup</c>, 404, AuthService down) gets no name: the page says "unknown user" and never draws the id. Nothing
+    /// else in MDM's body changes; a refusal is relayed exactly as before.
+    /// </summary>
     [HttpGet("api/{id:guid}/history")]
-    public Task<IActionResult> History(Guid id, CancellationToken ct)
-        => ForwardAsync(HttpMethod.Get, $"{ServicePath}/{id}/history", null, ct, ReadPermission);
+    public async Task<IActionResult> History(Guid id, CancellationToken ct)
+    {
+        if (RequireOwn(ReadPermission) is { } denied)
+        {
+            return denied;
+        }
+
+        var response = await SendAsync(HttpMethod.Get, $"{ServicePath}/{id}/history", null, ct);
+        if (response is null || !response.IsSuccessStatusCode)
+        {
+            return await RelayToBrowserAsync(response, ct);
+        }
+
+        var body = await response.Content.ReadAsStringAsync(ct);
+        var contentType = response.Content.Headers.ContentType?.ToString() ?? "application/json";
+        JsonNode? root;
+        try
+        {
+            root = JsonNode.Parse(body);
+        }
+        catch (JsonException)
+        {
+            root = null;
+        }
+
+        if (root?["data"] is not JsonArray entries)
+        {
+            return new ContentResult { StatusCode = (int)response.StatusCode, ContentType = contentType, Content = body };
+        }
+
+        static string? ActorId(JsonObject entry)
+            => entry["actor"] is JsonValue value && value.TryGetValue<string>(out var actor) && Guid.TryParse(actor.Trim(), out var user)
+                ? user.ToString("D")
+                : null;
+
+        var rows = entries.OfType<JsonObject>().ToList();
+        var ids = rows.Select(ActorId).OfType<string>().Distinct(StringComparer.OrdinalIgnoreCase).ToList();
+        if (ids.Count > 0)
+        {
+            var names = await Diten.Web.Models.Quarantine.QuarantinePeople.ResolveAsync(ids, async (path, token) =>
+            {
+                using var label = await SendAsync(HttpMethod.Get, path, null, token);
+                return label is null ? (0, string.Empty) : ((int)label.StatusCode, await label.Content.ReadAsStringAsync(token));
+            }, ct);
+            foreach (var row in rows)
+            {
+                if (ActorId(row) is { } actor && names.TryGetValue(actor, out var name))
+                {
+                    row["actorName"] = name;
+                }
+            }
+        }
+
+        return new ContentResult { StatusCode = (int)response.StatusCode, ContentType = "application/json; charset=utf-8", Content = root.ToJsonString() };
+    }
 
     /// <summary>
     /// The register's server export (BL-452): every matching row as CSV / XLSX, written by MDM in the reader's language.

@@ -654,6 +654,9 @@
   <data name="Nav.Module.BRANDPRODUCTMASTER" xml:space="preserve">
     <value>品牌与产品主数据</value>
   </data>
+  <data name="Nav.Module.BANKMASTERBANKACCOUNTREGISTRY" xml:space="preserve">
+    <value>银行主数据与银行账户登记</value>
+  </data>
   <data name="Nav.Module.PRODUCTITEMSKUMASTER" xml:space="preserve">
     <value>产品／物料／SKU 主数据</value>
   </data>
@@ -1276,8 +1279,14 @@
   <data name="Perm.Entity.WAVES" xml:space="preserve">
     <value>波次</value>
   </data>
+  <data name="Perm.Entity.WAVESEXCEPTIONS" xml:space="preserve">
+    <value>波次异常</value>
+  </data>
   <data name="Perm.Entity.WAVESSETTINGS" xml:space="preserve">
     <value>波次设置</value>
+  </data>
+  <data name="Perm.Entity.BANKS" xml:space="preserve">
+    <value>银行</value>
   </data>
   <data name="Nav.Module.WAVEPLANNING" xml:space="preserve">
     <value>波次计划</value>
@@ -1335,5 +1344,17 @@
   </data>
   <data name="Perm.Entity.SUPPLIERBINDINGS" xml:space="preserve">
     <value>供应商用户绑定</value>
+  </data>
+  <data name="Nav.Page.WAVES" xml:space="preserve">
+    <value>波次看板</value>
+  </data>
+  <data name="Nav.Page.WAVEDETAIL" xml:space="preserve">
+    <value>波次详情</value>
+  </data>
+  <data name="Nav.Page.WAVEPLANNER" xml:space="preserve">
+    <value>波次计划</value>
+  </data>
+  <data name="Nav.Page.WAVEEXCEPTIONS" xml:space="preserve">
+    <value>波次异常</value>
   </data>
 </root>

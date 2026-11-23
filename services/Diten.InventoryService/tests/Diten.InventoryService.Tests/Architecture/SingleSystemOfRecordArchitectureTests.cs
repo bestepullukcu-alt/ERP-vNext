@@ -93,7 +93,8 @@ public sealed class SingleSystemOfRecordArchitectureTests
             Diten.InventoryService.Persistence.CycleCounting.CycleCountCollections.Evidence.OrderBy(x => x, StringComparer.Ordinal).ToList());
         // MOD-0180 (DL-1, XMC-001 X-9 decision Beste 2026-11-13) — the waves, their order memberships, the insert-only timeline and the warehouse
         // wave settings, prefix wms_wave_ (pack §3, own WaveCollections). None is stock: a membership's counts are copied plan sizes, not balances.
-        Assert.Equal(["wms_wave_events", "wms_wave_orders", "wms_wave_settings", "wms_wave_waves"],
+        // DL-3 (X-9, the same owner decision): + the exception queue wms_wave_exceptions — ids and display numbers, no quantity.
+        Assert.Equal(["wms_wave_events", "wms_wave_exceptions", "wms_wave_orders", "wms_wave_settings", "wms_wave_waves"],
             Diten.InventoryService.Persistence.WavePlanning.WaveCollections.All.OrderBy(x => x, StringComparer.Ordinal).ToList());
         // MOD-0182 (DL-1, XMC-001 X-5 decision Beste 2026-11-13) — the device registrations, the insert-only scan events and overrides, the
         // supervisor PINs (hash only), the company setting, the command idempotency records and the failed-override trail, prefix wms_barcode_

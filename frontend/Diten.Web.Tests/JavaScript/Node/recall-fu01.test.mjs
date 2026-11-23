@@ -101,15 +101,33 @@ const createDom = (words, actions, responses) => {
         querySelectorAll: (sel) => (sel === '#rc-case-tabs [data-rc-tab]' ? tabs : []),
         addEventListener: (type, fn) => { (docListeners[type] ||= []).push(fn); }
     };
-    const tabs = ['scope', 'customers', 'returns', 'effectiveness'].map((name) => { const tab = new El('a'); tab.attrs['data-rc-tab'] = name; return tab; });
+    const tabs = ['scope', 'customers', 'returns', 'effectiveness', 'timeline'].map((name) => { const tab = new El('a'); tab.attrs['data-rc-tab'] = name; return tab; });
     const fetch = async (url) => {
         fetched.push(url);
         const answer = responses(url);
         return { ok: answer.status < 300, status: answer.status, json: async () => answer.body };
     };
     const modals = new Map();
+    // MOD-0177 FIX-UI-01: the case page's tab tables are the shared list (DitenDataTable.createList, client mode). Here the list draws a
+    // page the way the factory does: it asks the page's own source for the rows, writes them cell by cell into the table body, then calls
+    // the page's drawCallback (where the page binds its buttons). reload() draws again from the same source.
+    const lists = [];
+    const DitenDataTable = {
+        createList: async ({ tableEl, dataMode, ajax, config }) => {
+            assert.equal(dataMode, 'client');
+            lists.push(tableEl.id);
+            const draw = () => ajax({}, ({ data }) => {
+                tableEl.querySelector('tbody').innerHTML = data.length
+                    ? data.map((cells) => `<tr>${cells.map((cell) => `<td>${cell}</td>`).join('')}</tr>`).join('')
+                    : `<tr><td>${config.language?.emptyTable ?? ''}</td></tr>`;
+                config.drawCallback?.();
+            });
+            draw();
+            return { dt: { ajax: { reload: draw }, columns: { adjust: () => ({}) } } };
+        }
+    };
     const window = {
-        RecallL10n: words, location: { search: '', assign() {} }, localStorage: { getItem: () => null, setItem() {} },
+        RecallL10n: words, location: { search: '', assign() {} }, localStorage: { getItem: () => null, setItem() {} }, DitenDataTable, lists,
         bootstrap: { Modal: { getOrCreateInstance: (el) => modals.get(el) || (modals.set(el, { shown: false, show() { this.shown = true; }, hide() { this.shown = false; } }), modals.get(el)) } }
     };
     class Option { constructor(text, value) { this.text = text; this.value = value; this.attrs = {}; this.dataset = {}; } }
@@ -387,4 +405,45 @@ test('customer pages', async () => {
     const few = await casePage({ scope: { items: [], excludedCount: 0, revision: 1 }, customers: MIXED, effectiveness: { rows: [], totals: [] } });
     await openTab(few, 'customers');
     assert.ok(few.byId('rc-cust-cpager').classList.contains('d-none'));
+});
+
+// MOD-0177 FIX-UI-01 (Beste 2026-11-23) — the case page's tab tables are the shared list (createList, client mode), and the timeline is the
+// Work Center "Activity" list: one .wcn-audit-item per event, newest first — an avatar, the person (the name, else "unknown user", the id
+// never as text), what happened, its text, the signature, a time; the timeline tab counts its events. No comment box.
+const PERSON = '33333333-3333-4333-8333-333333333333';
+const NAMELESS = '44444444-4444-4444-8444-444444444444';
+const TIMELINE = { items: [
+    { seq: 1, kind: 'QuarantineRequested', actor: null, atUtc: '2026-11-20T08:00:00Z' },
+    { seq: 2, kind: 'CustomerNotified', actor: { userId: NAMELESS }, atUtc: '2026-11-21T08:00:00Z', text: 'Telefonla bildirildi' },
+    { seq: 3, kind: 'ScopeApproved', actor: { userId: PERSON, name: 'Ayşe Yılmaz' }, atUtc: '2026-11-22T08:00:00Z', signatureId: 'SIG-7' }
+] };
+
+test('FIX-UI-01: the tab tables are the shared list and the timeline is the activity list', async () => {
+    const dom = await casePage({ scope: { items: [], excludedCount: 0, revision: 1 }, timeline: TIMELINE });
+    assert.deepEqual([...dom.window.lists].sort(), ['rc-cust-table', 'rc-eff-table', 'rc-ret-candidates', 'rc-ret-links', 'rc-scope-table', 'rc-stock-table']);
+    await openTab(dom, 'timeline');
+    assert.ok(dom.fetched.some((u) => u.includes('part=timeline&page=1&pageSize=200')), 'the same read as before');
+    const html = dom.byId('rc-timeline').innerHTML;
+    const entries = html.split('<li class="wcn-audit-item"').slice(1);
+    assert.equal(entries.length, 3);
+    assert.ok(!/timeline-item|timeline-point|<textarea|<form/.test(html), 'not the old timeline, no comment box');
+    // newest first: the approval by a named person (initials avatar, name, event, signature, a time)
+    assert.match(entries[0], /class="diten-opt-avatar wcn-audit-avatar"[^>]*>AY</);
+    assert.match(entries[0], /class="wcn-audit-author">Ayşe Yılmaz</);
+    assert.ok(strip(entries[0]).includes(TR['Recall.Event.ScopeApproved']) && strip(entries[0]).includes(fmt(TR)('Recall.Case.Signature', 'SIG-7')));
+    assert.match(entries[0], /<time datetime="2026-11-22T08:00:00Z" title="[^"]+">[^<]+<\/time>/);
+    // a person the event names only by id: "unknown user", a glyph avatar, the id never as text
+    assert.ok(strip(entries[1]).includes(TR['Recall.Case.UnknownUser']) && strip(entries[1]).includes('Telefonla bildirildi'));
+    assert.ok(!strip(html).includes(NAMELESS) && !strip(html).includes(PERSON), 'no id is visible text');
+    assert.match(entries[1], /diten-opt-avatar--glyph[^>]*><i class="bx bx-user">/);
+    // the system: no person, a cog
+    assert.ok(!entries[2].includes('wcn-audit-author') && entries[2].includes('bx-cog'));
+    assert.equal(dom.byId('rc-timeline-count').textContent, '3');
+    assert.ok(!dom.byId('rc-timeline-count').classList.contains('d-none'));
+    assert.ok(dom.byId('rc-timeline-status').classList.contains('d-none'));
+    // no event yet: the list's own sentence
+    const empty = await casePage({ scope: { items: [], excludedCount: 0, revision: 1 }, timeline: { items: [] } });
+    await openTab(empty, 'timeline');
+    assert.equal(empty.byId('rc-timeline-status').textContent, TR['Recall.Tl.Empty']);
+    assert.equal(empty.byId('rc-timeline-count').textContent, '0');
 });

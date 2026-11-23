@@ -301,12 +301,28 @@ public sealed class WaveReleaseTests : IClassFixture<WaveApiFactory>
         Assert.True(member["ClosedBy"].IsBsonNull);                                           // a system close
         Assert.Empty(s.Tasks(orders[1]));
         Assert.Equal("Issued", s.Member(wave, orders[0])["State"].AsString);
-        Assert.Equal(["Created", "OrdersAdded", "ReleaseStarted", "OrderExcluded", "Released"], s.EventKinds(wave));
+        Assert.Equal(["Created", "OrdersAdded", "ReleaseStarted", "OrderExcluded", "ExceptionRaised", "Released"], s.EventKinds(wave));
         var events = s.W.Events(Id(wave));
         Assert.Equal("OutboundCancelled", events.Single(e => e["Kind"].AsString == "OrderExcluded")["Data"]["code"].AsString);
         Assert.Equal("1", events.Single(e => e["Kind"].AsString == "Released")["Data"]["excludedOrderCount"].AsString);
         Assert.Equal((1, 0), s.Central("ReleaseWaveCommand"));
+
+        // DL-3 (pack §8.6 step 4): the Excluded order has ONE exception, written with the membership (DetectedAt = the release's time)
+        var exception = Assert.Single(Exceptions(s, wave));
+        Assert.Equal(("OrderCancelledInWave", $"OrderCancelledInWave:{Id(wave)}:{orders[1]:D}", "Open", orders[1].ToString("D")),
+            (exception["Kind"].AsString, exception["SubjectKey"].AsString, exception["Status"].AsString, exception["OutboundId"].ToString()));
+        Assert.Equal(member["ClosedAt"], exception["DetectedAt"]);
+        Assert.Equal(exception["_id"].ToString(), events.Single(e => e["Kind"].AsString == "ExceptionRaised")["Data"]["exceptionId"].AsString);
+
+        // Y-2 (AC-30): the remaining order picked → the wave ends PartiallyCompleted, never Completed, and no second exception is opened
+        await s.Flow.PickAllAsync(orders[0].ToString("D"));
+        Assert.Equal(1, await s.ReconcileAsync());
+        Assert.Equal("PartiallyCompleted", s.StoredWave(wave)["Status"].AsString);
+        Assert.Single(Exceptions(s, wave));
     }
+
+    private static List<BsonDocument> Exceptions(WaveSeam s, JsonElement wave)
+        => s.W.Stored(WaveCollections.Exceptions).Where(e => e["WaveId"].ToString() == Id(wave)).ToList();
 
     /// <summary>AC-22 (c) / F-7: nothing could be opened → Draft again, 422, and no Excluded member is left in the Draft.</summary>
     [Fact]
@@ -337,7 +353,10 @@ public sealed class WaveReleaseTests : IClassFixture<WaveApiFactory>
         Assert.True(stored["ReleaseLeaseUntilUtc"].IsBsonNull);
         var member = Assert.Single(s.Members(wave));
         Assert.Equal(("Removed", false, "ReleaseAborted"), (member["State"].AsString, member["Active"].AsBoolean, member["CloseReason"].AsString));
-        Assert.Equal(["Created", "OrdersAdded", "ReleaseStarted", "ReleaseAborted"], s.EventKinds(wave));
+        Assert.Equal(["Created", "OrdersAdded", "ReleaseStarted", "ExceptionRaised", "ReleaseAborted"], s.EventKinds(wave));
+        // DL-3 (pack §8.6 step 5): the attempt's exception stays Open although its membership became Removed
+        var exception = Assert.Single(Exceptions(s, wave));
+        Assert.Equal(("OrderCancelledInWave", "Open", orders[0].ToString("D")), (exception["Kind"].AsString, exception["Status"].AsString, exception["OutboundId"].ToString()));
         Assert.Contains("OutboundCancelled", s.W.Events(Id(wave)).Last()["Data"]["orders"].AsString, StringComparison.Ordinal);
         Assert.Equal((0, 1), s.Central("ReleaseWaveCommand"));
 
@@ -347,6 +366,79 @@ public sealed class WaveReleaseTests : IClassFixture<WaveApiFactory>
         var result = await s.ReleasedAsync(draft);
         Assert.Equal(1, result.GetProperty("issuedOrderCount").GetInt32());
         Assert.DoesNotContain(s.Members(wave), m => m["State"].AsString == "Excluded");
+
+        // F-7 (AC-30): every task terminal → the wave is COMPLETED (the aborted attempt's Removed member does not make it partial)
+        await s.Flow.PickAllAsync(next.ToString("D"));
+        Assert.Equal(1, await s.ReconcileAsync());
+        Assert.Equal("Completed", s.StoredWave(wave)["Status"].AsString);
+        Assert.Equal("Open", Assert.Single(Exceptions(s, wave))["Status"].AsString);          // the first attempt's exception is still in the queue
+    }
+
+    /// <summary>
+    /// CT decision 2026-11-14 (pack §4.4 as written): an order that is Ineligible again after it was re-added keeps its FIRST exception —
+    /// the detection key is unique, also when that row was Ignored meanwhile. The port's answer is staged (the outbound stays Deferred, so
+    /// it can be added again); the Ignored status is written by hand (the action is the next commit's).
+    /// </summary>
+    [Fact]
+    public async Task AC22_c_an_order_that_is_ineligible_again_after_being_added_again_gets_no_second_exception()
+    {
+        var (s, wave, orders) = await DraftAsync(10);
+        _factory.AroundIssuance[s.Tenant] = (_, _) => Task.FromResult(Application.Features.Warehouse.Ports.WaveIssueResult.Ineligible(
+            Application.Features.Warehouse.Ports.WaveIssueIneligibleCode.PlanMismatch));
+
+        Assert.Equal((422, "WAVE_NOTHING_ISSUED"), await CodeAsync(s.ReleaseAsync(wave)));
+        var first = Assert.Single(Exceptions(s, wave));
+        Assert.Equal(("OrderNotIssuable", $"OrderNotIssuable:{Id(wave)}:{orders[0]:D}", "Open"), (first["Kind"].AsString, first["SubjectKey"].AsString, first["Status"].AsString));
+        Assert.Equal(1, _factory.Collection(WaveCollections.Exceptions).UpdateOne(new BsonDocument("_id", first["_id"]),
+            new BsonDocument("$set", new BsonDocument("Status", "Ignored"))).ModifiedCount);
+
+        var again = await s.W.AddedAsync(await s.W.WaveAsync(Id(wave)), orders[0]);
+        Assert.Equal((422, "WAVE_NOTHING_ISSUED"), await CodeAsync(s.ReleaseAsync(again)));
+
+        _factory.AroundIssuance.TryRemove(s.Tenant, out _);
+        var only = Assert.Single(Exceptions(s, wave));
+        Assert.Equal((first["_id"], "Ignored", first["DetectedAt"]), (only["_id"], only["Status"].AsString, only["DetectedAt"]));
+        Assert.Equal(1, s.EventKinds(wave).Count(k => k == "ExceptionRaised"));                // the second attempt raised nothing
+        Assert.Equal(2, s.EventKinds(wave).Count(k => k == "ReleaseAborted"));
+    }
+
+    private static async Task<(int, string)> CodeAsync(Task<(int Status, JsonElement Body)> call)
+    {
+        var answer = await call;
+        return (answer.Status, WaveSeam.Code(answer));
+    }
+
+    /// <summary>
+    /// The RECOVERY follows the same steps 4–5 (pack §8.6 step 4 "the completion … with the same requests"): the request stops at its first
+    /// port call, the order is cancelled in MOD-0178 meanwhile, and <c>CompleteWaveReleaseCommand</c> — sent by the production reconcile
+    /// round — excludes it WITH its exception.
+    /// </summary>
+    [Fact]
+    public async Task AC22_b_the_recovery_opens_the_exception_of_an_order_it_excludes()
+    {
+        var (s, wave, orders) = await DraftAsync(40, 10);
+        var calls = 0;
+        _factory.AroundIssuance[s.Tenant] = async (_, work) =>
+        {
+            if (Interlocked.Increment(ref calls) == 1) throw new TimeoutException("the port did not answer (test seam)");
+            return await work();
+        };
+
+        Assert.Equal((503, "WAVE_RELEASE_OUTCOME_UNKNOWN"), await CodeAsync(s.ReleaseAsync(wave)));
+        Assert.Equal("Releasing", s.StoredWave(wave)["Status"].AsString);
+        Assert.Empty(Exceptions(s, wave));
+        await s.CancelOutboundAsync(orders[1]);
+        _factory.WaveClock.Advance(TimeSpan.FromSeconds(121));                                // the release lease has passed
+
+        Assert.Equal(1, await s.ReconcileAsync());
+
+        _factory.AroundIssuance.TryRemove(s.Tenant, out _);
+        Assert.Equal("Released", s.StoredWave(wave)["Status"].AsString);
+        Assert.Equal("Excluded", s.Member(wave, orders[1])["State"].AsString);
+        var exception = Assert.Single(Exceptions(s, wave));
+        Assert.Equal(("OrderCancelledInWave", "Open", orders[1].ToString("D")), (exception["Kind"].AsString, exception["Status"].AsString, exception["OutboundId"].ToString()));
+        Assert.Contains("ExceptionRaised", s.EventKinds(wave));
+        Assert.Equal((1, 0), s.Central("CompleteWaveReleaseCommand"));
     }
 
     // ── AC-23 and the other refusals ──────────────────────────────────────────────────────────────────────

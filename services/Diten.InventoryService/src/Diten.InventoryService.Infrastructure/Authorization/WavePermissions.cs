@@ -35,6 +35,17 @@ public static class WavePermissions
     /// <summary>The key DL-2 adds.</summary>
     public static readonly IReadOnlyList<string> Dl2 = [Release];
 
+    /// <summary>DL-3 (pack §14, Tier-3): recall the remaining tasks of a released wave (reason mandatory).</summary>
+    public const string Recall = "warehouse.waves.recall";
+
+    /// <summary>DL-3 (pack §14, Tier-1): the exception queue.</summary>
+    public const string ExceptionsRead = "warehouse.waves.exceptions.read";
+
+    /// <summary>DL-3 (pack §14, Tier-3): the exception actions — remove the order, move it to the next wave, ignore.</summary>
+    public const string ExceptionsResolve = "warehouse.waves.exceptions.resolve";
+
+    public static readonly IReadOnlyList<string> Dl3 = [Recall, ExceptionsRead, ExceptionsResolve];
+
     /// <summary>Every key the controllers enforce so far — exactly the manifest's.</summary>
-    public static IReadOnlyList<string> Implemented => [.. Dl1, .. Dl2];
+    public static IReadOnlyList<string> Implemented => [.. Dl1, .. Dl2, .. Dl3];
 }

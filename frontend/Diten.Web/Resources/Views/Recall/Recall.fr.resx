@@ -177,6 +177,7 @@
   <data name="Recall.CaseTab.Returns" xml:space="preserve"><value>Retours</value></data>
   <data name="Recall.CaseTab.Effectiveness" xml:space="preserve"><value>Contrôle d’efficacité</value></data>
   <data name="Recall.CaseTab.Timeline" xml:space="preserve"><value>Chronologie</value></data>
+  <data name="Recall.CaseTab.Label" xml:space="preserve"><value>Sections du dossier</value></data>
   <data name="Recall.Scope.Summary" xml:space="preserve"><value>{0} éléments · {1} exclus · révision {2}</value></data>
   <data name="Recall.Scope.Submit" xml:space="preserve"><value>Soumettre le périmètre à l’approbation</value></data>
   <data name="Recall.Scope.Return" xml:space="preserve"><value>Renvoyer en brouillon</value></data>

@@ -654,6 +654,9 @@
   <data name="Nav.Module.BRANDPRODUCTMASTER" xml:space="preserve">
     <value>Справочник брендов и продуктов</value>
   </data>
+  <data name="Nav.Module.BANKMASTERBANKACCOUNTREGISTRY" xml:space="preserve">
+    <value>Справочник банков и реестр банковских счетов</value>
+  </data>
   <data name="Nav.Module.PRODUCTITEMSKUMASTER" xml:space="preserve">
     <value>Мастер-данные продукта / позиции / SKU</value>
   </data>
@@ -1276,8 +1279,14 @@
   <data name="Perm.Entity.WAVES" xml:space="preserve">
     <value>Волны</value>
   </data>
+  <data name="Perm.Entity.WAVESEXCEPTIONS" xml:space="preserve">
+    <value>Исключения волн</value>
+  </data>
   <data name="Perm.Entity.WAVESSETTINGS" xml:space="preserve">
     <value>Настройки волн</value>
+  </data>
+  <data name="Perm.Entity.BANKS" xml:space="preserve">
+    <value>Банки</value>
   </data>
   <data name="Nav.Module.WAVEPLANNING" xml:space="preserve">
     <value>Планирование волн</value>
@@ -1335,5 +1344,17 @@
   </data>
   <data name="Perm.Entity.SUPPLIERBINDINGS" xml:space="preserve">
     <value>Привязки пользователей поставщиков</value>
+  </data>
+  <data name="Nav.Page.WAVES" xml:space="preserve">
+    <value>Панель Волн</value>
+  </data>
+  <data name="Nav.Page.WAVEDETAIL" xml:space="preserve">
+    <value>Сведения о Волне</value>
+  </data>
+  <data name="Nav.Page.WAVEPLANNER" xml:space="preserve">
+    <value>Планировщик Волн</value>
+  </data>
+  <data name="Nav.Page.WAVEEXCEPTIONS" xml:space="preserve">
+    <value>Исключения Волн</value>
   </data>
 </root>

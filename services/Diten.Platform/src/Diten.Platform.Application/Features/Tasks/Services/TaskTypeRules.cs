@@ -67,17 +67,9 @@ public static class TaskTypeRules
     public static (string ReasonCode, string Message)? ValidateShape(
         string? code, string? name, string? functionCode)
     {
-        var normalizedCode = NormalizeCode(code);
-        if (string.IsNullOrWhiteSpace(normalizedCode))
-        {
-            return (TaskReasonCodes.ValidationFailed, CodeRequiredMessage);
-        }
-
-        if (normalizedCode.Length > CodeMaxLength)
-        {
-            return (TaskReasonCodes.ValidationFailed,
-                $"A task type's code cannot be longer than {CodeMaxLength} characters.");
-        }
+        // MOD-0040-FU02 DL-4 — the code is no longer judged here: a blank one takes the system code, and a typed one's
+        // format and length (2–40) are the record-code engine's rule, refused there so the refusal is audited.
+        _ = code;
 
         if (string.IsNullOrWhiteSpace(name))
         {

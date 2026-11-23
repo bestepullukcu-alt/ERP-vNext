@@ -1,0 +1,115 @@
+@using Diten.Web.Views.Warehouse.WavePlanner
+@using Diten.Web.Models.Warehouse
+@using Microsoft.AspNetCore.Mvc.Localization
+@inject IHtmlLocalizer<WavePlannerIndex> Localizer
+@inject IHtmlLocalizer<Diten.Web.SharedResource> SharedLocalizer
+@inject Diten.Web.Services.IPermissionSnapshot Perms
+@inject HttpClient Http
+@inject Microsoft.Extensions.Configuration.IConfiguration Configuration
+@{
+    ViewData["Title"] = Localizer["PlannerTitle"].Value;
+    ViewData["PageCode"] = "WAVEPLANNER"; // UXH-001: the "?" panel shows THIS page's help
+    Layout = "_LayoutTenantShell";
+}
+
+@*
+    MOD-0180 DL-4 — Dalga Planlayıcı / Wave Planner (pack §8.15, §11; Q-19: a board, not a DataTable). Left: the warehouse's eligible orders
+    (weight / volume are not known — "—", D-12; an order whose reservation is still pending is grey, says why and cannot be added). Right: the Draft
+    waves as cards (fill, cutoff on the warehouse's clock, limit warnings).
+
+    Accessibility (pack §11): every drag-and-drop gesture has a button — "Ekle" / "Hedef seç" on a row, "Çıkar" on a card's order — and a key:
+    Tab to a row, Enter = add to the target wave, Shift+Enter = choose the target, Delete on a card's order = remove. Every result is read out by the
+    aria-live region. At 375 px the board is a read-only list with the "Ekle" buttons (no drag-and-drop).
+
+    UAS-001 — nothing below is drawn without warehouse.waves.read. No redirect. The add / remove controls only for warehouse.waves.update.
+*@
+@if (!Perms.Has(WavePermissionKeys.Read))
+{
+    <partial name="_AccessDenied" model="@Localizer["PlannerTitle"].Value" />
+    return;
+}
+
+@{
+    var company = await Diten.Web.Models.Inventory.CompanySelection.ResolveAsync(
+        Http, Configuration["GatewayUrl"] ?? string.Empty, Context.Request, User, Context.RequestAborted);
+    company.Label = Localizer["CompanyLabel"].Value;
+    company.Placeholder = Localizer["CompanyPlaceholder"].Value;
+    company.SelectHint = Localizer["CompanySelectHint"].Value;
+    company.UnavailableText = Localizer["CompanyUnavailable"].Value;
+    var canUpdate = Perms.Has(WavePermissionKeys.Update);
+}
+
+<div class="mb-3">
+    <h5 class="mb-0">@Localizer["PlannerTitle"]</h5>
+    <p class="mb-0 text-muted">@Localizer["PageDescription"]</p>
+</div>
+
+<partial name="~/Views/Inventory/Shared/_CompanySelector.cshtml" model="company" />
+
+@if (company.Ready)
+{
+    <div class="card card-body mb-3">
+        <div class="row g-3 align-items-end">
+            <div class="col-12 col-md-4">
+                <label for="wp-warehouse" class="form-label fw-medium">@Localizer["FilterWarehouse"] <span class="text-danger">*</span></label>
+                <select id="wp-warehouse" class="form-select" data-placeholder="@Localizer["WarehousePlaceholder"]"><option value=""></option></select>
+                <small id="wp-picker-unavailable" class="text-muted d-none"></small>
+            </div>
+            <div class="col-6 col-md-3">
+                <label for="wp-search" class="form-label fw-medium">@Localizer["Planner.SearchLabel"]</label>
+                <input type="search" id="wp-search" class="form-control" maxlength="100" placeholder="@Localizer["Planner.SearchPlaceholder"]" />
+            </div>
+            <div class="col-6 col-md-3">
+                <label for="wp-shipto" class="form-label fw-medium">@Localizer["Planner.ShipToLabel"]</label>
+                <input type="search" id="wp-shipto" class="form-control" maxlength="100" placeholder="@Localizer["Planner.ShipToPlaceholder"]" />
+            </div>
+            <div class="col-12 col-md-2">
+                <button type="button" id="wp-refresh" class="btn btn-label-secondary w-100"><i class="bx bx-refresh me-1" aria-hidden="true"></i>@Localizer["Planner.Action.Refresh"]</button>
+            </div>
+        </div>
+    </div>
+
+    @* The board's failure surface ("Stok servisine ulaşılamadı." on 503) and the spoken result of every add / remove (aria-live). *@
+    <div id="wp-error" class="alert alert-danger d-none" role="alert"></div>
+    <p id="wp-live" class="fw-medium" role="status" aria-live="polite" aria-atomic="true"></p>
+
+    @if (!canUpdate)
+    {
+        <div class="alert alert-secondary" role="status" id="wp-readonly"><i class="bx bx-lock-alt me-1" aria-hidden="true"></i>@Localizer["Planner.ReadOnly"]</div>
+    }
+    else
+    {
+        <form id="formWavePlanner" class="d-none" novalidate>@Html.AntiForgeryToken()</form>
+        <p class="small text-muted mb-2 wp-hint-wide"><i class="bx bx-keyboard me-1" aria-hidden="true"></i>@Localizer["Planner.KeyboardHint"]</p>
+        <p class="small text-muted mb-2 wp-hint-narrow"><i class="bx bx-mobile-alt me-1" aria-hidden="true"></i>@Localizer["Planner.NarrowHint"]</p>
+    }
+
+    <div class="wp-board" id="wp-board" data-can-update="@(canUpdate ? "true" : "false")">
+        <section class="wp-column" aria-labelledby="wp-candidates-title">
+            <h6 class="mb-1" id="wp-candidates-title">@Localizer["Planner.Candidates"]</h6>
+            <p class="small text-muted mb-2">@Localizer["Planner.CandidatesHint"]</p>
+            <ul class="list-group wp-list" id="wp-candidates"></ul>
+        </section>
+        <section class="wp-column" aria-labelledby="wp-waves-title">
+            <h6 class="mb-1" id="wp-waves-title">@Localizer["Planner.Waves"]</h6>
+            <p class="small text-muted mb-2" id="wp-target-hint"></p>
+            <div class="d-flex flex-column gap-3" id="wp-waves"></div>
+        </section>
+    </div>
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/assets/css/Warehouse/warehouse.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/assets/css/Warehouse/waveplanner.css" asp-append-version="true" />
+}
+
+@section Scripts {
+    <partial name="~/Views/Shared/_PermissionBootstrap.cshtml" />
+    <partial name="~/Views/Warehouse/WavePlanner/_IndexL10n.cshtml" />
+    <script src="~/assets/js/Warehouse/WavePlanner/index.l10n.js" asp-append-version="true"></script>
+    @if (company.Ready)
+    {
+        <script src="~/assets/js/Warehouse/WavePlanner/planner.js" asp-append-version="true"></script>
+        <script src="~/assets/js/Warehouse/WavePlanner/index.js" asp-append-version="true"></script>
+    }
+}

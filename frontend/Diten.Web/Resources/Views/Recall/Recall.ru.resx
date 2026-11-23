@@ -177,6 +177,7 @@
   <data name="Recall.CaseTab.Returns" xml:space="preserve"><value>Возвраты</value></data>
   <data name="Recall.CaseTab.Effectiveness" xml:space="preserve"><value>Проверка эффективности</value></data>
   <data name="Recall.CaseTab.Timeline" xml:space="preserve"><value>Хронология</value></data>
+  <data name="Recall.CaseTab.Label" xml:space="preserve"><value>Разделы дела</value></data>
   <data name="Recall.Scope.Summary" xml:space="preserve"><value>Позиций: {0} · исключено: {1} · ревизия {2}</value></data>
   <data name="Recall.Scope.Submit" xml:space="preserve"><value>Отправить объём на утверждение</value></data>
   <data name="Recall.Scope.Return" xml:space="preserve"><value>Вернуть в черновик</value></data>

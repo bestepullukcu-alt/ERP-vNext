@@ -58,6 +58,8 @@ public sealed class OutboundPlan
 /// </summary>
 public sealed class OutboundAllocationPlanner
 {
+    private readonly IDeferredPickPlanReader? _deferred;
+
     private readonly ILocationRepository _locations;
     private readonly IWarehouseLocationRoleRepository _roleRecords;
     private readonly LocationRoleReads _roles;
@@ -70,8 +72,9 @@ public sealed class OutboundAllocationPlanner
 
     public OutboundAllocationPlanner(ILocationRepository locations, IWarehouseLocationRoleRepository roleRecords, LocationRoleReads roles,
         IProductMasterClient products, IWarehouseStockReader stock, IWarehouseTaskRepository tasks, IWarehouseFefoReader fefo,
-        IInventoryReservationPort reservations, WarehouseSupport support)
+        IInventoryReservationPort reservations, WarehouseSupport support, IDeferredPickPlanReader? deferred = null)
     {
+        _deferred = deferred;
         _locations = locations;
         _roleRecords = roleRecords;
         _roles = roles;
@@ -410,6 +413,18 @@ public sealed class OutboundAllocationPlanner
             .GroupBy(t => (t.FromLocationId, t.LotId))
             .ToDictionary(g => (g.Key.FromLocationId, g.Key.LotId), g => g.Sum(OutboundAllocationRules.OpenTaskRemaining));
 
+        // B2 (owner decision 2026-11-14): a DEFERRED outbound has no pick task yet, but its persisted plan already takes its bins — the
+        // planned quantities count as taken, exactly like an open task's remaining. A cancelled or finished outbound is not Deferred +
+        // Allocated and is not read. No reader (a host without wave planning): nothing is deferred, nothing to subtract.
+        if (_deferred is not null)
+        {
+            foreach (var bin in await _deferred.DeferredPlannedBinsAsync(warehouseId, line.SkuId, level, ct))
+            {
+                if (pickable.All(r => r.LocationId != bin.LocationId)) continue;
+                open[(bin.LocationId, bin.LotId)] = open.GetValueOrDefault((bin.LocationId, bin.LotId)) + bin.Quantity;
+            }
+        }
+
         if (!line.LotControlled)
         {
             var free = await _reservations.GetScopeFreeAsync(line.Input.ItemId, line.SkuId, level, warehouseId.ToString("D"), null, ct);
@@ -582,4 +597,17 @@ public sealed class OutboundAllocationPlanner
 
     private static string? Day(DateTimeOffset? value)
         => value is { } v ? DateOnly.FromDateTime(v.UtcDateTime).ToString("yyyy-MM-dd", CultureInfo.InvariantCulture) : null;
+}
+
+/// <summary>A quantity a DEFERRED outbound's persisted plan takes from a bin (B2): the bin, the allocation's lot and the planned quantity.</summary>
+public sealed record DeferredPlannedBin(Guid LocationId, string? LotId, decimal Quantity);
+
+/// <summary>
+/// B2 (owner decision 2026-11-14) — reads what the persisted plans of the warehouse's DEFERRED outbounds (<c>Status = Allocated</c> and
+/// <c>PickIssuance.State = Deferred</c>; a cancelled outbound keeps its mark but is not Allocated) take from the bins for one SKU. Read
+/// only; implemented by MOD-0178's outbound repository.
+/// </summary>
+public interface IDeferredPickPlanReader
+{
+    Task<IReadOnlyList<DeferredPlannedBin>> DeferredPlannedBinsAsync(Guid warehouseId, Guid skuId, SkuLevel level, CancellationToken cancellationToken = default);
 }

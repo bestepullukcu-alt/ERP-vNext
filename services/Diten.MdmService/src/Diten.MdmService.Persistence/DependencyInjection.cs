@@ -114,6 +114,9 @@ public static class DependencyInjection
         services.AddScoped<IBrandRepository, BrandRepository>();
         services.AddScoped<IProductRepository, ProductRepository>();
 
+        // MOD-0289 DL-1 — bank master (tenant-scoped, soft delete only, one conditional write of fields + audit intent).
+        services.AddScoped<IBankRepository, BankRepository>();
+        services.AddScoped<IBankBranchRepository, BankBranchRepository>();
         // MOD-0049-FU01 — Business Partner master (tenant-wide party record; conditional writes with their history, no delete).
         services.AddScoped<IBusinessPartnerRepository, BusinessPartnerRepository>();
         services.AddScoped<IBusinessPartnerHistoryRepository, BusinessPartnerHistoryRepository>();

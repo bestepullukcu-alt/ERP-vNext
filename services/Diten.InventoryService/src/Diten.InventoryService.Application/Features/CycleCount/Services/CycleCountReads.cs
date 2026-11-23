@@ -55,6 +55,11 @@ public static class CycleCountReads
         LocationId = l.LocationId.ToString("D"),
         Item = new CycleCountItemRefDto(l.ItemId.ToString("D"), l.SkuId.ToString("D"), WireNames.ToWire(l.SkuLevel)),
         LotId = l.LotId,
+        // MOD-0181-FU01 (pack §2.3 rule 1, §8.1): display values, never a quantity — written whatever showExpected is, in every language alike
+        LocationCode = l.LocationCode,
+        SkuCode = l.SkuCode,
+        SkuName = l.SkuName,
+        LotNumber = l.LotNumber,
         StockStatus = WireNames.ToWire(l.StockStatus),
         BaseUomId = l.BaseUomId,
         Origin = l.Origin.ToString(),

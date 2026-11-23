@@ -1,0 +1,86 @@
+@using Diten.Web.Views.Warehouse.WaveExceptions
+@using Diten.Web.Models.Warehouse
+@using Microsoft.AspNetCore.Mvc.Localization
+@inject IHtmlLocalizer<WaveExceptionsIndex> Localizer
+@inject IHtmlLocalizer<Diten.Web.SharedResource> SharedLocalizer
+@inject Diten.Web.Services.IPermissionSnapshot Perms
+@inject HttpClient Http
+@inject Microsoft.Extensions.Configuration.IConfiguration Configuration
+@{
+    ViewData["Title"] = Localizer["WaveExceptionsTitle"].Value;
+    ViewData["PageCode"] = "WAVEEXCEPTIONS"; // UXH-001: the "?" panel shows THIS page's help
+    Layout = "_LayoutTenantShell";
+}
+
+@*
+    MOD-0180 DL-4 — Dalga İstisna Kuyruğu / Wave Exception Queue (Golden Reference Slim, server mode, proxy profile — pack §8.10, §8.15, §11).
+    The reconcile round finds the exceptions; nobody creates one here. The side panel is the ACTION form only (remove the order / move it to the
+    next wave / ignore — each with a reason). Stock is never corrected on this screen: the row links to the task and to the stock movements.
+
+    UAS-001 — nothing below is drawn without warehouse.waves.exceptions.read: no heading, no filter, no empty table, no button. No redirect.
+    The action form only for warehouse.waves.exceptions.resolve (absent, not disabled).
+*@
+@if (!Perms.Has(WavePermissionKeys.ExceptionsRead))
+{
+    <partial name="_AccessDenied" model="@Localizer["WaveExceptionsTitle"].Value" />
+    return;
+}
+
+@{
+    // W-0173-02 company selector (MOD-0173 FU01 component, reused as is): /api/warehouse is company scoped like the ledger.
+    var company = await Diten.Web.Models.Inventory.CompanySelection.ResolveAsync(
+        Http, Configuration["GatewayUrl"] ?? string.Empty, Context.Request, User, Context.RequestAborted);
+    company.Label = Localizer["CompanyLabel"].Value;
+    company.Placeholder = Localizer["CompanyPlaceholder"].Value;
+    company.SelectHint = Localizer["CompanySelectHint"].Value;
+    company.UnavailableText = Localizer["CompanyUnavailable"].Value;
+    var canResolve = Perms.Has(WavePermissionKeys.ExceptionsResolve);
+}
+
+@* Contract marker: <partial name="_Filter" /> *@
+@if (company.Ready)
+{
+    <partial name="~/Views/Warehouse/WaveExceptions/_Filter.cshtml" />
+}
+
+<div class="mb-3">
+    <h5 class="mb-0">@Localizer["WaveExceptionsTitle"]</h5>
+    <p class="mb-0 text-muted">@Localizer["PageDescription"]</p>
+</div>
+
+<partial name="~/Views/Inventory/Shared/_CompanySelector.cshtml" model="company" />
+
+@if (company.Ready)
+{
+    @* The service lists the exceptions of ONE warehouse: until one is chosen the queue is empty and says why. *@
+    <div id="wx-warehouse-required" class="alert alert-info d-none" role="status"><i class="bx bx-buildings me-1" aria-hidden="true"></i>@Localizer["SelectWarehouse"]</div>
+
+    @* The list's own failure surface (index.js writes the localized sentence — "Stok servisine ulaşılamadı." on 503). *@
+    <div id="wx-list-error" class="alert alert-danger d-none" role="alert"></div>
+
+    @* Contract markers are rendered by _DataTable.cshtml: the shared <partial name="_TableSkeleton" /> (which carries id="skeleton-loader"), <table id="dt-waveexceptions" data-dt-standard="v2"> *@
+    <partial name="~/Views/Warehouse/WaveExceptions/_DataTable.cshtml" />
+
+    @* Contract marker rendered by _DetailsQuickView.cshtml: id="offcanvasDetailsPreview" *@
+    <partial name="~/Views/Warehouse/WaveExceptions/_DetailsQuickView.cshtml" />
+
+    @if (canResolve)
+    {
+        <partial name="~/Views/Warehouse/WaveExceptions/_CreateEditOffcanvas.cshtml" />
+    }
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/assets/css/Warehouse/warehouse.css" asp-append-version="true" />
+}
+
+@section Scripts {
+    <partial name="~/Views/Shared/_PermissionBootstrap.cshtml" />
+    @* Contract marker: <partial name="_IndexL10n" /> *@
+    <partial name="~/Views/Warehouse/WaveExceptions/_IndexL10n.cshtml" />
+    <script src="~/assets/js/Warehouse/WaveExceptions/index.l10n.js" asp-append-version="true"></script>
+    @if (company.Ready)
+    {
+        <script src="~/assets/js/Warehouse/WaveExceptions/index.js" asp-append-version="true"></script>
+    }
+}

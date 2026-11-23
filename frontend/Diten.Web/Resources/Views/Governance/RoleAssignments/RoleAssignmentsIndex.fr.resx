@@ -140,6 +140,7 @@
   <data name="ActionVerb_Recover" xml:space="preserve"><value>Récupérer</value></data>
   <data name="ActionVerb_Post" xml:space="preserve"><value>Comptabiliser</value></data>
   <data name="ActionVerb_Recount" xml:space="preserve"><value>Recompter</value></data>
+  <data name="ActionVerb_Recall" xml:space="preserve"><value>Rappeler</value></data>
   <data name="ActionVerb_Release" xml:space="preserve"><value>Libérer</value></data>
   <data name="ActionVerb_Reopen" xml:space="preserve"><value>Rouvrir</value></data>
   <data name="ActionVerb_Replace" xml:space="preserve"><value>Remplacer</value></data>

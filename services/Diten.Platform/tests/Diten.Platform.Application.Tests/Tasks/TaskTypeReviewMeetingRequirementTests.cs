@@ -36,7 +36,7 @@ public sealed class TaskTypeReviewMeetingRequirementTests
     {
         var tenant = new TenantContext();
         tenant.SetTenant(TenantId);
-        return new CreateTaskTypeHandler(
+        return TaskTypeTestHandlers.Create(
             types, tenant, new Mock<ICurrentUserContext>().Object, new FakeControlledDocumentEffectivenessPort());
     }
 

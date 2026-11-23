@@ -100,7 +100,7 @@ public sealed class BusinessPartnerCommandTests
     [Fact]
     public async Task AC03_a_permission_refusal_of_the_code_service_is_the_creates_403_and_nothing_is_written()
     {
-        _codes.Answer = () => RecordCodeAllocation.Refused(403, RecordCodeAllocation.PermissionMissing);
+        _codes.Answer = () => RecordCodeAllocationResult.PermissionMissing("RECORD_CODE_PERMISSION_MISSING");
 
         Refused(await CreateAsync(new CreateBusinessPartnerCommand(CreateRequest(), Actor)), BusinessPartnerErrorCodes.RecordCodePermissionMissing);
 
@@ -108,19 +108,23 @@ public sealed class BusinessPartnerCommandTests
         Assert.Empty(_store.History);
     }
 
-    public static TheoryData<string, Func<RecordCodeAllocation>> NoCode => new()
+    public static TheoryData<string, Func<RecordCodeAllocationResult>> NoCode => new()
     {
-        { "409 GROUP_PREFIX_MISSING", () => RecordCodeAllocation.Refused(409, "GROUP_PREFIX_MISSING") },
-        { "403 RECORD_CODE_FORBIDDEN", () => RecordCodeAllocation.Refused(403, "RECORD_CODE_FORBIDDEN") },
-        { "422 RECORD_TYPE_UNKNOWN", () => RecordCodeAllocation.Refused(422, "RECORD_TYPE_UNKNOWN") },
-        { "401", () => RecordCodeAllocation.Refused(401, "RECORD_CODE_UNAUTHENTICATED") },
-        { "503", () => RecordCodeAllocation.Refused(503, "RECORD_CODE_UNAVAILABLE") },
-        { "500 without a reason", () => RecordCodeAllocation.Refused(500, null) },
-        { "unreachable / not wired", () => RecordCodeAllocation.Unreachable },
-        { "successful without a code", () => new RecordCodeAllocation(true, null, 200, null) },
-        { "a code of another type", () => RecordCodeAllocation.Allocated("GMG-BNK-000001") },
-        { "a code without a prefix", () => RecordCodeAllocation.Allocated("BPT-000001") },
-        { "a short sequence", () => RecordCodeAllocation.Allocated("GMG-BPT-01") },
+        { "409 GROUP_PREFIX_MISSING", () => RecordCodeAllocationResult.Unavailable("GROUP_PREFIX_MISSING") },
+        { "403 RECORD_CODE_FORBIDDEN", () => RecordCodeAllocationResult.Unavailable("RECORD_CODE_FORBIDDEN") },
+        // INT-MAIN-SYNC-01: the shared port classifies these two as PermissionMissing / LegalEntityUnknown (MOD-0289); for a
+        // business partner they stay "no code" (503), as before the merge.
+        { "403 LEGAL_ENTITY_READ_PERMISSION_MISSING", () => RecordCodeAllocationResult.PermissionMissing("LEGAL_ENTITY_READ_PERMISSION_MISSING") },
+        { "404 LEGAL_ENTITY_NOT_FOUND", () => RecordCodeAllocationResult.LegalEntityUnknown() },
+        { "422 RECORD_TYPE_UNKNOWN", () => RecordCodeAllocationResult.Unavailable("RECORD_TYPE_UNKNOWN") },
+        { "401", () => RecordCodeAllocationResult.Unavailable("RECORD_CODE_UNAUTHENTICATED") },
+        { "503", () => RecordCodeAllocationResult.Unavailable("RECORD_CODE_UNAVAILABLE") },
+        { "500 without a reason", () => RecordCodeAllocationResult.Unavailable() },
+        { "unreachable / not wired", () => RecordCodeAllocationResult.Unavailable("RECORD_CODE_PORT_NOT_BOUND") },
+        { "successful without a code", () => new RecordCodeAllocationResult(RecordCodeAllocationOutcome.Allocated) },
+        { "a code of another type", () => RecordCodeAllocationResult.Allocated("GMG-BNK-000001", 1) },
+        { "a code without a prefix", () => RecordCodeAllocationResult.Allocated("BPT-000001", 1) },
+        { "a short sequence", () => RecordCodeAllocationResult.Allocated("GMG-BPT-01", 1) },
         { "timeout", () => throw new TimeoutException("The record code service did not answer.") },
         { "broken connection", () => throw new HttpRequestException("connection refused") }
     };
@@ -128,7 +132,7 @@ public sealed class BusinessPartnerCommandTests
     [Theory]
     [MemberData(nameof(NoCode))]
     public async Task AC03_any_other_answer_of_the_code_service_is_503_with_no_record_no_history_and_no_made_up_code(
-        string answer, Func<RecordCodeAllocation> allocate)
+        string answer, Func<RecordCodeAllocationResult> allocate)
     {
         Assert.True(answer.Length > 0);
         _codes.Answer = allocate;

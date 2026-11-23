@@ -503,6 +503,18 @@ public static class DataSeeder
             new("mdm", "products", "update", "Update Product", "Permission to edit product master records", moduleOverride: "brand-product-master"),
             new("mdm", "products", "archive", "Archive Product", "Permission to archive product master records (soft lifecycle)", moduleOverride: "brand-product-master"),
 
+            // MOD-0049-FU01 FIX-02 (XMC-001: Auth owner Ali, 2026-11-20) — Business Partner Master (MDM, Diten.MdmService,
+            // ModuleCode "business-partner-master"). The six keys BusinessPartnersController enforces, verbatim. Tenant-scoped:
+            // "business-partner-master" is not in PlatformAdminModules, so ClassifyScope yields Scope = Tenant. Catalog ONLY:
+            // the module is deliberately NOT in DefaultRolePermissionTemplate.AdminModules and no tenant grant block exists —
+            // role templates are X-10 (A-2), a separate work package. No delete key: a partner ends deactivated (soft lifecycle).
+            new("mdm", "business-partners", "read", "Read Business Partner", "Permission to view business partner master lists, details and history", moduleOverride: "business-partner-master"),
+            new("mdm", "business-partners", "export", "Export Business Partners", "Permission to export the business partner list (copy, print, CSV/Excel/PDF) as the screen shows it", moduleOverride: "business-partner-master"),
+            new("mdm", "business-partners", "create", "Create Business Partner", "Permission to create business partner master records", moduleOverride: "business-partner-master"),
+            new("mdm", "business-partners", "update", "Update Business Partner", "Permission to edit business partner master records", moduleOverride: "business-partner-master"),
+            new("mdm", "business-partners", "deactivate", "Deactivate Business Partner", "Permission to deactivate business partner master records (soft lifecycle)", moduleOverride: "business-partner-master"),
+            new("mdm", "business-partners", "activate", "Activate Business Partner", "Permission to reactivate deactivated business partner master records", moduleOverride: "business-partner-master"),
+
             // MOD-0018-FU16 — Global Products (product-item-sku-master). Distinct resource/module from brands/products
             // above; Scope=Tenant (product-item-sku-master ∉ PlatformAdminModules). Exactly read + create.
             new("mdm", "global-products", "read", "Read Global Product", "Permission to view global product master lists and details", moduleOverride: "product-item-sku-master"),

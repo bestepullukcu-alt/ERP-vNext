@@ -117,4 +117,8 @@
   <data name="Error.EXPORT_TOO_LARGE" xml:space="preserve"><value>导出超过 50,000 行。请缩小筛选范围后重试。</value></data>
   <data name="Error.MDM_BP_STORE_UNAVAILABLE" xml:space="preserve"><value>当前无法保存数据。请重试。</value></data>
   <data name="Error.MDM_BP_UNEXPECTED_ERROR" xml:space="preserve"><value>发生意外错误。</value></data>
+  <data name="TabsLabel" xml:space="preserve"><value>业务伙伴分区</value></data>
+  <data name="EditContact" xml:space="preserve"><value>编辑联系人</value></data>
+  <data name="ContactPanelNote" xml:space="preserve"><value>联系人将与业务伙伴一起保存。</value></data>
+  <data name="HistoryActorUnknown" xml:space="preserve"><value>未知用户</value></data>
 </root>

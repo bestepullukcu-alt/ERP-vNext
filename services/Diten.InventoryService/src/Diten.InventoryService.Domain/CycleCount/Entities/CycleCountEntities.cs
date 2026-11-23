@@ -114,6 +114,23 @@ public sealed class CycleCountLine : EntityBase
 
     public string BaseUomId { get; set; } = string.Empty;
 
+    /// <summary>
+    /// MOD-0181-FU01 (pack §4.1, Q-1 = A): the display values of the line's key AS THEY WERE when the line was opened (release, found line,
+    /// recount) — an evidence copy like <see cref="ExpectedQuantity"/>, never master data: written once, never updated, read by no rule; the ids
+    /// stay authoritative. Trimmed; an unknown value is null (the answer then has no member) — never an id, a placeholder or a translated text.
+    /// The bin's Location <c>Code</c>.
+    /// </summary>
+    public string? LocationCode { get; set; }
+
+    /// <summary>PRODUCT-MASTER <c>getSku</c> <c>canonicalCode</c> at the time the line was opened.</summary>
+    public string? SkuCode { get; set; }
+
+    /// <summary>PRODUCT-MASTER <c>getSku</c> <c>name</c> as it is (single value, no language — pack §8.2); never translated.</summary>
+    public string? SkuName { get; set; }
+
+    /// <summary>The registered lot's <c>LotNumber</c> (MOD-0174), or the typed lot text itself when <see cref="LotId"/> is not a registered lot id.</summary>
+    public string? LotNumber { get; set; }
+
     public CycleCountLineOrigin Origin { get; set; } = CycleCountLineOrigin.Snapshot;
 
     public Guid? RecountOfLineId { get; set; }

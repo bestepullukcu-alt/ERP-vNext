@@ -32,8 +32,8 @@ public sealed class CycleCountsController : CustomBaseController
     [HttpGet("cycle-counts")]
     [HasPermission(CycleCountPermissions.CountsRead)]
     public async Task<IActionResult> List([FromQuery] string[]? status, [FromQuery] string? warehouseId, [FromQuery] string? q, [FromQuery] string? page,
-        [FromQuery] string? pageSize, CancellationToken ct)
-        => CreateActionResultInstance(await _mediator.Send(new GetCycleCountListQuery(status ?? [], warehouseId, q, page, pageSize), ct));
+        [FromQuery] string? pageSize, [FromQuery] string? assignedTo, [FromQuery] string? unassigned, CancellationToken ct)
+        => CreateActionResultInstance(await _mediator.Send(new GetCycleCountListQuery(status ?? [], warehouseId, q, page, pageSize, assignedTo, unassigned), ct));
 
     /// <summary>DL-4 (pack §8.13, AC-40): the dashboard's KPI cards, counted at read time.</summary>
     [HttpGet("cycle-counts/dashboard")]

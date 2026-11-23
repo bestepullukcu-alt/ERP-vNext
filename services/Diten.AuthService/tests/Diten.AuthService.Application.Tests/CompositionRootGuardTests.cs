@@ -1,6 +1,12 @@
 using Diten.AuthService.Application.Tests.Persistence;
+using System.Net;
+using System.Net.Http.Headers;
 using System.Reflection;
+using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Hosting;
+using Microsoft.AspNetCore.Http;
+using Microsoft.AspNetCore.Server.Kestrel.Core;
+using Microsoft.Extensions.Options;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Testing;
 using Microsoft.AspNetCore.TestHost;
@@ -51,6 +57,45 @@ public sealed class CompositionRootGuardTests(CompositionRootGuardTests.Host hos
     {
         var missing = host.ImplementationTypes.Concat(host.Controllers).Distinct().SelectMany(host.UnregisteredOptional).Distinct().ToArray();
         Assert.True(missing.Length == 0, "Optional Diten.* dependencies that silently resolve to null:\n" + string.Join("\n", missing));
+    }
+
+    // AUTH-HDR-01 (2026-11-20): a 681-permission admin token arrives at Auth as ~85 KB of headers (gateway cookie +
+    // Authorization). The limit is Kestrel's, which the in-process test server does not apply, so the real host's own
+    // Kestrel options (Program.cs, read from this guard's real host — one per process) are put on a real Kestrel listener
+    // and a ~100 KB Authorization header is sent over the wire: 200 with Auth's limit; the old 64 KB limit answers 431 to
+    // the same request — the gauge can see the failure. MDM pattern: ProductMasterS4HttpTests.S4_Mdm_kestrel_header_limit_*.
+    [Fact]
+    public async Task Auth_kestrel_header_limit_takes_a_100KB_header_over_the_wire()
+    {
+        var authLimits = host.Services.GetRequiredService<IOptions<KestrelServerOptions>>().Value.Limits;
+        Assert.True(authLimits.MaxRequestHeadersTotalSize >= 128 * 1024,
+            $"Auth accepts only {authLimits.MaxRequestHeadersTotalSize} bytes of headers (AUTH-HDR-01: 128 KB)");
+
+        var token = new string('a', 100 * 1024);
+        Assert.Equal(HttpStatusCode.OK, await OverTheWireAsync(authLimits.MaxRequestHeadersTotalSize, token));
+        Assert.Equal(HttpStatusCode.RequestHeaderFieldsTooLarge, await OverTheWireAsync(64 * 1024, token));
+    }
+
+    private static async Task<HttpStatusCode> OverTheWireAsync(int headersTotalSize, string token)
+    {
+        var builder = WebApplication.CreateSlimBuilder();
+        builder.WebHost.UseKestrel(options => options.Limits.MaxRequestHeadersTotalSize = headersTotalSize);
+        builder.WebHost.UseUrls("http://127.0.0.1:0");
+        await using var app = builder.Build();
+        app.MapGet("/", () => Results.Ok());
+        // Every step of the real listener is bounded — it never hangs the run.
+        using var bound = new CancellationTokenSource(TimeSpan.FromSeconds(30));
+        await app.StartAsync(bound.Token);
+        try
+        {
+            using var client = new HttpClient { BaseAddress = new Uri(app.Urls.Single()), Timeout = TimeSpan.FromSeconds(15) };
+            client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", token);
+            return (await client.GetAsync("/", bound.Token)).StatusCode;
+        }
+        finally
+        {
+            await app.StopAsync(CancellationToken.None);
+        }
     }
 
     public sealed class Host : IDisposable
@@ -119,6 +164,7 @@ public sealed class CompositionRootGuardTests(CompositionRootGuardTests.Host hos
                 .ToArray();
         }
 
+        public IServiceProvider Services => _factory.Services;
         public IReadOnlyList<Type> Controllers { get; }
         public IReadOnlyList<Type> ImplementationTypes { get; }
 

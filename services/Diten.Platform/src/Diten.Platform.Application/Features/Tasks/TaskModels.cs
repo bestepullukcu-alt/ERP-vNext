@@ -1664,7 +1664,12 @@ public sealed record TaskClosureOutcomeDto(
     int SortOrder = 0);
 
 public sealed record CreateTaskTypeRequest(
-    string Code,
+    /// <summary>
+    /// MOD-0040-FU02 DL-4 — optional: blank takes the system code (<c>{group prefix}-TTY-{n}</c>) from the record-code
+    /// engine; a typed code is the engine's manual code (normalised, 2–40, never the system pattern) and needs
+    /// <see cref="CodeReason"/>.
+    /// </summary>
+    string? Code,
     string Name,
     string? Description,
     TaskRecordClass RecordClass,
@@ -1677,7 +1682,33 @@ public sealed record CreateTaskTypeRequest(
     /// <summary>Null takes the entity default, <see cref="TaskReviewMeetingRequirement.Optional"/>.</summary>
     TaskReviewMeetingRequirement? ReviewMeetingRequirement = null,
     /// <summary>WP-PSS-MOD0024-ATTACHMENTS-UX-01 — see <see cref="TaskType.RequiresDeliverableOnCompletion"/>.</summary>
-    bool RequiresDeliverableOnCompletion = false);
+    bool RequiresDeliverableOnCompletion = false,
+    /// <summary>MOD-0040-FU02 DL-4 — why a code was typed (10–500 characters); refused when no code is typed.</summary>
+    string? CodeReason = null);
+
+/// <summary>
+/// MOD-0040-FU02 DL-4 — a reasoned change of a task type's code (<c>PUT task-types/{id}/code</c>): the code the caller saw,
+/// the new typed code, the reason, and the version of the type the caller read.
+/// </summary>
+public sealed record ChangeTaskTypeCodeRequest(string ExpectedCurrentCode, string NewCode, string Reason, int ExpectedVersion);
+
+/// <summary>
+/// MOD-0040-FU02 DL-4 — one code a task type held, as <c>GET task-types/{id}/code-history</c> returns it: the record-code
+/// engine's history row, member for member. <see cref="Origin"/> (<c>System</c> / <c>Manual</c>) and <see cref="Status"/>
+/// (<c>Active</c> / <c>Retired</c>) travel as their NAMES — this module ships no enum to a client as a number.
+/// </summary>
+public sealed record TaskTypeCodeHistoryEntryDto(
+    string Code,
+    string Origin,
+    string Status,
+    string? Reason,
+    DateTime ClaimedAtUtc,
+    Guid ClaimedBy,
+    DateTime? RetiredAtUtc,
+    Guid? RetiredBy,
+    string? ReplacedByCode,
+    DateTime? LockedAtUtc,
+    Guid? LockedBy);
 
 /// <summary>
 /// Update a task type. <c>Code</c> is accepted so the screen can round-trip what it displayed, and REFUSED if it
@@ -1741,7 +1772,9 @@ public sealed record CreateTaskTypeResultDto(
     IReadOnlyList<string> BlockingDocuments,
     /// <summary>True when the type was saved inactive because the effectiveness port itself could not be
     /// reached — distinct from a document that WAS resolved and found not-Effective.</summary>
-    bool EffectivenessUnavailable);
+    bool EffectivenessUnavailable,
+    /// <summary>MOD-0040-FU02 DL-4 — the code the type was given: the system code, or the typed code as it was stored.</summary>
+    string? Code = null);
 
 /// <summary>One task type as the management screen and the task form read it.</summary>
 public sealed record TaskTypeDto(

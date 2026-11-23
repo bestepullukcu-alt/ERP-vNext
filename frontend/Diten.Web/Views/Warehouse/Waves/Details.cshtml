@@ -1,0 +1,237 @@
+@using Diten.Web.Views.Warehouse.Waves
+@using Diten.Web.Models.Warehouse
+@using Microsoft.AspNetCore.Mvc.Localization
+@inject IHtmlLocalizer<WavesDetails> Localizer
+@inject IHtmlLocalizer<Diten.Web.SharedResource> SharedLocalizer
+@inject Diten.Web.Services.IPermissionSnapshot Perms
+@inject HttpClient Http
+@inject Microsoft.Extensions.Configuration.IConfiguration Configuration
+@{
+    ViewData["Title"] = Localizer["WaveDetailTitle"].Value;
+    ViewData["PageCode"] = "WAVEDETAIL"; // UXH-001: the "?" panel shows THIS page's help
+    Layout = "_LayoutTenantShell";
+    var waveId = ViewData["WaveId"] as string ?? string.Empty;
+}
+
+@*
+    MOD-0180 DL-4 — Dalga Ayrıntısı / wave detail (WAVEDETAIL, not in the menu — pack §8.15, §11). A detail page, not a form and not a DataTable:
+    the head (number, status line, cutoff on the WAREHOUSE's clock and — when it differs — the reader's, the countdown, the three progress bars)
+    and four tabs read from the service at read time: Siparişler (pick / pack / ship status per order), Görevler (MOD-0178's pick tasks in route
+    order, with the link to Toplama Görevleri filtered by this wave), Yük (tasks per zone / aisle and per picker) and Olay geçmişi.
+
+    UAS-001 — nothing below is drawn without warehouse.waves.read. No redirect. Each action only for the key that uses it; there is no delete.
+*@
+@if (!Perms.Has(WavePermissionKeys.Read))
+{
+    <partial name="_AccessDenied" model="@Localizer["WaveDetailTitle"].Value" />
+    return;
+}
+
+@{
+    var company = await Diten.Web.Models.Inventory.CompanySelection.ResolveAsync(
+        Http, Configuration["GatewayUrl"] ?? string.Empty, Context.Request, User, Context.RequestAborted);
+    company.Label = Localizer["CompanyLabel"].Value;
+    company.Placeholder = Localizer["CompanyPlaceholder"].Value;
+    company.SelectHint = Localizer["CompanySelectHint"].Value;
+    company.UnavailableText = Localizer["CompanyUnavailable"].Value;
+    var canRelease = Perms.Has(WavePermissionKeys.Release);
+    var canCancel = Perms.Has(WavePermissionKeys.Cancel);
+    var canRecall = Perms.Has(WavePermissionKeys.Recall);
+    var canSeePickTasks = Perms.Has(WarehousePermissionKeys.PickTasksRead);
+    var words = new Dictionary<string, string>(StringComparer.Ordinal);
+    foreach (var entry in Localizer.GetAllStrings(true))
+    {
+        words[entry.Name] = entry.Value;
+    }
+}
+
+<div class="mb-3" id="wd-page" data-wave-id="@waveId">
+    <a href="/Warehouse/Waves" class="small d-inline-block mb-2"><i class="bx bx-chevron-left" aria-hidden="true"></i>@Localizer["BackToList"]</a>
+    <div class="d-flex flex-wrap align-items-center justify-content-between gap-3">
+        <div class="min-w-0">
+            <h5 class="mb-0 font-monospace" id="wd-title">@Localizer["WaveDetailTitle"]</h5>
+            <p class="mb-0 text-muted" id="wd-subtitle">@Localizer["PageDescription"]</p>
+        </div>
+        @if (company.Ready && (canRelease || canCancel || canRecall))
+        {
+            <div class="d-flex flex-wrap gap-2" id="wd-actions">
+                @if (canCancel)
+                {
+                    <button type="button" id="wd-btn-cancel" class="btn btn-label-danger d-none"><i class="bx bx-block me-1" aria-hidden="true"></i>@Localizer["Wave.Action.Cancel"]</button>
+                }
+                @if (canRecall)
+                {
+                    <button type="button" id="wd-btn-recall" class="btn btn-label-warning d-none"><i class="bx bx-undo me-1" aria-hidden="true"></i>@Localizer["Wave.Action.Recall"]</button>
+                }
+                @if (canRelease)
+                {
+                    <button type="button" id="wd-btn-release" class="btn btn-primary d-none"><i class="bx bx-play-circle me-1" aria-hidden="true"></i>@Localizer["Wave.Action.Release"]</button>
+                }
+            </div>
+        }
+    </div>
+</div>
+
+<partial name="~/Views/Inventory/Shared/_CompanySelector.cshtml" model="company" />
+
+@if (company.Ready)
+{
+    <div id="wd-error" class="alert alert-danger d-none" role="alert"></div>
+    <div id="wd-conflict" class="alert alert-warning d-none" role="alert"></div>
+    <div id="wd-readonly" class="alert alert-secondary d-none" role="status"></div>
+    <div id="wd-warnings" class="alert alert-warning d-none" role="status"></div>
+    <div id="wd-loading" class="text-muted py-4" role="status">@Localizer["Loading"]</div>
+
+    <div id="wd-body" class="d-none">
+        <div class="row g-3 mb-4">
+            <div class="col-12 col-lg-7">
+                <section class="card h-100"><div class="card-body">
+                    <h6 class="mb-3">@Localizer["StatusLine"]</h6>
+                    @* The status line: every step is an icon AND a word; the current one is marked in words for a screen reader too. *@
+                    <ol class="list-unstyled d-flex flex-wrap gap-2 mb-3" id="wd-statusline"></ol>
+                    <dl class="row g-2 mb-0 small">
+                        <dt class="col-5 col-md-4 text-muted fw-normal">@Localizer["FieldWarehouse"]</dt><dd class="col-7 col-md-8 mb-0" id="wd-warehouse">—</dd>
+                        <dt class="col-5 col-md-4 text-muted fw-normal">@Localizer["FieldType"]</dt><dd class="col-7 col-md-8 mb-0" id="wd-type">—</dd>
+                        <dt class="col-5 col-md-4 text-muted fw-normal">@Localizer["FieldShipTo"]</dt><dd class="col-7 col-md-8 mb-0 text-break" id="wd-shipto">—</dd>
+                        <dt class="col-5 col-md-4 text-muted fw-normal">@Localizer["FieldResponsible"]</dt><dd class="col-7 col-md-8 mb-0" id="wd-responsible">—</dd>
+                        <dt class="col-5 col-md-4 text-muted fw-normal">@Localizer["Totals"]</dt><dd class="col-7 col-md-8 mb-0" id="wd-totals">—</dd>
+                        <dt class="col-5 col-md-4 text-muted fw-normal">@Localizer["FieldNote"]</dt><dd class="col-7 col-md-8 mb-0 text-break" id="wd-note">—</dd>
+                    </dl>
+                </div></section>
+            </div>
+            <div class="col-12 col-lg-5">
+                <section class="card h-100"><div class="card-body">
+                    <h6 class="mb-3"><i class="bx bx-time me-1" aria-hidden="true"></i>@Localizer["Cutoff"]</h6>
+                    @* D-3: the warehouse's clock always; the reader's own clock too when the browser's zone differs. *@
+                    <p class="mb-1"><span class="h5 mb-0" id="wd-cutoff-warehouse">—</span> <small class="text-muted" id="wd-cutoff-zone"></small></p>
+                    <p class="mb-1 small text-muted d-none" id="wd-cutoff-user"></p>
+                    <p class="mb-0 fw-medium" id="wd-countdown" aria-live="polite"></p>
+                </div></section>
+            </div>
+        </div>
+
+        <section class="card mb-4" id="wd-progress-card"><div class="card-body">
+            <h6 class="mb-3">@Localizer["Progress"]</h6>
+            <div class="row g-3" id="wd-progress"></div>
+            <p class="small text-muted mb-0 mt-3"><i class="bx bx-info-circle me-1" aria-hidden="true"></i>@Localizer["ProgressSource"]</p>
+        </div></section>
+
+        <ul class="nav nav-tabs" role="tablist" id="wd-tabs">
+            <li class="nav-item" role="presentation"><button class="nav-link active" id="wd-tab-orders" data-bs-toggle="tab" data-bs-target="#wd-pane-orders" type="button" role="tab" aria-controls="wd-pane-orders" aria-selected="true">@Localizer["Tab.Orders"]</button></li>
+            <li class="nav-item" role="presentation"><button class="nav-link" id="wd-tab-tasks" data-bs-toggle="tab" data-bs-target="#wd-pane-tasks" type="button" role="tab" aria-controls="wd-pane-tasks" aria-selected="false">@Localizer["Tab.Tasks"]</button></li>
+            <li class="nav-item" role="presentation"><button class="nav-link" id="wd-tab-load" data-bs-toggle="tab" data-bs-target="#wd-pane-load" type="button" role="tab" aria-controls="wd-pane-load" aria-selected="false">@Localizer["Tab.Load"]</button></li>
+            <li class="nav-item" role="presentation"><button class="nav-link" id="wd-tab-events" data-bs-toggle="tab" data-bs-target="#wd-pane-events" type="button" role="tab" aria-controls="wd-pane-events" aria-selected="false">@Localizer["Tab.Events"]</button></li>
+        </ul>
+        <div class="tab-content card card-body border-top-0 rounded-top-0">
+            <div class="tab-pane fade show active" id="wd-pane-orders" role="tabpanel" aria-labelledby="wd-tab-orders">
+                <div class="table-responsive"><table class="table table-sm align-middle mb-0">
+                    <thead><tr>
+                        <th scope="col">@Localizer["ColOrder"]</th><th scope="col">@Localizer["ColMembership"]</th><th scope="col">@Localizer["ColLines"]</th>
+                        <th scope="col">@Localizer["ColPick"]</th><th scope="col">@Localizer["ColPack"]</th><th scope="col">@Localizer["ColShip"]</th>
+                    </tr></thead>
+                    <tbody id="wd-orders"></tbody>
+                </table></div>
+            </div>
+            <div class="tab-pane fade" id="wd-pane-tasks" role="tabpanel" aria-labelledby="wd-tab-tasks">
+                <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+                    <p class="mb-0 small text-muted" id="wd-route"></p>
+                    @if (canSeePickTasks)
+                    {
+                        @* X-7: MOD-0178's Toplama Görevleri, filtered by this wave and in the wave's route order. *@
+                        <a class="btn btn-sm btn-label-primary" id="wd-link-picktasks" href="/Warehouse/PickTasks?waveId=@waveId"><i class="bx bx-link-external me-1" aria-hidden="true"></i>@Localizer["OpenPickTasks"]</a>
+                    }
+                </div>
+                <div class="table-responsive"><table class="table table-sm align-middle mb-0">
+                    <thead><tr>
+                        <th scope="col">@Localizer["ColSequence"]</th><th scope="col">@Localizer["ColTask"]</th><th scope="col">@Localizer["ColOrder"]</th>
+                        <th scope="col">@Localizer["ColBin"]</th><th scope="col">@Localizer["ColQuantity"]</th><th scope="col">@Localizer["ColTaskStatus"]</th><th scope="col">@Localizer["ColPicker"]</th>
+                    </tr></thead>
+                    <tbody id="wd-tasks"></tbody>
+                </table></div>
+            </div>
+            <div class="tab-pane fade" id="wd-pane-load" role="tabpanel" aria-labelledby="wd-tab-load">
+                <div class="row g-4">
+                    <div class="col-12 col-lg-7">
+                        <h6 class="mb-2">@Localizer["Load.Zones"]</h6>
+                        <div class="table-responsive"><table class="table table-sm align-middle mb-0">
+                            <thead><tr><th scope="col">@Localizer["ColZone"]</th><th scope="col">@Localizer["ColAisle"]</th><th scope="col">@Localizer["ColPlannedTasks"]</th><th scope="col">@Localizer["ColOrders"]</th></tr></thead>
+                            <tbody id="wd-zones"></tbody>
+                        </table></div>
+                    </div>
+                    <div class="col-12 col-lg-5">
+                        <h6 class="mb-2">@Localizer["Load.Pickers"]</h6>
+                        <div class="table-responsive"><table class="table table-sm align-middle mb-0">
+                            <thead><tr><th scope="col">@Localizer["ColPicker"]</th><th scope="col">@Localizer["ColTaskCount"]</th></tr></thead>
+                            <tbody id="wd-pickers"></tbody>
+                        </table></div>
+                    </div>
+                </div>
+            </div>
+            <div class="tab-pane fade" id="wd-pane-events" role="tabpanel" aria-labelledby="wd-tab-events">
+                <ul class="list-unstyled mb-0 d-flex flex-column gap-2" id="wd-events"></ul>
+            </div>
+        </div>
+    </div>
+
+    @if (canRelease || canCancel || canRecall)
+    {
+        <form id="formWaveDetail" class="d-none" novalidate>@Html.AntiForgeryToken()</form>
+    }
+
+    @if (canCancel || canRecall)
+    {
+        @* The reason of "İptal" / "Kalan görevleri geri çek" (pack §8.9: 10..500 after trim — the service owns WAVE_REASON_REQUIRED). *@
+        <div class="modal fade" id="wdReasonModal" tabindex="-1" aria-labelledby="wdReasonModalLabel" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="wdReasonModalLabel">-</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="@SharedLocalizer["Cancel"]"></button>
+                    </div>
+                    <div class="modal-body">
+                        <div id="wdReasonAlert" class="alert alert-danger d-none" role="alert"></div>
+                        <p class="text-muted small" id="wdReasonLead"></p>
+                        <label for="wdReason" class="form-label fw-medium">@Localizer["FieldReason"] <span class="text-danger">*</span></label>
+                        <textarea id="wdReason" class="form-control" rows="3" minlength="10" maxlength="500"></textarea>
+                        <small class="text-muted d-block mt-1">@Localizer["ReasonHint"]</small>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-label-secondary" data-bs-dismiss="modal">@SharedLocalizer["Cancel"]</button>
+                        <button type="button" class="btn btn-danger" id="wdReasonConfirm" data-dt-primary="chord">@Localizer["Wave.Action.Confirm"]</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/assets/css/Warehouse/warehouse.css" asp-append-version="true" />
+}
+
+@section Scripts {
+    <partial name="~/Views/Shared/_PermissionBootstrap.cshtml" />
+    @* The page's words (the whole WavesDetails resx → Words; bridge pattern A) — read by Waves/index.l10n.js like the dashboard's payload. *@
+    <script id="waves-l10n" type="application/json">
+        @Json.Serialize(new
+        {
+            Actions = SharedLocalizer["ViewDetails"].Value,
+            QuickView = SharedLocalizer["ViewDetails"].Value,
+            Cancel = SharedLocalizer["Cancel"].Value,
+            Search = SharedLocalizer["Search"].Value,
+            Filter = SharedLocalizer["Filter"].Value,
+            Apply = SharedLocalizer["Apply"].Value,
+            Reset = SharedLocalizer["Reset"].Value,
+            Save = SharedLocalizer["Save"].Value,
+            Searching = Localizer["Loading"].Value,
+            NoResults = Localizer["EmptyRows"].Value,
+            ErrorOccurred = SharedLocalizer["ErrorOccurred"].Value,
+            Words = words
+        })
+    </script>
+    <script src="~/assets/js/Warehouse/Waves/index.l10n.js" asp-append-version="true"></script>
+    @if (company.Ready)
+    {
+        <script src="~/assets/js/Warehouse/Waves/details.js" asp-append-version="true"></script>
+    }
+}

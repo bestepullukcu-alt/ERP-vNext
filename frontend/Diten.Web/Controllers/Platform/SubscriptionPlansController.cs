@@ -14,6 +14,7 @@ public sealed class SubscriptionPlansController : Controller
     private readonly HttpClient _httpClient;
     private readonly string _gatewayUrl;
     private readonly IStringLocalizer<SharedResource> _sharedLocalizer;
+    private readonly IStringLocalizer<Diten.Web.Views.Platform.SubscriptionPlans.SubscriptionPlansIndex> _localizer;
     private readonly ILogger<SubscriptionPlansController> _logger;
     private readonly JsonSerializerOptions _jsonOptions = new(JsonSerializerDefaults.Web)
     {
@@ -24,11 +25,13 @@ public sealed class SubscriptionPlansController : Controller
         HttpClient httpClient,
         IConfiguration configuration,
         IStringLocalizer<SharedResource> sharedLocalizer,
+        IStringLocalizer<Diten.Web.Views.Platform.SubscriptionPlans.SubscriptionPlansIndex> localizer,
         ILogger<SubscriptionPlansController> logger)
     {
         _httpClient = httpClient;
         _gatewayUrl = configuration["GatewayUrl"] ?? "http://localhost:5000";
         _sharedLocalizer = sharedLocalizer;
+        _localizer = localizer;
         _logger = logger;
     }
 
@@ -39,13 +42,17 @@ public sealed class SubscriptionPlansController : Controller
     public async Task<IActionResult> Create()
     {
         await LoadCurrencyOptionsAsync();
-        return View("~/Views/Platform/SubscriptionPlans/Create.cshtml", new SubscriptionPlanEditViewModel());
+        // MOD-0040-FU02 DL-4 — the code is optional on create; the placeholder is the code the service suggests now.
+        var model = new SubscriptionPlanEditViewModel { SuggestedCode = await LoadSuggestedCodeAsync() };
+        return View("~/Views/Platform/SubscriptionPlans/Create.cshtml", model);
     }
 
     [HttpPost("Create")]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> Create([FromForm] SubscriptionPlanEditViewModel model)
     {
+        // Not posted: read again so a redisplayed form still shows the suggestion.
+        model.SuggestedCode = await LoadSuggestedCodeAsync();
         if (!ModelState.IsValid)
         {
             await LoadCurrencyOptionsAsync(model.Currency);
@@ -104,6 +111,7 @@ public sealed class SubscriptionPlansController : Controller
         }
 
         var model = ToEditModel(detail);
+        await ApplyCodeHistoryAsync(model, id);
         await LoadCurrencyOptionsAsync(model.Currency);
         return View("~/Views/Platform/SubscriptionPlans/Edit.cshtml", model);
     }
@@ -113,6 +121,14 @@ public sealed class SubscriptionPlansController : Controller
     public async Task<IActionResult> Edit(Guid id, [FromForm] SubscriptionPlanEditViewModel model)
     {
         model.Id = id;
+        // Not posted: read again so a redisplayed edit form still draws the code history (or the legacy-code note).
+        await ApplyCodeHistoryAsync(model, id);
+        if (string.IsNullOrWhiteSpace(model.Code))
+        {
+            // F-2 — an update without a code is refused by the server as before; the form says so first.
+            ModelState.AddModelError(nameof(SubscriptionPlanEditViewModel.Code), _sharedLocalizer["FieldRequired"].Value);
+        }
+
         if (!ModelState.IsValid)
         {
             await LoadCurrencyOptionsAsync(model.Currency);
@@ -230,6 +246,67 @@ public sealed class SubscriptionPlansController : Controller
 
         var payload = await response.Content.ReadFromJsonAsync<GatewayResponse<SubscriptionPlanDetailApiModel>>(_jsonOptions);
         return payload?.Data;
+    }
+
+    /// <summary>
+    /// MOD-0040-FU02 DL-4 — the system code a new plan would get if none is typed (<c>PLN-…</c>): a suggestion, never
+    /// reserved. Null when it could not be read — the form then shows no placeholder and the code stays optional.
+    /// </summary>
+    private async Task<string?> LoadSuggestedCodeAsync()
+    {
+        AddAuthHeader();
+        try
+        {
+            var response = await _httpClient.GetAsync($"{_gatewayUrl}/api/platform/subscription-plans/code-preview");
+            if (!response.IsSuccessStatusCode)
+            {
+                return null;
+            }
+
+            var payload = await response.Content.ReadFromJsonAsync<GatewayResponse<CodePreviewApiModel>>(_jsonOptions);
+            return string.IsNullOrWhiteSpace(payload?.Data?.SuggestedCode) ? null : payload!.Data!.SuggestedCode;
+        }
+        catch (Exception ex)
+        {
+            _logger.LogWarning(ex, "Subscription plan code preview could not be read; no placeholder is shown.");
+            return null;
+        }
+    }
+
+    /// <summary>
+    /// MOD-0040-FU02 DL-4 — the plan's code history onto the model: the rows, or — 404 <c>RECORD_CODE_NOT_ASSIGNED</c> —
+    /// the fact that its code was given before the record-code service (the seeded plans included). Such a code CAN be
+    /// changed (F-1 c): the screen shows the legacy note in place of the table, and the input stays editable.
+    /// </summary>
+    private async Task ApplyCodeHistoryAsync(SubscriptionPlanEditViewModel model, Guid id)
+    {
+        AddAuthHeader();
+        try
+        {
+            var response = await _httpClient.GetAsync($"{_gatewayUrl}/api/platform/subscription-plans/{id}/code-history");
+            GatewayResponse<List<PlanCodeHistoryRow>>? payload = null;
+            try
+            {
+                payload = await response.Content.ReadFromJsonAsync<GatewayResponse<List<PlanCodeHistoryRow>>>(_jsonOptions);
+            }
+            catch (Exception ex) when (ex is JsonException or NotSupportedException)
+            {
+                // Not the Platform envelope: neither rows nor the legacy answer.
+            }
+
+            if (response.IsSuccessStatusCode)
+            {
+                model.CodeHistory = payload?.Data ?? [];
+            }
+            else if (response.StatusCode == System.Net.HttpStatusCode.NotFound && payload?.ReasonCode == "RECORD_CODE_NOT_ASSIGNED")
+            {
+                model.CodeIsLegacy = true;
+            }
+        }
+        catch (Exception ex)
+        {
+            _logger.LogWarning(ex, "Subscription plan code history could not be read for {SubscriptionPlanId}.", id);
+        }
     }
 
     private async Task LoadCurrencyOptionsAsync(string? selectedCurrency = null)
@@ -412,11 +489,40 @@ public sealed class SubscriptionPlansController : Controller
         }
     }
 
+    /// <summary>
+    /// MOD-0040-FU02 DL-4 — the record-code service's refusals, said in the reader's language: a mapped
+    /// <c>reason_code</c> shows its resx sentence and never the service's English one. An unmapped code falls through to
+    /// today's behaviour.
+    /// </summary>
+    private static readonly Dictionary<string, string> ReasonCodeMessages = new(StringComparer.Ordinal)
+    {
+        ["RECORD_CODE_REASON_REQUIRED"] = "RecordCodeReasonRequired",
+        ["RECORD_CODE_MANUAL_FORMAT_INVALID"] = "RecordCodeManualFormatInvalid",
+        ["RECORD_CODE_PATTERN_RESERVED"] = "RecordCodePatternReserved",
+        ["RECORD_CODE_TAKEN"] = "RecordCodeTaken",
+        ["RECORD_CODE_ALREADY_ASSIGNED"] = "RecordCodeAlreadyAssigned",
+        ["RECORD_CODE_CONFLICT"] = "RecordCodeConflict",
+        ["RECORD_CODE_LOCKED"] = "RecordCodeLocked",
+        ["RECORD_CODE_UNCHANGED"] = "RecordCodeUnchanged",
+        ["RECORD_CODE_IMMUTABLE"] = "RecordCodeImmutable",
+        ["RECORD_CODE_COLLISION"] = "RecordCodeCollision",
+        ["RECORD_CODE_NOT_ASSIGNED"] = "RecordCodeNotAssigned",
+        ["RECORD_CODE_REQUEST_INVALID"] = "RecordCodeRequestInvalid",
+        ["RECORD_CODE_PERMISSION_MISSING"] = "RecordCodePermissionMissing",
+        ["RECORD_CODE_FORBIDDEN"] = "RecordCodeForbidden",
+        ["RECORD_CODE_UNAVAILABLE"] = "RecordCodeUnavailable"
+    };
+
     private async Task<List<string>> ExtractGatewayErrorsAsync(HttpResponseMessage response)
     {
         try
         {
             var payload = await response.Content.ReadFromJsonAsync<GatewayResponse<object>>(_jsonOptions);
+            if (payload?.ReasonCode is { } reasonCode && ReasonCodeMessages.TryGetValue(reasonCode, out var key))
+            {
+                return [_localizer[key].Value];
+            }
+
             if (payload?.Errors.Count > 0)
             {
                 return payload.Errors;
@@ -453,7 +559,10 @@ public sealed class SubscriptionPlansController : Controller
 
     private static SubscriptionPlanSavePayload ToPayload(SubscriptionPlanEditViewModel model) => new()
     {
-        Code = model.Code,
+        // MOD-0040-FU02 DL-4 — a blank code is sent as null (create: the service gives PLN-…; update: the server refuses
+        // it as before). The reason travels only with a code: on create with the typed one, on update when it changes.
+        Code = string.IsNullOrWhiteSpace(model.Code) ? null : model.Code,
+        CodeReason = string.IsNullOrWhiteSpace(model.Code) || string.IsNullOrWhiteSpace(model.CodeReason) ? null : model.CodeReason,
         Name = model.Name,
         Description = model.Description,
         IsActive = model.IsActive,
@@ -588,7 +697,24 @@ public sealed class SubscriptionPlansController : Controller
     {
         public Guid? Id { get; set; }
 
-        public string Code { get; set; } = string.Empty;
+        /// <summary>
+        /// MOD-0040-FU02 DL-4 — optional on create (blank takes the system code), still required on edit (F-2). Nullable
+        /// so the framework does not imply the requirement for the create form.
+        /// </summary>
+        public string? Code { get; set; } = string.Empty;
+
+        /// <summary>Why a code was typed (create) or is being changed (edit); its length rule (10–500) is the server's.</summary>
+        public string? CodeReason { get; set; }
+
+        /// <summary>The code the service would give if none is typed — the create input's placeholder. Never posted.</summary>
+        public string? SuggestedCode { get; set; }
+
+        /// <summary>Every code the plan held, oldest first. Null when it could not be read. Never posted.</summary>
+        public IReadOnlyList<PlanCodeHistoryRow>? CodeHistory { get; set; }
+
+        /// <summary>The plan's code was given before the record-code service: no history yet, and it can still be changed.</summary>
+        public bool CodeIsLegacy { get; set; }
+
         public string Name { get; set; } = string.Empty;
         public string? Description { get; set; }
         public bool IsActive { get; set; } = true;
@@ -611,9 +737,30 @@ public sealed class SubscriptionPlansController : Controller
         public string? EntitlementMappingsJson { get; set; }
     }
 
+    /// <summary>One row of a plan's code history as the record-code service returns it. Origin and status are CODE values.</summary>
+    public sealed class PlanCodeHistoryRow
+    {
+        public string Code { get; set; } = string.Empty;
+        public string? Origin { get; set; }
+        public string? Status { get; set; }
+        public string? Reason { get; set; }
+        public DateTime ClaimedAtUtc { get; set; }
+        public Guid ClaimedBy { get; set; }
+        public DateTime? RetiredAtUtc { get; set; }
+        public Guid? RetiredBy { get; set; }
+        public string? ReplacedByCode { get; set; }
+    }
+
+    private sealed class CodePreviewApiModel
+    {
+        public string? SuggestedCode { get; init; }
+        public bool IsReserved { get; init; }
+    }
+
     private sealed class SubscriptionPlanSavePayload
     {
-        public string Code { get; init; } = string.Empty;
+        public string? Code { get; init; }
+        public string? CodeReason { get; init; }
         public string Name { get; init; } = string.Empty;
         public string? Description { get; init; }
         public bool IsActive { get; init; }
@@ -678,6 +825,10 @@ public sealed class SubscriptionPlansController : Controller
         public T? Data { get; init; }
         public List<string> Errors { get; init; } = [];
         public int StatusCode { get; init; }
+
+        /// <summary>The stable refusal code (MOD-0040-FU02 DL-4: mapped to a resx sentence by <c>ReasonCodeMessages</c>).</summary>
+        [System.Text.Json.Serialization.JsonPropertyName("reason_code")]
+        public string? ReasonCode { get; init; }
     }
 
     private sealed record CurrencyLookupApiModel(string Code, string Name, string? Value = null);

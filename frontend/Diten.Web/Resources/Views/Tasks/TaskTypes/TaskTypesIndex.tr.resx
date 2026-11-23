@@ -135,4 +135,106 @@
   <data name="ClosureDispositionCancelled" xml:space="preserve">
     <value>İptal ederken</value>
   </data>
+  <data name="RecordCodeAssignedOnSave" xml:space="preserve">
+    <value>Boş bırakılırsa kod, kayıt kaydedilince sistem tarafından verilir.</value>
+  </data>
+  <data name="RecordCodeSuggested" xml:space="preserve">
+    <value>Önerilen kod</value>
+  </data>
+  <data name="RecordCodeReason" xml:space="preserve">
+    <value>Kod gerekçesi</value>
+  </data>
+  <data name="RecordCodeHistory" xml:space="preserve">
+    <value>Kod geçmişi</value>
+  </data>
+  <data name="RecordCodeOrigin" xml:space="preserve">
+    <value>Köken</value>
+  </data>
+  <data name="RecordCodeOriginSystem" xml:space="preserve">
+    <value>Sistem verdi</value>
+  </data>
+  <data name="RecordCodeOriginManual" xml:space="preserve">
+    <value>Kullanıcı yazdı</value>
+  </data>
+  <data name="RecordCodeStatus" xml:space="preserve">
+    <value>Kod durumu</value>
+  </data>
+  <data name="RecordCodeStatusActive" xml:space="preserve">
+    <value>Kullanımda</value>
+  </data>
+  <data name="RecordCodeStatusRetired" xml:space="preserve">
+    <value>Emekli</value>
+  </data>
+  <data name="RecordCodeChangedBy" xml:space="preserve">
+    <value>Kaydeden</value>
+  </data>
+  <data name="RecordCodeChangedAt" xml:space="preserve">
+    <value>Kayıt zamanı</value>
+  </data>
+  <data name="RecordCodeLegacy" xml:space="preserve">
+    <value>Eski kod: kayıt kodu servisinden önce verildi ve değiştirilemez.</value>
+  </data>
+  <data name="RecordCodeChange" xml:space="preserve">
+    <value>Kodu değiştir</value>
+  </data>
+  <data name="RecordCodeNewCode" xml:space="preserve">
+    <value>Yeni kod</value>
+  </data>
+  <data name="RecordCodeManualRequired" xml:space="preserve">
+    <value>Bu kiracı için grup öneki tanımlı değil; sistem kodu verilemiyor. Kodu elle girin; gerekçe zorunludur.</value>
+  </data>
+  <data name="RecordCodeGroupPrefixMissing" xml:space="preserve">
+    <value>Bu kiracı için grup öneki tanımlı değil; sistem kodu verilemez.</value>
+  </data>
+  <data name="RecordCodeGroupPrefixMismatch" xml:space="preserve">
+    <value>Bu kiracının grup öneki belge kodlama önekiyle uyuşmuyor; sistem kodu verilemez.</value>
+  </data>
+  <data name="RecordCodeTenantNotActive" xml:space="preserve">
+    <value>Kiracı etkin değil; kod verilemez.</value>
+  </data>
+  <data name="RecordCodeReasonRequired" xml:space="preserve">
+    <value>Elle yazılan kod için 10–500 karakterlik bir gerekçe gerekir.</value>
+  </data>
+  <data name="RecordCodeManualFormatInvalid" xml:space="preserve">
+    <value>Kod yalnız harf, rakam ve aralarında tek tire içerebilir; 2–40 karakter olmalıdır.</value>
+  </data>
+  <data name="RecordCodePatternReserved" xml:space="preserve">
+    <value>Bu kod sistem kodu biçiminde; elle yazılamaz.</value>
+  </data>
+  <data name="RecordCodeTaken" xml:space="preserve">
+    <value>Bu kod kullanımda ya da daha önce kullanıldı; bir kod iki kez verilmez.</value>
+  </data>
+  <data name="RecordCodeAlreadyAssigned" xml:space="preserve">
+    <value>Bu kaydın zaten bir kodu var.</value>
+  </data>
+  <data name="RecordCodeConflict" xml:space="preserve">
+    <value>Kod bu sırada değişti. Sayfayı yenileyip tekrar deneyin.</value>
+  </data>
+  <data name="RecordCodeLocked" xml:space="preserve">
+    <value>Kod kullanımda olduğu için artık değiştirilemez.</value>
+  </data>
+  <data name="RecordCodeUnchanged" xml:space="preserve">
+    <value>Yeni kod mevcut kodla aynı.</value>
+  </data>
+  <data name="RecordCodeImmutable" xml:space="preserve">
+    <value>Bu kod değiştirilemez.</value>
+  </data>
+  <data name="RecordCodeCollision" xml:space="preserve">
+    <value>Boş bir sistem kodu bulunamadı. Kodu elle yazın ya da tekrar deneyin.</value>
+  </data>
+  <data name="RecordCodeNotAssigned" xml:space="preserve">
+    <value>Bu kaydın kod geçmişinde bir kodu yok.</value>
+  </data>
+  <data name="RecordCodeRequestInvalid" xml:space="preserve">
+    <value>Kod isteği geçerli değil. Gerekçe yalnız elle yazılan kodla birlikte verilir.</value>
+  </data>
+  <data name="RecordCodePermissionMissing" xml:space="preserve">
+    <value>Bu kodu verme ya da değiştirme izniniz yok.</value>
+  </data>
+  <data name="RecordCodeForbidden" xml:space="preserve">
+    <value>Bu kod buradan verilemez.</value>
+  </data>
+  <data name="RecordCodeUnavailable" xml:space="preserve">
+    <value>Kod şu anda kaydedilemedi; hiçbir şey değişmedi. Tekrar deneyin.</value>
+  </data>
 </root>

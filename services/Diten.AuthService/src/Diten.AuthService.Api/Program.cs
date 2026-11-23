@@ -38,10 +38,16 @@ Diten.AuthService.Api.Configuration.DevelopmentLocalSettings.AddDevelopmentLocal
  * so the JWT is ~21.5 KB. The gateway forwards the caller's headers, so raising the ceiling at
  * the edge alone was NOT enough -- measured: gateway answered 200 while every service behind it
  * still answered 431. Symptom fix; the real repair is to stop shipping permissions as claims.
+ *
+ * AUTH-HDR-01 (2026-11-20, Ali): 64 KB -> 128 KB. Measured: a tenant Admin role with 681 permissions
+ * gives a ~42 KB access token; the gateway copies the token cookie into "Authorization: Bearer" and
+ * Ocelot forwards the cookie as well, so Auth receives ~85 KB of headers and answered 431 on
+ * /api/roles and /api/permissions/tenant-assignable. Still a symptom fix -- the permanent repair
+ * (permissions out of the token) is in the product backlog. Do not raise this above 128 KB.
  */
 builder.WebHost.ConfigureKestrel(options =>
 {
-    options.Limits.MaxRequestHeadersTotalSize = 64 * 1024;
+    options.Limits.MaxRequestHeadersTotalSize = 128 * 1024;
 });
 
 

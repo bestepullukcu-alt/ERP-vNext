@@ -50,14 +50,48 @@
                     <h6 class="text-uppercase text-heading fw-semibold mb-4">@Localizer["IdentitySection"]</h6>
                     <div class="row g-3">
                         <div class="col-12 col-md-6">
-                            <label asp-for="Code" class="form-label fw-medium">@Localizer["Code"] <span class="text-danger">*</span></label>
-                            <input asp-for="Code" class="form-control" maxlength="64" placeholder="@Localizer["CodePlaceholder"]" required />
-                            <span asp-validation-for="Code" class="text-danger small mt-1"></span>
+                            @if (isEdit)
+                            {
+                                @* MOD-0040-FU02 DL-4 (Q-24 B, F-2) — on edit the code stays editable AND required: an
+                                   update without a code is refused as before. A different code is a reasoned change
+                                   (the reason input below). A plan whose code predates the record-code service is
+                                   editable too (F-1 c) — the note says what changing it does. *@
+                                <label asp-for="Code" class="form-label fw-medium">@Localizer["Code"] <span class="text-danger">*</span></label>
+                                <input asp-for="Code" class="form-control" maxlength="64" placeholder="@Localizer["CodePlaceholder"]" required />
+                                <span asp-validation-for="Code" class="text-danger small mt-1"></span>
+                                @if (Model.CodeIsLegacy)
+                                {
+                                    <div class="form-text">@Localizer["RecordCodeLegacy"]</div>
+                                }
+                            }
+                            else
+                            {
+                                @* MOD-0040-FU02 DL-4 — on create the code is optional: left blank, the plan gets the
+                                   system code on save. The placeholder is the code the service suggests now (a
+                                   suggestion, not a reservation); none when the preview could not be read. *@
+                                <label asp-for="Code" class="form-label fw-medium">@Localizer["Code"]</label>
+                                <input asp-for="Code" class="form-control" maxlength="64" placeholder="@Model.SuggestedCode" />
+                                <div class="form-text">
+                                    @Localizer["RecordCodeAssignedOnSave"]
+                                    @if (!string.IsNullOrWhiteSpace(Model.SuggestedCode))
+                                    {
+                                        <span class="d-block">@Localizer["RecordCodeSuggested"]: <span class="fw-medium">@Model.SuggestedCode</span></span>
+                                    }
+                                </div>
+                                <span asp-validation-for="Code" class="text-danger small mt-1"></span>
+                            }
                         </div>
                         <div class="col-12 col-md-6">
                             <label asp-for="Name" class="form-label fw-medium">@Localizer["Name"] <span class="text-danger">*</span></label>
                             <input asp-for="Name" class="form-control" maxlength="200" placeholder="@Localizer["NamePlaceholder"]" required />
                             <span asp-validation-for="Name" class="text-danger small mt-1"></span>
+                        </div>
+                        @* MOD-0040-FU02 DL-4 — the reason travels with a typed code (create) or a changed code (edit);
+                           its length rule is the server's. No separate "change the code" section (Q-24 B). *@
+                        <div class="col-12">
+                            <label asp-for="CodeReason" class="form-label fw-medium">@Localizer["RecordCodeReason"]</label>
+                            <textarea asp-for="CodeReason" class="form-control" rows="2" maxlength="500"></textarea>
+                            <span asp-validation-for="CodeReason" class="text-danger small mt-1"></span>
                         </div>
                         <div class="col-12">
                             <label asp-for="Description" class="form-label fw-medium">@Localizer["Description"]</label>

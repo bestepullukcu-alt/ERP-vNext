@@ -82,6 +82,29 @@ public sealed class Wave : EntityBase
 
     /// <summary>Only while <see cref="WaveStatus.Releasing"/> / after the release: the request the maintenance service completes as it was sent.</summary>
     public WaveReleaseRequest? ReleaseRequest { get; set; }
+
+    // ── DL-3: every "recall the remaining tasks" of the wave (pack §4.1, §8.9, D-9) ──
+
+    public List<WaveRecall> Recalls { get; set; } = [];
+}
+
+/// <summary>One recall of a released wave: who, when, why, and which orders were withdrawn or had already started (pack §4.1).</summary>
+public sealed class WaveRecall
+{
+    public Guid By { get; set; }
+
+    public DateTimeOffset At { get; set; }
+
+    public string Reason { get; set; } = string.Empty;
+
+    public List<Guid> WithdrawnOutboundIds { get; set; } = [];
+
+    public List<Guid> StartedOutboundIds { get; set; } = [];
+
+    public WaveRecall Copy() => new()
+    {
+        By = By, At = At, Reason = Reason, WithdrawnOutboundIds = [.. WithdrawnOutboundIds], StartedOutboundIds = [.. StartedOutboundIds]
+    };
 }
 
 /// <summary>Pack §4.1 <c>ReleaseRequest</c>: the release request as sent, so a recovery finishes the SAME request.</summary>
@@ -195,6 +218,9 @@ public sealed class WaveOrder : EntityBase
     public List<string> IssuedTaskNumbers { get; set; } = [];
 
     public DateTimeOffset? IssuedAtUtc { get; set; }
+
+    /// <summary>DL-3 (D-13): the wave the order was moved to by "move to the next wave"; null otherwise.</summary>
+    public Guid? MovedToWaveId { get; set; }
 }
 
 /// <summary>
@@ -234,6 +260,60 @@ public sealed class WaveEvent : EntityBase
 /// thresholds, no time zone. <see cref="GateSeq"/> is a SYSTEM counter raised by every membership write of the warehouse in its own transaction
 /// (pack §8.19 "Sıralama") — it is not <see cref="EntityBase.Version"/> and does not disturb the user's If-Match.
 /// </summary>
+/// <summary>
+/// MOD-0180 DL-3 — one row of the exception queue (pack §4.4; collection <c>wms_wave_exceptions</c>). <see cref="SubjectKey"/> is the
+/// detection key <c>{Kind}:{waveId}[:{outboundId}[:{taskId}[:{seq}]]]</c>, unique per tenant + company: the same condition never opens a
+/// second row, also not after the first one was Ignored. Never deleted; <see cref="EntityBase.Version"/> is the If-Match of its actions.
+/// It carries no stock and no quantity — the subject is named by ids and display copies of numbers only.
+/// </summary>
+public sealed class WaveException : EntityBase
+{
+    public Guid WaveId { get; set; }
+
+    /// <summary>Display copy of the wave's number (the queue lists it without reading the wave).</summary>
+    public string WaveNumber { get; set; } = string.Empty;
+
+    public Guid WarehouseId { get; set; }
+
+    public WaveExceptionKind Kind { get; set; }
+
+    public string SubjectKey { get; set; } = string.Empty;
+
+    /// <summary>The order the exception is about; none for <see cref="WaveExceptionKind.CutoffMissed"/> (the wave itself).</summary>
+    public Guid? OutboundId { get; set; }
+
+    public string? OutboundNumber { get; set; }
+
+    public Guid? TaskId { get; set; }
+
+    public string? TaskNumber { get; set; }
+
+    public int? LineSeq { get; set; }
+
+    /// <summary>When it was detected: the reconcile round's time, or the release's time for an exception the release opens (CT decision 2026-11-14).</summary>
+    public DateTimeOffset DetectedAt { get; set; }
+
+    public WaveExceptionStatus Status { get; set; } = WaveExceptionStatus.Open;
+
+    public WaveExceptionResolution? Resolution { get; set; }
+}
+
+/// <summary>How and by whom an exception was closed (pack §4.4); <see cref="By"/> is null for the system's own close.</summary>
+public sealed class WaveExceptionResolution
+{
+    public WaveExceptionAction Action { get; set; }
+
+    public Guid? TargetWaveId { get; set; }
+
+    public Guid? By { get; set; }
+
+    public DateTimeOffset At { get; set; }
+
+    public string? Reason { get; set; }
+
+    public WaveExceptionResolution Copy() => (WaveExceptionResolution)MemberwiseClone();
+}
+
 public sealed class WaveWarehouseSettings : EntityBase
 {
     public Guid WarehouseId { get; set; }
@@ -341,6 +421,29 @@ public sealed class WaveTaskDocument : EntityBase
     public string BaseUomId { get; set; } = string.Empty;
 
     public Guid? AssigneeUserId { get; set; }
+
+    /// <summary>DL-3: the confirmations MOD-0178 recorded on the task (read only — the refusal code and "was it touched").</summary>
+    public List<WaveTaskConfirmationDocument> Confirmations { get; set; } = [];
+}
+
+/// <summary>DL-3 read class: one confirmation of a MOD-0178 task — only the members the reconcile round reads.</summary>
+public sealed class WaveTaskConfirmationDocument
+{
+    public int Seq { get; set; }
+
+    public string Status { get; set; } = string.Empty;
+
+    public string? ErrorCode { get; set; }
+}
+
+/// <summary>DL-3 read class: a row of MOD-0178's task timeline (<c>wms_task_events</c>) — only its task, kind and time. Never written here.</summary>
+public sealed class WaveTaskEventDocument : EntityBase
+{
+    public Guid TaskId { get; set; }
+
+    public string Kind { get; set; } = string.Empty;
+
+    public DateTimeOffset AtUtc { get; set; }
 }
 
 /// <summary>

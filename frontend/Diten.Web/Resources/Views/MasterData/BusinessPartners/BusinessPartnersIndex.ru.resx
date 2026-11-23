@@ -117,4 +117,8 @@
   <data name="Error.EXPORT_TOO_LARGE" xml:space="preserve"><value>Экспорт превышает 50 000 строк. Сузьте фильтр и повторите попытку.</value></data>
   <data name="Error.MDM_BP_STORE_UNAVAILABLE" xml:space="preserve"><value>Сейчас не удалось сохранить данные. Повторите попытку.</value></data>
   <data name="Error.MDM_BP_UNEXPECTED_ERROR" xml:space="preserve"><value>Произошла непредвиденная ошибка.</value></data>
+  <data name="TabsLabel" xml:space="preserve"><value>Разделы делового партнёра</value></data>
+  <data name="EditContact" xml:space="preserve"><value>Изменить контакт</value></data>
+  <data name="ContactPanelNote" xml:space="preserve"><value>Контакт сохраняется вместе с деловым партнёром.</value></data>
+  <data name="HistoryActorUnknown" xml:space="preserve"><value>Неизвестный пользователь</value></data>
 </root>

@@ -263,7 +263,7 @@
   <data name="Customer.PickerPlaceholder" xml:space="preserve"><value>Поиск по названию или коду (не менее 2 символов)</value></data>
   <data name="Customer.PickerHint" xml:space="preserve"><value>Необязательно. Если не выбрать, введите получателя вручную ниже.</value></data>
   <data name="Customer.SearchFailed" xml:space="preserve"><value>Не удалось выполнить поиск в CRM — введите получателя вручную.</value></data>
-  <data name="Customer.Unlink" xml:space="preserve"><value>Убрать связь</value></data>
+  <data name="Customer.Unlink" xml:space="preserve"><value>Убрать Связь</value></data>
   <data name="Customer.SaveUnlinked" xml:space="preserve"><value>Убрать Связь и Сохранить Вручную</value></data>
   <data name="Customer.Badge" xml:space="preserve"><value>Клиент CRM</value></data>
   <data name="Customer.SavedValueSuffix" xml:space="preserve"><value>(сохранённое значение)</value></data>
@@ -277,7 +277,7 @@
   <data name="Customer.NotFound" xml:space="preserve"><value>Запись CRM не найдена — введите получателя вручную.</value></data>
   <data name="Customer.AddressFailed" xml:space="preserve"><value>Не удалось прочитать адрес из CRM — введите адрес вручную.</value></data>
   <data name="Customer.NameUnreadable" xml:space="preserve"><value>Название не прочитано</value></data>
-  <data name="Customer.Refetch" xml:space="preserve"><value>Загрузить из CRM заново</value></data>
+  <data name="Customer.Refetch" xml:space="preserve"><value>Загрузить из CRM Заново</value></data>
   <data name="Customer.AddressChangeConfirm" xml:space="preserve"><value>Выбранный адрес заменит изменённые вами поля. Продолжить?</value></data>
   <data name="Customer.AddressChangeApply" xml:space="preserve"><value>Сменить Адрес</value></data>
   <data name="Customer.NotActiveWarning" xml:space="preserve"><value>Этот клиент CRM больше не активен ({0}). Отгрузка сохранена и продолжается.</value></data>

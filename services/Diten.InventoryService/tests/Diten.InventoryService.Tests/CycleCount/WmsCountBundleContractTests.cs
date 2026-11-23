@@ -484,5 +484,27 @@ public sealed class WmsCountBundleContractTests
         }
     }
 
+    /// <summary>
+    /// MOD-0181-FU01 AC-14 (DL-1): the query parameters of <c>listCycleCounts</c> are exactly the <c>[FromQuery]</c> names of
+    /// <c>CycleCountsController.List</c> — both ways (a parameter the file names and the action does not bind would be silently ignored).
+    /// </summary>
+    [Fact]
+    public void The_listCycleCounts_query_parameters_are_the_FromQuery_names_of_the_List_action_both_ways()
+    {
+        var declared = File["paths"]!["/cycle-counts"]!["get"]!["parameters"]!.AsArray()
+            .Select(p => p!["$ref"] is { } reference ? File["components"]!["parameters"]![reference.GetValue<string>().Split('/')[^1]]! : p)
+            .Where(p => p["in"]!.GetValue<string>() == "query").Select(p => p["name"]!.GetValue<string>()).ToArray();
+        var bound = typeof(CycleCountsController).GetMethod(nameof(CycleCountsController.List))!.GetParameters()
+            .Where(p => p.GetCustomAttribute<FromQueryAttribute>() is not null)
+            .Select(p => p.GetCustomAttribute<FromQueryAttribute>()!.Name ?? p.Name!).ToArray();
+
+        Assert.Equal(declared.Length, declared.Distinct(StringComparer.Ordinal).Count());
+        Assert.Equal(new[] { "assignedTo", "page", "pageSize", "q", "status", "unassigned", "warehouseId" }, declared.Order(StringComparer.Ordinal));
+        Assert.Equal(declared.Order(StringComparer.Ordinal), bound.Order(StringComparer.Ordinal));
+        // every other parameter of the action is the cancellation token — nothing is bound from the body, the route or a header
+        Assert.All(typeof(CycleCountsController).GetMethod(nameof(CycleCountsController.List))!.GetParameters()
+            .Where(p => p.GetCustomAttribute<FromQueryAttribute>() is null), p => Assert.Equal(typeof(CancellationToken), p.ParameterType));
+    }
+
     private static string ContractSchemasName(string operationId, int status) => TestInfrastructure.ContractSchemas.WmsResponse(operationId, status);
 }

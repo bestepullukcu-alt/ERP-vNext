@@ -16,11 +16,10 @@ public sealed class SubscriptionPlanRequestValidator<T> : AbstractValidator<T>
         Func<T, bool> isDefault,
         Func<T, bool> isActive)
     {
-        RuleFor(x => code(x))
-            .Cascade(CascadeMode.Stop)
-            .NotEmpty().WithMessage("Code is required.")
-            .Must(value => SubscriptionPlanCodeNormalizer.Normalize(value).Length is >= 2 and <= 50)
-            .WithMessage("Code must be between 2 and 50 characters after canonical normalization.");
+        // MOD-0040-FU02 DL-4 — the code rule is no longer shared: on create a blank code takes the system code and a typed
+        // one is judged by the record-code engine (so the refusal is audited); on update the rule stands as it was, in
+        // UpdateSubscriptionPlanCommandValidator (F-2). The parameter stays so both callers keep their shape.
+        _ = code;
 
         RuleFor(x => name(x))
             .Cascade(CascadeMode.Stop)

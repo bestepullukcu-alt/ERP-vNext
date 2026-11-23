@@ -208,6 +208,74 @@ if (typeof window !== 'undefined') window.RecallCustomerView = RecallCustomerVie
         return true;
     };
 
+    // ── MOD-0177 FIX-UI-01 (Beste 2026-11-23): the tab tables are the shared list ─────────────────────────────────────────────
+    // Every tab table is the Golden Reference Compact list: the shared shell (_ListShell, CaseDetails.cshtml) driven by the shared factory
+    // (DitenDataTable.createList) in CLIENT mode — its source is this page's own read of the part (one page of at most 25 customers, in the
+    // service's order), so nothing here asks a URL of its own and no server call or body changes. A row is its cells' HTML in the header
+    // order; the list pages, searches and hides columns. Built once when the page opens (the shared placeholder of each shell goes when its
+    // list has drawn), drawn again with every read. The toolbar is the column chooser only: no Save View (nothing to filter), no file
+    // export (a case's customers leaving the screen is not this screen's decision).
+    const LISTS = {
+        'rc-scope-table': { pageKey: 'RecallCaseScope', columns: 5, ordering: false, empty: 'Recall.Common.None', right: [4] },
+        'rc-stock-table': { pageKey: 'RecallCaseStock', columns: 7, empty: 'Recall.Stock.Empty', right: [4], fixed: [1] },
+        'rc-cust-table': { pageKey: 'RecallCaseCustomers', columns: 7, ordering: false, empty: 'Recall.Cust.Empty', right: [4, 5, 6] },
+        'rc-ret-links': { pageKey: 'RecallCaseReturnLinks', columns: 7, empty: 'Recall.Ret.Empty', right: [4] },
+        'rc-ret-candidates': { pageKey: 'RecallCaseReturnCandidates', columns: 6, empty: 'Recall.Ret.NoCandidates', right: [3], fixed: [6] },
+        'rc-eff-table': { pageKey: 'RecallCaseEffectiveness', columns: 6, empty: 'Recall.Eff.Empty', right: [2, 3, 4, 5] }
+    };
+    const lists = {};
+    const bound = new WeakSet();
+    /** One listener per element: a list keeps its rows when it pages, so the same button is seen by more than one draw. */
+    const once = (el, type, handler) => { if (!bound.has(el)) { bound.add(el); el.addEventListener(type, handler); } };
+    const mountList = (id) => {
+        const spec = LISTS[id];
+        const tableEl = byId(id);
+        const entry = (lists[id] = { rows: [], bind: null, dt: null, drawn: false });
+        if (!tableEl || !window.DitenDataTable?.createList) return;
+        const indexes = Array.from({ length: spec.columns + 1 }, (_, i) => i);
+        const shown = indexes.slice(1);
+        entry.ready = window.DitenDataTable.createList({
+            tableEl,
+            dataMode: 'client',
+            ajax: (request, callback) => callback({ data: entry.rows.slice() }),
+            toolbar: { exportPermitted: false, colvisColumns: shown.filter((i) => !(spec.fixed || []).includes(i)), extraButtons: { filterBtn: null, saveFilterBtn: null } },
+            savedView: { moduleKey: 'Recall', pageKey: spec.pageKey, saveViewColumnIndexes: shown, defaultVisibleColumnIndexes: shown, baseOrder: [] },
+            config: {
+                ordering: spec.ordering !== false,
+                order: [],
+                pageLength: 10,
+                language: { emptyTable: t(spec.empty) },
+                columns: indexes.map((i) => ({ data: i, name: i === 0 ? 'control' : `c${i}` })),
+                columnDefs: [
+                    { targets: 0, className: 'control', searchable: false, orderable: false, responsivePriority: 2, render: () => '' },
+                    { targets: spec.right, className: 'text-end' },
+                    { targets: spec.fixed || [], searchable: false, orderable: false }
+                ],
+                createdRow: (row, data) => { if (data?.rowClass) row.classList.add(data.rowClass); },
+                drawCallback: () => entry.bind?.(tableEl)
+            }
+        }).then((list) => {
+            entry.dt = list?.dt || null;
+            if (entry.drawn) entry.dt?.ajax?.reload?.(null, false);
+        }).catch((error) => console.error(`[Recall] The ${id} list could not be built.`, error));
+    };
+    /** Hands a table its rows (cells in header order) and the binder of its buttons; the list draws them. */
+    const drawRows = (id, rows, bind) => {
+        const entry = lists[id];
+        if (!entry) return;
+        entry.rows = rows.map((cells) => Object.assign(['', ...cells], cells.rowClass ? { rowClass: cells.rowClass } : {}));
+        entry.bind = bind || null;
+        entry.drawn = true;
+        entry.dt?.ajax?.reload?.(null, false);
+    };
+    /** A list drawn while its tab was hidden measures its columns again once the tab is shown. */
+    const adjustLists = (pane) => Object.keys(lists).forEach((id) => {
+        const entry = lists[id];
+        if (entry.dt && pane?.contains?.(byId(id))) { try { entry.dt.columns.adjust().responsive?.recalc?.(); } catch (error) { /* not drawn yet */ } }
+    });
+    /** The box a customer-page selector stands before / after: the list's card, not the table inside the list's own layout. */
+    const listBox = (id) => byId(id)?.closest?.('.card') || byId(id);
+
     // ── tabs ─────────────────────────────────────────────────────────────────────────────────────────────────────
     const drawScope = (scope) => {
         const items = scope.items || [];
@@ -220,10 +288,13 @@ if (typeof window !== 'undefined') window.RecallCustomerView = RecallCustomerVie
         byId('rc-scope-hint').textContent = scope.editable ? t('Recall.Scope.EditHint')
             : state.detail?.approvedScope ? t('Recall.Scope.LockedHint') : t('Recall.Scope.PendingHint');
         const editable = scope.editable && state.offers.mark;
+        // FIX-UI-01: the marks live here, not in the rows — the list draws one page at a time, and "Save marks" sends every markable item
+        state.marks = new Map();
         const rows = view.treeOrder(items).map(({ item: i, depth }) => {
             const place = i.kind === 'Shipment' ? esc(cv.text(i.customer, t)) + customerBadge(i.customer) : esc([i.warehouseLabel, i.locationLabel].filter(Boolean).join(' · '));
             const quantity = i.quantity == null ? '' : qty(i.quantity, i.baseUomId);
             const markable = editable && !i.isRoot; // the root stays; excluding an item excludes its subtree (CT-R6, the server's rule)
+            if (markable) state.marks.set(i.nodeKey, { included: !!i.included, reason: i.exclusionReason || '' });
             const markCell = i.isRoot
                 ? `<span class="badge bg-label-primary">${esc(t('Recall.Scope.Root'))}</span>`
                 : markable
@@ -232,16 +303,27 @@ if (typeof window !== 'undefined') window.RecallCustomerView = RecallCustomerVie
                       + `<input type="text" class="form-control form-control-sm ${i.included ? 'd-none' : ''}" data-reason="${esc(i.nodeKey)}" maxlength="1000" placeholder="${esc(t('Recall.Scope.ExclusionReason'))}" value="${esc(i.exclusionReason || '')}"></div>`
                     : `<span class="badge ${i.effectivelyIncluded ? 'bg-label-success' : 'bg-label-secondary'}">${esc(t(i.included ? (i.effectivelyIncluded ? 'Recall.Scope.Included' : 'Recall.Scope.ExcludedByParent') : 'Recall.Scope.Excluded'))}</span>`
                       + (i.exclusionReason ? `<div class="small text-muted">${esc(i.exclusionReason)}</div>` : '');
-            return `<tr class="${i.effectivelyIncluded ? '' : 'opacity-75'}"><td style="padding-inline-start:${0.75 + depth * 1.25}rem">${depth > 0 ? '<i class="bx bx-subdirectory-right text-muted me-1"></i>' : ''}${esc(t('Recall.Kind.' + i.kind) || i.kind)}${i.new ? ` <span class="badge bg-label-warning">${esc(t('Recall.Scope.New'))}</span>` : ''}</td>`
-                + `<td>${ui.productCell(i, i.lot?.lotNumber)}</td><td class="small">${place}</td><td class="text-end">${quantity}</td><td>${markCell}</td></tr>`;
+            // the tree depth is drawn as indent steps (classes, no inline style)
+            const indent = depth > 0 ? `${'<span class="d-inline-block ms-4"></span>'.repeat(Math.min(depth, 6) - 1)}<i class="bx bx-subdirectory-right text-muted me-1"></i>` : '';
+            const node = `${indent}${esc(t('Recall.Kind.' + i.kind) || i.kind)}${i.new ? ` <span class="badge bg-label-warning">${esc(t('Recall.Scope.New'))}</span>` : ''}`;
+            const cells = [node, ui.productCell(i, i.lot?.lotNumber), `<span class="small">${place}</span>`, quantity, markCell];
+            if (!i.effectivelyIncluded) cells.rowClass = 'opacity-75'; // an item out of the scope is drawn faded, as before
+            return cells;
         });
-        byId('rc-scope-table').querySelector('tbody').innerHTML = rows.join('') || `<tr><td colspan="5" class="text-muted">${esc(t('Recall.Common.None'))}</td></tr>`;
-        drawPager('rc-scope-cpager', byId('rc-scope-table'), false, cv.keys(items.filter((i) => i.kind === 'Shipment').map((i) => i.customerRef)).length, 'scope', loaders.scope);
-        byId('rc-scope-table').querySelectorAll('[data-mark]').forEach((box) => box.addEventListener('change', () => {
-            const reason = byId('rc-scope-table').querySelector(`[data-reason="${CSS.escape(box.dataset.mark)}"]`);
-            show(reason, !box.checked);
-            box.nextElementSibling.textContent = t(box.checked ? 'Recall.Scope.Included' : 'Recall.Scope.Excluded');
-        }));
+        drawRows('rc-scope-table', rows, (table) => {
+            table.querySelectorAll('[data-mark]').forEach((box) => once(box, 'change', () => {
+                const mark = state.marks.get(box.dataset.mark);
+                if (mark) mark.included = box.checked;
+                const reason = box.closest?.('td')?.querySelector(`[data-reason="${CSS.escape(box.dataset.mark)}"]`);
+                show(reason, !box.checked);
+                if (box.nextElementSibling) box.nextElementSibling.textContent = t(box.checked ? 'Recall.Scope.Included' : 'Recall.Scope.Excluded');
+            }));
+            table.querySelectorAll('[data-reason]').forEach((input) => once(input, 'input', () => {
+                const mark = state.marks.get(input.dataset.reason);
+                if (mark) mark.reason = input.value;
+            }));
+        });
+        drawPager('rc-scope-cpager', listBox('rc-scope-table'), false, cv.keys(items.filter((i) => i.kind === 'Shipment').map((i) => i.customerRef)).length, 'scope', loaders.scope);
     };
 
     /** The live diff (getCaseScopeDiff) of the current customer page. */
@@ -282,17 +364,16 @@ if (typeof window !== 'undefined') window.RecallCustomerView = RecallCustomerVie
 
     const drawStock = (lines) => {
         state.selected.clear();
-        const body = lines.map((l) => {
+        const rows = lines.map((l) => {
             const pick = state.offers.quarantine && view.requestable(l) ? `<input class="form-check-input" type="checkbox" data-pick="${esc(l.nodeKey)}">` : '';
             const holds = (l.request?.holds || []).map((h) => `<a href="/Quarantine/Details/${encodeURIComponent(h.holdId)}" class="font-monospace small">${esc(h.holdNumber)}</a>`).join(' ') || '—';
             const segregated = Number(l.segregatedQuantity) > 0 ? `<span class="badge bg-label-success">${esc(t('Recall.Stock.Segregated', ui.qty(l.segregatedQuantity)))}</span>` : '';
             const segButton = state.offers.segregate && view.segregatable(l) && byId('rc-seg-modal')
                 ? ` <button type="button" class="btn btn-sm btn-label-primary py-0" data-segregate="${esc(l.nodeKey)}">${esc(t('Recall.Stock.Segregate'))}</button>` : '';
-            return `<tr><td>${pick}</td><td class="small">${esc([l.warehouseLabel, l.locationLabel].filter(Boolean).join(' · '))}</td><td class="font-monospace small">${esc(l.lot?.lotNumber || '')}</td>`
-                + `<td class="text-end">${qty(l.quantity, l.baseUomId)}${l.stockStatus ? `<div class="small text-muted">${esc(t('Recall.StockStatus.' + l.stockStatus) || l.stockStatus)}</div>` : ''}</td>`
-                + `<td>${requestCell(l)}</td><td>${holds}</td><td>${segregated || '—'}${segButton}</td></tr>`;
+            return [pick, `<span class="small">${esc([l.warehouseLabel, l.locationLabel].filter(Boolean).join(' · '))}</span>`, `<span class="font-monospace small">${esc(l.lot?.lotNumber || '')}</span>`,
+                `${qty(l.quantity, l.baseUomId)}${l.stockStatus ? `<div class="small text-muted">${esc(t('Recall.StockStatus.' + l.stockStatus) || l.stockStatus)}</div>` : ''}`,
+                requestCell(l), holds, `${segregated || '—'}${segButton}`];
         });
-        byId('rc-stock-table').querySelector('tbody').innerHTML = body.join('') || `<tr><td colspan="7" class="text-muted">${esc(t('Recall.Stock.Empty'))}</td></tr>`;
         // the mockup's "Toplam 950 adet · D01 650 · D02 300": per SKU + unit (never across units), then per warehouse of the same unit
         const totals = {};
         lines.forEach((l) => {
@@ -310,12 +391,14 @@ if (typeof window !== 'undefined') window.RecallCustomerView = RecallCustomerVie
         const sync = () => { if (send) { send.textContent = t('Recall.Stock.SendSelected', state.selected.size); send.disabled = state.selected.size === 0; } };
         show(send, state.offers.quarantine && lines.some(view.requestable));
         sync();
-        byId('rc-stock-table').querySelectorAll('[data-pick]').forEach((box) => box.addEventListener('change', () => {
-            if (box.checked) state.selected.add(box.dataset.pick); else state.selected.delete(box.dataset.pick);
-            sync();
-        }));
-        byId('rc-stock-table').querySelectorAll('[data-retry]').forEach((b) => b.addEventListener('click', () => run(() => decision.command(deps, caseId, `quarantine/${b.dataset.retry}/retry`, {}), 'stock')));
-        byId('rc-stock-table').querySelectorAll('[data-segregate]').forEach((b) => b.addEventListener('click', () => openSegregation(lines.find((l) => l.nodeKey === b.dataset.segregate))));
+        drawRows('rc-stock-table', rows, (table) => {
+            table.querySelectorAll('[data-pick]').forEach((box) => once(box, 'change', () => {
+                if (box.checked) state.selected.add(box.dataset.pick); else state.selected.delete(box.dataset.pick);
+                sync();
+            }));
+            table.querySelectorAll('[data-retry]').forEach((b) => once(b, 'click', () => run(() => decision.command(deps, caseId, `quarantine/${b.dataset.retry}/retry`, {}), 'stock')));
+            table.querySelectorAll('[data-segregate]').forEach((b) => once(b, 'click', () => openSegregation(lines.find((l) => l.nodeKey === b.dataset.segregate))));
+        });
     };
 
     const delivery = (s) => {
@@ -328,6 +411,8 @@ if (typeof window !== 'undefined') window.RecallCustomerView = RecallCustomerVie
         const notified = rows.filter((r) => r.notification).length;
         byId('rc-cust-summary').textContent = t('Recall.Cust.Summary', notified, rows.length);
         // MOD-0177-FU01: the tab draws the requested customer page only (its CRM names are the ones the service read)
+        // FIX-UI-01: one list row per shipment, each naming its customer (a list row stands alone when it is searched or paged); the
+        // customer's notification and its record commands stay on the customer's first shipment
         const body = cv.slice(rows, state.pages.customers).flatMap((r) => r.shipments.map((s, i) => {
             const eff = view.customerRows(effectiveness, r.customerRef).find((e) => e.skuId === s.item?.skuId && e.baseUomId === s.baseUomId);
             const doc = (s.movements || []).map((m) => `${esc(m.number || m.transactionId)} · ${esc(ui.date(m.postingDate))}`).join('<br>') || esc(s.sourceDocumentId || '');
@@ -346,35 +431,34 @@ if (typeof window !== 'undefined') window.RecallCustomerView = RecallCustomerVie
                         + (state.offers.consume && byId('rc-consume-modal') ? `<button type="button" class="btn btn-sm btn-label-secondary py-0" data-consume="${esc(r.customerRef)}">${esc(t('Recall.Cust.Consumption'))}</button>` : '')
                         + '</div>')
                 : '';
-            return `<tr><td>${first ? `<span class="fw-medium text-heading">${esc(cv.text(r.customer, t, r.label))}</span>${customerBadge(r.customer)}` : ''}</td>`
-                + `<td class="small">${doc}<div class="text-muted">${product(s)} · <span class="font-monospace">${esc(s.lot?.lotNumber || '')}</span></div></td><td class="small">${delivery(s)}</td>`
-                + `<td class="text-end">${qty(s.quantity, s.baseUomId)}</td><td class="text-end">${eff ? qty(eff.returned, eff.baseUomId) : '—'}</td><td class="text-end">${eff ? qty(eff.open, eff.baseUomId) : '—'}</td><td>${noteCell}</td></tr>`;
+            return [`<span class="fw-medium text-heading">${esc(cv.text(r.customer, t, r.label))}</span>${first ? customerBadge(r.customer) : ''}`,
+                `<span class="small">${doc}<div class="text-muted">${product(s)} · <span class="font-monospace">${esc(s.lot?.lotNumber || '')}</span></div></span>`, `<span class="small">${delivery(s)}</span>`,
+                qty(s.quantity, s.baseUomId), eff ? qty(eff.returned, eff.baseUomId) : '—', eff ? qty(eff.open, eff.baseUomId) : '—', noteCell];
         }));
-        byId('rc-cust-table').querySelector('tbody').innerHTML = body.join('') || `<tr><td colspan="7" class="text-muted">${esc(t('Recall.Cust.Empty'))}</td></tr>`;
-        drawPager('rc-cust-cpager', byId('rc-cust-table'), true, cv.keys(rows.map((r) => r.customerRef)).length, 'customers', loaders.customers);
-        byId('rc-cust-table').querySelectorAll('[data-notify]').forEach((b) => b.addEventListener('click', () => openNotify(rows.find((r) => r.customerRef === b.dataset.notify))));
-        byId('rc-cust-table').querySelectorAll('[data-consume]').forEach((b) => b.addEventListener('click', () => openConsume(rows.find((r) => r.customerRef === b.dataset.consume))));
+        drawRows('rc-cust-table', body, (table) => {
+            table.querySelectorAll('[data-notify]').forEach((b) => once(b, 'click', () => openNotify(rows.find((r) => r.customerRef === b.dataset.notify))));
+            table.querySelectorAll('[data-consume]').forEach((b) => once(b, 'click', () => openConsume(rows.find((r) => r.customerRef === b.dataset.consume))));
+        });
+        drawPager('rc-cust-cpager', listBox('rc-cust-table'), true, cv.keys(rows.map((r) => r.customerRef)).length, 'customers', loaders.customers);
     };
 
     const drawReturns = (returns) => {
         const links = returns.links || [];
-        byId('rc-ret-links').querySelector('tbody').innerHTML = links.map((l) => `<tr><td class="font-monospace small">${esc(l.transactionNumber || l.transactionId)}</td><td class="small">${esc(cv.text(l.customer, t))}</td>`
-            + `<td class="font-monospace small">${esc(l.lot?.lotNumber || '')}</td><td class="text-end">${qty(l.quantity, l.baseUomId)}</td><td class="small">${esc(ui.date(l.postedAtUtc))}</td>`
-            + `<td><span class="badge bg-label-info">${esc(t('Recall.Ret.Source.' + l.source))}</span></td>`
+        drawRows('rc-ret-links', links.map((l) => [`<span class="font-monospace small">${esc(l.transactionNumber || l.transactionId)}</span>`, `<span class="small">${esc(cv.text(l.customer, t))}</span>`,
+            `<span class="font-monospace small">${esc(l.lot?.lotNumber || '')}</span>`, qty(l.quantity, l.baseUomId), `<span class="small">${esc(ui.date(l.postedAtUtc))}</span>`,
+            `<span class="badge bg-label-info">${esc(t('Recall.Ret.Source.' + l.source))}</span>`,
             // D-28 (RECALL 1.7.0): the hold MOD-0175 opened for THIS movement → its quarantine record page; none → "—" (never another hold)
-            + `<td>${l.holdId ? `<a href="/Quarantine/Details/${encodeURIComponent(l.holdId)}" class="font-monospace small">${esc(l.holdNumber || l.holdId)} →</a>` : '—'}</td></tr>`).join('')
-            || `<tr><td colspan="7" class="text-muted">${esc(t('Recall.Ret.Empty'))}</td></tr>`;
-        drawPager('rc-ret-cpager', byId('rc-ret-links'), false, cv.keys(links.map((l) => l.customerRef)).length, 'returns', loaders.returns);
+            l.holdId ? `<a href="/Quarantine/Details/${encodeURIComponent(l.holdId)}" class="font-monospace small">${esc(l.holdNumber || l.holdId)} →</a>` : '—']));
+        drawPager('rc-ret-cpager', listBox('rc-ret-links'), false, cv.keys(links.map((l) => l.customerRef)).length, 'returns', loaders.returns);
         const candidates = returns.candidates || [];
-        byId('rc-ret-candidates').querySelector('tbody').innerHTML = candidates.map((c) => {
+        drawRows('rc-ret-candidates', candidates.map((c) => {
             const button = c.eligible && state.offers.link && byId('rc-link-modal')
                 ? `<button type="button" class="btn btn-sm btn-primary py-0" data-link="${esc(c.transactionId)}">${esc(t('Recall.Ret.Link'))}</button>`
                 : c.eligible ? '' : `<span class="small text-muted">${esc(t('Recall.Ret.Ineligible.' + c.ineligibleReason))}</span>`;
-            return `<tr><td class="font-monospace small">${esc(c.transactionNumber || c.transactionId)}</td><td class="font-monospace small">${esc(c.lot?.lotNumber || '')}</td>`
-                + `<td class="text-end">${qty(c.quantity, c.baseUomId)}</td><td class="small">${esc(c.toStockStatus ? t('Recall.StockStatus.' + c.toStockStatus) || c.toStockStatus : '')}</td>`
-                + `<td class="small">${esc(ui.date(c.postedAtUtc))}</td><td>${button}</td></tr>`;
-        }).join('') || `<tr><td colspan="6" class="text-muted">${esc(t('Recall.Ret.NoCandidates'))}</td></tr>`;
-        byId('rc-ret-candidates').querySelectorAll('[data-link]').forEach((b) => b.addEventListener('click', () => openLink(candidates.find((c) => c.transactionId === b.dataset.link))));
+            return [`<span class="font-monospace small">${esc(c.transactionNumber || c.transactionId)}</span>`, `<span class="font-monospace small">${esc(c.lot?.lotNumber || '')}</span>`,
+                qty(c.quantity, c.baseUomId), `<span class="small">${esc(c.toStockStatus ? t('Recall.StockStatus.' + c.toStockStatus) || c.toStockStatus : '')}</span>`,
+                `<span class="small">${esc(ui.date(c.postedAtUtc))}</span>`, button];
+        }), (table) => table.querySelectorAll('[data-link]').forEach((b) => once(b, 'click', () => openLink(candidates.find((c) => c.transactionId === b.dataset.link)))));
     };
 
     const percent = (p) => `%${String(p).replace('.', ',')}`;
@@ -387,20 +471,52 @@ if (typeof window !== 'undefined') window.RecallCustomerView = RecallCustomerVie
             + `<div class="small">${esc(t('Recall.Eff.Shipped'))} ${qty(x.shipped)} − ${esc(t('Recall.Eff.Returned'))} ${qty(x.returned)} − ${esc(t('Recall.Eff.Consumed'))} ${qty(x.consumed)} = <strong>${esc(t('Recall.Eff.Open'))} ${qty(x.open, x.baseUomId)}</strong></div>`
             + `<div class="d-flex align-items-center gap-2 mt-2"><h5 class="mb-0">${esc(percent(x.percent))}</h5><span class="badge ${x.met ? 'bg-label-success' : 'bg-label-danger'}">${esc(t(x.met ? 'Recall.Eff.Met' : 'Recall.Eff.NotMet'))}</span><small class="text-muted">${esc(target)}</small></div>`
             + '</div></div></div>').join('') || `<div class="col-12 text-muted small">${esc(t('Recall.Eff.Empty'))}</div>`;
-        byId('rc-eff-table').querySelector('tbody').innerHTML = (eff.rows || []).map((r) => `<tr><td class="small">${esc(cv.text(r.customer, t))}${r.notified ? '' : ` <span class="badge bg-label-danger">${esc(t('Recall.Cust.NotNotified'))}</span>`}</td>`
-            + `<td class="text-end">${qty(r.shipped, r.baseUomId)}</td><td class="text-end">${qty(r.returned)}</td><td class="text-end">${qty(r.consumed)}</td><td class="text-end">${qty(r.open)}</td>`
-            + `<td><span class="badge ${r.met ? 'bg-label-success' : 'bg-label-warning'}">${esc(percent(r.percent))}</span></td></tr>`).join('')
-            || `<tr><td colspan="6" class="text-muted">${esc(t('Recall.Eff.Empty'))}</td></tr>`;
-        drawPager('rc-eff-cpager', byId('rc-eff-table'), false, cv.keys((eff.rows || []).map((r) => r.customerRef)).length, 'effectiveness', loaders.effectiveness);
+        drawRows('rc-eff-table', (eff.rows || []).map((r) => [`<span class="small">${esc(cv.text(r.customer, t))}${r.notified ? '' : ` <span class="badge bg-label-danger">${esc(t('Recall.Cust.NotNotified'))}</span>`}</span>`,
+            qty(r.shipped, r.baseUomId), qty(r.returned), qty(r.consumed), qty(r.open),
+            `<span class="badge ${r.met ? 'bg-label-success' : 'bg-label-warning'}">${esc(percent(r.percent))}</span>`]));
+        drawPager('rc-eff-cpager', listBox('rc-eff-table'), false, cv.keys((eff.rows || []).map((r) => r.customerRef)).length, 'effectiveness', loaders.effectiveness);
     };
 
+    // ── FIX-UI-01: the timeline is the Work Center "Activity" list (WorkCenterNext/Details; FIX-03's business partner history) ──────
+    // One `.wcn-audit-item` per case event, newest first: an avatar (the person's initials; a glyph when the name is not known, a cog for
+    // the system), the person (FU-0177-HEAD-NAMES: the name, else "unknown user" — the id never as text), what happened, the event's own
+    // text, its signature, and a relative time in the reader's language (Intl) with the exact time as the tooltip. No comment box.
+    const RELATIVE_STEPS = [['second', 60], ['minute', 60], ['hour', 24], ['day', 30], ['month', 12], ['year', Infinity]];
+    const lang = () => document.documentElement.lang || undefined;
+    const relativeTime = (wire, now) => {
+        const at = wire ? new Date(wire) : null;
+        if (!at || Number.isNaN(at.getTime())) return '';
+        if (typeof Intl.RelativeTimeFormat !== 'function') return when(wire);
+        let amount = (at.getTime() - now) / 1000;
+        for (const [unit, size] of RELATIVE_STEPS) {
+            if (Math.abs(amount) < size) return esc(new Intl.RelativeTimeFormat(lang(), { numeric: 'auto' }).format(Math.round(amount), unit));
+            amount /= size;
+        }
+        return when(wire);
+    };
+    const initials = (name) => String(name).split(/\s+/).filter(Boolean).slice(0, 2).map((part) => Array.from(part)[0]).join('').toLocaleUpperCase(lang());
+    const timelineEntry = (e, now) => {
+        const name = e.actor?.name ? String(e.actor.name).trim() : '';
+        const avatar = name
+            ? `<span class="diten-opt-avatar wcn-audit-avatar" aria-hidden="true">${esc(initials(name))}</span>`
+            : `<span class="diten-opt-avatar diten-opt-avatar--glyph wcn-audit-avatar" aria-hidden="true"><i class="bx ${e.actor?.userId ? 'bx-user' : 'bx-cog'}"></i></span>`;
+        const who = person(e.actor);
+        return `<li class="wcn-audit-item" data-rc-tl-entry>${avatar}<div class="wcn-audit-body">`
+            + (who ? `<span class="wcn-audit-author">${who}</span>` : '')
+            + `<span class="wcn-audit-text">${esc(t('Recall.Event.' + e.kind) || e.kind)}</span>`
+            + (e.text ? `<span class="wcn-audit-line d-block">${esc(e.text)}</span>` : '')
+            + (e.signatureId ? `<span class="wcn-audit-line d-block"><span class="badge bg-label-success"><i class="bx bx-pen me-1"></i>${esc(t('Recall.Case.Signature', e.signatureId))}</span></span>` : '')
+            + `<span class="wcn-audit-meta"><time datetime="${esc(e.atUtc || '')}" title="${when(e.atUtc)}">${relativeTime(e.atUtc, now)}</time></span>`
+            + '</div></li>';
+    };
     const drawTimeline = (page) => {
         const items = (page.items || []).slice().reverse();
-        byId('rc-timeline').innerHTML = items.map((e) => `<li class="timeline-item timeline-item-transparent"><span class="timeline-point timeline-point-primary"></span>`
-            + `<div class="timeline-event"><div class="timeline-header mb-1"><h6 class="mb-0">${esc(t('Recall.Event.' + e.kind) || e.kind)}</h6><small class="text-muted">${when(e.atUtc)}</small></div>`
-            + `<p class="small mb-1">${person(e.actor)}${e.text ? ' · ' + esc(e.text) : ''}</p>`
-            + (e.signatureId ? `<span class="badge bg-label-success"><i class="bx bx-pen me-1"></i>${esc(t('Recall.Case.Signature', e.signatureId))}</span>` : '')
-            + '</div></li>').join('') || `<li class="text-muted small">${esc(t('Recall.Tl.Empty'))}</li>`;
+        const now = Date.now();
+        byId('rc-timeline').innerHTML = items.map((e) => timelineEntry(e, now)).join('');
+        const status = byId('rc-timeline-status');
+        if (status) { status.textContent = items.length ? '' : t('Recall.Tl.Empty'); show(status, !items.length); }
+        const count = byId('rc-timeline-count');
+        if (count) { count.textContent = String(items.length); show(count, true); }
     };
 
     const loaders = {
@@ -436,9 +552,10 @@ if (typeof window !== 'undefined') window.RecallCustomerView = RecallCustomerVie
 
     // ── unsigned commands ───────────────────────────────────────────────────────────────────────────────────────
     const saveMarks = () => {
-        const marks = [...byId('rc-scope-table').querySelectorAll('[data-mark]')].map((box) => {
-            const mark = { nodeKey: box.dataset.mark, included: box.checked };
-            if (!box.checked) mark.exclusionReason = byId('rc-scope-table').querySelector(`[data-reason="${CSS.escape(box.dataset.mark)}"]`)?.value.trim() || '';
+        // FIX-UI-01: every markable item of the scope, as the page holds it (the list may show another page than the one changed)
+        const marks = [...(state.marks || new Map())].map(([nodeKey, held]) => {
+            const mark = { nodeKey, included: held.included };
+            if (!held.included) mark.exclusionReason = String(held.reason || '').trim();
             return mark;
         });
         if (marks.some((m) => !m.included && m.exclusionReason.length < decision.MIN)) { ui.showError(byId('rc-error'), t('Recall.Errors.RECALL_SCOPE_EXCLUSION_REASON_REQUIRED')); return; }
@@ -666,10 +783,12 @@ if (typeof window !== 'undefined') window.RecallCustomerView = RecallCustomerVie
     });
     document.querySelectorAll('#rc-case-tabs [data-rc-tab]').forEach((tab) => tab.addEventListener('shown.bs.tab', () => {
         const name = tab.dataset.rcTab;
+        adjustLists(byId(`rc-tab-${name}`));
         if (!state.loaded[name]) { state.loaded[name] = true; loaders[name](); }
     }));
 
     document.addEventListener('DOMContentLoaded', async () => {
+        Object.keys(LISTS).forEach(mountList); // FIX-UI-01: every tab list is built once, now; the reads below hand them their rows
         if (await loadCase()) { state.loaded.scope = true; await loaders.scope(); }
     });
 })();

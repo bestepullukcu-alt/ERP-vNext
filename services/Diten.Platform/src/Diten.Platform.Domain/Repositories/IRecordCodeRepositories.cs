@@ -161,3 +161,68 @@ public enum RecordCodeGroupPrefixAlignment
     Unchanged = 3,
     Locked = 4
 }
+
+// ── DL-4 §4.6 (Q-18 A) — the tenant-less (Platform) stores. Separate collections of GlobalEntity documents: no method takes a
+// tenant, and every method requires the platform context (ITenantContext.IsPlatformContext) — called from a tenant context
+// it throws RecordCodePlatformScopeViolationException and touches nothing. The five interfaces above are unchanged.
+
+public interface IRecordCodePlatformCounterRepository
+{
+    /// <summary>
+    /// Atomic <c>$inc</c> by one (upsert) INSIDE the consumer's transaction: an abort takes the increment back, so a
+    /// tenant-less system code leaves no gap behind a failed creation. Returns the number now taken.
+    /// </summary>
+    Task<long> NextAsync(IPlatformTransactionSession session, string recordType, CancellationToken cancellationToken = default);
+
+    /// <summary>The last number taken for the type; 0 when no counter document exists. Never creates one.</summary>
+    Task<long> PeekLastNumberAsync(string recordType, CancellationToken cancellationToken = default);
+}
+
+/// <summary>The tenant-less ownership ledger: <see cref="IRecordCodeClaimRepository"/>'s methods without the tenant.</summary>
+public interface IRecordCodePlatformClaimRepository
+{
+    /// <summary>Inside the business transaction. An E11000 becomes <c>RecordCodeClaimConflictException</c> naming the index.</summary>
+    Task InsertAsync(IPlatformTransactionSession session, RecordCodePlatformClaim claim, CancellationToken cancellationToken = default);
+
+    /// <summary>Retires the record's active row only while it still holds <paramref name="expectedCode"/> and is unlocked.</summary>
+    Task<bool> RetireIfActiveAsync(
+        IPlatformTransactionSession session,
+        string recordType,
+        Guid recordId,
+        string expectedCode,
+        Guid retiredBy,
+        string replacedByCode,
+        DateTime retiredAtUtc,
+        CancellationToken cancellationToken = default);
+
+    /// <summary>On the record's active row that still holds <paramref name="expectedCode"/>, writes the lock only when it is empty.</summary>
+    Task<RecordCodeClaimLockResult> LockIfUnlockedAsync(
+        IPlatformTransactionSession session,
+        string recordType,
+        Guid recordId,
+        string expectedCode,
+        Guid lockedBy,
+        DateTime lockedAtUtc,
+        CancellationToken cancellationToken = default);
+
+    Task<RecordCodePlatformClaim?> FindActiveAsync(string recordType, Guid recordId, CancellationToken cancellationToken = default);
+
+    Task<RecordCodePlatformClaim?> FindActiveAsync(
+        IPlatformTransactionSession session,
+        string recordType,
+        Guid recordId,
+        CancellationToken cancellationToken = default);
+
+    /// <summary>Whether any row of this type — every status, every record — holds <paramref name="code"/>.</summary>
+    Task<bool> CodeExistsAsync(string recordType, string code, CancellationToken cancellationToken = default);
+
+    /// <summary>The same question inside the consumer's transaction (the row a change of this transaction just wrote is seen).</summary>
+    Task<bool> CodeExistsAsync(
+        IPlatformTransactionSession session,
+        string recordType,
+        string code,
+        CancellationToken cancellationToken = default);
+
+    /// <summary>Every row of the record, oldest first.</summary>
+    Task<IReadOnlyList<RecordCodePlatformClaim>> ListHistoryAsync(string recordType, Guid recordId, CancellationToken cancellationToken = default);
+}

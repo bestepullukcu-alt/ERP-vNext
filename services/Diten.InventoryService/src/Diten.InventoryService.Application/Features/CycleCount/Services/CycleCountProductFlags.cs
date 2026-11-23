@@ -10,21 +10,26 @@ namespace Diten.InventoryService.Application.Features.CycleCounting.Services;
 /// Pack §4.2 <c>SerialControlled</c> ("Release / Add'de PRODUCT-MASTER'dan yazılır", Q-10 = A): the stock behaviour of a SKU with the ledger's
 /// own rule (<see cref="ProductMasterStockRules"/>; Lsku / FinishedGood / Item read the SKU flag, Gsku the product's). Read OUTSIDE the
 /// release's snapshot transaction — no HTTP call is made while it is open.
+/// <para>MOD-0181-FU01 (pack §8.1, AC-5): the SAME <c>getSku</c> answer also gives the line's display values — <c>canonicalCode</c> and
+/// <c>name</c>, trimmed, null when absent (never an id, never a translated text). No extra PRODUCT-MASTER call is made for them.</para>
 /// </summary>
 public sealed class CycleCountProductFlags
 {
-    /// <summary>A SKU's stock behaviour as a found line needs it.</summary>
-    public sealed record CycleCountSkuBehaviour(bool LotControlled, bool SerialControlled, string BaseUomId);
+    /// <summary>A SKU's stock behaviour as a found line needs it, with its display code and name (null = PRODUCT-MASTER did not state it).</summary>
+    public sealed record CycleCountSkuBehaviour(bool LotControlled, bool SerialControlled, string BaseUomId, string? SkuCode = null, string? SkuName = null);
+
+    /// <summary>What the release keeps of a SKU: its serial flag and its display code and name (null = PRODUCT-MASTER did not state it).</summary>
+    public sealed record CycleCountSkuFlags(bool SerialControlled, string? SkuCode, string? SkuName);
 
     private readonly IProductMasterClient _products;
 
     public CycleCountProductFlags(IProductMasterClient products) => _products = products;
 
-    /// <summary>The serial flag of each key, or the refusal (503 unreachable, 422 incomplete / not stockable).</summary>
-    public async Task<(IReadOnlyDictionary<(Guid ItemId, Guid SkuId, SkuLevel Level), bool>? Flags, Response<T>? Refusal)> SerialFlagsAsync<T>(
+    /// <summary>The serial flag (and display code / name) of each key, or the refusal (503 unreachable, 422 incomplete / not stockable).</summary>
+    public async Task<(IReadOnlyDictionary<(Guid ItemId, Guid SkuId, SkuLevel Level), CycleCountSkuFlags>? Flags, Response<T>? Refusal)> SerialFlagsAsync<T>(
         IEnumerable<(Guid ItemId, Guid SkuId, SkuLevel Level)> keys, CancellationToken ct)
     {
-        var flags = new Dictionary<(Guid, Guid, SkuLevel), bool>();
+        var flags = new Dictionary<(Guid, Guid, SkuLevel), CycleCountSkuFlags>();
         try
         {
             foreach (var key in keys.Distinct())
@@ -40,7 +45,7 @@ public sealed class CycleCountProductFlags
                 }
 
                 if (behaviour.Refusal is not null) return (null, Incomplete<T>(key.SkuId));
-                flags[key] = behaviour.SerialControlled;
+                flags[key] = new CycleCountSkuFlags(behaviour.SerialControlled, CycleCountSupport.Trimmed(sku.CanonicalCode), CycleCountSupport.Trimmed(sku.Name));
             }
         }
         catch (ProductMasterUnavailableException)
@@ -78,7 +83,8 @@ public sealed class CycleCountProductFlags
             if (behaviour.Refusal is not null) return (null, Incomplete<T>(skuId));
             var uom = await _products.GetSkuUomAsync(skuId, ct);
             if (uom is null || string.IsNullOrWhiteSpace(uom.BaseUomId)) return (null, Incomplete<T>(skuId));
-            return (new CycleCountSkuBehaviour(behaviour.LotControlled, behaviour.SerialControlled, uom.BaseUomId), null);
+            return (new CycleCountSkuBehaviour(behaviour.LotControlled, behaviour.SerialControlled, uom.BaseUomId,
+                CycleCountSupport.Trimmed(sku.CanonicalCode), CycleCountSupport.Trimmed(sku.Name)), null);
         }
         catch (ProductMasterUnavailableException)
         {

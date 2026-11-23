@@ -117,4 +117,8 @@
   <data name="Error.EXPORT_TOO_LARGE" xml:space="preserve"><value>La exportación supera las 50 000 filas. Acote el filtro e inténtelo de nuevo.</value></data>
   <data name="Error.MDM_BP_STORE_UNAVAILABLE" xml:space="preserve"><value>Los datos no se pudieron guardar en este momento. Inténtelo de nuevo.</value></data>
   <data name="Error.MDM_BP_UNEXPECTED_ERROR" xml:space="preserve"><value>Se produjo un error inesperado.</value></data>
+  <data name="TabsLabel" xml:space="preserve"><value>Secciones del socio comercial</value></data>
+  <data name="EditContact" xml:space="preserve"><value>Editar contacto</value></data>
+  <data name="ContactPanelNote" xml:space="preserve"><value>El contacto se guarda junto con el socio comercial.</value></data>
+  <data name="HistoryActorUnknown" xml:space="preserve"><value>Usuario desconocido</value></data>
 </root>

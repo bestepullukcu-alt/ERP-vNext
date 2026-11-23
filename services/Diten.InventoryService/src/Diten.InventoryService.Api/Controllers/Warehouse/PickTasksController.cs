@@ -31,8 +31,8 @@ public sealed class PickTasksController : CustomBaseController
     [HttpGet]
     [HasPermission(WarehousePermissions.PickTasksRead)]
     public async Task<IActionResult> List([FromQuery] string[]? status, [FromQuery] string? warehouseId, [FromQuery] string? outboundId, [FromQuery] string? assigneeUserId,
-        [FromQuery] string? q, [FromQuery] string? orderBy, [FromQuery] string? page, [FromQuery] string? pageSize, CancellationToken ct)
-        => CreateActionResultInstance(await _mediator.Send(new GetPickTaskListQuery(status ?? [], warehouseId, outboundId, assigneeUserId, q, orderBy, page, pageSize), ct));
+        [FromQuery] string? q, [FromQuery] string? orderBy, [FromQuery] string? page, [FromQuery] string? pageSize, [FromQuery] string? waveId, CancellationToken ct)
+        => CreateActionResultInstance(await _mediator.Send(new GetPickTaskListQuery(status ?? [], warehouseId, outboundId, assigneeUserId, q, orderBy, page, pageSize, waveId), ct));
 
     [HttpGet("{taskId}")]
     [HasPermission(WarehousePermissions.PickTasksRead)]

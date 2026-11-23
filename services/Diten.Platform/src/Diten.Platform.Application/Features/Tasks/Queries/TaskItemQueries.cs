@@ -184,6 +184,14 @@ public sealed record GetActiveTaskTypesQuery(string CorrelationId)
 public sealed record GetTaskTypeByIdQuery(Guid Id, string CorrelationId)
     : IRequest<Response<TaskTypeDto>>;
 
+/// <summary>MOD-0040-FU02 DL-4 — the next system code a new task type would get: a suggestion, never reserved. A read.</summary>
+public sealed record GetTaskTypeCodePreviewQuery(string CorrelationId)
+    : IRequest<Response<Diten.Platform.Application.Features.RecordCodes.RecordCodePreviewResult>>;
+
+/// <summary>MOD-0040-FU02 DL-4 — every code a task type held, oldest first. A read.</summary>
+public sealed record GetTaskTypeCodeHistoryQuery(Guid Id, string CorrelationId)
+    : IRequest<Response<IReadOnlyList<TaskTypeCodeHistoryEntryDto>>>;
+
 /// <summary>
 /// The SYSTEM closure outcomes an administrator may pick from when building a type's dictionary.
 ///

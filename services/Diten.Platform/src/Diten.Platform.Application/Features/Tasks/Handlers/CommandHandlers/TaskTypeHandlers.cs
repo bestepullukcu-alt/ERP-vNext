@@ -1,10 +1,15 @@
 using Diten.Platform.Application.Common;
 using Diten.Platform.Application.Contracts;
+using Diten.Platform.Application.Contracts.Audit;
+using Diten.Platform.Application.Contracts.RecordCodes;
+using Diten.Platform.Application.Features.Audit;
 using Diten.Platform.Application.Features.DocumentManagementMasterRegister.Services;
+using Diten.Platform.Application.Features.RecordCodes;
 using Diten.Platform.Application.Features.Tasks.Commands;
 using Diten.Platform.Application.Features.Tasks.Services;
 using Diten.Platform.Common.Tenancy;
 using Diten.Platform.Domain.Entities.Tasks;
+using Diten.Platform.Domain.Enums;
 using Diten.Platform.Domain.Enums.Tasks;
 using Diten.Platform.Domain.Repositories;
 using MediatR;
@@ -23,15 +28,24 @@ public sealed class CreateTaskTypeHandler : IRequestHandler<CreateTaskTypeComman
     private readonly ITenantContext _tenantContext;
     private readonly ICurrentUserContext _currentUser;
     private readonly IControlledDocumentEffectivenessPort _effectiveness;
+    private readonly IInProcessRecordCodeAssignments _recordCodes;
+    private readonly IPlatformTransactionExecutor _transactions;
+    private readonly ITaskTypeTransactionalWriter _writer;
 
+    /// <param name="recordCodes">MOD-0040-FU02 DL-4 — the type's code comes from the record-code engine, inside the
+    /// transaction (<paramref name="transactions"/>) that writes the type through <paramref name="writer"/>.</param>
     public CreateTaskTypeHandler(
         ITaskTypeRepository types, ITenantContext tenantContext, ICurrentUserContext currentUser,
-        IControlledDocumentEffectivenessPort effectiveness)
+        IControlledDocumentEffectivenessPort effectiveness,
+        IInProcessRecordCodeAssignments recordCodes, IPlatformTransactionExecutor transactions, ITaskTypeTransactionalWriter writer)
     {
         _types = types;
         _tenantContext = tenantContext;
         _currentUser = currentUser;
         _effectiveness = effectiveness;
+        _recordCodes = recordCodes;
+        _transactions = transactions;
+        _writer = writer;
     }
 
     public async Task<Response<CreateTaskTypeResultDto>> Handle(CreateTaskTypeCommand command, CancellationToken ct)
@@ -61,21 +75,11 @@ public sealed class CreateTaskTypeHandler : IRequestHandler<CreateTaskTypeComman
                 outcomeError.Message, 400, outcomeError.ReasonCode, command.CorrelationId);
         }
 
-        var code = TaskTypeRules.NormalizeCode(request.Code);
-        var existing = await _types.ListAllAsync(ct);
-        /*
-         * Checked against EVERY type, retired ones included: a code freed by deactivation could be re-used for
-         * different work, and every task opened under the old meaning would silently join the new one.
-         */
-        if (TaskTypeRules.ValidateCodeUnique(code, existing) is { } duplicate)
-        {
-            return Response<CreateTaskTypeResultDto>.Fail(duplicate.Message, 409, duplicate.ReasonCode, command.CorrelationId);
-        }
-
         var type = new TaskType
         {
             TenantId = _tenantContext.TenantId,
-            Code = code,
+            // MOD-0040-FU02 DL-4 — given by the record-code engine inside the transaction below, never before it.
+            Code = string.Empty,
             Name = request.Name.Trim(),
             Description = Trimmed(request.Description),
             RecordClass = request.RecordClass,
@@ -100,13 +104,53 @@ public sealed class CreateTaskTypeHandler : IRequestHandler<CreateTaskTypeComman
         var check = await TaskTypeEffectivenessGate.CheckAsync(_effectiveness, type, ct);
         type.IsActive = check.Outcome == TaskTypeEffectivenessOutcome.AllEffective;
 
-        var created = await _types.CreateAsync(type, ct);
-        var result = new CreateTaskTypeResultDto(
-            created.Id,
-            created.IsActive,
-            BlockingDocuments: check.Outcome == TaskTypeEffectivenessOutcome.SomeBlocked ? check.BlockingDetails : [],
-            EffectivenessUnavailable: check.Outcome == TaskTypeEffectivenessOutcome.RegisterUnavailable);
-        return Response<CreateTaskTypeResultDto>.Success(result, 201, command.CorrelationId);
+        /*
+         * MOD-0040-FU02 DL-4 (§8.18 item 3) — ONE transaction: the engine's ownership row (and its audit row) and the type
+         * itself commit together or not at all. A blank code takes the system code; a typed one is the engine's manual
+         * code. The uniqueness this handler used to ask itself is now the engine's step 13: its ledger, plus the probe
+         * below for codes held by types created before the engine — EVERY type, retired ones included, as before.
+         */
+        var manualCode = string.IsNullOrWhiteSpace(request.Code) ? null : request.Code;
+        try
+        {
+            return await _transactions.ExecuteAsync(
+                async (session, token) =>
+                {
+                    var claimed = await _recordCodes.ClaimWithinAsync(
+                        session,
+                        new InProcessRecordCodeClaimRequest(
+                            TaskTypeRecordCodes.RecordType, type.Id, manualCode, request.CodeReason,
+                            ExternalCodeTaken: (code, probeToken) => TaskTypeRecordCodes.HeldByAnotherTypeAsync(_types, code, null, probeToken)),
+                        token);
+                    if (!claimed.IsSuccessful || claimed.Data is not { } claim)
+                    {
+                        // Refused before anything was written: this body writes nothing either.
+                        return Response<CreateTaskTypeResultDto>.Fail(
+                            claimed.Errors, claimed.StatusCode, claimed.ReasonCode, command.CorrelationId);
+                    }
+
+                    type.Code = claim.Code;
+                    await _writer.CreateAsync(session, type, token);
+                    return Response<CreateTaskTypeResultDto>.Success(
+                        new CreateTaskTypeResultDto(
+                            type.Id,
+                            type.IsActive,
+                            BlockingDocuments: check.Outcome == TaskTypeEffectivenessOutcome.SomeBlocked ? check.BlockingDetails : [],
+                            EffectivenessUnavailable: check.Outcome == TaskTypeEffectivenessOutcome.RegisterUnavailable,
+                            Code: type.Code),
+                        201,
+                        command.CorrelationId);
+                },
+                ct);
+        }
+        catch (RecordCodeAssignmentAbortedException aborted)
+        {
+            return await aborted.ToResponseAsync<CreateTaskTypeResultDto>(ct);
+        }
+        catch (PlatformTransactionUnavailableException)
+        {
+            return TaskTypeRecordCodes.Unavailable<CreateTaskTypeResultDto>(command.CorrelationId);
+        }
     }
 
     internal static string? Trimmed(string? value)
@@ -253,6 +297,174 @@ public sealed class UpdateTaskTypeHandler : IRequestHandler<UpdateTaskTypeComman
 
         return Response<NoContent>.Success(204, command.CorrelationId);
     }
+}
+
+/// <summary>
+/// MOD-0040-FU02 DL-4 (§8.18 items 3, 4) — a reasoned change of a task type's code (<c>PUT task-types/{id}/code</c>).
+///
+/// <para>In the pack's order: the type is read from this tenant (absent, deleted or another tenant's: the one 404 body). A
+/// code given before the engine has no ownership row and does not change here — 409 <c>RECORD_CODE_IMMUTABLE</c>, recorded
+/// as a failed change (Q-22 A: such a code is not taken into the ledger). A type that was ever used keeps its code: if any
+/// task — deleted ones included — was opened with it, the engine's usage lock is written and the answer is 409
+/// <c>RECORD_CODE_LOCKED</c> (Q-21 C). Otherwise ONE transaction: the engine retires the old code and claims the new one,
+/// and the type's code is written on the version the caller read — a version that moved on aborts it all (409
+/// <c>TASK_CONCURRENCY_CONFLICT</c>).</para>
+/// </summary>
+public sealed class ChangeTaskTypeCodeHandler : IRequestHandler<ChangeTaskTypeCodeCommand, Response<RecordCodeChangeResult>>
+{
+    private readonly ITaskTypeRepository _types;
+    private readonly ITaskTypeUsageReader _usage;
+    private readonly ITaskTypeTransactionalWriter _writer;
+    private readonly IInProcessRecordCodeAssignments _recordCodes;
+    private readonly IPlatformTransactionExecutor _transactions;
+    private readonly ITransactionalAuditRefusalWriter _refusalWriter;
+
+    public ChangeTaskTypeCodeHandler(
+        ITaskTypeRepository types, ITaskTypeUsageReader usage, ITaskTypeTransactionalWriter writer,
+        IInProcessRecordCodeAssignments recordCodes, IPlatformTransactionExecutor transactions,
+        ITransactionalAuditRefusalWriter refusalWriter)
+    {
+        _types = types;
+        _usage = usage;
+        _writer = writer;
+        _recordCodes = recordCodes;
+        _transactions = transactions;
+        _refusalWriter = refusalWriter;
+    }
+
+    public async Task<Response<RecordCodeChangeResult>> Handle(ChangeTaskTypeCodeCommand command, CancellationToken ct)
+    {
+        var request = command.Request;
+        var type = await _types.GetByIdAsync(command.Id, ct);
+        if (type is null || type.DeletedAt is not null)
+        {
+            return Response<RecordCodeChangeResult>.Fail(
+                "Task type not found.", 404, TaskReasonCodes.NotFound, command.CorrelationId);
+        }
+
+        // A code given before the engine has no ownership row: it does not change (Q-22 A). The engine's own refusals of
+        // the read (tenant not active, no permission …) pass through as they are.
+        var history = await _recordCodes.GetHistoryAsync(TaskTypeRecordCodes.RecordType, type.Id, ct);
+        if (!history.IsSuccessful)
+        {
+            return history.ReasonCode == RecordCodeReasonCodes.NotAssigned
+                ? await RefuseLegacyCodeAsync(type, command.CorrelationId, ct)
+                : Response<RecordCodeChangeResult>.Fail(history.Errors, history.StatusCode, history.ReasonCode, command.CorrelationId);
+        }
+
+        // The usage lock (Q-21 C): tasks carry the type by id and show its code, so a used type's code stays.
+        if (await _usage.HasTasksAsync(type.Id, ct))
+        {
+            var locked = await _recordCodes.LockAsync(TaskTypeRecordCodes.RecordType, type.Id, ct);
+            return locked.IsSuccessful
+                ? Response<RecordCodeChangeResult>.Fail(
+                    "The task type's code no longer changes: tasks were opened with it.",
+                    409, RecordCodeReasonCodes.Locked, command.CorrelationId)
+                : Response<RecordCodeChangeResult>.Fail(locked.Errors, locked.StatusCode, locked.ReasonCode, command.CorrelationId);
+        }
+
+        try
+        {
+            return await _transactions.ExecuteAsync(
+                async (session, token) =>
+                {
+                    var changed = await _recordCodes.ChangeWithinAsync(
+                        session,
+                        new InProcessRecordCodeChangeRequest(
+                            TaskTypeRecordCodes.RecordType, type.Id, request.ExpectedCurrentCode, request.NewCode, request.Reason,
+                            ExternalCodeTaken: (code, probeToken) => TaskTypeRecordCodes.HeldByAnotherTypeAsync(_types, code, type.Id, probeToken)),
+                        token);
+                    if (!changed.IsSuccessful || changed.Data is not { } change)
+                    {
+                        // Refused before anything was written: this body writes nothing either.
+                        return Response<RecordCodeChangeResult>.Fail(
+                            changed.Errors, changed.StatusCode, changed.ReasonCode, command.CorrelationId);
+                    }
+
+                    if (!await _writer.UpdateCodeAsync(session, type.Id, change.Code, request.ExpectedVersion, token))
+                    {
+                        // Another edit landed between the caller's read and now: the retirement must not stand without it.
+                        throw new TaskTypeVersionMovedException();
+                    }
+
+                    return Response<RecordCodeChangeResult>.Success(change, 200, command.CorrelationId);
+                },
+                ct);
+        }
+        catch (TaskTypeVersionMovedException)
+        {
+            return Response<RecordCodeChangeResult>.Fail(
+                "The task type changed meanwhile; reload and retry.",
+                409, TaskReasonCodes.ConcurrencyConflict, command.CorrelationId);
+        }
+        catch (RecordCodeAssignmentAbortedException aborted)
+        {
+            return await aborted.ToResponseAsync<RecordCodeChangeResult>(ct);
+        }
+        catch (PlatformTransactionUnavailableException)
+        {
+            return TaskTypeRecordCodes.Unavailable<RecordCodeChangeResult>(command.CorrelationId);
+        }
+    }
+
+    /// <summary>
+    /// 409 <c>RECORD_CODE_IMMUTABLE</c> for a code that predates the engine, and its refusal row — the engine's Table H
+    /// (a failed change at step 7), in its own short transaction. Best effort, as every refusal row is: a row that cannot
+    /// be written never changes the answer.
+    /// </summary>
+    private async Task<Response<RecordCodeChangeResult>> RefuseLegacyCodeAsync(TaskType type, string correlationId, CancellationToken ct)
+    {
+        try
+        {
+            await RecordCodeAuditIntent.EnqueueAssignmentRefusalAsync(
+                _refusalWriter,
+                _transactions,
+                new RecordCodeAssignmentRefusal(
+                    type.TenantId,
+                    type.TenantId,
+                    RecordCodeInProcessGuard.CallerService,
+                    AuditOutcome.Failed,
+                    RecordCodeAuditIntent.ChangeRequestType,
+                    AuditOperation.Update,
+                    RecordCodeReasonCodes.Immutable,
+                    EvaluationStep: 7,
+                    TaskTypeRecordCodes.RecordType,
+                    type.Id,
+                    AttemptedCode: null,
+                    correlationId),
+                ct);
+        }
+        catch (Exception exception) when (exception is TransactionOwnedAuditRefusedException or PlatformTransactionUnavailableException)
+        {
+            // The answer stands (K-10).
+        }
+
+        return Response<RecordCodeChangeResult>.Fail(
+            TaskTypeRules.CodeImmutableMessage, 409, RecordCodeReasonCodes.Immutable, correlationId);
+    }
+
+    /// <summary>Aborts the transaction (not a Mongo exception — the executor rethrows it as it is).</summary>
+    private sealed class TaskTypeVersionMovedException() : Exception("The task type's version moved on before its code was written.");
+}
+
+/// <summary>MOD-0040-FU02 DL-4 — what the task-type handlers share when they talk to the record-code engine.</summary>
+internal static class TaskTypeRecordCodes
+{
+    /// <summary>The record type the task-type catalogue's codes are issued under (RCS-001 §3).</summary>
+    public const string RecordType = "TTY";
+
+    /// <summary>
+    /// The engine's probe for codes held OUTSIDE its ledger (§8.18 item 5): does another type of this tenant — retired ones
+    /// included — carry this code? The same question the create handler asked before DL-4
+    /// (<see cref="TaskTypeRules.ValidateCodeUnique"/>).
+    /// </summary>
+    public static async Task<bool> HeldByAnotherTypeAsync(
+        ITaskTypeRepository types, string code, Guid? excludingId, CancellationToken ct) =>
+        TaskTypeRules.ValidateCodeUnique(code, await types.ListAllAsync(ct), excludingId) is not null;
+
+    public static Response<T> Unavailable<T>(string correlationId) =>
+        Response<T>.Fail(
+            "The task type could not be saved; nothing was written.", 503, RecordCodeReasonCodes.Unavailable, correlationId);
 }
 
 /// <summary>

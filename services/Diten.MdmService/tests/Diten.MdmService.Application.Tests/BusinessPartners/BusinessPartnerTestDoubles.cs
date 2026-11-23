@@ -106,15 +106,16 @@ internal sealed class FakeRecordCodeAllocator : IRecordCodeAllocator
     public ConcurrentQueue<(RecordCodePrefixScope Scope, Guid? LegalEntityId, string RecordType, string IdempotencyKey)> Calls { get; } = new();
 
     /// <summary>Null = allocate <c>GMG-BPT-00000n</c>.</summary>
-    public Func<RecordCodeAllocation>? Answer { get; set; }
+    public Func<RecordCodeAllocationResult>? Answer { get; set; }
 
-    public Task<RecordCodeAllocation> AllocateAsync(
+    public Task<RecordCodeAllocationResult> AllocateAsync(
         RecordCodePrefixScope prefixScope, Guid? legalEntityId, string recordType, string idempotencyKey,
         CancellationToken cancellationToken = default)
     {
         Calls.Enqueue((prefixScope, legalEntityId, recordType, idempotencyKey));
-        return Task.FromResult(Answer?.Invoke()
-            ?? RecordCodeAllocation.Allocated($"GMG-BPT-{Interlocked.Increment(ref _sequence):D6}"));
+        if (Answer is { } answer) return Task.FromResult(answer());
+        var number = Interlocked.Increment(ref _sequence);
+        return Task.FromResult(RecordCodeAllocationResult.Allocated($"GMG-BPT-{number:D6}", number));
     }
 }
 

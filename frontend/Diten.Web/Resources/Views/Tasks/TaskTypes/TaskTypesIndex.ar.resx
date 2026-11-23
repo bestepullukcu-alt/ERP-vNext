@@ -135,4 +135,106 @@
   <data name="ClosureDispositionCancelled" xml:space="preserve">
     <value>الإلغاء</value>
   </data>
+  <data name="RecordCodeAssignedOnSave" xml:space="preserve">
+    <value>إذا تُرك فارغًا، يعيّن النظام الرمز عند حفظ السجل.</value>
+  </data>
+  <data name="RecordCodeSuggested" xml:space="preserve">
+    <value>الرمز المقترح</value>
+  </data>
+  <data name="RecordCodeReason" xml:space="preserve">
+    <value>سبب الرمز</value>
+  </data>
+  <data name="RecordCodeHistory" xml:space="preserve">
+    <value>سجل الرمز</value>
+  </data>
+  <data name="RecordCodeOrigin" xml:space="preserve">
+    <value>المصدر</value>
+  </data>
+  <data name="RecordCodeOriginSystem" xml:space="preserve">
+    <value>عيّنه النظام</value>
+  </data>
+  <data name="RecordCodeOriginManual" xml:space="preserve">
+    <value>أدخله مستخدم</value>
+  </data>
+  <data name="RecordCodeStatus" xml:space="preserve">
+    <value>حالة الرمز</value>
+  </data>
+  <data name="RecordCodeStatusActive" xml:space="preserve">
+    <value>قيد الاستخدام</value>
+  </data>
+  <data name="RecordCodeStatusRetired" xml:space="preserve">
+    <value>متقاعد</value>
+  </data>
+  <data name="RecordCodeChangedBy" xml:space="preserve">
+    <value>سجّله</value>
+  </data>
+  <data name="RecordCodeChangedAt" xml:space="preserve">
+    <value>وقت التسجيل</value>
+  </data>
+  <data name="RecordCodeLegacy" xml:space="preserve">
+    <value>رمز قديم: مُنح قبل خدمة رموز السجلات ولا يمكن تغييره.</value>
+  </data>
+  <data name="RecordCodeChange" xml:space="preserve">
+    <value>تغيير الرمز</value>
+  </data>
+  <data name="RecordCodeNewCode" xml:space="preserve">
+    <value>الرمز الجديد</value>
+  </data>
+  <data name="RecordCodeManualRequired" xml:space="preserve">
+    <value>لا توجد بادئة مجموعة معرّفة لهذا المستأجر، لذا لا يمكن منح رمز النظام. أدخل الرمز بنفسك؛ السبب إلزامي.</value>
+  </data>
+  <data name="RecordCodeGroupPrefixMissing" xml:space="preserve">
+    <value>لا توجد بادئة مجموعة معرّفة لهذا المستأجر؛ لا يمكن منح رمز النظام.</value>
+  </data>
+  <data name="RecordCodeGroupPrefixMismatch" xml:space="preserve">
+    <value>بادئة المجموعة لهذا المستأجر لا تطابق بادئة ترميز المستندات؛ لا يمكن منح رمز النظام.</value>
+  </data>
+  <data name="RecordCodeTenantNotActive" xml:space="preserve">
+    <value>المستأجر غير نشط؛ لا يمكن تعيين الرموز.</value>
+  </data>
+  <data name="RecordCodeReasonRequired" xml:space="preserve">
+    <value>الرمز المُدخل يدويًا يتطلب سببًا من 10 إلى 500 حرف.</value>
+  </data>
+  <data name="RecordCodeManualFormatInvalid" xml:space="preserve">
+    <value>يجوز أن يحتوي الرمز على أحرف وأرقام وشرطات مفردة بينها فقط، من 2 إلى 40 حرفًا.</value>
+  </data>
+  <data name="RecordCodePatternReserved" xml:space="preserve">
+    <value>هذا الرمز له شكل رمز النظام ولا يمكن إدخاله يدويًا.</value>
+  </data>
+  <data name="RecordCodeTaken" xml:space="preserve">
+    <value>هذا الرمز مستخدم أو سبق استخدامه؛ لا يُمنح الرمز مرتين.</value>
+  </data>
+  <data name="RecordCodeAlreadyAssigned" xml:space="preserve">
+    <value>لهذا السجل رمز بالفعل.</value>
+  </data>
+  <data name="RecordCodeConflict" xml:space="preserve">
+    <value>تغيّر الرمز في هذه الأثناء. أعد تحميل الصفحة وحاول مجددًا.</value>
+  </data>
+  <data name="RecordCodeLocked" xml:space="preserve">
+    <value>الرمز قيد الاستخدام ولم يعد من الممكن تغييره.</value>
+  </data>
+  <data name="RecordCodeUnchanged" xml:space="preserve">
+    <value>الرمز الجديد مطابق للرمز الحالي.</value>
+  </data>
+  <data name="RecordCodeImmutable" xml:space="preserve">
+    <value>لا يمكن تغيير هذا الرمز.</value>
+  </data>
+  <data name="RecordCodeCollision" xml:space="preserve">
+    <value>تعذّر العثور على رمز نظام متاح. أدخل رمزًا أو حاول مجددًا.</value>
+  </data>
+  <data name="RecordCodeNotAssigned" xml:space="preserve">
+    <value>ليس لهذا السجل رمز في سجل الرموز.</value>
+  </data>
+  <data name="RecordCodeRequestInvalid" xml:space="preserve">
+    <value>طلب الرمز غير صالح. لا يُذكر السبب إلا مع رمز مُدخل يدويًا.</value>
+  </data>
+  <data name="RecordCodePermissionMissing" xml:space="preserve">
+    <value>ليس لديك إذن بتعيين هذا الرمز أو تغييره.</value>
+  </data>
+  <data name="RecordCodeForbidden" xml:space="preserve">
+    <value>لا يمكن تعيين هذا الرمز من هنا.</value>
+  </data>
+  <data name="RecordCodeUnavailable" xml:space="preserve">
+    <value>تعذّر حفظ الرمز الآن؛ لم يتغير شيء. حاول مجددًا.</value>
+  </data>
 </root>

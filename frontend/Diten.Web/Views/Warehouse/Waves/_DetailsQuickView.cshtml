@@ -1,0 +1,100 @@
+@using Diten.Web.Views.Warehouse.Waves
+@using Diten.Web.Models.Warehouse
+@using Microsoft.AspNetCore.Mvc.Localization
+@inject IHtmlLocalizer<WavesIndex> Localizer
+@inject IHtmlLocalizer<Diten.Web.SharedResource> SharedLocalizer
+@inject Diten.Web.Services.IPermissionSnapshot Perms
+@*
+    QuickView: the wave's summary, its cutoff (the warehouse's clock; the reader's own clock too when it differs — D-3), its limits and warnings and
+    its progress, with the actions its state allows — each only for the key that uses it: "Aç" (the detail page), "Düzenle" (Draft, update),
+    "Serbest bırak" (Draft, release), "İptal" (Draft, cancel — a reason), "Kalan görevleri geri çek" (Released | Picking, recall — a reason).
+    There is no "Sil" (G-0180-01).
+*@
+<div class="offcanvas offcanvas-end backbone-preview-offcanvas" tabindex="-1" id="offcanvasDetailsPreview" aria-labelledby="offcanvasDetailsPreviewLabel">
+    <div class="offcanvas-header p-4">
+        <div class="d-flex align-items-center min-w-0">
+            <div class="backbone-preview-avatar d-flex align-items-center justify-content-center me-3 flex-shrink-0">
+                <i class="bx bx-water fs-4"></i>
+            </div>
+            <div class="min-w-0">
+                <h5 id="offcanvasDetailsPreviewLabel" class="offcanvas-title mb-0 text-truncate">-</h5>
+                <small id="oc-subtitle" class="text-muted d-block text-truncate">-</small>
+            </div>
+        </div>
+        <button type="button" class="btn-close text-reset wh-touch" data-bs-dismiss="offcanvas" aria-label="@SharedLocalizer["Cancel"]"></button>
+    </div>
+
+    <div class="offcanvas-body flex-grow-1 p-4 border-top">
+        <div class="d-flex flex-column gap-4">
+            <div id="oc-error" class="alert alert-danger d-none mb-0" role="alert"></div>
+            <div id="oc-readonly" class="alert alert-secondary d-none mb-0" role="status"></div>
+            <div id="oc-warnings" class="alert alert-warning d-none mb-0" role="status"></div>
+            <section class="card backbone-preview-section p-4">
+                <dl class="row g-3 mb-0">
+                    <dt class="col-5 text-muted fw-normal">@Localizer["FieldWarehouse"]</dt><dd class="col-7 mb-0" id="oc-warehouse">-</dd>
+                    <dt class="col-5 text-muted fw-normal">@Localizer["ColType"]</dt><dd class="col-7 mb-0" id="oc-type">-</dd>
+                    <dt class="col-5 text-muted fw-normal">@Localizer["ColCutoff"]</dt><dd class="col-7 mb-0" id="oc-cutoff">-</dd>
+                    <dt class="col-5 text-muted fw-normal">@Localizer["FieldShipTo"]</dt><dd class="col-7 mb-0 text-break" id="oc-shipto">-</dd>
+                    <dt class="col-5 text-muted fw-normal">@Localizer["Limits"]</dt><dd class="col-7 mb-0" id="oc-limits">-</dd>
+                    <dt class="col-5 text-muted fw-normal">@Localizer["ColOrders"]</dt><dd class="col-7 mb-0" id="oc-orders">-</dd>
+                    <dt class="col-5 text-muted fw-normal">@Localizer["ColResponsible"]</dt><dd class="col-7 mb-0" id="oc-responsible">-</dd>
+                    <dt class="col-5 text-muted fw-normal">@Localizer["FieldNote"]</dt><dd class="col-7 mb-0 text-break" id="oc-note">-</dd>
+                    <dt class="col-5 text-muted fw-normal">@Localizer["CancelReason"]</dt><dd class="col-7 mb-0 text-break" id="oc-cancel">-</dd>
+                </dl>
+            </section>
+            <section class="card backbone-preview-section p-4" id="oc-progress-block">
+                <h6 class="mb-3">@Localizer["Progress"]</h6>
+                <div id="oc-progress" class="d-flex flex-column gap-2"></div>
+            </section>
+        </div>
+    </div>
+
+    <div class="offcanvas-footer backbone-offcanvas-actions border-top p-4 d-flex flex-wrap justify-content-between gap-2 bg-white">
+        <button type="button" class="btn btn-label-secondary" data-bs-dismiss="offcanvas">@SharedLocalizer["Cancel"]</button>
+        <div class="d-flex flex-wrap gap-2">
+            <a id="oc-btn-open" class="btn btn-label-primary" href="#">@Localizer["Wave.Action.Open"]</a>
+            @if (Perms.Has(WavePermissionKeys.Cancel))
+            {
+                <button type="button" id="oc-btn-cancel" class="btn btn-label-danger d-none">@Localizer["Wave.Action.Cancel"]</button>
+            }
+            @if (Perms.Has(WavePermissionKeys.Recall))
+            {
+                <button type="button" id="oc-btn-recall" class="btn btn-label-warning d-none">@Localizer["Wave.Action.Recall"]</button>
+            }
+            @if (Perms.Has(WavePermissionKeys.Update))
+            {
+                <button type="button" id="oc-btn-edit" class="btn btn-label-primary d-none" data-bs-dismiss="offcanvas">@Localizer["Wave.Action.Edit"]</button>
+            }
+            @if (Perms.Has(WavePermissionKeys.Release))
+            {
+                <button type="button" id="oc-btn-release" class="btn btn-primary d-none">@Localizer["Wave.Action.Release"]</button>
+            }
+        </div>
+    </div>
+</div>
+
+@if (Perms.Has(WavePermissionKeys.Cancel) || Perms.Has(WavePermissionKeys.Recall))
+{
+    @* The reason of "İptal" / "Kalan görevleri geri çek" (pack §8.9: 10..500 after trim — the service owns WAVE_REASON_REQUIRED). *@
+    <div class="modal fade" id="wvReasonModal" tabindex="-1" aria-labelledby="wvReasonModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="wvReasonModalLabel">-</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="@SharedLocalizer["Cancel"]"></button>
+                </div>
+                <div class="modal-body">
+                    <div id="wvReasonAlert" class="alert alert-danger d-none" role="alert"></div>
+                    <p class="text-muted small" id="wvReasonLead"></p>
+                    <label for="wvReason" class="form-label fw-medium">@Localizer["FieldReason"] <span class="text-danger">*</span></label>
+                    <textarea id="wvReason" class="form-control" rows="3" minlength="10" maxlength="500"></textarea>
+                    <small class="text-muted d-block mt-1">@Localizer["ReasonHint"]</small>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-label-secondary" data-bs-dismiss="modal">@SharedLocalizer["Cancel"]</button>
+                    <button type="button" class="btn btn-danger" id="wvReasonConfirm" data-dt-primary="chord">@Localizer["Wave.Action.Confirm"]</button>
+                </div>
+            </div>
+        </div>
+    </div>
+}

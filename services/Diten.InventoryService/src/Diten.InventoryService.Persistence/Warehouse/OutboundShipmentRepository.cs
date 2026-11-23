@@ -17,7 +17,8 @@ namespace Diten.InventoryService.Persistence.Warehouse;
 /// writes the pick tasks (<c>wms_tasks</c>, <c>Kind = Pick</c>) and their timeline in the same transaction, and the central audit event is
 /// enlisted only when an outbound changed (pack §21).
 /// </summary>
-public sealed class OutboundShipmentRepository : IOutboundShipmentRepository
+public sealed class OutboundShipmentRepository : IOutboundShipmentRepository,
+    Diten.InventoryService.Application.Features.OutboundShipments.Services.IDeferredPickPlanReader
 {
     private readonly IMongoClient _client;
     private readonly IMongoCollection<OutboundShipment> _outbounds;
@@ -55,6 +56,23 @@ public sealed class OutboundShipmentRepository : IOutboundShipmentRepository
 
     public async Task<OutboundShipment?> FindAsync(Guid outboundId, CancellationToken cancellationToken = default)
         => await _outbounds.Find(Company<OutboundShipment>() & Builders<OutboundShipment>.Filter.Eq(x => x.Id, outboundId)).FirstOrDefaultAsync(cancellationToken);
+
+    /// <summary>
+    /// B2 (owner decision 2026-11-14; additive read): what the persisted plans of the warehouse's deferred outbounds take from the bins for
+    /// one SKU — Allocated AND Deferred, so a cancelled or finished outbound is not read.
+    /// </summary>
+    public async Task<IReadOnlyList<Diten.InventoryService.Application.Features.OutboundShipments.Services.DeferredPlannedBin>> DeferredPlannedBinsAsync(
+        Guid warehouseId, Guid skuId, Diten.InventoryService.Domain.Enums.SkuLevel level, CancellationToken cancellationToken = default)
+    {
+        var f = Builders<OutboundShipment>.Filter;
+        var filter = Company<OutboundShipment>() & f.Eq(x => x.WarehouseId, warehouseId) & f.Eq(x => x.Status, OutboundStatus.Allocated)
+                     & f.Eq(x => x.PickIssuance!.State, PickIssuanceState.Deferred) & f.ElemMatch(x => x.Lines, l => l.SkuId == skuId && l.SkuLevel == level);
+        var outbounds = await _outbounds.Find(filter).ToListAsync(cancellationToken);
+        return outbounds.SelectMany(o => o.Lines).Where(l => l.SkuId == skuId && l.SkuLevel == level)
+            .SelectMany(l => l.Allocations.SelectMany(a => a.PlannedBins.Select(b =>
+                new Diten.InventoryService.Application.Features.OutboundShipments.Services.DeferredPlannedBin(b.LocationId, a.LotId, b.Quantity))))
+            .ToList();
+    }
 
     public async Task<OutboundShipment?> FindByCreateKeyAsync(Guid createdBy, string idempotencyKey, CancellationToken cancellationToken = default)
         => await _outbounds.Find(Company<OutboundShipment>() & Builders<OutboundShipment>.Filter.Eq(x => x.CreatedBy, createdBy)
@@ -305,5 +323,20 @@ public sealed class OutboundMaintenanceScan : IOutboundMaintenanceScan
         return rows.Where(r => r.TenantId is not null && r.LegalEntityId is not null)
             .Select(r => new OutboundMaintenanceRow(r.Id, r.TenantId!.Value, r.LegalEntityId!.Value, r.CreatedBy, r.CreatedByName))
             .ToList();
+    }
+}
+
+/// <summary>
+/// B2 (owner decision 2026-11-14): registers MOD-0178's own reader of the deferred outbounds' planned bins for the allocation planner.
+/// Called by the wave-planning registration — deferral exists only with wave planning; without it the planner's dependency stays empty.
+/// </summary>
+public static class DeferredPickPlanRegistration
+{
+    public static Microsoft.Extensions.DependencyInjection.IServiceCollection AddDeferredPickPlanReader(
+        Microsoft.Extensions.DependencyInjection.IServiceCollection services)
+    {
+        Microsoft.Extensions.DependencyInjection.ServiceCollectionServiceExtensions.AddScoped<
+            Diten.InventoryService.Application.Features.OutboundShipments.Services.IDeferredPickPlanReader, OutboundShipmentRepository>(services);
+        return services;
     }
 }

@@ -177,6 +177,7 @@
   <data name="Recall.CaseTab.Returns" xml:space="preserve"><value>Geri dönüşler</value></data>
   <data name="Recall.CaseTab.Effectiveness" xml:space="preserve"><value>Etkinlik kontrolü</value></data>
   <data name="Recall.CaseTab.Timeline" xml:space="preserve"><value>Zaman çizelgesi</value></data>
+  <data name="Recall.CaseTab.Label" xml:space="preserve"><value>Vaka bölümleri</value></data>
   <data name="Recall.Scope.Summary" xml:space="preserve"><value>{0} kalem · {1} hariç · revizyon {2}</value></data>
   <data name="Recall.Scope.Submit" xml:space="preserve"><value>Kapsam onayına gönder</value></data>
   <data name="Recall.Scope.Return" xml:space="preserve"><value>Geri gönder</value></data>

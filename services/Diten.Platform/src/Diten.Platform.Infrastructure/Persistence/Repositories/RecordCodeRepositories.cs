@@ -530,3 +530,251 @@ public sealed class RecordCodeClaimRepository : IRecordCodeClaimRepository
         return (memberMap.ElementName, document["v"]);
     }
 }
+
+/// <summary>
+/// MOD-0040-FU02 DL-4 §4.6 — the platform-context predicate shared by the two tenant-less record-code stores: every call is
+/// refused — nothing read or written — unless the request runs in the platform context (the middleware sets it for
+/// <c>/api/platform/*</c>). The tenant stores above never reach these collections.
+/// </summary>
+internal static class RecordCodePlatformPredicate
+{
+    public static void Ensure(ITenantContext tenantContext)
+    {
+        if (!tenantContext.IsPlatformContext)
+        {
+            throw new RecordCodePlatformScopeViolationException("A platform record-code store was called outside the platform context.");
+        }
+    }
+}
+
+/// <summary>
+/// MOD-0040-FU02 DL-4 §4.6 (Q-18 A) — the counter of a tenant-less record type. The <c>$inc</c> runs INSIDE the consumer's
+/// transaction (no allocation ledger here): an abort takes it back. Two first increments racing on the upsert surface as a
+/// write conflict, which the transaction executor replays.
+/// </summary>
+public sealed class RecordCodePlatformCounterRepository : IRecordCodePlatformCounterRepository
+{
+    private readonly IPlatformDbContext _dbContext;
+    private readonly IMongoCollection<RecordCodePlatformCounter> _collection;
+    private readonly ITenantContext _tenantContext;
+
+    public RecordCodePlatformCounterRepository(IPlatformDbContext dbContext, ITenantContext tenantContext)
+    {
+        _dbContext = dbContext ?? throw new ArgumentNullException(nameof(dbContext));
+        _collection = dbContext.GetCollection<RecordCodePlatformCounter>(PlatformCollections.RecordCodePlatformCounters);
+        _tenantContext = tenantContext ?? throw new ArgumentNullException(nameof(tenantContext));
+    }
+
+    public async Task<long> NextAsync(IPlatformTransactionSession session, string recordType, CancellationToken cancellationToken = default)
+    {
+        RecordCodePlatformPredicate.Ensure(_tenantContext);
+        var handle = PlatformMongoTransactionSession.Require(session, _dbContext);
+        var update = Builders<RecordCodePlatformCounter>.Update
+            .Inc(x => x.LastNumber, 1L)
+            .SetOnInsert(x => x.Id, Guid.NewGuid())
+            .SetOnInsert(x => x.CreatedAt, DateTimeOffset.UtcNow)
+            .SetOnInsert(x => x.CreatedBy, "record-code-service")
+            .SetOnInsert(x => x.IsDeleted, false)
+            .SetOnInsert(x => x.Version, 1);
+        var counter = await _collection.FindOneAndUpdateAsync(
+            handle,
+            Builders<RecordCodePlatformCounter>.Filter.Eq(x => x.RecordType, recordType),
+            update,
+            new FindOneAndUpdateOptions<RecordCodePlatformCounter> { IsUpsert = true, ReturnDocument = ReturnDocument.After },
+            cancellationToken);
+        return counter?.LastNumber
+               ?? throw new PlatformTransactionUnavailableException("The platform record-code counter could not be advanced.");
+    }
+
+    public async Task<long> PeekLastNumberAsync(string recordType, CancellationToken cancellationToken = default)
+    {
+        RecordCodePlatformPredicate.Ensure(_tenantContext);
+        var counter = await _collection
+            .Find(Builders<RecordCodePlatformCounter>.Filter.Eq(x => x.RecordType, recordType))
+            .FirstOrDefaultAsync(cancellationToken);
+        return counter?.LastNumber ?? 0L;
+    }
+}
+
+/// <summary>
+/// MOD-0040-FU02 DL-4 §4.6 (Q-18 A) — the tenant-less ownership ledger: <see cref="RecordCodeClaimRepository"/>'s writes and
+/// reads without the tenant, over its own collection. Rows are only inserted, retired once and locked once. An E11000 on
+/// either unique index becomes <see cref="RecordCodeClaimConflictException"/> naming the index.
+/// </summary>
+public sealed class RecordCodePlatformClaimRepository : IRecordCodePlatformClaimRepository
+{
+    private readonly IPlatformDbContext _dbContext;
+    private readonly IMongoCollection<RecordCodePlatformClaim> _collection;
+    private readonly ITenantContext _tenantContext;
+
+    public RecordCodePlatformClaimRepository(IPlatformDbContext dbContext, ITenantContext tenantContext)
+    {
+        _dbContext = dbContext ?? throw new ArgumentNullException(nameof(dbContext));
+        _collection = dbContext.GetCollection<RecordCodePlatformClaim>(PlatformCollections.RecordCodePlatformClaims);
+        _tenantContext = tenantContext ?? throw new ArgumentNullException(nameof(tenantContext));
+    }
+
+    public async Task InsertAsync(IPlatformTransactionSession session, RecordCodePlatformClaim claim, CancellationToken cancellationToken = default)
+    {
+        ArgumentNullException.ThrowIfNull(claim);
+        RecordCodePlatformPredicate.Ensure(_tenantContext);
+        var handle = PlatformMongoTransactionSession.Require(session, _dbContext);
+        try
+        {
+            await _collection.InsertOneAsync(handle, claim, cancellationToken: cancellationToken);
+        }
+        catch (MongoWriteException exception) when (exception.WriteError?.Category == ServerErrorCategory.DuplicateKey)
+        {
+            throw new RecordCodeClaimConflictException(IndexNamed(exception.WriteError.Message), exception);
+        }
+    }
+
+    public async Task<bool> RetireIfActiveAsync(
+        IPlatformTransactionSession session,
+        string recordType,
+        Guid recordId,
+        string expectedCode,
+        Guid retiredBy,
+        string replacedByCode,
+        DateTime retiredAtUtc,
+        CancellationToken cancellationToken = default)
+    {
+        RecordCodePlatformPredicate.Ensure(_tenantContext);
+        var handle = PlatformMongoTransactionSession.Require(session, _dbContext);
+        var result = await _collection.UpdateOneAsync(
+            handle,
+            ActiveOf(recordType, recordId)
+            & Builders<RecordCodePlatformClaim>.Filter.Eq(x => x.Code, expectedCode)
+            & Builders<RecordCodePlatformClaim>.Filter.Eq(x => x.LockedAtUtc, null),
+            Builders<RecordCodePlatformClaim>.Update
+                .Set(x => x.Status, RecordCodeClaimStatus.Retired)
+                .Set(x => x.RetiredAtUtc, retiredAtUtc)
+                .Set(x => x.RetiredBy, retiredBy)
+                .Set(x => x.ReplacedByCode, replacedByCode)
+                .Set(x => x.UpdatedAt, new DateTimeOffset(retiredAtUtc, TimeSpan.Zero))
+                .Set(x => x.UpdatedBy, retiredBy.ToString("D")),
+            cancellationToken: cancellationToken);
+        return result.MatchedCount == 1;
+    }
+
+    public async Task<RecordCodeClaimLockResult> LockIfUnlockedAsync(
+        IPlatformTransactionSession session,
+        string recordType,
+        Guid recordId,
+        string expectedCode,
+        Guid lockedBy,
+        DateTime lockedAtUtc,
+        CancellationToken cancellationToken = default)
+    {
+        RecordCodePlatformPredicate.Ensure(_tenantContext);
+        var handle = PlatformMongoTransactionSession.Require(session, _dbContext);
+        var (lockedAtField, lockedAtValue) = SerializedMember(nameof(RecordCodePlatformClaim.LockedAtUtc), (DateTime?)lockedAtUtc);
+        var (lockedByField, lockedByValue) = SerializedMember(nameof(RecordCodePlatformClaim.LockedBy), (Guid?)lockedBy);
+        PipelineDefinition<RecordCodePlatformClaim, RecordCodePlatformClaim> pipeline = new BsonDocument[]
+        {
+            new("$set", new BsonDocument
+            {
+                {
+                    lockedByField, new BsonDocument("$cond", new BsonArray
+                    {
+                        new BsonDocument("$eq", new BsonArray { new BsonDocument("$ifNull", new BsonArray { "$" + lockedAtField, BsonNull.Value }), BsonNull.Value }),
+                        new BsonDocument("$literal", lockedByValue),
+                        "$" + lockedByField
+                    })
+                },
+                { lockedAtField, new BsonDocument("$ifNull", new BsonArray { "$" + lockedAtField, new BsonDocument("$literal", lockedAtValue) }) }
+            })
+        };
+
+        // The filter carries the code read before the transaction — a code the caller never saw is never locked (DL-3, S-133).
+        var result = await _collection.UpdateOneAsync(
+            handle,
+            ActiveOf(recordType, recordId) & Builders<RecordCodePlatformClaim>.Filter.Eq(x => x.Code, expectedCode),
+            Builders<RecordCodePlatformClaim>.Update.Pipeline(pipeline),
+            cancellationToken: cancellationToken);
+        return new RecordCodeClaimLockResult(result.MatchedCount == 1, result.ModifiedCount == 1);
+    }
+
+    public Task<RecordCodePlatformClaim?> FindActiveAsync(string recordType, Guid recordId, CancellationToken cancellationToken = default)
+    {
+        RecordCodePlatformPredicate.Ensure(_tenantContext);
+        return _collection.Find(ActiveOf(recordType, recordId)).FirstOrDefaultAsync(cancellationToken)!;
+    }
+
+    public Task<RecordCodePlatformClaim?> FindActiveAsync(
+        IPlatformTransactionSession session,
+        string recordType,
+        Guid recordId,
+        CancellationToken cancellationToken = default)
+    {
+        RecordCodePlatformPredicate.Ensure(_tenantContext);
+        var handle = PlatformMongoTransactionSession.Require(session, _dbContext);
+        return _collection.Find(handle, ActiveOf(recordType, recordId)).FirstOrDefaultAsync(cancellationToken)!;
+    }
+
+    public async Task<bool> CodeExistsAsync(string recordType, string code, CancellationToken cancellationToken = default)
+    {
+        RecordCodePlatformPredicate.Ensure(_tenantContext);
+        return await _collection.Find(CodeOf(recordType, code)).Limit(1).AnyAsync(cancellationToken);
+    }
+
+    public async Task<bool> CodeExistsAsync(
+        IPlatformTransactionSession session,
+        string recordType,
+        string code,
+        CancellationToken cancellationToken = default)
+    {
+        RecordCodePlatformPredicate.Ensure(_tenantContext);
+        var handle = PlatformMongoTransactionSession.Require(session, _dbContext);
+        return await _collection.Find(handle, CodeOf(recordType, code)).Limit(1).AnyAsync(cancellationToken);
+    }
+
+    public async Task<IReadOnlyList<RecordCodePlatformClaim>> ListHistoryAsync(
+        string recordType,
+        Guid recordId,
+        CancellationToken cancellationToken = default)
+    {
+        RecordCodePlatformPredicate.Ensure(_tenantContext);
+        var filter = Builders<RecordCodePlatformClaim>.Filter.Eq(x => x.RecordType, recordType)
+            & Builders<RecordCodePlatformClaim>.Filter.Eq(x => x.RecordId, recordId);
+        return await _collection.Find(filter).SortBy(x => x.ClaimedAtUtc).ThenBy(x => x.Id).ToListAsync(cancellationToken);
+    }
+
+    /// <summary>Every status: a retired code is still taken (RCS-001 §5.8, §6).</summary>
+    private static FilterDefinition<RecordCodePlatformClaim> CodeOf(string recordType, string code) =>
+        Builders<RecordCodePlatformClaim>.Filter.Eq(x => x.RecordType, recordType)
+        & Builders<RecordCodePlatformClaim>.Filter.Eq(x => x.Code, code);
+
+    private static FilterDefinition<RecordCodePlatformClaim> ActiveOf(string recordType, Guid recordId) =>
+        Builders<RecordCodePlatformClaim>.Filter.Eq(x => x.RecordType, recordType)
+        & Builders<RecordCodePlatformClaim>.Filter.Eq(x => x.RecordId, recordId)
+        & Builders<RecordCodePlatformClaim>.Filter.Eq(x => x.Status, RecordCodeClaimStatus.Active);
+
+    private static string IndexNamed(string? message)
+    {
+        foreach (var name in new[] { RecordCodePlatformClaim.CodeIndex, RecordCodePlatformClaim.ActiveRecordIndex })
+        {
+            if (message?.Contains(name, StringComparison.Ordinal) == true)
+            {
+                return name;
+            }
+        }
+
+        return message ?? string.Empty;
+    }
+
+    private static (string Field, BsonValue Value) SerializedMember(string memberName, object? value)
+    {
+        var memberMap = BsonClassMap.LookupClassMap(typeof(RecordCodePlatformClaim)).GetMemberMap(memberName);
+        var document = new BsonDocument();
+        using (var writer = new BsonDocumentWriter(document))
+        {
+            writer.WriteStartDocument();
+            writer.WriteName("v");
+            memberMap.GetSerializer().Serialize(BsonSerializationContext.CreateRoot(writer), new BsonSerializationArgs(), value);
+            writer.WriteEndDocument();
+        }
+
+        return (memberMap.ElementName, document["v"]);
+    }
+}

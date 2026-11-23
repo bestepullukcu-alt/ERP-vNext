@@ -35,12 +35,14 @@ const context = vm.createContext({ document: { getElementById: () => null, addEv
 const { errorText, statusText, lineCells, customerText } = vm.runInContext(`${source}\n;ShipmentDetails`, context);
 const body = (code, details) => ({ error: { code, details, correlationId: 'aaaaaaaa-1111-4111-8111-aaaaaaaaaaaa' }, contractVersion: 'v1' });
 
-// MOD-0183 r9 §24.4 (SB-10, SB-12): names, not ids; a failed read says so with the reference; issueTransactionId is not a column.
-test('a line shows resolved names, and "name unavailable" with the reference when a read failed', () => {
+// MOD-0183 r9 §24.4 (SB-12), r11 CR-6 (DL-9, replaces SB-10): names, not ids; a failed read says so WITHOUT the reference;
+// issueTransactionId is not a column.
+test('a line shows resolved names, and only "name unavailable" when a read failed', () => {
     const line = { lineNumber: '1', itemId: 'item', skuId: 'sku', quantity: '2.000', uomId: 'EA', issueTransactionId: 'tx-1',
         sku: { state: 'resolved', label: 'FG-1 · Tablet' }, lot: { state: 'resolved', label: 'L-0042' },
         fromLocation: { state: 'unavailable', reference: 'loc-1' }, fefoBypassReason: null };
-    assert.deepEqual(JSON.parse(JSON.stringify([...lineCells(line)])), ['1', 'FG-1 · Tablet', 'L-0042', { text: 'nameUnavailable', reference: 'loc-1' }, '2.000', 'EA', '—']);
+    assert.deepEqual(JSON.parse(JSON.stringify([...lineCells(line)])), ['1', 'FG-1 · Tablet', 'L-0042', 'nameUnavailable', '2.000', 'EA', '—']);
+    assert.ok(![...lineCells(line)].some((cell) => JSON.stringify(cell).includes('loc-1')));
     assert.ok(![...lineCells(line)].includes('tx-1'));
     assert.deepEqual([...lineCells({ lineNumber: '2', quantity: '1', uomId: 'KGM', lot: null, sku: { state: 'unavailable' } })],
         ['2', 'nameUnavailable', '—', 'nameUnavailable', '1', 'KGM', '—']);

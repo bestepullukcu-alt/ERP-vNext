@@ -13,7 +13,10 @@ public sealed record WarehouseTaskQuery(
     int Page,
     int PageSize,
     WarehouseTaskKind Kind = WarehouseTaskKind.Putaway,
-    Guid? OutboundId = null);
+    Guid? OutboundId = null,
+    // MOD-0180 X-7 (XMC-001 Beste 2026-11-18, additive): only the tasks a wave opened (WaveRef.WaveId) / in the wave's pick route order
+    Guid? WaveId = null,
+    bool WaveSequence = false);
 
 public sealed record WarehouseTaskPage(IReadOnlyList<WarehouseTask> Items, long Total);
 

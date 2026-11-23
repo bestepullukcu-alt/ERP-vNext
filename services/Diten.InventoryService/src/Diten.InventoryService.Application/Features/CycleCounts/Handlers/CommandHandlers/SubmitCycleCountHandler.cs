@@ -185,6 +185,11 @@ public sealed class SubmitCycleCountHandler : CycleCountCommandHandler, IRequest
         LotId = l.LotId, StockStatus = l.StockStatus, BaseUomId = l.BaseUomId, Origin = l.Origin, RecountOfLineId = l.RecountOfLineId,
         RecountDepth = l.RecountDepth, ExpectedQuantity = l.ExpectedQuantity, CountedQuantity = l.CountedQuantity, CountedBy = l.CountedBy,
         CountedAt = l.CountedAt, ScanRef = l.ScanRef, SerialControlled = l.SerialControlled,
+        // MOD-0181-FU01 (pack §4.1, AC-16): the display values are written once and carried by every later write
+        LocationCode = l.LocationCode,
+        SkuCode = l.SkuCode,
+        SkuName = l.SkuName,
+        LotNumber = l.LotNumber,
         MovementsSinceSnapshot = v.MovementsSinceSnapshot, ExpectedAtCount = v.ExpectedAtCount, VarianceQuantity = v.VarianceQuantity,
         MovementDuringCount = v.MovementDuringCount, SnapshotDrift = v.SnapshotDrift, Status = v.Status
     };

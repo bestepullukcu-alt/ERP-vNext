@@ -25,8 +25,14 @@ public static class WaveIndexConfiguration
     /// <summary>DL-2 (pack §4.6 "bakım"): the release-recovery scan — not unique.</summary>
     public const string MaintenanceIndex = "ix_wms_wave_status_release_lease";
 
+    /// <summary>DL-3 (pack §4.6): one exception per detection key, per tenant + company.</summary>
+    public const string ExceptionSubjectIndex = "ux_wms_wave_exception_subject";
+
+    /// <summary>DL-3 (pack §4.6): the queue's read — a warehouse's exceptions by status, newest first.</summary>
+    public const string ExceptionQueueIndex = "ix_wms_wave_exception_warehouse_status_detected";
+
     public static readonly IReadOnlyList<string> UniqueIndexes =
-        [NumberIndex, CreateKeyIndex, ActiveOrderIndex, EventSeqIndex, EventKeyIndex, SettingsWarehouseIndex];
+        [NumberIndex, CreateKeyIndex, ActiveOrderIndex, EventSeqIndex, EventKeyIndex, SettingsWarehouseIndex, ExceptionSubjectIndex];
 
     private static BsonDocument IsString(string field) => new(field, new BsonDocument("$type", "string"));
 
@@ -68,6 +74,16 @@ public static class WaveIndexConfiguration
         [
             new(settings.Ascending(x => x.TenantId).Ascending(x => x.LegalEntityId).Ascending(x => x.WarehouseId),
                 new CreateIndexOptions { Name = SettingsWarehouseIndex, Unique = true })
+        ], ct);
+
+        var exceptions = Builders<WaveException>.IndexKeys;
+        await database.GetCollection<WaveException>(WaveCollections.Exceptions).Indexes.CreateManyAsync(
+        [
+            new(exceptions.Ascending(x => x.TenantId).Ascending(x => x.LegalEntityId).Ascending(x => x.SubjectKey),
+                new CreateIndexOptions { Name = ExceptionSubjectIndex, Unique = true }),
+            new(exceptions.Ascending(x => x.TenantId).Ascending(x => x.LegalEntityId).Ascending(x => x.WarehouseId).Ascending(x => x.Status)
+                    .Ascending(x => x.DetectedAt),
+                new CreateIndexOptions { Name = ExceptionQueueIndex })
         ], ct);
     }
 }

@@ -177,10 +177,22 @@ public sealed class WmsPickOutboundDto
     public string? Status { get; set; }
 }
 
+/// <summary>WMS-BUNDLE 1.2.0 <c>WaveRef</c> (MOD-0180 X-7): <c>waveId</c>, <c>waveNumber</c>, <c>sequence</c> (the task's stop in the wave's pick route).</summary>
+public sealed class WmsTaskWaveDto
+{
+    public string? WaveId { get; set; }
+    public string? WaveNumber { get; set; }
+    public int? Sequence { get; set; }
+}
+
 /// <summary>A pick task: the S1 task shape (<see cref="WmsTaskDto"/>) + its outbound and allocation.</summary>
 public sealed class WmsPickTaskDto
 {
     public string? TaskId { get; set; }
+
+    /// <summary>WMS-BUNDLE 1.2.0 <c>wave</c> (MOD-0180 X-7): the wave that opened the task and its place in the wave's pick route; absent otherwise.</summary>
+    public WmsTaskWaveDto? Wave { get; set; }
+
     public string? Number { get; set; }
     public string? WarehouseCode { get; set; }
     public string? Status { get; set; }

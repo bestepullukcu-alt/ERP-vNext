@@ -52,8 +52,11 @@ public sealed class WarehouseIntakeCoordinator(IWarehouseReadClient warehouse, I
         var intent = await store.PrepareAsync(context.Scope, candidate, ct);
         if (intent.Hash != candidate.Hash)
             return await CountedDriftAsync(JsonSerializer.Serialize(new { previousHash = intent.Hash, observedHash = candidate.Hash, observedSnapshot = candidate.Snapshot }));
-        if (supplied.Length > 0 && intent.Shipment.CorrelationId != supplied[0])
-            return await CountedBlockAsync("Quarantined", "CONFLICTING_PERSISTED_ROOT", JsonSerializer.Serialize(new { upstreamCorrelation, envelopeCorrelation, supplied = supplied[0], persisted = intent.Shipment.CorrelationId }));
+        // MOD-0183 r11 R11-8: the caller's correlation is the command's trace, not a root — behind the Gateway it is new on
+        // every request — so it is not compared with the stored root. An upstream or envelope correlation still is (they
+        // are equal when both are given: CONFLICTING_CORRELATION above).
+        if ((upstream ?? envelopeCorrelation) is { } claimed && intent.Shipment.CorrelationId != claimed)
+            return await CountedBlockAsync("Quarantined", "CONFLICTING_PERSISTED_ROOT", JsonSerializer.Serialize(new { upstreamCorrelation, envelopeCorrelation, supplied = claimed, persisted = intent.Shipment.CorrelationId }));
         try
         {
             var result = await shipments.MutateAsync(context.Scope, null, "create", intent.Key, intent.Hash,

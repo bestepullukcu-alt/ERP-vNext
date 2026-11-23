@@ -227,6 +227,212 @@ public sealed class InProcessRecordCodeAssignmentsTests
         }
     }
 
+    // ── AC-89 (DL-4) — the Platform arm's defence ───────────────────────────────────────────────────────────
+
+    private static readonly Guid Plan = Guid.Parse("7a000004-0000-4000-8000-0000000000d1");
+
+    [Fact]
+    public async Task AC89_a_platform_administrator_in_the_platform_context_is_sent_with_no_tenant_and_the_bound_type()
+    {
+        var port = PlatformPort();
+
+        await port.PreviewAsync("PLN", default);
+        await port.ClaimAsync(new InProcessRecordCodeClaimRequest("PLN", Plan, null, null), default);
+        await port.GetHistoryAsync("PLN", Plan, default);
+
+        Assert.Equal(3, _sent.Count);
+        var preview = Assert.IsType<PreviewRecordCodeQuery>(_sent[0]);
+        Assert.Equal((Guid.Empty, User, "Diten.Platform", true), (preview.TenantId, preview.OnBehalfOfUserId, preview.CallerService, preview.HasRequiredPermission));
+        Assert.Equal(["PLN"], preview.AllowedRecordTypes);
+        var claim = Assert.IsType<ClaimRecordCodeCommand>(_sent[1]);
+        Assert.Equal((Guid.Empty, "PLN", Plan), (claim.TenantId, claim.RecordType, claim.RecordId));
+        Assert.Equal(["PLN"], claim.AllowedRecordTypes);
+        Assert.Equal(Guid.Empty, Assert.IsType<GetRecordCodeHistoryQuery>(_sent[2]).TenantId);
+    }
+
+    [Theory]
+    [InlineData("Platform_Admin")]
+    [InlineData("PLATFORM_ADMIN")]
+    public async Task AC89_the_platform_actor_type_is_compared_ignoring_case(string actorType)
+    {
+        await PlatformPort(actorType: actorType).PreviewAsync("PLN", default);
+
+        Assert.Equal(Guid.Empty, Assert.IsType<PreviewRecordCodeQuery>(Assert.Single(_sent)).TenantId);
+    }
+
+    [Theory]
+    [InlineData(false, false)] // a platform administrator in a TENANT context
+    [InlineData(true, true)]   // no subject
+    public async Task AC89_the_platform_defence_refuses_before_anything_is_sent(bool platformContext, bool emptyUser)
+    {
+        var port = PlatformPort(platformContext: platformContext, user: emptyUser ? Guid.Empty : User);
+
+        var answers = new[]
+        {
+            Pair(await port.PreviewAsync("PLN", default)),
+            Pair(await port.ClaimAsync(new InProcessRecordCodeClaimRequest("PLN", Plan, null, null), default)),
+            Pair(await port.ChangeAsync(new InProcessRecordCodeChangeRequest("PLN", Plan, "PLN-000001", "KURUMSAL", "Plan adı yeniden düzenlendi"), default)),
+            Pair(await port.GetHistoryAsync("PLN", Plan, default)),
+            Pair(await port.ClaimWithinAsync(Mock.Of<Diten.Platform.Domain.Repositories.IPlatformTransactionSession>(),
+                new InProcessRecordCodeClaimRequest("PLN", Plan, null, null), default)),
+            Pair(await port.ChangeWithinAsync(Mock.Of<Diten.Platform.Domain.Repositories.IPlatformTransactionSession>(),
+                new InProcessRecordCodeChangeRequest("PLN", Plan, "PLN-000001", "KURUMSAL", "Plan adı yeniden düzenlendi"), default))
+        };
+
+        Assert.All(answers, answer => Assert.Equal((403, RecordCodeReasonCodes.Forbidden), answer));
+        Assert.Empty(_sent);
+    }
+
+    [Fact]
+    public async Task AC89_the_tenant_arm_never_allows_a_platform_type()
+    {
+        // A tenant user asking for PLN: sent with no allowed type — the handler refuses at step 3 (DL-3 AC-73, unchanged).
+        await Port().ClaimAsync(new InProcessRecordCodeClaimRequest("PLN", Plan, null, null), default);
+
+        var claim = Assert.IsType<ClaimRecordCodeCommand>(Assert.Single(_sent));
+        Assert.Equal(Tenant, claim.TenantId);
+        Assert.Empty(claim.AllowedRecordTypes);
+        Assert.False(claim.HasRequiredPermission);
+    }
+
+    [Fact]
+    public async Task AC89_the_platform_arm_never_allows_a_tenant_type()
+    {
+        // A platform administrator asking for TTY: sent with no tenant and no allowed type — refused at step 3.
+        await PlatformPort().ClaimAsync(new InProcessRecordCodeClaimRequest("TTY", Record, null, null), default);
+
+        var claim = Assert.IsType<ClaimRecordCodeCommand>(Assert.Single(_sent));
+        Assert.Equal(Guid.Empty, claim.TenantId);
+        Assert.Empty(claim.AllowedRecordTypes);
+        Assert.Equal(
+            (403, RecordCodeReasonCodes.Forbidden),
+            RefusalOf(RecordCodePlatformSteps.Common("TTY", claim.AllowedRecordTypes, claim.HasRequiredPermission).Refusal));
+        Assert.Equal(
+            (403, RecordCodeReasonCodes.Forbidden),
+            RefusalOf(RecordCodePlatformSteps.Common("TTY", new HashSet<string> { "TTY" }, true).Refusal));
+        Assert.Null(RecordCodePlatformSteps.Common("PLN", new HashSet<string> { "PLN" }, true).Refusal);
+    }
+
+    [Fact]
+    public async Task AC89_the_usage_lock_stays_a_tenant_matter()
+    {
+        var answer = await PlatformPort().LockAsync("PLN", Plan, default);
+
+        Assert.Equal((403, RecordCodeReasonCodes.Forbidden), Pair(answer));
+        Assert.Empty(_sent);
+    }
+
+    // ── AC-82 (DL-4, r18) — the tenant arm takes no code into the ledger ────────────────────────────────────
+
+    [Fact]
+    public async Task AC82_the_tenant_branch_refuses_a_legacy_adoption()
+    {
+        var claims = new Mock<Diten.Platform.Domain.Repositories.IRecordCodeClaimRepository>(MockBehavior.Strict);
+        var refusals = new List<(AuditOutboxWriteRequest Request, Diten.Platform.Domain.Enums.AuditOutcome Outcome)>();
+        var refusalWriter = new Mock<ITransactionalAuditRefusalWriter>();
+        refusalWriter
+            .Setup(w => w.TryEnqueueRefusalAsync(It.IsAny<Diten.Platform.Domain.Repositories.IPlatformTransactionSession>(), It.IsAny<AuditOutboxWriteRequest>(),
+                It.IsAny<Diten.Platform.Domain.Enums.AuditOutcome>(), It.IsAny<CancellationToken>()))
+            .Callback((Diten.Platform.Domain.Repositories.IPlatformTransactionSession _, AuditOutboxWriteRequest request, Diten.Platform.Domain.Enums.AuditOutcome outcome, CancellationToken _) =>
+                refusals.Add((request, outcome)))
+            .ReturnsAsync(true);
+        var tenants = new Mock<Diten.Platform.Domain.Repositories.ITenantRegistryRepository>();
+        tenants.Setup(t => t.GetByIdAsync(Tenant, It.IsAny<CancellationToken>()))
+            .ReturnsAsync(new Diten.Platform.Domain.Entities.Tenant
+            {
+                Id = Tenant, Code = "T", Slug = "t", Name = "T", DisplayName = "T", Domain = "t.local",
+                Status = Diten.Platform.Domain.Entities.TenantStatus.Active
+            });
+        var writer = new RecordCodeAssignmentWriter(
+            Sender(), new Tasks.InlinePlatformTransactionExecutor(), refusalWriter.Object, tenants.Object, claims.Object);
+        var auditCalls = 0;
+        var door = new Mock<ITransactionalAuditOutboxWriter>();
+        door.Setup(w => w.TryEnqueueAsync(It.IsAny<Diten.Platform.Domain.Repositories.IPlatformTransactionSession>(), It.IsAny<AuditOutboxWriteRequest>(), It.IsAny<CancellationToken>()))
+            .Callback(() => auditCalls++)
+            .ReturnsAsync(true);
+        var port = new InProcessRecordCodeAssignments(
+            Sender(), TenantContext(Tenant), new FakeAuthorization(Tenant, User, "tenant_user"), new FakePermissions(_ => true),
+            writer: writer,
+            auditWriter: door.Object);
+
+        var answer = await port.ChangeWithinAsync(
+            Mock.Of<Diten.Platform.Domain.Repositories.IPlatformTransactionSession>(),
+            new InProcessRecordCodeChangeRequest("TTY", Record, "CAPA", "DENETIM", "Ekip kısaltmasına geçildi",
+                LegacyAdoption: new RecordCodeLegacyAdoption(DateTime.UtcNow.AddDays(-1))),
+            default);
+
+        Assert.Equal((400, RecordCodeReasonCodes.RequestInvalid), Pair(answer));
+        // The strict store was never asked: no read, no legacy row, no retirement. Table H names step 6.
+        claims.VerifyNoOtherCalls();
+        Assert.Equal(0, auditCalls);
+        var refusal = Assert.Single(refusals);
+        Assert.Equal((RecordCodeAuditIntent.ChangeRequestType, Diten.Platform.Domain.Enums.AuditOutcome.Failed, 6),
+            (refusal.Request.RequestType, refusal.Outcome, Convert.ToInt32(refusal.Request.Intent!.Metadata!["EvaluationStep"])));
+    }
+
+    [Fact]
+    public async Task AC82_the_sent_methods_never_drop_a_session_only_member_silently()
+    {
+        var port = Port();
+
+        await Assert.ThrowsAsync<ArgumentException>(() => port.ClaimAsync(
+            new InProcessRecordCodeClaimRequest("TTY", Record, null, null, ExternalCodeTaken: (_, _) => Task.FromResult(false)), default));
+        await Assert.ThrowsAsync<ArgumentException>(() => port.ChangeAsync(
+            new InProcessRecordCodeChangeRequest("TTY", Record, "A1", "B2", "Ekip kısaltmasına geçildi",
+                LegacyAdoption: new RecordCodeLegacyAdoption(DateTime.UtcNow.AddDays(-1))), default));
+        Assert.Empty(_sent);
+    }
+
+    // ── AC-91 (DL-4) ────────────────────────────────────────────────────────────────────────────────────────
+
+    [Fact]
+    public void AC91_the_dl4_requests_have_no_validator()
+    {
+        var requests = new[]
+        {
+            typeof(Diten.Platform.Application.Features.Tasks.Commands.ChangeTaskTypeCodeCommand),
+            typeof(Diten.Platform.Application.Features.Tasks.Queries.GetTaskTypeCodePreviewQuery),
+            typeof(Diten.Platform.Application.Features.Tasks.Queries.GetTaskTypeCodeHistoryQuery),
+            typeof(Diten.Platform.Application.Features.SubscriptionPlans.Queries.GetSubscriptionPlanCodePreviewQuery),
+            typeof(Diten.Platform.Application.Features.SubscriptionPlans.Queries.GetSubscriptionPlanCodeHistoryQuery)
+        };
+        var validated = typeof(InProcessRecordCodeAssignments).Assembly.GetTypes()
+            .Where(type => type is { IsAbstract: false, IsInterface: false })
+            .SelectMany(type => type.GetInterfaces())
+            .Where(contract => contract.IsGenericType && contract.GetGenericTypeDefinition() == typeof(IValidator<>))
+            .Select(contract => contract.GetGenericArguments()[0])
+            .ToHashSet();
+
+        Assert.All(requests, request => Assert.DoesNotContain(request, validated));
+    }
+
+    private static (int, string?) RefusalOf(object? verdict)
+    {
+        Assert.NotNull(verdict);
+        var type = verdict!.GetType();
+        return ((int)type.GetProperty("StatusCode")!.GetValue(verdict)!, (string?)type.GetProperty("ReasonCode")!.GetValue(verdict));
+    }
+
+    private InProcessRecordCodeAssignments PlatformPort(bool platformContext = true, Guid? user = null, string actorType = "platform_admin")
+    {
+        var context = new TenantContext();
+        if (platformContext)
+        {
+            context.SetPlatformContext(Guid.Empty);
+        }
+        else
+        {
+            context.SetTenant(Tenant);
+        }
+
+        return new InProcessRecordCodeAssignments(
+            Sender(), context, new FakeAuthorization(Guid.Empty, user ?? User, actorType), new FakePermissions(_ => true),
+            writer: new RecordCodeAssignmentWriter(
+                Sender(), new Tasks.InlinePlatformTransactionExecutor(), Mock.Of<ITransactionalAuditRefusalWriter>(),
+                Mock.Of<Diten.Platform.Domain.Repositories.ITenantRegistryRepository>(), Mock.Of<Diten.Platform.Domain.Repositories.IRecordCodeClaimRepository>()),
+            auditWriter: Mock.Of<ITransactionalAuditOutboxWriter>());
+    }
+
     // ── harness ─────────────────────────────────────────────────────────────────────────────────────────────
 
     private static (int, string?) Pair<T>(Response<T> response) => (response.StatusCode, response.ReasonCode);

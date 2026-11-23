@@ -118,6 +118,14 @@ mdm.brands.create,0
 mdm.brands.export,0
 mdm.brands.read,0
 mdm.brands.update,0
+# MOD-0049-FU01 FIX-02 (Ali 2026-11-20) — 6 business partner keys, stated Tenant (0): moduleOverride "business-partner-master"
+# is not in PlatformAdminModules; a tenant role holds them (the MDM Business Partners screen). No delete key.
+mdm.business-partners.activate,0
+mdm.business-partners.create,0
+mdm.business-partners.deactivate,0
+mdm.business-partners.export,0
+mdm.business-partners.read,0
+mdm.business-partners.update,0
 # WP-VW-W4 (W4-BE-b2) — 3 competitor product keys, stated Tenant (0): moduleOverride "product-item-sku-master" is not in
 # PlatformAdminModules; a tenant role holds them (read the list, manage records + decide proposals, a rep proposes).
 mdm.competitor-products.manage,0

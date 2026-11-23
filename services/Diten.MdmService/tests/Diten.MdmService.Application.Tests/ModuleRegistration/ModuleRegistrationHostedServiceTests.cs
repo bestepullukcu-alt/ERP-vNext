@@ -69,6 +69,25 @@ public sealed class ModuleRegistrationHostedServiceTests
         Assert.Empty(handler.Requests);
     }
 
+    [Fact]
+    public async Task FIX01_a_refused_registration_is_logged_as_an_error_once_and_the_next_manifest_is_still_sent()
+    {
+        // MOD-0049-FU01 FIX-01 — a 4xx used to be a Warning nobody read: the module was missing from the catalogue.
+        var handler = new RecordingHandler(body =>
+            body.Contains("business-partner-master", StringComparison.Ordinal) ? HttpStatusCode.Unauthorized : HttpStatusCode.OK);
+        var logger = new RecordingLogger<ModuleRegistrationHostedService>();
+        var service = CreateService(
+            [new BusinessPartnerMasterManifestProvider(), new LegalEntityManifestProvider()], handler, NewEphemeralSecret(), logger);
+
+        await service.RunRegistrationsAsync((_, _) => Task.CompletedTask, CancellationToken.None);
+
+        var error = Assert.Single(logger.Entries, entry => entry.Level == LogLevel.Error);
+        Assert.Contains("401", error.Message, StringComparison.Ordinal);
+        Assert.Contains("business-partner-master", error.Message, StringComparison.Ordinal);
+        Assert.Single(handler.Requests, request => request.Body.Contains("\"moduleCode\":\"business-partner-master\"", StringComparison.Ordinal));
+        Assert.Single(handler.Requests, request => request.Body.Contains("\"moduleCode\":\"legal-entity\"", StringComparison.Ordinal));
+    }
+
     private static ModuleRegistrationHostedService CreateService(
         IEnumerable<IModuleManifestProvider> providers,
         RecordingHandler handler,
@@ -131,6 +150,8 @@ public sealed class ModuleRegistrationHostedServiceTests
     {
         public List<string> Messages { get; } = [];
 
+        public List<(LogLevel Level, string Message)> Entries { get; } = [];
+
         public IDisposable? BeginScope<TState>(TState state) where TState : notnull => null;
 
         public bool IsEnabled(LogLevel logLevel) => true;
@@ -142,6 +163,7 @@ public sealed class ModuleRegistrationHostedServiceTests
             Exception? exception,
             Func<TState, Exception?, string> formatter)
         {
+            Entries.Add((logLevel, formatter(state, exception)));
             Messages.Add(formatter(state, exception));
             if (exception is not null)
             {

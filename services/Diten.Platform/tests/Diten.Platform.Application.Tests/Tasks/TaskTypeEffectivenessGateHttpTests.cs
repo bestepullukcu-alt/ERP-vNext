@@ -89,7 +89,7 @@ public sealed class TaskTypeEffectivenessGateHttpTests
         public Harness()
         {
             var setActive = new SetTaskTypeActiveHandler(Types, Port);
-            var create = new CreateTaskTypeHandler(Types, new FakeTenantContext(TaskTestData.Tenant), new Mock<ICurrentUserContext>().Object, Port);
+            var create = TaskTypeTestHandlers.Create(Types, new FakeTenantContext(TaskTestData.Tenant), new Mock<ICurrentUserContext>().Object, Port);
             var correlation = new CorrelationContext();
             correlation.SetCorrelationId("corr");
             Controller = new TasksController(new RoutingMediator(setActive, create), correlation)

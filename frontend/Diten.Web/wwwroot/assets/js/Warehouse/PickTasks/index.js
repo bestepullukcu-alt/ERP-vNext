@@ -89,8 +89,41 @@ const PickTasksList = (function () {
     const filterFields = [
         { id: 'filterStatus', key: 'status', kind: 'multi' },
         { id: 'filterWarehouse', key: 'warehouseId', kind: 'text' },
-        { id: 'filterAssignee', key: 'assigneeUserId', kind: 'text' }
+        { id: 'filterAssignee', key: 'assigneeUserId', kind: 'text' },
+        { id: 'filterWave', key: 'waveId', kind: 'text' } // MOD-0180 X-7
     ];
+
+    // ─── MOD-0180 X-7: the wave column and filter ────────────────────────────
+    const WAVE_ID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
+    /** The wave filter offers the waves the reader has met: the one a link brought, and every wave of the rows loaded so far. */
+    const waveOption = (waveId, text) => {
+        const select = byId('filterWave');
+        if (!select || !WAVE_ID.test(waveId || '')) return;
+        const known = Array.from(select.options).find((o) => o.value.toLowerCase() === waveId.toLowerCase());
+        if (known) { if (text) known.text = text; return; }
+        select.add(new Option(text || W('FilterWaveActive'), waveId));
+    };
+
+    const waveCell = (full) => {
+        const wave = full.wave;
+        if (!wave?.waveId) return '—';
+        return `<a class="font-monospace" href="/Warehouse/PickTasks?waveId=${encodeURIComponent(wave.waveId)}">${esc(wave.number)}</a>`
+            + ` <small class="text-muted text-nowrap">${esc(W('WaveStopValue').replace('{0}', wave.sequence ?? ''))}</small>`;
+    };
+
+    /** A link that names a wave (the wave's detail page, the wave exception queue, the wave column) opens the list filtered by it. */
+    const applyLinkFilters = () => {
+        const params = new URLSearchParams(window.location.search || '');
+        const waveId = params.get('waveId');
+        const search = (params.get('search') || '').slice(0, 100);
+        if (waveId && WAVE_ID.test(waveId)) {
+            waveOption(waveId, null);
+            byId('filterWave').value = waveId;
+            byId('btnFilterApply')?.click();
+        }
+        if (search) list?.dt?.search?.(search)?.draw?.();
+    };
 
     const pickerNotice = (available) => {
         const notice = byId('pick-picker-unavailable');
@@ -129,6 +162,7 @@ const PickTasksList = (function () {
 
     const onResponse = (json) => {
         byId('pick-list-error')?.classList.add('d-none');
+        (json?.data?.items || []).forEach((row) => row.wave?.waveId && waveOption(row.wave.waveId, row.wave.number)); // MOD-0180 X-7
         if (json && json.namesAvailable === false) {
             const box = byId('pick-list-error');
             if (box) { box.textContent = W('NamesUnavailable'); box.classList.remove('d-none', 'alert-danger'); box.classList.add('alert-warning'); }
@@ -439,9 +473,10 @@ const PickTasksList = (function () {
             { data: 'fromLocation', name: 'from' },
             { data: 'planned', name: 'quantity' },
             { data: 'assignee', name: 'assignee' },
+            { data: 'wave', name: 'wave', defaultContent: '' }, // MOD-0180 X-7
             { data: 'id', name: 'action' }
         );
-        const visible = Array.from({ length: 9 }, (_, i) => base + i);
+        const visible = Array.from({ length: 10 }, (_, i) => base + i);
         const columnDefs = [
             { targets: 0, className: 'control', searchable: false, orderable: false, responsivePriority: 2, render: () => '' },
             { targets: base, render: (data) => `<span class="fw-medium text-heading font-monospace">${esc(data)}</span>` },
@@ -453,6 +488,7 @@ const PickTasksList = (function () {
             { targets: base + 6, render: (data) => `<small>${esc(data)}</small>` },
             { targets: base + 7, render: (data, type, full) => esc(quantity(full)) },
             { targets: base + 8, render: (data) => esc(person(data)) },
+            { targets: base + 9, render: (data, type, full) => waveCell(full) }, // MOD-0180 X-7
             { targets: -1, title: L().Actions, searchable: false, orderable: false, className: 'cell-fit all', render: (data, type, full) => renderAction(full) }
         ];
         if (hasSelection) {
@@ -477,6 +513,7 @@ const PickTasksList = (function () {
             quickView: { offcanvasId: 'offcanvasDetailsPreview', populate: populateDetailsOffcanvas },
             config: { ordering: false, searching: true, columns, columnDefs }
         });
+        applyLinkFilters(); // MOD-0180 X-7
     };
 
     const bindEvents = () => {

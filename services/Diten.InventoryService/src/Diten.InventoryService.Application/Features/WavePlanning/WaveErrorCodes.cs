@@ -9,6 +9,11 @@ public static class WaveErrorCodes
     /// <summary>404 — no such wave, or another tenant's / company's.</summary>
     public const string NotFound = "WAVE_NOT_FOUND";
 
+    // ── DL-3 (pack §8.17) ──
+    public const string ExceptionNotFound = "WAVE_EXCEPTION_NOT_FOUND";
+    public const string OrderStarted = "WAVE_ORDER_STARTED";
+    public const string TargetInvalid = "WAVE_TARGET_INVALID";
+
     /// <summary>409 — stale If-Match (D-14).</summary>
     public const string Conflict = "WAVE_CONFLICT";
 

@@ -53,7 +53,7 @@ public sealed class BusinessPartnersViewTests(WebApplicationFactory<Program> fac
     private static readonly string Scripts = Path.Combine(Web, "wwwroot", "assets", "js", "MasterData", "BusinessPartners");
     private static readonly string[] Languages = ["en", "tr", "fr", "es", "zh", "ar", "ru"];
     private static readonly string[] Pages = ["Index.cshtml", "Create.cshtml", "Edit.cshtml", "Details.cshtml"];
-    private static readonly string[] Partials = ["_Form.cshtml", "_Filter.cshtml", "_DataTable.cshtml", "_IndexL10n.cshtml"];
+    private static readonly string[] Partials = ["_Form.cshtml", "_ContactOffcanvas.cshtml", "_Filter.cshtml", "_DataTable.cshtml", "_IndexL10n.cshtml"];
     private static readonly Guid PartnerId = Guid.Parse("7a7a7a7a-1111-2222-3333-444444444444");
 
     private static string ViewText(string name) => File.ReadAllText(Path.Combine(Views, name));
@@ -92,7 +92,7 @@ public sealed class BusinessPartnersViewTests(WebApplicationFactory<Program> fac
         string[] expectedViews =
         [
             "BusinessPartnersIndex.cs", "Create.cshtml", "Details.cshtml", "Edit.cshtml", "Index.cshtml",
-            "_DataTable.cshtml", "_Filter.cshtml", "_Form.cshtml", "_IndexL10n.cshtml"
+            "_ContactOffcanvas.cshtml", "_DataTable.cshtml", "_Filter.cshtml", "_Form.cshtml", "_IndexL10n.cshtml"
         ];
         Assert.Equal(expectedViews.Order(StringComparer.Ordinal),
             Directory.GetFiles(Views).Select(Path.GetFileName).Order(StringComparer.Ordinal));
@@ -781,6 +781,206 @@ public sealed class BusinessPartnersViewTests(WebApplicationFactory<Program> fac
         var view = Assert.IsType<ViewResult>(await controller.Edit(PartnerId, CancellationToken.None));
         Assert.Equal(StatusCodes.Status403Forbidden, controller.Response.StatusCode);
         Assert.Equal(true, view.ViewData["AccessDenied"]);
+    }
+
+    // ── FIX-03 (Beste 2026-11-23) — Work Center tabs, history timeline, contacts DataTable + side panel ──────────────
+
+    private async Task<string> DetailsHtml()
+    {
+        var all = new[] { Read, Update, Deactivate, Activate };
+        var controller = Controller(new RecordingHandler(HttpStatusCode.OK, PartnerJson("Active")), all);
+        var model = Assert.IsType<ViewResult>(await controller.Details(PartnerId, CancellationToken.None)).Model;
+        return await RenderAsync($"{ViewRoot}/Details.cshtml", model, all);
+    }
+
+    [Fact]
+    public async Task FIX03_the_details_tabs_are_the_work_center_tab_strip()
+    {
+        var html = await DetailsHtml();
+
+        Assert.Contains("class=\"card wcn-detail-tabcard\"", html, StringComparison.Ordinal);
+        Assert.Contains("class=\"nav nav-pills gap-2 flex-wrap mb-0 wcn-tabs wcn-detail-tabstrip\" role=\"tablist\"", html, StringComparison.Ordinal);
+        Assert.DoesNotContain("nav-tabs", html, StringComparison.Ordinal);
+        Assert.DoesNotContain("data-bs-toggle=\"tab\"", html, StringComparison.Ordinal);
+
+        foreach (var pane in new[] { "General", "Contacts", "Roles", "History" })
+        {
+            // One Work Center pill per pane, with its icon, pointing at a pane that names it back.
+            Assert.Matches($@"<button type=""button"" class=""nav-link border shadow-none wc-tab-compact d-inline-flex align-items-center[^""]*"" role=""tab"" id=""bpTab{pane}Button""\s+data-bs-toggle=""pill"" data-bs-target=""#bpTab{pane}"" aria-controls=""bpTab{pane}""", html);
+            Assert.Contains($"id=\"bpTab{pane}\" role=\"tabpanel\" aria-labelledby=\"bpTab{pane}Button\"", html, StringComparison.Ordinal);
+        }
+        Assert.Equal(4, Regex.Matches(html, "wc-tab-compact").Count);
+        Assert.Equal(4, Regex.Matches(html, "<i class=\"bx bx-[a-z-]+ wc-tab-icon me-md-1\" aria-hidden=\"true\"></i>").Count);
+        // The counts are the bare Work Center count, never a badge.
+        Assert.Contains("<span class=\"wcn-audit-count ms-1\">1</span>", html, StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public async Task FIX03_the_history_tab_is_the_activity_timeline_and_has_no_comment_box()
+    {
+        var html = await DetailsHtml();
+        var pane = html[html.IndexOf("id=\"bpTabHistory\" role=\"tabpanel\"", StringComparison.Ordinal)..];
+
+        Assert.Contains("<ul class=\"wcn-audit\" id=\"bpHistoryTimeline\"", pane, StringComparison.Ordinal);
+        Assert.Contains("id=\"bpHistoryStatus\"", pane, StringComparison.Ordinal);
+        foreach (var gone in new[] { "<table", "<textarea", "<form", "<input", "<button", "bpHistoryBody" })
+        {
+            Assert.DoesNotContain(gone, pane, StringComparison.Ordinal);
+        }
+
+        var script = ScriptText("index.js");
+        foreach (var part in new[] { "class=\"wcn-audit-item\"", "wcn-audit-avatar", "wcn-audit-author", "wcn-audit-text", "wcn-audit-meta", "new Intl.RelativeTimeFormat(" })
+        {
+            Assert.Contains(part, script, StringComparison.Ordinal);
+        }
+        Assert.Contains("fetch(`${endpoint}/${encodeURIComponent(id)}/history`", script, StringComparison.Ordinal);
+    }
+
+    // ── WEB-ACTOR-NAME-01 (Beste 2026-11-23) — the history names its people (the Web's door reads the label, MDM is unchanged) ──
+
+    private const string NamedActor = "3c9a1f2e-7b4d-4e61-9a2c-5d8e0f1a2b3c";
+    private const string OtherTenantActor = "5d1b2e3f-0a4c-4d6e-8f7a-9b0c1d2e3f4a";
+    private const string ForbiddenActor = "6e2c3f4a-1b5d-4e7f-9a8b-0c1d2e3f4a5b";
+
+    private static RecordingHandler HistoryWire(Func<string, HttpResponseMessage>? auth = null) => new(HttpStatusCode.OK, string.Empty, request =>
+    {
+        var url = request.RequestUri!.OriginalString;
+        HttpResponseMessage Json(HttpStatusCode status, string body) => new(status) { Content = new StringContent(body, Encoding.UTF8, "application/json") };
+        if (url.EndsWith("/history", StringComparison.Ordinal))
+        {
+            return Json(HttpStatusCode.OK, $$"""
+                {"data":[
+                  {"eventType":"updated","actor":"{{NamedActor}}","occurredAt":"2026-11-23T09:00:00Z","changedFields":["City"]},
+                  {"eventType":"created","actor":" {{NamedActor.ToUpperInvariant()}} ","occurredAt":"2026-11-20T09:00:00Z"},
+                  {"eventType":"activated","actor":"{{OtherTenantActor}}","occurredAt":"2026-11-19T09:00:00Z"},
+                  {"eventType":"deactivated","actor":"{{ForbiddenActor}}","occurredAt":"2026-11-18T09:00:00Z"},
+                  {"eventType":"updated","actor":"system","occurredAt":"2026-11-17T09:00:00Z"}
+                ]}
+                """);
+        }
+
+        if (auth is not null) return auth(url);
+        if (url.EndsWith($"/api/users/{NamedActor}/display-label", StringComparison.Ordinal))
+            return Json(HttpStatusCode.OK, $$$"""{"data":{"userId":"{{{NamedActor}}}","displayLabel":"Ayşe Yılmaz","labelState":"Named"}}""");
+        if (url.EndsWith($"/api/users/{ForbiddenActor}/display-label", StringComparison.Ordinal))
+            return Json(HttpStatusCode.Forbidden, """{"isSuccessful":false,"errors":["forbidden"]}""");
+        return Json(HttpStatusCode.NotFound, """{"isSuccessful":false,"errors":["not found"]}"""); // another tenant's user = a missing user
+    });
+
+    private static JsonElement[] HistoryEntries(IActionResult result)
+    {
+        var content = Assert.IsType<ContentResult>(result);
+        Assert.Equal(200, content.StatusCode);
+        return JsonDocument.Parse(content.Content!).RootElement.GetProperty("data").EnumerateArray().ToArray();
+    }
+
+    [Fact]
+    public async Task ACTORNAME_the_history_door_names_each_distinct_actor_id_once_with_the_callers_token()
+    {
+        var wire = HistoryWire();
+        var entries = HistoryEntries(await Controller(wire, [Read]).History(PartnerId, CancellationToken.None));
+
+        // MDM's answer, in MDM's order; the named id (twice, once in another spelling) gets the name, nothing else does
+        Assert.Equal(["updated", "created", "activated", "deactivated", "updated"], entries.Select(e => e.GetProperty("eventType").GetString()));
+        Assert.Equal("Ayşe Yılmaz", entries[0].GetProperty("actorName").GetString());
+        Assert.Equal("Ayşe Yılmaz", entries[1].GetProperty("actorName").GetString());
+        Assert.All(entries.Skip(2), e => Assert.False(e.TryGetProperty("actorName", out _)));
+        Assert.Equal(NamedActor, entries[0].GetProperty("actor").GetString()); // the trail itself is not rewritten
+
+        // one MDM read, then one label read per DISTINCT id (never for "system"), each with the reader's token and tenant
+        Assert.Equal($"{Gateway}/api/mdm/business-partners/{PartnerId}/history", wire.Requests[0].Url);
+        var labels = wire.Requests.Skip(1).ToList();
+        Assert.Equal(
+            new[] { NamedActor, OtherTenantActor, ForbiddenActor }.Select(id => $"{Gateway}/api/users/{id}/display-label").Order(StringComparer.Ordinal),
+            labels.Select(r => r.Url).Order(StringComparer.Ordinal));
+        Assert.All(labels, r =>
+        {
+            Assert.Equal("GET", r.Method);
+            Assert.Equal("Bearer synthetic-business-partner", r.Headers.GetValueOrDefault("Authorization"));
+            Assert.Equal(wire.Requests[0].Headers.GetValueOrDefault("X-Tenant-Id"), r.Headers.GetValueOrDefault("X-Tenant-Id"));
+        });
+    }
+
+    [Fact]
+    public async Task ACTORNAME_when_no_name_can_be_read_the_history_is_answered_unnamed_and_never_fails()
+    {
+        var down = HistoryWire(_ => throw new HttpRequestException("auth down"));
+        var entries = HistoryEntries(await Controller(down, [Read]).History(PartnerId, CancellationToken.None));
+        Assert.Equal(5, entries.Length);
+        Assert.All(entries, e => Assert.False(e.TryGetProperty("actorName", out _)));
+
+        var unnamed = HistoryWire(url => new HttpResponseMessage(HttpStatusCode.OK)
+        {
+            Content = new StringContent("""{"data":{"userId":"x","displayLabel":null,"labelState":"Unnamed"}}""", Encoding.UTF8, "application/json")
+        });
+        Assert.All(HistoryEntries(await Controller(unnamed, [Read]).History(PartnerId, CancellationToken.None)),
+            e => Assert.False(e.TryGetProperty("actorName", out _)));
+    }
+
+    [Fact]
+    public async Task ACTORNAME_a_refused_history_is_relayed_as_before_and_no_name_is_read()
+    {
+        var wire = new RecordingHandler(HttpStatusCode.NotFound, """{"isSuccessful":false,"errorCodes":[{"code":"business_partner_not_found"}]}""");
+        var result = await Controller(wire, [Read]).History(PartnerId, CancellationToken.None);
+        Assert.Equal(404, Assert.IsAssignableFrom<Microsoft.AspNetCore.Mvc.Infrastructure.IStatusCodeActionResult>(result).StatusCode);
+        Assert.Single(wire.Requests);
+
+        var denied = new RecordingHandler(HttpStatusCode.OK, "{}");
+        Assert.Equal(403, Assert.IsAssignableFrom<Microsoft.AspNetCore.Mvc.Infrastructure.IStatusCodeActionResult>(await Controller(denied, ["mdm.brands.read"]).History(PartnerId, CancellationToken.None)).StatusCode);
+        Assert.Empty(denied.Requests);
+    }
+
+    [Theory]
+    [InlineData("Create")]
+    [InlineData("Edit")]
+    public async Task FIX03_the_contacts_are_a_standard_client_datatable_edited_in_a_side_panel(string page)
+    {
+        var permission = page == "Create" ? Create : Update;
+        var model = new BusinessPartnerFormViewModel { IsEdit = page == "Edit", Partner = Partner("Active") };
+        var html = await RenderAsync($"{ViewRoot}/{page}.cshtml", model, [permission]);
+
+        // The table: the shared list shell (card, skeleton, v2, client mode), no selection, an actions column.
+        Assert.Contains("<table id=\"dt-businesspartner-contacts\" data-dt-standard=\"v2\" data-dt-data-mode=\"client\" class=\"datatables-businesspartner-contacts table border-top\">", html, StringComparison.Ordinal);
+        Assert.DoesNotContain("dt-checkboxes-select-all", html, StringComparison.Ordinal);
+        Assert.DoesNotContain("businessPartnerContactTemplate", html, StringComparison.Ordinal);
+
+        // The panel: Golden Slim's offcanvas, its primary answering Enter (BL-586), AFTER the partner's form.
+        var formEnd = html.IndexOf("</form>", html.IndexOf("<form id=\"businessPartnerForm\"", StringComparison.Ordinal), StringComparison.Ordinal);
+        var panel = html.IndexOf("<div class=\"offcanvas offcanvas-end\" tabindex=\"-1\" id=\"offcanvasBusinessPartnerContact\"", StringComparison.Ordinal);
+        Assert.True(panel > formEnd && formEnd > 0, "the contact panel is missing or sits inside the partner's form");
+        var panelHtml = html[panel..];
+        Assert.Contains("class=\"offcanvas-footer backbone-offcanvas-actions border-top p-4", panelHtml, StringComparison.Ordinal);
+        Assert.Matches("<button data-dt-primary=\"enter\" type=\"button\" id=\"btnSaveContact\" class=\"btn btn-primary\">", panelHtml);
+        foreach (var field in new[] { "bpContactType", "bpContactName", "bpContactEmail", "bpContactPhone" })
+        {
+            Assert.Matches($"<(input|select)[^>]*id=\"{field}\"", panelHtml);
+        }
+        Assert.Equal(4, Regex.Matches(panelHtml, "class=\"diten-field\"").Count);
+        Assert.DoesNotMatch(@"<(?:input|select|textarea)\b[^>]*\bname=", panelHtml);
+
+        // The script: the shared list component in client mode, the panel, and the same contact shape in the request.
+        var script = ScriptText("form.js");
+        Assert.Contains("await window.DitenDataTable.createList({", script, StringComparison.Ordinal);
+        Assert.DoesNotContain("createCrudTable(", script, StringComparison.Ordinal); // ui-compliance CI-4
+        Assert.Contains("dataMode: 'client'", script, StringComparison.Ordinal);
+        Assert.Contains("window.bootstrap.Offcanvas.getOrCreateInstance(contactPanel())", script, StringComparison.Ordinal);
+        Assert.Contains("contacts: contacts.map(readContact)", script, StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public void FIX03_the_new_words_are_in_seven_languages()
+    {
+        string[] keys = ["TabsLabel", "EditContact", "ContactPanelNote", "HistoryActorUnknown"];
+        var english = Screen("en");
+        foreach (var language in Languages)
+        {
+            var rows = Screen(language);
+            foreach (var key in keys)
+            {
+                Assert.False(string.IsNullOrWhiteSpace(rows.GetValueOrDefault(key)), $"{language}: {key}");
+                if (language != "en") Assert.NotEqual(english[key], rows[key]);
+            }
+        }
     }
 
     // ── helpers ───────────────────────────────────────────────────────────────────────────────────────────────────

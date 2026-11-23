@@ -197,8 +197,8 @@ public sealed class SeamedCountRepository(CycleCountRepository inner, ITenantCon
     public Task<IReadOnlyList<CycleCountEvent>> FindBulkKeyEventsAsync(Guid actorUserId, string requestOp, string idempotencyKey, CancellationToken cancellationToken = default)
         => inner.FindBulkKeyEventsAsync(actorUserId, requestOp, idempotencyKey, cancellationToken);
 
-    public Task<IReadOnlyList<(Guid ItemId, Guid SkuId, SkuLevel Level)>> ScopeSkusAsync(CycleCountScopeRequest request, CancellationToken cancellationToken = default)
-        => inner.ScopeSkusAsync(request, cancellationToken);
+    public Task<CycleCountScopePreview> ScopePreviewAsync(CycleCountScopeRequest request, CancellationToken cancellationToken = default)
+        => inner.ScopePreviewAsync(request, cancellationToken);
 
     public Task<CycleCountLine?> FindLineByIdAsync(Guid lineId, CancellationToken cancellationToken = default) => inner.FindLineByIdAsync(lineId, cancellationToken);
 

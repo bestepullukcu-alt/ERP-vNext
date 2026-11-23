@@ -1,0 +1,27 @@
+@using Diten.Web.Views.Warehouse.WavePlanner
+@using Microsoft.AspNetCore.Mvc.Localization
+@inject IHtmlLocalizer<WavePlannerIndex> Localizer
+@inject IHtmlLocalizer<Diten.Web.SharedResource> SharedLocalizer
+@*
+    The planner's words for the browser: a few shared words (SharedResource) and the page's own (the page resx, enumerated → Words). No hardcoded
+    fallback text in the JS (localization §4).
+*@
+@{
+    // Bridge pattern A (dynamic-localization-standard "İKİ KÖPRÜ"): the page's whole resx (current culture + parents) goes to Words.
+    var words = new Dictionary<string, string>(StringComparer.Ordinal);
+    foreach (var entry in Localizer.GetAllStrings(true))
+    {
+        words[entry.Name] = entry.Value;
+    }
+}
+<script id="waveplanner-l10n" type="application/json">
+    @Json.Serialize(new
+    {
+        Cancel = SharedLocalizer["Cancel"].Value,
+        Search = SharedLocalizer["Search"].Value,
+        Searching = Localizer["Searching"].Value,
+        NoResults = Localizer["NoResults"].Value,
+        ErrorOccurred = SharedLocalizer["ErrorOccurred"].Value,
+        Words = words
+    })
+</script>

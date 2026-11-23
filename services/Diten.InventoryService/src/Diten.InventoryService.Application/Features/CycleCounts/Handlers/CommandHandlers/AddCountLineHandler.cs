@@ -9,6 +9,7 @@ using Diten.InventoryService.Domain.CycleCounting.Repositories;
 using Diten.InventoryService.Domain.CycleCounting.Rules;
 using Diten.InventoryService.Domain.Enums;
 using Diten.InventoryService.Domain.Rules;
+using Diten.InventoryService.Domain.Traceability.Entities;
 using Diten.InventoryService.Domain.Traceability.Repositories;
 using Diten.InventoryService.Domain.Traceability.Rules;
 using MediatR;
@@ -23,6 +24,9 @@ namespace Diten.InventoryService.Application.Features.CycleCounts.Handlers.Comma
 /// MOD-0174 for this SKU (422 <c>COUNT_LOT_UNKNOWN</c>, Q-10 = A; a lot on a SKU that is not lot-controlled is 422 <c>LOT_NOT_ALLOWED</c>) →
 /// a serial-controlled SKU is counted whole (400). The line: <c>Origin = Found</c>, <c>ExpectedQuantity = 0</c>, status AVAILABLE (Q-8 = A),
 /// born <c>Counted</c>. A key the count already has is 409 <c>COUNT_LINE_DUPLICATE</c> (the line key index). Nothing is written on a refusal.
+/// <para>MOD-0181-FU01 (pack §8.1): the line's display values are written once, here — SKU code / name from the SAME PRODUCT-MASTER read, the
+/// lot number from the lot the lot check read, the bin code from one location read before the write loop (outside the transaction). A value that
+/// cannot be read is left out; it never refuses the line. The <c>LineAdded</c> event does not carry them.</para>
 /// </summary>
 public sealed class AddCountLineHandler : CycleCountLineCommandHandler, IRequestHandler<AddCountLineCommand, Response<CycleCountLineDto>>
 {
@@ -68,7 +72,8 @@ public sealed class AddCountLineHandler : CycleCountLineCommandHandler, IRequest
         if (!behaviour.LotControlled && lotText is not null)
             return CycleCountSupport.Fail<CycleCountLineDto>(InventoryErrorCodes.LotNotAllowed, "lotId is not allowed: the SKU is not lot-controlled.", 422,
                 new Dictionary<string, object?> { ["lotId"] = lotText });
-        if (lotText is not null && !await IsRegisteredLotOfAsync(lotText, input.SkuId, level, ct))
+        var lot = lotText is null ? null : await RegisteredLotOfAsync(lotText, input.SkuId, level, ct);
+        if (lotText is not null && lot is null)
             return CycleCountSupport.Fail<CycleCountLineDto>(CycleCountErrorCodes.LotUnknown, "lotId does not name a lot registered for this SKU.", 422,
                 new Dictionary<string, object?> { ["lotId"] = lotText });
         if (behaviour.SerialControlled && !CycleCountRules.IsWhole(counted))
@@ -77,6 +82,10 @@ public sealed class AddCountLineHandler : CycleCountLineCommandHandler, IRequest
         if (count.RecountExcludedKeys.Any(k => k.LocationId == input.LocationId && k.SkuId == input.SkuId && k.SkuLevel == level
                                                && string.Equals(k.LotId, lotText, StringComparison.Ordinal) && k.StockStatus == StockStatus.Available))
             return OutOfScope("The recount's snapshot holds this key but it was not selected for recount.", ("lotId", lotText ?? string.Empty));
+
+        // MOD-0181-FU01 (pack §8.1): the bin's code — one read, before the write loop and outside the transaction; unknown stays null
+        var locationCode = CycleCountSupport.Trimmed((await Repository.LocationNamesAsync([input.LocationId], ct)).FirstOrDefault()?.Code);
+        var lotNumber = CycleCountSupport.Trimmed(lot?.LotNumber);
 
         for (var attempt = 1; attempt <= CycleCountContract.MaxHeadAttempts; attempt++)
         {
@@ -93,7 +102,11 @@ public sealed class AddCountLineHandler : CycleCountLineCommandHandler, IRequest
                 Id = Guid.NewGuid(), CreatedAt = now, Version = 1, CountId = count!.Id, WarehouseId = count.WarehouseId, LocationId = input.LocationId,
                 ItemId = input.ItemId, SkuId = input.SkuId, SkuLevel = level, LotId = lotText, StockStatus = StockStatus.Available,
                 BaseUomId = behaviour.BaseUomId, Origin = CycleCountLineOrigin.Found, ExpectedQuantity = 0m, SerialControlled = behaviour.SerialControlled,
-                CountedQuantity = counted, CountedBy = Support.UserId, CountedAt = now, ScanRef = scanRef, Status = CycleCountLineStatus.Counted
+                CountedQuantity = counted, CountedBy = Support.UserId, CountedAt = now, ScanRef = scanRef, Status = CycleCountLineStatus.Counted,
+                LocationCode = locationCode,
+                SkuCode = behaviour.SkuCode,
+                SkuName = behaviour.SkuName,
+                LotNumber = lotNumber
             };
             var (head, lineAdded) = Head(count, 1, CycleCountEventKind.LineAdded, now, found.Id, new Dictionary<string, string?>(StringComparer.Ordinal)
             {
@@ -131,8 +144,10 @@ public sealed class AddCountLineHandler : CycleCountLineCommandHandler, IRequest
     }
 
     /// <summary>Q-10 = A: the lot is a MOD-0174 registered lot (canonical id) of this tenant and of this SKU — a typed text or another SKU's lot is not.</summary>
-    private async Task<bool> IsRegisteredLotOfAsync(string lotId, Guid skuId, SkuLevel level, CancellationToken ct)
-        => LotPostingRules.IsRegisteredLotForm(lotId, out var id) && await _lots.FindAsync(id, ct) is { } lot && lot.SkuId == skuId && lot.SkuLevel == level;
+    private async Task<Lot?> RegisteredLotOfAsync(string lotId, Guid skuId, SkuLevel level, CancellationToken ct)
+        => LotPostingRules.IsRegisteredLotForm(lotId, out var id) && await _lots.FindAsync(id, ct) is { } lot && lot.SkuId == skuId && lot.SkuLevel == level
+            ? lot
+            : null;
 
     private static Response<CycleCountLineDto> OutOfScope(string message, (string Name, string Value) detail)
         => CycleCountSupport.Fail<CycleCountLineDto>(CycleCountErrorCodes.LineOutOfScope, message, 422,

@@ -409,6 +409,8 @@ public static class DependencyInjection
         services.AddScoped<ITaskCommentRepository, TaskCommentRepository>();
         services.AddScoped<ITaskPersonalOverlayRepository, TaskPersonalOverlayRepository>();
         services.AddScoped<ITaskTypeRepository, TaskTypeRepository>();
+        services.AddScoped<ITaskTypeTransactionalWriter, TaskTypeRepository>();
+        services.AddScoped<ITaskTypeUsageReader, TaskTypeRepository>();
         // WP-DM-DCP005-DEADCODE-01 — IDocumentReferenceListRepository's registration was removed here along
         // with the interface and its implementation (zero live callers, measured).
         services.AddScoped<ITaskFieldDefinitionRepository, TaskFieldDefinitionRepository>();
@@ -498,6 +500,8 @@ public static class DependencyInjection
         services.AddScoped<IRecordCodeGroupPrefixRepository, RecordCodeGroupPrefixRepository>();
         services.AddScoped<IRecordCodeClaimRepository, RecordCodeClaimRepository>();
         services.AddScoped<IRecordCodeCounterReader, RecordCodeCounterRepository>();
+        services.AddScoped<IRecordCodePlatformCounterRepository, RecordCodePlatformCounterRepository>();
+        services.AddScoped<IRecordCodePlatformClaimRepository, RecordCodePlatformClaimRepository>();
         // MOD-0012-FU01 — tenant secret vault: KEK options (validated at start-up), KEK provider, cipher, repository.
         services.AddTenantSecretVault();
         services.AddHttpClient<Diten.Platform.Application.Contracts.RecordCodes.ILegalEntityShortCodeReader, MdmLegalEntityShortCodeReader>(

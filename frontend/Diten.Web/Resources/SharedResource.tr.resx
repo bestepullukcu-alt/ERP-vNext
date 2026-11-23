@@ -720,6 +720,9 @@
   <data name="Nav.Module.BRANDPRODUCTMASTER" xml:space="preserve">
     <value>Marka ve Ürün Ana Verisi</value>
   </data>
+  <data name="Nav.Module.BANKMASTERBANKACCOUNTREGISTRY" xml:space="preserve">
+    <value>Banka Ana Verisi ve Banka Hesabı Sicili</value>
+  </data>
   <data name="Nav.Module.PRODUCTITEMSKUMASTER" xml:space="preserve">
     <value>Ürün / Kalem / SKU Ana Verisi</value>
   </data>
@@ -1335,8 +1338,14 @@
   <data name="Perm.Entity.WAVES" xml:space="preserve">
     <value>Dalgalar</value>
   </data>
+  <data name="Perm.Entity.WAVESEXCEPTIONS" xml:space="preserve">
+    <value>Dalga İstisnaları</value>
+  </data>
   <data name="Perm.Entity.WAVESSETTINGS" xml:space="preserve">
     <value>Dalga Ayarları</value>
+  </data>
+  <data name="Perm.Entity.BANKS" xml:space="preserve">
+    <value>Bankalar</value>
   </data>
   <data name="Nav.Module.WAVEPLANNING" xml:space="preserve">
     <value>Dalga Planlama</value>
@@ -1394,5 +1403,17 @@
   </data>
   <data name="Perm.Entity.SUPPLIERBINDINGS" xml:space="preserve">
     <value>Tedarikçi Kullanıcı Bağları</value>
+  </data>
+  <data name="Nav.Page.WAVES" xml:space="preserve">
+    <value>Dalga Panosu</value>
+  </data>
+  <data name="Nav.Page.WAVEDETAIL" xml:space="preserve">
+    <value>Dalga Ayrıntısı</value>
+  </data>
+  <data name="Nav.Page.WAVEPLANNER" xml:space="preserve">
+    <value>Dalga Planlayıcı</value>
+  </data>
+  <data name="Nav.Page.WAVEEXCEPTIONS" xml:space="preserve">
+    <value>Dalga İstisnaları</value>
   </data>
 </root>

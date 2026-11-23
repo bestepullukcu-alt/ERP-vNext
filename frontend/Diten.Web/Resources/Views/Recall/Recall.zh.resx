@@ -177,6 +177,7 @@
   <data name="Recall.CaseTab.Returns" xml:space="preserve"><value>退回</value></data>
   <data name="Recall.CaseTab.Effectiveness" xml:space="preserve"><value>有效性检查</value></data>
   <data name="Recall.CaseTab.Timeline" xml:space="preserve"><value>时间线</value></data>
+  <data name="Recall.CaseTab.Label" xml:space="preserve"><value>案件分区</value></data>
   <data name="Recall.Scope.Summary" xml:space="preserve"><value>{0} 项 · 排除 {1} 项 · 修订 {2}</value></data>
   <data name="Recall.Scope.Submit" xml:space="preserve"><value>提交范围审批</value></data>
   <data name="Recall.Scope.Return" xml:space="preserve"><value>退回草稿</value></data>

@@ -8,9 +8,12 @@ using MediatR;
 
 namespace Diten.InventoryService.Application.Features.PickTasks.Queries;
 
-/// <summary>WMS draft §11 <c>listPickTasks</c> — the raw query values (+ <c>outboundId</c>); the handler parses them.</summary>
+/// <summary>
+/// WMS draft §11 <c>listPickTasks</c> — the raw query values (+ <c>outboundId</c>); the handler parses them. WMS-BUNDLE 1.2.0 (MOD-0180 X-7):
+/// <c>waveId</c> — only that wave's tasks; <c>orderBy=waveSequence</c> — the wave's pick route, only together with <c>waveId</c>.
+/// </summary>
 public sealed record GetPickTaskListQuery(IReadOnlyList<string> Statuses, string? WarehouseId, string? OutboundId, string? AssigneeUserId, string? Search, string? OrderBy,
-    string? Page, string? PageSize) : IRequest<Response<WarehouseTaskPageDto>>;
+    string? Page, string? PageSize, string? WaveId = null) : IRequest<Response<WarehouseTaskPageDto>>;
 
 public sealed record GetPickTaskByIdQuery(Guid TaskId) : IRequest<Response<WarehouseTaskDto>>;
 
@@ -65,11 +68,21 @@ public sealed class PickTaskQueryHandlers :
             assignee = id;
         }
 
-        if (request.OrderBy is not (null or "createdAt" or "-createdAt")) return WarehouseSupport.Invalid<WarehouseTaskPageDto>("orderBy must be createdAt or -createdAt.");
+        Guid? wave = null;
+        if (request.WaveId is not null)
+        {
+            if (!WarehouseSupport.TryParseId(request.WaveId, out var id)) return WarehouseSupport.Invalid<WarehouseTaskPageDto>("waveId must be a UUID.");
+            wave = id;
+        }
+
+        if (request.OrderBy is not (null or "createdAt" or "-createdAt" or "waveSequence"))
+            return WarehouseSupport.Invalid<WarehouseTaskPageDto>("orderBy must be createdAt, -createdAt or waveSequence.");
+        // X-7 (CT decision S1): the wave's pick route is an order WITHIN one wave — without waveId it has no meaning
+        if (request.OrderBy == "waveSequence" && wave is null) return WarehouseSupport.Invalid<WarehouseTaskPageDto>("orderBy=waveSequence needs waveId.");
         if (WarehousePaging.Parse(request.Page, request.PageSize) is not { } paging) return WarehouseSupport.Invalid<WarehouseTaskPageDto>("page must be ≥ 1 and pageSize 1-200.");
 
         var page = await _tasks.ListAsync(new WarehouseTaskQuery(statuses, warehouse, assignee, null, WarehouseSupport.Trimmed(request.Search), request.OrderBy == "createdAt",
-            paging.Page, paging.PageSize, WarehouseTaskKind.Pick, outbound), ct);
+            paging.Page, paging.PageSize, WarehouseTaskKind.Pick, outbound, wave, request.OrderBy == "waveSequence"), ct);
         var statusOf = await StatusesAsync(page.Items.Select(t => t.OutboundId).OfType<Guid>().Distinct().ToList(), ct);
         return Response<WarehouseTaskPageDto>.Success(new WarehouseTaskPageDto(page.Items.Select(t => WithOutbound(_reads.Dto(t), statusOf)).ToList(), page.Total,
             paging.Page, paging.PageSize));

@@ -263,7 +263,7 @@
   <data name="Customer.PickerPlaceholder" xml:space="preserve"><value>Ad ya da kodla arayın (en az 2 karakter)</value></data>
   <data name="Customer.PickerHint" xml:space="preserve"><value>İsteğe bağlı. Seçmezseniz alıcıyı aşağıya elle yazın.</value></data>
   <data name="Customer.SearchFailed" xml:space="preserve"><value>CRM araması yapılamadı — alıcıyı elle girin.</value></data>
-  <data name="Customer.Unlink" xml:space="preserve"><value>Bağlantıyı kaldır</value></data>
+  <data name="Customer.Unlink" xml:space="preserve"><value>Bağlantıyı Kaldır</value></data>
   <data name="Customer.SaveUnlinked" xml:space="preserve"><value>Bağlantıyı Kaldırıp Elle Kaydet</value></data>
   <data name="Customer.Badge" xml:space="preserve"><value>CRM müşterisi</value></data>
   <data name="Customer.SavedValueSuffix" xml:space="preserve"><value>(kayıtlı değer)</value></data>
@@ -277,7 +277,7 @@
   <data name="Customer.NotFound" xml:space="preserve"><value>CRM kaydı bulunamadı — alıcıyı elle girin.</value></data>
   <data name="Customer.AddressFailed" xml:space="preserve"><value>CRM adresi okunamadı — adresi elle girin.</value></data>
   <data name="Customer.NameUnreadable" xml:space="preserve"><value>Ad okunamadı</value></data>
-  <data name="Customer.Refetch" xml:space="preserve"><value>CRM'den yeniden al</value></data>
+  <data name="Customer.Refetch" xml:space="preserve"><value>CRM'den Yeniden Al</value></data>
   <data name="Customer.AddressChangeConfirm" xml:space="preserve"><value>Seçtiğiniz adres, düzenlediğiniz alanların yerine yazılacak. Devam edilsin mi?</value></data>
   <data name="Customer.AddressChangeApply" xml:space="preserve"><value>Adresi Değiştir</value></data>
   <data name="Customer.NotActiveWarning" xml:space="preserve"><value>Bu CRM müşterisi artık aktif değil ({0}). Sevkiyat kaydedildi ve sürüyor.</value></data>

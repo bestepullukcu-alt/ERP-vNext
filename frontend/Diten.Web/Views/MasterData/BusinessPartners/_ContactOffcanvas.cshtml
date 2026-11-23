@@ -1,0 +1,72 @@
+@inject Microsoft.AspNetCore.Mvc.Localization.IHtmlLocalizer<Diten.Web.Views.MasterData.BusinessPartners.BusinessPartnersIndex> Localizer
+@using Diten.Web.Models.MasterData
+@*
+    MOD-0049-FU01 FIX-03 (Beste 2026-11-23) — one contact of the Create / Edit form, added or edited in the side panel: the Golden
+    Reference Slim _CreateEditOffcanvas pattern (offcanvas-end, header / body / backbone-offcanvas-actions, each field a .diten-field
+    with its icon) inside the Compact form. Saving here changes only the form's in-memory contact list (form.js); nothing is written
+    to the server until the partner itself is saved, so the request body is unchanged. Rendered AFTER #businessPartnerForm: its
+    fields carry no name and are never part of the partner's form.
+*@
+<div class="offcanvas offcanvas-end" tabindex="-1" id="offcanvasBusinessPartnerContact" aria-labelledby="offcanvasBusinessPartnerContactLabel">
+    <div class="offcanvas-header p-4">
+        <h5 id="offcanvasBusinessPartnerContactLabel" class="offcanvas-title"
+            data-title-add="@Localizer["AddContact"].Value" data-title-edit="@Localizer["EditContact"].Value">@Localizer["AddContact"]</h5>
+        <button type="button" class="btn-close text-reset" data-bs-dismiss="offcanvas" aria-label="@Localizer["Cancel"].Value"></button>
+    </div>
+
+    <div class="offcanvas-body border-top p-4">
+        <div id="businessPartnerContactAlert" class="alert alert-danger d-none" role="alert"></div>
+        <p class="text-muted small mb-4">@Localizer["ContactPanelNote"]</p>
+
+        <form id="formBusinessPartnerContact" class="pt-0" novalidate data-no-tracker>
+            <div class="row g-4">
+                <div class="col-12">
+                    <label for="bpContactType" class="form-label fw-medium">@Localizer["ContactType"] <span class="text-danger">*</span></label>
+                    <div class="diten-field">
+                        <i class="bx bx-category diten-field-icon" aria-hidden="true"></i>
+                        <select id="bpContactType" class="form-select" required>
+                            @foreach (var type in BusinessPartnerVocabulary.ContactTypes)
+                            {
+                                <option value="@type">@Localizer[$"ContactType_{type}"]</option>
+                            }
+                        </select>
+                    </div>
+                </div>
+
+                <div class="col-12">
+                    <label for="bpContactName" class="form-label fw-medium">@Localizer["ContactName"] <span class="text-danger">*</span></label>
+                    <div class="diten-field">
+                        <i class="bx bx-user diten-field-icon" aria-hidden="true"></i>
+                        <input type="text" id="bpContactName" class="form-control" minlength="2" maxlength="120" required autocomplete="off" />
+                    </div>
+                </div>
+
+                <div class="col-12">
+                    <label for="bpContactEmail" class="form-label fw-medium">@Localizer["ContactEmail"]</label>
+                    <div class="diten-field">
+                        <i class="bx bx-envelope diten-field-icon" aria-hidden="true"></i>
+                        <input type="email" id="bpContactEmail" class="form-control" maxlength="256" autocomplete="off" dir="ltr" />
+                    </div>
+                </div>
+
+                <div class="col-12">
+                    <label for="bpContactPhone" class="form-label fw-medium">@Localizer["ContactPhone"]</label>
+                    <div class="diten-field">
+                        <i class="bx bx-phone diten-field-icon" aria-hidden="true"></i>
+                        <input type="tel" id="bpContactPhone" class="form-control" maxlength="32" autocomplete="off" dir="ltr" />
+                    </div>
+                    <div class="form-text">@Localizer["ContactRule"]</div>
+                </div>
+            </div>
+        </form>
+    </div>
+
+    <div class="offcanvas-footer backbone-offcanvas-actions border-top p-4 d-flex justify-content-between gap-2">
+        <button type="button" class="btn btn-label-secondary" data-bs-dismiss="offcanvas">
+            @Localizer["Cancel"]
+        </button>
+        <button data-dt-primary="enter" type="button" id="btnSaveContact" class="btn btn-primary">
+            @Localizer["Save"]
+        </button>
+    </div>
+</div>
