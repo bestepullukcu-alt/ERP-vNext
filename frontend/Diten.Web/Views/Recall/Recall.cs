@@ -180,6 +180,7 @@ public sealed class Recall
         "Recall.CaseTab.Returns",
         "Recall.CaseTab.Effectiveness",
         "Recall.CaseTab.Timeline",
+        "Recall.CaseTab.Label",
         "Recall.Scope.Summary",
         "Recall.Scope.Submit",
         "Recall.Scope.Return",

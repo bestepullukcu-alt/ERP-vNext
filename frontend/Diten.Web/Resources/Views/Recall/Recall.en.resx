@@ -177,6 +177,7 @@
   <data name="Recall.CaseTab.Returns" xml:space="preserve"><value>Returns</value></data>
   <data name="Recall.CaseTab.Effectiveness" xml:space="preserve"><value>Effectiveness check</value></data>
   <data name="Recall.CaseTab.Timeline" xml:space="preserve"><value>Timeline</value></data>
+  <data name="Recall.CaseTab.Label" xml:space="preserve"><value>Case sections</value></data>
   <data name="Recall.Scope.Summary" xml:space="preserve"><value>{0} items · {1} excluded · revision {2}</value></data>
   <data name="Recall.Scope.Submit" xml:space="preserve"><value>Submit for scope approval</value></data>
   <data name="Recall.Scope.Return" xml:space="preserve"><value>Return to draft</value></data>

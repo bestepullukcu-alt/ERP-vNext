@@ -328,7 +328,9 @@ const BusinessPartnersList = (function () {
             const unique = fields.filter((name, index) => fields.indexOf(name) === index);
             if (unique.length) changes.push(`<span class="wcn-audit-line d-block" data-bp-history-change>${escapeHtml(unique.join(', '))}</span>`);
         }
-        const name = actorName(entry?.actor);
+        // WEB-ACTOR-NAME-01 (Beste 2026-11-23): the name the Web's history door read for the actor's id (actorName), else the
+        // actor when it is already a name; an id that could not be named stays the unknown person
+        const name = actorName(entry?.actorName) || actorName(entry?.actor);
         const avatar = name
             ? `<span class="diten-opt-avatar wcn-audit-avatar" aria-hidden="true">${escapeHtml(initials(name))}</span>`
             : '<span class="diten-opt-avatar diten-opt-avatar--glyph wcn-audit-avatar" aria-hidden="true"><i class="bx bx-user"></i></span>';
