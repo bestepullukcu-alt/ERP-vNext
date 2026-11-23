@@ -864,9 +864,10 @@ public sealed class BusinessPartnersViewTests(WebApplicationFactory<Program> fac
         Assert.Equal(4, Regex.Matches(panelHtml, "class=\"diten-field\"").Count);
         Assert.DoesNotMatch(@"<(?:input|select|textarea)\b[^>]*\bname=", panelHtml);
 
-        // The script: the shared factory in client mode, the panel, and the same contact shape in the request.
+        // The script: the shared list component in client mode, the panel, and the same contact shape in the request.
         var script = ScriptText("form.js");
-        Assert.Contains("window.DitenDataTable.createCrudTable({", script, StringComparison.Ordinal);
+        Assert.Contains("await window.DitenDataTable.createList({", script, StringComparison.Ordinal);
+        Assert.DoesNotContain("createCrudTable(", script, StringComparison.Ordinal); // ui-compliance CI-4
         Assert.Contains("dataMode: 'client'", script, StringComparison.Ordinal);
         Assert.Contains("window.bootstrap.Offcanvas.getOrCreateInstance(contactPanel())", script, StringComparison.Ordinal);
         Assert.Contains("contacts: contacts.map(readContact)", script, StringComparison.Ordinal);

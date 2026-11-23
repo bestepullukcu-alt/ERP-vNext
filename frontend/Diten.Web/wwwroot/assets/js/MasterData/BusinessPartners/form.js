@@ -94,7 +94,7 @@ const BusinessPartnerForm = (function () {
 
     // ── contacts — 0..10, a standard DataTable (client mode) fed from the form's own list; added / edited in the side panel ──
     // MOD-0049-FU01 FIX-03 (Beste 2026-11-23): the table is the shared list shell (_ListShell, DataTable v2, data mode "client")
-    // driven by the shared factory (DitenDataTable.createCrudTable); a contact is added / edited in #offcanvasBusinessPartnerContact
+    // driven by the shared list component (DitenDataTable.createList); a contact is added / edited in #offcanvasBusinessPartnerContact
     // (the Golden Reference Slim panel). The list lives here until the partner is saved: the request body is unchanged.
     const contactsTable = () => byId('dt-businesspartner-contacts');
     const contactPanel = () => byId('offcanvasBusinessPartnerContact');
@@ -204,19 +204,33 @@ const BusinessPartnerForm = (function () {
         redrawContacts();
     };
 
-    const initContacts = (stored) => {
+    const initContacts = async (stored) => {
         contacts = (Array.isArray(stored) ? stored : []).slice(0, maxContacts()).map(toContact);
         const table = contactsTable();
-        if (!table || !window.DitenDataTable?.createCrudTable) return;
-        contactsDt = window.DitenDataTable.createCrudTable({
+        if (!table || !window.DitenDataTable?.createList) return;
+        byId('btnSaveContact')?.addEventListener('click', saveContactPanel);
+        byId('formBusinessPartnerContact')?.addEventListener('submit', (event) => { event.preventDefault(); saveContactPanel(); });
+        // The table sits inside the partner's form: Enter in its search box must not save the partner.
+        table.closest('.card')?.addEventListener('keydown', (event) => {
+            if (event.key === 'Enter' && event.target?.matches?.('input')) event.preventDefault();
+        });
+
+        const list = await window.DitenDataTable.createList({
             tableEl: table,
             dataMode: 'client',
             // The source is the form's own list (client mode): DataTables asks this function, never a URL.
             ajax: (request, callback) => callback({ data: contacts.slice() }),
             actions: { onRowAction: { editContact: ({ id }) => openContactPanel(id), removeContact } },
+            // The columns a reader may hide / order; there is no Save View button here (the toolbar is only "Add Contact").
+            savedView: {
+                moduleKey: 'MasterData',
+                pageKey: 'BusinessPartnerContacts',
+                saveViewColumnIndexes: [1, 2, 3, 4],
+                defaultVisibleColumnIndexes: [1, 2, 3, 4],
+                baseOrder: [[2, 'asc']]
+            },
             config: {
-                stateSave: false,
-                order: [],
+                order: [[2, 'asc']],
                 pageLength: 10,
                 language: { emptyTable: L().NoContacts },
                 buttons: [{
@@ -243,13 +257,8 @@ const BusinessPartnerForm = (function () {
                 initComplete: () => refreshContactsState()
             }
         });
-
-        // The table sits inside the partner's form: Enter in its search box must not save the partner.
-        table.closest('.card')?.addEventListener('keydown', (event) => {
-            if (event.key === 'Enter' && event.target?.matches?.('input')) event.preventDefault();
-        });
-        byId('btnSaveContact')?.addEventListener('click', saveContactPanel);
-        byId('formBusinessPartnerContact')?.addEventListener('submit', (event) => { event.preventDefault(); saveContactPanel(); });
+        contactsDt = list?.dt || null;
+        refreshContactsState();
     };
 
     // ── the request ──────────────────────────────────────────────────────────────────────────────────────────────

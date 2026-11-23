@@ -114,9 +114,9 @@ describe("FIX-03: the form's contacts are a standard DataTable with a side panel
     window.bootstrap = { Offcanvas: { getOrCreateInstance: () => ({ show: () => { shown += 1; }, hide: () => { hidden += 1; } }) } };
     window.DitenDataTable = {
       renderActions: (actions) => actions.map((a) => `<a data-row-action="${a.key}" data-id="${a.attrs["data-id"]}"></a>`).join(""),
-      createCrudTable: (options) => {
+      createList: async (options) => {
         table = options;
-        return { ajax: { reload: () => {} }, button: () => ({ enable: () => {} }) };
+        return { dt: { ajax: { reload: () => {} }, button: () => ({ enable: () => {} }) } };
       }
     };
     // The shipped form.js, run in this page (indirect eval = global scope), without its DOMContentLoaded hook.
@@ -132,7 +132,7 @@ describe("FIX-03: the form's contacts are a standard DataTable with a side panel
     return data;
   };
 
-  test("the table is the shared factory in client mode, fed from the form's list", () => {
+  test("the table is the shared list component (createList) in client mode, fed from the form's list", () => {
     setup([{ contactId: "c1", type: "Operations", name: "Ops Desk", email: "ops@aspen.example", phone: null }]);
     expect(table.tableEl.id).toBe("dt-businesspartner-contacts");
     expect(table.dataMode).toBe("client");
