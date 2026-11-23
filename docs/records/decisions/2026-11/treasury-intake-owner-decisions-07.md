@@ -65,3 +65,16 @@ Kaynak: Beste (Platform sahibi, Treasury CT işi bizde — r10), 2026-11-23: "WP
 4. **D150/4 — sınır:** üyeler, kod alanı üyeleri, AC aralıkları, kapsam dışılar ve paket metinleri değişmedi; ürün kodu yok. Bu DCP sürümü
    için yeni bağımsız inceleme (CT-APR-02) ve onay satırı (CT-APR-01, onaylayan `bestepullukcu-alt`) gerekir; o satır main'e girene kadar
    `293fdab5…` sürümü (D145) geçerlidir ve MOD-0217 kodu yine yalnız o sürümün koşullarıyla yazılabilir.
+
+## D151 — K4: dört finans paketinin düşük bulguları bir sonraki gerçek revizyona (2026-11-23)
+
+Kaynak: Beste, 2026-11-23 (CT önerisi kabul: "tamam uygun"). Bu kayıt onay satırı değildir.
+
+1. **D151/1 — bulgular:** 2026-11-06 bağımsız incelemelerinin F-1 / F-2 düşük bulguları (paket başına 2, toplam 8):
+   `docs/records/reviews/MOD-0126/2026-11-06-4fc00697.md`, `MOD-0119/2026-11-06-c6e72989.md`, `MOD-0120/2026-11-06-bbdc0ae1.md`,
+   `MOD-0124/2026-11-06-c9935483.md` — F-1 SEC-002 maddesinde D132/1 döneminden kalan XMC-001 / aday modu ifadeleri (aynı maddedeki D139
+   kapanışı onları geçersiz kılıyor), F-2 D139 revizyon notu (5 Kasım) ile karar kaydı (6 Kasım) tarih farkı.
+2. **D151/2 — karar:** bulgular şimdi işlenmez; şimdi işlemek dört paketin sürüme bağlı onay satırlarını (`4fc00697…`, `c6e72989…`,
+   `bbdc0ae1…`, `c9935483…`) yalnız metin düzeltmesi için geçersiz kılar. Her paketin bir sonraki gerçek revizyonunda kapatılır; inceleme
+   dosyalarındaki 2026-11-20 son tarihi bu kararla "paketin bir sonraki revizyonu" olur. Davranış, AC ve kapsam etkisi yok (incelemelerin
+   kendi değerlendirmesi).

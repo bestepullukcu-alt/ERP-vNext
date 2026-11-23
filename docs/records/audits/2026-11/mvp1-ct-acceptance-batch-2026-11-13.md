@@ -608,3 +608,11 @@ tabanıyla karşılaştırıldı.
   MDM Api 1294 / 0, Diten.Web.Tests 4920 / 1 (yeni 0), architecture 231 / 0, Platform Application 9619 / 19 (yeni 0). Sabotaj: taşıma hatası yeniden
   denemesi kaldırıldı → 1 kırmızı (`RecordCodeAllocatorClientTests.IntMainSync01_A_transport_failure_is_retried_once_with_the_same_idempotency_key_and_never_more`);
   geri alındı, ağaç temiz.
+
+### Sahip kararları — MOD-0177 FIX-UI-01 / WEB-ACTOR-NAME-01 / INT-MAIN-SYNC-01 açıkları (Beste 2026-11-23)
+
+- Recall vaka sekmesi tablolarına dışa aktarma **eklenmez** (sekme tabloları salt görüntüleme; vakalar listesindeki dışa aktarma aynen).
+- Boş tablo metni ortak `dt-defaults` metni olarak **kalır**.
+- İş Ortakları menü `SortOrder` 336 → **337** onaylandı (main'de Banka 336).
+- Aktör adları: kullanıcı görme iznine (`auth.users.lookup`) sahip herkes görür — bugünkü davranış aynen kalır; izni olmayana
+  "Bilinmeyen kullanıcı". Değişiklik yok.
