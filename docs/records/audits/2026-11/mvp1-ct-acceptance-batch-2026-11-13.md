@@ -590,3 +590,21 @@ tabanıyla karşılaştırıldı.
   (`ACTORNAME_the_history_door_names_each_distinct_actor_id_once_with_the_callers_token`); fr resx'ten `Recall.CaseTab.Label` silindi → 2 kırmızı
   (`RecallCaseFixUi01WebTests.The_tab_strip_name_is_in_the_seven_tenant_languages`, `RecallWebTests.Seven_languages_carry_exactly_the_Recall_keys_with_real_text`);
   geri alındı, ağaç temiz. Geliştirici: UIC seçici 176 PASS, tarayıcı (geçici 5102) tr / en, 375 px.
+
+### INT-MAIN-SYNC-01 (origin/main `58eb6fa90` → MVP-1 hattı, merge `938785198`, Beste 2026-11-23) · VERIFIED (2026-11-23)
+
+- `--no-ff` birleştirme (ebeveynler `96fd55f6d` + `58eb6fa90`); 16 çakışma çözüldü (MDM kayıt kodu portu 4 dosya, Platform katalog testi, approvals.tsv,
+  reviews.tsv, CT-DECISIONS.md, 7 PageHelpResource, treasury-intake-owner-decisions-07.md). `gateway_tour_probe.py` çakışmadı (main sürümü eklendi;
+  CT zincirindeki düzeltilmiş sürüm CT zinciri hatta birleşince gelir).
+- Sahip kararları: **1 = C** — MDM `PlatformRecordCodeAllocatorClient` main imzası (`RecordCodeAllocationResult`), yalnız taşıma hatası (zaman aşımı /
+  `HttpRequestException` / `IOException`) aynı gövde ve idempotency anahtarıyla 1 kez yeniden denenir (en çok 2 istek, 200 ms), HTTP cevapları (429 / 503
+  dahil) yeniden denenmez; tek kayıt `AddInfrastructure`, `PlatformRegistration:BaseUrl` geri düşüşü `PostConfigure`. İş Ortakları davranışı aynen
+  (yalnız `RECORD_CODE_PERMISSION_MISSING` → 403, diğerleri 503). **2 = (a)** — hattın D148'i **D149** (main D148 = AGR aynen, numara notu bölümde).
+- Plan dışı (Beste onayına sunuldu): İş Ortakları manifest `SortOrder` 336 → **337** (main Banka 336 kullanıyor; hattın koruma testi).
+- Defterler önce main, sonra hat; `pack_approval.py history --ref HEAD --base 58eb6fa90` "yalnız ekleme — bozulma yok". PageHelpResource 7 dilde 899 anahtar.
+- Geliştirici (10 suite, taban = hat ucu ve origin/main): yeni kırmızı 0 (MDM Api `LskuFix3HttpTests.Fix4_Item01_Fifty_racing…` yük altında bir kez,
+  tek başına 3 / 3 yeşil).
+- CT (ayrık LF worktree, `938785198`; kırmızılar geliştiricinin hat + main taban birleşimiyle karşılaştırıldı): MDM Application 3172 / 73 kırmızı (yeni 0),
+  MDM Api 1294 / 0, Diten.Web.Tests 4920 / 1 (yeni 0), architecture 231 / 0, Platform Application 9619 / 19 (yeni 0). Sabotaj: taşıma hatası yeniden
+  denemesi kaldırıldı → 1 kırmızı (`RecordCodeAllocatorClientTests.IntMainSync01_A_transport_failure_is_retried_once_with_the_same_idempotency_key_and_never_more`);
+  geri alındı, ağaç temiz.
