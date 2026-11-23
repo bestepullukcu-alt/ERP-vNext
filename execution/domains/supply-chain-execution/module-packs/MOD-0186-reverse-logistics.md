@@ -8,8 +8,8 @@ golden_reference: slim
 entity_base: EntityBase
 status: ready-for-dev
 approval_status: pending
-revision: "r11 (2026-11-20) — §36 (new): the return's correlation root is the service's (option C of MOD-0183 r11 applied to Returns; owner decision Beste 2026-11-20). The root is the X-Correlation-Id the service received on createReturn (behind the Gateway: the Gateway's own, gateway/Diten.ApiGateway/Observability/EdgeCorrelation.cs:16-17); transitionReturn, the §34 receipt and idempotent replay do not compare the request's correlation with any root; 409 CORRELATION_ROOT_MISMATCH leaves the Returns operations; the Web adapter sends a UUID of its own and no longer needs the root. Cause (CT independent review 2026-11-20, inference): ReturnRepository.cs:31, :71, :109 and ReturnReceiptCoordinator.cs:50 answer 409 behind the Gateway on every create, transition, receipt and replay, and the tests did not see it because the ReturnsClaimsHttpHost.cs:41-45 stub echoes the request's correlation as the shipment root. New rules RR-1…RR-9, new AC RC-1…RC-9 with sabotages S-RC-1…S-RC-7, new slice DL-6, SHIPMENT-BUNDLE / Returns annex new version required (kind: CT decision). Changed outside §36: §7, §8, §16 (correlation item), §23 (Headers, Correlation, same-key rows, error-correlation sentence), §25 (pointer), §32.3, §32.4 (adapter rows, adapter headers, Q279 note), §32.8 (CORRELATION_ROOT_MISMATCH row, support reference), §32.10 (Gateway passthrough), §32.11 (RU-VS1), §34.1 (X-Correlation-Id row), §35.7 (Approved row), slice table. r10 (1d005bcd) approved (CT-APR-01 row, 2026-11-04, only DL-3, DL-4); that approval does not cover r11. Identity preflight re-run 2026-11-20: OK."
-status_note: "Owner-promoted isolated pack 1c80cca7… (PHASE15-CLOSE-01, 2026-09-21) bound to CT-accepted bounded work package MVP6-MOD0186-WP-ACCEPTANCE-01, accepted on published SHIPMENT-BUNDLE 3.0.0 and re-pinned to 3.1.0 / wire v1 (§31, Q380). Common-checkout integration, gateway, live producer uptake, UI, E5/G5 and rollout remain open. r10 (slice B DL-3, DL-4; customer shown from customerRef, SHIPMENT-BUNDLE 3.5.0, per the MVP-1 CT answer of 2026-11-03 accepted by Natig K1): approved (CT-APR-01 row 1d005bcd, 2026-11-04; only DL-3, DL-4). DL-5 (K2) is not yet in force. r11 (§36: correlation root behind the Gateway, option C, Beste 2026-11-20; slice DL-6): ready-for-dev / approval_status pending — needs a new independent review (CT-APR-02) and a CT-APR-01 row before code; DL-6 also waits for the SHIPMENT-BUNDLE / Returns annex version of §36.2."
+revision: "r12 (2026-11-23) — fixes from the independent review docs/records/reviews/MOD-0186/2026-11-23-a4e80d68.md (KOŞULLU) of r11, §36.9: slice table DL-3, DL-4, DL-5 name full headings so the approval gate reads DL-1…DL-6 (F-1); decision record linked (F-3); RR-8 / RC-7 one wording, adapter answer log line binds the trace with the Gateway response X-Correlation-Id, new S-RC-7b (F-4); §8 and C-4: envelope correlationId is no link to the shipment, pre-DL-6 returns carry the shipment root (F-5); line citations, RR-9 comments, RC-3 'never 409 CORRELATION_ROOT_MISMATCH' (F-6); RC-9 bound to the CT's SHIPMENT-BUNDLE / returns-semantics proposal and patch (git apply --check, before DL-6), O-R11-1 open waiting for the CT (F-2). No rule changes meaning. r11 (2026-11-20) — §36 (new): the return's correlation root is the service's (option C of MOD-0183 r11 applied to Returns; owner decision Beste 2026-11-20). The root is the X-Correlation-Id the service received on createReturn (behind the Gateway: the Gateway's own, gateway/Diten.ApiGateway/Observability/EdgeCorrelation.cs:16-17); transitionReturn, the §34 receipt and idempotent replay do not compare the request's correlation with any root; 409 CORRELATION_ROOT_MISMATCH leaves the Returns operations; the Web adapter sends a UUID of its own and no longer needs the root. Cause (CT independent review 2026-11-20, inference): ReturnRepository.cs:31, :71, :109 and ReturnReceiptCoordinator.cs:50 answer 409 behind the Gateway on every create, transition, receipt and replay, and the tests did not see it because the ReturnsClaimsHttpHost.cs:41-45 stub echoes the request's correlation as the shipment root. New rules RR-1…RR-9, new AC RC-1…RC-9 with sabotages S-RC-1…S-RC-7, new slice DL-6, SHIPMENT-BUNDLE / Returns annex new version required (kind: CT decision). Changed outside §36: §7, §8, §16 (correlation item), §23 (Headers, Correlation, same-key rows, error-correlation sentence), §25 (pointer), §32.3, §32.4 (adapter rows, adapter headers, Q279 note), §32.8 (CORRELATION_ROOT_MISMATCH row, support reference), §32.10 (Gateway passthrough), §32.11 (RU-VS1), §34.1 (X-Correlation-Id row), §35.7 (Approved row), slice table. r10 (1d005bcd) approved (CT-APR-01 row, 2026-11-04, only DL-3, DL-4); that approval does not cover r11. Identity preflight re-run 2026-11-20: OK."
+status_note: "Owner-promoted isolated pack 1c80cca7… (PHASE15-CLOSE-01, 2026-09-21) bound to CT-accepted bounded work package MVP6-MOD0186-WP-ACCEPTANCE-01, accepted on published SHIPMENT-BUNDLE 3.0.0 and re-pinned to 3.1.0 / wire v1 (§31, Q380). Common-checkout integration, gateway, live producer uptake, UI, E5/G5 and rollout remain open. r10 (slice B DL-3, DL-4; customer shown from customerRef, SHIPMENT-BUNDLE 3.5.0, per the MVP-1 CT answer of 2026-11-03 accepted by Natig K1): approved (CT-APR-01 row 1d005bcd, 2026-11-04; only DL-3, DL-4). DL-5 (K2) is not yet in force. r11 (§36: correlation root behind the Gateway, option C, Beste 2026-11-20; slice DL-6): ready-for-dev / approval_status pending — needs a new independent review (CT-APR-02) and a CT-APR-01 row before code; DL-6 also waits for the SHIPMENT-BUNDLE / Returns annex version of §36.2. r12 (2026-11-23, fixes of review a4e80d68, §36.9): pending — needs a narrow re-review (CT-APR-02) and the CT-APR-01 row; that approval covers DL-6 only."
 owner: supply-chain-execution / control-tower
 branch: feature/mvp6-logistics
 started: 2026-09-15
@@ -77,13 +77,14 @@ Frozen contracts remain read-only. Future DEV requires explicit pack and shared-
 | INVENTORY v1 | Frozen consumed (1.5.0) | Read/reference, movement reconciliation and — §34 only — `postMovement` with `movementType: CUSTOMER_RETURN`, `toStockStatus: QUARANTINE` |
 | `SHIPMENT-BUNDLE` v1 | Frozen | Reverse API/lifecycle/mock authority |
 | Warehouse outbound | Frozen read-only upstream seam exists | No inbound return, receiving or automatic ingress implied; see §21 |
-| SHIPMENT-BUNDLE version after 3.5.1 + Returns annex version after `returns-semantics-v3.0.0.md` (r11, §36.2) | Not written; kind (additive/minor or major) is a CT decision | DL-6 does not merge before both are on the line; single writer MVP-6 CT; this pack touches no contract file |
+| SHIPMENT-BUNDLE version after 3.5.1 + Returns annex version after `returns-semantics-v3.0.0.md` (r11, §36.2) | Not written; kind (additive/minor or major) is a CT decision; proposal and patch are CT work, written before DL-6 development and checked with `git apply --check` (r12, RC-9) | DL-6 does not merge before both are on the line; single writer MVP-6 CT; this pack touches no contract file |
 
 ## 8. Runtime Constraints
 
 Prospective mutations are tenant/LE scoped and idempotent; each return keeps the correlation root it was created with on
 every event (r11, §36: the root is the X-Correlation-Id the service received on createReturn; a later command's or a
-replay's correlation is that request's trace and is not compared with the root). Receipt requests the §34 `CUSTOMER_RETURN` movements and records their references; it never writes INVENTORY persistence or
+replay's correlation is that request's trace and is not compared with the root). The `correlationId` of a return envelope carries no
+meaning of a link to the shipment; the link is `shipmentId` only; returns created before DL-6 carry the shipment's root (r12, §36.2 C-4). Receipt requests the §34 `CUSTOMER_RETURN` movements and records their references; it never writes INVENTORY persistence or
 holds a balance. Invalid/terminal lifecycle transitions produce no event or partial write. Draft
 status forbids runtime implementation.
 
@@ -1347,8 +1348,9 @@ outside this approval.
 
 > **Revision r11 — `ready-for-dev`, `approval_status: pending`.** Owner decision: Beste, 2026-11-20 — option C of MOD-0183 r11
 > (MOD-0183 pack section "Correlation root behind the Gateway (r11)", Natig 2026-11-15) applied to Returns. Needs a new independent
-> review (CT-APR-02) and a CT-APR-01 row before any code; that approval covers DL-6 only. The decision record is the CT's to write
-> (no path is assigned here). Code facts below are measured on `main` `2de950edc` (this pack's text there is the r10 text approved
+> review (CT-APR-02) and a CT-APR-01 row before any code; that approval covers DL-6 only. The decision record is
+> `docs/records/decisions/2026-11/mod-0186-correlation-c-path-owner-decision-01.md` (written with r11, commit `b1573204b`; r12, 36.9).
+> r12 (2026-11-23) applies the findings of the independent review `docs/records/reviews/MOD-0186/2026-11-23-a4e80d68.md`. Code facts below are measured on `main` `2de950edc` (this pack's text there is the r10 text approved
 > as `1d005bcd`) unless marked; the CT's finding that the old rule fails behind the Gateway is an inference from code, not a live measurement.
 
 **Cause.** Since WP-PLATFORM-AUDIT-INTX-01 FIX2/FIX3 the Gateway does not adopt a caller's `X-Correlation-Id`: it sets
@@ -1364,8 +1366,9 @@ equal a root (prefix `services/Diten.SupplyChainService/src/Diten.SupplyChainSer
 | `Persistence/Features/Returns/ReturnRepository.cs:109` | transition: the return's `CorrelationRoot` ≠ request → 409 |
 | `Application/Features/Returns/Receipt/ReturnReceiptCoordinator.cs:50` | §34 Received: the same → 409 (not in the CT review's list; found while writing r11) |
 
-The Web adapter sends the Shipment root as `X-Correlation-Id` on create and transition (`frontend/Diten.Web/Controllers/SupplyChainReturnsController.cs:17`,
-`:26`, `:30`; `ProxyReturnsMutationAsync`), and the Gateway replaces it, so behind the Gateway every create, transition, receipt and replay
+The Web adapter sends the Shipment root as `X-Correlation-Id` on create and transition (`frontend/Diten.Web/Controllers/SupplyChainReturnsController.cs:560-576`,
+`ProxyReturnsMutationAsync`: `ReturnRootResolution.From` at `:560`, `AddReturnsHeaders(request, scope, root.Root)` at `:573`; the file-head
+comment `:17`, `:26`, `:30` only describes it), and the Gateway replaces it, so behind the Gateway every create, transition, receipt and replay
 answers 409. The service tests do not see it: the HTTP host's Returns reader stub echoes the request's correlation back as the shipment root
 (`services/Diten.SupplyChainService/tests/Diten.SupplyChainService.Tests/Common/ReturnsClaimsHttpHost.cs:41-45`, `:108`), and no test turns
 red when the transition check `:109` is removed (CT review gap S3). Q279 (§32.4, 2026-10-03) measured the old rule without the Gateway.
@@ -1384,21 +1387,23 @@ and B (a body field) are not chosen, for the reasons recorded in MOD-0183 r11.
 | RR-5 | Replay: a receipt is found by (tenant, legal entity, operation, target-or-create, key). Same fingerprint → the original result with `idempotentReplay: true` and the **current** request's correlation in the header; the correlation is not compared (`ReturnRepository.cs:31` removed; this also covers `FindTransitionReplayAsync`, `:226-230`). Different fingerprint → 409 `IDEMPOTENCY_KEY_REUSED` as today. Same rule as MOD-0183 R11-5. |
 | RR-6 | No caller value decides a root or gates a write: `X-Client-Correlation-Id` is not read by the service. The 400 `INVALID_REQUEST` for a missing or non-UUID `X-Correlation-Id` (`ReturnContextMiddleware.cs:66`) is unchanged; its generated trace (`:53`) is never a root. |
 | RR-7 | 409 `CORRELATION_ROOT_MISMATCH` leaves `createReturn` and `transitionReturn`: no Returns path returns it. The constant `ContractErrorCodes.CorrelationRootMismatch` stays, because Loads still uses the code (`Persistence/Features/Loads/LoadRepository.cs:17`, `:45`). |
-| RR-8 | Web adapter: `X-Correlation-Id` on every Returns call is a UUID of the adapter's own for that call (`scope.Trace`: the browser's valid trace, otherwise one the adapter mints — as for GET today). It no longer reads `lifecycleCorrelationId`; `ReturnRootResolution` and its adapter-originated 503 / 502 root mapping leave `ProxyReturnsMutationAsync`; the log line binds the trace only. The shipment pre-read stays for its 404 mapping (open item O-R11-3). The browser never had the root and still does not. |
-| RR-9 | UI code set: `CORRELATION_ROOT_MISMATCH` leaves the adapter's published-code list (`SupplyChainReturnsController.cs:55`), the page map and branches (`wwwroot/assets/js/SupplyChain/Returns/index.js:84`, `:924`, `:1226`), the `ErrCorrelationRootMismatch` key of the 7 `ReturnsIndex` languages, `_IndexL10n.cshtml:130`, `index.l10n.js:157` and the Web tests that list it, in DL-6, together with the contract version of 36.2. If the CT keeps the code in the Returns operations (open item O-R11-1), the UI set stays unchanged. Loads UI is not touched. |
+| RR-8 | Web adapter: `X-Correlation-Id` on every Returns call is the adapter's trace for that call (`scope.Trace`: the browser's valid trace, otherwise a UUID the adapter mints — as for GET today). It no longer reads `lifecycleCorrelationId`; `ReturnRootResolution` and its adapter-originated 503 / 502 root mapping leave `ProxyReturnsMutationAsync`. The adapter's answer log line writes the adapter's trace together with the `X-Correlation-Id` of the Gateway's response (the correlation the service received; on create, the return's root), read before the adapter replaces the response header with its trace (`SupplyChainReturnsController.cs:581`, `:585`), so the support reference the user sees reaches the service log and the return's root without the Gateway request log (r12, F-4 of review a4e80d68). The shipment pre-read stays for its 404 mapping (open item O-R11-3). The browser never had the root and still does not. |
+| RR-9 | UI code set: `CORRELATION_ROOT_MISMATCH` leaves the adapter's published-code list (`SupplyChainReturnsController.cs:55`) and the transition adapter's comment (`:348`), the page map, comment and branches (`wwwroot/assets/js/SupplyChain/Returns/index.js:84`, `:876`, `:924`, `:1226`), the `ErrCorrelationRootMismatch` key of the 7 `ReturnsIndex` languages, `_IndexL10n.cshtml:130`, `index.l10n.js:157` and the Web tests that list it, in DL-6, together with the contract version of 36.2. If the CT keeps the code in the Returns operations (open item O-R11-1), the UI set stays unchanged. Loads UI is not touched. |
 
 ### 36.2 Contract versions needed
 
 No contract file is touched here. Single writer MVP-6 CT. Base: SHIPMENT-BUNDLE 3.5.1 (MOD-0183 r11 DL-8; on the MVP-1 line, `main` still has 3.5.0), whose text left
 Loads, Returns and Claims untouched. **The kind of version — additive/minor or major — is the CT's decision**; r11 proposes none and does
-not write the patch. What changes:
+not write the patch. **r12 (F-2 of review a4e80d68):** the SHIPMENT-BUNDLE / `returns-semantics` proposal and its patch are CT work, written
+by the MVP-6 CT before DL-6 development starts and measured with `git apply --check` on the line DL-6 merges into; RC-9 measures DL-6
+against that patch, and the kind waits for the CT decision (O-R11-1). What changes:
 
 | # | Place | Change |
 |---|---|---|
 | C-1 | `createReturn`, `transitionReturn` descriptions | "inherited Shipment root" → RR-1…RR-5 (root = the correlation the service received on `createReturn`; later commands and replays not compared) |
 | C-2 | `components/parameters/CorrelationId` | its "event correlation equals request correlation" sentence holds for Returns only on `createReturn` (as 3.5.1 says for Shipments) |
 | C-3 | 409 of `createReturn` and of `transitionReturn` | the `CORRELATION_ROOT_MISMATCH` example leaves both (RR-7); the 409 status stays (`IDEMPOTENCY_KEY_REUSED`, `RETURN_SOURCE_CHANGED`, `RETURN_RECEIPT_IN_PROGRESS`). Removing a declared error is not additive; this is why the kind is a CT decision (O-R11-1) |
-| C-4 | Returns annex `returns-semantics-v3.0.0.md` | a new annex version replaces `:9` ("mismatch409"), `:24` ("committed receipt root then fingerprint → fresh reference/target/root"), `:30-31` (same-root replay; "Different root precedes changed payload409"), `:66-67` (root code `CORRELATION_ROOT_MISMATCH409`; "Same-root changed valid payload") and `:76` ("Persist inherited Shipment root, not local create root" → the root is the local create correlation, RR-1). The shipment-root annex `shipment-root-semantics-v3.0.0.md` names no Returns rule and is unchanged |
+| C-4 | Returns annex `returns-semantics-v3.0.0.md` | a new annex version replaces `:9` ("mismatch409"), `:24` ("committed receipt root then fingerprint → fresh reference/target/root"), `:30-31` (same-root replay; "Different root precedes changed payload409"), `:66-67` (root code `CORRELATION_ROOT_MISMATCH409`; "Same-root changed valid payload") and `:76` ("Persist inherited Shipment root, not local create root" → the root is the local create correlation, RR-1). The new annex version also says: the `correlationId` of a return envelope carries no meaning of a link to the shipment; the link is `shipmentId` only; returns created before DL-6 carry the shipment's root (r12, F-5 of review a4e80d68; no consumer may rely on the envelope correlation to find the shipment). The shipment-root annex `shipment-root-semantics-v3.0.0.md` names no Returns rule and is unchanged |
 
 `ContractErrorCodeParityTests` stays green (the code remains in Loads). **Dependency:** DL-6 does not merge before the new SHIPMENT-BUNDLE
 version and annex version are on the line it merges into; whether the CT applies them inside DL-6 under an exception (as MOD-0183 DL-8)
@@ -1428,13 +1433,13 @@ Each sabotage turns its row red on production code.
 |---|---|---|
 | RC-1 | Create over HTTP with correlation c1 while the shipment's root is s0 ≠ c1: 201; stored `CorrelationRoot` = c1; `ReturnRequested` envelope `correlationId` = c1 | S-RC-1: restoring `ReturnRepository.cs:71` (create answers 409) turns it red; S-RC-1b: storing `observation.Root` at `:100` turns it red |
 | RC-2 | Transitions Authorized, InTransit (and the Rejected and Cancelled paths) each with a new correlation c2, c3…: 200, not 409. Closes CT review gap S3 | S-RC-2: restoring `ReturnRepository.cs:109` turns it red |
-| RC-3 | Received through the §34 coordinator with a new correlation c4 reaches the §34 outcome (200, or its 422 / 503), never 409 | S-RC-3: restoring `ReturnReceiptCoordinator.cs:50` turns it red |
+| RC-3 | Received through the §34 coordinator with a new correlation c4 reaches the §34 outcome (200, or its 409 `RETURN_RECEIPT_IN_PROGRESS` / 422 / 503), never 409 `CORRELATION_ROOT_MISMATCH` | S-RC-3: restoring `ReturnReceiptCoordinator.cs:50` turns it red |
 | RC-4 | Every envelope and every `returns_audit` row of RC-1…RC-3 carries c1; each command's receipt carries its own request correlation; each response `X-Correlation-Id` and `error.correlationId` equals that request's correlation. Replaces the assertion of `ReturnEventCorrelationTests.Every_return_event_type_carries_the_shipment_root` (§16) | S-RC-4: writing the request correlation into the envelope, or keeping `:135`'s request value in the audit, turns it red |
 | RC-5 | Replay of create, transition and Received with the same key and body and a new correlation: original result, `idempotentReplay: true`, header = the new correlation, no second write, receipt, audit or event; a changed body → 409 `IDEMPOTENCY_KEY_REUSED`. `ReturnReplayTests.cs:13` becomes "a different correlation is accepted" | S-RC-5: restoring `ReturnRepository.cs:31` turns it red |
 | RC-6 | Host self-test: two requests with different correlations to the Returns reader stub return the same fixed shipment root, different from both | S-RC-6: making the stub echo `context.CorrelationId` again (`:108`) turns it red |
-| RC-7 | Web adapter: create and transition send a UUID of the adapter's own; the fixture shipment's `lifecycleCorrelationId` appears in no outgoing header, log line or response; the adapter originates no `RETURN_SHIPMENT_ROOT_*` code | S-RC-7: sending the root as `X-Correlation-Id` turns it red |
+| RC-7 | Web adapter: create and transition send the adapter's trace (`scope.Trace`: the browser's valid trace, otherwise a UUID the adapter mints; RR-8); the fixture shipment's `lifecycleCorrelationId` appears in no outgoing header, log line or response; the adapter originates no `RETURN_SHIPMENT_ROOT_*` code. The adapter's answer log line carries the adapter's trace together with the `X-Correlation-Id` of the Gateway's response (fixture: a value different from the trace), and the browser still receives the trace (r12, F-4) | S-RC-7: sending the root as `X-Correlation-Id` turns it red; S-RC-7b: leaving the Gateway response's `X-Correlation-Id` out of the answer log line turns it red |
 | RC-8 | Through the real Gateway (lane stack): create, then Authorized, InTransit and Received on that return succeed; a caller-sent `X-Client-Correlation-Id` changes nothing; the stored root equals the Gateway's create correlation (also measures RU-VS1's root clause and the §16 item) | — (E4 evidence) |
-| RC-9 | The contract and annex versions of 36.2 applied exactly (all contract example tests green, `ContractErrorCodeParityTests` unchanged); if the code leaves the Returns operations, no Returns UI file, adapter list or test names `CORRELATION_ROOT_MISMATCH` and the 7 `ReturnsIndex` languages stay in parity (RR-9) | Any other contract byte, or a leftover UI reference, turns it red |
+| RC-9 | The SHIPMENT-BUNDLE / `returns-semantics` proposal and patch the CT writes for 36.2 (before DL-6, checked with `git apply --check`) applied byte-for-byte by that patch, with the `info.version` the CT decides (O-R11-1) (all contract example tests green, `ContractErrorCodeParityTests` unchanged); if the code leaves the Returns operations, no Returns UI file, adapter list or test names `CORRELATION_ROOT_MISMATCH` and the 7 `ReturnsIndex` languages stay in parity (RR-9) | Any contract or annex byte that differs from the CT patch, or a leftover UI reference, turns it red |
 
 The full SupplyChain and Web test assemblies run unfiltered; the phase-1 gates and the Python script tests run before any PR.
 
@@ -1457,13 +1462,15 @@ Not written by DL-6: any contract or annex file (36.2, CT), `gateway/**`, servic
 ### 36.7 Open items
 
 - **O-R11-1 (CT):** the kind of the contract version, and whether the `CORRELATION_ROOT_MISMATCH` example leaves the Returns operations
-  (C-3). Proposal: remove it, as the service never sends it after DL-6, and treat the version as the CT decides.
+  (C-3). Proposal: remove it, as the service never sends it after DL-6, and treat the version as the CT decides. **Status (r12): open —
+  waiting for the CT decision**, together with the CT's SHIPMENT-BUNDLE / `returns-semantics` proposal and patch (36.2, RC-9; F-2 of review a4e80d68).
 - **O-R11-2 (CT / Beste):** `RETURN_SHIPMENT_ROOT_UNAVAILABLE` (503) and `RETURN_SHIPMENT_ROOT_INVALID` (502) still refuse a create when the
   shipment detail has no valid `lifecycleCorrelationId`, although the return no longer uses it. Proposal: keep them in r11 (RR-2, no other
   check moves) and decide in the annex version.
 - **O-R11-3 (CT):** the shipment pre-read of the transition adapter now only maps a 404 the backend gives anyway. Proposal: keep it in DL-6;
   removing it is a later clean-up.
-- **Decision record:** Beste's decision of 2026-11-20 has no record file yet; the CT writes it before CT-APR-01.
+- **Decision record:** Beste's decision of 2026-11-20 is recorded in
+  `docs/records/decisions/2026-11/mod-0186-correlation-c-path-owner-decision-01.md` (commit `b1573204b`, with r11); closed (r12, F-3).
 - **Not touched by r11 and still open:** F-9 and F-13 of the CT independent review of 2026-11-20.
 
 ### 36.8 Revision r11 — what changed and why
@@ -1489,15 +1496,35 @@ Read with r11, without editing their historical text: §29 R08 "root409", §31 /
 "Root seam" (for Returns the root is the service's; the shipment root seam is no longer needed). Nothing else in §1–§35 changed than the
 rows of this table; no YAML block was edited. AC identifiers RU-*, R34-*, RB-* unchanged; new RC-1…RC-9, S-RC-1…S-RC-7 (with S-RC-1b).
 
+### 36.9 Revision r12 — what changed and why
+
+r12 (2026-11-23) applies the findings of the independent review `docs/records/reviews/MOD-0186/2026-11-23-a4e80d68.md`
+(target r11 `a4e80d68…`, KOŞULLU). No rule changes meaning; scope stays DL-6.
+
+| Place | r11 | r12 | Finding |
+|---|---|---|---|
+| Slice table DL-3, DL-4, DL-5 | sections written as `Screen slice B and return approval: Line fields of …`, `Contract changes needed`, `Authorization through Platform Workflow` (no such headings; `pack_approval.slice_ids` read no slices) | each section named by its full heading, so the table reads DL-1…DL-6 | F-1 |
+| §36 header note, 36.7 decision-record item | "no path is assigned here", "has no record file yet" | linked to `docs/records/decisions/2026-11/mod-0186-correlation-c-path-owner-decision-01.md` (commit `b1573204b`) | F-3 |
+| 36.1 RR-8, 36.5 RC-7 | "a UUID of the adapter's own"; "the log line binds the trace only" | one wording, "the adapter's trace (`scope.Trace` …)"; the answer log line writes the trace with the Gateway response's `X-Correlation-Id`; new sabotage S-RC-7b | F-4 |
+| §8, 36.2 C-4 | — | the envelope `correlationId` carries no link to the shipment; link = `shipmentId`; pre-DL-6 returns carry the shipment root | F-5 |
+| §36 Cause | adapter cited at `SupplyChainReturnsController.cs:17`, `:26`, `:30` | `:560-576` (`:560`, `:573`); the head comment marked as description only | F-6 (a) |
+| 36.1 RR-9 | — | adds `SupplyChainReturnsController.cs:348` and `index.js:876` comments | F-6 (b) |
+| 36.5 RC-3 | "never 409" | "never 409 `CORRELATION_ROOT_MISMATCH`" (409 `RETURN_RECEIPT_IN_PROGRESS` stays a valid §34 outcome) | F-6 (c) |
+| §7 row, 36.2 lead, 36.5 RC-9, 36.7 O-R11-1 | "applied exactly"; no proposal or patch | RC-9 measures against the SHIPMENT-BUNDLE / `returns-semantics` proposal and patch the CT writes before DL-6 (`git apply --check`); O-R11-1 open, waiting for the CT decision. No contract file is touched | F-2 |
+| Front matter `revision`, `status_note`; DL-6 slice note | r11 | r12 named; `status` and `approval_status` unchanged | — |
+
+Not changed by r12: the decision record itself still cites `SupplyChainReturnsController.cs:17,26,30` (CT's file, not this pack's).
+Needs a narrow re-review (CT-APR-02) of r12 before the CT-APR-01 row.
+
 ## Teslim dilimleri
 
 | dilim | ad | kapsadığı bölümler | gerekli kanıt seviyesi | plan yetenek kimliği | plan MVP |
 |---|---|---|---|---|---|
 | DL-1 | iade → karantina | Exact prospective DEV owned files and shared exception proposal, Customer return to Inventory, What is posted, Receipt attempt and failure behaviour, Return acceptance | önceki sürümde | plan kimliği yok | plan satırı yok |
 | DL-2 | ret metinleri | Receipt attempt and failure behaviour, Return acceptance | önceki sürümde | plan kimliği yok | plan satırı yok |
-| DL-3 | iade seçicileri ve satır görünümü | Screen slice B and return approval: Line fields of the return screens, Pickers, Form shape | E3 | plan kimliği yok | plan satırı yok |
-| DL-4 | iade ayrıntı sayfası ve KRN bağı | Return details page and quarantine link, Read model, Contract changes needed | E4 | plan kimliği yok | plan satırı yok |
-| DL-5 | iade onayı iş akışı (K2); taslak, henüz yürürlükte değil | Authorization through Platform Workflow, Contract changes needed, Audited Events | E4 | plan kimliği yok | plan satırı yok |
+| DL-3 | iade seçicileri ve satır görünümü | Screen slice B and return approval, Line fields of the return screens, Pickers, Form shape | E3 | plan kimliği yok | plan satırı yok |
+| DL-4 | iade ayrıntı sayfası ve KRN bağı | Return details page and quarantine link, Read model, Contract changes needed (SHIPMENT-BUNDLE; no contract file is touched here) | E4 | plan kimliği yok | plan satırı yok |
+| DL-5 | iade onayı iş akışı (K2); taslak, henüz yürürlükte değil | Authorization through Platform Workflow (K2) — not yet in force, Contract changes needed (SHIPMENT-BUNDLE; no contract file is touched here), Audited Events | E4 | plan kimliği yok | plan satırı yok |
 | DL-6 | iade korelasyon kökü servisin (C yolu, r11) | Correlation root behind the Gateway (r11), Rules, Contract versions needed, Acceptance and sabotage, Owned files (DL-6) | E4 | plan kimliği yok | plan satırı yok |
 
 DL-1 covers R34-1, R34-2, R34-4…R34-17 and the non-text part of R34-3; DL-2 covers the R34-3 texts. DL-1 is dispatchable only
@@ -1510,4 +1537,4 @@ DL-6 (r11) covers RC-1…RC-9 and re-measures the §16 correlation item and the 
 Returns annex versions of 36.2 (kind decided by the CT) on its line before merge, and SHIPMENT-BUNDLE 3.5.1 (MOD-0183 r11 DL-8) as their
 base. It changes code written by DL-1 (the §34 receipt check) and by the accepted isolated core (ReturnRepository), and no Shipment,
 Claims or Loads file. Until DL-6 ships, every Returns create, transition, receipt and replay behind the Gateway answers 409 (inference from
-code, 36). CT-APR-01 note for r11: "only DL-6"; evidence level is a proposal.
+code, 36). CT-APR-01 note for r12 (r11 with the fixes of review a4e80d68, 36.9): "only DL-6"; evidence level is a proposal.
