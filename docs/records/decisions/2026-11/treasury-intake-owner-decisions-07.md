@@ -48,3 +48,20 @@ Onay kanıtı: Ali (MOD-0018 sahibi) yazılı cevabı, Beste (`bestepullukcu-alt
 1. **D149/1 — teyit:** D144/1 (bağımlı anahtar yalnız rol 14 `TreasuryArOperator` ve rol 16 `TreasuryArOperationsManager`) ve D144/2 (bağımlı anahtar sayısı 7 → 8) MOD-0018 sahibi tarafından teyit edildi. D144/4'teki "sahip teyidi" adımı kapandı; takip tablosundan düşer.
 2. **D149/2 — sıra:** FU27 (`2153140c…`, `draft`) için kalan adımlar: güncel sürüme bağlı bağımsız inceleme satırı (CT-APR-02; 2026-11-09 inceleme dosyası `docs/records/reviews/MOD-0018-FU27/2026-11-09-2153140c.md` bu sürüm içindir — sürüm değişmediyse satırı araçla yazılır), ardından CT-APR-01 onay satırı (yazan ≠ onaylayan; FU27 MOD-0018 eki olduğu için onaylayan MOD-0018 sahibi Ali / `GMG-ERP`), D80/2. Paket metni, AC'ler ve `status` bu kayıtla değişmez.
 3. **D149/3 — sınır:** D144/4'teki ara dönem kuralı (kiracı yöneticisi izni bu iki role elle verebilir) FU27 kodu gelene kadar geçerli kalır.
+
+## D150 — TRM-S4 (MOD-0217) öne alındı; DCP-011 2026-11-23 revizyonu (D145/2 sırası, F-1) (2026-11-23)
+
+Kaynak: Beste (Platform sahibi, Treasury CT işi bizde — r10), 2026-11-23: "WP-0217: öne alalım". Bu kayıt onay satırı değildir.
+
+1. **D150/1 — sıra:** TRM-S4 (MOD-0217 DL-1) §8 dilim sırasında TRM-S1 / TRM-S2 / TRM-S3'ün sonraki dilimlerini **beklemez**; WP-0289-DL1
+   kabulünden sonra sıradaki Treasury dilimi olarak açılır. D145/2'deki "§8 teslim sırası" koşulu MOD-0217 için bu sırayla okunur;
+   diğer üyelerin sırası (TRM-S2 MOD-0126 DL-1'den sonra; TRM-S3 MOD-0140 1.3.0'dan sonra) değişmedi.
+2. **D150/2 — kalan bağlar:** MOD-0217'nin kendi dilim kapıları (Ready-for-dev Checklist '— DL-1 için' maddeleri; MOD-0023 iş akışı
+   bağı dahil) ve sürüme bağlı onay satırı (`46b25e6c…`) aynen geçerli. RCS-001 kayıt kodu portu MOD-0289 ile tektir: MOD-0289 DL-1'i
+   açtı, MOD-0217 tüketir (paket Repo Scope); ikinci tanım yazılmaz.
+3. **D150/3 — F-1:** 2026-11-16 bağımsız incelemenin (`docs/records/reviews/DCP-011/2026-11-16-293fdab5.md`) F-1 düşük bulgusu
+   (üye olmayanlar tablosunda MOD-0220 "belge PASS; §22 `proposed`") bu revizyonda güncel duruma çekildi: §22 onaylı (`1b1a0680…`,
+   onay satırı main'de), teslim `MDM-0220-DL1` (D146; MDM kuyruğunda `DISCOVERED`).
+4. **D150/4 — sınır:** üyeler, kod alanı üyeleri, AC aralıkları, kapsam dışılar ve paket metinleri değişmedi; ürün kodu yok. Bu DCP sürümü
+   için yeni bağımsız inceleme (CT-APR-02) ve onay satırı (CT-APR-01, onaylayan `bestepullukcu-alt`) gerekir; o satır main'e girene kadar
+   `293fdab5…` sürümü (D145) geçerlidir ve MOD-0217 kodu yine yalnız o sürümün koşullarıyla yazılabilir.
