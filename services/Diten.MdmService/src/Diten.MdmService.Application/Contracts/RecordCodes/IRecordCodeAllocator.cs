@@ -1,23 +1,19 @@
 namespace Diten.MdmService.Application.Contracts.RecordCodes;
 
 /// <summary>
-/// RCS-001 — MdmService's ONE port to the shared record-code service (RECORD-CODE-ALLOCATE,
-/// <c>POST /api/internal/record-codes/allocate</c> on Platform). Opened by MOD-0049-FU01 DL-1 with the single signature
-/// MOD-0289 fixed (decision D95/1): <c>AllocateAsync(prefixScope, legalEntityId, recordType, idempotencyKey)</c>.
-/// MOD-0289 (BNK / BAC) and MOD-0217 (AGR) consume this port; there is no second port, no local counter, no fallback
-/// code and no use of the product family's CodeReservation for these types.
-///
-/// <para>The consumer rule (D59/1): anything but a successful result means the create fails — no record without a
-/// code, no code made up locally. The result carries the service's status and reason code so each consumer maps them
-/// to its own answer (e.g. 403 RECORD_CODE_PERMISSION_MISSING → the create's 403).</para>
+/// RCS-001 (RECORD-CODE-ALLOCATE 1.0.0, KARAR D59/1, D95/1) — the ONE port through which MdmService takes a record's
+/// display code from the shared code service. MdmService has exactly one port and one adapter (MOD-0289 BNK / BAC, MOD-0217
+/// AGR and MOD-0049-FU01 BPT share it; INT-MAIN-SYNC-01, Beste 2026-11-23, kept this signature): no counter, fallback generator or <c>CodeReservation</c> of its own produces a code for these records (RCS-001 §6).
+/// A caller that has no port bound (the adapter's configuration is missing) fails closed — no record without a code.
 /// </summary>
 public interface IRecordCodeAllocator
 {
-    /// <param name="prefixScope">Whose prefix the code carries.</param>
-    /// <param name="legalEntityId">Required for <see cref="RecordCodePrefixScope.LegalEntity"/>; null otherwise.</param>
-    /// <param name="recordType">The three-letter type (<c>^[A-Z]{3}$</c>), e.g. <c>BPT</c>.</param>
-    /// <param name="idempotencyKey">1–200 printable ASCII characters; the same key always returns the same code.</param>
-    Task<RecordCodeAllocation> AllocateAsync(
+    /// <summary>
+    /// One allocation (the adapter tries a transport failure once more with the same key — INT-MAIN-SYNC-01 karar 1=C). <paramref name="legalEntityId"/> is null for <see cref="RecordCodePrefixScope.Group"/> (a bank:
+    /// <c>BNK</c>, group prefix) and the owning company for <see cref="RecordCodePrefixScope.LegalEntity"/>.
+    /// <paramref name="idempotencyKey"/> is made by the server for each Create attempt (1–200 printable ASCII).
+    /// </summary>
+    Task<RecordCodeAllocationResult> AllocateAsync(
         RecordCodePrefixScope prefixScope,
         Guid? legalEntityId,
         string recordType,
@@ -25,7 +21,7 @@ public interface IRecordCodeAllocator
         CancellationToken cancellationToken = default);
 }
 
-/// <summary>RECORD-CODE-ALLOCATE §6. Sent by NAME.</summary>
+/// <summary>The contract's <c>prefixScope</c> (written as the member's name on the wire).</summary>
 public enum RecordCodePrefixScope
 {
     LegalEntity,
@@ -33,21 +29,40 @@ public enum RecordCodePrefixScope
     Platform
 }
 
-/// <summary>
-/// The service's answer. <see cref="Code"/> is set only when <see cref="IsSuccessful"/>; otherwise
-/// <see cref="StatusCode"/> is the service's HTTP status (0 when it could not be reached, timed out, or the port is not
-/// configured) and <see cref="ReasonCode"/> its <c>reason_code</c> when it sent one.
-/// </summary>
-public sealed record RecordCodeAllocation(bool IsSuccessful, string? Code, int StatusCode, string? ReasonCode)
+/// <summary>How an allocation ended, in the terms the Create answers (KARAR D59/1, D133).</summary>
+public enum RecordCodeAllocationOutcome
 {
-    public const string PermissionMissing = "RECORD_CODE_PERMISSION_MISSING";
-    public const string LegalEntityReadPermissionMissing = "LEGAL_ENTITY_READ_PERMISSION_MISSING";
-    public const string LegalEntityNotFound = "LEGAL_ENTITY_NOT_FOUND";
+    /// <summary>200 with <c>isSuccessful</c> true and a <c>data.code</c>.</summary>
+    Allocated,
 
-    public static RecordCodeAllocation Allocated(string code) => new(true, code, 200, null);
+    /// <summary>403 RECORD_CODE_PERMISSION_MISSING or LEGAL_ENTITY_READ_PERMISSION_MISSING: Create answers 403, not retried.</summary>
+    PermissionMissing,
 
-    public static RecordCodeAllocation Refused(int statusCode, string? reasonCode) => new(false, null, statusCode, reasonCode);
+    /// <summary>404 LEGAL_ENTITY_NOT_FOUND: Create answers 422 MDM_BANK_LEGAL_ENTITY_UNKNOWN, not retried.</summary>
+    LegalEntityUnknown,
 
-    /// <summary>Not reached, timed out, not configured, or an answer that could not be read.</summary>
-    public static RecordCodeAllocation Unreachable { get; } = new(false, null, 0, null);
+    /// <summary>
+    /// Anything else — a non-200 answer (422 / 409 / 5xx, ProblemDetails included), a 200 that does not fit the envelope, a
+    /// timeout, or no bound port: Create answers 503 MDM_BANK_RECORD_CODE_UNAVAILABLE and writes nothing.
+    /// </summary>
+    Unavailable
+}
+
+public sealed record RecordCodeAllocationResult(
+    RecordCodeAllocationOutcome Outcome,
+    string? Code = null,
+    long Sequence = 0,
+    string? ReasonCode = null)
+{
+    public static RecordCodeAllocationResult Allocated(string code, long sequence) =>
+        new(RecordCodeAllocationOutcome.Allocated, code, sequence);
+
+    public static RecordCodeAllocationResult PermissionMissing(string? reasonCode = null) =>
+        new(RecordCodeAllocationOutcome.PermissionMissing, ReasonCode: reasonCode);
+
+    public static RecordCodeAllocationResult LegalEntityUnknown() =>
+        new(RecordCodeAllocationOutcome.LegalEntityUnknown, ReasonCode: "LEGAL_ENTITY_NOT_FOUND");
+
+    public static RecordCodeAllocationResult Unavailable(string? reasonCode = null) =>
+        new(RecordCodeAllocationOutcome.Unavailable, ReasonCode: reasonCode);
 }

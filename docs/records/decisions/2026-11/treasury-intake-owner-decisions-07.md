@@ -30,10 +30,21 @@ Onay kanıtı: Ali (MDM sahibi) yazılı cevabı, K1 / gmg-10 tarafından 2026-1
 3. **D147/3 — koşul:** değişiklik yalnız eklemeli (D142/2, D143/1–2); ürün niyetlerinin alanları, kayıt biçimi ve davranışı değişmez; eski biçimli kayıtlar okunmaya devam eder. Bunlar testle ve sabotajla gösterilir (DL-1 kabul kanıtı).
 4. **D147/4 — sonuç:** P-13 kapandı; WP-0289-DL1 prompt v1.7 (`8651fba3…`) dağıtılabilir. Dağıtım günü ölçümü: Expected HEAD `6be9bc3d6` ile `f20344ae4` arasında `services/Diten.MdmService/**` ve Platform `TrustedSourceAuditIntentOperationMap.cs` değişmedi; izinli yollardan yalnız `tests/architecture/TenantArchitecture.ArchitectureTests/AuditTrailStandardTests.cs` (+4/−1, MOD-0040-FU02 A-10) ve `tests/architecture/audit-ledger/CT-DECISIONS.md` (+1) değişti — DL-1 kabulünde dal main ile güncellenirken birleşir; prompt ve Expected HEAD değişmez.
 
-## D148 — D144 sahip teyidi: MOD-0018 sahibi (Ali) `crm.account.lookup-validation` bağımlı anahtarını teyit etti (2026-11-19)
+## D148 — RCS-001 §3 MOD-0217 öneki `AGR` kurala yazıldı; D114 main'den temiz dalla (2026-11-19)
+
+Onay kanıtı: Beste (Treasury hattının sahibi ve kayıt kodu standardının sahibi) yazılı mesajı, K1 / gmg-10 tarafından 2026-11-19'da Treasury Intake CT oturumuna (`f8880468-240a-4bd1-8ab8-bbdbecf875dd`) aktarıldı: "Kayıt kodu standardı bizim; onayı Beste veriyor, Ali onayı gerekmiyor. `.antigravity` değişikliği için Beste'nin onayı bu mesajla verilmiştir." Ölçüm: `origin/main` `85e818e3c`.
+
+1. **D148/1 — kural satırı:** `.antigravity/rules/record-coding-standard.md` §3, yalnız Sözleşme (MOD-0217) satırı: `CTR` → `AGR`. Metin, 2026-10-31'de Ali'nin yazılı onayıyla (Y-36) yazılan D114 metniyle birebir aynıdır; o kayıt yalnız `chore/ct/treasury-rcs-agr-01` dalındaydı (`fbbdcdff0`, main'e gitmedi) ve bu dal onun yerine main'den temiz hazırlandı. Başka satır ve sahiplik değişmez.
+2. **D148/2 — tutarlılık:** kod tarafı zaten `AGR` kullanıyor (`services/Diten.Platform/src/Diten.Platform.Domain/Features/RecordCodes/RecordCodeTypeCatalog.cs`, MOD-0217, `mdm.contracts.create`; `Mdm` bağlaması `BNK, BAC, AGR`); main'deki standart satırı `CTR` diyordu. `CTR`, MOD-0144 Procurement sözleşmelerinin kodu olarak kalır (D94/1).
+3. **D148/3 — ad alanı notu (Y-36):** `AGR` harfleri QMS belge listesindeki "Agreement" belge türüyle aynıdır (`GMG-COM-AGR-0001` gibi); kayıt kodu ad alanı ayrıdır, çakışma yoktur.
+4. **D148/4 — sınır:** satırdaki "kod yok" ifadesi onaylanan metnin parçasıdır ve değiştirilmedi; kod servisi main'de olduğundan bu ifadenin güncellenmesi kural sahibinin kararıdır. Uyarlayıcı kopyası yok (`sync_adapters.py --check`: 33 uyarlayıcı eşleşiyor). PR'ı Beste onaylar ve birleştirir.
+
+## D149 — D144 sahip teyidi: MOD-0018 sahibi (Ali) `crm.account.lookup-validation` bağımlı anahtarını teyit etti (2026-11-19)
+
+> **Numara notu (2026-11-23, INT-MAIN-SYNC-01, Beste karar 2=a):** main'deki D148 ile çakıştığı için D148 → D149; commit 94d3cd2ac mesajındaki 'D148' bu kararı kastediyor. İçerik değişmedi.
 
 Onay kanıtı: Ali (MOD-0018 sahibi) yazılı cevabı, Beste (`bestepullukcu-alt`, K2; Treasury hattının devralan sahibi, devir PR #442) tarafından 2026-11-19'da MVP-1 / MVP-5 Control Tower sohbetine aktarıldı: "MOD-0018-FU27 D144: Teyit ediyorum — crm.account.lookup-validation yalnız rol 14 ve 16'ya bağımlı anahtar olarak eklenir." Bu kayıt onay satırı değildir.
 
-1. **D148/1 — teyit:** D144/1 (bağımlı anahtar yalnız rol 14 `TreasuryArOperator` ve rol 16 `TreasuryArOperationsManager`) ve D144/2 (bağımlı anahtar sayısı 7 → 8) MOD-0018 sahibi tarafından teyit edildi. D144/4'teki "sahip teyidi" adımı kapandı; takip tablosundan düşer.
-2. **D148/2 — sıra:** FU27 (`2153140c…`, `draft`) için kalan adımlar: güncel sürüme bağlı bağımsız inceleme satırı (CT-APR-02; 2026-11-09 inceleme dosyası `docs/records/reviews/MOD-0018-FU27/2026-11-09-2153140c.md` bu sürüm içindir — sürüm değişmediyse satırı araçla yazılır), ardından CT-APR-01 onay satırı (yazan ≠ onaylayan; FU27 MOD-0018 eki olduğu için onaylayan MOD-0018 sahibi Ali / `GMG-ERP`), D80/2. Paket metni, AC'ler ve `status` bu kayıtla değişmez.
-3. **D148/3 — sınır:** D144/4'teki ara dönem kuralı (kiracı yöneticisi izni bu iki role elle verebilir) FU27 kodu gelene kadar geçerli kalır.
+1. **D149/1 — teyit:** D144/1 (bağımlı anahtar yalnız rol 14 `TreasuryArOperator` ve rol 16 `TreasuryArOperationsManager`) ve D144/2 (bağımlı anahtar sayısı 7 → 8) MOD-0018 sahibi tarafından teyit edildi. D144/4'teki "sahip teyidi" adımı kapandı; takip tablosundan düşer.
+2. **D149/2 — sıra:** FU27 (`2153140c…`, `draft`) için kalan adımlar: güncel sürüme bağlı bağımsız inceleme satırı (CT-APR-02; 2026-11-09 inceleme dosyası `docs/records/reviews/MOD-0018-FU27/2026-11-09-2153140c.md` bu sürüm içindir — sürüm değişmediyse satırı araçla yazılır), ardından CT-APR-01 onay satırı (yazan ≠ onaylayan; FU27 MOD-0018 eki olduğu için onaylayan MOD-0018 sahibi Ali / `GMG-ERP`), D80/2. Paket metni, AC'ler ve `status` bu kayıtla değişmez.
+3. **D149/3 — sınır:** D144/4'teki ara dönem kuralı (kiracı yöneticisi izni bu iki role elle verebilir) FU27 kodu gelene kadar geçerli kalır.

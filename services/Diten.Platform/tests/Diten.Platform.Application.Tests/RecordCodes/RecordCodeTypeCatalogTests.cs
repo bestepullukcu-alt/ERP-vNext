@@ -16,9 +16,6 @@ namespace Diten.Platform.Application.Tests.RecordCodes;
 /// </summary>
 public sealed class RecordCodeTypeCatalogTests
 {
-    /// <summary>The one named difference from §3 (K-7): MOD-0217 is AGR, §3 still says CTR until DL-7 (A-3).</summary>
-    private static readonly (string Rule, string Catalog) NamedException = ("CTR", "AGR");
-
     /// <summary>
     /// §3 rows that are ahead of the catalogue: the type is OTOMATİK in the rule and its code is issued today by another counter, the
     /// catalogue entry comes with a later slice. Each row names that slice; the test turns red when the rule row is gone or the catalogue
@@ -43,8 +40,9 @@ public sealed class RecordCodeTypeCatalogTests
     {
         var automatic = AutomaticTypesInTheRule();
 
-        Assert.Contains(NamedException.Rule, automatic); // §3 changed: remove the named exception from this test (DL-7)
-        Assert.DoesNotContain(NamedException.Catalog, automatic);
+        // §3 and the catalogue agree on MOD-0217 (D148): AGR is the rule row, CTR is MOD-0144's code and not an automatic row.
+        Assert.Contains("AGR", automatic);
+        Assert.DoesNotContain("CTR", automatic);
         foreach (var (type, slice) in RuleAheadOfCatalogue)
         {
             Assert.True(automatic.Contains(type), $"{type} is no longer an OTOMATİK row of §3: remove it from RuleAheadOfCatalogue");
@@ -53,7 +51,7 @@ public sealed class RecordCodeTypeCatalogTests
 
         // DL-3 (AC-62): TTY is the İKİSİ DE type the engine is measured with; every row's class is §3's class.
         var expected = automatic.Where(type => !RuleAheadOfCatalogue.ContainsKey(type))
-            .Select(type => type == NamedException.Rule ? NamedException.Catalog : type).Append("PLN").Append("TTY")
+            .Append("PLN").Append("TTY")
             .OrderBy(type => type, StringComparer.Ordinal).ToArray();
         Assert.Equal(expected, RecordCodeTypeCatalog.All.Select(d => d.RecordType).OrderBy(type => type, StringComparer.Ordinal).ToArray());
         var classes = ClassesInTheRule();
@@ -179,8 +177,8 @@ public sealed class RecordCodeTypeCatalogTests
     }
 
     /// <summary>
-    /// Every catalogue row's class is the class of its §3 row, matched on the TYPE prefix column (r15, F-6). Two named exceptions:
-    /// AGR is §3's CTR row (K-7), PLN is the "Abonelik Planı" row matched by its name (§3 writes "(bkz. §5.3)" for the prefix).
+    /// Every catalogue row's class is the class of its §3 row, matched on the TYPE prefix column (r15, F-6). Two named cases:
+    /// AGR is §3's own row since D148 (it was §3's CTR row under K-7), PLN is the "Abonelik Planı" row matched by its name (§3 writes "(bkz. §5.3)" for the prefix).
     /// A catalogue row that cannot be matched is red.
     /// </summary>
     [Fact]
@@ -208,7 +206,7 @@ public sealed class RecordCodeTypeCatalogTests
         Assert.Equal(TrustedRecordCodeCredentialAuthenticator.Consumers.Count + 1, TransactionOwnedAuditSourceServices.Names.Count);
     }
 
-    /// <summary>§3's class per catalogue type: the TYPE prefix column, AGR for §3's CTR (K-7), PLN for "Abonelik Planı".</summary>
+    /// <summary>§3's class per catalogue type: the TYPE prefix column (AGR is §3's own row since D148), PLN for "Abonelik Planı".</summary>
     private static Dictionary<string, string> ClassesInTheRule()
     {
         var classes = new Dictionary<string, string>(StringComparer.Ordinal);
@@ -223,8 +221,8 @@ public sealed class RecordCodeTypeCatalogTests
 
             foreach (Match prefix in Regex.Matches(cells[3], "`([A-Z]+)`"))
             {
-                var type = prefix.Groups[1].Value == NamedException.Rule ? NamedException.Catalog : prefix.Groups[1].Value;
-                classes[type] = ruleClass;
+                // §3 writes AGR for MOD-0217 since D148 (main); the K-7 CTR -> AGR mapping is gone (INT-MAIN-SYNC-01).
+                classes[prefix.Groups[1].Value] = ruleClass;
             }
         }
 

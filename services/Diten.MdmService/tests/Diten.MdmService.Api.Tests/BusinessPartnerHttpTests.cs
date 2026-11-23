@@ -84,14 +84,16 @@ public sealed class BusinessPartnerHttpTests(MdmHttpHost host)
         private int _sequence;
 
         public ConcurrentQueue<(RecordCodePrefixScope Scope, Guid? LegalEntityId, string RecordType, string Key)> Calls { get; } = new();
-        public Func<RecordCodeAllocation>? Answer { get; set; }
+        public Func<RecordCodeAllocationResult>? Answer { get; set; }
 
-        public Task<RecordCodeAllocation> AllocateAsync(
+        public Task<RecordCodeAllocationResult> AllocateAsync(
             RecordCodePrefixScope prefixScope, Guid? legalEntityId, string recordType, string idempotencyKey,
             CancellationToken cancellationToken = default)
         {
             Calls.Enqueue((prefixScope, legalEntityId, recordType, idempotencyKey));
-            return Task.FromResult(Answer?.Invoke() ?? RecordCodeAllocation.Allocated($"GMG-BPT-{Interlocked.Increment(ref _sequence):D6}"));
+            if (Answer is { } answer) return Task.FromResult(answer());
+            var number = Interlocked.Increment(ref _sequence);
+            return Task.FromResult(RecordCodeAllocationResult.Allocated($"GMG-BPT-{number:D6}", number));
         }
     }
 
@@ -203,13 +205,13 @@ public sealed class BusinessPartnerHttpTests(MdmHttpHost host)
         var client = Steward();
         try
         {
-            Codes.Answer = () => RecordCodeAllocation.Refused(409, "GROUP_PREFIX_MISSING");
+            Codes.Answer = () => RecordCodeAllocationResult.Unavailable("GROUP_PREFIX_MISSING");
             await RefusedAsync(await PostAsync(client, Root, Body("Kodsuz Bir")), HttpStatusCode.ServiceUnavailable, BusinessPartnerErrorCodes.RecordCodeUnavailable);
-            Codes.Answer = () => RecordCodeAllocation.Unreachable;
+            Codes.Answer = () => RecordCodeAllocationResult.Unavailable("RECORD_CODE_UNREACHABLE");
             await RefusedAsync(await PostAsync(client, Root, Body("Kodsuz Iki")), HttpStatusCode.ServiceUnavailable, BusinessPartnerErrorCodes.RecordCodeUnavailable);
             Codes.Answer = () => throw new TimeoutException("no answer (test)");
             await RefusedAsync(await PostAsync(client, Root, Body("Kodsuz Uc")), HttpStatusCode.ServiceUnavailable, BusinessPartnerErrorCodes.RecordCodeUnavailable);
-            Codes.Answer = () => RecordCodeAllocation.Refused(403, RecordCodeAllocation.PermissionMissing);
+            Codes.Answer = () => RecordCodeAllocationResult.PermissionMissing("RECORD_CODE_PERMISSION_MISSING");
             await RefusedAsync(await PostAsync(client, Root, Body("Kodsuz Dort")), HttpStatusCode.Forbidden, BusinessPartnerErrorCodes.RecordCodePermissionMissing);
         }
         finally
