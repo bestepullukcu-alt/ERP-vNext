@@ -276,7 +276,10 @@ const BusinessPartnersList = (function () {
     });
 
     // ── Details page ──────────────────────────────────────────────────────────────────────────────────────────────
-    // History names fields and shows only the values the trail may hold (names, country, city, status, role).
+    // MOD-0049-FU01 FIX-03 (Beste 2026-11-23) — History is the Work Center "Activity" timeline (WorkCenterNext/Details): the
+    // shared `.wcn-audit` list (a dot per entry and the line between them come from backbone-custom.css), each entry a person —
+    // avatar, name — then what happened, the changed fields, the reason and a relative time. There is no comment box: a
+    // business partner has no comments. History names fields and shows only the values the trail may hold.
     const FIELD_LABELS = {
         Code: 'Code', LegalName: 'LegalName', ShortName: 'ShortName', TaxNumber: 'TaxNumber', Contacts: 'Contacts',
         Roles: 'Roles', Role: 'Roles', Status: 'Status', CountryCode: 'CountryCode', City: 'City',
@@ -291,38 +294,78 @@ const BusinessPartnersList = (function () {
         return String(value);
     };
     const GUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
-    // An actor that is only an id is not shown (no id is ever drawn on the screen).
-    const actorText = (actor) => (actor && !GUID.test(String(actor).trim()) ? String(actor) : dash);
+    // An actor that is only an id is not shown (no id is ever drawn on the screen): it is the unknown person.
+    const actorName = (actor) => (actor && !GUID.test(String(actor).trim()) ? String(actor).trim() : '');
+    const initials = (name) => String(name).split(/\s+/).filter(Boolean).slice(0, 2)
+        .map((part) => Array.from(part)[0]).join('').toLocaleUpperCase(uiLanguage());
 
-    const historyRow = (entry) => {
+    /** "3 hours ago" in the interface language (Intl, no words of our own); the exact time is the tooltip. */
+    const RELATIVE_STEPS = [['second', 60], ['minute', 60], ['hour', 24], ['day', 30], ['month', 12], ['year', Infinity]];
+    const relativeTime = (value, now = Date.now()) => {
+        const at = value ? new Date(value) : null;
+        if (!at || Number.isNaN(at.getTime())) return dash;
+        if (typeof Intl.RelativeTimeFormat !== 'function') return formatDateTime(value);
+        let amount = (at.getTime() - now) / 1000;
+        for (const [unit, size] of RELATIVE_STEPS) {
+            if (Math.abs(amount) < size) {
+                return new Intl.RelativeTimeFormat(uiLanguage(), { numeric: 'auto' }).format(Math.round(amount), unit);
+            }
+            amount /= size;
+        }
+        return formatDateTime(value);
+    };
+
+    const historyEntry = (entry, now) => {
         const before = entry?.valuesBefore || {};
         const after = entry?.valuesAfter || {};
         const keys = Object.keys(after).concat(Object.keys(before).filter((key) => !(key in after)));
         const changes = keys.map((key) => {
             const from = key in before ? `${escapeHtml(historyValue(key, before[key]))} → ` : '';
-            return `<div><span class="text-muted">${escapeHtml(fieldLabel(key))}:</span> ${from}${escapeHtml(historyValue(key, after[key]))}</div>`;
-        }).join('');
-        const fields = (Array.isArray(entry?.changedFields) ? entry.changedFields : []).map(fieldLabel);
-        return `<tr>
-            <td>${escapeHtml(formatDateTime(entry?.occurredAt))}</td>
-            <td>${escapeHtml(L()[`Event_${entry?.eventType}`] || L().Unknown || dash)}</td>
-            <td>${escapeHtml(actorText(entry?.actor))}</td>
-            <td>${escapeHtml(fields.filter((name, index) => fields.indexOf(name) === index).join(', ') || dash)}</td>
-            <td>${changes || dash}</td>
-            <td>${text(entry?.reason)}</td>
-        </tr>`;
+            return `<span class="wcn-audit-line d-block" data-bp-history-change><span class="fw-medium">${escapeHtml(fieldLabel(key))}:</span> ${from}${escapeHtml(historyValue(key, after[key]))}</span>`;
+        });
+        if (!changes.length) {
+            const fields = (Array.isArray(entry?.changedFields) ? entry.changedFields : []).map(fieldLabel);
+            const unique = fields.filter((name, index) => fields.indexOf(name) === index);
+            if (unique.length) changes.push(`<span class="wcn-audit-line d-block" data-bp-history-change>${escapeHtml(unique.join(', '))}</span>`);
+        }
+        const name = actorName(entry?.actor);
+        const avatar = name
+            ? `<span class="diten-opt-avatar wcn-audit-avatar" aria-hidden="true">${escapeHtml(initials(name))}</span>`
+            : '<span class="diten-opt-avatar diten-opt-avatar--glyph wcn-audit-avatar" aria-hidden="true"><i class="bx bx-user"></i></span>';
+        const reason = String(entry?.reason ?? '').trim()
+            ? `<span class="wcn-audit-reason" data-bp-history-reason>${escapeHtml(L().HistoryReason)}: ${escapeHtml(String(entry.reason).trim())}</span>`
+            : '';
+        const at = entry?.occurredAt;
+        return `<li class="wcn-audit-item" data-bp-history-entry>
+            ${avatar}
+            <div class="wcn-audit-body">
+                <span class="wcn-audit-author">${escapeHtml(name || L().HistoryActorUnknown || dash)}</span>
+                <span class="wcn-audit-text">${escapeHtml(L()[`Event_${entry?.eventType}`] || L().Unknown || dash)}</span>
+                ${changes.join('')}
+                ${reason}
+                <span class="wcn-audit-meta"><time datetime="${escapeHtml(at || '')}" title="${escapeHtml(formatDateTime(at))}">${escapeHtml(relativeTime(at, now))}</time></span>
+            </div>
+        </li>`;
     };
 
     let historyLoaded = false;
     const loadHistory = async () => {
-        const body = document.getElementById('bpHistoryBody');
+        const list = document.getElementById('bpHistoryTimeline');
+        const status = document.getElementById('bpHistoryStatus');
         const errorHost = document.getElementById('bpHistoryError');
+        const count = document.getElementById('bpHistoryCount');
         const id = details?.getAttribute('data-id');
-        if (!body || !id || historyLoaded) return;
+        if (!list || !id || historyLoaded) return;
         historyLoaded = true;
+        const say = (sentence) => {
+            if (!status) return;
+            status.textContent = sentence || '';
+            status.classList.toggle('d-none', !sentence);
+        };
         const fail = (sentence) => {
             historyLoaded = false;
-            body.innerHTML = '';
+            list.innerHTML = '';
+            say('');
             if (errorHost) { errorHost.textContent = sentence || L().HistoryLoadFailed || ''; errorHost.classList.remove('d-none'); }
         };
         try {
@@ -331,9 +374,10 @@ const BusinessPartnersList = (function () {
             if (!response.ok) { fail(refusalSentence(json)); return; }
             const entries = Array.isArray(json?.data) ? json.data : [];
             errorHost?.classList.add('d-none');
-            body.innerHTML = entries.length
-                ? entries.map(historyRow).join('')
-                : `<tr><td colspan="6" class="text-muted">${escapeHtml(L().HistoryEmpty)}</td></tr>`;
+            const now = Date.now();
+            list.innerHTML = entries.map((entry) => historyEntry(entry, now)).join('');
+            say(entries.length ? '' : L().HistoryEmpty);
+            if (count) { count.textContent = String(entries.length); count.classList.remove('d-none'); }
         } catch (error) {
             console.error('[BusinessPartners] History could not be read.', error);
             fail(L().HistoryLoadFailed);
@@ -363,7 +407,7 @@ const BusinessPartnersList = (function () {
         list = await window.DitenDataTable.createList(buildListOptions());
     };
 
-    return { init, buildListOptions, renderActions, statusDialogOptions, reasonProblem, openStatusDialog, refusalSentence, historyRow };
+    return { init, buildListOptions, renderActions, statusDialogOptions, reasonProblem, openStatusDialog, refusalSentence, historyEntry, relativeTime };
 })();
 
 document.addEventListener('DOMContentLoaded', () => { BusinessPartnersList.init(); });

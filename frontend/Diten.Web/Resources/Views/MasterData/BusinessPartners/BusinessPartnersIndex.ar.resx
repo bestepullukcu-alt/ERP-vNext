@@ -117,4 +117,8 @@
   <data name="Error.EXPORT_TOO_LARGE" xml:space="preserve"><value>يتجاوز التصدير 50,000 صف. ضيِّق عامل التصفية وحاول مرة أخرى.</value></data>
   <data name="Error.MDM_BP_STORE_UNAVAILABLE" xml:space="preserve"><value>تعذّر حفظ البيانات الآن. حاول مرة أخرى.</value></data>
   <data name="Error.MDM_BP_UNEXPECTED_ERROR" xml:space="preserve"><value>حدث خطأ غير متوقع.</value></data>
+  <data name="TabsLabel" xml:space="preserve"><value>أقسام شريك الأعمال</value></data>
+  <data name="EditContact" xml:space="preserve"><value>تعديل جهة الاتصال</value></data>
+  <data name="ContactPanelNote" xml:space="preserve"><value>تُحفظ جهة الاتصال مع شريك الأعمال.</value></data>
+  <data name="HistoryActorUnknown" xml:space="preserve"><value>مستخدم غير معروف</value></data>
 </root>

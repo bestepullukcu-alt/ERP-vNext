@@ -53,7 +53,7 @@ public sealed class BusinessPartnersViewTests(WebApplicationFactory<Program> fac
     private static readonly string Scripts = Path.Combine(Web, "wwwroot", "assets", "js", "MasterData", "BusinessPartners");
     private static readonly string[] Languages = ["en", "tr", "fr", "es", "zh", "ar", "ru"];
     private static readonly string[] Pages = ["Index.cshtml", "Create.cshtml", "Edit.cshtml", "Details.cshtml"];
-    private static readonly string[] Partials = ["_Form.cshtml", "_Filter.cshtml", "_DataTable.cshtml", "_IndexL10n.cshtml"];
+    private static readonly string[] Partials = ["_Form.cshtml", "_ContactOffcanvas.cshtml", "_Filter.cshtml", "_DataTable.cshtml", "_IndexL10n.cshtml"];
     private static readonly Guid PartnerId = Guid.Parse("7a7a7a7a-1111-2222-3333-444444444444");
 
     private static string ViewText(string name) => File.ReadAllText(Path.Combine(Views, name));
@@ -92,7 +92,7 @@ public sealed class BusinessPartnersViewTests(WebApplicationFactory<Program> fac
         string[] expectedViews =
         [
             "BusinessPartnersIndex.cs", "Create.cshtml", "Details.cshtml", "Edit.cshtml", "Index.cshtml",
-            "_DataTable.cshtml", "_Filter.cshtml", "_Form.cshtml", "_IndexL10n.cshtml"
+            "_ContactOffcanvas.cshtml", "_DataTable.cshtml", "_Filter.cshtml", "_Form.cshtml", "_IndexL10n.cshtml"
         ];
         Assert.Equal(expectedViews.Order(StringComparer.Ordinal),
             Directory.GetFiles(Views).Select(Path.GetFileName).Order(StringComparer.Ordinal));
@@ -781,6 +781,112 @@ public sealed class BusinessPartnersViewTests(WebApplicationFactory<Program> fac
         var view = Assert.IsType<ViewResult>(await controller.Edit(PartnerId, CancellationToken.None));
         Assert.Equal(StatusCodes.Status403Forbidden, controller.Response.StatusCode);
         Assert.Equal(true, view.ViewData["AccessDenied"]);
+    }
+
+    // ── FIX-03 (Beste 2026-11-23) — Work Center tabs, history timeline, contacts DataTable + side panel ──────────────
+
+    private async Task<string> DetailsHtml()
+    {
+        var all = new[] { Read, Update, Deactivate, Activate };
+        var controller = Controller(new RecordingHandler(HttpStatusCode.OK, PartnerJson("Active")), all);
+        var model = Assert.IsType<ViewResult>(await controller.Details(PartnerId, CancellationToken.None)).Model;
+        return await RenderAsync($"{ViewRoot}/Details.cshtml", model, all);
+    }
+
+    [Fact]
+    public async Task FIX03_the_details_tabs_are_the_work_center_tab_strip()
+    {
+        var html = await DetailsHtml();
+
+        Assert.Contains("class=\"card wcn-detail-tabcard\"", html, StringComparison.Ordinal);
+        Assert.Contains("class=\"nav nav-pills gap-2 flex-wrap mb-0 wcn-tabs wcn-detail-tabstrip\" role=\"tablist\"", html, StringComparison.Ordinal);
+        Assert.DoesNotContain("nav-tabs", html, StringComparison.Ordinal);
+        Assert.DoesNotContain("data-bs-toggle=\"tab\"", html, StringComparison.Ordinal);
+
+        foreach (var pane in new[] { "General", "Contacts", "Roles", "History" })
+        {
+            // One Work Center pill per pane, with its icon, pointing at a pane that names it back.
+            Assert.Matches($@"<button type=""button"" class=""nav-link border shadow-none wc-tab-compact d-inline-flex align-items-center[^""]*"" role=""tab"" id=""bpTab{pane}Button""\s+data-bs-toggle=""pill"" data-bs-target=""#bpTab{pane}"" aria-controls=""bpTab{pane}""", html);
+            Assert.Contains($"id=\"bpTab{pane}\" role=\"tabpanel\" aria-labelledby=\"bpTab{pane}Button\"", html, StringComparison.Ordinal);
+        }
+        Assert.Equal(4, Regex.Matches(html, "wc-tab-compact").Count);
+        Assert.Equal(4, Regex.Matches(html, "<i class=\"bx bx-[a-z-]+ wc-tab-icon me-md-1\" aria-hidden=\"true\"></i>").Count);
+        // The counts are the bare Work Center count, never a badge.
+        Assert.Contains("<span class=\"wcn-audit-count ms-1\">1</span>", html, StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public async Task FIX03_the_history_tab_is_the_activity_timeline_and_has_no_comment_box()
+    {
+        var html = await DetailsHtml();
+        var pane = html[html.IndexOf("id=\"bpTabHistory\" role=\"tabpanel\"", StringComparison.Ordinal)..];
+
+        Assert.Contains("<ul class=\"wcn-audit\" id=\"bpHistoryTimeline\"", pane, StringComparison.Ordinal);
+        Assert.Contains("id=\"bpHistoryStatus\"", pane, StringComparison.Ordinal);
+        foreach (var gone in new[] { "<table", "<textarea", "<form", "<input", "<button", "bpHistoryBody" })
+        {
+            Assert.DoesNotContain(gone, pane, StringComparison.Ordinal);
+        }
+
+        var script = ScriptText("index.js");
+        foreach (var part in new[] { "class=\"wcn-audit-item\"", "wcn-audit-avatar", "wcn-audit-author", "wcn-audit-text", "wcn-audit-meta", "new Intl.RelativeTimeFormat(" })
+        {
+            Assert.Contains(part, script, StringComparison.Ordinal);
+        }
+        Assert.Contains("fetch(`${endpoint}/${encodeURIComponent(id)}/history`", script, StringComparison.Ordinal);
+    }
+
+    [Theory]
+    [InlineData("Create")]
+    [InlineData("Edit")]
+    public async Task FIX03_the_contacts_are_a_standard_client_datatable_edited_in_a_side_panel(string page)
+    {
+        var permission = page == "Create" ? Create : Update;
+        var model = new BusinessPartnerFormViewModel { IsEdit = page == "Edit", Partner = Partner("Active") };
+        var html = await RenderAsync($"{ViewRoot}/{page}.cshtml", model, [permission]);
+
+        // The table: the shared list shell (card, skeleton, v2, client mode), no selection, an actions column.
+        Assert.Contains("<table id=\"dt-businesspartner-contacts\" data-dt-standard=\"v2\" data-dt-data-mode=\"client\" class=\"datatables-businesspartner-contacts table border-top\">", html, StringComparison.Ordinal);
+        Assert.DoesNotContain("dt-checkboxes-select-all", html, StringComparison.Ordinal);
+        Assert.DoesNotContain("businessPartnerContactTemplate", html, StringComparison.Ordinal);
+
+        // The panel: Golden Slim's offcanvas, its primary answering Enter (BL-586), AFTER the partner's form.
+        var formEnd = html.IndexOf("</form>", html.IndexOf("<form id=\"businessPartnerForm\"", StringComparison.Ordinal), StringComparison.Ordinal);
+        var panel = html.IndexOf("<div class=\"offcanvas offcanvas-end\" tabindex=\"-1\" id=\"offcanvasBusinessPartnerContact\"", StringComparison.Ordinal);
+        Assert.True(panel > formEnd && formEnd > 0, "the contact panel is missing or sits inside the partner's form");
+        var panelHtml = html[panel..];
+        Assert.Contains("class=\"offcanvas-footer backbone-offcanvas-actions border-top p-4", panelHtml, StringComparison.Ordinal);
+        Assert.Matches("<button data-dt-primary=\"enter\" type=\"button\" id=\"btnSaveContact\" class=\"btn btn-primary\">", panelHtml);
+        foreach (var field in new[] { "bpContactType", "bpContactName", "bpContactEmail", "bpContactPhone" })
+        {
+            Assert.Matches($"<(input|select)[^>]*id=\"{field}\"", panelHtml);
+        }
+        Assert.Equal(4, Regex.Matches(panelHtml, "class=\"diten-field\"").Count);
+        Assert.DoesNotMatch(@"<(?:input|select|textarea)\b[^>]*\bname=", panelHtml);
+
+        // The script: the shared list component in client mode, the panel, and the same contact shape in the request.
+        var script = ScriptText("form.js");
+        Assert.Contains("await window.DitenDataTable.createList({", script, StringComparison.Ordinal);
+        Assert.DoesNotContain("createCrudTable(", script, StringComparison.Ordinal); // ui-compliance CI-4
+        Assert.Contains("dataMode: 'client'", script, StringComparison.Ordinal);
+        Assert.Contains("window.bootstrap.Offcanvas.getOrCreateInstance(contactPanel())", script, StringComparison.Ordinal);
+        Assert.Contains("contacts: contacts.map(readContact)", script, StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public void FIX03_the_new_words_are_in_seven_languages()
+    {
+        string[] keys = ["TabsLabel", "EditContact", "ContactPanelNote", "HistoryActorUnknown"];
+        var english = Screen("en");
+        foreach (var language in Languages)
+        {
+            var rows = Screen(language);
+            foreach (var key in keys)
+            {
+                Assert.False(string.IsNullOrWhiteSpace(rows.GetValueOrDefault(key)), $"{language}: {key}");
+                if (language != "en") Assert.NotEqual(english[key], rows[key]);
+            }
+        }
     }
 
     // ── helpers ───────────────────────────────────────────────────────────────────────────────────────────────────

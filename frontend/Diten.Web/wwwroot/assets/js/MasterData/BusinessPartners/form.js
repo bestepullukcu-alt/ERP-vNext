@@ -8,6 +8,9 @@
  * read, the field says so and the form cannot be saved — it never falls back to a list of its own.
  *
  * There is no code field (the code is given on create and never changes) and an edit never sends roles (C-5).
+ *
+ * FIX-03 (Beste 2026-11-23): the contacts are a standard DataTable (shared list shell, client mode) and one contact is added /
+ * edited in the side panel. The contacts the request carries keep their shape: { contactId, type, name, email, phone }.
  */
 'use strict';
 
@@ -41,7 +44,6 @@ const BusinessPartnerForm = (function () {
             const hint = host.getAttribute('data-hint');
             if (hint) host.textContent = hint;
         });
-        form?.querySelectorAll('[data-contact-error]').forEach((host) => host.classList.add('d-none'));
         const summary = byId('businessPartnerFormErrors');
         if (summary) { summary.textContent = ''; summary.classList.add('d-none'); }
     };
@@ -90,58 +92,173 @@ const BusinessPartnerForm = (function () {
         }
     };
 
-    // ── contacts — a repeating group, 0..10 ──────────────────────────────────────────────────────────────────────
-    const contactsHost = () => byId('businessPartnerContacts');
-    const contactRows = () => Array.from(contactsHost()?.querySelectorAll('[data-contact-row]') || []);
-    const maxContacts = () => Number(contactsHost()?.getAttribute('data-max')) || 10;
-    const refreshContactsState = () => {
-        const count = contactRows().length;
-        byId('businessPartnerNoContacts')?.classList.toggle('d-none', count > 0);
-        const add = byId('btnAddContact');
-        if (add) {
-            add.disabled = count >= maxContacts();
-            add.title = count >= maxContacts() ? (L().ContactsLimit || '') : '';
-        }
-    };
-    const addContact = (contact) => {
-        const template = byId('businessPartnerContactTemplate');
-        const host = contactsHost();
-        if (!template || !host || contactRows().length >= maxContacts()) return;
-        const row = template.content.firstElementChild.cloneNode(true);
-        const set = (name, value) => {
-            const field = row.querySelector(`[data-contact="${name}"]`);
-            if (field && value !== null && value !== undefined) field.value = value;
-        };
-        if (contact) {
-            set('contactId', contact.contactId);
-            set('type', contact.type);
-            set('name', contact.name);
-            set('email', contact.email);
-            set('phone', contact.phone);
-        }
-        row.querySelector('[data-contact-remove]')?.addEventListener('click', () => {
-            row.remove();
-            refreshContactsState();
-        });
-        host.appendChild(row);
-        refreshContactsState();
-    };
-    const readContact = (row) => {
-        const value = (name) => String(row.querySelector(`[data-contact="${name}"]`)?.value ?? '').trim();
-        return {
-            contactId: orNull(value('contactId')),
-            type: value('type'),
-            name: value('name'),
-            email: orNull(value('email')),
-            phone: orNull(value('phone'))
-        };
-    };
+    // ── contacts — 0..10, a standard DataTable (client mode) fed from the form's own list; added / edited in the side panel ──
+    // MOD-0049-FU01 FIX-03 (Beste 2026-11-23): the table is the shared list shell (_ListShell, DataTable v2, data mode "client")
+    // driven by the shared list component (DitenDataTable.createList); a contact is added / edited in #offcanvasBusinessPartnerContact
+    // (the Golden Reference Slim panel). The list lives here until the partner is saved: the request body is unchanged.
+    const contactsTable = () => byId('dt-businesspartner-contacts');
+    const contactPanel = () => byId('offcanvasBusinessPartnerContact');
+    const panelInstance = () => (contactPanel() && window.bootstrap?.Offcanvas ? window.bootstrap.Offcanvas.getOrCreateInstance(contactPanel()) : null);
+    const maxContacts = () => Number(byId('businessPartnerContacts')?.getAttribute('data-max')) || 10;
+    const escapeHtml = (value) => String(value ?? '').replace(/[&<>"']/g, (ch) => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+    }[ch]));
+    const dash = '—';
+    const cell = (value) => (value === null || value === undefined || value === '' ? dash : escapeHtml(value));
+    const typeLabel = (type) => L()[`ContactType_${type}`] || L().ContactType_Other || dash;
+    let contacts = [];
+    let contactSeq = 0;
+    let contactsDt = null;
+    let editingUid = null;
+
+    const nextUid = () => { contactSeq += 1; return `contact-${contactSeq}`; };
+    const toContact = (source) => ({
+        uid: nextUid(),
+        contactId: orNull(String(source?.contactId ?? '').trim()),
+        type: String(source?.type ?? '').trim(),
+        name: String(source?.name ?? '').trim(),
+        email: orNull(String(source?.email ?? '').trim()),
+        phone: orNull(String(source?.phone ?? '').trim())
+    });
+    /** What is sent: exactly the contact shape the form always sent (contactId, type, name, email, phone). */
+    const readContact = (contact) => ({
+        contactId: contact.contactId,
+        type: contact.type,
+        name: contact.name,
+        email: contact.email,
+        phone: contact.phone
+    });
     /** The contact rule (pack §4.2): a name of 2..120, and an e-mail or a phone, each well formed when given. */
     const contactProblem = (contact) => {
         if (!contact.type || contact.name.length < 2 || contact.name.length > 120) return true;
         if (!contact.email && !contact.phone) return true;
         if (contact.email && (contact.email.length > 256 || !EMAIL.test(contact.email))) return true;
         return Boolean(contact.phone && !PHONE.test(contact.phone));
+    };
+
+    const refreshContactsState = () => {
+        const full = contacts.length >= maxContacts();
+        try { contactsDt?.button?.(0)?.enable?.(!full); } catch (error) { /* no toolbar button yet */ }
+        const add = contactsTable()?.closest('.card')?.parentElement?.querySelector('.add-new');
+        if (add) add.title = full ? (L().ContactsLimit || '') : '';
+    };
+    const redrawContacts = () => {
+        contactsDt?.ajax?.reload?.(null, false);
+        refreshContactsState();
+    };
+
+    const renderContactActions = (row) => window.DitenDataTable?.renderActions?.([
+        { key: 'editContact', className: 'text-body', icon: 'bx bx-edit', attrs: { 'data-id': row.uid, title: L().EditContact, 'aria-label': L().EditContact } },
+        { key: 'removeContact', className: 'text-danger', icon: 'bx bx-trash', text: L().RemoveContact, attrs: { 'data-id': row.uid } }
+    ]) || '';
+
+    const panelAlert = (sentence) => {
+        const box = byId('businessPartnerContactAlert');
+        if (!box) return;
+        box.textContent = sentence || '';
+        box.classList.toggle('d-none', !sentence);
+    };
+    const openContactPanel = (uid) => {
+        const contact = uid ? contacts.find((item) => item.uid === uid) : null;
+        if (uid && !contact) return;
+        if (!contact && contacts.length >= maxContacts()) {
+            showFieldError('contacts', L().ContactsLimit);
+            return;
+        }
+        editingUid = contact ? contact.uid : null;
+        const title = byId('offcanvasBusinessPartnerContactLabel');
+        if (title) title.textContent = (contact ? title.dataset.titleEdit : title.dataset.titleAdd) || title.textContent;
+        const typeSelect = byId('bpContactType');
+        if (typeSelect) typeSelect.value = contact?.type || typeSelect.options[0]?.value || '';
+        byId('bpContactName').value = contact?.name || '';
+        byId('bpContactEmail').value = contact?.email || '';
+        byId('bpContactPhone').value = contact?.phone || '';
+        panelAlert('');
+        panelInstance()?.show();
+    };
+    /** "Save" in the panel: the form's list only — nothing is sent until the partner is saved. */
+    const saveContactPanel = () => {
+        const draft = {
+            type: trimmed('bpContactType'),
+            name: trimmed('bpContactName'),
+            email: orNull(trimmed('bpContactEmail')),
+            phone: orNull(trimmed('bpContactPhone'))
+        };
+        if (contactProblem(draft)) {
+            panelAlert(L().ContactRule);
+            return;
+        }
+        if (editingUid) {
+            contacts = contacts.map((item) => (item.uid === editingUid ? Object.assign({}, item, draft) : item));
+        } else {
+            if (contacts.length >= maxContacts()) { panelAlert(L().ContactsLimit); return; }
+            contacts.push(Object.assign(toContact(null), draft));
+        }
+        editingUid = null;
+        errorHost('contacts')?.classList.add('d-none');
+        panelInstance()?.hide();
+        redrawContacts();
+    };
+    const removeContact = ({ id }) => {
+        contacts = contacts.filter((item) => item.uid !== id);
+        redrawContacts();
+    };
+
+    const initContacts = async (stored) => {
+        contacts = (Array.isArray(stored) ? stored : []).slice(0, maxContacts()).map(toContact);
+        const table = contactsTable();
+        if (!table || !window.DitenDataTable?.createList) return;
+        byId('btnSaveContact')?.addEventListener('click', saveContactPanel);
+        byId('formBusinessPartnerContact')?.addEventListener('submit', (event) => { event.preventDefault(); saveContactPanel(); });
+        // The table sits inside the partner's form: Enter in its search box must not save the partner.
+        table.closest('.card')?.addEventListener('keydown', (event) => {
+            if (event.key === 'Enter' && event.target?.matches?.('input')) event.preventDefault();
+        });
+
+        const list = await window.DitenDataTable.createList({
+            tableEl: table,
+            dataMode: 'client',
+            // The source is the form's own list (client mode): DataTables asks this function, never a URL.
+            ajax: (request, callback) => callback({ data: contacts.slice() }),
+            actions: { onRowAction: { editContact: ({ id }) => openContactPanel(id), removeContact } },
+            // The columns a reader may hide / order; there is no Save View button here (the toolbar is only "Add Contact").
+            savedView: {
+                moduleKey: 'MasterData',
+                pageKey: 'BusinessPartnerContacts',
+                saveViewColumnIndexes: [1, 2, 3, 4],
+                defaultVisibleColumnIndexes: [1, 2, 3, 4],
+                baseOrder: [[2, 'asc']]
+            },
+            config: {
+                order: [[2, 'asc']],
+                pageLength: 10,
+                language: { emptyTable: L().NoContacts },
+                buttons: [{
+                    text: `<i class="icon-base bx bx-plus icon-sm me-0 me-sm-2"></i><span class="d-none d-sm-inline-block">${escapeHtml(L().AddContact)}</span>`,
+                    className: 'add-new btn btn-primary',
+                    attr: { type: 'button', id: 'btnAddContact' },
+                    action: () => openContactPanel(null)
+                }],
+                columns: [
+                    { data: 'uid', name: 'control' },
+                    { data: 'type', name: 'type' },
+                    { data: 'name', name: 'name' },
+                    { data: 'email', name: 'email' },
+                    { data: 'phone', name: 'phone' },
+                    { data: 'uid', name: 'action' }
+                ],
+                columnDefs: [
+                    { targets: 0, className: 'control', searchable: false, orderable: false, responsivePriority: 2, render: () => '' },
+                    { targets: 1, render: (data, type) => (type === 'display' ? escapeHtml(typeLabel(data)) : typeLabel(data)) },
+                    { targets: 2, render: (data) => `<span class="fw-medium text-heading">${cell(data)}</span>` },
+                    { targets: [3, 4], render: (data) => (data ? `<span dir="ltr">${escapeHtml(data)}</span>` : dash) },
+                    { targets: -1, searchable: false, orderable: false, className: 'cell-fit all text-end pe-3', render: (data, type, row) => renderContactActions(row) }
+                ],
+                initComplete: () => refreshContactsState()
+            }
+        });
+        contactsDt = list?.dt || null;
+        refreshContactsState();
     };
 
     // ── the request ──────────────────────────────────────────────────────────────────────────────────────────────
@@ -158,7 +275,7 @@ const BusinessPartnerForm = (function () {
                 addressLine: orNull(trimmed('bpAddressLine')),
                 postalCode: orNull(trimmed('bpPostalCode'))
             },
-            contacts: contactRows().map(readContact)
+            contacts: contacts.map(readContact)
         };
         if (isEdit()) {
             // The read this edit was made on; roles are never sent on an edit.
@@ -180,12 +297,14 @@ const BusinessPartnerForm = (function () {
         if (payload.address.city.length < 1 || payload.address.city.length > 100) fail('city');
         if (payload.address.postalCode !== null && !/^[A-Za-z0-9 -]{1,20}$/.test(payload.address.postalCode)) fail('postalCode');
         if (!isEdit() && payload.roles.length === 0) fail('roles');
-        contactRows().forEach((row) => {
-            if (contactProblem(readContact(row))) {
-                row.querySelector('[data-contact-error]')?.classList.remove('d-none');
-                clean = false;
-            }
-        });
+        // The panel already refused a bad contact; a list that still holds one (or too many) is said at the table.
+        if (payload.contacts.length > maxContacts()) {
+            showFieldError('contacts', L().ContactsLimit);
+            clean = false;
+        } else if (payload.contacts.some(contactProblem)) {
+            showFieldError('contacts', L().ContactRule);
+            clean = false;
+        }
         return clean;
     };
 
@@ -258,14 +377,12 @@ const BusinessPartnerForm = (function () {
         if (!form) return;
         let stored = [];
         try { stored = JSON.parse(byId('businesspartner-contacts')?.textContent || '[]') || []; } catch (error) { stored = []; }
-        stored.forEach(addContact);
-        refreshContactsState();
-        byId('btnAddContact')?.addEventListener('click', () => addContact(null));
+        initContacts(stored);
         form.addEventListener('submit', submit);
         loadCountries();
     };
 
-    return { init, buildPayload, validate, contactProblem };
+    return { init, buildPayload, validate, contactProblem, openContactPanel, saveContactPanel, removeContact };
 })();
 
 document.addEventListener('DOMContentLoaded', () => { BusinessPartnerForm.init(); });

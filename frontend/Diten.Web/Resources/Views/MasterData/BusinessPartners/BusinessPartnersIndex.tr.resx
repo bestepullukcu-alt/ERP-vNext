@@ -117,4 +117,8 @@
   <data name="Error.EXPORT_TOO_LARGE" xml:space="preserve"><value>Dışa aktarım 50.000 satırı aşıyor. Süzgeci daraltıp yeniden deneyin.</value></data>
   <data name="Error.MDM_BP_STORE_UNAVAILABLE" xml:space="preserve"><value>Veri şu an kaydedilemiyor. Yeniden deneyin.</value></data>
   <data name="Error.MDM_BP_UNEXPECTED_ERROR" xml:space="preserve"><value>Beklenmeyen bir hata oluştu.</value></data>
+  <data name="TabsLabel" xml:space="preserve"><value>İş ortağı bölümleri</value></data>
+  <data name="EditContact" xml:space="preserve"><value>Kişiyi Düzenle</value></data>
+  <data name="ContactPanelNote" xml:space="preserve"><value>Kişi, iş ortağıyla birlikte kaydedilir.</value></data>
+  <data name="HistoryActorUnknown" xml:space="preserve"><value>Bilinmeyen kullanıcı</value></data>
 </root>
