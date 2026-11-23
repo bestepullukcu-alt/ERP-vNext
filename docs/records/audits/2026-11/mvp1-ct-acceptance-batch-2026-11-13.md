@@ -510,3 +510,38 @@ tabanıyla karşılaştırıldı.
   Sabotaj: çıkarma satırı kaldırıldı → 1 kırmızı (`A_42_KB_cookie_token_reaches_downstream_once_in_Authorization_and_under_the_64_KB_ceiling`);
   geri alındı, ağaç temiz.
 - Not: 64 KB tavan değişmedi; tarayıcı → gateway yönünde token bir kez gidiyor. Kalıcı çözüm (izinleri token'dan çıkarmak) backlog'da (Ali).
+
+### Dev ortamı: RCS-001 kayıt kodu bağlantısı + GMG grup öneki (CT, Beste onayı 2026-11-23)
+
+- Bulgu: dev'de MDM `RecordCodeAllocator` ve Platform `TrustedRecordCodeCredential:Mdm` boştu → MDM her ortak kayıt kodu isteğini
+  "port not configured" ile reddediyordu (ekran: "Kod servisine ulaşılamadı"; 503, kayıt yok). Ortak kayıt kodu servisini dev'de kullanan ilk modül.
+- Bağlama (repo değişikliği yok): sır repo dışında `%LOCALAPPDATA%\Diten\dev-secrets` (kullanıcı profili), iki pencereye yalnız süreç ortamıyla
+  (komut satırında yok, basılmadı). Betik: CT scratchpad `start-platform-mdm-recordcode.ps1`. Bağlama: kimlik `mdm-dev-recordcode`, tüketici
+  `DITENMDMSERVICE`, hedef `TRUSTED_RECORD_CODE_ALLOCATE`, türler BPT/BNK/BAC/AGR.
+- Sonra Platform 409 `GROUP_PREFIX_MISSING`: `record_code_group_prefixes` boştu. Platform yöneticisi oturumuyla
+  `PUT /api/admin/tenants/97c59330…/record-code-group-prefix` (gövdesiz) → 200 `GMG`, 08:47:13Z; ilk kodla kilitlendi 08:48:19Z.
+  (İlk deneme GW-HDR-01 öncesi 431 idi.)
+
+### MOD-0049-FU01 canlı tur (CT, 2026-11-23) · AC-24 PASS, AC-15 kısmi
+
+- İzinler: Beste Admin'e 6 `mdm.business-partners.*` iznini rol ekranından verdi (Admin 687 izin); yeniden girişten önce sayfa 403 (beklenen).
+- AC-24 (tr): oluştur `CT-TEST Lojistik A.Ş.` (3PL, TR, İstanbul) → ayrıntı → düzenle (İlçe Kadıköy, PUT 204) → pasifleştir (gerekçe; Düzenle düğmesi
+  kayboldu) → etkinleştir (Düzenle geri geldi); Geçmiş sekmesi Oluşturuldu / Güncellendi olaylarını gösteriyor. (en): form / ayrıntı / düzenle
+  (posta kodu 34710) / Deactivate / Activate İngilizce metinlerle. Ağ: tüm istekler 5001 same-origin vekil (`/MasterData/BusinessPartners/api…`);
+  tarayıcıdan 5059 ya da 5000'e istek 0.
+- AC-15: kod **GMG-BPT-000001** (id 1403f89f-cb79-4df1-a15f-8d9efd98f65f); `role=ThirdPartyLogistics&status=Active` → 1, `status=Inactive` → 0;
+  kod servisi kullanılamazken oluşturma 503 ve kayıt yok (bağlama öncesi iki deneme — Platform durdurularak ayrıca ölçülmedi); başka kiracı 404
+  açık (ikinci kiracı kullanıcısı gerekir). `run_record.py` kaydı alınmadı — bu kayıt canlı kanıttır.
+- Bilinen: ülke Türkçe ekranda "TR — Turkey" / ayrıntıda "TR" (referans veri Türkçe etiketi yok, önceki bulgu).
+- **Beste tasarım bulguları (2026-11-23, açık — düzeltme işi):** (1) ayrıntı sayfası sekmeleri standart değil → Work Center sekme düzeni;
+  (2) Geçmiş sekmesi tablo yerine Work Center "Etkinlik & Yorum" benzeri zaman çizelgesi; (3) oluşturma / düzenleme formundaki iletişim kişileri
+  standart DataTable olmalı, kişi ekleme Golden Reference'taki gibi offcanvas.
+
+### MOD-0040-FU02 CT-2 canlı sayım (CT, 2026-11-23) · PASS
+
+- Abonelik planı: Platform yöneticisi ekranından `CT-TEST Plan` → **PLN-000001**; 8 planın 1'i `^PLN-[0-9]{6,}$`, 7 eski plan kodunu korudu
+  (FREE, STARTER, PROFESSIONAL, ENTERPRISE, 3 deneme), `CreatedAt`'siz plan 0.
+- Görev türü: kiracı ekranından `CT-TEST Görev Türü` → **GMG-TTY-000001** (önerilen kod formda göründü); 1 / 1 `^[A-Z]{2,5}-TTY-[0-9]{6,}$`,
+  `CreatedAt`'siz 0. Admin'e `platform.tasks.task-types.manage` Beste tarafından verildi.
+- Gözlem: kiracı kullanıcısına dönüşte bir giriş denemesi `/account/login?reason=tenant-unavailable`'a düştü (Platform kiracıyı Aktif gösteriyor);
+  sonraki giriş çalıştı. Neden ölçülmedi (Web liveness önbelleği şüphesi) — izlemede.
