@@ -560,3 +560,16 @@ tabanıyla karşılaştırıldı.
 - **Önerilen FU (Beste kararı bekliyor):** (a) vaka açılışında herhangi bir sevkiyat okuması `Unavailable` ise vakayı DOC anahtarıyla dondurmak yerine
   açmayı reddet / uyar ve yeniden denet (kapsam açılışta donuyor); (b) okuma için tek yeniden deneme ya da soğuk başlangıçta daha geniş bütçe;
   (c) ekran metnini `Unavailable` / `Forbidden` / `NotFound` için ayrı yaz (7 dil).
+
+### MOD-0049-FU01 FIX-03 (İş Ortakları ekranları standarda, `e5e953edf` + `6c5e128c7`, Beste 2026-11-23) · VERIFIED kod (2026-11-23)
+
+- Kapsam 15 dosya (+710 / −165), yalnız İş Ortakları Web ekranları; ortak dosya / başka modül / MDM değişmedi. Ayrıntı sekmeleri `/WorkCenterNext/Details`
+  sekme şeridi sınıfları (`wcn-detail-tabcard`, `wcn-tabs`, `wc-tab-compact`, sayaçlar); Geçmiş → `ul.wcn-audit` zaman çizelgesi (yorum kutusu yok,
+  veri `/api/{id}/history`); kişiler → `_ListShell` + `DitenDataTable.createList` (istemci modu), ekle / düzenle `_ContactOffcanvas` (Golden Slim deseni,
+  `data-dt-primary="enter"`); gönderim gövdesi aynı. Yeni anahtarlar 7 dilde. (Golden Compact'ta offcanvas yok — DataTable Compact'tan, offcanvas Slim'den.)
+- CT (ayrık LF worktree, `6c5e128c7`): `Diten.Web.Tests` 4916 / 4915 / 1 (taban kırmızı `ReturnDetailsBehaviorTests.DetailsJs_shows_names_not_ids…`;
+  geliştirici tabanında da var) — yeni kırmızı 0; vitest 332 dosya, 2 kırmızı dosya (`dialog-one-implementation`, `wcn-dialog-one-language` —
+  Windows yol ayırıcısı ortam kırmızıları, geliştirici taban listesinde) — İş Ortakları ile ilgisiz. Sabotaj: `_Form.cshtml`'den `_ContactOffcanvas`
+  partial'ı kaldırıldı → 2 kırmızı (`FIX03_the_contacts_are_a_standard_client_datatable_edited_in_a_side_panel` Create / Edit); geri alındı, ağaç temiz.
+- Geliştirici: UIC seçici 61 PASS, verify_datatable tek boşluk tabanla aynı (`#offcanvasDetailsPreview`, Index). Dev'de test kaydı `GMG-BPT-000002`.
+- Açık (Beste'ye soruldu): zaman çizelgesinde kişi adı yerine "Bilinmeyen kullanıcı" — geçmiş verisi yalnız kullanıcı kimliği taşıyor, ad çözülmüyor.
