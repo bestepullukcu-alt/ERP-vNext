@@ -78,3 +78,30 @@ Kaynak: Beste, 2026-11-23 (CT önerisi kabul: "tamam uygun"). Bu kayıt onay sat
    `bbdc0ae1…`, `c9935483…`) yalnız metin düzeltmesi için geçersiz kılar. Her paketin bir sonraki gerçek revizyonunda kapatılır; inceleme
    dosyalarındaki 2026-11-20 son tarihi bu kararla "paketin bir sonraki revizyonu" olur. Davranış, AC ve kapsam etkisi yok (incelemelerin
    kendi değerlendirmesi).
+
+## D152 — WP-0217-DL1 hazırlık kararları (K-1…K-6, P-6 / P-7 / P-8 / P-9) (2026-11-23)
+
+Kaynak: Beste, 2026-11-23 — CT önerileri kabul ("önerilerin ile devam et"). Taslak: WP-0217-DL1 v0.1 (CT scratch; depoya dağıtım günü alınır).
+Bu kayıt onay satırı değildir; paket metni, AC'ler ve `status` değişmez.
+
+1. **D152/1 — K-1 manifest modül kodu:** `contract-lifecycle-management-clm` (paket slug'ı; MOD-0289 deseni). FU27 DL-3 / DL-4 aynı değeri kullanır;
+   Ali'ye bildirilir.
+2. **D152/2 — K-2:** D141/2–3 deseni MOD-0217'ye de uygulanır: `Contract` / `ContractVersion` `MdmDocumentClassMaps` içinde `StrictByDesignRoots`'a,
+   koleksiyonlar teslim deposu ve `AuditIntentTenantPartitionDiscoveryRepository` listesine eklenir (yalnız ekleme; MOD-0290 dosyalarında D147
+   kapsamı dışına çıkılmaz — gerekirse DUR).
+3. **D152/3 — K-3 `MasterDataAuditOperation` üye adları:** `ContractCreated`, `ContractUpdated`, `ContractDeleted`, `ContractVersionCreated`,
+   `ContractVersionUpdated`, `ContractVersionValueWritten`, `ContractValueRead` (yalnız ekleme, var olan numaralar değişmez).
+4. **D152/4 — K-4 okuma niyeti:** Platform `AuditOperation` enum'una yalnız ekleme olarak `Read` değeri eklenir; `ContractValueRead` → `Read`.
+   Platform sahibi kararı (Beste). Eşleme ve enum eki P-9 eş işinde yapılır.
+5. **D152/5 — K-5 AC-23 Mongo değişkeni:** paketin "suite'in kendi URI değişkeni" ifadesi var olan `DITEN_TEST_MONGOD` + `DITEN_REQUIRE_OWNED_MONGO=1`
+   ile karşılanır (27017 reddi `MdmTestMongo`'da).
+6. **D152/6 — K-6 uygulayıcı:** WP-0217-DL1 kodunu merkez geliştirici oturumu yazar (Treasury işi bizde — r10); MDM sahibi Ali'ye bilgi verilir
+   (paketteki Y-2 TBD bu kararla kapanır).
+7. **D152/7 — P-6 / P-7:** WP-0289-DL1 deseni: DL-1 kabulü FU27 DL-3 / DL-4 kodunu beklemez; `mdm.contracts.*` izinlerinin rol şablonu bağı FU27
+   gelince yapılır, o zamana kadar kiracı yöneticisi izinleri elle verir (D144/4 ara dönem kuralı deseni). FU27 kapıları FU27'nin kendi kabulünde
+   kapanır.
+8. **D152/8 — P-8:** dev ortamında MDM kayıt kodu kimlik bilgisi `AGR`'yi zaten taşıyor (başlatma betiği, BPT / BNK / BAC / AGR) — kapalı.
+9. **D152/9 — P-9:** Platform merkezi denetim eşlemesine Contract / ContractVersion satırları (D152/3–4) eş iş olarak açılır:
+   `P12-PLATFORM-CONTRACT-AUDIT-MAP-01` (P-12 dersi: DL-1 kabulünden önce hatta olur).
+10. **D152/10 — sıra:** D150 onay satırı + WP-0289-DL1 kabul kaydı main'den temiz bir docs dalıyla PR'a gider (Beste onayı); WP-0217-DL1 Expected
+    HEAD o PR'ın main'e girdiği commit olur.

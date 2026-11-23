@@ -616,3 +616,11 @@ tabanıyla karşılaştırıldı.
 - İş Ortakları menü `SortOrder` 336 → **337** onaylandı (main'de Banka 336).
 - Aktör adları: kullanıcı görme iznine (`auth.users.lookup`) sahip herkes görür — bugünkü davranış aynen kalır; izni olmayana
   "Bilinmeyen kullanıcı". Değişiklik yok.
+
+### Sahip kararı — MOD-0177-FU01 okuma nedeni metni (Beste 2026-11-23)
+
+- "c" (erişilemedi / yetki yok / bulunamadı ayrı metin) kabul; ölçüm (MOD-0177-FU01-READTEXT-01, kod yazılmadan durdu): neden vakada saklanmıyor,
+  `RecallScopeItem` / RECALL `CustomerDisplay` (`additionalProperties: false`) paket dışı alan istiyor. Karar **seçenek 1**: MOD-0177-FU01 paket
+  revizyonu + RECALL sözleşmesi 1.11.0 (yalnız ekleme: `RecallScopeItem.CustomerSourceReason` ve ScopeItem / CustomerRow'da isteğe bağlı neden
+  üyesi); vaka ve iz ekranında üç metin, 7 dilde YENİ anahtarlar (var olan `Recall.Read.*` teslim sütununda kalır). Eski vakalarda metin yok.
+  Revizyon → CT-APR-02 → CT-APR-01 (onaylayan MOD-0177-FU01 sahibi) → WP.
