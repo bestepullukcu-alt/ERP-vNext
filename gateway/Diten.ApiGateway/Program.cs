@@ -34,6 +34,15 @@ var builder = WebApplication.CreateBuilder(args);
  * Pages on the `proxy-profile` were never affected: their MVC controller reads the HttpOnly
  * cookie server-side and forwards a clean `Authorization: Bearer`, so the browser's cookies
  * never travel to the gateway at all. That asymmetry is why only half the screens broke.
+ *
+ * 2026-11-23 (GW-HDR-01, Beste): the DOUBLE token downstream is removed. The gateway promotes
+ * the access_token cookie to "Authorization: Bearer", and Ocelot used to forward the Cookie
+ * header as well, so every service received the token twice (~85 KB for a 42 KB token) and
+ * answered 431 at its own 64 KB ceiling (Auth, then Platform). Once Authorization is present,
+ * access_token and access_tokenC1..CN are now dropped from the Cookie header right before
+ * Ocelot (AuthTokenCookies.RemoveAccessTokenCookiesWhenAuthorized); every other cookie is
+ * forwarded unchanged. The 64 KB ceiling below is NOT changed: the browser still sends the
+ * token cookies to the gateway once, and the token keeps growing until the backlog item lands.
  */
 builder.WebHost.ConfigureKestrel(options =>
 {
@@ -185,6 +194,14 @@ app.Use(async (context, next) =>
 app.UseAuthentication();
 app.UseMiddleware<TenantResolutionMiddleware>();
 app.UseAuthorization();
+
+// GW-HDR-01 — the token now travels as Authorization; stop Ocelot forwarding it a second time in the Cookie header.
+// Ordered AFTER authentication and TenantResolutionMiddleware (both read the cookie) and BEFORE Ocelot (which copies it).
+app.Use(async (context, next) =>
+{
+    AuthTokenCookies.RemoveAccessTokenCookiesWhenAuthorized(context.Request);
+    await next();
+});
 
 await app.UseOcelot();
 
