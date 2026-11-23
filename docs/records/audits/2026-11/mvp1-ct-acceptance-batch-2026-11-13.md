@@ -573,3 +573,20 @@ tabanıyla karşılaştırıldı.
   partial'ı kaldırıldı → 2 kırmızı (`FIX03_the_contacts_are_a_standard_client_datatable_edited_in_a_side_panel` Create / Edit); geri alındı, ağaç temiz.
 - Geliştirici: UIC seçici 61 PASS, verify_datatable tek boşluk tabanla aynı (`#offcanvasDetailsPreview`, Index). Dev'de test kaydı `GMG-BPT-000002`.
 - Açık (Beste'ye soruldu): zaman çizelgesinde kişi adı yerine "Bilinmeyen kullanıcı" — geçmiş verisi yalnız kullanıcı kimliği taşıyor, ad çözülmüyor.
+
+### MOD-0177 FIX-UI-01 (`2534436c2`) + WEB-ACTOR-NAME-01 (`bc693707c`) (Beste 2026-11-23) · VERIFIED kod (2026-11-23)
+
+- FIX-UI-01: `/Recall/Cases/Details` sekmeleri WorkCenterNext şeridi (`wcn-detail-tabcard`, `wcn-tabs`, `wc-tab-compact`), altı sekme tablosu `_ListShell`
+  (client) + `DitenDataTable.createList`, zaman çizelgesi `ul.wcn-audit`; sunucu çağrıları / gövdeler aynı ("Dahil / hariç kaydet" işaretleri sayfa
+  durumundan — sayfalamalı liste). 1 yeni anahtar 7 dilde. Sekme tablolarında dışa aktarma / görünüm kaydı YOK (karar Beste'ye soruldu); boş tablo metni
+  ortak `dt-defaults`. Vakalar listesi zaten standarttı (değişmedi).
+- WEB-ACTOR-NAME-01: yalnız İş Ortakları — `BusinessPartnersController.History` benzersiz aktör kimliklerini (≤ 40) Web'in mevcut çözümleyicisiyle
+  (`QuarantinePeople.ResolveAsync` → AuthService `GET /api/users/{id}/display-label`, çağıranın token'ı, kiracı kapsamlı) `actorName` olarak ekler;
+  çözülemeyen → "Bilinmeyen kullanıcı", kimlik çizilmez. Recall zaman çizelgesi DEĞİŞMEDİ: sahip kararı 1-A / WP-MVP1-NAMES1 (§19.23) — ad servisin
+  işlem anında sakladığı addır (RC-2026-0004'te "Admin User" görünüyor); commit mesajındaki "recall case" ifadesi kapsamı aşar, kod yalnız İş Ortakları.
+  Ad yalnız `auth.users.lookup` taşıyan okuyucuya görünür (açık karar, Auth / Ali).
+- CT (ayrık LF worktree, `bc693707c`): `Diten.Web.Tests` 4924 / 4923 / 1 (taban kırmızı `ReturnDetailsBehaviorTests…`) — yeni kırmızı 0; vitest 5810 / 5808 / 2
+  (taban ortam kırmızıları `dialog-one-implementation`, `wcn-dialog-one-language`). Sabotaj: `actorName` ataması kaldırıldı → 1 kırmızı
+  (`ACTORNAME_the_history_door_names_each_distinct_actor_id_once_with_the_callers_token`); fr resx'ten `Recall.CaseTab.Label` silindi → 2 kırmızı
+  (`RecallCaseFixUi01WebTests.The_tab_strip_name_is_in_the_seven_tenant_languages`, `RecallWebTests.Seven_languages_carry_exactly_the_Recall_keys_with_real_text`);
+  geri alındı, ağaç temiz. Geliştirici: UIC seçici 176 PASS, tarayıcı (geçici 5102) tr / en, 375 px.
