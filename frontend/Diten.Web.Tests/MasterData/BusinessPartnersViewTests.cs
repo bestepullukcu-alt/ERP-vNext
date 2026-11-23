@@ -836,6 +836,100 @@ public sealed class BusinessPartnersViewTests(WebApplicationFactory<Program> fac
         Assert.Contains("fetch(`${endpoint}/${encodeURIComponent(id)}/history`", script, StringComparison.Ordinal);
     }
 
+    // ── WEB-ACTOR-NAME-01 (Beste 2026-11-23) — the history names its people (the Web's door reads the label, MDM is unchanged) ──
+
+    private const string NamedActor = "3c9a1f2e-7b4d-4e61-9a2c-5d8e0f1a2b3c";
+    private const string OtherTenantActor = "5d1b2e3f-0a4c-4d6e-8f7a-9b0c1d2e3f4a";
+    private const string ForbiddenActor = "6e2c3f4a-1b5d-4e7f-9a8b-0c1d2e3f4a5b";
+
+    private static RecordingHandler HistoryWire(Func<string, HttpResponseMessage>? auth = null) => new(HttpStatusCode.OK, string.Empty, request =>
+    {
+        var url = request.RequestUri!.OriginalString;
+        HttpResponseMessage Json(HttpStatusCode status, string body) => new(status) { Content = new StringContent(body, Encoding.UTF8, "application/json") };
+        if (url.EndsWith("/history", StringComparison.Ordinal))
+        {
+            return Json(HttpStatusCode.OK, $$"""
+                {"data":[
+                  {"eventType":"updated","actor":"{{NamedActor}}","occurredAt":"2026-11-23T09:00:00Z","changedFields":["City"]},
+                  {"eventType":"created","actor":" {{NamedActor.ToUpperInvariant()}} ","occurredAt":"2026-11-20T09:00:00Z"},
+                  {"eventType":"activated","actor":"{{OtherTenantActor}}","occurredAt":"2026-11-19T09:00:00Z"},
+                  {"eventType":"deactivated","actor":"{{ForbiddenActor}}","occurredAt":"2026-11-18T09:00:00Z"},
+                  {"eventType":"updated","actor":"system","occurredAt":"2026-11-17T09:00:00Z"}
+                ]}
+                """);
+        }
+
+        if (auth is not null) return auth(url);
+        if (url.EndsWith($"/api/users/{NamedActor}/display-label", StringComparison.Ordinal))
+            return Json(HttpStatusCode.OK, $$$"""{"data":{"userId":"{{{NamedActor}}}","displayLabel":"Ayşe Yılmaz","labelState":"Named"}}""");
+        if (url.EndsWith($"/api/users/{ForbiddenActor}/display-label", StringComparison.Ordinal))
+            return Json(HttpStatusCode.Forbidden, """{"isSuccessful":false,"errors":["forbidden"]}""");
+        return Json(HttpStatusCode.NotFound, """{"isSuccessful":false,"errors":["not found"]}"""); // another tenant's user = a missing user
+    });
+
+    private static JsonElement[] HistoryEntries(IActionResult result)
+    {
+        var content = Assert.IsType<ContentResult>(result);
+        Assert.Equal(200, content.StatusCode);
+        return JsonDocument.Parse(content.Content!).RootElement.GetProperty("data").EnumerateArray().ToArray();
+    }
+
+    [Fact]
+    public async Task ACTORNAME_the_history_door_names_each_distinct_actor_id_once_with_the_callers_token()
+    {
+        var wire = HistoryWire();
+        var entries = HistoryEntries(await Controller(wire, [Read]).History(PartnerId, CancellationToken.None));
+
+        // MDM's answer, in MDM's order; the named id (twice, once in another spelling) gets the name, nothing else does
+        Assert.Equal(["updated", "created", "activated", "deactivated", "updated"], entries.Select(e => e.GetProperty("eventType").GetString()));
+        Assert.Equal("Ayşe Yılmaz", entries[0].GetProperty("actorName").GetString());
+        Assert.Equal("Ayşe Yılmaz", entries[1].GetProperty("actorName").GetString());
+        Assert.All(entries.Skip(2), e => Assert.False(e.TryGetProperty("actorName", out _)));
+        Assert.Equal(NamedActor, entries[0].GetProperty("actor").GetString()); // the trail itself is not rewritten
+
+        // one MDM read, then one label read per DISTINCT id (never for "system"), each with the reader's token and tenant
+        Assert.Equal($"{Gateway}/api/mdm/business-partners/{PartnerId}/history", wire.Requests[0].Url);
+        var labels = wire.Requests.Skip(1).ToList();
+        Assert.Equal(
+            new[] { NamedActor, OtherTenantActor, ForbiddenActor }.Select(id => $"{Gateway}/api/users/{id}/display-label").Order(StringComparer.Ordinal),
+            labels.Select(r => r.Url).Order(StringComparer.Ordinal));
+        Assert.All(labels, r =>
+        {
+            Assert.Equal("GET", r.Method);
+            Assert.Equal("Bearer synthetic-business-partner", r.Headers.GetValueOrDefault("Authorization"));
+            Assert.Equal(wire.Requests[0].Headers.GetValueOrDefault("X-Tenant-Id"), r.Headers.GetValueOrDefault("X-Tenant-Id"));
+        });
+    }
+
+    [Fact]
+    public async Task ACTORNAME_when_no_name_can_be_read_the_history_is_answered_unnamed_and_never_fails()
+    {
+        var down = HistoryWire(_ => throw new HttpRequestException("auth down"));
+        var entries = HistoryEntries(await Controller(down, [Read]).History(PartnerId, CancellationToken.None));
+        Assert.Equal(5, entries.Length);
+        Assert.All(entries, e => Assert.False(e.TryGetProperty("actorName", out _)));
+
+        var unnamed = HistoryWire(url => new HttpResponseMessage(HttpStatusCode.OK)
+        {
+            Content = new StringContent("""{"data":{"userId":"x","displayLabel":null,"labelState":"Unnamed"}}""", Encoding.UTF8, "application/json")
+        });
+        Assert.All(HistoryEntries(await Controller(unnamed, [Read]).History(PartnerId, CancellationToken.None)),
+            e => Assert.False(e.TryGetProperty("actorName", out _)));
+    }
+
+    [Fact]
+    public async Task ACTORNAME_a_refused_history_is_relayed_as_before_and_no_name_is_read()
+    {
+        var wire = new RecordingHandler(HttpStatusCode.NotFound, """{"isSuccessful":false,"errorCodes":[{"code":"business_partner_not_found"}]}""");
+        var result = await Controller(wire, [Read]).History(PartnerId, CancellationToken.None);
+        Assert.Equal(404, Assert.IsAssignableFrom<Microsoft.AspNetCore.Mvc.Infrastructure.IStatusCodeActionResult>(result).StatusCode);
+        Assert.Single(wire.Requests);
+
+        var denied = new RecordingHandler(HttpStatusCode.OK, "{}");
+        Assert.Equal(403, Assert.IsAssignableFrom<Microsoft.AspNetCore.Mvc.Infrastructure.IStatusCodeActionResult>(await Controller(denied, ["mdm.brands.read"]).History(PartnerId, CancellationToken.None)).StatusCode);
+        Assert.Empty(denied.Requests);
+    }
+
     [Theory]
     [InlineData("Create")]
     [InlineData("Edit")]
