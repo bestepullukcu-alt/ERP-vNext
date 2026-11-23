@@ -57,7 +57,7 @@ Kaynak: Beste (Platform sahibi, Treasury CT işi bizde — r10), 2026-11-23: "WP
    kabulünden sonra sıradaki Treasury dilimi olarak açılır. D145/2'deki "§8 teslim sırası" koşulu MOD-0217 için bu sırayla okunur;
    diğer üyelerin sırası (TRM-S2 MOD-0126 DL-1'den sonra; TRM-S3 MOD-0140 1.3.0'dan sonra) değişmedi.
 2. **D150/2 — kalan bağlar:** MOD-0217'nin kendi dilim kapıları (Ready-for-dev Checklist '— DL-1 için' maddeleri; MOD-0023 iş akışı
-   bağı dahil) ve sürüme bağlı onay satırı (`46b25e6c…`) aynen geçerli. RCS-001 kayıt kodu portu MOD-0289 ile tektir: MOD-0289 DL-1'i
+   bağı DL-3 kapısında, öne alma onu değiştirmez) ve sürüme bağlı onay satırı (`46b25e6c…`) aynen geçerli. RCS-001 kayıt kodu portu MOD-0289 ile tektir: MOD-0289 DL-1'i
    açtı, MOD-0217 tüketir (paket Repo Scope); ikinci tanım yazılmaz.
 3. **D150/3 — F-1:** 2026-11-16 bağımsız incelemenin (`docs/records/reviews/DCP-011/2026-11-16-293fdab5.md`) F-1 düşük bulgusu
    (üye olmayanlar tablosunda MOD-0220 "belge PASS; §22 `proposed`") bu revizyonda güncel duruma çekildi: §22 onaylı (`1b1a0680…`,
