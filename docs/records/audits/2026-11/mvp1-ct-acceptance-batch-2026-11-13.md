@@ -495,3 +495,18 @@ tabanıyla karşılaştırıldı.
   52 ad geliştirici tabanıyla (`e478ea496`) birebir — yeni kırmızı 0; yeni test yeşil. Sabotaj: tavan 64 KB → 1 kırmızı (yeni test); geri alındı, ağaç temiz.
 - Risk notu: direct-gateway sayfalarından Platform / MDM / CRM gibi diğer servislere giden istekler aynı ≈ 85 KB ile o servislerin 64 KB tavanına
   çarpabilir — ölçülmedi.
+
+### GW-HDR-01 (Gateway: token çerezi Authorization'a taşınınca arkaya iletilmez, `114ef3df1`, Beste 2026-11-23) · VERIFIED kod (2026-11-23)
+
+- Canlı bulgu (CT, 2026-11-23): Platform yöneticisi oturumuyla `POST :5000/api/admin/tenants/97c59330…/record-code-group-prefix` → 431;
+  aynı çerezlerle Gateway `/health` 200 → 431 arkadaki Platform'dan (token çerez + Authorization ikilemesi, 64 KB tavan). AUTH-HDR-01'in genel hali.
+- Kapsam 3 dosya (+308): `Authentication/AuthTokenCookies.cs` (`RemoveAccessTokenCookiesWhenAuthorized`, `StripAccessTokenCookies`:
+  `access_token` ve `access_tokenC<n>` büyük/küçük harf duyarsız; benzer adlar kalır; diğer çerezler sırasıyla kalır; Authorization yoksa
+  değişiklik yok), `Program.cs` (ara katman `UseAuthorization` ile `UseOcelot` arasında; kimlik doğrulama ve TenantResolutionMiddleware çerezi
+  okuduktan sonra), yeni `AccessTokenCookieForwardingTests` (5 birim + 1 uçtan uca gerçek Program/Ocelot/ocelot.json, 42 KB token 12 parça).
+  Tavanlar, `ocelot.json`, servisler, Auth/Web değişmedi.
+- Geliştirici ölçümü: arkadaki hiçbir servis `access_token` / `refresh_token` / `auth_ticket` çerezini okumuyor (Auth refresh / logout gövdeden).
+- CT (ayrık LF worktree `erp-vnext-wt-ct-lf`, `114ef3df1`): `Diten.ApiGateway.Tests` 390 / 390 (taban `b4116e3d2` 384 / 384; +6 yeni, kırmızı 0).
+  Sabotaj: çıkarma satırı kaldırıldı → 1 kırmızı (`A_42_KB_cookie_token_reaches_downstream_once_in_Authorization_and_under_the_64_KB_ceiling`);
+  geri alındı, ağaç temiz.
+- Not: 64 KB tavan değişmedi; tarayıcı → gateway yönünde token bir kez gidiyor. Kalıcı çözüm (izinleri token'dan çıkarmak) backlog'da (Ali).
