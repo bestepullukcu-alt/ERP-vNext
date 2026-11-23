@@ -39,7 +39,10 @@
         'Deactivate', 'Deactivated', 'DeactivateTitle', 'Edit', 'EmptyState', 'ErrorOccurred', 'FormInvalid',
         'HistoryEmpty', 'HistoryLoadFailed', 'LegalName', 'Loading', 'MaskedBadge', 'ReasonLabel', 'ReasonLength',
         'Roles', 'ShortName', 'ShowAll', 'Status', 'Status_Active',
-        'Status_Inactive', 'Unknown', 'UpdatedAt', 'View'
+        'Status_Inactive', 'Unknown', 'UpdatedAt', 'View',
+        // FIX-03 — the contacts table + panel and the history timeline.
+        'AddContact', 'EditContact', 'RemoveContact', 'NoContacts', 'ContactRule', 'ContactsLimit', 'ContactType_Other',
+        'HistoryActorUnknown', 'HistoryReason'
     ].concat(Object.keys(window.BusinessPartnerErrorKeys).map((code) => window.BusinessPartnerErrorKeys[code]));
 
     const logMissingKeys = (dictionary) => {

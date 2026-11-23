@@ -8,6 +8,24 @@
     var partner = Model.Partner;
     var title = isEdit ? Localizer["FormTitleEdit"].Value : Localizer["FormTitleCreate"].Value;
     var backUrl = isEdit ? $"/MasterData/BusinessPartners/Details/{partner.Id}" : "/MasterData/BusinessPartners";
+
+    // FIX-03 (Beste 2026-11-23) — the contacts are a standard DataTable: the shared list shell in CLIENT mode (its source is
+    // the form's own contact list, at most BusinessPartnerVocabulary.MaxContacts rows), no selection, a row menu.
+    var contactsShell = new Diten.Web.Models.DataTable.DataTableListShellViewModel
+    {
+        TableId = "dt-businesspartner-contacts",
+        DataMode = "client",
+        Slug = "businesspartner-contacts",
+        HasSelection = false,
+        Columns =
+        [
+            new Diten.Web.Models.DataTable.DataTableColumnViewModel { Header = Localizer["ContactType"].Value },
+            new Diten.Web.Models.DataTable.DataTableColumnViewModel { Header = Localizer["ContactName"].Value, CssClass = "all" },
+            new Diten.Web.Models.DataTable.DataTableColumnViewModel { Header = Localizer["ContactEmail"].Value },
+            new Diten.Web.Models.DataTable.DataTableColumnViewModel { Header = Localizer["ContactPhone"].Value }
+        ],
+        ActionsHeader = Localizer["Actions"].Value
+    };
 }
 
 @*
@@ -147,19 +165,15 @@
                 </div>
             </section>
 
-            <section class="card mb-4">
-                <div class="card-body p-4">
-                    <div class="d-flex align-items-center justify-content-between mb-2">
-                        <h6 class="card-section-title mb-0"><i class="bx bx-group"></i>@Localizer["Contacts"]</h6>
-                        <button type="button" class="btn btn-sm btn-label-primary" id="btnAddContact">
-                            <i class="bx bx-plus me-1"></i>@Localizer["AddContact"]
-                        </button>
-                    </div>
-                    <p class="text-muted small">@Localizer["ContactsNote"]</p>
+            @* FIX-03 — the contacts: a standard DataTable (Golden Reference list shell + factory), added / edited in the side panel
+               (_ContactOffcanvas, Golden Reference Slim pattern). The "Add Contact" button is the table toolbar's own add-new entry. *@
+            <section class="mb-4" id="businessPartnerContacts" data-max="@BusinessPartnerVocabulary.MaxContacts">
+                <div class="mb-3">
+                    <h6 class="card-section-title mb-1"><i class="bx bx-group"></i>@Localizer["Contacts"]</h6>
+                    <p class="text-muted small mb-0">@Localizer["ContactsNote"]</p>
                     <div class="invalid-feedback d-block d-none" data-error-for="contacts"></div>
-                    <div id="businessPartnerContacts" data-max="@BusinessPartnerVocabulary.MaxContacts"></div>
-                    <p class="text-muted small mb-0 d-none" id="businessPartnerNoContacts">@Localizer["NoContacts"]</p>
                 </div>
+                <partial name="~/Views/Shared/Components/DataTable/_ListShell.cshtml" model="contactsShell" />
             </section>
         </div>
 
@@ -185,41 +199,8 @@
     </div>
 </form>
 
-@* One contact row; form.js clones it. Words come from here (the resx), never from the script. *@
-<template id="businessPartnerContactTemplate">
-    <div class="row g-2 align-items-start border rounded p-2 mb-2" data-contact-row>
-        <input type="hidden" data-contact="contactId" />
-        <div class="col-12 col-md-3">
-            <label class="form-label small mb-1">@Localizer["ContactType"]</label>
-            <select class="form-select form-select-sm" data-contact="type" required>
-                @foreach (var type in BusinessPartnerVocabulary.ContactTypes)
-                {
-                    <option value="@type">@Localizer[$"ContactType_{type}"]</option>
-                }
-            </select>
-        </div>
-        <div class="col-12 col-md-3">
-            <label class="form-label small mb-1">@Localizer["ContactName"]</label>
-            <input class="form-control form-control-sm" data-contact="name" minlength="2" maxlength="120" required autocomplete="off" />
-        </div>
-        <div class="col-12 col-md-3">
-            <label class="form-label small mb-1">@Localizer["ContactEmail"]</label>
-            <input type="email" class="form-control form-control-sm" data-contact="email" maxlength="256" autocomplete="off" />
-        </div>
-        <div class="col-10 col-md-2">
-            <label class="form-label small mb-1">@Localizer["ContactPhone"]</label>
-            <input type="tel" class="form-control form-control-sm" data-contact="phone" maxlength="32" autocomplete="off" />
-        </div>
-        <div class="col-2 col-md-1 text-end">
-            <label class="form-label small mb-1 d-block">&nbsp;</label>
-            <button type="button" class="btn btn-sm btn-icon btn-label-danger" data-contact-remove
-                    title="@Localizer["RemoveContact"].Value" aria-label="@Localizer["RemoveContact"].Value">
-                <i class="bx bx-trash"></i>
-            </button>
-        </div>
-        <div class="col-12 invalid-feedback d-block d-none" data-contact-error>@Localizer["ContactRule"]</div>
-    </div>
-</template>
+@* One contact is added / edited in the side panel; it lies outside #businessPartnerForm, so none of its fields is a partner field. *@
+<partial name="~/Views/MasterData/BusinessPartners/_ContactOffcanvas.cshtml" />
 
 <script id="businesspartner-contacts" type="application/json">
     @Json.Serialize(partner.Contacts)
