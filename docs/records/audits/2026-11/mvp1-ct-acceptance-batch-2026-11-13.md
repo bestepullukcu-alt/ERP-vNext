@@ -624,3 +624,12 @@ tabanıyla karşılaştırıldı.
   revizyonu + RECALL sözleşmesi 1.11.0 (yalnız ekleme: `RecallScopeItem.CustomerSourceReason` ve ScopeItem / CustomerRow'da isteğe bağlı neden
   üyesi); vaka ve iz ekranında üç metin, 7 dilde YENİ anahtarlar (var olan `Recall.Read.*` teslim sütununda kalır). Eski vakalarda metin yok.
   Revizyon → CT-APR-02 → CT-APR-01 (onaylayan MOD-0177-FU01 sahibi) → WP.
+
+## Ek — MOD-0177-FU01 r10 açık kararları K-1…K-5 ve K-7 (Beste, 2026-11-24)
+
+Pakette (r10, sha256 `6181b276…`, §19.14) yazar önerisiyle yazılan kararlar sahip tarafından **olduğu gibi kabul edildi** ("K'lar uygun"):
+K-1 metnin yeri (müşteriler sekmesinde müşteri hücresi altı, kapsam sekmesinde yer hücresi; `title` ipucu değil), K-2 iz ekranında
+`customer.source = Document` düğümünde rozet nedenin metniyle değişir, K-3 zaman eki yok (neden kalemin yazıldığı anın okuması),
+K-4 yalnız müşteriler sekmesi, kapsam sekmesi ve iz ekranı, K-5 açılış + `Draft` yeniden izleme + revizyon deltası, K-7 r10 onayına
+kadar DL-1 / DL-2 kabul kayıtları r9'u (`c12df7b7`) anar. K-6 daha önce kapandı (CT, inceleme F-1@329d81c0c). Paket metni değişmez;
+sıradaki adım onaylayanın (Ali, MOD-0177-FU01 sahibi) r10 onay satırı, ardından DL-3 iş paketi.
