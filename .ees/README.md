@@ -25,8 +25,8 @@ kim okur, bir şeyi düzeltirken hangi dosya değişir, hangi komut çalışır 
 
 ## Ne nerede durur (süreç ve plan)
 
-Diğer birimden (DOM CT) gelen her belge ve bizim eklerimiz tek klasördedir: `execution/portfolio/inputs/`, MVP başına
-bir alt klasör (ör. `mvp-1/`). `execution/portfolio/` altındaki eski dosyalar taşınmaz. Her bilginin tek yeri vardır.
+Süreç mühendisliğinden (iş süreci) ve DOM CT'den (MVP planı) gelen her belge ve bizim eklerimiz tek klasördedir:
+`execution/portfolio/inputs/`, MVP başına bir alt klasör (ör. `mvp-1/`). `execution/portfolio/` altındaki eski dosyalar taşınmaz. Her bilginin tek yeri vardır.
 
 | Ne | Nerede | Kim yazar | Kim okur |
 |---|---|---|---|

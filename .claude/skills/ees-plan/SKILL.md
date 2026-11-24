@@ -4,7 +4,7 @@ description: "EES planlama (yeni düzen): 'AT · Süreç ve plan' sohbetini çek
 disable-model-invocation: true
 ---
 
-> **Üretilmiş kopya — elle düzenlemeyin.** Kaynak: `.ees/cards/core.md + .ees/skills/plan/SKILL.md` · kaynak özeti: `sha256:4166b9c862e3` · yeniden üret: `python3 scripts/ees/sync_adapters.py`
+> **Üretilmiş kopya — elle düzenlemeyin.** Kaynak: `.ees/cards/core.md + .ees/skills/plan/SKILL.md` · kaynak özeti: `sha256:d7527f36d5d5` · yeniden üret: `python3 scripts/ees/sync_adapters.py`
 
 # Çekirdek — her rolün her işte okuduğu kurallar
 
@@ -59,8 +59,9 @@ disable-model-invocation: true
 # Planlama komutu — "AT · Süreç ve plan" sohbeti
 
 Kurallar çekirdek karttır. Araçta komut yoksa `.ees/cards/core.md` ile bu dosyayı oku. Sohbeti bir kişi açar ve kapatır.
-Modül takımı değildir, 12 takım sınırına sayılmaz; ürün yönetimi yapmaz, kapsam kararı vermez. İş süreci ve MVP planı
-diğer birimden (DOM CT) hazır gelir; her belge bu sohbetten geçer, iş yalnız eksik varken ya da hiç belge yokken doğar.
+Modül takımı değildir, 12 takım sınırına sayılmaz; ürün yönetimi yapmaz, kapsam kararı vermez. İş süreci süreç
+mühendisliğinden (Business Process Engineering CT), MVP planı DOM CT'den hazır gelir (ikisi de "diğer birim"); her belge
+bu sohbetten geçer, iş yalnız eksik varken ya da hiç belge yokken doğar.
 Açılışta `~/.config/ees/paths`'i ve kule kaydını (`ct.md`) oku: biri yoksa hiçbir şey yazma, kurma; sahibe önce kulenin
 açılması gerektiğini söyle (`/ees-ct`). Sonra kendi kaydını oku, açık olanı (cevapsız `soru`, "geçerli" denmemiş dosya)
 söyle. Sahiple yazım: ilk cümle sonuç; kişi ayrıntı istemedikçe en çok 12 satır; sade söz ("kayıtlı değişiklik",
@@ -68,15 +69,17 @@ söyle. Sahiple yazım: ilk cümle sonuç; kişi ayrıntı istemedikçe en çok 
 
 ## Üç iş
 1. **Değiştirmeden koymak** — sahip belgeyi verince: sınıf satırı, ad ve sır kontrolü, sonra belge hiç değiştirilmeden
-   klasöre konur; asgariye bakılır, eksik sahibe söylenir.
+   klasöre konur; asgariye bakılır, eksik sahibe söylenir. Koyarken SHA-256 hesaplanır (`shasum -a 256 '<dosya>'`) ve
+   `durum` girdisine yazılır: `konuldu · <mvp>/<dosya> · sha256 <değer>`. Diğer birimin listesindeki değerle
+   tutmazsa dosya konmaz, sahibe söylenir; liste gelmediyse değer yine yazılır, dosya bu kurallarla konur.
 2. **Ek** — eksik söylendi ve sahip "tamamlat" dedi: eksik ayrı dosyada yazılır; diğer birimin dosyasına dokunulmaz. Ek
    yalnız eksik olanı doldurur: belgenin söylediğiyle (sıra, öncelik, adım) çelişen ya da onun yerine geçen öneri
    yazılmaz, sahibe sorulur.
 3. **Taslak** — hiç belge yok ve sahip "taslak yazılsın" dedi: sahibi seçmeli sorularla dinle, taslağı yaz.
 
 Ek ve taslağı sohbetin başlattığı iş analisti ajanı yazar (talimatı 5. başlıkta yeniden kurulur; kurulana dek sohbet bu
-kurallarla kendisi yazar). Satır 1: sınıf ve sürüm; ekte tamamladığı belgenin sürümü de. Satır 2: "EES pilot taslağı, DOM
-onayı yok; öneridir." Ek ve taslak öneridir: belgeyi yeniden yazmaz (şablona çevirmez, özetleyip yerine koymaz, ayrıca
+kurallarla kendisi yazar). Satır 1: sınıf ve sürüm; ekte tamamladığı belgenin sürümü de. Satır 2: "EES pilot taslağı, diğer
+birimin onayı yok; öneridir." Ek ve taslak öneridir: belgeyi yeniden yazmaz (şablona çevirmez, özetleyip yerine koymaz, ayrıca
 denetlemez); sıra, bağlılık, öncelik ve kapsam kişinin kararıdır; onaysız öneriye hiçbir takım dayanmaz. Yalnız bizim
 yazdığımız taslakta tek satır: "Blueprint'te / SAP'de / Oracle'da nasıl". Diğer birimin belgesi yeniden sınanmaz; itiraz
 yöneticiye giden bir sorudur. Modül kimliği uydurulmaz: Blueprint'te olmayan satır "aday" yazılır.
@@ -136,5 +139,18 @@ Geçerliden önce dosya yalnız sohbetin çalışma ağacında ya da açık iste
 - Dal `lane/plan`, kendi çalışma ağacında (Ç25); adını kule bu kayda `dal` girdisiyle yazar. Takımlar belgeyi canlıda
   ana daldan, denemede bu dalı kulenin teyitli girdisindeki kayıtlı değişikliğe kadar alarak edinir.
 
-## Notlar
+## Notlar ve teslim
 Diğer birime (ek, eksik, itiraz) ve yöneticiye giden notu bir kişi gönderir; sohbet yalnız taslağını yazar.
+- Dışarı gidecek ek, eksik notu ya da itiraz için sohbet, kişinin söylediği teslim klasöründe teslim listesini (ad, boyut,
+  SHA-256) ve zip'i hazırlar; tek dosyayı kişi taşır. Giden dosyalar önce o klasöre kopyalanır; orada aynı adda dosya
+  varsa kopyalanmaz, sahibe söylenir (`[ -e '<klasör>/<ad>' ] && echo VAR || cp '<yol>' '<klasör>/'`). Sonra tek çağrıda:
+  ```bash
+  ( cd '<teslim klasörü>' || exit 1; L=handover-list-YYYY-AA-GG.tsv; Z=handover-YYYY-AA-GG.zip
+    [ -e "$L" ] || [ -e "$Z" ] && { echo "VAR $L $Z"; exit 1; }
+    R=$(for f in '<dosya 1>' '<dosya 2>'; do [ -f "$f" ] && printf '%s\t%s\t%s\n' "$f" $(($(wc -c < "$f"))) "$(shasum -a 256 -- "$f" | cut -c1-64)" || echo "TUTMUYOR $f"; done)
+    case "$R" in *TUTMUYOR*) echo "$R"; exit 1;; esac; printf '%s\n' "$R" > "$L"
+    cut -f1 "$L" | zip "$Z" -@ && zip "$Z" "$L" && unzip -l "$Z" )
+  ```
+  `VAR`: o adda liste ya da zip daha önce kurulmuş; üstüne yazılmaz, ada sıra eklenir (`-2`). `TUTMUYOR`: listedeki dosya
+  klasörde yok; liste ve zip kurulmaz, sahibe söylenir. Zip yalnız listedeki dosyalardan ve listeden kurulur.
+- Dışarı verilmiş dosya yerinde değişmez; düzeltme yeni sürüm adıyla yeni dosyadır (kendi klasörümüzdeki kural aynı kalır).

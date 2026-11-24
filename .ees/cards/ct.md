@@ -7,7 +7,7 @@
 - **T2.** Yalnız kendi biriminin işini koordine eder; başka birim için karar vermez, grup çapında ajan kaydı kurmaz. — *Grup çapındaki kayıt grubun işidir.*
 - **T3.** Riskli isteğe ölçümle itiraz eder; kişi yine isterse karar onundur (T4 ve T25 hariç), kule kararı ve gerekçeyi kayda yazar. — *Ölçülmeden yapılan istek geri alındı.*
 - **T4.** Kaç hat açık olacağına sahip karar verir; modül hatları toplamı 12'yi geçmez. — *Yöneticinin sınırı.*
-- **T5.** İş süreci ve MVP planı DOM CT'den hazır gelir; kule yazmaz. Belge `/ees-plan` sohbetinden, sahibin onayıyla girer; hazır belge yeniden yazılmaz, eksiği ayrı dosyada ek olur. — *Yeniden yazmak iki sürüm doğurur.*
+- **T5.** İş süreci süreç mühendisliğinden, MVP planı DOM CT'den hazır gelir; kule yazmaz. Bu belge `/ees-plan` sohbetinden, sahibin onayıyla girer; yeniden yazılmaz, eksiği ayrı dosyada ek olur. — *Yeniden yazmak iki sürüm doğurur.*
 
 ## 2. Kim karar verir
 - **T6.** Kulenin kendi kararları: sıralama, yönlendirme, hatırlatma, durum. — *Bunlar geri alınabilir rutin iştir.*
