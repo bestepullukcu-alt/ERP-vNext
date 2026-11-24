@@ -124,3 +124,7 @@ Kaynak: Ali'nin Beste'ye cevabı (2026-11-24), r3 taslağına (2026-11-19) ve
   (pakette AC-29, sabotaj 3; istek başına değişen izleme alanları karşılaştırma dışı).
 - **Sonraki adım:** r3 pakete işlendi; bağımsız inceleme (CT-APR-02) sonrası onay satırı (CT-APR-01) Ali'ye getirilir.
 - **Açık:** SQ-18 — DL-2.0, Bölüm 0.4 S0 kapanışını bekler mi? Öneri: yalnız r3 onayı + XMC-001. Sahip: Beste / Ali.
+- **SQ-18 — KAPANDI (Ali, 2026-11-24; Beste iletti):** DL-2.0, Bölüm 0.4 S0 kapanışını **beklemez**; yalnız r3 onayını
+  (CT-APR-02 + CT-APR-01) ve XMC-001 iznini bekler. Pakette SQ-18 "açık" görünür; bu kayıt onu kapatır, metin bir sonraki
+  revizyonda hizalanır. Ali r3'ü (paket sha256 `068646c1…`) "onaylıyorum" ile onayladı; onay satırı bağımsız inceleme
+  kaydından sonra yazılır.
