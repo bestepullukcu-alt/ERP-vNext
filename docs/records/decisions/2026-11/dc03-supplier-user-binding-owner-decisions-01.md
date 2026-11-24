@@ -109,3 +109,18 @@ Kaynak: Cihan'ın MVP-2 devir notu §5 (PR #444, `docs/records/audits/2026-11/mv
   `Approved` yazılmaz (B reddedildi); F-5 değiştirilmez (C reddedildi).
 - **Zarf ↔ sözleşme:** okuyucu hem MOD-0140 yanıt zarfını hem 1.3.0 sözleşme şeklini okur (devir notu önerisi); MOD-0140 §20 kararı
   gelince sadeleşir.
+
+## Ek — MOD-0360-FU01 r3: MOD-0148 F-2 / F-8 (Ali, 2026-11-24)
+
+Kaynak: Ali'nin Beste'ye cevabı (2026-11-24), r3 taslağına (2026-11-19) ve
+`docs/records/reviews/MOD-0148/2026-11-15-75b33fcb.md` F-2 / F-8'e. Ali MOD-0018 / MOD-0360 sahibidir; XMC-001 izni Ali'den.
+
+- **F-2 — evet:** `supplychain.supplier-portal.read` ve `.submit` otomatik verilmeyen izinler listesine
+  (`ExplicitGrantOnlyPermissions`) girer; varsayılan rol şablonu, tam katalog ve modül eşitlemesi bu izinleri vermez. Bu değişiklik
+  MOD-0360-FU01 DL-2'nin **ilk commit'i** (DL-2.0) olur ve MOD-0148 P4'ten **önce** main'e girer (SQ-17).
+- **F-8 — 403:** listede olmayan servis adı ya da eksik / geçersiz `X-Tenant-Id` için 403; paketteki 401'ler buna göre düzeltilir.
+  Başka kiracıya ait bağ için 404 ve `SUPPLIER_BINDING_NOT_FOUND` kodu (SQ-16).
+- **Ali'nin koşulu:** hiç var olmayan bağ için de tıpatıp aynı cevap (aynı kod, aynı gövde) döner ve bu bir testle gösterilir
+  (pakette AC-29, sabotaj 3; istek başına değişen izleme alanları karşılaştırma dışı).
+- **Sonraki adım:** r3 pakete işlendi; bağımsız inceleme (CT-APR-02) sonrası onay satırı (CT-APR-01) Ali'ye getirilir.
+- **Açık:** SQ-18 — DL-2.0, Bölüm 0.4 S0 kapanışını bekler mi? Öneri: yalnız r3 onayı + XMC-001. Sahip: Beste / Ali.
