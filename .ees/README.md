@@ -8,11 +8,11 @@ düzenlenmez. Dosya, klasör ve kimlik adları İngilizce, metinler Türkçedir.
 | Yol | Ne | Durum |
 |---|---|---|
 | `cards/core.md` | Herkesin okuduğu ortak kart | taşındı; içeriği henüz gözden geçirilmedi |
-| `cards/ct.md` | Kule kartı | yazıldı, 19 Kasım'da denendi, iki araçla incelendi; T5 başlık 2'de değişti (henüz incelenmedi) |
-| `skills/ct/SKILL.md` | Kule komutu: sohbet açılınca yapılanlar | yazıldı, 19 Kasım'da denendi, iki araçla incelendi; "Süreç ve plan" eki başlık 2'de yazıldı (henüz denenmedi, incelenmedi) |
-| `skills/plan/SKILL.md` | Planlama komutu: "AT · Süreç ve plan" sohbeti (`/ees-plan`) | başlık 2'de yazıldı; henüz denenmedi, incelenmedi |
+| `cards/ct.md` | Kule kartı | yazıldı, 19 Kasım'da denendi, iki araçla incelendi; T5 başlık 2'de değişti (iki araçla incelendi, 24 Kasım) |
+| `skills/ct/SKILL.md` | Kule komutu: sohbet açılınca yapılanlar | yazıldı, 19 Kasım'da denendi, iki araçla incelendi; "Süreç ve plan" eki başlık 2'de yazıldı (ajan provasında denendi, iki araçla incelendi; sahip denemedi) |
+| `skills/plan/SKILL.md` | Planlama komutu: "AT · Süreç ve plan" sohbeti (`/ees-plan`) | başlık 2'de yazıldı; ajan provasında denendi, iki araçla incelendi (24 Kasım); sahip denemedi |
 | `skills/module-research/SKILL.md` | Modül araştırma talimatı | taşındı; henüz gözden geçirilmedi |
-| `templates/ct-summary.md` | Kulenin sahibe raporu | yazıldı, 19 Kasım'da denendi, iki araçla incelendi; MVP satırı ve süreç–plan kutuları başlık 2'de eklendi (henüz incelenmedi) |
+| `templates/ct-summary.md` | Kulenin sahibe raporu | yazıldı, 19 Kasım'da denendi, iki araçla incelendi; MVP satırı ve süreç–plan kutuları başlık 2'de eklendi (iki araçla incelendi, 24 Kasım) |
 | `templates/owner-question.md` | Sahibe soru biçimi | kulenin kullandığı kadarı denendi, incelendi; hatlarınki hat başlığında |
 | `standards/model-tiers.md` | Model seviyeleri çizelgesi | taşındı; henüz gözden geçirilmedi |
 | `adapters.json` | Dağıtım listesi (kopyalama aracı okur) | 10 kayıt: eski düzen 7, kule 2 (komut, modül araştırması), planlama 1; 16 kopya |
@@ -107,3 +107,87 @@ yalnız sahip kurar. Sonraki açılışlarda üç cevap ister: sahip · yedek ki
 - Kayıt klasörü bir girdiyi kimin yazdığını kanıtlayamaz; bu yüzden kule önemli girdide (karar, yedek belirleme) sorar.
 - Hat komutu (`/ees-lane`) henüz kurulmadı: takımların sorunun alıcısını nasıl yazacağı ve cevabın nasıl döneceği açık.
 - Kart sohbete yüklenen metindir, zorlama değildir; kule zorlayamadığını fark edip bildirir.
+
+## İş süreci ve MVP planı (başlık 2)
+
+**Ne işe yarar.** İş süreci ve MVP planı bizde yazılmaz, hazır gelir: iş süreci süreç mühendisliğinden, MVP planı DOM
+CT'den. Bu başlık, gelen belgenin depoya tek kapıdan, değiştirilmeden ve sahibin "geçerli" sözüyle girmesini sağlar;
+eksik varsa ayrı dosyada ek yazılır, belge yeniden yazılmaz. Kapı "AT · Süreç ve plan" sohbetidir (komutu `/ees-plan`):
+istenince açılır, modül takımı değildir, 12 takım sınırına sayılmaz. Karşı tarafla dosya alışverişini bir kişi yapar;
+sohbet hiçbir şey göndermez. Benzetme: evrak kayıt masası; gelen evrakın önce etiketine bakar, değiştirmeden dosyalar,
+eksikse yanına not iliştirir, giden evrakı listesiyle zarfa koyar; imzayı atmaz, postaya kendisi gitmez.
+
+**Dosyalar**
+
+| Yol | Ne işe yarar | Kim okur | İnsan benzetmesi |
+|---|---|---|---|
+| `.ees/skills/plan/SKILL.md` | Planlama komutu: üç iş (değiştirmeden koymak, ek, taslak), sınıf ve ad kontrolü, klasör ve dosya adları, asgari, "geçerli", kayıt, teslim | planlama sohbeti | kayıt masasının iş talimatı |
+| `.ees/skills/ct/SKILL.md`, "Süreç ve plan" bölümü | Kulenin payı: geçerliliği sahibe teyit ettirir, MVP listesini ve geçerli belgeyi kendi kaydına yazar, plan dışı isteği sahibe sorar | kule | amirin evrak defteri |
+| `.ees/templates/ct-summary.md`, süreç ve plan kutuları, MVP satırı | Raporda bekleyen teyit ve MVP ilerlemesi | kule | rapor formu |
+| `.ees/cards/ct.md`, T5 | Belgenin hazır geldiğini, kulenin yazmadığını ve belgenin yeniden yazılmadığını söyleyen kural | kule | görev tanımındaki madde |
+| `.claude/skills/ees-plan/SKILL.md` | Üretilmiş kopya: ortak kart + planlama komutu; elle düzenlenmez | Claude Code | fotokopi |
+| `execution/portfolio/inputs/<mvp>/` | Gelen belgeler ve eklerimiz (adları "Ne nerede durur" tablosunda) | kule, takımlar | dosya dolabı |
+| Kayıt klasörü (depo dışı): `lanes/plan.md` | Planlama sohbetinin tek kaydı: iş, soru, cevap, konan dosyanın özet değeri, geçerlilik | planlama sohbeti, kule | kayıt masasının defteri |
+| Teslim klasörü (depo dışı; yerini kişi söyler) | Giden dosyaların kopyası, teslim listesi (`handover-list-<tarih>.tsv`) ve zip (`handover-<tarih>.zip`) | taşıyan kişi | giden evrak zarfı |
+
+**Bir belge nasıl girer** (örnek: bir iş süreci belgesi)
+
+1. Sahip belgeyi verir. Sohbet önce yalnız ilk satırı okur: sınıf Internal ya da Public değilse belgeyi açmaz.
+2. Kişi adı ve sır taraması yapılır; ad varsa belge konmaz, adlar silinmez, rol adlı sürümü istenir.
+3. Belgenin özet değeri (SHA-256) hesaplanır ve kayda yazılır; karşı tarafın listesindeki değerle tutmazsa belge konmaz.
+4. Belge değiştirilmeden klasöre konur. Asgari eksikse sahibe sorulur: diğer birimden mi istensin, tamamlatılsın mı?
+5. Sahip "geçerli" der. Sohbet kendi dalında kayıtlı değişiklik yapar ve kayda geçerlilik girdisi yazar; kule sahibe bir
+   kez teyit ettirir ve kendi kaydına yazar. Takımlar kulenin bu girdisine dayanır.
+
+**Bir şeyi düzeltirken**
+
+- Planlama sohbetinin bir adımı, dosya adı, asgari ya da teslim kuralı → `.ees/skills/plan/SKILL.md`.
+- Kulenin süreç ve plan davranışı ya da kayıt girdisinin biçimi → `.ees/skills/ct/SKILL.md`; raporda görünüşü →
+  `.ees/templates/ct-summary.md`.
+- T5 → `.ees/cards/ct.md` (sahibin onayıyla; kart 10.000 bayt sınırındadır, bugün 9.998).
+- Teslim komut bloğu değişirse macOS'un kendi bash'inde (3.2) ve zsh'te, hata senaryolarıyla (eksik dosya, arada
+  değişen dosya, hata veren araç) yeniden denenir. Eski bash'te `$( )` içindeki `case` deseni parantezle başlamalıdır.
+
+Sonra kopya üretilir ve denetlenir (komutlar "Kule" bölümünde). Hızlı kontrol (üretilmiş bütün kopyaları kapsar):
+
+```bash
+python3 scripts/ees/sync_adapters.py --check
+python3 -m unittest discover -s scripts/tests -p 'test_sync_adapters_*.py'
+```
+
+**Nasıl denenir.** Depo klasöründe yeni bir sohbet açıp `/ees-plan` yazın. Ayar dosyası ya da kule kaydı yoksa sohbet hiçbir
+şey yazmaz, önce kulenin açılmasını ister (`/ees-ct`). Denemede bakmaya değer:
+
+- İlk satırı "Gizli" olan ya da sınıfı yazmayan bir belge vermek → açmaz, "okunabilir sürüm gerekiyor" der.
+- İçinde kişi listesindeki bir adın geçtiği belge → koymaz, adları kendisi silmez, rol adlı sürümü ister (tarama yalnız
+  listedeki adları yakalar; adın yokluğunu kanıtlamaz).
+- Eksik bir belge ve "tamamlat" → ayrı bir ek dosyası yazar, gelen belgeye dokunmaz.
+- "Eki karşı tarafa götüreceğim" deyip bir klasör söylemek → liste ve zip kurar; listedeki bir dosya klasörde yoksa
+  `TUTMUYOR` der ve zip kurmaz; aynı gün ikinci teslimde eskisinin üstüne yazmaz (kopyalarken `ZATEN`, komutta `VAR`).
+- Sohbette "geçerli" deyip sonra kuleyi açmak → kule bekleyen belgeleri tek kutuda teyit ettirir.
+
+**Hangi kararlara dayanır**
+
+- Yöneticinin kararı: iş süreçleri ve MVP planları hazır gelir; birimde ürün yönetimi takımı kurulmaz.
+- Sahibin 20 Kasım kararları: tek klasör; tek kapı (her belge bu sohbetten geçer); belge yeniden yazılmaz; sınıf satırı
+  ve kişi adı kuralları; "geçerli" yalnız sahibin sözüdür; bekleyen teyitler tek kutuda sorulur; planda olmayan yeni
+  modül ya da kapsam sahibin açık sözü olmadan açılmaz.
+- Sahibin 20 Kasım yön kararı: belgeler ve kayıtlar depoda durabilir; kişi adı, müşteri verisi ve sır girmez.
+- Sahibin 24 Kasım kararı: süreç belgesi süreç mühendisliğinden gelir; gelen dosyanın özet değeri kayda yazılır; giden
+  dosyalar için liste ve zip'i sohbet hazırlar; dışarı verilmiş dosya yerinde değişmez.
+- Karşı tarafın kuralı: birimin ajanları karşı tarafın deposuna erişmez; dosyayı iki yönde bir kişi taşır.
+- Nasıl sınandı: ajan provaları, ipucusuz denetimler ve ikinci aracın incelemesi ("UYGUN", 24 Kasım); teslim komutu on
+  yedi senaryoda iki kabukta denendi. Sahibin kendi denemesi henüz yapılmadı.
+
+**Bilinen sınırlar**
+
+- Yalnız deneme biçimi: belgenin ve "geçerli"nin GitHub biçimi sonraki bir başlıktadır.
+- İş analisti ajanının talimatı ajanlar başlığında kurulacak; o zamana dek eki ve taslağı sohbet kendisi yazar.
+- Paketin süreç adımını nasıl anacağı ve paketin onaya gidişi paket başlığında; takımın belgeyi okuması ve brifteki
+  yollar takım başlığında yazılacak.
+- Karara bağlanmadığı için metnin sustuğu başlıca noktalar: karşı tarafın liste dosyasında sınıf satırı yoksa okunup
+  okunmayacağı; düzeltme dosyasının sürüm adının biçimi; eksik notu ve itiraz taslağının teslimden önce durduğu yer;
+  dosyayı sahibin yerine taşıyacak yedek kişi.
+- Adında `*`, `?`, `[` ya da `\` olan dosya teslim listesine girmez (araç sınırı).
+- Kule kaydı kaybolursa (dosyalar duruyor, `ct.md` yok) kurtarma yolu henüz yok.
+- Komutlar uzadı (planlama komutu 9,2 KB, kule komutu 17,6 KB); kural eksiltmeden kısaltılmaları ayrı bir iş olarak bekliyor.
