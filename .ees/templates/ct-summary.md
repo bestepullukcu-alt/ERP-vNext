@@ -58,7 +58,7 @@ Dikkat (yalnız varsa) · Ayrıntı (yalnız sahip "ayrıntı" deyince).
     bitti, kabule hazır; sizi bekliyor; onay bekliyor; bekliyor) sözünü korur, 🔴 ve "(N saattir)" alır (ör. "🔴 bekliyor
     (5 saattir)"; durduruldu 🔴 almaz, çünkü durması beklenir); öteki her durum, "cevap verildi, takım okumadı" dahil, 🔴 haber alınamadı olur.
   - Son haber: takımın son girdisinin saati.
-- **MVP:** yalnız MVP varsa, MVP başına bir satır, kayıttaki son `MVP` girdisinin plan adı ve sürümüyle ("MVP-1 · plan
+- **MVP:** yalnız MVP varsa, MVP başına bir satır, kayıttaki son `MVP` girdisinin (bölünmüşse aynı sürümün bütün parçalarının) plan adı ve sürümüyle ("MVP-1 · plan
   sürüm 2: 3 modülden 0'ı bitti").
 - **Biten:** kayıttaki son rapor saatinden beri bitenler, saatiyle; yoksa satır yazılmaz.
 - **Sırada:** takım başına bir sonraki adım, tek satır.

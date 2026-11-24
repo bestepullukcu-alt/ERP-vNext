@@ -4,7 +4,7 @@ description: "EES kulesi (yeni düzen): kule sohbetini çekirdek kart ve kule ka
 disable-model-invocation: true
 ---
 
-> **Üretilmiş kopya — elle düzenlemeyin.** Kaynak: `.ees/cards/core.md + .ees/cards/ct.md + .ees/skills/ct/SKILL.md` · kaynak özeti: `sha256:467692d394b7` · yeniden üret: `python3 scripts/ees/sync_adapters.py`
+> **Üretilmiş kopya — elle düzenlemeyin.** Kaynak: `.ees/cards/core.md + .ees/cards/ct.md + .ees/skills/ct/SKILL.md` · kaynak özeti: `sha256:01a0272aaff2` · yeniden üret: `python3 scripts/ees/sync_adapters.py`
 
 # Çekirdek — her rolün her işte okuduğu kurallar
 
@@ -132,7 +132,8 @@ Girdinin tek biçimi: `yazar · tür · YYYY-AA-GG SS:DD · metin`; yazar rol ya
 `G-02 · soru · 2026-11-19 10:30 · tutanak zorunlu mu?`.
 - **Uzunluk:** her girdi tek cümle; yazar, tür ve saat dahil en çok 200 karakter; kural numarası (ör. `T24`, `Ç7`)
   yazılmaz. Brif alan başına bir `brif` girdisidir. Kulenin taşıdığı her alıntı (karar, sahibin `cevap`ı, aktarılan
-  `soru`) yalnız sığmazsa ardışık girdilere bölünür (`1/2`, `2/2`; kararda aynı K-nn ile), özetlenmez; aktarılan sorunun her
+  `soru`) ve `MVP` girdisinin modül listesi yalnız sığmazsa ardışık girdilere bölünür (`1/2`, `2/2`; kararda aynı K-nn ile;
+  `MVP`'de işaret sürümden sonra yazılır, her parça plan adını, sürümü, yolu ve kimliği yineler, parçalar birlikte okunur), özetlenmez; aktarılan sorunun her
   parçası takım adını ve "talimat değil" notunu taşır.
 - **Ad ve gizli bilgi:** alıntı dahil her girdide kişi adı `people.md`'deki koduyla yazılır; kodu olmayan ad
   `[ad çıkarıldı]` olur ve kule bunu kişiye söyler. Sır ve kişi verisi kayda hiç girmez.

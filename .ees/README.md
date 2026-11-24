@@ -35,7 +35,7 @@ Süreç mühendisliğinden (iş süreci) ve DOM CT'den (MVP planı) gelen her be
 | İş süreci | `…/<mvp>/process-<ad>.md`; MVP'siz süreç `execution/portfolio/inputs/no-mvp/` | aynı | kule, takımlar |
 | Süreç eki | `…/<mvp>/process-<ad>-supplement-<n>.md` | aynı | kule, takımlar |
 | Modül paketi | alanın `module-packs/` klasörü; künye belgeyi ad, sürüm ve adımla anar, metni kopyalamaz | takım | kule, takım |
-| Planlama sohbetinin kaydı (geçerlilik girdisi: yol, sürüm, kayıtlı değişiklik) | kayıt klasöründe `lanes/plan.md` (depo dışı) | `/ees-plan`; kule `teyit` | kule |
+| Planlama sohbetinin kaydı (geçerlilik girdisi: yol, sürüm, kayıtlı değişiklik) | kayıt klasöründe `lanes/plan.md` (depo dışı) | `/ees-plan`; kule `dal`, `brif`, `teyit`, `cevap` | kule |
 | MVP listesi, geçerli belge, sahibin bulgusu (karar numarasıyla) | kule kaydı `ct.md` (depo dışı) | kule | kule |
 | Takımın cevabı; yeni sürüm notu | takımın kaydı `lanes/<modül>.md` (depo dışı) | takım; not kule | takım, kule |
 
