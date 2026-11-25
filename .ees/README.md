@@ -376,8 +376,8 @@ Sonra kopya üretilir ve denetlenir (komutlar "Kule" bölümünde).
 - Sahibin 25 Kasım yöntem kararı ("hızlı yöntem"): kalan ayrıntıya yönetim sohbeti karar verir ve karar kaydına yazar (kayıt ve
   teslim, rapor, devir, dilim ve işçi dallarının adı, denetim bulgularının düzeltmesi); sahibe yalnız önceki kararını
   değiştiren, bir sınırı gevşeten ya da yeni izin veren, dışarı giden şey gelir.
-- Ç6'daki "kabul edilen dilim dalını kendi takım dalına yerelde alma" açıklaması yönetim sohbetinin önerisidir ve sahibin
-  sözünü bekliyor; "hayır" gelirse Ç6 eski hâline döner, kabulden sonra kişi tek satırlık komutu kendisi çalıştırır.
+- Ç6'daki "kabul edilen dilim dalını kendi takım dalına yerelde alma" açıklaması sahibin 25 Kasım sözüyle kaldı ("Hepsi evet");
+  ana dala alma, birleştirme isteği ve onay yasağı aynen sürer.
 - Nasıl sınandı: ipucusuz denetim (iki prova: "ek" işi ve küçük düzeltme; 2 engel, 15 önemli, 11 küçük nokta düzeltildi),
   ardından dar teyit (KOŞULLU, engel yok). İkinci aracın turu hazırlandı, taşınmayı bekliyor. Sahibin kendi denemesi sıfırdan
   modül denemesine bırakıldı.
