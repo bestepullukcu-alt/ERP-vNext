@@ -9,7 +9,7 @@ data_mode: server
 entity_base: EntityBase
 status: draft
 approval_status: pending
-revision: "r3 (2026-11-25) — bağımsız inceleme docs/records/reviews/MOD-0142-FU01/2026-11-25-4803c8de.md (r2, LF sha256 4803c8de…, UYGUN DEĞİL, F-1…F-13) işlendi: telafi REVERSAL tarihi satır başına bir kez kalıcı (GrnLine.CompensationStartedAt), telafide kesin ret için CompensationBlocked + çıkış yolları (aynı anahtarla yeniden deneme ya da ResolveGrnCompensationCommand ile elle çözüm) + eskalasyon, aynı GRN'de kira (claim), tarihlerin ms'e kırpılması + gerçek Mongo gidiş-dönüş testi, S-3 DL-1 kapısından ayrıldı, S-4 onay satırıyla kabul edilecek öneri, lot çözüm kuralları, sahip soruları O-R3-1…O-R3-3, eksik AC ve sabotajlar (AC-20…AC-29, S15…S29), Audited Events gerçek merkezi denetim mekanizmasıyla yeniden yazıldı; ölçüm tabanı tek: origin/main 82af5c24a. r2 onaylanmadı ve r3 ile yer değiştirir. r2 (2026-11-25) — sahip kararları S-1, S-2, S-5 işlendi. r1 (2026-11-25) — ilk taslak."
+revision: "r4 (2026-11-25) — bağımsız inceleme docs/records/reviews/MOD-0142-FU01/2026-11-25-bdea9ecf.md (r3, LF sha256 bdea9ecf…, KOŞULLU, F-1…F-9) işlendi: Web anahtarı yalnız belirsiz sonuçta korur, kesin ret ya da gövde değişince yeni anahtar; silinmiş kaydın anahtarı 409 IDEMPOTENCY_KEY_REUSED (index değişmez); Details'ten kayıtlı kayıtla yeniden deneme (RetryGrnPostingCommand, DL-1 + DL-3); çözme komutu kirası süren kayıtta 409; adım 2 sırası ve parmak izsiz eski kayıtlar; her yukarı akış çağrısından önce kira yenileme; telafide konum pasifleşmesi; açılış doğrulaması, seri kontrollü satır ve BulkDelete denetim satırı AC'leri; S-9 ve S-12 DL-1 kapısında onay satırıyla kabul edilecek öneri. r3 onaylanmadı ve r4 ile yer değiştirir. r3 (2026-11-25) — bağımsız inceleme docs/records/reviews/MOD-0142-FU01/2026-11-25-4803c8de.md (r2, LF sha256 4803c8de…, UYGUN DEĞİL, F-1…F-13) işlendi: telafi REVERSAL tarihi satır başına bir kez kalıcı (GrnLine.CompensationStartedAt), telafide kesin ret için CompensationBlocked + çıkış yolları (aynı anahtarla yeniden deneme ya da ResolveGrnCompensationCommand ile elle çözüm) + eskalasyon, aynı GRN'de kira (claim), tarihlerin ms'e kırpılması + gerçek Mongo gidiş-dönüş testi, S-3 DL-1 kapısından ayrıldı, S-4 onay satırıyla kabul edilecek öneri, lot çözüm kuralları, sahip soruları O-R3-1…O-R3-3, eksik AC ve sabotajlar (AC-20…AC-29, S15…S29), Audited Events gerçek merkezi denetim mekanizmasıyla yeniden yazıldı; ölçüm tabanı tek: origin/main 82af5c24a. r2 onaylanmadı ve r3 ile yer değiştirir. r2 (2026-11-25) — sahip kararları S-1, S-2, S-5 işlendi. r1 (2026-11-25) — ilk taslak."
 owner: procurement / merkez (Beste) — MVP-2 sahibi; geliştirme merkezi ekip
 approver: Beste (MVP-2 sahibi)
 risk: HIGH
@@ -27,7 +27,14 @@ parent: MOD-0142
 > kapandıktan sonra, dilim sırasıyla yazılır. Sahip Beste "açalım" dedi (2026-11-25); geliştirme merkezi ekipte, Cihan
 > beklenmiyor.
 >
-> **Revizyon r3 (2026-11-25) — taslak, onay bekliyor.** r2'nin bağımsız incelemesi
+> **Revizyon r4 (2026-11-25) — taslak, onay bekliyor.** r3'ün bağımsız incelemesi
+> (`docs/records/reviews/MOD-0142-FU01/2026-11-25-bdea9ecf.md`, KOŞULLU; dört ORTA F-1…F-4, beş DÜŞÜK F-5…F-9) bu sürümde işlendi;
+> bulgu başına kod doğrulaması ve kapanış Bölüm 19.4'te `F-n@bdea9ecf` satırlarındadır. Ölçüm tabanı değişmedi (`origin/main`
+> `82af5c24a`). Yeni sahip sorusu yok; S-4 ve O-R3-1…O-R3-3 açık ve metinleri değişmedi. DL-1 kapısına S-9 ve S-12 "onay satırıyla
+> kabul edilecek öneri" olarak eklendi (Bölüm 22). Yeni uç `POST /api/grn/{grnId}/posting/retry` mevcut `procurement.grn.create`
+> iznini kullanır; yeni izin anahtarı yok.
+>
+> **Revizyon r3 (2026-11-25) — taslak, r4 ile yer değiştirdi.** r2'nin bağımsız incelemesi
 > (`docs/records/reviews/MOD-0142-FU01/2026-11-25-4803c8de.md`, UYGUN DEĞİL; iki ENGEL F-1, F-2 ve F-3…F-13) bu sürümde işlendi;
 > bulgu başına kod doğrulaması ve kapanış Bölüm 19.4'tedir. Yeni sahip soruları O-R3-1…O-R3-3 (Bölüm 23). DL-1'i bekletenler S-4
 > ve O-R3-1…O-R3-3'tür; onay satırı notu paketin önerilerini açıkça kabul ederse kapanırlar (Bölüm 22). S-3 artık yalnız GRN-EVENT
@@ -119,7 +126,8 @@ Mal kabul konumu zorunludur ve şirketin LOCATION kayıtlarından seçilir; API 
 doğrular (S-5 kararı, r2). Kesin rette o denemede yazılmış satırlar hemen geri alınır, GRN `Posted` olmaz (S-2 kararı, r2).
 Geri almanın kendisi kesin retle karşılaşırsa GRN `CompensationBlocked`'a geçer ve görünür olur; çıkış ya engel kalkınca aynı
 anahtarla yeniden deneme ya da yetkili kişinin elle çözüp işaretlemesidir (r3, F-2). Aynı GRN'de aynı anda tek istek işler (kira;
-r3, F-3).
+r3, F-3). Yarıda kalan (`Uncertain`, `InProgress`, `CompensationPending`, `CompensationBlocked`) kayıt, form sayfası kapansa da
+Details sayfasından kaydın kendi anahtarı ve gövdesiyle yeniden denenir (r4, F-3@bdea9ecf).
 Hedef kullanıcı: depo/mal kabul operatörü. Kazanç: mal kabul sonrası stok MOD-0173 bakiyesinde gerçekten görünür (G2A golden
 flow'un GRN→0173 segmenti, E5).
 
@@ -144,7 +152,8 @@ flow'un GRN→0173 segmenti, E5).
   tekrar gönderimde korunması ve yeni hata kodlarının 7 dilde gösterimi; dört GRN komutunun merkezi denetim işareti;
   **(r2, S-5)** depo ve konumun şirketin LOCATION kayıtlarından seçilmesi (Web seçici) ve API'de konumun LOCATION'da doğrulanması;
   **(r3)** telafide kesin ret için `CompensationBlocked` durumu ve `ResolveGrnCompensationCommand` çıkış yolu, aynı GRN'de kira
-  (claim), Details sayfasında durum rozeti ve çöz formu.
+  (claim), Details sayfasında durum rozeti ve çöz formu; **(r4)** `RetryGrnPostingCommand` ve Details "Kaydı yeniden dene" düğmesi,
+  Web'de anahtarın yalnız belirsiz sonuçta korunması, silinmiş kaydın anahtarının yeniden kullanılmaması.
 - **Out-of-scope:** INVENTORY/TRACE/LOCATION kodu ya da sözleşmesi (değişmez); servis token'ı (MOD-0033-FU02; S-1 kararı: kullanıcı
   token'ı); depo varsayılan mal kabul konumu (FU02 adayı) ve konum ana verisi yönetimi (MOD-0173-FU02'nin ekranı);
   `SUPPLIER_RETURN` (iade iş akışı); üretim/son kullanma tarihi
@@ -163,6 +172,10 @@ flow'un GRN→0173 segmenti, E5).
 - **Commands (mevcut, davranışı değişir):** `RecordGrnCommand`, `ReverseGrnCommand`, `DeleteGrnCommand`, `BulkDeleteGrnCommand`.
 - **Command (yeni, r3 — F-2; tasarım O-R3-2 sahip onayı bekler):** `ResolveGrnCompensationCommand` — `CompensationBlocked` GRN'i
   yetkili kişinin zorunlu notla elle çözüp `ManuallyResolved` işaretlemesi (Bölüm 8.2 adım 5e). Yukarı akış çağrısı yok.
+- **Command (yeni, r4 — F-3@bdea9ecf):** `RetryGrnPostingCommand(GrnId)` — `Uncertain`, `InProgress`, `CompensationPending` ya da
+  `CompensationBlocked` Draft'ı **kayıttaki** anahtar ve gövdeyle (istek gövdesi yok) Bölüm 8.2 adım 2'nin aynı dalından sürdürür
+  (Bölüm 8.2 adım 2c). Parmak izi denetimi yapılmaz (gövde kayıttır, istekten gelmez); kira, deneme sınırı ve LOCATION kuralları
+  aynıdır.
 - **Queries:** değişmez (`GetGrnList`, `GetGrnById`; Draft zaten listede görünür). `GrnResponseDto`'ya isteğe bağlı `PostingState`
   eklenir (r3; Details rozeti için; GRN-EVENT 1.1.0 additive, Bölüm 15.1).
 - **Seam'ler (Application/Common):** `IInventoryPostingClient` (sonuç türü genişler: `InventoryCallOutcome`), yeni `ITraceLotClient`
@@ -175,18 +188,20 @@ flow'un GRN→0173 segmenti, E5).
 - **Servis:** `GrnInventoryPostingService` (Application/Features/Grn/Services) — lot + hareket + telafi orkestrasyonu; handler
   yalnız kurar, çağırır, kaydeder (handler-design).
 - **API uçları:** mevcut dördü değişmez (`POST /api/grn`, `POST /api/grn/{grnId}/reverse`, `DELETE /api/grn/{grnId}`,
-  `DELETE /api/grn/bulk`); yeni (r3): `POST /api/grn/{grnId}/compensation/resolve` (`procurement.grn.reverse` — O-R3-2).
-- **İzinler:** yeni GRN izin anahtarı yok (çözme mevcut `procurement.grn.reverse` ile). Tüketilen izinler Bölüm 14.
+  `DELETE /api/grn/bulk`); yeni (r3): `POST /api/grn/{grnId}/compensation/resolve` (`procurement.grn.reverse` — O-R3-2); yeni (r4):
+  `POST /api/grn/{grnId}/posting/retry` (`procurement.grn.create` — kaydetme yetkisinin aynısı; Bölüm 14).
+- **İzinler:** yeni GRN izin anahtarı yok (çözme mevcut `procurement.grn.reverse`, yeniden deneme mevcut `procurement.grn.create` ile). Tüketilen izinler Bölüm 14.
 
 ## 4. Entity Fields
 
 | Alan | Tür | Kural | Index |
 |---|---|---|---|
-| GoodsReceipt.RequestFingerprint | string (SHA-256 hex) | Draft yazılırken istek gövdesinden (normalize: trim, Decimal kanonik, lot numarası TRACE kuralıyla) **ve çağıran kullanıcının kimliğinden** (`sub`; r3, F-10) hesaplanır; aynı anahtarla farklı gövde ya da başka kullanıcı → 409 `IDEMPOTENCY_KEY_REUSED` | — |
+| GoodsReceipt.RequestFingerprint | string (SHA-256 hex) | Draft yazılırken istek gövdesinden (normalize: trim, Decimal kanonik, lot numarası TRACE kuralıyla) **ve çağıran kullanıcının kimliğinden** (`sub`; r3, F-10) hesaplanır; aynı anahtarla farklı gövde ya da başka kullanıcı → 409 `IDEMPOTENCY_KEY_REUSED` — `Completed` kayıtta da (r4, F-5@bdea9ecf). FU01 öncesi yazılmış kayıtta `null`'dır ve geriye doldurulmaz; davranışı Bölüm 8.2 adım 2 madde (ii) | — |
+| GoodsReceipt.IdempotencyKey | (mevcut) | **r4, F-2@bdea9ecf:** index (`ux_tenant_le_idempotencykey`, tenant + LE, `Unique`, `Sparse`; `GrnIndexConfiguration.cs:31-35`) **değişmez**; soft delete edilmiş kaydın anahtarı da index'te kalır ve yeniden kullanılamaz (Bölüm 8.2 adım 2 madde (i)). `RetryGrnPostingCommand` bu alandaki anahtarı kullanır | (mevcut) |
 | GoodsReceipt.PostingState | enum(NotStarted, InProgress, Uncertain, CompensationPending, CompensationBlocked, Compensated, Completed, ManuallyResolved) | Bölüm 8.2; `Status=Posted` ⇔ `Completed`; `CompensationBlocked` ve `ManuallyResolved` r3 (F-2) | — |
 | GoodsReceipt.PostingAttempt | int ≥ 1 | yalnız kesin ret + tamamlanmış telafiden sonra artar; üst sınır `Grn:MaxPostingAttempts` (r3, F-11) | — |
 | GoodsReceipt.ReverseStartedAt | DateTimeOffset? | ters kaydın ilk denemesinde bir kez yazılır (UTC, ms'e kırpılmış — r3, F-4); REVERSAL `transactionDate`/`postingDate` buradan (kararlı parmak izi) | — |
-| GoodsReceipt.ClaimToken / ClaimExpiresAt | string? / DateTimeOffset? | kira (claim; r3, F-3): `Version` koşullu atomik güncellemeyle alınır, her durum yazımında yenilenir, akış biterken boşaltılır (Bölüm 8.2 adım 2b) | — |
+| GoodsReceipt.ClaimToken / ClaimExpiresAt | string? / DateTimeOffset? | kira (claim; r3, F-3): `Version` koşullu atomik güncellemeyle alınır, her durum yazımında **ve her yukarı akış çağrısından hemen önce** (r4, F-6@bdea9ecf) yenilenir, akış biterken boşaltılır (Bölüm 8.2 adım 2b) | — |
 | GoodsReceipt.CompensationBlockedAt | DateTimeOffset? | ilk `CompensationBlocked` geçişinde bir kez (r3, F-2) | — |
 | GoodsReceipt.ResolvedBy / ResolvedAt / ResolutionNote | string? / DateTimeOffset? / string? (≤ 500) | yalnız `ResolveGrnCompensationCommand` yazar (r3, F-2) | — |
 | GrnLine.PostedAttempt | int? | satır hangi denemede post edildi | — |
@@ -216,12 +231,17 @@ Draft→NotStarted); taşıma betiği yok.
 - `…Application/Features/Grn/Commands/{RecordGrn,ReverseGrn,DeleteGrn,BulkDeleteGrn}Command.cs` (merkezi denetim bildirimi)
 - `…Application/Features/Grn/Commands/ResolveGrnCompensationCommand.cs`, `…Handlers/CommandHandlers/ResolveGrnCompensationHandler.cs`,
   `…Validators/ResolveGrnCompensationValidator.cs`, `…Application/Features/Grn/GrnCentralAudit.cs` (yeni, r3 — F-2, F-9; tasarım O-R3-2)
+- `…Application/Features/Grn/Commands/RetryGrnPostingCommand.cs`, `…Handlers/CommandHandlers/RetryGrnPostingHandler.cs` (yeni, r4 —
+  F-3@bdea9ecf; gövdesiz komut, doğrulayıcı gerekmez — yalnız `GrnId` yol parametresi)
 - `services/Diten.ProcurementService/src/Diten.ProcurementService.Api/Controllers/GrnController.cs` (yalnız yeni
-  `POST {grnId}/compensation/resolve` eylemi, r3; mevcut eylemler değişmez)
+  `POST {grnId}/compensation/resolve` (r3) ve `POST {grnId}/posting/retry` (r4) eylemleri; mevcut eylemler değişmez)
+- `…Domain/Repositories/IGrnRepository.cs` (r4, F-2@bdea9ecf: silinmişleri de gören, tenant + LE kapsamlı
+  `GetByIdempotencyKeyIncludingDeletedAsync`)
 - `…Application/Features/Grn/GrnModels.cs` (REVERSAL zarf sabitleri, hata kodları)
 - `…Domain/Entities/GoodsReceipt.cs` (additive alanlar)
 - `…Persistence/DependencyInjection.cs` (yalnız `:74-78` Mock kaydı kaldırılır), `…Persistence/Repositories/GrnRepository.cs`
-  (r3: kira koşullu güncelleme; son durum yazımı Mongo işleminde + merkezi denetim enlist), `…Persistence/GrnIndexConfiguration.cs` (gerekirse)
+  (r3: kira koşullu güncelleme; son durum yazımı Mongo işleminde + merkezi denetim enlist; r4: kira yenileme yazımı, silinmişleri
+  gören anahtar araması). `…Persistence/GrnIndexConfiguration.cs` **değişmez** (r4, F-2@bdea9ecf: index'e kısmi süzgeç eklenmez)
 - `…Infrastructure/Clients/HttpInventoryPostingClient.cs`, `…Infrastructure/Clients/HttpTraceLotClient.cs`,
   `…Infrastructure/Clients/HttpLocationReferenceClient.cs` (yeni, r2 — S-5),
   `…Infrastructure/Clients/InventoryModeRegistration.cs` (yeni), `…Infrastructure/DependencyInjection.cs`
@@ -234,7 +254,8 @@ Draft→NotStarted); taşıma betiği yok.
 (r2: `LocationId` zorunlu; seçili depo / konumun görünen kod ve adı geri çizim için), `Views/Procurement/Grn/{Create,_Form}.cshtml`,
 `wwwroot/assets/js/Procurement/Grn/form.js` (r2: depo ve konum seçicisi; emsal `wwwroot/assets/js/SupplyChain/Shipments/create.js`),
 `Views/Procurement/Grn/Details.cshtml` ve `wwwroot/assets/js/Procurement/Grn/details.js` (r3: durum rozeti + çöz formu; Web
-`GrnController`'da çöz proxy eylemi),
+`GrnController`'da çöz proxy eylemi; r4: "Kaydı yeniden dene" düğmesi ve yeniden deneme proxy eylemi; Create POST'unda anahtar
+yenileme kuralı ve gizli `IdempotencyBodyHash` alanı — F-1@bdea9ecf, F-3@bdea9ecf),
 `Resources/Views/Procurement/Grn/GrnIndex.{en,tr,fr,es,zh,ar,ru}.resx`.
 Liste ekranı dosyaları (`Index.cshtml`, `_DataTable.cshtml`, `_Filter.cshtml`, `index.js`) **dokunulmaz** (BL-440 tetiklenmez).
 
@@ -287,11 +308,16 @@ Liste ekranı dosyaları (`Index.cshtml`, `_DataTable.cshtml`, `_Filter.cshtml`,
   LOCATION istemcilerini birlikte seçer (LOCATION: r2).
 - `Inventory:ReferenceBaseUrl`: `appsettings.json` `http://localhost:5000/`, `appsettings.Development.json`
   `http://127.0.0.1:5000/` (Gateway; servis portu 5067'ye doğrudan gidilmez). `Http` modunda mutlak http/https değilse açılış
-  durur (emsal çağrı anında 503'e düşüyor; burada erken hata seçildi — S-9).
+  durur (emsal çağrı anında 503'e düşüyor; burada erken hata seçildi — S-9; r4: DL-1 kapısında onay satırıyla kabul edilecek
+  öneri, Bölüm 22). Ölçüt AC-30.
 - `Inventory:RequestTimeoutSeconds` (varsayılan 10; emsal `Program.cs:94`). Tek `AddHttpClient` kaydı iki istemci için ayrı
   tipli istemci.
 - **(r3)** `Grn:PostingLeaseSeconds` (kira süresi, varsayılan 60; `3 × Inventory:RequestTimeoutSeconds`'tan küçükse açılış durur —
-  F-3) ve `Grn:MaxPostingAttempts` (varsayılan 5; 1–20 dışı değer açılışı durdurur — F-11).
+  F-3) ve `Grn:MaxPostingAttempts` (varsayılan 5; 1–20 dışı değer açılışı durdurur — F-11). **r4 (F-6@bdea9ecf):** 3 kat kuralı tek
+  çağrıyı kapsar ve kira her yukarı akış çağrısından hemen önce yenilendiği için (Bölüm 8.2 adım 2b) her çağrıyı kapsar: yenileme
+  anında kalan süre `PostingLeaseSeconds`, çağrının üst sınırı `RequestTimeoutSeconds` (tipli istemcinin `HttpClient.Timeout`'u;
+  istemci içinde yeniden deneme yok), aradaki pay (varsayılanlarla 50 sn) örnekler arası saat kayması içindir. Açılış doğrulamalarının
+  üçü (ReferenceBaseUrl, kira / zaman aşımı oranı, deneme sınırı aralığı) AC-30'da ölçülür (F-8@bdea9ecf).
 - Başlıklar (her çağrı): `Authorization` = gelen isteğin token'ı aynen; `Idempotency-Key` = gövdedeki `idempotencyKey`;
   `X-Legal-Entity-Id` = `ITenantContext.LegalEntityId` (GRN'in LE'si); `X-Correlation-Id` = gelen istekte UUID ise o, yoksa
   GRN başına bir kez üretilen UUID (bütün satırlarda aynı). `X-Tenant-Id` gönderilmez (emsal F-8).
@@ -302,18 +328,31 @@ Liste ekranı dosyaları (`Index.cshtml`, `_DataTable.cshtml`, `_Filter.cshtml`,
    zorlamıyor) → yoksa 422 `VALIDATION_FAILED`. `locationId` boşsa 422 `VALIDATION_FAILED` (B-4; S-5 kararı). Mevcut doğrulamalar
    (`RecordGrnHandler.cs:57-95`) aynı.
 2. **Replay / devam:** anahtarla kayıt var mı? Arama Tenant + LE kapsamlıdır (`GrnRepository.cs:124-129`; başka LE'nin ya da
-   kiracının Draft'ı görünmez — r3, F-10).
-   - `Completed` → mevcut GRN 201 (bugünkü davranış, `RecordGrnHandler.cs:48-55`); LOCATION dahil hiçbir yukarı akış çağrılmaz,
-     kira alınmaz.
-   - parmak izi farklı (gövde ya da kullanıcı; Bölüm 4) → 409 `IDEMPOTENCY_KEY_REUSED`, çağrı yok.
-   - `ManuallyResolved` → 409 `INVALID_STATE`, çağrı yok (r3, F-2).
-   - `InProgress` / `Uncertain` → 2b, sonra aynı `GrnId`, `ReceivedAt`, `PostingAttempt` ile 3'ten devam.
-   - `CompensationPending` / `CompensationBlocked` → 2b, önce telafiyi bitir (5), sonra 2a ve `PostingAttempt+1` ile 3.
-   - `Compensated` → `PostingAttempt = Grn:MaxPostingAttempts` ise 409 `GRN_POSTING_ATTEMPTS_EXHAUSTED`, çağrı yok (r3, F-11);
-     değilse 2b, 2a, sonra `PostingAttempt+1` ile 3 (kullanıcı ana veriyi düzeltip aynı anahtarla yeniden gönderebilir).
-   - yok → 2a, sonra Draft yaz (`Status=Draft`, `PostingState=InProgress`, `PostingAttempt=1`, `GrnId`, `ReceivedAt`, parmak izi,
-     kira alanları — Draft'ı yazan istek kirayı tutar). Benzersiz index çakışması (eşzamanlı aynı anahtar) → kaydı oku, bu adımı
-     baştan uygula.
+   kiracının Draft'ı görünmez — r3, F-10). **r4 (F-2@bdea9ecf):** bu arama soft delete edilmiş kayıtları da görür
+   (`GetByIdempotencyKeyIncludingDeletedAsync`; süzgeç Tenant + LE + anahtar, `IsDeleted` süzgeci yok); diğer bütün okumalar
+   `TenantFilter`'ı (`IsDeleted = false`) korur. **Maddeler yazıldığı sırayla denenir, ilk tutan uygulanır (r4, F-5@bdea9ecf):**
+   - (i) kayıt silinmiş (`IsDeleted = true`) → 409 `IDEMPOTENCY_KEY_REUSED` (ileti: anahtar silinmiş bir mal kabule ait; yeni kod
+     yok), çağrı yok, kayıt değişmez (r4, F-2@bdea9ecf — gerekçe Silme maddesinde).
+   - (ii) kayıtta `RequestFingerprint` yok (FU01 öncesi yazılmış kayıt; geriye doldurma yok): `Completed` → mevcut GRN 201 (bugünkü
+     davranış, `RecordGrnHandler.cs:48-55`; karşılaştırılacak parmak izi olmadığından gövde ve kullanıcı denetlenemez — kabul edilen
+     sınır: FU01 öncesi `Posted` kayıtlar Mock INVENTORY ile yazıldı, gerçek stok etkileri yok, anahtarları Web'in ürettiği GUID'ler);
+     diğer her durum → 409 `IDEMPOTENCY_KEY_REUSED`, çağrı yok (gövde doğrulanamaz, kapalı-başarısız; `NotStarted` Draft silinebilir).
+     (r4, F-5@bdea9ecf)
+   - (iii) parmak izi farklı (gövde ya da kullanıcı; Bölüm 4) → 409 `IDEMPOTENCY_KEY_REUSED`, çağrı yok — **durumdan bağımsız,
+     `Completed` dahil** (r4, F-5@bdea9ecf). Bugünkü kod `Completed` kayıtta gövdeye bakmadan 201 döndürüyor
+     (`RecordGrnHandler.cs:48-55`); FU01 bunu değiştirir (AC-7, S15).
+   - (iv) `Completed` → mevcut GRN 201; LOCATION dahil hiçbir yukarı akış çağrılmaz, kira alınmaz.
+   - (v) `ManuallyResolved` → 409 `INVALID_STATE`, çağrı yok (r3, F-2).
+   - (vi) `InProgress` / `Uncertain` → 2b, sonra aynı `GrnId`, `ReceivedAt`, `PostingAttempt` ile 3'ten devam.
+   - (vii) `CompensationPending` / `CompensationBlocked` → 2b, önce telafiyi bitir (5), sonra 2a ve `PostingAttempt+1` ile 3.
+   - (viii) `Compensated` → `PostingAttempt = Grn:MaxPostingAttempts` ise 409 `GRN_POSTING_ATTEMPTS_EXHAUSTED`, çağrı yok (r3,
+     F-11); değilse 2b, 2a, sonra `PostingAttempt+1` ile 3 (API istemcisi ana veriyi düzeltip aynı anahtarla yeniden gönderebilir;
+     Web kesin retten sonra yeni anahtar üretir — Bölüm 11, F-1@bdea9ecf).
+   - (ix) yok → 2a, sonra Draft yaz (`Status=Draft`, `PostingState=InProgress`, `PostingAttempt=1`, `GrnId`, `ReceivedAt`, parmak
+     izi, kira alanları — Draft'ı yazan istek kirayı tutar). Benzersiz index çakışması (eşzamanlı aynı anahtar ya da silinmiş kaydın
+     anahtarı) → kaydı silinmişler dahil **bir kez** yeniden oku ve (i)'den uygula; silinmiş kayıt (i)'ye düşer, döngü ve 500 olmaz
+     (r4, F-2@bdea9ecf). İkinci okumada da kayıt yoksa (tenant + LE kapsamlı index ile beklenmez) 503 `GRN_POSTING_UNCERTAIN` + hata
+     günlüğü; yeniden okuma tekrarlanmaz.
 2a. **LOCATION doğrulaması (r2, S-5 kararı — stok ve lot etkisi yok):** yeni kayıtta ve her yeni denemeden (`PostingAttempt+1`)
    önce, Draft yazılmadan ve TRACE / INVENTORY çağrılmadan; `InProgress` / `Uncertain` devamında tekrarlanmaz (gövde aynı, parmak
    izi denetli; INVENTORY her harekette aynı kuralı ayrıca uygular). `ILocationReferenceClient` Gateway üzerinden, §8.1 başlıklarıyla
@@ -338,11 +377,35 @@ Liste ekranı dosyaları (`Index.cshtml`, `_DataTable.cshtml`, `_Filter.cshtml`,
    yok, kayıt değişmez. Sonraki her durum yazımı `Version` + `ClaimToken` koşulludur ve kirayı yeniler; koşul tutmazsa (kira süresi
    dolmuş, başka istek devralmış) istek **yeni yukarı akış çağrısı yapmadan** durur ve 503 `GRN_POSTING_UNCERTAIN` döner — devralan
    istek aynı anahtarlarla sürdürür. Akış biterken (Completed, Compensated, Uncertain, CompensationPending, CompensationBlocked)
-   kira son yazımda boşaltılır. Aynı kira `ReverseGrn`'de (DL-2) ve silmede (kirası süren Draft → 409 `GRN_POSTING_IN_PROGRESS`)
-   geçerlidir. **İki 409'un ayrımı:** INVENTORY `postMovement` sözleşmesinde 409 yoktur (201 / 200 / 400 / 403 / 422 / 503,
+   kira son yazımda boşaltılır. Aynı kira `ReverseGrn`'de (DL-2), silmede (kirası süren Draft → 409 `GRN_POSTING_IN_PROGRESS`),
+   `RetryGrnPostingCommand`'da (r4, 2c) ve **`ResolveGrnCompensationCommand`'da** (r4, F-4@bdea9ecf) geçerlidir: çözme yazımı
+   `Version` + `PostingState = CompensationBlocked` + (`ClaimExpiresAt` boş **ya da** geçmiş) koşulludur; kirası süren kayıtta (ör.
+   aynı anahtarla telafi yeniden denemesi sürüyor) → 409 `GRN_POSTING_IN_PROGRESS`, kayıt değişmez. Böylece devam eden telafi
+   tamamlanıp stoğu sıfırlanan bir kayıt `ManuallyResolved` olarak işaretlenemez; telafi bittiğinde kayıt `Compensated`'a geçer ve
+   çözme 409 `INVALID_STATE` alır. Kira alınamadığında kayıt silinmişler dahil yeniden okunur: silinmişse (eşzamanlı silme) 409
+   `IDEMPOTENCY_KEY_REUSED` (madde (i)), değilse 409 `GRN_POSTING_IN_PROGRESS`.
+   **Kira yenileme (r4, F-6@bdea9ecf):** kirayı tutan istek **her yukarı akış çağrısından hemen önce** (mevcut kayıtta 2a'nın iki
+   LOCATION okuması — yeni kayıtta 2a Draft'tan önce kirasız koşar, stok ve lot etkisi yoktur —, adım 3'ün her `createLot`'u ve her `listLots` sayfası, adım 4'ün her hareketi, adım 5'in her telafi REVERSAL'ı) kirayı
+   `Version` + `ClaimToken` koşullu yazımla yeniler (`ClaimExpiresAt = şimdi + Grn:PostingLeaseSeconds`). Yenileme tutmazsa çağrı
+   yapılmaz, 503 `GRN_POSTING_UNCERTAIN`. Çağrı `RequestTimeoutSeconds` ile sınırlı olduğundan (8.1) bir çağrı hiçbir zaman süresi
+   dolmuş kirayla başlamaz ya da sürmez; "eski sahip yeni çağrı yapmadan durur" iddiası lot aşaması dahil her aşamada tutar. Bedeli
+   yukarı akış çağrısı başına bir koşullu Mongo yazımıdır. **İki 409'un ayrımı:** INVENTORY `postMovement` sözleşmesinde 409 yoktur (201 / 200 / 400 / 403 / 422 / 503,
    `inventory-bundle.openapi.yaml:98-137`); aynı anahtarla eşzamanlı iki çağrı INVENTORY içinde 200 replay'e çözülür
    (`InternalMovementPostingService.cs:249-255`). Bu yüzden INVENTORY'den gelen 409 bildirilmemiş yanıttır → belirsiz (adım 6,
    `Uncertain`); "işlem sürüyor" 409'u yalnız GRN'in kendi kirasından gelir.
+2c. **Kayıttan yeniden deneme — `RetryGrnPostingCommand` (r4, F-3@bdea9ecf):** `POST /api/grn/{grnId}/posting/retry`,
+   `procurement.grn.create`, gövde yok. Kayıt `GrnId` ile Tenant + LE + `IsDeleted = false` kapsamında bulunur (yoksa 404). Durum
+   `Uncertain` / `InProgress` → adım 2 madde (vi); `CompensationPending` / `CompensationBlocked` → madde (vii); diğer her durum
+   (`NotStarted`, `Compensated`, `Completed`, `ManuallyResolved`) → 409 `INVALID_STATE`, çağrı yok. Gövde **kayıttır** (depo, konum,
+   satırlar, PO); yukarı akış anahtarları kaydın `IdempotencyKey`'inden adım 3, 4, 5'in kalıplarıyla türetilir, tarihler kayıttaki
+   `ReceivedAt` / `CompensationStartedAt`'tir — form POST'unun göndereceği yukarı akış isteklerinin birebir aynısı, INVENTORY ve TRACE
+   replay döndürür. Parmak izi denetimi yapılmaz; kira (2b), kira yenileme, deneme sınırı, 2a ve hata eşlemesi (Bölüm 13) aynıdır.
+   Çağıran, aynı LE'de `procurement.grn.create` sahibi herhangi bir kullanıcı olabilir (kaydı başlatan kişi ayrılmış olabilir);
+   yukarı akış çağrıları onun token'ıyla gider. Bu güvenlidir: INVENTORY ve TRACE parmak izleri aktörü içermez
+   (`RequestFingerprint.cs:18-44`; `CreateLotHandler.cs:87-92`), aynı anahtarla başka kullanıcının isteği replay alır. Başarı 200
+   (Posted `GrnResponse`); diğer yanıtlar adım 2'deki kodlardır. **Neden form üzerinden değil:** GRN parmak izi kullanıcıyı içerir
+   (Bölüm 4) — başka kullanıcı formdan aynı anahtarla 409 alır; gövdeyi Web'de kayıttan yeniden kurmak parmak izinin her alanının
+   kayıtta aynen saklanmasına dayanırdı. Ayrı uç ikisini de gerektirmez.
 3. **Lotlar (stok etkisi yok; r3, F-6):** `lotNumber` TRACE kuralıyla normalize edilir (trim + büyük harf,
    `LotIdentityPolicy.cs:33`; TRACE de aynısını uygular, `CreateLotHandler.cs:66`) ve gruplama normalize değerle yapılır: dolu her
    ayrı (skuId, skuLevel, normalize lotNumber) için TRACE `createLot`; anahtar `{key}#lot#{n}` (n = ilk görülme sırası; denemeden
@@ -372,14 +435,18 @@ Liste ekranı dosyaları (`Index.cshtml`, `_DataTable.cshtml`, `_Filter.cshtml`,
    d. 503 zarflı, zaman aşımı, bağlantı, 5xx, zarfsız ya da okunamayan yanıt → dur; `CompensationPending` kalır; 503
       `GRN_POSTING_UNCERTAIN`. 401 → dur; `CompensationPending`; 401.
    e. **Telafide kesin ret (r3, F-2)** — 422 (`ALREADY_REVERSED` dışı; ör. `REVERSAL_QUALITY_RECORD_LOCKED`,
-      `InventoryErrorCodes.cs:101-107`), her 400, her 403 (izin kaybı, `CROSS_LE_FORBIDDEN`): satıra `CompensationBlockedCode`
+      `InventoryErrorCodes.cs:101-107`; **r4, F-7@bdea9ecf:** `UNKNOWN_LOCATION` — kayıttan sonra konum pasifleştirilmiş ya da
+      stoklanamaz yapılmışsa INVENTORY konumu REVERSAL dahil işlem içinde yeniden doğrular ve reddeder,
+      `InternalMovementPostingService.cs:236-241`), her 400, her 403 (izin kaybı, `CROSS_LE_FORBIDDEN`): satıra `CompensationBlockedCode`
       (+ zarfta varsa `recordNumber` → `CompensationBlockedRecord`) yazılır, **kalan satırların telafisi sürer**. Sonunda engelli
       satır varsa: `PostingState=CompensationBlocked` (yalnız aşağıdaki iki yolla çıkılır), `CompensationBlockedAt` (bir kez),
       `ReceivingExceptions`'a `GRN_COMPENSATION_BLOCKED` + satır + yukarı akış kodu, hata günlüğü (8.3 Eskalasyon); GRN `Draft`;
       yanıt 409 `GRN_COMPENSATION_BLOCKED` (ayrıntı: ilk ret kodu ve satırı; engelli satırlar ve kodları). Engelli satırın stoğu
       INVENTORY'de kalır ve `sourceDocumentId = GrnId` ile izlenir. **Çıkış yolları:** (1) engel kalkınca (ör. kalite kararı geri
-      alındı, izin yeniden verildi) aynı anahtarla yeniden gönderim → adım 2 → yalnız telafisi bitmemiş satırlar, aynı anahtar ve
-      tarihle; hepsi biterse `Compensated` ve kural gereği yeni deneme; (2) engel kalkmayacaksa (ör. kalite kararı verildi)
+      alındı, izin yeniden verildi, konum yeniden etkinleştirildi — r4) aynı anahtarla yeniden gönderim ya da Details'ten
+      `RetryGrnPostingCommand` (2c; r4) → adım 2 → yalnız telafisi bitmemiş satırlar, aynı anahtar ve tarihle; hepsi biterse
+      `Compensated` ve kural gereği yeni deneme (2a yeniden doğrular; konum hâlâ pasifse 422 `UNKNOWN_LOCATION`, kayıt `Compensated`
+      kalır); (2) engel kalkmayacaksa (ör. kalite kararı verildi)
       `procurement.grn.reverse` yetkili kişi `POST /api/grn/{grnId}/compensation/resolve` ile zorunlu notla "elle çözüldü"
       işaretler → `ManuallyResolved` (terminal; INVENTORY / TRACE çağrısı yok; hareket ve telafi alanları silinmez; kalan stok kalite
       / stok süreciyle ele alınır ve not bunu adlandırır). Tasarım ve izin O-R3-2.
@@ -397,7 +464,15 @@ Liste ekranı dosyaları (`Index.cshtml`, `_DataTable.cshtml`, `_Filter.cshtml`,
 - **Silme:** `DeleteGrn`/`BulkDeleteGrn` yalnız `PostingState ∈ {NotStarted, Compensated}` ve kirası olmayan Draft'ı siler; diğer
   Draft → 409 `INVALID_STATE` (B-9; mevcut kod, `DeleteGrnHandler.cs:33`), kirası süren Draft → 409 `GRN_POSTING_IN_PROGRESS`.
   `CompensationBlocked` ve `ManuallyResolved` silinmez: INVENTORY'de bu GRN'e bağlı stok hareketleri durur, kayıt onların
-  belgesidir (r3, F-2).
+  belgesidir (r3, F-2). **Silinen kaydın anahtarı (r4, F-2@bdea9ecf):** soft delete edilmiş GRN'in `Idempotency-Key`'i yeniden
+  kullanılamaz; aynı LE'de o anahtarla gelen kayıt isteği 409 `IDEMPOTENCY_KEY_REUSED` alır (adım 2 madde (i)). İki seçenekten en az
+  değişiklikli olan seçildi: (a) index'e `IsDeleted = false` kısmi süzgeci eklemek mevcut `Sparse` index'in düşürülüp yeniden
+  kurulmasını ister (MongoDB bir index'te `sparse` ile `partialFilterExpression`'ı birlikte kabul etmez, aynı adla farklı seçenek
+  açılışta çakışma verir — çalışan her ortamda index göçü) ve silinen Draft'ın anahtarını yeni bir GRN'e açar; (b) seçilen kural
+  index'e ve göçe dokunmaz, yalnız bir depo okuması (silinmişleri de gören arama) ve bir dal ekler. Kural kullanıcıyı engellemez:
+  silinebilen Draft'lar `NotStarted` ve `Compensated`'dır, `Compensated` kesin retten doğar ve Web kesin retten sonra zaten yeni
+  anahtar üretir (Bölüm 11); Create sayfası her açılışta yeni anahtar alır. Çakışmayı yalnız aynı anahtarı tekrar gönderen API
+  istemcisi görür ve 409 ona doğru cevaptır.
 
 ### 8.3 Diğer
 
@@ -425,7 +500,14 @@ Liste ekranı dosyaları (`Index.cshtml`, `_DataTable.cshtml`, `_Filter.cshtml`,
   görev / bildirim istemcisi yok (ölçüldü) ve Görev Merkezi köprüsünün bağlanma tarifi henüz yazılmadı
   (`.antigravity/rules/workcenter-bridge-standard.md`, WC-D1 yalnız yasak listesidir). Paket önerisi: bildirim FU02 (O-R3-3).
 - **Sahipsiz kayıtlar (r3, F-11):** `Compensated` ve `NotStarted` Draft kullanıcı tarafından silinir (mevcut uç); otomatik temizlik
-  yok (FU02 adayı). Kesin retle biten denemenin açtığı TRACE lotu `Draft` ve stoksuz kalır; TRACE lotu hiç silinmez (`Lot.cs:11-12`)
+  yok (FU02 adayı). **r4 (F-3@bdea9ecf):** `Uncertain`, `InProgress` ve `CompensationPending` silinemez ve çözme komutu onları
+  çözmez; çıkışları form sayfasına bağlı değildir — GRN listede `Draft` görünür, Details sayfası durumu rozetle gösterir ve
+  `procurement.grn.create` sahibine "Kaydı yeniden dene" düğmesini çizer (2c, AC-31, AC-32). Kaydı başlatan kişinin sayfayı
+  kapatması, oturumunun düşmesi (401) ya da ayrılması kaydı sahipsiz bırakmaz. **Ertelenen ve maliyeti:** kendiliğinden yeniden deneme
+  (arka plan süpürücüsü) ve takılı kayıt için kişiye bildirim FU02'dedir; FU02'ye kadar yarıda kalmış bir kayıt ancak biri Details'ten
+  yeniden denediğinde kapanır, o zamana dek kısmen post edilmiş stok INVENTORY bakiyesinde görünür ve GRN eşlemeye (MOD-0143)
+  girmez — bunu yakalayan tek şey listedeki `Draft` kayıtlar ve hata günlüğü alarmıdır (C-8; `GRN_POSTING_UNCERTAIN` satırları
+  da alarma eklenir). Kesin retle biten denemenin açtığı TRACE lotu `Draft` ve stoksuz kalır; TRACE lotu hiç silinmez (`Lot.cs:11-12`)
   ve aynı SKU + lot numarasının sonraki mal kabulünde adım 3 çözümüyle yeniden kullanılır — kabul edilir. Aynı anahtarla yeniden
   deneme `Grn:MaxPostingAttempts` ile sınırlıdır (her deneme INVENTORY defterinde bir post + REVERSAL çifti bırakır).
 
@@ -446,8 +528,24 @@ paylaşımı yok; INVENTORY/TRACE gövdeleri sözleşme alan adlarıyla JSON ola
 ## 11. Frontend File Contract
 
 DL-3 yalnız mevcut Compact dosyalarına dokunur (Bölüm 5). `_CreateEditOffcanvas`, `_DetailsQuickView` yok (compact).
-- Create formu gizli `IdempotencyKey` alanı taşır: GET'te bir kez üretilir, başarısız POST'ta (422/409/503) aynı değerle geri
-  çizilir; yalnız başarıda yeni form yeni anahtar alır. `GrnController.cs:313-319`'daki "her POST'ta yeni anahtar" kaldırılır.
+- Create formu gizli `IdempotencyKey` alanı taşır: GET'te bir kez üretilir. `GrnController.cs:313-319`'daki "her POST'ta yeni
+  anahtar" kaldırılır. **Anahtar yalnız belirsiz sonuçta korunur (r4, F-1@bdea9ecf):**
+  - **Korunur** (sonuç belirsiz ya da kayıt yarıda; aynı gövdeyle yeniden göndermek doğru devamdır): her 503 (`GRN_POSTING_UNCERTAIN`,
+    `INVENTORY_UNAVAILABLE`, `LOCATION_MASTER_UNAVAILABLE` ve diğer geçirilen 503 kodları), 409 `GRN_POSTING_IN_PROGRESS`, 409
+    `GRN_COMPENSATION_BLOCKED`. Form aynı anahtarla ve gönderilen gövdenin özetiyle (gizli `IdempotencyBodyHash` = SHA-256, Web'in
+    API'ye gönderdiği gövdenin kanonik JSON'u, anahtar hariç) geri çizilir; ileti "kayıt tamamlanamadı; değiştirmeden yeniden kaydedin
+    ya da kaydı Details'ten yeniden deneyin" der (7 dil).
+  - **Yenilenir** (kesin ret; aynı anahtarla düzeltilmiş gövde API parmak izinde 409 `IDEMPOTENCY_KEY_REUSED` alırdı): her 422
+    (`VALIDATION_FAILED`, `LOT_REQUIRED`, `ITEM_NOT_ACTIVE`, `UNKNOWN_LOCATION`, `LOT_NUMBER_INVALID`, `LOT_RESOLUTION_FAILED` ve
+    geçirilen diğer kodlar), 400, 403, 409 `IDEMPOTENCY_KEY_REUSED`, 409 `INVALID_STATE`, 409 `GRN_POSTING_ATTEMPTS_EXHAUSTED`. Form
+    yeni anahtarla ve boş `IdempotencyBodyHash` ile geri çizilir. Kesin retle biten deneme API'de `Compensated` Draft bırakır (net
+    stok 0; silinebilir — Bölüm 8.3 Sahipsiz kayıtlar).
+  - **Gövde değişince yenilenir:** POST'ta `IdempotencyBodyHash` doluysa Web gönderilecek gövdenin özetini yeniden hesaplar; farklıysa
+    API'ye göndermeden önce yeni anahtar üretir (kullanıcı belirsiz sonuçtan sonra formu değiştirdi → yeni mal kabul; önceki yarım
+    kayıt listede `Draft` kalır ve Details'ten yeniden denenir). `IdempotencyBodyHash` boşsa (ilk gönderim ya da kesin ret sonrası)
+    formdaki anahtar olduğu gibi kullanılır. Gizli alanın elle değiştirilmesi yalnız kullanıcının kendisine zarar verir: API parmak izi
+    son savunmadır (409 `IDEMPOTENCY_KEY_REUSED`, ardından yeni anahtar).
+  - Başarıda yeni form yeni anahtar alır. 401'de Web oturum açmaya yönlendirir ve form kaybolur; kayıt Details'ten yeniden denenir.
 - **Depo ve konum listeden seçilir (r2, S-5 kararı):** bugünkü serbest metin alanları (`_Form.cshtml:50-62`; `LocationId` isteğe bağlı,
   `GrnViewModels.cs:19-23`) kaldırılır. Depo: LOCATION `type = Warehouse`, `status = Active` kayıtlarında aramalı seçici
   (`GET Grn/api/warehouses?search=` → Gateway `/api/locations/search`). Konum (zorunlu, `*`): seçilen deponun altında katman katman
@@ -468,6 +566,13 @@ DL-3 yalnız mevcut Compact dosyalarına dokunur (Bölüm 5). `_CreateEditOffcan
   `procurement.grn.reverse` iznine sahip kullanıcıya çizilir (izinsizde düğme yok, Web proxy'si 403). Yeni kodlar
   `GRN_COMPENSATION_BLOCKED`, `GRN_POSTING_IN_PROGRESS`, `GRN_POSTING_ATTEMPTS_EXHAUSTED` resx'e eşlenir; 409
   `GRN_POSTING_IN_PROGRESS`'te form anahtarı korur (birkaç saniye sonra yeniden kaydetme iletisi). 7 dil.
+- **Details "Kaydı yeniden dene" (r4, F-3@bdea9ecf; DL-3):** `postingState ∈ {Uncertain, InProgress, CompensationPending,
+  CompensationBlocked}` iken düğme yalnız `procurement.grn.create` iznine sahip kullanıcıya çizilir (izinsizde düğme yok, UAS-001);
+  Web `GrnController`'daki proxy eylemi (`POST Grn/{grnId}/retry`, izin yoksa 403) Gateway üzerinden `POST /api/grn/{grnId}/posting/retry`
+  çağırır — gövde ve anahtar göndermez (anahtar kayıtta). Sonuç iletisi yerelleştirilmiştir (200 → Posted, sayfa yenilenir; 409
+  `GRN_POSTING_IN_PROGRESS` → "işlem sürüyor, birkaç saniye sonra deneyin"; 409 `GRN_COMPENSATION_BLOCKED` → engelli satırlar; 422
+  → kod; 503 → yeniden deneme iletisi). `CompensationBlocked`'ta düğme çöz formunun yanında durur (önce yeniden dene, olmazsa çöz).
+  7 dil.
 
 ## 12. Validation Rules
 
@@ -505,11 +610,18 @@ Hata eşlemesi (recordGrn; `ReverseGrn` aynı tabloyu kullanır, telafi yerine "
 | TRACE 409 (`LOT_ALREADY_EXISTS` dışı; `dateOverride` gönderilmediği için beklenmez) — r3 | belirsiz, stok etkisi yok (lot aşaması hareketlerden önce) | 503 `GRN_POSTING_UNCERTAIN` | Draft, Uncertain |
 | GRN'in kendi kirası başka istekte — r3, F-3 | eşzamanlı, işlenmedi | 409 `GRN_POSTING_IN_PROGRESS` | değişmez |
 | Telafi REVERSAL'ı 201 / 200 / 422 `ALREADY_REVERSED` — r3 | telafi başarılı | — | satır telafi edildi |
-| Telafi REVERSAL'ı diğer 422 (ör. `REVERSAL_QUALITY_RECORD_LOCKED`), 400, 403 — r3, F-2 | telafide kesin ret | 409 `GRN_COMPENSATION_BLOCKED` | Draft, CompensationBlocked (net stok ≠ 0, görünür) |
+| Telafi REVERSAL'ı diğer 422 (ör. `REVERSAL_QUALITY_RECORD_LOCKED`; r4, F-7@bdea9ecf: kayıttan sonra pasifleşen konum için `UNKNOWN_LOCATION`), 400, 403 — r3, F-2 | telafide kesin ret | 409 `GRN_COMPENSATION_BLOCKED` | Draft, CompensationBlocked (net stok ≠ 0, görünür) |
 | Telafi REVERSAL'ı 503 / zaman aşımı / belirsiz — r3 | telafi geçici | 503 `GRN_POSTING_UNCERTAIN` | Draft, CompensationPending |
 | Telafi REVERSAL'ı 401 — r3 | işlenmedi | 401 | Draft, CompensationPending |
 | `Compensated` + deneme sınırı — r3, F-11 | — | 409 `GRN_POSTING_ATTEMPTS_EXHAUSTED` | değişmez |
 | `ManuallyResolved` + aynı anahtar — r3 | — | 409 `INVALID_STATE` | değişmez |
+| Silinmiş GRN'in anahtarıyla kayıt — r4, F-2@bdea9ecf | — | 409 `IDEMPOTENCY_KEY_REUSED` | silinmiş kayıt değişmez; yeni kayıt yok |
+| `RequestFingerprint` olmayan (FU01 öncesi) kayıt + aynı anahtar — r4, F-5@bdea9ecf | — | `Completed` → 201 mevcut GRN; diğer durum → 409 `IDEMPOTENCY_KEY_REUSED` | değişmez |
+| `Completed` + aynı anahtar, farklı gövde ya da başka kullanıcı — r4, F-5@bdea9ecf | — | 409 `IDEMPOTENCY_KEY_REUSED` | değişmez |
+| Çözme (`compensation/resolve`) kirası süren kayıtta — r4, F-4@bdea9ecf | eşzamanlı, işlenmedi | 409 `GRN_POSTING_IN_PROGRESS` | değişmez (`CompensationBlocked`) |
+| Yeniden deneme (`posting/retry`) `NotStarted` / `Compensated` / `Completed` / `ManuallyResolved` kayıtta — r4, F-3@bdea9ecf | — | 409 `INVALID_STATE` | değişmez |
+| Yeniden deneme kirası süren kayıtta — r4 | eşzamanlı, işlenmedi | 409 `GRN_POSTING_IN_PROGRESS` | değişmez |
+| Kira yenilemesi tutmadı (başka istek devraldı) — r4, F-6@bdea9ecf | işlenmedi (çağrı yapılmadı) | 503 `GRN_POSTING_UNCERTAIN` | devralanın yazdığı durum |
 
 Ek senaryolar:
 - **Replay** (aynı anahtar, Completed) → 201 aynı GRN, INVENTORY/TRACE çağrısı yok.
@@ -523,6 +635,12 @@ Ek senaryolar:
   `CompensationStartedAt` ile bitirir, ardından yeni deneme (AC-8, AC-20).
 - **Telafide kalite kilidi (r3, F-2)** → `CompensationBlocked`, 409 `GRN_COMPENSATION_BLOCKED`; kilit kalkınca aynı anahtarla
   yeniden gönderim telafiyi bitirir; kalkmayacaksa yetkili kişi elle çözer, `ManuallyResolved` (AC-21, AC-22).
+- **Telafi sırasında konum pasifleşmesi (r4, F-7@bdea9ecf)** — satır 1 post edildikten sonra konum pasifleştirilir, satır 2 kesin
+  ret alır → telafi REVERSAL'ı 422 `UNKNOWN_LOCATION` → `CompensationBlocked`, 409; konum yeniden etkinleştirilince Details'ten
+  yeniden deneme telafiyi bitirir; etkinleştirilmeyecekse elle çözüm (AC-21). Ters kayıtta (DL-2) aynı kod S-8 kuralına düşer: GRN
+  `Posted` kalır, 422 `UNKNOWN_LOCATION` (AC-9).
+- **Form kapandıktan sonra yarım kayıt (r4, F-3@bdea9ecf)** — 503 sonrası kullanıcı sayfayı kapatır; başka bir kullanıcı Details'ten
+  "Kaydı yeniden dene" → aynı yukarı akış anahtarları, INVENTORY replay, satır başına tek hareket, `Posted` (AC-31, AC-32).
 - **Listede olmayan konum (r2, S-5)** — Web seçicisi atlanıp API'ye bilinmeyen, pasif, stoklanamaz ya da başka depodaki konum
   gönderilir → 422 `UNKNOWN_LOCATION`, TRACE lot açılmaz, INVENTORY hareketi yok, Draft yok.
 
@@ -531,7 +649,10 @@ Ek senaryolar:
 - GRN uçları: `procurement.grn.{read,create,reverse,delete,bulk-delete}` (ana paket §14). **Yeni uç (r3):**
   `POST /api/grn/{grnId}/compensation/resolve` → `[HasPermission("procurement.grn.reverse")]` — ters kayıt yetkilisi, stok etkili
   GRN durumunu kapatma yetkisinin de sahibidir; yeni izin anahtarı açılmaz (rol köprüsü, katalog ve 7 dilli izin etiketleri
-  değişmez). Bu eşleme sahip onayı bekler (O-R3-2).
+  değişmez). Bu eşleme sahip onayı bekler (O-R3-2). **Yeni uç (r4, F-3@bdea9ecf):** `POST /api/grn/{grnId}/posting/retry` →
+  `[HasPermission("procurement.grn.create")]` — kaydı yeniden denemek kaydetme eyleminin kendisidir (aynı yukarı akış istekleri, aynı
+  stok etkisi), bu yüzden kaydetme izniyle eşlenir; yeni izin anahtarı, rol köprüsü ya da etiket değişikliği yok. Yeni bir sahip kararı
+  değildir: kayıt eyleminin mevcut izninin aynı eyleme uygulanmasıdır ve onay satırı paketin tamamıyla birlikte onu da onaylar.
 - **Kimlik yayılımı: kullanıcı token'ı (servis token'ı yok) — S-1 kararı: Evet (Beste, 2026-11-25, karar kaydı
   `docs/records/decisions/2026-11/mod-0142-fu01-owner-decisions-01.md`; "Sevkiyatta da aynı yöntem kullanılıyor").** Procurement →
   INVENTORY / TRACE / LOCATION çağrıları kullanıcının token'ıyla Gateway üzerinden yapılır (emsal SupplyChain `InventoryMovementClient`).
@@ -565,7 +686,8 @@ Ek senaryolar:
 - **Gateway değişikliği gerekmiyor.** `/api/inventory/{everything}` (`ocelot.json:907`, POST), `/api/trace/{everything}`
   (`:978`, POST) ve `/api/locations`, `/api/locations/{everything}` (`:924`, `:942`, GET; r2) mevcut; `/api/grn` mevcut (keşif K-3).
   Yeni çözme ucu (r3) `POST /api/grn/{grnId}/compensation/resolve` mevcut `/api/grn/{everything}` rotasından geçer
-  (`ocelot.json:750`, POST var). Web seçicileri ve çözme formu `GrnController` proxy'si üzerinden Gateway'e gider.
+  (`ocelot.json:750`, POST var); yeniden deneme ucu (r4) `POST /api/grn/{grnId}/posting/retry` aynı rotadan geçer. Web seçicileri,
+  çözme formu ve yeniden deneme düğmesi `GrnController` proxy'si üzerinden Gateway'e gider.
   `integration-agent` görevi yok.
 
 ### 15.1 GRN-EVENT 1.1.0 (additive, sahip onayı — S-3)
@@ -574,7 +696,9 @@ Ek senaryolar:
 `Idempotency-Key` ve `locationId` zorunluluğu (çalışma kuralı — S-5 kararı; şema alanı `nullable` kalır), LOCATION doğrulaması
 (422 `UNKNOWN_LOCATION`, 503 `LOCATION_MASTER_UNAVAILABLE`; r2), Draft devam semantiği; r3: 409 kodları `GRN_POSTING_IN_PROGRESS`,
 `GRN_COMPENSATION_BLOCKED`, `GRN_POSTING_ATTEMPTS_EXHAUSTED`, `INVALID_STATE`. Yeni işlem (r3): `resolveGrnCompensation`
-(`POST /grn/{grnId}/compensation/resolve`; 200 / 403 / 404 / 409 / 422). `GrnResponse`'a isteğe bağlı `postingState` alanı (r3;
+(`POST /grn/{grnId}/compensation/resolve`; 200 / 403 / 404 / 409 / 422; r4: 409 `GRN_POSTING_IN_PROGRESS` dahil). Yeni işlem (r4):
+`retryGrnPosting` (`POST /grn/{grnId}/posting/retry`; gövde yok; 200 / 401 / 403 / 404 / 409 / 422 / 503; `recordGrn` ile aynı kodlar).
+`recordGrn` açıklamasına (r4): silinmiş kaydın anahtarı ve `Completed` kayıtta farklı gövde 409 `IDEMPOTENCY_KEY_REUSED`. `GrnResponse`'a isteğe bağlı `postingState` alanı (r3;
 NotStarted, InProgress, Uncertain, CompensationPending, CompensationBlocked, Compensated, Completed, ManuallyResolved).
 `reverseGrn` (ASSUMPTION-GRN-02) için aynı yanıt ekleri. Mevcut yol, parametre, alan, tür, zorunlu liste ve enum değeri değişmez;
 `contractVersion` `v1` kalır. Sözleşme dizinine satır (CT adımı C-3).
@@ -610,7 +734,10 @@ yanıt / alan / yolu "bilinen sözleşme farkı" olarak listeler; DL-4 (canlı k
   AC-27'de, kısmi yazım AC-28'de (r3).
 - [ ] AC-7 (zorunlu) — Idempotent tekrar: `Posted` GRN'i aynı anahtarla yeniden gönderme 201 + aynı `GrnId` döndürür, INVENTORY ve
   TRACE çağrılmaz; aynı anahtar + farklı gövde 409 `IDEMPOTENCY_KEY_REUSED`, çağrı yok. `Idempotency-Key` yoksa ya da
-  `locationId` boşsa 422 `VALIDATION_FAILED`, çağrı yok.
+  `locationId` boşsa 422 `VALIDATION_FAILED`, çağrı yok. **r4 (F-5@bdea9ecf):** adım 2 maddeleri yazıldığı sırayla uygulanır —
+  `Completed` GRN'e aynı anahtarla farklı gövde **ya da** başka kullanıcı → 409 `IDEMPOTENCY_KEY_REUSED` (201 değil); `RequestFingerprint`
+  alanı olmayan (FU01 öncesi biçimde elle yazılmış) `Posted` kayda aynı anahtar → 201 mevcut GRN, `Draft` kayda → 409
+  `IDEMPOTENCY_KEY_REUSED`; üç vakada da yukarı akış çağrı sayısı 0.
 - [ ] AC-8 (zorunlu) — Telafi ortasında kesinti: `CompensationPending` kalıcıdır; sonraki aynı-anahtar isteği önce telafiyi
   aynı anahtar ve aynı `CompensationStartedAt` tarihleriyle tamamlar (replay ya da `ALREADY_REVERSED` başarı sayılır; AC-20), sonra
   `PostingAttempt+1` anahtarlarıyla yeniden dener; önceki denemenin satır alanları `PostingHistory`'ye taşınır; yeniden denemede ters
@@ -621,12 +748,13 @@ yanıt / alan / yolu "bilinen sözleşme farkı" olarak listeler; DL-4 (canlı k
   422 (ör. `REVERSAL_QUALITY_RECORD_LOCKED`) → GRN `Posted` kalır, yanıt 422 + kod, ters çevrilmiş satırlar kayıtlı; aynı anahtarla
   tekrar kalan satırlardan devam eder (S-8). `ReverseStartedAt` ilk denemede bir kez yazılır (UTC, ms'e kırpılmış) ve kesinti
   sonrası devamda yeniden üretilmez (sahte INVENTORY 200 replay; S16); aynı GRN'e eşzamanlı ikinci ters kayıt isteği 409
-  `GRN_POSTING_IN_PROGRESS` (AC-23 kirası; r3).
+  `GRN_POSTING_IN_PROGRESS` (AC-23 kirası; r3). Kayıttan sonra pasifleşen konum için satır k'da 422 `UNKNOWN_LOCATION` → GRN
+  `Posted` kalır, yanıt 422 + kod (r4, F-7@bdea9ecf).
 - [ ] AC-10 (zorunlu) — `DeleteGrn`/`BulkDeleteGrn` `PostingState ∈ {InProgress, Uncertain, CompensationPending,
   CompensationBlocked, ManuallyResolved}` Draft'ı 409 `INVALID_STATE` ile, kirası süren Draft'ı 409 `GRN_POSTING_IN_PROGRESS` ile
   reddeder; `NotStarted`/`Compensated` Draft silinir (r3: iki yeni durum ve kira).
-- [ ] AC-11 (zorunlu) — `RecordGrnCommand`, `ReverseGrnCommand`, `DeleteGrnCommand`, `BulkDeleteGrnCommand` ve (r3)
-  `ResolveGrnCompensationCommand` `ICentralAuditDeclaration` taşır (yol `b`, `RequireEnlistment`; kategori `MasterData`, kaynak modül
+- [ ] AC-11 (zorunlu) — `RecordGrnCommand`, `ReverseGrnCommand`, `DeleteGrnCommand`, `BulkDeleteGrnCommand`, (r3)
+  `ResolveGrnCompensationCommand` ve (r4) `RetryGrnPostingCommand` `ICentralAuditDeclaration` taşır (yol `b`, `RequireEnlistment`; kategori `MasterData`, kaynak modül
   `procurement-grn`, nesne türü `GoodsReceipt`, işlemler Bölüm 21); `audit-ledger/Diten.ProcurementService.md` "Bilinen borç"tan dört
   GRN satırı çıkar, yeni komut borca girmez; `AuditTrailStandardTests` yeşil. Kayıt içeriği ve outbox atomikliği AC-24.
 - [ ] AC-12 (zorunlu) — **E5 canlı (Gateway 5000, gerçek filo):** lotlu SKU ile `POST /api/grn` → 201 `Posted`; satırın `lotId`'si
@@ -641,8 +769,15 @@ yanıt / alan / yolu "bilinen sözleşme farkı" olarak listeler; DL-4 (canlı k
   → 201 Posted, satır başına tek hareket.
 - [ ] AC-15 (zorunlu) — **E5 canlı ters kayıt:** AC-12 GRN'i `POST /api/grn/{grnId}/reverse` → 200 `Reversed`; `transactions`'ta
   `REVERSAL` (`sourceDocumentId` = orijinal `transactionId`) görünür, `balance` AC-12 öncesine döner.
-- [ ] AC-16 (zorunlu) — Web: 503 sonrası formu tekrar kaydetmek aynı `Idempotency-Key`'i gönderir (yeni GRN açılmaz); yeni hata
-  kodları 7 dilde yerelleştirilmiş görünür; `Create.cshtml` `Layout = "_LayoutTenantShell"` açık; resx 7-dil parite testi yeşil
+- [ ] AC-16 (zorunlu; r4 F-1@bdea9ecf ile genişledi) — Web anahtar kuralı (Bölüm 11), sahte API handler'ıyla iki ardışık POST'un
+  `Idempotency-Key` başlıkları karşılaştırılarak: (a) 503 (`GRN_POSTING_UNCERTAIN`, `INVENTORY_UNAVAILABLE`,
+  `LOCATION_MASTER_UNAVAILABLE`), 409 `GRN_POSTING_IN_PROGRESS` ve 409 `GRN_COMPENSATION_BLOCKED` sonrası **aynı gövdeyle** tekrar
+  kaydetme aynı anahtarı gönderir (yeni GRN açılmaz); (b) aynı belirsiz sonuçlardan sonra gövde değiştirilip kaydedilirse farklı
+  anahtar gider; (c) 422 (`LOT_REQUIRED`, `ITEM_NOT_ACTIVE`, `UNKNOWN_LOCATION`, `LOT_NUMBER_INVALID`, `VALIDATION_FAILED`), 400, 403,
+  409 `IDEMPOTENCY_KEY_REUSED`, 409 `INVALID_STATE` ve 409 `GRN_POSTING_ATTEMPTS_EXHAUSTED` sonrası form yeni anahtar ve boş
+  `IdempotencyBodyHash` ile geri çizilir ve düzeltilmiş gövde yeni anahtarla gider; (d) uçtan uca vaka: parmak izi denetleyen sahte
+  API ile 422 `LOT_REQUIRED` → lot numarası eklenir → kaydet → 201 (409 `IDEMPOTENCY_KEY_REUSED` değil); (e) başarıdan sonra yeni
+  form yeni anahtar. Yeni hata kodları 7 dilde yerelleştirilmiş görünür; `Create.cshtml` `Layout = "_LayoutTenantShell"` açık; resx 7-dil parite testi yeşil
   (bir dilde eksik anahtar testi kırmızı yapar — S27).
 - [ ] AC-17 (zorunlu) — INVENTORY ve TRACE kodunda, sözleşmelerinde (`location.openapi.yaml` dahil) ve `ocelot.json`'da değişiklik
   yoktur (`git diff --stat` boş); GRN-EVENT değişikliği yalnız additive (1.1.0, Bölüm 15.1 listesi; mevcut yol / parametre / alan /
@@ -668,7 +803,8 @@ yanıt / alan / yolu "bilinen sözleşme farkı" olarak listeler; DL-4 (canlı k
   (`{key}#a{n}#{i}#comp`) ve aynı tarihlerle gider; parmak izi denetleyen sahte INVENTORY 200 replay döner, 400
   `IDEMPOTENCY_KEY_REUSED` dönmez, satır başına tek telafi hareketi oluşur.
 - [ ] AC-21 (zorunlu, DL-1; r3 — F-2) — Telafi REVERSAL'ı kesin ret alırsa (422 `ALREADY_REVERSED` dışındaki her 422, ör.
-  `REVERSAL_QUALITY_RECORD_LOCKED`; her 400; her 403) o satıra `CompensationBlockedCode` (+ zarfta varsa `recordNumber`) yazılır ve
+  `REVERSAL_QUALITY_RECORD_LOCKED` ve — r4, F-7@bdea9ecf — kayıttan sonra pasifleşen konum için `UNKNOWN_LOCATION` ayrı vaka; her
+  400; her 403) o satıra `CompensationBlockedCode` (+ zarfta varsa `recordNumber`) yazılır ve
   kalan satırların telafisi sürer; en az bir satır engelliyse `PostingState=CompensationBlocked`, `CompensationBlockedAt` bir kez,
   `ReceivingExceptions`'ta `GRN_COMPENSATION_BLOCKED` + satır + kod; GRN `Draft` kalır, `Posted` olmaz; yanıt 409
   `GRN_COMPENSATION_BLOCKED` (ilk ret kodu ve satırı, engelli satırlar ve kodları); hata günlüğünde GrnId, satır ve kod var, token ve
@@ -680,15 +816,28 @@ yanıt / alan / yolu "bilinen sözleşme farkı" olarak listeler; DL-4 (canlı k
   `PostingState=ManuallyResolved`, `ResolvedBy`, `ResolvedAt`, `ResolutionNote` yazar ve 200 döner; INVENTORY / TRACE çağrılmaz,
   engelli satırların hareket ve telafi alanları silinmez. Başka durumda 409 `INVALID_STATE`; boş / uzun not 422 `VALIDATION_FAILED`;
   izinsiz 403; başka kiracı / LE 404. `ManuallyResolved` GRN'e aynı anahtarla kayıt 409 `INVALID_STATE` (yukarı akış çağrısı yok);
-  ters kayıt ve silme 409 `INVALID_STATE`.
+  ters kayıt ve silme 409 `INVALID_STATE`. **r4 (F-4@bdea9ecf):** kirası süren `CompensationBlocked` kayıtta (aynı anahtarla telafi
+  yeniden denemesi sürüyor) çözme 409 `GRN_POSTING_IN_PROGRESS` döner ve kayıt değişmez; gerçek Mongo vakası: telafi yeniden denemesi
+  sahte INVENTORY'de bekletilirken çözme gönderilir → 409; telafi tamamlanınca kayıt `Compensated` (ya da kural gereği yeni deneme)
+  olur, `ManuallyResolved` olmaz; ardından çözme 409 `INVALID_STATE`. Çözme yazımı `Version` + durum + kira koşulludur (koşul tutmazsa
+  yazım yok).
 - [ ] AC-23 (zorunlu, DL-1; r3 — F-3) — Aynı GRN'de kira alamayan istek (aynı anahtarla eşzamanlı devam / telafi; eşzamanlı iki ters
   kayıt) 409 `GRN_POSTING_IN_PROGRESS` döner, LOCATION / TRACE / INVENTORY'yi çağırmaz, kaydı değiştirmez. Kira `Version` +
   `ClaimToken` koşullu atomik güncellemeyle alınır; süresi (`Grn:PostingLeaseSeconds`) dolmuş kira devralınabilir; eski sahip bir
   sonraki yazımında koşulu tutturamaz, yeni yukarı akış çağrısı yapmadan durur ve 503 `GRN_POSTING_UNCERTAIN` döner. Gerçek Mongo ile
   iki paralel istek: satır başına tek `InventoryTransactionId`, sahte INVENTORY'de satır başına tek yeni hareket. INVENTORY'den gelen
-  409 (sözleşmede yok) `Uncertain`'a düşer, GRN'in kendi 409'u ile karışmaz.
-- [ ] AC-24 (zorunlu, DL-1; r3 — F-9, BL-501) — Başarılı `RecordGrn` (Posted), `ReverseGrn` (Reversed), `DeleteGrn`, `BulkDeleteGrn`
-  ve `ResolveGrnCompensation` her biri **tam bir** merkezi denetim outbox satırı bırakır ve satır komutun son durum yazımıyla **aynı
+  409 (sözleşmede yok) `Uncertain`'a düşer, GRN'in kendi 409'u ile karışmaz. **r4 (F-6@bdea9ecf):** her yukarı akış çağrısından
+  (LOCATION, `createLot`, her `listLots` sayfası, hareket, telafi REVERSAL'ı) hemen önce bir kira yenileme yazımı vardır (sahte
+  istemcilerin çağrı kaydı ile depo yazım kaydı sıralanarak ölçülür). Lot aşaması vakası: üç ayrı lot + birinde 409
+  `LOT_ALREADY_EXISTS` ve 5 sayfalık `listLots`, `TimeProvider` her yukarı akış çağrısında 15 sn ilerletilir (toplam > 60 sn) —
+  kira hiç düşmez, ikinci bir istek devralamaz (409 `GRN_POSTING_IN_PROGRESS`); aynı vakada yenileme kaldırılırsa ikinci istek
+  devralır ve ilk istek devralmadan sonra TRACE'i çağırır (S30). Devralma vakası: yenileme koşulu tutmazsa ilk istek o çağrıyı
+  yapmaz, 503 `GRN_POSTING_UNCERTAIN`.
+- [ ] AC-24 (zorunlu, DL-1; r3 — F-9, BL-501) — Başarılı `RecordGrn` (Posted), `ReverseGrn` (Reversed), `DeleteGrn`, `BulkDeleteGrn`,
+  `ResolveGrnCompensation` ve (r4) `RetryGrnPosting` (Posted) her biri **tam bir** merkezi denetim outbox satırı bırakır. **BulkDelete
+  satır sayısı (r4, F-8@bdea9ecf):** silinen kayıt sayısı N ≥ 1 ise N'den bağımsız **tek** satır (nesne kimliği boş; emsal
+  `BulkDeleteSupplierCommand.cs`, `CentralAuditEntityId => null`), N = 0 ise satır yok (yazım olmadığından enlist yok; emsal
+  `TenantSharedSupplierStore.cs:289-304` "yalnız yazdıysa"); vakalar N = 0, 1, 3 ile ölçülür. Satır komutun son durum yazımıyla **aynı
   Mongo işleminde** yazılır (`CentralAuditTransaction.EnlistAsync`); satır Bölüm 21'deki kategori / işlem / nesne türü / kaynak
   modülü taşır; istek gövdesini, token'ı, `Idempotency-Key` değerini ve çözüm notunu taşımaz. Outbox yazımı başarısızsa son durum
   yazımı da geri alınır: GRN `Posted` olmaz, yanıt 503 `GRN_POSTING_UNCERTAIN`; aynı anahtarla tekrar tamamlar. Başarısız yanıtla
@@ -711,8 +860,48 @@ yanıt / alan / yolu "bilinen sözleşme farkı" olarak listeler; DL-4 (canlı k
   CompensationPending, CompensationBlocked, Compensated, ManuallyResolved; 7 dil); `CompensationBlocked`'ta engelli satırlar ve kodları
   görünür ve zorunlu notlu çöz formu yalnız `procurement.grn.reverse` iznine sahip kullanıcıya çizilir; izinsiz kullanıcıya düğme
   çizilmez, Web proxy'si 403 döner. Create formu 409 `GRN_POSTING_IN_PROGRESS`, `GRN_COMPENSATION_BLOCKED`,
-  `GRN_POSTING_ATTEMPTS_EXHAUSTED` için yerelleştirilmiş ileti gösterir ve anahtarı korur (AC-16). Yeni resx anahtarları 7 dilde
-  (parite testi yeşil).
+  `GRN_POSTING_ATTEMPTS_EXHAUSTED` için yerelleştirilmiş ileti gösterir; anahtarı ilk ikisinde korur, üçüncüsünde yeniler (r4,
+  F-1@bdea9ecf; AC-16). Yeni resx anahtarları 7 dilde (parite testi yeşil).
+- [ ] AC-30 (zorunlu, DL-1; r4 — F-8@bdea9ecf (a), S-9 önerisi) — Açılış doğrulamaları, ortam × değer matrisiyle (AC-1 deseni):
+  `Http` modunda `Inventory:ReferenceBaseUrl` boş, göreli (`api/`), mutlak olmayan ya da http/https dışı (`ftp://…`) → açılış hata ile
+  durur; `http://127.0.0.1:5000/` ve `https://…` geçer. `Grn:PostingLeaseSeconds < 3 × Inventory:RequestTimeoutSeconds` (ör. 29 / 10)
+  → durur; tam eşit (30 / 10) geçer. `Grn:MaxPostingAttempts` 0, 21, negatif ya da sayı değil → durur; 1 ve 20 geçer. Her ret iletisi
+  ayar adını taşır; değer gizli bilgi değildir.
+- [ ] AC-31 (zorunlu, DL-1; r4 — F-3@bdea9ecf) — `POST /api/grn/{grnId}/posting/retry` (`RetryGrnPostingCommand`,
+  `procurement.grn.create`): (a) `Uncertain` kayıt → kayıttaki anahtar ve tarihlerle devam, parmak izi denetleyen sahte INVENTORY 200
+  replay + kalan satırlar, satır başına tek hareket, 200 `Posted`; (b) `CompensationPending` → telafi aynı `CompensationStartedAt` ile
+  biter, sonra `PostingAttempt+1`; (c) `CompensationBlocked` engel kalkmışsa telafiyi bitirir, kalkmamışsa 409
+  `GRN_COMPENSATION_BLOCKED`; (d) süresi dolmuş kiralı `InProgress` devralınır, kirası süren 409 `GRN_POSTING_IN_PROGRESS`, yukarı
+  akış çağrısı yok; (e) `NotStarted`, `Compensated`, `Completed`, `ManuallyResolved` → 409 `INVALID_STATE`, çağrı yok; (f) kaydı
+  başlatandan **farklı** bir kullanıcı (aynı LE, `procurement.grn.create`) yeniden dener → GRN parmak izi denetlenmez, yukarı akış
+  istekleri ilk denemenin anahtar ve gövdeleriyle birebir aynı (sahte INVENTORY / TRACE istek kaydı karşılaştırılır), `Authorization`
+  yeni kullanıcının token'ı; (g) izinsiz 403; başka kiracı / LE ve silinmiş kayıt 404 (gerçek Mongo); (h) deneme sınırı ve 2a aynı
+  (AC-26, AC-18).
+- [ ] AC-32 (zorunlu, DL-3; r4 — F-3@bdea9ecf) — Web Details: `postingState ∈ {Uncertain, InProgress, CompensationPending,
+  CompensationBlocked}` iken "Kaydı yeniden dene" düğmesi yalnız `procurement.grn.create` sahibine çizilir; diğer durumlarda ve
+  izinsiz kullanıcıda düğme yoktur, Web proxy'si izinsizde 403 döner; proxy Gateway `POST /api/grn/{grnId}/posting/retry`'ı gövdesiz
+  ve `Idempotency-Key` başlıksız çağırır; render edilen HTML / JS'de `5065` yoktur; 200, 409 (`GRN_POSTING_IN_PROGRESS`,
+  `GRN_COMPENSATION_BLOCKED`, `INVALID_STATE`), 422 ve 503 için yerelleştirilmiş ileti (7 dil, parite testi yeşil).
+- [ ] AC-33 (zorunlu, DL-1; r4 — F-2@bdea9ecf) — Gerçek Mongo (index'ler `GrnIndexConfiguration.EnsureIndexesAsync` ile kurulu):
+  `Compensated` Draft silinir, ardından aynı anahtarla kayıt → 409 `IDEMPOTENCY_KEY_REUSED`; yeni belge yok, silinmiş belge değişmez,
+  LOCATION / TRACE / INVENTORY çağrı sayısı 0; 500 yok, döngü yok (depo okuma sayısı sınırlı). Yarış vakası: arama kaydı silinmemiş
+  görür, kira alınmadan önce kayıt silinir → 409 `IDEMPOTENCY_KEY_REUSED`. Başka LE'de aynı anahtar bağımsız yeni GRN açar (AC-25 ile
+  tutarlı). `GrnIndexConfiguration.cs` diff'i boş.
+- [ ] AC-34 (zorunlu, DL-1; r4 — F-8@bdea9ecf (b)) — Seri kontrollü satır (`serialIds` dolu), parmak izi denetleyen sahte INVENTORY ile:
+  hareket gövdesi `serialIds`'i satırdakiyle aynı sırada taşır ve her denemede (`PostingAttempt` 1 ve 2) aynıdır; telafi REVERSAL'ı
+  `serialIds` taşımaz (AC-9 kuralı); INVENTORY 422 `SERIAL_ALREADY_EXISTS` / `SERIAL_LOT_MISMATCH` kesin ret sayılır → telafi →
+  `Compensated`, kod aynen geçirilir. Sahte INVENTORY'nin seri kuralı (giriş hareketi `Active` seriyi reddeder; giriş REVERSAL'ı seriyi
+  `Consumed` yapar; `Consumed` seri yeniden girişte `Active` olur) INVENTORY kodundan alınmıştır
+  (`InventoryLotDirectory.cs:173-182`, `:227-245`; `InventoryLedgerRepository.cs:461-499`; `LotPostingContext.cs:21-22`) ve AC-35
+  canlıda ölçer.
+- [ ] AC-35 (zorunlu, DL-4 E5; r4 — F-8@bdea9ecf (b)) — Canlı, seri kontrollü SKU: iki satırlı GRN, satır 1 iki seriyle, satır 2 kesin
+  ret (ör. lotlu SKU'da lot numarası yok → `LOT_REQUIRED`) → GRN `Compensated`; satır 1'in serileri `GET /api/trace/serials?q=`
+  (`trace.serials.read`) ile okunur ve kaydedilir (beklenen `Consumed`); satır 2'ye lot numarası eklenip form yolu izlenir (kesin ret
+  sonrası **yeni anahtar**, AC-16 — Web'in gerçek yolu; aynı anahtarla düzeltilmiş gövde 409 alırdı) → 201 `Posted`, iki seri yine
+  `Active` ve GRN konumunda; `transactions`'ta aynı seriler için ilk GRN'in girişi + telafi REVERSAL'ı + yeni GRN'in girişi.
+  INVENTORY açısından aynı anahtarla `PostingAttempt+1` denemesi de yeni bir giriş hareketidir (farklı hareket anahtarı, aynı seriler);
+  o yol DL-1'de AC-34'ün sahtesiyle ölçülür. Sonuç beklenenden farklıysa (ör. 422 `SERIAL_ALREADY_EXISTS`) kanıt dosyasına yazılır ve DL-4 kabul edilmez; S-12 ile
+  birlikte CT'ye açık bulgu olur.
 
 ## 17. Test Expectations
 
@@ -745,6 +934,18 @@ yanıt / alan / yolu "bilinen sözleşme farkı" olarak listeler; DL-4 (canlı k
   - Deneme sınırı (AC-26); tarih kırpma + Mongo gidiş-dönüş (AC-27); kısmi yazım (AC-28): hata enjeksiyonu satır k'nın INVENTORY
     201'inden sonra.
   - Web (AC-29): Details rozeti ve çöz formu izin matrisi, proxy 403, resx 7-dil parite.
+- **r4 vakaları (bağımsız inceleme `bdea9ecf`):**
+  - Web anahtar kuralı (AC-16, F-1): Web test projesinde sahte API handler'ı; her yanıt kodu için iki ardışık POST'un
+    `Idempotency-Key` başlığı; gövde değişimi; parmak izi denetleyen sahte API ile 422 → düzelt → 201 uçtan uca.
+  - Silinmiş anahtar (AC-33, F-2): gerçek Mongo, index'ler kurulu; sil → aynı anahtar; yarış (kira öncesi silme).
+  - Yeniden deneme (AC-31, F-3): her `PostingState` × izin × kullanıcı (başlatan / başka) matrisi; sahte INVENTORY / TRACE istek
+    kaydının ilk denemeyle birebir karşılaştırılması; gerçek Mongo'da kiracı / LE / silinmiş 404. Web (AC-32): düğme izin matrisi.
+  - Çözme kirası (AC-22, F-4): gerçek Mongo; telafi yeniden denemesi sahte INVENTORY'de bekletilirken çözme.
+  - Adım 2 sırası (AC-7, F-5): `Completed` + farklı gövde / başka kullanıcı; `RequestFingerprint` alanı olmayan `Posted` ve `Draft`
+    belgeler Mongo'ya doğrudan yazılarak (FU01 öncesi biçim).
+  - Kira yenileme (AC-23, F-6): `TimeProvider` ile lot aşaması > 60 sn; çağrı / yazım sırası kaydı.
+  - Konum pasifleşmesi (AC-21, AC-9, F-7): telafi ve ters kayıt REVERSAL'ına 422 `UNKNOWN_LOCATION`.
+  - Açılış (AC-30), seri satırı (AC-34), BulkDelete satır sayısı N = 0 / 1 / 3 (AC-24) (F-8).
 - Mevcut `GrnBackendTests` `FakeInventoryPostingClient` ile kalır; yeni sonuç türüne uyarlanır.
 
 **Sabotajlar (her guard için; kanıt dosyasında kırmızı çıktı):**
@@ -779,8 +980,23 @@ yanıt / alan / yolu "bilinen sözleşme farkı" olarak listeler; DL-4 (canlı k
 | S27 | Yeni resx anahtarlarından birini bir dilde sil | AC-16, AC-19, AC-29 parite testi |
 | S28 | LOCATION istemcisinde `status`, `isStockable` ve LE kurallarını tek tek kaldır (üç alt sabotaj) | AC-18 ilgili vakalar |
 | S29 | Çöz formunu izinsiz kullanıcıya çiz ya da Web proxy'sinde izin denetimini kaldır | AC-29 |
+| S30 | Lot aşamasında (ya da herhangi bir yukarı akış çağrısından önce) kira yenilemesini kaldır — r4, F-6@bdea9ecf | AC-23 lot aşaması vakası (ikinci istek devralır, ilk istek devralmadan sonra TRACE'i çağırır) |
+| S31 | Web'de kesin ret (422) sonrası anahtarı koru — r4, F-1@bdea9ecf | AC-16 (c), (d) (409 `IDEMPOTENCY_KEY_REUSED`) |
+| S32 | Web'de `IdempotencyBodyHash` karşılaştırmasını kaldır — r4, F-1@bdea9ecf | AC-16 (b) (değişen gövde eski anahtarla gider) |
+| S33 | Web'de anahtarı yalnız 503'te koru (409 `GRN_POSTING_IN_PROGRESS` / `GRN_COMPENSATION_BLOCKED`'ta yenile) — r4, F-1@bdea9ecf | AC-16 (a) |
+| S34 | Adım 2 aramasını silinmişleri görmeyen `TenantFilter` aramasına geri çevir — r4, F-2@bdea9ecf | AC-33 (409 yerine 500 ya da yeniden okuma döngüsü) |
+| S35 | Çözme yazımından kira koşulunu kaldır — r4, F-4@bdea9ecf | AC-22 r4 vakası (kirası süren kayıt `ManuallyResolved` olur) |
+| S36 | Adım 2'de `Completed` maddesini parmak izi maddesinin önüne al — r4, F-5@bdea9ecf | AC-7 r4 vakası (farklı gövdeye 201) |
+| S37 | Parmak izsiz eski kayıt dalını kaldır (null ya "farklı" ya "aynı" sayılsın; iki alt sabotaj) — r4, F-5@bdea9ecf | AC-7 eski `Posted` (409 olur) / eski `Draft` (yukarı akış çağrısı > 0) vakaları |
+| S38 | Üç açılış doğrulamasını tek tek kaldır (üç alt sabotaj) — r4, F-8@bdea9ecf | AC-30 ilgili vakalar |
+| S39 | `RetryGrnPostingCommand`'da durum denetimini kaldır — r4, F-3@bdea9ecf | AC-31 (e) (`Compensated` / `Completed`'de yukarı akış çağrısı > 0) |
+| S40 | `RetryGrnPostingCommand`'da yukarı akış anahtarını kayıttan değil yeni üret — r4, F-3@bdea9ecf | AC-31 (a), (f) (satır başına iki hareket / istek kaydı farkı) |
+| S41 | Details "Kaydı yeniden dene" düğmesini izinsize çiz ya da proxy izin denetimini kaldır — r4, F-3@bdea9ecf | AC-32 |
+| S42 | Telafi sınıflamasında 422'yi kod listesiyle sınırla (`UNKNOWN_LOCATION` geçici sayılır) — r4, F-7@bdea9ecf | AC-21 konum vakası (`CompensationBlocked` yerine `CompensationPending`, 503) |
+| S43 | BulkDelete'te silinen her kayıt için ayrı enlist et — r4, F-8@bdea9ecf | AC-24 N = 3 vakası (üç satır) |
+| S44 | Telafi REVERSAL'ına satırın `serialIds`'ini ekle — r4, F-8@bdea9ecf | AC-34 (sahte INVENTORY 400 `INVALID_REQUEST`) |
 
-**Canlı (DL-4, E5):** AC-12…AC-15, Gateway 5000 üzerinden, istek/yanıt gövdeleri ve `balance`/`transactions` önce-sonra değerleri
+**Canlı (DL-4, E5):** AC-12…AC-15 ve AC-35 (r4; seri kontrollü SKU), Gateway 5000 üzerinden, istek/yanıt gövdeleri ve `balance`/`transactions` önce-sonra değerleri
 kanıt dosyasında; filo Inventory 5067'yi ana çalışma kopyasından `dotnet watch` ile koşturuyor olabilir — build/sabotaj ayrık
 çalışma ağacında.
 **Build:** ProcurementService + Web 0 hata; Procurement test takımının tamamı (filtre yok); Inventory takımı koşturulmaz (kod
@@ -801,6 +1017,8 @@ değişmiyor) ama AC-17 diff kanıtı zorunlu.
 - [x] S-1, S-2, S-5 cevaplandı (Beste, 2026-11-25; karar kaydı `docs/records/decisions/2026-11/mod-0142-fu01-owner-decisions-01.md`)
   ve r2'ye işlendi
 - [x] r2 bağımsız incelemesinin bulguları F-1…F-13 r3'te işlendi (Bölüm 19.4)
+- [x] r3 bağımsız incelemesinin (`bdea9ecf`, KOŞULLU) bulguları F-1…F-9 r4'te işlendi (Bölüm 19.4, `F-n@bdea9ecf` satırları)
+- [ ] S-9 ve S-12 paket önerileri onay satırı notunda açıkça kabul edildi (DL-1 kapısı; r4, F-9@bdea9ecf)
 - [ ] S-4 paket önerisi onay satırı notunda açıkça kabul edildi ya da Beste ayrıca cevapladı (DL-1 kapısı)
 - [ ] O-R3-1, O-R3-2, O-R3-3 aynı biçimde kapandı (DL-1 kapısı)
 - [ ] Registry satırı (C-1), r3'ün bağımsız incelemesi + onay satırı (C-2)
@@ -821,7 +1039,7 @@ değişmiyor) ama AC-17 diff kanıtı zorunlu.
 | toStockStatus | satır `ToStockStatus` |
 | quantity, uomId | satır (Decimal string) |
 | lotId | TRACE `createLot` / çözüm sonucu; lotNumber yoksa gönderilmez |
-| serialIds | satır (varsa) |
+| serialIds | satır (varsa); her denemede aynı liste ve sıra; telafi ve ters kayıt REVERSAL'ında gönderilmez (19.2) — seri yaşam döngüsünü INVENTORY yürütür (girişte `Active`, giriş REVERSAL'ında `Consumed`, yeniden girişte `Active`; AC-34, AC-35; r4, F-8@bdea9ecf) |
 | sourceModule / sourceType | `MOD-0142` / `GOODS_RECEIPT` (`GrnModels.cs:23-26`) |
 | sourceDocumentId | `GrnId` |
 | sourceLineId | `PoLineId` (mevcut davranış; boşsa gönderilmez) |
@@ -875,10 +1093,12 @@ sıklıkla oluşacağı canlıda ölçülmedi. (S-11 — r3'te sonucu tanımland
 - Procurement test takımı Windows'ta: yeni çalışma ağacında tedarikçi yaml'ları CRLF ile çıkarsa 15 yanlış kırmızı görülür —
   ağaç `core.autocrlf=false` ile alınır.
 
-### 19.4 r2 bağımsız incelemesinin kapanışı (r3)
+### 19.4 Bağımsız incelemelerin kapanışı (r3 ve r4)
 
-Kaynak: `docs/records/reviews/MOD-0142-FU01/2026-11-25-4803c8de.md` (r2 LF sha256 `4803c8de…`, UYGUN DEĞİL). Her bulgu
-`origin/main` `82af5c24a` koduyla yeniden doğrulandı; sonuç "Kod doğrulaması" sütunundadır.
+Kaynaklar: `docs/records/reviews/MOD-0142-FU01/2026-11-25-4803c8de.md` (r2 LF sha256 `4803c8de…`, UYGUN DEĞİL; satırlar `F-1`…`F-13`,
+r3'te kapandı) ve `docs/records/reviews/MOD-0142-FU01/2026-11-25-bdea9ecf.md` (r3 LF sha256 `bdea9ecf…`, KOŞULLU; satırlar
+`F-1@bdea9ecf`…`F-9@bdea9ecf`, r4'te kapandı). Her bulgu `origin/main` `82af5c24a` koduyla yeniden doğrulandı; sonuç "Kod doğrulaması"
+sütunundadır.
 
 | Bulgu | Ciddiyet | Kod doğrulaması | Kapanış (bu pakette) | AC / sabotaj |
 |---|---|---|---|---|
@@ -895,13 +1115,24 @@ Kaynak: `docs/records/reviews/MOD-0142-FU01/2026-11-25-4803c8de.md` (r2 LF sha25
 | F-11 | DÜŞÜK | Tutuyor: TRACE lotu silinmez (`Lot.cs:11-12`) | `Grn:MaxPostingAttempts` + 409 `GRN_POSTING_ATTEMPTS_EXHAUSTED`; 8.3 Sahipsiz kayıtlar (temizlik FU02, Draft lot kabul) | AC-26; S23 |
 | F-12 | DÜŞÜK | Tutuyor: MOD-0143 yalnız Posted eşler (`RunThreeWayMatchHandler.cs:73-74`) | 0.3'e MOD-0143, MOD-0175, MOD-0173-FU02 ve Platform merkezi denetim bilgilendirme satırları; `verify_module_id.py --check-id` yeniden koşuldu (OK) | — |
 | F-13 | DÜŞÜK | Tutuyor: r1 `22d30cc75`, r2 `32ce7df6c` (MVP-1 hattı) tabanlıydı | Tek taban `origin/main` `82af5c24a` (başlık notu, 19.3); r1 atıflarında `git diff --stat` boş; r2 atıfları main'de tek tek yeniden okundu | — (DL-1 başında yeniden doğrulama) |
+| F-1@bdea9ecf | ORTA | Tutuyor: Web her POST'ta anahtarı başlığa yeni GUID olarak yazıyor (`frontend/Diten.Web/Controllers/GrnController.cs:313-319`); r3 Bölüm 11 anahtarı 422 / 409 / 503'ün hepsinde koruyordu; GRN parmak izi gövdeyi içerdiğinden (Bölüm 4) 422 sonrası düzeltilmiş gövde 409 alırdı | Bölüm 11: anahtar yalnız belirsiz sonuçta (her 503, 409 `GRN_POSTING_IN_PROGRESS`, 409 `GRN_COMPENSATION_BLOCKED`) korunur; kesin ret (422, 400, 403, diğer 409'lar) sonrası ya da `IdempotencyBodyHash` farklıysa yeni anahtar; 8.2 adım 2 (viii) notu; AC-29 düzeltildi | AC-16 (a)–(e), AC-29; S11, S31, S32, S33 |
+| F-2@bdea9ecf | ORTA | Tutuyor: index tenant + LE + anahtar, `Unique`, `Sparse`, kısmi süzgeç yok (`GrnIndexConfiguration.cs:31-35`); arama `TenantFilter` ile `IsDeleted = false` süzer (`GrnRepository.cs:57-63`, `:124-129`); silme soft delete (`:94-107`) → silinmiş kaydın anahtarıyla InsertOne benzersiz index hatası verir, arama kaydı bulamaz | En az değişiklikli seçenek: kural (index ve göç yok) — adım 2 araması silinmişleri de görür, silinmiş kayıt 409 `IDEMPOTENCY_KEY_REUSED`; index çakışmasında tek yeniden okuma, döngü yok; kira alınamazsa silinmişler dahil yeniden okuma. Kısmi süzgeç reddedildi: `Sparse` index'in düşürülüp yeniden kurulmasını (göç) ister ve silinen Draft'ın anahtarını yeni GRN'e açar (8.2 Silme gerekçesi) | AC-33; S34 |
+| F-3@bdea9ecf | ORTA | Tutuyor: GRN parmak izi kullanıcıyı içerir (Bölüm 4) — form yolu başka kullanıcıya kapalı; kayıt anahtarı zaten saklanıyor (`GoodsReceipt.IdempotencyKey`, `GoodsReceipt.cs:143`); INVENTORY ve TRACE parmak izleri aktörü içermez (`RequestFingerprint.cs:18-44`, `CreateLotHandler.cs:87-92`) — başka kullanıcının aynı anahtarlı çağrısı replay alır | Seçim: Details'ten yeniden deneme (FU02'den çekildi). Yeni `RetryGrnPostingCommand` + `POST /api/grn/{grnId}/posting/retry` (`procurement.grn.create`, gövdesiz, kayıttaki anahtar ve gövde; DL-1) ve Details "Kaydı yeniden dene" düğmesi (DL-3); 8.2 adım 2c; 8.3 Sahipsiz kayıtlar'a erteleme maliyeti cümlesi (süpürücü ve bildirim FU02); 13, 14, 15, 15.1, 20, 21 | AC-31, AC-32; S39, S40, S41 |
+| F-4@bdea9ecf | ORTA | Tutuyor: r3 kira kapsamı (8.2 adım 2b) ReverseGrn ve silmeyi sayıyor, çözmeyi saymıyordu; bugünkü güncelleme yalnız sürüm koşullu (`GrnRepository.cs:77-92`) | 8.2 adım 2b: çözme yazımı `Version` + `PostingState = CompensationBlocked` + kira boş / geçmiş koşullu; kirası süren kayıtta 409 `GRN_POSTING_IN_PROGRESS`; 13 satırı; 15.1 | AC-22 (r4 vakası); S35 |
+| F-5@bdea9ecf | DÜŞÜK | Tutuyor: bugünkü replay parmak izine bakmadan 201 döndürüyor (`RecordGrnHandler.cs:48-55`); r3 adım 2'de `Completed` maddesi parmak izi maddesinden önceydi; FU01 öncesi kayıtlarda `RequestFingerprint` alanı yok | 8.2 adım 2: maddeler sıralı ve numaralı (i)…(ix), "ilk tutan uygulanır"; parmak izi `Completed`'den önce; parmak izsiz eski kayıt: `Completed` → 201 (kabul edilen sınır, gerekçeli), diğer → 409; Bölüm 4 | AC-7 (r4 cümlesi); S15, S36, S37 |
+| F-6@bdea9ecf | DÜŞÜK | Tutuyor: r3'te kira yalnız durum yazımlarında yenileniyordu; lot aşamasında durum yazımı yok (8.2 adım 3) — birden çok `createLot` ve en çok 5 `listLots` sayfası × 10 sn > 60 sn | İddia daraltılmadı, güçlendirildi: her yukarı akış çağrısından hemen önce koşullu kira yenileme; yenileme tutmazsa çağrı yok, 503; 8.1'de 3 kat kuralının her çağrıyı kapsadığı gerekçe; Bölüm 4; 13 satırı | AC-23 (r4 vakası); S30 |
+| F-7@bdea9ecf | DÜŞÜK | Tutuyor: INVENTORY konumu REVERSAL dahil işlem içinde yeniden doğrular ve 422 `UNKNOWN_LOCATION` verir (`InternalMovementPostingService.cs:236-241`, `LocationNotPostable`) | 8.2 adım 5e kesin ret örneklerine ve çıkış yolu (1)'e konum; 13 satırı ve ek senaryo; ters kayıtta S-8 kuralı | AC-21 (konum vakası), AC-9; S42 |
+| F-8@bdea9ecf | DÜŞÜK | Tutuyor: (a) açılış doğrulamaları hiçbir AC'de yoktu; (b) seri: giriş `Active` seriyi `SERIAL_ALREADY_EXISTS` ile reddeder (`InventoryLotDirectory.cs:173-182`), REVERSAL özgün hareketin seri yaşam döngüsünü tersine yürütür (`LotPostingContext.cs:21-22`, `InventoryLedgerRepository.cs:461-499` — giriş REVERSAL'ı çıkıştır → `Consumed`), `Consumed` seri yeniden girişte `Active` olur (`InventoryLotDirectory.cs:227-245`) — kod okuması, canlıda ölçülmedi; (c) BulkDelete emsali komut başına tek kayıt, nesne kimliği boş (`BulkDeleteSupplierCommand.cs`), yazım yoksa enlist yok (`TenantSharedSupplierStore.cs:289-304`) | (a) AC-30; (b) AC-34 (DL-1, sahte) + AC-35 (DL-4, canlı; DL-4 kapısına seri kontrollü SKU ve `trace.serials.read`), 19.1 `serialIds` satırı; (c) Bölüm 21 BulkDelete satırı ve AC-24: N ≥ 1 → tek satır, N = 0 → satır yok | AC-24, AC-30, AC-34, AC-35; S38, S43, S44 |
+| F-9@bdea9ecf | DÜŞÜK | Tutuyor: S-9 (8.1 açılış hatası) ve S-12 (K2) DL-1 davranışını etkiliyordu, DL-1 kapısında yoktu | Bölüm 22 DL-1 kapısı ve 18: S-9 ve S-12 "onay satırıyla kabul edilecek öneri"; 23'te öneriler açık yazıldı (S-9: açılışta hata; S-12: K2, başarısız akış için ek GRN kaydı yok); 8.1; 21 | AC-30 (S-9), AC-24 (S-12) |
 
 ## 20. Follow-up Items
 
-- **FU02 adayı:** depo varsayılan mal kabul konumu (LOCATION rol verisi; konum seçici r2'de S-5 kararıyla FU01'e alındı), Draft GRN
-  için "kaydı yeniden dene" düğmesi (Details), lot üretim/son kullanma/tedarikçi lotu alanları (S-6), `SkuLevel=Item` (S-7);
+- **FU02 adayı:** depo varsayılan mal kabul konumu (LOCATION rol verisi; konum seçici r2'de S-5 kararıyla FU01'e alındı), lot
+  üretim/son kullanma/tedarikçi lotu alanları (S-6), `SkuLevel=Item` (S-7);
   **r3:** `CompensationBlocked` için kişiye bildirim / Görev Merkezi iş öğesi (O-R3-3 önerisi A ise), GRN listesinde `PostingState`
-  filtresi ve rozeti (liste ekranı — BL-440 dokunma protokolüyle), `Compensated` / `NotStarted` Draft için otomatik temizlik.
+  filtresi ve rozeti (liste ekranı — BL-440 dokunma protokolüyle), `Compensated` / `NotStarted` Draft için otomatik temizlik;
+  **r4:** yarıda kalmış kayıtlar için kendiliğinden yeniden deneme (arka plan süpürücüsü). Details "Kaydı yeniden dene" düğmesi r4'te
+  FU02'den FU01'e alındı (F-3@bdea9ecf; DL-1 + DL-3); erteleme maliyeti Bölüm 8.3 Sahipsiz kayıtlar'dadır.
 - Servis kimliği token'ına geçiş (MOD-0033-FU02) — S-1 kararı MVP-2 için kullanıcı token'ı; geçiş ayrı iş, sahip/tarih TBD (Ali —
   Auth).
 - **İzleme raporu (r3, F-8):** mal kabul rolündeki kullanıcıların `GOODS_RECEIPT_PO` / `REVERSAL` dışındaki INVENTORY hareketleri —
@@ -914,8 +1145,8 @@ Kaynak: `docs/records/reviews/MOD-0142-FU01/2026-11-25-4803c8de.md` (r2 LF sha25
 Servisin bugünkü durumu (`tests/architecture/audit-ledger/Diten.ProcurementService.md`): kabul edilmiş iz
 `procurement-merkezi-iletim` (yol `b`, `:12`; `Program.cs:39` `AddCentralAudit<ProcurementCentralAuditScope>(…, RequireEnlistment = true)`).
 GRN'in dört komutu "Bilinen borç"ta (`:36`, `:48`, `:54`, `:56`). Bu FU dördünün davranışını değiştirdiği için (geçiş kuralı,
-module-pack-standard §10.1) dördü de işaretlenir; borç listesi dört satır küçülür. Yeni `ResolveGrnCompensationCommand` (r3) ilk
-gününden işaretlidir, borca girmez. Stok ve lot yazımları ayrıca INVENTORY'de merkezi denetimli (`PostMovementCommand.cs:14-17`,
+module-pack-standard §10.1) dördü de işaretlenir; borç listesi dört satır küçülür. Yeni `ResolveGrnCompensationCommand` (r3) ve
+`RetryGrnPostingCommand` (r4) ilk gününden işaretlidir, borca girmez. Stok ve lot yazımları ayrıca INVENTORY'de merkezi denetimli (`PostMovementCommand.cs:14-17`,
 `CreateLotCommand.cs:9-12`).
 
 **Mekanizma (r3, F-9 — ölçüldü):** yol `b`'de kayıt serbest bir olay adı taşımaz; komut `ICentralAuditDeclaration` ile
@@ -933,8 +1164,9 @@ işlemle yazılmış satır `Abandoned` kalır ve teslim edilmez — `CentralAud
 | RecordGrnCommand | `Create` · `GoodsReceipt` (yalnız `Posted` sonucu) | GoodsReceipt | b | Merkezi kayıt alan taşımaz (nesne kimliği = GoodsReceipt.Id). Sonra-durum GRN'in kendi alanlarında: GrnId, PoId, WarehouseId, LocationId, Status, PostingState, PostingAttempt, satır başına ItemId/SkuId/Quantity/UomId/LotId/InventoryTransactionId, PostingHistory | — |
 | ReverseGrnCommand | `LifecycleTransition` · `GoodsReceipt` (`Reversed` sonucu) | GoodsReceipt | b | Önce/sonra: Status; satır başına ReversalTransactionId (GRN'in kendi alanları) | — |
 | DeleteGrnCommand | `Delete` · `GoodsReceipt` | GoodsReceipt | b | Önce: GrnId, Status, PostingState (soft delete; belge kalır) | — |
-| BulkDeleteGrnCommand | `Delete` · `GoodsReceipt` (komut başına tek kayıt; emsal `BulkDeleteSupplierCommand`) | GoodsReceipt | b | silinen kayıtlar `IsDeleted` / `DeletedAt` ile kendi koleksiyonunda | — |
+| BulkDeleteGrnCommand | `Delete` · `GoodsReceipt` (komut başına tek kayıt; emsal `BulkDeleteSupplierCommand`). **r4 (F-8@bdea9ecf):** silinen kayıt sayısı N ≥ 1 → N'den bağımsız tam **bir** satır, nesne kimliği boş (`CentralAuditEntityId => null`); N = 0 → yazım yok, enlist yok, satır yok (emsal `TenantSharedSupplierStore.cs:289-304`) | GoodsReceipt | b | silinen kayıtlar `IsDeleted` / `DeletedAt` ile kendi koleksiyonunda; merkezi satır silinen kimlikleri taşımaz | — |
 | ResolveGrnCompensationCommand (r3) | `LifecycleTransition` · `GoodsReceipt` (`ManuallyResolved`) | GoodsReceipt | b | Önce/sonra: PostingState; ResolvedBy, ResolvedAt (GRN'in kendi alanları); not metni merkezi kayda girmez | — |
+| RetryGrnPostingCommand (r4) | `Create` · `GoodsReceipt` (yalnız `Posted` sonucu) — GRN'in ilk başarılı kaydı hangi komutla biterse `Create` onundur; `Posted` GRN başına tam bir `Create` (form yolu yarıda kaldıysa `RecordGrn` kayıt bırakmamıştır) | GoodsReceipt | b | `RecordGrnCommand` satırıyla aynı sonra-durum alanları; aktör yeniden deneyen kullanıcı | — |
 
 - **Başarısız / yarım kalan akışların izi (r3, F-9):** Draft yazımı, satır post'ları, telafiler, `CompensationBlocked` ve `Uncertain`
   başarısız yanıtla (422 / 409 / 503) biten komuttur → merkezi GRN kaydı yoktur (BL-501 tasarımı). İzleri iki yerde durur:
@@ -951,16 +1183,20 @@ işlemle yazılmış satır `Abandoned` kalır ve teslim edilmez — `CentralAud
 - **Kayda yazılmayan alanlar:** `Authorization` token'ı, `Idempotency-Key` değeri (yalnız varlığı), yukarı akış yanıt gövdelerinin
   ham metni, çözüm notu.
 - **K2 sınıfı (S-12):** GxP mal kabul kaydı sayılırsa K2; yol `b` + `RequireEnlistment` başarılı komut için kapalı-başarısızdır.
-  Başarısız akış için ayrıca merkezi kayıt gerekip gerekmediği CT'nin S-12 cevabıdır.
+  Başarısız akış için ayrıca merkezi kayıt gerekip gerekmediği CT'nin S-12 cevabıdır. **Paket önerisi (r4, F-9@bdea9ecf; DL-1
+  kapısında onay satırıyla kabul edilir):** GRN komutları K2 sayılır; başarılı komutun kaydı veriyle aynı işlemde yazılır (AC-24);
+  başarısız akış için ek bir GRN merkezi kaydı açılmaz — stok ve lot etkili her adım INVENTORY / TRACE merkezi kaydındadır ve GRN'in
+  kendi alanları yarım akışı taşır (yukarıdaki "izi" maddesi). Bu öneri DL-1 kodunu değiştirmez; reddedilirse başarısız akış kaydı
+  ayrı bir tasarım ister (yol `b` başarısız komut kaydı bırakmaz).
 
 ## 22. Bağımlılık kapıları (dilim başına)
 
 | Dilim | Başlamadan önce |
 |---|---|
-| DL-1 | C-1 registry satırı; C-2 r3'ün bağımsız incelemesi + onay satırı — **onay satırı notu S-4 önerisini ve O-R3-1, O-R3-2, O-R3-3 önerilerini açıkça kabul eder ya da Beste bunları ayrıca cevaplar; biri açık kalırsa DL-1 başlamaz** (r3, F-5); S-1, S-2, S-5 r2'de kapandı; C-4 defter adımı DL-1 PR'ında. **S-3 DL-1'i bekletmez** — yalnız sözleşme PR'ını (C-3) ve DL-4'ü |
+| DL-1 | C-1 registry satırı; C-2 r4'ün bağımsız incelemesi + onay satırı — **onay satırı notu S-4 önerisini ve O-R3-1, O-R3-2, O-R3-3 önerilerini açıkça kabul eder ya da Beste bunları ayrıca cevaplar; biri açık kalırsa DL-1 başlamaz** (r3, F-5). **r4 (F-9@bdea9ecf): onay satırıyla kabul edilecek öneriler — S-9 (Http modunda geçersiz ya da eksik `Inventory:ReferenceBaseUrl` açılışı durdurur; Bölüm 8.1, AC-30) ve S-12 (GRN komutları K2; başarısız akış için ek GRN merkezi kaydı yok; Bölüm 21). Onay satırı notu ikisini de açıkça kabul eder ya da Beste (S-9) / CT (S-12) ayrıca cevaplar; biri açık kalırsa DL-1 başlamaz.** S-1, S-2, S-5 r2'de kapandı; C-4 defter adımı DL-1 PR'ında. **S-3 DL-1'i bekletmez** — yalnız sözleşme PR'ını (C-3) ve DL-4'ü |
 | DL-2 | DL-1 kabul; S-8 cevaplı |
 | DL-3 | DL-1 kabul (hata kodları sabit) |
-| DL-4 | DL-1, DL-2, DL-3 kabul; C-3 (GRN-EVENT 1.1.0, S-3) main'de; C-5 rol izinleri (`inventory.locations.read` dahil) test kiracısında verilmiş; lotlu + lotsuz birer SKU, aktif depo + altında stoklanabilir konum (LOCATION) hazır; filo ayakta |
+| DL-4 | DL-1, DL-2, DL-3 kabul; C-3 (GRN-EVENT 1.1.0, S-3) main'de; C-5 rol izinleri (`inventory.locations.read` dahil; doğrulama kullanıcısında r4: `trace.serials.read`) test kiracısında verilmiş; lotlu + lotsuz birer SKU, **seri kontrollü bir SKU (r4, AC-35)**, aktif depo + altında stoklanabilir konum (LOCATION) hazır; filo ayakta |
 
 ## 23. Açık sorular
 
@@ -968,6 +1204,10 @@ r3 durumu (2026-11-25): S-1, S-2 ve S-5 Beste tarafından cevaplandı ve kapand�
 `docs/records/decisions/2026-11/mod-0142-fu01-owner-decisions-01.md`). Açık: S-3 (yalnız sözleşme PR'ı C-3 ve DL-4), S-4 (paket
 önerisi), S-6…S-12 ve r3'ün yeni soruları O-R3-1…O-R3-3. DL-1'i bekletenler S-4 ve O-R3-1…O-R3-3'tür; onay satırı notu paketin
 önerilerini açıkça kabul ederse ya da Beste ayrıca cevaplarsa kapanırlar (Bölüm 22; r3, F-5).
+
+r4 durumu (2026-11-25): yeni sahip sorusu yok. S-4 ve O-R3-1…O-R3-3 açık ve metinleri değişmedi. S-9 ve S-12 artık DL-1 kapısındadır:
+ikisi de paketin önerisiyle yazılı, onay satırıyla kabul edilecek önerilerdir (Bölüm 22; F-9@bdea9ecf). r4'ün yeni ucu (yeniden
+deneme) mevcut `procurement.grn.create` iznini kullanır ve ayrı bir sahip sorusu açmaz (Bölüm 14).
 
 **Beste'ye (MVP-2 sahibi, MOD-0142):**
 - **S-1 — kimlik yayılımı — Kapandı: Evet (2026-11-25).** GRN kullanıcısının token'ı + rolüne `inventory.movements.create`,
@@ -980,7 +1220,7 @@ r3 durumu (2026-11-25): S-1, S-2 ve S-5 Beste tarafından cevaplandı ve kapand�
 - **S-3 — GRN-EVENT 1.1.0 additive** (403/409/503 + yeni kodlar `IDEMPOTENCY_KEY_REUSED`, `INVENTORY_FORBIDDEN`,
   `GRN_POSTING_UNCERTAIN`, `LOT_RESOLUTION_FAILED`; r3: `GRN_POSTING_IN_PROGRESS`, `GRN_COMPENSATION_BLOCKED`,
   `GRN_POSTING_ATTEMPTS_EXHAUSTED` + geçirilen yukarı akış kodları; r3: `resolveGrnCompensation` işlemi ve isteğe bağlı `postingState`
-  alanı). Onay? **r3 (F-5):** yalnız sözleşme PR'ını (C-3) ve DL-4'ü bekletir; DL-1 kodu beklemez.
+  alanı; r4: `retryGrnPosting` işlemi — Bölüm 15.1). Onay? **r3 (F-5):** yalnız sözleşme PR'ını (C-3) ve DL-4'ü bekletir; DL-1 kodu beklemez.
 - **S-4 — mevcut lot — paket önerisi, onay satırıyla kabul edilecek (r3, F-5; DL-1'i bekletir):** TRACE 409 `LOT_ALREADY_EXISTS`
   lotId vermiyor. Öneri: aynı SKU + aynı lot numarası (büyük/küçük harf farkı yok sayılır) ikinci teslimatta **yeniden kullanılır**,
   reddedilmez; mevcut lot `listLots` ile birebir eşleşmeyle bulunur (Bölüm 8.2 adım 3, AC-4; `trace.lots.read` gerekir). Gerekçe:
@@ -1015,12 +1255,16 @@ r3 durumu (2026-11-25): S-1, S-2 ve S-5 Beste tarafından cevaplandı ve kapand�
   (`Item`) GRN ile alınamıyor. Additive enum değeri tüketicileri (MOD-0143) etkileyebilir — FU02 mi, şimdi mi?
 - **S-8 — kısmi ters kayıt:** satır k'da kesin ret gelirse GRN `Posted` kalır, ters çevrilen satırlar kayıtlı, aynı anahtarla
   devam. Bu yeterli mi, yoksa ekranda "kısmen ters çevrildi" göstergesi (additive alan) gerekir mi?
-- **S-9 — ReferenceBaseUrl yoksa:** öneri açılışta hata (erken); emsal çağrı anında 503 veriyor. Hangisi?
+- **S-9 — ReferenceBaseUrl yoksa (r4: DL-1 kapısında, onay satırıyla kabul edilecek öneri — F-9@bdea9ecf):** öneri açılışta hata
+  (erken); emsal çağrı anında 503 veriyor. Paket önerisi: açılışta hata — yanlış yapılandırılmış servis hiç ayağa kalkmaz, kullanıcı
+  mal kabulü yarıda bırakan bir 503 görmez (Bölüm 8.1, AC-30). Hangisi?
 - **S-10 / S-11 — MOD-0175 karantina etkileşimi** (Bölüm 19.2): kilit davranışı r3'te koddan ölçüldü, sıklığı canlıda ölçülecek.
   Telafide kilit → `CompensationBlocked` (r3, F-2); ters kayıtta → S-8 kuralı.
 
 **Control Tower'a:**
-- **S-12 — K2 sınıfı:** GRN komutları GxP kaydı sayılıp K2 mi? Yol `b` + `RequireEnlistment` iki durumda da kapalı-başarısız.
+- **S-12 — K2 sınıfı (r4: DL-1 kapısında, onay satırıyla kabul edilecek öneri — F-9@bdea9ecf):** GRN komutları GxP kaydı sayılıp
+  K2 mi? Yol `b` + `RequireEnlistment` iki durumda da kapalı-başarısız. Paket önerisi: K2; başarısız akış için ek GRN merkezi kaydı
+  yok (Bölüm 21).
 
 ## 24. CT adımları
 
@@ -1034,7 +1278,8 @@ r3 durumu (2026-11-25): S-1, S-2 ve S-5 Beste tarafından cevaplandı ve kapand�
 - **C-4:** `tests/architecture/audit-ledger/Diten.ProcurementService.md` "Bilinen borç"tan `BulkDeleteGrnCommand`,
   `DeleteGrnCommand`, `RecordGrnCommand`, `ReverseGrnCommand` çıkar (DL-1 PR'ında; test zorlar).
 - **C-5:** test kiracısında GRN rolüne `inventory.movements.create`, `trace.lots.create`, `trace.lots.read` (S-1 kararı, 2026-11-25)
-  ve `inventory.locations.read` (S-5 kararından türetildi; O-R3-1) (+ doğrulama kullanıcısına `inventory.stock.read`) — rol
+  ve `inventory.locations.read` (S-5 kararından türetildi; O-R3-1) (+ doğrulama kullanıcısına `inventory.stock.read` ve r4:
+  `trace.serials.read` — yalnız DL-4 kanıtı, AC-35) — rol
   yapılandırması (kod değil). Rol şablonu notu (r3, F-8): bu izinler yalnız mal kabul (GRN) rolündedir; depo yöneticisi / stok
   düzeltme rolünden ayrık şablon, iki rol varsayılan olarak aynı kişiye atanmaz.
 - **C-6:** ana pakete (`MOD-0142-receiving-grn.md` §19/§20) "gerçek entegrasyon MOD-0142-FU01'de; 'GRN kodu değişmez' varsayımı
@@ -1042,22 +1287,40 @@ r3 durumu (2026-11-25): S-1, S-2 ve S-5 Beste tarafından cevaplandı ve kapand�
 - **C-7:** kod gelince `execution/registries/module-implementation-status.md` MOD-0142 satırı; MVP-2 CT kuyruğuna DL-1…DL-4
   satırları.
 - **C-8 (r3):** MOD-0143 sahibine bilgi notu (Draft durumları çoğaldı, eşleme yalnız Posted — etki yok); operasyon izlemesine
-  `GRN compensation blocked` hata satırı için alarm (Bölüm 8.3 Eskalasyon).
+  `GRN compensation blocked` hata satırı için alarm (Bölüm 8.3 Eskalasyon); r4: `GRN_POSTING_UNCERTAIN` ile biten kayıtlar için de
+  günlük satırı ve alarm (yarıda kalmış kayıt Details'ten yeniden denenene kadar; Bölüm 8.3 Sahipsiz kayıtlar).
 
 ## Teslim dilimleri
 
 | dilim | ad | kapsadığı bölümler | gerekli kanıt seviyesi | plan yetenek kimliği | plan MVP |
 |---|---|---|---|---|---|
-| DL-1 | Çekirdek: HTTP istemcileri (LOCATION doğrulaması + TRACE createLot + INVENTORY postMovement), `Inventory:Mode`, ayarlar, Draft-önce durum makinesi (devam + kira + telafi + telafi engeli + elle çözüm ucu), hata eşlemesi, silme kuralı, beş komutun denetimi (GRN-EVENT 1.1.0 ayrı sözleşme PR'ı, C-3) | Owned Objects, Entity Fields, Repo Scope, Dependencies, Runtime Constraints, Backend File Convention, Validation Rules, Failure Path to Verify, Authorization Convention, Gateway / API Routing Decision, Audited Events, Acceptance Criteria, Test Expectations | E4 | plan kimliği yok | plan satırı yok |
+| DL-1 | Çekirdek: HTTP istemcileri (LOCATION doğrulaması + TRACE createLot + INVENTORY postMovement), `Inventory:Mode`, ayarlar, Draft-önce durum makinesi (devam + kira ve kira yenileme + telafi + telafi engeli + elle çözüm ucu + kayıttan yeniden deneme ucu — r4), hata eşlemesi, silme kuralı ve silinmiş kaydın anahtarı (r4), altı komutun denetimi (GRN-EVENT 1.1.0 ayrı sözleşme PR'ı, C-3) | Owned Objects, Entity Fields, Repo Scope, Dependencies, Runtime Constraints, Backend File Convention, Validation Rules, Failure Path to Verify, Authorization Convention, Gateway / API Routing Decision, Audited Events, Acceptance Criteria, Test Expectations | E4 | plan kimliği yok | plan satırı yok |
 | DL-2 | REVERSAL eşlemesi: INVENTORY zarfı, satır satır ters kayıt kimliği, kararlı tarih/anahtar, kısmi ters kayıtta devam | Runtime Constraints, Failure Path to Verify, Implementation Notes, Acceptance Criteria, Test Expectations | E4 | plan kimliği yok | plan satırı yok |
-| DL-3 | Web: anahtarın tekrar gönderimde korunması, depo / konum seçicisi (S-5), yeni hata kodlarının 7 dilde gösterimi, Details durum rozeti ve çöz formu (r3) | Layout & Shell Contract, Frontend File Contract, Validation Rules, Acceptance Criteria, Test Expectations | E4 | plan kimliği yok | plan satırı yok |
-| DL-4 | Canlı uçtan uca kanıt (Gateway 5000; getBalance/getTransactions, tekrar, 422/503, lot, ters kayıt) | Acceptance Criteria, Test Expectations | E5 | plan kimliği yok | plan satırı yok |
+| DL-3 | Web: anahtarın yalnız belirsiz sonuçta korunması (r4), depo / konum seçicisi (S-5), yeni hata kodlarının 7 dilde gösterimi, Details durum rozeti ve çöz formu (r3), Details "Kaydı yeniden dene" düğmesi (r4) | Layout & Shell Contract, Frontend File Contract, Validation Rules, Acceptance Criteria, Test Expectations | E4 | plan kimliği yok | plan satırı yok |
+| DL-4 | Canlı uçtan uca kanıt (Gateway 5000; getBalance/getTransactions, tekrar, 422/503, lot, ters kayıt, seri kontrollü satır — r4) | Acceptance Criteria, Test Expectations | E5 | plan kimliği yok | plan satırı yok |
 
 Kabul ölçütleri (r2'de bölüm adlarından ayrıldı; pack_readiness R1): DL-1 → AC-1…AC-8, AC-10, AC-11, AC-17, AC-18, AC-20…AC-28
-(r3); DL-2 → AC-9 (Implementation Notes 19.2); DL-3 → AC-16, AC-19, AC-29 (r3); DL-4 → AC-12…AC-15.
+(r3), AC-30, AC-31, AC-33, AC-34 (r4); DL-2 → AC-9 (Implementation Notes 19.2); DL-3 → AC-16, AC-19, AC-29 (r3), AC-32 (r4); DL-4 →
+AC-12…AC-15, AC-35 (r4).
 
 ## Değişiklik günlüğü
 
+- **r4 (2026-11-25) — r3 bağımsız incelemesinin bulguları F-1…F-9 (`bdea9ecf`), taslak.** Yazar: module-pack-author ajanı (Claude,
+  CT oturumu); onaylayıcı: Beste (yazar ≠ onaylayıcı). Kaynak: `docs/records/reviews/MOD-0142-FU01/2026-11-25-bdea9ecf.md` (r3, LF
+  sha256 `bdea9ecf…`, KOŞULLU); ölçüm tabanı değişmedi: `origin/main` `82af5c24a`. r3 onaylanmadı; r4 onun yerine geçer. Değişenler:
+  künye `revision`; başta r4 notu; 1; 2; 3 (`RetryGrnPostingCommand`, yeni uç, izin); 4 (`RequestFingerprint` eski kayıt notu, yeni
+  `IdempotencyKey` satırı, kira yenileme); 5 (yeni dosyalar; `GrnIndexConfiguration.cs` değişmez; Web anahtar kuralı); 8.1 (3 kat
+  kuralının gerekçesi, AC-30 bağı, S-9 öneri notu); 8.2 (adım 2 sıralı (i)…(ix): silinmiş kayıt, parmak izsiz eski kayıt, parmak izi
+  `Completed`'den önce, index çakışmasında tek yeniden okuma; 2b çözme kirası ve kira yenileme; yeni 2c yeniden deneme; 5e konum
+  pasifleşmesi ve Details çıkışı; Silme: silinmiş kaydın anahtarı ve seçenek gerekçesi); 8.3 (Sahipsiz kayıtlar: Details çıkışı ve
+  erteleme maliyeti); 11 (anahtar yalnız belirsiz sonuçta korunur, `IdempotencyBodyHash`, Details yeniden dene); 13 (yedi satır, iki
+  senaryo); 14 (yeniden deneme izni); 15 ve 15.1 (`retryGrnPosting`, yeni 409'lar); 16 (AC-7, AC-9, AC-11, AC-16, AC-21, AC-22, AC-23,
+  AC-24, AC-29 güncellendi; yeni AC-30…AC-35); 17 (r4 vakaları, S30…S44, DL-4'e AC-35); 18; 19.1 (`serialIds`); 19.4 (başlık,
+  `F-1@bdea9ecf`…`F-9@bdea9ecf` satırları); 20 (Details düğmesi FU02'den çıktı, süpürücü FU02); 21 (`RetryGrnPostingCommand`
+  satırı, BulkDelete satır sayısı, S-12 önerisi); 22 (DL-1 kapısına S-9 ve S-12 önerileri; DL-4'e seri kontrollü SKU); 23 (r4 durumu,
+  S-3 listesi, S-9 ve S-12 önerileri); 24 (C-5 `trace.serials.read`, C-8 alarm); Teslim dilimleri (adlar, AC eşlemesi). Değişmeyenler:
+  S-1, S-2, S-5 kararları; S-4 ve O-R3-1…O-R3-3 (açık, metinleri aynı); izin anahtarları; Gateway; INVENTORY / TRACE / LOCATION
+  kodu ve sözleşmeleri; index tanımları. Yeni sahip sorusu yok. r4 kod izni vermez; CT-APR-02 ve CT-APR-01 gerekir.
 - **r3 (2026-11-25) — bağımsız inceleme bulguları F-1…F-13, taslak.** Yazar: module-pack-author ajanı (Claude, CT oturumu);
   onaylayıcı: Beste (yazar ≠ onaylayıcı). Kaynak: `docs/records/reviews/MOD-0142-FU01/2026-11-25-4803c8de.md` (r2, LF sha256
   `4803c8de…`, UYGUN DEĞİL); ölçüm tabanı tek: `origin/main` `82af5c24a`. r2 onaylanmadı; r3 onun yerine geçer. Değişenler: künye
