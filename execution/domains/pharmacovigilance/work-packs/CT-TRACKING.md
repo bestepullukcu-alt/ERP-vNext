@@ -6,9 +6,9 @@ Artifact/ArtifactData aracı bu ortamda yok; kullanıcının verdiği claude.ai 
 
 ## Güncel odak
 
-- **Belge:** S-86 üreticisinin gerçek require kapısı 0; normal v1.1 prompt kapısı keşif aracının CRLF/Git-LF kaynak hash farkını reddetti. Orijinal Git baytlarıyla dış kopyadan yeni keşif ve üretim araç-sürüm denetimi yapıldı, yöntem bağımsız UYGUN. v1.2 normal kapısı beklenir; yazar henüz başlamadı. Kayıt: `docs/records/audits/2026-11/pvg-s86-dispatch-01/DOR-UPDATE-02.md`.
+- **Belge:** S-86 üreticisinin gerçek require kapısı 0; normal v1.1 prompt kapısı keşif aracının CRLF/Git-LF kaynak hash farkını reddetti. Orijinal Git baytlarıyla dış kopyadan yeni keşif ve üretim araç-sürüm denetimi yapıldı, yöntem bağımsız UYGUN. v1.2 normal kapısı 0; bağımsız üretici yazarı başladı, sadece tek PS1 ve parse kontrolü. Kayıt: `docs/records/audits/2026-11/pvg-s86-dispatch-01/DOR-UPDATE-02.md`.
 
-- **Karar:** Kullanıcı 25 Kasım’da bağımsız incelenmiş S-86 v3 planını «onaylıyorum devam et» ile onayladı. Yeni `WP-0230-S86-PRODUCER-01` yalnız tek audit betiği teslimidir; READY; DoR tamam, henüz dağıtılmadı. Yazar/bağımsız ölçücü ayrılır; gerçek require/HIGH PQG ve runtime öncesi gerçek RED beklenir. Onay: `docs/records/decisions/2026-11/pvg-mod0230-s86-verification-approval-01.md`.
+- **Karar:** Kullanıcı 25 Kasım’da bağımsız incelenmiş S-86 v3 planını «onaylıyorum devam et» ile onayladı. Yeni `WP-0230-S86-PRODUCER-01` yalnız tek audit betiği teslimidir; IN_PROGRESS. Gerçek normal v1.2 kapısı 0, yazar PREFLIGHT_OK ve BAŞLADI bildirdi. Yazar/bağımsız ölçücü ayrılır; gerçek require/HIGH PQG geçti; runtime öncesi bağımsız gerçek RED beklenir. Onay: `docs/records/decisions/2026-11/pvg-mod0230-s86-verification-approval-01.md`.
 
 - **Karar:** PR #460, 25 Kasım 11:25:42 Asia/Baku'da GMG-ERP (K3, HIGH) tarafından merge commit ile main'e alındı. Yazar ElikPenco (K5) ile farklı kişi şartı doğrulandı. Katı main paket onay kapısı 0; insan adımı tamamlandı.
 - **Test:** PR başı b563 üzerinde beş zorunlu kontrol dahil 40 kontrol ve yedi workflow ilk denemede başarılı; bağımsız nihai teknik hazırlık UYGUN. Main'in kendi dört push workflow'u ayrıca geçti: API456/Reg211, aynı API TRX'te üç AC45 hedefi; JS5577, Web4585, mimari231, kiracı3. Adı verilen bu süitlerde hata/atlama yok.
@@ -41,7 +41,7 @@ Bu özet alt işlerin durumunu sayar; tüm dilimlerin kabul edildiği veya opera
 
 **Güncel doğrulama engeli:** Altı eski ACCEPTED satırı silinmedi; güncel paket-onay zinciriyle denetimleri altı hata veriyor. Yeni kabul veya kuyruk PASS iddiası yok.
 
-`READY`:1, `ACCEPTED`:6, `DISCOVERED`:10, `INSPECTED`:1, `INSPECTION_REQUIRED`:4, `INTEGRATED`:19, `IN_PROGRESS`:1, `REWORK`:2, `SUPERSEDED`:1. Toplam **45** kaynak satırı (44 eski + 1 READY üretici işi). WP onay kutuları yalnız `ACCEPTED` için işaretlidir; Karar/Belge kapanış satırları kendi idari adımını gösterir. Bunlar bütün modülün bittiği anlamına gelmez.
+`ACCEPTED`:6, `DISCOVERED`:10, `INSPECTED`:1, `INSPECTION_REQUIRED`:4, `INTEGRATED`:19, `IN_PROGRESS`:2, `REWORK`:2, `SUPERSEDED`:1. Toplam **45** kaynak satırı (44 eski + 1 IN_PROGRESS üretici işi). WP onay kutuları yalnız `ACCEPTED` için işaretlidir; Karar/Belge kapanış satırları kendi idari adımını gösterir. Bunlar bütün modülün bittiği anlamına gelmez.
 
 ## Şimdi ve sırada
 
