@@ -522,8 +522,11 @@ class Brake:
             judge = not case_pattern
             body = body and seg[:1] == ["{"]
             while True:   # head words, then perhaps a function header, then the rest from its head again
-                while seg and seg[0] in HEADS | OPENERS | CLOSERS:   # reserved words at the head of a command only
+                while seg and (seg[0] in HEADS | OPENERS | CLOSERS or seg[0] == "time"):   # head words of a command only
                     head, seg = seg[0], seg[1:]
+                    if head == "time":   # the `time` keyword runs what follows in the same shell
+                        seg = seg[1:] if seg[:1] == ["-p"] else seg
+                        continue
                     if head in CLOSERS and len(frames) > 1 and frames[-1]["kind"] not in ("", "("):
                         end_pipeline(frames[-1])
                         case_pattern = False
@@ -535,7 +538,7 @@ class Brake:
                         if head in ("for", "select", "case"):   # `for x in ...`, `case x in pat`: no command here
                             judge, case_pattern = False, head == "case"
                             break
-                fn = seg[2:] if seg[:2] == ["time", "-p"] else seg[1:] if seg[:1] == ["time"] else seg
+                fn = seg
                 if judge and fn[:1] == ["function"] and len(fn) > 1:   # `function name { ...`, `function name() {`
                     body, seg = True, fn[2:]
                     if not seg and items[k + 1:k + 3] == ["(", ")"]:

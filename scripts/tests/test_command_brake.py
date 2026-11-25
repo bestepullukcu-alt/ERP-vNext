@@ -346,6 +346,15 @@ class DirectoryScope(unittest.TestCase):
                     ("F", "while true; do f() {{ cd {M}; git commit -m x; }}; break; done", "deny"),
                     ("M", "while true; do f() {{ cd {F}; git commit -m x; }}; break; done", None)])
 
+    def test_time_keyword_is_a_head_word(self):
+        self.check([("M", "time {{ f() {{ cd {F}; }}; }}; git commit -m x", "deny"),
+                    ("F", "time {{ f() {{ cd {M}; }}; }}; git commit -m x", None),
+                    ("M", "time ! f() {{ cd {F}; }}; git commit -m x", "deny"),
+                    ("F", "time cd {M}; git commit -m x", "deny"), ("M", "time cd {F}; git commit -m x", None),
+                    ("F", "time -p pushd {M}; git commit -m x", "deny"),
+                    ("F", "time {{ cd {M}; }}; git commit -m x", "deny"),
+                    ("M", "time git status; git commit -m x", "deny"), ("F", "time git status; git commit -m x", None)])
+
     def test_push_on_main_follows_the_directory(self):
         for c in DENY_ON_MAIN:
             self.check([("F", "cd {M} && " + c, "deny"), ("M", "(cd {F}); " + c, "deny"),
