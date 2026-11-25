@@ -832,16 +832,16 @@ class UniversalQuoteAndHtmlGuard(Case):
         self.assertIn(word, str(cm.exception))
 
     def test_quoted_operations_table_in_the_preamble_fails_closed(self):
-        self.assertRejected(edit(BASE, "## 1. Ne ve neden", self.QUOTED + "\n## 1. Ne ve neden"), "alıntı içinde tablo")
+        self.assertRejected(edit(BASE, "## 1. Ne ve neden", self.QUOTED + "\n## 1. Ne ve neden"), "içinde tablo satırı")
 
     def test_quoted_operations_table_in_section_1_fails_closed(self):
-        self.assertRejected(edit(BASE, "- L-2: kayıt", self.QUOTED + "\n- L-2: kayıt"), "alıntı içinde tablo")
+        self.assertRejected(edit(BASE, "- L-2: kayıt", self.QUOTED + "\n- L-2: kayıt"), "içinde tablo satırı")
 
     def test_quoted_operations_table_in_section_7_fails_closed(self):
-        self.assertRejected(edit(BASE, "## K-zaman. Zaman", ">> " + HIDDEN_ROW + "\n\n## K-zaman. Zaman"), "alıntı içinde tablo")
+        self.assertRejected(edit(BASE, "## K-zaman. Zaman", ">> " + HIDDEN_ROW + "\n\n## K-zaman. Zaman"), "içinde tablo satırı")
 
     def test_html_table_in_the_preamble_fails_closed(self):
-        self.assertRejected(edit(BASE, "## 1. Ne ve neden", self.HTML + "\n## 1. Ne ve neden"), "HTML bloğu")
+        self.assertRejected(edit(BASE, "## 1. Ne ve neden", self.HTML + "\n## 1. Ne ve neden"), "HTML tablo etiketi")
         self.assertRejected(edit(BASE, "## 1. Ne ve neden", "> <div>\n\n## 1. Ne ve neden"), "HTML bloğu")
 
     def test_plain_blockquote_note_in_the_preamble_is_accepted(self):
@@ -851,6 +851,56 @@ class UniversalQuoteAndHtmlGuard(Case):
         self.assertIsNotNone(p.process)
         tmpl = pf.parse_pack(TEMPLATE.read_text(encoding="utf-8"))           # şablonun iki notu da geçer
         self.assertIsNotNone(tmpl.process)
+
+
+class ContainerGuard(Case):
+    """Liste, alıntı ve dipnot önekleri (her sıra ve derinlikte) soyulduktan sonra tablo satırı ya da HTML bloğu kapalı hatadır;
+    HTML tablo etiketleri satırın her yerinde (kod aralığı dahil) kapalı hatadır."""
+    HTML_ROW = "<table><tr><td>L-9</td><td>Kaydı silme</td></tr></table>"
+
+    def assertRejected(self, text: str, pattern: str):
+        with self.assertRaises(pf.PackError) as cm:
+            pf.parse_pack(text)
+        self.assertRegex(str(cm.exception), pattern)
+
+    def test_html_table_in_a_list_item_in_section_1_fails_closed(self):
+        self.assertRejected(edit(BASE, "- L-2: kayıt", "- " + self.HTML_ROW + "\n- L-2: kayıt"), "HTML tablo etiketi")
+
+    def test_html_table_in_a_list_item_in_section_2_fails_closed(self):
+        self.assertRejected(edit(BASE, "- Kapsam: kayıt", "- " + self.HTML_ROW + "\n- Kapsam: kayıt"), "HTML tablo etiketi")
+
+    def test_html_table_in_a_list_item_in_the_preamble_fails_closed(self):
+        self.assertRejected(edit(BASE, "## 1. Ne ve neden", "- " + self.HTML_ROW + "\n\n## 1. Ne ve neden"), "HTML tablo etiketi")
+
+    def test_nested_containers_fail_closed(self):
+        cases = {"- > <table>": "- > <table>", "> - | a | b |": "> - | L-9 | b |", "* + > - | x |": "* + > - | L-9 |",
+                 "1. | Adım | …": "1. " + OPS_HEAD.split("\n")[0], "2) | L-9 |": "2) | L-9 | x |",
+                 "- > <div>": "- > <div>", "[^1]: | L-9 |": "[^1]: | L-9 | x |", "- ```": "- ```\n  x\n  ```"}
+        for name, line in cases.items():
+            for where in ("- L-2: kayıt", "- Kapsam: kayıt", "| 1 | [AÇIK SORU"):
+                with self.subTest(case=name, where=where):
+                    text = edit(BASE, where, line + "\n\n" + where) if where.startswith("|") else edit(BASE, where, line + "\n" + where)
+                    self.assertRejected(text, "HTML|tablo|kod çiti|alıntı")
+
+    def test_table_tags_anywhere_in_a_line_fail_closed(self):
+        for line in ("metin <TABLE> devam", 'not <td class="x">L-9</td> son', "bir `<tr>` kod aralığında", "son </Tr>",
+                     "<colgroup><col span=2></colgroup>", "<caption>x</caption>", "<thead>", "a<tbody/>b"):
+            for where in ("Kayıtları açar", "- Kapsam: kayıt", "öneri 5]"):
+                with self.subTest(line=line, where=where):
+                    self.assertRejected(edit(BASE, where, where + " " + line), "HTML tablo etiketi")
+        self.assertRejected(edit(BASE, "name: Örnek kayıt", "name: Örnek <td>"), "HTML tablo etiketi")
+
+    def test_table_needs_a_blank_line_or_heading_before_it(self):
+        self.assertRejected(edit(BASE, "İşlemler\n\n| Adım", "İşlemler\n| Adım"), "tablodan hemen önce")
+        self.assertRejected(edit(BASE, "## 6. Teslim dilimleri\n\n| dilim", "## 6. Teslim dilimleri\n\n- not\n| dilim"),
+                            "tablodan hemen önce")                     # listenin tembel devamı sayılabilir
+
+    def test_plain_list_items_with_inline_code_and_placeholders_pass(self):
+        text = edit(BASE, "- Kapsam: kayıt", "- Kapsam: `GET /api/records` ve `<izin.anahtarı>` ile `<METOT /yol>`\n"
+                                              "  1. <X-a>: alt madde <Amaç, bir cümle.>\n- Kapsam: kayıt")
+        p = pf.parse_pack(text)
+        self.assertIsNotNone(p.process)
+        pf.parse_pack(edit(BASE, "- L-2: kayıt", "- <X-a>: <adımın bu paketteki karşılığı>\n- L-2: kayıt"))
 
 
 if __name__ == "__main__":

@@ -42,8 +42,10 @@ Tehdit sınıfı: dikkatsiz geliştirici ya da ajan hatası; bilinçli özet ça
 Şablonda olmayan yapı (onaya bağlı bölümlerde: 2–6 ve `K-`): alıntı (`>`) satırı, kod çiti, HTML bloğu (`<` ile başlayan
 satır) ve sütun 0'da olmayan tablo satırı reddedilir; girintili kod çiti her yerde, künye ile bölüm 1 arasında ve bölüm 7'de
 her kod çiti reddedilir (sonraki bölümü yutup hariç kısma katabilir). Dosyanın HER yerinde (künye ile bölüm 1 arası, bölüm 1
-ve 7 dahil) alıntı içindeki tablo satırı (`> |`) ve HTML bloğu başlangıcı (`<div`, `</td`, `<!`, `<?`) reddedilir; düz alıntı
-metni (şablon notu) geçer. Tablo yalnız şablondakiler: bölüm 3'te tek tablo
+ve 7 dahil) kapsayıcı (alıntı `>`, liste `-` `*` `+` `1.` `1)`, dipnot `[^x]:`, her sıra ve derinlikte) içindeki tablo
+satırı, kod çiti ve HTML bloğu başlangıcı (`<div`, `</td`, `<!`, `<?`) reddedilir; HTML tablo etiketleri (`table`, `tr`, `td`,
+`th` …) satırın her yerinde, kod aralığında bile reddedilir; tablodan önce boş satır ya da başlık, sonra boş satır gerekir.
+Düz alıntı ve liste metni (şablon notu) geçer. Tablo yalnız şablondakiler: bölüm 3'te tek tablo
 (`Kaynak`), bölüm 4'te `Nesne`, `Nesne.alan`, `Adım`, `Komut` (her biri en çok bir kez; `Adım` tam bir kez), bölüm 6'da tek
 tablo (`dilim`), `K-` bölümünde en çok bir soru tablosu (`Soru | Cevap | AC | Dilim`); bölüm 1, 2 ve künyeyle bölüm 1 arasında
 tablo yok; bölüm 7'de en çok bir tablo (`#`).
@@ -82,9 +84,18 @@ FLOW_LIST = re.compile(r"^\[ *(?:[A-Za-z0-9._-]+(?: *, *[A-Za-z0-9._-]+)*)? *\]$
 YAML_INDICATOR_START = tuple("[]{},&*!|>'\"%@`#")
 RULE_CELL = re.compile(r"^:?-+:?$")
 SETEXT_OR_BREAK = re.compile(r"^(=+|-+)$")
-QUOTE_MARKERS = re.compile(r"^(?:>[ \t]*)+")
+# kapsayıcı önekleri: alıntı `>`, liste `-` `*` `+` `1.` `1)`, dipnot tanımı `[^x]:` — her sırada, her derinlikte
+CONTAINER_PREFIX = re.compile(r"^(?:[ \t]*(?:>|[-*+](?=[ \t]|$)|[0-9]{1,9}[.)](?=[ \t]|$)|\[\^[^\]]+\]:))+[ \t]*")
+# HTML tablo ailesi: açılış ya da kapanış etiketi, satırın HER yerinde (kod aralığı dahil; ayrıştırılmaz → kapalı hata)
+TABLE_TAG = re.compile(r"</?(?:table|thead|tbody|tfoot|tr|td|th|caption|colgroup|col)(?=[\s/>]|$)", re.I)
 # HTML bloğu başlangıcı (CommonMark): `<!`, `<?`, `</ad` ya da `<ad` ve ardından boşluk, `>`, `/>` veya satır sonu (ASCII ad)
-HTML_START = re.compile(r"^<(?:[!?]|/?[A-Za-z][A-Za-z0-9-]*(?:[ \t>]|/>|$))")
+_BLOCK_TAGS = ("pre|script|style|textarea|address|article|aside|base|basefont|blockquote|body|caption|center|col|colgroup|"
+               "dd|details|dialog|dir|div|dl|dt|fieldset|figcaption|figure|footer|form|frame|frameset|h[1-6]|head|header|"
+               "hr|html|iframe|legend|li|link|main|menu|menuitem|nav|noframes|ol|optgroup|option|p|param|search|section|"
+               "summary|table|tbody|td|tfoot|th|thead|title|tr|track|ul")
+# CommonMark HTML bloğu başlangıcı: `<!` `<?` (tür 2–5), bilinen blok etiketi (tür 1, 6), satırda tek başına tam etiket (tür 7).
+# `<X-a>: …`, `<Amaç, bir cümle.>` gibi yer tutucular blok başlatmaz.
+HTML_START = re.compile(rf"^(?:<[!?]|</?(?:{_BLOCK_TAGS})(?=[\s/>]|$)|</?[A-Za-z][A-Za-z0-9-]*(?:\s[^<>]*)?/?>\s*$)", re.I)
 PIPELESS_RULE = re.compile(r"^\|?[ \t]*:?-+:?[ \t]*(\|[ \t]*:?-+:?[ \t]*)+\|?$")
 AC_ITEM = re.compile(r"^- \[[ xX]\] AC-([1-9][0-9]*) \((zorunlu|isteğe bağlı)\) — (\S.*)$")
 STEP_TAG = re.compile(r"(?:^|[ \t])·[ \t]*adım:[ \t]*(.*?)[ \t]*(?=[ \t]·[ \t]|$)")
@@ -337,6 +348,10 @@ def reject_bad_chars(text: str, what: str = "paket") -> None:
 
 def parse_pack(text: str) -> Pack:
     reject_bad_chars(text)
+    for k, l in enumerate(text.split("\n")):
+        if TABLE_TAG.search(l):
+            raise PackError(f"satır {k + 1}: HTML tablo etiketi var (`{TABLE_TAG.search(l).group()}`); satır içinde ya da "
+                            "kod aralığında bile kabul edilmez")
     if "\r" in text.replace("\r\n", ""):
         raise PackError("tek başına CR satır sonu var: satırlar kesin ayrılamıyor")
     lines = text.replace("\r\n", "\n").split("\n")
@@ -404,9 +419,12 @@ def parse_pack(text: str) -> Pack:
             raise PackError(f"satır {no}: {current} içinde alıntı (`>`) satırı olmaz (şablonda yok)")
         if strict and s.startswith("<"):
             raise PackError(f"satır {no}: {current} içinde HTML bloğu olmaz (şablonda yok)")
-        inner = QUOTE_MARKERS.sub("", s)               # alıntı imleri soyulmuş satır (her yerde ölçülür)
+        inner = CONTAINER_PREFIX.sub("", s)            # alıntı, liste ve dipnot önekleri soyulmuş satır (her yerde)
         if inner != s and (inner.startswith("|") or PIPELESS_RULE.match(inner)):
-            raise PackError(f"satır {no}: alıntı içinde tablo satırı olmaz (tanınan tablo değil; süreç satırı saklanabilir)")
+            raise PackError(f"satır {no}: alıntı, liste ya da dipnot içinde tablo satırı olmaz (tanınan tablo değil; "
+                            "süreç satırı saklanabilir)")
+        if inner != s and FENCE.match(inner):
+            raise PackError(f"satır {no}: alıntı, liste ya da dipnot içinde kod çiti olmaz (içeriği kesin okunamaz)")
         if HTML_START.match(inner):
             raise PackError(f"satır {no}: HTML bloğu olmaz (şablonda yok; içindeki tablo okunamaz)")
         if s.startswith("|") and raw[:1] != "|":
@@ -470,6 +488,9 @@ def parse_pack(text: str) -> Pack:
         while j < len(body) and body[j]["table"]:
             j += 1
         group = body[i:j]
+        if i > 0 and body[i - 1]["norm"] and not body[i - 1].get("heading"):
+            raise PackError(f"satır {group[0]['no']}: tablodan hemen önce boş satır ya da başlık olmalı (önceki satırın "
+                            "devamı ya da listenin parçası sayılabilir)")
         parsed = [split_cells(b["raw"]) for b in group]
         first = group[0]["no"]
         if len(group) < 2 or not is_rule(parsed[1][0]):
