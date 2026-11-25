@@ -21,3 +21,6 @@
   gevşemesin.*
 - **EC9.** Her değişiklikten sonra `python3 scripts/ees/sync_adapters.py`, ardından `--check` ve testler koşulur. —
   *Kopya kaynaktan ayrışmasın.*
+- **EC10.** Yeni bir kırmızı çizgi yazılırken önce sorulur: bunu bir araç (fren, izin kuralı, test) zorlayabilir mi?
+  Zorlanıyorsa kart onu tek satırla anar; zorlanmıyorsa kart "yalnız cümle" olduğunu söyler. — *Kart bağlamdır, zorlama
+  değildir.*

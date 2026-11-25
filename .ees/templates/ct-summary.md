@@ -72,7 +72,8 @@ Dikkat (yalnız varsa) · Ayrıntı (yalnız sahip "ayrıntı" deyince).
   yeşil (denemede CI yok: bu hedefe "denemede yok" yazılır); her takım için "tuttu", "tutmadı: <hangisi>" ya da
   "bildirilmedi".
 - **Eski bilgi:** bu turda okunmayan bilgiye, geçtiği her yerde aynı biçimde "eski bilgi, <saat>" yazılır.
-- **Dil ve ad:** sade Türkçe; kısaltma ilk geçtiği yerde açılır; aşağıdaki sözlük kullanılır. Teknik ad (dal adı, kayıtlı
+- **Dil ve ad:** sade Türkçe; kısaltma ilk geçtiği yerde açılır; hiçbir kod tek başına yazılmaz: modül, iş, karar ya da
+  kural numarası ilk geçtiği yerde ne olduğuyla yazılır (ör. "MOD-0220 Tüzel kişi"); aşağıdaki sözlük kullanılır. Teknik ad (dal adı, kayıtlı
   değişikliğin kimliği, dosya yolu) yalnız "Ayrıntı"da ya da sahibin yazması ya da iletmesi gerektiğinde görünür (ör.
   Dikkat'teki kayıtsız dalın adı). "Kayıt" yalnız ortak kayıt içindir; commit için "kayıtlı değişiklik" yazılır. Ad
   yalnız sohbetteki raporda görünür; kayda, depoya ve paylaşılan sayfaya yazılmaz.

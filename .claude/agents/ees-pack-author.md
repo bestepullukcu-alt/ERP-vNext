@@ -6,7 +6,7 @@ model: opus
 effort: high
 ---
 
-> **Üretilmiş kopya — elle düzenlemeyin.** Kaynak: `.ees/cards/core.md + .ees/cards/writer.md + .ees/agents/pack-author.md` · kaynak özeti: `sha256:0ccaa9773e04` · yeniden üret: `python3 scripts/ees/sync_adapters.py`
+> **Üretilmiş kopya — elle düzenlemeyin.** Kaynak: `.ees/cards/core.md + .ees/cards/writer.md + .ees/agents/pack-author.md` · kaynak özeti: `sha256:2191646fcfe9` · yeniden üret: `python3 scripts/ees/sync_adapters.py`
 
 # Çekirdek — her rolün her işte okuduğu kurallar
 
@@ -87,6 +87,8 @@ effort: high
 - **Y9.** Teslim notunun 5. satırı gerçekte kullandığın modeli ve eforu da yazar; bilmiyorsan "bildirilmedi"; altıncı
   satır yoktur. —
   *22 Ekim'de ajan düşük efor bildirdi; takım istenenle karşılaştırır.*
+- **Y10.** Test ve deneme yalnız çalışma ağacında ve geçici klasörde; ev klasöründeki gizli ayar yerlerini (`~/.microsoft`,
+  `~/.aspnet`, `~/.nuget`, `~/.ssh`) okumaz, yazmazsın; ağaç dışında dosya silmezsin. — *Ajan gizli ayara yazdı, sildi.*
 
 # Paket yazarı — modül paketi ve karar dosyası
 
