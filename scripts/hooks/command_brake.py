@@ -31,7 +31,7 @@ Known limit: a person can switch hooks off locally -- this is a net against agen
 Known limits of the three local rules (2026-11-25): `git add :/`, `git add *` and `git commit -a` are not bulk-staging
 matches; the branch rules do not read `--git-dir` or `GIT_DIR=` (fail-open); `cd` into a folder that does not exist yet
 or is not a repository passes; `cd x || y` counts the `cd` as done; zsh runs the last element of a pipeline in the
-current shell, the brake does not; `git commit --help` on main is refused; `env -S` strings are not followed;
+current shell, the brake does not; `git commit --help` on main is refused; `env -S` strings are not followed; an escaped quote inside `$'...'` ends the quote for the brake;
 a heredoc body line is read as a command, so a body line such as `git add .` is refused (deliberate: the body of
 `bash <<EOF` does run).
 """

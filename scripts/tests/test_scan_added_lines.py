@@ -1233,10 +1233,23 @@ class BareSecretAssignmentTests(unittest.TestCase):
                       "Kulla" + "nici-" + "123", "Test-" + "Kullanici-" + "01"):
             self.assert_bare("Parola: " + value, len(value))
 
-    def test_bare_versions_durations_and_short_hex_give_no_finding(self) -> None:
-        self.check_negatives(["token: 2.14.0-beta.1", "token: PT15M-2h", "token: P1DT2H30M15S",
-                              "token: 3358e7bb" + "081b", "token: D7802934" + "FAB1C"])
+    def test_bare_versions_and_durations_give_no_finding(self) -> None:
+        self.check_negatives(["token: 2.14.0-beta.1", "token: PT15M-2h", "token: P1DT2H30M15S"])
         self.assert_bare("token: " + "0123456789abcdef" + "01", 18)  # 16+ hex stays a finding
+
+    HEX12 = "3358e7bb" + "081b"
+
+    def check_hex_values_fire(self) -> None:  # no subTest: a sabotage must see the AssertionError
+        for value in ("Abc" + "12345", "Face" + "1234", "a1b2c3" + "d4e5f6", "Ab12cd34" + "Ef56"):
+            for name in ("password", "api_key"):
+                self.assert_bare(f"{name}: {value}", len(value))
+        self.assert_bare("token: " + self.HEX12, 12)  # intended: a hex value after a secret name is a finding
+
+    def test_bare_hex_shaped_weak_passwords_fire(self) -> None:
+        self.check_hex_values_fire()
+
+    def test_bare_commit_ids_are_excused_by_the_name(self) -> None:
+        self.check_negatives(["secrets_commit: " + self.HEX12, "token_id: " + "D7802934" + "FAB1"])
 
     def test_bare_non_secret_compound_names_give_no_finding(self) -> None:
         self.check_negatives([f"{name}{sep}{BARE}" for name, sep in [

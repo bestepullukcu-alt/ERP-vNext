@@ -53,7 +53,7 @@ Bayt sayıları bu yazıda `wc -c` ile ölçüldü; sınırın 100 bayt yakını
 | `scripts/ees/ees_run_record.py` | Tek ölçüm aracı: süre, token, dokunuş, uyarılar | eski düzenden; başlık 8'de `scripts/` kökünden taşındı (iki satır değişti): A; 77 test yeşil (bu yazıda koşuldu) |
 | `scripts/known_failures.py` | Ortak hata defterine göre bilinen kırmızıları ayırır (CI ve eski akış) | eski düzenden, yerinde, değişmedi; takım komutu başlık 8'de bağlamıştı, ikinci aracın bulgusuyla ÇIKARILDI: araç dilimin tabanını değil ortak defteri ölçer ve defter bugün kendi doğrulamasından geçmiyor (ana dalda da; beş satır) |
 | `scripts/hooks/command_brake.py` | Komut freni (Claude Code kancası) | eski düzenden, yürürlükte (`.claude/settings.json`); başlık 9'da üç yeni ret (toplu ekleme, ana dalda kayıtlı değişiklik, sığ fetch) ve ikinci aracın bulgusuyla dizin izlemesinin, yorum satırı ve tırnak okumasının düzeltilmesi: C; 42 test yeşil (bu yazıda koşuldu) |
-| `scripts/scan_added_lines.py` | Eklenen satırlarda sır biçimi taraması (yalnız uyarır) | eski düzenden; planlama ve takım komutu başlık 9'da bağladı; ikinci aracın bulgusuyla tırnaksız gizli değer ataması eklendi (yeni tür `secret-assignment-bare`): C; 99 test yeşil (bu yazıda koşuldu) |
+| `scripts/scan_added_lines.py` | Eklenen satırlarda sır biçimi taraması (yalnız uyarır) | eski düzenden; planlama ve takım komutu başlık 9'da bağladı; ikinci aracın bulgusuyla tırnaksız gizli değer ataması eklendi (yeni tür `secret-assignment-bare`): C; 101 test yeşil (bu yazıda koşuldu) |
 | `scripts/ees/wait_hook.py` | Bekleme kancası: araç izin penceresinde bekleyince takım kaydına "bekliyor" yazar | C (başlık 9); ikinci aracın bulgusuyla kontrol ve yazma tek dosya tanıtıcısına ve kilide alındı; 18 test yeşil (bu yazıda koşuldu); gerçek bir oturumda denenmedi |
 | `.claude/settings.json` | Proje izin ve kanca ayarı (Claude Code) | başlık 9'da dört okuma reddi ve bekleme kancasının kaydı eklendi: C |
 
@@ -641,7 +641,7 @@ dosyası değişikliği sahibin sözüyle.
 
 **Nasıl denenir.** `PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s scripts/tests -p 'test_command_brake.py'` (42 test),
 aynı komut `-p 'test_wait_hook.py'` ile (18 test; ikisi izin dosyasındaki kanca kaydına ve dört okuma reddine bakar) ve
-`-p 'test_scan_added_lines.py'` ile (99 test).
+`-p 'test_scan_added_lines.py'` ile (101 test).
 Bakmaya değer: bir ajandan `gh pr merge` istemek (fren reddeder); `git reset --hard` (fren sorar); `git add -A` (fren
 reddeder); bir takım dalında izin penceresini bekletmek (takım kaydına `kanca: · bekliyor` satırı düşmeli).
 
@@ -658,10 +658,11 @@ düzeltmelerin altısı da bozmayla sınandı (her biri kapatılınca kendi test
 yazılmış parolanın 0 uyarı vermesi, yalnız "uyarı"nın sayılması, kancada iki yarış (çift satır; silinen kaydın yeniden kurulması),
 devir işaretinde sıra. Altısı da düzeltildi: fren ve kanca düzeltmeleri bozmayla sınandı; tarayıcının yeni türü bugünkü ağacın
 bütün metin dosyalarında (23.422 dosya, 3,47 milyon satır; yazar ajanın ölçümü) 0 bulgu veriyor; ilk sürümü 19 yanlış alarm
-vermişti, dar kurallarla kapatıldı (kod ifadesi, PowerShell değişkeni, sürüm, süre, kısa onaltılık, projenin kimlik biçimleri,
-adı gizli olmayan bileşikler); bu yazıda geçici bir depoda ölçüldü: tırnaksız 16 ve 9 karakterlik parola 1 uyarı, test klasöründe
+vermişti, dar kurallarla kapatıldı (kod ifadesi, PowerShell değişkeni, sürüm, süre, projenin kimlik biçimleri, adı gizli olmayan
+bileşikler); bu yazıda geçici bir depoda ölçüldü: tırnaksız 16 ve 9 karakterlik parola 1 uyarı, test klasöründe
 1 not, 4096 karakterden sonraki değer "1 satır kısaltıldı", yalnız sözcük 0 uyarı 0 not; `Admin-2024` biçimli zayıf parola 1 uyarı,
-proje kimliği ve sürüm 0. Düzeltmeleri ölçen ipucusuz denetçi ayrıca frende eskiden beri duran bir açığı gösterdi: çok satırlı
+proje kimliği ve sürüm 0. Denetçinin ikinci bakışıyla `Abc12345` gibi yalnız onaltılık harflerden oluşan zayıf parolalar da
+yakalanır oldu (kısa onaltılık değer muafiyeti kaldırıldı). Düzeltmeleri ölçen ipucusuz denetçi ayrıca frende eskiden beri duran bir açığı gösterdi: çok satırlı
 komutta tek `#` yorum satırı sonraki bütün satırları frenden gizliyordu (birleştirme ve gönderme dahil bütün kurallar için);
 kapatıldı ve bozmayla sınandı. Dar ikinci tur bekliyor.
 

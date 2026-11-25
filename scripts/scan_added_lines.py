@@ -47,7 +47,7 @@ Kinds:
             ... - BARE_NAME_SUFFIXES); the value
             must look like a credential: a letter plus a digit or one of !@#$%^&*+=?~ (8-11 chars: a digit, a lower-case
             letter and an upper-case letter or such a symbol), no code characters, no member access, no placeholder /
-            reference / path / URL / fingerprint / date / version / duration / short hex / hex colour / label, no
+            reference / path / URL / fingerprint / date / version / duration / hex colour / project id, no
             `code span` with an `=` - see bare_value(); a line that already
             has a quoted, connection-string or URL literal gets no second finding)
   files     env-file (.env, not .env.example/.sample/.template), key-file (*.pfx, *.p12, *.pem, *.key), log-file (*.log),
@@ -231,7 +231,6 @@ BARE_DATE_LETTERS = frozenset("TZvV")  # 2026-11-25T10:00:00Z, v1.2.3: the only 
 BARE_VERSION = re.compile(r"^v?\d+(?:\.\d+){1,3}(?:[-+][0-9A-Za-z]+(?:[.-][0-9A-Za-z]+)*)?$")  # 2.14.0-beta.1
 _DUR = r"(?:P(?:\d+[YMWD])*(?:T(?:\d+(?:\.\d+)?[HMS])+)?|\d+(?:ms|[smhdw]))"
 BARE_DURATION = re.compile(r"(?i)^" + _DUR + r"(?:[-+]" + _DUR + r")*$")  # ISO-8601 PT15M, PT15M-2h, 30s+5m
-BARE_SHORT_HEX = re.compile(r"^[0-9a-fA-F]{7,15}$")  # a commit id or another short hex id; 16+ hex stays a finding
 # This project's identifiers only (a generic word-number label such as Test-Kullanici-01 is a weak password shape and
 # fires): an UPPER code of 2-5 letters, '-', 3-4 digits, optionally '-' + 1-3 UPPER letters + 1-2 digits, then any
 # '-' / '_' + lower-case word or short-number parts (MOD-0188-FU02, MOD-0220-FU01-tests, BL-667, DCP-002); and the
@@ -643,8 +642,10 @@ def bare_value(raw: str) -> str | None:
       - is not a URL (://), a labelled reference (env: vault: kv: keyvault: ssm: arn: file: or a PowerShell
         $scope: variable such as $env: / $script:), a labelled
         fingerprint (sha256: sha1- md5: ...), a lower-case relative path (config/secrets/prod2) or a date / version
-        (its only letters T / Z / v), a version (2.14.0-beta.1), an ISO-8601 / short duration (PT15M, PT15M-2h, 30s), a
-        hex id of 7-15 digits (a commit id; 16+ hex stays a finding) or a hex colour (#1a2b3c4d);
+        (its only letters T / Z / v), a version (2.14.0-beta.1), an ISO-8601 / short duration (PT15M, PT15M-2h, 30s) or
+        a hex colour (#1a2b3c4d). A hex value has NO exemption, on purpose: after a secret name (password:, token:,
+        api_key:) it fires under the normal 8-11 / 12+ conditions (weak passwords use only a-f too); a commit id is
+        excused by its NAME (secrets_commit, token_id, ..._version - bare_name_skipped);
       - is not one of this project's identifiers (BARE_PROJECT_ID: MOD-0188-FU02, MOD-0220-FU01-tests, MG-ORG-000042);
         generic word-number labels (Test-Kullanici-01, Admin-2024) are NOT excluded: they are weak-password shapes;
       - when shorter than BARE_LONG (8-11 characters) also has a digit AND a lower-case letter AND (an upper-case letter
@@ -672,7 +673,7 @@ def bare_value(raw: str) -> str | None:
     if (allowed_value(v) or BARE_CODE.search(v) or BARE_MEMBER.search(v) or BARE_PLACEHOLDER.search(v)
             or "://" in v or BARE_REF_PREFIX.match(v) or BARE_FINGERPRINT.match(v) or BARE_HEX_COLOUR.match(v)):
         return None
-    if BARE_VERSION.match(v) or BARE_DURATION.match(v) or BARE_SHORT_HEX.match(v):
+    if BARE_VERSION.match(v) or BARE_DURATION.match(v):
         return None
     if BARE_PROJECT_ID.fullmatch(v):
         return None
