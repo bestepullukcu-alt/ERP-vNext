@@ -15,15 +15,24 @@ Decisions (Claude Code hook protocol: JSON on stdout, exit 0):
   (no output) -- everything else.
 
 The command is tokenised with shlex, so text inside a commit message or a grep pattern is never mistaken for a
-command. `bash -c "..."`, `env`, `nohup`, `sudo`, `xargs`, `time` wrappers and `git -C <dir>` are followed.
+command; a pre-pass drops shell comments (an unquoted `#` at a word start, to the end of its line) and keeps quoted
+operator characters inside their word. `bash -c "..."`, `env`, `nohup`, `sudo`, `xargs`, `time` wrappers, `git -C <dir>`
+and the wrappers' own directory options (`env -C`/`--chdir`, `sudo -D`/`--chdir`) are followed.
+Directory (C1, 2026-11-25): `cd`/`pushd`/`popd` move it for later commands of the same shell (`;`, `&&`, `||`, `{ }`,
+`eval`); a `( ... )` subshell and a `bash -c` shell start from it and their moves end with them; a `cd` in a pipeline
+or before `&` moves nothing. A leading `~`, `$HOME` or `${HOME}` is the brake's own home; `~user`, other `$VAR`,
+backticks, globs, `cd -` or no operand make it unknown: the branch is unknown and the branch rules pass (fail-open)
+until an absolute `cd`. Every branch rule (push, commit, also `git -C`) reads this directory. Leading `if`, `then`,
+`elif`, `else`, `do`, `while`, `until`, `!`, `{`, `}` of a command are skipped, so the command after them is judged.
 Input that cannot be parsed passes (fail-open) so that the brake never stops ordinary work.
 Enabled for everyone who opens the repository by .claude/settings.json (PreToolUse for SHELL_TOOLS and DENY_MCP;
 the first python3/python that is 3.7+ is chosen before it runs, never re-run; a checkout without this file passes; output is ASCII).
 Known limit: a person can switch hooks off locally -- this is a net against agent habit, not against intent.
 Known limits of the three local rules (2026-11-25): `git add :/`, `git add *` and `git commit -a` are not bulk-staging
-matches; the commit rule reads the branch at the command's directory (`git -C <dir>`, `cd <dir> &&`) but not through
-`--git-dir`, `GIT_DIR=`, `~` or `$VAR` paths (fail-open, like the push rule) and also refuses `git commit --help` on
-main; a heredoc body line is read as a command, so a body line such as `git add .` is refused (deliberate: the body of
+matches; the branch rules do not read `--git-dir` or `GIT_DIR=` (fail-open); `cd` into a folder that does not exist yet
+or is not a repository passes; `cd x || y` counts the `cd` as done; zsh runs the last element of a pipeline in the
+current shell, the brake does not; `git commit --help` on main is refused; `env -S` strings are not followed;
+a heredoc body line is read as a command, so a body line such as `git add .` is refused (deliberate: the body of
 `bash <<EOF` does run).
 """
 from __future__ import annotations
@@ -36,9 +45,17 @@ import subprocess
 import sys
 
 SEPARATORS = {";", "&&", "||", "|", "&", "(", ")", "|&", ";;"}
+OPS = ("&>>", "<<<", ";;", "&&", "||", "|&", ">>", "<<", ">&", "<&", "&>", ">|", ";", "&", "|", "(", ")", "<", ">")
+PIPES = {"|", "|&"}
+HEADS = {"{", "}", "if", "then", "elif", "else", "do", "while", "until", "!"}
+HIDE = {c: chr(0xE000 + i) for i, c in enumerate("();&|<>\n")}   # private-use placeholders for quoted operators
+SHOW = {ord(v): k for k, v in HIDE.items()}
+UNKNOWN = object()   # a directory the brake cannot know (`cd ~/x`, `cd "$D"`, `cd -`): its branch is unknown
 WRAPPERS = {"env", "nohup", "sudo", "time", "command", "exec", "nice", "stdbuf", "timeout"}
-VALUE_OPTS = {"sudo": {"-u", "-g", "-h", "-p", "-C", "-D", "-r", "-t", "-U"}, "env": {"-u", "-C", "-S"},
+VALUE_OPTS = {"sudo": {"-u", "-g", "-h", "-p", "-C", "-D", "-r", "-t", "-U", "--chdir"},
+              "env": {"-u", "-C", "-S", "--chdir"},
               "xargs": {"-I", "-n", "-P", "-L", "-s", "-d", "-E", "-a"}, "nice": {"-n"}}
+DIR_OPTS = {"env": ("-C", "--chdir"), "sudo": ("-D", "--chdir")}
 SHELLS = {"bash", "sh", "zsh", "dash"}
 MAIN = {"main", "master"}
 GH_MUTATIONS = re.compile(r"\b(mergePullRequest|addPullRequestReview|submitPullRequestReview|enablePullRequestAutoMerge|"
@@ -60,15 +77,63 @@ def current_branch(cwd: str | None) -> str:
         return ""
 
 
-def segments(command: str) -> list[list[str]]:
-    text = command.replace("\\\n", " ").replace("\n", " ; ")
+def split_ops(tok: str) -> list[str]:
+    """shlex glues neighbouring operator characters (`);`, `&&(`, `((`): split them, longest operator first."""
+    if not tok or set(tok) - set("();<>|&"):
+        return [tok]
+    out = []
+    while tok:
+        op = next((o for o in OPS if tok.startswith(o)), tok[0])
+        out.append(op)
+        tok = tok[len(op):]
+    return out
+
+
+def prepare(command: str) -> str:
+    """Quote-aware pre-pass: drop shell comments (an unquoted `#` at the start of a word, up to the end of its line)
+    and hide quoted or backslash-escaped operator characters and newlines behind placeholders, so that only unquoted
+    ones are operators. `#` inside quotes or a word (`a#b`, `--grep=#12`, `\\#`) stays."""
+    out, i, quote, word_start = [], 0, "", True
+    while i < len(command):
+        c = command[i]
+        if quote:
+            if c == "\\" and quote == '"' and i + 1 < len(command):
+                out += [c, HIDE.get(command[i + 1], command[i + 1])]
+                i += 2
+                continue
+            quote = "" if c == quote else quote
+            out.append(HIDE.get(c, c))
+        elif c == "\\" and i + 1 < len(command):
+            nxt = command[i + 1]
+            out.append(HIDE[nxt] if nxt in HIDE and nxt != "\n" else c + nxt)
+            word_start = False
+            i += 2
+            continue
+        elif c == "#" and word_start:
+            while i < len(command) and command[i] != "\n":
+                i += 1
+            continue
+        else:
+            quote = c if c in "'\"" else ""
+            word_start = c in " \t\n();&|<>"
+            out.append(c)
+        i += 1
+    return "".join(out)
+
+
+def pieces(command: str) -> list:
+    """Simple commands (lists of words) and the operators between them (strings), in order. Redirections and their
+    targets are dropped; comments are removed; quoted operator characters stay inside their word."""
+    text = prepare(command).replace("\\\n", " ").replace("\n", " ; ")
     lex = shlex.shlex(text, posix=True, punctuation_chars=True)
     lex.whitespace_split = True
+    lex.commenters = ""
     out, cur, skip_next = [], [], False
-    for tok in lex:
+    for tok in (t for raw in lex for t in split_ops(raw)):
         if skip_next:
             skip_next = False
-            continue
+            if tok not in SEPARATORS:
+                continue
         if set(tok) <= set("<>&") and ("<" in tok or ">" in tok):   # redirection: drop it, its target, its fd
             if cur and cur[-1].isdigit():
                 cur.pop()
@@ -77,17 +142,35 @@ def segments(command: str) -> list[list[str]]:
                 skip_next = True
             continue
         if tok in SEPARATORS:
-            if cur:
-                out.append(cur)
+            out += [cur, tok] if cur else [tok]
             cur = []
         else:
-            cur.append(tok)
-    if cur:
-        out.append(cur)
-    return out
+            cur.append(tok.translate(SHOW))
+    return out + [cur] if cur else out
 
 
-def strip_wrappers(argv: list[str]) -> list[str]:
+def segments(command: str) -> list[list[str]]:
+    return [p for p in pieces(command) if isinstance(p, list)]
+
+
+def resolve(base, operand: str):
+    """The directory that `cd <operand>` (or `git -C <operand>`) reaches from `base`; UNKNOWN when only the shell
+    knows it (`~user`, `$VAR`, backticks, globs, `-`, no operand). A leading `~`, `$HOME` or `${HOME}` is this
+    process's home."""
+    home = re.match(r"(~|\$HOME|\$\{HOME\})(?=/|$)", operand)
+    if home:
+        operand = os.path.expanduser("~") + operand[home.end():]
+    if not operand or operand == "-" or re.search(r"[~$`*?\[]", operand):
+        return UNKNOWN
+    if os.path.isabs(operand):
+        return operand
+    return UNKNOWN if base is UNKNOWN else os.path.join(base or os.getcwd(), operand)
+
+
+def strip_wrappers(argv: list[str], dirs: list | None = None) -> list[str]:
+    """The command under the wrappers; the change-directory options of `env` (-C, --chdir) and `sudo` (-D, --chdir)
+    are added to `dirs` in order."""
+    dirs = [] if dirs is None else dirs
     while argv:
         head = os.path.basename(argv[0])
         if re.match(r"^[A-Za-z_][A-Za-z0-9_]*=", argv[0]):      # VAR=value prefix
@@ -95,7 +178,12 @@ def strip_wrappers(argv: list[str]) -> list[str]:
         elif head in WRAPPERS or head == "xargs":
             argv = argv[1:]
             while argv and argv[0].startswith("-"):                # wrapper options (and their values)
-                takes_value = argv[0] in VALUE_OPTS.get(head, set())
+                opt, chdir = argv[0], DIR_OPTS.get(head, ())
+                takes_value = opt in VALUE_OPTS.get(head, set())
+                if opt in chdir and len(argv) > 1:
+                    dirs.append(argv[1])
+                elif chdir and (opt.startswith(chdir[1] + "=") or (opt.startswith(chdir[0]) and len(opt) > 2)):
+                    dirs.append(opt.split("=", 1)[1] if opt.startswith("--") else opt[2:])
                 argv = argv[2:] if takes_value else argv[1:]
             if head == "timeout" and argv and re.match(r"^\d", argv[0]):
                 argv = argv[1:]
@@ -107,11 +195,32 @@ def strip_wrappers(argv: list[str]) -> list[str]:
 class Brake:
     def __init__(self, cwd: str | None, branch: str | None):
         self.cwd, self.branch_override = cwd, branch
+        self.stack: tuple = ()   # pushd stack
 
-    def branch(self, cwd: str | None) -> str:
-        if self.branch_override is not None:
+    def branch(self, cwd) -> str:
+        if self.branch_override is not None:   # test seam: one branch everywhere
             return self.branch_override
+        if cwd is UNKNOWN:
+            return ""   # unknown directory, unknown branch: the branch rules pass (fail-open)
         return current_branch(cwd)
+
+    def chdir(self, words: list[str]):
+        """`cd` / `pushd` / `popd` in the current shell."""
+        name, args = words[0], words[1:]
+        if name == "popd":
+            self.cwd, self.stack = (self.stack[-1], self.stack[:-1]) if self.stack and not args else (UNKNOWN, ())
+            return
+        while args and args[0].startswith("-") and args[0] != "-":
+            opt = args.pop(0)
+            if opt == "--":
+                break
+            if not re.fullmatch(r"-[LPe@]+", opt):
+                args = []   # an option the brake does not know (`pushd -n`, `pushd -1`): directory unknown
+                break
+        target = resolve(self.cwd, args[0]) if len(args) == 1 and not args[0].startswith("+") else UNKNOWN
+        if name == "pushd":
+            self.stack += (self.cwd,)
+        self.cwd = target
 
     # ---- git -------------------------------------------------------------------------------------------------
     def git(self, args: list[str], cwd: str | None):
@@ -120,8 +229,8 @@ class Brake:
             if args[i] in ("-C", "-c", "--git-dir", "--work-tree", "--namespace") and i + 1 < len(args):
                 if args[i] == "-c" and args[i + 1].startswith("alias."):
                     return "ask", "git takma adı (alias) tanımlayan komut ne yapacağını gizler."
-                if args[i] == "-C":
-                    cwd = os.path.join(cwd or os.getcwd(), args[i + 1])
+                if args[i] == "-C" and args[i + 1]:   # `git -C ""` stays where it is
+                    cwd = resolve(cwd, args[i + 1])
                 i += 2
             else:
                 i += 1
@@ -281,9 +390,13 @@ class Brake:
 
     # ---- one argv --------------------------------------------------------------------------------------------
     def argv(self, argv: list[str], depth: int = 0):
-        argv = strip_wrappers(argv)
+        dirs: list = []
+        argv = strip_wrappers(argv, dirs)
         if not argv:
             return None
+        cwd = self.cwd
+        for d in dirs:   # `env -C <dir>`, `sudo -D <dir>`: the command runs there
+            cwd = resolve(cwd, d)
         prog = os.path.basename(argv[0])
         if prog == "eval" and depth < 3:
             return self.command(" ".join(argv[1:]), depth + 1)
@@ -291,13 +404,18 @@ class Brake:
             for j, a in enumerate(argv[1:], 1):
                 if a == "-c" or (re.match(r"^-[a-zA-Z]+$", a) and "c" in a):
                     if j + 1 < len(argv):
-                        return self.command(argv[j + 1], depth + 1)
+                        outer = self.cwd, self.stack   # a new shell starts here; its `cd` stays inside it
+                        self.cwd = cwd
+                        try:
+                            return self.command(argv[j + 1], depth + 1)
+                        finally:
+                            self.cwd, self.stack = outer
         if prog in ("killall", "pkill"):
             return "deny", "Adla süreç öldürmek başka işleri de durdurur; PID ile ve yalnız kendi sürecini durdur."
         if prog == "kill" and any("pgrep" in a for a in argv[1:]):
             return "deny", "Adla bulunan süreçleri öldürmek başka işleri de durdurur."
         if prog == "git":
-            return self.git(argv[1:], self.cwd)
+            return self.git(argv[1:], cwd)
         if prog == "gh":
             return self.gh(argv[1:])
         return None
@@ -309,13 +427,26 @@ class Brake:
         if re.search(r"\bkill\b[^;&|\n]*(\$\(|`)\s*pgrep\b", command):
             return "deny", "Adla bulunan süreçleri öldürmek başka işleri de durdurur."
         try:
-            segs = segments(command)
+            items = pieces(command)
         except ValueError:
             return None  # unbalanced quotes: let it through, the shell would fail anyway
-        found = None
-        for seg in segs:
-            if seg and seg[0] == "cd" and len(seg) > 1:
-                self.cwd = os.path.join(self.cwd or os.getcwd(), seg[1])
+        found, subshells = None, []
+        for k, seg in enumerate(items):
+            if isinstance(seg, str):   # an operator; `( ... )` is a subshell: its `cd` ends at `)`
+                if seg == "(":
+                    subshells.append((self.cwd, self.stack))
+                elif seg == ")" and subshells:
+                    self.cwd, self.stack = subshells.pop()
+                continue
+            while seg and seg[0] in HEADS:   # brace group (same shell) and reserved words at the head only
+                seg = seg[1:]
+            words = seg
+            while words and (words[0] in ("builtin", "command") or re.match(r"^[A-Za-z_][A-Za-z0-9_]*=", words[0])):
+                words = words[1:]
+            if words and words[0] in ("cd", "pushd", "popd"):
+                before, after = items[k - 1] if k else "", items[k + 1] if k + 1 < len(items) else ""
+                if before not in PIPES and after not in PIPES and after != "&":   # a pipe or `&` runs it apart
+                    self.chdir(words)
                 continue
             v = self.argv(seg, depth)
             if v and v[0] == "deny":

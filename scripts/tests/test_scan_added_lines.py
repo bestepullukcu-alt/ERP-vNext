@@ -132,6 +132,17 @@ EXISTING = (f'var clientSecret = "{SECRET_ASSIGN}";\n{PEM}\n{GH}\n/Users/{HOME_N
             f'"Db": "Server=db;Database=app;User Id=svc;Password={V};"\n')
 MOVED = f'var apiKey = "{SECRET_ASSIGN}";\n{AWS}\n'
 
+# ------------------------------------------------------------- unquoted secret assignments (secret-assignment-bare)
+# Added to the shared registries above so the generic family / message / sabotage / decision tests cover the new kind
+# too; its own forms are proven in BareSecretAssignmentTests below.
+BARE = "Xb" + fake(14)  # 16 chars, letters + digits: an unquoted synthetic password
+BARE_SYM = "Pq" + "7#" + fake(8) + "!" + "zW4"  # 16 chars, letters + digits + symbols
+POSITIVE.update({
+    "cases/bare.yml": (f"password: {BARE}", "secret-assignment-bare", "warning"),
+    "services/Svc/tests/bare.yml": (f"password: {BARE}", "secret-assignment-bare", "notice"),
+})
+SENTINELS.extend([BARE, BARE_SYM])
+
 
 def git(cwd: str, *args: str) -> str:
     env = dict(os.environ, GIT_CONFIG_NOSYSTEM="1", GIT_CONFIG_GLOBAL=os.devnull, GIT_AUTHOR_NAME="t",
@@ -948,6 +959,341 @@ class MovedFileNameTests(unittest.TestCase):
         with mock.patch.object(self, "new_files", new_files), mock.patch.object(self, "added", added):
             with self.assertRaises(AssertionError):
                 self.check()
+
+
+# ---------------------------------------------------------------------- unquoted secret assignments (run-time values)
+BARE_LETTERS_SYM = "Qw" + "!rt" + "@Yu" + "#iop" + "$Asdf"  # letters + symbols, no digit
+BARE_KIND = "secret-assignment-bare"
+BARE_FORMS = [  # (added line, the value whose length the hint shows) - each must give ONE bare warning
+    (f"password: {BARE}", BARE),                 # YAML key: value
+    (f"password = {BARE}", BARE),                # ini key = value
+    (f"DB_PASSWORD={BARE}", BARE),               # .env
+    (f"- parola: {BARE}", BARE),                 # Markdown list
+    (f"* **Şifre:** {BARE}", BARE),              # Markdown list, bold name
+    (f"1. **Parola**: {BARE}", BARE),            # numbered list, bold name before the colon
+    (f"ŞİFRE: {BARE}", BARE),
+    (f"sifre={BARE}", BARE),
+    (f"parola: `{BARE}`", BARE),                 # inline code
+    (f"api_key: {BARE_SYM}", BARE_SYM),
+    (f"API key: {BARE}", BARE),
+    (f"client secret = {BARE_SYM}", BARE_SYM),
+    (f"Private key: {BARE}", BARE),
+    (f"access_key = {BARE}", BARE),
+    (f"--password={BARE}", BARE),                # command line
+    (f"'password' => {BARE},", BARE),
+    (f"password := {BARE}", BARE),
+    (f"PASSWD={BARE}", BARE),
+    (f"pwd: {BARE}", BARE),
+    (f"token: {BARE}.", BARE),                   # end of a sentence
+    (f"Jwt__Secret={BARE}", BARE),
+    (f"x: 1, password: {BARE}", BARE),
+    (f"secret: {BARE_LETTERS_SYM}", BARE_LETTERS_SYM),
+    (f"passphrase: {BARE}", BARE),
+    (f"SSH_PASSPHRASE={BARE}", BARE),
+]
+BARE_PLACEHOLDERS = [
+    "password: changeme", "password: changeme12345", "password: example-pass-12", "token: <your-api-token>",
+    "password: ***", "password: ************", "password: xxxxxxxxxxxxxxxx", "password: ${DB_PASSWORD}",
+    "password: {{ db_password }}", "password: {{db_password_2}}", "API_KEY=%API_KEY_VALUE%", "PASSWORD=$DB_PASSWORD_1",
+    "token: your-token-here-1",
+]
+BARE_NEGATIVES = BARE_PLACEHOLDERS + [
+    # plain words and sentences
+    "parola politikası", "Parola politikası: en az 12 karakter", "token süresi 15 dakika", "Token süresi: 15 dakika",
+    "password: required", "password: string", "secret: true", "secret: false", "secret: null", "secret: none",
+    "token: CancellationToken", "password: hashedPasswordValue", "Şifre: KullanıcıParolası",
+    # code expressions
+    "password = GetPassword(user1);", "token = tokens[index1]", "var password = request.Password1;",
+    'secret = config["Jwt:Secret"]', "token = abc123def456ghi;", "token: List<string1>", "secret: {value1abcdefg}",
+    "if token==expectedToken123:", "token => token1.Trim()", "password: &default_pass_1", "password: *default_pass_1",
+    "password: !Ref MyToken123abc", "token = a1b2c3d4e5f6\\n",
+    # environment / configuration references
+    "token = process.env.API_TOKEN_1", 'password = Environment.GetEnvironmentVariable("DB_PASSWORD")',
+    'secret = builder.Configuration["Jwt:Secret"]', "PASSWORD=$env:DB_PASSWORD_1", "api_key: vault:secret/data/app1",
+    "TOKEN_HEADER=X_DITEN_TOKEN_2",
+    # paths and URLs without credentials
+    "secret_file: /run/secrets/db_password1", "token_path: ./secrets/token1.txt", "SECRETS_DIR=config/secrets/prod2",
+    "token_url: https://auth.example.org/oauth2/token1", "password_doc: docs/security/password-policy-v2",
+    # labelled fingerprints, digests, dates, versions
+    "token_hash: sha256:" + "ab12" * 8, "secret: SHA256:" + "Qw3e" * 5, f"token_sha: {HEX40}",
+    "token_expires: 2026-11-25T10:00:00Z", "token_version: v12.3.4567",
+]
+
+
+class BareSecretAssignmentTests(unittest.TestCase):
+    """secret-assignment-bare: an unquoted credential after a secret-like name. Every value is built at run time."""
+
+    PATH = "docs/notes/setup.md"
+
+    def kinds(self, path: str, line: str) -> list[tuple[str, str, str]]:
+        return [(f.kind, f.severity, f.hint) for f in scan.scan_line(path, 1, line)]
+
+    def check_forms(self) -> None:  # no subTest: a sabotage must see the AssertionError
+        for line, value in BARE_FORMS:
+            self.assertEqual([(BARE_KIND, "warning", f"uzunluk {len(value)}")], self.kinds(self.PATH, line),
+                             f"form #{BARE_FORMS.index((line, value))}")
+
+    def check_negatives(self, lines: list[str]) -> None:
+        for i, line in enumerate(lines):
+            self.assertEqual([], self.kinds(self.PATH, line), f"negative #{i}: {line[:24]}")
+
+    def test_bare_unquoted_forms_are_warnings(self) -> None:
+        self.check_forms()
+
+    def test_bare_words_code_references_paths_and_fingerprints_give_no_finding(self) -> None:
+        self.check_negatives(BARE_NEGATIVES)
+
+    def test_bare_placeholders_give_nothing(self) -> None:
+        self.check_negatives(BARE_PLACEHOLDERS)
+        for line in BARE_PLACEHOLDERS:
+            self.assertEqual([], self.kinds("services/Svc/appsettings.yml", line))
+
+    def check_test_location(self) -> None:
+        for path in ("services/Svc/tests/settings.yml", "web/src/login.test.js", "scripts/tests/test_cfg.py",
+                     "src/Svc.UnitTests/ConfigTests.cs"):
+            self.assertEqual([(BARE_KIND, "notice", f"uzunluk {len(BARE)}")], self.kinds(path, f"password: {BARE}"),
+                             path)
+
+    def test_bare_in_a_test_location_is_a_notice(self) -> None:
+        self.check_test_location()
+
+    def test_bare_follows_the_development_marker_rule_of_the_quoted_kind(self) -> None:
+        dev = "services/Svc/appsettings.Development.json"
+        marked, unmarked = f"password: {BARE} # local", f"password: {BARE}"
+        self.assertEqual([(BARE_KIND, "notice")], [k[:2] for k in self.kinds(dev, marked)])
+        self.assertEqual([(BARE_KIND, "warning")], [k[:2] for k in self.kinds(dev, unmarked)])
+        self.assertEqual([(BARE_KIND, "warning")], [k[:2] for k in self.kinds("services/Svc/appsettings.json", marked)])
+        quoted = f'password: "{BARE}" # local'  # the quoted kind under the same rule, for comparison
+        self.assertEqual([("secret-assignment", "notice")], [k[:2] for k in self.kinds(dev, quoted)])
+
+    def test_bare_kind_is_registered_like_the_quoted_one(self) -> None:
+        self.assertEqual("Gizli değer adına tırnaksız atama", scan.MESSAGES[BARE_KIND])
+        self.assertIn(BARE_KIND, scan.LITERAL_KINDS)
+        self.assertIn(BARE_KIND, scan.SECRET_KINDS)
+        self.assertNotIn(BARE_KIND, scan.PROVIDER_KINDS)
+        self.assertIn(BARE_KIND, scan.FAMILIES)
+
+    def test_bare_one_literal_finding_per_line(self) -> None:
+        both = f'password: {BARE} apiKey = "{SECRET_ASSIGN}"'
+        self.assertEqual(["secret-assignment"], [k[0] for k in self.kinds(self.PATH, both)])
+        conn = f"Server=db;Database=app;Password={V}; password: {BARE}"
+        self.assertEqual(["conn-password"], [k[0] for k in self.kinds(self.PATH, conn)])
+        provider = f"token: {GH}"
+        self.assertEqual(["github-token"], [k[0] for k in self.kinds(self.PATH, provider)])
+
+    def test_bare_adversarial_lines_stay_fast_without_the_line_cap(self) -> None:
+        import time
+        with mock.patch.object(scan, "MAX_LINE", 10 ** 9):
+            for unit in ["token_", "token=", "parola: ", "api key:", "`", "**Parola:** ", "password=x", "ş"]:
+                line = (unit * (20_000 // len(unit) + 1))[:20_000]
+                start = time.perf_counter()
+                scan.scan([("f.md", 1, line)], [])
+                self.assertLess(time.perf_counter() - start, 1.0, unit)
+
+    # --------------------------------------------------------------------------------- through git and the output
+    def make_repo(self) -> str:
+        root = tempfile.mkdtemp(prefix="scan-bare-")
+        self.addCleanup(shutil.rmtree, root, True)
+        git(root, "init", "-q", "-b", "main")
+        write(root, "README.md", "base\n")
+        git(root, "add", "README.md")
+        git(root, "commit", "-q", "-m", "base")
+        return root
+
+    def assert_no_value(self, *texts: str) -> None:
+        for text in texts:
+            for value in (BARE, BARE_SYM, BARE_LETTERS_SYM):
+                for chunk in {value, value[:8], value[-8:]}:
+                    self.assertNotIn(chunk, text)
+
+    def test_bare_value_never_reaches_the_output_and_the_summary_counts_it(self) -> None:
+        root = self.make_repo()
+        base = git(root, "rev-parse", "HEAD")
+        for i, (line, _) in enumerate(BARE_FORMS):
+            write(root, f"docs/forms/f{i:02d}.md", line + "\n")
+        write(root, "services/Svc/tests/bare.yml", f"password: {BARE}\n")
+        write(root, "docs/forms/neg.md", "\n".join(BARE_NEGATIVES) + "\n")
+        git(root, "add", "-A")
+        git(root, "commit", "-q", "-m", "head")
+        head = git(root, "rev-parse", "HEAD")
+        fd, summary = tempfile.mkstemp(suffix=".md", dir=root)
+        os.close(fd)
+        out = io.StringIO()
+        self.assertEqual(0, scan.main(["--base", base, "--head", head, "--repo", root, "--summary", summary], out=out,
+                                      env={}))
+        text = out.getvalue()
+        with open(summary, encoding="utf-8") as fh:
+            text_summary = fh.read()
+        self.assert_no_value(text, text_summary)
+        n = len(BARE_FORMS)
+        last = text.strip().splitlines()[-1]
+        self.assertTrue(last.startswith(f"added-lines-scan: {n} uyarı, 1 not "), last)
+        self.assertIn(f"Türler: {BARE_KIND}={n + 1}.", last)
+        self.assertIn(f"| docs/forms/f00.md | 1 | {BARE_KIND} | warning | uzunluk {len(BARE)} |", text_summary)
+        self.assertIn(f"| services/Svc/tests/bare.yml | 1 | {BARE_KIND} | notice | uzunluk {len(BARE)} |", text_summary)
+        self.assertNotIn("docs/forms/neg.md", text_summary)
+        self.assertIn("[secret-assignment-bare] Gizli değer adına tırnaksız atama (uzunluk 16)", text)
+
+    GATE = ('"$PY" "$SCAN" --repo . --base HEAD --head "$(git commit-tree "$(git write-tree)" -p HEAD -m tarama)" '
+            '--summary ""')
+
+    def run_gate(self, root: str) -> subprocess.CompletedProcess:
+        env = dict(os.environ, GIT_CONFIG_NOSYSTEM="1", GIT_CONFIG_GLOBAL=os.devnull, GIT_AUTHOR_NAME="t",
+                   GIT_AUTHOR_EMAIL="t@example.test", GIT_COMMITTER_NAME="t", GIT_COMMITTER_EMAIL="t@example.test",
+                   PY=sys.executable, SCAN=SCRIPT, PYTHONDONTWRITEBYTECODE="1")
+        env.pop("GITHUB_STEP_SUMMARY", None)
+        env.pop("EES_SCAN_NAMES", None)
+        return subprocess.run(["bash", "-c", self.GATE], cwd=root, env=env, stdout=subprocess.PIPE,
+                              stderr=subprocess.PIPE, text=True)
+
+    def test_bare_gate_form_on_a_staged_markdown_file_reports_one_warning(self) -> None:
+        root = self.make_repo()
+        head_before = git(root, "rev-parse", "HEAD")
+        write(root, "docs/plan.md", "# Kurulum\n\n- parola politikası: en az 12 karakter\n"
+                                    f"- password: {BARE}\n- token süresi 15 dakika\n")
+        git(root, "add", "docs/plan.md")
+        result = self.run_gate(root)
+        self.assertEqual(0, result.returncode, result.stderr)
+        last = result.stdout.strip().splitlines()[-1]
+        self.assertTrue(last.startswith("added-lines-scan: 1 uyarı, 0 not "), last)
+        self.assertIn(f"Türler: {BARE_KIND}=1.", last)
+        self.assertIn("file=docs/plan.md,line=4,", result.stdout)
+        self.assert_no_value(result.stdout, result.stderr)
+        self.assertEqual(head_before, git(root, "rev-parse", "HEAD"))  # the gate commits nothing
+
+    def test_bare_gate_form_lets_harmless_sentences_through(self) -> None:
+        root = self.make_repo()
+        write(root, "docs/policy.md", "\n".join(["# Parola politikası", "- parola politikası", "- password: required",
+                                                 "- token süresi 15 dakika", "- secret: false",
+                                                 "- Şifre: KullanıcıParolası", "- password: changeme12345",
+                                                 "- token_url: https://auth.example.org/oauth2/token1"]) + "\n")
+        git(root, "add", "docs/policy.md")
+        result = self.run_gate(root)
+        self.assertEqual(0, result.returncode, result.stderr)
+        self.assertTrue(result.stdout.strip().splitlines()[-1].startswith("added-lines-scan: 0 uyarı, 0 not "))
+
+    # -------------------------------------------------------------------------- short values (8-11 characters)
+    SHORT = ["Ab" + "3x" + "Q9" + "k!",                  # 8: capital, letters, digits, a symbol
+             "Kq" + "7m" + "Rt" + "2w" + "x",            # 9: capital, letters, digits
+             "Zx" + "9" + "#" + "Lm" + "4" + "pQr" + "s"]  # 11
+    SHORT_NEAR_MISSES = ["token_version: v1.2.3-rc1", "token_expires: 10:00:00Z", "token_at: 2026-11-25T10:00",
+                         "token_colour: #1a2b3c4d", "token_color: #A1B2C3", "secret_module: MOD-0220",
+                         "token: IDX10223:", "token_page: sayfa2", "token: version12", "secret: true", "secret: false",
+                         "secret: null", "token: d7802934f", "api_key: abc12345", "password: Required"]
+
+    def short_forms(self) -> list[tuple[str, str]]:
+        return [(form.format(v), v) for v in self.SHORT for form in ("password: {}", "DB_PASSWORD={}", "- parola: {}")]
+
+    def check_short_forms(self) -> None:  # no subTest: a sabotage must see the AssertionError
+        for line, value in self.short_forms():
+            self.assertEqual([(BARE_KIND, "warning", f"uzunluk {len(value)}")], self.kinds(self.PATH, line),
+                             f"short form of length {len(value)}")
+
+    def test_bare_short_realistic_passwords_are_warnings(self) -> None:
+        self.assertEqual([8, 9, 11], [len(v) for v in self.SHORT])
+        self.check_short_forms()
+
+    def test_bare_short_near_misses_give_no_finding(self) -> None:
+        self.check_negatives(self.SHORT_NEAR_MISSES)
+
+    def test_bare_short_value_in_a_test_location_is_a_notice(self) -> None:
+        for value in self.SHORT:
+            self.assertEqual([(BARE_KIND, "notice", f"uzunluk {len(value)}")],
+                             self.kinds("services/Svc/tests/settings.yml", f"password: {value}"))
+
+    def test_bare_short_value_never_reaches_the_gate_output(self) -> None:
+        root = self.make_repo()
+        write(root, "docs/short.md", "\n".join(f"- password: {v}" for v in self.SHORT) + "\n")
+        git(root, "add", "docs/short.md")
+        result = self.run_gate(root)
+        self.assertTrue(result.stdout.strip().splitlines()[-1].startswith("added-lines-scan: 3 uyarı, 0 not "))
+        for value in self.SHORT:
+            self.assertNotIn(value, result.stdout + result.stderr)
+
+    # ------------------------------------------------------------------------ false-alarm classes (whole-tree audit)
+    def assert_bare(self, line: str, length: int) -> None:
+        self.assertEqual([(BARE_KIND, "warning", f"uzunluk {length}")], self.kinds(self.PATH, line), line[:16])
+
+    def test_bare_powershell_variables_give_no_finding(self) -> None:
+        self.check_negatives(["$script:secret = " + BARE, "$password = " + BARE, "$env:API_TOKEN = " + BARE,
+                              "API_TOKEN=$script:" + "probeToken1", "token: $global:" + "probeToken1"])
+        self.assert_bare("password = " + BARE, len(BARE))  # the same value without the $ is still an assignment
+
+    def test_bare_code_span_with_an_expression_gives_no_finding(self) -> None:
+        self.check_negatives(["- token: `secret_ref=jwt_key2`", "Parola: `--password=" + "Kq7mRt2w`"])
+        self.assert_bare("parola: `" + BARE + "==`", len(BARE) + 2)  # base64 padding is not an expression
+
+    def test_bare_project_ids_give_no_finding(self) -> None:
+        self.check_negatives(["token: MOD-0188-FU02", "token: MOD-0220-FU01-tests", "secret_ref: MG-ORG-000042",
+                              "token = MOD-0290_tests_2", "secret: DCP-0002-AB1"])
+        self.assert_bare("token: xK-29-Lp-" + "7q", 11)
+
+    def test_bare_word_number_labels_are_weak_passwords_and_fire(self) -> None:
+        for value in ("Ad" + "min-" + "2024", "Sum" + "mer_" + "2024", "Test-" + "Pass-" + "01",
+                      "Kulla" + "nici-" + "123", "Test-" + "Kullanici-" + "01"):
+            self.assert_bare("Parola: " + value, len(value))
+
+    def test_bare_versions_durations_and_short_hex_give_no_finding(self) -> None:
+        self.check_negatives(["token: 2.14.0-beta.1", "token: PT15M-2h", "token: P1DT2H30M15S",
+                              "token: 3358e7bb" + "081b", "token: D7802934" + "FAB1C"])
+        self.assert_bare("token: " + "0123456789abcdef" + "01", 18)  # 16+ hex stays a finding
+
+    def test_bare_non_secret_compound_names_give_no_finding(self) -> None:
+        self.check_negatives([f"{name}{sep}{BARE}" for name, sep in [
+            ("token-lib", ": "), ("secrets_commit", ": "), ("token_ttl", ": "), ("tokenUrl", " = "),
+            ("PASSWORD_POLICY", "="), ("secret-names", ": "), ("accessTokenExpiry", ": "), ("api_key_header", ": "),
+            ("password_length", ": "), ("TokenEndpoint", ": "), ("token_version", ": ")]])
+
+    def test_bare_secret_names_still_fire(self) -> None:
+        for name in ("db_password", "api_token", "client_secret", "secret_key", "accessToken", "passphrase",
+                     "SECRET2", "password_hash"):
+            self.assert_bare(f"{name}: {BARE}", len(BARE))
+        self.assertEqual([], self.kinds(self.PATH, f"pass: {BARE}"))  # 'pass' alone is an everyday word
+
+    def test_bare_file_name_as_the_name_gives_no_finding(self) -> None:
+        self.check_negatives(["x\tsrc/Auth/ServiceTokenValidator.cs:25=ValidateAudience",
+                              "see token.ps1:12=Invoke" + "Probe1"])
+
+    def check_member_access(self) -> None:
+        self.check_negatives(["password: request.Password1", "token = response?.concurrency" + "Token2",
+                              "token: tokens2.json", "expected_token: data?.concurrencyToken"])
+
+    def test_bare_member_access_gives_no_finding(self) -> None:
+        self.check_member_access()
+
+    # ---------------------------------------------------------------------------------------------- sabotage
+    def test_sabotage_without_the_member_rule_member_access_fires(self) -> None:
+        with mock.patch.object(scan, "BARE_MEMBER", scan.re.compile(r"(?!)")):
+            with self.assertRaises(AssertionError):
+                self.check_member_access()
+
+    def test_sabotage_a_minimum_of_12_misses_the_short_passwords(self) -> None:
+        with mock.patch.object(scan, "BARE_MIN", 12):
+            with self.assertRaises(AssertionError):
+                self.check_short_forms()
+
+    def test_sabotage_without_the_short_range_condition_the_near_misses_fire(self) -> None:
+        with mock.patch.object(scan, "BARE_LONG", scan.BARE_MIN):
+            with self.assertRaises(AssertionError):
+                self.check_negatives(self.SHORT_NEAR_MISSES)
+
+    def test_sabotage_without_the_bare_family_the_forms_are_silent(self) -> None:
+        with mock.patch.dict(scan.FAMILIES, {BARE_KIND: []}):
+            with self.assertRaises(AssertionError):
+                self.check_forms()
+
+    def test_sabotage_a_loose_value_rule_fires_on_the_negatives(self) -> None:
+        loose = lambda raw: raw if len(raw) >= scan.BARE_MIN else None  # noqa: E731 - "any >= 12 characters"
+        with mock.patch.object(scan, "bare_value", loose):
+            with self.assertRaises(AssertionError):
+                self.check_negatives(BARE_NEGATIVES)
+            with self.assertRaises(AssertionError):
+                self.check_negatives(BARE_PLACEHOLDERS)
+
+    def test_sabotage_without_the_downgrade_bare_in_tests_is_a_warning(self) -> None:
+        with mock.patch.object(scan, "LITERAL_KINDS", ("conn-password", "url-credentials", "secret-assignment")):
+            with self.assertRaises(AssertionError):
+                self.check_test_location()
 
 
 if __name__ == "__main__":

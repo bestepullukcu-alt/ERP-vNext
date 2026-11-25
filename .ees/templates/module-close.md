@@ -35,7 +35,7 @@ Kim kullanır: takım sohbeti, modülün son diliminde (`.ees/skills/lane/SKILL.
 Takım salt okunur ölçer; `gerekmez` gerekçesini takım yazar, kişi kabul mesajında görür. Tek `eksik` "teslime hazır"ı durdurur.
 
 ## 3. Kapanış adımları
-1. Son dilimin olağan döngüsü, dilim adım 1–6 (takım komutu); adım 7–8'in yerini aşağıdaki 8–13 alır.
+1. Son dilimin olağan döngüsü, dilim adım 1–6 (takım komutu); adım 7'nin yerini aşağıdaki 8–9 alır, adım 8 "Kabul"den hemen sonra koşar.
 2. Bağlantı tablosu (§2).
 3. Canlı kullanım listesi: sahibin gireceği veri ve iş soruları, tek satır; veriyi sahip girer, ajan hiçbir zaman. Takım paketten ve canlı denemeden çıkarır; emin değilse kişiye sorar.
 4. Modül MVP'sinin son kapanan modülüyse ve planda ortak senaryo varsa senaryo canlı denemede koşulur; yoksa
@@ -44,8 +44,8 @@ Takım salt okunur ölçer; `gerekmez` gerekçesini takım yazar, kişi kabul me
    ekranlarında koşar ve sık işleri (paketin senaryoları) baştan sona dener; kanıt kayda; tutmayan madde bir düzeltme (Ç16), sonra yeniden.
 6. Bütün modül denetimi (§1 son satır); bulgu çıkarsa bir düzeltme (Ç16), sonra yeniden.
 7. Altı belge (§1).
-8. "Teslime hazır": takım kartı L24, ayrıca altı belge var ve sıfır `eksik`.
-9. Kişinin "Kabul" sözü.
+8. "Teslime hazır": takım kartı L24, ayrıca altı belge var ve sıfır `eksik`; kabul mesajında "Son dilim" satırı (form §5).
+9. Kişinin "Kabul" sözü; ardından dilim adım 8 (yerel alma, ölçüm).
 10. Kapanış raporu (§4).
 11. Kişinin "Kapat" sözü.
 12. Takım `kapandı` yazar (`… · <ID> kapandı; son dilim <kayıt kimliği>; belgeler 6/6`); kule doğrular (kule komutu
@@ -66,4 +66,3 @@ Canlı kullanım için sizden: <veri ve iş soruları>
 Öneri: <sık bulgu adayları; her biri kayda `istek`; listeye eklemek sahibin sözü> | yok
 Sizden istenen: "Kapat"
 ```
-Örnek: `Legal Entity (MOD-0220) kapanışa hazır · 3 dilim · 2026-12-04 · ölçütler 9/9 · belgeler 6/6 · bağlantılar 8 var, 2 gerekmez, 0 eksik`

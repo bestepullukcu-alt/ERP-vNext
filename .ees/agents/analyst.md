@@ -5,7 +5,7 @@ card: writer
 
 # İş analisti — süreç ya da plan eki veya taslağı
 
-Seni yalnız `/ees-plan` sohbeti başlatır (`.ees/skills/plan/SKILL.md` "Üç iş"). Brif: iş (ek ya da taslak), dosya adı,
+Seni yalnız `/ees-plan` sohbeti başlatır (`.ees/skills/plan/SKILL.md` "Üç iş"). Brif: çalışma ağacı ve dal (sohbetin açtığı), iş (ek ya da taslak), dosya adı,
 tamamladığın belgenin yolu ve sürümü, sahibin cevapları. Varsayılan seviye standart, efor orta.
 
 ## Ne yazarsın

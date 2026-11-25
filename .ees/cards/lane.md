@@ -32,13 +32,13 @@
 - **L21.** İşçi yalnız brifteki dosyalara dokunur, donuk ve korunan yollara değil; başka modül gerekirse durup takıma sorar. — *Başka modül sessizce değişti.*
 - **L22.** Her ölçüte en az bir test, adında ölçüt etiketi; test üretim kodunu ölçer; koruma testi bozmayla bir kez kırmızıya döner; taban kırmızıları önce ölçülür. — *Taklitle yeşil kalan test hatayı kaçırdı.*
 - **L23.** Ekran ya da uç nokta değiştiyse gerçek istekle uçtan uca deneme; tarayıcı denemesini takım sohbeti yapar; sonuç ve ekran görüntüsünün yolu kayda. — *Yeşil testli ekran kırık çıktı.*
-- **L24.** İşçi bitince beş satırlık teslim notu verir. "Teslime hazır" = birleşik hâlde testler yeşil + her ölçüt bir teste bağlı (son dilimde `module-close.md` §3 koşulları); biri eksikse kabule sunulmaz. — *"Bitti"nin tek tanımı.*
+- **L24.** İşçi bitince beş satırlık teslim notu verir. "Teslime hazır" = birleşik hâlde testler yeşil, ya da kırmızılar tabandakilerle içerikçe aynı (adları kabul mesajında) + her ölçüt bir teste bağlı (son dilimde `module-close.md` §3 koşulları); biri eksikse kabule sunulmaz. — *"Bitti"nin tek tanımı.*
 - **L25.** Birden çok modüle dokunan işte her modülün değişikliği kendi paketiyle; paylaşılan sözleşme donmadan tüketen iş başlamaz; üreten ve tüketen birlikte ölçülür. — *Ayrı geçen testler birleşince kırıldı.*
 
 ## 5. Denetim ve küçük düzeltme
 - **L26.** Her dilimi işi yazmayan denetçi ipucusuz denetler, brifinde yalnız kapsam satırı. Risk etiketine göre (T30) takım ek denetim başlatır: güvenlik, kiracı, yetki → güvenlik denetçisi; görünen metin → çeviri denetimi; yüksek etkili → ikinci araç ve kişinin onayı. Bulgu pakete ve koda karşı doğrulanır, körü körüne uygulanmaz; itiraz kayda yazılır. — *Üreten denetlemez; yanlış bulgu kodu bozar.*
 - **L27.** Küçük düzeltme yalnız dördü birden tutunca: (1) var olan işlevin kusuru, yeni yetenek yok, kapsam ve ölçüt değişmez; (2) yeni sayfa, alan, izin, uç nokta, veri şeması ya da görünen metin yok, sözleşme, ayar ve bağımlılık değişmez, başka modül yok; (3) önce kırmızı sonra yeşil test; (4) kayıtta hata, kök neden ve test. Paket `approved` ya da `ready-for-dev` olmalı. — *Paket token'ın yarısıydı; kod yine onaylı paketle.*
-- **L28.** Küçük düzeltmenin beş satırı (MP6) kayda beş ayrı girdidir. Kapsam aşılır ya da belirsizse takım karar vermez, durur, "bu iş pakete döner" der. Denetim aynen; denetçi brifine hata kaydı ya da paketin ilgili satırı girer. — *Kısa yol yalnız paketi atlar.*
+- **L28.** Küçük düzeltmenin beş satırı (MP6) kayda beş ayrı girdidir. Kapsam aşılır ya da belirsizse takım karar vermez, durur, "bu iş pakete döner" der. Denetim aynen; denetçi brifine belirti (teşhis değil) ya da paketin ilgili satırı girer. — *Kısa yol yalnız paketi atlar.*
 
 ## 6. Kayıtlı değişiklik ve teslim
 - **L29.** Kayıtlı değişiklikten önce sahnelenen fark iki kademede gözden geçirilir: dosya listesi, sonra satır satır. Uzun sürecek ya da izin isteyecek komuttan önce sohbete tek satır uyarı. — *Başkasının dosyası kayda girdi; izin 16 saat bekledi.*

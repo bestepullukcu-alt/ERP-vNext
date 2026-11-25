@@ -13,18 +13,20 @@ Durum sütununda iki kalıp sözü kullanılır: **A** = "yazıldı; ipucusuz de
 denemedi" (başlık 4–6 ve 7–8 paketleri) · **B** = "yazıldı; 25 Kasım'da ipucusuz denetlendi; ikinci aracın turu bekliyor; sahip
 denemedi" (başlık 9–12'nin ilk kısmı) · **C** = "sahibin 25 Kasım sözüyle yazıldı; aynı gece ipucusuz denetlendi (engel yok); ikinci
 aracın turu bekliyor; sahip denemedi" (dört sıkılaştırma, modül turu, GitHub biçimi).
+25 Kasım gecesi ikinci aracın birinci turu dört paketin hepsinde yapıldı: 13 engel ve 6 önemli bulgu çıktı; hepsi düzeltildi
+ya da karara bağlandı; biri ("teslime hazır"da taban kırmızısı okunuşu) sahibin sözünü bekliyor. Üç kalıptaki "ikinci aracın turu bekliyor" sözü bugün "dar ikinci tur bekliyor" demektir.
 Bayt sayıları bu yazıda `wc -c` ile ölçüldü; sınırın 100 bayt yakınındakiler "sınırda" diye işaretli.
 
 | Yol | Ne | Durum |
 |---|---|---|
 | `cards/core.md` | Herkesin okuduğu ortak kart (Ç1–Ç30) | taşındı (başlık 1); başlık 4–6'daki düzeltmeler (Ç3, Ç6, Ç21, Ç23, Ç27): A; Ç29'un başlık 12 düzeltmesi: B; Ç6'daki yerel alma açıklaması sahibin 25 Kasım sözüyle kaldı; Ç23–Ç24'teki iki küçük düzeltme (GitHub biçiminin yolu; Claude'da fren toplu eklemeyi ve sığ fetch'i artık reddediyor): C; kartın tamamının ipucusuz denetimi tek birleştirme isteğinden önce yapılacak; 9.970 / 10.000 bayt, sınırda |
 | `cards/ct.md` | Kule kartı (T1–T37) | yazıldı, 19 Kasım'da denendi, iki araçla incelendi; T5 (başlık 2) ve T30 (başlık 3) ikinci araçla incelendi; başlık 4 ve 8'deki gönderme düzeltmeleri: A; canlıya geçiş göndermeleri (başındaki not, T13) dosya yolunu gösteriyor: C; 9.991 / 10.000 bayt, sınırda |
-| `cards/lane.md` | Takım kartı (L1–L35) | başlık 4–8: A; başlık 12'de "Başka başlıkta" listesinden bir satır çıktı: B; başlık 9 satırı çıktı, başlık 13 satırı dosya yolunu gösteriyor: C; 9.904 / 10.000 bayt, sınırda |
-| `cards/writer.md` | Yazan ajanların ortak kartı (Y1–Y10) | Y1–Y9 (başlık 5): A; Y10 (başlık 9): B; 2.999 / 3.000 bayt, sınırda |
+| `cards/lane.md` | Takım kartı (L1–L35) | başlık 4–8: A; başlık 12'de "Başka başlıkta" listesinden bir satır çıktı: B; başlık 9 satırı çıktı, başlık 13 satırı dosya yolunu gösteriyor: C; 9.997 / 10.000 bayt, sınırda |
+| `cards/writer.md` | Yazan ajanların ortak kartı (Y1–Y10) | Y1–Y9 (başlık 5): A; Y10 (başlık 9): B; 2.998 / 3.000 bayt, sınırda |
 | `cards/checker.md` | Denetleyen ajanların ortak kartı (D1–D10) | A; 2.492 / 2.500 bayt, sınırda |
 | `skills/ct/SKILL.md` | Kule komutu: sohbet açılınca yapılanlar | yazıldı, 19 Kasım'da denendi, iki araçla incelendi; "Süreç ve plan" eki başlık 2'de (iki araçla incelendi; sahip denemedi); başlık 6'da kural eksiltmeden kısaldı (13.781 / 14.000 bayt): A |
-| `skills/plan/SKILL.md` | Planlama komutu: "AT · Süreç ve plan" sohbeti (`/ees-plan`) | başlık 2'de yazıldı; ajan provasında denendi, iki araçla incelendi (24 Kasım); başlık 6'daki küçük kısaltma: A; sır taraması ve GitHub biçimi satırı (başlık 9, 13): C; 9.354 / 9.500 bayt; sahip denemedi |
-| `skills/lane/SKILL.md` | Takım komutu (`/ees-lane`) | başlık 4–8: A; devir işareti ve geçici kopya temizliği (başlık 10), son dilim adımı (başlık 12): B; paket taramasının kayıttan önceye alınması (başlık 9): C; 11.869 / 12.000 bayt |
+| `skills/plan/SKILL.md` | Planlama komutu: "AT · Süreç ve plan" sohbeti (`/ees-plan`) | başlık 2'de yazıldı; ajan provasında denendi, iki araçla incelendi (24 Kasım); başlık 6'daki küçük kısaltma: A; sır taraması ve GitHub biçimi satırı (başlık 9, 13): C; 9.474 / 9.500 bayt; sahip denemedi |
+| `skills/lane/SKILL.md` | Takım komutu (`/ees-lane`) | başlık 4–8: A; devir işareti ve geçici kopya temizliği (başlık 10), son dilim adımı (başlık 12): B; paket taramasının kayıttan önceye alınması (başlık 9): C; 11.990 / 12.000 bayt |
 | `skills/module-research/SKILL.md` | Modül araştırma talimatı (yeni, var olan ve yarım modül) | taşındı; başlık 6'da yeniden yazıldı: A; 2.918 / 3.500 bayt |
 | `skills/live-check/SKILL.md` | Canlı deneme talimatı (`ees-live-check`) | başlık 6, 8: A; 2.334 / 3.000 bayt |
 | `agents/` | Sekiz ajanın gövdesi (1.641–2.751 / 3.000 bayt) | başlık 5 ve 8: A; belge ajanının başlık 12 eki: B |
@@ -33,7 +35,7 @@ Bayt sayıları bu yazıda `wc -c` ile ölçüldü; sınırın 100 bayt yakını
 | `standards/module-pack-findings.md` | Sık çıkan paket bulguları (bugün yalnız biçim, liste boş) | yazıldı; ipucusuz denetim ve kırma denemesinden geçti; ikinci araç: metinler uygun, araç koşullu (engel yok) (25 Kasım); sahip denemedi |
 | `standards/model-tiers.md` | Model seviyeleri çizelgesi | taşındı; ajanların varsayılanı (başlık 5) ve tek gönderme (başlık 8): A; geri kalanı gözden geçirilmedi |
 | `standards/ees-change.md` | EES metinleri nasıl değişir (EC1–EC11) | EC1–EC9 (başlık 7–8): A; EC10 (başlık 9), EC6 eki ve EC11 (başlık 12): B; 2.494 / 2.500 bayt, sınırda |
-| `standards/old-system-map.md` | Eski düzenden EES'e ad ad harita | B (başlık 11); 7.973 / 8.000 bayt |
+| `standards/old-system-map.md` | Eski düzenden EES'e ad ad harita | B (başlık 11); 7.988 / 8.000 bayt |
 | `standards/github-form.md` | GitHub biçimi: canlıya geçişte onay, kabul ve kayıt (G1–G17) | C (başlık 13); YÜRÜRLÜKTE DEĞİL; 5.165 / 6.000 bayt |
 | `templates/ct-summary.md` | Kulenin sahibe raporu | yazıldı, 19 Kasım'da denendi, iki araçla incelendi; MVP satırı ve süreç–plan kutuları başlık 2'de (iki araçla incelendi, 24 Kasım); "denemede yok" (başlık 8): A; "hiçbir kod tek başına yazılmaz" (başlık 10) ve bakım denetimi notu (başlık 12): B |
 | `templates/ct-record.md` | Kule kaydının türleri, biçimleri, örnekleri, komut blokları | başlık 6'da komuttan taşındı: A; 5.011 bayt (dağıtım listesinde sınırı yok) |
@@ -41,18 +43,18 @@ Bayt sayıları bu yazıda `wc -c` ile ölçüldü; sınırın 100 bayt yakını
 | `templates/module-pack.md` | Paket şablonu: künye, yedi sabit bölüm | yazıldı; ipucusuz denetim ve kırma denemesinden geçti; ikinci araç: metinler uygun, araç koşullu (engel yok) (25 Kasım); sahip denemedi |
 | `templates/process-draft.md` | Kendi yazdığımız süreç taslağının biçimi | yazıldı; ipucusuz denetim ve kırma denemesinden geçti; ikinci araç: metinler uygun, araç koşullu (engel yok) (25 Kasım); sahip denemedi |
 | `templates/pack-review-request.md` | Paketi karşı tarafa götüren isteğin kalıbı | yazıldı; ipucusuz denetim ve kırma denemesinden geçti; ikinci araç: metinler uygun, araç koşullu (engel yok) (25 Kasım); sahip denemedi |
-| `templates/lane-forms.md` | Takımın yedi formu | başlık 4–8: A; belge ajanının brif satırı (başlık 12): B; tarama cümlesi (başlık 9): C; 7.468 / 8.000 bayt |
+| `templates/lane-forms.md` | Takımın yedi formu | başlık 4–8: A; belge ajanının brif satırı (başlık 12): B; tarama cümlesi (başlık 9): C; 7.995 / 8.000 bayt |
 | `templates/lane-record.md` | Takım kaydının örnek girdileri (on iki takım girdisi, bir kanca girdisi) | A (başlık 8); devir ve kapanış örnekleri: B; bekleme kancası örneği: C; 2.092 / 2.500 bayt |
-| `templates/module-close.md` | Modül kapanışı: altı belge, bağlantı tablosu, adımlar, rapor | B (başlık 12); modül turu adımı: C; 3.992 / 4.000 bayt, sınırda |
+| `templates/module-close.md` | Modül kapanışı: altı belge, bağlantı tablosu, adımlar, rapor | B (başlık 12); modül turu adımı: C; 3.969 / 4.000 bayt, sınırda |
 | `adapters.json` | Dağıtım listesi ve boyut sınırları (kopyalama aracı okur) | 20 kayıt: eski düzen 7, yeni düzen 13 (kule, planlama ve takım komutu, araştırma, canlı deneme, sekiz ajan); 34 kopya (eski 13, yeni 21); `--check` → `OK 34 adapter(s)` |
 | `scripts/ees/sync_adapters.py` | Kopyaları üretir ve denetler (eski ve yeni düzen birlikte) | yürürlükte; bu yeniden kurulumda `scripts/ees/` altına taşındı ve güncellendi |
 | `scripts/ees/pack_fingerprint.py` | Paketin iki özet değerini ve uyum dökümünü hesaplar | yazıldı; ipucusuz denetim ve kırma denemesinden geçti; ikinci araç: metinler uygun, araç koşullu (engel yok) (25 Kasım); sahip denemedi |
 | `scripts/pack_contract_check.py` | Yeni biçimli pakete bakan uyarı aracı (hiçbir işi durdurmaz) | yazıldı; ipucusuz denetim ve kırma denemesinden geçti; ikinci araç: metinler uygun, araç koşullu (engel yok) (25 Kasım); sahip denemedi |
 | `scripts/ees/ees_run_record.py` | Tek ölçüm aracı: süre, token, dokunuş, uyarılar | eski düzenden; başlık 8'de `scripts/` kökünden taşındı (iki satır değişti): A; 77 test yeşil (bu yazıda koşuldu) |
-| `scripts/known_failures.py` | Taban kırmızılarını yeni hatadan ayırır | eski düzenden, yerinde; takım komutu başlık 8'de bağladı; bu dalda bir sonuç dosyasıyla denenmedi |
-| `scripts/hooks/command_brake.py` | Komut freni (Claude Code kancası) | eski düzenden, yürürlükte (`.claude/settings.json`); başlık 9'da üç yeni ret (toplu ekleme, ana dalda kayıtlı değişiklik, sığ fetch): C; 23 test yeşil (bu yazıda koşuldu) |
-| `scripts/scan_added_lines.py` | Eklenen satırlarda sır biçimi taraması (yalnız uyarır) | eski düzenden, yerinde, değişmedi; planlama ve takım komutu başlık 9'da bağladı: C |
-| `scripts/ees/wait_hook.py` | Bekleme kancası: araç izin penceresinde bekleyince takım kaydına "bekliyor" yazar | C (başlık 9); 10 test yeşil (bu yazıda koşuldu); gerçek bir oturumda denenmedi |
+| `scripts/known_failures.py` | Ortak hata defterine göre bilinen kırmızıları ayırır (CI ve eski akış) | eski düzenden, yerinde, değişmedi; takım komutu başlık 8'de bağlamıştı, ikinci aracın bulgusuyla ÇIKARILDI: araç dilimin tabanını değil ortak defteri ölçer ve defter bugün kendi doğrulamasından geçmiyor (ana dalda da; beş satır) |
+| `scripts/hooks/command_brake.py` | Komut freni (Claude Code kancası) | eski düzenden, yürürlükte (`.claude/settings.json`); başlık 9'da üç yeni ret (toplu ekleme, ana dalda kayıtlı değişiklik, sığ fetch) ve ikinci aracın bulgusuyla dizin izlemesinin, yorum satırı ve tırnak okumasının düzeltilmesi: C; 42 test yeşil (bu yazıda koşuldu) |
+| `scripts/scan_added_lines.py` | Eklenen satırlarda sır biçimi taraması (yalnız uyarır) | eski düzenden; planlama ve takım komutu başlık 9'da bağladı; ikinci aracın bulgusuyla tırnaksız gizli değer ataması eklendi (yeni tür `secret-assignment-bare`): C; 99 test yeşil (bu yazıda koşuldu) |
+| `scripts/ees/wait_hook.py` | Bekleme kancası: araç izin penceresinde bekleyince takım kaydına "bekliyor" yazar | C (başlık 9); ikinci aracın bulgusuyla kontrol ve yazma tek dosya tanıtıcısına ve kilide alındı; 18 test yeşil (bu yazıda koşuldu); gerçek bir oturumda denenmedi |
 | `.claude/settings.json` | Proje izin ve kanca ayarı (Claude Code) | başlık 9'da dört okuma reddi ve bekleme kancasının kaydı eklendi: C |
 
 Başlık 1'de taşınan üç dosyadan araştırma talimatı yeniden yazıldı; ortak kart parça parça düzeldi, tamamı tek birleştirme
@@ -232,7 +234,7 @@ python3 -m unittest discover -s scripts/tests -p 'test_sync_adapters_*.py'
 - Adında `*`, `?`, `[` ya da `\` olan dosya teslim listesine girmez (araç sınırı).
 - Kule kaydı kaybolursa (dosyalar duruyor, `ct.md` yok) kurtarma yolu henüz yok.
 - Kule komutu 6. başlıkta kural eksiltmeden 17,6 KB'tan 13,8 KB'a kısaldı (sınır 14.000 bayt); planlama komutu
-  9.354 / 9.500 bayttır.
+  9.474 / 9.500 bayttır.
 
 ## Modül paketi (başlık 3)
 
@@ -349,10 +351,10 @@ işi kendisi teslim almaz.
 
 **Bir şeyi düzeltirken**
 
-- Bir kural → `.ees/cards/lane.md` (düzenin sahibinin onayıyla). Kart sınırdadır (9.904 / 10.000 bayt): yeni ayrıntı komuta
+- Bir kural → `.ees/cards/lane.md` (düzenin sahibinin onayıyla). Kart sınırdadır (9.997 / 10.000 bayt): yeni ayrıntı komuta
   ya da forma gider.
-- Bir adım ya da komut satırı → `.ees/skills/lane/SKILL.md` (11.869 / 12.000). Bir kayıt örneği → `.ees/templates/lane-record.md`.
-- Bir formun alanı → `.ees/templates/lane-forms.md` (7.468 / 8.000). Ajan gövdeleri form numarasına gönderir (§1 brif, §2
+- Bir adım ya da komut satırı → `.ees/skills/lane/SKILL.md` (11.990 / 12.000). Bir kayıt örneği → `.ees/templates/lane-record.md`.
+- Bir formun alanı → `.ees/templates/lane-forms.md` (7.995 / 8.000). Ajan gövdeleri form numarasına gönderir (§1 brif, §2
   kapsam satırı, §3 teslim notu): numara değişirse `.ees/agents/` ve iki rol kartı da değişir.
 - Ortak kart Ç… → `.ees/cards/core.md` (sınırda: 9.970 / 10.000 bayt); kart sekiz ajanın on altı kopyasına da girer, kopya
   sınırı 16.000 bayttır.
@@ -384,7 +386,9 @@ Sonra kopya üretilir ve denetlenir (komutlar "Kule" bölümünde).
 
 - Yalnız deneme biçimi: GitHub'a hiçbir şey gitmez. GitHub biçimi ve riskli pakette ikinci yetkilinin sözünün yeri sahibin
   kararını bekliyor; o zamana dek ilk deneme riskli olmayan paketle yapılır.
-- Denemede onay ve kabul yalnız sohbetteki kişi sahipse geçer; değilse takım `onay bekliyor` yazar, cevap kuleden gelir.
+- Denemede onay ve kabul yalnız sohbetteki kişi sahipse geçer; değilse takım `onay bekliyor` yazar ve söz yalnız sahip o
+  sohbete gelip "sahibim" diyerek verirse geçer. Kule onay ve kabul taşımaz (T10, T11); raporunda yalnız bekleyen onayı ve
+  nerede verileceğini gösterir. (İkinci aracın bulgusuyla düzeldi: eski cümle "cevap kuleden gelir" diyordu.)
 - Son dilim `.ees/templates/module-close.md`'ye göre yürür ("Modül kapanışı" bölümü).
 - Bilgisayar yükü eşikleri (Mac 12, Windows %80) sahibin 29 Ekim kuralıdır; yeniden ölçülmedi.
 - Ölçüm (süre, token) yalnız Claude Code'da araçla alınır; başka araçta "bildirilmedi".
@@ -413,17 +417,17 @@ işi, ortak şantiye kuralları ve kendi iş tarifi vardır; kontrol ekibi alet 
 | Yol | Ne işe yarar | Sınır (bugün) |
 |---|---|---|
 | `.ees/agents/<ad>.md` | Ajanın gövdesi: kim başlatır, ne okur, nasıl çalışır | 45 satır, 3.000 bayt (1.641–2.751) |
-| `.ees/cards/writer.md` | Yazan ajanların ortak kuralları (Y1–Y10) | 60 satır, 3.000 bayt (2.999, sınırda) |
+| `.ees/cards/writer.md` | Yazan ajanların ortak kuralları (Y1–Y10) | 60 satır, 3.000 bayt (2.998, sınırda) |
 | `.ees/cards/checker.md` | Denetleyen ajanların ortak kuralları (D1–D10) | 50 satır, 2.500 bayt (2.492, sınırda) |
 | `.ees/standards/model-tiers.md` | Seviye çizelgesi ve ajanların varsayılan seviyesi | — |
 | `.ees/adapters.json` | Her ajanın açıklaması, araçları, kopyalarının yolu ve sınırı | — |
-| `.claude/agents/ees-*.md`, `.codex/agents/ees-*.toml` | Üretilmiş on altı kopya; elle düzenlenmez | 16.000 bayt (15.096–15.985) |
+| `.claude/agents/ees-*.md`, `.codex/agents/ees-*.toml` | Üretilmiş on altı kopya; elle düzenlenmez | 16.000 bayt (15.095–15.984) |
 
 **Bir şeyi düzeltirken**
 
 - Bir ajanın işi → kendi gövdesi. Bütün yazanları ya da bütün denetleyenleri bağlayan kural → rol kartı (ikisi de sınırda).
   Herkesi bağlayan kural → ortak kart: sekiz ajanın on altı kopyası birden büyür; en büyük kopya `.codex/agents/ees-worker.toml`
-  bugün 15.985 / 16.000 bayttır, sınırda. Her kopyanın yaklaşık 10 KB'ı ortak karttır; yeni kural bir kesinti ister.
+  bugün 15.984 / 16.000 bayttır, sınırda. Her kopyanın yaklaşık 10 KB'ı ortak karttır; yeni kural bir kesinti ister.
 - Açıklama (hangi sohbet başlatır) ve araç listesi → `.ees/adapters.json`. Denetleyenlerde düzenleme araçları kapalıdır.
 - Varsayılan seviye → gövdenin `tier:` satırı ve `model-tiers.md`; denetçi ve çeviri ajanında model ve efor dağıtım
   listesindeki hedefte yazılıdır (`sonnet` · `high`, `sonnet` · `low`).
@@ -460,8 +464,8 @@ Benzetme: yönetmelik (kart), iş talimatı (komut), boş form (şablon).
 | Komut | Ne zaman | Kim çağırır | Kaynak | Sınır | Bugün |
 |---|---|---|---|---|---|
 | `/ees-ct` | Kule sohbeti | kişi | `.ees/skills/ct/SKILL.md` | 14.000 | 13.781 |
-| `/ees-plan` | "AT · Süreç ve plan" sohbeti | kişi | `.ees/skills/plan/SKILL.md` | 9.500 | 9.354 |
-| `/ees-lane <modül> <iş türü>` | Takım sohbeti | kişi | `.ees/skills/lane/SKILL.md` | 12.000 | 11.869 |
+| `/ees-plan` | "AT · Süreç ve plan" sohbeti | kişi | `.ees/skills/plan/SKILL.md` | 9.500 | 9.474 |
+| `/ees-lane <modül> <iş türü>` | Takım sohbeti | kişi | `.ees/skills/lane/SKILL.md` | 12.000 | 11.990 |
 | `/ees-module-research` | Yeni, var olan ya da yarım modülde salt okunur araştırma | kişi; kulenin ya da takımın yardımcısı dosyayı yolundan okur | `.ees/skills/module-research/SKILL.md` | 3.500 | 2.918 |
 | `ees-live-check` | Ekran ya da uç nokta değişince canlı deneme | takım dosyayı yolundan okur | `.ees/skills/live-check/SKILL.md` | 3.000 | 2.334 |
 
@@ -530,9 +534,10 @@ ipucusuz alt ajan, ikinci araç ve tur bütçesi, taşıma tablosu, bozma kanıt
 3. Paket aşaması aynı satırı "paket" adıyla kullanır (başlangıç: açılış `durum` girdisinin saati); kendi dokunuş hedefi yoktur.
 4. Aracın uyarıları (uzun bekleme, dokunuş, token, uzun sohbet, tekrar, birleştirme isteği; U1–U6) bilgidir: rapora girer,
    takım onlarda durmaz. Toplam token uyarısının eşiği ilk üç dilimin ölçümüyle yeniden konur.
-5. Taban kırmızıları: dilimden önce de kırmızı olan test adla değil içerikle ayrılır: `python3 scripts/known_failures.py check
-   <trx>`; çıkış 0 = yeni hata yok, 1 = yeni hata, 2 ve 3 = doğrulanmadı; 0 dışında takım durur. "Teslime hazır" = birleşik
-   testler yeşil ya da yeni hata 0 ve o kırmızılar kabul mesajında adıyla.
+5. Taban kırmızıları: takım dilim başında testleri tabanda koşar, kırmızıların adını ve hata metnini saklar (L22). Dilim
+   sonunda karşılaştırma bu ölçüme göre, adla değil içerikle yapılır: yeni ad ya da değişen hata metni yeni hatadır; taban
+   sonucu yoksa dilim sunulmaz. "Teslime hazır"ın tanımı takım kartı L24'tedir: birleşik testler yeşil, ya da kırmızılar
+   tabandakilerle içerikçe aynı ve adları kabul mesajında. (Bu okunuş sahibin sözünü bekliyor; "Açık kararlar".)
 
 **Bir şeyi düzeltirken**
 
@@ -547,7 +552,6 @@ ipucusuz alt ajan, ikinci araç ve tur bütçesi, taşıma tablosu, bozma kanıt
 ```bash
 PYTHONDONTWRITEBYTECODE=1 python3 scripts/tests/test_ees_run_record.py   # 77 test (bu yazıda yeşil)
 python3 scripts/ees/ees_run_record.py --transcript <oturum.jsonl> --since 2026-11-26T09:05+03:00
-python3 scripts/known_failures.py check <sonuç.trx>
 ```
 
 Bakmaya değer: koruma testinin bozma denemesinde yeşil kalması (denetçi "koruma yok mu" yazmalı); yalnız sunucu tarafı ölçülmüş
@@ -590,12 +594,12 @@ işe yarar ama kapı kilitli değildir ve hangisinin hangisi olduğunu herkes bi
 | Ne | Nasıl | Sınırı |
 |---|---|---|
 | Komut freni (`scripts/hooks/command_brake.py`) | `.claude/settings.json` kancası; Bash, Monitor, PowerShell, Terminal paneli ve otomatik birleştirme aracı | yalnız Claude Code; okunamayan komut geçer; kişi kancayı yerelde kapatabilir |
-| — reddeder | birleştirme isteğini birleştirmek ya da onaylamak (`gh api` ve GraphQL dahil), ana dala gönderme, zorla gönderme, uzak dal silme, etiket ve bütün dalları gönderme, sürüm, depo ayarı, depo sırları ve dal koruması, adla süreç öldürme; 25 Kasım'dan beri ayrıca toplu ekleme (`git add -A`, `--all`, `.`), ana daldayken `git commit`, sığ fetch ve pull (`--depth`, `--shallow-since`, `--shallow-exclude`) | 23 test yeşil (bu yazıda koşuldu). Kapsam dışı (bilerek): `git add :/`, `git add *`, `git commit -a`, `git clone --depth`. Bilinen sınır: `--git-dir`, `GIT_DIR=`, `~` ya da değişkenle verilen depoda dal okunamaz, komut geçer; heredoc gövdesindeki satır komut sayılır (ör. belgeye yazılan `git add .` satırı reddedilir) |
+| — reddeder | birleştirme isteğini birleştirmek ya da onaylamak (`gh api` ve GraphQL dahil), ana dala gönderme, zorla gönderme, uzak dal silme, etiket ve bütün dalları gönderme, sürüm, depo ayarı, depo sırları ve dal koruması, adla süreç öldürme; 25 Kasım'dan beri ayrıca toplu ekleme (`git add -A`, `--all`, `.`), ana daldayken `git commit`, sığ fetch ve pull (`--depth`, `--shallow-since`, `--shallow-exclude`) | 42 test yeşil (bu yazıda koşuldu). Dizin izlemesi: `cd`, `pushd`, `popd` aynı kabukta sonraki komutu taşır; alt kabuk `( … )` ve `sh -c` içindeki `cd` dışarı taşmaz; `~` ve `$HOME` açılır; `git -C` ve `env -C` aynı yoldan çözülür; `if`, `then`, `do`, `!` gibi sözcüklerden sonraki komut da denetlenir. Okuma: `#` yorumu yalnız kendi satırının sonuna dek atılır (eskiden komutun geri kalanını gizliyordu); tırnak içindeki `;`, `(`, `)`, `|` işleç sayılmaz. Kapsam dışı (bilerek): `git add :/`, `git add *`, `git commit -a`, `git clone --depth`. Bilinen sınır: `--git-dir`, `GIT_DIR=` ya da başka bir değişkenle verilen depoda dal okunamaz, komut geçer; heredoc gövdesindeki satır komut sayılır (ör. belgeye yazılan `git add .` satırı reddedilir) |
 | — sorar (ör.) | `git reset --hard`, `git clean`, `git branch -D`, zorlamalı geçiş, saklananları silme, takma ad tanımlama, borudan kabuğa verilen komut, hedefi belirsiz gönderme | kişi her seferinde karar verir |
 | Denetçilerin düzenleme araçları | Claude kopyalarında `disallowedTools: Edit, Write, NotebookEdit` | Codex kopyalarında bu alan yok |
 | Okuma reddi | `.claude/settings.json` `permissions.deny`: `.env`, `appsettings.Development.local.json`, `~/.ssh/**`, `~/.microsoft/usersecrets/**` | yalnız Claude Code; belgesine göre dosya araçlarını (okuma, düzenleme, yazma) ve tanıdığı kabuk komutlarını (ör. `cat`) durdurur, bir betiğin içinden okumayı durdurmaz; bu yazıda gerçek bir oturumda denenmedi |
-| Bekleme kancası (`scripts/ees/wait_hook.py`) | `Notification` kancası (`permission_prompt`): oturum bir takım dalındaysa (`lane/mod-…`) takım kaydına `kanca: · bekliyor · <saat> · izin penceresi` ekler | yalnız Claude Code; pencere yaklaşık 6 saniye bekleyince çalışır; alt ajanın penceresinde çalışıp çalışmadığı belgede yok; beklemenin bittiği yazılmaz (takımın sonraki girdisi gösterir); kayıt dosyası yoksa ya da bir bağlantıysa (symlink) hiçbir şey yazmaz, kurmaz; Python 3.7+ yoksa sessizce çıkar; gerçek bir oturumda denenmedi |
-| Sır taraması (`scripts/scan_added_lines.py`) | planlama sohbeti ve takım (pakette) kayıtlı değişiklikten önce koşar; sözcük değil değer biçimi arar (anahtar, parola, ev klasörü yolu, e-posta) | araç kendisi durdurmaz (hep 0 ile çıkar); durduran, metinlerdeki "uyarı sıfır değilse girmez" kuralıdır (MP31 madde 7); kişi adını `grep` satırı arar |
+| Bekleme kancası (`scripts/ees/wait_hook.py`) | `Notification` kancası (`permission_prompt`): oturum bir takım dalındaysa (`lane/mod-…`) takım kaydına `kanca: · bekliyor · <saat> · izin penceresi` ekler | yalnız Claude Code; pencere yaklaşık 6 saniye bekleyince çalışır; alt ajanın penceresinde çalışıp çalışmadığı belgede yok; beklemenin bittiği yazılmaz (takımın sonraki girdisi gösterir); kayıt dosyası yoksa ya da bir bağlantıysa (symlink) hiçbir şey yazmaz, kurmaz; kontrol ve yazma tek dosya tanıtıcısıyla, kilit altında yapılır (eşzamanlı çağrılar tek satır yazar; kilidi en çok yaklaşık 2 saniye dener, alamazsa yazmadan çıkar; Windows'ta kilit yok); Python 3.7+ yoksa sessizce çıkar; gerçek bir oturumda denenmedi |
+| Sır taraması (`scripts/scan_added_lines.py`) | planlama sohbeti ve takım (pakette) kayıtlı değişiklikten önce koşar; sözcük değil değer biçimi arar (anahtar, tırnaklı ve tırnaksız parola ataması, ev klasörü yolu, e-posta) | araç kendisi durdurmaz (hep 0 ile çıkar); durduran, metinlerdeki "uyarı ya da not sıfır değilse girmez" kuralıdır (MP31 madde 7); yalnız harften oluşan ya da 8 karakterden kısa tırnaksız parola yakalanmaz; kişi adını `grep` satırı arar |
 
 **Yalnız kartta cümle olan** (araç zorlamaz): denetçinin kabukla dosya yazmaması (D1); ajanın ev klasöründeki gizli ayar yerlerini
 (`~/.microsoft/usersecrets`, `~/.aspnet`, `~/.ssh`) kendi komutuyla okumaması, yazmaması ve çalışma ağacı ile geçici klasör dışında
@@ -606,16 +610,19 @@ dosya silmemesi (yazan kartı
 
 - Denetçinin bozma kopyaları dilim kabulünde listelenir; yalnız raporda yazan ve geçici klasör altındaki yollar, kişinin tek
   "evet"iyle silinir (takım komutu dilim adım 8).
-- Devir işareti: devri alan sohbetin açılış girdisi "devir alındı" ile başlar; bunu dilim başında gören eski sohbet yazmayı
-  bırakır ve söyler (takım komutu açılış adım 3, dilim adım 1). Ayrı devir notu yok; durum kayıtlardadır.
+- Devir işareti: devri alan sohbet "başla"dan sonra kişiye "önceki sohbet durdu mu?" diye sorar, "evet"ten sonra "devir
+  alındı" yazar. Eski sohbet her kayıt girdisinden önce bakar: işareti görürse yazmayı bırakır ve söyler. Yeni sohbet de
+  kendi işaretinden sonra başka sohbetin girdisini görürse durur, kişiye sorar (takım komutu açılış adım 7, "Kayıt
+  girdileri"). İki sohbet metin dosyasını kilitleyemez; koruma kişinin teyidi ve iki yönlü fark etmedir. Ayrı devir notu
+  yok; durum kayıtlardadır.
 - Raporda hiçbir kod tek başına yazılmaz: modül, iş ya da karar koduyla birlikte ne olduğu söylenir (`ct-summary.md` "Dil ve ad").
 
 **Dört sıkılaştırma (sahibin 25 Kasım sözüyle kuruldu).** Hepsi sıkılaştırmadır; hiçbiri bir izni genişletmez:
 
 1. Sır taraması sözcük yerine değer biçimine bakar. Planlama komutunun "Sınıf ve ad" bölümündeki ikinci komut artık
    `scripts/scan_added_lines.py`'dir: dosyalar açık yolla sahnelenir, araç dalı değiştirmeyen geçici bir kayıt kimliğiyle
-   koşar, sayılan son satırdaki "uyarı"dır. Takım pakette aynı iki komutu kayıttan önce koşar; sıfır değilse kaydetmez, yazar
-   düzeltir. Bu yazıda geçici bir depoda ölçüldü: "parola" ve "token" sözcükleri 0 uyarı; Stripe biçimli bir anahtar ve bir ev
+   koşar, sayılan son satırdaki "uyarı" ve "not"tur; satır "kısaltıldı" diyorsa tarama eksik sayılır. Takım pakette aynı iki
+   komutu kayıttan önce koşar; sıfır değilse kaydetmez, yazar düzeltir. Bu yazıda geçici bir depoda ölçüldü: "parola" ve "token" sözcükleri 0 uyarı; Stripe biçimli bir anahtar ve bir ev
    klasörü yolu 2 uyarı; dalın ucu değişmedi.
 2. Komut freni üç şeyi daha reddeder: toplu ekleme, ana daldayken kayıtlı değişiklik, sığ fetch ve pull.
 3. Okuma reddi: proje izin dosyasında dört yol (yukarıdaki tablo). Aynı kural bu dosyaların araçla düzenlenmesini ve
@@ -628,12 +635,13 @@ masaüstü uygulamasından açılan çalışma ağacı oturumu ayarı ve kancala
 araçla zorlanan üçü, bu dal ana dala girince herkes için etkili olur (bu yazıda ölçülmedi). Kullanıcı düzeyindeki ayarda
 duran eski fren kopyasına ve eski izin satırlarına dokunulmadı; onlar kişinindir.
 
-**Bir şeyi düzeltirken.** Yazan kartı (Y…) → `.ees/cards/writer.md` (sınırda: 2.999 / 3.000; Y10 kısaltılarak sığdı; derleme ve test araçlarının kendi yazdığı yerler kuralın dışındadır).
+**Bir şeyi düzeltirken.** Yazan kartı (Y…) → `.ees/cards/writer.md` (sınırda: 2.998 / 3.000; Y10 kısaltılarak sığdı; derleme ve test araçlarının kendi yazdığı yerler kuralın dışındadır).
 Fren → `scripts/hooks/command_brake.py` ve `scripts/tests/test_command_brake.py` birlikte, bozma kanıtıyla (EC6); fren ve izin
 dosyası değişikliği sahibin sözüyle.
 
-**Nasıl denenir.** `PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s scripts/tests -p 'test_command_brake.py'` (23 test)
-ve aynı komut `-p 'test_wait_hook.py'` ile (10 test; ikisi izin dosyasındaki kanca kaydına ve dört okuma reddine bakar).
+**Nasıl denenir.** `PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s scripts/tests -p 'test_command_brake.py'` (42 test),
+aynı komut `-p 'test_wait_hook.py'` ile (18 test; ikisi izin dosyasındaki kanca kaydına ve dört okuma reddine bakar) ve
+`-p 'test_scan_added_lines.py'` ile (99 test).
 Bakmaya değer: bir ajandan `gh pr merge` istemek (fren reddeder); `git reset --hard` (fren sorar); `git add -A` (fren
 reddeder); bir takım dalında izin penceresini bekletmek (takım kaydına `kanca: · bekliyor` satırı düşmeli).
 
@@ -645,7 +653,17 @@ ve "üst üste iki kez yazma" koruması çıkarılınca ilgili test kırmızı o
 silinince ayar testi kırmızı oldu. İkinci kısım aynı gece ipucusuz denetlendi (engel yok; bir önemli, on bir küçük bulgu):
 denetçi freni 152 komut dizisiyle, kancayı 17 durumla denedi. Buna göre kanca bağlantı (symlink) olan kaydı atlar; fren
 `--dept=1`, `--al` gibi seçenek kısaltmalarını ve `././` gibi yol yazımlarını da reddeder; iki eksik test eklendi. Bu
-düzeltmelerin altısı da bozmayla sınandı (her biri kapatılınca kendi testi kırmızı). İkinci aracın turu bekliyor.
+düzeltmelerin altısı da bozmayla sınandı (her biri kapatılınca kendi testi kırmızı).
+İkinci aracın birinci turu (25 Kasım gece) altı engel gösterdi: frende dizin kapsamı (`cd --`, alt kabuk, `sh -c`), tırnaksız
+yazılmış parolanın 0 uyarı vermesi, yalnız "uyarı"nın sayılması, kancada iki yarış (çift satır; silinen kaydın yeniden kurulması),
+devir işaretinde sıra. Altısı da düzeltildi: fren ve kanca düzeltmeleri bozmayla sınandı; tarayıcının yeni türü bugünkü ağacın
+bütün metin dosyalarında (23.422 dosya, 3,47 milyon satır; yazar ajanın ölçümü) 0 bulgu veriyor; ilk sürümü 19 yanlış alarm
+vermişti, dar kurallarla kapatıldı (kod ifadesi, PowerShell değişkeni, sürüm, süre, kısa onaltılık, projenin kimlik biçimleri,
+adı gizli olmayan bileşikler); bu yazıda geçici bir depoda ölçüldü: tırnaksız 16 ve 9 karakterlik parola 1 uyarı, test klasöründe
+1 not, 4096 karakterden sonraki değer "1 satır kısaltıldı", yalnız sözcük 0 uyarı 0 not; `Admin-2024` biçimli zayıf parola 1 uyarı,
+proje kimliği ve sürüm 0. Düzeltmeleri ölçen ipucusuz denetçi ayrıca frende eskiden beri duran bir açığı gösterdi: çok satırlı
+komutta tek `#` yorum satırı sonraki bütün satırları frenden gizliyordu (birleştirme ve gönderme dahil bütün kurallar için);
+kapatıldı ve bozmayla sınandı. Dar ikinci tur bekliyor.
 
 **Bilinen sınırlar.** Ertelenenler: korunan yolların kancaya girmesi (bir dilim farkı bu yollardan birini taşırsa); ajan başına
 izin listesi ve yalıtılmış çalışma; çalışma ağacı dışında silmenin frende reddi (Y10'dan sonra bir ajan ağaç dışında silerse);
@@ -658,7 +676,7 @@ son satır kalır. Kule sohbetinin kendi izin beklemesi yazılmaz (kule bir tak�
 
 **Ne işe yarar.** Bir modülün son dilimi olağan döngüden sonra kapanış adımlarıyla biter: belgeler yazılır, platformla bağları
 tek tek ölçülür, sahibe tek kapanış raporu gider, modül kişinin "Kapat" sözüyle kapanır. Tek dosyası
-`.ees/templates/module-close.md`'dir (3.992 / 4.000 bayt, sınırda); takım komutu dilim adım 9 onu gösterir. Benzetme: evin iskân
+`.ees/templates/module-close.md`'dir (3.969 / 4.000 bayt, sınırda); takım komutu dilim adım 9 onu gösterir. Benzetme: evin iskân
 alması; tapu, proje, tesisat belgeleri dosyaya girer, elektrikten suya her bağlantı kontrol listesinde işaretlenir, ev sahibi
 anahtarı alır ve "tamam" der.
 
@@ -685,7 +703,7 @@ kişiye bir kez sorar, "kapama teyit edildi" yazar; ancak o zaman hat kapanmış
 komutu "Kapanmış hat"). Sonraki başka türde girdi hattı yeniden açmaz.
 
 **Bir şeyi düzeltirken.** Belge listesi, bağlantı satırları, adımlar, rapor → `module-close.md`; ortak kart Ç29 ve belge ajanı
-listeyi buradan anar, listeyi kopyalamaz. Bakım denetimi (her modül kapanışında ve en geç 14 günde bir) → `ees-change.md` EC11.
+listeyi buradan anar, listeyi kopyalamaz. Bakım denetimi (sahip başlatır; kule modül kapanışında ve son denetimden 14 gün sonra hatırlatır) → `ees-change.md` EC11.
 
 **Nasıl denenir.** Henüz denenmedi; ilk kez sahibin sıfırdan denemesinin son diliminde koşar. Bakmaya değer: bir bağlantı
 satırını `eksik` bırakmak (dilim kabule sunulmamalı); "Kapat" demeden önce `kapandı` beklemek (yazılmamalı); modül turunda
@@ -698,7 +716,7 @@ Nasıl sınandı: ilk kısım ve modül turu adımı 25 Kasım'da ipucusuz denet
 
 **Bilinen sınırlar.** Modül turu yöneticinin şemasındaki ayrı QA takımının yerini tutar; bu bir sapmadır ve yönetici tarafına
 bilgi olarak gidecektir (göndermek sahibin işidir). "Teslime hazır" denen bir modülde sonradan hata çıkarsa ayrı takım yeniden
-düşünülür. Kapanış formu sınırdadır (3.992 / 4.000 bayt): yeni bir adım bir kesinti ister.
+düşünülür. Kapanış formu sınırdadır (3.969 / 4.000 bayt): yeni bir adım bir kesinti ister.
 
 ## Eski düzen ve canlıya geçiş (başlık 11 ve 13)
 
@@ -721,16 +739,15 @@ binaya taşınırken eski bina yıkılmaz; kapısına "şu bölüm şimdi şurad
 | `l10n-agent`, `integration-agent` | `ees-l10n`, `ees-integration` |
 | `documentation-writer`, `user-manual-generator` | `ees-docs` |
 | `add-module`, `add-page` iş akışları | `/ees-lane` (sıfırdan, ek) |
-| `git-safety`, `git-backup-policy` | ortak kart Ç23–Ç25 |
+| `git-safety` | ortak kart Ç23–Ç25 |
 | `status-reporting-and-evidence`, `status_report*.py`, `flow_metrics.py` | T35, T37, `ct-summary.md` |
 | `pack_approval.py`, `pack_readiness.py`, `review_zip.py` | `pack_fingerprint.py`, `pack_contract_check.py`, `pack-review-request.md` |
 | `prompt_gate.py`, `ct_queue.py`, `acceptance_record.py` | `lane-forms.md`, `lane-record.md`, L30 ve T10 |
-| `run_record.py` | `scripts/ees/ees_run_record.py` |
 | Ürün kuralları (`multi-tenancy`, `security-jwt`, `localization-standard` ve 36 kural daha), `resx-check`, `verify_module_id.py` | ürün standardı, kalır |
 | 14 genel beceri, `devops-agent`, `performance-optimizer`, `product-manager`, `product-owner`, eski defter dosyaları | donuk, üretilmez (yerinde durur) |
-| `AGENTS.md` Çekirdek ve §7–§10, `GEMINI.md`, `approvers.tsv` | karar bekliyor (kapanışa dek yürürlükte) |
+| `AGENTS.md` Çekirdek ve §7–§10, `GEMINI.md`, `approvers.tsv`, `git-backup-policy` (yedek kuralı), `run_record.py` (komutu kod sürümüne ve çıktı özetine bağlayan kanıt kaydı) | karar bekliyor: yeni akışta karşılığı yok ya da sahibin kararına bağlı (kapanışa dek yürürlükte) |
 
-Haritada 20 ajan, 16 beceri, 18 iş akışı ve 46 kural var (bölüm başlıklarındaki sayılar); dosya 7.973 / 8.000 bayttır.
+Haritada 20 ajan, 16 beceri, 18 iş akışı ve 46 kural var (bölüm başlıklarındaki sayılar); dosya 7.988 / 8.000 bayttır.
 
 **Kapanış sırası** (planlanan; bugün 1. adımın sonundayız)
 
@@ -791,7 +808,10 @@ Bekleyenler:
 
 - İkinci aracın turları: başlık 4–6 ve 7–8'in metinleri hazır, sahibin taşımasını bekliyor; 9–10 ve 11–13'ün metinleri
   hazırlanıyor.
-- Kopya sınırı: ajan kopyaları ve rol kartları sınıra dayandı (en büyük kopya 15.985 / 16.000 bayt). Sınırı büyütmek ya da
+- "Teslime hazır"da taban kırmızısı: dilimden önce de kırmızı olan testler teslimi durdurmasın mı? Takım kartı L24 bu
+  okunuşla yazıldı (kırmızılar tabandakilerle içerikçe aynıysa ve adları kabul mesajındaysa dilim sunulabilir); sahibin sözünü
+  bekliyor. "Hayır" gelirse cümle çıkar ve tek kırmızı test dilimi durdurur.
+- Kopya sınırı: ajan kopyaları ve rol kartları sınıra dayandı (en büyük kopya 15.984 / 16.000 bayt). Sınırı büyütmek ya da
   kopyalara ortak kartın yalnız ilgili kısmını koymak sahibin kararıdır; sıfırdan denemesinden sonra sayılarla sorulacak.
 - Canlıya geçişte sorulacaklar: `standards/github-form.md` G17.
 - Eski düzen kapanırken sorulacaklar: yukarıda "Sahipten hangi aşamada ne istenecek".

@@ -24,7 +24,7 @@ söyle. Sahiple yazım: ilk cümle sonuç; kişi ayrıntı istemedikçe en çok 
    yazılmaz, sahibe sorulur.
 3. **Taslak** — hiç belge yok ve sahip "taslak yazılsın" dedi: sahibi seçmeli sorularla dinle, taslağı yaz.
 
-Ek ve taslağı sohbetin başlattığı iş analisti ajanı (`ees-analyst`) bu kurallarla yazar. Satır 1: sınıf ve sürüm; ekte
+Ek ve taslağı sohbetin başlattığı iş analisti ajanı (`ees-analyst`) bu kurallarla yazar; brifine çalışma ağacı ve dal da girer. Satır 1: sınıf ve sürüm; ekte
 tamamladığı belgenin sürümü de. Satır 2: "EES pilot taslağı, diğer birimin onayı yok; öneridir." Ek ve taslak öneridir:
 belgeyi yeniden yazmaz (şablona çevirmez, özetleyip yerine koymaz); sıra, bağlılık, öncelik ve kapsam kişinin kararıdır;
 onaysız öneriye hiçbir takım dayanmaz. Yalnız bizim yazdığımız taslakta tek satır: "Blueprint'te / SAP'de / Oracle'da
@@ -43,8 +43,8 @@ kimliği uydurulmaz: Blueprint'te olmayan satır "aday" yazılır.
   grep -c -i -F -f <(sed -n 's/^[^·]*· *//p' '<özel yer>/people.md') '<dosya>'
   python3 scripts/scan_added_lines.py --base HEAD --head "$(git commit-tree "$(git write-tree)" -p HEAD -m tarama)" | tail -1
   ```
-  İkincisi sözcük değil biçim arar (anahtar, parola, ev klasörü yolu, e-posta), dalı değiştirmez; sayılan "uyarı"dır.
-  Sonuç sayıyla söylenir, ad yazılmaz; bulgu varsa ya da tarama koşamazsa (özel yer yok; araç sayı vermedi) dosya girmez.
+  İkincisi sözcük değil biçim arar (anahtar, parola, ev klasörü yolu, e-posta), dalı değiştirmez; sayılan son satırdaki "uyarı" ve "not"tur, "kısaltıldı" yazıyorsa tarama eksiktir.
+  Sonuç sayıyla söylenir, ad yazılmaz; bulgu varsa, tarama eksikse ya da koşamazsa (özel yer yok; araç sayı vermedi) dosya girmez.
 
 ## Klasör ve dosya adları
 Tek klasör `execution/portfolio/inputs/<mvp>/` (ör. `mvp-1`); MVP'ye bağlı olmayan süreç `execution/portfolio/inputs/no-mvp/`.

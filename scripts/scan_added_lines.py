@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Added-lines scan - a WARNING-ONLY check of what a pull request adds (the repository is public).
 
-What it checks: secret shapes (tokens, keys, passwords in connection strings / URLs / assignments), risky new file names
+What it checks: secret shapes (tokens, keys, passwords in connection strings / URLs / quoted or unquoted assignments),
+risky new file names
 (.env, key / certificate, .log, .trx), personal folder paths (/Users/<name>/, /home/<name>/, C:\\Users\\<name>), e-mail
 addresses outside an allow-list and - ONLY when a list of names is supplied from outside the repository - personal
 names. It never blocks: the exit code is always 0.
@@ -39,7 +40,16 @@ Kinds:
   secrets   private-key (PEM header), github-token, aws-key, slack-token, google-api-key, stripe-live-key,
             anthropic-key, jwt, conn-password (`Password=` / `Pwd=` in a connection string), url-credentials
             (`scheme://user:pass@`), secret-assignment (a quoted value of >= 8 chars assigned to a name containing
-            secret / token / password / pwd / apikey)
+            secret / token / password / pwd / apikey), secret-assignment-bare (an UNQUOTED single token of >= 8 chars
+            after `:` / `=` / `:=` / `=>` - YAML, Markdown, .env, key=value, --flag=value - for a name containing
+            secret / token / password / passwd / passphrase / pwd / parola / şifre / api key / private key / access
+            key (not a PowerShell $variable, not a file name, not a compound ending in ttl / url / name / id / policy
+            ... - BARE_NAME_SUFFIXES); the value
+            must look like a credential: a letter plus a digit or one of !@#$%^&*+=?~ (8-11 chars: a digit, a lower-case
+            letter and an upper-case letter or such a symbol), no code characters, no member access, no placeholder /
+            reference / path / URL / fingerprint / date / version / duration / short hex / hex colour / label, no
+            `code span` with an `=` - see bare_value(); a line that already
+            has a quoted, connection-string or URL literal gets no second finding)
   files     env-file (.env, not .env.example/.sample/.template), key-file (*.pfx, *.p12, *.pem, *.key), log-file (*.log),
             trx-file (*.trx) - newly added files only (moves / renames included)
   person-name  a token sequence equal to an entry of the supplied names list (see "Names" above), in added lines and
@@ -55,9 +65,13 @@ Downgraded to notice: password / secret literals in appsettings*.Development.jso
 marker word (dev, local, localhost, test, sample, example, changeme, placeholder - whole words); password / secret
 literals, home paths and e-mail addresses in a test location (a tests / test / fixtures directory, a path segment ending
 in Tests or .Tests, a file named test_*.py, *Tests.cs, *.test.* or *.spec.*) - test fixtures use fake ones on purpose.
-Decision: in test locations password-like literals (connection-string passwords, scheme://user:pass@, quoted secret
-assignments) stay notices, because tests are full of fake passwords, while provider-shaped keys (PEM, GitHub, AWS,
-Slack, Google, Stripe, Anthropic, JWT) and person-name findings keep the warning level everywhere.
+Decision: in test locations password-like literals (connection-string passwords, scheme://user:pass@, quoted and
+unquoted secret assignments) stay notices, because tests are full of fake passwords, while provider-shaped keys (PEM,
+GitHub, AWS, Slack, Google, Stripe, Anthropic, JWT) and person-name findings keep the warning level everywhere.
+Decision (unquoted assignments): a word list ("password", "parola" ...) blocks harmless prose such as "parola
+politikası", so the unquoted check reads the VALUE's shape; the price is that a letters-only password, a password
+shaped like a project id (ABC-1234) and one holding a dot, quote, bracket, ';' or backslash are not caught (bare_value()
+and bare_name_skipped() list every exclusion). Measured on every tracked text file at HEAD, not only on diffs.
 Stdlib only. Tests: scripts/tests/test_scan_added_lines.py.
 """
 
@@ -89,6 +103,7 @@ MESSAGES = {
     "conn-password": "Bağlantı dizesinde parola",
     "url-credentials": "URL içinde kullanıcı adı ve parola",
     "secret-assignment": "Gizli değer adına tırnaklı atama",
+    "secret-assignment-bare": "Gizli değer adına tırnaksız atama",
     "env-file": "Yeni .env dosyası",
     "key-file": "Yeni anahtar / sertifika dosyası",
     "log-file": "Yeni .log dosyası",
@@ -126,6 +141,16 @@ FAMILIES: dict[str, list[re.Pattern[str]]] = {
             r"[ \t]{0,8}(?::=|=>|:|=)[ \t]{0,8}[@$]?(?P<q>[\"'])(?P<v>[^\"'\r\n]{8,512}?)(?P=q)"
         )
     ],
+    # The unquoted twin: `name: value`, `name = value`, `NAME=value`, `- **Parola:** value`, `--password=value`. The
+    # value is the WHOLE whitespace-free token after the separator, read by a lookahead capture (no backtracking into
+    # it; a token holding a quote never matches), then judged by bare_value().
+    "secret-assignment-bare": [
+        re.compile(
+            r"(?i)(?<![A-Za-z0-9])(?P<n>[\w.-]{0,64}(?:secret|token|passw(?:or)?d|passphrase|pwd|parola|[sş][iİı]fre"
+            r"|api[ _-]?key|private[ _-]?key|access[ _-]?key)[\w.-]{0,64})[*\"'`]{0,2}[ \t]{0,8}(?::=|=>|:|=)\*{0,2}[ \t]{0,8}"
+            r"(?=(?P<v>[^\s\"']{8,512}))(?P=v)(?!\S)"
+        )
+    ],
     "home-path": [
         re.compile(r"(?<![\w./-])/Users/(?P<v>[A-Za-z0-9_][A-Za-z0-9._-]{0,63})/"),
         re.compile(r"(?<![\w./-])/home/(?P<v>[A-Za-z0-9_][A-Za-z0-9._-]{0,63})/"),
@@ -144,10 +169,12 @@ CONN_GUARD = re.compile(r"\w=[^;]{0,256};")
 MAX_LINE = 4096  # characters scanned per added line; the rest is cut and counted in the summary
 
 SECRET_KINDS = ("private-key", "github-token", "aws-key", "slack-token", "google-api-key", "stripe-live-key",
-                "anthropic-key", "jwt", "conn-password", "url-credentials", "secret-assignment")
+                "anthropic-key", "jwt", "conn-password", "url-credentials", "secret-assignment",
+                "secret-assignment-bare")
 PROVIDER_KINDS = ("private-key", "github-token", "aws-key", "slack-token", "google-api-key", "stripe-live-key",
                   "anthropic-key", "jwt")
-LITERAL_KINDS = ("conn-password", "url-credentials", "secret-assignment")  # downgradable password / secret literals
+LITERAL_KINDS = ("conn-password", "url-credentials", "secret-assignment",  # downgradable password / secret literals
+                 "secret-assignment-bare")
 FIXTURE_KINDS = ("home-path", "email", "email-freemail")  # fake ones are deliberate test data: notice in test locations
 
 ALLOWED_HOME_NAMES = {"user", "runner", "someone"}
@@ -185,6 +212,43 @@ TEST_PATH = re.compile(
     r"|(?:^|/)[^/]*Tests/|(?:^|/)[^/]*Tests\.cs$"
 )
 NOREPLY = re.compile(r"(?i)^(?:no-?reply|do-?not-?reply)(?:[+.].*)?$|noreply")
+
+# secret-assignment-bare: a cheap line pre-check (a line without a secret-like name word skips the bare pattern) and the
+# value rule of bare_value().
+BARE_HINT = re.compile(r"(?i)secret|token|passw|passphrase|pwd|parola|[sş][iİı]fre|api[ _-]?key|private[ _-]?key|access[ _-]?key")
+BARE_MIN = 8  # as the quoted kind: short development passwords (8-11) are the realistic leak
+BARE_LONG = 12  # below this a value must also look mixed (bare_value)
+BARE_HEX_COLOUR = re.compile(r"^#(?:[0-9a-fA-F]{3,4}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})$")
+BARE_CODE = re.compile(r"[()\[\]{}<>;`\\]")  # calls, indexers, blocks, generics / tags, statements, escapes
+# member access, optional chaining included: request.Password1, settings.SECRET_KEY, res?.concurrencyToken, a.json
+BARE_MEMBER = re.compile(r"[A-Za-z_]\w*[?!]?\.[A-Za-z_$]")
+BARE_FINGERPRINT = re.compile(r"(?i)^(?:sha-?(?:1|224|256|384|512)|sha3-\d{3}|md5|blake2[bs]?)[:=_-]")
+BARE_REF_PREFIX = re.compile(r"(?i)^(?:\$\w+:|env:|vault:|kv:|keyvault:|ssm:|arn:|file:)")
+BARE_PLACEHOLDER = re.compile(r"(?i)change[-_]?me|example|placeholder|dummy|redacted|your[-_]|x{4,}|\*{3,}|•{3,}")
+BARE_PATH_SEGMENT = re.compile(r"[a-z0-9_.-]*|[A-Z]?[a-z]+")  # lower-case path parts or one plain word
+BARE_STRONG_SYMBOLS = frozenset("!@#$%^&*+=?~")
+BARE_DATE_LETTERS = frozenset("TZvV")  # 2026-11-25T10:00:00Z, v1.2.3: the only letters of a date / version
+BARE_VERSION = re.compile(r"^v?\d+(?:\.\d+){1,3}(?:[-+][0-9A-Za-z]+(?:[.-][0-9A-Za-z]+)*)?$")  # 2.14.0-beta.1
+_DUR = r"(?:P(?:\d+[YMWD])*(?:T(?:\d+(?:\.\d+)?[HMS])+)?|\d+(?:ms|[smhdw]))"
+BARE_DURATION = re.compile(r"(?i)^" + _DUR + r"(?:[-+]" + _DUR + r")*$")  # ISO-8601 PT15M, PT15M-2h, 30s+5m
+BARE_SHORT_HEX = re.compile(r"^[0-9a-fA-F]{7,15}$")  # a commit id or another short hex id; 16+ hex stays a finding
+# This project's identifiers only (a generic word-number label such as Test-Kullanici-01 is a weak password shape and
+# fires): an UPPER code of 2-5 letters, '-', 3-4 digits, optionally '-' + 1-3 UPPER letters + 1-2 digits, then any
+# '-' / '_' + lower-case word or short-number parts (MOD-0188-FU02, MOD-0220-FU01-tests, BL-667, DCP-002); and the
+# record code LETTERS-LETTERS-6 digits (MG-ORG-000042, RCS-001).
+BARE_PROJECT_ID = re.compile(r"[A-Z]{2,5}-\d{3,4}(?:-[A-Z]{1,3}\d{1,2})?(?:[-_](?:[a-z]+|\d{1,4}))*"
+                             r"|[A-Z]{2,5}-[A-Z]{2,5}-\d{6}")
+# The name side: a PowerShell variable ($name, $script:name, $env:name) is not a literal assignment, and a name whose
+# LAST part is one of these words names something about the secret, not the secret (token_ttl, secrets_commit,
+# tokenUrl, password-policy); plural forms included.
+BARE_PS_VARIABLE = re.compile(r"\$(?:\w+:)?$")
+# A name that is a file name (PlatformServiceTokenValidator.cs:25=... is a file:line reference, not an assignment).
+BARE_NAME_EXTENSIONS = FILE_EXTENSION_TLDS | {"py", "ps1", "psm1", "sh", "yml", "yaml", "tsv", "csv", "sql", "cshtml",
+                                              "razor", "csproj", "props", "config", "toml", "ini", "resx", "env"}
+BARE_NAME_SUFFIXES = frozenset({
+    "ttl", "count", "expiry", "expires", "expiration", "lifetime", "timeout", "url", "uri", "name", "id", "type",
+    "path", "file", "length", "size", "policy", "format", "header", "field", "endpoint", "scope", "lib", "commit",
+    "version"})
 
 
 @dataclass(frozen=True)
@@ -563,6 +627,87 @@ def allowed_value(value: str) -> bool:
             or any(ch.isspace() for ch in v))
 
 
+def bare_value(raw: str) -> str | None:
+    """The value of an UNQUOTED secret assignment if it looks like a credential, else None.
+
+    Rule: after cutting Markdown / prose wrapping (one trailing ',' or '.', a trailing '**', a `backtick` pair) the token
+    has >= BARE_MIN (8) characters and
+      - contains a letter AND (a digit OR one of ! @ # $ % ^ & * + = ? ~)  - plain words and sentences never fire;
+      - does not start with = : > & * ! |  (a comparison `==`, a YAML anchor / alias / tag, a pipe);
+      - is not allow-listed by allowed_value() (hex digests 40 / 64, identifier shapes, ${...} $(...) {{ }} <...> $VAR
+        %VAR% Configuration[ Environment. process.env os.environ getenv, *** masks, placeholder words, leading / ./ ../
+        ~/ http(s)://);
+      - holds no code character ( ) [ ] { } < > ; ` \\ and no member access (request.Password1, res?.token2,
+        file.json); is not a `code span` holding an '=' before another character (an expression; `abc==` padding stays);
+      - is not a placeholder (changeme, example, placeholder, dummy, redacted, your-..., xxxx, ***, •••);
+      - is not a URL (://), a labelled reference (env: vault: kv: keyvault: ssm: arn: file: or a PowerShell
+        $scope: variable such as $env: / $script:), a labelled
+        fingerprint (sha256: sha1- md5: ...), a lower-case relative path (config/secrets/prod2) or a date / version
+        (its only letters T / Z / v), a version (2.14.0-beta.1), an ISO-8601 / short duration (PT15M, PT15M-2h, 30s), a
+        hex id of 7-15 digits (a commit id; 16+ hex stays a finding) or a hex colour (#1a2b3c4d);
+      - is not one of this project's identifiers (BARE_PROJECT_ID: MOD-0188-FU02, MOD-0220-FU01-tests, MG-ORG-000042);
+        generic word-number labels (Test-Kullanici-01, Admin-2024) are NOT excluded: they are weak-password shapes;
+      - when shorter than BARE_LONG (8-11 characters) also has a digit AND a lower-case letter AND (an upper-case letter
+        OR one of the symbols above): the realistic short password (a capital, letters, digits, often a symbol) fires,
+        while short ids and labels do not - MOD-0220, IDX10223: (a log error code), a lower-case label-01b, version12,
+        v1.2.3-rc1, a short commit id. Measured: without this condition the root..HEAD history gave 6 such
+        non-credential findings (one label, five log error codes); with it, 0.
+    Deliberately missed: a value of letters only (no digit, no symbol), one holding a dot before a letter, a quote, a
+    ';', a bracket or a backslash, one in parentheses in prose, one longer than 512 characters, one written on the line
+    after its name; in 8-11 characters also one without an upper-case letter and without a symbol (abc12345). Not
+    excluded (they fire): an unlabelled hex of 16+ digits or a UUID, a capitalised word plus a number (Version12).
+    The name side (PowerShell variables, file names, non-secret compounds) is bare_name_skipped()."""
+    v = raw
+    if v[-1:] in (",", "."):
+        v = v[:-1]
+    if v.endswith("**"):
+        v = v[:-2]
+    code_span = len(v) >= 2 and v[0] == "`" and v[-1] == "`"
+    if code_span:
+        v = v[1:-1]
+    if len(v) < BARE_MIN or v[0] in "=:>&*!|":
+        return None
+    if code_span and re.search(r"=[^=]", v):  # `a=b` in backticks is an expression / a command, not a value
+        return None
+    if (allowed_value(v) or BARE_CODE.search(v) or BARE_MEMBER.search(v) or BARE_PLACEHOLDER.search(v)
+            or "://" in v or BARE_REF_PREFIX.match(v) or BARE_FINGERPRINT.match(v) or BARE_HEX_COLOUR.match(v)):
+        return None
+    if BARE_VERSION.match(v) or BARE_DURATION.match(v) or BARE_SHORT_HEX.match(v):
+        return None
+    if BARE_PROJECT_ID.fullmatch(v):
+        return None
+    if "/" in v and all(BARE_PATH_SEGMENT.fullmatch(seg) for seg in v.split("/")):
+        return None
+    letters = [ch for ch in v if ch.isalpha()]
+    if not letters or (len(letters) <= 3 and all(ch in BARE_DATE_LETTERS for ch in letters)):
+        return None
+    digit = any(ch.isdigit() for ch in v)
+    symbol = any(ch in BARE_STRONG_SYMBOLS for ch in v)
+    if not (digit or symbol):
+        return None
+    if len(v) < BARE_LONG and not (digit and any(ch.islower() for ch in v)
+                                   and (any(ch.isupper() for ch in v) or symbol)):
+        return None
+    return v
+
+
+def bare_name_skipped(name: str, before: str) -> bool:
+    """The name side of secret-assignment-bare: True for a PowerShell variable ($x / $script:x / $env:x - `before` is
+    the text left of the name), for a file name (Name.cs, x.ps1) and for a compound whose last part is a BARE_NAME_SUFFIXES word (token_ttl, tokenUrl,
+    secrets-commit). db_password, api_token, client_secret, secret_key, accessToken end in a secret word or 'key':
+    they stay."""
+    if BARE_PS_VARIABLE.search(before):
+        return True
+    dotted = name.rsplit(".", 1)
+    if len(dotted) == 2 and dotted[0] and dotted[1].lower() in BARE_NAME_EXTENSIONS:
+        return True
+    parts = [p for p in re.split(r"[\s_.-]+", name) if p]
+    if not parts:
+        return False
+    last = split_camel(parts[-1])[-1].lower()
+    return last in BARE_NAME_SUFFIXES or (last.endswith("s") and last[:-1] in BARE_NAME_SUFFIXES)
+
+
 def email_kind(local: str, domain: str) -> str | None:
     d = domain.lower().rstrip(".")
     labels = d.split(".")
@@ -621,6 +766,18 @@ def scan_line(path: str, line_no: int, text: str, names: NameMatcher | None = No
                 if not allowed_value(m.group("v")):
                     add("secret-assignment", f"uzunluk {len(m.group('v'))}")
                     break
+        # One literal finding per line: a line already reported as a quoted / connection-string / URL literal (same
+        # severity rules) gets no second, unquoted one.
+        if not any(k in found for k in ("conn-password", "url-credentials", "secret-assignment")) \
+                and BARE_HINT.search(text):
+            for rx in FAMILIES["secret-assignment-bare"]:
+                for m in rx.finditer(text):
+                    if bare_name_skipped(m.group("n"), text[max(0, m.start() - 80):m.start()]):
+                        continue
+                    value = bare_value(m.group("v"))
+                    if value is not None:
+                        add("secret-assignment-bare", f"uzunluk {len(value)}")
+                        break
 
     for rx in FAMILIES["home-path"]:
         for m in rx.finditer(text):
@@ -762,8 +919,8 @@ def main(argv: list[str] | None = None, out=None, env=None) -> int:
                     "names, personal folder paths, e-mail addresses and - only when a names list is supplied from "
                     f"outside the repository ({NAMES_ENV} or --names-file) - personal names. Always exits 0. "
                     "In test locations password-like literals (connection-string passwords, scheme://user:pass@, quoted "
-                    "secret assignments) are notices, while provider-shaped keys (PEM, GitHub, AWS, Slack, Google, "
-                    "Stripe, Anthropic, JWT) stay warnings everywhere. "
+                    "and unquoted secret assignments) are notices, while provider-shaped keys (PEM, GitHub, AWS, Slack, "
+                    "Google, Stripe, Anthropic, JWT) stay warnings everywhere. "
                     "Put full names, surnames and logins in the names list; a short entry that is also a common word "
                     "will be noisy.")
     parser.add_argument("--base", required=True, help="base commit (the diff is base...head)")

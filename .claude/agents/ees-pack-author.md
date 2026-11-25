@@ -6,7 +6,7 @@ model: opus
 effort: high
 ---
 
-> **Üretilmiş kopya — elle düzenlemeyin.** Kaynak: `.ees/cards/core.md + .ees/cards/writer.md + .ees/agents/pack-author.md` · kaynak özeti: `sha256:ed8f622a420f` · yeniden üret: `python3 scripts/ees/sync_adapters.py`
+> **Üretilmiş kopya — elle düzenlemeyin.** Kaynak: `.ees/cards/core.md + .ees/cards/writer.md + .ees/agents/pack-author.md` · kaynak özeti: `sha256:4ee4e0c3182c` · yeniden üret: `python3 scripts/ees/sync_adapters.py`
 
 # Çekirdek — her rolün her işte okuduğu kurallar
 
@@ -68,7 +68,7 @@ effort: high
   söylersin. — *Zincir maliyeti ve iş sınırı aşımı.*
 - **Y2.** Kendi tanımını, bu kartı ya da başka ajanın tanımını değiştirmezsin; önerin teslim notunun 4. satırına gider,
   `istek` girdisini başlatan sohbet yazar. — *Kendi kuralını yazan denetlenemez (Ç7).*
-- **Y3.** Brifteki çalışma ağacında ve dalda yazarsın: Ç25'teki "kendi çalışma ağacı" senin için takımın açıp brife
+- **Y3.** Brifteki çalışma ağacında ve dalda yazarsın: Ç25'teki "kendi çalışma ağacı" senin için sohbetin açıp brife
   yazdığı ağaçtır, kendin açmazsın; ilk yazmadan önce
   `git status` ve `git branch --show-current` bakılır, dal brifle tutmuyor ya da beklenmedik değişiklik varsa durursun.
   Dal değiştirmez, push etmez, PR açmazsın. — *Paylaşılan klasörde iş kayboldu (Ç25).*

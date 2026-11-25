@@ -141,6 +141,185 @@ class LocalGitRules(unittest.TestCase):
                     "git clone --depth 1 https://example.invalid/r.git", 'grep -r "git fetch --depth" .'], None)
 
 
+class DirectoryScope(unittest.TestCase):
+    """The branch rules read the branch of the directory the command really runs in (review finding C1, 2026-11-25):
+    real repositories, <T>/main on main and <T>/feature a linked worktree on feature/test; every escape is denied and
+    its mirror image passes."""
+
+    @classmethod
+    def setUpClass(cls):
+        import os, tempfile
+        cls._tmp = tempfile.TemporaryDirectory()
+        cls.T = cls._tmp.name
+        if any(ch.isspace() for ch in cls.T):
+            raise unittest.SkipTest("temporary folder with whitespace; the command templates are unquoted")
+        cls.M = make_repo(cls.T, "main", "main")
+        cls.F = str(pathlib.Path(cls.T, "feature"))
+        env = {**os.environ, "GIT_CONFIG_GLOBAL": os.devnull, "GIT_CONFIG_NOSYSTEM": "1"}
+        subprocess.run(["git", "-C", cls.M, "worktree", "add", "-q", "-b", "feature/test", cls.F], check=True,
+                       capture_output=True, env=env, timeout=20)
+
+    @classmethod
+    def tearDownClass(cls):
+        cls._tmp.cleanup()
+
+    def judge(self, where, command):
+        cwd = {"M": self.M, "F": self.F, "T": self.T}[where]
+        v = cb.decide(command.format(M=self.M, F=self.F), cwd=cwd)
+        return v[0] if v else None
+
+    def check(self, cases):
+        for where, command, expected in cases:
+            with self.subTest(cwd=where, c=command):
+                self.assertEqual(self.judge(where, command), expected)
+
+    def test_fixture_branches(self):
+        self.assertEqual((cb.current_branch(self.M), cb.current_branch(self.F)), ("main", "feature/test"))
+
+    def test_repro_a_cd_double_dash_reaches_main(self):
+        self.check([("F", "cd -- {M} && git commit -m x", "deny"), ("M", "cd -- {F} && git commit -m x", None)])
+
+    def test_repro_b_subshell_cd_does_not_leak(self):
+        self.check([("M", "(cd {F} && git status) ; git commit -m x", "deny"),
+                    ("M", "(cd {F});git commit -m x", "deny"),
+                    ("F", "(cd {M} && git status) ; git commit -m x", None)])
+
+    def test_repro_c_nested_shell_cd_does_not_leak(self):
+        self.check([("F", "sh -c 'cd {M} && git status'; git commit -m x", None),
+                    ("F", 'bash -c "cd {M}"; git commit -m x', None),
+                    ("M", "sh -c 'cd {F} && git status'; git commit -m x", "deny")])
+
+    def test_cd_forms(self):
+        self.check([
+            ("F", "cd -P {M} && git commit -m x", "deny"), ("M", "cd -P {F} && git commit -m x", None),
+            ("F", "cd -L -- {M} && git commit -m x", "deny"), ("M", "cd -L -- {F} && git commit -m x", None),
+            ("F", "cd {M}; git commit -m x", "deny"), ("M", "cd {F}; git commit -m x", None),
+            ("F", "cd {M} && git commit -m x", "deny"), ("M", "cd {F} && git commit -m x", None),
+            ("T", "cd main && git commit -m x", "deny"), ("T", "cd feature && git commit -m x", None),
+            ("T", "((cd feature); cd main && git commit -m x)", "deny"),
+            ("T", "((cd main); cd feature && git commit -m x)", None),
+            ("F", 'bash -c "cd {M} && git commit -m x"', "deny"), ("M", 'bash -c "cd {F} && git commit -m x"', None),
+            ("F", "{{ cd {M}; git commit -m x; }}", "deny"), ("M", "{{ cd {F}; git commit -m x; }}", None),
+            ("M", "cd {F} | cat; git commit -m x", "deny"), ("F", "cd {M} | cat; git commit -m x", None),
+            ("M", "cd {F} & git commit -m x", "deny"), ("F", "cd {M} & git commit -m x", None),
+            ("F", "pushd {M} && git commit -m x", "deny"), ("M", "pushd {F} && git commit -m x", None),
+            ("M", "pushd {F}; popd; git commit -m x", "deny"), ("F", "pushd {M}; popd; git commit -m x", None),
+            ("F", "command cd {M} && git commit -m x", "deny"), ("F", "eval 'cd {M}'; git commit -m x", "deny"),
+            ("F", "cd {M} || exit 1; git commit -m x", "deny"),       # `||`: the cd counts as done
+            ("F", "cd ~ ; cd {M} && git commit -m x", "deny"),       # an absolute cd makes it known again
+            ("F", 'cd "$D" && git -C {M} commit -m x', "deny"),
+        ])
+
+    def test_unknown_directory_fails_open(self):
+        self.check([("M", c, None) for c in (
+            "cd ~/x && git commit -m x", 'cd "$D" && git commit -m x', "cd - && git commit -m x",
+            "cd && git commit -m x", "cd $(pwd) && git commit -m x", "cd `pwd` && git commit -m x",
+            "cd -P && git commit -m x", "cd ~/x && git push", "cd {F} && cd ../$X && git push origin HEAD")])
+
+    def test_quoted_paren_does_not_close_the_subshell(self):
+        self.check([("F", '(cd {M}; echo ")"; git commit -m x)', "deny"), ("M", '(cd {F}; echo ")"; git commit -m x)', None),
+                    ("M", "(cd {F}; echo '('); git commit -m x", "deny")])
+
+    def test_wrapper_directory_options(self):
+        self.check([
+            ("F", "env -C {M} git commit -m x", "deny"), ("F", "env --chdir={M} git commit -m x", "deny"),
+            ("F", "env --chdir {M} git push", "deny"), ("F", "env -C{M} git commit -m x", "deny"),
+            ("F", "sudo -D {M} git commit -m x", "deny"), ("F", "env -C {M} bash -c 'git commit -m x'", "deny"),
+            ("M", "env -C {F} git commit -m x", None), ("M", "env --chdir={F} git push", None),
+            ("M", "env --chdir {F} git push", None), ("M", "sudo -D {F} git commit -m x", None),
+            ("M", "env -C {F} bash -c 'git commit -m x'", None), ("M", "env -C ~other git commit -m x", None),
+        ])
+
+    def test_push_on_main_follows_the_directory(self):
+        for c in DENY_ON_MAIN:
+            self.check([("F", "cd {M} && " + c, "deny"), ("M", "(cd {F}); " + c, "deny"),
+                        ("M", "sh -c 'cd {F}'; " + c, "deny"), ("M", "cd {F} && " + c, None),
+                        ("F", "(cd {M}); " + c, None)])
+        self.check([("F", "cd -- {M} && git push origin HEAD", "deny"), ("M", "cd -- {F} && git push origin HEAD", None)])
+
+    def test_home_paths_are_judged_in_the_real_directory(self):
+        import os
+        from unittest import mock
+        with mock.patch.dict(os.environ, {"HOME": self.T}):   # HOME = the fixture folder, never the developer's
+            self.check([
+                ("F", "cd ~/main && git commit -m x", "deny"), ("F", "git -C ~/main commit -m x", "deny"),
+                ("F", 'cd "$HOME/main" && git commit -m x', "deny"), ("F", "cd ${{HOME}}/main && git push", "deny"),
+                ("F", "cd ~ && cd main && git commit -m x", "deny"),
+                ("M", "cd ~/feature && git commit -m x", None), ("M", "git -C ~/feature commit -m x", None),
+                ("M", 'cd "$HOME/feature" && git push', None),
+            ])
+
+    def test_other_homes_and_variables_stay_unknown(self):
+        import os
+        from unittest import mock
+        with mock.patch.dict(os.environ, {"HOME": self.T}):
+            self.check([("M", c, None) for c in (
+                "cd ~other/x && git commit -m x", 'cd "$D" && git commit -m x', "cd $HOMEX/main && git commit -m x",
+                "cd ~/$X && git commit -m x", "git -C ~other/main commit -m x")])
+
+
+class CommentsAndQuotes(unittest.TestCase):
+    """A `#` comment hides only the rest of its own line; quoted operator characters are words (2026-11-25 audit)."""
+
+    def check(self, cases, expected, branch="feature/x"):
+        for c in cases:
+            with self.subTest(c=c):
+                v = cb.decide(c, branch=branch)
+                self.assertEqual(v[0] if v else None, expected)
+
+    def test_comment_does_not_hide_later_lines_on_main(self):
+        self.check(["# stage\ngit add .\ngit commit -m y", "git status # note\ngit commit -m x",
+                    "echo a#b; git commit -m x", "git log --grep=#12; git commit -m x"], "deny", branch="main")
+
+    def test_comment_line_before_a_denied_command(self):
+        self.check(["# step\ngh pr merge 1", "# step\ngit push origin main", "# x\ngit add -A",
+                    "# x\ngit fetch --depth=1"], "deny")
+
+    def test_quote_characters_inside_a_comment(self):
+        self.check(["# don't\ngit push origin main", '# say "hi\ngh pr merge 1', "# a `b\ngit add -A",
+                    "# $(x\ngit push --force origin x"], "deny")
+
+    def test_trailing_comment_after_a_denied_command(self):
+        self.check(["git push origin main # ok", "gh pr merge 1 # later", "git add -A #all"], "deny")
+
+    def test_innocent_comments_pass(self):
+        self.check(["# build\ndotnet build\n# test\ndotnet test", "git status # don't worry\ngit log -1",
+                    'echo "#"; git status', 'git commit -m "fix #12"', "git log --grep=#12", "echo a#b",
+                    "echo '#'; git status", "echo \\#; git status", "# git push origin main\ngit status"], None)
+
+    def test_quoted_operators_are_words(self):
+        self.check(['echo ";" ; git commit -m x', "echo ')' ; git commit -m x"], "deny", branch="main")
+        self.check(['git commit -m "a; git push origin main"', 'git commit -m "x) y (z"', 'echo "(" && git status',
+                    "git commit -m 'a | git push origin main'", "echo \\; git push origin main",
+                    'git commit -m "a && gh pr merge 1"'], None)
+
+
+class ReservedWords(unittest.TestCase):
+    """A command after `if`, `then`, `elif`, `else`, `do`, `while`, `until` or `!` is judged like any other (2026-11-25)."""
+
+    def check(self, cases, expected, branch="feature/x"):
+        for c in cases:
+            with self.subTest(c=c):
+                v = cb.decide(c, branch=branch)
+                self.assertEqual(v[0] if v else None, expected)
+
+    def test_command_after_a_reserved_word_is_denied(self):
+        self.check(["if true; then gh pr merge 1; fi", "if git push origin main; then echo ok; fi",
+                    "if false; then :; elif git add -A; then :; fi", "while git fetch --depth=1; do :; done",
+                    "until git push --force origin x; do sleep 1; done", "for b in x; do git push origin main; done",
+                    "! git push origin main", "if true; then ! gh pr review 1 --approve; fi",
+                    "while true; do pkill dotnet; done", "case x in a) git push origin main ;; esac"], "deny")
+        self.check(["if false; then :; else git commit -m x; fi", "! git commit -m x"], "deny", branch="main")
+        self.check(["if true; then git reset --hard; fi", "while :; do git clean -fd; done"], "ask")
+
+    def test_innocent_commands_after_reserved_words_pass(self):
+        self.check(["if true; then git status; fi", 'while read l; do echo "$l"; done',
+                    'for f in a b; do git add "$f"; done', "! grep -q x f", "if git diff --quiet; then echo clean; fi",
+                    "case x in a) git status ;; esac", 'git commit -m "if x then git push origin main"',
+                    "until git push origin feature/x; do sleep 1; done", "echo then git push origin main",
+                    "if true; then git commit -m x; fi"], None)
+
+
 class Protocol(unittest.TestCase):
     def run_hook(self, payload):
         p = subprocess.run([sys.executable, str(ROOT / "scripts" / "hooks" / "command_brake.py")],

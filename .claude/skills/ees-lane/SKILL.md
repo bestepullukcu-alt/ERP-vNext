@@ -4,7 +4,7 @@ description: "EES takımı (yeni düzen): bir modülün takım sohbetini çekird
 disable-model-invocation: true
 ---
 
-> **Üretilmiş kopya — elle düzenlemeyin.** Kaynak: `.ees/cards/core.md + .ees/cards/lane.md + .ees/skills/lane/SKILL.md` · kaynak özeti: `sha256:453c72c85282` · yeniden üret: `python3 scripts/ees/sync_adapters.py`
+> **Üretilmiş kopya — elle düzenlemeyin.** Kaynak: `.ees/cards/core.md + .ees/cards/lane.md + .ees/skills/lane/SKILL.md` · kaynak özeti: `sha256:47002e0fe689` · yeniden üret: `python3 scripts/ees/sync_adapters.py`
 
 # Çekirdek — her rolün her işte okuduğu kurallar
 
@@ -90,13 +90,13 @@ disable-model-invocation: true
 - **L21.** İşçi yalnız brifteki dosyalara dokunur, donuk ve korunan yollara değil; başka modül gerekirse durup takıma sorar. — *Başka modül sessizce değişti.*
 - **L22.** Her ölçüte en az bir test, adında ölçüt etiketi; test üretim kodunu ölçer; koruma testi bozmayla bir kez kırmızıya döner; taban kırmızıları önce ölçülür. — *Taklitle yeşil kalan test hatayı kaçırdı.*
 - **L23.** Ekran ya da uç nokta değiştiyse gerçek istekle uçtan uca deneme; tarayıcı denemesini takım sohbeti yapar; sonuç ve ekran görüntüsünün yolu kayda. — *Yeşil testli ekran kırık çıktı.*
-- **L24.** İşçi bitince beş satırlık teslim notu verir. "Teslime hazır" = birleşik hâlde testler yeşil + her ölçüt bir teste bağlı (son dilimde `module-close.md` §3 koşulları); biri eksikse kabule sunulmaz. — *"Bitti"nin tek tanımı.*
+- **L24.** İşçi bitince beş satırlık teslim notu verir. "Teslime hazır" = birleşik hâlde testler yeşil, ya da kırmızılar tabandakilerle içerikçe aynı (adları kabul mesajında) + her ölçüt bir teste bağlı (son dilimde `module-close.md` §3 koşulları); biri eksikse kabule sunulmaz. — *"Bitti"nin tek tanımı.*
 - **L25.** Birden çok modüle dokunan işte her modülün değişikliği kendi paketiyle; paylaşılan sözleşme donmadan tüketen iş başlamaz; üreten ve tüketen birlikte ölçülür. — *Ayrı geçen testler birleşince kırıldı.*
 
 ## 5. Denetim ve küçük düzeltme
 - **L26.** Her dilimi işi yazmayan denetçi ipucusuz denetler, brifinde yalnız kapsam satırı. Risk etiketine göre (T30) takım ek denetim başlatır: güvenlik, kiracı, yetki → güvenlik denetçisi; görünen metin → çeviri denetimi; yüksek etkili → ikinci araç ve kişinin onayı. Bulgu pakete ve koda karşı doğrulanır, körü körüne uygulanmaz; itiraz kayda yazılır. — *Üreten denetlemez; yanlış bulgu kodu bozar.*
 - **L27.** Küçük düzeltme yalnız dördü birden tutunca: (1) var olan işlevin kusuru, yeni yetenek yok, kapsam ve ölçüt değişmez; (2) yeni sayfa, alan, izin, uç nokta, veri şeması ya da görünen metin yok, sözleşme, ayar ve bağımlılık değişmez, başka modül yok; (3) önce kırmızı sonra yeşil test; (4) kayıtta hata, kök neden ve test. Paket `approved` ya da `ready-for-dev` olmalı. — *Paket token'ın yarısıydı; kod yine onaylı paketle.*
-- **L28.** Küçük düzeltmenin beş satırı (MP6) kayda beş ayrı girdidir. Kapsam aşılır ya da belirsizse takım karar vermez, durur, "bu iş pakete döner" der. Denetim aynen; denetçi brifine hata kaydı ya da paketin ilgili satırı girer. — *Kısa yol yalnız paketi atlar.*
+- **L28.** Küçük düzeltmenin beş satırı (MP6) kayda beş ayrı girdidir. Kapsam aşılır ya da belirsizse takım karar vermez, durur, "bu iş pakete döner" der. Denetim aynen; denetçi brifine belirti (teşhis değil) ya da paketin ilgili satırı girer. — *Kısa yol yalnız paketi atlar.*
 
 ## 6. Kayıtlı değişiklik ve teslim
 - **L29.** Kayıtlı değişiklikten önce sahnelenen fark iki kademede gözden geçirilir: dosya listesi, sonra satır satır. Uzun sürecek ya da izin isteyecek komuttan önce sohbete tek satır uyarı. — *Başkasının dosyası kayda girdi; izin 16 saat bekledi.*
@@ -128,8 +128,8 @@ Kurallar çekirdek kart ve takım kartıdır (`.ees/cards/lane.md`, L…). Araç
    (tanımı kule komutunda "Kapanmış hat") söyle, dur. Atama var ve kapanmamışsa bu sohbet devirdir, yeni takım değil.
 4. **Kimlik.** Atamadaki kodu anarak bir kez, tek mesajda sor: "Atamadaki geliştirici (G-02) siz misiniz? Düzenin sahibi
    de siz misiniz?" İlkine "hayır" → sohbet yalnız okur. "Başla", "Onayla" ve "Kabul" bu kişinindir (bu metinde "kişi").
-   Denemede onay ve kabul yalnız kişi ikincisine "evet" dediyse geçer (MP34); demediyse `onay bekliyor` yazılır, sahibin
-   cevabı kuleden gelir. İki cevap açılış `durum` girdisine yazılır.
+   Denemede onay ve kabul yalnız kişi ikincisine "evet" dediyse geçer (MP34); demediyse `onay bekliyor` yazılır; söz
+   yalnız sahip bu sohbete gelip "sahibim" diyerek verirse geçer (kule onay taşımaz, T11). İki cevap açılış `durum` girdisine yazılır.
 5. **Yük.** Mac'te `sysctl -n vm.loadavg` (ilk sayı), Windows'ta işlemci yüzdesi. Eşik üstündeyse (12 / %80) bekle ve söyle;
    kişi "yine de" derse başla. Derleme ve bütün testlerden önce yeniden ölç.
 6. **Oku.** `brif` girdileri (belge yolları ve sürümü, kimlik, risk, seviye ve efor önerisi, envanter satırı ve örnek
@@ -138,8 +138,8 @@ Kurallar çekirdek kart ve takım kartıdır (`.ees/cards/lane.md`, L…). Araç
    kayıtlı değişiklikten oku. Kayıtta `durdurma istendi` varsa kişiye söyle, onun sözüyle dur; `durduruldu`yu durduran
    kişi yazar (`ct.md` T34). Dilim başında da bak.
 7. **İlk mesaj** (≤12 satır): ilk cümle durum; eksik envanter satırı, örnek görevler, seviye ve efor (yoksa sor; sohbet
-   standart seviyede); ilk iş; "başla" isteği. "Başla" gelince `cevap` yaz; kayıtta önceden `takım:` girdisi varsa ardından
-   `durum · devir alındı` yaz. İlk yazmadan önce kendi çalışma ağacını aç
+   standart seviyede); ilk iş; "başla" isteği. "Başla" gelince, kayıtta önceden `takım:` girdisi varsa önce sor: "önceki sohbet durdu mu?"; "evet"ten sonra
+   `cevap`, ardından `durum · devir alındı` yaz; yoksa yalnız `cevap`. İlk yazmadan önce kendi çalışma ağacını aç
    (`git worktree add`, dal adı `dal` girdisinden; Ç25); devirde ağaç varsa o kullanılır, kimlik sorusu ve "başla" yeni
    sohbette yeniden sorulur.
 
@@ -189,14 +189,13 @@ onun karar dosyasına girer; özeti kayda. Her soru ayrı `soru` girdisidir; cev
 
 ## Dilim döngüsü
 1. **Başta.** Dilim dalı takım dalından açılır (`git worktree add`); işçi dalı `<dilim dalı>-w<n>`. Yeni `cevap`/`sürüm`
-   oku; yükü ölç; işlerin dosya, sözleşme ve veri taşıma çakışmasını ölç; `durum` yaz.
+   oku; yükü ölç; tabanda testleri koş, kırmızıların adını ve hata metnini sakla (L22); işlerin dosya, sözleşme ve veri taşıma çakışmasını ölç; `durum` yaz.
 2. **İşçiler.** `ees-worker`, brif formdan; uzman iş kendi ajanına: görünen metin `ees-l10n`, rota `ees-integration`,
    modül sonu belgesi `ees-docs`. İşçinin dalını ve çalışma ağacını takım açar, adlarını brife yazar. Teslim notundaki model
    ve efor istenenden düşükse işi kabule sunma, aynı seviyede yeniden başlat.
 3. **Toplama.** Teslim notlarını al; işçi dallarını dilim dalına yerelde al; testleri birleşik koş. Taban kırmızısı
-   varsa yeni hatayı adla değil içerikle ayır: `python3 scripts/known_failures.py check <trx>` (trx:
-   `dotnet test … --logger "trx;LogFileName=<dosya>"`); çıkış 0 = yeni hata yok, 1 = yeni hata, 2 ve 3 = doğrulanmadı:
-   0 dışında dur. Araç koşmazsa söyle, elle karşılaştır.
+   varsa yeni hatayı adla değil içerikle ayır: adım 1'de sakladığın kırmızıların adı ve hata metniyle karşılaştır; yeni ad
+   ya da değişen metin yeni hatadır. Taban sonucu yoksa tabanda yeniden ölç; karşılaştırılamıyorsa dur, söyle (form §5).
 4. **Canlı deneme.** Ekran ya da uç nokta değiştiyse gerçek istekle uçtan uca; tarayıcıyı bu sohbet sürer; sonuç ve ekran
    görüntüsünün yolu `durum`a. Adımlar `.ees/skills/live-check/SKILL.md`'de; deneme başarısızsa dilim teslime sunulmaz.
 5. **Denetim.** `ees-auditor`'a (`dilim` kipi) yalnız kapsam satırı (form); risk etiketine göre `ees-security-auditor`,
@@ -206,8 +205,7 @@ onun karar dosyasına girer; özeti kayda. Her soru ayrı `soru` girdisidir; cev
    kapsam satırı ve ilk bulgu tablosu, başka hiçbir şey) ve yalnız yazdığı bulguların kapandığına bakar.
 6. **Kayıtlı değişiklik.** Önce `git diff --cached --name-only`, sonra `git diff --cached`; yalnız açık yolla ekle (Ç24).
    Uzun ya da izin isteyecek komuttan önce tek satır uyarı yaz.
-7. **Teslime hazır** (birleşik testler yeşil; dilimden önce de kırmızı olan taban kırmızısı varsa yeni hata 0 ve o
-   kırmızılar kabul mesajında adıyla (L22); her ölçüt bir teste bağlı) → `bitti` ve kabul mesajı (form). "Kabul" → `cevap`.
+7. **Teslime hazır** (tanımı L24) → `bitti` ve kabul mesajı (form). "Kabul" → `cevap`.
 8. **Kabulden sonra.** Kabul edilen dilim dalı takım dalına yerelde alınır. Yerel işçi dalları, temiz çalışma ağaçları,
    kendi PID'li süreçler ve portlar kaldırılır, yokluğu ölçülür; kirli ağaç ya da kaydedilmemiş iş varsa sor. Denetçi
    raporundaki geçici kopya yollarını listele; yalnız geçici klasör altındakileri kişinin "evet"iyle sil. Ölçüm
@@ -225,7 +223,7 @@ Devirde yeni sohbet aynı komutla açılır; kayıt, paket, dal ve varsa çalı�
 Biçim kule komutundaki gibidir: `takım: · <tür> · YYYY-AA-GG SS:DD · <metin>`; tek cümle, yazar, tür ve saat dahil en çok
 200 karakter, kural numarası yok, kişi yalnız koduyla. Yazmadan önce ölç:
 `printf '%s' '<girdi>' | LC_ALL=en_US.UTF-8 wc -m`. Yalnız eklenir; düzeltme yeni girdidir. Kayda yalnız durum
-değişince yazılır. Her girdiden önce bak: kendi "başla"ndan sonra başka sohbet "devir alındı" yazdıysa yazmayı bırak, söyle.
+değişince yazılır. Her girdiden önce bak: kendi "başla"ndan sonra başka sohbet "devir alındı" yazdıysa yazmayı bırak, söyle; kendi "devir alındı"ndan sonra yazmadığın bir `takım:` girdisi görürsen dur, kişiye sor.
 Örnekler `.ees/templates/lane-record.md`'de.
 
 ## Sohbette yazım

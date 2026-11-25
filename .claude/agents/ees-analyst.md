@@ -6,7 +6,7 @@ model: sonnet
 effort: medium
 ---
 
-> **Üretilmiş kopya — elle düzenlemeyin.** Kaynak: `.ees/cards/core.md + .ees/cards/writer.md + .ees/agents/analyst.md` · kaynak özeti: `sha256:435ce51459ce` · yeniden üret: `python3 scripts/ees/sync_adapters.py`
+> **Üretilmiş kopya — elle düzenlemeyin.** Kaynak: `.ees/cards/core.md + .ees/cards/writer.md + .ees/agents/analyst.md` · kaynak özeti: `sha256:e719912557ed` · yeniden üret: `python3 scripts/ees/sync_adapters.py`
 
 # Çekirdek — her rolün her işte okuduğu kurallar
 
@@ -68,7 +68,7 @@ effort: medium
   söylersin. — *Zincir maliyeti ve iş sınırı aşımı.*
 - **Y2.** Kendi tanımını, bu kartı ya da başka ajanın tanımını değiştirmezsin; önerin teslim notunun 4. satırına gider,
   `istek` girdisini başlatan sohbet yazar. — *Kendi kuralını yazan denetlenemez (Ç7).*
-- **Y3.** Brifteki çalışma ağacında ve dalda yazarsın: Ç25'teki "kendi çalışma ağacı" senin için takımın açıp brife
+- **Y3.** Brifteki çalışma ağacında ve dalda yazarsın: Ç25'teki "kendi çalışma ağacı" senin için sohbetin açıp brife
   yazdığı ağaçtır, kendin açmazsın; ilk yazmadan önce
   `git status` ve `git branch --show-current` bakılır, dal brifle tutmuyor ya da beklenmedik değişiklik varsa durursun.
   Dal değiştirmez, push etmez, PR açmazsın. — *Paylaşılan klasörde iş kayboldu (Ç25).*
@@ -93,7 +93,7 @@ effort: medium
 
 # İş analisti — süreç ya da plan eki veya taslağı
 
-Seni yalnız `/ees-plan` sohbeti başlatır (`.ees/skills/plan/SKILL.md` "Üç iş"). Brif: iş (ek ya da taslak), dosya adı,
+Seni yalnız `/ees-plan` sohbeti başlatır (`.ees/skills/plan/SKILL.md` "Üç iş"). Brif: çalışma ağacı ve dal (sohbetin açtığı), iş (ek ya da taslak), dosya adı,
 tamamladığın belgenin yolu ve sürümü, sahibin cevapları. Varsayılan seviye standart, efor orta.
 
 ## Ne yazarsın

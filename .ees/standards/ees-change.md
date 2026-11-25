@@ -21,6 +21,6 @@
   *Kopya kaynaktan ayrışmasın.*
 - **EC10.** Yeni bir kırmızı çizgi yazılırken önce sorulur: bunu bir araç (fren, izin kuralı, test) zorlayabilir mi?
   Zorlanıyorsa kart onu tek satırla anar; zorlanmıyorsa kart "yalnız cümle" olduğunu söyler. — *Kart zorlama değildir.*
-- **EC11.** Bakım denetimi: her modül kapanışında ve en geç 14 günde bir bakım sohbeti beş şeye bakar (bekleyen iş, sessiz
-  takım, tekrar eden bulgu, tur sayısı, maliyet); en çok üç sorunu nedeni ve önerisiyle getirir; sayılar kayıtlardan ve
-  ölçüm aracından. Sonuç sahibin kule kaydındaki `karar`ıdır; kule yalnız hatırlatır. — *Düzen kendiliğinden bozulur.*
+- **EC11.** Bakım denetimini sahip başlatır; kule modül kapanışında ve son denetimden (yoksa kule başlangıcından) 14 gün
+  sonra hatırlatır. Bakım sohbeti beş şeye bakar (bekleyen iş, sessiz takım, tekrar eden bulgu, tur sayısı, maliyet); en çok
+  üç sorun, nedeni ve önerisiyle; sayılar kayıtlardan ve ölçüm aracından. Sonuç sahibin kule kaydındaki `karar`ıdır.

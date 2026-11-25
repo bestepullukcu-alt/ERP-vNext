@@ -28,7 +28,7 @@ Seviye ve efor: <üst|standart|hafif> · <efor>
 paket · <paket yolu> @ <kayıt kimliği> · süreç <yol> · ek bölüm koşulları <yol> · ad taraması <sayı> · sır taraması <sayı>
 dilim · <dal> @ <kayıt kimliği> · taban <kayıt kimliği> · çalışma ağacı <yol> · paket <yol> · standart <kiracı, yetki, dil …> [· taban kırmızısı: <test adları>] [· belirti: <…> (küçük düzeltme; teşhis yazılmaz)]
 ```
-Ad ve sır taramasını takım kayıttan önce koşar (planlama komutundaki iki komut; sır sayısı aracın "uyarı" sayısıdır) ve sayıyı yazar. `dil` standardı çeviri denetimidir
+Ad ve sır taramasını takım kayıttan önce koşar (planlama komutundaki iki komut; sır sayısı aracın "uyarı" ve "not" toplamıdır) ve sayıyı yazar. `dil` standardı çeviri denetimidir
 (`.antigravity/rules/localization-standard.md`: her yeni anahtar her dilde, metin kaynak dosyasında); ayrı ajan yoktur.
 İkinci bakış: aynı denetçi oturumu, yeni kayıt kimliğiyle; oturum sürdürülemiyorsa satıra denetçinin ilk bulgu tablosu eklenir, başka hiçbir şey.
 Örnek: `dilim · lane/mod-0220-legal-entity-fu01-dl2 @ 3f2a9c1 · taban b4c5d6e · çalışma ağacı <yol> · paket …/MOD-0220-FU01-legal-entity-tax.md · standart kiracı, yetki, dil`
@@ -55,7 +55,7 @@ Paket onaylansın mı?
 2 İkinci araca baktır — onay yok; ikinci aracın metni hazırlanır
 3 Geri gönder — onay yok; yazar bir kez düzeltir
 ```
-Denemede "Onayla" yalnız bu kişi açılışta sahip olduğunu söylediyse geçer (MP34); değilse takım `onay bekliyor` yazar, sahibin cevabı kuleden gelir.
+Denemede "Onayla" yalnız bu kişi açılışta sahip olduğunu söylediyse geçer (MP34); değilse takım `onay bekliyor` yazar ve söz yalnız sahip bu sohbete gelip "sahibim" diyerek verirse geçer; kule onay taşımaz (`ct.md` T11).
 Örnek: `Paket: MOD-0220-FU01 — Legal Entity vergi bilgisi @ a1b2c3d · 0 engel, 2 not · riskli değil · açık soru 0`
 
 ## 5. Dilim kabul mesajı (açılışta kimliği sorulan kişiye)
@@ -64,13 +64,14 @@ DL-<n> "<kısa ad>" teslime hazır · <dilim dalı> @ <kayıt kimliği>
 Testler (birleşik): <komut> → <sonuç> [· taban kırmızısı <n>: <test adları>; yeni hata 0] · ölçütler: <AC-n listesi> her biri bir teste bağlı
 Canlı deneme: <ne denendi, sonuç, ekran görüntüsünün yolu> | yapılmadı (<neden>)
 Denetim: <UYGUN|KOŞULLU|UYGUN DEĞİL> · itiraz: <…> | yok
+[Son dilim: bağlantılar <var>/<gerekmez>/<eksik> · gerekmez: <satır: neden> · modül turu ve bütün modül denetimi: <sonuç> · belgeler <n>/6]
 DL-<n> için sözünüz:
 1 Kabul (önerilen: <neden> | önerilmiyor: <neden>) — dilim takım dalına yerelde alınır; GitHub'a bir şey gitmez
 2 Geri gönder — kabul yok; bir düzeltme (Ç16)
 ```
-Denemede "Kabul" yalnız bu kişi açılışta sahip olduğunu söylediyse geçer; değilse takım `onay bekliyor` yazar, sahibin cevabı kuleden gelir.
+Denemede "Kabul" de onay mesajındaki gibidir: yalnız sahibin bu sohbetteki kendi sözüyle geçer; kule taşımaz.
+Taban kırmızısı = dilim başında tabanda ölçülen kırmızı (L22); karşılaştırma ad ve hata metniyle (`dotnet test … --logger "trx;LogFileName=<dosya>"`, geçici klasöre); taban sonucu yoksa (ör. devirde) tabanın kayıt kimliğinde yeniden ölçülür, ölçülemiyorsa dilim sunulmaz.
 Küçük düzeltmede `DL-<n>` yerine `düzeltme <n>`, ölçüt listesi yerine yeniden üretme testi yazılır.
-Örnek: `DL-1 "LE vergi alanları" teslime hazır · 48/48 yeşil · AC-1…AC-3 bağlı · denetim UYGUN · Kabul · Geri gönder`
 
 ## 6. Küçük düzeltmenin beş girdisi (takım kaydına, ayrı ayrı)
 ```text
@@ -92,9 +93,9 @@ Sizden istenen: <tek şey> | Şu an sizden bir şey beklenmiyor.
 Ölçüm: <süre> · <token> · seviye <…> · <dokunuş> dokunuş · +<eklenen>/−<silinen> satır · denetim <bulgu>/<düzeltilen>/<itiraz> · uyarı <n>[: <adları>] (ölçülemeyen: bildirilmedi)
 ```
 - Dokunuş = kişinin o dilimde yazdığı mesaj ve verdiği onay sayısı.
-- İtiraz = takımın ya da kişinin yanlış bulduğu bulgu (L26'ya göre zaten kayıtta).
+- Denetim = ilk bulgu tablosundaki tekil bulgu / ikinci bakışta kapandığı doğrulanan / itiraz (takımın ya da kişinin yanlış bulduğu bulgu; L26'ya göre kayıtta).
 - Uyarı = ölçüm aracının kendi uyarıları; toplam token uyarısı ilk üç dilimde yalnız bilgidir, eşik o üç ölçümle yeniden konur (`.ees/standards/ees-change.md` yoluyla).
-- Satır farkı = `git diff --shortstat`; pakette paket ve karar dosyasının farkı.
+- Satır farkı = `git diff --shortstat <taban>..<dilim dalı>`; pakette `git diff --shortstat $(git merge-base HEAD main)..HEAD -- <paket> <karar dosyası>`.
 - Satır kayda da `durum` girdisi olarak yazılır (örnek `.ees/templates/lane-record.md`'de).
 - Paket aşaması aynı satırı "paket" adıyla kullanır; kendi dokunuş hedefi yoktur.
 

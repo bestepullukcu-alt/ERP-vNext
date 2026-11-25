@@ -92,7 +92,7 @@ Kısaltma: T… `cards/ct.md`, L… `cards/lane.md`, Ç… `cards/core.md`, Y…
 | ct_route.py | yerini aldı (kısmen): T20 |
 | status_report.py, status_report_v2.py | yerini aldı: T37, templates/ct-summary.md |
 | flow_metrics.py | yerini aldı: T35 |
-| run_record.py | yerini aldı: scripts/ees/ees_run_record.py |
+| run_record.py | karar bekliyor: komut kanıtının yeni karşılığı yok |
 | merge_append_only.py | donuk, üretilmez: yeni akış defter yazmaz |
 | approvals.tsv, reviews.tsv, append-only-exceptions.tsv, POLICY-START.md, POLICY-REVIEW-START.md, POLICY-DISPATCH-REVIEW-START.md, POLICY-BRANCH-START.md | donuk, üretilmez: değişmez geçmiş; CI'daki yalnız ekleme kontrolü sürer |
 | approvers.tsv | karar bekliyor: canlı biçimde onaylayanların listesi olabilir |

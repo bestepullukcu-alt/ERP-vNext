@@ -64,7 +64,7 @@ Dikkat (yalnız varsa) · Ayrıntı (yalnız sahip "ayrıntı" deyince).
 - **Sırada:** takım başına bir sonraki adım, tek satır.
 - **Dikkat:** yalnız varsa: (a) kayıtta `dal` girdisi olmayan `lane/` dalı: dal adı, son kayıtlı değişikliği kimin ne zaman
   yaptığı, "kendisine sorulmalı"; (b) devir: sohbet uzadı, devir önerisi; ya da yedek kişi kendi kule sohbetini açtı (kodu, saati); (c) bakım denetiminin zamanı geldi (son denetimin
-  tarihi kule kaydındaki bakım denetimi `karar` girdisinden; `.ees/standards/ees-change.md` EC11): kule modül kapanışında ve 14 günden sonra hatırlatır; (d) kulenin çalıştığı kopya ana dalın gerisinde: kule
+  tarihi kule kaydındaki bakım denetimi `karar` girdisinden, hiç yoksa kulenin başlangıç tarihinden; denetimi sahip başlatır; `.ees/standards/ees-change.md` EC11): kule modül kapanışında ve 14 günden sonra hatırlatır; (d) kulenin çalıştığı kopya ana dalın gerisinde: kule
   eski kural dosyalarıyla çalışıyor olabilir (kaç kayıtlı değişiklik geride olduğu bir kez).
 - **Ayrıntı:** yalnız sahip "ayrıntı" deyince; varsayılan raporda yoktur. Takım başına biten iş · hata · süre · token ·
   maliyet, bildirimin dosya yoluyla; kulenin kendi oturumunun süresi ve token'ı (ölçüm aracından); pilot hedefleri: dilim
