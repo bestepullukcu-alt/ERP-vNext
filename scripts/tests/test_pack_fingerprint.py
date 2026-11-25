@@ -903,5 +903,30 @@ class ContainerGuard(Case):
         pf.parse_pack(edit(BASE, "- L-2: kayıt", "- <X-a>: <adımın bu paketteki karşılığı>\n- L-2: kayıt"))
 
 
+class Round4Compatibility(Case):
+    def test_n3_table_right_after_an_allowed_sub_heading_is_accepted(self):
+        """N3: izinli alt başlık (bölüm 2–6, K-) tablodan önce başlık sayılır; değerler boş satırlı hâliyle aynı."""
+        glued = edit(BASE, "İşlemler\n\n| Adım", "### İşlemler\n| Adım")
+        spaced = edit(BASE, "İşlemler\n\n| Adım", "### İşlemler\n\n| Adım")
+        self.assertEqual(fp(glued), fp(spaced))
+        self.assertIsNotNone(pf.parse_pack(glued).process)
+        for where, new_text in (("## 7. Açık kararlar\n", "## 7. Açık kararlar\n### Kararlar\n"),
+                                ("## 1. Ne ve neden\n", "## 1. Ne ve neden\n### Amaç\n")):
+            with self.subTest(where=where):
+                with self.assertRaises(pf.PackError) as cm:
+                    pf.parse_pack(edit(BASE, where, new_text))
+                self.assertIn("alt başlık olmaz", str(cm.exception))
+
+    def test_n4_placeholder_list_item_stays_text(self):
+        """N4: `- <METOT /yol>` geçerli öznitelik sözdizimi değildir, metin kalır; gerçek etiketler hâlâ HTML bloğudur."""
+        for item in ("- <METOT /yol>", "- <izin.anahtarı>", "- <METOT /yol> ve `<izin.anahtarı>`"):
+            with self.subTest(item=item):
+                pf.parse_pack(edit(BASE, "- Kapsam: kayıt", item + "\n- Kapsam: kayıt"))
+        for item in ("- <div>", '- <div class="x">', "- <table>", "- <details>", "- <br/>", "- <span id=a>", "- </custom-tag>"):
+            with self.subTest(item=item):
+                with self.assertRaises(pf.PackError):
+                    pf.parse_pack(edit(BASE, "- Kapsam: kayıt", item + "\n- Kapsam: kayıt"))
+
+
 if __name__ == "__main__":
     unittest.main()

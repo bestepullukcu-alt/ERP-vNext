@@ -95,7 +95,10 @@ _BLOCK_TAGS = ("pre|script|style|textarea|address|article|aside|base|basefont|bl
                "summary|table|tbody|td|tfoot|th|thead|title|tr|track|ul")
 # CommonMark HTML bloğu başlangıcı: `<!` `<?` (tür 2–5), bilinen blok etiketi (tür 1, 6), satırda tek başına tam etiket (tür 7).
 # `<X-a>: …`, `<Amaç, bir cümle.>` gibi yer tutucular blok başlatmaz.
-HTML_START = re.compile(rf"^(?:<[!?]|</?(?:{_BLOCK_TAGS})(?=[\s/>]|$)|</?[A-Za-z][A-Za-z0-9-]*(?:\s[^<>]*)?/?>\s*$)", re.I)
+# tür 7: geçerli öznitelik sözdizimi (ad, isteğe bağlı `=değer`); `<METOT /yol>`, `<izin.anahtarı>` etiket değildir
+_ATTR = r"""\s+[A-Za-z_:][A-Za-z0-9_.:-]*(?:\s*=\s*(?:[^\s"'=<>`]+|'[^']*'|"[^"]*"))?"""
+_COMPLETE_TAG = rf"(?:<[A-Za-z][A-Za-z0-9-]*(?:{_ATTR})*\s*/?>|</[A-Za-z][A-Za-z0-9-]*\s*>)\s*$"
+HTML_START = re.compile(rf"^(?:<[!?]|</?(?:{_BLOCK_TAGS})(?=[\s/>]|$)|{_COMPLETE_TAG})", re.I)
 PIPELESS_RULE = re.compile(r"^\|?[ \t]*:?-+:?[ \t]*(\|[ \t]*:?-+:?[ \t]*)+\|?$")
 AC_ITEM = re.compile(r"^- \[[ xX]\] AC-([1-9][0-9]*) \((zorunlu|isteğe bağlı)\) — (\S.*)$")
 STEP_TAG = re.compile(r"(?:^|[ \t])·[ \t]*adım:[ \t]*(.*?)[ \t]*(?=[ \t]·[ \t]|$)")
@@ -460,7 +463,8 @@ def parse_pack(text: str) -> Pack:
         is_table = s.startswith("|")
         if not is_table and PIPELESS_RULE.match(s):
             raise PackError(f"satır {no}: '|' ile başlamayan tablo okunamaz")
-        body.append({"no": no, "norm": norm_text(raw), "sec": current, "fenced": False, "table": is_table, "raw": s})
+        body.append({"no": no, "norm": norm_text(raw), "sec": current, "fenced": False, "table": is_table, "raw": s,
+                     "subheading": bool(hm)})          # izinli alt başlık (### …): tablodan önce başlık sayılır
     if fence is not None:
         raise PackError("kapanmayan kod çiti var: sonrası kesin okunamaz")
 
@@ -488,7 +492,7 @@ def parse_pack(text: str) -> Pack:
         while j < len(body) and body[j]["table"]:
             j += 1
         group = body[i:j]
-        if i > 0 and body[i - 1]["norm"] and not body[i - 1].get("heading"):
+        if i > 0 and body[i - 1]["norm"] and not (body[i - 1].get("heading") or body[i - 1].get("subheading")):
             raise PackError(f"satır {group[0]['no']}: tablodan hemen önce boş satır ya da başlık olmalı (önceki satırın "
                             "devamı ya da listenin parçası sayılabilir)")
         parsed = [split_cells(b["raw"]) for b in group]
