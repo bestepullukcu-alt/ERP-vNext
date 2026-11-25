@@ -9,8 +9,30 @@ değişince yalnız bu dosya ve üreticideki eşleme tablosu değişir, kartlar 
 | Seviye | Ne için | Örnek işler |
 |---|---|---|
 | **Üst** | Yanlışı herkesi durdurabilecek ya da güvenliği bozabilecek iş; uzun, belirsiz, çok adımlı akıl yürütme | modül paketi; onay akışı, komut freni, birleştirmeyi durduran kontrol; yüksek etkili kör denetim; kule karar hazırlığı |
-| **Standart** | Varsayılan yazma ve denetim | işçi kodu ve testi; olağan kör denetim; belge ajanı; iş analizi taslağı; hat koordinasyonu; modül araştırması |
-| **Hafif** | Kuralı belli, çıktısı araçla doğrulanan, çok tekrarlanan iş | çeviri dosyası doldurma; çeviri denetimi; dosya ve yol tarama; özet satırı; biçim düzeltme |
+| **Standart** | Varsayılan yazma ve denetim | işçi kodu ve testi; olağan kör denetim; belge ajanı; iş analizi taslağı; hat koordinasyonu; modül araştırması; çeviri dosyası yazımı (düşük efor) |
+| **Hafif** | Kuralı belli, çıktısı araçla doğrulanan, çok tekrarlanan iş | çeviri denetimi (`resx-check`); dosya ve yol tarama; özet satırı; biçim düzeltme |
+
+Çeviri dosyası yazımı hafif seviyeye bırakılmaz: Çince, Arapça ve Rusça yazımı en hafif modele verilmez (5. başlık
+kararı B5; envanter bulgusu, olay ölçülmedi; maliyeti 8. başlıkta ölçülür). Çevirinin kontrolü hafif kalır.
+
+### Ajanların varsayılanı (5. başlık, karar B5)
+
+Tanımdaki seviye varsayılandır; brif başka seviye diyorsa başlatan sohbet çağrıda modeli verir (B4).
+
+| Ajan | Seviye | Efor |
+|---|---|---|
+| `ees-analyst` | standart | orta |
+| `ees-pack-author` | üst | yüksek |
+| `ees-auditor` | standart (riskli pakette üst, MP33) | yüksek |
+| `ees-worker` | standart | orta |
+| `ees-security-auditor` | üst | yüksek |
+| `ees-l10n` | standart | düşük |
+| `ees-integration` | standart | orta |
+| `ees-docs` | standart | orta |
+
+`ees-auditor` ve `ees-l10n`'un eforu seviyenin eşlemedeki eforundan farklıdır; üreticinin eşleme tablosu seviye başına tek
+efor taşıdığı için bu ikisinin kaynağı `tier` yazmaz, model ve efor `adapters.json`'daki hedefte açıkça yazılır
+(`sonnet` · `high`, `sonnet` · `low`).
 
 ## 2. Seçim ve yükseltme
 
@@ -64,7 +86,8 @@ Yeni araç EES sahibinin önerisi ve Karar Kurulu onayıyla eklenir (rehber §5,
 
 ## 4. Eşleme nerede durur
 
-- Kaynak dosyanın başlığı yalnız `tier: top | standard | light` ve `card` alanlarını yazar; ajan tanımları henüz yeniden kurulmadı.
+- Kaynak dosyanın başlığı yalnız `tier: top | standard | light` ve `card` alanlarını yazar; ajan tanımları `.ees/agents/`'ta
+  (5. başlık). Seviyenin eforundan farklı eforlu ajan `tier` yazmaz (§1, ajanların varsayılanı).
 - Üreticinin girdi dosyasında araç başına `tier_map`: seviye → (model, efor). Üretici kopyaya aracın kendi alanını yazar.
 - Seçilen ve gerçekten kullanılan seviye, model ve efor çalıştırma kaydına girer (çalıştırma kaydı şablonu henüz yeniden kurulmadı).
 

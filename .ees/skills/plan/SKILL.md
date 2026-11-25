@@ -24,12 +24,12 @@ söyle. Sahiple yazım: ilk cümle sonuç; kişi ayrıntı istemedikçe en çok 
    yazılmaz, sahibe sorulur.
 3. **Taslak** — hiç belge yok ve sahip "taslak yazılsın" dedi: sahibi seçmeli sorularla dinle, taslağı yaz.
 
-Ek ve taslağı sohbetin başlattığı iş analisti ajanı yazar (talimatı 5. başlıkta yeniden kurulur; kurulana dek sohbet bu
-kurallarla kendisi yazar). Satır 1: sınıf ve sürüm; ekte tamamladığı belgenin sürümü de. Satır 2: "EES pilot taslağı, diğer
-birimin onayı yok; öneridir." Ek ve taslak öneridir: belgeyi yeniden yazmaz (şablona çevirmez, özetleyip yerine koymaz, ayrıca
-denetlemez); sıra, bağlılık, öncelik ve kapsam kişinin kararıdır; onaysız öneriye hiçbir takım dayanmaz. Yalnız bizim
-yazdığımız taslakta tek satır: "Blueprint'te / SAP'de / Oracle'da nasıl". Diğer birimin belgesi yeniden sınanmaz; itiraz
-yöneticiye giden bir sorudur. Modül kimliği uydurulmaz: Blueprint'te olmayan satır "aday" yazılır.
+Ek ve taslağı sohbetin başlattığı iş analisti ajanı (`ees-analyst`) bu kurallarla yazar. Satır 1: sınıf ve sürüm; ekte
+tamamladığı belgenin sürümü de. Satır 2: "EES pilot taslağı, diğer birimin onayı yok; öneridir." Ek ve taslak öneridir:
+belgeyi yeniden yazmaz (şablona çevirmez, özetleyip yerine koymaz); sıra, bağlılık, öncelik ve kapsam kişinin kararıdır;
+onaysız öneriye hiçbir takım dayanmaz. Yalnız bizim yazdığımız taslakta tek satır: "Blueprint'te / SAP'de / Oracle'da
+nasıl". Diğer birimin belgesi yeniden sınanmaz; itiraz yöneticiye giden bir sorudur. Modül
+kimliği uydurulmaz: Blueprint'te olmayan satır "aday" yazılır.
 
 ## Sınıf ve ad
 - Önce yalnız ilk satır okunur (açmak sayılmaz); sınıf izin verene dek başka hiçbir şey okunmaz. Yönetici sınıf sorusunu

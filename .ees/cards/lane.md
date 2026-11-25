@@ -14,7 +14,7 @@
 
 ## 2. Kayıt ve dal
 - **L9.** Takımın tek kaydı kayıt klasöründe `lanes/<modül>.md`'dir (depo dışı); takım yalnız ekler, girdisi `takım:` önekiyle başlar; önekli girdi karar ya da onay değildir. — *Yapay zekânın sesi kişinin sözünden ayrılır.*
-- **L10.** Türler: `durum`, `soru`, `istek`, `onay bekliyor`, `bitti`, `kapandı`, `cevap` (sahibin takım sohbetindeki sözü, aynen); başka takımın işi `istek`tir. Soru `kime: <kod>` ya da `kime: sahip` taşır; yoksa sahibedir. Açılışta ve dilim başında yeni `cevap` ve `sürüm` okunur; kayda yalnız durum değişince yazılır. — *Kule bunları okur.*
+- **L10.** Türler: `durum`, `soru`, `istek`, `onay bekliyor`, `bitti`, `kapandı`, `cevap` (kişinin takım sohbetindeki sözü, aynen); başka takımın işi `istek`tir. Soru `kime: <kod>` ya da `kime: sahip` taşır; yoksa sahibedir. Açılışta ve dilim başında yeni `cevap` ve `sürüm` okunur; kayda yalnız durum değişince yazılır. — *Kule bunları okur.*
 - **L11.** Dal `lane/mod-<no>-<kısa-ad>`, dilim `…-dl<n>` (T28); `AGENTS.md` §9'daki `feature/` eski düzendir. İşçi dalları yerelde kalır; takım onları dilim dalına yerelde alır, testleri birleşik koşar. Uygulamayı aynı anda tek iş çalıştırır; başka oturumdaysa önce sorar. — *Kule `lane/`ı tarar; iki sunucu yanlış kırmızı verdi.*
 - **L12.** Dilim kabulünde yerel işçi dalları, temiz çalışma ağaçları, süreçler, portlar kaldırılır, yokluğu ölçülür; kirli ağaç ya da kaydedilmemiş iş varsa sorar; uzak dal silmek kişinindir. — *Artık klasörler birikti.*
 
@@ -42,7 +42,7 @@
 
 ## 6. Kayıtlı değişiklik ve teslim
 - **L29.** Kayıtlı değişiklikten önce sahnelenen fark iki kademede gözden geçirilir: dosya listesi, sonra satır satır. Uzun sürecek ya da izin isteyecek komuttan önce sohbete tek satır uyarı. — *Başkasının dosyası kayda girdi; izin 16 saat bekledi.*
-- **L30.** Denemede GitHub'a hiçbir şey gitmez; dilimin teslimi takım dalındaki yerel kayıtlı değişiklik ve sahibin takım sohbetindeki "Kabul" sözüdür, kayda aynen. — *Kabul yapanın değildir (T10).*
+- **L30.** Denemede GitHub'a hiçbir şey gitmez; dilimin teslimi takım dalındaki yerel kayıtlı değişiklik ve kişinin takım sohbetindeki "Kabul" sözüdür, kayda aynen. — *Kabul yapanın değildir (T10).*
 - **L31.** Başka sahibin modülüne dokunan değişiklikte önce o sahibin sözü, en küçük ekleme, o sahibin incelemesi. — *XMC-001.*
 
 ## 7. Soru, rapor, devir
@@ -54,7 +54,7 @@
 - **L35.** Ortak ön yüz parçası yeniden yazılmaz: önce var mı bakılır, varsa kullanılır, gömülüyse küçük bir çıkarma dilimi. — *Aynı parça yeniden yazıldı.*
 
 ## 9. Başka başlıkta
-- 5: ajan adları ve talimatları, liste sayfası kontrolü.
+- 5: ajanlar `.ees/agents/`, adları `/ees-lane`'de.
 - 6: tarayıcılı doğrulayıcı beceri; yarım modül devralmanın eski adımları.
 - 7: ikinci aracın kendiliğinden çalışması; ucuz kapsam yargıcı.
 - 9: gönderme öncesi tarama.

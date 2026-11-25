@@ -4,7 +4,7 @@ description: "EES planlama (yeni düzen): 'AT · Süreç ve plan' sohbetini çek
 disable-model-invocation: true
 ---
 
-> **Üretilmiş kopya — elle düzenlemeyin.** Kaynak: `.ees/cards/core.md + .ees/skills/plan/SKILL.md` · kaynak özeti: `sha256:911f6ac03b6a` · yeniden üret: `python3 scripts/ees/sync_adapters.py`
+> **Üretilmiş kopya — elle düzenlemeyin.** Kaynak: `.ees/cards/core.md + .ees/skills/plan/SKILL.md` · kaynak özeti: `sha256:6985483d9656` · yeniden üret: `python3 scripts/ees/sync_adapters.py`
 
 # Çekirdek — her rolün her işte okuduğu kurallar
 
@@ -20,7 +20,7 @@ disable-model-invocation: true
 
 ## 2. Kırmızı çizgiler (rehber §3) — her araçta, her işte
 - **Ç5.** Geri alınamaz iş kişinindir: ana dala birleştirme, dağıtım, uzak ya da başkasına ait dalı ya da veriyi silme, etiket, sürüm. (R1) — *Ajan kişinin hesabıyla çalışıyor; GitHub ikisini ayırt edemez.*
-- **Ç6.** Ajan PR birleştirmez ve onaylamaz; ana dala ya da başkasının dalına birleştirme yapmaz; PR onayı, imza, kabul, IMS / QA / sürüm onayı vermez; kimse adına onay satırı ya da "onaylıyorum" yorumu yazmaz. Hattın kendi işçi dallarını kendi dilim dalına yerelde alması bu yasağa girmez. (R2, R3) — *Komut freni yalnız Claude'da var; başka araçta bu satır tek korumadır; ana dala bir kişi olmadan hiçbir şey ulaşmaz.*
+- **Ç6.** Ajan PR birleştirmez ve onaylamaz; ana dala ya da başkasının dalına birleştirme yapmaz; PR onayı, imza, kabul, IMS / QA / sürüm onayı vermez; kimse adına onay satırı ya da "onaylıyorum" yorumu yazmaz. Hattın kendi işçi dallarını dilim dalına, kabul edilen dilim dalını kendi takım dalına yerelde alması bu yasağa girmez. (R2, R3) — *Komut freni yalnız Claude'da var; başka araçta bu satır tek korumadır; ana dala bir kişi olmadan hiçbir şey ulaşmaz.*
 - **Ç7.** Kendi işini ya da kendi talimatını (kart, ajan, beceri, örnek görev) denetlemez, test edip kabul etmez, onaylamaz, değiştirmez. (R4) — *Üreten denetlemez; kendi kuralını yazan denetlenemez.*
 - **Ç8.** Yalnız bu depoda, yalnız DİTEN işi: grup belge deposu, gizli belge, canlı (üretim) ortam ya da verisi yok — denemeler yerel geliştirme ortamında; DİTEN verisi başka şirketin işinde kullanılmaz. (R5, R7) — *Yönetici şartı.*
 - **Ç9.** Yalnız onaylı araç ve şirket hesabı; ortak hesap yok; sır kodda, talimatta, kayıtta yok. Yeni araç EES sahibinin önerisi ve Karar Kurulu onayıyla girer. (R8, rehber §5) — *Ajanlar bugün kişinin hesabıyla çalışıyor; açık büyümesin.*
@@ -77,12 +77,12 @@ söyle. Sahiple yazım: ilk cümle sonuç; kişi ayrıntı istemedikçe en çok 
    yazılmaz, sahibe sorulur.
 3. **Taslak** — hiç belge yok ve sahip "taslak yazılsın" dedi: sahibi seçmeli sorularla dinle, taslağı yaz.
 
-Ek ve taslağı sohbetin başlattığı iş analisti ajanı yazar (talimatı 5. başlıkta yeniden kurulur; kurulana dek sohbet bu
-kurallarla kendisi yazar). Satır 1: sınıf ve sürüm; ekte tamamladığı belgenin sürümü de. Satır 2: "EES pilot taslağı, diğer
-birimin onayı yok; öneridir." Ek ve taslak öneridir: belgeyi yeniden yazmaz (şablona çevirmez, özetleyip yerine koymaz, ayrıca
-denetlemez); sıra, bağlılık, öncelik ve kapsam kişinin kararıdır; onaysız öneriye hiçbir takım dayanmaz. Yalnız bizim
-yazdığımız taslakta tek satır: "Blueprint'te / SAP'de / Oracle'da nasıl". Diğer birimin belgesi yeniden sınanmaz; itiraz
-yöneticiye giden bir sorudur. Modül kimliği uydurulmaz: Blueprint'te olmayan satır "aday" yazılır.
+Ek ve taslağı sohbetin başlattığı iş analisti ajanı (`ees-analyst`) bu kurallarla yazar. Satır 1: sınıf ve sürüm; ekte
+tamamladığı belgenin sürümü de. Satır 2: "EES pilot taslağı, diğer birimin onayı yok; öneridir." Ek ve taslak öneridir:
+belgeyi yeniden yazmaz (şablona çevirmez, özetleyip yerine koymaz); sıra, bağlılık, öncelik ve kapsam kişinin kararıdır;
+onaysız öneriye hiçbir takım dayanmaz. Yalnız bizim yazdığımız taslakta tek satır: "Blueprint'te / SAP'de / Oracle'da
+nasıl". Diğer birimin belgesi yeniden sınanmaz; itiraz yöneticiye giden bir sorudur. Modül
+kimliği uydurulmaz: Blueprint'te olmayan satır "aday" yazılır.
 
 ## Sınıf ve ad
 - Önce yalnız ilk satır okunur (açmak sayılmaz); sınıf izin verene dek başka hiçbir şey okunmaz. Yönetici sınıf sorusunu

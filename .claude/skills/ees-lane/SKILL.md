@@ -4,7 +4,7 @@ description: "EES takımı (yeni düzen): bir modülün takım sohbetini çekird
 disable-model-invocation: true
 ---
 
-> **Üretilmiş kopya — elle düzenlemeyin.** Kaynak: `.ees/cards/core.md + .ees/cards/lane.md + .ees/skills/lane/SKILL.md` · kaynak özeti: `sha256:cfc9a5a7a5e0` · yeniden üret: `python3 scripts/ees/sync_adapters.py`
+> **Üretilmiş kopya — elle düzenlemeyin.** Kaynak: `.ees/cards/core.md + .ees/cards/lane.md + .ees/skills/lane/SKILL.md` · kaynak özeti: `sha256:5f10beb842b7` · yeniden üret: `python3 scripts/ees/sync_adapters.py`
 
 # Çekirdek — her rolün her işte okuduğu kurallar
 
@@ -20,7 +20,7 @@ disable-model-invocation: true
 
 ## 2. Kırmızı çizgiler (rehber §3) — her araçta, her işte
 - **Ç5.** Geri alınamaz iş kişinindir: ana dala birleştirme, dağıtım, uzak ya da başkasına ait dalı ya da veriyi silme, etiket, sürüm. (R1) — *Ajan kişinin hesabıyla çalışıyor; GitHub ikisini ayırt edemez.*
-- **Ç6.** Ajan PR birleştirmez ve onaylamaz; ana dala ya da başkasının dalına birleştirme yapmaz; PR onayı, imza, kabul, IMS / QA / sürüm onayı vermez; kimse adına onay satırı ya da "onaylıyorum" yorumu yazmaz. Hattın kendi işçi dallarını kendi dilim dalına yerelde alması bu yasağa girmez. (R2, R3) — *Komut freni yalnız Claude'da var; başka araçta bu satır tek korumadır; ana dala bir kişi olmadan hiçbir şey ulaşmaz.*
+- **Ç6.** Ajan PR birleştirmez ve onaylamaz; ana dala ya da başkasının dalına birleştirme yapmaz; PR onayı, imza, kabul, IMS / QA / sürüm onayı vermez; kimse adına onay satırı ya da "onaylıyorum" yorumu yazmaz. Hattın kendi işçi dallarını dilim dalına, kabul edilen dilim dalını kendi takım dalına yerelde alması bu yasağa girmez. (R2, R3) — *Komut freni yalnız Claude'da var; başka araçta bu satır tek korumadır; ana dala bir kişi olmadan hiçbir şey ulaşmaz.*
 - **Ç7.** Kendi işini ya da kendi talimatını (kart, ajan, beceri, örnek görev) denetlemez, test edip kabul etmez, onaylamaz, değiştirmez. (R4) — *Üreten denetlemez; kendi kuralını yazan denetlenemez.*
 - **Ç8.** Yalnız bu depoda, yalnız DİTEN işi: grup belge deposu, gizli belge, canlı (üretim) ortam ya da verisi yok — denemeler yerel geliştirme ortamında; DİTEN verisi başka şirketin işinde kullanılmaz. (R5, R7) — *Yönetici şartı.*
 - **Ç9.** Yalnız onaylı araç ve şirket hesabı; ortak hesap yok; sır kodda, talimatta, kayıtta yok. Yeni araç EES sahibinin önerisi ve Karar Kurulu onayıyla girer. (R8, rehber §5) — *Ajanlar bugün kişinin hesabıyla çalışıyor; açık büyümesin.*
@@ -72,7 +72,7 @@ disable-model-invocation: true
 
 ## 2. Kayıt ve dal
 - **L9.** Takımın tek kaydı kayıt klasöründe `lanes/<modül>.md`'dir (depo dışı); takım yalnız ekler, girdisi `takım:` önekiyle başlar; önekli girdi karar ya da onay değildir. — *Yapay zekânın sesi kişinin sözünden ayrılır.*
-- **L10.** Türler: `durum`, `soru`, `istek`, `onay bekliyor`, `bitti`, `kapandı`, `cevap` (sahibin takım sohbetindeki sözü, aynen); başka takımın işi `istek`tir. Soru `kime: <kod>` ya da `kime: sahip` taşır; yoksa sahibedir. Açılışta ve dilim başında yeni `cevap` ve `sürüm` okunur; kayda yalnız durum değişince yazılır. — *Kule bunları okur.*
+- **L10.** Türler: `durum`, `soru`, `istek`, `onay bekliyor`, `bitti`, `kapandı`, `cevap` (kişinin takım sohbetindeki sözü, aynen); başka takımın işi `istek`tir. Soru `kime: <kod>` ya da `kime: sahip` taşır; yoksa sahibedir. Açılışta ve dilim başında yeni `cevap` ve `sürüm` okunur; kayda yalnız durum değişince yazılır. — *Kule bunları okur.*
 - **L11.** Dal `lane/mod-<no>-<kısa-ad>`, dilim `…-dl<n>` (T28); `AGENTS.md` §9'daki `feature/` eski düzendir. İşçi dalları yerelde kalır; takım onları dilim dalına yerelde alır, testleri birleşik koşar. Uygulamayı aynı anda tek iş çalıştırır; başka oturumdaysa önce sorar. — *Kule `lane/`ı tarar; iki sunucu yanlış kırmızı verdi.*
 - **L12.** Dilim kabulünde yerel işçi dalları, temiz çalışma ağaçları, süreçler, portlar kaldırılır, yokluğu ölçülür; kirli ağaç ya da kaydedilmemiş iş varsa sorar; uzak dal silmek kişinindir. — *Artık klasörler birikti.*
 
@@ -100,7 +100,7 @@ disable-model-invocation: true
 
 ## 6. Kayıtlı değişiklik ve teslim
 - **L29.** Kayıtlı değişiklikten önce sahnelenen fark iki kademede gözden geçirilir: dosya listesi, sonra satır satır. Uzun sürecek ya da izin isteyecek komuttan önce sohbete tek satır uyarı. — *Başkasının dosyası kayda girdi; izin 16 saat bekledi.*
-- **L30.** Denemede GitHub'a hiçbir şey gitmez; dilimin teslimi takım dalındaki yerel kayıtlı değişiklik ve sahibin takım sohbetindeki "Kabul" sözüdür, kayda aynen. — *Kabul yapanın değildir (T10).*
+- **L30.** Denemede GitHub'a hiçbir şey gitmez; dilimin teslimi takım dalındaki yerel kayıtlı değişiklik ve kişinin takım sohbetindeki "Kabul" sözüdür, kayda aynen. — *Kabul yapanın değildir (T10).*
 - **L31.** Başka sahibin modülüne dokunan değişiklikte önce o sahibin sözü, en küçük ekleme, o sahibin incelemesi. — *XMC-001.*
 
 ## 7. Soru, rapor, devir
@@ -112,7 +112,7 @@ disable-model-invocation: true
 - **L35.** Ortak ön yüz parçası yeniden yazılmaz: önce var mı bakılır, varsa kullanılır, gömülüyse küçük bir çıkarma dilimi. — *Aynı parça yeniden yazıldı.*
 
 ## 9. Başka başlıkta
-- 5: ajan adları ve talimatları, liste sayfası kontrolü.
+- 5: ajanlar `.ees/agents/`, adları `/ees-lane`'de.
 - 6: tarayıcılı doğrulayıcı beceri; yarım modül devralmanın eski adımları.
 - 7: ikinci aracın kendiliğinden çalışması; ucuz kapsam yargıcı.
 - 9: gönderme öncesi tarama.
@@ -129,34 +129,46 @@ Kurallar çekirdek kart ve takım kartıdır (`.ees/cards/lane.md`, L…). Araç
 2. **Kule kaydı.** Kayıt klasöründe `ct.md` ve `lanes/<modül, küçük harf>.md` (ör. `lanes/mod-0220.md`). Biri yoksa dur.
 3. **Atama.** Takım kaydında bu modülün `kule: · atama` girdisi yoksa "önce kulede atama" de, dur. Takım kapanmışsa
    (tanımı kule komutunda "Kapanmış hat") söyle, dur. Atama var ve kapanmamışsa bu sohbet devirdir, yeni takım değil.
-4. **Kimlik.** Atamadaki kodu anarak bir kez sor: "Atamadaki geliştirici (G-02) siz misiniz?" "Hayır" → sohbet yalnız okur.
+4. **Kimlik.** Atamadaki kodu anarak bir kez, tek mesajda sor: "Atamadaki geliştirici (G-02) siz misiniz? Düzenin sahibi
+   de siz misiniz?" İlkine "hayır" → sohbet yalnız okur. "Başla", "Onayla" ve "Kabul" bu kişinindir (bu metinde "kişi").
+   Denemede onay ve kabul yalnız kişi ikincisine "evet" dediyse geçer (MP34); demediyse `onay bekliyor` yazılır, sahibin
+   cevabı kuleden gelir. İki cevap açılış `durum` girdisine yazılır.
 5. **Yük.** Mac'te `sysctl -n vm.loadavg` (ilk sayı), Windows'ta işlemci yüzdesi. Eşik üstündeyse (12 / %80) bekle ve söyle;
    kişi "yine de" derse başla. Derleme ve bütün testlerden önce yeniden ölç.
-6. **Oku.** `brif` girdileri (belge yolları ve sürümü, kimlik, risk, seviye ve efor önerisi, ilk iş, beklenen sonuç),
+6. **Oku.** `brif` girdileri (belge yolları ve sürümü, kimlik, risk, seviye ve efor önerisi, envanter satırı ve örnek
+   görevler var mı, ilk iş, beklenen sonuç),
    `dal` girdisi, son okumadan beri yeni `cevap` ve `sürüm` girdileri, varsa paket. Belgeyi kulenin teyitli girdisindeki
-   kayıtlı değişiklikten oku.
+   kayıtlı değişiklikten oku. Kayıtta `durdurma istendi` varsa kişiye söyle, onun sözüyle dur; `durduruldu`yu durduran
+   kişi yazar (`ct.md` T34). Dilim başında da bak.
 7. **İlk mesaj** (≤12 satır): ilk cümle durum; eksik envanter satırı, örnek görevler, seviye ve efor (yoksa sor; sohbet
    standart seviyede); ilk iş; "başla" isteği. "Başla" gelince `cevap` yaz. İlk yazmadan önce kendi çalışma ağacını aç
-   (`git worktree add`, dal adı `dal` girdisinden; Ç25).
+   (`git worktree add`, dal adı `dal` girdisinden; Ç25); devirde ağaç varsa o kullanılır, kimlik sorusu ve "başla" yeni
+   sohbette yeniden sorulur.
 
 ## İş türüne göre fark
 - **sıfırdan:** paket aşamasıyla başlar.
 - **ek:** önce karşılaştırma tablosu (aşağıda); sonra eski pakete kısa ek paket (MP39).
 - **yarım:** karşılaştırma tablosu + açık dal ve bekleyen onay taraması (`git branch -a` içinde modülü anan dallar;
   kayıtta cevapsız `onay bekliyor`); sonra eksik dilimler; dokunulan eski paket ek paket olur.
-- **küçük:** paket yok. Önce takım kartının küçük düzeltme sınırı (dört koşul) ölçülür; biri tutmuyor ya da belirsizse
-  dur, "bu iş pakete döner" de. Kod izni kişinin takım sohbetindeki sözüdür (`ct.md` T22). Beş girdi (form) yazılır;
-  denetim aynen, denetçi brifine hata kaydı ya da paketin ilgili satırı girer.
+- **küçük:** paket yok; modülün paketi `approved` ya da `ready-for-dev` mi, ölç. Küçük düzeltme sınırının (L27) ilk iki
+  koşulu açılışta, son ikisi iş sonunda ölçülür; biri tutmuyor ya da belirsizse dur, "bu iş pakete döner" de. Dal `…-fix<n>`;
+  kapsam girdisi dosya yolu değil dosya sayısı ve klasör. Kod izni kişinin takım sohbetindeki sözüdür (`ct.md` T22). Beş girdi (form) yazılır;
+  denetim aynen, denetçinin kapsam satırına yalnız belirti ya da paketin ilgili satırı girer (teşhis girmez).
 
-**Karşılaştırma tablosu** (var olan modülde ilk iş): dilim · onay kapsamı · kodda var mı · testi var mı. İddianın
+**Karşılaştırma tablosu** (var olan modülde ilk iş; salt okunur yardımcıya yaptırılır, yazma araçlı ajana değil): dilim · onay kapsamı · kodda var mı · testi var mı. İddianın
 dayandığı kayıt kimliğindeki kod ile güncel kod ayrı sütundur; denenmediyse "çalışma testi yapılmadı". Tablo karar
-değildir: yalnız onaylı kapsam kod sayılır, kalanı sahibe tek mesajda gider.
+değildir: yalnız onaylı kapsam kod sayılır, kalanı sahibe tek mesajda gider. Tablo sohbette durur, ek paket açılınca
+onun karar dosyasına girer; özeti kayda. Her soru ayrı `soru` girdisidir; cevap aynen, sığmazsa `ct-record.md` "Sığmayan alıntı".
 
 ## Paket aşaması
 1. **Kimlik.** `python3 .antigravity/scripts/verify_module_id.py . --check-id <ID> --name "<ad>"`; ek pakette numarayı
    klasöre bakarak seç: `--check-id <ID>-FU<nn> --parent <ID> --name "<ad>"`. Sıfır dışı çıkış → dur.
-2. **Sorular** (en çok beş, tek mesaj), sonra **yazar** (ajan adı 5. başlıkta) ve **ön uygunluk** (salt okunur alt ajan);
-   ikisinin brifi takım kartındaki gibi. Bir denetim, bir düzeltme (MP32).
+2. **Sorular** (en çok beş, tek mesaj), sonra **yazar** (`ees-pack-author`) ve **ön uygunluk** (`ees-auditor`, `paket` kipi);
+   ikisinin brifi takım kartındaki gibi. Yazar önce yalnız soruları döndürür; cevapları aynı ajana ilet, yeni ajan açma.
+   Yazarın taslağını takım yerel kaydeder (Ç23), ön uygunluktan önce; kayıt kimliği buradan gelir, yazar kaydetmez. Ad ve
+   sır taramasını takım koşar (`.ees/skills/plan/SKILL.md` "Sınıf ve ad"daki iki komut), sayıları kapsam satırına yazar.
+   Riskli pakette denetçiyi üst seviyede çağır (çağrının model alanı, `ct.md` T31). Bir denetim, bir düzeltme (MP32);
+   ikinci bakış dilim adım 5'teki gibi.
 3. **Özet değerleri.** `python3 scripts/ees/pack_fingerprint.py fingerprint <paket>`; sonraki sürümde
    `… diff --base <kayıt kimliği> <paket>` (kime ne gider).
 4. **Riskli** (MP33): ikinci aracın metnini tek ```text bloğunda ver; sahip taşır, cevabı yapıştırır.
@@ -166,36 +178,46 @@ değildir: yalnız onaylı kapsam kod sayılır, kalanı sahibe tek mesajda gide
 6. **ready-for-dev.** Onaydan hemen sonra, koddan önce künyeye `status: ready-for-dev`, kayıtlı değişiklik, `durum`.
 7. **Karşı tarafa istek** (teknik paket gitmez, MP17): `python3 scripts/ees/pack_fingerprint.py sheet <paket>` ile döküm,
    `pack-review-request.md` ile istek. Geçici zip yolu (MP38): paketi teslim klasörüne `<ID>-<kısa-ad>-<7 karakter>.md`
-   adıyla kopyala, sonra `.ees/skills/plan/SKILL.md` "Notlar ve teslim"deki tek çağrılık teslim komutunu aynen koş.
-   Sahip gönderir; yapıştırdığı cevabın sonuç satırı kayda `cevap` olur, tamamı karar dosyasına yazılır.
+   adıyla kopyala (teslim klasörünü kişiye sor), sonra `.ees/skills/plan/SKILL.md` "Notlar ve teslim"deki tek çağrılık
+   teslim komutunu aynen koş. Sahip gönderir; yapıştırdığı cevabın sonuç satırı kayda `cevap` olur, tamamı karar dosyasına
+   yazılır. Cevap UYGUN değilse bulgular yazara gider (bir düzeltme), özet değerleri yeniden hesaplanır, istek
+   `pack-review-request.md` "Yeniden inceleme" biçimiyle gider; adım taşıyan dilimler UYGUN gelince açılır.
 8. **Beklerken** başlayabilecek teknik dilimler (MP36) tek satırda; yeni `sürüm`de değişiklik isteği `soru` olur.
 
 ## Dilim döngüsü
-1. **Başta.** Yeni `cevap`/`sürüm` oku; yükü ölç; işlerin dosya, sözleşme ve veri taşıma çakışmasını ölç; `durum` yaz.
-2. **İşçiler.** Brif formdan; uzman iş kendi ajanına (adları 5. başlıkta).
+1. **Başta.** Dilim dalı takım dalından açılır (`git worktree add`); işçi dalı `<dilim dalı>-w<n>`. Yeni `cevap`/`sürüm`
+   oku; yükü ölç; işlerin dosya, sözleşme ve veri taşıma çakışmasını ölç; `durum` yaz.
+2. **İşçiler.** `ees-worker`, brif formdan; uzman iş kendi ajanına: görünen metin `ees-l10n`, rota `ees-integration`,
+   modül sonu belgesi `ees-docs`. İşçinin dalını ve çalışma ağacını takım açar, adlarını brife yazar. Teslim notundaki model
+   ve efor istenenden düşükse işi kabule sunma, aynı seviyede yeniden başlat.
 3. **Toplama.** Teslim notlarını al; işçi dallarını dilim dalına yerelde al; testleri birleşik koş.
 4. **Canlı deneme.** Ekran ya da uç nokta değiştiyse gerçek istekle uçtan uca; tarayıcıyı bu sohbet sürer; sonuç ve ekran
-   görüntüsünün yolu `durum`a.
-5. **Denetim.** İşi yazmayan denetçiye yalnız kapsam satırı (form); risk etiketine göre güvenlik denetçisi, çeviri denetimi,
-   yüksek etkilide ikinci araç ve kişinin onayı. Bulguyu pakete ve koda karşı doğrula; itiraz `durum`a. Bir düzeltme (Ç16).
+   görüntüsünün yolu `durum`a. Adımlar `.ees/skills/live-check/SKILL.md`'de; deneme başarısızsa dilim teslime sunulmaz.
+5. **Denetim.** `ees-auditor`'a (`dilim` kipi) yalnız kapsam satırı (form); risk etiketine göre `ees-security-auditor`,
+   görünen metinde kapsam satırında `dil` standardı (çeviri denetimi ayrı ajan değildir), yüksek etkilide ikinci araç ve
+   kişinin onayı. Yüksek riskli dilimde denetçi de üst seviyede çağrılır (`ct.md` T31). Bulguyu pakete ve koda karşı
+   doğrula; itiraz `durum`a. Bir düzeltme (Ç16); sonra aynı denetçi oturumu sürdürülür (araç sürdüremiyorsa yeni denetçiye
+   kapsam satırı ve ilk bulgu tablosu, başka hiçbir şey) ve yalnız yazdığı bulguların kapandığına bakar.
 6. **Kayıtlı değişiklik.** Önce `git diff --cached --name-only`, sonra `git diff --cached`; yalnız açık yolla ekle (Ç24).
    Uzun ya da izin isteyecek komuttan önce tek satır uyarı yaz.
 7. **Teslime hazır** (birleşik testler yeşil, her ölçüt bir teste bağlı) → `bitti` ve kabul mesajı (form). "Kabul" → `cevap`.
-8. **Kabulden sonra.** Yerel işçi dalları, temiz çalışma ağaçları, kendi PID'li süreçler ve portlar kaldırılır, yokluğu
-   ölçülür; kirli ağaç ya da kaydedilmemiş iş varsa sor. Ölçüm Claude Code'da
-   `python3 scripts/ees_run_record.py --transcript <oturum.jsonl>`; başka araçta ölçülebilen, gerisi "bildirilmedi".
-   Sahibe dilim raporu (form).
-9. **Son dilim.** Modül sonu belgeleri (12. başlık). Kapatma kişinin kararıdır; sözüyle `kapandı` yazılır.
+8. **Kabulden sonra.** Kabul edilen dilim dalı takım dalına yerelde alınır. Yerel işçi dalları, temiz çalışma ağaçları,
+   kendi PID'li süreçler ve portlar kaldırılır, yokluğu ölçülür; kirli ağaç ya da kaydedilmemiş iş varsa sor. Ölçüm Claude Code'da
+   `python3 scripts/ees_run_record.py --transcript <oturum.jsonl>` (oturum dosyası `~/.claude/projects/<proje>/`
+   altında); başka araçta ölçülebilen, gerisi "bildirilmedi". Sahibe dilim raporu (form; dokunuş tanımı orada).
+9. **Son dilim.** Modül sonu belgeleri teslime hazırın koşuludur (L24). Liste 12. başlıkta kesinleşene dek `ees-docs`
+   başlatılmaz, belge yazılmaz ve son dilim kabule sunulmaz; raporda "belge listesi yok". Kapatma kişinin kararıdır;
+   sözüyle `kapandı` yazılır.
 
-Devirde yeni sohbet aynı komutla açılır; kayıt, paket ve dal yeter.
+Devirde yeni sohbet aynı komutla açılır; kayıt, paket, dal ve varsa çalışma ağacı yeter (açılış adım 7).
 
 ## Kayıt girdileri
 Biçim kule komutundaki gibidir: `takım: · <tür> · YYYY-AA-GG SS:DD · <metin>`; tek cümle, yazar, tür ve saat dahil en çok
 200 karakter, kural numarası yok, kişi yalnız koduyla. Yazmadan önce ölç:
 `printf '%s' '<girdi>' | LC_ALL=en_US.UTF-8 wc -m`. Yalnız eklenir; düzeltme yeni girdidir. Kayda yalnız durum
 değişince yazılır. Örnekler (MOD-0220; FU01, G-02, G-03, kimlik ve özet değerleri uydurmadır):
-- `takım: · durum · 2026-11-26 09:05 · sohbet açıldı, G-02 yazıyor, ek iş, ilk iş karşılaştırma tablosu`
-- `takım: · cevap · 2026-11-26 09:07 · "başla" · sahibin sözüyle`
+- `takım: · durum · 2026-11-26 09:05 · sohbet açıldı, G-02 yazıyor (sahip: evet), ek iş, ilk iş karşılaştırma tablosu`
+- `takım: · cevap · 2026-11-26 09:07 · "başla" · G-02'nin sözüyle`
 - `takım: · soru · 2026-11-26 09:40 · kime: G-03 · Legal Entity silinince bağlı örgüt birimine ne olur?`
 - `takım: · onay bekliyor · 2026-11-26 14:10 · MOD-0220-FU01 @ a1b2c3d, ön uygunluk 0 engel 2 not, riskli değil`
 - `takım: · durum · 2026-11-26 14:31 · MOD-0220-FU01 @ a1b2c3d onaylandı; onaya bağlı kısmın özeti 3f2a…` (64 karakterin tamamı; 160 karakter)

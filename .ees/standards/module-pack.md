@@ -67,4 +67,4 @@
 - **MP40. Modül kimliği uydurulmaz:** paket açılmadan önce `python3 .antigravity/scripts/verify_module_id.py . --check-id <ID> --name "<ad>"` koşar, sıfır dışı çıkış durdurur. Ek paketin numarası klasöre bakılarak seçilir, sonra doğrulanır (`--check-id <ID>-FU<nn> --parent <ID> --name "<ad>"`); araç numara vermez. — *Uydurma kimlik çakıştı.*
 
 ## 8. Başka yerde
-- `scripts/pack_contract_check.py` yalnız uyarır. Ajan talimatları 5., eski standart 11. başlıkta; Ç3, Ç23 ortak kartta. Sonraya: eski süreç sürümünü anan paket listesi; iz kaydında "kimin adına" ve adım alanı; ölçütü test adına bağlamak, ayrı kabul dosyası.
+- `scripts/pack_contract_check.py` yalnız uyarır. Ajan: `.ees/agents/`, eski standart 11. başlıkta; Ç3, Ç23 ortak kartta. Sonraya: eski süreç sürümünü anan paket listesi; iz kaydında "kimin adına" ve adım alanı; ölçütü test adına bağlamak, ayrı kabul dosyası.

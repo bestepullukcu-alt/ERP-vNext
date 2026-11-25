@@ -28,7 +28,10 @@ EES_SKILLS = {   # id -> (source, compose, the one target)
     "ees-module-research": (".ees/skills/module-research/SKILL.md", [], ".claude/skills/ees-module-research/SKILL.md"),
     "ees-plan": (".ees/skills/plan/SKILL.md", [".ees/cards/core.md"], ".claude/skills/ees-plan/SKILL.md"),
     "ees-lane": (".ees/skills/lane/SKILL.md", [".ees/cards/core.md", ".ees/cards/lane.md"], ".claude/skills/ees-lane/SKILL.md"),
+    "ees-live-check": (".ees/skills/live-check/SKILL.md", [], ".claude/skills/ees-live-check/SKILL.md"),
 }
+EES_AGENTS = {"ees-analyst", "ees-pack-author", "ees-auditor", "ees-worker", "ees-security-auditor", "ees-l10n",
+              "ees-integration", "ees-docs"}   # heading 5 (2026-11-25)
 
 
 def from_ees(item: dict) -> bool:
@@ -248,7 +251,7 @@ class PilotBoundary(unittest.TestCase):
 
     def test_the_two_pilot_skills_are_wired_as_decided(self):
         items = {i["id"]: i for i in self.manifest["items"]}
-        self.assertEqual({i for i in items if from_ees(items[i])}, set(EES_SKILLS))
+        self.assertEqual({i for i in items if from_ees(items[i])}, set(EES_SKILLS) | EES_AGENTS)
         for name, (source, compose, path) in EES_SKILLS.items():
             with self.subTest(name=name):
                 item = items[name]

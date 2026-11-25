@@ -975,8 +975,8 @@ class RealGenerator(unittest.TestCase):
         # E1: the walk did not enter linked folders, so start files inside them were never read
         if not can_symlink(self.root):
             self.skipTest("symbolic links are not available here")
-        cases = {".claude/commands": (Path("..") / ".ees" / "cards", ".claude/commands/core.md"),
-                 "sub/.claude/rules": (Path("..") / ".." / ".ees" / "cards", "sub/.claude/rules/core.md"),
+        cases = {".claude/commands": (Path("..") / ".ees" / "cards", ".claude/commands/checker.md"),
+                 "sub/.claude/rules": (Path("..") / ".." / ".ees" / "cards", "sub/.claude/rules/checker.md"),
                  "sub/.claude/skills/ct": (Path("..") / ".." / ".." / ".ees" / "skills" / "ct", "sub/.claude/skills/ct/SKILL.md")}
         for link, (target, start) in cases.items():
             with self.subTest(link=link):
@@ -1230,7 +1230,7 @@ class CommandLine(unittest.TestCase):
             self.skipTest("symbolic links are not available here")
         code, out = self.cli("--check")
         self.assertEqual(code, 2, out)
-        self.assertIn("pilot boundary — .claude/commands/core.md is itself .ees/cards/core.md under .ees/", out)
+        self.assertIn("pilot boundary — .claude/commands/checker.md is itself .ees/cards/checker.md under .ees/", out)
 
     def test_a_generated_header_phrase_in_a_manifest_value_is_refused(self):
         fake = sa.GENERATED_MARK + ".antigravity/skills/control-tower/SKILL.md`"
@@ -1271,11 +1271,11 @@ class CommandLine(unittest.TestCase):
         with open(self.root / "CLAUDE.md", "a", encoding="utf-8") as f:
             f.write(imports)
         code, out = self.cli("--check")
-        self.assertEqual((code, out.strip().splitlines()[-1]), (0, "OK 17 adapter(s) match their sources"), out)
+        self.assertEqual((code, out.strip().splitlines()[-1]), (0, "OK 34 adapter(s) match their sources"), out)
 
     def test_the_copy_passes_the_command_line_check(self):
         code, out = self.cli("--check")
-        self.assertEqual((code, out.strip().splitlines()[-1]), (0, "OK 17 adapter(s) match their sources"), out)
+        self.assertEqual((code, out.strip().splitlines()[-1]), (0, "OK 34 adapter(s) match their sources"), out)
 
     def test_a_direct_ees_target_in_an_auto_loaded_place_is_refused(self):
         p = self.root / ".ees" / "adapters.json"
