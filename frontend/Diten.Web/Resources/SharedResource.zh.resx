@@ -982,6 +982,11 @@
   <data name="Nav.Domain.PROCUREMENT" xml:space="preserve"><value>采购</value></data>
   <data name="Nav.Module.SUPPLIERS" xml:space="preserve"><value>供应商</value></data>
   <data name="Nav.Module.PROCUREMENTSUPPLIERS" xml:space="preserve"><value>供应商</value></data>
+  <data name="Nav.Module.PROCUREMENTGRN" xml:space="preserve"><value>收货 (GRN)</value></data>
+  <data name="Nav.Module.PROCUREMENTINVOICEMATCH" xml:space="preserve"><value>发票匹配</value></data>
+  <data name="Nav.Module.PROCUREMENTCONTRACTS" xml:space="preserve"><value>合同</value></data>
+  <data name="Nav.Module.PROCUREMENTSOURCING" xml:space="preserve"><value>寻源</value></data>
+  <data name="Nav.Module.PROCUREMENTREQUISITIONPO" xml:space="preserve"><value>采购申请与采购订单</value></data>
   <data name="Nav.Page.SUPPLIERS" xml:space="preserve"><value>供应商</value></data>
   <data name="Nav.Module.SOURCING" xml:space="preserve"><value>寻源</value></data>
   <data name="Nav.Page.SOURCING" xml:space="preserve"><value>寻源</value></data>
