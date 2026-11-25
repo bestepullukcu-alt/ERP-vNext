@@ -279,6 +279,39 @@ class DirectoryScope(unittest.TestCase):
                     ("M", "if true; then {{ cd {F}; }} | cat; fi; git commit -m x", "deny"),
                     ("F", "if true; then {{ cd {M}; }} | cat; fi; git commit -m x", None)])
 
+    # Case patterns, the directory stack and function definitions (2026-11-26 ground-truth check). Same {D} convention.
+    CASE_PERSIST = ["case x in x) cd {D} ;; esac; ", "case x in x|y) cd {D};; esac; ", "case x in (x|y) cd {D};; esac; ",
+                    "case x in y|x) cd {D};; esac; ", "case x in a) : ;; b|x) cd {D} ;; esac; ",
+                    "case x in\n(x|y)\ncd {D}\n;;\nesac\n"]
+    CASE_OUTSIDE = ["case x in y|x) cd {D};; esac | cat; ", "case x in (x|y) cd {D};; esac & wait; ",
+                    "{{ case x in x|y) cd {D};; esac; }} | cat; ", "case x in a) : ;; b|x) cd {D} ;; esac | cat; "]
+    STACK_OUTSIDE = ["popd; ", "pushd; ", "{{ pushd {D}; }} & wait; popd; ", "pushd {D}; popd; ", "pushd {D}; pushd; ",
+                     "pushd {D} && popd && ", "pushd {D}; popd; popd; "]
+    STACK_INSIDE = ["cd {D}; popd; ", "cd {D}; pushd; ", "pushd {D}; pushd; pushd; ", "pushd {D}; (popd); "]
+    FUNCTIONS = ["f() {{ cd {D}; }}; f | cat; ", "f() {{ cd {D}; }}; ", "f() ( cd {D} ); ", "function f {{ cd {D}; }}; ",
+                 "function f() {{ cd {D}; }}; ", "f ()\n{{\ncd {D}\n}}\n", "function f\n{{ cd {D}; }}\n"]
+
+    def test_case_pattern_alternatives_are_not_pipes(self):
+        for git in ("git commit -m x", "git push"):
+            self.both(self.CASE_PERSIST, git, judged_in_d=True)
+            self.both(self.CASE_OUTSIDE, git, judged_in_d=False)
+
+    def test_directory_stack_is_the_real_one(self):
+        for git in ("git commit -m x", "git push"):
+            self.both(self.STACK_OUTSIDE, git, judged_in_d=False)
+            self.both(self.STACK_INSIDE, git, judged_in_d=True)
+        self.check([("F", "pushd {M}; bash -c 'popd; git commit -m x'", "deny"),   # a new shell: its own, empty stack
+                    ("M", "pushd {F}; bash -c 'popd; git commit -m x'", None)])
+
+    def test_function_definition_does_not_move_the_directory(self):
+        for git in ("git commit -m x", "git push"):
+            self.both(self.FUNCTIONS, git, judged_in_d=False)
+
+    def test_command_inside_a_function_body_is_still_judged(self):
+        self.check([("F", "f() {{ git push origin main; }}", "deny"), ("F", "function f {{ gh pr merge 1; }}", "deny"),
+                    ("F", "f() ( git add -A )", "deny"), ("F", "f() {{ cd {M}; git commit -m x; }}", "deny"),
+                    ("M", "f() {{ cd {F}; git commit -m x; }}", None), ("F", "f() {{ git status; }}; f", None)])
+
     def test_push_on_main_follows_the_directory(self):
         for c in DENY_ON_MAIN:
             self.check([("F", "cd {M} && " + c, "deny"), ("M", "(cd {F}); " + c, "deny"),

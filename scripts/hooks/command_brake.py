@@ -31,7 +31,9 @@ the first python3/python that is 3.7+ is chosen before it runs, never re-run; a 
 Known limit: a person can switch hooks off locally -- this is a net against agent habit, not against intent.
 Known limits of the three local rules (2026-11-25): `git add :/`, `git add *` and `git commit -a` are not bulk-staging
 matches; the branch rules do not read `--git-dir` or `GIT_DIR=` (fail-open); `cd` into a folder that does not exist yet
-or is not a repository passes; `cd x || y` counts the `cd` as done; zsh runs the last element of a pipeline in the
+or is not a repository passes; a conditional `cd` (`cd x || y`, `a || cd x`, `a && cd x`) is assumed to have run;
+a function body is judged but its `cd` does not move the directory, and a later call of the function is not followed
+(the directory stays what it was); zsh runs the last element of a pipeline in the
 current shell, the brake does not (bash without lastpipe does not either); nested `case` patterns are not tracked; `git commit --help` on main is refused; `env -S` strings are not followed; an escaped quote inside `$'...'` ends the quote for the brake;
 a heredoc body line is read as a command, so a body line such as `git add .` is refused (deliberate: the body of
 `bash <<EOF` does run).
@@ -210,8 +212,14 @@ class Brake:
     def chdir(self, words: list[str]):
         """`cd` / `pushd` / `popd` in the current shell."""
         name, args = words[0], words[1:]
+        if name in ("pushd", "popd") and not args:   # each tool call is a fresh shell: the tracked stack is the real one
+            if self.stack:   # popd: back to the top; pushd: swap the directory and the top
+                top = self.stack[-1]
+                self.stack = self.stack[:-1] + ((self.cwd,) if name == "pushd" else ())
+                self.cwd = top
+            return   # empty stack: bash reports an error and stays where it is
         if name == "popd":
-            self.cwd, self.stack = (self.stack[-1], self.stack[:-1]) if self.stack and not args else (UNKNOWN, ())
+            self.cwd, self.stack = UNKNOWN, ()   # `popd +N`, `popd -n`: not tracked
             return
         while args and args[0].startswith("-") and args[0] != "-":
             opt = args.pop(0)
@@ -408,7 +416,7 @@ class Brake:
                 if a == "-c" or (re.match(r"^-[a-zA-Z]+$", a) and "c" in a):
                     if j + 1 < len(argv):
                         outer = self.cwd, self.stack   # a new shell starts here; its `cd` stays inside it
-                        self.cwd = cwd
+                        self.cwd, self.stack = cwd, ()
                         try:
                             return self.command(argv[j + 1], depth + 1)
                         finally:
@@ -451,11 +459,28 @@ class Brake:
             f["multi"], f["pipe"] = False, state()
 
         def push(kind):
-            frames.append({"kind": kind, "list": state(), "pipe": state(), "multi": False, "saved": state()})
+            nonlocal body
+            frames.append({"kind": kind, "list": state(), "pipe": state(), "multi": False, "saved": state(),
+                           "body": body})
+            body = False
 
-        for seg in items:
-            f = frames[-1]
+        body, k = False, -1   # body: the next `{`/`(` is a function body, which does not run where it is defined
+        while k + 1 < len(items):
+            k += 1
+            seg, f = items[k], frames[-1]
+            if isinstance(seg, list) and seg[:1] == ["function"] and len(seg) > 1:
+                body, seg = True, seg[2:]   # `function name { ...` / `function name() { ...`
+                if not seg and items[k + 1:k + 3] == ["(", ")"]:
+                    k += 2
+                if not seg:
+                    continue
+            elif (isinstance(seg, list) and len(seg) == 1 and items[k + 1:k + 3] == ["(", ")"]
+                  and re.fullmatch(r"[^\s$`'\"=]+", seg[0])):
+                body, k = True, k + 2   # `name() { ... }`, `name() ( ... )`
+                continue
             if isinstance(seg, str):   # an operator
+                if seg in PIPES and case_pattern and f["kind"] == "case":
+                    continue   # `a|b)`: pattern alternatives, not a pipe
                 if seg in PIPES:
                     f["multi"] = True
                     restore(f["pipe"])
@@ -468,7 +493,7 @@ class Brake:
                     f["list"] = f["pipe"] = state()
                     case_pattern = case_pattern or (seg == ";;" and f["kind"] == "case")
                 elif seg == "(" and not case_pattern:
-                    push("(")
+                    push("(")   # a subshell, also as a function body: restored at `)`
                 elif seg == ")" and case_pattern and f["kind"] == "case":
                     case_pattern = False   # end of a case pattern, not of a subshell
                 elif seg == ")" and any(x["kind"] == "(" for x in frames):
@@ -477,12 +502,15 @@ class Brake:
                     restore(frames.pop()["saved"])
                 continue
             judge = not case_pattern
+            body = body and seg[:1] == ["{"]
             while seg and seg[0] in HEADS | OPENERS | CLOSERS:   # reserved words at the head of a command only
                 head, seg = seg[0], seg[1:]
                 if head in CLOSERS and len(frames) > 1 and frames[-1]["kind"] not in ("", "("):
                     end_pipeline(frames[-1])
                     case_pattern = False
-                    frames.pop()
+                    closed = frames.pop()
+                    if closed["body"]:   # a function body: judged, but its `cd` is not applied at definition
+                        restore(closed["saved"])
                 elif head in OPENERS:
                     push(head)
                     if head in ("for", "select", "case"):   # `for x in ...`, `case x in pat`: no command here
