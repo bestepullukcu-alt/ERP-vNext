@@ -1,0 +1,31 @@
+{
+  "wp": "WP-0230-S86-PRODUCER-01-R1",
+  "events": [
+    {
+      "utc": "2026-11-25T11:44:46.827948+00:00",
+      "from": "READY",
+      "to": "DISPATCHED",
+      "reason": "actual normal R1 HIGH gate0 with registered require_decision and frozen inputs, independent review and author PREFLIGHT_OK; CT GO follows",
+      "gate_report_sha256": "aeb06e1823d892bcba1d7ef19d8bf6b915413d9fbe36dd4139512a73bd2d1dc1",
+      "gate_source_main": "85e3b1eeca0e04c8089604cb04f85c1227b2c7a8",
+      "prompt_sha256": "513dcd45f0201e1faa4d757e57592d6fa14ed749b16ea642c5208efc36b875bd",
+      "frozen_READY_sha256": "7ae737ac635e2d8e041e2033f6047589657a2532cf74f59d9f044a48231b933d",
+      "current_queue_sha256": "cc16283fbc1389ca41ac3f39d0f77bd98baa761c73e9d52038cffdc51c92c953",
+      "worker_expected_HEAD": "1c55109e81349eff15031b9fe391997b95262501",
+      "author": "/root/pvg_d6_ci_evidence",
+      "requested_model_effort": "inherited GPT-6.2-astra/high",
+      "actual_model_effort": "unknown",
+      "runtime_or_RED_started": false
+    },
+    {
+      "utc": "2026-11-25T11:45:53.692915+00:00",
+      "from": "DISPATCHED",
+      "to": "IN_PROGRESS",
+      "reason": "author explicitly acknowledged R1 BASLADI after own gate/prompt/queue/source identity recheck",
+      "author": "/root/pvg_d6_ci_evidence",
+      "source_HEAD": "1c55109e81349eff15031b9fe391997b95262501",
+      "queue_sha256": "ad4500f8a69a134ac2a235c5b29e062fd4f15cc68c21ea80c611627e5de03baa",
+      "runtime_or_RED_started": false
+    }
+  ]
+}
