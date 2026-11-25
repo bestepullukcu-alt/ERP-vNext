@@ -14,7 +14,7 @@ denemedi" (başlık 4–6 ve 7–8 paketleri) · **B** = "yazıldı; 25 Kasım'd
 denemedi" (başlık 9–12'nin ilk kısmı) · **C** = "sahibin 25 Kasım sözüyle yazıldı; aynı gece ipucusuz denetlendi (engel yok); ikinci
 aracın turu bekliyor; sahip denemedi" (dört sıkılaştırma, modül turu, GitHub biçimi).
 25 Kasım gecesi ikinci aracın birinci turu dört paketin hepsinde yapıldı: 13 engel ve 6 önemli bulgu çıktı; hepsi düzeltildi
-ya da karara bağlandı; biri ("teslime hazır"da taban kırmızısı okunuşu) sahibin sözünü bekliyor. Üç kalıptaki "ikinci aracın turu bekliyor" sözü bugün "dar ikinci tur bekliyor" demektir.
+ya da karara bağlandı; "teslime hazır"daki taban kırmızısı okunuşuna sahip 26 Kasım'da "evet" dedi. Üç kalıptaki "ikinci aracın turu bekliyor" sözü bugün "dar ikinci tur bekliyor" demektir.
 Bayt sayıları bu yazıda `wc -c` ile ölçüldü; sınırın 100 bayt yakınındakiler "sınırda" diye işaretli.
 
 | Yol | Ne | Durum |
@@ -537,7 +537,7 @@ ipucusuz alt ajan, ikinci araç ve tur bütçesi, taşıma tablosu, bozma kanıt
 5. Taban kırmızıları: takım dilim başında testleri tabanda koşar, kırmızıların adını ve hata metnini saklar (L22). Dilim
    sonunda karşılaştırma bu ölçüme göre, adla değil içerikle yapılır: yeni ad ya da değişen hata metni yeni hatadır; taban
    sonucu yoksa dilim sunulmaz. "Teslime hazır"ın tanımı takım kartı L24'tedir: birleşik testler yeşil, ya da kırmızılar
-   tabandakilerle içerikçe aynı ve adları kabul mesajında. (Bu okunuş sahibin sözünü bekliyor; "Açık kararlar".)
+   tabandakilerle içerikçe aynı ve adları kabul mesajında. (Sahibin 26 Kasım sözü: "Evet, durdurmasın".)
 
 **Bir şeyi düzeltirken**
 
@@ -805,13 +805,13 @@ yalnız eski kayıtlarca anıldığı doğrulanmadı.
 sıkılaştırması kurulur; ayrı QA takımı yok, son dilimde modül turu; GitHub biçimi önerildiği gibi. Bu söz yalnız bu dört
 kararı kapsar; gönderme, birleştirme isteği ya da başka bir ayar değişikliği izni değildir.
 
+26 Kasım'da cevaplanan (sahibin sözü, aynen: "Evet, durdurmasın"): dilimden önce de kırmızı olan testler teslimi durdurmaz;
+koşulu takım kartı L24'tedir (kırmızılar tabandakilerle içerikçe aynı ve adları kabul mesajında; yeni hata 0).
+
 Bekleyenler:
 
 - İkinci aracın turları: başlık 4–6 ve 7–8'in metinleri hazır, sahibin taşımasını bekliyor; 9–10 ve 11–13'ün metinleri
   hazırlanıyor.
-- "Teslime hazır"da taban kırmızısı: dilimden önce de kırmızı olan testler teslimi durdurmasın mı? Takım kartı L24 bu
-  okunuşla yazıldı (kırmızılar tabandakilerle içerikçe aynıysa ve adları kabul mesajındaysa dilim sunulabilir); sahibin sözünü
-  bekliyor. "Hayır" gelirse cümle çıkar ve tek kırmızı test dilimi durdurur.
 - Kopya sınırı: ajan kopyaları ve rol kartları sınıra dayandı (en büyük kopya 15.984 / 16.000 bayt). Sınırı büyütmek ya da
   kopyalara ortak kartın yalnız ilgili kısmını koymak sahibin kararıdır; sıfırdan denemesinden sonra sayılarla sorulacak.
 - Canlıya geçişte sorulacaklar: `standards/github-form.md` G17.
