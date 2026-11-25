@@ -6,6 +6,8 @@ Artifact/ArtifactData aracı bu ortamda yok; kullanıcının verdiği claude.ai 
 
 ## Güncel odak
 
+- **Karar:** Kullanıcı 25 Kasım’da bağımsız incelenmiş S-86 v3 planını «onaylıyorum devam et» ile onayladı. Yeni `WP-0230-S86-PRODUCER-01` yalnız tek audit betiği teslimidir; PLANNED, henüz dağıtılmadı. Yazar/bağımsız ölçücü ayrılır; gerçek require/HIGH PQG ve runtime öncesi gerçek RED beklenir. Onay: `docs/records/decisions/2026-11/pvg-mod0230-s86-verification-approval-01.md`.
+
 - **Karar:** PR #460, 25 Kasım 11:25:42 Asia/Baku'da GMG-ERP (K3, HIGH) tarafından merge commit ile main'e alındı. Yazar ElikPenco (K5) ile farklı kişi şartı doğrulandı. Katı main paket onay kapısı 0; insan adımı tamamlandı.
 - **Test:** PR başı b563 üzerinde beş zorunlu kontrol dahil 40 kontrol ve yedi workflow ilk denemede başarılı; bağımsız nihai teknik hazırlık UYGUN. Main'in kendi dört push workflow'u ayrıca geçti: API456/Reg211, aynı API TRX'te üç AC45 hedefi; JS5577, Web4585, mimari231, kiracı3. Adı verilen bu süitlerde hata/atlama yok.
 - **Ekran:** Main'e arada giren Procurement değişiklikleri nedeniyle yedi SharedResource blobu PR başından farklı; yalnız Perm.Entity.MASTER eklendi, PVG metinleri korundu. Rev22'nin diğer20 ürün blobu aynı. Eski birleşik35GET ve negatif kontroller kendi kaynaklarına bağlıdır, main sonrasında yeniden yapılmış sayılmaz.
@@ -37,12 +39,12 @@ Bu özet alt işlerin durumunu sayar; tüm dilimlerin kabul edildiği veya opera
 
 **Güncel doğrulama engeli:** Altı eski ACCEPTED satırı silinmedi; güncel paket-onay zinciriyle denetimleri altı hata veriyor. Yeni kabul veya kuyruk PASS iddiası yok.
 
-`ACCEPTED`:6, `DISCOVERED`:10, `INSPECTED`:1, `INSPECTION_REQUIRED`:4, `INTEGRATED`:19, `IN_PROGRESS`:1, `REWORK`:2, `SUPERSEDED`:1. Toplam **44** kaynak satırı. WP onay kutuları yalnız `ACCEPTED` için işaretlidir; Karar/Belge kapanış satırları kendi idari adımını gösterir. Bunlar bütün modülün bittiği anlamına gelmez.
+`PLANNED`:1, `ACCEPTED`:6, `DISCOVERED`:10, `INSPECTED`:1, `INSPECTION_REQUIRED`:4, `INTEGRATED`:19, `IN_PROGRESS`:1, `REWORK`:2, `SUPERSEDED`:1. Toplam **45** kaynak satırı (44 eski + 1 PLANNED üretici işi). WP onay kutuları yalnız `ACCEPTED` için işaretlidir; Karar/Belge kapanış satırları kendi idari adımını gösterir. Bunlar bütün modülün bittiği anlamına gelmez.
 
 ## Şimdi ve sırada
 
 - [x] **Karar: PR #460 main birleşmesi ve beş işçi temizliği** — `22d30cc7`; kayıt: `docs/records/audits/2026-11/pvg-pr460-post-merge-01/REPORT.md`.
-- [ ] **Belge: DL-12 E2 teknik entegrasyon kapanış taslağı** — teknik görüş UYGUN; S-86 nedeniyle altı tarihsel kabul için yeniden kanıt/ardıl kayıt planı bekleniyor. Parent kuyruk durumu IN_PROGRESS.
+- [ ] **Belge: DL-12 E2 teknik entegrasyon kapanış taslağı** — teknik görüş UYGUN; S-86 nedeniyle altı tarihsel kabul için onaylanan v3 yeniden kanıt/ardıl kayıt planı yürütme hazırlığında. Parent kuyruk durumu IN_PROGRESS.
 
 - [ ] **Ekran: yedi dil yardım/başlık/izin etiketleri ve Frenchnav** — `WP-0230-DL7-CI-SHARED-01` · `INTEGRATED`; rev22 tam23sharedyol, tekwriter. Kaynak: pvg-rev22-dispatch-02/STATE-JOURNAL.md.
 - [ ] **Ekran: dört PVG sayfasının gerçek PageCode kimliği** — `WP-0230-DL7-CI-VIEWS-01` · `INTEGRATED`; yalnız4atama. Kaynak: aynıgünlük.
