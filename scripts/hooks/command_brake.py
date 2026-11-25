@@ -33,7 +33,7 @@ Known limits of the three local rules (2026-11-25): `git add :/`, `git add *` an
 matches; the branch rules do not read `--git-dir` or `GIT_DIR=` (fail-open); `cd` into a folder that does not exist yet
 or is not a repository passes; a conditional `cd` (`cd x || y`, `a || cd x`, `a && cd x`) is assumed to have run, and so is every branch of
 `if`/`elif`/`else` and every `case` clause, in order (the directory after the compound is the last `cd` written in it);
-`pushd`/`popd` follow bash on the tracked stack (rotation, indexes, `-n`), `pushd -n +N` and `popd -n +0` are unknown;
+`pushd`/`popd` follow bash 3.2 on the tracked stack (rotation, indexes, `-n`);
 a function body is judged but its `cd` does not move the directory, and a later call of the function is not followed
 (the directory stays what it was); a definition is recognised also after `{`, reserved words, `!` and `time`; zsh runs the last element of a pipeline in the
 current shell, the brake does not (bash without lastpipe does not either); nested `case` patterns are not tracked; `git commit --help` on main is refused; `env -S` strings are not followed; an escaped quote inside `$'...'` ends the quote for the brake;
@@ -57,6 +57,7 @@ OPENERS = {"{", "if", "while", "until", "for", "select", "case"}
 CLOSERS = {"}", "fi", "done", "esac"}
 HIDE = {c: chr(0xE000 + i) for i, c in enumerate("();&|<>\n")}   # private-use placeholders for quoted operators
 SHOW = {ord(v): k for k, v in HIDE.items()}
+NL = chr(0xE0FF)   # an unquoted newline, until pieces() decides whether it ends a command
 UNKNOWN = object()   # a directory the brake cannot know (`cd ~/x`, `cd "$D"`, `cd -`): its branch is unknown
 WRAPPERS = {"env", "nohup", "sudo", "time", "command", "exec", "nice", "stdbuf", "timeout"}
 VALUE_OPTS = {"sudo": {"-u", "-g", "-h", "-p", "-C", "-D", "-r", "-t", "-U", "--chdir"},
@@ -96,11 +97,13 @@ def split_ops(tok: str) -> list[str]:
     return out
 
 
-def prepare(command: str) -> str:
+def prepare(command: str, bodies: list | None = None) -> str:
     """Quote-aware pre-pass: drop shell comments (an unquoted `#` at the start of a word, up to the end of its line)
     and hide quoted or backslash-escaped operator characters and newlines behind placeholders, so that only unquoted
-    ones are operators. `#` inside quotes or a word (`a#b`, `--grep=#12`, `\\#`) stays."""
-    out, i, quote, word_start = [], 0, "", True
+    ones are operators. `#` inside quotes or a word (`a#b`, `--grep=#12`, `\\#`) stays. Each here-document body is
+    cut out into `bodies` and left as a marker after its `<<WORD`; CRLF is LF; backslash-newline joins lines."""
+    command, bodies = command.replace("\r\n", "\n"), [] if bodies is None else bodies
+    out, i, quote, word_start, pending = [], 0, "", True, []
     while i < len(command):
         c = command[i]
         if quote:
@@ -120,6 +123,29 @@ def prepare(command: str) -> str:
             while i < len(command) and command[i] != "\n":
                 i += 1
             continue
+        elif command.startswith("<<", i) and not command.startswith("<<<", i):
+            m = re.match(r"<<(-?)[ \t]*(?:'([^'\n]*)'|\"([^\"\n]*)\"|\\?([^\s;&|<>()'\"]+))", command[i:])
+            if m:   # a here-document: its body starts on the next line
+                pending.append((m.group(2) or m.group(3) or m.group(4) or "", m.group(1) == "-"))
+                out.append(m.group(0) + " " + chr(0xE100 + len(bodies) + len(pending) - 1) + " ")
+                i, word_start = i + len(m.group(0)), False
+                continue
+            out.append(c)
+        elif c == "\n" and pending:
+            out.append(c)
+            i += 1
+            for word, tabs in pending:
+                lines = []
+                while i < len(command):
+                    end = command.find("\n", i)
+                    end = len(command) if end < 0 else end
+                    line, i = command[i:end], end + 1
+                    if (line.lstrip("\t") if tabs else line) == word:
+                        break
+                    lines.append(line)
+                bodies.append("\n".join(lines))
+            pending, word_start = [], True
+            continue
         else:
             quote = c if c in "'\"" else ""
             word_start = c in " \t\n();&|<>"
@@ -131,12 +157,22 @@ def prepare(command: str) -> str:
 def pieces(command: str) -> list:
     """Simple commands (lists of words) and the operators between them (strings), in order. Redirections and their
     targets are dropped; comments are removed; quoted operator characters stay inside their word."""
-    text = prepare(command).replace("\\\n", " ").replace("\n", " ; ")
+    bodies: list = []
+    text = prepare(command, bodies).replace("\\\n", "").replace("\n", " " + NL + " ")
     lex = shlex.shlex(text, posix=True, punctuation_chars=True)
     lex.whitespace_split = True
     lex.commenters = ""
     out, cur, skip_next = [], [], False
     for tok in (t for raw in lex for t in split_ops(raw)):
+        if len(tok) == 1 and 0xE100 <= ord(tok) < 0xE200:   # a here-document body, judged where it stands
+            out.append(("heredoc", bodies[ord(tok) - 0xE100] if ord(tok) - 0xE100 < len(bodies) else ""))
+            continue
+        if tok == NL:   # a newline ends a command, except right after `|`, `|&`, `&&`, `||`
+            last = next((x for x in reversed(out) if not isinstance(x, tuple)), None)
+            if cur or last not in ("|", "|&", "&&", "||"):
+                tok = ";"
+            else:
+                continue
         if skip_next:
             skip_next = False
             if tok not in SEPARATORS:
@@ -229,13 +265,13 @@ class Brake:
     def stack_op(self, name: str, args: list[str]):
         """bash's pushd/popd on dirs = [current] + stack, top first. Each tool call is a fresh shell, so the tracked
         stack is the real one. An error (empty stack, index out of range) changes nothing, as in bash."""
-        nocd = "-n" in args
+        nocd = "-n" in args   # -n: the stack changes, the directory does not (bash 3.2, measured with `dirs -l -p`)
         args = [a for a in args if a != "-n"]
         dirs = [self.cwd] + list(self.stack[::-1])
         arg = args[0] if len(args) == 1 else None
         index = re.fullmatch(r"[+-]\d+", arg or "")
-        if len(args) > 1 or (arg and arg.startswith("-") and not index) or (nocd and index and name == "pushd"):
-            self.cwd, self.stack = UNKNOWN, ()   # not modelled: `--`, other options, `pushd -n +N`
+        if len(args) > 1 or (arg and arg.startswith("-") and not index):
+            self.cwd, self.stack = UNKNOWN, ()   # not modelled: `--`, other options
             return
         i = None
         if index:
@@ -245,20 +281,17 @@ class Brake:
                 return   # index out of range
         if name == "pushd":
             if arg is None:
-                if len(dirs) > 1:   # swap the top two
+                if len(dirs) > 1 and not nocd:   # swap the top two; `pushd -n` alone does nothing
                     dirs[0], dirs[1] = dirs[1], dirs[0]
-            elif i is not None:   # rotate: entry i becomes the current directory
-                dirs = dirs[i:] + dirs[:i]
+            elif i is not None:   # rotate: entry i becomes the current directory (with -n only the stack turns)
+                dirs = dirs[:1] + (dirs[i:] + dirs[:i])[1:] if nocd else dirs[i:] + dirs[:i]
             else:
                 dirs.insert(1 if nocd else 0, resolve(self.cwd, arg))
         else:
             if len(dirs) < 2 or (arg and not index):
                 return   # directory stack empty, or `popd <word>`: an error
-            i = (1 if nocd else 0) if i is None else i
-            if i == 0 and nocd:
-                self.cwd, self.stack = UNKNOWN, ()   # `popd -n +0`: not modelled
-                return
-            del dirs[i]
+            i = 0 if i is None else i
+            del dirs[max(i, 1) if nocd else i]   # `popd -n` and `popd -n +0` remove the stack top
         self.cwd, self.stack = dirs[0], tuple(dirs[:0:-1])
 
     # ---- git -------------------------------------------------------------------------------------------------
@@ -443,12 +476,7 @@ class Brake:
             for j, a in enumerate(argv[1:], 1):
                 if a == "-c" or (re.match(r"^-[a-zA-Z]+$", a) and "c" in a):
                     if j + 1 < len(argv):
-                        outer = self.cwd, self.stack   # a new shell starts here; its `cd` stays inside it
-                        self.cwd, self.stack = cwd, ()
-                        try:
-                            return self.command(argv[j + 1], depth + 1)
-                        finally:
-                            self.cwd, self.stack = outer
+                        return self.nested(argv[j + 1], depth, cwd)
         if prog in ("killall", "pkill"):
             return "deny", "Adla süreç öldürmek başka işleri de durdurur; PID ile ve yalnız kendi sürecini durdur."
         if prog == "kill" and any("pgrep" in a for a in argv[1:]):
@@ -458,6 +486,17 @@ class Brake:
         if prog == "gh":
             return self.gh(argv[1:])
         return None
+
+    def nested(self, command: str, depth: int, cwd=None):
+        """A new shell (`bash -c`, a here-document body): it starts here with an empty stack; its moves stay inside."""
+        if depth >= 3:
+            return None
+        outer = self.cwd, self.stack
+        self.cwd, self.stack = (outer[0] if cwd is None else cwd), ()
+        try:
+            return self.command(command, depth + 1)
+        finally:
+            self.cwd, self.stack = outer
 
     def command(self, command: str, depth: int = 0):
         if re.search(r"\|\s*(?:sudo\s+)?(?:bash|sh|zsh|dash)\b(?!\s+\S+\.sh)|\b(?:bash|sh|zsh|dash)\s*<<<", command) and depth == 0:
@@ -496,6 +535,12 @@ class Brake:
         while k + 1 < len(items):
             k += 1
             seg, f = items[k], frames[-1]
+            if isinstance(seg, tuple):   # a here-document body: read as commands of a new shell (`bash <<EOF`)
+                v = self.nested(seg[1], depth)
+                if v and v[0] == "deny":
+                    return v
+                found = found or v
+                continue
             if isinstance(seg, str):   # an operator
                 if seg in PIPES and case_pattern and f["kind"] == "case":
                     continue   # `a|b)`: pattern alternatives, not a pipe

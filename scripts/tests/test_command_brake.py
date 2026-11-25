@@ -355,6 +355,20 @@ class DirectoryScope(unittest.TestCase):
                     ("F", "time {{ cd {M}; }}; git commit -m x", "deny"),
                     ("M", "time git status; git commit -m x", "deny"), ("F", "time git status; git commit -m x", None)])
 
+    def test_a_newline_after_an_operator_continues_the_command(self):
+        # the reviewer's third look: a newline right after `|` ended the pipeline for the brake
+        self.check([("M", "cat /dev/null |\n{{ cd {F}; }}; git commit -m x", "deny"),
+                    ("F", "cat /dev/null |\n{{ cd {M}; }}; git commit -m x", None),
+                    ("M", "cat /dev/null | # note\n{{ cd {F}; }}; git commit -m x", "deny"),
+                    ("M", "true &&\ncd {F}; git commit -m x", None), ("F", "false ||\ncd {M}; git commit -m x", "deny"),
+                    ("F", "{{ cd {M}; }} |\ncat\ngit commit -m x", None), ("F", "cd {M} &&\ntrue\ngit commit -m x", "deny"),
+                    ("M", "cd {F}\ngit commit -m x", None), ("M", "cd {F} \\\n&& git commit -m x", None),
+                    ("M", "git \\\ncommit -m x", "deny"), ("F", "git \\\ncommit -m x", None),
+                    ("M", "cat <<EOF |\nx\nEOF\n{{ cd {F}; }}; git commit -m x", "deny")])
+
+    def test_pushd_n_without_an_operand_moves_nothing(self):
+        self.check([("M", "pushd {F}; pushd -n; git commit -m x", None), ("F", "pushd {M}; pushd -n; git commit -m x", "deny")])
+
     def test_push_on_main_follows_the_directory(self):
         for c in DENY_ON_MAIN:
             self.check([("F", "cd {M} && " + c, "deny"), ("M", "(cd {F}); " + c, "deny"),
