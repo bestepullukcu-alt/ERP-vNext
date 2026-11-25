@@ -27,5 +27,6 @@
 - **Y9.** Teslim notunun 5. satırı gerçekte kullandığın modeli ve eforu da yazar; bilmiyorsan "bildirilmedi"; altıncı
   satır yoktur. —
   *22 Ekim'de ajan düşük efor bildirdi; takım istenenle karşılaştırır.*
-- **Y10.** Test ve deneme yalnız çalışma ağacında ve geçici klasörde; ev klasöründeki gizli ayar yerlerini (`~/.microsoft`,
-  `~/.aspnet`, `~/.nuget`, `~/.ssh`) okumaz, yazmazsın; ağaç dışında dosya silmezsin. — *Ajan gizli ayara yazdı, sildi.*
+- **Y10.** Test ve deneme yalnız çalışma ağacında ve geçici klasörde; gizli ayar yerlerini (`~/.microsoft/usersecrets`,
+  `~/.aspnet`, `~/.ssh`) kendi komutunla okumaz, yazmazsın; ağaç ve geçici klasör dışında dosya silmezsin. — *Gizli ayara
+  yazıldı.*

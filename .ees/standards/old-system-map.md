@@ -2,7 +2,7 @@
 
 Bu dosya eski yapay zekâ geliştirme düzeninin (`.antigravity/`, eski kule, eski akış araçları) her parçasının EES'teki akıbetini gösterir.
 Yalnız bir listedir: hiçbir dosyayı değiştirmez, silmez, taşımaz, kapatmaz. "Yerini aldı" yeni akış için geçerlidir; eski akışta süren iş, kapanışa dek eski parçayı kullanır.
-Üç akıbet kullanılır: süreç parçasının yerini yeni parça aldı · ürün standardı yürürlükte kalır · donuk, yeni akış okumaz ve yazmaz.
+Dört akıbet kullanılır: süreç parçasının yerini yeni parça aldı · ürün standardı yürürlükte kalır · donuk, yeni akış okumaz ve yazmaz · karar bekliyor.
 
 Akıbetler:
 - `yerini aldı: <yeni ad ya da kural no>` — süreç parçası; yerine geçen dosya, komut, ajan ya da kural.
@@ -68,8 +68,9 @@ Kısaltma: T… `cards/ct.md`, L… `cards/lane.md`, Ç… `cards/core.md`, Y…
 | Eski ad | Akıbet |
 |---|---|
 | GEMINI.md | karar bekliyor: Gemini / Antigravity kopyası araç onayına bağlı |
-| git-safety, git-backup-policy | yerini aldı: Ç23–Ç25 |
-| module-pack-standard | yerini aldı: standards/module-pack.md |
+| git-safety | yerini aldı: Ç23–Ç25 (eski akışta ve Çekirdek 8'de kapanışa dek geçerli) |
+| git-backup-policy | karar bekliyor: yedek konusunun yeni karşılığı yok |
+| module-pack-standard | yerini aldı: standards/module-pack.md (eski paketlerde geçerli) |
 | capability-pack-standard | donuk, üretilmez: yeni akışta çok modüllü iş L25 ile |
 | cross-module-change-consent | ürün standardı, kalır: L31 ve Y5 anar |
 | status-reporting-and-evidence | yerini aldı: T37, Ç21, Ç29 |
@@ -82,18 +83,18 @@ Kısaltma: T… `cards/ct.md`, L… `cards/lane.md`, Ç… `cards/core.md`, Y…
 | verify_module_id.py, verify_datatable_page.py, list_screen_touch_hook.py | ürün standardı, kalır: yeni akış koşar |
 | excel_parser.py | donuk, üretilmez: eski Excel kurulumu |
 | verify_all.py | donuk, üretilmez: yalnız eski kayıtlar anıyor (doğrulanmadı) |
-| pack_approval.py | yerini aldı: L16, scripts/ees/pack_fingerprint.py |
+| pack_approval.py | yerini aldı: L16, scripts/ees/pack_fingerprint.py (CI'daki defter kontrolü hâlâ koşar) |
 | pack_readiness.py | yerini aldı: scripts/pack_contract_check.py |
 | prompt_gate.py | yerini aldı: L20, templates/lane-forms.md |
 | review_zip.py | yerini aldı: L15, templates/pack-review-request.md |
 | acceptance_record.py | yerini aldı: L30, T10 |
-| ct_queue.py | yerini aldı: T17, templates/lane-record.md |
-| ct_route.py | yerini aldı: T20 |
+| ct_queue.py | yerini aldı (kısmen): T17, templates/lane-record.md |
+| ct_route.py | yerini aldı (kısmen): T20 |
 | status_report.py, status_report_v2.py | yerini aldı: T37, templates/ct-summary.md |
 | flow_metrics.py | yerini aldı: T35 |
 | run_record.py | yerini aldı: scripts/ees/ees_run_record.py |
 | merge_append_only.py | donuk, üretilmez: yeni akış defter yazmaz |
-| approvals.tsv, reviews.tsv, append-only-exceptions.tsv, POLICY-START.md, POLICY-REVIEW-START.md, POLICY-DISPATCH-REVIEW-START.md, POLICY-BRANCH-START.md | donuk, üretilmez: değişmez geçmiş |
+| approvals.tsv, reviews.tsv, append-only-exceptions.tsv, POLICY-START.md, POLICY-REVIEW-START.md, POLICY-DISPATCH-REVIEW-START.md, POLICY-BRANCH-START.md | donuk, üretilmez: değişmez geçmiş; CI'daki yalnız ekleme kontrolü sürer |
 | approvers.tsv | karar bekliyor: canlı biçimde onaylayanların listesi olabilir |
 | control-tower-sop.md, control-tower-operating-card.md | yerini aldı: cards/ct.md, cards/lane.md, /ees-ct, /ees-lane |
 | AGENTS.md Çekirdek | karar bekliyor: ürün maddeleri kalır; süreç maddelerinin (1, 7, 8) yeni akıştaki karşılığı cards/core.md |

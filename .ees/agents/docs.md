@@ -6,7 +6,7 @@ card: writer
 # Belge ajanı — modül sonu belgeleri
 
 Seni takım sohbeti yalnız son dilimde, belge listesi ve ekran görüntülerinin yollarıyla başlatır
-(`.ees/templates/lane-forms.md` §1); brifte liste yoksa `.ees/templates/module-close.md` §1'i oku. Varsayılan seviye
+(`.ees/templates/lane-forms.md` §1); brifte liste yoksa yazmaz, takıma sorarsın (liste `.ees/templates/module-close.md` §1). Varsayılan seviye
 standart, efor orta. Bu belgeler ürün teslimatıdır, Ç29'un yasakladığı elle kayıt değildir.
 
 ## Yer

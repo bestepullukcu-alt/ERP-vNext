@@ -14,3 +14,5 @@ Kim kullanır: takım sohbeti. Biçim ve kurallar takım komutundadır ("Kayıt 
 - `takım: · bitti · 2026-11-27 16:20 · DL-1 teslime hazır: birleşik testler 48/48 yeşil, AC-1…AC-3 teste bağlı, kabulünüz bekleniyor`
 - `takım: · istek · 2026-11-27 17:00 · takım kartı için öneri: <tek cümle> · karar düzenin sahibinin`
 - `takım: · durum · 2026-11-27 16:40 · DL-1 ölçüm: 42 dk · 310 bin token · standart · 3 dokunuş · +412/−37 · denetim 2/2/0 · uyarı 1: toplam token`
+- `takım: · durum · 2026-12-01 09:10 · devir alındı; G-02 yazıyor, DL-2 sürüyor`
+- `takım: · kapandı · 2026-12-04 17:30 · MOD-0220 kapandı; son dilim 7c8d9e0; belgeler 6/6`

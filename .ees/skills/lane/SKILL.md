@@ -12,8 +12,7 @@ Kurallar çekirdek kart ve takım kartıdır (`.ees/cards/lane.md`, L…). Araç
 1. **Ayar.** `~/.config/ees/paths`'i oku (kayıt klasörü, özel yer). Yoksa: "önce kule açılmalı (`/ees-ct`)" de, dur.
 2. **Kule kaydı.** Kayıt klasöründe `ct.md` ve `lanes/<modül, küçük harf>.md` (ör. `lanes/mod-0220.md`). Biri yoksa dur.
 3. **Atama.** Takım kaydında bu modülün `kule: · atama` girdisi yoksa "önce kulede atama" de, dur. Takım kapanmışsa
-   (tanımı kule komutunda "Kapanmış hat") söyle, dur. Atama var ve kapanmamışsa bu sohbet devirdir, yeni takım değil: kayıtta
-   önceden `takım:` girdisi varsa açılış `durum` girdisi "devir alındı" ile başlar.
+   (tanımı kule komutunda "Kapanmış hat") söyle, dur. Atama var ve kapanmamışsa bu sohbet devirdir, yeni takım değil.
 4. **Kimlik.** Atamadaki kodu anarak bir kez, tek mesajda sor: "Atamadaki geliştirici (G-02) siz misiniz? Düzenin sahibi
    de siz misiniz?" İlkine "hayır" → sohbet yalnız okur. "Başla", "Onayla" ve "Kabul" bu kişinindir (bu metinde "kişi").
    Denemede onay ve kabul yalnız kişi ikincisine "evet" dediyse geçer (MP34); demediyse `onay bekliyor` yazılır, sahibin
@@ -26,7 +25,8 @@ Kurallar çekirdek kart ve takım kartıdır (`.ees/cards/lane.md`, L…). Araç
    kayıtlı değişiklikten oku. Kayıtta `durdurma istendi` varsa kişiye söyle, onun sözüyle dur; `durduruldu`yu durduran
    kişi yazar (`ct.md` T34). Dilim başında da bak.
 7. **İlk mesaj** (≤12 satır): ilk cümle durum; eksik envanter satırı, örnek görevler, seviye ve efor (yoksa sor; sohbet
-   standart seviyede); ilk iş; "başla" isteği. "Başla" gelince `cevap` yaz. İlk yazmadan önce kendi çalışma ağacını aç
+   standart seviyede); ilk iş; "başla" isteği. "Başla" gelince `cevap` yaz; kayıtta önceden `takım:` girdisi varsa ardından
+   `durum · devir alındı` yaz. İlk yazmadan önce kendi çalışma ağacını aç
    (`git worktree add`, dal adı `dal` girdisinden; Ç25); devirde ağaç varsa o kullanılır, kimlik sorusu ve "başla" yeni
    sohbette yeniden sorulur.
 
@@ -76,7 +76,7 @@ onun karar dosyasına girer; özeti kayda. Her soru ayrı `soru` girdisidir; cev
 
 ## Dilim döngüsü
 1. **Başta.** Dilim dalı takım dalından açılır (`git worktree add`); işçi dalı `<dilim dalı>-w<n>`. Yeni `cevap`/`sürüm`
-   oku; kendi açılışından sonra yazılmış "devir alındı" girdisi varsa yazmayı bırak, söyle; yükü ölç; işlerin dosya, sözleşme ve veri taşıma çakışmasını ölç; `durum` yaz.
+   oku; yükü ölç; işlerin dosya, sözleşme ve veri taşıma çakışmasını ölç; `durum` yaz.
 2. **İşçiler.** `ees-worker`, brif formdan; uzman iş kendi ajanına: görünen metin `ees-l10n`, rota `ees-integration`,
    modül sonu belgesi `ees-docs`. İşçinin dalını ve çalışma ağacını takım açar, adlarını brife yazar. Teslim notundaki model
    ve efor istenenden düşükse işi kabule sunma, aynı seviyede yeniden başlat.
@@ -112,7 +112,8 @@ Devirde yeni sohbet aynı komutla açılır; kayıt, paket, dal ve varsa çalı�
 Biçim kule komutundaki gibidir: `takım: · <tür> · YYYY-AA-GG SS:DD · <metin>`; tek cümle, yazar, tür ve saat dahil en çok
 200 karakter, kural numarası yok, kişi yalnız koduyla. Yazmadan önce ölç:
 `printf '%s' '<girdi>' | LC_ALL=en_US.UTF-8 wc -m`. Yalnız eklenir; düzeltme yeni girdidir. Kayda yalnız durum
-değişince yazılır. Örnekler `.ees/templates/lane-record.md`'de.
+değişince yazılır. Her girdiden önce bak: kendi "başla"ndan sonra başka sohbet "devir alındı" yazdıysa yazmayı bırak, söyle.
+Örnekler `.ees/templates/lane-record.md`'de.
 
 ## Sohbette yazım
 İlk cümle sonuç; kişi "ayrıntı" demedikçe en çok 12 satır; sade söz (`ct-summary.md` sözlüğü: commit = kayıtlı

@@ -1,7 +1,8 @@
 # .ees — EES kaynak klasörü (yeniden kuruluyor)
 
 **Durum:** yeniden kurulum sürüyor (Kasım 2026) ve yalnız bu dalda; dalın uzakta karşılığı yok, hiçbir şey gönderilmedi.
-On üç başlığın metinleri yazıldı; yalnız GitHub biçimi (`standards/github-form.md`) sahibin kararını beklediği için yazılmadı.
+On üç başlığın metinleri yazıldı; sahibin sözünü bekleyen üç şey yazılmadı: dört güvenlik sıkılaştırması, modül turu adımı ve
+GitHub biçimi (`standards/github-form.md`).
 Sahip yeni düzeni henüz denemedi; ikinci aracın başlık 4–8 turları hazır, taşınmayı bekliyor. Ana daldaki `.ees` bugüne
 kadarki pilot sürümüdür.
 
@@ -16,12 +17,12 @@ Bayt sayıları bu yazıda `wc -c` ile ölçüldü; sınırın 100 bayt yakını
 |---|---|---|
 | `cards/core.md` | Herkesin okuduğu ortak kart (Ç1–Ç30) | taşındı (başlık 1); başlık 4–6'daki düzeltmeler (Ç3, Ç6, Ç21, Ç23, Ç27): A; Ç29'un başlık 12 düzeltmesi: B; Ç6'daki yerel alma açıklaması sahibin sözünü bekliyor; kartın tamamının ipucusuz denetimi tek birleştirme isteğinden önce yapılacak; 9.954 / 10.000 bayt, sınırda |
 | `cards/ct.md` | Kule kartı (T1–T37) | yazıldı, 19 Kasım'da denendi, iki araçla incelendi; T5 (başlık 2) ve T30 (başlık 3) ikinci araçla incelendi; başlık 4 ve 8'deki gönderme düzeltmeleri: A; 9.984 / 10.000 bayt, sınırda |
-| `cards/lane.md` | Takım kartı (L1–L35) | başlık 4–8: A; başlık 12'de "Başka başlıkta" listesinden bir satır çıktı: B; 9.911 / 10.000 bayt, sınırda |
-| `cards/writer.md` | Yazan ajanların ortak kartı (Y1–Y10) | Y1–Y9 (başlık 5): A; Y10 (başlık 9): B; 2.989 / 3.000 bayt, sınırda |
+| `cards/lane.md` | Takım kartı (L1–L35) | başlık 4–8: A; başlık 12'de "Başka başlıkta" listesinden bir satır çıktı: B; 9.923 / 10.000 bayt, sınırda |
+| `cards/writer.md` | Yazan ajanların ortak kartı (Y1–Y10) | Y1–Y9 (başlık 5): A; Y10 (başlık 9): B; 2.999 / 3.000 bayt, sınırda |
 | `cards/checker.md` | Denetleyen ajanların ortak kartı (D1–D10) | A; 2.492 / 2.500 bayt, sınırda |
 | `skills/ct/SKILL.md` | Kule komutu: sohbet açılınca yapılanlar | yazıldı, 19 Kasım'da denendi, iki araçla incelendi; "Süreç ve plan" eki başlık 2'de (iki araçla incelendi; sahip denemedi); başlık 6'da kural eksiltmeden kısaldı (13.781 / 14.000 bayt): A |
 | `skills/plan/SKILL.md` | Planlama komutu: "AT · Süreç ve plan" sohbeti (`/ees-plan`) | başlık 2'de yazıldı; ajan provasında denendi, iki araçla incelendi (24 Kasım); başlık 6'daki küçük kısaltma (9.162 / 9.500 bayt): A; sahip denemedi |
-| `skills/lane/SKILL.md` | Takım komutu (`/ees-lane`) | başlık 4–8: A; devir işareti ve geçici kopya temizliği (başlık 10), son dilim adımı (başlık 12): B; 11.827 / 12.000 bayt |
+| `skills/lane/SKILL.md` | Takım komutu (`/ees-lane`) | başlık 4–8: A; devir işareti ve geçici kopya temizliği (başlık 10), son dilim adımı (başlık 12): B; 11.829 / 12.000 bayt |
 | `skills/module-research/SKILL.md` | Modül araştırma talimatı (yeni, var olan ve yarım modül) | taşındı; başlık 6'da yeniden yazıldı: A; 2.918 / 3.500 bayt |
 | `skills/live-check/SKILL.md` | Canlı deneme talimatı (`ees-live-check`) | başlık 6, 8: A; 2.334 / 3.000 bayt |
 | `agents/` | Sekiz ajanın gövdesi (1.641–2.751 / 3.000 bayt) | başlık 5 ve 8: A; belge ajanının başlık 12 eki: B |
@@ -30,7 +31,7 @@ Bayt sayıları bu yazıda `wc -c` ile ölçüldü; sınırın 100 bayt yakını
 | `standards/module-pack-findings.md` | Sık çıkan paket bulguları (bugün yalnız biçim, liste boş) | yazıldı; ipucusuz denetim ve kırma denemesinden geçti; ikinci araç: metinler uygun, araç koşullu (engel yok) (25 Kasım); sahip denemedi |
 | `standards/model-tiers.md` | Model seviyeleri çizelgesi | taşındı; ajanların varsayılanı (başlık 5) ve tek gönderme (başlık 8): A; geri kalanı gözden geçirilmedi |
 | `standards/ees-change.md` | EES metinleri nasıl değişir (EC1–EC11) | EC1–EC9 (başlık 7–8): A; EC10 (başlık 9), EC6 eki ve EC11 (başlık 12): B; 2.494 / 2.500 bayt, sınırda |
-| `standards/old-system-map.md` | Eski düzenden EES'e ad ad harita | B (başlık 11); 7.706 / 8.000 bayt |
+| `standards/old-system-map.md` | Eski düzenden EES'e ad ad harita | B (başlık 11); 7.973 / 8.000 bayt |
 | `templates/ct-summary.md` | Kulenin sahibe raporu | yazıldı, 19 Kasım'da denendi, iki araçla incelendi; MVP satırı ve süreç–plan kutuları başlık 2'de (iki araçla incelendi, 24 Kasım); "denemede yok" (başlık 8): A; "hiçbir kod tek başına yazılmaz" (başlık 10) ve bakım denetimi notu (başlık 12): B |
 | `templates/ct-record.md` | Kule kaydının türleri, biçimleri, örnekleri, komut blokları | başlık 6'da komuttan taşındı: A; 5.011 bayt (dağıtım listesinde sınırı yok) |
 | `templates/owner-question.md` | Sahibe soru biçimi | kulenin kullandığı kadarı denendi, incelendi; takımlar da bu biçimi kullanır (takım kartı L32) |
@@ -39,9 +40,9 @@ Bayt sayıları bu yazıda `wc -c` ile ölçüldü; sınırın 100 bayt yakını
 | `templates/pack-review-request.md` | Paketi karşı tarafa götüren isteğin kalıbı | yazıldı; ipucusuz denetim ve kırma denemesinden geçti; ikinci araç: metinler uygun, araç koşullu (engel yok) (25 Kasım); sahip denemedi |
 | `templates/lane-forms.md` | Takımın yedi formu | başlık 4–8: A; belge ajanının brif satırı (başlık 12): B; 7.338 / 8.000 bayt |
 | `templates/lane-record.md` | Takım kaydının on örnek girdisi | A (başlık 8); 1.625 / 2.500 bayt |
-| `templates/module-close.md` | Modül kapanışı: altı belge, bağlantı tablosu, adımlar, rapor | B (başlık 12); 3.241 / 4.000 bayt |
+| `templates/module-close.md` | Modül kapanışı: altı belge, bağlantı tablosu, adımlar, rapor | B (başlık 12); 3.718 / 4.000 bayt |
 | `adapters.json` | Dağıtım listesi ve boyut sınırları (kopyalama aracı okur) | 20 kayıt: eski düzen 7, yeni düzen 13 (kule, planlama ve takım komutu, araştırma, canlı deneme, sekiz ajan); 34 kopya (eski 13, yeni 21); `--check` → `OK 34 adapter(s)` |
-| `scripts/ees/sync_adapters.py` | Kopyaları üretir ve denetler (eski ve yeni düzen birlikte) | yürürlükte; bu yeniden kurulumda değişmedi |
+| `scripts/ees/sync_adapters.py` | Kopyaları üretir ve denetler (eski ve yeni düzen birlikte) | yürürlükte; bu yeniden kurulumda `scripts/ees/` altına taşındı ve güncellendi |
 | `scripts/ees/pack_fingerprint.py` | Paketin iki özet değerini ve uyum dökümünü hesaplar | yazıldı; ipucusuz denetim ve kırma denemesinden geçti; ikinci araç: metinler uygun, araç koşullu (engel yok) (25 Kasım); sahip denemedi |
 | `scripts/pack_contract_check.py` | Yeni biçimli pakete bakan uyarı aracı (hiçbir işi durdurmaz) | yazıldı; ipucusuz denetim ve kırma denemesinden geçti; ikinci araç: metinler uygun, araç koşullu (engel yok) (25 Kasım); sahip denemedi |
 | `scripts/ees/ees_run_record.py` | Tek ölçüm aracı: süre, token, dokunuş, uyarılar | eski düzenden; başlık 8'de `scripts/` kökünden taşındı (iki satır değişti): A; 77 test yeşil (bu yazıda koşuldu) |
@@ -343,9 +344,9 @@ işi kendisi teslim almaz.
 
 **Bir şeyi düzeltirken**
 
-- Bir kural → `.ees/cards/lane.md` (düzenin sahibinin onayıyla). Kart sınırdadır (9.911 / 10.000 bayt): yeni ayrıntı komuta
+- Bir kural → `.ees/cards/lane.md` (düzenin sahibinin onayıyla). Kart sınırdadır (9.923 / 10.000 bayt): yeni ayrıntı komuta
   ya da forma gider.
-- Bir adım ya da komut satırı → `.ees/skills/lane/SKILL.md` (11.827 / 12.000). Bir kayıt örneği → `.ees/templates/lane-record.md`.
+- Bir adım ya da komut satırı → `.ees/skills/lane/SKILL.md` (11.829 / 12.000). Bir kayıt örneği → `.ees/templates/lane-record.md`.
 - Bir formun alanı → `.ees/templates/lane-forms.md` (7.338 / 8.000). Ajan gövdeleri form numarasına gönderir (§1 brif, §2
   kapsam satırı, §3 teslim notu): numara değişirse `.ees/agents/` ve iki rol kartı da değişir.
 - Ortak kart Ç… → `.ees/cards/core.md` (sınırda: 9.954 / 10.000 bayt); kart sekiz ajanın on altı kopyasına da girer, kopya
@@ -407,17 +408,17 @@ işi, ortak şantiye kuralları ve kendi iş tarifi vardır; kontrol ekibi alet 
 | Yol | Ne işe yarar | Sınır (bugün) |
 |---|---|---|
 | `.ees/agents/<ad>.md` | Ajanın gövdesi: kim başlatır, ne okur, nasıl çalışır | 45 satır, 3.000 bayt (1.641–2.751) |
-| `.ees/cards/writer.md` | Yazan ajanların ortak kuralları (Y1–Y10) | 60 satır, 3.000 bayt (2.989, sınırda) |
+| `.ees/cards/writer.md` | Yazan ajanların ortak kuralları (Y1–Y10) | 60 satır, 3.000 bayt (2.999, sınırda) |
 | `.ees/cards/checker.md` | Denetleyen ajanların ortak kuralları (D1–D10) | 50 satır, 2.500 bayt (2.492, sınırda) |
 | `.ees/standards/model-tiers.md` | Seviye çizelgesi ve ajanların varsayılan seviyesi | — |
 | `.ees/adapters.json` | Her ajanın açıklaması, araçları, kopyalarının yolu ve sınırı | — |
-| `.claude/agents/ees-*.md`, `.codex/agents/ees-*.toml` | Üretilmiş on altı kopya; elle düzenlenmez | 16.000 bayt (15.070–15.959) |
+| `.claude/agents/ees-*.md`, `.codex/agents/ees-*.toml` | Üretilmiş on altı kopya; elle düzenlenmez | 16.000 bayt (15.080–15.969) |
 
 **Bir şeyi düzeltirken**
 
 - Bir ajanın işi → kendi gövdesi. Bütün yazanları ya da bütün denetleyenleri bağlayan kural → rol kartı (ikisi de sınırda).
   Herkesi bağlayan kural → ortak kart: sekiz ajanın on altı kopyası birden büyür; en büyük kopya `.codex/agents/ees-worker.toml`
-  bugün 15.959 / 16.000 bayttır, sınırda. Her kopyanın yaklaşık 10 KB'ı ortak karttır; yeni kural bir kesinti ister.
+  bugün 15.969 / 16.000 bayttır, sınırda. Her kopyanın yaklaşık 10 KB'ı ortak karttır; yeni kural bir kesinti ister.
 - Açıklama (hangi sohbet başlatır) ve araç listesi → `.ees/adapters.json`. Denetleyenlerde düzenleme araçları kapalıdır.
 - Varsayılan seviye → gövdenin `tier:` satırı ve `model-tiers.md`; denetçi ve çeviri ajanında model ve efor dağıtım
   listesindeki hedefte yazılıdır (`sonnet` · `high`, `sonnet` · `low`).
@@ -455,7 +456,7 @@ Benzetme: yönetmelik (kart), iş talimatı (komut), boş form (şablon).
 |---|---|---|---|---|---|
 | `/ees-ct` | Kule sohbeti | kişi | `.ees/skills/ct/SKILL.md` | 14.000 | 13.781 |
 | `/ees-plan` | "AT · Süreç ve plan" sohbeti | kişi | `.ees/skills/plan/SKILL.md` | 9.500 | 9.162 |
-| `/ees-lane <modül> <iş türü>` | Takım sohbeti | kişi | `.ees/skills/lane/SKILL.md` | 12.000 | 11.827 |
+| `/ees-lane <modül> <iş türü>` | Takım sohbeti | kişi | `.ees/skills/lane/SKILL.md` | 12.000 | 11.829 |
 | `/ees-module-research` | Yeni, var olan ya da yarım modülde salt okunur araştırma | kişi; kulenin ya da takımın yardımcısı dosyayı yolundan okur | `.ees/skills/module-research/SKILL.md` | 3.500 | 2.918 |
 | `ees-live-check` | Ekran ya da uç nokta değişince canlı deneme | takım dosyayı yolundan okur | `.ees/skills/live-check/SKILL.md` | 3.000 | 2.334 |
 
@@ -590,7 +591,8 @@ işe yarar ama kapı kilitli değildir ve hangisinin hangisi olduğunu herkes bi
 
 **Yalnız kartta cümle olan** (araç zorlamaz): toplu ekleme ve sığ fetch yasağı (Ç24); ana dalda yerel kayıtlı değişiklik
 yasağı (fren yalnız göndermeyi durdurur); denetçinin kabukla dosya yazmaması (D1); ajanın ev klasöründeki gizli ayar yerlerini
-(`~/.microsoft`, `~/.aspnet`, `~/.nuget`, `~/.ssh`) okumaması, yazmaması ve çalışma ağacı dışında dosya silmemesi (yazan kartı
+(`~/.microsoft/usersecrets`, `~/.aspnet`, `~/.ssh`) kendi komutuyla okumaması, yazmaması ve çalışma ağacı ile geçici klasör dışında
+dosya silmemesi (yazan kartı
 **Y10**). Yeni bir kırmızı çizgi yazılırken önce "bunu bir araç zorlayabilir mi" diye sorulur (`ees-change.md` EC10).
 
 **İletişim ve devir**
@@ -611,7 +613,7 @@ yasağı (fren yalnız göndermeyi durdurur); denetçinin kabukla dosya yazmamas
    `.claude/settings.json`'da hiç `deny` kuralı yok).
 4. Yerel bekleme kancası: denemede "bekliyor"u takım kaydına yazan kanca. Bugün yok; kule kartı T36 onu anıyor.
 
-**Bir şeyi düzeltirken.** Yazan kartı (Y…) → `.ees/cards/writer.md` (sınırda: 2.989 / 3.000; Y10 iki kez kısaltılarak sığdı).
+**Bir şeyi düzeltirken.** Yazan kartı (Y…) → `.ees/cards/writer.md` (sınırda: 2.999 / 3.000; Y10 kısaltılarak sığdı; derleme ve test araçlarının kendi yazdığı yerler kuralın dışındadır).
 Fren → `scripts/hooks/command_brake.py` ve `scripts/tests/test_command_brake.py` birlikte, bozma kanıtıyla (EC6); fren ve izin
 dosyası değişikliği sahibin sözüyle.
 
@@ -630,7 +632,7 @@ geliştirici özeti komutu; bulut işçileri. Codex'te denetçinin salt okunur k
 
 **Ne işe yarar.** Bir modülün son dilimi olağan döngüden sonra kapanış adımlarıyla biter: belgeler yazılır, platformla bağları
 tek tek ölçülür, sahibe tek kapanış raporu gider, modül kişinin "Kapat" sözüyle kapanır. Tek dosyası
-`.ees/templates/module-close.md`'dir (3.241 / 4.000 bayt); takım komutu dilim adım 9 onu gösterir. Benzetme: evin iskân
+`.ees/templates/module-close.md`'dir (3.718 / 4.000 bayt); takım komutu dilim adım 9 onu gösterir. Benzetme: evin iskân
 alması; tapu, proje, tesisat belgeleri dosyaya girer, elektrikten suya her bağlantı kontrol listesinde işaretlenir, ev sahibi
 anahtarı alır ve "tamam" der.
 
@@ -696,7 +698,7 @@ binaya taşınırken eski bina yıkılmaz; kapısına "şu bölüm şimdi şurad
 | 14 genel beceri, `devops-agent`, `performance-optimizer`, `product-manager`, `product-owner`, eski defter dosyaları | donuk, üretilmez (yerinde durur) |
 | `AGENTS.md` Çekirdek ve §7–§10, `GEMINI.md`, `approvers.tsv` | karar bekliyor (kapanışa dek yürürlükte) |
 
-Haritada 20 ajan, 16 beceri, 18 iş akışı ve 46 kural var (bölüm başlıklarındaki sayılar); dosya 7.706 / 8.000 bayttır.
+Haritada 20 ajan, 16 beceri, 18 iş akışı ve 46 kural var (bölüm başlıklarındaki sayılar); dosya 7.973 / 8.000 bayttır.
 
 **Kapanış sırası** (planlanan; bugün 1. adımın sonundayız)
 

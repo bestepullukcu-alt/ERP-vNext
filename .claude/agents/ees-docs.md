@@ -6,7 +6,7 @@ model: sonnet
 effort: medium
 ---
 
-> **Üretilmiş kopya — elle düzenlemeyin.** Kaynak: `.ees/cards/core.md + .ees/cards/writer.md + .ees/agents/docs.md` · kaynak özeti: `sha256:227e80091c2c` · yeniden üret: `python3 scripts/ees/sync_adapters.py`
+> **Üretilmiş kopya — elle düzenlemeyin.** Kaynak: `.ees/cards/core.md + .ees/cards/writer.md + .ees/agents/docs.md` · kaynak özeti: `sha256:f6ff089ab51f` · yeniden üret: `python3 scripts/ees/sync_adapters.py`
 
 # Çekirdek — her rolün her işte okuduğu kurallar
 
@@ -87,13 +87,14 @@ effort: medium
 - **Y9.** Teslim notunun 5. satırı gerçekte kullandığın modeli ve eforu da yazar; bilmiyorsan "bildirilmedi"; altıncı
   satır yoktur. —
   *22 Ekim'de ajan düşük efor bildirdi; takım istenenle karşılaştırır.*
-- **Y10.** Test ve deneme yalnız çalışma ağacında ve geçici klasörde; ev klasöründeki gizli ayar yerlerini (`~/.microsoft`,
-  `~/.aspnet`, `~/.nuget`, `~/.ssh`) okumaz, yazmazsın; ağaç dışında dosya silmezsin. — *Ajan gizli ayara yazdı, sildi.*
+- **Y10.** Test ve deneme yalnız çalışma ağacında ve geçici klasörde; gizli ayar yerlerini (`~/.microsoft/usersecrets`,
+  `~/.aspnet`, `~/.ssh`) kendi komutunla okumaz, yazmazsın; ağaç ve geçici klasör dışında dosya silmezsin. — *Gizli ayara
+  yazıldı.*
 
 # Belge ajanı — modül sonu belgeleri
 
 Seni takım sohbeti yalnız son dilimde, belge listesi ve ekran görüntülerinin yollarıyla başlatır
-(`.ees/templates/lane-forms.md` §1); brifte liste yoksa `.ees/templates/module-close.md` §1'i oku. Varsayılan seviye
+(`.ees/templates/lane-forms.md` §1); brifte liste yoksa yazmaz, takıma sorarsın (liste `.ees/templates/module-close.md` §1). Varsayılan seviye
 standart, efor orta. Bu belgeler ürün teslimatıdır, Ç29'un yasakladığı elle kayıt değildir.
 
 ## Yer

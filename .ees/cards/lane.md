@@ -32,7 +32,7 @@
 - **L21.** İşçi yalnız brifteki dosyalara dokunur, donuk ve korunan yollara değil; başka modül gerekirse durup takıma sorar. — *Başka modül sessizce değişti.*
 - **L22.** Her ölçüte en az bir test, adında ölçüt etiketi; test üretim kodunu ölçer; koruma testi bozmayla bir kez kırmızıya döner; taban kırmızıları önce ölçülür. — *Taklitle yeşil kalan test hatayı kaçırdı.*
 - **L23.** Ekran ya da uç nokta değiştiyse gerçek istekle uçtan uca deneme; tarayıcı denemesini takım sohbeti yapar; sonuç ve ekran görüntüsünün yolu kayda. — *Yeşil testli ekran kırık çıktı.*
-- **L24.** İşçi bitince beş satırlık teslim notu verir. "Teslime hazır" = birleşik hâlde testler yeşil + her ölçüt bir teste bağlı (son dilimde modül sonu belgeleri); biri eksikse kabule sunulmaz. — *"Bitti"nin tek tanımı.*
+- **L24.** İşçi bitince beş satırlık teslim notu verir. "Teslime hazır" = birleşik hâlde testler yeşil + her ölçüt bir teste bağlı (son dilimde `module-close.md` §3 koşulları); biri eksikse kabule sunulmaz. — *"Bitti"nin tek tanımı.*
 - **L25.** Birden çok modüle dokunan işte her modülün değişikliği kendi paketiyle; paylaşılan sözleşme donmadan tüketen iş başlamaz; üreten ve tüketen birlikte ölçülür. — *Ayrı geçen testler birleşince kırıldı.*
 
 ## 5. Denetim ve küçük düzeltme

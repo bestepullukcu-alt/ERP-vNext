@@ -6,7 +6,7 @@ model: sonnet
 effort: medium
 ---
 
-> **Üretilmiş kopya — elle düzenlemeyin.** Kaynak: `.ees/cards/core.md + .ees/cards/writer.md + .ees/agents/analyst.md` · kaynak özeti: `sha256:57cdf57dbba0` · yeniden üret: `python3 scripts/ees/sync_adapters.py`
+> **Üretilmiş kopya — elle düzenlemeyin.** Kaynak: `.ees/cards/core.md + .ees/cards/writer.md + .ees/agents/analyst.md` · kaynak özeti: `sha256:75ae01fe24ed` · yeniden üret: `python3 scripts/ees/sync_adapters.py`
 
 # Çekirdek — her rolün her işte okuduğu kurallar
 
@@ -87,8 +87,9 @@ effort: medium
 - **Y9.** Teslim notunun 5. satırı gerçekte kullandığın modeli ve eforu da yazar; bilmiyorsan "bildirilmedi"; altıncı
   satır yoktur. —
   *22 Ekim'de ajan düşük efor bildirdi; takım istenenle karşılaştırır.*
-- **Y10.** Test ve deneme yalnız çalışma ağacında ve geçici klasörde; ev klasöründeki gizli ayar yerlerini (`~/.microsoft`,
-  `~/.aspnet`, `~/.nuget`, `~/.ssh`) okumaz, yazmazsın; ağaç dışında dosya silmezsin. — *Ajan gizli ayara yazdı, sildi.*
+- **Y10.** Test ve deneme yalnız çalışma ağacında ve geçici klasörde; gizli ayar yerlerini (`~/.microsoft/usersecrets`,
+  `~/.aspnet`, `~/.ssh`) kendi komutunla okumaz, yazmazsın; ağaç ve geçici klasör dışında dosya silmezsin. — *Gizli ayara
+  yazıldı.*
 
 # İş analisti — süreç ya da plan eki veya taslağı
 

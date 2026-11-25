@@ -11,11 +11,11 @@ Kim kullanır: takım sohbeti, modülün son diliminde (`.ees/skills/lane/SKILL.
 | Servis README | `services/<servis>/README.md` | `ees-docs` |
 | Mimari karar kaydı | `docs/records/decisions/<yyyy-mm>/` | `ees-docs` |
 | Sürüm notu | `docs/records/releases/` | `ees-docs` |
-| Mimari denetim raporu | `docs/records/audits/<yyyy-mm>/` | `ees-auditor` (`dilim` kipi, taban = paketin kayıt kimliği, bütün modül); metni `ees-docs` değiştirmeden dosyaya koyar |
+| Mimari denetim raporu | `docs/records/audits/<yyyy-mm>/<ID>-architecture-audit.md` | metin: `ees-auditor` (`dilim` kipi, taban = modülün ilk diliminden önceki kayıt, bütün modül); dosyaya koyan: `ees-docs`, değiştirmeden |
 
 - Belgeler sahibin dilindedir (varsayılan Türkçe); brif dil ekleyebilir.
 - Ekranı olmayan modülde kılavuz yerine nedeniyle "ne görülür" notu yazılır.
-- Kılavuzun ekran görüntüleri son dilimin canlı denemesinden gelir.
+- Kılavuzun ekran görüntüleri canlı denemeden gelir; son dilimde ekran değişmediyse kılavuz için ayrıca çekilir.
 - Yazılmış kayıt değişmez; yenisi açılır.
 
 ## 2. Platform bağlantıları
@@ -32,15 +32,15 @@ Kim kullanır: takım sohbeti, modülün son diliminde (`.ees/skills/lane/SKILL.
 | Kiracı açılışındaki bağımlılık | | |
 | Modülün kendini kaydetmesi | | |
 
-Salt okunur ölçülür; tek `eksik` "teslime hazır"ı durdurur.
+Takım salt okunur ölçer; `gerekmez` gerekçesini takım yazar, kişi kabul mesajında görür. Tek `eksik` "teslime hazır"ı durdurur.
 
 ## 3. Kapanış adımları
-1. Son dilimin olağan döngüsü (takım komutu).
+1. Son dilimin olağan döngüsü, dilim adım 1–6 (takım komutu); adım 7–8'in yerini aşağıdaki 7–12 alır.
 2. Bağlantı tablosu (§2).
-3. Canlı kullanım listesi: sahibin gireceği veri ve iş soruları, tek satır; veriyi sahip girer, ajan hiçbir zaman.
+3. Canlı kullanım listesi: sahibin gireceği veri ve iş soruları, tek satır; veriyi sahip girer, ajan hiçbir zaman. Takım paketten ve canlı denemeden çıkarır; emin değilse kişiye sorar.
 4. Modül MVP'sinin son kapanan modülüyse ve planda ortak senaryo varsa senaryo canlı denemede koşulur; yoksa
-   "planda senaryo yok".
-5. Bütün modül denetimi (§1 son satır).
+   "planda senaryo yok" (MVP ve senaryo: kule kaydı ve MVP'nin `plan.md`'si).
+5. Bütün modül denetimi (§1 son satır); bulgu çıkarsa bir düzeltme (Ç16), sonra yeniden.
 6. Altı belge (§1).
 7. "Teslime hazır": takım kartı L24, ayrıca altı belge var ve sıfır `eksik`.
 8. Kişinin "Kabul" sözü.
@@ -48,7 +48,7 @@ Salt okunur ölçülür; tek `eksik` "teslime hazır"ı durdurur.
 10. Kişinin "Kapat" sözü.
 11. Takım `kapandı` yazar (`… · <ID> kapandı; son dilim <kayıt kimliği>; belgeler 6/6`); kule doğrular (kule komutu
     "Kapanmış hat").
-12. Temizlik L12'ye göre; uzak dallar kişinindir.
+12. Temizlik L12'ye göre, denetçinin geçici kopyaları dilim adım 8'deki gibi; uzak dallar kişinindir.
 
 ## 4. Kapanış raporu (tek mesaj)
 ```text

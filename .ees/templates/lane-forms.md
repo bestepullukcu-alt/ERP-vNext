@@ -19,7 +19,7 @@ Seviye ve efor: <üst|standart|hafif> · <efor>
 - `ees-pack-author`: brif girdileri · süreç ve plan yolları (sürümüyle) · üst paket | yok · modül türü (platform | kiracı)
 - `ees-l10n`: dosyalar · modül türü: 2 dil (platform) | 7 dil (kiracı)
 - `ees-integration`: rota · servis (port `AGENTS.md` §3'ten)
-- `ees-docs`: belge listesi (`module-close.md` §1) · ekran görüntülerinin yolları · dil
+- `ees-docs`: belge listesi (`module-close.md` §1) · ekran görüntülerinin yolları · dil · denetim raporunun metni (denetçinin raporu, aynen) ve dosya adı
 
 Örnek: `Dilim: DL-2 "LE düzenleme ekranı" · Hedef: düzenleme ekranı · Sınırlar: _Layout.cshtml'e dokunma · Çıkış: AC-4…AC-6 yeşil · Canlı deneme: takım`
 

@@ -4,7 +4,7 @@
 > taşır; ilk maddeler sahibin sözüyle eklenir. Her kural: **kural** — *neden*.
 
 ## Kim ekler
-- **Takım yalnız önerir:** öneri takım kaydına, madde biçiminde yazılır (modül kapanış raporu 12. başlıkta). — *Bulguyu en iyi gören, paketi kullanan takımdır.*
+- **Takım yalnız önerir:** öneri takım kaydına, madde biçiminde yazılır (modül kapanış raporu `.ees/templates/module-close.md` §4). — *Bulguyu en iyi gören, paketi kullanan takımdır.*
 - **Ekleme sahibin sözüyle yapılır;** denetçi eklemez, kendi bulgusunu da eklemez. — *Denetçi salt okunurdur; liste denetimin ölçütü değil, yazarın hatırlatıcısıdır.*
 - **Süreç mühendisliğinin bulguları da aynı yoldan girer:** takım önerir, sahip ekler. — *Karşı tarafın bulguları tekrarlanmasın.*
 - **Madde tür olarak yazılır, olay olarak değil:** tek pakete özgü ayrıntı, kişi adı ve sır yazılmaz. — *Liste her pakette okunur; depo herkese açık.*
