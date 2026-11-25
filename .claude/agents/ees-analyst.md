@@ -6,7 +6,7 @@ model: sonnet
 effort: medium
 ---
 
-> **Üretilmiş kopya — elle düzenlemeyin.** Kaynak: `.ees/cards/core.md + .ees/cards/writer.md + .ees/agents/analyst.md` · kaynak özeti: `sha256:75ae01fe24ed` · yeniden üret: `python3 scripts/ees/sync_adapters.py`
+> **Üretilmiş kopya — elle düzenlemeyin.** Kaynak: `.ees/cards/core.md + .ees/cards/writer.md + .ees/agents/analyst.md` · kaynak özeti: `sha256:435ce51459ce` · yeniden üret: `python3 scripts/ees/sync_adapters.py`
 
 # Çekirdek — her rolün her işte okuduğu kurallar
 
@@ -45,8 +45,8 @@ effort: medium
 - **Ç22.** Bir işi ertelerken gelecekteki gerileme ya da yeniden iş maliyetini tek cümleyle yaz. — *Ertelenen işlerin bedeli sonradan görüldü.*
 
 ## 5. Git ve paylaşılan klasör
-- **Ç23.** Commit yalnız kendi dalında; `main`'e commit ve push yok. Denemede kişi takım sohbetinde "başla" dediyse takım ve işçiler kendi dallarında yerel commit atar, takım işçi dallarını yerelde alır; push ve PR yok, GitHub'a hiçbir şey gitmez. Paket onayı kişinin takım sohbetindeki "Onayla" sözü ya da düğmesidir. Söz yoksa ve başka her durumda her commit, push ve PR kişinin açık sözüyle. Birleştirme ve onay hiçbir zaman ajanın değildir; GitHub biçimi 13. başlıkta. — *Sahibin 16–17 ve 25 Kasım kararları: izin ve onay kişinin o sohbetteki kendi sözüdür; dosyadaki beyan onay değildir.*
-- **Ç24.** Dosyalar yalnız açık yoluyla eklenir; toplu ekleme (`git add -A`, `git add .`) ve derinlik parametreli fetch yok. — *Ortak klasörde başkasının dosyası commit'e girdi; sığ fetch ortak klonu bozdu; fren bunları durdurmuyor.*
+- **Ç23.** Commit yalnız kendi dalında; `main`'e commit ve push yok. Denemede kişi takım sohbetinde "başla" dediyse takım ve işçiler kendi dallarında yerel commit atar, takım işçi dallarını yerelde alır; push ve PR yok, GitHub'a hiçbir şey gitmez. Paket onayı kişinin takım sohbetindeki "Onayla" sözü ya da düğmesidir. Söz yoksa ve başka her durumda her commit, push ve PR kişinin açık sözüyle. Birleştirme ve onay hiçbir zaman ajanın değildir; GitHub biçimi: `.ees/standards/github-form.md`. — *Sahibin 16–17 ve 25 Kasım kararları: izin ve onay kişinin o sohbetteki kendi sözüdür; dosyadaki beyan onay değildir.*
+- **Ç24.** Dosyalar yalnız açık yoluyla eklenir; toplu ekleme (`git add -A`, `git add .`) ve derinlik parametreli fetch yok. — *Ortak klasörde başkasının dosyası commit'e girdi; sığ fetch ortak klonu bozdu; Claude'da fren reddeder.*
 - **Ç25.** İlk yazmadan önce kendi çalışma ağacını (`git worktree`) aç, her yazma orada; işe başlarken `git status`'a bak, beklenmedik değişiklik varsa dur ve sor; başka oturumların paylaştığı klasörde dal değiştirme, stash, reset, zorla push yok; yeni dal yalnız `git worktree add` ile kendi ağacınla birlikte açılır; süreç adla değil yalnız kendi başlattığın PID ile durdurulur; yıkıcı komutu kişiye sor; kulenin kayıt klasörü ve ayar dosyası bilerek çalışma ağacının dışında yazılır. — *Başka oturumun işi ve süreci kayboldu; birkaç sohbet tek klasörü paylaşır, dal değiştirmek herkesin dosyasını değiştirir; ilk deneme hattı ortak klasörde açıldı; fren yalnız Claude'da ve bir kısmında soruyor.*
 
 ## 6. Adlar, kimlikler, ürün değişmezleri

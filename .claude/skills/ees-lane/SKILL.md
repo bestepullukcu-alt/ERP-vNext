@@ -4,7 +4,7 @@ description: "EES takımı (yeni düzen): bir modülün takım sohbetini çekird
 disable-model-invocation: true
 ---
 
-> **Üretilmiş kopya — elle düzenlemeyin.** Kaynak: `.ees/cards/core.md + .ees/cards/lane.md + .ees/skills/lane/SKILL.md` · kaynak özeti: `sha256:25103f82f9be` · yeniden üret: `python3 scripts/ees/sync_adapters.py`
+> **Üretilmiş kopya — elle düzenlemeyin.** Kaynak: `.ees/cards/core.md + .ees/cards/lane.md + .ees/skills/lane/SKILL.md` · kaynak özeti: `sha256:453c72c85282` · yeniden üret: `python3 scripts/ees/sync_adapters.py`
 
 # Çekirdek — her rolün her işte okuduğu kurallar
 
@@ -43,8 +43,8 @@ disable-model-invocation: true
 - **Ç22.** Bir işi ertelerken gelecekteki gerileme ya da yeniden iş maliyetini tek cümleyle yaz. — *Ertelenen işlerin bedeli sonradan görüldü.*
 
 ## 5. Git ve paylaşılan klasör
-- **Ç23.** Commit yalnız kendi dalında; `main`'e commit ve push yok. Denemede kişi takım sohbetinde "başla" dediyse takım ve işçiler kendi dallarında yerel commit atar, takım işçi dallarını yerelde alır; push ve PR yok, GitHub'a hiçbir şey gitmez. Paket onayı kişinin takım sohbetindeki "Onayla" sözü ya da düğmesidir. Söz yoksa ve başka her durumda her commit, push ve PR kişinin açık sözüyle. Birleştirme ve onay hiçbir zaman ajanın değildir; GitHub biçimi 13. başlıkta. — *Sahibin 16–17 ve 25 Kasım kararları: izin ve onay kişinin o sohbetteki kendi sözüdür; dosyadaki beyan onay değildir.*
-- **Ç24.** Dosyalar yalnız açık yoluyla eklenir; toplu ekleme (`git add -A`, `git add .`) ve derinlik parametreli fetch yok. — *Ortak klasörde başkasının dosyası commit'e girdi; sığ fetch ortak klonu bozdu; fren bunları durdurmuyor.*
+- **Ç23.** Commit yalnız kendi dalında; `main`'e commit ve push yok. Denemede kişi takım sohbetinde "başla" dediyse takım ve işçiler kendi dallarında yerel commit atar, takım işçi dallarını yerelde alır; push ve PR yok, GitHub'a hiçbir şey gitmez. Paket onayı kişinin takım sohbetindeki "Onayla" sözü ya da düğmesidir. Söz yoksa ve başka her durumda her commit, push ve PR kişinin açık sözüyle. Birleştirme ve onay hiçbir zaman ajanın değildir; GitHub biçimi: `.ees/standards/github-form.md`. — *Sahibin 16–17 ve 25 Kasım kararları: izin ve onay kişinin o sohbetteki kendi sözüdür; dosyadaki beyan onay değildir.*
+- **Ç24.** Dosyalar yalnız açık yoluyla eklenir; toplu ekleme (`git add -A`, `git add .`) ve derinlik parametreli fetch yok. — *Ortak klasörde başkasının dosyası commit'e girdi; sığ fetch ortak klonu bozdu; Claude'da fren reddeder.*
 - **Ç25.** İlk yazmadan önce kendi çalışma ağacını (`git worktree`) aç, her yazma orada; işe başlarken `git status`'a bak, beklenmedik değişiklik varsa dur ve sor; başka oturumların paylaştığı klasörde dal değiştirme, stash, reset, zorla push yok; yeni dal yalnız `git worktree add` ile kendi ağacınla birlikte açılır; süreç adla değil yalnız kendi başlattığın PID ile durdurulur; yıkıcı komutu kişiye sor; kulenin kayıt klasörü ve ayar dosyası bilerek çalışma ağacının dışında yazılır. — *Başka oturumun işi ve süreci kayboldu; birkaç sohbet tek klasörü paylaşır, dal değiştirmek herkesin dosyasını değiştirir; ilk deneme hattı ortak klasörde açıldı; fren yalnız Claude'da ve bir kısmında soruyor.*
 
 ## 6. Adlar, kimlikler, ürün değişmezleri
@@ -114,8 +114,7 @@ disable-model-invocation: true
 ## 9. Başka başlıkta
 - 5: ajanlar `.ees/agents/`, adları `/ees-lane`'de.
 - 6: tarayıcılı doğrulayıcı beceri; yarım modül devralmanın eski adımları.
-- 9: gönderme öncesi tarama.
-- 13: GitHub biçimi: PR, onay, kabul, CI tur sınırı, birleştirme sonrası ölçüm.
+- 13: GitHub biçimi `.ees/standards/github-form.md`'de; canlıya geçişe dek yürürlükte değil.
 
 # Takım komutu — `/ees-lane <modül> <iş türü>`
 
@@ -165,8 +164,8 @@ onun karar dosyasına girer; özeti kayda. Her soru ayrı `soru` girdisidir; cev
 2. **Sorular** (en çok beş, tek mesaj), sonra **yazar** (`ees-pack-author`) ve **ön uygunluk** (`ees-auditor`, `paket` kipi);
    ikisinin brifi takım kartındaki gibi. Yazar önce yalnız soruları döndürür; cevapları aynı ajana ilet, yeni ajan açma.
    Ön uygunluktan önce: yazar teslim notundaki `pack_contract_check` uyarılarını bir kez düzeltir, takım aracı yeniden koşar (MP32'nin tek
-   düzeltmesi sayılmaz; kalan uyarı onay mesajının notlarına, kapsam satırına değil); sonra taslağı takım yerel kaydeder (Ç23),
-   kayıt kimliği buradan gelir, yazar kaydetmez. Ad ve sır taramasını takım koşar (`.ees/skills/plan/SKILL.md` "Sınıf ve ad"daki iki komut), sayıları kapsam satırına yazar.
+   düzeltmesi sayılmaz; kalan uyarı onay mesajının notlarına, kapsam satırına değil); sonra takım taslağı sahneler, ad ve sır taramasını koşar
+   (`.ees/skills/plan/SKILL.md` "Sınıf ve ad"daki iki komut; sıfır değilse kaydetmez, yazar düzeltir), yerel kaydeder (Ç23); kayıt kimliği buradan gelir, yazar kaydetmez; sayılar kapsam satırına.
    Riskli pakette denetçiyi üst seviyede çağır (çağrının model alanı, `ct.md` T31). Bir denetim, bir düzeltme (MP32);
    ikinci bakış dilim adım 5'teki gibi.
 3. **Özet değerleri.** `python3 scripts/ees/pack_fingerprint.py fingerprint <paket>`; sonraki sürümde

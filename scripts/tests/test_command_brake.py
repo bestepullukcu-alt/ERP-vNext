@@ -78,6 +78,69 @@ class Decisions(unittest.TestCase):
         self.check(ALLOW, None)
 
 
+def make_repo(parent, name, branch):
+    """A throw-away git repository on `branch`, independent of the developer's git configuration."""
+    import os
+    repo = pathlib.Path(parent, name)
+    repo.mkdir()
+    env = {**os.environ, "GIT_CONFIG_GLOBAL": os.devnull, "GIT_CONFIG_NOSYSTEM": "1"}
+    for args in (["init", "-q"], ["-c", "user.name=t", "-c", "user.email=t@example.invalid", "commit", "-q",
+                                  "--allow-empty", "-m", "init"], ["branch", "-M", branch]):
+        subprocess.run(["git", "-C", str(repo)] + args, check=True, capture_output=True, env=env, timeout=20)
+    return str(repo)
+
+
+class LocalGitRules(unittest.TestCase):
+    """Bulk staging, committing on main and shallow fetch are denied (2026-11-25); the near misses pass."""
+
+    def check(self, cases, expected, branch="feature/x"):
+        for c in cases:
+            with self.subTest(c=c):
+                v = cb.decide(c, branch=branch)
+                self.assertEqual(v[0] if v else None, expected)
+
+    def test_bulk_git_add_is_denied(self):
+        self.check(["git add -A", "git add --all", "git add .", "git add ./", "git add -Av", "git add -- .",
+                    "git -C ../other add -A", "git add src/a.cs . ", 'bash -c "git add ."', "cd x && git add --all",
+                    "git add --al", "git add ././", "git add ./.", "git add .//"], "deny")
+
+    def test_explicit_git_add_is_allowed(self):
+        self.check(["git add path/to/file", "git add -p file", "git add -u", "git add scripts/a.py scripts/b.py",
+                    "git add ./scripts/a.py", 'git commit -m "never git add ."', "grep -r 'git add -A' docs",
+                    "git add -- -A", "git add -- --all", "git add ./a/."], None)
+
+    def test_commit_on_main_is_denied(self):
+        self.check(["git commit -m x", "git commit --amend", "git commit -a -m x", "git commit",
+                    'bash -c "git commit -m x"'], "deny", branch="main")
+        self.check(["git commit -m x"], "deny", branch="master")
+        import tempfile
+        with tempfile.TemporaryDirectory() as d:   # git -C <dir> resolves the branch at <dir>, not at the session cwd
+            on_main, feature = make_repo(d, "m", "main"), make_repo(d, "f", "feature/x")
+            v = cb.decide("git -C " + on_main + " commit -m x", cwd=feature)
+            self.assertEqual(v[0] if v else None, "deny")
+
+    def test_commit_off_main_is_allowed(self):
+        self.check(["git commit -m x", "git commit --amend", 'git commit -m "never git add ."',
+                    'git commit -m "git fetch --depth 1 is bad"'], None)
+        self.check(["git commit -m x"], None, branch="HEAD")   # detached HEAD
+        self.check(["git commit -m x"], None, branch="")       # branch unknown: fail-open
+        import tempfile
+        with tempfile.TemporaryDirectory() as d:
+            on_main, feature = make_repo(d, "m", "main"), make_repo(d, "f", "feature/x")
+            self.assertIsNone(cb.decide("git -C " + feature + " commit -m x", cwd=on_main))
+
+    def test_shallow_fetch_is_denied(self):
+        self.check(["git fetch --depth=1", "git fetch --depth 1 origin main", "git fetch origin --depth=1",
+                    "git pull --depth=1", "git fetch --shallow-since=2026-01-01", "git fetch --shallow-since 2026-01-01",
+                    "git fetch --shallow-exclude=v1", "git pull --shallow-exclude v1 origin main",
+                    "git -C ../other fetch --depth=1", "git fetch --dept=1", "git fetch --dep 1",
+                    "git fetch --shallow-sin 2026-01-01", "git pull --shallow-e=v1"], "deny")
+
+    def test_full_fetch_is_allowed(self):
+        self.check(["git fetch", "git fetch origin", "git fetch --unshallow", "git fetch --deepen=5", "git pull",
+                    "git clone --depth 1 https://example.invalid/r.git", 'grep -r "git fetch --depth" .'], None)
+
+
 class Protocol(unittest.TestCase):
     def run_hook(self, payload):
         p = subprocess.run([sys.executable, str(ROOT / "scripts" / "hooks" / "command_brake.py")],

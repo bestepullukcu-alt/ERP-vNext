@@ -28,7 +28,7 @@ Seviye ve efor: <üst|standart|hafif> · <efor>
 paket · <paket yolu> @ <kayıt kimliği> · süreç <yol> · ek bölüm koşulları <yol> · ad taraması <sayı> · sır taraması <sayı>
 dilim · <dal> @ <kayıt kimliği> · taban <kayıt kimliği> · çalışma ağacı <yol> · paket <yol> · standart <kiracı, yetki, dil …> [· taban kırmızısı: <test adları>] [· belirti: <…> (küçük düzeltme; teşhis yazılmaz)]
 ```
-Ad ve sır taramasını takım koşar (planlama komutundaki iki komut) ve sayıyı yazar. `dil` standardı çeviri denetimidir
+Ad ve sır taramasını takım kayıttan önce koşar (planlama komutundaki iki komut; sır sayısı aracın "uyarı" sayısıdır) ve sayıyı yazar. `dil` standardı çeviri denetimidir
 (`.antigravity/rules/localization-standard.md`: her yeni anahtar her dilde, metin kaynak dosyasında); ayrı ajan yoktur.
 İkinci bakış: aynı denetçi oturumu, yeni kayıt kimliğiyle; oturum sürdürülemiyorsa satıra denetçinin ilk bulgu tablosu eklenir, başka hiçbir şey.
 Örnek: `dilim · lane/mod-0220-legal-entity-fu01-dl2 @ 3f2a9c1 · taban b4c5d6e · çalışma ağacı <yol> · paket …/MOD-0220-FU01-legal-entity-tax.md · standart kiracı, yetki, dil`

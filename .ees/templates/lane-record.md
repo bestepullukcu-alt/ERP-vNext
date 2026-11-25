@@ -16,3 +16,6 @@ Kim kullanır: takım sohbeti. Biçim ve kurallar takım komutundadır ("Kayıt 
 - `takım: · durum · 2026-11-27 16:40 · DL-1 ölçüm: 42 dk · 310 bin token · standart · 3 dokunuş · +412/−37 · denetim 2/2/0 · uyarı 1: toplam token`
 - `takım: · durum · 2026-12-01 09:10 · devir alındı; G-02 yazıyor, DL-2 sürüyor`
 - `takım: · kapandı · 2026-12-04 17:30 · MOD-0220 kapandı; son dilim 7c8d9e0; belgeler 6/6`
+- `kanca: · bekliyor · 2026-11-27 14:10 · izin penceresi` — takım yazmaz: araç izin penceresinde bekleyince bekleme kancası
+  ekler (`scripts/ees/wait_hook.py`). Durum satırıdır, karar ya da onay değildir; takımın sonraki girdisi beklemenin
+  bittiğini gösterir.

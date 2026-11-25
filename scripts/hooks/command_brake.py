@@ -9,7 +9,8 @@ Decisions (Claude Code hook protocol: JSON on stdout, exit 0):
   deny -- a person does this, not an agent: merge or approve a PR (also via `gh api`, GraphQL or auto-merge),
           push to main/master (also `HEAD`/`@` while on main), force push (`-f`, `+ref`, `--force*`), delete a
           remote branch, push tags / --all / --mirror, create a release, change repository settings or branch
-          protection, kill processes by name.
+          protection, kill processes by name, bulk staging (`git add -A` / `--all` / `.`), `git commit` while on
+          main/master (also via `git -C <dir>`), shallow fetch/pull (`--depth`, `--shallow-since`, `--shallow-exclude`).
   ask  -- destructive local git commands; the person decides each time.
   (no output) -- everything else.
 
@@ -19,6 +20,11 @@ Input that cannot be parsed passes (fail-open) so that the brake never stops ord
 Enabled for everyone who opens the repository by .claude/settings.json (PreToolUse for SHELL_TOOLS and DENY_MCP;
 the first python3/python that is 3.7+ is chosen before it runs, never re-run; a checkout without this file passes; output is ASCII).
 Known limit: a person can switch hooks off locally -- this is a net against agent habit, not against intent.
+Known limits of the three local rules (2026-11-25): `git add :/`, `git add *` and `git commit -a` are not bulk-staging
+matches; the commit rule reads the branch at the command's directory (`git -C <dir>`, `cd <dir> &&`) but not through
+`--git-dir`, `GIT_DIR=`, `~` or `$VAR` paths (fail-open, like the push rule) and also refuses `git commit --help` on
+main; a heredoc body line is read as a command, so a body line such as `git add .` is refused (deliberate: the body of
+`bash <<EOF` does run).
 """
 from __future__ import annotations
 
@@ -124,6 +130,12 @@ class Brake:
         sub, rest = args[i], args[i + 1:]
         if sub == "push":
             return self.push(rest, cwd)
+        if sub == "add" and self.bulk_add(rest):
+            return "deny", "Toplu ekleme (git add -A / --all / .) yasak; dosyaları açık yollarıyla ekleyin."
+        if sub == "commit" and self.branch(cwd) in MAIN:
+            return "deny", "Ana dalda kayıtlı değişiklik (commit) yapılmaz; kendi dalınızda yapın."
+        if sub in ("fetch", "pull") and self.shallow(rest):
+            return "deny", "Sığ fetch ortak klonu sığ yapar; derinlik parametresi olmadan çekin."
         if sub == "reset" and ("--hard" in rest or "--merge" in rest):
             return "ask", "git reset --hard kaydedilmemiş işi siler."
         if sub == "clean" and any(a == "--force" or (re.match(r"^-[a-zA-Z]+$", a) and "f" in a) for a in rest):
@@ -137,6 +149,28 @@ class Brake:
         if sub == "stash" and rest[:1] and rest[0] in ("drop", "clear"):
             return "ask", "Saklanan değişiklikleri siler; başka oturumların da olabilir."
         return None
+
+    @staticmethod
+    def bulk_add(rest: list[str]) -> bool:
+        options_done = False
+        for a in rest:
+            if a == "--" and not options_done:
+                options_done = True
+            elif not options_done and ((len(a) >= 3 and "--all".startswith(a))      # git takes `--al` for `--all`
+                                       or (re.match(r"^-[a-zA-Z]+$", a) and "A" in a)):
+                return True
+            elif a and (options_done or not a.startswith("-")) and os.path.normpath(a) == ".":   # `.`, `./`, `././`
+                return True
+        return False
+
+    @staticmethod
+    def shallow(rest: list[str]) -> bool:
+        for a in rest:
+            opt = a.split("=", 1)[0]    # git takes unique prefixes of long options: `--dept`, `--shallow-s`
+            if (len(opt) >= 5 and "--depth".startswith(opt)) or (
+                    len(opt) >= 11 and ("--shallow-since".startswith(opt) or "--shallow-exclude".startswith(opt))):
+                return True
+        return False
 
     def push(self, rest: list[str], cwd: str | None):
         positional, i = [], 0

@@ -37,13 +37,14 @@ kimliği uydurulmaz: Blueprint'te olmayan satır "aday" yazılır.
   etiketsiz belge açılmaz: sahibe "okunabilir sürüm gerekiyor" denir. Gövdede daha sıkı sınıf işareti görülürse okuma
   durur, belge konmaz, sahibe sorulur.
 - Kişi adının göründüğü belge klasöre konmaz; adlar silinmez (belge yeniden yazılmaz); sahipten rol adlı sürümü istenir.
-- Tarama yardımcıdır, adın yokluğunu kanıtlamaz; geçici dosya açmaz. Kayıtlı değişiklikten önce her yeni ya da değişen
-  dosyada (özel yer `~/.config/ees/paths`'in ikinci satırı):
+- Tarama yardımcıdır, adın yokluğunu kanıtlamaz; geçici dosya açmaz. Kayıtlı değişiklikten önce: ad, her yeni ya da
+  değişen dosyada (özel yer `~/.config/ees/paths`'in ikinci satırı); sır, dosyalar açık yolla sahnelenince bir kez:
   ```bash
   grep -c -i -F -f <(sed -n 's/^[^·]*· *//p' '<özel yer>/people.md') '<dosya>'
-  grep -c -i -E 'password|parola|secret|token|api[_-]?key|private key' '<dosya>'
+  python3 scripts/scan_added_lines.py --base HEAD --head "$(git commit-tree "$(git write-tree)" -p HEAD -m tarama)" | tail -1
   ```
-  Sonuç sayıyla söylenir, ad yazılmaz; bulgu varsa ya da özel yer olmadığı için tarama koşamazsa dosya girmez.
+  İkincisi sözcük değil biçim arar (anahtar, parola, ev klasörü yolu, e-posta), dalı değiştirmez; sayılan "uyarı"dır.
+  Sonuç sayıyla söylenir, ad yazılmaz; bulgu varsa ya da tarama koşamazsa (özel yer yok; araç sayı vermedi) dosya girmez.
 
 ## Klasör ve dosya adları
 Tek klasör `execution/portfolio/inputs/<mvp>/` (ör. `mvp-1`); MVP'ye bağlı olmayan süreç `execution/portfolio/inputs/no-mvp/`.
@@ -68,8 +69,7 @@ bizim taslağımızı geçer, fark sahibe sorulur; taslağımızın yeni sürüm
   yollarıyla kendi dalında kayıtlı değişiklik yapar, sonra `lanes/plan.md`'ye geçerlilik girdisi yazar: belge yolu, sürüm,
   kayıtlı değişikliğin kimliği. Bu girdi birleştirme isteğinin yerini tutar; kule sahibe bir kez sorup `teyit` yazar,
   ardından kendi kaydına `belge` ya da MVP girdisini yazar. Hiçbir şey gönderilmez.
-- **GitHub biçimi:** sohbet konan dosyalar için birleştirme isteği açar; sahibin kendi hesabıyla onayı "geçerli"dir.
-  Biçimi 13. başlıkta.
+- **GitHub biçimi** (canlıya geçişe dek yürürlükte değil): `.ees/standards/github-form.md` G6.
 
 Takımlar bu sohbetin `plan:` girdisine değil, kulenin teyitten sonra yazdığı girdiye ya da brifteki yola dayanır.
 Geçerliden önce dosya yalnız sohbetin çalışma ağacında ya da açık istekte durur.

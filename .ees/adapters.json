@@ -329,6 +329,10 @@
       {
         "path": ".ees/standards/old-system-map.md",
         "max_bytes": 8000
+      },
+      {
+        "path": ".ees/standards/github-form.md",
+        "max_bytes": 6000
       }
     ],
     "core": {

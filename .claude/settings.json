@@ -7,9 +7,27 @@
       "Bash(dotnet test *)",
       "Bash(git check-ignore *)",
       "Bash(python3 .antigravity/scripts/verify_module_id.py . --check-id MOD-0023 --name \"Workflow Designer \\(Approvals / SLAs / Escalations\\)\")"
+    ],
+    "deny": [
+      "Read(**/.env)",
+      "Read(**/appsettings.Development.local.json)",
+      "Read(~/.ssh/**)",
+      "Read(~/.microsoft/usersecrets/**)"
     ]
   },
   "hooks": {
+    "Notification": [
+      {
+        "matcher": "permission_prompt",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "[ -f \"$CLAUDE_PROJECT_DIR/scripts/ees/wait_hook.py\" ] || exit 0; for p in python3 python; do \"$p\" -c 'import sys; sys.exit(sys.version_info < (3, 7))' </dev/null >/dev/null 2>&1 && { \"$p\" \"$CLAUDE_PROJECT_DIR/scripts/ees/wait_hook.py\"; exit 0; }; done; exit 0",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
     "PreToolUse": [
       {
         "matcher": "Bash|Monitor|PowerShell|mcp__terminal__run_in_terminal|mcp__ccd_pr__set_auto_merge",

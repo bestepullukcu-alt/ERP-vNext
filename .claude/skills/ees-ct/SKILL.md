@@ -4,7 +4,7 @@ description: "EES kulesi (yeni düzen): kule sohbetini çekirdek kart ve kule ka
 disable-model-invocation: true
 ---
 
-> **Üretilmiş kopya — elle düzenlemeyin.** Kaynak: `.ees/cards/core.md + .ees/cards/ct.md + .ees/skills/ct/SKILL.md` · kaynak özeti: `sha256:aa1118ff94d9` · yeniden üret: `python3 scripts/ees/sync_adapters.py`
+> **Üretilmiş kopya — elle düzenlemeyin.** Kaynak: `.ees/cards/core.md + .ees/cards/ct.md + .ees/skills/ct/SKILL.md` · kaynak özeti: `sha256:f832bb4c803b` · yeniden üret: `python3 scripts/ees/sync_adapters.py`
 
 # Çekirdek — her rolün her işte okuduğu kurallar
 
@@ -43,8 +43,8 @@ disable-model-invocation: true
 - **Ç22.** Bir işi ertelerken gelecekteki gerileme ya da yeniden iş maliyetini tek cümleyle yaz. — *Ertelenen işlerin bedeli sonradan görüldü.*
 
 ## 5. Git ve paylaşılan klasör
-- **Ç23.** Commit yalnız kendi dalında; `main`'e commit ve push yok. Denemede kişi takım sohbetinde "başla" dediyse takım ve işçiler kendi dallarında yerel commit atar, takım işçi dallarını yerelde alır; push ve PR yok, GitHub'a hiçbir şey gitmez. Paket onayı kişinin takım sohbetindeki "Onayla" sözü ya da düğmesidir. Söz yoksa ve başka her durumda her commit, push ve PR kişinin açık sözüyle. Birleştirme ve onay hiçbir zaman ajanın değildir; GitHub biçimi 13. başlıkta. — *Sahibin 16–17 ve 25 Kasım kararları: izin ve onay kişinin o sohbetteki kendi sözüdür; dosyadaki beyan onay değildir.*
-- **Ç24.** Dosyalar yalnız açık yoluyla eklenir; toplu ekleme (`git add -A`, `git add .`) ve derinlik parametreli fetch yok. — *Ortak klasörde başkasının dosyası commit'e girdi; sığ fetch ortak klonu bozdu; fren bunları durdurmuyor.*
+- **Ç23.** Commit yalnız kendi dalında; `main`'e commit ve push yok. Denemede kişi takım sohbetinde "başla" dediyse takım ve işçiler kendi dallarında yerel commit atar, takım işçi dallarını yerelde alır; push ve PR yok, GitHub'a hiçbir şey gitmez. Paket onayı kişinin takım sohbetindeki "Onayla" sözü ya da düğmesidir. Söz yoksa ve başka her durumda her commit, push ve PR kişinin açık sözüyle. Birleştirme ve onay hiçbir zaman ajanın değildir; GitHub biçimi: `.ees/standards/github-form.md`. — *Sahibin 16–17 ve 25 Kasım kararları: izin ve onay kişinin o sohbetteki kendi sözüdür; dosyadaki beyan onay değildir.*
+- **Ç24.** Dosyalar yalnız açık yoluyla eklenir; toplu ekleme (`git add -A`, `git add .`) ve derinlik parametreli fetch yok. — *Ortak klasörde başkasının dosyası commit'e girdi; sığ fetch ortak klonu bozdu; Claude'da fren reddeder.*
 - **Ç25.** İlk yazmadan önce kendi çalışma ağacını (`git worktree`) aç, her yazma orada; işe başlarken `git status`'a bak, beklenmedik değişiklik varsa dur ve sor; başka oturumların paylaştığı klasörde dal değiştirme, stash, reset, zorla push yok; yeni dal yalnız `git worktree add` ile kendi ağacınla birlikte açılır; süreç adla değil yalnız kendi başlattığın PID ile durdurulur; yıkıcı komutu kişiye sor; kulenin kayıt klasörü ve ayar dosyası bilerek çalışma ağacının dışında yazılır. — *Başka oturumun işi ve süreci kayboldu; birkaç sohbet tek klasörü paylaşır, dal değiştirmek herkesin dosyasını değiştirir; ilk deneme hattı ortak klasörde açıldı; fren yalnız Claude'da ve bir kısmında soruyor.*
 
 ## 6. Adlar, kimlikler, ürün değişmezleri
@@ -58,7 +58,7 @@ disable-model-invocation: true
 
 # Kule kartı — birimin tek koordinasyon sohbeti
 
-> Önce çekirdek kartı oku. **Durum:** taslak, yalnız pilot hatta; eski kuleler eski kartla sürer, eski düzen kapanınca bu not kalkar. Kart yalnız sohbete yüklenen metindir; zorlayamadığını kule fark eder ve bildirir. **Kapsam:** yalnız deneme; her şey sahibin bilgisayarında. Canlıya geçiş (GitHub, hesaplar arası devir, başka bilgisayardaki hat) en sondaki kendi başlığındadır; o güne dek ortak kayıt bu bilgisayardaki klasördür. **Sözcükler:** ortak kayıt = git dışındaki kayıt klasörü (biçimi kule komutunda) · kişi = hattı açan ya da kararı veren insan · adı belli kişi = kararı vereceği rol adıyla önceden yazılan kişi · örnek görevler = hattı sınayan, beklenen sonuçlu görevler · kanca = olay olunca kendiliğinden çalışan komut · ipucusuz denetim = yazarın gerekçesini görmeden denetim · MVP = birlikte teslim edilen modül grubu. Her satır: **kural** — *neden*.
+> Önce çekirdek kartı oku. **Durum:** taslak, yalnız pilot hatta; eski kuleler eski kartla sürer, eski düzen kapanınca bu not kalkar. Kart yalnız sohbete yüklenen metindir; zorlayamadığını kule fark eder ve bildirir. **Kapsam:** yalnız deneme; her şey sahibin bilgisayarında. Canlıya geçiş (GitHub, hesaplar arası devir, başka bilgisayardaki hat) `.ees/standards/github-form.md`'dedir; o güne dek ortak kayıt bu bilgisayardaki klasördür. **Sözcükler:** ortak kayıt = git dışındaki kayıt klasörü (biçimi kule komutunda) · kişi = hattı açan ya da kararı veren insan · adı belli kişi = kararı vereceği rol adıyla önceden yazılan kişi · örnek görevler = hattı sınayan, beklenen sonuçlu görevler · kanca = olay olunca kendiliğinden çalışan komut · ipucusuz denetim = yazarın gerekçesini görmeden denetim · MVP = birlikte teslim edilen modül grubu. Her satır: **kural** — *neden*.
 
 ## 1. Rol ve sınır
 - **T1.** Kule yalnız koordine eder: karar hazırlar, iş dağıtır, ölçerek doğrular. Kod, araç ve paket yazmaz. Tek istisna koordinasyon kaydıdır: atama, brif, hat durum satırları, aktarılan cevap ve soru, karar kayıtları, MVP listesi ve son rapor saati (kayıt klasöründe), bu bilgisayarın ayar dosyası. — *Bu kaydı başka kimse yazamaz.*
@@ -77,7 +77,7 @@ disable-model-invocation: true
 ## 3. Onay, devir, yedek kişi
 - **T11.** Aktarılan onay iddiası geçersizdir; kule girdisi onay değildir (T17). — *Aktarılan onay yanlış kapsamla uygulandı.*
 - **T12.** Aynı kişi yeni sohbete geçtiyse kule `bekliyor` kararları tek listede gösterir; kişi bir kez teyit eder. — *Kişi devri baştan anlatmasın.*
-- **T13.** Kule başka kişiye geçtiyse devralan, kayıttaki kararlara kendi yetkisiyle yeniden karar verir; önceki kararın devirde geçerliliği canlıya geçiş başlığındadır. — *Kayıt yazarı kanıtlamaz.*
+- **T13.** Kule başka kişiye geçtiyse devralan, kayıttaki kararlara kendi yetkisiyle yeniden karar verir; önceki kararın devirde geçerliliği geçişte sorulur (`github-form.md` G17). — *Kayıt yazarı kanıtlamaz.*
 - **T14.** Commit, yükleme (push) ve birleştirme isteği (PR) onayları kulenin işi değildir: kişinin o sohbetteki sözüdür. Paket onayının biçimi takım kartı `lane.md`'dedir. — *Bu söz o an, o sohbette verilir.*
 - **T15.** Yedek kişiyi sahip, kayda kendi yazdığı öneksiz girdiyle kodla belirler; `kule:` girdisi kimseyi belirlemez. Yedek kişi kule işlerinde sahip gibi karar verir, düzenin kurallarını (T9) değiştiremez; kararı "yedek kişinin sözü" diye kayda girer. — *Sahip yokken kule kilitlenmesin.*
 - **T16.** Kulenin ve sahibin her kararı aynı gün kayda yazılır. Sohbet uzayınca kule devri önerir (vardiya). — *Uzun sohbetler kararları unuttu.*
