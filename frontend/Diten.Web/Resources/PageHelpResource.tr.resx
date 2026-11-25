@@ -2490,4 +2490,220 @@
   <data name="Help.CASEINTAKETRIAGEDETAILS.Step1" xml:space="preserve">
     <value>Bir eylem seçmeden önce taslağın durumunu inceleyin. Triyaj ve yönlendirme işlemleri henüz kullanılamaz.</value>
   </data>
+  <data name="Help.REQUISITIONCREATE.Purpose" xml:space="preserve">
+    <value>Satırlarıyla birlikte bir satın alma talebi oluşturun.</value>
+  </data>
+  <data name="Help.REQUISITIONCREATE.Audience" xml:space="preserve">
+    <value>Satın alma talebi açan ve satın alma siparişlerini yöneten satın alma ekibi.</value>
+  </data>
+  <data name="Help.REQUISITIONCREATE.Step1Title" xml:space="preserve">
+    <value>Talebi doldurun</value>
+  </data>
+  <data name="Help.REQUISITIONCREATE.Step1" xml:space="preserve">
+    <value>Başlık alanlarını ve en az bir satırı doldurup kaydedin. Talep taslak olarak başlar.</value>
+  </data>
+  <data name="Help.REQUISITIONEDIT.Purpose" xml:space="preserve">
+    <value>Bir talebin kayıtlı değerlerini inceleyin. Talep oluşturulduktan sonra değiştirilemez.</value>
+  </data>
+  <data name="Help.REQUISITIONEDIT.Audience" xml:space="preserve">
+    <value>Satın alma talebi açan ve satın alma siparişlerini yöneten satın alma ekibi.</value>
+  </data>
+  <data name="Help.REQUISITIONEDIT.Step1Title" xml:space="preserve">
+    <value>Değerleri kontrol edin</value>
+  </data>
+  <data name="Help.REQUISITIONEDIT.Step1" xml:space="preserve">
+    <value>Burada değişiklik kaydedilmez; yeni bir talep oluşturun ya da bu talebi ayrıntı sayfasından onaya gönderin.</value>
+  </data>
+  <data name="Help.REQUISITIONDETAILS.Purpose" xml:space="preserve">
+    <value>Bir talebi, satırlarını ve durumunu görüntüleyin; taslak talebi onaya gönderin.</value>
+  </data>
+  <data name="Help.REQUISITIONDETAILS.Audience" xml:space="preserve">
+    <value>Satın alma talebi açan ve satın alma siparişlerini yöneten satın alma ekibi.</value>
+  </data>
+  <data name="Help.REQUISITIONDETAILS.Step1Title" xml:space="preserve">
+    <value>Taslağı gönderin</value>
+  </data>
+  <data name="Help.REQUISITIONDETAILS.Step1" xml:space="preserve">
+    <value>Talep taslaksa ve yetkiniz varsa, onaya göndermek için Gönder düğmesini kullanın.</value>
+  </data>
+  <data name="Help.PURCHASEORDERCREATE.Purpose" xml:space="preserve">
+    <value>Tedarikçisi ve satırlarıyla bir satın alma siparişi oluşturun.</value>
+  </data>
+  <data name="Help.PURCHASEORDERCREATE.Audience" xml:space="preserve">
+    <value>Satın alma talebi açan ve satın alma siparişlerini yöneten satın alma ekibi.</value>
+  </data>
+  <data name="Help.PURCHASEORDERCREATE.Step1Title" xml:space="preserve">
+    <value>Siparişi doldurun</value>
+  </data>
+  <data name="Help.PURCHASEORDERCREATE.Step1" xml:space="preserve">
+    <value>Tedarikçiyi seçin, satırları miktar ve fiyatlarıyla doldurup kaydedin. Sipariş taslak olarak başlar.</value>
+  </data>
+  <data name="Help.PURCHASEORDEREDIT.Purpose" xml:space="preserve">
+    <value>Bir satın alma siparişinin kayıtlı değerlerini inceleyin. Sipariş oluşturulduktan sonra değiştirilemez.</value>
+  </data>
+  <data name="Help.PURCHASEORDEREDIT.Audience" xml:space="preserve">
+    <value>Satın alma talebi açan ve satın alma siparişlerini yöneten satın alma ekibi.</value>
+  </data>
+  <data name="Help.PURCHASEORDEREDIT.Step1Title" xml:space="preserve">
+    <value>Değerleri kontrol edin</value>
+  </data>
+  <data name="Help.PURCHASEORDEREDIT.Step1" xml:space="preserve">
+    <value>Burada değişiklik kaydedilmez; yeni bir sipariş oluşturun ya da bu siparişi ayrıntı sayfasından onaylayın.</value>
+  </data>
+  <data name="Help.PURCHASEORDERDETAILS.Purpose" xml:space="preserve">
+    <value>Bir satın alma siparişini, satırlarını ve durumunu görüntüleyin; taslak siparişi onaylayın.</value>
+  </data>
+  <data name="Help.PURCHASEORDERDETAILS.Audience" xml:space="preserve">
+    <value>Satın alma talebi açan ve satın alma siparişlerini yöneten satın alma ekibi.</value>
+  </data>
+  <data name="Help.PURCHASEORDERDETAILS.Step1Title" xml:space="preserve">
+    <value>Taslağı onaylayın</value>
+  </data>
+  <data name="Help.PURCHASEORDERDETAILS.Step1" xml:space="preserve">
+    <value>Sipariş taslaksa ve yetkiniz varsa, siparişi serbest bırakmak için Onayla düğmesini kullanın.</value>
+  </data>
+  <data name="Help.GRNCREATE.Purpose" xml:space="preserve">
+    <value>Bir satın alma siparişine karşı mal kabul kaydedin ve stoka işleyin.</value>
+  </data>
+  <data name="Help.GRNCREATE.Audience" xml:space="preserve">
+    <value>Mal kabul kayıtlarını giren teslim alma ve depo ekibi.</value>
+  </data>
+  <data name="Help.GRNCREATE.Step1Title" xml:space="preserve">
+    <value>Mal kabulü kaydedin</value>
+  </data>
+  <data name="Help.GRNCREATE.Step1" xml:space="preserve">
+    <value>Satın alma siparişini, depoyu ve konumu seçin, her satırın teslim alınan miktarını doldurup kaydedin.</value>
+  </data>
+  <data name="Help.GRNEDIT.Purpose" xml:space="preserve">
+    <value>Bir mal kabulün kayıtlı değerlerini inceleyin. İşlenmiş mal kabul düzenlenerek değil, ters kayıtla düzeltilir.</value>
+  </data>
+  <data name="Help.GRNEDIT.Audience" xml:space="preserve">
+    <value>Mal kabul kayıtlarını giren teslim alma ve depo ekibi.</value>
+  </data>
+  <data name="Help.GRNEDIT.Step1Title" xml:space="preserve">
+    <value>Değerleri kontrol edin</value>
+  </data>
+  <data name="Help.GRNEDIT.Step1" xml:space="preserve">
+    <value>Burada değişiklik kaydedilmez; işlenmiş bir mal kabulü düzeltmek için ayrıntı sayfasından ters kayıt yapın.</value>
+  </data>
+  <data name="Help.GRNDETAILS.Purpose" xml:space="preserve">
+    <value>Bir mal kabulü, satırlarını ve işlenme durumunu görüntüleyin; işlenmiş mal kabulü ters kayıtla geri alın.</value>
+  </data>
+  <data name="Help.GRNDETAILS.Audience" xml:space="preserve">
+    <value>Mal kabul kayıtlarını giren teslim alma ve depo ekibi.</value>
+  </data>
+  <data name="Help.GRNDETAILS.Step1Title" xml:space="preserve">
+    <value>Gerekirse ters kayıt yapın</value>
+  </data>
+  <data name="Help.GRNDETAILS.Step1" xml:space="preserve">
+    <value>Ters kayıt, stokta karşı hareket oluşturur ve geri alınamaz; yalnız işlenmiş bir mal kabulü düzeltmek için kullanın.</value>
+  </data>
+  <data name="Help.INVOICEMATCHCREATE.Purpose" xml:space="preserve">
+    <value>3'lü eşleştirme için bir tedarikçi faturasını satırlarıyla kaydedin.</value>
+  </data>
+  <data name="Help.INVOICEMATCHCREATE.Audience" xml:space="preserve">
+    <value>Tedarikçi faturalarını kontrol eden borç hesapları ve satın alma ekibi.</value>
+  </data>
+  <data name="Help.INVOICEMATCHCREATE.Step1Title" xml:space="preserve">
+    <value>Faturayı kaydedin</value>
+  </data>
+  <data name="Help.INVOICEMATCHCREATE.Step1" xml:space="preserve">
+    <value>Fatura başlığını ve satırlarını doldurup kaydedin. Eşleştirmeyi fatura ayrıntılarından çalıştırın.</value>
+  </data>
+  <data name="Help.INVOICEMATCHEDIT.Purpose" xml:space="preserve">
+    <value>Bir faturanın kayıtlı değerlerini inceleyin. Fatura düzenlenerek değil, yeniden eşleştirilerek ya da istisnası çözülerek düzeltilir.</value>
+  </data>
+  <data name="Help.INVOICEMATCHEDIT.Audience" xml:space="preserve">
+    <value>Tedarikçi faturalarını kontrol eden borç hesapları ve satın alma ekibi.</value>
+  </data>
+  <data name="Help.INVOICEMATCHEDIT.Step1Title" xml:space="preserve">
+    <value>Değerleri kontrol edin</value>
+  </data>
+  <data name="Help.INVOICEMATCHEDIT.Step1" xml:space="preserve">
+    <value>Burada değişiklik kaydedilmez; eşleştirmeyi çalıştırmak ya da istisnayı çözmek için fatura ayrıntılarını açın.</value>
+  </data>
+  <data name="Help.INVOICEMATCHDETAILS.Purpose" xml:space="preserve">
+    <value>Bir faturayı, sipariş ve mal kabule karşı 3'lü eşleştirme sonucunu ve açık istisnasını görüntüleyin.</value>
+  </data>
+  <data name="Help.INVOICEMATCHDETAILS.Audience" xml:space="preserve">
+    <value>Tedarikçi faturalarını kontrol eden borç hesapları ve satın alma ekibi.</value>
+  </data>
+  <data name="Help.INVOICEMATCHDETAILS.Step1Title" xml:space="preserve">
+    <value>Eşleştirin ve çözün</value>
+  </data>
+  <data name="Help.INVOICEMATCHDETAILS.Step1" xml:space="preserve">
+    <value>Fatura, sipariş ve mal kabulü karşılaştırmak için eşleştirmeyi çalıştırın; açık bir istisna varsa farkı kontrol ettikten sonra çözün.</value>
+  </data>
+  <data name="Help.CONTRACTCREATE.Purpose" xml:space="preserve">
+    <value>Koşulları ve maddeleriyle bir tedarikçi sözleşmesi oluşturun.</value>
+  </data>
+  <data name="Help.CONTRACTCREATE.Audience" xml:space="preserve">
+    <value>Tedarikçi sözleşmelerini yöneten satın alma ekibi.</value>
+  </data>
+  <data name="Help.CONTRACTCREATE.Step1Title" xml:space="preserve">
+    <value>Sözleşmeyi doldurun</value>
+  </data>
+  <data name="Help.CONTRACTCREATE.Step1" xml:space="preserve">
+    <value>Tedarikçiyi, geçerlilik tarihlerini ve koşulları doldurun, kütüphaneden madde ekleyip kaydedin. Sözleşme taslak olarak başlar.</value>
+  </data>
+  <data name="Help.CONTRACTEDIT.Purpose" xml:space="preserve">
+    <value>Taslak bir sözleşmenin koşullarını ve maddelerini değiştirin.</value>
+  </data>
+  <data name="Help.CONTRACTEDIT.Audience" xml:space="preserve">
+    <value>Tedarikçi sözleşmelerini yöneten satın alma ekibi.</value>
+  </data>
+  <data name="Help.CONTRACTEDIT.Step1Title" xml:space="preserve">
+    <value>Taslağı değiştirin</value>
+  </data>
+  <data name="Help.CONTRACTEDIT.Step1" xml:space="preserve">
+    <value>Yalnız taslak sözleşme değiştirilebilir; etkin bir sözleşme ayrıntı sayfasındaki yaşam döngüsü işlemleriyle yönetilir.</value>
+  </data>
+  <data name="Help.CONTRACTDETAILS.Purpose" xml:space="preserve">
+    <value>Bir sözleşmeyi, maddelerini ve durumunu görüntüleyin; sözleşmeyi etkinleştirin ya da sonlandırın.</value>
+  </data>
+  <data name="Help.CONTRACTDETAILS.Audience" xml:space="preserve">
+    <value>Tedarikçi sözleşmelerini yöneten satın alma ekibi.</value>
+  </data>
+  <data name="Help.CONTRACTDETAILS.Step1Title" xml:space="preserve">
+    <value>Yaşam döngüsünü yönetin</value>
+  </data>
+  <data name="Help.CONTRACTDETAILS.Step1" xml:space="preserve">
+    <value>Taslak ya da incelemedeki sözleşmeyi etkinleştirin veya etkin bir sözleşmeyi sonlandırın. Sonlandırma geri alınamaz.</value>
+  </data>
+  <data name="Help.SOURCINGCREATE.Purpose" xml:space="preserve">
+    <value>Satırlarıyla bir teklif ya da öneri talebi (RFQ/RFP) oluşturun.</value>
+  </data>
+  <data name="Help.SOURCINGCREATE.Audience" xml:space="preserve">
+    <value>Teklif ve öneri taleplerini (RFQ/RFP) yürüten satın alma ekibi.</value>
+  </data>
+  <data name="Help.SOURCINGCREATE.Step1Title" xml:space="preserve">
+    <value>Talebi doldurun</value>
+  </data>
+  <data name="Help.SOURCINGCREATE.Step1" xml:space="preserve">
+    <value>Türü seçin, satırları ve son tarihi doldurup kaydedin. Talep taslak olarak başlar.</value>
+  </data>
+  <data name="Help.SOURCINGEDIT.Purpose" xml:space="preserve">
+    <value>Bir tedarik etkinliğinin kayıtlı değerlerini inceleyin. Etkinlik düzenlenerek değil, yayımlama, teklif ve sonuçlandırma ile yönetilir.</value>
+  </data>
+  <data name="Help.SOURCINGEDIT.Audience" xml:space="preserve">
+    <value>Teklif ve öneri taleplerini (RFQ/RFP) yürüten satın alma ekibi.</value>
+  </data>
+  <data name="Help.SOURCINGEDIT.Step1Title" xml:space="preserve">
+    <value>Değerleri kontrol edin</value>
+  </data>
+  <data name="Help.SOURCINGEDIT.Step1" xml:space="preserve">
+    <value>Burada değişiklik kaydedilmez; yayımlamak, teklif girmek ya da sonuçlandırmak için etkinlik ayrıntılarını açın.</value>
+  </data>
+  <data name="Help.SOURCINGDETAILS.Purpose" xml:space="preserve">
+    <value>Bir tedarik etkinliğini, tekliflerini ve durumunu görüntüleyin; yayımlayın, teklif girin ya da sonuçlandırın.</value>
+  </data>
+  <data name="Help.SOURCINGDETAILS.Audience" xml:space="preserve">
+    <value>Teklif ve öneri taleplerini (RFQ/RFP) yürüten satın alma ekibi.</value>
+  </data>
+  <data name="Help.SOURCINGDETAILS.Step1Title" xml:space="preserve">
+    <value>Etkinliği yürütün</value>
+  </data>
+  <data name="Help.SOURCINGDETAILS.Step1" xml:space="preserve">
+    <value>Taslağı yayımlayın, yayımdayken tedarikçi tekliflerini girin, ardından kazanan teklifle sonuçlandırın. Sonuçlandırma geri alınamaz.</value>
+  </data>
 </root>

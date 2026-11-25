@@ -165,6 +165,11 @@
   <data name="ActionVerb_Withdraw" xml:space="preserve"><value>Geri Çek</value></data>
   <data name="ActionVerb_Write" xml:space="preserve"><value>Yaz</value></data>
   <data name="ActionVerb_WriteValue" xml:space="preserve"><value>Değer Gir</value></data>
+  <data name="ActionVerb_Award" xml:space="preserve"><value>İhaleyi Sonuçlandır</value></data>
+  <data name="ActionVerb_Bid" xml:space="preserve"><value>Teklif Ver</value></data>
+  <data name="ActionVerb_Match" xml:space="preserve"><value>Eşleştir</value></data>
+  <data name="ActionVerb_ResolveException" xml:space="preserve"><value>İstisnayı Çöz</value></data>
+  <data name="ActionVerb_Reverse" xml:space="preserve"><value>Ters Kayıt Yap</value></data>
   <data name="KeyHint_CrmVisitPlanReadAll" xml:space="preserve"><value>Tüm kiracı: bu role diğer temsilciler adına ziyaret planlama, planı uygulama ve yeniden planlama yetkisi de verir.</value></data>
   <data name="KeyHint_CrmPlannedVisitReadAll" xml:space="preserve"><value>Tüm kiracı: bu rolün planlanan ziyaretler ve ziyaret raporları üzerindeki mevcut yazma izinlerini tüm kiracıya genişletir.</value></data>
   <data name="KeyHint_PlatformTasksUpdate" xml:space="preserve"><value>Bu izin şunları da verir:

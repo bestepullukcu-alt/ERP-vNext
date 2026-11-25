@@ -1294,6 +1294,7 @@
   <data name="Perm.Entity.BANKS" xml:space="preserve">
     <value>Bancos</value>
   </data>
+  <data name="Perm.Entity.CLAUSES" xml:space="preserve"><value>Cláusulas</value></data>
   <data name="Nav.Module.WAVEPLANNING" xml:space="preserve">
     <value>Planificación de olas</value>
   </data>

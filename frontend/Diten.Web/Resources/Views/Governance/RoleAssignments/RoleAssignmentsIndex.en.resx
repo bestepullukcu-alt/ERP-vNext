@@ -165,6 +165,11 @@
   <data name="ActionVerb_Withdraw" xml:space="preserve"><value>Withdraw</value></data>
   <data name="ActionVerb_Write" xml:space="preserve"><value>Write</value></data>
   <data name="ActionVerb_WriteValue" xml:space="preserve"><value>Write Value</value></data>
+  <data name="ActionVerb_Award" xml:space="preserve"><value>Award</value></data>
+  <data name="ActionVerb_Bid" xml:space="preserve"><value>Submit Bid</value></data>
+  <data name="ActionVerb_Match" xml:space="preserve"><value>Match</value></data>
+  <data name="ActionVerb_ResolveException" xml:space="preserve"><value>Resolve Exception</value></data>
+  <data name="ActionVerb_Reverse" xml:space="preserve"><value>Reverse</value></data>
   <data name="KeyHint_CrmVisitPlanReadAll" xml:space="preserve"><value>Tenant-wide: also lets this role plan, apply and re-plan visits for other representatives.</value></data>
   <data name="KeyHint_CrmPlannedVisitReadAll" xml:space="preserve"><value>Tenant-wide: extends this role's existing write permissions on planned visits and visit reports to the whole tenant.</value></data>
   <data name="KeyHint_PlatformTasksUpdate" xml:space="preserve"><value>This permission also grants:

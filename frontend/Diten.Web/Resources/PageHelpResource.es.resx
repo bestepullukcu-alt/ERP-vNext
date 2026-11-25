@@ -2490,4 +2490,220 @@
   <data name="Help.CASEINTAKETRIAGEDETAILS.Step1" xml:space="preserve">
     <value>Revise el estado del borrador antes de elegir una acción. El triaje y la derivación aún no están disponibles.</value>
   </data>
+  <data name="Help.REQUISITIONCREATE.Purpose" xml:space="preserve">
+    <value>Cree una solicitud de compra con sus líneas.</value>
+  </data>
+  <data name="Help.REQUISITIONCREATE.Audience" xml:space="preserve">
+    <value>Personal de compras que crea solicitudes y gestiona órdenes de compra.</value>
+  </data>
+  <data name="Help.REQUISITIONCREATE.Step1Title" xml:space="preserve">
+    <value>Complete la solicitud</value>
+  </data>
+  <data name="Help.REQUISITIONCREATE.Step1" xml:space="preserve">
+    <value>Complete la cabecera y al menos una línea y guarde. La solicitud empieza como borrador.</value>
+  </data>
+  <data name="Help.REQUISITIONEDIT.Purpose" xml:space="preserve">
+    <value>Revise los valores guardados de una solicitud. Una solicitud no se puede cambiar después de crearla.</value>
+  </data>
+  <data name="Help.REQUISITIONEDIT.Audience" xml:space="preserve">
+    <value>Personal de compras que crea solicitudes y gestiona órdenes de compra.</value>
+  </data>
+  <data name="Help.REQUISITIONEDIT.Step1Title" xml:space="preserve">
+    <value>Compruebe los valores</value>
+  </data>
+  <data name="Help.REQUISITIONEDIT.Step1" xml:space="preserve">
+    <value>Aquí no se guardan cambios; cree una nueva solicitud o envíe esta desde su página de detalle.</value>
+  </data>
+  <data name="Help.REQUISITIONDETAILS.Purpose" xml:space="preserve">
+    <value>Vea una solicitud, sus líneas y su estado, y envíe un borrador para aprobación.</value>
+  </data>
+  <data name="Help.REQUISITIONDETAILS.Audience" xml:space="preserve">
+    <value>Personal de compras que crea solicitudes y gestiona órdenes de compra.</value>
+  </data>
+  <data name="Help.REQUISITIONDETAILS.Step1Title" xml:space="preserve">
+    <value>Envíe el borrador</value>
+  </data>
+  <data name="Help.REQUISITIONDETAILS.Step1" xml:space="preserve">
+    <value>Si la solicitud es un borrador y tiene el permiso, use Enviar para mandarla a aprobación.</value>
+  </data>
+  <data name="Help.PURCHASEORDERCREATE.Purpose" xml:space="preserve">
+    <value>Cree una orden de compra con su proveedor y sus líneas.</value>
+  </data>
+  <data name="Help.PURCHASEORDERCREATE.Audience" xml:space="preserve">
+    <value>Personal de compras que crea solicitudes y gestiona órdenes de compra.</value>
+  </data>
+  <data name="Help.PURCHASEORDERCREATE.Step1Title" xml:space="preserve">
+    <value>Complete la orden</value>
+  </data>
+  <data name="Help.PURCHASEORDERCREATE.Step1" xml:space="preserve">
+    <value>Elija el proveedor, complete las líneas con cantidades y precios y guarde. La orden empieza como borrador.</value>
+  </data>
+  <data name="Help.PURCHASEORDEREDIT.Purpose" xml:space="preserve">
+    <value>Revise los valores guardados de una orden de compra. Una orden no se puede cambiar después de crearla.</value>
+  </data>
+  <data name="Help.PURCHASEORDEREDIT.Audience" xml:space="preserve">
+    <value>Personal de compras que crea solicitudes y gestiona órdenes de compra.</value>
+  </data>
+  <data name="Help.PURCHASEORDEREDIT.Step1Title" xml:space="preserve">
+    <value>Compruebe los valores</value>
+  </data>
+  <data name="Help.PURCHASEORDEREDIT.Step1" xml:space="preserve">
+    <value>Aquí no se guardan cambios; cree una nueva orden o apruebe esta desde su página de detalle.</value>
+  </data>
+  <data name="Help.PURCHASEORDERDETAILS.Purpose" xml:space="preserve">
+    <value>Vea una orden de compra, sus líneas y su estado, y apruebe una orden en borrador.</value>
+  </data>
+  <data name="Help.PURCHASEORDERDETAILS.Audience" xml:space="preserve">
+    <value>Personal de compras que crea solicitudes y gestiona órdenes de compra.</value>
+  </data>
+  <data name="Help.PURCHASEORDERDETAILS.Step1Title" xml:space="preserve">
+    <value>Apruebe el borrador</value>
+  </data>
+  <data name="Help.PURCHASEORDERDETAILS.Step1" xml:space="preserve">
+    <value>Si la orden es un borrador y tiene el permiso, use Aprobar para liberarla.</value>
+  </data>
+  <data name="Help.GRNCREATE.Purpose" xml:space="preserve">
+    <value>Registre una recepción de mercancía contra una orden de compra y regístrela en el inventario.</value>
+  </data>
+  <data name="Help.GRNCREATE.Audience" xml:space="preserve">
+    <value>Personal de recepción y almacén que registra las recepciones de mercancía.</value>
+  </data>
+  <data name="Help.GRNCREATE.Step1Title" xml:space="preserve">
+    <value>Registre la recepción</value>
+  </data>
+  <data name="Help.GRNCREATE.Step1" xml:space="preserve">
+    <value>Seleccione la orden de compra, el almacén y la ubicación, complete la cantidad recibida de cada línea y guarde.</value>
+  </data>
+  <data name="Help.GRNEDIT.Purpose" xml:space="preserve">
+    <value>Revise los valores guardados de una recepción. Una recepción registrada se corrige revirtiéndola, no editándola.</value>
+  </data>
+  <data name="Help.GRNEDIT.Audience" xml:space="preserve">
+    <value>Personal de recepción y almacén que registra las recepciones de mercancía.</value>
+  </data>
+  <data name="Help.GRNEDIT.Step1Title" xml:space="preserve">
+    <value>Compruebe los valores</value>
+  </data>
+  <data name="Help.GRNEDIT.Step1" xml:space="preserve">
+    <value>Aquí no se guardan cambios; para corregir una recepción registrada, reviértala desde su página de detalle.</value>
+  </data>
+  <data name="Help.GRNDETAILS.Purpose" xml:space="preserve">
+    <value>Vea una recepción, sus líneas y su estado de registro, y revierta una recepción registrada.</value>
+  </data>
+  <data name="Help.GRNDETAILS.Audience" xml:space="preserve">
+    <value>Personal de recepción y almacén que registra las recepciones de mercancía.</value>
+  </data>
+  <data name="Help.GRNDETAILS.Step1Title" xml:space="preserve">
+    <value>Revierta si es necesario</value>
+  </data>
+  <data name="Help.GRNDETAILS.Step1" xml:space="preserve">
+    <value>Revertir registra un movimiento de inventario inverso y no se puede deshacer; úselo solo para corregir una recepción registrada.</value>
+  </data>
+  <data name="Help.INVOICEMATCHCREATE.Purpose" xml:space="preserve">
+    <value>Registre una factura de proveedor con sus líneas para la conciliación a tres vías.</value>
+  </data>
+  <data name="Help.INVOICEMATCHCREATE.Audience" xml:space="preserve">
+    <value>Personal de cuentas por pagar y compras que revisa las facturas de proveedores.</value>
+  </data>
+  <data name="Help.INVOICEMATCHCREATE.Step1Title" xml:space="preserve">
+    <value>Registre la factura</value>
+  </data>
+  <data name="Help.INVOICEMATCHCREATE.Step1" xml:space="preserve">
+    <value>Complete la cabecera y las líneas de la factura y guarde. Ejecute la conciliación desde el detalle de la factura.</value>
+  </data>
+  <data name="Help.INVOICEMATCHEDIT.Purpose" xml:space="preserve">
+    <value>Revise los valores guardados de una factura. Una factura se corrige volviendo a conciliarla o resolviendo su excepción, no editándola.</value>
+  </data>
+  <data name="Help.INVOICEMATCHEDIT.Audience" xml:space="preserve">
+    <value>Personal de cuentas por pagar y compras que revisa las facturas de proveedores.</value>
+  </data>
+  <data name="Help.INVOICEMATCHEDIT.Step1Title" xml:space="preserve">
+    <value>Compruebe los valores</value>
+  </data>
+  <data name="Help.INVOICEMATCHEDIT.Step1" xml:space="preserve">
+    <value>Aquí no se guardan cambios; abra el detalle de la factura para ejecutar la conciliación o resolver su excepción.</value>
+  </data>
+  <data name="Help.INVOICEMATCHDETAILS.Purpose" xml:space="preserve">
+    <value>Vea una factura, su resultado de conciliación a tres vías con la orden y la recepción, y cualquier excepción abierta.</value>
+  </data>
+  <data name="Help.INVOICEMATCHDETAILS.Audience" xml:space="preserve">
+    <value>Personal de cuentas por pagar y compras que revisa las facturas de proveedores.</value>
+  </data>
+  <data name="Help.INVOICEMATCHDETAILS.Step1Title" xml:space="preserve">
+    <value>Concilie y resuelva</value>
+  </data>
+  <data name="Help.INVOICEMATCHDETAILS.Step1" xml:space="preserve">
+    <value>Ejecute la conciliación para comparar factura, orden y recepción; si hay una excepción abierta, resuélvala tras revisar la diferencia.</value>
+  </data>
+  <data name="Help.CONTRACTCREATE.Purpose" xml:space="preserve">
+    <value>Cree un contrato con proveedor con sus condiciones y cláusulas.</value>
+  </data>
+  <data name="Help.CONTRACTCREATE.Audience" xml:space="preserve">
+    <value>Personal de compras que gestiona los contratos con proveedores.</value>
+  </data>
+  <data name="Help.CONTRACTCREATE.Step1Title" xml:space="preserve">
+    <value>Complete el contrato</value>
+  </data>
+  <data name="Help.CONTRACTCREATE.Step1" xml:space="preserve">
+    <value>Complete el proveedor, las fechas de vigencia y las condiciones, añada cláusulas de la biblioteca y guarde. El contrato empieza como borrador.</value>
+  </data>
+  <data name="Help.CONTRACTEDIT.Purpose" xml:space="preserve">
+    <value>Cambie las condiciones y cláusulas de un contrato en borrador.</value>
+  </data>
+  <data name="Help.CONTRACTEDIT.Audience" xml:space="preserve">
+    <value>Personal de compras que gestiona los contratos con proveedores.</value>
+  </data>
+  <data name="Help.CONTRACTEDIT.Step1Title" xml:space="preserve">
+    <value>Cambie el borrador</value>
+  </data>
+  <data name="Help.CONTRACTEDIT.Step1" xml:space="preserve">
+    <value>Solo se puede cambiar un contrato en borrador; un contrato activo se gestiona con las acciones de ciclo de vida de su página de detalle.</value>
+  </data>
+  <data name="Help.CONTRACTDETAILS.Purpose" xml:space="preserve">
+    <value>Vea un contrato, sus cláusulas y su estado, y actívelo o rescíndalo.</value>
+  </data>
+  <data name="Help.CONTRACTDETAILS.Audience" xml:space="preserve">
+    <value>Personal de compras que gestiona los contratos con proveedores.</value>
+  </data>
+  <data name="Help.CONTRACTDETAILS.Step1Title" xml:space="preserve">
+    <value>Gestione el ciclo de vida</value>
+  </data>
+  <data name="Help.CONTRACTDETAILS.Step1" xml:space="preserve">
+    <value>Active un contrato en borrador o en revisión, o rescinda uno activo. La rescisión no se puede deshacer.</value>
+  </data>
+  <data name="Help.SOURCINGCREATE.Purpose" xml:space="preserve">
+    <value>Cree una solicitud de cotización o de propuesta con sus líneas.</value>
+  </data>
+  <data name="Help.SOURCINGCREATE.Audience" xml:space="preserve">
+    <value>Personal de compras que gestiona solicitudes de cotización y de propuesta.</value>
+  </data>
+  <data name="Help.SOURCINGCREATE.Step1Title" xml:space="preserve">
+    <value>Complete el evento</value>
+  </data>
+  <data name="Help.SOURCINGCREATE.Step1" xml:space="preserve">
+    <value>Elija el tipo, complete las líneas y la fecha límite y guarde. El evento empieza como borrador.</value>
+  </data>
+  <data name="Help.SOURCINGEDIT.Purpose" xml:space="preserve">
+    <value>Revise los valores guardados de un evento de abastecimiento. Un evento se gestiona publicando, ofertando y adjudicando, no editándolo.</value>
+  </data>
+  <data name="Help.SOURCINGEDIT.Audience" xml:space="preserve">
+    <value>Personal de compras que gestiona solicitudes de cotización y de propuesta.</value>
+  </data>
+  <data name="Help.SOURCINGEDIT.Step1Title" xml:space="preserve">
+    <value>Compruebe los valores</value>
+  </data>
+  <data name="Help.SOURCINGEDIT.Step1" xml:space="preserve">
+    <value>Aquí no se guardan cambios; abra el detalle del evento para publicarlo, registrar ofertas o adjudicarlo.</value>
+  </data>
+  <data name="Help.SOURCINGDETAILS.Purpose" xml:space="preserve">
+    <value>Vea un evento de abastecimiento, sus ofertas y su estado, y publíquelo, registre ofertas o adjudíquelo.</value>
+  </data>
+  <data name="Help.SOURCINGDETAILS.Audience" xml:space="preserve">
+    <value>Personal de compras que gestiona solicitudes de cotización y de propuesta.</value>
+  </data>
+  <data name="Help.SOURCINGDETAILS.Step1Title" xml:space="preserve">
+    <value>Gestione el evento</value>
+  </data>
+  <data name="Help.SOURCINGDETAILS.Step1" xml:space="preserve">
+    <value>Publique un borrador, registre las ofertas de proveedores mientras está publicado y adjudique la oferta ganadora. La adjudicación no se puede deshacer.</value>
+  </data>
 </root>

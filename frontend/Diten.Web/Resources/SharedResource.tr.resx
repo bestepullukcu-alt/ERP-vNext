@@ -1352,6 +1352,7 @@
   <data name="Perm.Entity.BANKS" xml:space="preserve">
     <value>Bankalar</value>
   </data>
+  <data name="Perm.Entity.CLAUSES" xml:space="preserve"><value>Sözleşme Maddeleri</value></data>
   <data name="Nav.Module.WAVEPLANNING" xml:space="preserve">
     <value>Dalga Planlama</value>
   </data>

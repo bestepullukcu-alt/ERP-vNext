@@ -2490,4 +2490,220 @@
   <data name="Help.CASEINTAKETRIAGEDETAILS.Step1" xml:space="preserve">
     <value>راجع حالة المسودة قبل اختيار إجراء. الفرز والتوجيه غير متاحين بعد.</value>
   </data>
+  <data name="Help.REQUISITIONCREATE.Purpose" xml:space="preserve">
+    <value>أنشئ طلب شراء مع بنوده.</value>
+  </data>
+  <data name="Help.REQUISITIONCREATE.Audience" xml:space="preserve">
+    <value>موظفو المشتريات الذين ينشئون طلبات الشراء ويديرون أوامر الشراء.</value>
+  </data>
+  <data name="Help.REQUISITIONCREATE.Step1Title" xml:space="preserve">
+    <value>املأ الطلب</value>
+  </data>
+  <data name="Help.REQUISITIONCREATE.Step1" xml:space="preserve">
+    <value>املأ حقول الرأس وبندًا واحدًا على الأقل ثم احفظ. يبدأ الطلب كمسودة.</value>
+  </data>
+  <data name="Help.REQUISITIONEDIT.Purpose" xml:space="preserve">
+    <value>راجع القيم المحفوظة لطلب الشراء. لا يمكن تغيير الطلب بعد إنشائه.</value>
+  </data>
+  <data name="Help.REQUISITIONEDIT.Audience" xml:space="preserve">
+    <value>موظفو المشتريات الذين ينشئون طلبات الشراء ويديرون أوامر الشراء.</value>
+  </data>
+  <data name="Help.REQUISITIONEDIT.Step1Title" xml:space="preserve">
+    <value>تحقق من القيم</value>
+  </data>
+  <data name="Help.REQUISITIONEDIT.Step1" xml:space="preserve">
+    <value>لا تُحفظ التغييرات هنا؛ أنشئ طلبًا جديدًا أو أرسل هذا الطلب من صفحة تفاصيله.</value>
+  </data>
+  <data name="Help.REQUISITIONDETAILS.Purpose" xml:space="preserve">
+    <value>اعرض طلب الشراء وبنوده وحالته، وأرسل المسودة للموافقة.</value>
+  </data>
+  <data name="Help.REQUISITIONDETAILS.Audience" xml:space="preserve">
+    <value>موظفو المشتريات الذين ينشئون طلبات الشراء ويديرون أوامر الشراء.</value>
+  </data>
+  <data name="Help.REQUISITIONDETAILS.Step1Title" xml:space="preserve">
+    <value>أرسل المسودة</value>
+  </data>
+  <data name="Help.REQUISITIONDETAILS.Step1" xml:space="preserve">
+    <value>عندما يكون الطلب مسودة ولديك الصلاحية، استخدم إرسال لإحالته إلى الموافقة.</value>
+  </data>
+  <data name="Help.PURCHASEORDERCREATE.Purpose" xml:space="preserve">
+    <value>أنشئ أمر شراء مع مورده وبنوده.</value>
+  </data>
+  <data name="Help.PURCHASEORDERCREATE.Audience" xml:space="preserve">
+    <value>موظفو المشتريات الذين ينشئون طلبات الشراء ويديرون أوامر الشراء.</value>
+  </data>
+  <data name="Help.PURCHASEORDERCREATE.Step1Title" xml:space="preserve">
+    <value>املأ الأمر</value>
+  </data>
+  <data name="Help.PURCHASEORDERCREATE.Step1" xml:space="preserve">
+    <value>اختر المورد واملأ البنود بالكميات والأسعار ثم احفظ. يبدأ الأمر كمسودة.</value>
+  </data>
+  <data name="Help.PURCHASEORDEREDIT.Purpose" xml:space="preserve">
+    <value>راجع القيم المحفوظة لأمر الشراء. لا يمكن تغيير الأمر بعد إنشائه.</value>
+  </data>
+  <data name="Help.PURCHASEORDEREDIT.Audience" xml:space="preserve">
+    <value>موظفو المشتريات الذين ينشئون طلبات الشراء ويديرون أوامر الشراء.</value>
+  </data>
+  <data name="Help.PURCHASEORDEREDIT.Step1Title" xml:space="preserve">
+    <value>تحقق من القيم</value>
+  </data>
+  <data name="Help.PURCHASEORDEREDIT.Step1" xml:space="preserve">
+    <value>لا تُحفظ التغييرات هنا؛ أنشئ أمرًا جديدًا أو وافق على هذا الأمر من صفحة تفاصيله.</value>
+  </data>
+  <data name="Help.PURCHASEORDERDETAILS.Purpose" xml:space="preserve">
+    <value>اعرض أمر الشراء وبنوده وحالته، ووافق على الأمر المسودة.</value>
+  </data>
+  <data name="Help.PURCHASEORDERDETAILS.Audience" xml:space="preserve">
+    <value>موظفو المشتريات الذين ينشئون طلبات الشراء ويديرون أوامر الشراء.</value>
+  </data>
+  <data name="Help.PURCHASEORDERDETAILS.Step1Title" xml:space="preserve">
+    <value>وافق على المسودة</value>
+  </data>
+  <data name="Help.PURCHASEORDERDETAILS.Step1" xml:space="preserve">
+    <value>عندما يكون الأمر مسودة ولديك الصلاحية، استخدم موافقة لاعتماده.</value>
+  </data>
+  <data name="Help.GRNCREATE.Purpose" xml:space="preserve">
+    <value>سجّل استلام بضائع مقابل أمر شراء وقم بترحيله إلى المخزون.</value>
+  </data>
+  <data name="Help.GRNCREATE.Audience" xml:space="preserve">
+    <value>موظفو الاستلام والمستودع الذين يسجلون استلام البضائع.</value>
+  </data>
+  <data name="Help.GRNCREATE.Step1Title" xml:space="preserve">
+    <value>سجّل الاستلام</value>
+  </data>
+  <data name="Help.GRNCREATE.Step1" xml:space="preserve">
+    <value>اختر أمر الشراء والمستودع والموقع، واملأ الكمية المستلمة لكل بند ثم احفظ.</value>
+  </data>
+  <data name="Help.GRNEDIT.Purpose" xml:space="preserve">
+    <value>راجع القيم المحفوظة لاستلام البضائع. يُصحَّح الاستلام المرحَّل بعكسه لا بتعديله.</value>
+  </data>
+  <data name="Help.GRNEDIT.Audience" xml:space="preserve">
+    <value>موظفو الاستلام والمستودع الذين يسجلون استلام البضائع.</value>
+  </data>
+  <data name="Help.GRNEDIT.Step1Title" xml:space="preserve">
+    <value>تحقق من القيم</value>
+  </data>
+  <data name="Help.GRNEDIT.Step1" xml:space="preserve">
+    <value>لا تُحفظ التغييرات هنا؛ لتصحيح استلام مرحَّل، اعكسه من صفحة تفاصيله.</value>
+  </data>
+  <data name="Help.GRNDETAILS.Purpose" xml:space="preserve">
+    <value>اعرض استلام البضائع وبنوده وحالة ترحيله، واعكس الاستلام المرحَّل.</value>
+  </data>
+  <data name="Help.GRNDETAILS.Audience" xml:space="preserve">
+    <value>موظفو الاستلام والمستودع الذين يسجلون استلام البضائع.</value>
+  </data>
+  <data name="Help.GRNDETAILS.Step1Title" xml:space="preserve">
+    <value>اعكس عند الحاجة</value>
+  </data>
+  <data name="Help.GRNDETAILS.Step1" xml:space="preserve">
+    <value>ينشئ العكس حركة مخزون معاكسة ولا يمكن التراجع عنه؛ استخدمه فقط لتصحيح استلام مرحَّل.</value>
+  </data>
+  <data name="Help.INVOICEMATCHCREATE.Purpose" xml:space="preserve">
+    <value>سجّل فاتورة مورد مع بنودها للمطابقة الثلاثية.</value>
+  </data>
+  <data name="Help.INVOICEMATCHCREATE.Audience" xml:space="preserve">
+    <value>موظفو الحسابات الدائنة والمشتريات الذين يدققون فواتير الموردين.</value>
+  </data>
+  <data name="Help.INVOICEMATCHCREATE.Step1Title" xml:space="preserve">
+    <value>سجّل الفاتورة</value>
+  </data>
+  <data name="Help.INVOICEMATCHCREATE.Step1" xml:space="preserve">
+    <value>املأ رأس الفاتورة وبنودها ثم احفظ. شغّل المطابقة من تفاصيل الفاتورة.</value>
+  </data>
+  <data name="Help.INVOICEMATCHEDIT.Purpose" xml:space="preserve">
+    <value>راجع القيم المحفوظة للفاتورة. تُصحَّح الفاتورة بإعادة المطابقة أو بحل استثنائها لا بتعديلها.</value>
+  </data>
+  <data name="Help.INVOICEMATCHEDIT.Audience" xml:space="preserve">
+    <value>موظفو الحسابات الدائنة والمشتريات الذين يدققون فواتير الموردين.</value>
+  </data>
+  <data name="Help.INVOICEMATCHEDIT.Step1Title" xml:space="preserve">
+    <value>تحقق من القيم</value>
+  </data>
+  <data name="Help.INVOICEMATCHEDIT.Step1" xml:space="preserve">
+    <value>لا تُحفظ التغييرات هنا؛ افتح تفاصيل الفاتورة لتشغيل المطابقة أو حل استثنائها.</value>
+  </data>
+  <data name="Help.INVOICEMATCHDETAILS.Purpose" xml:space="preserve">
+    <value>اعرض الفاتورة ونتيجة مطابقتها الثلاثية مع الأمر والاستلام وأي استثناء مفتوح.</value>
+  </data>
+  <data name="Help.INVOICEMATCHDETAILS.Audience" xml:space="preserve">
+    <value>موظفو الحسابات الدائنة والمشتريات الذين يدققون فواتير الموردين.</value>
+  </data>
+  <data name="Help.INVOICEMATCHDETAILS.Step1Title" xml:space="preserve">
+    <value>طابِق وحُلّ</value>
+  </data>
+  <data name="Help.INVOICEMATCHDETAILS.Step1" xml:space="preserve">
+    <value>شغّل المطابقة لمقارنة الفاتورة والأمر والاستلام؛ وإذا كان هناك استثناء مفتوح فحُلّه بعد التحقق من الفرق.</value>
+  </data>
+  <data name="Help.CONTRACTCREATE.Purpose" xml:space="preserve">
+    <value>أنشئ عقد مورد مع شروطه وبنوده.</value>
+  </data>
+  <data name="Help.CONTRACTCREATE.Audience" xml:space="preserve">
+    <value>موظفو المشتريات الذين يديرون عقود الموردين.</value>
+  </data>
+  <data name="Help.CONTRACTCREATE.Step1Title" xml:space="preserve">
+    <value>املأ العقد</value>
+  </data>
+  <data name="Help.CONTRACTCREATE.Step1" xml:space="preserve">
+    <value>املأ المورد وتواريخ السريان والشروط، وأضف بنودًا من المكتبة ثم احفظ. يبدأ العقد كمسودة.</value>
+  </data>
+  <data name="Help.CONTRACTEDIT.Purpose" xml:space="preserve">
+    <value>غيّر شروط وبنود عقد في حالة المسودة.</value>
+  </data>
+  <data name="Help.CONTRACTEDIT.Audience" xml:space="preserve">
+    <value>موظفو المشتريات الذين يديرون عقود الموردين.</value>
+  </data>
+  <data name="Help.CONTRACTEDIT.Step1Title" xml:space="preserve">
+    <value>غيّر المسودة</value>
+  </data>
+  <data name="Help.CONTRACTEDIT.Step1" xml:space="preserve">
+    <value>لا يمكن تغيير إلا العقد المسودة؛ أما العقد النشط فيُدار بإجراءات دورة حياته في صفحة التفاصيل.</value>
+  </data>
+  <data name="Help.CONTRACTDETAILS.Purpose" xml:space="preserve">
+    <value>اعرض العقد وبنوده وحالته، وقم بتفعيله أو إنهائه.</value>
+  </data>
+  <data name="Help.CONTRACTDETAILS.Audience" xml:space="preserve">
+    <value>موظفو المشتريات الذين يديرون عقود الموردين.</value>
+  </data>
+  <data name="Help.CONTRACTDETAILS.Step1Title" xml:space="preserve">
+    <value>أدر دورة الحياة</value>
+  </data>
+  <data name="Help.CONTRACTDETAILS.Step1" xml:space="preserve">
+    <value>فعّل العقد المسودة أو قيد المراجعة، أو أنهِ العقد النشط. لا يمكن التراجع عن الإنهاء.</value>
+  </data>
+  <data name="Help.SOURCINGCREATE.Purpose" xml:space="preserve">
+    <value>أنشئ طلب عرض أسعار أو طلب مقترحات مع بنوده.</value>
+  </data>
+  <data name="Help.SOURCINGCREATE.Audience" xml:space="preserve">
+    <value>موظفو المشتريات الذين يديرون طلبات عروض الأسعار والمقترحات.</value>
+  </data>
+  <data name="Help.SOURCINGCREATE.Step1Title" xml:space="preserve">
+    <value>املأ الحدث</value>
+  </data>
+  <data name="Help.SOURCINGCREATE.Step1" xml:space="preserve">
+    <value>اختر النوع واملأ البنود والموعد النهائي ثم احفظ. يبدأ الحدث كمسودة.</value>
+  </data>
+  <data name="Help.SOURCINGEDIT.Purpose" xml:space="preserve">
+    <value>راجع القيم المحفوظة لحدث التوريد. يُدار الحدث بالنشر وتقديم العطاءات والترسية لا بالتعديل.</value>
+  </data>
+  <data name="Help.SOURCINGEDIT.Audience" xml:space="preserve">
+    <value>موظفو المشتريات الذين يديرون طلبات عروض الأسعار والمقترحات.</value>
+  </data>
+  <data name="Help.SOURCINGEDIT.Step1Title" xml:space="preserve">
+    <value>تحقق من القيم</value>
+  </data>
+  <data name="Help.SOURCINGEDIT.Step1" xml:space="preserve">
+    <value>لا تُحفظ التغييرات هنا؛ افتح تفاصيل الحدث لنشره أو تسجيل العطاءات أو ترسيته.</value>
+  </data>
+  <data name="Help.SOURCINGDETAILS.Purpose" xml:space="preserve">
+    <value>اعرض حدث التوريد وعطاءاته وحالته، وانشره أو سجّل العطاءات أو قم بترسيته.</value>
+  </data>
+  <data name="Help.SOURCINGDETAILS.Audience" xml:space="preserve">
+    <value>موظفو المشتريات الذين يديرون طلبات عروض الأسعار والمقترحات.</value>
+  </data>
+  <data name="Help.SOURCINGDETAILS.Step1Title" xml:space="preserve">
+    <value>أدر الحدث</value>
+  </data>
+  <data name="Help.SOURCINGDETAILS.Step1" xml:space="preserve">
+    <value>انشر المسودة، وسجّل عطاءات الموردين أثناء نشره، ثم رسِّ العطاء الفائز. لا يمكن التراجع عن الترسية.</value>
+  </data>
 </root>

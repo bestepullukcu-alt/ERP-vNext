@@ -1293,6 +1293,7 @@
   <data name="Perm.Entity.BANKS" xml:space="preserve">
     <value>البنوك</value>
   </data>
+  <data name="Perm.Entity.CLAUSES" xml:space="preserve"><value>بنود العقد</value></data>
   <data name="Nav.Module.WAVEPLANNING" xml:space="preserve">
     <value>تخطيط الموجات</value>
   </data>
