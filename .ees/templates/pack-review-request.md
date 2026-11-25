@@ -34,9 +34,10 @@ Açık soru sayısı: <n>
 Teknik satırlar (adım taşımaz; bakılmaz): <işlem ya da AC-n listesi>
 
 Bakmanızı istediğimiz dört madde
-1. Adım–işlem eşleşmesi: süreçteki her adım pakette var mı, her işlem bir adıma bağlı mı?
+1. Adım eşleşmesi: süreçteki her adım pakette var mı, her işlem ve ölçüt bir adıma bağlı mı?
 2. Her işlemin izin anahtarı yazılı mı; süreçteki role ve yazma düzeyine uyuyor mu?
-3. Her onay durağının (onay verilmezse ne olacağı dahil), her açık senaryonun ve süreçte yazılı her istisnanın kabul ölçütü var mı?
+3. Her onay durağının (onay verilmezse ne olacağı dahil), her açık senaryonun, süreçte yazılı her istisnanın ve süreç sonucunu
+   etkileyen her alan ya da ek bölüm kuralının kabul ölçütü var mı?
 4. Açık soru kaldı mı? Kalan her sorunun sahibi ve beklettiği dilim yazılı mı?
 
 Yalnız sürece uyum soruluyor.
@@ -54,7 +55,8 @@ Sizin kurallarınızdan anladığımız (bizim kuralımız değil; yanlışsa d�
 
 ## Yeniden inceleme
 
-Süreç kısmının özet değeri değiştiğinde gönderilir. Değişen her adımın yalnız değişen satırı değil, o adımın bütün işlem
+Karşı taraf onayının süreç kısmına bağlanmasını kabul edene dek her yeni sürümde gönderilir (MP35); kabulden sonra yalnız
+süreç kısmının özet değeri değiştiğinde. Değişen her adımın yalnız değişen satırı değil, o adımın bütün işlem
 satırları ve ölçütleri gider; yazım değişikliği de dahildir. Bağlı süreç sürümü değiştiyse bütün adımlar yazılır.
 
 ```text
@@ -78,9 +80,10 @@ Değişen adımlar ve o adımların bütün satırları
 Açık soru sayısı: <n>
 
 Bakmanızı istediğimiz dört madde (yalnız yukarıdaki adımlar için)
-1. Adım–işlem eşleşmesi: süreçteki her adım pakette var mı, her işlem bir adıma bağlı mı?
+1. Adım eşleşmesi: süreçteki her adım pakette var mı, her işlem ve ölçüt bir adıma bağlı mı?
 2. Her işlemin izin anahtarı yazılı mı; süreçteki role ve yazma düzeyine uyuyor mu?
-3. Her onay durağının (onay verilmezse ne olacağı dahil), her açık senaryonun ve süreçte yazılı her istisnanın kabul ölçütü var mı?
+3. Her onay durağının (onay verilmezse ne olacağı dahil), her açık senaryonun, süreçte yazılı her istisnanın ve süreç sonucunu
+   etkileyen her alan ya da ek bölüm kuralının kabul ölçütü var mı?
 4. Açık soru kaldı mı? Kalan her sorunun sahibi ve beklettiği dilim yazılı mı?
 
 Yalnız sürece uyum soruluyor.

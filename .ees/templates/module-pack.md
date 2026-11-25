@@ -13,7 +13,7 @@ business_process: <mvp>/process-<ad> · sürüm <N> · adım <X-a>–<X-b>
 conditional: []
 ---
 > **Şablon notu (sil).** Kurallar: `.ees/standards/module-pack.md`. Başlıklar ve sıra değişmez; `<…>` alanları doldurulur,
-> kullanılmayan satır silinir. Değer uydurulmaz: `plan satırı yok — <neden>`, `yok — teknik: <gerekçe>`, `yok — ek paket: <üst paket kimliği>`.
+> kullanılmayan satır silinir. Değer uydurulmaz: `plan satırı yok — <neden>`, `yok — teknik — <gerekçe>`, `yok — ek paket — <üst paket kimliği>`.
 > Adım tek anahtar, aralık (`L-2–L-4`) ya da liste (`L-2, L-4`) olabilir. Süreç adımı
 > taşımayan satır adım yerine `teknik` yazar. Tek belirsizlik işareti `[AÇIK SORU: …]`; her biri bölüm 7'de bir satırdır.
 > Geçmiş ve kararlar `kararlar/<ID>-<kısa-ad>.karar.md`'ye gider.

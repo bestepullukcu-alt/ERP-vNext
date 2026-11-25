@@ -139,7 +139,7 @@ BASE = filled_pack()
 
 
 def technical_pack() -> str:
-    t = set_front(BASE, "business_process", "yok — teknik: kayıt kodu altyapısı")
+    t = set_front(BASE, "business_process", "yok — teknik — kayıt kodu altyapısı")
     t = fill_table(t, "## 4. Sözleşme", "Adım", ["| teknik" + r[r.index(" |", 2):] for r in OPS])
     t = re.sub(r"· adım: [^·]+ ·", "· adım: teknik ·", t)
     return edit(t, PROCESS_ROW + "\n", "")
@@ -387,7 +387,7 @@ MALFORMED = {
     "missing business_process": lambda: re.sub(r"(?m)^business_process: .*\n", "", BASE),
     "unknown business_process form": lambda: set_front(BASE, "business_process", "SUR-HCM-01 adım 1-3"),
     "process cited but no step rows": lambda: set_front(technical_pack(), "business_process", "mvp-9/process-ornek · sürüm 3 · adım L-2"),
-    "technical cited but step rows": lambda: set_front(BASE, "business_process", "yok — teknik: altyapı"),
+    "technical cited but step rows": lambda: set_front(BASE, "business_process", "yok — teknik — altyapı"),
     "indented frontmatter line": lambda: edit(BASE, "domain: example-domain", "domain:\n  - example-domain"),
     "duplicated frontmatter key": lambda: edit(BASE, "domain: example-domain", "domain: example-domain\ndomain: other"),
     "lone carriage return": lambda: edit(BASE, "Kapsam: kayıt", "Kapsam:\rkayıt"),
@@ -708,6 +708,203 @@ class BrokenStdout(unittest.TestCase):
                     p.stderr.close()
                     self.assertEqual(p.wait(timeout=120), 2)
                     self.assertNotIn(b"Traceback", err)
+
+
+# --------------------------------------------------------------------------------------------------- ikinci araç, tur 1
+def template_headers(text: str) -> set:
+    """Şablon metninden (araçtan bağımsız) her tablonun (bölüm, başlık hücreleri)."""
+    out, sec, lines = set(), None, text.split("\n")
+    for k, l in enumerate(lines):
+        if l.startswith("## "):
+            sec = l.strip()
+        elif l.startswith("|") and k + 1 < len(lines) and set(lines[k + 1].strip()) <= set("|-: ") and "-" in lines[k + 1] \
+                and not (k > 0 and lines[k - 1].startswith("|")):
+            out.add((sec, tuple(_cells(l))))
+    return out
+
+
+def reshape_table(text: str, heading: str, first: str, fn) -> str:
+    """Bölümdeki ilk hücresi `first` olan tablonun her satırına fn(hücreler, satır sırası) uygular."""
+    lines = text.split("\n")
+    s, e = _section_bounds(lines, heading)
+    at = [k for k in range(s + 1, e) if lines[k].startswith("|") and _cells(lines[k])[0] == first
+          and not lines[k - 1].startswith("|")]
+    assert len(at) == 1, (heading, first)
+    k = at[0]
+    while k < e and lines[k].startswith("|"):
+        lines[k] = "| " + " | ".join(fn(_cells(lines[k]), k - at[0])) + " |"
+        k += 1
+    return "\n".join(lines)
+
+
+class SecondToolRound1(Case):
+    def test_g1_swap_with_an_edit_names_both_steps(self):
+        """G1: iki işlem satırı yer değiştirip biri de düzeltilince ikisinin adımı da gider (asla daha azı)."""
+        new = edit(BASE, OPS[0] + "\n" + OPS[1], OPS[1] + "\n" + OPS[0].replace("Kayıt açma", "Kayıt açma işlemi"))
+        out = self.assertBoth(BASE, new, False, False)
+        line = next(l for l in out if l.startswith("process_send: "))
+        self.assertTrue(line == "process_send: WHOLE" or ("L-2" in line and "L-3" in line), line)
+        # iki ayrı satırda iki düzeltme: aradaki satırlar da gider (eşleşme kesin değil)
+        two = edit(edit(BASE, "Kayıt açma", "Kayıt açma işlemi"), "Kaydı onaylama", "Kaydı onaylama işlemi")
+        line = next(l for l in diff(BASE, two) if l.startswith("process_send: "))
+        self.assertTrue(line == "process_send: WHOLE" or all(k in line for k in ("L-2", "L-3", "L-4")), line)
+
+    def test_g2_template_headers_are_the_tools_headers(self):
+        """G2: aracın beklediği başlıklar şablonun ve koşullu bölüm örneğinin başlıklarıyla birebir aynı (sapma olamaz)."""
+        tool = {(sec, h) for sec, d in pf.SECTION_TABLES.items() for h in d.values()}
+        self.assertEqual(template_headers(TEMPLATE.read_text(encoding="utf-8")), tool)
+        cond = (REPO / ".ees" / "standards" / "module-pack-conditional.md").read_text(encoding="utf-8")
+        example = cond.split("```markdown\n", 1)[1].split("\n```", 1)[0]
+        self.assertEqual({h for _s, h in template_headers(example)}, {pf.K_TABLE_HEADER})
+
+    def test_g2_table_with_a_non_template_header_fails_closed(self):
+        """G2: izinli her tablo tam başlık satırıyla ölçülür: ikinci hücre yanlış, fazla sütun, eksik sütun → kapalı hata."""
+        cases = {"reviewer Nesne | Adım": after_ops("| Nesne | Adım |\n|---|---|\n| Silme | L-9 |\n")}
+        targets = [(sec, first) for sec, d in pf.SECTION_TABLES.items() for first in d] + [("## K-zaman. Zaman", "Soru")]
+        for sec, first in targets:
+            cases[f"{first}: wrong second cell"] = reshape_table(BASE, sec, first,
+                                                                 lambda c, k: [c[0], "Başka"] + c[2:] if k == 0 else c)
+            cases[f"{first}: extra column"] = reshape_table(BASE, sec, first,
+                                                            lambda c, k: c + (["Adım"] if k == 0 else ["---"] if k == 1 else ["L-9"]))
+            cases[f"{first}: missing column"] = reshape_table(BASE, sec, first, lambda c, k: c[:-1])
+        for name, text in cases.items():
+            with self.subTest(case=name):
+                self.assertNotEqual(text, BASE)
+                with self.assertRaises(pf.PackError) as cm:
+                    pf.parse_pack(text)
+                self.assertRegex(str(cm.exception), "şablonda olmayan tablo başlığı|İşlemler")
+
+    def test_g3_unsupported_frontmatter_forms_fail_closed(self):
+        """G3: künyenin her satırı (yönetim alanları dahil) desteklenen tek satırlık biçimde olmalı."""
+        bad = {"status": ["[draft", '"draft', "'draft'", "|", ">-", "&a draft", "*a", "!!str draft", "{a: b}", "draft # not",
+                          "draft]", "- draft"],
+               "conditional": ["[zaman", "[zaman]]", "[zaman, [para]]", "[zaman,]", '["zaman"]'],
+               "name": ["Örnek {kayıt}", "Örnek\tkayıt"]}
+        for key, values in bad.items():
+            for v in values:
+                with self.subTest(key=key, value=v):
+                    with self.assertRaises(pf.PackError):
+                        pf.parse_pack(re.sub(rf"(?m)^{key}: .*$", lambda _m: f"{key}: {v}", BASE, count=1))
+        with self.assertRaises(pf.PackError):
+            pf.parse_pack(edit(BASE, "status: draft", "status:draft"))
+        # desteklenen biçimler ve şablonun kendi künyesi (yorum satırı dahil) geçer
+        for v in ("[]", "[zaman]", "[ zaman , para ]"):
+            pf.parse_pack(set_front(BASE, "conditional", v))
+        pf.parse_pack(edit(BASE, "name: Örnek kayıt", "name: Müşteri'nin kaydı"))
+        pf.parse_pack(TEMPLATE.read_text(encoding="utf-8"))
+
+    def test_g4_non_ascii_digits_touch_all_steps(self):
+        """G4: yalnız ASCII rakam; başka rakam biçimi kesin değildir → bütün adımlar (çevrilmez)."""
+        for expr in ("P-١–P-٢", "P-١", "L-٤", "L-2–L-٤", "L-२"):
+            with self.subTest(expr=expr):
+                self.assertTrue(pf.parse_steps(expr).every)
+        old = edit(BASE, "| L-4 | Kaydı onaylama |", "| L-٤ | Kaydı onaylama |")
+        out = self.assertBoth(old, edit(old, "Kaydı onaylama", "Kaydı onaylamak"), False, False)
+        self.assertIn("process_send: WHOLE", out)
+
+    def test_g5_every_control_character_fails_closed(self):
+        """G5: Cc sınıfının hepsi (sekme ve LF hariç; CR yalnız LF'den önce) ve U+2028/2029, hariç bölümde bile."""
+        chars = [chr(c) for c in range(0x110000) if unicodedata.category(chr(c)) == "Cc" and c not in (9, 10, 13)]
+        self.assertEqual(len(chars), 62)
+        for ch in chars + ["\u2028", "\u2029", "\r"]:
+            with self.subTest(char=f"U+{ord(ch):04X}"):
+                with self.assertRaises(pf.PackError):
+                    pf.parse_pack(edit(BASE, "Kayıtları açar", "Kayıt" + ch + "ları açar"))
+        pf.parse_pack(BASE.replace("\n", "\r\n"))                                  # CRLF geçer
+        with tempfile.TemporaryDirectory() as d:
+            pack = Path(d, "MOD-0999-ornek.md")
+            with open(pack, "w", encoding="utf-8", newline="") as f:
+                f.write(edit(BASE, "Kayıtları açar", "Kayıtları\u009b açar"))
+            for cmd in ("fingerprint", "sheet"):
+                r = run_cli(cmd, str(pack))
+                self.assertEqual((r.returncode, r.stdout), (2, b""), cmd)
+            pack.write_text(BASE, encoding="utf-8")
+            proc = Path(d, "process-ornek.md")
+            with open(proc, "w", encoding="utf-8", newline="") as f:
+                f.write(filled_process().replace("kayıt etkinleşmeden önce", "kayıt\u009b etkinleşmeden önce"))
+            r = run_cli("sheet", str(pack), "--process", str(proc))
+            self.assertEqual((r.returncode, r.stdout), (2, b""))
+
+    def test_none_forms_without_inner_colon(self):
+        """Künye değerinde `: ` ya da sonda `:` yok: yeni "yok" biçimleri geçer, eski iki noktalılar çıkış 2."""
+        tech = technical_pack()
+        addon = set_front(tech, "business_process", "yok — ek paket — MOD-0001")
+        for t in (tech, addon):
+            self.assertIsNone(pf.parse_pack(t).process)
+        for v in ("yok — teknik: kayıt kodu altyapısı", "yok — ek paket: MOD-0001"):
+            with self.subTest(old=v):
+                with self.assertRaises(pf.PackError) as cm:
+                    pf.parse_pack(set_front(tech, "business_process", v))
+                self.assertIn("künye satır", str(cm.exception))
+        for key, v in (("name", "Örnek: kayıt"), ("service", "Example.Service:"), ("domain", "a: b: c")):
+            with self.subTest(key=key, value=v):
+                with self.assertRaises(pf.PackError):
+                    pf.parse_pack(set_front(BASE, key, v))
+        pf.parse_pack(set_front(BASE, "name", "Örnek:kayıt"))                      # boşluksuz iki nokta düz değerdir
+        with tempfile.TemporaryDirectory() as d:
+            path = Path(d, "MOD-0999-ornek.md")
+            path.write_text(set_front(tech, "business_process", "yok — teknik: altyapı"), encoding="utf-8")
+            r = run_cli("fingerprint", str(path))
+            self.assertEqual((r.returncode, r.stdout), (2, b""))
+
+    def test_sweep_fence_that_could_swallow_a_section_fails_closed(self):
+        """Tarama: bölüm 7'de ya da girintili kod çiti sonraki `K-` bölümünü yutup hariç kısma katabilirdi."""
+        swallow = edit(edit(BASE, "## K-zaman. Zaman", "    ```\n## K-zaman. Zaman"), "| Hangi saat dilimi?", "| Hangi saat dilimi?")
+        for text in (swallow + "```\n", edit(BASE, "| 1 | [AÇIK SORU", "```\nx\n```\n\n| 1 | [AÇIK SORU"),
+                     edit(BASE, "## 1. Ne ve neden", "```\nnot\n```\n\n## 1. Ne ve neden")):
+            with self.assertRaises(pf.PackError):
+                pf.parse_pack(text)
+
+    def test_sweep_stop_section_must_be_exact(self):
+        """Tarama: durak bölümü tam başlıkla, tek tabloyla; ilk satırda tek `Sürüm:`. Değilse `süreçte` ya da hata."""
+        with tempfile.TemporaryDirectory() as d:
+            pack = Path(d, "MOD-0999-ornek.md")
+            pack.write_text(BASE, encoding="utf-8")
+            proc = Path(d, "process-ornek.md")
+            heading = "## B. Onay durakları ve eşikler"
+            for name, text in {"heading prefix only": filled_process().replace(heading, heading + " (eski)"),
+                               "second table": filled_process().replace("## C. ", "| a | b |\n|---|---|\n| L-2 | x |\n\n## C. ")}.items():
+                with self.subTest(case=name):
+                    proc.write_text(text, encoding="utf-8")
+                    r = run_cli("sheet", str(pack), "--process", str(proc))
+                    rows = [l for l in r.stdout.decode("utf-8").split("\n") if l.startswith("| L-")]
+                    self.assertTrue(rows and all("| süreçte |" in l for l in rows), rows)
+            proc.write_text(filled_process().replace("Sürüm: 3 (taslak)", "Sürüm: 3 · Sürüm: 2"), encoding="utf-8")
+            r = run_cli("sheet", str(pack), "--process", str(proc))
+            self.assertEqual((r.returncode, r.stdout), (2, b""))
+
+
+class UniversalQuoteAndHtmlGuard(Case):
+    """Alıntı içindeki tablo satırı ve HTML bloğu dosyanın HER yerinde kapalı hatadır (künye–bölüm 1 arası, bölüm 1 ve 7)."""
+    QUOTED = "".join("> " + l + "\n" for l in (OPS_HEAD + HIDDEN_ROW).split("\n") if l)
+    HTML = ("<table>\n<tr><th>Adım</th><th>İşlem (iş diliyle)</th></tr>\n<tr><td>L-9</td><td>Kaydı silme</td></tr>\n"
+            "</table>\n")
+
+    def assertRejected(self, text: str, word: str):
+        with self.assertRaises(pf.PackError) as cm:
+            pf.parse_pack(text)
+        self.assertIn(word, str(cm.exception))
+
+    def test_quoted_operations_table_in_the_preamble_fails_closed(self):
+        self.assertRejected(edit(BASE, "## 1. Ne ve neden", self.QUOTED + "\n## 1. Ne ve neden"), "alıntı içinde tablo")
+
+    def test_quoted_operations_table_in_section_1_fails_closed(self):
+        self.assertRejected(edit(BASE, "- L-2: kayıt", self.QUOTED + "\n- L-2: kayıt"), "alıntı içinde tablo")
+
+    def test_quoted_operations_table_in_section_7_fails_closed(self):
+        self.assertRejected(edit(BASE, "## K-zaman. Zaman", ">> " + HIDDEN_ROW + "\n\n## K-zaman. Zaman"), "alıntı içinde tablo")
+
+    def test_html_table_in_the_preamble_fails_closed(self):
+        self.assertRejected(edit(BASE, "## 1. Ne ve neden", self.HTML + "\n## 1. Ne ve neden"), "HTML bloğu")
+        self.assertRejected(edit(BASE, "## 1. Ne ve neden", "> <div>\n\n## 1. Ne ve neden"), "HTML bloğu")
+
+    def test_plain_blockquote_note_in_the_preamble_is_accepted(self):
+        note = ("> **Not (sil).** Kurallar: `.ees/standards/module-pack.md`. Değer uydurulmaz: `yok — teknik — <gerekçe>`.\n"
+                "> <Amaç, bir cümle.> yer tutucu metin HTML değildir.\n\n")
+        p = pf.parse_pack(edit(BASE, "## 1. Ne ve neden", note + "## 1. Ne ve neden"))
+        self.assertIsNotNone(p.process)
+        tmpl = pf.parse_pack(TEMPLATE.read_text(encoding="utf-8"))           # şablonun iki notu da geçer
+        self.assertIsNotNone(tmpl.process)
 
 
 if __name__ == "__main__":

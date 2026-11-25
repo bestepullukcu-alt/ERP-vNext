@@ -1,6 +1,7 @@
 # Koşullu bölümler — modül paketi eki
 
-> Yalnız paket bir koşullu bölüm açtığında okunur. Ana kural: `.ees/standards/module-pack.md` (MP8).
+> Her bölümün "Ne zaman" koşulu her pakette okunur (yazar ve ön uygunluk denetçisi hangi bölümün gerektiğine buradan
+> bakar; MP31 madde 8); "En az" ayrıntısı yalnız o bölüm açıldığında. Ana kural: `.ees/standards/module-pack.md` (MP8).
 > **Açılan** bölümler künyede `conditional:` listesindedir (kısa ad, aşağıdaki başlıktaki) ve pakette bölüm 7'den sonra
 > `## K-<ad>. <Ad>` başlığıyla, listedeki sırayla yazılır. **Açılmayan bölüm yazılmaz.**
 

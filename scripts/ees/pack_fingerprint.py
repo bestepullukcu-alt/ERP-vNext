@@ -15,19 +15,31 @@ Yalnız `pack_standard: short-v1` künyeli paketi okur. İki değer hesaplar:
 - Özet: seçilen satırlar dosya sırasıyla, her biri "\\n" ile biter, UTF-8, SHA-256. Sayılmayan: satır başı ve sonundaki
   boşluk ve sekme, art arda boşluk ve sekme (tek boşluk), boş satır, tablo hücresi kenar boşluğu, tablonun çizgi satırı
   (yalnız tablonun ikinci satırı). Başka her karakter ve satır sırası sayılır.
-- Adım ifadesi: tek anahtar (`L-2`), aralık (`L-2–L-4`, iki uç aynı önekli ve tam sayıyla biterse açılır) ya da liste
-  (`L-2, L-4`). Kesin okunamayan ifade (yer tutucu, karışık biçim) BÜTÜN adımlara dokunur sayılır, hiçbir zaman daha azına.
+- Adım ifadesi: tek anahtar (`L-2`), aralık (`L-2–L-4`, iki uç aynı önekli ve ASCII rakamla biterse açılır) ya da liste
+  (`L-2, L-4`). Kesin okunamayan ifade (yer tutucu, karışık biçim, ASCII olmayan rakam) BÜTÜN adımlara dokunur sayılır,
+  hiçbir zaman daha azına.
+- diff: birden çok değişen blok varsa eski ↔ yeni satır eşleşmesi kesin değildir; ilk ve son değişen blok arasındaki bütün
+  süreç satırlarının adımları da gider (taşınan, taşınıp düzeltilen satır dahil).
+- Künye: her satır düz tek satırlık değer ya da dengeli tek satırlık `[a, b]` listesi; tırnak, blok değer, çapa, takma ad,
+  etiket, satır içi yorum (` #`), değer içinde `: ` (iki nokta + boşluk) ya da sonda `:`, sekme, dengesiz parantez kapalı
+  hatadır. Bu yüzden "yok" biçimleri iki noktasızdır: `yok — teknik — <gerekçe>`, `yok — ek paket — <üst paket kimliği>`;
+  eski `yok — teknik: …` ve `yok — ek paket: …` çıkış 2 verir. Tablo başlıkları SECTION_TABLES'ta tek yerdedir; tam
+  başlık satırı (bütün hücreler, sıra, sütun sayısı) ölçülür.
 
 Kapalı hata (fail closed): paket kesin okunamazsa (künye yok ya da kapanmıyor, `short-v1` değil, bölüm eksik, yinelenen ya da
 sırasız, standartta olmayan ikinci düzey başlık, okunamayan tablo, kapanmayan kod çiti, HTML yorumu, bölüm 5'te ölçüt
 biçiminde olmayan satır, `business_process` ile satırlar çelişkili, denetim karakteri ya da Unicode satır/paragraf ayırıcısı,
-süreç kısmı varken bölüm 3'te ilk hücresi tam `Süreç` olan tek satır yok …) standart çıktıya HİÇBİR ŞEY yazılmaz, hata standart
+(Cc sınıfı, sekme ve LF hariç; CR yalnız LF'den önce), süreç kısmı varken bölüm 3'te ilk hücresi tam `Süreç` olan tek
+satır yok …) standart çıktıya HİÇBİR ŞEY yazılmaz, hata standart
 hataya Türkçe yazılır, çıkış 2'dir. Çıkış 0: hesaplandı (diff'te "aynı" ya da "farklı" çıktıdadır). Çıkış 1: teknik paket
 için döküm istendi (teknik paket karşı tarafa gitmez). Yalnız standart kitaplık; git yalnız okunur (`git cat-file`).
 Tehdit sınıfı: dikkatsiz geliştirici ya da ajan hatası; bilinçli özet çakışması ve aracın kendisinin değiştirilmesi kapsam dışı.
 
-Şablonda olmayan yapı (onaya bağlı bölümlerde: 2–6 ve `K-`): alıntı (`>`) satırı, kod çiti (girintili de), HTML bloğu
-(`<` ile başlayan satır) ve sütun 0'da olmayan tablo satırı reddedilir. Tablo yalnız şablondakiler: bölüm 3'te tek tablo
+Şablonda olmayan yapı (onaya bağlı bölümlerde: 2–6 ve `K-`): alıntı (`>`) satırı, kod çiti, HTML bloğu (`<` ile başlayan
+satır) ve sütun 0'da olmayan tablo satırı reddedilir; girintili kod çiti her yerde, künye ile bölüm 1 arasında ve bölüm 7'de
+her kod çiti reddedilir (sonraki bölümü yutup hariç kısma katabilir). Dosyanın HER yerinde (künye ile bölüm 1 arası, bölüm 1
+ve 7 dahil) alıntı içindeki tablo satırı (`> |`) ve HTML bloğu başlangıcı (`<div`, `</td`, `<!`, `<?`) reddedilir; düz alıntı
+metni (şablon notu) geçer. Tablo yalnız şablondakiler: bölüm 3'te tek tablo
 (`Kaynak`), bölüm 4'te `Nesne`, `Nesne.alan`, `Adım`, `Komut` (her biri en çok bir kez; `Adım` tam bir kez), bölüm 6'da tek
 tablo (`dilim`), `K-` bölümünde en çok bir soru tablosu (`Soru | Cevap | AC | Dilim`); bölüm 1, 2 ve künyeyle bölüm 1 arasında
 tablo yok; bölüm 7'de en çok bir tablo (`#`).
@@ -45,7 +57,7 @@ import os
 import re
 import subprocess
 import sys
-from collections import Counter
+import unicodedata
 from dataclasses import dataclass, field
 
 STANDARD_HEADINGS = ("## 1. Ne ve neden", "## 2. Kapsam", "## 3. Bağlar", "## 4. Sözleşme",
@@ -62,21 +74,39 @@ WS_RUN = re.compile(r"[ \t]+")
 FENCE = re.compile(r"^(`{3,}|~{3,})")
 HEADING_LIKE = re.compile(r"^(#{1,6})(?:[ \t]|$)")
 K_HEADING = re.compile(r"^## K-([a-z0-9]+(?:-[a-z0-9]+)*)\. \S")
-FRONT_KEY = re.compile(r"^([A-Za-z_][A-Za-z0-9_]*):(.*)$")
+FRONT_KEY = re.compile(r"^([A-Za-z_][A-Za-z0-9_]*):(?: +(.*))?$")
+FLOW_LIST = re.compile(r"^\[ *(?:[A-Za-z0-9._-]+(?: *, *[A-Za-z0-9._-]+)*)? *\]$")
+YAML_INDICATOR_START = tuple("[]{},&*!|>'\"%@`#")
 RULE_CELL = re.compile(r"^:?-+:?$")
 SETEXT_OR_BREAK = re.compile(r"^(=+|-+)$")
+QUOTE_MARKERS = re.compile(r"^(?:>[ \t]*)+")
+# HTML bloğu başlangıcı (CommonMark): `<!`, `<?`, `</ad` ya da `<ad` ve ardından boşluk, `>`, `/>` veya satır sonu (ASCII ad)
+HTML_START = re.compile(r"^<(?:[!?]|/?[A-Za-z][A-Za-z0-9-]*(?:[ \t>]|/>|$))")
 PIPELESS_RULE = re.compile(r"^\|?[ \t]*:?-+:?[ \t]*(\|[ \t]*:?-+:?[ \t]*)+\|?$")
 AC_ITEM = re.compile(r"^- \[[ xX]\] AC-([1-9][0-9]*) \((zorunlu|isteğe bağlı)\) — (\S.*)$")
 STEP_TAG = re.compile(r"(?:^|[ \t])·[ \t]*adım:[ \t]*(.*?)[ \t]*(?=[ \t]·[ \t]|$)")
 BP_REF = re.compile(r"^(?P<mvp>[^\s/]+)/process-(?P<name>[^\s·]+) · sürüm (?P<version>\S+) · adım (?P<steps>\S.*)$")
-BP_TECH = re.compile(r"^yok — teknik: \S")
-BP_ADDON = re.compile(r"^yok — ek paket: \S")
-KEY = re.compile(r"^(?P<prefix>[^\W\d_][^\W_]*(?:-[^\W\d_][^\W_]*)*)-(?P<num>\d+)$")
-VERSION_LINE = re.compile(r"Sürüm:[ \t]*([^\s·]+)")
-BAD_CHARS = re.compile("[\x00-\x08\x0b\x0c\x0e-\x1f\x7f\x85\u2028\u2029]")
-SEC4_TABLES = ("Nesne", "Nesne.alan", "Adım", "Komut")
-K_TABLE_HEADER = ("Soru", "Cevap", "AC", "Dilim")
+BP_TECH = re.compile(r"^yok — teknik — \S")
+BP_ADDON = re.compile(r"^yok — ek paket — \S")
+# adım anahtarı: harfle başlayan önek (harf ya da ASCII rakam), tire, YALNIZ ASCII rakamlar (başka rakam biçimi → kesin değil)
+KEY = re.compile(r"^(?P<prefix>[^\W\d_](?:[^\W\d_]|[0-9])*(?:-[^\W\d_](?:[^\W\d_]|[0-9])*)*)-(?P<num>[0-9]+)$")
+VERSION_LINE = re.compile(r"(?:^|·)[ \t]*Sürüm:[ \t]*([^\s·]+)")
+SEPARATORS = ("\u2028", "\u2029")
+STOP_HEADING = "## B. Onay durakları ve eşikler"
 PROCESS_ROW_NAME = "Süreç"
+# Şablonun tablo başlıkları — TEK YER (.ees/templates/module-pack.md ve module-pack-conditional.md örneğiyle eşitliği test ölçer)
+SECTION_TABLES = {
+    "## 3. Bağlar": {"Kaynak": ("Kaynak", "Atıf", "Giren", "Girmeyen")},
+    "## 4. Sözleşme": {"Nesne": ("Nesne", "Tür", "Açıklama", "Dilim"),
+                       "Nesne.alan": ("Nesne.alan", "Tip", "Zorunlu", "Kural", "Dilim"),
+                       "Adım": OPS_HEADER,
+                       "Komut": ("Komut", "İşlem adı", "Yol ya da istisna sınıfı + gerekçe", "Dilim")},
+    "## 6. Teslim dilimleri": {"dilim": ("dilim", "ad", "kapsadığı bölümler", "süreç adımı", "plan", "ölçütler",
+                                         "neden çok ajan", "bağımlı", "kanıt")},
+    "## 7. Açık kararlar": {"#": ("#", "Karar", "Kim", "Hangi dilimi bekletir")},
+}
+K_TABLE_HEADER = ("Soru", "Cevap", "AC", "Dilim")
+REQUIRED_ONE = ("## 3. Bağlar", "## 6. Teslim dilimleri")   # tam bir tablo; bölüm 4'te İşlemler tam bir kez
 
 
 class PackError(Exception):
@@ -240,38 +270,59 @@ class Pack:
 
 
 def check_table_places(tables: list) -> None:
-    """Yalnız şablonun tabloları, yalnız şablondaki yerlerinde (adım taşıyan satır başka tabloda saklanamasın)."""
+    """Yalnız şablonun tabloları, yalnız şablondaki yerlerinde ve şablonun TAM başlık satırıyla (bütün hücreler, sıra,
+    sütun sayısı): adım taşıyan satır başka tabloda saklanamaz."""
     by_sec: dict = {}
     for t in tables:
         by_sec.setdefault(t.section, []).append(t)
+    for sec in REQUIRED_ONE:
+        if len(by_sec.get(sec, [])) != 1:
+            raise PackError(f"{sec} içinde tam bir tablo olmalı (bulunan: {len(by_sec.get(sec, []))})")
     for sec, ts in by_sec.items():
-        firsts = [t.header[0] for t in ts]
         where = sec or "künye ile bölüm 1 arası"
-        if sec in (None, "## 1. Ne ve neden", "## 2. Kapsam", "## 5. Acceptance Criteria"):
+        if sec is not None and sec.startswith("## K-"):
+            allowed = {K_TABLE_HEADER[0]: K_TABLE_HEADER}
+            if len(ts) != 1:
+                raise PackError(f"{sec} içinde yalnız bir soru tablosu olur ({' | '.join(K_TABLE_HEADER)})")
+        else:
+            allowed = SECTION_TABLES.get(sec)
+        if allowed is None:
             raise PackError(f"{where} içinde tablo olmaz (şablonda yok)")
-        if sec == "## 3. Bağlar" and firsts != ["Kaynak"]:
-            raise PackError(f"bölüm 3'te tam bir tablo olmalı, ilk başlık hücresi `Kaynak` (bulunan: {', '.join(firsts)})")
-        if sec == "## 4. Sözleşme":
-            for f in firsts:
-                if f not in SEC4_TABLES:
-                    raise PackError(f"bölüm 4'te şablonda olmayan tablo: ilk başlık hücresi `{f[:30]}` "
-                                    f"(yalnız {', '.join(SEC4_TABLES)})")
-                if firsts.count(f) > 1:
-                    raise PackError(f"bölüm 4'te `{f}` tablosu iki kez var")
-        if sec == "## 6. Teslim dilimleri" and firsts != ["dilim"]:
-            raise PackError(f"bölüm 6'da tam bir tablo olmalı, ilk başlık hücresi `dilim` (bulunan: {', '.join(firsts)})")
-        if sec == "## 7. Açık kararlar" and firsts != ["#"]:
-            raise PackError(f"bölüm 7'de en çok bir tablo olur, ilk başlık hücresi `#` (bulunan: {', '.join(firsts)})")
-        if sec is not None and sec.startswith("## K-") and (len(ts) != 1 or tuple(ts[0].header) != K_TABLE_HEADER):
-            raise PackError(f"{sec} içinde yalnız bir soru tablosu olur ({' | '.join(K_TABLE_HEADER)})")
+        seen: list[str] = []
+        for t in ts:
+            want = allowed.get(t.header[0])
+            if want is None or tuple(t.header) != want:
+                raise PackError(f"{where}: şablonda olmayan tablo başlığı `{' | '.join(t.header)[:80]}` "
+                                f"(izinli: {' / '.join(' | '.join(h) for h in allowed.values())[:200]})")
+            if t.header[0] in seen:
+                raise PackError(f"{where}: `{t.header[0]}` tablosu iki kez var")
+            seen.append(t.header[0])
+
+
+def front_value_ok(v: str) -> bool:
+    """Desteklenen tek satırlık YAML biçimi: düz değer ya da dengeli tek satırlık akış listesi (`[]`, `[para, zaman]`)."""
+    if v.startswith("["):
+        return bool(FLOW_LIST.match(v))
+    if v.startswith(YAML_INDICATOR_START) or v.startswith(("- ", "? ", ": ")) or v in ("-", "?", ":"):
+        return False                     # akış eşlemi, çapa, takma ad, etiket, blok değer, tırnak, ayrılmış imler
+    if " #" in v or "\t" in v or ": " in v or v.endswith(":"):
+        return False                     # satır içi yorum, sekme ya da iç içe eşlem: başka okuyucu değeri farklı keser
+    if v.count("[") != v.count("]") or v.count("{") != v.count("}") or "{" in v:
+        return False
+    return True
 
 
 def reject_bad_chars(text: str, what: str = "paket") -> None:
-    m = BAD_CHARS.search(text)
-    if m:
-        line = text.count("\n", 0, m.start()) + 1
-        raise PackError(f"{what} satır {line}: denetim karakteri ya da Unicode satır ayırıcısı (U+{ord(m.group()):04X}) var; "
-                        "başka okuyucu satırları farklı böler")
+    """Cc sınıfındaki her karakter (sekme ve LF hariç; CR yalnız LF'den hemen önce) ve U+2028 / U+2029 reddedilir."""
+    for i, c in enumerate(text):
+        if c in ("\t", "\n"):
+            continue
+        if c == "\r" and text[i + 1:i + 2] == "\n":
+            continue
+        if c in SEPARATORS or unicodedata.category(c) == "Cc":
+            line = text.count("\n", 0, i) + 1
+            raise PackError(f"{what} satır {line}: denetim karakteri ya da Unicode satır ayırıcısı (U+{ord(c):04X}) var; "
+                            "başka okuyucu satırları farklı böler")
 
 
 def parse_pack(text: str) -> Pack:
@@ -299,11 +350,15 @@ def parse_pack(text: str) -> Pack:
             raise PackError(f"künye satır {i + 1}: girintili satır okunamaz (çok satırlı değer desteklenmez)")
         m = FRONT_KEY.match(raw.rstrip(" \t"))
         if not m:
-            raise PackError(f"künye satır {i + 1}: 'alan: değer' biçiminde değil")
+            raise PackError(f"künye satır {i + 1}: 'alan: değer' biçiminde değil (iki nokta üst üsteden sonra boşluk)")
+        if not front_value_ok((m.group(2) or "").strip(" ")):
+            raise PackError(f"künye satır {i + 1}: değer kesin okunamıyor (desteklenen: düz tek satırlık değer ya da "
+                            "`[a, b]` listesi; tırnak, blok değer `|` `>`, çapa, takma ad, etiket, satır içi yorum, "
+                            "dengesiz parantez yok)")
         key = m.group(1)
         if key in front:
             raise PackError(f"künye: '{key}' alanı iki kez yazılmış")
-        front[key] = (i + 1, norm_text(m.group(2)))
+        front[key] = (i + 1, norm_text(m.group(2) or ""))
         if key not in ADMIN_FIELDS:
             approval.append((i + 1, n))
     approval.append((close + 1, "---"))
@@ -330,12 +385,20 @@ def parse_pack(text: str) -> Pack:
             continue
         strict = current is not None and current not in EXCLUDED_SECTIONS      # onaya bağlı bölüm (2–6, K-)
         m = FENCE.match(s)
+        if m and (raw[:1] in (" ", "\t") or current is None or current == "## 7. Açık kararlar"):
+            raise PackError(f"satır {no}: girintili kod çiti ya da künye/bölüm 7'de kod çiti olmaz (ardından gelen bölümü "
+                            "yutabilir; okuyucu başka görür)")
         if strict and m:
             raise PackError(f"satır {no}: {current} içinde kod çiti olmaz (şablonda yok; içindeki satır kesin okunamaz)")
         if strict and s.startswith(">"):
             raise PackError(f"satır {no}: {current} içinde alıntı (`>`) satırı olmaz (şablonda yok)")
         if strict and s.startswith("<"):
             raise PackError(f"satır {no}: {current} içinde HTML bloğu olmaz (şablonda yok)")
+        inner = QUOTE_MARKERS.sub("", s)               # alıntı imleri soyulmuş satır (her yerde ölçülür)
+        if inner != s and (inner.startswith("|") or PIPELESS_RULE.match(inner)):
+            raise PackError(f"satır {no}: alıntı içinde tablo satırı olmaz (tanınan tablo değil; süreç satırı saklanabilir)")
+        if HTML_START.match(inner):
+            raise PackError(f"satır {no}: HTML bloğu olmaz (şablonda yok; içindeki tablo okunamaz)")
         if s.startswith("|") and raw[:1] != "|":
             raise PackError(f"satır {no}: tablo satırı sütun 0'da başlamalı (girintili tablo satırı okunamaz)")
         if m:
@@ -428,7 +491,7 @@ def parse_pack(text: str) -> Pack:
     bp_m = BP_REF.match(bp_value)
     if not (bp_m or BP_TECH.match(bp_value) or BP_ADDON.match(bp_value)):
         raise PackError("`business_process:` biçimi tanınmadı (<mvp>/process-<ad> · sürüm N · adım … | "
-                        "yok — teknik: <gerekçe> | yok — ek paket: <üst paket kimliği>)")
+                        "yok — teknik — <gerekçe> | yok — ek paket — <üst paket kimliği>)")
 
     sec4 = [t for t in tables if t.section == "## 4. Sözleşme"]
     ops_tables = [t for t in sec4 if tuple(t.header) == OPS_HEADER]
@@ -472,7 +535,7 @@ def parse_pack(text: str) -> Pack:
                         "(benzer ad, büyük-küçük harf, başka alfabe ya da ayrışık Unicode biçimi kabul edilmez)")
     if bp_m and not carrying:
         raise PackError("`business_process` bir süreç anıyor ama adım taşıyan işlem ya da ölçüt yok "
-                        "(teknik paketse `yok — teknik: <gerekçe>` yazılır)")
+                        "(teknik paketse `yok — teknik — <gerekçe>` yazılır)")
     if not bp_m and carrying:
         raise PackError("`business_process` süreç anmıyor (`yok — …`) ama adım taşıyan satır var: paket kendisiyle çelişiyor")
 
@@ -546,22 +609,13 @@ def diff_report(old: Pack, new: Pack) -> list[str]:
                 ot, nt = [i.text for i in old.process], [i.text for i in new.process]
                 changed: list[Item] = []
                 sm = difflib.SequenceMatcher(None, ot, nt, autojunk=False)
-                for tag, i1, i2, j1, j2 in sm.get_opcodes():
-                    if tag != "equal":
-                        changed += old.process[i1:i2] + new.process[j1:j2]
-                # sıra: iki dosyada da olan satırlar aynı sırada mı? Yeri değişen her satırın adımı da gider (asla daha azı)
-                common = Counter(ot) & Counter(nt)
-
-                def keep(items: list) -> list:
-                    left, kept = Counter(common), []
-                    for it in items:
-                        if left[it.text] > 0:
-                            left[it.text] -= 1
-                            kept.append(it)
-                    return kept
-                for a, b in zip(keep(old.process), keep(new.process)):
-                    if a.text != b.text:
-                        changed += [a, b]
+                blocks = [op for op in sm.get_opcodes() if op[0] != "equal"]
+                for tag, i1, i2, j1, j2 in blocks:
+                    changed += old.process[i1:i2] + new.process[j1:j2]
+                # Birden çok değişen blok varsa eski ↔ yeni satır eşleşmesi kesin değildir (düzeltilmiş bir satır başka
+                # yere taşınmış olabilir): ilk ve son değişen blok arasındaki BÜTÜN satırlar da gider (asla daha azı).
+                if len(blocks) > 1:
+                    changed += old.process[blocks[0][1]:blocks[-1][2]] + new.process[blocks[0][3]:blocks[-1][4]]
                 if any(c.kind == "künye" for c in changed):
                     whole, reason = True, "business_process satırı değişti (süreç adı, sürüm ya da adımlar)"
                 elif any(c.steps.every for c in changed):
@@ -604,9 +658,10 @@ def diff_report(old: Pack, new: Pack) -> list[str]:
 
 
 def approval_stops(proc_text: str) -> dict | None:
-    """process-draft.md biçimindeki "## B. Onay durakları" tablosu → {adım: metin}. Biçim tutmazsa None (→ `süreçte`)."""
+    """process-draft.md biçimindeki tam `## B. Onay durakları ve eşikler` bölümünün TEK tablosu → {adım: metin}.
+    Biçim tutmazsa (başlık yok ya da iki kez, başlık satırı farklı, bölümde ikinci tablo, okunamayan adım) None (→ `süreçte`)."""
     lines = proc_text.replace("\r\n", "\n").split("\n")
-    fence, at = None, None
+    fence = None
     clean: list[str] = []
     for l in lines:
         s = l.strip(" \t")
@@ -619,20 +674,20 @@ def approval_stops(proc_text: str) -> dict | None:
                 fence = None
             continue
         clean.append(s)
-    for k, s in enumerate(clean):
-        if norm_text(s).startswith("## B. Onay durakları"):
-            if at is not None:
-                return None
-            at = k
-    if at is None:
+    at = [k for k, s in enumerate(clean) if norm_text(s) == STOP_HEADING]
+    if len(at) != 1:
         return None
-    k = at + 1
-    while k < len(clean) and not clean[k]:
+    end = next((k for k in range(at[0] + 1, len(clean)) if re.match(r"^#{1,2}[ \t]", clean[k])), len(clean))
+    section = clean[at[0] + 1:end]
+    k = 0
+    while k < len(section) and not section[k]:
         k += 1
     block = []
-    while k < len(clean) and clean[k].startswith("|"):
-        block.append(split_cells(clean[k])[0])
+    while k < len(section) and section[k].startswith("|"):
+        block.append(split_cells(section[k])[0])
         k += 1
+    if any(l.startswith("|") or "|" in l for l in section[k:]):
+        return None                      # bölümde ikinci tablo ya da tablo benzeri satır: hangisi geçerli, kesin değil
     if len(block) < 2 or tuple(block[0]) != STOP_HEADER or not is_rule(block[1]):
         return None
     stops: dict[str, list[str]] = {}
@@ -659,11 +714,14 @@ def sheet_lines(p: Pack, proc_path: str | None) -> list[str]:
             raise PackError(f"--process dosyası pakette anılan süreç değil: beklenen ad {want}")
         proc_text = read_text(proc_path)
         reject_bad_chars(proc_text, "süreç belgesi")
-        vm = VERSION_LINE.search(next((l for l in proc_text.split("\n") if l.strip()), ""))
-        if vm and vm.group(1) != p.bp_match.group("version"):
-            raise PackError(f"süreç belgesinin sürümü ({vm.group(1)}) künyedeki sürümle "
+        versions = VERSION_LINE.findall(next((l for l in proc_text.split("\n") if l.strip()), ""))
+        if len(versions) > 1:
+            raise PackError("süreç belgesinin ilk satırında birden çok `Sürüm:` var: sürüm kesin okunamıyor")
+        version = versions[0] if versions else None
+        if version is not None and version != p.bp_match.group("version"):
+            raise PackError(f"süreç belgesinin sürümü ({version}) künyedeki sürümle "
                             f"({p.bp_match.group('version')}) aynı değil")
-        stops = approval_stops(proc_text) if vm else None
+        stops = approval_stops(proc_text) if version is not None else None
 
     def stop_cell(key: str) -> str:
         if stops is None:

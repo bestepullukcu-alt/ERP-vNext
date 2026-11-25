@@ -41,7 +41,7 @@ PLAN_REL = "execution/portfolio/inputs/mvp-9/plan.md"
 PROCESS_REF = "mvp-9/process-ornek · sürüm 3 · adım L-2–L-4"
 
 
-def pack(front_extra: str = "", conditional: str = "[]", process: str = "yok — teknik: örnek", plan: str = "plan satırı yok — örnek",
+def pack(front_extra: str = "", conditional: str = "[]", process: str = "yok — teknik — örnek", plan: str = "plan satırı yok — örnek",
          sections: dict | None = None, extra_sections: str = "", drop_front: tuple = ()) -> str:
     front = {
         "id": "MOD-0999-FU02", "name": "Örnek", "domain": "example-domain", "service": "Example.Service",
@@ -131,6 +131,18 @@ class GoodAndExempt(Case):
         self.assertEqual(codes(self.check(old_marker, added=True)), ["U0"])
         self.assertIn("short-v1", self.check(old_marker, added=True)[0].message)
 
+    def test_g6_pack_standard_value_matches_exactly(self):
+        """G6: bozuk künyede de değer satır sonuna dek tam eşleşir (`short-v1-other` yeni biçim sayılmaz)."""
+        broken = "---\nid: MOD-0999-FU02\npack_standard: {}\n## 1. Ne ve neden\n"
+        for v in ("short-v1-other", "short-v12", "\"short-v1'", "short-v1 x"):
+            with self.subTest(value=v):
+                self.assertEqual(self.check(broken.format(v)), [])
+        for v in ("short-v1", "short-v1  ", "\"short-v1\""):
+            with self.subTest(value=v):
+                self.assertIn("U5", codes(self.check(broken.format(v))))
+        self.assertEqual(self.check(pack().replace("pack_standard: short-v1", "pack_standard: short-v1-other")), [])
+        self.assertEqual(self.check(pack().replace("pack_standard: short-v1", "pack_standard: \"short-v1'")), [])
+
     def test_unclosed_kunye_of_new_standard_warns(self):
         self.assertIn("U5", codes(self.check("---\nid: MOD-0999-FU02\npack_standard: short-v1\n## 1. Ne ve neden\n")))
 
@@ -143,13 +155,14 @@ class RuleCases(Case):
         big_rows = "".join(f"| `Alan{i}` | varlık | {'x' * 200} | DL-1 |\n" for i in range(60))
         return {
             "U1": pack(drop_front=("business_process",)),
-            "U1b": pack(process="yok — teknik:"),
+            "U1b": pack(process="yok — teknik —"),
             "U1c": pack(process="mvp-9/process-yok · sürüm 3 · adım L-2"),     # süreç dosyası yok
             "U1d": pack(process="her şey serbest"),
             "U1e": pack(process="SUR-HCM-01 adım 1-3"),                         # eski biçim artık tanınmaz
             "U1f": pack(process="mvp-9/process-ornek · sürüm 3 · adım L-2–L-5"),   # L-5 süreçte yok
             "U1g": pack(process="mvp-9/process-ornek · sürüm 3 · adım <X-a>"),     # adım ifadesi okunamıyor
-            "U1h": pack(process="yok — ek paket:"),
+            "U1h": pack(process="yok — ek paket —"),
+            "U1i": pack(process="yok — teknik: eski iki noktalı biçim"),        # artık "yok" biçimi değil
             "U2": pack(drop_front=("plan_row",)),
             "U2b": pack(plan="v32 · BLK-07-MVP2 · ÖNEMLİ"),
             "U2c": pack(plan="mvp-8/plan · sürüm 2 · MUST"),                    # plan dosyası yok
@@ -235,8 +248,13 @@ class LinkForms(Case):
                 self.assertIn("U2", codes(self.check(pack(plan=bad))))
 
     def test_none_forms_are_valid_and_silent(self):
-        for v in ("yok — ek paket: MOD-0001", "yok — teknik: kayıt kodu servisi"):
+        for v in ("yok — ek paket — MOD-0001", "yok — teknik — kayıt kodu servisi"):
             self.assertEqual([w for w in self.check(pack(process=v)) if w.code == "U1"], [], v)
+        for v in ("yok — ek paket: MOD-0001", "yok — teknik: kayıt kodu servisi", "yok — teknik —gerekçe"):   # eski / bozuk
+            with self.subTest(old=v):
+                msgs = [w.message for w in self.check(pack(process=v)) if w.code == "U1"]
+                self.assertEqual(len(msgs), 1)
+                self.assertIn("biçimi tanınmadı", msgs[0])
         self.assertEqual([w for w in self.check(pack(plan="plan satırı yok — teknik iş")) if w.code == "U2"], [])
         self.assertIn("U1", codes(self.check(pack(process="yok — takip paketi: üst paketin süreci"))))   # eski biçim
 

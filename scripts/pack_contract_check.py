@@ -11,8 +11,8 @@ Hangi dosyalar: DOSYA verildiyse onlar; --all ise ağaçtaki hepsi; --base REF i
 hiçbiri yoksa çalışma ağacındaki değişiklikler.
 
 Uyarı kodları: U0 alan unutuldu · U1 süreç bağı (`business_process: <mvp>/process-<ad> · sürüm N · adım …`; dosya
-`execution/portfolio/inputs/<mvp>/process-<ad>.md` var mı, anılan her adım içinde geçiyor mu; `yok — teknik: <gerekçe>` ve
-`yok — ek paket: <üst paket kimliği>` sessizdir) · U2 plan bağı (`plan_row: <mvp>/plan · sürüm N · MUST|SHOULD|COULD`; dosya
+`execution/portfolio/inputs/<mvp>/process-<ad>.md` var mı, anılan her adım içinde geçiyor mu; `yok — teknik — <gerekçe>` ve
+`yok — ek paket — <üst paket kimliği>` sessizdir; eski iki noktalı `yok — teknik: …` biçimi tanınmaz) · U2 plan bağı (`plan_row: <mvp>/plan · sürüm N · MUST|SHOULD|COULD`; dosya
 `execution/portfolio/inputs/<mvp>/plan.md`; `plan satırı yok — <neden>` sessizdir) · U3 boyut · U4 çok dilim · U5 bölüm
 başlıkları · U6 kabul ölçütü ve dilim (bölüm 7'de satırı olmayan `[AÇIK SORU` işareti dahil, MP14) · U7 geçmiş sözleşmede.
 Adım ifadesi (tek anahtar, aralık, liste) scripts/ees/pack_fingerprint.py parse_steps ile okunur. Boyutta 1 KB = 1024 bayt.
@@ -42,6 +42,8 @@ COMMON_MAX = 8 * KB          # künye + bölüm 1, 2, 3, 7 — hedef (uyarı sı
 SLICE_WARN = 10 * KB         # bir dilimin satırları; hedef 6 KB, uyarı yalnız bunun üstünde
 SLICE_COUNT_MAX = 8
 PACK_STANDARD = "short-v1"
+PACK_STANDARD_VALUES = (PACK_STANDARD, f'"{PACK_STANDARD}"', f"'{PACK_STANDARD}'")   # tam değer, satır sonuna dek
+PACK_STANDARD_LINE = re.compile(rf"(?m)^pack_standard:[ \t]*(?:{PACK_STANDARD}|\"{PACK_STANDARD}\"|'{PACK_STANDARD}')[ \t]*\r?$")
 OPEN_MARK = "[AÇIK SORU"
 
 STANDARD_HEADINGS = ["## 1. Ne ve neden", "## 2. Kapsam", "## 3. Bağlar", "## 4. Sözleşme",
@@ -63,7 +65,7 @@ PLAN_OK = re.compile(rf"^{MVP_PART}/plan · sürüm (?P<version>[1-9][0-9]*) · 
 PLAN_NONE = re.compile(r"^plan satırı yok — \S")
 PROCESS_REF = re.compile(rf"^{MVP_PART}/process-(?P<name>[A-Za-z0-9][A-Za-z0-9._-]*) · sürüm (?P<version>[1-9][0-9]*) · "
                          r"adım (?P<steps>\S.*)$")
-PROCESS_NONE = re.compile(r"^yok — (teknik|ek paket):(.*)$")
+PROCESS_NONE = re.compile(r"^yok — (teknik|ek paket) —(?:$| (.*)$)")
 KUNYE_KEY = re.compile(r"^([A-Za-z_][A-Za-z0-9_]*):[ \t]*(.*?)[ \t]*$")
 TABLE_SEP = re.compile(r"^\|(\s*:?-+:?\s*\|)+\s*$")
 DL = re.compile(r"DL-\d+")
@@ -195,16 +197,16 @@ def u1_process(p: Pack, root: str) -> list[Warn]:
     v = p.kunye.get("business_process")
     if v is None or not v.strip():
         return [Warn(p.path, 1, "U1", "künyede `business_process:` yok (<mvp>/process-<ad> · sürüm N · adım …, "
-                                      "ya da yok — teknik: <gerekçe>, ya da yok — ek paket: <üst paket kimliği>)")]
+                                      "ya da yok — teknik — <gerekçe>, ya da yok — ek paket — <üst paket kimliği>)")]
     v = re.sub(r"[ \t]+", " ", v.strip())
     none = PROCESS_NONE.match(v)
     if none:
         what = "gerekçe" if none.group(1) == "teknik" else "üst paket kimliği"
-        return [] if none.group(2).strip() else [Warn(p.path, 1, "U1", f"`yok — {none.group(1)}:` {what} yazılmamış")]
+        return [] if (none.group(2) or "").strip() else [Warn(p.path, 1, "U1", f"`yok — {none.group(1)} —` {what} yazılmamış")]
     m = PROCESS_REF.match(v)
     if not m:
         return [Warn(p.path, 1, "U1", f"`business_process:` biçimi tanınmadı: '{v[:60]}' (<mvp>/process-<ad> · sürüm N · "
-                                      "adım X-a–X-b | yok — teknik: … | yok — ek paket: …)")]
+                                      "adım X-a–X-b | yok — teknik — … | yok — ek paket — …)")]
     rel = "/".join(INPUT_DIR + (m.group("mvp"), f"process-{m.group('name')}.md"))
     path = os.path.join(root, *rel.split("/"))
     if not os.path.isfile(path):
@@ -408,9 +410,9 @@ def check_pack(path: str, text: str, root: str = str(ROOT), added: bool = False,
     """Bir paket dosyasının uyarıları. `disabled`: sabotaj testi için kapatılan kural kodları."""
     p = Pack(path, text)
     if p.kunye_problem:           # künye kapanmıyorsa alan okunamaz; yalnız yeni standardı anan dosya uyarılır, eski paket muaf
-        return [Warn(path, 1, "U5", p.kunye_problem)] if re.search(rf"(?m)^pack_standard:\s*{PACK_STANDARD}", text) else []
-    standard = (p.kunye or {}).get("pack_standard", "").strip().strip("\"'")
-    if p.kunye is None or standard != PACK_STANDARD:
+        return [Warn(path, 1, "U5", p.kunye_problem)] if PACK_STANDARD_LINE.search(text) else []
+    standard = (p.kunye or {}).get("pack_standard", "").strip()
+    if p.kunye is None or standard not in PACK_STANDARD_VALUES:
         if added and "U0" not in disabled:
             return [Warn(path, 1, "U0", f"yeni eklenen pakette künyede `pack_standard: {PACK_STANDARD}` yok: yeni paket "
                                         ".ees/standards/module-pack.md ile yazılır (eski biçimde kalması bilinçliyse yok "
