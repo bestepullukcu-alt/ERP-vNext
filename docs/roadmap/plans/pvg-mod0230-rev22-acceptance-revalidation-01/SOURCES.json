@@ -1,0 +1,1056 @@
+{
+  "status": "approval draft only",
+  "requested_model_effort": "GPT-6.2-astra/high",
+  "actual_runtime_model_effort": null,
+  "main": "22d30cc75b75215c6efc3094cebe0ef9c0c470b6",
+  "tree": "4065b3e81dc01e8db8c4be608ad0c9fd5888aeb5",
+  "pack": {
+    "path": "execution/domains/pharmacovigilance/module-packs/MOD-0230-case-intake-triage.md",
+    "sha256": "d20813b2a4290bc299d29c4c72fbb7c64c095908294213b820533e6fafeafd0b"
+  },
+  "six_jobs": {
+    "WP-0230-DL8": {
+      "record": "docs/records/audits/2026-11/pvg-dl8-acceptance-06/RECORD.md@3ed5cb00a5cbdbb595f8a349cc67e3f9b3048053",
+      "record_sha256": "9d6bc1f23d4bb90c1215a0de14255bc685bedc2230d7a90c59fad8683b21a18a",
+      "old_pack_at": "2398a90760bebbaeec8ae61fc19015c2eb9f0612",
+      "old_pack_sha256": "1ba986621d2e7b406ae66891e9838067a1aa08eba674cd3c25e0f8edc9e3e9f5",
+      "old_verified_commit": "2398a90760bebbaeec8ae61fc19015c2eb9f0612",
+      "required": "E3",
+      "old_evidence": "docs/records/audits/2026-11/pvg-dl8-live-02/run-01/run-record-v1.json@2a1185fd5f64e8131e025911b194a3c85f85e18c",
+      "old_acceptance_list": "docs/records/audits/2026-11/pvg-dl8-acceptance-06/LIST.md@c3c9dd22aa7ff690442d45c82168abce2b36fb08",
+      "old_evidence_runs": [
+        "DL8-01"
+      ],
+      "AC": 16,
+      "AC_full_markdown_line": "- [ ] AC-16 (zorunlu) — DL-8: `ocelot.json` holds exactly the four MOD-0230 route entries and no archive, export, delete, or bulk-delete route.",
+      "AC_sha256_utf8_no_eol": "6fd565ccec4c93fda76e3835224c7b6ca1c79d57e301f34f76d6237a79a3950c"
+    },
+    "WP-0230-DL3A": {
+      "record": "docs/records/audits/2026-11/pvg-dl3a-acceptance-02/RECORD.md@3ed5cb00a5cbdbb595f8a349cc67e3f9b3048053",
+      "record_sha256": "c780f61cc7167b7fb0859e139bb5a959d82e95f196e4b1278b4d8db56e5ae1ca",
+      "old_pack_at": "21a0a7630d5c2f5278a32f8d7211c705074c4b0d",
+      "old_pack_sha256": "1ba986621d2e7b406ae66891e9838067a1aa08eba674cd3c25e0f8edc9e3e9f5",
+      "old_verified_commit": "21a0a7630d5c2f5278a32f8d7211c705074c4b0d",
+      "required": "E3",
+      "old_evidence": "docs/records/audits/2026-11/pvg-dl3-live-02/run-01/run-record-v1.json@0866bd02f88881f34497c075d6b72979ba684a92",
+      "old_acceptance_list": "docs/records/audits/2026-11/pvg-dl3a-acceptance-02/LIST.md@c3c9dd22aa7ff690442d45c82168abce2b36fb08",
+      "old_evidence_runs": [
+        "DL3-01",
+        "DL3-02"
+      ],
+      "AC": 8,
+      "AC_full_markdown_line": "- [ ] AC-8 (zorunlu) — DL-3; form decided by OD-PVG-5, 2026-10-21: \"Startup Fail-Closed Requirements\" holds: a production-like host refuses to start when a dependency of `PvgIntakeDraftApplicationService` does not resolve, and in every environment `/health/ready` returns 503 when a required port or the store is missing; removing one required registration turns a named test red.",
+      "AC_sha256_utf8_no_eol": "192adf5b23b08e04300fd9079d1708a81ac3c1a3f6ee74de26915dcd38006f92"
+    },
+    "WP-0230-DL3B": {
+      "record": "docs/records/audits/2026-11/pvg-dl3b-acceptance-04/RECORD.md@f048aa327e4c5fb57aea69c40f2560794d961827",
+      "record_sha256": "1295e6293a7d515e0547626b2e8a3a9b938dd34a49a82c16cbf38891fd0b1a4e",
+      "old_pack_at": "64f7a10fe3e4da41262931cb781afb6f5f71c562",
+      "old_pack_sha256": "1ba986621d2e7b406ae66891e9838067a1aa08eba674cd3c25e0f8edc9e3e9f5",
+      "old_verified_commit": "64f7a10fe3e4da41262931cb781afb6f5f71c562",
+      "required": "E3",
+      "old_evidence": "docs/records/audits/2026-11/pvg-dl3-live-02/run-03/run-record-v1.json@ad45323b9d30c2d754d26ed829c58ae30825b492",
+      "old_acceptance_list": "docs/records/audits/2026-11/pvg-dl3b-acceptance-04/LIST.md@37be46fbcc075bcf64679801f6e57c42785dcc6f",
+      "old_evidence_runs": [
+        "DL3-03"
+      ],
+      "AC": 9,
+      "AC_full_markdown_line": "- [ ] AC-9 (zorunlu) — DL-3: A static test fails if any committed `appsettings*.json`, launch profile, workflow, or deployment file sets `Pvg:Runtime:OperationalRuntimeAuthorized` to `true` or sets `Pvg:Runtime:UseNonProductionAdapters` for a production-like environment.",
+      "AC_sha256_utf8_no_eol": "44de42079e14895358a53227f751f71942e8bd386ea014be01ce09838dc207c4"
+    },
+    "WP-0230-DL3C": {
+      "record": "docs/records/audits/2026-11/pvg-dl3c-acceptance-02/RECORD.md@3ed5cb00a5cbdbb595f8a349cc67e3f9b3048053",
+      "record_sha256": "a030d1f797d88ca67ad42ad6a6409716012faba41117b6383ce86962dfb25e18",
+      "old_pack_at": "21a0a7630d5c2f5278a32f8d7211c705074c4b0d",
+      "old_pack_sha256": "1ba986621d2e7b406ae66891e9838067a1aa08eba674cd3c25e0f8edc9e3e9f5",
+      "old_verified_commit": "21a0a7630d5c2f5278a32f8d7211c705074c4b0d",
+      "required": "E3",
+      "old_evidence": "docs/records/audits/2026-11/pvg-dl3-live-02/run-01/run-record-v1.json@0866bd02f88881f34497c075d6b72979ba684a92",
+      "old_acceptance_list": "docs/records/audits/2026-11/pvg-dl3c-acceptance-02/LIST.md@c3c9dd22aa7ff690442d45c82168abce2b36fb08",
+      "old_evidence_runs": [
+        "DL3-01"
+      ],
+      "AC": 8,
+      "AC_full_markdown_line": "- [ ] AC-8 (zorunlu) — DL-3; form decided by OD-PVG-5, 2026-10-21: \"Startup Fail-Closed Requirements\" holds: a production-like host refuses to start when a dependency of `PvgIntakeDraftApplicationService` does not resolve, and in every environment `/health/ready` returns 503 when a required port or the store is missing; removing one required registration turns a named test red.",
+      "AC_sha256_utf8_no_eol": "192adf5b23b08e04300fd9079d1708a81ac3c1a3f6ee74de26915dcd38006f92"
+    },
+    "WP-0230-DL3D": {
+      "record": "docs/records/audits/2026-11/pvg-dl3d-acceptance-02/RECORD.md@3ed5cb00a5cbdbb595f8a349cc67e3f9b3048053",
+      "record_sha256": "45ba3344c7e7a50787bab921386cee1ec662633829d246c2bdbf4fd5903e78c5",
+      "old_pack_at": "21a0a7630d5c2f5278a32f8d7211c705074c4b0d",
+      "old_pack_sha256": "1ba986621d2e7b406ae66891e9838067a1aa08eba674cd3c25e0f8edc9e3e9f5",
+      "old_verified_commit": "21a0a7630d5c2f5278a32f8d7211c705074c4b0d",
+      "required": "E3",
+      "old_evidence": "docs/records/audits/2026-11/pvg-dl3-live-02/run-01/run-record-v1.json@0866bd02f88881f34497c075d6b72979ba684a92",
+      "old_acceptance_list": "docs/records/audits/2026-11/pvg-dl3d-acceptance-02/LIST.md@c3c9dd22aa7ff690442d45c82168abce2b36fb08",
+      "old_evidence_runs": [
+        "DL3-01",
+        "DL3-02"
+      ],
+      "AC": 10,
+      "AC_full_markdown_line": "- [ ] AC-10 (zorunlu) — DL-3; OD-PVG-6 approved 2026-10-27 by the owner as Enterprise Architecture (MIMARI-01, `docs/records/decisions/2026-10/pvg-mod0230-od-pvg-6-bayrak-01.md`), binding form: `Pvg:Runtime:ApprovalReference` required when the flag is true, plus a CI check that every committed `ApprovalReference` value exists in the repo's approval records: A production-like start with `Pvg:Runtime:OperationalRuntimeAuthorized=true` is refused unless the approval-evidence binding is satisfied; a test proves the refusal.",
+      "AC_sha256_utf8_no_eol": "800fc4bd08273f17922abe61da00ed36cad97828d501e20202dca65661faf82c"
+    },
+    "WP-0230-DL4D": {
+      "record": "docs/records/audits/2026-11/pvg-dl4d-acceptance-04/RECORD.md@3ed5cb00a5cbdbb595f8a349cc67e3f9b3048053",
+      "record_sha256": "86b5b521fc01d8a7aac81417309e57d6ba09a37fe62f3f4ab3068ac067afdb30",
+      "old_pack_at": "2a1185fd5f64e8131e025911b194a3c85f85e18c",
+      "old_pack_sha256": "1ba986621d2e7b406ae66891e9838067a1aa08eba674cd3c25e0f8edc9e3e9f5",
+      "old_verified_commit": "2a1185fd5f64e8131e025911b194a3c85f85e18c",
+      "required": "E4",
+      "old_evidence": "docs/records/audits/2026-11/pvg-dl4d-live-02/run-01/run-record-v1.json@dc74fe66cca0673d9b3bd6aaaf165a2de9adfdd0",
+      "old_acceptance_list": "docs/records/audits/2026-11/pvg-dl4d-acceptance-04/LIST.md@c3c9dd22aa7ff690442d45c82168abce2b36fb08",
+      "old_evidence_runs": [
+        "DL4D-01"
+      ],
+      "AC": 34,
+      "AC_full_markdown_line": "- [ ] AC-34 (zorunlu) — DL-4 (WP-0230-DL4D); after WP-0230-DL4B (AC-5: service JWT validation and tenant context): Options read (SECENEK-01 S-1): `GET /api/v1/pv-case-intake-triage/options` is a read-only endpoint that returns 200 with exactly three members - `reportTypes` (the codes of `PvgIntakeOptionSets.ReportTypes`), `productRoles` (the codes of `PvgIntakeOptionSets.ProductRoles`), and `unknownCountry` (`PvgIntakeOptionSets.UnknownCountry`) -, each list in `StringComparer.Ordinal` order; its only source is `PvgIntakeOptionSets` (`Domain/RegPvBase/PvgIntakeOptionSets.cs`, not changed by this item); it requires the validated JWT (no bearer or an invalid bearer -> 401) and passes the same tenant context check as the list endpoint (`PvgCaseIntakeRequestContext.From`: the Gateway `X-Tenant-Id` must equal the token's `tenant_id`; a missing or differing tenant is refused with the list endpoint's status and reason code); it reads no store, calls no port and no permission gate, and returns no tenant id, draft id, or record field; it is reached through the existing Gateway item route, `ocelot.json` does not change, and AC-16 stays as written (\"Gateway / API Routing Decision\"); `options` is a reserved id segment, so PUT, `/triage`, and `/route` on it return 404. Tests: `Options_returns_exactly_the_option_set_codes_in_ordinal_order` (the body equals `PvgIntakeOptionSets` in ordinal order and the five report type codes, the two product role codes, and \"unknown\" written in the test; sabotage: a value removed from `PvgIntakeOptionSets`, or a value dropped or reordered in the response, turns it red), `Options_endpoint_holds_no_copy_of_the_option_codes` (no `.cs` file under `services/Diten.PvgService/src/Diten.PvgService.Api` holds a code of the sets or \"unknown\" as a string literal; sabotage: a fixed list written into the endpoint's response turns it red), `Options_without_a_valid_token_is_401` (no bearer and an invalid bearer; the body carries no code), `Options_with_a_missing_or_different_tenant_is_refused_without_codes` (header missing, and header differing from the token's `tenant_id`; same status and reason code as the list endpoint; the body carries no code), `Options_answer_is_the_same_for_every_tenant_and_reads_no_store` (two tenants with seeded drafts receive byte-identical bodies with no tenant id, draft id, or narrative; the store and the permission gate receive no call), `Options_segment_is_reserved_and_never_read_as_an_intake_draft_id` (GET `options` never reaches `GetDraftByIdAsync`; PUT, `/triage`, and `/route` on `options` return 404). Suite `pvg-api` 0 failed.",
+      "AC_sha256_utf8_no_eol": "c73db610b0666d25e221531520086cdf11958f677c3c1c972cb96d1a84965c19"
+    }
+  },
+  "historical_runs": {
+    "DL3-01": {
+      "record": "docs/records/audits/2026-11/pvg-dl3-live-02/run-01/run-record-v1.json@0866bd02f88881f34497c075d6b72979ba684a92",
+      "sha256": "14e5669d32eb0b53a85e2409718a1c1e88a475d49ea1924cef2a8b8896ca609b",
+      "source_commit": "21a0a7630d5c2f5278a32f8d7211c705074c4b0d",
+      "source_tree": "2729da49c452f077cca70b638c1f79f108e0c611",
+      "recorded_argv": [
+        "bash",
+        "execution/domains/pharmacovigilance/work-packs/scripts/dl3_host_smoke.sh"
+      ],
+      "cwd": ".",
+      "out": "docs/records/audits/2026-11/pvg-dl3-live-02/run-01",
+      "exit": 0,
+      "stdout_stderr": [
+        {
+          "bytes": 0,
+          "path": "docs/records/audits/2026-11/pvg-dl3-live-02/run-01/stderr.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "at": "0866bd02f88881f34497c075d6b72979ba684a92"
+        },
+        {
+          "bytes": 11419,
+          "path": "docs/records/audits/2026-11/pvg-dl3-live-02/run-01/stdout.txt",
+          "sha256": "37a0062a2e5277b0d97c22824693c7754715034226684be4e52d0c85aff5b9d9",
+          "at": "0866bd02f88881f34497c075d6b72979ba684a92"
+        }
+      ],
+      "source_comparison": {
+        "scripts/run_record.py": {
+          "old_blob": "0b352b3f912e3310b6ecc607caeee258a4c2c79f",
+          "M_blob": "0b352b3f912e3310b6ecc607caeee258a4c2c79f",
+          "old_sha256": "37bd43bae3296df1a569f73aa29d1bc15732ab703177321989aa171354ef09cf",
+          "M_sha256": "37bd43bae3296df1a569f73aa29d1bc15732ab703177321989aa171354ef09cf",
+          "same_bytes": true
+        },
+        "services/Diten.PvgService/src/Diten.PvgService.Api/Program.cs": {
+          "old_blob": "34c354a35565a3e20fad977e1892a8d4e77a9fe9",
+          "M_blob": "34c354a35565a3e20fad977e1892a8d4e77a9fe9",
+          "old_sha256": "f09920706646dd51f87c15d26decbdab4b663463a42a68a98dcbb0796aaaf9a1",
+          "M_sha256": "f09920706646dd51f87c15d26decbdab4b663463a42a68a98dcbb0796aaaf9a1",
+          "same_bytes": true
+        },
+        "services/Diten.PvgService/src/Diten.PvgService.Api/PvgServiceApiHost.cs": {
+          "old_blob": "82880cf7793eecc93d769297143269ea042c0dd3",
+          "M_blob": "311177b4ca4522be0480650b09dee117e210e622",
+          "old_sha256": "802d769ff771cd682ae3821455974942d76125ce27efa04aa34ca70be549556f",
+          "M_sha256": "ca040ac3cc017195337ffee24c73ea45befc64ad80c0f00a16efcebdcc8ed62a",
+          "same_bytes": false
+        },
+        "services/Diten.PvgService/src/Diten.PvgService.Api/Diten.PvgService.Api.csproj": {
+          "old_blob": "74cefb51e90c9042db1b540dc68cf55948b585df",
+          "M_blob": "84a034132062570363a934d1e93402714af67459",
+          "old_sha256": "d5a22aa63e09fa63fcfaafae5a7235c53e74462794dc1361a9a54f27992cb7d1",
+          "M_sha256": "afc878f0a4d3c4594c774a49871ce69f6442de8eb20f3bdcaaa2a4629fbc8f19",
+          "same_bytes": false
+        },
+        "execution/domains/pharmacovigilance/work-packs/scripts/dl3_host_smoke.sh": {
+          "old_blob": "778aeeba5da6ebe6576c0bee47fb690b44ce0906",
+          "M_blob": "778aeeba5da6ebe6576c0bee47fb690b44ce0906",
+          "old_sha256": "63e47f8182909087144bc14027e796e99b9d2361e0f8143d1cba756208c38a8d",
+          "M_sha256": "63e47f8182909087144bc14027e796e99b9d2361e0f8143d1cba756208c38a8d",
+          "same_bytes": true
+        },
+        "services/Diten.PvgService/tests/Diten.PvgService.Api.Tests/Diten.PvgService.Api.Tests.csproj": {
+          "old_blob": "2780adc629bf3b8ab11916b9ffd88dd384451942",
+          "M_blob": "01029719fa0d0c503fec725fbbc905077737b26e",
+          "old_sha256": "e74a70943787a44f422b185e6e83be00ce06d34b862014fcae8ca649b30eb59a",
+          "M_sha256": "09842861bc5bd092e5fdae93c5848e2e23561e990076f73bc4ae50cfdc4e6a8b",
+          "same_bytes": false
+        },
+        "services/Diten.PvgService/tests/Diten.PvgService.Api.Tests/PvgServiceApiHostTests.cs": {
+          "old_blob": "70aec328e014756a1cdfbf2b68b9f7b59445dd97",
+          "M_blob": "c87488cee787fead28332a3db946fde0a8014f23",
+          "old_sha256": "b1589f2e4f9271617d9c7d6f0144fd91bb984c266399159db8b16399403fa47b",
+          "M_sha256": "816eb80ade69d4823570cdb0574fa082ba906ee5bb8b868e6b559677dd856e83",
+          "same_bytes": false
+        },
+        "services/Diten.PvgService/tests/Diten.PvgService.Api.Tests/PvgServiceHostEnvironmentTests.cs": {
+          "old_blob": "15d5546c09a12191d794fedffbddf6016b61ef81",
+          "M_blob": "15d5546c09a12191d794fedffbddf6016b61ef81",
+          "old_sha256": "84e8400d73ab2523086ae99b79716ec6734b531ed0078e9036f1bc1d55050713",
+          "M_sha256": "84e8400d73ab2523086ae99b79716ec6734b531ed0078e9036f1bc1d55050713",
+          "same_bytes": true
+        },
+        "services/Diten.PvgService/tests/Diten.PvgService.Api.Tests/PvgServiceRuntimeApprovalTests.cs": {
+          "old_blob": "f86034889770a3055e7d79d606d15e50c8ef7a71",
+          "M_blob": "f86034889770a3055e7d79d606d15e50c8ef7a71",
+          "old_sha256": "2e631d191bb4ee448c4fa3b3cab05424ec367083a50ba0077c9ac8d06c25e226",
+          "M_sha256": "2e631d191bb4ee448c4fa3b3cab05424ec367083a50ba0077c9ac8d06c25e226",
+          "same_bytes": true
+        }
+      }
+    },
+    "DL3-02": {
+      "record": "docs/records/audits/2026-11/pvg-dl3-live-02/run-02/run-record-v1.json@2398a90760bebbaeec8ae61fc19015c2eb9f0612",
+      "sha256": "313e4c22202cec7c452346477f048ca102ff647391b92f1c968be0853c059624",
+      "source_commit": "0866bd02f88881f34497c075d6b72979ba684a92",
+      "source_tree": "c04886b851c5a66d2e9b16e2b8928a79bdb73cd1",
+      "recorded_argv": [
+        "dotnet",
+        "test",
+        "services/Diten.PvgService/tests/Diten.PvgService.Api.Tests/Diten.PvgService.Api.Tests.csproj",
+        "--logger",
+        "console;verbosity=normal",
+        "--filter",
+        "FullyQualifiedName~PvgServiceApiHostTests|FullyQualifiedName~PvgServiceRuntimeApprovalTests|FullyQualifiedName~PvgServiceHostEnvironmentTests"
+      ],
+      "cwd": ".",
+      "out": "docs/records/audits/2026-11/pvg-dl3-live-02/run-02",
+      "exit": 0,
+      "stdout_stderr": [
+        {
+          "bytes": 0,
+          "path": "docs/records/audits/2026-11/pvg-dl3-live-02/run-02/stderr.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "at": "2398a90760bebbaeec8ae61fc19015c2eb9f0612"
+        },
+        {
+          "bytes": 50833,
+          "path": "docs/records/audits/2026-11/pvg-dl3-live-02/run-02/stdout.txt",
+          "sha256": "7cb10b24620714a38da47607c97e602f5785101cf9379b2d762a5957fed8e72d",
+          "at": "2398a90760bebbaeec8ae61fc19015c2eb9f0612"
+        }
+      ],
+      "source_comparison": {
+        "scripts/run_record.py": {
+          "old_blob": "0b352b3f912e3310b6ecc607caeee258a4c2c79f",
+          "M_blob": "0b352b3f912e3310b6ecc607caeee258a4c2c79f",
+          "old_sha256": "37bd43bae3296df1a569f73aa29d1bc15732ab703177321989aa171354ef09cf",
+          "M_sha256": "37bd43bae3296df1a569f73aa29d1bc15732ab703177321989aa171354ef09cf",
+          "same_bytes": true
+        },
+        "services/Diten.PvgService/src/Diten.PvgService.Api/Program.cs": {
+          "old_blob": "34c354a35565a3e20fad977e1892a8d4e77a9fe9",
+          "M_blob": "34c354a35565a3e20fad977e1892a8d4e77a9fe9",
+          "old_sha256": "f09920706646dd51f87c15d26decbdab4b663463a42a68a98dcbb0796aaaf9a1",
+          "M_sha256": "f09920706646dd51f87c15d26decbdab4b663463a42a68a98dcbb0796aaaf9a1",
+          "same_bytes": true
+        },
+        "services/Diten.PvgService/src/Diten.PvgService.Api/PvgServiceApiHost.cs": {
+          "old_blob": "82880cf7793eecc93d769297143269ea042c0dd3",
+          "M_blob": "311177b4ca4522be0480650b09dee117e210e622",
+          "old_sha256": "802d769ff771cd682ae3821455974942d76125ce27efa04aa34ca70be549556f",
+          "M_sha256": "ca040ac3cc017195337ffee24c73ea45befc64ad80c0f00a16efcebdcc8ed62a",
+          "same_bytes": false
+        },
+        "services/Diten.PvgService/src/Diten.PvgService.Api/Diten.PvgService.Api.csproj": {
+          "old_blob": "74cefb51e90c9042db1b540dc68cf55948b585df",
+          "M_blob": "84a034132062570363a934d1e93402714af67459",
+          "old_sha256": "d5a22aa63e09fa63fcfaafae5a7235c53e74462794dc1361a9a54f27992cb7d1",
+          "M_sha256": "afc878f0a4d3c4594c774a49871ce69f6442de8eb20f3bdcaaa2a4629fbc8f19",
+          "same_bytes": false
+        },
+        "services/Diten.PvgService/tests/Diten.PvgService.Api.Tests/Diten.PvgService.Api.Tests.csproj": {
+          "old_blob": "2780adc629bf3b8ab11916b9ffd88dd384451942",
+          "M_blob": "01029719fa0d0c503fec725fbbc905077737b26e",
+          "old_sha256": "e74a70943787a44f422b185e6e83be00ce06d34b862014fcae8ca649b30eb59a",
+          "M_sha256": "09842861bc5bd092e5fdae93c5848e2e23561e990076f73bc4ae50cfdc4e6a8b",
+          "same_bytes": false
+        },
+        "services/Diten.PvgService/tests/Diten.PvgService.Api.Tests/PvgServiceApiHostTests.cs": {
+          "old_blob": "70aec328e014756a1cdfbf2b68b9f7b59445dd97",
+          "M_blob": "c87488cee787fead28332a3db946fde0a8014f23",
+          "old_sha256": "b1589f2e4f9271617d9c7d6f0144fd91bb984c266399159db8b16399403fa47b",
+          "M_sha256": "816eb80ade69d4823570cdb0574fa082ba906ee5bb8b868e6b559677dd856e83",
+          "same_bytes": false
+        },
+        "services/Diten.PvgService/tests/Diten.PvgService.Api.Tests/PvgServiceHostEnvironmentTests.cs": {
+          "old_blob": "15d5546c09a12191d794fedffbddf6016b61ef81",
+          "M_blob": "15d5546c09a12191d794fedffbddf6016b61ef81",
+          "old_sha256": "84e8400d73ab2523086ae99b79716ec6734b531ed0078e9036f1bc1d55050713",
+          "M_sha256": "84e8400d73ab2523086ae99b79716ec6734b531ed0078e9036f1bc1d55050713",
+          "same_bytes": true
+        },
+        "services/Diten.PvgService/tests/Diten.PvgService.Api.Tests/PvgServiceRuntimeApprovalTests.cs": {
+          "old_blob": "f86034889770a3055e7d79d606d15e50c8ef7a71",
+          "M_blob": "f86034889770a3055e7d79d606d15e50c8ef7a71",
+          "old_sha256": "2e631d191bb4ee448c4fa3b3cab05424ec367083a50ba0077c9ac8d06c25e226",
+          "M_sha256": "2e631d191bb4ee448c4fa3b3cab05424ec367083a50ba0077c9ac8d06c25e226",
+          "same_bytes": true
+        }
+      }
+    },
+    "DL3-03": {
+      "record": "docs/records/audits/2026-11/pvg-dl3-live-02/run-03/run-record-v1.json@ad45323b9d30c2d754d26ed829c58ae30825b492",
+      "sha256": "434a32dcb24e26f67a91f53c82a02abeb7f4f3b8b3cf0a3f89440fdc6f52c8ac",
+      "source_commit": "64f7a10fe3e4da41262931cb781afb6f5f71c562",
+      "source_tree": "43679f1aeaaefe05b21e63c91e30a9afae9a344c",
+      "recorded_argv": [
+        "bash",
+        "-c",
+        "bash execution/domains/pharmacovigilance/work-packs/scripts/dl3_host_smoke.sh && dotnet test services/Diten.PvgService/tests/Diten.PvgService.Api.Tests/Diten.PvgService.Api.Tests.csproj --logger 'console;verbosity=normal' --filter 'FullyQualifiedName~Repository_configuration_files_never_enable_operational_runtime'"
+      ],
+      "cwd": ".",
+      "out": "docs/records/audits/2026-11/pvg-dl3-live-02/run-03",
+      "exit": 0,
+      "stdout_stderr": [
+        {
+          "bytes": 0,
+          "path": "docs/records/audits/2026-11/pvg-dl3-live-02/run-03/stderr.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "at": "ad45323b9d30c2d754d26ed829c58ae30825b492"
+        },
+        {
+          "bytes": 14653,
+          "path": "docs/records/audits/2026-11/pvg-dl3-live-02/run-03/stdout.txt",
+          "sha256": "a45e3c389f46af48d67957b2b9ddb7f386b87f4753ff6ec9e376b4aaf92bc829",
+          "at": "ad45323b9d30c2d754d26ed829c58ae30825b492"
+        }
+      ],
+      "source_comparison": {
+        "scripts/run_record.py": {
+          "old_blob": "0b352b3f912e3310b6ecc607caeee258a4c2c79f",
+          "M_blob": "0b352b3f912e3310b6ecc607caeee258a4c2c79f",
+          "old_sha256": "37bd43bae3296df1a569f73aa29d1bc15732ab703177321989aa171354ef09cf",
+          "M_sha256": "37bd43bae3296df1a569f73aa29d1bc15732ab703177321989aa171354ef09cf",
+          "same_bytes": true
+        },
+        "services/Diten.PvgService/src/Diten.PvgService.Api/Program.cs": {
+          "old_blob": "34c354a35565a3e20fad977e1892a8d4e77a9fe9",
+          "M_blob": "34c354a35565a3e20fad977e1892a8d4e77a9fe9",
+          "old_sha256": "f09920706646dd51f87c15d26decbdab4b663463a42a68a98dcbb0796aaaf9a1",
+          "M_sha256": "f09920706646dd51f87c15d26decbdab4b663463a42a68a98dcbb0796aaaf9a1",
+          "same_bytes": true
+        },
+        "services/Diten.PvgService/src/Diten.PvgService.Api/PvgServiceApiHost.cs": {
+          "old_blob": "82880cf7793eecc93d769297143269ea042c0dd3",
+          "M_blob": "311177b4ca4522be0480650b09dee117e210e622",
+          "old_sha256": "802d769ff771cd682ae3821455974942d76125ce27efa04aa34ca70be549556f",
+          "M_sha256": "ca040ac3cc017195337ffee24c73ea45befc64ad80c0f00a16efcebdcc8ed62a",
+          "same_bytes": false
+        },
+        "services/Diten.PvgService/src/Diten.PvgService.Api/Diten.PvgService.Api.csproj": {
+          "old_blob": "74cefb51e90c9042db1b540dc68cf55948b585df",
+          "M_blob": "84a034132062570363a934d1e93402714af67459",
+          "old_sha256": "d5a22aa63e09fa63fcfaafae5a7235c53e74462794dc1361a9a54f27992cb7d1",
+          "M_sha256": "afc878f0a4d3c4594c774a49871ce69f6442de8eb20f3bdcaaa2a4629fbc8f19",
+          "same_bytes": false
+        },
+        "execution/domains/pharmacovigilance/work-packs/scripts/dl3_host_smoke.sh": {
+          "old_blob": "778aeeba5da6ebe6576c0bee47fb690b44ce0906",
+          "M_blob": "778aeeba5da6ebe6576c0bee47fb690b44ce0906",
+          "old_sha256": "63e47f8182909087144bc14027e796e99b9d2361e0f8143d1cba756208c38a8d",
+          "M_sha256": "63e47f8182909087144bc14027e796e99b9d2361e0f8143d1cba756208c38a8d",
+          "same_bytes": true
+        },
+        "services/Diten.PvgService/tests/Diten.PvgService.Api.Tests/Diten.PvgService.Api.Tests.csproj": {
+          "old_blob": "2780adc629bf3b8ab11916b9ffd88dd384451942",
+          "M_blob": "01029719fa0d0c503fec725fbbc905077737b26e",
+          "old_sha256": "e74a70943787a44f422b185e6e83be00ce06d34b862014fcae8ca649b30eb59a",
+          "M_sha256": "09842861bc5bd092e5fdae93c5848e2e23561e990076f73bc4ae50cfdc4e6a8b",
+          "same_bytes": false
+        },
+        "services/Diten.PvgService/tests/Diten.PvgService.Api.Tests/PvgServiceApiHostTests.cs": {
+          "old_blob": "70aec328e014756a1cdfbf2b68b9f7b59445dd97",
+          "M_blob": "c87488cee787fead28332a3db946fde0a8014f23",
+          "old_sha256": "b1589f2e4f9271617d9c7d6f0144fd91bb984c266399159db8b16399403fa47b",
+          "M_sha256": "816eb80ade69d4823570cdb0574fa082ba906ee5bb8b868e6b559677dd856e83",
+          "same_bytes": false
+        },
+        "services/Diten.PvgService/tests/Diten.PvgService.Api.Tests/PvgServiceHostEnvironmentTests.cs": {
+          "old_blob": "15d5546c09a12191d794fedffbddf6016b61ef81",
+          "M_blob": "15d5546c09a12191d794fedffbddf6016b61ef81",
+          "old_sha256": "84e8400d73ab2523086ae99b79716ec6734b531ed0078e9036f1bc1d55050713",
+          "M_sha256": "84e8400d73ab2523086ae99b79716ec6734b531ed0078e9036f1bc1d55050713",
+          "same_bytes": true
+        },
+        "services/Diten.PvgService/tests/Diten.PvgService.Api.Tests/PvgServiceRuntimeApprovalTests.cs": {
+          "old_blob": "f86034889770a3055e7d79d606d15e50c8ef7a71",
+          "M_blob": "f86034889770a3055e7d79d606d15e50c8ef7a71",
+          "old_sha256": "2e631d191bb4ee448c4fa3b3cab05424ec367083a50ba0077c9ac8d06c25e226",
+          "M_sha256": "2e631d191bb4ee448c4fa3b3cab05424ec367083a50ba0077c9ac8d06c25e226",
+          "same_bytes": true
+        }
+      }
+    },
+    "DL4D-01": {
+      "record": "docs/records/audits/2026-11/pvg-dl4d-live-02/run-01/run-record-v1.json@dc74fe66cca0673d9b3bd6aaaf165a2de9adfdd0",
+      "sha256": "35a87c87c05fe997d2c36a92a6f0bd6e1194404a647ffd313055b6db8d722f70",
+      "source_commit": "2a1185fd5f64e8131e025911b194a3c85f85e18c",
+      "source_tree": "a1112ae03076730874a8d76d6d4ba0075ef87b63",
+      "recorded_argv": [
+        "bash",
+        "execution/domains/pharmacovigilance/work-packs/scripts/dl4d_options_smoke.sh"
+      ],
+      "cwd": ".",
+      "out": "docs/records/audits/2026-11/pvg-dl4d-live-02/run-01",
+      "exit": 0,
+      "stdout_stderr": [
+        {
+          "bytes": 0,
+          "path": "docs/records/audits/2026-11/pvg-dl4d-live-02/run-01/stderr.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "at": "dc74fe66cca0673d9b3bd6aaaf165a2de9adfdd0"
+        },
+        {
+          "bytes": 7365,
+          "path": "docs/records/audits/2026-11/pvg-dl4d-live-02/run-01/stdout.txt",
+          "sha256": "65d200d71a15460c8022e2b39211f4fb6d6fc06fb10e9c35d0b9163c55bb0c16",
+          "at": "dc74fe66cca0673d9b3bd6aaaf165a2de9adfdd0"
+        }
+      ],
+      "source_comparison": {
+        "scripts/run_record.py": {
+          "old_blob": "0b352b3f912e3310b6ecc607caeee258a4c2c79f",
+          "M_blob": "0b352b3f912e3310b6ecc607caeee258a4c2c79f",
+          "old_sha256": "37bd43bae3296df1a569f73aa29d1bc15732ab703177321989aa171354ef09cf",
+          "M_sha256": "37bd43bae3296df1a569f73aa29d1bc15732ab703177321989aa171354ef09cf",
+          "same_bytes": true
+        },
+        "services/Diten.PvgService/src/Diten.PvgService.Api/Program.cs": {
+          "old_blob": "34c354a35565a3e20fad977e1892a8d4e77a9fe9",
+          "M_blob": "34c354a35565a3e20fad977e1892a8d4e77a9fe9",
+          "old_sha256": "f09920706646dd51f87c15d26decbdab4b663463a42a68a98dcbb0796aaaf9a1",
+          "M_sha256": "f09920706646dd51f87c15d26decbdab4b663463a42a68a98dcbb0796aaaf9a1",
+          "same_bytes": true
+        },
+        "services/Diten.PvgService/src/Diten.PvgService.Api/PvgServiceApiHost.cs": {
+          "old_blob": "82880cf7793eecc93d769297143269ea042c0dd3",
+          "M_blob": "311177b4ca4522be0480650b09dee117e210e622",
+          "old_sha256": "802d769ff771cd682ae3821455974942d76125ce27efa04aa34ca70be549556f",
+          "M_sha256": "ca040ac3cc017195337ffee24c73ea45befc64ad80c0f00a16efcebdcc8ed62a",
+          "same_bytes": false
+        },
+        "services/Diten.PvgService/src/Diten.PvgService.Api/Diten.PvgService.Api.csproj": {
+          "old_blob": "74cefb51e90c9042db1b540dc68cf55948b585df",
+          "M_blob": "84a034132062570363a934d1e93402714af67459",
+          "old_sha256": "d5a22aa63e09fa63fcfaafae5a7235c53e74462794dc1361a9a54f27992cb7d1",
+          "M_sha256": "afc878f0a4d3c4594c774a49871ce69f6442de8eb20f3bdcaaa2a4629fbc8f19",
+          "same_bytes": false
+        },
+        "execution/domains/pharmacovigilance/work-packs/scripts/dl4d_options_smoke.sh": {
+          "old_blob": "25ad7895615f8320a457cbb1b96d5c0591e523cb",
+          "M_blob": "25ad7895615f8320a457cbb1b96d5c0591e523cb",
+          "old_sha256": "27fd307e35957342f5ab58f83a6a16d7cee557fee6658b9385db5cdc5846ccbb",
+          "M_sha256": "27fd307e35957342f5ab58f83a6a16d7cee557fee6658b9385db5cdc5846ccbb",
+          "same_bytes": true
+        },
+        "gateway/Diten.ApiGateway/ocelot.json": {
+          "old_blob": "8e1534aaa88f4d9344dafc8fc5b3f7f041ef5313",
+          "M_blob": "2661f2c4f5757bae9f973780bdd4c421d887bf21",
+          "old_sha256": "f4e9c44946dbfffbe881eb9be35a3856d91f854063bc43ad0908af984c922879",
+          "M_sha256": "0ca0bc5f02d507b5ca928aee955510063243978e5a0cfef30cd4a0446bb0f674",
+          "same_bytes": false
+        },
+        "gateway/Diten.ApiGateway/Program.cs": {
+          "old_blob": "e9d37e2aa7840c43b16dcbc4dd2bc03472c37ef7",
+          "M_blob": "e9d37e2aa7840c43b16dcbc4dd2bc03472c37ef7",
+          "old_sha256": "210fb4fbbca60a2eb9fbec6d909e3220d2780e155938b0da69cedd21ef0d7c40",
+          "M_sha256": "210fb4fbbca60a2eb9fbec6d909e3220d2780e155938b0da69cedd21ef0d7c40",
+          "same_bytes": true
+        },
+        "gateway/Diten.ApiGateway/Diten.ApiGateway.csproj": {
+          "old_blob": "109ba3d8895a5a6fb3160645a26adf402c9648dc",
+          "M_blob": "109ba3d8895a5a6fb3160645a26adf402c9648dc",
+          "old_sha256": "992c9c4861b86175b9b3b052c41556d315d199364542bfcb4a844adbb61f1414",
+          "M_sha256": "992c9c4861b86175b9b3b052c41556d315d199364542bfcb4a844adbb61f1414",
+          "same_bytes": true
+        },
+        "services/Diten.PvgService/src/Diten.PvgService.Api/PvgCaseIntakeTriageEndpoints.cs": {
+          "old_blob": "d143fa2ccca1597a802c7074d8213b0bdb11c8a5",
+          "M_blob": "3a3b26246f7c68ae6caf5836cdbdd33299c17718",
+          "old_sha256": "afc57591c926df15caf1c5424b98d60bc51633ae571d8d2137a8c14cd0be1d9f",
+          "M_sha256": "2d942615a490be52d14885f583466320df1562d3f1ae0cd0a33088989e1cf91e",
+          "same_bytes": false
+        },
+        "services/Diten.PvgService/src/Diten.PvgService.Domain/RegPvBase/PvgIntakeOptionSets.cs": {
+          "old_blob": "527668b1e4eecc2b949b827e5c1d53137b225ede",
+          "M_blob": "527668b1e4eecc2b949b827e5c1d53137b225ede",
+          "old_sha256": "36ff46944d5e98e8eca101cb55e039c426f6b5986973c9687afc3ac79f2bafcb",
+          "M_sha256": "36ff46944d5e98e8eca101cb55e039c426f6b5986973c9687afc3ac79f2bafcb",
+          "same_bytes": true
+        },
+        "services/Diten.PvgService/tests/Diten.PvgService.Api.Tests/PvgCaseIntakeOptionsTests.cs": {
+          "old_blob": "be27dd0d58eff5c6b0c8550be4af86f7e33d15ca",
+          "M_blob": "320271227d17e9863f4d57b2273390df25cd167f",
+          "old_sha256": "ec2970a309750428bba2760a55d2d2c5bdc2153c1513e57fddc6f9b1d9da2201",
+          "M_sha256": "bd292a34a7ed907e307bc87beaea37b0e094b6ba618c90854524573610de1bf6",
+          "same_bytes": false
+        }
+      }
+    },
+    "DL8-01": {
+      "record": "docs/records/audits/2026-11/pvg-dl8-live-02/run-01/run-record-v1.json@2a1185fd5f64e8131e025911b194a3c85f85e18c",
+      "sha256": "de987a75a9b5281a43dd052a42b410106bff99ee6b973a57f4ec6fb88d4bb87b",
+      "source_commit": "2398a90760bebbaeec8ae61fc19015c2eb9f0612",
+      "source_tree": "29161331602025f3367cbb949ff2d5a576e058b4",
+      "recorded_argv": [
+        "bash",
+        "execution/domains/pharmacovigilance/work-packs/scripts/dl8_gateway_smoke.sh"
+      ],
+      "cwd": ".",
+      "out": "docs/records/audits/2026-11/pvg-dl8-live-02/run-01",
+      "exit": 0,
+      "stdout_stderr": [
+        {
+          "bytes": 0,
+          "path": "docs/records/audits/2026-11/pvg-dl8-live-02/run-01/stderr.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "at": "2a1185fd5f64e8131e025911b194a3c85f85e18c"
+        },
+        {
+          "bytes": 3693,
+          "path": "docs/records/audits/2026-11/pvg-dl8-live-02/run-01/stdout.txt",
+          "sha256": "236b6b7f70eddaaac7fae5c677557ffcb1df31433c3278b0f047f71f94003fb4",
+          "at": "2a1185fd5f64e8131e025911b194a3c85f85e18c"
+        }
+      ],
+      "source_comparison": {
+        "scripts/run_record.py": {
+          "old_blob": "0b352b3f912e3310b6ecc607caeee258a4c2c79f",
+          "M_blob": "0b352b3f912e3310b6ecc607caeee258a4c2c79f",
+          "old_sha256": "37bd43bae3296df1a569f73aa29d1bc15732ab703177321989aa171354ef09cf",
+          "M_sha256": "37bd43bae3296df1a569f73aa29d1bc15732ab703177321989aa171354ef09cf",
+          "same_bytes": true
+        },
+        "services/Diten.PvgService/src/Diten.PvgService.Api/Program.cs": {
+          "old_blob": "34c354a35565a3e20fad977e1892a8d4e77a9fe9",
+          "M_blob": "34c354a35565a3e20fad977e1892a8d4e77a9fe9",
+          "old_sha256": "f09920706646dd51f87c15d26decbdab4b663463a42a68a98dcbb0796aaaf9a1",
+          "M_sha256": "f09920706646dd51f87c15d26decbdab4b663463a42a68a98dcbb0796aaaf9a1",
+          "same_bytes": true
+        },
+        "services/Diten.PvgService/src/Diten.PvgService.Api/PvgServiceApiHost.cs": {
+          "old_blob": "82880cf7793eecc93d769297143269ea042c0dd3",
+          "M_blob": "311177b4ca4522be0480650b09dee117e210e622",
+          "old_sha256": "802d769ff771cd682ae3821455974942d76125ce27efa04aa34ca70be549556f",
+          "M_sha256": "ca040ac3cc017195337ffee24c73ea45befc64ad80c0f00a16efcebdcc8ed62a",
+          "same_bytes": false
+        },
+        "services/Diten.PvgService/src/Diten.PvgService.Api/Diten.PvgService.Api.csproj": {
+          "old_blob": "74cefb51e90c9042db1b540dc68cf55948b585df",
+          "M_blob": "84a034132062570363a934d1e93402714af67459",
+          "old_sha256": "d5a22aa63e09fa63fcfaafae5a7235c53e74462794dc1361a9a54f27992cb7d1",
+          "M_sha256": "afc878f0a4d3c4594c774a49871ce69f6442de8eb20f3bdcaaa2a4629fbc8f19",
+          "same_bytes": false
+        },
+        "execution/domains/pharmacovigilance/work-packs/scripts/dl8_gateway_smoke.sh": {
+          "old_blob": "367bf49a1dc3638a942e2a32ff930a9df2f0ab7e",
+          "M_blob": "367bf49a1dc3638a942e2a32ff930a9df2f0ab7e",
+          "old_sha256": "1ec92a1bcdd389ecdb6310d68a0c11ea47f187b9a59205f9cd6ad519d1cba198",
+          "M_sha256": "1ec92a1bcdd389ecdb6310d68a0c11ea47f187b9a59205f9cd6ad519d1cba198",
+          "same_bytes": true
+        },
+        "gateway/Diten.ApiGateway/ocelot.json": {
+          "old_blob": "8e1534aaa88f4d9344dafc8fc5b3f7f041ef5313",
+          "M_blob": "2661f2c4f5757bae9f973780bdd4c421d887bf21",
+          "old_sha256": "f4e9c44946dbfffbe881eb9be35a3856d91f854063bc43ad0908af984c922879",
+          "M_sha256": "0ca0bc5f02d507b5ca928aee955510063243978e5a0cfef30cd4a0446bb0f674",
+          "same_bytes": false
+        },
+        "gateway/Diten.ApiGateway/Program.cs": {
+          "old_blob": "e9d37e2aa7840c43b16dcbc4dd2bc03472c37ef7",
+          "M_blob": "e9d37e2aa7840c43b16dcbc4dd2bc03472c37ef7",
+          "old_sha256": "210fb4fbbca60a2eb9fbec6d909e3220d2780e155938b0da69cedd21ef0d7c40",
+          "M_sha256": "210fb4fbbca60a2eb9fbec6d909e3220d2780e155938b0da69cedd21ef0d7c40",
+          "same_bytes": true
+        },
+        "gateway/Diten.ApiGateway/Diten.ApiGateway.csproj": {
+          "old_blob": "109ba3d8895a5a6fb3160645a26adf402c9648dc",
+          "M_blob": "109ba3d8895a5a6fb3160645a26adf402c9648dc",
+          "old_sha256": "992c9c4861b86175b9b3b052c41556d315d199364542bfcb4a844adbb61f1414",
+          "M_sha256": "992c9c4861b86175b9b3b052c41556d315d199364542bfcb4a844adbb61f1414",
+          "same_bytes": true
+        },
+        "services/Diten.PvgService/src/Diten.PvgService.Api/PvgCaseIntakeTriageEndpoints.cs": {
+          "old_blob": "d143fa2ccca1597a802c7074d8213b0bdb11c8a5",
+          "M_blob": "3a3b26246f7c68ae6caf5836cdbdd33299c17718",
+          "old_sha256": "afc57591c926df15caf1c5424b98d60bc51633ae571d8d2137a8c14cd0be1d9f",
+          "M_sha256": "2d942615a490be52d14885f583466320df1562d3f1ae0cd0a33088989e1cf91e",
+          "same_bytes": false
+        }
+      }
+    }
+  },
+  "policy": {
+    "execution/domains/pharmacovigilance/module-packs/MOD-0230-case-intake-triage.md": {
+      "sha256": "d20813b2a4290bc299d29c4c72fbb7c64c095908294213b820533e6fafeafd0b",
+      "blob": "08208c2977d18e0845da810dc6920c22098b49b7",
+      "line_numbers": [
+        37,
+        38,
+        39,
+        156,
+        419,
+        420,
+        457,
+        2537,
+        2538,
+        2539,
+        2545,
+        2573,
+        3174,
+        3175,
+        3179
+      ]
+    },
+    "docs/guides/operations/control-tower-operating-card.md": {
+      "sha256": "d57026d1a0ce205eb26cb9356222e63a490e73426e14d4364f29ba667f215194",
+      "blob": "5616fd71405563a3b964d52c6a6bb0de4c981941",
+      "line_numbers": [
+        699,
+        700,
+        701,
+        702,
+        713
+      ]
+    },
+    ".antigravity/rules/status-reporting-and-evidence.md": {
+      "sha256": "fa39202f1aca2ee171dedfc363d6653bf1a1cdb651603b2a15355140e4afacdd",
+      "blob": "463241d81c7776fbe9f788e72c890a104ea53abb",
+      "line_numbers": [
+        138
+      ]
+    },
+    "docs/records/decisions/2026-11/pvg-mod0230-rev22-owner-approval-01.md": {
+      "sha256": "0fa566c24df9a3d0910e1ebd1b4febc68711d92ca22e64dbc754535fe217e0d7",
+      "blob": "f603f56d288ec8efa0000a4b22e5d220a9f0deca",
+      "line_numbers": [
+        6,
+        7,
+        8
+      ]
+    }
+  },
+  "M_existing_ci": {
+    "source_proof": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\CI-IMPACT\\MAIN-CI-IMPACT-PROOF.json",
+    "source_proof_sha256": "060fd314adf86499601254ac3197594be44e688e34a2fa13588b9a2c85d87cd5",
+    "artifact": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\CI-IMPACT\\pvg-api.trx",
+    "sha256": "eb7947809ffda8d77a19305bc59d0f4fbc2e9c2e06bf8e660e51933eea964d6c",
+    "selected_results": [
+      {
+        "testName": "Diten.PvgService.Api.Tests.PvgCaseIntakeOptionsTests.Options_without_a_valid_token_is_401(row: \"no-bearer\")",
+        "testId": "cf35c63f-5515-04ce-8c0c-5e6cf8d1f64a",
+        "outcome": "Passed"
+      },
+      {
+        "testName": "Diten.PvgService.Api.Tests.PvgServiceApiHostTests.Repository_configuration_files_never_enable_operational_runtime_or_production_non_production_adapters",
+        "testId": "70963f10-953e-385d-6330-028fc2a72e9f",
+        "outcome": "Passed"
+      },
+      {
+        "testName": "Diten.PvgService.Api.Tests.PvgCaseIntakeOptionsTests.Options_answer_is_the_same_for_every_tenant_and_reads_no_store",
+        "testId": "71a8ff48-43e5-4595-ba5c-b6343395c23e",
+        "outcome": "Passed"
+      },
+      {
+        "testName": "Diten.PvgService.Api.Tests.PvgCaseIntakeOptionsTests.Options_without_a_valid_token_is_401(row: \"other-key\")",
+        "testId": "7272f958-054e-7fe0-65c0-8cbc982ba596",
+        "outcome": "Passed"
+      },
+      {
+        "testName": "Diten.PvgService.Api.Tests.PvgCaseIntakeOptionsTests.Options_with_a_missing_or_different_tenant_is_refused_without_codes(row: \"header-differs\")",
+        "testId": "36488f0a-c051-f32d-d4ef-9f5d51591a7c",
+        "outcome": "Passed"
+      },
+      {
+        "testName": "Diten.PvgService.Api.Tests.PvgCaseIntakeOptionsTests.Options_segment_is_reserved_and_never_read_as_an_intake_draft_id(row: \"POST-triage\")",
+        "testId": "763ad3a1-e1e9-26c2-6353-b74aac60dae5",
+        "outcome": "Passed"
+      },
+      {
+        "testName": "Diten.PvgService.Api.Tests.PvgCaseIntakeOptionsTests.Options_returns_exactly_the_option_set_codes_in_ordinal_order",
+        "testId": "6efc7798-e4c7-41fa-ac48-b76beec08a9f",
+        "outcome": "Passed"
+      },
+      {
+        "testName": "Diten.PvgService.Api.Tests.PvgCaseIntakeOptionsTests.Options_endpoint_holds_no_copy_of_the_option_codes",
+        "testId": "21dd59b2-a9b1-a18c-b6d9-cedb0c8ba60c",
+        "outcome": "Passed"
+      },
+      {
+        "testName": "Diten.PvgService.Api.Tests.PvgCaseIntakeOptionsTests.Options_segment_is_reserved_and_never_read_as_an_intake_draft_id(row: \"GET\")",
+        "testId": "16517c84-00cd-d6e2-b841-2cb26397f439",
+        "outcome": "Passed"
+      },
+      {
+        "testName": "Diten.PvgService.Api.Tests.PvgCaseIntakeOptionsTests.Options_segment_is_reserved_and_never_read_as_an_intake_draft_id(row: \"POST-route\")",
+        "testId": "4e249f19-532a-a59a-86c5-623639d4125d",
+        "outcome": "Passed"
+      },
+      {
+        "testName": "Diten.PvgService.Api.Tests.PvgCaseIntakeOptionsTests.Options_segment_is_reserved_and_never_read_as_an_intake_draft_id(row: \"PUT\")",
+        "testId": "ab06562a-f89b-de92-3ce9-040d9b5fc2e8",
+        "outcome": "Passed"
+      },
+      {
+        "testName": "Diten.PvgService.Api.Tests.PvgCaseIntakeOptionsTests.Options_with_a_missing_or_different_tenant_is_refused_without_codes(row: \"header-missing\")",
+        "testId": "6fcb0d61-fe6d-5451-1f8d-d81500069711",
+        "outcome": "Passed"
+      }
+    ],
+    "total_tests": 456
+  },
+  "scope_note": "Narrow paths, no whole-source equality claim. Read only; no public network, application, ports or tests used.",
+  "gateway_pvg_scope": {
+    "path": "gateway/Diten.ApiGateway/ocelot.json",
+    "count": 4,
+    "same_selected_objects_with_order": {
+      "2398a90760bebbaeec8ae61fc19015c2eb9f0612": true,
+      "2a1185fd5f64e8131e025911b194a3c85f85e18c": true
+    },
+    "M_selected_objects_canonical_json_sha256": "fe35d340c45d13f48c5335ae70f8a9b728e515658cecbc2beab8935f889407fd"
+  },
+  "v2_inputs": {
+    "PLAN.md": {
+      "file": "PLAN.md",
+      "sha256": "466857de2777b52503c9b7885ebac5e5f5fa1eca214ffa9506190e2d69bff821",
+      "bytes": 11292
+    },
+    "SOURCES.json": {
+      "file": "SOURCES.json",
+      "sha256": "a3c81d2dea177676e14557ec507434ac61dee3bc278925f17df16bb3729fe564",
+      "bytes": 42791
+    },
+    "MANIFEST.json": {
+      "file": "MANIFEST.json",
+      "sha256": "872f56b588d5316e445c8f945ba6853085681d2a4008e4821e9568461c84c151",
+      "bytes": 400
+    },
+    "ENVIRONMENT-PREFLIGHT.json": {
+      "file": "ENVIRONMENT-PREFLIGHT.json",
+      "sha256": "6ba72884e80059047d673fc0243558f6b46909b7be3ecbe26118046763286eca",
+      "bytes": 305,
+      "measured": {
+        "utc": "2026-11-25T08:44:46.973491+00:00",
+        "command": [
+          "wsl.exe",
+          "--list",
+          "--quiet"
+        ],
+        "exit": 0,
+        "stdout": "docker-desktop",
+        "stderr": "",
+        "installed_or_changed": false,
+        "docker_cli": null,
+        "dotnet_cli": "C:\\Program Files\\dotnet\\dotnet.EXE",
+        "native_lsof": null
+      }
+    },
+    "DOCKER-PREFLIGHT.json": {
+      "file": "DOCKER-PREFLIGHT.json",
+      "sha256": "5e9dc4e6a31f268b8f15f96f9c9deeff1b80875f8c8411378ace2cabb2a8813c",
+      "bytes": 147,
+      "measured": {
+        "utc": "2026-11-25T08:45:33.644333+00:00",
+        "docker_executable": null,
+        "read_only": true,
+        "container_or_image_started_or_pulled": false
+      }
+    },
+    "NATIVE-SDK-PREFLIGHT.json": {
+      "file": "NATIVE-SDK-PREFLIGHT.json",
+      "sha256": "0acd031a4ca14e0aed96114e139df892830be874c3beab32338dbc3d1648da33",
+      "bytes": 192,
+      "measured": {
+        "utc": "2026-11-25T08:50:07.916257+00:00",
+        "dotnet": "C:\\Program Files\\dotnet\\dotnet.EXE",
+        "exit": 0,
+        "installed_sdks": [],
+        "readonly": true,
+        "no_app_or_test_started": true
+      }
+    },
+    "WSL-LIST.stdout": {
+      "file": "WSL-LIST.stdout",
+      "sha256": "3dd2352afc4226bd8928f812c7113765fd00397dc243aa66e1f5a5d78e58eaf7",
+      "bytes": 32
+    },
+    "WSL-LIST.stderr": {
+      "file": "WSL-LIST.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "NATIVE-SDK.stdout": {
+      "file": "NATIVE-SDK.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "NATIVE-SDK.stderr": {
+      "file": "NATIVE-SDK.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "PRIVATE-SDK-PREFLIGHT.json": {
+      "file": "PRIVATE-SDK-PREFLIGHT.json",
+      "sha256": "505a45c77fc776039dad630ad11c74418a41ad7ddc998a9959376916b828d576",
+      "bytes": 390,
+      "measured": {
+        "utc": "2026-11-25T08:52:31.412266+00:00",
+        "exe": "C:\\Users\\epenc\\AppData\\Local\\Temp\\pvg-ct-tools-20261120\\dotnet8\\dotnet.exe",
+        "exe_sha256": "d20cc5cd62faf6a593a19149cb7b6ecd7d3ce7b06c19e6682767eb09e83ff6a2",
+        "exit": 0,
+        "sdks": [
+          "8.0.428 [C:\\Users\\epenc\\AppData\\Local\\Temp\\pvg-ct-tools-20261120\\dotnet8\\sdk]"
+        ],
+        "new_install_or_process_start": false
+      }
+    },
+    "PRIVATE-SDK.stdout": {
+      "file": "PRIVATE-SDK.stdout",
+      "sha256": "5e389eac6d4058bf95fa393901a55289bfac0d9b84d4226ca96b81052ef5d908",
+      "bytes": 79
+    },
+    "PRIVATE-SDK.stderr": {
+      "file": "PRIVATE-SDK.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    }
+  },
+  "native_process_and_port_preflight": {
+    "source": "Root CT directly reported Get-CimInstance current-process read succeeded, 5000 and 5011 listener counts zero; point-in-time observation",
+    "listener_count_5000": 0,
+    "listener_count_5011": 0,
+    "bind_attempt": false,
+    "remeasure_immediately_before_execution": true
+  },
+  "actual_single_historical_evaluate": {
+    "capture": {
+      "file": "EXACT-LEGACY-EVALUATE.json",
+      "sha256": "58c09228cc4409d4d95ff0f4e27b5a3b4d852067ec74169db4c43236e485a8c2",
+      "bytes": 897,
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\GOVERNANCE-FAILURE\\EXACT-LEGACY-EVALUATE.json"
+    },
+    "stdout": {
+      "file": "EXACT-LEGACY-EVALUATE.stdout",
+      "sha256": "dff1494910a498ac783b39f0e773d2a37aaed351817aada474fede24841cc711",
+      "bytes": 379,
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\GOVERNANCE-FAILURE\\EXACT-LEGACY-EVALUATE.stdout"
+    },
+    "result": {
+      "kind": "Direct unchanged production function called with acceptance_record.py exact arguments; no mocks or monkeypatch",
+      "source_main": "22d30cc75b75215c6efc3094cebe0ef9c0c470b6",
+      "record_ref": "3ed5cb00a5cbdbb595f8a349cc67e3f9b3048053",
+      "anchor": "3ed5cb00a5cbdbb595f8a349cc67e3f9b3048053",
+      "production_tool_blob": "5deeaac561622ffcbfc59b825e595979cc5a8c49",
+      "call": {
+        "function": "pack_approval.evaluate",
+        "ref": "3ed5cb00a5cbdbb595f8a349cc67e3f9b3048053",
+        "path": "execution/domains/pharmacovigilance/module-packs/MOD-0230-case-intake-triage.md",
+        "deferred": true,
+        "anchor": "3ed5cb00a5cbdbb595f8a349cc67e3f9b3048053"
+      },
+      "started_utc": "2026-11-25T08:37:11.872909+00:00",
+      "finished_utc": "2026-11-25T08:38:15.234037+00:00",
+      "exit": 1,
+      "output_sha256": "dff1494910a498ac783b39f0e773d2a37aaed351817aada474fede24841cc711",
+      "source_mutation": false
+    }
+  },
+  "v2_git_sources": {
+    "docs/guides/operations/control-tower-operating-card.md": {
+      "commit": "22d30cc75b75215c6efc3094cebe0ef9c0c470b6",
+      "blob": "5616fd71405563a3b964d52c6a6bb0de4c981941",
+      "sha256": "d57026d1a0ce205eb26cb9356222e63a490e73426e14d4364f29ba667f215194",
+      "lines": "§0 Y1–Y4 (550–564), §4 S-86 (699–702), §7 S-99"
+    },
+    ".antigravity/rules/git-safety.md": {
+      "commit": "22d30cc75b75215c6efc3094cebe0ef9c0c470b6",
+      "blob": "52868ae1af8269657cebabdd8dc72cb2486d191d",
+      "sha256": "6618a2ce1169e641f6312a6ac3afde4af9fdea90ff12763cc558e9b2bb04f6c9",
+      "lines": "41,49"
+    },
+    "scripts/ct_queue.py": {
+      "commit": "22d30cc75b75215c6efc3094cebe0ef9c0c470b6",
+      "blob": "4c6bcf5e3bb7bb4554942a0ec6ae6903ac093236",
+      "sha256": "ac0e3d683025a82c1b2ffaf732aa5231637b4df29ffd214bf20c4d7a33ad38c2",
+      "lines": "664–710"
+    },
+    "scripts/prompt_gate.py": {
+      "commit": "22d30cc75b75215c6efc3094cebe0ef9c0c470b6",
+      "blob": "67805ae389d9b4f1391357fa68714439305bf56e",
+      "sha256": "1179bb3692094d8a8b344ac574dc318efd6f4444b047d6c849570db90f28886f",
+      "lines": "1378–1393"
+    },
+    "scripts/run_record.py": {
+      "commit": "22d30cc75b75215c6efc3094cebe0ef9c0c470b6",
+      "blob": "0b352b3f912e3310b6ecc607caeee258a4c2c79f",
+      "sha256": "37bd43bae3296df1a569f73aa29d1bc15732ab703177321989aa171354ef09cf",
+      "lines": "8–27,115–165"
+    },
+    ".antigravity/rules/status-reporting-and-evidence.md": {
+      "commit": "22d30cc75b75215c6efc3094cebe0ef9c0c470b6",
+      "blob": "463241d81c7776fbe9f788e72c890a104ea53abb",
+      "sha256": "fa39202f1aca2ee171dedfc363d6653bf1a1cdb651603b2a15355140e4afacdd",
+      "lines": "138–140"
+    },
+    "scripts/acceptance_record.py": {
+      "commit": "22d30cc75b75215c6efc3094cebe0ef9c0c470b6",
+      "blob": "008790317e59fa6f91a962452db69433cb0c708b",
+      "sha256": "733a5fd5088faa068b427e3d5258f960a2b6f17c3077d19b87a0a60de1e59eb7",
+      "lines": "324–409,849–859"
+    }
+  },
+  "windows_proposal": {
+    "status": "proposed, independent review and normal authorization pending; no script exists from this task",
+    "new_audit_root": "docs/records/audits/2026-11/pvg-s86-rev22-verification-01/",
+    "future_producer": "scripts/measure-native.ps1 under new audit root only",
+    "product_source_commit": "22d30cc75b75215c6efc3094cebe0ef9c0c470b6",
+    "product_source_tree": "4065b3e81dc01e8db8c4be608ad0c9fd5888aeb5",
+    "future_producer_commit": "P (unpinned until separately reviewed actual CT audit-only commit); not attributed to M",
+    "outer_runner": "clean M checkout scripts/run_record.py; absolute invocation of separate P blob-identical producer; exact M process cwd",
+    "process_evidence": [
+      "real pid/creation UTC/parent and launched handle",
+      "real child executable, DLL, raw exit and bounded lifespan",
+      "CIM process verification and Get-NetTCPConnection listening local address/port/OwningProcess, IPv4/IPv6 and pre/post cleanup",
+      "distinguish no rows from access denied; refusal must originate from launched child",
+      "no shim or externally supplied PASS files"
+    ],
+    "shared_ports": {
+      "gateway": 5000,
+      "pvg": 5011,
+      "single_owner": true
+    },
+    "safety_scope": "isolated synthetic read-only observations incl. refusal/nonmutating requests; operational runtime, actual grants/seeds/deployment and live tenant paths not authorized",
+    "dispatch": "no prior ACCEPTED work redelivery or state transition; no product=false or bypass; if suitable verification-only authority/registered path cannot be proved, stop for CT-Setup before script creation or execution",
+    "installed_or_started_by_this_task": false
+  },
+  "v3_policy_at_M": {
+    "docs/guides/operations/control-tower-operating-card.md": {
+      "commit": "22d30cc75b75215c6efc3094cebe0ef9c0c470b6",
+      "blob": "5616fd71405563a3b964d52c6a6bb0de4c981941",
+      "sha256": "d57026d1a0ce205eb26cb9356222e63a490e73426e14d4364f29ba667f215194",
+      "relevant": "209–213, 699–702, 712–713"
+    },
+    "docs/guides/operations/control-tower-sop.md": {
+      "commit": "22d30cc75b75215c6efc3094cebe0ef9c0c470b6",
+      "blob": "2cebb8e4eb32e4da2fd690e2fe8124e1ea48ebbe",
+      "sha256": "ded8fb4d85e921b20e651454ca547712c7cb4f391507a8a1935a9801598a51fe",
+      "relevant": "§23.1, §24, §24.1–2, §29.1 and §29.5"
+    },
+    "scripts/known_failures.py": {
+      "commit": "22d30cc75b75215c6efc3094cebe0ef9c0c470b6",
+      "blob": "633b704e1225b2d8732711205505485b6bcd0dde",
+      "sha256": "55abd9ac2f6e7dc2ccc2ec8890c68b26d25878d33d906e44b6aac1bc8e9a0771",
+      "relevant": "6–26, 625–680"
+    },
+    "scripts/run_record.py": {
+      "commit": "22d30cc75b75215c6efc3094cebe0ef9c0c470b6",
+      "blob": "0b352b3f912e3310b6ecc607caeee258a4c2c79f",
+      "sha256": "37bd43bae3296df1a569f73aa29d1bc15732ab703177321989aa171354ef09cf",
+      "relevant": "8–27; original capture/verify"
+    },
+    "scripts/ct_queue.py": {
+      "commit": "22d30cc75b75215c6efc3094cebe0ef9c0c470b6",
+      "blob": "4c6bcf5e3bb7bb4554942a0ec6ae6903ac093236",
+      "sha256": "ac0e3d683025a82c1b2ffaf732aa5231637b4df29ffd214bf20c4d7a33ad38c2",
+      "relevant": "664–710"
+    },
+    "scripts/prompt_gate.py": {
+      "commit": "22d30cc75b75215c6efc3094cebe0ef9c0c470b6",
+      "blob": "67805ae389d9b4f1391357fa68714439305bf56e",
+      "sha256": "1179bb3692094d8a8b344ac574dc318efd6f4444b047d6c849570db90f28886f",
+      "relevant": "1378–1393"
+    },
+    ".antigravity/rules/status-reporting-and-evidence.md": {
+      "commit": "22d30cc75b75215c6efc3094cebe0ef9c0c470b6",
+      "blob": "463241d81c7776fbe9f788e72c890a104ea53abb",
+      "sha256": "fa39202f1aca2ee171dedfc363d6653bf1a1cdb651603b2a15355140e4afacdd",
+      "relevant": "138–140"
+    },
+    "tests/known-failures.tsv": {
+      "commit": "22d30cc75b75215c6efc3094cebe0ef9c0c470b6",
+      "blob": "dbbcab82854dfa741f2e52f6823b023e0cf95878",
+      "sha256": "5a1a02ea3cdad99c0b22af4b6c8e4d759ff68888a6e27ae422062f1b9b16a70b",
+      "relevant": "read-only input"
+    },
+    "tests/known-failures-items.json": {
+      "commit": "22d30cc75b75215c6efc3094cebe0ef9c0c470b6",
+      "blob": "1d2de48fafe5b8ec53015a8bff2c802d48136560",
+      "sha256": "989a917cd54977d4c245c98006d42dad85585c329763085bbe0de50f81694e0d",
+      "relevant": "read-only input"
+    }
+  },
+  "v3_review": {
+    "prior_conditional_peer_review": {
+      "file": "FINAL-HOLD-AND-PLAN-REVIEW.md",
+      "bytes": 5331,
+      "sha256": "272a69789513b841f4d0f75de06cc81bd9c8a99f94053a4c082420184763ec1a"
+    },
+    "disposition": "Constraints added to proposal only. No new code, negative fixture, command execution of checker, TRX classification, or RED/GREEN result."
+  },
+  "v3_source_references": {
+    "archive": "PLAN-v3.md and SOURCES-v3.json (MANIFEST-v3.json)",
+    "persistent_plan_directory": "docs/roadmap/plans/pvg-mod0230-rev22-acceptance-revalidation-01",
+    "persistent_names": {
+      "PLAN-v3.md": "PLAN.md",
+      "SOURCES-v3.json": "SOURCES.json"
+    },
+    "adoption_by_CT": "After adoption, independently hash both path pairs; prior v1 receipt or v2 file hashes do not establish adoption of v3.",
+    "actual_adoption_by_this_task": false
+  },
+  "v3_phase_zero": {
+    "required_before": "runtime prompt, process startup and E3/E4 measurements",
+    "historical_RED_inputs": [
+      {
+        "kind": "E3",
+        "run_key": "DL8-01",
+        "record": "docs/records/audits/2026-11/pvg-dl8-live-02/run-01/run-record-v1.json@2a1185fd5f64e8131e025911b194a3c85f85e18c",
+        "source": "2398a90760bebbaeec8ae61fc19015c2eb9f0612",
+        "expected_reject": "SOURCE/FRESHNESS mismatch against M/rev22"
+      },
+      {
+        "kind": "E4",
+        "run_key": "DL4D-01",
+        "record": "docs/records/audits/2026-11/pvg-dl4d-live-02/run-01/run-record-v1.json@dc74fe66cca0673d9b3bd6aaaf165a2de9adfdd0",
+        "source": "2a1185fd5f64e8131e025911b194a3c85f85e18c",
+        "expected_reject": "SOURCE/FRESHNESS mismatch against M/rev22"
+      }
+    ],
+    "semantic_RED_cases": [
+      "required observation omitted",
+      "OwningProcess/creation time mismatch",
+      "both matching HTTP 500 instead of both 401",
+      "corrupt options envelope/values/order"
+    ],
+    "evidence": [
+      "locked producer path@P and SHA",
+      "actual process exit and intended assertion",
+      "source and input hashes",
+      "actual captured stdout/stderr and independent assessment"
+    ],
+    "GREEN": "only original, fresh isolated M runtime observations evaluated by the identical producer P; fabricated observation never establishes runtime GREEN",
+    "current_RED_GREEN": "not executed",
+    "author_rule": "S-83 CT self-authorship is explicit; user asks CT to package/manage and delegate implementation. Proposed distinct evidence author, CT ownership and independent measurement are not claimed to automatically satisfy literal self-authorship. Hold for CT-Setup if this verification path lacks authority."
+  },
+  "v3_TRX_rule": {
+    "tool": "scripts/known_failures.py",
+    "default_suite_for_planned_api_tests": "pvg-api",
+    "argv": [
+      "python",
+      "scripts/known_failures.py",
+      "check",
+      "<actual.trx>",
+      "--suite",
+      "pvg-api"
+    ],
+    "every_new_trx_requires_actual_exit_zero": true,
+    "stop_codes": {
+      "1": "new regression or detail",
+      "2": "unreadable/untrusted",
+      "3": "console-only"
+    },
+    "in_addition": "actual discovered required test IDs/theory rows, no skips/failures on required cases, own runner exit and exact filter. Filtered TRX does not prove a complete suite. CI is separate."
+  }
+}

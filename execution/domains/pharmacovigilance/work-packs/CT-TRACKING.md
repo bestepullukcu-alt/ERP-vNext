@@ -1,18 +1,18 @@
 # PVG İş Takibi
 
-Son güncelleme: **2026-11-23 (Asia/Baku)**. CT dalı `chore/ct/pvg-ct-01`; yayımlanmış PR460 kaynağı `82bc773938baa6689f0089b89c765b60f4411932` (H82), yerel son main `58eb6fa901683296a0049a06910dc4b12e970950`. Rev22 yönetim kayıtları yereldir; yeni ürün/test/push iddiası yok. Çelişkide kuyruk ve kesin kaynak bağlı kayıt esas alınır.
+Son güncelleme: **2026-11-25 (Asia/Baku)**. CT dalı `chore/ct/pvg-ct-01`; PR #460 kesin başı `b5639b2569ce44ecb836a3a941e4bb56803ad11e`, main merge `22d30cc75b75215c6efc3094cebe0ef9c0c470b6`. Bu güncelleme yerel CT kayıtlarıdır; yeni ürün, push veya canlı kullanım izni değildir. Çelişkide kuyruk ve kesin kaynağa bağlı kayıt esas alınır.
 
 Artifact/ArtifactData aracı bu ortamda yok; kullanıcının verdiği claude.ai bağlantısı web okuyucusunda erişilemedi, içeriği/rolü doğrulanmadı. Yeni bir site veya farklı tasarım açılmadı. SOP22.2/9 uyarınca aynı iş listesi bu Markdown dosyasında tutulur; uygun Artifact aracı geldiğinde mevcut tek sayfayla eşleştirilir. Onay kutuları durum gösterimidir; değişiklik için PVG Control Tower sohbetine yazılır.
 
 ## Güncel odak
 
-- **Karar:** Rev22 exact27kapsam/XMC/metin/singlewriter insan onaylı; yeniden kapsam onayı beklenmiyor. Finald20813b2/domain0aa1706e iki ayrı resmî incelemede UYGUN/açık0; kesin HIGH check0 geçti. Rev22 shared INTEGRATED; views INTEGRATED. v1.0 normal kapıları tek keşif üretici hash bağı nedeniyle1; düzeltilmiş gerçek discovery02/35karar sonrası v1.1 ayrı HIGH incelemeler UYGUN/kritik0/engelleyici0 ve iki actualNORMAL0. Taze worktree kontrolü temiz; CTGO verildi; views exact3af28aa bağımsızUYGUN sonrası noff300c5347 ile INTEGRATED; shared exact23 PARTIALba132012 koşullu bağımsızE2 sonrası noff3fa685d1 ile INTEGRATED. NativefullJS5577/13FAIL ve finalLinuxfullCI açık.
-- **Test:** H82 gerçek service-tests API456/Reg211,0hata/0skip; aynıiş fullTRX/gerçeksyntheticmergeC ve Htree eşitliğiyle AC45 bağı ölçüldü. Phase1 ilkFAIL korundu; tekaynıkaynakattempt2 tenancy3/mimari231/Web4585,0hata/0skip. Retry kökneden düzeltmesi değildir.
-- **Test:** H82 JS5565/3FAIL (PVG39geçti):4helpcode ve triage/route etiketleri; UIselector FrenchliteralaynılığıFAIL. Rev22 yalnız bunların onaylı27yol düzeltmesidir. Her yeniH sonCI/AC45 bağını yenileyecek.
-- **Arka uç:** BE/L10N/FE/hazırlıklar CT entegre; parentDL12 IN_PROGRESS.6tarihîACCEPTED korunur, yeniACCEPTED yok. CT ürün yazmaz.
-- **Ekran:**23ortakdosya teksharedwriter,4PVGview ayrıwriter; normalkapılardan sonra paralel. CT’ye entegre ürün kod27dosya · belge3resmî paket raporu (ilk koşullu ve iki son UYGUN); ham geçmiş korunur. İki ayrı exactcommitE2 tamamlandı (viewsUYGUN/sharedKOŞULLU); birleşikH636 28PVG+7RoleGET/168metin/14etiket ve48freshC#0skipUYGUN. NativefullJS13FAIL ve newHfinalLinuxCI açık.
-- **Test:** BirleşikINT: `docs/records/audits/2026-11/pvg-rev22-combined-int-01/REVIEW.md`; UI H82önce1/French→H636sonra0 (388TABANkorundu). Strictqueue7810error0warning ve canonicalproducerverify0; current44rowsyalnız2state→INTEGRATED,6ACCEPTEDkorundu.
-- **Karar:** Mevcut PR460 OPEN DRAFT; eski “PRaçılmadı” satırları tarihîdir. YeniSHA push ayrıfinalizin, mainmerge farklıHIGHinsan, operasyon/E4 kapalı. Worktree arşivi main erişilebilirliğinden sonra.
+- **Karar:** PR #460, 25 Kasım 11:25:42 Asia/Baku'da GMG-ERP (K3, HIGH) tarafından merge commit ile main'e alındı. Yazar ElikPenco (K5) ile farklı kişi şartı doğrulandı. Katı main paket onay kapısı 0; insan adımı tamamlandı.
+- **Test:** PR başı b563 üzerinde beş zorunlu kontrol dahil 40 kontrol ve yedi workflow ilk denemede başarılı; bağımsız nihai teknik hazırlık UYGUN. Main'in kendi dört push workflow'u ayrıca geçti: API456/Reg211, aynı API TRX'te üç AC45 hedefi; JS5577, Web4585, mimari231, kiracı3. Adı verilen bu süitlerde hata/atlama yok.
+- **Ekran:** Main'e arada giren Procurement değişiklikleri nedeniyle yedi SharedResource blobu PR başından farklı; yalnız Perm.Entity.MASTER eklendi, PVG metinleri korundu. Rev22'nin diğer20 ürün blobu aynı. Eski birleşik35GET ve negatif kontroller kendi kaynaklarına bağlıdır, main sonrasında yeniden yapılmış sayılmaz.
+- **Arka uç:** Altı alt işin ürünleri main’dedir. Parent için teknik E2 uygunluk görüşü yerel CT kaydındadır; genel kuyruk kapısı altı eski kabulün paket sürüm bağını reddettiğinden parent IN_PROGRESS ve önceki bağlantısı korunur. Yeni ACCEPTED/DONE veya E4/E5 kararı yok.
+- **Karar:** Beş bitmiş işçi çalışma klasörü kaldırıldı: registry/shared/views uygulama arşivi, win-r2/web normal Git kaldırma. Eski Windows worktree'sindeki iki unstaged .cs dosyası değişmeden korunuyor; CT ve diğer domain worktree'leri korunur.
+- **Belge:** Main ve temizlik kaydı `docs/records/audits/2026-11/pvg-pr460-post-merge-01/REPORT.md`; parent E2 kaydı `docs/records/audits/2026-11/pvg-dl12-parent-e2-integration-01/REPORT.md`. Eski H51/H82/d6 başarısızlıkları tarihli ham kayıtlarıyla korunur.
+- **Kural:** Operational runtime kapısı kapalı. E4/E5, G-23/KK-8 ve maskeleme/izin/denetim sahiplik önkoşulları için gerçek işletim kanıtı ve ayrı yetki gerekir; bu kayıt ekranı gerçek hasta verisine açmaz.
 
 ## Teslim dilimleri
 
@@ -29,15 +29,20 @@ Artifact/ArtifactData aracı bu ortamda yok; kullanıcının verdiği claude.ai 
 | DL-9 | Operasyonel çalışma | Ayrı WP satırı yok; paket/backlog üzerinden izlenir |
 | DL-10 | Mongo kalıcılık | 1 INTEGRATED, 1 REWORK |
 | DL-11 | Kapalı katalog kaydı | 1 INTEGRATED |
-| DL-12 | Düzenlemede veriyi koruma | 6 INTEGRATED, 1 IN_PROGRESS |
+| DL-12 | Düzenlemede veriyi koruma | 6 INTEGRATED, 1 IN_PROGRESS (E2 kapanış taslağı genel kapıyı bekliyor) |
 
 Bu özet alt işlerin durumunu sayar; tüm dilimlerin kabul edildiği veya operasyonun açıldığı sonucu çıkarılmaz.
 
 ## Kuyruk özeti
 
-`ACCEPTED`:6, `DISCOVERED`:10, `INSPECTED`:1, `INSPECTION_REQUIRED`:4, `INTEGRATED`:19, `IN_PROGRESS`:1, `REWORK`:2, `SUPERSEDED`:1. Toplam **44** kaynak satırı. Yalnız `ACCEPTED` satırları işaretlidir; bütün modülün bittiği anlamına gelmez.
+**Güncel doğrulama engeli:** Altı eski ACCEPTED satırı silinmedi; güncel paket-onay zinciriyle denetimleri altı hata veriyor. Yeni kabul veya kuyruk PASS iddiası yok.
+
+`ACCEPTED`:6, `DISCOVERED`:10, `INSPECTED`:1, `INSPECTION_REQUIRED`:4, `INTEGRATED`:19, `IN_PROGRESS`:1, `REWORK`:2, `SUPERSEDED`:1. Toplam **44** kaynak satırı. WP onay kutuları yalnız `ACCEPTED` için işaretlidir; Karar/Belge kapanış satırları kendi idari adımını gösterir. Bunlar bütün modülün bittiği anlamına gelmez.
 
 ## Şimdi ve sırada
+
+- [x] **Karar: PR #460 main birleşmesi ve beş işçi temizliği** — `22d30cc7`; kayıt: `docs/records/audits/2026-11/pvg-pr460-post-merge-01/REPORT.md`.
+- [ ] **Belge: DL-12 E2 teknik entegrasyon kapanış taslağı** — teknik görüş UYGUN; S-86 nedeniyle altı tarihsel kabul için yeniden kanıt/ardıl kayıt planı bekleniyor. Parent kuyruk durumu IN_PROGRESS.
 
 - [ ] **Ekran: yedi dil yardım/başlık/izin etiketleri ve Frenchnav** — `WP-0230-DL7-CI-SHARED-01` · `INTEGRATED`; rev22 tam23sharedyol, tekwriter. Kaynak: pvg-rev22-dispatch-02/STATE-JOURNAL.md.
 - [ ] **Ekran: dört PVG sayfasının gerçek PageCode kimliği** — `WP-0230-DL7-CI-VIEWS-01` · `INTEGRATED`; yalnız4atama. Kaynak: aynıgünlük.
@@ -45,7 +50,7 @@ Bu özet alt işlerin durumunu sayar; tüm dilimlerin kabul edildiği veya opera
 Aşağıdaki eski H51/önceki prompt ölçümleri tarihî E2 kayıtlarıdır; bugünün CI/PR durumu üstteki Güncelodak satırlarıdır. Yeni sonuçlar geçmişhamkanıtın üzerine yazılmaz.
 
 - [ ] **Arka uç: Edit sırasında kayıt verisini eksiksiz koruma** — `WP-0230-DL12` · `IN_PROGRESS`
-  - Kapsam/kuyruk kaydı: Üç hazırlık entegre. Önceki normal1 korunur; canonical discovery-02 ve güncel DoR ile READY. Kesin v1.1 normal0; BE/L10N CT’de; FE kesin aday fbcb3353 bağımsız teknik E2 UYGUN sonrası CT merge3881b13b ile INTEGRATED. Parent IN_PROGRESS. H51 genel Web4584/1, mimari230/1,0skip; iki FAIL açık. Paket/kuyruk kapısı0, kesinPRkaynağı CI/ikinci insan mainmerge ve operasyonel kabul bekleniyor.
+  - Kapsam/kuyruk kaydı: BE/L10N/FE ve üç hazırlığın ürünleri main'de. Parent E2 teknik uygunluğu yerel CT taslağıdır; genel kuyruk kapısında eski altı kabul için S-86 yeniden bağlama gerekiyor. E4 gerçek işletim kabulü erteli, operasyon kapısı kapalı. Yeni E2 entegrasyon taslağı: `docs/records/audits/2026-11/pvg-dl12-parent-e2-integration-01/REPORT.md`.
   - Kanıt/karar: `docs/records/audits/2026-11/pvg-dl12-feature-dor-01/READY-v1.1.md`.
 - [ ] **Test: Windows Mongo ve tek erişim güvenliği testi hazırlığı** — `WP-0230-DL12-PREP-WIN` · `INTEGRATED`
   - Kapsam/kuyruk kaydı: MOD-0230 DL-12 — Windows test hazırlığı: donmuş iki harness/guard dosyası ve üçüncü dosyada yalnız onaylı ACL test gövdesi; toplam üç test yolu, gerçek395/35Mongo/sabotaj; parent feature değişmez
