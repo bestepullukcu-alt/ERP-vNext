@@ -1,16 +1,21 @@
 #!/usr/bin/env python3
-"""EES planlama zinciri — kısa paket standardı için YALNIZ UYARAN kontrol (.ees/standartlar/paket-standardi.md).
+"""EES — modül paketi standardı (`short-v1`) için YALNIZ UYARAN kontrol (.ees/standards/module-pack.md).
 
     python3 scripts/pack_contract_check.py [--base REF] [--root DIR] [--all] [DOSYA ...]
 
-Ne okur: künyesinde `pack_standard: kisa-v1` olan modül paketleri (execution/domains/*/module-packs/*.md) ve süreç dosyaları
-(execution/domains/*/is-surecleri/SUR-*.md). Künyesinde bu alan olmayan paket HİÇ okunmaz (eski paketler muaf; ayrı liste yok),
-tek istisna: bu değişiklikte YENİ eklenen paket alanı taşımıyorsa tek uyarı (U0).
+Ne okur: yalnız künyesinde `pack_standard: short-v1` olan modül paketleri (execution/domains/*/module-packs/*.md). Künyesinde
+bu alan olmayan paket HİÇ okunmaz (eski paketler muaf; ayrı liste yok), tek istisna: bu değişiklikte YENİ eklenen paket alanı
+taşımıyorsa tek uyarı (U0). Gelen süreç belgesini bu araç sınamaz: yalnız paketin andığı süreç ve plan dosyasının
+`execution/portfolio/inputs/<mvp>/` altında var olduğuna ve anılan adımların süreçte geçtiğine bakar.
 Hangi dosyalar: DOSYA verildiyse onlar; --all ise ağaçtaki hepsi; --base REF ise REF...HEAD arasında eklenen ya da değişen;
 hiçbiri yoksa çalışma ağacındaki değişiklikler.
 
-Uyarı kodları: U0 alan unutuldu · U1 süreç bağı · U2 plan bağı · U3 boyut · U4 çok dilim · U5 bölüm başlıkları ·
-U6 kabul ölçütü ve dilim · U7 geçmiş sözleşmede · U8 süreç dosyası. Boyutta 1 KB = 1024 bayt.
+Uyarı kodları: U0 alan unutuldu · U1 süreç bağı (`business_process: <mvp>/process-<ad> · sürüm N · adım …`; dosya
+`execution/portfolio/inputs/<mvp>/process-<ad>.md` var mı, anılan her adım içinde geçiyor mu; `yok — teknik: <gerekçe>` ve
+`yok — ek paket: <üst paket kimliği>` sessizdir) · U2 plan bağı (`plan_row: <mvp>/plan · sürüm N · MUST|SHOULD|COULD`; dosya
+`execution/portfolio/inputs/<mvp>/plan.md`; `plan satırı yok — <neden>` sessizdir) · U3 boyut · U4 çok dilim · U5 bölüm
+başlıkları · U6 kabul ölçütü ve dilim (bölüm 7'de satırı olmayan `[AÇIK SORU` işareti dahil, MP14) · U7 geçmiş sözleşmede.
+Adım ifadesi (tek anahtar, aralık, liste) scripts/ees/pack_fingerprint.py parse_steps ile okunur. Boyutta 1 KB = 1024 bayt.
 
 Çıkış kodu HER KOŞULDA 0'dır: bu bir kapı değil, danışmadır; okunamayan dosya, bozuk künye, git hatası, yanlış argüman da uyarı
 olur, kırmızı vermez. Kabul ölçütü ve dilim tablosu ikinci bir okuyucuyla değil, var olan okuyucularla okunur
@@ -36,9 +41,8 @@ KB = 1024
 COMMON_MAX = 8 * KB          # künye + bölüm 1, 2, 3, 7 — hedef (uyarı sınırı da bu)
 SLICE_WARN = 10 * KB         # bir dilimin satırları; hedef 6 KB, uyarı yalnız bunun üstünde
 SLICE_COUNT_MAX = 8
-PROCESS_MAX_BYTES = 9 * KB
-PROCESS_MAX_LINES = 90
-PROCESS_MAX_STEPS, PROCESS_MAX_EXC, PROCESS_MAX_E2E = 12, 12, 4
+PACK_STANDARD = "short-v1"
+OPEN_MARK = "[AÇIK SORU"
 
 STANDARD_HEADINGS = ["## 1. Ne ve neden", "## 2. Kapsam", "## 3. Bağlar", "## 4. Sözleşme",
                      "## 5. Acceptance Criteria", "## 6. Teslim dilimleri", "## 7. Açık kararlar"]
@@ -46,18 +50,20 @@ COMMON_SECTIONS = ("## 1. Ne ve neden", "## 2. Kapsam", "## 3. Bağlar", "## 7. 
 CONDITIONAL_NAMES = ("para", "zaman", "veri-degisikligi", "sozlesme-degisikligi", "yuksek-hacim", "disa-aktarma", "gozlem",
                      "hassas-veri", "ekran", "durum-akisi", "rota", "dis-sistem", "mevzuat")
 TEST_KINDS = ("birim", "entegrasyon", "sözleşme", "uçtan uca", "görünüm", "canlı tur")
-PROCESS_HEADINGS = ("## Roller", "## Adımlar", "## İş kuralları", "## İstisnalar", "## Uçtan uca senaryolar")
 
 # pack_readiness.py'deki desenin yedeği: bu araç onu ÖNCE oradan yükler (aynı desen, ikinci kopya değil).
 _HISTORY_FALLBACK = re.compile(r"(?i)(revizyon|revision|history|geçmiş|gecmis|changelog|değişiklik (kaydı|günlüğü)|"
                                r"version notes|sürüm notları|reconciliation|uzlaştırma|review findings|inceleme bulguları)")
 
 PACK_RE = re.compile(r"(?:^|/)execution/domains/[^/]+/module-packs/[^/]+\.md$")
-PROCESS_RE = re.compile(r"(?:^|/)execution/domains/[^/]+/is-surecleri/SUR-[^/]+\.md$")
 FENCE = re.compile(r"^(`{3,}|~{3,})")
-PLAN_OK = re.compile(r"^\S.*? · \S.*? · (MUST|SHOULD|COULD)$")
+INPUT_DIR = ("execution", "portfolio", "inputs")
+MVP_PART = r"(?P<mvp>[A-Za-z0-9][A-Za-z0-9._-]*)"
+PLAN_OK = re.compile(rf"^{MVP_PART}/plan · sürüm (?P<version>[1-9][0-9]*) · (MUST|SHOULD|COULD)$")
 PLAN_NONE = re.compile(r"^plan satırı yok — \S")
-PROCESS_REF = re.compile(r"^SUR-([A-Z][A-Z0-9]*)-(\d{2,})\b")
+PROCESS_REF = re.compile(rf"^{MVP_PART}/process-(?P<name>[A-Za-z0-9][A-Za-z0-9._-]*) · sürüm (?P<version>[1-9][0-9]*) · "
+                         r"adım (?P<steps>\S.*)$")
+PROCESS_NONE = re.compile(r"^yok — (teknik|ek paket):(.*)$")
 KUNYE_KEY = re.compile(r"^([A-Za-z_][A-Za-z0-9_]*):[ \t]*(.*?)[ \t]*$")
 TABLE_SEP = re.compile(r"^\|(\s*:?-+:?\s*\|)+\s*$")
 DL = re.compile(r"DL-\d+")
@@ -88,9 +94,10 @@ _READERS: dict = {}
 
 
 def reader(name: str):
-    """Var olan okuyucular: acceptance_record (kabul ölçütü), pack_approval (dilim tablosu), pack_readiness (geçmiş deseni)."""
+    """Var olan okuyucular: acceptance_record (kabul ölçütü), pack_approval (dilim tablosu), pack_readiness (geçmiş deseni),
+    ees/pack_fingerprint (adım ifadesi)."""
     if name not in _READERS:
-        _READERS[name] = _load(f"pcc_{name}", HERE / f"{name}.py")
+        _READERS[name] = _load(f"pcc_{name.replace('/', '_')}", HERE / f"{name}.py")
     return _READERS[name]
 
 
@@ -187,32 +194,53 @@ def conditional_list(value: str | None) -> list[str] | None:
 def u1_process(p: Pack, root: str) -> list[Warn]:
     v = p.kunye.get("business_process")
     if v is None or not v.strip():
-        return [Warn(p.path, 1, "U1", "künyede `business_process:` yok (SUR-… adım a-b, ya da yok — teknik: <gerekçe>, "
-                                      "ya da yok — takip paketi: üst paketin süreci)")]
-    v = v.strip()
-    if v.startswith("yok — teknik:"):
-        return [] if v[len("yok — teknik:"):].strip() else [Warn(p.path, 1, "U1", "`yok — teknik:` gerekçesiz")]
-    if v.startswith("yok — takip paketi:"):
-        return []
+        return [Warn(p.path, 1, "U1", "künyede `business_process:` yok (<mvp>/process-<ad> · sürüm N · adım …, "
+                                      "ya da yok — teknik: <gerekçe>, ya da yok — ek paket: <üst paket kimliği>)")]
+    v = re.sub(r"[ \t]+", " ", v.strip())
+    none = PROCESS_NONE.match(v)
+    if none:
+        what = "gerekçe" if none.group(1) == "teknik" else "üst paket kimliği"
+        return [] if none.group(2).strip() else [Warn(p.path, 1, "U1", f"`yok — {none.group(1)}:` {what} yazılmamış")]
     m = PROCESS_REF.match(v)
     if not m:
-        return [Warn(p.path, 1, "U1", f"`business_process:` biçimi tanınmadı: '{v[:50]}' "
-                                      "(SUR-<ALAN>-<nn> adım a-b | yok — teknik: … | yok — takip paketi: …)")]
-    sid = f"SUR-{m.group(1)}-{m.group(2)}"
-    if not glob.glob(os.path.join(root, "execution", "domains", "*", "is-surecleri", f"{sid}-*.md")):
-        return [Warn(p.path, 1, "U1", f"{sid} için süreç dosyası yok (execution/domains/*/is-surecleri/{sid}-*.md); "
-                                      "süreç ona ilk atıf yapan paketle aynı PR'da gelmeli")]
+        return [Warn(p.path, 1, "U1", f"`business_process:` biçimi tanınmadı: '{v[:60]}' (<mvp>/process-<ad> · sürüm N · "
+                                      "adım X-a–X-b | yok — teknik: … | yok — ek paket: …)")]
+    rel = "/".join(INPUT_DIR + (m.group("mvp"), f"process-{m.group('name')}.md"))
+    path = os.path.join(root, *rel.split("/"))
+    if not os.path.isfile(path):
+        return [Warn(p.path, 1, "U1", f"anılan süreç dosyası yok: {rel}")]
+    try:
+        steps = reader("ees/pack_fingerprint").parse_steps(m.group("steps"))
+    except Exception as e:
+        return [Warn(p.path, 1, "U1", f"adım okuyucusu yüklenemedi ({type(e).__name__}); adımlar ölçülmedi")]
+    if steps.every:
+        return [Warn(p.path, 1, "U1", f"adım ifadesi okunamadı: '{m.group('steps')[:40]}' (tek anahtar, aralık `L-2–L-4` "
+                                      "ya da liste `L-2, L-4`)")]
+    try:
+        text = Path(path).read_text(encoding="utf-8")
+    except (OSError, UnicodeDecodeError) as e:
+        return [Warn(p.path, 1, "U1", f"süreç dosyası okunamadı: {rel} ({type(e).__name__})")]
+    missing = [k for k in steps.keys if not re.search(rf"(?<![\w-]){re.escape(k)}(?!\w)", text)]
+    if missing:
+        return [Warn(p.path, 1, "U1", f"anılan adım süreç dosyasında geçmiyor ({rel}): {', '.join(missing[:8])}")]
     return []
 
 
 def u2_plan(p: Pack, root: str) -> list[Warn]:
     v = p.kunye.get("plan_row")
     if v is None or not v.strip():
-        return [Warn(p.path, 1, "U2", "künyede `plan_row:` yok (<sürüm> · <MVP kimliği> · MUST|SHOULD|COULD, ya da "
+        return [Warn(p.path, 1, "U2", "künyede `plan_row:` yok (<mvp>/plan · sürüm N · MUST|SHOULD|COULD, ya da "
                                       "plan satırı yok — <neden>)")]
-    if PLAN_OK.match(v.strip()) or PLAN_NONE.match(v.strip()):
+    v = re.sub(r"[ \t]+", " ", v.strip())
+    if PLAN_NONE.match(v):
         return []
-    return [Warn(p.path, 1, "U2", f"`plan_row:` biçimi tanınmadı: '{v.strip()[:60]}'")]
+    m = PLAN_OK.match(v)
+    if not m:
+        return [Warn(p.path, 1, "U2", f"`plan_row:` biçimi tanınmadı: '{v[:60]}' (<mvp>/plan · sürüm N · MUST|SHOULD|COULD)")]
+    rel = "/".join(INPUT_DIR + (m.group("mvp"), "plan.md"))
+    if not os.path.isfile(os.path.join(root, *rel.split("/"))):
+        return [Warn(p.path, 1, "U2", f"anılan plan dosyası yok: {rel}")]
+    return []
 
 
 def slice_sizes(p: Pack) -> dict[str, int]:
@@ -351,15 +379,15 @@ def u6_criteria(p: Pack, root: str) -> list[Warn]:
             w.append(Warn(p.path, n, "U6", f"AC-{m.group(1)}: `· test: <tür>` eki yok"))
         elif t.group(1).strip() not in TEST_KINDS:
             w.append(Warn(p.path, n, "U6", f"AC-{m.group(1)}: test türü tanınmadı '{t.group(1)[:30]}' ({', '.join(TEST_KINDS)})"))
-    # KP7: satırı olmayan TBD
+    # MP14: satırı olmayan açık soru işareti
     open_rows = data_rows(p.section("## 7. Açık kararlar")[2]) if p.section("## 7. Açık kararlar") else []
     if not open_rows:
         for title, _n, body in p.sections:
             if title == "## 7. Açık kararlar":
                 continue
             for ln, l in body:
-                if re.search(r"\bTBD\b", l):
-                    w.append(Warn(p.path, ln, "U6", "`TBD` var ama bölüm 7'de açık karar satırı yok (KP7)"))
+                if OPEN_MARK in l:
+                    w.append(Warn(p.path, ln, "U6", "`[AÇIK SORU: …]` var ama bölüm 7'de açık karar satırı yok (MP14)"))
                     break
     return w
 
@@ -379,44 +407,20 @@ PACK_RULES = {"U1": u1_process, "U2": u2_plan, "U3": u3_size, "U4": u4_slices, "
 def check_pack(path: str, text: str, root: str = str(ROOT), added: bool = False, disabled: frozenset = frozenset()) -> list[Warn]:
     """Bir paket dosyasının uyarıları. `disabled`: sabotaj testi için kapatılan kural kodları."""
     p = Pack(path, text)
-    if p.kunye_problem:           # künye kapanmıyorsa alan okunamaz; yalnız kısa standardı anan dosya uyarılır, eski paket muaf
-        return [Warn(path, 1, "U5", p.kunye_problem)] if re.search(r"(?m)^pack_standard:\s*kisa-v1", text) else []
+    if p.kunye_problem:           # künye kapanmıyorsa alan okunamaz; yalnız yeni standardı anan dosya uyarılır, eski paket muaf
+        return [Warn(path, 1, "U5", p.kunye_problem)] if re.search(rf"(?m)^pack_standard:\s*{PACK_STANDARD}", text) else []
     standard = (p.kunye or {}).get("pack_standard", "").strip().strip("\"'")
-    if p.kunye is None or standard != "kisa-v1":
+    if p.kunye is None or standard != PACK_STANDARD:
         if added and "U0" not in disabled:
-            return [Warn(path, 1, "U0", "yeni eklenen pakette künyede `pack_standard: kisa-v1` yok: yeni paket kısa standartla "
-                                        "yazılır (eski biçimde kalması bilinçliyse yok sayılabilir)")]
+            return [Warn(path, 1, "U0", f"yeni eklenen pakette künyede `pack_standard: {PACK_STANDARD}` yok: yeni paket "
+                                        ".ees/standards/module-pack.md ile yazılır (eski biçimde kalması bilinçliyse yok "
+                                        "sayılabilir)")]
         return []
     out: list[Warn] = []
     for code, fn in PACK_RULES.items():
         if code not in disabled:
             out += fn(p, root)
     return out
-
-
-# --------------------------------------------------------------------------------------------------- süreç kuralları
-def check_process(path: str, text: str, disabled: frozenset = frozenset()) -> list[Warn]:
-    w: list[Warn] = []
-    raw = text.replace("\r\n", "\n")
-    nlines = raw.count("\n") + (0 if raw.endswith("\n") else 1)
-    if "U3" not in disabled and (len(raw.encode("utf-8")) > PROCESS_MAX_BYTES or nlines > PROCESS_MAX_LINES):
-        w.append(Warn(path, 1, "U3", f"süreç {len(raw.encode('utf-8'))} bayt / {nlines} satır "
-                                     f"(sınır {PROCESS_MAX_BYTES} bayt ve {PROCESS_MAX_LINES} satır): iki süreç olabilir"))
-    if "U8" in disabled:
-        return w
-    _kunye, start, _prob = split_kunye(raw)
-    lines = body_lines(raw, start or 0)
-    secs = {t: (n, b) for t, n, b in sections(lines)}
-    for h in PROCESS_HEADINGS:
-        if h not in secs:
-            w.append(Warn(path, 1, "U8", f"süreç şablonunun `{h}` bölümü yok"))
-    for h, label, cap in (("## Adımlar", "adım", PROCESS_MAX_STEPS), ("## İstisnalar", "istisna", PROCESS_MAX_EXC),
-                          ("## Uçtan uca senaryolar", "senaryo", PROCESS_MAX_E2E)):
-        if h in secs:
-            n_rows = len(data_rows(secs[h][1]))
-            if n_rows > cap:
-                w.append(Warn(path, secs[h][0], "U8", f"{n_rows} {label} > {cap}: daha uzunsa iki süreçtir"))
-    return w
 
 
 # --------------------------------------------------------------------------------------------------- dosya seçimi
@@ -434,8 +438,7 @@ def select(root: str, paths: list[str], base: str | None, everything: bool) -> t
     if paths:
         return [(os.path.relpath(os.path.abspath(p), root) if os.path.isabs(p) or os.path.exists(p) else p, False) for p in paths], pre
     if everything:
-        found = glob.glob(os.path.join(root, "execution", "domains", "*", "module-packs", "*.md")) + \
-            glob.glob(os.path.join(root, "execution", "domains", "*", "is-surecleri", "SUR-*.md"))
+        found = glob.glob(os.path.join(root, "execution", "domains", "*", "module-packs", "*.md"))
         return [(os.path.relpath(f, root), False) for f in sorted(found)], pre
     if base is not None:
         out = git(root, "diff", "--name-status", "--diff-filter=AM", f"{base}...HEAD") if base.strip() else None
@@ -476,8 +479,7 @@ def run(argv: list[str]) -> tuple[list[Warn], int]:
     read = 0
     for rel, added in files:
         rel = rel.replace(os.sep, "/")
-        is_pack, is_proc = bool(PACK_RE.search(rel)), bool(PROCESS_RE.search(rel))
-        if not (is_pack or is_proc):
+        if not PACK_RE.search(rel):
             continue
         try:
             text = Path(os.path.join(a.root, rel)).read_text(encoding="utf-8")
@@ -485,7 +487,7 @@ def run(argv: list[str]) -> tuple[list[Warn], int]:
             warns.append(Warn(rel, 1, "U5", f"dosya okunamadı ({type(e).__name__})"))
             continue
         read += 1
-        warns += check_pack(rel, text, a.root, added) if is_pack else check_process(rel, text)
+        warns += check_pack(rel, text, a.root, added)
     return warns, read
 
 
@@ -521,12 +523,13 @@ def main(argv: list[str] | None = None) -> int:
         for w in warns:
             _say(emit(w))
         _say(f"pack_contract_check: {read} dosya okundu, {len(warns)} uyarı (yalnız uyarı; çıkış 0)")
-        sys.stdout.flush()
-    except (BrokenPipeError, OSError, ValueError):
+        if sys.stdout is not None:        # kapalı çıktıda (>&-) sys.stdout None'dır: yazacak yer yok, çıkış yine 0
+            sys.stdout.flush()
+    except Exception:
         try:                              # okuyan taraf kapandı: kalan çıktıyı at, çıkış yine 0
             devnull = os.open(os.devnull, os.O_WRONLY)
-            os.dup2(devnull, sys.stdout.fileno())
-        except (OSError, ValueError, AttributeError):
+            os.dup2(devnull, 1)
+        except Exception:
             pass
     return 0
 

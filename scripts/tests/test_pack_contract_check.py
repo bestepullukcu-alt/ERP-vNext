@@ -1,10 +1,12 @@
-"""EES planlama zinciri — scripts/pack_contract_check.py, kısa paket standardının YALNIZ UYARAN kontrolü.
+"""EES — scripts/pack_contract_check.py, modül paketi standardının (`short-v1`, .ees/standards/module-pack.md) YALNIZ UYARAN
+kontrolü.
 
 Run by scripts/run_phase1_gates.sh:
 
     python3 -m unittest discover -s scripts/tests -p 'test_*.py'
 
-Her kural U0..U8 için bir bozuk örnek vardır (uyarı çıkar) ve düzgün paket hiç uyarı vermez. Sabotaj kanıtı bu dosyadadır:
+Her kural U0..U7 için bir bozuk örnek vardır (uyarı çıkar) ve düzgün paket hiç uyarı vermez. Gelen süreç belgesini sınayan
+eski U8 kaldırıldı (T-7 madde 6): bunu RemovedProcessDocumentRule ölçer. Sabotaj kanıtı bu dosyadadır:
 SabotageProof her kuralı `disabled=` ile kapatır ve kuralın kendi bozuk örneğinde uyarının KAYBOLDUĞUNU gösterir; yani hiçbir
 kural testi kendiliğinden yeşil değildir. Muafiyet ve çıkış kodu da üretim koduyla ölçülür: eski paket (alanı olmayan) hiç
 uyarmaz; kontrol bozuk argümanda, okunamayan dosyada, olmayan tabanda ve içeride patlayan hatada da 0 döner.
@@ -32,24 +34,27 @@ pcc = importlib.util.module_from_spec(SPEC)
 sys.modules["pack_contract_check"] = pcc
 SPEC.loader.exec_module(pcc)
 
-PACK_PATH = "execution/domains/human-capital-management/module-packs/MOD-0280-FU02-izin.md"
-PROCESS_PATH = "execution/domains/human-capital-management/is-surecleri/SUR-HCM-01-izin.md"
+PACK_PATH = "execution/domains/example-domain/module-packs/MOD-0999-FU02-ornek.md"
+OLD_PROCESS_PATH = "execution/domains/example-domain/is-surecleri/SUR-EXM-01-ornek.md"
+PROCESS_REL = "execution/portfolio/inputs/mvp-9/process-ornek.md"
+PLAN_REL = "execution/portfolio/inputs/mvp-9/plan.md"
+PROCESS_REF = "mvp-9/process-ornek · sürüm 3 · adım L-2–L-4"
 
 
 def pack(front_extra: str = "", conditional: str = "[]", process: str = "yok — teknik: örnek", plan: str = "plan satırı yok — örnek",
          sections: dict | None = None, extra_sections: str = "", drop_front: tuple = ()) -> str:
     front = {
-        "id": "MOD-0280-FU02", "name": "Leave", "domain": "human-capital-management", "service": "Diten.Platform",
-        "shell": "tenant", "golden_reference": "slim", "status": "ready-for-dev", "pack_standard": "kisa-v1",
+        "id": "MOD-0999-FU02", "name": "Örnek", "domain": "example-domain", "service": "Example.Service",
+        "shell": "tenant", "golden_reference": "slim", "status": "ready-for-dev", "pack_standard": "short-v1",
         "plan_row": plan, "business_process": process, "conditional": conditional,
     }
     for k in drop_front:
         front.pop(k, None)
     s = {
         "1": "## 1. Ne ve neden\nÖrnek amaç. Roller: çalışan.\n",
-        "2": "## 2. Kapsam\n- Kapsam: izin.\n- Kapsam dışı: hastalık → takip paketi.\n",
+        "2": "## 2. Kapsam\n- Kapsam: kayıt.\n- Kapsam dışı: arşiv → ek paket.\n",
         "3": "## 3. Bağlar\n| Kaynak | Atıf | Giren | Girmeyen |\n|---|---|---|---|\n| Süreç | yok | — | — |\n",
-        "4": ("## 4. Sözleşme\n| Nesne | Tür | Açıklama | Dilim |\n|---|---|---|---|\n| `Leave` | varlık | izin | DL-1 |\n"),
+        "4": ("## 4. Sözleşme\n| Nesne | Tür | Açıklama | Dilim |\n|---|---|---|---|\n| `Record` | varlık | kayıt | DL-1 |\n"),
         "5": ("## 5. Acceptance Criteria\n\n- [ ] AC-1 (zorunlu) — Talep açılır · dilim: DL-1 · test: entegrasyon\n"
               "- [ ] AC-2 (zorunlu) — Başka kiracı 404 · dilim: DL-1 · test: entegrasyon\n"),
         "6": ("## 6. Teslim dilimleri\n\n| dilim | ad | kapsadığı bölümler | süreç adımı | plan | ölçütler | bağımlı | kanıt |\n"
@@ -66,20 +71,12 @@ def codes(warns) -> list[str]:
     return [w.code for w in warns]
 
 
-def process_file(**kw) -> str:
-    steps = kw.get("steps", 3)
-    exc = kw.get("exceptions", 2)
-    e2e = kw.get("e2e", 1)
-    out = ["---", "id: SUR-HCM-01", "---", "", "# SUR-HCM-01 — örnek", ""]
-    if not kw.get("no_roles"):
-        out += ["## Roller", "| Rol | Ne yapar | Hangi izinle |", "|---|---|---|", "| Çalışan | ister | kendi kaydı |", ""]
-    out += ["## Adımlar", "| # | Rol | Ne yapar | Girdi | Çıktı | Modül |", "|---|---|---|---|---|---|"]
-    out += [f"| {i} | Çalışan | yapar | x | y | MOD-0280 |" for i in range(1, steps + 1)] + [""]
-    out += ["## İş kuralları", "- K1. örnek", ""]
-    out += ["## İstisnalar", "| # | Hangi adımda | Durum | Ne olur |", "|---|---|---|---|"]
-    out += [f"| X{i} | 1 | durum | olur |" for i in range(1, exc + 1)] + [""]
-    out += ["## Uçtan uca senaryolar", "| # | Senaryo | Başlangıç | Son |", "|---|---|---|---|"]
-    out += [f"| E2E-{i} | s | b | s |" for i in range(1, e2e + 1)]
+def process_file(keys=("L-2", "L-3", "L-4")) -> str:
+    """process-draft.md biçiminde kısa bir süreç: yalnız adım tablosu (bu araç süreç belgesinin kendisini sınamaz)."""
+    out = ["Sınıf: Internal · Sürüm: 3 (taslak) · Tarih: 2026-01-02 · Süreç sahibi rolü: süreç sahibi", "", "# Örnek süreç", "",
+           "## A. Adım tablosu", "| Adım anahtarı | Ne olur | Kim | Ajan | Modülün işlemi (iş diliyle) | Girdi ve çıktı | Kaydın sahibi modül |",
+           "|---|---|---|---|---|---|---|"]
+    out += [f"| {k} | olur | Kişi | — | işlem | x / y | MOD-0999 |" for k in keys]
     return "\n".join(out) + "\n"
 
 
@@ -91,10 +88,16 @@ class Case(unittest.TestCase):
         self.root = self._tmp.name
         self.addCleanup(self._tmp.cleanup)
 
-    def put_process(self, sid="SUR-HCM-01"):
-        d = Path(self.root, "execution/domains/human-capital-management/is-surecleri")
-        d.mkdir(parents=True, exist_ok=True)
-        (d / f"{sid}-izin.md").write_text(process_file(), encoding="utf-8")
+    def put(self, rel: str, text: str):
+        p = Path(self.root, rel)
+        p.parent.mkdir(parents=True, exist_ok=True)
+        p.write_text(text, encoding="utf-8")
+
+    def put_process(self, keys=("L-2", "L-3", "L-4")):
+        self.put(PROCESS_REL, process_file(keys))
+
+    def put_plan(self):
+        self.put(PLAN_REL, "Sınıf: Internal · Sürüm: 2\n\n# Plan\n")
 
     def check(self, text, **kw):
         return pcc.check_pack(PACK_PATH, text, self.root, **kw)
@@ -106,22 +109,30 @@ class GoodAndExempt(Case):
 
     def test_good_pack_with_process_and_conditional_gives_no_warning(self):
         self.put_process()
-        text = pack(process="SUR-HCM-01 adım 1-3", conditional="[zaman]",
+        self.put_plan()
+        text = pack(process=PROCESS_REF, plan="mvp-9/plan · sürüm 2 · MUST", conditional="[zaman]",
                     extra_sections="\n## K-zaman. Zaman\n| Soru | Cevap | AC | Dilim |\n|---|---|---|---|\n| Saat dilimi | kiracı | 1 | DL-1 |\n")
         self.assertEqual(self.check(text), [])
 
     def test_old_pack_is_never_read(self):
         old = pack(drop_front=("pack_standard", "plan_row", "business_process", "conditional")).replace("## 6. Teslim dilimleri", "## Revizyon")
-        old += "\nTBD\n- [ ] AC-7b (zorunlu) — bozuk\n"
+        old += "\n[AÇIK SORU: x]\n- [ ] AC-7b (zorunlu) — bozuk\n"
         self.assertEqual(self.check(old), [])
         self.assertEqual(self.check("# başlıksız eski paket\nTBD\n"), [])
         self.assertEqual(self.check("---\nid: MOD-1\nkapanmayan künye\n"), [])        # eski paket, künyesi kapanmıyor: yine muaf
 
     def test_pack_standard_of_another_value_is_exempt(self):
-        self.assertEqual(self.check(pack().replace("pack_standard: kisa-v1", "pack_standard: baska")), [])
+        self.assertEqual(self.check(pack().replace("pack_standard: short-v1", "pack_standard: baska")), [])
+
+    def test_the_old_marker_kisa_v1_is_no_longer_read(self):
+        """T-7: işaret `short-v1`; eski `kisa-v1` artık yeni biçim sayılmaz (yeni eklenen pakette U0)."""
+        old_marker = pack(drop_front=("plan_row",)).replace("pack_standard: short-v1", "pack_standard: kisa-v1")
+        self.assertEqual(self.check(old_marker), [])
+        self.assertEqual(codes(self.check(old_marker, added=True)), ["U0"])
+        self.assertIn("short-v1", self.check(old_marker, added=True)[0].message)
 
     def test_unclosed_kunye_of_new_standard_warns(self):
-        self.assertIn("U5", codes(self.check("---\nid: MOD-0280-FU02\npack_standard: kisa-v1\n## 1. Ne ve neden\n")))
+        self.assertIn("U5", codes(self.check("---\nid: MOD-0999-FU02\npack_standard: short-v1\n## 1. Ne ve neden\n")))
 
 
 class RuleCases(Case):
@@ -133,10 +144,16 @@ class RuleCases(Case):
         return {
             "U1": pack(drop_front=("business_process",)),
             "U1b": pack(process="yok — teknik:"),
-            "U1c": pack(process="SUR-HCM-09 adım 1-3"),                         # süreç dosyası yok
+            "U1c": pack(process="mvp-9/process-yok · sürüm 3 · adım L-2"),     # süreç dosyası yok
             "U1d": pack(process="her şey serbest"),
+            "U1e": pack(process="SUR-HCM-01 adım 1-3"),                         # eski biçim artık tanınmaz
+            "U1f": pack(process="mvp-9/process-ornek · sürüm 3 · adım L-2–L-5"),   # L-5 süreçte yok
+            "U1g": pack(process="mvp-9/process-ornek · sürüm 3 · adım <X-a>"),     # adım ifadesi okunamıyor
+            "U1h": pack(process="yok — ek paket:"),
             "U2": pack(drop_front=("plan_row",)),
             "U2b": pack(plan="v32 · BLK-07-MVP2 · ÖNEMLİ"),
+            "U2c": pack(plan="mvp-8/plan · sürüm 2 · MUST"),                    # plan dosyası yok
+            "U2d": pack(plan="mvp-9/plan · MUST"),                              # sürüm yok
             "U3": pack(sections={"4": "## 4. Sözleşme\n| Nesne | Tür | Açıklama | Dilim |\n|---|---|---|---|\n" + big_rows}),
             "U3b": pack(sections={"2": "## 2. Kapsam\n" + ("- uzun kapsam satırı " + "x" * 100 + "\n") * 90}),
             "U4": pack(sections={"6": pack().split("## 6. Teslim dilimleri")[1].split("## 7.")[0].join(["## 6. Teslim dilimleri", ""]).rstrip("\n") + "\n" + many + "\n"}),
@@ -149,12 +166,17 @@ class RuleCases(Case):
             "U6c": pack().replace("test: entegrasyon\n- [ ] AC-2", "test: elle bakılır\n- [ ] AC-2", 1),
             "U6d": pack().replace("- [ ] AC-1 (zorunlu)", "- [ ] AC-1b (zorunlu)", 1),                  # okuyucu okuyamaz
             "U6e": pack().replace("| DL-1 | çekirdek | Sözleşme, Acceptance Criteria | teknik", "| DL-1 | çekirdek | Sözleşme, Acceptance Criteria | yok", 1),
-            "U6f": pack(sections={"2": "## 2. Kapsam\n- Kapsam: TBD\n"}).replace("| 1 | örnek | rol | DL-1 |\n", ""),
+            "U6f": pack(sections={"2": "## 2. Kapsam\n- Kapsam: [AÇIK SORU: hangi kayıtlar?]\n"}).replace("| 1 | örnek | rol | DL-1 |\n", ""),
             "U7": pack(extra_sections="\n## Revizyon geçmişi\nx\n"),
         }
 
     def expected(self, key):
         return key[:2]
+
+    def setUp(self):
+        super().setUp()
+        self.put_process()                  # U1f/U1g ölçülsün diye süreç dosyası var; U1c ve U2c başka dosyayı anar
+        self.put_plan()
 
     def test_each_bad_example_warns_with_its_own_code(self):
         for key, text in self.bad_cases().items():
@@ -172,17 +194,51 @@ class RuleCases(Case):
         msg = " ".join(w.message for w in self.check(text) if w.code == "U6")
         self.assertIn("kusurlu: 'Zaman'", msg)
 
-    def test_tbd_with_a_row_in_section_7_is_clean(self):
-        self.assertNotIn("U6", codes(self.check(pack(sections={"2": "## 2. Kapsam\n- Kapsam: TBD (bölüm 7 karar 1)\n"}))))
+    def test_open_question_with_a_row_in_section_7_is_clean(self):
+        text = pack(sections={"2": "## 2. Kapsam\n- Kapsam: [AÇIK SORU: hangi kayıtlar?] (bölüm 7 karar 1)\n"})
+        self.assertNotIn("U6", codes(self.check(text)))
 
-    def test_process_file_present_in_the_tree_clears_u1(self):
-        self.assertIn("U1", codes(self.check(pack(process="SUR-HCM-01 adım 1-3"))))
+    def test_tbd_is_no_longer_the_mark(self):
+        """MP14: tek işaret `[AÇIK SORU`; tek başına `TBD` U6 vermez (eski işaret)."""
+        text = pack(sections={"2": "## 2. Kapsam\n- Kapsam: TBD\n"}).replace("| 1 | örnek | rol | DL-1 |\n", "")
+        self.assertNotIn("U6", codes(self.check(text)))
+
+
+class LinkForms(Case):
+    """U1 ve U2 yeni yer ve biçimde; kökte süreç ve plan dosyası test başında yoktur."""
+
+    def test_process_link_new_place_and_form(self):
+        """U1: dosya execution/portfolio/inputs/<mvp>/process-<ad>.md; anılan her adım dosyada geçer."""
+        text = pack(process=PROCESS_REF)
+        self.assertIn("anılan süreç dosyası yok", " ".join(w.message for w in self.check(text) if w.code == "U1"))
         self.put_process()
-        self.assertNotIn("U1", codes(self.check(pack(process="SUR-HCM-01 adım 1-3"))))
+        self.assertEqual([w for w in self.check(text) if w.code == "U1"], [])
+        for steps in ("L-3", "L-2, L-4", "L-2–L-4", "L-2 – L-3, L-4"):
+            with self.subTest(steps=steps):
+                v = f"mvp-9/process-ornek · sürüm 3 · adım {steps}"
+                self.assertEqual([w for w in self.check(pack(process=v)) if w.code == "U1"], [])
+        self.put_process(keys=("L-2", "L-20", "L-4"))                   # L-3 yok; L-20 L-2'nin kopyası sayılmaz
+        msgs = [w.message for w in self.check(text) if w.code == "U1"]
+        self.assertEqual(len(msgs), 1)
+        self.assertIn("L-3", msgs[0])
+        self.assertNotIn("L-2,", msgs[0])
+        self.put_process(keys=("L-20", "L-3", "L-4"))
+        self.assertIn("L-2", " ".join(w.message for w in self.check(text) if w.code == "U1"))
 
-    def test_follow_up_and_technical_forms_are_valid(self):
-        for v in ("yok — takip paketi: üst paketin süreci", "yok — teknik: kayıt kodu servisi"):
+    def test_plan_link_new_place_and_form(self):
+        text = pack(plan="mvp-9/plan · sürüm 2 · SHOULD")
+        self.assertIn("anılan plan dosyası yok", " ".join(w.message for w in self.check(text) if w.code == "U2"))
+        self.put_plan()
+        self.assertEqual([w for w in self.check(text) if w.code == "U2"], [])
+        for bad in ("mvp-9/plan · sürüm 2 · ÖNEMLİ", "mvp-9/plan · sürüm N · MUST", "v32 · BLK-07-MVP2 · MUST"):
+            with self.subTest(plan=bad):
+                self.assertIn("U2", codes(self.check(pack(plan=bad))))
+
+    def test_none_forms_are_valid_and_silent(self):
+        for v in ("yok — ek paket: MOD-0001", "yok — teknik: kayıt kodu servisi"):
             self.assertEqual([w for w in self.check(pack(process=v)) if w.code == "U1"], [], v)
+        self.assertEqual([w for w in self.check(pack(plan="plan satırı yok — teknik iş")) if w.code == "U2"], [])
+        self.assertIn("U1", codes(self.check(pack(process="yok — takip paketi: üst paketin süreci"))))   # eski biçim
 
 
 class SabotageProof(Case):
@@ -196,14 +252,19 @@ class SabotageProof(Case):
                 self.assertIn(code, codes(pcc.check_pack(PACK_PATH, text, self.root)))
                 self.assertNotIn(code, codes(pcc.check_pack(PACK_PATH, text, self.root, disabled=frozenset({code}))))
 
-    def test_u0_and_process_rules_sabotage(self):
+    def test_u0_sabotage(self):
         text = pack(drop_front=("pack_standard",))
         self.assertEqual(codes(pcc.check_pack(PACK_PATH, text, self.root, added=True)), ["U0"])
         self.assertEqual(pcc.check_pack(PACK_PATH, text, self.root, added=True, disabled=frozenset({"U0"})), [])
-        for code, kw in (("U3", {"steps": 3}), ("U8", {"no_roles": True})):
-            bad = process_file(**kw) if code == "U8" else process_file() + "\n".join(["x" * 100] * 100)
-            self.assertIn(code, codes(pcc.check_process(PROCESS_PATH, bad)))
-            self.assertNotIn(code, codes(pcc.check_process(PROCESS_PATH, bad, frozenset({code}))))
+
+    def test_step_reader_is_the_fingerprint_tools(self):
+        """U1 adım ifadesini kendisi okumaz: scripts/ees/pack_fingerprint.py parse_steps çağrılır."""
+        self.put_process(keys=("L-2",))
+        text = pack(process="mvp-9/process-ornek · sürüm 3 · adım L-2")
+        self.assertEqual([w for w in self.check(text) if w.code == "U1"], [])
+        fake = pcc.reader("ees/pack_fingerprint").Steps(False, ("L-9",), "L-9")
+        with mock.patch.object(pcc.reader("ees/pack_fingerprint"), "parse_steps", return_value=fake):
+            self.assertIn("L-9", " ".join(w.message for w in self.check(text) if w.code == "U1"))
 
     def test_readers_are_the_production_ones(self):
         """U6 kendi okuyucusunu yazmaz: ana daldaki iki okuyucu çağrılır. Okuyucu bozulursa uyarı da bozulur."""
@@ -215,18 +276,28 @@ class SabotageProof(Case):
             self.assertIn("U6", codes(self.check(text)))
 
 
-class ProcessFile(Case):
-    def test_good_process_is_clean(self):
-        self.assertEqual(pcc.check_process(PROCESS_PATH, process_file()), [])
+class RemovedProcessDocumentRule(Case):
+    """T-7 madde 6: gelen süreç belgesini sınayan uyarı (U8: başlıklar, adım sayısı, boyut) bütünüyle kalktı."""
 
-    def test_missing_section_and_counts(self):
-        self.assertIn("U8", codes(pcc.check_process(PROCESS_PATH, process_file(no_roles=True))))
-        self.assertIn("U8", codes(pcc.check_process(PROCESS_PATH, process_file(steps=13))))
-        self.assertIn("U8", codes(pcc.check_process(PROCESS_PATH, process_file(exceptions=13))))
-        self.assertIn("U8", codes(pcc.check_process(PROCESS_PATH, process_file(e2e=5))))
+    def test_no_process_document_rule_remains(self):
+        self.assertFalse(hasattr(pcc, "check_process"))
+        self.assertNotIn("U8", pcc.PACK_RULES)
+        src = (REPO / "scripts" / "pack_contract_check.py").read_text(encoding="utf-8")
+        self.assertNotIn("is-surecleri", src)
+        self.assertNotIn("SUR-", src)
 
-    def test_oversize_process_warns_u3(self):
-        self.assertIn("U3", codes(pcc.check_process(PROCESS_PATH, process_file() + "\n".join(["satır"] * 90))))
+    def test_old_and_new_process_documents_are_never_read(self):
+        bad = "# süreç\n" + "\n".join(["x" * 100] * 200)              # eskiden U3 + U8 verirdi
+        self.put(OLD_PROCESS_PATH, bad)
+        self.put(PROCESS_REL, bad)
+        warns, read = pcc.run(["--root", self.root, "--all"])
+        self.assertEqual((warns, read), ([], 0))
+        warns, read = pcc.run(["--root", self.root, OLD_PROCESS_PATH, PROCESS_REL])
+        self.assertEqual((warns, read), ([], 0))
+
+    def test_a_badly_shaped_process_document_does_not_warn_the_pack(self):
+        self.put(PROCESS_REL, "L-2 L-3 L-4\n")                          # başlıksız, tablosuz: yalnız adımlar geçiyor
+        self.assertEqual(self.check(pack(process=PROCESS_REF)), [])
 
 
 class ExitCodeIsAlwaysZero(Case):
@@ -297,17 +368,17 @@ class GitSelection(Case):
 
     def test_new_pack_without_field_gets_u0_and_touched_old_pack_stays_silent(self):
         self.sh("init", "-q", "-b", "main")
-        old = Path(self.root, "execution/domains/human-capital-management/module-packs/MOD-0001-eski.md")
+        old = Path(self.root, "execution/domains/example-domain/module-packs/MOD-0001-eski.md")
         old.parent.mkdir(parents=True)
-        old.write_text("---\nid: MOD-0001\n---\n## Revizyon\nTBD\n", encoding="utf-8")
+        old.write_text("---\nid: MOD-0001\n---\n## Revizyon\n[AÇIK SORU: x]\n", encoding="utf-8")
         self.sh("add", str(old.relative_to(self.root)))
         self.sh("commit", "-q", "-m", "taban")
         self.sh("checkout", "-q", "-b", "dal")
-        old.write_text("---\nid: MOD-0001\n---\n## Revizyon\nTBD ve küçük düzeltme\n", encoding="utf-8")
+        old.write_text("---\nid: MOD-0001\n---\n## Revizyon\n[AÇIK SORU: x] ve küçük düzeltme\n", encoding="utf-8")
         new = old.parent / "MOD-0002-yeni.md"
         new.write_text("---\nid: MOD-0002\n---\n## 1. Ne ve neden\n", encoding="utf-8")
         good = old.parent / "MOD-0003-iyi.md"
-        good.write_text(pack().replace("MOD-0280-FU02", "MOD-0003"), encoding="utf-8")
+        good.write_text(pack().replace("MOD-0999-FU02", "MOD-0003"), encoding="utf-8")
         self.sh("add", "-A")
         self.sh("commit", "-q", "-m", "dal")
         warns, read = pcc.run(["--root", self.root, "--base", "main"])
@@ -322,12 +393,12 @@ class RepositoryAndTemplate(unittest.TestCase):
         self.assertGreater(read, 100)
         exempt = []
         for w in warns:
-            if PACK_RE_OLD(w.path) and "pack_standard: kisa-v1" not in (REPO / w.path).read_text(encoding="utf-8"):
+            if PACK_RE_OLD(w.path) and "pack_standard: short-v1" not in (REPO / w.path).read_text(encoding="utf-8"):
                 exempt.append(w)
         self.assertEqual(exempt, [])
 
     def test_template_headings_match_the_standard_and_template_reads_through_the_old_readers(self):
-        text = (REPO / ".ees" / "sablonlar" / "paket.md").read_text(encoding="utf-8")
+        text = (REPO / ".ees" / "templates" / "module-pack.md").read_text(encoding="utf-8")
         heads = [l.rstrip() for l in text.split("\n") if l.startswith("## ")]
         self.assertEqual(heads, pcc.STANDARD_HEADINGS)
         for field in ("pack_standard", "plan_row", "business_process", "conditional"):
@@ -362,6 +433,13 @@ class OutputSafety(unittest.TestCase):
         p.stdout.close()                 # the reader goes away before the first line
         p.stderr.read()
         self.assertEqual(p.wait(timeout=600), 0)
+
+    def test_a_closed_stdout_exits_zero_without_traceback(self):
+        """F6: `>&-` ile kapalı standart çıktı: sys.stdout None'dır; çıkış yine 0, iz yok."""
+        r = subprocess.run(["/bin/sh", "-c", f'"{sys.executable}" "{self.SCRIPT}" --all >&-'], capture_output=True,
+                           cwd=str(Path(self.SCRIPT).parents[1]), timeout=600)
+        self.assertEqual(r.returncode, 0)
+        self.assertNotIn(b"Traceback", r.stderr)
 
     def test_no_bytecode_is_written(self):
         with tempfile.TemporaryDirectory() as cache:

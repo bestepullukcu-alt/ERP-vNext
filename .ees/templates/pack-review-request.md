@@ -7,7 +7,7 @@
 > yerinde değişmez); istekte "Depo ve dal" ile "Kayıt kimliği" satırları yerine "Zip içindeki dosya: <ad>" ve "Teslim
 > listesi: <handover-list-…tsv>" yazılır. Köşeli alanlar doldurulur, açıklama satırları silinir. İlk istek "İlk inceleme",
 > aynı paketin sonraki sürümü "Yeniden inceleme" biçimidir; ikisi de kendi başına yeterlidir. Uyum dökümü bir sayfayı
-> geçmez (adım başına bir satır) ve kendi özet değeriyle zorunludur.
+> geçmez (işlem başına bir satır) ve kendi özet değeriyle zorunludur.
 
 ## İlk inceleme
 
@@ -25,7 +25,7 @@ Paket
 - Özet değeri, süreç kısmı (onayınızın bağlanacağı kısım): <değer>
 - Uyum dökümü: aşağıdaki döküm paketin yukarıdaki kayıt kimliğindeki hâlinden araçla üretildi; özet değeri: <değer>
 
-Uyum dökümü (adım → işlem → izin → ölçüt; adım başına bir satır)
+Uyum dökümü (adım → işlem → izin → ölçüt; işlem başına bir satır)
 | Adım | İşlem (iş diliyle) | Kim (rol) | İzin anahtarı | Onay durağı | Kabul ölçütü |
 |---|---|---|---|---|---|
 | <X-a> | <işlem> | <rol> | <izin.anahtarı> | <yok ya da durak> | AC-<n>, AC-<n> |
