@@ -28,6 +28,38 @@
       "current_queue_sha256": "5d4f1d9a9e2782577b530fbf9e9d519eddaba44975715e73cdd42a2fca1584b0",
       "allowed_delivery": "one new measure-native.ps1, parse-only author; one local commit; no execution of producer",
       "runtime_or_RED_started": false
+    },
+    {
+      "utc": "2026-11-25T11:08:26.173925+00:00",
+      "from": "IN_PROGRESS",
+      "to": "REPORTED",
+      "reason": "actual author P handoff received and independently checked: one allowed file, clean worker, Git/raw/candidate identity",
+      "P": "f916846ffc897187b02e995588ba699e0dde62a3",
+      "producer_sha256": "0fb9ac16e1c05e7dbb43e679f9e247f082e3a18fc2f5d28580cd4141c7b5eafb",
+      "queue_sha256": "c5f23ddeedcd2ca22ae7f1c8126529b6357c877e26242c503b0187511fef5492",
+      "accepted_or_integrated": false
+    },
+    {
+      "utc": "2026-11-25T11:08:26.174828+00:00",
+      "from": "REPORTED",
+      "to": "VERIFYING",
+      "reason": "independent static audit is reading identical P source; no RED/runtime executed",
+      "P": "f916846ffc897187b02e995588ba699e0dde62a3",
+      "producer_sha256": "0fb9ac16e1c05e7dbb43e679f9e247f082e3a18fc2f5d28580cd4141c7b5eafb",
+      "queue_sha256": "23c88b08db4ea744453761c601d5ad5049de8f841a8cee202eb1376ca8d33368",
+      "accepted_or_integrated": false
+    },
+    {
+      "utc": "2026-11-25T11:23:41.374915+00:00",
+      "from": "VERIFYING",
+      "to": "REWORK",
+      "reason": "Independent static review 4 HIGH/3 MEDIUM; CT source comparison and author response accept all seven; no execution/integration",
+      "P": "f916846ffc897187b02e995588ba699e0dde62a3",
+      "static_review_sha256": "1456d0b5ae0f86b9f6c0b684c2bcefcd563206821e0dd70432ee23a8061a940c",
+      "author_response_sha256": "1d511f54307b5a2636d2111efb8fc2707f44e63c52213099f7898deda5c86775",
+      "successor": "WP-0230-S86-PRODUCER-01-R1",
+      "queue_sha256": "7ae737ac635e2d8e041e2033f6047589657a2532cf74f59d9f044a48231b933d",
+      "runtime_or_RED_started": false
     }
   ]
 }
