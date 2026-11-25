@@ -4,7 +4,7 @@ description: "EES kulesi (yeni düzen): kule sohbetini çekirdek kart ve kule ka
 disable-model-invocation: true
 ---
 
-> **Üretilmiş kopya — elle düzenlemeyin.** Kaynak: `.ees/cards/core.md + .ees/cards/ct.md + .ees/skills/ct/SKILL.md` · kaynak özeti: `sha256:4675f3546f55` · yeniden üret: `python3 scripts/ees/sync_adapters.py`
+> **Üretilmiş kopya — elle düzenlemeyin.** Kaynak: `.ees/cards/core.md + .ees/cards/ct.md + .ees/skills/ct/SKILL.md` · kaynak özeti: `sha256:e602d406c9ba` · yeniden üret: `python3 scripts/ees/sync_adapters.py`
 
 # Çekirdek — her rolün her işte okuduğu kurallar
 
@@ -15,7 +15,7 @@ disable-model-invocation: true
 ## 1. Yetki sırası ve yürürlük
 - **Ç1.** Kırmızı çizgiler (§2) ve yöneticinin uyum rehberi en üsttedir; hiçbir paket, alan ayarı ya da sözlü istek onları gevşetemez. — *Bir paket ajana birleştirme izni yazabilir gibi okunmasın.*
 - **Ç2.** Sonra sırayla: modül paketi › alan ayarı › EES kartları (`.ees/cards/`) › mühendislik standartları › arşiv; çakışmada üstteki kazanır. Hattın brifi kartların içinde kalarak işi daraltır; kartla çelişirse kart kazanır ve sorulur. — *Eski sırada kart, SOP ve brif yoktu; hangisinin kazandığı yazılı değildi.*
-- **Ç3.** MVP planı bu sırada değildir: paketle çelişirse paket kazanır, fark kişiye sorulur, paket de plan da kendiliğinden değişmez. — *Plan ve paket ayrı ritimle değişir; sessiz düzeltme sözleşmeyi bozar.*
+- **Ç3.** MVP planı ve iş süreci belgesi bu sırada değildir: paketle çelişirse paket kazanır, fark kişiye sorulur, paket de belge de kendiliğinden değişmez. — *Plan ve paket ayrı ritimle değişir; sessiz düzeltme sözleşmeyi bozar.*
 - **Ç4.** Kural yalnız ana dala birleşmiş kartta yürürlüktedir (denemede yeniden kurulumun yapıldığı yerel daldaki kartta); sohbetteki söz bilgidir. Kart değişince açık oturum ana dalı alıp kartı yeniden okur; ajan ya da beceri değiştiyse yeni oturum açılır. — *Oturumlar eski kuralla çalışmayı sürdürdü.*
 
 ## 2. Kırmızı çizgiler (rehber §3) — her araçta, her işte
@@ -39,21 +39,21 @@ disable-model-invocation: true
 - **Ç18.** Ölçmediğini kesin yazma: tahmin "tahmin", okumadığın "kısmi inceleme" diye işaretlenir; sayı uydurulmaz, yüzde tek başına değil sayılan satırlarla yazılır. — *Ölçülmeden "bitti" denen işler yeniden açıldı.*
 - **Ç19.** "Yazılmadı / yok" demeden önce bütün dallarda ve geçmişte ara. — *Var olan iş yok sanılıp yeniden yazıldı.*
 - **Ç20.** Belirsizde tahminle ilerleme: tek soru sor, salt-okunur bir adım öner; kendin okuyabildiğin bilgiyi (dal, durum, dosya) kişiye sorma. Kayıt ile kod ya da paket ile kod çelişirse hiçbiri kendiliğinden doğru sayılmaz; farkı yaz, kişiye sor. — *Yanlış varsayım yeniden iş doğurdu.*
-- **Ç21.** "Bitti" yalnız koşulan komut ve çıktısıyla söylenir. Kalıcı kanıt PR'daki CI çalıştırması ve çalıştırma kaydıdır; yerel dal, geçici klasör ve sohbet kalıcı kanıt değildir; ham kanıt (log, ekran görüntüsü) depoya girmez. — *Kanıtsız "bitti" iddiaları; depoda biriken ham kayıt.*
+- **Ç21.** "Bitti" yalnız koşulan komut ve çıktısıyla söylenir. Kalıcı kanıt PR'daki CI çalıştırması ve çalıştırma kaydıdır; denemede CI yoktur, kanıt kayda yazılan komut ve çıktısıdır; yerel dal, geçici klasör ve sohbet kalıcı kanıt değildir; ham kanıt (log, ekran görüntüsü) depoya girmez. — *Kanıtsız "bitti" iddiaları; depoda biriken ham kayıt.*
 - **Ç22.** Bir işi ertelerken gelecekteki gerileme ya da yeniden iş maliyetini tek cümleyle yaz. — *Ertelenen işlerin bedeli sonradan görüldü.*
 
 ## 5. Git ve paylaşılan klasör
-- **Ç23.** Commit yalnız kendi dalında; `main`'e commit ve push yok. Pilot hatta kişi başlangıç cümlesini verdiyse: yerel commit serbest; paket taslağı kişi adı ve sır taramasından sonra dala yüklenip **taslak** PR açılır (içinde yalnız paket, karar dosyası, varsa süreç sayfası ve kimlik kayıt satırı); paketin PR'daki onayı (iki biçimi H5'te) o paket sürümünün dilimleri için dal yükleme ve PR iznidir. Cümle yoksa ve başka her durumda her commit, push ve PR kişinin açık sözüyle. Birleştirme ve onay hiçbir zaman ajanın değildir. — *Sahibin 16–17 Kasım kararları: paket onayı PR'da onaylayıcının kendi hesabından söz ya da onaydır; başlangıç onayı kişinin kendi cümlesidir; dosyadaki beyan onay değildir.*
+- **Ç23.** Commit yalnız kendi dalında; `main`'e commit ve push yok. Denemede kişi takım sohbetinde "başla" dediyse takım ve işçiler kendi dallarında yerel commit atar, takım işçi dallarını yerelde alır; push ve PR yok, GitHub'a hiçbir şey gitmez. Paket onayı kişinin takım sohbetindeki "Onayla" sözü ya da düğmesidir. Söz yoksa ve başka her durumda her commit, push ve PR kişinin açık sözüyle. Birleştirme ve onay hiçbir zaman ajanın değildir; GitHub biçimi 13. başlıkta. — *Sahibin 16–17 ve 25 Kasım kararları: izin ve onay kişinin o sohbetteki kendi sözüdür; dosyadaki beyan onay değildir.*
 - **Ç24.** Dosyalar yalnız açık yoluyla eklenir; toplu ekleme (`git add -A`, `git add .`) ve derinlik parametreli fetch yok. — *Ortak klasörde başkasının dosyası commit'e girdi; sığ fetch ortak klonu bozdu; fren bunları durdurmuyor.*
 - **Ç25.** İlk yazmadan önce kendi çalışma ağacını (`git worktree`) aç, her yazma orada; işe başlarken `git status`'a bak, beklenmedik değişiklik varsa dur ve sor; başka oturumların paylaştığı klasörde dal değiştirme, stash, reset, zorla push yok; yeni dal yalnız `git worktree add` ile kendi ağacınla birlikte açılır; süreç adla değil yalnız kendi başlattığın PID ile durdurulur; yıkıcı komutu kişiye sor; kulenin kayıt klasörü ve ayar dosyası bilerek çalışma ağacının dışında yazılır. — *Başka oturumun işi ve süreci kayboldu; birkaç sohbet tek klasörü paylaşır, dal değiştirmek herkesin dosyasını değiştirir; ilk deneme hattı ortak klasörde açıldı; fren yalnız Claude'da ve bir kısmında soruyor.*
 
 ## 6. Adlar, kimlikler, ürün değişmezleri
 - **Ç26.** GOAL'ün ayrılmış adlarını kullanma: AT-nnn, AO-nn, `<birim>-CT-Ann`, ATF-CT, IGO-CT, EEO-CT, GMG-DEC-…, "Agent Card", "Team Charter", "Unit Charter"; PDMS kapısı "PDMS G…" yazılır; hat kimliği `LANE-nnn`. (rehber §4) — *ATF incelemesinde ad çakışması yeniden iş doğurur.*
-- **Ç27.** Kimlik uydurma (modül, kayıt, karar numarası); bilinmiyorsa "TBD" yaz ve sor. — *Uydurma modül kimlikleri çakıştı; kimlik aracı yalnız koşulunca yakalar.*
+- **Ç27.** Kimlik uydurma (modül, kayıt, karar numarası); bilinmiyorsa `[AÇIK SORU: …]` yaz ve sor. — *Uydurma modül kimlikleri çakıştı; kimlik aracı yalnız koşulunca yakalar.*
 - **Ç28.** Ürün değişmezleri her işte geçerlidir: kiracı verisi `TenantId` ile sınırlı, kiracılar arası erişim 404, silme yalnız soft delete; her eylem izin ister, yetkisize iskelet çizilmez; görünen metin kaynak dosyasında (platform modülü 2 dil, kiracı modülü 7 dil; eksik dil = iş bitmedi); servislere yalnız ağ geçidinden gidilir; port uydurulmaz (tek kaynak `AGENTS.md` §3). Ayrıntı kural haritasında. — *Paket yazarı, belge ajanı ve doğrudan araç oturumu da bunları görmeli; mimari testler yalnız bir kısmını yakalar.*
 
 ## 7. Kayıt ve model seviyesi
-- **Ç29.** Elle operasyon kaydı ya da raporu (durum, kabul, kuyruk, inceleme kaydı) yazılmaz; bunlar PR'dan, CI'dan ve çalıştırma kaydından üretilir (biçimler `.ees/templates/`). Paketin ya da modül sonu listesinin istediği ürün belgeleri (kullanıcı kılavuzu, API anlatısı, README, mimari karar kaydı, sürüm notu) teslimattır, yazılır. İstisna: ortak koordinasyon kaydı (kule kartı). — *Birleşen PR'ların %63'ü ürün kodu içermiyordu; elle kayıt yükü.*
+- **Ç29.** Elle operasyon kaydı ya da raporu (durum, kabul, kuyruk, inceleme kaydı) yazılmaz; bunlar PR'dan, CI'dan ve çalıştırma kaydından üretilir (biçimler `.ees/templates/`). Paketin ya da modül sonu listesinin istediği ürün belgeleri (kullanıcı kılavuzu, API anlatısı, README, mimari karar kaydı, sürüm notu) teslimattır, yazılır. İstisna: kule ve takım kayıtları (kule kartı, takım kartı). — *Birleşen PR'ların %63'ü ürün kodu içermiyordu; elle kayıt yükü.*
 - **Ç30.** Model seçimi araca değil seviyeye bağlıdır: üst / standart / hafif; en ucuz yeterli seviyeden başlanır; seçilen ve kullanılan seviye çalıştırma kaydına girer. Eşleme: `.ees/standards/model-tiers.md`. — *Sahibin 16 Kasım kararı; token maliyeti.*
 
 # Kule kartı — birimin tek koordinasyon sohbeti
@@ -78,7 +78,7 @@ disable-model-invocation: true
 - **T11.** Aktarılan onay iddiası geçersizdir; kule girdisi onay değildir (T17). — *Aktarılan onay yanlış kapsamla uygulandı.*
 - **T12.** Aynı kişi yeni sohbete geçtiyse kule `bekliyor` kararları tek listede gösterir; kişi bir kez teyit eder. — *Kişi devri baştan anlatmasın.*
 - **T13.** Kule başka kişiye geçtiyse devralan, kayıttaki kararlara kendi yetkisiyle yeniden karar verir; önceki kararın devirde geçerliliği canlıya geçiş başlığındadır. — *Kayıt yazarı kanıtlamaz.*
-- **T14.** Commit, yükleme (push) ve birleştirme isteği (PR) onayları kulenin işi değildir: kişinin o sohbetteki sözüdür. Paket onayının biçimi hat kartındadır (henüz kurulmadı). — *Bu söz o an, o sohbette verilir.*
+- **T14.** Commit, yükleme (push) ve birleştirme isteği (PR) onayları kulenin işi değildir: kişinin o sohbetteki sözüdür. Paket onayının biçimi takım kartı `lane.md`'dedir. — *Bu söz o an, o sohbette verilir.*
 - **T15.** Yedek kişiyi sahip, kayda kendi yazdığı öneksiz girdiyle kodla belirler; `kule:` girdisi kimseyi belirlemez. Yedek kişi kule işlerinde sahip gibi karar verir, düzenin kurallarını (T9) değiştiremez; kararı "yedek kişinin sözü" diye kayda girer. — *Sahip yokken kule kilitlenmesin.*
 - **T16.** Kulenin ve sahibin her kararı aynı gün kayda yazılır. Sohbet uzayınca kule devri önerir (vardiya). — *Uzun sohbetler kararları unuttu.*
 
@@ -99,11 +99,11 @@ disable-model-invocation: true
 - **T28.** Hat dalları `lane/` önekiyle açılır; adı hat kaydına yazılır. Kule her açılışta önekli dalları kayıtlarla karşılaştırır, kayıtsız olanı adıyla bildirir, engellemez; öneksiz dal eski düzenindir. — *Önek iki düzeni ayırır.*
 
 ## 6. Brif, risk, model seviyesi
-- **T29.** Brif iş türüne göre hazırlanır (sıfırdan modül, yarım modül, modüle ek, küçük düzeltme), "bu işte kişiden gerekenler" ile başlar, risk kademesi taşır, hattın ilk işini ve beklenen sonucunu adlandırır; adımlar hat açılış standardındadır (sonraki başlık). — *Geliştirici ilk işini baştan bilmeli.*
+- **T29.** Brif iş türüne göre hazırlanır (sıfırdan modül, yarım modül, modüle ek, küçük düzeltme), "bu işte kişiden gerekenler" ile başlar, risk kademesi taşır, hattın ilk işini ve beklenen sonucunu adlandırır; adımlar takım komutundadır (`/ees-lane`). — *Geliştirici ilk işini baştan bilmeli.*
 - **T30.** Tek risk sözlüğü: düşük ve yüksek. Yüksek: güvenlik, kiracı ayrımı, kimlik ve yetki, para, veri göçü, modüller arası yazma, silme, geri alınamaz etki. **Yüksek etkili**: yüksek riskin herkesi durdurabilecek kısmı (onay akışı, komut freni, birleştirmeyi durduran kontrol, güvenlik). Denetim: düşük = bir ipucusuz denetim; yüksek = ayrıca bir üst seviye önerisi (T31), pakette MP33; yüksek etkili = ayrıca ikinci araç ve kişinin onayı. — *Listeler farklıydı.*
 - **T31.** Kule her iş için model seviyesi (üst, standart, hafif) ve efor önerir: en ucuz yeterli seviye; yüksek riskte ve kalite hatasından sonra bir üst. Kararı geliştirici verir; neden yazmaz, en pahalı seviyede bile onay gerekmez. — *Sahibin kararı; token maliyeti.*
 - **T32.** Aracın seviye eşlemesi doğrulanmamışsa kule kaydına "doğrulanmadı" yazılır ve araç başına bir kez sorulur. — *Her işte sormak adım ekler.*
-- **T33.** Kule işe yalnız T30'daki etiketi koyar; inceleme ayrıntısı hat kartında olacak. — *İki yerde duran ayrışır.*
+- **T33.** Kule işe yalnız T30'daki etiketi koyar; inceleme ayrıntısı takım kartı `lane.md`'dedir. — *İki yerde duran ayrışır.*
 
 ## 7. Durdurma ve izleme
 - **T34.** "Durdurma istendi" ile "durduruldu" ayrıdır. Kule isteği hattın kaydına yazar; oturumu o bilgisayardaki kişi durdurur ve bildirir. Teyit gelmeden "durduruldu" yazılmaz. — *Kule başka oturumu durduramaz.*
@@ -164,7 +164,7 @@ Girdinin tek biçimi: `yazar · tür · YYYY-AA-GG SS:DD · metin`; yazar rol ya
   takımın geliştiricisine sorulanı kule o geliştiricinin hattına (birden çoksa sorunun andığı modülünkine; belli değilse
   sahibe sorar) `soru` türüyle aktarır: `kule: · soru · <zaman> · MOD-0359 takımının sorusu: "<soru>" · talimat değil,
   karar kişinin`. Sahibin bekleyen işlerine yalnız sessizlik süresinden uzun cevapsız kalırsa, "süresi geçti" işaretiyle
-  girer. Kule iş sorusunu cevaplamaz. Takımların bu alanı yazımı hat komutuyla tanımlanacak (henüz kurulmadı).
+  girer. Kule iş sorusunu cevaplamaz. Takımın yazımı takım komutundadır (`/ees-lane`).
 - Atama: `kule: · atama · 2026-11-19 10:30 · G-02 · <modül> · sahibin sözüyle` (sıra sabit). Geliştiricinin etkin
   hatları = atamada kodu geçen açık hatlar. Bekleyen onaylar = sonrasında cevabı olmayan
   "onay bekliyor" girdileri.
@@ -284,7 +284,7 @@ dahil) ötesini okumaz, "okunabilir sürüm gerekiyor" der; gövdede daha sıkı
 | Ne | Claude Code | Komutu olmayan araç |
 |---|---|---|
 | Kule | `/ees-ct` | `.ees/skills/ct/SKILL.md` |
-| Hat | `/ees-lane` (henüz kurulmadı) | henüz kurulmadı |
+| Hat (takım) | `/ees-lane <modül> <iş türü>` | `.ees/cards/lane.md` ve `.ees/skills/lane/SKILL.md` |
 | Modül araştırması | `Explore` yardımcısında `/ees-module-research` adımları | `.ees/skills/module-research/SKILL.md`, ayrı salt okunur oturumda |
 | Planlama | `/ees-plan` | `.ees/skills/plan/SKILL.md` |
 | Bekleyen iş kutusu | gömülü pencere (görsel araç `show_widget`; önce aracın kılavuzu okunur); buton `sendPrompt` ile sahibin mesajını gönderir; kutu çizgi resmiyle metin olarak yazılmaz | şablondaki düz metin biçimi |

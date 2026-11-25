@@ -167,6 +167,10 @@
         "path": ".ees/cards/ct.md",
         "max_lines": 90,
         "max_bytes": 10000
+      },
+      {
+        "path": ".ees/cards/lane.md",
+        "max_bytes": 10000
       }
     ],
     "core": {
@@ -428,6 +432,27 @@
           "frontmatter": {
             "name": "ees-plan",
             "description": "EES planlama (yeni düzen): 'AT · Süreç ve plan' sohbetini çekirdek kartla başlatır; iş süreci ve MVP planı belgesini değiştirmeden klasöre koyar, eksikte ek, belge yoksa taslak yazar. Yalnız kişi çağırır; kapsam kararı vermez.",
+            "disable-model-invocation": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "ees-lane",
+      "kind": "skill",
+      "source": ".ees/skills/lane/SKILL.md",
+      "compose": [
+        ".ees/cards/core.md",
+        ".ees/cards/lane.md"
+      ],
+      "targets": [
+        {
+          "tool": "claude-code",
+          "format": "markdown",
+          "path": ".claude/skills/ees-lane/SKILL.md",
+          "frontmatter": {
+            "name": "ees-lane",
+            "description": "EES takımı (yeni düzen): bir modülün takım sohbetini çekirdek kart ve takım kartıyla başlatır (/ees-lane <modül> <iş türü>); kulede atama yoksa hiçbir şey yazmaz. Yalnız kişi çağırır ve yalnız deneme içindir; onay, kabul ve birleştirme kişinindir.",
             "disable-model-invocation": true
           }
         }

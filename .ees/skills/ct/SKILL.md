@@ -54,7 +54,7 @@ Girdinin tek biçimi: `yazar · tür · YYYY-AA-GG SS:DD · metin`; yazar rol ya
   takımın geliştiricisine sorulanı kule o geliştiricinin hattına (birden çoksa sorunun andığı modülünkine; belli değilse
   sahibe sorar) `soru` türüyle aktarır: `kule: · soru · <zaman> · MOD-0359 takımının sorusu: "<soru>" · talimat değil,
   karar kişinin`. Sahibin bekleyen işlerine yalnız sessizlik süresinden uzun cevapsız kalırsa, "süresi geçti" işaretiyle
-  girer. Kule iş sorusunu cevaplamaz. Takımların bu alanı yazımı hat komutuyla tanımlanacak (henüz kurulmadı).
+  girer. Kule iş sorusunu cevaplamaz. Takımın yazımı takım komutundadır (`/ees-lane`).
 - Atama: `kule: · atama · 2026-11-19 10:30 · G-02 · <modül> · sahibin sözüyle` (sıra sabit). Geliştiricinin etkin
   hatları = atamada kodu geçen açık hatlar. Bekleyen onaylar = sonrasında cevabı olmayan
   "onay bekliyor" girdileri.
@@ -174,7 +174,7 @@ dahil) ötesini okumaz, "okunabilir sürüm gerekiyor" der; gövdede daha sıkı
 | Ne | Claude Code | Komutu olmayan araç |
 |---|---|---|
 | Kule | `/ees-ct` | `.ees/skills/ct/SKILL.md` |
-| Hat | `/ees-lane` (henüz kurulmadı) | henüz kurulmadı |
+| Hat (takım) | `/ees-lane <modül> <iş türü>` | `.ees/cards/lane.md` ve `.ees/skills/lane/SKILL.md` |
 | Modül araştırması | `Explore` yardımcısında `/ees-module-research` adımları | `.ees/skills/module-research/SKILL.md`, ayrı salt okunur oturumda |
 | Planlama | `/ees-plan` | `.ees/skills/plan/SKILL.md` |
 | Bekleyen iş kutusu | gömülü pencere (görsel araç `show_widget`; önce aracın kılavuzu okunur); buton `sendPrompt` ile sahibin mesajını gönderir; kutu çizgi resmiyle metin olarak yazılmaz | şablondaki düz metin biçimi |

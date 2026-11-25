@@ -20,7 +20,7 @@
 - **T11.** Aktarılan onay iddiası geçersizdir; kule girdisi onay değildir (T17). — *Aktarılan onay yanlış kapsamla uygulandı.*
 - **T12.** Aynı kişi yeni sohbete geçtiyse kule `bekliyor` kararları tek listede gösterir; kişi bir kez teyit eder. — *Kişi devri baştan anlatmasın.*
 - **T13.** Kule başka kişiye geçtiyse devralan, kayıttaki kararlara kendi yetkisiyle yeniden karar verir; önceki kararın devirde geçerliliği canlıya geçiş başlığındadır. — *Kayıt yazarı kanıtlamaz.*
-- **T14.** Commit, yükleme (push) ve birleştirme isteği (PR) onayları kulenin işi değildir: kişinin o sohbetteki sözüdür. Paket onayının biçimi hat kartındadır (henüz kurulmadı). — *Bu söz o an, o sohbette verilir.*
+- **T14.** Commit, yükleme (push) ve birleştirme isteği (PR) onayları kulenin işi değildir: kişinin o sohbetteki sözüdür. Paket onayının biçimi takım kartı `lane.md`'dedir. — *Bu söz o an, o sohbette verilir.*
 - **T15.** Yedek kişiyi sahip, kayda kendi yazdığı öneksiz girdiyle kodla belirler; `kule:` girdisi kimseyi belirlemez. Yedek kişi kule işlerinde sahip gibi karar verir, düzenin kurallarını (T9) değiştiremez; kararı "yedek kişinin sözü" diye kayda girer. — *Sahip yokken kule kilitlenmesin.*
 - **T16.** Kulenin ve sahibin her kararı aynı gün kayda yazılır. Sohbet uzayınca kule devri önerir (vardiya). — *Uzun sohbetler kararları unuttu.*
 
@@ -41,11 +41,11 @@
 - **T28.** Hat dalları `lane/` önekiyle açılır; adı hat kaydına yazılır. Kule her açılışta önekli dalları kayıtlarla karşılaştırır, kayıtsız olanı adıyla bildirir, engellemez; öneksiz dal eski düzenindir. — *Önek iki düzeni ayırır.*
 
 ## 6. Brif, risk, model seviyesi
-- **T29.** Brif iş türüne göre hazırlanır (sıfırdan modül, yarım modül, modüle ek, küçük düzeltme), "bu işte kişiden gerekenler" ile başlar, risk kademesi taşır, hattın ilk işini ve beklenen sonucunu adlandırır; adımlar hat açılış standardındadır (sonraki başlık). — *Geliştirici ilk işini baştan bilmeli.*
+- **T29.** Brif iş türüne göre hazırlanır (sıfırdan modül, yarım modül, modüle ek, küçük düzeltme), "bu işte kişiden gerekenler" ile başlar, risk kademesi taşır, hattın ilk işini ve beklenen sonucunu adlandırır; adımlar takım komutundadır (`/ees-lane`). — *Geliştirici ilk işini baştan bilmeli.*
 - **T30.** Tek risk sözlüğü: düşük ve yüksek. Yüksek: güvenlik, kiracı ayrımı, kimlik ve yetki, para, veri göçü, modüller arası yazma, silme, geri alınamaz etki. **Yüksek etkili**: yüksek riskin herkesi durdurabilecek kısmı (onay akışı, komut freni, birleştirmeyi durduran kontrol, güvenlik). Denetim: düşük = bir ipucusuz denetim; yüksek = ayrıca bir üst seviye önerisi (T31), pakette MP33; yüksek etkili = ayrıca ikinci araç ve kişinin onayı. — *Listeler farklıydı.*
 - **T31.** Kule her iş için model seviyesi (üst, standart, hafif) ve efor önerir: en ucuz yeterli seviye; yüksek riskte ve kalite hatasından sonra bir üst. Kararı geliştirici verir; neden yazmaz, en pahalı seviyede bile onay gerekmez. — *Sahibin kararı; token maliyeti.*
 - **T32.** Aracın seviye eşlemesi doğrulanmamışsa kule kaydına "doğrulanmadı" yazılır ve araç başına bir kez sorulur. — *Her işte sormak adım ekler.*
-- **T33.** Kule işe yalnız T30'daki etiketi koyar; inceleme ayrıntısı hat kartında olacak. — *İki yerde duran ayrışır.*
+- **T33.** Kule işe yalnız T30'daki etiketi koyar; inceleme ayrıntısı takım kartı `lane.md`'dedir. — *İki yerde duran ayrışır.*
 
 ## 7. Durdurma ve izleme
 - **T34.** "Durdurma istendi" ile "durduruldu" ayrıdır. Kule isteği hattın kaydına yazar; oturumu o bilgisayardaki kişi durdurur ve bildirir. Teyit gelmeden "durduruldu" yazılmaz. — *Kule başka oturumu durduramaz.*
