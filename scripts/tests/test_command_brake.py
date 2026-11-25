@@ -230,6 +230,55 @@ class DirectoryScope(unittest.TestCase):
             ("M", "env -C {F} bash -c 'git commit -m x'", None), ("M", "env -C ~other git commit -m x", None),
         ])
 
+    # {D} is the other worktree. OUTSIDE: the command after the shape runs in the session's directory.
+    OUTSIDE = ["{{ cd {D}; }} | cat; ", "{{ cd {D}; }} & wait; ", "while true; do cd {D}; break; done | cat; ",
+               "if true; then cd {D}; fi | cat; ", "for d in x; do cd {D}; done & wait; ",
+               "case x in x) cd {D} ;; esac | cat; ", "cd {D} && git status & wait; ", "cat /dev/null | cd {D}; ",
+               "until false; do cd {D}; break; done | cat; ", "if true; then cd {D}; else :; fi & wait; "]
+    # INSIDE: the command runs in {D}; PERSIST: a compound that is neither piped nor sent to the background keeps it
+    INSIDE = ["cat f | {{ cd {D}; GIT; }}", "{{ cd {D}; GIT; }} | cat", "{{ cd {D}; GIT; }} & wait",
+              "while true; do cd {D}; GIT; break; done | cat"]
+    PERSIST = ["{{ cd {D}; }}; ", "if true; then cd {D}; fi; ", "for d in a; do cd {D}; done; ",
+               "while true; do cd {D}; break; done; ", "case x in x) cd {D} ;; esac; ", "{{ cd {D}; }} && ",
+               "{{ {{ cd {D}; }}; }}; "]
+
+    def both(self, shapes, git, judged_in_d):
+        """Each shape from both sessions: the escape (the real target is main) is denied, the mirror image passes."""
+        for shape in shapes:
+            c = shape.replace("GIT", git) if "GIT" in shape else shape + git
+            if judged_in_d:
+                self.check([("F", c.replace("{D}", "{M}"), "deny"), ("M", c.replace("{D}", "{F}"), None)])
+            else:
+                self.check([("M", c.replace("{D}", "{F}"), "deny"), ("F", c.replace("{D}", "{M}"), None)])
+
+    def test_reviewer_compound_in_a_pipeline(self):
+        self.check([("M", "{{ cd ../feature; }} | cat; git commit -m audit", "deny"),
+                    ("F", "{{ cd ../main; }} | cat; git commit -m audit", None),
+                    ("M", "{{ cd ../feature; }} & wait; git commit -m audit", "deny"),
+                    ("F", "{{ cd ../main; }} & wait; git commit -m audit", None)])
+
+    def test_piped_or_backgrounded_compound_runs_apart(self):
+        for git in ("git commit -m x", "git push", "git push origin HEAD"):
+            self.both(self.OUTSIDE, git, judged_in_d=False)
+
+    def test_command_inside_a_piped_compound_is_judged_inside(self):
+        for git in ("git commit -m x", "git push"):
+            self.both(self.INSIDE, git, judged_in_d=True)
+
+    def test_compound_in_the_current_shell_keeps_its_cd(self):
+        for git in ("git commit -m x", "git push"):
+            self.both(self.PERSIST, git, judged_in_d=True)
+
+    def test_nested_compounds(self):
+        self.check([("M", "{{ {{ cd {F}; }} | cat; git commit -m x; }}", "deny"),
+                    ("F", "{{ {{ cd {M}; }} | cat; git commit -m x; }}", None),
+                    ("F", "( {{ cd {M}; }}; git commit -m x ) ; git status", "deny"),
+                    ("M", "( {{ cd {F}; }}; git commit -m x ) ; git status", None),
+                    ("M", "( {{ cd {F}; }}; git status ) ; git commit -m y", "deny"),
+                    ("F", "( {{ cd {M}; }}; git status ) ; git commit -m y", None),
+                    ("M", "if true; then {{ cd {F}; }} | cat; fi; git commit -m x", "deny"),
+                    ("F", "if true; then {{ cd {M}; }} | cat; fi; git commit -m x", None)])
+
     def test_push_on_main_follows_the_directory(self):
         for c in DENY_ON_MAIN:
             self.check([("F", "cd {M} && " + c, "deny"), ("M", "(cd {F}); " + c, "deny"),

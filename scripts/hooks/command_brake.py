@@ -18,9 +18,10 @@ The command is tokenised with shlex, so text inside a commit message or a grep p
 command; a pre-pass drops shell comments (an unquoted `#` at a word start, to the end of its line) and keeps quoted
 operator characters inside their word. `bash -c "..."`, `env`, `nohup`, `sudo`, `xargs`, `time` wrappers, `git -C <dir>`
 and the wrappers' own directory options (`env -C`/`--chdir`, `sudo -D`/`--chdir`) are followed.
-Directory (C1, 2026-11-25): `cd`/`pushd`/`popd` move it for later commands of the same shell (`;`, `&&`, `||`, `{ }`,
-`eval`); a `( ... )` subshell and a `bash -c` shell start from it and their moves end with them; a `cd` in a pipeline
-or before `&` moves nothing. A leading `~`, `$HOME` or `${HOME}` is the brake's own home; `~user`, other `$VAR`,
+Directory (C1, 2026-11-25): `cd`/`pushd`/`popd` move it for later commands of the same shell (`;`, `&&`, `||`,
+`eval`, and `{ }`, `if`, loops, `case` that are neither piped nor sent to the background); a `( ... )` subshell, a
+`bash -c` shell, every element of a pipeline (`|`, `|&`) and an and-or list sent to the background with `&` start
+from it and their moves end with them; a command inside such an element is judged where the element took it. A leading `~`, `$HOME` or `${HOME}` is the brake's own home; `~user`, other `$VAR`,
 backticks, globs, `cd -` or no operand make it unknown: the branch is unknown and the branch rules pass (fail-open)
 until an absolute `cd`. Every branch rule (push, commit, also `git -C`) reads this directory. Leading `if`, `then`,
 `elif`, `else`, `do`, `while`, `until`, `!`, `{`, `}` of a command are skipped, so the command after them is judged.
@@ -31,7 +32,7 @@ Known limit: a person can switch hooks off locally -- this is a net against agen
 Known limits of the three local rules (2026-11-25): `git add :/`, `git add *` and `git commit -a` are not bulk-staging
 matches; the branch rules do not read `--git-dir` or `GIT_DIR=` (fail-open); `cd` into a folder that does not exist yet
 or is not a repository passes; `cd x || y` counts the `cd` as done; zsh runs the last element of a pipeline in the
-current shell, the brake does not; `git commit --help` on main is refused; `env -S` strings are not followed; an escaped quote inside `$'...'` ends the quote for the brake;
+current shell, the brake does not (bash without lastpipe does not either); nested `case` patterns are not tracked; `git commit --help` on main is refused; `env -S` strings are not followed; an escaped quote inside `$'...'` ends the quote for the brake;
 a heredoc body line is read as a command, so a body line such as `git add .` is refused (deliberate: the body of
 `bash <<EOF` does run).
 """
@@ -47,7 +48,9 @@ import sys
 SEPARATORS = {";", "&&", "||", "|", "&", "(", ")", "|&", ";;"}
 OPS = ("&>>", "<<<", ";;", "&&", "||", "|&", ">>", "<<", ">&", "<&", "&>", ">|", ";", "&", "|", "(", ")", "<", ">")
 PIPES = {"|", "|&"}
-HEADS = {"{", "}", "if", "then", "elif", "else", "do", "while", "until", "!"}
+HEADS = {"then", "elif", "else", "do", "!"}
+OPENERS = {"{", "if", "while", "until", "for", "select", "case"}
+CLOSERS = {"}", "fi", "done", "esac"}
 HIDE = {c: chr(0xE000 + i) for i, c in enumerate("();&|<>\n")}   # private-use placeholders for quoted operators
 SHOW = {ord(v): k for k, v in HIDE.items()}
 UNKNOWN = object()   # a directory the brake cannot know (`cd ~/x`, `cd "$D"`, `cd -`): its branch is unknown
@@ -430,23 +433,68 @@ class Brake:
             items = pieces(command)
         except ValueError:
             return None  # unbalanced quotes: let it through, the shell would fail anyway
-        found, subshells = None, []
-        for k, seg in enumerate(items):
-            if isinstance(seg, str):   # an operator; `( ... )` is a subshell: its `cd` ends at `)`
-                if seg == "(":
-                    subshells.append((self.cwd, self.stack))
-                elif seg == ")" and subshells:
-                    self.cwd, self.stack = subshells.pop()
+        # One frame per nesting level: `(` (a subshell, restored at `)`) or a compound command (`{`, `if`, a loop,
+        # `case`: same shell). Each frame remembers the state at the start of its current and-or list and pipeline.
+        # A pipeline element or a list sent to the background with `&` runs in a subshell: at `|` the next element
+        # starts from the pipeline's start state, a pipeline of several elements leaves that state behind it, and
+        # `&` restores the list's start state.
+        found, state = None, lambda: (self.cwd, self.stack)
+        frames = [{"kind": "", "list": state(), "pipe": state(), "multi": False}]
+        case_pattern = False
+
+        def restore(st):
+            self.cwd, self.stack = st
+
+        def end_pipeline(f):
+            if f["multi"]:
+                restore(f["pipe"])
+            f["multi"], f["pipe"] = False, state()
+
+        def push(kind):
+            frames.append({"kind": kind, "list": state(), "pipe": state(), "multi": False, "saved": state()})
+
+        for seg in items:
+            f = frames[-1]
+            if isinstance(seg, str):   # an operator
+                if seg in PIPES:
+                    f["multi"] = True
+                    restore(f["pipe"])
+                elif seg in ("&&", "||"):
+                    end_pipeline(f)
+                elif seg in (";", ";;", "&"):
+                    end_pipeline(f)
+                    if seg == "&":
+                        restore(f["list"])
+                    f["list"] = f["pipe"] = state()
+                    case_pattern = case_pattern or (seg == ";;" and f["kind"] == "case")
+                elif seg == "(" and not case_pattern:
+                    push("(")
+                elif seg == ")" and case_pattern and f["kind"] == "case":
+                    case_pattern = False   # end of a case pattern, not of a subshell
+                elif seg == ")" and any(x["kind"] == "(" for x in frames):
+                    while frames[-1]["kind"] != "(":
+                        frames.pop()
+                    restore(frames.pop()["saved"])
                 continue
-            while seg and seg[0] in HEADS:   # brace group (same shell) and reserved words at the head only
-                seg = seg[1:]
+            judge = not case_pattern
+            while seg and seg[0] in HEADS | OPENERS | CLOSERS:   # reserved words at the head of a command only
+                head, seg = seg[0], seg[1:]
+                if head in CLOSERS and len(frames) > 1 and frames[-1]["kind"] not in ("", "("):
+                    end_pipeline(frames[-1])
+                    case_pattern = False
+                    frames.pop()
+                elif head in OPENERS:
+                    push(head)
+                    if head in ("for", "select", "case"):   # `for x in ...`, `case x in pat`: no command here
+                        judge, case_pattern = False, head == "case"
+                        break
+            if not judge:
+                continue
             words = seg
             while words and (words[0] in ("builtin", "command") or re.match(r"^[A-Za-z_][A-Za-z0-9_]*=", words[0])):
                 words = words[1:]
             if words and words[0] in ("cd", "pushd", "popd"):
-                before, after = items[k - 1] if k else "", items[k + 1] if k + 1 < len(items) else ""
-                if before not in PIPES and after not in PIPES and after != "&":   # a pipe or `&` runs it apart
-                    self.chdir(words)
+                self.chdir(words)
                 continue
             v = self.argv(seg, depth)
             if v and v[0] == "deny":
