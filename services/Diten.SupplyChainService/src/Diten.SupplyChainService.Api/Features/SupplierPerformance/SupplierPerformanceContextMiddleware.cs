@@ -2,7 +2,7 @@ using System.Text;
 using System.Text.Json;
 using Diten.SupplyChainService.Application.Common;
 using Diten.SupplyChainService.Application.Features.SupplierPerformance;
-using Diten.SupplyChainService.Infrastructure.Features.SupplierPerformance;
+using Diten.SupplyChainService.Infrastructure.Authorization;
 namespace Diten.SupplyChainService.Api.Features.SupplierPerformance;
 
 /// <summary>
@@ -55,8 +55,11 @@ public sealed class SupplierPerformanceContextMiddleware(RequestDelegate next, I
 
     public async Task InvokeAsync(HttpContext http, SupplierPerformanceRequestContext context, RequestContext loggingContext, ILegalEntityScopeValidator legalEntities)
     {
-        var permission = http.GetEndpoint()?.Metadata.GetMetadata<SupplierPerformancePermissionAttribute>();
-        if (permission is null) { await next(http); return; }
+        // Fail closed: no action runs on this path without passing the gate. A routed endpoint without [HasPermission] (a new action that
+        // forgot it, or the framework's 405 endpoint) is refused at stage 2; a request no route matched answers 404 NOT_FOUND here.
+        var endpoint = http.GetEndpoint();
+        var permission = endpoint?.Metadata.GetMetadata<HasPermissionAttribute>();
+        var scopeNotFound = endpoint is null ? SupplierPerformanceErrorCodes.NotFound : SupplierPerformanceScopeNotFoundAttribute.For(endpoint);
         var validCorrelation = Header(http.Request, "X-Correlation-Id", out var correlation);
         context.CorrelationId = validCorrelation ? correlation : Guid.NewGuid();
         http.Response.Headers["X-Correlation-Id"] = context.CorrelationId.ToString();
@@ -67,12 +70,13 @@ public sealed class SupplierPerformanceContextMiddleware(RequestDelegate next, I
             if (status == 401) http.Response.Headers.WWWAuthenticate = "Bearer";
             await http.Response.WriteAsJsonAsync(SupplierPerformanceContractError.Create(code, status, context.CorrelationId));
         }
+        if (endpoint is null) { await Error(404, SupplierPerformanceErrorCodes.NotFound); return; }
         // 1
         var authorization = http.Request.Headers.Authorization;
         if (authorization.Count != 1 || http.User.Identity?.IsAuthenticated != true) { await Error(401, SupplierPerformanceErrorCodes.Unauthenticated); return; }
         // 2
         if (!UniqueSignedContextFields(authorization[0]!) || !Claim(http, "tenant_id", out var tenant) || !Claim(http, "sub", out var actor)
-            || !http.User.HasClaim("permission", permission.Permission)) { await Error(403, SupplierPerformanceErrorCodes.Forbidden); return; }
+            || permission is null || !permission.Permissions.Any(p => http.User.HasClaim("permission", p))) { await Error(403, SupplierPerformanceErrorCodes.Forbidden); return; }
         // 3
         if (!validCorrelation || !Header(http.Request, "X-Tenant-Id", out var headerTenant) || !Header(http.Request, "X-Legal-Entity-Id", out var legalEntity))
         { await Error(400, SupplierPerformanceErrorCodes.InvalidRequest); return; }
@@ -89,11 +93,11 @@ public sealed class SupplierPerformanceContextMiddleware(RequestDelegate next, I
             }
         }
         // 3a
-        if (tenant != headerTenant) { await Error(404, permission.ScopeNotFoundCode); return; }
+        if (tenant != headerTenant) { await Error(404, scopeNotFound); return; }
         // 3b — R-2: the company comes only from X-Legal-Entity-Id; MDM says whether it is the tenant's and Active.
         switch (await legalEntities.ValidateAsync(tenant, legalEntity, authorization[0]!, context.CorrelationId, http.RequestAborted))
         {
-            case LegalEntityScopeOutcome.NotReferenceable: await Error(404, permission.ScopeNotFoundCode); return;
+            case LegalEntityScopeOutcome.NotReferenceable: await Error(404, scopeNotFound); return;
             case LegalEntityScopeOutcome.Unavailable: await Error(503, SupplierPerformanceErrorCodes.DependencyUnavailable); return;
         }
         // 4 (path, query, media type; the body schema is the validator's)
