@@ -6,6 +6,8 @@ Artifact/ArtifactData aracı bu ortamda yok; kullanıcının verdiği claude.ai 
 
 ## Güncel odak
 
+- **Belge:** S-86 üreticisinin gerçek require kapısı 0; normal v1.1 prompt kapısı keşif aracının CRLF/Git-LF kaynak hash farkını reddetti. Orijinal Git baytlarıyla dış kopyadan yeni keşif ve üretim araç-sürüm denetimi yapıldı, yöntem bağımsız UYGUN. v1.2 normal kapısı beklenir; yazar henüz başlamadı. Kayıt: `docs/records/audits/2026-11/pvg-s86-dispatch-01/DOR-UPDATE-02.md`.
+
 - **Karar:** Kullanıcı 25 Kasım’da bağımsız incelenmiş S-86 v3 planını «onaylıyorum devam et» ile onayladı. Yeni `WP-0230-S86-PRODUCER-01` yalnız tek audit betiği teslimidir; READY; DoR tamam, henüz dağıtılmadı. Yazar/bağımsız ölçücü ayrılır; gerçek require/HIGH PQG ve runtime öncesi gerçek RED beklenir. Onay: `docs/records/decisions/2026-11/pvg-mod0230-s86-verification-approval-01.md`.
 
 - **Karar:** PR #460, 25 Kasım 11:25:42 Asia/Baku'da GMG-ERP (K3, HIGH) tarafından merge commit ile main'e alındı. Yazar ElikPenco (K5) ile farklı kişi şartı doğrulandı. Katı main paket onay kapısı 0; insan adımı tamamlandı.

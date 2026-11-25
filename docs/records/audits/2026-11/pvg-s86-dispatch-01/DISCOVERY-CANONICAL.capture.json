@@ -1,0 +1,15 @@
+{
+  "argv": [
+    "C:/Users/epenc/AppData/Local/Programs/Python/Python313/python.exe",
+    "-B",
+    "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\GOVERNANCE-REVALIDATION-EXECUTION-01\\CANONICAL-DISCOVERY-TOOL\\.antigravity\\scripts\\verify_module_id.py",
+    "C:\\Users\\epenc\\.codex\\worktrees\\pvg-ct-handoff\\ERP-vNext-git",
+    "--discover",
+    "Case Intake & Triage"
+  ],
+  "started_utc": "2026-11-25T10:28:57.942141+00:00",
+  "finished_utc": "2026-11-25T10:29:16.335780+00:00",
+  "exit": 3,
+  "stdout_sha256": "0ffe7f20199bab89872bfff068bc871d914c5db98898e233d2d3f806880bd548",
+  "retry_reason": "prior Windows checkout CRLF script hash differed from immutable Git producer; unchanged canonical Git bytes used externally"
+}
