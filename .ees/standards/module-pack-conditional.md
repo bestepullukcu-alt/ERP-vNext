@@ -56,7 +56,7 @@ sayfa yardımı ve tur; seçim listesi kaynağı (platform lookup); menü anahta
 gerekiyor mu ve tekli Mongo'da ne olur.
 
 ### `rota` — Rota
-**Ne zaman:** yeni ağ geçidi rotası gerekiyor. **En az:** var olan rota yeter mi; gerekiyorsa `integration-agent` işi (paket
+**Ne zaman:** yeni ağ geçidi rotası gerekiyor. **En az:** var olan rota yeter mi; gerekiyorsa `ees-integration` işi (paket
 `ocelot.json` yazmaz).
 
 ### `dis-sistem` — Dış sistem

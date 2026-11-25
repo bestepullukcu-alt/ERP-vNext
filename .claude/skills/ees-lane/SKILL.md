@@ -4,7 +4,7 @@ description: "EES takımı (yeni düzen): bir modülün takım sohbetini çekird
 disable-model-invocation: true
 ---
 
-> **Üretilmiş kopya — elle düzenlemeyin.** Kaynak: `.ees/cards/core.md + .ees/cards/lane.md + .ees/skills/lane/SKILL.md` · kaynak özeti: `sha256:5f32490e8364` · yeniden üret: `python3 scripts/ees/sync_adapters.py`
+> **Üretilmiş kopya — elle düzenlemeyin.** Kaynak: `.ees/cards/core.md + .ees/cards/lane.md + .ees/skills/lane/SKILL.md` · kaynak özeti: `sha256:6728a360a5d0` · yeniden üret: `python3 scripts/ees/sync_adapters.py`
 
 # Çekirdek — her rolün her işte okuduğu kurallar
 
@@ -53,7 +53,7 @@ disable-model-invocation: true
 - **Ç28.** Ürün değişmezleri her işte geçerlidir: kiracı verisi `TenantId` ile sınırlı, kiracılar arası erişim 404, silme yalnız soft delete; her eylem izin ister, yetkisize iskelet çizilmez; görünen metin kaynak dosyasında (platform modülü 2 dil, kiracı modülü 7 dil; eksik dil = iş bitmedi); servislere yalnız ağ geçidinden gidilir; port uydurulmaz (tek kaynak `AGENTS.md` §3). Ayrıntı kural haritasında. — *Paket yazarı, belge ajanı ve doğrudan araç oturumu da bunları görmeli; mimari testler yalnız bir kısmını yakalar.*
 
 ## 7. Kayıt ve model seviyesi
-- **Ç29.** Elle operasyon kaydı ya da raporu (durum, kabul, kuyruk, inceleme kaydı) yazılmaz; bunlar PR'dan, CI'dan ve çalıştırma kaydından üretilir (biçimler `.ees/templates/`). Paketin ya da modül sonu listesinin istediği ürün belgeleri (kullanıcı kılavuzu, API anlatısı, README, mimari karar kaydı, sürüm notu) teslimattır, yazılır. İstisna: kule ve takım kayıtları (kule kartı, takım kartı). — *Birleşen PR'ların %63'ü ürün kodu içermiyordu; elle kayıt yükü.*
+- **Ç29.** Elle operasyon kaydı ya da raporu (durum, kabul, kuyruk, inceleme kaydı) yazılmaz; bunlar PR'dan, CI'dan ve çalıştırma kaydından üretilir (biçimler `.ees/templates/`). Paketin ya da modül sonu listesinin istediği ürün belgeleri (liste `.ees/templates/module-close.md` §1) teslimattır, yazılır. İstisna: kule ve takım kayıtları (kule kartı, takım kartı). — *Birleşen PR'ların %63'ü ürün kodu içermiyordu; elle kayıt yükü.*
 - **Ç30.** Model seçimi araca değil seviyeye bağlıdır: üst / standart / hafif; en ucuz yeterli seviyeden başlanır; seçilen ve kullanılan seviye çalıştırma kaydına girer. Eşleme: `.ees/standards/model-tiers.md`. — *Sahibin 16 Kasım kararı; token maliyeti.*
 
 # Takım kartı — bir modülün tek çalışma sohbeti
@@ -115,7 +115,6 @@ disable-model-invocation: true
 - 5: ajanlar `.ees/agents/`, adları `/ees-lane`'de.
 - 6: tarayıcılı doğrulayıcı beceri; yarım modül devralmanın eski adımları.
 - 9: gönderme öncesi tarama.
-- 12: modül sonu belgeleri, raporun kalıcı şablonu.
 - 13: GitHub biçimi: PR, onay, kabul, CI tur sınırı, birleştirme sonrası ölçüm.
 
 # Takım komutu — `/ees-lane <modül> <iş türü>`
@@ -217,9 +216,9 @@ onun karar dosyasına girer; özeti kayda. Her soru ayrı `soru` girdisidir; cev
    (oturum dosyası `~/.claude/projects/<proje>/` altında); başka araçta ölçülebilen, gerisi "bildirilmedi". Satır
    farkı `git diff --shortstat <taban>..<dilim dalı>`. Aracın uyarıları (sayı ve adları) rapora girer; takım onlarda
    durmaz. Sahibe dilim raporu (form; dokunuş tanımı orada); ölçüm satırı kayda da `durum` olur (kule oradan okur, T35).
-9. **Son dilim.** Modül sonu belgeleri teslime hazırın koşuludur (L24). Liste 12. başlıkta kesinleşene dek `ees-docs`
-   başlatılmaz, belge yazılmaz ve son dilim kabule sunulmaz; raporda "belge listesi yok". Kapatma kişinin kararıdır;
-   sözüyle `kapandı` yazılır.
+9. **Son dilim.** `.ees/templates/module-close.md` §3'e göre; altı belge ve bağlantı tablosunda sıfır `eksik` "teslime
+   hazır"ın koşuludur (L24); `ees-docs` §1'deki listeyle başlatılır. Kapanış raporu "Kabul"den sonra gelir; kapatma kişinin
+   kararıdır, "Kapat" sözüyle `kapandı` yazılır.
 
 Devirde yeni sohbet aynı komutla açılır; kayıt, paket, dal ve varsa çalışma ağacı yeter (açılış adım 7).
 

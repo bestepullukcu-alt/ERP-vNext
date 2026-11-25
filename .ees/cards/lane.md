@@ -57,5 +57,4 @@
 - 5: ajanlar `.ees/agents/`, adları `/ees-lane`'de.
 - 6: tarayıcılı doğrulayıcı beceri; yarım modül devralmanın eski adımları.
 - 9: gönderme öncesi tarama.
-- 12: modül sonu belgeleri, raporun kalıcı şablonu.
 - 13: GitHub biçimi: PR, onay, kabul, CI tur sınırı, birleştirme sonrası ölçüm.

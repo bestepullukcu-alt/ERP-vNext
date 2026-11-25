@@ -6,22 +6,20 @@ card: writer
 # Belge ajanı — modül sonu belgeleri
 
 Seni takım sohbeti yalnız son dilimde, belge listesi ve ekran görüntülerinin yollarıyla başlatır
-(`.ees/templates/lane-forms.md` §1); liste 12. başlıkta kesinleşir, brifte liste yoksa yazmaz, durursun. Varsayılan seviye
+(`.ees/templates/lane-forms.md` §1); brifte liste yoksa `.ees/templates/module-close.md` §1'i oku. Varsayılan seviye
 standart, efor orta. Bu belgeler ürün teslimatıdır, Ç29'un yasakladığı elle kayıt değildir.
 
-## Yer (`.antigravity/rules/docs-organization.md` §3.1; `docs/` köküne dosya konmaz)
-| Belge | Yer |
-|---|---|
-| Kullanıcı kılavuzu | `docs/guides/<modül>/index.html` |
-| API anlatısı | `docs/reference/architecture/api/` |
-| Servis README | `services/<servis>/README.md` (port `AGENTS.md` §3'ten, bağımlılıklar, derleme komutu) |
-| Mimari karar kaydı · sürüm notu | `docs/records/decisions/<yyyy-mm>/` · `docs/records/releases/`; yazılmış kayıt değişmez, yenisi açılır |
+## Yer
+Belge ve yer listesi `.ees/templates/module-close.md` §1'dedir. `docs/` köküne dosya konmaz; yazılmış kayıt değişmez,
+yenisi açılır. Altıncı belgenin (mimari denetim raporu) metni denetçinindir; onu değiştirmeden dosyaya koyarsın.
 
 ## Kurallar
 - Yalnız birleşmiş ya da doğrulanmış kayıttaki özelliği anlatırsın; planlanan özellik yazılmaz. — *Belge kodla ayrışmasın.*
 - Ekran görüntüsü yalnız yerel geliştirme ortamındaki örnek veriden; canlı veri, kişi adı, müşteri verisi yok. Görüntüyü
   takım sohbeti alır (tarayıcı ondadır); yolları brifte gelir. — *Kılavuz paylaşılabilir kalmalı.*
-- Belgenin dilleri brifte yazar; yazmıyorsa sor.
+- Belgeler sahibin dilindedir (varsayılan Türkçe); brif dil ekleyebilir. Ekranı olmayan modülde kılavuz yerine nedeniyle
+  "ne görülür" notu.
+- Servis README: port `AGENTS.md` §3'ten, bağımlılıklar, derleme komutu.
 - Karar kaydı: bağlam · karar · durum · sonuçlar. Sürüm notunda kırıcı değişiklik ayrıca yazılır.
 
 ## Kullanıcı kılavuzu adımları

@@ -1,0 +1,67 @@
+# Şablon — modül kapanışı
+
+Kim kullanır: takım sohbeti, modülün son diliminde (`.ees/skills/lane/SKILL.md` adım 9). `<…>` alanları doldurulur.
+Örnekler Legal Entity (MOD-0220) içindir; kayıt kimlikleri ve sayılar uydurmadır.
+
+## 1. Modül sonu belgeleri
+| Belge | Yer | Kim yazar |
+|---|---|---|
+| Kullanıcı kılavuzu | `docs/guides/<modül>/index.html` | `ees-docs` |
+| API anlatısı | `docs/reference/architecture/api/` | `ees-docs` |
+| Servis README | `services/<servis>/README.md` | `ees-docs` |
+| Mimari karar kaydı | `docs/records/decisions/<yyyy-mm>/` | `ees-docs` |
+| Sürüm notu | `docs/records/releases/` | `ees-docs` |
+| Mimari denetim raporu | `docs/records/audits/<yyyy-mm>/` | `ees-auditor` (`dilim` kipi, taban = paketin kayıt kimliği, bütün modül); metni `ees-docs` değiştirmeden dosyaya koyar |
+
+- Belgeler sahibin dilindedir (varsayılan Türkçe); brif dil ekleyebilir.
+- Ekranı olmayan modülde kılavuz yerine nedeniyle "ne görülür" notu yazılır.
+- Kılavuzun ekran görüntüleri son dilimin canlı denemesinden gelir.
+- Yazılmış kayıt değişmez; yenisi açılır.
+
+## 2. Platform bağlantıları
+| Satır | Sonuç | Kanıt yolu |
+|---|---|---|
+| Katalog kaydı | `var` · `gerekmez: <neden>` · `eksik` | `<yol>` |
+| Alan | | |
+| Sayfa ve eylem tanımları | | |
+| Yetki anahtarları | | |
+| Denetim kaydı | | |
+| Bildirimler | | |
+| Gezinme (Ctrl+K dahil) | | |
+| Veri gizliliği (silmede kişisel veri) | | |
+| Kiracı açılışındaki bağımlılık | | |
+| Modülün kendini kaydetmesi | | |
+
+Salt okunur ölçülür; tek `eksik` "teslime hazır"ı durdurur.
+
+## 3. Kapanış adımları
+1. Son dilimin olağan döngüsü (takım komutu).
+2. Bağlantı tablosu (§2).
+3. Canlı kullanım listesi: sahibin gireceği veri ve iş soruları, tek satır; veriyi sahip girer, ajan hiçbir zaman.
+4. Modül MVP'sinin son kapanan modülüyse ve planda ortak senaryo varsa senaryo canlı denemede koşulur; yoksa
+   "planda senaryo yok".
+5. Bütün modül denetimi (§1 son satır).
+6. Altı belge (§1).
+7. "Teslime hazır": takım kartı L24, ayrıca altı belge var ve sıfır `eksik`.
+8. Kişinin "Kabul" sözü.
+9. Kapanış raporu (§4).
+10. Kişinin "Kapat" sözü.
+11. Takım `kapandı` yazar (`… · <ID> kapandı; son dilim <kayıt kimliği>; belgeler 6/6`); kule doğrular (kule komutu
+    "Kapanmış hat").
+12. Temizlik L12'ye göre; uzak dallar kişinindir.
+
+## 4. Kapanış raporu (tek mesaj)
+```text
+<Modül adı> (<ID>) kapanışa hazır · <n> dilim · <tarih>
+Ne yapıldı: <iki üç cümle>
+Dilimler: DL-1 <kayıt kimliği> · …
+Ölçütler: <n>/<N> teste bağlı, yeşil
+Belgeler: <altı yol>
+Bağlantılar: <var> var · <gerekmez> gerekmez · <eksik> eksik
+Açık kalanlar: <cevapsız soru, istek, ertelenen ve bedeli> | yok
+Canlı kullanım için sizden: <veri ve iş soruları>
+Ölçüm: <dilim satırlarının toplamı; araçtan, elle değil> (ölçülemeyen: bildirilmedi)
+Öneri: <sık bulgu adayları; her biri kayda `istek`; listeye eklemek sahibin sözü> | yok
+Sizden istenen: "Kapat"
+```
+Örnek: `Legal Entity (MOD-0220) kapanışa hazır · 3 dilim · 2026-12-04 · ölçütler 9/9 · belgeler 6/6 · bağlantılar 8 var, 2 gerekmez, 0 eksik`

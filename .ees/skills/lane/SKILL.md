@@ -102,9 +102,9 @@ onun karar dosyasına girer; özeti kayda. Her soru ayrı `soru` girdisidir; cev
    (oturum dosyası `~/.claude/projects/<proje>/` altında); başka araçta ölçülebilen, gerisi "bildirilmedi". Satır
    farkı `git diff --shortstat <taban>..<dilim dalı>`. Aracın uyarıları (sayı ve adları) rapora girer; takım onlarda
    durmaz. Sahibe dilim raporu (form; dokunuş tanımı orada); ölçüm satırı kayda da `durum` olur (kule oradan okur, T35).
-9. **Son dilim.** Modül sonu belgeleri teslime hazırın koşuludur (L24). Liste 12. başlıkta kesinleşene dek `ees-docs`
-   başlatılmaz, belge yazılmaz ve son dilim kabule sunulmaz; raporda "belge listesi yok". Kapatma kişinin kararıdır;
-   sözüyle `kapandı` yazılır.
+9. **Son dilim.** `.ees/templates/module-close.md` §3'e göre; altı belge ve bağlantı tablosunda sıfır `eksik` "teslime
+   hazır"ın koşuludur (L24); `ees-docs` §1'deki listeyle başlatılır. Kapanış raporu "Kabul"den sonra gelir; kapatma kişinin
+   kararıdır, "Kapat" sözüyle `kapandı` yazılır.
 
 Devirde yeni sohbet aynı komutla açılır; kayıt, paket, dal ve varsa çalışma ağacı yeter (açılış adım 7).
 

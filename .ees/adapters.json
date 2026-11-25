@@ -321,6 +321,14 @@
       {
         "path": ".ees/standards/ees-change.md",
         "max_bytes": 2500
+      },
+      {
+        "path": ".ees/templates/module-close.md",
+        "max_bytes": 4000
+      },
+      {
+        "path": ".ees/standards/old-system-map.md",
+        "max_bytes": 8000
       }
     ],
     "core": {

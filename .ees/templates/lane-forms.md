@@ -19,7 +19,7 @@ Seviye ve efor: <üst|standart|hafif> · <efor>
 - `ees-pack-author`: brif girdileri · süreç ve plan yolları (sürümüyle) · üst paket | yok · modül türü (platform | kiracı)
 - `ees-l10n`: dosyalar · modül türü: 2 dil (platform) | 7 dil (kiracı)
 - `ees-integration`: rota · servis (port `AGENTS.md` §3'ten)
-- `ees-docs`: belge listesi · ekran görüntülerinin yolları · dil
+- `ees-docs`: belge listesi (`module-close.md` §1) · ekran görüntülerinin yolları · dil
 
 Örnek: `Dilim: DL-2 "LE düzenleme ekranı" · Hedef: düzenleme ekranı · Sınırlar: _Layout.cshtml'e dokunma · Çıkış: AC-4…AC-6 yeşil · Canlı deneme: takım`
 
@@ -82,7 +82,7 @@ takım: · bitti · <zaman> · sonuç: <test adı> kırmızıdan yeşile, <kayı
 ```
 Örnek: `takım: · bitti · 2026-11-28 15:10 · sonuç: LE listesinde çift kayıt testi kırmızıdan yeşile, b4c5d6e`
 
-## 7. Sahibe dilim raporu (her dilim sonunda, tek mesaj; kalıcı şablonu 12. başlıkta)
+## 7. Sahibe dilim raporu (her dilim sonunda, tek mesaj)
 ```text
 <Modül adı> (<ID>) · <ne için, tek cümle> · ilerleme <n>/<N> dilim
 Biten: <…>
