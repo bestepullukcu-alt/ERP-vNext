@@ -243,13 +243,15 @@ class DirectoryScope(unittest.TestCase):
                "{{ {{ cd {D}; }}; }}; "]
 
     def both(self, shapes, git, judged_in_d):
-        """Each shape from both sessions: the escape (the real target is main) is denied, the mirror image passes."""
+        """Each shape from both sessions: the escape (the real target is main) is denied, the mirror image passes.
+        {D} is the other worktree, {S} the session's own."""
         for shape in shapes:
             c = shape.replace("GIT", git) if "GIT" in shape else shape + git
+            on_m, on_f = c.replace("{D}", "{F}").replace("{S}", "{M}"), c.replace("{D}", "{M}").replace("{S}", "{F}")
             if judged_in_d:
-                self.check([("F", c.replace("{D}", "{M}"), "deny"), ("M", c.replace("{D}", "{F}"), None)])
+                self.check([("F", on_f, "deny"), ("M", on_m, None)])
             else:
-                self.check([("M", c.replace("{D}", "{F}"), "deny"), ("F", c.replace("{D}", "{M}"), None)])
+                self.check([("M", on_m, "deny"), ("F", on_f, None)])
 
     def test_reviewer_compound_in_a_pipeline(self):
         self.check([("M", "{{ cd ../feature; }} | cat; git commit -m audit", "deny"),
@@ -311,6 +313,38 @@ class DirectoryScope(unittest.TestCase):
         self.check([("F", "f() {{ git push origin main; }}", "deny"), ("F", "function f {{ gh pr merge 1; }}", "deny"),
                     ("F", "f() ( git add -A )", "deny"), ("F", "f() {{ cd {M}; git commit -m x; }}", "deny"),
                     ("M", "f() {{ cd {F}; git commit -m x; }}", None), ("F", "f() {{ git status; }}; f", None)])
+
+    # Directory-stack rotation, indexes and -n (bash semantics on the tracked stack), and function definitions in
+    # nested positions (2026-11-26, second ground-truth check).
+    ROTATE_OUTSIDE = ["pushd {D}; pushd +1; ", "pushd {D}; popd +0; ", "pushd {D}; pushd {S}; popd +1; ",
+                      "pushd {D}; popd -1; ", "pushd +1; ", "popd +1; ", "pushd {D}; pushd -0; ",
+                      "pushd {D}; pushd +5; popd; ", "pushd {D}; popd +7; popd; ", "popd -3; ", "pushd -n {D}; ",
+                      "(pushd {D}; pushd +1; pushd +1); ", "bash -c 'pushd {D}; pushd +1; GIT'"]
+    ROTATE_INSIDE = ["pushd {D}; pushd +0; ", "pushd {D}; pushd {S}; pushd +1; ", "pushd {D}; popd -0; ",
+                     "pushd {D}; pushd {S}; pushd +2; popd; popd; ", "pushd {D}; popd -n; ", "pushd -n {D}; pushd; ",
+                     "pushd -n {D}; popd; ", "pushd {D}; (pushd +1); ", "bash -c 'pushd {D}; pushd +1; pushd +1; GIT'",
+                     "pushd {D}; pushd {S}; pushd -1; "]
+    NESTED_FUNCTIONS = ["{{ f() {{ cd {D}; }}; }}; ", "if true; then f() {{ cd {D}; }}; fi; ",
+                        "while true; do f() {{ cd {D}; }}; break; done; ", "! f() {{ cd {D}; }}; ",
+                        "time f() {{ cd {D}; }}; ", "{{ function f {{ cd {D}; }}; }}; ", "f() {{ g() {{ cd {D}; }}; }}; ",
+                        "(f() {{ cd {D}; }}); ", "bash -c 'f() {{ cd {D}; }}; GIT'", "case x in x) f() {{ cd {D}; }} ;; esac; ",
+                        "if true; then function f() {{ cd {D}; }}; fi; ", "{{ f() ( cd {D} ); }}; "]
+
+    def test_directory_stack_rotation_and_indexes(self):
+        for git in ("git commit -m x", "git push"):
+            self.both(self.ROTATE_OUTSIDE, git, judged_in_d=False)
+            self.both(self.ROTATE_INSIDE, git, judged_in_d=True)
+
+    def test_function_definition_in_a_nested_position(self):
+        for git in ("git commit -m x", "git push"):
+            self.both(self.NESTED_FUNCTIONS, git, judged_in_d=False)
+
+    def test_denied_command_in_a_nested_function_body(self):
+        self.check([("F", "if true; then f() {{ git push origin main; }}; fi", "deny"),
+                    ("F", "{{ g() {{ f() {{ gh pr merge 1; }}; }}; }}", "deny"), ("F", "time f() {{ git add -A; }}", "deny"),
+                    ("F", "! function f {{ git push --force origin x; }}", "deny"),
+                    ("F", "while true; do f() {{ cd {M}; git commit -m x; }}; break; done", "deny"),
+                    ("M", "while true; do f() {{ cd {F}; git commit -m x; }}; break; done", None)])
 
     def test_push_on_main_follows_the_directory(self):
         for c in DENY_ON_MAIN:

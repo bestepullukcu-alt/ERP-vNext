@@ -31,9 +31,11 @@ the first python3/python that is 3.7+ is chosen before it runs, never re-run; a 
 Known limit: a person can switch hooks off locally -- this is a net against agent habit, not against intent.
 Known limits of the three local rules (2026-11-25): `git add :/`, `git add *` and `git commit -a` are not bulk-staging
 matches; the branch rules do not read `--git-dir` or `GIT_DIR=` (fail-open); `cd` into a folder that does not exist yet
-or is not a repository passes; a conditional `cd` (`cd x || y`, `a || cd x`, `a && cd x`) is assumed to have run;
+or is not a repository passes; a conditional `cd` (`cd x || y`, `a || cd x`, `a && cd x`) is assumed to have run, and so is every branch of
+`if`/`elif`/`else` and every `case` clause, in order (the directory after the compound is the last `cd` written in it);
+`pushd`/`popd` follow bash on the tracked stack (rotation, indexes, `-n`), `pushd -n +N` and `popd -n +0` are unknown;
 a function body is judged but its `cd` does not move the directory, and a later call of the function is not followed
-(the directory stays what it was); zsh runs the last element of a pipeline in the
+(the directory stays what it was); a definition is recognised also after `{`, reserved words, `!` and `time`; zsh runs the last element of a pipeline in the
 current shell, the brake does not (bash without lastpipe does not either); nested `case` patterns are not tracked; `git commit --help` on main is refused; `env -S` strings are not followed; an escaped quote inside `$'...'` ends the quote for the brake;
 a heredoc body line is read as a command, so a body line such as `git add .` is refused (deliberate: the body of
 `bash <<EOF` does run).
@@ -212,26 +214,52 @@ class Brake:
     def chdir(self, words: list[str]):
         """`cd` / `pushd` / `popd` in the current shell."""
         name, args = words[0], words[1:]
-        if name in ("pushd", "popd") and not args:   # each tool call is a fresh shell: the tracked stack is the real one
-            if self.stack:   # popd: back to the top; pushd: swap the directory and the top
-                top = self.stack[-1]
-                self.stack = self.stack[:-1] + ((self.cwd,) if name == "pushd" else ())
-                self.cwd = top
-            return   # empty stack: bash reports an error and stays where it is
-        if name == "popd":
-            self.cwd, self.stack = UNKNOWN, ()   # `popd +N`, `popd -n`: not tracked
+        if name in ("pushd", "popd"):
+            self.stack_op(name, args)
             return
         while args and args[0].startswith("-") and args[0] != "-":
             opt = args.pop(0)
             if opt == "--":
                 break
             if not re.fullmatch(r"-[LPe@]+", opt):
-                args = []   # an option the brake does not know (`pushd -n`, `pushd -1`): directory unknown
+                args = []   # an option the brake does not know: directory unknown
                 break
-        target = resolve(self.cwd, args[0]) if len(args) == 1 and not args[0].startswith("+") else UNKNOWN
+        self.cwd = resolve(self.cwd, args[0]) if len(args) == 1 and not args[0].startswith("+") else UNKNOWN
+
+    def stack_op(self, name: str, args: list[str]):
+        """bash's pushd/popd on dirs = [current] + stack, top first. Each tool call is a fresh shell, so the tracked
+        stack is the real one. An error (empty stack, index out of range) changes nothing, as in bash."""
+        nocd = "-n" in args
+        args = [a for a in args if a != "-n"]
+        dirs = [self.cwd] + list(self.stack[::-1])
+        arg = args[0] if len(args) == 1 else None
+        index = re.fullmatch(r"[+-]\d+", arg or "")
+        if len(args) > 1 or (arg and arg.startswith("-") and not index) or (nocd and index and name == "pushd"):
+            self.cwd, self.stack = UNKNOWN, ()   # not modelled: `--`, other options, `pushd -n +N`
+            return
+        i = None
+        if index:
+            n = int(arg[1:])
+            i = n if arg[0] == "+" else len(dirs) - 1 - n
+            if not 0 <= i < len(dirs):
+                return   # index out of range
         if name == "pushd":
-            self.stack += (self.cwd,)
-        self.cwd = target
+            if arg is None:
+                if len(dirs) > 1:   # swap the top two
+                    dirs[0], dirs[1] = dirs[1], dirs[0]
+            elif i is not None:   # rotate: entry i becomes the current directory
+                dirs = dirs[i:] + dirs[:i]
+            else:
+                dirs.insert(1 if nocd else 0, resolve(self.cwd, arg))
+        else:
+            if len(dirs) < 2 or (arg and not index):
+                return   # directory stack empty, or `popd <word>`: an error
+            i = (1 if nocd else 0) if i is None else i
+            if i == 0 and nocd:
+                self.cwd, self.stack = UNKNOWN, ()   # `popd -n +0`: not modelled
+                return
+            del dirs[i]
+        self.cwd, self.stack = dirs[0], tuple(dirs[:0:-1])
 
     # ---- git -------------------------------------------------------------------------------------------------
     def git(self, args: list[str], cwd: str | None):
@@ -468,16 +496,6 @@ class Brake:
         while k + 1 < len(items):
             k += 1
             seg, f = items[k], frames[-1]
-            if isinstance(seg, list) and seg[:1] == ["function"] and len(seg) > 1:
-                body, seg = True, seg[2:]   # `function name { ...` / `function name() { ...`
-                if not seg and items[k + 1:k + 3] == ["(", ")"]:
-                    k += 2
-                if not seg:
-                    continue
-            elif (isinstance(seg, list) and len(seg) == 1 and items[k + 1:k + 3] == ["(", ")"]
-                  and re.fullmatch(r"[^\s$`'\"=]+", seg[0])):
-                body, k = True, k + 2   # `name() { ... }`, `name() ( ... )`
-                continue
             if isinstance(seg, str):   # an operator
                 if seg in PIPES and case_pattern and f["kind"] == "case":
                     continue   # `a|b)`: pattern alternatives, not a pipe
@@ -503,19 +521,32 @@ class Brake:
                 continue
             judge = not case_pattern
             body = body and seg[:1] == ["{"]
-            while seg and seg[0] in HEADS | OPENERS | CLOSERS:   # reserved words at the head of a command only
-                head, seg = seg[0], seg[1:]
-                if head in CLOSERS and len(frames) > 1 and frames[-1]["kind"] not in ("", "("):
-                    end_pipeline(frames[-1])
-                    case_pattern = False
-                    closed = frames.pop()
-                    if closed["body"]:   # a function body: judged, but its `cd` is not applied at definition
-                        restore(closed["saved"])
-                elif head in OPENERS:
-                    push(head)
-                    if head in ("for", "select", "case"):   # `for x in ...`, `case x in pat`: no command here
-                        judge, case_pattern = False, head == "case"
+            while True:   # head words, then perhaps a function header, then the rest from its head again
+                while seg and seg[0] in HEADS | OPENERS | CLOSERS:   # reserved words at the head of a command only
+                    head, seg = seg[0], seg[1:]
+                    if head in CLOSERS and len(frames) > 1 and frames[-1]["kind"] not in ("", "("):
+                        end_pipeline(frames[-1])
+                        case_pattern = False
+                        closed = frames.pop()
+                        if closed["body"]:   # a function body: judged, but its `cd` is not applied at definition
+                            restore(closed["saved"])
+                    elif head in OPENERS:
+                        push(head)
+                        if head in ("for", "select", "case"):   # `for x in ...`, `case x in pat`: no command here
+                            judge, case_pattern = False, head == "case"
+                            break
+                fn = seg[2:] if seg[:2] == ["time", "-p"] else seg[1:] if seg[:1] == ["time"] else seg
+                if judge and fn[:1] == ["function"] and len(fn) > 1:   # `function name { ...`, `function name() {`
+                    body, seg = True, fn[2:]
+                    if not seg and items[k + 1:k + 3] == ["(", ")"]:
+                        k += 2
+                    if not seg:
+                        judge = False
                         break
+                    continue   # the rest (`{ cd x`) is read again from its head
+                if judge and len(fn) == 1 and items[k + 1:k + 3] == ["(", ")"] and re.fullmatch(r"[^\s$`'\"=]+", fn[0]):
+                    body, k, judge = True, k + 2, False   # `name() { ... }`, `name() ( ... )`, also after `{`, `!`, `time`
+                break
             if not judge:
                 continue
             words = seg
