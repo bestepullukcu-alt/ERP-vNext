@@ -1,0 +1,18 @@
+# Kesin R1 P′ — CT kaynak karşılaştırması ve REWORK kararı
+
+25 Kasım 2026, Asia/Baku. P′ `b0d409fa7cc26e9606a326c3075ef05c7b03c015`, parent `1c55109e81349eff15031b9fe391997b95262501`; Git blob `a97cac950b17a6f70b083dc13f838b3142bd71a2`, raw SHA-256 `63378f0650f4e83eceda7e7ec9e65bdee213be4c149ce00a29117a40fa512acd`. Root tek dosya/temiz işçi ve iki dış kopya-Git byte eşliğini bağımsız ölçtü. Yazarın parse0 sonucu yalnız sözdizimidir. P′ çalıştırılmadı, CT dalına alınmadı.
+
+Bağımsız tam statik inceleme `PRODUCER-STATIC-REVIEW.md` UYGUN DEĞİL: iki HIGH ve iki MEDIUM grupta beş somut eksik. CT raporu v3, eski helper ve P′'nin aşağıdaki numaralı satırlarıyla karşılaştırdı. Dört bulgu grubu kabul edilir, itiraz yok. Kaynakta düzelmiş işlevler davranış kanıtı sayılmaz.
+
+| Bulgu | CT karşılaştırması ve karar |
+|---|---|
+| B1 HIGH, ölçüt3 | P′356–364 sahip olunan gerçek handle'ı kapatıyor; bu erken metadata arızasının güvenli fallback'i için doğru. Fakat normal başarılı stop öncesinde taze PID/start ve TCP örneği alınmıyor/saklanmıyor. P′502–507 ile1325 yalnız son boş portları ölçer. v3 PLAN.md:40'ın kapanış ve tekrarölçüm şartı açık. Kabul; mevcut güvenli fallback korunarak normal yolun eksik delili tamamlanmalı. |
+| B2 MEDIUM, ölçüt2 | P′369–376'da ham stream sonu/leak kararı oluşabilir. P′504–507 bu somut assertion'ı OWN_CHILD_OR_CAPTURE'a çevirir; 727 ve1313–1316 bunu ilk hata ile cleanup alanına aynı genel etiketle taşır. Ham dosya ve STOP var, ancak ilk asıl neden kaybolur. Kabul; içerik kararı ile gerçek sonlandırma hatası ayrı saklanmalı. |
+| B3 HIGH, ölçüt4 | P′348/452–457 canlı host cwd'sini kaydeder. 996–998/1069–1072 araç cwd'lerini doğrular, 1034–1046/1094–1122 host cwd'lerini beklenenle eşlemez. Gateway göreli ocelot okur, 1123 farklı kaynaktaki doğru dosyayı açmak bu bağı kurmaz. P′743–753 gerçek ret port sorgularını yapar, fakat yalnız sayaç saklar; 624–629 yalnız pozitif sayaç arar. Kabul: küçük ham örneklerin zamanı/child/port/boş satırları ve iki hostun beklenen cwd bağı eksiktir. Sürekli yokluk veya kriptografik tasdik istenmiyor. |
+| B4 MEDIUM, ölçüt6 | P′568–571 canlı BadRef'i Sensitive'e alır, 246–251/376 bu değeri tam ham logda denetler. 570 yalnız dört auth sentinel hash'i saklar, offline1354 başka yer tutucudur. 617–637 gerçek4c referansını özgün tam logda yeniden aramaz. Özgün DL3 helper:305 ve mevcut AC10 aynı gizlilik koşulunu ister. Kabul; hassas metni yayımlamadan gerçek yanlış-ref bağının offline karşılığı eksiktir. |
+
+Özgün ölçüt1 kaynak reddi (1146–1164/1226–1232), ölçüt5 dış yol/atomik receipt (106–177/1367–1375) ve ölçüt7 tek owner farkı (407–451) kaynakta kapanmış olarak kabul edilir. CT bu alanları da numaralı okuyarak karşılaştırdı. İlk WIP birleşmiş fonksiyon, erken child cleanup, bozuk PID dayanağı ve receipt IO/üzerine yazma hataları düzelmiş; bu normal kapanışta yeni açılan B1'i kapatmaz. Yazar raporundaki AC10 '6a–6e' ifade hatası bağımsız raporda açıklanır; gerçek senaryolar4a–4c'dir.
+
+**Karar REWORK.** İlk P ve R1 P′/ref'leri, WIP, ham yazar/inceleme raporları korunur. R1 için artık yeni düzeltme/commit izni yok; yazar yalnız salt okunur yanıt verir. Yeniden işleme kimliği açılmadan önce tekrarlayan offline izlenebilirlik eksikleri için dar yöntem/kök neden değerlendirmesi yapılır. Y3/SOP§28.2'nin iki rework turu ile mekanik R3 sınırı ayrıca metinden değerlendirilecek; yalnız iki teslim bulunmasını otomatik yeni insan onayı ihtiyacı olarak sunmuyoruz. Bu değerlendirme yeni ürün, dosya veya runtime yetkisi yaratmaz.
+
+Altı gerçek Faz0 ölçümü, Collect/Evaluate, yeni test/build/host/HTTP ve GREEN sayısı0. Altı tarihsel ACCEPTED ve parent DL12 IN_PROGRESS korunur; genel kuyruk PASS veya modül kapanışı yok.

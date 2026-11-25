@@ -26,6 +26,48 @@
       "source_HEAD": "1c55109e81349eff15031b9fe391997b95262501",
       "queue_sha256": "ad4500f8a69a134ac2a235c5b29e062fd4f15cc68c21ea80c611627e5de03baa",
       "runtime_or_RED_started": false
+    },
+    {
+      "utc": "2026-11-25T11:56:07.721188+00:00",
+      "from": "IN_PROGRESS",
+      "to": "REPORTED",
+      "reason": "author final P handoff actual one-file clean Git/raw identity verified by CT",
+      "P": "b0d409fa7cc26e9606a326c3075ef05c7b03c015",
+      "producer_sha256": "63378f0650f4e83eceda7e7ec9e65bdee213be4c149ce00a29117a40fa512acd",
+      "queue_sha256": "27bb9546ccd8cdc36673a70e3d36443674d284280d1f036b3fd1a6936df1801c",
+      "accepted_or_integrated": false
+    },
+    {
+      "utc": "2026-11-25T11:56:07.721638+00:00",
+      "from": "REPORTED",
+      "to": "VERIFYING",
+      "reason": "independent full static audit reading exact P; no RED/runtime and no closure claim",
+      "P": "b0d409fa7cc26e9606a326c3075ef05c7b03c015",
+      "producer_sha256": "63378f0650f4e83eceda7e7ec9e65bdee213be4c149ce00a29117a40fa512acd",
+      "queue_sha256": "c67a21e200ae429a2e9a6938eb58fa779db9b9f74987ee76c27b151f91cce517",
+      "accepted_or_integrated": false
+    },
+    {
+      "utc": "2026-11-25T12:01:11.060361+00:00",
+      "from": "VERIFYING",
+      "to": "REWORK",
+      "reason": "full independent static review 2 HIGH/2 MEDIUM groups, five concrete gaps; CT source comparisons accept all; no producer execution",
+      "P": "b0d409fa7cc26e9606a326c3075ef05c7b03c015",
+      "static_review_sha256": "6d218c7eafb96480d125de2611f0846eab744f62e7be46e4072ee340f1146cdf",
+      "source_closed_criteria": [
+        1,
+        5,
+        7
+      ],
+      "partially_open_criteria": [
+        2,
+        3,
+        4,
+        6
+      ],
+      "queue_sha256": "6544a3a757cb1a992a152fb0d67552800f351f7d7d4032e779d68546e639eff1",
+      "next": "read-only author response and bounded method/root-cause assessment; no new WP/GO yet",
+      "runtime_or_RED_started": false
     }
   ]
 }

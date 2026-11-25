@@ -8,7 +8,7 @@ Artifact/ArtifactData aracı bu ortamda yok; kullanıcının verdiği claude.ai 
 
 - **Belge:** S-86 üreticisinin gerçek require kapısı 0; normal v1.1 prompt kapısı keşif aracının CRLF/Git-LF kaynak hash farkını reddetti. Orijinal Git baytlarıyla dış kopyadan yeni keşif ve üretim araç-sürüm denetimi yapıldı, yöntem bağımsız UYGUN. v1.2 normal kapısı 0; ilk üretici teslimi statik incelemede reddedildi; R1 yalnız aynı PS1 düzeltmesidir. Kayıt: `docs/records/audits/2026-11/pvg-s86-dispatch-01/DOR-UPDATE-02.md`.
 
-- **Karar:** Kullanıcı 25 Kasım’da bağımsız incelenmiş S-86 v3 planını «onaylıyorum devam et» ile onayladı. Yeni `WP-0230-S86-PRODUCER-01` yalnız tek audit betiği teslimidir; REWORK. P=f916846f tek dosya/temiz/hash eşliği doğrulandı; bağımsız inceleme 4 HIGH/3 MEDIUM, CT ve yazar tümünü kabul etti. R1 gerçek normal HIGH kapısı 0; ayrı yazar PREFLIGHT_OK ve BAŞLADI, IN_PROGRESS; CT GO ile yalnız tek betik düzeltmesi başlar. Gerçek normal v1.2 kapısı 0, yazar PREFLIGHT_OK ve BAŞLADI bildirdi. Yazar/bağımsız ölçücü ayrılır; gerçek require/HIGH PQG geçti; runtime öncesi bağımsız gerçek RED beklenir. Onay: `docs/records/decisions/2026-11/pvg-mod0230-s86-verification-approval-01.md`.
+- **Karar:** Kullanıcı 25 Kasım’da bağımsız incelenmiş S-86 v3 planını «onaylıyorum devam et» ile onayladı. Yeni `WP-0230-S86-PRODUCER-01` yalnız tek audit betiği teslimidir; REWORK. P=f916846f tek dosya/temiz/hash eşliği doğrulandı; bağımsız inceleme 4 HIGH/3 MEDIUM, CT ve yazar tümünü kabul etti. R1 gerçek normal HIGH kapısı 0; yazar P=b0d409fa tek dosya/temiz/hash eşliğinde teslim etti. R1 REWORK; bağımsız tam kaynak incelemesi 2 HIGH/2 MEDIUM grupta beş eksik buldu. Kaynakta 1/5/7 kapalı, 2/3/4/6 kısmi; yöntem/kök neden değerlendirmesi sürüyor. Gerçek normal v1.2 kapısı 0, yazar PREFLIGHT_OK ve BAŞLADI bildirdi. Yazar/bağımsız ölçücü ayrılır; gerçek require/HIGH PQG geçti; runtime öncesi bağımsız gerçek RED beklenir. Onay: `docs/records/decisions/2026-11/pvg-mod0230-s86-verification-approval-01.md`.
 
 - **Karar:** PR #460, 25 Kasım 11:25:42 Asia/Baku'da GMG-ERP (K3, HIGH) tarafından merge commit ile main'e alındı. Yazar ElikPenco (K5) ile farklı kişi şartı doğrulandı. Katı main paket onay kapısı 0; insan adımı tamamlandı.
 - **Test:** PR başı b563 üzerinde beş zorunlu kontrol dahil 40 kontrol ve yedi workflow ilk denemede başarılı; bağımsız nihai teknik hazırlık UYGUN. Main'in kendi dört push workflow'u ayrıca geçti: API456/Reg211, aynı API TRX'te üç AC45 hedefi; JS5577, Web4585, mimari231, kiracı3. Adı verilen bu süitlerde hata/atlama yok.
@@ -41,11 +41,11 @@ Bu özet alt işlerin durumunu sayar; tüm dilimlerin kabul edildiği veya opera
 
 **Güncel doğrulama engeli:** Altı eski ACCEPTED satırı silinmedi; güncel paket-onay zinciriyle denetimleri altı hata veriyor. Yeni kabul veya kuyruk PASS iddiası yok.
 
-`ACCEPTED`:6, `DISCOVERED`:10, `INSPECTED`:1, `INSPECTION_REQUIRED`:4, `INTEGRATED`:19, `IN_PROGRESS`:2, `REWORK`:3, `SUPERSEDED`:1. Toplam **46** kaynak satırı (44 eski + ilk üretici REWORK + R1 IN_PROGRESS). WP onay kutuları yalnız `ACCEPTED` için işaretlidir; Karar/Belge kapanış satırları kendi idari adımını gösterir. Bunlar bütün modülün bittiği anlamına gelmez.
+`ACCEPTED`:6, `DISCOVERED`:10, `INSPECTED`:1, `INSPECTION_REQUIRED`:4, `INTEGRATED`:19, `IN_PROGRESS`:1, `REWORK`:4, `SUPERSEDED`:1. Toplam **46** kaynak satırı (44 eski + ilk üretici REWORK + R1 REWORK). WP onay kutuları yalnız `ACCEPTED` için işaretlidir; Karar/Belge kapanış satırları kendi idari adımını gösterir. Bunlar bütün modülün bittiği anlamına gelmez.
 
 ## Şimdi ve sırada
 
-- [ ] **Test: S-86 üretici R1 düzeltmesi** — `WP-0230-S86-PRODUCER-01-R1` · `IN_PROGRESS`; yedi bulgunun aynı tek dosyada kapanışı için gerçek normal HIGH kapı 0. İlk P çalıştırılmadı.
+- [ ] **Test: S-86 üretici R1 düzeltmesi** — `WP-0230-S86-PRODUCER-01-R1` · `REWORK`; gerçek normal HIGH kapı0 sonrasında teslim edilen P′ statik incelemede reddedildi; yeni yöntem kararı bekleniyor. İlk P çalıştırılmadı.
 
 - [x] **Karar: PR #460 main birleşmesi ve beş işçi temizliği** — `22d30cc7`; kayıt: `docs/records/audits/2026-11/pvg-pr460-post-merge-01/REPORT.md`.
 - [ ] **Belge: DL-12 E2 teknik entegrasyon kapanış taslağı** — teknik görüş UYGUN; S-86 nedeniyle altı tarihsel kabul için onaylanan v3 yeniden kanıt/ardıl kayıt planı yürütme hazırlığında. Parent kuyruk durumu IN_PROGRESS.
