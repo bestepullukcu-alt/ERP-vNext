@@ -4,7 +4,7 @@ description: "EES takımı (yeni düzen): bir modülün takım sohbetini çekird
 disable-model-invocation: true
 ---
 
-> **Üretilmiş kopya — elle düzenlemeyin.** Kaynak: `.ees/cards/core.md + .ees/cards/lane.md + .ees/skills/lane/SKILL.md` · kaynak özeti: `sha256:5f10beb842b7` · yeniden üret: `python3 scripts/ees/sync_adapters.py`
+> **Üretilmiş kopya — elle düzenlemeyin.** Kaynak: `.ees/cards/core.md + .ees/cards/lane.md + .ees/skills/lane/SKILL.md` · kaynak özeti: `sha256:72d0e996d2e2` · yeniden üret: `python3 scripts/ees/sync_adapters.py`
 
 # Çekirdek — her rolün her işte okuduğu kurallar
 
@@ -79,7 +79,7 @@ disable-model-invocation: true
 ## 3. Paket aşaması
 - **L13.** Paket yazarına brif, süreç ve plan yolları, varsa üst paket verilir, karar dosyası verilmez. Sorular birikir (MP14); kodlamadakiler de tek mesajda. — *Her soru bir dokunuştur.*
 - **L14.** Ön uygunluk denetçisine yalnız paket yolu ve kayıt kimliği, süreç yolu, ek bölüm koşulları verilir; karar dosyası, yazarın açıklaması, sohbet özeti verilmez. — *Denemede denetçi karar dosyasını okudu.*
-- **L15.** Riskli pakette (MP33) ikinci aracın metnini takım tek blokta hazırlar; sahip taşır, cevabı yapıştırır. Onay mesajı (formda): paket ve kayıt kimliği, iki özet değeri, ön uygunluk sonucu ve notlar, risk ve ikinci aracın sonucu, açık soru sayısı, üç seçenek: Onayla · İkinci araca baktır · Geri gönder. — *İkinci araç bugün kendiliğinden çalışmıyor.*
+- **L15.** Riskli pakette (MP33) ikinci aracın metnini takım tek blokta hazırlar; sahip taşır, cevabı yapıştırır; takım ikinci aracı kendisi çalıştırmaz. Onay mesajı (formda): paket ve kayıt kimliği, iki özet değeri, ön uygunluk sonucu ve notlar, risk ve ikinci aracın sonucu, açık soru sayısı, üç seçenek: Onayla · İkinci araca baktır · Geri gönder. — *İkinci araç bugün kendiliğinden çalışmıyor.*
 - **L16.** Denemede onay "Onayla" düğmesi ya da sözcüğüdür; özet değerlerini takım kayda yazar. Riskli pakette ikinci yetkilinin sözü gelene dek adım taşıyan dilimler bekler. Onaydan hemen sonra, koddan önce takım künyeye `status: ready-for-dev` yazar. — *Onay özet değerine bağlı (MP35); kod bu durumu arar (§10).*
 - **L17.** Karşı tarafın sahibin yapıştırdığı cevabını (MP37) takım kayda ve karar dosyasına yazar. Beklerken başlayabilecek teknik dilimleri (MP36) sahibe tek satırda gösterir. — *Takım boş beklemez.*
 - **L18.** Yeni süreç sürümünde paket kendiliğinden değişmez, eldeki dilim eski sürümle biter; ek iş sahibin kararıdır, plan değişikliği soru olarak istenir. — *Sessiz düzeltme sözleşmeyi bozar.*
@@ -105,7 +105,7 @@ disable-model-invocation: true
 
 ## 7. Soru, rapor, devir
 - **L32.** Soru `owner-question.md` biçimindedir. Sahibe her dilim sonunda tek kısa rapor: modül, ilerleme, Biten · Çalışan · Sırada · Sizden istenen; dilim başına süre, token, seviye ve dokunuş, ölçülemeyen "bildirilmedi". — *Kule tahmin etmez (T35).*
-- **L33.** Uzun sohbette devri takım önerir; dilim başına yeni oturum açılmaz. Takım kendi kartını ve ajan tanımlarını değiştirmez, öneriyi `istek` yazar. — *Yeni sohbet kuralları yeniden okur; Ç7.*
+- **L33.** Uzun sohbette devri takım önerir; dilim başına yeni oturum açılmaz. Takım kendi kartını ve ajan tanımlarını değiştirmez, öneriyi `istek` yazar (`.ees/standards/ees-change.md`). — *Yeni sohbet kuralları yeniden okur; Ç7.*
 
 ## 8. Var olan modül ve ortak parça
 - **L34.** Var olan modülde ilk iş onaylananı kodla karşılaştırmaktır; sonuç tablodur, karar değil. Yarımda ayrıca açık dal ve onay taraması. — *Onay bütün modüle yayılmasın.*
@@ -114,7 +114,6 @@ disable-model-invocation: true
 ## 9. Başka başlıkta
 - 5: ajanlar `.ees/agents/`, adları `/ees-lane`'de.
 - 6: tarayıcılı doğrulayıcı beceri; yarım modül devralmanın eski adımları.
-- 7: ikinci aracın kendiliğinden çalışması; ucuz kapsam yargıcı.
 - 9: gönderme öncesi tarama.
 - 12: modül sonu belgeleri, raporun kalıcı şablonu.
 - 13: GitHub biçimi: PR, onay, kabul, CI tur sınırı, birleştirme sonrası ölçüm.
@@ -165,17 +164,22 @@ onun karar dosyasına girer; özeti kayda. Her soru ayrı `soru` girdisidir; cev
    klasöre bakarak seç: `--check-id <ID>-FU<nn> --parent <ID> --name "<ad>"`. Sıfır dışı çıkış → dur.
 2. **Sorular** (en çok beş, tek mesaj), sonra **yazar** (`ees-pack-author`) ve **ön uygunluk** (`ees-auditor`, `paket` kipi);
    ikisinin brifi takım kartındaki gibi. Yazar önce yalnız soruları döndürür; cevapları aynı ajana ilet, yeni ajan açma.
-   Yazarın taslağını takım yerel kaydeder (Ç23), ön uygunluktan önce; kayıt kimliği buradan gelir, yazar kaydetmez. Ad ve
-   sır taramasını takım koşar (`.ees/skills/plan/SKILL.md` "Sınıf ve ad"daki iki komut), sayıları kapsam satırına yazar.
+   Ön uygunluktan önce: yazar teslim notundaki `pack_contract_check` uyarılarını bir kez düzeltir, takım aracı yeniden koşar (MP32'nin tek
+   düzeltmesi sayılmaz; kalan uyarı onay mesajının notlarına, kapsam satırına değil); sonra taslağı takım yerel kaydeder (Ç23),
+   kayıt kimliği buradan gelir, yazar kaydetmez. Ad ve sır taramasını takım koşar (`.ees/skills/plan/SKILL.md` "Sınıf ve ad"daki iki komut), sayıları kapsam satırına yazar.
    Riskli pakette denetçiyi üst seviyede çağır (çağrının model alanı, `ct.md` T31). Bir denetim, bir düzeltme (MP32);
    ikinci bakış dilim adım 5'teki gibi.
 3. **Özet değerleri.** `python3 scripts/ees/pack_fingerprint.py fingerprint <paket>`; sonraki sürümde
    `… diff --base <kayıt kimliği> <paket>` (kime ne gider).
-4. **Riskli** (MP33): ikinci aracın metnini tek ```text bloğunda ver; sahip taşır, cevabı yapıştırır.
+4. **Riskli** (MP33): ikinci aracın metnini tek ```text bloğunda ver; sahip taşır, cevabı yapıştırır. İkinci araca giden
+   her metin iki satırla başlar: `Korunan özellik: <tek cümle>` ve
+   `Tur bütçesi: bir inceleme, bir düzeltme; yeni tur kişinin sözüyle`.
 5. **Onay mesajı** (form) ve `onay bekliyor`. "Onayla" → `cevap`, sonra iki özet değeri ayrı `durum` girdilerinde.
    "İkinci araca baktır" → adım 4. "Geri gönder" → yazar. Riskli pakette ikinci yetkilinin sözü gelene dek adım taşıyan
    dilimler bekler.
 6. **ready-for-dev.** Onaydan hemen sonra, koddan önce künyeye `status: ready-for-dev`, kayıtlı değişiklik, `durum`.
+   Ölçüm aracını bir kez koş (dilim adım 8; `--since` açılış `durum` girdisinin saati); ölçüm satırı "paket" adıyla
+   (form §7) kayda `durum`.
 7. **Karşı tarafa istek** (teknik paket gitmez, MP17): `python3 scripts/ees/pack_fingerprint.py sheet <paket>` ile döküm,
    `pack-review-request.md` ile istek. Geçici zip yolu (MP38): paketi teslim klasörüne `<ID>-<kısa-ad>-<7 karakter>.md`
    adıyla kopyala (teslim klasörünü kişiye sor), sonra `.ees/skills/plan/SKILL.md` "Notlar ve teslim"deki tek çağrılık
@@ -190,21 +194,27 @@ onun karar dosyasına girer; özeti kayda. Her soru ayrı `soru` girdisidir; cev
 2. **İşçiler.** `ees-worker`, brif formdan; uzman iş kendi ajanına: görünen metin `ees-l10n`, rota `ees-integration`,
    modül sonu belgesi `ees-docs`. İşçinin dalını ve çalışma ağacını takım açar, adlarını brife yazar. Teslim notundaki model
    ve efor istenenden düşükse işi kabule sunma, aynı seviyede yeniden başlat.
-3. **Toplama.** Teslim notlarını al; işçi dallarını dilim dalına yerelde al; testleri birleşik koş.
+3. **Toplama.** Teslim notlarını al; işçi dallarını dilim dalına yerelde al; testleri birleşik koş. Taban kırmızısı
+   varsa yeni hatayı adla değil içerikle ayır: `python3 scripts/known_failures.py check <trx>` (trx:
+   `dotnet test … --logger "trx;LogFileName=<dosya>"`); çıkış 0 = yeni hata yok, 1 = yeni hata, 2 ve 3 = doğrulanmadı:
+   0 dışında dur. Araç koşmazsa söyle, elle karşılaştır.
 4. **Canlı deneme.** Ekran ya da uç nokta değiştiyse gerçek istekle uçtan uca; tarayıcıyı bu sohbet sürer; sonuç ve ekran
    görüntüsünün yolu `durum`a. Adımlar `.ees/skills/live-check/SKILL.md`'de; deneme başarısızsa dilim teslime sunulmaz.
 5. **Denetim.** `ees-auditor`'a (`dilim` kipi) yalnız kapsam satırı (form); risk etiketine göre `ees-security-auditor`,
    görünen metinde kapsam satırında `dil` standardı (çeviri denetimi ayrı ajan değildir), yüksek etkilide ikinci araç ve
-   kişinin onayı. Yüksek riskli dilimde denetçi de üst seviyede çağrılır (`ct.md` T31). Bulguyu pakete ve koda karşı
+   kişinin onayı (ikinci araç metni paket adım 4'teki gibi başlar). Yüksek riskli dilimde denetçi de üst seviyede çağrılır (`ct.md` T31). Bulguyu pakete ve koda karşı
    doğrula; itiraz `durum`a. Bir düzeltme (Ç16); sonra aynı denetçi oturumu sürdürülür (araç sürdüremiyorsa yeni denetçiye
    kapsam satırı ve ilk bulgu tablosu, başka hiçbir şey) ve yalnız yazdığı bulguların kapandığına bakar.
 6. **Kayıtlı değişiklik.** Önce `git diff --cached --name-only`, sonra `git diff --cached`; yalnız açık yolla ekle (Ç24).
    Uzun ya da izin isteyecek komuttan önce tek satır uyarı yaz.
-7. **Teslime hazır** (birleşik testler yeşil, her ölçüt bir teste bağlı) → `bitti` ve kabul mesajı (form). "Kabul" → `cevap`.
+7. **Teslime hazır** (birleşik testler yeşil; dilimden önce de kırmızı olan taban kırmızısı varsa yeni hata 0 ve o
+   kırmızılar kabul mesajında adıyla (L22); her ölçüt bir teste bağlı) → `bitti` ve kabul mesajı (form). "Kabul" → `cevap`.
 8. **Kabulden sonra.** Kabul edilen dilim dalı takım dalına yerelde alınır. Yerel işçi dalları, temiz çalışma ağaçları,
-   kendi PID'li süreçler ve portlar kaldırılır, yokluğu ölçülür; kirli ağaç ya da kaydedilmemiş iş varsa sor. Ölçüm Claude Code'da
-   `python3 scripts/ees_run_record.py --transcript <oturum.jsonl>` (oturum dosyası `~/.claude/projects/<proje>/`
-   altında); başka araçta ölçülebilen, gerisi "bildirilmedi". Sahibe dilim raporu (form; dokunuş tanımı orada).
+   kendi PID'li süreçler ve portlar kaldırılır, yokluğu ölçülür; kirli ağaç ya da kaydedilmemiş iş varsa sor. Ölçüm
+   Claude Code'da `python3 scripts/ees/ees_run_record.py --transcript <oturum.jsonl> --since <dilimin başlangıcı, ofsetli: 2026-11-26T09:05+03:00>`
+   (oturum dosyası `~/.claude/projects/<proje>/` altında); başka araçta ölçülebilen, gerisi "bildirilmedi". Satır
+   farkı `git diff --shortstat <taban>..<dilim dalı>`. Aracın uyarıları (sayı ve adları) rapora girer; takım onlarda
+   durmaz. Sahibe dilim raporu (form; dokunuş tanımı orada); ölçüm satırı kayda da `durum` olur (kule oradan okur, T35).
 9. **Son dilim.** Modül sonu belgeleri teslime hazırın koşuludur (L24). Liste 12. başlıkta kesinleşene dek `ees-docs`
    başlatılmaz, belge yazılmaz ve son dilim kabule sunulmaz; raporda "belge listesi yok". Kapatma kişinin kararıdır;
    sözüyle `kapandı` yazılır.
@@ -215,16 +225,7 @@ Devirde yeni sohbet aynı komutla açılır; kayıt, paket, dal ve varsa çalı�
 Biçim kule komutundaki gibidir: `takım: · <tür> · YYYY-AA-GG SS:DD · <metin>`; tek cümle, yazar, tür ve saat dahil en çok
 200 karakter, kural numarası yok, kişi yalnız koduyla. Yazmadan önce ölç:
 `printf '%s' '<girdi>' | LC_ALL=en_US.UTF-8 wc -m`. Yalnız eklenir; düzeltme yeni girdidir. Kayda yalnız durum
-değişince yazılır. Örnekler (MOD-0220; FU01, G-02, G-03, kimlik ve özet değerleri uydurmadır):
-- `takım: · durum · 2026-11-26 09:05 · sohbet açıldı, G-02 yazıyor (sahip: evet), ek iş, ilk iş karşılaştırma tablosu`
-- `takım: · cevap · 2026-11-26 09:07 · "başla" · G-02'nin sözüyle`
-- `takım: · soru · 2026-11-26 09:40 · kime: G-03 · Legal Entity silinince bağlı örgüt birimine ne olur?`
-- `takım: · onay bekliyor · 2026-11-26 14:10 · MOD-0220-FU01 @ a1b2c3d, ön uygunluk 0 engel 2 not, riskli değil`
-- `takım: · durum · 2026-11-26 14:31 · MOD-0220-FU01 @ a1b2c3d onaylandı; onaya bağlı kısmın özeti 3f2a…` (64 karakterin tamamı; 160 karakter)
-- `takım: · durum · 2026-11-26 14:33 · künyeye status: ready-for-dev yazıldı, kayıtlı değişiklik b4c5d6e`
-- `takım: · cevap · 2026-11-29 11:00 · süreç mühendisliği, sahibin yapıştırdığı: "Sonuç: UYGUN" · tamamı karar dosyasında`
-- `takım: · bitti · 2026-11-27 16:20 · DL-1 teslime hazır: birleşik testler 48/48 yeşil, AC-1…AC-3 teste bağlı, kabulünüz bekleniyor`
-- `takım: · istek · 2026-11-27 17:00 · takım kartı için öneri: <tek cümle> · karar düzenin sahibinin`
+değişince yazılır. Örnekler `.ees/templates/lane-record.md`'de.
 
 ## Sohbette yazım
 İlk cümle sonuç; kişi "ayrıntı" demedikçe en çok 12 satır; sade söz (`ct-summary.md` sözlüğü: commit = kayıtlı

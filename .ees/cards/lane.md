@@ -21,7 +21,7 @@
 ## 3. Paket aşaması
 - **L13.** Paket yazarına brif, süreç ve plan yolları, varsa üst paket verilir, karar dosyası verilmez. Sorular birikir (MP14); kodlamadakiler de tek mesajda. — *Her soru bir dokunuştur.*
 - **L14.** Ön uygunluk denetçisine yalnız paket yolu ve kayıt kimliği, süreç yolu, ek bölüm koşulları verilir; karar dosyası, yazarın açıklaması, sohbet özeti verilmez. — *Denemede denetçi karar dosyasını okudu.*
-- **L15.** Riskli pakette (MP33) ikinci aracın metnini takım tek blokta hazırlar; sahip taşır, cevabı yapıştırır. Onay mesajı (formda): paket ve kayıt kimliği, iki özet değeri, ön uygunluk sonucu ve notlar, risk ve ikinci aracın sonucu, açık soru sayısı, üç seçenek: Onayla · İkinci araca baktır · Geri gönder. — *İkinci araç bugün kendiliğinden çalışmıyor.*
+- **L15.** Riskli pakette (MP33) ikinci aracın metnini takım tek blokta hazırlar; sahip taşır, cevabı yapıştırır; takım ikinci aracı kendisi çalıştırmaz. Onay mesajı (formda): paket ve kayıt kimliği, iki özet değeri, ön uygunluk sonucu ve notlar, risk ve ikinci aracın sonucu, açık soru sayısı, üç seçenek: Onayla · İkinci araca baktır · Geri gönder. — *İkinci araç bugün kendiliğinden çalışmıyor.*
 - **L16.** Denemede onay "Onayla" düğmesi ya da sözcüğüdür; özet değerlerini takım kayda yazar. Riskli pakette ikinci yetkilinin sözü gelene dek adım taşıyan dilimler bekler. Onaydan hemen sonra, koddan önce takım künyeye `status: ready-for-dev` yazar. — *Onay özet değerine bağlı (MP35); kod bu durumu arar (§10).*
 - **L17.** Karşı tarafın sahibin yapıştırdığı cevabını (MP37) takım kayda ve karar dosyasına yazar. Beklerken başlayabilecek teknik dilimleri (MP36) sahibe tek satırda gösterir. — *Takım boş beklemez.*
 - **L18.** Yeni süreç sürümünde paket kendiliğinden değişmez, eldeki dilim eski sürümle biter; ek iş sahibin kararıdır, plan değişikliği soru olarak istenir. — *Sessiz düzeltme sözleşmeyi bozar.*
@@ -47,7 +47,7 @@
 
 ## 7. Soru, rapor, devir
 - **L32.** Soru `owner-question.md` biçimindedir. Sahibe her dilim sonunda tek kısa rapor: modül, ilerleme, Biten · Çalışan · Sırada · Sizden istenen; dilim başına süre, token, seviye ve dokunuş, ölçülemeyen "bildirilmedi". — *Kule tahmin etmez (T35).*
-- **L33.** Uzun sohbette devri takım önerir; dilim başına yeni oturum açılmaz. Takım kendi kartını ve ajan tanımlarını değiştirmez, öneriyi `istek` yazar. — *Yeni sohbet kuralları yeniden okur; Ç7.*
+- **L33.** Uzun sohbette devri takım önerir; dilim başına yeni oturum açılmaz. Takım kendi kartını ve ajan tanımlarını değiştirmez, öneriyi `istek` yazar (`.ees/standards/ees-change.md`). — *Yeni sohbet kuralları yeniden okur; Ç7.*
 
 ## 8. Var olan modül ve ortak parça
 - **L34.** Var olan modülde ilk iş onaylananı kodla karşılaştırmaktır; sonuç tablodur, karar değil. Yarımda ayrıca açık dal ve onay taraması. — *Onay bütün modüle yayılmasın.*
@@ -56,7 +56,6 @@
 ## 9. Başka başlıkta
 - 5: ajanlar `.ees/agents/`, adları `/ees-lane`'de.
 - 6: tarayıcılı doğrulayıcı beceri; yarım modül devralmanın eski adımları.
-- 7: ikinci aracın kendiliğinden çalışması; ucuz kapsam yargıcı.
 - 9: gönderme öncesi tarama.
 - 12: modül sonu belgeleri, raporun kalıcı şablonu.
 - 13: GitHub biçimi: PR, onay, kabul, CI tur sınırı, birleştirme sonrası ölçüm.

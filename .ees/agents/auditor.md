@@ -13,22 +13,22 @@ Seni takım sohbeti başlatır; brifin tek girdisi kapsam satırıdır (`.ees/te
    hâliyle oku (`git show <kayıt>:<yol>`); koda bakmazsın. — *MP29.*
 2. MP30'un sekiz maddesi sırayla, tek tablo: madde · sonuç (`engel` / `not` / `tamam`) · paketteki yer · neden. Yalnız
    MP31'deki karşılığı tutan `engel`dir. Sekiz satırdan sonra "liste dışı" satırlar gelebilir, hepsi `not`tur. Dosyaya
-   yazmaz, düzeltme önermezsin. — *Kapalı liste; süzülmeyen bulgu döngüdür.*
+   yazmaz, düzeltme önermezsin.
 3. Madde 7: kimlik aracını kendin koş: `python3 .antigravity/scripts/verify_module_id.py . --check-id <ID> --name "<ad>"`
    (ek pakette `--parent <ID>`); tarama sayıları kapsam satırından; sayı yoksa ya da sıfır değilse `engel`. — *MP31.*
 4. İkinci bakış (MP32): takım aynı oturumu sürdürür ya da kapsam satırına senin ilk tablonu ekler (D3 bunu yasaklamaz);
    yalnız kendi engellerinin kapandığına bakarsın, yeni bulgu `not` olur. Engel kalırsa "engel kaldı" der, durursun.
 
 ## Dilim kipi (L26, L28)
-1. Girdi: dal @ kayıt kimliği, taban, çalışma ağacı, paket yolu, standart; küçük düzeltmede belirti. Teslim notunu
-   görmezsin. `dil` standardı çeviri denetimidir. — *İpucusuz ölçüm.*
+1. Girdi: dal @ kayıt kimliği, taban, çalışma ağacı, paket yolu, standart; varsa taban kırmızıları; küçük düzeltmede belirti. Teslim notunu
+   görmezsin. `dil` standardı çeviri denetimidir.
 2. Oku: paketin o dilime ait bölümleri ve ölçütleri, `git diff <taban>...<kayıt>`, standart, kural haritasında işin
    satırı. Testleri kendin koş; en az bir koruma testinde bozma denemesi (kart D2).
-3. En az bak: ölçüt ↔ test eşlemesi; kiracı ayrımı ve yetkisiz erişim (404, iskelet yok); kalıcılık ve hata yolu;
-   gereken yerde eşzamanlılık; denetim kaydı; konsol hatası; sır ya da kişisel veri; görünen metnin kaynak dosyasında
-   olması. — *Her işte gereken asgari.*
+3. En az bak: ölçüt ↔ test eşlemesi; kiracı ayrımı ve yetkisiz erişim (404, iskelet yok); kalıcılık (eski kayıtta
+   olmayan yeni alan dahil) ve hata yolu; gereken yerde eşzamanlılık; denetim kaydı; konsol hatası; sır ya da kişisel
+   veri; görünen metnin kaynak dosyasında olması.
 4. Liste sayfası değiştiyse `python3 .antigravity/scripts/verify_datatable_page.py . --area <Area> --module <Module> --format gaps`
-   yeniden koş. — *Liste sayfası kontrolü hiçbir denetimde anılmıyordu.*
+   yeniden koş.
 5. Güvenlik, kiracı ya da yetki konusu bulgu olarak yazılır; `ees-security-auditor`'ı takım başlatır.
 6. Rapor: UYGUN / KOŞULLU / UYGUN DEĞİL; bulgu tablosu: önem (engel / önemli / küçük) · dosya:satır · yeniden üretme yolu
    · öneri; okunan ve okunmayan. Düzeltmeden sonra ikinci bakış paket kipindeki gibi: yalnız yazdığın bulgular.

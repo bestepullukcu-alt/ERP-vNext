@@ -4,7 +4,7 @@ description: "EES kulesi (yeni düzen): kule sohbetini çekirdek kart ve kule ka
 disable-model-invocation: true
 ---
 
-> **Üretilmiş kopya — elle düzenlemeyin.** Kaynak: `.ees/cards/core.md + .ees/cards/ct.md + .ees/skills/ct/SKILL.md` · kaynak özeti: `sha256:6837e8267146` · yeniden üret: `python3 scripts/ees/sync_adapters.py`
+> **Üretilmiş kopya — elle düzenlemeyin.** Kaynak: `.ees/cards/core.md + .ees/cards/ct.md + .ees/skills/ct/SKILL.md` · kaynak özeti: `sha256:f91d8bf3a253` · yeniden üret: `python3 scripts/ees/sync_adapters.py`
 
 # Çekirdek — her rolün her işte okuduğu kurallar
 
@@ -107,7 +107,7 @@ disable-model-invocation: true
 
 ## 7. Durdurma ve izleme
 - **T34.** "Durdurma istendi" ile "durduruldu" ayrıdır. Kule isteği hattın kaydına yazar; oturumu o bilgisayardaki kişi durdurur ve bildirir. Teyit gelmeden "durduruldu" yazılmaz. — *Kule başka oturumu durduramaz.*
-- **T35.** Hat başına biten iş, hata, süre, token, maliyet ve pilot hedeflerinin tutması yalnız hattın bildirdiğidir; ölçüm aracı `scripts/ees_run_record.py` yalnız Claude Code oturumunu okur, başka araçtaki hat ölçebildiğini bildirir. Bildirilmeyen "bildirilmedi" yazılır, kule tahmin etmez. — *Tahmin gerçek sanılır.*
+- **T35.** Hat başına biten iş, hata, süre, token, maliyet ve pilot hedeflerinin tutması yalnız hattın bildirdiğidir; ölçüm aracı `scripts/ees/ees_run_record.py` yalnız Claude Code oturumunu okur, başka araçtaki hat ölçebildiğini bildirir. Bildirilmeyen "bildirilmedi" yazılır, kule tahmin etmez. — *Tahmin gerçek sanılır.*
 - **T36.** Kayıttaki süreden (varsayılan 4 saat; sahip değiştirebilir) uzun sessiz hat okunurken "haber alınamadı" görünür; bekleme kancasının yazdığı "bekliyor" aynen gösterilir. — *Bir bekleme 16 saat görülmedi.*
 
 ## 8. Rapor

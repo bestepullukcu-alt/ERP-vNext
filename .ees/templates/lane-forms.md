@@ -26,7 +26,7 @@ Seviye ve efor: <üst|standart|hafif> · <efor>
 ## 2. Denetçinin kapsam satırı (kip sözcüğüyle başlar)
 ```text
 paket · <paket yolu> @ <kayıt kimliği> · süreç <yol> · ek bölüm koşulları <yol> · ad taraması <sayı> · sır taraması <sayı>
-dilim · <dal> @ <kayıt kimliği> · taban <kayıt kimliği> · çalışma ağacı <yol> · paket <yol> · standart <kiracı, yetki, dil …> [· belirti: <…> (küçük düzeltme; teşhis yazılmaz)]
+dilim · <dal> @ <kayıt kimliği> · taban <kayıt kimliği> · çalışma ağacı <yol> · paket <yol> · standart <kiracı, yetki, dil …> [· taban kırmızısı: <test adları>] [· belirti: <…> (küçük düzeltme; teşhis yazılmaz)]
 ```
 Ad ve sır taramasını takım koşar (planlama komutundaki iki komut) ve sayıyı yazar. `dil` standardı çeviri denetimidir
 (`.antigravity/rules/localization-standard.md`: her yeni anahtar her dilde, metin kaynak dosyasında); ayrı ajan yoktur.
@@ -61,7 +61,7 @@ Denemede "Onayla" yalnız bu kişi açılışta sahip olduğunu söylediyse geç
 ## 5. Dilim kabul mesajı (açılışta kimliği sorulan kişiye)
 ```text
 DL-<n> "<kısa ad>" teslime hazır · <dilim dalı> @ <kayıt kimliği>
-Testler (birleşik): <komut> → <sonuç> · ölçütler: <AC-n listesi> her biri bir teste bağlı
+Testler (birleşik): <komut> → <sonuç> [· taban kırmızısı <n>: <test adları>; yeni hata 0] · ölçütler: <AC-n listesi> her biri bir teste bağlı
 Canlı deneme: <ne denendi, sonuç, ekran görüntüsünün yolu> | yapılmadı (<neden>)
 Denetim: <UYGUN|KOŞULLU|UYGUN DEĞİL> · itiraz: <…> | yok
 DL-<n> için sözünüz:
@@ -74,7 +74,7 @@ Küçük düzeltmede `DL-<n>` yerine `düzeltme <n>`, ölçüt listesi yerine ye
 
 ## 6. Küçük düzeltmenin beş girdisi (takım kaydına, ayrı ayrı)
 ```text
-takım: · durum · <zaman> · belirti: <…>
+takım: · durum · <zaman> · belirti: <sayfa> · <…>
 takım: · durum · <zaman> · teşhis: <kök neden>
 takım: · durum · <zaman> · kapsam: <dosya sayısı> dosya, <klasör>; küçük düzeltme sınırının dört koşulu tutuyor
 takım: · durum · <zaman> · yeniden üretme: <test adı> önce kırmızı
@@ -89,7 +89,14 @@ Biten: <…>
 Çalışan: <…> | yok
 Sırada: <…>
 Sizden istenen: <tek şey> | Şu an sizden bir şey beklenmiyor.
-Ölçüm: <süre> · <token> · seviye <…> · <dokunuş> dokunuş (ölçülemeyen: bildirilmedi)
+Ölçüm: <süre> · <token> · seviye <…> · <dokunuş> dokunuş · +<eklenen>/−<silinen> satır · denetim <bulgu>/<düzeltilen>/<itiraz> · uyarı <n>[: <adları>] (ölçülemeyen: bildirilmedi)
 ```
-Dokunuş = kişinin o dilimde yazdığı mesaj ve verdiği onay sayısı.
+- Dokunuş = kişinin o dilimde yazdığı mesaj ve verdiği onay sayısı.
+- İtiraz = takımın ya da kişinin yanlış bulduğu bulgu (L26'ya göre zaten kayıtta).
+- Uyarı = ölçüm aracının kendi uyarıları; toplam token uyarısı ilk üç dilimde yalnız bilgidir, eşik o üç ölçümle yeniden konur (`.ees/standards/ees-change.md` yoluyla).
+- Satır farkı = `git diff --shortstat`; pakette paket ve karar dosyasının farkı.
+- Satır kayda da `durum` girdisi olarak yazılır (örnek `.ees/templates/lane-record.md`'de).
+- Paket aşaması aynı satırı "paket" adıyla kullanır; kendi dokunuş hedefi yoktur.
+
 Örnek: `Legal Entity (MOD-0220) · vergi bilgisi eki · 1/3 dilim · Biten: DL-1 kabul edildi · Sırada: DL-2 · Sizden istenen: L-3 adımının sorusuna cevap`
+Örnek ölçüm: `Ölçüm: 42 dk · 310 bin token · seviye standart · 3 dokunuş · +412/−37 satır · denetim 2/2/0 · uyarı 1: toplam token`

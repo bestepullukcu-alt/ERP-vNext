@@ -69,7 +69,8 @@ Dikkat (yalnız varsa) · Ayrıntı (yalnız sahip "ayrıntı" deyince).
 - **Ayrıntı:** yalnız sahip "ayrıntı" deyince; varsayılan raporda yoktur. Takım başına biten iş · hata · süre · token ·
   maliyet, bildirimin dosya yoluyla; kulenin kendi oturumunun süresi ve token'ı (ölçüm aracından); pilot hedefleri: dilim
   (modülün bir iş parçası) ≤5 iş günü · ≤3 dokunuş (insanın araya girdiği an) · otomatik kontroller (CI) ilk denemede
-  yeşil; her takım için "tuttu", "tutmadı: <hangisi>" ya da "bildirilmedi".
+  yeşil (denemede CI yok: bu hedefe "denemede yok" yazılır); her takım için "tuttu", "tutmadı: <hangisi>" ya da
+  "bildirilmedi".
 - **Eski bilgi:** bu turda okunmayan bilgiye, geçtiği her yerde aynı biçimde "eski bilgi, <saat>" yazılır.
 - **Dil ve ad:** sade Türkçe; kısaltma ilk geçtiği yerde açılır; aşağıdaki sözlük kullanılır. Teknik ad (dal adı, kayıtlı
   değişikliğin kimliği, dosya yolu) yalnız "Ayrıntı"da ya da sahibin yazması ya da iletmesi gerektiğinde görünür (ör.

@@ -1,0 +1,16 @@
+# Şablon — takım kaydının girdi örnekleri
+
+Kim kullanır: takım sohbeti. Biçim ve kurallar takım komutundadır ("Kayıt girdileri"): `takım: · <tür> · YYYY-AA-GG SS:DD ·
+<metin>`, en çok 200 karakter, yalnız ekleme, yazmadan önce ölçme. Örnekler MOD-0220 içindir; FU01, G-02, G-03, kimlik ve
+özet değerleri uydurmadır.
+
+- `takım: · durum · 2026-11-26 09:05 · sohbet açıldı, G-02 yazıyor (sahip: evet), ek iş, ilk iş karşılaştırma tablosu`
+- `takım: · cevap · 2026-11-26 09:07 · "başla" · G-02'nin sözüyle`
+- `takım: · soru · 2026-11-26 09:40 · kime: G-03 · Legal Entity silinince bağlı örgüt birimine ne olur?`
+- `takım: · onay bekliyor · 2026-11-26 14:10 · MOD-0220-FU01 @ a1b2c3d, ön uygunluk 0 engel 2 not, riskli değil`
+- `takım: · durum · 2026-11-26 14:31 · MOD-0220-FU01 @ a1b2c3d onaylandı; onaya bağlı kısmın özeti 3f2a…` (64 karakterin tamamı; 160 karakter)
+- `takım: · durum · 2026-11-26 14:33 · künyeye status: ready-for-dev yazıldı, kayıtlı değişiklik b4c5d6e`
+- `takım: · cevap · 2026-11-29 11:00 · süreç mühendisliği, sahibin yapıştırdığı: "Sonuç: UYGUN" · tamamı karar dosyasında`
+- `takım: · bitti · 2026-11-27 16:20 · DL-1 teslime hazır: birleşik testler 48/48 yeşil, AC-1…AC-3 teste bağlı, kabulünüz bekleniyor`
+- `takım: · istek · 2026-11-27 17:00 · takım kartı için öneri: <tek cümle> · karar düzenin sahibinin`
+- `takım: · durum · 2026-11-27 16:40 · DL-1 ölçüm: 42 dk · 310 bin token · standart · 3 dokunuş · +412/−37 · denetim 2/2/0 · uyarı 1: toplam token`

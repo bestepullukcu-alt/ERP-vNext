@@ -1,4 +1,4 @@
-"""scripts/ees_run_record.py - the EES run record built from session transcripts.
+"""scripts/ees/ees_run_record.py - the EES run record built from session transcripts.
 
 Run by scripts/run_phase1_gates.sh:
 
@@ -22,7 +22,7 @@ from unittest import mock
 from contextlib import redirect_stderr
 from datetime import datetime, timedelta, timezone
 
-SCRIPTS = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+SCRIPTS = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "ees")
 sys.path.insert(0, SCRIPTS)
 
 import ees_run_record as rr  # noqa: E402

@@ -13,7 +13,7 @@ değişince yalnız bu dosya ve üreticideki eşleme tablosu değişir, kartlar 
 | **Hafif** | Kuralı belli, çıktısı araçla doğrulanan, çok tekrarlanan iş | çeviri denetimi (`resx-check`); dosya ve yol tarama; özet satırı; biçim düzeltme |
 
 Çeviri dosyası yazımı hafif seviyeye bırakılmaz: Çince, Arapça ve Rusça yazımı en hafif modele verilmez (5. başlık
-kararı B5; envanter bulgusu, olay ölçülmedi; maliyeti 8. başlıkta ölçülür). Çevirinin kontrolü hafif kalır.
+kararı B5; envanter bulgusu, olay ölçülmedi; maliyeti ilk denemede ölçüm aracının "Alt ajanlar" tablosundan okunur). Çevirinin kontrolü hafif kalır.
 
 ### Ajanların varsayılanı (5. başlık, karar B5)
 

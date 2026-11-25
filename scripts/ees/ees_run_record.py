@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """EES run record from session transcripts - what was done, how long it took (work vs waiting), what it cost.
 
-    python3 scripts/ees_run_record.py --transcript <session.jsonl> [--transcript <other.jsonl> ...]
+    python3 scripts/ees/ees_run_record.py --transcript <session.jsonl> [--transcript <other.jsonl> ...]
         [--pr <n> ...] [--repo <owner/name>] [--idle-minutes 5] [--format md|json]
         [--since <ISO>] [--until <ISO>] [--adim N/M] [--tur-adlari] [--uyari-bekleme-dk N] [--uyari-dokunus N]
         [--uyari-cikti-token N] [--uyari-toplam-token N] [--uyari-ileti N] [--uyari-ajan-tekrar N] [--uyari-hata N]
@@ -117,7 +117,7 @@ BUILTIN_TOOLS = frozenset({
 })
 TOOL_MCP = "MCP aracı"
 TOOL_OTHER = "diğer araç"
-REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+REPO_ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))   # scripts/ees/ -> root
 # Short fixed label per warning rule (json `kisa`), for the one-line lane summary.
 KISA = {"U1": "uzun bekleme", "U2": "dokunuş", "U3": "maliyet", "U4": "uzun sohbet", "U5a": "tekrar",
         "U5b": "hatalı komut", "U6a": "kırmızı kontrol", "U6b": "açık PR"}

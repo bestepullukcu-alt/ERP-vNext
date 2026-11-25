@@ -49,7 +49,7 @@
 
 ## 7. Durdurma ve izleme
 - **T34.** "Durdurma istendi" ile "durduruldu" ayrıdır. Kule isteği hattın kaydına yazar; oturumu o bilgisayardaki kişi durdurur ve bildirir. Teyit gelmeden "durduruldu" yazılmaz. — *Kule başka oturumu durduramaz.*
-- **T35.** Hat başına biten iş, hata, süre, token, maliyet ve pilot hedeflerinin tutması yalnız hattın bildirdiğidir; ölçüm aracı `scripts/ees_run_record.py` yalnız Claude Code oturumunu okur, başka araçtaki hat ölçebildiğini bildirir. Bildirilmeyen "bildirilmedi" yazılır, kule tahmin etmez. — *Tahmin gerçek sanılır.*
+- **T35.** Hat başına biten iş, hata, süre, token, maliyet ve pilot hedeflerinin tutması yalnız hattın bildirdiğidir; ölçüm aracı `scripts/ees/ees_run_record.py` yalnız Claude Code oturumunu okur, başka araçtaki hat ölçebildiğini bildirir. Bildirilmeyen "bildirilmedi" yazılır, kule tahmin etmez. — *Tahmin gerçek sanılır.*
 - **T36.** Kayıttaki süreden (varsayılan 4 saat; sahip değiştirebilir) uzun sessiz hat okunurken "haber alınamadı" görünür; bekleme kancasının yazdığı "bekliyor" aynen gösterilir. — *Bir bekleme 16 saat görülmedi.*
 
 ## 8. Rapor

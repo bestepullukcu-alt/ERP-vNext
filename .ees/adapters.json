@@ -305,6 +305,22 @@
       {
         "path": ".codex/agents/ees-docs.toml",
         "max_bytes": 16000
+      },
+      {
+        "path": ".ees/standards/module-pack.md",
+        "max_bytes": 14336
+      },
+      {
+        "path": ".ees/templates/lane-forms.md",
+        "max_bytes": 8000
+      },
+      {
+        "path": ".ees/templates/lane-record.md",
+        "max_bytes": 2500
+      },
+      {
+        "path": ".ees/standards/ees-change.md",
+        "max_bytes": 2500
       }
     ],
     "core": {
