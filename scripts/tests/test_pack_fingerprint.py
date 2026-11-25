@@ -23,7 +23,6 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parents[2]
 TOOL = REPO / "scripts" / "ees" / "pack_fingerprint.py"
 TEMPLATE = REPO / ".ees" / "templates" / "module-pack.md"
-PROCESS_TEMPLATE = REPO / ".ees" / "templates" / "process-draft.md"
 
 sys.dont_write_bytecode = True
 SPEC = importlib.util.spec_from_file_location("pack_fingerprint_under_test", TOOL)
@@ -143,16 +142,6 @@ def technical_pack() -> str:
     t = fill_table(t, "## 4. Sözleşme", "Adım", ["| teknik" + r[r.index(" |", 2):] for r in OPS])
     t = re.sub(r"· adım: [^·]+ ·", "· adım: teknik ·", t)
     return edit(t, PROCESS_ROW + "\n", "")
-
-
-def filled_process(version: str = "3") -> str:
-    raw = PROCESS_TEMPLATE.read_text(encoding="utf-8")
-    block = raw.split("```markdown\n", 1)[1].split("\n```", 1)[0]
-    block = re.sub(r"(?m)^Sınıf: .*$", f"Sınıf: Internal · Sürüm: {version} (taslak) · Tarih: 2026-01-02 · Süreç sahibi rolü: süreç sahibi", block)
-    block = fill_table(block, "## A. Adım tablosu", "Adım anahtarı",
-                       [f"| {k} | adım {k} olur | Kişi | — | işlem | girdi / çıktı | MOD-0999 |" for k in ("L-2", "L-3", "L-4", "L-5")])
-    return fill_table(block, "## B. Onay durakları ve eşikler", "Durak (adım anahtarı)",
-                      ["| L-4 | kayıt etkinleşmeden önce | Onaylayıcı | 5 iş günü sonra talep eden role döner |"])
 
 
 def fp(text: str) -> tuple[str, str | None]:
@@ -533,55 +522,24 @@ class Sheet(Case):
     def test_sheet_rows_follow_the_review_request_shape(self):
         lines = self.sheet().stdout.decode("utf-8").split("\n")
         self.assertEqual(lines[0], "Uyum dökümü (adım → işlem → izin → ölçüt; işlem başına bir satır)")     # F7
-        self.assertEqual(lines[1], "| Adım | İşlem (iş diliyle) | Kim (rol) | İzin anahtarı | Onay durağı | Kabul ölçütü |")
+        self.assertEqual(lines[1], "| Adım | İşlem (iş diliyle) | Kim (rol) | İzin anahtarı | Kabul ölçütü |")
         rows = [l for l in lines if l.startswith("| L-")]
         self.assertEqual(rows, [
-            "| L-2 | Kayıt açma | Kayıt sorumlusu | `records.create` | süreçte | AC-1, AC-3 |",
-            "| L-3 | Kaydı onaya gönderme | Kayıt sorumlusu | `records.submit` | süreçte | AC-3, AC-5 |",
-            "| L-4 | Kaydı onaylama | Onaylayıcı | `records.approve` | süreçte | AC-2, AC-3 |"])
+            "| L-2 | Kayıt açma | Kayıt sorumlusu | `records.create` | AC-1, AC-3 |",
+            "| L-3 | Kaydı onaya gönderme | Kayıt sorumlusu | `records.submit` | AC-3, AC-5 |",
+            "| L-4 | Kaydı onaylama | Onaylayıcı | `records.approve` | AC-2, AC-3 |"])
+        self.assertFalse(any("süreçte" in l or "Onay durağı" in l for l in lines))
         self.assertIn("Pakette kapsanmayan adımlar: L-5 → MOD-0001 (ek paket)", lines)
         self.assertIn("Açık soru sayısı: 1", lines)
         self.assertIn("Teknik satırlar (adım taşımaz; bakılmaz): Sonraki kayıt kodunu alma, AC-4", lines)
 
-    def test_approval_stop_only_from_a_process_draft(self):
-        proc = self.dir / "process-ornek.md"
-        proc.write_text(filled_process(), encoding="utf-8")
-        r = self.sheet("--process", str(proc))
-        self.assertEqual(r.returncode, 0, r.stderr)
-        rows = [l for l in r.stdout.decode("utf-8").split("\n") if l.startswith("| L-")]
-        self.assertIn("| yok |", rows[0])
-        self.assertIn("| kayıt etkinleşmeden önce · onaylayan: Onaylayıcı · süre aşımında: 5 iş günü sonra talep eden role döner |",
-                      rows[2])
-        proc.write_text(filled_process().replace("## B. Onay durakları ve eşikler", "## B. Başka"), encoding="utf-8")
-        rows = [l for l in self.sheet("--process", str(proc)).stdout.decode("utf-8").split("\n") if l.startswith("| L-")]
-        self.assertTrue(all("| süreçte |" in l for l in rows))                      # biçim tutmazsa tahmin yok
-
-    def test_unmatched_stop_key_writes_surecte_with_a_note(self):
-        """F5: süreçteki durak anahtarı paketin adımıyla birebir eşleşmezse `yok` yazılmaz: bütün sütun `süreçte` + not."""
-        proc = self.dir / "process-ornek.md"
-        for key in ("l-4", "L-04", "L-9"):
-            with self.subTest(key=key):
-                proc.write_text(filled_process().replace("| L-4 | kayıt etkinleşmeden önce", f"| {key} | kayıt etkinleşmeden önce"),
-                                encoding="utf-8")
-                r = self.sheet("--process", str(proc))
-                self.assertEqual(r.returncode, 0, r.stderr)
-                lines = r.stdout.decode("utf-8").split("\n")
-                rows = [l for l in lines if l.startswith("| L-")]
-                self.assertTrue(rows and all("| süreçte |" in l and "| yok |" not in l for l in rows), rows)
-                notes = [l for l in lines if l.startswith("Not: ")]
-                self.assertEqual(len(notes), 1)
-                self.assertIn(key, notes[0])
-
-    def test_wrong_process_document_fails_closed(self):
-        other = self.dir / "process-baska.md"
-        other.write_text(filled_process(), encoding="utf-8")
-        old = self.dir / "process-ornek.md"
-        old.write_text(filled_process(version="2"), encoding="utf-8")
-        for path in (other, old):
-            with self.subTest(path=path.name):
-                r = self.sheet("--process", str(path))
-                self.assertEqual(r.returncode, 2)
-                self.assertEqual(r.stdout, b"")
+    def test_process_option_is_gone(self):
+        """Süreç belgesi okuyucusu kaldırıldı: `sheet --process` kullanım hatasıdır (çıkış 2, boş çıktı)."""
+        other = self.dir / "process-ornek.md"
+        other.write_text("Sınıf: Internal · Sürüm: 3\n", encoding="utf-8")
+        r = self.sheet("--process", str(other))
+        self.assertEqual((r.returncode, r.stdout), (2, b""))
+        self.assertFalse(hasattr(pf, "approval_stops"))
 
     def test_technical_pack_gets_no_sheet(self):
         self.pack.write_text(technical_pack(), encoding="utf-8")
@@ -802,6 +760,17 @@ class SecondToolRound1(Case):
         out = self.assertBoth(old, edit(old, "Kaydı onaylama", "Kaydı onaylamak"), False, False)
         self.assertIn("process_send: WHOLE", out)
 
+    def test_b4_key_prefix_must_be_letters(self):
+        """B4: önek yalnız harf (Unicode L; Türkçe dahil) ve `-`; üst simge, daireli, Roma rakamı → bütün adımlar."""
+        for expr in ("P²-1", "P①-1", "Pⅳ-1", "P1-2", "P_-1", "P-1²", "U\u0308-1"):
+            with self.subTest(expr=expr):
+                self.assertTrue(pf.parse_steps(expr).every)
+        self.assertEqual(pf.parse_steps("ÇĞİÖŞÜ-3").keys, ("ÇĞİÖŞÜ-3",))
+        self.assertEqual(pf.parse_steps("Süreç-Onay-1–Süreç-Onay-2").keys, ("Süreç-Onay-1", "Süreç-Onay-2"))
+        old = edit(BASE, "| L-4 | Kaydı onaylama |", "| P²-1 | Kaydı onaylama |")
+        out = self.assertBoth(old, edit(old, "Kaydı onaylama", "Kaydı onaylamak"), False, False)
+        self.assertIn("process_send: WHOLE", out)
+
     def test_g5_every_control_character_fails_closed(self):
         """G5: Cc sınıfının hepsi (sekme ve LF hariç; CR yalnız LF'den önce) ve U+2028/2029, hariç bölümde bile."""
         chars = [chr(c) for c in range(0x110000) if unicodedata.category(chr(c)) == "Cc" and c not in (9, 10, 13)]
@@ -818,12 +787,6 @@ class SecondToolRound1(Case):
             for cmd in ("fingerprint", "sheet"):
                 r = run_cli(cmd, str(pack))
                 self.assertEqual((r.returncode, r.stdout), (2, b""), cmd)
-            pack.write_text(BASE, encoding="utf-8")
-            proc = Path(d, "process-ornek.md")
-            with open(proc, "w", encoding="utf-8", newline="") as f:
-                f.write(filled_process().replace("kayıt etkinleşmeden önce", "kayıt\u009b etkinleşmeden önce"))
-            r = run_cli("sheet", str(pack), "--process", str(proc))
-            self.assertEqual((r.returncode, r.stdout), (2, b""))
 
     def test_none_forms_without_inner_colon(self):
         """Künye değerinde `: ` ya da sonda `:` yok: yeni "yok" biçimleri geçer, eski iki noktalılar çıkış 2."""
@@ -855,23 +818,6 @@ class SecondToolRound1(Case):
             with self.assertRaises(pf.PackError):
                 pf.parse_pack(text)
 
-    def test_sweep_stop_section_must_be_exact(self):
-        """Tarama: durak bölümü tam başlıkla, tek tabloyla; ilk satırda tek `Sürüm:`. Değilse `süreçte` ya da hata."""
-        with tempfile.TemporaryDirectory() as d:
-            pack = Path(d, "MOD-0999-ornek.md")
-            pack.write_text(BASE, encoding="utf-8")
-            proc = Path(d, "process-ornek.md")
-            heading = "## B. Onay durakları ve eşikler"
-            for name, text in {"heading prefix only": filled_process().replace(heading, heading + " (eski)"),
-                               "second table": filled_process().replace("## C. ", "| a | b |\n|---|---|\n| L-2 | x |\n\n## C. ")}.items():
-                with self.subTest(case=name):
-                    proc.write_text(text, encoding="utf-8")
-                    r = run_cli("sheet", str(pack), "--process", str(proc))
-                    rows = [l for l in r.stdout.decode("utf-8").split("\n") if l.startswith("| L-")]
-                    self.assertTrue(rows and all("| süreçte |" in l for l in rows), rows)
-            proc.write_text(filled_process().replace("Sürüm: 3 (taslak)", "Sürüm: 3 · Sürüm: 2"), encoding="utf-8")
-            r = run_cli("sheet", str(pack), "--process", str(proc))
-            self.assertEqual((r.returncode, r.stdout), (2, b""))
 
 
 class UniversalQuoteAndHtmlGuard(Case):

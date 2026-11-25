@@ -2,7 +2,7 @@
 """EES — modül paketinin onay özet değeri ve uyum dökümü (`.ees/standards/module-pack.md` MP35, MP37).
 
     python3 scripts/ees/pack_fingerprint.py fingerprint <paket.md>
-    python3 scripts/ees/pack_fingerprint.py sheet <paket.md> [--process <process-<ad>.md>]
+    python3 scripts/ees/pack_fingerprint.py sheet <paket.md>
     python3 scripts/ees/pack_fingerprint.py diff <eski.md> <yeni.md>
     python3 scripts/ees/pack_fingerprint.py diff --base <git-ref> <paket.md>
 
@@ -16,8 +16,11 @@ Yalnız `pack_standard: short-v1` künyeli paketi okur. İki değer hesaplar:
   boşluk ve sekme, art arda boşluk ve sekme (tek boşluk), boş satır, tablo hücresi kenar boşluğu, tablonun çizgi satırı
   (yalnız tablonun ikinci satırı). Başka her karakter ve satır sırası sayılır.
 - Adım ifadesi: tek anahtar (`L-2`), aralık (`L-2–L-4`, iki uç aynı önekli ve ASCII rakamla biterse açılır) ya da liste
-  (`L-2, L-4`). Kesin okunamayan ifade (yer tutucu, karışık biçim, ASCII olmayan rakam) BÜTÜN adımlara dokunur sayılır,
-  hiçbir zaman daha azına.
+  (`L-2, L-4`). Anahtarın öneki yalnız harf (Unicode L sınıfı, Türkçe harfler dahil) ve `-`, numarası yalnız ASCII
+  rakamdır. Kesin okunamayan ifade (yer tutucu, karışık biçim, üst simge, daireli/Roma rakamı, birleşik im, ASCII olmayan
+  rakam) BÜTÜN adımlara dokunur sayılır, hiçbir zaman daha azına.
+- sheet: uyum dökümü yalnız paketten üretilir (ikinci dosya okunmaz). Onay durakları gösterilmez: süreç belgesindedir,
+  karşı taraf onları kendi belgesinde okur.
 - diff: birden çok değişen blok varsa eski ↔ yeni satır eşleşmesi kesin değildir; ilk ve son değişen blok arasındaki bütün
   süreç satırlarının adımları da gider (taşınan, taşınıp düzeltilen satır dahil).
 - Künye: her satır düz tek satırlık değer ya da dengeli tek satırlık `[a, b]` listesi; tırnak, blok değer, çapa, takma ad,
@@ -31,8 +34,9 @@ sırasız, standartta olmayan ikinci düzey başlık, okunamayan tablo, kapanmay
 biçiminde olmayan satır, `business_process` ile satırlar çelişkili, denetim karakteri ya da Unicode satır/paragraf ayırıcısı,
 (Cc sınıfı, sekme ve LF hariç; CR yalnız LF'den önce), süreç kısmı varken bölüm 3'te ilk hücresi tam `Süreç` olan tek
 satır yok …) standart çıktıya HİÇBİR ŞEY yazılmaz, hata standart
-hataya Türkçe yazılır, çıkış 2'dir. Çıkış 0: hesaplandı (diff'te "aynı" ya da "farklı" çıktıdadır). Çıkış 1: teknik paket
-için döküm istendi (teknik paket karşı tarafa gitmez). Yalnız standart kitaplık; git yalnız okunur (`git cat-file`).
+hataya Türkçe yazılır, çıkış 2'dir (yanlış argüman, ör. kaldırılmış `sheet --process`, de 2). Çıkış 0: hesaplandı (diff'te
+"aynı" ya da "farklı" çıktıdadır). Çıkış 1: teknik paket için döküm istendi (teknik paket karşı tarafa gitmez).
+Yalnız standart kitaplık; okunan tek girdi paket dosyası (diff'te iki paket ya da git kaydındaki hâli, `git cat-file`).
 Tehdit sınıfı: dikkatsiz geliştirici ya da ajan hatası; bilinçli özet çakışması ve aracın kendisinin değiştirilmesi kapsam dışı.
 
 Şablonda olmayan yapı (onaya bağlı bölümlerde: 2–6 ve `K-`): alıntı (`>`) satırı, kod çiti, HTML bloğu (`<` ile başlayan
@@ -65,7 +69,6 @@ STANDARD_HEADINGS = ("## 1. Ne ve neden", "## 2. Kapsam", "## 3. Bağlar", "## 4
 EXCLUDED_SECTIONS = ("## 1. Ne ve neden", "## 7. Açık kararlar")
 ADMIN_FIELDS = frozenset({"status", "branch", "started", "target"})
 OPS_HEADER = ("Adım", "İşlem (iş diliyle)", "Kim (rol)", "Uç nokta", "İzin anahtarı", "Dilim")
-STOP_HEADER = ("Durak (adım anahtarı)", "Koşul", "Onaylayan rol", "Süre aşımında ne olur")
 TECHNICAL = "teknik"
 OPEN_MARK = "[AÇIK SORU"
 MAX_RANGE = 200
@@ -88,11 +91,9 @@ STEP_TAG = re.compile(r"(?:^|[ \t])·[ \t]*adım:[ \t]*(.*?)[ \t]*(?=[ \t]·[ \t
 BP_REF = re.compile(r"^(?P<mvp>[^\s/]+)/process-(?P<name>[^\s·]+) · sürüm (?P<version>\S+) · adım (?P<steps>\S.*)$")
 BP_TECH = re.compile(r"^yok — teknik — \S")
 BP_ADDON = re.compile(r"^yok — ek paket — \S")
-# adım anahtarı: harfle başlayan önek (harf ya da ASCII rakam), tire, YALNIZ ASCII rakamlar (başka rakam biçimi → kesin değil)
-KEY = re.compile(r"^(?P<prefix>[^\W\d_](?:[^\W\d_]|[0-9])*(?:-[^\W\d_](?:[^\W\d_]|[0-9])*)*)-(?P<num>[0-9]+)$")
-VERSION_LINE = re.compile(r"(?:^|·)[ \t]*Sürüm:[ \t]*([^\s·]+)")
+# adım anahtarı biçimi; önekteki her karakter ayrıca harf mi diye ölçülür (key_match)
+KEY_SHAPE = re.compile(r"^(?P<prefix>[^-\s]+(?:-[^-\s]+)*)-(?P<num>[0-9]+)$")
 SEPARATORS = ("\u2028", "\u2029")
-STOP_HEADING = "## B. Onay durakları ve eşikler"
 PROCESS_ROW_NAME = "Süreç"
 # Şablonun tablo başlıkları — TEK YER (.ees/templates/module-pack.md ve module-pack-conditional.md örneğiyle eşitliği test ölçer)
 SECTION_TABLES = {
@@ -128,6 +129,15 @@ class Steps:
         return self.every or key in self.keys
 
 
+def key_match(item: str) -> re.Match | None:
+    """Kesin anahtar: önek yalnız harf (Unicode L sınıfı; Türkçe harfler dahil) ve `-`, sonra `-` ve ASCII rakamlar.
+    Üst simge, daireli ya da Roma rakamı, birleşik im, simge, önekte rakam → None (kesin değil → bütün adımlar)."""
+    m = KEY_SHAPE.match(item)
+    if not m or not all(unicodedata.category(c).startswith("L") for seg in m.group("prefix").split("-") for c in seg):
+        return None
+    return m
+
+
 def parse_steps(expr: str) -> Steps:
     """Tek anahtar, aralık (`L-2–L-4`) ya da liste (`L-2, L-4`). Kesin değilse bütün adımlar."""
     raw = expr.strip(" \t")
@@ -139,13 +149,13 @@ def parse_steps(expr: str) -> Steps:
         item = item.strip(" \t")
         if not item:
             return every
-        if KEY.match(item):
+        if key_match(item):
             keys.append(item)
             continue
         if item.count("–") != 1:
             return every
         a, b = (x.strip(" \t") for x in item.split("–"))
-        ma, mb = KEY.match(a), KEY.match(b)
+        ma, mb = key_match(a), key_match(b)
         if not (ma and mb) or ma.group("prefix") != mb.group("prefix"):
             return every
         na, nb = ma.group("num"), mb.group("num")
@@ -167,7 +177,7 @@ def parse_steps(expr: str) -> Steps:
 
 
 def key_order(k: str) -> tuple:
-    m = KEY.match(k)
+    m = key_match(k)
     return (m.group("prefix"), int(m.group("num")), k) if m else (k, -1, k)
 
 
@@ -657,109 +667,33 @@ def diff_report(old: Pack, new: Pack) -> list[str]:
     return out
 
 
-def approval_stops(proc_text: str) -> dict | None:
-    """process-draft.md biçimindeki tam `## B. Onay durakları ve eşikler` bölümünün TEK tablosu → {adım: metin}.
-    Biçim tutmazsa (başlık yok ya da iki kez, başlık satırı farklı, bölümde ikinci tablo, okunamayan adım) None (→ `süreçte`)."""
-    lines = proc_text.replace("\r\n", "\n").split("\n")
-    fence = None
-    clean: list[str] = []
-    for l in lines:
-        s = l.strip(" \t")
-        m = FENCE.match(s)
-        if fence is None and m:
-            fence = m.group(1)
-            continue
-        if fence is not None:
-            if m and s == m.group(1) and m.group(1)[0] == fence[0] and len(m.group(1)) >= len(fence):
-                fence = None
-            continue
-        clean.append(s)
-    at = [k for k, s in enumerate(clean) if norm_text(s) == STOP_HEADING]
-    if len(at) != 1:
-        return None
-    end = next((k for k in range(at[0] + 1, len(clean)) if re.match(r"^#{1,2}[ \t]", clean[k])), len(clean))
-    section = clean[at[0] + 1:end]
-    k = 0
-    while k < len(section) and not section[k]:
-        k += 1
-    block = []
-    while k < len(section) and section[k].startswith("|"):
-        block.append(split_cells(section[k])[0])
-        k += 1
-    if any(l.startswith("|") or "|" in l for l in section[k:]):
-        return None                      # bölümde ikinci tablo ya da tablo benzeri satır: hangisi geçerli, kesin değil
-    if len(block) < 2 or tuple(block[0]) != STOP_HEADER or not is_rule(block[1]):
-        return None
-    stops: dict[str, list[str]] = {}
-    for cs in block[2:]:
-        if len(cs) != len(STOP_HEADER) or is_rule(cs):
-            return None
-        if not any(cs):
-            continue
-        st = parse_steps(cs[0])
-        if st.every:
-            return None                  # durak adımı kesin okunamadı: tahmin yok
-        for key in st.keys:
-            stops.setdefault(key, []).append(f"{cs[1]} · onaylayan: {cs[2]} · süre aşımında: {cs[3]}")
-    return {k: " / ".join(v) for k, v in stops.items()}
-
-
-def sheet_lines(p: Pack, proc_path: str | None) -> list[str]:
+def sheet_lines(p: Pack) -> list[str]:
+    """Uyum dökümü: yalnız paketten. Onay durakları gösterilmez: süreç belgesindedir, karşı taraf orada okur."""
     if p.process is None:
         raise TechnicalPack()
-    stops = None
-    if proc_path is not None:
-        want = f"process-{p.bp_match.group('name')}.md"
-        if os.path.basename(proc_path) != want:
-            raise PackError(f"--process dosyası pakette anılan süreç değil: beklenen ad {want}")
-        proc_text = read_text(proc_path)
-        reject_bad_chars(proc_text, "süreç belgesi")
-        versions = VERSION_LINE.findall(next((l for l in proc_text.split("\n") if l.strip()), ""))
-        if len(versions) > 1:
-            raise PackError("süreç belgesinin ilk satırında birden çok `Sürüm:` var: sürüm kesin okunamıyor")
-        version = versions[0] if versions else None
-        if version is not None and version != p.bp_match.group("version"):
-            raise PackError(f"süreç belgesinin sürümü ({version}) künyedeki sürümle "
-                            f"({p.bp_match.group('version')}) aynı değil")
-        stops = approval_stops(proc_text) if version is not None else None
-
-    def stop_cell(key: str) -> str:
-        if stops is None:
-            return "süreçte"
-        return stops.get(key, "yok")
-
     declared = parse_steps(p.bp_match.group("steps"))
     keys = list(declared.keys)
     for k in all_step_keys(p):
         if k not in keys:
             keys.append(k)
-    note = None
-    if stops is not None:
-        unmatched = sorted((k for k in stops if k not in keys), key=key_order)
-        if unmatched:
-            stops = None
-            note = (f"Not: süreç belgesindeki onay durağı anahtarı paketin adımlarıyla birebir eşleşmedi: "
-                    f"{', '.join(unmatched)}; onay durağı sütunu `süreçte` yazıldı.")
     out = ["Uyum dökümü (adım → işlem → izin → ölçüt; işlem başına bir satır)",
-           "| Adım | İşlem (iş diliyle) | Kim (rol) | İzin anahtarı | Onay durağı | Kabul ölçütü |",
-           "|---|---|---|---|---|---|"]
+           "| Adım | İşlem (iş diliyle) | Kim (rol) | İzin anahtarı | Kabul ölçütü |",
+           "|---|---|---|---|---|"]
     for k in keys:
         acs = [ac for _n, ac, _t, s in p.criteria if s is not None and not s.every and k in s.keys]
         ac_cell = ", ".join(acs) if acs else "yok"
         ops = [r for r, s in p.ops if s is not None and not s.every and k in s.keys]
         for r in ops:
-            out.append(f"| {k} | {r.cells[1]} | {r.cells[2]} | {r.cells[4]} | {stop_cell(k)} | {ac_cell} |")
+            out.append(f"| {k} | {r.cells[1]} | {r.cells[2]} | {r.cells[4]} | {ac_cell} |")
         if not ops:
-            out.append(f"| {k} | (işlem satırı yok) | — | — | {stop_cell(k)} | {ac_cell} |")
+            out.append(f"| {k} | (işlem satırı yok) | — | — | {ac_cell} |")
     unknown_ops = [r for r, s in p.ops if s is not None and s.every]
     unknown_acs = [ac for _n, ac, _t, s in p.criteria if s is not None and s.every]
     for r in unknown_ops:
         out.append(f"| {r.cells[0]} (adım okunamadı → bütün adımlar) | {r.cells[1]} | {r.cells[2]} | {r.cells[4]} | "
-                   f"süreçte | {', '.join(unknown_acs) or 'yok'} |")
+                   f"{', '.join(unknown_acs) or 'yok'} |")
     if unknown_acs and not unknown_ops:
-        out.append(f"| (adım okunamadı → bütün adımlar) | (işlem satırı yok) | — | — | süreçte | {', '.join(unknown_acs)} |")
-    if note:
-        out.append(note)
+        out.append(f"| (adım okunamadı → bütün adımlar) | (işlem satırı yok) | — | — | {', '.join(unknown_acs)} |")
     if p.process_row is None:
         uncovered = "Süreç satırı yok"
     else:
@@ -808,7 +742,6 @@ def build_parser() -> Parser:
     f.add_argument("pack")
     s = sub.add_parser("sheet", help="süreç mühendisliğine giden uyum dökümü ve kendi özet değeri")
     s.add_argument("pack")
-    s.add_argument("--process")
     d = sub.add_parser("diff", help="iki sürüm: aynı mı, kime ne gider")
     d.add_argument("paths", nargs="+")
     d.add_argument("--base")
@@ -820,7 +753,7 @@ def run(argv: list[str]) -> list[str]:
     if a.cmd == "fingerprint":
         return fingerprint_report(parse_pack(read_text(a.pack)))
     if a.cmd == "sheet":
-        lines = sheet_lines(parse_pack(read_text(a.pack)), a.process)
+        lines = sheet_lines(parse_pack(read_text(a.pack)))
         return lines + [f"uyum dökümü SHA-256: {sha(lines)}"]
     if a.cmd == "diff":
         if a.base is not None:

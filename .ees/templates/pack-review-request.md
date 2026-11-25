@@ -26,9 +26,10 @@ Paket
 - Uyum dökümü: aşağıdaki döküm paketin yukarıdaki kayıt kimliğindeki hâlinden araçla üretildi; özet değeri: <değer>
 
 Uyum dökümü (adım → işlem → izin → ölçüt; işlem başına bir satır)
-| Adım | İşlem (iş diliyle) | Kim (rol) | İzin anahtarı | Onay durağı | Kabul ölçütü |
-|---|---|---|---|---|---|
-| <X-a> | <işlem> | <rol> | <izin.anahtarı> | <yok ya da durak> | AC-<n>, AC-<n> |
+| Adım | İşlem (iş diliyle) | Kim (rol) | İzin anahtarı | Kabul ölçütü |
+|---|---|---|---|---|
+| <X-a> | <işlem> | <rol> | <izin.anahtarı> | AC-<n>, AC-<n> |
+Onay durakları sizin süreç belgenizdedir; pakette her durağın karşılığı bir kabul ölçütüdür.
 Pakette kapsanmayan adımlar: <adım> → <gittiği modül, ek paket ya da süreç sahibine soru> (yoksa "yok")
 Açık soru sayısı: <n>
 Teknik satırlar (adım taşımaz; bakılmaz): <işlem ya da AC-n listesi>
@@ -74,9 +75,9 @@ Paket
 - Uyum dökümü yeni kayıt kimliğinden araçla üretildi; özet değeri: <değer>
 
 Değişen adımlar ve o adımların bütün satırları
-| Adım | Ne değişti (tek cümle) | İşlem satırları (Kim (rol) dahil) | İzin anahtarları | Onay durağı | Kabul ölçütleri (tam metin) |
-|---|---|---|---|---|---|
-| <X-n> | <…> | <…> | <…> | <…> | AC-<n>: <…> |
+| Adım | Ne değişti (tek cümle) | İşlem satırları (Kim (rol) dahil) | İzin anahtarları | Kabul ölçütleri (tam metin) |
+|---|---|---|---|---|
+| <X-n> | <…> | <…> | <…> | AC-<n>: <…> |
 Açık soru sayısı: <n>
 
 Bakmanızı istediğimiz dört madde (yalnız yukarıdaki adımlar için)
