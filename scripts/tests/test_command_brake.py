@@ -104,6 +104,38 @@ class LocalGitRules(unittest.TestCase):
                     "git -C ../other add -A", "git add src/a.cs . ", 'bash -c "git add ."', "cd x && git add --all",
                     "git add --al", "git add ././", "git add ./.", "git add .//"], "deny")
 
+    def test_skipping_the_git_hooks_is_refused(self):
+        # the pre-commit hook is the second net (2026-11-26); an agent's habit of retrying with --no-verify is refused
+        self.check(["git commit --no-verify -m x", "git commit -n -m x", "git commit -anm x", "git commit -m x --no-verify",
+                    "git commit --no-veri -m x", "git commit -qn", "git commit -a -m x -n",
+                    "git -c core.hooksPath=/dev/null commit -m x", "git -c CORE.HOOKSPATH= commit -m x",
+                    "git config core.hooksPath .husky", "git config --local core.hookspath x",
+                    "git config --unset core.hooksPath", "git config unset core.hooksPath", "git config set core.hooksPath x",
+                    "cd x && git commit --no-verify -m y", "bash -c 'git commit -n -m x'",
+                    # fourth audit look: the same change through git's environment variables
+                    "GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=core.hooksPath GIT_CONFIG_VALUE_0=/dev/null git commit -m x",
+                    "GIT_CONFIG_PARAMETERS=\"'core.hooksPath=/dev/null'\" git commit -m x",
+                    "HP=/dev/null git --config-env=core.hooksPath=HP commit -m x",
+                    "export GIT_CONFIG_KEY_0=core.hookspath; git commit -m x",
+                    # fifth audit look: the option written as a $'...' word
+                    "git commit $'-n' -m x", "git commit $'--no-verify' -m x", "git commit -m x $'-n'"], "deny")
+        self.check(["git commit -m $'it\\'s -n here'", "git commit -m $\"x\"", "git commit -m $'a\\nb'",
+                    "echo $'it\\'s' && git commit -m x"], None)
+        self.assertEqual(cb.decide("git commit -m $'never closed", branch="feature/x"), ("deny", cb.UNPARSED))
+        self.check(["git config alias.ci 'commit -n'", "git config --global alias.p push", "git config alias.ci 'commit -n' && git ci -m x"], "ask")
+        self.check(["git config alias.ci", "git config --get alias.ci", "git config --get-regexp alias"], None)
+        self.check(["git commit -m 'use -n here'", "git commit -m --no-verify", "git commit -mn", "git commit -m x -- -n",
+                    "git commit -F -n", "git commit --message --no-verify", "git commit -C HEAD", "git commit -m x --no-edit",
+                    "git config core.hooksPath", "git config --get core.hooksPath", "git config get core.hooksPath",
+                    "git push --no-verify origin x", "git commit -S -m x", "git commit -uno -m x",
+                    "git commit --author='n <e>' -m x", "git commit --no-status -m x"], None)
+
+    def test_a_shell_fed_from_a_pipe_is_asked_also_by_path(self):
+        # third audit look, N13: only a bare `| bash` was asked about
+        self.check(["echo 'git commit -m x' | /bin/sh", "echo 'git push' | /bin/bash", "echo 'gh pr merge 1' | env sh",
+                    "echo 'git push' | command zsh", "echo 'git push' |& bash", "echo 'git push' | sudo env bash"], "ask")
+        self.check(["git log | /usr/bin/shasum", "git log | /usr/bin/sort", "git status | tee /tmp/sh"], None)
+
     def test_explicit_git_add_is_allowed(self):
         self.check(["git add path/to/file", "git add -p file", "git add -u", "git add scripts/a.py scripts/b.py",
                     "git add ./scripts/a.py", 'git commit -m "never git add ."', "grep -r 'git add -A' docs",
@@ -158,14 +190,21 @@ class DirectoryScope(unittest.TestCase):
         env = {**os.environ, "GIT_CONFIG_GLOBAL": os.devnull, "GIT_CONFIG_NOSYSTEM": "1"}
         subprocess.run(["git", "-C", cls.M, "worktree", "add", "-q", "-b", "feature/test", cls.F], check=True,
                        capture_output=True, env=env, timeout=20)
+        subprocess.run(["git", "-C", cls.M, "branch", "spare"], check=True, capture_output=True, env=env, timeout=20)
+        origin = str(pathlib.Path(cls.T, "origin.git"))   # a remote with one branch that has no local branch
+        for args in (["clone", "-q", "--bare", cls.M, origin], ["-C", origin, "branch", "remote-only", "main"],
+                     ["-C", cls.M, "remote", "add", "origin", origin], ["-C", cls.M, "fetch", "-q", "origin"]):
+            subprocess.run(["git"] + args, check=True, capture_output=True, env=env, timeout=20)
+        cls.R = make_repo(cls.T, "single", "main")   # one worktree only: on f2, main is the branch before it
+        subprocess.run(["git", "-C", cls.R, "checkout", "-q", "-b", "f2"], check=True, capture_output=True, env=env, timeout=20)
 
     @classmethod
     def tearDownClass(cls):
         cls._tmp.cleanup()
 
     def judge(self, where, command):
-        cwd = {"M": self.M, "F": self.F, "T": self.T}[where]
-        v = cb.decide(command.format(M=self.M, F=self.F), cwd=cwd)
+        cwd = {"M": self.M, "F": self.F, "T": self.T, "R": self.R}[where]
+        v = cb.decide(command.format(M=self.M, F=self.F, R=self.R), cwd=cwd)
         return v[0] if v else None
 
     def check(self, cases):
@@ -213,7 +252,7 @@ class DirectoryScope(unittest.TestCase):
     def test_unknown_directory_fails_open(self):
         self.check([("M", c, None) for c in (
             "cd ~/x && git commit -m x", 'cd "$D" && git commit -m x', "cd - && git commit -m x",
-            "cd && git commit -m x", "cd $(pwd) && git commit -m x", "cd `pwd` && git commit -m x",
+            "cd && git commit -m x", "cd $(mktemp -d) && git commit -m x", "cd `pwd` && git commit -m x",
             "cd -P && git commit -m x", "cd ~/x && git push", "cd {F} && cd ../$X && git push origin HEAD")])
 
     def test_quoted_paren_does_not_close_the_subshell(self):
@@ -233,7 +272,7 @@ class DirectoryScope(unittest.TestCase):
     # {D} is the other worktree. OUTSIDE: the command after the shape runs in the session's directory.
     OUTSIDE = ["{{ cd {D}; }} | cat; ", "{{ cd {D}; }} & wait; ", "while true; do cd {D}; break; done | cat; ",
                "if true; then cd {D}; fi | cat; ", "for d in x; do cd {D}; done & wait; ",
-               "case x in x) cd {D} ;; esac | cat; ", "cd {D} && git status & wait; ", "cat /dev/null | cd {D}; ",
+               "case x in x) cd {D} ;; esac | cat; ", "true && cd {D} & wait; ", "git status || cd {D} & wait; ",
                "until false; do cd {D}; break; done | cat; ", "if true; then cd {D}; else :; fi & wait; "]
     # INSIDE: the command runs in {D}; PERSIST: a compound that is neither piped nor sent to the background keeps it
     INSIDE = ["cat f | {{ cd {D}; GIT; }}", "{{ cd {D}; GIT; }} | cat", "{{ cd {D}; GIT; }} & wait",
@@ -287,9 +326,9 @@ class DirectoryScope(unittest.TestCase):
                     "case x in\n(x|y)\ncd {D}\n;;\nesac\n"]
     CASE_OUTSIDE = ["case x in y|x) cd {D};; esac | cat; ", "case x in (x|y) cd {D};; esac & wait; ",
                     "{{ case x in x|y) cd {D};; esac; }} | cat; ", "case x in a) : ;; b|x) cd {D} ;; esac | cat; "]
-    STACK_OUTSIDE = ["popd; ", "pushd; ", "{{ pushd {D}; }} & wait; popd; ", "pushd {D}; popd; ", "pushd {D}; pushd; ",
+    STACK_OUTSIDE = ["popd; ", "{{ pushd {D}; }} & wait; popd; ", "pushd {D}; popd; ", "pushd {D}; pushd; ",
                      "pushd {D} && popd && ", "pushd {D}; popd; popd; "]
-    STACK_INSIDE = ["cd {D}; popd; ", "cd {D}; pushd; ", "pushd {D}; pushd; pushd; ", "pushd {D}; (popd); "]
+    STACK_INSIDE = ["cd {D}; popd; ", "pushd {D}; pushd; pushd; ", "pushd {D}; (popd); "]
     FUNCTIONS = ["f() {{ cd {D}; }}; f | cat; ", "f() {{ cd {D}; }}; ", "f() ( cd {D} ); ", "function f {{ cd {D}; }}; ",
                  "function f() {{ cd {D}; }}; ", "f ()\n{{\ncd {D}\n}}\n", "function f\n{{ cd {D}; }}\n"]
 
@@ -318,11 +357,11 @@ class DirectoryScope(unittest.TestCase):
     # nested positions (2026-11-26, second ground-truth check).
     ROTATE_OUTSIDE = ["pushd {D}; pushd +1; ", "pushd {D}; popd +0; ", "pushd {D}; pushd {S}; popd +1; ",
                       "pushd {D}; popd -1; ", "pushd +1; ", "popd +1; ", "pushd {D}; pushd -0; ",
-                      "pushd {D}; pushd +5; popd; ", "pushd {D}; popd +7; popd; ", "popd -3; ", "pushd -n {D}; ",
+                      "pushd {D}; pushd +5; popd; ", "pushd {D}; popd +7; popd; ", "popd -3; ",
                       "(pushd {D}; pushd +1; pushd +1); ", "bash -c 'pushd {D}; pushd +1; GIT'"]
     ROTATE_INSIDE = ["pushd {D}; pushd +0; ", "pushd {D}; pushd {S}; pushd +1; ", "pushd {D}; popd -0; ",
-                     "pushd {D}; pushd {S}; pushd +2; popd; popd; ", "pushd {D}; popd -n; ", "pushd -n {D}; pushd; ",
-                     "pushd -n {D}; popd; ", "pushd {D}; (pushd +1); ", "bash -c 'pushd {D}; pushd +1; pushd +1; GIT'",
+                     "pushd {D}; pushd {S}; pushd +2; popd; popd; ",
+                     "pushd {D}; (pushd +1); ", "bash -c 'pushd {D}; pushd +1; pushd +1; GIT'",
                      "pushd {D}; pushd {S}; pushd -1; "]
     NESTED_FUNCTIONS = ["{{ f() {{ cd {D}; }}; }}; ", "if true; then f() {{ cd {D}; }}; fi; ",
                         "while true; do f() {{ cd {D}; }}; break; done; ", "! f() {{ cd {D}; }}; ",
@@ -358,7 +397,7 @@ class DirectoryScope(unittest.TestCase):
     def test_a_newline_after_an_operator_continues_the_command(self):
         # the reviewer's third look: a newline right after `|` ended the pipeline for the brake
         self.check([("M", "cat /dev/null |\n{{ cd {F}; }}; git commit -m x", "deny"),
-                    ("F", "cat /dev/null |\n{{ cd {M}; }}; git commit -m x", None),
+                    ("F", "cat /dev/null |\n{{ cd {M}; }}; git commit -m x", "deny"),   # zsh: the last element moves the shell
                     ("M", "cat /dev/null | # note\n{{ cd {F}; }}; git commit -m x", "deny"),
                     ("M", "true &&\ncd {F}; git commit -m x", None), ("F", "false ||\ncd {M}; git commit -m x", "deny"),
                     ("F", "{{ cd {M}; }} |\ncat\ngit commit -m x", None), ("F", "cd {M} &&\ntrue\ngit commit -m x", "deny"),
@@ -368,6 +407,249 @@ class DirectoryScope(unittest.TestCase):
 
     def test_pushd_n_without_an_operand_moves_nothing(self):
         self.check([("M", "pushd {F}; pushd -n; git commit -m x", None), ("F", "pushd {M}; pushd -n; git commit -m x", "deny")])
+
+    def test_a_piped_shell_does_not_hide_a_denied_command(self):
+        # fuzzer class 1 (2026-11-26): the "shell fed from a pipe" ask returned before anything else was judged, so a
+        # commit on main after `| bash -c` or `|| bash -c` was only asked; now a deny elsewhere wins, the ask stays
+        for git in ("git commit -m x", "git push"):
+            for shape in ("true || bash -c 'cd {D}'\nGIT", "echo x | bash -c 'cd -P .' ; GIT",
+                          "cat <<EOF || bash -c 'cd {D}'\nx\nEOF\nGIT"):
+                c = shape.replace("GIT", git)
+                self.check([("M", c.replace("{D}", "{F}"), "deny"), ("F", c.replace("{D}", "{M}"), "ask")])
+        self.check([("F", "echo 'git push origin main' | bash", "ask"), ("M", "echo x | bash; git status", "ask")])
+
+    def test_a_here_document_line_that_goes_on_inside_a_quote(self):
+        # bash 3.2 and zsh 5.9 start the body of such a here-document at different places (measured 2026-11-26: one
+        # shell runs the `cd` below as a command, the other reads it as body text), so it is refused from both sides
+        shapes = ("true || cat <<EOF ; for d in a; do true; done || ( echo 'x\nEOF\ny' && echo q\ncd {D} )\nGIT",
+                  "cat <<EOF ; {{ true; }} ; echo 'x\nEOF\ny'\ncd {D}\nEOF\nGIT",
+                  "cat <<EOF ; ( echo 'x\ny' )\ncd {D}\nEOF\nGIT")
+        for git in ("git commit -m x", "git push", "gh pr view 1"):
+            for shape in shapes:
+                c = shape.replace("GIT", git)
+                self.check([("M", c.replace("{D}", "{F}"), "deny"), ("F", c.replace("{D}", "{M}"), "deny")])
+        self.assertEqual(cb.decide("cat <<EOF ; echo 'x\ny'\nEOF\ngit status", cwd=self.F), ("deny", cb.UNREADABLE))
+        # ordinary work passes: nothing the brake judges is in it; the usual commit-message form is not such a line
+        self.check([("F", "cat <<EOF ; echo 'x\ny'\nbody\nEOF", None),
+                    ("F", "git commit -m \"$(cat <<'EOF'\nfix: it's done\n\nsecond 'line\nEOF\n)\"", None),
+                    ("M", "git commit -m \"$(cat <<'EOF'\nfix: it's done\nEOF\n)\"", "deny"),
+                    ("F", "cat > notes.txt <<'EOF'\nit's a 'note\nEOF\ngit status", None),
+                    ("F", "cat <<EOF\ngit add .\nEOF", "deny"), ("F", "cat <<EOF\nx\nEOF\ngit status", None)])
+
+    # What bash 3.2 and zsh 5.9 do differently (measured 2026-11-26 in both shells, /bin/bash and /bin/zsh -f): after
+    # each of these the two shells are not in the same directory, or their directory stacks differ.
+    SHELL_DEPENDENT = [
+        "cat /dev/null | cd {D}; ", "true | {{ cd {D}; }}; ", "true | if true; then cd {D}; fi; ", "true | eval 'cd {D}'; ",
+        "eval 'true | cd {D}'; ", "true |& cd {D}; ", "true | builtin cd {D}; ", "true | time cd {D}; ",   # zsh: last element
+        "cd {D} && git status & wait; ", "cd {D} || true & wait; ", "{{ cd {D} && true & }}; wait; ",   # zsh: only the last pipeline of the list goes to the background
+        "chdir {D}; ", "noglob cd {D}; ", "nocorrect cd {D}; ", "cd -q {D}; ", "cd -s {D}; ", "{{ cd {D} }}; ",   # zsh only
+        "command cd {D}; ", "command -p cd {D}; ", "cd {D} extra; ",   # bash only
+        "cd -e {D}; ", "cd +1; ", "cd -1; ", "pushd {D}; cd +1; ",   # newer bash's option; zsh's stack entries
+        "time -p cd {D}; ", "time {{ cd {D}; }}; ", "time if true; then cd {D}; fi; ", "time {{ true & time cd {D}; }}; ",   # `-p` is bash's; zsh may time a compound apart
+        "pushd; ", "cd {D}; pushd; ", "pushd -n {D}; ", "pushd -n {D}; popd; ", "pushd {D}; popd -n; ", "pushd -n {D}; pushd; ",
+        "pushd -q {D}; ", "pushd {D}; popd -q; ", "pushd {D} {S}; ", "pushd {D}; popd {S}; ", "pushd -; ",
+        "true | cd {D}; popd; ", "true | cd {D}; cd sub; ", "chdir {D}; pushd ../x; ", "chdir {D}; pushd {S}; popd; "]
+
+    def test_shell_dependent_directory_is_refused(self):
+        for git in ("git commit -m x", "git push", "git push origin HEAD"):
+            for shape in self.SHELL_DEPENDENT:
+                c = shape + git
+                self.check([("M", c.replace("{D}", "{F}").replace("{S}", "{M}"), "deny"),
+                            ("F", c.replace("{D}", "{M}").replace("{S}", "{F}"), "deny")])
+        v = cb.decide("true | cd {M}; git commit -m x".format(M=self.M), cwd=self.F)
+        self.assertEqual(v, ("deny", cb.SPLIT_REASON))
+
+    def test_an_absolute_directory_ends_the_refusal(self):
+        self.check([("M", "true | cd {F}; cd {F}; git commit -m x", None), ("F", "true | cd {M}; cd {M}; git commit -m x", "deny"),
+                    ("F", "true | cd {M}; cd {F}; git commit -m x", None), ("F", "true | cd {M}; git -C {F} commit -m x", None),
+                    ("F", "true | cd {M}; git -C {M} commit -m x", "deny"), ("F", "chdir {M}; git -C . commit -m x", "deny"),
+                    ("F", "chdir {M}; pushd {F}; git commit -m x", None), ("F", "chdir {M}; pushd {F}; popd; git push", "deny"),
+                    ("F", "chdir {M}; env -C {F} git commit -m x", None), ("M", "chdir {F}; env -C {M} git push", "deny")])
+
+    def test_shell_dependent_move_stays_inside_its_subshell(self):
+        self.check([("F", "( chdir {M} ); git commit -m x", None), ("F", "chdir {M} | cat; git commit -m x", None),
+                    ("M", "( true | cd {F} ); git commit -m x", "deny"), ("F", "true | cd {M} & wait; git commit -m x", None),
+                    ("F", "bash -c 'true | cd {M}'; git commit -m x", None), ("F", "true | ( cd {M} ); git push", None),
+                    ("F", "true | cd {M} | cat; git push", None), ("F", "true | cd {M}; git status", None),
+                    ("F", "true | cd {M}; git add a.txt", None), ("F", "chdir {M}; git add -A", "deny")])
+
+    def test_what_both_shells_do_alike_is_followed(self):
+        self.check([("F", "git status | cat; git commit -m x", None), ("M", "git status | tail -1; git commit -m x", "deny"),
+                    ("F", "true | cd .; git commit -m x", None), ("F", "pushd {M}; pushd -n; git commit -m x", "deny"),
+                    ("F", "builtin cd {M}; git commit -m x", "deny"), ("M", "builtin cd {F}; git commit -m x", None),
+                    ("M", "\\cd {F}; git commit -m x", None), ("F", "'cd' {M}; git commit -m x", "deny"),
+                    ("M", "FOO=1 cd {F}; git commit -m x", None), ("F", "time cd {M}; git push", "deny"),
+                    ("M", "cd {F} && git status | cat; git commit -m x", None),
+                    ("F", "cd {M} && git status | cat; git commit -m x", "deny")])
+
+    def test_branch_changed_inside_the_text(self):
+        # blind audit 2026-11-26, findings 2 and 3: the branch was read once, before the text ran. `spare` is an
+        # existing local branch of the fixture; nothing here runs git for real.
+        self.check([
+            ("M", "git checkout -q -b feature/x && git commit -m x", None),
+            ("M", "git switch -c feature/x && git add a.txt && git commit -m x", None),
+            ("M", "git checkout -b feature/x; git push", None), ("M", "git switch --create=feature/x && git commit -m x", None),
+            ("R", "git checkout -q main && git commit -m x", "deny"), ("R", "git switch -q main; git push", "deny"),
+            ("R", "git checkout -B main && git commit -m x", "deny"), ("F", "git switch master && git commit -m x", "deny"),
+            ("R", "git checkout -q @{{-1}} && git commit -m x", "deny"), ("R", "git checkout - && git commit -m x", "deny"),
+            ("R", "git switch -q -c f3 && git commit -m x", None), ("M", "git -C {R} switch main; git -C {R} commit -m x", "deny"),
+            # another worktree holds the branch: git refuses the switch and the checkout stays where it is
+            ("M", "git checkout feature/test; git commit -m x", "deny"), ("M", "git switch -q feature/test; git push", "deny"),
+            ("F", "git switch -q main; git push", None), ("F", "git checkout -B main; git commit -m x", None),
+            ("M", "git checkout spare && git commit -m x", None), ("M", "git switch spare && git commit -m x", None),
+            ("F", "git -C {M} checkout -b feature/y && git -C {M} commit -m x", None),
+            ("M", "(git checkout -b feature/x) ; git commit -m x", None),   # the branch is the checkout's, not the shell's
+            ("M", "git checkout --detach && git commit -m x", None), ("F", "git checkout - && git commit -m x", None),
+            # main stays main: the new name exists already, a file, paths after `--`, a commit, a remote branch
+            ("M", "git checkout -b spare; git commit -m x", "deny"), ("M", "git switch -c spare; git commit -m x", "deny"),
+            ("M", "git checkout notes.txt && git commit -m x", "deny"), ("M", "git checkout -- a.txt && git commit -m x", "deny"),
+            ("M", "git checkout spare -- a.txt && git commit -m x", "deny"), ("M", "git checkout HEAD~1 && git commit -m x", "deny"),
+            ("M", "git checkout origin/x && git commit -m x", "deny"),
+            ("M", "git commit -m x && git checkout -b feature/x", "deny"),   # the commit comes first
+            ("M", "git checkout -b feature/x && git checkout main && git commit -m x", "deny"),
+            # `-` is the branch the text itself left, not the one git remembers from before
+            ("M", "git switch -q spare && git switch -q - && git commit -m x", "deny"),
+            ("M", "git checkout -q spare; git checkout -q -; git push", "deny"),
+            ("M", "git checkout -q -b feature/x && git switch - && git switch - && git commit -m x", None)])
+
+    def test_branch_is_read_exactly(self):
+        # findings 6 and 7: a main that has no commit yet, and a tag named main beside the branch
+        import os
+        env = {**os.environ, "GIT_CONFIG_GLOBAL": os.devnull, "GIT_CONFIG_NOSYSTEM": "1"}
+        git = lambda *a: subprocess.run(["git", *a], check=True, capture_output=True, env=env, timeout=20)
+        unborn = str(pathlib.Path(self.T, "unborn"))
+        git("init", "-q", unborn)
+        git("-C", unborn, "symbolic-ref", "HEAD", "refs/heads/main")
+        self.assertEqual(cb.current_branch(unborn), "main")
+        self.assertEqual(cb.decide("git commit -m x", cwd=unborn)[0], "deny")
+        git("-C", self.M, "tag", "main")
+        try:
+            self.assertEqual(cb.current_branch(self.M), "main")
+            self.assertEqual(self.judge("M", "git commit -m x"), "deny")
+        finally:
+            git("-C", self.M, "tag", "-d", "main")
+        self.assertEqual(cb.current_branch(self.T), "")   # not a repository
+
+    def test_command_substitution_inside_double_quotes(self):
+        # finding 1: an odd number of `"` in a here-document commit message ended the outer quote for the brake, the
+        # text became unreadable and passed; finding 4: a command inside "$( )" was not judged
+        odd = "git commit -m \"$(cat <<'EOF'\nfix the 5\" screen\nEOF\n)\""
+        self.check([
+            ("M", odd, "deny"), ("F", odd, None),
+            ("M", "git commit -m \"$(cat <<'EOF'\nit's \"quoted\" (and) more\nEOF\n)\"", "deny"),
+            ("F", "git commit -m \"$(cat <<'EOF'\ngit push origin main was wrong; git add .\nEOF\n)\"", None),   # message text
+            ("F", "echo \"$(cd {M} && git commit -m x)\"", "deny"), ("M", "echo \"$(cd {F} && git commit -m x)\"", None),
+            ("F", "x=\"$(git push origin main)\"", "deny"), ("F", "echo \"a $(gh pr merge 1) b\"", "deny"),
+            ("F", "echo \"$(cd {M})\"; git commit -m x", None), ("M", "echo \"$(cd {F})\"; git commit -m x", "deny"),
+            ("F", "echo \"$(echo \")\")\"; cd {M}; git commit -m x", "deny"),   # a quoted `)` inside
+            ("F", "echo \"$((1<<3))\"\ncd {M}\ngit commit -m x", "deny"), ("F", "echo $((1<<3))\ncd {M}\ngit commit -m x", "deny"),
+            ("F", "echo '$(cd x' ; cd {M}; git commit -m x", "deny"),   # no substitution inside single quotes
+            ("F", "echo `cd {M} && git commit -m x`", "deny"), ("M", "echo \"`cd {F} && git commit -m x`\"", None),
+            ("F", "echo `cd {M}`; git commit -m x", None), ("F", "echo '`cd x' ; cd {M}; git commit -m x", "deny"),
+            ("F", "echo $'it\\'s; cd /nowhere' ; cd {M}; git commit -m x", "deny"),   # \' does not end a $'...' word
+            ("M", "echo $'it\\'s' ; cd {F}; git commit -m x", None),
+            ("F", "git commit -m \"$(git log -1 --format=%s)\"", None), ("M", "git commit -m \"$(git log -1 --format=%s)\"", "deny")])
+
+    def test_directory_words_the_brake_can_work_out(self):
+        # the usual "go to the top of the checkout" and "stay here" words are not unknown directories
+        self.check([
+            ("M", "cd \"$(git rev-parse --show-toplevel)\" && git commit -m x", "deny"),
+            ("F", "cd \"$(git rev-parse --show-toplevel)\" && git commit -m x", None),
+            ("M", "cd $(git rev-parse --show-toplevel) && git commit -m x", "deny"),
+            ("F", "cd {M} && cd \"$(git rev-parse --show-toplevel)\" && git commit -m x", "deny"),
+            ("M", "cd $(pwd) && git commit -m x", "deny"), ("F", "cd \"$(pwd)\"; git push", None),
+            ("M", "cd \"$PWD\" && git commit -m x", "deny"), ("M", "git -C \"$PWD\" commit -m x", "deny"),
+            ("M", "git -C \"$(git rev-parse --show-toplevel)\" commit -m x", "deny"),
+            ("M", "cd \"$(git rev-parse --show-toplevel)/../feature\" && git commit -m x", None),
+            ("F", "cd \"${{PWD}}/../main\" && git commit -m x", "deny"),
+            ("M", "cd \"$(git rev-parse --git-dir)\" && git commit -m x", None)])   # any other substitution stays unknown
+
+    def test_text_the_brake_cannot_read_is_refused_when_it_holds_git(self):
+        for c in ("git commit -m \"it's", "git push origin 'x", "echo \"a ; gh pr view 1", "git status \"$(echo x"):
+            self.assertEqual(cb.decide(c, branch="feature/x"), ("deny", cb.UNPARSED), c)
+        for c in ("echo \"abc", "ls 'x"):
+            self.assertIsNone(cb.decide(c, branch="feature/x"), c)
+
+    def test_here_document_body_for_a_file_moves_no_branch(self):
+        # second audit look, N1 and N2: a document written with `cat > file <<EOF` that holds a `git switch` line
+        doc = "cat > README.md <<'EOF'\nLINE\nEOF\ngit commit -m x"
+        self.check([("M", doc.replace("LINE", "git switch -c feature/x"), "deny"),
+                    ("M", doc.replace("LINE", "git checkout -b feature/x"), "deny"),
+                    ("M", doc.replace("LINE", "```bash\ngit switch spare\n```"), "deny"),
+                    ("F", doc.replace("LINE", "git checkout main"), None), ("R", doc.replace("LINE", "git switch main"), None),
+                    ("R", "bash <<'EOF'\ngit switch -q main\nEOF\ngit commit -m x", "deny"),   # a shell does run its body
+                    ("M", "sudo bash -s <<'EOF'\ngit switch -q -c feature/x\nEOF\ngit commit -m x", None),
+                    ("F", "cat > notes.md <<'EOF'\ngit push origin main\nEOF", "deny")])   # as before: a denied line stays denied
+
+    def test_here_string_word_is_read(self):
+        # N3: `<<<` was read as a here-document, so its word (and the lines after it) were never judged
+        self.check([("M", "cat <<< \"$(git commit -m x)\"", "deny"), ("F", "cat <<< \"$(git commit -m x)\"", None),
+                    ("F", "cat <<< \"$(cd {M} && git commit -m x)\"", "deny"), ("M", "cat <<< `git commit -m x`", "deny"),
+                    ("F", "grep x <<< \"a b\"\ncd {M}\ngit commit -m x", "deny"),
+                    ("M", "grep x <<< \"a b\"\ncd {F}\ngit commit -m x", None), ("F", "read x <<< 'git push origin main'", None)])
+
+    def test_unquoted_here_document_inside_a_substitution(self):
+        # N4: the shell runs the substitutions in the body of `<<EOF` (not of `<<'EOF'` or `<<\EOF`)
+        self.check([("M", "echo \"$(cat <<EOF\n$(git commit -m x)\nEOF\n)\"", "deny"),
+                    ("F", "echo \"$(cat <<EOF\n$(git commit -m x)\nEOF\n)\"", None),
+                    ("F", "git commit -m \"$(cat <<EOF\nuse `git push origin main` here\nEOF\n)\"", "deny"),
+                    ("F", "git commit -m \"$(cat <<'EOF'\nuse `git push origin main` here\nEOF\n)\"", None),
+                    ("F", "git commit -m \"$(cat <<\\EOF\n$(git push origin main)\nEOF\n)\"", None),
+                    ("F", "git commit -m \"$(cat <<EOF\nplain text, 5\" and (parens)\nEOF\n)\"", None)])
+
+    def test_carriage_return_is_not_a_line_end_for_bash_and_zsh(self):
+        # N6: bash and zsh keep the CR in the word (`cd x\r` fails, the commit runs where the shell was); the brake
+        # used to read CRLF as LF. For PowerShell, where CRLF does end a line, decide(crlf=True) keeps the old reading.
+        crlf = "cd {D}\r\ngit commit -m x\r\n"
+        self.check([("M", crlf.replace("{D}", "{F}"), "deny"), ("F", crlf.replace("{D}", "{M}"), "deny")])
+        self.assertEqual(cb.decide("git status\r\n", cwd=self.F), ("deny", cb.CARRIAGE))
+        self.assertIsNone(cb.decide("echo a\r\necho b\r\n", cwd=self.F))     # nothing the brake judges
+        self.assertIsNone(cb.decide("git commit -m 'a\r\nb'", cwd=self.F))   # inside quotes it is data
+        self.assertIsNone(cb.decide(crlf.replace("{D}", self.F), cwd=self.M, crlf=True))
+        self.assertEqual(cb.decide(crlf.replace("{D}", self.M), cwd=self.F, crlf=True)[0], "deny")
+
+    def test_branch_made_or_renamed_inside_the_text(self):
+        # third audit look, N8, N9 and N16: `git branch x && git checkout x`, a branch that only the remote has, a rename
+        self.check([
+            ("M", "git branch -q feature/y && git checkout -q feature/y && git commit -m x", None),
+            ("M", "git branch feature/y main; git switch feature/y; git commit -m x", None),
+            ("M", "git branch -q feature/y; git commit -m x", "deny"),   # made, not checked out
+            ("M", "git branch -q feature/y && git checkout -b feature/y; git commit -m x", "deny"),   # -b of it fails
+            ("M", "git branch -M feature/q; git commit -m x", None), ("F", "git branch -M main; git commit -m x", "deny"),
+            ("M", "git branch -m spare older; git commit -m x", "deny"),   # another branch renamed
+            ("M", "git branch --list 'feature/*'; git checkout feature/zz; git commit -m x", "deny"),
+            ("M", "git branch -d spare; git commit -m x", "deny"),
+            ("M", "git checkout -q remote-only && git commit -m x", None),   # one remote branch of that name
+            ("M", "git checkout -q --track origin/remote-only && git commit -m x", None),
+            ("M", "git checkout -q -t origin/remote-only; git push", None),
+            ("M", "git checkout -q nowhere && git commit -m x", "deny"),
+            # fourth audit look: a branch the text made with -b is known to a later plain checkout
+            ("M", "git checkout -q -b feature/a; git checkout -q main; git checkout -q feature/a; git commit -m x", None),
+            ("M", "git switch -q -c feature/a; git switch -q main; git switch -q feature/a; git push", None),
+            # and a branch named MASTER is master where the file system ignores case (with a loose `main` file there,
+            # `-c Main` is refused by git itself: the name is taken)
+            ("F", "git switch -q -c MASTER && git commit -m x", "deny"), ("F", "git checkout -q -b MASTER; git push", "deny"),
+            ("F", "git push origin HEAD:Main", "deny"), ("F", "git switch -q -c maintenance && git commit -m x", None)])
+
+    def test_branch_held_by_another_worktree_counts_the_switches_of_the_text(self):
+        # N10 and N12: the text frees the branch first, or tells git not to mind the other worktree
+        self.check([
+            ("F", "git -C {M} switch -q -c feature/n && git switch -q main && git commit -m x", "deny"),
+            ("F", "git -C {M} switch -q --detach && git switch -q main; git push", "deny"),
+            ("F", "git checkout -q --ignore-other-worktrees main && git commit -m x", "deny"),
+            ("F", "git switch -q --ignore-other-worktrees main; git push", "deny"),
+            ("M", "git -C {F} switch -q -c feature/n && git switch -q feature/test && git commit -m x", None),
+            ("M", "git -C {F} switch -q spare; git switch -q spare; git commit -m x", "deny")])   # now the other one holds it
+
+    def test_command_inside_a_wrapper_the_brake_does_not_know(self):
+        # N15: only a fixed list of wrappers was followed; now the git or gh command after any other program is judged
+        self.check([
+            ("F", "cd {M} && arch -arm64 git commit -m x", "deny"), ("M", "cd {F} && arch -arm64 git commit -m x", None),
+            ("F", "caffeinate -i gh pr merge 1", "deny"), ("F", "xcrun git push origin main", "deny"),
+            ("F", "env -C {M} caffeinate -i git commit -m x", "deny"), ("F", "find . -name '*.orig' -exec git add -A ';'", "deny"),
+            ("M", "echo git commit -m x", None), ("M", "grep -rn git commit docs", None), ("M", "which git gh", None),
+            ("M", "man git commit", None), ("M", "brew install git gh", None), ("M", "find . -name git", None),
+            ("M", "ls git", None), ("M", "watch -n 5 git status", None)])
 
     def test_push_on_main_follows_the_directory(self):
         for c in DENY_ON_MAIN:
@@ -479,6 +761,11 @@ class Protocol(unittest.TestCase):
             self.assertEqual(self.decision(tool, {"command": "gh pr merge 1 --merge"}), "deny", tool)
             self.assertIsNone(self.decision(tool, {"command": "git status"}), tool)
         self.assertEqual(self.run_hook(json.dumps({"tool_name": "Monitor", "tool_input": "x"})), (0, ""))
+
+    def test_crlf_ends_a_line_only_for_powershell(self):
+        self.assertIsNone(self.decision("PowerShell", {"command": "git status\r\ngit log -1\r\n"}))
+        self.assertEqual(self.decision("PowerShell", {"command": "git status\r\ngh pr merge 1\r\n"}), "deny")
+        self.assertEqual(self.decision("Bash", {"command": "git status\r\ngit log -1\r\n"}), "deny")
 
     def test_auto_merge_tool_is_denied(self):
         self.assertEqual(self.decision("mcp__ccd_pr__set_auto_merge", {}), "deny")

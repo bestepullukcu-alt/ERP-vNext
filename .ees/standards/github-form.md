@@ -52,3 +52,7 @@
 - **G17.** Geçişte sahibe sorulur, bu dosya karar vermez: başka kişiye devirde önceki kararların geçerliliği (T13);
   kayıt kaybında kurtarma; ana dal koruması (ayarı sahip yapar); zorunlu CI taraması ve gönderme koruması; `AGENTS.md`,
   `CLAUDE.md` ve eski düzenin kapanışı (`.ees/standards/old-system-map.md`). — *İzin ve ayar kişinindir.*
+- **G18.** Ana dal kancası her kopyada bir kez kurulur; kuran kişidir: `python3 scripts/ees/git_hooks.py install`. Takım
+  açılışta `python3 scripts/ees/git_hooks.py check` koşar; sonuç "TAMAM" değilse satırı kişiye aynen verir ve kanca
+  kurulmadan kayıtlı değişiklik yapmaz. — *Sahibin 26 Kasım kararı: komut freni metni okur, kanca kayıt anında git'e
+  sorar; ikisi birlikte iki ağdır. Kanca yalnız `git commit`'i tutar; `--no-verify` onu atlar, fren bunu ajan için reddeder.*
