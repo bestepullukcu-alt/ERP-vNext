@@ -1,0 +1,39 @@
+{
+  "wp": "WP-0230-S86-PRODUCER-01-R3",
+  "events": [
+    {
+      "utc": "2026-11-26T10:44:08.045412+00:00",
+      "from": "READY",
+      "to": "DISPATCHED",
+      "reason": "actual registered normal R3 HIGH gate0 with all frozen input/ref witnesses equal; independent formal review0 and author PREFLIGHT_OK; CT GO follows",
+      "gate_report_sha256": "38fbe86b41099ab702df1f51a983e47c6f432b088bfad9a206bf2ad753e5fdf9",
+      "gate_source_main": "85e3b1eeca0e04c8089604cb04f85c1227b2c7a8",
+      "prompt_sha256": "2e465a49ecb7c47b99d54fb855ab2e65ffcd993b233827d9edab0af548ef333c",
+      "source_pack_digest": "4ec97434051323a00b89136da1efa40d3010fcc671f7444844e9f49f6eef1f9d",
+      "formal_review_sha256": "c2eb0ad259974f8a7213158a099cb024b311dfa11a200114c5ef1badd9525758",
+      "frozen_READY_sha256": "e6e46f0385b51b9573b400ddf4e1aa5fe8f8d42edf27cf7c1bf56910c9ccf834",
+      "current_queue_sha256": "3f13ef1c84b97b9c735ce9cfa93e7aa73aeed6028d314f8649094f31ac872172",
+      "worker_expected_HEAD": "6778706acc04b05ed1f9d71128f27309cb8e12d3",
+      "author": "/root/pvg_s86_r2_writer",
+      "requested_model_effort": "inherited/high",
+      "actual_model_effort": "unknown",
+      "report_transport": "raw CRLF preserved externally; canonical LF derivative actual check-report0 before state write",
+      "runtime_or_RED_started": false
+    },
+    {
+      "utc": "2026-11-26T10:44:39.6618415Z",
+      "recorded_utc": "2026-11-26T10:45:36.739670+00:00",
+      "from": "DISPATCHED",
+      "to": "IN_PROGRESS",
+      "reason": "actual separate author BAŞLADI after explicit CT GO; branch/ExpectedHEAD/status/script pins rechecked by author",
+      "worker_HEAD": "6778706acc04b05ed1f9d71128f27309cb8e12d3",
+      "prompt_sha256": "2e465a49ecb7c47b99d54fb855ab2e65ffcd993b233827d9edab0af548ef333c",
+      "previous_queue_sha256": "3f13ef1c84b97b9c735ce9cfa93e7aa73aeed6028d314f8649094f31ac872172",
+      "queue_sha256": "e1e71186b5a8a323ef22d19f558226bde8f973ceb99656ca7f8cdb6b8ba61d6a",
+      "requested_model_effort": "inherited/high",
+      "actual_model_effort": "unknown",
+      "runtime_or_RED_started": false,
+      "author": "/root/pvg_s86_r2_writer"
+    }
+  ]
+}
