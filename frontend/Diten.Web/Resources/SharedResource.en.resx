@@ -720,6 +720,9 @@
   <data name="Nav.Module.BRANDPRODUCTMASTER" xml:space="preserve">
     <value>Brand &amp; Product Master</value>
   </data>
+  <data name="Nav.Module.BANKMASTERBANKACCOUNTREGISTRY" xml:space="preserve">
+    <value>Bank Master &amp; Bank Account Registry</value>
+  </data>
   <data name="Nav.Module.PRODUCTITEMSKUMASTER" xml:space="preserve">
     <value>Product / Item / SKU Master</value>
   </data>
@@ -911,6 +914,7 @@
   <data name="Perm.Entity.CONTENTSCOPE" xml:space="preserve"><value>Content Scope</value></data>
   <data name="Perm.Entity.CONTENTSET" xml:space="preserve"><value>Content Set</value></data>
   <data name="Perm.Entity.ELIGIBILITY" xml:space="preserve"><value>Eligibility</value></data>
+  <data name="Perm.Entity.MASTER" xml:space="preserve"><value>Master Record</value></data>
   <data name="Perm.Entity.VISITFREQUENCYPOLICY" xml:space="preserve"><value>Visit Frequency Policy</value></data>
   <data name="Perm.Entity.CASES" xml:space="preserve"><value>Cases</value></data>
   <data name="Perm.Entity.CONSUMPTIONS" xml:space="preserve"><value>Consumption Declarations</value></data>
@@ -1275,6 +1279,8 @@
   <data name="Nav.Module.SAFETYSTOCKOPTIMIZATION" xml:space="preserve"><value>Safety Stock Optimization</value></data>
   <data name="Nav.Module.DEMANDPLANNING" xml:space="preserve"><value>Demand Planning</value></data>
   <data name="Nav.Page.DEMANDPLANNING" xml:space="preserve"><value>Demand Planning</value></data>
+  <data name="Nav.Domain.PHARMACOVIGILANCE" xml:space="preserve"><value>Pharmacovigilance</value></data>
+  <data name="Nav.Module.CASEINTAKETRIAGE" xml:space="preserve"><value>Case Intake &amp; Triage</value></data>
   <data name="Nav.Module.PUTAWAYPICKINGPACKING" xml:space="preserve">
     <value>Warehouse Operations</value>
   </data>
@@ -1338,7 +1344,22 @@
   <data name="Perm.Entity.WAVESSETTINGS" xml:space="preserve">
     <value>Wave Settings</value>
   </data>
+  <data name="Perm.Entity.BANKS" xml:space="preserve">
+    <value>Banks</value>
+  </data>
   <data name="Nav.Module.WAVEPLANNING" xml:space="preserve">
     <value>Wave Planning</value>
+  </data>
+  <data name="Nav.Page.CASEINTAKETRIAGE" xml:space="preserve">
+    <value>Case Intake &amp; Triage</value>
+  </data>
+  <data name="Nav.Page.CASEINTAKETRIAGECREATE" xml:space="preserve">
+    <value>Create Intake Draft</value>
+  </data>
+  <data name="Nav.Page.CASEINTAKETRIAGEEDIT" xml:space="preserve">
+    <value>Update Intake Draft</value>
+  </data>
+  <data name="Nav.Page.CASEINTAKETRIAGEDETAILS" xml:space="preserve">
+    <value>Intake Draft Details</value>
   </data>
 </root>
