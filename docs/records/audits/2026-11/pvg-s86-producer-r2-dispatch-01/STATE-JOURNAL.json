@@ -33,6 +33,54 @@
       "runtime_or_RED_started": false,
       "actual_model_effort": "unknown",
       "requested_model_effort": "inherited/high"
+    },
+    {
+      "utc": "2026-11-26T09:15:28.037137+00:00",
+      "from": "IN_PROGRESS",
+      "to": "REPORTED",
+      "reason": "actual author final P handoff independently verified by CT: one-file normal commit, clean worker and exact Git/raw/final/WIP02 identity",
+      "P": "c77ddc0b14eacbdc6e97379d0bcea039aa7743a0",
+      "producer_sha256": "83ad4614ee4f99fb9d825aa833441fae4a33a9310f83622e862a0a936b226345",
+      "queue_sha256": "b3f48c7e3131b5b26827b08aea26202fdab68a42b92a677136069bdb29ca445b",
+      "accepted_or_integrated": false,
+      "runtime_or_RED_started": false
+    },
+    {
+      "utc": "2026-11-26T09:15:28.037514+00:00",
+      "from": "REPORTED",
+      "to": "VERIFYING",
+      "reason": "independent full static review of exact final P started; no RED/runtime or acceptance claim",
+      "P": "c77ddc0b14eacbdc6e97379d0bcea039aa7743a0",
+      "producer_sha256": "83ad4614ee4f99fb9d825aa833441fae4a33a9310f83622e862a0a936b226345",
+      "queue_sha256": "7ca0a84da60fd64cae254ce48dcb61f10ac1da75258ee8be42992aa65734391e",
+      "accepted_or_integrated": false,
+      "runtime_or_RED_started": false
+    },
+    {
+      "utc": "2026-11-26T09:28:52.769400+00:00",
+      "from": "VERIFYING",
+      "to": "VERIFYING",
+      "reason": "CT adopted independent exact-P static UYGUN and six actual target RED meaning UYGUN; first setup19 excluded and preserved; runtime not started",
+      "P": "c77ddc0b14eacbdc6e97379d0bcea039aa7743a0",
+      "producer_sha256": "83ad4614ee4f99fb9d825aa833441fae4a33a9310f83622e862a0a936b226345",
+      "targeted_RED_count": 6,
+      "actual_summary_sha256": "4f971787cf74f7d36f699bf41b5fe2b43622d23c632b9f30c1f95c9ab209396e",
+      "parent_DL12": "IN_PROGRESS",
+      "accepted_or_integrated": false
+    },
+    {
+      "utc": "2026-11-26T09:43:19.374079+00:00",
+      "from": "VERIFYING",
+      "to": "REWORK",
+      "reason": "actual first bounded Collect failed at offline SDK restore, required Windows OS variables stripped and private native known-folder binding missing; runner2 refused outside-out NuGet migration writes",
+      "P": "c77ddc0b14eacbdc6e97379d0bcea039aa7743a0",
+      "queue_sha256": "3a115f1b1b70dd8deb07d3be2f926bf36152b5bf57553ad2ce24ed37ec381174",
+      "runner_exit": 2,
+      "producer_failure": "16/TOOL_EXIT_restore_api",
+      "completed_record_exists": false,
+      "host_HTTP_test_started": false,
+      "prior_six_target_RED_preserved": true,
+      "new_R3_dispatched": false
     }
   ]
 }

@@ -1,0 +1,13 @@
+{
+  "utc": "2026-11-26T09:34:51.0693504Z",
+  "expectedPriorPids": [
+    11148,
+    29228,
+    23764
+  ],
+  "currentlyExistingSameNumericPids": [],
+  "assignedPortListeners": [],
+  "action": "read only; no process killed",
+  "priorIndexCleanupError": null,
+  "hostHTTPTestStarted": false
+}
