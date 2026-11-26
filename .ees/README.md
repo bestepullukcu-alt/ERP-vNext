@@ -3,18 +3,19 @@
 **Durum:** yeniden kurulum sürüyor (Kasım 2026) ve yalnız bu dalda; dalın uzakta karşılığı yok, hiçbir şey gönderilmedi.
 On üç başlığın metinleri yazıldı; sahibin 25 Kasım sözüyle dört güvenlik sıkılaştırması, modül turu adımı ve GitHub biçimi
 (`standards/github-form.md`; yürürlükte değil) de yazıldı.
-Sahip yeni düzeni henüz denemedi; ikinci aracın başlık 4–8 turları hazır, taşınmayı bekliyor; 9–13'ün turları hazırlanıyor.
+İkinci aracın incelemesi bitti: 26 Kasım'da dört paketin dördü de (başlık 4–13) "UYGUN" çıktı; başlık 1–3 daha önce kapanmıştı.
+Sahip yeni düzeni henüz denemedi; sırada sahibin sıfırdan modül denemesi, bağımsız puanlama ve tek birleştirme isteği var.
 Ana daldaki `.ees` bugüne kadarki pilot sürümüdür.
 
 Bu klasörde yalnız insanın yazdığı metinler durur. Kökte yalnız bu tabela ve dağıtım listesi bulunur; her şey bir klasörün içindedir: `cards/` (kartlar), `skills/` (komut metinleri), `agents/` (ajan gövdeleri), `templates/` (şablonlar), `standards/` (çizelge ve standartlar). Araçların okuduğu kopyaları kopyalama aracı üretir (`python3 scripts/ees/sync_adapters.py`; denetim için `--check`); kopyalar elle
 düzenlenmez. Dosya, klasör ve kimlik adları İngilizce, metinler Türkçedir.
 
-Durum sütununda iki kalıp sözü kullanılır: **A** = "yazıldı; ipucusuz denetimden geçti; ikinci aracın turu bekliyor; sahip
-denemedi" (başlık 4–6 ve 7–8 paketleri) · **B** = "yazıldı; 25 Kasım'da ipucusuz denetlendi; ikinci aracın turu bekliyor; sahip
+Durum sütununda üç kalıp sözü kullanılır: **A** = "yazıldı; ipucusuz denetimden geçti; ikinci araç: UYGUN (26 Kasım); sahip
+denemedi" (başlık 4–6 ve 7–8 paketleri) · **B** = "yazıldı; 25 Kasım'da ipucusuz denetlendi; ikinci araç: UYGUN (26 Kasım); sahip
 denemedi" (başlık 9–12'nin ilk kısmı) · **C** = "sahibin 25 Kasım sözüyle yazıldı; aynı gece ipucusuz denetlendi (engel yok); ikinci
-aracın turu bekliyor; sahip denemedi" (dört sıkılaştırma, modül turu, GitHub biçimi).
+araç: UYGUN (26 Kasım); sahip denemedi" (dört sıkılaştırma, modül turu, GitHub biçimi; ikinci ağ 26 Kasım'da eklendi).
 25 Kasım gecesi ikinci aracın birinci turu dört paketin hepsinde yapıldı: 13 engel ve 6 önemli bulgu çıktı; hepsi düzeltildi
-ya da karara bağlandı; "teslime hazır"daki taban kırmızısı okunuşuna sahip 26 Kasım'da "evet" dedi. Üç kalıptaki "ikinci aracın turu bekliyor" sözü bugün "dar ikinci tur bekliyor" demektir.
+ya da karara bağlandı; "teslime hazır"daki taban kırmızısı okunuşuna sahip 26 Kasım'da "evet" dedi. Dar ikinci turda başlık 4–6, 7–8 ve 11–13 paketleri, sahibin sözüyle yapılan üç ek bakışın sonunda başlık 9–10 paketi "UYGUN" çıktı (26 Kasım).
 Bayt sayıları bu yazıda `wc -c` ile ölçüldü; sınırın 100 bayt yakınındakiler "sınırda" diye işaretli.
 
 | Yol | Ne | Durum |
@@ -381,7 +382,7 @@ Sonra kopya üretilir ve denetlenir (komutlar "Kule" bölümünde).
 - Ç6'daki "kabul edilen dilim dalını kendi takım dalına yerelde alma" açıklaması sahibin 25 Kasım sözüyle kaldı ("Hepsi evet");
   ana dala alma, birleştirme isteği ve onay yasağı aynen sürer.
 - Nasıl sınandı: ipucusuz denetim (iki prova: "ek" işi ve küçük düzeltme; 2 engel, 15 önemli, 11 küçük nokta düzeltildi),
-  ardından dar teyit (KOŞULLU, engel yok). İkinci aracın turu hazırlandı, taşınmayı bekliyor. Sahibin kendi denemesi sıfırdan
+  ardından dar teyit (KOŞULLU, engel yok). İkinci araç: UYGUN (26 Kasım, dar ikinci tur). Sahibin kendi denemesi sıfırdan
   modül denemesine bırakıldı.
 
 **Bilinen sınırlar**
@@ -446,7 +447,7 @@ paket yazarına soru sormadan yazdırmak (önce soruları döndürür).
 - Sahibin 25 Kasım kararı: kullanım kılavuzu ayrı komut olmaz, adımları belge ajanının içindedir.
 - Yönetim sohbetinin 25 Kasım kararları (hızlı yöntem): sekiz ajan; ön uygunluk ve dilim denetimi tek denetçide; kopya = ortak
   kart + rol kartı + gövde; denetçiler salt okunur; eski tanımlardan taşınan ve düşen kuralların listesi karar kaydında.
-- Nasıl sınandı: ipucusuz denetim ve dar teyit (KOŞULLU, engel yok); ikinci aracın turu hazırlandı, taşınmayı bekliyor.
+- Nasıl sınandı: ipucusuz denetim ve dar teyit (KOŞULLU, engel yok); ikinci araç: UYGUN (26 Kasım, dar ikinci tur).
 
 **Bilinen sınırlar**
 
@@ -492,7 +493,7 @@ kendi bölümündedir (kule, planlama, takım).
 - Yönetim sohbetinin 25 Kasım kararları (hızlı yöntem): beş komut; kart, komut, şablon, standart ayrımı; kısaltma kural
   eksiltmeden; kule komutunun sınırı 14.000, planlama komutunun 9.500 bayt (teslim komut bloğu yerinde kaldı). İkisi de
   yönetim sohbetinin önceki kendi hedefinden büyütüldü (12.000 ve 7.000); sahibin koyduğu bir sınır gevşemedi.
-- Nasıl sınandı: ipucusuz denetim (129 kural, beş prova; KOŞULLU, engel yok); ikinci aracın turu hazırlandı, taşınmayı bekliyor.
+- Nasıl sınandı: ipucusuz denetim (129 kural, beş prova; KOŞULLU, engel yok); ikinci araç: UYGUN (26 Kasım, dar ikinci tur).
 
 **Bilinen sınırlar**
 
@@ -566,8 +567,8 @@ bir düzeltme (D10 bulgusu); ölçüm aracının bir uyarısı (rapora girer, i�
   ya da yeni izin veren bir şey yok).
 - Sahibin önceki sözleri kalıcı standarda girdi: her ikinci araç turundan önce ipucusuz alt ajan (10 Kasım); metnin başında
   korunan özellik ve tur bütçesi, düşük riskte 2 tur (5 Kasım); bütçe dolunca yeni tur ya da kapatma sahibin sözüyle.
-- Nasıl sınandı: ipucusuz denetim (KOŞULLU, engel yok; 6 önemli ve 5 küçük nokta düzeltildi); ikinci aracın turu hazırlandı,
-  taşınmayı bekliyor.
+- Nasıl sınandı: ipucusuz denetim (KOŞULLU, engel yok; 6 önemli ve 5 küçük nokta düzeltildi); ikinci araç: UYGUN (26 Kasım,
+  dar ikinci tur).
 
 **Bilinen sınırlar** — ertelenenler ve onları geri getirecek olay:
 
@@ -680,6 +681,8 @@ proje kimliği ve sürüm 0. Denetçinin ikinci bakışıyla `Abc12345` gibi yal
 yakalanır oldu (kısa onaltılık değer muafiyeti kaldırıldı). Düzeltmeleri ölçen ipucusuz denetçi ayrıca frende eskiden beri duran bir açığı gösterdi: çok satırlı
 komutta tek `#` yorum satırı sonraki bütün satırları frenden gizliyordu (birleştirme ve gönderme dahil bütün kurallar için);
 kapatıldı ve bozmayla sınandı.
+Sonuç (26 Kasım gecesi): başlık 9–10 ikinci araçtan beşinci bakışta "UYGUN" çıktı; kapanışı iki ağ sağladı (komut freni ve ana dal
+kancası, aşağıda "Beşinci sıkılaştırma"). Oraya nasıl gelindiği:
 İkinci aracın dar ikinci turu (26 Kasım): başlık 4–6 ve 7–8 UYGUN; başlık 9–10'da altı engelin beşi kapandı, biri kapanmadı:
 boruya bağlanan ya da arka plana atılan bir grubun içindeki `cd` dışarı taşıyordu (`{ cd ../x; } | cat; git commit …`). Kural
 genelleştirildi ve gerçek kabukla karşılaştırıldı. İpucusuz denetçi bu düzeltmenin açtığı bir kaçışı (`case` kalıbındaki `|` boru
@@ -742,7 +745,7 @@ bir ekranın ya da bir dilin atlanıp atlanmadığı (kayıttaki `durum` girdile
 **Hangi kararlara dayanır.** Sahibin 1 Kasım kararı: altı belge. Sahibin 25 Eylül sözü: on satırlık bağlantı tablosu. Sahibin
 20 Kasım sözü: canlı kullanım listesi, veriyi sahip girer. Sahibin 18 Kasım isteği: bakım denetimi. Sahibin 25 Kasım sözü:
 ayrı QA takımı kurulmaz, modül turu son dilimde yapılır. Ayrıntılar yönetim sohbetinin 25 Kasım kararları (hızlı yöntem).
-Nasıl sınandı: ilk kısım ve modül turu adımı 25 Kasım'da ipucusuz denetlendi (adım numaraları her göndermede tutarlı); ikinci aracın turu bekliyor.
+Nasıl sınandı: ilk kısım ve modül turu adımı 25 Kasım'da ipucusuz denetlendi (adım numaraları her göndermede tutarlı); ikinci araç: UYGUN (26 Kasım, dar ikinci tur).
 
 **Bilinen sınırlar.** Modül turu yöneticinin şemasındaki ayrı QA takımının yerini tutar; bu bir sapmadır ve yönetici tarafına
 bilgi olarak gidecektir (göndermek sahibin işidir). "Teslime hazır" denen bir modülde sonradan hata çıkarsa ayrı takım yeniden
@@ -822,7 +825,7 @@ dokunulmaz (`.antigravity/**` korunan yoldur). Hangi testin "eski düzenin testi
 yalnız bir listedir; ana sözleşmenin beş satırı "yerini aldı" değil "karar bekliyor"dur. GitHub biçimi sahibin 18 Kasım
 (kayıtların yeri) ve 25 Kasım ("önerildiği gibi") sözlerine dayanır; G5, G7–G10 ve G15–G17 yönetim sohbetinin ayrıntı
 kararlarıdır (G15'in ikinci yarısı kule komutundan taşındı). Nasıl sınandı: harita 25 Kasım'da ipucusuz denetlendi, her adın tam bir kez geçtiği yazar ajanın betiğiyle
-ölçüldü; GitHub biçimi aynı gece ipucusuz denetlendi (izin vermediği, karar verilmemişi verilmiş gibi yazmadığı ve deneme kartlarıyla çelişmediği ölçüldü); ikinci aracın turu bekliyor. GitHub biçimi hiçbir gerçek istekle denenmedi.
+ölçüldü; GitHub biçimi aynı gece ipucusuz denetlendi (izin vermediği, karar verilmemişi verilmiş gibi yazmadığı ve deneme kartlarıyla çelişmediği ölçüldü); ikinci araç: UYGUN (26 Kasım, dar ikinci tur). GitHub biçimi hiçbir gerçek istekle denenmedi.
 
 **Bilinen sınırlar.** Uygulama durumu ve iş listesi kayıtları güncellenmedi (bir araç ya da kişi eski bulursa); telemetri,
 zorunlu CI taraması, test karantinası, birleştirme isteği boyut sınırı ve kuyruğu GitHub biçimiyle gelir. `verify_all.py`'nin
@@ -839,8 +842,9 @@ koşulu takım kartı L24'tedir (kırmızılar tabandakilerle içerikçe aynı v
 
 Bekleyenler:
 
-- İkinci aracın turları: başlık 4–6 ve 7–8'in metinleri hazır, sahibin taşımasını bekliyor; 9–10 ve 11–13'ün metinleri
-  hazırlanıyor.
+- İkinci aracın turları: bekleyen tur yok; dört paketin dördü de "UYGUN" (26 Kasım).
+- Ana daldayken yerel birleştirme, ileri sarma ya da `git reset` ana dalı oynatabilir; ne fren ne ana dal kancası tutar. Çözüm
+  (frene metin kuralı ya da git'in başka bir kancası) tek birleştirme isteğinden önce sahibe sorulacak.
 - Kopya sınırı: ajan kopyaları ve rol kartları sınıra dayandı (en büyük kopya 15.984 / 16.000 bayt). Sınırı büyütmek ya da
   kopyalara ortak kartın yalnız ilgili kısmını koymak sahibin kararıdır; sıfırdan denemesinden sonra sayılarla sorulacak.
 - Canlıya geçişte sorulacaklar: `standards/github-form.md` G17.
