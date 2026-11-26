@@ -1,0 +1,16 @@
+{
+  "utc": "2026-11-26T08:35:22.192583+00:00",
+  "client_date": "2026-11-26",
+  "kind": "same-job interrupted discovery reuse; no second discovery execution",
+  "HEAD": "4ac0326c9e25c5e2a5d5d8e275e0b3db942f2d27",
+  "origin_main": "85e3b1eeca0e04c8089604cb04f85c1227b2c7a8",
+  "all_545_ref_names_and_object_ids_equal": true,
+  "tracked_sources_clean": true,
+  "only_untracked_path": "the generated discovery report",
+  "queue_sha256": "b5e10cc6ec81ff37fe72172135161de9a49ad4055b175b61019588b9186fe970",
+  "original_discovery_exit": 3,
+  "report_LF_sha256": "a0c92358d4ccdc2f152529400c15745e58ac12b34aa367f9aabb1b967909898a",
+  "report_footer": "a193fdd00e648c09720e8e8687c8b22f130518a92bc4cb0f545e7eefee71753d",
+  "findings": 38,
+  "M_checkout_untouched": true
+}
