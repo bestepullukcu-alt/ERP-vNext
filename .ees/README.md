@@ -359,7 +359,7 @@ işi kendisi teslim almaz.
 - Bir adım ya da komut satırı → `.ees/skills/lane/SKILL.md` (11.990 / 12.000). Bir kayıt örneği → `.ees/templates/lane-record.md`.
 - Bir formun alanı → `.ees/templates/lane-forms.md` (7.995 / 8.000). Ajan gövdeleri form numarasına gönderir (§1 brif, §2
   kapsam satırı, §3 teslim notu): numara değişirse `.ees/agents/` ve iki rol kartı da değişir.
-- Ortak kart Ç… → `.ees/cards/core.md` (sınırda: 9.978 / 10.000 bayt); kart sekiz ajanın on altı kopyasına da girer, kopya
+- Ortak kart Ç… → `.ees/cards/core.md` (sınırda: 9.982 / 10.000 bayt; 26 Kasım'da bütün olarak ipucusuz denetlendi: sıkılaştırma ve gönderme düzeltmeleri yapıldı, sahibin "Hepsi evet" sözüyle beş açıklama eklendi: Ç6 kişinin sözünü önekli girdide aynen aktarmak onay değildir, Ç7 "değiştirmez" yalnız kendi talimatı için, Ç10 rol adı ya da kod, Ç12 alt ajana verilen brif de talimattır, Ç25 kayıt klasörü, ayar dosyası ve geçici klasör çalışma ağacının dışında yazılır); kart sekiz ajanın on altı kopyasına da girer, kopya
   sınırı 16.000 bayttır.
 
 Sonra kopya üretilir ve denetlenir (komutlar "Kule" bölümünde).
@@ -424,13 +424,13 @@ işi, ortak şantiye kuralları ve kendi iş tarifi vardır; kontrol ekibi alet 
 | `.ees/cards/checker.md` | Denetleyen ajanların ortak kuralları (D1–D10) | 50 satır, 2.500 bayt (2.492, sınırda) |
 | `.ees/standards/model-tiers.md` | Seviye çizelgesi ve ajanların varsayılan seviyesi | — |
 | `.ees/adapters.json` | Her ajanın açıklaması, araçları, kopyalarının yolu ve sınırı | — |
-| `.claude/agents/ees-*.md`, `.codex/agents/ees-*.toml` | Üretilmiş on altı kopya; elle düzenlenmez | 16.000 bayt (15.115–15.992) |
+| `.claude/agents/ees-*.md`, `.codex/agents/ees-*.toml` | Üretilmiş on altı kopya; elle düzenlenmez | 16.000 bayt (15.119–15.996) |
 
 **Bir şeyi düzeltirken**
 
 - Bir ajanın işi → kendi gövdesi. Bütün yazanları ya da bütün denetleyenleri bağlayan kural → rol kartı (ikisi de sınırda).
   Herkesi bağlayan kural → ortak kart: sekiz ajanın on altı kopyası birden büyür; en büyük kopya `.codex/agents/ees-worker.toml`
-  bugün 15.992 / 16.000 bayttır, sınırda. Her kopyanın yaklaşık 10 KB'ı ortak karttır; yeni kural bir kesinti ister.
+  bugün 15.996 / 16.000 bayttır, sınırda. Her kopyanın yaklaşık 10 KB'ı ortak karttır; yeni kural bir kesinti ister.
 - Açıklama (hangi sohbet başlatır) ve araç listesi → `.ees/adapters.json`. Denetleyenlerde düzenleme araçları kapalıdır.
 - Varsayılan seviye → gövdenin `tier:` satırı ve `model-tiers.md`; denetçi ve çeviri ajanında model ve efor dağıtım
   listesindeki hedefte yazılıdır (`sonnet` · `high`, `sonnet` · `low`).
@@ -845,7 +845,7 @@ Bekleyenler:
 - İkinci aracın turları: bekleyen tur yok; dört paketin dördü de "UYGUN" (26 Kasım).
 - Ana daldayken yerel birleştirme, ileri sarma ya da `git reset` ana dalı oynatabilir; ne fren ne ana dal kancası tutar. Çözüm
   (frene metin kuralı ya da git'in başka bir kancası) tek birleştirme isteğinden önce sahibe sorulacak.
-- Kopya sınırı: ajan kopyaları ve rol kartları sınıra dayandı (en büyük kopya 15.992 / 16.000 bayt). Sınırı büyütmek ya da
+- Kopya sınırı: ajan kopyaları ve rol kartları sınıra dayandı (en büyük kopya 15.996 / 16.000 bayt). Sınırı büyütmek ya da
   kopyalara ortak kartın yalnız ilgili kısmını koymak sahibin kararıdır; sıfırdan denemesinden sonra sayılarla sorulacak.
 - Canlıya geçişte sorulacaklar: `standards/github-form.md` G17.
 - Eski düzen kapanırken sorulacaklar: yukarıda "Sahipten hangi aşamada ne istenecek".
