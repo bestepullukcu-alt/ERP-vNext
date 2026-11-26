@@ -40,7 +40,7 @@ efor taşıdığı için bu ikisinin kaynağı `tier` yazmaz, model ve efor `ada
 2. Yüksek riskte (kule kartının risk kuralı, T30) doğrudan bir üst seviye.
 3. Bir kalite hatasından sonra tek düzeltme hakkı bir üst seviyede kullanılır; ikinci başarısızlık kişiye gider, üçüncü
    seviyeye değil (çekirdek Ç16).
-4. Geçici hata seviye değiştirmez; en çok 2 yeniden deneme (Ç15).
+4. Geçici hata seviye değiştirmez; en çok 2 otomatik deneme (Ç15).
 5. Araç destekliyorsa önce eforu artırmayı dene; aynı modelde yüksek efor çoğu zaman bir üst modelden ucuzdur (araç
    belgesinin önerisi; bizim işlerimizde **ölçülmedi**).
 6. Seviye ve efor kulenin önerisidir, kararı geliştirici verir; neden yazması gerekmez, en pahalı seviye için bile onay

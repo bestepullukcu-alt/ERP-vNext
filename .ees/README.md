@@ -30,7 +30,7 @@ Bayt sayıları bu yazıda `wc -c` ile ölçüldü; sınırın 100 bayt yakını
 | `skills/lane/SKILL.md` | Takım komutu (`/ees-lane`) | başlık 4–8: A; devir işareti ve geçici kopya temizliği (başlık 10), son dilim adımı (başlık 12): B; paket taramasının kayıttan önceye alınması (başlık 9): C; 11.990 / 12.000 bayt |
 | `skills/module-research/SKILL.md` | Modül araştırma talimatı (yeni, var olan ve yarım modül) | taşındı; başlık 6'da yeniden yazıldı: A; 2.918 / 3.500 bayt |
 | `skills/live-check/SKILL.md` | Canlı deneme talimatı (`ees-live-check`) | başlık 6, 8: A; 2.334 / 3.000 bayt |
-| `agents/` | Sekiz ajanın gövdesi (1.641–2.751 / 3.000 bayt) | başlık 5 ve 8: A; belge ajanının başlık 12 eki: B |
+| `agents/` | Sekiz ajanın gövdesi (1.653–2.751 / 3.000 bayt) | başlık 5 ve 8: A; belge ajanının başlık 12 eki: B |
 | `standards/module-pack.md` | Modül paketi kuralları (MP1…MP40) | yazıldı; ipucusuz denetim ve kırma denemesinden geçti; ikinci araç: metinler uygun, araç koşullu (engel yok) (25 Kasım); başlık 4–5'teki gönderme düzeltmeleri: A; sahip denemedi; 14.333 / 14.336 bayt, sınırda |
 | `standards/module-pack-conditional.md` | Koşullu ek bölümler (13 tür) | yazıldı; ipucusuz denetim ve kırma denemesinden geçti; ikinci araç: metinler uygun, araç koşullu (engel yok) (25 Kasım); başlık 12'de tek eski ajan adı düzeldi: B; sahip denemedi |
 | `standards/module-pack-findings.md` | Sık çıkan paket bulguları (bugün yalnız biçim, liste boş) | yazıldı; ipucusuz denetim ve kırma denemesinden geçti; ikinci araç: metinler uygun, araç koşullu (engel yok) (25 Kasım); sahip denemedi |
@@ -276,7 +276,7 @@ kontrol eder, mühür çizimin parmak izine basılır, tek bir harf düzeltmesi 
 
 **Bir şeyi düzeltirken**
 
-- Bir paket kuralı ya da denetçinin listesi → `.ees/standards/module-pack.md`. Sınırı 14.336 bayttır ve bugün 14.333'tedir:
+- Bir paket kuralı ya da denetçinin listesi → `.ees/standards/module-pack.md`. Sınırı 14.336 bayttır ve bugün tam 14.336'dadır:
   her ekleme bir kesinti ister. Sonra `wc -c` ile bayta bakın.
 - Paketin biçimi → `.ees/templates/module-pack.md`. Ek bölüm → `module-pack-conditional.md`. Bulgu → `module-pack-findings.md`.
 - Süreç taslağının biçimi → `process-draft.md`; karşı tarafa giden isteğin kalıbı → `pack-review-request.md`.
@@ -313,7 +313,7 @@ Denemede bakmaya değer: pakette bir harf değiştirip `diff` koşmak (açıklam
 - Araç şablonda olmayan yapıyı reddeder (alıntı ya da listedeki tablo, kod çiti, HTML tablo, tanınmayan tablo, denetim karakteri, desteklenmeyen künye biçimi); adım anahtarının önekinde rakam varsa "bütün adımlar" sayılır.
 - Uyum dökümü onay duraklarını göstermez; onlar süreç belgesindedir.
 - İkinci aracın son sözü: metinler "uygun", araç "koşullu" (dört turdan sonra engel yok; iki küçük uyumluluk notu sonradan düzeltildi ve yönetim sohbetinin denemesiyle doğrulandı, ikinci araca yeniden gösterilmedi).
-- Kurallar dosyası 14.333 / 14.336, kule kartı 9.991 / 10.000 bayttadır; her ekleme bir kesinti ister.
+- Kurallar dosyası 14.336 / 14.336, kule kartı 9.991 / 10.000 bayttadır; her ekleme bir kesinti ister.
 - Sık çıkan bulgular listesi boştur; sahibin sözünü bekleyen on tohum madde önerisi var.
 - Paket yazarı (`ees-pack-author`) ve denetçi (`ees-auditor`) 5. başlıkta kuruldu ("Ajanlar" bölümü).
 
@@ -359,7 +359,7 @@ işi kendisi teslim almaz.
 - Bir adım ya da komut satırı → `.ees/skills/lane/SKILL.md` (11.990 / 12.000). Bir kayıt örneği → `.ees/templates/lane-record.md`.
 - Bir formun alanı → `.ees/templates/lane-forms.md` (7.995 / 8.000). Ajan gövdeleri form numarasına gönderir (§1 brif, §2
   kapsam satırı, §3 teslim notu): numara değişirse `.ees/agents/` ve iki rol kartı da değişir.
-- Ortak kart Ç… → `.ees/cards/core.md` (sınırda: 9.970 / 10.000 bayt); kart sekiz ajanın on altı kopyasına da girer, kopya
+- Ortak kart Ç… → `.ees/cards/core.md` (sınırda: 9.978 / 10.000 bayt); kart sekiz ajanın on altı kopyasına da girer, kopya
   sınırı 16.000 bayttır.
 
 Sonra kopya üretilir ve denetlenir (komutlar "Kule" bölümünde).
@@ -419,18 +419,18 @@ işi, ortak şantiye kuralları ve kendi iş tarifi vardır; kontrol ekibi alet 
 
 | Yol | Ne işe yarar | Sınır (bugün) |
 |---|---|---|
-| `.ees/agents/<ad>.md` | Ajanın gövdesi: kim başlatır, ne okur, nasıl çalışır | 45 satır, 3.000 bayt (1.641–2.751) |
+| `.ees/agents/<ad>.md` | Ajanın gövdesi: kim başlatır, ne okur, nasıl çalışır | 45 satır, 3.000 bayt (1.653–2.751) |
 | `.ees/cards/writer.md` | Yazan ajanların ortak kuralları (Y1–Y10) | 60 satır, 3.000 bayt (2.998, sınırda) |
 | `.ees/cards/checker.md` | Denetleyen ajanların ortak kuralları (D1–D10) | 50 satır, 2.500 bayt (2.492, sınırda) |
 | `.ees/standards/model-tiers.md` | Seviye çizelgesi ve ajanların varsayılan seviyesi | — |
 | `.ees/adapters.json` | Her ajanın açıklaması, araçları, kopyalarının yolu ve sınırı | — |
-| `.claude/agents/ees-*.md`, `.codex/agents/ees-*.toml` | Üretilmiş on altı kopya; elle düzenlenmez | 16.000 bayt (15.095–15.984) |
+| `.claude/agents/ees-*.md`, `.codex/agents/ees-*.toml` | Üretilmiş on altı kopya; elle düzenlenmez | 16.000 bayt (15.115–15.992) |
 
 **Bir şeyi düzeltirken**
 
 - Bir ajanın işi → kendi gövdesi. Bütün yazanları ya da bütün denetleyenleri bağlayan kural → rol kartı (ikisi de sınırda).
   Herkesi bağlayan kural → ortak kart: sekiz ajanın on altı kopyası birden büyür; en büyük kopya `.codex/agents/ees-worker.toml`
-  bugün 15.984 / 16.000 bayttır, sınırda. Her kopyanın yaklaşık 10 KB'ı ortak karttır; yeni kural bir kesinti ister.
+  bugün 15.992 / 16.000 bayttır, sınırda. Her kopyanın yaklaşık 10 KB'ı ortak karttır; yeni kural bir kesinti ister.
 - Açıklama (hangi sohbet başlatır) ve araç listesi → `.ees/adapters.json`. Denetleyenlerde düzenleme araçları kapalıdır.
 - Varsayılan seviye → gövdenin `tier:` satırı ve `model-tiers.md`; denetçi ve çeviri ajanında model ve efor dağıtım
   listesindeki hedefte yazılıdır (`sonnet` · `high`, `sonnet` · `low`).
@@ -845,7 +845,7 @@ Bekleyenler:
 - İkinci aracın turları: bekleyen tur yok; dört paketin dördü de "UYGUN" (26 Kasım).
 - Ana daldayken yerel birleştirme, ileri sarma ya da `git reset` ana dalı oynatabilir; ne fren ne ana dal kancası tutar. Çözüm
   (frene metin kuralı ya da git'in başka bir kancası) tek birleştirme isteğinden önce sahibe sorulacak.
-- Kopya sınırı: ajan kopyaları ve rol kartları sınıra dayandı (en büyük kopya 15.984 / 16.000 bayt). Sınırı büyütmek ya da
+- Kopya sınırı: ajan kopyaları ve rol kartları sınıra dayandı (en büyük kopya 15.992 / 16.000 bayt). Sınırı büyütmek ya da
   kopyalara ortak kartın yalnız ilgili kısmını koymak sahibin kararıdır; sıfırdan denemesinden sonra sayılarla sorulacak.
 - Canlıya geçişte sorulacaklar: `standards/github-form.md` G17.
 - Eski düzen kapanırken sorulacaklar: yukarıda "Sahipten hangi aşamada ne istenecek".

@@ -12,7 +12,7 @@ orta. — *Tek harf hatası ön yüzü düşürür.*
 
 ## Nasıl çalışırsın
 1. `.antigravity/rules/routes.md`, `ports.md` ve `api-conventions.md`'yi oku.
-2. Port yalnız `AGENTS.md` §3 tablosundan; tabloda yoksa uydurmaz, durur, sorarsın (Çekirdek 5).
+2. Port yalnız `AGENTS.md` §3 tablosundan; tabloda yoksa uydurmaz, durur, sorarsın (`AGENTS.md` Çekirdek 5).
 3. Yeni modül için iki açık rota: `/api/{kaynak}` ve `/api/{kaynak}/{everything}`; ikisi de ilgili genel rotadan önce;
    yöntemler `GET, POST, PUT, PATCH, OPTIONS, DELETE`. — *Genel rota önce gelirse açık rota hiç çalışmaz.*
 4. `Authorization` ve `X-Tenant-Id` başlıkları değişmeden alt servise geçer. — *Kiracı ve yetki servis tarafında çözülür.*
