@@ -1,0 +1,772 @@
+{
+  "utc": "2026-11-26T11:01:01.307279+00:00",
+  "kind": "independent final exact P full-source static review; no execution",
+  "reviewer": "/root/pvg_s86_r2_review",
+  "requested_model_effort": "inherited/high",
+  "actual_model_effort": "unknown",
+  "verdict": "UYGUN",
+  "open_findings": {
+    "critical": 0,
+    "high": 0,
+    "medium": 0,
+    "blocking": 0
+  },
+  "final_commit": "f3e5422b1e7741bc0d61329c6eed108b7ba2a737",
+  "parent": "6778706acc04b05ed1f9d71128f27309cb8e12d3",
+  "tree": "245c3e372a742500e6a4e03d46bb225661cfe945",
+  "candidate": {
+    "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\GOVERNANCE-REVALIDATION-EXECUTION-01\\PRODUCER-CANDIDATE-R3-01\\measure-native.ps1",
+    "sha256": "9c4b54bace0d0f1ac18c73d53ed24ebbbe0519560bf52378ee265536ce421965",
+    "bytes": 104692,
+    "LF": 1804,
+    "CR": 0,
+    "BOM": false
+  },
+  "independently_computed_Git_blob_SHA1_from_raw_bytes": "3d936bcdcdba2d77734c34345201a8387eec6f01",
+  "equal_copies": [
+    {
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\GOVERNANCE-REVALIDATION-EXECUTION-01\\WORKER-PRODUCER-R3-01\\FINAL.measure-native.ps1",
+      "sha256": "9c4b54bace0d0f1ac18c73d53ed24ebbbe0519560bf52378ee265536ce421965",
+      "bytes": 104692,
+      "LF": 1804,
+      "CR": 0,
+      "BOM": false
+    },
+    {
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\GOVERNANCE-REVALIDATION-EXECUTION-01\\WORKER-PRODUCER-R3-01\\WIP-02.measure-native.ps1",
+      "sha256": "9c4b54bace0d0f1ac18c73d53ed24ebbbe0519560bf52378ee265536ce421965",
+      "bytes": 104692,
+      "LF": 1804,
+      "CR": 0,
+      "BOM": false
+    },
+    {
+      "path": "C:\\Users\\epenc\\.codex\\worktrees\\pvg-s86-producer\\ERP-vNext-git\\docs\\records\\audits\\2026-11\\pvg-s86-rev22-verification-01\\scripts\\measure-native.ps1",
+      "sha256": "9c4b54bace0d0f1ac18c73d53ed24ebbbe0519560bf52378ee265536ce421965",
+      "bytes": 104692,
+      "LF": 1804,
+      "CR": 0,
+      "BOM": false
+    }
+  ],
+  "Root_Git_witness": {
+    "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\GOVERNANCE-REVALIDATION-EXECUTION-01\\R3-P-HANDOFF-VERIFIED.json",
+    "sha256": "7e92df20c07e4335e58688ccbb705bd387f0680d35b925f4e267a2115a2f544a",
+    "bytes": 835,
+    "LF": 18,
+    "CR": 0,
+    "BOM": false
+  },
+  "Root_witness_semantics": {
+    "utc": "2026-11-26T10:57:04.796115+00:00",
+    "P": "f3e5422b1e7741bc0d61329c6eed108b7ba2a737",
+    "parent": "6778706acc04b05ed1f9d71128f27309cb8e12d3",
+    "tree": "245c3e372a742500e6a4e03d46bb225661cfe945",
+    "worker": "C:\\Users\\epenc\\.codex\\worktrees\\pvg-s86-producer\\ERP-vNext-git",
+    "branch": "feature/pvg/mod-0230-s86-producer-r3",
+    "status": "clean",
+    "only_changed_path": "docs/records/audits/2026-11/pvg-s86-rev22-verification-01/scripts/measure-native.ps1",
+    "blob": "3d936bcdcdba2d77734c34345201a8387eec6f01",
+    "raw_sha256": "9c4b54bace0d0f1ac18c73d53ed24ebbbe0519560bf52378ee265536ce421965",
+    "bytes": 104692,
+    "lines": 1804,
+    "raw_equals_Git_blob_author_final_and_WIP02": true,
+    "BOM_or_CR": false,
+    "independent_static_review": "awaiting final exact P verdict",
+    "actual_RED_or_runtime": "not executed"
+  },
+  "author_handoff": {
+    "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\GOVERNANCE-REVALIDATION-EXECUTION-01\\WORKER-PRODUCER-R3-01\\HANDOFF.json",
+    "sha256": "d874a137337ac4a3f8f1ee4801d261942677f141ab3f63d35dcff24eccd06ff7",
+    "bytes": 1606,
+    "LF": 41,
+    "CR": 0,
+    "BOM": false
+  },
+  "writer_parser_receipt": {
+    "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\GOVERNANCE-REVALIDATION-EXECUTION-01\\WORKER-PRODUCER-R3-01\\PARSE-FINAL.json",
+    "sha256": "4958fb9862e105ba24fc143ead8984808617a0ccfaf67d98a5edd2e860381de1",
+    "bytes": 2564,
+    "LF": 18,
+    "CR": 17,
+    "BOM": false,
+    "operation": "System.Management.Automation.Language.Parser.ParseFile",
+    "host_version": "7.6.9",
+    "errorCount": 0,
+    "scriptSHA256": "9c4b54bace0d0f1ac18c73d53ed24ebbbe0519560bf52378ee265536ce421965",
+    "reviewer_did_not_execute_Parser": true
+  },
+  "explicit_final_full_source_read_ranges": [
+    [
+      1,
+      300
+    ],
+    [
+      301,
+      600
+    ],
+    [
+      601,
+      900
+    ],
+    [
+      901,
+      1120
+    ],
+    [
+      1121,
+      1366
+    ],
+    [
+      1367,
+      1584
+    ],
+    [
+      1585,
+      1804
+    ]
+  ],
+  "not_a_WIP_verdict_promotion": true,
+  "P2_reference": {
+    "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\GOVERNANCE-REVALIDATION-EXECUTION-01\\PRODUCER-CANDIDATE-R2-01\\measure-native.ps1",
+    "sha256": "83ad4614ee4f99fb9d825aa833441fae4a33a9310f83622e862a0a936b226345",
+    "bytes": 95007,
+    "LF": 1642,
+    "CR": 0,
+    "BOM": false
+  },
+  "text_span_comparison_method": "top-level function declarations to next function, trailing boundary whitespace stripped; last span includes final driver; no PowerShell AST or execution",
+  "P2_function_count": 84,
+  "P3_function_count": 91,
+  "unchanged_from_P2": [
+    "Stop-Proof",
+    "Need",
+    "Full",
+    "Below",
+    "PlainPath",
+    "Overlaps",
+    "New-PathGuard",
+    "Outside",
+    "Check-Inputs",
+    "Digest",
+    "BytesHash",
+    "Utc",
+    "JsonFile",
+    "PutJson",
+    "Git",
+    "GitBlobDigest",
+    "Check-Sources",
+    "Check-Workspace",
+    "FileStamp",
+    "AssertStamp",
+    "Check-Leak",
+    "Initialize-HandleReader",
+    "Finish-Child",
+    "Run-Tool",
+    "Listeners",
+    "Free-Ports",
+    "Listener-Proof",
+    "Check-Listener",
+    "Check-PidNegative",
+    "Start-HostCase",
+    "Wait-Endpoint",
+    "Fetch",
+    "Stop-Live",
+    "Remember-Error",
+    "Add-Cleanup",
+    "Throw-Cleanup",
+    "Close-Case",
+    "Check-NormalStop",
+    "Check-HostCwd",
+    "Gateway-Source",
+    "Check-GatewaySource",
+    "Make-Builds",
+    "Private-RunPath",
+    "New-PrivateRun",
+    "Token",
+    "Session-Settings",
+    "EnvFor",
+    "Refusal-Specs",
+    "Check-EnvironmentProbe",
+    "Check-AcSurface",
+    "Check-Refusal",
+    "Refusal-ScanClass",
+    "Check-RefusalScans",
+    "Check-BadReference",
+    "Check-Health",
+    "Check-Sample",
+    "Collect-Hosts",
+    "Collect-Pair",
+    "Read-Trx",
+    "Compare-Trx",
+    "Collect-Tests",
+    "Required",
+    "Same-Strings",
+    "Body64",
+    "BodyText",
+    "Check-Gateway",
+    "Check-Options",
+    "Check-Routes",
+    "Read-Raw",
+    "Check-DevLog",
+    "Check-SentinelHashes",
+    "Canonical-CollectArgv",
+    "Check-RunnerInvocation",
+    "Check-TestCommands",
+    "Inspect-Record",
+    "Run-Negative",
+    "Red-Expectation",
+    "Run-Red",
+    "Confirm-PhaseZero"
+  ],
+  "changed_from_P2": [
+    "Start-Child",
+    "Live-Document",
+    "Check-Session",
+    "Check-Observation",
+    "Collect"
+  ],
+  "new_internal_functions": [
+    "Initialize-ChildEnvironment",
+    "Check-ChildEnvironment",
+    "Native-FolderProgram",
+    "Native-FolderArgv",
+    "Native-ObjectMembers",
+    "Check-NativeFolders",
+    "Collect-NativeFolders"
+  ],
+  "final_function_line_hash_map": {
+    "Stop-Proof": {
+      "line": 105,
+      "sha256": "b495ff6db52e2c19e562db7eb14e6e31c46b00810370d1ec7e07ec75a240ddf5"
+    },
+    "Need": {
+      "line": 114,
+      "sha256": "3580c2aad70c04189590126b60cc2c52bbd430b112bb52a886d59ca9c0750992"
+    },
+    "Full": {
+      "line": 117,
+      "sha256": "b3d8894d001b176213d3aae75f51148daf9bb93f180601bd9abbb08a1400e992"
+    },
+    "Below": {
+      "line": 125,
+      "sha256": "aab4435df269d50c3afa409cd5333ed421e397b1daee3a7b0a2eab98cc8f66c4"
+    },
+    "PlainPath": {
+      "line": 128,
+      "sha256": "c15e05ce738729adbdb97517eb690706da99742132e02b0bd74744b363449828"
+    },
+    "Overlaps": {
+      "line": 137,
+      "sha256": "b055b3dd5b8e41f1b780b742d651c872fe8f8fb19ae94ca197c3e40d61dc6495"
+    },
+    "New-PathGuard": {
+      "line": 140,
+      "sha256": "49d3acd2a578f49a9f5d6c722dc518df82015838fd7c157d683ca02246bfb165"
+    },
+    "Outside": {
+      "line": 145,
+      "sha256": "a5c8d1e8ef7996f0d08864771028f90ba8ff3b9801bbbf83591efd7b3c280612"
+    },
+    "Check-Inputs": {
+      "line": 149,
+      "sha256": "6efba9beee4fd614750cedf69e58bcfb300af5a8046d299d8d98c304ed1d702a"
+    },
+    "Digest": {
+      "line": 176,
+      "sha256": "268ddc79f3f86bed33b17857cfd5d95d56293dd5fbaf9e4c1dcd067b5d338926"
+    },
+    "BytesHash": {
+      "line": 177,
+      "sha256": "e480c64c7965b6961a274bcf972543c42bc4f06849c5f5f467ab4f5d651b0293"
+    },
+    "Utc": {
+      "line": 178,
+      "sha256": "e064fd6c31e8191e9cc7c1c411f6269ab3d0a8d81188c6dfed4ebcf0bf67ca54"
+    },
+    "JsonFile": {
+      "line": 179,
+      "sha256": "0cb719b0f6a28e7e9497f396402b5ae5b184393272a0e1e838a1b9887c02d50f"
+    },
+    "PutJson": {
+      "line": 183,
+      "sha256": "75166912a885f641af1386c069e53c0b60bb18d794dbd2dba1e78fc939098e81"
+    },
+    "Git": {
+      "line": 189,
+      "sha256": "99ac31e5399fda07c32420be4456163ccc4fbc30b709fae48b1711060e31a581"
+    },
+    "GitBlobDigest": {
+      "line": 195,
+      "sha256": "536712bbe31842c3c97c96537e0c42818da16f5b0623868ebe0d78b0b77e8551"
+    },
+    "Check-Sources": {
+      "line": 209,
+      "sha256": "9a0bce537effb48a2e6969adf0f7ad9aaecd8c4fce97f6a792b1cc757dda56f6"
+    },
+    "Check-Workspace": {
+      "line": 234,
+      "sha256": "92c4112f47540a9aaec26a4bda0f027783b87d9ae55522497957881a84242f29"
+    },
+    "FileStamp": {
+      "line": 248,
+      "sha256": "2cb3ac73ffb4e4c607d21c4d550bd0be78b8c19a46343fcecb511ec17b61ffb8"
+    },
+    "AssertStamp": {
+      "line": 253,
+      "sha256": "3ea7366a2e90892092859f4f71721b235a5cae39eda34b6d42229626b27ad0e1"
+    },
+    "Check-Leak": {
+      "line": 257,
+      "sha256": "b5c8d63615d1c5e424b541a6133a9b1835e215210333b28a3d0ed105ff841085"
+    },
+    "Initialize-HandleReader": {
+      "line": 268,
+      "sha256": "4ef67ad939c009d9783dcdd9ed8102fad2ca380bb8030c5a2c2ca751d1e22956"
+    },
+    "Initialize-ChildEnvironment": {
+      "line": 313,
+      "sha256": "b9cc28ec76093d9b65ce313f87b082b36c07d65bd94503f6d8efdb31af46f4d9"
+    },
+    "Check-ChildEnvironment": {
+      "line": 338,
+      "sha256": "9b65f5afb189e8cdbdce935dcfd09591aa8fb71a79e5fdc7ce97a9c500c62aed"
+    },
+    "Native-FolderProgram": {
+      "line": 359,
+      "sha256": "348b5da35814296a0b3b9b3d23f1459d37928d01c659630c0cffba5d815736e1"
+    },
+    "Native-FolderArgv": {
+      "line": 385,
+      "sha256": "7f63f243921bfcf20218adc092b3bfb527fdbb8cd51ebed73f90e36d5f3e0aca"
+    },
+    "Native-ObjectMembers": {
+      "line": 386,
+      "sha256": "ecf8ea8c9dbefad8a79ed81fa3d6d6a55bbf73bbe02b129480ca4ad0a241a671"
+    },
+    "Check-NativeFolders": {
+      "line": 391,
+      "sha256": "1944401d96adecd47b170c0580eef14dd863fcb710a1cf667f9507ca6765e392"
+    },
+    "Collect-NativeFolders": {
+      "line": 449,
+      "sha256": "8069d937a5bdab41c0d90210bca64b7d582a84bed1fe9c81c1ac7d41819404e0"
+    },
+    "Start-Child": {
+      "line": 457,
+      "sha256": "c45c40ae0cd31b23a5c9791ebb612be7fcb17d572ae8ffc5885f7529e88a1856"
+    },
+    "Finish-Child": {
+      "line": 520,
+      "sha256": "e2413efc2a044c206249bdd2a6a07f56e578edf37ba6a1cdb531ce579d3af800"
+    },
+    "Run-Tool": {
+      "line": 608,
+      "sha256": "d8f63a9c1cd2f35762c531cfd7d7d2000d81fc0775f81f9123c7aae26ec913cd"
+    },
+    "Listeners": {
+      "line": 615,
+      "sha256": "bf2d14916a251259b6f548eaf0a35eda1103de03df95d8a793ddc9221d0dc1ae"
+    },
+    "Free-Ports": {
+      "line": 624,
+      "sha256": "2b0946e827211745b21aeb9e5e55039cd84c1e1527ae7db6c7e05df6b5faf142"
+    },
+    "Listener-Proof": {
+      "line": 627,
+      "sha256": "d48176250e97d9ebde221a8e0fc3d037c5bf5f29c799abed13410b05384cc70f"
+    },
+    "Check-Listener": {
+      "line": 639,
+      "sha256": "cb63fe6398ec2a871df3050b8710a7fba8d5af9260d02f22e3cec7d099d13cdd"
+    },
+    "Check-PidNegative": {
+      "line": 667,
+      "sha256": "dd38d5af4f71c9514663660fb93bea4bcdf1659aaa5525a2cd282cf003a1e86d"
+    },
+    "Start-HostCase": {
+      "line": 684,
+      "sha256": "c7a0ceb79c55aa6cca6b5cd5f612777187f40818e24b5f6ddd4f4fabcf22c06b"
+    },
+    "Wait-Endpoint": {
+      "line": 703,
+      "sha256": "b98efc18bc35d97080ee6f47932e878d96b3392212615ba4b198567e9332a992"
+    },
+    "Fetch": {
+      "line": 713,
+      "sha256": "2243ff3eaf8e318a5ce508403fa627c53a1a5f4f9d6682780b78c69ef158660e"
+    },
+    "Stop-Live": {
+      "line": 741,
+      "sha256": "94fb8cad67dc691864efdd1090008f5a1effab08e89675b103f328efac7a0db4"
+    },
+    "Remember-Error": {
+      "line": 744,
+      "sha256": "ade5dc83f90eafa8bd73b40990f5edaa1455ebeb2121b684f93b4d8f2ed470b1"
+    },
+    "Add-Cleanup": {
+      "line": 759,
+      "sha256": "d5b12b4f660ba37b3bb052f06580851c6d168a7edaceff7a67e41aecda835fda"
+    },
+    "Throw-Cleanup": {
+      "line": 762,
+      "sha256": "0ce7883fac2f4c83833c5c29d435c4cc9c4f9819db967f936baa19065f360eca"
+    },
+    "Close-Case": {
+      "line": 766,
+      "sha256": "d2aebe6e355bb5a60d1208f0ccb21df5c4032d1e467b76c7af35dc8a278a2cb5"
+    },
+    "Check-NormalStop": {
+      "line": 780,
+      "sha256": "4d8038614bead78c193148208a65423b7182f2de0662d0257abd214354a70530"
+    },
+    "Check-HostCwd": {
+      "line": 804,
+      "sha256": "7cd282245856538804dd0aa84458b0861fdbac7a63bdd2e4a47056a0afc40582"
+    },
+    "Gateway-Source": {
+      "line": 809,
+      "sha256": "2803deb7ed6bad398e209a20c4e1d604c0ce842106b1496378136aa4d9061285"
+    },
+    "Check-GatewaySource": {
+      "line": 819,
+      "sha256": "5fe5a0c67eb4b51b1d62ddf0403f285af6208b4150885b68deb8202162dac68b"
+    },
+    "Make-Builds": {
+      "line": 828,
+      "sha256": "80d20d12a45cbad5615761b2b5996d56e049e052798dc70753721180908c1709"
+    },
+    "Private-RunPath": {
+      "line": 850,
+      "sha256": "0784e762f7fb35b5817c614ec576e6720b5d0067fe9e1ee03b3d6ae961a70fed"
+    },
+    "New-PrivateRun": {
+      "line": 854,
+      "sha256": "1eed47c0f5a1047c59925e3520f71ac75f09058d52a538acc5f4d94573c01fbb"
+    },
+    "Token": {
+      "line": 871,
+      "sha256": "99de2e06e140101c0661f5ce8d68bb6c5594e1d36b0cfa5bdf6a265762415f59"
+    },
+    "Session-Settings": {
+      "line": 881,
+      "sha256": "58328f30e7fd0b206854c5cbd8d1596173c957e8d6262c95d8b37d5148ced532"
+    },
+    "EnvFor": {
+      "line": 898,
+      "sha256": "0ca6e3e3b258f94ee4cda0fc32647796b1b716e2a1c9b5c1a7a835212676a4aa"
+    },
+    "Refusal-Specs": {
+      "line": 903,
+      "sha256": "9599496b2bae06d56ec7d42127d45f4411a897e8019a4b616ee122c063de8d9f"
+    },
+    "Live-Document": {
+      "line": 928,
+      "sha256": "fdbb36ad37ffba9d9283a844116064f5214a30cd22bb55351a58d9b8d8d61e89"
+    },
+    "Check-EnvironmentProbe": {
+      "line": 932,
+      "sha256": "7be686347954e17617bd335878fef1c74716c43eb1697af94583bbe0a3d24048"
+    },
+    "Check-AcSurface": {
+      "line": 937,
+      "sha256": "43cb9cc4f2c0c848177279225c3e5244edae034c0df7286c24e3c14ef8c7fb39"
+    },
+    "Check-Refusal": {
+      "line": 942,
+      "sha256": "9ffe11acd30cff43e20533416fee522f040257333148592bbf791f62638a72f3"
+    },
+    "Refusal-ScanClass": {
+      "line": 967,
+      "sha256": "3ed041cd9d2623a7e798c9aa73985e7485631d19f922ba4f92a812612eebf708"
+    },
+    "Check-RefusalScans": {
+      "line": 972,
+      "sha256": "31623a76f5dc57ee90ca2d9cd6f96b4e68288f552a97724745b9236ab9fbefb0"
+    },
+    "Check-BadReference": {
+      "line": 998,
+      "sha256": "2a82c09eb600c89ca060a17eea598c5a382a84c656c597bd21c83c5a8cfed5ab"
+    },
+    "Check-Health": {
+      "line": 1019,
+      "sha256": "410b82ad13fe3bdf2fb9a2722a972725007446ab805cdbf6e436ad99e88cea1d"
+    },
+    "Check-Sample": {
+      "line": 1037,
+      "sha256": "81f25ec4aee96d6f320fe928fafc108aa5bc382963f9a1c6b9add93164921ce2"
+    },
+    "Collect-Hosts": {
+      "line": 1088,
+      "sha256": "4900d8e68c805c0a0bd57981acc03aa40fe08e3946e1010d40b0d36a54558da3"
+    },
+    "Collect-Pair": {
+      "line": 1142,
+      "sha256": "6577e21b2ff53cb952fb144d41e3faa433f9c7832e891ba06c28fe59bcbb2a8b"
+    },
+    "Read-Trx": {
+      "line": 1182,
+      "sha256": "4e4fd91d6b8d8a1ae5b65cc22556a3e591c2bfd05e58c1ffc5aa3528c11c2351"
+    },
+    "Compare-Trx": {
+      "line": 1228,
+      "sha256": "2b44b76013ff6db4a7e5967d3f9d50fe7c132c98c71aa8b9270bda6fbc2d52e8"
+    },
+    "Collect-Tests": {
+      "line": 1232,
+      "sha256": "cac387eda4020dd34c4c198493a001f95881ade773c0d0c1e125b15b2ef5a7e4"
+    },
+    "Required": {
+      "line": 1260,
+      "sha256": "60fd6a57a3bb58c8675bae9e8e943f4dbb0a4ecb6971863938ff9f23adcb5a73"
+    },
+    "Same-Strings": {
+      "line": 1264,
+      "sha256": "0b70f07bb5f67a87e6a2834e4deec7f6040267f1cc52d56aabc69947a251a9a0"
+    },
+    "Body64": {
+      "line": 1270,
+      "sha256": "fe6e93dfe63f6fd7bae8ae901f27707d5bd6e2950eb823eb1a9aa24504591842"
+    },
+    "BodyText": {
+      "line": 1280,
+      "sha256": "73b7387a708fd192fc000ef680065c7b9e475f313a23c14992db63dde3717769"
+    },
+    "Check-Gateway": {
+      "line": 1281,
+      "sha256": "357702d96d0fd970c7d8cde17f9d17c014e0ec1c970e432acac24ea6995ebe61"
+    },
+    "Check-Options": {
+      "line": 1284,
+      "sha256": "705b482d47918f318cc2213c6bdc27b3e1ea49278d3eb184709ee05fdeefe5d1"
+    },
+    "Check-Routes": {
+      "line": 1299,
+      "sha256": "9a5bebc35c9b6f16a48796060121e4ed462b6256e71b7bb3f707151e059acbab"
+    },
+    "Read-Raw": {
+      "line": 1319,
+      "sha256": "9bc1d1409fea94ae95df2197eebfed8b9184d6d30f67ecf931af220875f8782b"
+    },
+    "Check-DevLog": {
+      "line": 1326,
+      "sha256": "99748ed80c239c487466031fc58089f0dd34247624ff482dd77af51aa91ce229"
+    },
+    "Check-SentinelHashes": {
+      "line": 1331,
+      "sha256": "678e7c90e647aa1a8700899329e9ef3f0e18eaf700f3ff2ff20db40b2cfb8fc7"
+    },
+    "Canonical-CollectArgv": {
+      "line": 1346,
+      "sha256": "0dca079dc58cee32e972162cb51835311e8f381c8826eee2ff0c69c639fff8a3"
+    },
+    "Check-RunnerInvocation": {
+      "line": 1352,
+      "sha256": "1b43850de4652901a2ad0ddb5137b7fcfbc4887f3b23f2b0550cb52c01bcdc6b"
+    },
+    "Check-TestCommands": {
+      "line": 1367,
+      "sha256": "8061c46295f7abcd9ffc6f9b5e77a917271a676538eaea989c2ff2ae4ca69745"
+    },
+    "Check-Session": {
+      "line": 1395,
+      "sha256": "78b7cc12005462340dc07443a3fe812a28e0175696f17adbab4a66a2801a36cd"
+    },
+    "Check-Observation": {
+      "line": 1441,
+      "sha256": "a94add0b2621ebf721ae6df97aa3d604d2e83e641d61459a994bbaffd383f8dd"
+    },
+    "Inspect-Record": {
+      "line": 1543,
+      "sha256": "67e66232d188d0ab4574b4ba789231d6219e8e47a3e7fa908d49c36643302c60"
+    },
+    "Run-Negative": {
+      "line": 1585,
+      "sha256": "d4447c56c3b477cdec967e4e7d63139d7ba121e1345ec59762aab0099b8e4bc2"
+    },
+    "Red-Expectation": {
+      "line": 1612,
+      "sha256": "534c9a20c0c6646418e7881620aaa062c5c9c85292af0b0b53f651f3441134a3"
+    },
+    "Run-Red": {
+      "line": 1623,
+      "sha256": "0cdd16dd4af875b4afc8472f1e0fa11699967faded2430a6f22fee39096e71ed"
+    },
+    "Confirm-PhaseZero": {
+      "line": 1631,
+      "sha256": "b88e8e34a81f4260f8fb54bf88b3c738901bcf482429961af7b86db0f019d05d"
+    },
+    "Collect": {
+      "line": 1660,
+      "sha256": "194d6d9a9fa32dc41e1a4612657cf6c7c67294efffaaa398a005c517bfac8c5f"
+    }
+  },
+  "M": "22d30cc75b75215c6efc3094cebe0ef9c0c470b6",
+  "M_tree": "4065b3e81dc01e8db8c4be608ad0c9fd5888aeb5",
+  "normative_M2_copy_source_pins": [
+    {
+      "path": "C:\\Users\\epenc\\.codex\\worktrees\\pvg-s86-verify-r3\\ERP-vNext-git\\execution\\domains\\pharmacovigilance\\module-packs\\MOD-0230-case-intake-triage.md",
+      "sha256": "1cf4eb8f38c24219a3c16f5049709f3cefdc115ec06627d50898e67888731356",
+      "bytes": 503550,
+      "LF": 3463,
+      "CR": 3463,
+      "BOM": false,
+      "canonical_LF_sha256": "d20813b2a4290bc299d29c4c72fbb7c64c095908294213b820533e6fafeafd0b"
+    },
+    {
+      "path": "C:\\Users\\epenc\\.codex\\worktrees\\pvg-s86-verify-r3\\ERP-vNext-git\\execution\\domains\\pharmacovigilance\\work-packs\\scripts\\dl3_host_smoke.sh",
+      "sha256": "a7c90e106d2742951482d3907850881277a94285155b0cbbf363b7991bc31194",
+      "bytes": 28019,
+      "LF": 503,
+      "CR": 503,
+      "BOM": false,
+      "canonical_LF_sha256": "63e47f8182909087144bc14027e796e99b9d2361e0f8143d1cba756208c38a8d"
+    },
+    {
+      "path": "C:\\Users\\epenc\\.codex\\worktrees\\pvg-s86-verify-r3\\ERP-vNext-git\\execution\\domains\\pharmacovigilance\\work-packs\\scripts\\dl8_gateway_smoke.sh",
+      "sha256": "2e8244e1d29129a66365301704acb446de45e813184a281bc4cc3ac35af08526",
+      "bytes": 4890,
+      "LF": 116,
+      "CR": 116,
+      "BOM": false,
+      "canonical_LF_sha256": "1ec92a1bcdd389ecdb6310d68a0c11ea47f187b9a59205f9cd6ad519d1cba198"
+    },
+    {
+      "path": "C:\\Users\\epenc\\.codex\\worktrees\\pvg-s86-verify-r3\\ERP-vNext-git\\execution\\domains\\pharmacovigilance\\work-packs\\scripts\\dl4d_options_smoke.sh",
+      "sha256": "0b86d321966a6593d6be723c48148092fc5a99df3587c3423b99b85040f1e2d9",
+      "bytes": 11098,
+      "LF": 224,
+      "CR": 224,
+      "BOM": false,
+      "canonical_LF_sha256": "27fd307e35957342f5ab58f83a6a16d7cee557fee6658b9385db5cdc5846ccbb"
+    },
+    {
+      "path": "C:\\Users\\epenc\\.codex\\worktrees\\pvg-s86-verify-r3\\ERP-vNext-git\\scripts\\run_record.py",
+      "sha256": "37bd43bae3296df1a569f73aa29d1bc15732ab703177321989aa171354ef09cf",
+      "bytes": 20173,
+      "LF": 355,
+      "CR": 0,
+      "BOM": false,
+      "canonical_LF_sha256": "37bd43bae3296df1a569f73aa29d1bc15732ab703177321989aa171354ef09cf"
+    },
+    {
+      "path": "C:\\Users\\epenc\\.codex\\worktrees\\pvg-s86-verify-r3\\ERP-vNext-git\\scripts\\known_failures.py",
+      "sha256": "a445175cdf995d928b176760d8ffa75b57d08f3d74de49741c8ca43cb24acf78",
+      "bytes": 45237,
+      "LF": 707,
+      "CR": 707,
+      "BOM": false,
+      "canonical_LF_sha256": "55abd9ac2f6e7dc2ccc2ec8890c68b26d25878d33d906e44b6aac1bc8e9a0771"
+    },
+    {
+      "path": "C:\\Users\\epenc\\.codex\\worktrees\\pvg-s86-verify-r3\\ERP-vNext-git\\services\\Diten.PvgService\\src\\Diten.PvgService.Api\\PvgServiceApiHost.cs",
+      "sha256": "7c62a54337b30759ee9cba2cb83b4c5f46897223c378b0eb3b230fef6afae4b4",
+      "bytes": 16375,
+      "LF": 369,
+      "CR": 369,
+      "BOM": false,
+      "canonical_LF_sha256": "ca040ac3cc017195337ffee24c73ea45befc64ad80c0f00a16efcebdcc8ed62a"
+    },
+    {
+      "path": "C:\\Users\\epenc\\.codex\\worktrees\\pvg-s86-verify-r3\\ERP-vNext-git\\services\\Diten.PvgService\\src\\Diten.PvgService.Api\\PvgCaseIntakeTriageEndpoints.cs",
+      "sha256": "d20062123ae383b6765b52847d492126a3f317022630d2620f4009a40c311d82",
+      "bytes": 26493,
+      "LF": 694,
+      "CR": 694,
+      "BOM": false,
+      "canonical_LF_sha256": "2d942615a490be52d14885f583466320df1562d3f1ae0cd0a33088989e1cf91e"
+    },
+    {
+      "path": "C:\\Users\\epenc\\.codex\\worktrees\\pvg-s86-verify-r3\\ERP-vNext-git\\services\\Diten.PvgService\\src\\Diten.PvgService.Domain\\RegPvBase\\PvgIntakeOptionSets.cs",
+      "sha256": "4ae9cad4353391cc18d7684c00bb3a0e4d2093a6c8116fb4d2cf5345e9b3e210",
+      "bytes": 934,
+      "LF": 29,
+      "CR": 29,
+      "BOM": false,
+      "canonical_LF_sha256": "36ff46944d5e98e8eca101cb55e039c426f6b5986973c9687afc3ac79f2bafcb"
+    },
+    {
+      "path": "C:\\Users\\epenc\\.codex\\worktrees\\pvg-s86-verify-r3\\ERP-vNext-git\\gateway\\Diten.ApiGateway\\ocelot.json",
+      "sha256": "8dc418bd9284aebd8d8211b4b271e899cb38f3fd8c2595de1fe2fcacdfecc7fe",
+      "bytes": 162994,
+      "LF": 6550,
+      "CR": 6550,
+      "BOM": false,
+      "canonical_LF_sha256": "0ca0bc5f02d507b5ca928aee955510063243978e5a0cfef30cd4a0446bb0f674"
+    }
+  ],
+  "authority_file_pins": [
+    {
+      "path": "C:\\Users\\epenc\\.codex\\worktrees\\pvg-ct-handoff\\ERP-vNext-git\\docs\\roadmap\\plans\\pvg-mod0230-rev22-acceptance-revalidation-01\\PLAN.md",
+      "sha256": "b4a03299147b5d10124748823347ea420ed1540d3f5deb330a5b5603136db9be",
+      "bytes": 17109,
+      "LF": 56,
+      "CR": 0,
+      "BOM": false
+    },
+    {
+      "path": "C:\\Users\\epenc\\.codex\\worktrees\\pvg-ct-handoff\\ERP-vNext-git\\docs\\roadmap\\plans\\pvg-mod0230-rev22-acceptance-revalidation-01\\SOURCES.json",
+      "sha256": "473c5645adde3f3d8de9efb8da90bf6bf6c322900be14c6d635fed37db6f0e66",
+      "bytes": 58179,
+      "LF": 1056,
+      "CR": 0,
+      "BOM": false
+    },
+    {
+      "path": "C:\\Users\\epenc\\.codex\\worktrees\\pvg-ct-handoff\\ERP-vNext-git\\docs\\records\\decisions\\2026-11\\pvg-mod0230-s86-verification-approval-01.md",
+      "sha256": "b2495c9fbec027ba1ab8392ebcaab410556bbb76f638ac760632754104a38df5",
+      "bytes": 4912,
+      "LF": 35,
+      "CR": 0,
+      "BOM": false
+    },
+    {
+      "path": "C:\\Users\\epenc\\.codex\\worktrees\\pvg-ct-handoff\\ERP-vNext-git\\docs\\records\\decisions\\2026-11\\pvg-mod0230-s86-producer-r2-method-scope-01.md",
+      "sha256": "4abeed733f8431d2dade61abde30cb6cd17b9d2a8da15ceaee1d0b9e839dce0f",
+      "bytes": 6822,
+      "LF": 43,
+      "CR": 0,
+      "BOM": false
+    },
+    {
+      "path": "C:\\Users\\epenc\\.codex\\worktrees\\pvg-ct-handoff\\ERP-vNext-git\\docs\\records\\decisions\\2026-11\\pvg-mod0230-s86-producer-r3-method-scope-01.md",
+      "sha256": "810baba2fb26c540ae5791a1428e22fb1120e3e6c1f121f508ba3606fd8de3c6",
+      "bytes": 7921,
+      "LF": 46,
+      "CR": 0,
+      "BOM": false
+    }
+  ],
+  "WIP01_finding": {
+    "id": "WIP-R3-M1",
+    "severity": "MEDIUM",
+    "status": "closed in final source",
+    "final_lines": [
+      439,
+      446
+    ],
+    "reason": "named SDK image/cwd/--version/exit binding and ALL SDK-image child starts after native completion"
+  },
+  "first_access_order_closed_lines": [
+    [
+      320,
+      322
+    ],
+    [
+      346,
+      348
+    ]
+  ],
+  "R3_actual_RED_or_runtime_claimed": false,
+  "reviewer_execution": {
+    "Git": false,
+    "Parser": false,
+    "producer": false,
+    "native_probe": false,
+    "SDK": false,
+    "gate": false,
+    "RED": false,
+    "build_test_host_HTTP_ports": false
+  },
+  "repo_or_ref_mutations": false
+}

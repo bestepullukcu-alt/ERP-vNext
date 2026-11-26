@@ -1,0 +1,13 @@
+# R3 kesin üretici — CT statik değerlendirmesi
+
+26 Kasım 2026 (Asia/Baku). CT, ayrı inceleyenin kesin P tam statik UYGUN ve exact input/operator kaynak uyumu UYGUN kararlarını benimser. Bu kaynak kararıdır; gerçek yeni RED/native/SDK/GREEN veya kabul değildir.
+
+P=f3e5422b1e7741bc0d61329c6eed108b7ba2a737, parent6778706acc04b05ed1f9d71128f27309cb8e12d3, tree245c3e372a742500e6a4e03d46bb225661cfe945; tek PS1 blob3d936bcdcdba2d77734c34345201a8387eec6f01/rawSHA9c4b54bace0d0f1ac18c73d53ed24ebbbe0519560bf52378ee265536ce421965/104692B1804LF/CR0/noBOM. Root gerçek Git/temizdal/tekdosya/parent/tree/blob/disk/FINAL/WIP02 eşliğini kendi PRODUCER-P-HANDOFF-VERIFIED kaydıyla ölçtü. Yazar bir normal yerel kod commit'i sonrası durdu; Root PS1 yazmadı.
+
+Root final STATIC-REVIEW ve PROOF.json ile INPUT-CHECK ve INPUT-PROOF.json dosyalarının tamamını, yazar teslim raporu/HANDOFF/SOURCE-MAP ve iki WIP incelemesini okudu. Yeni dört bağın ilgili gerçek kodunu, collector/SDK sırasını ve ortak offline kararı ayrıca izledi. Özgün7/R2beş/W1-W2/v3 bütün yaşam döngüsünün ayrı inceleyence final1804satırda yeniden okunduğu açık; Root kendi kısmi kod okumasını bağımsız tam inceleme diye sunmaz.
+
+WIP01 MEDIUM zaman açığı final439–446'da named sdk image/cwd/--version/exit bağı ve her SDK-image çocuğun probe.finished sonrasında başlamasıyla kapanmıştır.320–322/346–348 canonical→PlainPath→Directory.Exists sırası mevcut ilk erişim sınırını korur. Bu iki dar değişiklik aynı R3 yetkisi içinde commit öncesi kapanmıştır; WIP01 korunur, yeni R4/insan onayı veya kapsam gevşetmesi yoktur. Açık kritik/HIGH/MEDIUM/blocker0 kaynak görüşü kabul edilir; davranış başarısı çıkarılmaz.
+
+Kesin altı girdi ve d803a60c1b95c42eb799c05c8caf45faf3af073b085ca65f9283218170c8a386 operatör orkestrasyonu kaynakta uygundur. Native precondition yalnız Collect/completed observation yolundadır; iki historical ortak freshness10 ve missing11/PIDowner12/eş50013/Options-order14 yollarını öncelemez. Ayrı temiz/sabit Pcheckout salt okunur işletilecek; dış E dosyası execution için dayatılmaz. Mevcut incelenmiş21GIT_CONFIG grubu yalnız child env kopyasından ayrılır; beklenmeyen override setupSTOP'tur.
+
+Şimdi aynı P/SHA ve temiz M2 M22d/tree4065 üzerinde altı gerçek subprocess/argv/exit/rawstream/receipt ölçülecek; setup/parse/IO/native hatası hedef RED sayılmaz. Bu karar yazıldığında actualR3RED0 ve native/SDK/host/test/HTTP0'dır. Altı actual ret bağımsız anlam incelemesiyle kapanmadan runtime talimatı hazırlanmaz. R3 VERIFYING, eski6ACCEPTED ve parentDL12 IN_PROGRESS sürer. E3/E4/INTEGRATED/DONE/operasyon/yayın/push/PR/mainmerge kararı verilmez.

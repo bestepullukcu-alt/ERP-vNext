@@ -1,0 +1,75 @@
+{
+  "utc": "2026-11-26T11:14:14.617777+00:00",
+  "status": "PASS source/file/path/cache availability preflight only; no SDK/native/host executed",
+  "M": "22d30cc75b75215c6efc3094cebe0ef9c0c470b6",
+  "tree": "4065b3e81dc01e8db8c4be608ad0c9fd5888aeb5",
+  "P": "f3e5422b1e7741bc0d61329c6eed108b7ba2a737",
+  "producer_sha256": "9c4b54bace0d0f1ac18c73d53ed24ebbbe0519560bf52378ee265536ce421965",
+  "M_and_P_clean": true,
+  "ignored_bin_obj_files": [],
+  "roles_checked_no_reparse_local": [
+    "C:\\Users\\epenc\\.codex\\worktrees\\pvg-s86-verify-r3\\ERP-vNext-git",
+    "C:\\Users\\epenc\\.codex\\worktrees\\pvg-s86-producer\\ERP-vNext-git",
+    "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\s86-private-r3-01",
+    "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\CI-IMPACT\\pvg-api.trx",
+    "C:\\Users\\epenc\\.nuget\\packages",
+    "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\GOVERNANCE-REVALIDATION-EXECUTION-01\\PHASE0-RECEIPTS-R3-20261126-01",
+    "C:\\Users\\epenc\\.codex\\worktrees\\pvg-s86-verify-r3\\ERP-vNext-git\\docs\\records\\audits\\2026-11\\pvg-s86-rev22-verification-01\\run-r3-20261126-01"
+  ],
+  "file_pins": [
+    {
+      "path": "C:\\Users\\epenc\\.codex\\worktrees\\pvg-s86-verify-r3\\ERP-vNext-git\\scripts\\run_record.py",
+      "sha256": "37bd43bae3296df1a569f73aa29d1bc15732ab703177321989aa171354ef09cf",
+      "bytes": 20173
+    },
+    {
+      "path": "C:\\Users\\epenc\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+      "sha256": "7c2fc2b303a4ee3cc14cc17b47bc6e8bca98c78792edd123b846a560da44b203",
+      "bytes": 105696
+    },
+    {
+      "path": "C:\\Users\\epenc\\AppData\\Local\\Temp\\pvg-ct-tools-20261120\\dotnet8\\dotnet.exe",
+      "sha256": "d20cc5cd62faf6a593a19149cb7b6ecd7d3ce7b06c19e6682767eb09e83ff6a2",
+      "bytes": 157480
+    },
+    {
+      "path": "C:\\Program Files\\WindowsApps\\OpenAI.CodexPrimaryRuntime.v26-1123-915-0_26.1123.915.0_x64__3k8sg7r9htsxt\\dependencies\\native\\powershell\\pwsh.exe",
+      "sha256": "2a6769a3330dc1084d0154bfde7d164ab750ca7f700f313f9d417c1be78b2233",
+      "bytes": 301360
+    },
+    {
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\CI-IMPACT\\pvg-api.trx",
+      "sha256": "eb7947809ffda8d77a19305bc59d0f4fbc2e9c2e06bf8e660e51933eea964d6c",
+      "bytes": 760551
+    }
+  ],
+  "fresh_out_absent": true,
+  "private_parent_empty": true,
+  "receipt_count": 6,
+  "direct_cache_pairs_checked": 28,
+  "transitive_restore_success_proven": false,
+  "removed_child_env_names_only": [
+    "GIT_CONFIG_COUNT",
+    "GIT_CONFIG_KEY_0",
+    "GIT_CONFIG_KEY_1",
+    "GIT_CONFIG_KEY_2",
+    "GIT_CONFIG_KEY_3",
+    "GIT_CONFIG_KEY_4",
+    "GIT_CONFIG_KEY_5",
+    "GIT_CONFIG_KEY_6",
+    "GIT_CONFIG_KEY_7",
+    "GIT_CONFIG_KEY_8",
+    "GIT_CONFIG_KEY_9",
+    "GIT_CONFIG_VALUE_0",
+    "GIT_CONFIG_VALUE_1",
+    "GIT_CONFIG_VALUE_2",
+    "GIT_CONFIG_VALUE_3",
+    "GIT_CONFIG_VALUE_4",
+    "GIT_CONFIG_VALUE_5",
+    "GIT_CONFIG_VALUE_6",
+    "GIT_CONFIG_VALUE_7",
+    "GIT_CONFIG_VALUE_8",
+    "GIT_CONFIG_VALUE_9"
+  ],
+  "standalone_SDK_calls": 0
+}

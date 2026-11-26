@@ -1,0 +1,408 @@
+{
+  "utc": "2026-11-26T11:21:27.206966+00:00",
+  "method": "readonly lexical/text scan; no PowerShell Parser or script invocation",
+  "script": "C:\\Users\\epenc\\.codex\\worktrees\\pvg-s86-producer\\ERP-vNext-git\\docs\\records\\audits\\2026-11\\pvg-s86-rev22-verification-01\\scripts\\measure-native.ps1",
+  "rawSHA256": "9c4b54bace0d0f1ac18c73d53ed24ebbbe0519560bf52378ee265536ce421965",
+  "globalNamesCount": 73,
+  "hitCount": 26,
+  "distinctCollidingNames": [
+    "audience",
+    "codes",
+    "issuer",
+    "path",
+    "record",
+    "samples",
+    "sentinels",
+    "wanted"
+  ],
+  "hits": [
+    {
+      "name": "path",
+      "spelling": "Path",
+      "function": "Full",
+      "kind": "parameter",
+      "line": 117,
+      "globalSites": [
+        {
+          "spelling": "path",
+          "kind": "script-assignment",
+          "line": 1778
+        }
+      ]
+    },
+    {
+      "name": "path",
+      "spelling": "Path",
+      "function": "Below",
+      "kind": "parameter",
+      "line": 125,
+      "globalSites": [
+        {
+          "spelling": "path",
+          "kind": "script-assignment",
+          "line": 1778
+        }
+      ]
+    },
+    {
+      "name": "path",
+      "spelling": "Path",
+      "function": "PlainPath",
+      "kind": "parameter",
+      "line": 128,
+      "globalSites": [
+        {
+          "spelling": "path",
+          "kind": "script-assignment",
+          "line": 1778
+        }
+      ]
+    },
+    {
+      "name": "path",
+      "spelling": "Path",
+      "function": "New-PathGuard",
+      "kind": "parameter",
+      "line": 140,
+      "globalSites": [
+        {
+          "spelling": "path",
+          "kind": "script-assignment",
+          "line": 1778
+        }
+      ]
+    },
+    {
+      "name": "path",
+      "spelling": "Path",
+      "function": "Outside",
+      "kind": "parameter",
+      "line": 145,
+      "globalSites": [
+        {
+          "spelling": "path",
+          "kind": "script-assignment",
+          "line": 1778
+        }
+      ]
+    },
+    {
+      "name": "path",
+      "spelling": "path",
+      "function": "Check-Inputs",
+      "kind": "foreach-variable",
+      "line": 159,
+      "globalSites": [
+        {
+          "spelling": "path",
+          "kind": "script-assignment",
+          "line": 1778
+        }
+      ]
+    },
+    {
+      "name": "path",
+      "spelling": "Path",
+      "function": "Digest",
+      "kind": "parameter",
+      "line": 176,
+      "globalSites": [
+        {
+          "spelling": "path",
+          "kind": "script-assignment",
+          "line": 1778
+        }
+      ]
+    },
+    {
+      "name": "path",
+      "spelling": "Path",
+      "function": "JsonFile",
+      "kind": "parameter",
+      "line": 179,
+      "globalSites": [
+        {
+          "spelling": "path",
+          "kind": "script-assignment",
+          "line": 1778
+        }
+      ]
+    },
+    {
+      "name": "path",
+      "spelling": "Path",
+      "function": "PutJson",
+      "kind": "parameter",
+      "line": 183,
+      "globalSites": [
+        {
+          "spelling": "path",
+          "kind": "script-assignment",
+          "line": 1778
+        }
+      ]
+    },
+    {
+      "name": "path",
+      "spelling": "Path",
+      "function": "FileStamp",
+      "kind": "parameter",
+      "line": 248,
+      "globalSites": [
+        {
+          "spelling": "path",
+          "kind": "script-assignment",
+          "line": 1778
+        }
+      ]
+    },
+    {
+      "name": "path",
+      "spelling": "path",
+      "function": "Initialize-ChildEnvironment",
+      "kind": "assignment",
+      "line": 326,
+      "globalSites": [
+        {
+          "spelling": "path",
+          "kind": "script-assignment",
+          "line": 1778
+        }
+      ]
+    },
+    {
+      "name": "path",
+      "spelling": "Path",
+      "function": "Fetch",
+      "kind": "parameter",
+      "line": 713,
+      "globalSites": [
+        {
+          "spelling": "path",
+          "kind": "script-assignment",
+          "line": 1778
+        }
+      ]
+    },
+    {
+      "name": "record",
+      "spelling": "Record",
+      "function": "Remember-Error",
+      "kind": "parameter",
+      "line": 744,
+      "globalSites": [
+        {
+          "spelling": "Record",
+          "kind": "script-parameter",
+          "line": 53
+        }
+      ]
+    },
+    {
+      "name": "path",
+      "spelling": "path",
+      "function": "Gateway-Source",
+      "kind": "assignment",
+      "line": 811,
+      "globalSites": [
+        {
+          "spelling": "path",
+          "kind": "script-assignment",
+          "line": 1778
+        }
+      ]
+    },
+    {
+      "name": "issuer",
+      "spelling": "Issuer",
+      "function": "Token",
+      "kind": "parameter",
+      "line": 871,
+      "globalSites": [
+        {
+          "spelling": "Issuer",
+          "kind": "explicit-script-assignment",
+          "line": 883
+        }
+      ]
+    },
+    {
+      "name": "audience",
+      "spelling": "Audience",
+      "function": "Token",
+      "kind": "parameter",
+      "line": 871,
+      "globalSites": [
+        {
+          "spelling": "Audience",
+          "kind": "explicit-script-assignment",
+          "line": 884
+        }
+      ]
+    },
+    {
+      "name": "codes",
+      "spelling": "codes",
+      "function": "Check-Refusal",
+      "kind": "assignment",
+      "line": 963,
+      "globalSites": [
+        {
+          "spelling": "Codes",
+          "kind": "script-assignment",
+          "line": 73
+        }
+      ]
+    },
+    {
+      "name": "path",
+      "spelling": "path",
+      "function": "Check-BadReference",
+      "kind": "assignment",
+      "line": 1004,
+      "globalSites": [
+        {
+          "spelling": "path",
+          "kind": "script-assignment",
+          "line": 1778
+        }
+      ]
+    },
+    {
+      "name": "path",
+      "spelling": "Path",
+      "function": "Read-Trx",
+      "kind": "parameter",
+      "line": 1182,
+      "globalSites": [
+        {
+          "spelling": "path",
+          "kind": "script-assignment",
+          "line": 1778
+        }
+      ]
+    },
+    {
+      "name": "path",
+      "spelling": "path",
+      "function": "Check-Routes",
+      "kind": "assignment",
+      "line": 1311,
+      "globalSites": [
+        {
+          "spelling": "path",
+          "kind": "script-assignment",
+          "line": 1778
+        }
+      ]
+    },
+    {
+      "name": "sentinels",
+      "spelling": "Sentinels",
+      "function": "Check-Observation",
+      "kind": "assignment",
+      "line": 1444,
+      "globalSites": [
+        {
+          "spelling": "Sentinels",
+          "kind": "script-assignment",
+          "line": 92
+        },
+        {
+          "spelling": "Sentinels",
+          "kind": "explicit-script-assignment",
+          "line": 889
+        }
+      ]
+    },
+    {
+      "name": "samples",
+      "spelling": "samples",
+      "function": "Check-Observation",
+      "kind": "assignment",
+      "line": 1445,
+      "globalSites": [
+        {
+          "spelling": "Samples",
+          "kind": "script-assignment",
+          "line": 100
+        }
+      ]
+    },
+    {
+      "name": "wanted",
+      "spelling": "wanted",
+      "function": "Check-Observation",
+      "kind": "assignment",
+      "line": 1497,
+      "globalSites": [
+        {
+          "spelling": "wanted",
+          "kind": "script-assignment",
+          "line": 1781
+        }
+      ]
+    },
+    {
+      "name": "path",
+      "spelling": "Path",
+      "function": "Inspect-Record",
+      "kind": "parameter",
+      "line": 1543,
+      "globalSites": [
+        {
+          "spelling": "path",
+          "kind": "script-assignment",
+          "line": 1778
+        }
+      ]
+    },
+    {
+      "name": "path",
+      "spelling": "Path",
+      "function": "Run-Negative",
+      "kind": "parameter",
+      "line": 1585,
+      "globalSites": [
+        {
+          "spelling": "path",
+          "kind": "script-assignment",
+          "line": 1778
+        }
+      ]
+    },
+    {
+      "name": "wanted",
+      "spelling": "wanted",
+      "function": "Confirm-PhaseZero",
+      "kind": "assignment",
+      "line": 1636,
+      "globalSites": [
+        {
+          "spelling": "wanted",
+          "kind": "script-assignment",
+          "line": 1781
+        }
+      ]
+    }
+  ],
+  "allCodesReferences": [
+    {
+      "line": 73,
+      "text": "$Codes = @('PVG_DEPENDENCY_EVIDENCE_LINK','PVG_DEPENDENCY_FIELD_SECURITY','PVG_DEPENDENCY_INTAKE_STORE','PVG_DEPENDENCY_PERMISSION_GATE','PVG_DEPENDENCY_WORKFLOW_GATE')"
+    },
+    {
+      "line": 963,
+      "text": "        $codes=$body.Substring($prefix.Length).TrimEnd('.').Split(',') | ForEach-Object {$_.Trim()}"
+    },
+    {
+      "line": 964,
+      "text": "        Need ((Same-Strings @($codes|Sort-Object) $Codes) -and $body -cnotmatch 'IPvg|Diten\\.|System\\.') 15 'DEPENDENCY_CODE_SET'"
+    },
+    {
+      "line": 1032,
+      "text": "            (Same-Strings @($j.missingDependencyCodes|Sort-Object) $Codes)) 15 'READINESS_503'"
+    }
+  ],
+  "limits": "Textual candidate list; binding/default/role/call-path reviewed manually. Does not prove arbitrary dynamic-variable behavior."
+}

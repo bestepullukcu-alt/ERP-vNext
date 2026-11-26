@@ -1,0 +1,19 @@
+{
+  "utc": "2026-11-26T11:15:35.541986+00:00",
+  "decision": "CT adopts final static/input and six actual RED meaning plus exact runtime instruction UYGUN; immediate source/native/ACL preflights PASS; execute one bounded synthetic Collect",
+  "P": "f3e5422b1e7741bc0d61329c6eed108b7ba2a737",
+  "producer_sha256": "9c4b54bace0d0f1ac18c73d53ed24ebbbe0519560bf52378ee265536ce421965",
+  "M": "22d30cc75b75215c6efc3094cebe0ef9c0c470b6",
+  "tree": "4065b3e81dc01e8db8c4be608ad0c9fd5888aeb5",
+  "instruction_sha256": "ddf83c9006d9a697b0d96c57a343631e7a7c965ef11a759e1e5d4204e72ce8ed",
+  "inputs_sha256": "db63cb19d858b55950e861bba8bee7441b9e6690bcb4ade663dcf3d66cd4eb11",
+  "source_preflight_sha256": "502878cf0dbb91c94f635529b3e09835db7200a451f22808be90e8b2eafccc8b",
+  "native_preflight_sha256": "d0647f3222321b4e06ab6d5e11f6c28ce4412416125a1b0fd2d8f6b422e0baef",
+  "native_preflight_ACL_protected_flags": [
+    false,
+    false
+  ],
+  "operational_runtime_authorized": false,
+  "publication_authorized": false,
+  "actual_GREEN_claimed": false
+}
