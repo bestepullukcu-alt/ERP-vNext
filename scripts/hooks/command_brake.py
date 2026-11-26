@@ -499,6 +499,14 @@ class Brake:
                 paths = True
                 break
             opt, _, val = a.partition("=")
+            cluster = None if a.startswith("--") else re.fullmatch(
+                r"-([A-Za-z]*?)([%s])(.*)" % ("bB" if sub == "checkout" else "cC"), a)
+            if cluster:   # `-b x`, `-bx`, `-qb x`: the new branch's name is the rest of the word, or the next word
+                value = cluster.group(3) or (rest[i + 1] if i + 1 < len(rest) else "")
+                if value:
+                    name, made = value, cluster.group(2) in "bc"
+                i += 1 if cluster.group(3) else 2
+                continue
             if a in create and i + 1 < len(rest):
                 name, made, i = rest[i + 1], a not in ("-B", "-C", "--force-create"), i + 2
                 continue

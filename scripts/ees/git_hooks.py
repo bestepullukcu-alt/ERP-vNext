@@ -12,8 +12,10 @@ One copy serves every worktree of the clone (git's hooks folder is shared). `ins
   - never overwrites a hook this tool did not write (exit 2: a person decides),
   - never changes git configuration,
   - writes only into the hooks folder git uses, and only when that folder lies inside the clone's own git folder
-    (the default `hooks`, or a `core.hooksPath` inside it); a hooks folder somewhere else (`core.hooksPath` pointing
-    into the working tree or at a folder shared between repositories) is refused (exit 2),
+    (the default `hooks`, or an absolute `core.hooksPath` inside it) and every working tree of the clone uses that
+    same folder; a hooks folder somewhere else (`core.hooksPath` pointing into the working tree or at a folder
+    shared between repositories) and a relative `core.hooksPath` (git looks in a different place from each working
+    tree, so one copy would not serve them all) are refused (exit 2); `check` asks every working tree the same way,
   - replaces only a file it knows: this version, or an earlier version listed in OLDER; a copy that carries the
     marker line but was changed by hand is left alone like any other person's hook,
   - writes the hook with LF line ends (a CRLF checkout of the source must not break `#!/bin/sh`).
@@ -24,7 +26,9 @@ Known limits: `git commit --no-verify` skips every hook (the brake refuses that 
 runs pre-commit, so a merge, a fast-forward, a reset or `git update-ref` can still move main (the same scope as the
 brake's rule); a person can delete the file or switch hooks off through git configuration, an alias or an
 environment variable (intent, not habit; the brake refuses the usual spellings); `check` reads the file, it cannot
-see a hook switched off that way.
+see a hook switched off that way. `check` asks the path it is given and every working tree git lists at a folder
+that exists; a working tree moved without `git worktree repair` is seen only when `check` is run inside it, and a
+conditional include (`includeIf "onbranch:..."`) that sets another hooks path is seen only while it applies.
 """
 from __future__ import annotations
 
@@ -44,7 +48,8 @@ STATES = {
     "stale": "ESKİ ana dal kancası kurulu ama kaynağıyla aynı değil; kişi yeniden koşar: python3 scripts/ees/git_hooks.py install",
     "foreign": "YABANCI kanca klasöründe bu aracın yazmadığı bir pre-commit var; üzerine yazılmaz, kişi karar verir",
     "edited": "DEĞİŞMİŞ ana dal kancası elle değiştirilmiş; üzerine yazılmaz, kişi karar verir (dosyayı silip yeniden kurabilir)",
-    "elsewhere": "BAŞKA YER kanca klasörü deponun kendi git klasöründe değil (core.hooksPath); oraya yazılmaz, kişi karar verir",
+    "elsewhere": "BAŞKA YER kanca klasörü deponun kendi git klasöründe değil ya da çalışma ağaçları aynı klasöre bakmıyor (core.hooksPath); oraya yazılmaz, kişi karar verir",
+    "relative": "GÖRELİ core.hooksPath göreli bir yol: git onu her çalışma ağacının kendi klasöründen arar, kanca hepsini kapsamaz; kurulmaz, kişi ayarı kaldırır (git config --unset core.hooksPath) ya da tam yol yazar",
     "norepo": "DEPO DEĞİL burada bir git deposu yok",
 }
 
@@ -62,22 +67,59 @@ def wanted() -> str:
     return SOURCE.read_text(encoding="utf-8").replace("\r\n", "\n")
 
 
+def worktrees(repo: str) -> list:
+    """The working trees of the clone that exist on disk (the first checkout and every `git worktree add`)."""
+    listed = [line[len("worktree "):] for line in git(repo, "worktree", "list", "--porcelain").splitlines()
+              if line.startswith("worktree ")]
+    return [p for p in listed if os.path.isdir(p)] or [repo]
+
+
+def same(a: str, b: str) -> bool:
+    """Whether two paths are one folder, however they are spelled (letter case on macOS and Windows, links)."""
+    try:
+        return os.path.samefile(a, b)
+    except OSError:
+        return os.path.normcase(os.path.realpath(a)) == os.path.normcase(os.path.realpath(b))
+
+
 def target(repo: str):
-    """(path of the pre-commit file, True when its folder lies inside the clone's own git folder) or (None, False)."""
-    hooks, common = git(repo, "rev-parse", "--git-path", "hooks"), git(repo, "rev-parse", "--git-common-dir")
-    if not hooks or not common:
-        return None, False
-    absolute = lambda p: os.path.realpath(p if os.path.isabs(p) else os.path.join(repo, p))
-    hooks, common = absolute(hooks), absolute(common)
-    return pathlib.Path(hooks, "pre-commit"), os.path.commonpath([hooks, common]) == common
+    """(path of the pre-commit file, placement), or (None, "") outside a repository. Every working tree of the clone
+    is asked where git looks for hooks from there:
+      "inside"     all of them use one folder, and it lies inside the clone's own git folder;
+      "relative"   `core.hooksPath` is a relative path somewhere: git resolves it from each working tree's own top
+                   folder, so a hook that works in the first checkout is not found from a linked working tree;
+      "elsewhere"  the folder is outside the git folder, or the working trees do not agree on it."""
+    common = git(repo, "rev-parse", "--git-common-dir")
+    if not common:
+        return None, ""
+    absolute = lambda base, p: os.path.realpath(p if os.path.isabs(p) else os.path.join(base, p))
+    common, folders = absolute(repo, common), []
+    for tree in dict.fromkeys([repo] + worktrees(repo)):   # the path given is always asked itself
+        theirs = git(tree, "rev-parse", "--git-common-dir")
+        if not theirs or not same(absolute(tree, theirs), common):
+            continue   # a listed folder that is no working tree of this clone any more (its `.git` link is gone)
+        configured = git(tree, "config", "--get", "core.hooksPath")   # the value in force there, whichever file set it
+        hooks = git(tree, "rev-parse", "--git-path", "hooks")
+        if not hooks:
+            continue
+        hooks = absolute(tree, hooks)
+        if configured and not os.path.isabs(os.path.expanduser(configured)):
+            return pathlib.Path(hooks, "pre-commit"), "relative"
+        if not any(same(hooks, seen) for seen in folders):
+            folders.append(hooks)
+    if not folders:
+        return None, ""
+    hooks = folders[0]   # the path given was asked first
+    within = any(same(str(up), common) for up in [pathlib.Path(hooks), *pathlib.Path(hooks).parents])
+    return pathlib.Path(hooks, "pre-commit"), "inside" if len(folders) == 1 and within else "elsewhere"
 
 
 def state(repo: str) -> str:
-    path, inside = target(repo)
+    path, placement = target(repo)
     if path is None:
         return "norepo"
-    if not inside:
-        return "elsewhere"
+    if placement != "inside":
+        return placement
     if not os.path.lexists(str(path)):
         return "missing"
     if path.is_symlink() or not path.is_file():
@@ -127,7 +169,7 @@ def main(argv: list[str]) -> int:
         print(out.encode("ascii", "replace").decode("ascii"))
     if result == "ok":
         return 0
-    return 2 if argv[1] == "install" and result in ("foreign", "edited", "elsewhere", "norepo") else 1
+    return 2 if argv[1] == "install" and result in ("foreign", "edited", "elsewhere", "relative", "norepo") else 1
 
 
 if __name__ == "__main__":

@@ -269,6 +269,110 @@ class GitHooks(unittest.TestCase):
         self.git(self.repo, "config", "core.hooksPath", str(self.repo / ".git" / "hooks"))   # the default, written out
         self.assertEqual(self.tool("install"), (0, git_hooks.STATES["ok"]))
 
+    def test_a_relative_hooks_path_is_refused(self):
+        # the reviewer's fourth look: with `core.hooksPath=.git/hooks` git looks for hooks from each working tree's
+        # own top folder; the first checkout finds the hook, a linked working tree does not, and a commit on main
+        # made there went through while `check` said TAMAM
+        other = self.tmp / "wt"
+        self.git(self.repo, "checkout", "-q", "-b", "feature/x")
+        self.git(self.repo, "worktree", "add", "-q", str(other), "main")
+        for value in (".git/hooks", "hooks", "./.git/hooks"):
+            self.git(self.repo, "config", "core.hooksPath", value)
+            self.assertEqual(self.tool("check"), (1, git_hooks.STATES["relative"]), value)
+            self.assertEqual(self.tool("install"), (2, git_hooks.STATES["relative"]), value)
+            self.assertEqual(self.tool("check", other), (1, git_hooks.STATES["relative"]), value)
+            self.assertFalse(self.hook().exists(), value)
+        self.git(self.repo, "config", "--unset", "core.hooksPath")
+        self.assertEqual(self.tool("install"), (0, git_hooks.STATES["ok"]))
+        before = self.count(self.repo, "main")
+        p = subprocess.run('D=../wt; cd "$D"; git commit -q --allow-empty -m x', shell=True, capture_output=True, text=True,
+                           env=self.env, cwd=str(self.repo), timeout=30)   # the reviewer's text
+        self.assertIn("EES: ana dalda", p.stderr)
+        self.assertEqual(self.count(self.repo, "main"), before)
+        self.assertEqual(self.commit(self.repo).returncode, 0)   # the first checkout is on feature/x
+
+    def test_working_trees_that_do_not_share_one_hooks_folder(self):
+        # a per-worktree setting: the hook of the first checkout would not run in the other working tree
+        self.tool("install")
+        other = self.tmp / "wt"
+        self.git(self.repo, "worktree", "add", "-q", "-b", "feature/wt", str(other))
+        self.assertEqual(self.tool("check"), (0, git_hooks.STATES["ok"]))
+        own = self.tmp / "own-hooks"
+        own.mkdir()
+        self.git(self.repo, "config", "extensions.worktreeConfig", "true")
+        self.git(other, "config", "--worktree", "core.hooksPath", str(own))
+        self.assertEqual(self.tool("check"), (1, git_hooks.STATES["elsewhere"]))
+        self.assertEqual(self.tool("check", other), (1, git_hooks.STATES["elsewhere"]))
+        self.assertEqual(self.tool("install"), (2, git_hooks.STATES["elsewhere"]))
+        self.assertEqual(list(own.iterdir()), [])
+        # also when the other folder lies inside the git folder: two folders are still not one
+        inner = self.repo / ".git" / "zz-hooks"
+        inner.mkdir()
+        self.git(other, "config", "--worktree", "core.hooksPath", str(inner))
+        self.assertEqual(self.tool("check"), (1, git_hooks.STATES["elsewhere"]))
+        self.assertEqual(self.tool("install"), (2, git_hooks.STATES["elsewhere"]))
+        self.assertEqual(list(inner.iterdir()), [])
+
+    def test_a_leftover_folder_that_is_no_working_tree_any_more_is_skipped(self):
+        # seventh audit look: git still lists the folder, but its `.git` link is gone (a cleaned-up scratch tree);
+        # one such leftover made check answer "DEPO DEĞİL" for the whole clone
+        other = self.tmp / "wt"
+        self.git(self.repo, "worktree", "add", "-q", "-b", "feature/wt", str(other))
+        (other / ".git").unlink()
+        self.assertEqual(self.tool("check"), (1, git_hooks.STATES["missing"]))
+        self.assertEqual(self.tool("install"), (0, git_hooks.STATES["ok"]))
+        self.assertNotEqual(self.commit(self.repo).returncode, 0)
+        # and a listed folder that now holds another repository is not this clone's working tree either
+        another = self.tmp / "wt2"
+        self.git(self.repo, "worktree", "add", "-q", "-b", "feature/wt2", str(another))
+        (another / ".git").unlink()
+        self.git(another, "init", "-q")
+        self.assertEqual(self.tool("check"), (0, git_hooks.STATES["ok"]))
+
+    def test_the_path_given_is_asked_itself(self):
+        # a working tree moved without `git worktree repair`, with its own hooks setting: git lists the old path only
+        if os.name == "nt":
+            self.skipTest("moves an open folder")
+        self.tool("install")
+        other, moved, own = self.tmp / "wt", self.tmp / "wt-moved", self.tmp / "own-hooks"
+        own.mkdir()
+        self.git(self.repo, "worktree", "add", "-q", "-b", "feature/wt", str(other))
+        self.git(self.repo, "config", "extensions.worktreeConfig", "true")
+        self.git(other, "config", "--worktree", "core.hooksPath", str(own))
+        other.rename(moved)
+        self.assertEqual(self.tool("check", moved), (1, git_hooks.STATES["elsewhere"]))
+        self.assertEqual(self.tool("install", moved), (2, git_hooks.STATES["elsewhere"]))
+
+    def test_the_spelling_of_the_path_does_not_hide_a_working_tree(self):
+        # eighth audit look: on a file system that ignores letter case the clone was given as `.../REPO`; its linked
+        # trees came back from git in their real spelling, were taken for another clone's and skipped, and with them
+        # a linked tree's own hooks setting: install answered TAMAM while that tree could commit on main
+        wrong = self.repo.parent / self.repo.name.upper()
+        if not wrong.exists():
+            self.skipTest("this file system tells letter case apart")
+        other, own = self.tmp / "wt", self.tmp / "own-hooks"
+        own.mkdir()
+        self.git(self.repo, "checkout", "-q", "-b", "feature/x")
+        self.git(self.repo, "worktree", "add", "-q", str(other), "main")
+        self.git(self.repo, "config", "extensions.worktreeConfig", "true")
+        self.git(other, "config", "--worktree", "core.hooksPath", str(own))
+        for path in (self.repo, wrong, pathlib.Path(str(self.repo).upper()), pathlib.Path(str(self.repo).lower())):
+            if path.exists():
+                self.assertEqual(self.tool("check", path), (1, git_hooks.STATES["elsewhere"]), path)
+                self.assertEqual(self.tool("install", path), (2, git_hooks.STATES["elsewhere"]), path)
+        self.assertFalse(self.hook().exists())
+        self.git(other, "config", "--worktree", "--unset", "core.hooksPath")
+        self.assertEqual(self.tool("install", wrong), (0, git_hooks.STATES["ok"]))   # an ordinary clone, oddly spelled
+        self.assertEqual(self.tool("check", self.repo), (0, git_hooks.STATES["ok"]))
+        self.assertNotEqual(self.commit(other).returncode, 0)
+
+    def test_a_working_tree_whose_folder_is_gone_is_skipped(self):
+        import shutil as _shutil
+        other = self.tmp / "wt"
+        self.git(self.repo, "worktree", "add", "-q", "-b", "feature/wt", str(other))
+        _shutil.rmtree(str(other))
+        self.assertEqual(self.tool("install"), (0, git_hooks.STATES["ok"]))
+
     def test_install_does_not_change_git_configuration(self):
         before = self.git(self.repo, "config", "--list", "--local").stdout
         self.tool("install")

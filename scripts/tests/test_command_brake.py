@@ -489,6 +489,11 @@ class DirectoryScope(unittest.TestCase):
             ("M", "git checkout -q -b feature/x && git commit -m x", None),
             ("M", "git switch -c feature/x && git add a.txt && git commit -m x", None),
             ("M", "git checkout -b feature/x; git push", None), ("M", "git switch --create=feature/x && git commit -m x", None),
+            # the reviewer's fourth look: the name written onto the option, or the option inside a cluster
+            ("M", "git checkout -bfeature/new && git commit -m x", None), ("M", "git switch -cfeature/new && git commit -m x", None),
+            ("M", "git checkout -qb feature/new && git commit -m x", None), ("M", "git switch -qc feature/new; git push", None),
+            ("M", "git checkout -qbfeature/new; git commit -m x", None), ("R", "git checkout -Bmain && git commit -m x", "deny"),
+            ("R", "git switch -qC main; git push", "deny"), ("M", "git checkout -bspare; git commit -m x", "deny"),
             ("R", "git checkout -q main && git commit -m x", "deny"), ("R", "git switch -q main; git push", "deny"),
             ("R", "git checkout -B main && git commit -m x", "deny"), ("F", "git switch master && git commit -m x", "deny"),
             ("R", "git checkout -q @{{-1}} && git commit -m x", "deny"), ("R", "git checkout - && git commit -m x", "deny"),
