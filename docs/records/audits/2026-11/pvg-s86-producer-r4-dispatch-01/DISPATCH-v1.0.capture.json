@@ -1,0 +1,53 @@
+{
+  "started_utc": "2026-11-26T11:55:58.195328+00:00",
+  "finished_utc": "2026-11-26T12:11:05.457542+00:00",
+  "argv": [
+    "C:/Users/epenc/AppData/Local/Programs/Python/Python313/python.exe",
+    "-B",
+    "scripts/prompt_gate.py",
+    "check",
+    "execution/domains/pharmacovigilance/work-packs/prompts/WP-0230-S86-PRODUCER-01-R4-v1.0.md",
+    "--queue",
+    "pvg",
+    "--review",
+    "docs/records/audits/2026-11/pvg-s86-producer-r4-dispatch-01/PROMPT-REVIEW-v1.0.md@4d6d69e5a38611406968bbb774556d2509baddd6"
+  ],
+  "exit_code": 0,
+  "before": {
+    "refs": {
+      "CT_HEAD": "4d6d69e5a38611406968bbb774556d2509baddd6",
+      "origin_main": "85e3b1eeca0e04c8089604cb04f85c1227b2c7a8",
+      "worker_HEAD": "3e6926ce869d45e6ab35422f9ff62d114becb963"
+    },
+    "files": {
+      "execution/domains/pharmacovigilance/work-packs/prompts/WP-0230-S86-PRODUCER-01-R4-v1.0.md": "0546289312fc94e09682226d20ebe8e0c6241cd780c561a9984ee157024997d5",
+      "docs/records/audits/2026-11/pvg-s86-producer-r4-dispatch-01/PROMPT-REVIEW-v1.0.md": "83179c7345059e1441bf91a7e805fecd2621cbe0c913f8b6ce4b2601cbb088af",
+      "execution/domains/pharmacovigilance/work-packs/CT-QUEUE.tsv": "51f00117073a1624207c9f51feff683d3a3016c7efa17a1de1fbbf132c604c33",
+      "execution/delivery/ct-queue-registry.tsv": "2c640d1c173eb8062eb4740e07c478d5443d39688e4bad908ffd5fbdfa6df7ff",
+      "execution/approvals/approvals.tsv": "9c41ae4f9d773e3139d5cd17e8197be014ee63072309c946702633b0c229916c",
+      "execution/approvals/reviews.tsv": "f652405ae291f7b9a74a8d1204baa374ede507fa654a7ef0e647cc428626288c",
+      "scripts/prompt_gate.py": "dc922ba519cdc432e45ea27fc13658d06a3fce5ba33656057c59e80a22a599d7",
+      "scripts/ct_queue.py": "c8b4c1172566a87591abea1084cf81f6974ce6ab8b7bea88c836b6ef6ae1a551"
+    }
+  },
+  "after": {
+    "refs": {
+      "CT_HEAD": "4d6d69e5a38611406968bbb774556d2509baddd6",
+      "origin_main": "85e3b1eeca0e04c8089604cb04f85c1227b2c7a8",
+      "worker_HEAD": "3e6926ce869d45e6ab35422f9ff62d114becb963"
+    },
+    "files": {
+      "execution/domains/pharmacovigilance/work-packs/prompts/WP-0230-S86-PRODUCER-01-R4-v1.0.md": "0546289312fc94e09682226d20ebe8e0c6241cd780c561a9984ee157024997d5",
+      "docs/records/audits/2026-11/pvg-s86-producer-r4-dispatch-01/PROMPT-REVIEW-v1.0.md": "83179c7345059e1441bf91a7e805fecd2621cbe0c913f8b6ce4b2601cbb088af",
+      "execution/domains/pharmacovigilance/work-packs/CT-QUEUE.tsv": "51f00117073a1624207c9f51feff683d3a3016c7efa17a1de1fbbf132c604c33",
+      "execution/delivery/ct-queue-registry.tsv": "2c640d1c173eb8062eb4740e07c478d5443d39688e4bad908ffd5fbdfa6df7ff",
+      "execution/approvals/approvals.tsv": "9c41ae4f9d773e3139d5cd17e8197be014ee63072309c946702633b0c229916c",
+      "execution/approvals/reviews.tsv": "f652405ae291f7b9a74a8d1204baa374ede507fa654a7ef0e647cc428626288c",
+      "scripts/prompt_gate.py": "dc922ba519cdc432e45ea27fc13658d06a3fce5ba33656057c59e80a22a599d7",
+      "scripts/ct_queue.py": "c8b4c1172566a87591abea1084cf81f6974ce6ab8b7bea88c836b6ef6ae1a551"
+    }
+  },
+  "frozen_inputs_equal": true,
+  "stdout_sha256": "d43073760130a6ca33ba5ab42eb76fbf5dafaa6bbeb3d38544f0ff5cc9e048e4",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}

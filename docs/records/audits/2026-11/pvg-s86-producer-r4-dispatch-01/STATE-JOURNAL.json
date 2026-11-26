@@ -1,0 +1,41 @@
+{
+  "wp": "WP-0230-S86-PRODUCER-01-R4",
+  "events": [
+    {
+      "utc": "2026-11-26T12:11:33.822338+00:00",
+      "from": "READY",
+      "to": "DISPATCHED",
+      "reason": "actual registered normal HIGH R4 gate0; exact independent formal review0 and author PREFLIGHT_OK; same frozen8files/3refs; CT GO follows",
+      "gate_report_sha256": "8be6eeb78666f07fb04b20e78cc6e6ac1bb227e157e1294701e3ffb8f405e47c",
+      "gate_source_main": "85e3b1eeca0e04c8089604cb04f85c1227b2c7a8",
+      "prompt_sha256": "0546289312fc94e09682226d20ebe8e0c6241cd780c561a9984ee157024997d5",
+      "source_pack_digest": "694268bc1c1f4091fdd675759d77ae7154d26e42965e7c6adc9ad6ec32f3bd7f",
+      "formal_review_sha256": "83179c7345059e1441bf91a7e805fecd2621cbe0c913f8b6ce4b2601cbb088af",
+      "author_preflight_sha256": "7c351fe37411dd73196cb21f966f6e407ed43d7182aee373e7f40dd18f3ea86c",
+      "frozen_READY_sha256": "51f00117073a1624207c9f51feff683d3a3016c7efa17a1de1fbbf132c604c33",
+      "current_queue_sha256": "b5137478a26fa971b9925e1791fc28e55801aaad9da1347ee4772665104282d9",
+      "worker_expected_HEAD": "3e6926ce869d45e6ab35422f9ff62d114becb963",
+      "author": "/root/pvg_s86_r2_writer",
+      "requested_model_effort": "inherited/high",
+      "actual_model_effort": "unknown",
+      "report_transport": "rawCRLF preserved external; canonicalLF actual check-report0",
+      "runtime_or_RED_started": false
+    },
+    {
+      "utc": "2026-11-26T12:12:01.9035230Z",
+      "recorded_utc": "2026-11-26T12:12:55.924457+00:00",
+      "from": "DISPATCHED",
+      "to": "IN_PROGRESS",
+      "reason": "actual separate author BAŞLADI after CT GO; exact ExpectedHEAD/branch/clean/P3 PS1 pins rechecked",
+      "worker_HEAD": "3e6926ce869d45e6ab35422f9ff62d114becb963",
+      "prompt_sha256": "0546289312fc94e09682226d20ebe8e0c6241cd780c561a9984ee157024997d5",
+      "previous_queue_sha256": "b5137478a26fa971b9925e1791fc28e55801aaad9da1347ee4772665104282d9",
+      "queue_sha256": "697412606c4f0d69e61ab883257dd90a276c390e585a5a9ed04a1f3863bd793e",
+      "author": "/root/pvg_s86_r2_writer",
+      "requested_model_effort": "inherited/high",
+      "actual_model_effort": "unknown",
+      "runtime_or_RED_started": false,
+      "governance_ACCEPTED_representation": "OPEN; do not label WP Done without normal acceptance0"
+    }
+  ]
+}

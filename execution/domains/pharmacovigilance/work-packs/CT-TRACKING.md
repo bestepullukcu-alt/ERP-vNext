@@ -41,11 +41,11 @@ Bu özet alt işlerin durumunu sayar; tüm dilimlerin kabul edildiği veya opera
 
 **Güncel doğrulama engeli:** Altı eski ACCEPTED satırı silinmedi; güncel paket-onay zinciriyle denetimleri altı hata veriyor. Yeni kabul veya kuyruk PASS iddiası yok.
 
-`ACCEPTED`:6, `DISCOVERED`:10, `INSPECTED`:1, `INSPECTION_REQUIRED`:4, `INTEGRATED`:19, `IN_PROGRESS`:1, `READY`:1, `REWORK`:6, `SUPERSEDED`:1. Toplam **49** kaynak satırı (44 eski + ilk/R1/R2/R3 REWORK + R4 READY). WP onay kutuları yalnız `ACCEPTED` için işaretlidir; Karar/Belge kapanış satırları kendi idari adımını gösterir. Bunlar bütün modülün bittiği anlamına gelmez.
+`ACCEPTED`:6, `DISCOVERED`:10, `INSPECTED`:1, `INSPECTION_REQUIRED`:4, `INTEGRATED`:19, `IN_PROGRESS`:2, `REWORK`:6, `SUPERSEDED`:1. Toplam **49** kaynak satırı (44 eski + ilk/R1/R2/R3 REWORK + R4 IN_PROGRESS). WP onay kutuları yalnız `ACCEPTED` için işaretlidir; Karar/Belge kapanış satırları kendi idari adımını gösterir. Bunlar bütün modülün bittiği anlamına gelmez.
 
 ## Şimdi ve sırada
 
-- [ ] **Test: S-86 dependency-code R4** — `WP-0230-S86-PRODUCER-01-R4` · `READY`; exact yöntem bağımsız UYGUN ve CT decided. Yalnız Check-Refusal iki satırın observed/expected bağını düzeltme; yeni keşif/HIGH normal kapı0/CTGO öncesi kod yok. M3 temiz hazırlık; eski failedM2 korunur.
+- [ ] **Test: S-86 dependency-code R4** — `WP-0230-S86-PRODUCER-01-R4` · `IN_PROGRESS`; exact yöntem/40keşif kararı/85kaynaklı prompt bağımsız HIGH UYGUN ve gerçek registered normal kapı0; sekiz dosya/üç ref sabit, rapor bütünlüğü0, yazar PREFLIGHT_OK. CT GO ve gerçek12:12UTC BAŞLADI sonrası yazar yalnız Check-Refusal iki satırı uyguluyor; immutableWIP tam bağımsız incelemeden soncommit yok. YeniP/altıRED/runtime henüz yok; normal governance ACCEPTED temsili ayrı açık, WPDone yok.
 
 - [ ] **Test: S-86 Windows araç ortamı R3** — `WP-0230-S86-PRODUCER-01-R3` · `REWORK`; yöntem CT decided, kesin67dosya kaynaklı v1.1 prompt bağımsız HIGH UYGUN/review-check0 ve gerçek normal HIGH kapısı0; kaynak/ref tanıkları sabit, rapor bütünlüğü0, yazar PREFLIGHT_OK; yazar kesin P=f3e5422b tek dosya/temiz ve Git/raw/FINAL/WIP02 byte-eşliğinde teslim etti. Kesin P’nin bağımsız tam kaynak ve input/operator incelemesi UYGUN, CT benimsedi; aynı SHA’da11:05UTC altı gerçek hedef RED ve bağımsız anlam incelemesi UYGUN; actualnative+7SDK0 sonrası2b bağımlılık-code karşılaştırması HIGH isim gölgelemesiyle15 durdu. R3failedM2/raw korunuyor; R4 dar yöntem hazırlığı, henüz yeni kod GO yok.
 
