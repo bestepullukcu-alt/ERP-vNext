@@ -1,0 +1,130 @@
+{
+  "utc": "2026-11-26T09:43:05.110696+00:00",
+  "reviewer": "/root/pvg_s86_r2_review",
+  "requested_model_effort": "inherited/high",
+  "actual_model_effort": "unknown",
+  "purpose": "independent bounded R3 method proposal, no decision or GO",
+  "frozen_P": "c77ddc0b14eacbdc6e97379d0bcea039aa7743a0",
+  "producer_sha256": "83ad4614ee4f99fb9d825aa833441fae4a33a9310f83622e862a0a936b226345",
+  "failed_run_index_sha256": "d04e6ef11f4705fbdfa11b71771b7fc2e50f9b1368e5a487cb065f19dce71974",
+  "failed_run_first_error": {
+    "code": 16,
+    "assertion": "TOOL_EXIT_restore_api",
+    "stage": "tool-exit:restore_api"
+  },
+  "failed_run_cleanup_error": null,
+  "failed_run_processes": {
+    "sdk": {
+      "exit": 0,
+      "started": "2026-11-26T09:30:49.2570071Z",
+      "finished": "2026-11-26T09:30:49.5724098Z"
+    },
+    "restore_api": {
+      "exit": 1,
+      "started": "2026-11-26T09:30:50.1615614Z",
+      "finished": "2026-11-26T09:30:53.0015384Z"
+    }
+  },
+  "auth_sentinel_count": 0,
+  "sample_count": 0,
+  "final_listeners": [],
+  "raw_checks": [
+    {
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\GOVERNANCE-REVALIDATION-EXECUTION-01\\NATIVE-PRIVATE-R2-20261126-01\\s86-run-r2-20261126-01\\sdk.out",
+      "bytes": 9,
+      "sha256": "f2b6fa0c5e7ae5edd939389eef1878aad8f9f436f76375b72f3fc2f2cd5e1d84",
+      "matches_index": true
+    },
+    {
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\GOVERNANCE-REVALIDATION-EXECUTION-01\\NATIVE-PRIVATE-R2-20261126-01\\s86-run-r2-20261126-01\\sdk.err",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "matches_index": true
+    },
+    {
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\GOVERNANCE-REVALIDATION-EXECUTION-01\\NATIVE-PRIVATE-R2-20261126-01\\s86-run-r2-20261126-01\\restore_api.out",
+      "bytes": 331,
+      "sha256": "53b998f04048dea31875ff3a557697f6401b5646b3569814d81976c4d9d9ae8f",
+      "matches_index": true
+    },
+    {
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\GOVERNANCE-REVALIDATION-EXECUTION-01\\NATIVE-PRIVATE-R2-20261126-01\\s86-run-r2-20261126-01\\restore_api.err",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "matches_index": true
+    }
+  ],
+  "preserved_migration_markers": [
+    {
+      "path": "C:\\Users\\epenc\\.codex\\worktrees\\pvg-s86-verify-m\\ERP-vNext-git\\NuGet\\Migrations\\1",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "modified_utc": "2026-11-26T09:30:50.309402+00:00"
+    },
+    {
+      "path": "C:\\Users\\epenc\\.codex\\worktrees\\pvg-s86-verify-m\\ERP-vNext-git\\services\\Diten.PvgService\\src\\Diten.PvgService.Api\\NuGet\\Migrations\\1",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "modified_utc": "2026-11-26T09:30:52.892520+00:00"
+    }
+  ],
+  "private_path_characters": 215,
+  "private_config_path_characters": 228,
+  "source_nonsecret_OS_variables_missing_from_StartChild": true,
+  "StartChild_body_sha256": "ed163cced04985fc8b8f0d82cbd5a81b8c909fe19eec308133d0266f03c158ad",
+  "local_NuGet_files": {
+    "NuGet.Common.dll": {
+      "path": "C:\\Users\\epenc\\AppData\\Local\\Temp\\pvg-ct-tools-20261120\\dotnet8\\sdk\\8.0.428\\NuGet.Common.dll",
+      "sha256": "280c339143bf998e8222e413c1f62dfab7475f33a5c480bad36122cc65faa99c",
+      "bytes": 304976,
+      "NuGet_source_commit": "c754078ce0c9bba2fc03aa6fd45c1fd760c25a62",
+      "PROGRAMFILES_X86_UTF16_literal_offset": 214688
+    },
+    "NuGet.Configuration.dll": {
+      "path": "C:\\Users\\epenc\\AppData\\Local\\Temp\\pvg-ct-tools-20261120\\dotnet8\\sdk\\8.0.428\\NuGet.Configuration.dll",
+      "sha256": "c1d9997f6ec6913139ac66c3bf0bd01fb4329ccf6b7d4f9d95e3b881b881890b",
+      "bytes": 468816,
+      "NuGet_source_commit": "c754078ce0c9bba2fc03aa6fd45c1fd760c25a62",
+      "PROGRAMFILES_X86_UTF16_literal_offset": -1
+    },
+    "NuGet.Build.Tasks.dll": {
+      "path": "C:\\Users\\epenc\\AppData\\Local\\Temp\\pvg-ct-tools-20261120\\dotnet8\\sdk\\8.0.428\\NuGet.Build.Tasks.dll",
+      "sha256": "d4e121caaff6fe580137cf4219e588c64b91bed2d327434ed6e4144f75f5bc70",
+      "bytes": 259880,
+      "NuGet_source_commit": "c754078ce0c9bba2fc03aa6fd45c1fd760c25a62",
+      "PROGRAMFILES_X86_UTF16_literal_offset": -1
+    }
+  },
+  "actual_local_CoreLib": {
+    "path": "C:\\Users\\epenc\\AppData\\Local\\Temp\\pvg-ct-tools-20261120\\dotnet8\\shared\\Microsoft.NETCore.App\\8.0.34\\System.Private.CoreLib.dll",
+    "version": "8.0.34+b455eab3a099cbec2bbd8e5b1b4703177c325284",
+    "sha256": "fcadcc41a95cd1dfc9116b336ef83ca4e9545850a42860b32e010f360ee490ce"
+  },
+  "source_links": {
+    "NuGetEnvironment": "https://raw.githubusercontent.com/NuGet/NuGet.Client/c754078ce0c9bba2fc03aa6fd45c1fd760c25a62/src/NuGet.Core/NuGet.Common/PathUtil/NuGetEnvironment.cs",
+    "BuildTasksUtility": "https://raw.githubusercontent.com/NuGet/NuGet.Client/c754078ce0c9bba2fc03aa6fd45c1fd760c25a62/src/NuGet.Core/NuGet.Build.Tasks/BuildTasksUtility.cs",
+    "XPlatMachineWideSetting": "https://raw.githubusercontent.com/NuGet/NuGet.Client/c754078ce0c9bba2fc03aa6fd45c1fd760c25a62/src/NuGet.Core/NuGet.Configuration/Settings/XPlatMachineWideSetting.cs",
+    "MigrationRunner": "https://raw.githubusercontent.com/NuGet/NuGet.Client/c754078ce0c9bba2fc03aa6fd45c1fd760c25a62/src/NuGet.Core/NuGet.Common/Migrations/MigrationRunner.cs",
+    "Environment8": "https://raw.githubusercontent.com/dotnet/runtime/b455eab3a099cbec2bbd8e5b1b4703177c325284/src/libraries/System.Private.CoreLib/src/System/Environment.Win32.cs"
+  },
+  "diagnostic_artifact_hashes": {
+    "RUNTIME-01.capture.json": "7bddb4f10043985a6a76bee1e64d6bd39d7b2c11f4d6a0310f1aad00e05b0dc5",
+    "RUNTIME-01-POST-FAILURE-PROCESSES.json": "e0b70bda8a68c6cc732e5968054f6f9b57a8f1c20902a9d6f48be25b367d5b59",
+    "RUNTIME-01-ENV-PROBE.json": "892cecb374770a08432fab725c518523e9776978fca3843dd5578960b8816ad1",
+    "RUNTIME-01-KNOWNFOLDER-PROBE.json": "84b2480a30d4bee1c09ce40c9a88a56b325f28a2b512a22f731cc4f648d07260",
+    "R3-WINDOWS-FOLDER-PROBE.json": "8fab363a2853d20dd5bab76195385addb083941cc8a8ff28e0147d72f6e9f698",
+    "R3-SDK-LOCALS-PROBE.json": "bc3a3a7c340eafac4ad4fbda3e04726554ebb6c7b1ec3abe22f08326721a5f3b",
+    "R3-PYTHON-KNOWNFOLDER-PROBE.json": "ad627020174ee9a87f14729be18c6ec9b9e58b6ea569fc3bafb4b9b389c84c3d",
+    "R3-PYTHON-KNOWNFOLDER-PROBE-02.json": "eb04f6aa584b6fb5564e4467de294573bc68ac6b535d1cf9ef74f5bbfdc9c280"
+  },
+  "M1_tracked_diff_paths": [],
+  "M1_status": "?? NuGet/Migrations/1\n?? docs/records/audits/2026-11/pvg-s86-rev22-verification-01/run-r2-20261126-01/attempt-index.json\n?? docs/records/audits/2026-11/pvg-s86-rev22-verification-01/run-r2-20261126-01/stderr.txt\n?? docs/records/audits/2026-11/pvg-s86-rev22-verification-01/run-r2-20261126-01/stdout.txt\n?? services/Diten.PvgService/src/Diten.PvgService.Api/NuGet/Migrations/1\n",
+  "M1_ignored_bin_obj": [],
+  "P_HEAD": "c77ddc0b14eacbdc6e97379d0bcea039aa7743a0",
+  "P_status": "",
+  "native_prototype_02_combined_context_and_canonical_profile_pass": true,
+  "context_vs_separator_single_factor_causality_proven": false,
+  "reviewer_executed_SDK_restore_build_or_producer_or_host": false,
+  "reviewer_platform_queries": "read-only Environment/registry and existing CoreLib SHGetKnownFolderPath reflection only; no Add-Type or compile",
+  "selected_minimum": "single PS1: retain selected four OS-directory vars; aligned canonical private profile; same pinned Python ctypes raw-WinAPI precondition before any SDK child plus stored/validated offline evidence; no added SDK locals step"
+}

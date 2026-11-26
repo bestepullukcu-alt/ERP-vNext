@@ -1,0 +1,137 @@
+{
+  "utc": "2026-11-26T09:53:53.361627+00:00",
+  "requested_model_effort": "inherited/high",
+  "actual_model_effort": "unknown",
+  "scope": "read-only adoption/DoR/source and Git witness check; no gate/producer/SDK/runtime",
+  "root_HEAD": "8341365fccf494674c2eb5c619713f59f932b97f",
+  "checkpoint": "8341365fccf494674c2eb5c619713f59f932b97f",
+  "adopted_report_equals_external": true,
+  "adopted_proof_equals_external": true,
+  "queue": {
+    "path": "execution/domains/pharmacovigilance/work-packs/CT-QUEUE.tsv",
+    "old_sha256": "3a115f1b1b70dd8deb07d3be2f926bf36152b5bf57553ad2ce24ed37ec381174",
+    "new_sha256": "e6e46f0385b51b9573b400ddf4e1aa5fe8f8d42edf27cf7c1bf56910c9ccf834",
+    "old_item_count": 47,
+    "new_item_count": 48,
+    "old_exact_byte_prefix": true,
+    "single_added_row": true,
+    "added": {
+      "id": "WP-0230-S86-PRODUCER-01-R3",
+      "item": "neden: kod — Windows SDK child env dört nonsecret OS dizini, hizalı özel Local/Roaming ve SDK öncesi gerçek native WinAPI edinim-saklama-offline bağı; aynı v3/tek PS1",
+      "module": "MOD-0230",
+      "state": "READY",
+      "owner": "PVG CT",
+      "depends_on": "WP-0230-S86-PRODUCER-01,WP-0230-S86-PRODUCER-01-R2",
+      "redispatch_trigger": "-",
+      "since": "2026-11-26",
+      "record": "docs/records/decisions/2026-11/pvg-mod0230-s86-producer-r3-method-scope-01.md",
+      "reassessment_record": "docs/records/decisions/2026-11/pvg-mod0230-s86-producer-r3-method-scope-01.md"
+    }
+  },
+  "M2": {
+    "path": "C:\\Users\\epenc\\.codex\\worktrees\\pvg-s86-verify-r3\\ERP-vNext-git",
+    "HEAD": "22d30cc75b75215c6efc3094cebe0ef9c0c470b6",
+    "tree": "4065b3e81dc01e8db8c4be608ad0c9fd5888aeb5",
+    "branch": "feature/pvg/mod-0230-s86-verification-r3",
+    "status": "",
+    "staged": "",
+    "runner_sha256": "37bd43bae3296df1a569f73aa29d1bc15732ab703177321989aa171354ef09cf",
+    "runner_git_sha256": "37bd43bae3296df1a569f73aa29d1bc15732ab703177321989aa171354ef09cf",
+    "runner_raw_equals_Git_bytes": true
+  },
+  "P2": {
+    "HEAD": "c77ddc0b14eacbdc6e97379d0bcea039aa7743a0",
+    "status": ""
+  },
+  "initial_source_files": [
+    {
+      "path": "docs/records/decisions/2026-11/pvg-mod0230-s86-producer-r3-method-scope-01.md",
+      "sha256": "12293d6befef29351c142a93c08349e72416a6642b0db323df08a279d2a0b094",
+      "bytes": 7486
+    },
+    {
+      "path": "docs/records/audits/2026-11/pvg-s86-producer-r3-dispatch-01/METHOD-REASSESSMENT.md",
+      "sha256": "d32be73d32a0efa56fad7aa0cc26b67298be200e2b1eb4c5afcfea1ad93661a6",
+      "bytes": 14562
+    },
+    {
+      "path": "docs/records/audits/2026-11/pvg-s86-producer-r3-dispatch-01/METHOD-REASSESSMENT.proof.json",
+      "sha256": "5fca8fc75ecc7371d4bc2e3a55037cdf890e7866136a73d5e1c7e80a3a3787e3",
+      "bytes": 8186
+    },
+    {
+      "path": "docs/records/audits/2026-11/pvg-s86-producer-r3-dispatch-01/DOR.md",
+      "sha256": "386091ab545f4a93b9deb0d4e9d35510e7f6fd5ae7bcd941e58ce9e0250d1723",
+      "bytes": 2340
+    },
+    {
+      "path": "docs/records/audits/2026-11/pvg-s86-producer-r3-dispatch-01/M2-RUNNER-CANONICAL-BYTES.json",
+      "sha256": "effbc3b1c6762a970bbf7680332e613a664453662ccf5cf9d4600bccaa50ac6e",
+      "bytes": 890
+    }
+  ],
+  "source_files": [
+    {
+      "path": "docs/records/decisions/2026-11/pvg-mod0230-s86-producer-r3-method-scope-01.md",
+      "sha256": "810baba2fb26c540ae5791a1428e22fb1120e3e6c1f121f508ba3606fd8de3c6",
+      "bytes": 7921
+    },
+    {
+      "path": "docs/records/audits/2026-11/pvg-s86-producer-r3-dispatch-01/METHOD-REASSESSMENT.md",
+      "sha256": "d32be73d32a0efa56fad7aa0cc26b67298be200e2b1eb4c5afcfea1ad93661a6",
+      "bytes": 14562
+    },
+    {
+      "path": "docs/records/audits/2026-11/pvg-s86-producer-r3-dispatch-01/METHOD-REASSESSMENT.proof.json",
+      "sha256": "5fca8fc75ecc7371d4bc2e3a55037cdf890e7866136a73d5e1c7e80a3a3787e3",
+      "bytes": 8186
+    },
+    {
+      "path": "docs/records/audits/2026-11/pvg-s86-producer-r3-dispatch-01/DOR.md",
+      "sha256": "3ec084bd10d46138b592b7811e7ed036f18436e53295023d779356a566253750",
+      "bytes": 3355
+    },
+    {
+      "path": "docs/records/audits/2026-11/pvg-s86-producer-r3-dispatch-01/M2-RUNNER-CANONICAL-BYTES.json",
+      "sha256": "effbc3b1c6762a970bbf7680332e613a664453662ccf5cf9d4600bccaa50ac6e",
+      "bytes": 890
+    }
+  ],
+  "RootCT_allowed_PS1_diff_from_checkpoint": {
+    "argv": [
+      "git",
+      "--no-optional-locks",
+      "-C",
+      "C:\\Users\\epenc\\.codex\\worktrees\\pvg-ct-handoff\\ERP-vNext-git",
+      "diff",
+      "--name-only",
+      "8341365fccf494674c2eb5c619713f59f932b97f",
+      "--",
+      "docs/records/audits/2026-11/pvg-s86-rev22-verification-01/scripts/measure-native.ps1"
+    ],
+    "exit": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "final_utc": "2026-11-26T09:54:58.642869+00:00",
+  "final_checks": {
+    "exact_scope_sha256": true,
+    "exact_DoR_sha256": true,
+    "single_exact_work_packages": true,
+    "single_status_decided": true,
+    "queue_unchanged_after_metadata_fixes": true,
+    "full_Gateway_path_in_scope_and_DoR": true,
+    "local_proof_path_in_scope_and_DoR": true,
+    "six_accepted_unchanged": true,
+    "P_R1_R2_REWORK": true,
+    "RootCT_no_PS1_change_since_checkpoint": true
+  },
+  "metadata_corrections_observed": [
+    "exact Gateway path",
+    "local adopted proof full path and original hash; independent report bytes unchanged",
+    "direct null path1 cause restricted to ProgramFiles pair; other OS-directory branches distinguished"
+  ],
+  "verdict": "UYGUN — scope/DoR/method adoption only; not formal HIGH prompt/gate/code GO/runtime/acceptance",
+  "critical_or_blocking_findings": 0,
+  "new_execution": "none: no Gate/producer/Parser/SDK/test/host/HTTP/port execution"
+}
