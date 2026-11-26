@@ -1,0 +1,38 @@
+{
+  "wp": "WP-0230-S86-PRODUCER-01-R2",
+  "events": [
+    {
+      "utc": "2026-11-26T09:02:04.188574+00:00",
+      "from": "READY",
+      "to": "DISPATCHED",
+      "reason": "actual registered normal R2 HIGH gate0 with all frozen input/ref witnesses equal, independent review0 and author PREFLIGHT_OK; CT GO follows",
+      "gate_report_sha256": "d1a0915fa008ca8c275ec92256f52e5c572f6b258772d342080932fbc800831c",
+      "gate_source_main": "85e3b1eeca0e04c8089604cb04f85c1227b2c7a8",
+      "prompt_sha256": "31d5016f8eebf33ae2c9c2414db18baabadb29751c12cff02cd97e5228024f4b",
+      "frozen_READY_sha256": "b5e10cc6ec81ff37fe72172135161de9a49ad4055b175b61019588b9186fe970",
+      "current_queue_sha256": "e724bbaf67b606e2aaef01829bba049b6344633aa83a31407675c1ad05ccb5ba",
+      "worker_expected_HEAD": "75c43758063e6e3f3bed927006e93bdfe42d4844",
+      "author": "/root/pvg_s86_r2_writer",
+      "requested_model_effort": "inherited/high",
+      "actual_model_effort": "unknown",
+      "report_transport": "raw CRLF preserved externally; canonical LF derivative check-report0 before state write",
+      "runtime_or_RED_started": false
+    },
+    {
+      "utc": "2026-11-26T09:02:33.2754994Z",
+      "recorded_utc": "2026-11-26T09:03:12.686845+00:00",
+      "from": "DISPATCHED",
+      "to": "IN_PROGRESS",
+      "reason": "actual author BAŞLADI acknowledgment after CT GO; exact prompt, source pack, clean writer HEAD and prior script bytes rechecked",
+      "author": "/root/pvg_s86_r2_writer",
+      "worker_HEAD": "75c43758063e6e3f3bed927006e93bdfe42d4844",
+      "prompt_sha256": "31d5016f8eebf33ae2c9c2414db18baabadb29751c12cff02cd97e5228024f4b",
+      "source_pack_sha256": "5dbff496a91ec1db64080423276e47c0c098939f4a0b0a14239a7c112e8c39d5",
+      "previous_queue_sha256": "e724bbaf67b606e2aaef01829bba049b6344633aa83a31407675c1ad05ccb5ba",
+      "current_queue_sha256": "74bb76be395192658559a514d491adddec114e8cb458890ba39c52700a2a305d",
+      "runtime_or_RED_started": false,
+      "actual_model_effort": "unknown",
+      "requested_model_effort": "inherited/high"
+    }
+  ]
+}
