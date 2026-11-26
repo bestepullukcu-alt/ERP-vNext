@@ -1,0 +1,35 @@
+{
+  "kind": "actual production component checks only; NOT full normal gate or dispatch permission",
+  "prompt_sha256": "2e465a49ecb7c47b99d54fb855ab2e65ffcd993b233827d9edab0af548ef333c",
+  "source_pack_sha256": "4ec97434051323a00b89136da1efa40d3010fcc671f7444844e9f49f6eef1f9d",
+  "expected": "6778706acc04b05ed1f9d71128f27309cb8e12d3",
+  "actual_registered_row": {
+    "id": "WP-0230-S86-PRODUCER-01-R3",
+    "item": "neden: kod — Windows SDK child env dört nonsecret OS dizini, hizalı özel Local/Roaming ve SDK öncesi gerçek native WinAPI edinim-saklama-offline bağı; aynı v3/tek PS1",
+    "module": "MOD-0230",
+    "state": "READY",
+    "owner": "PVG CT",
+    "depends_on": "WP-0230-S86-PRODUCER-01,WP-0230-S86-PRODUCER-01-R2",
+    "redispatch_trigger": "-",
+    "since": "2026-11-26",
+    "record": "docs/records/decisions/2026-11/pvg-mod0230-s86-producer-r3-method-scope-01.md",
+    "reassessment_record": "docs/records/decisions/2026-11/pvg-mod0230-s86-producer-r3-method-scope-01.md"
+  },
+  "checks": {
+    "format": [],
+    "git": [
+      [],
+      []
+    ],
+    "sources": [],
+    "contract": [
+      [],
+      [],
+      2
+    ],
+    "authority": [],
+    "governance_paths": [],
+    "risk": [],
+    "discovery": []
+  }
+}

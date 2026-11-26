@@ -45,7 +45,7 @@ Bu özet alt işlerin durumunu sayar; tüm dilimlerin kabul edildiği veya opera
 
 ## Şimdi ve sırada
 
-- [ ] **Test: S-86 Windows araç ortamı R3** — `WP-0230-S86-PRODUCER-01-R3` · `READY`; yöntem CT decided, kesin67dosya kaynaklı v1.0 prompt bağımsız HIGH UYGUN/review-check0; gerçek normal dağıtım kontrolü sırada, kod GO yok.
+- [ ] **Test: S-86 Windows araç ortamı R3** — `WP-0230-S86-PRODUCER-01-R3` · `READY`; yöntem CT decided, kesin67dosya kaynaklı v1.0 prompt bağımsız HIGH UYGUN/review-check0; gerçek normal v1.0 kontrolü yalnız zorunlu rapor başlığında exit1; v1.1 biçim düzeltmesi, gerçek üretim bileşen ön kontrolleri ve yeni exact HIGH inceleme/review-check0 tamam; yeni normal kapı sırada, kod GO yok.
 
 - [ ] **Test: S-86 üretici R2 beş dar bağ** — `WP-0230-S86-PRODUCER-01-R2` · `REWORK`; aynı v3/tek PS1, gerçek normal HIGH kapısı0, bağımsız inceleme ve yazar PREFLIGHT_OK; yazar kesin P=c77ddc0b tek dosya/temiz ve Git/raw byte-eşliğinde teslim etti. Kesin P’nin tam kaynak bağımsız incelemesi UYGUN, CT benimsedi; aynı SHA’da gerçek altı RED ve bağımsız anlam incelemesi UYGUN; ilk bounded runtime SDK ortam kusurunda durdu, runner2 ve failed M korunuyor; R3 yöntem kararı çözümlendi; yeni normal kapı/GO bekleniyor. Yetki: docs/records/decisions/2026-11/pvg-mod0230-s86-producer-r2-method-scope-01.md.
 
