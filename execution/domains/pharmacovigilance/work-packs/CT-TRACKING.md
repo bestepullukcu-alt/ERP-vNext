@@ -45,7 +45,7 @@ Bu özet alt işlerin durumunu sayar; tüm dilimlerin kabul edildiği veya opera
 
 ## Şimdi ve sırada
 
-- [ ] **Test: S-86 üretici R2 beş dar bağ** — `WP-0230-S86-PRODUCER-01-R2` · `READY`; aynı v3/tek PS1, yeni temiz kaynak/keşif/HIGH prompt ve gerçek normal kapı hazırlanıyor. Yetki: docs/records/decisions/2026-11/pvg-mod0230-s86-producer-r2-method-scope-01.md.
+- [ ] **Test: S-86 üretici R2 beş dar bağ** — `WP-0230-S86-PRODUCER-01-R2` · `READY`; aynı v3/tek PS1, kesin kaynak/keşif ve bağımsız HIGH prompt incelemesi tamam; gerçek normal kapı bekleniyor. Yetki: docs/records/decisions/2026-11/pvg-mod0230-s86-producer-r2-method-scope-01.md.
 
 - [ ] **Test: S-86 üretici R1 düzeltmesi** — `WP-0230-S86-PRODUCER-01-R1` · `REWORK`; gerçek normal HIGH kapı0 sonrasında teslim edilen P′ statik incelemede reddedildi; erken yöntem kararı tamamlandı; R2 beş dar bağ için ayrı hazırlanıyor. İlk P çalıştırılmadı.
 
