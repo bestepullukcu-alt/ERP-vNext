@@ -1,0 +1,333 @@
+{
+  "utc": "2026-11-26T11:25:41.555841+00:00",
+  "reviewer": "/root/pvg_s86_r2_review",
+  "requested_model_effort": "inherited/high",
+  "actual_model_effort": "unknown",
+  "verdict": "UYGUN bounded R4 method proposal; CT resolved record/formal gate/GO still required, no implementation permission",
+  "proposed_WP": "WP-0230-S86-PRODUCER-01-R4",
+  "frozen_failed_P3": "f3e5422b1e7741bc0d61329c6eed108b7ba2a737",
+  "frozen_source": {
+    "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\GOVERNANCE-REVALIDATION-EXECUTION-01\\PRODUCER-CANDIDATE-R3-01\\measure-native.ps1",
+    "sha256": "9c4b54bace0d0f1ac18c73d53ed24ebbbe0519560bf52378ee265536ce421965",
+    "bytes": 104692
+  },
+  "source_failure_refs": [
+    73,
+    963,
+    964,
+    1032,
+    1264,
+    1268
+  ],
+  "single_allowed_file": "docs/records/audits/2026-11/pvg-s86-rev22-verification-01/scripts/measure-native.ps1",
+  "minimum_method": {
+    "function": "Check-Refusal",
+    "current_lines": [
+      963,
+      964
+    ],
+    "shared_cases": [
+      "2b",
+      "6b"
+    ],
+    "observed_name": "must differ under casefold from Codes and other script/shared names",
+    "expected_reference": "explicit script-scope existing Codes fixed five list; top-level expected values unchanged",
+    "required_preservation": [
+      "sorted actual versus independent fixed exact5 count/membership",
+      "prefix reason and safe exception body",
+      "case-sensitive exact string values",
+      "type-name and secret/disclosure checks",
+      "firstError/capture/cleanup/attempt and all original7/R2five/R3four/W1W2/v3"
+    ],
+    "not_required": [
+      "product dependency reorder",
+      "whole-file global or local renaming",
+      "new helper/guard/schema/test project",
+      "OS/env/SDK path method change",
+      "extra SDK preflight step"
+    ]
+  },
+  "NameScan": {
+    "author_files": [
+      {
+        "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\GOVERNANCE-REVALIDATION-EXECUTION-01\\WORKER-PRODUCER-R3-01\\AUTHOR-RUNTIME-01-DIAGNOSIS.md",
+        "sha256": "fcb2499f60a7b3a165be747d21c46a82670a4098964a83438c821b874e9309f9",
+        "bytes": 8385
+      },
+      {
+        "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\GOVERNANCE-REVALIDATION-EXECUTION-01\\WORKER-PRODUCER-R3-01\\AUTHOR-RUNTIME-01-NAME-SCAN.md",
+        "sha256": "9e525cc5572d1e3f871249bfdd1c2180aa17df9eed5069ac6362260909196481",
+        "bytes": 6108
+      },
+      {
+        "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\GOVERNANCE-REVALIDATION-EXECUTION-01\\WORKER-PRODUCER-R3-01\\AUTHOR-RUNTIME-01-NAME-SCAN.json",
+        "sha256": "2ebddbefaf3e4f698caf3bd0484339e428c5df7d6cffd77e8c5185db83c52643",
+        "bytes": 9049
+      }
+    ],
+    "author_declared_global_name_count": 73,
+    "independently_verified_26_hit_source_locations_and_enclosing_functions": [
+      {
+        "name": "path",
+        "function": "Full",
+        "line": 117,
+        "source_text": "function Full([string]$Path) {"
+      },
+      {
+        "name": "path",
+        "function": "Below",
+        "line": 125,
+        "source_text": "function Below([string]$Path, [string]$Root) {"
+      },
+      {
+        "name": "path",
+        "function": "PlainPath",
+        "line": 128,
+        "source_text": "function PlainPath([string]$Path) {"
+      },
+      {
+        "name": "path",
+        "function": "New-PathGuard",
+        "line": 140,
+        "source_text": "function New-PathGuard([string]$Path) {"
+      },
+      {
+        "name": "path",
+        "function": "Outside",
+        "line": 145,
+        "source_text": "function Outside([string]$Path) {"
+      },
+      {
+        "name": "path",
+        "function": "Check-Inputs",
+        "line": 159,
+        "source_text": "        foreach ($path in $external) { Outside $path }"
+      },
+      {
+        "name": "path",
+        "function": "Digest",
+        "line": 176,
+        "source_text": "function Digest([string]$Path) { (Get-FileHash -LiteralPath $Path -Algorithm SHA256).Hash.ToLowerInvariant() }"
+      },
+      {
+        "name": "path",
+        "function": "JsonFile",
+        "line": 179,
+        "source_text": "function JsonFile([string]$Path) {"
+      },
+      {
+        "name": "path",
+        "function": "PutJson",
+        "line": 183,
+        "source_text": "function PutJson([string]$Path,$Data) {"
+      },
+      {
+        "name": "path",
+        "function": "FileStamp",
+        "line": 248,
+        "source_text": "function FileStamp([string]$Path) {"
+      },
+      {
+        "name": "path",
+        "function": "Initialize-ChildEnvironment",
+        "line": 326,
+        "source_text": "        $path=Full (Join-Path $PrivateDir $leaf)"
+      },
+      {
+        "name": "path",
+        "function": "Fetch",
+        "line": 713,
+        "source_text": "function Fetch([string]$Name,$Child,[int]$Port,[string]$Method,[string]$Path,[hashtable]$Headers=@{},[string]$Body='') {"
+      },
+      {
+        "name": "record",
+        "function": "Remember-Error",
+        "line": 744,
+        "source_text": "function Remember-Error($Record=$null) {"
+      },
+      {
+        "name": "path",
+        "function": "Gateway-Source",
+        "line": 811,
+        "source_text": "    $path=Full (Join-Path $Cwd 'ocelot.json')"
+      },
+      {
+        "name": "issuer",
+        "function": "Token",
+        "line": 871,
+        "source_text": "function Token([string]$Tenant,[string]$Key,[string]$Issuer,[string]$Audience) {"
+      },
+      {
+        "name": "audience",
+        "function": "Token",
+        "line": 871,
+        "source_text": "function Token([string]$Tenant,[string]$Key,[string]$Issuer,[string]$Audience) {"
+      },
+      {
+        "name": "codes",
+        "function": "Check-Refusal",
+        "line": 963,
+        "source_text": "        $codes=$body.Substring($prefix.Length).TrimEnd('.').Split(',') | ForEach-Object {$_.Trim()}"
+      },
+      {
+        "name": "path",
+        "function": "Check-BadReference",
+        "line": 1004,
+        "source_text": "        $path=Join-Path $doc.privateRun $name"
+      },
+      {
+        "name": "path",
+        "function": "Read-Trx",
+        "line": 1182,
+        "source_text": "function Read-Trx([string]$Path,[switch]$Reference) {"
+      },
+      {
+        "name": "path",
+        "function": "Check-Routes",
+        "line": 1311,
+        "source_text": "        $path=$route.UpstreamPathTemplate"
+      },
+      {
+        "name": "sentinels",
+        "function": "Check-Observation",
+        "line": 1444,
+        "source_text": "    $Sentinels=Required $doc 'authSentinels'"
+      },
+      {
+        "name": "samples",
+        "function": "Check-Observation",
+        "line": 1445,
+        "source_text": "    $proc=Required $doc 'processes'; $samples=Required $doc 'samples'"
+      },
+      {
+        "name": "wanted",
+        "function": "Check-Observation",
+        "line": 1497,
+        "source_text": "        $wanted=$requests[$k]"
+      },
+      {
+        "name": "path",
+        "function": "Inspect-Record",
+        "line": 1543,
+        "source_text": "function Inspect-Record([string]$Path) {"
+      },
+      {
+        "name": "path",
+        "function": "Run-Negative",
+        "line": 1585,
+        "source_text": "function Run-Negative([string]$Kind,[string]$Path) {"
+      },
+      {
+        "name": "wanted",
+        "function": "Confirm-PhaseZero",
+        "line": 1636,
+        "source_text": "        $wanted=Red-Expectation $case"
+      }
+    ],
+    "independently_verified_distinct_8_groups": [
+      "audience",
+      "codes",
+      "issuer",
+      "path",
+      "record",
+      "samples",
+      "sentinels",
+      "wanted"
+    ],
+    "all4Codes_references": [
+      {
+        "line": 73,
+        "text": "$Codes = @('PVG_DEPENDENCY_EVIDENCE_LINK','PVG_DEPENDENCY_FIELD_SECURITY','PVG_DEPENDENCY_INTAKE_STORE','PVG_DEPENDENCY_PERMISSION_GATE','PVG_DEPENDENCY_WORKFLOW_GATE')"
+      },
+      {
+        "line": 963,
+        "text": "        $codes=$body.Substring($prefix.Length).TrimEnd('.').Split(',') | ForEach-Object {$_.Trim()}"
+      },
+      {
+        "line": 964,
+        "text": "        Need ((Same-Strings @($codes|Sort-Object) $Codes) -and $body -cnotmatch 'IPvg|Diten\\.|System\\.') 15 'DEPENDENCY_CODE_SET'"
+      },
+      {
+        "line": 1032,
+        "text": "            (Same-Strings @($j.missingDependencyCodes|Sort-Object) $Codes)) 15 'READINESS_503'"
+      }
+    ],
+    "independent_semantic_result": "Codes is demonstrated bug; audience/issuer explicit Token parameters, path role locals, record ErrorRecord parameter, samples/sentinels intended document scope, wanted explicit local request/receipt expectation are not demonstrated new bugs",
+    "scope_limit": "not complete PowerShell dynamic-variable or automatic-variable proof; no Parser executed, no broad renaming justified"
+  },
+  "governance": {
+    "same_root_cause_two_consecutive_rework_turns_proven": false,
+    "reason": "first actual new dependency-comparator cause, R3 fixed native/SDK cause measured successfully; previous static miss not repeated unclosed two runtime turns",
+    "mechanical_R4_reassessment_required": true,
+    "exact_future_decision_work_packages": "WP-0230-S86-PRODUCER-01-R4",
+    "status_required": "one approved or decided frontmatter status; CT must substantively resolve cause, scope and retest",
+    "record_path_required_prefix": "docs/records/decisions/",
+    "new_human_scope_approval_required_for_this_same_v3_contract": false,
+    "authority_source_pins": [
+      {
+        "path": "C:\\Users\\epenc\\.codex\\worktrees\\pvg-ct-handoff\\ERP-vNext-git\\docs\\roadmap\\plans\\pvg-mod0230-rev22-acceptance-revalidation-01\\PLAN.md",
+        "sha256": "b4a03299147b5d10124748823347ea420ed1540d3f5deb330a5b5603136db9be",
+        "bytes": 17109
+      },
+      {
+        "path": "C:\\Users\\epenc\\.codex\\worktrees\\pvg-ct-handoff\\ERP-vNext-git\\docs\\records\\decisions\\2026-11\\pvg-mod0230-s86-verification-approval-01.md",
+        "sha256": "b2495c9fbec027ba1ab8392ebcaab410556bbb76f638ac760632754104a38df5",
+        "bytes": 4912
+      },
+      {
+        "path": "C:\\Users\\epenc\\.codex\\worktrees\\pvg-ct-handoff\\ERP-vNext-git\\docs\\records\\decisions\\2026-11\\pvg-mod0230-s86-producer-r3-method-scope-01.md",
+        "sha256": "810baba2fb26c540ae5791a1428e22fb1120e3e6c1f121f508ba3606fd8de3c6",
+        "bytes": 7921
+      },
+      {
+        "path": "C:\\Users\\epenc\\.codex\\worktrees\\pvg-ct-handoff\\ERP-vNext-git\\docs\\guides\\operations\\control-tower-sop.md",
+        "sha256": "63be068c6d68048ea36f4a35d5395e3349c8aeb739777e9f00b38518a2443839",
+        "bytes": 125497
+      },
+      {
+        "path": "C:\\Users\\epenc\\.codex\\worktrees\\pvg-ct-handoff\\ERP-vNext-git\\docs\\guides\\operations\\control-tower-operating-card.md",
+        "sha256": "5fa81b64c681b955e7c48f9fa95a1fceb080e92cc7770ad8e935d630e0c6fcf0",
+        "bytes": 102282
+      },
+      {
+        "path": "C:\\Users\\epenc\\.codex\\worktrees\\pvg-ct-handoff\\ERP-vNext-git\\scripts\\ct_queue.py",
+        "sha256": "c8b4c1172566a87591abea1084cf81f6974ce6ab8b7bea88c836b6ef6ae1a551",
+        "bytes": 152200
+      }
+    ]
+  },
+  "evidence_pins": [
+    {
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\GOVERNANCE-REVALIDATION-EXECUTION-01\\R3-RUNTIME-01-FAILURE-REVIEW.md",
+      "sha256": "df4ad4569de1a61c3fb2208d6fc7b87f90d1aa6edad3bbafde3b028ed1d10114",
+      "bytes": 10182
+    },
+    {
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\GOVERNANCE-REVALIDATION-EXECUTION-01\\R3-RUNTIME-01-FAILURE-REVIEW.proof.json",
+      "sha256": "709282c29b8c4ba2231c7859db011bbe8105423974b3a506c99fa7e43f7feebe",
+      "bytes": 54328
+    },
+    {
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\GOVERNANCE-REVALIDATION-EXECUTION-01\\R3-RUNTIME-01-FAILURE-ADDENDUM.md",
+      "sha256": "a03640e07d39196540494edd245075b2029ea39a0d09761348efb8d08d6555e1",
+      "bytes": 1440
+    },
+    {
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\GOVERNANCE-REVALIDATION-EXECUTION-01\\R3-RUNTIME-01-FAILURE-ADDENDUM.proof.json",
+      "sha256": "f46de1f68edb4046fe5543f92b1b4f7b24b3096673dd75bc00a1ad52b2710184",
+      "bytes": 4020
+    }
+  ],
+  "M3_proposed_operator_path": "C:/Users/epenc/.codex/worktrees/pvg-s86-verify-r4/ERP-vNext-git",
+  "M3_setup_status": "Root reports app-created/fresh; detached/source/runner-canonical preparation pending, not independently Git-verified here",
+  "future_retest": [
+    "new exact P full-source independent review, retained all7/R2five/R3four/W1W2/v3",
+    "new4inputmanifest +M3 six PID-path fields rebinding only, fresh receipts/observations, two untouched historical inputs",
+    "six actual targetRED on newP/H, independent meaning review; not oldP3 receipts",
+    "new exact runtime instruction/source/isolation review and fresh M3/native/ACL/source/tool/cache/out preflight",
+    "one bounded actualCollect must genuinely reach and validate both2b and6b shared exactset branch; no runtime result assumed",
+    "record exit0/raw TRX identities209/two ledger and scoped lanes/cleanup/privacy/AC independent review if completed"
+  ],
+  "old_failure_preserved": true,
+  "no_reviewer_Parser_producer_SDK_native_Git_gate_test_execution_or_source_mutation": true
+}
