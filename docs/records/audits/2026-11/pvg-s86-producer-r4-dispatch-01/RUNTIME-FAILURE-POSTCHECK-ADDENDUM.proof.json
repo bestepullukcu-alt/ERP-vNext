@@ -1,0 +1,94 @@
+{
+  "utc": "2026-11-26T12:43:08.984931+00:00",
+  "reviewer": "/root/pvg_s86_r2_review",
+  "requested_model_effort": "inherited/high",
+  "actual_model_effort": "unknown",
+  "parent_failure_report": {
+    "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\GOVERNANCE-REVALIDATION-EXECUTION-01\\R4-RUNTIME-FAILURE-INDEPENDENT-REVIEW.md",
+    "bytes": 7604,
+    "sha256": "b78021a10938e8bc6d7bce257d57c545755bc8a27aebca64dab00ec560ef8767"
+  },
+  "parent_failure_proof": {
+    "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\GOVERNANCE-REVALIDATION-EXECUTION-01\\R4-RUNTIME-FAILURE-INDEPENDENT-REVIEW.proof.json",
+    "bytes": 43977,
+    "sha256": "ea051499d02daa56213302236560935ee26baf948fdffc99fd28e0df63fb14b5"
+  },
+  "Root_actual_verify_capture": {
+    "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\GOVERNANCE-REVALIDATION-EXECUTION-01\\R4-RUNTIME-01-VERIFY.capture.json",
+    "bytes": 734,
+    "sha256": "99edb0abb5af75ad462c2fe6d544207c8eb6bb190550661c331ac790b171ade8"
+  },
+  "Root_actual_verify_stdout": {
+    "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\GOVERNANCE-REVALIDATION-EXECUTION-01\\R4-RUNTIME-01-VERIFY.stdout",
+    "bytes": 69,
+    "sha256": "435ec1a06bda23203afda4e51c84ddb5c1ad54258b07770db9353782160112cb"
+  },
+  "Root_actual_verify_stderr": {
+    "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\GOVERNANCE-REVALIDATION-EXECUTION-01\\R4-RUNTIME-01-VERIFY.stderr",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "Root_actual_inspection": {
+    "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\GOVERNANCE-REVALIDATION-EXECUTION-01\\R4-RUNTIME-01-ROOT-INSPECTION.json",
+    "bytes": 17418,
+    "sha256": "d3dbf51012768da6af6c321090777d46f7163fe8bf59e0fd38cb2ca005ccdf6b"
+  },
+  "Root_actual_native_post": {
+    "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\GOVERNANCE-REVALIDATION-EXECUTION-01\\R4-RUNTIME-01-POST-PROCESSES.json",
+    "bytes": 563,
+    "sha256": "c5d2e6f60bea3fb2f073c8390c857ed0b8943f50cdf129d14ba19b8a5a7b91ab"
+  },
+  "verify_actual": {
+    "argv": [
+      "C:\\Users\\epenc\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+      "-B",
+      "scripts/run_record.py",
+      "verify",
+      "docs/records/audits/2026-11/pvg-s86-rev22-verification-01/run-r4-20261126-01/run-record-v1.json"
+    ],
+    "cwd": "C:\\Users\\epenc\\.codex\\worktrees\\pvg-s86-verify-r4\\ERP-vNext-git",
+    "started_utc": "2026-11-26T12:41:18.706697+00:00",
+    "finished_utc": "2026-11-26T12:41:19.008541+00:00",
+    "exit": 0,
+    "child_exit_is_NOT_verify_exit": true,
+    "stdout_sha256": "435ec1a06bda23203afda4e51c84ddb5c1ad54258b07770db9353782160112cb",
+    "stdout_bytes": 69,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr_bytes": 0
+  },
+  "native_post_actual": {
+    "utc": "2026-11-26T12:41:37.4733589Z",
+    "recorded_pid_count": 32,
+    "cim_query_succeeded": true,
+    "tcp_query_succeeded": true,
+    "currently_matching_pids": [],
+    "scoped_commandline_candidates": [],
+    "assigned_listeners": [],
+    "private_run_acl_protected": true,
+    "private_run_acl_rules": [
+      {
+        "IdentityReference": {
+          "Value": "GMGRAPHIC\\epenc"
+        },
+        "FileSystemRights": 2032127,
+        "AccessControlType": 0,
+        "IsInherited": false
+      }
+    ],
+    "process_kills": 0,
+    "no_runtime_or_SDK_started": true
+  },
+  "all64_Rootrawpins_independent_failureproof_equal": true,
+  "TRX209_208_1_samepin": true,
+  "known_child16_preserved": true,
+  "native_post_sample_limit": "Root actual snapshot12:41:37, not continuous absence; no new reviewer native query",
+  "collector_processes_count": 30,
+  "post_total32_basis": "30childprocesses plus recorded collector and runner; Root snapshot stores count32 and empty matches, does not repeat full list",
+  "new_authority_or_runtime_or_fix_GO": false,
+  "test_finally_masking_unknown_preserved": true,
+  "GREEN_VERIFIED_ACCEPTED_WPDone": false,
+  "R4_producer_R5_REWORK_not_required_by_this_external_test_failure_alone": true,
+  "no_mutating_resolution_under_v3_onePS1": true,
+  "reviewer_execution_Git_Parser_native_SDK_producer_test_HTTP_verify_gate_runtime": false,
+  "reviewer_repo_source_index_ref_queue_mutation": false
+}

@@ -1,0 +1,7 @@
+# R4 WIP-01 — CT kapanış ve normal kod commit sınırı
+
+Root, bağımsız WIP-01-STATIC-REVIEW.md d78ba1447ed27476229b730e8cd125fda6bc818750ed4d91c089c4b5cf0be41a raporunun tamamını okudu ve UYGUN/blocker0 hükmünü benimsedi. Raporda tüm1804 kaynak okunmuş, yalnız963–964 değişik;92AST/91diğerextent/top73/health1032/SameStrings ve bütün7+5+4/W1W2/v3 korunmuştur. Tarihsel R3HIGH kaynakta kapalı; gerçek2b/6b/RED/runtime henüz ölçülmedi. Proof4c75de0c… parse edilip pinlerine bağlandı; Root tüm60400byteproof'u ekranda okuduğunu iddia etmez.
+
+Erken staging PROCESS-NOTE9cf… temporal sapması korunur ve uygun sayılmaz; ek Parser a898/dbb7 provenance literaltoolcmd/outer0/önsonWIP ve ölçülmeyen geçmişOSargv/pathunknown sınırlarıyla benimsendi. Fakeunstage yapılmadı. Root şimdi gerçekHEAD3e69/tekindexpath/b126blob/disk=WIP2ff/104747B/1804LF/tamcachediki-satırdiff/diffcheck0 taze eşliğini yeniden ölçtü. Aynıindexkorunumu bağımsızWIPkapanışı sonrası köprü tanığıdır; önceki usul hatasını geriye dönük silmez.
+
+Bu kaydın ardından ayrı yazara aynı incelenmiş byte'lar için taze sonkontrol+bir normal yerel kodcommit'i devamı verilebilir; kaynak değişirse bu izin geçmez. SonP/Gitblob/raw/FINAL/WIP/cleanstatus ayrıca ölçülüp bağımsız finalP/inputbinding'e bağlanacak. Yazar producer/SDK/native/RED/Collect/Evaluate/HTTP çalıştırmaz. Root kod yazmadı. NormalACCEPTED temsili açık ve WPDone/operasyon/yayın/push/PR/mainmerge yoktur.

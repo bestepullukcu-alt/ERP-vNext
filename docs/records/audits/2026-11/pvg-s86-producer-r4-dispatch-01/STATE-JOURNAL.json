@@ -36,6 +36,57 @@
       "actual_model_effort": "unknown",
       "runtime_or_RED_started": false,
       "governance_ACCEPTED_representation": "OPEN; do not label WP Done without normal acceptance0"
+    },
+    {
+      "utc": "2026-11-26T12:24:20.090698+00:00",
+      "from": "IN_PROGRESS",
+      "to": "REPORTED",
+      "reason": "actual author normal codecommit/clean/fullGit-raw-FINAL-WIP handoff independently measured by Root",
+      "P": "edb7fc2cb3e9338e5f5e4d708249e9a3c4368a66",
+      "producer_sha256": "2ff1369e497f4ddd14afc8ba316365dd8df44c7c5ddcf598b619fdedc113fcba",
+      "queue_sha256": "264e82f90c54c9a647b256e359d9a6d8287273b23c2493e2d6834880e65984f3",
+      "runtime_or_RED_started": false,
+      "accepted_or_integrated": false
+    },
+    {
+      "utc": "2026-11-26T12:24:20.091403+00:00",
+      "from": "REPORTED",
+      "to": "VERIFYING",
+      "reason": "independent exact final P source adoption and R4 input/operator binding assigned to separate reviewer; no RED/runtime or acceptance yet",
+      "P": "edb7fc2cb3e9338e5f5e4d708249e9a3c4368a66",
+      "producer_sha256": "2ff1369e497f4ddd14afc8ba316365dd8df44c7c5ddcf598b619fdedc113fcba",
+      "queue_sha256": "00e58c724ade67354b83d17d1e81b214b76c53ad57a8e91f587d549479011dae",
+      "runtime_or_RED_started": false,
+      "accepted_or_integrated": false
+    },
+    {
+      "utc": "2026-11-26T12:32:07.474066+00:00",
+      "from": "VERIFYING",
+      "to": "VERIFYING",
+      "reason": "CT adopted exact P final static/input and six actual targeted RED meaning review; runtime not started",
+      "P": "edb7fc2cb3e9338e5f5e4d708249e9a3c4368a66",
+      "producer_sha256": "2ff1369e497f4ddd14afc8ba316365dd8df44c7c5ddcf598b619fdedc113fcba",
+      "targeted_RED_count": 6,
+      "actual_summary_sha256": "1e47f29885e9f17b6fdcad06b72d34b3b0235a12c3d6cb0700631e350b60a1fb",
+      "runtime_started": false,
+      "accepted_or_integrated": false
+    },
+    {
+      "utc": "2026-11-26T12:44:38.033687+00:00",
+      "from": "VERIFYING",
+      "to": "BLOCKED",
+      "reason": "SOP20.1 dependency unsatisfied: frozen M Windows ACL restore test fails; v3 forbids test/source edit and pins M",
+      "P": "edb7fc2cb3e9338e5f5e4d708249e9a3c4368a66",
+      "producer_sha256": "2ff1369e497f4ddd14afc8ba316365dd8df44c7c5ddcf598b619fdedc113fcba",
+      "actual_outer_exit": 0,
+      "actual_child_exit": 16,
+      "first_assertion": "TOOL_EXIT_filtered_tests",
+      "trx_passed": 208,
+      "trx_failed": 1,
+      "trx_skipped": 0,
+      "source_change_authorized": false,
+      "accepted_or_integrated": false,
+      "queue_sha256": "de05fbc5262e13c2aa89e29b192dcb616d27ff68d910387020a034ae94ce4a65"
     }
   ]
 }

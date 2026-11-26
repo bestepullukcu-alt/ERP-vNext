@@ -1,0 +1,7 @@
+# R4 altı gerçek RED — CT benimsemesi
+
+Root, bağımsız anlam raporu74c927f4677fb989881368498f28096cd27a20bab9e9858ee1b6463922d3ecb8 dosyasının tamamını okudu ve UYGUN/blocker0 hükmünü benimsedi; somut itiraz yok. Gerçek12:27:36.246264–12:27:43.580540UTC altıchild exactP edb7fc2/raw2ff ile10/10/11/12/13/14 hedefine ulaştı. Summary1e47f298… tamamıparse edildi, altıactualcapture nesnesi/actualreceipt/rawhash-boy/21argv ve12hamstream bağı Root tarafından yeniden okundu/eşlendi. İki kaynakreceipt'teki observed/expectedcommit-tree alanları ayrıca tamokundu;oldsuccessfulrecord0 korunup aynıcommonMcomparison10'a ulaşıyor.
+
+Eksiksamples11, baselinegeçerli tekownerfarkı12, validinlineiki500/equalbody'nincommoniki401kararı13 ve validOptionsyalnızsonikisıra14 anlamları bağımsızkaynak/girdiincelemesiyle uyumlu. Başlatma/parse/schema/SDK/setup hatası targetRED sayılmadı. Proofd8656147… wholepin/JSON ile bağlandı; Root tüm43279byteyinelenenproof'u ekranda görünür tamokuduğunu iddia etmez,actualaltıcapture/receipt/stream nesnelerine byte/parsebağını ölçtü.
+
+Bu yalnız altıRED'in anlam hükmüdür. YeniP2b/6b/runtimeGREEN/209TRX/ikiledger/Gateway/Optionsbaşarısı veyaACCEPTED/WPDone yoktur. AynıP’de scopedCollect ancak ayrıcaexactruntimeinstruction/source-isolationreview ve freshM3/nativeCIM/TCP/ACL/source/cache preflight+RootboundedGO sonrası başlayabilir. Operasyon/yayın/push/PR/mainmerge yok; normalR4ACCEPTEDrepresentationaçık. Rootkod yazmadı, producerwriterSTOP;failedM1/M2/private/out veoldREDkorunur.
