@@ -191,7 +191,11 @@ public sealed class InternalEventsController : ControllerBase
             // failure before the account exists leaves no account (a retry creates it whole; the grants it left name an id
             // nobody can sign in as); once the account exists, everything it needs exists. There is no half-made
             // administrator for a retry to stumble on.
-            await GrantTenantAdministratorAsync(user.Id, user.Email, request.TenantId, adminRole, ct);
+            // WP-0018-FIX-01 (F-2) — a refused Admin role stops here: the account is not written (it comes last).
+            if (!await TryGrantTenantAdministratorAsync(user.Id, user.Email, request.TenantId, adminRole, auditTrigger, ct))
+            {
+                return RoleGrantFailed();
+            }
             User created;
             try
             {
@@ -247,9 +251,33 @@ public sealed class InternalEventsController : ControllerBase
             return Conflict(new { message = "the account changed while it was being re-invited; try again" });
         }
 
-        await GrantTenantAdministratorAsync(outcome.User!.Id, outcome.User.Email, request.TenantId, adminRole, ct);
+        if (!await TryGrantTenantAdministratorAsync(outcome.User!.Id, outcome.User.Email, request.TenantId, adminRole, auditTrigger, ct))
+        {
+            return RoleGrantFailed();
+        }
         return Ok(new TenantAdminInvitationProvisioningResponse(false, setupToken, setupExpiresAtUtc, "processed"));
     }
+
+    /// <summary>WP-0018-FIX-01 (F-2) — the grant, or false when the store refused the Admin role and it is not there (logged
+    /// with ids only). The door then answers <see cref="RoleGrantFailed"/>, never "processed".</summary>
+    private async Task<bool> TryGrantTenantAdministratorAsync(Guid userId, string email, Guid tenantId, Role adminRole, string auditTrigger, CancellationToken ct)
+    {
+        try
+        {
+            await GrantTenantAdministratorAsync(userId, email, tenantId, adminRole, ct);
+            return true;
+        }
+        catch (RoleAssignmentNotWrittenException)
+        {
+            _logger.LogWarning(
+                "tenant.admin_invitation.role_grant_failed TenantId={TenantId} UserId={UserId} RoleId={RoleId} Trigger={Trigger}",
+                tenantId, userId, adminRole.Id, auditTrigger);
+            return false;
+        }
+    }
+
+    private IActionResult RoleGrantFailed() =>
+        Conflict(new { message = "the tenant administrator role could not be assigned", code = RoleAssignmentNotWrittenException.Code });
 
     // Membership in the tenant and the Admin role — idempotent (each written only when missing).
     private async Task GrantTenantAdministratorAsync(Guid userId, string email, Guid tenantId, Role adminRole, CancellationToken ct)

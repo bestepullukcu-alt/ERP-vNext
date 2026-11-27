@@ -1,4 +1,5 @@
 using Diten.AuthService.Application.Common;
+using Diten.AuthService.Application.Common.Exceptions;
 using Diten.AuthService.Application.Common.Interfaces;
 using Diten.AuthService.Application.Features.Roles;
 using Diten.AuthService.Application.Features.Users.Commands;
@@ -57,7 +58,15 @@ public sealed class AssignRoleCommandHandler : IRequestHandler<AssignRoleCommand
         if (await _userRoleRepository.ExistsAsync(request.UserId, request.RoleId, _tenantContext.TenantId, ct))
             return Response<NoContent>.Success(204);
 
-        await _userRoleRepository.AssignAsync(new UserRole(request.UserId, request.RoleId, _tenantContext.TenantId, actorId.ToString()), ct);
+        // WP-0018-FIX-01 (F-2) — the store refused the grant and it is not there: say so (409), never 204.
+        try
+        {
+            await _userRoleRepository.AssignAsync(new UserRole(request.UserId, request.RoleId, _tenantContext.TenantId, actorId.ToString()), ct);
+        }
+        catch (RoleAssignmentNotWrittenException)
+        {
+            return RoleErrorCodes.Refuse<NoContent>(RoleAssignmentNotWrittenException.Code, "The role could not be assigned.", 409);
+        }
 
         // FU13 — invalidate the tenant's cached authorization snapshots by bumping the role-assignment version.
         await _versionService.IncrementAsync(_tenantContext.TenantId, ct);
