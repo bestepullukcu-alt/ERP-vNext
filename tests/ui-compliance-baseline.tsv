@@ -2154,3 +2154,25 @@ Commercial/PricingHistory	CI-3	personalizationClient sends tenant header only fo
 Commercial/PricingRules	CI-3	Server mode: export declared server-side (BL-452	-	sahip kararı crm-sync-s1b-uic-01 (Beste, 2026-11-14): dışa aktarma MOD-0156 ekiyle (FU-0156-EXPORT)	FU-14	commercial-suite
 Commercial/PricingRules	CI-3	direct-gateway profile uses window.API service base	-	sahip kararı crm-sync-s1b-uic-01 (Beste, 2026-11-14): seçici yanlış alarmı — ortak vekil /Commercial/Pricing/api UIC-01 kalıbı tanınmıyor; düzeltme FU-0286-UIC-PROXY (seçici)	FU-14	commercial-suite
 Commercial/PricingRules	CI-3	personalizationClient sends tenant header only for tenant users	-	sahip kararı crm-sync-s1b-uic-01 (Beste, 2026-11-14): seçici yanlış alarmı — ortak vekil /Commercial/Pricing/api UIC-01 kalıbı tanınmıyor; düzeltme FU-0286-UIC-PROXY (seçici)	FU-14	commercial-suite
+DecompositionTreeBuilder	CI-7	wwwroot/assets/js/pages/decomposition/decompositionPage.js	1	sahip kararı fu01-satir-sahipleri (2026-11-01)	FU-19	portfolio-delivery
+DeliveryExecutionManagement	CI-6	wwwroot/assets/js/pages/delivery-execution/initiatives.js	1	sahip kararı fu01-satir-sahipleri (2026-11-01)	FU-19	portfolio-delivery
+DemandIdeas	CI-7	wwwroot/assets/js/pages/demand-ideas/demandIdeaCapture.js	2	sahip kararı fu01-satir-sahipleri (2026-11-01)	FU-19	portfolio-delivery
+DemandIdeas	CI-7	wwwroot/assets/js/pages/demand-ideas/demandIdeaRowActions.js	1	sahip kararı fu01-satir-sahipleri (2026-11-01)	FU-19	portfolio-delivery
+DemandIdeas	CI-7	wwwroot/assets/js/pages/demand-ideas/demandIdeasList.js	2	sahip kararı fu01-satir-sahipleri (2026-11-01)	FU-19	portfolio-delivery
+EnterpriseStrategyBusinessPerformance	CI-5	wwwroot/assets/js/pages/enterprise-strategy/goals.js	1	sahip kararı fu01-satir-sahipleri (2026-11-01)	FU-19	enterprise-strategy-business-performance
+EnterpriseStrategyBusinessPerformance	CI-5	wwwroot/assets/js/pages/enterprise-strategy/planning-cycle-detail.js	1	sahip kararı fu01-satir-sahipleri (2026-11-01)	FU-19	enterprise-strategy-business-performance
+EnterpriseStrategyBusinessPerformance	CI-5	wwwroot/assets/js/pages/enterprise-strategy/planning-cycles.js	1	sahip kararı fu01-satir-sahipleri (2026-11-01)	FU-19	enterprise-strategy-business-performance
+EnterpriseStrategyBusinessPerformance	CI-5	wwwroot/assets/js/pages/enterprise-strategy/strategy-periods.js	1	sahip kararı fu01-satir-sahipleri (2026-11-01)	FU-19	enterprise-strategy-business-performance
+EnterpriseStrategyBusinessPerformance	CI-6	wwwroot/assets/js/pages/enterprise-strategy/goal-create-stepper.js	9	sahip kararı fu01-satir-sahipleri (2026-11-01)	FU-19	enterprise-strategy-business-performance
+EnterpriseStrategyBusinessPerformance	CI-6	wwwroot/assets/js/pages/enterprise-strategy/goals.js	11	sahip kararı fu01-satir-sahipleri (2026-11-01)	FU-19	enterprise-strategy-business-performance
+EnterpriseStrategyBusinessPerformance	CI-6	wwwroot/assets/js/pages/enterprise-strategy/initiatives.js	1	sahip kararı fu01-satir-sahipleri (2026-11-01)	FU-19	enterprise-strategy-business-performance
+EnterpriseStrategyBusinessPerformance	CI-6	wwwroot/assets/js/pages/enterprise-strategy/modal-form-utils.js	3	sahip kararı fu01-satir-sahipleri (2026-11-01)	FU-19	enterprise-strategy-business-performance
+EnterpriseStrategyBusinessPerformance	CI-6	wwwroot/assets/js/pages/enterprise-strategy/planning-cycle-detail.js	7	sahip kararı fu01-satir-sahipleri (2026-11-01)	FU-19	enterprise-strategy-business-performance
+EnterpriseStrategyBusinessPerformance	CI-6	wwwroot/assets/js/pages/enterprise-strategy/planning-cycles.js	13	sahip kararı fu01-satir-sahipleri (2026-11-01)	FU-19	enterprise-strategy-business-performance
+EnterpriseStrategyBusinessPerformance	CI-6	wwwroot/assets/js/pages/enterprise-strategy/strategy-periods.js	8	sahip kararı fu01-satir-sahipleri (2026-11-01)	FU-19	enterprise-strategy-business-performance
+EnterpriseStrategyBusinessPerformance/Components	CI-6	wwwroot/assets/js/pages/enterprise-strategy/modal-form-utils.js	3	sahip kararı fu01-satir-sahipleri (2026-11-01)	FU-19	enterprise-strategy-business-performance
+EnterpriseStrategyBusinessPerformance/Components	CI-6	wwwroot/assets/js/pages/enterprise-strategy/table-controls.js	6	sahip kararı fu01-satir-sahipleri (2026-11-01)	FU-19	enterprise-strategy-business-performance
+EnterpriseStrategyBusinessPerformance/Components	CI-6	wwwroot/assets/js/pages/enterprise-strategy/ui-states.js	15	sahip kararı fu01-satir-sahipleri (2026-11-01)	FU-19	enterprise-strategy-business-performance
+ManagementGovernance/ProcessModeling	CI-10	wwwroot/assets/js/pages/management-governance/process-modeling/index.js	3	sahip kararı fu01-satir-sahipleri (2026-11-01)	FU-19	management-governance
+Meetings/MeetingTypes	CI-4	wwwroot/assets/js/Meetings/types/index.js	1	sahip kararı fu01-satir-sahipleri (2026-11-01)	FU-19	platform-shared-services
+Meetings/Series	CI-4	wwwroot/assets/js/Meetings/series/index.js	1	sahip kararı fu01-satir-sahipleri (2026-11-01)	FU-19	platform-shared-services

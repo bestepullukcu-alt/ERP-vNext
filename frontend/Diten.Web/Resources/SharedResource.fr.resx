@@ -655,6 +655,9 @@
   <data name="Nav.Module.BRANDPRODUCTMASTER" xml:space="preserve">
     <value>Référentiel Marque et Produit</value>
   </data>
+  <data name="Nav.Module.BANKMASTERBANKACCOUNTREGISTRY" xml:space="preserve">
+    <value>Référentiel bancaire et registre des comptes bancaires</value>
+  </data>
   <data name="Nav.Module.PRODUCTITEMSKUMASTER" xml:space="preserve">
     <value>Référentiel Produit / Article / SKU</value>
   </data>
@@ -846,6 +849,7 @@
   <data name="Perm.Entity.CONTENTSCOPE" xml:space="preserve"><value>Périmètre de contenu</value></data>
   <data name="Perm.Entity.CONTENTSET" xml:space="preserve"><value>Ensemble de contenus</value></data>
   <data name="Perm.Entity.ELIGIBILITY" xml:space="preserve"><value>Éligibilité</value></data>
+  <data name="Perm.Entity.MASTER" xml:space="preserve"><value>Fiche maître</value></data>
   <data name="Perm.Entity.VISITFREQUENCYPOLICY" xml:space="preserve"><value>Politique de fréquence des visites</value></data>
   <data name="Perm.Entity.CASES" xml:space="preserve"><value>Dossiers</value></data>
   <data name="Perm.Entity.CONSUMPTIONS" xml:space="preserve"><value>Déclarations de consommation</value></data>
@@ -1262,6 +1266,8 @@
   <data name="Nav.Module.SAFETYSTOCKOPTIMIZATION" xml:space="preserve"><value>Optimisation du stock de sécurité</value></data>
   <data name="Nav.Module.DEMANDPLANNING" xml:space="preserve"><value>Planification de la demande</value></data>
   <data name="Nav.Page.DEMANDPLANNING" xml:space="preserve"><value>Planification de la demande</value></data>
+  <data name="Nav.Domain.PHARMACOVIGILANCE" xml:space="preserve"><value>Pharmacovigilance (surveillance des médicaments)</value></data>
+  <data name="Nav.Module.CASEINTAKETRIAGE" xml:space="preserve"><value>Réception des Cas et Triage</value></data>
   <data name="Nav.Module.PUTAWAYPICKINGPACKING" xml:space="preserve">
     <value>Opérations d’Entrepôt</value>
   </data>
@@ -1340,7 +1346,22 @@
   <data name="Perm.Entity.VISITNOTIFICATIONSSETTINGS" xml:space="preserve">
     <value>Paramètres des e-mails de visite</value>
   </data>
+  <data name="Perm.Entity.BANKS" xml:space="preserve">
+    <value>Banques</value>
+  </data>
   <data name="Nav.Module.WAVEPLANNING" xml:space="preserve">
     <value>Planification des vagues</value>
+  </data>
+  <data name="Nav.Page.CASEINTAKETRIAGE" xml:space="preserve">
+    <value>Réception des Cas et Triage</value>
+  </data>
+  <data name="Nav.Page.CASEINTAKETRIAGECREATE" xml:space="preserve">
+    <value>Créer un Brouillon de Réception</value>
+  </data>
+  <data name="Nav.Page.CASEINTAKETRIAGEEDIT" xml:space="preserve">
+    <value>Mettre à Jour le Brouillon de Réception</value>
+  </data>
+  <data name="Nav.Page.CASEINTAKETRIAGEDETAILS" xml:space="preserve">
+    <value>Détails du Brouillon de Réception</value>
   </data>
 </root>

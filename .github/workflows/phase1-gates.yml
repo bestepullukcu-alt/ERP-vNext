@@ -16,6 +16,14 @@ on:
 permissions:
   contents: read
 
+# EES CI-ISRAF-01: a new commit on a pull request cancels that pull request's older run of this workflow, whose result
+# nobody reads any more. A push to main, a merge group and a manual run each get a group of their own (the run id), so
+# they are never cancelled and never wait for another run. A re-run (run_attempt 2 or more) also gets a group of its own:
+# re-running an older commit's run can never cancel the newest commit's run (Codex round 1, CI-ISRAF-01).
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.event.pull_request.number }}-${{ github.event_name != 'pull_request' && github.run_id }}-${{ github.run_attempt != '1' && github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
   phase1:
     runs-on: ubuntu-latest
@@ -30,6 +38,17 @@ jobs:
 
       - name: Install jq
         run: sudo apt-get update && sudo apt-get install -y jq
+
+      - name: Setup Node
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: frontend/Diten.Web/package-lock.json
+
+      - name: Install Web test dependencies
+        working-directory: frontend/Diten.Web
+        run: npm ci --no-audit --no-fund
 
       - name: Run Phase 1 Gates
         # merge_group: GITHUB_BASE_REF is set only for pull_request events; the gates compare with the group's parent
