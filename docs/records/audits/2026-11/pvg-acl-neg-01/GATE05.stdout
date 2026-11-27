@@ -1,0 +1,14 @@
+PQG RAPORU v1
+prompt-sha256: 3b4d7ae4c92279495d241dc31b0c5d3a2d9de50107f1c67ec809ffeeefad9f26
+kip: DAĞITIM DENETİMİ
+wp: WP-0230-DL12-ACL-NEG-01 · prompt WP-0230-DL12-ACL-NEG-01 v1.1 · risk HIGH · sınıf ürün
+kaynak-paketi-sha256: 58be687145b8b4caab9c3e1258237b608f8b84a02255d68eb35955cf72a2ff5c · 39 dosya
+BİLGİ sözleşme: 2 alıntı Expected HEAD'de birebir denetlendi
+BİLGİ dilim: DL-12 · paketin 12 diliminden
+BİLGİ dağıtım kapısı (S-5): bu sürümün dalda ya da main'deki incelemesi geçerli (execution/domains/pharmacovigilance/module-packs/MOD-0230-case-intake-triage.md)
+BİLGİ dağıtım kapısı (S-5): dal onayı (S-115): 2 inceleme satırı henüz main'de değil — insan adımı modül PR'ında ölçülür (execution/domains/pharmacovigilance/module-packs/MOD-0230-case-intake-triage.md)
+BİLGİ kuyruk: DAĞITILABİLİR WP-0230-DL12-ACL-NEG-01: READY
+BİLGİ YÜRÜRLÜK: yerel origin/main 85e3b1eeca0e04c8089604cb04f85c1227b2c7a8 — kayıtlı
+sonuç: geçti
+çıkış: 0
+rapor-sha256: f9f69f8fc12b9e753e2c69e647292dc7b70ae3b0d3cf82ca303502d492257639

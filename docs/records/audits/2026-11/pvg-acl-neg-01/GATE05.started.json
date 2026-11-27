@@ -1,0 +1,24 @@
+{
+  "argv": [
+    "C:/Users/epenc/AppData/Local/Programs/Python/Python313/python.exe",
+    "-u",
+    "-B",
+    "scripts/prompt_gate.py",
+    "check",
+    "execution/domains/pharmacovigilance/work-packs/prompts/WP-0230-DL12-ACL-NEG-01-v1.1.md",
+    "--queue",
+    "pvg",
+    "--review",
+    "docs/records/reviews/MOD-0230/prompts/WP-0230-DL12-ACL-NEG-01-v1.1-review-02.md@ed258afa5169f584e7e8d6e7219b95a405a6c796"
+  ],
+  "cwd": "C:\\Users\\epenc\\.codex\\worktrees\\pvg-ct-handoff\\ERP-vNext-git",
+  "started_utc": "2026-11-27T21:35:52.092130+00:00",
+  "pid": 9396,
+  "wrapper_pid": 20592,
+  "output_streamed_to_files": true,
+  "prepare_mode": false,
+  "control_only_PYTHONPATH": "C:\\Users\\epenc\\AppData\\Local\\pip\\Cache\\http-v2\\1\\8\\e\\c\\b\\18ecb372789efe49bbe46617b1f5d32a2b0eac245d58cbf930116174.body;C:\\Users\\epenc\\AppData\\Local\\pip\\Cache\\http-v2\\5\\9\\1\\a\\0\\591a0a7ea47d81cffb332bf5e1460e560ce743822558c6f345314d4b.body",
+  "control_transport_setting": "GODEBUG=http2client=0; child control process only, SDK/test env unaffected",
+  "transport_reference": "https://go.dev/doc/godebug",
+  "cause_not_proven": "HTTP2 failure is not asserted; prior network errors preserved; no guard/source/onay change"
+}

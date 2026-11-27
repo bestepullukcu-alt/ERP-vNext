@@ -1,0 +1,547 @@
+{
+  "reviewer": "Codex independent control lane",
+  "requested_model": "inherited",
+  "requested_effort": "high",
+  "actual_model": "unknown",
+  "actual_effort": "unknown",
+  "verdict": "Gate05 actual0 and canonical integrity actual0 independently verified; no preparation/measurement/runtime GO inferred.",
+  "actuals": {
+    "gate_capture": {
+      "argv": [
+        "C:/Users/epenc/AppData/Local/Programs/Python/Python313/python.exe",
+        "-u",
+        "-B",
+        "scripts/prompt_gate.py",
+        "check",
+        "execution/domains/pharmacovigilance/work-packs/prompts/WP-0230-DL12-ACL-NEG-01-v1.1.md",
+        "--queue",
+        "pvg",
+        "--review",
+        "docs/records/reviews/MOD-0230/prompts/WP-0230-DL12-ACL-NEG-01-v1.1-review-02.md@ed258afa5169f584e7e8d6e7219b95a405a6c796"
+      ],
+      "cwd": "C:\\Users\\epenc\\.codex\\worktrees\\pvg-ct-handoff\\ERP-vNext-git",
+      "started_utc": "2026-11-27T21:35:52.092130+00:00",
+      "finished_utc": "2026-11-27T21:53:32.059574+00:00",
+      "actual_exit": 0,
+      "pid": 9396,
+      "normal_tool_unmodified": true,
+      "prepare_mode": false,
+      "dependency_proof_sha256": "3f1676a9afe9910eb5f491819a2ee1bf0b179e8051124510973b03043fe9652d",
+      "stdout_bytes": 1106,
+      "stdout_sha256": "1d31cc5b428e81083165ca7acf4551c522ec729c395694bcc59332f1b846b8c0",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "gate_capture_sha256": "4a7b0e38e76ddf1ec664ecc3c59ffc32519ccd05eff62d7b7e3e77c465dbdab6",
+    "started": {
+      "argv": [
+        "C:/Users/epenc/AppData/Local/Programs/Python/Python313/python.exe",
+        "-u",
+        "-B",
+        "scripts/prompt_gate.py",
+        "check",
+        "execution/domains/pharmacovigilance/work-packs/prompts/WP-0230-DL12-ACL-NEG-01-v1.1.md",
+        "--queue",
+        "pvg",
+        "--review",
+        "docs/records/reviews/MOD-0230/prompts/WP-0230-DL12-ACL-NEG-01-v1.1-review-02.md@ed258afa5169f584e7e8d6e7219b95a405a6c796"
+      ],
+      "cwd": "C:\\Users\\epenc\\.codex\\worktrees\\pvg-ct-handoff\\ERP-vNext-git",
+      "started_utc": "2026-11-27T21:35:52.092130+00:00",
+      "pid": 9396,
+      "wrapper_pid": 20592,
+      "output_streamed_to_files": true,
+      "prepare_mode": false,
+      "control_only_PYTHONPATH": "C:\\Users\\epenc\\AppData\\Local\\pip\\Cache\\http-v2\\1\\8\\e\\c\\b\\18ecb372789efe49bbe46617b1f5d32a2b0eac245d58cbf930116174.body;C:\\Users\\epenc\\AppData\\Local\\pip\\Cache\\http-v2\\5\\9\\1\\a\\0\\591a0a7ea47d81cffb332bf5e1460e560ce743822558c6f345314d4b.body",
+      "control_transport_setting": "GODEBUG=http2client=0; child control process only, SDK/test env unaffected",
+      "transport_reference": "https://go.dev/doc/godebug",
+      "cause_not_proven": "HTTP2 failure is not asserted; prior network errors preserved; no guard/source/onay change"
+    },
+    "integrity": {
+      "utc": "2026-11-27T21:55:09.376792+00:00",
+      "argv": [
+        "C:/Users/epenc/AppData/Local/Programs/Python/Python313/python.exe",
+        "-B",
+        "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\GOVERNANCE-REVALIDATION-EXECUTION-01\\CANONICAL-DISCOVERY-TOOL\\.antigravity\\scripts\\verify_module_id.py",
+        ".",
+        "--check-report",
+        "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\GOVERNANCE-REVALIDATION-EXECUTION-01\\ACL-NEG-CHECK-05.report.txt"
+      ],
+      "cwd": "C:\\Users\\epenc\\.codex\\worktrees\\pvg-ct-handoff\\ERP-vNext-git",
+      "actual_exit": 0,
+      "stdout": "RAPOR GEÇERLİ: sonuç: geçti\r\n",
+      "stderr": "",
+      "stdout_sha256": "4f4c37bf1f4da20a9e4677e9142d523e340011bb9334660d4be362d2d6dce635",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "report_sha256": "c3b73e00bd1746b0d48d36bc1aa7375cc85e0eeef58bae16f123b76f0c99c8a2",
+      "footer_sha256": "f9f69f8fc12b9e753e2c69e647292dc7b70ae3b0d3cf82ca303502d492257639",
+      "normalization_only": "CRLF to LF; no other byte changes",
+      "canonical_tool_git_lf_sha256": "72d27f77dcf4aa6c40cf6bd6c44808fe79b15c9911f4cae835da637e0763368f",
+      "gate_actual_exit": 0,
+      "gate_capture_sha256": "4a7b0e38e76ddf1ec664ecc3c59ffc32519ccd05eff62d7b7e3e77c465dbdab6",
+      "interpretation": "Report integrity0 is distinct from gate05 actual0. Both measured; no Root preparation/measurement GO inferred."
+    },
+    "full_report": "PQG RAPORU v1\nprompt-sha256: 3b4d7ae4c92279495d241dc31b0c5d3a2d9de50107f1c67ec809ffeeefad9f26\nkip: DAĞITIM DENETİMİ\nwp: WP-0230-DL12-ACL-NEG-01 · prompt WP-0230-DL12-ACL-NEG-01 v1.1 · risk HIGH · sınıf ürün\nkaynak-paketi-sha256: 58be687145b8b4caab9c3e1258237b608f8b84a02255d68eb35955cf72a2ff5c · 39 dosya\nBİLGİ sözleşme: 2 alıntı Expected HEAD'de birebir denetlendi\nBİLGİ dilim: DL-12 · paketin 12 diliminden\nBİLGİ dağıtım kapısı (S-5): bu sürümün dalda ya da main'deki incelemesi geçerli (execution/domains/pharmacovigilance/module-packs/MOD-0230-case-intake-triage.md)\nBİLGİ dağıtım kapısı (S-5): dal onayı (S-115): 2 inceleme satırı henüz main'de değil — insan adımı modül PR'ında ölçülür (execution/domains/pharmacovigilance/module-packs/MOD-0230-case-intake-triage.md)\nBİLGİ kuyruk: DAĞITILABİLİR WP-0230-DL12-ACL-NEG-01: READY\nBİLGİ YÜRÜRLÜK: yerel origin/main 85e3b1eeca0e04c8089604cb04f85c1227b2c7a8 — kayıtlı\nsonuç: geçti\nçıkış: 0\nrapor-sha256: f9f69f8fc12b9e753e2c69e647292dc7b70ae3b0d3cf82ca303502d492257639\n",
+    "final_checks": {
+      "utc": "2026-11-27T21:55:09.377777+00:00",
+      "R": {
+        "HEAD": "ed258afa5169f584e7e8d6e7219b95a405a6c796",
+        "branch": "chore/ct/pvg-ct-01",
+        "status": ""
+      },
+      "cases": [
+        {
+          "case": "NEG01",
+          "HEAD": "c7d550e0d70c790dec042a941f66d596200f302c",
+          "branch": "feature/pvg/mod-0230-acl-neg-01",
+          "status": "",
+          "matrix_record_pin_count": 7,
+          "pins": [
+            {
+              "path": "scripts/known_failures.py",
+              "sha256": "a445175cdf995d928b176760d8ffa75b57d08f3d74de49741c8ca43cb24acf78",
+              "bytes": 45237,
+              "matches_matrix_union": true
+            },
+            {
+              "path": "services/Diten.PvgService/tests/Diten.PvgService.Api.Tests/Diten.PvgService.Api.Tests.csproj",
+              "sha256": "278406f96cb884227448f0f04b57acc86839823b73e10050ced69ef9e74bf666",
+              "bytes": 1187,
+              "matches_matrix_union": true
+            },
+            {
+              "path": "services/Diten.PvgService/tests/Diten.PvgService.Api.Tests/Persistence/PvgMongoTestHarness.cs",
+              "sha256": "f8a91d03ab788143a62b2578f774d74c76b847e3a3fbb7a513f6edf06a78b053",
+              "bytes": 15302,
+              "matches_matrix_union": true
+            },
+            {
+              "path": "services/Diten.PvgService/tests/Diten.PvgService.Api.Tests/Persistence/PvgPersistenceBoundaryScanTests.cs",
+              "sha256": "763b3305f1207d7228e099437babc87bafb8140d43956b46b6aaf8933bba068a",
+              "bytes": 20240,
+              "matches_matrix_union": true
+            },
+            {
+              "path": "services/Diten.PvgService/tests/Diten.PvgService.Api.Tests/PvgServiceApiHostTests.cs",
+              "sha256": "8d6fd5e657e13e82a22199bb876f22b7fb9d6e1ad556148a65d8ce7a9328f528",
+              "bytes": 145788,
+              "matches_matrix_union": true
+            },
+            {
+              "path": "tests/known-failures-items.json",
+              "sha256": "7d3b08428aa4cccd10ab00cca3fb0453604fd9184bf0ba8129d83aed369acf21",
+              "bytes": 15697,
+              "matches_matrix_union": true
+            },
+            {
+              "path": "tests/known-failures.tsv",
+              "sha256": "d921ea1f9dd1241661cadd364f6461dfb4bb05580e693e29783235e9fc1bf0f4",
+              "bytes": 3676,
+              "matches_matrix_union": true
+            }
+          ]
+        },
+        {
+          "case": "NEG02",
+          "HEAD": "c7d550e0d70c790dec042a941f66d596200f302c",
+          "branch": "feature/pvg/mod-0230-acl-neg-02",
+          "status": "",
+          "matrix_record_pin_count": 7,
+          "pins": [
+            {
+              "path": "scripts/known_failures.py",
+              "sha256": "a445175cdf995d928b176760d8ffa75b57d08f3d74de49741c8ca43cb24acf78",
+              "bytes": 45237,
+              "matches_matrix_union": true
+            },
+            {
+              "path": "services/Diten.PvgService/tests/Diten.PvgService.Api.Tests/Diten.PvgService.Api.Tests.csproj",
+              "sha256": "278406f96cb884227448f0f04b57acc86839823b73e10050ced69ef9e74bf666",
+              "bytes": 1187,
+              "matches_matrix_union": true
+            },
+            {
+              "path": "services/Diten.PvgService/tests/Diten.PvgService.Api.Tests/Persistence/PvgMongoTestHarness.cs",
+              "sha256": "f8a91d03ab788143a62b2578f774d74c76b847e3a3fbb7a513f6edf06a78b053",
+              "bytes": 15302,
+              "matches_matrix_union": true
+            },
+            {
+              "path": "services/Diten.PvgService/tests/Diten.PvgService.Api.Tests/Persistence/PvgPersistenceBoundaryScanTests.cs",
+              "sha256": "763b3305f1207d7228e099437babc87bafb8140d43956b46b6aaf8933bba068a",
+              "bytes": 20240,
+              "matches_matrix_union": true
+            },
+            {
+              "path": "services/Diten.PvgService/tests/Diten.PvgService.Api.Tests/PvgServiceApiHostTests.cs",
+              "sha256": "8d6fd5e657e13e82a22199bb876f22b7fb9d6e1ad556148a65d8ce7a9328f528",
+              "bytes": 145788,
+              "matches_matrix_union": true
+            },
+            {
+              "path": "tests/known-failures-items.json",
+              "sha256": "7d3b08428aa4cccd10ab00cca3fb0453604fd9184bf0ba8129d83aed369acf21",
+              "bytes": 15697,
+              "matches_matrix_union": true
+            },
+            {
+              "path": "tests/known-failures.tsv",
+              "sha256": "d921ea1f9dd1241661cadd364f6461dfb4bb05580e693e29783235e9fc1bf0f4",
+              "bytes": 3676,
+              "matches_matrix_union": true
+            }
+          ]
+        },
+        {
+          "case": "NEG03",
+          "HEAD": "c7d550e0d70c790dec042a941f66d596200f302c",
+          "branch": "feature/pvg/mod-0230-acl-neg-03",
+          "status": "",
+          "matrix_record_pin_count": 7,
+          "pins": [
+            {
+              "path": "scripts/known_failures.py",
+              "sha256": "a445175cdf995d928b176760d8ffa75b57d08f3d74de49741c8ca43cb24acf78",
+              "bytes": 45237,
+              "matches_matrix_union": true
+            },
+            {
+              "path": "services/Diten.PvgService/tests/Diten.PvgService.Api.Tests/Diten.PvgService.Api.Tests.csproj",
+              "sha256": "278406f96cb884227448f0f04b57acc86839823b73e10050ced69ef9e74bf666",
+              "bytes": 1187,
+              "matches_matrix_union": true
+            },
+            {
+              "path": "services/Diten.PvgService/tests/Diten.PvgService.Api.Tests/Persistence/PvgMongoTestHarness.cs",
+              "sha256": "f8a91d03ab788143a62b2578f774d74c76b847e3a3fbb7a513f6edf06a78b053",
+              "bytes": 15302,
+              "matches_matrix_union": true
+            },
+            {
+              "path": "services/Diten.PvgService/tests/Diten.PvgService.Api.Tests/Persistence/PvgPersistenceBoundaryScanTests.cs",
+              "sha256": "763b3305f1207d7228e099437babc87bafb8140d43956b46b6aaf8933bba068a",
+              "bytes": 20240,
+              "matches_matrix_union": true
+            },
+            {
+              "path": "services/Diten.PvgService/tests/Diten.PvgService.Api.Tests/PvgServiceApiHostTests.cs",
+              "sha256": "8d6fd5e657e13e82a22199bb876f22b7fb9d6e1ad556148a65d8ce7a9328f528",
+              "bytes": 145788,
+              "matches_matrix_union": true
+            },
+            {
+              "path": "tests/known-failures-items.json",
+              "sha256": "7d3b08428aa4cccd10ab00cca3fb0453604fd9184bf0ba8129d83aed369acf21",
+              "bytes": 15697,
+              "matches_matrix_union": true
+            },
+            {
+              "path": "tests/known-failures.tsv",
+              "sha256": "d921ea1f9dd1241661cadd364f6461dfb4bb05580e693e29783235e9fc1bf0f4",
+              "bytes": 3676,
+              "matches_matrix_union": true
+            }
+          ]
+        },
+        {
+          "case": "NEG04",
+          "HEAD": "c7d550e0d70c790dec042a941f66d596200f302c",
+          "branch": "feature/pvg/mod-0230-acl-neg-04",
+          "status": "",
+          "matrix_record_pin_count": 7,
+          "pins": [
+            {
+              "path": "scripts/known_failures.py",
+              "sha256": "a445175cdf995d928b176760d8ffa75b57d08f3d74de49741c8ca43cb24acf78",
+              "bytes": 45237,
+              "matches_matrix_union": true
+            },
+            {
+              "path": "services/Diten.PvgService/tests/Diten.PvgService.Api.Tests/Diten.PvgService.Api.Tests.csproj",
+              "sha256": "278406f96cb884227448f0f04b57acc86839823b73e10050ced69ef9e74bf666",
+              "bytes": 1187,
+              "matches_matrix_union": true
+            },
+            {
+              "path": "services/Diten.PvgService/tests/Diten.PvgService.Api.Tests/Persistence/PvgMongoTestHarness.cs",
+              "sha256": "f8a91d03ab788143a62b2578f774d74c76b847e3a3fbb7a513f6edf06a78b053",
+              "bytes": 15302,
+              "matches_matrix_union": true
+            },
+            {
+              "path": "services/Diten.PvgService/tests/Diten.PvgService.Api.Tests/Persistence/PvgPersistenceBoundaryScanTests.cs",
+              "sha256": "763b3305f1207d7228e099437babc87bafb8140d43956b46b6aaf8933bba068a",
+              "bytes": 20240,
+              "matches_matrix_union": true
+            },
+            {
+              "path": "services/Diten.PvgService/tests/Diten.PvgService.Api.Tests/PvgServiceApiHostTests.cs",
+              "sha256": "8d6fd5e657e13e82a22199bb876f22b7fb9d6e1ad556148a65d8ce7a9328f528",
+              "bytes": 145788,
+              "matches_matrix_union": true
+            },
+            {
+              "path": "tests/known-failures-items.json",
+              "sha256": "7d3b08428aa4cccd10ab00cca3fb0453604fd9184bf0ba8129d83aed369acf21",
+              "bytes": 15697,
+              "matches_matrix_union": true
+            },
+            {
+              "path": "tests/known-failures.tsv",
+              "sha256": "d921ea1f9dd1241661cadd364f6461dfb4bb05580e693e29783235e9fc1bf0f4",
+              "bytes": 3676,
+              "matches_matrix_union": true
+            }
+          ]
+        },
+        {
+          "case": "NEG05",
+          "HEAD": "c7d550e0d70c790dec042a941f66d596200f302c",
+          "branch": "feature/pvg/mod-0230-acl-neg-05",
+          "status": "",
+          "matrix_record_pin_count": 5,
+          "pins": [
+            {
+              "path": "scripts/known_failures.py",
+              "sha256": "a445175cdf995d928b176760d8ffa75b57d08f3d74de49741c8ca43cb24acf78",
+              "bytes": 45237,
+              "matches_matrix_union": true
+            },
+            {
+              "path": "services/Diten.PvgService/tests/Diten.PvgService.Api.Tests/Diten.PvgService.Api.Tests.csproj",
+              "sha256": "278406f96cb884227448f0f04b57acc86839823b73e10050ced69ef9e74bf666",
+              "bytes": 1187,
+              "matches_matrix_union": true
+            },
+            {
+              "path": "services/Diten.PvgService/tests/Diten.PvgService.Api.Tests/Persistence/PvgMongoTestHarness.cs",
+              "sha256": "f8a91d03ab788143a62b2578f774d74c76b847e3a3fbb7a513f6edf06a78b053",
+              "bytes": 15302,
+              "matches_matrix_union": true
+            },
+            {
+              "path": "services/Diten.PvgService/tests/Diten.PvgService.Api.Tests/Persistence/PvgPersistenceBoundaryScanTests.cs",
+              "sha256": "763b3305f1207d7228e099437babc87bafb8140d43956b46b6aaf8933bba068a",
+              "bytes": 20240,
+              "matches_matrix_union": true
+            },
+            {
+              "path": "services/Diten.PvgService/tests/Diten.PvgService.Api.Tests/PvgServiceApiHostTests.cs",
+              "sha256": "8d6fd5e657e13e82a22199bb876f22b7fb9d6e1ad556148a65d8ce7a9328f528",
+              "bytes": 145788,
+              "matches_matrix_union": true
+            },
+            {
+              "path": "tests/known-failures-items.json",
+              "sha256": "7d3b08428aa4cccd10ab00cca3fb0453604fd9184bf0ba8129d83aed369acf21",
+              "bytes": 15697,
+              "matches_matrix_union": true
+            },
+            {
+              "path": "tests/known-failures.tsv",
+              "sha256": "d921ea1f9dd1241661cadd364f6461dfb4bb05580e693e29783235e9fc1bf0f4",
+              "bytes": 3676,
+              "matches_matrix_union": true
+            }
+          ]
+        },
+        {
+          "case": "NEG06",
+          "HEAD": "c7d550e0d70c790dec042a941f66d596200f302c",
+          "branch": "feature/pvg/mod-0230-acl-neg-06",
+          "status": "",
+          "matrix_record_pin_count": 5,
+          "pins": [
+            {
+              "path": "scripts/known_failures.py",
+              "sha256": "a445175cdf995d928b176760d8ffa75b57d08f3d74de49741c8ca43cb24acf78",
+              "bytes": 45237,
+              "matches_matrix_union": true
+            },
+            {
+              "path": "services/Diten.PvgService/tests/Diten.PvgService.Api.Tests/Diten.PvgService.Api.Tests.csproj",
+              "sha256": "278406f96cb884227448f0f04b57acc86839823b73e10050ced69ef9e74bf666",
+              "bytes": 1187,
+              "matches_matrix_union": true
+            },
+            {
+              "path": "services/Diten.PvgService/tests/Diten.PvgService.Api.Tests/Persistence/PvgMongoTestHarness.cs",
+              "sha256": "f8a91d03ab788143a62b2578f774d74c76b847e3a3fbb7a513f6edf06a78b053",
+              "bytes": 15302,
+              "matches_matrix_union": true
+            },
+            {
+              "path": "services/Diten.PvgService/tests/Diten.PvgService.Api.Tests/Persistence/PvgPersistenceBoundaryScanTests.cs",
+              "sha256": "763b3305f1207d7228e099437babc87bafb8140d43956b46b6aaf8933bba068a",
+              "bytes": 20240,
+              "matches_matrix_union": true
+            },
+            {
+              "path": "services/Diten.PvgService/tests/Diten.PvgService.Api.Tests/PvgServiceApiHostTests.cs",
+              "sha256": "8d6fd5e657e13e82a22199bb876f22b7fb9d6e1ad556148a65d8ce7a9328f528",
+              "bytes": 145788,
+              "matches_matrix_union": true
+            },
+            {
+              "path": "tests/known-failures-items.json",
+              "sha256": "7d3b08428aa4cccd10ab00cca3fb0453604fd9184bf0ba8129d83aed369acf21",
+              "bytes": 15697,
+              "matches_matrix_union": true
+            },
+            {
+              "path": "tests/known-failures.tsv",
+              "sha256": "d921ea1f9dd1241661cadd364f6461dfb4bb05580e693e29783235e9fc1bf0f4",
+              "bytes": 3676,
+              "matches_matrix_union": true
+            }
+          ]
+        },
+        {
+          "case": "NEG07",
+          "HEAD": "c7d550e0d70c790dec042a941f66d596200f302c",
+          "branch": "feature/pvg/mod-0230-acl-neg-07",
+          "status": "",
+          "matrix_record_pin_count": 5,
+          "pins": [
+            {
+              "path": "scripts/known_failures.py",
+              "sha256": "a445175cdf995d928b176760d8ffa75b57d08f3d74de49741c8ca43cb24acf78",
+              "bytes": 45237,
+              "matches_matrix_union": true
+            },
+            {
+              "path": "services/Diten.PvgService/tests/Diten.PvgService.Api.Tests/Diten.PvgService.Api.Tests.csproj",
+              "sha256": "278406f96cb884227448f0f04b57acc86839823b73e10050ced69ef9e74bf666",
+              "bytes": 1187,
+              "matches_matrix_union": true
+            },
+            {
+              "path": "services/Diten.PvgService/tests/Diten.PvgService.Api.Tests/Persistence/PvgMongoTestHarness.cs",
+              "sha256": "f8a91d03ab788143a62b2578f774d74c76b847e3a3fbb7a513f6edf06a78b053",
+              "bytes": 15302,
+              "matches_matrix_union": true
+            },
+            {
+              "path": "services/Diten.PvgService/tests/Diten.PvgService.Api.Tests/Persistence/PvgPersistenceBoundaryScanTests.cs",
+              "sha256": "763b3305f1207d7228e099437babc87bafb8140d43956b46b6aaf8933bba068a",
+              "bytes": 20240,
+              "matches_matrix_union": true
+            },
+            {
+              "path": "services/Diten.PvgService/tests/Diten.PvgService.Api.Tests/PvgServiceApiHostTests.cs",
+              "sha256": "8d6fd5e657e13e82a22199bb876f22b7fb9d6e1ad556148a65d8ce7a9328f528",
+              "bytes": 145788,
+              "matches_matrix_union": true
+            },
+            {
+              "path": "tests/known-failures-items.json",
+              "sha256": "7d3b08428aa4cccd10ab00cca3fb0453604fd9184bf0ba8129d83aed369acf21",
+              "bytes": 15697,
+              "matches_matrix_union": true
+            },
+            {
+              "path": "tests/known-failures.tsv",
+              "sha256": "d921ea1f9dd1241661cadd364f6461dfb4bb05580e693e29783235e9fc1bf0f4",
+              "bytes": 3676,
+              "matches_matrix_union": true
+            }
+          ]
+        },
+        {
+          "case": "NEG08",
+          "HEAD": "c7d550e0d70c790dec042a941f66d596200f302c",
+          "branch": "feature/pvg/mod-0230-acl-neg-08",
+          "status": "",
+          "matrix_record_pin_count": 5,
+          "pins": [
+            {
+              "path": "scripts/known_failures.py",
+              "sha256": "a445175cdf995d928b176760d8ffa75b57d08f3d74de49741c8ca43cb24acf78",
+              "bytes": 45237,
+              "matches_matrix_union": true
+            },
+            {
+              "path": "services/Diten.PvgService/tests/Diten.PvgService.Api.Tests/Diten.PvgService.Api.Tests.csproj",
+              "sha256": "278406f96cb884227448f0f04b57acc86839823b73e10050ced69ef9e74bf666",
+              "bytes": 1187,
+              "matches_matrix_union": true
+            },
+            {
+              "path": "services/Diten.PvgService/tests/Diten.PvgService.Api.Tests/Persistence/PvgMongoTestHarness.cs",
+              "sha256": "f8a91d03ab788143a62b2578f774d74c76b847e3a3fbb7a513f6edf06a78b053",
+              "bytes": 15302,
+              "matches_matrix_union": true
+            },
+            {
+              "path": "services/Diten.PvgService/tests/Diten.PvgService.Api.Tests/Persistence/PvgPersistenceBoundaryScanTests.cs",
+              "sha256": "763b3305f1207d7228e099437babc87bafb8140d43956b46b6aaf8933bba068a",
+              "bytes": 20240,
+              "matches_matrix_union": true
+            },
+            {
+              "path": "services/Diten.PvgService/tests/Diten.PvgService.Api.Tests/PvgServiceApiHostTests.cs",
+              "sha256": "8d6fd5e657e13e82a22199bb876f22b7fb9d6e1ad556148a65d8ce7a9328f528",
+              "bytes": 145788,
+              "matches_matrix_union": true
+            },
+            {
+              "path": "tests/known-failures-items.json",
+              "sha256": "7d3b08428aa4cccd10ab00cca3fb0453604fd9184bf0ba8129d83aed369acf21",
+              "bytes": 15697,
+              "matches_matrix_union": true
+            },
+            {
+              "path": "tests/known-failures.tsv",
+              "sha256": "d921ea1f9dd1241661cadd364f6461dfb4bb05580e693e29783235e9fc1bf0f4",
+              "bytes": 3676,
+              "matches_matrix_union": true
+            }
+          ]
+        }
+      ],
+      "pins": {
+        "execution/domains/pharmacovigilance/work-packs/prompts/WP-0230-DL12-ACL-NEG-01-v1.1.md": "3b4d7ae4c92279495d241dc31b0c5d3a2d9de50107f1c67ec809ffeeefad9f26",
+        "docs/records/reviews/MOD-0230/prompts/WP-0230-DL12-ACL-NEG-01-v1.1-review-02.md": "90835fd008c797a5b6d0ee3c1074cc6512f00fb9a7600788c4f5ee3c66591945",
+        "execution/domains/pharmacovigilance/module-packs/MOD-0230-case-intake-triage.md": "0fe3f57a827ea2977a170b6b98865536b70ea221e9975f760bb669a891c09bb9",
+        "execution/domains/pharmacovigilance/domain-config.md": "b36529bae0057f9a7324004fb5e9c9ce91d154c3054222733337134ad904ce0a",
+        "scripts/prompt_gate.py": "1179bb3692094d8a8b344ac574dc318efd6f4444b047d6c849570db90f28886f",
+        "scripts/pack_approval.py": "b90a9b22d7aa35d19d63ea9e54d1eaaf0c9a3bbcca4f9853c37bc7f5068687f6"
+      },
+      "queue_target_rows": [
+        "WP-0230-DL12-ACL-NEG-01\tMOD-0230 DL-12 AC-45 — donmuş author F için sekiz bağımsız scratch negatif ve exact kaynak restore GREEN; yeni ürün düzeltmesi değil\tMOD-0230\tREADY\tPVG CT\tWP-0230-DL12-PREP-WIN\t-\t2026-11-27\tdocs/records/audits/2026-11/pvg-acl-neg-01/DOR.md\t-"
+      ],
+      "matrix_sha256": "4d781503699cf5a1c67e33dc44bcaa353d6253da9fa711ebf2332571e061229e"
+    },
+    "previous_gate04_actual_exit": 1,
+    "wrapper05_sha256": "b245675ed06441ab31eaa9d0fd1981da4754ec5de86b16ddd29b888e8b2e5137",
+    "evidence_sha256": {
+      "ACL-NEG-CHECK-05.started.json": "51dc6aafb5b4165c8ef67960672ca5ef51be5ec59194837cbc9f65017ea6eae6",
+      "ACL-NEG-CHECK-05-INTEGRITY-01.json": "0f9dfbfbabeb7e9e8e4e9b791543e0304b232b028df8efaa34b0eb7c2628b723",
+      "ACL-NEG-CONTROL-TRANSPORT-REVIEW-01.md": "bce54d49f8194dbec0110eccd94ad03ee8795bf7590f98517e3014f3f3cdb4cc"
+    }
+  },
+  "condition_checks": {
+    "canonical_report_success": true,
+    "prompt_exact": true,
+    "sourcepack39": true,
+    "quotes2": true,
+    "DL12": true,
+    "pack_review_valid": true,
+    "deferred2": true,
+    "target_READY": true,
+    "inforce": true,
+    "normal_cli_unprepared": true
+  },
+  "limits": {
+    "no_gate_rerun_kill_or_network_probe": true,
+    "no_test_SDK_native_ACL_or_observer_producer_execution": true,
+    "no_repository_Git_approval_pack_guard_mutation": true,
+    "child_control_only": "GODEBUG=http2client=0 recorded in started receipt; existing GODEBUG fails closed; worker SDK/test environment not altered.",
+    "HTTP2_failure_causality_proven": false,
+    "prior_gate04_actual1_preserved": true,
+    "metadata_writes_while_final_checks": false,
+    "no_global_queue_PASS_ACCEPTED_Done_E2_liveE4_claim": true,
+    "Root_phase_GO": false,
+    "matrix_union_scope": "Seven consistent paths hashed in all eight worktrees, 56 actual matches. Original matrix row counts7/5 preserved. This is not a new full filesystem inventory."
+  }
+}
