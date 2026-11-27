@@ -1,0 +1,72 @@
+{
+  "product_F": "c97efc9b3683f90dfa09650f9be875deb9b26cfc",
+  "normal_F_input_condition": "SATISFIED; independent review UYGUN adopted by Root",
+  "review_scope": "Normal author F only; eight negatives, Unix, E2 acceptance and S86 remain pending",
+  "external_original_artifacts": [
+    {
+      "path": "C:/Users/epenc/.codex/visualizations/2026/11/20/01a1f7d8-bf54-7703-ae91-a8ba29312b0d/acl-win-r1-01/AUTHOR-HANDOFF-03.md",
+      "bytes": 5619,
+      "sha256": "da56117c0c8480b450939ca26f410a58951216148c066a22d28a12fc84015f77"
+    },
+    {
+      "path": "C:/Users/epenc/.codex/visualizations/2026/11/20/01a1f7d8-bf54-7703-ae91-a8ba29312b0d/acl-win-r1-01/evidence/author-final-manifest-03.json",
+      "bytes": 121123,
+      "sha256": "4f5e461996e9916f17a83c5c0a71501f396c35b74478aff35c1307f6f18ca1f0"
+    },
+    {
+      "path": "C:/Users/epenc/.codex/visualizations/2026/11/20/01a1f7d8-bf54-7703-ae91-a8ba29312b0d/acl-win-r1-01/evidence/evidence-index-03.json",
+      "bytes": 14091,
+      "sha256": "31e28157f3b26485d1d864ecbce678d0a5f198ff96c97429c345c78441964e44"
+    },
+    {
+      "path": "C:/Users/epenc/.codex/visualizations/2026/11/20/01a1f7d8-bf54-7703-ae91-a8ba29312b0d/verification-raw/pvg-pr460-main-merge-01/GOVERNANCE-REVALIDATION-EXECUTION-01/ACL-R1-INDEPENDENT-SOURCE-REVIEW-02.md",
+      "bytes": 6414,
+      "sha256": "3800c96e48d50b1841f1af0d4fbd694a8d78e098d41fca554543ff80ce868d45"
+    },
+    {
+      "path": "C:/Users/epenc/.codex/visualizations/2026/11/20/01a1f7d8-bf54-7703-ae91-a8ba29312b0d/verification-raw/pvg-pr460-main-merge-01/GOVERNANCE-REVALIDATION-EXECUTION-01/ACL-R1-INDEPENDENT-SOURCE-REVIEW-02.proof.json",
+      "bytes": 6935,
+      "sha256": "149b3bef326bf5564a25355ec1ceec46faa72479f6d01033943aa1d665db0a31"
+    },
+    {
+      "path": "C:/Users/epenc/.codex/visualizations/2026/11/20/01a1f7d8-bf54-7703-ae91-a8ba29312b0d/verification-raw/pvg-pr460-main-merge-01/GOVERNANCE-REVALIDATION-EXECUTION-01/ACL-R1-NORMAL-GREEN-INDEPENDENT-REVIEW-01.md",
+      "bytes": 8032,
+      "sha256": "060965f29c40b01872698865e425485f0fd64892e73af6bd880c529aa9792818"
+    },
+    {
+      "path": "C:/Users/epenc/.codex/visualizations/2026/11/20/01a1f7d8-bf54-7703-ae91-a8ba29312b0d/verification-raw/pvg-pr460-main-merge-01/GOVERNANCE-REVALIDATION-EXECUTION-01/ACL-R1-NORMAL-GREEN-INDEPENDENT-REVIEW-01.proof.json",
+      "bytes": 320160,
+      "sha256": "02f90e85e9a3d1e7bbc1a5895e82a0d44726eb3f5b226fbcde9983b4f85d8edd"
+    },
+    {
+      "path": "C:/Users/epenc/.codex/visualizations/2026/11/20/01a1f7d8-bf54-7703-ae91-a8ba29312b0d/acl-win-r1-01/results/target-03/acl-target.trx",
+      "bytes": 3184,
+      "sha256": "2afea5033708bc59380f6360e3e7b0c5799057bcdb1eb8cadcf058d2494543f6"
+    },
+    {
+      "path": "C:/Users/epenc/.codex/visualizations/2026/11/20/01a1f7d8-bf54-7703-ae91-a8ba29312b0d/acl-win-r1-01/results/full/api-full.trx",
+      "bytes": 782239,
+      "sha256": "6360adbfcdc42a86839575e741a7e5c27663319e7f70e8026b03b6990ce8d19b"
+    },
+    {
+      "path": "C:/Users/epenc/.codex/visualizations/2026/11/20/01a1f7d8-bf54-7703-ae91-a8ba29312b0d/verification-raw/pvg-pr460-main-merge-01/GOVERNANCE-REVALIDATION-EXECUTION-01/ACL-R1-ROOT-FULL-GREEN-REMEASUREMENT-01.json",
+      "bytes": 1256,
+      "sha256": "f52bf0d8435bee67e56c3d24915398c16a5dddbc3b47a02eb33f00149110d736"
+    }
+  ],
+  "preserved_final_binaries": [
+    {
+      "original": "C:/Users/epenc/.codex/worktrees/pvg-acl-win-r1/ERP-vNext-git/services/Diten.PvgService/tests/Diten.PvgService.Api.Tests/bin/Debug/net8.0/Diten.PvgService.Api.Tests.dll",
+      "preserved": "C:/Users/epenc/.codex/visualizations/2026/11/20/01a1f7d8-bf54-7703-ae91-a8ba29312b0d/verification-raw/pvg-pr460-main-merge-01/GOVERNANCE-REVALIDATION-EXECUTION-01/ACL-R1-FINAL-F-PRESERVED-01.dll",
+      "bytes": 643584,
+      "sha256": "2ee23ec1680963caa97237b23d893c92fcbf4f40f1bc6401cc7621070f7ce89c"
+    },
+    {
+      "original": "C:/Users/epenc/.codex/worktrees/pvg-acl-win-r1/ERP-vNext-git/services/Diten.PvgService/tests/Diten.PvgService.Api.Tests/bin/Debug/net8.0/Diten.PvgService.Api.Tests.pdb",
+      "preserved": "C:/Users/epenc/.codex/visualizations/2026/11/20/01a1f7d8-bf54-7703-ae91-a8ba29312b0d/verification-raw/pvg-pr460-main-merge-01/GOVERNANCE-REVALIDATION-EXECUTION-01/ACL-R1-FINAL-F-PRESERVED-01.pdb",
+      "bytes": 149228,
+      "sha256": "5bcb1ca6e6b95aff251b70d7078d9ca5ad250a7069042642bbef8423d55964c4"
+    }
+  ],
+  "raw_proof_not_embedded_in_sourcepack": "Worker/reviewer must read exact pinned originals; metadata pin record is not substitute for raw evidence."
+}
