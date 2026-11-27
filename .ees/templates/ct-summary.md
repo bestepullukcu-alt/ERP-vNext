@@ -1,14 +1,15 @@
 # Şablon — kulenin sahibe raporu
 
 Kim yazar: kule (kart T37). Ne zaman: açılışta ve durum sorulunca; rapor tek mesajdır. Raporda hat "takım" diye anılır.
-Sıra değişmez: Uyarı (yalnız aşağıdaki dört durumda) · Sizden beklenenler · çizgi · Kule · Takımlar · MVP · Biten · Sırada ·
-Dikkat (yalnız varsa) · Ayrıntı (yalnız sahip "ayrıntı" deyince).
+Sıra değişmez: Uyarı (yalnız aşağıdaki dört durumda) · Sizden beklenenler · çizgi · Kule · İlk açılış (yalnız kaydın
+kurulduğu raporda) · Takımlar · MVP · Biten · Sırada · Dikkat (yalnız varsa) · Ayrıntı (yalnız sahip "ayrıntı" deyince).
 
 ## Doldurma kuralları
 - **Sayılar elle yazılmaz, tahmin edilmez.** Takım başına sayılar takımın kayda yazdığı bildirimden aynen alınır;
   bildirilmeyen alana "bildirilmedi" yazılır. Takım sayısı ve MVP sayısı kayıttan okunur. Yaklaşık işareti (~) yok.
 - **Boş bölüm yazılmaz,** başlığıyla birlikte. Tek istisna: bekleyen iş yoksa "Sizden beklenenler" yerine tek cümle:
-  "Şu an sizden bir şey beklenmiyor." Raporun sonuna kapanış açıklaması ya da not yazılmaz.
+  "Şu an sizden bir şey beklenmiyor." Raporun sonuna kapanış açıklaması ya da not yazılmaz: mesaj raporun son satırıyla
+  biter; kurulum dökümü, depo ölçümü, öneri ya da "isterseniz…" cümlesi eklenmez.
 - **Uyarı:** raporun en üst satırı, durum başına tek cümle; yalnız şu dört durumda:
   (1) kayıt kulenin dışında değişmiş: kulenin yazmadığı dosya ya da girdi, yerinde değişmiş girdi, eksik dosya; kayıtta
   12'den çok açık takım ya da iki takımda aynı modül. Uyarı DEĞİLDİR: takımın kendi hat dosyasındaki girdileri; planlama
@@ -46,6 +47,9 @@ Dikkat (yalnız varsa) · Ayrıntı (yalnız sahip "ayrıntı" deyince).
     yazısıyla birebir aynıdır ve kendini açıklar (ör. "Masraf formu (KURGU-02): öne alınsın"); `owner-question.md`
     madde 4'ün kısa sözcüğü yerine budur.
 - **Kule:** tek satır: "N takım açık (en çok 12) · kayıt SS:DD'de okundu"; N kapanmamış her takımdır (tanımı kule komutunda), durdurulmuş dahil.
+- **İlk açılış:** yalnız kaydın kurulduğu raporda, "Kule" satırının hemen altında tek satır: "İlk açılış: kayıt kuruldu ·
+  sessizlik süresi N saat". Ne kurulduğunun dökümü ve klasör ya da dosya yolu yazılmaz; yalnız sahip "ayrıntı" deyince
+  Ayrıntı'da görünür. Sonraki raporlarda bu satır yoktur.
 - **Takımlar tablosu:** sütunlar tam olarak MVP | Modül | Kimde | İlerleme | Durum | Son haber.
   - MVP: takımın MVP'si; yoksa "—". Modül: "MOD-0359 · Kurullar ve komiteler" biçiminde, numara ve ad.
   - Kimde: "Ad (G-02)"; ad özel yerdeki kod–kişi listesinden okunur; liste yoksa ya da kod listede yoksa yalnız kod.
@@ -67,7 +71,8 @@ Dikkat (yalnız varsa) · Ayrıntı (yalnız sahip "ayrıntı" deyince).
   tarihi kule kaydındaki bakım denetimi `karar` girdisinden, hiç yoksa kulenin başlangıç tarihinden; denetimi sahip başlatır; `.ees/standards/ees-change.md` EC11): kule modül kapanışında ve 14 günden sonra hatırlatır; (d) kulenin çalıştığı kopya ana dalın gerisinde: kule
   eski kural dosyalarıyla çalışıyor olabilir (kaç kayıtlı değişiklik geride olduğu bir kez).
 - **Ayrıntı:** yalnız sahip "ayrıntı" deyince; varsayılan raporda yoktur. Takım başına biten iş · hata · süre · token ·
-  maliyet, bildirimin dosya yoluyla; kulenin kendi oturumunun süresi ve token'ı (ölçüm aracından); pilot hedefleri: dilim
+  maliyet, bildirimin dosya yoluyla; kulenin kendi oturumunun süresi ve token'ı (ölçüm aracından); kaydın kurulduğu raporda
+  kurulanların dökümü; pilot hedefleri: dilim
   (modülün bir iş parçası) ≤5 iş günü · ≤3 dokunuş (insanın araya girdiği an) · otomatik kontroller (CI) ilk denemede
   yeşil (denemede CI yok: bu hedefe "denemede yok" yazılır); her takım için "tuttu", "tutmadı: <hangisi>" ya da
   "bildirilmedi".
@@ -98,6 +103,7 @@ Sizden beklenenler
 └ [<önerilen seçenek>]  [<öteki seçenek>]   [ başka bir cevap yazın … ] [Gönder]
 ──────────
 Kule: <N> takım açık (en çok 12) · kayıt <SS:DD>'de okundu
+İlk açılış: kayıt kuruldu · sessizlik süresi <N> saat             (yalnız kaydın kurulduğu raporda)
 
 | MVP | Modül | Kimde | İlerleme | Durum | Son haber |
 |---|---|---|---|---|---|

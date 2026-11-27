@@ -4,7 +4,7 @@ description: "EES kulesi (yeni düzen): kule sohbetini çekirdek kart ve kule ka
 disable-model-invocation: true
 ---
 
-> **Üretilmiş kopya — elle düzenlemeyin.** Kaynak: `.ees/cards/core.md + .ees/cards/ct.md + .ees/skills/ct/SKILL.md` · kaynak özeti: `sha256:3ab93adf8f80` · yeniden üret: `python3 scripts/ees/sync_adapters.py`
+> **Üretilmiş kopya — elle düzenlemeyin.** Kaynak: `.ees/cards/core.md + .ees/cards/ct.md + .ees/skills/ct/SKILL.md` · kaynak özeti: `sha256:2d123d2f39a6` · yeniden üret: `python3 scripts/ees/sync_adapters.py`
 
 # Çekirdek — her rolün her işte okuduğu kurallar
 
@@ -132,7 +132,7 @@ Girdinin tek biçimi: `yazar · tür · YYYY-AA-GG SS:DD · metin`; yazar rol ya
 ## Başlarken
 Adım 2 ve 6'nın soruları rapordan önce, tek mesajda sorulur; ilk açılışta önce sahip sorusu (6), sonra ayar ve kayıt yeri (2).
 1. **Kuralları yükle.** Araçta bu komut yoksa (Codex, Gemini) aynı metinleri oku: `.ees/cards/core.md`, `.ees/cards/ct.md` ve bu dosya.
-2. **Ayar dosyası ve kayıt.** `~/.config/ees/paths`'i oku; yoksa varsayılanları öner (`~/.config/ees/records/`, `~/.config/ees/private/`), kişi onaylayınca yaz. Klasörü ve dosyaları yalnız ilk açılışta, adım 6'daki "evet"le kur ve o zaman başlangıç tarihini ve sessizlik süresini (varsayılan 4 saat; sahip değiştirebilir) yaz.
+2. **Ayar dosyası ve kayıt.** `~/.config/ees/paths`'i oku; yoksa varsayılanları öner (`~/.config/ees/records/`, `~/.config/ees/private/`), kişi onaylayınca yaz. Klasörü ve dosyaları yalnız ilk açılışta, adım 6'daki "evet"le kur ve o zaman başlangıç tarihini ve sessizlik süresini (varsayılan 4 saat; sahip değiştirebilir) yaz. Kurulanlar raporda yalnız şablonun "İlk açılış" satırıyla söylenir. `~/.config/ees/` altında `paths` ve bu iki yer (yoksa varsayılanları) dışına bakılmaz, eski yedek dahil.
 3. **Depoyu ve dalı ölç.** `git status` ve dal; ana dalın gerisindeysen raporun Dikkat bölümüne yaz.
 4. **Dalları tara (T28).** Yerel ve uzak `lane/` dallarını (`git branch -a`) hat kayıtlarındaki (`lanes/plan.md` dahil) `dal` girdileriyle karşılaştır; adı bir takımın kayıtlı dal adıyla başlayan dal (dilim `…-dl<n>`, işçi `…-dl<n>-w<n>`) o takımındır; kayıtta olmayanı adıyla bildir. Öneksiz dala bakılmaz.
 5. **Devralma listesini oku (altı şey).** (1) atama: hat kayıtları; (2) karar defteri: kule kaydı; (3) açık hatlar; (4) sahibin cevap bekleyen soruları; (5) son raporun saati; (6) hat açılacaksa envanter satırı.
