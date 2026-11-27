@@ -1,0 +1,17 @@
+{
+  "utc": "2026-11-26T13:12:31.082921+00:00",
+  "kind": "byte-identical frozen source reference for normal review ZIP; not a new executable producer or integration",
+  "producer_commit": "edb7fc2cb3e9338e5f5e4d708249e9a3c4368a66",
+  "original_git_path": "docs/records/audits/2026-11/pvg-s86-rev22-verification-01/scripts/measure-native.ps1",
+  "git_blob": "b1263ecddc4cbf136e8fe68c0ea1feff83c3266f",
+  "sha256": "2ff1369e497f4ddd14afc8ba316365dd8df44c7c5ddcf598b619fdedc113fcba",
+  "bytes": 104747,
+  "LF": 1804,
+  "CR": 0,
+  "archive_path": "docs/records/audits/2026-11/pvg-acl-source-transition-01/P4-PRODUCER-SOURCE.txt",
+  "Root_HEAD_before_archive": "11bbb833150bd7f46f92dc8e980a6411b669f1bd",
+  "source_M_of_frozen_P4": "22d30cc75b75215c6efc3094cebe0ef9c0c470b6",
+  "executed": false,
+  "product_or_producer_original_changed": false,
+  "R4_acceptance_or_integration_claim": false
+}

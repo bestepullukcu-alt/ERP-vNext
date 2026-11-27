@@ -1,0 +1,1804 @@
+#requires -Version 7.5
+<#
+.SYNOPSIS
+Collect or independently inspect S-86 evidence for the frozen MOD-0230 merge.
+.DESCRIPTION
+Collect must run inside the real M run_record.py child in a fresh isolated Windows
+checkout. The operator checks the clean checkout, network isolation, offline package
+cache and local SDK before starting the runner. It creates its --out and opens
+stdout/stderr BEFORE this child starts. No operation grants operational access.
+Use one run-<unique> for all observations; failed directories are never reused.
+The corresponding private temp directory is <PrivateParent>/s86-run-<unique>.
+Invoke pwsh -NoProfile -NonInteractive -File <absolute P script> -Mode Collect
+-SourceRoot <M> -ProducerRoot <P> -ProducerCommit <P> -ProducerSha256 <sha>
+-OutRelative docs/records/audits/2026-11/pvg-s86-rev22-verification-01/run-<unique>
+-PrivateParent <existing private external directory> -ReferenceTrx <main-push pvg-api.trx>
+-PackageCache <existing offline NuGet package directory> -ReceiptDirectory <private red directory>.
+Phase 0 input and receipt directories must be pre-provisioned outside both Git trees.
+Use locally materialized, canonical historical bytes; each archived run record and its
+stdout/stderr must be siblings. For a completed M record pass the identical -OutRelative, -PrivateParent, -ReferenceTrx,
+-PackageCache and -ReceiptDirectory as independent expected inputs. Use canonical absolute Windows
+paths and the Collect argument order shown above (including the absolute pwsh executable). A failed Collect keeps its first attempt under its original directory.
+The parent invokes and verifies scripts/run_record.py separately and checks child exit.
+Evaluate takes the same source/producer/reference pins, plus -Record <absolute
+completed run-record-v1.json>. For historical records use the original record and
+Git-byte-identical artifacts (LF). Evaluate checks real artifact bytes before
+classifying a readable stale run. Optional -NegativeObservation <external JSON>
+with -RedCase runs the SAME individual assertion on a separate negative sample. Independently run the six Phase 0 cases BEFORE any Collect:
+use -RedCase source-e3 or source-e4 with -Record and -ReceiptDirectory, or
+-RedCase missing/pid/gateway/options with -NegativeObservation and that directory.
+Semantic probes require no completed record. Supply {samples:{}}, {baseline,candidate,identity},
+{gateway,service}, or {response} respectively. HTTP objects carry numeric status
+and base64 body bytes; listener objects carry the raw handle/CIM/time/listener
+fields used by Check-Listener. For the PID negative use one valid baseline TCP listener;
+candidate changes only its integer owner. Keep all other identity and observation fields identical. Each expected rejection creates a new <case>.json
+receipt. Preserve the independent observer's raw exits and diagnostics separately.
+Do not mix receipts from different producer versions. Collect replays all six.
+A sample can never return success. Offline consistency is
+not a new live observation, a signature, or a CT decision. Raw records and their
+custody are checked independently. Scripts/run_record.py is not an attestation
+service. Keep the index, reference TRX and private raw files for re-inspection.
+Exit 0 completed collection / offline consistency; 10 stale source; 11 missing
+observation; 12 process identity; 13 Gateway result; 14 Options; 15 host or TRX;
+16 unsafe scope, malformed evidence, setup or timeout; 17 sample not live;
+18 cleanup; 19 tool/source/integrity. Inspect the identifier as well as the exit.
+#>
+[CmdletBinding()]
+param(
+    [Parameter(Mandatory)][ValidateSet('Collect','Evaluate')][string]$Mode,
+    [Parameter(Mandatory)][string]$SourceRoot,
+    [Parameter(Mandatory)][string]$ProducerRoot,
+    [Parameter(Mandatory)][ValidatePattern('^[0-9a-f]{40}$')][string]$ProducerCommit,
+    [Parameter(Mandatory)][ValidatePattern('^[0-9a-f]{64}$')][string]$ProducerSha256,
+    [string]$OutRelative, [string]$PrivateParent, [string]$Record,
+    [string]$NegativeObservation, [string]$ReferenceTrx, [string]$PackageCache, [string]$ReceiptDirectory,
+    [ValidateSet('source-e3','source-e4','missing','pid','gateway','options')][string]$RedCase
+)
+Set-StrictMode -Version Latest
+$ErrorActionPreference = 'Stop'
+$PSNativeCommandUseErrorActionPreference = $false
+$Main = '22d30cc75b75215c6efc3094cebe0ef9c0c470b6'
+$Tree = '4065b3e81dc01e8db8c4be608ad0c9fd5888aeb5'
+$Audit = 'docs/records/audits/2026-11/pvg-s86-rev22-verification-01'
+$Pack = 'execution/domains/pharmacovigilance/module-packs/MOD-0230-case-intake-triage.md'
+$PackHash = 'd20813b2a4290bc299d29c4c72fbb7c64c095908294213b820533e6fafeafd0b'
+$RunnerHash = '37bd43bae3296df1a569f73aa29d1bc15732ab703177321989aa171354ef09cf'
+$ReferenceHash = 'eb7947809ffda8d77a19305bc59d0f4fbc2e9c2e06bf8e660e51933eea964d6c'
+$Sdk = 'C:\Users\epenc\AppData\Local\Temp\pvg-ct-tools-20261120\dotnet8\dotnet.exe'
+$Python = 'C:\Users\epenc\AppData\Local\Programs\Python\Python313\python.exe'
+$Api = 'services/Diten.PvgService/src/Diten.PvgService.Api'
+$Gateway = 'gateway/Diten.ApiGateway'
+$Tests = 'services/Diten.PvgService/tests/Diten.PvgService.Api.Tests'
+$Filter = 'FullyQualifiedName~PvgServiceApiHostTests|FullyQualifiedName~PvgServiceRuntimeApprovalTests|FullyQualifiedName~PvgServiceHostEnvironmentTests'
+$Codes = @('PVG_DEPENDENCY_EVIDENCE_LINK','PVG_DEPENDENCY_FIELD_SECURITY','PVG_DEPENDENCY_INTAKE_STORE','PVG_DEPENDENCY_PERMISSION_GATE','PVG_DEPENDENCY_WORKFLOW_GATE')
+$ReportTypes = @('Literature','Other','Solicited','Spontaneous','Study')
+$ProductRoles = @('Concomitant','Suspect')
+$SourceStale = @{
+    '2398a90760bebbaeec8ae61fc19015c2eb9f0612' = 'de987a75a9b5281a43dd052a42b410106bff99ee6b973a57f4ec6fb88d4bb87b'
+    '2a1185fd5f64e8131e025911b194a3c85f85e18c' = '35a87c87c05fe997d2c36a92a6f0bd6e1194404a647ffd313055b6db8d722f70'
+}
+$Utf8 = [Text.UTF8Encoding]::new($false,$true)
+$FailureCode = 16
+$FailureId = 'SETUP'
+$SourceComparison = $null
+$Downstream = $null
+$FirstIssue = $null
+$CleanupIssues = [Collections.Generic.List[object]]::new()
+$CaptureIssues = $false
+$CleanupOnly = $false
+$Phase = 'setup'
+$CollectionStarted = $null
+$PwshExe = [Environment]::ProcessPath
+$Sentinels = @()
+$PrivateDir = $null
+$ChildEnvironment = [ordered]@{}
+$NativeFolders = $null
+$NativeReady = $false
+$OutDir = $null
+$Active = [System.Collections.Generic.List[object]]::new()
+$Processes = [ordered]@{}
+$Samples = [ordered]@{}
+$Builds = [ordered]@{}
+$RawFiles = [System.Collections.Generic.List[object]]::new()
+$Sensitive = [System.Collections.Generic.List[string]]::new()
+
+function Stop-Proof([int]$Code, [string]$Id) {
+    $script:FailureCode = $Code
+    $script:FailureId = $Id
+    if ($CaptureIssues -and -not $CleanupOnly) { Remember-Error }
+    $proofException=[InvalidOperationException]::new($Id)
+    $proofException.Data['S86Code']=$Code
+    $proofException.Data['S86Assertion']=$Id
+    throw $proofException
+}
+function Need([bool]$Condition, [int]$Code, [string]$Id) {
+    if (-not $Condition) { Stop-Proof $Code $Id }
+}
+function Full([string]$Path) {
+    Need (-not [string]::IsNullOrWhiteSpace($Path)) 16 'EMPTY_PATH'
+    Need ([IO.Path]::IsPathFullyQualified($Path) -and $Path -match '^[A-Za-z]:[\\/]') 16 'ABSOLUTE_LOCAL_PATH_REQUIRED'
+    $abs = [IO.Path]::GetFullPath($Path)
+    Need ($abs -match '^[A-Za-z]:[\\/]' -and $abs.Substring(2) -notmatch ':') 16 'NONLOCAL_OR_ALTERNATE_STREAM'
+    Need ($abs.Length -gt 3) 16 'DRIVE_ROOT'
+    $abs.TrimEnd('\','/')
+}
+function Below([string]$Path, [string]$Root) {
+    (Full $Path).StartsWith((Full $Root) + '\',[StringComparison]::OrdinalIgnoreCase)
+}
+function PlainPath([string]$Path) {
+    $canonical = Full $Path
+    Need ([IO.DriveInfo]::new([IO.Path]::GetPathRoot($canonical)).DriveType -ne [IO.DriveType]::Network) 16 'NETWORK_PATH'
+    $item = Get-Item -LiteralPath $canonical -Force
+    while ($null -ne $item) {
+        Need (-not ($item.Attributes -band [IO.FileAttributes]::ReparsePoint)) 16 'REPARSE_POINT'
+        $item = if ($item -is [IO.FileInfo]) { $item.Directory } else { $item.Parent }
+    }
+}
+function Overlaps([string]$Left,[string]$Right) {
+    ((Full $Left) -eq (Full $Right)) -or (Below $Left $Right) -or (Below $Right $Left)
+}
+function New-PathGuard([string]$Path) {
+    $file = Full $Path
+    PlainPath ([IO.Path]::GetDirectoryName($file))
+    Need (-not (Test-Path -LiteralPath $file)) 19 'OUTPUT_ALREADY_EXISTS'
+}
+function Outside([string]$Path) {
+    Need (-not (Overlaps $Path $SourceRoot) -and -not (Overlaps $Path $ProducerRoot)) 16 'EXTERNAL_SCOPE'
+    PlainPath $Path
+}
+function Check-Inputs {
+    Need (-not (Overlaps $SourceRoot $ProducerRoot)) 16 'CHECKOUT_OVERLAP'
+    if ($RedCase) {
+        Outside $ReceiptDirectory
+        $inputFile = if ($RedCase.StartsWith('source-')) { $Record } else { $NegativeObservation }
+        Outside $inputFile
+        Need ([IO.Directory]::Exists($ReceiptDirectory) -and [IO.File]::Exists($inputFile)) 16 'RED_ROLE_TYPE'
+        Need (-not (Overlaps $inputFile $ReceiptDirectory)) 16 'RED_INPUT_OUTPUT_OVERLAP'
+    } else {
+        $external=@($PrivateParent,$ReferenceTrx,$ReceiptDirectory,$PackageCache)
+        foreach ($path in $external) { Outside $path }
+        for ($i=0;$i -lt $external.Count;$i++) {
+            for ($j=0;$j -lt $i;$j++) {
+                Need (-not (Overlaps $external[$i] $external[$j])) 16 'ROLE_OVERLAP'
+            }
+        }
+        Need ([IO.Directory]::Exists($PrivateParent) -and [IO.Directory]::Exists($ReceiptDirectory) -and
+            [IO.Directory]::Exists($PackageCache) -and [IO.File]::Exists($ReferenceTrx)) 16 'ROLE_TYPE'
+        Need ($OutRelative -cmatch ('^'+[regex]::Escape($Audit)+'/run-[A-Za-z0-9][A-Za-z0-9_-]*$')) 16 'OUTPUT_SCOPE'
+        $script:OutDir=Full (Join-Path $SourceRoot $OutRelative)
+        PlainPath $OutDir
+        if ($Mode -eq 'Evaluate') {
+            Need ((Full $Record) -eq (Join-Path $OutDir 'run-record-v1.json')) 16 'RECORD_SCOPE'
+            PlainPath $Record
+        }
+    }
+}
+function Digest([string]$Path) { (Get-FileHash -LiteralPath $Path -Algorithm SHA256).Hash.ToLowerInvariant() }
+function BytesHash([byte[]]$Bytes) { [Convert]::ToHexString([Security.Cryptography.SHA256]::HashData($Bytes)).ToLowerInvariant() }
+function Utc { [datetime]::UtcNow.ToString('o') }
+function JsonFile([string]$Path) {
+    PlainPath $Path
+    Get-Content -LiteralPath $Path -Encoding utf8 -Raw | ConvertFrom-Json -AsHashtable -DateKind String
+}
+function PutJson([string]$Path,$Data) {
+    New-PathGuard $Path
+    $bytes=$Utf8.GetBytes(($Data | ConvertTo-Json -Depth 30) + [Environment]::NewLine)
+    $stream=[IO.File]::Open($Path,'CreateNew','Write','None')
+    try { $stream.Write($bytes); $stream.Flush($true) } finally { $stream.Dispose() }
+}
+function Git([string]$Root,[string[]]$Arguments) {
+    $exe = (Get-Command git -CommandType Application | Select-Object -First 1).Source
+    $rows = @(& $exe --no-optional-locks -C $Root @Arguments 2>$null)
+    Need ($LASTEXITCODE -eq 0) 19 'GIT_READ'
+    $rows
+}
+function GitBlobDigest([string]$Root,[string]$Spec) {
+    $si=[Diagnostics.ProcessStartInfo]::new()
+    $si.FileName=(Get-Command git -CommandType Application | Select-Object -First 1).Source
+    foreach ($arg in @('--no-optional-locks','-C',$Root,'cat-file','blob',$Spec)) { $si.ArgumentList.Add($arg) }
+    $si.UseShellExecute=$false
+    $si.RedirectStandardOutput=$true
+    $child=[Diagnostics.Process]::Start($si)
+    try {
+        $hash=[Convert]::ToHexString([Security.Cryptography.SHA256]::HashData($child.StandardOutput.BaseStream)).ToLowerInvariant()
+        $child.WaitForExit()
+        Need ($child.ExitCode -eq 0) 19 'GIT_BLOB_UNREADABLE'
+        return $hash
+    } finally { $child.Dispose() }
+}
+function Check-Sources {
+    Need ($IsWindows -and $ProducerCommit -cne $Main) 19 'PLATFORM_OR_PRODUCER'
+    foreach ($name in [Environment]::GetEnvironmentVariables().Keys) {
+        if ($name -match '^GIT_(DIR|WORK_TREE|INDEX_FILE|OBJECT_DIRECTORY|ALTERNATE_OBJECT_DIRECTORIES|CONFIG_COUNT|REPLACE_REF_BASE)$') {
+            Stop-Proof 19 'GIT_ENVIRONMENT'
+        }
+    }
+    foreach ($root in @($SourceRoot,$ProducerRoot)) { PlainPath $root }
+    Need ((Full $SourceRoot) -ne (Full $ProducerRoot)) 19 'SEPARATE_CHECKOUTS'
+    Need ((Git $SourceRoot @('rev-parse','HEAD')) -ceq $Main) 19 'SOURCE_HEAD'
+    Need ((Git $SourceRoot @('rev-parse','HEAD^{tree}')) -ceq $Tree) 19 'SOURCE_TREE'
+    Need ((Git $ProducerRoot @('rev-parse','HEAD')) -ceq $ProducerCommit) 19 'PRODUCER_HEAD'
+    $relativeScript = "$Audit/scripts/measure-native.ps1"
+    $sourceScript = Full (Join-Path $ProducerRoot $relativeScript)
+    PlainPath $PSCommandPath
+    Need ((Full $PSCommandPath) -eq $sourceScript) 19 'PRODUCER_PATH'
+    Need ((Digest $sourceScript) -ceq $ProducerSha256) 19 'PRODUCER_SHA'
+    $script:ProducerBlob = Git $ProducerRoot @('rev-parse',"$($ProducerCommit):$relativeScript")
+    Need ((Git $ProducerRoot @('hash-object','--no-filters',$sourceScript)) -ceq $ProducerBlob) 19 'PRODUCER_GIT_BYTES'
+    Need ((GitBlobDigest $SourceRoot "$($Main):$Pack") -ceq $PackHash) 19 'PACK_SHA'
+    Need ((Digest (Join-Path $SourceRoot 'scripts/run_record.py')) -ceq $RunnerHash) 19 'RUNNER_LF_SHA'
+    Need ((Digest $Python) -ceq '7c2fc2b303a4ee3cc14cc17b47bc6e8bca98c78792edd123b846a560da44b203') 19 'PYTHON_SHA'
+    $changed = @(Git $ProducerRoot @('diff-tree','--no-commit-id','--name-only','-r',$ProducerCommit))
+    Need ($changed.Count -eq 1 -and $changed[0] -ceq $relativeScript) 19 'PRODUCER_COMMIT_SCOPE'
+}
+function Check-Workspace {
+    Need ((Full (Get-Location).Path) -eq (Full $SourceRoot)) 19 'RUNNER_CWD'
+    Need ($OutRelative -cmatch ('^' + [regex]::Escape($Audit) + '/run-[A-Za-z0-9][A-Za-z0-9_-]*$')) 16 'OUTPUT_SCOPE'
+    $script:OutDir = Full (Join-Path $SourceRoot $OutRelative)
+    PlainPath $OutDir
+    foreach ($leaf in @('stdout.txt','stderr.txt')) {
+        Need ([IO.File]::Exists((Join-Path $OutDir $leaf))) 16 'RUNNER_STREAMS'
+    }
+    $status = @(Git $SourceRoot @('status','--porcelain=v1','--untracked-files=all'))
+    foreach ($line in $status) {
+        Need ($line.StartsWith("?? $OutRelative/", [StringComparison]::Ordinal)) 19 'SOURCE_DIRTY'
+    }
+    Need ((Git $SourceRoot @('rev-parse','HEAD')) -ceq $Main) 19 'SOURCE_CHANGED'
+}
+function FileStamp([string]$Path) {
+    PlainPath $Path
+    $item = Get-Item -LiteralPath $Path
+    @{ path=$item.FullName; bytes=$item.Length; sha256=(Digest $item.FullName) }
+}
+function AssertStamp($Stamp) {
+    $actual = FileStamp $Stamp.path
+    Need ($actual.bytes -eq $Stamp.bytes -and $actual.sha256 -ceq $Stamp.sha256) 19 'RAW_FILE_BINDING'
+}
+function Check-Leak([string]$Text) {
+    foreach ($value in $Sensitive) {
+        if ($value -and $Text.Contains($value,[StringComparison]::Ordinal)) { Stop-Proof 16 'SENSITIVE_OUTPUT' }
+    }
+    if ($Text -match '(?i)Bearer\s+eyJ|eyJ[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+|mongodb(?:\+srv)?://[^/\s]+:[^@\s]+@') {
+        Stop-Proof 16 'CREDENTIAL_IN_OUTPUT'
+    }
+}
+
+# Invoke only pinned local tools or build products, without a shell. StartInfo
+# carries tokens in the child's environment, never in logged arguments.
+function Initialize-HandleReader {
+    # Short-lived CLI children may exit before a CIM enumeration. Query the parent
+    # through the handle returned by Process.Start, even if the PID is now reusable.
+    Add-Type -TypeDefinition @"
+using System;
+using System.Runtime.InteropServices;
+using System.Text;
+public static class S86OwnedProcess {
+    [StructLayout(LayoutKind.Sequential)]
+    private struct Basic {
+        public IntPtr ExitStatus, Peb, Affinity, Priority, Pid, Parent;
+    }
+    [DllImport("ntdll.dll")]
+    private static extern int NtQueryInformationProcess(IntPtr handle, int informationClass,
+        out Basic info, int size, out int returned);
+    [DllImport("kernel32.dll", CharSet=CharSet.Unicode, SetLastError=true)]
+    private static extern bool QueryFullProcessImageName(IntPtr handle, int flags, StringBuilder image, ref int size);
+    [DllImport("shell32.dll", CharSet=CharSet.Unicode, ExactSpelling=true, SetLastError=true)]
+    private static extern IntPtr CommandLineToArgvW(string commandLine, out int count);
+    [DllImport("kernel32.dll")]
+    private static extern IntPtr LocalFree(IntPtr memory);
+    public static string[] Arguments(string commandLine) {
+        int count; var ptr=CommandLineToArgvW(commandLine, out count);
+        if (ptr == IntPtr.Zero) throw new InvalidOperationException("Process arguments unavailable.");
+        try {
+            var args=new string[count];
+            for (int i=0;i<count;i++) args[i]=Marshal.PtrToStringUni(Marshal.ReadIntPtr(ptr,i*IntPtr.Size));
+            return args;
+        } finally { LocalFree(ptr); }
+    }
+    public static long[] Identity(IntPtr handle) {
+        Basic info; int size;
+        if (NtQueryInformationProcess(handle, 0, out info, Marshal.SizeOf<Basic>(), out size) != 0)
+            throw new InvalidOperationException("Owned process identity unavailable.");
+        return new long[] { info.Pid.ToInt64(), info.Parent.ToInt64() };
+    }
+    public static string Image(IntPtr handle) {
+        int size=32768; var b=new StringBuilder(size);
+        if (!QueryFullProcessImageName(handle, 0, b, ref size))
+            throw new InvalidOperationException("Owned process image unavailable.");
+        return b.ToString();
+    }
+}
+"@
+}
+function Initialize-ChildEnvironment {
+    $script:Phase='private-tool-environment'
+    # Read only these nonsecret parent OS values; never copy the general environment.
+    foreach ($name in @('PROGRAMFILES(X86)','PROGRAMFILES','PROGRAMDATA','ALLUSERSPROFILE')) {
+        $value=[Environment]::GetEnvironmentVariable($name)
+        Need (-not [string]::IsNullOrWhiteSpace($value)) 16 'OS_DIRECTORY_MISSING'
+        $canonical=Full $value
+        Need ($value -ceq $canonical) 16 'OS_DIRECTORY_CANONICAL_EXISTING'
+        PlainPath $canonical
+        Need ([IO.Directory]::Exists($canonical)) 16 'OS_DIRECTORY_CANONICAL_EXISTING'
+        $script:ChildEnvironment[$name]=$canonical
+    }
+    foreach ($leaf in @('AppData','AppData\Local','AppData\Roaming')) {
+        $path=Full (Join-Path $PrivateDir $leaf)
+        Need ((Below $path $PrivateDir)) 16 'PRIVATE_PROFILE_SCOPE'
+        New-PathGuard $path
+        [void][IO.Directory]::CreateDirectory($path)
+        PlainPath $path
+        Need ([IO.Directory]::Exists($path)) 16 'PRIVATE_PROFILE_DIRECTORY'
+    }
+    foreach ($name in @('TEMP','TMP','USERPROFILE','DOTNET_CLI_HOME','HOME')) { $script:ChildEnvironment[$name]=$PrivateDir }
+    $script:ChildEnvironment['LOCALAPPDATA']=Full (Join-Path $PrivateDir 'AppData\Local')
+    $script:ChildEnvironment['APPDATA']=Full (Join-Path $PrivateDir 'AppData\Roaming')
+    Check-ChildEnvironment $ChildEnvironment $PrivateDir
+}
+function Check-ChildEnvironment($values,[string]$Private) {
+    $osNames=@('PROGRAMFILES(X86)','PROGRAMFILES','PROGRAMDATA','ALLUSERSPROFILE')
+    $privateNames=@('TEMP','TMP','USERPROFILE','DOTNET_CLI_HOME','HOME','LOCALAPPDATA','APPDATA')
+    Need ((Same-Strings @($values.Keys|Sort-Object) @(($osNames+$privateNames)|Sort-Object))) 19 'CHILD_ENVIRONMENT_SET'
+    foreach ($name in $osNames+$privateNames) {
+        $value=Required $values $name
+        Need ($value -is [string] -and -not [string]::IsNullOrWhiteSpace($value)) 16 'CHILD_DIRECTORY_VALUE'
+        $canonical=Full $value
+        Need ($value -ceq $canonical) 16 'CHILD_DIRECTORY_CANONICAL_EXISTING'
+        PlainPath $canonical
+        Need ([IO.Directory]::Exists($canonical)) 16 'CHILD_DIRECTORY_CANONICAL_EXISTING'
+        if ($name -in $privateNames) {
+            $expected=switch ($name) {
+                'LOCALAPPDATA' { Full (Join-Path $Private 'AppData\Local') }
+                'APPDATA' { Full (Join-Path $Private 'AppData\Roaming') }
+                default { Full $Private }
+            }
+            Need ($value -ceq $expected -and ((Full $value) -eq (Full $Private) -or (Below $value $Private))) 19 'PRIVATE_ENVIRONMENT_ALIGNMENT'
+        }
+    }
+}
+function Native-FolderProgram {
+    # This exact inline program is both the acquired argv and the offline expected argv.
+    @'
+import ctypes, json, os, struct, uuid
+shell = ctypes.WinDLL('shell32', use_last_error=True)
+ole = ctypes.WinDLL('ole32')
+query = shell.SHGetKnownFolderPath
+query.argtypes = [ctypes.c_void_p, ctypes.c_uint32, ctypes.c_void_p, ctypes.POINTER(ctypes.c_void_p)]
+query.restype = ctypes.c_long
+ole.CoTaskMemFree.argtypes = [ctypes.c_void_p]
+ole.CoTaskMemFree.restype = None
+rows = []
+for name, guid in [('local', 'F1B32785-6FBA-4FCF-9D55-7B8E7F157091'), ('roaming', '3EB685DB-65F9-4CF6-A03A-E3EF65729F3D')]:
+    value = (ctypes.c_ubyte * 16).from_buffer_copy(uuid.UUID(guid).bytes_le)
+    pointer = ctypes.c_void_p()
+    try:
+        hr = query(ctypes.byref(value), 0, None, ctypes.byref(pointer))
+        path = ctypes.wstring_at(pointer) if hr == 0 and pointer.value else None
+        rows.append({'name': name, 'guid': guid, 'flags': 0, 'token': None, 'HRESULT': format(hr & 0xffffffff, '08X'), 'path': path})
+    finally:
+        if pointer.value:
+            ole.CoTaskMemFree(pointer)
+names = ['PROGRAMFILES(X86)', 'PROGRAMFILES', 'PROGRAMDATA', 'ALLUSERSPROFILE', 'TEMP', 'TMP', 'USERPROFILE', 'DOTNET_CLI_HOME', 'HOME', 'LOCALAPPDATA', 'APPDATA']
+print(json.dumps({'pointer_bits': struct.calcsize('P') * 8, 'environment': {name: os.environ.get(name) for name in names}, 'native_results': rows}))
+'@
+}
+function Native-FolderArgv { @('-I','-B','-c',(Native-FolderProgram)) }
+function Native-ObjectMembers($element,[string[]]$Names) {
+    Need ($element.ValueKind -eq [Text.Json.JsonValueKind]::Object) 16 'NATIVE_FOLDER_JSON_OBJECT'
+    $actual=@($element.EnumerateObject()|ForEach-Object Name)
+    Need ((Same-Strings @($actual|Sort-Object) @($Names|Sort-Object))) 16 'NATIVE_FOLDER_JSON_MEMBERS'
+}
+function Check-NativeFolders($doc,[switch]$BeforeSdk) {
+    Check-ChildEnvironment (Required $doc 'childEnvironment') $doc.privateRun
+    $p=Required $doc.processes 'native_folders'
+    $expectedParent=if ($BeforeSdk) { $PID } else { $doc.collectorPid }
+    Need ((Full $p.image) -eq (Full $Python) -and (Full $p.cwd) -eq (Full $doc.privateRun) -and
+        (Same-Strings $p.argv (Native-FolderArgv)) -and $p.exit -eq 0 -and $p.pid -gt 0 -and $p.parent -eq $expectedParent -and
+        [datetimeoffset]$doc.started -le [datetimeoffset]$p.started -and [datetimeoffset]$p.started -le [datetimeoffset]$p.finished -and
+        [datetimeoffset]$p.finished -le [datetimeoffset]$doc.finished) 16 'NATIVE_FOLDER_CHILD'
+    foreach ($name in $doc.childEnvironment.Keys) {
+        Need ((Required $p.environment $name) -ceq $doc.childEnvironment[$name]) 19 'NATIVE_FOLDER_PASSED_ENVIRONMENT'
+    }
+    $text=Read-Raw $doc 'native_folders.out'
+    Need ((Read-Raw $doc 'native_folders.err').Length -eq 0) 16 'NATIVE_FOLDER_STDERR'
+    try {
+        $json=[Text.Json.JsonDocument]::Parse($text)
+        try {
+            $root=$json.RootElement
+            Native-ObjectMembers $root @('pointer_bits','environment','native_results')
+            Need ($root.GetProperty('pointer_bits').GetInt32() -eq 64) 16 'NATIVE_FOLDER_ARCHITECTURE'
+            $envObject=$root.GetProperty('environment')
+            Native-ObjectMembers $envObject @($doc.childEnvironment.Keys)
+            foreach ($name in $doc.childEnvironment.Keys) {
+                Need ($envObject.GetProperty($name).GetString() -ceq $doc.childEnvironment[$name]) 16 'NATIVE_FOLDER_ACTUAL_ENVIRONMENT'
+            }
+            $results=$root.GetProperty('native_results')
+            Need ($results.ValueKind -eq [Text.Json.JsonValueKind]::Array -and $results.GetArrayLength() -eq 2) 16 'NATIVE_FOLDER_RESULTS'
+            $i=0
+            foreach ($row in $results.EnumerateArray()) {
+                Native-ObjectMembers $row @('name','guid','flags','token','HRESULT','path')
+                $name=@('local','roaming')[$i]
+                $guid=@('F1B32785-6FBA-4FCF-9D55-7B8E7F157091','3EB685DB-65F9-4CF6-A03A-E3EF65729F3D')[$i]
+                $expected=$doc.childEnvironment[@('LOCALAPPDATA','APPDATA')[$i]]
+                Need ($row.GetProperty('name').GetString() -ceq $name -and $row.GetProperty('guid').GetString() -ceq $guid -and
+                    $row.GetProperty('flags').GetInt32() -eq 0 -and $row.GetProperty('token').ValueKind -eq [Text.Json.JsonValueKind]::Null -and
+                    $row.GetProperty('HRESULT').GetString() -ceq '00000000' -and $row.GetProperty('path').GetString() -ceq $expected) 16 'NATIVE_FOLDER_RESULT'
+                $i++
+            }
+        } finally { $json.Dispose() }
+    } catch {
+        if ($_.Exception.Data.Contains('S86Assertion')) { throw }
+        Stop-Proof 16 'NATIVE_FOLDER_JSON'
+    }
+    $actual=$text|ConvertFrom-Json -AsHashtable -DateKind String
+    if ($BeforeSdk) {
+        Need (@($doc.processes.Values|Where-Object { (Full $_.image) -eq (Full $Sdk) }).Count -eq 0) 16 'NATIVE_FOLDER_BEFORE_SDK'
+        $script:NativeFolders=$actual
+    } else {
+        Need (($actual|ConvertTo-Json -Depth 10 -Compress) -ceq ((Required $doc 'nativeFolders')|ConvertTo-Json -Depth 10 -Compress)) 19 'NATIVE_FOLDER_STORED_RESULT'
+        $sdkStep=Required $doc.processes 'sdk'
+        Need ((Full $sdkStep.image) -eq (Full $Sdk) -and (Full $sdkStep.cwd) -eq (Full $SourceRoot) -and
+            (Same-Strings $sdkStep.argv @('--version')) -and $sdkStep.exit -eq 0) 19 'NATIVE_FOLDER_FIRST_SDK_BINDING'
+        foreach ($step in $doc.processes.Values) {
+            if ((Full $step.image) -eq (Full $Sdk)) {
+                Need ([datetimeoffset]$p.finished -lt [datetimeoffset]$step.started) 19 'NATIVE_FOLDER_SDK_ORDER'
+            }
+        }
+    }
+}
+function Collect-NativeFolders {
+    $script:Phase='native-folder-probe'
+    $child=Start-Child 'native_folders' $Python (Native-FolderArgv) $PrivateDir
+    Finish-Child $child 30
+    $script:Phase='native-folder-decision'
+    Check-NativeFolders (Live-Document) -BeforeSdk
+    $script:NativeReady=$true
+}
+function Start-Child([string]$Tag,[string]$Exe,[string[]]$Arguments,[string]$Cwd,[hashtable]$Extra=@{}) {
+    Need ($Tag -cmatch '^[a-zA-Z0-9_-]+$' -and -not $Processes.Contains($Tag)) 16 'DUPLICATE_PROCESS'
+    Check-ChildEnvironment $ChildEnvironment $PrivateDir
+    if ((Full $Exe) -eq (Full $Sdk)) { Need $NativeReady 16 'NATIVE_FOLDER_REQUIRED_BEFORE_SDK' }
+    $si = [Diagnostics.ProcessStartInfo]::new()
+    $si.FileName = $Exe
+    $si.WorkingDirectory = $Cwd
+    $si.UseShellExecute = $false
+    $si.CreateNoWindow = $true
+    $si.RedirectStandardOutput = $true
+    $si.RedirectStandardError = $true
+    $si.Environment.Clear()
+    foreach ($n in @('SystemRoot','WINDIR','SystemDrive','ComSpec','PATHEXT','PROCESSOR_ARCHITECTURE','NUMBER_OF_PROCESSORS')) {
+        if (Test-Path "Env:$n") { $si.Environment[$n] = [Environment]::GetEnvironmentVariable($n) }
+    }
+    $si.Environment['PATH'] = "$(Split-Path $Sdk);$(Split-Path $Python);$(Split-Path (Get-Command git -CommandType Application | Select-Object -First 1).Source);$env:SystemRoot\System32;$env:SystemRoot"
+    foreach ($name in $ChildEnvironment.Keys) { $si.Environment[$name]=$ChildEnvironment[$name] }
+    $si.Environment['DOTNET_ROOT'] = Split-Path $Sdk
+    $si.Environment['DOTNET_CLI_TELEMETRY_OPTOUT'] = '1'
+    $si.Environment['DOTNET_NOLOGO'] = '1'
+    $si.Environment['DOTNET_CLI_UI_LANGUAGE'] = 'en-US'
+    $si.Environment['DOTNET_CLI_WORKLOAD_UPDATE_NOTIFY_DISABLE'] = 'true'
+    $si.Environment['NUGET_UPDATE_PACKAGE_LAST_ACCESS_TIME'] = 'false'
+    $si.Environment['DOTNET_SKIP_FIRST_TIME_EXPERIENCE'] = '1'
+    $si.Environment['DOTNET_CLI_DO_NOT_USE_MSBUILD_SERVER'] = '1'
+    $si.Environment['MSBUILDDISABLENODEREUSE'] = '1'
+    $si.Environment['MSBUILDNOINPROCNODE'] = '1'
+    $si.Environment['PYTHONUTF8'] = '1'
+    $si.Environment['PYTHONDONTWRITEBYTECODE'] = '1'
+    $si.Environment['NUGET_PACKAGES'] = $PackageCache
+    foreach ($name in $Extra.Keys) { $si.Environment[$name] = $Extra[$name] }
+    $passedEnvironment=[ordered]@{}
+    foreach ($name in $ChildEnvironment.Keys) {
+        Need ($si.Environment[$name] -ceq $ChildEnvironment[$name]) 16 'CHILD_ENVIRONMENT_OVERRIDE'
+        $passedEnvironment[$name]=$si.Environment[$name]
+    }
+    foreach ($a in $Arguments) { $si.ArgumentList.Add($a) }
+    $process = [Diagnostics.Process]::new()
+    $process.StartInfo = $si
+    $handle = [ordered]@{ tag=$Tag; process=$process; stdout=$null; stderr=$null; streams=@(); exitRecorded=$false
+        normalHost=($Tag -cmatch '^(api_(dev|noAdapters|padded|dl8|options)|gw_(dl8|options))$');stopAttempted=$false }
+    try {
+        foreach ($suffix in @('out','err')) {
+            $streamPath = Join-Path $PrivateDir "$Tag.$suffix"
+            New-PathGuard $streamPath
+            $handle.streams += [IO.File]::Open($streamPath,'CreateNew','Write','Read')
+        }
+        Need ($process.Start()) 16 'CHILD_START'
+        $Active.Add($handle)
+        $handle.stdout = $process.StandardOutput.BaseStream.CopyToAsync($handle.streams[0])
+        $handle.stderr = $process.StandardError.BaseStream.CopyToAsync($handle.streams[1])
+        $started = $process.StartTime.ToUniversalTime().ToString('o')
+        $native=[S86OwnedProcess]::Identity($process.Handle)
+        $image=[S86OwnedProcess]::Image($process.Handle)
+        $Processes[$Tag] = [ordered]@{ pid=$native[0]; parent=$native[1]; started=$started; image=$image; cwd=$Cwd; argv=@($Arguments); environment=$passedEnvironment; finished=$null; exit=$null }
+        Need ($native[0] -eq $process.Id -and $native[1] -eq $PID -and (Full $image) -eq (Full $Exe)) 12 'DIRECT_CHILD_IDENTITY'
+        if ($Tag -cmatch '^(api|gw)_') { Check-HostCwd $Tag $Processes[$Tag] }
+        return $handle
+    } catch {
+        if (-not $Active.Contains($handle)) { foreach ($stream in $handle.streams) { $stream.Dispose() }; $process.Dispose() }
+        throw
+    }
+}
+function Finish-Child($Child,[int]$Seconds,[switch]$StopOwned) {
+    if ($Child.exitRecorded) { return }
+    $p = $Child.process
+    $pending=$null
+    $cleanupBefore=$CleanupIssues.Count
+    if ($StopOwned -and $Child.normalHost -and -not $Child.stopAttempted) {
+        $Child.stopAttempted=$true
+        $script:Phase="pre-stop:$($Child.tag)"
+        try {
+            Need ($Processes.Contains($Child.tag)) 11 'NORMAL_STOP_IDENTITY_MISSING'
+            $identity=$Processes[$Child.tag]
+            $identity.normalStop=[ordered]@{ tag=$Child.tag; kind='pre-stop'; requested=(Utc); proof=$null; stopCalled=$null }
+            Need (-not $p.HasExited) 12 'NORMAL_HOST_EXITED_BEFORE_STOP'
+            $port=if ($Child.tag.StartsWith('gw_',[StringComparison]::Ordinal)) {5000} else {5011}
+            [void](Listener-Proof $Child $port $identity.normalStop)
+            Check-NormalStop $Child.tag $identity $Samples
+        } catch {
+            Remember-Error $_
+            $pending=@($FailureCode,$FailureId)
+        }
+    }
+    # Observation failure cannot prevent retirement of our original owned handle.
+    $script:Phase="stop:$($Child.tag)"
+    try {
+        if ($StopOwned -and -not $p.HasExited) {
+            if ($Processes.Contains($Child.tag) -and $Processes[$Child.tag].Contains('normalStop')) {
+                if ($null -eq $Processes[$Child.tag].normalStop.stopCalled) { $Processes[$Child.tag].normalStop.stopCalled=Utc }
+            }
+            if ($Child.tag -cmatch '^(api|gw)_') { $p.Kill() } else { $p.Kill($true) }
+        }
+        if (-not $p.WaitForExit($Seconds * 1000)) { throw [InvalidOperationException]::new('CHILD_TIMEOUT') }
+    } catch { Add-Cleanup $Child.tag 'OWNED_STOP_OR_WAIT' $Phase }
+    $script:Phase="stream-capture:$($Child.tag)"
+    $captured=$false
+    try {
+        $tasks=@(@($Child.stdout,$Child.stderr) | Where-Object { $null -ne $_ })
+        if ($tasks.Count -and -not [Threading.Tasks.Task]::WaitAll([Threading.Tasks.Task[]]$tasks,15000)) {
+            throw [InvalidOperationException]::new('PIPE_TIMEOUT')
+        }
+        $captured=$true
+    } catch { Add-Cleanup $Child.tag 'STREAM_CAPTURE' $Phase }
+    finally { foreach ($stream in $Child.streams) { try { $stream.Dispose() } catch { Add-Cleanup $Child.tag 'STREAM_CLOSE' $Phase } } }
+    $exited=$false
+    try {
+        $exited=$p.HasExited
+        if ($exited) {
+            if ($Processes.Contains($Child.tag)) {
+                $identity=$Processes[$Child.tag]
+                $identity.finished=$p.ExitTime.ToUniversalTime().ToString('o')
+                $identity.exit=$p.ExitCode
+            } else { Add-Cleanup $Child.tag 'CHILD_OBSERVATION_INCOMPLETE' $Phase }
+        }
+    } catch { Add-Cleanup $Child.tag 'EXIT_METADATA' $Phase }
+    if ($exited) {
+        $Child.exitRecorded=$captured
+        $script:CleanupOnly=$true
+        try {
+            $stamps=@(foreach ($suffix in @('out','err')) {
+                $stamp=FileStamp (Join-Path $PrivateDir "$($Child.tag).$suffix")
+                $existing=@($RawFiles | Where-Object { (Full $_.path) -eq (Full $stamp.path) })
+                if ($existing.Count -eq 0) { $RawFiles.Add($stamp) }
+                else { Need ($existing.Count -eq 1 -and $existing[0].bytes -eq $stamp.bytes -and $existing[0].sha256 -ceq $stamp.sha256) 18 'ATTEMPT_STREAM_CHANGED' }
+                $stamp
+            })
+            if ($Processes.Contains($Child.tag) -and $Processes[$Child.tag].Contains('badReference')) {
+                $Processes[$Child.tag].badReference.streams=$stamps
+            }
+        } catch { Add-Cleanup $Child.tag 'STREAM_STAMP' $Phase }
+        finally { $script:CleanupOnly=$false }
+        $script:Phase="stream-content:$($Child.tag)"
+        try {
+            foreach ($suffix in @('out','err')) {
+                try { $text=[IO.File]::ReadAllText((Join-Path $PrivateDir "$($Child.tag).$suffix")) }
+                catch { Add-Cleanup $Child.tag 'STREAM_READ' $Phase; continue }
+                Check-Leak $text
+            }
+            if ($Processes.Contains($Child.tag) -and $Child.normalHost -and $null -eq $pending) {
+                $script:Phase="post-stop:$($Child.tag)"
+                Check-NormalStop $Child.tag $Processes[$Child.tag] $Samples -Completed
+            }
+        } catch {
+            Remember-Error $_
+            if ($null -eq $pending) { $pending=@($FailureCode,$FailureId) }
+        }
+    }
+    if ($null -ne $pending) { Stop-Proof $pending[0] $pending[1] }
+    if ($CleanupIssues.Count -gt $cleanupBefore) { Throw-Cleanup }
+}
+function Run-Tool([string]$Tag,[string]$Exe,[string[]]$Arguments,[hashtable]$Extra=@{},[int]$Seconds=300) {
+    $script:Phase="tool:$Tag"
+    $c = Start-Child $Tag $Exe $Arguments $SourceRoot $Extra
+    Finish-Child $c $Seconds
+    $script:Phase="tool-exit:$Tag"
+    Need ($Processes[$Tag].exit -eq 0) 16 "TOOL_EXIT_$Tag"
+}
+function Listeners([int[]]$Ports,[int]$Owner=0) {
+    # Enumerate rather than interpreting a failed -LocalPort lookup as "free".
+    $rows = @(Get-NetTCPConnection -State Listen -ErrorAction Stop)
+    foreach ($r in $rows) {
+        if ($r.LocalPort -in $Ports -or ($Owner -gt 0 -and $r.OwningProcess -eq $Owner)) {
+            [ordered]@{ protocol='TCP'; port=[int]$r.LocalPort; address=[string]$r.LocalAddress; owner=[int]$r.OwningProcess }
+        }
+    }
+}
+function Free-Ports {
+    Need (@(Listeners @(5000,5011)).Count -eq 0) 16 'PORT_BUSY_OR_UNRELEASED'
+}
+function Listener-Proof($Child,[int]$Port,$Save=$null) {
+    $p = $Child.process
+    Need (-not $p.HasExited) 12 'PROCESS_EXITED'
+    $os = Get-CimInstance -ClassName Win32_Process -Filter "ProcessId=$($p.Id)" -ErrorAction Stop
+    $rows = @(Listeners @($Port) $p.Id)
+    $proof = [ordered]@{ port=$Port; sampled=(Utc); pid=$p.Id; started=$p.StartTime.ToUniversalTime().ToString('o')
+        cimPid=[int]$os.ProcessId; cimParent=[int]$os.ParentProcessId; cimStarted=$os.CreationDate.ToUniversalTime().ToString('o')
+        cimImage=$os.ExecutablePath; cimArgs=@([S86OwnedProcess]::Arguments($os.CommandLine)); dll=$Builds[$Child.tag.Split('_')[0]].path; listeners=$rows }
+    if ($null -ne $Save) { $Save.proof=$proof }
+    Check-Listener $proof $Processes[$Child.tag]
+    return $proof
+}
+function Check-Listener($proof,$identity) {
+    Need ($null -ne $proof -and $null -ne $identity) 11 'MISSING_PROCESS_OBSERVATION'
+    $configuredDll=if ($proof.port -eq 5000) {
+        Join-Path $SourceRoot "$Gateway/bin/Debug/net8.0/Diten.ApiGateway.dll"
+    } else {
+        Join-Path $SourceRoot "$Api/bin/Debug/net8.0/Diten.PvgService.Api.dll"
+    }
+    Need ((Full $proof.dll) -eq (Full $configuredDll) -and
+        [datetimeoffset]$proof.sampled -ge [datetimeoffset]$identity.started -and
+        ($null -eq $identity.finished -or [datetimeoffset]$proof.sampled -le [datetimeoffset]$identity.finished)) 12 'HOST_DLL_OR_SAMPLE_TIME'
+    $delta = [Math]::Abs(([datetimeoffset]::Parse($proof.started)-[datetimeoffset]::Parse($proof.cimStarted)).Ticks)
+    Need ($proof.port -in @(5000,5011) -and $identity.pid -gt 0 -and $proof.cimParent -gt 0 -and
+        $identity.pid -ne $proof.cimParent -and
+        $proof.cimParent -eq $identity.parent -and (Full $proof.cimImage) -eq (Full $identity.image) -and
+        (Full $identity.image) -eq (Full $Sdk) -and @($proof.cimArgs).Count -eq 2 -and
+        (Full $proof.cimArgs[0]) -eq (Full $Sdk) -and (Full $proof.cimArgs[1]) -eq (Full $configuredDll) -and
+        @($identity.argv).Count -eq 1 -and
+        (Full $identity.argv[0]) -eq (Full $proof.dll)) 12 'PROCESS_CONFIGURATION'
+    Need ($proof.pid -eq $identity.pid -and $proof.pid -eq $proof.cimPid -and
+        $proof.started -ceq $identity.started -and $delta -le 10) 12 'PROCESS_PID_OR_START'
+    Need (@($proof.listeners).Count -gt 0) 12 'NO_OWNED_LISTENER'
+    foreach ($r in $proof.listeners) {
+        Need (($r.owner -is [long] -or $r.owner -is [int]) -and $r.owner -gt 0) 12 'INVALID_LISTENER_OWNER'
+        Need ($r.protocol -ceq 'TCP' -and $r.port -eq $proof.port -and
+            [Net.IPAddress]::IsLoopback([Net.IPAddress]::Parse($r.address))) 12 'LISTENER_ADDRESS_OR_PORT'
+        Need ($r.owner -eq $proof.pid) 12 'LISTENER_OWNER_MISMATCH'
+    }
+}
+function Check-PidNegative($example) {
+    $identity=Required $example 'identity'
+    $baseline=Required $example 'baseline'
+    $candidate=Required $example 'candidate'
+    try { Check-Listener $baseline $identity } catch { Stop-Proof 16 'PID_BASELINE_INVALID' }
+    Need (@($baseline.listeners).Count -eq 1 -and @($candidate.listeners).Count -eq 1) 16 'PID_NEGATIVE_CARDINALITY'
+    $owner=$candidate.listeners[0].owner
+    Need (($owner -is [long] -or $owner -is [int]) -and $owner -gt 0 -and
+        $owner -ne $baseline.listeners[0].owner) 16 'PID_NEGATIVE_DELTA'
+    # Compare complete parsed values, including unknown members and numeric types.
+    # JsonNode.DeepEquals ignores object key order and preserves array order.
+    $left=[Text.Json.Nodes.JsonNode]::Parse(($baseline | ConvertTo-Json -Depth 30 -Compress))
+    $right=[Text.Json.Nodes.JsonNode]::Parse(($candidate | ConvertTo-Json -Depth 30 -Compress))
+    $right['listeners'][0]['owner']=$left['listeners'][0]['owner'].DeepClone()
+    Need ([Text.Json.Nodes.JsonNode]::DeepEquals($left,$right)) 16 'PID_NEGATIVE_OTHER_DELTA'
+    Check-Listener $candidate $identity
+}
+function Start-HostCase([string]$Kind,[string]$Case,[hashtable]$Settings) {
+    $tag = "$($Kind)_$Case"
+    $script:Phase="host:$tag"
+    $built = $Builds[$Kind]
+    Need ((Digest $built.path) -ceq $built.sha256) 19 'DLL_CHANGED'
+    $cwd = if ($Kind -eq 'gw') {Join-Path $SourceRoot $Gateway} else {$SourceRoot}
+    Check-HostCwd $tag @{cwd=$cwd}
+    $configuration=if ($Kind -ceq 'gw') { Gateway-Source $cwd; Check-Routes $cwd }
+    # The marker comes from the same environment value passed to this child.
+    $marker=if ($Case -ceq '4c' -and $Kind -ceq 'api') {
+        $value=[string]$Settings.Pvg__Runtime__ApprovalReference
+        Need ($value -cmatch '^invalid-[0-9a-f]{32}$') 19 'BAD_REFERENCE_GENERATION'
+        @{case='4c';process=$tag;length=$Utf8.GetByteCount($value);sha256=(BytesHash ($Utf8.GetBytes($value)));streams=@()}
+    }
+    $child=Start-Child $tag $Sdk @($built.path) $cwd $Settings
+    if ($Kind -ceq 'gw') { $Processes[$tag].gatewaySource=$configuration }
+    if ($null -ne $marker) { $Processes[$tag].badReference=$marker }
+    return $child
+}
+function Wait-Endpoint($Child,[int]$Port) {
+    $timer = [Diagnostics.Stopwatch]::StartNew()
+    while ($timer.Elapsed.TotalSeconds -lt 45) {
+        Need (-not $Child.process.HasExited) 16 'HOST_STARTUP_FAILURE'
+        $rows=@(Listeners @($Port) $Child.process.Id)
+        if ($rows.Count) { return (Listener-Proof $Child $Port) }
+        Start-Sleep -Milliseconds 150
+    }
+    Stop-Proof 16 'HOST_NOT_READY'
+}
+function Fetch([string]$Name,$Child,[int]$Port,[string]$Method,[string]$Path,[hashtable]$Headers=@{},[string]$Body='') {
+    $script:Phase="http:$Name"
+    Need ($Path.StartsWith('/') -and ($Port -in @(5000,5011))) 16 'REQUEST_SCOPE'
+    $peerBefore = if ($Port -eq 5000) { Listener-Proof $Downstream 5011 }
+    $before = Listener-Proof $Child $Port
+    $request = [Net.Http.HttpRequestMessage]::new([Net.Http.HttpMethod]::new($Method),"http://127.0.0.1:$Port$Path")
+    try {
+        foreach ($key in $Headers.Keys) { $request.Headers.Add($key,[string]$Headers[$key]) }
+        if ($Body) { $request.Content = [Net.Http.StringContent]::new($Body,$Utf8,'application/json') }
+        $reply = $Client.Send($request)
+        try {
+            $bytes = $reply.Content.ReadAsByteArrayAsync().GetAwaiter().GetResult()
+            Need ($bytes.Length -le 32768) 16 'BODY_LIMIT'
+            $bodyPath = Join-Path $PrivateDir "$Name.http"
+            New-PathGuard $bodyPath
+            [IO.File]::WriteAllBytes($bodyPath,$bytes)
+            $bodyStamp=FileStamp $bodyPath
+            $RawFiles.Add($bodyStamp)
+            Check-Leak ($Utf8.GetString($bytes))
+            $Samples[$Name] = [ordered]@{ process=$Child.tag; method=$Method; path=$Path; port=$Port;
+                authHash=$(if ($Headers.ContainsKey('Authorization')) { BytesHash ($Utf8.GetBytes($Headers.Authorization)) } else { '' });
+                tenantHeaderHash=$(if ($Headers.ContainsKey('X-Tenant-Id')) { BytesHash ($Utf8.GetBytes($Headers['X-Tenant-Id'])) } else { '' });
+                before=$before; after=(Listener-Proof $Child $Port); peerBefore=$peerBefore
+                peerAfter=$(if ($Port -eq 5000) { Listener-Proof $Downstream 5011 }); status=[int]$reply.StatusCode; response=$bodyStamp }
+            Check-Sample $Name $Samples
+        } finally { $reply.Dispose() }
+    } finally { $request.Dispose() }
+}
+function Stop-Live($Child) {
+    if ($null -ne $Child) { Finish-Child $Child 15 -StopOwned }
+}
+function Remember-Error($Record=$null) {
+    if ($CaptureIssues -and -not $script:FirstIssue) {
+        if ($null -ne $Record) {
+            if ($Record.Exception.Data.Contains('S86Code') -and $Record.Exception.Data.Contains('S86Assertion')) {
+                $script:FailureCode=[int]$Record.Exception.Data['S86Code']
+                $script:FailureId=[string]$Record.Exception.Data['S86Assertion']
+            } else {
+                # Never publish a native exception message: it can contain private values.
+                $script:FailureCode=16
+                $script:FailureId='NATIVE_MEASUREMENT_ERROR'
+            }
+        }
+        $script:FirstIssue=[ordered]@{code=$FailureCode;assertion=$FailureId;stage=$Phase}
+    }
+}
+function Add-Cleanup([string]$Tag,[string]$Id,[string]$Stage) {
+    $CleanupIssues.Add([ordered]@{process=$Tag;code=18;assertion=$Id;stage=$Stage;observed=(Utc)})
+}
+function Throw-Cleanup {
+    $script:CleanupOnly=$true
+    try { Stop-Proof 18 'CLEANUP_FAILURE' } finally { $script:CleanupOnly=$false }
+}
+function Close-Case($children) {
+    foreach ($child in $children) {
+        if ($null -eq $child) { continue }
+        $before=$CleanupIssues.Count
+        try { Stop-Live $child } catch {
+            if ($null -eq $FirstIssue -and $CleanupIssues.Count -eq $before) { Remember-Error $_ }
+        }
+    }
+    $script:CleanupOnly=$true
+    try { Free-Ports } catch { Add-Cleanup '' 'PORT_POSTCONDITION' 'case-cleanup' }
+    finally { $script:CleanupOnly=$false }
+    if ($FirstIssue) { Stop-Proof $FirstIssue.code $FirstIssue.assertion }
+    if ($CleanupIssues.Count) { Throw-Cleanup }
+}
+function Check-NormalStop([string]$Tag,$identity,$all,[switch]$Completed) {
+    $stop=Required $identity 'normalStop'
+    $proof=Required $stop 'proof'
+    $port=if ($Tag.StartsWith('gw_',[StringComparison]::Ordinal)) {5000} else {5011}
+    Need ($stop.tag -ceq $Tag -and $stop.kind -ceq 'pre-stop' -and $proof.port -eq $port -and
+        [datetimeoffset]$stop.requested -ge [datetimeoffset]$identity.started -and
+        [datetimeoffset]$proof.sampled -ge [datetimeoffset]$stop.requested) 12 'NORMAL_STOP_SAMPLE'
+    Check-Listener $proof $identity
+    foreach ($name in $all.Keys) {
+        $sample=$all[$name]
+        if ($sample.Contains('process') -and $sample.process -ceq $Tag -and $sample.Contains('after')) {
+            Need ([datetimeoffset]$proof.sampled -ge [datetimeoffset]$sample.after.sampled) 12 'STOP_BEFORE_LAST_HTTP'
+        }
+        if ($Tag.StartsWith('api_',[StringComparison]::Ordinal) -and $sample.Contains('process') -and
+            $sample.process -ceq $Tag.Replace('api_','gw_') -and $sample.Contains('peerAfter')) {
+            Need ([datetimeoffset]$proof.sampled -ge [datetimeoffset]$sample.peerAfter.sampled) 12 'STOP_BEFORE_LAST_DOWNSTREAM_HTTP'
+        }
+    }
+    if ($Completed) {
+        Need ($null -ne $stop.stopCalled -and $null -ne $identity.finished -and
+            [datetimeoffset]$proof.sampled -le [datetimeoffset]$stop.stopCalled -and
+            [datetimeoffset]$stop.stopCalled -le [datetimeoffset]$identity.finished) 12 'NORMAL_STOP_EXIT_ORDER'
+    }
+}
+function Check-HostCwd([string]$Tag,$identity) {
+    Need ($Tag -cmatch '^(api|gw)_') 12 'HOST_ROLE'
+    $expected=if ($Tag.StartsWith('gw_',[StringComparison]::Ordinal)) {Join-Path $SourceRoot $Gateway} else {$SourceRoot}
+    Need ([string]::Equals((Full $identity.cwd),(Full $expected),[StringComparison]::OrdinalIgnoreCase)) 12 'HOST_CWD'
+}
+function Gateway-Source([string]$Cwd) {
+    Check-HostCwd 'gw_source' @{cwd=$Cwd}
+    $path=Full (Join-Path $Cwd 'ocelot.json')
+    $spec="$($Main):$Gateway/ocelot.json"
+    $canonical=GitBlobDigest $SourceRoot $spec
+    $raw=FileStamp $path
+    $text=$Utf8.GetString([IO.File]::ReadAllBytes($path))
+    Need ((BytesHash ($Utf8.GetBytes($text.Replace("`r`n","`n")))) -ceq $canonical) 19 'GATEWAY_CANONICAL_SOURCE'
+    @{path=$path;raw=$raw;gitBlob=(Git $SourceRoot @('rev-parse',$spec));canonicalSha256=$canonical}
+}
+function Check-GatewaySource($identity) {
+    Check-HostCwd 'gw_source' $identity
+    $saved=Required $identity 'gatewaySource'
+    $actual=Gateway-Source $identity.cwd
+    Need ((Full $saved.path) -eq $actual.path -and (Full $saved.raw.path) -eq $actual.path -and
+        $saved.raw.bytes -eq $actual.raw.bytes -and $saved.raw.sha256 -ceq $actual.raw.sha256 -and
+        $saved.gitBlob -ceq $actual.gitBlob -and $saved.canonicalSha256 -ceq $actual.canonicalSha256) 19 'GATEWAY_SOURCE_BINDING'
+    AssertStamp $saved.raw
+}
+function Make-Builds {
+    Need ((Digest $Sdk) -ceq 'd20cc5cd62faf6a593a19149cb7b6ecd7d3ce7b06c19e6682767eb09e83ff6a2') 19 'SDK_SHA'
+    Run-Tool 'sdk' $Sdk @('--version')
+    Need (([IO.File]::ReadAllText((Join-Path $PrivateDir 'sdk.out'))).Trim() -ceq '8.0.428') 19 'SDK_VERSION'
+    $old = @(Git $SourceRoot @('ls-files','--others','--ignored','--exclude-standard','--',':(glob)**/bin/**',':(glob)**/obj/**'))
+    Need ($old.Count -eq 0) 19 'STALE_BUILD_OUTPUT'
+    $emptyFeed = Join-Path $PrivateDir 'empty-feed'
+    New-PathGuard $emptyFeed
+    [void][IO.Directory]::CreateDirectory($emptyFeed)
+    $nuget = Join-Path $PrivateDir 'NuGet.Config'
+    New-PathGuard $nuget
+    [IO.File]::WriteAllText($nuget,'<configuration><packageSources><clear/></packageSources><fallbackPackageFolders><clear/></fallbackPackageFolders></configuration>',$Utf8)
+    $projects = [ordered]@{ api="$Api/Diten.PvgService.Api.csproj"; gw="$Gateway/Diten.ApiGateway.csproj"; tests="$Tests/Diten.PvgService.Api.Tests.csproj" }
+    foreach ($k in $projects.Keys) {
+        $project = $projects[$k]
+        Run-Tool "restore_$k" $Sdk @('restore',$project,'--configfile',$nuget,'--source',$emptyFeed,'-p:RestoreAdditionalProjectSources=','-p:RestoreFallbackFolders=','--packages',$PackageCache,'--disable-parallel','-p:NuGetAudit=false') @{} 600
+        Run-Tool "build_$k" $Sdk @('build',$project,'--no-restore','--disable-build-servers','-c','Debug','-p:UseSharedCompilation=false','--nologo') @{} 600
+        $dll = Join-Path $SourceRoot "$(Split-Path $project)/bin/Debug/net8.0/$([IO.Path]::GetFileNameWithoutExtension($project)).dll"
+        $Builds[$k] = FileStamp $dll
+    }
+    foreach ($k in $Builds.Keys) { AssertStamp $Builds[$k] }
+}
+function Private-RunPath {
+    # The independent caller's unique --out also fixes the private temp identity.
+    Join-Path (Full $PrivateParent) ('s86-' + [IO.Path]::GetFileName($OutRelative))
+}
+function New-PrivateRun {
+    PlainPath $PrivateParent
+    Need (-not (Below $PrivateParent $SourceRoot) -and -not (Below $PrivateParent $ProducerRoot) -and
+        (Full $PrivateParent) -notin @((Full $SourceRoot),(Full $ProducerRoot))) 16 'PRIVATE_LOCATION'
+    $p = Private-RunPath
+    New-PathGuard $p
+    $acl = [Security.AccessControl.DirectorySecurity]::new()
+    $acl.SetAccessRuleProtection($true,$false)
+    $sid = [Security.Principal.WindowsIdentity]::GetCurrent().User
+    $rule = [Security.AccessControl.FileSystemAccessRule]::new($sid,'FullControl','ContainerInherit, ObjectInherit','None','Allow')
+    $acl.SetOwner($sid)
+    $acl.AddAccessRule($rule)
+    [IO.FileSystemAclExtensions]::Create([IO.DirectoryInfo]::new($p),$acl)
+    $script:PrivateDir = $p
+    PlainPath $PrivateDir
+}
+
+function Token([string]$Tenant,[string]$Key,[string]$Issuer,[string]$Audience) {
+    function Base64Url([byte[]]$b) { [Convert]::ToBase64String($b).TrimEnd('=').Replace('+','-').Replace('/','_') }
+    $now = [DateTimeOffset]::UtcNow.ToUnixTimeSeconds()
+    $claims = @{ sub='s86-synthetic'; tenant_id=$Tenant; actor_type='tenant_user'; iss=$Issuer; aud=$Audience; iat=$now; nbf=$now; exp=$now+600 }
+    $header = Base64Url ($Utf8.GetBytes('{"alg":"HS256","typ":"JWT"}'))
+    $payload = Base64Url ($Utf8.GetBytes(($claims | ConvertTo-Json -Compress)))
+    $data = "$header.$payload"
+    $signature = [Security.Cryptography.HMACSHA256]::HashData($Utf8.GetBytes($Key),$Utf8.GetBytes($data))
+    "$data.$(Base64Url $signature)"
+}
+function Session-Settings {
+    $script:Secret = [Convert]::ToBase64String([Security.Cryptography.RandomNumberGenerator]::GetBytes(48))
+    $script:Issuer = "s86-issuer-$([guid]::NewGuid().ToString('N'))"
+    $script:Audience = "s86-aud-$([guid]::NewGuid().ToString('N'))"
+    $script:TenantA = [guid]::NewGuid().ToString()
+    $script:TenantB = [guid]::NewGuid().ToString()
+    $script:BadRef = "invalid-$([guid]::NewGuid().ToString('N'))"
+    $previous = [Convert]::ToBase64String([Security.Cryptography.RandomNumberGenerator]::GetBytes(48))
+    $script:Sentinels = @($Secret,$Issuer,$Audience,$previous | ForEach-Object { @{ length=$_.Length; sha256=(BytesHash ($Utf8.GetBytes($_))) } })
+    foreach ($v in @($Secret,$Issuer,$Audience,$previous,$TenantA,$TenantB,$BadRef)) { $Sensitive.Add($v) }
+    return @{
+        JwtSettings__Secret=$Secret; JwtSettings__Issuer=$Issuer; JwtSettings__Audience=$Audience
+        JwtSettings__PreviousSecrets__0=$previous
+        Observability__Seq__Enabled='false'; Observability__Tracing__OtlpExporterEnabled='false'
+        DOTNET_ENVIRONMENT='Development'
+    }
+}
+function EnvFor($Base,[hashtable]$Add) {
+    $settings = $Base.Clone()
+    foreach ($key in $Add.Keys) { $settings[$key] = $Add[$key] }
+    return $settings
+}
+function Refusal-Specs {
+    $no = 'operational runtime is not authorized'
+    $missing = 'required dependencies are not registered:'
+    $approval = 'requires an operational runtime approval reference'
+    $p = @{ ASPNETCORE_ENVIRONMENT='Production' }
+    $authorized = EnvFor $p @{ Pvg__Runtime__OperationalRuntimeAuthorized='true'; Pvg__Runtime__ApprovalReference='RTA-MOD0230-999' }
+    $dev = @{ ASPNETCORE_ENVIRONMENT='Development' }
+    [ordered]@{
+        '2a'=@($p,$no)
+        '2b'=@($authorized,$missing)
+        '3a'=@(@{},$no)
+        '3b'=@(@{ASPNETCORE_ENVIRONMENT=''},$no)
+        '3c'=@(@{ASPNETCORE_ENVIRONMENT='   '},$no)
+        '4a'=@((EnvFor $p @{Pvg__Runtime__OperationalRuntimeAuthorized='true'}),$approval)
+        '4b'=@((EnvFor $authorized @{Pvg__Runtime__ApprovalReference='   '}),$approval)
+        '4c'=@((EnvFor $authorized @{Pvg__Runtime__ApprovalReference=$BadRef}),$approval)
+        '5a'=@((EnvFor $p @{Pvg__Runtime__UseNonProductionAdapters='true'}),$no)
+        '5b'=@((EnvFor $authorized @{Pvg__Runtime__UseNonProductionAdapters='true'}),'cannot use non-production adapters')
+        '6a'=@((EnvFor $dev @{Pvg__Runtime__ProductionLike='true'}),$no)
+        '6b'=@((EnvFor $authorized @{ASPNETCORE_ENVIRONMENT='Development'; Pvg__Runtime__ProductionLike='true'}),$missing)
+        '6c'=@((EnvFor $dev @{Pvg__Runtime__OperationalRuntimeAuthorized='not-a-bool-dl3'}),'Failed to convert configuration value')
+        '6d'=@((EnvFor $dev @{ASPNETCORE_URLS=''}),"Parameter 'urls'")
+        '6e'=@((EnvFor $dev @{ASPNETCORE_URLS='ftp://127.0.0.1:5011'}),'scheme')
+    }
+}
+function Live-Document {
+    @{ raw=$RawFiles.ToArray(); processes=$Processes; samples=$Samples; builds=$Builds; authSentinels=$Sentinels; privateRun=$PrivateDir
+        started=$CollectionStarted;finished=(Utc);childEnvironment=$ChildEnvironment;nativeFolders=$NativeFolders }
+}
+function Check-EnvironmentProbe($doc,[string]$case) {
+    $val=(Read-Raw $doc "probe_$case.out").Trim()
+    Need ($val -ceq @{'3a'='absent';'3b'=':present';'3c'='202020:present'}[$case] -and
+        (Required $doc.processes "probe_$case").exit -eq 0) 15 'ENVIRONMENT_DISTINCTION'
+}
+function Check-AcSurface([string]$Text) {
+    Check-Leak $Text
+    Check-SentinelHashes $Text $Sentinels
+    Need ($Text -notmatch 'mongodb(\+srv)?://|connection ?string|password|passwd|pwd=|secret|api[_-]?key|bearer |eyJ[A-Za-z0-9_-]{10,}|:27017|server=|data source=|user ?id=') 15 'AC_SURFACE_DISCLOSURE'
+}
+function Check-Refusal($doc,[string]$case) {
+    $spec=(Refusal-Specs)[$case]
+    $sample=Required $doc.samples $case
+    $p=Required $doc.processes "api_$case"
+    Check-RefusalScans $sample $p $doc
+    $duration=([datetimeoffset]$p.finished)-([datetimeoffset]$p.started)
+    Need ($sample.process -ceq "api_$case" -and $p.exit -ne 0 -and
+        $duration.TotalSeconds -ge 0 -and $duration.TotalSeconds -le 30 -and $p.image -eq $Sdk -and
+        (Same-Strings $p.argv @($doc.builds.api.path))) 15 'REFUSAL_PROCESS'
+    if ($case -ceq '4c') { Check-BadReference $doc $p }
+    $log=(Read-Raw $doc "api_$case.out") + [Environment]::NewLine + (Read-Raw $doc "api_$case.err")
+    Need ($log -notmatch 'Now listening on|address already in use|failed to bind') 15 'REFUSAL_LISTENER_OR_BIND'
+    $line=[regex]::Match($log,'(?m)^Unhandled exception\. ([^\r\n]+)')
+    Need $line.Success 15 'REFUSAL_EXCEPTION_MISSING'
+    $exception=($line.Groups[1].Value -split ' ---> ',2)[0]
+    Check-AcSurface $exception
+    $body=$exception -creplace '^[\w.]+Exception:\s*',''
+    Need ($body.IndexOf([string]$spec[1],[StringComparison]::OrdinalIgnoreCase) -ge 0) 15 "REFUSAL_REASON_$case"
+    if ($case -in @('2b','6b')) {
+        $prefix='PVG production-like startup refused; required dependencies are not registered: '
+        Need ($body.StartsWith($prefix,[StringComparison]::Ordinal)) 15 'DEPENDENCY_REASON'
+        $parsedobservedDependencyCodes=$body.Substring($prefix.Length).TrimEnd('.').Split(',') | ForEach-Object {$_.Trim()}
+        Need ((Same-Strings @($parsedobservedDependencyCodes|Sort-Object) $script:Codes) -and $body -cnotmatch 'IPvg|Diten\.|System\.') 15 'DEPENDENCY_CODE_SET'
+    }
+}
+function Refusal-ScanClass($scan,$identity) {
+    if ([datetimeoffset]$scan.started -ge [datetimeoffset]$identity.finished) { return 'after-exit' }
+    if ([datetimeoffset]$scan.finished -gt [datetimeoffset]$identity.finished) { return 'straddled-exit' }
+    return 'alive'
+}
+function Check-RefusalScans($sample,$identity,$doc) {
+    $scans=@(Required $sample 'tcpScans')
+    Need ($scans.Count -gt 0 -and $sample.portScans -eq $scans.Count) 11 'REFUSAL_TCP_SAMPLES_MISSING'
+    Need ($null -ne $sample.finished -and [datetimeoffset]$sample.finished -ge [datetimeoffset]$identity.finished -and
+        [datetimeoffset]$sample.finished -le [datetimeoffset]$doc.finished) 15 'REFUSAL_TCP_COMPLETION'
+    $previous=$null
+    $living=0
+    for ($i=0;$i -lt $scans.Count;$i++) {
+        $scan=$scans[$i]
+        Need ($scan.sequence -eq $i+1 -and $scan.process -ceq $sample.process -and $scan.pid -eq $identity.pid -and
+            $scan.childStarted -ceq $identity.started -and $scan.owner -eq $identity.pid -and
+            (Same-Strings $scan.ports @(5000,5011))) 12 'REFUSAL_TCP_SCOPE'
+        Need ([datetimeoffset]$scan.started -ge [datetimeoffset]$identity.started -and
+            [datetimeoffset]$scan.started -ge [datetimeoffset]$doc.started -and
+            [datetimeoffset]$scan.finished -ge [datetimeoffset]$scan.started -and
+            [datetimeoffset]$scan.finished -le [datetimeoffset]$sample.finished -and
+            ($null -eq $previous -or [datetimeoffset]$scan.started -ge [datetimeoffset]$previous)) 15 'REFUSAL_TCP_TIME'
+        $previous=$scan.finished
+        Need ($scan.success -is [bool] -and $scan.success -and $scan.Contains('rows') -and $null -ne $scan.rows) 16 'REFUSAL_TCP_QUERY_FAILED'
+        Need (@($scan.rows).Count -eq 0) 15 'REFUSAL_LISTENED'
+        $classification=Refusal-ScanClass $scan $identity
+        Need ($scan.classification -ceq $classification) 15 'REFUSAL_TCP_CLASSIFICATION'
+        if ($classification -cne 'after-exit') { $living++ }
+    }
+    Need ($living -gt 0) 11 'REFUSAL_LIVING_QUERY_MISSING'
+}
+function Check-BadReference($doc,$identity) {
+    $marker=Required $identity 'badReference'
+    Need ($marker.case -ceq '4c' -and $marker.process -ceq 'api_4c' -and
+        $marker.length -eq 40 -and $marker.sha256 -cmatch '^[0-9a-f]{64}$' -and @($marker.streams).Count -eq 2) 19 'BAD_REFERENCE_BINDING'
+    $texts=@(foreach ($suffix in @('out','err')) {
+        $name="api_4c.$suffix"
+        $path=Join-Path $doc.privateRun $name
+        $stamps=@($marker.streams | Where-Object { (Full $_.path) -eq (Full $path) })
+        $raw=@($doc.raw | Where-Object { (Full $_.path) -eq (Full $path) })
+        Need ($stamps.Count -eq 1 -and $raw.Count -eq 1 -and $stamps[0].bytes -eq $raw[0].bytes -and
+            $stamps[0].sha256 -ceq $raw[0].sha256) 19 'BAD_REFERENCE_STREAM_BINDING'
+        Read-Raw $doc $name
+    })
+    # Whole original streams avoid chunk-boundary loss. Check each and both joins
+    # without inserting delimiters so a value split at a file boundary cannot hide.
+    foreach ($text in @($texts[0],$texts[1],($texts[0]+$texts[1]),($texts[1]+$texts[0]))) {
+        foreach ($match in [regex]::Matches($text,'invalid-[0-9a-f]{32}')) {
+            Need ((BytesHash ($Utf8.GetBytes($match.Value))) -cne $marker.sha256) 16 'SENSITIVE_OUTPUT'
+        }
+    }
+}
+function Check-Health([string]$key,$sample) {
+    $body=BodyText $sample
+    Check-AcSurface $body
+    $j=$body | ConvertFrom-Json -AsHashtable -DateKind String
+    $missing=$key -ceq '1d'
+    $expected=@{'1a'='live';'1b'='ready';'1d'='not-ready';'3d'='ready'}[$key]
+    Need ($j.status -ceq $expected -and $j.mode -ceq 'local-dev-ci-build-test' -and
+        $j.operationalRuntimeAuthorized -is [bool] -and -not $j.operationalRuntimeAuthorized -and
+        $j.nonProductionAdaptersEnabled -is [bool]) 15 'HEALTH_MODE'
+    if ($missing) {
+        $fields=@('missingDependencyCodes','mode','nonProductionAdaptersEnabled','operationalRuntimeAuthorized','status')
+        Need ($sample.status -eq 503 -and -not $j.nonProductionAdaptersEnabled -and
+            (Same-Strings @($j.Keys|Sort-Object) $fields) -and
+            (Same-Strings @($j.missingDependencyCodes|Sort-Object) $Codes)) 15 'READINESS_503'
+    } else {
+        Need ($sample.status -eq 200 -and $j.nonProductionAdaptersEnabled -eq ($key -ne '1a')) 15 'HEALTH_200'
+    }
+}
+function Check-Sample([string]$Name,$all) {
+    $s=Required $all $Name
+    if ($Name -in @('1a','1b','1d','3d')) { Check-Health $Name $s; return }
+    if ($Name -in @('dl8_gateway','dl8_service','options_anonymous')) {
+        Need ($s.status -eq 401 -and $s.authHash -ceq '' -and $s.tenantHeaderHash -ceq '') 13 'ANONYMOUS_401'
+        if ($Name -eq 'dl8_service') { Check-Gateway (Required $all 'dl8_gateway') $s }
+        return
+    }
+    Need ($s.authHash -cmatch '^[0-9a-f]{64}$') 14 'OPTIONS_TOKEN_BINDING'
+    if ($Name -in @('gw_A','gw_B','svc_A','svc_B')) {
+        Check-Options $s
+        if ($Name -ne 'gw_A') {
+            Need ((Body64 $s) -ceq (Body64 (Required $all 'gw_A'))) 14 'OPTIONS_BODY_EQUALITY'
+        }
+        if ($Name.StartsWith('gw_')) {
+            Need ($s.tenantHeaderHash -ceq '') 14 'GATEWAY_HEADER'
+            if ($Name -eq 'gw_B') { Need ($s.authHash -cne $all.gw_A.authHash) 14 'TWO_TOKEN_IDENTITIES' }
+        } else {
+            $who=$Name.Substring(4)
+            Need ($s.authHash -ceq $all["gw_$who"].authHash -and $s.tenantHeaderHash -cmatch '^[0-9a-f]{64}$') 14 'DIRECT_TENANT_HEADER'
+            if ($who -eq 'B') {
+                Need ($s.tenantHeaderHash -cne $all.svc_A.tenantHeaderHash -and
+                    $s.tenantHeaderHash -ceq $all.options_different.tenantHeaderHash) 14 'TENANT_PAIR_BINDING'
+            }
+        }
+        return
+    }
+    Need ($s.authHash -ceq $all.gw_A.authHash) 14 'OPTIONS_TOKEN_IDENTITY'
+    if ($Name -eq 'reserved') {
+        Need ($s.status -eq 404 -and $s.tenantHeaderHash -ceq '') 14 'RESERVED_PATH'
+        return
+    }
+    $parts=$Name.Split('_')
+    $case=$parts[1]
+    Need ($parts.Count -eq 2 -and $parts[0] -cin @('list','options') -and $case -cin @('missing','different')) 14 'UNKNOWN_SAMPLE'
+    $why=@{missing='PVG_TENANT_CONTEXT_REQUIRED';different='PVG_TENANT_CONTEXT_MISMATCH'}[$case]
+    $body=BodyText $s
+    Need ($s.status -in @(400,403,404,409) -and ($body | ConvertFrom-Json -AsHashtable).reasonCode -ceq $why) 14 'TENANT_REFUSAL'
+    if ($case -eq 'missing') { Need ($s.tenantHeaderHash -ceq '') 14 'MISSING_HEADER' }
+    else {
+        Need ($s.tenantHeaderHash -cmatch '^[0-9a-f]{64}$' -and $s.tenantHeaderHash -cne $all.svc_A.tenantHeaderHash) 14 'DIFFERENT_HEADER'
+    }
+    if ($parts[0] -eq 'list') {
+        $other=Required $all "options_$case"
+        Need ($s.status -eq $other.status -and $s.tenantHeaderHash -ceq $other.tenantHeaderHash) 14 'SAME_TENANT_REFUSAL'
+    } else {
+        foreach ($word in $ReportTypes+$ProductRoles) {
+            Need (-not $body.Contains('"' + $word + '"')) 14 'TENANT_REFUSAL_DISCLOSURE'
+        }
+    }
+}
+function Collect-Hosts($Base) {
+    $dev = EnvFor $Base @{ASPNETCORE_ENVIRONMENT='Development'}
+    foreach ($case in @('dev','noAdapters','padded')) {
+        $envs = $dev.Clone()
+        if ($case -eq 'noAdapters') { $envs.Pvg__Runtime__UseNonProductionAdapters='false' }
+        if ($case -eq 'padded') { $envs.ASPNETCORE_ENVIRONMENT='Production ' }
+        Free-Ports
+        $child = Start-HostCase 'api' $case $envs
+        try {
+            [void](Wait-Endpoint $child 5011)
+            if ($case -eq 'dev') { Fetch '1a' $child 5011 'GET' '/health/live' }
+            $key = @{ dev='1b'; noAdapters='1d'; padded='3d' }[$case]
+            Fetch $key $child 5011 'GET' '/health/ready'
+        } catch { Remember-Error $_; throw } finally { Close-Case @($child) }
+        if ($case -eq 'dev') { Check-DevLog (Live-Document) }
+        Free-Ports
+    }
+    $cases = Refusal-Specs
+    foreach ($case in $cases.Keys) {
+        $envs = EnvFor $Base $cases[$case][0]
+        if ($case -in @('3a','3b','3c')) {
+            $probe = 'import os; k="ASPNETCORE_ENVIRONMENT"; v=os.environ.get(k); print("absent" if v is None else v.encode("utf-8").hex()+":present")'
+            Run-Tool "probe_$case" $Python @('-I','-B','-c',$probe) $envs
+            Check-EnvironmentProbe (Live-Document) $case
+        }
+        Free-Ports
+        $child = Start-HostCase 'api' $case $envs
+        try {
+            $clock = [Diagnostics.Stopwatch]::StartNew()
+            $sample=[ordered]@{process=$child.tag;portScans=0;finished=$null;tcpScans=[Collections.Generic.List[object]]::new()}
+            $Samples[$case]=$sample
+            do {
+                $scan=[ordered]@{sequence=$sample.tcpScans.Count+1;process=$child.tag;pid=$child.process.Id
+                    childStarted=$child.process.StartTime.ToUniversalTime().ToString('o');ports=@(5000,5011);owner=$child.process.Id
+                    started=(Utc);finished=$null;success=$false;rows=@();classification=$null}
+                $sample.tcpScans.Add($scan)
+                try { $scan.rows=@(Listeners @(5000,5011) $child.process.Id); $scan.success=$true }
+                catch { $scan.failure='TCP_QUERY_FAILED' }
+                finally { $scan.finished=Utc; $sample.portScans=$sample.tcpScans.Count }
+                Need $scan.success 16 'REFUSAL_TCP_QUERY_FAILED'
+                Need ($scan.rows.Count -eq 0) 15 'REFUSAL_LISTENED'
+                if ($child.process.HasExited) { break }
+                Start-Sleep -Milliseconds 90
+            } while ($clock.Elapsed.TotalSeconds -lt 30)
+            Need ($child.process.HasExited) 16 'REFUSAL_TIMEOUT'
+            Finish-Child $child 3
+            foreach ($scan in $sample.tcpScans) { $scan.classification=Refusal-ScanClass $scan $Processes[$child.tag] }
+            $sample.finished=Utc
+            $script:Phase="refusal:$case"
+            Check-Refusal (Live-Document) $case
+        } catch { Remember-Error $_; throw } finally { Close-Case @($child) }
+        Free-Ports
+    }
+}
+function Collect-Pair([string]$Lane,$Base) {
+    Free-Ports
+    $dev = EnvFor $Base @{ASPNETCORE_ENVIRONMENT='Development'}
+    $svc = Start-HostCase 'api' $Lane $dev
+    $gw = $null
+    $script:Downstream=$svc
+    try {
+        [void](Wait-Endpoint $svc 5011)
+        $gw = Start-HostCase 'gw' $Lane (EnvFor $dev @{ASPNETCORE_URLS='http://127.0.0.1:5000'})
+        [void](Wait-Endpoint $gw 5000)
+        $up='/api/pv-case-intake-triage'
+        $down='/api/v1/pv-case-intake-triage'
+        if ($Lane -eq 'dl8') {
+            Fetch 'dl8_gateway' $gw 5000 'GET' $up
+            Fetch 'dl8_service' $svc 5011 'GET' $down
+            return
+        }
+        Fetch 'options_anonymous' $gw 5000 'GET' "$up/options"
+        foreach ($label in @('A','B')) {
+            $tenant = if ($label -eq 'A') { $TenantA } else { $TenantB }
+            $bearer = Token $tenant $Secret $Issuer $Audience
+            $Sensitive.Add($bearer)
+            $headers = @{Authorization="Bearer $bearer"; 'X-Correlation-Id'="s86-$label"}
+            Fetch "gw_$label" $gw 5000 'GET' "$up/options" $headers
+            Fetch "svc_$label" $svc 5011 'GET' "$down/options" (EnvFor $headers @{'X-Tenant-Id'=$tenant})
+            if ($label -eq 'A') {
+                foreach ($test in @('missing','different')) {
+                    $h = $headers.Clone()
+                    if ($test -eq 'different') { $h['X-Tenant-Id']=$TenantB }
+                    Fetch "options_$test" $svc 5011 'GET' "$down/options" $h
+                    Fetch "list_$test" $svc 5011 'GET' $down $h
+                }
+                Fetch 'reserved' $gw 5000 'PUT' "$up/options" $headers '{"expectedVersion":1,"intakeChannel":"Email","sourceType":"Spontaneous","reportType":"Spontaneous"}'
+            }
+        }
+    } catch { Remember-Error $_; throw } finally {
+        $script:Downstream=$null
+        Close-Case @($gw,$svc)
+    }
+}
+function Read-Trx([string]$Path,[switch]$Reference) {
+    PlainPath $Path
+    $settings=[Xml.XmlReaderSettings]::new()
+    $settings.DtdProcessing=[Xml.DtdProcessing]::Prohibit
+    $settings.XmlResolver=$null
+    $settings.MaxCharactersInDocument=80MB
+    $reader=[Xml.XmlReader]::Create($Path,$settings)
+    try {
+        $doc=[Xml.XmlDocument]::new()
+        $doc.XmlResolver=$null
+        $doc.Load($reader)
+    } finally { $reader.Dispose() }
+    $ns=[Xml.XmlNamespaceManager]::new($doc.NameTable)
+    $ns.AddNamespace('t','http://microsoft.com/schemas/VisualStudio/TeamTest/2010')
+    $defs=@{}
+    foreach ($unit in $doc.SelectNodes('/t:TestRun/t:TestDefinitions/t:UnitTest',$ns)) {
+        $method=$unit.SelectSingleNode('t:TestMethod',$ns)
+        Need ($null -ne $method -and -not $defs.ContainsKey($unit.id)) 15 'TRX_DEFINITION'
+        $defs[$unit.id]=$method.GetAttribute('className') + '.' + $method.GetAttribute('name')
+    }
+    $set=[System.Collections.Generic.List[string]]::new()
+    $outcomes=@($doc.SelectNodes('/t:TestRun/t:Results/t:UnitTestResult',$ns))
+    if ($Reference) { Need ($outcomes.Count -eq 456) 19 'REFERENCE_COUNT' }
+    $optionIds=[System.Collections.Generic.HashSet[string]]::new([StringComparer]::Ordinal)
+    $optionRows=0
+    foreach ($row in $outcomes) {
+        $id=$row.GetAttribute('testId')
+        Need ($defs.ContainsKey($id) -and $row.GetAttribute('outcome') -ceq 'Passed') 15 'TRX_OUTCOME'
+        $selected=$defs[$id] -cmatch '^Diten\.PvgService\.Api\.Tests\.PvgService(ApiHost|RuntimeApproval|HostEnvironment)Tests\.'
+        if ($Reference -and $defs[$id].StartsWith('Diten.PvgService.Api.Tests.PvgCaseIntakeOptionsTests.',[StringComparison]::Ordinal)) {
+            [void]$optionIds.Add($defs[$id].Split('.')[-1]); $optionRows++
+        }
+        if (-not $selected -and $Reference) { continue }
+        Need $selected 15 'TRX_FILTER'
+        $set.Add($id.ToLowerInvariant() + '|' + $row.GetAttribute('testName') + '|' + $defs[$id])
+    }
+    if ($Reference) {
+        $expectedOptions=@('Options_returns_exactly_the_option_set_codes_in_ordinal_order','Options_endpoint_holds_no_copy_of_the_option_codes',
+            'Options_without_a_valid_token_is_401','Options_with_a_missing_or_different_tenant_is_refused_without_codes',
+            'Options_answer_is_the_same_for_every_tenant_and_reads_no_store','Options_segment_is_reserved_and_never_read_as_an_intake_draft_id')
+        Need ($optionRows -eq 11 -and $optionIds.SetEquals([string[]]$expectedOptions)) 19 'REFERENCE_OPTIONS_COVERAGE'
+    }
+    $set.Sort([StringComparer]::Ordinal)
+    Need ($set.Count -eq 209 -and @($set | Where-Object {$_ -match '\.Repository_configuration_files_never_enable_operational_runtime_or_production_non_production_adapters\|'}).Count -eq 1) 15 'TRX_DISCOVERY'
+    return ($set -join [char]10)
+}
+function Compare-Trx([string]$Actual) {
+    Need ((Digest $ReferenceTrx) -ceq $ReferenceHash) 19 'REFERENCE_ARTIFACT'
+    Need ((Read-Trx $Actual) -ceq (Read-Trx $ReferenceTrx -Reference)) 15 'TRX_CASE_IDENTITIES'
+}
+function Collect-Tests {
+    $trxDir = Join-Path $PrivateDir 'test-results'
+    New-PathGuard $trxDir
+    $project="$Tests/Diten.PvgService.Api.Tests.csproj"
+    Run-Tool 'filtered_tests' $Sdk @('test',$project,'--no-build','--no-restore','--disable-build-servers','-c','Debug','--filter',$Filter,'--results-directory',$trxDir,'--logger','trx;LogFileName=filtered.trx') @{} 1200
+    $raw = Join-Path $trxDir 'filtered.trx'
+    Need (@(Get-ChildItem -LiteralPath $trxDir -Recurse -File -Filter '*.trx').Count -eq 1) 15 'TRX_CARDINALITY'
+    $RawFiles.Add((FileStamp $raw))
+    Compare-Trx $raw
+    Run-Tool 'known_failures' $Python @('-B','scripts/known_failures.py','check',$raw,'--suite','pvg-api')
+    # Keep genuine XML with its real test IDs/results. Raw outputs remain
+    # access-controlled. Drop free-text streams, attachments and machine names.
+    $doc=[Xml.XmlDocument]::new()
+    $doc.XmlResolver=$null
+    $doc.Load($raw) # Read-Trx has already prohibited DTDs on these bytes.
+    foreach ($node in @($doc.SelectNodes("//*[local-name()='Output' or local-name()='ResultFiles' or local-name()='CollectorDataEntries']"))) {
+        [void]$node.ParentNode.RemoveChild($node)
+    }
+    foreach ($attr in @($doc.SelectNodes('//@computerName|//@codeBase|//@deploymentRoot|//@runUser'))) { [void]$attr.OwnerElement.RemoveAttributeNode($attr) }
+    $safe = Join-Path $OutDir 'filtered.trx'
+    Check-Leak $doc.OuterXml
+    New-PathGuard $safe
+    $doc.Save($safe)
+    Need (@(Get-ChildItem -LiteralPath $OutDir -File -Filter '*.trx').Count -eq 1) 15 'PUBLISHED_TRX_CARDINALITY'
+    Compare-Trx $safe
+    Run-Tool 'known_failures_sanitized' $Python @('-B','scripts/known_failures.py','check',$safe,'--suite','pvg-api')
+}
+
+function Required($Map,[string]$Key) {
+    Need ($null -ne $Map -and $Map.Contains($Key) -and $null -ne $Map[$Key]) 11 'MISSING_CRITICAL_OBSERVATION'
+    return $Map[$Key]
+}
+function Same-Strings($Actual,$Expected) {
+    $a=@($Actual); $b=@($Expected)
+    if ($a.Count -ne $b.Count) { return $false }
+    for ($i=0;$i -lt $a.Count;$i++) { if ($a[$i] -cne $b[$i]) { return $false } }
+    return $true
+}
+function Body64($s) {
+    if ($s.Contains('response')) {
+        Need (-not $script:Probing) 16 'NEGATIVE_BODY_MUST_BE_INLINE'
+        Need ((Below $s.response.path $PrivateParent) -and $s.response.bytes -le 32768) 19 'BODY_SCOPE'
+        AssertStamp $s.response
+        return [Convert]::ToBase64String([IO.File]::ReadAllBytes($s.response.path))
+    }
+    Need ($script:Probing -and $s.Contains('body')) 11 'MISSING_BODY_OBSERVATION'
+    return [string]$s.body
+}
+function BodyText($s) { $Utf8.GetString([Convert]::FromBase64String((Body64 $s))) }
+function Check-Gateway($Left,$Right) {
+    Need ($Left.status -eq 401 -and $Right.status -eq 401 -and (Body64 $Left) -ceq (Body64 $Right)) 13 'GATEWAY_TWO_401_EQUAL_BYTES'
+}
+function Check-Options($s) {
+    Need ($s.status -eq 200) 14 'OPTIONS_HTTP_200'
+    try {
+        $json = [Text.Json.JsonDocument]::Parse((BodyText $s))
+        try {
+            $v=$json.RootElement
+            $names=@($v.EnumerateObject() | ForEach-Object Name)
+            $a=@($v.GetProperty('reportTypes').EnumerateArray() | ForEach-Object { $_.GetString() })
+            $b=@($v.GetProperty('productRoles').EnumerateArray() | ForEach-Object { $_.GetString() })
+            $u=$v.GetProperty('unknownCountry').GetString()
+        } finally { $json.Dispose() }
+    } catch { Stop-Proof 14 'OPTIONS_SCHEMA' }
+    Need ((Same-Strings $names @('reportTypes','productRoles','unknownCountry')) -and
+        (Same-Strings $a $ReportTypes) -and (Same-Strings $b $ProductRoles) -and $u -ceq 'unknown') 14 'OPTIONS_MEMBERS_VALUES_ORDER'
+}
+function Check-Routes([string]$Cwd=(Join-Path $SourceRoot $Gateway)) {
+    Check-HostCwd 'gw_source' @{cwd=$Cwd}
+    [void](Gateway-Source $Cwd)
+    $routes = (JsonFile (Join-Path $Cwd 'ocelot.json')).Routes
+    $list=@($routes | Where-Object {
+        $_.UpstreamPathTemplate -like '*pv-case-intake-triage*' -or
+        @($_.DownstreamHostAndPorts | Where-Object Port -eq 5011).Count -gt 0
+    })
+    Need ($list.Count -eq 4) 13 'ROUTE_COUNT'
+    $expected=@{'/api/pv-case-intake-triage'=@('GET','POST'); '/api/pv-case-intake-triage/{intakeDraftId}'=@('GET','PUT');
+        '/api/pv-case-intake-triage/{intakeDraftId}/triage'=@('POST'); '/api/pv-case-intake-triage/{intakeDraftId}/route'=@('POST')}
+    foreach ($route in $list) {
+        $path=$route.UpstreamPathTemplate
+        Need ($expected.ContainsKey($path) -and (Same-Strings @($route.UpstreamHttpMethod|Sort-Object) $expected[$path])) 13 'ROUTE_METHOD_OR_FORBIDDEN'
+        $expected.Remove($path)
+        $hosts=@($route.DownstreamHostAndPorts)
+        Need ($hosts.Count -eq 1 -and $hosts[0].Host -ceq 'localhost' -and $hosts[0].Port -eq 5011 -and
+            $route.DownstreamScheme -ceq 'http' -and $route.DownstreamPathTemplate -ceq $path.Replace('/api/','/api/v1/')) 13 'ROUTE_TARGET'
+    }
+}
+function Read-Raw($doc,[string]$Name) {
+    $items=@($doc.raw | Where-Object { [IO.Path]::GetFileName($_.path) -ceq $Name })
+    Need ($items.Count -eq 1) 11 'MISSING_RAW'
+    Need ((Full $items[0].path) -eq (Join-Path $doc.privateRun $Name)) 19 'RAW_STREAM_LOCATION'
+    AssertStamp $items[0]
+    [IO.File]::ReadAllText($items[0].path)
+}
+function Check-DevLog($doc) {
+    $log=(Read-Raw $doc 'api_dev.out') + (Read-Raw $doc 'api_dev.err')
+    Need ($log.Length -gt 0 -and $log.Length -lt 262144 -and @($doc.authSentinels).Count -eq 4) 15 'DEVELOPMENT_LOG_SCOPE'
+    Check-SentinelHashes $log $doc.authSentinels
+}
+function Check-SentinelHashes([string]$text,$markers) {
+    Need (@($markers).Count -eq 4) 19 'AUTH_SENTINEL_COUNT'
+    foreach ($marker in $markers) {
+        $n=[int]$marker.length
+        Need ($n -ge 32 -and $n -le 128 -and $marker.sha256 -cmatch '^[0-9a-f]{64}$') 19 'AUTH_SENTINEL_BINDING'
+        # The sentinel values are ASCII and are never persisted. Re-check the actual
+        # private Development log without requiring disclosure of the signing keys.
+        foreach ($token in [regex]::Matches($text,'[A-Za-z0-9+/=_-]{32,}')) {
+            for ($i=0; $i+$n -le $token.Length; $i++) {
+                $hash=BytesHash ($Utf8.GetBytes($token.Value.Substring($i,$n)))
+                Need ($hash -cne $marker.sha256) 15 'DEVELOPMENT_LOG_LEAK'
+            }
+        }
+    }
+}
+function Canonical-CollectArgv {
+    @((Full $PwshExe),'-NoProfile','-NonInteractive','-File',(Full $PSCommandPath),'-Mode','Collect',
+        '-SourceRoot',(Full $SourceRoot),'-ProducerRoot',(Full $ProducerRoot),'-ProducerCommit',$ProducerCommit,
+        '-ProducerSha256',$ProducerSha256,'-OutRelative',$OutRelative,'-PrivateParent',(Full $PrivateParent),
+        '-ReferenceTrx',(Full $ReferenceTrx),'-PackageCache',(Full $PackageCache),'-ReceiptDirectory',(Full $ReceiptDirectory))
+}
+function Check-RunnerInvocation($launcher,$collector) {
+    $expected=@(Canonical-CollectArgv)
+    Need ((Same-Strings $collector $expected)) 19 'LIVE_COLLECTOR_ARGV'
+    $separator=[Array]::IndexOf([string[]]$launcher,'--')
+    Need ($separator -ge 5 -and $launcher.Count -eq $separator+1+$expected.Count -and
+        $launcher[$separator-3] -ceq 'run' -and $launcher[$separator-2] -ceq '--out' -and
+        $launcher[$separator-1] -ceq $OutRelative -and
+        (Same-Strings $launcher[($separator+1)..($launcher.Count-1)] $expected)) 19 'RUNNER_CHILD_ARGV'
+    $flags=if ($separator -gt 5) { @($launcher[1..($separator-5)]) }
+    $flagText=@($flags | Where-Object { $null -ne $_ }) -join ' '
+    Need ($flagText -cin @('','-B','-I -B','-X utf8','-B -X utf8','-X utf8 -B')) 19 'RUNNER_INTERPRETER_FLAGS'
+    $scriptPath=[IO.Path]::GetFullPath($launcher[$separator-4],(Full $SourceRoot))
+    Need ((Full $scriptPath) -eq (Full (Join-Path $SourceRoot 'scripts/run_record.py')) -and
+        (Full $launcher[0]) -eq (Full $Python)) 19 'RUNNER_EXECUTABLE'
+}
+function Check-TestCommands($doc,[string]$published) {
+    $results=Join-Path $doc.privateRun 'test-results'
+    $raw=Join-Path $results 'filtered.trx'
+    $original=@($doc.raw | Where-Object { (Full $_.path) -eq (Full $raw) })
+    Need ($original.Count -eq 1 -and (Full $published) -eq (Join-Path $OutDir 'filtered.trx')) 15 'TRX_PATHS'
+    AssertStamp $original[0]
+    $project="$Tests/Diten.PvgService.Api.Tests.csproj"
+    $steps=[ordered]@{
+        filtered_tests=@($Sdk,@('test',$project,'--no-build','--no-restore','--disable-build-servers','-c','Debug','--filter',$Filter,'--results-directory',$results,'--logger','trx;LogFileName=filtered.trx'))
+        known_failures=@($Python,@('-B','scripts/known_failures.py','check',$raw,'--suite','pvg-api'))
+        known_failures_sanitized=@($Python,@('-B','scripts/known_failures.py','check',$published,'--suite','pvg-api'))
+    }
+    $previous=$null
+    foreach ($tag in $steps.Keys) {
+        $p=Required $doc.processes $tag
+        Need ($p.exit -eq 0 -and (Full $p.image) -eq (Full $steps[$tag][0]) -and
+            (Full $p.cwd) -eq (Full $SourceRoot) -and (Same-Strings $p.argv $steps[$tag][1])) 15 'TEST_OR_LEDGER_COMMAND'
+        if ($previous) { Need ([datetimeoffset]$p.started -ge [datetimeoffset]$previous.finished) 15 'TEST_LEDGER_ORDER' }
+        $previous=$p
+        $out=Read-Raw $doc "$tag.out"
+        [void](Read-Raw $doc "$tag.err")
+        if ($tag -eq 'filtered_tests') {
+            Need ($out -match 'Failed:\s*0,\s*Passed:\s*209,\s*Skipped:\s*0,\s*Total:\s*209\b') 15 'TEST_CONSOLE_COUNTS'
+        } else { Need ($out -match '(?m)^ÖZET ') 15 'LEDGER_SUMMARY' }
+    }
+    Compare-Trx $raw
+    Compare-Trx $published
+}
+function Check-Session($doc) {
+    Need ((Full $doc.privateRun) -eq (Private-RunPath) -and
+        $doc.privateLeaf -ceq [IO.Path]::GetFileName($doc.privateRun)) 19 'PRIVATE_RUN_PATH'
+    Outside $doc.privateRun
+    Need ((Full $doc.temp) -eq (Full $doc.privateRun) -and (Full $doc.cache) -eq (Full $PackageCache) -and
+        (Full $doc.reference.path) -eq (Full $ReferenceTrx) -and $doc.reference.sha256 -ceq $ReferenceHash) 19 'INPUT_ROLE_BINDING'
+    AssertStamp $doc.reference
+    $collector=Required $doc 'collector'
+    Check-RunnerInvocation $doc.runnerArgv $collector.argv
+    Need ([IO.Path]::GetFileName($PwshExe) -ieq 'pwsh.exe') 19 'POWERSHELL_HOST'
+    Need ($collector.pid -eq $doc.collectorPid -and $collector.parent -eq $doc.runnerPid -and
+        (Full $collector.image) -eq (Full $PwshExe) -and (Full $doc.runnerImage) -eq (Full $Python) -and
+        [datetimeoffset]$doc.runnerStarted -le [datetimeoffset]$collector.started -and
+        [datetimeoffset]$collector.started -le [datetimeoffset]$doc.started -and
+        [datetimeoffset]$doc.started -le [datetimeoffset]$doc.finished) 19 'COLLECTOR_PARENT_WINDOW'
+    $expected=@('native_folders','sdk','restore_api','build_api','restore_gw','build_gw','restore_tests','build_tests',
+        'api_dev','api_noAdapters','api_padded','probe_3a','probe_3b','probe_3c','api_dl8','gw_dl8','api_options','gw_options',
+        'filtered_tests','known_failures','known_failures_sanitized') + @((Refusal-Specs).Keys | ForEach-Object { "api_$_" })
+    Need ((Same-Strings @($doc.processes.Keys|Sort-Object) @($expected|Sort-Object))) 19 'PROCESS_SET'
+    $rawPaths=[Collections.Generic.HashSet[string]]::new([StringComparer]::OrdinalIgnoreCase)
+    foreach ($stamp in $doc.raw) {
+        Need ((Below $stamp.path $doc.privateRun) -and $rawPaths.Add((Full $stamp.path))) 19 'RAW_SCOPE_OR_DUPLICATE'
+        AssertStamp $stamp
+    }
+    foreach ($tag in $doc.processes.Keys) {
+        $p=$doc.processes[$tag]
+        Need ((Same-Strings @($p.environment.Keys|Sort-Object) @($doc.childEnvironment.Keys|Sort-Object))) 19 'PASSED_ENVIRONMENT_SET'
+        foreach ($name in $doc.childEnvironment.Keys) {
+            Need ((Required $p.environment $name) -ceq $doc.childEnvironment[$name]) 19 'PASSED_CHILD_ENVIRONMENT'
+        }
+        if ($tag -cmatch '^(api|gw)_') {
+            Check-HostCwd $tag $p
+            if ($tag.StartsWith('gw_',[StringComparison]::Ordinal)) { Check-GatewaySource $p; Check-Routes $p.cwd }
+        }
+        Need ($p.pid -gt 0 -and $p.parent -eq $collector.pid -and $p.pid -ne $collector.pid -and
+            $null -ne $p.exit -and [datetimeoffset]$doc.started -le [datetimeoffset]$p.started -and
+            [datetimeoffset]$p.started -le [datetimeoffset]$p.finished -and
+            [datetimeoffset]$p.finished -le [datetimeoffset]$doc.finished) 19 'CHILD_RUN_WINDOW'
+        foreach ($suffix in @('out','err')) {
+            $expected=Join-Path $doc.privateRun "$tag.$suffix"
+            $files=@($doc.raw | Where-Object { (Full $_.path) -eq $expected })
+            Need ($files.Count -eq 1) 19 'CHILD_STREAM_COUNT'
+            AssertStamp $files[0]
+        }
+    }
+}
+function Check-Observation($doc,[string]$TrxPath) {
+    Check-Session $doc
+    Check-NativeFolders $doc
+    $Sentinels=Required $doc 'authSentinels'
+    $proc=Required $doc 'processes'; $samples=Required $doc 'samples'
+    Need ($doc.source -ceq $Main -and $doc.tree -ceq $Tree -and $doc.packSha256 -ceq $PackHash) 10 'SOURCE_FRESHNESS'
+    Need ($doc.producer -ceq $ProducerCommit -and $doc.producerBlob -ceq $ProducerBlob -and $doc.producerSha256 -ceq $ProducerSha256) 19 'PRODUCER_BINDING'
+    Need ($doc.runnerSha256 -ceq $RunnerHash -and $doc.runnerPid -gt 0 -and $doc.collectorPid -gt 0 -and
+        $null -eq $doc.firstError -and $null -eq $doc.cleanupError -and $doc.Contains('finalListeners') -and @($doc.finalListeners).Count -eq 0) 18 'COMPLETION_AND_CLEANUP'
+    foreach ($k in @('api','gw','tests')) {
+        $b=Required $doc.builds $k
+        $projects=@{api="$Api/Diten.PvgService.Api"; gw="$Gateway/Diten.ApiGateway"; tests="$Tests/Diten.PvgService.Api.Tests"}
+        $prj=$projects[$k]
+        $expected=Join-Path $SourceRoot "$(Split-Path $prj)/bin/Debug/net8.0/$([IO.Path]::GetFileName($prj)).dll"
+        Need ((Full $b.path) -eq (Full $expected) -and $b.bytes -gt 0) 19 'BUILD_STAMP'
+        AssertStamp $b
+        $project=$prj+'.csproj'
+        $commands=@{
+            restore=@('restore',$project,'--configfile',(Join-Path $doc.privateRun 'NuGet.Config'),'--source',(Join-Path $doc.privateRun 'empty-feed'),
+                '-p:RestoreAdditionalProjectSources=','-p:RestoreFallbackFolders=','--packages',$PackageCache,'--disable-parallel','-p:NuGetAudit=false')
+            build=@('build',$project,'--no-restore','--disable-build-servers','-c','Debug','-p:UseSharedCompilation=false','--nologo')
+        }
+        foreach ($stage in @('restore','build')) {
+            $step=Required $proc "$($stage)_$k"
+            Need ($step.exit -eq 0 -and $step.image -eq $Sdk -and (Full $step.cwd) -eq (Full $SourceRoot) -and
+                (Same-Strings $step.argv $commands[$stage])) 15 'BUILD_COMMAND'
+        }
+    }
+    foreach ($tag in @('api_dev','api_noAdapters','api_padded','api_dl8','gw_dl8','api_options','gw_options')) {
+        Check-NormalStop $tag (Required $proc $tag) $samples -Completed
+    }
+    Check-DevLog $doc
+    foreach ($case in (Refusal-Specs).Keys) { Check-Refusal $doc $case }
+    foreach ($case in @('3a','3b','3c')) { Check-EnvironmentProbe $doc $case }
+    $g='/api/pv-case-intake-triage'; $v='/api/v1/pv-case-intake-triage'
+    $requests=[ordered]@{
+        '1a'=@('api_dev','GET','/health/live');'1b'=@('api_dev','GET','/health/ready')
+        '1d'=@('api_noAdapters','GET','/health/ready');'3d'=@('api_padded','GET','/health/ready')
+        'dl8_gateway'=@('gw_dl8','GET',$g);'dl8_service'=@('api_dl8','GET',$v)
+        'options_anonymous'=@('gw_options','GET',"$g/options")
+        'reserved'=@('gw_options','PUT',"$g/options")
+    }
+    foreach ($who in @('A','B')) {
+        $requests["gw_$who"]=@('gw_options','GET',"$g/options")
+        $requests["svc_$who"]=@('api_options','GET',"$v/options")
+    }
+    foreach ($case in @('missing','different')) {
+        $requests["options_$case"]=@('api_options','GET',"$v/options")
+        $requests["list_$case"]=@('api_options','GET',$v)
+    }
+    foreach ($k in $requests.Keys) {
+        $s=Required $samples $k
+        Need ($s.Contains('response') -and (Full $s.response.path) -eq (Join-Path $doc.privateRun "$k.http")) 19 'REQUEST_BODY_BINDING'
+        $stored=@($doc.raw | Where-Object { (Full $_.path) -eq (Full $s.response.path) })
+        Need ($stored.Count -eq 1 -and $stored[0].sha256 -ceq $s.response.sha256 -and
+            $stored[0].bytes -eq $s.response.bytes) 19 'REQUEST_RAW_INDEX'
+        $wanted=$requests[$k]
+        $p=Required $proc $wanted[0]
+        $port=if ($wanted[0].StartsWith('gw_')) {5000} else {5011}
+        Need ($s.process -ceq $wanted[0] -and $s.method -ceq $wanted[1] -and $s.path -ceq $wanted[2] -and $s.port -eq $port) 12 'HTTP_SOURCE'
+        foreach ($point in @($s.before,$s.after)) {
+            Check-Listener $point $p
+            Need ($point.port -eq $port -and [datetimeoffset]$point.sampled -ge [datetimeoffset]$p.started -and
+                [datetimeoffset]$point.sampled -le [datetimeoffset]$p.finished) 12 'HTTP_PROCESS_WINDOW'
+        }
+        Need ([datetimeoffset]$s.before.sampled -le [datetimeoffset]$s.after.sampled) 12 'HTTP_SAMPLE_ORDER'
+        if ($port -eq 5000) {
+            $peer=Required $proc ($wanted[0].Replace('gw_','api_'))
+            foreach ($point in @($s.peerBefore,$s.peerAfter)) {
+                Check-Listener $point $peer
+                Need ($point.port -eq 5011 -and [datetimeoffset]$point.sampled -ge [datetimeoffset]$peer.started -and
+                    [datetimeoffset]$point.sampled -le [datetimeoffset]$peer.finished) 12 'DOWNSTREAM_PROCESS_WINDOW'
+            }
+            Need ([datetimeoffset]$s.peerBefore.sampled -le [datetimeoffset]$s.before.sampled -and
+                [datetimeoffset]$s.after.sampled -le [datetimeoffset]$s.peerAfter.sampled) 12 'TWO_HOST_SAMPLE_ORDER'
+        } else {
+            Need ($null -eq $s.peerBefore -and $null -eq $s.peerAfter) 12 'UNEXPECTED_DOWNSTREAM'
+        }
+    }
+    Check-Routes
+    $sequence=@('1a','1b','1d','3d','dl8_gateway','dl8_service','options_anonymous','gw_A','svc_A',
+        'options_missing','list_missing','options_different','list_different','reserved','gw_B','svc_B')
+    $last=$null
+    foreach ($key in $sequence) {
+        $sample=Required $samples $key
+        $before=if ($sample.port -eq 5000) { $sample.peerBefore.sampled } else { $sample.before.sampled }
+        $after=if ($sample.port -eq 5000) { $sample.peerAfter.sampled } else { $sample.after.sampled }
+        if ($last) { Need ([datetimeoffset]$before -ge [datetimeoffset]$last) 19 'HTTP_SEQUENCE' }
+        $last=$after
+        Check-Sample $key $samples
+    }
+    $test=Required $proc 'filtered_tests'
+    foreach ($case in (Refusal-Specs).Keys) {
+        Need ([datetimeoffset]$proc["api_$case"].finished -le [datetimeoffset]$test.started) 19 'DL3_BEFORE_TESTS'
+    }
+    Need ([datetimeoffset]$proc.api_padded.finished -le [datetimeoffset]$test.started -and
+        [datetimeoffset]$proc.known_failures_sanitized.finished -le [datetimeoffset]$proc.api_dl8.started -and
+        [datetimeoffset]$proc.api_dl8.finished -le [datetimeoffset]$proc.api_options.started -and
+        [datetimeoffset]$proc.gw_dl8.finished -le [datetimeoffset]$proc.api_options.started) 19 'LANE_ORDER'
+    Check-TestCommands $doc $TrxPath
+}
+
+function Inspect-Record([string]$Path) {
+    $r=JsonFile $Path
+    Need ([IO.Path]::GetFileName($Path) -ceq 'run-record-v1.json' -and $r.format -ceq 'run-record-v1' -and
+        $r.cwd -ceq '.' -and $r.tool.path -ceq 'scripts/run_record.py' -and $r.tool.sha256 -ceq $RunnerHash -and
+        $r.exit -is [long] -and $r.exit -eq 0) 19 'RUN_RECORD_FORMAT_OR_CHILD_EXIT'
+    $dir=Split-Path (Full $Path)
+    $seen=@{}
+    foreach ($art in $r.artifacts) {
+        Need ($art.path.StartsWith($r.out+'/',[StringComparison]::Ordinal)) 19 'RUN_ARTIFACT_PATH'
+        $suffix=$art.path.Substring($r.out.Length+1)
+        Need ($suffix -cmatch '^[-a-zA-Z0-9_.]+$' -and $suffix -notin @('.','..','run-record-v1.json') -and -not $seen.ContainsKey($suffix)) 19 'RUN_ARTIFACT_NAME'
+        $seen[$suffix]=$true
+        $actual=FileStamp (Join-Path $dir $suffix)
+        Need ($actual.sha256 -ceq $art.sha256 -and $actual.bytes -eq $art.bytes) 19 'RUN_ARTIFACT_BYTES'
+    }
+    Need ($seen.ContainsKey('stdout.txt') -and $seen.ContainsKey('stderr.txt')) 19 'RUN_STREAMS'
+    $script:SourceComparison = [ordered]@{ observedCommit=$r.commit; observedTree=$r.tree; expectedCommit=$Main; expectedTree=$Tree }
+    Need ($r.commit -ceq $Main -and $r.tree -ceq $Tree) 10 'SOURCE_FRESHNESS'
+    Need ($r.out -cmatch ('^'+[regex]::Escape($Audit)+'/run-[A-Za-z0-9][A-Za-z0-9_-]*$') -and
+        $seen.ContainsKey('evidence-index.json') -and $seen.ContainsKey('filtered.trx')) 19 'RUN_OUTPUT_BINDING'
+    Need ($r.out -ceq $OutRelative -and (Same-Strings $r.argv (Canonical-CollectArgv))) 19 'CANONICAL_COLLECT_ARGV'
+    Need ($seen.Count -eq 4) 19 'UNEXPECTED_RUN_ARTIFACT'
+    $relativePath = [IO.Path]::GetRelativePath($SourceRoot,(Full $Path)).Replace('\','/')
+    if ($relativePath -ceq "$($r.out)/run-record-v1.json") {
+        $verify = @(& $Python -B (Join-Path $SourceRoot 'scripts/run_record.py') verify $relativePath 2>&1)
+        Need ($LASTEXITCODE -eq 0) 19 'CANONICAL_RUN_RECORD_VERIFY'
+    } else { Stop-Proof 19 'M_RECORD_LOCATION' }
+    $doc=JsonFile (Join-Path $dir 'evidence-index.json')
+    Need ([datetimeoffset]$doc.collector.started -ge [datetimeoffset]$r.started_utc -and
+        [datetimeoffset]$doc.started -ge [datetimeoffset]$r.started_utc -and
+        ([datetimeoffset]$doc.finished) -lt ([datetimeoffset]$r.finished_utc).AddSeconds(1)) 19 'RUN_TIME_BINDING'
+    $replayed=Confirm-PhaseZero
+    Need ($doc.phaseZero.Count -eq $replayed.Count) 19 'RECEIPT_COUNT'
+    foreach ($case in $replayed.Keys) {
+        $stamp=Required $doc.phaseZero $case
+        Need ((Full $stamp.path) -eq (Full $replayed[$case].path) -and $stamp.bytes -eq $replayed[$case].bytes -and
+            $stamp.sha256 -ceq $replayed[$case].sha256) 19 'RUN_RECEIPT_BINDING'
+        $receipt=JsonFile $stamp.path
+        Need ([datetimeoffset]$receipt.timestamp -lt [datetimeoffset]$doc.started) 19 'RECEIPT_TIME'
+    }
+    Check-Observation $doc (Join-Path $dir 'filtered.trx')
+}
+function Run-Negative([string]$Kind,[string]$Path) {
+    $example=JsonFile $Path
+    $script:Probing=$true
+    try { switch ($Kind) {
+        'missing' {
+            Need ($example.Contains('samples') -and $example.samples -is [Collections.IDictionary]) 16 'NEGATIVE_SHAPE'
+            [void](Required $example.samples '1d')
+        }
+        'pid' { Check-PidNegative $example }
+        'gateway' {
+            $left=Required $example 'gateway'; $right=Required $example 'service'
+            Need ($left.status -eq 500 -and $right.status -eq 500 -and (Body64 $left) -ceq (Body64 $right)) 16 'NEGATIVE_TWO_EQUAL_500_INPUT'
+            [void](BodyText $left)
+            Check-Gateway $left $right
+        }
+        'options' {
+            $r=Required $example 'response'
+            Need ($r.status -eq 200) 16 'NEGATIVE_OPTIONS_200_INPUT'
+            $inputJson=[Text.Json.JsonDocument]::Parse((BodyText $r))
+            try { Need ($inputJson.RootElement.ValueKind -eq [Text.Json.JsonValueKind]::Object) 16 'NEGATIVE_OPTIONS_OBJECT' }
+            finally { $inputJson.Dispose() }
+            Check-Options $r
+        }
+        default { Stop-Proof 16 'UNKNOWN_PROBE' }
+    } } finally { $script:Probing=$false }
+    Stop-Proof 17 'SAMPLE_NOT_LIVE'
+}
+function Red-Expectation([string]$Case) {
+    switch ($Case) {
+        'source-e3' { return @(10,'SOURCE_FRESHNESS') }
+        'source-e4' { return @(10,'SOURCE_FRESHNESS') }
+        'missing' { return @(11,'MISSING_CRITICAL_OBSERVATION') }
+        'pid' { return @(12,'LISTENER_OWNER_MISMATCH') }
+        'gateway' { return @(13,'GATEWAY_TWO_401_EQUAL_BYTES') }
+        'options' { return @(14,'OPTIONS_MEMBERS_VALUES_ORDER','OPTIONS_SCHEMA') }
+        default { Stop-Proof 16 'UNKNOWN_RED_CASE' }
+    }
+}
+function Run-Red([string]$Case,[string]$InputPath) {
+    $script:SourceComparison=$null
+    if ($Case -in @('source-e3','source-e4')) {
+        $sha = if ($Case -eq 'source-e3') {$SourceStale['2398a90760bebbaeec8ae61fc19015c2eb9f0612']} else {$SourceStale['2a1185fd5f64e8131e025911b194a3c85f85e18c']}
+        Need ((Digest $InputPath) -ceq $sha) 19 'RED_SOURCE_PIN'
+        Inspect-Record $InputPath
+    } else { Run-Negative $Case $InputPath }
+}
+function Confirm-PhaseZero {
+    $verified=[ordered]@{}
+    foreach ($case in @('source-e3','source-e4','missing','pid','gateway','options')) {
+        $file=Join-Path $ReceiptDirectory "$case.json"
+        $r=JsonFile $file
+        $wanted=Red-Expectation $case
+        Need ($r.case -ceq $case -and $r.main -ceq $Main -and $r.producer -ceq $ProducerCommit -and
+            $r.sha256 -ceq $ProducerSha256 -and $r.code -eq $wanted[0] -and $r.assertion -cin $wanted[1..($wanted.Count-1)]) 19 'RED_RECEIPT'
+        Outside $r.input.path
+        Need (-not (Overlaps $r.input.path $ReceiptDirectory)) 16 'RED_INPUT_OUTPUT_OVERLAP'
+        AssertStamp $r.input
+        $script:FailureCode=16; $script:FailureId='SETUP'
+        $refused=$false
+        try { Run-Red $case $r.input.path } catch {
+            if ($script:FailureCode -ne $r.code -or $script:FailureId -cne $r.assertion) { throw }
+            $refused=$true
+        }
+        Need $refused 19 'RED_REPLAY_DID_NOT_REFUSE'
+        Need ($r.tree -ceq $Tree) 19 'RECEIPT_TREE'
+        if ($case.StartsWith('source-')) {
+            foreach ($key in $SourceComparison.Keys) {
+                Need ((Required $r.comparison $key) -ceq $SourceComparison[$key]) 19 'RECEIPT_SOURCE_COMPARISON'
+            }
+        }
+        $verified[$case]=FileStamp $file
+    }
+    $script:FailureCode=16; $script:FailureId='SETUP'
+    return $verified
+}
+function Collect {
+    Check-Workspace
+    $entries=@(Get-ChildItem -LiteralPath $OutDir -Force)
+    Need ($entries.Count -eq 2 -and @($entries | Where-Object {$_.Name -notin @('stdout.txt','stderr.txt') -or $_.PSIsContainer}).Count -eq 0) 16 'RUNNER_OUTPUT_NOT_FRESH'
+    Need ([IO.Path]::GetFileName($PwshExe) -ieq 'pwsh.exe') 19 'POWERSHELL_HOST'
+    $self=Get-CimInstance Win32_Process -Filter "ProcessId=$PID"
+    $parent=Get-CimInstance Win32_Process -Filter "ProcessId=$($self.ParentProcessId)"
+    Need ((Full $parent.ExecutablePath) -eq (Full $Python) -and
+        $parent.CommandLine -match '(?i)scripts[/\\]run_record\.py"?\s+run\s+--out\s+' -and
+        $parent.CommandLine.Contains($OutRelative,[StringComparison]::Ordinal)) 16 'ACTUAL_RUNNER_PARENT'
+    Need ($self.ProcessId -eq $PID -and $self.ParentProcessId -eq $parent.ProcessId -and
+        (Full $self.ExecutablePath) -eq (Full $PwshExe)) 19 'LIVE_COLLECTOR_IDENTITY'
+    $red=Confirm-PhaseZero
+    PlainPath $PackageCache
+    Need ([IO.Directory]::Exists($PackageCache)) 16 'OFFLINE_CACHE'
+    Need ((Digest $ReferenceTrx) -ceq $ReferenceHash) 19 'REFERENCE_ARTIFACT'
+    New-PrivateRun
+    $mutex=[Threading.Mutex]::new($false,'Global\PVG-S86-localhost-5000-5011')
+    $owns=$false
+    $http=[Net.Http.HttpClientHandler]::new()
+    $http.AllowAutoRedirect=$false
+    $http.UseProxy=$false
+    $http.UseCookies=$false
+    $script:Client=[Net.Http.HttpClient]::new($http)
+    $Client.Timeout=[timespan]::FromSeconds(12)
+    $began=Utc
+    $script:CollectionStarted=$began
+    $script:CaptureIssues=$true
+    $script:Phase='collect-setup'
+    $launchArgs=@(); $childArgs=@()
+    $finalPorts=$null
+    $firstError=$null
+    $cleanupError=$null
+    try {
+        $owns=$mutex.WaitOne(0)
+        Need $owns 16 'PORT_OWNER_BUSY'
+        Free-Ports
+        Initialize-HandleReader
+        $observedLauncher=[S86OwnedProcess]::Arguments($parent.CommandLine)
+        $observedCollector=[S86OwnedProcess]::Arguments($self.CommandLine)
+        Check-RunnerInvocation $observedLauncher $observedCollector
+        # Only retain command lines after verifying their complete safe argument shapes.
+        $launchArgs=$observedLauncher
+        $childArgs=$observedCollector
+        Initialize-ChildEnvironment
+        Collect-NativeFolders
+        Make-Builds
+        $base=Session-Settings
+        Collect-Hosts $base
+        Collect-Tests
+        Check-TestCommands (Live-Document) (Join-Path $OutDir 'filtered.trx')
+        Check-Routes
+        Collect-Pair 'dl8' $base
+        Collect-Pair 'options' $base
+        Check-Workspace
+    } catch {
+        if (-not $FirstIssue -and $CleanupIssues.Count -eq 0) { Remember-Error $_ }
+    }
+    finally {
+        foreach ($child in $Active) {
+            if (-not $child.exitRecorded) {
+                $before=$CleanupIssues.Count
+                try { Finish-Child $child 15 -StopOwned } catch {
+                    if (-not $FirstIssue -and $CleanupIssues.Count -eq $before) { Remember-Error $_ }
+                }
+            }
+            try { $child.process.Dispose() } catch { Add-Cleanup $child.tag 'HANDLE_DISPOSE' 'final-cleanup' }
+        }
+        try { $finalPorts=@(Listeners @(5000,5011)); if ($finalPorts.Count) { Add-Cleanup '' 'PORT_POSTCONDITION' 'final-cleanup' } }
+        catch { Add-Cleanup '' 'TCP_POSTCONDITION_UNREADABLE' 'final-cleanup' }
+        try { $Client.Dispose() } catch { Add-Cleanup '' 'HTTP_CLIENT_DISPOSE' 'final-cleanup' }
+        try { if ($owns) { $mutex.ReleaseMutex() } } catch { Add-Cleanup '' 'MUTEX_RELEASE' 'final-cleanup' }
+        try { $mutex.Dispose() } catch { Add-Cleanup '' 'MUTEX_DISPOSE' 'final-cleanup' }
+    }
+    $firstError=$FirstIssue
+    $cleanupError=$null
+    if ($CleanupIssues.Count) { $cleanupError=@($CleanupIssues.ToArray()) }
+    $doc=[ordered]@{ format='pvg-s86-observations-v1'; source=$Main; tree=$Tree; packSha256=$PackHash; producer=$ProducerCommit
+        producerBlob=$ProducerBlob; producerSha256=$ProducerSha256; runnerSha256=$RunnerHash; privateRun=$PrivateDir
+        privateLeaf=([IO.Path]::GetFileName($PrivateDir)); temp=$PrivateDir; cache=(Full $PackageCache); reference=(FileStamp $ReferenceTrx)
+        runnerArgv=$launchArgs; runnerImage=$parent.ExecutablePath; runnerStarted=$parent.CreationDate.ToUniversalTime().ToString('o')
+        collector=@{argv=$childArgs;pid=$self.ProcessId;parent=$self.ParentProcessId;image=$self.ExecutablePath;started=$self.CreationDate.ToUniversalTime().ToString('o')}
+        started=$began; finished=(Utc); authSentinels=$Sentinels; runnerPid=$parent.ProcessId; collectorPid=$PID; builds=$Builds; raw=@($RawFiles.ToArray())
+        childEnvironment=$ChildEnvironment; nativeFolders=$NativeFolders
+        processes=$Processes; samples=$Samples; phaseZero=$red; finalListeners=$finalPorts; firstError=$firstError; cleanupError=$cleanupError }
+    if ($firstError -or $cleanupError) {
+        PutJson (Join-Path $OutDir 'attempt-index.json') $doc
+        if ($firstError) { Stop-Proof $firstError.code $firstError.assertion }
+        Throw-Cleanup
+    }
+    # Preserve every generated observation even if its subsequent assertion fails.
+    PutJson (Join-Path $OutDir 'evidence-index.json') $doc
+    $script:Phase='completed-observation-check'
+    try {
+        Check-Observation $doc (Join-Path $OutDir 'filtered.trx')
+        Check-Workspace
+    } catch {
+        Remember-Error $_
+        $doc.firstError=$FirstIssue
+        PutJson (Join-Path $OutDir 'attempt-index.json') $doc
+        throw
+    }
+    Write-Output 'COLLECT_COMPLETE child measurements only; verify the completed runner record and preserve private evidence.'
+}
+$script:Probing=$false
+$exitCode=0
+try {
+    Check-Inputs
+    Check-Sources
+    $script:BadRef='offline-invalid-reference'
+    if ($Mode -eq 'Collect') {
+        Need (-not $Record -and -not $NegativeObservation -and -not $RedCase) 16 'COLLECT_ARGUMENTS'
+        PlainPath $ReceiptDirectory
+        Collect
+    } elseif ($RedCase) {
+        PlainPath $ReceiptDirectory
+        Need (-not (Below $ReceiptDirectory $SourceRoot) -and -not (Below $ReceiptDirectory $ProducerRoot)) 16 'RED_DIRECTORY'
+        $sourceCase=$RedCase.StartsWith('source-')
+        $path=if ($sourceCase) { $Record } else { $NegativeObservation }
+        Need (([bool]$Record -eq $sourceCase) -and ([bool]$NegativeObservation -ne $sourceCase)) 16 'RED_ARGUMENTS'
+        $pin=FileStamp $path
+        $wanted=Red-Expectation $RedCase
+        try { Run-Red $RedCase $path } catch {
+            if ($FailureCode -eq $wanted[0] -and $FailureId -cin $wanted[1..($wanted.Count-1)]) {
+                $actualCode=$FailureCode; $actualId=$FailureId
+                $script:FailureCode=19; $script:FailureId='RED_RECEIPT_WRITE'
+                Need (-not (Test-Path -LiteralPath (Join-Path $ReceiptDirectory "$RedCase.json"))) 19 'RED_RECEIPT_EXISTS'
+                PutJson (Join-Path $ReceiptDirectory "$RedCase.json") ([ordered]@{case=$RedCase; main=$Main; producer=$ProducerCommit
+                    sha256=$ProducerSha256; tree=$Tree; timestamp=(Utc); input=$pin; comparison=$SourceComparison; assertion=$actualId; code=$actualCode})
+                Stop-Proof $actualCode $actualId
+            }
+            throw
+        }
+        Stop-Proof 17 'NO_RED'
+    } else {
+        Need ($Record -and -not $NegativeObservation) 16 'EVALUATE_ARGUMENTS'
+        Inspect-Record $Record
+        Write-Output 'OFFLINE_CONSISTENT only; no live observation or CT acceptance was produced by Evaluate.'
+    }
+} catch {
+    $exitCode=if ($FirstIssue) { $FirstIssue.code } else { $FailureCode }
+    $identifier=if ($FirstIssue) { $FirstIssue.assertion } else { $FailureId }
+    [Console]::Error.WriteLine("S86 $identifier exit=$exitCode line=$($_.InvocationInfo.ScriptLineNumber)")
+} finally { $Sensitive.Clear() }
+exit $exitCode
