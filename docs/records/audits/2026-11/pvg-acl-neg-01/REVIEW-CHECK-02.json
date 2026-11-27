@@ -1,0 +1,21 @@
+{
+  "argv": [
+    "C:/Users/epenc/AppData/Local/Programs/Python/Python313/python.exe",
+    "-B",
+    "scripts/prompt_gate.py",
+    "review-check",
+    "execution/domains/pharmacovigilance/work-packs/prompts/WP-0230-DL12-ACL-NEG-01-v1.1.md",
+    "C:/Users/epenc/.codex/visualizations/2026/11/20/01a1f7d8-bf54-7703-ae91-a8ba29312b0d/verification-raw/pvg-pr460-main-merge-01/GOVERNANCE-REVALIDATION-EXECUTION-01/ACL-NEG-PROMPT-HIGH-REVIEW-02-FORMAT-01.md"
+  ],
+  "cwd": "C:\\Users\\epenc\\.codex\\worktrees\\pvg-ct-handoff\\ERP-vNext-git",
+  "started_utc": "2026-11-27T13:05:54.701514+00:00",
+  "finished_utc": "2026-11-27T13:05:56.843289+00:00",
+  "actual_exit": 0,
+  "stdout_bytes": 392,
+  "stdout_sha256": "66225fbd8f874e81e66a703297dff23c607e1748b5160867acbb609553a5d5e8",
+  "stderr_bytes": 0,
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "normal_tool_unmodified": true,
+  "prepare_mode": false,
+  "raw_stdout_utf8": "PROMPT İNCELEME DENEMESİ v1 — dağıtım izni değil (kayıt commit'lenmedi)\r\nprompt-sha256: 3b4d7ae4c92279495d241dc31b0c5d3a2d9de50107f1c67ec809ffeeefad9f26\r\nkaynak-paketi-sha256: 58be687145b8b4caab9c3e1258237b608f8b84a02255d68eb35955cf72a2ff5c · 39 dosya\r\nsonuç: kaydın kendi kuralları geçti — commit'leyin, sonra check --review YOL@COMMIT ile dağıtım denetimi\r\nçıkış: 0\r\n"
+}

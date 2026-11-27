@@ -45,7 +45,7 @@ Bu özet alt işlerin durumunu sayar; tüm dilimlerin kabul edildiği veya opera
 
 ## Şimdi ve sırada
 
-- [ ] **Test: Windows ACL sekiz bağımsız negatif** — `WP-0230-DL12-ACL-NEG-01` · `READY`; DoR/keşif kaydı, gerçek G ve sekiz clean scratch/all546 input eşliği hazır. Final prompt/39kaynaklı normal pack0; geçmişsiz bağımsız HIGH incelemesi sürüyor. Normal registered PQG0 ve Root hazırlık/ayrı measurement GO olmadan test başlamaz. Kaynak: `docs/records/audits/2026-11/pvg-acl-neg-01/DOR.md`.
+- [ ] **Test: Windows ACL sekiz bağımsız negatif** — `WP-0230-DL12-ACL-NEG-01` · `READY`; DoR/keşif kaydı, gerçek G ve sekiz clean scratch/all546 input eşliği hazır. v1.0 HIGH B1 engeli kabul edilip v1.1 düzeltildi; yeni tam bağımsız HIGH UYGUN/0açık ve üretim review-check0. Normal39kaynak paket58be... sabit. Normal registered PQG0 ve Root hazırlık/ayrı measurement GO olmadan test başlamaz. Kaynak: `docs/records/audits/2026-11/pvg-acl-neg-01/DOR.md`.
 
 - [ ] **Test: Windows ACL kaynak düzeltmesi R1** — `WP-0230-DL12-PREP-WIN-R1` · `IN_PROGRESS`; frozen author `c97efc9b3683f90dfa09650f9be875deb9b26cfc`, tekdosya localcommit/clean; final source02 ve normal ham kanıt bağımsız UYGUN. Hedef1/full456/exact35 Passed, zeroSkip/test0/known0; sekiz bağımsız negatif/restoreGREEN bekliyor, F henüz delivery dalında değil.
 
