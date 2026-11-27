@@ -1,0 +1,82 @@
+{
+  "utc": "2026-11-27T12:02:41.479482+00:00",
+  "first_observer_actual_exit": 98,
+  "actual_test_exit": null,
+  "source_unchanged": true,
+  "records": [
+    {
+      "path": "logs/target-observer-launch.capture.json",
+      "bytes": 185,
+      "sha256": "cf3916d6d6065664829b67241ba63c5cc715bd9c62ac7862fb16569f9fe296c4",
+      "UTF8_text_exact": "{\r\n  \"finished_utc\": \"2026-11-27T11:58:52.5089923Z\",\r\n  \"pid\": 8236,\r\n  \"stderr\": \"\",\r\n  \"stdout\": \"\",\r\n  \"started_utc\": \"2026-11-27T11:58:51.7476269Z\",\r\n  \"actual_observer_exit\": 98\r\n}"
+    },
+    {
+      "path": "logs/target.capture.json",
+      "bytes": 1988,
+      "sha256": "e89e3204cb646011a1380fef9f20de07df7b8aad85f9ae18934748957ccb6d6d",
+      "UTF8_text_exact": "{\r\n  \"first_observer_error\": \"Call cancelled \",\r\n  \"source_raw_sha256\": \"f590221d8b31b158dfb5399575091bcd8474d71e9677faaf9681c1f7ff20e8cb\",\r\n  \"shell\": false,\r\n  \"build_files\": [\r\n    {\r\n      \"path\": \"C:\\\\Users\\\\epenc\\\\.codex\\\\worktrees\\\\pvg-acl-win-r1\\\\ERP-vNext-git\\\\services\\\\Diten.PvgService\\\\tests\\\\Diten.PvgService.Api.Tests\\\\bin\\\\Debug\\\\net8.0\\\\Diten.PvgService.Api.Tests.dll\",\r\n      \"bytes\": 638976,\r\n      \"mtime_utc\": \"2026-11-27T15:55:45.654071+04:00\",\r\n      \"sha256\": \"c3364b133955e1390b90aae73fec60dbcf493de26fda84c66876cf803db3c795\"\r\n    },\r\n    {\r\n      \"path\": \"C:\\\\Users\\\\epenc\\\\.codex\\\\worktrees\\\\pvg-acl-win-r1\\\\ERP-vNext-git\\\\services\\\\Diten.PvgService\\\\tests\\\\Diten.PvgService.Api.Tests\\\\bin\\\\Debug\\\\net8.0\\\\Diten.PvgService.Api.Tests.pdb\",\r\n      \"bytes\": 148016,\r\n      \"mtime_utc\": \"2026-11-27T15:55:45.446599+04:00\",\r\n      \"sha256\": \"188911481f824bcda81cff587f571eb170fcff28b1a42a16c333996fd5599c8d\"\r\n    }\r\n  ],\r\n  \"actual_test_exit\": null,\r\n  \"profile_override\": false,\r\n  \"mongoRoots\": [],\r\n  \"coverage_gaps\": [],\r\n  \"cwd\": \"C:\\\\Users\\\\epenc\\\\.codex\\\\worktrees\\\\pvg-acl-win-r1\\\\ERP-vNext-git\",\r\n  \"ownProcesses\": [],\r\n  \"started_utc\": null,\r\n  \"observer_ready_before_child\": false,\r\n  \"persistent_WMI_consumer\": false,\r\n  \"stage\": \"target\",\r\n  \"argv\": [\r\n    \"C:/Users/epenc/AppData/Local/Temp/pvg-ct-tools-20261120/dotnet8/dotnet.exe\",\r\n    \"test\",\r\n    \"services/Diten.PvgService/tests/Diten.PvgService.Api.Tests/Diten.PvgService.Api.Tests.csproj\",\r\n    \"-c\",\r\n    \"Debug\",\r\n    \"--no-build\",\r\n    \"--no-restore\",\r\n    \"--disable-build-servers\",\r\n    \"--filter\",\r\n    \"FullyQualifiedName=Diten.PvgService.Api.Tests.PvgServiceApiHostTests.Configuration_scan_fails_closed_on_inaccessible_directory\",\r\n    \"--logger\",\r\n    \"trx;LogFileName=acl-target.trx\",\r\n    \"--results-directory\",\r\n    \"C:/Users/epenc/.codex/visualizations/2026/11/20/01a1f7d8-bf54-7703-ae91-a8ba29312b0d/acl-win-r1-01/results/target\"\r\n  ],\r\n  \"finished_utc\": null,\r\n  \"fixtures\": []\r\n}"
+    },
+    {
+      "path": "evidence/observer-target/events.jsonl",
+      "bytes": 334,
+      "sha256": "5bc08f99016dc36980a44fde5f045a86ea0128a9c86a142b3c2472f9d3373c04",
+      "UTF8_text_exact": "{\"utc\":\"2026-11-27T11:58:52.2429164Z\",\"kind\":\"before\",\"ownRoots\":[],\"observerPid\":8236}\r\n{\"utc\":\"2026-11-27T11:58:52.4037158Z\",\"kind\":\"first-observer-error\",\"error\":\"Call cancelled \"}\r\n{\"utc\":\"2026-11-27T11:58:52.4188100Z\",\"kind\":\"observer-disposed\",\"subscriptions_removed\":8,\"original_log_handles_open\":false,\"watchers_disposed\":2}\r\n"
+    }
+  ],
+  "normal_SDK_receipts_rehashed": [
+    {
+      "stage": "version",
+      "actual_exit": 0,
+      "started_utc": "2026-11-27T11:54:40.267943+00:00",
+      "finished_utc": "2026-11-27T11:54:40.570928+00:00",
+      "stdout": {
+        "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\acl-win-r1-01\\logs\\version.stdout",
+        "bytes": 9,
+        "sha256": "f2b6fa0c5e7ae5edd939389eef1878aad8f9f436f76375b72f3fc2f2cd5e1d84"
+      },
+      "stderr": {
+        "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\acl-win-r1-01\\logs\\version.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "source_raw_sha256": "f590221d8b31b158dfb5399575091bcd8474d71e9677faaf9681c1f7ff20e8cb",
+      "source_lf_sha256": "0560f843e94ebb1a8062bd932c397c5d6b51e8eb9594fa0f9d39f78b0ced257b"
+    },
+    {
+      "stage": "restore",
+      "actual_exit": 0,
+      "started_utc": "2026-11-27T11:55:05.880591+00:00",
+      "finished_utc": "2026-11-27T11:55:09.150664+00:00",
+      "stdout": {
+        "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\acl-win-r1-01\\logs\\restore.stdout",
+        "bytes": 1527,
+        "sha256": "b7d7fc3cdce541ee99365841d55e6485c90b6808dd96dca12f08884d5ceced21"
+      },
+      "stderr": {
+        "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\acl-win-r1-01\\logs\\restore.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "source_raw_sha256": "f590221d8b31b158dfb5399575091bcd8474d71e9677faaf9681c1f7ff20e8cb",
+      "source_lf_sha256": "0560f843e94ebb1a8062bd932c397c5d6b51e8eb9594fa0f9d39f78b0ced257b"
+    },
+    {
+      "stage": "build",
+      "actual_exit": 0,
+      "started_utc": "2026-11-27T11:55:20.723116+00:00",
+      "finished_utc": "2026-11-27T11:55:45.946555+00:00",
+      "stdout": {
+        "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\acl-win-r1-01\\logs\\build.stdout",
+        "bytes": 2833,
+        "sha256": "90ef4bd5777a1a82486bbff5d83b07c83d7495975c8242672d59ef4b077f5fa5"
+      },
+      "stderr": {
+        "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\acl-win-r1-01\\logs\\build.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "source_raw_sha256": "f590221d8b31b158dfb5399575091bcd8474d71e9677faaf9681c1f7ff20e8cb",
+      "source_lf_sha256": "0560f843e94ebb1a8062bd932c397c5d6b51e8eb9594fa0f9d39f78b0ced257b"
+    }
+  ]
+}
