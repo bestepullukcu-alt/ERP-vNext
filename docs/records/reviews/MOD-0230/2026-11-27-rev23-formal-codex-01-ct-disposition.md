@@ -1,0 +1,11 @@
+# Rev23 inceleme35 — CT karşılaştırması
+
+27 Kasım 2026. Ham Codex sonucu KOŞULLU; bulgu dosyası 9c8e15dd90d6c19420ff5be71f87808d53de063e03f2685d6480c093edaeb8ef değiştirilmeden saklandı. İnceleyen /root/pvg_rev23_formal_codex_35; yazar oturumundan ayrıdır, fork_turns=none ve yalnız S-94 prompt/normal ZIP aldı. Fiilî model/effort verilemiyor; inherited/high yalnız istenen profildir.
+
+F-1 kabul: C paketinin kesin Windows sözleşmesi AI 0→1 tek istisnasını tanımlıyor ve 1→0 geçişini açıkça reddediyor. Ancak sekizli tabloda yabancı ACE/access-mask ile protected-bit mutantları bulunurken yönlülüğü ayırt eden ölçüm yoktur. İki yönü birden maskeleyen hatalı karşılaştırma bu iki başka bozukluğu yine reddedebilir. Bu nedenle önceki hazırlık incelemelerinin kaçırdığı gerçek bir negatif kanıt açığıdır. Ayrı module-pack-author, mevcut sekiz hedefi ve tek Windows metodu sınırını koruyan uygulanabilir açıklama hazırlıyor. Yeni dokuzuncu mutant, düşürülen hedef, birleşik kusur veya başka yerde kopyalanan karşılaştırma ile kapatılmaz. Kapsam içinde çözüm gösterilmeden ürün işi başlamaz.
+
+F-2 kabul: C'de scripts/known_failures.py ana girişinde load_items ve registry_stop gerçek tests/known-failures-items.json girdisini sınıflandırmadan önce okuyor. ZIP02 bu dosyayı içermiyor. Sonraki normal ZIP'e exact kaynak ref'indeki mevcut dosya --extra ile eklenecek ve manifestte doğrulanacak; kayıt içeriği, guard veya sınıflandırıcı davranışı değişmez. Bu yalnız eksik inceleme girdisinin tamamlanmasıdır.
+
+Bu iki orta bulgu için mevcut dar insan onayının mekanik metadata/paketleme kapsamıyla ayrı yazar düzeltmesi yürür. Yeni kapsam varsayılmaz. Yeni exact baytlar normal commit/ZIP/S-94 üzerinden ilk inceleyene yeniden gönderilecek; son hüküm yeni hash için alınacak. HIGH geçmişsiz son bakış ancak ilk temiz son sürümde çalışacak; önceki bulgular ve bu CT görüşü o isteğe eklenmeyecek. İlk gerçek sonuç kaybolmaz, sonraki olumlu sonuç onun üzerine yazılmaz.
+
+R4 BLOCKED, DL12 IN_PROGRESS ve eski kabul/kuyruk kayıtları korunur. Formal35 sonucu tek başına paket onayı, DoR/READY, registered gate0 veya kod GO değildir. Bu kayıtla ürün/test/üretici/SDK/ACL/Mongo/HTTP/runtime çalıştırılmadı; push/PR/main merge yoktur.
