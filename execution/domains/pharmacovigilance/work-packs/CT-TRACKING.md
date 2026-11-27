@@ -6,7 +6,7 @@ Artifact/ArtifactData aracı bu ortamda yok; kullanıcının verdiği claude.ai 
 
 ## Güncel odak
 
-- **Test:** ACL NEG ilk gerçek NEG01 ölçümü observer kimlik hatasıyla STOP: test1/observer98/driver98, geçerli çift0/8. Ham105payload/106üyeZIP ve bağımsıztriage doğrulandı. Eskiyürütme SUPERSEDED; ayrı R1PLANNED, yeni matriste8×546girdi ölçüldü; yeni normalHIGH/PQG/phaseGO bekler. Kaynak: `docs/records/audits/2026-11/pvg-acl-neg-01/FIRST-STOP-CT-DISPOSITION-01.md`.
+- **Test:** ACL NEG ilk gerçek NEG01 ölçümü observer kimlik hatasıyla STOP: test1/observer98/driver98, geçerli çift0/8. Ham105payload/106üyeZIP ve bağımsıztriage doğrulandı. Eskiyürütme SUPERSEDED; ayrı R1READY;8×546girdi ve39×8kaynak/gerçeküst dizin bağımsız UYGUN, yeni normalHIGH/PQG/phaseGO bekler. Kaynak: `docs/records/audits/2026-11/pvg-acl-neg-01/FIRST-STOP-CT-DISPOSITION-01.md`.
 
 - **Belge:** S-86 üreticisinin gerçek require kapısı 0; normal v1.1 prompt kapısı keşif aracının CRLF/Git-LF kaynak hash farkını reddetti. Orijinal Git baytlarıyla dış kopyadan yeni keşif ve üretim araç-sürüm denetimi yapıldı, yöntem bağımsız UYGUN. v1.2 normal kapısı 0; ilk üretici teslimi statik incelemede reddedildi; R1 yalnız aynı PS1 düzeltmesidir. Kayıt: `docs/records/audits/2026-11/pvg-s86-dispatch-01/DOR-UPDATE-02.md`.
 
@@ -35,7 +35,7 @@ Artifact/ArtifactData aracı bu ortamda yok; kullanıcının verdiği claude.ai 
 | DL-9 | Operasyonel çalışma | Ayrı WP satırı yok; paket/backlog üzerinden izlenir |
 | DL-10 | Mongo kalıcılık | 1 INTEGRATED, 1 REWORK |
 | DL-11 | Kapalı katalog kaydı | 1 INTEGRATED |
-| DL-12 | Düzenlemede veriyi koruma | 6 INTEGRATED, 2 IN_PROGRESS (parent ve Windows R1), 1 SUPERSEDED (ilk NEG STOP), 1 PLANNED (NEG R1; E2 kapanışı bekliyor) |
+| DL-12 | Düzenlemede veriyi koruma | 6 INTEGRATED, 2 IN_PROGRESS (parent ve Windows R1), 1 SUPERSEDED (ilk NEG STOP), 1 READY (NEG R1; E2 kapanışı bekliyor) |
 
 Bu özet alt işlerin durumunu sayar; tüm dilimlerin kabul edildiği veya operasyonun açıldığı sonucu çıkarılmaz.
 
@@ -43,11 +43,11 @@ Bu özet alt işlerin durumunu sayar; tüm dilimlerin kabul edildiği veya opera
 
 **Güncel doğrulama engeli:** Altı eski ACCEPTED satırı silinmedi; güncel paket-onay zinciriyle denetimleri altı hata veriyor. Yeni kabul veya kuyruk PASS iddiası yok.
 
-`ACCEPTED`:6, `DISCOVERED`:10, `INSPECTED`:1, `INSPECTION_REQUIRED`:4, `INTEGRATED`:19, `IN_PROGRESS`:2, `BLOCKED`:1, `REWORK`:6, `SUPERSEDED`:2, `PLANNED`:1. `READY`:0. Toplam **52** kaynak satırı; ilkNEG yürütmesi STOP/0çift ile SUPERSEDED, ayrıR1PLANNED. Eski49satır ve WindowsauthorR1 korunur. YeniACCEPTED/Done veya kuyrukPASS yoktur.
+`ACCEPTED`:6, `DISCOVERED`:10, `INSPECTED`:1, `INSPECTION_REQUIRED`:4, `INTEGRATED`:19, `IN_PROGRESS`:2, `BLOCKED`:1, `REWORK`:6, `SUPERSEDED`:2, `PLANNED`:0. `READY`:1. Toplam **52** kaynak satırı; ilkNEG yürütmesi STOP/0çift ile SUPERSEDED, ayrıR1READY. Eski49satır ve WindowsauthorR1 korunur. YeniACCEPTED/Done veya kuyrukPASS yoktur.
 
 ## Şimdi ve sırada
 
-- [ ] **Test: Windows ACL sekiz bağımsız negatif R1** — `WP-0230-DL12-ACL-NEG-01-R1` · `PLANNED`; ilkNEG01 observer98/test1/0çift hamkanıtı değişmez. BirfreshWT+yediuntouchedG02..08 için yeniinput/matrix kontrolleri; dar dışgözlemci edinim/tanı sözleşmesi, fullHIGH/normalregisteredPQG ve ayrıphaseGO bekler. Kaynak: `docs/records/audits/2026-11/pvg-acl-neg-r1-01/DOR.md`.
+- [ ] **Test: Windows ACL sekiz bağımsız negatif R1** — `WP-0230-DL12-ACL-NEG-01-R1` · `READY`; ilkNEG01 observer98/test1/0çift hamkanıtı değişmez. BirfreshWT+yediuntouchedG02..08 için yeniinput/matrix kontrolleri bağımsız UYGUN; dar dışgözlemci edinim/tanı sözleşmesi, fullHIGH/normalregisteredPQG ve ayrıphaseGO bekler. Kaynak: `docs/records/audits/2026-11/pvg-acl-neg-r1-01/DOR-READY-01.md`.
 
 - [ ] **Test: Windows ACL kaynak düzeltmesi R1** — `WP-0230-DL12-PREP-WIN-R1` · `IN_PROGRESS`; frozen author `c97efc9b3683f90dfa09650f9be875deb9b26cfc`, tekdosya localcommit/clean; final source02 ve normal ham kanıt bağımsız UYGUN. Hedef1/full456/exact35 Passed, zeroSkip/test0/known0; sekiz bağımsız negatif/restoreGREEN bekliyor, F henüz delivery dalında değil.
 
