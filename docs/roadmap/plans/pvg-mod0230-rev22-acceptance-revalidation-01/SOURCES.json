@@ -275,6 +275,20 @@
     "code_go": false
   },
   "current_v4_TRX_policy": {
+    "direct_classifier_input_review_archive": {
+        "required_extra": "tests/known-failures-items.json",
+        "source_commit": "5fdf7e446e263bde3e687896620c39156a64e3f2",
+        "canonical_Git_LF_sha256": "989a917cd54977d4c245c98006d42dad85585c329763085bbe0de50f81694e0d",
+        "canonical_Git_LF_bytes": 15614,
+        "disk_raw_sha256": "7d3b08428aa4cccd10ab00cca3fb0453604fd9184bf0ba8129d83aed369acf21",
+        "disk_raw_bytes": 15697,
+        "disk_CRLF_count": 83,
+        "disk_CRLF_to_LF_equals_C_Git_blob": true,
+        "content_changed": false,
+        "same_final_ref_and_manifest_remeasurement_required": true,
+        "next_normal_ZIP_only": true,
+        "registry_guard_items_edits_authorized": false
+    },
     "normal_or_restored_GREEN": {
       "test_exit": 0,
       "known_failures_exit": 0,
@@ -318,6 +332,50 @@
     "historical_DRAFT_labels_unchanged": true
   }
 ,
+  "current_v4_AI_direction_measurement": {
+    "method": "Configuration_scan_fails_closed_on_inaccessible_directory",
+    "physical_assertion_block_count": 1,
+    "actual_pair_first_must_pass_and_original_failure_propagates": true,
+    "vectors": [
+      {
+        "AI_before": 0,
+        "AI_after": 0,
+        "expected": "accept"
+      },
+      {
+        "AI_before": 0,
+        "AI_after": 1,
+        "expected": "accept"
+      },
+      {
+        "AI_before": 1,
+        "AI_after": 1,
+        "expected": "accept"
+      },
+      {
+        "AI_before": 1,
+        "AI_after": 0,
+        "expected": "exact_direction_assertion_rejection"
+      }
+    ],
+    "independent_binary_clones_from_same_Access_seed": true,
+    "only_AI_differs_non_AI_flags_and_complete_ordered_RawAcl_equal": true,
+    "construction_and_no_alias_checked_before_shared_block": true,
+    "actual_descriptors_unchanged_no_vector_OS_write": true,
+    "direction_assertion": "same physical ControlFlags Assert.True: non-AI flags equal AND (before AI=0 OR after AI=1)",
+    "expected_rejection_exception_type": "Xunit.Sdk.TrueException",
+    "expected_rejection_assertion_marker": "PVG_ACL_CONTROL_FLAGS_DIRECTION",
+    "expected_rejection_requires_exact_assertion_source_stack": true,
+    "missing_rejection_fails_at": "PVG_ACL_AI_REJECTION_MISSING",
+    "any_other_exception_is_failure": true,
+    "no_copied_comparator_helper_new_method_test_or_theory": true,
+    "real_deny_scanner_restore_access_cleanup_mandatory": true,
+    "existing_eight_separate_one_defect_mutants_unchanged": true,
+    "mutants_7_8_reject_actual_reread_in_shared_block": true,
+    "is_ninth_mutant": false,
+    "normal_internal_expected_rejection_keeps_test_exit_zero": true,
+    "measured_in_this_task": false
+  },
   "historical_v3":
 {
   "status": "approval draft only",
