@@ -1,6 +1,6 @@
 # PVG İş Takibi
 
-Son güncelleme: **2026-11-26 (Asia/Baku)**. CT dalı `chore/ct/pvg-ct-01`; PR #460 kesin başı `b5639b2569ce44ecb836a3a941e4bb56803ad11e`, main merge `22d30cc75b75215c6efc3094cebe0ef9c0c470b6`. Bu güncelleme yerel CT kayıtlarıdır; yeni ürün, push veya canlı kullanım izni değildir. Çelişkide kuyruk ve kesin kaynağa bağlı kayıt esas alınır.
+Son güncelleme: **2026-11-27 (Asia/Baku)**. CT dalı `chore/ct/pvg-ct-01`; PR #460 kesin başı `b5639b2569ce44ecb836a3a941e4bb56803ad11e`, main merge `22d30cc75b75215c6efc3094cebe0ef9c0c470b6`. Bu güncelleme yerel CT kayıtlarıdır; yeni ürün, push veya canlı kullanım izni değildir. Çelişkide kuyruk ve kesin kaynağa bağlı kayıt esas alınır.
 
 Artifact/ArtifactData aracı bu ortamda yok; kullanıcının verdiği claude.ai bağlantısı web okuyucusunda erişilemedi, içeriği/rolü doğrulanmadı. Yeni bir site veya farklı tasarım açılmadı. SOP22.2/9 uyarınca aynı iş listesi bu Markdown dosyasında tutulur; uygun Artifact aracı geldiğinde mevcut tek sayfayla eşleştirilir. Onay kutuları durum gösterimidir; değişiklik için PVG Control Tower sohbetine yazılır.
 
@@ -45,7 +45,7 @@ Bu özet alt işlerin durumunu sayar; tüm dilimlerin kabul edildiği veya opera
 
 ## Şimdi ve sırada
 
-- [ ] **Test: Windows ACL kaynak düzeltmesi R1** — `WP-0230-DL12-PREP-WIN-R1` · `READY`; yalnız isimli Windows gövdesi, son rev23 iki UYGUN/normal paket0, gerçek managed W ve keşif kayıtları. DoR hazır; final HEAD/source-pack/HIGH prompt/registered0 ve ayrı Root GO beklenir. Kayıt: `docs/records/audits/2026-11/pvg-acl-prep-win-r1-dispatch-01/DOR.md`.
+- [ ] **Test: Windows ACL kaynak düzeltmesi R1** — `WP-0230-DL12-PREP-WIN-R1` · `READY`; yalnız isimli Windows gövdesi, son rev23 iki UYGUN/normal paket0, gerçek managed W ve keşif kayıtları. DoR hazır; final HEAD a08c2bd49/source-pack a6749694 (35 kaynak) bağlı, bağımsız HIGH prompt incelemesi UYGUN ve normal review-check0. Gerçek kayıtlı require kapısı çalışıyor; registered0 ve ayrı Root GO beklenir. İnceleme: `docs/records/reviews/MOD-0230/prompts/WP-0230-DL12-PREP-WIN-R1-v1.0-review-01.md`. Kayıt: `docs/records/audits/2026-11/pvg-acl-prep-win-r1-dispatch-01/DOR.md`.
 
 - [ ] **Test: S-86 dependency-code R4** — `WP-0230-S86-PRODUCER-01-R4` · `BLOCKED`; P=edb7fc2 iki satırlık düzeltme, tam statik/input ve altı gerçek RED bağımsız UYGUN. Tek gerçek Collect 12:36–12:37 UTC: native ve yedi SDK adımı 0, ortak 2b/6b geçti; filtreli testlerde 208 Passed/1 Failed/0 atlama, child16. Sabit M Windows ACL restore metin eşliği hatası; yeni kaynak yetkisi olmadan test değiştirilmez. Gerçek verify0 child16'yı korudu; 32 PID yok ve 5000/5011 boş. Kayıt: `docs/records/audits/2026-11/pvg-s86-producer-r4-dispatch-01/RUNTIME-CT-DISPOSITION.md`. Yeni kabul/Module Done yok; governance ACCEPTED temsili de açık. Dar kaynak geçişi ve resmî Codex seçimi onaylandı; kayıtlar `pvg-mod0230-acl-source-transition-owner-approval-01.md` ve `pvg-mod0230-rev23-codex-review-selection-01.md`. Rev23 son exact0fe3... sürümü istek36 ile UYGUN; gerçek üretim inceleme satırı oluşturuldu. Geçmişsiz Codex37 HIGH son bakış da UYGUN; üretim review-row ve HIGH deferred row gerçek0. Normal paket check1d4/deferred0 geçti; yeni Windows R1 READY, prompt/registered dağıtım kapısı henüz geçmedi. Paketleme: `docs/records/audits/2026-11/pvg-acl-source-transition-01/REV23-REVIEW-PACKAGING-01.md`.
 

@@ -1,0 +1,321 @@
+{
+  "utc": "2026-11-27T11:22:50.709831+00:00",
+  "reviewer": "/root/pvg_rev23_metadata_correction_author_01",
+  "author": "/root/acl_prep_a_review_recovery; Root final metadata binding",
+  "requested_model_effort": "inherited/high",
+  "actual_model_effort": "unknown",
+  "prompt": {
+    "path": "execution/domains/pharmacovigilance/work-packs/prompts/WP-0230-DL12-PREP-WIN-R1-v1.0.md",
+    "sha256": "0fb0f5823a979275a72e89033511529f9820d20654dc7b80070466067f7a0af5",
+    "bytes": 28122,
+    "UTF8_characters": 27030,
+    "full_read_ranges_half_open": [
+      [
+        0,
+        14000
+      ],
+      [
+        14000,
+        27030
+      ]
+    ],
+    "staged_index_disk_equal": true
+  },
+  "Expected_HEAD": "a08c2bd49a822c931379eea43a0de62b6e5d1371",
+  "Root_status": "A  execution/domains/pharmacovigilance/work-packs/prompts/WP-0230-DL12-PREP-WIN-R1-v1.0.md\n",
+  "worker": {
+    "HEAD": "a08c2bd49a822c931379eea43a0de62b6e5d1371",
+    "branch": "feature/pvg/mod-0230-acl-restore-r1",
+    "status": "",
+    "real_git_file": true,
+    "35_Git_and_disk_sources_equal": true,
+    "measured_in_separate_normal_workdir_W_call": true
+  },
+  "source_pack": {
+    "digest": "a6749694cba8b92a6d2229da6fca49ed51a1a075bac5a825452354fd2a01c618",
+    "count": 35,
+    "normal_final_pack_exit": 0,
+    "normal_final_pack_stdout_sha256": "fe260fb52d0c3f395716b8099eabef2d13a9099740ec77a219510bb39b0c1078",
+    "sources": [
+      {
+        "path": ".antigravity/agents/testing-agent.md",
+        "blob": "b8bbffbb84b09fa19bbc51d2d915ec796057d1ce",
+        "sha256": "c6204179360ca340391905a774e9d9dedf60dae915e56befbb1e4c31c111056d",
+        "bytes": 6049
+      },
+      {
+        "path": ".antigravity/rules/code-style.md",
+        "blob": "dd89464c42e4a093d2d6f0da303cf765985df87c",
+        "sha256": "1d22691f317acddaafe8b24dbefa131cf9987bdccfe0aa352a6bc1ed14f24f63",
+        "bytes": 7831
+      },
+      {
+        "path": ".antigravity/rules/configuration-safety.md",
+        "blob": "6060b696157b85364f92f819bfcb853e64a6a7fa",
+        "sha256": "31c0784ec9a25629b8408b2b10bae0a5e5b27f9c4160cd5c75a357d9ea7bd8d9",
+        "bytes": 839
+      },
+      {
+        "path": ".antigravity/rules/cross-module-change-consent.md",
+        "blob": "2bc797a84fc06078cdf24fc6dc7964d4ed3e9e01",
+        "sha256": "ac5c6012cc9af7b1de8631e9ee1208776e7acb2f1cc6754cdca1811368dece2a",
+        "bytes": 4057
+      },
+      {
+        "path": ".antigravity/rules/docs-organization.md",
+        "blob": "102f158077a0e27eb2dbf7255b37918fa476f905",
+        "sha256": "d2470e111923e121758fd635c67b12875be3d816bffaa659aa0a37b046625519",
+        "bytes": 8891
+      },
+      {
+        "path": ".antigravity/rules/git-safety.md",
+        "blob": "52868ae1af8269657cebabdd8dc72cb2486d191d",
+        "sha256": "6618a2ce1169e641f6312a6ac3afde4af9fdea90ff12763cc558e9b2bb04f6c9",
+        "bytes": 5001
+      },
+      {
+        "path": ".antigravity/rules/logging-observability.md",
+        "blob": "b1fb753923cda67c9188e09f2eb1ec93c90d857c",
+        "sha256": "b5d80d85532f00e7b4fb678744b6e58cbb2d70c90cd7240292e76c4b11a9a5df",
+        "bytes": 2452
+      },
+      {
+        "path": ".antigravity/rules/multi-tenancy.md",
+        "blob": "0375cd4722022e3c2226f8b3743b7a09fbf5aded",
+        "sha256": "4ba429f6729e4d6a073cc992044c4672675334e9021bb6708243fa6c1fe530f5",
+        "bytes": 4760
+      },
+      {
+        "path": ".antigravity/rules/security-jwt.md",
+        "blob": "8693b95babf4a9741f472878037e58fa7b9aa752",
+        "sha256": "1b99d7630fe883ff7babf1c6bdb9372215400d8c10580a12532698355a1996c5",
+        "bytes": 2882
+      },
+      {
+        "path": ".github/workflows/service-tests.yml",
+        "blob": "297415ad36131a3a2a65fbdc4f2d128f46260882",
+        "sha256": "6e63355ce22d208106bc85a5d836692930606f2f6b61ce84fe8366e816666208",
+        "bytes": 28700
+      },
+      {
+        "path": "AGENTS.md",
+        "blob": "cc048001792ae88d473da270814174138df6b4ee",
+        "sha256": "6aa0e1f5c1223340a473436ece2116d3fa78c68f56144ac85d909743631ac68a",
+        "bytes": 21877
+      },
+      {
+        "path": "docs/records/audits/2026-11/pvg-acl-prep-win-r1-dispatch-01/DOR.md",
+        "blob": "5ec87d0e5a84739ea4ab5a5a2cdbaa36f09ab44e",
+        "sha256": "6355e9285516182cc338c54c2c93e7677effae8598b35d060f6284823d0c8469",
+        "bytes": 8149
+      },
+      {
+        "path": "docs/records/audits/2026-11/pvg-acl-prep-win-r1-dispatch-01/discovery-report.txt",
+        "blob": "0127a60fd13d612812c969535465a0163633c815",
+        "sha256": "53b7e7cdf3aeb2642057d2981b92ead43590ac1bfb72d2c573fc2f3c83444ed5",
+        "bytes": 68621
+      },
+      {
+        "path": "docs/records/audits/2026-11/pvg-acl-source-transition-01/ACL-SOURCE-TRANSITION-DISPATCH-ROUTE-REVIEW.md",
+        "blob": "7dbfb34ea73a7f74a11d6a198e6458b09e5f9ca8",
+        "sha256": "76fa0f16365885d207758ccfcba7b2aaca0d8e9a7898b36fc1424913c54235d9",
+        "bytes": 8244
+      },
+      {
+        "path": "docs/records/audits/2026-11/pvg-acl-source-transition-01/ACL-WINDOWS-TEST-METHOD-PLAN-01.md",
+        "blob": "b2c365f6f9f80ac78efde8847c8b06094caec223",
+        "sha256": "ae76f0c6726cc9f6f20d46dd56cf69d6dc250387e1cb646888ffd41b6c86cc61",
+        "bytes": 9595
+      },
+      {
+        "path": "docs/records/audits/2026-11/pvg-acl-source-transition-01/P4-PRODUCER-SOURCE.txt",
+        "blob": "b1263ecddc4cbf136e8fe68c0ea1feff83c3266f",
+        "sha256": "2ff1369e497f4ddd14afc8ba316365dd8df44c7c5ddcf598b619fdedc113fcba",
+        "bytes": 104747
+      },
+      {
+        "path": "docs/records/audits/2026-11/pvg-acl-source-transition-01/P4-SOURCE-PROVENANCE.json",
+        "blob": "0a59cc4786d057432fe641fab04119aad4d492da",
+        "sha256": "3a64d6a495aef754fd3d824a9f6608e47b5080ec9a977281c4ef17125862dc52",
+        "bytes": 889
+      },
+      {
+        "path": "docs/records/audits/2026-11/pvg-acl-source-transition-01/PREPARATION-RAW.zip",
+        "blob": "dca7c8028851cbfb1d4d8a66138501304ee32d98",
+        "sha256": "439bac5d4e6dae4ca1758ae6da8521c59e2724663dcb567d68a1792c36e93ee5",
+        "bytes": 801953
+      },
+      {
+        "path": "docs/records/audits/2026-11/pvg-acl-source-transition-01/PREPARATION-SOURCE-MANIFEST.json",
+        "blob": "4b3f0b0a3f327d7564739f87b99dff9f0bb389b6",
+        "sha256": "31711b24056b025ed163ffdc2f038cac417107b6eff5b040893da4709c63fce1",
+        "bytes": 8088
+      },
+      {
+        "path": "docs/records/decisions/2026-11/pvg-mod0230-acl-source-transition-owner-approval-01.md",
+        "blob": "2d020529d91c5a624b27cec36a38a61436854240",
+        "sha256": "3af4cf4d6ddde6d24c731aaaae19d31d2e5d1f191609f000c4f7b34fa328fb27",
+        "bytes": 5935
+      },
+      {
+        "path": "docs/records/decisions/2026-11/pvg-mod0230-rev23-codex-review-selection-01.md",
+        "blob": "8c1ea9becfcf92e17b2cfde12c796b8a95d4d095",
+        "sha256": "9a2fd1c132ec3287ae0472ed969c59e38115be93769aecafc49877abddf015b9",
+        "bytes": 2515
+      },
+      {
+        "path": "docs/roadmap/plans/pvg-mod0230-rev22-acceptance-revalidation-01/PLAN.md",
+        "blob": "9d8cf2b2198105c3a22d0debbeca24f9f3054b1a",
+        "sha256": "73e7478aa074d299ef77643e777c828162592b130f0a7e3160256fa38aeb06f7",
+        "bytes": 42884
+      },
+      {
+        "path": "docs/roadmap/plans/pvg-mod0230-rev22-acceptance-revalidation-01/SOURCES.json",
+        "blob": "c86716138282b3f2bf0b1f29b7780f199a1cdbc5",
+        "sha256": "74493aa84fc86976b4b612cc47b88a76f18dc857100189a6dbfea7f7c9c3a205",
+        "bytes": 75434
+      },
+      {
+        "path": "execution/approvals/approvals.tsv",
+        "blob": "4b361b17808820fa6aa28c53c4908fcc6b0b9dd6",
+        "sha256": "7617c382c32073b4776755cc14ed0f8ccbcd7a1bc926d7c55c900b31781b8fc3",
+        "bytes": 79011
+      },
+      {
+        "path": "execution/approvals/reviews.tsv",
+        "blob": "c55b9aa57b7dd108befb508bb3e112ac04b70d33",
+        "sha256": "275d4e915d28598834aba2bd46f8936ae0ba604f656b355a96076a5da7c2c11b",
+        "bytes": 190249
+      },
+      {
+        "path": "execution/domains/pharmacovigilance/domain-config.md",
+        "blob": "d79d1431cda448137997c61a88072e83953d266e",
+        "sha256": "b36529bae0057f9a7324004fb5e9c9ce91d154c3054222733337134ad904ce0a",
+        "bytes": 51000
+      },
+      {
+        "path": "execution/domains/pharmacovigilance/module-packs/MOD-0230-case-intake-triage.md",
+        "blob": "e53a4f50a862f168e8d343ee59ee9fe3b6db4385",
+        "sha256": "0fe3f57a827ea2977a170b6b98865536b70ea221e9975f760bb669a891c09bb9",
+        "bytes": 526854
+      },
+      {
+        "path": "execution/domains/pharmacovigilance/work-packs/CT-QUEUE.tsv",
+        "blob": "b6aafa12105a31a6fbe4855e56b646ec146850f1",
+        "sha256": "2f3b11a27949d341628f1d501f3da9114163486f0e4a955f9c7309af735a829e",
+        "bytes": 20080
+      },
+      {
+        "path": "scripts/known_failures.py",
+        "blob": "633b704e1225b2d8732711205505485b6bcd0dde",
+        "sha256": "55abd9ac2f6e7dc2ccc2ec8890c68b26d25878d33d906e44b6aac1bc8e9a0771",
+        "bytes": 44530
+      },
+      {
+        "path": "services/Diten.PvgService/tests/Diten.PvgService.Api.Tests/Diten.PvgService.Api.Tests.csproj",
+        "blob": "01029719fa0d0c503fec725fbbc905077737b26e",
+        "sha256": "09842861bc5bd092e5fdae93c5848e2e23561e990076f73bc4ae50cfdc4e6a8b",
+        "bytes": 1164
+      },
+      {
+        "path": "services/Diten.PvgService/tests/Diten.PvgService.Api.Tests/Persistence/PvgMongoTestHarness.cs",
+        "blob": "8a8c69ab0086dd5c0bb893422c5224d99fc7148c",
+        "sha256": "6981496b72735be360ed41e45771faae9a3c99f41ba10c49bcfe37a499d6eea7",
+        "bytes": 14878
+      },
+      {
+        "path": "services/Diten.PvgService/tests/Diten.PvgService.Api.Tests/Persistence/PvgPersistenceBoundaryScanTests.cs",
+        "blob": "081258660b4331d441d3804852d9b73c8629ceb1",
+        "sha256": "f1dd99c82066961d4d16b59740e6e0f3a9b8b46cf880db61a44f0b9d1a925ac0",
+        "bytes": 19803
+      },
+      {
+        "path": "services/Diten.PvgService/tests/Diten.PvgService.Api.Tests/PvgServiceApiHostTests.cs",
+        "blob": "c87488cee787fead28332a3db946fde0a8014f23",
+        "sha256": "816eb80ade69d4823570cdb0574fa082ba906ee5bb8b868e6b559677dd856e83",
+        "bytes": 127058
+      },
+      {
+        "path": "tests/known-failures-items.json",
+        "blob": "1d2de48fafe5b8ec53015a8bff2c802d48136560",
+        "sha256": "989a917cd54977d4c245c98006d42dad85585c329763085bbe0de50f81694e0d",
+        "bytes": 15614
+      },
+      {
+        "path": "tests/known-failures.tsv",
+        "blob": "dbbcab82854dfa741f2e52f6823b023e0cf95878",
+        "sha256": "5a1a02ea3cdad99c0b22af4b6c8e4d759ff68888a6e27ae422062f1b9b16a70b",
+        "bytes": 3668
+      }
+    ]
+  },
+  "bindings": {
+    "old49_queue_rows_byte_equal": true,
+    "new50th_R1_READY_depends_on_original_INTEGRATED": true,
+    "discovery_6a334_and_a08_Git_bytes_equal": true,
+    "DoR_forkbase_preparation_finalExpected_distinguished": true,
+    "four_canonical_metadata_hashes_equal": true,
+    "reference_archive_entry_sha256": "bf959e19588431f95eb0f35ae08fcabd4d6a1383124812338d0d288164b24c1d",
+    "reference456_unique": 456,
+    "reference35_Mongo_subset": 35,
+    "seven_literal_argv_arrays_parsed": true,
+    "DITEN_TEST_MONGOD_env_prose_same": true,
+    "no_wrapper_or_cleanup_contract_conflict_observed": true
+  },
+  "findings": [],
+  "critical_open": 0,
+  "blocking_open": 0,
+  "unreadable_sources": [],
+  "review_check": {
+    "argv": [
+      "C:\\Users\\epenc\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+      "-B",
+      "scripts/prompt_gate.py",
+      "review-check",
+      "execution/domains/pharmacovigilance/work-packs/prompts/WP-0230-DL12-PREP-WIN-R1-v1.0.md",
+      "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\GOVERNANCE-REVALIDATION-EXECUTION-01\\ACL-R1-HIGH-PROMPT-REVIEW-01.md"
+    ],
+    "actual_exit": 0,
+    "stdout": "PROMPT İNCELEME DENEMESİ v1 — dağıtım izni değil (kayıt commit'lenmedi)\r\nprompt-sha256: 0fb0f5823a979275a72e89033511529f9820d20654dc7b80070466067f7a0af5\r\nkaynak-paketi-sha256: a6749694cba8b92a6d2229da6fca49ed51a1a075bac5a825452354fd2a01c618 · 35 dosya\r\nsonuç: kaydın kendi kuralları geçti — commit'leyin, sonra check --review YOL@COMMIT ile dağıtım denetimi\r\nçıkış: 0\r\n",
+    "stderr": "",
+    "stdout_sha256": "541e3759c6b857ae988bcabe880501caf70f385ef2d777821f405e22c063a906",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "dispatch": false
+  },
+  "R2_child_env": {
+    "exact_21_names_matched": true,
+    "removed_names": [
+      "GIT_CONFIG_COUNT",
+      "GIT_CONFIG_KEY_0",
+      "GIT_CONFIG_KEY_1",
+      "GIT_CONFIG_KEY_2",
+      "GIT_CONFIG_KEY_3",
+      "GIT_CONFIG_KEY_4",
+      "GIT_CONFIG_KEY_5",
+      "GIT_CONFIG_KEY_6",
+      "GIT_CONFIG_KEY_7",
+      "GIT_CONFIG_KEY_8",
+      "GIT_CONFIG_KEY_9",
+      "GIT_CONFIG_VALUE_0",
+      "GIT_CONFIG_VALUE_1",
+      "GIT_CONFIG_VALUE_2",
+      "GIT_CONFIG_VALUE_3",
+      "GIT_CONFIG_VALUE_4",
+      "GIT_CONFIG_VALUE_5",
+      "GIT_CONFIG_VALUE_6",
+      "GIT_CONFIG_VALUE_7",
+      "GIT_CONFIG_VALUE_8",
+      "GIT_CONFIG_VALUE_9"
+    ],
+    "values_logged": false,
+    "GIT_OPTIONAL_LOCKS": "0",
+    "global_env_config_changed": false
+  },
+  "review": {
+    "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\GOVERNANCE-REVALIDATION-EXECUTION-01\\ACL-R1-HIGH-PROMPT-REVIEW-01.md",
+    "sha256": "d2d0444ef3a83c82bcb6000ca16d59ac2f263d218f2ce8725b8b3bb280419958",
+    "bytes": 9037
+  },
+  "repo_queue_index_ref_product_SDK_test_native_runtime_mutated": false,
+  "outputs": "only create-new E review and proof; no registered dispatch check or code GO"
+}
