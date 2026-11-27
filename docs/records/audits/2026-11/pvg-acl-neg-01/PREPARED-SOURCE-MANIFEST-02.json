@@ -1,0 +1,318 @@
+{
+  "utc": "2026-11-27T22:31:03.961064+00:00",
+  "WP": "WP-0230-DL12-ACL-NEG-01",
+  "lane": "PVG-ACL-NEG-01",
+  "phase": "PREPARATION ONLY SOURCE02",
+  "requested_model_effort": "inherited/high",
+  "actual_model_effort": "unknown",
+  "all_sources": [
+    {
+      "relative_path": "freeze-preparation-02.py",
+      "bytes": 10056,
+      "sha256": "8ac67067f86b664de2c4a71cce50ad46f3048d2bd0817605761517b48ae531f3",
+      "lines": 120,
+      "imports": [
+        "ast",
+        "datetime",
+        "difflib",
+        "hashlib",
+        "json",
+        "pathlib",
+        "zipfile"
+      ]
+    },
+    {
+      "relative_path": "freeze-preparation.py",
+      "bytes": 11692,
+      "sha256": "93ffdb1cf3c5d90bb91158a087ded879e053e94cfac01baf6318590a948c2041",
+      "lines": 75,
+      "imports": [
+        "ast",
+        "datetime",
+        "hashlib",
+        "json",
+        "pathlib"
+      ]
+    },
+    {
+      "relative_path": "inspect-powershell-source-02.ps1",
+      "bytes": 1184,
+      "sha256": "27a5e7ffaab65de401e194129efed10b5fc041ae8adf0ca27b62e1d7761e817c",
+      "lines": 14
+    },
+    {
+      "relative_path": "inspect-powershell-source.ps1",
+      "bytes": 1089,
+      "sha256": "b27ad7051aca71e296d8b92973d4973901875eb76f67b5d1cf1f46b8e1bdebf2",
+      "lines": 19
+    },
+    {
+      "relative_path": "inspect-prepared-source.py",
+      "bytes": 2816,
+      "sha256": "f93078e311b566637ccc73988e30b227123cbea85856bd4a2ed8c3dbe95f9576",
+      "lines": 42,
+      "imports": [
+        "ast",
+        "datetime",
+        "hashlib",
+        "json",
+        "pathlib",
+        "portable_metadata"
+      ]
+    },
+    {
+      "relative_path": "observe-case.ps1",
+      "bytes": 24536,
+      "sha256": "8e4ad1c462db9b67d37ea5baf324dc33aa64b60475b90719837b6f84e9b17d91",
+      "lines": 273
+    },
+    {
+      "relative_path": "portable_metadata.py",
+      "bytes": 13339,
+      "sha256": "f08ac450cd5986f44d67fe269b80e61104739d2a7cd7408767353dff8aa35634",
+      "lines": 283,
+      "imports": [
+        "hashlib",
+        "pathlib",
+        "struct",
+        "uuid"
+      ]
+    },
+    {
+      "relative_path": "prepare-read-01.py",
+      "bytes": 3519,
+      "sha256": "5d5bd17e6a1dba261bc0774ad754fd814105116140d2f5d4013f53e46a25d486",
+      "lines": 43,
+      "imports": [
+        "datetime",
+        "hashlib",
+        "json",
+        "pathlib",
+        "re",
+        "zipfile"
+      ]
+    },
+    {
+      "relative_path": "read-execution-inputs.py",
+      "bytes": 7200,
+      "sha256": "fd2ff0ac036738a06facd5b45efaeab2c54fe69aa32fb834987c36ddcd931a1e",
+      "lines": 102,
+      "imports": [
+        "datetime",
+        "hashlib",
+        "json",
+        "pathlib",
+        "re",
+        "zipfile"
+      ]
+    },
+    {
+      "relative_path": "read-linked-evidence.py",
+      "bytes": 3914,
+      "sha256": "0be57765806f658bf6d1c0fa2f6aefa920b1f8a6eac69997eeacbf4acdf90efe",
+      "lines": 62,
+      "imports": [
+        "hashlib",
+        "json",
+        "pathlib",
+        "xml.etree.ElementTree",
+        "zipfile"
+      ]
+    },
+    {
+      "relative_path": "run_matrix.py",
+      "bytes": 36680,
+      "sha256": "bfcb031eaf55017868ea189fcb0403b777e785eda623234eea6b8b64d613acb3",
+      "lines": 502,
+      "imports": [
+        "argparse",
+        "datetime",
+        "difflib",
+        "hashlib",
+        "json",
+        "os",
+        "pathlib",
+        "portable_metadata",
+        "re",
+        "shutil",
+        "stat",
+        "subprocess",
+        "time",
+        "traceback",
+        "xml.etree.ElementTree"
+      ]
+    }
+  ],
+  "files": [
+    {
+      "relative_path": "COVERAGE-CONTRACT-01.json",
+      "bytes": 69103,
+      "sha256": "7d07f8c408b0cce9cc60e68785b1f78dd25e7ffda51eae9a20abc3ea79f2f44f"
+    },
+    {
+      "relative_path": "EXECUTION-INPUT-READ-MANIFEST-01.json",
+      "bytes": 74405,
+      "sha256": "17a148ab816e2c706af64498016ab5d141ea95165fd833328b4316fed35ccc5c"
+    },
+    {
+      "relative_path": "freeze-preparation-02.py",
+      "bytes": 10056,
+      "sha256": "8ac67067f86b664de2c4a71cce50ad46f3048d2bd0817605761517b48ae531f3"
+    },
+    {
+      "relative_path": "freeze-preparation.py",
+      "bytes": 11692,
+      "sha256": "93ffdb1cf3c5d90bb91158a087ded879e053e94cfac01baf6318590a948c2041"
+    },
+    {
+      "relative_path": "HANDOFF-01.md",
+      "bytes": 9864,
+      "sha256": "690c5841aaef60d6d8afc3880459ba8c81e3ceefcbb165c7d2fb4ab319fa8f26"
+    },
+    {
+      "relative_path": "HANDOFF-02.md",
+      "bytes": 4937,
+      "sha256": "280c8d053d0b8b27ee8a19c54bbd5e356352bfdfb237c8dbb6d41154f9d6a44b"
+    },
+    {
+      "relative_path": "IMMUTABLE-F-PARSER-READ-01.json",
+      "bytes": 22996,
+      "sha256": "e2d02886d43010239e6e8848de1179d78ec4bee4b9650ae1ecceba21de9686db"
+    },
+    {
+      "relative_path": "IMMUTABLE-F-PARSER-READ-02.json",
+      "bytes": 22992,
+      "sha256": "3c0ca7bda31eedd0fee4cc31125c66850eeaf21058c81f42e7a9507598ba9210"
+    },
+    {
+      "relative_path": "IMMUTABLE-F-PARSER-READ-03.json",
+      "bytes": 23102,
+      "sha256": "4932962b6b7bb5903456c93e50dd0e5473717ce1f5d92746251d9c5b5acfa9d0"
+    },
+    {
+      "relative_path": "INPUT-READ-MANIFEST-01.json",
+      "bytes": 73350,
+      "sha256": "c7698113f9d17e7f4b0ee607d9d484e9fd2b01365032c419df2103c540aed7e1"
+    },
+    {
+      "relative_path": "inspect-powershell-source-02.ps1",
+      "bytes": 1184,
+      "sha256": "27a5e7ffaab65de401e194129efed10b5fc041ae8adf0ca27b62e1d7761e817c"
+    },
+    {
+      "relative_path": "inspect-powershell-source.ps1",
+      "bytes": 1089,
+      "sha256": "b27ad7051aca71e296d8b92973d4973901875eb76f67b5d1cf1f46b8e1bdebf2"
+    },
+    {
+      "relative_path": "inspect-prepared-source.py",
+      "bytes": 2816,
+      "sha256": "f93078e311b566637ccc73988e30b227123cbea85856bd4a2ed8c3dbe95f9576"
+    },
+    {
+      "relative_path": "LINKED-EVIDENCE-READ-01.json",
+      "bytes": 188068,
+      "sha256": "85dcfdb0059ec9ec48ac6df461e7a9508e6088585aa4ab6ea381a809f04a3079"
+    },
+    {
+      "relative_path": "observe-case.ps1",
+      "bytes": 24536,
+      "sha256": "8e4ad1c462db9b67d37ea5baf324dc33aa64b60475b90719837b6f84e9b17d91"
+    },
+    {
+      "relative_path": "PARSER-REVIEW-READ-01.json",
+      "bytes": 431,
+      "sha256": "e907e7926d2b64c390b8c7829a5e7941bfd6ca80a8a2c5128c3dd27ee737ef4c"
+    },
+    {
+      "relative_path": "portable_metadata.py",
+      "bytes": 13339,
+      "sha256": "f08ac450cd5986f44d67fe269b80e61104739d2a7cd7408767353dff8aa35634"
+    },
+    {
+      "relative_path": "POWERSHELL-STATIC-PARSE-01.json",
+      "bytes": 357,
+      "sha256": "0ff51c92b4aa673f70bd929aca7e4c6adcba36e7e31bbe460bb3943a09d19c36"
+    },
+    {
+      "relative_path": "POWERSHELL-STATIC-PARSE-02.json",
+      "bytes": 253,
+      "sha256": "51d6ec78f2e67a3be5b0b97cbd83fa2258bfe454acb04ce45147cfde33c80fa2"
+    },
+    {
+      "relative_path": "POWERSHELL-STATIC-PARSE-03.json",
+      "bytes": 352,
+      "sha256": "9a38b59fc567a7f833366530bd7a1d6f298330a8543951f93271ffecfbb3ad70"
+    },
+    {
+      "relative_path": "POWERSHELL-STATIC-PARSE-04.json",
+      "bytes": 705,
+      "sha256": "2086b3e3d6a07bf8d938501ca31ceb7e2a5c651546754d5e1fa6dbf89037b3b4"
+    },
+    {
+      "relative_path": "prepare-read-01.py",
+      "bytes": 3519,
+      "sha256": "5d5bd17e6a1dba261bc0774ad754fd814105116140d2f5d4013f53e46a25d486"
+    },
+    {
+      "relative_path": "PREPARED-SOURCE-MANIFEST-01.json",
+      "bytes": 7223,
+      "sha256": "f58e307175c2e80d5661a58604e3baf8f843e029caec7c1b1027a109da0e1cdd"
+    },
+    {
+      "relative_path": "PYTHON-STATIC-PARSE-01.json",
+      "bytes": 1961,
+      "sha256": "1f830eed27aab201b5f73b9676da8d70c1356bf167bf3e92795c005578e5c06a"
+    },
+    {
+      "relative_path": "PYTHON-STATIC-PARSE-02.json",
+      "bytes": 1533,
+      "sha256": "a715e520644c5854a41c528389535933a935cdc91df47fad3ba30fbf4f9e0a6a"
+    },
+    {
+      "relative_path": "PYTHON-STATIC-PARSE-03.json",
+      "bytes": 2489,
+      "sha256": "20897b78a6b87eff48830fd88cd128ce6a2b886b62304f607dce5525fe7c2edb"
+    },
+    {
+      "relative_path": "PYTHON-STATIC-PARSE-04.json",
+      "bytes": 2766,
+      "sha256": "4d7692f2d6a5fe212769ec55e0ee5b54362cee7ed445fe6204cf3f5d962bca0a"
+    },
+    {
+      "relative_path": "read-execution-inputs.py",
+      "bytes": 7200,
+      "sha256": "fd2ff0ac036738a06facd5b45efaeab2c54fe69aa32fb834987c36ddcd931a1e"
+    },
+    {
+      "relative_path": "read-linked-evidence.py",
+      "bytes": 3914,
+      "sha256": "0be57765806f658bf6d1c0fa2f6aefa920b1f8a6eac69997eeacbf4acdf90efe"
+    },
+    {
+      "relative_path": "run_matrix.py",
+      "bytes": 36680,
+      "sha256": "bfcb031eaf55017868ea189fcb0403b777e785eda623234eea6b8b64d613acb3"
+    },
+    {
+      "relative_path": "SOURCE01-TO-SOURCE02.diff",
+      "bytes": 8386,
+      "sha256": "f5e87ef2ec12c381c0c9ec151722fef9f63f5f2b7a79ae252d258cca90eb9d5f"
+    },
+    {
+      "relative_path": "SOURCE02-CHANGED-SOURCES-01.json",
+      "bytes": 834,
+      "sha256": "b98c1ed266c68483e13a9dd58cad4590ec00f32ea2b08d9bd27b60c020373659"
+    },
+    {
+      "relative_path": "SOURCE02-REVIEW-READ-01.json",
+      "bytes": 1635,
+      "sha256": "1a9b1602cb1ec34a0acb39b3cfe698ca794e1bb65db9203886f90d5f445e613f"
+    }
+  ],
+  "runtime_started": false,
+  "Root_MEASUREMENT_GO_received": false,
+  "historical_source01_snapshot": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\GOVERNANCE-REVALIDATION-EXECUTION-01\\ACL-NEG-ROOT-PREP-SOURCE-READ-01",
+  "source01_manifest_applies_to_original_snapshot_only": true,
+  "manifest_self_excluded": "PREPARED-SOURCE-MANIFEST-02.json"
+}

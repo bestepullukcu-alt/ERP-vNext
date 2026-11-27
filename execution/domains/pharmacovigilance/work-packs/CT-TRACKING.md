@@ -6,7 +6,7 @@ Artifact/ArtifactData aracı bu ortamda yok; kullanıcının verdiği claude.ai 
 
 ## Güncel odak
 
-- **Test:** ACL NEG normal registered gate05 actual0 ve rapor bütünlüğü0; bağımsız kontrol benimsendi. Yalnız dış observer/capture hazırlığı GO; gerçek sekiz negatif ölçüm Root tam kaynak denetimi ve ayrı MEASUREMENT GO bekler. Önceki kontrol hataları CONTROL-HISTORY-01.zip içinde korunur.
+- **Test:** ACL NEG normal registered gate05 actual0 ve rapor bütünlüğü0; bağımsız kontrol benimsendi. Dış SOURCE02 tam CT kaynak denetimi ve bağımsız UYGUN/0açık; ayrı MEASUREMENT GO verildi, gerçek sekiz çiftin sonuçları henüz yok. Önceki kontrol hataları CONTROL-HISTORY-01.zip içinde korunur.
 
 - **Belge:** S-86 üreticisinin gerçek require kapısı 0; normal v1.1 prompt kapısı keşif aracının CRLF/Git-LF kaynak hash farkını reddetti. Orijinal Git baytlarıyla dış kopyadan yeni keşif ve üretim araç-sürüm denetimi yapıldı, yöntem bağımsız UYGUN. v1.2 normal kapısı 0; ilk üretici teslimi statik incelemede reddedildi; R1 yalnız aynı PS1 düzeltmesidir. Kayıt: `docs/records/audits/2026-11/pvg-s86-dispatch-01/DOR-UPDATE-02.md`.
 
@@ -47,7 +47,7 @@ Bu özet alt işlerin durumunu sayar; tüm dilimlerin kabul edildiği veya opera
 
 ## Şimdi ve sırada
 
-- [ ] **Test: Windows ACL sekiz bağımsız negatif** — `WP-0230-DL12-ACL-NEG-01` · `IN_PROGRESS`; DoR/keşif kaydı, gerçek G ve sekiz clean scratch/all546 input eşliği hazır. v1.0 HIGH B1 engeli kabul edilip v1.1 düzeltildi; yeni tam bağımsız HIGH UYGUN/0açık ve üretim review-check0. Normal39kaynak paket58be... sabit. Normal registered PQG05 gerçek0 ve Root yalnız hazırlık GO; test, tam gözlemci kaynak denetimi ve ayrı MEASUREMENT GO bekler. Kaynak: `docs/records/audits/2026-11/pvg-acl-neg-01/DOR.md`.
+- [ ] **Test: Windows ACL sekiz bağımsız negatif** — `WP-0230-DL12-ACL-NEG-01` · `IN_PROGRESS`; DoR/keşif kaydı, gerçek G ve sekiz clean scratch/all546 input eşliği hazır. v1.0 HIGH B1 engeli kabul edilip v1.1 düzeltildi; yeni tam bağımsız HIGH UYGUN/0açık ve üretim review-check0. Normal39kaynak paket58be... sabit. Normal registered PQG05 gerçek0; SOURCE02 tam kaynak denetimi/bağımsız UYGUN ve ayrı MEASUREMENT GO kayıtlı. Sekiz gerçek çift ölçümü/bağımsız E2 kapanışı bekler. Kaynak: `docs/records/audits/2026-11/pvg-acl-neg-01/DOR.md`.
 
 - [ ] **Test: Windows ACL kaynak düzeltmesi R1** — `WP-0230-DL12-PREP-WIN-R1` · `IN_PROGRESS`; frozen author `c97efc9b3683f90dfa09650f9be875deb9b26cfc`, tekdosya localcommit/clean; final source02 ve normal ham kanıt bağımsız UYGUN. Hedef1/full456/exact35 Passed, zeroSkip/test0/known0; sekiz bağımsız negatif/restoreGREEN bekliyor, F henüz delivery dalında değil.
 
