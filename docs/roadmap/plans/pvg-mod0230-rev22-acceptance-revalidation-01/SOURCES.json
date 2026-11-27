@@ -1,4 +1,325 @@
 {
+  "version": 4,
+  "status": "READY-FOR-DEV mechanical candidate: approved human narrow scope only; exact final formal/HIGH ledger/approval/registered dispatch/Root code GO still pending",
+  "requested_model_effort": "inherited/high",
+  "actual_model_effort": "unknown",
+  "canonical_plan": "docs/roadmap/plans/pvg-mod0230-rev22-acceptance-revalidation-01/PLAN.md",
+  "canonical_sources": "docs/roadmap/plans/pvg-mod0230-rev22-acceptance-revalidation-01/SOURCES.json",
+  "input_root_commit": "11bbb833150bd7f46f92dc8e980a6411b669f1bd",
+  "human_scope_approval": {
+    "path": "docs/records/decisions/2026-11/pvg-mod0230-acl-source-transition-owner-approval-01.md",
+    "commit": "11bbb833150bd7f46f92dc8e980a6411b669f1bd",
+    "sha256": "3af4cf4d6ddde6d24c731aaaae19d31d2e5d1f191609f000c4f7b34fa328fb27",
+    "scope_approved": true,
+    "code_go": false,
+    "runtime_go": false
+  },
+  "adopted_proposal": {
+    "path": "docs/roadmap/plans/pvg-mod0230-acl-restore-source-transition-2026-11-26/PROPOSAL.md",
+    "sha256": "8efaf7ef5d0d1b5ff26e83abec181a3aef46398127e1c50abb4f1c1134eb608b",
+    "addendum_path": "docs/roadmap/plans/pvg-mod0230-acl-restore-source-transition-2026-11-26/ADDENDUM-01.md",
+    "addendum_sha256": "02cab0f2c366e513b23c44507c208e4c9a13a1f3acedc97a3d98ffd3027d4868",
+    "addendum_controls_two_clarifications": true
+  },
+  "new_test_work": {
+    "id": "WP-0230-DL12-PREP-WIN-R1",
+    "depends_on": "WP-0230-DL12-PREP-WIN",
+    "queue_row_created_by_this_task": false,
+    "old_state": "INTEGRATED; preserved",
+    "future_final_M_P_not_same_testfix_dispatch_prerequisite": true
+  },
+  "historical_frozen_source": {
+    "M": "22d30cc75b75215c6efc3094cebe0ef9c0c470b6",
+    "tree": "4065b3e81dc01e8db8c4be608ad0c9fd5888aeb5",
+    "pack_sha256": "d20813b2a4290bc299d29c4c72fbb7c64c095908294213b820533e6fafeafd0b",
+    "domain_sha256": "0aa1706ebd4fd1d434b7b9fec78e8c8043c7340076f3d935544dd4853d5f2298",
+    "test_path": "services/Diten.PvgService/tests/Diten.PvgService.Api.Tests/PvgServiceApiHostTests.cs",
+    "test_git_blob": "c87488cee787fead28332a3db946fde0a8014f23",
+    "test_git_lf_sha256": "816eb80ade69d4823570cdb0574fa082ba906ee5bb8b868e6b559677dd856e83",
+    "test_disk_crlf_sha256": "d1d855789e25723acf2b50103cf55149ca9e4cf15b99829a2c361862aec116d9",
+    "P4": "edb7fc2cb3e9338e5f5e4d708249e9a3c4368a66",
+    "external_P4_producer_path": "docs/records/audits/2026-11/pvg-s86-rev22-verification-01/scripts/measure-native.ps1",
+    "producer_blob": "b1263ecddc4cbf136e8fe68c0ea1feff83c3266f",
+    "producer_raw_sha256": "2ff1369e497f4ddd14afc8ba316365dd8df44c7c5ddcf598b619fdedc113fcba"
+  },
+  "P4_review_archive": {
+    "path": "docs/records/audits/2026-11/pvg-acl-source-transition-01/P4-PRODUCER-SOURCE.txt",
+    "provenance_path": "docs/records/audits/2026-11/pvg-acl-source-transition-01/P4-SOURCE-PROVENANCE.json",
+    "sha256": "2ff1369e497f4ddd14afc8ba316365dd8df44c7c5ddcf598b619fdedc113fcba",
+    "bytes": 104747,
+    "LF": 1804,
+    "CR": 0,
+    "archive_equals_original_P4": true,
+    "original_PS1_exists_in_Root": false,
+    "executable_producer_or_integration": false,
+    "final_metadata_commit_binding": "Task01 status snapshot historical only; task02 does not measure Root HEAD/index/status. Actual archive/provenance must be bound by Root to final metadata C/ZIP."
+  },
+  "failed_R4_actual": {
+    "M3_root": "C:/Users/epenc/.codex/worktrees/pvg-s86-verify-r4/ERP-vNext-git",
+    "out": "docs/records/audits/2026-11/pvg-s86-rev22-verification-01/run-r4-20261126-01",
+    "run_record_sha256": "1ec64afd8a86026096611a9771deec6821ec12f3518b45791e0d8e37c54f69ee",
+    "attempt_index_sha256": "eb8a2f5754287079a31e0b21818d9c0e61b299f732c0e2d49bf4abbb9899c580",
+    "private_TRX": "V/s86-private-r4-01/s86-run-r4-20261126-01/test-results/filtered.trx",
+    "TRX_sha256": "7be1d86ccd58c1a67d468294ce70b4e89a75442bd97d92b584cdb298324ecf39",
+    "child_exit": 16,
+    "first_error": "TOOL_EXIT_filtered_tests",
+    "total": 209,
+    "passed": 208,
+    "failed": 1,
+    "skipped": 0,
+    "try_assertions_proven_passed": false,
+    "finally_can_mask_prior_error": true,
+    "preserve_failed_raw": true
+  },
+  "future_final_binding": {
+    "status": "NOT_MEASURED: output of source correction; must be bound before producer pin task/new runtime/parent closure",
+    "M_prime": null,
+    "tree": null,
+    "test_blob": null,
+    "test_git_lf_sha256": null,
+    "test_disk_raw_sha256": null,
+    "pack_sha256": null,
+    "domain_sha256": null,
+    "P_prime": null,
+    "P_prime_parent": null,
+    "P_prime_tree": null,
+    "producer_blob": null,
+    "producer_raw_sha256": null,
+    "binding_record_path": null,
+    "binding_record_status": "new file / to be created; actual repository path not yet selected",
+    "self_commit_hash_embedded": false,
+    "separate_later_metadata_binding_required": true,
+    "draft_hash_is_final_source_pin": false
+  },
+  "new_product_write_boundary": {
+    "path": "services/Diten.PvgService/tests/Diten.PvgService.Api.Tests/PvgServiceApiHostTests.cs",
+    "method": "Configuration_scan_fails_closed_on_inaccessible_directory",
+    "section": "Windows snapshot/restore/verification only",
+    "other_methods_using_helpers_fixture_scanner_production_unix": "byte-identical",
+    "DACL": "independent Access binary snapshot; exact RawAcl binary/order/presence/null-empty",
+    "control_flags_exception": "equality or DiscretionaryAclAutoInherited 0-to-1 only; every other difference and 1-to-0 rejected",
+    "actual_deny_scanner_access_cleanup_required": true,
+    "reapply_old_wip": false,
+    "old_harness_guard_product_edit_allowed": false
+  },
+  "future_producer_pin_task": {
+    "external_original_path": "docs/records/audits/2026-11/pvg-s86-rev22-verification-01/scripts/measure-native.ps1",
+    "Root_file_status": "absent; future file to be created/imported only in separately gated producer task; current source is TXT archive",
+    "only_existing_literal_values": [
+      "Main",
+      "Tree",
+      "PackHash"
+    ],
+    "current_lines": [
+      60,
+      61,
+      64
+    ],
+    "separate_normal_task_required": true,
+    "all_other_bytes_equal_P4": true,
+    "domain_hash_checked_by_existing_PS1": false,
+    "add_domain_hash_guard": false,
+    "fresh_branch_normal_commit": true
+  },
+  "validation_budget": {
+    "windows_target_once": true,
+    "windows_full_api_once_same_final_source": true,
+    "unique_mutants": [
+      {
+        "target": 1,
+        "test": "Pvg_mongo_launch_arguments_follow_the_host_platform_without_weakening_isolation",
+        "separate_compile": true,
+        "same_final_green_required": true,
+        "measured": false,
+        "mutation_and_expected_assertion": "Windows flag unconditional: named Windows argument assertion"
+      },
+      {
+        "target": 2,
+        "test": "Pvg_mongo_launch_arguments_follow_the_host_platform_without_weakening_isolation",
+        "separate_compile": true,
+        "same_final_green_required": true,
+        "measured": false,
+        "mutation_and_expected_assertion": "Unix flag dropped: named Unix argument assertion"
+      },
+      {
+        "target": 3,
+        "test": "Pvg_mongo_test_harness_refuses_port_27017_and_fails_without_mongod",
+        "separate_compile": true,
+        "same_final_green_required": true,
+        "measured": false,
+        "mutation_and_expected_assertion": "Missing/relative ResolveBinary guard dropped: named binary refusal assertion"
+      },
+      {
+        "target": 4,
+        "test": "Pvg_mongo_test_harness_refuses_port_27017_and_fails_without_mongod",
+        "separate_compile": true,
+        "same_final_green_required": true,
+        "measured": false,
+        "mutation_and_expected_assertion": "27017 guard dropped: named port refusal assertion"
+      },
+      {
+        "target": 5,
+        "test": "Configuration_scan_fails_closed_on_inaccessible_directory",
+        "separate_compile": true,
+        "same_final_green_required": true,
+        "measured": false,
+        "mutation_and_expected_assertion": "Deny removed: named real directory-denial precondition"
+      },
+      {
+        "target": 6,
+        "test": "Configuration_scan_fails_closed_on_inaccessible_directory",
+        "separate_compile": true,
+        "same_final_green_required": true,
+        "measured": false,
+        "mutation_and_expected_assertion": "Scanner fail-open with real denial intact: named exact scanner exception assertion"
+      },
+      {
+        "target": 7,
+        "test": "Configuration_scan_fails_closed_on_inaccessible_directory",
+        "separate_compile": true,
+        "same_final_green_required": true,
+        "measured": false,
+        "mutation_and_expected_assertion": "Foreign restored ACE/mask: named full RawAcl binary assertion"
+      },
+      {
+        "target": 8,
+        "test": "Configuration_scan_fails_closed_on_inaccessible_directory",
+        "separate_compile": true,
+        "same_final_green_required": true,
+        "measured": false,
+        "mutation_and_expected_assertion": "Wrong protected flag: named non-AI ControlFlags assertion"
+      }
+    ],
+    "shared_historical_new_targets": [
+      5,
+      6
+    ],
+    "total_unique_targets": 8,
+    "each_actual_named_expected_assertion_RED": true,
+    "build_or_setup_failure_is_RED": false,
+    "old_four_automatic_NA": false,
+    "actual_unix_CI_target_and_full_suite": true,
+    "unfiltered_existing_job": "service-tests.yml pvg-api/ubuntu-22.04",
+    "CI_binding": [
+      "final H",
+      "base B",
+      "actual checkout C",
+      "synthetic M parents with direct H",
+      "tree(M)==tree(H)",
+      "same job/run-attempt TRX and checkout log"
+    ],
+    "CI_fallback": "existing authorized unfiltered dispatch C==H only if normal PR source equivalence cannot be proved",
+    "no_install_download_new_CI_permission_or_27017": true,
+    "environment_budget_preflight_required": true,
+    "passed_results_in_this_task": false,
+    "full_api_expected_tests": 456,
+    "real_Mongo_tests_in_full_suite": 35
+  },
+  "new_producer_phase_zero": {
+    "required_count": 6,
+    "same_new_P_M_pair": true,
+    "two_historical_source_freshness_inputs": [
+      {
+        "kind": "E3",
+        "run_key": "DL8-01",
+        "record": "docs/records/audits/2026-11/pvg-dl8-live-02/run-01/run-record-v1.json@2a1185fd5f64e8131e025911b194a3c85f85e18c",
+        "source": "2398a90760bebbaeec8ae61fc19015c2eb9f0612",
+        "expected_reject": "SOURCE/FRESHNESS mismatch against actual new M-prime/revision23; historical input is not relabeled"
+      },
+      {
+        "kind": "E4",
+        "run_key": "DL4D-01",
+        "record": "docs/records/audits/2026-11/pvg-dl4d-live-02/run-01/run-record-v1.json@dc74fe66cca0673d9b3bd6aaaf165a2de9adfdd0",
+        "source": "2a1185fd5f64e8131e025911b194a3c85f85e18c",
+        "expected_reject": "SOURCE/FRESHNESS mismatch against actual new M-prime/revision23; historical input is not relabeled"
+      }
+    ],
+    "four_semantic_cases": [
+      "required observation omitted",
+      "OwningProcess/creation time mismatch",
+      "both matching HTTP 500 instead of both 401",
+      "corrupt options envelope/values/order"
+    ],
+    "old_P4_RED_is_new_RED": false,
+    "actual_new_RED_results": null,
+    "separate_exact_runtime_instructions_and_Root_GO_required": true,
+    "fresh_checkout_out_private_required": true
+  },
+  "preserved_acceptance_route": {
+    "source_map": "docs/records/audits/2026-11/pvg-s86-producer-r3-dispatch-01/SUCCESSOR-AC-SOURCE-MAP.md@11bbb833150bd7f46f92dc8e980a6411b669f1bd",
+    "evidence_route": "docs/records/audits/2026-11/pvg-s86-producer-r3-dispatch-01/EVIDENCE-COMMIT-ROUTE-REVIEW.md@11bbb833150bd7f46f92dc8e980a6411b669f1bd",
+    "old_six_ACCEPTED_preserved": true,
+    "parent_DL12": "IN_PROGRESS",
+    "producer_R4": "BLOCKED",
+    "producer_ACCEPTED_representation": "still open; no fabricated product=false or 50-AC acceptance",
+    "DL12_required_minimum": "E4; unchanged; E2 is not ACCEPTED"
+  },
+  "historical_v3_document": {
+    "plan_path": "docs/roadmap/plans/pvg-mod0230-rev22-acceptance-revalidation-01/PLAN.md",
+    "sources_path": "docs/roadmap/plans/pvg-mod0230-rev22-acceptance-revalidation-01/SOURCES.json",
+    "commit": "11bbb833150bd7f46f92dc8e980a6411b669f1bd",
+    "PLAN_sha256": "b4a03299147b5d10124748823347ea420ed1540d3f5deb330a5b5603136db9be",
+    "SOURCES_sha256": "473c5645adde3f3d8de9efb8da90bf6bf6c322900be14c6d635fed37db6f0e66",
+    "status": "immutable original in Git; nested historical_v3 retains all original data without treating old source as current"
+  },
+  "formal_review_provider_decision": {
+    "path": "docs/records/decisions/2026-11/pvg-mod0230-rev23-codex-review-selection-01.md",
+    "sha256": "9a2fd1c132ec3287ae0472ed969c59e38115be93769aecafc49877abddf015b9",
+    "actual_file_read": true,
+    "source_commit": null,
+    "commit_binding_status": "not measured in task02; Root must bind actual file to final metadata C/ZIP",
+    "reviewer": "codex",
+    "two_separate_historyless_review_lanes": true,
+    "input": "only exact S-94 request and normal ZIP",
+    "actual_formal_verdict": null,
+    "code_go": false
+  },
+  "current_v4_TRX_policy": {
+    "normal_or_restored_GREEN": {
+      "test_exit": 0,
+      "known_failures_exit": 0,
+      "expected_outcomes": "all expected named tests and theory rows Passed",
+      "failed": 0,
+      "skipped": 0
+    },
+    "approved_intentional_mutant_RED": {
+      "count": 8,
+      "same_final_candidate_and_GREEN_hash": true,
+      "one_separately_compiling_mutation_per_run": true,
+      "expected_target_outcome": "planned named target FAIL at exact expected assertion",
+      "test_exit": 1,
+      "known_failures_exit": 1,
+      "raw_test_and_known_failures_stdout_stderr_exit_TRX_source_preserved": true,
+      "is_GREEN": false,
+      "is_product_acceptance": false,
+      "is_ledger_waiver": false,
+      "ledger_changed": false
+    },
+    "STOP": [
+      "known_failures exit 2",
+      "known_failures exit 3",
+      "unrelated FAIL",
+      "wrong assertion or named target",
+      "setup/build/binary/start failure",
+      "unexpected skip",
+      "missing actual test/known_failures exit binding"
+    ],
+    "historical_v3_general_zero_rule": "retained literal bytes; normal/restore GREEN only; current_v4_TRX_policy explicitly governs eight intentional REDs"
+  },
+  "mechanical_promotion_candidate": {
+    "pack_status": "ready-for-dev",
+    "pack_build_gate": "open",
+    "pack_approval_status": "approved",
+    "basis": "same approved narrow human scope 3af4; no new product scope",
+    "exact_final_formal_review_complete": false,
+    "HIGH_ledger_approval_complete": false,
+    "registered_gate_zero": false,
+    "Root_code_GO": false,
+    "historical_DRAFT_labels_unchanged": true
+  }
+,
+  "historical_v3":
+{
   "status": "approval draft only",
   "requested_model_effort": "GPT-6.2-astra/high",
   "actual_runtime_model_effort": null,
@@ -1053,4 +1374,5 @@
     },
     "in_addition": "actual discovered required test IDs/theory rows, no skips/failures on required cases, own runner exit and exact filter. Filtered TRX does not prove a complete suite. CI is separate."
   }
+}
 }

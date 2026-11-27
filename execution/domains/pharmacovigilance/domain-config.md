@@ -4,6 +4,66 @@
 > [.antigravity/rules/](../../../.antigravity/rules/)'dadir; capability-level sozlesme
 > [DCP-004](../../portfolio/delivery-capability-packs/DCP-004-pvg-urgent-w3-development-block.md)'tedir.
 
+## Güncel MOD-0230 revision 23 — dar ACL kaynak geçişi (ready-for-dev mekanik aday, 2026-11-26)
+
+Mevcut MOD-0230 kimliği, diğer modüller, on iki dilim, bütün iş davranışı ve operasyonel kapalı sınır değişmez. Kullanıcının doğrudan onayı `docs/records/decisions/2026-11/pvg-mod0230-acl-source-transition-owner-approval-01.md` @11bbb833150bd7f46f92dc8e980a6411b669f1bd, SHA256 3af4cf4d6ddde6d24c731aaaae19d31d2e5d1f191609f000c4f7b34fa328fb27 ile kayıtlıdır. Aynı dar pack/domain ve PLAN/SOURCES uyumu için yeni insan kapsam onayı istenmez; son exact baytlar formal/HIGH ve normal dispatch kapılarından henüz geçmemiştir. Pack revision 23 ready-for-dev/build-open/approval-approved mekanik adayıdır; bunlar yalnız verilmiş dar insan kapsam onayıdır. Final exact bayt formal/HIGH ledger/onay kayıtları, normal registered dispatch 0 ve ayrı Root kod GO henüz yoktur.
+
+Yeni ürün yazımının tek yolu services/Diten.PvgService/tests/Diten.PvgService.Api.Tests/PvgServiceApiHostTests.cs ve yalnız Configuration_scan_fails_closed_on_inaccessible_directory metodunun Windows snapshot/restore/doğrulama gövdesidir. Önceki üç dosyalı PREP/WIP ve rev22 27 dosyalı ürün çalışması PR #460 ile main'e entegre tarihsel teslimdir; yeni WP'de saved patch uygulanmaz, harness/guard/WEB/CI/ledger'e yeni ürün yazım yetkisi verilmez. Diğer 49 AC tam satırı korunur; yalnız AC-45 bu yönteme uyarlanır. Eski 20 Kasım metot izni yeniden istenmez; 26 Kasım kararı v3 sabit-M/test-değişmez sınırından kesin yeni M′ kaynağına geçişi ve dar AI istisnasını kapsar.
+
+Formal inceleyen araç koşulu için ayrıca doğrudan kullanıcı seçimi `docs/records/decisions/2026-11/pvg-mod0230-rev23-codex-review-selection-01.md`, SHA256 `9a2fd1c132ec3287ae0472ed969c59e38115be93769aecafc49877abddf015b9` kaydındadır: resmî inceleme ve HIGH bağımsız son bakış, ayrı geçmişsiz Codex ajanlarıyla yalnız exact S-94 istek + normal ZIP girdisi üzerinden yapılır. Gerçek reviewer codex, ölçülmeyen fiilî model/effort unknown yazılır; Claude çalışmış gibi kayıt yoktur. Bu seçim final bayt incelemesi, formal/approval satırı, registered gate 0 veya kod GO değildir. Kararın final metadata commit'i ve ZIP ref bağı Root tarafından ayrıca ölçülecektir; bu hazırlık Git ref ölçümü yapmaz.
+
+### Kesin Windows metot sözleşmesi
+
+Yalnız `Configuration_scan_fails_closed_on_inaccessible_directory` metodunun Windows snapshot, restore ve doğrulama bölümü değişebilir. Test adı, diğer metotlar, using bloğu, ortak helper, ScanFixture, scanner, üretim hostu ve Unix dalı bayt düzeyinde korunur. Yeni paket, framework, P/Invoke veya genel ACL aracı eklenmez. Mevcut .NET 8 türleri gerektiğinde metot içinde tam adlarıyla kullanılabilir.
+
+Deny uygulanmadan önce özgün Access security descriptor bağımsız binary kopya olarak saklanır. Restore finally içinde yalnız Access bölümüne bu snapshot üzerinden yapılır. Owner, group veya SACL yazılmaz; yeni ayrıcalık istenmez. Hedef, reparse yönlendirmesi bulunmayan testin kendi özel ScanFixture/locked dizinidir. Yalnız mevcut test kimliğinin SID'sine, kalıtım yaymadan ListDirectory deny uygulanır; ReadPermissions/ChangePermissions ve geri yükleme hakkı korunur. Üst, paylaşılan veya genel dizinlerin izinleri değişmez.
+
+Özgün ve geri okunan Access descriptor'larında DACL varlığı, null/boş ayrımı ve RawAcl binary içeriği birebir eşit olmalıdır. Revision, ACE sayısı, sırası, türü, SID, access mask, inheritance/propagation bayrakları ve varsa object/opaque veri bu tam eşliğe dahildir. Sıralayıp küme eşliğine veya tek SID'nin etkili haklarına indirgeme yapılmaz. ControlFlags eşliği zorunludur; yalnız özgünde olmayan `DiscretionaryAclAutoInherited` bitinin 0→1 geçişi açık istisnadır. Tam eşlik veya yalnız bu geçiş kabul edilebilir. AI 1→0, protected P, auto-inherit-request AR, present/defaulted veya başka bit farkı reddedilir; tüm AI/AR/P metnini silme veya bitleri topluca maskeleme yoktur. Başka fark görülürse kapsam genişletilmeden durulur.
+
+Hem gerçek `Directory.EnumerateFileSystemEntries(locked).ToArray()` hem gerçek scanner `Scan(fixture.Root)` aynı locked dizinden exact `UnauthorizedAccessException` üretmelidir. Windows yolunda ThrowsAny, skip, erken return, mock denial, IgnoreInaccessible=true veya erişilemez dizini atlama geçmez. Aynı nötr JSON dosyası deny öncesi ve restore sonrası hem listelenir hem gerçek scanner tarafından görülür. Finally hatası yutulmaz; tam DACL/diğer bit eşliği, yeniden erişim ve dış finally'da fixture disposal sonrası özel kökün gerçekten kalkması ayrı zorunlu kontrollerdir. Önceki try assertion'ını finally hatasının maskelemiş olabileceği raporlanır; eski TRX'ten try kontrolleri geçti sonucu çıkarılmaz. Unix chmod/restore/security dalının kaynak eşliği korunur; kaynak eşliği Unix runtime başarısı değildir.
+
+### Aynı final adayda sekiz benzersiz derlenen negatif
+
+| Hedef | Dış scratch'ta tek mutasyon | Gerçek isimli test ve beklenen kırılma | Tarihsel eşleme |
+|---|---|---|---|
+| 1 | Windows için --nounixsocket koşulsuz eklenir | `Pvg_mongo_launch_arguments_follow_the_host_platform_without_weakening_isolation`: Windows argüman assertion'ı | Eski AC-45/1 |
+| 2 | Unix argümanından --nounixsocket düşürülür | Aynı isimli platform-argüman testi: Unix argüman assertion'ı; Unix runtime yerine geçmez | Eski AC-45/2 |
+| 3 | ResolveBinary missing/relative korumaları kaldırılır | `Pvg_mongo_test_harness_refuses_port_27017_and_fails_without_mongod`: eksik/göreli binary ret assertion'ı | Eski AC-45/3 |
+| 4 | 27017/default-port ret koruması kaldırılır | Aynı isimli Mongo güvenlik testi: port ret assertion'ı; gerçek development Mongo'ya bağlanılmaz | Eski AC-45/4 |
+| 5 | Windows deny uygulaması kaldırılır | `Configuration_scan_fails_closed_on_inaccessible_directory`: gerçek dizin UnauthorizedAccessException önkoşulu kırılır | Eski AC-45/5 ve yeni ACL/deny |
+| 6 | Gerçek deny dururken scanner fail-open yapılır | Aynı isimli ACL testi: dizin denial önkoşulu gerçek kalır, scanner'ın aynı dizin için exact exception assertion'ı kırılır | Eski AC-45/6 ve yeni ACL/scanner |
+| 7 | Restore sonrasında yabancı ACE/access-mask bırakılır | Aynı isimli ACL testi: tam binary RawAcl eşliği assertion'ı kırılır | Yeni ACL/restore içeriği |
+| 8 | DACL protected biti yanlış geri yüklenir | Aynı isimli ACL testi: AI dışındaki ControlFlags eşliği assertion'ı kırılır | Yeni ACL/restore protection |
+
+Her hedef ayrı uygulanır ve derlenir; aynı değişmeyen final aday/hash'in GREEN'iyle kaynak, argv, test kimliği, beklenen assertion, gerçek exit ve özgün TRX üzerinden eşlenir. Hedef 5/6'nın iki sözleşmeye eşlenmesi toplamı sekizde tutar; on hedef veya birleşik mutant yoktur. Eski dört Mongo/argüman hedefi otomatik N/A değildir. Derleme, binary eksikliği, kurulum veya rastgele startup hatası mutant RED sayılmaz. Mutasyonlar dış scratch'ta kalır; gerçek işçi kaynağına, eski WIP'e, başarısız M3'e veya commit'e taşınmaz. Harness/guard/scanner yalnız bu negatif ölçüm için scratch'ta değişebilir; gerçek kaynak düzeltmesinin tek metot sınırı genişlemez.
+
+### Doğrulama bütçesi ve gerekli kanıt
+
+Mevcut gerçek kırmızı yeniden üretilmez. Normal kapılardan sonraki kesin düzeltilmiş Windows adayında normal hedef test bir kez, ardından aynı kaynakta tam PVG API Windows süiti bir kez ölçülür. Bu normal/restore GREEN kayıtlarında 0 Failed/0 Skipped ve bütün beklenen test/teori örneklerinde Passed gerekir; mevcut tam API beklentisi 456 testtir, bunun 35'i gerçek Mongo testidir. R4 filtreli 209 sayısı tam suite yerine kullanılamaz. Keşif sayısı/kimlik veya teori örneği azalması ve beklenmeyen skip durdurur. Onaylı sekiz ayrı derlenen intentional mutant RED, normal GREEN'den ayrı sınıftır ve aşağıdaki exact assertion/exit/TRX kuralına göre saklanır; aynı değişmeyen final adayın GREEN/hash bağını taşır. Tam süitteki Mongo testleri gerekçesiz ikinci süite bölünmez; mevcut iki hedef, 35 gerçek Mongo, API ve guard şartları, absolute mevcut DITEN_TEST_MONGOD, fully-qualified/existence retleri, replica-set/transaction, sabit test veritabanı ve tenant izolasyonu ile özel PID/port/data cleanup korunur. Ortak/development 27017 hiç kullanılmaz.
+
+Gerçek son Unix CI mevcut `service-tests.yml` pvg-api/ubuntu-22.04 işinde hedef dahil tam API için 0 Failed/0 Skipped ve aynı job/run-attempt TRX sağlar. Final PR head H, base B ve gerçek checkout C ölçülür. C synthetic merge M ise H doğrudan parents(M) içinde olmalı; gerçek commit/base ilişkisi ve tree(M)==tree(H) kanıtlanmalı, checkout logu ve aynı job TRX bağlanmalıdır. API head_sha veya yorum yeterli değildir. Normal PR kaynak eşliği kanıtlanamıyorsa yalnız mevcut yetkili unfiltered workflow_dispatch ile C==H ve aynı job TRX yolu kullanılabilir; gereksiz ikinci matrix yoktur. Yeni H veya eşitsiz tree eski sonucu geçersiz kılar. Kaynakta Unix dalının değişmediğini okumak gerçek CI yerine geçmez. Yeni CI job/YAML/input/izin, push, PR açma veya main merge yetkisi burada verilmez.
+
+Her gerekli ortamda önceden mevcut uygun SDK/runtime/binary/offline cache ve sahipli özel süreç/port/veri izolasyonu önkontrolle doğrulanır; bütçe ve sahipliği exact prompt'ta bağlanır. Eksikse STOP; indirme/kurulum, atlama, ledger muafiyeti veya başarı varsayımı yoktur. Normal hedef, tam suite ve mutasyonsuz/restore GREEN TRX'leri için gerçek test exit 0, üretim known_failures aracında doğrulanmış suite adıyla gerçek exit 0 ve kapsanan bütün beklenen test/teori örneklerinde Passed, 0 Failed/0 Skipped zorunludur. Onaylı sekiz intentional mutant RED ise farklı bir kanıt sınıfıdır: aynı final adaydan ayrı derlenmiş tek mutasyon, planlanan isimli testte tam beklenen assertion ile hedef FAIL, gerçek test exit 1 ve aynı TRX için üretim known_failures aracının gerçek exit 1 stdout/stderr/ham kaydıyla korunur. Bu intentional RED, GREEN, ürün kabulü veya ledger muafiyeti değildir; ledger değiştirilmez ve FAIL gizlenmez. Mutant koşusunda ilgisiz FAIL, setup/build/binary/start arızası, yanlış assertion/test, beklenmeyen skip ya da test exit 1/known_failures exit 1 bağının eksikliği hedef RED değildir ve STOP olur. known_failures exit 2 veya 3 bütün sınıflarda STOP'tur. Filtreli TRX tam suite kanıtı değildir. Bu güncel v4 ayrımı, aşağıdaki immutable tarihsel v3'ün genel TRX exit 0 ifadesini yalnız normal/restore GREEN için uygular; onaylı intentional RED'e yanlışlıkla GREEN şartı uygulamaz.
+
+Yeni exact iş `WP-0230-DL12-PREP-WIN-R1`, asıl `WP-0230-DL12-PREP-WIN` işine depends_on ile normal hazırlıkta bağlanacaktır; bu mekanik aday kuyruk satırı/READY oluşturmaz. Asıl INTEGRATED korunur. Düzeltmenin bağımsız E2'si normal INTEGRATED kararını destekleyebilir; mevcut DL-12 satırının gerekli kanıtı E4 olarak aynen kalır. G-23/KK-8 canlı kabul ertelemesi ve diğer E3/E4/E5 alt sınırları düşmez. E2 ile ACCEPTED verilmez; formal görev kartında required_evidence_source mevcut DL-12/E4 satırıdır. Bu mekanik aday ürünün veya kendi yazarının bağımsız kabulü değildir. Altı eski ACCEPTED, parent DL-12 IN_PROGRESS, R4 BLOCKED ve ayrı producer ACCEPTED temsil sorunu korunur.
+
+### P4 kaynağının gerçek inceleme arşivi
+
+Root CT ağacında orijinal çalıştırılabilir PS1 yolu henüz yoktur. P4'ün özgün Git blob'u 11bbb833150bd7f46f92dc8e980a6411b669f1bd sonrasında CT tarafından bayt eş metadata arşivine alınmıştır: `docs/records/audits/2026-11/pvg-acl-source-transition-01/P4-PRODUCER-SOURCE.txt` ve `docs/records/audits/2026-11/pvg-acl-source-transition-01/P4-SOURCE-PROVENANCE.json`. Arşiv SHA256 2ff1369e497f4ddd14afc8ba316365dd8df44c7c5ddcf598b619fdedc113fcba; 104747 bayt, 1804 LF, CR0; P4=edb7fc2cb3e9338e5f5e4d708249e9a3c4368a66 / blob b1263ecddc4cbf136e8fe68c0ea1feff83c3266f ile eş. TXT yalnız inceleme girdisidir; yeni üretici, ürün entegrasyonu, VERIFIED veya çalıştırma izni değildir. Normal final metadata commit'i bu iki gerçek dosyayı içerirse ZIP aynı ref üzerinden tam kaynağı okuyabilir. 01 önkontrolündeki iki untracked dosya fotoğrafı tarihsel gözlemdir. Bu 02 hazırlığında Root HEAD/index/status ölçülmedi; final metadata C'de arşiv/provenance Git bağını Root ayrıca doğrulayacaktır.
+
+### Yeni M′ ve ayrı üretici pin görevi
+
+S-86 v3'ün sabit M/test-değişmez sınırı yalnız 26 Kasım sahip kararıyla bu dar geçiş için değiştirilmiştir. Yeni M′ normal test düzeltmesi ve onaylı metadata entegrasyonundan gerçekten oluşacak ürün commit'idir; gerçek tree'si ve o ağaçtaki pack/domain Git-LF hashleri ölçülür. PLAN/SOURCES v4'ün tek canonical yolu mevcut `docs/roadmap/plans/pvg-mod0230-rev22-acceptance-revalidation-01/PLAN.md` ve komşu `SOURCES.json` olacaktır; immutable v3 bu iki yolun `11bbb833150bd7f46f92dc8e980a6411b669f1bd` commit'indeki sürümüdür. Henüz oluşmayan kimlikler uydurulmaz; kendi commit hash'i kendi içeriğine yazılarak döngü kurulmaz. Yeni M′/tree/test/pack/domain kimliklerini taşıyan ayrı final bağlama kaydı **yeni dosyadır, henüz oluşturulmadı ve repo yolu seçilmedi**. Gerçek M′ oluştuktan sonra normal metadata commit'ine bağlanır; M′ kendi kimliğini planına gömmek için yeniden adlandırılmaz. Bu nihai kimlikler test düzeltmesinin çıktısıdır, aynı düzeltmenin dispatch önkoşulu değildir. Test işinin başlaması mevcut temiz ExpectedHEAD/exact kaynak paketi ve normal kapılara; sonraki üretici pin işi gerçek M′/tree/pack'e bağlıdır. Yeni runtime ve parent/S-86 kapanışı tam final binding ister.
+
+Yeni M′ belli olduğunda ayrı normal exact prompt ve kapıları geçmiş üretici görevi mevcut measure-native.ps1 içinde yalnız `$Main`, `$Tree`, `$PackHash` sabitlerinin mevcut 60/61/64. satırlarındaki değerleri mekanik günceller. Fresh izinli dal ve normal P′ commit'i kullanılır. Diğer sabit, fonksiyon, guard, helper, parametre, argv, ilk hata ve cleanup davranışı bayt düzeyinde korunur; yeni domain-hash validator'u eklenmez. Domain hash'i metadata zincirinde bağlanır, mevcut PS1 tarafından ayrıca denetleniyor diye sunulmaz.
+
+Donmuş M=22d30cc75b75215c6efc3094cebe0ef9c0c470b6, P4=edb7fc2cb3e9338e5f5e4d708249e9a3c4368a66 ve başarısız M1/M2/M3/out/private/DLL/log/TRX korunur. Bu dış test kusuru otomatik R5 üretici kusuru değildir. Yeni P′ için bağımsız tam kaynak korunumu, aynı yeni P′/M′ çiftinde altı gerçek üretici RED'i, ayrı exact runtime talimatı ve taze checkout/out/private gerekir. Önceki altı RED veya 208 Passed yeni çiftin GREEN'i değildir. M′/tree/pack/P′ henüz ölçülmemiştir; bu mekanik aday kod, Parser, test, native ACL veya runtime başlatmaz.
+
+Ayrı ürün/test yazarı, bağımsız inceleyen ve CT yönetimi; exact final metadata formal/HIGH kayıtları, gerçek DoR/keşif/ExpectedHEAD/source pack, normal HIGH prompt ve gerçek registered gate 0, ardından Root'un ayrı kod GO'su zorunludur. Kaynak/pin/runtime görevleri kendi normal kapılarından geçer. Diğer domain, service host/scanner/store, using/helper/fixture/Unix, guard/ledger/CI/AGENTS/.antigravity, auth/grant/seed ve operasyonel davranış değişmez. Yeni kaynak/hash veya tam suite/Unix başarısı henüz yoktur; R4 BLOCKED ve önceki kanıtlar korunur.
+
+<details>
+<summary>Tarihsel revision 22 CI-closure ve revision 21 gate notu; PR #460 sonrası yeni WP kapsamı değildir</summary>
+
 ## Current MOD-0230 revision 22 CI-closure exception (2026-11-23; formal/dispatch gated)
 
 MOD-0230 revision 22 is `ready-for-dev`, build/test gate open and human `approval_status: approved` for the exact
@@ -90,6 +150,8 @@ approval and dispatch gate. Their feasibility evidence is output, not a prerequi
 neither depends on the parent feature WP. No successful feasibility is claimed. Operational runtime stays closed; actual WP state comes from CT-QUEUE/gate, not pack dl12_state.
 Other modules' authorizations and historical version-bound reviews are unchanged.
 
+</details>
+
 ## Purpose
 
 Pharmacovigilance domain'i, regulated life-sciences safety operations icin Safety Case intake/triage,
@@ -161,10 +223,13 @@ recorded as draft / not approved and does not open operational runtime.**
 - `gateway/**` except the single MOD-0230 route family
 - `frontend/Diten.Web/Views/Shared/_Layout.cshtml` (FROZEN)
 - `frontend/Diten.Web/Controllers/Archive/**`, `frontend/Diten.Web/Views/Archive/**`
-- PvgServiceApiHostTests.cs is protected to PREP-WIN outside the sole ACL method BODY below; no using/helper/
+- PvgServiceApiHostTests.cs is protected outside the sole current revision 23 Windows method boundary above; the PREP-WIN boundary below is historical; no using/helper/
   ScanFixture/scanner/other DL-3 change. tests/known-failures.tsv is protected except the separate five-row metadata
   correction below; it is not a PREP/feature writer path. service-tests.yml is read-only evidence, no CI-edit exception.
 - Other domain governance folders except by explicit user request
+
+<details>
+<summary>Tarihsel revision 21 PREP/WIP/altı negatif ve paylaşılan dosya sözleşmesi; yeni işte yeniden uygulanmaz</summary>
 
 ## Revision 21 owner-consented alignment - record/dispatch gated
 
@@ -267,6 +332,10 @@ No store/production host change, weaker binary/port/
 replica-set safety or permissive adapter is authorized. Protection remains outside the exact listed exceptions.
 Other slices, MOD-0231/0232/0234, other domain ownership and all operational gates are unchanged. No product/test/CI
 file is changed by this administrative transition, and no code/test/feasibility success is claimed.
+
+</details>
+
+Revision 23 için tek güncel istisna yukarıdaki tek Windows metodu ve ayrı üç kaynak pinidir. Önceki PREP/WIP ifadeleri yeni dispatch/ürün yazım yetkisi değildir.
 
 ## Ownership Boundaries
 
