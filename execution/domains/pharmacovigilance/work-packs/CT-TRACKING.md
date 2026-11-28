@@ -6,7 +6,7 @@ Artifact/ArtifactData aracı bu ortamda yok; kullanıcının verdiği claude.ai 
 
 ## Güncel odak
 
-- **Test:** ACL NEG ilk gerçek NEG01 ölçümü observer kimlik hatasıyla STOP: test1/observer98/driver98, geçerli çift0/8. Ham105payload/106üyeZIP ve bağımsıztriage doğrulandı. Eskiyürütme SUPERSEDED; ayrı R1READY;8×546girdi ve39×8kaynak/gerçeküst dizin bağımsız UYGUN, Normal R1/v1.2 registeredCHECK01 actual1: eksik asıl-iş bağı L01. Bağımsız kontrol doğruladı; yalnız iki-ID lineage/DoR düzeltildi, R1 READY. Yeni v1.3 tamHIGH/registeredCHECK02 ve phaseGO bekler. Kaynak: `docs/records/audits/2026-11/pvg-acl-neg-01/FIRST-STOP-CT-DISPOSITION-01.md`.
+- **Test:** ACL NEG ilk gerçek NEG01 ölçümü observer kimlik hatasıyla STOP: test1/observer98/driver98, geçerli çift0/8. Ham105payload/106üyeZIP ve bağımsıztriage doğrulandı. Eskiyürütme SUPERSEDED; ayrı R1READY;8×546girdi ve39×8kaynak/gerçeküst dizin bağımsız UYGUN, Normal R1/v1.2 registeredCHECK01 actual1: eksik asıl-iş bağı L01. Bağımsız kontrol doğruladı; yalnız iki-ID lineage/DoR düzeltildi, R1 READY. v1.3/44source tam bağımsızHIGH02 UYGUN0/0 ve normalreview-check02 actual0; exactreviewcommit/normalregisteredCHECK02 ve ayrıphaseGO bekler. Kaynak: `docs/records/audits/2026-11/pvg-acl-neg-01/FIRST-STOP-CT-DISPOSITION-01.md`.
 
 - **Belge:** S-86 üreticisinin gerçek require kapısı 0; normal v1.1 prompt kapısı keşif aracının CRLF/Git-LF kaynak hash farkını reddetti. Orijinal Git baytlarıyla dış kopyadan yeni keşif ve üretim araç-sürüm denetimi yapıldı, yöntem bağımsız UYGUN. v1.2 normal kapısı 0; ilk üretici teslimi statik incelemede reddedildi; R1 yalnız aynı PS1 düzeltmesidir. Kayıt: `docs/records/audits/2026-11/pvg-s86-dispatch-01/DOR-UPDATE-02.md`.
 
@@ -47,7 +47,7 @@ Bu özet alt işlerin durumunu sayar; tüm dilimlerin kabul edildiği veya opera
 
 ## Şimdi ve sırada
 
-- [ ] **Test: Windows ACL sekiz bağımsız negatif R1** — `WP-0230-DL12-ACL-NEG-01-R1` · `READY`; ilkNEG01 observer98/test1/0çift hamkanıtı değişmez. BirfreshWT+yediuntouchedG02..08 için yeniinput/matrix kontrolleri bağımsız UYGUN; v1.2 CHECK01 actual1/L01 ve normal integrity0 korundu. AsılNEG01SUPERSEDED bağını içeren iki-ID satır düzeltildi; v1.3/44source tamHIGH, normalregisteredCHECK02 ve ayrıphaseGO bekler. Kaynak: `docs/records/audits/2026-11/pvg-acl-neg-r1-01/DOR-READY-02.md`.
+- [ ] **Test: Windows ACL sekiz bağımsız negatif R1** — `WP-0230-DL12-ACL-NEG-01-R1` · `READY`; ilkNEG01 observer98/test1/0çift hamkanıtı değişmez. BirfreshWT+yediuntouchedG02..08 için yeniinput/matrix kontrolleri bağımsız UYGUN; v1.2 CHECK01 actual1/L01 ve normal integrity0 korundu. AsılNEG01SUPERSEDED bağını içeren iki-ID satır düzeltildi; v1.3/44source tamHIGH02 UYGUN0/0 ve normalreview-check02 actual0; normalregisteredCHECK02 ve ayrıphaseGO bekler. Kaynak: `docs/records/audits/2026-11/pvg-acl-neg-r1-01/DOR-READY-02.md`.
 
 - [ ] **Test: Windows ACL kaynak düzeltmesi R1** — `WP-0230-DL12-PREP-WIN-R1` · `IN_PROGRESS`; frozen author `c97efc9b3683f90dfa09650f9be875deb9b26cfc`, tekdosya localcommit/clean; final source02 ve normal ham kanıt bağımsız UYGUN. Hedef1/full456/exact35 Passed, zeroSkip/test0/known0; sekiz bağımsız negatif/restoreGREEN bekliyor, F henüz delivery dalında değil.
 
