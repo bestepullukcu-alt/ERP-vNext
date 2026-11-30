@@ -18,8 +18,9 @@
 ## Biçim (kopyala, doldur)
 
 ```markdown
-Sınıf: Internal · Sürüm: <N> (taslak) · Tarih: <YYYY-AA-GG> · Süreç sahibi rolü: <rol>
+Sınıf: Internal · Sürüm: <N>
 EES pilot taslağı, diğer birimin onayı yok; öneridir.
+Taslak · Tarih: <YYYY-AA-GG> · Süreç sahibi rolü: <rol>
 
 # <Süreç adı, iş dilinde>
 

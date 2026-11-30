@@ -20,9 +20,9 @@ Bayt sayıları bu yazıda `wc -c` ile ölçüldü; sınırın 100 bayt yakını
 
 | Yol | Ne | Durum |
 |---|---|---|
-| `cards/core.md` | Herkesin okuduğu ortak kart (Ç1–Ç30) | taşındı (başlık 1); başlık 4–6'daki düzeltmeler (Ç3, Ç6, Ç21, Ç23, Ç27): A; Ç29'un başlık 12 düzeltmesi: B; Ç6'daki yerel alma açıklaması sahibin 25 Kasım sözüyle kaldı; Ç23–Ç24'teki iki küçük düzeltme (GitHub biçiminin yolu; Claude'da fren toplu eklemeyi ve sığ fetch'i artık reddediyor): C; kartın tamamının ipucusuz denetimi tek birleştirme isteğinden önce yapılacak; 9.970 / 10.000 bayt, sınırda |
-| `cards/ct.md` | Kule kartı (T1–T37) | yazıldı, 19 Kasım'da denendi, iki araçla incelendi; T5 (başlık 2) ve T30 (başlık 3) ikinci araçla incelendi; başlık 4 ve 8'deki gönderme düzeltmeleri: A; canlıya geçiş göndermeleri (başındaki not, T13) dosya yolunu gösteriyor: C; 9.991 / 10.000 bayt, sınırda |
-| `cards/lane.md` | Takım kartı (L1–L35) | başlık 4–8: A; başlık 12'de "Başka başlıkta" listesinden bir satır çıktı: B; başlık 9 satırı çıktı, başlık 13 satırı dosya yolunu gösteriyor: C; 9.997 / 10.000 bayt, sınırda |
+| `cards/core.md` | Herkesin okuduğu ortak kart (Ç1–Ç30) | taşındı (başlık 1); başlık 4–6'daki düzeltmeler (Ç3, Ç6, Ç21, Ç23, Ç27): A; Ç29'un başlık 12 düzeltmesi: B; Ç6'daki yerel alma açıklaması sahibin 25 Kasım sözüyle kaldı; Ç23–Ç24'teki iki küçük düzeltme (GitHub biçiminin yolu; Claude'da fren toplu eklemeyi ve sığ fetch'i artık reddediyor): C; kartın tamamının ipucusuz denetimi tek birleştirme isteğinden önce yapılacak; 9.986 / 10.000 bayt, sınırda |
+| `cards/ct.md` | Kule kartı (T1–T37) | yazıldı, 19 Kasım'da denendi, iki araçla incelendi; T5 (başlık 2) ve T30 (başlık 3) ikinci araçla incelendi; başlık 4 ve 8'deki gönderme düzeltmeleri: A; canlıya geçiş göndermeleri (başındaki not, T13) dosya yolunu gösteriyor: C; 9.996 / 10.000 bayt, sınırda |
+| `cards/lane.md` | Takım kartı (L1–L35) | başlık 4–8: A; başlık 12'de "Başka başlıkta" listesinden bir satır çıktı: B; başlık 9 satırı çıktı, başlık 13 satırı dosya yolunu gösteriyor: C; 10.000 / 10.000 bayt, sınırda |
 | `cards/writer.md` | Yazan ajanların ortak kartı (Y1–Y10) | Y1–Y9 (başlık 5): A; Y10 (başlık 9): B; 2.998 / 3.000 bayt, sınırda |
 | `cards/checker.md` | Denetleyen ajanların ortak kartı (D1–D10) | A; 2.492 / 2.500 bayt, sınırda |
 | `skills/ct/SKILL.md` | Kule komutu: sohbet açılınca yapılanlar | yazıldı, 19 Kasım'da denendi, iki araçla incelendi; "Süreç ve plan" eki başlık 2'de (iki araçla incelendi; sahip denemedi); başlık 6'da kural eksiltmeden kısaldı (13.781 / 14.000 bayt): A |
@@ -52,7 +52,7 @@ Bayt sayıları bu yazıda `wc -c` ile ölçüldü; sınırın 100 bayt yakını
 | `scripts/ees/sync_adapters.py` | Kopyaları üretir ve denetler (eski ve yeni düzen birlikte) | yürürlükte; bu yeniden kurulumda `scripts/ees/` altına taşındı ve güncellendi |
 | `scripts/ees/pack_fingerprint.py` | Paketin iki özet değerini ve uyum dökümünü hesaplar | yazıldı; ipucusuz denetim ve kırma denemesinden geçti; ikinci araç: metinler uygun, araç koşullu (engel yok) (25 Kasım); sahip denemedi |
 | `scripts/pack_contract_check.py` | Yeni biçimli pakete bakan uyarı aracı (hiçbir işi durdurmaz) | yazıldı; ipucusuz denetim ve kırma denemesinden geçti; ikinci araç: metinler uygun, araç koşullu (engel yok) (25 Kasım); sahip denemedi |
-| `scripts/ees/inbox.py` | Gelen kutusu aracı (salt okunur): paket listesi, parmak izi ve sınıf denetimi, sır taraması, SHA-256 ile belge bulma | yazıldı (30 Kasım); 81 test yeşil, sınanan her koruma bozulunca bir test kırmızı; dört tur ipucusuz denetimin bulguları işlendi; ikinci araç bakmadı |
+| `scripts/ees/inbox.py` | Gelen kutusu aracı (salt okunur): paket listesi, parmak izi ve sınıf denetimi, sır taraması, SHA-256 ile belge bulma | yazıldı (30 Kasım); 88 test yeşil, sınanan her koruma bozulunca bir test kırmızı; beş tur ipucusuz denetimin ve ikinci aracın ilk bakışının bulguları işlendi; ikinci aracın son bakışı bekliyor |
 | `scripts/ees/ees_run_record.py` | Tek ölçüm aracı: süre, token, dokunuş, uyarılar | eski düzenden; başlık 8'de `scripts/` kökünden taşındı (iki satır değişti): A; 77 test yeşil (bu yazıda koşuldu) |
 | `scripts/known_failures.py` | Ortak hata defterine göre bilinen kırmızıları ayırır (CI ve eski akış) | eski düzenden, yerinde, değişmedi; takım komutu başlık 8'de bağlamıştı, ikinci aracın bulgusuyla ÇIKARILDI: araç dilimin tabanını değil ortak defteri ölçer ve defter bugün kendi doğrulamasından geçmiyor (ana dalda da; beş satır) |
 | `scripts/hooks/command_brake.py` | Komut freni (Claude Code kancası) | eski düzenden, yürürlükte (`.claude/settings.json`); başlık 9'da üç yeni ret (toplu ekleme, ana dalda kayıtlı değişiklik, sığ fetch) ve ikinci aracın bulgusuyla dizin izlemesinin, yorum satırı, tırnak ve satır sonu okumasının düzeltilmesi; 26 Kasım'da iki kabuk kuralı (bash ile zsh'in ayrıştığı yerde ret), metin içi dal değişimi ve komut yerine koymanın okunması: C; 78 test yeşil (bu yazıda koşuldu) |
@@ -72,8 +72,8 @@ kim okur, bir şeyi düzeltirken hangi dosya değişir, hangi komut çalışır 
 ## Ne nerede durur (süreç ve plan)
 
 Diğer birimden gelen her belge (iş süreci, MVP planı) ve bizim eklerimiz deponun DIŞINDA,
-değişim kökünde durur (30 Kasım; `.ees/standards/inbox.md`): gelenler `in/`, bizim yazdıklarımız `own/<mvp>/`. Depoda,
-kayıtta ve brifte yalnız belgenin adı, sürümü ve SHA-256'sı geçer; modül paketi adı ve sürümü anar. `execution/portfolio/` altındaki eski dosyalar
+değişim kökünde durur (30 Kasım; `.ees/standards/inbox.md`): gelenler `in/`, bizim yazdıklarımız `own/<mvp>/`. Kayıtta
+ve brifte belgenin adı, sürümü ve SHA-256'sı geçer; depodaki modül paketi yalnız adı ve sürümü anar. `execution/portfolio/` altındaki eski dosyalar
 taşınmaz. Her bilginin tek yeri vardır.
 
 | Ne | Nerede | Kim yazar | Kim okur |
@@ -117,7 +117,7 @@ sonra herkese açık depoya taşınabilir.
 
 **Bir şeyi düzeltirken**
 
-- Bir kural → `.ees/cards/ct.md` (sahibin onayıyla). Kartın sınırı 90 satır ve 10.000 bayttır, bugün sınırdadır (9.991);
+- Bir kural → `.ees/cards/ct.md` (sahibin onayıyla). Kartın sınırı 90 satır ve 10.000 bayttır, bugün sınırdadır (9.996);
   yeni ayrıntı bu yüzden komuta ya da şablona gider.
 - Bir adım → `.ees/skills/ct/SKILL.md`. Bir kayıt türü ya da girdinin biçimi → `.ees/templates/ct-record.md`.
 - Raporun görünüşü → `.ees/templates/ct-summary.md`. Sorunun soruluşu → `.ees/templates/owner-question.md`.
@@ -201,7 +201,7 @@ eksikse yanına not iliştirir, giden evrakı listesiyle zarfa koyar; imzayı at
 - Planlama sohbetinin bir adımı, dosya adı, asgari ya da teslim kuralı → `.ees/skills/plan/SKILL.md`.
 - Kulenin süreç ve plan davranışı → `.ees/skills/ct/SKILL.md`; kayıt girdisinin biçimi → `.ees/templates/ct-record.md`;
   raporda görünüşü → `.ees/templates/ct-summary.md`.
-- T5 → `.ees/cards/ct.md` (sahibin onayıyla; kart 10.000 bayt sınırındadır, bugün 9.991).
+- T5 → `.ees/cards/ct.md` (sahibin onayıyla; kart 10.000 bayt sınırındadır, bugün 9.996).
 - Teslim komut bloğu değişirse macOS'un kendi bash'inde (3.2) ve zsh'te, hata senaryolarıyla (eksik dosya, arada
   değişen dosya, hata veren araç) yeniden denenir. Eski bash'te `$( )` içindeki `case` deseni parantezle başlamalıdır.
 
@@ -226,7 +226,7 @@ python3 -m unittest discover -s scripts/tests -p 'test_sync_adapters_*.py'
   `/ees-plan` sohbetinde "gelen kutusuna bak" → parmak izi, sınıf, ad ve sır sırasıyla denetler, geçeni kayda geçirir.
   Listesi olan bir pakette tek baytı değiştirmek → o dosya "uymuyor" çıkar ve okunmaz. Araç tek başına:
   `python3 scripts/ees/inbox.py list` · `check <paket>` · `scan <paket>` · `find <sha256>`; testleri
-  `python3 -m unittest discover -s scripts/tests -p 'test_ees_inbox.py'` (81 test).
+  `python3 -m unittest discover -s scripts/tests -p 'test_ees_inbox.py'` (88 test).
 
 **Hangi kararlara dayanır**
 
@@ -257,7 +257,9 @@ python3 -m unittest discover -s scripts/tests -p 'test_sync_adapters_*.py'
 - Kule kaydı kaybolursa (dosyalar duruyor, `ct.md` yok) kurtarma yolu henüz yok.
 - Kule komutu 6. başlıkta kural eksiltmeden 17,6 KB'tan 13,8 KB'a kısaldı (sınır 14.000 bayt); planlama komutu
   9.495 / 9.500 bayttır.
-- Gelen kutusu (30 Kasım) yazıldı, 81 testi yeşil (sınanan her koruma bozulunca bir test kızardı); dört tur ipucusuz denetimin bulguları işlendi; ikinci araç ve sahibin denemesi henüz yok. Araç
+- Gelen kutusu (30 Kasım) yazıldı, 88 testi yeşil (sınanan her koruma bozulunca bir test kızardı); beş tur ipucusuz
+  denetimin ve ikinci aracın ilk bakışının bulguları işlendi; ikinci aracın son bakışı ve sahibin denemesi henüz yok.
+  İşletim sisteminin bıraktığı dosyalar (imzası tutan `.DS_Store`, `._ad`) hiç okunmaz ve taranmaz: bildirilmiş sınır. Araç
   `.zip` açmaz, `.docx` / `.xlsx` / `.pdf` dosyasının ilk satırını okuyamaz ("okunamıyor"), bir klasörün iki sistem
   çağrısı arasında bağlantıyla değiştirilmesini yakalamaz. Belge başka bilgisayarda yoktur (IB5). Yazar kartı Y3
   ("Depoya brifteki ağaçta ve dalda yazarsın") depoya yazan ajanlar içindir; iş analisti depo dışına yazar, onun yeri
@@ -304,14 +306,14 @@ kontrol eder, mühür çizimin parmak izine basılır, tek bir harf düzeltmesi 
   her ekleme bir kesinti ister. Sonra `wc -c` ile bayta bakın.
 - Paketin biçimi → `.ees/templates/module-pack.md`. Ek bölüm → `module-pack-conditional.md`. Bulgu → `module-pack-findings.md`.
 - Süreç taslağının biçimi → `process-draft.md`; karşı tarafa giden isteğin kalıbı → `pack-review-request.md`.
-- Risk tanımı → `ct.md` T30 (kart sınırı 10.000 bayt, bugün 9.991) ve MP33. Özet değerinin sayma kuralı → `pack_fingerprint.py`
+- Risk tanımı → `ct.md` T30 (kart sınırı 10.000 bayt, bugün 9.996) ve MP33. Özet değerinin sayma kuralı → `pack_fingerprint.py`
   ve MP35 birlikte; kuralı gevşetince kırma denemesi gerekir.
 
 **Nasıl denenir** (depo klasöründe; sayılar bu yazıda ölçüldü, araç yazarı yeni test ekledikçe artar)
 
 ```bash
 PYTHONDONTWRITEBYTECODE=1 python3 scripts/tests/test_pack_fingerprint.py       # 72 test
-PYTHONDONTWRITEBYTECODE=1 python3 scripts/tests/test_pack_contract_check.py    # 36 test
+PYTHONDONTWRITEBYTECODE=1 python3 scripts/tests/test_pack_contract_check.py    # 37 test
 python3 scripts/ees/pack_fingerprint.py fingerprint <paket.md>   # iki özet değeri
 python3 scripts/ees/pack_fingerprint.py sheet <paket.md>         # karşı tarafa giden uyum dökümü
 python3 scripts/ees/pack_fingerprint.py diff --base <kayıt> <paket.md>   # kime ne gider (iki dosya da verilebilir)
@@ -337,7 +339,7 @@ Denemede bakmaya değer: pakette bir harf değiştirip `diff` koşmak (açıklam
 - Araç şablonda olmayan yapıyı reddeder (alıntı ya da listedeki tablo, kod çiti, HTML tablo, tanınmayan tablo, denetim karakteri, desteklenmeyen künye biçimi); adım anahtarının önekinde rakam varsa "bütün adımlar" sayılır.
 - Uyum dökümü onay duraklarını göstermez; onlar süreç belgesindedir.
 - İkinci aracın son sözü: metinler "uygun", araç "koşullu" (dört turdan sonra engel yok; iki küçük uyumluluk notu sonradan düzeltildi ve yönetim sohbetinin denemesiyle doğrulandı, ikinci araca yeniden gösterilmedi).
-- Kurallar dosyası 14.336 / 14.336, kule kartı 9.991 / 10.000 bayttadır; her ekleme bir kesinti ister.
+- Kurallar dosyası 14.336 / 14.336, kule kartı 9.996 / 10.000 bayttadır; her ekleme bir kesinti ister.
 - Sık çıkan bulgular listesi boştur; sahibin sözünü bekleyen on tohum madde önerisi var.
 - Paket yazarı (`ees-pack-author`) ve denetçi (`ees-auditor`) 5. başlıkta kuruldu ("Ajanlar" bölümü).
 
@@ -378,12 +380,12 @@ işi kendisi teslim almaz.
 
 **Bir şeyi düzeltirken**
 
-- Bir kural → `.ees/cards/lane.md` (düzenin sahibinin onayıyla). Kart sınırdadır (9.997 / 10.000 bayt): yeni ayrıntı komuta
+- Bir kural → `.ees/cards/lane.md` (düzenin sahibinin onayıyla). Kart sınırdadır (10.000 / 10.000 bayt): yeni ayrıntı komuta
   ya da forma gider.
 - Bir adım ya da komut satırı → `.ees/skills/lane/SKILL.md` (11.998 / 12.000). Bir kayıt örneği → `.ees/templates/lane-record.md`.
 - Bir formun alanı → `.ees/templates/lane-forms.md` (7.995 / 8.000). Ajan gövdeleri form numarasına gönderir (§1 brif, §2
   kapsam satırı, §3 teslim notu): numara değişirse `.ees/agents/` ve iki rol kartı da değişir.
-- Ortak kart Ç… → `.ees/cards/core.md` (sınırda: 9.982 / 10.000 bayt; 26 Kasım'da bütün olarak ipucusuz denetlendi: sıkılaştırma ve gönderme düzeltmeleri yapıldı, sahibin "Hepsi evet" sözüyle beş açıklama eklendi: Ç6 kişinin sözünü önekli girdide aynen aktarmak onay değildir, Ç7 "değiştirmez" yalnız kendi talimatı için, Ç10 rol adı ya da kod, Ç12 alt ajana verilen brif de talimattır, Ç25 kayıt klasörü, ayar dosyası ve geçici klasör çalışma ağacının dışında yazılır); kart sekiz ajanın on altı kopyasına da girer, kopya
+- Ortak kart Ç… → `.ees/cards/core.md` (sınırda: 9.986 / 10.000 bayt; 26 Kasım'da bütün olarak ipucusuz denetlendi: sıkılaştırma ve gönderme düzeltmeleri yapıldı, sahibin "Hepsi evet" sözüyle beş açıklama eklendi: Ç6 kişinin sözünü önekli girdide aynen aktarmak onay değildir, Ç7 "değiştirmez" yalnız kendi talimatı için, Ç10 rol adı ya da kod, Ç12 alt ajana verilen brif de talimattır, Ç25 kayıt klasörü, ayar dosyası ve geçici klasör çalışma ağacının dışında yazılır); kart sekiz ajanın on altı kopyasına da girer, kopya
   sınırı 16.000 bayttır.
 
 Sonra kopya üretilir ve denetlenir (komutlar "Kule" bölümünde).

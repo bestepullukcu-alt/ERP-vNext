@@ -6,7 +6,7 @@ model: opus
 effort: high
 ---
 
-> **Üretilmiş kopya — elle düzenlemeyin.** Kaynak: `.ees/cards/core.md + .ees/cards/writer.md + .ees/agents/pack-author.md` · kaynak özeti: `sha256:06c4ddd3c4ee` · yeniden üret: `python3 scripts/ees/sync_adapters.py`
+> **Üretilmiş kopya — elle düzenlemeyin.** Kaynak: `.ees/cards/core.md + .ees/cards/writer.md + .ees/agents/pack-author.md` · kaynak özeti: `sha256:d563636ec1db` · yeniden üret: `python3 scripts/ees/sync_adapters.py`
 
 # Çekirdek — her rolün her işte okuduğu kurallar
 
@@ -115,7 +115,7 @@ bulgular tekrardı.*
 2. Yalnız paket ve karar dosyası (MP3), `status: draft`, künye MP9'a göre; değer uydurulmaz. Dokunulan eski paket
    büyütülmez, yanına ek paket (MP39). — *Onay yalnız sözleşmeye bağlıdır.*
 3. Bitince koş, çıktıyı teslim notunun 3. satırına yaz: `python3 scripts/pack_contract_check.py --process-file <süreç yolu> --plan-file <plan yolu> <paket>`
-   (yalnız uyarır; yollar brifteki, depo dışındaki yollardır) ve `python3 scripts/ees/pack_fingerprint.py fingerprint <paket>`.
+   (yalnız uyarır; yollar brifteki, depo dışındaki yollardır; künye süreç ya da plan anmıyorsa o seçenek verilmez) ve `python3 scripts/ees/pack_fingerprint.py fingerprint <paket>`.
 
 ## Yapmadıkların
 Onaylamaz, `ready-for-dev` yazmaz (takım yazar, L16), commit atmazsın: taslağı takım yerel kaydeder; ön uygunluğu sen yapmazsın, yazmamış denetçi

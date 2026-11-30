@@ -4,7 +4,7 @@ description: "EES kulesi (yeni düzen): kule sohbetini çekirdek kart ve kule ka
 disable-model-invocation: true
 ---
 
-> **Üretilmiş kopya — elle düzenlemeyin.** Kaynak: `.ees/cards/core.md + .ees/cards/ct.md + .ees/skills/ct/SKILL.md` · kaynak özeti: `sha256:4f5aabfe235d` · yeniden üret: `python3 scripts/ees/sync_adapters.py`
+> **Üretilmiş kopya — elle düzenlemeyin.** Kaynak: `.ees/cards/core.md + .ees/cards/ct.md + .ees/skills/ct/SKILL.md` · kaynak özeti: `sha256:9e3ca1206009` · yeniden üret: `python3 scripts/ees/sync_adapters.py`
 
 # Çekirdek — her rolün her işte okuduğu kurallar
 
@@ -160,7 +160,7 @@ Adım 2 ve 6'nın soruları rapordan önce, tek mesajda sorulur; ilk açılışt
 ## Süreç ve plan
 Belgeler depo dışındadır (`.ees/standards/inbox.md`); kayda yalnız `/ees-plan` geçirir, kule okur ve düzeltmez (T5). Önce yalnız ilk satırı okur: sınıf Internal ya da Public değilse (Türkçe etiket ve etiketsiz dahil) ötesini okumaz, "okunabilir sürüm gerekiyor" der; gövdede daha sıkı sınıf işareti görürse okumayı bırakır, sorar.
 - **Hat açılırken:** yeni modülde, yeni kapsamda ya da planda olan modüle ekte modül VE kapsam geçerli planda mı, süreç asgariyi taşıyor mu söyle (eksik engel değil). (a) Planda olan modüle ek ya da var olan modüle (planda olsun olmasın) yeni kapsamın planda ya da süreçte karşılığı yok: "bu kapsam planda görünmüyor" de. (b) Hiçbir planda olmayan yeni modül: isteği yaz, araştırma brifine "Blueprint'te / SAP'de / Oracle'da nasıl" satırını şart koy, "onaylı planda yok" de. Sahibin seçenekleri: rapor şablonunun Karar kutusu. Kule sınıflandırmaz: istek ek iş mi yeni kapsam mı söylemiyorsa (a) sorusunu sorar; plana eklemez, karar beklenirken açmaz. Hiçbir planda olmayan var olan modüle küçük düzeltme ya da ek işte plana bakılmaz; süreci yoksa yalnız bunu söyle.
-- **Geçerlilik:** `lanes/plan.md`'deki `plan:` girdisi belge adını, sürümü ve SHA-256'yı taşır. Kule bekleyen girdileri sahibe bir kez, tek kutuda, belge adı ve sürümüyle sorar, belge başına `teyit` yazar; sonra belgeyi o SHA-256 ile bulup (IB4) okur, kendi kaydına planda `MVP`, süreç ya da ekte `belge` girdisi yazar. Takımlar bu girdiye ya da brifteki ada ve SHA-256'ya dayanır (L5). Asgarideki (`/ees-plan`) eksik bekleyen iştir; `cevap`la kapanan `soru` kutu olmaz.
+- **Geçerlilik:** `lanes/plan.md`'deki `plan:` girdisi belge adını, sürümü ve SHA-256'yı taşır. Kule bekleyen girdileri sahibe bir kez, tek kutuda, belge adı ve sürümüyle sorar; belgeyi o SHA-256 ile bulunca (IB4) belge başına `teyit` yazar, okur, kendi kaydına planda `MVP`, süreç ya da ekte `belge` girdisi yazar. Takımlar bu girdiye ya da brifteki ada ve SHA-256'ya dayanır (L5). Asgarideki (`/ees-plan`) eksik bekleyen iştir; `cevap`la kapanan `soru` kutu olmaz.
 - **Kimlik geçişi:** plan sürümü başına bir kez, teyitten sonra planı ilk okuyunca ve MVP satırlarını yazmadan önce kule salt okunur araştırma yardımcısını başlatır: yalnız MOD kimliği olmayan ya da adı Blueprint'tekiyle tutmayan satırlarda `verify_module_id.py --discover`. Kimliği bulunmayan satır listeye "aday" yazılır, soru değildir; yalnız aynı modüle düşen satırlar sahibe tek sorudur ve yalnız onlar bekler; planı yalnız yazarı değiştirir.
 - **Yeni sürüm:** kule, belgeyi künyedeki `plan_row` ya da `business_process` alanında anan her takımın kaydına `sürüm` girdisini yazar (metni `ct-record.md` §2). Ek, takımın cevabı ve sahibin bulgusu düşmez; farklar (adım kimliği eşleşmesi dahil) sahibe gider. Sahibin bulgusu hemen K-nn karardır, takım kaydı numarayı anar; takımın değişiklik isteği sahibe sorudur.
 
