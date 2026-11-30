@@ -21,10 +21,16 @@ public static class WavePermissionKeys
 
     /// <summary>The warehouse's wave setting (pack §4.5; Q-6 = B: its own key). It gates the settings panel of the Wave Dashboard.</summary>
     public const string SettingsConfigure = "warehouse.waves.settings.configure";
+
+    /// <summary>DL-5 (pack §14): the performance page and its series.</summary>
+    public const string KpisRead = "warehouse.waves.kpis.read";
+
+    /// <summary>DL-5 (pack §14): the CSV of the series — its own key; the page's key does not open the file.</summary>
+    public const string KpisExport = "warehouse.waves.kpis.export";
 }
 
 /// <summary>
-/// What the three wave proxies share (pack §11): the door to Gateway 5000 <c>/api/warehouse/waves…</c> — the cycle-count door reused as is
+/// What the wave proxies share (pack §11): the door to Gateway 5000 <c>/api/warehouse/waves…</c> — the cycle-count door reused as is
 /// (cookie bearer, <c>X-Tenant-Id</c>, the selected company as <c>X-Legal-Entity-Id</c>, <c>Idempotency-Key</c> / <c>If-Match</c> and the page's
 /// <c>Accept-Language</c> on EVERY request) — the body reads, the names of the user ids and the contract-shaped refusal. The browser never calls
 /// 5067 or the Gateway; a proxy never writes a tenant or a company into a body or a query (the service resolves both from the token and the header).
@@ -67,6 +73,55 @@ public static class WaveProxy
     /// <summary>A refusal in the contract's <c>Error</c> shape, with the message already in the reader's language.</summary>
     public static IActionResult Error(int status, string? code, string message, string? correlationId, object? details = null) =>
         CycleCountProxy.Error(status, code, message, correlationId, details);
+
+    /// <summary>
+    /// DL-5 (pack §11): a file the service writes (the KPI CSV) passed through to the browser AS IT ARRIVES — the answer's headers are read, then
+    /// its body is copied stream to stream, never held in memory. The request goes through the same door as every wave read: cookie bearer,
+    /// <c>X-Tenant-Id</c>, the selected company as <c>X-Legal-Entity-Id</c> for a token without one, and the page's <c>Accept-Language</c> (the
+    /// service words the file's header row with it). Null = the file was sent; otherwise the refusal (nothing was written to the response).
+    /// </summary>
+    public static async Task<GatewayReply?> StreamFileAsync(HttpClient http, string gatewayUrl, HttpRequest request, ClaimsPrincipal user, string pathAndQuery,
+        HttpResponse target, string fallbackFileName, CancellationToken ct)
+    {
+        var tenantId = user.Claims.FirstOrDefault(x => x.Type == "tenantId" || x.Type == "tenant_id" || x.Type.EndsWith("/tenantId", StringComparison.OrdinalIgnoreCase))?.Value;
+        if (string.IsNullOrWhiteSpace(tenantId)) return new GatewayReply(401, string.Empty, null);
+        var tokenHasCompany = CompanySelection.TokenLegalEntity(user) is not null;
+        var company = tokenHasCompany ? null : CompanySelection.SelectedCompany(request, user);
+        if (!tokenHasCompany && company is null)
+            return new GatewayReply(403, System.Text.Json.JsonSerializer.Serialize(new { error = new { code = InventoryGatewayClient.CompanyNotSelected } }), null);
+
+        using var message = new HttpRequestMessage(HttpMethod.Get, gatewayUrl.TrimEnd('/') + pathAndQuery);
+        if (company is not null) message.Headers.Add(CompanySelection.LegalEntityHeader, company.Value.ToString("D"));
+        var accessToken = Diten.Web.Services.Auth.AuthTokenCookies.GetAccessToken(request);
+        if (!string.IsNullOrWhiteSpace(accessToken)) message.Headers.Authorization = new System.Net.Http.Headers.AuthenticationHeaderValue("Bearer", accessToken);
+        message.Headers.Add("X-Tenant-Id", tenantId);
+        if (CycleCountProxy.Language(request) is { Length: > 0 } language) message.Headers.TryAddWithoutValidation("Accept-Language", language);
+
+        try
+        {
+            using var response = await http.SendAsync(message, HttpCompletionOption.ResponseHeadersRead, ct);
+            response.Headers.TryGetValues("X-Correlation-Id", out var correlation);
+            if (!response.IsSuccessStatusCode)
+                return new GatewayReply((int)response.StatusCode, await response.Content.ReadAsStringAsync(ct), correlation?.FirstOrDefault());
+
+            var disposition = response.Content.Headers.ContentDisposition;
+            var name = disposition?.FileNameStar ?? disposition?.FileName?.Trim('"');
+            target.StatusCode = StatusCodes.Status200OK;
+            target.ContentType = response.Content.Headers.ContentType?.ToString() ?? "text/csv; charset=utf-8";
+            target.Headers.ContentDisposition = new System.Net.Mime.ContentDisposition { FileName = string.IsNullOrWhiteSpace(name) ? fallbackFileName : name }.ToString();
+            await using var source = await response.Content.ReadAsStreamAsync(ct);
+            await source.CopyToAsync(target.Body, ct);
+            return null;
+        }
+        catch (HttpRequestException)
+        {
+            return GatewayReply.Unreachable;
+        }
+        catch (TaskCanceledException) when (!ct.IsCancellationRequested)
+        {
+            return GatewayReply.Unreachable;
+        }
+    }
 
     /// <summary>The display names of the given user ids (AuthService lookup through the same door); an id it cannot name is absent.</summary>
     public static async Task<IReadOnlyDictionary<string, string>> PeopleAsync(CycleCountGatewayClient gateway, IEnumerable<string?> ids, CancellationToken ct)

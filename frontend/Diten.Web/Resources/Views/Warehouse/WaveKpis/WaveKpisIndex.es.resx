@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, ...</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, ...</value></resheader>
+  <data name="CompanyLabel" xml:space="preserve"><value>Empresa</value></data>
+  <data name="CompanyPlaceholder" xml:space="preserve"><value>Seleccione una empresa</value></data>
+  <data name="CompanySelectHint" xml:space="preserve"><value>Seleccione la empresa en cuyo almacén trabaja.</value></data>
+  <data name="CompanyUnavailable" xml:space="preserve"><value>No se pudo leer la lista de empresas.</value></data>
+  <data name="FilterFrom" xml:space="preserve"><value>Fecha de inicio</value></data>
+  <data name="FilterTo" xml:space="preserve"><value>Fecha de fin</value></data>
+  <data name="FilterType" xml:space="preserve"><value>Tipo de oleada</value></data>
+  <data name="FilterTypeAll" xml:space="preserve"><value>Todos los tipos</value></data>
+  <data name="FilterWarehouse" xml:space="preserve"><value>Almacén</value></data>
+  <data name="Kpi.Action.ExportCsv" xml:space="preserve"><value>Descargar CSV</value></data>
+  <data name="Kpi.Action.Show" xml:space="preserve"><value>Mostrar</value></data>
+  <data name="Kpi.ChartUnavailable" xml:space="preserve"><value>No se pudo dibujar el gráfico; la tabla contiene los mismos valores.</value></data>
+  <data name="Kpi.Col.Day" xml:space="preserve"><value>Día</value></data>
+  <data name="Kpi.Empty" xml:space="preserve"><value>No se liberó, finalizó ni preparó nada en este intervalo.</value></data>
+  <data name="Kpi.Exported" xml:space="preserve"><value>Se descargó el archivo CSV.</value></data>
+  <data name="Kpi.Hint.AvgCompletion" xml:space="preserve"><value>Desde la liberación hasta el final, para las oleadas finalizadas ese día.</value></data>
+  <data name="Kpi.Hint.CutoffHitRate" xml:space="preserve"><value>Proporción de oleadas finalizadas con corte ese día que terminaron antes del corte.</value></data>
+  <data name="Kpi.Hint.LinesPerPickerHour" xml:space="preserve"><value>Líneas de picking confirmadas divididas por las horas activas de los preparadores (de la primera a la última confirmación, al menos un cuarto de hora).</value></data>
+  <data name="Kpi.Hint.Released" xml:space="preserve"><value>Oleadas liberadas ese día.</value></data>
+  <data name="Kpi.MinutesValue" xml:space="preserve"><value>{0} minutos</value></data>
+  <data name="Kpi.NoValue" xml:space="preserve"><value>sin valor</value></data>
+  <data name="Kpi.NoValueHint" xml:space="preserve"><value>— significa que no había datos para calcular el valor.</value></data>
+  <data name="Kpi.Series.AvgCompletion" xml:space="preserve"><value>Tiempo medio de finalización</value></data>
+  <data name="Kpi.Series.CutoffHitRate" xml:space="preserve"><value>Tasa de cumplimiento del corte</value></data>
+  <data name="Kpi.Series.LinesPerPickerHour" xml:space="preserve"><value>Líneas por hora de preparador</value></data>
+  <data name="Kpi.Series.Released" xml:space="preserve"><value>Oleadas liberadas por día</value></data>
+  <data name="Kpi.TableCaption" xml:space="preserve"><value>Valores diarios: {0}</value></data>
+  <data name="Loading" xml:space="preserve"><value>Cargando…</value></data>
+  <data name="NoResults" xml:space="preserve"><value>Sin resultados</value></data>
+  <data name="PageDescription" xml:space="preserve"><value>Cifras diarias de las oleadas de un almacén: oleadas liberadas, tiempo de finalización, cumplimiento del corte y ritmo de los preparadores.</value></data>
+  <data name="PercentValue" xml:space="preserve"><value>{0} %</value></data>
+  <data name="RangeHint" xml:space="preserve"><value>Como máximo 92 días. Los días son los de la zona horaria del almacén.</value></data>
+  <data name="Searching" xml:space="preserve"><value>Buscando…</value></data>
+  <data name="SelectWarehouse" xml:space="preserve"><value>Seleccione un almacén para ver su rendimiento.</value></data>
+  <data name="WarehousePlaceholder" xml:space="preserve"><value>Seleccione un almacén</value></data>
+  <data name="Wave.Error.COMPANY_NOT_SELECTED" xml:space="preserve"><value>Seleccione primero una empresa.</value></data>
+  <data name="Wave.Error.CROSS_LE_FORBIDDEN" xml:space="preserve"><value>Este registro pertenece a otra empresa.</value></data>
+  <data name="Wave.Error.Conflict" xml:space="preserve"><value>El registro ha cambiado, actualice.</value></data>
+  <data name="Wave.Error.Generic" xml:space="preserve"><value>Algo salió mal. Inténtelo de nuevo.</value></data>
+  <data name="Wave.Error.IDEMPOTENCY_KEY_REUSED" xml:space="preserve"><value>Esta solicitud ya se envió con otro contenido. Actualice e inténtelo de nuevo.</value></data>
+  <data name="Wave.Error.INVALID_REQUEST" xml:space="preserve"><value>La solicitud no es válida. Revise los campos e inténtelo de nuevo.</value></data>
+  <data name="Wave.Error.Invalid" xml:space="preserve"><value>No se pudo aceptar la solicitud. Revise los valores.</value></data>
+  <data name="Wave.Error.LEGAL_ENTITY_MASTER_UNAVAILABLE" xml:space="preserve"><value>No se pudo leer el registro de la empresa. Inténtelo de nuevo.</value></data>
+  <data name="Wave.Error.NoPermission" xml:space="preserve"><value>No tiene acceso a esta acción. Solicite el permiso a su administrador.</value></data>
+  <data name="Wave.Error.NotFound" xml:space="preserve"><value>No se encontró el registro.</value></data>
+  <data name="Wave.Error.ServiceUnavailable" xml:space="preserve"><value>No se pudo acceder al servicio de existencias.</value></data>
+  <data name="Wave.Error.SessionExpired" xml:space="preserve"><value>Su sesión ha finalizado. Inicie sesión de nuevo.</value></data>
+  <data name="Wave.Error.UNKNOWN_LOCATION" xml:space="preserve"><value>No se encontró el almacén o no está activo.</value></data>
+  <data name="Wave.Error.VALIDATION_ERROR" xml:space="preserve"><value>Faltan valores o no son válidos.</value></data>
+  <data name="Wave.Error.WAVE_COMPANY_CODE_INVALID" xml:space="preserve"><value>El código de la empresa no es válido para los números de registro.</value></data>
+  <data name="Wave.Error.WAVE_CONFLICT" xml:space="preserve"><value>El registro ha cambiado, actualice.</value></data>
+  <data name="Wave.Error.WAVE_CUTOFF_INVALID" xml:space="preserve"><value>La hora de corte no es válida: ya pasó o no existe en el reloj del almacén.</value></data>
+  <data name="Wave.Error.WAVE_EMPTY" xml:space="preserve"><value>No se puede liberar una oleada sin pedidos.</value></data>
+  <data name="Wave.Error.WAVE_EXCEPTION_NOT_FOUND" xml:space="preserve"><value>No se encontró la excepción.</value></data>
+  <data name="Wave.Error.WAVE_INVALID_STATE" xml:space="preserve"><value>Esta acción no está permitida en el estado actual de la oleada.</value></data>
+  <data name="Wave.Error.WAVE_INVENTORY_UNAVAILABLE" xml:space="preserve"><value>No se pudo acceder al servicio de existencias.</value></data>
+  <data name="Wave.Error.WAVE_LIMIT_CONFIRMATION_REQUIRED" xml:space="preserve"><value>La oleada supera sus límites; confirme para liberarla de todos modos.</value></data>
+  <data name="Wave.Error.WAVE_NOTHING_ISSUED" xml:space="preserve"><value>No se pudo abrir ninguna tarea de picking; la oleada vuelve a ser un borrador.</value></data>
+  <data name="Wave.Error.WAVE_NOT_FOUND" xml:space="preserve"><value>No se encontró la oleada.</value></data>
+  <data name="Wave.Error.WAVE_ORDERS_INELIGIBLE" xml:space="preserve"><value>Algunos pedidos de la oleada ya no son aptos; quítelos y libere de nuevo.</value></data>
+  <data name="Wave.Error.WAVE_ORDER_IN_OTHER_WAVE" xml:space="preserve"><value>El pedido ya está en otra oleada.</value></data>
+  <data name="Wave.Error.WAVE_ORDER_NOT_ELIGIBLE" xml:space="preserve"><value>Uno o más pedidos no se pueden añadir a una oleada.</value></data>
+  <data name="Wave.Error.WAVE_ORDER_STARTED" xml:space="preserve"><value>El picking de este pedido ya comenzó; no se puede quitar ni mover.</value></data>
+  <data name="Wave.Error.WAVE_REASON_REQUIRED" xml:space="preserve"><value>Escriba un motivo de 10 a 500 caracteres.</value></data>
+  <data name="Wave.Error.WAVE_RECORD_CODE_UNAVAILABLE" xml:space="preserve"><value>No se pudo emitir un número de oleada; no se creó nada. Inténtelo de nuevo.</value></data>
+  <data name="Wave.Error.WAVE_RELEASE_IN_PROGRESS" xml:space="preserve"><value>La oleada se está liberando; espere a que termine.</value></data>
+  <data name="Wave.Error.WAVE_RELEASE_OUTCOME_UNKNOWN" xml:space="preserve"><value>Aún no se conoce el resultado de la liberación; el sistema la completará. Actualice en un minuto.</value></data>
+  <data name="Wave.Error.WAVE_RESPONSIBLE_DIRECTORY_UNAVAILABLE" xml:space="preserve"><value>El directorio de usuarios no respondió; no se guardó nada.</value></data>
+  <data name="Wave.Error.WAVE_RESPONSIBLE_INVALID" xml:space="preserve"><value>La persona responsable no es un usuario activo de esta empresa.</value></data>
+  <data name="Wave.Error.WAVE_SETTINGS_REQUIRED" xml:space="preserve"><value>La gestión por oleadas no está activada en este almacén, o falta su zona horaria.</value></data>
+  <data name="Wave.Error.WAVE_TARGET_INVALID" xml:space="preserve"><value>No hay ninguna oleada en borrador a la que mover el pedido. Cree primero una oleada.</value></data>
+  <data name="Wave.Error.WAVE_TOO_LARGE" xml:space="preserve"><value>La oleada superaría el límite técnico (500 pedidos / 2.000 tareas).</value></data>
+  <data name="Wave.Error.WAVE_WAREHOUSE_IMMUTABLE" xml:space="preserve"><value>El almacén de una oleada no se puede cambiar.</value></data>
+  <data name="Wave.Type.Cargo" xml:space="preserve"><value>Transportista</value></data>
+  <data name="Wave.Type.Customer" xml:space="preserve"><value>Cliente</value></data>
+  <data name="Wave.Type.Manual" xml:space="preserve"><value>A mano</value></data>
+  <data name="Wave.Type.Region" xml:space="preserve"><value>Región</value></data>
+  <data name="WaveKpi.Error.RangeInvalid" xml:space="preserve"><value>Elija una fecha de inicio y una de fin; el inicio no puede ser posterior al fin.</value></data>
+  <data name="WaveKpi.Error.RangeTooLarge" xml:space="preserve"><value>El intervalo puede abarcar como máximo 92 días.</value></data>
+  <data name="WaveKpi.Error.WarehouseRequired" xml:space="preserve"><value>Elija un almacén.</value></data>
+  <data name="WaveKpisTitle" xml:space="preserve"><value>Rendimiento de oleadas</value></data>
+</root>

@@ -36,7 +36,8 @@ public sealed class WavePlanningL10nAndHelpTests(WebApplicationFactory<Program> 
         ("Waves", "WavesIndex"),
         ("Waves", "WavesDetails"),
         ("WavePlanner", "WavePlannerIndex"),
-        ("WaveExceptions", "WaveExceptionsIndex")
+        ("WaveExceptions", "WaveExceptionsIndex"),
+        ("WaveKpis", "WaveKpisIndex")              // DL-5
     ];
 
     public static TheoryData<string, string> Families
@@ -55,6 +56,9 @@ public sealed class WavePlanningL10nAndHelpTests(WebApplicationFactory<Program> 
         ["Wave.Status."] = [.. WaveProxy.Statuses],
         ["Wave.Type."] = [.. WaveProxy.WaveTypes],
         ["Wave.LimitWarning."] = ["MaxOrders", "MaxLines"],
+        // DL-5: the four daily series of the performance page (draft WaveKpiSeries.days[])
+        ["Kpi.Series."] = ["Released", "AvgCompletion", "CutoffHitRate", "LinesPerPickerHour"],
+        ["Kpi.Hint."] = ["Released", "AvgCompletion", "CutoffHitRate", "LinesPerPickerHour"],
         // FU-0180-SETTINGS-UI: why a pending-order round stopped (WaveRules.Stop*; draft §3.9 PendingRelease.stopReason)
         ["Settings.Stop."] = ["ConnectionError", "RepeatedOrderErrors", "NewStuckLimit", "Reopened", "RoundBudgetReached", "ListFullSkipLimit"],
         ["Planner.Ineligible."] = ["AllocationPending"],
@@ -82,6 +86,11 @@ public sealed class WavePlanningL10nAndHelpTests(WebApplicationFactory<Program> 
         [
             "Wave.PickStatus.NotStarted", "Wave.PickStatus.InProgress", "Wave.PickStatus.Done", "Wave.PackStatus.Pending", "Wave.PackStatus.Packed",
             "Wave.ShipStatus.Pending", "Wave.ShipStatus.ReadyToShip", "Wave.ShipStatus.Shipped"
+        ],
+        // DL-5: the value formats and the filter's refusals are read through a variable (series.wrap, filter.error, the controller's constants)
+        ["WaveKpisIndex"] =
+        [
+            "Kpi.MinutesValue", "PercentValue", "Kpi.TableCaption", "WaveKpi.Error.RangeTooLarge", "WaveKpi.Error.RangeInvalid", "WaveKpi.Error.WarehouseRequired"
         ]
     };
 
@@ -109,6 +118,8 @@ public sealed class WavePlanningL10nAndHelpTests(WebApplicationFactory<Program> 
                 .Append(Path.Combine(Web, "Controllers", "WavePlannerController.cs")),
             "WaveExceptionsIndex" => Directory.GetFiles(Path.Combine(views, "WaveExceptions"), "*.cshtml")
                 .Append(Path.Combine(js, "WaveExceptions", "index.js")).Append(Path.Combine(Web, "Controllers", "WaveExceptionsController.cs")),
+            "WaveKpisIndex" => Directory.GetFiles(Path.Combine(views, "WaveKpis"), "*.cshtml")
+                .Append(Path.Combine(js, "WaveKpis", "index.js")).Append(Path.Combine(Web, "Controllers", "WaveKpisController.cs")),
             _ => throw new ArgumentOutOfRangeException(nameof(marker), marker, "unknown family")
         };
     }
@@ -140,7 +151,7 @@ public sealed class WavePlanningL10nAndHelpTests(WebApplicationFactory<Program> 
     {
         var family = Family(folder, marker);
         var en = family["en"];
-        Assert.True(en.Count > 90, $"{marker}: only {en.Count} keys");
+        Assert.True(en.Count > (marker == "WaveKpisIndex" ? 70 : 90), $"{marker}: only {en.Count} keys");   // the performance page is one filter and four series
         foreach (var lang in Languages)
         {
             Assert.Equal(en.Keys.Order(StringComparer.Ordinal), family[lang].Keys.Order(StringComparer.Ordinal));
@@ -163,7 +174,7 @@ public sealed class WavePlanningL10nAndHelpTests(WebApplicationFactory<Program> 
     {
         var family = Family(folder, marker);
         var used = UsedKeys(marker);
-        Assert.True(used.Count > 40, $"{marker}: only {used.Count} keys read — the scan is broken");
+        Assert.True(used.Count > (marker == "WaveKpisIndex" ? 30 : 40), $"{marker}: only {used.Count} keys read — the scan is broken");
         foreach (var lang in Languages)
         {
             var missing = used.Concat(WaveErrorMessages.AllKeys).Distinct().Where(k => !family[lang].ContainsKey(k)).ToList();
@@ -215,7 +226,8 @@ public sealed class WavePlanningL10nAndHelpTests(WebApplicationFactory<Program> 
         }
     }
 
-    private static readonly string[] ExpectedPages = ["Waves/Details.cshtml", "Waves/Index.cshtml", "WavePlanner/Index.cshtml", "WaveExceptions/Index.cshtml"];
+    private static readonly string[] ExpectedPages =
+        ["Waves/Details.cshtml", "Waves/Index.cshtml", "WavePlanner/Index.cshtml", "WaveExceptions/Index.cshtml", "WaveKpis/Index.cshtml"];
 
     // ── AC-48 (Web half) ─────────────────────────────────────────────────────────────────────────────────
 
@@ -242,6 +254,69 @@ public sealed class WavePlanningL10nAndHelpTests(WebApplicationFactory<Program> 
             Assert.Contains($"ViewData[\"PageCode\"] = \"{code}\";", File.ReadAllText(Path.Combine([Web, "Views", "Warehouse", .. view.Split('/')])), StringComparison.Ordinal);
     }
 
+    // ── MOD-0180 DL-5: AC-54 (the performance page) and AC-56 (its permission row) ───────────────────────
+
+    /// <summary>
+    /// AC-54 (S-54b: remove the <c>Layout</c> line from <c>WaveKpis/Index.cshtml</c> → red): the performance page is its OWN page — it names the
+    /// tenant shell itself, its partials set no layout, it says which page it is, and its menu word is in SharedResource in all seven languages.
+    /// </summary>
+    [Fact]
+    public void AC54_the_performance_page_names_the_tenant_shell_itself_and_its_menu_word_is_in_all_seven_languages()
+    {
+        var folder = Path.Combine(Web, "Views", "Warehouse", "WaveKpis");
+        var views = Directory.GetFiles(folder, "*.cshtml").Select(Path.GetFileName).Order(StringComparer.Ordinal).ToList();
+        Assert.Equal(["Index.cshtml", "_Filter.cshtml", "_IndexL10n.cshtml"], views);                     // pack §11: one page, a filter, the words — no _DataTable
+        var page = File.ReadAllText(Path.Combine(folder, "Index.cshtml"));
+        Assert.True(Regex.IsMatch(page, @"^\s*Layout = ""_LayoutTenantShell"";", RegexOptions.Multiline), "WaveKpis/Index.cshtml does not name the tenant shell");
+        Assert.Contains("ViewData[\"PageCode\"] = \"WAVEKPIS\";", page, StringComparison.Ordinal);
+        foreach (var partial in views.Where(v => v!.StartsWith('_'))) Assert.DoesNotMatch(@"\bLayout\s*=", File.ReadAllText(Path.Combine(folder, partial!)));
+
+        var en = Rows(Path.Combine(Web, "Resources", "SharedResource.en.resx"));
+        foreach (var lang in Languages)
+        {
+            var shared = Rows(Path.Combine(Web, "Resources", $"SharedResource.{lang}.resx"));
+            Assert.False(string.IsNullOrWhiteSpace(shared.GetValueOrDefault("Nav.Page.WAVEKPIS")), $"{lang}: Nav.Page.WAVEKPIS");
+            if (lang != "en") Assert.NotEqual(en["Nav.Page.WAVEKPIS"], shared["Nav.Page.WAVEKPIS"]);
+        }
+
+        Assert.Equal("Dalga Performansı", Rows(Path.Combine(Web, "Resources", "SharedResource.tr.resx"))["Nav.Page.WAVEKPIS"]);
+    }
+
+    /// <summary>
+    /// AC-56 (Web half; the vitest ledger test is the judge — S-56): the Role Permissions row of <c>warehouse.waves.kpis.*</c> has its name in
+    /// all seven languages. Only the ROW name is new: its verbs (<c>read</c>, <c>export</c>) were in the bridge already.
+    /// </summary>
+    [Fact]
+    public void AC56_the_role_permissions_row_of_the_kpi_keys_is_named_in_all_seven_languages()
+    {
+        var en = Rows(Path.Combine(Web, "Resources", "SharedResource.en.resx"));
+        foreach (var lang in Languages)
+        {
+            var shared = Rows(Path.Combine(Web, "Resources", $"SharedResource.{lang}.resx"));
+            Assert.False(string.IsNullOrWhiteSpace(shared.GetValueOrDefault("Perm.Entity.WAVESKPIS")), $"{lang}: Perm.Entity.WAVESKPIS");
+            if (lang != "en") Assert.NotEqual(en["Perm.Entity.WAVESKPIS"], shared["Perm.Entity.WAVESKPIS"]);
+        }
+    }
+
+    /// <summary>The page's own refusals and the CSV button, word for word in Turkish (pack §8.16: at most 92 days).</summary>
+    [Fact]
+    public void The_performance_page_says_the_92_day_rule_and_its_refusals_in_its_own_words()
+    {
+        var tr = Family("WaveKpis", "WaveKpisIndex")["tr"];
+        Assert.Equal("Aralık en çok 92 gün olabilir.", tr[Diten.Web.Controllers.WaveKpisController.RangeTooLargeKey]);
+        Assert.Equal("Bir depo seçin.", tr[Diten.Web.Controllers.WaveKpisController.WarehouseRequiredKey]);
+        Assert.Equal("CSV İndir", tr["Kpi.Action.ExportCsv"]);
+        Assert.Equal("Performansı görmek için bir depo seçin.", tr["SelectWarehouse"]);
+        Assert.Equal(92, Diten.Web.Controllers.WaveKpisController.MaxRangeDays);
+        foreach (var lang in Languages)
+        {
+            var family = Family("WaveKpis", "WaveKpisIndex")[lang];
+            Assert.Contains("92", family[Diten.Web.Controllers.WaveKpisController.RangeTooLargeKey], StringComparison.Ordinal);
+            Assert.Contains("92", family["RangeHint"], StringComparison.Ordinal);
+            Assert.False(string.IsNullOrWhiteSpace(family[Diten.Web.Controllers.WaveKpisController.RangeInvalidKey]));
+        }
+    }
+
     // ── AC-49 ────────────────────────────────────────────────────────────────────────────────────────────
 
     // page code, steps, has Immediate, the note key (or null)
@@ -250,7 +325,8 @@ public sealed class WavePlanningL10nAndHelpTests(WebApplicationFactory<Program> 
         { "WAVES", 4, true, null },
         { "WAVEDETAIL", 3, false, "ProgressSource" },
         { "WAVEPLANNER", 3, false, "GreyOrders" },
-        { "WAVEEXCEPTIONS", 3, true, null }
+        { "WAVEEXCEPTIONS", 3, true, null },
+        { "WAVEKPIS", 2, false, null }             // DL-5 (pack §25): choose the warehouse and the dates, download the CSV
     };
 
     /// <summary>S-49: delete <c>Help.WAVES.Step2</c> from <c>PageHelpResource.zh.resx</c> → red.</summary>

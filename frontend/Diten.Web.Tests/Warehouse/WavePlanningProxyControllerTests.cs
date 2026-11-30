@@ -9,6 +9,7 @@ using Diten.Web.Services;
 using Diten.Web.Models.Inventory;
 using Diten.Web.Views.Warehouse.PickTasks;
 using Diten.Web.Views.Warehouse.WaveExceptions;
+using Diten.Web.Views.Warehouse.WaveKpis;
 using Diten.Web.Views.Warehouse.WavePlanner;
 using Diten.Web.Views.Warehouse.Waves;
 using Microsoft.AspNetCore.Http;
@@ -68,6 +69,7 @@ public sealed class WavePlanningProxyControllerTests
     [InlineData(typeof(WavesController), 8)]                  // 7 wave writes + the warehouse setting
     [InlineData(typeof(WavePlannerController), 2)]
     [InlineData(typeof(WaveExceptionsController), 1)]
+    [InlineData(typeof(WaveKpisController), 0)]               // DL-5: the performance page only reads
     public void Every_write_carries_the_antiforgery_check_every_action_one_verb_and_there_is_no_delete(Type controller, int writes)
     {
         var actions = controller.GetMethods(BindingFlags.Public | BindingFlags.Instance | BindingFlags.DeclaredOnly)
@@ -902,6 +904,180 @@ public sealed class WavePlanningProxyControllerTests
 
     // ── helpers ──────────────────────────────────────────────────────────────────────────────────────────
 
+    // ── MOD-0180 DL-5: the performance page's proxy (WaveKpisController) ──────────────────────────────────
+
+    private const string KpiQuery = "warehouseId=" + WarehouseId + "&from=2026-03-10&to=2026-03-12";
+    private const string KpiSeries = """{"warehouseId":"a2222222-0000-0000-0000-000000000002","from":"2026-03-10","to":"2026-03-12","days":[{"date":"2026-03-10","releasedCount":2,"avgCompletionMinutes":120,"cutoffHitRate":1,"linesPerPickerHour":3.2},{"date":"2026-03-11","releasedCount":0},{"date":"2026-03-12","releasedCount":1}]}""";
+
+    private static (string Key, string Value)[] KpiFilter(string from = "2026-03-10", string to = "2026-03-12", string? type = null, string warehouse = WarehouseId)
+    {
+        var filter = new List<(string, string)> { ("warehouseId", warehouse), ("from", from), ("to", to) };
+        if (type is not null) filter.Add(("waveType", type));
+        return [.. filter];
+    }
+
+    private static WaveKpisController KpisOf(FakeGateway gateway, string[] permissions, string? language, params (string Key, string Value)[] query)
+    {
+        var controller = new WaveKpisController(new HttpClient(gateway), Configuration(), new Permissions(permissions), new KeyLocalizer<WaveKpisIndex>(),
+            NullLogger<WaveKpisController>.Instance)
+        {
+            ControllerContext = Context(query, language)
+        };
+        controller.HttpContext.Response.Body = new MemoryStream();
+        return controller;
+    }
+
+    /// <summary>
+    /// AC-54 (S-54: drop the check from the page action → red): the page ACTION decides whether the page is drawn — it tells the view "allowed"
+    /// only for a reader holding warehouse.waves.kpis.read; every other wave key together is not enough. No redirect either way.
+    /// </summary>
+    [Fact]
+    public void AC54_the_page_action_allows_the_page_only_for_the_kpi_reader_and_never_redirects()
+    {
+        var reader = Assert.IsType<ViewResult>(KpisOf(new FakeGateway(), [WavePermissionKeys.KpisRead], null).Index());
+        var stranger = Assert.IsType<ViewResult>(KpisOf(new FakeGateway(), [.. AllWaveKeys, WavePermissionKeys.SettingsConfigure, WavePermissionKeys.KpisExport], null).Index());
+
+        Assert.True(reader.ViewData[WaveKpisIndex.AllowedKey] is true);
+        Assert.True(stranger.ViewData[WaveKpisIndex.AllowedKey] is false);
+        Assert.Equal("~/Views/Warehouse/WaveKpis/Index.cshtml", reader.ViewName);
+        Assert.Equal(reader.ViewName, stranger.ViewName);                       // the same address answers: the view draws the access explanation, nobody is sent away
+    }
+
+    /// <summary>AC-53 (Web half): the series needs kpis.read, the file needs kpis.export — each ITS OWN key; a refused read never reaches the Gateway.</summary>
+    [Fact]
+    public async Task AC53_the_series_and_the_csv_each_need_their_own_key_and_a_refusal_never_reaches_the_gateway()
+    {
+        var gateway = new FakeGateway();
+        string[] everythingElse = [.. AllWaveKeys, WavePermissionKeys.SettingsConfigure];
+        var results = new[]
+        {
+            await KpisOf(gateway, everythingElse, null, KpiFilter()).Series(CancellationToken.None),
+            await KpisOf(gateway, [.. everythingElse, WavePermissionKeys.KpisExport], null, KpiFilter()).Series(CancellationToken.None),
+            await KpisOf(gateway, everythingElse, null, KpiFilter()).Export(CancellationToken.None),
+            await KpisOf(gateway, [.. everythingElse, WavePermissionKeys.KpisRead], null, KpiFilter()).Export(CancellationToken.None),   // the page's reader does not get the file
+            await KpisOf(gateway, [.. everythingElse, WavePermissionKeys.KpisExport], null).Warehouses(CancellationToken.None)
+        };
+
+        Assert.All(results, r => Assert.Equal(403, Assert.IsType<JsonResult>(r).StatusCode));
+        Assert.All(results, r => Assert.Equal("Wave.Error.NoPermission", Body(r).GetProperty("error").GetProperty("message").GetString()));
+        Assert.Empty(gateway.Requests);
+    }
+
+    [Fact]
+    public async Task The_series_is_the_services_answer_and_only_the_four_filter_members_and_the_pages_language_travel()
+    {
+        var gateway = new FakeGateway();
+        gateway.On($"{Waves}/kpis?", 200, KpiSeries);
+        var controller = KpisOf(gateway, [WavePermissionKeys.KpisRead], "tr",
+            [.. KpiFilter(type: "Cargo"), ("tenantId", TenantId.ToString()), ("legalEntityId", CompanyId.ToString()), ("page", "2")]);
+
+        var result = Assert.IsType<ContentResult>(await controller.Series(CancellationToken.None));
+
+        Assert.Equal(KpiSeries, result.Content);
+        Assert.StartsWith("application/json", result.ContentType, StringComparison.Ordinal);
+        var sent = Assert.Single(gateway.Requests);
+        Assert.Equal(("GET", $"{Waves}/kpis?{KpiQuery}&waveType=Cargo", TenantId.ToString(), "tr"), (sent.Method, sent.PathAndQuery, sent.Tenant, sent.Language));
+    }
+
+    /// <summary>
+    /// Pack §11: the CSV is the service's file — passed through byte for byte (BOM included), as a stream, with its media type and its name, and
+    /// asked for in the page's language (the service words the header row with it).
+    /// </summary>
+    [Theory]
+    [InlineData("tr")]
+    [InlineData("ar")]
+    public async Task AC53_the_csv_is_passed_through_unchanged_as_a_stream_and_asked_for_in_the_pages_language(string language)
+    {
+        var file = Encoding.UTF8.GetPreamble().Concat(Encoding.UTF8.GetBytes("التاريخ,Tarih\r\n2026-03-10,2,120,1,3.2\r\n")).ToArray();
+        var gateway = new FakeGateway();
+        gateway.OnFile($"{Waves}/kpis/export?", file, "text/csv; charset=utf-8", "wave-kpis-2026-03-10-2026-03-12.csv");
+        var controller = KpisOf(gateway, [WavePermissionKeys.KpisExport], language, KpiFilter());       // the file's key alone is enough for the file
+
+        Assert.IsType<EmptyResult>(await controller.Export(CancellationToken.None));
+
+        var response = controller.HttpContext.Response;
+        Assert.Equal(200, response.StatusCode);
+        Assert.Equal("text/csv; charset=utf-8", response.ContentType);
+        Assert.Contains("wave-kpis-2026-03-10-2026-03-12.csv", response.Headers.ContentDisposition.ToString(), StringComparison.Ordinal);
+        Assert.Equal(file, ((MemoryStream)response.Body).ToArray());
+        var sent = Assert.Single(gateway.Requests);
+        Assert.Equal(("GET", $"{Waves}/kpis/export?{KpiQuery}", TenantId.ToString(), language), (sent.Method, sent.PathAndQuery, sent.Tenant, sent.Language));
+
+        // "as a stream": the door reads the headers first and copies the body stream to stream — it never holds the file as bytes or text
+        var source = File.ReadAllText(Path.Combine(Diten.Web.Tests.Traceability.TraceViewRenderer.WebRoot, "Models", "Warehouse", "WaveProxy.cs"));
+        var door = source[source.IndexOf("StreamFileAsync(", StringComparison.Ordinal)..source.IndexOf("PeopleAsync(", StringComparison.Ordinal)];
+        Assert.Contains("HttpCompletionOption.ResponseHeadersRead", door, StringComparison.Ordinal);
+        Assert.Contains("CopyToAsync(target.Body", door, StringComparison.Ordinal);
+        Assert.DoesNotContain("ReadAsByteArrayAsync", door, StringComparison.Ordinal);
+    }
+
+    /// <summary>The filter is checked before the Gateway: 92 days pass, 93 are refused with the 92-day sentence; a missing warehouse or day says which.</summary>
+    [Fact]
+    public async Task AC52_a_filter_outside_the_contract_is_refused_before_the_gateway_with_its_own_sentence()
+    {
+        var gateway = new FakeGateway();
+        gateway.On($"{Waves}/kpis?", 200, KpiSeries);
+        string[] keys = [WavePermissionKeys.KpisRead, WavePermissionKeys.KpisExport];
+
+        Assert.IsType<ContentResult>(await KpisOf(gateway, keys, null, KpiFilter("2026-01-01", "2026-04-02")).Series(CancellationToken.None));   // 92 days
+        Assert.Single(gateway.Requests);
+
+        async Task RefusedAsync(string code, string message, params (string Key, string Value)[] query)
+        {
+            foreach (var result in new[] { await KpisOf(gateway, keys, null, query).Series(CancellationToken.None), await KpisOf(gateway, keys, null, query).Export(CancellationToken.None) })
+            {
+                Assert.Equal(400, Assert.IsType<JsonResult>(result).StatusCode);
+                Assert.Equal((code, message), (Body(result).GetProperty("error").GetProperty("code").GetString(), Body(result).GetProperty("error").GetProperty("message").GetString()));
+            }
+        }
+
+        await RefusedAsync("WAVE_KPI_RANGE_TOO_LARGE", "WaveKpi.Error.RangeTooLarge", KpiFilter("2026-01-01", "2026-04-03"));                      // 93 days
+        await RefusedAsync("VALIDATION_ERROR", "WaveKpi.Error.RangeInvalid", KpiFilter("2026-03-12", "2026-03-10"));
+        await RefusedAsync("VALIDATION_ERROR", "WaveKpi.Error.RangeInvalid", KpiFilter("10.03.2026"));
+        await RefusedAsync("VALIDATION_ERROR", "WaveKpi.Error.RangeInvalid", ("warehouseId", WarehouseId), ("from", "2026-03-10"));
+        await RefusedAsync("VALIDATION_ERROR", "WaveKpi.Error.WarehouseRequired", ("from", "2026-03-10"), ("to", "2026-03-12"));
+        await RefusedAsync("VALIDATION_ERROR", "WaveKpi.Error.WarehouseRequired", KpiFilter(warehouse: "x"));
+        await RefusedAsync("VALIDATION_ERROR", "Wave.Error.Invalid", KpiFilter(type: "Express"));
+        Assert.Single(gateway.Requests);                                                                                                          // none of the refused ones travelled
+    }
+
+    /// <summary>A service refusal reaches the reader as the resx sentence with its status and code kept — on the series and on the file alike.</summary>
+    [Theory]
+    [InlineData(400, "WAVE_KPI_RANGE_TOO_LARGE", "WaveKpi.Error.RangeTooLarge")]
+    [InlineData(422, "WAVE_SETTINGS_REQUIRED", "Wave.Error.WAVE_SETTINGS_REQUIRED")]
+    [InlineData(404, "UNKNOWN_LOCATION", "Wave.Error.UNKNOWN_LOCATION")]
+    [InlineData(503, "WAVE_INVENTORY_UNAVAILABLE", "Wave.Error.WAVE_INVENTORY_UNAVAILABLE")]
+    [InlineData(403, null, "Wave.Error.NoPermission")]
+    public async Task A_service_refusal_of_the_series_or_the_file_is_the_resx_sentence_with_its_status_and_code(int status, string? code, string message)
+    {
+        var gateway = new FakeGateway();
+        var body = code is null ? "{}" : $$"""{"error":{"code":"{{code}}","message":"service words","correlationId":"c0000000-0000-0000-0000-000000000001"},"contractVersion":"v1"}""";
+        gateway.On($"{Waves}/kpis", status, body);
+        string[] keys = [WavePermissionKeys.KpisRead, WavePermissionKeys.KpisExport];
+
+        var export = KpisOf(gateway, keys, null, KpiFilter());
+        foreach (var result in new[] { await KpisOf(gateway, keys, null, KpiFilter()).Series(CancellationToken.None), await export.Export(CancellationToken.None) })
+        {
+            Assert.Equal(status, Assert.IsType<JsonResult>(result).StatusCode);
+            Assert.Equal(message, Body(result).GetProperty("error").GetProperty("message").GetString());
+            if (code is not null) Assert.Equal(code, Body(result).GetProperty("error").GetProperty("code").GetString());
+        }
+
+        Assert.Equal(0, export.HttpContext.Response.Body.Length);                                       // a refused file writes nothing to the response
+    }
+
+    [Fact]
+    public async Task An_unreachable_gateway_is_the_unreachable_sentence_for_the_series_and_the_file()
+    {
+        var gateway = new FakeGateway { Throw = true };
+        string[] keys = [WavePermissionKeys.KpisRead, WavePermissionKeys.KpisExport];
+        foreach (var result in new[] { await KpisOf(gateway, keys, null, KpiFilter()).Series(CancellationToken.None), await KpisOf(gateway, keys, null, KpiFilter()).Export(CancellationToken.None) })
+        {
+            Assert.Equal(503, Assert.IsType<JsonResult>(result).StatusCode);
+            Assert.Equal("Wave.Error.ServiceUnavailable", Body(result).GetProperty("error").GetProperty("message").GetString());
+        }
+    }
+
     private static JsonElement Body(IActionResult result) =>
         JsonDocument.Parse(JsonSerializer.Serialize(Assert.IsType<JsonResult>(result).Value, new JsonSerializerOptions(JsonSerializerDefaults.Web))).RootElement;
 
@@ -967,6 +1143,11 @@ public sealed class WavePlanningProxyControllerTests
 
         public void On(string prefix, int status, string body, string? etag = null) => Routes.Add((prefix, status, body, etag));
 
+        private List<(string Prefix, byte[] Content, string MediaType, string FileName)> Files { get; } = [];
+
+        /// <summary>DL-5: a file answer (the KPI CSV) — its bytes as they are, its media type and its download name.</summary>
+        public void OnFile(string prefix, byte[] content, string mediaType, string fileName) => Files.Add((prefix, content, mediaType, fileName));
+
         protected override async Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)
         {
             if (Throw) throw new HttpRequestException("connection refused");
@@ -984,6 +1165,15 @@ public sealed class WavePlanningProxyControllerTests
                         body,
                         request.Headers.TryGetValues("Accept-Language", out var lang) ? string.Join(",", lang) : null));
                 }
+            }
+
+            var file = Files.FirstOrDefault(f => pathAndQuery.StartsWith(f.Prefix, StringComparison.Ordinal));
+            if (file.Prefix is not null)
+            {
+                var content = new ByteArrayContent(file.Content);
+                content.Headers.ContentType = System.Net.Http.Headers.MediaTypeHeaderValue.Parse(file.MediaType);
+                content.Headers.ContentDisposition = new System.Net.Http.Headers.ContentDispositionHeaderValue("attachment") { FileName = file.FileName };
+                return new HttpResponseMessage(HttpStatusCode.OK) { Content = content };
             }
 
             var route = Routes.Where(r => pathAndQuery.StartsWith(r.Prefix, StringComparison.Ordinal)).OrderByDescending(r => r.Prefix.Length).FirstOrDefault();

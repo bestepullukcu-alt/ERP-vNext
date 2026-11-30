@@ -9,8 +9,9 @@ namespace Diten.InventoryService.Api.WavePlanning;
 /// <c>WaveCentralAudit.Module</c>), SortOrder 180, sub-namespace <c>warehouse.waves.*</c> ONLY — none of MOD-0178's <c>warehouse.*</c> keys.
 /// <para><b>DL-4</b>: the pages <c>WAVES</c> (menu), <c>WAVEDETAIL</c> (not in the menu — opened from a wave), <c>WAVEPLANNER</c> (menu) and
 /// <c>WAVEEXCEPTIONS</c> (menu) carry the keys their screens enforce — one action per real button, no delete (G-0180-01).
-/// <c>warehouse.waves.settings.configure</c> is the ONLY API permission (no settings screen in v1, Q-6 = B — pack AC-48). <c>WAVEKPIS</c> comes
-/// with DL-5.</para>
+/// <c>warehouse.waves.settings.configure</c> is the ONLY API permission (no settings screen in v1, Q-6 = B — pack AC-48).</para>
+/// <para><b>DL-5</b>: the page <c>WAVEKPIS</c> (menu — its OWN page, D-16) with <c>warehouse.waves.kpis.read</c>, and its one button — the CSV —
+/// with <c>warehouse.waves.kpis.export</c>.</para>
 /// </summary>
 public sealed class WavePlanningManifestProvider : IModuleManifestProvider
 {
@@ -87,6 +88,19 @@ public sealed class WavePlanningManifestProvider : IModuleManifestProvider
                     Actions:
                     [
                         new ModuleManifestAction("WAVE_EXCEPTION_RESOLVE", "Resolve a wave exception", WavePermissions.ExceptionsResolve, "RowAction", 10, IsDangerous: true, IsToolbarAction: false, IsRowAction: true)
+                    ]),
+                new ModuleManifestPage(
+                    PageCode: "WAVEKPIS",
+                    DisplayName: "Wave performance",
+                    RoutePath: "/Warehouse/WaveKpis",
+                    RequiredPermission: WavePermissions.KpisRead,
+                    ParentPageCode: null,
+                    IsNavigationVisible: true,
+                    PageType: "Dashboard",
+                    SortOrder: 50,
+                    Actions:
+                    [
+                        new ModuleManifestAction("WAVE_KPI_EXPORT", "Export the performance series as CSV", WavePermissions.KpisExport, "Toolbar", 10, IsDangerous: false, IsToolbarAction: true, IsRowAction: false)
                     ])
             ],
             ApiPermissions:

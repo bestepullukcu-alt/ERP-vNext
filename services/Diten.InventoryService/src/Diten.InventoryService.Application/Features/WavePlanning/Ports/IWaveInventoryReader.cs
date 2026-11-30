@@ -74,7 +74,18 @@ public interface IWaveInventoryReader
     /// <c>Completed</c> / <c>ClosedShort</c> / <c>Cancelled</c> rows. A task without such a row is not in the answer. Read with <c>Find</c> only.
     /// </summary>
     Task<IReadOnlyDictionary<Guid, WaveTaskEnd>> TaskEndsAsync(IReadOnlyCollection<Guid> taskIds, CancellationToken cancellationToken = default);
+
+    /// <summary>
+    /// DL-5 (pack §8.16): the <c>Posted</c> confirmations of the pick tasks the given waves opened, made in
+    /// <paramref name="fromUtc"/>..<paramref name="toUtc"/> (end excluded) — the wave, the confirming user and the time. A refused or
+    /// integrity-error confirmation is not a picked line and is not in the answer. Read with <c>Find</c> only.
+    /// </summary>
+    Task<IReadOnlyList<WavePickConfirmation>> PickConfirmationsAsync(IReadOnlyCollection<Guid> waveIds, DateTimeOffset fromUtc, DateTimeOffset toUtc,
+        CancellationToken cancellationToken = default);
 }
+
+/// <summary>A <c>Posted</c> confirmation of a wave's pick task as the KPI series reads it.</summary>
+public sealed record WavePickConfirmation(Guid WaveId, Guid ConfirmedBy, DateTimeOffset ConfirmedAtUtc);
 
 public sealed record WaveTaskEnd(bool ClosedShort, DateTimeOffset TerminalAtUtc);
 

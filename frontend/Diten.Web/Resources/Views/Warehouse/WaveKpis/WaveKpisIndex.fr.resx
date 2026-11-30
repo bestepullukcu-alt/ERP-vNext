@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, ...</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, ...</value></resheader>
+  <data name="CompanyLabel" xml:space="preserve"><value>Société</value></data>
+  <data name="CompanyPlaceholder" xml:space="preserve"><value>Sélectionnez une société</value></data>
+  <data name="CompanySelectHint" xml:space="preserve"><value>Sélectionnez la société dont vous gérez l'entrepôt.</value></data>
+  <data name="CompanyUnavailable" xml:space="preserve"><value>La liste des sociétés n'a pas pu être lue.</value></data>
+  <data name="FilterFrom" xml:space="preserve"><value>Date de début</value></data>
+  <data name="FilterTo" xml:space="preserve"><value>Date de fin</value></data>
+  <data name="FilterType" xml:space="preserve"><value>Type de vague</value></data>
+  <data name="FilterTypeAll" xml:space="preserve"><value>Tous les types</value></data>
+  <data name="FilterWarehouse" xml:space="preserve"><value>Entrepôt</value></data>
+  <data name="Kpi.Action.ExportCsv" xml:space="preserve"><value>Télécharger le CSV</value></data>
+  <data name="Kpi.Action.Show" xml:space="preserve"><value>Afficher</value></data>
+  <data name="Kpi.ChartUnavailable" xml:space="preserve"><value>Le graphique n’a pas pu être tracé ; le tableau contient les mêmes valeurs.</value></data>
+  <data name="Kpi.Col.Day" xml:space="preserve"><value>Jour</value></data>
+  <data name="Kpi.Empty" xml:space="preserve"><value>Rien n’a été lancé, terminé ni prélevé sur cette période.</value></data>
+  <data name="Kpi.Exported" xml:space="preserve"><value>Le fichier CSV a été téléchargé.</value></data>
+  <data name="Kpi.Hint.AvgCompletion" xml:space="preserve"><value>Du lancement à la fin, pour les vagues terminées ce jour-là.</value></data>
+  <data name="Kpi.Hint.CutoffHitRate" xml:space="preserve"><value>Part des vagues terminées dont l’heure limite tombe ce jour-là et qui ont fini à temps.</value></data>
+  <data name="Kpi.Hint.LinesPerPickerHour" xml:space="preserve"><value>Lignes de prélèvement confirmées divisées par les heures actives des préparateurs (de la première à la dernière confirmation, au moins un quart d’heure).</value></data>
+  <data name="Kpi.Hint.Released" xml:space="preserve"><value>Vagues lancées ce jour-là.</value></data>
+  <data name="Kpi.MinutesValue" xml:space="preserve"><value>{0} mn</value></data>
+  <data name="Kpi.NoValue" xml:space="preserve"><value>aucune valeur</value></data>
+  <data name="Kpi.NoValueHint" xml:space="preserve"><value>— signifie qu’aucune donnée ne permettait de calculer la valeur.</value></data>
+  <data name="Kpi.Series.AvgCompletion" xml:space="preserve"><value>Durée moyenne d’exécution</value></data>
+  <data name="Kpi.Series.CutoffHitRate" xml:space="preserve"><value>Taux de respect de l’heure limite</value></data>
+  <data name="Kpi.Series.LinesPerPickerHour" xml:space="preserve"><value>Lignes par heure de préparateur</value></data>
+  <data name="Kpi.Series.Released" xml:space="preserve"><value>Vagues lancées par jour</value></data>
+  <data name="Kpi.TableCaption" xml:space="preserve"><value>Valeurs quotidiennes : {0}</value></data>
+  <data name="Loading" xml:space="preserve"><value>Chargement…</value></data>
+  <data name="NoResults" xml:space="preserve"><value>Aucun résultat</value></data>
+  <data name="PageDescription" xml:space="preserve"><value>Chiffres quotidiens des vagues d’un entrepôt : vagues lancées, durée d’exécution, respect de l’heure limite et cadence des préparateurs.</value></data>
+  <data name="PercentValue" xml:space="preserve"><value>{0} %</value></data>
+  <data name="RangeHint" xml:space="preserve"><value>92 jours au maximum. Les jours sont ceux du fuseau horaire de l’entrepôt.</value></data>
+  <data name="Searching" xml:space="preserve"><value>Recherche…</value></data>
+  <data name="SelectWarehouse" xml:space="preserve"><value>Sélectionnez un entrepôt pour voir sa performance.</value></data>
+  <data name="WarehousePlaceholder" xml:space="preserve"><value>Sélectionnez un entrepôt</value></data>
+  <data name="Wave.Error.COMPANY_NOT_SELECTED" xml:space="preserve"><value>Sélectionnez d'abord une société.</value></data>
+  <data name="Wave.Error.CROSS_LE_FORBIDDEN" xml:space="preserve"><value>Cet enregistrement appartient à une autre société.</value></data>
+  <data name="Wave.Error.Conflict" xml:space="preserve"><value>L'enregistrement a changé, actualisez.</value></data>
+  <data name="Wave.Error.Generic" xml:space="preserve"><value>Une erreur s'est produite. Réessayez.</value></data>
+  <data name="Wave.Error.IDEMPOTENCY_KEY_REUSED" xml:space="preserve"><value>Cette demande a déjà été envoyée avec un autre contenu. Actualisez et réessayez.</value></data>
+  <data name="Wave.Error.INVALID_REQUEST" xml:space="preserve"><value>La demande n'est pas valide. Vérifiez les champs et réessayez.</value></data>
+  <data name="Wave.Error.Invalid" xml:space="preserve"><value>La demande n'a pas pu être acceptée. Vérifiez les valeurs.</value></data>
+  <data name="Wave.Error.LEGAL_ENTITY_MASTER_UNAVAILABLE" xml:space="preserve"><value>La fiche de la société n'a pas pu être lue. Réessayez.</value></data>
+  <data name="Wave.Error.NoPermission" xml:space="preserve"><value>Vous n'avez pas accès à cette action. Demandez l'autorisation à votre administrateur.</value></data>
+  <data name="Wave.Error.NotFound" xml:space="preserve"><value>L'enregistrement est introuvable.</value></data>
+  <data name="Wave.Error.ServiceUnavailable" xml:space="preserve"><value>Le service de stock est injoignable.</value></data>
+  <data name="Wave.Error.SessionExpired" xml:space="preserve"><value>Votre session a expiré. Reconnectez-vous.</value></data>
+  <data name="Wave.Error.UNKNOWN_LOCATION" xml:space="preserve"><value>L'entrepôt est introuvable ou inactif.</value></data>
+  <data name="Wave.Error.VALIDATION_ERROR" xml:space="preserve"><value>Certaines valeurs manquent ou ne sont pas valides.</value></data>
+  <data name="Wave.Error.WAVE_COMPANY_CODE_INVALID" xml:space="preserve"><value>Le code de la société n'est pas valide pour les numéros d'enregistrement.</value></data>
+  <data name="Wave.Error.WAVE_CONFLICT" xml:space="preserve"><value>L'enregistrement a changé, actualisez.</value></data>
+  <data name="Wave.Error.WAVE_CUTOFF_INVALID" xml:space="preserve"><value>L'heure limite n'est pas valide : elle est passée ou n'existe pas à l'heure de l'entrepôt.</value></data>
+  <data name="Wave.Error.WAVE_EMPTY" xml:space="preserve"><value>Une vague sans commande ne peut pas être libérée.</value></data>
+  <data name="Wave.Error.WAVE_EXCEPTION_NOT_FOUND" xml:space="preserve"><value>L'exception est introuvable.</value></data>
+  <data name="Wave.Error.WAVE_INVALID_STATE" xml:space="preserve"><value>Cette action n'est pas permise dans l'état actuel de la vague.</value></data>
+  <data name="Wave.Error.WAVE_INVENTORY_UNAVAILABLE" xml:space="preserve"><value>Le service de stock est injoignable.</value></data>
+  <data name="Wave.Error.WAVE_LIMIT_CONFIRMATION_REQUIRED" xml:space="preserve"><value>La vague dépasse ses limites ; confirmez pour la libérer malgré tout.</value></data>
+  <data name="Wave.Error.WAVE_NOTHING_ISSUED" xml:space="preserve"><value>Aucune tâche de prélèvement n'a pu être ouverte ; la vague est de nouveau un brouillon.</value></data>
+  <data name="Wave.Error.WAVE_NOT_FOUND" xml:space="preserve"><value>La vague est introuvable.</value></data>
+  <data name="Wave.Error.WAVE_ORDERS_INELIGIBLE" xml:space="preserve"><value>Certaines commandes de la vague ne sont plus admissibles ; retirez-les puis libérez à nouveau.</value></data>
+  <data name="Wave.Error.WAVE_ORDER_IN_OTHER_WAVE" xml:space="preserve"><value>La commande est déjà dans une autre vague.</value></data>
+  <data name="Wave.Error.WAVE_ORDER_NOT_ELIGIBLE" xml:space="preserve"><value>Une ou plusieurs commandes ne peuvent pas être ajoutées à une vague.</value></data>
+  <data name="Wave.Error.WAVE_ORDER_STARTED" xml:space="preserve"><value>Le prélèvement de cette commande a commencé ; elle ne peut être ni retirée ni déplacée.</value></data>
+  <data name="Wave.Error.WAVE_REASON_REQUIRED" xml:space="preserve"><value>Saisissez un motif de 10 à 500 caractères.</value></data>
+  <data name="Wave.Error.WAVE_RECORD_CODE_UNAVAILABLE" xml:space="preserve"><value>Aucun numéro de vague n'a pu être attribué ; rien n'a été créé. Réessayez.</value></data>
+  <data name="Wave.Error.WAVE_RELEASE_IN_PROGRESS" xml:space="preserve"><value>La vague est en cours de libération ; attendez la fin.</value></data>
+  <data name="Wave.Error.WAVE_RELEASE_OUTCOME_UNKNOWN" xml:space="preserve"><value>Le résultat de la libération n'est pas encore connu ; le système la terminera. Actualisez dans une minute.</value></data>
+  <data name="Wave.Error.WAVE_RESPONSIBLE_DIRECTORY_UNAVAILABLE" xml:space="preserve"><value>L'annuaire des utilisateurs n'a pas répondu ; rien n'a été enregistré.</value></data>
+  <data name="Wave.Error.WAVE_RESPONSIBLE_INVALID" xml:space="preserve"><value>Le responsable n'est pas un utilisateur actif de cette société.</value></data>
+  <data name="Wave.Error.WAVE_SETTINGS_REQUIRED" xml:space="preserve"><value>La gestion par vagues n'est pas activée pour cet entrepôt, ou son fuseau horaire manque.</value></data>
+  <data name="Wave.Error.WAVE_TARGET_INVALID" xml:space="preserve"><value>Il n'y a aucune vague en brouillon où déplacer la commande. Créez d'abord une vague.</value></data>
+  <data name="Wave.Error.WAVE_TOO_LARGE" xml:space="preserve"><value>La vague dépasserait la limite technique (500 commandes / 2 000 tâches).</value></data>
+  <data name="Wave.Error.WAVE_WAREHOUSE_IMMUTABLE" xml:space="preserve"><value>L'entrepôt d'une vague ne peut pas être modifié.</value></data>
+  <data name="Wave.Type.Cargo" xml:space="preserve"><value>Transporteur</value></data>
+  <data name="Wave.Type.Customer" xml:space="preserve"><value>Client</value></data>
+  <data name="Wave.Type.Manual" xml:space="preserve"><value>Manuelle</value></data>
+  <data name="Wave.Type.Region" xml:space="preserve"><value>Région</value></data>
+  <data name="WaveKpi.Error.RangeInvalid" xml:space="preserve"><value>Choisissez une date de début et une date de fin ; le début ne peut pas être après la fin.</value></data>
+  <data name="WaveKpi.Error.RangeTooLarge" xml:space="preserve"><value>La période ne peut pas dépasser 92 jours.</value></data>
+  <data name="WaveKpi.Error.WarehouseRequired" xml:space="preserve"><value>Choisissez un entrepôt.</value></data>
+  <data name="WaveKpisTitle" xml:space="preserve"><value>Performance des vagues</value></data>
+</root>

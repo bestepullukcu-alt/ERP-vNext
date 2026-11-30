@@ -1352,6 +1352,9 @@
   <data name="Perm.Entity.WAVESSETTINGS" xml:space="preserve">
     <value>Wave Settings</value>
   </data>
+  <data name="Perm.Entity.WAVESKPIS" xml:space="preserve">
+    <value>Wave Performance</value>
+  </data>
   <data name="Perm.Entity.BANKS" xml:space="preserve">
     <value>Banks</value>
   </data>
@@ -1424,6 +1427,9 @@
   </data>
   <data name="Nav.Page.WAVEEXCEPTIONS" xml:space="preserve">
     <value>Wave Exceptions</value>
+  </data>
+  <data name="Nav.Page.WAVEKPIS" xml:space="preserve">
+    <value>Wave Performance</value>
   </data>
   <data name="Nav.Page.CASEINTAKETRIAGE" xml:space="preserve">
     <value>Case Intake &amp; Triage</value>

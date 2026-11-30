@@ -1294,6 +1294,9 @@
   <data name="Perm.Entity.WAVESSETTINGS" xml:space="preserve">
     <value>Configuración de olas</value>
   </data>
+  <data name="Perm.Entity.WAVESKPIS" xml:space="preserve">
+    <value>Rendimiento de olas</value>
+  </data>
   <data name="Perm.Entity.BANKS" xml:space="preserve">
     <value>Bancos</value>
   </data>
@@ -1366,6 +1369,9 @@
   </data>
   <data name="Nav.Page.WAVEEXCEPTIONS" xml:space="preserve">
     <value>Excepciones de Oleada</value>
+  </data>
+  <data name="Nav.Page.WAVEKPIS" xml:space="preserve">
+    <value>Rendimiento de Oleadas</value>
   </data>
   <data name="Nav.Page.CASEINTAKETRIAGE" xml:space="preserve">
     <value>Recepción de Casos y Triaje</value>

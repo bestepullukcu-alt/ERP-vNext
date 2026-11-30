@@ -55,10 +55,12 @@ public sealed class WaveArchitectureTests(WaveApiFactory factory) : IClassFixtur
         Assert.Equal(["releaseWave", "listWaveTasks"], rows.Where(r => r.Slice == "DL-2").Select(r => r.OperationId));
         Assert.Equal(["recallWaveRemaining", "getWaveDashboard", "listWaveExceptions", "getWaveException", "resolveWaveException"],
             rows.Where(r => r.Slice == "DL-3").Select(r => r.OperationId));
-        var delivered = rows.Where(r => r.Slice is "DL-1" or "DL-2" or "DL-3").ToList();   // the slices delivered so far
+        Assert.Equal(["getWaveKpis", "exportWaveKpis"], rows.Where(r => r.Slice == "DL-5").Select(r => r.OperationId));
+        var delivered = rows.Where(r => r.Slice is "DL-1" or "DL-2" or "DL-3" or "DL-5").ToList();   // every slice that serves an endpoint (DL-4 is screens, DL-6 a test)
+        Assert.Equal(rows.Count, delivered.Count);                                                  // DL-5: the service serves the WHOLE draft (pack AC-55: 23 = 23)
         var binding = delivered.Select(r => $"{r.Method} {r.Path} {r.Permission}").Order(StringComparer.Ordinal).ToList();
         var served = Actions().SelectMany(a => a.GetCustomAttributes<HttpMethodAttribute>().Select(h => $"{Route(h)} {Key(a)}")).Order(StringComparer.Ordinal).ToList();
-        Assert.Equal(21, binding.Count);
+        Assert.Equal(23, binding.Count);
         Assert.Equal(binding, served); // the draft's rows of the delivered slices = what the service serves (route, verb, key)
 
         // the test's own operation table (what the contract handler validates) is those rows too
@@ -103,7 +105,8 @@ public sealed class WaveArchitectureTests(WaveApiFactory factory) : IClassFixtur
         await Expect(s.GetSettingsAsync(), 200);
 
         // the DL-2 and DL-3 operations are validated by their own cases (the next test; WaveDl3ApiTests)
-        string[] later = ["releaseWave", "listWaveTasks", "recallWaveRemaining", "getWaveDashboard", "listWaveExceptions", "getWaveException", "resolveWaveException"];
+        string[] later = ["releaseWave", "listWaveTasks", "recallWaveRemaining", "getWaveDashboard", "listWaveExceptions", "getWaveException", "resolveWaveException",
+            "getWaveKpis", "exportWaveKpis"];   // DL-5: WaveKpiApiTests
         foreach (var operation in WaveDraftContract.Operations.Where(o => !later.Contains(o.OperationId)))
         {
             Assert.True(WaveDraftContract.Validated.Keys.Any(k => k.StartsWith(operation.OperationId + " 20", StringComparison.Ordinal)),
@@ -133,7 +136,7 @@ public sealed class WaveArchitectureTests(WaveApiFactory factory) : IClassFixtur
         Assert.NotEmpty(WaveControllers());
         Assert.All(WaveControllers(), t => Assert.Equal("Diten.InventoryService.Api.Controllers.WavePlanning", t.Namespace));
         var enforced = Actions().Select(Key).ToList();
-        Assert.Equal(21, enforced.Count);
+        Assert.Equal(23, enforced.Count);   // DL-5: 21 + GET waves/kpis + GET waves/kpis/export = the draft's 23 operations
         Assert.All(enforced, k => Assert.NotEqual(string.Empty, k)); // every action carries [HasPermission]
         Assert.Equal(declared.Order(StringComparer.Ordinal), enforced.Distinct().Order(StringComparer.Ordinal));
     }
@@ -147,19 +150,21 @@ public sealed class WaveArchitectureTests(WaveApiFactory factory) : IClassFixtur
     {
         var manifest = new WavePlanningManifestProvider().GetManifest();
 
-        Assert.Equal(["WAVES", "WAVEDETAIL", "WAVEPLANNER", "WAVEEXCEPTIONS"], manifest.Pages.OrderBy(p => p.SortOrder).Select(p => p.PageCode));
+        Assert.Equal(["WAVES", "WAVEDETAIL", "WAVEPLANNER", "WAVEEXCEPTIONS", "WAVEKPIS"], manifest.Pages.OrderBy(p => p.SortOrder).Select(p => p.PageCode));
         var pages = manifest.Pages.ToDictionary(p => p.PageCode);
         string?[] Shape(string code) => [pages[code].RoutePath, pages[code].RequiredPermission, pages[code].IsNavigationVisible ? "menu" : "hidden", pages[code].ParentPageCode];
         Assert.Equal(["/Warehouse/Waves", WavePermissions.Read, "menu", null], Shape("WAVES"));
         Assert.Equal(["/Warehouse/Waves/Details/{waveId}", WavePermissions.Read, "hidden", "WAVES"], Shape("WAVEDETAIL"));
         Assert.Equal(["/Warehouse/WavePlanner", WavePermissions.Read, "menu", null], Shape("WAVEPLANNER"));
         Assert.Equal(["/Warehouse/WaveExceptions", WavePermissions.ExceptionsRead, "menu", null], Shape("WAVEEXCEPTIONS"));
+        Assert.Equal(["/Warehouse/WaveKpis", WavePermissions.KpisRead, "menu", null], Shape("WAVEKPIS"));   // DL-5 (AC-54, D-16): its OWN page in the menu
 
         List<string> Keys(string code) => (pages[code].Actions ?? []).OrderBy(a => a.SortOrder).Select(a => a.PermissionKey!).ToList();
         Assert.Equal([WavePermissions.Create, WavePermissions.Update, WavePermissions.Release, WavePermissions.Cancel, WavePermissions.Recall], Keys("WAVES"));
         Assert.Equal([WavePermissions.Release, WavePermissions.Cancel, WavePermissions.Recall], Keys("WAVEDETAIL"));
         Assert.Equal([WavePermissions.Update], Keys("WAVEPLANNER"));
         Assert.Equal([WavePermissions.ExceptionsResolve], Keys("WAVEEXCEPTIONS"));
+        Assert.Equal([WavePermissions.KpisExport], Keys("WAVEKPIS"));                                         // the CSV button, its own key
 
         var actions = manifest.Pages.SelectMany(p => p.Actions ?? []).ToList();
         Assert.Equal(actions.Count, actions.Select(a => a.ActionCode).Distinct(StringComparer.Ordinal).Count());      // every action code is its own
@@ -204,7 +209,7 @@ public sealed class WaveArchitectureTests(WaveApiFactory factory) : IClassFixtur
         Assert.Equal(
             [
                 "GET waves", "GET waves/candidates", "GET waves/dashboard", "GET waves/exceptions", "GET waves/exceptions/{exceptionId:guid}",
-                "GET waves/settings/{warehouseId}", "GET waves/{waveId:guid}", "GET waves/{waveId:guid}/events",
+                "GET waves/kpis", "GET waves/kpis/export", "GET waves/settings/{warehouseId}", "GET waves/{waveId:guid}", "GET waves/{waveId:guid}/events",
                 "GET waves/{waveId:guid}/load", "GET waves/{waveId:guid}/orders", "GET waves/{waveId:guid}/suggestions", "GET waves/{waveId:guid}/tasks",
                 "POST waves", "POST waves/exceptions/{exceptionId:guid}/resolve", "POST waves/settings/{warehouseId}/update", "POST waves/{waveId:guid}/cancel",
                 "POST waves/{waveId:guid}/orders", "POST waves/{waveId:guid}/orders/remove", "POST waves/{waveId:guid}/recall", "POST waves/{waveId:guid}/release",

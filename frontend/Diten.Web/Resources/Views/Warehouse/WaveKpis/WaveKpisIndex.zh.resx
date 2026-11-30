@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, ...</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, ...</value></resheader>
+  <data name="CompanyLabel" xml:space="preserve"><value>公司</value></data>
+  <data name="CompanyPlaceholder" xml:space="preserve"><value>选择公司</value></data>
+  <data name="CompanySelectHint" xml:space="preserve"><value>请选择您所在仓库所属的公司。</value></data>
+  <data name="CompanyUnavailable" xml:space="preserve"><value>无法读取公司列表。</value></data>
+  <data name="FilterFrom" xml:space="preserve"><value>开始日期</value></data>
+  <data name="FilterTo" xml:space="preserve"><value>结束日期</value></data>
+  <data name="FilterType" xml:space="preserve"><value>波次类型</value></data>
+  <data name="FilterTypeAll" xml:space="preserve"><value>全部类型</value></data>
+  <data name="FilterWarehouse" xml:space="preserve"><value>仓库</value></data>
+  <data name="Kpi.Action.ExportCsv" xml:space="preserve"><value>下载 CSV</value></data>
+  <data name="Kpi.Action.Show" xml:space="preserve"><value>显示</value></data>
+  <data name="Kpi.ChartUnavailable" xml:space="preserve"><value>无法绘制图表；表格包含相同的数值。</value></data>
+  <data name="Kpi.Col.Day" xml:space="preserve"><value>日期</value></data>
+  <data name="Kpi.Empty" xml:space="preserve"><value>此期间内没有释放、完成或拣货记录。</value></data>
+  <data name="Kpi.Exported" xml:space="preserve"><value>CSV 文件已下载。</value></data>
+  <data name="Kpi.Hint.AvgCompletion" xml:space="preserve"><value>当天完成的波次从释放到完成所用的时间。</value></data>
+  <data name="Kpi.Hint.CutoffHitRate" xml:space="preserve"><value>截止时间在当天的已完成波次中，按时完成的比例。</value></data>
+  <data name="Kpi.Hint.LinesPerPickerHour" xml:space="preserve"><value>已确认的拣货行数除以拣货员的有效工时（首次确认到末次确认，至少一刻钟）。</value></data>
+  <data name="Kpi.Hint.Released" xml:space="preserve"><value>当天释放的波次。</value></data>
+  <data name="Kpi.MinutesValue" xml:space="preserve"><value>{0} 分钟</value></data>
+  <data name="Kpi.NoValue" xml:space="preserve"><value>无数值</value></data>
+  <data name="Kpi.NoValueHint" xml:space="preserve"><value>“—”表示没有可用于计算该值的数据。</value></data>
+  <data name="Kpi.Series.AvgCompletion" xml:space="preserve"><value>平均完成时间</value></data>
+  <data name="Kpi.Series.CutoffHitRate" xml:space="preserve"><value>截止时间达成率</value></data>
+  <data name="Kpi.Series.LinesPerPickerHour" xml:space="preserve"><value>每拣货员每小时行数</value></data>
+  <data name="Kpi.Series.Released" xml:space="preserve"><value>每日释放波次</value></data>
+  <data name="Kpi.TableCaption" xml:space="preserve"><value>每日数值：{0}</value></data>
+  <data name="Loading" xml:space="preserve"><value>加载中…</value></data>
+  <data name="NoResults" xml:space="preserve"><value>无结果</value></data>
+  <data name="PageDescription" xml:space="preserve"><value>仓库的每日波次数据：已释放波次、完成时间、截止时间达成率和拣货员速度。</value></data>
+  <data name="PercentValue" xml:space="preserve"><value>{0}%</value></data>
+  <data name="RangeHint" xml:space="preserve"><value>最多 92 天。日期按仓库所在时区计算。</value></data>
+  <data name="Searching" xml:space="preserve"><value>搜索中…</value></data>
+  <data name="SelectWarehouse" xml:space="preserve"><value>请选择仓库以查看其绩效。</value></data>
+  <data name="WarehousePlaceholder" xml:space="preserve"><value>选择仓库</value></data>
+  <data name="Wave.Error.COMPANY_NOT_SELECTED" xml:space="preserve"><value>请先选择公司。</value></data>
+  <data name="Wave.Error.CROSS_LE_FORBIDDEN" xml:space="preserve"><value>此记录属于另一家公司。</value></data>
+  <data name="Wave.Error.Conflict" xml:space="preserve"><value>记录已更改，请刷新。</value></data>
+  <data name="Wave.Error.Generic" xml:space="preserve"><value>出现问题。请重试。</value></data>
+  <data name="Wave.Error.IDEMPOTENCY_KEY_REUSED" xml:space="preserve"><value>该请求已以不同内容发送过。请刷新后重试。</value></data>
+  <data name="Wave.Error.INVALID_REQUEST" xml:space="preserve"><value>请求无效。请检查字段后重试。</value></data>
+  <data name="Wave.Error.Invalid" xml:space="preserve"><value>请求未被接受。请检查各项值。</value></data>
+  <data name="Wave.Error.LEGAL_ENTITY_MASTER_UNAVAILABLE" xml:space="preserve"><value>无法读取公司记录。请重试。</value></data>
+  <data name="Wave.Error.NoPermission" xml:space="preserve"><value>您无权执行此操作。请向管理员申请权限。</value></data>
+  <data name="Wave.Error.NotFound" xml:space="preserve"><value>未找到记录。</value></data>
+  <data name="Wave.Error.ServiceUnavailable" xml:space="preserve"><value>无法连接库存服务。</value></data>
+  <data name="Wave.Error.SessionExpired" xml:space="preserve"><value>您的会话已结束。请重新登录。</value></data>
+  <data name="Wave.Error.UNKNOWN_LOCATION" xml:space="preserve"><value>未找到仓库或仓库未启用。</value></data>
+  <data name="Wave.Error.VALIDATION_ERROR" xml:space="preserve"><value>部分值缺失或无效。</value></data>
+  <data name="Wave.Error.WAVE_COMPANY_CODE_INVALID" xml:space="preserve"><value>公司代码不能用于记录编号。</value></data>
+  <data name="Wave.Error.WAVE_CONFLICT" xml:space="preserve"><value>记录已更改，请刷新。</value></data>
+  <data name="Wave.Error.WAVE_CUTOFF_INVALID" xml:space="preserve"><value>截止时间无效：已过去或在仓库时钟上不存在。</value></data>
+  <data name="Wave.Error.WAVE_EMPTY" xml:space="preserve"><value>没有订单的波次无法释放。</value></data>
+  <data name="Wave.Error.WAVE_EXCEPTION_NOT_FOUND" xml:space="preserve"><value>未找到异常。</value></data>
+  <data name="Wave.Error.WAVE_INVALID_STATE" xml:space="preserve"><value>波次当前状态下不允许此操作。</value></data>
+  <data name="Wave.Error.WAVE_INVENTORY_UNAVAILABLE" xml:space="preserve"><value>无法连接库存服务。</value></data>
+  <data name="Wave.Error.WAVE_LIMIT_CONFIRMATION_REQUIRED" xml:space="preserve"><value>波次超出其限制；确认后仍可释放。</value></data>
+  <data name="Wave.Error.WAVE_NOTHING_ISSUED" xml:space="preserve"><value>未能创建任何拣货任务；波次恢复为草稿。</value></data>
+  <data name="Wave.Error.WAVE_NOT_FOUND" xml:space="preserve"><value>未找到波次。</value></data>
+  <data name="Wave.Error.WAVE_ORDERS_INELIGIBLE" xml:space="preserve"><value>波次中的部分订单已不符合条件；请移除后重新释放。</value></data>
+  <data name="Wave.Error.WAVE_ORDER_IN_OTHER_WAVE" xml:space="preserve"><value>订单已在另一个波次中。</value></data>
+  <data name="Wave.Error.WAVE_ORDER_NOT_ELIGIBLE" xml:space="preserve"><value>一个或多个订单无法加入波次。</value></data>
+  <data name="Wave.Error.WAVE_ORDER_STARTED" xml:space="preserve"><value>此订单的拣货已开始；无法移除或移动。</value></data>
+  <data name="Wave.Error.WAVE_REASON_REQUIRED" xml:space="preserve"><value>请填写 10 至 500 个字符的原因。</value></data>
+  <data name="Wave.Error.WAVE_RECORD_CODE_UNAVAILABLE" xml:space="preserve"><value>无法生成波次编号；未创建任何记录。请重试。</value></data>
+  <data name="Wave.Error.WAVE_RELEASE_IN_PROGRESS" xml:space="preserve"><value>波次正在释放；请等待完成。</value></data>
+  <data name="Wave.Error.WAVE_RELEASE_OUTCOME_UNKNOWN" xml:space="preserve"><value>释放结果尚未确定；系统将自动完成。请一分钟后刷新。</value></data>
+  <data name="Wave.Error.WAVE_RESPONSIBLE_DIRECTORY_UNAVAILABLE" xml:space="preserve"><value>用户目录未响应；未保存任何内容。</value></data>
+  <data name="Wave.Error.WAVE_RESPONSIBLE_INVALID" xml:space="preserve"><value>负责人不是该公司的有效用户。</value></data>
+  <data name="Wave.Error.WAVE_SETTINGS_REQUIRED" xml:space="preserve"><value>此仓库未开启波次管理，或缺少时区。</value></data>
+  <data name="Wave.Error.WAVE_TARGET_INVALID" xml:space="preserve"><value>没有可供移入订单的草稿波次。请先创建波次。</value></data>
+  <data name="Wave.Error.WAVE_TOO_LARGE" xml:space="preserve"><value>波次将超出技术上限（500 个订单 / 2,000 个任务）。</value></data>
+  <data name="Wave.Error.WAVE_WAREHOUSE_IMMUTABLE" xml:space="preserve"><value>波次的仓库不可更改。</value></data>
+  <data name="Wave.Type.Cargo" xml:space="preserve"><value>承运商</value></data>
+  <data name="Wave.Type.Customer" xml:space="preserve"><value>客户</value></data>
+  <data name="Wave.Type.Manual" xml:space="preserve"><value>手动</value></data>
+  <data name="Wave.Type.Region" xml:space="preserve"><value>区域</value></data>
+  <data name="WaveKpi.Error.RangeInvalid" xml:space="preserve"><value>请选择开始和结束日期；开始日期不能晚于结束日期。</value></data>
+  <data name="WaveKpi.Error.RangeTooLarge" xml:space="preserve"><value>日期范围最多为 92 天。</value></data>
+  <data name="WaveKpi.Error.WarehouseRequired" xml:space="preserve"><value>请选择仓库。</value></data>
+  <data name="WaveKpisTitle" xml:space="preserve"><value>波次绩效</value></data>
+</root>

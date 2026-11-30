@@ -424,6 +424,15 @@ public sealed class WaveTaskDocument : EntityBase
 
     /// <summary>DL-3: the confirmations MOD-0178 recorded on the task (read only — the refusal code and "was it touched").</summary>
     public List<WaveTaskConfirmationDocument> Confirmations { get; set; } = [];
+
+    /// <summary>DL-5: the wave that opened the task (MOD-0178's <c>WaveRef</c>, pack X-2) — the KPI read finds a wave's tasks by it. Read only.</summary>
+    public WaveTaskWaveRefDocument? WaveRef { get; set; }
+}
+
+/// <summary>DL-5 read class: the wave a MOD-0178 pick task names — only its id.</summary>
+public sealed class WaveTaskWaveRefDocument
+{
+    public Guid WaveId { get; set; }
 }
 
 /// <summary>DL-3 read class: one confirmation of a MOD-0178 task — only the members the reconcile round reads.</summary>
@@ -434,6 +443,12 @@ public sealed class WaveTaskConfirmationDocument
     public string Status { get; set; } = string.Empty;
 
     public string? ErrorCode { get; set; }
+
+    /// <summary>DL-5 (pack §8.16): who confirmed — the picker of the lines-per-hour series.</summary>
+    public Guid ConfirmedBy { get; set; }
+
+    /// <summary>DL-5 (pack §8.16): when the confirmation was made.</summary>
+    public DateTimeOffset ConfirmedAtUtc { get; set; }
 }
 
 /// <summary>DL-3 read class: a row of MOD-0178's task timeline (<c>wms_task_events</c>) — only its task, kind and time. Never written here.</summary>

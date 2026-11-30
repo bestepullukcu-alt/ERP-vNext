@@ -2667,6 +2667,24 @@
   <data name="Help.WAVEEXCEPTIONS.Immediate" xml:space="preserve">
     <value>Removing an order cancels its open pick tasks.</value>
   </data>
+  <data name="Help.WAVEKPIS.Purpose" xml:space="preserve">
+    <value>See how a warehouse’s waves performed day by day and take the figures out as a CSV file.</value>
+  </data>
+  <data name="Help.WAVEKPIS.Audience" xml:space="preserve">
+    <value>Warehouse managers and performance analysts.</value>
+  </data>
+  <data name="Help.WAVEKPIS.Step1Title" xml:space="preserve">
+    <value>Choose the warehouse and the dates</value>
+  </data>
+  <data name="Help.WAVEKPIS.Step1" xml:space="preserve">
+    <value>Select a warehouse and a date range of at most 92 days, then show the series. Days are the warehouse’s local days.</value>
+  </data>
+  <data name="Help.WAVEKPIS.Step2Title" xml:space="preserve">
+    <value>Download the CSV</value>
+  </data>
+  <data name="Help.WAVEKPIS.Step2" xml:space="preserve">
+    <value>Download the same series as a CSV file: one row per day, with the header in your language.</value>
+  </data>
   <data name="Help.BANKS.Purpose" xml:space="preserve">
     <value>This page lists the banks of your group with their branches. Each bank is created here as “Draft” and taken through its statuses: “Draft”, “Active”, “Inactive”.</value>
   </data>

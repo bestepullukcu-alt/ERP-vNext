@@ -2667,6 +2667,24 @@
   <data name="Help.WAVEEXCEPTIONS.Immediate" xml:space="preserve">
     <value>移除订单会取消其未完成的拣货任务。</value>
   </data>
+  <data name="Help.WAVEKPIS.Purpose" xml:space="preserve">
+    <value>逐日查看仓库波次的绩效，并将数据导出为 CSV 文件。</value>
+  </data>
+  <data name="Help.WAVEKPIS.Audience" xml:space="preserve">
+    <value>仓库经理和绩效分析人员。</value>
+  </data>
+  <data name="Help.WAVEKPIS.Step1Title" xml:space="preserve">
+    <value>选择仓库和日期</value>
+  </data>
+  <data name="Help.WAVEKPIS.Step1" xml:space="preserve">
+    <value>选择仓库和最多 92 天的日期范围，然后显示数据序列。日期按仓库当地日期计算。</value>
+  </data>
+  <data name="Help.WAVEKPIS.Step2Title" xml:space="preserve">
+    <value>下载 CSV</value>
+  </data>
+  <data name="Help.WAVEKPIS.Step2" xml:space="preserve">
+    <value>将相同的数据序列下载为 CSV 文件：每天一行，表头使用您的语言。</value>
+  </data>
   <data name="Help.BANKS.Purpose" xml:space="preserve">
     <value>此页面列出您集团的银行及其分行。每家银行在此创建为“草稿”，并经历其状态：“草稿”、“启用”、“停用”。</value>
   </data>

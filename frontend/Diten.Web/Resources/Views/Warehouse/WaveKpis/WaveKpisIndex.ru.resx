@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, ...</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, ...</value></resheader>
+  <data name="CompanyLabel" xml:space="preserve"><value>Компания</value></data>
+  <data name="CompanyPlaceholder" xml:space="preserve"><value>Выберите компанию</value></data>
+  <data name="CompanySelectHint" xml:space="preserve"><value>Выберите компанию, на складе которой вы работаете.</value></data>
+  <data name="CompanyUnavailable" xml:space="preserve"><value>Не удалось прочитать список компаний.</value></data>
+  <data name="FilterFrom" xml:space="preserve"><value>Дата начала</value></data>
+  <data name="FilterTo" xml:space="preserve"><value>Дата окончания</value></data>
+  <data name="FilterType" xml:space="preserve"><value>Тип волны</value></data>
+  <data name="FilterTypeAll" xml:space="preserve"><value>Все типы</value></data>
+  <data name="FilterWarehouse" xml:space="preserve"><value>Склад</value></data>
+  <data name="Kpi.Action.ExportCsv" xml:space="preserve"><value>Скачать CSV</value></data>
+  <data name="Kpi.Action.Show" xml:space="preserve"><value>Показать</value></data>
+  <data name="Kpi.ChartUnavailable" xml:space="preserve"><value>Не удалось построить график; в таблице те же значения.</value></data>
+  <data name="Kpi.Col.Day" xml:space="preserve"><value>День</value></data>
+  <data name="Kpi.Empty" xml:space="preserve"><value>За этот период ничего не выпущено, не завершено и не отобрано.</value></data>
+  <data name="Kpi.Exported" xml:space="preserve"><value>Файл CSV скачан.</value></data>
+  <data name="Kpi.Hint.AvgCompletion" xml:space="preserve"><value>От выпуска до завершения — для волн, завершённых в этот день.</value></data>
+  <data name="Kpi.Hint.CutoffHitRate" xml:space="preserve"><value>Доля завершённых волн с отсечкой в этот день, которые успели к отсечке.</value></data>
+  <data name="Kpi.Hint.LinesPerPickerHour" xml:space="preserve"><value>Подтверждённые строки отбора, делённые на активные часы комплектовщиков (от первого до последнего подтверждения, не менее четверти часа).</value></data>
+  <data name="Kpi.Hint.Released" xml:space="preserve"><value>Волны, выпущенные в этот день.</value></data>
+  <data name="Kpi.MinutesValue" xml:space="preserve"><value>{0} мин</value></data>
+  <data name="Kpi.NoValue" xml:space="preserve"><value>нет значения</value></data>
+  <data name="Kpi.NoValueHint" xml:space="preserve"><value>«—» означает, что данных для расчёта значения не было.</value></data>
+  <data name="Kpi.Series.AvgCompletion" xml:space="preserve"><value>Среднее время завершения</value></data>
+  <data name="Kpi.Series.CutoffHitRate" xml:space="preserve"><value>Доля волн, завершённых к отсечке</value></data>
+  <data name="Kpi.Series.LinesPerPickerHour" xml:space="preserve"><value>Строк на час комплектовщика</value></data>
+  <data name="Kpi.Series.Released" xml:space="preserve"><value>Выпущенные волны по дням</value></data>
+  <data name="Kpi.TableCaption" xml:space="preserve"><value>Значения по дням: {0}</value></data>
+  <data name="Loading" xml:space="preserve"><value>Загрузка…</value></data>
+  <data name="NoResults" xml:space="preserve"><value>Нет результатов</value></data>
+  <data name="PageDescription" xml:space="preserve"><value>Ежедневные показатели волн склада: выпущенные волны, время завершения, доля волн, завершённых к отсечке, и скорость комплектовщиков.</value></data>
+  <data name="PercentValue" xml:space="preserve"><value>{0} %</value></data>
+  <data name="RangeHint" xml:space="preserve"><value>Не более 92 дней. Дни считаются по часовому поясу склада.</value></data>
+  <data name="Searching" xml:space="preserve"><value>Поиск…</value></data>
+  <data name="SelectWarehouse" xml:space="preserve"><value>Выберите склад, чтобы увидеть его показатели.</value></data>
+  <data name="WarehousePlaceholder" xml:space="preserve"><value>Выберите склад</value></data>
+  <data name="Wave.Error.COMPANY_NOT_SELECTED" xml:space="preserve"><value>Сначала выберите компанию.</value></data>
+  <data name="Wave.Error.CROSS_LE_FORBIDDEN" xml:space="preserve"><value>Эта запись принадлежит другой компании.</value></data>
+  <data name="Wave.Error.Conflict" xml:space="preserve"><value>Запись изменилась, обновите страницу.</value></data>
+  <data name="Wave.Error.Generic" xml:space="preserve"><value>Что-то пошло не так. Повторите попытку.</value></data>
+  <data name="Wave.Error.IDEMPOTENCY_KEY_REUSED" xml:space="preserve"><value>Этот запрос уже отправлялся с другим содержимым. Обновите страницу и повторите попытку.</value></data>
+  <data name="Wave.Error.INVALID_REQUEST" xml:space="preserve"><value>Запрос недопустим. Проверьте поля и повторите попытку.</value></data>
+  <data name="Wave.Error.Invalid" xml:space="preserve"><value>Запрос не принят. Проверьте значения.</value></data>
+  <data name="Wave.Error.LEGAL_ENTITY_MASTER_UNAVAILABLE" xml:space="preserve"><value>Не удалось прочитать запись компании. Повторите попытку.</value></data>
+  <data name="Wave.Error.NoPermission" xml:space="preserve"><value>У вас нет доступа к этому действию. Запросите разрешение у администратора.</value></data>
+  <data name="Wave.Error.NotFound" xml:space="preserve"><value>Запись не найдена.</value></data>
+  <data name="Wave.Error.ServiceUnavailable" xml:space="preserve"><value>Сервис запасов недоступен.</value></data>
+  <data name="Wave.Error.SessionExpired" xml:space="preserve"><value>Ваш сеанс завершён. Войдите снова.</value></data>
+  <data name="Wave.Error.UNKNOWN_LOCATION" xml:space="preserve"><value>Склад не найден или неактивен.</value></data>
+  <data name="Wave.Error.VALIDATION_ERROR" xml:space="preserve"><value>Некоторые значения отсутствуют или недопустимы.</value></data>
+  <data name="Wave.Error.WAVE_COMPANY_CODE_INVALID" xml:space="preserve"><value>Код компании не подходит для номеров записей.</value></data>
+  <data name="Wave.Error.WAVE_CONFLICT" xml:space="preserve"><value>Запись изменилась, обновите страницу.</value></data>
+  <data name="Wave.Error.WAVE_CUTOFF_INVALID" xml:space="preserve"><value>Время отсечки недопустимо: оно в прошлом или не существует по часам склада.</value></data>
+  <data name="Wave.Error.WAVE_EMPTY" xml:space="preserve"><value>Волну без заказов выпустить нельзя.</value></data>
+  <data name="Wave.Error.WAVE_EXCEPTION_NOT_FOUND" xml:space="preserve"><value>Исключение не найдено.</value></data>
+  <data name="Wave.Error.WAVE_INVALID_STATE" xml:space="preserve"><value>Это действие недопустимо в текущем статусе волны.</value></data>
+  <data name="Wave.Error.WAVE_INVENTORY_UNAVAILABLE" xml:space="preserve"><value>Сервис запасов недоступен.</value></data>
+  <data name="Wave.Error.WAVE_LIMIT_CONFIRMATION_REQUIRED" xml:space="preserve"><value>Волна превышает свои лимиты; подтвердите, чтобы всё равно выпустить её.</value></data>
+  <data name="Wave.Error.WAVE_NOTHING_ISSUED" xml:space="preserve"><value>Не удалось открыть ни одного задания на отбор; волна снова черновик.</value></data>
+  <data name="Wave.Error.WAVE_NOT_FOUND" xml:space="preserve"><value>Волна не найдена.</value></data>
+  <data name="Wave.Error.WAVE_ORDERS_INELIGIBLE" xml:space="preserve"><value>Некоторые заказы волны больше не подходят; уберите их и выпустите волну снова.</value></data>
+  <data name="Wave.Error.WAVE_ORDER_IN_OTHER_WAVE" xml:space="preserve"><value>Заказ уже находится в другой волне.</value></data>
+  <data name="Wave.Error.WAVE_ORDER_NOT_ELIGIBLE" xml:space="preserve"><value>Один или несколько заказов нельзя добавить в волну.</value></data>
+  <data name="Wave.Error.WAVE_ORDER_STARTED" xml:space="preserve"><value>Отбор по этому заказу уже начат; его нельзя убрать или перенести.</value></data>
+  <data name="Wave.Error.WAVE_REASON_REQUIRED" xml:space="preserve"><value>Укажите причину длиной от 10 до 500 символов.</value></data>
+  <data name="Wave.Error.WAVE_RECORD_CODE_UNAVAILABLE" xml:space="preserve"><value>Не удалось выдать номер волны; ничего не создано. Повторите попытку.</value></data>
+  <data name="Wave.Error.WAVE_RELEASE_IN_PROGRESS" xml:space="preserve"><value>Волна выпускается; дождитесь завершения.</value></data>
+  <data name="Wave.Error.WAVE_RELEASE_OUTCOME_UNKNOWN" xml:space="preserve"><value>Результат выпуска пока неизвестен; система завершит его. Обновите страницу через минуту.</value></data>
+  <data name="Wave.Error.WAVE_RESPONSIBLE_DIRECTORY_UNAVAILABLE" xml:space="preserve"><value>Каталог пользователей не ответил; ничего не сохранено.</value></data>
+  <data name="Wave.Error.WAVE_RESPONSIBLE_INVALID" xml:space="preserve"><value>Ответственный не является активным пользователем этой компании.</value></data>
+  <data name="Wave.Error.WAVE_SETTINGS_REQUIRED" xml:space="preserve"><value>Для этого склада не включено управление волнами или не задан часовой пояс.</value></data>
+  <data name="Wave.Error.WAVE_TARGET_INVALID" xml:space="preserve"><value>Нет черновой волны, в которую можно перенести заказ. Сначала создайте волну.</value></data>
+  <data name="Wave.Error.WAVE_TOO_LARGE" xml:space="preserve"><value>Волна превысит технический предел (500 заказов / 2000 заданий).</value></data>
+  <data name="Wave.Error.WAVE_WAREHOUSE_IMMUTABLE" xml:space="preserve"><value>Склад волны изменить нельзя.</value></data>
+  <data name="Wave.Type.Cargo" xml:space="preserve"><value>Перевозчик</value></data>
+  <data name="Wave.Type.Customer" xml:space="preserve"><value>Клиент</value></data>
+  <data name="Wave.Type.Manual" xml:space="preserve"><value>Вручную</value></data>
+  <data name="Wave.Type.Region" xml:space="preserve"><value>Регион</value></data>
+  <data name="WaveKpi.Error.RangeInvalid" xml:space="preserve"><value>Выберите дату начала и дату окончания; начало не может быть позже окончания.</value></data>
+  <data name="WaveKpi.Error.RangeTooLarge" xml:space="preserve"><value>Период не может превышать 92 дня.</value></data>
+  <data name="WaveKpi.Error.WarehouseRequired" xml:space="preserve"><value>Выберите склад.</value></data>
+  <data name="WaveKpisTitle" xml:space="preserve"><value>Эффективность волн</value></data>
+</root>

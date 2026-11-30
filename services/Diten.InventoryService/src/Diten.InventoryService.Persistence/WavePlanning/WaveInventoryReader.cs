@@ -137,6 +137,20 @@ public sealed class WaveInventoryReader : IWaveInventoryReader
         return rows.GroupBy(r => r.TaskId).ToDictionary(g => g.Key, g => new WaveTaskEnd(g.Any(r => r.Kind == ClosedShortKind), g.Max(r => r.AtUtc)));
     }
 
+    public async Task<IReadOnlyList<WavePickConfirmation>> PickConfirmationsAsync(IReadOnlyCollection<Guid> waveIds, DateTimeOffset fromUtc, DateTimeOffset toUtc,
+        CancellationToken cancellationToken = default)
+    {
+        if (waveIds.Count == 0) return [];
+        var documents = await Read(() => _tasks.Find(Company<WaveTaskDocument>() & Builders<WaveTaskDocument>.Filter.In(x => x.WaveRef!.WaveId, waveIds))
+            .ToListAsync(cancellationToken));
+        return documents.SelectMany(t => t.Confirmations
+            .Where(c => c.Status == PostedConfirmation && c.ConfirmedAtUtc >= fromUtc && c.ConfirmedAtUtc < toUtc)
+            .Select(c => new WavePickConfirmation(t.WaveRef!.WaveId, c.ConfirmedBy, c.ConfirmedAtUtc))).ToList();
+    }
+
+    /// <summary>MOD-0178 <c>ConfirmationStatus.Posted</c> by name: the confirmation became a stock movement (pack §8.16 — only these count).</summary>
+    private const string PostedConfirmation = "Posted";
+
     private const string ClosedShortKind = "ClosedShort";
 
     /// <summary>The terminal rows of MOD-0178's task timeline (pack §8.8 <c>CompletedAt</c>).</summary>
