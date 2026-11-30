@@ -1,94 +1,102 @@
 #!/usr/bin/env python3
 """
-MDM-0220-DL1 — tek koşuluk kabul kanıtı (MOD-0220 §22 AC-T1…AC-T5; talimat MDM-0220-DL1-P v1.4, kart S-83, kule betiği).
+MDM-0220-DL1 — tek koşuluk kabul kanıtı (MOD-0220 §22 AC-T1…AC-T13; talimat MDM-0220-DL1-P v1.5, kart S-83, kule betiği).
 
 Kule yazar; işçi DEĞİŞTİRMEZ, KOPYALAMAZ, yerine başka betik koşmaz. Tek koşu, run_record altında, temiz ağaçta (aynı
 dizin iki kez verilir):
 
-    DITEN_TEST_MONGOD=/opt/homebrew/bin/mongod python3 scripts/run_record.py run \
+    DITEN_TEST_MONGOD=/opt/homebrew/bin/mongod PYTHONDONTWRITEBYTECODE=1 python3 scripts/run_record.py run \
         --out docs/records/audits/2026-11/mdm-0220-dl1/accept-run-1 -- \
         python3 execution/domains/master-data-management/work-packs/scripts/mdm_0220_dl1_accept.py \
         --out-dir docs/records/audits/2026-11/mdm-0220-dl1/accept-run-1
 
 Neden: scripts/acceptance_record.py `check` her 'geçti' satırının kanıtını TEK run_record koşusunun artefaktı olarak ister
-(CT-FIX-05 F3). Bu betik testleri, sabotajları, Api derlemesini, AC-T5 taramasını ve AC-T4 regresyon dumanını aynı koşuda
-ölçer ve her birini --out-dir altına yazar (emsal: mdm_fu06_dl1_accept.py).
+(CT-FIX-05 F3). Bu betik testleri, sabotajları, Api derlemesini, AC-T5 taramasını, KAPSAM kapısını (AC-T10) ve AC-T4
+regresyon dumanını aynı koşuda ölçer ve her birini --out-dir altına yazar (emsal: mdm_fu06_dl1_accept.py). v1.4 betiğinin
+yapısı korunur; v1.5 paket revizyonu 0227b308… (§22.3.1, AC-T6…AC-T13) için genişletildi.
 
 --out-dir   run_record'un --out dizini (aynı yol; run_record onu önceden açar). Depo-göreli, normal yol,
             docs/records/audits/2026-11/mdm-0220-dl1/ altında; içinde yalnız run_record'un stdout.txt / stderr.txt
             dosyaları olabilir.
 
-Sıra (her dotnet komutundan önce yük kapısı: 1 dakikalık yük > 12 → 60 sn bekle, yeniden ölç; 15 dakikada inmezse
-çıkış 4). Sabotajda kapı dosya değişmeden ÖNCE koşar; iki projeli sabotajda dosya her proje için ayrı değiştirilir ve
-geri alınır, bekleme sırasında ağaç sabotajlı kalmaz.
+Projeler (dört): app = Diten.MdmService.Application.Tests, api = Diten.MdmService.Api.Tests, arch =
+TenantArchitecture.ArchitectureTests (yalnız AuditTrailStandardTests), py = scripts/tests/test_mdm_legal_entity_approval_
+backfill_count.py (`python3 -m unittest discover -v`). Üç dotnet projesinde AYNI süzgeç (FILTER, talimat DOĞRULA 1–3).
+
+Sıra (her dotnet / unittest komutundan önce yük kapısı: 1 dakikalık yük > 12 → 60 sn bekle, yeniden ölç; 15 dakikada
+inmezse çıkış 4). Sabotajda kapı dosya değişmeden ÖNCE koşar; çok projeli sabotajda dosya her proje için ayrı değiştirilir
+ve geri alınır, bekleme sırasında ağaç sabotajlı kalmaz. Çocuk süreç ortamı: DITEN_TEST_MONGOD=/opt/homebrew/bin/mongod,
+PYTHONDONTWRITEBYTECODE=1 (scripts/ altında __pycache__ izlenmeyen dosya bırakmaz).
   0  diff-scope.json · mongod-before.txt
-        Kapsam farkı taban..HEAD. Taban = bu betiği son değiştiren commit'ten sonra LegalEntityModels.cs'e dokunan EN ESKİ
-        commit'in ebeveyni (talimat: "kod commit'inin ebeveyni (= Expected HEAD)"); Expected HEAD betiğin kendisini
-        içerdiği için betiğe yazılamaz (döngü). Kapı: değişen her yol İzinli (LegalEntityModels.cs,
-        services/Diten.MdmService/tests/**, docs/records/audits/2026-11/mdm-0220-dl1/**); src altında yalnız
-        LegalEntityModels.cs; tests altında silinen / değişen yok (--diff-filter=DM boş); betik tabanda var ve taban..HEAD
-        arasında değişmedi. Talimat v1.4 tabanının atası 30927094a tabanın atası mı, bilgi olarak yazılır.
-  1  tests-app.trx/.log · tests-api.trx/.log · tests-summary.json
-        DOĞRULA 1–2 süzgeci (FILTER, -c Debug; iki projede aynı), DITEN_TEST_MONGOD=/opt/homebrew/bin/mongod. Süzgeç
-        §22'ye daraltılmıştır: yalnız AC-T1…T3 ve S1a…S6 beklenen kırmızılarının sınıfları ve
-        LegalEntitiesControllerPermissionTests'in tamamı; her terim `.Sınıf.` biçiminde (nokta sınırlı, Product* ya da
-        adı bu sınıfı içeren başka sınıf girmez):
-          FullyQualifiedName~.LegalEntityLookupApprovalStatusTests.|FullyQualifiedName~.LegalEntityReferenceValidationTests.|
-          FullyQualifiedName~.LegalEntitiesControllerPermissionTests.|FullyQualifiedName~.LegalEntityLookupValidationHttpTests.|
-          FullyQualifiedName~.LegalEntityLookupConsumerReadFormTests.
-        (tek satır, boşluksuz). Başlangıçta adı verilen her testin sınıfı süzgeçte mi denetlenir; değilse çıkış 5.
-        Yeşil: dotnet çıkış 0, TRX okundu, derleme hatası yok, Failed yok, NotExecuted 0, adı verilen her test Passed,
-        zorunlu sınıflar koştu ve geçti (Application: LegalEntityLookupApprovalStatusTests,
-        LegalEntityReferenceValidationTests, LegalEntitiesControllerPermissionTests; Api: LegalEntityLookupValidationHttpTests,
-        LegalEntityLookupConsumerReadFormTests).
-  1b anchors.json — S1a…S6'nın bütün çapaları dosyaya dokunmadan denetlenir; biri tam bir kez değilse
-        çıkış 2 "DURUR — çapa yok". Çapalar tamamsa ve taban yeşil değilse sabotaj koşmaz: çıkış 1.
-  2  sabotage-<S>-<app|api>.trx/.log · sabotage-summary.json
-        Talimat 8–14 birebir (dosya, değişiklik, proje(ler), beklenen kırmızı). Her (sabotaj, proje): `git status` yalnız
-        --out-dir; çapa tam bir kez; yük kapısı; değiştir; test; dosyanın önceki baytlarına geri al, baytları yeniden
-        okuyarak karşılaştır; `git diff --exit-code -- <dosya>` çıkış 0; `git status --porcelain` yalnız --out-dir altı.
-        Tuttu: TRX okundu, derleme hatası yok, toplam = o projenin taban toplamı, adı verilen testler EN AZ Failed
-        kümesinde (talimat: "en az"; fazladan kırmızı yazılır, kaldırmaz); S1a'da theory satırları (DRAFT, SUBMITTED,
-        REJECTED) satır düzeyinde Failed. Derleme hatası ya da TRX'siz koşu kırmızı sayılmaz (o sabotaj tutmadı).
-        S2, S5, S6 yalnız Api'de koşar (Application.Tests'in derlenmemesi beklenir; talimat).
-  3  tests-final-app.trx/.log · tests-final-api.trx/.log · tests-final-summary.json — 1 ile aynı süzgeç; yeşil ve
-        toplamlar tabanla aynı. known-failures-app.txt · known-failures-api.txt — `python3 scripts/known_failures.py check
-        <son TRX> --suite mdm-app|mdm-api` (çıkış 0 beklenir).
-  4  build-api.log · ac-t5-grep.txt · ac-t5-summary.json — AC-T5: `dotnet build` MdmService Api (-c Debug) çıkış 0 ve
-        derleme hatası yok; `git grep -n "LegalEntityLookupDto" -- services/ frontend/ tests/` çıktısında tek yapım yeri
-        LegalEntityModels.cs içindeki ToLookupDto (yapım: `new LegalEntityLookupDto`, aynı satırda hedef türlü `new(`, ya
-        da DTO döndüren yöntem bildiriminden sonraki iki satırda `new(`).
-  5  smoke-<ad>.trx/.log · ac-t4-smoke-summary.json — AC-T4 regresyon dumanı: talimat DOĞRULA 5'teki dört tüketici
-        komutu, test dosyası değişmeden. "regresyon dumanı; uyumluluk kanıtı değildir" — kabul şartı DEĞİL, bilgi;
-        kırmızısı çıkış kodunu değiştirmez (işçi talimatın durma koşuluna göre raporlar).
-  6  mongod-after.txt · summary.json — AC başına sonuç, artefakt ve test / satır; KAPSAM kapısı; duman bilgisi.
+        KAPSAM kapısı (AC-T10) taban..HEAD. Taban = bu betiği son değiştiren commit'ten sonra İzinli kod / test
+        yollarından birine dokunan EN ESKİ commit'in ebeveyni (talimat: "kod commit'inin ebeveyni (= Expected HEAD)");
+        Expected HEAD betiğin kendisini içerdiği için betiğe yazılamaz (döngü). Kapı: değişen her yol İzinli; yeni
+        dosyalar (A) ve değişen dosyalar (M) talimattaki listeyle birebir ve hepsi var; services/Diten.MdmService/tests
+        altında yalnız yeni dosya (A); korunan dosyalar (LegalEntity.cs, MdmDocumentClassMaps.cs,
+        LegalEntityOperationalStatusMigration.cs, ProductLegalEntityScopeActivationDebt.cs) değişmedi; adı RecoveryRunner
+        ile biten yeni dosya yok; AuditTrailStandardTests.cs farkı yalnız eklemedir ve yorum dışı tek eklenen satır
+        mdm-sirket-onay-aktarim-makbuzu girdisidir; defter farkı yalnız eklemedir ve tam bir "| mdm-sirket-onay-aktarim-
+        makbuzu | c | yazıcı | ILegalEntityApprovalStatusBackfillStore.TransferAsync |" satırı taşır; DependencyInjection.cs
+        farkı yalnız eklemedir ve yorum dışı tek eklenen satır deponun kaydıdır; Program.cs farkı yalnız eklemedir ve
+        başlangıç çağrısı tam bir kez eklenmiştir; paket tabanda ve HEAD'de sha256 0227b308…; betik tabanda var ve
+        taban..HEAD arasında değişmedi.
+  1  tests-<p>.trx/.log · tests-summary.json
+        DOĞRULA 1–4 (FILTER, -c Debug; py için unittest). Süzgeç §22'ye daraltılmıştır; her terim `.Sınıf.` biçiminde.
+        Başlangıçta adı verilen her dotnet testinin sınıfı süzgeçte mi denetlenir; değilse çıkış 5. Yeşil: çıkış 0,
+        sonuç dosyası okundu, derleme hatası yok, Failed yok, NotExecuted (py: skipped) 0, adı verilen her test Passed,
+        zorunlu sınıflar koştu ve geçti. Kırmızı bir koşunun günlüğünde OWNED_TEST_MONGO_* görülürse → çıkış 2
+        "DURUR — kendi mongod'u yok" (talimat durma koşulu; Mongo testleri atlanmaz, kırmızısı ürün kırmızısı sayılmaz).
+  1b anchors.json — bütün sabotajların çapaları dosyaya dokunmadan denetlenir; biri tam bir kez değilse çıkış 2
+        "DURUR — çapa yok". Çapalar tamamsa ve taban yeşil değilse sabotaj koşmaz: çıkış 1.
+  2  sabotage-<S>-<p>.trx|.log · sabotage-summary.json
+        Talimattaki sabotaj listesi birebir (S1a…S6 v1.4'ten aynen; T6a…T13b paket §22.4 sabotaj listesinden). Her
+        (sabotaj, proje): `git status` yalnız --out-dir; çapa tam bir kez; yük kapısı; değiştir; test; dosyanın önceki
+        baytlarına geri al, baytları yeniden okuyarak karşılaştır; `git diff --exit-code -- <dosya>` çıkış 0; `git status
+        --porcelain` yalnız --out-dir altı. Tuttu: sonuç dosyası okundu, derleme hatası yok, OWNED_TEST_MONGO_* yok,
+        toplam = o projenin taban toplamı, adı verilen testler EN AZ Failed kümesinde (fazladan kırmızı yazılır,
+        kaldırmaz); satırlı sabotajlarda (S1a, T6a/b/c/d/f, T12) theory satırları satır düzeyinde Failed. Derleme
+        hatası ya da sonuç dosyasız koşu kırmızı sayılmaz (o sabotaj tutmadı). Bir sabotaj koşusunda OWNED_TEST_MONGO_*
+        görülürse çıkış 2 (kırmızı mongod'dan, sabotajdan değil).
+  3  tests-final-<p>.trx/.log · tests-final-summary.json — 1 ile aynı; yeşil ve toplamlar tabanla aynı.
+        known-failures-<p>.txt — `python3 scripts/known_failures.py check <son TRX> --suite mdm-app | mdm-api |
+        TenantArchitecture.ArchitectureTests` (çıkış 0 beklenir).
+  4  build-api.log · ac-t5-grep.txt · ac-t5-summary.json — AC-T5 (ve AC-T10 derleme yarısı): `dotnet build` MdmService
+        Api (-c Debug) çıkış 0 ve derleme hatası yok; `git grep -n "LegalEntityLookupDto" -- services/ frontend/ tests/`
+        çıktısında tek yapım yeri LegalEntityModels.cs içindeki ToLookupDto.
+  5  smoke-<ad>.trx/.log · ac-t4-smoke-summary.json — AC-T4 regresyon dumanı (talimat DOĞRULA 7): "regresyon dumanı;
+        uyumluluk kanıtı değildir" — kabul şartı DEĞİL; kırmızısı çıkış kodunu değiştirmez.
+  6  mongod-after.txt · summary.json — AC başına sonuç (AC-T1…AC-T13), artefakt ve test / satır; KAPSAM kapısı.
 
 Çıkış kodları:
-    0  KABUL KANITI YEŞİL — AC-T1…AC-T5 geçti ve KAPSAM kapısı tuttu
+    0  KABUL KANITI YEŞİL — AC-T1…AC-T13 geçti ve KAPSAM kapısı tuttu
     1  KIRMIZI — ölçülen bir beklenti tutmadı (taban / son koşu yeşil değil, bir sabotaj tutmadı, derleme, AC-T5
        taraması, known_failures, KAPSAM) — adıyla yazılır
-    2  DURUR — ölçülemedi: çapa yok (tam bir kez değil), geri alma doğrulanamadı, --out-dir dışında değişiklik, dotnet
-       başlatılamadı / zaman aşımı, sinyal, beklenmeyen hata
+    2  DURUR — ölçülemedi: çapa yok (tam bir kez değil), geri alma doğrulanamadı, --out-dir dışında değişiklik,
+       OWNED_TEST_MONGO_* (kendi mongod'u yok), dotnet / python başlatılamadı / zaman aşımı, sinyal, beklenmeyen hata
     4  BEKLER — 1 dakikalık yük 15 dakika boyunca 12 üstünde
-    5  kullanım ya da ortam eksik (--out-dir, dotnet, mongod, DITEN_TEST_MONGOD farklı değerde)
+    5  kullanım ya da ortam eksik (--out-dir, dotnet, mongod, pymongo, DITEN_TEST_MONGOD farklı değerde)
 Her yolda (hata, sinyal, erken çıkış) sabotaj geri alınır: try/finally + atexit + SIGTERM/SIGINT/SIGHUP. Çalışan alt
 süreç önce SIGTERM alır, süre dolunca SIGKILL. SIGKILL ile öldürülen bu betik geri alamaz: o zaman `git status` elle
 ölçülür ve `git checkout -- <dosya>` kule tarafından yapılır.
 
-KIRMIZI TABAN (beklenen): betik kod yazılmadan önce yazıldı. Bugünkü ağaçta (talimat Expected HEAD, kod ve üç yeni test
-dosyası yok) koşulursa: KAPSAM kapısı tutmaz (tabandan sonra LegalEntityModels.cs commit'i yok), taban testleri yeşil
-değildir (yeni test sınıfları "yok"; Api süzgeci bugün hiç test seçmez, toplam 0), çapa ön denetimi S2…S6'da LegalEntityModels.cs içinde `string ApprovalStatus);` /
-`e.ApprovalStatus.ToString().ToUpperInvariant());` çapasını bulamaz ve betik "DURUR — çapa yok" ile ÇIKIŞ 2 verir;
-sabotaj, son koşu, derleme ve duman koşmaz. Kırmızı tabanın beklenen sonucu budur.
+Çapa biçimleri. "blok" çapası (S1a…S6, v1.4'ten aynen): dosyada bayt bayt tam bir kez geçen çok satırlı metin. "satır"
+çapası (T6a…T13b, yeni): baştaki / sondaki boşluk dışında içeriği çapaya EŞİT tek bir satır, dosyada tam bir kez; girinti
+serbesttir, değişiklik yalnız o satırın içinde yapılır. Satır çapaları talimat NASIL'daki "çapa satırları"dır (sözleşme);
+işçi başka biçimde yazarsa çapa tutmaz ve betik çıkış 2 verir (kule çapayı düzeltir, betik ve sha256 yenilenir).
 
-Ölçüm sınırı: betik kule tarafından yalnız `python3 -m py_compile` ile denetlendi; dotnet ve betik koşulmadı. Çapalar
-talimatın tarif ettiği değişikliğin (üye son konumda, `e.ApprovalStatus.ToString().ToUpperInvariant()` eşlemesi
-`e.IsReferenceable,` satırından hemen sonra) mevcut dosyanın girintisiyle (üye 4, eşleme argümanı 12 boşluk) yazılmış
-hâlidir; işçi başka biçimde yazarsa çapa tutmaz ve betik çıkış 2 verir (kule çapayı düzeltir, betik ve sha256 yenilenir).
-TRX `testName` biçimi (Ad.Alanı.Sınıf.Yöntem[(argümanlar)]) xUnit varsayılanıdır; karşılaştırma Sınıf.Yöntem düzeyindedir,
-S1a satır denetimi argüman metninde büyük/küçük harf duyarsız sözcük aramasıdır. Süzgeç §22 dışındaki LegalEntity
-testlerini (Product*, LegalEntityCommandTests vb.) bilerek dışarıda bırakır; onların koşusu PR CI'ındaki tam mdm-app /
-mdm-api koşusudur. Kayıt, sabotajın kodu ölçtüğünü değil yalnız bu koşuda bu sonuçların alındığını gösterir (bağımsız inceleme).
+KIRMIZI TABAN (beklenen): betik kod yazılmadan önce yazıldı. Bugünkü ağaçta (talimat Expected HEAD; kod, yeni dosyalar ve
+yeni test sınıfları yok) koşulursa: KAPSAM kapısı tutmaz (tabandan sonra İzinli yol commit'i yok), taban testleri yeşil
+değildir (yeni test sınıfları "yok"; py koşusu 0 test), çapa ön denetimi S2…S6'da LegalEntityModels.cs içindeki
+ApprovalStatus çapalarını ve T6a…T13b'de yeni dosyaları bulamaz ve betik "DURUR — çapa yok" ile ÇIKIŞ 2 verir; sabotaj,
+son koşu, derleme ve duman koşmaz. Kırmızı tabanın beklenen sonucu budur.
+
+Ölçüm sınırı: betik kule tarafından yalnız `python3 -c "import ast; ast.parse(...)"` ile denetlendi; dotnet, unittest ve
+betik koşulmadı. TRX `testName` biçimi (Ad.Alanı.Sınıf.Yöntem[(argümanlar)]) xUnit varsayılanıdır; karşılaştırma
+Sınıf.Yöntem düzeyindedir, satır denetimi argüman metninde büyük/küçük harf duyarsız sözcük aramasıdır. unittest -v
+çıktısı Python 3.9 ("test_x (modül.Sınıf) ... ok") ve 3.11+ ("test_x (modül.Sınıf.test_x) ... ok") biçimlerinde
+okunur; sonuç bir docstring satırından sonra gelebilir. Süzgeç §22 dışındaki LegalEntity testlerini bilerek dışarıda
+bırakır; onların koşusu PR CI'ındaki tam mdm-app / mdm-api koşusudur. Kayıt, sabotajın kodu ölçtüğünü değil yalnız bu
+koşuda bu sonuçların alındığını gösterir (bağımsız inceleme).
 """
 from __future__ import annotations
 
@@ -96,6 +104,7 @@ import argparse
 import atexit
 import contextlib
 import hashlib
+import importlib.util
 import json
 import os
 import posixpath
@@ -111,41 +120,93 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[5]
 SCRIPT = "execution/domains/master-data-management/work-packs/scripts/mdm_0220_dl1_accept.py"
+PROMPT = "execution/domains/master-data-management/work-packs/prompts/MDM-0220-DL1-v1.5.md"
+PACK = "execution/domains/master-data-management/module-packs/MOD-0220-legal-entity-foundation.md"
+PACK_SHA256 = "0227b308ca69cf80996d68c7ac99975fad88abe4c095569d9d4325d6e5cc11d1"
 EVIDENCE_PREFIX = "docs/records/audits/2026-11/mdm-0220-dl1/"
-PROMPT_EXPECTED_HEAD = "30927094acd618c73fc2b63d9ffbb6709f4c545e"   # talimat v1.4 tabanının atası (main 171bf8906 birleşmesi; yalnız bilgi)
 MONGOD = "/opt/homebrew/bin/mongod"
 FILTER_CLASSES = (
+    # v1.4 (AC-T1…T5)
     "LegalEntityLookupApprovalStatusTests", "LegalEntityReferenceValidationTests", "LegalEntitiesControllerPermissionTests",
     "LegalEntityLookupValidationHttpTests", "LegalEntityLookupConsumerReadFormTests",
+    # v1.5 (AC-T6…T13, AC-T10'un değişmeden geçen sözleşme testi, AC-T8 / AC-T13'ün mimari testi)
+    "LegalEntityApprovalBackfillTransferTests", "LegalEntityApprovalBackfillNoMaintenanceModeTests",
+    "LegalEntityApprovalBackfillOneTimeTests", "LegalEntityApprovalBackfillReceiptTests", "LegalEntityCreateApprovedTests",
+    "LegalEntityApprovalBackfillStartupTests", "LegalEntityApprovalBackfillAuditTests", "LegalEntityCreateApprovedHttpTests",
+    "ProductLegalEntityScopeWriteAdmissionContractTests", "AuditTrailStandardTests",
 )
-FILTER = "|".join(f"FullyQualifiedName~.{c}." for c in FILTER_CLASSES)   # talimat DOĞRULA 1–2 ile birebir
+FILTER = "|".join(f"FullyQualifiedName~.{c}." for c in FILTER_CLASSES)   # talimat DOĞRULA 1–3 ile birebir
 LOAD_LIMIT = 12.0
-DOTNET_TIMEOUT = 1800
-DOTNET_GRACE = 30
+DOTNET_TIMEOUT = 2400
+PY_TIMEOUT = 1200
+CHILD_GRACE = 30
 RUN_RECORD_FILES = {"stdout.txt", "stderr.txt"}
 BUILD_ERROR = re.compile(r"\b(?:error|hata)\s+(?:CS|MSB|NU|NETSDK)\d+", re.I)
+OWNED_MONGO = re.compile(r"OWNED_TEST_MONGO_[A-Z_]+")
 
 MDM = "services/Diten.MdmService"
 SRC_PREFIX = f"{MDM}/src/"
 TESTS_PREFIX = f"{MDM}/tests/"
-MODELS = f"{MDM}/src/Diten.MdmService.Application/Features/LegalEntity/LegalEntityModels.cs"
-HANDLER = f"{MDM}/src/Diten.MdmService.Application/Features/LegalEntity/Handlers/QueryHandlers/ValidateLegalEntityReferenceHandler.cs"
+LE = f"{MDM}/src/Diten.MdmService.Application/Features/LegalEntity"
+MODELS = f"{LE}/LegalEntityModels.cs"
+HANDLER = f"{LE}/Handlers/QueryHandlers/ValidateLegalEntityReferenceHandler.cs"
+COMMAND = f"{LE}/Commands/BackfillLegacyLegalEntityApprovalStatusCommand.cs"
+BF_HANDLER = f"{LE}/Handlers/CommandHandlers/BackfillLegacyLegalEntityApprovalStatusHandler.cs"
+STORE_IF = f"{MDM}/src/Diten.MdmService.Domain/Repositories/ILegalEntityApprovalStatusBackfillStore.cs"
+STORE = f"{MDM}/src/Diten.MdmService.Persistence/Repositories/LegalEntityApprovalStatusBackfillStore.cs"
+PERSIST_DI = f"{MDM}/src/Diten.MdmService.Persistence/DependencyInjection.cs"
+RUNNER = f"{MDM}/src/Diten.MdmService.Api/Services/LegalEntities/LegalEntityApprovalStatusBackfillRunner.cs"
+PROGRAM = f"{MDM}/src/Diten.MdmService.Api/Program.cs"
+COUNT_SCRIPT = "scripts/data-load/mdm_legal_entity_approval_backfill_count.py"
+COUNT_TEST = "scripts/tests/test_mdm_legal_entity_approval_backfill_count.py"
+LEDGER = "tests/architecture/audit-ledger/Diten.MdmService.md"
+ARCH_TEST = "tests/architecture/TenantArchitecture.ArchitectureTests/AuditTrailStandardTests.cs"
 API_SRC = f"{MDM}/src/Diten.MdmService.Api/Diten.MdmService.Api.csproj"
+PROTECTED_UNCHANGED = (
+    f"{MDM}/src/Diten.MdmService.Domain/Entities/LegalEntity.cs",
+    f"{MDM}/src/Diten.MdmService.Persistence/Configurations/MdmDocumentClassMaps.cs",
+    f"{MDM}/src/Diten.MdmService.Persistence/Configurations/LegalEntityOperationalStatusMigration.cs",
+    f"{MDM}/src/Diten.MdmService.Application/Features/ProductLegalEntityScopes/ProductLegalEntityScopeActivationDebt.cs",
+)
+# paket §22.3 İzinli yollar — "(new)" olanlar A, ötekiler M
+NEW_FILES = (COMMAND, BF_HANDLER, STORE_IF, STORE, RUNNER, COUNT_SCRIPT, COUNT_TEST)
+MODIFIED_FILES = (MODELS, PERSIST_DI, PROGRAM, LEDGER, ARCH_TEST)
+ALLOWED_FILES = NEW_FILES + MODIFIED_FILES
+ALLOWED_PREFIXES = (TESTS_PREFIX, EVIDENCE_PREFIX)
+CODE_PATHS = ALLOWED_FILES + (TESTS_PREFIX,)
+TRAIL = "mdm-sirket-onay-aktarim-makbuzu"
+LEDGER_ROW = f"| {TRAIL} | c | yazıcı | ILegalEntityApprovalStatusBackfillStore.TransferAsync |"
+
 PROJECTS = {
     "app": f"{MDM}/tests/Diten.MdmService.Application.Tests/Diten.MdmService.Application.Tests.csproj",
     "api": f"{MDM}/tests/Diten.MdmService.Api.Tests/Diten.MdmService.Api.Tests.csproj",
+    "arch": "tests/architecture/TenantArchitecture.ArchitectureTests/TenantArchitecture.ArchitectureTests.csproj",
+    "py": COUNT_TEST,
 }
-SUITES = {"app": "mdm-app", "api": "mdm-api"}
-ALLOWED_FILES = (MODELS,)
-ALLOWED_PREFIXES = (TESTS_PREFIX, EVIDENCE_PREFIX)
+DOTNET_PROJECTS = ("app", "api", "arch")
+SUITES = {"app": "mdm-app", "api": "mdm-api", "arch": "TenantArchitecture.ArchitectureTests"}
+PY_ARGV = ["-m", "unittest", "discover", "-v", "-s", "scripts/tests", "-p", Path(COUNT_TEST).name]
 
 # talimat NASIL — adlar sözleşmedir
 APP_NEW = "LegalEntityLookupApprovalStatusTests"
 APP_EXISTING = "LegalEntityReferenceValidationTests"
 APP_PERM = "LegalEntitiesControllerPermissionTests"
+APP_FENCE = "ProductLegalEntityScopeWriteAdmissionContractTests"
 API_HTTP = "LegalEntityLookupValidationHttpTests"
 API_READ = "LegalEntityLookupConsumerReadFormTests"
+T6 = "LegalEntityApprovalBackfillTransferTests"
+T7_HOST = "LegalEntityApprovalBackfillStartupTests"
+T7_MODE = "LegalEntityApprovalBackfillNoMaintenanceModeTests"
+T8 = "LegalEntityApprovalBackfillAuditTests"
+T9_STATIC = "CountScriptStaticTests"
+T9_LIVE = "CountScriptLiveTests"
+T11 = "LegalEntityApprovalBackfillOneTimeTests"
+T12_APP = "LegalEntityCreateApprovedTests"
+T12_API = "LegalEntityCreateApprovedHttpTests"
+T13 = "LegalEntityApprovalBackfillReceiptTests"
+ARCH = "AuditTrailStandardTests"
 TESTS = {
+    # v1.4 — AC-T1…T5
     "A1": ("app", f"{APP_NEW}.Active_entity_returns_approval_status_in_upper_case"),
     "A2": ("app", f"{APP_NEW}.Non_active_entity_is_404_even_when_approved"),
     "A3": ("app", f"{APP_NEW}.Active_rejected_entity_is_200_and_referenceable"),
@@ -158,12 +219,56 @@ TESTS = {
     "H5": ("api", f"{API_HTTP}.Lookup_list_items_have_the_same_seven_properties"),
     "R1": ("api", f"{API_READ}.Lookup_validation_body_reads_in_both_consumer_forms"),
     "R2": ("api", f"{API_READ}.Lookup_list_item_reads_in_both_consumer_forms"),
+    # v1.5 — AC-T6
+    "B1": ("app", f"{T6}.Transfer_rule_holds_for_each_seed_row"),
+    "B2": ("app", f"{T6}.Cross_tenant_command_before_the_run_is_not_applicable_and_changes_nothing"),
+    "B3": ("app", f"{T6}.Second_run_changes_nothing_and_each_tenant_has_one_marker"),
+    # AC-T7
+    "M1": ("api", f"{T7_HOST}.First_answer_after_start_is_approved"),
+    "M2": ("api", f"{T7_HOST}.Store_failure_at_start_stops_the_host"),
+    "M3": ("app", f"{T7_MODE}.No_maintenance_mode_leaves_the_element_absent"),
+    # AC-T8
+    "U1": ("api", f"{T8}.Each_transfer_forwards_one_system_audit_record"),
+    "U2": ("api", f"{T8}.Not_applicable_call_forwards_nothing"),
+    "U3": ("api", f"{T8}.Two_runners_together_forward_once_per_transfer"),
+    # AC-T9 (Python)
+    "C1": ("py", f"{T9_STATIC}.test_only_read_calls_on_mongo_objects"),
+    "C2": ("py", f"{T9_STATIC}.test_no_apply_and_connection_only_from_environment"),
+    "C3": ("py", f"{T9_STATIC}.test_client_opened_with_standard_uuid_representation"),
+    "C4": ("py", f"{T9_STATIC}.test_filters_equal_the_pack_rule"),
+    "C5": ("py", f"{T9_LIVE}.test_dry_run_on_ac_t6_seed"),
+    "C6": ("py", f"{T9_LIVE}.test_known_tenant_filter_gives_a_nonzero_count"),
+    "C7": ("py", f"{T9_LIVE}.test_verify_after_transfer_and_with_late_rows"),
+    "C8": ("py", f"{T9_LIVE}.test_tenantless_row_exits_4"),
+    "C9": ("py", f"{T9_LIVE}.test_verify_before_the_runner_exits_3"),
+    "C10": ("py", f"{T9_LIVE}.test_connection_string_never_printed"),
+    # AC-T10 (var olan sözleşme testi, değişmeden)
+    "P1": ("app", f"{APP_FENCE}.Every_recovery_runner_reads_the_fence_or_is_a_named_debt"),
+    # AC-T11
+    "O1": ("app", f"{T11}.Late_rows_in_a_marked_tenant_keep_their_value_and_read_draft"),
+    "O2": ("app", f"{T11}.Interrupted_run_writes_no_marker_and_the_next_run_finishes"),
+    "O3": ("app", f"{T11}.Deleted_marker_transfers_the_late_rows_with_two_receipts"),
+    "O4": ("app", f"{T11}.Re_transfer_writes_a_second_receipt_and_the_start_goes_on"),
+    # AC-T12
+    "K1": ("app", f"{T12_APP}.Create_stores_approved_whatever_the_request_sends"),
+    "K2": ("api", f"{T12_API}.Post_creates_approved_and_lookup_answers_approved"),
+    # AC-T13
+    "Q1": ("app", f"{T13}.Each_transfer_has_exactly_one_receipt_with_every_field"),
+    "Q2": ("app", f"{T13}.Two_runners_together_write_one_receipt_per_transfer"),
+    "Q3": ("app", f"{T13}.Receipt_insert_failure_leaves_the_row_eligible_and_no_marker"),
+    "Q4": ("app", f"{T13}.Without_transactions_nothing_is_written_and_the_start_stops"),
 }
 CODE_OF = {name: code for code, (_, name) in TESTS.items()}
-REQUIRED_CLASSES = {"app": (APP_NEW, APP_EXISTING, APP_PERM), "api": (API_HTTP, API_READ)}
+REQUIRED_CLASSES = {
+    "app": (APP_NEW, APP_EXISTING, APP_PERM, APP_FENCE, T6, T7_MODE, T11, T12_APP, T13),
+    "api": (API_HTTP, API_READ, T7_HOST, T8, T12_API),
+    "arch": (ARCH,),
+    "py": (T9_STATIC, T9_LIVE),
+}
 NON_APPROVED_ROWS = ("DRAFT", "SUBMITTED", "REJECTED")
+T12_ROWS = ("omitted", "null", "DRAFT", "Rejected", "7")   # paket AC-T12 sabotajı: bu beş durum kırmızı; "APPROVED" değil
 
-# talimat DOĞRULA 5 — AC-T4 regresyon dumanı (değişiklik yok, yalnız koş)
+# talimat DOĞRULA 7 — AC-T4 regresyon dumanı (değişiklik yok, yalnız koş)
 SMOKE = (
     ("manufacturing", "services/Diten.ManufacturingService/tests/Diten.ManufacturingService.Tests/Diten.ManufacturingService.Tests.csproj",
      "FullyQualifiedName~MdmLegalEntityReferenceValidatorTests"),
@@ -175,6 +280,8 @@ SMOKE = (
 )
 SMOKE_NOT_RUN = {
     "Platform MdmLegalEntityReferenceValidatorTests": "koşmadı — §22.6a Platform sahibinin (§22.4 AC-T4 listesinde yok)",
+    "Platform MdmLegalEntityShortCodeReader (okuma noktası 14)": "koşmadı — Platform sahibinin (Beste, FU-RCS-15); "
+        "docs/records/decisions/2026-11/mdm-0220-dl1-platform-reader-owner-decision-01.md",
     "CRM (parser testi yok), Inventory, HCM, SafetyStock": "koşmadı — §22.6a sahibinin",
     "MdmService tam mdm-app / mdm-api": "yerelde koşmadı — PR CI'ında",
 }
@@ -183,9 +290,10 @@ SMOKE_NOT_RUN = {
 @dataclass(frozen=True)
 class Edit:
     path: str
-    anchor: str     # dosyada tam bir kez
+    anchor: str     # blok: dosyada bayt bayt tam bir kez · satır: içeriği (strip) buna eşit tek satır, dosyada tam bir kez
     old: str        # çapada tam bir kez
     new: str
+    line: bool = False
 
 
 @dataclass(frozen=True)
@@ -199,14 +307,42 @@ class Sabotage:
     acs: tuple = ()
 
 
-# Çapalar: ValidateLegalEntityReferenceHandler.cs:20 (Expected HEAD'te bugün var); LegalEntityModels.cs çapaları talimat
+# ── çapalar ─────────────────────────────────────────────────────────────────────────────────────────────────────────
+# Blok çapaları (v1.4, aynen): ValidateLegalEntityReferenceHandler.cs:20 (bugün var); LegalEntityModels.cs çapaları talimat
 # NE (1)'deki değişiklikten sonraki hâldir (bugün yok — kırmızı taban).
 HANDLER_LINE = "        if (entity is null || entity.OperationalStatus != LegalEntityOperationalStatus.Active)\n"
 DTO_HEAD = "public sealed record LegalEntityLookupDto(\n    Guid LegalEntityId,\n    string Code,\n"
 DTO_TAIL = "    bool Referenceable,\n    string ApprovalStatus);\n"
 MAP_TAIL = "            e.IsReferenceable,\n            e.ApprovalStatus.ToString().ToUpperInvariant());\n"
+# Satır çapaları (v1.5) — talimat NASIL "çapa satırları"; hepsi bugün yok (kırmızı taban).
+L_APPLY = "entity.ApprovalStatus = LegalEntityApprovalStatus.Approved;"
+L_NOT_DELETED = "Builders<LegalEntity>.Filter.Eq(x => x.IsDeleted, false),"
+L_ABSENT = "Builders<LegalEntity>.Filter.Exists(x => x.ApprovalStatus, false),"
+L_DRAFT = "Builders<LegalEntity>.Filter.Eq(x => x.ApprovalStatus, LegalEntityApprovalStatus.Draft)));"
+L_WRITE = ("var writeFilter = Builders<LegalEntity>.Filter.And(Builders<LegalEntity>.Filter.Eq(x => x.TenantId, tenantId), "
+           "Builders<LegalEntity>.Filter.Eq(x => x.Id, legalEntityId), EligibleFilter());")
+L_RECEIPT_ID = 'var receiptId = $"{tenantId:D}:{legalEntityId:D}:{Guid.NewGuid():D}";'
+L_RECEIPT_INSERT = "await InsertReceiptAsync(session, receipt, cancellationToken);"
+L_MARKER = "if (await store.MarkerExistsAsync(tenantId, cancellationToken))"
+L_GATE = "if (apiStartupExecutionMode.RunStartupMaintenance)"
+L_CALL = ("await app.Services.GetRequiredService<LegalEntityApprovalStatusBackfillRunner>()"
+          ".RunAsync(app.Lifetime.ApplicationStopping);")
+L_MARKERS = "IAuditTenantProvider, IAuditSystemActor, IAuditFailureRepeatFilter"
+L_REPEAT = ('public bool ShouldAuditFailure(string? refusalCode) => '
+            '!string.Equals(refusalCode, "LEGAL_ENTITY_APPROVAL_BACKFILL_NOT_APPLICABLE", StringComparison.Ordinal);')
+L_CLIENT = 'client = pymongo.MongoClient(uri, uuidRepresentation="standard")'
+L_TENANT = "tenant = uuid.UUID(args.tenant) if args.tenant else None"
+STATUS_IN_456 = ("Builders<LegalEntity>.Filter.In(x => x.OperationalStatus, new[] { LegalEntityOperationalStatus.Active, "
+                 "LegalEntityOperationalStatus.Suspended, LegalEntityOperationalStatus.Archived }),")
+SEED = tuple(f"R{n:02d}" for n in range(1, 11))
+
+
+def ln(path: str, anchor: str, old: str, new: str) -> Edit:
+    return Edit(path, anchor, old, new, line=True)
+
 
 SABOTAGES = (
+    # ── v1.4, aynen (talimat v1.5 Sabotajlar S1a…S6) ──
     Sabotage("S1a", "ValidateLegalEntityReferenceHandler.cs:20 — koşula `|| entity.ApprovalStatus != LegalEntityApprovalStatus.Approved`",
              (Edit(HANDLER, HANDLER_LINE, "LegalEntityOperationalStatus.Active)",
                    "LegalEntityOperationalStatus.Active || entity.ApprovalStatus != LegalEntityApprovalStatus.Approved)"),),
@@ -237,6 +373,72 @@ SABOTAGES = (
              (Edit(MODELS, DTO_TAIL, "bool Referenceable,", "string Referenceable,"),
               Edit(MODELS, MAP_TAIL, "e.IsReferenceable,", 'e.IsReferenceable ? "true" : "false",')),
              ("api",), ("R1", "R2", "H4", "H5"), acs=("AC-T3", "AC-T4")),
+    # ── v1.5, paket §22.4 sabotaj listesi birebir ──
+    Sabotage("T6a", "AC-T6 (a) — uygunluk süzgecinin yok-alan dalı `$exists: false` yerine `Eq(ApprovalStatus, Draft)`",
+             (ln(STORE, L_ABSENT, "Exists(x => x.ApprovalStatus, false)",
+                 "Eq(x => x.ApprovalStatus, LegalEntityApprovalStatus.Draft)"),),
+             ("app",), ("B1",), rows=(("B1", ("R01", "R02", "R03", "R04")),), acs=("AC-T6",)),
+    Sabotage("T6b", "AC-T6 (b) — uygunluk süzgecinin `Draft` dalı kaldırıldı (Or'un iki kolu da yok-alan)",
+             (ln(STORE, L_DRAFT, "Eq(x => x.ApprovalStatus, LegalEntityApprovalStatus.Draft)",
+                 "Exists(x => x.ApprovalStatus, false)"),),
+             ("app",), ("B1",), rows=(("B1", ("R05", "R06")),), acs=("AC-T6",)),
+    Sabotage("T6c", "AC-T6 (c) — süzgeç `ApprovalStatus ≠ 3` olarak genişletildi",
+             (ln(STORE, L_ABSENT, "Exists(x => x.ApprovalStatus, false)",
+                 "Ne(x => x.ApprovalStatus, LegalEntityApprovalStatus.Approved)"),),
+             ("app",), ("B1",), rows=(("B1", ("R07", "R08")),), acs=("AC-T6",)),
+    Sabotage("T6d", "AC-T6 (d) — `IsDeleted == false` kaldırıldı",
+             (ln(STORE, L_NOT_DELETED, "Builders<LegalEntity>.Filter.Eq(x => x.IsDeleted, false),",
+                 "Builders<LegalEntity>.Filter.Empty,"),),
+             ("app",), ("B1",), rows=(("B1", ("R09",)),), acs=("AC-T6",)),
+    Sabotage("T6e", "AC-T6 (e) — yazım süzgecinden kiracı koşulu kaldırıldı",
+             (ln(STORE, L_WRITE, "Builders<LegalEntity>.Filter.Eq(x => x.TenantId, tenantId), ", ""),),
+             ("app",), ("B2",), acs=("AC-T6",)),
+    Sabotage("T6f", "AC-T6 (f) — `OperationalStatus ∈ {4, 5, 6}` koşulu geri eklendi (yerine geçilen kural)",
+             (ln(STORE, L_NOT_DELETED, "Builders<LegalEntity>.Filter.Eq(x => x.IsDeleted, false),",
+                 "Builders<LegalEntity>.Filter.Eq(x => x.IsDeleted, false), " + STATUS_IN_456),),
+             ("app",), ("B1",), rows=(("B1", ("R04", "R06")),), acs=("AC-T6",)),
+    Sabotage("T7a", "AC-T7 — Program.cs başlangıç çağrısı kaldırıldı",
+             (ln(PROGRAM, L_CALL, L_CALL, "await Task.CompletedTask;"),),
+             ("api",), ("M1", "M2"), acs=("AC-T7",)),
+    Sabotage("T7b", "AC-T7 — Program.cs `RunStartupMaintenance` kapısı ters çevrildi",
+             (ln(PROGRAM, L_GATE, "(apiStartupExecutionMode.", "(!apiStartupExecutionMode."),),
+             ("app", "api"), ("M3", "M1"), acs=("AC-T7",)),
+    Sabotage("T8a", "AC-T8 (a) — komuttan `IAuditSystemActor` kaldırıldı",
+             (ln(COMMAND, L_MARKERS, "IAuditSystemActor, ", ""),),
+             ("api",), ("U1",), acs=("AC-T8",)),
+    Sabotage("T8b", "AC-T8 (b) — `ShouldAuditFailure` uygulanamaz kod için de true",
+             (ln(COMMAND, L_REPEAT,
+                 '!string.Equals(refusalCode, "LEGAL_ENTITY_APPROVAL_BACKFILL_NOT_APPLICABLE", StringComparison.Ordinal)',
+                 "true"),),
+             ("api",), ("U2",), acs=("AC-T8",)),
+    Sabotage("T9a", "AC-T9 (a) — sayım betiğine bir `update_one` çağrısı eklendi (hiç yürümeyen dal; yalnız durağan test)",
+             (ln(COUNT_SCRIPT, L_CLIENT, L_CLIENT,
+                 L_CLIENT + '; _ = None if True else client.none.none.update_one({}, {"$set": {"x": 1}})'),),
+             ("py",), ("C1",), acs=("AC-T9",)),
+    Sabotage("T9b", "AC-T9 (b) — `--tenant` değeri UUID yerine metin olarak geçirildi",
+             (ln(COUNT_SCRIPT, L_TENANT, "uuid.UUID(args.tenant)", "str(uuid.UUID(args.tenant))"),),
+             ("py",), ("C6",), acs=("AC-T9",)),
+    Sabotage("T9c", "AC-T9 (c) — `uuidRepresentation` kaldırıldı",
+             (ln(COUNT_SCRIPT, L_CLIENT, ', uuidRepresentation="standard")', ")"),),
+             ("py",), ("C6", "C3"), acs=("AC-T9",)),
+    Sabotage("T11a", "AC-T11 (a) — çalıştırıcı tamamlanma işaretini yok sayar",
+             (ln(RUNNER, L_MARKER, "store.MarkerExistsAsync(tenantId, cancellationToken))",
+                 "store.MarkerExistsAsync(tenantId, cancellationToken) && tenantId == Guid.Empty)"),),
+             ("app",), ("O1",), acs=("AC-T11",)),
+    Sabotage("T11b", "AC-T11 (b) — makbuz `_id` yeniden `t:id`",
+             (ln(STORE, L_RECEIPT_ID, ":{Guid.NewGuid():D}\";", "\";"),),
+             ("app",), ("O4",), acs=("AC-T11",)),
+    Sabotage("T12", "AC-T12 — `Apply` yeniden `ParseEnum(r.ApprovalStatus, LegalEntityApprovalStatus.Draft)`",
+             (ln(MODELS, L_APPLY, "LegalEntityApprovalStatus.Approved;",
+                 "ParseEnum(r.ApprovalStatus, LegalEntityApprovalStatus.Draft);"),),
+             ("app", "api"), ("K1", "K2"), rows=(("K1", T12_ROWS), ("K2", T12_ROWS)), acs=("AC-T12",)),
+    Sabotage("T13a", "AC-T13 (a) — işlem içindeki makbuz eklemesi kaldırıldı",
+             (ln(STORE, L_RECEIPT_INSERT, L_RECEIPT_INSERT, "await Task.CompletedTask;"),),
+             ("app",), ("Q1",), acs=("AC-T13",)),
+    Sabotage("T13b", "AC-T13 (b) — makbuz işlemin dışında, beklenmeden yazılır (satır işlemle kesinleşir, makbuz hatası onu "
+                     "geri almaz)",
+             (ln(STORE, L_RECEIPT_INSERT, L_RECEIPT_INSERT, "_ = InsertReceiptAsync(null, receipt, cancellationToken);"),),
+             ("app",), ("Q3",), acs=("AC-T13",)),
 )
 
 
@@ -254,7 +456,7 @@ OUT = ""                        # repo-relative --out-dir
 OUT_ABS = ROOT
 STATE: dict = {"signal": None, "loads": []}
 PENDING: dict = {}              # path → bytes before the sabotage (geri alma bekleyen)
-CHILD: list = [None]            # the running child process (dotnet)
+CHILD: list = [None]            # the running child process (dotnet / python)
 
 
 def emit(line: str) -> None:
@@ -277,6 +479,11 @@ def write_text(name: str, text: str) -> str:
 
 def sha256(data: bytes) -> str:
     return hashlib.sha256(data).hexdigest()
+
+
+def artefact(stem: str, pkey: str) -> str:
+    """Sonuç dosyasının adı: dotnet → TRX, py → unittest günlüğü."""
+    return f"{stem}-{pkey}.log" if pkey == "py" else f"{stem}-{pkey}.trx"
 
 
 # ── small tools ───────────────────────────────────────────────────────────────────────────────────────────────────
@@ -378,10 +585,11 @@ def run_child(label: str, argv: list, env: dict, log_path: Path, timeout: int, g
 def child_env() -> dict:
     env = dict(os.environ)
     env["DITEN_TEST_MONGOD"] = MONGOD
+    env["PYTHONDONTWRITEBYTECODE"] = "1"
     return env
 
 
-# ── TRX ─────────────────────────────────────────────────────────────────────────────────────────────────────────────
+# ── TRX / unittest ──────────────────────────────────────────────────────────────────────────────────────────────────
 def short_name(test_name: str) -> str:
     """Ad.Alanı.Sınıf.Yöntem(argümanlar) → Sınıf.Yöntem"""
     return ".".join(test_name.split("(", 1)[0].strip().split(".")[-2:])
@@ -409,12 +617,71 @@ def parse_trx(path: Path) -> dict | None:
     return {"tests": results, "counters": counters}
 
 
+UT_HEAD = re.compile(r"^(test\w*) \(([\w.]+)\)")
+UT_RESULT = re.compile(r" \.\.\. (ok|FAIL|ERROR|skipped\b.*|expected failure|unexpected success)\s*$")
+UT_RAN = re.compile(r"^Ran (\d+) tests? in ")
+
+
+def parse_unittest(text: str) -> dict | None:
+    """`python3 -m unittest -v` çıktısı → {"tests": [{"ad": "modül.Sınıf.yöntem", "sonuç": …}], "counters": …}."""
+    results, current, ran = [], None, None
+    for line in text.splitlines():
+        head = UT_HEAD.match(line)
+        if head:
+            method, dotted = head.group(1), head.group(2).split(".")
+            if dotted and dotted[-1] == method:          # 3.11+: (modül.Sınıf.yöntem)
+                dotted = dotted[:-1]
+            current = ".".join(dotted + [method])
+        if current is not None:
+            res = UT_RESULT.search(line)
+            if res:
+                word = res.group(1)
+                outcome = ("Passed" if word == "ok" else "NotExecuted" if word.startswith("skipped") else "Failed")
+                results.append({"ad": current, "sonuç": outcome, "ham": word[:200]})
+                current = None
+        m = UT_RAN.match(line)
+        if m:
+            ran = int(m.group(1))
+    if ran is None or ran != len(results):
+        return None
+    results.sort(key=lambda r: r["ad"])
+    return {"tests": results, "counters": {"ran": ran}}
+
+
 def outcome_of(results: list, name: str) -> str:
     """Passed only when every result of that Sınıf.Yöntem passed; 'yok' when the test did not run."""
     outs = [r["sonuç"] for r in results if short_name(r["ad"]) == name]
     if not outs:
         return "yok"
     return "Passed" if all(o == "Passed" for o in outs) else "Failed"
+
+
+def summarize(label: str, shown: list, code: int, started: float, out_name: str, log: Path, parsed: dict | None,
+              result_file: str | None) -> dict:
+    text = log.read_text(encoding="utf-8", errors="replace") if log.exists() else ""
+    results = parsed["tests"] if parsed else []
+    failed = sorted({short_name(r["ad"]) for r in results if r["sonuç"] not in ("Passed", "NotExecuted")})
+    summary = {
+        "komut": shown,
+        "çıkış": code,
+        "süre_sn": round(time.time() - started, 1),
+        "trx": result_file,
+        "günlük": rel(log.name),
+        "trx_okundu": parsed is not None,
+        "derleme_hatası": bool(BUILD_ERROR.search(text)),
+        "owned_test_mongo": sorted(set(OWNED_MONGO.findall(text))),
+        "toplam": len(results),
+        "geçen": sum(1 for r in results if r["sonuç"] == "Passed"),
+        "not_executed": sum(1 for r in results if r["sonuç"] == "NotExecuted"),
+        "kalan": failed,
+        "trx_sayaçları": parsed["counters"] if parsed else {},
+        "testler": results,
+    }
+    emit(f"  {label}: çıkış {code} · {summary['geçen']} / {summary['toplam']} geçti · NotExecuted "
+         f"{summary['not_executed']} · kalan: {', '.join(CODE_OF.get(n, n) for n in failed) or 'yok'}"
+         + (" · DERLEME HATASI" if summary["derleme_hatası"] else "") + ("" if parsed else " · SONUÇ DOSYASI YOK")
+         + (f" · {', '.join(summary['owned_test_mongo'])}" if summary["owned_test_mongo"] else ""))
+    return summary
 
 
 def run_dotnet(label: str, argv_tail: list, trx_name: str) -> dict:
@@ -427,37 +694,38 @@ def run_dotnet(label: str, argv_tail: list, trx_name: str) -> dict:
     shown = ["DITEN_TEST_MONGOD=" + MONGOD, "dotnet", "test", *argv_tail, "--logger", f"trx;LogFileName={rel(trx_name)}"]
     emit(f"dotnet test ({label}) → {rel(trx_name)}")
     started = time.time()
-    code = run_child(f"dotnet test ({label})", argv, child_env(), log, DOTNET_TIMEOUT, DOTNET_GRACE)
-    parsed = parse_trx(trx)
-    text = log.read_text(encoding="utf-8", errors="replace") if log.exists() else ""
-    results = parsed["tests"] if parsed else []
-    failed = sorted({short_name(r["ad"]) for r in results if r["sonuç"] not in ("Passed", "NotExecuted")})
-    summary = {
-        "komut": shown,
-        "dotnet_çıkış": code,
-        "süre_sn": round(time.time() - started, 1),
-        "trx": rel(trx_name) if trx.exists() else None,
-        "günlük": rel(log.name),
-        "trx_okundu": parsed is not None,
-        "derleme_hatası": bool(BUILD_ERROR.search(text)),
-        "toplam": len(results),
-        "geçen": sum(1 for r in results if r["sonuç"] == "Passed"),
-        "not_executed": sum(1 for r in results if r["sonuç"] == "NotExecuted"),
-        "kalan": failed,
-        "trx_sayaçları": parsed["counters"] if parsed else {},
-        "testler": results,
-    }
-    emit(f"  {label}: dotnet çıkış {code} · {summary['geçen']} / {summary['toplam']} geçti · NotExecuted "
-         f"{summary['not_executed']} · kalan: {', '.join(CODE_OF.get(n, n) for n in failed) or 'yok'}"
-         + (" · DERLEME HATASI" if summary["derleme_hatası"] else "") + ("" if parsed else " · TRX yok"))
+    code = run_child(f"dotnet test ({label})", argv, child_env(), log, DOTNET_TIMEOUT, CHILD_GRACE)
+    summary = summarize(label, shown, code, started, trx_name, log, parse_trx(trx), rel(trx_name) if trx.exists() else None)
+    summary["dotnet_çıkış"] = code
     return summary
 
 
-def project_test(pkey: str, label: str, trx_name: str) -> dict:
-    summary = run_dotnet(label, [PROJECTS[pkey], "-c", "Debug", "--filter", FILTER], trx_name)
+def run_unittest(label: str, log_name: str) -> dict:
+    """python3 -m unittest discover -v (yalnız AC-T9 test dosyası) → summary."""
+    log = OUT_ABS / log_name
+    if log.exists():
+        raise Stop(2, f"DURUR — {rel(log_name)} zaten var; her koşu yeni dosyaya yazar")
+    argv = [sys.executable, *PY_ARGV]
+    shown = ["DITEN_TEST_MONGOD=" + MONGOD, "PYTHONDONTWRITEBYTECODE=1", "python3", *PY_ARGV]
+    emit(f"unittest ({label}) → {rel(log_name)}")
+    started = time.time()
+    code = run_child(f"unittest ({label})", argv, child_env(), log, PY_TIMEOUT, CHILD_GRACE)
+    text = log.read_text(encoding="utf-8", errors="replace") if log.exists() else ""
+    return summarize(label, shown, code, started, log_name, log, parse_unittest(text), None)
+
+
+def run_project(pkey: str, label: str, stem: str) -> dict:
+    name = artefact(stem, pkey)
+    if pkey == "py":
+        return run_unittest(label, name)
+    return run_dotnet(label, [PROJECTS[pkey], "-c", "Debug", "--filter", FILTER], name)
+
+
+def project_test(pkey: str, label: str, stem: str) -> dict:
+    summary = run_project(pkey, label, stem)
     results = summary["testler"]
     summary["proje"] = PROJECTS[pkey]
-    summary["süzgeç"] = FILTER
+    summary["süzgeç"] = FILTER if pkey in DOTNET_PROJECTS else " ".join(PY_ARGV)
     summary["adlandırılmış"] = {c: {"test": n, "sonuç": outcome_of(results, n)} for c, (p, n) in TESTS.items() if p == pkey}
     classes = {}
     for cls in REQUIRED_CLASSES[pkey]:
@@ -469,8 +737,8 @@ def project_test(pkey: str, label: str, trx_name: str) -> dict:
 
 
 def green(s: dict | None, base_total: int | None = None) -> bool:
-    return bool(s and s["dotnet_çıkış"] == 0 and s["trx_okundu"] and not s["derleme_hatası"] and s["toplam"] > 0
-                and not s["kalan"] and s["not_executed"] == 0
+    return bool(s and s["çıkış"] == 0 and s["trx_okundu"] and not s["derleme_hatası"] and s["toplam"] > 0
+                and not s["kalan"] and s["not_executed"] == 0 and not s["owned_test_mongo"]
                 and all(v["sonuç"] == "Passed" for v in s["adlandırılmış"].values())
                 and all(v["hepsi_geçti"] for v in s["zorunlu_sınıflar"].values())
                 and (base_total is None or s["toplam"] == base_total))
@@ -480,25 +748,37 @@ def test_step(key: str, label: str, prefix: str) -> bool:
     out = {}
     STATE[key] = out
     base = STATE.get("tests") if key != "tests" else None
-    for p in PROJECTS:
-        load = load_gate(f"{label} {p}")
-        s = project_test(p, f"{label} {p}", f"{prefix}-{p}.trx")
-        s["yük_1dk"] = round(load, 2)
-        s["yeşil"] = green(s, base[p]["toplam"] if base else None)
-        out[p] = s
-        emit(f"  {label} {p}: {'YEŞİL' if s['yeşil'] else 'KIRMIZI'}")
-    write_json(f"{prefix}-summary.json", {"süzgeç": FILTER, "projeler": out,
-                                          "yeşil": all(s["yeşil"] for s in out.values())})
+    try:
+        for p in PROJECTS:
+            load = load_gate(f"{label} {p}")
+            s = project_test(p, f"{label} {p}", prefix)
+            s["yük_1dk"] = round(load, 2)
+            s["yeşil"] = green(s, base[p]["toplam"] if base else None)
+            out[p] = s
+            emit(f"  {label} {p}: {'YEŞİL' if s['yeşil'] else 'KIRMIZI'}")
+            if not s["yeşil"] and s["owned_test_mongo"]:
+                raise Stop(2, f"DURUR — kendi mongod'u yok ({label} {p}: {', '.join(s['owned_test_mongo'])}); Mongo testleri "
+                              "koşmadı, kırmızı ürün kırmızısı sayılmaz")
+    finally:
+        write_json(f"{prefix}-summary.json", {"süzgeç": FILTER, "py": " ".join(PY_ARGV), "projeler": out,
+                                              "yeşil": len(out) == len(PROJECTS) and all(s["yeşil"] for s in out.values())})
     return all(s["yeşil"] for s in out.values())
 
 
 # ── sabotage ──────────────────────────────────────────────────────────────────────────────────────────────────────
+def find_line(text: str, anchor: str) -> list:
+    return [i for i, l in enumerate(text.splitlines(keepends=True)) if l.strip() == anchor]
+
+
 def plan_edits(sab: Sabotage) -> tuple:
     """Every anchor is checked before any byte is written: a missing anchor stops with nothing changed."""
     originals, texts, notes = {}, {}, []
     for e in sab.edits:
         if e.path not in texts:
-            raw = (ROOT / e.path).read_bytes()
+            try:
+                raw = (ROOT / e.path).read_bytes()
+            except OSError:
+                raise Stop(2, f"DURUR — çapa yok: sabotaj {sab.key}, {e.path} dosyası yok")
             try:
                 texts[e.path] = raw.decode("utf-8")
             except UnicodeDecodeError:
@@ -506,17 +786,31 @@ def plan_edits(sab: Sabotage) -> tuple:
             originals[e.path] = raw
         original_text = originals[e.path].decode("utf-8")
         current = texts[e.path]
-        for where, text in (("dosyada", original_text), ("önceki değişiklikten sonra", current)):
-            n = text.count(e.anchor)
-            if n != 1:
-                raise Stop(2, f"DURUR — çapa yok: sabotaj {sab.key}, {e.path} {where} {n} kez "
-                              f"(tam 1 olmalı): {e.anchor.strip()[:90]!r}")
         if e.anchor.count(e.old) != 1:
             raise Stop(2, f"DURUR — çapa yok: sabotaj {sab.key}, değişen metin çapada {e.anchor.count(e.old)} kez (tam 1)")
-        line = original_text.count("\n", 0, original_text.index(e.anchor)) + 1
-        texts[e.path] = current.replace(e.anchor, e.anchor.replace(e.old, e.new, 1), 1)
-        notes.append({"dosya": e.path, "çapa_satırı": line, "çapa": e.anchor.rstrip("\n"),
-                      "değişiklik": {"eski": e.old, "yeni": e.new}})
+        if e.line:
+            for where, text in (("dosyada", original_text), ("önceki değişiklikten sonra", current)):
+                n = len(find_line(text, e.anchor))
+                if n != 1:
+                    raise Stop(2, f"DURUR — çapa yok: sabotaj {sab.key}, {e.path} {where} {n} satır "
+                                  f"(tam 1 olmalı): {e.anchor[:90]!r}")
+            index = find_line(current, e.anchor)[0]
+            lines = current.splitlines(keepends=True)
+            if lines[index].count(e.old) != 1:
+                raise Stop(2, f"DURUR — çapa yok: sabotaj {sab.key}, değişen metin satırda {lines[index].count(e.old)} kez")
+            lines[index] = lines[index].replace(e.old, e.new, 1)
+            texts[e.path] = "".join(lines)
+            line = find_line(original_text, e.anchor)[0] + 1
+        else:
+            for where, text in (("dosyada", original_text), ("önceki değişiklikten sonra", current)):
+                n = text.count(e.anchor)
+                if n != 1:
+                    raise Stop(2, f"DURUR — çapa yok: sabotaj {sab.key}, {e.path} {where} {n} kez "
+                                  f"(tam 1 olmalı): {e.anchor.strip()[:90]!r}")
+            line = original_text.count("\n", 0, original_text.index(e.anchor)) + 1
+            texts[e.path] = current.replace(e.anchor, e.anchor.replace(e.old, e.new, 1), 1)
+        notes.append({"dosya": e.path, "çapa_türü": "satır" if e.line else "blok", "çapa_satırı": line,
+                      "çapa": e.anchor.rstrip("\n"), "değişiklik": {"eski": e.old, "yeni": e.new}})
     modified = {p: t.encode("utf-8") for p, t in texts.items()}
     for p in modified:
         if modified[p] == originals[p]:
@@ -569,8 +863,7 @@ def sabotage_project(sab: Sabotage, pkey: str) -> dict:
         for path, data in modified.items():
             PENDING[path] = originals[path]
             (ROOT / path).write_bytes(data)
-        result = run_dotnet(f"sabotaj {sab.key} {pkey}", [PROJECTS[pkey], "-c", "Debug", "--filter", FILTER],
-                            f"sabotage-{sab.key}-{pkey}.trx")
+        result = run_project(pkey, f"sabotaj {sab.key} {pkey}", f"sabotage-{sab.key}")
     finally:
         left = restore_all()
     if left:
@@ -581,6 +874,9 @@ def sabotage_project(sab: Sabotage, pkey: str) -> dict:
     if stray or any(diffs.values()):
         raise Stop(2, f"DURUR — sabotaj {sab.key} {pkey} geri alındıktan sonra fark var: "
                       f"{(stray or [p for p, c in diffs.items() if c])[0][:80]}")
+    if result["owned_test_mongo"]:
+        raise Stop(2, f"DURUR — sabotaj {sab.key} {pkey}: kendi mongod'u yok ({', '.join(result['owned_test_mongo'])}); "
+                      "kırmızı mongod'dan, sabotajdan değil")
     base_total = STATE["tests"][pkey]["toplam"]
     expected = sorted(TESTS[c][1] for c in sab.expected if TESTS[c][0] == pkey)
     seen = result["kalan"]
@@ -594,11 +890,11 @@ def sabotage_project(sab: Sabotage, pkey: str) -> dict:
         failed_args = [args_of(r["ad"]) for r in result["testler"]
                        if short_name(r["ad"]) == name and r["sonuç"] not in ("Passed", "NotExecuted")]
         for tok in tokens:
-            if not any(re.search(rf"\b{tok}\b", a, re.I) for a in failed_args):
+            if not any(re.search(rf"\b{re.escape(tok)}\b", a, re.I) for a in failed_args):
                 missing_rows.append(f"{name}[{tok}]")
-    held = bool(valid and not missing and not missing_rows)
+    held = bool(valid and expected and not missing and not missing_rows)
     entry.update({
-        "trx": result["trx"], "günlük": result["günlük"], "dotnet_çıkış": result["dotnet_çıkış"],
+        "trx": result["trx"], "günlük": result["günlük"], "çıkış": result["çıkış"],
         "derleme_hatası": result["derleme_hatası"], "trx_okundu": result["trx_okundu"],
         "geçen": result["geçen"], "toplam": result["toplam"], "taban_toplamı": base_total,
         "beklenen_testler": expected, "görülen_testler": seen,
@@ -606,7 +902,7 @@ def sabotage_project(sab: Sabotage, pkey: str) -> dict:
         "tuttu": held,
     })
     if not valid:
-        entry["not"] = "derleme hatası, TRX'siz koşu ya da toplam taban toplamından farklı — kırmızı sayılmaz"
+        entry["not"] = "derleme hatası, sonuç dosyasız koşu ya da toplam taban toplamından farklı — kırmızı sayılmaz"
     emit(f"  sabotaj {sab.key} {pkey}: beklenen {', '.join(CODE_OF[n] for n in expected)} · görülen "
          f"{', '.join(CODE_OF.get(n, n) for n in seen) or 'yok'} · {result['geçen']} / {result['toplam']} · "
          f"{'TUTTU' if held else 'TUTMADI'}")
@@ -628,52 +924,115 @@ def sabotage_step() -> None:
             entry["tuttu"] = all(v["tuttu"] for v in entry["projeler"].values()) and len(entry["projeler"]) == len(sab.projects)
     finally:
         write_json("sabotage-summary.json", {
-            "kaynak": "execution/domains/master-data-management/work-packs/prompts/MDM-0220-DL1-v1.4.md DOĞRULA 8–14 (S1a…S6)",
-            "süzgeç": FILTER, "ölçüt": "adı verilen testler en az Failed kümesinde; toplam = taban toplamı; derleme hatası kırmızı sayılmaz",
+            "kaynak": f"{PROMPT} Sabotajlar (S1a…S6, T6a…T13b) · paket {PACK} §22.4",
+            "süzgeç": FILTER, "py": " ".join(PY_ARGV),
+            "ölçüt": "adı verilen testler en az Failed kümesinde; toplam = taban toplamı; derleme hatası ve "
+                     "OWNED_TEST_MONGO_* kırmızı sayılmaz",
             "ölçülen": sum(1 for e in entries if "tuttu" in e), "tanımlı": len(SABOTAGES),
             "hepsi_tuttu": len(entries) == len(SABOTAGES) and all(e.get("tuttu") for e in entries),
             "sabotajlar": entries,
         })
 
 
-# ── scope ─────────────────────────────────────────────────────────────────────────────────────────────────────────
+# ── scope (KAPSAM, AC-T10) ─────────────────────────────────────────────────────────────────────────────────────────
 def allowed(path: str) -> bool:
     return path in ALLOWED_FILES or path.startswith(ALLOWED_PREFIXES)
+
+
+def diff_lines(base: str, path: str) -> tuple:
+    """(eklenen satırlar, silinen satır sayısı) — `git diff -U0 base HEAD -- path`."""
+    added, removed = [], 0
+    for l in git("diff", "-U0", "--no-color", base, "HEAD", "--", path).splitlines():
+        if l.startswith("+++") or l.startswith("---"):
+            continue
+        if l.startswith("+"):
+            added.append(l[1:])
+        elif l.startswith("-"):
+            removed += 1
+    return added, removed
+
+
+def code_lines(lines: list) -> list:
+    return [l for l in lines if l.strip() and not l.strip().startswith("//")]
+
+
+def file_checks(base: str) -> dict:
+    checks = {}
+    added, removed = diff_lines(base, ARCH_TEST)
+    real = code_lines(added)
+    checks["AuditTrailStandardTests.cs"] = {
+        "silinen_satır": removed, "yorum_dışı_eklenen": real,
+        "geçti": removed == 0 and len(real) == 1 and f'"{TRAIL}"' in real[0] and '"Diten.MdmService"' in real[0]}
+    added, removed = diff_lines(base, LEDGER)
+    rows = [l for l in added if l.strip().startswith(f"| {TRAIL} |")]
+    checks["Diten.MdmService.md"] = {
+        "silinen_satır": removed, "iz_satırları": rows,
+        "geçti": removed == 0 and len(rows) == 1 and rows[0].strip() == LEDGER_ROW}
+    added, removed = diff_lines(base, PERSIST_DI)
+    real = code_lines(added)
+    checks["DependencyInjection.cs"] = {
+        "silinen_satır": removed, "yorum_dışı_eklenen": real,
+        "geçti": removed == 0 and len(real) == 1 and "ILegalEntityApprovalStatusBackfillStore" in real[0]
+                 and "AddScoped" in real[0]}
+    added, removed = diff_lines(base, PROGRAM)
+    calls = [l for l in added if l.strip() == L_CALL]
+    checks["Program.cs"] = {
+        "silinen_satır": removed, "başlangıç_çağrısı": len(calls),
+        "geçti": removed == 0 and len(calls) == 1}
+    return checks
 
 
 def scope_step() -> None:
     head = git("rev-parse", "HEAD").strip()
     script_commit = git("log", "-1", "--format=%H", "--", SCRIPT).strip()
-    code_commits = (git("log", "--reverse", "--format=%H", f"{script_commit}..HEAD", "--", MODELS).split()
+    code_commits = (git("log", "--reverse", "--format=%H", f"{script_commit}..HEAD", "--", *CODE_PATHS).split()
                     if script_commit else [])
     base = git("rev-parse", f"{code_commits[0]}^").strip() if code_commits else ""
-    names, dm, commits, script_at_base, script_same, prompt_head_ancestor = [], [], [], False, False, None
+    names, status, commits, checks = [], {}, [], {}
+    script_at_base = script_same = pack_ok = False
     if base:
-        names = [p for p in git("diff", "--name-only", base, "HEAD").splitlines() if p]
-        dm = [p for p in git("diff", "--diff-filter=DM", "--name-only", base, "HEAD", "--", TESTS_PREFIX).splitlines() if p]
+        for l in git("diff", "--no-renames", "--name-status", base, "HEAD").splitlines():
+            parts = l.split("\t")
+            if len(parts) >= 2:
+                status[parts[-1]] = parts[0][:1]
+                names.append(parts[-1])
         commits = [l for l in git("log", "--format=%H %s", f"{base}..HEAD").splitlines() if l]
         script_at_base = git_code("cat-file", "-e", f"{base}:{SCRIPT}") == 0
         script_same = git_code("diff", "--quiet", base, "HEAD", "--", SCRIPT) == 0
-        prompt_head_ancestor = git_code("merge-base", "--is-ancestor", PROMPT_EXPECTED_HEAD, base) == 0
+        shown = subprocess.run(["git", "-C", str(ROOT), "cat-file", "blob", f"{base}:{PACK}"], cwd=ROOT,
+                               capture_output=True, timeout=120, env=dict(os.environ, GIT_OPTIONAL_LOCKS="0"))
+        pack_ok = (shown.returncode == 0 and sha256(shown.stdout) == PACK_SHA256
+                   and sha256((ROOT / PACK).read_bytes()) == PACK_SHA256)
+        checks = file_checks(base)
     outside = [p for p in names if not allowed(p)]
-    src = [p for p in names if p.startswith(SRC_PREFIX)]
-    ok = bool(base) and not outside and src == [MODELS] and not dm and script_at_base and script_same
+    wrong_kind = sorted([p for p in NEW_FILES if p in status and status[p] != "A"]
+                        + [p for p in MODIFIED_FILES if p in status and status[p] != "M"]
+                        + [p for p in names if p.startswith(TESTS_PREFIX) and status.get(p) != "A"])
+    missing = [p for p in ALLOWED_FILES if p not in status]
+    protected = [p for p in PROTECTED_UNCHANGED if p in status]
+    recovery = [p for p in names if p.startswith(SRC_PREFIX) and p.endswith("RecoveryRunner.cs")]
+    ok = (bool(base) and not outside and not wrong_kind and not missing and not protected and not recovery
+          and script_at_base and script_same and pack_ok and bool(checks) and all(c["geçti"] for c in checks.values()))
     scope = {
         "head": head, "betiği_son_değiştiren_commit": script_commit or None,
         "kod_commitleri": code_commits, "taban": base or None,
-        "taban_kuralı": "betiği son değiştiren commit'ten sonra LegalEntityModels.cs'e dokunan en eski commit'in ebeveyni "
-                        "(talimat: kod commit'inin ebeveyni = Expected HEAD)",
-        "talimat_v1_1_expected_head": PROMPT_EXPECTED_HEAD, "talimat_head_tabanın_atası": prompt_head_ancestor,
-        "commitler": commits, "değişen_yollar": names,
-        "izinli": {"dosyalar": list(ALLOWED_FILES), "önekler": list(ALLOWED_PREFIXES)},
-        "izinli_dışı": outside, "src_değişen": src, "tests_silinen_ya_da_değişen": dm,
+        "taban_kuralı": "betiği son değiştiren commit'ten sonra İzinli kod / test yollarına dokunan en eski commit'in "
+                        "ebeveyni (talimat: kod commit'inin ebeveyni = Expected HEAD)",
+        "commitler": commits, "değişen_yollar": {p: status[p] for p in names},
+        "izinli": {"yeni_dosyalar_A": list(NEW_FILES), "değişen_dosyalar_M": list(MODIFIED_FILES),
+                   "önekler": list(ALLOWED_PREFIXES), "tests_altında": "yalnız A"},
+        "izinli_dışı": outside, "yanlış_tür": wrong_kind, "eksik_izinli_dosya": missing,
+        "korunan_değişen": protected, "recovery_runner_adlı": recovery,
+        "dosya_denetimleri": checks,
+        "paket_sha256": {"beklenen": PACK_SHA256, "tabanda_ve_headde": pack_ok},
         "betik_tabanda_var": script_at_base, "betik_taban_head_aynı": script_same,
         "geçti": ok,
     }
     STATE["scope"] = scope
     write_json("diff-scope.json", scope)
-    emit(f"kapsam: taban {base[:12] or 'YOK'} · {len(names)} yol · izinli dışı {len(outside)} · src {src or '[]'} · "
-         f"tests D/M {len(dm)} · {'TUTTU' if ok else 'TUTMADI'}")
+    emit(f"kapsam: taban {base[:12] or 'YOK'} · {len(names)} yol · izinli dışı {len(outside)} · yanlış tür {len(wrong_kind)} · "
+         f"eksik {len(missing)} · dosya denetimi {sum(1 for c in checks.values() if c['geçti'])}/{len(checks)} · "
+         f"{'TUTTU' if ok else 'TUTMADI'}")
 
 
 # ── known failures ─────────────────────────────────────────────────────────────────────────────────────────────────
@@ -734,7 +1093,7 @@ def ac_t5_step() -> None:
     argv = ["dotnet", "build", API_SRC, "-c", "Debug"]
     emit(f"dotnet build → {rel('build-api.log')}")
     started = time.time()
-    code = run_child("dotnet build", argv, child_env(), log, DOTNET_TIMEOUT, DOTNET_GRACE)
+    code = run_child("dotnet build", argv, child_env(), log, DOTNET_TIMEOUT, CHILD_GRACE)
     text = log.read_text(encoding="utf-8", errors="replace")
     build = {"komut": argv, "çıkış": code, "süre_sn": round(time.time() - started, 1), "yük_1dk": round(load, 2),
              "günlük": rel("build-api.log"), "derleme_hatası": bool(BUILD_ERROR.search(text))}
@@ -766,7 +1125,7 @@ def smoke_step() -> None:
             s = run_dotnet(f"duman {name}", [project, "--filter", flt], f"smoke-{name}.trx")
             s["yük_1dk"] = round(load, 2)
             s["proje"], s["süzgeç"] = project, flt
-            s["yeşil"] = (s["dotnet_çıkış"] == 0 and s["trx_okundu"] and not s["derleme_hatası"] and s["toplam"] > 0
+            s["yeşil"] = (s["çıkış"] == 0 and s["trx_okundu"] and not s["derleme_hatası"] and s["toplam"] > 0
                           and not s["kalan"])
             runs[name] = s
     finally:
@@ -784,13 +1143,24 @@ def verdict_of(measured: bool, ok: bool) -> str:
     return "geçti" if measured and ok else ("kaldı" if measured else "ölçülmedi")
 
 
+RUNS = (("tests", "tests"), ("final", "tests-final"))
+
+
 def tests_part(codes: tuple) -> tuple:
-    runs = (("tests", "tests"), ("final", "tests-final"))
-    measured = all(STATE.get(k) and len(STATE[k]) == len(PROJECTS) for k, _ in runs)
+    measured = all(STATE.get(k) and len(STATE[k]) == len(PROJECTS) for k, _ in RUNS)
     ok = measured and all(STATE[k][TESTS[c][0]]["yeşil"] and STATE[k][TESTS[c][0]]["adlandırılmış"][c]["sonuç"] == "Passed"
-                          for k, _ in runs for c in codes)
-    evidence = [{"artefakt": rel(f"{prefix}-{TESTS[c][0]}.trx"), "test": TESTS[c][1], "özet": rel(f"{prefix}-summary.json")}
-                for _, prefix in runs for c in codes]
+                          for k, _ in RUNS for c in codes)
+    evidence = [{"artefakt": rel(artefact(prefix, TESTS[c][0])), "test": TESTS[c][1], "özet": rel(f"{prefix}-summary.json")}
+                for _, prefix in RUNS for c in codes]
+    return measured, ok, evidence
+
+
+def project_part(pkey: str) -> tuple:
+    """Bir projenin taban ve son koşusu yeşil (zorunlu sınıflar koştu ve geçti)."""
+    measured = all(STATE.get(k) and pkey in STATE[k] for k, _ in RUNS)
+    ok = measured and all(STATE[k][pkey]["yeşil"] for k, _ in RUNS)
+    evidence = [{"artefakt": rel(artefact(prefix, pkey)), "satır": f"zorunlu_sınıflar ({', '.join(REQUIRED_CLASSES[pkey])})",
+                 "özet": rel(f"{prefix}-summary.json")} for _, prefix in RUNS]
     return measured, ok, evidence
 
 
@@ -804,19 +1174,29 @@ def sabotage_part(ac: str) -> tuple:
     evidence = [{"artefakt": rel("sabotage-summary.json"), "satır": f"sabotajlar[{', '.join(keys)}].tuttu"}]
     for s in SABOTAGES:
         if s.key in keys:
-            evidence += [{"artefakt": rel(f"sabotage-{s.key}-{p}.trx"), "test": "outcome=Failed: " + ", ".join(
+            evidence += [{"artefakt": rel(artefact(f"sabotage-{s.key}", p)), "test": "outcome=Failed: " + ", ".join(
                 TESTS[c][1] for c in s.expected if TESTS[c][0] == p)} for p in s.projects]
     return measured, ok, evidence
 
 
-def ac_entry(ac: str, criterion: str, codes: tuple, extra: tuple = None) -> dict:
-    tm, tok, tev = tests_part(codes)
-    sm, sok, sev = sabotage_part(ac)
-    measured, ok, ev = tm and sm, tok and sok, tev + sev
-    if extra is not None:
-        em, eok, eev = extra
-        measured, ok, ev = measured and em, ok and eok, ev + eev
+def combine(*parts: tuple) -> tuple:
+    return (all(p[0] for p in parts), all(p[1] for p in parts), [e for p in parts for e in p[2]])
+
+
+def ac_entry(ac: str, criterion: str, codes: tuple, *extra: tuple) -> dict:
+    measured, ok, ev = combine(tests_part(codes), sabotage_part(ac), *extra)
     return {"ölçüt": criterion, "sonuç": verdict_of(measured, ok), "kanıt": ev}
+
+
+def scope_part() -> tuple:
+    scope = STATE.get("scope")
+    return scope is not None, bool(scope and scope["geçti"]), [{"artefakt": rel("diff-scope.json"), "satır": "geçti"}]
+
+
+def build_part() -> tuple:
+    t5 = STATE.get("ac_t5")
+    return (t5 is not None, bool(t5 and t5["derleme"]["geçti"]),
+            [{"artefakt": rel("build-api.log"), "satır": "çıkış (ac-t5-summary.json derleme.çıkış)"}])
 
 
 def ac_table() -> dict:
@@ -836,7 +1216,7 @@ def ac_table() -> dict:
     acs["AC-T4"] = ac_entry("AC-T4", "MDM WP kısmı (kabul şartı): LegalEntityLookupConsumerReadFormTests yeşil ve S5 / S6 "
                                      "kırmızı; var olan MdmService testleri süzgeçte değişmeden geçer (taban ve son koşu "
                                      "yeşil, LegalEntityReferenceValidationTests ve LegalEntitiesControllerPermissionTests "
-                                     "koştu ve geçti); known_failures check mdm-app / mdm-api çıkış 0",
+                                     "koştu ve geçti); known_failures check mdm-app / mdm-api / mimari çıkış 0",
                             ("R1", "R2"), (kf_measured, kf_ok, kf_ev))
     t5 = STATE.get("ac_t5")
     acs["AC-T5"] = {"ölçüt": "dotnet build MdmService Api çıkış 0; git grep LegalEntityLookupDto taramasında tek yapım "
@@ -845,6 +1225,31 @@ def ac_table() -> dict:
                     "kanıt": [{"artefakt": rel("build-api.log"), "satır": "çıkış (ac-t5-summary.json derleme.çıkış)"},
                               {"artefakt": rel("ac-t5-grep.txt"), "satır": "tümü"},
                               {"artefakt": rel("ac-t5-summary.json"), "satır": "tarama.yapım_yerleri"}]}
+    acs["AC-T6"] = ac_entry("AC-T6", "aktarım kuralı (kapsam kararı-02) gerçek mongod'da, on tohum satırı; kiracılar arası "
+                                     "komut 409 ve satır 10 değişmez; ikinci koşu 0 satır, kiracı başına bir işaret; "
+                                     "T6a…T6f kırmızı", ("B1", "B2", "B3"))
+    acs["AC-T7"] = ac_entry("AC-T7", "DRAFT penceresi yok (gönderilen host, ilk yanıt APPROVED); başlangıçta depo hatası → "
+                                     "host açılmaz; bakım kapalı Development kipi alanı yok bırakır; T7a / T7b kırmızı",
+                            ("M1", "M2", "M3"))
+    acs["AC-T8"] = ac_entry("AC-T8", "gerçek MediatR hattında aktarım başına bir sistem denetim iletimi; uygulanamaz çağrıda "
+                                     "iletim yok; iki çalıştırıcı (bilgi); AuditTrailStandardTests geçer; T8a / T8b kırmızı",
+                            ("U1", "U2", "U3"), project_part("arch"))
+    acs["AC-T9"] = ac_entry("AC-T9", "sayım betiği salt-okunur ve doğru (durağan AST testi, tek kullanımlık mongod'da "
+                                     "--dry-run / --verify / --tenant, çıkış 0 / 2 / 3 / 4, dbHash eşit, parola sızmaz); "
+                                     "T9a…T9c kırmızı", tuple(f"C{n}" for n in range(1, 11)))
+    acs["AC-T10"] = ac_entry("AC-T10", "KAPSAM kapısı (yalnız §22.3 İzinli yollar, korunan dosyalar ve var olan test "
+                                       "dosyaları değişmedi, tek AcceptedTrails girdisi, RecoveryRunner adı yok); "
+                                       "ProductLegalEntityScopeWriteAdmissionContractTests değişmeden geçer; MdmService "
+                                       "derlemesi yeşil", ("P1",), scope_part(), build_part())
+    acs["AC-T11"] = ac_entry("AC-T11", "kiracı başına tek seferlik aktarım: işaretli kiracıda geç satırlar DRAFT kalır, "
+                                       "yarıda kalan koşu işaret yazmaz, silinen işaret yeniden aktarır, yeniden aktarım "
+                                       "ikinci makbuz yazar; T11a / T11b kırmızı", ("O1", "O2", "O3", "O4"))
+    acs["AC-T12"] = ac_entry("AC-T12", "oluşturma her zaman APPROVED (işleyici ve POST; altı istek durumu, 201, öğe 3, "
+                                       "etkinleştirme sonrası lookup APPROVED); T12 kırmızı (omitted, null, DRAFT, "
+                                       "Rejected, 7)", ("K1", "K2"))
+    acs["AC-T13"] = ac_entry("AC-T13", "aynı işlemde kalıcı makbuz: aktarım başına tam bir makbuz, makbuz hatası satırı "
+                                       "uygun bırakır, işlem yoksa hiçbir şey yazılmaz; AuditTrailStandardTests geçer; "
+                                       "T13a / T13b kırmızı", ("Q1", "Q2", "Q3", "Q4"), project_part("arch"))
     return acs
 
 
@@ -862,8 +1267,9 @@ def usage_problem(out: str) -> str | None:
     extra = sorted(p.name for p in (ROOT / out).iterdir() if p.name not in RUN_RECORD_FILES)
     if extra:
         return f"--out-dir yeni değil (içinde {extra[0]}) — her koşu yeni bir dizine yazar"
-    needed = ({TESTS[c][1].split(".")[0] for s in SABOTAGES for c in s.expected}
-              | {n.split(".")[0] for _, n in TESTS.values()} | {c for cs in REQUIRED_CLASSES.values() for c in cs})
+    needed = ({TESTS[c][1].split(".")[0] for s in SABOTAGES for c in s.expected if TESTS[c][0] in DOTNET_PROJECTS}
+              | {n.split(".")[0] for p, n in TESTS.values() if p in DOTNET_PROJECTS}
+              | {c for p, cs in REQUIRED_CLASSES.items() if p in DOTNET_PROJECTS for c in cs})
     uncovered = sorted(c for c in needed if f"FullyQualifiedName~.{c}." not in FILTER.split("|"))
     if uncovered:
         return "süzgeç şu sınıfları seçmiyor: " + ", ".join(uncovered)
@@ -873,6 +1279,8 @@ def usage_problem(out: str) -> str | None:
         return "dotnet bulunamadı"
     if not os.access(MONGOD, os.X_OK):
         return f"{MONGOD} yok ya da çalıştırılamıyor"
+    if importlib.util.find_spec("pymongo") is None:
+        return f"pymongo bu python'da yok ({sys.executable}) — AC-T9 canlı testleri koşamaz (paket F: AC-T9 'koşmadı')"
     return None
 
 
@@ -886,7 +1294,7 @@ def on_signal(signum, _frame):
 def main() -> int:
     global OUT, OUT_ABS
     ap = argparse.ArgumentParser(prog="mdm_0220_dl1_accept.py",
-                                 description="MDM-0220-DL1 tek koşuluk kabul kanıtı (MOD-0220 §22 AC-T1…AC-T5)")
+                                 description="MDM-0220-DL1 tek koşuluk kabul kanıtı (MOD-0220 §22 AC-T1…AC-T13; talimat v1.5)")
     ap.add_argument("--out-dir", required=True)
     args = ap.parse_args()
 
@@ -904,7 +1312,7 @@ def main() -> int:
     code, verdict = 0, ""
     script_sha = sha256((ROOT / SCRIPT).read_bytes())
     try:
-        emit(f"MDM-0220-DL1 kabul kanıtı · betik {SCRIPT} (sha256 {script_sha}) · repo HEAD "
+        emit(f"MDM-0220-DL1 kabul kanıtı (talimat v1.5) · betik {SCRIPT} (sha256 {script_sha}) · repo HEAD "
              + git("rev-parse", "HEAD").strip() + " · --out-dir " + OUT)
         stray = outside_out()
         if stray:
@@ -938,17 +1346,19 @@ def main() -> int:
         mongod_snapshot("mongod-after.txt")
     acs = ac_table()
     scope = STATE.get("scope")
-    gates = {"KAPSAM": {"ölçüt": "taban..HEAD yalnız İzinli yollar; src yalnız LegalEntityModels.cs; tests D/M yok; betik "
+    gates = {"KAPSAM": {"ölçüt": "taban..HEAD yalnız §22.3 İzinli yollar (yeni A / değişen M birebir), tests altında yalnız "
+                                 "yeni dosya, korunan dosyalar değişmedi, dosya denetimleri (tek AcceptedTrails girdisi, "
+                                 "tek defter satırı, tek depo kaydı, tek başlangıç çağrısı), paket 0227b308…, betik "
                                  "tabanda var ve değişmedi",
                         "sonuç": verdict_of(scope is not None, bool(scope and scope["geçti"])),
                         "kanıt": [{"artefakt": rel("diff-scope.json"), "satır": "geçti"}]}}
     failed = [k for k, v in list(acs.items()) + list(gates.items()) if v["sonuç"] != "geçti"]
     if code == 0 and failed:
         code, verdict = 1, "KIRMIZI — " + ", ".join(f"{k} {dict(acs, **gates)[k]['sonuç']}" for k in failed)
-    verdict = verdict or "KABUL KANITI YEŞİL — AC-T1…AC-T5"
+    verdict = verdict or "KABUL KANITI YEŞİL — AC-T1…AC-T13"
     smoke = STATE.get("smoke")
     write_json("summary.json", {
-        "betik": SCRIPT, "betik_sha256": script_sha,
+        "betik": SCRIPT, "betik_sha256": script_sha, "talimat": PROMPT, "paket_sha256": PACK_SHA256,
         "out_dir": OUT, "çıkış": code, "sonuç": verdict,
         "yük": STATE["loads"],
         "adımlar": {
@@ -958,7 +1368,8 @@ def main() -> int:
             "çapa_ön_denetimi": rel("anchors.json") if (OUT_ABS / "anchors.json").exists() else None,
             "sabotaj": ({"özet": rel("sabotage-summary.json"),
                          "ölçülen": sum(1 for e in STATE["sabotage"] if "tuttu" in e),
-                         "tuttu": sum(1 for e in STATE["sabotage"] if e.get("tuttu"))}
+                         "tuttu": sum(1 for e in STATE["sabotage"] if e.get("tuttu")),
+                         "tanımlı": len(SABOTAGES)}
                         if STATE.get("sabotage") is not None else None),
             "son": ({"özet": rel("tests-final-summary.json"), "yeşil": {p: s["yeşil"] for p, s in STATE["final"].items()}}
                     if STATE.get("final") else None),
@@ -974,6 +1385,8 @@ def main() -> int:
             "sonuç": ("ölçülmedi" if smoke is None else
                       {n: ("yeşil" if s["yeşil"] else "kırmızı") for n, s in smoke.items()}),
         },
+        "kapsam_dışı": "canlı / sürüm adımları (§22.5 sürüm sırası 1–8: işlem ön kontrolü, --dry-run / --verify sayımı, "
+                       "kısa dondurma, işaret silme çaresi) bu koşunun ve işçinin işi değildir",
         "sınır": "Kayıt yalnız bu koşuda bu sonuçların alındığını gösterir; sabotajın ölçütü ölçtüğünü ya da çapaların "
                  "talimatın tarif ettiği değişikliği seçtiğini kanıtlamaz (bağımsız inceleme).",
     })
