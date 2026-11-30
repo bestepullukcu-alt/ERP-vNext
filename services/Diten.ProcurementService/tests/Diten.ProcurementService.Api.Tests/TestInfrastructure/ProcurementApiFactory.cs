@@ -31,6 +31,7 @@ public sealed class ProcurementApiFactory(ProcurementMongoReplicaSet mongo, stri
         ["JwtSettings:Issuer"] = Issuer,
         ["JwtSettings:Audience"] = Issuer,
         ["Suppliers:Model"] = supplierModel,
+        ["Inventory:Mode"] = "Mock",   // MOD-0142-FU01: no Gateway behind these hosts (Mock is accepted only in Testing)
         ["CentralAudit:DispatcherEnabled"] = "false",
         ["PlatformRegistration:InternalApiKey"] = "",
         ["PlatformRegistration:BaseUrl"] = "",
