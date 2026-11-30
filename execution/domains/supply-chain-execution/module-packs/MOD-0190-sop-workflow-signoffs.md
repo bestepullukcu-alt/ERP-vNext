@@ -8,7 +8,7 @@ golden_reference: slim
 entity_base: EntityBase
 status: ready-for-dev
 approval_status: pending
-revision: "r2 (2026-11-25) — §22 composition uptake gate re-stated for Demand v2 after the MOD-0189 bound-run contract 1.0.0 was frozen (execution/domains/supply-chain-execution/work-packs/WP-MOD0189-BOUND-RUN-CONTRACT.md; owner decisions K-1…K-12, Beste, docs/records/decisions/2026-11/mod0188-demand-v2-field-names-owner-decisions-01.md; commit 66b165806). The gate stays BLOCKED; its DEMAND v1.1 criterion and the 'MOD-0188 reserved / planned, no pack' bullet stay as r1 text and are read through the r2 gate (G-1…G-6). New §25 changelog. No r1 business rule, AC, owned path or hash changed. r1 (text at HEAD d4377ac56, LF sha256 eb942e08…) — owner-promoted isolated pack with §21–§24; revision label given retroactively by r2. r2 is a draft: no independent review (CT-APR-02) and no version-bound approval row (CT-APR-01, approver Beste) yet; it grants no code scope."
+revision: "r3 (2026-11-30) — owner decisions on the Demand v2 uptake gate recorded (docs/records/decisions/2026-11/ct-owner-decisions-2026-11-30-02.md item 1; Beste; commit 11a00dba2): G-2 mapping (demandPlanId = revisionId, demandPlanVersion = contentVersion, stateVersion not carried), G-3 no new SANDOP-CAPACITY version and a prefixed sourceChecksum text MOD0188-CANONICAL-2/SHA-256:<digest> (the canonical contract is 3.1.0, not 3.0.0 as the r2 gate row wrote), G-4 read through the Gateway with the user token under demand.plans.consume, G-6 Superseded keeps the sign-off valid with a notice and Invalidated flags it and requires a new sign-off. New Teslim dilimleri table (DL-1…DL-3) and new §26 (DL-3); §22 gate rows G-2, G-3, G-4, G-6 closed; the gate stays BLOCKED on G-1 and G-5. No r1 business rule, AC, owned path or pinned hash changed. r2 (2026-11-25, commit 103c6b2fe, LF sha256 ade0fc91…) — Demand v2 uptake gate restated; stayed a draft with no approval row; r3 replaces it. r1 (text at HEAD d4377ac56, LF sha256 eb942e08…) — owner-promoted isolated pack with §21–§24. r3 is a draft: no independent review (CT-APR-02) and no version-bound approval row (CT-APR-01, approver Beste) yet; it grants no code scope."
 status_note: "Owner-promoted isolated pack 6a57769c… (2026-09-22) bound to CT-accepted bounded work package MVP6-MOD0190-401-DISPOSITION-CT-02 (§22). Common-checkout integration, gateway/shared registration, live DEMAND/Workflow/Event Bus, UI, E5/G5 and rollout remain open."
 owner: supply-chain-execution / control-tower
 branch: feature/mvp6-logistics
@@ -26,6 +26,18 @@ form_field_count: 5
 >
 > **ASSUMPTION:** UI journeys and form fields are not sufficiently defined, so the initial slice uses `shell: none` and
 > `golden_reference: none`. Any UI requires an approved revision or follow-up pack.
+
+> **r3 (2026-11-30, draft):** the owner decisions of `docs/records/decisions/2026-11/ct-owner-decisions-2026-11-30-02.md` item 1 (Beste; G-2, G-3, G-4, G-6; questions and measured reasons in `docs/records/decisions/2026-11/demand-v2-open-questions-plain-2026-11-27.md`) are recorded in §22 and in the new §26. The composition uptake gate stays BLOCKED on G-1 and G-5. This revision grants no code scope: it needs its own independent review (CT-APR-02) and approval row (CT-APR-01).
+
+## Teslim dilimleri
+
+| dilim | ad | kapsadığı bölümler | gerekli kanıt seviyesi | plan yetenek kimliği | plan MVP |
+|---|---|---|---|---|---|
+| DL-1 | Core: the owner-promoted isolated backend core (38 owned paths; six SANDOP-CAPACITY operations; plan / snapshot / sign-off lifecycle; idempotency; audit; Pending outbox) and its accepted bounded scope binding | Module Summary, Ownership and Boundaries, Owned Objects, Entity Fields, Repo Scope, Protected Paths, Dependencies, Runtime Constraints, Layout & Shell Contract, Backend File Convention, Frontend File Contract, Validation Rules, Failure Path to Verify, Authorization Convention, Gateway / API Routing Decision, Acceptance Criteria, Test Expectations, Ready-for-dev Checklist, Implementation Notes, Follow-up Items, Published-contract reconciliation and approved bounded core, Accepted bounded scope binding | önceki sürümde | plan kimliği yok | plan satırı yok |
+| DL-2 | Tenant UI (UI-REVISION-01 on GoldenReferenceSlim) and self-registration | Tenant UI scope (UI-REVISION-01) — GoldenReferenceSlim, Self-registration | önceki sürümde | plan kimliği yok | plan satırı yok |
+| DL-3 | Demand v2 uptake: a real Demand v2 reader in place of the fixture reader; field mapping; prefixed checksum text; Gateway read with the user token; meaning of a later Superseded or Invalidated source (draft; blocked on G-1) | Accepted bounded scope binding, Demand v2 uptake (r3) | E5 | plan kimliği yok | plan satırı yok |
+
+This table is new in r3; it was added so the approval gate can read the pack (module-pack-standard §6 row 22, §16). DL-1 and DL-2 only name what earlier pack versions already cover: no r1 rule, AC, owned path or pinned hash changes, and `önceki sürümde` means exactly that. The split into DL-1 (backend core) and DL-2 (UI and self-registration) is the author's reading of the existing sections and is for the independent review to confirm. DL-3 is the only new scope: the r2 / r3 gate block of §22 and all of §26. DL-3 rests on DL-1 and is a draft; it opens no code until r3 is approved and gate rows G-1 and G-5 are met. Plan columns: the module's plan row was not given to the authoring session (the plan file is not in the repository), so no value is invented (§26.7).
 
 ## 1. Module Summary
 
@@ -275,9 +287,11 @@ Accepted rows A01–A09, F01–F04A, T01–T02 and R01 are satisfied only within
 
 **Contract drift after acceptance (open, not decided here):** canonical SANDOP-CAPACITY is now 3.0.0 (YAML `5213b5353267ad4c25d150975d6f38422bced72f678c02271b0cccf6e768adab`, annex `f9d9d5553d70e1c54af3e03924600f4c8f426de50355ae861a4d3d5cef21ee64`). The publication patch changed metadata, the annex pointer and the Capacity `createCapacityScenario` 409 only; the six S&OP operations were not edited. The MOD-0190 evidence remains bound to 2.0.0 until a CT/owner disposition re-pins it.
 
+**r3 (2026-11-30) — contract version measured:** on `origin/main` `2cea20b67` the canonical contract is SANDOP-CAPACITY **3.1.0**, FROZEN, wire `v1` (`docs/analysis/contracts/sandop-capacity.openapi.yaml:11-12`; YAML SHA-256 `bbe466ad18d37ed99169be42d52e1939251a7b29f6cacf46398e132473f4b927`; the annex pointer is unchanged, `sandop-capacity-semantics-v3.0.0.md`). 3.1.0 (commit `7bdf0110f`, 2026-10-18, Q498) is an additive minor version: it declares a `500` `InternalError` response on all twelve operations and adds that response component. No request or response schema of the six S&OP operations changed, and `demandPlanId`, `demandPlanVersion` and `sourceChecksum` are still unconstrained strings (`docs/analysis/contracts/sandop-capacity.openapi.yaml:743-748`, `docs/analysis/contracts/sandop-capacity.openapi.yaml:797-805`). Every 3.0.0 in §3, §7, §16, §18, §23 and in the paragraph above is r1 text bound to its own pinned hashes and is left as written: moving the module's evidence pin from 3.0.0 to 3.1.0 is a CT / owner disposition, not a wording fix (TN-3 in §26.7). The r2 gate row G-3 called the canonical contract "frozen 3.0.0"; that row is corrected below.
+
 **Still open:** common-checkout integration, gateway and shared permission registration, live DEMAND/Workflow/Event Bus delivery, UI, rollout, E5/G5 and full-module acceptance. This section is not `done` status and grants no new DEV scope.
 
-**r2 (2026-11-25) — Demand v2 uptake gate (draft; owner decision pending; the gate stays BLOCKED):**
+**r2 (2026-11-25), updated by r3 (2026-11-30) — Demand v2 uptake gate (draft; owner decisions G-2, G-3, G-4 and G-6 recorded in the 2026-11-30-02 record; the gate stays BLOCKED on G-1 and G-5):**
 
 Measured facts that changed since r1 (HEAD `d4377ac56`):
 
@@ -286,18 +300,18 @@ Measured facts that changed since r1 (HEAD `d4377ac56`):
 - The Demand v2 producer contract `services/Diten.PlanningService/contracts/drafts/demand-v2.openapi.yaml` is `2.0.0-draft.1`, DRAFT (not frozen, not published). The frozen MOD-0189 bound-run contract 1.0.0 is an in-service binding for MOD-0189 runs (K-7); it is not a producer API for MOD-0190.
 - Composition today: `services/Diten.SupplyChainService/src/Diten.SupplyChainService.Api/Program.cs:122-133` composes S&OP and Capacity only with a non-production demand fixture seed; production carries none, so both stay uncomposed.
 
-Demand v2 identity names (producer draft; the bound-run contract uses the same vocabulary): plan identity → `revisionId` (bound-run `demandRevisionId`); version → `stateVersion` (bound-run `demandStateVersion`) and/or `contentVersion` (bound-run `demandContentVersion`); checksum → `IntegrityProof { definitionId, digest }` (bound-run `demandIntegrity`, K-1; `definitionId` is `MOD0188-CANONICAL-1/SHA-256` or `MOD0188-CANONICAL-2/SHA-256`).
+Demand v2 identity names (producer draft; the bound-run contract uses the same vocabulary): plan identity → `revisionId` (bound-run `demandRevisionId`); version → `stateVersion` (bound-run `demandStateVersion`) and/or `contentVersion` (bound-run `demandContentVersion`); checksum → `IntegrityProof { definitionId, digest }` (bound-run `demandIntegrity`, K-1; `definitionId` is `MOD0188-CANONICAL-1/SHA-256` or `MOD0188-CANONICAL-2/SHA-256`). **r3 (G-2):** the version MOD-0190 carries is `contentVersion`; `stateVersion` is not carried (§26.1).
 
-Uptake gate — every row is required; none is met today:
+Uptake gate — every row is required. r3: G-2, G-3, G-4 and G-6 are decided and closed as questions (building them is DL-3, §26); G-1 and G-5 are not met, so the gate stays BLOCKED:
 
 | # | Condition | State |
 |---|---|---|
 | G-1 | The Demand v2 producer contract is frozen by a central decision, with revision identity, version and `IntegrityProof` readable by a consumer outside `Diten.PlanningService` | open — DRAFT `2.0.0-draft.1` |
-| G-2 | Owner decision on the mapping of MOD-0190's `demandPlanId` / `demandPlanVersion` / `sourceChecksum` to `revisionId` / (`stateVersion` or `contentVersion`) / `IntegrityProof` | open question (Beste) |
-| G-3 | SANDOP-CAPACITY consumer change decided: frozen 3.0.0 carries `demandPlanId`, `demandPlanVersion` and `sourceChecksum` as opaque strings (`docs/analysis/contracts/sandop-capacity.openapi.yaml`); carrying `definitionId` or a typed version needs a new contract version shared with MOD-0192 | open question (Beste) |
-| G-4 | Transport and identity of the cross-service read: MOD-0190 runs in `Diten.SupplyChainService` (5066), the producer in `Diten.PlanningService` (5068). Gateway (`/api/v2/demand/{everything}` exists, `gateway/Diten.ApiGateway/ocelot.json:11-17`) or a direct service call; user JWT or service token; which permission (MOD-0188 §14 describes `demand.plans.consume` for the MOD-0189 service identity) | open question (Beste) |
+| G-2 | Owner decision on the mapping of MOD-0190's `demandPlanId` / `demandPlanVersion` / `sourceChecksum` to `revisionId` / (`stateVersion` or `contentVersion`) / `IntegrityProof` | Closed (Kapandı, kayıt 2026-11-30-02): `demandPlanId` = `revisionId`; `demandPlanVersion` = `contentVersion`; `sourceChecksum` = the integrity digest in the G-3 text form; `stateVersion` is not carried (§26.1) |
+| G-3 | SANDOP-CAPACITY consumer change decided: the frozen contract — **3.1.0**, measured at `docs/analysis/contracts/sandop-capacity.openapi.yaml:11-12`; r2 wrote 3.0.0 here — carries `demandPlanId`, `demandPlanVersion` and `sourceChecksum` as opaque strings; carrying `definitionId` or a typed version as its own field would need a new contract version shared with MOD-0192 | Closed (Kapandı, kayıt 2026-11-30-02): no new contract version; `sourceChecksum` carries the definition as a text prefix, `MOD0188-CANONICAL-2/SHA-256:<digest>`; a typed field, if ever needed, comes later as an additive version (§26.2) |
+| G-4 | Transport and identity of the cross-service read: MOD-0190 runs in `Diten.SupplyChainService` (5066), the producer in `Diten.PlanningService` (5068). Gateway (`/api/v2/demand/{everything}` exists, `gateway/Diten.ApiGateway/ocelot.json:11-17`) or a direct service call; user JWT or service token; which permission (MOD-0188 §14 describes `demand.plans.consume` for the MOD-0189 service identity) | Closed (Kapandı, kayıt 2026-11-30-02): through the Gateway, with the user's own token; permission `demand.plans.consume`, granted to the S&OP planner role; no service token and no direct service call (§26.3) |
 | G-5 | A real Demand v2 reader replaces `IDemandFixtureReader`, so a composed host never runs on an empty fixture set (the K4 rule above) | open |
-| G-6 | What a recorded snapshot or sign-off means when its revision later becomes `Superseded` or `Invalidated` (MOD-0190 keeps its own provenance and stores no series) | open question (Beste) |
+| G-6 | What a recorded snapshot or sign-off means when its revision later becomes `Superseded` or `Invalidated` (MOD-0190 keeps its own provenance and stores no series) | Closed (Kapandı, kayıt 2026-11-30-02): `Superseded` — the sign-off stays valid and the screen says a newer demand revision exists; `Invalidated` — the sign-off is kept, flagged as source-invalid, and the plan needs a new sign-off before its next step (§26.4) |
 
 Fixed by the bound-run contract and not changed here: bound historical reading is for MOD-0189 runs only; MOD-0190 gets no `Superseded` content read (bound-run §7, §11). MOD-0190 reads only what the producer API grants once frozen; the bound-run names are cited only so both consumers share one vocabulary. This r2 gate also governs the uptake sentence in §23.10, which still names DEMAND v1.1 as r1 text.
 
@@ -603,5 +617,100 @@ The provider, its `AddSingleton<IModuleManifestProvider, …>` line and its navi
 
 ## 25. Changelog
 
+- **r3 (2026-11-30) — Demand v2 owner decisions, draft.** Author: module-pack-author agent (Claude, WMS CT session); approver: Beste (author ≠ approver). Source: `docs/records/decisions/2026-11/ct-owner-decisions-2026-11-30-02.md` item 1 (commit `11a00dba2`; G-2, G-3, G-4, G-6), questions and reasons `docs/records/decisions/2026-11/demand-v2-open-questions-plain-2026-11-27.md`; `execution/domains/supply-chain-execution/work-packs/WP-MOD0189-BOUND-RUN-CONTRACT.md` 1.0.0 FROZEN (unchanged); measured on origin/main `2cea20b67`. Changed: künye `revision`; r3 note and new `Teslim dilimleri` table (DL-1…DL-3) before §1; §22 — r3 paragraph on the measured contract version (3.1.0, not 3.0.0), r2 gate block heading, the identity-names sentence, the gate intro and gate rows G-2, G-3, G-4, G-6 (closed; G-3 row now reads 3.1.0); new §26 (DL-3: mapping, checksum text, read path, later source state, AC-DV01…AC-DV06, tests, status table, gates); this entry. Nothing of r1 deleted; no r1 AC, owned path, pinned hash or business rule changed; the r1 3.0.0 pins are left as written (TN-3). r2 text: commit `103c6b2fe`, LF sha256 `ade0fc91f9f5c94514df5e861372456cee3db0965d44d8eda5586eb06f42c11f`; it received no approval row. Identity preflight re-run 2026-11-30: OK. No owner question open; the gate stays BLOCKED on G-1 and G-5; notes TN-1…TN-4 and hand-off H-1 are in §26.7.
 - **r2 (2026-11-25) — Demand v2 uptake gate, draft.** Author: module-pack-author agent (Claude, WMS CT session); approver: Beste (author ≠ approver). Source: `execution/domains/supply-chain-execution/work-packs/WP-MOD0189-BOUND-RUN-CONTRACT.md` 1.0.0 FROZEN and `docs/records/decisions/2026-11/mod0188-demand-v2-field-names-owner-decisions-01.md` K-1…K-12 (commit `66b165806`); measured at HEAD `d4377ac56`. Added: künye `approval_status` and `revision`; the r2 block at the end of §22; this section. Nothing of r1 deleted; no AC, owned path, hash or business rule changed. Identity preflight re-run 2026-11-25: OK. Open questions: G-2, G-3, G-4, G-6 (§22 r2).
 - **r1 (text at HEAD `d4377ac56`, LF sha256 `eb942e08bd15d1805bc866ce24892ff38cb75b909a0421cc5d54fd1eeeea091b`)** — owner-promoted isolated pack (§21–§24). Revision label given retroactively by r2.
+
+## 26. Demand v2 uptake (r3)
+
+> Draft, DL-3. Owner decisions: `docs/records/decisions/2026-11/ct-owner-decisions-2026-11-30-02.md` item 1 (Beste, 2026-11-30); questions and measured reasons: `docs/records/decisions/2026-11/demand-v2-open-questions-plain-2026-11-27.md`. Measured on `origin/main` `2cea20b67`. This section grants no code scope: r3 needs its independent review (CT-APR-02) and approval row (CT-APR-01), and the §22 gate stays BLOCKED until G-1 and G-5 are met. No r1 rule, AC, owned path or pinned hash is changed by this section.
+
+### 26.1 Field mapping (G-2)
+
+| MOD-0190 field (SANDOP-CAPACITY 3.1.0, `string`) | Demand v2 source | Rule |
+|---|---|---|
+| `demandPlanId` | `revisionId` | The identity of the Demand v2 revision, as text |
+| `demandPlanVersion` | `contentVersion` | The immutable content version of that revision, as text (text form: TN-1). It does not change when the state of the revision changes |
+| `sourceChecksum` | `IntegrityProof { definitionId, digest }` | The prefixed text of §26.2 |
+| not carried | `stateVersion` | It rises on state transitions such as `Published → Superseded`; carrying it would make an unchanged sign-off look different over time |
+
+A sign-off answers one question: which content was approved. The content version never changes; the state version does. The MOD-0189 bound-run contract keeps the two apart in the same way (`demandContentVersion` next to `demandStateVersion`, bound-run §2). MOD-0190 still stores references and provenance only, never demand series or quantities (§2).
+
+### 26.2 Checksum text (G-3)
+
+No new SANDOP-CAPACITY version is opened. `sourceChecksum` stays the unconstrained string of the frozen 3.1.0 contract (`docs/analysis/contracts/sandop-capacity.openapi.yaml:797-805`) and carries the checksum definition as a text prefix:
+
+`MOD0188-CANONICAL-2/SHA-256:<digest>`
+
+- The prefix is the `definitionId` of the revision's `IntegrityProof`, followed by one colon. `<digest>` is the producer's digest, 64 upper-case hexadecimal characters (bound-run K-1). MOD-0190 copies it as read: it does not re-compute, re-case or re-format it.
+- Capture and sign-off compare the whole text, prefix included, with what the producer returns. A missing or unknown prefix, a digest of another length, or any difference is the already published 422 `INVALID_DEMAND_REFERENCE` with zero writes (§13). No new error code is added, because no contract version is opened.
+- The contract's own example already shows a prefixed value (`sourceChecksum: sha256:ee56d4f9a3c8`, `docs/analysis/contracts/sandop-capacity.openapi.yaml:147`); the six operations and the three event payloads validate against 3.1.0 unchanged.
+- A separate typed field for the definition, if it is ever needed, comes later as an additive contract version shared with MOD-0192. This revision changes neither the contract file nor the MOD-0192 pack.
+- The decided text names `MOD0188-CANONICAL-2/SHA-256`, the definition of method-origin Published revisions. A manually published revision carries `MOD0188-CANONICAL-1/SHA-256` in its `IntegrityProof` (MOD-0188 §15, §19). How such a revision is written is TN-2; a `CANONICAL-1` digest is never relabelled with a `CANONICAL-2` prefix.
+
+### 26.3 Read path and identity (G-4)
+
+- MOD-0190 runs in `Diten.SupplyChainService` (5066); the producer runs in `Diten.PlanningService` (5068). The read goes through the Gateway (5000) on the existing route `/api/v2/demand/{everything}` (`gateway/Diten.ApiGateway/ocelot.json:11-17`). There is no direct call to the producer's service port and no new Gateway route, so `ocelot.json` does not change and no integration-agent task arises from this decision.
+- Identity is the calling user's own token, forwarded unchanged. There is no service token (no service-token infrastructure exists) and none is introduced. Tenant and LegalEntity stay server-resolved on both sides; MOD-0190 still accepts neither in a request body (§2).
+- Permission: `demand.plans.consume`, which already guards the producer read (`services/Diten.PlanningService/src/Diten.PlanningService.Api/Features/DemandPlanning/RevisionReadController.cs:13`). It is granted to the S&OP planner role. That grant is a role / permission-template change outside this pack's owned paths; it is hand-off H-1 to the owner of role templates and is not made by this pack (§14).
+- Fail closed: a user without the permission, a producer answer of 404 for an out-of-scope revision, or an unreachable producer all refuse the capture with zero writes. The published precedence and codes of the six operations apply (§13); MOD-0190 never falls back to a fixture, a cached value or an empty set (the K4 rule, §22).
+- MOD-0190 reads only what the frozen producer API grants (G-1). It gets no `Superseded` content read: bound historical reading belongs to MOD-0189 runs only (bound-run §7, §11). Which producer operations are called is written when G-1 freezes the producer contract; none is assumed here.
+- The same pattern is already used elsewhere in SupplyChain and in the MOD-0142-FU01 S-1 decision (questions record, G-4).
+
+### 26.4 A source revision that changes state later (G-6)
+
+| Source revision state | Recorded snapshot and sign-off | What the user sees | Next step of the plan |
+|---|---|---|---|
+| `Published` | valid | nothing extra | allowed |
+| `Superseded` | stay valid | a notice that a newer demand revision exists | allowed; the notice does not block |
+| `Invalidated` | kept, never deleted; flagged as source-invalid | the flag, on the plan and on the sign-off | refused until the plan is signed again |
+
+- `Superseded` is the normal life cycle: the approved content was not wrong. `Invalidated` says the content was wrong. Neither silent deletion nor silent validity is acceptable; both would leave a false trail.
+- The state comes from the producer's authoritative status, read through the §26.3 path. An event alone is not authority (MOD-0188 §15).
+- MOD-0190 keeps only the source identity, version and checksum text; it stores no series. Old snapshots and sign-offs remain as history in both cases (§8: append-only evidence).
+- Not decided here and not assumed (TN-4): where the notice and the flag live (derived at read time or stored), what happens when the status cannot be read, and what the new sign-off is recorded against. SANDOP-CAPACITY 3.1.0 has no field for the notice or the flag, and none is assumed. If the flag is stored, that write is a system write and gets its own audited event in the revision that decides TN-4.
+- New user-visible texts (notice, flag, refusal) exist in the seven tenant languages (en, tr, fr, es, zh, ar, ru); none is hard-coded.
+
+### 26.5 Acceptance criteria (DL-3, draft)
+
+- [ ] **AC-DV01** (G-2) A captured snapshot stores `demandPlanId` = `revisionId`, `demandPlanVersion` = the `contentVersion` text and `sourceChecksum` = the §26.2 text; `stateVersion` is stored nowhere. After the source goes `Published → Superseded`, the three stored values and the sign-off comparison are unchanged.
+- [ ] **AC-DV02** (G-3) `sourceChecksum` has the form `<definitionId>:<digest>` with a 64-character upper-case hexadecimal digest; a missing or unknown prefix, a digest of another length or a different value is 422 `INVALID_DEMAND_REFERENCE` with zero writes; the six operations and three event payloads validate against SANDOP-CAPACITY 3.1.0 with no contract file change.
+- [ ] **AC-DV03** (G-4) The Demand v2 read goes to the Gateway with the calling user's token: the reader's base address is the Gateway, no request reaches port 5068 directly, and no service token is sent. A user without `demand.plans.consume`, an out-of-scope revision and an unreachable producer each refuse the capture with zero snapshots written. `ocelot.json` is unchanged.
+- [ ] **AC-DV04** (G-6) `Superseded` source: the sign-off stays valid, the notice is shown, the next step is allowed. `Invalidated` source: the sign-off row still exists, it is flagged, and the next step is refused until a new sign-off is recorded. In neither case is a snapshot or sign-off deleted.
+- [ ] **AC-DV05** (G-5) A composed host registers the real Demand v2 reader; the fixture reader is registered only in the `Testing` environment, and a composed host never runs on an empty fixture set.
+- [ ] **AC-DV06** The notice, the flag and the refusal text exist in all seven tenant languages; a user without the page permission gets no page skeleton (UAS-001).
+
+AC-DV01…AC-DV06 belong to DL-3 only. They add nothing to, and reopen nothing of, the accepted rows of §16, §22 and §23.11.
+
+### 26.6 Test expectations (DL-3, draft)
+
+One test per criterion, and a sabotage proof on each critical guard (guard removed → test red, guard restored → green): AC-DV01 — the mapping is switched to `stateVersion`; AC-DV02 — the prefix check is removed; AC-DV03 — the reader is pointed at the service port, and the permission check is removed; AC-DV04 — an `Invalidated` source is treated as valid, and a sign-off is deleted; AC-DV05 — the fixture reader is registered in a non-testing host. The E5 evidence is a real producer read through the Gateway; a fixture or mock result is not live evidence. No test uses a fixed or default tenant in production code paths.
+
+### 26.7 Status of the open questions, technical notes and gates
+
+| # | Item | State |
+|---|---|---|
+| G-2 | Field mapping | Closed (Kapandı, kayıt 2026-11-30-02) — §26.1 |
+| G-3 | Contract version and checksum text | Closed (Kapandı, kayıt 2026-11-30-02) — §26.2 |
+| G-4 | Read path, identity and permission | Closed (Kapandı, kayıt 2026-11-30-02) — §26.3 |
+| G-6 | Later `Superseded` / `Invalidated` source | Closed (Kapandı, kayıt 2026-11-30-02) — §26.4 |
+| G-1 | Demand v2 producer contract frozen by a central decision | Gate condition, not an owner question of this pack: not met — DRAFT `2.0.0-draft.1` |
+| G-5 | A real Demand v2 reader replaces the fixture reader | Gate condition, not an owner question of this pack: not met — DL-3 work |
+| TN-1 | Text form of `contentVersion` inside `demandPlanVersion` | Technical design note: the contract field is a string (`docs/analysis/contracts/sandop-capacity.openapi.yaml:743-748`), `contentVersion` is an integer; the exact text form is written in the technical design and tested by AC-DV01 |
+| TN-2 | Prefix of a revision whose `definitionId` is `MOD0188-CANONICAL-1/SHA-256` | Technical design note raised by the author: the decision names the `CANONICAL-2` text only; the reading that the prefix is always the revision's own `definitionId` is to be confirmed in the independent review |
+| TN-3 | Moving the r1 evidence pins from SANDOP-CAPACITY 3.0.0 to 3.1.0 | Note raised by the author: a CT / owner disposition; not decided and not done here (§22 r3) |
+| TN-4 | Mechanics of §26.4: where notice and flag live, unreadable status, what the new sign-off is recorded against | Technical design note: no contract field is assumed; an additive contract field, if needed, is a change shared with MOD-0192 |
+| H-1 | Granting `demand.plans.consume` to the S&OP planner role | Hand-off to the owner of role / permission templates; outside this pack's owned paths |
+
+No owner question of the 2026-11-27 list is open in this pack. TN-2 and TN-3 were found while writing r3 and are listed so the independent review can rule on them; they are not answered here.
+
+Gates for DL-3:
+
+- [x] G-2, G-3, G-4 and G-6 decided and written into the pack (2026-11-30-02 record).
+- [ ] r3 independent review (CT-APR-02) and version-bound approval row (CT-APR-01, approver Beste; author ≠ approver). r2 received no approval row; r3 replaces it.
+- [ ] G-1: Demand v2 producer contract frozen by a central decision.
+- [ ] G-5: real Demand v2 reader in place; AC-DV05.
+- [ ] H-1: role grant made by its owner.
+- [ ] TN-1, TN-2 and TN-4 written in the technical design; TN-3 ruled on.
+
+Plan alignment: the slice table's plan columns read `plan kimliği yok` / `plan satırı yok` because the module's plan row was not given to the authoring session and the plan file is not in the repository; no value is invented. When a plan row is given, the columns are filled by a separate revision.
