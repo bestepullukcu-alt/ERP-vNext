@@ -5,7 +5,7 @@
 > **Karar notu (2026-11-30).** Beş paketin Revizyon 2'si bu belgedeki taslaktan yazıldı ve sahip kararları R-1…R-6 (`docs/records/decisions/2026-11/ct-owner-decisions-2026-11-30-05.md` §2)
 > ile CT kararlarına göre yerinde tamamlandı; çakışmada **paket kazanır**. Bu belgede yalnız kararlarla çelişen satırlar düzeltildi
 > (Bölüm 5 tablosundaki R-1…R-6 bu belgenin kendi satır numaralarıdır, sahip kararlarıyla karıştırılmaz): MOD-0142'de sözleşme dosyası
-> yazılmaz (tablo R-2); toplu silme yolunda kod düzeltilir ve `createRfxEvent` 404 sözleşmeye eklenir (tablo R-6, AC-C5); künye
+> yazılmaz (tablo R-2); toplu silme yolunda paket metni koda göre düzeltilir ve `createRfxEvent` 404 sözleşmeye eklenir (tablo R-6); künye
 > `owner` / `branch` değişmez; ürün seçiciler için ikinci revizyon kabul edilir (Bölüm 5). Hata kodu adı `SUPPLIER_NOT_TRANSACTABLE`
 > bu belgede zaten günceldir (eski ad: 0 satır).
 
@@ -156,7 +156,7 @@ Ek ölçümler (gap planında yoktu):
 | R-3 | §13 / §16 | UAS-001'in dört sayfada (liste, Create, Edit, Details) ölçülebilir maddesi; "servis hata kodu kullanıcıya ham gösterilmez, 7 dilde metin" maddesi; sunucu modu liste maddesi; gerçek ana makine testleri (403, kiracılar arası ve şirketler arası 404, gerçek Mongo) |
 | R-4 | §17 | Sabotaj maddeleri (Bölüm 7) |
 | R-5 | Zorunlu bölümler | `## Teslim dilimleri` tablosu (teslim edilmiş kapsam DL-1; bu WP'nin parçaları yeni dilimler); §21 "Audited Events"; revizyon notu + `Implementation Notes` kaydı |
-| R-6 | Kararlar (CT, 2026-11-30; önceki hâli "bilinen sapma, karar değil") | MOD-0142: toplu silme yolunda **paket doğrudur, kod düzeltilir** — paket `POST /api/grn/bulk-delete`, kod bugün `DELETE /api/grn/bulk` (O-9); düzeltme bu işin DL-4'ünde (MOD-0142 DL-5; AC-C5). MOD-0145: `createRfxEvent` 404 yanıtı sözleşmeye **eklemeli yazılır** (`WP-0144-0145-STATES-01` DL-2, sözleşme 1.2.0); kod değişmez |
+| R-6 | Kararlar (CT, 2026-11-30; önceki hâli "bilinen sapma, karar değil") | MOD-0142: toplu silme yolunda **paket metni koda göre düzeltilir** — yol kodda ve standartta olduğu gibi `DELETE /api/grn/bulk`'tır (paketin ilk sürümü `POST /api/grn/bulk-delete` yazıyordu; O-9); kod değişmez, toplu silme ölçütü (403, soft delete, kiracı / şirket) MOD-0142 §16'da DL-4 maddesidir (bu işin DL-3'ü, Parça D). MOD-0145: `createRfxEvent` 404 yanıtı sözleşmeye **eklemeli yazılır** (`WP-0144-0145-STATES-01` DL-2, sözleşme 1.2.0); kod değişmez |
 
 Künyedeki `owner: procurement / control-tower` ve `branch: feature/procurement-mvp-2` satırları B-4 ve P-5 sonrası eskidir (gap planı
 Bölüm 8 madde 8); CT kararı 2026-11-30: bu satırlar **değişmez**. Aynı paketlere `WP-PROC-PM-01` (seçiciler) ve `WP-0141-…` / `WP-0144-0145-…` de
@@ -206,12 +206,6 @@ ayrı onay satırıdır). Sahip kararı R-6 (2026-11-30): ürün seçiciler geld
 - **AC-C4:** Doğrulayıcı altı ekranda koşulur; kalan her sapma numaralı listeyle rapora yazılır. Ortak dosya kaynaklı satır (Bölüm 4.3
   madde 3) Soru 3'ün cevabına göre ya kapanır ya da modülün test kaydına "bilinen sapma (ortak dosya)" olarak yazılır. **Sessiz düzeltme
   ve sessiz atlama yok** (BL-440).
-- **AC-C5 (yalnız Grn; CT kararı 2026-11-30):** servis toplu silmeyi paketteki yolda sunar (`POST /api/grn/bulk-delete`); eski
-  `DELETE /api/grn/bulk` rotası kodda kalmaz; izin (`procurement.grn.bulk-delete`, yoksa 403), kiracı + şirket süzgeci ve soft delete
-  değişmez; Diten.Web çağrıları (`Views/Procurement/Grn/Index.cshtml`, `Grn/index.js`) yeni yola çevrilir; yeni kullanıcı metni yoktur.
-  Ölçülen sonuç: doğrulayıcının toplu silme satırı `/bulk` ile biten adres arar (`verify_datatable_page.py:1587-1589`;
-  `frontend-datatable-template.md:22`) — yol `bulk-delete` olunca Grn ekranında kırmızı vermesi beklenir; nasıl kapanacağı MOD-0142 §20'de
-  CT'ye açık sorudur ve bu madde başlamadan önce yazılı kapatılır. Ayrıntı ve testler: MOD-0142 §8, §16, §17.
 
 **Ortak**
 
