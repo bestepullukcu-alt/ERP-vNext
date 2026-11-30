@@ -680,6 +680,8 @@ class CheckTests(InboxCase):
             # ordinary lines that must pass
             "birim-mikro.md": ("Sınıf: Internal · 5 µs\n", "Internal"),
             "birim-ohm.md": ("Sınıf: Internal · 10 k\u2126\n", "Internal"),
+            "birim-omega.md": ("Sınıf: Internal · 10 k\u03a9 · 3 \u03bcm\n", "Internal"),
+            "kisa-karisik.md": ("Sınıf: Internal · \u0421on\n", "Internal"),
             "kullanim.md": ("Classification: Internal Use Only\n", "Internal"),
             "iki-izinli.md": ("Sınıf: Internal · Classification: Public\n", "Internal"),
             "iki-izinli-ters.md": ("Classification: Public · Sınıf: Internal\n", "Internal"),
@@ -692,7 +694,7 @@ class CheckTests(InboxCase):
             row = next(line for line in text.splitlines() if line.startswith("dosya · " + name + " · "))
             self.assertTrue(row.endswith(f"sınıf: {expected}"), row)
         good = sum(1 for _, expected in cases.values() if expected in ("Internal", "Public"))
-        self.assertEqual((good, len(cases) - good), (22, 58))
+        self.assertEqual((good, len(cases) - good), (24, 58))
         self.assertIn(f"paket · {len(cases)} belge · geçen {good} · geçmeyen {len(cases) - good}", text)
 
     def test_a_first_line_over_the_cap_decides_nothing(self):

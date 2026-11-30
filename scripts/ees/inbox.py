@@ -94,6 +94,7 @@ ALLOWED_CLASSES = {"internal": "Internal", "internal use only": "Internal", "int
 DROPPED = {"Cc", "Cf", "Cn", "Co", "Cs", "Mn", "Mc", "Me"}      # controls, format, unassigned, private use, marks
 FILLERS = "\u115f\u1160\u3164\uffa0\u0640"                     # letters by category, blank or only stretching
 MIXED = ("LATIN", "CYRILLIC", "GREEK", "ARMENIAN", "CHEROKEE", "LISU")   # one word in two of these is a look-alike
+MIXED_MIN = 4       # shorter mixed words are units (kΩ, µs), not look-alike spellings of a class word
 HYPHENS = re.compile("[-\u2010-\u2015]")                       # a word split by a hyphen is read joined as well
 NOISE_NAMES = {".ds_store", ".localized"}                      # left by the operating system, not by a sender
 RAW_STRICT_WORDS = ("nda", "ndas", "pii", "özel", "özeldir", "privé", "سري", "سرية")      # whole words only
@@ -229,7 +230,6 @@ def fold(text):
     """Text as the class gate compares it: compatibility forms resolved, accents and every combining, format,
     control or blank filler character removed (white space kept as a space), case-folded, dotless i as i."""
     out = []
-    text = text.replace("\u00b5", "u").replace("\u2126", "ohm")   # micro and ohm signs are units, not Greek words
     for ch in unicodedata.normalize("NFKD", text):
         if ch.isspace():
             out.append(" ")
@@ -250,7 +250,8 @@ def noise(name):
 
 def stricter(folded):
     """True when folded text carries a stricter class word: one of STRICT_WORDS as a whole word, one of STRICT_STEMS
-    inside a word, or a word that mixes Latin with Cyrillic or Greek letters (a look-alike spelling)."""
+    inside a word, or a word of four letters or more that mixes Latin with Cyrillic, Greek or another look-alike
+    script."""
     for text in (folded, HYPHENS.sub("", folded)):
         for word in WORD.findall(text):
             if word.startswith(EXEMPT_PREFIXES):
@@ -258,7 +259,7 @@ def stricter(folded):
             if word in STRICT_WORDS or any(stem in word for stem in STRICT_STEMS):
                 return True
             scripts = {unicodedata.name(ch, "").split(" ")[0] for ch in word}
-            if len(scripts.intersection(MIXED)) > 1:
+            if len(word) >= MIXED_MIN and len(scripts.intersection(MIXED)) > 1:
                 return True
     return False
 
