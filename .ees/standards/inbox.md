@@ -42,16 +42,20 @@
 - **IB7.** Gelen kutusu kapıdır, taşıma değildir: paketi `in/` altına kimin koyduğu (bugün kişi; ileride eşitlenen
   klasör ya da özel depo) hiçbir kuralı değiştirmez. — *"Geldi" ile "EES'te geçerli" ayrı şeylerdir.*
 - **IB8.** Paket `in/`'in doğrudan çocuğudur: klasör (alt klasör olabilir) ya da tek dosya; adı en çok 80 karakterdir
-  (uzunu "UZUN AD" çıkar, kişi kısa adla koyar). Yalnız işletim sisteminin bıraktıkları (`.DS_Store`, `.localized`, `._<ad>`) hiçbir yerde sayılmaz; `check` kaç
-  tane atladığını yazar. Noktayla başlayan başka her ad öteki dosyalar gibidir: özeti alınır, denetlenir, taranır.
-  Noktayla başlayan paket adı "NOKTALI AD" çıkar. 500 dosyayı aşan paket hiç okunmaz. Sembolik bağlantı (dosya sistemindeki kısayol) bildirilir, izlenmez. `.zip` bildirilir, açılmaz: "kişi açıp
+  (uzunu "UZUN AD" çıkar, kişi kısa adla koyar). Yalnız işletim sisteminin bıraktıkları hiçbir yerde sayılmaz, ve yalnız dosyanın kendisi öyle diyorsa: adı
+  `.DS_Store` ya da `._<ad>` olan ve o biçimin ilk baytlarıyla başlayan dosya, ya da boş `.localized` (bunu anlamak için
+  sekiz bayt okunur, başka hiçbir şey); `check` ve `scan` kaç tane atladığını yazar. Klasör hiç atlanmaz; noktayla
+  başlayan başka her ad öteki dosyalar gibidir: özeti alınır, denetlenir, taranır. Noktayla başlayan paket adı "NOKTALI
+  AD" çıkar. 500 dosyayı aşan paket hiç okunmaz. Aynen yazdırılamayan ad kullanılmaz: denetim, yön ya da ayırıcı
+  karakter (`·` dahil) ya da sır biçimi taşıyan dosya "ad kullanılamıyor" diye bildirilir ve okunmaz, öyle adlı paket
+  "AD KULLANILAMIYOR" çıkar; adını kişi düzeltir (IB9). Sembolik bağlantı (dosya sistemindeki kısayol) bildirilir, izlenmez. `.zip` bildirilir, açılmaz: "kişi açıp
   klasör olarak koyar". — *Araç yalnız gördüğü dosyayı sayar.*
 - **IB9.** Ajan `in/` altında hiçbir şey oluşturmaz, değiştirmez, taşımaz, yeniden adlandırmaz, silmez; sohbete verilen
   dosyayı oraya kendisi koymaz. Arşivi yalnız kişi yapar. — *Gelen dosya kanıttır.*
 - **IB10.** Denetim sırası değişmez:
   (a) **parmak izi:** liste dosyası `MANIFEST_SHA256.txt` ya da `MANIFEST.sha256`'dır (satır: 64 onaltılık hane, iki
   boşluk ya da boşluk ve yıldız, listenin kendi klasörüne göreli ad; liste kendini saymaz, sayarsa tutmaz; dosya adında büyük-küçük harfe
-  bakılmaz). Paketin kökündeki liste esastır; alt klasördeki liste
+  bakılmaz). Paketin kökündeki TEK liste esastır (kökte iki liste varsa hiçbiri okunmaz, hiçbir dosya sayılmış olmaz); alt klasördeki liste
   ancak kök liste onu sayıyor ve tutuyorsa sayılır, yoksa okunmaz ve altındakiler "listede yok" çıkar. Listelenen her
   dosya tutmalıdır; tutmayan ya da sayılan hiçbir listede olmayan dosya hiç okunmaz. Liste yoksa bütünlük kanıtı da
   yoktur: araç değerleri yazar ve yalnız ilk satırı okur; giriş sohbeti `check`ten sonra, `scan`den ve gövdeyi
@@ -61,8 +65,10 @@
   `Internal-Confidential` ve `Internal Taslak` uygun değildir. İzinli etiket tek başına yetmez: aynı
   satırda, etiketli ya da etiketsiz, daha sıkı bir sınıf sözcüğü varsa (Confidential, Restricted, Secret, Private,
   Proprietary, Sensitive, Gizli, Kısıtlı, Hassas, Özel; ekli, çoğul, bitişik ve tireyle bölünmüş yazımları, birkaç
-  dildeki karşılıkları; büyük harf, aksan, tam genişlikli harf, sözcüğü bölen görünmez karakter fark etmez; Latin harfini Kiril ya da Yunan harfiyle karıştıran
-  sözcük de) belge uygun değildir. Etiketin çevresindeki biçim işareti (`**Sınıf:** Internal`) değerden sayılmaz.
+  dildeki karşılıkları; büyük harf, aksan, tam genişlikli harf, sözcüğü bölen görünmez ya da denetim karakteri, bitişik yazım (`ÖzelDoküman`) fark etmez; Latin
+  harfine benzeyen Kiril, Yunan ve Ermeni harfleri Latin gibi okunur) belge uygun değildir. Kapı titiz tarafta
+  yanılır: ilk satırdaki sıradan bir başlık da bu köklerden birini taşıyorsa geri çevrilir ("Gizlilik politikası",
+  "Hassasiyet analizi"); bu yüzden ilk satır yalnız sınıfı ve sürümü taşımalıdır. Etiketin çevresindeki biçim işareti (`**Sınıf:** Internal`) değerden sayılmaz.
   Bu kapı dürüst gönderenin yanlışını yakalar: sınıfı bilerek gizleyene karşı güvence değildir. Başka değer ya da etiketsiz belge: ötesi okunmaz, gönderene sorulur; ilk satır 4096 baytı aşıyorsa
   karar verilmez ("okunamıyor"). Aracın sözcük listesi sabittir: listede olmayan bir sınıf adını, ilk satırı kendisi
   de okuyan giriş sohbeti yakalar (planlama komutu "Sınıf ve ad");
@@ -90,11 +96,11 @@
   (bozuk SHA-256, paket adı ya da yol; değişim kökü ya da `in/` yoksa her komut); olmayan ya da 80 karakteri aşan
   adlı paket 1'dir. `list`, paket olmayan çocuk (zip,
   sembolik bağlantı, boş klasör, uzun ad, sınırı aşan) varsa 1 döner. Satır başları: `list`te `YENİ`, `GÖRÜLDÜ`, `ZİP`,
-  `BAĞLANTI`, `TÜR DIŞI`, `BOŞ`, `NOKTALI AD`, `UZUN AD`, `SINIR`; `check` ve `scan`de `dosya ·` bir dosyanın satırı (liste sonucu:
+  `BAĞLANTI`, `TÜR DIŞI`, `BOŞ`, `NOKTALI AD`, `UZUN AD`, `AD KULLANILAMIYOR`, `SINIR`; `check` ve `scan`de `dosya ·` bir dosyanın satırı (liste sonucu:
   tuttu, uymuyor, listede yok, eksik, manifest yok, liste dosyası; sınıf sonucu: Internal, Public, uygun değil,
   etiketsiz, okunamıyor, okunmadı; taramada "taranmadı"), `liste sorunu`, `sınır`, `not`, sonda `paket ·` (sayım) ve `tarama ·` (sonuç) özet satırı, ikisinde de paket adı
   en sonda (`ad: …`): hiçbir ad sonucun önüne geçemez;
-  `verify`de `TUTTU`, `UYMUYOR`; `find`da `BULUNDU` (ardından `yol:`), `BULUNAMADI`; her komutta `RET` geçmedi, `AYAR`
+  `verify`de `TUTTU`, `UYMUYOR`; `find`da `BULUNDU` (ardından `yol:`; ikisi de aynen kullanılabilir), `BULUNAMADI`; her komutta `RET` geçmedi, `AYAR`
   ve `KULLANIM` çıkış 2. Sınırlar: pakette en çok 500 dosya, dosya en çok 64 MiB;
   `find` ilk bulduğunu verir, bir klasörde 5000 dosyadan çoğunu aramaz (kişi eskileri arşivler). 1 ve
   2'de sohbet tahmin yürütmez, satırı kişiye aynen verir. — *Sessiz geçiş olmaz.*

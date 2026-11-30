@@ -52,7 +52,7 @@ Bayt sayıları bu yazıda `wc -c` ile ölçüldü; sınırın 100 bayt yakını
 | `scripts/ees/sync_adapters.py` | Kopyaları üretir ve denetler (eski ve yeni düzen birlikte) | yürürlükte; bu yeniden kurulumda `scripts/ees/` altına taşındı ve güncellendi |
 | `scripts/ees/pack_fingerprint.py` | Paketin iki özet değerini ve uyum dökümünü hesaplar | yazıldı; ipucusuz denetim ve kırma denemesinden geçti; ikinci araç: metinler uygun, araç koşullu (engel yok) (25 Kasım); sahip denemedi |
 | `scripts/pack_contract_check.py` | Yeni biçimli pakete bakan uyarı aracı (hiçbir işi durdurmaz) | yazıldı; ipucusuz denetim ve kırma denemesinden geçti; ikinci araç: metinler uygun, araç koşullu (engel yok) (25 Kasım); sahip denemedi |
-| `scripts/ees/inbox.py` | Gelen kutusu aracı (salt okunur): paket listesi, parmak izi ve sınıf denetimi, sır taraması, SHA-256 ile belge bulma | yazıldı (30 Kasım); 76 test yeşil, sınanan her koruma bozulunca bir test kırmızı; dört tur ipucusuz denetimin bulguları işlendi; ikinci araç bakmadı |
+| `scripts/ees/inbox.py` | Gelen kutusu aracı (salt okunur): paket listesi, parmak izi ve sınıf denetimi, sır taraması, SHA-256 ile belge bulma | yazıldı (30 Kasım); 81 test yeşil, sınanan her koruma bozulunca bir test kırmızı; dört tur ipucusuz denetimin bulguları işlendi; ikinci araç bakmadı |
 | `scripts/ees/ees_run_record.py` | Tek ölçüm aracı: süre, token, dokunuş, uyarılar | eski düzenden; başlık 8'de `scripts/` kökünden taşındı (iki satır değişti): A; 77 test yeşil (bu yazıda koşuldu) |
 | `scripts/known_failures.py` | Ortak hata defterine göre bilinen kırmızıları ayırır (CI ve eski akış) | eski düzenden, yerinde, değişmedi; takım komutu başlık 8'de bağlamıştı, ikinci aracın bulgusuyla ÇIKARILDI: araç dilimin tabanını değil ortak defteri ölçer ve defter bugün kendi doğrulamasından geçmiyor (ana dalda da; beş satır) |
 | `scripts/hooks/command_brake.py` | Komut freni (Claude Code kancası) | eski düzenden, yürürlükte (`.claude/settings.json`); başlık 9'da üç yeni ret (toplu ekleme, ana dalda kayıtlı değişiklik, sığ fetch) ve ikinci aracın bulgusuyla dizin izlemesinin, yorum satırı, tırnak ve satır sonu okumasının düzeltilmesi; 26 Kasım'da iki kabuk kuralı (bash ile zsh'in ayrıştığı yerde ret), metin içi dal değişimi ve komut yerine koymanın okunması: C; 78 test yeşil (bu yazıda koşuldu) |
@@ -226,7 +226,7 @@ python3 -m unittest discover -s scripts/tests -p 'test_sync_adapters_*.py'
   `/ees-plan` sohbetinde "gelen kutusuna bak" → parmak izi, sınıf, ad ve sır sırasıyla denetler, geçeni kayda geçirir.
   Listesi olan bir pakette tek baytı değiştirmek → o dosya "uymuyor" çıkar ve okunmaz. Araç tek başına:
   `python3 scripts/ees/inbox.py list` · `check <paket>` · `scan <paket>` · `find <sha256>`; testleri
-  `python3 -m unittest discover -s scripts/tests -p 'test_ees_inbox.py'` (76 test).
+  `python3 -m unittest discover -s scripts/tests -p 'test_ees_inbox.py'` (81 test).
 
 **Hangi kararlara dayanır**
 
@@ -251,14 +251,13 @@ python3 -m unittest discover -s scripts/tests -p 'test_sync_adapters_*.py'
 - İş analisti ajanı (`ees-analyst`) 5. başlıkta kuruldu; eki ve taslağı planlama sohbeti ona yazdırır.
 - Paketin süreç adımını nasıl andığı ve onaya gidişi 3. başlıkta ("Modül paketi"); takımın belgeyi okuması ve brifteki
   yollar 4. başlıkta (takım kartı L5) yazıldı.
-- Karara bağlanmadığı için metnin sustuğu başlıca noktalar: karşı tarafın liste dosyasında sınıf satırı yoksa okunup
-  okunmayacağı; düzeltme dosyasının sürüm adının biçimi; eksik notu ve itiraz taslağının teslimden önce durduğu yer;
+- Karara bağlanmadığı için metnin sustuğu başlıca noktalar: düzeltme dosyasının sürüm adının biçimi; eksik notu ve itiraz taslağının teslimden önce durduğu yer;
   dosyayı sahibin yerine taşıyacak yedek kişi.
 - Adında `*`, `?`, `[` ya da `\` olan dosya teslim listesine girmez (araç sınırı).
 - Kule kaydı kaybolursa (dosyalar duruyor, `ct.md` yok) kurtarma yolu henüz yok.
 - Kule komutu 6. başlıkta kural eksiltmeden 17,6 KB'tan 13,8 KB'a kısaldı (sınır 14.000 bayt); planlama komutu
   9.495 / 9.500 bayttır.
-- Gelen kutusu (30 Kasım) yazıldı, 76 testi yeşil (sınanan her koruma bozulunca bir test kızardı); dört tur ipucusuz denetimin bulguları işlendi; ikinci araç ve sahibin denemesi henüz yok. Araç
+- Gelen kutusu (30 Kasım) yazıldı, 81 testi yeşil (sınanan her koruma bozulunca bir test kızardı); dört tur ipucusuz denetimin bulguları işlendi; ikinci araç ve sahibin denemesi henüz yok. Araç
   `.zip` açmaz, `.docx` / `.xlsx` / `.pdf` dosyasının ilk satırını okuyamaz ("okunamıyor"), bir klasörün iki sistem
   çağrısı arasında bağlantıyla değiştirilmesini yakalamaz. Belge başka bilgisayarda yoktur (IB5). Yazar kartı Y3
   ("Depoya brifteki ağaçta ve dalda yazarsın") depoya yazan ajanlar içindir; iş analisti depo dışına yazar, onun yeri

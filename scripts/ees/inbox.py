@@ -16,14 +16,18 @@ changes, moves, renames or deletes anything, anywhere; it also keeps Python from
 --paths <file> replaces ~/.config/ees/paths (tests); nothing is guessed when a line is missing.
 
 A package is a direct child of in/: a folder (sub-folders allowed) or one regular file. What the operating system
-leaves behind (.DS_Store, .localized, ._<name>) is ignored everywhere; any other name that starts with a dot is a
-file like the rest: hashed, checked and scanned. A symbolic link is reported and never followed. A .zip is reported,
-not opened. A package over 500 files is not read at all.
+leaves behind is ignored everywhere, but only when the file itself says so: a regular file named .DS_Store or
+._<name> whose first bytes are that format's signature, or an empty .localized (eight bytes are read for this and
+nothing else). A folder is never skipped, and any other name that starts with a dot is a file like
+the rest: hashed, checked and scanned. A symbolic link is reported and never followed. A .zip is reported, not
+opened. A package over 500 files is not read at all. A name that cannot be printed exactly (a control, direction or
+separator character, or the shape of a secret) is not used: such a file is reported and not read, such a package is
+not a package; the person renames it.
 
 Order of `check`, per file:
   1. Fingerprint. A manifest is a file named MANIFEST_SHA256.txt or MANIFEST.sha256; its lines are
-     `<64 hex><two spaces or space-asterisk><name relative to the manifest's own folder>`. A manifest at the package
-     root is the authority. A manifest in a sub-folder counts only when a trusted manifest lists it and it matches;
+     `<64 hex><two spaces or space-asterisk><name relative to the manifest's own folder>`. The ONE manifest at the
+     package root is the authority; with two manifests at the root none is read and nothing is vouched for. A manifest in a sub-folder counts only when a trusted manifest lists it and it matches;
      otherwise it is not read and vouches for nothing. Every trusted manifest that lists a file must match it.
      Results: tuttu / uymuyor / listede yok (a manifest exists, no trusted one lists the file) / eksik (listed, not
      there) / manifest yok (the package has no manifest: the values are printed for the person to confirm) /
@@ -33,9 +37,10 @@ Order of `check`, per file:
      Public, uygun değil (any other value, `Internal-Confidential` included, or a word of the stricter list anywhere
      on the line, labelled or not: `Sınıf: Internal (Confidential)`, `Gizli · Sınıf: Internal`), etiketsiz (no
      label), okunamıyor (not UTF-8 text, or a first line longer than 4096 bytes: a label further along could not be
-     seen). The line is compared after folding: compatibility forms, case, accents and every invisible or
-     combining character are removed, so a stricter word split by such a character is still found; a word that
-     mixes Latin with Cyrillic or Greek letters refuses the file. A markdown or comment wrapper around the label is
+     seen). The line is compared after folding: compatibility forms, case, accents and every invisible, control or
+     combining character are removed, so a stricter word split by such a character is still found; look-alike
+     Cyrillic, Greek and Armenian letters are read as the Latin letters they imitate; a word of four letters or more
+     that mixes those scripts refuses the file; a word written in one piece (ÖzelDoküman) is also read split. A markdown or comment wrapper around the label is
      ignored (`**Sınıf:** Internal`). A file that failed step 1 is never opened for reading: okunmadı.
      WHAT THE GATE IS FOR: an honest sender's mistake (a stricter document sent by error). It is not a defence against
      a sender who hides the class on purpose: such a sender would simply write another label.
@@ -55,7 +60,9 @@ SHA-256, package name or path included).
 
 Known limits: the class gate knows a fixed list of stricter words and stems (STRICT_WORDS, STRICT_STEMS; English,
 Turkish and the common words of a few other languages); a class name outside it, written on the first line without
-a `Sınıf:` label, is not recognised; a folder swapped for a link between two system calls is not detected (the final component of every file
+a `Sınıf:` label, is not recognised (TLP:AMBER, Limited Distribution); the gate errs on the strict side: an ordinary
+title on the class line that contains a stem is refused too (Gizlilik politikası, Hassasiyet analizi), so the first
+line should carry the class and the version only; a folder swapped for a link between two system calls is not detected (the final component of every file
 is opened without following links); the class line is read in a second open after the hash (`scan` re-checks the
 hash of the bytes it reads); a file over 64 MiB or a package over 500 files is refused, not read; .docx, .xlsx and
 .pdf have no readable first line and come out okunamıyor.
@@ -96,13 +103,23 @@ FILLERS = "\u115f\u1160\u3164\uffa0\u0640"                     # letters by cate
 MIXED = ("LATIN", "CYRILLIC", "GREEK", "ARMENIAN", "CHEROKEE", "LISU")   # one word in two of these is a look-alike
 MIXED_MIN = 4       # shorter mixed words are units (kΩ, µs), not look-alike spellings of a class word
 HYPHENS = re.compile("[-\u2010-\u2015]")                       # a word split by a hyphen is read joined as well
-NOISE_NAMES = {".ds_store", ".localized"}                      # left by the operating system, not by a sender
+DS_STORE_MAGIC = b"\x00\x00\x00\x01Bud1"                       # how a real .DS_Store begins
+APPLE_DOUBLE_MAGIC = b"\x00\x05\x16\x07"                        # how a real ._<name> companion file begins
+NOISE_BYTES = 8                                                # all that is read to tell such a file
+UNUSABLE = "ad kullanılamıyor (gösterilemeyen karakter ya da sır biçimi): okunmadı"
 RAW_STRICT_WORDS = ("nda", "ndas", "pii", "özel", "özeldir", "privé", "سري", "سرية")      # whole words only
 RAW_STRICT_STEMS = ("confidenti", "confidenci", "confidenz", "restrict", "restreint", "restring", "reservad", "riservat",
                     "propriet", "classified", "secret", "private", "privad", "sensitiv", "embargo", "gizli", "kısıtlı",
                     "mahrem", "hassas", "dağıtılamaz", "vertraulich", "vertrouwelijk", "geheim", "poufn", "секрет",
                     "конфиденц", "机密", "秘密", "保密", "绝密", "機密", "社外秘", "極秘")           # anywhere inside a word
-RAW_EXEMPT_PREFIXES = ("secretar",)                            # secretary, secretariat: not a class word
+EXEMPT = re.compile("secretar(?:iat|ies|ial|ia|y)?")           # secretary, secretariat: taken out before the stems
+# letters of other scripts that imitate a Latin letter, as they look after fold() (their capitals are the look-alikes)
+CONFUSABLE = str.maketrans({
+    "а": "a", "в": "b", "е": "e", "к": "k", "м": "m", "н": "h", "о": "o", "р": "p", "с": "c", "т": "t", "у": "y", "х": "x",
+    "і": "i", "ј": "j", "ѕ": "s", "ԁ": "d", "ԛ": "q", "ԝ": "w", "һ": "h", "ӏ": "l",
+    "α": "a", "β": "b", "ε": "e", "ζ": "z", "η": "h", "ι": "i", "κ": "k", "μ": "m", "ν": "n", "ο": "o", "ρ": "p", "τ": "t",
+    "υ": "y", "χ": "x", "տ": "s", "օ": "o", "ս": "u", "հ": "h",
+})
 # control, C1, bidi and line-separator characters, and the middle dot that separates the fields of an output row
 CONTROL = re.compile("[\\x00-\\x1f\\x7f-\\x9f\\u00b7\\u0387\\u2022\\u2027\\u2219\\u22c5\\u30fb"
                      "\\u200b-\\u200f\\u2028-\\u202e\\u2060\\u2066-\\u2069\\ufeff]")
@@ -133,6 +150,32 @@ def clean(text):
 
 def nfc(text):
     return unicodedata.normalize("NFC", text)
+
+
+_SCANNER = []
+
+
+def detectors():
+    """The secret detectors (scripts/scan_added_lines.py), loaded once; None when they cannot be loaded."""
+    if not _SCANNER:
+        try:
+            _SCANNER.append(load_scanner())
+        except ConfigError:
+            _SCANNER.append(None)
+    return _SCANNER[0]
+
+
+def shown(name):
+    """A name as it may be printed: masked characters as "?"; a name with the shape of a secret is not printed."""
+    scanner = detectors()
+    if scanner is not None and scanner.scan_line(NEUTRAL_NAME, 0, str(name)):
+        return "(ad gizlendi: sır biçimi taşıyor)"
+    return clean(name)
+
+
+def usable(name):
+    """True when a name can be printed, recorded and typed back exactly as it is."""
+    return shown(name) == str(name)
 
 
 # ------------------------------------------------------------------------------------------------------- configuration
@@ -228,36 +271,42 @@ def first_line_of(path):
 
 def fold(text):
     """Text as the class gate compares it: compatibility forms resolved, accents and every combining, format,
-    control or blank filler character removed (white space kept as a space), case-folded, dotless i as i."""
+    control or blank filler character removed (a space, a tab and the other space characters stay one space; a
+    control character or a line separator inside a word does not split it), case-folded, dotless i as i."""
     out = []
     for ch in unicodedata.normalize("NFKD", text):
-        if ch.isspace():
+        category = unicodedata.category(ch)
+        if ch in " \t" or category == "Zs":
             out.append(" ")
-        elif unicodedata.category(ch) not in DROPPED and ch not in FILLERS:
+        elif category not in DROPPED and category not in ("Zl", "Zp") and ch not in FILLERS:
             out.append(ch)
     return "".join(out).casefold().replace("ı", "i")   # the dot of a capital dotted İ went with the marks above
 
 
 STRICT_WORDS = {fold(word) for word in RAW_STRICT_WORDS}
 STRICT_STEMS = tuple(fold(stem) for stem in RAW_STRICT_STEMS)
-EXEMPT_PREFIXES = tuple(fold(prefix) for prefix in RAW_EXEMPT_PREFIXES)
 
 
-def noise(name):
-    """True for what the operating system leaves in a folder (.DS_Store, ._<name>): never part of a delivery."""
-    return name.lower() in NOISE_NAMES or name.startswith("._")
+def split_joined(text):
+    """The text with a space where a small letter is followed by a capital: ÖzelDoküman reads Özel Doküman."""
+    out = []
+    for at, ch in enumerate(text):
+        if at and ch.isupper() and text[at - 1].islower():
+            out.append(" ")
+        out.append(ch)
+    return "".join(out)
 
 
 def stricter(folded):
     """True when folded text carries a stricter class word: one of STRICT_WORDS as a whole word, one of STRICT_STEMS
-    inside a word, or a word of four letters or more that mixes Latin with Cyrillic, Greek or another look-alike
-    script."""
+    inside a word (secretary and its forms taken out first), the same after look-alike letters are read as Latin, or
+    a word of four letters or more that mixes Latin with a look-alike script."""
     for text in (folded, HYPHENS.sub("", folded)):
         for word in WORD.findall(text):
-            if word.startswith(EXEMPT_PREFIXES):
-                continue
-            if word in STRICT_WORDS or any(stem in word for stem in STRICT_STEMS):
-                return True
+            for form in {word, word.translate(CONFUSABLE)}:
+                probe = EXEMPT.sub("", form)
+                if probe in STRICT_WORDS or any(stem in probe for stem in STRICT_STEMS):
+                    return True
             scripts = {unicodedata.name(ch, "").split(" ")[0] for ch in word}
             if len(word) >= MIXED_MIN and len(scripts.intersection(MIXED)) > 1:
                 return True
@@ -278,7 +327,7 @@ def class_of_line(line):
     values = label_values(folded)
     if not values:
         return "etiketsiz"
-    if any(v not in ALLOWED_CLASSES for v in values) or stricter(folded):
+    if any(v not in ALLOWED_CLASSES for v in values) or stricter(folded) or stricter(fold(split_joined(line))):
         return "uygun değil"
     return "Internal" if "Internal" in {ALLOWED_CLASSES[v] for v in values} else "Public"
 
@@ -286,6 +335,24 @@ def class_of_line(line):
 def stricter_labels(lines):
     """How many class labels in these lines name a class stricter than Internal."""
     return sum(1 for line in lines for value in label_values(fold(line)) if stricter(value))
+
+
+def is_noise(path, name):
+    """True for what the operating system leaves in a folder, told by the file itself and not by its name alone: a
+    regular .DS_Store or ._<name> that begins with its format's signature, or an empty .localized."""
+    low = name.lower()
+    if low == ".localized":
+        wanted = b""
+    elif low == ".ds_store":
+        wanted = DS_STORE_MAGIC
+    elif name.startswith("._"):
+        wanted = APPLE_DOUBLE_MAGIC
+    else:
+        return False
+    head = read_regular(path, NOISE_BYTES - 1)        # at most NOISE_BYTES bytes
+    if head is None:
+        return False
+    return head == b"" if wanted == b"" else head.startswith(wanted)
 
 
 def walk(folder, cap=None):
@@ -302,10 +369,11 @@ def walk(folder, cap=None):
             others.append((rel_dir or ".", "okunamayan klasör"))
             continue
         for entry in entries:
-            if noise(entry.name):
+            rel = f"{rel_dir}/{entry.name}" if rel_dir else entry.name
+            if (entry.name.startswith(".") and not entry.is_symlink() and entry.is_file(follow_symlinks=False)
+                    and is_noise(os.path.join(folder, rel), entry.name)):
                 hidden += 1
                 continue
-            rel = f"{rel_dir}/{entry.name}" if rel_dir else entry.name
             if entry.is_symlink():
                 others.append((rel, "bağlantı: izlenmedi"))
             elif entry.is_dir(follow_symlinks=False):
@@ -333,7 +401,13 @@ class Package:
             self.kind = "bağlantı"
         elif stat.S_ISDIR(mode):
             self.kind = "paket"
-            self.files, self.others, self.too_many, self.hidden = walk(self.path)
+            found, self.others, self.too_many, self.hidden = walk(self.path)
+            for rel in found:      # a name that cannot be printed exactly is reported, never read
+                if usable(rel):
+                    self.files.append(rel)
+                else:
+                    self.others.append((rel, UNUSABLE))
+            self.others.sort()
         elif stat.S_ISREG(mode):
             if name.lower().endswith(".zip"):
                 self.kind = "zip"
@@ -384,7 +458,10 @@ class Package:
 
 
 def packages(inbox):
-    names = sorted(e.name for e in os.scandir(inbox) if not noise(e.name))
+    entries = list(os.scandir(inbox))
+    names = sorted(entry.name for entry in entries
+                   if not (entry.name.startswith(".") and not entry.is_symlink() and entry.is_file(follow_symlinks=False)
+                           and is_noise(entry.path, entry.name)))
     return [Package(str(inbox), name) for name in names]
 
 
@@ -414,6 +491,9 @@ def manifest_entries(pkg):
     expected, problems, trusted = {}, [], []
     manifests = sorted((rel for rel in pkg.files if rel.rsplit("/", 1)[-1].lower() in MANIFEST_LOWER),
                        key=lambda rel: (rel.count("/"), rel))
+    if sum(1 for rel in manifests if "/" not in rel) > 1:
+        # two lists at the root: which one is the authority cannot be told, so neither is read
+        return expected, ["paketin kökünde birden çok liste var: hangisi esas belli değil, hiçbiri okunmadı"], manifests, trusted
     for rel in manifests:
         digest = pkg.hashes.get(rel)
         if "/" in rel and expected.get(nfc(rel)) != {digest}:
@@ -482,8 +562,9 @@ def checked(pkg):
         else:
             klass = "okunmadı"
         rows.append((rel, pkg.sizes.get(rel, -1), digest, listed, klass, is_manifest))
+    listed_elsewhere = {nfc(rel) for rel, _why in pkg.others}      # there, but reported and not read
     for key in sorted(expected):
-        if key not in present:
+        if key not in present and key not in listed_elsewhere:
             rows.append((key, -1, None, "eksik", "okunmadı", False))
     return rows, problems, bool(manifests)
 
@@ -512,6 +593,8 @@ def find_package(root, name):
         raise Refused("bu adda paket yok")
     if len(name) > MAX_NAME_CHARS:
         raise Refused(f"paket adı {MAX_NAME_CHARS} karakteri aşıyor; kişi kısa adla koyar")
+    if not usable(name):
+        raise Refused("paket adı kullanılamıyor (gösterilemeyen karakter ya da sır biçimi); kişi adını düzeltir")
     pkg = Package(base, name)
     if pkg.kind == "zip":
         raise Refused("zip: kişi açıp klasör olarak koyar")
@@ -525,7 +608,11 @@ def cmd_list(records, root, out):
     seen = seen_fingerprints(records)
     new = old = other = 0
     for pkg in packages(inbox):
-        name = clean(pkg.name)
+        name = shown(pkg.name)
+        if not usable(pkg.name):
+            other += 1
+            print(f"AD KULLANILAMIYOR · {name[:60]} · gösterilemeyen karakter ya da sır biçimi; kişi adını düzeltir", file=out)
+            continue
         if pkg.kind == "zip":
             other += 1
             print(f"ZİP · {name} · kişi açıp klasör olarak koyar", file=out)
@@ -568,9 +655,9 @@ def cmd_check(root, name, out):
     rows, problems, has_list = checked(pkg)
     for rel, size, digest, listed, klass, _is_manifest in rows:
         size_text = f"{size} bayt" if size >= 0 else "—"
-        print(f"dosya · {clean(rel)} · {size_text} · sha256 {digest or '—'} · liste: {listed} · sınıf: {klass}", file=out)
+        print(f"dosya · {shown(rel)} · {size_text} · sha256 {digest or '—'} · liste: {listed} · sınıf: {klass}", file=out)
     for rel, why in pkg.others:
-        print(f"dosya · {clean(rel)} · {why}", file=out)
+        print(f"dosya · {shown(rel)} · {why}", file=out)
     for problem in problems:
         print(f"liste sorunu · {clean(problem)}", file=out)
     if pkg.limit:
@@ -605,6 +692,8 @@ def cmd_scan(root, name, out):
     rows, problems, _has_list = checked(pkg)
     scanner = load_scanner()
     dirty = bool(problems or pkg.others or pkg.limit) or not any(not row[5] for row in rows)
+    for rel, why in pkg.others:
+        print(f"dosya · {shown(rel)} · taranmadı ({why})", file=out)
     for row in rows:
         rel = row[0]
         if row[5]:
@@ -643,6 +732,8 @@ def cmd_scan(root, name, out):
             dirty = True
         extra = (f" · {cut} satır kısaltıldı" if cut else "") + (f" · gövdede sıkı sınıf işareti {strict}" if strict else "")
         print(f"dosya · {clean(rel)} · uyarı {warnings} · not {notices}{extra}", file=out)
+    if pkg.hidden:
+        print(f"not · {pkg.hidden} işletim sistemi dosyası (.DS_Store, ._ad) sayılmadı", file=out)
     verdict = "bulgu ya da eksik var; dosya kayda girmez" if dirty else "temiz (sır ve sınıf işareti; ad taraması ayrıdır)"
     print(f"tarama · {verdict} · ad: {clean(pkg.name)}", file=out)
     return 1 if dirty else 0
@@ -677,9 +768,9 @@ def cmd_verify(root, relative, wanted, out):
     if os.lstat(full).st_size > MAX_BYTES:
         raise Refused("dosya sınırı aşıyor; okunmadı")
     if sha256_of(full) != wanted:
-        print(f"UYMUYOR · {clean(relative)} · belge okunmaz, kişiye söylenir", file=out)
+        print(f"UYMUYOR · {shown(relative)} · belge okunmaz, kişiye söylenir", file=out)
         return 1
-    print(f"TUTTU · {clean(relative)}", file=out)
+    print(f"TUTTU · {shown(relative)}", file=out)
     return 0
 
 
@@ -709,8 +800,12 @@ def cmd_find(root, wanted, out):
         print("BULUNAMADI · bu bilgisayarda bu özetle belge yok; belge okunmaz, kişiye söylenir", file=out)
         return 1
     relative, full = hits[0]
-    print(f"BULUNDU · {clean(relative)}", file=out)
-    print(f"yol: {clean(full)}", file=out)
+    if not usable(relative) or clean(full) != full:
+        # the path could not be printed exactly, so it could not be used: the reader must not guess it
+        print(f"RET · bulunan dosyanın adı kullanılamıyor: {shown(relative)}; kişi adını düzeltir", file=out)
+        return 1
+    print(f"BULUNDU · {relative}", file=out)
+    print(f"yol: {full}", file=out)
     return 0
 
 

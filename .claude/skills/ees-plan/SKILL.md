@@ -1,6 +1,6 @@
 ---
 name: ees-plan
-description: "EES planlama (yeni düzen): 'AT · Süreç ve plan' sohbetini çekirdek kartla başlatır; iş süreci ve MVP planı belgesini değiştirmeden klasöre koyar, eksikte ek, belge yoksa taslak yazar. Yalnız kişi çağırır; kapsam kararı vermez."
+description: "EES planlama (yeni düzen): 'AT · Süreç ve plan' sohbetini çekirdek kartla başlatır; iş süreci ve MVP planı belgesini değiştirmeden kayda geçirir (belge depoya girmez), eksikte ek, belge yoksa taslak yazar. Yalnız kişi çağırır; kapsam kararı vermez."
 disable-model-invocation: true
 ---
 
