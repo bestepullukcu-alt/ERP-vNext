@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Grn.Error.Upstream" xml:space="preserve">
+    <value>The goods receipt could not be posted to stock: {0}</value>
+  </data>
+  <data name="Grn.Error.VALIDATION_FAILED" xml:space="preserve">
+    <value>The goods receipt request is not valid.</value>
+  </data>
+  <data name="Grn.Error.NOT_FOUND" xml:space="preserve">
+    <value>The goods receipt was not found.</value>
+  </data>
+  <data name="Grn.Error.INVALID_STATE" xml:space="preserve">
+    <value>The goods receipt is not in a state that allows this action.</value>
+  </data>
+  <data name="Grn.Error.UNAUTHORIZED" xml:space="preserve">
+    <value>Your session has expired. Sign in again and retry the goods receipt.</value>
+  </data>
+  <data name="Grn.Error.IDEMPOTENCY_KEY_REUSED" xml:space="preserve">
+    <value>This request key was already used for another goods receipt, another user or a deleted goods receipt.</value>
+  </data>
+  <data name="Grn.Error.UNKNOWN_LOCATION" xml:space="preserve">
+    <value>The location is not an active, stockable location of this company under the selected warehouse.</value>
+  </data>
+  <data name="Grn.Error.LOCATION_MASTER_UNAVAILABLE" xml:space="preserve">
+    <value>The location records cannot be read right now. Try again shortly.</value>
+  </data>
+  <data name="Grn.Error.INVENTORY_FORBIDDEN" xml:space="preserve">
+    <value>You are not allowed to post stock movements or lots for this goods receipt.</value>
+  </data>
+  <data name="Grn.Error.CROSS_LE_FORBIDDEN" xml:space="preserve">
+    <value>The stock service refused the request for this company.</value>
+  </data>
+  <data name="Grn.Error.INVENTORY_UNAVAILABLE" xml:space="preserve">
+    <value>The stock service is unavailable right now. Save again without changes, or retry the receipt from its details.</value>
+  </data>
+  <data name="Grn.Error.LOT_RESOLUTION_FAILED" xml:space="preserve">
+    <value>The existing lot with this number could not be identified.</value>
+  </data>
+  <data name="Grn.Error.GRN_POSTING_UNCERTAIN" xml:space="preserve">
+    <value>The goods receipt could not be completed. Save again without changes, or retry the receipt from its details.</value>
+  </data>
+  <data name="Grn.Error.GRN_POSTING_IN_PROGRESS" xml:space="preserve">
+    <value>This goods receipt is being processed. Try again in a few seconds.</value>
+  </data>
+  <data name="Grn.Error.GRN_COMPENSATION_BLOCKED" xml:space="preserve">
+    <value>Part of the goods receipt stayed in stock because the rollback was refused. A user allowed to reverse receipts must resolve it.</value>
+  </data>
+  <data name="Grn.Error.GRN_POSTING_ATTEMPTS_EXHAUSTED" xml:space="preserve">
+    <value>This goods receipt has reached the maximum number of posting attempts.</value>
+  </data>
+</root>
