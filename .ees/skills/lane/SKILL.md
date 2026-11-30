@@ -21,7 +21,7 @@ Kurallar çekirdek kart ve takım kartıdır (`.ees/cards/lane.md`, L…). Araç
    kişi "yine de" derse başla. Derleme ve bütün testlerden önce yeniden ölç.
 6. **Oku.** `brif` girdileri (belge adı, sürümü, SHA-256'sı; kimlik, risk, seviye ve efor önerisi, envanter satırı ve örnek
    görevler var mı, ilk iş, beklenen sonuç),
-   `dal` girdisi, son okumadan beri yeni `cevap` ve `sürüm` girdileri, varsa paket. Belgeyi kulenin teyitli girdisindeki
+   `dal` girdisi, son okumadan beri yeni `cevap` ve `sürüm` girdileri, varsa paket. Belgeyi brifteki
    SHA-256 ile bul (`inbox.md` IB4). Kayıtta `durdurma istendi` varsa kişiye söyle, onun sözüyle dur; `durduruldu`yu durduran
    kişi yazar (`ct.md` T34). Dilim başında da bak.
 7. **İlk mesaj** (≤12 satır): ilk cümle durum; eksik envanter satırı, örnek görevler, seviye ve efor (yoksa sor; sohbet

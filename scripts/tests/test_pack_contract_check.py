@@ -21,6 +21,7 @@ import importlib.util
 import io
 import os
 import re
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -246,6 +247,34 @@ class LinkForms(Case):
         for bad in ("mvp-9/plan · sürüm 2 · ÖNEMLİ", "mvp-9/plan · sürüm N · MUST", "v32 · BLK-07-MVP2 · MUST"):
             with self.subTest(plan=bad):
                 self.assertIn("U2", codes(self.check(pack(plan=bad))))
+
+    def test_documents_outside_the_repository_are_given_as_files(self):
+        """Belge depoya girmez: süreç ve plan yolu verilir; verilen yol çıktıya yazılmaz."""
+        outside = tempfile.mkdtemp()
+        self.addCleanup(shutil.rmtree, outside, True)
+        process, plan = os.path.join(outside, "gelen-surec.md"), os.path.join(outside, "gelen-plan.md")
+        Path(process).write_text(process_file(), encoding="utf-8")
+        Path(plan).write_text("Sınıf: Internal · Sürüm: 2\n", encoding="utf-8")
+        text = pack(process=PROCESS_REF, plan="mvp-9/plan · sürüm 2 · SHOULD")
+        hint = " ".join(w.message for w in self.check(text))
+        self.assertIn("--process-file", hint)
+        self.assertIn("--plan-file", hint)
+        docs = {"process": process, "plan": plan}
+        self.assertEqual([w for w in self.check(text, docs=docs) if w.code in ("U1", "U2")], [])
+        Path(process).write_text(process_file(keys=("L-2", "L-4")), encoding="utf-8")
+        msgs = [w.message for w in self.check(text, docs=docs) if w.code == "U1"]
+        self.assertEqual(len(msgs), 1)
+        self.assertIn("L-3", msgs[0])
+        self.assertIn("(mvp-9/process-ornek)", msgs[0])
+        self.assertNotIn(outside, msgs[0])
+        gone = {"process": os.path.join(outside, "yok.md"), "plan": os.path.join(outside, "yok-plan.md")}
+        self.assertEqual(sorted(w.message for w in self.check(text, docs=gone) if w.code in ("U1", "U2")),
+                         ["--plan-file ile verilen plan dosyası yok", "--process-file ile verilen süreç dosyası yok"])
+        self.put(PACK_PATH, text)
+        warns, read = pcc.run(["--root", self.root, "--process-file", process, "--plan-file", plan, PACK_PATH])
+        self.assertEqual(read, 1)
+        self.assertEqual([w.message for w in warns if w.code == "U2"], [])
+        self.assertIn("L-3", " ".join(w.message for w in warns if w.code == "U1"))
 
     def test_none_forms_are_valid_and_silent(self):
         for v in ("yok — ek paket — MOD-0001", "yok — teknik — kayıt kodu servisi"):

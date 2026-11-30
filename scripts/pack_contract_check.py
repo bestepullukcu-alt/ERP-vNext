@@ -1,12 +1,14 @@
 #!/usr/bin/env python3
 """EES — modül paketi standardı (`short-v1`) için YALNIZ UYARAN kontrol (.ees/standards/module-pack.md).
 
-    python3 scripts/pack_contract_check.py [--base REF] [--root DIR] [--all] [DOSYA ...]
+    python3 scripts/pack_contract_check.py [--base REF] [--root DIR] [--all] [--process-file YOL] [--plan-file YOL] [DOSYA ...]
 
 Ne okur: yalnız künyesinde `pack_standard: short-v1` olan modül paketleri (execution/domains/*/module-packs/*.md). Künyesinde
 bu alan olmayan paket HİÇ okunmaz (eski paketler muaf; ayrı liste yok), tek istisna: bu değişiklikte YENİ eklenen paket alanı
 taşımıyorsa tek uyarı (U0). Gelen süreç belgesini bu araç sınamaz: yalnız paketin andığı süreç ve plan dosyasının
-`execution/portfolio/inputs/<mvp>/` altında var olduğuna ve anılan adımların süreçte geçtiğine bakar.
+var olduğuna ve anılan adımların süreçte geçtiğine bakar. Belgeler depoya girmez (.ees/standards/inbox.md): yolları
+`--process-file` ve `--plan-file` ile verilir (takımın `inbox.py find` ile bulduğu yol); verilmezse eski yer olan
+`execution/portfolio/inputs/<mvp>/` altına bakılır.
 Hangi dosyalar: DOSYA verildiyse onlar; --all ise ağaçtaki hepsi; --base REF ise REF...HEAD arasında eklenen ya da değişen;
 hiçbiri yoksa çalışma ağacındaki değişiklikler.
 
@@ -176,6 +178,7 @@ def size(s: str) -> int:
 class Pack:
     def __init__(self, path: str, text: str):
         self.path, self.text = path, text
+        self.docs: dict[str, str | None] = {}      # depo dışındaki belgeler: {"process": yol, "plan": yol}
         self.kunye, self.body_start, self.kunye_problem = split_kunye(text)
         self.lines = body_lines(text, self.body_start) if self.kunye is not None else []
         self.sections = sections(self.lines)
@@ -208,9 +211,14 @@ def u1_process(p: Pack, root: str) -> list[Warn]:
         return [Warn(p.path, 1, "U1", f"`business_process:` biçimi tanınmadı: '{v[:60]}' (<mvp>/process-<ad> · sürüm N · "
                                       "adım X-a–X-b | yok — teknik — … | yok — ek paket — …)")]
     rel = "/".join(INPUT_DIR + (m.group("mvp"), f"process-{m.group('name')}.md"))
-    path = os.path.join(root, *rel.split("/"))
+    given = p.docs.get("process")
+    path = given or os.path.join(root, *rel.split("/"))
     if not os.path.isfile(path):
-        return [Warn(p.path, 1, "U1", f"anılan süreç dosyası yok: {rel}")]
+        if given:
+            return [Warn(p.path, 1, "U1", "--process-file ile verilen süreç dosyası yok")]
+        return [Warn(p.path, 1, "U1", f"anılan süreç dosyası yok: {rel} (belge depo dışındaysa yolu --process-file ile verin)")]
+    if given:
+        rel = f"{m.group('mvp')}/process-{m.group('name')}"      # verilen yol çıktıya yazılmaz: kayıttaki ad yazılır
     try:
         steps = reader("ees/pack_fingerprint").parse_steps(m.group("steps"))
     except Exception as e:
@@ -240,8 +248,11 @@ def u2_plan(p: Pack, root: str) -> list[Warn]:
     if not m:
         return [Warn(p.path, 1, "U2", f"`plan_row:` biçimi tanınmadı: '{v[:60]}' (<mvp>/plan · sürüm N · MUST|SHOULD|COULD)")]
     rel = "/".join(INPUT_DIR + (m.group("mvp"), "plan.md"))
+    given = p.docs.get("plan")
+    if given:
+        return [] if os.path.isfile(given) else [Warn(p.path, 1, "U2", "--plan-file ile verilen plan dosyası yok")]
     if not os.path.isfile(os.path.join(root, *rel.split("/"))):
-        return [Warn(p.path, 1, "U2", f"anılan plan dosyası yok: {rel}")]
+        return [Warn(p.path, 1, "U2", f"anılan plan dosyası yok: {rel} (belge depo dışındaysa yolu --plan-file ile verin)")]
     return []
 
 
@@ -406,9 +417,12 @@ PACK_RULES = {"U1": u1_process, "U2": u2_plan, "U3": u3_size, "U4": u4_slices, "
               "U7": u7_history}
 
 
-def check_pack(path: str, text: str, root: str = str(ROOT), added: bool = False, disabled: frozenset = frozenset()) -> list[Warn]:
-    """Bir paket dosyasının uyarıları. `disabled`: sabotaj testi için kapatılan kural kodları."""
+def check_pack(path: str, text: str, root: str = str(ROOT), added: bool = False, disabled: frozenset = frozenset(),
+               docs: dict | None = None) -> list[Warn]:
+    """Bir paket dosyasının uyarıları. `disabled`: sabotaj testi için kapatılan kural kodları. `docs`: depo dışındaki
+    süreç ve plan dosyasının yolu ({"process": …, "plan": …})."""
     p = Pack(path, text)
+    p.docs = docs or {}
     if p.kunye_problem:           # künye kapanmıyorsa alan okunamaz; yalnız yeni standardı anan dosya uyarılır, eski paket muaf
         return [Warn(path, 1, "U5", p.kunye_problem)] if PACK_STANDARD_LINE.search(text) else []
     standard = (p.kunye or {}).get("pack_standard", "").strip()
@@ -474,7 +488,10 @@ def run(argv: list[str]) -> tuple[list[Warn], int]:
     ap.add_argument("--base")
     ap.add_argument("--root", default=str(ROOT))
     ap.add_argument("--all", action="store_true", dest="everything")
+    ap.add_argument("--process-file")
+    ap.add_argument("--plan-file")
     a = ap.parse_args(argv)
+    docs = {"process": a.process_file, "plan": a.plan_file}
     warns: list[Warn] = []
     files, pre = select(a.root, a.paths, a.base, a.everything)
     warns += pre
@@ -489,7 +506,7 @@ def run(argv: list[str]) -> tuple[list[Warn], int]:
             warns.append(Warn(rel, 1, "U5", f"dosya okunamadı ({type(e).__name__})"))
             continue
         read += 1
-        warns += check_pack(rel, text, a.root, added)
+        warns += check_pack(rel, text, a.root, added, docs=docs)
     return warns, read
 
 

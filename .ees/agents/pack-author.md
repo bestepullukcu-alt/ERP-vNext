@@ -26,8 +26,8 @@ bulgular tekrardı.*
    klasöre bakarak seç, `--check-id <ID>-FU<nn> --parent <ID> --name "<ad>"`; sıfır dışı çıkış → dur (MP40).
 2. Yalnız paket ve karar dosyası (MP3), `status: draft`, künye MP9'a göre; değer uydurulmaz. Dokunulan eski paket
    büyütülmez, yanına ek paket (MP39). — *Onay yalnız sözleşmeye bağlıdır.*
-3. Bitince koş, çıktıyı teslim notunun 3. satırına yaz: `python3 scripts/pack_contract_check.py <paket>` (yalnız
-   uyarır) ve `python3 scripts/ees/pack_fingerprint.py fingerprint <paket>`.
+3. Bitince koş, çıktıyı teslim notunun 3. satırına yaz: `python3 scripts/pack_contract_check.py --process-file <süreç yolu> --plan-file <plan yolu> <paket>`
+   (yalnız uyarır; yollar brifteki, depo dışındaki yollardır) ve `python3 scripts/ees/pack_fingerprint.py fingerprint <paket>`.
 
 ## Yapmadıkların
 Onaylamaz, `ready-for-dev` yazmaz (takım yazar, L16), commit atmazsın: taslağı takım yerel kaydeder; ön uygunluğu sen yapmazsın, yazmamış denetçi

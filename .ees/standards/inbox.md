@@ -11,10 +11,10 @@
   giren dışarıya açıklanmış sayılır.*
 - **IB2.** Belgelerin yeri değişim köküdür: `~/.config/ees/paths`'in üçüncü satırı. Altında `in/` gelen kutusudur;
   `own/` bizim yazdıklarımızdır (ek ve taslak), oraya yalnız giriş sohbeti (`/ees-plan`) ve başlattığı analist
-  (`ees-analyst`) yazar. Satır yoksa kule açılışta, kimlik sorusundan sonra önerir (önerdiği yer `~/EES-exchange/`; kişi
-  başka yer söylerse onu yazar); sahibin ya da geçerli yedeğin "evet"iyle satırı yazar, `in/` ve `own/` klasörlerini
-  kurar (varsa kurmaz, içine dokunmaz; boş klasör kurmak kule kartı T1'deki ayar kurulumunun parçasıdır); "evet"
-  gelmeden kurmaz, kutuya bakmaz. Kayıt önceden kurulmuş olsa da
+  (`ees-analyst`) yazar. Satır yoksa kule açılışta, öbür açılış sorularıyla aynı mesajda ve kimlik sorusunun ardından önerir
+  (önerdiği yer `~/EES-exchange/`; kişi başka yer söylerse onu yazar); sahibin ya da geçerli yedeğin "evet"iyle satırı
+  yazar, boş `in/` ve `own/` klasörlerini kurar (kule kartı T1; varsa kurmaz, içine dokunmaz); "evet" gelmeden
+  kurmaz, kutuya bakmaz. `own/<mvp>/` alt klasörünü, ilk ek ya da taslak yazılırken giriş sohbeti kurar. Kayıt önceden kurulmuş olsa da
   (iki satırlı `paths`) sorar: kule komutundaki "yalnız ilk açılışta kur" kayıt klasörü içindir. Kurunca tek cümleyle
   söyler; rapora "İlk açılış" satırı yazılmaz. Araç varsayılan kullanmaz: satır yoksa ayar hatası verir. — *Tek yer,
   deponun dışında.*
@@ -39,14 +39,16 @@
 ## 2. Gelen kutusu
 - **IB7.** Gelen kutusu kapıdır, taşıma değildir: paketi `in/` altına kimin koyduğu (bugün kişi; ileride eşitlenen
   klasör ya da özel depo) hiçbir kuralı değiştirmez. — *"Geldi" ile "EES'te geçerli" ayrı şeylerdir.*
-- **IB8.** Paket `in/`'in doğrudan çocuğudur: klasör (alt klasör olabilir) ya da tek dosya. Noktayla başlayan adlar
-  (`.DS_Store`) hiçbir yerde sayılmaz. Sembolik bağlantı (dosya sistemindeki kısayol) bildirilir, izlenmez. `.zip` bildirilir, açılmaz: "kişi açıp
+- **IB8.** Paket `in/`'in doğrudan çocuğudur: klasör (alt klasör olabilir) ya da tek dosya; adı en çok 80 karakterdir
+  (uzunu "UZUN AD" çıkar, kişi kısa adla koyar). Noktayla başlayan adlar (`.DS_Store`) hiçbir yerde sayılmaz, okunmaz,
+  taranmaz; `check` kaç tane atladığını yazar. Sembolik bağlantı (dosya sistemindeki kısayol) bildirilir, izlenmez. `.zip` bildirilir, açılmaz: "kişi açıp
   klasör olarak koyar". — *Araç yalnız gördüğü dosyayı sayar.*
 - **IB9.** Ajan `in/` altında hiçbir şey oluşturmaz, değiştirmez, taşımaz, yeniden adlandırmaz, silmez; sohbete verilen
   dosyayı oraya kendisi koymaz. Arşivi yalnız kişi yapar. — *Gelen dosya kanıttır.*
 - **IB10.** Denetim sırası değişmez:
   (a) **parmak izi:** liste dosyası `MANIFEST_SHA256.txt` ya da `MANIFEST.sha256`'dır (satır: 64 onaltılık hane, iki
-  boşluk ya da boşluk ve yıldız, listenin kendi klasörüne göreli ad; liste kendini saymaz). Paketin kökündeki liste esastır; alt klasördeki liste
+  boşluk ya da boşluk ve yıldız, listenin kendi klasörüne göreli ad; liste kendini saymaz, sayarsa tutmaz; dosya adında büyük-küçük harfe
+  bakılmaz). Paketin kökündeki liste esastır; alt klasördeki liste
   ancak kök liste onu sayıyor ve tutuyorsa sayılır, yoksa okunmaz ve altındakiler "listede yok" çıkar. Listelenen her
   dosya tutmalıdır; tutmayan ya da sayılan hiçbir listede olmayan dosya hiç okunmaz. Liste yoksa bütünlük kanıtı da
   yoktur: araç değerleri yazar ve yalnız ilk satırı okur; giriş sohbeti `check`ten sonra, `scan`den ve gövdeyi
@@ -54,8 +56,10 @@
   (b) **sınıf:** yalnız ilk satır okunur: `Sınıf: Internal`, `Sınıf: Public` ya da `Classification: …` (satırda başka alan
   olabilir). Değerin tamamı sayılır: `Internal-Confidential` uygun değildir. İzinli etiket tek başına yetmez: aynı
   satırda, etiketli ya da etiketsiz, daha sıkı bir sınıf sözcüğü varsa (Confidential, Restricted, Secret, Private,
-  Proprietary, Gizli, Kısıtlı, Özel ve benzerleri; büyük harf, tam genişlikli harf, görünmez karakter fark etmez) belge
-  uygun değildir. Başka değer ya da etiketsiz belge: ötesi okunmaz, gönderene sorulur; ilk satır 4096 baytı aşıyorsa
+  Proprietary, Gizli, Kısıtlı, Özel, bunların ekli biçimleri ve birkaç dildeki karşılıkları; büyük harf, aksan, tam
+  genişlikli harf, sözcüğü bölen görünmez karakter fark etmez; Latin harfini Kiril ya da Yunan harfiyle karıştıran
+  sözcük de) belge uygun değildir. Etiketin çevresindeki biçim işareti (`**Sınıf:** Internal`) değerden sayılmaz.
+  Bu kapı dürüst gönderenin yanlışını yakalar: sınıfı bilerek gizleyene karşı güvence değildir. Başka değer ya da etiketsiz belge: ötesi okunmaz, gönderene sorulur; ilk satır 4096 baytı aşıyorsa
   karar verilmez ("okunamıyor"). Aracın sözcük listesi sabittir: listede olmayan bir sınıf adını, ilk satırı kendisi
   de okuyan giriş sohbeti yakalar (planlama komutu "Sınıf ve ad");
   (c) **ad ve sır:** ad planlama komutundaki `grep` ile; sır `python3 scripts/ees/inbox.py scan <paket>` ile (gönderme
@@ -67,18 +71,25 @@
   — *Önce bütünlük, sonra okuma.*
 - **IB11.** Kule açılışta yalnız `python3 scripts/ees/inbox.py list` koşar. Yeni paket başına raporda bir "Teslim" işi
   gösterir: ad, dosya sayısı, "giriş sohbetinde işlenir: `/ees-plan`, 'gelen kutusuna bak'"; önermez, buton koymaz. Paket
-  olmayan satırı (zip, sembolik bağlantı, sınır) aynen aktarır. Sahibin "geçerli"si ve kendi teyidinden önce `in/` altında dosya
-  açmaz. — *Kule koordine eder; kapı giriş sohbetidir.*
+  olmayan satırı (zip, sembolik bağlantı, boş klasör, uzun ad, sınır) aynen aktarır. `list` dosyaların yalnız özetini
+  çıkarır; kule sahibin "geçerli"si ve kendi teyidinden önce `in/` altında hiçbir dosyayı kendisi açmaz, içeriğini
+  okumaz. — *Kule koordine eder; kapı giriş sohbetidir.*
 - **IB12.** Giriş sohbeti açılışta ve "gelen kutusuna bak" denince `list`, yeni paket başına `check`, sonra `scan`
   koşar, sonucu kişiye gösterir, geçen belgeleri kayda geçirir (planlama komutu "Üç iş", 1). İşlediği her paket için tek
   girdi yazar, hiçbir belge geçmese de: `plan: · gelen · <zaman> · <paket> · <parmak izinin ilk 12 hanesi> · <n> belge:
-  <k> geçti` (liste yoksa sonuna ", elle konan paket"). Paket adı ve parmak izi aracın `list` satırındaki gibi yazılır:
+  <k> geçti` (liste yoksa sonuna ", elle konan paket"). Belgenin `kaydedildi` girdisindeki SHA-256, `check`in o dosyanın `dosya ·` satırında yazdığı değerdir; paketin
+  parmak izi ayrı bir değerdir ve yalnız `gelen` girdisine girer. Paket adı ve parmak izi aracın `list` satırındaki
+  gibi yazılır:
   "görüldü" ikisine birden bağlıdır; aynı dosyalar başka adla gelirse yeni pakettir. — *Bu girdi paketi "görüldü" yapar;
   yazılmayan paket her açılışta yeni görünür.*
 - **IB13.** Aracın çıkış kodu: 0 temiz · 1 geçmeyen var (satırlar nedenini yazar) · 2 ayar ya da kullanım hatası
   (bozuk SHA-256, paket adı ya da yol; değişim kökü ya da `in/` yoksa her komut). `list`, paket olmayan çocuk (zip,
-  sembolik bağlantı, boş klasör, sınırı aşan) varsa 1 döner. Satır başları: `dosya ·` bir dosyanın satırı; `paket` ve
-  `tarama` özet; `RET` geçmedi; `AYAR` ve `KULLANIM` çıkış 2. Sınırlar: pakette en çok 500 dosya, dosya en çok 64 MiB;
+  sembolik bağlantı, boş klasör, uzun ad, sınırı aşan) varsa 1 döner. Satır başları: `list`te `YENİ`, `GÖRÜLDÜ`, `ZİP`,
+  `BAĞLANTI`, `TÜR DIŞI`, `BOŞ`, `UZUN AD`, `SINIR`; `check` ve `scan`de `dosya ·` bir dosyanın satırı (liste sonucu:
+  tuttu, uymuyor, listede yok, eksik, manifest yok, liste dosyası; sınıf sonucu: Internal, Public, uygun değil,
+  etiketsiz, okunamıyor, okunmadı; taramada "taranmadı"), `liste sorunu`, `sınır`, `not`, `paket` ve `tarama` özet;
+  `verify`de `TUTTU`, `UYMUYOR`; `find`da `BULUNDU` (ardından `yol:`), `BULUNAMADI`; her komutta `RET` geçmedi, `AYAR`
+  ve `KULLANIM` çıkış 2. Sınırlar: pakette en çok 500 dosya, dosya en çok 64 MiB;
   `find` ilk bulduğunu verir, bir klasörde 5000 dosyadan çoğunu aramaz (kişi eskileri arşivler). 1 ve
   2'de sohbet tahmin yürütmez, satırı kişiye aynen verir. — *Sessiz geçiş olmaz.*
 

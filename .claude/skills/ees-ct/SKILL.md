@@ -4,7 +4,7 @@ description: "EES kulesi (yeni düzen): kule sohbetini çekirdek kart ve kule ka
 disable-model-invocation: true
 ---
 
-> **Üretilmiş kopya — elle düzenlemeyin.** Kaynak: `.ees/cards/core.md + .ees/cards/ct.md + .ees/skills/ct/SKILL.md` · kaynak özeti: `sha256:109da303df55` · yeniden üret: `python3 scripts/ees/sync_adapters.py`
+> **Üretilmiş kopya — elle düzenlemeyin.** Kaynak: `.ees/cards/core.md + .ees/cards/ct.md + .ees/skills/ct/SKILL.md` · kaynak özeti: `sha256:4f5aabfe235d` · yeniden üret: `python3 scripts/ees/sync_adapters.py`
 
 # Çekirdek — her rolün her işte okuduğu kurallar
 
@@ -45,7 +45,7 @@ disable-model-invocation: true
 ## 5. Git ve paylaşılan klasör
 - **Ç23.** Commit yalnız kendi dalında; `main`'e commit ve push yok. Denemede kişi takım sohbetinde "başla" dediyse takım ve işçiler kendi dallarında yerel commit atar, takım işçi dallarını yerelde alır; push ve PR yok, GitHub'a hiçbir şey gitmez. Paket onayı ("Onayla") ve dilim kabulü ("Kabul") kişinin takım sohbetindeki sözü ya da düğmesidir; denemede ikisini yalnız sahip verir (MP34). Söz yoksa ve başka her durumda her commit, push ve PR kişinin açık sözüyle. Birleştirme ve onay hiçbir zaman ajanın değildir; GitHub biçimi (canlıda): `.ees/standards/github-form.md`. — *Sahibin 16–17 ve 25 Kasım kararları: izin ve onay kişinin o sohbetteki kendi sözüdür; dosyadaki beyan onay değildir.*
 - **Ç24.** Dosyalar yalnız açık yoluyla eklenir; toplu ekleme (`git add -A`, `git add .`) ve derinlik parametreli fetch yok. — *Ortak klasörde başkasının dosyası commit'e girdi; sığ fetch ortak klonu bozdu.*
-- **Ç25.** İlk yazmadan önce kendi çalışma ağacını (`git worktree`) aç, her yazma orada; işe başlarken `git status`'a bak, beklenmedik değişiklik varsa dur ve sor; başka oturumların paylaştığı klasörde dal değiştirme, stash, reset, zorla push yok; yeni dal yalnız `git worktree add` ile kendi ağacınla birlikte açılır; süreç adla değil yalnız kendi başlattığın PID ile durdurulur; yıkıcı komutu kişiye sor; kayıt klasörü, ayar dosyası ve geçici klasör bilerek çalışma ağacının dışında yazılır. — *Başka oturumun işi ve süreci kayboldu: birkaç sohbet tek klasörü paylaşır, dal değiştirmek herkesin dosyasını değiştirir.*
+- **Ç25.** İlk yazmadan önce kendi çalışma ağacını (`git worktree`) aç, her yazma orada; işe başlarken `git status`'a bak, beklenmedik değişiklik varsa dur ve sor; başka oturumların paylaştığı klasörde dal değiştirme, stash, reset, zorla push yok; yeni dal yalnız `git worktree add` ile kendi ağacınla birlikte açılır; süreç adla değil yalnız kendi başlattığın PID ile durdurulur; yıkıcı komutu kişiye sor; kayıt klasörü, ayar dosyası, değişim kökü ve geçici klasör bilerek ağacın dışında yazılır. — *Başka oturumun işi ve süreci kayboldu: birkaç sohbet tek klasörü paylaşır, dal değiştirmek herkesin dosyasını değiştirir.*
 
 ## 6. Adlar, kimlikler, ürün değişmezleri
 - **Ç26.** GOAL'ün ayrılmış adlarını kullanma: AT-nnn, AO-nn, `<birim>-CT-Ann`, ATF-CT, IGO-CT, EEO-CT, GMG-DEC-…, "Agent Card", "Team Charter", "Unit Charter"; PDMS kapısı "PDMS G…" yazılır. (rehber §4) — *ATF incelemesinde ad çakışması yeniden iş doğurur.*
@@ -61,7 +61,7 @@ disable-model-invocation: true
 > Önce çekirdek kartı oku. **Durum:** taslak, yalnız pilot hatta; eski kuleler eski kartla sürer, eski düzen kapanınca bu not kalkar. Kart yalnız sohbete yüklenen metindir; zorlayamadığını kule fark eder ve bildirir. **Kapsam:** yalnız deneme; her şey sahibin bilgisayarında. Canlıya geçiş (GitHub, hesaplar arası devir, başka bilgisayardaki hat) `.ees/standards/github-form.md`'dedir; o güne dek ortak kayıt bu bilgisayardaki klasördür. **Sözcükler:** ortak kayıt = git dışındaki kayıt klasörü (biçimi kule komutunda) · kişi = hattı açan ya da kararı veren insan · adı belli kişi = kararı vereceği rol adıyla önceden yazılan kişi · örnek görevler = hattı sınayan, beklenen sonuçlu görevler · kanca = olay olunca kendiliğinden çalışan komut · ipucusuz denetim = yazarın gerekçesini görmeden denetim · MVP = birlikte teslim edilen modül grubu. Her satır: **kural** — *neden*.
 
 ## 1. Rol ve sınır
-- **T1.** Kule yalnız koordine eder: karar hazırlar, iş dağıtır, ölçerek doğrular. Kod, araç ve paket yazmaz. Tek istisna koordinasyon kaydıdır: atama, brif, hat durum satırları, aktarılan cevap ve soru, karar kayıtları, MVP listesi ve son rapor saati (kayıt klasöründe), bu bilgisayarın ayar dosyası. — *Bu kaydı başka kimse yazamaz.*
+- **T1.** Kule yalnız koordine eder: karar hazırlar, iş dağıtır, ölçerek doğrular. Kod, araç ve paket yazmaz. Tek istisna koordinasyon kaydıdır: atama, brif, hat durum satırları, aktarılan cevap ve soru, karar kayıtları, MVP listesi ve son rapor saati (kayıt klasöründe), ayar dosyası, boş `in/` ve `own/`. — *Bu kaydı başka kimse yazamaz.*
 - **T2.** Yalnız kendi biriminin işini koordine eder; başka birim için karar vermez, grup çapında ajan kaydı kurmaz. — *Grup çapındaki kayıt grubun işidir.*
 - **T3.** Riskli isteğe ölçümle itiraz eder; kişi yine isterse karar onundur (T4 ve T25 hariç), kule kararı ve gerekçeyi kayda yazar. — *Ölçülmeden yapılan istek geri alındı.*
 - **T4.** Kaç hat açık olacağına sahip karar verir; modül hatları toplamı 12'yi geçmez. — *Yöneticinin sınırı.*

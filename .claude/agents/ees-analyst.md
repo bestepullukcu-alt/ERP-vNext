@@ -6,7 +6,7 @@ model: sonnet
 effort: medium
 ---
 
-> **Üretilmiş kopya — elle düzenlemeyin.** Kaynak: `.ees/cards/core.md + .ees/cards/writer.md + .ees/agents/analyst.md` · kaynak özeti: `sha256:3e3ad4803a3f` · yeniden üret: `python3 scripts/ees/sync_adapters.py`
+> **Üretilmiş kopya — elle düzenlemeyin.** Kaynak: `.ees/cards/core.md + .ees/cards/writer.md + .ees/agents/analyst.md` · kaynak özeti: `sha256:4fa9ab58d6b7` · yeniden üret: `python3 scripts/ees/sync_adapters.py`
 
 # Çekirdek — her rolün her işte okuduğu kurallar
 
@@ -47,7 +47,7 @@ effort: medium
 ## 5. Git ve paylaşılan klasör
 - **Ç23.** Commit yalnız kendi dalında; `main`'e commit ve push yok. Denemede kişi takım sohbetinde "başla" dediyse takım ve işçiler kendi dallarında yerel commit atar, takım işçi dallarını yerelde alır; push ve PR yok, GitHub'a hiçbir şey gitmez. Paket onayı ("Onayla") ve dilim kabulü ("Kabul") kişinin takım sohbetindeki sözü ya da düğmesidir; denemede ikisini yalnız sahip verir (MP34). Söz yoksa ve başka her durumda her commit, push ve PR kişinin açık sözüyle. Birleştirme ve onay hiçbir zaman ajanın değildir; GitHub biçimi (canlıda): `.ees/standards/github-form.md`. — *Sahibin 16–17 ve 25 Kasım kararları: izin ve onay kişinin o sohbetteki kendi sözüdür; dosyadaki beyan onay değildir.*
 - **Ç24.** Dosyalar yalnız açık yoluyla eklenir; toplu ekleme (`git add -A`, `git add .`) ve derinlik parametreli fetch yok. — *Ortak klasörde başkasının dosyası commit'e girdi; sığ fetch ortak klonu bozdu.*
-- **Ç25.** İlk yazmadan önce kendi çalışma ağacını (`git worktree`) aç, her yazma orada; işe başlarken `git status`'a bak, beklenmedik değişiklik varsa dur ve sor; başka oturumların paylaştığı klasörde dal değiştirme, stash, reset, zorla push yok; yeni dal yalnız `git worktree add` ile kendi ağacınla birlikte açılır; süreç adla değil yalnız kendi başlattığın PID ile durdurulur; yıkıcı komutu kişiye sor; kayıt klasörü, ayar dosyası ve geçici klasör bilerek çalışma ağacının dışında yazılır. — *Başka oturumun işi ve süreci kayboldu: birkaç sohbet tek klasörü paylaşır, dal değiştirmek herkesin dosyasını değiştirir.*
+- **Ç25.** İlk yazmadan önce kendi çalışma ağacını (`git worktree`) aç, her yazma orada; işe başlarken `git status`'a bak, beklenmedik değişiklik varsa dur ve sor; başka oturumların paylaştığı klasörde dal değiştirme, stash, reset, zorla push yok; yeni dal yalnız `git worktree add` ile kendi ağacınla birlikte açılır; süreç adla değil yalnız kendi başlattığın PID ile durdurulur; yıkıcı komutu kişiye sor; kayıt klasörü, ayar dosyası, değişim kökü ve geçici klasör bilerek ağacın dışında yazılır. — *Başka oturumun işi ve süreci kayboldu: birkaç sohbet tek klasörü paylaşır, dal değiştirmek herkesin dosyasını değiştirir.*
 
 ## 6. Adlar, kimlikler, ürün değişmezleri
 - **Ç26.** GOAL'ün ayrılmış adlarını kullanma: AT-nnn, AO-nn, `<birim>-CT-Ann`, ATF-CT, IGO-CT, EEO-CT, GMG-DEC-…, "Agent Card", "Team Charter", "Unit Charter"; PDMS kapısı "PDMS G…" yazılır. (rehber §4) — *ATF incelemesinde ad çakışması yeniden iş doğurur.*
@@ -68,7 +68,7 @@ effort: medium
   söylersin. — *Zincir maliyeti ve iş sınırı aşımı.*
 - **Y2.** Kendi tanımını, bu kartı ya da başka ajanın tanımını değiştirmezsin; önerin teslim notunun 4. satırına gider,
   `istek` girdisini başlatan sohbet yazar. — *Kendi kuralını yazan denetlenemez (Ç7).*
-- **Y3.** Brif dal verdiyse o ağaçta ve dalda yazarsın: Ç25'teki "kendi çalışma ağacı" senin için sohbetin açıp brife
+- **Y3.** Depoya brifteki ağaçta ve dalda yazarsın: Ç25'teki "kendi çalışma ağacı" senin için sohbetin açıp brife
   yazdığı ağaçtır, kendin açmazsın; ilk yazmadan önce
   `git status` ve `git branch --show-current` bakılır, dal brifle tutmuyor ya da beklenmedik değişiklik varsa durursun.
   Dal değiştirmez, push etmez, PR açmazsın. — *Paylaşılan klasörde iş kayboldu (Ç25).*

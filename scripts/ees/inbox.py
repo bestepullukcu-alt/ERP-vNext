@@ -10,7 +10,7 @@ changes, moves, renames or deletes anything, anywhere; it also keeps Python from
     python3 scripts/ees/inbox.py check <package>           fingerprints first, then the class line of each file
     python3 scripts/ees/inbox.py scan <package>            secret shapes in the files that passed `check`
                                                            (<package> may also be own/<folder>: what EES wrote)
-    python3 scripts/ees/inbox.py verify <path> <sha256>    <path> is relative to the exchange root (in/... or own/...)
+    python3 scripts/ees/inbox.py verify <path> <sha256>    <path> is relative to the exchange root and starts with in/ or own/
     python3 scripts/ees/inbox.py find <sha256>             where the file with this SHA-256 is (in/ and own/)
 
 --paths <file> replaces ~/.config/ees/paths (tests); nothing is guessed when a line is missing.
@@ -31,14 +31,18 @@ Order of `check`, per file:
      Public, uygun değil (any other value, `Internal-Confidential` included, or a word of the stricter list anywhere
      on the line, labelled or not: `Sınıf: Internal (Confidential)`, `Gizli · Sınıf: Internal`), etiketsiz (no
      label), okunamıyor (not UTF-8 text, or a first line longer than 4096 bytes: a label further along could not be
-     seen). The line is compared after Unicode compatibility folding (full-width forms, Turkish dotted and dotless
-     i, invisible characters). A file that failed step 1 is never opened for reading: okunmadı.
+     seen). The line is compared after folding: compatibility forms, case, accents and every invisible or
+     combining character are removed, so a stricter word split by such a character is still found; a word that
+     mixes Latin with Cyrillic or Greek letters refuses the file. A markdown or comment wrapper around the label is
+     ignored (`**Sınıf:** Internal`). A file that failed step 1 is never opened for reading: okunmadı.
+     WHAT THE GATE IS FOR: an honest sender's mistake (a stricter document sent by error). It is not a defence against
+     a sender who hides the class on purpose: such a sender would simply write another label.
 `scan` reads the body of the files that passed both steps with the detectors of scripts/scan_added_lines.py (nothing
 is staged or committed; the detectors never see the delivered path, so no path can switch one off) and counts a
 stricter class label in the body. Values and matched text are never printed. It does not look for people's names.
 
-The package fingerprint is the SHA-256 over the package name and the sorted lines `<sha256>  <relative name>` of its
-regular non-dot files; `list` shows its first 12 hex and marks a package GÖRÜLDÜ when a `plan: · gelen · ...` entry
+The package fingerprint is the SHA-256 over the package name and the sorted (SHA-256, relative name) pairs of its
+regular non-dot files, encoded so that no file name can imitate another pair; `list` shows its first 12 hex and marks a package GÖRÜLDÜ when a `plan: · gelen · ...` entry
 of <records>/lanes/plan.md carries that name and that value: the same files under another name are a new package.
 
 Every row about a file starts with `dosya · `; no file name can begin a verdict or count line.
@@ -46,8 +50,10 @@ Every row about a file starts with `dosya · `; no file name can begin a verdict
 Exit codes: 0 clean; 1 something did not pass (the lines say what); 2 usage or configuration error (a malformed
 SHA-256, package name or path included).
 
-Known limits: the class gate knows a fixed list of stricter words (STRICTER); a class name outside it, written on
-the first line without a `Sınıf:` label, is not recognised; a folder swapped for a link between two system calls is not detected (the final component of every file
+Known limits: the class gate knows a fixed list of stricter words and stems (STRICT_WORDS, STRICT_STEMS; English,
+Turkish and the common words of a few other languages); a class name outside it, written on the first line without
+a `Sınıf:` label, is not recognised; names that start with a dot are not hashed, checked or scanned (`check` says
+how many it skipped); a folder swapped for a link between two system calls is not detected (the final component of every file
 is opened without following links); the class line is read in a second open after the hash (`scan` re-checks the
 hash of the bytes it reads); a file over 64 MiB or a package over 500 files is refused, not read; .docx, .xlsx and
 .pdf have no readable first line and come out okunamıyor.
@@ -58,6 +64,7 @@ sys.dont_write_bytecode = True   # before any other import: this tool leaves no 
 
 import argparse      # noqa: E402
 import hashlib       # noqa: E402
+import json          # noqa: E402
 import os            # noqa: E402
 import re            # noqa: E402
 import stat          # noqa: E402
@@ -65,6 +72,8 @@ import unicodedata   # noqa: E402
 from pathlib import Path   # noqa: E402
 
 MANIFEST_NAMES = ("MANIFEST_SHA256.txt", "MANIFEST.sha256")
+MANIFEST_LOWER = {name.lower() for name in MANIFEST_NAMES}   # the file name is matched without regard to case
+MAX_NAME_CHARS = 80        # a package name longer than this does not fit a 200-character record entry
 MAX_FILES = 500
 MAX_FIND_FILES = 5000      # `find` walks a whole store; a single package keeps the MAX_FILES cap
 MAX_BYTES = 64 * 1024 * 1024
@@ -75,13 +84,18 @@ STORES = ("in", "own")   # folders under the exchange root that `find` looks in
 
 HEX64 = re.compile(r"^[0-9a-f]{64}$")
 MANIFEST_LINE = re.compile(r"^([0-9a-fA-F]{64})(?:  | \*)(.+)$")
-# every class text is compared after fold(): NFKC, case-folded, Turkish dotted and dotless i as plain i
-CLASS_LABEL = re.compile(r"(?<!\w)(?:sinif|classification)\s*:\s*([^·|;,()\[\]\r\n]*)")
+# every class text is compared after fold(); the word lists below are folded the same way when the module loads
+CLASS_LABEL = re.compile(r"(?<!\w)(?:sinif|classification)\s*\**\s*:\s*\**\s*([^·|;,()\[\]\r\n]*)")
 WORD = re.compile(r"[^\W\d_]+")
 ALLOWED_CLASSES = {"internal": "Internal", "public": "Public"}
-STRICTER = {"confidential", "restricted", "secret", "private", "proprietary", "sensitive", "classified", "nda",
-            "gizli", "kisitli", "özel", "ozel", "mahrem"}
-INVISIBLE = re.compile("[\\u00ad\\u200b-\\u200d\\u2060\\ufeff]")
+DROPPED = {"Cc", "Cf", "Cn", "Co", "Cs", "Mn", "Mc", "Me"}      # controls, format, unassigned, private use, marks
+FILLERS = "\u115f\u1160\u3164\uffa0"                           # letters by category, blank on the page
+MIXED = ("LATIN", "CYRILLIC", "GREEK")                         # one word in two of these scripts is a look-alike
+RAW_STRICT_WORDS = ("secret", "secreto", "secreta", "secrete", "private", "privado", "privada", "privé", "sensitive",
+                    "nda", "özel", "hassas", "سري", "سرية")
+RAW_STRICT_STEMS = ("confidenti", "confidenci", "confidenz", "restrict", "restreint", "restring", "reservad",
+                    "propriet", "classified", "gizli", "kısıtlı", "mahrem", "vertraulich", "geheim", "секрет",
+                    "конфиденц", "机密", "秘密", "保密", "绝密")
 # control, C1, bidi and line-separator characters, and the middle dot that separates the fields of an output row
 CONTROL = re.compile("[\\x00-\\x1f\\x7f-\\x9f\\u00b7\\u0387\\u2022\\u2027\\u2219\\u22c5\\u30fb"
                      "\\u200b-\\u200f\\u2028-\\u202e\\u2060\\u2066-\\u2069\\ufeff]")
@@ -206,15 +220,36 @@ def first_line_of(path):
 
 
 def fold(text):
-    """Text as the class gate compares it: compatibility forms resolved (full-width, ligatures), invisible characters
-    dropped, case-folded, Turkish dotted and dotless i as plain i."""
-    text = unicodedata.normalize("NFKC", INVISIBLE.sub("", text)).casefold()
-    return text.replace("\u0307", "").replace("ı", "i")
+    """Text as the class gate compares it: compatibility forms resolved, accents and every combining, format,
+    control or blank filler character removed (white space kept as a space), case-folded, dotless i as i."""
+    out = []
+    for ch in unicodedata.normalize("NFKD", text):
+        if ch.isspace():
+            out.append(" ")
+        elif unicodedata.category(ch) not in DROPPED and ch not in FILLERS:
+            out.append(ch)
+    return "".join(out).casefold().replace("ı", "i")   # the dot of a capital dotted İ went with the marks above
+
+
+STRICT_WORDS = {fold(word) for word in RAW_STRICT_WORDS}
+STRICT_STEMS = tuple(fold(stem) for stem in RAW_STRICT_STEMS)
+
+
+def stricter(folded):
+    """True when folded text carries a stricter class word: one of STRICT_WORDS as a whole word, one of STRICT_STEMS
+    inside a word, or a word that mixes Latin with Cyrillic or Greek letters (a look-alike spelling)."""
+    for word in WORD.findall(folded):
+        if word in STRICT_WORDS or any(stem in word for stem in STRICT_STEMS):
+            return True
+        scripts = {unicodedata.name(ch, "").split(" ")[0] for ch in word}
+        if len(scripts.intersection(MIXED)) > 1:
+            return True
+    return False
 
 
 def label_values(folded):
     """Every class value a folded line names, whole: `internal-confidential` is one value, not internal."""
-    return [m.group(1).strip(" \t.") for m in CLASS_LABEL.finditer(folded)]
+    return [m.group(1).strip(" \t.*_`<>!-") for m in CLASS_LABEL.finditer(folded)]
 
 
 def class_of_line(line):
@@ -226,20 +261,21 @@ def class_of_line(line):
     values = label_values(folded)
     if not values:
         return "etiketsiz"
-    if any(v not in ALLOWED_CLASSES for v in values) or STRICTER.intersection(WORD.findall(folded)):
+    if any(v not in ALLOWED_CLASSES for v in values) or stricter(folded):
         return "uygun değil"
     return "Internal" if "internal" in values else "Public"
 
 
 def stricter_labels(lines):
     """How many class labels in these lines name a class stricter than Internal."""
-    return sum(1 for line in lines for value in label_values(fold(line)) if STRICTER.intersection(WORD.findall(value)))
+    return sum(1 for line in lines for value in label_values(fold(line)) if stricter(value))
 
 
 def walk(folder, cap=None):
-    """(regular non-dot files, links and special files, too_many) below folder, as sorted relative posix names."""
+    """(regular non-dot files, links and special files, too_many, skipped dot names) below folder, as sorted relative
+    posix names."""
     cap = MAX_FILES if cap is None else cap
-    files, others = [], []
+    files, others, hidden = [], [], 0
     stack = [""]
     while stack:
         rel_dir = stack.pop()
@@ -250,6 +286,7 @@ def walk(folder, cap=None):
             continue
         for entry in entries:
             if entry.name.startswith("."):
+                hidden += 1
                 continue
             rel = f"{rel_dir}/{entry.name}" if rel_dir else entry.name
             if entry.is_symlink():
@@ -259,10 +296,10 @@ def walk(folder, cap=None):
             elif entry.is_file(follow_symlinks=False):
                 files.append(rel)
                 if len(files) > cap:
-                    return sorted(files), sorted(others), True
+                    return sorted(files), sorted(others), True, hidden
             else:
                 others.append((rel, "özel dosya: okunmadı"))
-    return sorted(files), sorted(others), False
+    return sorted(files), sorted(others), False, hidden
 
 
 class Package:
@@ -272,14 +309,14 @@ class Package:
         self.name = name
         self.path = os.path.join(inbox, name)
         self.base = self.path      # folder the relative names start from
-        self.files, self.others, self.too_many = [], [], False
+        self.files, self.others, self.too_many, self.hidden = [], [], False, 0
         self.sizes, self.hashes, self.oversize = {}, {}, []
         mode = os.lstat(self.path).st_mode
         if stat.S_ISLNK(mode):
             self.kind = "bağlantı"
         elif stat.S_ISDIR(mode):
             self.kind = "paket"
-            self.files, self.others, self.too_many = walk(self.path)
+            self.files, self.others, self.too_many, self.hidden = walk(self.path)
         elif stat.S_ISREG(mode):
             if name.lower().endswith(".zip"):
                 self.kind = "zip"
@@ -321,8 +358,9 @@ class Package:
         measured. The name is part of it: the same files under another name are another package."""
         if self.limit or len(self.hashes) != len(self.files):
             return None
-        text = f"paket {nfc(self.name)}\n" + "".join(f"{self.hashes[rel]}  {nfc(rel)}\n" for rel in sorted(self.files))
-        return hashlib.sha256(text.encode("utf-8", "surrogateescape")).hexdigest()
+        # JSON keeps every name inside its own string: a name with a line break cannot imitate another pair
+        text = json.dumps([nfc(self.name), [[self.hashes[rel], nfc(rel)] for rel in sorted(self.files)]])
+        return hashlib.sha256(text.encode("ascii")).hexdigest()
 
 
 def packages(inbox):
@@ -354,7 +392,7 @@ def manifest_entries(pkg):
     A manifest at the package root is trusted. One in a sub-folder is trusted only when a trusted manifest lists it
     and it matches; an untrusted manifest is not read and vouches for nothing. Call after pkg.measure()."""
     expected, problems, trusted = {}, [], []
-    manifests = sorted((rel for rel in pkg.files if rel.rsplit("/", 1)[-1] in MANIFEST_NAMES),
+    manifests = sorted((rel for rel in pkg.files if rel.rsplit("/", 1)[-1].lower() in MANIFEST_LOWER),
                        key=lambda rel: (rel.count("/"), rel))
     for rel in manifests:
         digest = pkg.hashes.get(rel)
@@ -438,17 +476,20 @@ def passed(row):
 # ------------------------------------------------------------------------------------------------------------ commands
 def find_package(root, name):
     """A package of in/ by its name; `own/<folder>` names a folder EES itself wrote (checked the same way)."""
+    inbox = inbox_of(root)   # the exchange root and in/ must exist for every command, own/ included
     store, _, rest = name.partition("/")
     if store == "own" and rest:
         base, name = os.path.join(os.path.realpath(root), "own"), rest
         if os.path.islink(base) or not os.path.isdir(base):
             raise Refused("değişim kökünde `own/` klasörü yok")
     else:
-        base = str(inbox_of(root))
+        base = str(inbox)
     if not name or "/" in name or "\\" in name or name.startswith(".") or name in (".", ".."):
         raise UsageError("paket adı gelen klasörünün (ya da `own/`'un) doğrudan çocuğu olmalı")
     if not os.path.lexists(os.path.join(base, name)):
         raise Refused("bu adda paket yok")
+    if len(name) > MAX_NAME_CHARS:
+        raise Refused(f"paket adı {MAX_NAME_CHARS} karakteri aşıyor; kişi kısa adla koyar")
     pkg = Package(base, name)
     if pkg.kind == "zip":
         raise Refused("zip: kişi açıp klasör olarak koyar")
@@ -470,6 +511,10 @@ def cmd_list(records, root, out):
         if pkg.kind != "paket":
             other += 1
             print(f"{'BAĞLANTI' if pkg.kind == 'bağlantı' else 'TÜR DIŞI'} · {name} · izlenmedi, okunmadı", file=out)
+            continue
+        if len(pkg.name) > MAX_NAME_CHARS:
+            other += 1
+            print(f"UZUN AD · {name[:40]}… · paket adı {MAX_NAME_CHARS} karakteri aşıyor; kişi kısa adla koyar", file=out)
             continue
         if not pkg.files and not pkg.too_many:
             other += 1
@@ -504,6 +549,8 @@ def cmd_check(root, name, out):
         print(f"liste sorunu · {clean(problem)}", file=out)
     if pkg.limit:
         print(f"sınır · {pkg.limit}; paket okunmadı", file=out)
+    if pkg.hidden:
+        print(f"not · {pkg.hidden} noktalı ad sayılmadı, okunmadı, taranmadı", file=out)
     documents = [row for row in rows if not row[5]]
     good = sum(1 for row in documents if passed(row))
     lists_ok = all(passed(row) for row in rows if row[5])
@@ -579,6 +626,8 @@ def resolve_inside(root, relative):
     if (not relative or relative.startswith("/") or "\\" in relative or re.match(r"^[A-Za-z]:", relative)
             or any(part in ("", "..") or part.startswith(".") for part in relative.split("/"))):
         raise UsageError("yol değişim köküne göreli olmalı; mutlak yol, üst klasör ve noktalı ad reddedilir")
+    if relative.split("/")[0] not in STORES or "/" not in relative:
+        raise UsageError("yol `in/…` ya da `own/…` ile başlamalı")
     current = os.path.realpath(root)
     for part in relative.split("/"):
         current = os.path.join(current, part)
@@ -617,7 +666,7 @@ def cmd_find(root, wanted, out):
         folder = os.path.join(base, store)
         if os.path.islink(folder) or not os.path.isdir(folder):
             continue
-        files, _others, too_many = walk(folder, MAX_FIND_FILES)
+        files, _others, too_many, _hidden = walk(folder, MAX_FIND_FILES)
         if too_many:
             raise Refused(f"{store}/ altında {MAX_FIND_FILES} dosyadan çok var; aranmadı (kişi eskileri arşivler)")
         for rel in files:
@@ -640,17 +689,21 @@ def cmd_find(root, wanted, out):
 
 def main(argv=None, out=None):
     out = out or sys.stdout
-    parser = argparse.ArgumentParser(description="EES gelen kutusu: salt okunur (.ees/standards/inbox.md)")
+    parser = argparse.ArgumentParser(
+        description="EES gelen kutusu: salt okunur (.ees/standards/inbox.md)",
+        epilog="Çıkış kodu: 0 temiz · 1 geçmeyen var (satırlar nedenini yazar) · 2 ayar ya da kullanım hatası.")
     parser.add_argument("--paths", default=str(Path.home() / ".config" / "ees" / "paths"),
                         help="ayar dosyası (varsayılan ~/.config/ees/paths)")
     sub = parser.add_subparsers(dest="command", required=True)
-    sub.add_parser("list")
-    for name in ("check", "scan"):
-        sub.add_parser(name).add_argument("package")
-    verify = sub.add_parser("verify")
-    verify.add_argument("path")
-    verify.add_argument("sha256")
-    sub.add_parser("find").add_argument("sha256")
+    sub.add_parser("list", help="gelen kutusundaki paketler: YENİ ya da GÖRÜLDÜ")
+    for name, text in (("check", "önce parmak izi, sonra her dosyanın sınıf satırı"),
+                       ("scan", "denetimi geçen dosyalarda sır biçimi ve gövdede sıkı sınıf işareti")):
+        sub.add_parser(name, help=text).add_argument("package", help="in/ altındaki paketin adı ya da own/<klasör>")
+    verify = sub.add_parser("verify", help="dosya bu SHA-256 ile tutuyor mu")
+    verify.add_argument("path", help="değişim köküne göreli yol: in/… ya da own/…")
+    verify.add_argument("sha256", help="64 küçük harfli onaltılık hane")
+    sub.add_parser("find", help="bu SHA-256'lı dosya in/ ya da own/ altında nerede"
+                   ).add_argument("sha256", help="64 küçük harfli onaltılık hane")
     args = parser.parse_args(argv)
     try:
         records, root = read_config(args.paths)

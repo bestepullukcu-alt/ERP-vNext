@@ -83,7 +83,7 @@ dayanır. Geçerliden önce belgeyi yalnız bu sohbet okur.
   sohbette verdiği cevap; soruyu kapatır, kule kutusunu kaldırır) · `gelen` (IB12) · `bitti` (geçerlilik girdisi:
   `plan: · bitti · <zaman> · geçerli · <ad> · sürüm N · sha256 <değer> · sahibin sözüyle`). `brif`i yalnız kule, kişinin
   sözüyle yazar; `teyit`i kule.
-- Dal ve çalışma ağacı yoktur: sohbet depoya yazmaz. Takımlar belgeyi kulenin teyitli girdisindeki SHA-256 ile bulur (IB4).
+- Dal ve çalışma ağacı yoktur: sohbet depoya yazmaz. Takımlar belgeyi brifteki SHA-256 ile bulur (IB4).
 
 ## Notlar ve teslim
 Diğer birime (ek, eksik, itiraz) ve yöneticiye giden notu bir kişi gönderir; sohbet yalnız taslağını yazar.
