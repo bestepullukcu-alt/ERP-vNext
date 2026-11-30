@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
 """
 MDM-FU07-DL1 — tek koşuluk kabul kanıtı (MOD-0290-FU07 §17 DL-1: AC-1…AC-10, AC-15…AC-18, AC-20; talimat
-MDM-FU07-DL1-P v1.2, kart S-83, kule betiği; talimat incelemesi B2, B5–B8 düzeltmeleri; paket rev 7: fikstür yolları,
+MDM-FU07-DL1-P v1.3, kart S-83, kule betiği; talimat incelemesi B2, B5–B8, tur 2 B9–B13 düzeltmeleri; paket rev 7: fikstür yolları,
 CONTRACT_LINE_ABSENT izinli atlaması, sözleşme–fikstür eşitleme denetimi).
 
 Kule yazar; işçi DEĞİŞTİRMEZ, KOPYALAMAZ, yerine başka betik koşmaz. Tek koşu, run_record altında, temiz ağaçta (aynı
 dizin iki kez verilir; --base talimatın Expected HEAD'idir):
 
-    DITEN_TEST_MONGOD=/opt/homebrew/bin/mongod python3 scripts/run_record.py run \
+    LC_ALL=en_US.UTF-8 DITEN_TEST_MONGOD=/opt/homebrew/bin/mongod python3 scripts/run_record.py run \
         --out docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-1 -- \
         python3 execution/domains/master-data-management/work-packs/scripts/mdm_fu07_dl1_accept.py \
         --base <EXPECTED_HEAD> --out-dir docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-1
@@ -29,7 +29,8 @@ geri alınır, bekleme sırasında ağaç sabotajlı kalmaz.
         Kapsam farkı --base..HEAD (`git diff --no-renames`; yeniden adlandırma silme + ekleme sayılır, B7). Kapı:
         --base HEAD'in atası ve HEAD'den farklı; değişen her yol İzinli (ALLOWED_FILES, ALLOWED_PREFIXES); silinen yol
         yok; tests altında değişen (M) yalnız MODIFIABLE_TESTS; MDM-0220-DL1'in dosyalarından (OVERLAP_0220) hiçbiri yok;
-        sabotaj planı farkta; betiğin blob'u --base'de ve HEAD'de aynı (B2); paket onaylı sürüm.
+        sabotaj planı farkta; betiğin blob'u --base'de ve HEAD'de aynı (B2); paket onaylı sürüm; sözleşme YAML'ı
+        tam bir commit'te, o commit yalnız onu değiştirir ve ilk MDM kod commit'inden önce gelir (B10 b).
         Statik (B8: tırnaklı arama, alt dizge eşleşmesi sayılmaz): services/Diten.MdmService/src altında altı olay adı,
         sistem aktörü, dört izin anahtarı ve paket §12 / §13 neden kodları `"<değer>"` biçiminde en az birer kez
         (git grep -F); ModuleRegistration altında `"mdm.product-identifiers.` / `"mdm.gs1-company-prefixes.` yok (DL-1'de
@@ -117,7 +118,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[5]
 SCRIPT = "execution/domains/master-data-management/work-packs/scripts/mdm_fu07_dl1_accept.py"
-PROMPT = "execution/domains/master-data-management/work-packs/prompts/MDM-FU07-DL1-v1.2.md"
+PROMPT = "execution/domains/master-data-management/work-packs/prompts/MDM-FU07-DL1-v1.3.md"
 PACK = "execution/domains/master-data-management/module-packs/MOD-0290-FU07-product-identifiers-gtin.md"
 PACK_SHA256 = "6237e54fb59d6602e3657b0708dfe245368583f9ee1ba51304376cfcd4945e3c"   # paket rev 7
 EVIDENCE_PREFIX = "docs/records/audits/2026-11/mdm-fu07-dl1/"
@@ -149,7 +150,9 @@ CONTROL = {
 }
 # Talimat DOĞRULA 5b — JSON fikstürü YAML'dan SOURCE.txt'teki komutla üretilir; tek yol ruby (makinede ölçüldü:
 # /usr/bin/ruby 2.6.10, 2026-11-30; python3'te yaml modülü yok). ruby yoksa adım atlanmaz: çıkış 2.
-RUBY_RENDER = ("-ryaml", "-rjson", "-e", "puts JSON.pretty_generate(YAML.load(File.read(ARGV[0])))")
+# B11: kodlama sabit (-E UTF-8:UTF-8, LC_ALL=en_US.UTF-8); çıktı bayt olarak karşılaştırılır (metin çözümü yok).
+RUBY_RENDER = ("-E", "UTF-8:UTF-8", "-ryaml", "-rjson", "-e", "puts JSON.pretty_generate(YAML.load(File.read(ARGV[0])))")
+RUBY_LOCALE = "en_US.UTF-8"
 MAX_ANCHOR_LINES = 40
 MAX_EDITS = 4
 
@@ -359,8 +362,9 @@ SAB_DEFS = (
     SabDef("S5", "(5) FG ucunda defter denetimini kaldır → AC-6 koli satırı — en küçük gerçekleşme (B4): defter ön "
                  "denetimi VE defter dizin çakışmasının FG_GTIN_CONFLICT'e eşlenmesi birlikte kaldırılır",
            (STOCK_HANDLERS, FG_REPO, PSB_REPO, PI_REPO), ("app",), ("M5",), ("AC-6",)),
-    SabDef("S6", "(6) FG ucunda emekli GTIN'i serbest say → AC-6 emekli satırı — en küçük gerçekleşme (B4): GTIN'i "
-                 "tutan satır Retired ise o satır aynı işlemde serbest bırakılır (geri çekilir) ve atamaya izin verilir",
+    SabDef("S6", "(6) FG ucunda emekli GTIN'i serbest say → AC-6 emekli satırı — en küçük gerçekleşme (B4, B9): GTIN'i "
+                 "tutan satırın hedefi emekli FG ise (targetLifecycleStatus Retired; satırın Status'u ne olursa olsun) satır "
+                 "aynı işlemde geri çekilir ve atamaya izin verilir",
            (STOCK_HANDLERS, FG_REPO, PSB_REPO, PI_REPO), ("app",), ("M2",), ("AC-6",)),
     SabDef("S7", "(7) FG ucunda işlemi iki ayrı yazıma böl → AC-6 atomiklik",
            (STOCK_HANDLERS, FG_REPO, PSB_REPO, PI_REPO), ("app",), ("T2",), ("AC-6",)),
@@ -949,8 +953,19 @@ def scope_step(base_arg: str) -> None:
     bad_mod = [p for p in mod_tests if p not in MODIFIABLE_TESTS]
     overlap = [p for p in names if overlaps_0220(p)]
     plan_in_diff = PLAN in names
+    # B10 (b): sözleşme YAML'ı tam bir commit'te ve o commit yalnız onu değiştirir; o commit MDM kodundan önce gelir
+    # (ilk services/Diten.MdmService/ commit'inin atası). SOURCE.txt o commit'in sha'sını taşır (statik denetim).
+    contract_commits, contract_files, contract_first = [], [], False
+    if base_ok:
+        contract_commits = git("log", "--no-renames", "--format=%H", f"{base}..HEAD", "--", CONTRACT_YAML).split()
+        if len(contract_commits) == 1:
+            contract_files = [p for p in git("diff-tree", "--no-commit-id", "--no-renames", "--name-only", "-r",
+                                             contract_commits[0]).splitlines() if p]
+            mdm = git("log", "--reverse", "--format=%H", f"{base}..HEAD", "--", f"{MDM}/").split()
+            contract_first = bool(mdm) and git_code("merge-base", "--is-ancestor", contract_commits[0], mdm[0]) == 0
+    contract_ok = len(contract_commits) == 1 and contract_files == [CONTRACT_YAML] and contract_first
     ok = (base_ok and not outside and not deleted and not bad_mod and not overlap and plan_in_diff
-          and script_at_base and script_same and pack_same)
+          and script_at_base and script_same and pack_same and contract_ok)
     scope = {
         "head": head, "base_argümanı": base_arg, "taban": base or None,
         "taban_kuralı": "--base = talimatın Expected HEAD'i (B2); HEAD'in atası ve HEAD'den farklı",
@@ -962,6 +977,9 @@ def scope_step(base_arg: str) -> None:
         "tests_değişen": mod_tests, "tests_değişmesi_izinsiz": bad_mod,
         "mdm_0220_dl1_kesişimi": {"dosyalar": list(OVERLAP_0220), "ortak": overlap},
         "sabotaj_planı_farkta": plan_in_diff,
+        "sözleşme_commitleri": contract_commits, "sözleşme_commiti": contract_commits[0] if len(contract_commits) == 1 else None,
+        "sözleşme_commiti_dosyaları": contract_files, "sözleşme_commiti_kod_commitinden_önce": contract_first,
+        "sözleşme_commit_düzeni_tuttu": contract_ok,
         "betik_tabanda_var": script_at_base, "betik_blob_taban": script_blob_base, "betik_blob_head": script_blob_head,
         "betik_taban_head_aynı": script_same,
         "paket_sha256": sha256(pack_bytes) if pack_bytes else None, "paket_onaylı_sürüm": pack_same,
@@ -999,11 +1017,13 @@ def fixture_checks() -> dict:
     ruby = shutil.which("ruby")
     if ruby is None:
         raise Stop(2, "DURUR — ruby yok: JSON fikstürünün YAML'dan üretildiği ölçülemez (talimat DOĞRULA 5b; adım atlanmaz)")
-    rc, rendered, _ = run([ruby, *RUBY_RENDER, FIXTURE_YAML], timeout=120)
+    done = subprocess.run([ruby, *RUBY_RENDER, FIXTURE_YAML], cwd=ROOT, capture_output=True, text=False, timeout=120,
+                          env=dict(os.environ, LC_ALL=RUBY_LOCALE, LANG=RUBY_LOCALE))
+    rc, rendered = done.returncode, done.stdout or b""
     json_b = (ROOT / FIXTURE_JSON).read_bytes() if (ROOT / FIXTURE_JSON).is_file() else None
     out["JSON fikstürü = ruby ile YAML'dan üretilmiş hâli (bayt)"] = {
-        "komut": ["ruby", *RUBY_RENDER, FIXTURE_YAML], "çıkış": rc,
-        "geçti": rc == 0 and json_b is not None and rendered.encode("utf-8") == json_b}
+        "komut": [f"LC_ALL={RUBY_LOCALE}", "ruby", *RUBY_RENDER, FIXTURE_YAML], "çıkış": rc,
+        "geçti": rc == 0 and json_b is not None and rendered == json_b}
     vm = re.search(r"^info:\n(?:[ \t].*\n)*?[ \t]+version:[ \t]*(\S+)", yaml_b.decode("utf-8", "replace"), re.M)
     version = vm.group(1).strip("\"'") if vm else None
     lines = tests.split("\n")
@@ -1013,10 +1033,13 @@ def fixture_checks() -> dict:
     src = (ROOT / FIXTURE_SOURCE).read_text(encoding="utf-8") if (ROOT / FIXTURE_SOURCE).is_file() else ""
     copied = [l for l in src.split("\n") if l.startswith("v1.1 copied at:")]
     form = re.compile(r"^v1\.1 copied at: (\S+), " + re.escape(CONTRACT_YAML) + r" [0-9a-f]{7,40}\b")
+    contract_commit = STATE.get("scope", {}).get("sözleşme_commiti")
+    cited = re.search(r" ([0-9a-f]{7,40})\b", copied[0][len("v1.1 copied at:"):]) if len(copied) == 1 else None
     ok_form = (len(copied) == 1 and bool(form.match(copied[0])) and "kanban-preview" not in copied[0]
-               and form.match(copied[0]).group(1) == version)
-    out["SOURCE.txt 'v1.1 copied at:' kalıcı biçim (sürüm, depo yolu, commit; dal / çalışma ağacı adı yok)"] = {
-        "satır": copied, "geçti": ok_form}
+               and form.match(copied[0]).group(1) == version
+               and bool(contract_commit) and bool(cited) and contract_commit.startswith(cited.group(1)))
+    out["SOURCE.txt 'v1.1 copied at:' kalıcı biçim (sürüm, depo yolu, sözleşme commit'i; dal / çalışma ağacı adı yok)"] = {
+        "satır": copied, "sözleşme_commiti": contract_commit, "geçti": ok_form}
     base = STATE.get("scope", {}).get("taban")
     old_src = read_rev(base, FIXTURE_SOURCE) if base else None
     pick = lambda text: [l for l in (text or "").split("\n") if l.startswith(SOURCE_LOCATOR_PREFIXES)]
@@ -1304,7 +1327,8 @@ def main() -> int:
     gates = {
         "KAPSAM": {"ölçüt": "--base (Expected HEAD) HEAD'in atası; --base..HEAD (--no-renames) yalnız İzinli yollar; silinen "
                             "yok; tests altında yalnız iki izinli dosya değişti; MDM-0220-DL1 dosyalarıyla kesişim yok; "
-                            "sabotaj planı farkta; betik blob'u tabanda ve HEAD'de aynı; paket onaylı sürüm",
+                            "sabotaj planı farkta; betik blob'u tabanda ve HEAD'de aynı; paket onaylı sürüm; sözleşme YAML'ı tek, "
+                            "yalnız kendisini değiştiren ve koddan önce gelen commit'te",
                    "sonuç": verdict_of(scope is not None, bool(scope and scope["geçti"])),
                    "kanıt": [{"artefakt": rel("diff-scope.json"), "satır": "geçti"}]},
         "STATİK": {"ölçüt": "olay adları, sistem aktörü, dört anahtar ve neden kodları src'de; ModuleRegistration'da yeni "
