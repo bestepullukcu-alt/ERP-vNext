@@ -20,3 +20,7 @@
 | M-3 | Liste ekranları | Sunucu moduna taşıma ortak düzeltmenin **son dilimi**. Ortak `personalization-client.js` kaynaklı doğrulayıcı satırı **bilinen sapma** olarak kaydedilir; kaydetmeyen "Düzenle" eylemi gizlenir. |
 | M-4 | Sözleşmede para birimi boş | Şimdi **reddedilir**; MDM bağlantısı gelince MDM'den okunur. |
 | M-5 | Teklif puanı | Ayrı izin **`procurement.sourcing.evaluate`**. MOD-0141…0145 revizyonlarını **Ali** onaylar; paket başına **tek** revizyon. |
+
+## 3. M-1 düzeltmesi — red kodunun adı (Beste, 2026-11-30, "önerin gibi")
+
+MOD-0140 Rev 9.4 incelemesi (F-1) `SUPPLIER_NOT_ELIGIBLE` adının hat dalında AuthService / MOD-0360-FU01 tarafından başka bir kural için kullanıldığını gösterdi. **M-1 değişti:** Satın almanın red kodu **`SUPPLIER_NOT_TRANSACTABLE`** (422). Auth koduna dokunulmaz. Rev 9.5 bu adla yazılır; iş paketleri ve MOD-0141…0145 revizyonları aynı adı kullanır.
