@@ -216,6 +216,43 @@ public static class MongoDbIndexConfigurations
         });
     }
 
+    /// <summary>WP-0018-FIX-01 (F-3) — the key patterns of the UNIQUE userRoles indexes this class creates
+    /// (<see cref="EnsurePermissionOnboardingIndexesAsync"/>). Keep in step with it.</summary>
+    private static readonly BsonDocument[] DefinedUniqueUserRoleKeys =
+    [
+        new BsonDocument { ["UserId"] = 1, ["RoleId"] = 1, ["TenantId"] = 1 }
+    ];
+
+    /// <summary>
+    /// WP-0018-FIX-01 (F-3) — the names of the UNIQUE userRoles indexes this class does not define (compared by key pattern;
+    /// <c>_id_</c> is not flagged). Read only: nothing is created or dropped. A database without the collection has none.
+    /// </summary>
+    public static async Task<IReadOnlyList<string>> FindUnexpectedUniqueUserRoleIndexesAsync(IMongoDatabase database, CancellationToken ct = default)
+    {
+        List<BsonDocument> indexes;
+        try
+        {
+            using var cursor = await database.GetCollection<BsonDocument>("userRoles").Indexes.ListAsync(ct);
+            indexes = await cursor.ToListAsync(ct);
+        }
+        catch (MongoCommandException ex) when (ex.Code == 26) // NamespaceNotFound: no userRoles yet
+        {
+            return [];
+        }
+
+        return indexes
+            .Where(index => index.TryGetValue("unique", out var unique) && unique.ToBoolean())
+            .Where(index => !(index.TryGetValue("key", out var key) && key.IsBsonDocument
+                              && DefinedUniqueUserRoleKeys.Any(defined => SameKeyPattern(defined, key.AsBsonDocument))))
+            .Select(index => index.TryGetValue("name", out var name) && name.IsString ? name.AsString : index.ToString())
+            .ToList();
+    }
+
+    private static bool SameKeyPattern(BsonDocument a, BsonDocument b) =>
+        a.ElementCount == b.ElementCount
+        && a.Names.SequenceEqual(b.Names, StringComparer.Ordinal)
+        && a.Values.Zip(b.Values).All(pair => pair.First.IsNumeric && pair.Second.IsNumeric && pair.First.ToDouble() == pair.Second.ToDouble());
+
     public static async Task EnsureServiceIdentityIndexesAsync(IMongoDatabase database)
     {
         var serviceClients = database.GetCollection<ServiceClientIdentity>("serviceClientIdentities");

@@ -1,6 +1,7 @@
 using System.Security.Claims;
 using System.Text.Json;
 using Diten.AuthService.Application.Common;
+using Diten.AuthService.Application.Common.Exceptions;
 using Diten.AuthService.Application.Common.Interfaces;
 using Diten.AuthService.Application.Features.Auth.Commands;
 using Diten.AuthService.Application.Features.Auth.Handlers.CommandHandlers;
@@ -78,6 +79,24 @@ public sealed class RegisterCommandHandlerTests
         Assert.Empty(audit.Entries);
     }
 
+    // WP-0018-FIX-01 (F-2) — a default-role grant the store refused is carried up, not swallowed: no 201, no audit event
+    // claiming the role was given.
+    [Fact]
+    public async Task Register_whose_default_role_the_store_refused_does_not_answer_success()
+    {
+        var viewer = new Role("Viewer", "Viewer", null, TenantId);
+        var users = new InMemoryUserRepository([]);
+        var userRoles = new RecordingUserRoleRepository { Refuse = true };
+        var audit = new RecordingAuthAuditService();
+        var handler = CreateHandler(users, viewer, userRoles, audit);
+
+        await Assert.ThrowsAsync<RoleAssignmentNotWrittenException>(() =>
+            handler.Handle(Command("refused.registrant@register.invalid"), CancellationToken.None));
+
+        Assert.Empty(userRoles.Assigned);
+        Assert.Empty(audit.Entries);
+    }
+
     private static RegisterCommand Command(string email) =>
         new(email, Password, "New", "Registrant", "203.0.113.10", "register-tests");
 
@@ -128,8 +147,16 @@ public sealed class RegisterCommandHandlerTests
     {
         public List<UserRole> Assigned { get; } = [];
 
+        /// <summary>WP-0018-FIX-01 — the store refused the grant and it is not there.</summary>
+        public bool Refuse { get; init; }
+
         public Task AssignAsync(UserRole userRole, CancellationToken ct)
         {
+            if (Refuse)
+            {
+                throw new RoleAssignmentNotWrittenException(userRole.UserId, userRole.RoleId, userRole.TenantId, null, null);
+            }
+
             Assigned.Add(userRole);
             return Task.CompletedTask;
         }

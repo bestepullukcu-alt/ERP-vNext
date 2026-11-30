@@ -1,9 +1,15 @@
+using System.Collections.Concurrent;
 using Diten.AuthService.Application.Common;
+using Diten.AuthService.Application.Common.Exceptions;
 using Diten.AuthService.Application.Common.Interfaces;
 using Diten.AuthService.Application.Common.Services;
 using Diten.AuthService.Application.Tests.Testing;
 using Diten.AuthService.Domain.Entities;
+using Diten.AuthService.Persistence.Configurations;
+using Diten.AuthService.Persistence.Repositories;
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Hosting;
+using Microsoft.Extensions.Logging;
 using MongoDB.Bson;
 using MongoDB.Driver;
 
@@ -173,6 +179,192 @@ public sealed class UserRoleRepositoryMongoTests : IClassFixture<AccountKindAcce
 
         Assert.Equal(["SupportAdmin"], (await userRoles.GetRolesByUserAsync(userId, PlatformTenantId, CancellationToken.None)).ToList());
         Assert.Equal(0, await RowCountAsync(userId, role.Id));
+    }
+
+    // ── WP-0018-FIX-01: a duplicate key is "already granted" only when the grant is really there ───────────
+
+    /// <summary>F-1 / AC-1 — the dev shape: a unique index the code does not define, (PrincipalType, PrincipalId, RoleId,
+    /// TenantId), over rows that carry neither Principal field. A second user's grant of the same role in the same tenant
+    /// is refused by it; before, the repository took that for "a concurrent grant won" and returned — nothing was written
+    /// and every caller said success. Now the grant is looked up, is not there, and the refusal is thrown by name.</summary>
+    [Fact]
+    public async Task A_grant_refused_by_a_unique_index_the_code_does_not_define_throws_by_name_and_writes_nothing()
+    {
+        var tenantId = Guid.NewGuid();
+        var roleId = Guid.NewGuid();
+        var first = Guid.NewGuid();
+        var second = Guid.NewGuid();
+        var log = new ListLogger<UserRoleRepository>();
+        var repository = Repository(tenantId, log);
+        await repository.AssignAsync(new UserRole(first, roleId, tenantId, "wp-0018-fix-01"), CancellationToken.None);
+        await CreateForeignUniqueIndexAsync(tenantId);
+        try
+        {
+            var refused = await Assert.ThrowsAsync<RoleAssignmentNotWrittenException>(() =>
+                repository.AssignAsync(new UserRole(second, roleId, tenantId, "wp-0018-fix-01"), CancellationToken.None));
+
+            Assert.Equal("ROLE_GRANT_FAILED", RoleAssignmentNotWrittenException.Code);
+            Assert.Equal(ForeignIndexName, refused.IndexName);
+            Assert.Equal((second, roleId, tenantId), (refused.UserId, refused.RoleId, refused.TenantId));
+            Assert.Equal(0, await RowCountAsync(second, roleId, tenantId));
+            Assert.Equal(1, await RowCountAsync(first, roleId, tenantId));
+            var line = Assert.Single(log.Lines, l => l.Contains("auth.role_assignment.not_written", StringComparison.Ordinal));
+            Assert.StartsWith("Error:", line, StringComparison.Ordinal);
+            Assert.Contains($"Index={ForeignIndexName}", line, StringComparison.Ordinal);
+            Assert.Contains($"UserId={second}", line, StringComparison.Ordinal);
+            Assert.DoesNotContain("dup key", line, StringComparison.OrdinalIgnoreCase); // the key values are not logged
+        }
+        finally
+        {
+            await DropIndexIfPresentAsync(ForeignIndexName);
+        }
+    }
+
+    /// <summary>F-1 / AC-2 — the race the catch was written for keeps its answer: the other request's grant of the SAME user +
+    /// role + tenant lands first and this request's write is refused by the code's own unique index — that is success, one
+    /// row, no error log. Made deterministic with the repository's write seam: the competing grant runs inside it, then this
+    /// request's write is a plain insert the server refuses with E11000 (the server retries an upsert by itself, so an
+    /// upsert race does not reliably reach the catch).</summary>
+    [Fact]
+    public async Task A_duplicate_key_from_a_concurrent_grant_of_the_same_row_is_success_with_one_row()
+    {
+        await EnsureUniqueIndexAsync();
+        var tenantId = Guid.NewGuid();
+        var roleId = Guid.NewGuid();
+        var userId = Guid.NewGuid();
+        var winner = Repository(tenantId, new ListLogger<UserRoleRepository>());
+        var log = new ListLogger<UserRoleRepository>();
+        var loser = Repository(tenantId, log);
+        var refusedByTheServer = false;
+        loser.WriteForTests = async (collection, row, ct) =>
+        {
+            await winner.AssignAsync(new UserRole(userId, roleId, tenantId, "wp-0018-fix-01 winner"), ct);
+            try
+            {
+                await collection.InsertOneAsync(row, cancellationToken: ct);
+            }
+            catch (MongoWriteException ex) when (ex.WriteError?.Category == ServerErrorCategory.DuplicateKey)
+            {
+                refusedByTheServer = true;
+                throw;
+            }
+        };
+
+        await loser.AssignAsync(new UserRole(userId, roleId, tenantId, "wp-0018-fix-01 loser"), CancellationToken.None);
+
+        Assert.True(refusedByTheServer);
+        Assert.Equal(1, await RowCountAsync(userId, roleId, tenantId));
+        Assert.DoesNotContain(log.Lines, l => l.Contains("not_written", StringComparison.Ordinal));
+    }
+
+    /// <summary>F-2 — the platform-administrator role convergence does not swallow the refusal: the door that called it fails
+    /// instead of minting from a copy that lacks the role.</summary>
+    [Fact]
+    public async Task The_platform_role_convergence_carries_a_refused_grant_up_instead_of_swallowing_it()
+    {
+        var tenantId = Guid.NewGuid();
+        using var scope = _host.Factory.Services.CreateScope();
+        var sp = scope.ServiceProvider;
+        sp.GetRequiredService<TenantContext>().SetTenant(tenantId);
+        var roles = sp.GetRequiredService<IRoleRepository>();
+        var userRoles = sp.GetRequiredService<IUserRoleRepository>();
+        await PlatformAdministratorRoleConvergence.ConvergeAtMintAsync(userRoles, roles, Guid.NewGuid(), tenantId, ["SupportAdmin"], CancellationToken.None);
+        await CreateForeignUniqueIndexAsync(tenantId);
+        try
+        {
+            var other = Guid.NewGuid();
+
+            await Assert.ThrowsAsync<RoleAssignmentNotWrittenException>(() =>
+                PlatformAdministratorRoleConvergence.ConvergeAtMintAsync(userRoles, roles, other, tenantId, ["SupportAdmin"], CancellationToken.None));
+
+            Assert.Empty(await userRoles.GetRolesByUserAsync(other, tenantId, CancellationToken.None));
+        }
+        finally
+        {
+            await DropIndexIfPresentAsync(ForeignIndexName);
+        }
+    }
+
+    /// <summary>F-3 / AC-5 — at start the userRoles indexes are listed and every UNIQUE one the code does not define is named in
+    /// an error log; nothing is dropped. The code's own unique index is not reported.</summary>
+    [Fact]
+    public async Task A_unique_userRoles_index_the_code_does_not_define_is_named_in_an_error_log_at_start_and_left_in_place()
+    {
+        await EnsureUniqueIndexAsync();
+        await CreateForeignUniqueIndexAsync(Guid.NewGuid());
+        try
+        {
+            var log = new ListLogger<UserRoleIndexStartupCheck>();
+
+            await new UserRoleIndexStartupCheck(_host.Database, log).StartAsync(CancellationToken.None);
+
+            var line = Assert.Single(log.Lines, l => l.Contains("auth.index.unexpected_unique", StringComparison.Ordinal));
+            Assert.StartsWith("Error:", line, StringComparison.Ordinal);
+            Assert.Contains("Collection=userRoles", line, StringComparison.Ordinal);
+            Assert.Contains($"Index={ForeignIndexName}", line, StringComparison.Ordinal);
+            Assert.DoesNotContain(log.Lines, l => l.Contains("UserId_1_RoleId_1_TenantId_1", StringComparison.Ordinal));
+            Assert.Contains(ForeignIndexName, await UserRoleIndexNamesAsync()); // not dropped
+        }
+        finally
+        {
+            await DropIndexIfPresentAsync(ForeignIndexName);
+        }
+    }
+
+    /// <summary>F-3 — the check is part of the production start (registered as a hosted service).</summary>
+    [Fact]
+    public void The_userRoles_index_check_is_registered_in_the_production_host()
+    {
+        Assert.Single(_host.Factory.Services.GetServices<IHostedService>().OfType<UserRoleIndexStartupCheck>());
+    }
+
+    private const string ForeignIndexName = "PrincipalType_1_PrincipalId_1_RoleId_1_TenantId_1";
+
+    private UserRoleRepository Repository(Guid tenantId, ILogger<UserRoleRepository> logger)
+    {
+        var tenantContext = new TenantContext();
+        tenantContext.SetTenant(tenantId);
+        return new UserRoleRepository(_host.Database, tenantContext, logger);
+    }
+
+    /// <summary>The dev shape (unique, not sparse), PARTIAL on one test tenant so no other test of the class can meet it.</summary>
+    private async Task CreateForeignUniqueIndexAsync(Guid tenantId) =>
+        await _host.Database.GetCollection<BsonDocument>("userRoles").Indexes.CreateOneAsync(new CreateIndexModel<BsonDocument>(
+            new BsonDocument { ["PrincipalType"] = 1, ["PrincipalId"] = 1, ["RoleId"] = 1, ["TenantId"] = 1 },
+            new CreateIndexOptions<BsonDocument>
+            {
+                Unique = true,
+                Name = ForeignIndexName,
+                PartialFilterExpression = new BsonDocument("TenantId", new BsonBinaryData(tenantId, GuidRepresentation.Standard))
+            }));
+
+    private async Task<List<string>> UserRoleIndexNamesAsync()
+    {
+        using var cursor = await _host.Database.GetCollection<BsonDocument>("userRoles").Indexes.ListAsync();
+        return (await cursor.ToListAsync()).Select(i => i["name"].AsString).ToList();
+    }
+
+    private async Task DropIndexIfPresentAsync(string name)
+    {
+        if ((await UserRoleIndexNamesAsync()).Contains(name))
+        {
+            await _host.Database.GetCollection<BsonDocument>("userRoles").Indexes.DropOneAsync(name);
+        }
+    }
+
+    private async Task<long> RowCountAsync(Guid userId, Guid roleId, Guid tenantId) =>
+        await _host.Database.GetCollection<UserRole>("userRoles").CountDocumentsAsync(Builders<UserRole>.Filter.And(
+            Builders<UserRole>.Filter.Eq(r => r.UserId, userId),
+            Builders<UserRole>.Filter.Eq(r => r.RoleId, roleId),
+            Builders<UserRole>.Filter.Eq(r => r.TenantId, tenantId)));
+
+    private sealed class ListLogger<T> : ILogger<T>
+    {
+        public ConcurrentQueue<string> Lines { get; } = new();
+        public IDisposable? BeginScope<TState>(TState state) where TState : notnull => null;
+        public bool IsEnabled(LogLevel logLevel) => true;
+        public void Log<TState>(LogLevel logLevel, EventId eventId, TState state, Exception? exception, Func<TState, Exception?, string> formatter)
+            => Lines.Enqueue($"{logLevel}: {formatter(state, exception)}");
     }
 
     // ── helpers ─────────────────────────────────────────────────────────────────────────────────────────

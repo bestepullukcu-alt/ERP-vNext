@@ -1,4 +1,5 @@
 using Diten.AuthService.Application.Common;
+using Diten.AuthService.Application.Common.Exceptions;
 using Diten.AuthService.Application.Common.Interfaces;
 using Diten.AuthService.Application.Features.Users.Commands;
 using Diten.AuthService.Application.Features.Users.Handlers.CommandHandlers;
@@ -53,6 +54,26 @@ public sealed class AssignRoleCommandHandlerTests
         Assert.Equal(0, version.IncrementCount);
     }
 
+    // WP-0018-FIX-01 (F-2, AC-4) — the store refused the grant and it is not there (RoleAssignmentNotWrittenException): the
+    // screen gets 409 ROLE_GRANT_FAILED, not 204; the snapshot version is not bumped and no "assigned" audit row is written.
+    [Fact]
+    public async Task Assign_that_the_store_refused_answers_409_ROLE_GRANT_FAILED_not_204_and_records_nothing()
+    {
+        var (user, role) = Subject();
+        var userRoles = new FakeUserRoleRepository { Refuse = true };
+        var version = new FakeRoleAssignmentVersionService();
+        var forwarder = new RecordingPlatformAuditForwarder();
+        var handler = CreateHandler(user, role, userRoles, version, ActorId, UserAuditForTests.Over(new NoOpRbacAuditRecorder(), forwarder));
+
+        var result = await handler.Handle(new AssignRoleCommand(user.Id, role.Id), CancellationToken.None);
+
+        Assert.False(result.IsSuccessful);
+        Assert.Equal(409, result.StatusCode);
+        Assert.Equal("ROLE_GRANT_FAILED", Assert.Single(result.ErrorCodes).Code);
+        Assert.Equal(0, version.IncrementCount);
+        Assert.Empty(forwarder.Events);
+    }
+
     private static (User user, Role role) Subject() =>
         (new User("subject@assign-role.invalid", "not-a-real-hash", "Sub", "Ject", TenantId), new Role("qa-lead", "QA Lead", null, TenantId));
 
@@ -61,7 +82,8 @@ public sealed class AssignRoleCommandHandlerTests
         Role role,
         FakeUserRoleRepository userRoles,
         FakeRoleAssignmentVersionService version,
-        Guid? actor)
+        Guid? actor,
+        Diten.AuthService.Application.Common.Services.UserAuditRecorder? audit = null)
     {
         var tenantContext = new TenantContext();
         tenantContext.SetTenant(TenantId);
@@ -72,7 +94,7 @@ public sealed class AssignRoleCommandHandlerTests
             userRoles,
             version,
             tenantContext,
-            UserAuditForTests.None(),
+            audit ?? UserAuditForTests.None(),
             new FakeCurrentUser(actor),
             NullLogger<AssignRoleCommandHandler>.Instance);
     }
@@ -96,10 +118,18 @@ public sealed class AssignRoleCommandHandlerTests
     {
         public UserRole? Assigned { get; private set; }
 
+        /// <summary>WP-0018-FIX-01 — the store refused the grant and it is not there.</summary>
+        public bool Refuse { get; init; }
+
         public Task<bool> ExistsAsync(Guid userId, Guid roleId, Guid tenantId, CancellationToken ct) => Task.FromResult(false);
 
         public Task AssignAsync(UserRole userRole, CancellationToken ct)
         {
+            if (Refuse)
+            {
+                throw new RoleAssignmentNotWrittenException(userRole.UserId, userRole.RoleId, userRole.TenantId, "PrincipalType_1_PrincipalId_1_RoleId_1_TenantId_1", null);
+            }
+
             Assigned = userRole;
             return Task.CompletedTask;
         }

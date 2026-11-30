@@ -86,6 +86,9 @@ public static class DependencyInjection
             trustedProxies, sp.GetRequiredService<Microsoft.Extensions.Logging.ILogger<Security.ClientAddressResolver>>()));
         services.AddHostedService<Security.ClientAddressStartupWarning>();
         services.AddHostedService<Security.SignInTimingWarmup>();
+        // WP-0018-FIX-01 (F-3) — names, at start, any unique userRoles index the code does not define (log only, never drops).
+        // Registered here, not in AddPersistence (whose body is pinned by the operational-path contract test).
+        services.AddHostedService<Diten.AuthService.Persistence.Configurations.UserRoleIndexStartupCheck>();
         // Q358 + G7 clean-ups — one-time, audited; each does nothing unless its Q358Retraction:Mode / G7Retraction:Mode is DryRun or Apply.
         services.AddHostedService<Authorization.Q358ShipmentGrantRetractionHostedService>();
         services.AddScoped<ITenantUserInvitationEmailService, TenantUserInvitationEmailService>();
