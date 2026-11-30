@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Csv.Date" xml:space="preserve"><value>Tarih</value></data>
+  <data name="Csv.ReleasedCount" xml:space="preserve"><value>Serbest Bırakılan Dalga</value></data>
+  <data name="Csv.AvgCompletionMinutes" xml:space="preserve"><value>Ortalama Tamamlanma (dk)</value></data>
+  <data name="Csv.CutoffHitRate" xml:space="preserve"><value>Kesime Yetişme Oranı</value></data>
+  <data name="Csv.LinesPerPickerHour" xml:space="preserve"><value>Toplayıcı Başına Satır / Saat</value></data>
+</root>

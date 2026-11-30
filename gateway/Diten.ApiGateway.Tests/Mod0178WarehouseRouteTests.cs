@@ -128,7 +128,10 @@ public sealed class Mod0178WarehouseRouteTests
         // WavesController + POST /waves/{waveId}/recall, GET /waves/dashboard; WaveExceptionsController:
         // GET /waves/exceptions, GET /waves/exceptions/{exceptionId}, POST /waves/exceptions/{exceptionId}/resolve (128).
         // All GET / POST, served by the single /api/warehouse/{everything} route; ocelot.json unchanged.
-        Assert.Equal(128, endpoints.Count);
+        // MOD-0180 DL-5 (pack §5.1 X-14, XMC-001 Beste 2026-11-13 + scope confirmation `6235794ab`; measured 128 at aa3ea53d3): + 2 —
+        // WaveKpisController: GET /waves/kpis, GET /waves/kpis/export (130). Both GET, served by the single
+        // /api/warehouse/{everything} route; ocelot.json unchanged.
+        Assert.Equal(130, endpoints.Count);
         Assert.All(endpoints, ep =>
         {
             var route = Assert.Single(Matching(ep.Path));

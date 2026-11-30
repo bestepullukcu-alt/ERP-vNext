@@ -1293,6 +1293,9 @@
   <data name="Perm.Entity.WAVESSETTINGS" xml:space="preserve">
     <value>إعدادات الموجات</value>
   </data>
+  <data name="Perm.Entity.WAVESKPIS" xml:space="preserve">
+    <value>أداء الموجات</value>
+  </data>
   <data name="Perm.Entity.BANKS" xml:space="preserve">
     <value>البنوك</value>
   </data>
@@ -1365,6 +1368,9 @@
   </data>
   <data name="Nav.Page.WAVEEXCEPTIONS" xml:space="preserve">
     <value>استثناءات الموجات</value>
+  </data>
+  <data name="Nav.Page.WAVEKPIS" xml:space="preserve">
+    <value>أداء الموجات</value>
   </data>
   <data name="Nav.Page.CASEINTAKETRIAGE" xml:space="preserve">
     <value>استقبال الحالات والفرز</value>

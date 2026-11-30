@@ -1293,6 +1293,9 @@
   <data name="Perm.Entity.WAVESSETTINGS" xml:space="preserve">
     <value>波次设置</value>
   </data>
+  <data name="Perm.Entity.WAVESKPIS" xml:space="preserve">
+    <value>波次绩效</value>
+  </data>
   <data name="Perm.Entity.BANKS" xml:space="preserve">
     <value>银行</value>
   </data>
@@ -1365,6 +1368,9 @@
   </data>
   <data name="Nav.Page.WAVEEXCEPTIONS" xml:space="preserve">
     <value>波次异常</value>
+  </data>
+  <data name="Nav.Page.WAVEKPIS" xml:space="preserve">
+    <value>波次绩效</value>
   </data>
   <data name="Nav.Page.CASEINTAKETRIAGE" xml:space="preserve">
     <value>病例接收与分诊</value>

@@ -1352,6 +1352,9 @@
   <data name="Perm.Entity.WAVESSETTINGS" xml:space="preserve">
     <value>Dalga Ayarları</value>
   </data>
+  <data name="Perm.Entity.WAVESKPIS" xml:space="preserve">
+    <value>Dalga Performansı</value>
+  </data>
   <data name="Perm.Entity.BANKS" xml:space="preserve">
     <value>Bankalar</value>
   </data>
@@ -1424,6 +1427,9 @@
   </data>
   <data name="Nav.Page.WAVEEXCEPTIONS" xml:space="preserve">
     <value>Dalga İstisnaları</value>
+  </data>
+  <data name="Nav.Page.WAVEKPIS" xml:space="preserve">
+    <value>Dalga Performansı</value>
   </data>
   <data name="Nav.Page.CASEINTAKETRIAGE" xml:space="preserve">
     <value>Vaka Girişi ve Triyaj</value>

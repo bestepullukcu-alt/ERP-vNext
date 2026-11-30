@@ -64,6 +64,9 @@ public static class WaveErrorCodes
     public const string ReleaseOutcomeUnknown = "WAVE_RELEASE_OUTCOME_UNKNOWN";
     public const string NothingIssued = "WAVE_NOTHING_ISSUED";
 
+    /// <summary>DL-5 (pack §8.16, §8.17): 400 — the KPI range holds more than 92 local days.</summary>
+    public const string KpiRangeTooLarge = "WAVE_KPI_RANGE_TOO_LARGE";
+
     /// <summary>Row code only (pack §8.17): a pending order failed for a reason of its own while wave management is off; the HTTP answer stays 200.</summary>
     public const string PendingOrderError = "WAVE_PENDING_ORDER_ERROR";
 }

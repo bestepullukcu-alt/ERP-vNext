@@ -209,6 +209,17 @@ public sealed class WaveRepository : IWaveRepository
             cancellationToken: cancellationToken);
     }
 
+    public async Task<IReadOnlyList<Wave>> KpiWavesAsync(Guid warehouseId, WaveType? waveType, DateTimeOffset fromUtc, DateTimeOffset toUtc,
+        CancellationToken cancellationToken = default)
+    {
+        var f = Builders<Wave>.Filter;
+        var alive = f.Lt(x => x.ReleasedAt, toUtc) & f.Or(f.Eq(x => x.CompletedAt, null), f.Gte(x => x.CompletedAt, fromUtc));
+        var cutoff = f.Gte(x => x.CutoffAtUtc, fromUtc) & f.Lt(x => x.CutoffAtUtc, toUtc);
+        var filter = Company<Wave>() & f.Eq(x => x.WarehouseId, warehouseId) & f.Ne(x => x.ReleasedAt, null) & f.Or(alive, cutoff);
+        if (waveType is { } type) filter &= f.Eq(x => x.WaveType, type);
+        return await _waves.Find(filter).Project<Wave>(Builders<Wave>.Projection.Exclude(x => x.PickPlan).Exclude(x => x.Recalls)).ToListAsync(cancellationToken);
+    }
+
     // ── writes ────────────────────────────────────────────────────────────────────────────────────────────
 
     public async Task<WaveWriteOutcome> InTransactionAsync(Func<IWaveWriteSession, CancellationToken, Task<WaveWriteOutcome>> work,

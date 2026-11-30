@@ -129,6 +129,14 @@ public interface IWaveRepository
     Task<long> ReleasedCountAsync(Guid warehouseId, DateTimeOffset from, DateTimeOffset to, CancellationToken cancellationToken = default);
 
     /// <summary>
+    /// DL-5 (pack §8.16): the released waves of the warehouse the KPI series of <paramref name="fromUtc"/>..<paramref name="toUtc"/> (end
+    /// excluded) can read — released before the end and not completed before the start, or with their cutoff inside the range — optionally of
+    /// one type. The pick plan and the recalls are not loaded.
+    /// </summary>
+    Task<IReadOnlyList<Wave>> KpiWavesAsync(Guid warehouseId, WaveType? waveType, DateTimeOffset fromUtc, DateTimeOffset toUtc,
+        CancellationToken cancellationToken = default);
+
+    /// <summary>
     /// Runs <paramref name="work"/> in ONE multi-document transaction; the central-audit event is enlisted only when the work changed a record
     /// (<see cref="WaveWriteOutcome.Affected"/> &gt; 0). A unique-index refusal surfaces as <see cref="WaveDuplicateException"/>.
     /// </summary>

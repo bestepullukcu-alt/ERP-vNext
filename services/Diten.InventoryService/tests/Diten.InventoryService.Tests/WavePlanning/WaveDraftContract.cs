@@ -35,6 +35,12 @@ public static class WaveDraftContract
     // DL-3 (draft §3.9, §4.2)
     public const string RecallResult = "WaveRecallResult";
     public const string Dashboard = "WaveDashboard";
+
+    // DL-5 (draft §3.9, §4.2)
+    public const string KpiSeries = "WaveKpiSeries";
+
+    /// <summary>Not a JSON schema: the success body of <c>exportWaveKpis</c> is <c>text/csv; charset=utf-8</c> (draft §4.2).</summary>
+    public const string Csv = "text/csv";
     public const string Exception = "WaveException";
     public const string ExceptionPage = "WaveExceptionPage";
     public const string ResolveResult = "WaveResolveResult";
@@ -45,6 +51,7 @@ public static class WaveDraftContract
       "Text": { "type": "string", "minLength": 1 },
       "DateTime": { "type": "string", "format": "date-time", "pattern": "Z$" },
       "LocalDateTime": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}$" },
+      "LocalDate": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
       "Count": { "type": "integer", "minimum": 0 },
       "ContractVersion": { "const": "v1" },
       "Error": {
@@ -181,6 +188,24 @@ public static class WaveDraftContract
         "properties": {
           "releasedToday": { "$ref": "#/$defs/Count" }, "open": { "$ref": "#/$defs/Count" }, "atRisk": { "$ref": "#/$defs/Count" },
           "avgCompletionMinutes7d": { "$ref": "#/$defs/Count" }, "openExceptions": { "$ref": "#/$defs/Count" }, "deferredNotInWave": { "$ref": "#/$defs/Count" }
+        }
+      },
+      "WaveKpiSeries": {
+        "type": "object", "additionalProperties": false, "required": ["warehouseId", "from", "to", "days"],
+        "properties": {
+          "warehouseId": { "$ref": "#/$defs/Uuid" }, "from": { "$ref": "#/$defs/LocalDate" }, "to": { "$ref": "#/$defs/LocalDate" },
+          "waveType": { "enum": ["Cargo", "Customer", "Region", "Manual"] },
+          "days": {
+            "type": "array", "minItems": 1, "maxItems": 92,
+            "items": {
+              "type": "object", "additionalProperties": false, "required": ["date", "releasedCount"],
+              "properties": {
+                "date": { "$ref": "#/$defs/LocalDate" }, "releasedCount": { "$ref": "#/$defs/Count" },
+                "avgCompletionMinutes": { "type": "number", "minimum": 0 }, "cutoffHitRate": { "type": "number", "minimum": 0, "maximum": 1 },
+                "linesPerPickerHour": { "type": "number", "minimum": 0 }
+              }
+            }
+          }
         }
       },
       "WaveException": {
@@ -413,8 +438,8 @@ public static class WaveDraftContract
             new Regex("^/api/warehouse/" + Regex.Replace(Regex.Escape(template), @"\\\{[a-zA-Z]+}", "[^/]+") + "/?$", RegexOptions.Compiled), success);
 
     /// <summary>
-    /// Draft §4.1 — the 14 DL-1 operations — and the §4.2 operations of the slices delivered so far: two of DL-2, five of DL-3 (fixed
-    /// segments first so a path parameter never shadows them).
+    /// Draft §4.1 — the 14 DL-1 operations — and the §4.2 operations: two of DL-2, five of DL-3, two of DL-5 (fixed segments first so a
+    /// path parameter never shadows them).
     /// </summary>
     internal static readonly Operation[] Operations =
     [
@@ -424,6 +449,8 @@ public static class WaveDraftContract
         Op("GET", "waves/settings/{warehouseId}", "getWaveWarehouseSettings", Settings),
         Op("POST", "waves/settings/{warehouseId}/update", "updateWaveWarehouseSettings", Settings),
         Op("GET", "waves/dashboard", "getWaveDashboard", Dashboard),
+        Op("GET", "waves/kpis", "getWaveKpis", KpiSeries),
+        Op("GET", "waves/kpis/export", "exportWaveKpis", Csv),
         Op("GET", "waves/exceptions", "listWaveExceptions", ExceptionPage),
         Op("GET", "waves/exceptions/{exceptionId}", "getWaveException", Exception),
         Op("POST", "waves/exceptions/{exceptionId}/resolve", "resolveWaveException", ResolveResult),
@@ -477,6 +504,17 @@ public sealed class WaveDraftContractHandler : DelegatingHandler
         if (operation is null) return response;
 
         var status = (int)response.StatusCode;
+        if (status == 200 && operation.Success == WaveDraftContract.Csv)
+        {
+            // the file is not JSON: its media type is the contract (draft §4.2), and its bytes go on untouched (the BOM included)
+            var mediaType = response.Content.Headers.ContentType?.ToString();
+            if (mediaType != "text/csv; charset=utf-8")
+                throw new ContractViolationException($"{operation.OperationId} 200 is '{mediaType}', the WMS-WAVE-BUNDLE draft says 'text/csv; charset=utf-8'.");
+            await response.Content.LoadIntoBufferAsync();
+            WaveDraftContract.Validated.AddOrUpdate($"{operation.OperationId} 200", 1, (_, n) => n + 1);
+            return response;
+        }
+
         var body = await response.Content.ReadAsStringAsync(cancellationToken);
         // 401 / 403 / 500 come from the service-wide auth and exception middleware, before / around any 0180 code (no error code there)
         var schema = status is 200 or 201 ? operation.Success : status is 401 or 403 or 500 ? WaveDraftContract.AuthError : WaveDraftContract.Error;

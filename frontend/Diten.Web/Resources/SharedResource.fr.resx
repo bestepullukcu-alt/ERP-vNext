@@ -1294,6 +1294,9 @@
   <data name="Perm.Entity.WAVESSETTINGS" xml:space="preserve">
     <value>Paramètres des vagues</value>
   </data>
+  <data name="Perm.Entity.WAVESKPIS" xml:space="preserve">
+    <value>Performance des vagues</value>
+  </data>
   <data name="Perm.Entity.BANKS" xml:space="preserve">
     <value>Banques</value>
   </data>
@@ -1366,6 +1369,9 @@
   </data>
   <data name="Nav.Page.WAVEEXCEPTIONS" xml:space="preserve">
     <value>Exceptions de Vague</value>
+  </data>
+  <data name="Nav.Page.WAVEKPIS" xml:space="preserve">
+    <value>Performance des Vagues</value>
   </data>
   <data name="Nav.Page.CASEINTAKETRIAGE" xml:space="preserve">
     <value>Réception des Cas et Triage</value>

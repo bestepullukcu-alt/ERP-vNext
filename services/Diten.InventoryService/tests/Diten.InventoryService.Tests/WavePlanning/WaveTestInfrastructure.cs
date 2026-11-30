@@ -257,6 +257,13 @@ public sealed class SeamedWaveInventoryReader(WaveInventoryReader inner, ITenant
         return inner.TaskEndsAsync(taskIds, cancellationToken);
     }
 
+    public Task<IReadOnlyList<WavePickConfirmation>> PickConfirmationsAsync(IReadOnlyCollection<Guid> waveIds, DateTimeOffset fromUtc, DateTimeOffset toUtc,
+        CancellationToken cancellationToken = default)
+    {
+        Guard();
+        return inner.PickConfirmationsAsync(waveIds, fromUtc, toUtc, cancellationToken);
+    }
+
     public Task<IReadOnlyList<WaveOutbound>> PendingAsync(Guid warehouseId, IReadOnlyCollection<Guid> excludedOutboundIds, int limit,
         WavePendingPosition? after = null, WavePendingPosition? upTo = null, CancellationToken cancellationToken = default)
     {
@@ -331,6 +338,10 @@ public sealed class SeamedWaveRepository(WaveRepository inner, ITenantContext te
 
     public Task<long> ReleasedCountAsync(Guid warehouseId, DateTimeOffset from, DateTimeOffset to, CancellationToken cancellationToken = default)
         => inner.ReleasedCountAsync(warehouseId, from, to, cancellationToken);
+
+    public Task<IReadOnlyList<Wave>> KpiWavesAsync(Guid warehouseId, WaveType? waveType, DateTimeOffset fromUtc, DateTimeOffset toUtc,
+        CancellationToken cancellationToken = default)
+        => inner.KpiWavesAsync(warehouseId, waveType, fromUtc, toUtc, cancellationToken);
 
     public async Task<WaveWriteOutcome> InTransactionAsync(Func<IWaveWriteSession, CancellationToken, Task<WaveWriteOutcome>> work,
         CancellationToken cancellationToken = default)
@@ -414,7 +425,10 @@ public sealed class WaveScenario
     public const string Reason = "Plan degisti - DEV-2026-180";
     public const string Istanbul = "Europe/Istanbul";
 
-    public static readonly string[] AllKeys = [Read, Create, Update, Configure, Cancel, Release, Recall, ExceptionsRead, ExceptionsResolve];
+    public const string KpisRead = "warehouse.waves.kpis.read";
+    public const string KpisExport = "warehouse.waves.kpis.export";
+
+    public static readonly string[] AllKeys = [Read, Create, Update, Configure, Cancel, Release, Recall, ExceptionsRead, ExceptionsResolve, KpisRead, KpisExport];
 
     private readonly HttpClient _http;
     private int _outboundSeq;

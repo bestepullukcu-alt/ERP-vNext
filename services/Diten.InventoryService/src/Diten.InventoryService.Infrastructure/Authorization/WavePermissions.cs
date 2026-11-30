@@ -3,7 +3,7 @@ namespace Diten.InventoryService.Infrastructure.Authorization;
 /// <summary>
 /// MOD-0180 permission keys — sub-namespace <c>warehouse.waves.*</c>, owned by MOD-0180 (pack §14, D-4; PKS-001 §4 names the sub-namespace as
 /// MOD-0180's exception inside MOD-0178's <c>warehouse.*</c>). All Tenant scope. <see cref="Implemented"/> are the keys the controllers enforce
-/// so far — exactly what the manifest declares; release (DL-2), recall and exceptions (DL-3) and KPIs (DL-5) come with their slices. There is
+/// so far — exactly what the manifest declares; release (DL-2), recall and exceptions (DL-3) and the KPIs (DL-5) came with their slices. There is
 /// no <c>delete</c> key: a Draft wave is cancelled, never deleted (pack §10 G-0180-01).
 /// </summary>
 public static class WavePermissions
@@ -46,6 +46,14 @@ public static class WavePermissions
 
     public static readonly IReadOnlyList<string> Dl3 = [Recall, ExceptionsRead, ExceptionsResolve];
 
+    /// <summary>DL-5 (pack §14, Tier-1): the performance page — the KPI series.</summary>
+    public const string KpisRead = "warehouse.waves.kpis.read";
+
+    /// <summary>DL-5 (pack §14, Tier-2): the CSV of the KPI series — its own key; the page's read key does not open it.</summary>
+    public const string KpisExport = "warehouse.waves.kpis.export";
+
+    public static readonly IReadOnlyList<string> Dl5 = [KpisRead, KpisExport];
+
     /// <summary>Every key the controllers enforce so far — exactly the manifest's.</summary>
-    public static IReadOnlyList<string> Implemented => [.. Dl1, .. Dl2, .. Dl3];
+    public static IReadOnlyList<string> Implemented => [.. Dl1, .. Dl2, .. Dl3, .. Dl5];
 }

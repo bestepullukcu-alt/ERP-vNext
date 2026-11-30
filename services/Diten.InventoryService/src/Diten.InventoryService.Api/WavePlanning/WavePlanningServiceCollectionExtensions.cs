@@ -44,6 +44,7 @@ public static class WavePlanningServiceCollectionExtensions
         // with wave planning, so the reader is registered here (the planner's dependency is optional)
         Diten.InventoryService.Persistence.Warehouse.DeferredPickPlanRegistration.AddDeferredPickPlanReader(services);
         services.AddScoped<WaveFacts>(); // DL-3: the wave facts read from MOD-0178 (progress, risk, reconcile)
+        services.AddScoped<WaveKpiReader>(); // DL-5: the one read behind the performance page and its CSV (nothing stored)
 
         // DL-2 — switching wave management off (pack §8.19): the engine (its counters, cursor and gauges live in one process-wide memory).
         services.AddSingleton<WavePendingReleaseMemory>();

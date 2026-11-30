@@ -1293,6 +1293,9 @@
   <data name="Perm.Entity.WAVESSETTINGS" xml:space="preserve">
     <value>Настройки волн</value>
   </data>
+  <data name="Perm.Entity.WAVESKPIS" xml:space="preserve">
+    <value>Эффективность волн</value>
+  </data>
   <data name="Perm.Entity.BANKS" xml:space="preserve">
     <value>Банки</value>
   </data>
@@ -1365,6 +1368,9 @@
   </data>
   <data name="Nav.Page.WAVEEXCEPTIONS" xml:space="preserve">
     <value>Исключения Волн</value>
+  </data>
+  <data name="Nav.Page.WAVEKPIS" xml:space="preserve">
+    <value>Эффективность Волн</value>
   </data>
   <data name="Nav.Page.CASEINTAKETRIAGE" xml:space="preserve">
     <value>Приём Случаев и Триаж</value>
