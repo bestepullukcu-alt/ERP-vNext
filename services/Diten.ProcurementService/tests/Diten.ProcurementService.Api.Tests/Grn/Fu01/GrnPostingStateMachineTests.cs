@@ -28,7 +28,7 @@ public abstract class GrnMongoTestBase(ProcurementMongoReplicaSet mongo) : IAsyn
     {
         // The GRN collection's own indexes are real from the first write (the unique key index is part of the behaviour).
         Database = await mongo.FreshDatabaseAsync();
-        await GrnIndexConfiguration.EnsureIndexesAsync(Database);
+        await Database.GetCollection<GoodsReceipt>(GrnIndexConfiguration.GrnCollectionName).Indexes.CreateManyAsync(GrnIndexConfiguration.BuildGrn());
         Upstream.LotControlledSkus.Add(LotSku);
         H = Harness();
     }

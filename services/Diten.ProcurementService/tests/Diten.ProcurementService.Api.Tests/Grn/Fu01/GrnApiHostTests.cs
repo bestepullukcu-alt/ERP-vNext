@@ -110,7 +110,7 @@ public sealed class GrnApiHostTests(ProcurementMongoReplicaSet mongo) : IAsyncLi
     public async Task InitializeAsync()
     {
         var database = await mongo.FreshDatabaseAsync();
-        await GrnIndexConfiguration.EnsureIndexesAsync(database);
+        await database.GetCollection<GoodsReceipt>(GrnIndexConfiguration.GrnCollectionName).Indexes.CreateManyAsync(GrnIndexConfiguration.BuildGrn());
         _upstream.Locations[GrnHarness.Location] = new FakeUpstream.Location("Active", true, _company, GrnHarness.Warehouse);
         _upstream.LotControlledSkus.Add(GrnHarness.LotSku);
         _factory = new GrnApiFactory(mongo, _upstream);

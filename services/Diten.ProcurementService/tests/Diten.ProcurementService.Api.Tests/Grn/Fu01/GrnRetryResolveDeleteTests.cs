@@ -153,6 +153,7 @@ public sealed class GrnRetryResolveDeleteTests(ProcurementMongoReplicaSet mongo)
         var deleted = await Uncertain("k-r-deleted");
         await H.SoftDeleteDirectly(deleted.Id);
         var calls = Upstream.CallCount;
+        var journal = Upstream.Journal.Count;
 
         foreach (var result in new[]
                  {
@@ -167,6 +168,7 @@ public sealed class GrnRetryResolveDeleteTests(ProcurementMongoReplicaSet mongo)
 
         Assert.Equal(calls, Upstream.CallCount);
         Assert.Equal(draft.Version, (await H.Stored("k-r-404")).Version);
+        Assert.DoesNotContain(Upstream.Journal.Skip(journal), e => e.StartsWith("repo acquire", StringComparison.Ordinal));   // not found by the lookup itself — no lease attempt
         Assert.Equal(200, (await H.Retry(draft.GrnId)).StatusCode);                         // control: the owner can
     }
 
