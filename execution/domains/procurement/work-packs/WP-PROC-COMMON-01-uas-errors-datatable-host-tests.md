@@ -1,0 +1,256 @@
+# WP-PROC-COMMON-01 — MVP-2 Procurement ortak düzeltmeler: yetkisiz yüzey (UAS-001), hata kodu çevirisi (7 dil), liste standardı, gerçek ana makine testleri
+
+> **TASLAK — başlama kapısı KAPALI** (Bölüm 3). Bu belge kod, commit ya da dağıtım izni değildir. Yeni MOD kimliği açılmadı.
+
+## 1. Künye
+
+| Alan | Değer |
+|---|---|
+| Kimlik | WP-PROC-COMMON-01 (çalışma adı; MOD kimliği değildir). Gap planındaki E-1…E-4'ün tek iş paketi |
+| Modüller | MOD-0141 Requisition & Purchase Orders, MOD-0142 Receiving (GRN), MOD-0143 Invoice Capture & 3-Way Match, MOD-0144 Contracting & Clause Library, MOD-0145 Sourcing (RFQ/RFP) — beş modül, **altı ekran** (Requisitions, PurchaseOrders, Grn, InvoiceMatch, Contracts, Sourcing). `Diten.ProcurementService` (5065) + `frontend/Diten.Web`; kiracı modülü, 7 dil |
+| Kimlik ön kontrolü | `verify_module_id.py . --check-id` MOD-0141, MOD-0142, MOD-0143, MOD-0144, MOD-0145 (paketlerdeki `name` ile) → beşi `OK … proven against Blueprint/registry`, çıkış 0 (2026-11-30) |
+| Paketler | `execution/domains/procurement/module-packs/MOD-0141…0145*.md` — beşi `ready-for-dev`; `pack_approval.py check … --ref origin/main` beşinde: "paket kural başlangıcından (31945cb004f5) beri değişmedi … eski onay geçerli", çıkış 0 (2026-11-30). **Metni değişen paket bu korumayı kaybeder ve yeni onay satırı ister** |
+| Sahip kararları | `docs/records/decisions/2026-11/ct-owner-decisions-2026-11-30-03.md` §3: MVP-2 sırası madde (3) "ortak düzeltmeler (yetki kapıları UAS-001, hata çevirileri, liste standardı, gerçek testler)"; P-5 dal kuralı. Ölçüm: `docs/records/audits/2026-11/mvp2-acceptance-gap-plan-2026-11-30.md` O-1, O-4, O-5, O-6; E-1…E-4 |
+| Sahip / CT | merkezi ekip geliştirici oturumu (MVP-2 sahibi Beste) / MVP-2 CT |
+| Ölçüm tabanı | `origin/main` `2cea20b67` (2026-11-30 `git fetch`). Web denetleyicileri, görünümler, betikler, RESX ve servis kodu `origin/main`'den okundu; doğrulayıcı bu worktree'nin dosyalarında koşuldu (gap planıyla aynı üç sapma). Build ve test **koşulmadı** |
+| Durum | **draft** |
+
+## 2. Kapsam yargısı (beş paket ölçülerek)
+
+Paketlerin Repo Scope'u (§5) beşinde aynı kalıptadır: servis `Application/Features/{X}/**`, `Domain/**`, `Persistence/**`,
+`Api/Controllers/{X}Controller.cs`; Web `Views/Procurement/{X}/**`, `wwwroot/assets/js/Procurement/{X}/**`,
+`Resources/Views/Procurement/{X}/**` (MOD-0141 `:84-92`, MOD-0142 `:70-75`, MOD-0143 `:65-70`, MOD-0144 `:68-74`, MOD-0145 `:61-66`).
+**Saymadıkları:** Web denetleyicileri (`frontend/Diten.Web/Controllers/*.cs`), Web modelleri (`frontend/Diten.Web/Models/Procurement/**`),
+Web testleri (`frontend/Diten.Web.Tests/**`), servis testleri (`services/Diten.ProcurementService/tests/**`), manifestler
+(`Api/ModuleRegistration/**`). Aynı boşluk `WP-PROC-PM-01` Bölüm 2'de de ölçüldü.
+
+| Parça | Paketlerde yazan gerek | Dosyalar §5'te mi | Yargı |
+|---|---|---|---|
+| **A — UAS-001** (Create / Edit / Details kapısı, liste düğmeleri, kayıt yoksa yönlendirme) | Beşinde: §13 "Unauthorized actor → 403 + action disabled/permission-denied (UAS-001: iskelet çizilmez, yönlendirme yok)" ve §16 "unauthorized 403 (UAS-001)" (MOD-0141 `:143,162`; 0142 `:127,147`; 0143 `:127,145`; 0144 `:129,146`; 0145 `:120,140`) | Görünümler ve betikler **evet**; Web denetleyicileri (yönlendirmenin kaldırılacağı yer) ve Web testleri **hayır** | Gerek **beş paketin kapsamında**. Denetleyici ve test dosyaları için **paket revizyonu gerekir** (Repo Scope satırı) |
+| **B — hata kodu çevirisi** | Beşinde §11 "7 dil", §16 "RESX 7-dil parite"; ham kodun gösterilmemesi çekirdek kural 4 (`localization-standard`). Kod → metin eşlemesi paketlerde ayrıca yazılı değil | RESX, görünüm L10n blokları ve betikler **evet**; Web denetleyicileri (MOD-0143 deseninde eşleme oradadır) ve Web testleri **hayır** | Gerek kapsamda (7 dil). Denetleyici ve test dosyaları için **paket revizyonu gerekir** |
+| **C — liste standardı** (doğrulayıcı) | Beşinde §16 "`verify_datatable_page.py … --reference compact` PASS". `data_mode` hiçbir pakette yok (zorunlu alan: `module-pack-standard.md` §3 `:71`; doğrulayıcı paketin künyesinden okur) | `_DataTable.cshtml`, `index.js` **evet**. `data_mode` **paket metnidir**. Sunucu modu için liste uçları (`Api/Controllers`, `Features/**`, `Persistence/**`) **evet**; dört sözleşmeye eklemeli sorgu parametreleri — sözleşme dosyası MOD-0143 / 0144 / 0145'te "OWNED, yazılabilir" (§6), MOD-0141 ve MOD-0142'de yazım satırı yok | **Paket revizyonu gerekir (beş paket):** `data_mode` + (MOD-0141, MOD-0142) sözleşme yazım satırı. Üçüncü sapma Procurement'ın değil (Bölüm 4.3) |
+| **D — gerçek ana makine testleri** | Beşinde §13 "Unauthorized … 403", "Cross-tenant/LE erişim → 404" ve §17 "Integration: tenant isolation (cross-LE 404), soft-delete …" | Servis test projesi **hayır** (yalnız MOD-0140 §5 `tests/**` sayar) | Gerek kapsamda. Test yolları için **paket revizyonu gerekir** (Repo Scope satırı) |
+
+**Sonuç:** dört parçanın gereği beş paketin kapsamındadır; hiçbir parça, testleriyle birlikte, paketlerin bugünkü Repo Scope'una
+sığmaz ve Parça C paket metnine `data_mode` ister. Bu yüzden iş **DL-0 (kodsuz): beş pakete dar revizyon** ile başlar (Bölüm 5).
+Revizyon güncel standardın zorunlu bölümleriyle ölçülür: `data_mode` / `screens`, `## Teslim dilimleri` tablosu (CT-APR-02;
+2026-11-01 sütunları — plan satırı CT'ye verilmediyse `plan satırı yok`), §21 "Audited Events" (AUD-001; mevcut komutlar defterde
+"Bilinen borç"tadır — bu hâlin §21'de nasıl yazılacağı incelemede ölçülür, burada varsayılmadı).
+
+**Kapsam dışı (bu WP yazmaz):** MOD-0140 Suppliers ekranı (aynı bulgular ölçüldü: Create / Edit / Details kapısı yok, doğrulayıcıda
+aynı üç sapma — MOD-0140 DL-5'in işi); ürün seçiciler (`WP-PROC-PM-01`); talep onayı ve güncelleme (`WP-0141-APPROVAL-UPDATE-01`);
+durum geçişleri (`WP-0144-0145-STATES-01`); üç üretim taklidi (O-2), sahte onay kimlikleri (O-3), denetim izi (O-7), sözleşme
+testleri (O-9); `ocelot.json`; `.antigravity/**`; `Views/Shared/**` ve ortak betikler (`personalization-client.js`, `diten-datatable.js`).
+
+## 3. Başlama kapısı
+
+| Dilim | İş | Kapı |
+|---|---|---|
+| DL-0 (kodsuz) | Beş pakete dar revizyon taslağı (Bölüm 5) | **Şimdi başlayabilir** (CT). Karar gereği: Soru 1 ve Soru 2 (Bölüm 9) |
+| DL-1 | Parça B — hata kodu çevirisi | (1) DL-0 revizyonlarının CT-APR-02 incelemesi + CT-APR-01 onay satırı **main'de** (`check` beş pakette yeni sha için "onaylı"); (2) MOD-0140 **Revizyon 9.4 onay satırı main'de** — `SUPPLIER_NOT_ELIGIBLE` adı onunla kesinleşir |
+| DL-2 | Parça A — UAS-001 | (1) |
+| DL-3 | Parça D — gerçek ana makine testleri | (1). İzin anahtarları `[HasPermission]`'dan okunur; manifestlere bağlı değildir |
+| DL-4 | Parça C — liste standardı | (1) + Soru 2'nin cevabı (sunucu modu bu işte mi) |
+
+Ortak kapılar: MVP-2 sırası (bu iş 3. sıradadır: önce MOD-0142-FU01 DL-1 ve `WP-0140-DL6`; sıra CT'dedir, DL-1'in (1) ve (2)
+kapıları geçiyorsa DL-6 kodunun birleşmesi beklenmez — metin kod adına bağlıdır, koda değil). Aynı dosyaya aynı anda iki dal açılmaz:
+`WP-PROC-PM-01` aynı formlara ve Web denetleyicilerine, `WP-0141-APPROVAL-UPDATE-01` Requisitions / PurchaseOrders Edit sayfalarına,
+`WP-0144-0145-STATES-01` Contracts / Sourcing Details sayfalarına dokunur.
+
+**Kapı durumu: KAPALI** (DL-0 dışında).
+
+## 4. Ölçülen durum (`origin/main` `2cea20b67`)
+
+### 4.1 Parça A — yetkisiz yüzey
+
+- Altı Web denetleyicisi: `frontend/Diten.Web/Controllers/{Requisitions,PurchaseOrders,Grn,InvoiceMatch,Contracts,Sourcing}Controller.cs`.
+  Beşinde `AccessDenied` / `Forbid` / izin denetimi **0 satır**; `InvoiceMatchController` yalnız servisin 403 yanıtını metne çevirir (`:381-382`).
+- Altı `Index.cshtml` okuma izni yoksa `_AccessDenied` çizer (ör. `Views/Procurement/PurchaseOrders/Index.cshtml:14-16`). `Create.cshtml`,
+  `Edit.cshtml`, `Details.cshtml` kapı içermez (Details yalnız eylem düğmesi için `Perms.Has` kullanır, ör. PurchaseOrders `Details.cshtml:32`).
+- `Edit` / `Details` kayıt okunamazsa `TempData` + `RedirectToAction(nameof(Index))` (`PurchaseOrdersController.cs:99-109,126-133`; öteki beşi aynı kalıp — iş başında satırları ölçülür).
+- Liste düğmeleri (Yeni, Sil, Toplu sil) izne göre gizlenmiyor.
+- Emsal (kopyalanacak desen): `Views/Manufacturing/Boms/{Create,Edit,Details}.cshtml` (`@inject IPermissionSnapshot Perms` →
+  `!Perms.Has(…)` → `<partial name="_AccessDenied" …/>` + `return;`), kural `.antigravity/rules/unauthorized-surface-standard.md` §4;
+  test emsali `frontend/Diten.Web.Tests/Controllers/LskuAccessDeniedTests.cs` (gerçek denetleyici + gerçek görünüm).
+
+Sayfa → izin (kaynak: hat dalındaki manifestlerin `RequiredPermission` değerleri; main'de manifest yok — O-8):
+
+| Ekran | Liste | Create | Edit | Details |
+|---|---|---|---|---|
+| Requisitions | `procurement.requisitions.read` | `.create` | `.read` (güncelleme `WP-0141-…` ile gelince `.update`) | `.read` |
+| PurchaseOrders | `procurement.purchase-orders.read` | `.create` | `.read` (aynı not) | `.read` |
+| Grn | `procurement.grn.read` | `.create` | `.read` | `.read` |
+| InvoiceMatch | `procurement.invoice-match.read` | `.create` | `.read` | `.read` |
+| Contracts | `procurement.contracts.read` | `.create` | `.update` | `.read` |
+| Sourcing | `procurement.sourcing.read` | `.create` | `.read` | `.read` |
+
+### 4.2 Parça B — hata kodu
+
+- Servisin döndürdüğü kodlar (`Response.Fail`, `Features/**`): Requisition ve PurchaseOrder `INVALID_STATE`, `NOT_FOUND`,
+  `UNKNOWN_REFERENCE`, `VALIDATION_FAILED`; Grn `CONFLICT`, `INVALID_STATE`, `NOT_FOUND`, `UNKNOWN_GRN`, `UNKNOWN_ITEM`, `UNKNOWN_PO`,
+  `VALIDATION_FAILED`; InvoiceMatch `CURRENCY_MISMATCH`, `DUPLICATE_INVOICE`, `INVALID_STATE`, `LINE_AMOUNT_MISMATCH`, `NOT_FOUND`,
+  `UNKNOWN_REFERENCE`, `VALIDATION_FAILED`; Contract `INVALID_STATE`, `NOT_FOUND`, `UNKNOWN_REFERENCE`, `VALIDATION_FAILED`; Clause
+  `DUPLICATE_CLAUSE`, `VALIDATION_FAILED`; Sourcing `INVALID_STATE`, `NOT_FOUND`, `UNKNOWN_REFERENCE`, `VALIDATION_FAILED`.
+  Gelecek: `SUPPLIER_NOT_ELIGIBLE` (MOD-0140 Revizyon 9.4, DL-6 — PO, fatura, RFx, teklif, sözleşme oluşturmada).
+- Yalnız `InvoiceMatchController` kodu çevirir: `ErrorCodeKeys` sözlüğü (`:45-54`), `LocalizeErrorCode` (`:374-375`), eşlenmeyen kod ve
+  JSON olmayan gövde `SharedResource` `GatewayError`'a düşer; test `frontend/Diten.Web.Tests/Procurement/InvoiceMatchErrorL10nTests.cs`.
+  Öteki beş denetleyici servis `errors` dizisini ve istisna iletisini aynen `ModelState`'e yazar (`PurchaseOrdersController.cs:286-317`).
+- **Betikler de ham gösterir (gap planında okunmamıştı):** `wwwroot/assets/js/Procurement/PurchaseOrders/details.js:21-30` `readErrors`
+  `errs.join(' ')` döner; aynı ham birleştirme beş `details.js`'te var (Requisitions, PurchaseOrders, Grn, Contracts, Sourcing — birer
+  satır). Yalnız `InvoiceMatch/details.js:27-54` kodu `L` anahtarına çevirir (`ERROR_CODE_KEYS`, `ERROR_CODE_PATTERN`). `index.js`
+  dosyalarındaki silme ve toplu silme hata yolları iş başında ölçülür.
+- RESX: altı ekranın yedişer dosyası var (`Resources/Views/Procurement/{X}/{X}Index.{dil}.resx`).
+
+### 4.3 Parça C — liste standardı
+
+`python3 .antigravity/scripts/verify_datatable_page.py . --area Procurement --module {X} --reference compact --format gaps`
+→ altı ekranda çıkış 1, aynı üç satır (2026-11-30):
+
+1. **`data_mode` bildirilmemiş** (pakette ve `<table data-dt-data-mode>`'da) — `Views/Procurement/{X}/_DataTable.cshtml`.
+2. **Eski iskelet bloğu** (`<partial name="_TableSkeleton" />` yok) — aynı dosya.
+3. **`personalizationClient` kiracı başlığı** — dosya `frontend/Diten.Web/wwwroot/assets/js/personalization-client.js` (**ortak dosya**).
+
+Ek ölçümler (gap planında yoktu):
+
+- **Üçüncü sapma Procurement'ın değildir.** Aynı satır varsayılan profilde `DevEnablement/GoldenReferenceCompact` (referansın kendisi)
+  ve `Manufacturing/Boms` için de çıkar: doğrulayıcının doğrudan-Gateway dalı ortak betikte eski başlık kalıbını arar
+  (`verify_datatable_page.py:79-87`); ortak betik same-origin proxy modeline geçmiştir. `--api-profile proxy` ile bu satır kalkar,
+  yerine "index.js same-origin proxy ucu kullanmalı (`/Procurement/{X}/api`)" gelir (PurchaseOrders ve Contracts'ta ölçüldü). Yani altı
+  ekran bugünkü doğrudan-Gateway profilinde **çıkış 0'a ulaşamaz**; ulaşmanın yolu ya ekranları proxy profiline taşımak ya da ortak
+  dosya / doğrulayıcı sahibinin kararıdır (ikisi de bu WP'nin dosyası değil).
+- **`data_mode` bir etiket değildir.** Kural (`module-pack-standard.md:146`, `frontend-datatable-template.md:72-100`): kiracının
+  sınırsız ekleyebildiği varlık `server`'dır. Talep, sipariş, mal kabul, fatura, sözleşme ve RFx sınırsızdır. Bugün altı liste
+  istemci tablosudur (altı `index.js`'te `DitenDataTable.createCrudTable`, ör. `PurchaseOrders/index.js:450-456`) ve altı liste
+  işleyicisi **50'lik imleçli sayfa** döner (`PageSize = 50`: `GetRequisitionListHandler.cs:13`, `GetPurchaseOrderListHandler.cs:13`,
+  `GetGrnListHandler.cs:12`, `ListInvoicesHandler.cs:14`, `ListContractsHandler.cs:13`, `GetRfxEventListHandler.cs:12`; PO sorgusu
+  yalnız `supplierId`, `status`, `cursor` alır). Altı `index.js`'te ve ortak fabrikada (`diten-datatable.js`) `cursor` sözcüğü **hiç geçmiyor** (0 satır) —
+  kod okumasına göre 51. kayıttan sonrası listede görünmez (**canlı turda doğrulanır**).
+  `server` beyanı şunları ister: liste uçlarında
+  `start` / `length` / `search` / `orderBy` / `orderDir` + `{ items, total, filteredTotal }`, sayfada `createList({ dataMode: 'server' })`,
+  sunucu tarafı dışa aktarma (BL-452). `data_mode` yazılınca doğrulayıcının sunucu modu denetimleri de açılır; sapma listesi **büyür**.
+- Bu yüzden Parça C gap planındaki "küçük" iş değildir: altı liste ucu + altı ekran.
+
+### 4.4 Parça D — testler
+
+- `ProcurementApiFactory` / `ProcurementMongoReplicaSet` kullanan dosyalar yalnız `Suppliers/**` ve (hat dalında)
+  `ModuleRegistration/ProcurementModuleManifestsTests.cs`. Beş modülün test sınıfları sahte depo kurar:
+  `RequisitionPo/{Requisition,PurchaseOrder}BackendTests.cs`, `Grn/GrnBackendTests.cs`, `InvoiceMatch/InvoiceMatchBackendTests.cs`,
+  `Contracting/ContractingBackendTests.cs`, `Sourcing/SourcingBackendTests.cs` (+ `Fake*Repository.cs`).
+- 403 testi ve **kiracılar arası** 404 testi beş modülde yok; şirketler arası 404 sahte depoda ölçülüyor.
+- Altyapı hazır: `TestInfrastructure/ProcurementApiFactory.cs` (`ClientFor(tenant, company, user, permissions, superAdmin)` `:55`;
+  `Suppliers:Model` kurucu parametresi `:21,33`), `ProcurementMongoReplicaSet.cs` (kendi tek üyeli replika kümesi; `DITEN_TEST_MONGOD`).
+
+## 5. DL-0 — paket revizyonu taslağı (beş pakete aynı kalıp; **bu belgede öneridir, paketlere yazılmadı**)
+
+| # | Yer | Eklenecek / değişecek |
+|---|---|---|
+| R-1 | Künye | `data_mode: server` (MOD-0141 iki ekran taşır: `screens:` listesiyle Requisitions ve PurchaseOrders ayrı ayrı). Karar gerekçesi "Implementation Notes"a: sınırsız varlık |
+| R-2 | §5 Repo Scope | `frontend/Diten.Web/Controllers/{X}Controller.cs`; `frontend/Diten.Web/Models/Procurement/{X}/**`; `frontend/Diten.Web.Tests/Procurement/**`; `services/Diten.ProcurementService/tests/Diten.ProcurementService.Api.Tests/{modül klasörü}/**` ve ortak `TestInfrastructure/**` (yalnız ekleme); `Api/ModuleRegistration/{X}ManifestProvider.cs`; (MOD-0141, MOD-0142) sahip olunan sözleşme dosyası "yazılabilir, yalnız eklemeli" |
+| R-3 | §13 / §16 | UAS-001'in dört sayfada (liste, Create, Edit, Details) ölçülebilir maddesi; "servis hata kodu kullanıcıya ham gösterilmez, 7 dilde metin" maddesi; sunucu modu liste maddesi; gerçek ana makine testleri (403, kiracılar arası ve şirketler arası 404, gerçek Mongo) |
+| R-4 | §17 | Sabotaj maddeleri (Bölüm 7) |
+| R-5 | Zorunlu bölümler | `## Teslim dilimleri` tablosu (teslim edilmiş kapsam DL-1; bu WP'nin parçaları yeni dilimler); §21 "Audited Events"; revizyon notu + `Implementation Notes` kaydı |
+| R-6 | Bilinen sapmalar (kayıt) | MOD-0142: toplu silme yolu paket `POST /api/grn/bulk-delete`, kod `DELETE /api/grn/bulk` (O-9); MOD-0145: `createRfxEvent` sözleşmede 404 yok, kod 404 döner (O-9). Karar değil, kayıt |
+
+Künyedeki `owner: procurement / control-tower` ve `branch: feature/procurement-mvp-2` satırları B-4 ve P-5 sonrası eskidir (gap planı
+Bölüm 8 madde 8); revizyonda güncellenmesi önerilir. Aynı paketlere `WP-PROC-PM-01` (seçiciler) ve `WP-0141-…` / `WP-0144-0145-…` de
+revizyon ister: **paket başına tek revizyon ve tek onay** olacak biçimde birleştirilmesi önerilir (her ayrı revizyon ayrı inceleme ve
+ayrı onay satırıdır). Risk: ilk onay + izin / kiracı yüzeyi → HIGH (CT-APR-01); onaylayan `high: evet` ve paketi yazmamış biri.
+
+## 6. Kabul kriterleri
+
+**Parça B — hata kodu (DL-1)**
+
+- **AC-B1:** Altı ekranda (form gönderimi ve Details / liste eylemleri) servis hata kodu kullanıcıya **ham gösterilmez**; Bölüm 4.2'deki
+  her kod, ilgili ekranın RESX'inde 7 dilde (en, tr, fr, es, zh, ar, ru) bir anahtara eşlenir.
+- **AC-B2:** `SUPPLIER_NOT_ELIGIBLE` PurchaseOrders, InvoiceMatch, Sourcing (RFx ve teklif) ve Contracts ekranlarında 7 dilde, ne
+  yapılacağını söyleyen metinle gösterilir ("tedarikçi bu şirkette işleme kapalı; tedarikçi kaydındaki durumu kontrol edin" anlamında).
+- **AC-B3:** Eşlenmeyen kod, JSON olmayan gövde ve taşıma hatası genel hata metnine düşer; istisna iletisi ve kod ekrana çıkmaz.
+  403 yanıtı `AccessDenied` metnidir.
+- **AC-B4:** İngilizce dışındaki altı dilde değer İngilizcesinden farklıdır; anahtar yedi dosyada da vardır (koruma testi).
+
+**Parça A — UAS-001 (DL-2)**
+
+- **AC-A1:** Altı ekranın Create, Edit ve Details sayfaları, Bölüm 4.1 tablosundaki izni olmayan oturumlu kullanıcıya kabuk içinde
+  **yalnız** `_AccessDenied` çizer: başlık, form iskeleti, kart, düğme, sayfa betiği ve L10n bloğu yok; yönlendirme yok; adres aynı kalır.
+- **AC-A2:** Okunamayan kayıt (yok, başka şirketin, başka kiracının) için Edit / Details listeye **yönlendirmez**; aynı adreste "kayıt
+  bulunamadı" yüzeyi çizer (404), izinsiz kullanıcıya AC-A1 uygulanır — "yetki yok" ile "kayıt yok" ayırt edilir, kaydın varlığı sızmaz.
+- **AC-A3:** Liste sayfasında izni olmayan eylemin düğmesi çizilmez: Yeni (`.create`), Sil (`.delete`), Toplu sil (`.bulk-delete`),
+  satır eylemleri ve Details eylem düğmeleri (gönder, onayla, ters kayıt, eşleştir, istisna çöz, yayımla, teklif, ödül, etkinleştir,
+  sonlandır) kendi izinleriyle.
+- **AC-A4:** Servis `[HasPermission]` denetimi değişmez ve tek yetki kaynağı olarak kalır; görünüm kapısı kaldırılsa da servis 403 döner.
+- **AC-A5:** `_AccessDenied` ve "kayıt bulunamadı" metinleri 7 dilde RESX'ten gelir; ekranda `403`, `Forbidden`, `Permission denied` geçmez.
+
+**Parça D — gerçek ana makine testleri (DL-3)**
+
+- **AC-D1:** Beş modülün her HTTP ucu için: gereken izin olmadan istek **403**, izinle başarı — gerçek ana makine (`ProcurementApiFactory`),
+  gerçek izin denetimi.
+- **AC-D2:** Kiracı A'nın kaydı, kiracı B kullanıcısıyla okuma, liste, durum geçişi ve silmede **404** / listede yok; şirket A'nın kaydı
+  aynı kiracının şirket B kullanıcısıyla aynı sonuç. **Gerçek Mongo** (`ProcurementMongoReplicaSet`), sahte depo değil.
+- **AC-D3:** Soft delete gerçek Mongo'da: silinen kayıt listede ve tekil okumada yok, belge koleksiyonda `IsDeleted` / `DeletedAt` ile durur.
+- **AC-D4:** Testler 27017–27021 ve ≥49152 portlarına, ortak geliştirme Mongo'suna bağlanmaz; `DITEN_TEST_MONGOD` yoksa kırmızıdır (atlanmaz).
+- **AC-D5:** Mevcut sahte depolu testler silinmez ve değiştirilmeden yeşil kalır.
+
+**Parça C — liste standardı (DL-4; kapsamı Soru 2'ye bağlı)**
+
+- **AC-C1:** Altı ekranda `data_mode` paket künyesi, `<table data-dt-data-mode>` ve sayfa betiğinde aynıdır.
+- **AC-C2:** Altı `_DataTable.cshtml` ortak `_TableSkeleton` parçasını kullanır.
+- **AC-C3:** (sunucu modu) Liste 50'den fazla kayıtta bütün kayıtlara sayfalama, arama ve sıralamayla ulaşır; sayım kiracı + şirket
+  süzgecinden gelir; dışa aktarma eşleşen bütün satırları verir (BL-452); parametresiz çağrı eski şeklini korur (sözleşmeye yalnız ekleme).
+- **AC-C4:** Doğrulayıcı altı ekranda koşulur; kalan her sapma numaralı listeyle rapora yazılır. Ortak dosya kaynaklı satır (Bölüm 4.3
+  madde 3) Soru 3'ün cevabına göre ya kapanır ya da modülün test kaydına "bilinen sapma (ortak dosya)" olarak yazılır. **Sessiz düzeltme
+  ve sessiz atlama yok** (BL-440).
+
+**Ortak**
+
+- **AC-O1:** Procurement tam suite, mimari testler, `frontend/Diten.Web.Tests` ve Web vitest: dilim başına göre yeni kırmızı yok.
+- **AC-O2:** `git diff --stat` ile dokunulan dosyaların tamamı revize paketlerin Repo Scope'undadır.
+
+## 7. Testler ve sabotajlar
+
+| Parça | Test (yeni dosya önerisi) | Sabotaj (üretim kodunda tek değişiklik) → kırmızı olması gereken |
+|---|---|---|
+| B | `frontend/Diten.Web.Tests/Procurement/{Requisitions,PurchaseOrders,Grn,Contracts,Sourcing}ErrorL10nTests.cs` (`InvoiceMatchErrorL10nTests` deseni: kod → anahtar, eşlenmeyen kod, 403, JSON olmayan gövde, taşıma hatası, 7 dilde anahtar ve çeviri); `InvoiceMatchErrorL10nTests`'e `SUPPLIER_NOT_ELIGIBLE` | SB-1 bir denetleyicide eşleme sözlüğünden bir kod silinir → o ekranın testi; SB-2 bir dilin RESX'inden bir hata anahtarı silinir → parite testi; SB-3 `details.js`'te çeviri atlanıp `errs.join` geri konur → betik testi (vitest) ya da kaynak ölçüm testi; SB-4 istisna iletisi `ModelState`'e yazılır → "taşıma hatası" testi |
+| A | `frontend/Diten.Web.Tests/Procurement/ProcurementAccessDeniedTests.cs` (`LskuAccessDeniedTests` deseni: gerçek denetleyici + gerçek görünüm; altı ekran × Create / Edit / Details × izinsiz kullanıcı; okunamayan kayıt; yalnız `read` kullanıcıda düğmeler) | SA-1 bir `Create.cshtml`'den kapı silinir → o sayfanın testi; SA-2 bir denetleyicide `RedirectToAction(nameof(Index))` geri konur → "yönlendirme yok" testi; SA-3 `Index`'te Yeni düğmesinin izin koşulu silinir → düğme testi; SA-4 Edit kapısı `.read` yerine koşulsuz yapılır → izinsiz Edit testi |
+| D | `services/Diten.ProcurementService/tests/Diten.ProcurementService.Api.Tests/{RequisitionPo,Grn,InvoiceMatch,Contracting,Sourcing}/*HostTests.cs` (izin matrisi `[Theory]`; kiracı ve şirket izolasyonu; soft delete) | SD-1 bir depo süzgecinden `TenantId` çıkarılır → kiracılar arası testler; SD-2 `LegalEntityId` çıkarılır → şirketler arası testler; SD-3 bir denetleyici eyleminden `[HasPermission]` silinir → o ucun 403 testi; SD-4 silme, belgeyi gerçekten siler (soft delete yerine) → AC-D3 testi; SD-5 liste sorgusundan `!IsDeleted` çıkarılır → silinen kayıt listede testi |
+| C | Sunucu modu için servis testleri (sayfalama, arama, sıralama beyaz listesi 400, sayım kiracı + şirket süzgeçli) + doğrulayıcı çıktısı | SC-1 sayım sorgusundan `TenantId` çıkarılır → sayım testi; SC-2 `orderBy` beyaz listesi kaldırılır → 400 testi; SC-3 `_DataTable`'dan `data-dt-data-mode` silinir → doğrulayıcı çıkışı |
+
+Her sabotaj için: bozuk hâlde kırmızı test adı + geri alınmış hâlde yeşil, kanıt dosyasında çıktıyla; sonunda `git status` temiz.
+UAS-001 kuralı gereği Parça A ayrıca **canlı** denenir (gap planı T-3, T-4, T-5): testler bu kusuru tek başına göstermez.
+
+## 8. Dal kuralı ve test komutları
+
+- **Dal (P-5):** her dilim (DL-0…DL-4) `origin/main`'den ayrı kısa dal + ayrı PR (öneri: `docs/procurement/wp-proc-common-01-dl0-pack-revisions`,
+  `feature/procurement/wp-proc-common-01-{dl1-error-l10n | dl2-uas | dl3-host-tests | dl4-list-standard}`). `main`'e commit yok; hat
+  dalında çalışılmaz; stage yalnız açık dosya yoluyla. Push ve PR P-5 kararıyla izinlidir; merge Ali / Beste onayıyla. Push öncesi
+  `origin/main` birleştirilir ve ölçüm yenilenir.
+- **Çalışma yeri:** ana checkout'ta filo `dotnet watch` çalışıyorsa build ve sabotaj ayrı worktree'de; worktree `-c core.autocrlf=false`
+  ile açılır (aksi halde `supplier*.yaml` CRLF gelir, sözleşme testleri sahte kırmızı verir).
+- **Procurement tam suite (süzgeçsiz), çıktı dosyaya:**
+  `dotnet test services/Diten.ProcurementService/tests/Diten.ProcurementService.Api.Tests/Diten.ProcurementService.Api.Tests.csproj -c Release --logger "trx;LogFileName=wp-proc-common-01.trx" > <kanıt klasörü>/procurement-suite.txt 2>&1`
+  — `DITEN_TEST_MONGOD` bir `mongod` ikilisini gösterir; **27017 kullanılmaz**; aynı anda ikinci Procurement suite koşusu başlatılmaz.
+- **Mimari testler:**
+  `dotnet test tests/architecture/TenantArchitecture.ArchitectureTests/TenantArchitecture.ArchitectureTests.csproj -c Release > <kanıt klasörü>/architecture.txt 2>&1`
+- **Web testleri:** `dotnet test frontend/Diten.Web.Tests/Diten.Web.Tests.csproj -c Release > <kanıt klasörü>/web-tests.txt 2>&1`
+  ve `frontend/Diten.Web` altında `npx vitest run > <kanıt klasörü>/vitest.txt 2>&1`
+  (Windows'ta bilinen sahte kırmızılar aynı gün `origin/main` ile karşılaştırılır).
+- **Doğrulayıcı (altı ekran):**
+  `PYTHONUTF8=1 python3 .antigravity/scripts/verify_datatable_page.py . --area Procurement --module {Requisitions|PurchaseOrders|Grn|InvoiceMatch|Contracts|Sourcing} --reference compact --format gaps`
+- **Onay ölçümü (her dilim başında ve push öncesi), beş paket:**
+  `PYTHONUTF8=1 python3 scripts/pack_approval.py check execution/domains/procurement/module-packs/{paket}.md --ref origin/main` (~2 dakika / paket).
+- Dilim başında aynı komutlar koşulur ve sayılar yazılır; dilim başında kırmızı varsa aynı gün `origin/main`'de ölçülür.
+
+## 9. Beste'ye sorular (öneriyle)
+
+1. **Beş paketin dar revizyonunu kim onaylasın?** Öneri: Ali (`GMG-ERP`) — MOD-0140 ile aynı; yazar CT. (Gap planı Bölüm 8 madde 6.)
+2. **Liste ekranları kod okumasına göre yalnız ilk 50 kaydı gösteriyor (canlı turda doğrulanacak); standart "sunucu modu" ister (altı liste ucu + altı ekran,
+   büyük iş). Bu işin içinde mi yapılsın?** Öneri: evet ama **son dilim** olarak (DL-4) — yetki, hata metni ve testler onu beklemesin.
+3. **Doğrulayıcının üçüncü satırı ortak dosyadan geliyor ve referans ekranın kendisinde de kırmızı. Ne yapalım?** Öneri: şimdilik
+   "bilinen sapma (ortak dosya)" olarak kayda yazılsın; altı ekranı proxy profiline taşımak ayrı karar olsun.
+4. **Kaydetmeyen Edit sayfaları (Grn, InvoiceMatch, Sourcing; Requisitions ve PurchaseOrders güncelleme gelene kadar) kalsın mı?**
+   Öneri: sayfa kalsın, listedeki "Düzenle" eylemi gizlensin (kullanıcı kaydetmeyen forma gitmesin). (Gap planı madde 5.)
+
+## 10. Teslim raporu (her dilim)
+
+Dilim başı / sonu commit'leri; AC'ler için test adı + sonuç; sabotaj çıktıları; suite sayıları (önce / sonra, atlanan = 0); doğrulayıcı
+çıktıları (altı ekran, numaralı sapma listesi); `git diff --stat`; canlı tur kanıtı (Parça A ve B: T-2, T-3, T-4, T-5, T-7); onay
+ölçümü çıktıları. Kanıt yeri önerisi: `docs/records/acceptance-reports/<yıl-ay>/mvp2-acceptance-01/` (gap planı Bölüm 5).
