@@ -1,0 +1,112 @@
+@using Diten.Web.Views.Warehouse.WaveKpis
+@using Diten.Web.Models.Warehouse
+@using Microsoft.AspNetCore.Mvc.Localization
+@inject IHtmlLocalizer<WaveKpisIndex> Localizer
+@inject IHtmlLocalizer<Diten.Web.SharedResource> SharedLocalizer
+@inject Diten.Web.Services.IPermissionSnapshot Perms
+@inject HttpClient Http
+@inject Microsoft.Extensions.Configuration.IConfiguration Configuration
+@{
+    ViewData["Title"] = Localizer["WaveKpisTitle"].Value;
+    ViewData["PageCode"] = "WAVEKPIS"; // UXH-001: the "?" panel shows THIS page's help
+    Layout = "_LayoutTenantShell";
+}
+
+@*
+    MOD-0180 DL-5 — Dalga Performansı / Wave Performance (pack §8.15, §8.16, §11; D-16: its own page in the menu). Four daily series of ONE
+    warehouse — released waves, average completion time, cutoff hit rate, lines per picker hour — over at most 92 days of the warehouse's own
+    calendar. Nothing is stored and nothing is written here: the series is computed by the service at read time.
+
+    Not a list screen (no DataTable): every chart has, right under it, a plain table with the SAME values (date + value) — the figures never
+    rest on colour or on a pointer, and the table region is reachable and scrollable from the keyboard. A day without a value shows "—".
+
+    UAS-001 (pack AC-54) — the page ACTION decides: nothing below is drawn unless it said the reader holds warehouse.waves.kpis.read (no heading,
+    no filter, no chart, no table, no CSV button). No redirect. The CSV button only for warehouse.waves.kpis.export (absent, not disabled).
+*@
+@if (ViewData[WaveKpisIndex.AllowedKey] is not true)
+{
+    <partial name="_AccessDenied" model="@Localizer["WaveKpisTitle"].Value" />
+    return;
+}
+
+@{
+    // W-0173-02 company selector (MOD-0173 FU01 component, reused as is): /api/warehouse is company scoped like the ledger.
+    var company = await Diten.Web.Models.Inventory.CompanySelection.ResolveAsync(
+        Http, Configuration["GatewayUrl"] ?? string.Empty, Context.Request, User, Context.RequestAborted);
+    company.Label = Localizer["CompanyLabel"].Value;
+    company.Placeholder = Localizer["CompanyPlaceholder"].Value;
+    company.SelectHint = Localizer["CompanySelectHint"].Value;
+    company.UnavailableText = Localizer["CompanyUnavailable"].Value;
+    var canExport = Perms.Has(WavePermissionKeys.KpisExport);
+}
+
+<div class="mb-3">
+    <h5 class="mb-0">@Localizer["WaveKpisTitle"]</h5>
+    <p class="mb-0 text-muted">@Localizer["PageDescription"]</p>
+</div>
+
+<partial name="~/Views/Inventory/Shared/_CompanySelector.cshtml" model="company" />
+
+@if (company.Ready)
+{
+    <partial name="~/Views/Warehouse/WaveKpis/_Filter.cshtml" model="canExport" />
+
+    @* The series is of ONE warehouse: until one is chosen the page says so. *@
+    <div id="wk-warehouse-required" class="alert alert-info" role="status"><i class="bx bx-buildings me-1" aria-hidden="true"></i>@Localizer["SelectWarehouse"]</div>
+
+    @* The page's failure surface ("Stok servisine ulaşılamadı." on 503, the 92-day sentence on a range that is too wide) and its spoken results. *@
+    <div id="wk-error" class="alert alert-danger d-none" role="alert"></div>
+    <p id="wk-live" class="visually-hidden" role="status" aria-live="polite" aria-atomic="true"></p>
+    <div id="wk-loading" class="text-muted d-none" role="status"><span class="spinner-border spinner-border-sm me-2" aria-hidden="true"></span>@Localizer["Loading"]</div>
+    <div id="wk-empty" class="alert alert-secondary d-none" role="status"><i class="bx bx-info-circle me-1" aria-hidden="true"></i>@Localizer["Kpi.Empty"]</div>
+
+    <div id="wk-body" class="d-none">
+        <p class="small text-muted mb-3"><i class="bx bx-minus me-1" aria-hidden="true"></i>@Localizer["Kpi.NoValueHint"]</p>
+        <div class="row g-4">
+            @foreach (var series in WaveKpisIndex.Series)
+            {
+                <section class="col-12 col-xl-6" aria-labelledby="wk-title-@series.Member" data-wk-series="@series.Member">
+                    <div class="card h-100">
+                        <div class="card-body">
+                            <h6 class="mb-1" id="wk-title-@series.Member">@Localizer["Kpi.Series." + series.Name]</h6>
+                            <p class="small text-muted mb-2">@Localizer["Kpi.Hint." + series.Name]</p>
+                            @* The chart is a second view of the table below it: assistive technology reads the table. *@
+                            <div class="wk-chart" id="wk-chart-@series.Member" aria-hidden="true"></div>
+                            <p class="small text-muted d-none" id="wk-chart-note-@series.Member">@Localizer["Kpi.ChartUnavailable"]</p>
+                            <div class="table-responsive wk-table" tabindex="0" role="region" aria-labelledby="wk-title-@series.Member">
+                                <table class="table table-sm mb-0" id="wk-table-@series.Member">
+                                    <caption class="visually-hidden">@Localizer["Kpi.TableCaption", Localizer["Kpi.Series." + series.Name].Value]</caption>
+                                    <thead>
+                                        <tr>
+                                            <th scope="col">@Localizer["Kpi.Col.Day"]</th>
+                                            <th scope="col" class="text-end">@Localizer["Kpi.Series." + series.Name]</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody></tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            }
+        </div>
+    </div>
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/assets/vendor/libs/apex-charts/apex-charts.css" />
+    <link rel="stylesheet" href="~/assets/css/Warehouse/warehouse.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/assets/css/Warehouse/wavekpis.css" asp-append-version="true" />
+}
+
+@section Scripts {
+    <partial name="~/Views/Shared/_PermissionBootstrap.cshtml" />
+    <partial name="~/Views/Warehouse/WaveKpis/_IndexL10n.cshtml" />
+    <script src="~/assets/js/Warehouse/WaveKpis/index.l10n.js" asp-append-version="true"></script>
+    @if (company.Ready)
+    {
+        @* ApexCharts is the repo's vendored chart library (Recall dashboard, Tasks work report) — no CDN, no new library. *@
+        <script src="~/assets/vendor/libs/apex-charts/apexcharts.js"></script>
+        <script src="~/assets/js/Warehouse/WaveKpis/index.js" asp-append-version="true"></script>
+    }
+}

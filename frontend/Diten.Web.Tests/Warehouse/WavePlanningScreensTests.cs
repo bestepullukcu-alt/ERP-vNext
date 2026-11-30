@@ -408,6 +408,159 @@ public sealed class WavePlanningScreensTests(WebApplicationFactory<Program> fact
         return payload.RootElement.GetProperty("words").GetProperty(key).GetString() ?? string.Empty;
     }
 
+    // ── MOD-0180 DL-5: the performance page (WAVEKPIS; pack §8.16, AC-54) ────────────────────────────────
+
+    // What the performance page must not draw for a reader without warehouse.waves.kpis.read.
+    private static readonly string[] KpiSkeleton =
+    [
+        "wk-filter", "wk-warehouse", "wk-from", "wk-show", "wk-export", "wk-body", "wk-chart-", "wk-table-", "wk-error", "<h5 class=\"mb-0", "inventory-company-selector",
+        "WaveKpis/index.js", "apexcharts.js", "wavekpis-l10n"
+    ];
+
+    private static readonly string[] KpiMembers = ["releasedCount", "avgCompletionMinutes", "cutoffHitRate", "linesPerPickerHour"];
+
+    /// <summary>
+    /// AC-54 UAS-001 (S-54: remove the check from the Web <c>WaveKpisController</c>'s page action → the reader below sees the skeleton and this
+    /// is red): the REAL page action runs for the reader and the view is drawn with what the action decided. Without the page's key — whatever
+    /// else the reader holds, the CSV key included — only the access explanation is drawn: no heading, no filter, no chart, no table, no CSV
+    /// button, no script, and nobody is sent to another address.
+    /// </summary>
+    [Fact]
+    public async Task AC54_UAS001_without_kpis_read_the_performance_page_draws_only_the_access_explanation()
+    {
+        var html = await RenderKpisAsync("en", WavePermissionKeys.Read, WavePermissionKeys.Create, WavePermissionKeys.Update, WavePermissionKeys.Cancel, WavePermissionKeys.Release,
+            WavePermissionKeys.Recall, WavePermissionKeys.ExceptionsRead, WavePermissionKeys.ExceptionsResolve, WavePermissionKeys.SettingsConfigure, WavePermissionKeys.KpisExport);
+
+        Assert.Contains("diten-access-denied", html, StringComparison.Ordinal);
+        foreach (var marker in KpiSkeleton) Assert.False(html.Contains(marker, StringComparison.Ordinal), $"the performance page draws {marker} for a reader without its key");
+        Assert.DoesNotContain("Forbidden", html, StringComparison.Ordinal);
+        Assert.DoesNotContain("location.href", html, StringComparison.Ordinal); // no redirect
+    }
+
+    /// <summary>A view that is drawn WITHOUT the page action's decision draws nothing either (the view fails closed).</summary>
+    [Fact]
+    public async Task The_performance_view_draws_nothing_when_no_page_action_decided_even_for_the_kpi_reader()
+    {
+        var html = await RenderAsync("/Views/Warehouse/WaveKpis/Index.cshtml", "en", false, WavePermissionKeys.KpisRead, WavePermissionKeys.KpisExport);
+
+        Assert.Contains("diten-access-denied", html, StringComparison.Ordinal);
+        foreach (var marker in KpiSkeleton) Assert.False(html.Contains(marker, StringComparison.Ordinal), $"the performance view draws {marker} without the action's decision");
+    }
+
+    /// <summary>
+    /// The page for its reader (pack §8.16, §11): the filter (warehouse required, two days, the wave type), and for EACH of the four series a
+    /// chart and — right under it — a table with a caption, a day column and the value column; the chart is hidden from assistive technology,
+    /// the table region is reachable from the keyboard. The CSV button is drawn only for warehouse.waves.kpis.export (absent, not disabled).
+    /// </summary>
+    [Fact]
+    public async Task The_performance_page_draws_the_filter_and_a_chart_with_its_table_for_each_of_the_four_series_and_the_csv_button_only_for_its_key()
+    {
+        var reader = await RenderKpisAsync("en", WavePermissionKeys.KpisRead);                        // the page body
+        var exporter = await RenderKpisAsync("en", WavePermissionKeys.KpisRead, WavePermissionKeys.KpisExport);
+        var whole = await RenderKpisAsync("en", true, WavePermissionKeys.KpisRead);                   // in the shell: the scripts section too
+
+        Assert.DoesNotContain("diten-access-denied", reader, StringComparison.Ordinal);
+        foreach (var marker in new[] { "id=\"wk-warehouse\"", "id=\"wk-from\"", "id=\"wk-to\"", "id=\"wk-type\"", "id=\"wk-show\"", "data-wk-max-days=\"92\"", "id=\"wk-error\"",
+                     "aria-live=\"polite\"", "<option value=\"Cargo\">", "<option value=\"Manual\">" })
+            Assert.Contains(marker, reader, StringComparison.Ordinal);
+        Assert.Equal(2, Regex.Matches(reader, "<input type=\"date\"").Count);
+        foreach (var member in KpiMembers)
+        {
+            var section = Between(reader, $"data-wk-series=\"{member}\"", "</section>");
+            Assert.Contains($"id=\"wk-chart-{member}\" aria-hidden=\"true\"", section, StringComparison.Ordinal);
+            Assert.Contains($"<table class=\"table table-sm mb-0\" id=\"wk-table-{member}\">", section, StringComparison.Ordinal);
+            Assert.Contains("<caption", section, StringComparison.Ordinal);
+            Assert.Equal(2, Regex.Matches(section, "<th scope=\"col\"").Count);
+            Assert.Contains($"tabindex=\"0\" role=\"region\" aria-labelledby=\"wk-title-{member}\"", section, StringComparison.Ordinal);
+            Assert.True(section.IndexOf($"wk-chart-{member}", StringComparison.Ordinal) < section.IndexOf($"wk-table-{member}", StringComparison.Ordinal), "the table follows its chart");
+        }
+
+        Assert.Equal(4, Regex.Matches(reader, "data-wk-series=\"").Count);
+        Assert.DoesNotContain("data-dt-standard", reader, StringComparison.Ordinal);                     // not a list screen: plain tables, no DataTable
+        Assert.DoesNotContain("wk-export", reader, StringComparison.Ordinal);                             // no CSV button without the CSV key
+        Assert.Contains("id=\"wk-export\"", exporter, StringComparison.Ordinal);
+        Assert.DoesNotContain("disabled", Between(exporter, "id=\"wk-export\"", ">"), StringComparison.Ordinal);
+
+        // the vendored chart library, loaded from this origin — no CDN, no new library
+        var scripts = Regex.Matches(whole, "<script[^>]*src=\"([^\"]+)\"").Select(m => m.Groups[1].Value).ToList();
+        Assert.Contains(scripts, s => s.Contains("/assets/vendor/libs/apex-charts/apexcharts.js", StringComparison.Ordinal));
+        Assert.Contains(scripts, s => s.Contains("/assets/js/Warehouse/WaveKpis/index.js", StringComparison.Ordinal));
+        Assert.DoesNotContain(scripts.Where(s => s.Contains("WaveKpis", StringComparison.Ordinal) || s.Contains("apex", StringComparison.Ordinal)), s => s.Contains("//", StringComparison.Ordinal));
+        Assert.Contains("ViewData[\"PageCode\"] = \"WAVEKPIS\";", File.ReadAllText(Path.Combine(Web, "Views", "Warehouse", "WaveKpis", "Index.cshtml")), StringComparison.Ordinal);
+    }
+
+    [Theory]
+    [InlineData("ar", "rtl", "أداء الموجات", "تنزيل CSV")]
+    [InlineData("tr", "ltr", "Dalga Performansı", "CSV İndir")]
+    [InlineData("zh", "ltr", "波次绩效", "下载 CSV")]
+    [InlineData("en", "ltr", "Wave Performance", "Download CSV")]
+    public async Task The_performance_page_is_drawn_in_the_pages_language_and_only_arabic_turns_right_to_left(string culture, string direction, string title, string button)
+    {
+        var html = await RenderKpisAsync(culture, true, WavePermissionKeys.KpisRead, WavePermissionKeys.KpisExport);
+        var text = System.Net.WebUtility.HtmlDecode(html);
+
+        Assert.Matches($"<html lang=\"{culture}\"[^>]*dir=\"{direction}\"", html);
+        Assert.Contains($"<h5 class=\"mb-0\">{title}</h5>", text, StringComparison.Ordinal);
+        Assert.Contains(button, text, StringComparison.Ordinal);
+        var json = Regex.Match(html, "<script id=\"wavekpis-l10n\" type=\"application/json\">(.*?)</script>", RegexOptions.Singleline);
+        Assert.True(json.Success, "the performance page renders no wavekpis-l10n payload");
+        using var payload = System.Text.Json.JsonDocument.Parse(System.Net.WebUtility.HtmlDecode(json.Groups[1].Value));
+        Assert.Equal(title, payload.RootElement.GetProperty("words").GetProperty("WaveKpisTitle").GetString());
+    }
+
+    private Task<string> RenderKpisAsync(string culture, params string[] permissions) => RenderKpisAsync(culture, false, permissions);
+
+    /// <summary>Runs the REAL page action of the Web <c>WaveKpisController</c> for a reader with these keys and draws the view with the action's ViewData.</summary>
+    private async Task<string> RenderKpisAsync(string culture, bool mainPage, params string[] permissions)
+    {
+        CultureInfo.CurrentCulture = CultureInfo.GetCultureInfo(culture);
+        CultureInfo.CurrentUICulture = CultureInfo.GetCultureInfo(culture);
+        try
+        {
+            using var scope = factory.Services.CreateScope();
+            var services = scope.ServiceProvider;
+            var claims = new List<Claim>
+            {
+                new("tenantId", Guid.NewGuid().ToString()), new("tenant_id", Guid.NewGuid().ToString()), new("actor_type", "tenant_user"),
+                new("sub", Guid.NewGuid().ToString()), new("legal_entity_id", Guid.NewGuid().ToString())
+            };
+            claims.AddRange(permissions.Select(p => new Claim("permission", p)));
+            var httpContext = new DefaultHttpContext { RequestServices = services, User = new ClaimsPrincipal(new ClaimsIdentity(claims, "test")) };
+            httpContext.Request.Scheme = "https";
+            httpContext.Request.Host = new HostString("tenant.test");
+            httpContext.Request.Path = "/Warehouse/WaveKpis";
+            services.GetRequiredService<IHttpContextAccessor>().HttpContext = httpContext;
+
+            var configuration = Microsoft.Extensions.Configuration.MemoryConfigurationBuilderExtensions.AddInMemoryCollection(
+                new Microsoft.Extensions.Configuration.ConfigurationBuilder(), new Dictionary<string, string?> { ["GatewayUrl"] = "http://gateway.test" }).Build();
+            var controller = new Diten.Web.Controllers.WaveKpisController(new HttpClient(), configuration, services.GetRequiredService<Diten.Web.Services.IPermissionSnapshot>(),
+                services.GetRequiredService<Microsoft.Extensions.Localization.IStringLocalizer<Diten.Web.Views.Warehouse.WaveKpis.WaveKpisIndex>>(),
+                Microsoft.Extensions.Logging.Abstractions.NullLogger<Diten.Web.Controllers.WaveKpisController>.Instance)
+            {
+                ControllerContext = new ControllerContext { HttpContext = httpContext }
+            };
+            var decided = Assert.IsType<ViewResult>(controller.Index());
+            var viewPath = decided.ViewName!.TrimStart('~');
+
+            var engine = services.GetRequiredService<IRazorViewEngine>();
+            var found = engine.GetView(executingFilePath: null, viewPath: viewPath, isMainPage: mainPage);
+            if (!found.Success) throw new InvalidOperationException($"Could not load {viewPath}.");
+            var actionContext = new ActionContext(httpContext, new RouteData { Values = { ["controller"] = "WaveKpis", ["action"] = "Index" } },
+                new ActionDescriptor(), new ModelStateDictionary());
+            var viewData = new ViewDataDictionary(services.GetRequiredService<IModelMetadataProvider>(), actionContext.ModelState);
+            foreach (var entry in decided.ViewData) viewData[entry.Key] = entry.Value;
+            var tempData = new TempDataDictionary(httpContext, services.GetRequiredService<ITempDataProvider>());
+            await using var writer = new StringWriter();
+            await found.View.RenderAsync(new ViewContext(actionContext, found.View, viewData, tempData, writer, new HtmlHelperOptions()));
+            return writer.ToString();
+        }
+        finally
+        {
+            CultureInfo.CurrentCulture = CultureInfo.GetCultureInfo("en");
+            CultureInfo.CurrentUICulture = CultureInfo.GetCultureInfo("en");
+        }
+    }
+
     private static string Between(string html, string start, string end)
     {
         var from = html.IndexOf(start, StringComparison.Ordinal);

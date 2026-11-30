@@ -115,6 +115,7 @@ public static class PageHelpCatalog
             ["WAVEDETAIL"] = ["bx-line-chart", "bx-task", "bx-history"],
             ["WAVEPLANNER"] = ["bx-pointer", "bx-plus", "bx-error"],
             ["WAVEEXCEPTIONS"] = ["bx-search-alt", "bx-check-shield", "bx-link-external"],
+            ["WAVEKPIS"] = ["bx-calendar", "bx-download"],
             // MOD-0182 DL-2 (pack §25, UXH-001): no tour — barcode / RFID
             ["SCANEVENTS"] = ["bx-calendar", "bx-filter-alt", "bx-show"],
             ["SCANDEVICES"] = ["bx-check-shield", "bx-battery", "bx-block"],

@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, ...</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, ...</value></resheader>
+  <data name="CompanyLabel" xml:space="preserve"><value>الشركة</value></data>
+  <data name="CompanyPlaceholder" xml:space="preserve"><value>اختر شركة</value></data>
+  <data name="CompanySelectHint" xml:space="preserve"><value>اختر الشركة التي تعمل في مستودعها.</value></data>
+  <data name="CompanyUnavailable" xml:space="preserve"><value>تعذرت قراءة قائمة الشركات.</value></data>
+  <data name="FilterFrom" xml:space="preserve"><value>تاريخ البداية</value></data>
+  <data name="FilterTo" xml:space="preserve"><value>تاريخ النهاية</value></data>
+  <data name="FilterType" xml:space="preserve"><value>نوع الموجة</value></data>
+  <data name="FilterTypeAll" xml:space="preserve"><value>كل الأنواع</value></data>
+  <data name="FilterWarehouse" xml:space="preserve"><value>المستودع</value></data>
+  <data name="Kpi.Action.ExportCsv" xml:space="preserve"><value>تنزيل CSV</value></data>
+  <data name="Kpi.Action.Show" xml:space="preserve"><value>عرض</value></data>
+  <data name="Kpi.ChartUnavailable" xml:space="preserve"><value>تعذّر رسم المخطط؛ الجدول يحتوي على القيم نفسها.</value></data>
+  <data name="Kpi.Col.Day" xml:space="preserve"><value>اليوم</value></data>
+  <data name="Kpi.Empty" xml:space="preserve"><value>لا يوجد إطلاق أو إنجاز أو التقاط في هذه الفترة.</value></data>
+  <data name="Kpi.Exported" xml:space="preserve"><value>تم تنزيل ملف CSV.</value></data>
+  <data name="Kpi.Hint.AvgCompletion" xml:space="preserve"><value>من الإطلاق إلى الإنجاز للموجات المنجزة في ذلك اليوم.</value></data>
+  <data name="Kpi.Hint.CutoffHitRate" xml:space="preserve"><value>نسبة الموجات المنجزة التي موعد إغلاقها في ذلك اليوم وأُنجزت قبل الموعد.</value></data>
+  <data name="Kpi.Hint.LinesPerPickerHour" xml:space="preserve"><value>أسطر الالتقاط المؤكدة مقسومة على ساعات العمل الفعلية للمُلتقِطين (من أول تأكيد إلى آخر تأكيد، ربع ساعة على الأقل).</value></data>
+  <data name="Kpi.Hint.Released" xml:space="preserve"><value>الموجات التي أُطلقت في ذلك اليوم.</value></data>
+  <data name="Kpi.MinutesValue" xml:space="preserve"><value>{0} دقيقة</value></data>
+  <data name="Kpi.NoValue" xml:space="preserve"><value>لا توجد قيمة</value></data>
+  <data name="Kpi.NoValueHint" xml:space="preserve"><value>العلامة — تعني عدم وجود بيانات لحساب القيمة.</value></data>
+  <data name="Kpi.Series.AvgCompletion" xml:space="preserve"><value>متوسط زمن الإنجاز</value></data>
+  <data name="Kpi.Series.CutoffHitRate" xml:space="preserve"><value>معدل الالتزام بموعد الإغلاق</value></data>
+  <data name="Kpi.Series.LinesPerPickerHour" xml:space="preserve"><value>الأسطر لكل ساعة عمل للمُلتقِط</value></data>
+  <data name="Kpi.Series.Released" xml:space="preserve"><value>الموجات المُطلقة يوميًا</value></data>
+  <data name="Kpi.TableCaption" xml:space="preserve"><value>القيم اليومية: {0}</value></data>
+  <data name="Loading" xml:space="preserve"><value>جارٍ التحميل…</value></data>
+  <data name="NoResults" xml:space="preserve"><value>لا توجد نتائج</value></data>
+  <data name="PageDescription" xml:space="preserve"><value>الأرقام اليومية لموجات المستودع: الموجات المُطلقة، زمن الإنجاز، معدل الالتزام بموعد الإغلاق وسرعة المُلتقِطين.</value></data>
+  <data name="PercentValue" xml:space="preserve"><value>{0}٪</value></data>
+  <data name="RangeHint" xml:space="preserve"><value>92 يومًا كحد أقصى. الأيام بحسب المنطقة الزمنية للمستودع.</value></data>
+  <data name="Searching" xml:space="preserve"><value>جارٍ البحث…</value></data>
+  <data name="SelectWarehouse" xml:space="preserve"><value>اختر مستودعًا لعرض أدائه.</value></data>
+  <data name="WarehousePlaceholder" xml:space="preserve"><value>اختر مستودعًا</value></data>
+  <data name="Wave.Error.COMPANY_NOT_SELECTED" xml:space="preserve"><value>اختر شركة أولًا.</value></data>
+  <data name="Wave.Error.CROSS_LE_FORBIDDEN" xml:space="preserve"><value>هذا السجل يخص شركة أخرى.</value></data>
+  <data name="Wave.Error.Conflict" xml:space="preserve"><value>تغيّر السجل، يُرجى التحديث.</value></data>
+  <data name="Wave.Error.Generic" xml:space="preserve"><value>حدث خطأ ما. حاول مجددًا.</value></data>
+  <data name="Wave.Error.IDEMPOTENCY_KEY_REUSED" xml:space="preserve"><value>أُرسل هذا الطلب سابقًا بمحتوى مختلف. حدّث الصفحة وحاول مجددًا.</value></data>
+  <data name="Wave.Error.INVALID_REQUEST" xml:space="preserve"><value>الطلب غير صالح. تحقق من الحقول وحاول مجددًا.</value></data>
+  <data name="Wave.Error.Invalid" xml:space="preserve"><value>تعذر قبول الطلب. تحقق من القيم.</value></data>
+  <data name="Wave.Error.LEGAL_ENTITY_MASTER_UNAVAILABLE" xml:space="preserve"><value>تعذرت قراءة سجل الشركة. حاول مجددًا.</value></data>
+  <data name="Wave.Error.NoPermission" xml:space="preserve"><value>ليس لديك صلاحية لهذا الإجراء. اطلب الصلاحية من مسؤولك.</value></data>
+  <data name="Wave.Error.NotFound" xml:space="preserve"><value>لم يُعثر على السجل.</value></data>
+  <data name="Wave.Error.ServiceUnavailable" xml:space="preserve"><value>تعذر الوصول إلى خدمة المخزون.</value></data>
+  <data name="Wave.Error.SessionExpired" xml:space="preserve"><value>انتهت جلستك. سجّل الدخول مجددًا.</value></data>
+  <data name="Wave.Error.UNKNOWN_LOCATION" xml:space="preserve"><value>لم يُعثر على المستودع أو أنه غير نشط.</value></data>
+  <data name="Wave.Error.VALIDATION_ERROR" xml:space="preserve"><value>بعض القيم ناقصة أو غير صالحة.</value></data>
+  <data name="Wave.Error.WAVE_COMPANY_CODE_INVALID" xml:space="preserve"><value>رمز الشركة غير صالح لأرقام السجلات.</value></data>
+  <data name="Wave.Error.WAVE_CONFLICT" xml:space="preserve"><value>تغيّر السجل، يُرجى التحديث.</value></data>
+  <data name="Wave.Error.WAVE_CUTOFF_INVALID" xml:space="preserve"><value>وقت الإغلاق غير صالح: إمّا أنه مضى أو غير موجود بتوقيت المستودع.</value></data>
+  <data name="Wave.Error.WAVE_EMPTY" xml:space="preserve"><value>لا يمكن إطلاق موجة بلا طلبات.</value></data>
+  <data name="Wave.Error.WAVE_EXCEPTION_NOT_FOUND" xml:space="preserve"><value>لم يُعثر على الاستثناء.</value></data>
+  <data name="Wave.Error.WAVE_INVALID_STATE" xml:space="preserve"><value>هذا الإجراء غير مسموح في حالة الموجة الحالية.</value></data>
+  <data name="Wave.Error.WAVE_INVENTORY_UNAVAILABLE" xml:space="preserve"><value>تعذر الوصول إلى خدمة المخزون.</value></data>
+  <data name="Wave.Error.WAVE_LIMIT_CONFIRMATION_REQUIRED" xml:space="preserve"><value>تتجاوز الموجة حدودها؛ أكّد لإطلاقها رغم ذلك.</value></data>
+  <data name="Wave.Error.WAVE_NOTHING_ISSUED" xml:space="preserve"><value>تعذر فتح أي مهمة التقاط؛ عادت الموجة مسودة.</value></data>
+  <data name="Wave.Error.WAVE_NOT_FOUND" xml:space="preserve"><value>لم يُعثر على الموجة.</value></data>
+  <data name="Wave.Error.WAVE_ORDERS_INELIGIBLE" xml:space="preserve"><value>بعض طلبات الموجة لم تعد مؤهلة؛ أزلها ثم أطلق الموجة مجددًا.</value></data>
+  <data name="Wave.Error.WAVE_ORDER_IN_OTHER_WAVE" xml:space="preserve"><value>الطلب موجود بالفعل في موجة أخرى.</value></data>
+  <data name="Wave.Error.WAVE_ORDER_NOT_ELIGIBLE" xml:space="preserve"><value>تعذرت إضافة طلب أو أكثر إلى الموجة.</value></data>
+  <data name="Wave.Error.WAVE_ORDER_STARTED" xml:space="preserve"><value>بدأ التقاط هذا الطلب؛ لا يمكن إزالته أو نقله.</value></data>
+  <data name="Wave.Error.WAVE_REASON_REQUIRED" xml:space="preserve"><value>اكتب سببًا من 10 إلى 500 حرف.</value></data>
+  <data name="Wave.Error.WAVE_RECORD_CODE_UNAVAILABLE" xml:space="preserve"><value>تعذر إصدار رقم للموجة؛ لم يُنشأ شيء. حاول مجددًا.</value></data>
+  <data name="Wave.Error.WAVE_RELEASE_IN_PROGRESS" xml:space="preserve"><value>يجري إطلاق الموجة؛ انتظر حتى ينتهي.</value></data>
+  <data name="Wave.Error.WAVE_RELEASE_OUTCOME_UNKNOWN" xml:space="preserve"><value>نتيجة الإطلاق غير معروفة بعد؛ سيُكملها النظام. حدّث الصفحة بعد دقيقة.</value></data>
+  <data name="Wave.Error.WAVE_RESPONSIBLE_DIRECTORY_UNAVAILABLE" xml:space="preserve"><value>لم يستجب دليل المستخدمين؛ لم يُحفظ شيء.</value></data>
+  <data name="Wave.Error.WAVE_RESPONSIBLE_INVALID" xml:space="preserve"><value>الشخص المسؤول ليس مستخدمًا نشطًا في هذه الشركة.</value></data>
+  <data name="Wave.Error.WAVE_SETTINGS_REQUIRED" xml:space="preserve"><value>إدارة الموجات غير مفعّلة لهذا المستودع أو أن منطقته الزمنية غير محددة.</value></data>
+  <data name="Wave.Error.WAVE_TARGET_INVALID" xml:space="preserve"><value>لا توجد موجة مسودة لنقل الطلب إليها. أنشئ موجة أولًا.</value></data>
+  <data name="Wave.Error.WAVE_TOO_LARGE" xml:space="preserve"><value>ستتجاوز الموجة الحد التقني (500 طلب / 2000 مهمة).</value></data>
+  <data name="Wave.Error.WAVE_WAREHOUSE_IMMUTABLE" xml:space="preserve"><value>لا يمكن تغيير مستودع الموجة.</value></data>
+  <data name="Wave.Type.Cargo" xml:space="preserve"><value>شركة الشحن</value></data>
+  <data name="Wave.Type.Customer" xml:space="preserve"><value>العميل</value></data>
+  <data name="Wave.Type.Manual" xml:space="preserve"><value>يدوي</value></data>
+  <data name="Wave.Type.Region" xml:space="preserve"><value>المنطقة</value></data>
+  <data name="WaveKpi.Error.RangeInvalid" xml:space="preserve"><value>اختر تاريخ البداية وتاريخ النهاية؛ لا يمكن أن تكون البداية بعد النهاية.</value></data>
+  <data name="WaveKpi.Error.RangeTooLarge" xml:space="preserve"><value>لا يمكن أن تتجاوز الفترة 92 يومًا.</value></data>
+  <data name="WaveKpi.Error.WarehouseRequired" xml:space="preserve"><value>اختر مستودعًا.</value></data>
+  <data name="WaveKpisTitle" xml:space="preserve"><value>أداء الموجات</value></data>
+</root>

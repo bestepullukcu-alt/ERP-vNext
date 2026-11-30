@@ -2667,6 +2667,24 @@
   <data name="Help.WAVEEXCEPTIONS.Immediate" xml:space="preserve">
     <value>Quitar un pedido cancela sus tareas de picking abiertas.</value>
   </data>
+  <data name="Help.WAVEKPIS.Purpose" xml:space="preserve">
+    <value>Vea día a día el rendimiento de las oleadas de un almacén y obtenga las cifras en un archivo CSV.</value>
+  </data>
+  <data name="Help.WAVEKPIS.Audience" xml:space="preserve">
+    <value>Responsables de almacén y analistas de rendimiento.</value>
+  </data>
+  <data name="Help.WAVEKPIS.Step1Title" xml:space="preserve">
+    <value>Elija el almacén y las fechas</value>
+  </data>
+  <data name="Help.WAVEKPIS.Step1" xml:space="preserve">
+    <value>Seleccione un almacén y un intervalo de 92 días como máximo y muestre las series. Los días son los días locales del almacén.</value>
+  </data>
+  <data name="Help.WAVEKPIS.Step2Title" xml:space="preserve">
+    <value>Descargue el CSV</value>
+  </data>
+  <data name="Help.WAVEKPIS.Step2" xml:space="preserve">
+    <value>Descargue las mismas series en un archivo CSV: una fila por día, con el encabezado en su idioma.</value>
+  </data>
   <data name="Help.BANKS.Purpose" xml:space="preserve">
     <value>Esta página lista los bancos de su grupo con sus sucursales. Cada banco se crea aquí como «Borrador» y pasa por sus estados: «Borrador», «Activo», «Inactivo».</value>
   </data>
