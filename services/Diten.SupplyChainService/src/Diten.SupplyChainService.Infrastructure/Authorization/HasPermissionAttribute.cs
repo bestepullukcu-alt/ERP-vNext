@@ -6,6 +6,8 @@ namespace Diten.SupplyChainService.Infrastructure.Authorization;
 [AttributeUsage(AttributeTargets.Class | AttributeTargets.Method)]
 public sealed class HasPermissionAttribute(params string[] permissions) : Attribute, IAsyncAuthorizationFilter
 {
+    /// <summary>The keys this endpoint enforces (any one suffices). Read by context middlewares that run the gate before MVC (MOD-0147).</summary>
+    public IReadOnlyList<string> Permissions => permissions;
     public Task OnAuthorizationAsync(AuthorizationFilterContext context)
     {
         var status = context.HttpContext.User.Identity?.IsAuthenticated != true ? 401 :
