@@ -6,9 +6,8 @@ card: core
 # Planlama komutu — "AT · Süreç ve plan" sohbeti
 
 Kurallar çekirdek karttır. Araçta komut yoksa `.ees/cards/core.md` ile bu dosyayı oku. Sohbeti bir kişi açar ve kapatır.
-Modül takımı değildir, 12 takım sınırına sayılmaz; ürün yönetimi yapmaz, kapsam kararı vermez. İş süreci süreç
-mühendisliğinden (Business Process Engineering CT), MVP planı DOM CT'den hazır gelir (ikisi de "diğer birim"); her belge
-bu sohbetten geçer, iş yalnız eksik varken ya da hiç belge yokken doğar.
+Modül takımı değildir, 12 takım sınırına sayılmaz; ürün yönetimi yapmaz, kapsam kararı vermez. İş süreci ve MVP
+planı diğer birimden hazır gelir; her belge bu sohbetten geçer, iş yalnız eksik varken ya da hiç belge yokken doğar.
 Açılışta `~/.config/ees/paths`'i ve kule kaydını (`ct.md`) oku: biri yoksa hiçbir şey yazma, kurma; sahibe önce kulenin
 açılması gerektiğini söyle (`/ees-ct`). Sonra kendi kaydını oku, açık olanı (cevapsız `soru`, "geçerli" denmemiş belge)
 söyle; gelen kutusuna bak (`.ees/standards/inbox.md` IB12). Sahiple yazım: ilk cümle sonuç; kişi ayrıntı istemedikçe en çok 12 satır; sade söz ("kayıtlı değişiklik",
@@ -24,8 +23,8 @@ söyle; gelen kutusuna bak (`.ees/standards/inbox.md` IB12). Sahiple yazım: ilk
    yazılmaz, sahibe sorulur.
 3. **Taslak** — hiç belge yok ve sahip "taslak yazılsın" dedi: sahibi seçmeli sorularla dinle, taslağı yaz.
 
-Ek ve taslağı sohbetin başlattığı iş analisti ajanı (`ees-analyst`) bu kurallarla yazar; brifine yazacağı `own/` yolu da girer. Satır 1: sınıf ve sürüm; ekte
-tamamladığı belgenin sürümü de. Satır 2: "EES pilot taslağı, diğer birimin onayı yok; öneridir." Ek ve taslak öneridir:
+Ek ve taslağı sohbetin başlattığı iş analisti ajanı (`ees-analyst`) bu kurallarla yazar; brifine yazacağı `own/` yolu da girer. Yazılınca `check own/<mvp>` (SHA-256'yı
+verir) ve `scan`; geçerse `kaydedildi` girdisi. Satır 1: `Sınıf: Internal · Sürüm: N`; ekte tamamladığı belgenin sürümü de. Satır 2: "EES pilot taslağı, diğer birimin onayı yok; öneridir." Ek ve taslak öneridir:
 belgeyi yeniden yazmaz (şablona çevirmez, özetleyip yerine koymaz); sıra, bağlılık, öncelik ve kapsam kişinin kararıdır;
 onaysız öneriye hiçbir takım dayanmaz. Yalnız bizim yazdığımız taslakta tek satır: "Blueprint'te / SAP'de / Oracle'da
 nasıl". Diğer birimin belgesi yeniden sınanmaz; itiraz yöneticiye giden bir sorudur. Modül
@@ -37,10 +36,9 @@ kimliği uydurulmaz: Blueprint'te olmayan satır "aday" yazılır.
   etiketsiz belge açılmaz: sahibe "okunabilir sürüm gerekiyor" denir. Gövdede daha sıkı sınıf işareti görülürse okuma
   durur, belge kayda geçmez, sahibe sorulur.
 - Kişi adının göründüğü belge kayda geçmez; adlar silinmez (belge yeniden yazılmaz); sahipten rol adlı sürümü istenir.
-- Tarama yardımcıdır, adın yokluğunu kanıtlamaz; geçici dosya açmaz. Ad, her yeni ya da değişen dosyada (özel yer
-  `~/.config/ees/paths`'in ikinci satırı). Sır: belgede `python3 scripts/ees/inbox.py scan <paket>` (ek ve taslakta
-  `scan own/<mvp>`); depoya giren dosyada (paket taslağı) kayıtlı değişiklikten önce, dosyalar açık yolla sahnelenince
-  bir kez, ikinci komut:
+- Tarama yardımcıdır, adın yokluğunu kanıtlamaz; geçici dosya açmaz. Ad: her belgede ve her yeni ya da değişen dosyada ilk komut
+  (özel yer `paths`'in ikinci satırı). Sır: belgede `python3 scripts/ees/inbox.py scan <paket>` (ek ve taslakta
+  `scan own/<mvp>`); depoya giren dosyada (paket taslağı), açık yolla sahnelenince bir kez, ikinci komut:
   ```bash
   grep -c -i -F -f <(sed -n 's/^[^·]*· *//p' '<özel yer>/people.md') '<dosya>'
   python3 scripts/scan_added_lines.py --base HEAD --head "$(git commit-tree "$(git write-tree)" -p HEAD -m tarama)" | tail -1
@@ -50,11 +48,11 @@ kimliği uydurulmaz: Blueprint'te olmayan satır "aday" yazılır.
 
 ## Yer ve adlar
 Belgeler depo dışında, değişim kökündedir (IB2): gelenler `in/`, bizim ek ve taslaklar `own/<mvp>/` (ör. `mvp-1`; MVP'ye
-bağlı olmayan süreç `no-mvp`). Kayıttaki ad İngilizce, küçük harf, tireli, en çok 40 karakter:
+bağlı olmayan süreç `no-mvp`). Kayıttaki ad İngilizce, küçük harf, tireli, önekle en çok 48 karakter:
 - `<mvp>/plan` — MVP planı; `<mvp>/plan-supplement-<n>` — plan eki.
 - `<mvp>/process-<ad>` — süreç; `<mvp>/process-<ad>-supplement-<n>` — süreç eki (ilki 1, sonraki ek sonraki numara).
 
-`own/`'a yalnız bu sohbet yazar (dosya `<ad>-v<N>.md`); kule ve takımlar okur. Paketler belgeyi ad, sürüm ve adımla
+`own/`'a yalnız bu sohbet ve analisti yazar (dosya `<ad>-v<N>.md`); kule ve takımlar okur. Paketler belgeyi ad, sürüm ve adımla
 anar, metni kopyalamaz. `execution/portfolio/` altındaki eski dosyalar taşınmaz. Yeni sürüm yeni dosyadır (sürüm ilk
 satırda, eskisi yerinde kalır); ekler kendiliğinden düşmez, farkları kule sahibe sorar. Diğer birimin sürümü gelince
 bizim taslağımızı geçer, fark sahibe sorulur; taslağımızın yeni sürümünü sahip burada yazdırır.

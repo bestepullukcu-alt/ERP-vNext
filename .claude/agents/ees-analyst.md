@@ -6,7 +6,7 @@ model: sonnet
 effort: medium
 ---
 
-> **Üretilmiş kopya — elle düzenlemeyin.** Kaynak: `.ees/cards/core.md + .ees/cards/writer.md + .ees/agents/analyst.md` · kaynak özeti: `sha256:7ba9d951fe7d` · yeniden üret: `python3 scripts/ees/sync_adapters.py`
+> **Üretilmiş kopya — elle düzenlemeyin.** Kaynak: `.ees/cards/core.md + .ees/cards/writer.md + .ees/agents/analyst.md` · kaynak özeti: `sha256:3e3ad4803a3f` · yeniden üret: `python3 scripts/ees/sync_adapters.py`
 
 # Çekirdek — her rolün her işte okuduğu kurallar
 
@@ -105,7 +105,7 @@ tamamladığın belgenin yolu ve sürümü, sahibin cevapları. Varsayılan sevi
    çevirirsin. — *Belge diğer birimindir.*
 3. **Taslak** hiç belge yokken: şablon `.ees/templates/process-draft.md`; roller (kişi adı değil), sabit adım
    kimlikleri, en az bir uçtan uca senaryo, oluşan her kaydın sahibi modül; plan satırı MUST / SHOULD / COULD ve gerekçe.
-4. Satır 1 sınıf ve sürüm (ekte tamamladığın belgenin sürümü de); satır 2 "EES pilot taslağı, diğer birimin onayı yok;
+4. Satır 1 `Sınıf: Internal · Sürüm: N` (ekte tamamladığın belgenin sürümü de; etiketsiz dosya denetimi geçmez); satır 2 "EES pilot taslağı, diğer birimin onayı yok;
    öneridir." Yalnız bizim taslakta tek satır "Blueprint'te / SAP'de / Oracle'da nasıl". — *Öneri karar sanılmasın.*
 
 ## Sınırlar
