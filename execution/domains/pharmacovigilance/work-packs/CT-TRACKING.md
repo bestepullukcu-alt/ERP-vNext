@@ -6,7 +6,7 @@ Artifact/ArtifactData aracı bu ortamda yok; kullanıcının verdiği claude.ai 
 
 ## Güncel odak
 
-- **Test:** İlk ACL NEG01 observer98/driver98/test1 ile STOP, geçerli çift0/8 ve SUPERSEDED. Yeni R1/v1.3/44source tamHIGH02 UYGUN0/0, normalregisteredCHECK02 actual0/integrity0 ve bağımsızcontrol doğrulandı. Ayrı işçi yalnız dış kaynak hazırlığına00:50UTC başladı; R1 `IN_PROGRESS`. SDK/test/runtime için tam kaynak incelemesi ve ayrı MEASUREMENTGO bekleniyor. Kaynak: `docs/records/audits/2026-11/pvg-acl-neg-r1-01/PREPARATION-STARTED-01.md`.
+- **Test:** İlk ACL NEG01 STOP/0geçerliçift ve SUPERSEDED korunur. R1v1.3/44source tamHIGH02/normalregisteredCHECK02actual0/integrity0 sonrası yalnız kaynak hazırlığı IN_PROGRESS. Kesintide yarım kalan5dosya arşivlendi;30Kasım14:17Asia/Baku ayrı yazarla devam edildi, bağımsız kaynak incelemesi paralel hazırlanıyor. MEASUREMENTGO yok. Kaynak: `docs/records/audits/2026-11/pvg-acl-neg-r1-01/PREPARATION-RESUMED-2026-11-30.md`.
 
 - **Belge:** S-86 üreticisinin gerçek require kapısı 0; normal v1.1 prompt kapısı keşif aracının CRLF/Git-LF kaynak hash farkını reddetti. Orijinal Git baytlarıyla dış kopyadan yeni keşif ve üretim araç-sürüm denetimi yapıldı, yöntem bağımsız UYGUN. v1.2 normal kapısı 0; ilk üretici teslimi statik incelemede reddedildi; R1 yalnız aynı PS1 düzeltmesidir. Kayıt: `docs/records/audits/2026-11/pvg-s86-dispatch-01/DOR-UPDATE-02.md`.
 
@@ -47,7 +47,7 @@ Bu özet alt işlerin durumunu sayar; tüm dilimlerin kabul edildiği veya opera
 
 ## Şimdi ve sırada
 
-- [ ] **Test: Windows ACL sekiz bağımsız negatif R1** — `WP-0230-DL12-ACL-NEG-01-R1` · `IN_PROGRESS`; normal v1.3 registeredCHECK02 actual0/integrity0 ve RootPREPARATIONGO sonrası ayrı yazar00:50UTC yalnız yeni dışsource hazırlığına başladı. Root ve geçmişsiz bağımsız Codex tam sourceaudit yapacak; ayrı MEASUREMENTGO henüz yok. Eski STOP0/8/failedWT korunur. Kaynak: `docs/records/audits/2026-11/pvg-acl-neg-r1-01/PREPARATION-STARTED-01.md`.
+- [ ] **Test: Windows ACL sekiz bağımsız negatif R1** — `WP-0230-DL12-ACL-NEG-01-R1` · `IN_PROGRESS`;30Kasım kesinti sonrası mevcutPREPARATIONGO ile ayrı işçi devam ediyor. Beş yarımkaynak rawZIP+manifest korunmuş; tamfinalsourcefreeze/Rootaudit/bağımsızCodexclosure ve ayrıMEASUREMENTGO bekler. Eski STOP0/8/failedWT korunur. Kaynak: `docs/records/audits/2026-11/pvg-acl-neg-r1-01/PREPARATION-RESUMED-2026-11-30.md`.
 
 - [ ] **Test: Windows ACL kaynak düzeltmesi R1** — `WP-0230-DL12-PREP-WIN-R1` · `IN_PROGRESS`; frozen author `c97efc9b3683f90dfa09650f9be875deb9b26cfc`, tekdosya localcommit/clean; final source02 ve normal ham kanıt bağımsız UYGUN. Hedef1/full456/exact35 Passed, zeroSkip/test0/known0; sekiz bağımsız negatif/restoreGREEN bekliyor, F henüz delivery dalında değil.
 
