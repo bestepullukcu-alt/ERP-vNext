@@ -649,3 +649,20 @@ sıradaki adım onaylayanın (Ali, MOD-0177-FU01 sahibi) r10 onay satırı, ard�
 - Karşı ölçüm (2026-11-24, GMG oturumu): aynı `1403f89f…` kaydı 200 ve GMG-BPT-000001 döndü.
 - AC-15'in diğer bacakları 2026-11-23 kaydında (kod biçimi, rol / durum süzgeci, kod servisi kullanılamazken 503). **AC-15 kapandı.**
 - Bu ölçüme giderken bulunan üç Platform / Auth hatası ayrı iş paketlerinde: WP-0027-FIX-01, WP-0009-FU03-FIX-01, WP-0018-FIX-01.
+
+### CT doğrulaması — dört yerel commit (2026-11-30) · üç VERIFIED, bir KOŞULLU
+
+Koşular sırayla, ayrık worktree'lerde; 27017 kullanılmadı; kod değişmedi, hatta alma yapılmadı (filo çalışıyordu).
+
+- **WP-0018-FIX-01 (`f729afec1`, Auth rol ataması) · VERIFIED.** Auth Application.Tests tam: 2941 / 2870 yeşil / 52 kırmızı / 19 atlanan; 52
+  kırmızı üst commit `85e3b1eec`'te aynı adlarla var (taban). Ali koşulu 2 ölçüldü: `UserRoleIndexStartupCheck` yalnız listeler ve log yazar,
+  index silen çağrı yok. Sabotaj: açılış kontrolüne `DropOneAsync` eklendi → kırmızı; `ExistsAsync` doğrulaması kaldırıldı → 4 kırmızı.
+  Açık: WP §9 soruları, `ROLE_GRANT_FAILED` için ekran metni; yabancı index varken Register ve platform yöneticisi yakınsaması artık hata verir (Ali'ye bilgi).
+- **Satın alma manifestleri (`269fbf5d4` + `a72c574d4`) · VERIFIED.** Procurement Api.Tests 257/257; Web.Tests 4585 / 25 kırmızı (taban aynı
+  25); vitest 5631 / 2 kırmızı (taban aynı 2); 83 yeni anahtar × 7 dil eksiksiz. Dört sabotaj kırmızı. **İki commit ayrılmadan alınır**
+  (ilki tek başına vitest'te iki ledger kırmızısı verir).
+- **MOD-0147 izin sertleştirmesi (`5b855c675`) · VERIFIED.** SupplyChain tam: 1039 / 1038 yeşil / 0 kırmızı / 1 atlanan. İki sabotaj kırmızı.
+- **P9C (`7172faafe`) · KOŞULLU.** Platform Application.Tests tam: 9688 / 20 kırmızı; 19'u hat ucu `8c32f4d90`'da aynı (taban), 20.'si
+  (`InternalRecordCodesHttpTests.AC26`, zaman bütçesi) yeniden koşuda yeşil. Sabotaj 9 kırmızı. **Koşul:** üst commit `aeb582748`
+  (P12-PLATFORM-CONTRACT-AUDIT-MAP-01) hatta ve main'de yok; ayrı CT kabulü ister ve P9C ile birlikte alınır.
+- Makine taban kırmızıları (main tarafında da): Auth 52, Platform 19, Web.Tests 25, vitest 2 — CI'da yeşil mi ayrıca ölçülecek.
