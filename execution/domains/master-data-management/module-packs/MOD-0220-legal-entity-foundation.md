@@ -1132,21 +1132,32 @@ precedent (i) (before serving) with the audit of precedent (iii).
    `TransferAsync(t, id)` — the receipt trace's writer (C). `TransferAsync` runs through `MasterDataAtomicWrite.RunAsync`
    (`MasterDataAtomicWrite.cs:39-99`, the same `BrandProductStoreOptions` instance, `Program.cs:467-470`) and in **one
    Mongo transaction** does: the conditional write
-   `UpdateOne(TenantId == t AND Id == id AND eligible filter; Set ApprovalStatus = Approved, Set UpdatedAt = now, Inc Version 1)`;
-   0 modified → outcome `Stale` (transaction aborted, no receipt → handler 409 not applicable); 1 modified → insert the
-   receipt (below) → `Written`. A receipt insert failure aborts the transaction, so the row is not written either
+   `FindOneAndUpdate(TenantId == t AND Id == id AND eligible filter; Set ApprovalStatus = Approved, Set UpdatedAt = now,
+   Inc Version 1; ReturnDocument.Before, projection Version + ApprovalStatus + OperationalStatus)`; no document → outcome
+   `Stale` (transaction aborted, no receipt → handler 409 not applicable); a document → insert the receipt (below) with
+   the returned before-values → `Written`. A receipt insert failure aborts the transaction, so the row is not written either
    (approval-path decision Karar 3: "makbuz yazılamazsa satır da yazılmaz"). `Unavailable` (no transaction support outside
    Development, or transient errors exhausted) and `Ambiguous` (commit result unknown) → the handler fails with
    `LEGAL_ENTITY_APPROVAL_BACKFILL_FAILED` → the runner stops the start; on the next start an `Ambiguous` row that did
    commit is no longer eligible (not applicable) and already has its receipt. Development's ordered mode on a standalone
-   mongod (`MasterDataAtomicWrite.cs:57-66`) writes the receipt **first**, then the row: a receipt is never missing; an
-   orphan receipt (row not modified) is possible only there, and a duplicate receipt `_id` in that mode counts as present.
-   The server re-evaluates the row filter atomically, so two replicas cannot both transfer one row.
+   mongod (`MasterDataAtomicWrite.cs:57-66`) reads the row, writes the receipt **first**, then the row with the read
+   `Version` added to the filter: a receipt is never missing; an orphan receipt (row not modified) is possible only there.
+   The server re-evaluates the row filter atomically, so two replicas cannot both transfer one row: of two concurrent
+   transactions only one matches the eligible filter (the other gets no document, or a write conflict whose retry then
+   gets no document), and only that winner inserts a receipt.
    **Receipt** — new collection `mdm_legal_entity_approval_backfill_receipts`, untyped `BsonDocument` outside the strict
    Legal Entity document (no class map, no index beyond `_id`), insert only, never updated or deleted:
-   `{ _id: t + ":" + id (Guid "D" forms), TenantId, LegalEntityId (binary subtype 4, Standard), BeforeApprovalStatus: null
+   `{ _id: t + ":" + id + ":" + r (Guid "D" forms; r = a new Guid per transfer), TenantId, LegalEntityId (binary subtype 4,
+   Standard), BeforeVersion, BeforeApprovalStatus: null
    (element absent) or 1, BeforeApprovalStatusName: "ABSENT" (the owner's "yok") or "DRAFT", AfterApprovalStatus: 3, AfterApprovalStatusName: "APPROVED", OperationalStatus (at transfer),
    OccurredAtUtc, ActorType: "system", Reason: "LEGACY_RECORD_BACKFILL", Source: "MDM-0220-DL1" }`.
+   **One receipt per transfer, not per row (review F-17).** A row can be transferred more than once: after an old copy
+   puts `1` back and the remedy of §22.5 step 8 deletes the marker, the row is transferred again. A fixed `t:id` key
+   would then hit the first receipt's `_id`; the duplicate key aborts the transaction (`MasterDataAtomicWrite.cs:93-97`),
+   the handler fails and the runner would stop every start. So the key carries a new Guid per transfer; "one transfer,
+   one receipt" comes from the single winner above, not from the key. A key built from `BeforeVersion` was not chosen: a
+   restored backup can bring an older `Version` back and collide with an earlier receipt in the same way; `BeforeVersion`
+   is kept as a field. Measured by AC-T11 (re-transfer) and AC-T13 (two runners: exactly one receipt per transfer).
    On the Legal Entity row no other element is written (`Code` included — the MOD-0220-FU01 N-10 rule "a writer never writes
    the code" holds). Members on the **new collection `mdm_maintenance_markers`** (outside the strict Legal Entity document,
    untyped `BsonDocument`, so no class map and no index is added): marker exists for tenant `t`; insert marker
@@ -1248,7 +1259,7 @@ touched. Tertiary: the runner's per-tenant log line and the count script (`aktar
   - `dokunulmayan` — element 2 `SUBMITTED`, 4 `REJECTED` or an undefined number: left untouched by the transfer (scope
     decision-02), reported for the owner.
   - `aktarilan_makbuz` — receipts of the tenant in `mdm_legal_entity_approval_backfill_receipts` (C): the durable number
-    of transferred rows.
+    of **transfers**, not of rows — a row transferred again after the remedy of §22.5 step 8 counts twice (B.4).
   - Then one `TOPLAM` row summing every column (the script also reads `mdm_maintenance_markers` and the receipts
     collection, read-only), and `bos_kiracili` — eligible rows whose `TenantId` element is missing, `null` or the empty
     Guid (B.2: a missing element is skipped by the runner, `null` and the empty Guid stop the start; all three stop the
@@ -1404,12 +1415,12 @@ red, reverted, and the red result is recorded in the MDM WP evidence.
   test file) leaves the element absent. Sabotage: the start-up call removed, or its `RunStartupMaintenance` gate inverted
   → red.
 - [ ] AC-T8 (zorunlu) — Audit through the real MediatR pipeline with a recording `IPlatformAuditForwarder`: exactly one
-  forward per transferred row — `RequestType BackfillLegacyLegalEntityApprovalStatusCommand`, `Category MasterData`,
+  forward per transfer (a row transferred again in AC-T11 forwards again) — `RequestType BackfillLegacyLegalEntityApprovalStatusCommand`, `Category MasterData`,
   `Operation Update`, `EntityType LegalEntity`, `SourceModule legal-entity`, `EntityId` = row id, `TenantId` = row tenant,
   `SystemActor true`, outcome succeeded, `BeforeState {approvalStatus: null}` (absent) or `{approvalStatus: "DRAFT"}` (rows 5–6), `AfterState {approvalStatus: "APPROVED"}`,
   `Metadata {reason: "LEGACY_RECORD_BACKFILL"}`. Direct check "no forward on a not-applicable call": the command sent
   once more for an already transferred row → 409 `LEGAL_ENTITY_APPROVAL_BACKFILL_NOT_APPLICABLE` and zero forwards. Two
-  runners started together on the AC-T6 seed: each eligible row transferred once, exactly one forward per row (information;
+  runners started together on the AC-T6 seed: each eligible row transferred once, exactly one forward per transfer (information;
   not a sabotage target, because its outcome depends on timing). `AuditTrailStandardTests` passes; in
   `tests/architecture/audit-ledger/Diten.MdmService.md` only the one receipt-trace row of AC-T13 (and its note) is added,
   every other row unchanged. Sabotage: (a) `IAuditSystemActor` removed →
@@ -1450,8 +1461,11 @@ red, reverted, and the red result is recorded in the MDM WP evidence.
   unchanged. Interrupted run: a failure injected after the first transferred row of tenant A → the start fails and no
   marker is written for A; the next run transfers the remaining eligible rows and then writes the marker. Remedy (§22.5
   step 8): tenant A's marker document deleted in the test → the next run transfers both late rows, writes two receipts
-  and writes the marker again. Sabotage: the runner ignores the marker → both late rows become 3 before the deletion →
-  red.
+  and writes the marker again. Re-transfer (review F-17): AC-T6 row 1 (already transferred, one receipt) is set back to
+  `1` raw, tenant A's marker is deleted, the runner runs again → the row is 3, it has a **second** receipt with a
+  different `_id`, and the start goes on (no exception). Sabotage: (a) the runner ignores the marker → both late rows
+  become 3 before the deletion → red; (b) the receipt `_id` set back to `t:id` → the re-transfer hits a duplicate key,
+  the start stops → red.
 
 - [ ] AC-T12 (zorunlu) — Create writes `APPROVED` (§22.3 item 4; approval-path decision Karar 1), through the real
   `CreateLegalEntityHandler` and through `POST /api/legal-entities` on `MdmHttpHost`: with the request's `approvalStatus`
@@ -1460,8 +1474,9 @@ red, reverted, and the red result is recorded in the MDM WP evidence.
   Sabotage: `Apply` set back to `ParseEnum(r.ApprovalStatus, LegalEntityApprovalStatus.Draft)` → the omitted, `null`,
   `"DRAFT"`, `"Rejected"` and `"7"` cases red.
 - [ ] AC-T13 (zorunlu) — Durable receipt in the same transaction (§22.3.1 B.4, C; approval-path decision Karar 3), on a
-  test mongod that runs transactions: after the runner on the AC-T6 seed there is exactly one receipt per transferred row
-  (rows 1–6 and 10) with every field of B.4 (`TenantId`, `LegalEntityId`, before `null` / `ABSENT` for rows 1–4 and 10
+  test mongod that runs transactions: after the runner on the AC-T6 seed there is exactly one receipt per transfer
+  (rows 1–6 and 10, one each; two runners started together still give one receipt per row; AC-T11's re-transfer adds a
+  second receipt with a different `_id` for that row) with every field of B.4 (`TenantId`, `LegalEntityId`, before `null` / `ABSENT` for rows 1–4 and 10
   and `1` / `DRAFT` for rows 5–6, after 3 / `APPROVED`, UTC time, `ActorType system`, `Reason LEGACY_RECORD_BACKFILL`);
   none for rows 7–9, none for a not-applicable call, none added by a
   second run. A failure injected on the receipt insert → the row is still eligible (unchanged), the runner throws,
@@ -1520,9 +1535,10 @@ red, reverted, and the red result is recorded in the MDM WP evidence.
   2. Beste's MOD-0040-FU02 FU-RCS-15 merges after DL-1; both go live in the **same release** (platform-reader record).
      DL-1 is not released to live without it.
   3. Before release, in every environment, two checks:
-     (a) **transactions (review F-14):** the target Mongo must run transactions (a replica set) — the person who runs the
-     release checks it read-only, for example `mongosh "$MONGO_URI" --quiet --eval 'db.hello().setName'` (empty = not a
-     replica set). Without transactions, outside Development every transfer answers `Unavailable` → the handler fails with
+     (a) **transactions (review F-14):** the target Mongo must run transactions — a replica set, or a sharded cluster
+     with transactions (`mongos`) — the person who runs the release checks it read-only, for example
+     `mongosh "$MONGO_URI" --quiet --eval 'const h = db.hello(); print(h.setName || h.msg)'` (a set name, or `isdbgrid`
+     for `mongos`; empty = neither). Without transactions, outside Development every transfer answers `Unavailable` → the handler fails with
      `LEGAL_ENTITY_APPROVAL_BACKFILL_FAILED` and MDM does not start while an eligible row exists (§22.3.1 B.4) → that
      environment's release stops;
      (b) the count script (§22.3.1 E) with `--dry-run` — local and test: Beste's team; live: Beste. The per-tenant numbers
