@@ -6,11 +6,11 @@ service: Diten.AuthService
 shell: none
 golden_reference: none
 entity_base: EntityBase
-status: draft
+status: ready-for-dev
 owner: auth-owner
 branch: chore/ct/auth-ct-01
 started: 2026-11-30
-target: TBD
+target: 2026-12-18
 form_field_count: 0
 parent: MOD-0018
 consumer_module: [MOD-0178, MOD-0182, MOD-0181, MOD-0177, MOD-0179]
@@ -18,8 +18,9 @@ consumer_module: [MOD-0178, MOD-0182, MOD-0181, MOD-0177, MOD-0179]
 
 # MOD-0018-FU32 — Warehouse CRM Barcode Count Recall Role Grants
 
-> **`status: draft` — kod izni değildir, onay da değildir.** Bu paket sahibin «onayla» sözü, bağımsız inceleme (CT-APR-02) ve
-> CT-APR-01 onay satırı olmadan geliştirmeye hazır sayılmaz. Paketi yazma izni sahip kararı 3'tür
+> **`status: ready-for-dev` — henüz kod izni değildir, onay da değildir.** Üçüncü sürüm: künye, K-8 (hedef 2026-12-18, kayıt 05)
+> ve ikinci tur son bakışın dört DÜŞÜK bulgusu. Kod için sahibin bu sürüme «onayla» sözü, bağımsız inceleme (CT-APR-02) ve
+> CT-APR-01 onay satırı gerekir; her dilim ayrıca kendi dilim kapısını bekler. Paketi yazma izni sahip kararı 3'tür
 > (`docs/records/decisions/2026-11/mod-0018-fu32-decisions-04.md`); o kayıt kod, push ve PR izni vermez. `branch` alanı paket
 > metninin dalıdır; kod dalı dilimde ayrıca açılır (öneri `feature/pss/mod-0018-fu32-role-grants`).
 >
@@ -180,7 +181,10 @@ yazılmayan dosya HEAD `576552baa`'da mevcuttur.
 
 K-14 seçeneği (b) seçilirse `PutawayPickingPackingEntitlementGrantProfile.cs` ve `EntitlementPermissionSyncService.cs`'teki depo yolu
 yöntemleri (`:1031-1500@576552baa`) değişmez; FU32 yolu ayrı yöntemlerle (öneri ayrı dosya `DedicatedRoleEntitlementSync.cs`, aynı
-klasör) yazılır, aşağıdaki "profil parametresi" ve "profil sözleşmesine bağlanma" satırları düşer. Liste K-14 cevabıyla kesinleşir.
+klasör) yazılır, aşağıdaki "profil parametresi" ve "profil sözleşmesine bağlanma" satırları düşer ve şu satır eklenir; AC-13 alt küme
+denetimi bu satırla yapılır:
+
+- `services/Diten.AuthService/src/Diten.AuthService.Application/Common/Services/DedicatedRoleEntitlementSync.cs` — **yeni**, yalnız K-14 (b).
 
 - `services/Diten.AuthService/src/Diten.AuthService.Application/Common/Services/DedicatedRoleEntitlementProfile.cs` — **yeni**; profil
   sözleşmesi (modül kodu, bilinen küme, roller, Viewer kuralı, denetim öneki, daraltma adımı var / yok).
@@ -304,7 +308,7 @@ kendiliğinden rol ya da satır almaz. **Tetikleyici K-12'dir:** (a) bir sonraki
 kiracı için Platform'dan `Reconcile` olayı (operasyon adımı); (c) Auth'ta Q358 desenli tek seferlik koşucu (Off / DryRun / Apply; yeni
 kod, Repo Scope satırı ister). Kod yolunun eski kiracıda çalıştığını AC-28 ölçer.
 **DL-4 istisnası:** MOD-0177 §14.3 başlığı "only new tenants" (ROLE1) der; K-1 cevaplanmadan DL-4 kodlanmaz (AC-25).
-**DL-3 notu:** MOD-0181 §14 da "yalnız yeni kiracılar" yazar (satır 1008); kayıt 02 bu farkı sormadı; K-4.
+**DL-3 notu:** MOD-0181 §14 da "yalnız yeni kiracılar" yazar (satır 1008); kayıt 02 bu farkı sormadı; K-4. K-4 cevaplanmadan DL-3 kodlanmaz (AC-29).
 
 **İlk geçişte geriye dönük kayıt.** Bugün `cycle-counting` ve `recall-readiness` hakkı olan kiracılarda Admin / Viewer satırları genel
 döngüyle, denetimsiz yazılmıştır. Profile geçişten sonraki ilk koşuda tamamlama geçişi bu satırlar için bir kez `recordedLate` kaydı yazar
@@ -510,7 +514,7 @@ Portlar AGENTS.md §3'tendir: Auth 5056, Inventory 5067, Gateway 5000.
 - [ ] AC-12 (zorunlu) — Kod kapısı: kod bu paket `approved` ya da `ready-for-dev` olduktan ve CT-APR-01 onay satırı main'e girdikten sonra yazılır; teslim kaydı `python3 scripts/pack_approval.py check <paket>` çıktısını (çıkış 0) ve paket sha256'sını taşır. Sabotaj: paketin bir boşlukla değiştirilmiş kopyasında `check` çıkış 0 vermez; bu ret çıktısı da kayda yazılır.
 - [ ] AC-13 (zorunlu) — Kapsam sınırı: her dilimin dosya listesi o dilimin Repo Scope listesinin alt kümesidir (`git diff --name-only <taban>..HEAD` teslim kaydında); `services/Diten.InventoryService/**`, `services/Diten.Platform/**`, `gateway/**`, `DefaultRolePermissionTemplate.cs`, `RoleAuditEvents.cs`, `Persistence/DependencyInjection.cs`, `Infrastructure/DependencyInjection.cs`, `appsettings*` ve token üretimi değişmez. Sabotaj: listede olmayan bir dosya eklenmiş dalda karşılaştırma farkı gösterir ve teslim kabul edilmez.
 - [ ] AC-14 (zorunlu) — DL-2 C-3 / C-4: `barcode-rfid` ve `putaway-picking-packing` kesin listede, katalogda MOD-0182 §14'ün 19 `warehouse.barcode.*` anahtarı varken → `WarehouseOperator` tam `scans.create` ve `devices.create`'i (2), `WarehouseSupervisor` C-4'ün 17 anahtarını (K-5 cevabıyla değişirse tablo ve test birlikte), `ShippingPlanner` hiçbirini almaz; Admin 19, Viewer altı okuma anahtarını alır ve yazma anahtarlarını ve `trace.export`'u almaz (kayıt 03 T-1, T-2). Sabotaj: C-3 kümesine `warehouse.barcode.trace.export` eklenince test kırmızıya döner.
-- [ ] AC-15 (zorunlu) — DL-2 koşul ve geri alma: `barcode-rfid` listede yok → depo rollerinde barkod satırı yok; barkod hakkı düşer → iki roldeki `barcode-rfid` satırları kalkar, depo ve `crm` satırları kalır; depo hakkı düşer → barkod kural satırları da kalkar. Sabotaj: `RevokeModuleAsync` kural genişletmesi yalnız `crm` sağlayıcısına sınırlanınca barkod satırları kalır ve test kırmızıya döner.
+- [ ] AC-15 (zorunlu) — DL-2 koşul ve geri alma: `barcode-rfid` listede yok → depo rollerinde barkod satırı yok; barkod hakkı düşer → iki roldeki `barcode-rfid` satırları kalkar, depo ve `crm` satırları kalır; depo hakkı düşer → K-13'e göre: (a) barkod kural satırları da kalkar, (b) kalır. Sabotaj: `RevokeModuleAsync` kural genişletmesi yalnız `crm` sağlayıcısına sınırlanınca barkod satırları kalır ve test kırmızıya döner.
 - [ ] AC-16 (zorunlu) — DL-3 FU31 koruması, K-14 hangi seçenekle kapanırsa: FU31 depo davranışı bit bit aynıdır: FU31 testlerinin tamamı değişmeden yeşil, depo denetim kimlikleri `fu31-` önekiyle aynı (`PutawayPickingPackingAuditIds` sabit vektör testi), Viewer daraltma adımı yalnız depo profilinde koşar; seçenek (b)'de ayrıca `git diff --name-only <taban>..HEAD` FU31 profil dosyasını içermez ve eşitleme dosyasındaki depo yöntemlerinin gövdeleri tabanla aynıdır (teslim kaydında yöntem başına özet). Sabotaj: depo profilinin denetim öneki `fu32-` yapılınca FU31 Mongo testi ve sabit vektör testi kırmızıya döner.
 - [ ] AC-17 (zorunlu) — DL-3 küme eşitliği: `cycle-counting` kesin listedeyken eşitleme sonrası Admin 16, Viewer 4, `CycleCounter` 2, `CycleCountSupervisor` 8, `CycleCountApprover` 10 anahtarla Authorization Convention tablosuna birebir eşittir; `CycleCounter` `cycle-count.variances.read` almaz; otomatik `UserRole` satırı sıfırdır. Sabotaj: `CycleCounter` kümesine `cycle-count.variances.read` eklenince test kırmızıya döner.
 - [ ] AC-18 (zorunlu) — DL-3 koşul, atlama, geri alma ve beyan kuralı: (i) hak listesinde `cycle-counting` olmayan kiracıda üç rol oluşmaz; (ii) aynı adlı sistem dışı `CycleCountApprover` atlanır, öbür iki rol kurulur, `role_provisioning_skipped` bir kez yazılır, eşitleme fırlatmaz; (iii) hak düşünce profil satırları kalkar, roller durur; (iv) bilinmeyen `cycle-count.counts.delete` → profil mutasyonu yok, hata; yalnız DL-1 anahtarlarının beyanı → hata yok, kesişim; (v) hakkı olmayan, rolleri de olmayan kiracı için `RevokeModuleAsync("cycle-counting")` ve bayat geri alma geçişi koşar → rol sayısı önce / sonra eşit. Sabotaj: geri alma yolunda `createMissing: true` verilince (v)'deki kiracıda roller oluşur ve test kırmızıya döner.
@@ -524,6 +528,7 @@ Portlar AGENTS.md §3'tendir: Auth 5056, Inventory 5067, Gateway 5000.
 - [ ] AC-26 (zorunlu) — DL-4 MOD-0177-FU01 AC-30 uyumu: DL-4 teslim kaydı, MOD-0177-FU01 AC-30 kontrolünün Auth rol-izin verisi üzerindeki salt okuma sorgusunu (kiracı süzgeçli, `IsDeleted = false`, kayıt ve dışa aktarma anahtarlarını ayrı sayan) verir; gerçek Mongo testi aynı sorguyu koşar: FU32 rolleri ve CRM hakkı olan kiracıda sonuç 0, `recall.notifications.create` taşıyan ama `crm.account.lookup-validation` taşımayan kiracı rolünde sonuç 1 ve rol adı listede. Sabotaj: C-6 kuralı tablodan çıkarılınca sorgu `RecallStockOperator`'ı eksik sayar ve test kırmızıya döner.
 - [ ] AC-27 (zorunlu) — DL-5 (K-2 cevabından sonra): `business-partner-master` ve tüketici modülü kesin listede iken MOD-0179 sahibinin adlandırdığı rol `mdm.business-partners.read`'i `Module` + `business-partner-master` ile alır; iki haktan biri düşünce satır kalkar; Viewer ve Admin genel döngü davranışını korur (MOD-0049-FU01 A-3). Sabotaj: C-9'un tüketici koşulu kaldırılınca tüketici hakkı olmayan kiracıda satır yazılır ve test kırmızıya döner.
 - [ ] AC-28 (zorunlu) — DL-1 var olan kiracı (kayıt 01; MOD-0178-FU01 Q-5) (gerçek Mongo): FU32'den önceki duruma kurulmuş kiracı — `putaway-picking-packing` ve `crm` hakları, FU31 depo rolleri ve depo satırları, Admin / Viewer'da `crm` satırları var, depo rollerinde hiç `crm` satırı yok — için `EntitlementSyncConsumer` bir `TenantSubscriptionChangedV1` (`Reconcile`) olayını kesin okumayla işler → `ShippingPlanner` ve `WarehouseSupervisor` C-1 / C-2 satırlarını alır, rol sayısı değişmez, tekrar aynı olay sıfır yazma yapar; aynı fikstürde bir `Grant` olayı (`TenantEntitlementEnabledV1`, `crm`) da aynı sonucu verir. Ortamda tetikleyicinin kim ve ne zaman olduğu K-12'dir; bu madde kod yolunu ölçer. Sabotaj: `SyncTenantModulesWithKeysAsync` sonundaki çapraz geçiş yalnız yeni yaratılan rollere uygulanınca (var olan rol atlanınca) eski kiracıda satır yazılmaz ve test kırmızıya döner.
+- [ ] AC-29 (zorunlu) — DL-3 var olan kiracılar, K-4 cevabına göre: cevap (a) ise `cycle-counting` hakkı FU32'den önce açılmış bir kiracıda sonraki kesin `Reconcile` olayı üç sayım rolünü kurar (gerçek Mongo), tekrar aynı olay sıfır yazma yapar; cevap (b) ise bu madde ve ilgili tasarım paket revizyonuyla yeniden yazılır, DL-3 o revizyondan önce kodlanmaz. Ortamda tetikleyici K-12'dir; bu madde kod yolunu ölçer. Sabotaj ((a) için): profil seçimi yalnız yeni hak olayına bağlanınca (`Reconcile` dalı profili atlayınca) var olan kiracıda roller oluşmaz ve test kırmızıya döner.
 
 ## Test Expectations
 
@@ -532,7 +537,7 @@ Portlar AGENTS.md §3'tendir: Auth 5056, Inventory 5067, Gateway 5000.
 | Kural birim | Kural tablosu ∩ katalog, iki koşul, `IsSystem`, kural dışı satır koruması, sıra bağımsızlığı (AC-1…AC-6, AC-14, AC-15, AC-22) |
 | Tüketici | `EntitlementSyncConsumer` `Grant` dalı: kesin listeyle çapraz geçiş; kesin değilse yazma yok (AC-2, AC-3) |
 | Profil birim | Sayım ve geri çağırma profillerinin küme eşitliği, beyan kuralı, katalog tanımı (AC-17, AC-18, AC-21, AC-23) |
-| Gerçek Mongo | `diten_auth_fu32_itest`, ayrı sahipli örnek, uygulama 27017 yasak; AC-8, AC-9, AC-19, AC-25, AC-26, AC-28 |
+| Gerçek Mongo | `diten_auth_fu32_itest`, ayrı sahipli örnek, uygulama 27017 yasak; AC-8, AC-9, AC-19, AC-25, AC-26, AC-28, AC-29 |
 | Denetim | Yerel satır sayısı ve deterministik kimlikler, forwarder çağrı sayısı, çökme kancası, yerel yazım hatası (AC-7, AC-19, AC-23) |
 | Gerileme | FU31 testlerinin tamamı, FU20 / FU22 / BL-592 profilleri, iki mimari sabit test, Görüntüleyici listeleri (AC-10, AC-11, AC-16) |
 | Rol adı ve açıklaması | `frontend/Diten.Web.Tests` guard testi profil kaynaklarından (AC-20, AC-24) |
@@ -558,7 +563,7 @@ Yeni sayfa yok, sayfa yardımı yok. Bu paket mevcut rol ekranlarına yalnız ro
 ## Ready-for-dev Checklist
 
 - [x] Golden Reference kararı yazıldı (`none`; gerekçe künye notunda).
-- [x] Frontmatter zorunlu alanları dolu; `status: draft`; `target` TBD (K-8).
+- [x] Frontmatter zorunlu alanları dolu; `status: ready-for-dev`; `target` 2026-12-18 (K-8, kayıt 05).
 - [x] Layout & Shell Contract: `.cshtml` oluşturulmuyor, yazılacak `Layout` satırı yok.
 - [x] Validation Rules, Failure Path to Verify (mükerrer, eksik küme, yetkisiz, eşzamanlılık), Authorization Convention ve Gateway kararı.
 - [x] Audited Events: yeni yazma komutu yok; eşitlemenin denetim satırları yazılı.
@@ -676,7 +681,7 @@ kimlik) `role_created`, `role_permission_granted`, `role_permission_revoked` ve 
 |---|---|---|---|---|---|
 | DL-1 | çekirdek dilim — çapraz modül hibe kuralı ve CRM anahtarları: CrossModuleRoleGrantRules C-1 / C-2, kesin listeyle çapraz geçiş, sağlayıcı ya da tüketici hakkı düşünce geri alma, tüketicinin Grant dalı, denetim, envanter, var olan kiracı; AC-1…AC-13, AC-28 | Module Summary, Ownership and Boundaries, Owned Objects, Entity Fields, Repo Scope, Dependencies, Runtime Constraints, Validation Rules, Failure Path to Verify, Authorization Convention, Acceptance Criteria, Test Expectations, Audited Events | E4 | plan kimliği yok | plan satırı yok |
 | DL-2 | barkod anahtarları (DL-1'e dayanır): C-3 / C-4 kuralları WarehouseOperator ve WarehouseSupervisor için; MOD-0182 kodu main'de olmadan başlamaz; AC-14, AC-15 | Repo Scope, Dependencies, Authorization Convention, Acceptance Criteria, Test Expectations | E4 | plan kimliği yok | plan satırı yok |
-| DL-3 | sayım rolleri: depo yolunun profil parametreli genelleşmesi, cycle-counting profili ve 3 sistem rolü, 7 dilli ad ve açıklama; AC-16…AC-20 | Owned Objects, Repo Scope, Runtime Constraints, Frontend File Contract, Validation Rules, Authorization Convention, Acceptance Criteria, Test Expectations | E4 | plan kimliği yok | plan satırı yok |
+| DL-3 | sayım rolleri: depo yolunun profil parametreli genelleşmesi, cycle-counting profili ve 3 sistem rolü, 7 dilli ad ve açıklama; AC-16…AC-20, AC-29 | Owned Objects, Repo Scope, Runtime Constraints, Frontend File Contract, Validation Rules, Authorization Convention, Acceptance Criteria, Test Expectations | E4 | plan kimliği yok | plan satırı yok |
 | DL-4 | geri çağırma rolleri ve D-4 (DL-1 ve DL-3'e dayanır): recall-readiness profili ve 5 sistem rolü, C-5…C-8, AC-30 sorgusu, 7 dilli ad ve açıklama; AC-21…AC-26 | Owned Objects, Repo Scope, Runtime Constraints, Frontend File Contract, Validation Rules, Authorization Convention, Acceptance Criteria, Test Expectations | E4 | plan kimliği yok | plan satırı yok |
 | DL-5 | 3PL iş ortağı okuması (A-2), bekler: C-9 kuralı; iş ortağı ve 3PL modülleri kodda ve MOD-0179 sahibi hedef rolü adlandırınca; AC-27 | Repo Scope, Dependencies, Authorization Convention, Acceptance Criteria | E4 | plan kimliği yok | plan satırı yok |
 
@@ -691,9 +696,9 @@ DL-1 bu paketin çekirdek dilimidir. Sıra: DL-1 → DL-2 (MOD-0182 kodu gelince
 | Dilim | Engelleyen açık karar / bağımlılık |
 |---|---|
 | DL-1 | Kod kapısı (onay); FU31 DL-1 tabanı; K-11. Var olan kiracı kabulü K-12. Ship-to kısmı (`crm.account-ship-to.read` satırı) K-7 ve MOD-0149 DL-3b'yi bekler; `lookup-validation` kısmı beklemez (AC-6) |
-| DL-2 | MOD-0182 anahtarları ve `BARCODE-RFID` manifesti main'de; K-11, K-13. K-5 engellemez (dağılım kayıt 01 madde 2 + kayıt 03 T-2 ile sabit) |
-| DL-3 | K-3, K-4, K-6, K-11, K-14 |
-| DL-4 | K-1, K-6, K-11, K-14; DL-1 ve DL-3 |
+| DL-2 | MOD-0182 anahtarları ve `BARCODE-RFID` manifesti main'de; K-11, K-13. Var olan kiracı tetikleyicisi K-12. K-5 engellemez (dağılım kayıt 01 madde 2 + kayıt 03 T-2 ile sabit) |
+| DL-3 | K-3, K-4, K-6, K-11, K-14. Var olan kiracı tetikleyicisi K-12 (AC-29) |
+| DL-4 | K-1, K-6, K-11, K-14; DL-1 ve DL-3. Var olan kiracı tetikleyicisi K-12 (AC-25) |
 | DL-5 | K-2, K-11; `mdm.business-partners.*` (MOD-0049-FU01) ve `THIRD-PARTY-LOGISTICS` (MOD-0179) kodda |
 
 **Kararlar:**
@@ -702,12 +707,12 @@ DL-1 bu paketin çekirdek dilimidir. Sıra: DL-1 → DL-2 (MOD-0182 kodu gelince
 |---|---|---|---|---|---|
 | K-1 | Beş geri çağırma rolü var olan kiracılarda da açılsın mı? MOD-0177 §14.3 başlığı "only new tenants" (ROLE1) der | (a) evet, FU31 gibi hakkı olan her kiracıda · (b) hayır, yalnız yeni kiracılar | (a): MOD-0177-FU01 AC-30 canlı geçişte kiracı başına eksik rol arar; (b) bu eksikleri elle kapatmayı gerektirir. Karar MOD-0177 sahibinindir | MOD-0177 sahibi | DL-4 (TBD) |
 | K-2 | A-2'de `mdm.business-partners.read` hangi role gider? MOD-0179 §14 "3PL Operatörü" adlı rol önermez (satır 774-776: Entegrasyon sorumlusu, Stok / mutabakat sorumlusu, Depo yöneticisi) | MOD-0179 §14'teki üç rolden biri ya da birkaçı · yeni bir rol | Öneri yok; rol MOD-0179 profilinin parçası olacaksa DL-5 bir profil revizyonudur | MOD-0179 sahibi | DL-5 (TBD) |
-| K-3 | Sayım rolleri: (1) rol adları kesin mi? (MOD-0181 §14 "rol adları öneri"); (2) Viewer varsayılan okuma kuralıyla `cycle-count.variances.read` alır ve kör sayımı atlayabilir (MOD-0181 satır 484-486); (3) `cycle-count.variances.resolve` kayıt 02'ye göre `CycleCountApprover`'a gider, MOD-0181 satır 1002 "yalnız sorumlu" der | (1) paketteki kodlar ve 7 dilli adlar · başka adlar; (2) Viewer alır · Viewer'dan dışlanır (Q-10a deseni, `DefaultRolePermissionTemplate.cs` satırı ve MOD-0018 sahibinin kapsam sözü); (3) Onaylayıcı · Sayım sorumlusu · ikisi | (1) paketteki kodlar; (2) ve (3) için öneri yok — MOD-0181'in kuralıdır | MOD-0181 sahibi; (2) dışlama seçilirse MOD-0018 sahibi | MOD-0181 sahibi | DL-3 (TBD) |
+| K-3 | Sayım rolleri: (1) rol adları kesin mi? (MOD-0181 §14 "rol adları öneri"); (2) Viewer varsayılan okuma kuralıyla `cycle-count.variances.read` alır ve kör sayımı atlayabilir (MOD-0181 satır 484-486); (3) `cycle-count.variances.resolve` kayıt 02'ye göre `CycleCountApprover`'a gider, MOD-0181 satır 1002 "yalnız sorumlu" der | (1) paketteki kodlar ve 7 dilli adlar · başka adlar; (2) Viewer alır · Viewer'dan dışlanır (Q-10a deseni, `DefaultRolePermissionTemplate.cs` satırı ve MOD-0018 sahibinin kapsam sözü); (3) Onaylayıcı · Sayım sorumlusu · ikisi | (1) paketteki kodlar; (2) ve (3) için öneri yok — MOD-0181'in kuralıdır | MOD-0181 sahibi; (2) dışlama seçilirse MOD-0018 sahibi | DL-3 (TBD) |
 | K-4 | MOD-0181 §14 de "yalnız yeni kiracılar" yazar (satır 1008); kayıt 02 bu farkı sormadı. FU31'de aynı fark kaynak modül sahibinin onayını istedi (FU31 K-1) | (a) FU31 gibi hakkı olan her kiracı · (b) yalnız yeni kiracılar | (a); K-3 ile birlikte MOD-0181 sahibine sorulsun | MOD-0181 sahibi; MOD-0018 sahibi | DL-3 (TBD) |
 | K-5 | C-4 genişletmesi: dağılım kayıt 01 madde 2 ve kayıt 03 T-2 ile sabittir (Supervisor 17, Operator 2) ve DL-2 onunla yazılır. Soru yalnız genişletmedir: `WarehouseSupervisor`'a `scans.create` + `scan-events.read`, `WarehouseOperator`'a MOD-0182 "Depo çalışanı" önerisindeki `label-prints.read` / `.create` | (a) genişletme yok · (b) Supervisor'a iki anahtar (19) · (c) ayrıca Operator'a `label-prints.*` | Sahibin sözü gelirse ayrı paket revizyonu; gelmezse (a) yazılı kalır | MOD-0018 sahibi; bilgi MOD-0182 sahibi | Hiçbiri (bilgi; DL-2'yi engellemez) |
 | K-6 | 8 rolün kodları ve fr / es / zh / ar / ru açıklamaları | Paketteki kodlar ve adlar · başka metin | Kodlar paketteki gibi; beş dilin açıklama metni DL-3 / DL-4 kodundan önce pakete girer | MOD-0018 sahibi | DL-3, DL-4 (TBD) |
 | K-7 | `crm.account-ship-to.read` Görüntüleyici'ye gitsin mi? Bugünkü kodla manifeste girince varsayılan şablon ve CRM hak eşitlemesiyle gider; MOD-0149 ise anahtarı yalnız sevkiyat kullanıcısına verir (satır 388) ve CRM Viewer'a vermez (K-19, satır 951). FU31 Q-10a ile aynı desen | (a) Q-10a deseni: anahtar `EntitlementOnlyViewerPermissions` ve `ViewerAutoGrantExcludedPermissions`'a girer (yeni Viewer'da yok, hak eşitlemesinde Viewer'a gitmez; var olan Viewer satırlarının geri alınması ayrıca karar); bu, FU32'ye `DefaultRolePermissionTemplate.cs` satırı ekler ve MOD-0018 sahibinin kapsam sözünü de ister · (b) Görüntüleyici alır; MOD-0149 satır 388 / K-19 metni MOD-0149 sahibince düzeltilir | Öneri yok; karar MOD-0149 sahibinindir, (a) seçilirse kapsam genişlemesi MOD-0018 sahibinindir | MOD-0149 sahibi; (a) için MOD-0018 sahibi | DL-1'in ship-to kısmı (TBD) |
-| K-8 | Hedef tarih | — | TBD; dilim kapılarına bağlı | MOD-0018 sahibi | Onay öncesi |
+| K-8 | Hedef tarih | — | **Kapandı 2026-11-30 (kayıt 05 #6):** 2026-12-18 | MOD-0018 sahibi | Onay öncesi |
 | K-9 | Kayıt satırı `MOD-0018-FU32` | — | Ayrı değişiklikle yazılır ve onay satırından önce main'e girer | CT · Auth | Onay satırından önce |
 | K-10 | Eşitlemede token bayatlığı | (a) kabul: en çok 120 dakika (FU31 K-6 emsali) · (b) sürüm artışı | (a) | MOD-0018 sahibi | DL-1 başlamadan |
 | K-11 | FU32'nin yeni fiziksel silme yolları (çapraz kural satırları: genişletilmiş `RevokeModuleAsync` ve çapraz geçiş adım 4; sayım ve geri çağırma profillerinin plan / hak düşüşü silmeleri). FU31 kaydı 02 karar 7 fiziksel silmeyi "yalnız depo yolunda" kabul etti; AGENTS.md §6 "Silme yalnız soft delete" der | (a) bu yollarda soft delete (`IsDeleted`, `DeletedAt`; yeniden vermede silinmiş satırın canlandırılması, benzersiz dizin kısmi değil) · (b) açık istisna: FU31 karar 7'nin bu yollara genişletilmesi, denetim satırı her silmeden önce | Öneri yok; AGENTS.md §6 istisnası sahibin açık sözünü ister | MOD-0018 sahibi | DL-1, DL-2, DL-3, DL-4, DL-5 (TBD) |
