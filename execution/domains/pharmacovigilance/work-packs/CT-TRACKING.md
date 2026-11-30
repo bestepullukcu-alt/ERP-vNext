@@ -6,7 +6,7 @@ Artifact/ArtifactData aracı bu ortamda yok; kullanıcının verdiği claude.ai 
 
 ## Güncel odak
 
-- **Test:** İlk ACL NEG01 STOP/0geçerliçift korunur. R1 kaynak03 incelemesinde F1–F4 kapalı;0kritik/1engelleyici: kaynak uyuşmazlığı STOP kaydındaki tarihsel current bayrağı. Ortak ilk hata yolunda04 düzeltmesi; MEASUREMENTGO yok. Kaynak: `docs/records/audits/2026-11/pvg-acl-neg-r1-01/PREPARED-SOURCE-APPRAISAL-03.md`.
+- **Test:** İlk ACL NEG01 STOP/0geçerliçift korunur. R1 frozen04 bağımsız kaynak incelemesi UYGUN/F1–F5kapalı/0engel Rootbenimsedi; ayrı MEASUREMENTGO düzenlendi, exact8 teknikölçüm alıcıya verilecek. Bu kayıt anında runtime0/8; yayın/operationalkapalı. Kaynak: `docs/records/audits/2026-11/pvg-acl-neg-r1-01/MEASUREMENT-GO-01.md`.
 
 - **Belge:** S-86 üreticisinin gerçek require kapısı 0; normal v1.1 prompt kapısı keşif aracının CRLF/Git-LF kaynak hash farkını reddetti. Orijinal Git baytlarıyla dış kopyadan yeni keşif ve üretim araç-sürüm denetimi yapıldı, yöntem bağımsız UYGUN. v1.2 normal kapısı 0; ilk üretici teslimi statik incelemede reddedildi; R1 yalnız aynı PS1 düzeltmesidir. Kayıt: `docs/records/audits/2026-11/pvg-s86-dispatch-01/DOR-UPDATE-02.md`.
 
@@ -47,7 +47,7 @@ Bu özet alt işlerin durumunu sayar; tüm dilimlerin kabul edildiği veya opera
 
 ## Şimdi ve sırada
 
-- [ ] **Test: Windows ACL sekiz bağımsız negatif R1** — `WP-0230-DL12-ACL-NEG-01-R1` · `IN_PROGRESS`;paket03/haminceleme/Rootproof korunmuş;F5 tüm STOPdallarında current/lastverified ayrımı04 ile kapanacak. Bağımsızclosure ve ayrıMEASUREMENTGO bekler,ölçüm0/8. Kaynak: `docs/records/audits/2026-11/pvg-acl-neg-r1-01/PREPARED-SOURCE-APPRAISAL-03.md`.
+- [ ] **Test: Windows ACL sekiz bağımsız negatif R1** — `WP-0230-DL12-ACL-NEG-01-R1` · `IN_PROGRESS`;frozen04/hamUYGUN/Rootclosure ve ayrıMEASUREMENTGO korundu; exact8 RED/restoreGREEN ayrıişçiye verilecek,henüz0/8. Kaynak: `docs/records/audits/2026-11/pvg-acl-neg-r1-01/MEASUREMENT-GO-01.md`.
 
 - [ ] **Test: Windows ACL kaynak düzeltmesi R1** — `WP-0230-DL12-PREP-WIN-R1` · `IN_PROGRESS`; frozen author `c97efc9b3683f90dfa09650f9be875deb9b26cfc`, tekdosya localcommit/clean; final source02 ve normal ham kanıt bağımsız UYGUN. Hedef1/full456/exact35 Passed, zeroSkip/test0/known0; sekiz bağımsız negatif/restoreGREEN bekliyor, F henüz delivery dalında değil.
 
