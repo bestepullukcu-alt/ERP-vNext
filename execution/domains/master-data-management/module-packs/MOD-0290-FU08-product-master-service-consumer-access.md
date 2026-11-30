@@ -47,6 +47,8 @@ dependencies:
 >
 > **Değişen bölümler (tur 1 DÜZELT, [`2026-11-30-5e29d4f3-son-bakis.md`](../../../../docs/records/reviews/MOD-0290-FU08/2026-11-30-5e29d4f3-son-bakis.md)):** F-1 ad sözleşmesi §7 D-1'de tek tabloda, Auth bağımlılığı MOD-0033-FU03, ad eşleşme koşulu, AK-11; F-2 anahtar kapalıyken yeni hizmet kaydı yok (K-10, AC-11, AC-20), 401 / 403 gövdesi şema olaylarından (küresel sonuç işleyicisi kaldırıldı); F-3 ilke çözümü (§14, AC-21, sabotaj 16–17); F-4 BL-592 eşitliği (K-6, AC-1, AC-8, AK-10); F-5 satırlar taban `8954c1b6c`; F-6 dayanak listesi (§5); F-7 AC-11 / AC-19 istek biçimi; F-8 adlı testler, sabotaj 18–19; F-9 `MapInboundClaims = false`; F-10 tekrar önbelleği yok (§8, §12); F-11 S-1 kaydı, AK-6 açık; F-12 günlük bileşeni (§15); F-13 koruma testi değişmez (§5). Auth kulesi notları: §0.2 G-11, G-14, §7 D-1 / D-2, §23 sıra, AK-3, AK-11.
 >
+> **Değişen bölümler (tur 2 KOŞULLU, [`2026-11-30-852dde12-son-bakis.md`](../../../../docs/records/reviews/MOD-0290-FU08/2026-11-30-852dde12-son-bakis.md); taban `fe000297e`):** F-14 boş `AllowedAudience` metni (G-13, §7 D-1); F-15 adlar ad sözleşmesine atıfla (K-7, AC-2 / AC-3 / AC-17, §23), "eşleşme" tanımı (§7 D-1), AK-11 `Diten.Procurement`; F-16 iç denetleyici çıkarma düzeneği (K-10, §3, §5, AC-20, sabotaj 21); F-17 kurucu kuralı ve bileşim kökü koruması (K-10, §10, AC-22, sabotaj 22); F-18 AC-8 istek biçimi; F-19 ret nedeni taşıma, hata ayrıntısı sızmaz (§12, §15, AC-23, sabotaj 23–24).
+>
 > Otorite sırası: **Blueprint Excel** > Module Pack > [Domain Config](../domain-config.md) > `AGENTS.md` > `.antigravity/rules/`.
 
 ## 0. Kararlar
@@ -81,7 +83,7 @@ Taban ile origin/main `2cea20b67` arasında aşağıdaki dosyalardan yalnız `Pr
 | G-10 | Aktör kimliği NameIdentifier, yoksa `sub` | `.../Infrastructure/Security/ProductIdentityActorContext.cs:20-25` |
 | G-11 | Auth servis jetonu: RS256, 300 sn, claim'ler `sub` (istemci kimliği), `actor_type=service`, `service_name`, `tenant_id`, `jti`, `iat` (+ `iss`, `aud`, `nbf`, `exp`) | `services/Diten.AuthService/src/Diten.AuthService.Infrastructure/Services/ServiceIdentityTokenIssuer.cs:14, 45-53, 54-56` |
 | G-12 | Auth bugün yalnız `Diten.MDM` servis adına ve üç hedef kitleye jeton verir | `services/Diten.AuthService/src/Diten.AuthService.Application/Features/ServiceIdentityTokens/ServiceIdentityTokenAudiencePolicy.cs:5-17` |
-| G-13 | Bir istemci kimliğinin **tek** `AllowedAudience`'ı var; boşsa `TRUSTED_AUDIT_SOURCE_INGEST`'e çözülür; istenen hedef kitle ona eşit olmalı; kiracı izni yoksa 403; veriliş denetimi yazılamazsa jeton verilmez (503) | `.../Domain/Entities/ServiceClientIdentity.cs:7`; `ServiceIdentityTokenAudiencePolicy.cs:19-35`; `.../Handlers/CommandHandlers/IssueServiceIdentityTokenHandler.cs:71-98` |
+| G-13 | Bir istemci kimliğinin **tek** `AllowedAudience`'ı var; istenen hedef kitle ona eşit olmalı; kiracı izni yoksa 403; veriliş denetimi yazılamazsa jeton verilmez (503). **Boş değer:** yeni beyanda boş `AllowedAudience` doğrulayıcıda reddedilir ve Auth açılmaz; `TRUSTED_AUDIT_SOURCE_INGEST`'e çözülme yalnız önceden kalıcı kimlikte olur — ikisi de kapalı-başarısız | `.../Domain/Entities/ServiceClientIdentity.cs:7`; `.../Registry/ServiceClientRegistryValidator.cs:36, 67-68` (taban `fe000297e`); `ServiceIdentityTokenAudiencePolicy.cs:19-25`; `.../Registry/ServiceClientRegistryReconciler.cs:127`; `.../Handlers/CommandHandlers/IssueServiceIdentityTokenHandler.cs:71-98` |
 | G-13b | Beyan doğrulayıcısı, politika çifti olmayan istemci beyanında **Auth açılışını durdurur** | `.../ServiceIdentityTokens/Registry/ServiceClientRegistryValidator.cs:41-44` |
 | G-14 | İstemci kimliği istemci kodundan türetilir (`diten:auth:service-client:` + kod, SHA-256, sürüm 8). **Koşul:** bu türetme yalnız kayıt defteri uzlaştırıcısının oluşturduğu kimliklerde tutar; istemci kodu her ortamda birebir aynı olmalıdır | `.../Domain/Entities/ServiceClientIdentityIds.cs`; `.../Registry/ServiceClientRegistryReconciler.cs` |
 | G-15 | Alıcı deseni (Platform): hedef kitle başına bir şema, `MapInboundClaims = false`, tam 10 claim, `exp = nbf + 300`, RS256, yalnız açık anahtar, önceki anahtar süreli | `services/Diten.Platform/src/Diten.Platform.API/Security/TrustedServiceTokenValidationExtensions.cs:33-45, 62, 182-258, 273-312` |
@@ -107,19 +109,19 @@ Taban ile origin/main `2cea20b67` arasında aşağıdaki dosyalardan yalnız `Pr
 | K-7 | **Kabul eden uçlar ve izin listesi:** aşağıdaki tablo | En az yetki |
 | K-8 | **Doğrudan çağrı adresi:** `{MdmService:BaseUrl}/api/internal/v1/...`; geliştirmede `http://localhost:5059` (AGENTS.md §3). Gateway değişmez | Gateway yalnız kullanıcı jetonunu doğrular; iç yüzey gateway'e kapalı (G-22) |
 | K-9 | **Temsilci kullanıcı yok** (`X-Delegated-Authorization` v1'de yok); kullanıcı kimliği çağıranın kendi denetim kaydında kalır | S-1 ayrımı; BL-652 açık sorusu 2 (AK-4) |
-| K-10 | **Anahtar ve kayıt (F-2, tek yol):** `TrustedReferenceConsumer:Enabled` varsayılan `false`. `false` iken **hiçbir yeni hizmet kaydolmaz**: şema, ilkeler, gereksinim işleyicisi, iç yol adımı, kapsam seçicisi ve iç denetleyiciler yok; `ITrustedLegalEntityScopeProvider` bugünkü gibi doğrudan `PlatformTrustedLegalEntityScopeProviderClient`'tır. 401 / 403 gövdeleri küresel sonuç işleyicisiyle değil, **şemanın kendi `OnChallenge` / `OnForbidden` olaylarıyla** yazılır (yalnız bu şemayı adlandıran ilkelerde çalışır). `true` + eksik / geçersiz anahtar → açılış durur (G-15 deseni) | Kod dağıtımı davranışı **yapı gereği** değiştirmez (kayıt yoksa etki yok) ve bu DI kapsayıcısında ölçülebilir (AC-20). Açıkken küresel kalan tek bileşen kapsam seçicisidir; kullanıcı ilkesinde bugünkü istemciye geçer — AC-10 kullanıcı yolu testlerini iki kipte de koşar |
+| K-10 | **Anahtar ve kayıt (F-2, tek yol):** `TrustedReferenceConsumer:Enabled` varsayılan `false`. `false` iken **hiçbir yeni hizmet kaydolmaz**: şema, ilkeler, gereksinim işleyicisi, iç yol adımı, kapsam seçicisi ve iç denetleyiciler yok; `ITrustedLegalEntityScopeProvider` bugünkü gibi doğrudan `PlatformTrustedLegalEntityScopeProviderClient`'tır. **İç denetleyicileri çıkaran düzenek (F-16):** `TrustedReferenceConsumerControllerFeatureProvider : ControllerFeatureProvider` (`Api/Controllers/Internal/`), `Program.cs`'te `AddControllers().ConfigureApplicationPartManager(m => m.FeatureProviders.Add(...))` ile **her iki kipte** eklenir; `Enabled=false` iken `ControllerFeature.Controllers`'tan tam şu iki tipi çıkarır: `Diten.MdmService.Api.Controllers.Internal.InternalProductMasterController`, `Diten.MdmService.Api.Controllers.Internal.InternalLegalEntitiesController`; `true` iken hiçbir şey çıkarmaz. **Kurucu kuralı (F-17):** iç denetleyicilerin kurucuları yalnız her zaman kayıtlı hizmetlere bağlanır (`IMediator`, `IRequestCorrelation`); tüzel kişi filtresi `[TypeFilter]` ile çalışma anında kurulur ve yalnız her zaman kayıtlı `ILegalEntityRepository`'ye bağlanır; yeni tiplerde isteğe bağlı (varsayılanlı) `Diten.*` kurucu parametresi yok — çünkü bileşim kökü koruması bütün `ControllerBase` tiplerini yansımayla, özellik sağlayıcısından bağımsız tarar (`services/Diten.MdmService/tests/Diten.MdmService.Application.Tests/CompositionRootGuardTests.cs:41-45, 88-90`) ve kapalı kipte koşar. 401 / 403 gövdeleri küresel sonuç işleyicisiyle değil, **şemanın kendi `OnChallenge` / `OnForbidden` olaylarıyla** yazılır (yalnız bu şemayı adlandıran ilkelerde çalışır). `true` + eksik / geçersiz anahtar → açılış durur (G-15 deseni) | Kod dağıtımı davranışı **yapı gereği** değiştirmez (kayıt yoksa etki yok) ve bu DI kapsayıcısında ölçülebilir (AC-20). Açıkken küresel kalan tek bileşen kapsam seçicisidir; kullanıcı ilkesinde bugünkü istemciye geçer — AC-10 kullanıcı yolu testlerini iki kipte de koşar |
 | K-11 | **Golden Reference: `none`.** Ekran, form, liste ve yeni MediatR komutu / sorgusu yok; iç uçlar mevcut sorguları gönderir. Form alanı 0 → slim / compact sayımı uygulanmaz (`module-pack-standard.md` §3 "Sayim Kurali"); `data_mode` yalnız DataTable modülünde zorunlu | Golden Reference klasör düzeni yeni MediatR tipi doğmadığı için boş kalırdı; yeni tip gerekirse birebir uygulanır (§10) |
 | K-12 | **Jeton tekrarı (F-10):** `jti` tekrar önbelleği **yok** | Uçlar salt okur; jeton 300 sn yaşar, tek hedef kitlelidir ve kiracıya bağlıdır; çalınan jetonun tekrarı, sahibinin zaten yapabildiği okumaları 300 sn boyunca yineler, durum değiştirmez. Önbellek çok kopyalı MDM'de paylaşılan depo ister (yeni bağımlılık) ve getirisi bu riske göre düşük. Çağıranla MDM arası servis ağıdır |
 
-**K-7 izin listesi** (uç grubu × istemci; ✔ kabul, — 403; istemci adları §7 D-1):
+**K-7 izin listesi** (uç grubu × istemci; ✔ kabul, — 403; sütunlar §7 D-1 ad sözleşmesindeki istemcilerdir, ad burada tekrar yazılmaz):
 
-| Uç grubu | Uçlar | `svc-manufacturing` | `svc-supplychain` | `svc-goal` |
+| Uç grubu | Uçlar | İstemci 1 (§7 D-1) | İstemci 2 (§7 D-1) | İstemci 3 (§7 D-1) |
 |---|---|---|---|---|
 | `ProductMasterValidate` | `POST /api/internal/v1/product-master/validate` · `POST /api/internal/v1/product-master/skus/bulk-read` | ✔ (BOM) | ✔ (sevkiyat, iade, talep satırları) | ✔ (taslak kayıt; AK-3) |
 | `ProductMasterSearch` | `GET /api/internal/v1/product-master/stockable-items` | — | — | ✔ (taslak yazarken metinden kaleme; AK-3) |
 | `LegalEntityReference` | `GET /api/internal/v1/legal-entities/{id}/lookup-validation` | ✔ (G-18) | ✔ (BL-652, G-20) | — |
 
-AK-11 (`svc-procurement`) kabul edilirse bu tabloya bir sütun ve izin listesine bir satır eklenir: yeni paket revizyonu ve yeni onay.
+AK-11 (Procurement istemcisi) kabul edilirse bu tabloya bir sütun ve izin listesine bir satır eklenir: yeni paket revizyonu ve yeni onay.
 
 ## 1. Module Summary
 
@@ -151,6 +153,8 @@ MDM'ye ikinci bir giriş kapısı ekler: başka bir servis, kendi kullanıcısı
 | Kapsam | `TrustedConsumerLegalEntityScopeProvider` (servis ilkesi: 403 `LEGAL_ENTITY_SCOPE_FORBIDDEN`, K-6) · `ActorAwareLegalEntityScopeProvider` (seçici; yalnız açıkken kayıtlı) | yeni |
 | Uç (API) | `POST /api/internal/v1/product-master/validate` · `POST /api/internal/v1/product-master/skus/bulk-read` · `GET /api/internal/v1/product-master/stockable-items` · `GET /api/internal/v1/legal-entities/{legalEntityId:guid}/lookup-validation` | yeni, mevcut sorgular |
 | Denetleyici | `InternalProductMasterController` · `InternalLegalEntitiesController` | yeni |
+| Özellik sağlayıcı | `TrustedReferenceConsumerControllerFeatureProvider` (kapalıyken iki iç denetleyiciyi çıkarır, K-10) | yeni |
+| Ret işareti | `TrustedReferenceConsumerRefusal` (`HttpContext.Items` anahtarı + neden numaralandırması, §12) | yeni |
 | Seçenekler | `TrustedReferenceConsumerOptions` (`TrustedReferenceConsumer` bölümü) | yeni |
 | Komut / sorgu | — (yeni MediatR tipi yok, K-11) | — |
 | İzin anahtarı | — (yeni anahtar yok; manifest değişmez) | — |
@@ -185,6 +189,8 @@ Yeni:
 - `services/Diten.MdmService/src/Diten.MdmService.Api/Controllers/Internal/InternalProductMasterController.cs` (yeni)
 - `services/Diten.MdmService/src/Diten.MdmService.Api/Controllers/Internal/InternalLegalEntitiesController.cs` (yeni)
 - `services/Diten.MdmService/src/Diten.MdmService.Api/Controllers/Internal/TrustedConsumerLegalEntityContextFilter.cs` (yeni)
+- `services/Diten.MdmService/src/Diten.MdmService.Api/Controllers/Internal/TrustedReferenceConsumerControllerFeatureProvider.cs` (yeni)
+- `services/Diten.MdmService/src/Diten.MdmService.Infrastructure/Authorization/TrustedReferenceConsumerRefusal.cs` (yeni)
 - `services/Diten.MdmService/tests/Diten.MdmService.Api.Tests/TrustedReferenceConsumerHttpTests.cs` (yeni)
 - `services/Diten.MdmService/tests/Diten.MdmService.Api.Tests/TrustedReferenceConsumerCompositionTests.cs` (yeni)
 - `services/Diten.MdmService/tests/Diten.MdmService.Application.Tests/Authorization/TrustedReferenceConsumerTokenContractTests.cs` (yeni)
@@ -221,6 +227,7 @@ Değişen:
 - `services/Diten.MdmService/tests/Diten.MdmService.Application.Tests/Authorization/TrustedLegalEntityScopeDelegatedTokenForwardingTests.cs`
 - `services/Diten.MdmService/tests/Diten.MdmService.Application.Tests/Authorization/LegalEntitiesControllerPermissionTests.cs`
 - `services/Diten.MdmService/tests/Diten.MdmService.Api.Tests/ProductMasterS4HttpTests.cs`
+- `services/Diten.MdmService/tests/Diten.MdmService.Application.Tests/CompositionRootGuardTests.cs`
 - `services/Diten.Platform/src/Diten.Platform.API/Security/TrustedServiceTokenValidationExtensions.cs`
 - `services/Diten.Platform/src/Diten.Platform.API/Security/TrustedLegalEntityScopeRequestExecutor.cs`
 - `services/Diten.Platform/src/Diten.Platform.API/Security/TrustedLegalEntityScopeCredentialAuthenticator.cs`
@@ -264,11 +271,13 @@ Değişen:
 | İstemci 1 | kod `svc-manufacturing` · servis adı `Diten.Manufacturing` · `sub` = `FromClientCode("svc-manufacturing")` | Auth beyanı; MDM izin listesi |
 | İstemci 2 | kod `svc-supplychain` · servis adı `Diten.SupplyChain` · `sub` = `FromClientCode("svc-supplychain")` | Auth beyanı; MDM izin listesi |
 | İstemci 3 | kod `svc-goal` · servis adı `Diten.GOAL` · `sub` = `FromClientCode("svc-goal")` | Auth beyanı; MDM izin listesi (AK-3) |
-| `AllowedAudience` | her yeni istemcide **açıkça** `TRUSTED_MDM_REFERENCE_CONSUMER` — boş bırakılırsa Auth eski davranışla `TRUSTED_AUDIT_SOURCE_INGEST`'e çözer (G-13) ve MDM 401 döner; FU03 AC-5 boş değeri reddeder (403) | Auth beyanı |
+| `AllowedAudience` | her yeni istemcide **açıkça** `TRUSTED_MDM_REFERENCE_CONSUMER`. Boş değerli yeni beyan doğrulayıcıda reddedilir ve Auth açılmaz (`ServiceClientRegistryValidator.cs:36, 67-68`); `TRUSTED_AUDIT_SOURCE_INGEST`'e çözülme yalnız önceden kalıcı kimlikte olur (`ServiceIdentityTokenAudiencePolicy.cs:19-25`, `ServiceClientRegistryReconciler.cs:127`) ve o jeton MDM'de 401 alır — iki yol da kapalı-başarısız (G-13) | Auth beyanı |
 | Değişmeyen | `Diten.MDM` çiftleri | Auth |
 | MDM şema adı | `MdmTrustedReferenceConsumer` (yalnız MDM içi, paylaşılmaz) | MDM |
 
 `sub` değerleri MDM izin listesinde Guid sabitidir ve `ServiceClientIdentityIds.FromClientCode(istemci kodu)` ile türetilir (G-14); **istemci kodu değişirse `sub` değişir**. Türetme yalnız kayıt defteri uzlaştırıcısının oluşturduğu kimliklerde tutar; istemci kodu her ortamda birebir aynı yazılır.
+
+**"Eşleşme" tanımı:** MDM izin listesindeki her (istemci kodu, servis adı, hedef kitle) üçlüsü FU03 onaylı sürümünün politika çiftlerinde ve istemci tablosunda **birebir aynı yazımla** bulunur — yani MDM izin listesi FU03 onaylı çiftlerinin birebir yazılmış **alt kümesidir**. FU03'teki fazla çiftler (ör. AK-11 Procurement istemcisi) onayı durdurmaz; MDM izin listesinde olmadıkları için MDM'de 403 `SERVICE_CONSUMER_NOT_ALLOWED` kalırlar.
 
 **Eşleşme durumu:** Auth kulesinin MOD-0033-FU03 taslağı (commit `84fcc654f`, sha256 `6fd9773a…`, `draft`) aynı adları taşır (2026-11-30 teyidi; FU03 satır 80-86). **Koşul: FU03'ün onaylı sürümündeki adlarla eşleşme kule tarafından doğrulanmadan bu paket onaya, DL-1 dağıtıma gitmez** (taslak teyidi geldi; FU03 onaylanınca son kontrol).
 
@@ -299,7 +308,7 @@ MDM 5059, Gateway 5000, Web 5001 (AGENTS.md §3). İç yüzey **yalnız servis a
 
 ## 10. Backend File Convention
 
-Golden Reference (`GoldenReferenceSlim` / `GoldenReferenceCompact`) klasör düzeni bu pakette **boş kalır**: yeni Command, Query, Handler, Validator ya da `{Module}Models.cs` yok (K-11). İç denetleyiciler mevcut sorguları (`ValidateProductMasterRefsQuery`, `BulkReadProductMasterSkusQuery`, `SearchProductMasterStockableItemsQuery`, `ValidateLegalEntityReferenceQuery`) gönderir ve cevabı kullanıcı denetleyicisiyle **aynı biçimde** döner (ürün uçlarında sözleşmenin çıplak JSON'u ve `Error` biçimi; tüzel kişi ucunda MDM `Response<T>` zarfı, `CustomBaseController.CreateActionResultInstance`). Gövde okuma ve 413 kuralı `ProductMasterController.cs:82-111` ile aynıdır; `ProductMasterController.cs`'e dokunulmaz — iç denetleyicide aynı kuralla yazılır ve iki yolun aynı cevabı verdiği ölçülür (AC-12).
+Golden Reference (`GoldenReferenceSlim` / `GoldenReferenceCompact`) klasör düzeni bu pakette **boş kalır**: yeni Command, Query, Handler, Validator ya da `{Module}Models.cs` yok (K-11). İç denetleyiciler mevcut sorguları (`ValidateProductMasterRefsQuery`, `BulkReadProductMasterSkusQuery`, `SearchProductMasterStockableItemsQuery`, `ValidateLegalEntityReferenceQuery`) gönderir ve cevabı kullanıcı denetleyicisiyle **aynı biçimde** döner (ürün uçlarında sözleşmenin çıplak JSON'u ve `Error` biçimi; tüzel kişi ucunda MDM `Response<T>` zarfı, `CustomBaseController.CreateActionResultInstance`). Gövde okuma ve 413 kuralı `ProductMasterController.cs:82-111` ile aynıdır; `ProductMasterController.cs`'e dokunulmaz — iç denetleyicide aynı kuralla yazılır ve iki yolun aynı cevabı verdiği ölçülür (AC-12). İç denetleyici kurucuları yalnız her zaman kayıtlı hizmetlere bağlanır (K-10 kurucu kuralı; AC-22).
 
 ```text
 services/Diten.MdmService/src/
@@ -339,7 +348,11 @@ Doğrulanan "alanlar" istek başlıkları ve jeton claim'leridir. Adlar §7 D-1.
 | Kapsam (`Enforced` kiracı, ürün okuması) | — | K-6 | 403 `LEGAL_ENTITY_SCOPE_FORBIDDEN` |
 | Gövde, sorgu dizgesi | — | Sözleşmenin bugünkü kuralları | Sözleşme kodları (400, 413, 404, 503) |
 
-401 / 403 gövdesi şemanın `OnChallenge` / `OnForbidden` olaylarından: `{ "code": "...", "correlationId": "..." }`, `application/problem+json`; 401'de `WWW-Authenticate: Bearer error="invalid_token"`. Kodlar makine içindir; kullanıcı metni çağıranın yerelleştirilmiş iletisidir. Ret nedeni yalnız günlükte, değer olmadan.
+**401 / 403 cevabı ve ret nedeni (F-19, tek mekanizma):**
+- **Ret işareti:** reddeden bileşen nedeni `HttpContext.Items[TrustedReferenceConsumerRefusal.Key]`'e tek bir numaralandırma değeri olarak yazar (`Token` · `Allowlist` · `Tenant` · `LegalEntity` · `Scope` · `Contract`): şemanın `OnAuthenticationFailed` / `OnTokenValidated` başarısızlığı → `Token`; yetki işleyicisi `context.Fail()`'den önce → `Allowlist` ya da `Tenant`; tüzel kişi filtresi → `LegalEntity`; servis kapsam sağlayıcısı → `Scope`. Başka taşıma yolu (claim, başlık, istisna iletisi) kullanılmaz.
+- **Okuyanlar:** `OnForbidden` 403 gövdesinin kodunu işaretten seçer (`Allowlist` → `SERVICE_CONSUMER_NOT_ALLOWED`, `Tenant` → `SERVICE_CONSUMER_NOT_ALLOWED`; işaret yoksa da `SERVICE_CONSUMER_NOT_ALLOWED`); günlük ara katmanı (§15) ret nedeni sınıfını işaretten yazar, işaret yoksa durum kodundan `contract`.
+- **Hata ayrıntısı sızmaz:** şema `IncludeErrorDetails = false`; `OnChallenge` gövdeyi kendisi yazar ve `context.HandleResponse()` çağırır (çerçevenin varsayılan meydan okuması çalışmaz). `WWW-Authenticate` tam olarak: jeton yoksa `Bearer`, jeton geçersizse `Bearer error="invalid_token"` — **`error_description` ve `error_uri` hiç yok**.
+- **Gövde:** `{ "code": "...", "correlationId": "..." }`, `application/problem+json`; başka alan yok. Kodlar makine içindir; kullanıcı metni çağıranın yerelleştirilmiş iletisidir. Ret nedeninin ayrıntısı yalnız günlükte, değer olmadan.
 
 ## 13. Failure Path to Verify
 
@@ -399,7 +412,7 @@ Paketin yazma komutu **yok**: dört iç uç yalnız okur ve mevcut sorguları g�
 
 **Güvenlik izi (denetim kaydı değil):**
 - **Jeton verilişi** Auth'ta denetlenir; kayıt yazılamazsa jeton verilmez (K2; G-13).
-- **MDM günlük satırı (F-12):** yazan bileşen `TrustedReferenceConsumerAuthenticationMiddleware` (katman: `Diten.MdmService.Infrastructure/Middleware`, hatta `UseTenantResolution`'dan önce). `await next()` çevresindeki `try/finally`'de, cevap durum koduyla **her** iç yol isteği için tam bir satır yazar — başarı, 400 (kiracı ara katmanı, tüzel kişi filtresi), 401 (şema), 403 (işleyici, kapsam), 404, 413, 5xx ve yakalanmamış istisna (500 olarak) dahil. Olay `mdm.trusted-consumer.request`; alanlar `serviceName`, `sub`, `tenantId` (jetondan, doğrulanmışsa), uç grubu, `legalEntityId` (varsa), durum kodu, ret nedeni sınıfı (`token` · `allowlist` · `tenant` · `legal-entity` · `scope` · `contract`), `correlationId`. Günlükçü kategorisi `Diten.MdmService.TrustedReferenceConsumer`; 2xx `Information`, diğerleri `Warning`. Jeton, `Authorization` başlığı, gövde, gizli değer yazılmaz. `Enabled=false` iken bileşen kayıtlı değildir, satır yazılmaz.
+- **MDM günlük satırı (F-12):** yazan bileşen `TrustedReferenceConsumerAuthenticationMiddleware` (katman: `Diten.MdmService.Infrastructure/Middleware`, hatta `UseTenantResolution`'dan önce). `await next()` çevresindeki `try/finally`'de, cevap durum koduyla **her** iç yol isteği için tam bir satır yazar — başarı, 400 (kiracı ara katmanı, tüzel kişi filtresi), 401 (şema), 403 (işleyici, kapsam), 404, 413, 5xx ve yakalanmamış istisna (500 olarak) dahil. Olay `mdm.trusted-consumer.request`; alanlar `serviceName`, `sub`, `tenantId` (jetondan, doğrulanmışsa), uç grubu, `legalEntityId` (varsa), durum kodu, ret nedeni sınıfı (`token` · `allowlist` · `tenant` · `legal-entity` · `scope` · `contract`; `HttpContext.Items` ret işaretinden, §12), `correlationId`. Günlükçü kategorisi `Diten.MdmService.TrustedReferenceConsumer`; 2xx `Information`, diğerleri `Warning`. Jeton, `Authorization` başlığı, gövde, gizli değer yazılmaz. `Enabled=false` iken bileşen kayıtlı değildir, satır yazılmaz.
 - **Kaydın denetimi** çağıranda kalır (K-9).
 
 ## 16. Gateway / API Routing Decision
@@ -415,13 +428,18 @@ Karar: Gateway değişikliği **gereksiz**.
 Aksi yazılmadıkça istekler geçerli `X-Tenant-Id` taşır; adlar §7 D-1.
 
 - [ ] AC-1 (zorunlu) — DL-1: **`Preparation` kipteki kiracıda** izin listesindeki istemcinin geçerli servis jetonuyla `POST /api/internal/v1/product-master/validate` ve `.../skus/bulk-read` 200; cevap, aynı gövdeyle kullanıcı ucunun cevabıyla bayt düzeyinde aynı (yalnız `correlationId` hariç). `Enforced` kiracıdaki davranış AC-8'dedir.
-- [ ] AC-2 (zorunlu) — DL-1: `svc-goal` jetonuyla `GET /api/internal/v1/product-master/stockable-items` 200 (`Preparation` kiracı); `svc-manufacturing` ve `svc-supplychain` ile 403 `SERVICE_CONSUMER_NOT_ALLOWED`.
-- [ ] AC-3 (zorunlu) — DL-1: `GET /api/internal/v1/legal-entities/{id}/lookup-validation` `svc-manufacturing` ve `svc-supplychain` ile kiracının etkin tüzel kişisi için 200, bilinmeyen / pasif / başka kiracınınki için 404; `svc-goal` ile 403.
+- [ ] AC-2 (zorunlu) — DL-1: §7 D-1 İstemci 3'ün jetonuyla `GET /api/internal/v1/product-master/stockable-items` 200 (`Preparation` kiracı); İstemci 1 ve İstemci 2 ile 403 `SERVICE_CONSUMER_NOT_ALLOWED` (K-7).
+- [ ] AC-3 (zorunlu) — DL-1: `GET /api/internal/v1/legal-entities/{id}/lookup-validation` §7 D-1 İstemci 1 ve İstemci 2 ile kiracının etkin tüzel kişisi için 200, bilinmeyen / pasif / başka kiracınınki için 404; İstemci 3 ile 403 (K-7).
 - [ ] AC-4 (zorunlu) — DL-1: §13'teki her jeton kusuru (yanlış hedef kitle, issuer, anahtar, algoritma, süre, `exp ≠ nbf + 300`, fazla / eksik / çift claim, `actor_type ≠ service`, penceresi geçmiş önceki anahtar) 401 `SERVICE_TOKEN_INVALID`; sorgu çalışmaz.
 - [ ] AC-5 (zorunlu) — DL-1: izin listesinde olmayan servis adı ve doğru servis adı + yanlış `sub` 403 `SERVICE_CONSUMER_NOT_ALLOWED`.
 - [ ] AC-6 (zorunlu) — DL-1: A kiracısı jetonu + `X-Tenant-Id` B → 400 "Tenant mismatch"; B'nin hiçbir verisi cevaba girmez; başlıksız istek jetonun kiracısını kullanır.
 - [ ] AC-7 (zorunlu) — DL-1: başka kiracının tüzel kişisi `X-Legal-Entity-Id`'de ve var olmayan tüzel kişi aynı 404 `LEGAL_ENTITY_CONTEXT_NOT_REFERENCEABLE`; başlık yok / bozuk / çift 400 `LEGAL_ENTITY_CONTEXT_REQUIRED`.
-- [ ] AC-8 (zorunlu) — DL-1: **`Enforced` kiracıda** servis jetonuyla ürün kapsamı isteyen her okuma (`validate`'teki ürün satırları, `bulk-read`, `stockable-items`) 403 `LEGAL_ENTITY_SCOPE_FORBIDDEN` — kullanıcı yolunun BL-592 kapısındaki retle aynı kod (`ProductMasterS4HttpTests.cs:844-860` eşlemesi); malzeme kalemi okumaları kullanıcı yoluyla aynı cevabı verir; Platform kapsam istemcisi **hiç çağrılmaz** (test çifti çağrı sayısı 0); servis yolu, aynı kiracıda kullanıcı yolunun reddettiği hiçbir ürünü döndürmez.
+- [ ] AC-8 (zorunlu) — DL-1: **`Enforced` kiracıda**, geçerli servis jetonu, `X-Tenant-Id` ve kiracının etkin tüzel kişisi `X-Legal-Entity-Id`'de iken istek biçimine göre:
+  - `POST .../validate` gövdesinde en az bir **kalem dışı** kimlik (GSKU / LSKU / Bitmiş Ürün ya da Global Ürün) → 403 `LEGAL_ENTITY_SCOPE_FORBIDDEN`;
+  - `POST .../skus/bulk-read` `skuIds` içinde en az bir kalem dışı kimlik → 403 `LEGAL_ENTITY_SCOPE_FORBIDDEN`;
+  - `GET .../stockable-items` `skuLevel` ve `materialType` olmadan ya da `skuLevel` ≠ `Item` (handler'ın `itemsOnly = false` dalı, `ProductMasterQueryHandler.cs:177`) → 403 `LEGAL_ENTITY_SCOPE_FORBIDDEN`;
+  - **yalnız kalem içeren** istekler — kalem kimliğinden oluşan `validate` / `bulk-read` gövdesi ve `stockable-items?skuLevel=Item` ya da `materialType` dolu (`itemsOnly = true`) — 200 ve cevap kullanıcı yolunun aynı istekteki cevabıyla aynı (`ProductMasterS4HttpTests.cs:826-842`, `S4_FIX1_B1_Item_reads_do_not_ask_the_product_scope`).
+  Kod, kullanıcı yolunun BL-592 kapısındaki retle aynıdır (`ProductMasterS4HttpTests.cs:844-860` eşlemesi); Platform kapsam istemcisi **hiç çağrılmaz** (test çifti çağrı sayısı 0); servis yolu aynı kiracıda kullanıcı yolunun reddettiği hiçbir ürünü döndürmez.
 - [ ] AC-9 (zorunlu) — DL-1: kullanıcı jetonu (izinli) dört iç uçta 401; servis jetonu `/api/product-master/*` ve `/api/legal-entities/*` uçlarında 401.
 - [ ] AC-10 (zorunlu) — DL-1: kullanıcı yolu değişmez — `git diff` `ProductMasterController.cs`, `LegalEntitiesController.cs`, `TenantResolutionMiddleware.cs`, `PermissionAuthorizationHandler.cs`, `PermissionPolicyProvider.cs`, `PlatformTrustedLegalEntityScopeProviderClient.cs` için boş; `ProductMasterS4HttpTests`, `LegalEntitiesControllerPermissionTests`, `TrustedLegalEntityScopeDelegatedTokenForwardingTests` değişmeden yeşil, **hem `Enabled=false` hem `Enabled=true`** barındırıcıda; kullanıcı yolunda `X-Legal-Entity-Id` iki kipte de yok sayılır (`TrustedReferenceConsumerHttpTests.User_path_ignores_the_legal_entity_header_when_enabled`).
 - [ ] AC-11 (zorunlu) — DL-1: `Enabled=false` iken geçerli servis jetonu + geçerli `X-Tenant-Id` ile dört iç rota 404; aynı istek `X-Tenant-Id`'siz 400 "Missing Tenant". `Enabled=true` + eksik / özel / < 2048 bit anahtar açılışı adlı hatayla durdurur (değer yazılmaz).
@@ -430,11 +448,13 @@ Aksi yazılmadıkça istekler geçerli `X-Tenant-Id` taşır; adlar §7 D-1.
 - [ ] AC-14 (zorunlu) — DL-1: pakette `.cshtml`, JS, resx, manifest ya da izin anahtarı değişikliği yok; yeni MediatR tipi yok.
 - [ ] AC-15 (zorunlu) — DL-1: §15'teki her durum sınıfı (2xx, 400, 401, 403, 404, 413, 500) için iç yol isteği tam bir `mdm.trusted-consumer.request` satırı üretir; satırda jeton dizgesi ve gövde işareti 0 kez geçer.
 - [ ] AC-16 (zorunlu) — DL-1: §18 sabotajlarının her biri adlı testte kırmızı, geri alınca yeşil; `git status --porcelain` boş.
-- [ ] AC-17 (zorunlu) — DL-2: pilot ortamda Auth'un **gerçek** verdiği jetonla (elle üretilmiş değil), geçerli `X-Tenant-Id` ile, `svc-manufacturing` ve `svc-supplychain` için AC-1 (pilot kiracı `Preparation` ise) ve AC-3 yeşil; jetonun `sub`'ı izin listesindeki sabitle aynı; pilot kiracının kapsam kipi ölçülür ve kayda yazılır.
+- [ ] AC-17 (zorunlu) — DL-2: pilot ortamda Auth'un **gerçek** verdiği jetonla (elle üretilmiş değil), geçerli `X-Tenant-Id` ile, §7 D-1 İstemci 1 ve İstemci 2 için AC-1 (pilot kiracı `Preparation` ise) ve AC-3 yeşil; jetonun `sub`'ı izin listesindeki sabitle aynı; pilot kiracının kapsam kipi ölçülür ve kayda yazılır.
 - [ ] AC-18 (zorunlu) — DL-2: pilot kiracıda `mdm.product-master.read` ve `mdm.legal-entities.read` **olmayan** gerçek kullanıcı, çağıranın kaydını (BOM ya da sevkiyat) yazabilir — çağıran kulesinin ölçümü; MDM tarafı iç uç günlüğüyle doğrulanır.
 - [ ] AC-19 (zorunlu) — DL-2: geri dönüş provası: `Enabled=false` + yeniden başlatma sonrası geçerli servis jetonu ve `X-Tenant-Id` ile iç rotalar 404 (başlıksız 400 "Missing Tenant"), çağıran fail-closed 503, sıfır yazım; `Enabled=true` ile geri gelir.
-- [ ] AC-20 (zorunlu) — DL-1: `Enabled=false` barındırıcının DI kapsayıcısında `TrustedReferenceConsumer*`, `TrustedConsumer*`, `ActorAwareLegalEntityScopeProvider` tiplerinden hiçbiri kayıtlı değil; `ITrustedLegalEntityScopeProvider` `PlatformTrustedLegalEntityScopeProviderClient`'a çözülür; `IAuthenticationSchemeProvider` `MdmTrustedReferenceConsumer`'ı bilmez; `IAuthorizationMiddlewareResultHandler` çerçevenin varsayılanıdır (`TrustedReferenceConsumerCompositionTests`).
+- [ ] AC-20 (zorunlu) — DL-1: `Enabled=false` barındırıcının DI kapsayıcısında `TrustedReferenceConsumer*`, `TrustedConsumer*`, `ActorAwareLegalEntityScopeProvider` tiplerinden hiçbiri kayıtlı değil; `ITrustedLegalEntityScopeProvider` `PlatformTrustedLegalEntityScopeProviderClient`'a çözülür; `IAuthenticationSchemeProvider` `MdmTrustedReferenceConsumer`'ı bilmez; `IAuthorizationMiddlewareResultHandler` çerçevenin varsayılanıdır; `ApplicationPartManager.PopulateFeature(ControllerFeature)` sonucunda `InternalProductMasterController` ve `InternalLegalEntitiesController` **yok**, `TrustedReferenceConsumerControllerFeatureProvider` `FeatureProviders` listesinde **var**; `EndpointDataSource`'ta `/api/internal/v1/product-master` ya da `/api/internal/v1/legal-entities` ile başlayan rota yok. `Enabled=true` barındırıcıda iki denetleyici ve dört rota var (`TrustedReferenceConsumerCompositionTests`).
 - [ ] AC-21 (zorunlu) — DL-1: `Enabled=true` barındırıcıda `IAuthorizationPolicyProvider.GetPolicyAsync("TrustedReferenceConsumer:{Grup}")` üç grubun her biri için null değil; `AuthenticationSchemes` tam `["MdmTrustedReferenceConsumer"]`; gereksinimler `DenyAnonymousAuthorizationRequirement` + `TrustedReferenceConsumerRequirement`, `PermissionRequirement` yok; kullanıcının `platform_admin` jetonu dört iç uçta 401 (`TrustedReferenceConsumerHttpTests.A_platform_admin_user_token_is_refused_on_every_internal_endpoint`).
+- [ ] AC-22 (zorunlu) — DL-1: `CompositionRootGuardTests` (`EveryControllerConstructorParameter_IsResolvableFromTheProductionContainer`, `EveryOptionalDitenDependency_IsRegisteredInTheProductionContainer`; `:41-52`) **değişmeden ve `Enabled=false` varsayılanıyla** yeşil — iki iç denetleyici yansımayla taranır (`:88-90`) ve kurucuları yalnız her zaman kayıtlı hizmetlere bağlıdır; yeni tiplerde isteğe bağlı `Diten.*` kurucu parametresi yok.
+- [ ] AC-23 (zorunlu) — DL-1: geçersiz jetonla 401 cevabında `WWW-Authenticate` tam `Bearer error="invalid_token"`, jetonsuz istekte tam `Bearer`; hiçbir 401 / 403 cevabında `error_description` ya da `error_uri` yok ve gövde yalnız `code` + `correlationId` taşır; izin listesi retinde 403 gövde kodu `SERVICE_CONSUMER_NOT_ALLOWED` ve günlük satırının ret nedeni `allowlist`, kiracı eşitsizliği retinde günlük `tenant`, jeton retinde `token`, tüzel kişi retinde `legal-entity`, kapsam retinde `scope` (`TrustedReferenceConsumerHttpTests.Refusal_reasons_reach_the_body_and_the_log_line`, `...Challenges_carry_no_error_description`).
 
 ## 18. Test Expectations
 
@@ -442,8 +462,9 @@ Aksi yazılmadıkça istekler geçerli `X-Tenant-Id` taşır; adlar §7 D-1.
 
 | Test | Ölçer |
 |---|---|
-| `TrustedReferenceConsumerHttpTests` (yeni, Api.Tests) | AC-1…AC-12, AC-15, AC-21 (HTTP) |
-| `TrustedReferenceConsumerCompositionTests` (yeni, Api.Tests) | AC-20, AC-21 (ilke çözümü) |
+| `TrustedReferenceConsumerHttpTests` (yeni, Api.Tests) | AC-1…AC-12, AC-15, AC-21 (HTTP), AC-23 |
+| `TrustedReferenceConsumerCompositionTests` (yeni, Api.Tests) | AC-20 (kayıt, özellik, rota), AC-21 (ilke çözümü) |
+| `CompositionRootGuardTests` (mevcut, değişmez) | AC-22 |
 | `TrustedReferenceConsumerTokenContractTests` (yeni) | Claim kümesi, zaman, algoritma, issuer, anahtar döndürme penceresi |
 | `TrustedReferenceConsumerAllowlistTests` (yeni) | İzin listesi K-7 ile birebir; `sub` sabitleri `ServiceClientIdentityIds` algoritmasıyla yeniden hesaplanınca aynı |
 | `TrustedReferenceConsumerAuthorizationHandlerTests` (yeni) | İşleyici tek başına: kullanıcı kimliği (kimlik doğrulama türü farklı) reddedilir; `tenant_id ≠ TenantContext` reddedilir |
@@ -454,7 +475,7 @@ Aksi yazılmadıkça istekler geçerli `X-Tenant-Id` taşır; adlar §7 D-1.
 | # | Sabotaj | Kırmızı olan test |
 |---|---|---|
 | 1 | `ValidAudience` denetimini kaldır | `TrustedReferenceConsumerTokenContractTests.A_token_for_another_audience_is_refused` (AC-4) |
-| 2 | İzin listesini "her servis adı geçer" yap | `TrustedReferenceConsumerHttpTests.A_service_outside_the_allowlist_is_forbidden` (AC-5), `...Manufacturing_cannot_search_stockable_items` (AC-2) |
+| 2 | İzin listesini "her servis adı geçer" yap | `TrustedReferenceConsumerHttpTests.A_service_outside_the_allowlist_is_forbidden` (AC-5), `...A_closed_endpoint_group_is_forbidden_for_an_allowed_client` (AC-2) |
 | 3 | `sub` sabitlemesini kaldır | `TrustedReferenceConsumerHttpTests.The_right_service_name_with_the_wrong_sub_is_forbidden` (AC-5) |
 | 4 | Hat adımını kaldır | `TrustedReferenceConsumerHttpTests.A_token_for_tenant_A_with_header_B_is_a_tenant_mismatch` (AC-6) |
 | 5 | İşleyicideki `tenant_id == TenantContext` denetimini kaldır | `TrustedReferenceConsumerAuthorizationHandlerTests.A_token_tenant_other_than_the_context_tenant_fails` |
@@ -473,6 +494,10 @@ Aksi yazılmadıkça istekler geçerli `X-Tenant-Id` taşır; adlar §7 D-1.
 | 18 | `PreviousValidUntilUtc` denetimini kaldır | `TrustedReferenceConsumerTokenContractTests.A_previous_key_token_is_refused_after_its_window` (AC-4) |
 | 19 | `ValidateIssuer`'ı kapat | `TrustedReferenceConsumerTokenContractTests.A_token_from_another_issuer_is_refused` (AC-4) |
 | 20 | Kapsam seçicisini ya da şemayı `Enabled` denetiminin dışına taşı | `TrustedReferenceConsumerCompositionTests.Nothing_new_is_registered_when_disabled` (AC-20) |
+| 21 | `TrustedReferenceConsumerControllerFeatureProvider`'ı ekleme ya da kapalıyken bir denetleyiciyi çıkarmasın | `TrustedReferenceConsumerCompositionTests.Internal_controllers_are_not_in_the_feature_when_disabled` (AC-20) |
+| 22 | Bir iç denetleyici kurucusuna yalnız açıkken kayıtlı bir hizmet (ör. `TrustedReferenceConsumerAllowlist`) ekle | `CompositionRootGuardTests.EveryControllerConstructorParameter_IsResolvableFromTheProductionContainer` (AC-22) |
+| 23 | Şemada `IncludeErrorDetails = true` ya da `OnChallenge`'dan `HandleResponse()`'u kaldır | `TrustedReferenceConsumerHttpTests.Challenges_carry_no_error_description` (AC-23) |
+| 24 | Yetki işleyicisi ret işaretini yazmasın | `TrustedReferenceConsumerHttpTests.Refusal_reasons_reach_the_body_and_the_log_line` (AC-23) |
 
 Derleme: `dotnet build` MDM çözümü ve gateway testleri; MDM testleri CI'da (`.github/workflows/service-tests.yml`). Tarayıcı / RESX / DataTable doğrulayıcısı uygulanmaz.
 
@@ -495,6 +520,7 @@ Sayfa yok; yardım metni ve tur yok ("tur yok").
 - [x] Teslim dilimleri, kanıt seviyesi, plan sütunları
 - [x] S-1 karar kaydı bağlandı (`mdm-service-consumer-split-owner-decision-01.md`)
 - [x] İnceleme turu 1 (DÜZELT) bulguları F-1…F-13 işlendi
+- [x] İnceleme turu 2 (KOŞULLU) bulguları F-14…F-19 işlendi
 - [ ] **Ad eşleşmesi:** MOD-0033-FU03 onaylı sürümünün adları §7 D-1 ile birebir (kule) — onay satırından önce
 - [ ] Bağımsız inceleme (yeni sürüm) ve onay satırı (kule)
 - [ ] AK-9: `target`, onaylayan, ikinci kişi — TBD
@@ -534,7 +560,7 @@ Sayfa yok; yardım metni ve tur yok ("tur yok").
 **Sıra:**
 1. **MDM DL-1** birleştirilir ve dağıtılır, `Enabled=false` — yeni hizmet kaydı yok, davranış değişmez (AC-11, AC-20). Auth'u beklemez; ancak paket onayı §7 D-1 ad eşleşmesini bekler.
 2. **Auth FU03 DL-1** (politika çiftleri) pilot ortamda dağıtılır ve doğrulanır. **Önce bu:** istemci beyanı politika çiftinden önce yazılırsa Auth açılışta durur (G-13b).
-3. **Auth FU03 DL-2** (ortam sahibi): pilot istemci beyanları + pilot kiracı izinleri. Doğrulama: `svc-manufacturing` pilot kiracı için jeton alır (200), başka hedef kitle ister (403), izinsiz kiracı ister (403).
+3. **Auth FU03 DL-2** (ortam sahibi): pilot istemci beyanları + pilot kiracı izinleri. Doğrulama: §7 D-1 İstemci 1 pilot kiracı için jeton alır (200), başka hedef kitle ister (403), izinsiz kiracı ister (403).
 4. **MDM yapılandırması (pilot):** `TrustedReferenceConsumer` açık anahtar + issuer + `Enabled=true`; MDM yeniden başlatılır; anahtar hatalıysa açılış durur (adlı). **Auth istemcileri pilot ortamda doğrulanmadan `Enabled=true` yapılmaz.**
 5. **Çağıranlar (kendi işleri, F-2):** pilot kiracıda kip `ServiceToken`.
 6. **DL-2 ölçümü:** AC-17, AC-18, AC-19; yeniden başlatma sonrası tekrar.
@@ -542,7 +568,8 @@ Sayfa yok; yardım metni ve tur yok ("tur yok").
 
 **DL-2 canlı kontrol listesi:**
 - [ ] FU03 onaylı sürümündeki adlar §7 D-1 ile aynı (son kontrol)
-- [ ] Her beyanlı istemcide `AllowedAudience` **açıkça** `TRUSTED_MDM_REFERENCE_CONSUMER` (boş değil); istemci kodları ortamlar arasında birebir aynı
+- [ ] Her beyanlı istemcide `AllowedAudience` **açıkça** §7 D-1 hedef kitlesi (boş değil); istemci kodları ortamlar arasında birebir aynı
+- [ ] MDM izin listesi, FU03 onaylı çiftlerinin birebir alt kümesi (§7 D-1 "Eşleşme" tanımı)
 - [ ] Gerçek jetonun `sub`'ı izin listesindeki sabitle aynı
 - [ ] Pilot kiracının ürün kapsam kipi ölçüldü (`Preparation` → ürün okumaları 200; `Enforced` → 403, AK-10)
 - [ ] MDM `TrustedReferenceConsumer:Issuer` ve açık anahtarı Platform'unkiyle aynı
@@ -572,7 +599,7 @@ DL-1 çekirdektir; DL-2 DL-1'e ve dış bağımlılıklara (§7 D-1…D-4) dayan
 |---|---|---|---|
 | AK-1 | Hedef kitle adı (§7 D-1) | Auth sahibi | **Taslak teyidi geldi** (FU03 `84fcc654f`); FU03 onaylanınca son kontrol — onay satırının önkoşulu |
 | AK-2 | İstemcilerin kiracı izinlerinin bütün kiracılara verilişi — BL-652 açık sorusu 3 | Auth sahibi + sahip | **Açık** — pilot için elle beyan yeter |
-| AK-3 | GOAL: bu depoda yok, portu AGENTS.md §3'te yok; ağ konumu, `stockable-items` ihtiyacı. **`svc-goal` çifti GOAL bağlanana kadar kullanılmaz** (Auth politika çifti olabilir; istemci beyanı ve kiracı izni GOAL bağlanınca). Erişemiyorsa iç yüzey gateway'e açılmaz, ayrı karar | GOAL sahibi + sahip | **Açık** |
+| AK-3 | GOAL: bu depoda yok, portu AGENTS.md §3'te yok; ağ konumu, `stockable-items` ihtiyacı. **§7 D-1 İstemci 3 çifti GOAL bağlanana kadar kullanılmaz** (Auth politika çifti olabilir; istemci beyanı ve kiracı izni GOAL bağlanınca). Erişemiyorsa iç yüzey gateway'e açılmaz, ayrı karar | GOAL sahibi + sahip | **Açık** |
 | AK-4 | Temsilci kullanıcı yok (K-9) — BL-652 açık sorusu 2 | Sahip | **Öneri** |
 | AK-5 | Sözleşme dosyasına iç sunucu ve aktarım kodlarının yazımı: `PRODUCT-MASTER 1.1.0 FROZEN` (2026-12-02) sonrası v1.2 (BL-584), öncesi v1.1 taslağı | Kule + stok ekibi | **Açık** — DL-1'i durdurmaz |
 | AK-6 | BL-652 Seçenek 2'nin şimdi zamanlanması: 2026-10-21 "sonra, acil değil"; S-1 aktarılmış söz — kule bunu zamanlama olarak **okur**, ama bu çıkarımdır | Sahip (kendi sözü) | **Açık** |
@@ -580,4 +607,4 @@ DL-1 çekirdektir; DL-2 DL-1'e ve dış bağımlılıklara (§7 D-1…D-4) dayan
 | AK-8 | Platform'un `MdmLegalEntityShortCodeReader` doğrudan çağrısı (G-17) | Platform sahibi | **Kapsam dışı** |
 | AK-9 | `target` tarihi, onaylayan, ikinci kişi | Kule | **Açık: TBD** |
 | AK-10 | **`Enforced` kiracıda servis yolunun ürün cevabı:** öneri — Platform kapsam çözümlemesine servis kimliğiyle (istemci + tüzel kişi + izin anahtarı) soru, BL-592 çift listesi aynen uygulanır (Platform değişikliği, Platform sahibi, XMC-001). Elenen: MDM içinde Platform listesinin aynası (iki yerde kayan liste). O gelene kadar K-6 (403) | Platform sahibi + sahip | **Açık** — DL-1'i durdurmaz; `Enforced` pilot kiracıda ürün okumaları 403 |
-| AK-11 | **`svc-procurement`** (MOD-0140 DL-7) aynı hedef kitle altında 4. istemci mi. **Servis adı çelişkili:** Auth kulesi notu `Diten.ProcurementService` (atıf `Procurement Program.cs:39`; bu pakette doğrulanamadı — taban `8954c1b6c`'de o satır JWT okumasıdır), FU03 taslağı `Diten.Procurement` (FU03 satır 86, D-5). Kabul edilirse: ad sözleşmesine satır, K-7 tablosuna sütun, izin listesine satır, FU03 politika çifti; yeni paket revizyonu ve yeni onay | Sahip + Auth kulesi + Procurement kulesi | **Açık** |
+| AK-11 | **Procurement istemcisi** (MOD-0140 DL-7) aynı hedef kitle altında 4. istemci mi. Önerilen adlar: kod `svc-procurement` → servis adı `Diten.Procurement` (Auth kulesi düzeltmesi 2026-11-30: jeton servis adı ailesi `Diten.<Alan>`; `Diten.ProcurementService` denetim kaynağı adıdır, ayrı şey; FU03 taslağı satır 86 ile aynı). FU03'te D-5 olarak açık. Kabul edilirse: §7 D-1 ad sözleşmesine satır, K-7 tablosuna sütun, izin listesine satır, FU03 politika çifti; yeni paket revizyonu ve yeni onay. Kabul edilmeden FU03'e eklenirse bu paketin onayını durdurmaz, MDM'de 403 kalır (§7 D-1 "Eşleşme") | Sahip + Auth kulesi + Procurement kulesi | **Açık** |
