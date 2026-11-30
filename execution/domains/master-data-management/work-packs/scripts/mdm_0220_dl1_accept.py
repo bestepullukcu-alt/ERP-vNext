@@ -1,19 +1,24 @@
 #!/usr/bin/env python3
 """
-MDM-0220-DL1 — tek koşuluk kabul kanıtı (MOD-0220 §22 AC-T1…AC-T13; talimat MDM-0220-DL1-P v1.5, kart S-83, kule betiği).
+MDM-0220-DL1 — tek koşuluk kabul kanıtı (MOD-0220 §22 AC-T1…AC-T13; talimat MDM-0220-DL1-P v1.6, kart S-83, kule betiği).
 
 Kule yazar; işçi DEĞİŞTİRMEZ, KOPYALAMAZ, yerine başka betik koşmaz. Tek koşu, run_record altında, temiz ağaçta (aynı
-dizin iki kez verilir):
+dizin iki kez verilir; --base talimatın Expected HEAD'idir):
 
     DITEN_TEST_MONGOD=/opt/homebrew/bin/mongod PYTHONDONTWRITEBYTECODE=1 python3 scripts/run_record.py run \
         --out docs/records/audits/2026-11/mdm-0220-dl1/accept-run-1 -- \
         python3 execution/domains/master-data-management/work-packs/scripts/mdm_0220_dl1_accept.py \
-        --out-dir docs/records/audits/2026-11/mdm-0220-dl1/accept-run-1
+        --base <EXPECTED_HEAD> --out-dir docs/records/audits/2026-11/mdm-0220-dl1/accept-run-1
 
 Neden: scripts/acceptance_record.py `check` her 'geçti' satırının kanıtını TEK run_record koşusunun artefaktı olarak ister
 (CT-FIX-05 F3). Bu betik testleri, sabotajları, Api derlemesini, AC-T5 taramasını, KAPSAM kapısını (AC-T10) ve AC-T4
 regresyon dumanını aynı koşuda ölçer ve her birini --out-dir altına yazar (emsal: mdm_fu06_dl1_accept.py). v1.4 betiğinin
-yapısı korunur; v1.5 paket revizyonu 0227b308… (§22.3.1, AC-T6…AC-T13) için genişletildi.
+yapısı korunur; v1.5 paket revizyonu 0227b308… (§22.3.1, AC-T6…AC-T13) için genişletildi; v1.6 inceleme düzeltmeleri
+(PROMPT-REVIEW-MDM-0220-DL1-v1.5.md): mimari bilinen iki kırmızı, M3 Debug çıktısı, tutuş kaydı, --base, theory satır
+kümesi, T9c gerekçesi.
+
+--base      talimatın Expected HEAD'i (40 hane commit, zorunlu). Kapsam tabanıdır: HEAD'in atası, HEAD'den farklı,
+            taban..HEAD'de birleştirme commit'i yok; betiğin blob'u tabanda ve HEAD'de aynı.
 
 --out-dir   run_record'un --out dizini (aynı yol; run_record onu önceden açar). Depo-göreli, normal yol,
             docs/records/audits/2026-11/mdm-0220-dl1/ altında; içinde yalnız run_record'un stdout.txt / stderr.txt
@@ -28,9 +33,8 @@ inmezse çıkış 4). Sabotajda kapı dosya değişmeden ÖNCE koşar; çok proj
 ve geri alınır, bekleme sırasında ağaç sabotajlı kalmaz. Çocuk süreç ortamı: DITEN_TEST_MONGOD=/opt/homebrew/bin/mongod,
 PYTHONDONTWRITEBYTECODE=1 (scripts/ altında __pycache__ izlenmeyen dosya bırakmaz).
   0  diff-scope.json · mongod-before.txt
-        KAPSAM kapısı (AC-T10) taban..HEAD. Taban = bu betiği son değiştiren commit'ten sonra İzinli kod / test
-        yollarından birine dokunan EN ESKİ commit'in ebeveyni (talimat: "kod commit'inin ebeveyni (= Expected HEAD)");
-        Expected HEAD betiğin kendisini içerdiği için betiğe yazılamaz (döngü). Kapı: değişen her yol İzinli; yeni
+        KAPSAM kapısı (AC-T10) --base..HEAD (`--no-renames`). Kapı: --base HEAD'in atası, HEAD'den farklı, arada
+        birleştirme yok; betiğin blob'u --base'de ve HEAD'de aynı; değişen her yol İzinli; yeni
         dosyalar (A) ve değişen dosyalar (M) talimattaki listeyle birebir ve hepsi var; services/Diten.MdmService/tests
         altında yalnız yeni dosya (A); korunan dosyalar (LegalEntity.cs, MdmDocumentClassMaps.cs,
         LegalEntityOperationalStatusMigration.cs, ProductLegalEntityScopeActivationDebt.cs) değişmedi; adı RecoveryRunner
@@ -38,21 +42,27 @@ PYTHONDONTWRITEBYTECODE=1 (scripts/ altında __pycache__ izlenmeyen dosya bırak
         mdm-sirket-onay-aktarim-makbuzu girdisidir; defter farkı yalnız eklemedir ve tam bir "| mdm-sirket-onay-aktarim-
         makbuzu | c | yazıcı | ILegalEntityApprovalStatusBackfillStore.TransferAsync |" satırı taşır; DependencyInjection.cs
         farkı yalnız eklemedir ve yorum dışı tek eklenen satır deponun kaydıdır; Program.cs farkı yalnız eklemedir ve
-        başlangıç çağrısı tam bir kez eklenmiştir; paket tabanda ve HEAD'de sha256 0227b308…; betik tabanda var ve
-        taban..HEAD arasında değişmedi.
+        başlangıç çağrısı tam bir kez eklenmiştir; M3 test dosyasında "Release" yolu yok (Debug çıktısı); paket tabanda
+        ve HEAD'de sha256 0227b308…; tutuş kaldırma kaydı mdm-mod0220-s22-hold-lift-owner-decision-02.md tabanda var ve
+        0227b308'in tam sha256'sını taşır.
   1  tests-<p>.trx/.log · tests-summary.json
         DOĞRULA 1–4 (FILTER, -c Debug; py için unittest). Süzgeç §22'ye daraltılmıştır; her terim `.Sınıf.` biçiminde.
         Başlangıçta adı verilen her dotnet testinin sınıfı süzgeçte mi denetlenir; değilse çıkış 5. Yeşil: çıkış 0,
         sonuç dosyası okundu, derleme hatası yok, Failed yok, NotExecuted (py: skipped) 0, adı verilen her test Passed,
-        zorunlu sınıflar koştu ve geçti. Kırmızı bir koşunun günlüğünde OWNED_TEST_MONGO_* görülürse → çıkış 2
-        "DURUR — kendi mongod'u yok" (talimat durma koşulu; Mongo testleri atlanmaz, kırmızısı ürün kırmızısı sayılmaz).
+        zorunlu sınıflar koştu ve geçti, theory satırlarının TAM kümesi koştu ve geçti (FULL_ROWS: A1 / H1 dört değer, A2
+        beş durum, B1 R01…R10, K1 / K2 altı istek durumu — APPROVED satırları dahil). Mimari (arch): kırmızılar YALNIZ
+        ARCH_KNOWN'daki iki kayıtlı satır olabilir (tests/known-failures.tsv:2-3, BL-615); sınıfın geri kalan her testi
+        geçer; dotnet çıkışı o yüzden aranmaz, known_failures check çıkış 0 ayrıca istenir. Kırmızı bir koşunun
+        günlüğünde OWNED_TEST_MONGO_*, MdmHttpHost.cs mongod iletisi (MONGO_HOST_FAIL, dosyadan birebir) ya da py geri
+        izinde pymongo.errors bağlantı hatası görülürse → çıkış 2 "DURUR — kendi mongod'u yok" (talimat durma koşulu; Mongo testleri atlanmaz, kırmızısı ürün kırmızısı sayılmaz).
   1b anchors.json — bütün sabotajların çapaları dosyaya dokunmadan denetlenir; biri tam bir kez değilse çıkış 2
         "DURUR — çapa yok". Çapalar tamamsa ve taban yeşil değilse sabotaj koşmaz: çıkış 1.
   2  sabotage-<S>-<p>.trx|.log · sabotage-summary.json
         Talimattaki sabotaj listesi birebir (S1a…S6 v1.4'ten aynen; T6a…T13b paket §22.4 sabotaj listesinden). Her
         (sabotaj, proje): `git status` yalnız --out-dir; çapa tam bir kez; yük kapısı; değiştir; test; dosyanın önceki
         baytlarına geri al, baytları yeniden okuyarak karşılaştır; `git diff --exit-code -- <dosya>` çıkış 0; `git status
-        --porcelain` yalnız --out-dir altı. Tuttu: sonuç dosyası okundu, derleme hatası yok, OWNED_TEST_MONGO_* yok,
+        --porcelain` yalnız --out-dir altı. Tuttu: sonuç dosyası okundu, derleme hatası yok, mongod hatası yok, denetim
+        testi (X1 app / X2 api / X3 py; sabotajdan etkilenmez, aynı mongod) Passed,
         toplam = o projenin taban toplamı, adı verilen testler EN AZ Failed kümesinde (fazladan kırmızı yazılır,
         kaldırmaz); satırlı sabotajlarda (S1a, T6a/b/c/d/f, T12) theory satırları satır düzeyinde Failed. Derleme
         hatası ya da sonuç dosyasız koşu kırmızı sayılmaz (o sabotaj tutmadı). Bir sabotaj koşusunda OWNED_TEST_MONGO_*
@@ -85,7 +95,7 @@ serbesttir, değişiklik yalnız o satırın içinde yapılır. Satır çapalar�
 işçi başka biçimde yazarsa çapa tutmaz ve betik çıkış 2 verir (kule çapayı düzeltir, betik ve sha256 yenilenir).
 
 KIRMIZI TABAN (beklenen): betik kod yazılmadan önce yazıldı. Bugünkü ağaçta (talimat Expected HEAD; kod, yeni dosyalar ve
-yeni test sınıfları yok) koşulursa: KAPSAM kapısı tutmaz (tabandan sonra İzinli yol commit'i yok), taban testleri yeşil
+yeni test sınıfları yok) `--base <Expected HEAD>` ile koşulursa: KAPSAM kapısı tutmaz (--base = HEAD), taban testleri yeşil
 değildir (yeni test sınıfları "yok"; py koşusu 0 test), çapa ön denetimi S2…S6'da LegalEntityModels.cs içindeki
 ApprovalStatus çapalarını ve T6a…T13b'de yeni dosyaları bulamaz ve betik "DURUR — çapa yok" ile ÇIKIŞ 2 verir; sabotaj,
 son koşu, derleme ve duman koşmaz. Kırmızı tabanın beklenen sonucu budur.
@@ -120,7 +130,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[5]
 SCRIPT = "execution/domains/master-data-management/work-packs/scripts/mdm_0220_dl1_accept.py"
-PROMPT = "execution/domains/master-data-management/work-packs/prompts/MDM-0220-DL1-v1.5.md"
+PROMPT = "execution/domains/master-data-management/work-packs/prompts/MDM-0220-DL1-v1.6.md"
 PACK = "execution/domains/master-data-management/module-packs/MOD-0220-legal-entity-foundation.md"
 PACK_SHA256 = "0227b308ca69cf80996d68c7ac99975fad88abe4c095569d9d4325d6e5cc11d1"
 EVIDENCE_PREFIX = "docs/records/audits/2026-11/mdm-0220-dl1/"
@@ -134,6 +144,8 @@ FILTER_CLASSES = (
     "LegalEntityApprovalBackfillOneTimeTests", "LegalEntityApprovalBackfillReceiptTests", "LegalEntityCreateApprovedTests",
     "LegalEntityApprovalBackfillStartupTests", "LegalEntityApprovalBackfillAuditTests", "LegalEntityCreateApprovedHttpTests",
     "ProductLegalEntityScopeWriteAdmissionContractTests", "AuditTrailStandardTests",
+    # v1.6 (FU01 F-10 emsali): sabotajdan etkilenmeyen, aynı mongod'u kullanan denetim testleri
+    "LegalEntityApprovalBackfillMongoControlTests", "LegalEntityApprovalBackfillHostControlTests",
 )
 FILTER = "|".join(f"FullyQualifiedName~.{c}." for c in FILTER_CLASSES)   # talimat DOĞRULA 1–3 ile birebir
 LOAD_LIMIT = 12.0
@@ -143,6 +155,19 @@ CHILD_GRACE = 30
 RUN_RECORD_FILES = {"stdout.txt", "stderr.txt"}
 BUILD_ERROR = re.compile(r"\b(?:error|hata)\s+(?:CS|MSB|NU|NETSDK)\d+", re.I)
 OWNED_MONGO = re.compile(r"OWNED_TEST_MONGO_[A-Z_]+")
+# MdmHttpHost.cs kendi mongod'u açılmazsa OWNED_TEST_MONGO_ belirteci üretmez; iletiler dosyadan birebir (MdmHttpHost.cs
+# :73, :140, :315, :319, :413, :432-433). Günlükte biri görülürse koşu mongod'dan kırmızıdır → çıkış 2 (v1.6, FU01 F-10).
+MONGO_HOST_FAIL = (
+    "set DITEN_TEST_MONGOD or install MongoDB.",
+    "The throwaway mongod bound the SHARED port 27017. Refusing to run.",
+    "The standalone throwaway mongod bound the SHARED port 27017.",
+    "The host did not take the throwaway Mongo (port",
+    "The host did not take the throwaway database (",
+    "MdmHttpHost has not been started.",
+)
+# py: testin KENDİ pymongo bağlantı hatası (geri izde nitelikli ad). Sayım betiği hatada yalnız çıplak tür adı yazar
+# (paket §22.3.1 E), bu yüzden C10'un kasıtlı erişilemeyen sunucusu bu kalıba girmez.
+PYMONGO_FAIL = re.compile(r"pymongo\.errors\.(?:ServerSelectionTimeoutError|ConnectionFailure|AutoReconnect|NetworkTimeout)")
 
 MDM = "services/Diten.MdmService"
 SRC_PREFIX = f"{MDM}/src/"
@@ -173,7 +198,6 @@ NEW_FILES = (COMMAND, BF_HANDLER, STORE_IF, STORE, RUNNER, COUNT_SCRIPT, COUNT_T
 MODIFIED_FILES = (MODELS, PERSIST_DI, PROGRAM, LEDGER, ARCH_TEST)
 ALLOWED_FILES = NEW_FILES + MODIFIED_FILES
 ALLOWED_PREFIXES = (TESTS_PREFIX, EVIDENCE_PREFIX)
-CODE_PATHS = ALLOWED_FILES + (TESTS_PREFIX,)
 TRAIL = "mdm-sirket-onay-aktarim-makbuzu"
 LEDGER_ROW = f"| {TRAIL} | c | yazıcı | ILegalEntityApprovalStatusBackfillStore.TransferAsync |"
 
@@ -185,6 +209,14 @@ PROJECTS = {
 }
 DOTNET_PROJECTS = ("app", "api", "arch")
 SUITES = {"app": "mdm-app", "api": "mdm-api", "arch": "TenantArchitecture.ArchitectureTests"}
+# tests/known-failures.tsv:2-3'teki açık iki satır (BL-615; Sınıf.Yöntem) — mimari projede YALNIZ bunlar kırmızı olabilir;
+# parmak izi known_failures check'te (emsal mdm_fu07_dl1_accept.py ARCH_KNOWN). Talimat v1.6 DOĞRULA 3.
+ARCH_KNOWN = frozenset({
+    "AuditTrailStandardTests.EveryWriteCommand_IsAudited_OrADeclaredException_OrKnownDebt",
+    "AuditTrailStandardTests.EveryServiceWithWriteCommands_HasALedger_AndCommandNamesAreUnambiguous",
+})
+HOLD_LIFT = "docs/records/decisions/2026-11/mdm-mod0220-s22-hold-lift-owner-decision-02.md"   # 0227b308'e bağlı tutuş kaldırma
+M3_FILE = f"{MDM}/tests/Diten.MdmService.Application.Tests/LegalEntityApprovalBackfillNoMaintenanceModeTests.cs"
 PY_ARGV = ["-m", "unittest", "discover", "-v", "-s", "scripts/tests", "-p", Path(COUNT_TEST).name]
 
 # talimat NASIL — adlar sözleşmedir
@@ -257,16 +289,31 @@ TESTS = {
     "Q2": ("app", f"{T13}.Two_runners_together_write_one_receipt_per_transfer"),
     "Q3": ("app", f"{T13}.Receipt_insert_failure_leaves_the_row_eligible_and_no_marker"),
     "Q4": ("app", f"{T13}.Without_transactions_nothing_is_written_and_the_start_stops"),
+    # v1.6 denetim testleri — her sabotaj koşusunda o projede Passed olmalı (yoksa sabotaj "tutmadı")
+    "X1": ("app", "LegalEntityApprovalBackfillMongoControlTests.Owned_mongod_answers_and_a_typed_legal_entity_round_trips"),
+    "X2": ("api", "LegalEntityApprovalBackfillHostControlTests.Shared_host_serves_health_from_its_own_mongod"),
+    "X3": ("py", f"{T9_LIVE}.test_owned_mongod_answers_ping"),
 }
 CODE_OF = {name: code for code, (_, name) in TESTS.items()}
+CONTROL = ("X1", "X2", "X3")   # proje başına sabotaj denetim testi
 REQUIRED_CLASSES = {
-    "app": (APP_NEW, APP_EXISTING, APP_PERM, APP_FENCE, T6, T7_MODE, T11, T12_APP, T13),
-    "api": (API_HTTP, API_READ, T7_HOST, T8, T12_API),
+    "app": (APP_NEW, APP_EXISTING, APP_PERM, APP_FENCE, T6, T7_MODE, T11, T12_APP, T13,
+            "LegalEntityApprovalBackfillMongoControlTests"),
+    "api": (API_HTTP, API_READ, T7_HOST, T8, T12_API, "LegalEntityApprovalBackfillHostControlTests"),
     "arch": (ARCH,),
     "py": (T9_STATIC, T9_LIVE),
 }
 NON_APPROVED_ROWS = ("DRAFT", "SUBMITTED", "REJECTED")
 T12_ROWS = ("omitted", "null", "DRAFT", "Rejected", "7")   # paket AC-T12 sabotajı: bu beş durum kırmızı; "APPROVED" değil
+# Yeşil koşuda theory satırlarının TAM kümesi koşmuş ve geçmiş olmalı (talimat v1.6; R10 ve APPROVED satırları dahil).
+FULL_ROWS = {
+    "A1": ("DRAFT", "SUBMITTED", "APPROVED", "REJECTED"),
+    "A2": ("Draft", "InReview", "Approved", "Suspended", "Archived"),
+    "H1": ("DRAFT", "SUBMITTED", "APPROVED", "REJECTED"),
+    "B1": tuple(f"R{n:02d}" for n in range(1, 11)),
+    "K1": T12_ROWS + ("APPROVED",),
+    "K2": T12_ROWS + ("APPROVED",),
+}
 
 # talimat DOĞRULA 7 — AC-T4 regresyon dumanı (değişiklik yok, yalnız koş)
 SMOKE = (
@@ -418,7 +465,9 @@ SABOTAGES = (
     Sabotage("T9b", "AC-T9 (b) — `--tenant` değeri UUID yerine metin olarak geçirildi",
              (ln(COUNT_SCRIPT, L_TENANT, "uuid.UUID(args.tenant)", "str(uuid.UUID(args.tenant))"),),
              ("py",), ("C6",), acs=("AC-T9",)),
-    Sabotage("T9c", "AC-T9 (c) — `uuidRepresentation` kaldırıldı",
+    Sabotage("T9c", "AC-T9 (c) — `uuidRepresentation` kaldırıldı (pymongo 4 UNSPECIFIED temsilde uuid.UUID süzgecini "
+                    "kodlayamaz → betik çıkış 2; bilinen kiracı süzgeci testi C6 çıkış 0 ve sayı 1 beklediği için yine kırmızı; "
+                    "durağan C3 de kırmızı)",
              (ln(COUNT_SCRIPT, L_CLIENT, ', uuidRepresentation="standard")', ")"),),
              ("py",), ("C6", "C3"), acs=("AC-T9",)),
     Sabotage("T11a", "AC-T11 (a) — çalıştırıcı tamamlanma işaretini yok sayar",
@@ -669,7 +718,8 @@ def summarize(label: str, shown: list, code: int, started: float, out_name: str,
         "günlük": rel(log.name),
         "trx_okundu": parsed is not None,
         "derleme_hatası": bool(BUILD_ERROR.search(text)),
-        "owned_test_mongo": sorted(set(OWNED_MONGO.findall(text))),
+        "owned_test_mongo": sorted(set(OWNED_MONGO.findall(text)) | {m for m in MONGO_HOST_FAIL if m in text}
+                                   | set(PYMONGO_FAIL.findall(text))),
         "toplam": len(results),
         "geçen": sum(1 for r in results if r["sonuç"] == "Passed"),
         "not_executed": sum(1 for r in results if r["sonuç"] == "NotExecuted"),
@@ -730,18 +780,41 @@ def project_test(pkey: str, label: str, stem: str) -> dict:
     classes = {}
     for cls in REQUIRED_CLASSES[pkey]:
         rows = [r for r in results if short_name(r["ad"]).split(".")[0] == cls]
+        # mimari: kayıtlı iki bilinen kırmızı (ARCH_KNOWN) dışarıda; sınıfın GERİ KALAN her testi geçmeli
+        judged = [r for r in rows if not (pkey == "arch" and short_name(r["ad"]) in ARCH_KNOWN)]
         classes[cls] = {"satır": len(rows), "yöntemler": sorted({short_name(r["ad"]).split(".", 1)[1] for r in rows}),
-                        "hepsi_geçti": bool(rows) and all(r["sonuç"] == "Passed" for r in rows)}
+                        "hepsi_geçti": bool(judged) and all(r["sonuç"] == "Passed" for r in judged)}
     summary["zorunlu_sınıflar"] = classes
+    if pkey == "arch":
+        summary["mimari"] = {"bilinen_kırmızı_izinli": sorted(ARCH_KNOWN),
+                             "bilinen_dışı_kırmızı": sorted(set(summary["kalan"]) - ARCH_KNOWN)}
+    rows_check = {}
+    for code, tokens in FULL_ROWS.items():
+        if TESTS[code][0] != pkey:
+            continue
+        name = TESTS[code][1]
+        passed_args = [args_of(r["ad"]) for r in results if short_name(r["ad"]) == name and r["sonuç"] == "Passed"]
+        missing = [t for t in tokens if not any(re.search(rf"\b{re.escape(t)}\b", a, re.I) for a in passed_args)]
+        rows_check[code] = {"test": name, "beklenen_satırlar": list(tokens), "geçen_satır": len(passed_args),
+                            "eksik": missing}
+    summary["theory_satırları"] = rows_check
     return summary
 
 
-def green(s: dict | None, base_total: int | None = None) -> bool:
-    return bool(s and s["çıkış"] == 0 and s["trx_okundu"] and not s["derleme_hatası"] and s["toplam"] > 0
-                and not s["kalan"] and s["not_executed"] == 0 and not s["owned_test_mongo"]
-                and all(v["sonuç"] == "Passed" for v in s["adlandırılmış"].values())
-                and all(v["hepsi_geçti"] for v in s["zorunlu_sınıflar"].values())
-                and (base_total is None or s["toplam"] == base_total))
+def green(s: dict | None, base_total: int | None = None, pkey: str = "") -> bool:
+    """Yeşil: sonuç dosyası okundu, derleme hatası yok, NotExecuted 0, OWNED_TEST_MONGO_* yok, adı verilen her test ve zorunlu
+    sınıfların her testi geçti, theory satırlarının TAM kümesi koştu ve geçti (FULL_ROWS), toplam tabanla aynı. Mimari
+    (arch): kırmızılar yalnız ARCH_KNOWN içinde olabilir (dotnet çıkışı o yüzden aranmaz; known_failures check ayrıca)."""
+    if not (s and s["trx_okundu"] and not s["derleme_hatası"] and s["toplam"] > 0 and s["not_executed"] == 0
+            and not s["owned_test_mongo"]
+            and all(v["sonuç"] == "Passed" for v in s["adlandırılmış"].values())
+            and all(v["hepsi_geçti"] for v in s["zorunlu_sınıflar"].values())
+            and all(not v["eksik"] for v in s.get("theory_satırları", {}).values())
+            and (base_total is None or s["toplam"] == base_total)):
+        return False
+    if pkey == "arch":
+        return not s["mimari"]["bilinen_dışı_kırmızı"]
+    return s["çıkış"] == 0 and not s["kalan"]
 
 
 def test_step(key: str, label: str, prefix: str) -> bool:
@@ -753,7 +826,7 @@ def test_step(key: str, label: str, prefix: str) -> bool:
             load = load_gate(f"{label} {p}")
             s = project_test(p, f"{label} {p}", prefix)
             s["yük_1dk"] = round(load, 2)
-            s["yeşil"] = green(s, base[p]["toplam"] if base else None)
+            s["yeşil"] = green(s, base[p]["toplam"] if base else None, p)
             out[p] = s
             emit(f"  {label} {p}: {'YEŞİL' if s['yeşil'] else 'KIRMIZI'}")
             if not s["yeşil"] and s["owned_test_mongo"]:
@@ -892,13 +965,17 @@ def sabotage_project(sab: Sabotage, pkey: str) -> dict:
         for tok in tokens:
             if not any(re.search(rf"\b{re.escape(tok)}\b", a, re.I) for a in failed_args):
                 missing_rows.append(f"{name}[{tok}]")
-    held = bool(valid and expected and not missing and not missing_rows)
+    control = next((c for c, (p, _) in TESTS.items() if c in CONTROL and p == pkey), None)
+    control_outcome = outcome_of(result["testler"], TESTS[control][1]) if control else "yok"
+    held = bool(valid and expected and not missing and not missing_rows and control_outcome == "Passed")
     entry.update({
         "trx": result["trx"], "günlük": result["günlük"], "çıkış": result["çıkış"],
         "derleme_hatası": result["derleme_hatası"], "trx_okundu": result["trx_okundu"],
         "geçen": result["geçen"], "toplam": result["toplam"], "taban_toplamı": base_total,
         "beklenen_testler": expected, "görülen_testler": seen,
         "eksik": missing, "eksik_satırlar": missing_rows, "fazladan_kırmızı": sorted(set(seen) - set(expected)),
+        "denetim_testi": {"test": TESTS[control][1] if control else None, "sonuç": control_outcome,
+                          "ölçüt": "sabotajdan etkilenmeyen, aynı mongod'u kullanan test Passed; değilse sabotaj tutmadı"},
         "tuttu": held,
     })
     if not valid:
@@ -979,31 +1056,54 @@ def file_checks(base: str) -> dict:
     checks["Program.cs"] = {
         "silinen_satır": removed, "başlangıç_çağrısı": len(calls),
         "geçti": removed == 0 and len(calls) == 1}
+    # AC-T7 M3: alt süreç testin KENDİ yapılandırmasındaki (Debug) Api çıktısını koşar; "Release" yolu yasak (talimat v1.6;
+    # ApiStartupExecutionModeTests.cs:331-337 emsali bu yönüyle alınmaz — sabotaj Debug'a derlenir, Release'e girmez).
+    m3 = cat_blob("HEAD", M3_FILE)
+    m3_text = m3.decode("utf-8", errors="replace") if m3 is not None else ""
+    release = [l.strip() for l in m3_text.splitlines() if '"Release"' in l]
+    checks["LegalEntityApprovalBackfillNoMaintenanceModeTests.cs"] = {
+        "var": m3 is not None, "release_satırları": release, "geçti": m3 is not None and not release}
     return checks
 
 
-def scope_step() -> None:
+def cat_blob(rev: str, path: str) -> bytes | None:
+    done = subprocess.run(["git", "-C", str(ROOT), "cat-file", "blob", f"{rev}:{path}"], cwd=ROOT,
+                          capture_output=True, timeout=120, env=dict(os.environ, GIT_OPTIONAL_LOCKS="0"))
+    return done.stdout if done.returncode == 0 else None
+
+
+def blob_id(rev: str, path: str) -> str | None:
+    code, out, _ = run(["git", "-C", str(ROOT), "rev-parse", "--verify", "--quiet", f"{rev}:{path}"])
+    return out.strip() if code == 0 and out.strip() else None
+
+
+def scope_step(base_arg: str) -> None:
+    # Taban talimatın Expected HEAD'idir (--base, zorunlu; emsal mdm_fu07_dl1_accept.py / mdm_0220_fu01_dl1_accept.py);
+    # betik tabanı kendisi türetmez.
     head = git("rev-parse", "HEAD").strip()
-    script_commit = git("log", "-1", "--format=%H", "--", SCRIPT).strip()
-    code_commits = (git("log", "--reverse", "--format=%H", f"{script_commit}..HEAD", "--", *CODE_PATHS).split()
-                    if script_commit else [])
-    base = git("rev-parse", f"{code_commits[0]}^").strip() if code_commits else ""
+    code, out, _ = run(["git", "-C", str(ROOT), "rev-parse", "--verify", "--quiet", f"{base_arg}^{{commit}}"])
+    base = out.strip() if code == 0 else ""
+    base_is_ancestor = bool(base) and git_code("merge-base", "--is-ancestor", base, "HEAD") == 0
+    merges = ([l for l in git("rev-list", "--merges", f"{base}..HEAD").splitlines() if l] if base_is_ancestor else [])
+    base_ok = base_is_ancestor and base != head and not merges
     names, status, commits, checks = [], {}, [], {}
-    script_at_base = script_same = pack_ok = False
-    if base:
+    script_blob_base = script_blob_head = None
+    pack_ok = hold_ok = False
+    if base_ok:
         for l in git("diff", "--no-renames", "--name-status", base, "HEAD").splitlines():
             parts = l.split("\t")
             if len(parts) >= 2:
                 status[parts[-1]] = parts[0][:1]
                 names.append(parts[-1])
         commits = [l for l in git("log", "--format=%H %s", f"{base}..HEAD").splitlines() if l]
-        script_at_base = git_code("cat-file", "-e", f"{base}:{SCRIPT}") == 0
-        script_same = git_code("diff", "--quiet", base, "HEAD", "--", SCRIPT) == 0
-        shown = subprocess.run(["git", "-C", str(ROOT), "cat-file", "blob", f"{base}:{PACK}"], cwd=ROOT,
-                               capture_output=True, timeout=120, env=dict(os.environ, GIT_OPTIONAL_LOCKS="0"))
-        pack_ok = (shown.returncode == 0 and sha256(shown.stdout) == PACK_SHA256
+        script_blob_base, script_blob_head = blob_id(base, SCRIPT), blob_id("HEAD", SCRIPT)
+        pack_base = cat_blob(base, PACK)
+        pack_ok = (pack_base is not None and sha256(pack_base) == PACK_SHA256
                    and sha256((ROOT / PACK).read_bytes()) == PACK_SHA256)
+        hold = cat_blob(base, HOLD_LIFT)
+        hold_ok = hold is not None and PACK_SHA256.encode("ascii") in hold
         checks = file_checks(base)
+    script_same = script_blob_base is not None and script_blob_base == script_blob_head
     outside = [p for p in names if not allowed(p)]
     wrong_kind = sorted([p for p in NEW_FILES if p in status and status[p] != "A"]
                         + [p for p in MODIFIED_FILES if p in status and status[p] != "M"]
@@ -1011,13 +1111,12 @@ def scope_step() -> None:
     missing = [p for p in ALLOWED_FILES if p not in status]
     protected = [p for p in PROTECTED_UNCHANGED if p in status]
     recovery = [p for p in names if p.startswith(SRC_PREFIX) and p.endswith("RecoveryRunner.cs")]
-    ok = (bool(base) and not outside and not wrong_kind and not missing and not protected and not recovery
-          and script_at_base and script_same and pack_ok and bool(checks) and all(c["geçti"] for c in checks.values()))
+    ok = (base_ok and not outside and not wrong_kind and not missing and not protected and not recovery
+          and script_same and pack_ok and hold_ok and bool(checks) and all(c["geçti"] for c in checks.values()))
     scope = {
-        "head": head, "betiği_son_değiştiren_commit": script_commit or None,
-        "kod_commitleri": code_commits, "taban": base or None,
-        "taban_kuralı": "betiği son değiştiren commit'ten sonra İzinli kod / test yollarına dokunan en eski commit'in "
-                        "ebeveyni (talimat: kod commit'inin ebeveyni = Expected HEAD)",
+        "head": head, "taban_argümanı": base_arg, "taban": base or None,
+        "taban_kuralı": "--base = talimatın Expected HEAD'i; HEAD'in atası, HEAD'den farklı, taban..HEAD'de birleştirme yok",
+        "taban_ata": base_is_ancestor, "birleştirmeler": merges,
         "commitler": commits, "değişen_yollar": {p: status[p] for p in names},
         "izinli": {"yeni_dosyalar_A": list(NEW_FILES), "değişen_dosyalar_M": list(MODIFIED_FILES),
                    "önekler": list(ALLOWED_PREFIXES), "tests_altında": "yalnız A"},
@@ -1025,14 +1124,15 @@ def scope_step() -> None:
         "korunan_değişen": protected, "recovery_runner_adlı": recovery,
         "dosya_denetimleri": checks,
         "paket_sha256": {"beklenen": PACK_SHA256, "tabanda_ve_headde": pack_ok},
-        "betik_tabanda_var": script_at_base, "betik_taban_head_aynı": script_same,
+        "tutuş_kaldırma_kaydı": {"yol": HOLD_LIFT, "tabanda_ve_0227b308e_bağlı": hold_ok},
+        "betik_blob": {"taban": script_blob_base, "head": script_blob_head, "aynı": script_same},
         "geçti": ok,
     }
     STATE["scope"] = scope
     write_json("diff-scope.json", scope)
-    emit(f"kapsam: taban {base[:12] or 'YOK'} · {len(names)} yol · izinli dışı {len(outside)} · yanlış tür {len(wrong_kind)} · "
-         f"eksik {len(missing)} · dosya denetimi {sum(1 for c in checks.values() if c['geçti'])}/{len(checks)} · "
-         f"{'TUTTU' if ok else 'TUTMADI'}")
+    emit(f"kapsam: taban {base[:12] or 'YOK'} (ata {base_is_ancestor}, birleştirme {len(merges)}) · {len(names)} yol · "
+         f"izinli dışı {len(outside)} · yanlış tür {len(wrong_kind)} · eksik {len(missing)} · dosya denetimi "
+         f"{sum(1 for c in checks.values() if c['geçti'])}/{len(checks)} · {'TUTTU' if ok else 'TUTMADI'}")
 
 
 # ── known failures ─────────────────────────────────────────────────────────────────────────────────────────────────
@@ -1254,7 +1354,9 @@ def ac_table() -> dict:
 
 
 # ── main ──────────────────────────────────────────────────────────────────────────────────────────────────────────
-def usage_problem(out: str) -> str | None:
+def usage_problem(out: str, base: str) -> str | None:
+    if not re.fullmatch(r"[0-9a-f]{40}", base or ""):
+        return "--base talimatın Expected HEAD'i olmalı (40 küçük onaltılık hane)"
     if (not out or out.startswith("/") or "\\" in out or posixpath.normpath(out) != out or ".." in out.split("/")
             or not out.startswith(EVIDENCE_PREFIX) or out.rstrip("/") == EVIDENCE_PREFIX.rstrip("/")):
         return f"--out-dir {EVIDENCE_PREFIX} altında normal, depo-göreli bir koşu dizini olmalı (run_record --out)"
@@ -1294,11 +1396,12 @@ def on_signal(signum, _frame):
 def main() -> int:
     global OUT, OUT_ABS
     ap = argparse.ArgumentParser(prog="mdm_0220_dl1_accept.py",
-                                 description="MDM-0220-DL1 tek koşuluk kabul kanıtı (MOD-0220 §22 AC-T1…AC-T13; talimat v1.5)")
+                                 description="MDM-0220-DL1 tek koşuluk kabul kanıtı (MOD-0220 §22 AC-T1…AC-T13; talimat v1.6)")
+    ap.add_argument("--base", required=True, help="talimatın Expected HEAD'i (kapsam tabanı)")
     ap.add_argument("--out-dir", required=True)
     args = ap.parse_args()
 
-    problem = usage_problem(args.out_dir)
+    problem = usage_problem(args.out_dir, args.base)
     if problem:
         emit("SONUÇ: kullanım — " + problem)
         return 5
@@ -1312,13 +1415,13 @@ def main() -> int:
     code, verdict = 0, ""
     script_sha = sha256((ROOT / SCRIPT).read_bytes())
     try:
-        emit(f"MDM-0220-DL1 kabul kanıtı (talimat v1.5) · betik {SCRIPT} (sha256 {script_sha}) · repo HEAD "
-             + git("rev-parse", "HEAD").strip() + " · --out-dir " + OUT)
+        emit(f"MDM-0220-DL1 kabul kanıtı (talimat v1.6) · betik {SCRIPT} (sha256 {script_sha}) · repo HEAD "
+             + git("rev-parse", "HEAD").strip() + " · --base " + args.base + " · --out-dir " + OUT)
         stray = outside_out()
         if stray:
             raise Stop(2, f"DURUR — başlangıçta --out-dir dışında değişiklik ({len(stray)} yol, ilk: {stray[0][:80]})")
         mongod_snapshot("mongod-before.txt")
-        scope_step()
+        scope_step(args.base)
         emit("== testler (taban)")
         base_green = test_step("tests", "taban", "tests")
         anchor_preflight()
@@ -1346,10 +1449,11 @@ def main() -> int:
         mongod_snapshot("mongod-after.txt")
     acs = ac_table()
     scope = STATE.get("scope")
-    gates = {"KAPSAM": {"ölçüt": "taban..HEAD yalnız §22.3 İzinli yollar (yeni A / değişen M birebir), tests altında yalnız "
-                                 "yeni dosya, korunan dosyalar değişmedi, dosya denetimleri (tek AcceptedTrails girdisi, "
-                                 "tek defter satırı, tek depo kaydı, tek başlangıç çağrısı), paket 0227b308…, betik "
-                                 "tabanda var ve değişmedi",
+    gates = {"KAPSAM": {"ölçüt": "--base (Expected HEAD) HEAD'in atası, HEAD'den farklı, aradaki birleştirme yok; taban..HEAD "
+                                 "yalnız §22.3 İzinli yollar (yeni A / değişen M birebir), tests altında yalnız yeni dosya, "
+                                 "korunan dosyalar değişmedi, dosya denetimleri (tek AcceptedTrails girdisi, tek defter "
+                                 "satırı, tek depo kaydı, tek başlangıç çağrısı, M3 testinde Release yolu yok), paket "
+                                 "0227b308… ve 0227b308'e bağlı tutuş kaldırma kaydı tabanda, betik blob'u taban ve HEAD'de aynı",
                         "sonuç": verdict_of(scope is not None, bool(scope and scope["geçti"])),
                         "kanıt": [{"artefakt": rel("diff-scope.json"), "satır": "geçti"}]}}
     failed = [k for k, v in list(acs.items()) + list(gates.items()) if v["sonuç"] != "geçti"]
@@ -1359,6 +1463,7 @@ def main() -> int:
     smoke = STATE.get("smoke")
     write_json("summary.json", {
         "betik": SCRIPT, "betik_sha256": script_sha, "talimat": PROMPT, "paket_sha256": PACK_SHA256,
+        "base": args.base, "head": (scope or {}).get("head"),
         "out_dir": OUT, "çıkış": code, "sonuç": verdict,
         "yük": STATE["loads"],
         "adımlar": {
