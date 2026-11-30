@@ -4,6 +4,14 @@
 > pakette olmayan bir yazma yüzeyi ya da kural değişikliği ister (teklif puanını yazan komut / uç / izin; sözleşmeyi incelemeye
 > gönderen uç; para birimi kuralı). Bu yüzden iş iki paketin **dar revizyonu** ile başlar (Bölüm 4 — taslak, paketlere yazılmadı).
 > Kod, commit ya da dağıtım izni değildir. Yeni MOD kimliği açılmadı.
+>
+> **Karar notu (2026-11-30).** Bölüm 4 taslakları MOD-0144 ve MOD-0145 Revizyon 2 olarak paketlere yazıldı ve sahip kararları
+> R-1…R-6 (`docs/records/decisions/2026-11/ct-owner-decisions-2026-11-30-05.md` §2) ile CT kararlarına göre yerinde tamamlandı; çakışmada **paket kazanır**. Bu belgede yalnız kararlarla
+> çelişen satırlar düzeltildi. Kısaca: (R-1) `procurement.sourcing.evaluate` → Satın Alma Yöneticisi rolü; Auth rol şablonu
+> güncellemesi Ali'nin işidir, bu iş Auth dosyasına dokunmaz (rolün koddaki adı Ali'den teyit edilir). (R-5) davranışı değişen
+> `CreateContract`, `UpdateContract`, `ActivateContract`, `TerminateContract` (DL-1) ve `AwardRfxEvent` (DL-2) denetime bağlanır.
+> CT kararları: her yeni uçta hata önceliği 403 → 404 → 409 → 422; iki sözleşme 1.1.0 → 1.2.0; `createRfxEvent` 404 yanıtı
+> sözleşmeye eklemeli yazılır; bu belgedeki R-1…R-12 satır numaraları taslağın kendi numaralarıdır, sahip kararlarıyla karıştırılmaz.
 
 ## 1. Künye
 
@@ -66,7 +74,7 @@ manifestleri saymaz (`WP-PROC-COMMON-01` Bölüm 2). (3) Sözleşme dosyaları i
 | R-2 | §8 / §12 | `Expired` türetilir: saklanan durum `Active` ve `EffectiveTo` doluysa ve **bugünün tarihi (UTC) `EffectiveTo`'dan büyükse** görünen durum `Expired`'dır (`EffectiveTo` günü dahil geçerlidir). Tek fonksiyon; yanıt eşlemesi, liste süzgeci (`status=Expired` / `status=Active`) ve durum kapıları (sonlandırma: `Expired` → 409) aynı fonksiyonu kullanır. Arka plan işi yok, yazma yok. `EffectiveTo` geçmiş bir sözleşmenin etkinleştirilmesi 422 `VALIDATION_FAILED`. Bilinen sınır: şirketin saat dilimi kullanılmaz (kaynağı yok) |
 | R-3 | §4 `Currency`, §12, ASSUMPTION-0144-04 | Soru 1 = (a): para birimi boşsa **422 `VALIDATION_FAILED`** (oluşturma ve güncelleme); sabit varsayılan kalkar; `ContractUpsert.currency` sözleşmede isteğe bağlı kalır (422 mevcut yanıt). Soru 1 = (b): §7'ye MDM legal entity bağımlılığı (Gateway üzerinden, çağıranın token'ı; `mdm.legal-entities.read`), MDM erişilemezse 503, kayıt yok; kaynağın sözleşmedeki yeri revizyonda ölçülür |
 | R-4 | Sözleşme | `contracting.openapi.yaml` 1.1.0 → **1.2.0, yalnız eklemeli**: `submitContract` işlemi; `Expired` türetme notu (açıklama) |
-| R-5 | §16 / §17 / §21 / standart bölümler | Ölçülebilir maddeler (Bölüm 6); `SubmitContractCommand` için §21 satırı (BL-501 yol `b`); `data_mode`, `## Teslim dilimleri`, Repo Scope satırları (`WP-PROC-COMMON-01` Bölüm 5 ile **tek revizyonda**) |
+| R-5 | §16 / §17 / §21 / standart bölümler | Ölçülebilir maddeler (Bölüm 6); `SubmitContractCommand` için §21 satırı (BL-501 yol `b`); sahip kararı R-5 (2026-11-30): davranışı değişen `CreateContract`, `UpdateContract`, `ActivateContract`, `TerminateContract` de aynı dilimde denetime bağlanır (defterden dört satır çıkar); `data_mode`, `## Teslim dilimleri`, Repo Scope satırları (`WP-PROC-COMMON-01` Bölüm 5 ile **tek revizyonda**) |
 
 **MOD-0145**
 
@@ -76,8 +84,8 @@ manifestleri saymaz (`WP-PROC-COMMON-01` Bölüm 2). (3) Sözleşme dosyaları i
 | R-7 | §3 / §14 Permissions | Soru 2 = (a): + `procurement.sourcing.evaluate` (yeni anahtar; `evaluate` fiili rol köprüsünde var). Soru 2 = (b): `procurement.sourcing.award` altında, yeni anahtar yok |
 | R-8 | §8 / §12 | Puan yalnız `Published` ya da `Evaluating` RFx'in kendi teklifine yazılır; ilk puanla RFx `Published → Evaluating` olur (ASSUMPTION-SRC-02'nin "skorlama" tetiği; "ilk teklif" tetiği §12 ile çeliştiği için kullanılmaz) ve **teklif kabulü kapanır** (bugünkü kural: teklif yalnız `Published`). `Evaluating`'de puan değiştirilebilir; `Awarded` / `Draft` / `Closed` / `Cancelled` RFx'te 409 `INVALID_STATE`; başka RFx'in teklifi 404 |
 | R-9 | Ödül | `AwardRfxEvent` değişmez (kazanan elle seçilir; en yüksek puan zorunlu değildir). Ödülde RFx belgesine gömülü, yalnız eklenen `RfxAwarded` kaydı yazılır: yük = ödül yanıtının mevcut alanları (`rfxId`, `awardedBidId`, `awardedSupplierId`, `rationale`, `decidedAt`) + kazanan teklifin `evaluationScore`'u (varsa). Olay yolu bağlanınca yayınlanır (GRN emsali). Aynı anahtarla tekrar ikinci kayıt yazmaz |
-| R-10 | §21 | `RecordBidEvaluationCommand` BL-501 yol `b`. Öneri: `AwardRfxEventCommand` de aynı işte BL-501'e bağlanır (defterden bir satır çıkar) — §16 madde 4'teki "rationale + evaluationScore audit'e yazılır" ancak böyle karşılanır. Kayda puan ve gerekçe **değer olarak** yazılır mı — revizyonda `audit-trail-standard.md` §3'e göre ölçülür |
-| R-11 | Sözleşme | `sourcing.openapi.yaml` 1.1.0 → **1.2.0, yalnız eklemeli**: `recordBidEvaluation` işlemi; isteğe bağlı `RfxAwardedEvent` şeması (R-9 alanları) |
+| R-10 | §21 | `RecordBidEvaluationCommand` BL-501 yol `b`. Sahip kararı R-5 (2026-11-30): `AwardRfxEventCommand` de aynı işte BL-501'e bağlanır (defterden bir satır çıkar) — §16 madde 4'teki "rationale + evaluationScore audit'e yazılır" ancak böyle karşılanır. Kayda puan ve gerekçe **değer olarak** yazılır mı — revizyonda `audit-trail-standard.md` §3'e göre ölçülür |
+| R-11 | Sözleşme | `sourcing.openapi.yaml` 1.1.0 → **1.2.0, yalnız eklemeli**: `recordBidEvaluation` işlemi; isteğe bağlı `RfxAwardedEvent` şeması (R-9 alanları); `createRfxEvent` işlemine, kodun bugün döndüğü 404 yanıtı (mevcut `UnknownReference` bileşeni) — CT kararı 2026-11-30 |
 | R-12 | §16 / §17 / standart bölümler | Ölçülebilir maddeler (Bölüm 6); `data_mode`, `## Teslim dilimleri`, Repo Scope (`WP-PROC-COMMON-01` Bölüm 5 ile tek revizyonda) |
 
 Risk: MOD-0145 yeni uç + (Soru 2 = (a) ise) yeni izin + sözleşme sürümü → **HIGH**; MOD-0144 yeni uç + sözleşme sürümü + kural değişikliği → **HIGH** (ilk onay).
@@ -89,8 +97,8 @@ Kök: `services/Diten.ProcurementService/`. Her dilim ayrı kısa dal ve ayrı P
 | Dilim | İş | Dosyalar |
 |---|---|---|
 | DL-0 (kodsuz) | Bölüm 4 taslakları iki pakete işlenir; inceleme + onay satırları | iki paket dosyası; `execution/approvals/{reviews,approvals}.tsv`; `docs/records/reviews/MOD-0144/**`, `MOD-0145/**` |
-| DL-1 | MOD-0144 servis: `InReview`, `Expired`, para birimi | `src/…Application/Features/Contract/Commands/SubmitContractCommand.cs`, `Handlers/CommandHandlers/SubmitContractHandler.cs`; türetme fonksiyonu (öneri `Features/Contract/ContractEffectiveStatus.cs`) ve onu kullanan `ContractMapping.cs`, `Handlers/QueryHandlers/ListContractsHandler.cs`, `GetContractByIdHandler.cs`, `TerminateContractHandler.cs`, `ActivateContractHandler.cs`; `ContractModels.cs` (`DefaultCurrency` kalkar), `CreateContractHandler.cs`, `UpdateContractHandler.cs`, `Validators/**`; `Persistence/**` (liste süzgeci; denetim için işlem); `src/…Api/Controllers/ContractsController.cs` (`submit` ucu); `docs/analysis/contracts/contracting.openapi.yaml` (1.2.0); `tests/…/Contracting/**` |
-| DL-2 | MOD-0145 servis: `Evaluating`, `evaluationScore`, `RfxAwarded` | `Features/Sourcing/Commands/RecordBidEvaluationCommand.cs`, `Handlers/CommandHandlers/RecordBidEvaluationHandler.cs`, `Validators/RecordBidEvaluationValidator.cs`; `AwardRfxEventHandler.cs` (olay kaydı; denetim bildirimi); `Domain/Entities/RfxEvent.cs` (gömülü olay kaydı); `SourcingModels.cs`, `SourcingMapping.cs`; `Persistence/**`; `src/…Api/Controllers/SourcingController.cs` (`evaluation` ucu); `docs/analysis/contracts/sourcing.openapi.yaml` (1.2.0); `tests/…/Sourcing/**`; `tests/architecture/audit-ledger/Diten.ProcurementService.md` (yalnız `AwardRfxEventCommand` satırı **çıkar**) |
+| DL-1 | MOD-0144 servis: `InReview`, `Expired`, para birimi | `src/…Application/Features/Contract/Commands/SubmitContractCommand.cs`, `Handlers/CommandHandlers/SubmitContractHandler.cs`; türetme fonksiyonu (öneri `Features/Contract/ContractEffectiveStatus.cs`) ve onu kullanan `ContractMapping.cs`, `Handlers/QueryHandlers/ListContractsHandler.cs`, `GetContractByIdHandler.cs`, `TerminateContractHandler.cs`, `ActivateContractHandler.cs`; `ContractModels.cs` (`DefaultCurrency` kalkar), `CreateContractHandler.cs`, `UpdateContractHandler.cs`, `Validators/**`; `Persistence/**` (liste süzgeci; denetim için işlem); `src/…Api/Controllers/ContractsController.cs` (`submit` ucu); `docs/analysis/contracts/contracting.openapi.yaml` (1.2.0); `tests/…/Contracting/**`; sahip kararı R-5: dört mevcut komutun denetim işareti, `tests/architecture/audit-ledger/Diten.ProcurementService.md` (dört satır **çıkar**) ve `tests/architecture/TenantArchitecture.ArchitectureTests/AuditTrailStandardTests.cs` (`Debt` dört azalır) |
+| DL-2 | MOD-0145 servis: `Evaluating`, `evaluationScore`, `RfxAwarded` | `Features/Sourcing/Commands/RecordBidEvaluationCommand.cs`, `Handlers/CommandHandlers/RecordBidEvaluationHandler.cs`, `Validators/RecordBidEvaluationValidator.cs`; `AwardRfxEventHandler.cs` (olay kaydı; denetim bildirimi); `Domain/Entities/RfxEvent.cs` (gömülü olay kaydı); `SourcingModels.cs`, `SourcingMapping.cs`; `Persistence/**`; `src/…Api/Controllers/SourcingController.cs` (`evaluation` ucu); `docs/analysis/contracts/sourcing.openapi.yaml` (1.2.0); `tests/…/Sourcing/**`; `tests/architecture/audit-ledger/Diten.ProcurementService.md` (yalnız `AwardRfxEventCommand` satırı **çıkar**) ve `tests/architecture/TenantArchitecture.ArchitectureTests/AuditTrailStandardTests.cs` (`Debt` bir azalır) — sahip kararı R-5 |
 | DL-3 | Web + manifest (7 dil) | `frontend/Diten.Web/Controllers/{Contracts,Sourcing}Controller.cs` (proxy eylemleri); `Views/Procurement/Contracts/{Details,_Form}.cshtml` ("İncelemeye gönder" düğmesi; para birimi alanı ve ipucu metni — Soru 1'e göre zorunlu işareti); `Views/Procurement/Sourcing/Details.cshtml` (teklif satırında puan girişi); `wwwroot/assets/js/Procurement/{Contracts,Sourcing}/{details,form,index}.js`; `Resources/Views/Procurement/{Contracts,Sourcing}/*.{en,tr,fr,es,zh,ar,ru}.resx`; `src/…Api/ModuleRegistration/{Contracting,Sourcing}ManifestProvider.cs` (`SUBMIT`, `EVALUATE` eylemleri); `frontend/Diten.Web.Tests/Procurement/**` |
 
 Değişmeyecekler: `PublishRfxEventHandler`, `SubmitBidHandler` (teklif kapısı zaten `Published` ister — `Evaluating`'de kendiliğinden
@@ -131,11 +139,11 @@ XMC-001 — önce sorulur). Mevcut "USD" kayıtları taşınmaz: kullanıcının
 
 **Denetim ve sözleşme**
 
-- **AC-12:** `SubmitContractCommand`, `RecordBidEvaluationCommand` (ve R-10 kabul edildiyse `AwardRfxEventCommand`) BL-501 ile
+- **AC-12:** `SubmitContractCommand`, `RecordBidEvaluationCommand` ve sahip kararı R-5 ile `AwardRfxEventCommand`, `CreateContractCommand`, `UpdateContractCommand`, `ActivateContractCommand`, `TerminateContractCommand` BL-501 ile
   denetlenir: başarılı komut iş verisiyle aynı Mongo işleminde bir kayıt bırakır; başarısız komut ve yazmadan biten tekrar bırakmaz.
-  `AuditTrailStandardTests` yeşil; "Bilinen borç"a satır **eklenmez**.
+  `AuditTrailStandardTests` yeşil; "Bilinen borç"a satır **eklenmez**; beş satır çıkar (DL-1: dört, DL-2: bir) ve `Debt` sabiti aynı değişikliklerde azalır.
 - **AC-13:** İki sözleşmenin 1.2.0 sürümü yalnız eklemelidir (önceki sürüme karşı silinen / değişen yol, işlem, parametre, alan, enum,
-  `required`, yanıt kodu **0**).
+  `required`, yanıt kodu **0**); `createRfxEvent` işlemine 404 yanıtı eklenir (CT kararı 2026-11-30).
 
 **Web (DL-3)**
 

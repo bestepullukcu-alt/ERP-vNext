@@ -4,6 +4,15 @@
 > sonucunu (onay / red) uygulanabilir biçimde kapsamıyor.** Bu yüzden belge iki parçadır: (I) MOD-0141 paket revizyon taslağı (Bölüm 4;
 > **pakete yazılmadı** — Beste'nin Bölüm 9'daki cevabına bağlı), (II) revizyon onaylanınca koşulacak iş paketi (Bölüm 5–8). Kod, commit
 > ya da dağıtım izni değildir. Yeni MOD kimliği açılmadı.
+>
+> **Karar notu (2026-11-30).** Bölüm 4 taslağı MOD-0141 Revizyon 2 olarak pakete yazıldı ve sahip kararları R-1…R-6 (`docs/records/decisions/2026-11/ct-owner-decisions-2026-11-30-05.md` §2)
+> ile CT kararlarına göre yerinde tamamlandı; çakışmada **paket kazanır**. Bu belgede yalnız kararlarla çelişen satırlar düzeltildi.
+> Kısaca: (R-1) `procurement.requisitions.approve` → Satın Alma Yöneticisi rolü, iki `update` izni → bugün ilgili `create` iznini
+> taşıyan roller; Auth rol şablonu güncellemesi Ali'nin işidir, bu iş Auth dosyasına dokunmaz (rolün koddaki adı Ali'den teyit edilir).
+> (R-2) `SubmittedBy` alanı boş eski talepte karar 409. (R-3) sipariş onayındaki sahte `WF-` kimliği de kalkar (DL-2). (R-4) boş para
+> birimi siparişte de 422. (R-5) davranışı değişen `SubmitRequisition` ve `ApprovePurchaseOrder` DL-2'de denetime bağlanır. CT kararları:
+> `REQUISITION_SELF_APPROVAL_FORBIDDEN` (403); `If-Match` eksikse 422; farklı `supplierId` / `requisitionId` 422; red gerekçesi en çok
+> 1000 karakter; dört göz her aktöre uygulanır; her yeni uçta hata önceliği 403 → 404 → 409 → 422; sözleşme 1.1.0 → 1.2.0.
 
 ## 1. Künye
 
@@ -69,6 +78,8 @@ desenine göre yeniden yazılır (şablon + atama kuralı, okuma anı uzlaştır
 | §13 | Onaylı / reddedilmiş talebe ikinci karar → 409; izinsiz → 403; başka şirketin / kiracının talebi → 404; taslak talebe karar → 409 |
 | §16 | "Onaylanan talepten PO açılır (201); onaylanmamış / reddedilmiş talepten PO 422 `VALIDATION_FAILED`" + karar ölçütleri. Madde 1'deki "(MOD-0023 workflowInstanceId)" ifadesi "modül içi onay; MOD-0023 bağı takip işi" olarak değişir |
 | §19 / §20 | Karar atfı (P-3 + Soru 1 cevabı). Takip: MOD-0023 bağı (şablon ve atama kuralı Ali'den gelince; ayrı revizyon ya da takip paketi — kimlik gerekiyorsa ön kontrolle, burada açılmadı) |
+| §4 / §8 (sahip kararı R-3) | Sipariş onayı (`ApprovePurchaseOrder`) da sahte `WF-` kimliği üretmez: `WorkflowInstanceId` boş kalır (talep ile aynı davranış); kural ve izin değişmez |
+| §8 (sahip kararı R-2) | `SubmittedBy` alanı boş (bu işten önce gönderilmiş) `Submitted` talepte karar 409 `INVALID_STATE`; kullanıcı talebi yeniden oluşturur |
 | Sözleşme | `requisition-po.openapi.yaml` 1.1.0 → **1.2.0, yalnız eklemeli**: iki yeni işlem; `Requisition` şemasına isteğe bağlı karar alanları. Mevcut işlem, parametre, alan, enum ve yanıt kodu değişmez (`RequisitionStatus` enum'ında `Approved` / `Rejected` zaten var) |
 
 **R-B — güncelleme (paketteki iki komutun ayrıntısı)**
@@ -86,7 +97,7 @@ sözleşme; yalnız eklemeli). **R-D — §21 Audited Events:** dört yeni komut
 `ApproveRequisition`, `RejectRequisition`) BL-501 yol `b` (`ICentralAuditDeclaration`; iş verisiyle aynı Mongo işleminde
 `CentralAuditTransaction.EnlistAsync`; servis genelinde `RequireEnlistment = true`); olay adları ve kategori revizyonda yazılır
 (tedarikçi komutları `MasterData` kullanır — satın alma belgesi için uygun Platform `AuditCategory` değeri revizyon sırasında ölçülür,
-burada varsayılmadı). MOD-0141'in mevcut sekiz komutu defterde "Bilinen borç"ta kalır. **R-E — standart bölümler:** `data_mode` / `screens`,
+burada varsayılmadı — CT kararı 2026-11-30: kategori `MasterData`, MOD-0140 emsali). Sahip kararı R-5 (2026-11-30): davranışı değişen `SubmitRequisition` ve `ApprovePurchaseOrder` DL-2'de denetime bağlanır, satırları defterden çıkar ve `AuditTrailStandardTests` içindeki `Debt` sabiti iki azalır; kalan altı mevcut komut "Bilinen borç"ta kalır. **R-E — standart bölümler:** `data_mode` / `screens`,
 `## Teslim dilimleri` tablosu (teslim edilmiş kapsam + bu işin dilimleri; plan satırı CT'ye verilmediyse `plan satırı yok`), revizyon
 notu. Risk: yeni izin + yeni uçlar + sözleşme sürümü → **HIGH**.
 
@@ -98,7 +109,7 @@ Kök: `services/Diten.ProcurementService/`. Her dilim ayrı kısa dal ve ayrı P
 |---|---|---|
 | DL-0 (kodsuz) | Bölüm 4 taslağı pakete işlenir; inceleme + onay satırı | `execution/domains/procurement/module-packs/MOD-0141-requisition-purchase-orders.md`; `execution/approvals/{reviews,approvals}.tsv`; `docs/records/reviews/MOD-0141/**` |
 | DL-1 | Güncelleme — servis | `src/…Application/Features/Requisition/Commands/UpdateRequisitionCommand.cs`, `Handlers/CommandHandlers/UpdateRequisitionHandler.cs`, `Validators/UpdateRequisitionValidator.cs`; `Features/PurchaseOrder/` altında aynı üçlü (`UpdatePurchaseOrder…`); `RequisitionModels.cs`, `PurchaseOrderModels.cs`, iki `…Mapping.cs` (`version`); `src/…Api/Controllers/RequisitionsController.cs`, `PurchaseOrdersController.cs` (`PATCH`, `[HasPermission("procurement.requisitions.update" / "procurement.purchase-orders.update")]`); `Persistence/**` (sürüm koşullu yazma + denetim için işlem); `docs/analysis/contracts/requisition-po.openapi.yaml` (1.2.0); testler |
-| DL-2 | Talep onayı / reddi — servis | `Features/Requisition/Commands/{Approve,Reject}RequisitionCommand.cs`, `Handlers/CommandHandlers/{Approve,Reject}RequisitionHandler.cs`, `Validators/RejectRequisitionValidator.cs`; `Domain/Entities/Requisition.cs` (karar alanları); `SubmitRequisitionHandler.cs` (`SubmittedBy` / `SubmittedAt`; sahte `WF-` üretimi kalkar); `RequisitionsController.cs` (iki uç, `procurement.requisitions.approve`); sözleşme (aynı 1.2.0 ya da 1.3.0 — DL-1 ile aynı PR'da değilse ayrı eklemeli sürüm); testler |
+| DL-2 | Talep onayı / reddi — servis | `Features/Requisition/Commands/{Approve,Reject}RequisitionCommand.cs`, `Handlers/CommandHandlers/{Approve,Reject}RequisitionHandler.cs`, `Validators/RejectRequisitionValidator.cs`; `Domain/Entities/Requisition.cs` (karar alanları); `SubmitRequisitionHandler.cs` (`SubmittedBy` / `SubmittedAt`; sahte `WF-` üretimi kalkar); `Features/PurchaseOrder/Handlers/CommandHandlers/ApprovePurchaseOrderHandler.cs` (sahte `WF-` üretimi kalkar — sahip kararı R-3); `SubmitRequisitionCommand` ve `ApprovePurchaseOrderCommand` denetim işareti, `tests/architecture/audit-ledger/Diten.ProcurementService.md` (iki satır çıkar) ve `tests/architecture/TenantArchitecture.ArchitectureTests/AuditTrailStandardTests.cs` (`Debt` iki azalır) — sahip kararı R-5; `RequisitionsController.cs` (iki uç, `procurement.requisitions.approve`); sözleşme (aynı 1.2.0 ya da 1.3.0 — DL-1 ile aynı PR'da değilse ayrı eklemeli sürüm); testler |
 | DL-3 | Web + manifest (7 dil) | `frontend/Diten.Web/Controllers/{Requisitions,PurchaseOrders}Controller.cs` (Edit POST gerçek; onay / red proxy eylemleri); `Views/Procurement/Requisitions/{Edit,Details,_Form}.cshtml`, `Views/Procurement/PurchaseOrders/{Edit,_Form}.cshtml`; `wwwroot/assets/js/Procurement/{Requisitions,PurchaseOrders}/{form,details}.js`; `Resources/Views/Procurement/{Requisitions,PurchaseOrders}/*.{en,tr,fr,es,zh,ar,ru}.resx`; `src/…Api/ModuleRegistration/RequisitionPurchaseOrdersManifestProvider.cs` (Edit → `update`; `APPROVE` / `REJECT` eylemleri); `frontend/Diten.Web.Tests/Procurement/**` |
 
 Değişmeyecekler: öteki modüllerin handler'ları; `ocelot.json` (`/api/requisitions/{everything}` ve `/api/purchase-orders/{everything}`
@@ -113,7 +124,7 @@ komutları kapsayacak biçimde genişletilecekse MOD-0140 test dosyasına dokunu
 - **AC-1:** `PATCH /api/requisitions/{id}` taslak talebi günceller (200; satırlar ve gerekçe tam değişir); `Submitted` / `Approved` /
   `Rejected` talepte 409 `INVALID_STATE`, kayıt değişmez.
 - **AC-2:** `PATCH /api/purchase-orders/{id}` taslak siparişi günceller; `lineAmount` / `totalAmount` sunucuda yeniden hesaplanır;
-  `Approved` siparişte 409; gövdede farklı `supplierId` / `requisitionId` kaydı değiştirmez (yok sayılır ya da 422 — revizyonda yazılan hâl).
+  `Approved` siparişte 409; gövdede farklı `supplierId` / `requisitionId` 422 `VALIDATION_FAILED` alır, kayıt değişmez (CT kararı 2026-11-30); boş para birimi 422 (sahip kararı R-4).
 - **AC-3:** `If-Match` eksik → 422; eski sürüm → 409 `CONCURRENCY_CONFLICT`, kayıt değişmez; doğru sürümle iki ardışık güncelleme
   ikincide yeni sürümü ister (yanıttaki `version` artar).
 - **AC-4:** Doğrulama oluşturmayla aynıdır (boş satır, sıfır / negatif miktar, kayan noktalı sayı, bilinmeyen ürün → oluşturmadaki kod).
@@ -122,18 +133,18 @@ komutları kapsayacak biçimde genişletilecekse MOD-0140 test dosyasına dokunu
 **Talep onayı (DL-2)**
 
 - **AC-6:** `approve`: `Submitted → Approved`; `reject`: `Submitted → Rejected` (gerekçe zorunlu). `Draft`, `Approved`, `Rejected`
-  talepte 409 `INVALID_STATE`. Aynı `Idempotency-Key` ile tekrar ikinci geçiş yapmaz.
+  talepte 409 `INVALID_STATE`; `SubmittedBy` alanı boş (bu dilimden önce gönderilmiş) `Submitted` talepte de 409 (sahip kararı R-2). Aynı `Idempotency-Key` ile tekrar ikinci geçiş yapmaz.
 - **AC-7:** Onaylı talepten `POST /api/purchase-orders` 201; gönderilmiş ama onaylanmamış ya da reddedilmiş talepten 422 (mevcut
   `Create_with_non_approved_requisition_is_422` yeşil kalır; onaylı yol için yeni test).
 - **AC-8:** `procurement.requisitions.approve` olmadan 403; `submit` izni tek başına onaya yetmez. (Soru 2 = "hayır" ise) gönderen kişi
   kendi talebinde 403, başka yetkili kullanıcıda 200.
-- **AC-9:** Karar izi kayıtta: kim, ne zaman, (red için) gerekçe; `workflowInstanceId` boş (sahte kimlik yok).
+- **AC-9:** Karar izi kayıtta: kim, ne zaman, (red için) gerekçe; `workflowInstanceId` boş (sahte kimlik yok); sipariş onayı da sahte kimlik üretmez (sahip kararı R-3).
 - **AC-10:** Şirket ve kiracı izolasyonu: başka şirketin / kiracının talebine karar 404.
 
 **Denetim ve sözleşme (DL-1, DL-2)**
 
 - **AC-11:** Dört yeni komut BL-501 ile denetlenir: başarılı komut, iş verisiyle aynı Mongo işleminde bir denetim kaydı bırakır;
-  başarısız komut ve yazmadan biten tekrar kayıt bırakmaz. `AuditTrailStandardTests` yeşil; "Bilinen borç" listesine satır **eklenmez**.
+  başarısız komut ve yazmadan biten tekrar kayıt bırakmaz. `AuditTrailStandardTests` yeşil; "Bilinen borç" listesine satır **eklenmez**; sahip kararı R-5: `SubmitRequisitionCommand` ve `ApprovePurchaseOrderCommand` de denetlenir, iki satır defterden çıkar.
 - **AC-12:** `requisition-po.openapi.yaml` yeni sürümü yalnız eklemelidir: önceki sürüme karşı fark ölçümünde silinen / değişen yol,
   işlem, parametre, alan, enum değeri, `required` ya da yanıt kodu **0**; `x-status` ve sürüm notu güncel.
 

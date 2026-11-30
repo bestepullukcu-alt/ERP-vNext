@@ -1,6 +1,13 @@
 # WP-PROC-COMMON-01 — MVP-2 Procurement ortak düzeltmeler: yetkisiz yüzey (UAS-001), hata kodu çevirisi (7 dil), liste standardı, gerçek ana makine testleri
 
 > **TASLAK — başlama kapısı KAPALI** (Bölüm 3). Bu belge kod, commit ya da dağıtım izni değildir. Yeni MOD kimliği açılmadı.
+>
+> **Karar notu (2026-11-30).** Beş paketin Revizyon 2'si bu belgedeki taslaktan yazıldı ve sahip kararları R-1…R-6 (`docs/records/decisions/2026-11/ct-owner-decisions-2026-11-30-05.md` §2)
+> ile CT kararlarına göre yerinde tamamlandı; çakışmada **paket kazanır**. Bu belgede yalnız kararlarla çelişen satırlar düzeltildi
+> (Bölüm 5 tablosundaki R-1…R-6 bu belgenin kendi satır numaralarıdır, sahip kararlarıyla karıştırılmaz): MOD-0142'de sözleşme dosyası
+> yazılmaz (tablo R-2); toplu silme yolunda kod düzeltilir ve `createRfxEvent` 404 sözleşmeye eklenir (tablo R-6, AC-C5); künye
+> `owner` / `branch` değişmez; ürün seçiciler için ikinci revizyon kabul edilir (Bölüm 5). Hata kodu adı `SUPPLIER_NOT_TRANSACTABLE`
+> bu belgede zaten günceldir (eski ad: 0 satır).
 
 ## 1. Künye
 
@@ -145,16 +152,16 @@ Ek ölçümler (gap planında yoktu):
 | # | Yer | Eklenecek / değişecek |
 |---|---|---|
 | R-1 | Künye | `data_mode: server` (MOD-0141 iki ekran taşır: `screens:` listesiyle Requisitions ve PurchaseOrders ayrı ayrı). Karar gerekçesi "Implementation Notes"a: sınırsız varlık |
-| R-2 | §5 Repo Scope | `frontend/Diten.Web/Controllers/{X}Controller.cs`; `frontend/Diten.Web/Models/Procurement/{X}/**`; `frontend/Diten.Web.Tests/Procurement/**`; `services/Diten.ProcurementService/tests/Diten.ProcurementService.Api.Tests/{modül klasörü}/**` ve ortak `TestInfrastructure/**` (yalnız ekleme); `Api/ModuleRegistration/{X}ManifestProvider.cs`; (MOD-0141, MOD-0142) sahip olunan sözleşme dosyası "yazılabilir, yalnız eklemeli" |
+| R-2 | §5 Repo Scope | `frontend/Diten.Web/Controllers/{X}Controller.cs`; `frontend/Diten.Web/Models/Procurement/{X}/**`; `frontend/Diten.Web.Tests/Procurement/**`; `services/Diten.ProcurementService/tests/Diten.ProcurementService.Api.Tests/{modül klasörü}/**` ve ortak `TestInfrastructure/**` (yalnız ekleme); `Api/ModuleRegistration/{X}ManifestProvider.cs`; (MOD-0141) sahip olunan sözleşme dosyası "yazılabilir, yalnız eklemeli"; MOD-0142'de GRN liste ucu için sözleşme satırı **eklenmez** — MOD-0142-FU01'in GRN-EVENT sözleşme PR'ına bırakıldı (CT kararı 2026-11-30). Liste parametreleri sözleşmesi olan paketlerde bu işin DL-4'ü ile ayrı eklemeli sürümdür (numarası o dilimde) |
 | R-3 | §13 / §16 | UAS-001'in dört sayfada (liste, Create, Edit, Details) ölçülebilir maddesi; "servis hata kodu kullanıcıya ham gösterilmez, 7 dilde metin" maddesi; sunucu modu liste maddesi; gerçek ana makine testleri (403, kiracılar arası ve şirketler arası 404, gerçek Mongo) |
 | R-4 | §17 | Sabotaj maddeleri (Bölüm 7) |
 | R-5 | Zorunlu bölümler | `## Teslim dilimleri` tablosu (teslim edilmiş kapsam DL-1; bu WP'nin parçaları yeni dilimler); §21 "Audited Events"; revizyon notu + `Implementation Notes` kaydı |
-| R-6 | Bilinen sapmalar (kayıt) | MOD-0142: toplu silme yolu paket `POST /api/grn/bulk-delete`, kod `DELETE /api/grn/bulk` (O-9); MOD-0145: `createRfxEvent` sözleşmede 404 yok, kod 404 döner (O-9). Karar değil, kayıt |
+| R-6 | Kararlar (CT, 2026-11-30; önceki hâli "bilinen sapma, karar değil") | MOD-0142: toplu silme yolunda **paket doğrudur, kod düzeltilir** — paket `POST /api/grn/bulk-delete`, kod bugün `DELETE /api/grn/bulk` (O-9); düzeltme bu işin DL-4'ünde (MOD-0142 DL-5; AC-C5). MOD-0145: `createRfxEvent` 404 yanıtı sözleşmeye **eklemeli yazılır** (`WP-0144-0145-STATES-01` DL-2, sözleşme 1.2.0); kod değişmez |
 
 Künyedeki `owner: procurement / control-tower` ve `branch: feature/procurement-mvp-2` satırları B-4 ve P-5 sonrası eskidir (gap planı
-Bölüm 8 madde 8); revizyonda güncellenmesi önerilir. Aynı paketlere `WP-PROC-PM-01` (seçiciler) ve `WP-0141-…` / `WP-0144-0145-…` de
+Bölüm 8 madde 8); CT kararı 2026-11-30: bu satırlar **değişmez**. Aynı paketlere `WP-PROC-PM-01` (seçiciler) ve `WP-0141-…` / `WP-0144-0145-…` de
 revizyon ister: **paket başına tek revizyon ve tek onay** olacak biçimde birleştirilmesi önerilir (her ayrı revizyon ayrı inceleme ve
-ayrı onay satırıdır). Risk: ilk onay + izin / kiracı yüzeyi → HIGH (CT-APR-01); onaylayan `high: evet` ve paketi yazmamış biri.
+ayrı onay satırıdır). Sahip kararı R-6 (2026-11-30): ürün seçiciler geldiğinde bu paketlere **ikinci revizyon** kabul edilir; "paket başına tek revizyon" yalnız bu tur içindir. Risk: ilk onay + izin / kiracı yüzeyi → HIGH (CT-APR-01); onaylayan `high: evet` ve paketi yazmamış biri.
 
 ## 6. Kabul kriterleri
 
@@ -199,6 +206,12 @@ ayrı onay satırıdır). Risk: ilk onay + izin / kiracı yüzeyi → HIGH (CT-A
 - **AC-C4:** Doğrulayıcı altı ekranda koşulur; kalan her sapma numaralı listeyle rapora yazılır. Ortak dosya kaynaklı satır (Bölüm 4.3
   madde 3) Soru 3'ün cevabına göre ya kapanır ya da modülün test kaydına "bilinen sapma (ortak dosya)" olarak yazılır. **Sessiz düzeltme
   ve sessiz atlama yok** (BL-440).
+- **AC-C5 (yalnız Grn; CT kararı 2026-11-30):** servis toplu silmeyi paketteki yolda sunar (`POST /api/grn/bulk-delete`); eski
+  `DELETE /api/grn/bulk` rotası kodda kalmaz; izin (`procurement.grn.bulk-delete`, yoksa 403), kiracı + şirket süzgeci ve soft delete
+  değişmez; Diten.Web çağrıları (`Views/Procurement/Grn/Index.cshtml`, `Grn/index.js`) yeni yola çevrilir; yeni kullanıcı metni yoktur.
+  Ölçülen sonuç: doğrulayıcının toplu silme satırı `/bulk` ile biten adres arar (`verify_datatable_page.py:1587-1589`;
+  `frontend-datatable-template.md:22`) — yol `bulk-delete` olunca Grn ekranında kırmızı vermesi beklenir; nasıl kapanacağı MOD-0142 §20'de
+  CT'ye açık sorudur ve bu madde başlamadan önce yazılı kapatılır. Ayrıntı ve testler: MOD-0142 §8, §16, §17.
 
 **Ortak**
 
