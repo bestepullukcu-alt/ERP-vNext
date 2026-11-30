@@ -26,8 +26,9 @@ consumers: MOD-0290-FU08 / Diten.ManufacturingService / Diten.SupplyChainService
 > record `docs/records/decisions/2026-11/mod-0033-fu03-decisions-01.md`: decision 1 accepts option A (a new shared
 > audience that names its target for MDM reference-data reads; allowed clients Manufacturing, SupplyChain, GOAL;
 > MOD-0140 DL-7 evaluated under the same decision; `TRUSTED_REFERENCE_DATA_CONSUMER` is not reused); decision 2 orders
-> this pack written by a pack-author sub-agent and read blind by a separate reviewer. CT binding alignment (2026-11-30):
-> names follow MOD-0290-FU08, the MDM receiver pack (below).
+> this pack written by a pack-author sub-agent and read blind by a separate reviewer. Names (audience, client codes,
+> service names) follow MOD-0290-FU08 by agreement between the Auth and MDM towers (CT note, 2026-11-30); FU08 is not an
+> authority over this pack, and the names hold only once both owners approve them (D-1, D-3).
 >
 > **DCP-002 proof.** `python3 .antigravity/scripts/verify_module_id.py . --check-id MOD-0033-FU03 --name "Service
 > Identity Reference Read Audience" --parent MOD-0033` returned `OK  MOD-0033-FU03: proven against Blueprint/registry.`
@@ -41,11 +42,15 @@ consumers: MOD-0290-FU08 / Diten.ManufacturingService / Diten.SupplyChainService
 > discovery and is the receiving side of this pack, not a duplicate. The registry has no `MOD-0033-FU03` row yet
 > (`grep -n "MOD-0033-FU03" execution/registries/module-id-registry.md` → 0 lines): D-8.
 >
-> **Receiver pack.** MOD-0290-FU08 "Product Master Service Consumer Access" (MDM tower), local commit `8954c1b6c`, path
-> `execution/domains/master-data-management/module-packs/MOD-0290-FU08-product-master-service-consumer-access.md`
-> (not on this branch; read with `git show 8954c1b6c:<path>`). Its §7 D-1 (audience and allowed pairs in the Auth
-> policy) is what DL-1 delivers; its D-2 (three client declarations) and the pilot part of its D-3 (tenant grants) are
-> what DL-2 enables. This pack does not change FU08.
+> **Receiver pack (status, measured).** MOD-0290-FU08 "Product Master Service Consumer Access" (MDM tower) exists only
+> at commit `8954c1b6c` on the unmerged branch `chore/ct/mdm-ct-02` (`git branch -a --contains 8954c1b6c` → that branch
+> only; not an ancestor of `origin/main`); path
+> `execution/domains/master-data-management/module-packs/MOD-0290-FU08-product-master-service-consumer-access.md`, read
+> with `git show 8954c1b6c:<path>`. It has no row in `execution/approvals/approvals.tsv` (0 matches), whatever its
+> front-matter status says. It is a proposal, not a binding input. Its §7 D-1 (audience and allowed pairs in the Auth
+> policy) is what DL-1 would deliver; its D-2 (three client declarations) and the pilot part of its D-3 (tenant grants)
+> are what DL-2 would enable. If FU08 changes before both packs are approved, the names here are re-aligned through
+> D-1 and D-3. This pack does not change FU08.
 >
 > **Golden Reference decision.** Neither Slim nor Compact. Backend-only security policy work; no page, DataTable, form or
 > route. `shell: none`, `golden_reference: none`, `form_field_count: 0` follow the parent FU02. No `data_mode` (no list).
@@ -73,7 +78,9 @@ Today's `Diten.MDM` pairs stay unchanged. A fourth client for MOD-0140 DL-7 (`sv
 **not** added; it is open decision D-5.
 
 Why: Manufacturing and SupplyChain validate legal entities by forwarding the **user's** token to MDM, so every user of
-those modules needs the cross-domain key `mdm.legal-entities.read` (BL-652; `MdmLegalEntityScopeValidator.cs:12-15`).
+those modules needs the cross-domain key `mdm.legal-entities.read` (BL-652; for SupplyChain the validator states it,
+`MdmLegalEntityScopeValidator.cs:12-15`). Other services forward the user's token to the same lookup-validation
+endpoint and are **out of scope** here (Follow-up Items): SafetyStock, CRM, Planning and Platform.
 BL-652 Option 2 (`docs/records/decisions/2026-10/mvp6-bl652-option2-owner-decision-2026-10-21.md`) is the standing
 model: the calling service reads on its own authority. FU03 is the Auth half of it; FU08 is the MDM half.
 
@@ -99,13 +106,13 @@ owner-run operational step with no repository change (delivers FU08 D-2 and the 
   name two receivers; a token minted for one could be presented to the other and the receiver's audience check would no
   longer guard the target. A receiver-named audience keeps "one audience = one receiver".
 - **MOD-0140 DL-7 under the same decision (evaluation).** DL-7 has two separate parts
-  (`execution/domains/procurement/module-packs/MOD-0140-supplier-onboarding.md:348@576552baa`, `:349@576552baa`,
-  `:373@576552baa`):
+  (`execution/domains/procurement/module-packs/MOD-0140-supplier-onboarding.md:347@576552baa` (S-2, MDM legal-entity
+  check), `:348@576552baa` (Auth BL-652 Option 2 and Procurement → MDM identity), `:372@576552baa` (service token)):
   - **(i) Procurement → MDM** legal-entity check with Procurement's own identity (S-2 "then (b)"). Same receiver and same
     read, so it fits this audience. It needs three things this pack cannot decide alone: the MOD-0140 owner's yes, an
     FU08 allow-list row for the legal-entity group (MDM owner), and the pair here. Open: D-5.
   - **(ii) SupplyChain / Treasury → Procurement** eligibility reads with a service token (S-5; proposed audience
-    `TRUSTED_SUPPLIER_ELIGIBILITY_CONSUMER`, `MOD-0140-supplier-onboarding.md:723@576552baa`). The receiver is
+    `TRUSTED_SUPPLIER_ELIGIBILITY_CONSUMER`, `MOD-0140-supplier-onboarding.md:714@576552baa`). The receiver is
     Procurement, not MDM: by "one audience = one receiver" it is **not** this audience. Separate follow-up.
   - MOD-0119 (`execution/domains/finance-treasury/module-packs/MOD-0119-accounts-payable.md:1415-1416`) and MOD-0289
     (`execution/domains/master-data-management/module-packs/MOD-0289-bank-master-bank-account-registry.md:67`, `:1388`,
@@ -170,6 +177,7 @@ Tests (existing files extended, one new file):
 - `services/Diten.AuthService/tests/Diten.AuthService.Application.Tests/ServiceIdentityTokens/ServiceClientOperationalProvisioningRunnerTests.cs`
 - `services/Diten.AuthService/tests/Diten.AuthService.ServiceClientRegistry.Tests/ServiceClientRegistryValidationTests.cs`
 - `services/Diten.AuthService/tests/Diten.AuthService.ServiceClientRegistry.Tests/ServiceClientRegistryReconcilerTests.cs`
+- `services/Diten.AuthService/tests/Diten.AuthService.ServiceClientRegistry.Tests/ServiceIdentityTokenAuditMongoTests.cs`
 
 The callers of the policy change behavior through it and are **not** edited: the request validator
 (`IssueServiceIdentityTokenValidator.cs:13-14`), the handler (`IssueServiceIdentityTokenHandler.cs:71-82`), the issuer
@@ -317,12 +325,12 @@ green". The first twelve criteria belong to DL-1, the last three to DL-2 (slice 
 - [ ] AC-3 (zorunlu) — Cross-tenant: with a grant for tenant A only, a request for tenant B returns 403 with no token and a denial audit row with result tenant-grant-missing; the real-Mongo grant test shows A/B isolation for `TRUSTED_MDM_REFERENCE_CONSUMER`. Sabotage: the grant lookup ignoring the tenant turns it red.
 - [ ] AC-4 (zorunlu) — Wrong audience: a new-client identity asking any existing audience, `Diten.MDM` asking `TRUSTED_MDM_REFERENCE_CONSUMER`, and an identity whose `AllowedAudience` differs from the request each return 403 audience-not-permitted, also when a matching wrong-purpose grant row exists. Sabotage: removing the identity-audience equality check in the handler turns a case red.
 - [ ] AC-5 (zorunlu) — Missing audience value: a persisted `Diten.Manufacturing` identity with empty `AllowedAudience` and an enabled `TRUSTED_MDM_REFERENCE_CONSUMER` grant gets 403 for `TRUSTED_MDM_REFERENCE_CONSUMER`; the same identity and `svc-manufacturing` with an explicit audience each get 403 for `TRUSTED_AUDIT_SOURCE_INGEST` even with an audit grant; a registry declaration without `AllowedAudience` stops startup. Sabotage: making the empty-value fallback resolve to the requested audience, or adding `Diten.Manufacturing` × `TRUSTED_AUDIT_SOURCE_INGEST` to the table, turns it red.
-- [ ] AC-6 (zorunlu) — Unknown audience: `MDM_REFERENCE_READ`, a lower-case variant and any literal outside the closed list return 400 from the request validator before any repository call. Sabotage: removing the list check from the validator turns it red.
-- [ ] AC-7 (zorunlu) — Unknown client, wrong secret, expired previous credential and revoked identity for a new client each return 401 with today's body; the unknown client is audited under the fixed unknown-client code, never under the caller's text. Sabotage: auditing the caller's client code for an unknown client turns it red.
+- [ ] AC-6 (zorunlu) — Unknown audience: `MDM_REFERENCE_READ`, a lower-case variant and any literal outside the closed list are refused by `IssueServiceIdentityTokenValidator` (the MediatR validation step; the handler does not call it), and `TRUSTED_MDM_REFERENCE_CONSUMER` is accepted by it. Sabotage: removing `.Must(ServiceIdentityTokenAudiencePolicy.IsAllowedAudience)` (`IssueServiceIdentityTokenValidator.cs:14`) turns the validator theory red.
+- [ ] AC-7 (zorunlu) — Unknown client, wrong secret, expired previous credential and revoked identity for a new client each return 401 with today's body; the unknown client is audited under the fixed unknown-client code, never under the caller's text. Sabotage: `DeniedAsync` recording `request.ClientCode` instead of `UnknownClientCode` (`IssueServiceIdentityTokenHandler.cs:146-148`) turns the existing `Fifty_invented_client_codes_in_a_day_leave_one_row_and_none_of_the_codes` red.
 - [ ] AC-8 (zorunlu) — Registry: declarations (`svc-supplychain`, `Diten.SupplyChain`, `TRUSTED_MDM_REFERENCE_CONSUMER`) validate and reconcile to an identity whose id is `FromClientCode("svc-supplychain")`; (`Diten.SupplyChain`, `TRUSTED_WORKFLOW_CONSUMER`) and (`Diten.MDM`, `TRUSTED_MDM_REFERENCE_CONSUMER`) stop startup with a message naming the entry index and field and containing no value. Sabotage: the registry validator skipping the pair check turns it red.
 - [ ] AC-9 (zorunlu) — Operational contract: the read and rotate operations accept a new pair and refuse a pair outside the table with the existing contract error; no operation is added. Sabotage: skipping the operational pair check turns it red.
 - [ ] AC-10 (zorunlu) — Issuer defense in depth: `ServiceIdentityTokenIssuer.Issue` refuses a pair outside the table even when called directly, and the handler maps that refusal to 503 as today. Sabotage: removing the issuer's pair check turns it red.
-- [ ] AC-11 (zorunlu) — Regression and no leak: the three `Diten.MDM` pairs issue the same claims as before and an MDM identity with empty `AllowedAudience` still resolves to `TRUSTED_AUDIT_SOURCE_INGEST`; captured logs, audit rows and error texts of the issue, denial and registry tests contain neither the raw client secret nor the issued token; the full AuthService suites and the Auth API Release build pass; Platform's validator tests pass unmodified. Sabotage: logging the request secret in the handler turns the leak test red.
+- [ ] AC-11 (zorunlu) — Regression and no leak: the three `Diten.MDM` pairs issue the same claims as before and an MDM identity with empty `AllowedAudience` still resolves to `TRUSTED_AUDIT_SOURCE_INGEST`; captured logs, audit rows and error texts of the issue, denial and registry tests contain neither the raw client secret nor the issued token; the full AuthService suites and the Auth API Release build pass; Platform's validator tests pass unmodified. Sabotage (the handler has no logger, so the leak path is the audit row): passing `request.ClientSecret` as the client-code argument of `ServiceIdentityTokenAudit.Metadata` in `DeniedAsync` (`IssueServiceIdentityTokenHandler.cs:156`) turns the new `Denied_audit_row_carries_no_secret` red; the same change in `TryRecordIssuedAsync` (`:128`) turns the existing `Issued_tokens_leave_one_row_per_client_tenant_audience_and_day_with_nothing_secret` red (`ServiceIdentityTokenAuditMongoTests.cs:29`, `:56`).
 - [ ] AC-12 (zorunlu) — DL-1 diff: `git diff --name-only` of the DL-1 branch lists only DL-1 Repo Scope paths; no appsettings, `ocelot.json`, MDM, Platform, client or tool file. Negative check: any path outside the list fails the slice.
 - [ ] AC-13 (zorunlu) — Pilot enablement: in the pilot environment, after DL-1 is deployed, Auth starts with the three declarations; the startup notices show `svc-manufacturing` and `svc-supplychain` identities created and their pilot-tenant grants created, by client code only (no hash, no secret); `svc-goal` is declared only if D-4 has closed. Negative check: no hash, secret or token text appears in the startup output.
 - [ ] AC-14 (zorunlu) — Pilot issuance: a real token request by `svc-manufacturing` for the pilot tenant and `TRUSTED_MDM_REFERENCE_CONSUMER` gets 200; the same client for a non-granted tenant and for `TRUSTED_AUDIT_SOURCE_INGEST` gets 403; each attempt has its issued or denied audit row (the two 403 cases are the negative checks).
@@ -337,12 +345,12 @@ green". The first twelve criteria belong to DL-1, the last three to DL-2 (slice 
 | AC-3 | `ServiceIdentityTokenMongoTests`: grants A/B for the new audience; `ServiceIdentityTokenHandlerTests` denial audit | real Mongo / unit | tenant predicate removed from grant lookup |
 | AC-4 | `ServiceIdentityTokenHandlerTests` (extends the existing `Other.Service` theory) | unit | identity-audience equality removed |
 | AC-5 | `ServiceIdentityTokenHandlerTests`, `ServiceClientRegistryValidationTests` | unit | empty fallback resolves to the requested audience; audit pair added for a new client |
-| AC-6 | `ServiceIdentityTokenHandlerTests` / validator case | unit | list check removed from validator |
-| AC-7 | `ServiceIdentityTokenHandlerTests` | unit | process proof only; new-client rows on top of FU02's guarded behavior |
+| AC-6 | `ServiceIdentityTokenSecurityContractTests` (the validator theories `Validator_accepts_only_each_exact_bounded_audience`, `Validator_rejects_case_trim_and_multi_audience_drift`, `:77-107`), new-audience rows | unit | audience `.Must` removed from validator `:14` |
+| AC-7 | `ServiceIdentityTokenHandlerTests` (new-client 401 rows; existing `Fifty_invented_client_codes_in_a_day_leave_one_row_and_none_of_the_codes`) | unit | `DeniedAsync` records the caller's code for an unknown client (`:146-148`) |
 | AC-8 | `ServiceClientRegistryValidationTests`, `ServiceClientRegistryReconcilerTests` | unit | registry pair check skipped |
 | AC-9 | `ServiceClientOperationalProvisioningRunnerTests` | unit | operational pair check skipped |
 | AC-10 | `ServiceIdentityTokenIssueTests` | unit | issuer pair check removed |
-| AC-11 | existing FU02 suites + log/audit capture + full AuthService suites + Release build; Platform `TrustedServiceTokenValidationTests` run, not edited | regression / unit | secret logged in handler |
+| AC-11 | existing FU02 suites; new `Denied_audit_row_carries_no_secret` in `ServiceIdentityTokenHandlerTests`; existing `ServiceIdentityTokenAuditMongoTests` (`:29`, `:56`) with a new-audience case; full AuthService suites + Release build; Platform `TrustedServiceTokenValidationTests` run, not edited | regression / unit / real Mongo | secret passed into `ServiceIdentityTokenAudit.Metadata` at handler `:156` (and `:128`) |
 | AC-12 | `git diff --name-only` in the delivery record | process | none (process proof) |
 | AC-13, AC-14 | pilot startup notices and audit rows, read-only, by the CT after the owner's declaration | live tour | none (operational) |
 | AC-15 | FU08 AC-17 record | live tour (E5) | none (FU08's) |
@@ -389,7 +397,7 @@ the client sends.
 today. It belongs to MOD-0262-FU01; reported to the owner, not changed here.
 
 **Estimate (honest, per slice).** DL-1: about 10 hours (range 8–14): one policy file, a matrix test, new-client cases in
-seven existing test files, sabotage evidence, full Auth suites and Release build. DL-2: about 4 hours (range 3–6) of
+eight existing test files, sabotage evidence, full Auth suites and Release build. DL-2: about 4 hours (range 3–6) of
 owner and CT time: credential pairs, declarations for the pilot, restart, read-only checks; most of it waits on the
 owner. Not counted: FU08's MDM work, each client's adoption (FU08 D-5) and onboarding of further environments.
 
@@ -409,6 +417,12 @@ is the pack text's branch.
 4. Dev bootstrap for more than one declared client (today `Diten.MDM` only), separately approved.
 5. Grants for every tenant instead of a per-tenant list (FU08 AK-2, F-7; FU02 F.4).
 6. MOD-0033 parent reconciliation (FU02 §20 item 1) and the D-2 ownership answer.
+7. Other services that forward the user's token to MDM lookup-validation, out of scope here and not in the client list:
+   SafetyStock (`services/Diten.SafetyStockService/src/Diten.SafetyStockService.Infrastructure/MdmLegalEntityReferenceValidator.cs:21-28`),
+   CRM (`services/Diten.CrmService/src/Diten.CrmService.Infrastructure/CyclePeriod/MdmCyclePeriodLegalEntityValidator.cs:129-133`),
+   Planning (`services/Diten.PlanningService/src/Diten.PlanningService.Api/Features/Mrp/MdmLegalEntityScopeReader.cs:70-77`)
+   and Platform (`services/Diten.Platform/src/Diten.Platform.Infrastructure/Services/Mdm/MdmLegalEntityShortCodeReader.cs:52-57`,
+   FU08 G-17). Each would need its own client, pair, FU08 allow-list row and owner decision.
 
 ## 21. Audited Events
 
@@ -441,7 +455,7 @@ cross-service proof (AC-15, E5) is recorded by FU08.
 
 | # | Topic | Options | Pack recommendation (not a decision) | Owner | Needed before |
 |---|---|---|---|---|---|
-| D-1 | Audience literal `TRUSTED_MDM_REFERENCE_CONSUMER` (FU08 K-2, FU08 AK-1 waits for the Auth owner) | confirm · other | confirm (family form, receiver named; Owned Objects) | MOD-0018 owner (Auth owner) | DL-1 code |
+| D-1 | Audience literal `TRUSTED_MDM_REFERENCE_CONSUMER` (FU08 K-2, FU08 AK-1 waits for the Auth owner) | confirm · other | confirm (family form, receiver named; Owned Objects); the name holds only when the Auth owner approves this pack and the MDM owner approves FU08 | MOD-0018 owner (Auth owner) + MDM owner | DL-1 code |
 | D-2 | MOD-0033 ownership: FU02 is `review` with no approval row | Auth owner approves FU03 for MOD-0033 · another MOD-0033 owner is named | owner names the MOD-0033 approver; until then FU03 is not approvable on MOD-0033's behalf | product owner | approval row |
 | D-3 | Client codes and service names as a cross-service contract (FU08 pins `sub` from the client code) | `svc-manufacturing` / `Diten.Manufacturing`, `svc-supplychain` / `Diten.SupplyChain`, `svc-goal` / `Diten.GOAL` · other | confirm FU08 K-3 unchanged; the same code in every environment | Auth owner + MDM owner + each client owner | DL-1 code |
 | D-4 | GOAL: is it a first-party service FU02 Section F may declare, where does it run, can it reach MDM (FU08 AK-3) | first-party, declared like the others · external, separate registration path · defer | keep the inert `Diten.GOAL` pair in DL-1; declare `svc-goal` only when this closes | GOAL owner / product owner | `svc-goal` declaration |
