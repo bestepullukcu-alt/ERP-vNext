@@ -259,6 +259,9 @@ TESTS = {
     "M1": ("api", f"{T7_HOST}.First_answer_after_start_is_approved"),
     "M2": ("api", f"{T7_HOST}.Store_failure_at_start_stops_the_host"),
     "M3": ("app", f"{T7_MODE}.No_maintenance_mode_leaves_the_element_absent"),
+    # v1.6 tur 2: AC-T7 testlerinin KENDİ mongod'ları için denetim (T7a / T7b koşusunda Passed olmalı)
+    "M4": ("api", f"{T7_HOST}.Derived_host_mongod_answers_ping"),
+    "M5": ("app", f"{T7_MODE}.Standalone_mongod_answers_ping"),
     # AC-T8
     "U1": ("api", f"{T8}.Each_transfer_forwards_one_system_audit_record"),
     "U2": ("api", f"{T8}.Not_applicable_call_forwards_nothing"),
@@ -352,6 +355,7 @@ class Sabotage:
     expected: tuple          # TESTS kodları — en az Failed kümesinde
     rows: tuple = ()         # ((kod, (satır sözcüğü, …)), …) — theory satırları en az Failed
     acs: tuple = ()
+    controls: tuple = ()     # ek denetim testleri (TESTS kodları) — o projede Passed olmalı (sabotajdan etkilenmez)
 
 
 # ── çapalar ─────────────────────────────────────────────────────────────────────────────────────────────────────────
@@ -446,10 +450,10 @@ SABOTAGES = (
              ("app",), ("B1",), rows=(("B1", ("R04", "R06")),), acs=("AC-T6",)),
     Sabotage("T7a", "AC-T7 — Program.cs başlangıç çağrısı kaldırıldı",
              (ln(PROGRAM, L_CALL, L_CALL, "await Task.CompletedTask;"),),
-             ("api",), ("M1", "M2"), acs=("AC-T7",)),
+             ("api",), ("M1", "M2"), acs=("AC-T7",), controls=("M4",)),
     Sabotage("T7b", "AC-T7 — Program.cs `RunStartupMaintenance` kapısı ters çevrildi",
              (ln(PROGRAM, L_GATE, "(apiStartupExecutionMode.", "(!apiStartupExecutionMode."),),
-             ("app", "api"), ("M3", "M1"), acs=("AC-T7",)),
+             ("app", "api"), ("M3", "M1"), acs=("AC-T7",), controls=("M4", "M5")),
     Sabotage("T8a", "AC-T8 (a) — komuttan `IAuditSystemActor` kaldırıldı",
              (ln(COMMAND, L_MARKERS, "IAuditSystemActor, ", ""),),
              ("api",), ("U1",), acs=("AC-T8",)),
@@ -967,13 +971,16 @@ def sabotage_project(sab: Sabotage, pkey: str) -> dict:
                 missing_rows.append(f"{name}[{tok}]")
     control = next((c for c, (p, _) in TESTS.items() if c in CONTROL and p == pkey), None)
     control_outcome = outcome_of(result["testler"], TESTS[control][1]) if control else "yok"
-    held = bool(valid and expected and not missing and not missing_rows and control_outcome == "Passed")
+    extra = {TESTS[c][1]: outcome_of(result["testler"], TESTS[c][1]) for c in sab.controls if TESTS[c][0] == pkey}
+    held = bool(valid and expected and not missing and not missing_rows and control_outcome == "Passed"
+                and all(o == "Passed" for o in extra.values()))
     entry.update({
         "trx": result["trx"], "günlük": result["günlük"], "çıkış": result["çıkış"],
         "derleme_hatası": result["derleme_hatası"], "trx_okundu": result["trx_okundu"],
         "geçen": result["geçen"], "toplam": result["toplam"], "taban_toplamı": base_total,
         "beklenen_testler": expected, "görülen_testler": seen,
         "eksik": missing, "eksik_satırlar": missing_rows, "fazladan_kırmızı": sorted(set(seen) - set(expected)),
+        "ek_denetim_testleri": extra,
         "denetim_testi": {"test": TESTS[control][1] if control else None, "sonuç": control_outcome,
                           "ölçüt": "sabotajdan etkilenmeyen, aynı mongod'u kullanan test Passed; değilse sabotaj tutmadı"},
         "tuttu": held,
@@ -1313,6 +1320,10 @@ def ac_table() -> dict:
     kf_measured = len(kf) == len(SUITES) and all(v.get("çıkış") is not None for v in kf.values())
     kf_ok = kf_measured and all(v["çıkış"] == 0 for v in kf.values())
     kf_ev = [{"artefakt": v["çıktı"], "satır": "ÖZET"} for v in kf.values() if v.get("çıktı")]
+    # v1.6 tur 2: AC-T8 / AC-T13 mimari kf sonucuna da bağlı (iki bilinen kırmızı yalnız known_failures check 0 ile kabul)
+    kfa = kf.get("arch") or {}
+    kf_arch = (kfa.get("çıkış") is not None, kfa.get("çıkış") == 0,
+               [{"artefakt": kfa["çıktı"], "satır": "ÖZET (suite TenantArchitecture.ArchitectureTests)"}] if kfa.get("çıktı") else [])
     acs["AC-T4"] = ac_entry("AC-T4", "MDM WP kısmı (kabul şartı): LegalEntityLookupConsumerReadFormTests yeşil ve S5 / S6 "
                                      "kırmızı; var olan MdmService testleri süzgeçte değişmeden geçer (taban ve son koşu "
                                      "yeşil, LegalEntityReferenceValidationTests ve LegalEntitiesControllerPermissionTests "
@@ -1333,7 +1344,7 @@ def ac_table() -> dict:
                             ("M1", "M2", "M3"))
     acs["AC-T8"] = ac_entry("AC-T8", "gerçek MediatR hattında aktarım başına bir sistem denetim iletimi; uygulanamaz çağrıda "
                                      "iletim yok; iki çalıştırıcı (bilgi); AuditTrailStandardTests geçer; T8a / T8b kırmızı",
-                            ("U1", "U2", "U3"), project_part("arch"))
+                            ("U1", "U2", "U3"), project_part("arch"), kf_arch)
     acs["AC-T9"] = ac_entry("AC-T9", "sayım betiği salt-okunur ve doğru (durağan AST testi, tek kullanımlık mongod'da "
                                      "--dry-run / --verify / --tenant, çıkış 0 / 2 / 3 / 4, dbHash eşit, parola sızmaz); "
                                      "T9a…T9c kırmızı", tuple(f"C{n}" for n in range(1, 11)))
@@ -1349,7 +1360,8 @@ def ac_table() -> dict:
                                        "Rejected, 7)", ("K1", "K2"))
     acs["AC-T13"] = ac_entry("AC-T13", "aynı işlemde kalıcı makbuz: aktarım başına tam bir makbuz, makbuz hatası satırı "
                                        "uygun bırakır, işlem yoksa hiçbir şey yazılmaz; AuditTrailStandardTests geçer; "
-                                       "T13a / T13b kırmızı", ("Q1", "Q2", "Q3", "Q4"), project_part("arch"))
+                                       "T13a / T13b kırmızı", ("Q1", "Q2", "Q3", "Q4"), project_part("arch"),
+                             kf_arch)
     return acs
 
 
