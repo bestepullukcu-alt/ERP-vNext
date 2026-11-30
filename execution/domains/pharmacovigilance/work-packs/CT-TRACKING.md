@@ -6,7 +6,7 @@ Artifact/ArtifactData aracı bu ortamda yok; kullanıcının verdiği claude.ai 
 
 ## Güncel odak
 
-- **Test:** R2 v1.0 geçmişsiz HIGH UYGUN DEĞİL: 3engel/3diğer; normalREADY→BLOCKED. Kaynakpaketi sınırı, eksikownerasılları ve her-dal hata kaydı iddiası düzeltiliyor. R1REWORK/0çift ve eskihamlar korunur; kod/SDK/ölçüm yok. Kaynak: `docs/records/audits/2026-11/pvg-acl-neg-r2-01/PROMPT-HIGH-CT-DISPOSITION-01.md`.
+- **Test:** R2 v1.0 HIGH üçengel/üçdiğer nedeniyle BLOCKED. G2 kaynak/faz planı ayrı KOŞULLU(1engel/2diğer) incelendi; Root tüm koşulları benimsedi. Önce plan/kapsam zinciri kayda alınıyor, sonra yalnız aday kanıt arşivi hazırlanabilir. G2/HIGH/normal kapılar/sourceGO ve ölçüm henüz yok; failedhamlar korunur. Kaynak: `docs/records/audits/2026-11/pvg-acl-neg-r2-01/G2-REPAIR-PLAN-CT-DISPOSITION-01.md`.
 
 - **Belge:** S-86 üreticisinin gerçek require kapısı 0; normal v1.1 prompt kapısı keşif aracının CRLF/Git-LF kaynak hash farkını reddetti. Orijinal Git baytlarıyla dış kopyadan yeni keşif ve üretim araç-sürüm denetimi yapıldı, yöntem bağımsız UYGUN. v1.2 normal kapısı 0; ilk üretici teslimi statik incelemede reddedildi; R1 yalnız aynı PS1 düzeltmesidir. Kayıt: `docs/records/audits/2026-11/pvg-s86-dispatch-01/DOR-UPDATE-02.md`.
 
