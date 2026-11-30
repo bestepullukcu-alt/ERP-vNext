@@ -1,15 +1,15 @@
 #!/usr/bin/env python3
 """
 MDM-0220-FU01-DL1 — tek koşuluk kabul kanıtı (MOD-0220-FU01 §17 DL-1 AC'leri: AC-1…AC-12, AC-15 DL-1 kısmı, AC-17…AC-20;
-talimat MDM-0220-FU01-DL1-P v1.0, kart S-83, kule betiği).
+talimat MDM-0220-FU01-DL1-P v1.1, kart S-83, kule betiği; talimat incelemesi F-1, F-2, F-6, F-9 düzeltmeleri).
 
 Kule yazar; işçi DEĞİŞTİRMEZ, KOPYALAMAZ, yerine başka betik koşmaz. Tek koşu, run_record altında, temiz ağaçta (aynı
-dizin iki kez verilir; --expected-head talimattaki Expected HEAD'in tam sha'sıdır):
+dizin iki kez verilir; --base talimattaki Expected HEAD'in tam sha'sıdır):
 
     DITEN_TEST_MONGOD=/opt/homebrew/bin/mongod python3 scripts/run_record.py run \
         --out docs/records/audits/2026-12/mdm-0220-fu01-dl1/accept-run-1 -- \
         python3 execution/domains/master-data-management/work-packs/scripts/mdm_0220_fu01_dl1_accept.py \
-        --out-dir docs/records/audits/2026-12/mdm-0220-fu01-dl1/accept-run-1 --expected-head <EXPECTED_HEAD>
+        --base <EXPECTED_HEAD> --out-dir docs/records/audits/2026-12/mdm-0220-fu01-dl1/accept-run-1
 
 Neden: scripts/acceptance_record.py `check` her 'geçti' satırının kanıtını TEK run_record koşusunun artefaktı olarak ister
 (CT-FIX-05 F3). Bu betik kapsamı, kaynak taramalarını, testleri, paketin §18 sabotajlarını (DL-1'e düşen 20 tanesi),
@@ -18,8 +18,12 @@ mdm_0220_dl1_accept.py, mdm_fu06_dl1_accept.py).
 
 --out-dir        run_record'un --out dizini (aynı yol; run_record onu önceden açar). Depo-göreli, normal yol,
                  docs/records/audits/2026-12/mdm-0220-fu01-dl1/ altında; içinde yalnız stdout.txt / stderr.txt olabilir.
---expected-head  talimattaki Expected HEAD (40 hane). Betik tabanı kendisi de türetir (aşağıda); ikisi aynı değilse KAPSAM
-                 tutmaz. Değer yalnız çapraz denetimdir: türetilmiş taban esastır.
+--base           talimattaki Expected HEAD (40 küçük onaltılık hane). Kapsam tabanıdır (inceleme F-1, emsal
+                 mdm_fu07_dl1_accept.py B2): betik tabanı kendisi türetmez. Ölçülür: --base HEAD'in atası ve HEAD'den
+                 farklı; --base..HEAD'te birleştirme commit'i yok (doğrusal işçi dalı: o aralıktaki her src commit'i
+                 işçinindir); MDM-0220-DL1 dosyaları --base'de var ve --base..HEAD'te değişmedi (DL-1 kodu tabanın
+                 içinde); betiğin blob'u --base'de ve HEAD'de aynı. summary.json taban ve betik_sha256'yı yazar; talimat
+                 kabul adımı betik_sha256 = ACCEPT_SHA256 ister.
 
 SABOTAJ İŞARETLERİ (neden çapa değil işaret): FU01 kodu betik yazılırken yoktur; 20 sabotajın çapası kodun biçimini
 tahmin edemez. Talimat (NASIL "Sabotaj işaretleri") her korumanın satırını üretim kodunda bir satır sonu yorumuyla
@@ -36,48 +40,60 @@ Sıra (her dotnet komutundan önce yük kapısı: 1 dakikalık yük > 12 → 60 
 4). Sabotajda kapı dosya değişmeden ÖNCE koşar; iki projeli sabotajda dosya her proje için ayrı değiştirilir ve geri
 alınır.
   0  diff-scope.json · source-checks.json · filter.json · mongod-before.txt
-        Taban = bu betiği son değiştiren commit'ten sonra services/Diten.MdmService/src'ye dokunan EN ESKİ commit'in
-        ebeveyni (= işçinin kod commit'inin ebeveyni = Expected HEAD); --expected-head ile aynı olmalı. Kapı: değişen her
-        yol İzinli (paket §21 N-7'nin DL-1 yolları + kanıt dizini); src altında silinen yok; tests altında değişen yalnız
-        InMemoryLegalEntityRepository.cs, eklenen yalnız altı adlı dosya; yedi yeni src dosyası ve altı test dosyası
-        HEAD'de var; betik tabanda var ve değişmedi; paket sha256 4688fe91… ve approvals.tsv'de; MDM-0220-DL1 dosyaları
-        tabanda var (FU01 DL-1'in üstünden başlar). Kaynak taramaları (KAYNAK kapısı): K1 durum geçişi işleyicilerinde
-        `UpdateAsync(` yok, askı / arşivde `TransitionOperationalStatusAsync(` var (AC-17); K2 anahtar tek özellikten
-        okunur (`Enabled` sözcüğü FU01 .cs dosyalarında tabana göre artmaz; seçenek dosyası ve Program.cs hariç); K3 MDM-0220-DL1 ile çakışma: depo ve
-        rezervasyon dosyasındaki `ApprovalStatus` sayısı tabandakiyle aynı / sıfır, LegalEntityModels.cs farkında
-        `ApprovalStatus` ya da `LegalEntityLookupDto` / `ToLookupDto` içeren silinen satır yok; K4 `mdm_legal_entities`
-        adını taşıyan src dosyaları tabandakilerin alt kümesi (yeni yazıcı yok, paket N-10); K5 appsettings*.json'da
-        `LegalEntityShortCodeLock` bölümü `"Enabled": true` taşımaz, temel dosyada `"Enabled": false` var.
+        Taban = --base (Expected HEAD; F-1). Kapı: --base HEAD'in atası ve HEAD'den farklı; --base..HEAD'te birleştirme
+        commit'i yok ve src'ye dokunan en az bir commit var; değişen her yol İzinli (paket §21 N-7'nin DL-1 yolları +
+        kanıt dizini); src altında silinen yok; tests altında değişen yalnız InMemoryLegalEntityRepository.cs, eklenen
+        yalnız altı adlı dosya; yedi yeni src dosyası ve altı test dosyası HEAD'de var; betiğin blob'u --base'de ve
+        HEAD'de aynı; paket sha256 4688fe91… ve approvals.tsv'de; MDM-0220-DL1'in beş dosyası --base'de var ve
+        --base..HEAD'te değişmedi (DL-1 kodu tabanın içinde; değilse çıkış 2). Kaynak taramaları (KAYNAK kapısı): K1
+        durum geçişi işleyicilerinde `UpdateAsync(` yok, askı / arşivde `TransitionOperationalStatusAsync(` var (AC-17);
+        K2 anahtar tek özellikten okunur (`Enabled` sözcüğü FU01 .cs dosyalarında tabana göre artmaz; seçenek dosyası ve
+        Program.cs hariç); K3 MDM-0220-DL1 ile çakışma: depo ve rezervasyon dosyasındaki `ApprovalStatus` sayısı
+        tabandakiyle aynı / sıfır; LegalEntityModels.cs farkında `ApprovalStatus` ya da `LegalEntityLookupDto` /
+        `ToLookupDto` içeren silinen satır yok; Program.cs ve Persistence/DependencyInjection.cs farkında
+        `LegalEntityApprovalStatusBackfill` içeren silinen satır yok (F-6); Program.cs'te
+        `GetRequiredService<…LegalEntityApprovalStatusBackfillRunner>` tam bir kez ve
+        `GetRequiredService<…LegalEntityShortCodeLockBackfillRunner>` tam bir kez, FU01 çağrısı DL-1 çağrısından SONRA
+        (F-6); K4 `mdm_legal_entities` adını taşıyan src dosyaları tabandakilerin alt kümesi (yeni yazıcı yok, paket
+        N-10); K5 appsettings*.json'da `LegalEntityShortCodeLock` bölümü `"Enabled": true` taşımaz, temel dosyada
+        `"Enabled": false` var.
         Süzgeç: sabit terimler + MDM-0220-DL1'in test sınıfları (MdmService test dosyalarında DL-1 tanımlayıcılarını
         geçiren ve adı `Tests` ile biten sınıflar; `.LegalEntity` önekiyle zaten seçilenler eklenmez) — filter.json.
   1  tests-<app|api|arch>.trx/.log · tests-summary.json — taban koşusu. app / api yeşil: dotnet çıkış 0, TRX okundu,
         derleme hatası yok, Failed yok, NotExecuted 0, adı verilen her test Passed, zorunlu sınıflar koştu ve geçti.
         arch (yalnız AuditTrailStandardTests): TRX okundu, derleme hatası yok, en az bir test koştu; Failed kümesi
         known_failures ile sınıflanır (kayıtlı kırmızılar var), yeşil sayılması known_failures çıkış 0'a bağlıdır.
+        Her dotnet test koşusunda (taban, her sabotaj, son) günlükte ya da TRX'te OWNED_TEST_MONGO_ görülürse çıkış 2
+        (F-2: kendi mongod'u açılmadıysa hiçbir sonuç ölçüm sayılmaz).
   1b anchors.json — 20 sabotajın bütün işaretleri ve metinleri dosyaya dokunmadan denetlenir; biri tutmazsa çıkış 2
         "DURUR — çapa yok". İşaretler tamamsa ve taban yeşil değilse sabotaj koşmaz: çıkış 1.
   2  sabotage-<S>-<app|api>.trx/.log · sabotage-summary.json — paket §18 listesi birebir (14 DL-2'dir, koşmaz).
         Tuttu: TRX okundu, derleme hatası yok, toplam = o projenin taban toplamı, adı verilen testler EN AZ Failed
-        kümesinde, satır beklentisi olan theory'lerde her satır (belirteçlerin hepsi aynı satırın argümanında) Failed.
+        kümesinde, satır beklentisi olan theory'lerde her satır (belirteçlerin hepsi aynı satırın argümanında) Failed,
+        ve fazladan kırmızılar YALNIZ izinli sınıflarda (F-2, emsal FU07 B5 sınıf kuralı): adı verilen testlerin
+        sınıfları + sabotajın talimatta adıyla yazılmış ek sınıfları (`ek_sınıflar`; `LegalEntity*` önek demektir).
+        İzinli sınıf dışına taşan kırmızı → o sabotaj TUTMADI.
   3  tests-final-<app|api|arch>.trx/.log · tests-final-summary.json — 1 ile aynı; toplamlar tabanla aynı.
         known-failures-<app|api|arch>.txt — `python3 scripts/known_failures.py check <son TRX> --suite
         mdm-app|mdm-api|TenantArchitecture.ArchitectureTests` (çıkış 0 beklenir).
   4  build-api.log — `dotnet build` MdmService Api (-c Debug) çıkış 0, derleme hatası yok.
-  5  mongod-after.txt · summary.json — AC başına sonuç, artefakt ve test; KAPSAM, KAYNAK, ARCH, TEMİZ kapıları.
+  5  mongod-after.txt · summary.json — taban, betik_sha256, AC başına sonuç, artefakt ve test; KAPSAM, KAYNAK, ARCH,
+        TEMİZ kapıları.
 
 Çıkış kodları:
     0  KABUL KANITI YEŞİL — DL-1 AC'lerinin her ölçümü ve dört kapı tuttu
     1  KIRMIZI — ölçülen bir beklenti tutmadı (adıyla yazılır)
     2  DURUR — ölçülemedi: işaret / çapa yok, geri alma doğrulanamadı, --out-dir dışında değişiklik, DL-1 tabanda yok,
-       dotnet başlatılamadı / zaman aşımı, sinyal, beklenmeyen hata
+       OWNED_TEST_MONGO_*, dotnet başlatılamadı / zaman aşımı, sinyal, beklenmeyen hata
     4  BEKLER — 1 dakikalık yük 15 dakika boyunca 12 üstünde
-    5  kullanım ya da ortam eksik (--out-dir, --expected-head, dotnet, mongod, DITEN_TEST_MONGOD farklı değerde)
+    5  kullanım ya da ortam eksik (--out-dir, --base, dotnet, mongod, DITEN_TEST_MONGOD farklı değerde)
 Her yolda sabotaj geri alınır: try/finally + atexit + SIGTERM/SIGINT/SIGHUP. Çalışan alt süreç önce SIGTERM, süre dolunca
 SIGKILL alır. SIGKILL ile öldürülen bu betik geri alamaz: `git status` elle ölçülür, `git checkout -- <dosya>` kuleye düşer.
 
-KIRMIZI TABAN (beklenen): betik kod yazılmadan önce yazıldı. Expected HEAD'te (FU01 kodu yok) koşulursa: taban türetilemez
-(betikten sonra src commit'i yok) ve KAPSAM tutmaz; taban testlerinde yeni sınıflar "yok" (kırmızı); işaret ön denetimi
-hiçbir `FU01-S` işaretini bulamaz ve betik "DURUR — çapa yok" ile ÇIKIŞ 2 verir. Kırmızı tabanın beklenen sonucu budur.
+KIRMIZI TABAN (beklenen): betik kod yazılmadan önce yazıldı. Expected HEAD'te (FU01 kodu yok) `--base <Expected HEAD>` ile
+koşulursa: KAPSAM tutmaz (--base = HEAD, src commit'i yok); taban testlerinde yeni sınıflar "yok" (kırmızı); işaret ön
+denetimi hiçbir `FU01-S` işaretini bulamaz ve betik "DURUR — çapa yok" ile ÇIKIŞ 2 verir. Kırmızı tabanın beklenen sonucu
+budur.
 
 Ölçüm sınırı: betik kule tarafından yalnız `ast.parse` ile denetlendi; dotnet ve betik koşulmadı. TRX `testName` biçimi
 (Ad.Alanı.Sınıf.Yöntem[(argümanlar)]) xUnit varsayılanıdır; karşılaştırma Sınıf.Yöntem düzeyindedir, satır denetimi
@@ -105,7 +121,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[5]
 SCRIPT = "execution/domains/master-data-management/work-packs/scripts/mdm_0220_fu01_dl1_accept.py"
-PROMPT = "execution/domains/master-data-management/work-packs/prompts/MDM-0220-FU01-DL1-v1.0.md"
+PROMPT = "execution/domains/master-data-management/work-packs/prompts/MDM-0220-FU01-DL1-v1.1.md"
 EVIDENCE_PREFIX = "docs/records/audits/2026-12/mdm-0220-fu01-dl1/"
 PACK = "execution/domains/master-data-management/module-packs/MOD-0220-FU01-legal-entity-short-code-lock.md"
 PACK_SHA = "4688fe91d56a9997909cac0f9fe7fe6cdd7f2269d003de462129f5b8d0f5bb05"
@@ -117,6 +133,7 @@ DOTNET_GRACE = 30
 RUN_RECORD_FILES = {"stdout.txt", "stderr.txt"}
 BUILD_ERROR = re.compile(r"\b(?:error|hata)\s+(?:CS|MSB|NU|NETSDK)\d+", re.I)
 FULL_SHA = re.compile(r"^[0-9a-f]{40}$")
+OWNED_MONGO = "OWNED_TEST_MONGO_"     # F-2: kendi mongod'u açılmadı → hiçbir sonuç ölçüm sayılmaz (çıkış 2)
 
 # ── yollar (paket §21 N-7, DL-1 kısmı) ───────────────────────────────────────────────────────────────────────────────
 MDM = "services/Diten.MdmService"
@@ -266,6 +283,7 @@ class Sabotage:
     expected: tuple            # TESTS kodları — en az Failed kümesinde
     rows: tuple = ()           # ((kod, ((belirteç, …), …)), …) — her belirteç kümesi aynı Failed satırında
     acs: tuple = ()
+    also: tuple = ()           # F-2 sınıf kuralı: fazladan kırmızının izinli olduğu EK sınıflar ("X*" = önek)
 
 
 HANDLER_BYPASS = ("GetRequiredService<global::MediatR.IRequestHandler<global::Diten.MdmService.Application.Features."
@@ -274,26 +292,29 @@ HANDLER_BYPASS = ("GetRequiredService<global::MediatR.IRequestHandler<global::Di
 STATUS_SET = ("LegalEntityOperationalStatus.Active or LegalEntityOperationalStatus.Suspended or "
               "LegalEntityOperationalStatus.Archived")
 
-# Paket §18 "Sabotajlar" birebir, (14) hariç (DL-2). Talimat DOĞRULA 8–27 ile aynı sıra.
+# Paket §18 "Sabotajlar" birebir, (14) hariç (DL-2). Talimat v1.1 DOĞRULA 9–28 ile aynı sıra ve numara (F-9).
+# `also`: fazladan kırmızının izinli olduğu ek sınıflar (F-2 sınıf kuralı); her biri talimatta sabotaj satırında yazılıdır.
 SABOTAGES = (
     Sabotage("S01", "(1) güncelleme işleyicisinden kilit denetimini kaldır — UpdateLegalEntityHandler, işaretli LOCKED "
                     "satırı silinir", (Mark("FU01-S01", (F_UPDATE_H,), "sil"),),
-             ("app", "api"), ("M01", "H1"), acs=("AC-1",)),
+             ("app", "api"), ("M01", "H1"), acs=("AC-1",), also=(AUDIT,)),
     Sabotage("S02", "(2) P'den Suspended / Archived'i çıkar — kural dosyasındaki durum kümesi yalnız Active",
              (Mark("FU01-S02", (F_RULE,), "değiştir", STATUS_SET, "LegalEntityOperationalStatus.Active"),),
-             ("app",), ("M01",), rows=(("M01", (("Suspended", "False"), ("Archived", "False"))),), acs=("AC-1",)),
+             ("app",), ("M01",), rows=(("M01", (("Suspended", "False"), ("Archived", "False"))),), acs=("AC-1",),
+             also=(RULE, ELIG, BACKFILL, AUDIT)),
     Sabotage("S03", "(3) etkinleştirmede rezervasyonu işlem dışına, ayrı yazıma taşı — etkinleştirme yolundaki "
                     "rezervasyon çağrısına oturum yerine null",
              (Mark("FU01-S03", (F_REPO, F_RESERVATIONS), "değiştir", "(session, ", "(null, "),),
              ("app",), ("M07",), acs=("AC-3",)),
     Sabotage("S04", "(4) CreateLegalEntityHandler'dan rezervasyon ön denetimini kaldır — işaretli RESERVED satırı silinir",
              (Mark("FU01-S04", (F_CREATE_H,), "sil"),),
-             ("app", "api"), ("M08", "H2"), acs=("AC-4",)),
+             ("app", "api"), ("M08", "H2"), acs=("AC-4",), also=(AUDIT,)),
     Sabotage("S05", "(5) rezervasyon kod dizininden TenantId'yi çıkar",
              (Mark("FU01-S05", (F_RESERVATIONS,), "değiştir", ".Ascending(x => x.TenantId).Ascending(x => x.Code)",
                    ".Ascending(x => x.Code)"),),
              ("api",), ("H3",), acs=("AC-5",)),
-    Sabotage("S06", "(6) etkinleştirme filtresinden okunan sürümü çıkar",
+    Sabotage("S06", "(6) etkinleştirme filtresinden okunan sürümü çıkar — etkinleştirmenin kullandığı ortak durum geçişi "
+                    "filtresinin sürüm terimi",
              (Mark("FU01-S06", (F_REPO,), "değiştir", "Builders<LegalEntity>.Filter.Eq(x => x.Version, read.Version)",
                    "Builders<LegalEntity>.Filter.Empty"),),
              ("app",), ("M11",), acs=("AC-6",)),
@@ -304,16 +325,16 @@ SABOTAGES = (
              ("app",), ("B1",), acs=("AC-7",)),
     Sabotage("S08", "(8) Ö-3'ün ikinci yarısını (P doğruysa kilitli) kaldır — kural dosyasındaki işaretli satır silinir",
              (Mark("FU01-S08", (F_RULE,), "sil"),),
-             ("app",), ("M13",), acs=("AC-8",)),
+             ("app",), ("M13",), acs=("AC-8",), also=(AUDIT,)),
     Sabotage("S09", "(9) depoda dizin hazırlık denetimini kaldır — işaretli Ready satırı silinir",
              (Mark("FU01-S09", (F_REPO,), "sil"),),
-             ("app",), ("M14",), acs=("AC-9",)),
+             ("app",), ("M14",), acs=("AC-9",), also=(AUDIT,)),
     Sabotage("S10", "(10) anahtar denetimini kaldır — LockActive hep true",
              (Mark("FU01-S10", (F_OPTIONS,), "değiştir", "=> Enabled;", "=> true;"),),
-             ("app",), ("M15",), acs=("AC-10",)),
+             ("app",), ("M15",), acs=("AC-10",), also=("LegalEntity*",)),
     Sabotage("S11", "(11) kalıbı ^[A-Za-z]{2,5} yap",
              (Mark("FU01-S11", (F_RULE,), "değiştir", '@"^[A-Z]{2,5}\\z"', '@"^[A-Za-z]{2,5}"'),),
-             ("app",), ("R1", "E1"), acs=("AC-11",)),
+             ("app",), ("R1", "E1"), acs=("AC-11",), also=(MONGO, BACKFILL, AUDIT)),
     Sabotage("S12A", "(12) etkinleştirme komutunu IAuditDetailsProvider'dan çıkar",
              (Mark("FU01-S12A", (F_ACTIVATE_CMD,), "değiştir", ", IAuditDetailsProvider", ""),),
              ("app",), ("A1",), acs=("AC-12",)),
@@ -326,7 +347,7 @@ SABOTAGES = (
     Sabotage("S13", "(13) geri doldurmada rezervasyonu MediatR'sız doğrudan yaz — koşucu işleyiciyi hattı atlayarak çağırır",
              (Mark("FU01-S13", (F_RUNNER,), "değiştir", "GetRequiredService<ISender>().Send(command, cancellationToken)",
                    HANDLER_BYPASS),),
-             ("app",), ("A5",), acs=("AC-12",)),
+             ("app",), ("A5",), acs=("AC-12",), also=(BACKFILL,)),
     Sabotage("S15", "(15) askıya alma / arşivi bütün belge değiştirmeye (RepositoryBase.UpdateAsync) geri döndür",
              (Mark("FU01-S15", (F_REPO,), "öne-ekle", "",
                    "read.OperationalStatus = target; return await UpdateAsync(read, cancellationToken);"),),
@@ -334,10 +355,10 @@ SABOTAGES = (
     Sabotage("S16", "(16) ayrışma denetimini kaldır, karşılaştırmayı yalnız rezervasyon koduna göre yap",
              (Mark("FU01-S16", (F_RULE,), "sil"),
               Mark("FU01-S16K", (F_RULE,), "değiştir", "current.Code", "(reservation?.Code ?? current.Code)")),
-             ("app",), ("M17",), rows=(("M17", (("ReservationCode",),)),), acs=("AC-18",)),
+             ("app",), ("M17",), rows=(("M17", (("ReservationCode",),)),), acs=("AC-18",), also=(AUDIT,)),
     Sabotage("S16B", "(16b) etkinleştirme ön okumasında şirketin farklı kodlu rezervasyonunu yok say",
              (Mark("FU01-S16B", (F_REPO, F_RESERVATIONS), "sil"),),
-             ("app",), ("M19",), rows=(("M19", (("Activation", "True"),)),), acs=("AC-20",)),
+             ("app",), ("M19",), rows=(("M19", (("Activation", "True"),)),), acs=("AC-20",), also=(AUDIT,)),
     Sabotage("S17", "(17) işlem içi çarpmada işlem dışı sahip okumasını kaldır (çarpmayı hep RESERVED say)",
              (Mark("FU01-S17", (F_REPO, F_RESERVATIONS), "öne-ekle", "",
                    "return LegalEntityShortCodeWriteOutcome.Reserved;"),),
@@ -541,6 +562,9 @@ def run_dotnet(label: str, argv_tail: list, trx_name: str) -> dict:
     code = run_child(f"dotnet test ({label})", argv, child_env(), log, DOTNET_TIMEOUT, DOTNET_GRACE)
     parsed = parse_trx(trx)
     text = log.read_text(encoding="utf-8", errors="replace") if log.exists() else ""
+    trx_text = trx.read_text(encoding="utf-8", errors="replace") if trx.is_file() else ""
+    if OWNED_MONGO in text or OWNED_MONGO in trx_text:
+        raise Stop(2, f"DURUR — {label}: Mongo testleri kendi mongod'unu açamadı ({OWNED_MONGO}* · {rel(log.name)})")
     results = parsed["tests"] if parsed else []
     failed = sorted({short_name(r["ad"]) for r in results if r["sonuç"] not in ("Passed", "NotExecuted")})
     summary = {
@@ -747,6 +771,10 @@ def row_misses(sab: Sabotage, pkey: str, result: dict) -> list:
     return missing
 
 
+def class_allowed(cls: str, allowed_classes: list) -> bool:
+    return any(cls.startswith(a[:-1]) if a.endswith("*") else cls == a for a in allowed_classes)
+
+
 def sabotage_project(sab: Sabotage, pkey: str) -> dict:
     stray = outside_out()
     if stray:
@@ -777,16 +805,23 @@ def sabotage_project(sab: Sabotage, pkey: str) -> dict:
     valid = result["trx_okundu"] and not result["derleme_hatası"] and result["toplam"] == base_total
     missing = sorted(set(expected) - set(seen))
     missing_rows = row_misses(sab, pkey, result)
-    held = bool(valid and not missing and not missing_rows)
+    # F-2 (emsal FU07 B5): fazladan kırmızı yalnız izinli sınıflarda olabilir — adı verilen testlerin sınıfları ve
+    # sabotajın talimatta yazılı ek sınıfları; dışına taşan kırmızı, düzenlemenin en küçük gerçekleşme olmadığını gösterir.
+    allowed_classes = sorted({n.split(".")[0] for n in expected} | set(sab.also))
+    extra = sorted(set(seen) - set(expected))
+    escaped = [n for n in extra if not class_allowed(n.split(".")[0], allowed_classes)]
+    held = bool(valid and not missing and not missing_rows and not escaped)
     entry.update({
         "trx": result["trx"], "günlük": result["günlük"], "dotnet_çıkış": result["dotnet_çıkış"],
         "derleme_hatası": result["derleme_hatası"], "trx_okundu": result["trx_okundu"],
         "geçen": result["geçen"], "toplam": result["toplam"], "taban_toplamı": base_total,
         "beklenen_testler": expected, "görülen_testler": seen, "eksik": missing, "eksik_satırlar": missing_rows,
-        "fazladan_kırmızı": sorted(set(seen) - set(expected)), "tuttu": held,
+        "fazladan_kırmızı": extra, "izinli_sınıflar": allowed_classes, "sınıf_dışı_kırmızı": escaped, "tuttu": held,
     })
     if not valid:
         entry["not"] = "derleme hatası, TRX'siz koşu ya da toplam taban toplamından farklı — kırmızı sayılmaz"
+    elif escaped:
+        entry["not"] = "kırmızı izinli sınıfların dışına taştı (F-2 sınıf kuralı) — sabotaj en küçük gerçekleşme değil"
     emit(f"  sabotaj {sab.key} {pkey}: beklenen {', '.join(CODE_OF[n] for n in expected)} · görülen "
          f"{', '.join(CODE_OF.get(n, n) for n in seen) or 'yok'} · {result['geçen']} / {result['toplam']} · "
          f"{'TUTTU' if held else 'TUTMADI'}")
@@ -799,7 +834,7 @@ def sabotage_step() -> None:
     try:
         for sab in SABOTAGES:
             emit(f"== sabotaj {sab.key}: {sab.what}")
-            entry = {"sabotaj": sab.key, "tanım": sab.what, "ac": list(sab.acs),
+            entry = {"sabotaj": sab.key, "tanım": sab.what, "ac": list(sab.acs), "ek_sınıflar": list(sab.also),
                      "beklenen": [TESTS[c][1] for c in sab.expected],
                      "beklenen_satırlar": {TESTS[c][1]: [list(t) for t in ts] for c, ts in sab.rows}, "projeler": {}}
             entries.append(entry)
@@ -810,8 +845,9 @@ def sabotage_step() -> None:
         write_json("sabotage-summary.json", {
             "kaynak": f"{PACK} §18 'Sabotajlar' (14 DL-2, koşmaz); {PROMPT} DOĞRULA sabotaj satırları",
             "süzgeç": FILTER,
-            "ölçüt": "adı verilen testler en az Failed kümesinde; satır beklentisi aynı Failed satırında; toplam = taban "
-                     "toplamı; derleme hatası kırmızı sayılmaz",
+            "ölçüt": "adı verilen testler en az Failed kümesinde; satır beklentisi aynı Failed satırında; fazladan "
+                     "kırmızı yalnız izinli sınıflarda (F-2); toplam = taban toplamı; derleme hatası kırmızı sayılmaz; "
+                     "OWNED_TEST_MONGO_ → çıkış 2",
             "ölçülen": sum(1 for e in entries if "tuttu" in e), "tanımlı": len(SABOTAGES),
             "hepsi_tuttu": len(entries) == len(SABOTAGES) and all(e.get("tuttu") for e in entries),
             "koşmayan": {"(14)": "DL-2 — düzenlemede readonly ataması (AC-13 ekran testi); bu dilimde yok"},
@@ -824,26 +860,32 @@ def allowed(path: str) -> bool:
     return path in ALLOWED_FILES or path.startswith(EVIDENCE_PREFIX)
 
 
-def scope_step(expected_head: str) -> None:
+def scope_step(base_arg: str) -> None:
+    # F-1 (emsal FU07 B2): taban talimatın Expected HEAD'idir (--base); betik onu kendisi türetmez.
     head = git("rev-parse", "HEAD").strip()
-    script_commit = git("log", "-1", "--format=%H", "--", SCRIPT).strip()
-    code_commits = (git("log", "--reverse", "--format=%H", f"{script_commit}..HEAD", "--", SRC).split()
-                    if script_commit else [])
-    base = git("rev-parse", f"{code_commits[0]}^").strip() if code_commits else ""
-    names, src_deleted, tests_dm, tests_added, commits, merges = [], [], [], [], [], []
-    script_at_base = script_same = False
-    pack_sha = approved = None
-    dl1_at_base, missing_new = {}, []
-    if base:
-        names = [p for p in git("diff", "--name-only", base, "HEAD").splitlines() if p]
-        src_deleted = [p for p in git("diff", "--diff-filter=D", "--name-only", base, "HEAD", "--", SRC).splitlines() if p]
-        tests_dm = [p for p in git("diff", "--diff-filter=DMR", "--name-only", base, "HEAD", "--", TESTS_ROOT).splitlines() if p]
-        tests_added = [p for p in git("diff", "--diff-filter=A", "--name-only", base, "HEAD", "--", TESTS_ROOT).splitlines() if p]
+    base = (git("rev-parse", "--verify", f"{base_arg}^{{commit}}").strip()
+            if git_code("cat-file", "-e", f"{base_arg}^{{commit}}") == 0 else "")
+    base_is_ancestor = bool(base) and git_code("merge-base", "--is-ancestor", base, "HEAD") == 0
+    base_ok = base_is_ancestor and base != head
+    names, src_deleted, tests_dm, tests_added, commits, merges, src_commits = [], [], [], [], [], [], []
+    dl1_at_base, dl1_changed = {}, []
+    script_blob_base = None
+    if base_ok:
+        names = [p for p in git("diff", "--no-renames", "--name-only", base, "HEAD").splitlines() if p]
+        src_deleted = [p for p in git("diff", "--no-renames", "--diff-filter=D", "--name-only", base, "HEAD", "--",
+                                      SRC).splitlines() if p]
+        tests_dm = [p for p in git("diff", "--no-renames", "--diff-filter=DM", "--name-only", base, "HEAD", "--",
+                                   TESTS_ROOT).splitlines() if p]
+        tests_added = [p for p in git("diff", "--no-renames", "--diff-filter=A", "--name-only", base, "HEAD", "--",
+                                      TESTS_ROOT).splitlines() if p]
         commits = [l for l in git("log", "--format=%H %P | %s", f"{base}..HEAD").splitlines() if l]
         merges = [l for l in commits if len(l.split(" | ", 1)[0].split()) > 2]
-        script_at_base = git_code("cat-file", "-e", f"{base}:{SCRIPT}") == 0
-        script_same = git_code("diff", "--quiet", base, "HEAD", "--", SCRIPT) == 0
+        src_commits = [l for l in git("log", "--format=%H %s", f"{base}..HEAD", "--", SRC).splitlines() if l]
         dl1_at_base = {p: git_code("cat-file", "-e", f"{base}:{p}") == 0 for p in DL1_FILES}
+        dl1_changed = [p for p in git("diff", "--no-renames", "--name-only", base, "HEAD", "--", *DL1_FILES).splitlines()
+                       if p]
+        script_blob_base = run(["git", "-C", str(ROOT), "rev-parse", f"{base}:{SCRIPT}"])[1].strip() or None
+    script_blob_head = run(["git", "-C", str(ROOT), "rev-parse", f"HEAD:{SCRIPT}"])[1].strip() or None
     pack_text = show("HEAD", PACK)
     pack_sha = sha256(pack_text.encode("utf-8")) if pack_text is not None else None
     approvals = show("HEAD", APPROVALS) or ""
@@ -853,42 +895,45 @@ def scope_step(expected_head: str) -> None:
     bad_tests_dm = [p for p in tests_dm if p not in MODIFIED_TESTS]
     bad_tests_added = [p for p in tests_added if p not in NEW_TESTS]
     checks = {
-        "taban_türetildi": bool(base),
-        "taban_eşit_expected_head": bool(base) and base == expected_head,
-        "izinli_dışı_yok": not outside,
-        "src_silinen_yok": not src_deleted,
-        "tests_değişen_yalnız_inmemory": not bad_tests_dm,
-        "tests_eklenen_yalnız_altı_dosya": not bad_tests_added,
+        "taban_head_atası": base_is_ancestor,
+        "taban_head_farklı": bool(base) and base != head,
+        "birleştirme_commit_yok": base_ok and not merges,
+        "src_commit_yalnız_işçi_dalında": base_ok and not merges and bool(src_commits),
+        "dl1_tabanda": base_ok and bool(dl1_at_base) and all(dl1_at_base.values()),
+        "dl1_dosyaları_değişmedi": base_ok and not dl1_changed,
+        "izinli_dışı_yok": base_ok and not outside,
+        "src_silinen_yok": base_ok and not src_deleted,
+        "tests_değişen_yalnız_inmemory": base_ok and not bad_tests_dm,
+        "tests_eklenen_yalnız_altı_dosya": base_ok and not bad_tests_added,
         "yeni_dosyalar_var": not missing_new,
-        "birleştirme_commit_yok": not merges,
-        "betik_tabanda_var": script_at_base,
-        "betik_taban_head_aynı": script_same,
+        "betik_blob_taban_head_aynı": bool(script_blob_base) and script_blob_base == script_blob_head,
         "paket_sha256": pack_sha == PACK_SHA,
         "paket_onay_satırı": approved,
-        "dl1_tabanda": bool(dl1_at_base) and all(dl1_at_base.values()),
     }
     scope = {
-        "head": head, "expected_head_argümanı": expected_head, "betiği_son_değiştiren_commit": script_commit or None,
-        "kod_commitleri": code_commits, "taban": base or None,
-        "taban_kuralı": "betiği son değiştiren commit'ten sonra services/Diten.MdmService/src'ye dokunan en eski "
-                        "commit'in ebeveyni (= kod commit'inin ebeveyni = Expected HEAD)",
-        "commitler": commits, "değişen_yollar": names, "izinli_dosyalar": sorted(ALLOWED_FILES),
-        "izinli_önek": EVIDENCE_PREFIX, "izinli_dışı": outside, "src_silinen": src_deleted,
-        "tests_değişen": tests_dm, "tests_eklenen": tests_added, "eksik_yeni_dosyalar": missing_new,
-        "paket_sha256_head": pack_sha, "dl1_dosyaları_tabanda": dl1_at_base, "denetimler": checks,
-        "geçti": all(checks.values()),
+        "head": head, "taban": base or None, "base_argümanı": base_arg,
+        "taban_kuralı": "--base = talimatın Expected HEAD'i (F-1); HEAD'in atası ve HEAD'den farklı; aralık doğrusal "
+                        "(birleştirme yok, her src commit'i işçinin); MDM-0220-DL1 kodu tabanın içinde",
+        "commitler": commits, "birleştirme_commitleri": merges, "src_commitleri": src_commits,
+        "değişen_yollar": names, "izinli_dosyalar": sorted(ALLOWED_FILES), "izinli_önek": EVIDENCE_PREFIX,
+        "izinli_dışı": outside, "src_silinen": src_deleted, "tests_değişen": tests_dm, "tests_eklenen": tests_added,
+        "eksik_yeni_dosyalar": missing_new, "betik_blob": {"taban": script_blob_base, "head": script_blob_head},
+        "paket_sha256_head": pack_sha, "dl1_dosyaları_tabanda": dl1_at_base, "dl1_değişen": dl1_changed,
+        "denetimler": checks, "geçti": all(checks.values()),
     }
     STATE["scope"] = scope
-    STATE["base"] = base
+    STATE["base"] = base if base_ok else ""
     write_json("diff-scope.json", scope)
     emit(f"kapsam: taban {base[:12] or 'YOK'} · {len(names)} yol · izinli dışı {len(outside)} · "
          f"{'TUTTU' if scope['geçti'] else 'TUTMADI: ' + ', '.join(k for k, v in checks.items() if not v)}")
-    if base and not checks["dl1_tabanda"]:
+    if base_ok and not checks["dl1_tabanda"]:
         raise Stop(2, "DURUR — MDM-0220-DL1 dosyaları tabanda yok: FU01 DL-1, 0220-DL1 kabulünden sonra başlar")
 
 
 ENABLED_WORD = re.compile(r"\bEnabled\b")
 SWITCH_TRUE = re.compile(r'"LegalEntityShortCodeLock"\s*:\s*\{[^{}]*"Enabled"\s*:\s*true', re.I | re.S)
+DL1_CALL = re.compile(r"GetRequiredService<[\w.]*LegalEntityApprovalStatusBackfillRunner>")
+FU01_CALL = re.compile(r"GetRequiredService<[\w.]*LegalEntityShortCodeLockBackfillRunner>")
 SWITCH_FALSE = re.compile(r'"LegalEntityShortCodeLock"\s*:\s*\{[^{}]*"Enabled"\s*:\s*false', re.I | re.S)
 
 
@@ -932,8 +977,23 @@ def source_checks_step() -> None:
         removed = [l for l in diff.splitlines() if l.startswith("-") and not l.startswith("---")
                    and re.search(r"ApprovalStatus|LegalEntityLookupDto|ToLookupDto", l)]
     k3["modeller_silinen_ApprovalStatus_lookup_satırları"] = removed
+    dl1_removed = {}
+    for path in (F_PROGRAM, F_PERSIST_DI):
+        lines = []
+        if base:
+            diff = git("diff", "-U0", base, "HEAD", "--", path)
+            lines = [l for l in diff.splitlines() if l.startswith("-") and not l.startswith("---")
+                     and "LegalEntityApprovalStatusBackfill" in l]
+        dl1_removed[path] = lines
+    k3["dl1_silinen_satırlar"] = dl1_removed
+    program = show("HEAD", F_PROGRAM) or ""
+    dl1_calls = [m.start() for m in DL1_CALL.finditer(program)]
+    fu01_calls = [m.start() for m in FU01_CALL.finditer(program)]
+    k3["program_sırası"] = {"dl1_çağrısı": len(dl1_calls), "fu01_çağrısı": len(fu01_calls),
+                            "fu01_sonra": len(dl1_calls) == 1 and len(fu01_calls) == 1 and fu01_calls[0] > dl1_calls[0]}
     k3["geçti"] = (base != "" and k3["depo_ApprovalStatus_head"] == k3["depo_ApprovalStatus_taban"]
-                   and k3["rezervasyon_ApprovalStatus_head"] in (0, None) and not removed)
+                   and k3["rezervasyon_ApprovalStatus_head"] in (0, None) and not removed
+                   and not any(dl1_removed.values()) and k3["program_sırası"]["fu01_sonra"])
     res["K3_dl1_çakışma"] = k3
     # K4 — yeni yazıcı yok (paket N-10): mdm_legal_entities adını taşıyan dosyalar tabandakilerin alt kümesi
     def holders(commit: str) -> list:
@@ -1143,11 +1203,13 @@ def gates_table() -> dict:
     kf_measured = len(kf) == len(SUITES) and all(v.get("çıkış") is not None for v in kf.values())
     build = STATE.get("build")
     return {
-        "KAPSAM": {"ölçüt": "taban türetildi ve Expected HEAD'e eşit; yalnız İzinli yollar; tests'te değişen yalnız "
-                            "InMemory, eklenen yalnız altı dosya; betik değişmedi; paket 4688fe91 onaylı; DL-1 tabanda",
+        "KAPSAM": {"ölçüt": "--base (Expected HEAD) HEAD'in atası ve farklı; aralıkta birleştirme yok, src commit'leri "
+                            "işçinin; DL-1 tabanda ve değişmedi; yalnız İzinli yollar; tests'te değişen yalnız InMemory, "
+                            "eklenen yalnız altı dosya; betik blob'u aynı; paket 4688fe91 onaylı",
                    "sonuç": verdict_of(scope is not None, bool(scope and scope["geçti"])),
                    "kanıt": [{"artefakt": rel("diff-scope.json"), "satır": "geçti"}]},
-        "KAYNAK": {"ölçüt": "K1…K5 (AC-17 yazım yolu, anahtar tek özellik, DL-1 çakışması, yazıcı listesi, anahtar kapalı)",
+        "KAYNAK": {"ölçüt": "K1…K5 (AC-17 yazım yolu, anahtar tek özellik, DL-1 çakışması — silinen DL-1 satırı yok ve "
+                            "Program.cs'te FU01 çağrısı DL-1 çağrısından sonra, yazıcı listesi, anahtar kapalı)",
                    "sonuç": verdict_of(src is not None, bool(src and src["geçti"])),
                    "kanıt": [{"artefakt": rel("source-checks.json"), "satır": "geçti"}]},
         "ARCH_KNOWN_FAILURES": {"ölçüt": "known_failures check mdm-app / mdm-api / TenantArchitecture.ArchitectureTests "
@@ -1164,7 +1226,7 @@ def gates_table() -> dict:
 
 
 # ── main ─────────────────────────────────────────────────────────────────────────────────────────────────────────────
-def usage_problem(out: str, expected_head: str) -> str | None:
+def usage_problem(out: str, base: str) -> str | None:
     if (not out or out.startswith("/") or "\\" in out or posixpath.normpath(out) != out or ".." in out.split("/")
             or not out.startswith(EVIDENCE_PREFIX) or out.rstrip("/") == EVIDENCE_PREFIX.rstrip("/")):
         return f"--out-dir {EVIDENCE_PREFIX} altında normal, depo-göreli bir koşu dizini olmalı (run_record --out)"
@@ -1177,8 +1239,8 @@ def usage_problem(out: str, expected_head: str) -> str | None:
     extra = sorted(p.name for p in (ROOT / out).iterdir() if p.name not in RUN_RECORD_FILES)
     if extra:
         return f"--out-dir yeni değil (içinde {extra[0]}) — her koşu yeni bir dizine yazar"
-    if not FULL_SHA.match(expected_head or ""):
-        return "--expected-head 40 haneli küçük harf sha olmalı (talimattaki Expected HEAD)"
+    if not FULL_SHA.match(base or ""):
+        return "--base talimatın Expected HEAD'i olmalı (40 küçük onaltılık hane)"
     names = {n.split(".")[0] for _, n in TESTS.values()} | {c for cs in NEW_REQUIRED.values() for c in cs}
     uncovered = sorted(c for c in names if not c.startswith("LegalEntity"))
     if uncovered:
@@ -1204,10 +1266,10 @@ def main() -> int:
     ap = argparse.ArgumentParser(prog="mdm_0220_fu01_dl1_accept.py",
                                  description="MDM-0220-FU01-DL1 tek koşuluk kabul kanıtı (MOD-0220-FU01 DL-1 AC'leri)")
     ap.add_argument("--out-dir", required=True)
-    ap.add_argument("--expected-head", required=True)
+    ap.add_argument("--base", required=True, help="talimatın Expected HEAD'i (kapsam tabanı, F-1)")
     args = ap.parse_args()
 
-    problem = usage_problem(args.out_dir, args.expected_head)
+    problem = usage_problem(args.out_dir, args.base)
     if problem:
         emit("SONUÇ: kullanım — " + problem)
         return 5
@@ -1222,12 +1284,12 @@ def main() -> int:
     script_sha = sha256((ROOT / SCRIPT).read_bytes())
     try:
         emit(f"MDM-0220-FU01-DL1 kabul kanıtı · betik {SCRIPT} (sha256 {script_sha}) · repo HEAD "
-             + git("rev-parse", "HEAD").strip() + " · --out-dir " + OUT + " · --expected-head " + args.expected_head)
+             + git("rev-parse", "HEAD").strip() + " · --out-dir " + OUT + " · --base " + args.base)
         stray = outside_out()
         if stray:
             raise Stop(2, f"DURUR — başlangıçta --out-dir dışında değişiklik ({len(stray)} yol, ilk: {stray[0][:80]})")
         mongod_snapshot("mongod-before.txt")
-        scope_step(args.expected_head)
+        scope_step(args.base)
         source_checks_step()
         filter_step()
         emit("== testler (taban)")
@@ -1263,7 +1325,8 @@ def main() -> int:
     verdict = verdict or "KABUL KANITI YEŞİL — MOD-0220-FU01 DL-1 (AC-1…AC-12, AC-15, AC-17…AC-20)"
     write_json("summary.json", {
         "betik": SCRIPT, "betik_sha256": script_sha, "paket": PACK, "paket_sha256": PACK_SHA,
-        "out_dir": OUT, "expected_head": args.expected_head, "çıkış": code, "sonuç": verdict,
+        "out_dir": OUT, "base": args.base, "taban": (STATE.get("scope") or {}).get("taban"),
+        "çıkış": code, "sonuç": verdict,
         "yük": STATE["loads"], "temiz_ağaç": STATE.get("clean"),
         "adımlar": {
             "kapsam": rel("diff-scope.json") if STATE.get("scope") else None,
