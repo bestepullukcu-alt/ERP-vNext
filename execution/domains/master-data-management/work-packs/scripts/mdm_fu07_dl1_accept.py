@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """
 MDM-FU07-DL1 — tek koşuluk kabul kanıtı (MOD-0290-FU07 §17 DL-1: AC-1…AC-10, AC-15…AC-18, AC-20; talimat
-MDM-FU07-DL1-P v1.1, kart S-83, kule betiği; talimat incelemesi B2, B5–B8 düzeltmeleri).
+MDM-FU07-DL1-P v1.2, kart S-83, kule betiği; talimat incelemesi B2, B5–B8 düzeltmeleri; paket rev 7: fikstür yolları,
+CONTRACT_LINE_ABSENT izinli atlaması, sözleşme–fikstür eşitleme denetimi).
 
 Kule yazar; işçi DEĞİŞTİRMEZ, KOPYALAMAZ, yerine başka betik koşmaz. Tek koşu, run_record altında, temiz ağaçta (aynı
 dizin iki kez verilir; --base talimatın Expected HEAD'idir):
@@ -33,7 +34,11 @@ geri alınır, bekleme sırasında ağaç sabotajlı kalmaz.
         sistem aktörü, dört izin anahtarı ve paket §12 / §13 neden kodları `"<değer>"` biçiminde en az birer kez
         (git grep -F); ModuleRegistration altında `"mdm.product-identifiers.` / `"mdm.gs1-company-prefixes.` yok (DL-1'de
         beyan yok); ProductLegalEntityScopeWriteAdmissionContractTests.cs dört yeni komut adını `"<ad>"` olarak, 30'luk
-        test yöntemini `<ad>(` olarak ve `Assert.Equal(30,` taşır; göç koşucusu dosyası var.
+        test yöntemini `<ad>(` olarak ve `Assert.Equal(30,` taşır; göç koşucusu dosyası var. Sözleşme–fikstür eşitlemesi
+        (paket rev 7 AC-8, talimat DOĞRULA 5b'nin ruby dışı kısmı): fikstür YAML = sözleşme YAML (bayt); V11YamlSha256 /
+        V11JsonSha256 = iki fikstürün sha256'sı; ProductMasterContractFixtureTests.cs:62 sözleşmenin info.version'ını
+        taşır; SOURCE.txt'te tek "v1.1 copied at: <sürüm>, <sözleşme depo yolu> <commit>" satırı, kanban-preview yok;
+        worktree: / v1.1: / v1.0: satırları tabandakiyle aynı; v1.0 sözleşme ve fikstürleri değişmedi.
   1  anchors.json — sabotaj planı (PLAN) ön denetimi, dosyaya dokunmadan: anahtarlar tam S1…S14; her sabotajda 1–4
         düzenleme; yol yalnız SAB_DEFS'te o sabotaja izinli üretim dosyası; çapa dosyada (ve önceki düzenlemeden sonra)
         tam bir kez, en çok 40 satır; `old` çapada tam bir kez; `new` farklı; S14 iki dosyayı da düzenler. Tutmazsa
@@ -41,7 +46,10 @@ geri alınır, bekleme sırasında ağaç sabotajlı kalmaz.
   2  tests-<app|api|arch>.trx/.log · tests-summary.json — taban. app / api süzgeci FILTER (talimat DOĞRULA 1–2 ile
         birebir, iki projede aynı); arch süzgeci ARCH_FILTER (DOĞRULA 3). Yeşil (app / api): dotnet çıkış 0, TRX okundu,
         derleme hatası yok, Failed yok, NotExecuted 0, o projenin adı verilen her testi Passed, zorunlu sınıflar koştu
-        ve geçti. Yeşil (arch): TRX okundu, derleme hatası yok, NotExecuted 0, AuditTrailStandardTests koştu, kırmızılar
+        ve geçti. Tek izinli atlama (paket rev 7 AC-8; scripts/ci-skip-allowlist.tsv:12 emsali, en çok 1): api'de
+        ProductMasterContractFixtureTests.S4_Fixture_v11_is_the_contract_lines_current_file, NotExecuted ve sonuç metninde
+        CONTRACT_LINE_ABSENT; sayılmaz, yeşil de sayılmaz; o test Passed / Failed ise ya da başka bir test atlanırsa api
+        yeşil değildir. Yeşil (arch): TRX okundu, derleme hatası yok, NotExecuted 0, AuditTrailStandardTests koştu, kırmızılar
         yalnız ARCH_KNOWN (tests/known-failures.tsv'deki iki açık satır; parmak izi adım 5'te). Bir test günlüğünde ya da
         TRX'inde OWNED_TEST_MONGO_ görülürse çıkış 2. Taban yeşil değilse sabotaj koşmaz: çıkış 1.
   3  sabotage-<S>-<app|api>.trx/.log · sabotage-summary.json — talimat 8–21 birebir (tanım, proje(ler), beklenen kırmızı);
@@ -106,9 +114,9 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[5]
 SCRIPT = "execution/domains/master-data-management/work-packs/scripts/mdm_fu07_dl1_accept.py"
-PROMPT = "execution/domains/master-data-management/work-packs/prompts/MDM-FU07-DL1-v1.1.md"
+PROMPT = "execution/domains/master-data-management/work-packs/prompts/MDM-FU07-DL1-v1.2.md"
 PACK = "execution/domains/master-data-management/module-packs/MOD-0290-FU07-product-identifiers-gtin.md"
-PACK_SHA256 = "70cba8a4d39db3bfa50bf4fe35a8d55d75cf628fe2225abbe5707fc58f1fa9ef"
+PACK_SHA256 = "6237e54fb59d6602e3657b0708dfe245368583f9ee1ba51304376cfcd4945e3c"   # paket rev 7
 EVIDENCE_PREFIX = "docs/records/audits/2026-11/mdm-fu07-dl1/"
 PLAN = EVIDENCE_PREFIX + "sabotage-plan.json"
 WP = "MDM-FU07-DL1"
@@ -153,6 +161,19 @@ RUNNER = f"{API}/Services/ProductIdentifiers/ProductIdentifierMigrationRunner.cs
 MODULE_REGISTRATION = f"{API}/ModuleRegistration"
 SCOPE_CONTRACT_TESTS = f"{APP_T}/ProductLegalEntityScopeWriteAdmissionContractTests.cs"
 STOCK_MONGO_TESTS = f"{APP_T}/StockBehaviourMongoTests.cs"
+# paket rev 6/7 §21 N-7 "Değişen" — DL-1 test destek yolları (sözleşmenin sabit kopyası ve pin'leri)
+CONTRACT_YAML = "docs/analysis/contracts/product-master-bundle.openapi.yaml"
+FIXTURES = f"{API_T}/Fixtures/ProductMasterBundle"
+FIXTURE_YAML = f"{FIXTURES}/product-master-bundle.openapi.yaml"
+FIXTURE_JSON = f"{FIXTURES}/product-master-bundle.openapi.json"
+FIXTURE_SOURCE = f"{FIXTURES}/SOURCE.txt"
+FIXTURE_TESTS = f"{API_T}/ProductMasterContractFixtureTests.cs"
+CONTRACT_SCHEMA = f"{API_T}/ProductMasterContractSchema.cs"
+FIXTURE_PATHS = (FIXTURE_YAML, FIXTURE_JSON, FIXTURE_SOURCE, FIXTURE_TESTS, CONTRACT_SCHEMA)
+# değişmeyen v1.0 parçaları
+FROZEN_V10 = (f"{FIXTURES}/product-master-bundle.v1.0.openapi.yaml", f"{FIXTURES}/product-master-bundle.v1.0.openapi.json",
+              "docs/analysis/contracts/product-master-bundle.v1.0.openapi.yaml")
+SOURCE_LOCATOR_PREFIXES = ("worktree:", "v1.1:", "v1.0:")   # ContractLine.Locate bunları Single ile okur
 
 # talimat İzinli yollar (paket §21 N-7, DL-1 satırları) — kod commit'inin taban..HEAD farkı bunun dışına çıkmaz
 ALLOWED_FILES = frozenset({
@@ -167,10 +188,10 @@ ALLOWED_FILES = frozenset({
     STOCK_MONGO_TESTS, SCOPE_CONTRACT_TESTS,
     f"{API_T}/ProductIdentifierHttpTests.cs", f"{API_T}/ProductMasterIdentifierContractTests.cs",
     f"{API_T}/ProductIdentifierAuditTests.cs",
-    "docs/analysis/contracts/product-master-bundle.openapi.yaml",
+    CONTRACT_YAML, *FIXTURE_PATHS,
 })
 ALLOWED_PREFIXES = (PI_FEATURE, GS1_FEATURE, EVIDENCE_PREFIX)
-MODIFIABLE_TESTS = frozenset({STOCK_MONGO_TESTS, SCOPE_CONTRACT_TESTS})
+MODIFIABLE_TESTS = frozenset({STOCK_MONGO_TESTS, SCOPE_CONTRACT_TESTS, *FIXTURE_PATHS})
 # MDM-0220-DL1 (talimat v1.4) işçisinin yazdığı dosyalar — bu işin farkında hiçbiri olmamalı (paralel iş, talimat NEDEN)
 OVERLAP_0220 = (
     f"{APPF}/LegalEntity/LegalEntityModels.cs",
@@ -192,6 +213,8 @@ FILTER_CLASSES = (
     # dosyalarıdır; süzgeç sınıf adıyla seçer, bu dosyaların testleri aşağıdaki sınıflarla gelir.
     "FinishedGoodApiContractTests", "LskuFix1ScopeTests", "ProductLegalEntityScopeIntegrationTests",
     "ProductLegalEntityScopeIntFix1Tests", "FgFix1HttpTests", "LskuFix2HttpTests", "LskuFix3HttpTests",
+    # paket rev 7 AC-8: pin sabitleri ve sürüm satırı yenilenir; tek izinli atlama ALLOWED_SKIP
+    "ProductMasterContractFixtureTests",
 )
 FILTER = "|".join(f"FullyQualifiedName~.{c}." for c in FILTER_CLASSES)   # talimat DOĞRULA 1–2 ile birebir
 ARCH_CLASS = "AuditTrailStandardTests"
@@ -264,8 +287,15 @@ REQUIRED_CLASSES = {
     "app": (G, M, "StockBehaviourRuleTests", T, N, I, W, "FinishedGoodApiContractTests", "LskuFix1ScopeTests",
             "ProductLegalEntityScopeIntegrationTests", "ProductLegalEntityScopeIntFix1Tests"),
     "api": (H, C, A, "StockBehaviourHttpTests", "ProductMasterS4HttpTests", "FgFix1HttpTests", "LskuFix2HttpTests",
-            "LskuFix3HttpTests"),
+            "LskuFix3HttpTests", "ProductMasterContractFixtureTests"),
 }
+# Tek izinli atlama (paket rev 7 AC-8; scripts/ci-skip-allowlist.tsv:12 emsali: mdm-api CONTRACT_LINE_ABSENT, en çok 1).
+# Test bu adla, bu proje(api)de, NotExecuted ve sonucunda CONTRACT_LINE_ABSENT metniyle görünmeli; Passed da sayılmaz
+# (kabul koşusu kanban-preview çalışma ağacı olan makinede yapılmaz). Başka her NotExecuted yeşili bozar.
+ALLOWED_SKIP = {"api": ("ProductMasterContractFixtureTests.S4_Fixture_v11_is_the_contract_lines_current_file",
+                        "CONTRACT_LINE_ABSENT")}
+ALLOWED_SKIP_MAX = 1
+
 
 # ── statik denetim (paket §12, §13, §14, §15; talimat DOĞRULA 4) ───────────────────────────────────────────────────
 EVENT_NAMES = ("product-identifier.assigned", "product-identifier.retired", "product-identifier.withdrawn",
@@ -509,7 +539,10 @@ def parse_trx(path: Path) -> dict | None:
     for el in tree.iter():
         tag = el.tag.rsplit("}", 1)[-1]
         if tag == "UnitTestResult":
-            results.append({"ad": el.get("testName", ""), "sonuç": el.get("outcome", "")})
+            row = {"ad": el.get("testName", ""), "sonuç": el.get("outcome", "")}
+            if row["sonuç"] == "NotExecuted":
+                row["metin"] = " ".join("".join(el.itertext()).split())[:500]   # atlama nedeni
+            results.append(row)
         elif tag == "Counters" and not counters:
             counters = {k: el.get(k) for k in ("total", "executed", "passed", "failed", "notExecuted")}
     results.sort(key=lambda r: r["ad"])
@@ -556,6 +589,7 @@ def run_dotnet(label: str, pkey: str, trx_name: str) -> dict:
         "toplam": len(results),
         "geçen": sum(1 for r in results if r["sonuç"] == "Passed"),
         "not_executed": sum(1 for r in results if r["sonuç"] == "NotExecuted"),
+        "izinli_atlama": [],
         "kalan": failed,
         "trx_sayaçları": parsed["counters"] if parsed else {},
         "testler": results,
@@ -574,11 +608,15 @@ def project_test(pkey: str, label: str, trx_name: str) -> dict:
     summary = run_dotnet(label, pkey, trx_name)
     results = summary["testler"]
     summary["adlandırılmış"] = {c: {"test": n, "sonuç": outcome_of(results, n)} for c, (p, n) in TESTS.items() if p == pkey}
+    skip_rows = allowed_skip_rows(pkey, results)
+    summary["izinli_atlama"] = [{"test": r["ad"], "neden": r.get("metin", "")} for r in skip_rows]
+    summary["not_executed"] = sum(1 for r in results if r["sonuç"] == "NotExecuted" and r not in skip_rows)
+    summary["izinli_atlama_durumu"] = skip_state(pkey, results, skip_rows)
     classes = {}
     for cls in REQUIRED_CLASSES.get(pkey, ()):
         rows = class_rows(results, cls)
         classes[cls] = {"satır": len(rows), "yöntemler": sorted({short_name(r["ad"]).split(".", 1)[1] for r in rows}),
-                        "hepsi_geçti": bool(rows) and all(r["sonuç"] == "Passed" for r in rows)}
+                        "hepsi_geçti": bool(rows) and all(r["sonuç"] == "Passed" or r in skip_rows for r in rows)}
     summary["zorunlu_sınıflar"] = classes
     if pkey == "arch":
         rows = class_rows(results, ARCH_CLASS)
@@ -587,9 +625,33 @@ def project_test(pkey: str, label: str, trx_name: str) -> dict:
     return summary
 
 
+def allowed_skip_rows(pkey: str, results: list) -> list:
+    """The one allowed skip: the named test, NotExecuted, its result text naming the code (at most ALLOWED_SKIP_MAX)."""
+    if pkey not in ALLOWED_SKIP:
+        return []
+    name, code = ALLOWED_SKIP[pkey]
+    rows = [r for r in results if short_name(r["ad"]) == name and r["sonuç"] == "NotExecuted" and code in r.get("metin", "")]
+    return rows[:ALLOWED_SKIP_MAX]
+
+
+def skip_state(pkey: str, results: list, skip_rows: list) -> str:
+    """'atlandı' when the allowed test is skipped by its code; otherwise what was seen (never green)."""
+    if pkey not in ALLOWED_SKIP:
+        return "yok"
+    name, code = ALLOWED_SKIP[pkey]
+    rows = [r for r in results if short_name(r["ad"]) == name]
+    if not rows:
+        return "yok"          # test seçilmedi ya da yok
+    if len(rows) == len(skip_rows):
+        return "atlandı"
+    return "atlanmadı: " + ", ".join(sorted({r["sonuç"] for r in rows if r not in skip_rows}))
+
+
 def green(pkey: str, s: dict | None, base_total: int | None = None) -> bool:
     if not s or not s["trx_okundu"] or s["derleme_hatası"] or s["toplam"] == 0 or s["not_executed"] != 0:
         return False
+    if pkey in ALLOWED_SKIP and s.get("izinli_atlama_durumu") != "atlandı":
+        return False          # CONTRACT_LINE_ABSENT ile atlanmalı; Passed / Failed / yok yeşil değil (paket rev 7 AC-8)
     if base_total is not None and s["toplam"] != base_total:
         return False
     if pkey == "arch":
@@ -886,6 +948,46 @@ def grep_count(needle: str, *paths: str) -> int:
     return len([l for l in out.splitlines() if l]) if code == 0 else 0
 
 
+def read_rev(rev: str, path: str) -> str | None:
+    code, out, _ = run(["git", "-C", str(ROOT), "show", f"{rev}:{path}"])
+    return out if code == 0 else None
+
+
+def fixture_checks() -> dict:
+    """Talimat DOĞRULA 5b (paket rev 7 AC-8) — sözleşme–fikstür eşitlemesi; JSON'un YAML'dan üretildiği ruby ile ayrıca ölçülür."""
+    out = {}
+    yaml_b = (ROOT / CONTRACT_YAML).read_bytes() if (ROOT / CONTRACT_YAML).is_file() else b""
+    fix_b = (ROOT / FIXTURE_YAML).read_bytes() if (ROOT / FIXTURE_YAML).is_file() else None
+    out["fikstür YAML = sözleşme YAML (bayt)"] = {"geçti": bool(yaml_b) and fix_b == yaml_b}
+    tests = (ROOT / FIXTURE_TESTS).read_text(encoding="utf-8") if (ROOT / FIXTURE_TESTS).is_file() else ""
+    for const, path in (("V11YamlSha256", FIXTURE_YAML), ("V11JsonSha256", FIXTURE_JSON)):
+        m = re.search(rf'{const}\s*=\s*"([0-9a-f]{{64}})"', tests)
+        actual = sha256((ROOT / path).read_bytes()) if (ROOT / path).is_file() else None
+        out[f"pin {const} = sha256({path.rsplit('/', 1)[-1]})"] = {"pin": m.group(1) if m else None, "gerçek": actual,
+                                                                   "geçti": bool(m) and m.group(1) == actual}
+    vm = re.search(r"^info:\n(?:[ \t].*\n)*?[ \t]+version:[ \t]*(\S+)", yaml_b.decode("utf-8", "replace"), re.M)
+    version = vm.group(1).strip("\"'") if vm else None
+    lines = tests.split("\n")
+    line62 = lines[61] if len(lines) > 61 else ""
+    out["ProductMasterContractFixtureTests.cs:62 sürüm satırı = sözleşme info.version"] = {
+        "sürüm": version, "satır_62": line62.strip(), "geçti": bool(version) and f'"{version}"' in line62}
+    src = (ROOT / FIXTURE_SOURCE).read_text(encoding="utf-8") if (ROOT / FIXTURE_SOURCE).is_file() else ""
+    copied = [l for l in src.split("\n") if l.startswith("v1.1 copied at:")]
+    form = re.compile(r"^v1\.1 copied at: (\S+), " + re.escape(CONTRACT_YAML) + r" [0-9a-f]{7,40}\b")
+    ok_form = (len(copied) == 1 and bool(form.match(copied[0])) and "kanban-preview" not in copied[0]
+               and form.match(copied[0]).group(1) == version)
+    out["SOURCE.txt 'v1.1 copied at:' kalıcı biçim (sürüm, depo yolu, commit; dal / çalışma ağacı adı yok)"] = {
+        "satır": copied, "geçti": ok_form}
+    base = STATE.get("scope", {}).get("taban")
+    old_src = read_rev(base, FIXTURE_SOURCE) if base else None
+    pick = lambda text: [l for l in (text or "").split("\n") if l.startswith(SOURCE_LOCATOR_PREFIXES)]
+    out["SOURCE.txt worktree: / v1.1: / v1.0: satırları tabandakiyle aynı"] = {
+        "taban": pick(old_src), "head": pick(src), "geçti": old_src is not None and pick(old_src) == pick(src) and len(pick(src)) == 3}
+    frozen = {p: (git_code("diff", "--quiet", base, "HEAD", "--", p) == 0) if base else False for p in FROZEN_V10}
+    out["v1.0 sözleşme ve fikstürleri değişmedi"] = {"dosyalar": frozen, "geçti": bool(frozen) and all(frozen.values())}
+    return out
+
+
 def static_step() -> None:
     # B8: tırnaklı arama — "GTIN_INVALID" FG_GTIN_INVALID içinde, "GTIN_CONFLICT" FG_GTIN_CONFLICT içinde eşleşmez.
     src = f"{MDM}/src"
@@ -900,6 +1002,7 @@ def static_step() -> None:
                           + [(f"{W1_NAME}(", W1_NAME), ("Assert.Equal(30,", "Assert.Equal(30,")]):
         n = grep_count(needle, SCOPE_CONTRACT_TESTS)
         checks[f"{SCOPE_CONTRACT_TESTS.rsplit('/', 1)[-1]}: {shown}"] = {"aranan": needle, "satır": n, "geçti": n > 0}
+    checks.update(fixture_checks())
     runner_ok = (ROOT / RUNNER).is_file() and not RUNNER.endswith("RecoveryRunner.cs")
     checks["göç koşucusu dosyası var, *RecoveryRunner değil (K-17)"] = {"dosya": RUNNER, "geçti": runner_ok}
     ok = all(v["geçti"] for v in checks.values())
@@ -985,6 +1088,14 @@ def static_part(prefixes: tuple) -> tuple:
                                                                           "satır": ", ".join(sorted(rows))[:300]}]
 
 
+def skip_part() -> tuple:
+    """Paket rev 7 AC-8: the contract-line test is skipped by CONTRACT_LINE_ABSENT in both runs (never counted green)."""
+    measured = runs_measured(("api",))
+    ok = measured and all(STATE[k]["api"].get("izinli_atlama_durumu") == "atlandı" for k, _ in RUNS)
+    return measured, ok, [{"artefakt": rel(f"{prefix}-summary.json"), "satır": "projeler.api.izinli_atlama"}
+                          for _, prefix in RUNS]
+
+
 def arch_part() -> tuple:
     measured = runs_measured(("arch",))
     kf = (STATE.get("known_failures") or {}).get("arch") or {}
@@ -1032,8 +1143,13 @@ def ac_table() -> dict:
         "AC-7": ac_entry("AC-7", "göç K-11, ikinci koşu değişiklik yok, açılış durmaz, çiti kapalı kiracı atlanır; S8 "
                                  "kırmızı", ("N1", "N2", "N3", "N4", "N5")),
         "AC-8": ac_entry("AC-8", "çözümleme, identifiers[], önek okuması sözleşme şemasına uyar; FG gtin ve LSKU / Kalem "
-                                 "gtin null değişmez (ProductMasterS4HttpTests yeşil); S9 kırmızı",
-                         ("C1", "C2"), (("api", "ProductMasterS4HttpTests"),)),
+                                 "gtin null değişmez (ProductMasterS4HttpTests yeşil); fikstür sözleşmeyle birebir, pin "
+                                 "sabitleri ve :62 sürüm satırı, SOURCE.txt kalıcı biçim, v1.0 değişmedi "
+                                 "(ProductMasterContractFixtureTests yeşil, S4_Fixture_v11_is_the_contract_lines_current_file "
+                                 "yalnız CONTRACT_LINE_ABSENT ile atlandı); S9 kırmızı",
+                         ("C1", "C2"), (("api", "ProductMasterS4HttpTests"), ("api", "ProductMasterContractFixtureTests")),
+                         static_part(("fikstür YAML", "pin V11", "ProductMasterContractFixtureTests.cs:62", "SOURCE.txt",
+                                      "v1.0 sözleşme")), skip_part()),
         "AC-9": ac_entry("AC-9", "her yazma tek yol b denetim kaydı, göç sistem aktörüyle, olay adları tablodaki gibi; "
                                  "AuditTrailStandardTests yalnız bilinen kırmızılar, known_failures arch çıkış 0; S13 kırmızı",
                          ("A1", "A2"), (), arch_part(), static_part(events)),
