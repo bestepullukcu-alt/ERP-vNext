@@ -35,7 +35,8 @@ geri alınır, bekleme sırasında ağaç sabotajlı kalmaz.
         (git grep -F); ModuleRegistration altında `"mdm.product-identifiers.` / `"mdm.gs1-company-prefixes.` yok (DL-1'de
         beyan yok); ProductLegalEntityScopeWriteAdmissionContractTests.cs dört yeni komut adını `"<ad>"` olarak, 30'luk
         test yöntemini `<ad>(` olarak ve `Assert.Equal(30,` taşır; göç koşucusu dosyası var. Sözleşme–fikstür eşitlemesi
-        (paket rev 7 AC-8, talimat DOĞRULA 5b'nin ruby dışı kısmı): fikstür YAML = sözleşme YAML (bayt); V11YamlSha256 /
+        (paket rev 7 AC-8, talimat DOĞRULA 5b): fikstür YAML = sözleşme YAML (bayt); JSON fikstürü = ruby ile YAML'dan
+        üretilmiş hâli (bayt; ruby yoksa çıkış 2, tek yol); V11YamlSha256 /
         V11JsonSha256 = iki fikstürün sha256'sı; ProductMasterContractFixtureTests.cs:62 sözleşmenin info.version'ını
         taşır; SOURCE.txt'te tek "v1.1 copied at: <sürüm>, <sözleşme depo yolu> <commit>" satırı, kanban-preview yok;
         worktree: / v1.1: / v1.0: satırları tabandakiyle aynı; v1.0 sözleşme ve fikstürleri değişmedi.
@@ -58,7 +59,9 @@ geri alınır, bekleme sırasında ağaç sabotajlı kalmaz.
         çıkış 0; `git status --porcelain` yalnız --out-dir altı. Tuttu: TRX okundu, derleme hatası yok, toplam = o
         projenin taban toplamı, adı verilen testler Failed kümesinde ve fazladan kırmızılar YALNIZ adı verilen
         testlerin sınıflarında (B5: sınıf dışına taşan kırmızı = sabotaj en küçük değil → tutmadı). Düzenlemenin kule
-        tanımını gerçekleştirdiğini kule anchors.json / sabotage-summary.json'dan okur (talimat kabul adımı).
+        tanımını gerçekleştirdiğini kule anchors.json / sabotage-summary.json'dan okur (talimat kabul adımı). Her
+        koşuda o projenin denetim testi (CONTROL; aynı mongod, sabotajlardan etkilenmez) Passed olmalı, değilse
+        tutmadı. MdmHttpHost'un belirteçsiz mongod iletileri (HOST_MONGO_MARKERS) ya da OWNED_TEST_MONGO_* → çıkış 2.
   4  tests-final-<app|api|arch>.trx/.log · tests-final-summary.json — 2 ile aynı süzgeçler; yeşil ve toplamlar tabanla
         aynı.
   5  known-failures-<app|api|arch>.txt — `python3 scripts/known_failures.py check <son TRX> --suite mdm-app | mdm-api |
@@ -126,7 +129,27 @@ DOTNET_TIMEOUT = 2400
 DOTNET_GRACE = 30
 RUN_RECORD_FILES = {"stdout.txt", "stderr.txt"}
 BUILD_ERROR = re.compile(r"\b(?:error|hata)\s+(?:CS|MSB|NU|NETSDK)\d+", re.I)
-OWNED_MONGO = "OWNED_TEST_MONGO_"
+OWNED_MONGO = "OWNED_TEST_MONGO_"   # MdmTestMongo.cs (Application.Tests)
+# MdmHttpHost.cs (Api.Tests) belirteçsiz fırlatır; iletiler dosyadan birebir (satır 73, 140, 315, 319, 413, 432–433).
+# Ana makine açılmazsa HTTP testleri topluca kırmızı olur; bu kırmızı sabotaj ölçümü değildir → çıkış 2.
+HOST_MONGO_MARKERS = (
+    "The standalone throwaway mongod bound the SHARED port 27017.",
+    "The throwaway mongod bound the SHARED port 27017. Refusing to run.",
+    "The host did not take the throwaway Mongo (port ",
+    "The host did not take the throwaway database (",
+    "MdmHttpHost has not been started.",
+    "set DITEN_TEST_MONGOD or install MongoDB.",
+)
+# Her sabotaj koşusunda Passed olması şart denetim testi: aynı projede, aynı mongod'u kullanır (Application:
+# MdmTestMongo fikstürü; Api: MdmHttpHost), hiçbir FU07 sabotajının dosyasına dayanmaz. Kırmızıysa koşu ölçüm değildir.
+CONTROL = {
+    "app": "ProductLegalEntityScopeIntegrationTests."
+           "A_rollout_written_before_the_fence_and_the_lease_slot_existed_admits_writers_the_slot_and_a_fence",
+    "api": "ProductMasterS4HttpTests.S4_GetItem_answers_an_item_and_404_UNKNOWN_ITEM_for_a_global_product",
+}
+# Talimat DOĞRULA 5b — JSON fikstürü YAML'dan SOURCE.txt'teki komutla üretilir; tek yol ruby (makinede ölçüldü:
+# /usr/bin/ruby 2.6.10, 2026-11-30; python3'te yaml modülü yok). ruby yoksa adım atlanmaz: çıkış 2.
+RUBY_RENDER = ("-ryaml", "-rjson", "-e", "puts JSON.pretty_generate(YAML.load(File.read(ARGV[0])))")
 MAX_ANCHOR_LINES = 40
 MAX_EDITS = 4
 
@@ -574,6 +597,9 @@ def run_dotnet(label: str, pkey: str, trx_name: str) -> dict:
     trx_text = trx.read_text(encoding="utf-8", errors="replace") if trx.is_file() else ""
     if OWNED_MONGO in text or OWNED_MONGO in trx_text:
         raise Stop(2, f"DURUR — {label}: Mongo testleri kendi mongod'unu açamadı ({OWNED_MONGO}* · {rel(log.name)})")
+    host_hit = next((mk for mk in HOST_MONGO_MARKERS if mk in text or mk in trx_text), None)
+    if host_hit:
+        raise Stop(2, f"DURUR — {label}: MdmHttpHost kendi mongod'unu açamadı ({host_hit!r} · {rel(log.name)})")
     results = parsed["tests"] if parsed else []
     failed = sorted({short_name(r["ad"]) for r in results if r["sonuç"] not in ("Passed", "NotExecuted")})
     summary = {
@@ -833,7 +859,9 @@ def sabotage_project(sab: Sabotage, pkey: str) -> dict:
     expected_classes = sorted({n.split(".")[0] for n in expected})
     extra = sorted(set(seen) - set(expected))
     escaped = [n for n in extra if n.split(".")[0] not in expected_classes]
-    held = bool(valid and not missing and not escaped)
+    control = CONTROL[pkey]
+    control_outcome = outcome_of(result["testler"], control)
+    held = bool(valid and not missing and not escaped and control_outcome == "Passed")
     entry.update({
         "trx": result["trx"], "günlük": result["günlük"], "dotnet_çıkış": result["dotnet_çıkış"],
         "derleme_hatası": result["derleme_hatası"], "trx_okundu": result["trx_okundu"],
@@ -841,8 +869,11 @@ def sabotage_project(sab: Sabotage, pkey: str) -> dict:
         "beklenen_testler": expected, "görülen_testler": seen,
         "eksik": missing, "fazladan_kırmızı": extra,
         "izinli_sınıflar": expected_classes, "sınıf_dışı_kırmızı": escaped,
+        "denetim_testi": {"test": control, "sonuç": control_outcome},
         "tuttu": held,
     })
+    if valid and control_outcome != "Passed":
+        entry["not"] = "denetim testi Passed değil — aynı mongod ile koşu ölçüm değil, sabotaj ölçülmedi"
     if not valid:
         entry["not"] = "derleme hatası, TRX'siz koşu ya da toplam taban toplamından farklı — kırmızı sayılmaz"
     elif escaped:
@@ -965,6 +996,14 @@ def fixture_checks() -> dict:
         actual = sha256((ROOT / path).read_bytes()) if (ROOT / path).is_file() else None
         out[f"pin {const} = sha256({path.rsplit('/', 1)[-1]})"] = {"pin": m.group(1) if m else None, "gerçek": actual,
                                                                    "geçti": bool(m) and m.group(1) == actual}
+    ruby = shutil.which("ruby")
+    if ruby is None:
+        raise Stop(2, "DURUR — ruby yok: JSON fikstürünün YAML'dan üretildiği ölçülemez (talimat DOĞRULA 5b; adım atlanmaz)")
+    rc, rendered, _ = run([ruby, *RUBY_RENDER, FIXTURE_YAML], timeout=120)
+    json_b = (ROOT / FIXTURE_JSON).read_bytes() if (ROOT / FIXTURE_JSON).is_file() else None
+    out["JSON fikstürü = ruby ile YAML'dan üretilmiş hâli (bayt)"] = {
+        "komut": ["ruby", *RUBY_RENDER, FIXTURE_YAML], "çıkış": rc,
+        "geçti": rc == 0 and json_b is not None and rendered.encode("utf-8") == json_b}
     vm = re.search(r"^info:\n(?:[ \t].*\n)*?[ \t]+version:[ \t]*(\S+)", yaml_b.decode("utf-8", "replace"), re.M)
     version = vm.group(1).strip("\"'") if vm else None
     lines = tests.split("\n")
