@@ -27,7 +27,7 @@ Bayt sayıları bu yazıda `wc -c` ile ölçüldü; sınırın 100 bayt yakını
 | `cards/checker.md` | Denetleyen ajanların ortak kartı (D1–D10) | A; 2.492 / 2.500 bayt, sınırda |
 | `skills/ct/SKILL.md` | Kule komutu: sohbet açılınca yapılanlar | yazıldı, 19 Kasım'da denendi, iki araçla incelendi; "Süreç ve plan" eki başlık 2'de (iki araçla incelendi; sahip denemedi); başlık 6'da kural eksiltmeden kısaldı (13.781 / 14.000 bayt): A |
 | `skills/plan/SKILL.md` | Planlama komutu: "AT · Süreç ve plan" sohbeti (`/ees-plan`) | başlık 2'de yazıldı; ajan provasında denendi, iki araçla incelendi (24 Kasım); başlık 6'daki küçük kısaltma: A; sır taraması ve GitHub biçimi satırı (başlık 9, 13): C; 9.474 / 9.500 bayt; sahip denemedi |
-| `skills/lane/SKILL.md` | Takım komutu (`/ees-lane`) | başlık 4–8: A; devir işareti ve geçici kopya temizliği (başlık 10), son dilim adımı (başlık 12): B; paket taramasının kayıttan önceye alınması (başlık 9): C; 11.990 / 12.000 bayt |
+| `skills/lane/SKILL.md` | Takım komutu (`/ees-lane`) | başlık 4–8: A; devir işareti ve geçici kopya temizliği (başlık 10), son dilim adımı (başlık 12): B; paket taramasının kayıttan önceye alınması (başlık 9): C; 11.998 / 12.000 bayt |
 | `skills/module-research/SKILL.md` | Modül araştırma talimatı (yeni, var olan ve yarım modül) | taşındı; başlık 6'da yeniden yazıldı: A; 2.918 / 3.500 bayt |
 | `skills/live-check/SKILL.md` | Canlı deneme talimatı (`ees-live-check`) | başlık 6, 8: A; 2.334 / 3.000 bayt |
 | `agents/` | Sekiz ajanın gövdesi (1.653–2.751 / 3.000 bayt) | başlık 5 ve 8: A; belge ajanının başlık 12 eki: B |
@@ -52,7 +52,7 @@ Bayt sayıları bu yazıda `wc -c` ile ölçüldü; sınırın 100 bayt yakını
 | `scripts/ees/sync_adapters.py` | Kopyaları üretir ve denetler (eski ve yeni düzen birlikte) | yürürlükte; bu yeniden kurulumda `scripts/ees/` altına taşındı ve güncellendi |
 | `scripts/ees/pack_fingerprint.py` | Paketin iki özet değerini ve uyum dökümünü hesaplar | yazıldı; ipucusuz denetim ve kırma denemesinden geçti; ikinci araç: metinler uygun, araç koşullu (engel yok) (25 Kasım); sahip denemedi |
 | `scripts/pack_contract_check.py` | Yeni biçimli pakete bakan uyarı aracı (hiçbir işi durdurmaz) | yazıldı; ipucusuz denetim ve kırma denemesinden geçti; ikinci araç: metinler uygun, araç koşullu (engel yok) (25 Kasım); sahip denemedi |
-| `scripts/ees/inbox.py` | Gelen kutusu aracı (salt okunur): paket listesi, parmak izi ve sınıf denetimi, sır taraması, SHA-256 ile belge bulma | yazıldı (30 Kasım); 69 test yeşil, sınanan her koruma bozulunca bir test kırmızı; iki tur ipucusuz denetimin bulguları işlendi; ikinci araç bakmadı |
+| `scripts/ees/inbox.py` | Gelen kutusu aracı (salt okunur): paket listesi, parmak izi ve sınıf denetimi, sır taraması, SHA-256 ile belge bulma | yazıldı (30 Kasım); 76 test yeşil, sınanan her koruma bozulunca bir test kırmızı; dört tur ipucusuz denetimin bulguları işlendi; ikinci araç bakmadı |
 | `scripts/ees/ees_run_record.py` | Tek ölçüm aracı: süre, token, dokunuş, uyarılar | eski düzenden; başlık 8'de `scripts/` kökünden taşındı (iki satır değişti): A; 77 test yeşil (bu yazıda koşuldu) |
 | `scripts/known_failures.py` | Ortak hata defterine göre bilinen kırmızıları ayırır (CI ve eski akış) | eski düzenden, yerinde, değişmedi; takım komutu başlık 8'de bağlamıştı, ikinci aracın bulgusuyla ÇIKARILDI: araç dilimin tabanını değil ortak defteri ölçer ve defter bugün kendi doğrulamasından geçmiyor (ana dalda da; beş satır) |
 | `scripts/hooks/command_brake.py` | Komut freni (Claude Code kancası) | eski düzenden, yürürlükte (`.claude/settings.json`); başlık 9'da üç yeni ret (toplu ekleme, ana dalda kayıtlı değişiklik, sığ fetch) ve ikinci aracın bulgusuyla dizin izlemesinin, yorum satırı, tırnak ve satır sonu okumasının düzeltilmesi; 26 Kasım'da iki kabuk kuralı (bash ile zsh'in ayrıştığı yerde ret), metin içi dal değişimi ve komut yerine koymanın okunması: C; 78 test yeşil (bu yazıda koşuldu) |
@@ -185,9 +185,10 @@ eksikse yanına not iliştirir, giden evrakı listesiyle zarfa koyar; imzayı at
 
 **Bir belge nasıl girer** (örnek: bir iş süreci belgesi)
 
-1. Kişi paketi gelen klasörüne koyar (depo dışında). Sohbet önce parmak izine bakar: paketle gelen liste varsa her dosya
-   tutmalıdır; tutmayan dosya hiç okunmaz. Liste yoksa değerleri kişiye gösterir, "koyduğunuz dosyalar bunlar mı" diye sorar.
-2. Sonra yalnız ilk satır okunur: sınıf Internal ya da Public değilse belge açılmaz.
+1. Kişi paketi gelen klasörüne koyar (depo dışında). Araç önce parmak izine bakar: paketle gelen liste varsa her dosya
+   tutmalıdır; tutmayan dosya hiç okunmaz.
+2. Sonra yalnız ilk satır okunur: sınıf Internal ya da Public değilse belge açılmaz. Liste yoksa sohbet, gövdeyi
+   okumadan ve taramadan önce, aracın yazdığı değerleri kişiye gösterir: "koyduğunuz dosyalar bunlar mı?"
 3. Kişi adı ve sır taraması yapılır; ad varsa belge kayda geçmez, adlar silinmez, rol adlı sürümü istenir.
 4. Belge yerinden oynatılmaz, depoya girmez: kayda adı, sürümü ve özet değeri (SHA-256) yazılır. Asgari eksikse sahibe
    sorulur: diğer birimden mi istensin, tamamlatılsın mı?
@@ -225,7 +226,7 @@ python3 -m unittest discover -s scripts/tests -p 'test_sync_adapters_*.py'
   `/ees-plan` sohbetinde "gelen kutusuna bak" → parmak izi, sınıf, ad ve sır sırasıyla denetler, geçeni kayda geçirir.
   Listesi olan bir pakette tek baytı değiştirmek → o dosya "uymuyor" çıkar ve okunmaz. Araç tek başına:
   `python3 scripts/ees/inbox.py list` · `check <paket>` · `scan <paket>` · `find <sha256>`; testleri
-  `python3 -m unittest discover -s scripts/tests -p 'test_ees_inbox.py'` (69 test).
+  `python3 -m unittest discover -s scripts/tests -p 'test_ees_inbox.py'` (76 test).
 
 **Hangi kararlara dayanır**
 
@@ -256,12 +257,12 @@ python3 -m unittest discover -s scripts/tests -p 'test_sync_adapters_*.py'
 - Adında `*`, `?`, `[` ya da `\` olan dosya teslim listesine girmez (araç sınırı).
 - Kule kaydı kaybolursa (dosyalar duruyor, `ct.md` yok) kurtarma yolu henüz yok.
 - Kule komutu 6. başlıkta kural eksiltmeden 17,6 KB'tan 13,8 KB'a kısaldı (sınır 14.000 bayt); planlama komutu
-  9.442 / 9.500 bayttır.
-- Gelen kutusu (30 Kasım) yazıldı, 69 testi yeşil (sınanan her koruma bozulunca bir test kızardı); iki tur ipucusuz denetimin bulguları işlendi; ikinci araç ve sahibin denemesi henüz yok. Araç
+  9.495 / 9.500 bayttır.
+- Gelen kutusu (30 Kasım) yazıldı, 76 testi yeşil (sınanan her koruma bozulunca bir test kızardı); dört tur ipucusuz denetimin bulguları işlendi; ikinci araç ve sahibin denemesi henüz yok. Araç
   `.zip` açmaz, `.docx` / `.xlsx` / `.pdf` dosyasının ilk satırını okuyamaz ("okunamıyor"), bir klasörün iki sistem
   çağrısı arasında bağlantıyla değiştirilmesini yakalamaz. Belge başka bilgisayarda yoktur (IB5). Yazar kartı Y3
-  ("brifteki çalışma ağacında ve dalda yazarsın") iş analisti için geçerli değildir: analist depo dışına yazar, istisna
-  kendi tanımındadır; kart değişmedi.
+  ("Depoya brifteki ağaçta ve dalda yazarsın") depoya yazan ajanlar içindir; iş analisti depo dışına yazar, onun yeri
+  kendi tanımındadır.
 
 ## Modül paketi (başlık 3)
 
@@ -380,7 +381,7 @@ işi kendisi teslim almaz.
 
 - Bir kural → `.ees/cards/lane.md` (düzenin sahibinin onayıyla). Kart sınırdadır (9.997 / 10.000 bayt): yeni ayrıntı komuta
   ya da forma gider.
-- Bir adım ya da komut satırı → `.ees/skills/lane/SKILL.md` (11.990 / 12.000). Bir kayıt örneği → `.ees/templates/lane-record.md`.
+- Bir adım ya da komut satırı → `.ees/skills/lane/SKILL.md` (11.998 / 12.000). Bir kayıt örneği → `.ees/templates/lane-record.md`.
 - Bir formun alanı → `.ees/templates/lane-forms.md` (7.995 / 8.000). Ajan gövdeleri form numarasına gönderir (§1 brif, §2
   kapsam satırı, §3 teslim notu): numara değişirse `.ees/agents/` ve iki rol kartı da değişir.
 - Ortak kart Ç… → `.ees/cards/core.md` (sınırda: 9.982 / 10.000 bayt; 26 Kasım'da bütün olarak ipucusuz denetlendi: sıkılaştırma ve gönderme düzeltmeleri yapıldı, sahibin "Hepsi evet" sözüyle beş açıklama eklendi: Ç6 kişinin sözünü önekli girdide aynen aktarmak onay değildir, Ç7 "değiştirmez" yalnız kendi talimatı için, Ç10 rol adı ya da kod, Ç12 alt ajana verilen brif de talimattır, Ç25 kayıt klasörü, ayar dosyası ve geçici klasör çalışma ağacının dışında yazılır); kart sekiz ajanın on altı kopyasına da girer, kopya
@@ -490,9 +491,9 @@ Benzetme: yönetmelik (kart), iş talimatı (komut), boş form (şablon).
 
 | Komut | Ne zaman | Kim çağırır | Kaynak | Sınır | Bugün |
 |---|---|---|---|---|---|
-| `/ees-ct` | Kule sohbeti | kişi | `.ees/skills/ct/SKILL.md` | 14.000 | 13.943 |
-| `/ees-plan` | "AT · Süreç ve plan" sohbeti | kişi | `.ees/skills/plan/SKILL.md` | 9.500 | 9.442 |
-| `/ees-lane <modül> <iş türü>` | Takım sohbeti | kişi | `.ees/skills/lane/SKILL.md` | 12.000 | 12.000 |
+| `/ees-ct` | Kule sohbeti | kişi | `.ees/skills/ct/SKILL.md` | 14.000 | 13.987 |
+| `/ees-plan` | "AT · Süreç ve plan" sohbeti | kişi | `.ees/skills/plan/SKILL.md` | 9.500 | 9.495 |
+| `/ees-lane <modül> <iş türü>` | Takım sohbeti | kişi | `.ees/skills/lane/SKILL.md` | 12.000 | 11.998 |
 | `/ees-module-research` | Yeni, var olan ya da yarım modülde salt okunur araştırma | kişi; kulenin ya da takımın yardımcısı dosyayı yolundan okur | `.ees/skills/module-research/SKILL.md` | 3.500 | 2.918 |
 | `ees-live-check` | Ekran ya da uç nokta değişince canlı deneme | takım dosyayı yolundan okur | `.ees/skills/live-check/SKILL.md` | 3.000 | 2.334 |
 

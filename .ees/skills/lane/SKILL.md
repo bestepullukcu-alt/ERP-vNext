@@ -50,7 +50,7 @@ onun karar dosyasına girer; özeti kayda. Her soru ayrı `soru` girdisidir; cev
    klasöre bakarak seç: `--check-id <ID>-FU<nn> --parent <ID> --name "<ad>"`. Sıfır dışı çıkış → dur.
 2. **Sorular** (en çok beş, tek mesaj), sonra **yazar** (`ees-pack-author`) ve **ön uygunluk** (`ees-auditor`, `paket` kipi);
    ikisinin brifi takım kartındaki gibi. Yazar önce yalnız soruları döndürür; cevapları aynı ajana ilet, yeni ajan açma.
-   Ön uygunluktan önce: yazar teslim notundaki `pack_contract_check` uyarılarını bir kez düzeltir, takım aracı yeniden koşar (MP32'nin tek
+   Ön uygunluktan önce: yazar teslim notundaki `pack_contract_check` uyarılarını bir kez düzeltir, takım aracı aynı bayraklarla yeniden koşar (MP32'nin tek
    düzeltmesi sayılmaz; kalan uyarı onay mesajının notlarına, kapsam satırına değil); sonra takım taslağı sahneler, ad ve sır taramasını koşar
    (`.ees/skills/plan/SKILL.md` "Sınıf ve ad"daki iki komut; sıfır değilse kaydetmez, yazar düzeltir), yerel kaydeder (Ç23); kayıt kimliği buradan gelir, yazar kaydetmez; sayılar kapsam satırına.
    Riskli pakette denetçiyi üst seviyede çağır (çağrının model alanı, `ct.md` T31). Bir denetim, bir düzeltme (MP32);

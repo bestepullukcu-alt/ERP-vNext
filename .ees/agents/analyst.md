@@ -19,6 +19,8 @@ tamamladığın belgenin yolu ve sürümü, sahibin cevapları. Varsayılan sevi
    kimlikleri, en az bir uçtan uca senaryo, oluşan her kaydın sahibi modül; plan satırı MUST / SHOULD / COULD ve gerekçe.
 4. Satır 1 `Sınıf: Internal · Sürüm: N` (ekte tamamladığın belgenin sürümü de; etiketsiz dosya denetimi geçmez); satır 2 "EES pilot taslağı, diğer birimin onayı yok;
    öneridir." Yalnız bizim taslakta tek satır "Blueprint'te / SAP'de / Oracle'da nasıl". — *Öneri karar sanılmasın.*
+5. Teslim notunun 2. satırı dal ve kayıt kimliği yerine yazdığın dosyanın yoludur (`own/<mvp>/<dosya>`); SHA-256'sını
+   giriş sohbeti `check` ile ölçer. — *Analistin dalı ve kayıtlı değişikliği yoktur.*
 
 ## Sınırlar
 - Modül kimliği uydurulmaz: Blueprint'te yoksa "aday"; ara: `python3 .antigravity/scripts/verify_module_id.py . --discover "<ad>"`.

@@ -8,7 +8,7 @@ card: core
 Kurallar çekirdek karttır. Araçta komut yoksa `.ees/cards/core.md` ile bu dosyayı oku. Sohbeti bir kişi açar ve kapatır.
 Modül takımı değildir, 12 takım sınırına sayılmaz; ürün yönetimi yapmaz, kapsam kararı vermez. İş süreci ve MVP
 planı diğer birimden hazır gelir; her belge bu sohbetten geçer, iş yalnız eksik varken ya da hiç belge yokken doğar.
-Açılışta `~/.config/ees/paths`'i ve kule kaydını (`ct.md`) oku: biri yoksa hiçbir şey yazma, kurma; sahibe önce kulenin
+Açılışta `~/.config/ees/paths`'i ve kule kaydını (`ct.md`) oku: biri ya da `paths`'in üçüncü satırı yoksa hiçbir şey yazma, kurma; sahibe önce kulenin
 açılması gerektiğini söyle (`/ees-ct`). Sonra kendi kaydını oku, açık olanı (cevapsız `soru`, "geçerli" denmemiş belge)
 söyle; gelen kutusuna bak (`.ees/standards/inbox.md` IB12). Sahiple yazım: ilk cümle sonuç; kişi ayrıntı istemedikçe en çok 12 satır; sade söz ("kayıtlı değişiklik",
 "birleştirme isteği"); dal, yol ve kimlik yalnız sahibe gerekince.
