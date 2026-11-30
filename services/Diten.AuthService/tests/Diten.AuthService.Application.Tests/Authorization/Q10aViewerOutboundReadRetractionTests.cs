@@ -16,6 +16,8 @@ using Diten.AuthService.Persistence.Repositories;
 using Diten.AuthService.Persistence.Seed;
 using Diten.Platform.Application.Contracts.Eventing;
 using Diten.Platform.Contracts.Events;
+using Microsoft.Extensions.Configuration;
+using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging.Abstractions;
 using MongoDB.Bson;
 using MongoDB.Driver;
@@ -312,6 +314,8 @@ public sealed class Q10aViewerOutboundReadRetractionRunnerTests(DisposableAuthMo
             var meta = Meta(record);
             Assert.Equal("Viewer", meta.GetProperty("roleName").GetString());
             Assert.Equal(tenant.Viewer, meta.GetProperty("roleId").GetGuid());
+            Assert.Equal(seeded.Id, meta.GetProperty("grantId").GetGuid());
+            Assert.Equal(seeded.PermissionId, meta.GetProperty("permissionId").GetGuid());
             Assert.Equal(Q10a.DecisionRef, meta.GetProperty("decision").GetString());
             Assert.Equal(Q10a.AuditSource, meta.GetProperty("source").GetString());
             Assert.Equal("System", meta.GetProperty("before").GetProperty("grantSource").GetString()); // the legacy document too
@@ -332,6 +336,7 @@ public sealed class Q10aViewerOutboundReadRetractionRunnerTests(DisposableAuthMo
         Assert.Equal(audit, await w.Audit.CountDocumentsAsync(FilterDefinition<AuthAuditLog>.Empty));
         Assert.Equal(2, w.Forwarder.Events.Count);
         Assert.Equal(1, await w.Versions.GetAsync(a.Id, CancellationToken.None));
+        Assert.Equal(1, await w.Versions.GetAsync(b.Id, CancellationToken.None));
     }
 
     // Apply needs the recorder (no deletion without its forwarded record); DryRun and Off run without it.
@@ -625,6 +630,12 @@ public sealed class Q10aViewerOutboundReadRetractionRunnerTests(DisposableAuthMo
         Assert.True(meta.GetProperty("recordedLate").GetBoolean());
         Assert.Equal(1, meta.GetProperty("generation").GetInt32());
         Assert.Equal("Viewer", meta.GetProperty("roleName").GetString());
+        Assert.Equal(row.Id, meta.GetProperty("grantId").GetGuid());
+        Assert.Equal(row.PermissionId, meta.GetProperty("permissionId").GetGuid());
+        Assert.Equal(t.Viewer, meta.GetProperty("roleId").GetGuid());
+        Assert.Equal(PutawayPickingPackingAuditIds.LifetimeText(row.AssignedAt), meta.GetProperty("assignedAt").GetString());
+        // The `before` source comes from the withdrawal (design record 02, D-5): the depot sync's body has none → empty.
+        Assert.Empty(meta.GetProperty("before").EnumerateObject());
         var forwarded = w.Forwarded(t.Id, Revoked);
         Assert.Equal(2, forwarded.Count);
         Assert.Single(forwarded, e => Equals(e.Metadata["generation"], 1));
@@ -697,6 +708,186 @@ public sealed class Q10aViewerOutboundReadRetractionRunnerTests(DisposableAuthMo
         Assert.Equal(Q10a.AuditSource, forwarded.Metadata["source"]);
         Assert.Equal("Viewer", forwarded.Metadata["roleName"]);
         Assert.Empty(await w.AuditAsync(t.Id, NotApplied)); // the row went the other way: a true record, no withdrawal
+    }
+
+    // ── CT acceptance round 1 ─────────────────────────────────────────────────────────────────────────────────────────
+    /// <summary>A withdrawal as the depot sync (DL-1) writes it: lifetime fields, its own source, no <c>before</c>.</summary>
+    private static AuthAuditLog Dl1Withdrawal(Tenant t, RolePermission row, Guid revoked, int generation)
+        => new(NotApplied, Guid.Empty, t.Id, JsonSerializer.Serialize(new Dictionary<string, object?>
+        {
+            ["roleId"] = t.Viewer,
+            ["roleName"] = "Viewer",
+            ["permissionId"] = row.PermissionId,
+            ["permissionKey"] = Outbound,
+            ["grantId"] = row.Id,
+            ["assignedAt"] = PutawayPickingPackingAuditIds.LifetimeText(row.AssignedAt),
+            ["sourceModuleCode"] = row.SourceModuleCode,
+            ["generation"] = generation,
+            ["withdraws"] = revoked,
+            ["source"] = Dl1Source,
+            ["recordedLate"] = true,
+            ["actor"] = "system",
+            ["actorId"] = null
+        })) { Id = PutawayPickingPackingAuditIds.NotApplied(revoked) };
+
+    // D-4/4, the quick check: revoked_0 is withdrawn between the soft delete and the quick check, and the run goes on. The
+    // quick check writes revoked_1 at delete time (late, forwarded once) — K-D does not have to: Repaired stays 0.
+    // Sabotage: the quick check removed → revoked_1 comes only from K-D at the end of the run (Repaired = 1) → red.
+    [OwnedMongoFact]
+    public async Task D4_4_a_record_withdrawn_between_the_delete_and_the_quick_check_gets_the_next_generation_at_delete_time()
+    {
+        var w = await OpenAsync();
+        var t = await w.TenantAsync();
+        var row = await w.SeedAsync(t.Id, t.Viewer, Outbound, GrantSource.System);
+        var revoked = RevokedId(row, 0);
+
+        var result = await w.ApplyAsync(async (point, _) =>
+        {
+            if (point == Point.AfterDelete) await w.Audit.InsertOneAsync(Dl1Withdrawal(t, row, revoked, 0));
+        });
+
+        Assert.Empty(result.FailedTenants);
+        Assert.Equal(1, result.SoftDeleted);
+        Assert.Equal(0, result.Repaired); // the quick check wrote it, not K-D
+        var next = await w.AuditRowAsync(RevokedId(row, 1));
+        Assert.Equal(Revoked, next.EventName);
+        var meta = Meta(next);
+        Assert.True(meta.GetProperty("recordedLate").GetBoolean());
+        Assert.Equal(1, meta.GetProperty("generation").GetInt32());
+        Assert.Equal(row.Id, meta.GetProperty("grantId").GetGuid());
+        Assert.Equal("System", meta.GetProperty("before").GetProperty("grantSource").GetString());
+        var forwarded = w.Forwarded(t.Id, Revoked);
+        Assert.Equal(2, forwarded.Count);
+        Assert.Single(forwarded, e => Equals(e.Metadata["generation"], 1));
+        Assert.False(await w.ExistsAsync(RevokedId(row, 2)));
+    }
+
+    // D-4/3, the filter's regex: (a) the `i` option — a stored upper-case module code is still the definition's.
+    // Sabotage: the `i` option dropped → the update returns 0, the row stays → red.
+    [OwnedMongoFact]
+    public async Task D4_3a_the_filter_matches_the_module_code_case_insensitively()
+    {
+        var w = await OpenAsync();
+        var t = await w.TenantAsync();
+        var row = await w.SeedAsync(t.Id, t.Viewer, Outbound, GrantSource.Module, "PUTAWAY-PICKING-PACKING");
+        Assert.Equal("PUTAWAY-PICKING-PACKING", row.SourceModuleCode);
+
+        var result = await w.ApplyAsync();
+
+        Assert.Equal(1, result.SoftDeleted);
+        Assert.True((await w.RowAsync(row.Id)).IsDeleted);
+        Assert.Equal([RevokedId(row, 0)], (await w.AuditAsync(t.Id, Revoked)).Select(r => r.Id));
+        Assert.Empty(await w.AuditAsync(t.Id, NotApplied));
+    }
+
+    // D-4/3, the filter's regex: (b) the ^…$ anchors — a code that only CONTAINS the module code is another module. The seam
+    // plans it (IsCandidate would not); the filter must refuse it.
+    // Sabotage: the anchors dropped → the row is soft-deleted → red.
+    [OwnedMongoFact]
+    public async Task D4_3b_the_filter_is_anchored_a_code_that_only_contains_the_module_code_is_refused()
+    {
+        var w = await OpenAsync();
+        var t = await w.TenantAsync();
+        var row = await w.SeedAsync(t.Id, t.Viewer, Outbound, GrantSource.Module, "x-putaway-picking-packing-y");
+        Assert.False(BaselineGrantRetraction.IsCandidate(Q10a,
+            new BaselineGrantRetraction.Grant(row.Id, t.Id, t.Viewer, row.PermissionId, Outbound, GrantSource.Module, row.SourceModuleCode, row.AssignedAt)));
+
+        var result = await w.ApplyAsync(candidates: (definition, grant) => definition.ModuleOf(grant.PermissionKey) is not null);
+
+        Assert.Equal([row.Id], result.Planned.Select(p => p.Grant.GrantId));
+        Assert.Equal(0, result.SoftDeleted);
+        Assert.Equal(Content(row), Content(await w.RowAsync(row.Id)));
+    }
+
+    // D-4/5 (F-3) and the K-D catalog exception: revoked_0 is written, then the permission leaves the catalog the production
+    // way (InternalPermissionsController: every grant row of it hard-deleted, then the permission soft-deleted), then the run
+    // goes on. The update returns 0; THIS run's record is withdrawn locally (not forwarded); K-D, later in the same run and on
+    // the next run, writes no revoked_1.
+    // Sabotages: the F-3 catalog check forced false (never withdraw) → no withdrawal → red; the K-D catalog check removed →
+    // revoked_1 in the same run → red. (The F-3 check removed outright makes this test write the withdrawal it expects; D-6,
+    // where the catalog is intact, goes red instead.)
+    [OwnedMongoFact]
+    public async Task D4_5_a_permission_removed_from_the_catalog_mid_run_gets_a_local_withdrawal_and_no_repair()
+    {
+        var w = await OpenAsync();
+        var t = await w.TenantAsync();
+        var row = await w.SeedAsync(t.Id, t.Viewer, Outbound, GrantSource.System);
+        var revoked = RevokedId(row, 0);
+        var context = new TenantContext();
+        context.SetTenant(t.Id);
+
+        var first = await w.ApplyAsync(async (point, _) =>
+        {
+            if (point != Point.AfterAudit) return;
+            await new RolePermissionRepository(w.Db, context).RemoveByPermissionIdAsync(row.PermissionId, CancellationToken.None);
+            await new PermissionRepository(w.Db).DeleteAsync(row.PermissionId, CancellationToken.None);
+        });
+
+        Assert.Empty(first.FailedTenants);
+        Assert.Equal(0, first.SoftDeleted);
+        Assert.Equal(1, first.Withdrawn);
+        Assert.Equal(0, first.Repaired);
+        Assert.Null(await w.MaybeRowAsync(row.Id));
+        var withdrawal = await w.AuditRowAsync(PutawayPickingPackingAuditIds.NotApplied(revoked));
+        Assert.Equal(NotApplied, withdrawal.EventName);
+        var meta = Meta(withdrawal);
+        Assert.Equal(revoked, meta.GetProperty("withdraws").GetGuid());
+        Assert.False(meta.GetProperty("recordedLate").GetBoolean());
+        Assert.Equal(Q10a.AuditSource, meta.GetProperty("source").GetString());
+        Assert.False(await w.ExistsAsync(RevokedId(row, 1)));
+        Assert.Equal([Revoked], w.Forwarded(t.Id).Select(e => e.RequestType));
+
+        var second = await w.ApplyAsync();
+
+        Assert.Empty(second.FailedTenants);
+        Assert.False(await w.ExistsAsync(RevokedId(row, 1)));
+        Assert.Single(w.Forwarded(t.Id));
+    }
+
+    // The hosted service hands the q10a run the IRoleAuditRecorder of its own scope (design record 02, D-6).
+    // Sabotage: `recorder: recorder` dropped from the hosted service's call → the q10a Apply refuses to run without a
+    // recorder → no call, the row stays → red.
+    [OwnedMongoFact]
+    public async Task Hosted_service_gives_the_q10a_run_the_role_audit_recorder_from_its_scope()
+    {
+        var w = await OpenAsync();
+        var t = await w.TenantAsync();
+        var row = await w.SeedAsync(t.Id, t.Viewer, Outbound, GrantSource.System);
+        var recorder = new CallRecorder();
+        using var services = new ServiceCollection()
+            .AddSingleton(w.Db)
+            .AddSingleton<ITenantEntitlementClient>(new ConfirmedEntitlement([], []))
+            .AddScoped<IRoleAuditRecorder>(_ => recorder)
+            .BuildServiceProvider();
+        var configuration = new ConfigurationBuilder()
+            .AddInMemoryCollection(new Dictionary<string, string?> { [Q10a.ConfigurationKey] = "Apply" })
+            .Build();
+        var host = new Q358ShipmentGrantRetractionHostedService(
+            services.GetRequiredService<IServiceScopeFactory>(), configuration, NullLogger<Q358ShipmentGrantRetractionHostedService>.Instance);
+
+        await host.StartAsync(CancellationToken.None);
+        await host.ExecuteTask!.WaitAsync(TimeSpan.FromSeconds(60));
+        await host.StopAsync(CancellationToken.None);
+
+        var call = Assert.Single(recorder.Calls);
+        Assert.Equal((RevokedId(row, 0), Revoked, t.Id, t.Viewer), call);
+        Assert.True((await w.RowAsync(row.Id)).IsDeleted);
+    }
+
+    /// <summary>Counts the recorder calls; writes nothing (the hosted-service test measures the wiring only).</summary>
+    private sealed class CallRecorder : IRoleAuditRecorder
+    {
+        private readonly object _gate = new();
+        public List<(Guid AuditId, string EventName, Guid TenantId, Guid RoleId)> Calls { get; } = [];
+
+        public Task RecordAsync(string eventName, Guid tenantId, Guid roleId, IReadOnlyDictionary<string, object?> metadata, CancellationToken ct = default)
+            => throw new NotSupportedException("The runner records once-only.");
+
+        public Task<bool> RecordOnceAsync(Guid auditId, string eventName, Guid tenantId, Guid roleId, IReadOnlyDictionary<string, object?> metadata, CancellationToken ct = default)
+        {
+            lock (_gate) Calls.Add((auditId, eventName, tenantId, roleId));
+            return Task.FromResult(true);
+        }
     }
 
     // ── D-9: DL-1's hard delete bound to the row's lifetime (owner decisions 10) ──────────────────────────────────────────
