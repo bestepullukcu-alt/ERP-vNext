@@ -47,7 +47,7 @@ testleri (O-9); `ocelot.json`; `.antigravity/**`; `Views/Shared/**` ve ortak bet
 | Dilim | İş | Kapı |
 |---|---|---|
 | DL-0 (kodsuz) | Beş pakete dar revizyon taslağı (Bölüm 5) | **Şimdi başlayabilir** (CT). Karar gereği: Soru 1 ve Soru 2 (Bölüm 9) |
-| DL-1 | Parça B — hata kodu çevirisi | (1) DL-0 revizyonlarının CT-APR-02 incelemesi + CT-APR-01 onay satırı **main'de** (`check` beş pakette yeni sha için "onaylı"); (2) MOD-0140 **Revizyon 9.4 onay satırı main'de** — `SUPPLIER_NOT_ELIGIBLE` adı onunla kesinleşir |
+| DL-1 | Parça B — hata kodu çevirisi | (1) DL-0 revizyonlarının CT-APR-02 incelemesi + CT-APR-01 onay satırı **main'de** (`check` beş pakette yeni sha için "onaylı"); (2) MOD-0140 **Revizyon 9.5 onay satırı main'de** — `SUPPLIER_NOT_TRANSACTABLE` adı onunla kesinleşir |
 | DL-2 | Parça A — UAS-001 | (1) |
 | DL-3 | Parça D — gerçek ana makine testleri | (1). İzin anahtarları `[HasPermission]`'dan okunur; manifestlere bağlı değildir |
 | DL-4 | Parça C — liste standardı | (1) + Soru 2'nin cevabı (sunucu modu bu işte mi) |
@@ -91,7 +91,7 @@ Sayfa → izin (kaynak: hat dalındaki manifestlerin `RequiredPermission` değer
   `VALIDATION_FAILED`; InvoiceMatch `CURRENCY_MISMATCH`, `DUPLICATE_INVOICE`, `INVALID_STATE`, `LINE_AMOUNT_MISMATCH`, `NOT_FOUND`,
   `UNKNOWN_REFERENCE`, `VALIDATION_FAILED`; Contract `INVALID_STATE`, `NOT_FOUND`, `UNKNOWN_REFERENCE`, `VALIDATION_FAILED`; Clause
   `DUPLICATE_CLAUSE`, `VALIDATION_FAILED`; Sourcing `INVALID_STATE`, `NOT_FOUND`, `UNKNOWN_REFERENCE`, `VALIDATION_FAILED`.
-  Gelecek: `SUPPLIER_NOT_ELIGIBLE` (MOD-0140 Revizyon 9.4, DL-6 — PO, fatura, RFx, teklif, sözleşme oluşturmada).
+  Gelecek: `SUPPLIER_NOT_TRANSACTABLE` (MOD-0140 Revizyon 9.5, DL-6 — PO, fatura, RFx, teklif, sözleşme oluşturmada).
 - Yalnız `InvoiceMatchController` kodu çevirir: `ErrorCodeKeys` sözlüğü (`:45-54`), `LocalizeErrorCode` (`:374-375`), eşlenmeyen kod ve
   JSON olmayan gövde `SharedResource` `GatewayError`'a düşer; test `frontend/Diten.Web.Tests/Procurement/InvoiceMatchErrorL10nTests.cs`.
   Öteki beş denetleyici servis `errors` dizisini ve istisna iletisini aynen `ModelState`'e yazar (`PurchaseOrdersController.cs:286-317`).
@@ -162,7 +162,7 @@ ayrı onay satırıdır). Risk: ilk onay + izin / kiracı yüzeyi → HIGH (CT-A
 
 - **AC-B1:** Altı ekranda (form gönderimi ve Details / liste eylemleri) servis hata kodu kullanıcıya **ham gösterilmez**; Bölüm 4.2'deki
   her kod, ilgili ekranın RESX'inde 7 dilde (en, tr, fr, es, zh, ar, ru) bir anahtara eşlenir.
-- **AC-B2:** `SUPPLIER_NOT_ELIGIBLE` PurchaseOrders, InvoiceMatch, Sourcing (RFx ve teklif) ve Contracts ekranlarında 7 dilde, ne
+- **AC-B2:** `SUPPLIER_NOT_TRANSACTABLE` PurchaseOrders, InvoiceMatch, Sourcing (RFx ve teklif) ve Contracts ekranlarında 7 dilde, ne
   yapılacağını söyleyen metinle gösterilir ("tedarikçi bu şirkette işleme kapalı; tedarikçi kaydındaki durumu kontrol edin" anlamında).
 - **AC-B3:** Eşlenmeyen kod, JSON olmayan gövde ve taşıma hatası genel hata metnine düşer; istisna iletisi ve kod ekrana çıkmaz.
   403 yanıtı `AccessDenied` metnidir.
@@ -209,7 +209,7 @@ ayrı onay satırıdır). Risk: ilk onay + izin / kiracı yüzeyi → HIGH (CT-A
 
 | Parça | Test (yeni dosya önerisi) | Sabotaj (üretim kodunda tek değişiklik) → kırmızı olması gereken |
 |---|---|---|
-| B | `frontend/Diten.Web.Tests/Procurement/{Requisitions,PurchaseOrders,Grn,Contracts,Sourcing}ErrorL10nTests.cs` (`InvoiceMatchErrorL10nTests` deseni: kod → anahtar, eşlenmeyen kod, 403, JSON olmayan gövde, taşıma hatası, 7 dilde anahtar ve çeviri); `InvoiceMatchErrorL10nTests`'e `SUPPLIER_NOT_ELIGIBLE` | SB-1 bir denetleyicide eşleme sözlüğünden bir kod silinir → o ekranın testi; SB-2 bir dilin RESX'inden bir hata anahtarı silinir → parite testi; SB-3 `details.js`'te çeviri atlanıp `errs.join` geri konur → betik testi (vitest) ya da kaynak ölçüm testi; SB-4 istisna iletisi `ModelState`'e yazılır → "taşıma hatası" testi |
+| B | `frontend/Diten.Web.Tests/Procurement/{Requisitions,PurchaseOrders,Grn,Contracts,Sourcing}ErrorL10nTests.cs` (`InvoiceMatchErrorL10nTests` deseni: kod → anahtar, eşlenmeyen kod, 403, JSON olmayan gövde, taşıma hatası, 7 dilde anahtar ve çeviri); `InvoiceMatchErrorL10nTests`'e `SUPPLIER_NOT_TRANSACTABLE` | SB-1 bir denetleyicide eşleme sözlüğünden bir kod silinir → o ekranın testi; SB-2 bir dilin RESX'inden bir hata anahtarı silinir → parite testi; SB-3 `details.js`'te çeviri atlanıp `errs.join` geri konur → betik testi (vitest) ya da kaynak ölçüm testi; SB-4 istisna iletisi `ModelState`'e yazılır → "taşıma hatası" testi |
 | A | `frontend/Diten.Web.Tests/Procurement/ProcurementAccessDeniedTests.cs` (`LskuAccessDeniedTests` deseni: gerçek denetleyici + gerçek görünüm; altı ekran × Create / Edit / Details × izinsiz kullanıcı; okunamayan kayıt; yalnız `read` kullanıcıda düğmeler) | SA-1 bir `Create.cshtml`'den kapı silinir → o sayfanın testi; SA-2 bir denetleyicide `RedirectToAction(nameof(Index))` geri konur → "yönlendirme yok" testi; SA-3 `Index`'te Yeni düğmesinin izin koşulu silinir → düğme testi; SA-4 Edit kapısı `.read` yerine koşulsuz yapılır → izinsiz Edit testi |
 | D | `services/Diten.ProcurementService/tests/Diten.ProcurementService.Api.Tests/{RequisitionPo,Grn,InvoiceMatch,Contracting,Sourcing}/*HostTests.cs` (izin matrisi `[Theory]`; kiracı ve şirket izolasyonu; soft delete) | SD-1 bir depo süzgecinden `TenantId` çıkarılır → kiracılar arası testler; SD-2 `LegalEntityId` çıkarılır → şirketler arası testler; SD-3 bir denetleyici eyleminden `[HasPermission]` silinir → o ucun 403 testi; SD-4 silme, belgeyi gerçekten siler (soft delete yerine) → AC-D3 testi; SD-5 liste sorgusundan `!IsDeleted` çıkarılır → silinen kayıt listede testi |
 | C | Sunucu modu için servis testleri (sayfalama, arama, sıralama beyaz listesi 400, sayım kiracı + şirket süzgeçli) + doğrulayıcı çıktısı | SC-1 sayım sorgusundan `TenantId` çıkarılır → sayım testi; SC-2 `orderBy` beyaz listesi kaldırılır → 400 testi; SC-3 `_DataTable`'dan `data-dt-data-mode` silinir → doğrulayıcı çıkışı |
