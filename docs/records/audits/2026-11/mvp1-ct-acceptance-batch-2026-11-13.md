@@ -633,3 +633,19 @@ K-1 metnin yeri (müşteriler sekmesinde müşteri hücresi altı, kapsam sekmes
 K-4 yalnız müşteriler sekmesi, kapsam sekmesi ve iz ekranı, K-5 açılış + `Draft` yeniden izleme + revizyon deltası, K-7 r10 onayına
 kadar DL-1 / DL-2 kabul kayıtları r9'u (`c12df7b7`) anar. K-6 daha önce kapandı (CT, inceleme F-1@329d81c0c). Paket metni değişmez;
 sıradaki adım onaylayanın (Ali, MOD-0177-FU01 sahibi) r10 onay satırı, ardından DL-3 iş paketi.
+
+### MOD-0049-FU01 AC-15 başka kiracı 404 — canlı ölçüm (CT, 2026-11-30) · PASS
+
+- Ortam: dev filosu (hat dalı), Gateway 5000, Web 5001. İkinci kiracı **CT Test AC15** (`62d31535-08af-41ed-9dda-844d7b928a98`, 2026-11-25'te
+  Platform'dan açıldı; modül hakkı BUSINESS-PARTNER-MASTER; yönetici Beste'nin ikinci hesabı, Admin rolü). Girişi Beste yaptı; ölçümler
+  tarayıcı oturumunda, yalnız GET (yazma isteği gönderilmedi — başka kiracının verisine yazma denemesi yapılmaz).
+- Kendi kiracısı: `GET /MasterData/BusinessPartners/api` → 200, `items: []`, `total: 0`; `role=ThirdPartyLogistics&status=Active` → 200, boş;
+  dışa aktarım → 200, yalnız başlık satırı (GMG kaydı yok).
+- GMG kiracısının iki kaydı (`1403f89f…` GMG-BPT-000001, `486c7a84…` GMG-BPT-000002): API ayrıntı → **404 `MDM_BP_NOT_FOUND`**; API geçmiş →
+  **404 `MDM_BP_NOT_FOUND`**; Details sayfası → **404** ("İş ortağı bulunamadı", yalnız Geri düğmesi; sayfa iskeleti / veri yok); Edit
+  sayfası → **404**. Yanıt gövdelerinde GMG kodu ya da firma adı geçmiyor (ölçüldü).
+- Hiç var olmamış kimlik (`…0000aa`): aynı dört uçta **birebir aynı yanıt** (durum, kod, gövde uzunluğu 135 / 104930 / 104921) — başka
+  kiracının kaydı ile olmayan kayıt ayırt edilemiyor.
+- Karşı ölçüm (2026-11-24, GMG oturumu): aynı `1403f89f…` kaydı 200 ve GMG-BPT-000001 döndü.
+- AC-15'in diğer bacakları 2026-11-23 kaydında (kod biçimi, rol / durum süzgeci, kod servisi kullanılamazken 503). **AC-15 kapandı.**
+- Bu ölçüme giderken bulunan üç Platform / Auth hatası ayrı iş paketlerinde: WP-0027-FIX-01, WP-0009-FU03-FIX-01, WP-0018-FIX-01.
