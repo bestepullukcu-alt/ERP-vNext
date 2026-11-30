@@ -780,29 +780,39 @@ public sealed class Q10aViewerOutboundReadRetractionRunnerTests(DisposableAuthMo
         Assert.Empty(await w.AuditAsync(t.Id, NotApplied));
     }
 
-    // D-4/3, the filter's regex: (b) the ^…$ anchors — a code that only CONTAINS the module code is another module. The seam
-    // plans it (IsCandidate would not); the filter must refuse it.
-    // Sabotage: the anchors dropped → the row is soft-deleted → red.
+    // D-4/3, the filter's regex: (b) the ^…$ anchors — a code that only CONTAINS the module code is another module: with
+    // text on both sides, only before (x-…: the ^ anchor) and only after (…-y: the $ anchor). One row per tenant (the unique
+    // (role, permission, tenant) index). The seam plans all three (IsCandidate would not); the filter must refuse each.
+    // Sabotages: both anchors dropped → all three deleted → red; only ^ dropped → x-… deleted → red; only $ dropped → …-y
+    // deleted → red.
     [OwnedMongoFact]
     public async Task D4_3b_the_filter_is_anchored_a_code_that_only_contains_the_module_code_is_refused()
     {
         var w = await OpenAsync();
-        var t = await w.TenantAsync();
-        var row = await w.SeedAsync(t.Id, t.Viewer, Outbound, GrantSource.Module, "x-putaway-picking-packing-y");
-        Assert.False(BaselineGrantRetraction.IsCandidate(Q10a,
-            new BaselineGrantRetraction.Grant(row.Id, t.Id, t.Viewer, row.PermissionId, Outbound, GrantSource.Module, row.SourceModuleCode, row.AssignedAt)));
+        var rows = new List<RolePermission>();
+        foreach (var code in new[] { "x-putaway-picking-packing-y", "x-putaway-picking-packing", "putaway-picking-packing-y" })
+        {
+            var t = await w.TenantAsync();
+            var row = await w.SeedAsync(t.Id, t.Viewer, Outbound, GrantSource.Module, code);
+            Assert.Equal(code, row.SourceModuleCode);
+            Assert.False(BaselineGrantRetraction.IsCandidate(Q10a,
+                new BaselineGrantRetraction.Grant(row.Id, t.Id, t.Viewer, row.PermissionId, Outbound, GrantSource.Module, row.SourceModuleCode, row.AssignedAt)));
+            rows.Add(row);
+        }
 
         var result = await w.ApplyAsync(candidates: (definition, grant) => definition.ModuleOf(grant.PermissionKey) is not null);
 
-        Assert.Equal([row.Id], result.Planned.Select(p => p.Grant.GrantId));
+        Assert.Equal(rows.Select(r => r.Id).Order(), result.Planned.Select(p => p.Grant.GrantId).Order());
         Assert.Equal(0, result.SoftDeleted);
-        Assert.Equal(Content(row), Content(await w.RowAsync(row.Id)));
+        foreach (var row in rows) Assert.Equal(Content(row), Content(await w.RowAsync(row.Id)));
     }
 
     // D-4/5 (F-3) and the K-D catalog exception: revoked_0 is written, then the permission leaves the catalog the production
     // way (InternalPermissionsController: every grant row of it hard-deleted, then the permission soft-deleted), then the run
-    // goes on. The update returns 0; THIS run's record is withdrawn locally (not forwarded); K-D, later in the same run and on
-    // the next run, writes no revoked_1.
+    // goes on. The update returns 0; THIS run's record is withdrawn locally (not forwarded); K-D, later in the SAME run, writes
+    // no revoked_1 — that same-run assertion is the proof of the K-D catalog exception. The second run never reaches K-D: the
+    // permission is no longer in the catalog, so the runner returns early (runner :138-139, "permissions.Count == 0"); its
+    // assertion only shows that nothing is written afterwards either.
     // Sabotages: the F-3 catalog check forced false (never withdraw) → no withdrawal → red; the K-D catalog check removed →
     // revoked_1 in the same run → red. (The F-3 check removed outright makes this test write the withdrawal it expects; D-6,
     // where the catalog is intact, goes red instead.)
@@ -813,8 +823,9 @@ public sealed class Q10aViewerOutboundReadRetractionRunnerTests(DisposableAuthMo
         var t = await w.TenantAsync();
         var row = await w.SeedAsync(t.Id, t.Viewer, Outbound, GrantSource.System);
         var revoked = RevokedId(row, 0);
+        // The repository needs a tenant context to be built, but RemoveByPermissionIdAsync ignores it: it hard-deletes the
+        // permission's grant rows in EVERY tenant, as in production (catalog removal is global).
         var context = new TenantContext();
-        context.SetTenant(t.Id);
 
         var first = await w.ApplyAsync(async (point, _) =>
         {
@@ -837,9 +848,11 @@ public sealed class Q10aViewerOutboundReadRetractionRunnerTests(DisposableAuthMo
         Assert.False(await w.ExistsAsync(RevokedId(row, 1)));
         Assert.Equal([Revoked], w.Forwarded(t.Id).Select(e => e.RequestType));
 
+        // The next run returns early (the permission left the catalog) — it does not reach K-D; nothing is written.
         var second = await w.ApplyAsync();
 
         Assert.Empty(second.FailedTenants);
+        Assert.Empty(second.Planned);
         Assert.False(await w.ExistsAsync(RevokedId(row, 1)));
         Assert.Single(w.Forwarded(t.Id));
     }
