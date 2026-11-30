@@ -217,7 +217,14 @@
   lineSeq?, detectedAt, status: Open | Resolved | Ignored, resolution? { action: RemoveOrder | MoveToNextWave | Ignore | SystemCleared,
   targetWaveId?, by?, at, reason? }, version }`.
 - `WaveKpiSeries` (DL-5): `{ warehouseId, from, to, waveType?, days[] { date (depo yerel günü), releasedCount, avgCompletionMinutes?,
-  cutoffHitRate?, linesPerPickerHour? } }` (paket §8.16).
+  cutoffHitRate?, linesPerPickerHour? } }` (paket §8.16). **DL-5'te bağlandı (yalnız eklemeli ayrıntı):** `from` / `to` / `date` =
+  `yyyy-MM-dd` (deponun yerel günü; saat dilimi `WaveWarehouseSettings.timeZoneId`); `days[]` aralığın **her** günü için bir satır taşır
+  (iki uç dahil, 1…92 satır, tarih sırasıyla); `releasedCount` tam sayı (0 olabilir); `avgCompletionMinutes` dakika (1 ondalık);
+  `cutoffHitRate` **0…1 arası oran** (4 ondalık; yüzde değil); `linesPerPickerHour` (2 ondalık). Hesaplanacak verisi olmayan değer
+  **yoktur** (JSON `null` de değil, 0 da değil — §1 kural 4; CT önerisi E-2): o gün tamamlanan dalga yoksa `avgCompletionMinutes`, kesimi o
+  gün olan tamamlanmış dalga yoksa `cutoffHitRate`, o gün `Posted` onay yoksa `linesPerPickerHour` üyesi cevapta bulunmaz. `waveType` yalnız
+  süzgeç verildiyse döner. `contractVersion` üyesi yoktur (`WaveDashboard` gibi). Satır / saat'te yalnız `Posted` onaylar sayılır; etkin
+  saat de onların zamanından (CT önerisi E-3).
 - `PendingRelease` (DL-2, ayar kapatma cevabı eki): `{ issuedCount, failed[] { outboundId, outboundNumber, code }, remainingCount, stopReason? }`;
   `stopReason` ∈ `ConnectionError` \| `RepeatedOrderErrors` \| `NewStuckLimit` \| `Reopened` (ilk turda; `RoundBudgetReached` ve
   `ListFullSkipLimit` yalnız bakım turunda, kabloya çıkmaz); `failed[].code` ∈ `WAVE_INVENTORY_UNAVAILABLE` \| `WAVE_PENDING_ORDER_ERROR` \| `OutboundCancelled` \| `NotAllocated` \| `NotDeferred` \| `IssuedToOtherWave` (paket §8.19 Akış adım 3 ve "Kısmi başarısızlık": tarama ile çağrı arasında MOD-0178'de değişen sipariş atlanır, satırı port kodunu taşır — CT kararı 2026-11-13).
@@ -284,8 +291,8 @@ saat dilimini kullanmaz (paket AC-14).
 | `GET /waves/exceptions` | `listWaveExceptions` | `warehouse.waves.exceptions.read` | `warehouseId` (zorunlu), `status*`, `kind*`, `waveId?`, `page`, `pageSize` (sıra: `detectedAt` azalan) | 200 sayfa `WaveException` | INVALID_REQUEST | DL-3 |
 | `GET /waves/exceptions/{exceptionId}` | `getWaveException` | `warehouse.waves.exceptions.read` | — | 200 `WaveException` + ETag | WAVE_EXCEPTION_NOT_FOUND | DL-3 |
 | `POST /waves/exceptions/{exceptionId}/resolve` | `resolveWaveException` | `warehouse.waves.exceptions.resolve` | If-Match; `{ idempotencyKey, action: RemoveOrder \| MoveToNextWave \| Ignore, targetWaveId?, reason }` | 200 `{ exception, wave?, targetWave? }` + ETag (replay 200) | INVALID_REQUEST, IDEMPOTENCY_KEY_REUSED, WAVE_REASON_REQUIRED, WAVE_EXCEPTION_NOT_FOUND, WAVE_CONFLICT, WAVE_INVALID_STATE, WAVE_ORDER_STARTED, WAVE_TARGET_INVALID, WAVE_SETTINGS_REQUIRED, WAVE_TOO_LARGE, WAVE_INVENTORY_UNAVAILABLE | DL-3 |
-| `GET /waves/kpis` | `getWaveKpis` | `warehouse.waves.kpis.read` | `warehouseId` (zorunlu), `from`, `to` (`date`, depo yerel günü), `waveType?` | 200 `WaveKpiSeries` | INVALID_REQUEST, WAVE_KPI_RANGE_TOO_LARGE | DL-5 |
-| `GET /waves/kpis/export` | `exportWaveKpis` | `warehouse.waves.kpis.export` | `getWaveKpis` ile aynı | 200 `text/csv; charset=utf-8` (başlık `Accept-Language`'da, 7 dil; sayılar değişmez kültür) | INVALID_REQUEST, WAVE_KPI_RANGE_TOO_LARGE | DL-5 |
+| `GET /waves/kpis` | `getWaveKpis` | `warehouse.waves.kpis.read` | `warehouseId` (zorunlu), `from`, `to` (zorunlu; `date` = `yyyy-MM-dd`, depo yerel günü; `from ≤ to`; iki uç dahil en çok 92 gün), `waveType?` (yoksa bütün türler); sorguda `tenantId` / `legalEntityId` kabul edilmez (400) | 200 `WaveKpiSeries` | INVALID_REQUEST, WAVE_KPI_RANGE_TOO_LARGE, UNKNOWN_LOCATION (404 — depo yok ya da başka şirketin), WAVE_SETTINGS_REQUIRED (422 — deponun dalga ayarı ya da saat dilimi yok; seri sunucu saat dilimine düşmez, CT önerisi E-1), WAVE_INVENTORY_UNAVAILABLE | DL-5 |
+| `GET /waves/kpis/export` | `exportWaveKpis` | `warehouse.waves.kpis.export` | `getWaveKpis` ile aynı | 200 `text/csv; charset=utf-8` (başlık `Accept-Language`'da, 7 dil; sayılar değişmez kültür); UTF-8 BOM, CRLF, `,` ayraçlı; başlık satırı + gün başına bir satır (`date`, `releasedCount`, `avgCompletionMinutes`, `cutoffHitRate`, `linesPerPickerHour` — JSON serisiyle aynı değerler, değeri olmayan hücre boş); `Content-Disposition: attachment; filename=wave-kpis-{from}-{to}.csv`; dosya saklanmaz | INVALID_REQUEST, WAVE_KPI_RANGE_TOO_LARGE, UNKNOWN_LOCATION, WAVE_SETTINGS_REQUIRED, WAVE_INVENTORY_UNAVAILABLE | DL-5 |
 
 **İşlem sayımı:** §4.1 14 + §4.2 9 = **23** (paket §3 uç listesiyle birebir; paket AC-1, AC-55).
 
