@@ -6,7 +6,7 @@ Artifact/ArtifactData aracı bu ortamda yok; kullanıcının verdiği claude.ai 
 
 ## Güncel odak
 
-- **Test:** R2 v1.0 HIGH üçengel/üçdiğer nedeniyle BLOCKED. G2 kaynak/faz planı ayrı KOŞULLU(1engel/2diğer) incelendi; Root tüm koşulları benimsedi. Önce plan/kapsam zinciri kayda alınıyor, sonra yalnız aday kanıt arşivi hazırlanabilir. G2/HIGH/normal kapılar/sourceGO ve ölçüm henüz yok; failedhamlar korunur. Kaynak: `docs/records/audits/2026-11/pvg-acl-neg-r2-01/G2-REPAIR-PLAN-CT-DISPOSITION-01.md`.
+- **Test:** R2 BLOCKED; gerçekG2 tekmetadataZIP ve yeni8alanın kaynak/matris/fiziksel girdileri bağımsızUYGUN0. Güncel keşif44bulgu/4sınır kaydedildi. Sonraki correctedv1.1/normalN/fullHIGH/DoR/registeredkapılar; kod/SDK/ölçümGO yok. Kaynak: `docs/records/audits/2026-11/pvg-acl-neg-r2-01/G2-SOURCE-AND-INPUTS-CT-01.md`.
 
 - **Belge:** S-86 üreticisinin gerçek require kapısı 0; normal v1.1 prompt kapısı keşif aracının CRLF/Git-LF kaynak hash farkını reddetti. Orijinal Git baytlarıyla dış kopyadan yeni keşif ve üretim araç-sürüm denetimi yapıldı, yöntem bağımsız UYGUN. v1.2 normal kapısı 0; ilk üretici teslimi statik incelemede reddedildi; R1 yalnız aynı PS1 düzeltmesidir. Kayıt: `docs/records/audits/2026-11/pvg-s86-dispatch-01/DOR-UPDATE-02.md`.
 
@@ -47,7 +47,7 @@ Bu özet alt işlerin durumunu sayar; tüm dilimlerin kabul edildiği veya opera
 
 ## Şimdi ve sırada
 
-- [ ] **Test: Windows ACL iki PID araması R2** — `WP-0230-DL12-ACL-NEG-01-R2` · `BLOCKED`; fizikselgirdi UYGUN ayrıgerçek, v1.0HIGH3engel/3diğer açık. Yeni sınırlı normalpaket/aşama ve doğru hatahandler sözleşmesi hazırlanıyor; Code/measurementGO yok. Kaynak: `docs/records/audits/2026-11/pvg-acl-neg-r2-01/PROMPT-HIGH-CT-DISPOSITION-01.md`.
+- [ ] **Test: Windows ACL iki PID araması R2** — `WP-0230-DL12-ACL-NEG-01-R2` · `BLOCKED`;G2 ve8yeniçalışmaalanı/matris/girdilerindebağımsızUYGUN,açık0;v1.0negatifHIGHtarihselkalır.Yenicorrectedprompt/fullHIGH/normalregistered0 veayrısourceGOhenüzyok.Kaynak: `docs/records/audits/2026-11/pvg-acl-neg-r2-01/G2-SOURCE-AND-INPUTS-CT-01.md`.
 
 - [ ] **Test: Windows ACL sekiz bağımsız negatif R1** — `WP-0230-DL12-ACL-NEG-01-R1` · `REWORK`;ilkSTOP0/8 doğrulandı,failedWT/outkorunur. Çevrimdışı kapsam incelemesi UYGUN; yeniR2HIGH3engel nedeniyleBLOCKED; kod/ölçümGO yok. Kaynak: `docs/records/audits/2026-11/pvg-acl-neg-r1-01/FIRST-STOP-CT-DISPOSITION-01.md`.
 
