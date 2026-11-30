@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 MDM-0220-FU01-DL1 — tek koşuluk kabul kanıtı (MOD-0220-FU01 §17 DL-1 AC'leri: AC-1…AC-12, AC-15 DL-1 kısmı, AC-17…AC-20;
-talimat MDM-0220-FU01-DL1-P v1.1, kart S-83, kule betiği; talimat incelemesi F-1, F-2, F-6, F-9 düzeltmeleri).
+talimat MDM-0220-FU01-DL1-P v1.2, kart S-83, kule betiği; talimat incelemesi F-1, F-2, F-6, F-9, F-10, F-11 düzeltmeleri).
 
 Kule yazar; işçi DEĞİŞTİRMEZ, KOPYALAMAZ, yerine başka betik koşmaz. Tek koşu, run_record altında, temiz ağaçta (aynı
 dizin iki kez verilir; --base talimattaki Expected HEAD'in tam sha'sıdır):
@@ -63,8 +63,10 @@ alınır.
         derleme hatası yok, Failed yok, NotExecuted 0, adı verilen her test Passed, zorunlu sınıflar koştu ve geçti.
         arch (yalnız AuditTrailStandardTests): TRX okundu, derleme hatası yok, en az bir test koştu; Failed kümesi
         known_failures ile sınıflanır (kayıtlı kırmızılar var), yeşil sayılması known_failures çıkış 0'a bağlıdır.
-        Her dotnet test koşusunda (taban, her sabotaj, son) günlükte ya da TRX'te OWNED_TEST_MONGO_ görülürse çıkış 2
-        (F-2: kendi mongod'u açılmadıysa hiçbir sonuç ölçüm sayılmaz).
+        Her dotnet test koşusunda (taban, her sabotaj, son) günlükte ya da TRX'te Mongo açılış iletisi görülürse çıkış 2
+        (F-2, F-10 a: OWNED_TEST_MONGO_ — yeni bağımsız fikstürün OWNED_TEST_MONGO_STANDALONE_UNAVAILABLE'ı dahil — ve
+        MdmHttpHost.cs'in "set DITEN_TEST_MONGOD or install MongoDB", "throwaway mongod", "Refusing to run" dizgeleri;
+        kendi mongod'u açılmadıysa hiçbir sonuç ölçüm sayılmaz).
   1b anchors.json — 20 sabotajın bütün işaretleri ve metinleri dosyaya dokunmadan denetlenir; biri tutmazsa çıkış 2
         "DURUR — çapa yok". İşaretler tamamsa ve taban yeşil değilse sabotaj koşmaz: çıkış 1.
   2  sabotage-<S>-<app|api>.trx/.log · sabotage-summary.json — paket §18 listesi birebir (14 DL-2'dir, koşmaz).
@@ -72,7 +74,10 @@ alınır.
         kümesinde, satır beklentisi olan theory'lerde her satır (belirteçlerin hepsi aynı satırın argümanında) Failed,
         ve fazladan kırmızılar YALNIZ izinli sınıflarda (F-2, emsal FU07 B5 sınıf kuralı): adı verilen testlerin
         sınıfları + sabotajın talimatta adıyla yazılmış ek sınıfları (`ek_sınıflar`; `LegalEntity*` önek demektir).
-        İzinli sınıf dışına taşan kırmızı → o sabotaj TUTMADI.
+        İzinli sınıf dışına taşan kırmızı → o sabotaj TUTMADI. Ayrıca (F-10 b) aynı koşuda, sabotajdan etkilenmeyen ve
+        aynı mongod'u kullanan denetim testi (`controls`: app M06 / M04 / M03, api H4, S17 için oturumsuz yoldaki M23)
+        Passed olmalı; değilse ya da tanımsızsa TUTMADI. `@DL1` ek sınıfı filter.json'daki MDM-0220-DL1 sınıflarıdır
+        (S10, F-11).
   3  tests-final-<app|api|arch>.trx/.log · tests-final-summary.json — 1 ile aynı; toplamlar tabanla aynı.
         known-failures-<app|api|arch>.txt — `python3 scripts/known_failures.py check <son TRX> --suite
         mdm-app|mdm-api|TenantArchitecture.ArchitectureTests` (çıkış 0 beklenir).
@@ -121,7 +126,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[5]
 SCRIPT = "execution/domains/master-data-management/work-packs/scripts/mdm_0220_fu01_dl1_accept.py"
-PROMPT = "execution/domains/master-data-management/work-packs/prompts/MDM-0220-FU01-DL1-v1.1.md"
+PROMPT = "execution/domains/master-data-management/work-packs/prompts/MDM-0220-FU01-DL1-v1.2.md"
 EVIDENCE_PREFIX = "docs/records/audits/2026-12/mdm-0220-fu01-dl1/"
 PACK = "execution/domains/master-data-management/module-packs/MOD-0220-FU01-legal-entity-short-code-lock.md"
 PACK_SHA = "4688fe91d56a9997909cac0f9fe7fe6cdd7f2269d003de462129f5b8d0f5bb05"
@@ -134,6 +139,16 @@ RUN_RECORD_FILES = {"stdout.txt", "stderr.txt"}
 BUILD_ERROR = re.compile(r"\b(?:error|hata)\s+(?:CS|MSB|NU|NETSDK)\d+", re.I)
 FULL_SHA = re.compile(r"^[0-9a-f]{40}$")
 OWNED_MONGO = "OWNED_TEST_MONGO_"     # F-2: kendi mongod'u açılmadı → hiçbir sonuç ölçüm sayılmaz (çıkış 2)
+# F-10 (a): aynı anlamdaki öbür açılış iletileri — dizgeler birebir
+# services/Diten.MdmService/tests/Diten.MdmService.Api.Tests/MdmHttpHost.cs:140, :315, :319, :432–433'ten alındı
+# (2026-11-30). Yeni bağımsız mongod fikstürü (talimat P-7) açılış hatasını OWNED_TEST_MONGO_STANDALONE_UNAVAILABLE ile
+# fırlatır; o belirteç OWNED_MONGO önekiyle yakalanır.
+MONGO_START_MARKERS = (
+    OWNED_MONGO,
+    "set DITEN_TEST_MONGOD or install MongoDB",
+    "throwaway mongod",
+    "Refusing to run",
+)
 
 # ── yollar (paket §21 N-7, DL-1 kısmı) ───────────────────────────────────────────────────────────────────────────────
 MDM = "services/Diten.MdmService"
@@ -283,7 +298,9 @@ class Sabotage:
     expected: tuple            # TESTS kodları — en az Failed kümesinde
     rows: tuple = ()           # ((kod, ((belirteç, …), …)), …) — her belirteç kümesi aynı Failed satırında
     acs: tuple = ()
-    also: tuple = ()           # F-2 sınıf kuralı: fazladan kırmızının izinli olduğu EK sınıflar ("X*" = önek)
+    also: tuple = ()           # F-2 sınıf kuralı: fazladan kırmızının izinli olduğu EK sınıflar ("X*" = önek,
+                               # "@DL1" = filter.json'daki MDM-0220-DL1 sınıfları)
+    controls: tuple = ()       # F-10 (b): sabotajdan etkilenmeyen, aynı mongod'u kullanan denetim testleri — Passed şart
 
 
 HANDLER_BYPASS = ("GetRequiredService<global::MediatR.IRequestHandler<global::Diten.MdmService.Application.Features."
@@ -297,76 +314,96 @@ STATUS_SET = ("LegalEntityOperationalStatus.Active or LegalEntityOperationalStat
 SABOTAGES = (
     Sabotage("S01", "(1) güncelleme işleyicisinden kilit denetimini kaldır — UpdateLegalEntityHandler, işaretli LOCKED "
                     "satırı silinir", (Mark("FU01-S01", (F_UPDATE_H,), "sil"),),
-             ("app", "api"), ("M01", "H1"), acs=("AC-1",), also=(AUDIT,)),
+             ("app", "api"), ("M01", "H1"), acs=("AC-1",), also=(AUDIT,),
+             controls=("M06", "H4")),
     Sabotage("S02", "(2) P'den Suspended / Archived'i çıkar — kural dosyasındaki durum kümesi yalnız Active",
              (Mark("FU01-S02", (F_RULE,), "değiştir", STATUS_SET, "LegalEntityOperationalStatus.Active"),),
              ("app",), ("M01",), rows=(("M01", (("Suspended", "False"), ("Archived", "False"))),), acs=("AC-1",),
-             also=(RULE, ELIG, BACKFILL, AUDIT)),
+             also=(RULE, ELIG, BACKFILL, AUDIT),
+             controls=("M06",)),
     Sabotage("S03", "(3) etkinleştirmede rezervasyonu işlem dışına, ayrı yazıma taşı — etkinleştirme yolundaki "
                     "rezervasyon çağrısına oturum yerine null",
              (Mark("FU01-S03", (F_REPO, F_RESERVATIONS), "değiştir", "(session, ", "(null, "),),
-             ("app",), ("M07",), acs=("AC-3",)),
+             ("app",), ("M07",), acs=("AC-3",),
+             controls=("M03",)),
     Sabotage("S04", "(4) CreateLegalEntityHandler'dan rezervasyon ön denetimini kaldır — işaretli RESERVED satırı silinir",
              (Mark("FU01-S04", (F_CREATE_H,), "sil"),),
-             ("app", "api"), ("M08", "H2"), acs=("AC-4",), also=(AUDIT,)),
+             ("app", "api"), ("M08", "H2"), acs=("AC-4",), also=(AUDIT,),
+             controls=("M06", "H4")),
     Sabotage("S05", "(5) rezervasyon kod dizininden TenantId'yi çıkar",
              (Mark("FU01-S05", (F_RESERVATIONS,), "değiştir", ".Ascending(x => x.TenantId).Ascending(x => x.Code)",
                    ".Ascending(x => x.Code)"),),
-             ("api",), ("H3",), acs=("AC-5",)),
+             ("api",), ("H3",), acs=("AC-5",),
+             controls=("H4",)),
     Sabotage("S06", "(6) etkinleştirme filtresinden okunan sürümü çıkar — etkinleştirmenin kullandığı ortak durum geçişi "
                     "filtresinin sürüm terimi",
              (Mark("FU01-S06", (F_REPO,), "değiştir", "Builders<LegalEntity>.Filter.Eq(x => x.Version, read.Version)",
                    "Builders<LegalEntity>.Filter.Empty"),),
-             ("app",), ("M11",), acs=("AC-6",)),
+             ("app",), ("M11",), acs=("AC-6",),
+             controls=("M04",)),
     Sabotage("S07", "(7) geri doldurma filtresinden yumuşak silinmişleri çıkar — aday okumasına IsDeleted == false",
              (Mark("FU01-S07", (F_REPO,), "değiştir", "Builders<LegalEntity>.Filter.Eq(x => x.TenantId, TenantId)",
                    "Builders<LegalEntity>.Filter.Eq(x => x.TenantId, TenantId) & "
                    "Builders<LegalEntity>.Filter.Eq(x => x.IsDeleted, false)"),),
-             ("app",), ("B1",), acs=("AC-7",)),
+             ("app",), ("B1",), acs=("AC-7",),
+             controls=("M06",)),
     Sabotage("S08", "(8) Ö-3'ün ikinci yarısını (P doğruysa kilitli) kaldır — kural dosyasındaki işaretli satır silinir",
              (Mark("FU01-S08", (F_RULE,), "sil"),),
-             ("app",), ("M13",), acs=("AC-8",), also=(AUDIT,)),
+             ("app",), ("M13",), acs=("AC-8",), also=(AUDIT,),
+             controls=("M06",)),
     Sabotage("S09", "(9) depoda dizin hazırlık denetimini kaldır — işaretli Ready satırı silinir",
              (Mark("FU01-S09", (F_REPO,), "sil"),),
-             ("app",), ("M14",), acs=("AC-9",), also=(AUDIT,)),
+             ("app",), ("M14",), acs=("AC-9",), also=(AUDIT,),
+             controls=("M04",)),
     Sabotage("S10", "(10) anahtar denetimini kaldır — LockActive hep true",
              (Mark("FU01-S10", (F_OPTIONS,), "değiştir", "=> Enabled;", "=> true;"),),
-             ("app",), ("M15",), acs=("AC-10",), also=("LegalEntity*",)),
+             ("app",), ("M15",), acs=("AC-10",), also=("LegalEntity*", "@DL1"),
+             controls=("M06",)),
     Sabotage("S11", "(11) kalıbı ^[A-Za-z]{2,5} yap",
              (Mark("FU01-S11", (F_RULE,), "değiştir", '@"^[A-Z]{2,5}\\z"', '@"^[A-Za-z]{2,5}"'),),
-             ("app",), ("R1", "E1"), acs=("AC-11",), also=(MONGO, BACKFILL, AUDIT)),
+             ("app",), ("R1", "E1"), acs=("AC-11",), also=(MONGO, BACKFILL, AUDIT),
+             controls=("M06",)),
     Sabotage("S12A", "(12) etkinleştirme komutunu IAuditDetailsProvider'dan çıkar",
              (Mark("FU01-S12A", (F_ACTIVATE_CMD,), "değiştir", ", IAuditDetailsProvider", ""),),
-             ("app",), ("A1",), acs=("AC-12",)),
+             ("app",), ("A1",), acs=("AC-12",),
+             controls=("M06",)),
     Sabotage("S12B", "(12) oluşturma komutunu IAuditDetailsProvider'dan çıkar",
              (Mark("FU01-S12B", (F_CREATE_CMD,), "değiştir", ", IAuditDetailsProvider", ""),),
-             ("app",), ("A2",), acs=("AC-12",)),
+             ("app",), ("A2",), acs=("AC-12",),
+             controls=("M06",)),
     Sabotage("S12C", "(12) güncelleme komutunu IAuditDetailsProvider'dan çıkar",
              (Mark("FU01-S12C", (F_UPDATE_CMD,), "değiştir", ", IAuditDetailsProvider", ""),),
-             ("app",), ("A3",), acs=("AC-12",)),
+             ("app",), ("A3",), acs=("AC-12",),
+             controls=("M06",)),
     Sabotage("S13", "(13) geri doldurmada rezervasyonu MediatR'sız doğrudan yaz — koşucu işleyiciyi hattı atlayarak çağırır",
              (Mark("FU01-S13", (F_RUNNER,), "değiştir", "GetRequiredService<ISender>().Send(command, cancellationToken)",
                    HANDLER_BYPASS),),
-             ("app",), ("A5",), acs=("AC-12",), also=(BACKFILL,)),
+             ("app",), ("A5",), acs=("AC-12",), also=(BACKFILL,),
+             controls=("M06",)),
     Sabotage("S15", "(15) askıya alma / arşivi bütün belge değiştirmeye (RepositoryBase.UpdateAsync) geri döndür",
              (Mark("FU01-S15", (F_REPO,), "öne-ekle", "",
                    "read.OperationalStatus = target; return await UpdateAsync(read, cancellationToken);"),),
-             ("app",), ("M16",), acs=("AC-17",)),
+             ("app",), ("M16",), acs=("AC-17",),
+             controls=("M06",)),
     Sabotage("S16", "(16) ayrışma denetimini kaldır, karşılaştırmayı yalnız rezervasyon koduna göre yap",
              (Mark("FU01-S16", (F_RULE,), "sil"),
               Mark("FU01-S16K", (F_RULE,), "değiştir", "current.Code", "(reservation?.Code ?? current.Code)")),
-             ("app",), ("M17",), rows=(("M17", (("ReservationCode",),)),), acs=("AC-18",), also=(AUDIT,)),
+             ("app",), ("M17",), rows=(("M17", (("ReservationCode",),)),), acs=("AC-18",), also=(AUDIT,),
+             controls=("M06",)),
     Sabotage("S16B", "(16b) etkinleştirme ön okumasında şirketin farklı kodlu rezervasyonunu yok say",
              (Mark("FU01-S16B", (F_REPO, F_RESERVATIONS), "sil"),),
-             ("app",), ("M19",), rows=(("M19", (("Activation", "True"),)),), acs=("AC-20",), also=(AUDIT,)),
+             ("app",), ("M19",), rows=(("M19", (("Activation", "True"),)),), acs=("AC-20",), also=(AUDIT,),
+             controls=("M06",)),
     Sabotage("S17", "(17) işlem içi çarpmada işlem dışı sahip okumasını kaldır (çarpmayı hep RESERVED say)",
              (Mark("FU01-S17", (F_REPO, F_RESERVATIONS), "öne-ekle", "",
                    "return LegalEntityShortCodeWriteOutcome.Reserved;"),),
-             ("app",), ("M22",), acs=("AC-19",)),
+             ("app",), ("M22",), acs=("AC-19",),
+             controls=("M23",)),
     Sabotage("S18", "(18) geri doldurmada çakışan şirkette atlamak yerine hata fırlat",
              (Mark("FU01-S18", (F_RUNNER, F_LOCK_H), "öne-ekle", "",
                    'throw new System.InvalidOperationException("FU01-S18");'),),
-             ("app",), ("B2",), acs=("AC-7",)),
+             ("app",), ("B2",), acs=("AC-7",),
+             controls=("M06",)),
 )
 ALL_MARKERS = {m.marker for s in SABOTAGES for m in s.marks}
 MARKER_ANY = re.compile(r"//.*?\b(FU01-S\d{2}[A-Z]?)(?![\w-])")
@@ -563,8 +600,9 @@ def run_dotnet(label: str, argv_tail: list, trx_name: str) -> dict:
     parsed = parse_trx(trx)
     text = log.read_text(encoding="utf-8", errors="replace") if log.exists() else ""
     trx_text = trx.read_text(encoding="utf-8", errors="replace") if trx.is_file() else ""
-    if OWNED_MONGO in text or OWNED_MONGO in trx_text:
-        raise Stop(2, f"DURUR — {label}: Mongo testleri kendi mongod'unu açamadı ({OWNED_MONGO}* · {rel(log.name)})")
+    hit = next((m for m in MONGO_START_MARKERS if m in text or m in trx_text), None)
+    if hit is not None:
+        raise Stop(2, f"DURUR — {label}: Mongo testleri kendi mongod'unu açamadı ({hit!r} · {rel(log.name)})")
     results = parsed["tests"] if parsed else []
     failed = sorted({short_name(r["ad"]) for r in results if r["sonuç"] not in ("Passed", "NotExecuted")})
     summary = {
@@ -807,21 +845,31 @@ def sabotage_project(sab: Sabotage, pkey: str) -> dict:
     missing_rows = row_misses(sab, pkey, result)
     # F-2 (emsal FU07 B5): fazladan kırmızı yalnız izinli sınıflarda olabilir — adı verilen testlerin sınıfları ve
     # sabotajın talimatta yazılı ek sınıfları; dışına taşan kırmızı, düzenlemenin en küçük gerçekleşme olmadığını gösterir.
-    allowed_classes = sorted({n.split(".")[0] for n in expected} | set(sab.also))
+    also = set(a for a in sab.also if a != "@DL1")
+    if "@DL1" in sab.also:
+        also |= set((STATE.get("filter") or {}).get("dl1_sınıfları", []))
+    allowed_classes = sorted({n.split(".")[0] for n in expected} | also)
     extra = sorted(set(seen) - set(expected))
     escaped = [n for n in extra if not class_allowed(n.split(".")[0], allowed_classes)]
-    held = bool(valid and not missing and not missing_rows and not escaped)
+    controls = [TESTS[c][1] for c in sab.controls if TESTS[c][0] == pkey]
+    control_results = {n: outcome_of(result["testler"], n) for n in controls}
+    controls_ok = bool(controls) and all(v == "Passed" for v in control_results.values())
+    held = bool(valid and not missing and not missing_rows and not escaped and controls_ok)
     entry.update({
         "trx": result["trx"], "günlük": result["günlük"], "dotnet_çıkış": result["dotnet_çıkış"],
         "derleme_hatası": result["derleme_hatası"], "trx_okundu": result["trx_okundu"],
         "geçen": result["geçen"], "toplam": result["toplam"], "taban_toplamı": base_total,
         "beklenen_testler": expected, "görülen_testler": seen, "eksik": missing, "eksik_satırlar": missing_rows,
-        "fazladan_kırmızı": extra, "izinli_sınıflar": allowed_classes, "sınıf_dışı_kırmızı": escaped, "tuttu": held,
+        "fazladan_kırmızı": extra, "izinli_sınıflar": allowed_classes, "sınıf_dışı_kırmızı": escaped,
+        "denetim_testleri": control_results, "denetim_geçti": controls_ok, "tuttu": held,
     })
     if not valid:
         entry["not"] = "derleme hatası, TRX'siz koşu ya da toplam taban toplamından farklı — kırmızı sayılmaz"
     elif escaped:
         entry["not"] = "kırmızı izinli sınıfların dışına taştı (F-2 sınıf kuralı) — sabotaj en küçük gerçekleşme değil"
+    elif not controls_ok:
+        entry["not"] = ("denetim testi Passed değil ya da tanımsız (F-10 b) — kırmızının mongod / host bozulmasından "
+                        "gelmediği gösterilemedi")
     emit(f"  sabotaj {sab.key} {pkey}: beklenen {', '.join(CODE_OF[n] for n in expected)} · görülen "
          f"{', '.join(CODE_OF.get(n, n) for n in seen) or 'yok'} · {result['geçen']} / {result['toplam']} · "
          f"{'TUTTU' if held else 'TUTMADI'}")
@@ -846,8 +894,8 @@ def sabotage_step() -> None:
             "kaynak": f"{PACK} §18 'Sabotajlar' (14 DL-2, koşmaz); {PROMPT} DOĞRULA sabotaj satırları",
             "süzgeç": FILTER,
             "ölçüt": "adı verilen testler en az Failed kümesinde; satır beklentisi aynı Failed satırında; fazladan "
-                     "kırmızı yalnız izinli sınıflarda (F-2); toplam = taban toplamı; derleme hatası kırmızı sayılmaz; "
-                     "OWNED_TEST_MONGO_ → çıkış 2",
+                     "kırmızı yalnız izinli sınıflarda (F-2); aynı koşudaki denetim testi Passed (F-10 b); toplam = taban "
+                     "toplamı; derleme hatası kırmızı sayılmaz; Mongo açılış iletisi (MONGO_START_MARKERS) → çıkış 2",
             "ölçülen": sum(1 for e in entries if "tuttu" in e), "tanımlı": len(SABOTAGES),
             "hepsi_tuttu": len(entries) == len(SABOTAGES) and all(e.get("tuttu") for e in entries),
             "koşmayan": {"(14)": "DL-2 — düzenlemede readonly ataması (AC-13 ekran testi); bu dilimde yok"},
