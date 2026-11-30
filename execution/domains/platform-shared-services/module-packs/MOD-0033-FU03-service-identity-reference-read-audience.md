@@ -6,11 +6,11 @@ service: Diten.AuthService
 shell: none
 golden_reference: none
 entity_base: GlobalEntityBase
-status: draft
+status: ready-for-dev
 owner: auth-owner
 branch: chore/ct/auth-ct-01
 started: 2026-11-30
-target: TBD
+target: 2026-12-03
 form_field_count: 0
 parent_module: MOD-0033
 consumers: MOD-0290-FU08 / Diten.ManufacturingService / Diten.SupplyChainService / GOAL / MOD-0140
@@ -18,8 +18,11 @@ consumers: MOD-0290-FU08 / Diten.ManufacturingService / Diten.SupplyChainService
 
 # MOD-0033-FU03 — Service Identity Reference Read Audience
 
-> **Draft, not a code permission.** `status: draft`. Code needs: the owner's own word «onayla» on this pack, an
-> independent review (CT-APR-02) of the reviewed hash, a CT-APR-01 approval row on main and the registry row (D-8).
+> **Ready for dev, not yet a code permission.** `status: ready-for-dev`. The owner approved the content of rev 2
+> (`db23d32b`) on 2026-11-30 and closed D-1, D-2, D-3 and D-9 (`docs/records/decisions/2026-11/mod-0033-fu03-decisions-02.md`).
+> Rev 3 changes only this note, the front matter, the Open Decisions rows and the checklist. Code needs: the owner's own
+> word «onayla» on this revision, an independent review (CT-APR-02) of its hash, a CT-APR-01 approval row on main and the
+> registry row (D-8).
 > Nothing here authorizes a credential, secret, tenant grant, configuration, data change, service start, push or PR.
 >
 > **Authority.** `AGENTS.md` §1 (authority order) and §7 (approved pack before code; DCP-002), then the owner decision
@@ -363,13 +366,13 @@ A test that never turns red under its sabotage is not a guard.
 
 ## 18. Ready-for-dev Checklist
 
-- [x] Golden Reference decision written (`none`, header note); front matter complete; `target` TBD (D-9).
+- [x] Golden Reference decision written (`none`, header note); front matter complete; `target` 2026-12-03 (D-9, decisions 02).
 - [x] Layout & Shell Contract: no `.cshtml`, no `Layout` line.
 - [x] Validation Rules, Failure Path to Verify (duplicate, missing, unauthorized, cross-tenant, concurrency), Authorization Convention and Gateway decision written.
 - [x] Audited Events written; no new write command.
 - [x] Acceptance Criteria identified, each mandatory code item with a production-code sabotage or a process proof.
 - [x] Names aligned with MOD-0290-FU08 K-2 and K-3.
-- [ ] D-1 owner confirms the audience literal; D-2 MOD-0033 approver named; D-3 client codes and service names confirmed.
+- [x] D-1 owner confirms the audience literal; D-2 MOD-0033 approver named; D-3 client codes and service names confirmed (decisions 02; the MDM owner's FU08 approval is still separate).
 - [ ] D-8 registry row `MOD-0033-FU03` on main before the approval row.
 - [ ] Independent review (CT-APR-02) of this hash and CT-APR-01 approval row on main.
 - [ ] DL-2 only: D-6 grant model for the pilot and D-7 pilot environment and tenant named; DL-1 deployed there.
@@ -455,12 +458,12 @@ cross-service proof (AC-15, E5) is recorded by FU08.
 
 | # | Topic | Options | Pack recommendation (not a decision) | Owner | Needed before |
 |---|---|---|---|---|---|
-| D-1 | Audience literal `TRUSTED_MDM_REFERENCE_CONSUMER` (FU08 K-2, FU08 AK-1 waits for the Auth owner) | confirm · other | confirm (family form, receiver named; Owned Objects); the name holds only when the Auth owner approves this pack and the MDM owner approves FU08 | MOD-0018 owner (Auth owner) + MDM owner | DL-1 code |
-| D-2 | MOD-0033 ownership: FU02 is `review` with no approval row | Auth owner approves FU03 for MOD-0033 · another MOD-0033 owner is named | owner names the MOD-0033 approver; until then FU03 is not approvable on MOD-0033's behalf | product owner | approval row |
-| D-3 | Client codes and service names as a cross-service contract (FU08 pins `sub` from the client code) | `svc-manufacturing` / `Diten.Manufacturing`, `svc-supplychain` / `Diten.SupplyChain`, `svc-goal` / `Diten.GOAL` · other | confirm FU08 K-3 unchanged; the same code in every environment | Auth owner + MDM owner + each client owner | DL-1 code |
+| D-1 | Audience literal `TRUSTED_MDM_REFERENCE_CONSUMER` (FU08 K-2, FU08 AK-1 waits for the Auth owner) | confirm · other | **Auth side closed 2026-11-30 (decisions 02 #5):** confirmed; the name holds only when the MDM owner also approves FU08 | MOD-0018 owner (Auth owner) + MDM owner | DL-1 code |
+| D-2 | MOD-0033 ownership: FU02 is `review` with no approval row | Auth owner approves FU03 for MOD-0033 · another MOD-0033 owner is named | **closed 2026-11-30 (decisions 02 #4):** the Auth owner approves FU03 for MOD-0033 | product owner | approval row |
+| D-3 | Client codes and service names as a cross-service contract (FU08 pins `sub` from the client code) | `svc-manufacturing` / `Diten.Manufacturing`, `svc-supplychain` / `Diten.SupplyChain`, `svc-goal` / `Diten.GOAL` · other | **Auth side closed 2026-11-30 (decisions 02 #5):** confirmed, FU08 K-3 unchanged; the same code in every environment | Auth owner + MDM owner + each client owner | DL-1 code |
 | D-4 | GOAL: is it a first-party service FU02 Section F may declare, where does it run, can it reach MDM (FU08 AK-3) | first-party, declared like the others · external, separate registration path · defer | keep the inert `Diten.GOAL` pair in DL-1; declare `svc-goal` only when this closes | GOAL owner / product owner | `svc-goal` declaration |
 | D-5 | MOD-0140 DL-7 part (i): a fourth client `svc-procurement` → `Diten.Procurement` under the same audience | add (pair here + FU08 allow-list row + MOD-0140 adoption) · not now | add when MOD-0140 reaches DL-7, as one amendment here and in FU08; not added silently | MOD-0140 owner + MDM owner + Auth owner | MOD-0140 DL-7 |
 | D-6 | Tenant grants for each client (FU08 AK-2, D-3) | per-tenant list in `ServiceClientRegistry:Clients[]` (FU02 F.1) · entitlement-driven (follow-up) | per-tenant list for the pilot | Auth owner (operational) | DL-2 |
 | D-7 | Pilot environment and pilot tenant for DL-2 | named by the owner | one tenant in Local Development first | owner + environment owner | DL-2 |
 | D-8 | Registry row `MOD-0033-FU03` | separate change on main | before the approval row | CT · Auth | approval row |
-| D-9 | Target date | set with D-2 | TBD | Auth owner | approval |
+| D-9 | Target date | set with D-2 | **closed 2026-11-30 (decisions 02 #6):** 2026-12-03 | Auth owner | approval |
