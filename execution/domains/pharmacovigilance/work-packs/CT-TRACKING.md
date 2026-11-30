@@ -6,7 +6,7 @@ Artifact/ArtifactData aracı bu ortamda yok; kullanıcının verdiği claude.ai 
 
 ## Güncel odak
 
-- **Test:** R2 SOURCE-01 tam bağımsız/Root kaynak kapanışı ve ordinaryönkontrol UYGUN;ayrıMEASUREMENTGO kayda alınıyor. IN_PROGRESS;tek8çift koşumu commit/gerçekGOözeti işçiye verilince başlayacak;şimdi0/8. Kaynak: `docs/records/audits/2026-11/pvg-acl-neg-r2-01/MEASUREMENT-GO-01.md`.
+- **Test:** R2 tek sekizli ölçüm14:13:53UTC/18:13:53Baku başladı;runnerPID32380,ordinaryprofil veexactGO/source01 pinleri doğrulandı. IN_PROGRESS;tamçift ve sonexit/cleanuphenüzdeğerlendirilmedi. Kaynak: `docs/records/audits/2026-11/pvg-acl-neg-r2-01/G2-MEASUREMENT-STARTED-01.md`.
 
 - **Belge:** S-86 üreticisinin gerçek require kapısı 0; normal v1.1 prompt kapısı keşif aracının CRLF/Git-LF kaynak hash farkını reddetti. Orijinal Git baytlarıyla dış kopyadan yeni keşif ve üretim araç-sürüm denetimi yapıldı, yöntem bağımsız UYGUN. v1.2 normal kapısı 0; ilk üretici teslimi statik incelemede reddedildi; R1 yalnız aynı PS1 düzeltmesidir. Kayıt: `docs/records/audits/2026-11/pvg-s86-dispatch-01/DOR-UPDATE-02.md`.
 
@@ -47,7 +47,7 @@ Bu özet alt işlerin durumunu sayar; tüm dilimlerin kabul edildiği veya opera
 
 ## Şimdi ve sırada
 
-- [ ] **Test: Windows ACL iki PID araması R2** — `WP-0230-DL12-ACL-NEG-01-R2` · `IN_PROGRESS`;SOURCE-01/exactmanifestbcf2 veayrıMEASUREMENTGO,henüzrun0/8;ilkhataSTOP. Kaynak: `docs/records/audits/2026-11/pvg-acl-neg-r2-01/MEASUREMENT-GO-01.md`.
+- [ ] **Test: Windows ACL iki PID araması R2** — `WP-0230-DL12-ACL-NEG-01-R2` · `IN_PROGRESS`;tekölçüm başladı,source01/GOc2b9 sabit;ilkhataSTOP,bağımsızE2bekler. Kaynak: `docs/records/audits/2026-11/pvg-acl-neg-r2-01/G2-MEASUREMENT-STARTED-01.md`.
 
 - [ ] **Test: Windows ACL sekiz bağımsız negatif R1** — `WP-0230-DL12-ACL-NEG-01-R1` · `REWORK`;ilkSTOP0/8 doğrulandı,failedWT/outkorunur. Çevrimdışı kapsam incelemesi UYGUN; R2v1.0HIGH3engel tarihsel; ardılv1.1 kaynak kapanışı UYGUN;ayrı MEASUREMENT GO kaydı,henüz0çift. Kaynak: `docs/records/audits/2026-11/pvg-acl-neg-r1-01/FIRST-STOP-CT-DISPOSITION-01.md`.
 
