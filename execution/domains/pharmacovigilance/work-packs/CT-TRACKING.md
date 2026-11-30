@@ -6,7 +6,7 @@ Artifact/ArtifactData aracı bu ortamda yok; kullanıcının verdiği claude.ai 
 
 ## Güncel odak
 
-- **Test:** R1 frozen04 tek gerçekölçümde NEG01 yeni testhost kimliği alınmadan çıktı; test1/observer98/driver98,0geçerliçift. Ham109üyeliSTOP arşivi korundu; R1 REPORTED,ayrıilkSTOPdenetimi bekliyor. Kaynak: `docs/records/audits/2026-11/pvg-acl-neg-r1-01/FIRST-STOP-REPORTED-01.md`.
+- **Test:** R1 ilkölçüm test1/observer98/driver98,0geçerliçift ve109üyeliham arşiv korunur. NormalREPORTED sonrası ayrıCodex ilkSTOPincelemesi VERIFYING; tanıtaslağı paralel,sourcetesti/tekraryok. Kaynak: `docs/records/audits/2026-11/pvg-acl-neg-r1-01/FIRST-STOP-VERIFYING-01.md`.
 
 - **Belge:** S-86 üreticisinin gerçek require kapısı 0; normal v1.1 prompt kapısı keşif aracının CRLF/Git-LF kaynak hash farkını reddetti. Orijinal Git baytlarıyla dış kopyadan yeni keşif ve üretim araç-sürüm denetimi yapıldı, yöntem bağımsız UYGUN. v1.2 normal kapısı 0; ilk üretici teslimi statik incelemede reddedildi; R1 yalnız aynı PS1 düzeltmesidir. Kayıt: `docs/records/audits/2026-11/pvg-s86-dispatch-01/DOR-UPDATE-02.md`.
 
@@ -35,7 +35,7 @@ Artifact/ArtifactData aracı bu ortamda yok; kullanıcının verdiği claude.ai 
 | DL-9 | Operasyonel çalışma | Ayrı WP satırı yok; paket/backlog üzerinden izlenir |
 | DL-10 | Mongo kalıcılık | 1 INTEGRATED, 1 REWORK |
 | DL-11 | Kapalı katalog kaydı | 1 INTEGRATED |
-| DL-12 | Düzenlemede veriyi koruma | 6 INTEGRATED,2 IN_PROGRESS (parent,Windows R1),1 REPORTED (NEG R1 STOP/0çift),1 SUPERSEDED (ilk NEG STOP); E2 bekliyor |
+| DL-12 | Düzenlemede veriyi koruma | 6 INTEGRATED,2 IN_PROGRESS (parent,Windows R1),1 VERIFYING (NEG R1 STOP/0çift),1 SUPERSEDED (ilk NEG STOP); E2 bekliyor |
 
 Bu özet alt işlerin durumunu sayar; tüm dilimlerin kabul edildiği veya operasyonun açıldığı sonucu çıkarılmaz.
 
@@ -43,11 +43,11 @@ Bu özet alt işlerin durumunu sayar; tüm dilimlerin kabul edildiği veya opera
 
 **Güncel doğrulama engeli:** Altı eski ACCEPTED satırı silinmedi; güncel paket-onay zinciriyle denetimleri altı hata veriyor. Yeni kabul veya kuyruk PASS iddiası yok.
 
-`ACCEPTED`:6, `DISCOVERED`:10, `INSPECTED`:1, `INSPECTION_REQUIRED`:4, `INTEGRATED`:19, `IN_PROGRESS`:2, `REPORTED`:1, `BLOCKED`:1, `REWORK`:6, `SUPERSEDED`:2, `PLANNED`:0. `READY`:0, `DISPATCHED`:0. Toplam **52**; R1 ilkölçümSTOP/0çift REPORTED. Diğer51satır korunur; yeniACCEPTED/Done/kuyrukPASS yok.
+`ACCEPTED`:6, `DISCOVERED`:10, `INSPECTED`:1, `INSPECTION_REQUIRED`:4, `INTEGRATED`:19, `IN_PROGRESS`:2, `REPORTED`:0, `VERIFYING`:1, `BLOCKED`:1, `REWORK`:6, `SUPERSEDED`:2, `PLANNED`:0. `READY`:0, `DISPATCHED`:0. Toplam **52**; R1 ilkölçümSTOP/0çift VERIFYING. Diğer51satır korunur; yeniACCEPTED/Done/kuyrukPASS yok.
 
 ## Şimdi ve sırada
 
-- [ ] **Test: Windows ACL sekiz bağımsız negatif R1** — `WP-0230-DL12-ACL-NEG-01-R1` · `REPORTED`; NEG01nativeedinimSTOP/0çift,hamkanıtlar korundu; classifier/restoreGREEN/NEG02–08runtimeyok. AyrıilkSTOPincelemesi ve sonrakidarRootkararı bekliyor. Kaynak: `docs/records/audits/2026-11/pvg-acl-neg-r1-01/FIRST-STOP-REPORTED-01.md`.
+- [ ] **Test: Windows ACL sekiz bağımsız negatif R1** — `WP-0230-DL12-ACL-NEG-01-R1` · `VERIFYING`;ilkSTOP hamkanıt/source/TRX/cleanup bağımsızdenetimde,geçerliçift0/8. ExactfailedWT/out korunur. Kaynak: `docs/records/audits/2026-11/pvg-acl-neg-r1-01/FIRST-STOP-VERIFYING-01.md`.
 
 - [ ] **Test: Windows ACL kaynak düzeltmesi R1** — `WP-0230-DL12-PREP-WIN-R1` · `IN_PROGRESS`; frozen author `c97efc9b3683f90dfa09650f9be875deb9b26cfc`, tekdosya localcommit/clean; final source02 ve normal ham kanıt bağımsız UYGUN. Hedef1/full456/exact35 Passed, zeroSkip/test0/known0; sekiz bağımsız negatif/restoreGREEN bekliyor, F henüz delivery dalında değil.
 
