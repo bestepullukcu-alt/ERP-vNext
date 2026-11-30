@@ -4,7 +4,7 @@ description: "EES planlama (yeni düzen): 'AT · Süreç ve plan' sohbetini çek
 disable-model-invocation: true
 ---
 
-> **Üretilmiş kopya — elle düzenlemeyin.** Kaynak: `.ees/cards/core.md + .ees/skills/plan/SKILL.md` · kaynak özeti: `sha256:6e85ca24c94d` · yeniden üret: `python3 scripts/ees/sync_adapters.py`
+> **Üretilmiş kopya — elle düzenlemeyin.** Kaynak: `.ees/cards/core.md + .ees/skills/plan/SKILL.md` · kaynak özeti: `sha256:106409564837` · yeniden üret: `python3 scripts/ees/sync_adapters.py`
 
 # Çekirdek — her rolün her işte okuduğu kurallar
 
@@ -103,7 +103,7 @@ kimliği uydurulmaz: Blueprint'te olmayan satır "aday" yazılır.
 
 ## Yer ve adlar
 Belgeler depo dışında, değişim kökündedir (IB2): gelenler `in/`, bizim ek ve taslaklar `own/<mvp>/` (ör. `mvp-1`; MVP'ye
-bağlı olmayan süreç `no-mvp`). Kayıttaki ad İngilizce, küçük harf, tireli:
+bağlı olmayan süreç `no-mvp`). Kayıttaki ad İngilizce, küçük harf, tireli, en çok 40 karakter:
 - `<mvp>/plan` — MVP planı; `<mvp>/plan-supplement-<n>` — plan eki.
 - `<mvp>/process-<ad>` — süreç; `<mvp>/process-<ad>-supplement-<n>` — süreç eki (ilki 1, sonraki ek sonraki numara).
 

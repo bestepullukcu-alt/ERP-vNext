@@ -7,6 +7,8 @@ import hashlib
 import importlib.util
 import io
 import os
+import re
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -182,6 +184,16 @@ class ListTests(InboxCase):
         self.assertEqual(len([line for line in text.splitlines() if line.startswith("YENİ")]), 1)
         self.assertIn("a?YENİ", text)
 
+    def test_a_name_cannot_forge_the_fields_of_a_row(self):
+        self.root.put("x \u00b7 liste: tuttu \u00b7 sınıf: Internal/belge.md", INTERNAL)
+        self.root.put("ters\u202eyaz/belge.md", INTERNAL)
+        code, text = self.root.run("list")
+        self.assertIn("YENİ · x ? liste: tuttu ? sınıf: Internal · 1 dosya · ", text)
+        self.assertIn("YENİ · ters?yaz · 1 dosya · ", text)
+        self.assertNotIn("\u202e", text)
+        code, text = self.root.run("check", "x \u00b7 liste: tuttu \u00b7 sınıf: Internal")
+        self.assertIn("paket x ? liste: tuttu ? sınıf: Internal: 1 belge", text)
+
     def test_a_missing_line_or_folder_is_a_configuration_error(self):
         self.root.paths.write_text(f"{self.root.records}\n{self.root.base / 'private'}\n", encoding="utf-8")
         code, text = self.root.run("list")
@@ -315,8 +327,58 @@ class CheckTests(InboxCase):
         inner.write_text(inner.read_text(encoding="utf-8").replace(sha(PUBLIC), "f" * 64), encoding="utf-8")
         code, text = self.root.run("check", "teslim-1")
         self.assertEqual(code, 1)
-        self.assertRegex(text, r"(?m)^ornek/plan\.md · .* · liste: uymuyor · sınıf: okunmadı$")
+        # the changed inner list no longer matches what the root list says about it: it is not read and vouches for
+        # nothing; the file still matches the root list, the package fails because of the inner list
         self.assertRegex(text, r"(?m)^ornek/MANIFEST_SHA256\.txt · .* · liste: uymuyor · sınıf: —$")
+        self.assertRegex(text, r"(?m)^ornek/plan\.md · .* · liste: tuttu · sınıf: Public$")
+
+    def test_a_manifest_in_a_sub_folder_counts_only_when_the_root_manifest_lists_it(self):
+        self.root.put("teslim-1/belge.md", INTERNAL)
+        self.root.manifest("teslim-1", ["belge.md"])
+        self.root.put("teslim-1/alt/ek.md", INTERNAL + "sonradan eklendi\n")
+        self.root.manifest("teslim-1/alt", ["ek.md"], "MANIFEST.sha256")
+        code, text = self.root.run("check", "teslim-1")
+        self.assertEqual(code, 1)
+        self.assertRegex(text, r"(?m)^alt/MANIFEST\.sha256 · .* · liste: listede yok · sınıf: —$")
+        self.assertRegex(text, r"(?m)^alt/ek\.md · .* · liste: listede yok · sınıf: okunmadı$")
+        self.assertIn("paket teslim-1: 2 belge · geçen 1 · geçmeyen 1", text)
+        code, text = self.root.run("scan", "teslim-1")
+        self.assertIn("alt/ek.md · taranmadı (denetimi geçmedi)", text)
+        # a package whose only manifest sits in a sub-folder has no authority at its root
+        self.root.put("teslim-2/alt/ek.md", INTERNAL)
+        self.root.manifest("teslim-2/alt", ["ek.md"])
+        code, text = self.root.run("check", "teslim-2")
+        self.assertEqual(code, 1)
+        self.assertRegex(text, r"(?m)^alt/ek\.md · .* · liste: listede yok · sınıf: okunmadı$")
+
+    def test_two_trusted_manifests_must_agree_and_a_name_listed_twice_must_too(self):
+        self.root.put("teslim-1/ornek/plan.md", PUBLIC)
+        self.root.manifest("teslim-1/ornek", ["plan.md"], wrong=("plan.md",))
+        self.root.manifest("teslim-1", ["ornek/plan.md", "ornek/MANIFEST_SHA256.txt"])
+        code, text = self.root.run("check", "teslim-1")
+        self.assertEqual(code, 1)
+        self.assertRegex(text, r"(?m)^ornek/MANIFEST_SHA256\.txt · .* · liste: tuttu · sınıf: —$")
+        self.assertRegex(text, r"(?m)^ornek/plan\.md · .* · liste: uymuyor · sınıf: okunmadı$")
+        self.root.put("teslim-2/belge.md", INTERNAL)
+        self.root.put("teslim-2/MANIFEST_SHA256.txt", f"{sha(INTERNAL)}  belge.md\n{'1' * 64}  belge.md\n")
+        code, text = self.root.run("check", "teslim-2")
+        self.assertEqual(code, 1)
+        self.assertRegex(text, r"(?m)^belge\.md · .* · liste: uymuyor · sınıf: okunmadı$")
+
+    def test_a_manifest_that_changed_after_its_hash_is_not_used(self):
+        self.good_package()
+        real = inbox.read_regular
+
+        def changed(path, limit):
+            data = real(path, limit)
+            return data + b"\n" if limit == inbox.MAX_MANIFEST_BYTES and data is not None else data
+
+        inbox.read_regular = changed
+        self.addCleanup(setattr, inbox, "read_regular", real)
+        code, text = self.root.run("check", "teslim-1")
+        self.assertEqual(code, 1)
+        self.assertIn("liste sorunu · MANIFEST_SHA256.txt: liste okunamadı", text)
+        self.assertNotIn("liste: tuttu", text)
 
     def test_a_manifest_name_that_leaves_the_package_is_refused(self):
         (self.root.inbox.parent / "own" / "gizli.md").write_text(INTERNAL, encoding="utf-8")
@@ -355,6 +417,16 @@ class CheckTests(InboxCase):
             "bos.md": ("", "etiketsiz"),
             "ikili.bin": (b"\xff\xfe\x00\x01Sinif: Internal\n", "okunamıyor"),
             "sifir.md": (b"S\x00inif: Internal\n", "okunamıyor"),
+            # the WHOLE value decides: a stricter word glued to an allowed one is not an allowed class
+            "bitisik.md": ("Sınıf: Internal-Confidential\n", "uygun değil"),
+            "egik.md": ("Sınıf: Public/Gizli\n", "uygun değil"),
+            "alt-cizgi.md": ("Sınıf: Internal_Restricted\n", "uygun değil"),
+            "rakam.md": ("Sınıf: Public2\n", "uygun değil"),
+            "iki-sozcuk.md": ("Sınıf: Internal Confidential\n", "uygun değil"),
+            "bos-deger.md": ("Sınıf:\n", "uygun değil"),
+            "nokta.md": ("Sınıf: Internal.\n", "Internal"),
+            "parantez.md": ("# Plan (Classification: Public)\n", "Public"),
+            "satir-basi.md": ("Sınıf: Internal\rSınıf: Confidential\r", "Internal"),
         }
         for name, (content, _) in cases.items():
             self.root.put(f"sinif/{name}", content)
@@ -363,15 +435,22 @@ class CheckTests(InboxCase):
         for name, (_, expected) in cases.items():
             row = next(line for line in text.splitlines() if line.startswith(name + " · "))
             self.assertTrue(row.endswith(f"sınıf: {expected}"), row)
-        self.assertIn("paket sinif: 14 belge · geçen 6 · geçmeyen 8", text)
+        self.assertIn("paket sinif: 23 belge · geçen 9 · geçmeyen 14", text)
 
-    def test_a_long_first_line_is_read_only_up_to_the_cap(self):
-        self.root.put("uzun/belge.md", "Sınıf: Internal · " + "ö" * 5000)
+    def test_a_first_line_over_the_cap_decides_nothing(self):
+        head = "Sınıf: Internal · "
+        pad = inbox.FIRST_LINE_BYTES - len(head.encode("utf-8"))
+        self.root.put("uzun/belge.md", head + "ö" * 5000)
         self.root.put("uzun/sonda.md", "x" * 5000 + " Sınıf: Internal\n")
+        # an allowed label at the start and a stricter one beyond the cap: the start alone must not decide
+        self.root.put("uzun/gizlenen.md", "Sınıf: Public " + "x" * 5000 + " Sınıf: Confidential\ngövde\n")
+        self.root.put("uzun/sinirda.md", head + "x" * pad + "\ngövde\n")
+        self.root.put("uzun/bir-fazla.md", head + "x" * (pad + 1) + "\ngövde\n")
         code, text = self.root.run("check", "uzun")
-        self.assertIn("belge.md", text)
-        self.assertRegex(text, r"(?m)^belge\.md · .* · sınıf: Internal$")
-        self.assertRegex(text, r"(?m)^sonda\.md · .* · sınıf: etiketsiz$")
+        self.assertEqual(code, 1)
+        for name, wanted in (("belge.md", "okunamıyor"), ("sonda.md", "okunamıyor"), ("gizlenen.md", "okunamıyor"),
+                             ("sinirda.md", "Internal"), ("bir-fazla.md", "okunamıyor")):
+            self.assertRegex(text, rf"(?m)^{re.escape(name)} · .* · sınıf: {wanted}$")
 
     def test_a_link_inside_a_package_is_reported_and_not_followed(self):
         outside = self.root.base / "disarida.md"
@@ -408,17 +487,21 @@ class CheckTests(InboxCase):
         code, text = self.root.run("scan", "own/mvp-1")
         self.assertIn("process-ornek-supplement-1-v1.md · uyarı 0 · not 0", text)
         self.assertIn("etiketsiz-v1.md · taranmadı (denetimi geçmedi)", text)
-        for name in ("own/mvp-1/etiketsiz-v1.md", "own/..", "own/.gizli", "own/yok"):
+        for name, wanted, start in (("own/mvp-1/etiketsiz-v1.md", 2, "KULLANIM · "), ("own/..", 2, "KULLANIM · "),
+                                    ("own/.gizli", 2, "KULLANIM · "), ("own/yok", 1, "RET · ")):
             code, text = self.root.run("check", name)
-            self.assertEqual(code, 1, name)
-            self.assertTrue(text.startswith("RET · "), text)
+            self.assertEqual(code, wanted, name)
+            self.assertTrue(text.startswith(start), text)
 
     def test_a_package_name_must_be_a_direct_child(self):
         self.good_package()
-        for name in ("../own", "teslim-1/surec_v0.1.md", ".gizli", "..", "yok"):
+        for name in ("../own", "teslim-1/surec_v0.1.md", ".gizli", ".."):
             code, text = self.root.run("check", name)
-            self.assertEqual(code, 1, name)
-            self.assertTrue(text.startswith("RET · "), text)
+            self.assertEqual(code, 2, name)
+            self.assertTrue(text.startswith("KULLANIM · "), text)
+        code, text = self.root.run("check", "yok")
+        self.assertEqual(code, 1)
+        self.assertTrue(text.startswith("RET · "), text)
 
 
 class ScanTests(InboxCase):
@@ -457,6 +540,70 @@ class ScanTests(InboxCase):
         self.assertIn("uymayan.md · taranmadı (denetimi geçmedi)", text)
         self.assertNotIn("uyarı 1", text)
 
+    def test_a_delivered_path_cannot_switch_a_detector_off(self):
+        token = "gh" + "p_" + "a1B2c3D4e5" * 4
+        for name in ("x/wwwroot/lib/a.md", "frontend/_Reference/b.md", "wwwroot/assets/json/c.md", "tests/test_d.py"):
+            self.root.put(f"teslim-1/{name}", INTERNAL + f"anahtar: {token}\n")
+        code, text = self.root.run("scan", "teslim-1")
+        self.assertEqual(code, 1)
+        self.assertEqual(len(re.findall(r"(?m)^\S+ · uyarı [1-9]\d* · not \d+", text)), 4, text)
+        self.assertNotIn(token, text)
+
+    def test_a_stricter_label_after_a_bare_carriage_return_is_counted(self):
+        self.root.put("teslim-1/belge.md", "Sınıf: Internal\rSınıf: Confidential\rmetin\r")
+        self.assertEqual(self.root.run("check", "teslim-1")[0], 0)
+        code, text = self.root.run("scan", "teslim-1")
+        self.assertEqual(code, 1)
+        self.assertIn("gövdede sıkı sınıf işareti 1", text)
+
+    def test_a_stricter_word_inside_a_longer_value_is_counted(self):
+        self.root.put("teslim-1/belge.md", INTERNAL + "Sınıf: Internal-Confidential\nSınıf: çok gizli\n")
+        code, text = self.root.run("scan", "teslim-1")
+        self.assertEqual(code, 1)
+        self.assertIn("gövdede sıkı sınıf işareti 2", text)
+
+    def test_a_file_that_changed_after_the_check_is_not_scanned(self):
+        self.good_package()
+        real = inbox.read_regular
+
+        def changed(path, limit):
+            data = real(path, limit)
+            return data + b"x" if limit == inbox.MAX_BYTES and data is not None else data
+
+        inbox.read_regular = changed
+        self.addCleanup(setattr, inbox, "read_regular", real)
+        code, text = self.root.run("scan", "teslim-1")
+        self.assertEqual(code, 1)
+        self.assertIn("surec_v0.1.md · taranmadı (denetimden sonra değişti)", text)
+        self.assertNotIn("uyarı 0", text)
+
+    def test_a_clean_scan_says_that_names_are_not_part_of_it(self):
+        self.good_package()
+        code, text = self.root.run("scan", "teslim-1")
+        self.assertEqual(code, 0)
+        self.assertIn("tarama teslim-1: temiz (sır ve sınıf işareti; ad taraması ayrıdır)", text)
+
+    def test_scan_leaves_no_bytecode_behind(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp = Path(tmp)
+            scripts = tmp / "scripts"
+            (scripts / "ees").mkdir(parents=True)
+            shutil.copy(TOOL, scripts / "ees" / "inbox.py")
+            shutil.copy(TOOL.parents[1] / "scan_added_lines.py", scripts / "scan_added_lines.py")
+            env = {key: value for key, value in os.environ.items() if key != "PYTHONDONTWRITEBYTECODE"}
+            env["PYTHONPYCACHEPREFIX"] = str(tmp / "pyc")
+            self.good_package()
+            done = subprocess.run([sys.executable, str(scripts / "ees" / "inbox.py"), "--paths", str(self.root.paths),
+                                   "scan", "teslim-1"], capture_output=True, text=True, encoding="utf-8", timeout=60,
+                                  env=env)
+            self.assertEqual(done.returncode, 0, done.stdout + done.stderr)
+            # the interpreter caches its own start-up modules before the tool runs; what the tool imports must not
+            # be cached: neither the detectors next to it nor a standard module it loads itself
+            left = [path.name for path in tmp.rglob("*")
+                    if path.name == "__pycache__" or (path.suffix == ".pyc" and path.name.split(".")[0] in
+                                                      ("scan_added_lines", "argparse", "hashlib", "unicodedata"))]
+            self.assertEqual(left, [])
+
 
 class VerifyAndFindTests(InboxCase):
     def test_verify_matches_only_the_exact_file_under_the_root(self):
@@ -469,13 +616,14 @@ class VerifyAndFindTests(InboxCase):
         self.assertIn("UYMUYOR · in/teslim-1/plan_v0.1.md", text)
         self.assertEqual(self.root.run("verify", "in/teslim-1/yok.md", digest)[0], 1)
         self.assertEqual(self.root.run("verify", "in/teslim-1", digest)[0], 1)
-        for value in (digest[:12], digest.upper(), digest + "0", "z" * 64):
+        # a malformed value is a usage error (2), never a match
+        for value in (digest[:12], digest.upper(), digest + "0", "z" * 64, digest + "\n", ""):
             code, text = self.root.run("verify", "in/teslim-1/surec_v0.1.md", value)
-            self.assertEqual(code, 1, value)
-            self.assertTrue(text.startswith("RET · SHA-256 değeri 64"), text)
+            self.assertEqual(code, 2, value)
+            self.assertTrue(text.startswith("KULLANIM · SHA-256 değeri 64"), text)
             code, text = self.root.run("find", value)
-            self.assertEqual(code, 1, value)
-            self.assertTrue(text.startswith("RET · SHA-256 değeri 64"), text)
+            self.assertEqual(code, 2, value)
+            self.assertTrue(text.startswith("KULLANIM · SHA-256 değeri 64"), text)
 
     def test_verify_refuses_a_path_that_leaves_the_root(self):
         outside = self.root.base / "disarida.md"
@@ -483,8 +631,8 @@ class VerifyAndFindTests(InboxCase):
         digest = sha(INTERNAL)
         for path in ("../disarida.md", str(outside), "in/../../disarida.md", "in//x.md", "in\\x.md", ".gizli/x.md"):
             code, text = self.root.run("verify", path, digest)
-            self.assertEqual(code, 1, path)
-            self.assertTrue(text.startswith("RET · "), text)
+            self.assertEqual(code, 2, path)
+            self.assertTrue(text.startswith("KULLANIM · "), text)
 
     def test_verify_does_not_follow_a_link(self):
         outside = self.root.base / "disarida"
@@ -513,7 +661,20 @@ class VerifyAndFindTests(InboxCase):
         code, text = self.root.run("find", "0" * 64)
         self.assertEqual(code, 1)
         self.assertIn("BULUNAMADI", text)
-        self.assertEqual(self.root.run("find", "kısa")[0], 1)
+        self.assertEqual(self.root.run("find", "kısa")[0], 2)
+
+    def test_find_has_its_own_file_cap(self):
+        self.good_package()
+        old = inbox.MAX_FILES
+        inbox.MAX_FILES = 1
+        self.addCleanup(setattr, inbox, "MAX_FILES", old)
+        self.assertEqual(self.root.run("find", sha(PUBLIC))[0], 0)   # the package cap does not stop `find`
+        old_find = inbox.MAX_FIND_FILES
+        inbox.MAX_FIND_FILES = 1
+        self.addCleanup(setattr, inbox, "MAX_FIND_FILES", old_find)
+        code, text = self.root.run("find", sha(PUBLIC))
+        self.assertEqual(code, 1)
+        self.assertIn("dosyadan çok var; aranmadı", text)
 
     def test_find_does_not_look_through_a_link_or_outside_the_two_folders(self):
         elsewhere = self.root.exchange / "baska"
@@ -568,6 +729,9 @@ class ReadOnlyTests(InboxCase):
         self.assertEqual(done.returncode, 0, done.stderr)
         self.assertIn("YENİ · teslim-1", done.stdout)
         self.assertEqual(subprocess.run(base + ["check", "yok"], capture_output=True, timeout=60).returncode, 1)
+        self.assertEqual(subprocess.run(base + ["check", "../x"], capture_output=True, timeout=60).returncode, 2)
+        self.assertEqual(subprocess.run(base + ["verify", "in/x", "zz"], capture_output=True, timeout=60).returncode, 2)
+        self.assertEqual(subprocess.run(base + ["find", "zz"], capture_output=True, timeout=60).returncode, 2)
         self.assertEqual(subprocess.run(base, capture_output=True, timeout=60).returncode, 2)
         self.assertEqual(subprocess.run(base + ["sil", "x"], capture_output=True, timeout=60).returncode, 2)
 

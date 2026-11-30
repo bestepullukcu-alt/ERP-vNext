@@ -4,7 +4,7 @@
 Documents another unit delivers never enter the repository. They live under the exchange root, the THIRD non-empty
 line of ~/.config/ees/paths (line 1 is the record folder): <root>/in/ is the inbox, where a person (later a synced
 folder) puts packages; <root>/own/ holds what EES itself wrote. This tool only reads and prints. It never creates,
-changes, moves, renames or deletes anything, anywhere.
+changes, moves, renames or deletes anything, anywhere; it also keeps Python from writing byte-code for what it imports.
 
     python3 scripts/ees/inbox.py list                      what is in the inbox; new or already handled
     python3 scripts/ees/inbox.py check <package>           fingerprints first, then the class line of each file
@@ -19,39 +19,50 @@ A package is a direct child of in/: a folder (sub-folders allowed) or one regula
 (.DS_Store) are ignored everywhere. A symbolic link is reported and never followed. A .zip is reported, not opened.
 
 Order of `check`, per file:
-  1. Fingerprint. A manifest is a file named MANIFEST_SHA256.txt or MANIFEST.sha256, at any depth; its lines are
-     `<64 hex><two spaces or space-asterisk><name relative to the manifest's own folder>`. Every manifest that lists
-     a file must match it. Results: tuttu / uymuyor / listede yok (a manifest exists, the file is in none) / eksik
-     (listed, not there) / manifest yok (the package has no manifest: the values are printed for the person to
-     confirm) / liste dosyası (a manifest no other manifest lists).
+  1. Fingerprint. A manifest is a file named MANIFEST_SHA256.txt or MANIFEST.sha256; its lines are
+     `<64 hex><two spaces or space-asterisk><name relative to the manifest's own folder>`. A manifest at the package
+     root is the authority. A manifest in a sub-folder counts only when a trusted manifest lists it and it matches;
+     otherwise it is not read and vouches for nothing. Every trusted manifest that lists a file must match it.
+     Results: tuttu / uymuyor / listede yok (a manifest exists, no trusted one lists the file) / eksik (listed, not
+     there) / manifest yok (the package has no manifest: the values are printed for the person to confirm) /
+     liste dosyası (a manifest at the package root).
   2. Class. ONLY the first line is read, and only when step 1 said tuttu or manifest yok. A label `Sınıf: <value>` or
-     `Classification: <value>` anywhere in that line decides: Internal / Public, uygun değil (any other value),
-     etiketsiz (no label), okunamıyor (not UTF-8 text). A file that failed step 1 is never opened for reading: okunmadı.
+     `Classification: <value>` anywhere in that line decides, the WHOLE value up to the next separator: Internal /
+     Public, uygun değil (any other value, `Internal-Confidential` included), etiketsiz (no label), okunamıyor (not
+     UTF-8 text, or a first line longer than 4096 bytes: a label further along could not be seen). A file that
+     failed step 1 is never opened for reading: okunmadı.
 `scan` reads the body of the files that passed both steps with the detectors of scripts/scan_added_lines.py (nothing
-is staged or committed) and counts a stricter class label in the body. Values and matched text are never printed.
+is staged or committed; the detectors never see the delivered path, so no path can switch one off) and counts a
+stricter class label in the body. Values and matched text are never printed. It does not look for people's names.
 
 The package fingerprint is the SHA-256 over the sorted lines `<sha256>  <relative name>` of its regular non-dot
 files; `list` shows its first 12 hex and marks a package GÖRÜLDÜ when a `plan: · gelen · ...` entry of
 <records>/lanes/plan.md carries that value.
 
-Exit codes: 0 clean; 1 something did not pass (the lines say what); 2 usage or configuration error.
+Exit codes: 0 clean; 1 something did not pass (the lines say what); 2 usage or configuration error (a malformed
+SHA-256, package name or path included).
 
 Known limits: a folder swapped for a link between two system calls is not detected (the final component of every file
-is opened without following links); a file over 64 MiB or a package over 500 files is refused, not read; .docx, .xlsx
-and .pdf have no readable first line and come out okunamıyor.
+is opened without following links); the class line is read in a second open after the hash (`scan` re-checks the
+hash of the bytes it reads); a file over 64 MiB or a package over 500 files is refused, not read; .docx, .xlsx and
+.pdf have no readable first line and come out okunamıyor.
 """
-import argparse
-import codecs
-import hashlib
-import os
-import re
-import stat
 import sys
-import unicodedata
-from pathlib import Path
+
+sys.dont_write_bytecode = True   # before any other import: this tool leaves no .pyc behind, in the repository or elsewhere
+
+import argparse      # noqa: E402
+import codecs        # noqa: E402
+import hashlib       # noqa: E402
+import os            # noqa: E402
+import re            # noqa: E402
+import stat          # noqa: E402
+import unicodedata   # noqa: E402
+from pathlib import Path   # noqa: E402
 
 MANIFEST_NAMES = ("MANIFEST_SHA256.txt", "MANIFEST.sha256")
 MAX_FILES = 500
+MAX_FIND_FILES = 5000      # `find` walks a whole store; a single package keeps the MAX_FILES cap
 MAX_BYTES = 64 * 1024 * 1024
 MAX_MANIFEST_BYTES = 1024 * 1024
 FIRST_LINE_BYTES = 4096
@@ -60,12 +71,16 @@ STORES = ("in", "own")   # folders under the exchange root that `find` looks in
 
 HEX64 = re.compile(r"^[0-9a-f]{64}$")
 MANIFEST_LINE = re.compile(r"^([0-9a-fA-F]{64})(?:  | \*)(.+)$")
-CLASS_LABEL = re.compile(r"(?i)(?<!\w)(?:s[ıi]n[ıi]f|classification)\s*:\s*([^\W\d_]+)")
+CLASS_LABEL = re.compile(r"(?i)(?<!\w)(?:s[ıi]n[ıi]f|classification)\s*:\s*([^·|;,()\[\]\r\n]*)")
+WORD = re.compile(r"[^\W\d_]+")
 ALLOWED_CLASSES = {"internal": "Internal", "public": "Public"}
 STRICTER = {"confidential", "restricted", "secret", "gizli", "kısıtlı", "kisitli"}
-CONTROL = re.compile(r"[\x00-\x1f\x7f  ]")
+# control, C1, bidi and line-separator characters, and the middle dot that separates the fields of an output row
+CONTROL = re.compile("[\\x00-\\x1f\\x7f-\\x9f\\u00b7\\u200e\\u200f\\u2028-\\u202e\\u2066-\\u2069\\ufeff]")
+NEUTRAL_NAME = "belge.md"   # the name the detectors see instead of a delivered path
 O_NOFOLLOW = getattr(os, "O_NOFOLLOW", 0)
 O_BINARY = getattr(os, "O_BINARY", 0)
+O_NONBLOCK = getattr(os, "O_NONBLOCK", 0)
 
 PASS_LIST = ("tuttu", "manifest yok")
 
@@ -78,8 +93,12 @@ class Refused(Exception):
     pass
 
 
+class UsageError(Exception):
+    pass
+
+
 def clean(text):
-    """A name is data: control characters never reach the terminal."""
+    """A name is data: control characters and the field separator never reach the terminal."""
     return CONTROL.sub("?", str(text))
 
 
@@ -118,7 +137,22 @@ def inbox_of(root):
 
 # --------------------------------------------------------------------------------------------------------------- files
 def open_nofollow(path):
-    return os.open(path, os.O_RDONLY | O_NOFOLLOW | O_BINARY)
+    return os.open(path, os.O_RDONLY | O_NOFOLLOW | O_NONBLOCK | O_BINARY)
+
+
+def read_regular(path, limit):
+    """At most limit + 1 bytes of a regular file, opened without following a link; None when it cannot be read."""
+    try:
+        fd = open_nofollow(path)
+    except OSError:
+        return None
+    try:
+        with os.fdopen(fd, "rb") as handle:
+            if not stat.S_ISREG(os.fstat(handle.fileno()).st_mode):
+                return None
+            return handle.read(limit + 1)
+    except OSError:
+        return None
 
 
 def sha256_of(path):
@@ -143,30 +177,38 @@ def sha256_of(path):
 
 
 def first_line_of(path):
-    """The first line as text, or None when it is not UTF-8 text. Reads at most FIRST_LINE_BYTES bytes."""
-    try:
-        fd = open_nofollow(path)
-        with os.fdopen(fd, "rb") as handle:
-            chunk = handle.read(FIRST_LINE_BYTES)
-    except OSError:
+    """The first line as text. None when it is not UTF-8 text, or when it is longer than FIRST_LINE_BYTES: a label
+    further along such a line could not be seen, so nothing is decided from its start."""
+    chunk = read_regular(path, FIRST_LINE_BYTES)
+    if chunk is None:
         return None
-    cut = b"\n" not in chunk and len(chunk) == FIRST_LINE_BYTES
-    line = chunk.split(b"\n", 1)[0].rstrip(b"\r")
+    ends = [at for at in (chunk.find(b"\n"), chunk.find(b"\r")) if at >= 0]
+    if ends:
+        line = chunk[:min(ends)]
+    elif len(chunk) > FIRST_LINE_BYTES:
+        return None
+    else:
+        line = chunk
     if line.startswith(codecs.BOM_UTF8):
         line = line[len(codecs.BOM_UTF8):]
     if b"\x00" in line:
         return None
     try:
-        return codecs.getincrementaldecoder("utf-8")().decode(line, final=not cut)
+        return line.decode("utf-8")
     except UnicodeDecodeError:
         return None
 
 
+def label_values(line):
+    """Every class value a line names, whole and case-folded: `Internal-Confidential` is one value, not Internal."""
+    return [m.group(1).strip(" \t.").casefold() for m in CLASS_LABEL.finditer(line)]
+
+
 def class_of_line(line):
-    """Internal / Public / uygun değil / etiketsiz / okunamıyor from the first line (None = not text)."""
+    """Internal / Public / uygun değil / etiketsiz / okunamıyor from the first line (None = not readable)."""
     if line is None:
         return "okunamıyor"
-    values = [m.group(1).casefold() for m in CLASS_LABEL.finditer(line)]
+    values = label_values(line)
     if not values:
         return "etiketsiz"
     if any(v not in ALLOWED_CLASSES for v in values):
@@ -174,8 +216,14 @@ def class_of_line(line):
     return "Internal" if "internal" in values else "Public"
 
 
-def walk(folder):
+def stricter_labels(lines):
+    """How many class labels in these lines name a class stricter than Internal."""
+    return sum(1 for line in lines for value in label_values(line) if STRICTER.intersection(WORD.findall(value)))
+
+
+def walk(folder, cap=None):
     """(regular non-dot files, links and special files, too_many) below folder, as sorted relative posix names."""
+    cap = MAX_FILES if cap is None else cap
     files, others = [], []
     stack = [""]
     while stack:
@@ -195,7 +243,7 @@ def walk(folder):
                 stack.append(rel)
             elif entry.is_file(follow_symlinks=False):
                 files.append(rel)
-                if len(files) > MAX_FILES:
+                if len(files) > cap:
                     return sorted(files), sorted(others), True
             else:
                 others.append((rel, "özel dosya: okunmadı"))
@@ -258,7 +306,7 @@ class Package:
         if self.limit or len(self.hashes) != len(self.files):
             return None
         text = "".join(f"{self.hashes[rel]}  {nfc(rel)}\n" for rel in sorted(self.files))
-        return hashlib.sha256(text.encode("utf-8")).hexdigest()
+        return hashlib.sha256(text.encode("utf-8", "surrogateescape")).hexdigest()
 
 
 def packages(inbox):
@@ -285,24 +333,29 @@ def seen_fingerprints(records):
 
 # ----------------------------------------------------------------------------------------------------------- manifests
 def manifest_entries(pkg):
-    """({relative name: set of expected SHA-256}, problems, manifest files) from every manifest of the package."""
-    expected, problems, manifests = {}, [], []
-    for rel in pkg.files:
-        if rel.rsplit("/", 1)[-1] not in MANIFEST_NAMES:
+    """({relative name: set of expected SHA-256}, problems, every manifest file, the trusted manifest files).
+    A manifest at the package root is trusted. One in a sub-folder is trusted only when a trusted manifest lists it
+    and it matches; an untrusted manifest is not read and vouches for nothing. Call after pkg.measure()."""
+    expected, problems, trusted = {}, [], []
+    manifests = sorted((rel for rel in pkg.files if rel.rsplit("/", 1)[-1] in MANIFEST_NAMES),
+                       key=lambda rel: (rel.count("/"), rel))
+    for rel in manifests:
+        digest = pkg.hashes.get(rel)
+        if "/" in rel and expected.get(nfc(rel)) != {digest}:
             continue
-        manifests.append(rel)
+        trusted.append(rel)
         folder = rel.rsplit("/", 1)[0] + "/" if "/" in rel else ""
-        full = os.path.join(pkg.base, rel)
-        try:
-            if os.lstat(full).st_size > MAX_MANIFEST_BYTES:
-                raise ValueError
-            fd = open_nofollow(full)
-            with os.fdopen(fd, "rb") as handle:
-                text = handle.read(MAX_MANIFEST_BYTES + 1).decode("utf-8")
-        except (OSError, ValueError):
+        data = read_regular(os.path.join(pkg.base, rel), MAX_MANIFEST_BYTES)
+        text = None
+        if data is not None and len(data) <= MAX_MANIFEST_BYTES and hashlib.sha256(data).hexdigest() == digest:
+            try:
+                text = data.decode("utf-8")
+            except UnicodeDecodeError:
+                text = None
+        if text is None:
             problems.append(f"{rel}: liste okunamadı")
             continue
-        if text.startswith("﻿"):
+        if text.startswith("\ufeff"):
             text = text[1:]
         for number, raw in enumerate(text.splitlines(), 1):
             line = raw.rstrip("\r")
@@ -321,14 +374,14 @@ def manifest_entries(pkg):
                 problems.append(f"{rel}: {number}. satırdaki ad reddedildi (mutlak ya da üst klasör)")
                 continue
             expected.setdefault(nfc(folder + name), set()).add(match.group(1).lower())
-    return expected, problems, manifests
+    return expected, problems, manifests, trusted
 
 
 def checked(pkg):
     """Rows (name, size, sha256, list result, class result, is a manifest), problems, whether a manifest exists.
     The class line of a document is read only after its list result; a manifest is a list, never a document."""
     pkg.measure()
-    expected, problems, manifests = manifest_entries(pkg)
+    expected, problems, manifests, trusted = manifest_entries(pkg)
     present = {nfc(rel) for rel in pkg.files}
     rows = []
     for rel in pkg.files:
@@ -340,7 +393,7 @@ def checked(pkg):
         elif key in expected:
             listed = "tuttu" if expected[key] == {digest} else "uymuyor"
         elif is_manifest:
-            listed = "liste dosyası"
+            listed = "liste dosyası" if rel in trusted else "listede yok"
         elif not manifests:
             listed = "manifest yok"
         else:
@@ -376,7 +429,7 @@ def find_package(root, name):
     else:
         base = str(inbox_of(root))
     if not name or "/" in name or "\\" in name or name.startswith(".") or name in (".", ".."):
-        raise Refused("paket adı gelen klasörünün (ya da `own/`'un) doğrudan çocuğu olmalı")
+        raise UsageError("paket adı gelen klasörünün (ya da `own/`'un) doğrudan çocuğu olmalı")
     if not os.path.lexists(os.path.join(base, name)):
         raise Refused("bu adda paket yok")
     pkg = Package(base, name)
@@ -466,26 +519,37 @@ def cmd_scan(root, name, out):
             dirty = True
             print(f"{clean(rel)} · taranmadı (denetimi geçmedi)", file=out)
             continue
-        try:
-            fd = open_nofollow(os.path.join(pkg.base, rel))
-            with os.fdopen(fd, "rb") as handle:
-                text = handle.read(MAX_BYTES + 1).decode("utf-8")
-        except (OSError, UnicodeDecodeError):
+        data = read_regular(os.path.join(pkg.base, rel), MAX_BYTES)
+        text = None
+        if data is not None and len(data) <= MAX_BYTES:
+            if hashlib.sha256(data).hexdigest() != row[2]:
+                dirty = True
+                print(f"{clean(rel)} · taranmadı (denetimden sonra değişti)", file=out)
+                continue
+            try:
+                text = data.decode("utf-8")
+            except UnicodeDecodeError:
+                text = None
+        if text is None:
             dirty = True
             print(f"{clean(rel)} · taranmadı (okunamıyor)", file=out)
             continue
         lines = text.splitlines()
         stats = {}
-        findings = scanner.scan([(rel, n, line) for n, line in enumerate(lines, 1)], [rel], stats)
+        # the detectors get a neutral path (a delivered path could match one of their skip rules) and the bare
+        # file name (their file-name rules still apply)
+        findings = scanner.scan([(NEUTRAL_NAME, n, line) for n, line in enumerate(lines, 1)],
+                                [rel.rsplit("/", 1)[-1]], stats)
         warnings = sum(1 for f in findings if f.severity == scanner.WARNING)
         notices = len(findings) - warnings
         cut = stats.get("truncated", 0)
-        strict = sum(1 for line in lines[1:] for m in CLASS_LABEL.finditer(line) if m.group(1).casefold() in STRICTER)
+        strict = stricter_labels(lines[1:])
         if warnings or notices or cut or strict:
             dirty = True
         extra = (f" · {cut} satır kısaltıldı" if cut else "") + (f" · gövdede sıkı sınıf işareti {strict}" if strict else "")
         print(f"{clean(rel)} · uyarı {warnings} · not {notices}{extra}", file=out)
-    print(f"tarama {clean(pkg.name)}: {'bulgu ya da eksik var; dosya kayda girmez' if dirty else 'temiz'}", file=out)
+    verdict = "bulgu ya da eksik var; dosya kayda girmez" if dirty else "temiz (sır ve sınıf işareti; ad taraması ayrıdır)"
+    print(f"tarama {clean(pkg.name)}: {verdict}", file=out)
     return 1 if dirty else 0
 
 
@@ -493,7 +557,7 @@ def resolve_inside(root, relative):
     """The file's full path when every component under the real root exists, is no link and the last is a file."""
     if (not relative or relative.startswith("/") or "\\" in relative or re.match(r"^[A-Za-z]:", relative)
             or any(part in ("", "..") or part.startswith(".") for part in relative.split("/"))):
-        raise Refused("yol değişim köküne göreli olmalı; mutlak yol, üst klasör ve noktalı ad reddedilir")
+        raise UsageError("yol değişim köküne göreli olmalı; mutlak yol, üst klasör ve noktalı ad reddedilir")
     current = os.path.realpath(root)
     for part in relative.split("/"):
         current = os.path.join(current, part)
@@ -509,8 +573,8 @@ def resolve_inside(root, relative):
 
 
 def cmd_verify(root, relative, wanted, out):
-    if not HEX64.match(wanted):
-        raise Refused("SHA-256 değeri 64 küçük harfli onaltılık hane olmalı")
+    if not HEX64.fullmatch(wanted):
+        raise UsageError("SHA-256 değeri 64 küçük harfli onaltılık hane olmalı")
     full = resolve_inside(root, relative)
     if os.lstat(full).st_size > MAX_BYTES:
         raise Refused("dosya sınırı aşıyor; okunmadı")
@@ -522,17 +586,17 @@ def cmd_verify(root, relative, wanted, out):
 
 
 def cmd_find(root, wanted, out):
-    if not HEX64.match(wanted):
-        raise Refused("SHA-256 değeri 64 küçük harfli onaltılık hane olmalı")
+    if not HEX64.fullmatch(wanted):
+        raise UsageError("SHA-256 değeri 64 küçük harfli onaltılık hane olmalı")
     base = os.path.realpath(root)
     hits = []
     for store in STORES:
         folder = os.path.join(base, store)
         if os.path.islink(folder) or not os.path.isdir(folder):
             continue
-        files, _others, too_many = walk(folder)
+        files, _others, too_many = walk(folder, MAX_FIND_FILES)
         if too_many:
-            raise Refused(f"{store}/ altında {MAX_FILES} dosyadan çok var; aranmadı")
+            raise Refused(f"{store}/ altında {MAX_FIND_FILES} dosyadan çok var; aranmadı (kişi eskileri arşivler)")
         for rel in files:
             full = os.path.join(folder, rel)
             try:
@@ -579,10 +643,13 @@ def main(argv=None, out=None):
     except ConfigError as error:
         print(f"AYAR · {error}", file=out)
         return 2
+    except UsageError as error:
+        print(f"KULLANIM · {error}", file=out)
+        return 2
     except Refused as error:
         print(f"RET · {error}", file=out)
         return 1
-    except OSError:
+    except (OSError, UnicodeError):
         print("RET · dosya sistemi hatası: okuma yarıda kaldı, sonuç geçersiz", file=out)
         return 1
 

@@ -16,6 +16,8 @@ son rapor saati (kime gittiğiyle) · araç eşlemesi (doğrulanmamış seviye e
 - **MVP:** `kule: · MVP · <zaman> · MVP-1 sürüm 2 · MOD-0288, MOD-0359 · <belge adı> · sha256 <değer>` (sırayla).
 - **Belge** (süreç ya da ek): adı, sürümü ve SHA-256'yı taşır. Belge depoya girmez; okuyan onu bu değerle bulur
   (`.ees/standards/inbox.md` IB4).
+- **Belge teyidi:** `kule: · teyit · <zaman> · geçerli · <belge adı> · sürüm N · sahibin sözüyle`; ardından `MVP` ya da
+  `belge` girdisi yazılır. "Kulenin teyitli girdisi" bu `MVP` ya da `belge` girdisidir: takım SHA-256'yı oradan alır.
 - **Kendi kaybolan girdisi** yeniden yazılırken bugünün saatini ve "yeniden yazıldı" notunu taşır; eski saatle asla.
 
 Örnekler:
@@ -23,6 +25,7 @@ son rapor saati (kime gittiğiyle) · araç eşlemesi (doğrulanmamış seviye e
 - `kule: · karar · 2026-11-26 09:40 · K-07 · bekliyor · "Duyurular bitince Ziyaretçi kaydı açılsın" · sahibin sözüyle`
 - `kule: · karar · 2026-11-27 10:05 · K-07 · uygulandı`
 - `kule: · MVP · 2026-11-26 10:00 · MVP-1 sürüm 2 · MOD-0288, MOD-0359 · mvp-1/plan · sha256 3f2a…` (64 hanenin tamamı)
+- `kule: · teyit · 2026-11-26 09:58 · geçerli · mvp-1/process-ornek · sürüm 1 · sahibin sözüyle`
 - `kule: · belge · 2026-11-26 10:02 · mvp-1/process-ornek · sürüm 1 · sha256 9c0d…` (64 hanenin tamamı)
 - `kule: · son rapor saati · 2026-11-26 10:15 · sahibe gitti`
 
@@ -30,7 +33,9 @@ son rapor saati (kime gittiğiyle) · araç eşlemesi (doğrulanmamış seviye e
 Türler: atama · brif · cevap · durum · soru · istek · onay bekliyor · bitti · durdurma istendi · durduruldu · bekliyor ·
 kapandı · teyit · sürüm (yeni belge sürümü notu) · dal (hattın dal adı).
 - **Atama:** `kule: · atama · 2026-11-19 10:30 · G-02 · <modül> · sahibin sözüyle` (sıra sabit).
-- **Brif:** alan başına bir `brif` girdisi; yalnız hattı açan kişinin sözüyle yazılır.
+- **Brif:** alan başına bir `brif` girdisi; yalnız hattı açan kişinin sözüyle yazılır. Belge alanı, belge başına:
+  `kule: · brif · <zaman> · belge · <belge adı> · sürüm N · sha256 <değer>` (64 hanenin tamamı; kulenin `MVP` ya da
+  `belge` girdisindeki değer).
 - **Cevap:** sahibin kule sohbetindeki cevabı; kule o hattın kaydına "sahibin sözüyle" aktarır.
 - **Durduruldu:** durduranın girdisidir; sahip sohbette aktarırsa kule aktaranı yazarak not düşer: "durduruldu
   (sahibin aktardığı)".
