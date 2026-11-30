@@ -18,8 +18,9 @@
   Örnek: "DL-1 · Kabul ve PR aç" → `lane/mod-0220-legal-entity-dl1 @ 3f2a9c1` gönderilir, PR açılır.
 - **G5.** Onaylayanlar listesi var olan `execution/approvals/approvers.tsv` ve `.github/CODEOWNERS`'tır; yeni liste açılmaz.
   — *İki liste iki doğru üretir.*
-- **G6.** Planlama sohbetinin belge PR'ı da aynı kurala girer: sahibin "geçerli"si sohbette söylenir, PR'ı ikinci kişi
-  onaylar ve birleştirir. — *Ajan PR'ı sahibin hesabıyla açarsa sahip onu GitHub'da onaylayamaz.*
+- **G6.** Süreç, plan, ek ve taslak için PR yoktur: belge depoya girmez (`.ees/standards/inbox.md` IB1). Sahibin
+  "geçerli"si sohbette söylenir; planlama kaydına yalnız belgenin adı, sürümü ve SHA-256'sı yorum olarak yazılır.
+  — *Depo herkese açık; oraya giren dışarıya açıklanmış sayılır.*
 
 ## 2. Göndermeden önce ve sonra
 - **G7.** Göndermeden önce takım `origin/main..<kayıt kimliği>` aralığında ad ve sır taramasını koşar

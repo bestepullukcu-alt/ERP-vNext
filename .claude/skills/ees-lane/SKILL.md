@@ -4,7 +4,7 @@ description: "EES takımı (yeni düzen): bir modülün takım sohbetini çekird
 disable-model-invocation: true
 ---
 
-> **Üretilmiş kopya — elle düzenlemeyin.** Kaynak: `.ees/cards/core.md + .ees/cards/lane.md + .ees/skills/lane/SKILL.md` · kaynak özeti: `sha256:522a525720a0` · yeniden üret: `python3 scripts/ees/sync_adapters.py`
+> **Üretilmiş kopya — elle düzenlemeyin.** Kaynak: `.ees/cards/core.md + .ees/cards/lane.md + .ees/skills/lane/SKILL.md` · kaynak özeti: `sha256:6ca1b0ebed1a` · yeniden üret: `python3 scripts/ees/sync_adapters.py`
 
 # Çekirdek — her rolün her işte okuduğu kurallar
 
@@ -65,7 +65,7 @@ disable-model-invocation: true
 - **L2.** Tek komut `/ees-lane <modül> <iş türü>`: sıfırdan · yarım · ek · küçük düzeltme; türler yalnız farkı yazar. — *Dört komut ayrı ayrı eskir.*
 - **L3.** Hiçbir şey (dosya, dal, kayıt) yazmadan önce takım kayıtta `atama`yı ve kapanmadığını ölçer; yoksa durur, "önce kulede atama" der. Kulesiz takım yoktur; aynı takımın yeni sohbeti devirdir. — *Atamasız takım açılmaz (`ct.md` T25).*
 - **L4.** Açılışta bir kez "Atamadaki geliştirici siz misiniz?" sorulur; cevap sohbet boyunca geçerlidir; "hayır" ise sohbet yalnız okur. — *Kayıt yazarı kanıtlamaz (T19).*
-- **L5.** Brif kayıttaki `brif` girdileridir, belgelerin tam yolu ve sürümüyle; takım planlama sohbetinin girdisine değil kulenin teyitli girdisine dayanır. — *Teyitsiz belge taslaktır.*
+- **L5.** Brif kayıttaki `brif` girdileridir, belgelerin ad, sürüm, özetiyle; takım planlama sohbetinin girdisine değil kulenin teyitli girdisine dayanır. — *Teyitsiz belge taslaktır.*
 - **L6.** Yerel kayıt izni kişinin takım sohbetindeki kısa "başla" sözüdür (Ç23); gönderme, PR, birleştirme açmaz. — *İzin kişinin sözüdür.*
 - **L7.** Bilgisayar yükü açılışta ve ağır adımdan (derleme, tüm testler) önce ölçülür; eşik üstünde (Mac yük ortalaması 12, Windows işlemci %80) takım bekler, kişi "yine de" derse başlar. — *Yükte testler yanlış kırmızı verdi.*
 - **L8.** Envanter satırı ya da örnek görevler eksikse takım ilk mesajında söyler, brifle sürer, kendisi yazmaz. Seviye ve efor brifte yoksa sorar; kendisi standart seviyede. — *Kendi sınavını yazan denetlenemez (Ç7).*
@@ -132,10 +132,10 @@ Kurallar çekirdek kart ve takım kartıdır (`.ees/cards/lane.md`, L…). Araç
    yalnız sahip bu sohbete gelip "sahibim" diyerek verirse geçer (kule onay taşımaz, T11). İki cevap açılış `durum` girdisine yazılır.
 5. **Yük.** Mac'te `sysctl -n vm.loadavg` (ilk sayı), Windows'ta işlemci yüzdesi. Eşik üstündeyse (12 / %80) bekle ve söyle;
    kişi "yine de" derse başla. Derleme ve bütün testlerden önce yeniden ölç.
-6. **Oku.** `brif` girdileri (belge yolları ve sürümü, kimlik, risk, seviye ve efor önerisi, envanter satırı ve örnek
+6. **Oku.** `brif` girdileri (belge adı, sürümü, SHA-256'sı; kimlik, risk, seviye ve efor önerisi, envanter satırı ve örnek
    görevler var mı, ilk iş, beklenen sonuç),
    `dal` girdisi, son okumadan beri yeni `cevap` ve `sürüm` girdileri, varsa paket. Belgeyi kulenin teyitli girdisindeki
-   kayıtlı değişiklikten oku. Kayıtta `durdurma istendi` varsa kişiye söyle, onun sözüyle dur; `durduruldu`yu durduran
+   SHA-256 ile bul (`inbox.md` IB4). Kayıtta `durdurma istendi` varsa kişiye söyle, onun sözüyle dur; `durduruldu`yu durduran
    kişi yazar (`ct.md` T34). Dilim başında da bak.
 7. **İlk mesaj** (≤12 satır): ilk cümle durum; eksik envanter satırı, örnek görevler, seviye ve efor (yoksa sor; sohbet
    standart seviyede); ilk iş; "başla" isteği. "Başla" gelince, kayıtta önceden `takım:` girdisi varsa önce sor: "önceki sohbet durdu mu?"; "evet"ten sonra

@@ -37,6 +37,7 @@ Bayt sayıları bu yazıda `wc -c` ile ölçüldü; sınırın 100 bayt yakını
 | `standards/model-tiers.md` | Model seviyeleri çizelgesi | taşındı; ajanların varsayılanı (başlık 5) ve tek gönderme (başlık 8): A; geri kalanı gözden geçirilmedi |
 | `standards/ees-change.md` | EES metinleri nasıl değişir (EC1–EC11) | EC1–EC9 (başlık 7–8): A; EC10 (başlık 9), EC6 eki ve EC11 (başlık 12): B; 2.494 / 2.500 bayt, sınırda |
 | `standards/old-system-map.md` | Eski düzenden EES'e ad ad harita | B (başlık 11); 7.988 / 8.000 bayt |
+| `standards/inbox.md` | Gelen kutusu ve belgelerin yeri (IB1–IB13) | yazıldı (30 Kasım); testleri yeşil; ipucusuz denetim ve ikinci araç bakmadı; sahip denemedi |
 | `standards/github-form.md` | GitHub biçimi: canlıya geçişte onay, kabul ve kayıt (G1–G17) | C (başlık 13); YÜRÜRLÜKTE DEĞİL; 5.165 / 6.000 bayt |
 | `templates/ct-summary.md` | Kulenin sahibe raporu | yazıldı, 19 Kasım'da denendi, iki araçla incelendi; MVP satırı ve süreç–plan kutuları başlık 2'de (iki araçla incelendi, 24 Kasım); "denemede yok" (başlık 8): A; "hiçbir kod tek başına yazılmaz" (başlık 10) ve bakım denetimi notu (başlık 12): B |
 | `templates/ct-record.md` | Kule kaydının türleri, biçimleri, örnekleri, komut blokları | başlık 6'da komuttan taşındı: A; 5.011 bayt (dağıtım listesinde sınırı yok) |
@@ -51,6 +52,7 @@ Bayt sayıları bu yazıda `wc -c` ile ölçüldü; sınırın 100 bayt yakını
 | `scripts/ees/sync_adapters.py` | Kopyaları üretir ve denetler (eski ve yeni düzen birlikte) | yürürlükte; bu yeniden kurulumda `scripts/ees/` altına taşındı ve güncellendi |
 | `scripts/ees/pack_fingerprint.py` | Paketin iki özet değerini ve uyum dökümünü hesaplar | yazıldı; ipucusuz denetim ve kırma denemesinden geçti; ikinci araç: metinler uygun, araç koşullu (engel yok) (25 Kasım); sahip denemedi |
 | `scripts/pack_contract_check.py` | Yeni biçimli pakete bakan uyarı aracı (hiçbir işi durdurmaz) | yazıldı; ipucusuz denetim ve kırma denemesinden geçti; ikinci araç: metinler uygun, araç koşullu (engel yok) (25 Kasım); sahip denemedi |
+| `scripts/ees/inbox.py` | Gelen kutusu aracı (salt okunur): paket listesi, parmak izi ve sınıf denetimi, sır taraması, SHA-256 ile belge bulma | yazıldı (30 Kasım); 41 test yeşil, 36 sabotajın hepsi kırmızı; ipucusuz denetim ve ikinci araç bakmadı |
 | `scripts/ees/ees_run_record.py` | Tek ölçüm aracı: süre, token, dokunuş, uyarılar | eski düzenden; başlık 8'de `scripts/` kökünden taşındı (iki satır değişti): A; 77 test yeşil (bu yazıda koşuldu) |
 | `scripts/known_failures.py` | Ortak hata defterine göre bilinen kırmızıları ayırır (CI ve eski akış) | eski düzenden, yerinde, değişmedi; takım komutu başlık 8'de bağlamıştı, ikinci aracın bulgusuyla ÇIKARILDI: araç dilimin tabanını değil ortak defteri ölçer ve defter bugün kendi doğrulamasından geçmiyor (ana dalda da; beş satır) |
 | `scripts/hooks/command_brake.py` | Komut freni (Claude Code kancası) | eski düzenden, yürürlükte (`.claude/settings.json`); başlık 9'da üç yeni ret (toplu ekleme, ana dalda kayıtlı değişiklik, sığ fetch) ve ikinci aracın bulgusuyla dizin izlemesinin, yorum satırı, tırnak ve satır sonu okumasının düzeltilmesi; 26 Kasım'da iki kabuk kuralı (bash ile zsh'in ayrıştığı yerde ret), metin içi dal değişimi ve komut yerine koymanın okunması: C; 78 test yeşil (bu yazıda koşuldu) |
@@ -69,17 +71,19 @@ kim okur, bir şeyi düzeltirken hangi dosya değişir, hangi komut çalışır 
 
 ## Ne nerede durur (süreç ve plan)
 
-Süreç mühendisliğinden (iş süreci) ve DOM CT'den (MVP planı) gelen her belge ve bizim eklerimiz tek klasördedir:
-`execution/portfolio/inputs/`, MVP başına bir alt klasör (ör. `mvp-1/`). `execution/portfolio/` altındaki eski dosyalar taşınmaz. Her bilginin tek yeri vardır.
+Süreç mühendisliğinden (iş süreci) ve DOM CT'den (MVP planı) gelen her belge ve bizim eklerimiz deponun DIŞINDA,
+değişim kökünde durur (30 Kasım; `.ees/standards/inbox.md`): gelenler `in/`, bizim yazdıklarımız `own/<mvp>/`. Depoda,
+kayıtta ve pakette yalnız belgenin adı, sürümü ve SHA-256'sı geçer. `execution/portfolio/` altındaki eski dosyalar
+taşınmaz. Her bilginin tek yeri vardır.
 
 | Ne | Nerede | Kim yazar | Kim okur |
 |---|---|---|---|
-| MVP planı | `execution/portfolio/inputs/<mvp>/plan.md` | "AT · Süreç ve plan" (`/ees-plan`), sahibin "geçerli"siyle | kule, takımlar |
-| Plan eki | `…/<mvp>/plan-supplement-<n>.md` | aynı | kule, takımlar |
-| İş süreci | `…/<mvp>/process-<ad>.md`; MVP'siz süreç `execution/portfolio/inputs/no-mvp/` | aynı | kule, takımlar |
-| Süreç eki | `…/<mvp>/process-<ad>-supplement-<n>.md` | aynı | kule, takımlar |
+| MVP planı (gelen) | değişim kökü `in/<paket>/`; kayıttaki adı `<mvp>/plan` | paketi kişi koyar; kayda "AT · Süreç ve plan" (`/ees-plan`) geçirir, sahibin "geçerli"siyle | kule, takımlar (SHA-256 ile bulup) |
+| Plan eki (bizim) | değişim kökü `own/<mvp>/`; adı `<mvp>/plan-supplement-<n>` | `/ees-plan` | kule, takımlar |
+| İş süreci (gelen) | `in/<paket>/`; adı `<mvp>/process-<ad>`, MVP'siz süreçte `no-mvp/process-<ad>` | aynı | kule, takımlar |
+| Süreç eki ya da taslağı (bizim) | `own/<mvp>/`; adı `<mvp>/process-<ad>-supplement-<n>` | `/ees-plan` | kule, takımlar |
 | Modül paketi | alanın `module-packs/` klasörü; künye belgeyi ad, sürüm ve adımla anar, metni kopyalamaz | takım | kule, takım |
-| Planlama sohbetinin kaydı (geçerlilik girdisi: yol, sürüm, kayıtlı değişiklik) | kayıt klasöründe `lanes/plan.md` (depo dışı) | `/ees-plan`; kule `dal`, `brif`, `teyit`, `cevap` | kule |
+| Planlama sohbetinin kaydı (gelen paket, kayda geçen belge, geçerlilik girdisi: ad, sürüm, SHA-256) | kayıt klasöründe `lanes/plan.md` (depo dışı) | `/ees-plan`; kule `brif`, `teyit`, `cevap` | kule, gelen kutusu aracı |
 | MVP listesi, geçerli belge, sahibin bulgusu (karar numarasıyla) | kule kaydı `ct.md` (depo dışı) | kule | kule |
 | Takımın cevabı; yeni sürüm notu | takımın kaydı `lanes/<modül>.md` (depo dışı) | takım; not kule | takım, kule |
 
@@ -104,7 +108,7 @@ imzasını atmaz.
 | `.ees/skills/module-research/SKILL.md` | Salt okunur araştırma: yeni modülde kule, var olan ya da yarım modülde takım başlatır | yardımcı | arşive bakan stajyer |
 | `.claude/skills/ees-ct/SKILL.md` | Üretilmiş kopya: iki kart + komut; elle düzenlenmez | Claude Code | fotokopi |
 | `scripts/ees/sync_adapters.py` + `scripts/tests/test_sync_adapters_*.py` | Kopya üretir; testler | geliştirici | makine |
-| `~/.config/ees/paths` (depo dışı) | Bu bilgisayarda kayıt klasörünün ve özel yerin yolu | kule | dolabın anahtarı |
+| `~/.config/ees/paths` (depo dışı) | Bu bilgisayarda kayıt klasörünün, özel yerin ve (üçüncü satır) değişim kökünün yolu | kule | dolabın anahtarı |
 | Kayıt klasörü (depo dışı): `ct.md`, `lanes/`, `requests/` | Kule kaydı; hat kayıtları; hatsız istekler | kule, hatlar | defter |
 | Özel yer (depo dışı): `people.md`, `inventory.md` | Kod–kişi listesi (`G-02 · <ad>`); envanter | kule | kilitli dolap |
 
@@ -157,8 +161,9 @@ yalnız sahip kurar. Sonraki açılışlarda üç cevap ister: sahip · yedek ki
 ## İş süreci ve MVP planı (başlık 2)
 
 **Ne işe yarar.** İş süreci ve MVP planı bizde yazılmaz, hazır gelir: iş süreci süreç mühendisliğinden, MVP planı DOM
-CT'den. Bu başlık, gelen belgenin depoya tek kapıdan, değiştirilmeden ve sahibin "geçerli" sözüyle girmesini sağlar;
-eksik varsa ayrı dosyada ek yazılır, belge yeniden yazılmaz. Kapı "AT · Süreç ve plan" sohbetidir (komutu `/ees-plan`):
+CT'den. Bu başlık, gelen belgenin kayda tek kapıdan, değiştirilmeden ve sahibin "geçerli" sözüyle girmesini sağlar;
+belgenin kendisi depoya girmez (30 Kasım, aşağıda "Gelen kutusu"); eksik varsa ayrı dosyada ek yazılır, belge yeniden
+yazılmaz. Kapı "AT · Süreç ve plan" sohbetidir (komutu `/ees-plan`):
 istenince açılır, modül takımı değildir, 12 takım sınırına sayılmaz. Karşı tarafla dosya alışverişini bir kişi yapar;
 sohbet hiçbir şey göndermez. Benzetme: evrak kayıt masası; gelen evrakın önce etiketine bakar, değiştirmeden dosyalar,
 eksikse yanına not iliştirir, giden evrakı listesiyle zarfa koyar; imzayı atmaz, postaya kendisi gitmez.
@@ -167,13 +172,15 @@ eksikse yanına not iliştirir, giden evrakı listesiyle zarfa koyar; imzayı at
 
 | Yol | Ne işe yarar | Kim okur | İnsan benzetmesi |
 |---|---|---|---|
-| `.ees/skills/plan/SKILL.md` | Planlama komutu: üç iş (değiştirmeden koymak, ek, taslak), sınıf ve ad kontrolü, klasör ve dosya adları, asgari, "geçerli", kayıt, teslim | planlama sohbeti | kayıt masasının iş talimatı |
+| `.ees/skills/plan/SKILL.md` | Planlama komutu: üç iş (değiştirmeden kayda geçirmek, ek, taslak), sınıf ve ad kontrolü, yer ve adlar, asgari, "geçerli", kayıt, teslim | planlama sohbeti | kayıt masasının iş talimatı |
+| `.ees/standards/inbox.md` | Gelen kutusu ve belgelerin yeri (IB1–IB13): belge depoya girmez, değişim kökü, denetim sırası, kule ve giriş sohbetinin payı, bağlantı aşamasına kalanlar | kule, planlama sohbeti, takımlar | evrak kabul yönergesi |
+| `scripts/ees/inbox.py` + `scripts/tests/test_ees_inbox.py` | Salt okunur araç: `list`, `check`, `scan`, `verify`, `find`; testleri | kule (`list`), planlama sohbeti, takımlar (`find`) | kabul masasındaki terazi |
 | `.ees/skills/ct/SKILL.md`, "Süreç ve plan" bölümü | Kulenin payı: geçerliliği sahibe teyit ettirir, MVP listesini ve geçerli belgeyi kendi kaydına yazar, plan dışı isteği sahibe sorar | kule | amirin evrak defteri |
 | `.ees/templates/ct-summary.md`, süreç ve plan kutuları, MVP satırı | Raporda bekleyen teyit ve MVP ilerlemesi | kule | rapor formu |
 | `.ees/cards/ct.md`, T5 | Belgenin hazır geldiğini, kulenin yazmadığını ve belgenin yeniden yazılmadığını söyleyen kural | kule | görev tanımındaki madde |
 | `.claude/skills/ees-plan/SKILL.md` | Üretilmiş kopya: ortak kart + planlama komutu; elle düzenlenmez | Claude Code | fotokopi |
-| `execution/portfolio/inputs/<mvp>/` | Gelen belgeler ve eklerimiz (adları "Ne nerede durur" tablosunda) | kule, takımlar | dosya dolabı |
-| Kayıt klasörü (depo dışı): `lanes/plan.md` | Planlama sohbetinin tek kaydı: iş, soru, cevap, konan dosyanın özet değeri, geçerlilik | planlama sohbeti, kule | kayıt masasının defteri |
+| Değişim kökü (depo dışı): `in/`, `own/<mvp>/` | Gelen paketler ve bizim eklerimiz (adları "Ne nerede durur" tablosunda) | kule, takımlar | dosya dolabı |
+| Kayıt klasörü (depo dışı): `lanes/plan.md` | Planlama sohbetinin tek kaydı: iş, soru, cevap, gelen paket, kayda geçen belgenin SHA-256'sı, geçerlilik | planlama sohbeti, kule | kayıt masasının defteri |
 | Teslim klasörü (depo dışı; yerini kişi söyler) | Giden dosyaların kopyası, teslim listesi (`handover-list-<tarih>.tsv`) ve zip (`handover-<tarih>.zip`) | taşıyan kişi | giden evrak zarfı |
 
 **Bir belge nasıl girer** (örnek: bir iş süreci belgesi)
@@ -211,6 +218,11 @@ python3 -m unittest discover -s scripts/tests -p 'test_sync_adapters_*.py'
 - "Eki karşı tarafa götüreceğim" deyip bir klasör söylemek → liste ve zip kurar; listedeki bir dosya klasörde yoksa
   `TUTMUYOR` der ve zip kurmaz; aynı gün ikinci teslimde eskisinin üstüne yazmaz (kopyalarken `ZATEN`, komutta `VAR`).
 - Sohbette "geçerli" deyip sonra kuleyi açmak → kule bekleyen belgeleri tek kutuda teyit ettirir.
+- Gelen kutusu (30 Kasım): değişim kökündeki `in/` altına bir klasör koyup kuleyi açmak → raporda "Teslim" kutusu;
+  `/ees-plan` sohbetinde "gelen kutusuna bak" → parmak izi, sınıf, ad ve sır sırasıyla denetler, geçeni kayda geçirir.
+  Listesi olan bir pakette tek baytı değiştirmek → o dosya "uymuyor" çıkar ve okunmaz. Araç tek başına:
+  `python3 scripts/ees/inbox.py list` · `check <paket>` · `scan <paket>` · `find <sha256>`; testleri
+  `python3 -m unittest discover -s scripts/tests -p 'test_ees_inbox.py'` (41 test).
 
 **Hangi kararlara dayanır**
 
@@ -219,6 +231,9 @@ python3 -m unittest discover -s scripts/tests -p 'test_sync_adapters_*.py'
   ve kişi adı kuralları; "geçerli" yalnız sahibin sözüdür; bekleyen teyitler tek kutuda sorulur; planda olmayan yeni
   modül ya da kapsam sahibin açık sözü olmadan açılmaz.
 - Sahibin 20 Kasım yön kararı: belgeler ve kayıtlar depoda durabilir; kişi adı, müşteri verisi ve sır girmez.
+- 30 Kasım (sahibin sözü; diğer birimin 28 Kasım kararı üzerine): süreç, plan, ek ve taslak depoya girmez; depo dışında,
+  değişim kökünde durur; EES onları ad, sürüm ve SHA-256 ile anar. 20 Kasım'daki "tek klasör" ve "kayıtlı değişiklikten
+  okuma" bu belgeler için kalktı; gelen kutusunun yeri ve kuralları yazıldı, diğer birimle bağlantı sonraya kaldı.
 - Sahibin 24 Kasım kararı: süreç belgesi süreç mühendisliğinden gelir; gelen dosyanın özet değeri kayda yazılır; giden
   dosyalar için liste ve zip'i sohbet hazırlar; dışarı verilmiş dosya yerinde değişmez.
 - Karşı tarafın kuralı: birimin ajanları karşı tarafın deposuna erişmez; dosyayı iki yönde bir kişi taşır.
@@ -237,7 +252,12 @@ python3 -m unittest discover -s scripts/tests -p 'test_sync_adapters_*.py'
 - Adında `*`, `?`, `[` ya da `\` olan dosya teslim listesine girmez (araç sınırı).
 - Kule kaydı kaybolursa (dosyalar duruyor, `ct.md` yok) kurtarma yolu henüz yok.
 - Kule komutu 6. başlıkta kural eksiltmeden 17,6 KB'tan 13,8 KB'a kısaldı (sınır 14.000 bayt); planlama komutu
-  9.474 / 9.500 bayttır.
+  9.442 / 9.500 bayttır.
+- Gelen kutusu (30 Kasım) yazıldı, 41 testi yeşil (36 sabotajın hepsi bir testi kızarttı); ipucusuz denetim, ikinci araç ve sahibin denemesi henüz yok. Araç
+  `.zip` açmaz, `.docx` / `.xlsx` / `.pdf` dosyasının ilk satırını okuyamaz ("okunamıyor"), bir klasörün iki sistem
+  çağrısı arasında bağlantıyla değiştirilmesini yakalamaz. Belge başka bilgisayarda yoktur (IB5). Yazar kartı Y3
+  ("brifteki çalışma ağacında ve dalda yazarsın") iş analisti için geçerli değildir: analist depo dışına yazar, istisna
+  kendi tanımındadır; kart değişmedi.
 
 ## Modül paketi (başlık 3)
 
@@ -466,9 +486,9 @@ Benzetme: yönetmelik (kart), iş talimatı (komut), boş form (şablon).
 
 | Komut | Ne zaman | Kim çağırır | Kaynak | Sınır | Bugün |
 |---|---|---|---|---|---|
-| `/ees-ct` | Kule sohbeti | kişi | `.ees/skills/ct/SKILL.md` | 14.000 | 13.781 |
-| `/ees-plan` | "AT · Süreç ve plan" sohbeti | kişi | `.ees/skills/plan/SKILL.md` | 9.500 | 9.474 |
-| `/ees-lane <modül> <iş türü>` | Takım sohbeti | kişi | `.ees/skills/lane/SKILL.md` | 12.000 | 11.990 |
+| `/ees-ct` | Kule sohbeti | kişi | `.ees/skills/ct/SKILL.md` | 14.000 | 13.943 |
+| `/ees-plan` | "AT · Süreç ve plan" sohbeti | kişi | `.ees/skills/plan/SKILL.md` | 9.500 | 9.442 |
+| `/ees-lane <modül> <iş türü>` | Takım sohbeti | kişi | `.ees/skills/lane/SKILL.md` | 12.000 | 12.000 |
 | `/ees-module-research` | Yeni, var olan ya da yarım modülde salt okunur araştırma | kişi; kulenin ya da takımın yardımcısı dosyayı yolundan okur | `.ees/skills/module-research/SKILL.md` | 3.500 | 2.918 |
 | `ees-live-check` | Ekran ya da uç nokta değişince canlı deneme | takım dosyayı yolundan okur | `.ees/skills/live-check/SKILL.md` | 3.000 | 2.334 |
 

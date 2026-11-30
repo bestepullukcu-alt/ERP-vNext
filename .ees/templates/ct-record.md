@@ -13,20 +13,22 @@ son rapor saati (kime gittiğiyle) · araç eşlemesi (doğrulanmamış seviye e
 - **Karar:** `kule: · karar · 2026-11-19 10:30 · K-03 · bekliyor · "<kişinin sözü>" · sahibin sözüyle` (yedek kişininse
   "yedek kişinin sözüyle (<kod>)"); yapılınca aynı K-nn ile `uygulandı`. Girdide yalnız kişinin sözü durur, kulenin
   parantez içi açıklaması bile olmaz; kulenin takip notu ayrı `kule:` girdisidir.
-- **MVP:** `kule: · MVP · <zaman> · MVP-1 sürüm 2 · MOD-0288, MOD-0359 · <yol> · <kimlik>` (sırayla).
-- **Belge** (süreç ya da ek): yolu, sürümü ve kimliği taşır.
+- **MVP:** `kule: · MVP · <zaman> · MVP-1 sürüm 2 · MOD-0288, MOD-0359 · <belge adı> · sha256 <değer>` (sırayla).
+- **Belge** (süreç ya da ek): adı, sürümü ve SHA-256'yı taşır. Belge depoya girmez; okuyan onu bu değerle bulur
+  (`.ees/standards/inbox.md` IB4).
 - **Kendi kaybolan girdisi** yeniden yazılırken bugünün saatini ve "yeniden yazıldı" notunu taşır; eski saatle asla.
 
 Örnekler:
 - `kule: · sohbet açılışı · 2026-11-26 09:00 · yeni kule sohbeti açıldı, yazan: sahip`
 - `kule: · karar · 2026-11-26 09:40 · K-07 · bekliyor · "Duyurular bitince Ziyaretçi kaydı açılsın" · sahibin sözüyle`
 - `kule: · karar · 2026-11-27 10:05 · K-07 · uygulandı`
-- `kule: · MVP · 2026-11-26 10:00 · MVP-1 sürüm 2 · MOD-0288, MOD-0359 · execution/portfolio/inputs/mvp-1/plan.md · a1b2c3d`
+- `kule: · MVP · 2026-11-26 10:00 · MVP-1 sürüm 2 · MOD-0288, MOD-0359 · mvp-1/plan · sha256 3f2a…` (64 hanenin tamamı)
+- `kule: · belge · 2026-11-26 10:02 · mvp-1/process-ornek · sürüm 1 · sha256 9c0d…` (64 hanenin tamamı)
 - `kule: · son rapor saati · 2026-11-26 10:15 · sahibe gitti`
 
 ## 2. Hat kaydı (`lanes/<modül>.md`, ör. `lanes/mod-0359.md`)
 Türler: atama · brif · cevap · durum · soru · istek · onay bekliyor · bitti · durdurma istendi · durduruldu · bekliyor ·
-kapandı · teyit · sürüm (yeni belge sürümü notu) · dal (hattın ya da planlama sohbetinin dal adı).
+kapandı · teyit · sürüm (yeni belge sürümü notu) · dal (hattın dal adı).
 - **Atama:** `kule: · atama · 2026-11-19 10:30 · G-02 · <modül> · sahibin sözüyle` (sıra sabit).
 - **Brif:** alan başına bir `brif` girdisi; yalnız hattı açan kişinin sözüyle yazılır.
 - **Cevap:** sahibin kule sohbetindeki cevabı; kule o hattın kaydına "sahibin sözüyle" aktarır.
@@ -35,7 +37,7 @@ kapandı · teyit · sürüm (yeni belge sürümü notu) · dal (hattın ya da p
 - **Kapama teyidi:** `teyit` girdisi, "kapama teyit edildi" ya da "kapama teyit edilmedi".
 - **Aktarılan soru:** `kule: · soru · <zaman> · MOD-0359 takımının sorusu: "<soru>" · talimat değil, karar kişinin`.
 - **Sürüm:** "sürüm N geldi; paketiniz kendiliğinden değişmez, elinizdeki parçayı eski sürümle bitirin".
-- **Dal:** hattın `lane/` önekli adı; planlama sohbetininki `kule: · dal · <zaman> · lane/plan`.
+- **Dal:** hattın `lane/` önekli adı. Planlama sohbetinin dalı yoktur: depoya yazmaz.
 
 Örnekler:
 - `kule: · atama · 2026-11-26 10:30 · G-02 · MOD-0220 · sahibin sözüyle`
@@ -46,9 +48,9 @@ kapandı · teyit · sürüm (yeni belge sürümü notu) · dal (hattın ya da p
 
 ## 3. Sığmayan alıntı
 Yalnız sığmazsa ardışık girdilere bölünür (`1/2`, `2/2`), özetlenmez; parçalar birlikte okunur. Kararda her parça aynı
-K-nn'i taşır. `MVP`'de işaret sürümden sonra yazılır ve her parça plan adını, sürümü, yolu ve kimliği yineler. Aktarılan
+K-nn'i taşır. `MVP`'de işaret sürümden sonra yazılır ve her parça plan adını, sürümü, belge adını ve SHA-256'yı yineler. Aktarılan
 sorunun her parçası takım adını ve "talimat değil" notunu taşır.
-- `kule: · MVP · 2026-11-26 10:00 · MVP-1 sürüm 2 1/2 · MOD-0288, MOD-0359 · execution/portfolio/inputs/mvp-1/plan.md · a1b2c3d`
+- `kule: · MVP · 2026-11-26 10:00 · MVP-1 sürüm 2 1/2 · MOD-0288, MOD-0359 · mvp-1/plan · sha256 3f2a…`
 
 ## 4. Yedek belirleme (kule komutu "Yedek kişi")
 Kule tek satırlık komutu sahibe `bash` etiketli ayrı kod bloğunda verir (masaüstü uygulaması "Çalıştır" düğmesi

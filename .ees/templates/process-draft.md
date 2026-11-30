@@ -7,7 +7,7 @@
 ## Kullanım
 - **Ne zaman:** hiç süreç belgesi yok ve sahip "taslak yazılsın" dedi (`.ees/skills/plan/SKILL.md` "Üç iş", 3). Taslak
   öneridir: diğer birimin belgesi gelince taslağı geçer, fark sahibe sorulur.
-- **Yer:** `execution/portfolio/inputs/<mvp>/process-<ad>.md`; MVP'ye bağlı olmayan süreç `execution/portfolio/inputs/no-mvp/`.
+- **Yer:** depo dışında, değişim kökünde `own/<mvp>/` (`.ees/standards/inbox.md` IB2); kayıttaki ad `<mvp>/process-<ad>`, MVP'ye bağlı olmayan süreçte `no-mvp/process-<ad>`.
 - **İlk iki satır** planlama komutunun istediği gibidir: sınıf ve sürüm; sonra "EES pilot taslağı, diğer birimin onayı yok;
   öneridir."
 - **Doldurma:** adım anahtarı `<SÜREÇ KISALTMASI>-<nn>` (ör. `SF-04`), değişmez, yeniden numaralanmaz, kaldırılanı tekrar

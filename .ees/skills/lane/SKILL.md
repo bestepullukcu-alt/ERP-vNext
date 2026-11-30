@@ -19,10 +19,10 @@ Kurallar çekirdek kart ve takım kartıdır (`.ees/cards/lane.md`, L…). Araç
    yalnız sahip bu sohbete gelip "sahibim" diyerek verirse geçer (kule onay taşımaz, T11). İki cevap açılış `durum` girdisine yazılır.
 5. **Yük.** Mac'te `sysctl -n vm.loadavg` (ilk sayı), Windows'ta işlemci yüzdesi. Eşik üstündeyse (12 / %80) bekle ve söyle;
    kişi "yine de" derse başla. Derleme ve bütün testlerden önce yeniden ölç.
-6. **Oku.** `brif` girdileri (belge yolları ve sürümü, kimlik, risk, seviye ve efor önerisi, envanter satırı ve örnek
+6. **Oku.** `brif` girdileri (belge adı, sürümü, SHA-256'sı; kimlik, risk, seviye ve efor önerisi, envanter satırı ve örnek
    görevler var mı, ilk iş, beklenen sonuç),
    `dal` girdisi, son okumadan beri yeni `cevap` ve `sürüm` girdileri, varsa paket. Belgeyi kulenin teyitli girdisindeki
-   kayıtlı değişiklikten oku. Kayıtta `durdurma istendi` varsa kişiye söyle, onun sözüyle dur; `durduruldu`yu durduran
+   SHA-256 ile bul (`inbox.md` IB4). Kayıtta `durdurma istendi` varsa kişiye söyle, onun sözüyle dur; `durduruldu`yu durduran
    kişi yazar (`ct.md` T34). Dilim başında da bak.
 7. **İlk mesaj** (≤12 satır): ilk cümle durum; eksik envanter satırı, örnek görevler, seviye ve efor (yoksa sor; sohbet
    standart seviyede); ilk iş; "başla" isteği. "Başla" gelince, kayıtta önceden `takım:` girdisi varsa önce sor: "önceki sohbet durdu mu?"; "evet"ten sonra

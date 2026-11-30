@@ -21,7 +21,7 @@ kurulduğu raporda) · Takımlar · MVP · Biten · Sırada · Dikkat (yalnız v
   sonraki her değişiklik).
   Bu dört durum yalnız raporun en üst satırını belirler (kritik hata: kule komutu, Rapor adımı).
 - **Sizden beklenenler:** sahibi bekleyen işlerin hepsi; sayı sınırı yok, en eski üstte; tablo değil, her iş ayrı bir kutu:
-  - üst satır (soluk): tür (Soru · Karar · Teyit · İstek · Onay · Kabul) · MVP (varsa) · modül numarası ve adı · kim için
+  - üst satır (soluk): tür (Soru · Karar · Teyit · İstek · Onay · Kabul · Teslim) · MVP (varsa) · modül numarası ve adı · kim için
     (ad ve kod) · ne zamandan beri; ardından neden beklediği ve varsa öneri, kimin önerisi olduğuyla. Neden ve takımın
     önerisi yalnız kayıttan alınır, kule uydurmaz; takım yazmadıysa aynen "Takım neden ya da öneri yazmadı." yazılır;
   - soru cümlesi;
@@ -33,6 +33,10 @@ kurulduğu raporda) · Takımlar · MVP · Biten · Sırada · Dikkat (yalnız v
     de buton da yoktur: kutu yalnız neyin kontrol edildiğini ve onayın nerede verileceğini söyler (denemede takımın
     sohbetinde; canlı biçim `.ees/standards/github-form.md` G2'de). Kule onay taşımaz (kart T10, T11, T14).
   - Takımı belli olmayan istek de bir kutudur: "Bu istek hangi takıma gitsin?"; kulenin önerdiği takım ilk buton.
+  - Gelen kutusundaki yeni paket (`.ees/standards/inbox.md` IB11) bir Teslim kutusudur; üst satırı `Teslim · gelen
+    kutusu · <paket> · <n> dosya` (ad ve sayı aracın çıktısından; süre yazılmaz), gövdesi "Giriş sohbetinde işlenir:
+    `/ees-plan` açıp 'gelen kutusuna bak' deyin."; öneri de buton da yoktur. Paket olmayan satır (zip, bağlantı, sınır)
+    aracın yazdığı sözle aynı kutuda aktarılır.
   - Başka takıma sorulmuş soru yalnız süresi geçince kutu olur; üst satırında "süresi geçti" yazar (kule komutu).
   - Süreç ve plan (kule komutu), Karar kutuları, kule önermez, ilk buton vurgusuzdur: belgenin eksiği ("Eksik diğer
     birimden mi istensin, tamamlatılsın mı?"); (a) planda olan modüle ek ya da var olan modüle (planda olsun olmasın)
@@ -42,7 +46,7 @@ kurulduğu raporda) · Takımlar · MVP · Biten · Sırada · Dikkat (yalnız v
     [Bizim ek ve cevaplar kalsın] ve yazı alanı (ayrı ayrı karar için: "1 yeni, 2 bizimki"). "Geçerli" sözcüğü yalnız
     teyit kutusundadır: bekleyen bütün geçerlilik girdileri TEK Teyit kutusudur, belgeleri adı ve sürümüyle düz sözle
     sayar ("Kurullar süreci, sürüm 1; MVP-1 planı, sürüm 2: geçerli dediniz mi?"); "evet" hepsini kapsar, yazı alanıyla
-    biri dışarıda bırakılır; kayıtlı değişikliğin kimliği yazılmaz.
+    biri dışarıda bırakılır; SHA-256 değeri yazılmaz.
   - Araç kutu ve buton sunmuyorsa: aynı içerik düz metin, işler arasında çizgi; her seçeneğin cevap metni butonun
     yazısıyla birebir aynıdır ve kendini açıklar (ör. "Masraf formu (KURGU-02): öne alınsın"); `owner-question.md`
     madde 4'ün kısa sözcüğü yerine budur.
@@ -133,6 +137,8 @@ Sizden beklenenler
 │ Toplantı tutanağı zorunlu olsun mu?
 └ [Evet, zorunlu]  [Hayır, isteğe bağlı]   [ başka bir cevap yazın … ] [Gönder]
   (ilk buton şunu gönderir: "Kurullar ve komiteler: toplantı tutanağı zorunlu olsun")
+┌ Teslim · gelen kutusu · ornek-teslim_v1.0_2026-12-01 · 4 dosya
+└ Giriş sohbetinde işlenir: `/ees-plan` açıp "gelen kutusuna bak" deyin.
 ┌ İstek · — · takımı belli değil · Ilgaz (G-04)'den · 40 dakikadır
 │ Masraf formuna dosya ekleme isteniyor. Kulenin önerisi: Masraf formu takımı (modül onun).
 │ Bu istek hangi takıma gitsin?

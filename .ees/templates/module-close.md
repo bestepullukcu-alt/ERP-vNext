@@ -39,7 +39,7 @@ Takım salt okunur ölçer; `gerekmez` gerekçesini takım yazar, kişi kabul me
 2. Bağlantı tablosu (§2).
 3. Canlı kullanım listesi: sahibin gireceği veri ve iş soruları, tek satır; veriyi sahip girer, ajan hiçbir zaman. Takım paketten ve canlı denemeden çıkarır; emin değilse kişiye sorar.
 4. Modül MVP'sinin son kapanan modülüyse ve planda ortak senaryo varsa senaryo canlı denemede koşulur; yoksa
-   "planda senaryo yok" (MVP ve senaryo: kule kaydı ve MVP'nin `plan.md`'si).
+   "planda senaryo yok" (MVP ve senaryo: kule kaydı ve MVP'nin planı).
 5. Modül turu (ayrı QA takımı yok): takım canlı denemeyi (`.ees/skills/live-check/SKILL.md`) bu kez modülün bütün
    ekranlarında koşar ve sık işleri (paketin senaryoları) baştan sona dener; kanıt kayda; tutmayan madde bir düzeltme (Ç16), sonra yeniden.
 6. Bütün modül denetimi (§1 son satır); bulgu çıkarsa bir düzeltme (Ç16), sonra yeniden.
