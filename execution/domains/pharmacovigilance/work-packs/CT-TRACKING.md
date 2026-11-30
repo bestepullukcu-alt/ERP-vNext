@@ -6,7 +6,7 @@ Artifact/ArtifactData aracı bu ortamda yok; kullanıcının verdiği claude.ai 
 
 ## Güncel odak
 
-- **Test:** R2 v1.1 tam bağımsız HIGH UYGUN;0kritik/0engel/1diğer (denetim risk etiketi açık). READY sürer;ilk require Blueprint bağımlılığı eksikliğiyle1;normal registered kapı mevcut doğrulanmış arşivlerle çalışacak. Kaynak/ölçüm GO yok. Kaynak: `docs/records/audits/2026-11/pvg-acl-neg-r2-01/G2-V11-HIGH-CT-DISPOSITION-01.md`.
+- **Test:** R2 v1.1 tamHIGH UYGUN ve normalregistered actual0/bütünlük0;yalnız dış kaynak PREPARATION GO ayrı işçiye DISPATCHED. SDK/native/test/mutasyon0;bağımsız kaynak kapanışı ve ayrıölçümGO bekler. Kaynak: `docs/records/audits/2026-11/pvg-acl-neg-r2-01/G2-PREPARATION-GO-01.md`.
 
 - **Belge:** S-86 üreticisinin gerçek require kapısı 0; normal v1.1 prompt kapısı keşif aracının CRLF/Git-LF kaynak hash farkını reddetti. Orijinal Git baytlarıyla dış kopyadan yeni keşif ve üretim araç-sürüm denetimi yapıldı, yöntem bağımsız UYGUN. v1.2 normal kapısı 0; ilk üretici teslimi statik incelemede reddedildi; R1 yalnız aynı PS1 düzeltmesidir. Kayıt: `docs/records/audits/2026-11/pvg-s86-dispatch-01/DOR-UPDATE-02.md`.
 
@@ -35,7 +35,7 @@ Artifact/ArtifactData aracı bu ortamda yok; kullanıcının verdiği claude.ai 
 | DL-9 | Operasyonel çalışma | Ayrı WP satırı yok; paket/backlog üzerinden izlenir |
 | DL-10 | Mongo kalıcılık | 1 INTEGRATED, 1 REWORK |
 | DL-11 | Kapalı katalog kaydı | 1 INTEGRATED |
-| DL-12 | Düzenlemede veriyi koruma | 6 INTEGRATED,2 IN_PROGRESS (parent,Windows R1),1 REWORK (NEG R1 STOP/0çift),1 SUPERSEDED (ilk NEG STOP),1 READY (NEG R2); E2 bekliyor |
+| DL-12 | Düzenlemede veriyi koruma | 6 INTEGRATED,2 IN_PROGRESS (parent,Windows R1),1 REWORK (NEG R1 STOP/0çift),1 SUPERSEDED (ilk NEG STOP),1 DISPATCHED (NEG R2); E2 bekliyor |
 
 Bu özet alt işlerin durumunu sayar; tüm dilimlerin kabul edildiği veya operasyonun açıldığı sonucu çıkarılmaz.
 
@@ -43,11 +43,11 @@ Bu özet alt işlerin durumunu sayar; tüm dilimlerin kabul edildiği veya opera
 
 **Güncel doğrulama engeli:** Altı eski ACCEPTED satırı silinmedi; güncel paket-onay zinciriyle denetimleri altı hata veriyor. Yeni kabul veya kuyruk PASS iddiası yok.
 
-`ACCEPTED`:6, `DISCOVERED`:10, `INSPECTED`:1, `INSPECTION_REQUIRED`:4, `INTEGRATED`:19, `IN_PROGRESS`:2, `REPORTED`:0, `VERIFYING`:0, `BLOCKED`:1, `REWORK`:7, `SUPERSEDED`:2, `PLANNED`:0. `READY`:1, `DISPATCHED`:0. Toplam **53**; R2 correctedv1.1 için teknik READY; eski v1.0 HIGH3engel kendi sürümünde kalır. Önceki52satır korunur; yeniACCEPTED/Done/kuyrukPASS yok.
+`ACCEPTED`:6, `DISCOVERED`:10, `INSPECTED`:1, `INSPECTION_REQUIRED`:4, `INTEGRATED`:19, `IN_PROGRESS`:2, `REPORTED`:0, `VERIFYING`:0, `BLOCKED`:1, `REWORK`:7, `SUPERSEDED`:2, `PLANNED`:0. `READY`:0, `DISPATCHED`:1. Toplam **53**; R2 correctedv1.1 için yalnız dış kaynak hazırlığı DISPATCHED; eski v1.0 HIGH3engel kendi sürümünde kalır. Önceki52satır korunur; yeniACCEPTED/Done/kuyrukPASS yok.
 
 ## Şimdi ve sırada
 
-- [ ] **Test: Windows ACL iki PID araması R2** — `WP-0230-DL12-ACL-NEG-01-R2` · `READY`;v1.1 tamHIGH UYGUN/0engel/1diğer;normalregistered0 veayrısourceGO bekler. Risk sözleşme+uyum+denetim/HIGH. Kaynak: `docs/records/audits/2026-11/pvg-acl-neg-r2-01/G2-V11-HIGH-CT-DISPOSITION-01.md`.
+- [ ] **Test: Windows ACL iki PID araması R2** — `WP-0230-DL12-ACL-NEG-01-R2` · `DISPATCHED`;yalnız dış kaynak hazırlığıGO,henüzbaşladı0;tamHIGH ve registered0;denetim risk etiketi açık. Kaynak: `docs/records/audits/2026-11/pvg-acl-neg-r2-01/G2-PREPARATION-GO-01.md`.
 
 - [ ] **Test: Windows ACL sekiz bağımsız negatif R1** — `WP-0230-DL12-ACL-NEG-01-R1` · `REWORK`;ilkSTOP0/8 doğrulandı,failedWT/outkorunur. Çevrimdışı kapsam incelemesi UYGUN; R2v1.0HIGH3engel tarihsel; ardılv1.1 teknikREADY, kod/ölçümGO yok. Kaynak: `docs/records/audits/2026-11/pvg-acl-neg-r1-01/FIRST-STOP-CT-DISPOSITION-01.md`.
 
