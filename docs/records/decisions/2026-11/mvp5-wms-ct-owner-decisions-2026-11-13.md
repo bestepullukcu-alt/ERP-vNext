@@ -168,3 +168,86 @@ Kaynak: `docs/records/reviews/MOD-0040-FU02/2026-11-14-f4a52ff2.md` (KOŞULLU). 
 - **XMC-001 onaylı:** MOD-0178 `OutboundAllocationPlanner.cs` (yalnız `WorldAsync` düşüm kuralı) ve gerekirse okuma için
   `OutboundShipmentRepository.cs`'e yalnız eklemeli sorgu. Uygulama MOD-0180 DL-3 içinde (WP-0180-DL3 eki), AC vakası + sabotajla; 0178
   test klasöründe yalnız yeni vaka eklenir, mevcut vakalar değişmez.
+
+## Ek — MOD-0049-FU01 DL-2 UAS bekçisi (Beste, 2026-11-14)
+
+- **XMC-001 onaylı:** `frontend/Diten.Web/tests/unauthorized-surface.test.js` `GATED` haritasına yalnız ekleme dört satır —
+  `MasterData/BusinessPartners/{Index,Details}.cshtml` → `mdm.business-partners.read`, `Create.cshtml` → `mdm.business-partners.create`,
+  `Edit.cshtml` → `mdm.business-partners.update`. DL-2 commit'ine girer. Ders: yeni kiracı ekranı WP'lerine bu bekçi satırı da yazılır.
+
+## Ek — Ali kararları ve bilgileri (2026-11-16, Beste'ye e-posta)
+
+Kaynak: Ali'nin iki e-postası (Beste aktardı, 2026-11-16).
+
+- **MOD-0182 Q-13 (mobilde şirket bilgisi):** Auth token'a `legal_entities` koymuyor. Karar: mobil okutma depo servisindeki bugünkü
+  W-0173-02 kuralıyla başlar — `X-Legal-Entity-Id` başlığı zorunlu, MDM'de kiracının etkin şirketi olarak doğrulanır; kullanıcının şirket
+  üyeliği şimdilik denetlenmez. Üyelik denetimi ileride ayrı Auth işi; geldiğinde listede olmayan başlık 403 `CROSS_LE_FORBIDDEN`
+  (bugünkü sözleşmeyle uyumlu). MOD-0182 paketi sonraki revizyonda Q-13'ü bu kararla kapatır.
+- **MOD-0182 Q-14 + MOD-0178-FU01 Q-5 (rol şablonları):** `warehouse.barcode.*` izinleri ve sevkiyat rollerine iki CRM izni
+  (`crm.account.lookup-validation`, `crm.account-ship-to.read`) ayrı, küçük bir Auth paketiyle; FU31'e eklenmez (FU31 donduruldu), FU31'den
+  sonra gelir. Açık: paketi kim yazar; D-4 (geri çağırma rolleri), A-2 (3PL Operatörü) ve sayım rol şablonu bu pakete girer mi — Ali'ye
+  soruldu.
+- **Görev Merkezi'nde MDM bağlantısı:** evet, bağlanır; Platform ayar satırını merkez ekip ekler, MDM tarafı değişikliği Ali'de; acil değil,
+  MVP-5 sonrasına (backlog).
+- **Auth FU31 (AC-76):** paket donduruldu, Ali onayı bekliyor; onaydan sonra ~44 saat kod; tarih onay günü bildirilecek.
+- **MDM kısa kod kilidi (N-12 / A-18):** Ali kararı (a) ilk kayıt kodundan sonra kalıcı kilit; MOD-0220-FU01 rev 3 (origin/chore/ct/mdm-ct-02,
+  374732e11) incelemeden geçti, Beste onayını bekliyor.
+- **MOD-0290-FU07 (GTIN):** paket onaylı; `GET /product-master/identifiers/{gtin}` pakette; DL-1 başlamadı, tarih bildirilecek (MOD-0182
+  GTIN çözümlemesi buna bağlı).
+- **Q-7 / Q-8 (MOD-0178-FU01):** kapanmış — Q-8 Ali kabulü 13 Kasım (bc503498c), Q-7 CT kararı + sözleşme adımı (WMS-BUNDLE 1.3.0 /
+  WAREHOUSE-OUTBOUND 1.1.0, 2a1ce1c85). Ali'ye bildirildi.
+- **#417 ve #428** main'e merge commit ile girdi (Beste); "Require branches to be up to date" Ali kararıyla kapatılacak; şart: main'e her
+  birleştirmeden sonra tam kontrol, main kırmızıysa birleştirme durur. Açık: MOD-0288 kararsız testi (gerçek yarış, sahip kararı).
+
+## Ek — MOD-0182 Q-14 rol dağılımı ve Görüntüleyici (Beste, 2026-11-16)
+
+- **Rol dağılımı (MOD-0018-FU32 DL-2) uygun:** yeni rol yok; `WarehouseOperator` = scans.create, devices.create, label-prints.read /
+  .create; `WarehouseSupervisor` = operatör + scan-events.read, scan-overrides.approve, devices.*, settings.*, label-templates.*, trace.*;
+  yalnız BARCODE-RFID hakkı olan kiracılarda. Paket §14'teki beş rol önerisi bununla karşılanır (MOD-0182 sahibi teyidi).
+- **Kalite / denetçi rolü gerekmez.**
+- **Görüntüleyici altı okuma anahtarını alır** (scan-events.read, devices.read, settings.read, label-templates.read, label-prints.read,
+  trace.read); yazma anahtarları ve trace.export almaz. Okutma olayı ve izdeki okutan / sorumlu çalışan adı kabul — müşteri / alıcı verisi
+  değil (FU31'den farkı), görev atamalarında zaten görünür (paket §14 notu). Ayrı Auth işi açılmaz.
+
+## Ek — MOD-0012-FU01 DL-2 sözleşme açık noktaları a…i (Beste, 2026-11-17)
+
+Kaynak: WP-0012-FU01-DL2 raporu (dal `ed9fc24bf`, sözleşme `docs/analysis/contracts/tenant-secret-vault.openapi.yaml` LF sha256
+`853ade0e…040a`, x-status DRAFT). Sahip kararı: dokuzu da geliştiricinin bugünkü seçimiyle kalır; sözleşme böyle yazılır. Dondurma CT
+doğrulamasından sonra.
+
+- **a)** Hata zarfında `data`: işleyici retlerinde `null`, kapı / gövde retlerinde (400, 403) `{}` — DL-1 davranışı; tekleştirme ayrı iş.
+- **b)** `previous` = `{ value, secretVersion, validUntil }`; yokken üye yazılmaz (null değil).
+- **c)** Verify + geçiş penceresinde önceki zarf açılamazsa istek bütünüyle 500 / 503; kısmi cevap yok.
+- **d)** `"use": null` = Use (DL-1 TryParse deseni); başka geçersiz değer 400.
+- **e)** `Cache-Control: no-store` hata cevaplarında da var; sözleşmede yalnız 200 için bağlayıcı.
+- **f)** 401 gövdesiz; yazma uçlarında temsilî kullanıcı eksikliği gövdesiz 401, `WWW-Authenticate` yok (DL-1 davranışı).
+- **g)** Resolve gövde üst sınırı 1024 bayt.
+- **h)** Sözleşme testi x-status DRAFT ya da FROZEN kabul eder; dondurmada FROZEN'a çekilir.
+- **i)** Hata kodu → HTTP durumu eşlemesi testte kaynak taramasıyla ölçülür; tek eşleme tablosu ayrı küçük iş.
+
+## Ek — MOD-0178-FU01 DL-3 ülke alanı geri dönüşü (Beste, 2026-11-17)
+
+Kaynak: WP-0178-FU01-DL3 raporu (commit `365dbe851`). Paket, Reference Data `country` kümesi okunamaz ya da boş olduğunda ne olacağını
+söylemiyor. Sahip kararı **A**: ülke normalde yalnız listeden seçilir; küme okunamaz ya da boşsa alan elle yazılabilir olur ve formda uyarı
+görünür. Gerekçe: Reference Data kesintisi çıkış sevkiyatı açılmasını durdurmasın. Paket sonraki revizyonda bu davranışı yazar.
+
+## Ek — İki XMC-001 onayı (Beste, 2026-11-17)
+
+- **MOD-0049-FU01 DL-2:** `frontend/Diten.Web/tests/global-confirm-input-type.test.js` SHOW_INPUT_CALLERS tablosuna yalnız ekleme tek
+  satır `"MasterData/BusinessPartners/index.js": { inputs: 1, typed: 0 }` (Pasifleştir / Etkinleştir gerekçe kutusu yeni çağıran). Ayrı
+  commit, satır kaldırılınca kırmızı sabotajı. Barkod X-10 ve 3PL Perm.Entity emsali.
+- **Inventory test kimliği (MOD-0178 test yardımcısı):** `OutboundTestScenario.cs:162` sipariş satır kimliği 16 bitlik GUID öneki
+  (`[..4]`) yüzünden 200 × 10 satırda koşu başına ≈ %13 çakışıyor → `WavePerformanceTests.AC27_d` / `AC27_b` ara sıra 400
+  (`lines[].orderLineId must be unique`). Bulan: MOD-0179 DL-1 oturumu. Düzeltme yalnız test kodunda (sıra numarası ya da tam GUID),
+  çıkış formu DL-3 oturumunda ayrı commit; ürün kodu değişmez. Main'deki belge PR'larının ara sıra `inventory-tests` kırmızısının muhtemel
+  nedeni.
+- **Sıra:** CT doğrulaması (MOD-0012-FU01 DL-2, MOD-0179 DL-1, MOD-0182 DL-2) MDM DL-2 dala girdikten sonra tek seferde.
+
+## Ek — MVP-4 sahipliği Beste'ye geçti (Beste, 2026-11-17)
+
+- MVP-4 geliştirici hattı (MOD-0188, MOD-0189, MOD-0191) 2026-11-17'de ElikPenco'dan devralındı; sahip **Beste** (merkez). Devir
+  envanteri: PR #445 (`docs/records/audits/2026-11/mvp4-developer-handoff-01/README.md`, main `cd76894cf`). Süreli R8 istisnası:
+  PR #411 (`docs/records/decisions/2026-11/mvp4-r8-time-limited-exception-owner-decision-01.md`, 2026-11-11 … 2026-12-31).
+- Sonuç: MVP-4 pack'lerinde `owner` Beste; pack onaylayıcısı Beste (`bestepullukcu-alt`), yazan ElikPenco (K5) — yazan ≠ onaylayan.
+  ElikPenco devralma süresince yalnız Beste'nin verdiği düzeltme işlerini yapar; merge yetkisi sahipte.
+- İlk uygulama: MOD-0188 #256 (AC-D07 birim modu revizyonu; kararlar D1–D6, PR #450).

@@ -97,3 +97,48 @@ Geliştirici oturumu (WP-0360-FU01-DL1) başlangıç ölçümünde dört XMC-001
   `supplierActorBindings` koleksiyonu + 3 indeks oluşturdu (veri yazılmadı; salt-okunur ölçüm). Sahip kararı: **koleksiyon silinir**
   (önce belge sayısının 0 olduğu doğrulanır). Ders: `WithWebHostBuilder` kopyası izole Mongo ayarını taşımıyor — testler paylaşılan dev
   Mongo'ya hiç açılmamalı.
+
+## Ek — MOD-0360-FU01 kabulü MOD-0140 DL-3 ile (Beste, 2026-11-17)
+
+Kaynak: Cihan'ın MVP-2 devir notu §5 (PR #444, `docs/records/audits/2026-11/mvp2-mvp3-ct-handoff-01/MVP-2-DEVIR.md`). Başarılı bağ
+`onboardingStatus = Approved` ister (F-5); Procurement bu değeri ancak MOD-0140 DL-4'te yazar (S-3'e bağlı, tarihsiz). DL-3 ile yalnız
+"uygun değil → 422" ölçülebilir.
+
+- **Karar A — koşullu kabul:** MOD-0140 DL-3 main'e girince MOD-0360-FU01 kabulü "uygun değil → 422" yolu ölçülerek koşullu verilir;
+  başarılı bağ ölçütü DL-4'e kadar açık kalır ve DL-4 main'e girince ölçülüp kapanır. Test kiracısında Procurement verisine dışarıdan
+  `Approved` yazılmaz (B reddedildi); F-5 değiştirilmez (C reddedildi).
+- **Zarf ↔ sözleşme:** okuyucu hem MOD-0140 yanıt zarfını hem 1.3.0 sözleşme şeklini okur (devir notu önerisi); MOD-0140 §20 kararı
+  gelince sadeleşir.
+
+## Ek — MOD-0360-FU01 r3: MOD-0148 F-2 / F-8 (Ali, 2026-11-24)
+
+Kaynak: Ali'nin Beste'ye cevabı (2026-11-24), r3 taslağına (2026-11-19) ve
+`docs/records/reviews/MOD-0148/2026-11-15-75b33fcb.md` F-2 / F-8'e. Ali MOD-0018 / MOD-0360 sahibidir; XMC-001 izni Ali'den.
+
+- **F-2 — evet:** `supplychain.supplier-portal.read` ve `.submit` otomatik verilmeyen izinler listesine
+  (`ExplicitGrantOnlyPermissions`) girer; varsayılan rol şablonu, tam katalog ve modül eşitlemesi bu izinleri vermez. Bu değişiklik
+  MOD-0360-FU01 DL-2'nin **ilk commit'i** (DL-2.0) olur ve MOD-0148 P4'ten **önce** main'e girer (SQ-17).
+- **F-8 — 403:** listede olmayan servis adı ya da eksik / geçersiz `X-Tenant-Id` için 403; paketteki 401'ler buna göre düzeltilir.
+  Başka kiracıya ait bağ için 404 ve `SUPPLIER_BINDING_NOT_FOUND` kodu (SQ-16).
+- **Ali'nin koşulu:** hiç var olmayan bağ için de tıpatıp aynı cevap (aynı kod, aynı gövde) döner ve bu bir testle gösterilir
+  (pakette AC-29, sabotaj 3; istek başına değişen izleme alanları karşılaştırma dışı).
+- **Sonraki adım:** r3 pakete işlendi; bağımsız inceleme (CT-APR-02) sonrası onay satırı (CT-APR-01) Ali'ye getirilir.
+- **Açık:** SQ-18 — DL-2.0, Bölüm 0.4 S0 kapanışını bekler mi? Öneri: yalnız r3 onayı + XMC-001. Sahip: Beste / Ali.
+- **SQ-18 — KAPANDI (Ali, 2026-11-24; Beste iletti):** DL-2.0, Bölüm 0.4 S0 kapanışını **beklemez**; yalnız r3 onayını
+  (CT-APR-02 + CT-APR-01) ve XMC-001 iznini bekler. Pakette SQ-18 "açık" görünür; bu kayıt onu kapatır, metin bir sonraki
+  revizyonda hizalanır. Ali r3'ü (paket sha256 `068646c1…`) "onaylıyorum" ile onayladı; onay satırı bağımsız inceleme
+  kaydından sonra yazılır.
+
+## Ek — MOD-0360-FU01 r4 onayı ve ara katman izni (Ali, 2026-11-24)
+
+Kaynak: Ali'nin Beste'ye cevabı (2026-11-24).
+
+- **r4 onayı:** paket r4 (sha256 `c6c9fbf1bb8cb730d0e1bccb9929852540f29c230c02cf1b542a3c3f391dc390`) onaylandı (CT-APR-01, onaylayan
+  Ali / GMG-ERP; yazan Beste — yazan ≠ onaylayan).
+- **XMC-001 izni:** Auth `TenantResolutionMiddleware.cs` değişikliği ve **yalnız** `/api/internal/supplier-bindings` önekinde BL-324
+  (DCP-004 §7.4) çelişki 400'ünün uygulanmaması için izin verildi. Bu kayıt r4 incelemesinin
+  (`docs/records/reviews/MOD-0360-FU01/2026-11-24-c6c9fbf1.md`) tek düşük bulgusunu kapatır: paketteki "izin verildi 2026-11-24"
+  ifadesi artık kayıtla desteklenir.
+- **Ali'nin koşulu:** diğer bütün yollarda 400 kuralı aynen kalır ve bu bir testle gösterilir. Pakette karşılığı AC-30'un ara katman
+  tek başına vakaları (kardeş `/api/internal/*` yollar ve önek dışı yollar 400 almaya devam eder; sabotaj 6: muafiyetin
+  `/api/internal`'a genişletilmesi kırmızı). DL-2 kabulünde bu test adıyla ölçülür.

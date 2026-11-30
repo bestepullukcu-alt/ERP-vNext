@@ -83,3 +83,17 @@ Sahip: Beste (MVP-5 WMS CT oturumu `ca7382cf`).
   `services/Diten.InventoryService/src/Diten.InventoryService.Domain/ThirdPartyLogistics/Enums/ThirdPartyEnums.cs` yolu eklenir (yalnız ekleme,
   yorumla; MOD-0182 `scanStepFiles` emsali, 2026-11-13). Paketin kablo adı `Product` (§4.3) aynen kalır; 0179'da `Product` sözcüğü yalnız bu
   dosyada geçer. Satır, eşleme commit'iyle aynı commit'te; sabotaj: hariç satırını kaldır → test kırmızı.
+
+## Ek — DL-1 Perm.Entity satırları (Beste, 2026-11-14)
+
+- **XMC-001 onaylı:** `frontend/Diten.Web/Resources/SharedResource.{en,tr,fr,es,zh,ar,ru}.resx`'e yalnız ekleme üç `Perm.Entity.*`
+  satırı — 3PL kanallar, eşlemeler, iş ortakları (kanonik anahtarı vitest `role-assignments-label-ledger` belirler; yeni fiil yok).
+  Neden: 0179 DL-1 hatta alınınca (`3bc3a6746`) etiket bekçisi 27/28 ("channels, mappings, partners"). Barkod X-10 ve tedarikçi bağı S-1
+  emsali. Uygulama 0179 oturumunda, ayrı küçük commit; vitest 28/28 + sabotaj.
+
+## Ek — T-2 ücret sınırları (Beste, 2026-11-20)
+
+- Natig'in 3PL ücret mutabakatı sınırları bu kayda yazılacaktı (CT kabul kaydı 2026-11-17, MOD-0179 DL-1 notu). Sınır metni depoda yok.
+- **Sahip kararı (Beste, 2026-11-20):** ücret sınırları şimdi yazılmaz; MVP-6 tarafı "sonra yapalım" demişti (sahibin hatırladığı biçimiyle).
+  T-2 aynen geçerli: ücret / fatura mutabakatı v1'de yok, yalnız genişleme noktası var. Sınırlar FU-0179-FEES (v2) paketinde, Treasury bilgi
+  notuyla (FU-0179-TREASURY-NOTE) birlikte yazılır. CT kabul kaydındaki açık madde bu ekle kapanır.
