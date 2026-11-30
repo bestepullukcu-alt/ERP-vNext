@@ -6,7 +6,7 @@ Artifact/ArtifactData aracı bu ortamda yok; kullanıcının verdiği claude.ai 
 
 ## Güncel odak
 
-- **Test:** R2 v1.1 dış kaynak hazırlığı IN_PROGRESS;ayrı işçi PREFLIGHT_OK/BAŞLADI13:57:55UTC bildirdi. TamHIGH ve registered0/bütünlük0;bağımsız kaynak kapanışı ve ayrıölçümGO bekler. SDK/test/mutasyon0. Kaynak: `docs/records/audits/2026-11/pvg-acl-neg-r2-01/G2-PREPARATION-STARTED-01.md`.
+- **Test:** R2 SOURCE-01 tam kaynak kapanışı bağımsız UYGUN/0bulgu;Root benimsedi ve frozen6/ZIP korunuyor. Ordinary dosya/profil/cache/8alan kontrolü eş. IN_PROGRESS;ayrıMEASUREMENTGO ve8çift koşumu henüz yok. Kaynak: `docs/records/audits/2026-11/pvg-acl-neg-r2-01/G2-SOURCE-CLOSURE-CT-01.md`.
 
 - **Belge:** S-86 üreticisinin gerçek require kapısı 0; normal v1.1 prompt kapısı keşif aracının CRLF/Git-LF kaynak hash farkını reddetti. Orijinal Git baytlarıyla dış kopyadan yeni keşif ve üretim araç-sürüm denetimi yapıldı, yöntem bağımsız UYGUN. v1.2 normal kapısı 0; ilk üretici teslimi statik incelemede reddedildi; R1 yalnız aynı PS1 düzeltmesidir. Kayıt: `docs/records/audits/2026-11/pvg-s86-dispatch-01/DOR-UPDATE-02.md`.
 
@@ -47,7 +47,7 @@ Bu özet alt işlerin durumunu sayar; tüm dilimlerin kabul edildiği veya opera
 
 ## Şimdi ve sırada
 
-- [ ] **Test: Windows ACL iki PID araması R2** — `WP-0230-DL12-ACL-NEG-01-R2` · `IN_PROGRESS`;yalnız dış kaynak hazırlığı başladı;bağımsız kapanış ve ayrıMEASUREMENTGO yok. Kaynak: `docs/records/audits/2026-11/pvg-acl-neg-r2-01/G2-PREPARATION-STARTED-01.md`.
+- [ ] **Test: Windows ACL iki PID araması R2** — `WP-0230-DL12-ACL-NEG-01-R2` · `IN_PROGRESS`;SOURCE-01 bağımsız/RootUYGUN,ordinaryönkontrol0;ayrıMEASUREMENTGO bekler,runtime0/8. Kaynak: `docs/records/audits/2026-11/pvg-acl-neg-r2-01/G2-SOURCE-CLOSURE-CT-01.md`.
 
 - [ ] **Test: Windows ACL sekiz bağımsız negatif R1** — `WP-0230-DL12-ACL-NEG-01-R1` · `REWORK`;ilkSTOP0/8 doğrulandı,failedWT/outkorunur. Çevrimdışı kapsam incelemesi UYGUN; R2v1.0HIGH3engel tarihsel; ardılv1.1 kaynak hazırlığıIN_PROGRESS;ölçümGO yok. Kaynak: `docs/records/audits/2026-11/pvg-acl-neg-r1-01/FIRST-STOP-CT-DISPOSITION-01.md`.
 
