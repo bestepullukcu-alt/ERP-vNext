@@ -38,10 +38,16 @@ builder.Services.AddPersistence(builder.Configuration, builder.Environment);
 // InternalApiKey unset → events accumulate, warning + /health/central-audit. After AddApplication (MediatR first).
 builder.Services.AddCentralAudit<ProcurementCentralAuditScope>(builder.Configuration, "Diten.ProcurementService", options => options.RequireEnlistment = true);
 
-// ── Module self-registration: push MOD-0140 manifest to Platform at startup (best-effort, idempotent). ──
+// ── Module self-registration: push the MOD-0140…0145 manifests to Platform at startup (best-effort, idempotent; one
+// provider per module — ModuleRegistrationHostedService pushes each, one module's failure never blocks the others). ──
 builder.Services.Configure<PlatformRegistrationOptions>(builder.Configuration.GetSection(PlatformRegistrationOptions.SectionName));
 builder.Services.AddHttpClient();
 builder.Services.AddSingleton<IModuleManifestProvider, SupplierOnboardingManifestProvider>();
+builder.Services.AddSingleton<IModuleManifestProvider, RequisitionPurchaseOrdersManifestProvider>();
+builder.Services.AddSingleton<IModuleManifestProvider, ReceivingGrnManifestProvider>();
+builder.Services.AddSingleton<IModuleManifestProvider, InvoiceMatchManifestProvider>();
+builder.Services.AddSingleton<IModuleManifestProvider, ContractingManifestProvider>();
+builder.Services.AddSingleton<IModuleManifestProvider, SourcingManifestProvider>();
 builder.Services.AddHostedService<ModuleRegistrationHostedService>();
 
 // ── JWT ───────────────────────────────────────────────────────────────────

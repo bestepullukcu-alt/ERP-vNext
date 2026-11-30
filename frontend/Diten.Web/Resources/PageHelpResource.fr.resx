@@ -2739,4 +2739,220 @@
   <data name="Help.CASEINTAKETRIAGEDETAILS.Step1" xml:space="preserve">
     <value>Vérifiez le statut du brouillon avant de choisir une action. Le triage et l’orientation ne sont pas encore disponibles.</value>
   </data>
+  <data name="Help.REQUISITIONCREATE.Purpose" xml:space="preserve">
+    <value>Créer une demande d'achat avec ses lignes.</value>
+  </data>
+  <data name="Help.REQUISITIONCREATE.Audience" xml:space="preserve">
+    <value>Acheteurs qui émettent des demandes d'achat et gèrent les bons de commande.</value>
+  </data>
+  <data name="Help.REQUISITIONCREATE.Step1Title" xml:space="preserve">
+    <value>Remplir la demande</value>
+  </data>
+  <data name="Help.REQUISITIONCREATE.Step1" xml:space="preserve">
+    <value>Renseignez l'en-tête et au moins une ligne, puis enregistrez. La demande commence à l'état brouillon.</value>
+  </data>
+  <data name="Help.REQUISITIONEDIT.Purpose" xml:space="preserve">
+    <value>Consulter les valeurs enregistrées d'une demande. Une demande ne peut plus être modifiée après sa création.</value>
+  </data>
+  <data name="Help.REQUISITIONEDIT.Audience" xml:space="preserve">
+    <value>Acheteurs qui émettent des demandes d'achat et gèrent les bons de commande.</value>
+  </data>
+  <data name="Help.REQUISITIONEDIT.Step1Title" xml:space="preserve">
+    <value>Vérifier les valeurs</value>
+  </data>
+  <data name="Help.REQUISITIONEDIT.Step1" xml:space="preserve">
+    <value>Les modifications ne sont pas enregistrées ici ; créez une nouvelle demande ou soumettez celle-ci depuis sa page de détail.</value>
+  </data>
+  <data name="Help.REQUISITIONDETAILS.Purpose" xml:space="preserve">
+    <value>Afficher une demande, ses lignes et son statut, et soumettre un brouillon pour approbation.</value>
+  </data>
+  <data name="Help.REQUISITIONDETAILS.Audience" xml:space="preserve">
+    <value>Acheteurs qui émettent des demandes d'achat et gèrent les bons de commande.</value>
+  </data>
+  <data name="Help.REQUISITIONDETAILS.Step1Title" xml:space="preserve">
+    <value>Soumettre le brouillon</value>
+  </data>
+  <data name="Help.REQUISITIONDETAILS.Step1" xml:space="preserve">
+    <value>Si la demande est un brouillon et que vous avez l'autorisation, utilisez Soumettre pour l'envoyer en approbation.</value>
+  </data>
+  <data name="Help.PURCHASEORDERCREATE.Purpose" xml:space="preserve">
+    <value>Créer un bon de commande avec son fournisseur et ses lignes.</value>
+  </data>
+  <data name="Help.PURCHASEORDERCREATE.Audience" xml:space="preserve">
+    <value>Acheteurs qui émettent des demandes d'achat et gèrent les bons de commande.</value>
+  </data>
+  <data name="Help.PURCHASEORDERCREATE.Step1Title" xml:space="preserve">
+    <value>Remplir la commande</value>
+  </data>
+  <data name="Help.PURCHASEORDERCREATE.Step1" xml:space="preserve">
+    <value>Choisissez le fournisseur, renseignez les lignes avec quantités et prix, puis enregistrez. La commande commence à l'état brouillon.</value>
+  </data>
+  <data name="Help.PURCHASEORDEREDIT.Purpose" xml:space="preserve">
+    <value>Consulter les valeurs enregistrées d'un bon de commande. Un bon de commande ne peut plus être modifié après sa création.</value>
+  </data>
+  <data name="Help.PURCHASEORDEREDIT.Audience" xml:space="preserve">
+    <value>Acheteurs qui émettent des demandes d'achat et gèrent les bons de commande.</value>
+  </data>
+  <data name="Help.PURCHASEORDEREDIT.Step1Title" xml:space="preserve">
+    <value>Vérifier les valeurs</value>
+  </data>
+  <data name="Help.PURCHASEORDEREDIT.Step1" xml:space="preserve">
+    <value>Les modifications ne sont pas enregistrées ici ; créez une nouvelle commande ou approuvez celle-ci depuis sa page de détail.</value>
+  </data>
+  <data name="Help.PURCHASEORDERDETAILS.Purpose" xml:space="preserve">
+    <value>Afficher un bon de commande, ses lignes et son statut, et approuver une commande brouillon.</value>
+  </data>
+  <data name="Help.PURCHASEORDERDETAILS.Audience" xml:space="preserve">
+    <value>Acheteurs qui émettent des demandes d'achat et gèrent les bons de commande.</value>
+  </data>
+  <data name="Help.PURCHASEORDERDETAILS.Step1Title" xml:space="preserve">
+    <value>Approuver le brouillon</value>
+  </data>
+  <data name="Help.PURCHASEORDERDETAILS.Step1" xml:space="preserve">
+    <value>Si la commande est un brouillon et que vous avez l'autorisation, utilisez Approuver pour la valider.</value>
+  </data>
+  <data name="Help.GRNCREATE.Purpose" xml:space="preserve">
+    <value>Enregistrer une réception de marchandises sur un bon de commande et la comptabiliser en stock.</value>
+  </data>
+  <data name="Help.GRNCREATE.Audience" xml:space="preserve">
+    <value>Personnel de réception et d'entrepôt qui enregistre les réceptions de marchandises.</value>
+  </data>
+  <data name="Help.GRNCREATE.Step1Title" xml:space="preserve">
+    <value>Enregistrer la réception</value>
+  </data>
+  <data name="Help.GRNCREATE.Step1" xml:space="preserve">
+    <value>Sélectionnez le bon de commande, l'entrepôt et l'emplacement, renseignez la quantité reçue de chaque ligne, puis enregistrez.</value>
+  </data>
+  <data name="Help.GRNEDIT.Purpose" xml:space="preserve">
+    <value>Consulter les valeurs enregistrées d'une réception. Une réception comptabilisée se corrige par contre-passation, pas par modification.</value>
+  </data>
+  <data name="Help.GRNEDIT.Audience" xml:space="preserve">
+    <value>Personnel de réception et d'entrepôt qui enregistre les réceptions de marchandises.</value>
+  </data>
+  <data name="Help.GRNEDIT.Step1Title" xml:space="preserve">
+    <value>Vérifier les valeurs</value>
+  </data>
+  <data name="Help.GRNEDIT.Step1" xml:space="preserve">
+    <value>Les modifications ne sont pas enregistrées ici ; pour corriger une réception comptabilisée, contre-passez-la depuis sa page de détail.</value>
+  </data>
+  <data name="Help.GRNDETAILS.Purpose" xml:space="preserve">
+    <value>Afficher une réception, ses lignes et son statut de comptabilisation, et contre-passer une réception comptabilisée.</value>
+  </data>
+  <data name="Help.GRNDETAILS.Audience" xml:space="preserve">
+    <value>Personnel de réception et d'entrepôt qui enregistre les réceptions de marchandises.</value>
+  </data>
+  <data name="Help.GRNDETAILS.Step1Title" xml:space="preserve">
+    <value>Contre-passer si nécessaire</value>
+  </data>
+  <data name="Help.GRNDETAILS.Step1" xml:space="preserve">
+    <value>La contre-passation enregistre un mouvement de stock inverse et est irréversible ; utilisez-la uniquement pour corriger une réception comptabilisée.</value>
+  </data>
+  <data name="Help.INVOICEMATCHCREATE.Purpose" xml:space="preserve">
+    <value>Saisir une facture fournisseur avec ses lignes pour le rapprochement à trois voies.</value>
+  </data>
+  <data name="Help.INVOICEMATCHCREATE.Audience" xml:space="preserve">
+    <value>Comptabilité fournisseurs et acheteurs qui contrôlent les factures fournisseurs.</value>
+  </data>
+  <data name="Help.INVOICEMATCHCREATE.Step1Title" xml:space="preserve">
+    <value>Saisir la facture</value>
+  </data>
+  <data name="Help.INVOICEMATCHCREATE.Step1" xml:space="preserve">
+    <value>Renseignez l'en-tête et les lignes de la facture, puis enregistrez. Lancez le rapprochement depuis le détail de la facture.</value>
+  </data>
+  <data name="Help.INVOICEMATCHEDIT.Purpose" xml:space="preserve">
+    <value>Consulter les valeurs enregistrées d'une facture. Une facture se corrige par un nouveau rapprochement ou en résolvant son exception, pas par modification.</value>
+  </data>
+  <data name="Help.INVOICEMATCHEDIT.Audience" xml:space="preserve">
+    <value>Comptabilité fournisseurs et acheteurs qui contrôlent les factures fournisseurs.</value>
+  </data>
+  <data name="Help.INVOICEMATCHEDIT.Step1Title" xml:space="preserve">
+    <value>Vérifier les valeurs</value>
+  </data>
+  <data name="Help.INVOICEMATCHEDIT.Step1" xml:space="preserve">
+    <value>Les modifications ne sont pas enregistrées ici ; ouvrez le détail de la facture pour lancer le rapprochement ou résoudre son exception.</value>
+  </data>
+  <data name="Help.INVOICEMATCHDETAILS.Purpose" xml:space="preserve">
+    <value>Afficher une facture, son résultat de rapprochement à trois voies avec la commande et la réception, et toute exception ouverte.</value>
+  </data>
+  <data name="Help.INVOICEMATCHDETAILS.Audience" xml:space="preserve">
+    <value>Comptabilité fournisseurs et acheteurs qui contrôlent les factures fournisseurs.</value>
+  </data>
+  <data name="Help.INVOICEMATCHDETAILS.Step1Title" xml:space="preserve">
+    <value>Rapprocher et résoudre</value>
+  </data>
+  <data name="Help.INVOICEMATCHDETAILS.Step1" xml:space="preserve">
+    <value>Lancez le rapprochement pour comparer facture, commande et réception ; si une exception est ouverte, résolvez-la après avoir vérifié l'écart.</value>
+  </data>
+  <data name="Help.CONTRACTCREATE.Purpose" xml:space="preserve">
+    <value>Créer un contrat fournisseur avec ses conditions et ses clauses.</value>
+  </data>
+  <data name="Help.CONTRACTCREATE.Audience" xml:space="preserve">
+    <value>Acheteurs qui gèrent les contrats fournisseurs.</value>
+  </data>
+  <data name="Help.CONTRACTCREATE.Step1Title" xml:space="preserve">
+    <value>Remplir le contrat</value>
+  </data>
+  <data name="Help.CONTRACTCREATE.Step1" xml:space="preserve">
+    <value>Renseignez le fournisseur, les dates de validité et les conditions, ajoutez des clauses de la bibliothèque, puis enregistrez. Le contrat commence à l'état brouillon.</value>
+  </data>
+  <data name="Help.CONTRACTEDIT.Purpose" xml:space="preserve">
+    <value>Modifier les conditions et les clauses d'un contrat brouillon.</value>
+  </data>
+  <data name="Help.CONTRACTEDIT.Audience" xml:space="preserve">
+    <value>Acheteurs qui gèrent les contrats fournisseurs.</value>
+  </data>
+  <data name="Help.CONTRACTEDIT.Step1Title" xml:space="preserve">
+    <value>Modifier le brouillon</value>
+  </data>
+  <data name="Help.CONTRACTEDIT.Step1" xml:space="preserve">
+    <value>Seul un contrat brouillon peut être modifié ; un contrat actif se gère par ses actions de cycle de vie sur la page de détail.</value>
+  </data>
+  <data name="Help.CONTRACTDETAILS.Purpose" xml:space="preserve">
+    <value>Afficher un contrat, ses clauses et son statut, et l'activer ou le résilier.</value>
+  </data>
+  <data name="Help.CONTRACTDETAILS.Audience" xml:space="preserve">
+    <value>Acheteurs qui gèrent les contrats fournisseurs.</value>
+  </data>
+  <data name="Help.CONTRACTDETAILS.Step1Title" xml:space="preserve">
+    <value>Gérer le cycle de vie</value>
+  </data>
+  <data name="Help.CONTRACTDETAILS.Step1" xml:space="preserve">
+    <value>Activez un contrat brouillon ou en revue, ou résiliez un contrat actif. La résiliation est irréversible.</value>
+  </data>
+  <data name="Help.SOURCINGCREATE.Purpose" xml:space="preserve">
+    <value>Créer une demande de prix ou un appel d'offres avec ses lignes.</value>
+  </data>
+  <data name="Help.SOURCINGCREATE.Audience" xml:space="preserve">
+    <value>Acheteurs qui mènent les appels d'offres et demandes de prix.</value>
+  </data>
+  <data name="Help.SOURCINGCREATE.Step1Title" xml:space="preserve">
+    <value>Remplir l'événement</value>
+  </data>
+  <data name="Help.SOURCINGCREATE.Step1" xml:space="preserve">
+    <value>Choisissez le type, renseignez les lignes et la date limite, puis enregistrez. L'événement commence à l'état brouillon.</value>
+  </data>
+  <data name="Help.SOURCINGEDIT.Purpose" xml:space="preserve">
+    <value>Consulter les valeurs enregistrées d'un événement de sourcing. Un événement se gère par publication, soumissions et attribution, pas par modification.</value>
+  </data>
+  <data name="Help.SOURCINGEDIT.Audience" xml:space="preserve">
+    <value>Acheteurs qui mènent les appels d'offres et demandes de prix.</value>
+  </data>
+  <data name="Help.SOURCINGEDIT.Step1Title" xml:space="preserve">
+    <value>Vérifier les valeurs</value>
+  </data>
+  <data name="Help.SOURCINGEDIT.Step1" xml:space="preserve">
+    <value>Les modifications ne sont pas enregistrées ici ; ouvrez le détail de l'événement pour le publier, saisir des offres ou l'attribuer.</value>
+  </data>
+  <data name="Help.SOURCINGDETAILS.Purpose" xml:space="preserve">
+    <value>Afficher un événement de sourcing, ses offres et son statut, et le publier, saisir des offres ou l'attribuer.</value>
+  </data>
+  <data name="Help.SOURCINGDETAILS.Audience" xml:space="preserve">
+    <value>Acheteurs qui mènent les appels d'offres et demandes de prix.</value>
+  </data>
+  <data name="Help.SOURCINGDETAILS.Step1Title" xml:space="preserve">
+    <value>Mener l'événement</value>
+  </data>
+  <data name="Help.SOURCINGDETAILS.Step1" xml:space="preserve">
+    <value>Publiez un brouillon, saisissez les offres des fournisseurs pendant sa publication, puis attribuez l'offre retenue. L'attribution est irréversible.</value>
+  </data>
 </root>

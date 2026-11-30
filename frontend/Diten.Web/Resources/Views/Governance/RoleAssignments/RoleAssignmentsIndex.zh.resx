@@ -166,6 +166,11 @@
   <data name="ActionVerb_Withdraw" xml:space="preserve"><value>撤回</value></data>
   <data name="ActionVerb_Write" xml:space="preserve"><value>写入</value></data>
   <data name="ActionVerb_WriteValue" xml:space="preserve"><value>写入值</value></data>
+  <data name="ActionVerb_Award" xml:space="preserve"><value>授标</value></data>
+  <data name="ActionVerb_Bid" xml:space="preserve"><value>投标</value></data>
+  <data name="ActionVerb_Match" xml:space="preserve"><value>匹配</value></data>
+  <data name="ActionVerb_ResolveException" xml:space="preserve"><value>处理异常</value></data>
+  <data name="ActionVerb_Reverse" xml:space="preserve"><value>冲销</value></data>
   <data name="KeyHint_CrmVisitPlanReadAll" xml:space="preserve"><value>整个租户：还允许此角色为其他代表计划、应用和重新计划拜访。</value></data>
   <data name="KeyHint_CrmPlannedVisitReadAll" xml:space="preserve"><value>整个租户：将此角色对计划拜访和拜访报告的现有写入权限扩展到整个租户。</value></data>
   <data name="KeyHint_PlatformTasksUpdate" xml:space="preserve"><value>此权限还允许：

@@ -2739,4 +2739,220 @@
   <data name="Help.CASEINTAKETRIAGEDETAILS.Step1" xml:space="preserve">
     <value>Проверьте статус черновика перед выбором действия. Триаж и маршрутизация пока недоступны.</value>
   </data>
+  <data name="Help.REQUISITIONCREATE.Purpose" xml:space="preserve">
+    <value>Создание заявки на закупку с её строками.</value>
+  </data>
+  <data name="Help.REQUISITIONCREATE.Audience" xml:space="preserve">
+    <value>Сотрудники закупок, которые создают заявки и ведут заказы на закупку.</value>
+  </data>
+  <data name="Help.REQUISITIONCREATE.Step1Title" xml:space="preserve">
+    <value>Заполните заявку</value>
+  </data>
+  <data name="Help.REQUISITIONCREATE.Step1" xml:space="preserve">
+    <value>Заполните заголовок и хотя бы одну строку, затем сохраните. Заявка создаётся как черновик.</value>
+  </data>
+  <data name="Help.REQUISITIONEDIT.Purpose" xml:space="preserve">
+    <value>Просмотр сохранённых значений заявки. После создания заявку изменить нельзя.</value>
+  </data>
+  <data name="Help.REQUISITIONEDIT.Audience" xml:space="preserve">
+    <value>Сотрудники закупок, которые создают заявки и ведут заказы на закупку.</value>
+  </data>
+  <data name="Help.REQUISITIONEDIT.Step1Title" xml:space="preserve">
+    <value>Проверьте значения</value>
+  </data>
+  <data name="Help.REQUISITIONEDIT.Step1" xml:space="preserve">
+    <value>Изменения здесь не сохраняются; создайте новую заявку или отправьте эту со страницы сведений.</value>
+  </data>
+  <data name="Help.REQUISITIONDETAILS.Purpose" xml:space="preserve">
+    <value>Просмотр заявки, её строк и статуса; отправка черновика на согласование.</value>
+  </data>
+  <data name="Help.REQUISITIONDETAILS.Audience" xml:space="preserve">
+    <value>Сотрудники закупок, которые создают заявки и ведут заказы на закупку.</value>
+  </data>
+  <data name="Help.REQUISITIONDETAILS.Step1Title" xml:space="preserve">
+    <value>Отправьте черновик</value>
+  </data>
+  <data name="Help.REQUISITIONDETAILS.Step1" xml:space="preserve">
+    <value>Если заявка в статусе черновика и у вас есть разрешение, нажмите «Отправить», чтобы направить её на согласование.</value>
+  </data>
+  <data name="Help.PURCHASEORDERCREATE.Purpose" xml:space="preserve">
+    <value>Создание заказа на закупку с поставщиком и строками.</value>
+  </data>
+  <data name="Help.PURCHASEORDERCREATE.Audience" xml:space="preserve">
+    <value>Сотрудники закупок, которые создают заявки и ведут заказы на закупку.</value>
+  </data>
+  <data name="Help.PURCHASEORDERCREATE.Step1Title" xml:space="preserve">
+    <value>Заполните заказ</value>
+  </data>
+  <data name="Help.PURCHASEORDERCREATE.Step1" xml:space="preserve">
+    <value>Выберите поставщика, заполните строки с количествами и ценами, затем сохраните. Заказ создаётся как черновик.</value>
+  </data>
+  <data name="Help.PURCHASEORDEREDIT.Purpose" xml:space="preserve">
+    <value>Просмотр сохранённых значений заказа на закупку. После создания заказ изменить нельзя.</value>
+  </data>
+  <data name="Help.PURCHASEORDEREDIT.Audience" xml:space="preserve">
+    <value>Сотрудники закупок, которые создают заявки и ведут заказы на закупку.</value>
+  </data>
+  <data name="Help.PURCHASEORDEREDIT.Step1Title" xml:space="preserve">
+    <value>Проверьте значения</value>
+  </data>
+  <data name="Help.PURCHASEORDEREDIT.Step1" xml:space="preserve">
+    <value>Изменения здесь не сохраняются; создайте новый заказ или утвердите этот со страницы сведений.</value>
+  </data>
+  <data name="Help.PURCHASEORDERDETAILS.Purpose" xml:space="preserve">
+    <value>Просмотр заказа на закупку, его строк и статуса; утверждение черновика.</value>
+  </data>
+  <data name="Help.PURCHASEORDERDETAILS.Audience" xml:space="preserve">
+    <value>Сотрудники закупок, которые создают заявки и ведут заказы на закупку.</value>
+  </data>
+  <data name="Help.PURCHASEORDERDETAILS.Step1Title" xml:space="preserve">
+    <value>Утвердите черновик</value>
+  </data>
+  <data name="Help.PURCHASEORDERDETAILS.Step1" xml:space="preserve">
+    <value>Если заказ в статусе черновика и у вас есть разрешение, нажмите «Утвердить», чтобы выпустить его.</value>
+  </data>
+  <data name="Help.GRNCREATE.Purpose" xml:space="preserve">
+    <value>Регистрация поступления товаров по заказу на закупку с проводкой в запасы.</value>
+  </data>
+  <data name="Help.GRNCREATE.Audience" xml:space="preserve">
+    <value>Сотрудники приёмки и склада, которые регистрируют поступление товаров.</value>
+  </data>
+  <data name="Help.GRNCREATE.Step1Title" xml:space="preserve">
+    <value>Зарегистрируйте приёмку</value>
+  </data>
+  <data name="Help.GRNCREATE.Step1" xml:space="preserve">
+    <value>Выберите заказ на закупку, склад и место хранения, укажите полученное количество по каждой строке и сохраните.</value>
+  </data>
+  <data name="Help.GRNEDIT.Purpose" xml:space="preserve">
+    <value>Просмотр сохранённых значений приёмки. Проведённая приёмка исправляется сторнированием, а не редактированием.</value>
+  </data>
+  <data name="Help.GRNEDIT.Audience" xml:space="preserve">
+    <value>Сотрудники приёмки и склада, которые регистрируют поступление товаров.</value>
+  </data>
+  <data name="Help.GRNEDIT.Step1Title" xml:space="preserve">
+    <value>Проверьте значения</value>
+  </data>
+  <data name="Help.GRNEDIT.Step1" xml:space="preserve">
+    <value>Изменения здесь не сохраняются; чтобы исправить проведённую приёмку, сторнируйте её со страницы сведений.</value>
+  </data>
+  <data name="Help.GRNDETAILS.Purpose" xml:space="preserve">
+    <value>Просмотр приёмки, её строк и статуса проводки; сторнирование проведённой приёмки.</value>
+  </data>
+  <data name="Help.GRNDETAILS.Audience" xml:space="preserve">
+    <value>Сотрудники приёмки и склада, которые регистрируют поступление товаров.</value>
+  </data>
+  <data name="Help.GRNDETAILS.Step1Title" xml:space="preserve">
+    <value>Сторнируйте при необходимости</value>
+  </data>
+  <data name="Help.GRNDETAILS.Step1" xml:space="preserve">
+    <value>Сторнирование создаёт обратное движение запасов и не может быть отменено; используйте его только для исправления проведённой приёмки.</value>
+  </data>
+  <data name="Help.INVOICEMATCHCREATE.Purpose" xml:space="preserve">
+    <value>Ввод счёта поставщика со строками для трёхстороннего сопоставления.</value>
+  </data>
+  <data name="Help.INVOICEMATCHCREATE.Audience" xml:space="preserve">
+    <value>Сотрудники расчётов с поставщиками и закупок, которые проверяют счета поставщиков.</value>
+  </data>
+  <data name="Help.INVOICEMATCHCREATE.Step1Title" xml:space="preserve">
+    <value>Введите счёт</value>
+  </data>
+  <data name="Help.INVOICEMATCHCREATE.Step1" xml:space="preserve">
+    <value>Заполните заголовок и строки счёта, затем сохраните. Запустите сопоставление из сведений о счёте.</value>
+  </data>
+  <data name="Help.INVOICEMATCHEDIT.Purpose" xml:space="preserve">
+    <value>Просмотр сохранённых значений счёта. Счёт исправляется повторным сопоставлением или устранением исключения, а не редактированием.</value>
+  </data>
+  <data name="Help.INVOICEMATCHEDIT.Audience" xml:space="preserve">
+    <value>Сотрудники расчётов с поставщиками и закупок, которые проверяют счета поставщиков.</value>
+  </data>
+  <data name="Help.INVOICEMATCHEDIT.Step1Title" xml:space="preserve">
+    <value>Проверьте значения</value>
+  </data>
+  <data name="Help.INVOICEMATCHEDIT.Step1" xml:space="preserve">
+    <value>Изменения здесь не сохраняются; откройте сведения о счёте, чтобы запустить сопоставление или устранить исключение.</value>
+  </data>
+  <data name="Help.INVOICEMATCHDETAILS.Purpose" xml:space="preserve">
+    <value>Просмотр счёта, результата его трёхстороннего сопоставления с заказом и приёмкой и открытых исключений.</value>
+  </data>
+  <data name="Help.INVOICEMATCHDETAILS.Audience" xml:space="preserve">
+    <value>Сотрудники расчётов с поставщиками и закупок, которые проверяют счета поставщиков.</value>
+  </data>
+  <data name="Help.INVOICEMATCHDETAILS.Step1Title" xml:space="preserve">
+    <value>Сопоставьте и устраните</value>
+  </data>
+  <data name="Help.INVOICEMATCHDETAILS.Step1" xml:space="preserve">
+    <value>Запустите сопоставление, чтобы сравнить счёт, заказ и приёмку; если есть открытое исключение, устраните его после проверки расхождения.</value>
+  </data>
+  <data name="Help.CONTRACTCREATE.Purpose" xml:space="preserve">
+    <value>Создание договора с поставщиком с условиями и пунктами.</value>
+  </data>
+  <data name="Help.CONTRACTCREATE.Audience" xml:space="preserve">
+    <value>Сотрудники закупок, которые ведут договоры с поставщиками.</value>
+  </data>
+  <data name="Help.CONTRACTCREATE.Step1Title" xml:space="preserve">
+    <value>Заполните договор</value>
+  </data>
+  <data name="Help.CONTRACTCREATE.Step1" xml:space="preserve">
+    <value>Укажите поставщика, сроки действия и условия, добавьте пункты из библиотеки и сохраните. Договор создаётся как черновик.</value>
+  </data>
+  <data name="Help.CONTRACTEDIT.Purpose" xml:space="preserve">
+    <value>Изменение условий и пунктов договора в статусе черновика.</value>
+  </data>
+  <data name="Help.CONTRACTEDIT.Audience" xml:space="preserve">
+    <value>Сотрудники закупок, которые ведут договоры с поставщиками.</value>
+  </data>
+  <data name="Help.CONTRACTEDIT.Step1Title" xml:space="preserve">
+    <value>Измените черновик</value>
+  </data>
+  <data name="Help.CONTRACTEDIT.Step1" xml:space="preserve">
+    <value>Изменить можно только черновик договора; действующий договор управляется действиями жизненного цикла на странице сведений.</value>
+  </data>
+  <data name="Help.CONTRACTDETAILS.Purpose" xml:space="preserve">
+    <value>Просмотр договора, его пунктов и статуса; активация или расторжение.</value>
+  </data>
+  <data name="Help.CONTRACTDETAILS.Audience" xml:space="preserve">
+    <value>Сотрудники закупок, которые ведут договоры с поставщиками.</value>
+  </data>
+  <data name="Help.CONTRACTDETAILS.Step1Title" xml:space="preserve">
+    <value>Управляйте жизненным циклом</value>
+  </data>
+  <data name="Help.CONTRACTDETAILS.Step1" xml:space="preserve">
+    <value>Активируйте черновик или договор на рассмотрении либо расторгните действующий. Расторжение отменить нельзя.</value>
+  </data>
+  <data name="Help.SOURCINGCREATE.Purpose" xml:space="preserve">
+    <value>Создание запроса котировок или предложений со строками.</value>
+  </data>
+  <data name="Help.SOURCINGCREATE.Audience" xml:space="preserve">
+    <value>Сотрудники закупок, которые проводят запросы котировок и предложений.</value>
+  </data>
+  <data name="Help.SOURCINGCREATE.Step1Title" xml:space="preserve">
+    <value>Заполните событие</value>
+  </data>
+  <data name="Help.SOURCINGCREATE.Step1" xml:space="preserve">
+    <value>Выберите тип, заполните строки и крайний срок, затем сохраните. Событие создаётся как черновик.</value>
+  </data>
+  <data name="Help.SOURCINGEDIT.Purpose" xml:space="preserve">
+    <value>Просмотр сохранённых значений события закупки. Событие управляется публикацией, предложениями и присуждением, а не редактированием.</value>
+  </data>
+  <data name="Help.SOURCINGEDIT.Audience" xml:space="preserve">
+    <value>Сотрудники закупок, которые проводят запросы котировок и предложений.</value>
+  </data>
+  <data name="Help.SOURCINGEDIT.Step1Title" xml:space="preserve">
+    <value>Проверьте значения</value>
+  </data>
+  <data name="Help.SOURCINGEDIT.Step1" xml:space="preserve">
+    <value>Изменения здесь не сохраняются; откройте сведения о событии, чтобы опубликовать его, внести предложения или присудить.</value>
+  </data>
+  <data name="Help.SOURCINGDETAILS.Purpose" xml:space="preserve">
+    <value>Просмотр события закупки, предложений и статуса; публикация, ввод предложений или присуждение.</value>
+  </data>
+  <data name="Help.SOURCINGDETAILS.Audience" xml:space="preserve">
+    <value>Сотрудники закупок, которые проводят запросы котировок и предложений.</value>
+  </data>
+  <data name="Help.SOURCINGDETAILS.Step1Title" xml:space="preserve">
+    <value>Проведите событие</value>
+  </data>
+  <data name="Help.SOURCINGDETAILS.Step1" xml:space="preserve">
+    <value>Опубликуйте черновик, вносите предложения поставщиков, пока оно опубликовано, затем присудите выигравшее предложение. Присуждение отменить нельзя.</value>
+  </data>
 </root>

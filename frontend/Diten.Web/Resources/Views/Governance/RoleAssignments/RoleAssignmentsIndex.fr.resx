@@ -166,6 +166,11 @@
   <data name="ActionVerb_Withdraw" xml:space="preserve"><value>Retirer la demande</value></data>
   <data name="ActionVerb_Write" xml:space="preserve"><value>Écrire</value></data>
   <data name="ActionVerb_WriteValue" xml:space="preserve"><value>Saisir la valeur</value></data>
+  <data name="ActionVerb_Award" xml:space="preserve"><value>Attribuer</value></data>
+  <data name="ActionVerb_Bid" xml:space="preserve"><value>Soumissionner</value></data>
+  <data name="ActionVerb_Match" xml:space="preserve"><value>Rapprocher</value></data>
+  <data name="ActionVerb_ResolveException" xml:space="preserve"><value>Résoudre l'exception</value></data>
+  <data name="ActionVerb_Reverse" xml:space="preserve"><value>Contre-passer</value></data>
   <data name="KeyHint_CrmVisitPlanReadAll" xml:space="preserve"><value>Tout le locataire : permet aussi à ce rôle de planifier, d'appliquer et de replanifier des visites pour d'autres représentants.</value></data>
   <data name="KeyHint_CrmPlannedVisitReadAll" xml:space="preserve"><value>Tout le locataire : étend à tout le locataire les autorisations d'écriture existantes de ce rôle sur les visites planifiées et les rapports de visite.</value></data>
   <data name="KeyHint_PlatformTasksUpdate" xml:space="preserve"><value>Cette autorisation permet aussi de :

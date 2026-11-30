@@ -2739,4 +2739,220 @@
   <data name="Help.CASEINTAKETRIAGEDETAILS.Step1" xml:space="preserve">
     <value>Review the draft’s status before choosing an action. Triage and routing are not yet available.</value>
   </data>
+  <data name="Help.REQUISITIONCREATE.Purpose" xml:space="preserve">
+    <value>Create a purchase requisition with its lines.</value>
+  </data>
+  <data name="Help.REQUISITIONCREATE.Audience" xml:space="preserve">
+    <value>Purchasing staff who raise requisitions and manage purchase orders.</value>
+  </data>
+  <data name="Help.REQUISITIONCREATE.Step1Title" xml:space="preserve">
+    <value>Fill in the requisition</value>
+  </data>
+  <data name="Help.REQUISITIONCREATE.Step1" xml:space="preserve">
+    <value>Fill in the header and at least one line, then save. The requisition starts as a draft.</value>
+  </data>
+  <data name="Help.REQUISITIONEDIT.Purpose" xml:space="preserve">
+    <value>Review the saved values of a requisition. A requisition cannot be changed after it is created.</value>
+  </data>
+  <data name="Help.REQUISITIONEDIT.Audience" xml:space="preserve">
+    <value>Purchasing staff who raise requisitions and manage purchase orders.</value>
+  </data>
+  <data name="Help.REQUISITIONEDIT.Step1Title" xml:space="preserve">
+    <value>Check the values</value>
+  </data>
+  <data name="Help.REQUISITIONEDIT.Step1" xml:space="preserve">
+    <value>Changes are not saved here; create a new requisition or submit this one from its details page.</value>
+  </data>
+  <data name="Help.REQUISITIONDETAILS.Purpose" xml:space="preserve">
+    <value>View a requisition, its lines and status, and submit a draft for approval.</value>
+  </data>
+  <data name="Help.REQUISITIONDETAILS.Audience" xml:space="preserve">
+    <value>Purchasing staff who raise requisitions and manage purchase orders.</value>
+  </data>
+  <data name="Help.REQUISITIONDETAILS.Step1Title" xml:space="preserve">
+    <value>Submit the draft</value>
+  </data>
+  <data name="Help.REQUISITIONDETAILS.Step1" xml:space="preserve">
+    <value>When the requisition is a draft and you have the permission, use Submit to send it for approval.</value>
+  </data>
+  <data name="Help.PURCHASEORDERCREATE.Purpose" xml:space="preserve">
+    <value>Create a purchase order with its supplier and lines.</value>
+  </data>
+  <data name="Help.PURCHASEORDERCREATE.Audience" xml:space="preserve">
+    <value>Purchasing staff who raise requisitions and manage purchase orders.</value>
+  </data>
+  <data name="Help.PURCHASEORDERCREATE.Step1Title" xml:space="preserve">
+    <value>Fill in the order</value>
+  </data>
+  <data name="Help.PURCHASEORDERCREATE.Step1" xml:space="preserve">
+    <value>Choose the supplier, fill in the lines with quantities and prices, then save. The order starts as a draft.</value>
+  </data>
+  <data name="Help.PURCHASEORDEREDIT.Purpose" xml:space="preserve">
+    <value>Review the saved values of a purchase order. A purchase order cannot be changed after it is created.</value>
+  </data>
+  <data name="Help.PURCHASEORDEREDIT.Audience" xml:space="preserve">
+    <value>Purchasing staff who raise requisitions and manage purchase orders.</value>
+  </data>
+  <data name="Help.PURCHASEORDEREDIT.Step1Title" xml:space="preserve">
+    <value>Check the values</value>
+  </data>
+  <data name="Help.PURCHASEORDEREDIT.Step1" xml:space="preserve">
+    <value>Changes are not saved here; create a new order or approve this one from its details page.</value>
+  </data>
+  <data name="Help.PURCHASEORDERDETAILS.Purpose" xml:space="preserve">
+    <value>View a purchase order, its lines and status, and approve a draft order.</value>
+  </data>
+  <data name="Help.PURCHASEORDERDETAILS.Audience" xml:space="preserve">
+    <value>Purchasing staff who raise requisitions and manage purchase orders.</value>
+  </data>
+  <data name="Help.PURCHASEORDERDETAILS.Step1Title" xml:space="preserve">
+    <value>Approve the draft</value>
+  </data>
+  <data name="Help.PURCHASEORDERDETAILS.Step1" xml:space="preserve">
+    <value>When the order is a draft and you have the permission, use Approve to release it.</value>
+  </data>
+  <data name="Help.GRNCREATE.Purpose" xml:space="preserve">
+    <value>Record a goods receipt against a purchase order and post it to inventory.</value>
+  </data>
+  <data name="Help.GRNCREATE.Audience" xml:space="preserve">
+    <value>Receiving and warehouse staff who record goods receipts.</value>
+  </data>
+  <data name="Help.GRNCREATE.Step1Title" xml:space="preserve">
+    <value>Record the receipt</value>
+  </data>
+  <data name="Help.GRNCREATE.Step1" xml:space="preserve">
+    <value>Select the purchase order, warehouse and location, fill in the received quantity of each line, then save.</value>
+  </data>
+  <data name="Help.GRNEDIT.Purpose" xml:space="preserve">
+    <value>Review the saved values of a goods receipt. A posted receipt is corrected by reversal, not by editing.</value>
+  </data>
+  <data name="Help.GRNEDIT.Audience" xml:space="preserve">
+    <value>Receiving and warehouse staff who record goods receipts.</value>
+  </data>
+  <data name="Help.GRNEDIT.Step1Title" xml:space="preserve">
+    <value>Check the values</value>
+  </data>
+  <data name="Help.GRNEDIT.Step1" xml:space="preserve">
+    <value>Changes are not saved here; to correct a posted receipt, reverse it from its details page.</value>
+  </data>
+  <data name="Help.GRNDETAILS.Purpose" xml:space="preserve">
+    <value>View a goods receipt, its lines and posting status, and reverse a posted receipt.</value>
+  </data>
+  <data name="Help.GRNDETAILS.Audience" xml:space="preserve">
+    <value>Receiving and warehouse staff who record goods receipts.</value>
+  </data>
+  <data name="Help.GRNDETAILS.Step1Title" xml:space="preserve">
+    <value>Reverse if needed</value>
+  </data>
+  <data name="Help.GRNDETAILS.Step1" xml:space="preserve">
+    <value>Reverse posts a reversing inventory movement and cannot be undone; use it only to correct a posted receipt.</value>
+  </data>
+  <data name="Help.INVOICEMATCHCREATE.Purpose" xml:space="preserve">
+    <value>Capture a supplier invoice with its lines for 3-way matching.</value>
+  </data>
+  <data name="Help.INVOICEMATCHCREATE.Audience" xml:space="preserve">
+    <value>Accounts payable and purchasing staff who check supplier invoices.</value>
+  </data>
+  <data name="Help.INVOICEMATCHCREATE.Step1Title" xml:space="preserve">
+    <value>Capture the invoice</value>
+  </data>
+  <data name="Help.INVOICEMATCHCREATE.Step1" xml:space="preserve">
+    <value>Fill in the invoice header and lines, then save. Run the match from the invoice details.</value>
+  </data>
+  <data name="Help.INVOICEMATCHEDIT.Purpose" xml:space="preserve">
+    <value>Review the saved values of an invoice. An invoice is corrected by re-matching or resolving its exception, not by editing.</value>
+  </data>
+  <data name="Help.INVOICEMATCHEDIT.Audience" xml:space="preserve">
+    <value>Accounts payable and purchasing staff who check supplier invoices.</value>
+  </data>
+  <data name="Help.INVOICEMATCHEDIT.Step1Title" xml:space="preserve">
+    <value>Check the values</value>
+  </data>
+  <data name="Help.INVOICEMATCHEDIT.Step1" xml:space="preserve">
+    <value>Changes are not saved here; open the invoice details to run the match or resolve its exception.</value>
+  </data>
+  <data name="Help.INVOICEMATCHDETAILS.Purpose" xml:space="preserve">
+    <value>View an invoice, its 3-way match result against the order and the receipt, and any open exception.</value>
+  </data>
+  <data name="Help.INVOICEMATCHDETAILS.Audience" xml:space="preserve">
+    <value>Accounts payable and purchasing staff who check supplier invoices.</value>
+  </data>
+  <data name="Help.INVOICEMATCHDETAILS.Step1Title" xml:space="preserve">
+    <value>Match and resolve</value>
+  </data>
+  <data name="Help.INVOICEMATCHDETAILS.Step1" xml:space="preserve">
+    <value>Run the match to compare invoice, order and receipt; when an exception is open, resolve it after checking the difference.</value>
+  </data>
+  <data name="Help.CONTRACTCREATE.Purpose" xml:space="preserve">
+    <value>Create a supplier contract with its terms and clauses.</value>
+  </data>
+  <data name="Help.CONTRACTCREATE.Audience" xml:space="preserve">
+    <value>Purchasing staff who manage supplier contracts.</value>
+  </data>
+  <data name="Help.CONTRACTCREATE.Step1Title" xml:space="preserve">
+    <value>Fill in the contract</value>
+  </data>
+  <data name="Help.CONTRACTCREATE.Step1" xml:space="preserve">
+    <value>Fill in the supplier, validity dates and terms, add clauses from the library, then save. The contract starts as a draft.</value>
+  </data>
+  <data name="Help.CONTRACTEDIT.Purpose" xml:space="preserve">
+    <value>Change the terms and clauses of a draft contract.</value>
+  </data>
+  <data name="Help.CONTRACTEDIT.Audience" xml:space="preserve">
+    <value>Purchasing staff who manage supplier contracts.</value>
+  </data>
+  <data name="Help.CONTRACTEDIT.Step1Title" xml:space="preserve">
+    <value>Change the draft</value>
+  </data>
+  <data name="Help.CONTRACTEDIT.Step1" xml:space="preserve">
+    <value>Only a draft contract can be changed; an active contract is managed through its lifecycle actions on the details page.</value>
+  </data>
+  <data name="Help.CONTRACTDETAILS.Purpose" xml:space="preserve">
+    <value>View a contract, its clauses and status, and activate or terminate it.</value>
+  </data>
+  <data name="Help.CONTRACTDETAILS.Audience" xml:space="preserve">
+    <value>Purchasing staff who manage supplier contracts.</value>
+  </data>
+  <data name="Help.CONTRACTDETAILS.Step1Title" xml:space="preserve">
+    <value>Manage the lifecycle</value>
+  </data>
+  <data name="Help.CONTRACTDETAILS.Step1" xml:space="preserve">
+    <value>Activate a draft or in-review contract, or terminate an active one. Termination cannot be undone.</value>
+  </data>
+  <data name="Help.SOURCINGCREATE.Purpose" xml:space="preserve">
+    <value>Create a request for quotation or proposal with its lines.</value>
+  </data>
+  <data name="Help.SOURCINGCREATE.Audience" xml:space="preserve">
+    <value>Purchasing staff who run requests for quotation and proposal.</value>
+  </data>
+  <data name="Help.SOURCINGCREATE.Step1Title" xml:space="preserve">
+    <value>Fill in the event</value>
+  </data>
+  <data name="Help.SOURCINGCREATE.Step1" xml:space="preserve">
+    <value>Choose the type, fill in the lines and the deadline, then save. The event starts as a draft.</value>
+  </data>
+  <data name="Help.SOURCINGEDIT.Purpose" xml:space="preserve">
+    <value>Review the saved values of a sourcing event. An event is managed by publishing, bidding and awarding, not by editing.</value>
+  </data>
+  <data name="Help.SOURCINGEDIT.Audience" xml:space="preserve">
+    <value>Purchasing staff who run requests for quotation and proposal.</value>
+  </data>
+  <data name="Help.SOURCINGEDIT.Step1Title" xml:space="preserve">
+    <value>Check the values</value>
+  </data>
+  <data name="Help.SOURCINGEDIT.Step1" xml:space="preserve">
+    <value>Changes are not saved here; open the event details to publish it, record bids or award it.</value>
+  </data>
+  <data name="Help.SOURCINGDETAILS.Purpose" xml:space="preserve">
+    <value>View a sourcing event, its bids and status, and publish it, record bids or award it.</value>
+  </data>
+  <data name="Help.SOURCINGDETAILS.Audience" xml:space="preserve">
+    <value>Purchasing staff who run requests for quotation and proposal.</value>
+  </data>
+  <data name="Help.SOURCINGDETAILS.Step1Title" xml:space="preserve">
+    <value>Run the event</value>
+  </data>
+  <data name="Help.SOURCINGDETAILS.Step1" xml:space="preserve">
+    <value>Publish a draft, record supplier bids while it is published, then award the winning bid. An award cannot be undone.</value>
+  </data>
 </root>

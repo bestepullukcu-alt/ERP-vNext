@@ -2739,4 +2739,220 @@
   <data name="Help.CASEINTAKETRIAGEDETAILS.Step1" xml:space="preserve">
     <value>选择操作前，请检查草稿状态。目前尚不能执行分诊和转交操作。</value>
   </data>
+  <data name="Help.REQUISITIONCREATE.Purpose" xml:space="preserve">
+    <value>创建包含明细行的采购申请。</value>
+  </data>
+  <data name="Help.REQUISITIONCREATE.Audience" xml:space="preserve">
+    <value>提交采购申请并管理采购订单的采购人员。</value>
+  </data>
+  <data name="Help.REQUISITIONCREATE.Step1Title" xml:space="preserve">
+    <value>填写申请</value>
+  </data>
+  <data name="Help.REQUISITIONCREATE.Step1" xml:space="preserve">
+    <value>填写表头和至少一行明细后保存。申请以草稿状态开始。</value>
+  </data>
+  <data name="Help.REQUISITIONEDIT.Purpose" xml:space="preserve">
+    <value>查看采购申请已保存的值。申请创建后不能修改。</value>
+  </data>
+  <data name="Help.REQUISITIONEDIT.Audience" xml:space="preserve">
+    <value>提交采购申请并管理采购订单的采购人员。</value>
+  </data>
+  <data name="Help.REQUISITIONEDIT.Step1Title" xml:space="preserve">
+    <value>核对数值</value>
+  </data>
+  <data name="Help.REQUISITIONEDIT.Step1" xml:space="preserve">
+    <value>此处不会保存修改；请新建申请，或在详情页提交此申请。</value>
+  </data>
+  <data name="Help.REQUISITIONDETAILS.Purpose" xml:space="preserve">
+    <value>查看采购申请、明细行及状态，并提交草稿以供审批。</value>
+  </data>
+  <data name="Help.REQUISITIONDETAILS.Audience" xml:space="preserve">
+    <value>提交采购申请并管理采购订单的采购人员。</value>
+  </data>
+  <data name="Help.REQUISITIONDETAILS.Step1Title" xml:space="preserve">
+    <value>提交草稿</value>
+  </data>
+  <data name="Help.REQUISITIONDETAILS.Step1" xml:space="preserve">
+    <value>当申请为草稿且您有权限时，使用“提交”将其送审。</value>
+  </data>
+  <data name="Help.PURCHASEORDERCREATE.Purpose" xml:space="preserve">
+    <value>创建包含供应商和明细行的采购订单。</value>
+  </data>
+  <data name="Help.PURCHASEORDERCREATE.Audience" xml:space="preserve">
+    <value>提交采购申请并管理采购订单的采购人员。</value>
+  </data>
+  <data name="Help.PURCHASEORDERCREATE.Step1Title" xml:space="preserve">
+    <value>填写订单</value>
+  </data>
+  <data name="Help.PURCHASEORDERCREATE.Step1" xml:space="preserve">
+    <value>选择供应商，填写各行数量和价格后保存。订单以草稿状态开始。</value>
+  </data>
+  <data name="Help.PURCHASEORDEREDIT.Purpose" xml:space="preserve">
+    <value>查看采购订单已保存的值。订单创建后不能修改。</value>
+  </data>
+  <data name="Help.PURCHASEORDEREDIT.Audience" xml:space="preserve">
+    <value>提交采购申请并管理采购订单的采购人员。</value>
+  </data>
+  <data name="Help.PURCHASEORDEREDIT.Step1Title" xml:space="preserve">
+    <value>核对数值</value>
+  </data>
+  <data name="Help.PURCHASEORDEREDIT.Step1" xml:space="preserve">
+    <value>此处不会保存修改；请新建订单，或在详情页审批此订单。</value>
+  </data>
+  <data name="Help.PURCHASEORDERDETAILS.Purpose" xml:space="preserve">
+    <value>查看采购订单、明细行及状态，并审批草稿订单。</value>
+  </data>
+  <data name="Help.PURCHASEORDERDETAILS.Audience" xml:space="preserve">
+    <value>提交采购申请并管理采购订单的采购人员。</value>
+  </data>
+  <data name="Help.PURCHASEORDERDETAILS.Step1Title" xml:space="preserve">
+    <value>审批草稿</value>
+  </data>
+  <data name="Help.PURCHASEORDERDETAILS.Step1" xml:space="preserve">
+    <value>当订单为草稿且您有权限时，使用“审批”将其下达。</value>
+  </data>
+  <data name="Help.GRNCREATE.Purpose" xml:space="preserve">
+    <value>针对采购订单登记收货并过账到库存。</value>
+  </data>
+  <data name="Help.GRNCREATE.Audience" xml:space="preserve">
+    <value>登记收货的收货与仓库人员。</value>
+  </data>
+  <data name="Help.GRNCREATE.Step1Title" xml:space="preserve">
+    <value>登记收货</value>
+  </data>
+  <data name="Help.GRNCREATE.Step1" xml:space="preserve">
+    <value>选择采购订单、仓库和库位，填写每行的实收数量后保存。</value>
+  </data>
+  <data name="Help.GRNEDIT.Purpose" xml:space="preserve">
+    <value>查看收货单已保存的值。已过账的收货通过冲销更正，而不是编辑。</value>
+  </data>
+  <data name="Help.GRNEDIT.Audience" xml:space="preserve">
+    <value>登记收货的收货与仓库人员。</value>
+  </data>
+  <data name="Help.GRNEDIT.Step1Title" xml:space="preserve">
+    <value>核对数值</value>
+  </data>
+  <data name="Help.GRNEDIT.Step1" xml:space="preserve">
+    <value>此处不会保存修改；如需更正已过账的收货，请在详情页将其冲销。</value>
+  </data>
+  <data name="Help.GRNDETAILS.Purpose" xml:space="preserve">
+    <value>查看收货单、明细行及过账状态，并冲销已过账的收货。</value>
+  </data>
+  <data name="Help.GRNDETAILS.Audience" xml:space="preserve">
+    <value>登记收货的收货与仓库人员。</value>
+  </data>
+  <data name="Help.GRNDETAILS.Step1Title" xml:space="preserve">
+    <value>必要时冲销</value>
+  </data>
+  <data name="Help.GRNDETAILS.Step1" xml:space="preserve">
+    <value>冲销会生成反向库存移动且无法撤销；仅用于更正已过账的收货。</value>
+  </data>
+  <data name="Help.INVOICEMATCHCREATE.Purpose" xml:space="preserve">
+    <value>录入供应商发票及其明细行，用于三方匹配。</value>
+  </data>
+  <data name="Help.INVOICEMATCHCREATE.Audience" xml:space="preserve">
+    <value>核对供应商发票的应付账款与采购人员。</value>
+  </data>
+  <data name="Help.INVOICEMATCHCREATE.Step1Title" xml:space="preserve">
+    <value>录入发票</value>
+  </data>
+  <data name="Help.INVOICEMATCHCREATE.Step1" xml:space="preserve">
+    <value>填写发票表头和明细行后保存。在发票详情中运行匹配。</value>
+  </data>
+  <data name="Help.INVOICEMATCHEDIT.Purpose" xml:space="preserve">
+    <value>查看发票已保存的值。发票通过重新匹配或处理异常来更正，而不是编辑。</value>
+  </data>
+  <data name="Help.INVOICEMATCHEDIT.Audience" xml:space="preserve">
+    <value>核对供应商发票的应付账款与采购人员。</value>
+  </data>
+  <data name="Help.INVOICEMATCHEDIT.Step1Title" xml:space="preserve">
+    <value>核对数值</value>
+  </data>
+  <data name="Help.INVOICEMATCHEDIT.Step1" xml:space="preserve">
+    <value>此处不会保存修改；请打开发票详情运行匹配或处理其异常。</value>
+  </data>
+  <data name="Help.INVOICEMATCHDETAILS.Purpose" xml:space="preserve">
+    <value>查看发票、其与订单和收货的三方匹配结果以及未结异常。</value>
+  </data>
+  <data name="Help.INVOICEMATCHDETAILS.Audience" xml:space="preserve">
+    <value>核对供应商发票的应付账款与采购人员。</value>
+  </data>
+  <data name="Help.INVOICEMATCHDETAILS.Step1Title" xml:space="preserve">
+    <value>匹配并处理</value>
+  </data>
+  <data name="Help.INVOICEMATCHDETAILS.Step1" xml:space="preserve">
+    <value>运行匹配以比较发票、订单和收货；如有未结异常，核对差异后予以处理。</value>
+  </data>
+  <data name="Help.CONTRACTCREATE.Purpose" xml:space="preserve">
+    <value>创建包含条件和条款的供应商合同。</value>
+  </data>
+  <data name="Help.CONTRACTCREATE.Audience" xml:space="preserve">
+    <value>管理供应商合同的采购人员。</value>
+  </data>
+  <data name="Help.CONTRACTCREATE.Step1Title" xml:space="preserve">
+    <value>填写合同</value>
+  </data>
+  <data name="Help.CONTRACTCREATE.Step1" xml:space="preserve">
+    <value>填写供应商、有效期和条件，从条款库添加条款后保存。合同以草稿状态开始。</value>
+  </data>
+  <data name="Help.CONTRACTEDIT.Purpose" xml:space="preserve">
+    <value>修改草稿合同的条件和条款。</value>
+  </data>
+  <data name="Help.CONTRACTEDIT.Audience" xml:space="preserve">
+    <value>管理供应商合同的采购人员。</value>
+  </data>
+  <data name="Help.CONTRACTEDIT.Step1Title" xml:space="preserve">
+    <value>修改草稿</value>
+  </data>
+  <data name="Help.CONTRACTEDIT.Step1" xml:space="preserve">
+    <value>只有草稿合同可以修改；生效的合同通过详情页上的生命周期操作管理。</value>
+  </data>
+  <data name="Help.CONTRACTDETAILS.Purpose" xml:space="preserve">
+    <value>查看合同、条款及状态，并激活或终止合同。</value>
+  </data>
+  <data name="Help.CONTRACTDETAILS.Audience" xml:space="preserve">
+    <value>管理供应商合同的采购人员。</value>
+  </data>
+  <data name="Help.CONTRACTDETAILS.Step1Title" xml:space="preserve">
+    <value>管理生命周期</value>
+  </data>
+  <data name="Help.CONTRACTDETAILS.Step1" xml:space="preserve">
+    <value>激活草稿或审核中的合同，或终止生效的合同。终止无法撤销。</value>
+  </data>
+  <data name="Help.SOURCINGCREATE.Purpose" xml:space="preserve">
+    <value>创建包含明细行的询价或征求建议书。</value>
+  </data>
+  <data name="Help.SOURCINGCREATE.Audience" xml:space="preserve">
+    <value>负责询价和征求建议书的采购人员。</value>
+  </data>
+  <data name="Help.SOURCINGCREATE.Step1Title" xml:space="preserve">
+    <value>填写寻源事件</value>
+  </data>
+  <data name="Help.SOURCINGCREATE.Step1" xml:space="preserve">
+    <value>选择类型，填写明细行和截止日期后保存。事件以草稿状态开始。</value>
+  </data>
+  <data name="Help.SOURCINGEDIT.Purpose" xml:space="preserve">
+    <value>查看寻源事件已保存的值。事件通过发布、投标和授标管理，而不是编辑。</value>
+  </data>
+  <data name="Help.SOURCINGEDIT.Audience" xml:space="preserve">
+    <value>负责询价和征求建议书的采购人员。</value>
+  </data>
+  <data name="Help.SOURCINGEDIT.Step1Title" xml:space="preserve">
+    <value>核对数值</value>
+  </data>
+  <data name="Help.SOURCINGEDIT.Step1" xml:space="preserve">
+    <value>此处不会保存修改；请打开事件详情进行发布、登记投标或授标。</value>
+  </data>
+  <data name="Help.SOURCINGDETAILS.Purpose" xml:space="preserve">
+    <value>查看寻源事件、投标及状态，并发布、登记投标或授标。</value>
+  </data>
+  <data name="Help.SOURCINGDETAILS.Audience" xml:space="preserve">
+    <value>负责询价和征求建议书的采购人员。</value>
+  </data>
+  <data name="Help.SOURCINGDETAILS.Step1Title" xml:space="preserve">
+    <value>执行事件</value>
+  </data>
+  <data name="Help.SOURCINGDETAILS.Step1" xml:space="preserve">
+    <value>发布草稿，在发布期间登记供应商投标，然后授标给中标方。授标无法撤销。</value>
+  </data>
 </root>

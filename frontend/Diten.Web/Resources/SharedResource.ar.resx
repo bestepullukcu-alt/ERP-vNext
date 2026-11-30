@@ -982,6 +982,11 @@
   <data name="Nav.Domain.PROCUREMENT" xml:space="preserve"><value>المشتريات</value></data>
   <data name="Nav.Module.SUPPLIERS" xml:space="preserve"><value>الموردون</value></data>
   <data name="Nav.Module.PROCUREMENTSUPPLIERS" xml:space="preserve"><value>الموردون</value></data>
+  <data name="Nav.Module.PROCUREMENTGRN" xml:space="preserve"><value>الاستلام (GRN)</value></data>
+  <data name="Nav.Module.PROCUREMENTINVOICEMATCH" xml:space="preserve"><value>مطابقة الفواتير</value></data>
+  <data name="Nav.Module.PROCUREMENTCONTRACTS" xml:space="preserve"><value>العقود</value></data>
+  <data name="Nav.Module.PROCUREMENTSOURCING" xml:space="preserve"><value>التوريد</value></data>
+  <data name="Nav.Module.PROCUREMENTREQUISITIONPO" xml:space="preserve"><value>طلبات الشراء وأوامر الشراء</value></data>
   <data name="Nav.Page.SUPPLIERS" xml:space="preserve"><value>الموردون</value></data>
   <data name="Nav.Module.SOURCING" xml:space="preserve"><value>التوريد</value></data>
   <data name="Nav.Page.SOURCING" xml:space="preserve"><value>التوريد</value></data>
@@ -1291,6 +1296,7 @@
   <data name="Perm.Entity.BANKS" xml:space="preserve">
     <value>البنوك</value>
   </data>
+  <data name="Perm.Entity.CLAUSES" xml:space="preserve"><value>بنود العقد</value></data>
   <data name="Nav.Module.WAVEPLANNING" xml:space="preserve">
     <value>تخطيط الموجات</value>
   </data>
