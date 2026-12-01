@@ -105,11 +105,28 @@ public static class ExplicitGrantOnlyPermissions
     /// </summary>
     public const string LeaveSyncRunsRead = "leave.sync-runs.read";
 
+    /// <summary>
+    /// MOD-0360-FU01 (Supplier User Binding, slice DL-2.0, AC-28; pack r3 / r4, MOD-0148 D2 / K-5) — reading the supplier
+    /// portal. The key belongs to a supplier's own user, who acts for exactly one supplier of the tenant; an internal role
+    /// that received it automatically would open the supplier-facing surface to every tenant Admin, Viewer and the
+    /// SuperAdmin full-catalog path the moment MOD-0148 registers the key. It is enrolled here BEFORE that registration
+    /// (MOD-0148 P4), so no automatic pathway ever hands it out; a person grants it explicitly (Auth owner decision,
+    /// Ali, 2026-11-24).
+    /// </summary>
+    public const string SupplierPortalRead = "supplychain.supplier-portal.read";
+
+    /// <summary>
+    /// MOD-0360-FU01 (DL-2.0, AC-28) — submitting on the supplier portal in the supplier's name. Same reasoning as
+    /// <see cref="SupplierPortalRead"/>: by explicit assignment only (Auth owner decision, Ali, 2026-11-24).
+    /// </summary>
+    public const string SupplierPortalSubmit = "supplychain.supplier-portal.submit";
+
     public static readonly IReadOnlySet<string> Keys =
         new HashSet<string>(StringComparer.OrdinalIgnoreCase)
         {
             PortfoliosAssignOwner, UsersAccountKindManage, TasksReadAll, WorkReportReadTenantWide,
             TimeEntryTeamTotalsRead, TimeEntryPersonReportsRead, TaskRequestsCreate, PlannedVisitReadAll, VisitPlanReadAll, DoctorInsightsReadAll,
-            LeaveAdminRequestsRead, LeaveEntitlementsRead, LeaveSyncRunsRead
+            LeaveAdminRequestsRead, LeaveEntitlementsRead, LeaveSyncRunsRead,
+            SupplierPortalRead, SupplierPortalSubmit
         };
 }
