@@ -934,6 +934,7 @@
   <data name="Perm.Entity.PACKAGES" xml:space="preserve"><value>Paketler</value></data>
   <data name="Perm.Entity.ACTIVITY" xml:space="preserve"><value>Etkinlik İzi</value></data>
   <data name="Perm.Entity.INTEGRATIONMONITOR" xml:space="preserve"><value>Entegrasyon İzleme</value></data>
+  <data name="Perm.Entity.PRODUCTMASTER" xml:space="preserve"><value>Ürün Ana Verisi</value></data>
   <data name="Nav.Page.PRODUCTS" xml:space="preserve"><value>Ürünler</value></data>
   <data name="Nav.Page.ACCOUNT" xml:space="preserve"><value>Müşteri Hesabı</value></data>
   <data name="Nav.Page.CAMPAIGN" xml:space="preserve"><value>Kampanya</value></data>

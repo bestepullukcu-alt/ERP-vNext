@@ -1,0 +1,16 @@
+MDM-0220-DL1 kabul kanıtı · betik execution/domains/master-data-management/work-packs/scripts/mdm_0220_dl1_accept.py (sha256 39a68e8f3ad83439ab2df0bfd1d446931d77b169bd7f64790bbc9ee49a669dd2) · repo HEAD 680a8836584bf81b3d0dc95a898fb3c7a51bcdc5 · --out-dir docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-3
+kapsam: taban YOK · 0 yol · izinli dışı 0 · src [] · tests D/M 0 · TUTMADI
+== testler (taban)
+yük (taban app): 1 dakikalık 7.61 (eşik 12)
+dotnet test (taban app) → docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-3/tests-app.trx
+  taban app: dotnet çıkış 0 · 18 / 18 geçti · NotExecuted 0 · kalan: yok
+  taban app: KIRMIZI
+yük (taban api): 1 dakikalık 37.68 (eşik 12)
+yük (taban api): 1 dakikalık 19.03 (eşik 12)
+yük (taban api): 1 dakikalık 10.19 (eşik 12)
+dotnet test (taban api) → docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-3/tests-api.trx
+  taban api: dotnet çıkış 0 · 0 / 0 geçti · NotExecuted 0 · kalan: yok
+  taban api: KIRMIZI
+çapa ön denetimi: 3 / 7 tamam
+ÖZET: AC-T1=ÖLÇÜLMEDI, AC-T2=ÖLÇÜLMEDI, AC-T3=ÖLÇÜLMEDI, AC-T4=ÖLÇÜLMEDI, AC-T5=ÖLÇÜLMEDI, KAPSAM=KALDI
+SONUÇ: DURUR — çapa yok: sabotaj S2, services/Diten.MdmService/src/Diten.MdmService.Application/Features/LegalEntity/LegalEntityModels.cs dosyada 0 kez (tam 1 olmalı): 'bool Referenceable,\n    string ApprovalStatus);' (+3 sabotajda daha; anchors.json)

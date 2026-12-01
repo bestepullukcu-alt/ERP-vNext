@@ -868,6 +868,7 @@
   <data name="Perm.Entity.PACKAGES" xml:space="preserve"><value>الطرود</value></data>
   <data name="Perm.Entity.ACTIVITY" xml:space="preserve"><value>سجل النشاط</value></data>
   <data name="Perm.Entity.INTEGRATIONMONITOR" xml:space="preserve"><value>مراقبة التكامل</value></data>
+  <data name="Perm.Entity.PRODUCTMASTER" xml:space="preserve"><value>البيانات الرئيسية للمنتجات</value></data>
   <data name="Nav.Page.PRODUCTS" xml:space="preserve"><value>المنتجات</value></data>
   <data name="Nav.Page.ACCOUNT" xml:space="preserve"><value>الحساب</value></data>
   <data name="Nav.Page.CAMPAIGN" xml:space="preserve"><value>الحملة</value></data>
