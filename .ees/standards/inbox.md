@@ -47,9 +47,12 @@
   sekiz bayt okunur, başka hiçbir şey). Böyle dosya bütünüyle atlanır: özeti alınmaz, denetlenmez, taranmaz, kayda
   girmez; hiçbir ajan açmaz. `check` ve `scan` kaç tane atladığını yazar. Klasör hiç atlanmaz; noktayla
   başlayan başka her ad öteki dosyalar gibidir: özeti alınır, denetlenir, taranır. Noktayla başlayan paket adı "NOKTALI
-  AD" çıkar. 500 dosyayı aşan paket hiç okunmaz. Aynen yazdırılamayan ad kullanılmaz: denetim, yön ya da ayırıcı
-  karakter (`·` dahil) ya da sır biçimi taşıyan dosya "ad kullanılamıyor" diye bildirilir ve okunmaz, öyle adlı paket
-  "AD KULLANILAMIYOR" çıkar; adını kişi düzeltir (IB9). Sembolik bağlantı (dosya sistemindeki kısayol) bildirilir, izlenmez. `.zip` bildirilir, açılmaz: "kişi açıp
+  AD" çıkar. 500 dosyayı aşan paket hiç okunmaz. Aynen yazılıp geri yazılamayan ad kullanılmaz: görünmeyen bir karakter
+  (denetim, biçim, yön, satır ayırıcı, özel kullanım, dolgu; tek tek sayılmaz, Unicode sınıfına bakılır), alan ayırıcı `·`,
+  ters eğik çizgi, başında ya da sonunda boşluk ya da sır biçimi taşıyan dosya "ad kullanılamıyor" diye bildirilir ve okunmaz, öyle adlı paket
+  "AD KULLANILAMIYOR" çıkar; adını kişi düzeltir (IB9). Sembolik bağlantı (dosya sistemindeki kısayol) bildirilir, izlenmez; listelendikten sonra bağlantıyla
+  değiştirilen klasör de izlenmez: her dosya `in/` ya da `own/` klasöründen başlayarak klasör klasör, bağlantı izlemeden
+  açılır (dosyayı klasörünün tanıtıcısından açamayan sistemde, Windows'ta, bu koruma yoktur; ölçülmedi). `.zip` bildirilir, açılmaz: "kişi açıp
   klasör olarak koyar". — *Araç yalnız gördüğü dosyayı sayar.*
 - **IB9.** Ajan `in/` altında hiçbir şey oluşturmaz, değiştirmez, taşımaz, yeniden adlandırmaz, silmez; sohbete verilen
   dosyayı oraya kendisi koymaz. Arşivi yalnız kişi yapar. — *Gelen dosya kanıttır.*
@@ -61,21 +64,25 @@
   dosya tutmalıdır; tutmayan ya da sayılan hiçbir listede olmayan dosya hiç okunmaz. Liste yoksa bütünlük kanıtı da
   yoktur: araç değerleri yazar ve yalnız ilk satırı okur; giriş sohbeti `check`ten sonra, `scan`den ve gövdeyi
   okumadan önce kişiye "koyduğunuz dosyalar bunlar mı?" diye sorar ve girdiye "elle konan paket" yazar;
-  (b) **sınıf:** yalnız ilk satır okunur: `Sınıf: Internal`, `Sınıf: Public` ya da `Classification: …` (satırda başka alan
-  olabilir; alanlar `·` ile ayrılır; `Internal Use Only` Internal sayılır). Değerin tamamı sayılır:
-  `Internal-Confidential` ve `Internal Taslak` uygun değildir; satırda birden çok etiket varsa her biri izinli olmalıdır. İzinli etiket tek başına yetmez: aynı
+  (b) **sınıf:** yalnız ilk satır okunur, ve özeti alınan baytlardan (dosya ikinci kez açılmaz): `Sınıf: Internal`, `Sınıf: Public` ya da `Classification: …` (satırda başka alan
+  olabilir; alanlar `·` ile ayrılır; `Internal Use Only` Internal sayılır). Kesin olan iki şey vardır. Birincisi, değerin tamamı sayılır:
+  `Internal-Confidential` ve `Internal Taslak` uygun değildir; satırda birden çok etiket varsa her biri izinli olmalıdır. İkincisi, ilk satırda
+  görünmeyen bir karakter varsa (denetim, biçim, sıfır genişlik, yön, satır ayırıcı, dolgu, birleşmeden kalan işaret;
+  baştaki tek bayt sırası işareti ve sekme sayılmaz) belge uygun değildir: araç böyle bir karakterin arkasını okumaya
+  çalışmaz. Bunlara ek olarak, sözcük listesinin yettiği kadar: izinli etiket tek başına yetmez, aynı
   satırda, etiketli ya da etiketsiz, daha sıkı bir sınıf sözcüğü varsa (Confidential, Restricted, Secret, Private,
   Proprietary, Sensitive, Gizli, Kısıtlı, Hassas, Özel; ekli, çoğul, bitişik ve tireyle bölünmüş yazımları, birkaç
-  dildeki karşılıkları; büyük harf, aksan, tam genişlikli harf, sözcüğü bölen görünmez ya da denetim karakteri, bitişik yazım (`ÖzelDoküman`, `ÖZELDoküman`, `NDAlar`) fark etmez; Latin
+  dildeki karşılıkları; büyük harf, aksan, tam genişlikli harf, bitişik yazım (`ÖzelDoküman`, `ÖZELDoküman`, `NDAlar`; tümü büyük harfle `ÖZELDOKÜMAN`, `NDALAR`, `PIIVERİSİ`) fark etmez; Latin
   harfine benzeyen Kiril, Yunan ve Ermeni harfleri Latin gibi okunur) belge uygun değildir. Kapı titiz tarafta
   yanılır: ilk satırdaki sıradan bir başlık da bu köklerden birini taşıyorsa geri çevrilir ("Gizlilik politikası",
   "Hassasiyet analizi"); bu yüzden ilk satır yalnız sınıfı ve sürümü taşımalıdır. Etiketin çevresindeki biçim işareti (`**Sınıf:** Internal`, `_Sınıf: Internal_`) değerden sayılmaz.
-  Bu kapı dürüst gönderenin yanlışını yakalar: sınıfı bilerek gizleyene karşı güvence değildir (araya boşluk ya da
-  boşluk gibi görünen bir karakter konmuş sözcük iki sözcüktür, yakalanmaz). Başka değer ya da etiketsiz belge: ötesi okunmaz, gönderene sorulur; ilk satır 4096 baytı aşıyorsa
+  Bu kapı dürüst gönderenin yanlışını yakalar: sınıfı bilerek gizleyene karşı güvence değildir (sözcük listesi her yazımı
+  bilemez: araya boşluk konmuş sözcük iki sözcüktür; başka bir sözcüğün ortasına gömülü, tümü büyük harfli yazım yakalanmaz). Başka değer ya da etiketsiz belge: ötesi okunmaz, gönderene sorulur; ilk satır 4096 baytı aşıyorsa
   karar verilmez ("okunamıyor"). Aracın sözcük listesi sabittir: listede olmayan bir sınıf adını, ilk satırı kendisi
   de okuyan giriş sohbeti yakalar (planlama komutu "Sınıf ve ad");
   (c) **ad ve sır:** ad planlama komutundaki `grep` ile; sır `python3 scripts/ees/inbox.py scan <paket>` ile (gönderme
-  öncesi taramanın kalıpları; hiçbir şey sahnelenmez). Araç gövdedeki daha sıkı sınıf etiketini de sayar; ad aramaz: çıktısındaki "temiz" yalnız
+  öncesi taramanın kalıpları; hiçbir şey sahnelenmez). Araç gövdede değeri Internal ya da Public olmayan her sınıf etiketini de sayar (orada sözcük
+  listesine bakmaz: `Sınıf: A` da sayılır, kişi bakar); ad aramaz: çıktısındaki "temiz" yalnız
   sır ve sınıf işareti içindir. Tarama biçim arar, her sırrı bulmaz (ör. iki satıra bölünmüş değer): yardımcıdır,
   kanıt değildir. Bizim
   yazdığımız ek ve taslak aynı araçla denetlenir: `check own/<mvp>`, `scan own/<mvp>` (orada liste beklenmez);
@@ -106,7 +113,8 @@
   etiketsiz, okunamıyor, okunmadı; taramada "taranmadı"), `liste sorunu`, `sınır`, `not`, sonda `paket ·` (sayım) ve `tarama ·` (sonuç) özet satırı, ikisinde de paket adı
   en sonda (`ad: …`): hiçbir ad sonucun önüne geçemez;
   `verify`de `TUTTU`, `UYMUYOR` (aynen yazdırılamayan yol `RET`); `find`da `BULUNDU` (ardından `yol:`; ikisi de aynen kullanılabilir), `BULUNAMADI`; her komutta `RET` geçmedi, `AYAR`
-  ve `KULLANIM` çıkış 2. Sınırlar: pakette en çok 500 dosya, dosya en çok 64 MiB;
+  ve `KULLANIM` çıkış 2 (okuyamadığı argümanı yinelemez). `find`, değişim kökünün üstündeki bir klasör adı aynen
+  yazdırılamıyorsa yolu yazmaz (`RET`); çıktıyı okuyan taraf kapanırsa araç hata dökümü yazmaz, 1 ile biter. Sınırlar: pakette en çok 500 dosya, dosya en çok 64 MiB;
   `find` ilk bulduğunu verir, bir klasörde 5000 dosyadan çoğunu aramaz (kişi eskileri arşivler). 1 ve
   2'de sohbet tahmin yürütmez, satırı kişiye aynen verir. — *Sessiz geçiş olmaz.*
 

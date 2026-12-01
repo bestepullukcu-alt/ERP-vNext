@@ -21,9 +21,12 @@ leaves behind is ignored everywhere, but only when the file itself says so: a re
 nothing else). Such a file is skipped whole: not hashed, not checked, not scanned, never recorded; `check` and `scan`
 say how many they skipped. A folder is never skipped, and any other name that starts with a dot is a file like
 the rest: hashed, checked and scanned. A symbolic link is reported and never followed. A .zip is reported, not
-opened. A package over 500 files is not read at all. A name that cannot be printed exactly (a control, direction or
-separator character, or the shape of a secret) is not used: such a file is reported and not read, such a package is
-not a package; the person renames it.
+opened. A package over 500 files is not read at all. A name that cannot be printed, recorded and typed back
+exactly is not used: a character that does not show (told by its Unicode category, not by a list of code points:
+control, format, line separator, private use, unassigned), the field separator, a backslash, a blank at either end,
+or the shape of a secret. Such a file is reported and not read, such a package is not a package; the person renames
+it. A folder that became a link after it was listed is not followed either: every file is opened from in/ (or own/)
+down, folder by folder, none through a link.
 
 Order of `check`, per file:
   1. Fingerprint. A manifest is a file named MANIFEST_SHA256.txt or MANIFEST.sha256; its lines are
@@ -33,22 +36,26 @@ Order of `check`, per file:
      Results: tuttu / uymuyor / listede yok (a manifest exists, no trusted one lists the file) / eksik (listed, not
      there) / manifest yok (the package has no manifest: the values are printed for the person to confirm) /
      liste dosyası (a manifest at the package root) / okunamadı (the file could not be read).
-  2. Class. ONLY the first line is read, and only when step 1 said tuttu or manifest yok. A label `Sınıf: <value>` or
+  2. Class. ONLY the first line is read, only when step 1 said tuttu or manifest yok, and in the bytes that were
+     hashed: the file is not opened a second time. A label `Sınıf: <value>` or
      `Classification: <value>` anywhere in that line decides, the WHOLE value up to the next separator: Internal /
      Public, uygun değil (any other value, `Internal-Confidential` included, or a word of the stricter list anywhere
      on the line, labelled or not: `Sınıf: Internal (Confidential)`, `Gizli · Sınıf: Internal`), etiketsiz (no
      label), okunamıyor (not UTF-8 text, or a first line longer than 4096 bytes: a label further along could not be
-     seen). The line is compared after folding: compatibility forms, case, accents and every invisible, control or
-     combining character are removed, so a stricter word split by such a character is still found; look-alike
-     Cyrillic, Greek and Armenian letters are read as the Latin letters they imitate; a word of four letters or more
-     that mixes those scripts refuses the file; words written in one piece are also read split (ÖzelDoküman,
-     ÖZELDoküman, NDAlar). A markdown or comment wrapper around the label is ignored (`**Sınıf:** Internal`,
+     seen). Two things are exact. Every label on the line must name an allowed class, whole. And a line
+     with a character that does not show (a tab, and one byte-order mark at the very start, excepted) is uygun
+     değil whatever stands around it: nothing is read through such a character. The look for a stricter word comes
+     on top of that, as far as its lists go: the line is compared after folding (compatibility forms, case,
+     accents); look-alike Cyrillic, Greek and Armenian letters are read as the Latin letters they imitate; a word of
+     four letters or more that mixes those scripts refuses the file; words written in one piece are also read split
+     (ÖzelDoküman, ÖZELDoküman, NDAlar); a word that begins with NDA, PII or Özel is refused (NDALAR, PIIVERİSİ,
+     ÖZELDOKÜMAN) unless it goes on as an ordinary word does (özellik, özelleştirme, özelge, özeleştiri). A markdown or comment wrapper around the label is ignored (`**Sınıf:** Internal`,
      `_Sınıf: Internal_`). A file that failed step 1 is never opened for reading: okunmadı.
      WHAT THE GATE IS FOR: an honest sender's mistake (a stricter document sent by error). It is not a defence against
      a sender who hides the class on purpose: such a sender would simply write another label.
 `scan` reads the body of the files that passed both steps with the detectors of scripts/scan_added_lines.py (nothing
-is staged or committed; the detectors never see the delivered path, so no path can switch one off) and counts a
-stricter class label in the body. Values and matched text are never printed. It does not look for people's names.
+is staged or committed; the detectors never see the delivered path, so no path can switch one off) and counts every
+class label in the body that names anything but Internal or Public (no word list is asked there). Values and matched text are never printed. It does not look for people's names.
 
 The package fingerprint is the SHA-256 over the package name, the sorted (SHA-256, relative name) pairs of its
 regular files (every file but the operating-system leftovers above) and what was reported and not read (links,
@@ -60,17 +67,17 @@ Every row about a file starts with `dosya · `; the count line starts with `pake
 
 Exit codes: 0 clean; 1 something did not pass (the lines say what); 2 usage or configuration error (a malformed
 SHA-256, package name or path included; the secret detectors missing: without them no name could be checked for the
-shape of a secret, so no command runs).
+shape of a secret, so no command runs). A usage error names no argument: what could not be read is not repeated.
+When the reader of the output went away (a closed pipe) the run ends 1 and writes no error text.
 
 Known limits: the class gate knows a fixed list of stricter words and stems (STRICT_WORDS, STRICT_STEMS; English,
 Turkish and the common words of a few other languages); a class name outside it, written on the first line without
 a `Sınıf:` label, is not recognised (TLP:AMBER, Limited Distribution); the gate errs on the strict side: an ordinary
 title on the class line that contains a stem is refused too (Gizlilik politikası, Hassasiyet analizi), so the first
-line should carry the class and the version only; a stricter word split by a space, or by a character that shows
-as one, is two words and is not found; an operating-system leftover is told by its first bytes and nothing after
-them is looked at (no agent opens such a file, nothing of it enters a record); a folder swapped for a link between two system calls is not detected (the final component of every file
-is opened without following links); the class line is read in a second open after the hash (`scan` re-checks the
-hash of the bytes it reads); a file over 64 MiB or a package over 500 files is refused, not read; .docx, .xlsx and
+line should carry the class and the version only; a stricter word split by a space is two words and is
+not found, and one of NDA, PII, Özel in the middle of a longer word in capitals is not found either; an operating-system leftover is told by its first bytes and nothing after
+them is looked at (no agent opens such a file, nothing of it enters a record); where a file cannot be opened from the descriptor of its folder (Windows) a folder swapped for a link
+after the listing is followed, and that system was not measured; a file over 64 MiB or a package over 500 files is refused, not read; .docx, .xlsx and
 .pdf have no readable first line and come out okunamıyor.
 """
 import sys
@@ -113,8 +120,12 @@ HYPHENS = re.compile("[-\u2010-\u2015]")                       # a word split by
 DS_STORE_MAGIC = b"\x00\x00\x00\x01Bud1"                       # how a real .DS_Store begins
 APPLE_DOUBLE_MAGIC = b"\x00\x05\x16\x07"                        # how a real ._<name> companion file begins
 NOISE_BYTES = 8                                                # all that is read to tell such a file
-UNUSABLE = "ad kullanılamıyor (gösterilemeyen karakter ya da sır biçimi): okunmadı"
-RAW_STRICT_WORDS = ("nda", "ndas", "pii", "özel", "özeldir", "privé", "سري", "سرية")      # whole words only
+WHY_UNUSABLE = "gösterilemeyen karakter, ters eğik çizgi, uçta boşluk ya da sır biçimi"
+UNUSABLE = f"ad kullanılamıyor ({WHY_UNUSABLE}): okunmadı"
+RAW_STRICT_WORDS = ("privé", "سري", "سرية")                    # whole words only
+RAW_STRICT_STARTS = ("nda", "pii", "özel")                     # a word that begins with one: NDAs, NDALAR, PIIVERİSİ, Özeldir
+RAW_STRICT_ENDS = ("pii", "özel")                              # a word that ends with one: HİZMETEÖZEL
+ORDINARY = re.compile("ozel(?:l|ge|estir)")                    # ... but not özellik, özelleştirme, özelge, özeleştiri
 RAW_STRICT_STEMS = ("confidenti", "confidenci", "confidenz", "restrict", "restreint", "restring", "reservad", "riservat",
                     "propriet", "classified", "secret", "private", "privad", "sensitiv", "embargo", "gizli", "kısıtlı",
                     "mahrem", "hassas", "dağıtılamaz", "vertraulich", "vertrouwelijk", "geheim", "poufn", "секрет",
@@ -127,13 +138,18 @@ CONFUSABLE = str.maketrans({
     "α": "a", "β": "b", "ε": "e", "ζ": "z", "η": "h", "ι": "i", "κ": "k", "μ": "m", "ν": "n", "ο": "o", "ρ": "p", "τ": "t",
     "υ": "y", "χ": "x", "տ": "s", "օ": "o", "ս": "u", "հ": "h",
 })
-# control, C1, bidi and line-separator characters, and the middle dot that separates the fields of an output row
-CONTROL = re.compile("[\\x00-\\x1f\\x7f-\\x9f\\u00b7\\u0387\\u2022\\u2027\\u2219\\u22c5\\u30fb"
-                     "\\u200b-\\u200f\\u2028-\\u202e\\u2060\\u2066-\\u2069\\ufeff]")
+# what does not show in a printed name or line, by Unicode category and not by a list of code points: control,
+# format (zero width, direction, invisible operators), line and paragraph separators, private use, unassigned, surrogates
+UNSEEN = {"Cc", "Cf", "Zl", "Zp", "Co", "Cn", "Cs"}
+MARKS = {"Mn", "Mc", "Me"}                                      # a combining mark left over after composition
+SEPARATORS = "\u00b7\u0387\u2022\u2027\u2219\u22c5\u30fb"       # the middle dot between the fields of a row, and its look-alikes
 NEUTRAL_NAME = "belge.md"   # the name the detectors see instead of a delivered path
 O_NOFOLLOW = getattr(os, "O_NOFOLLOW", 0)
 O_BINARY = getattr(os, "O_BINARY", 0)
 O_NONBLOCK = getattr(os, "O_NONBLOCK", 0)
+O_DIRECTORY = getattr(os, "O_DIRECTORY", 0)
+# True where a file can be opened from the descriptor of its folder (POSIX); False on Windows
+FROM_FOLDER = bool(O_NOFOLLOW and O_DIRECTORY) and os.open in getattr(os, "supports_dir_fd", ())
 
 PASS_LIST = ("tuttu", "manifest yok")
 
@@ -151,8 +167,9 @@ class UsageError(Exception):
 
 
 def clean(text):
-    """A name is data: control characters and the field separator never reach the terminal."""
-    return CONTROL.sub("?", str(text))
+    """A name is data: a character that does not show, and the field separator, never reach the terminal."""
+    return "".join("?" if unicodedata.category(ch) in UNSEEN or ch in FILLERS or ch in SEPARATORS else ch
+                   for ch in str(text))
 
 
 def nfc(text):
@@ -177,9 +194,17 @@ def shown(name):
     return clean(name)
 
 
+def printable(text):
+    """True when text can be printed exactly as it is: nothing masked, no shape of a secret."""
+    return shown(text) == str(text)
+
+
 def usable(name):
-    """True when a name can be printed, recorded and typed back exactly as it is."""
-    return shown(name) == str(name)
+    """True when a name (relative, `/` between folders) can be printed, recorded and typed back exactly as it is:
+    printable, no backslash (a folder separator on some systems; `verify` takes none) and no blank at either end
+    (a record field is trimmed, so such a package could never be marked as handled)."""
+    name = str(name)
+    return printable(name) and "\\" not in name and name == name.strip()
 
 
 # ------------------------------------------------------------------------------------------------------- configuration
@@ -212,8 +237,33 @@ def inbox_of(root):
 
 
 # --------------------------------------------------------------------------------------------------------------- files
+class Under(str):
+    """The full path of a file that must stay under a folder: `folder` is that folder, `inside` the `/`-separated
+    name below it. It is an ordinary path string to everything else."""
+
+    def __new__(cls, folder, inside):
+        self = super().__new__(cls, os.path.join(str(folder), *inside.split("/")))
+        self.folder, self.inside = str(folder), inside
+        return self
+
+
 def open_nofollow(path):
-    return os.open(path, os.O_RDONLY | O_NOFOLLOW | O_NONBLOCK | O_BINARY)
+    """A read-only descriptor, opened without following a link. For an `Under` path, where the system can open a
+    file from the descriptor of its folder, EVERY folder between `folder` and the file is opened that way, each from
+    the one before it and none through a link: a folder swapped for a link after it was listed is refused."""
+    flags = os.O_RDONLY | O_NOFOLLOW | O_NONBLOCK | O_BINARY
+    if not (FROM_FOLDER and isinstance(path, Under)):
+        return os.open(path, flags)
+    parts = path.inside.split("/")
+    fd = os.open(path.folder, os.O_RDONLY | O_DIRECTORY)
+    try:
+        for part in parts[:-1]:
+            deeper = os.open(part, os.O_RDONLY | O_DIRECTORY | O_NOFOLLOW, dir_fd=fd)
+            os.close(fd)
+            fd = deeper
+        return os.open(parts[-1], flags, dir_fd=fd)
+    finally:
+        os.close(fd)
 
 
 def read_regular(path, limit):
@@ -231,31 +281,38 @@ def read_regular(path, limit):
         return None
 
 
-def sha256_of(path):
-    """Hex SHA-256 of a regular file, read without following a link; None when it cannot be read."""
+def measured(path):
+    """(hex SHA-256, the first FIRST_LINE_BYTES + 1 bytes) of a regular file, from ONE open: the class line is later
+    read from the very bytes that were hashed. (None, None) when the file cannot be read."""
     try:
         fd = open_nofollow(path)
     except OSError:
-        return None
-    digest = hashlib.sha256()
+        return None, None
+    digest, head = hashlib.sha256(), b""
     try:
         with os.fdopen(fd, "rb") as handle:
             if not stat.S_ISREG(os.fstat(handle.fileno()).st_mode):
-                return None
+                return None, None
             while True:
                 chunk = handle.read(READ_CHUNK)
                 if not chunk:
                     break
+                if len(head) <= FIRST_LINE_BYTES:
+                    head += chunk[:FIRST_LINE_BYTES + 1 - len(head)]
                 digest.update(chunk)
     except OSError:
-        return None
-    return digest.hexdigest()
+        return None, None
+    return digest.hexdigest(), head
 
 
-def first_line_of(path):
-    """The first line as text. None when it is not UTF-8 text, or when it is longer than FIRST_LINE_BYTES: a label
-    further along such a line could not be seen, so nothing is decided from its start."""
-    chunk = read_regular(path, FIRST_LINE_BYTES)
+def sha256_of(path):
+    """Hex SHA-256 of a regular file, read without following a link; None when it cannot be read."""
+    return measured(path)[0]
+
+
+def first_line(chunk):
+    """The first line of a file's first bytes, as text. None when it is not UTF-8 text, or when it is longer than
+    FIRST_LINE_BYTES: a label further along such a line could not be seen, so nothing is decided from its start."""
     if chunk is None:
         return None
     ends = [at for at in (chunk.find(b"\n"), chunk.find(b"\r")) if at >= 0]
@@ -288,7 +345,18 @@ def fold(text):
 
 
 STRICT_WORDS = {fold(word) for word in RAW_STRICT_WORDS}
+STRICT_STARTS = tuple(fold(word) for word in RAW_STRICT_STARTS)
+STRICT_ENDS = tuple(fold(word) for word in RAW_STRICT_ENDS)
 STRICT_STEMS = tuple(fold(stem) for stem in RAW_STRICT_STEMS)
+
+
+def unseen(line):
+    """True when a line carries a character that does not show: one of the UNSEEN categories, a blank filler, or a
+    combining mark that is still there after composition. A tab, and one byte-order mark at the very start, are
+    the exceptions. The class gate does not try to read through such a character: the line is refused."""
+    text = unicodedata.normalize("NFC", line[1:] if line.startswith("\ufeff") else line)
+    return any((unicodedata.category(ch) in UNSEEN and ch != "\t") or unicodedata.category(ch) in MARKS
+               or ch in FILLERS for ch in text)
 
 
 def split_joined(text):
@@ -309,14 +377,17 @@ def split_joined(text):
 
 
 def stricter(folded):
-    """True when folded text carries a stricter class word: one of STRICT_WORDS as a whole word, one of STRICT_STEMS
-    inside a word (secretary and its forms taken out first), the same after look-alike letters are read as Latin, or
-    a word of four letters or more that mixes Latin with a look-alike script."""
+    """True when folded text carries a stricter class word: one of STRICT_WORDS as a whole word, a word that begins
+    with one of STRICT_STARTS (unless it goes on as an ordinary word does) or ends with one of STRICT_ENDS, one of
+    STRICT_STEMS inside a word (secretary and its forms taken out first), the same after look-alike letters are read
+    as Latin, or a word of four letters or more that mixes Latin with a look-alike script."""
     for text in (folded, HYPHENS.sub("", folded)):
         for word in WORD.findall(text):
             for form in {word, word.translate(CONFUSABLE)}:
                 probe = EXEMPT.sub("", form)
-                if probe in STRICT_WORDS or any(stem in probe for stem in STRICT_STEMS):
+                if (probe in STRICT_WORDS or any(stem in probe for stem in STRICT_STEMS)
+                        or (probe.startswith(STRICT_STARTS) and not ORDINARY.match(probe))
+                        or probe.endswith(STRICT_ENDS)):
                     return True
             scripts = {unicodedata.name(ch, "").split(" ")[0] for ch in word}
             if len(word) >= MIXED_MIN and len(scripts.intersection(MIXED)) > 1:
@@ -331,22 +402,24 @@ def label_values(folded):
 
 def class_of_line(line):
     """Internal / Public / uygun değil / etiketsiz / okunamıyor from the first line (None = not readable).
-    An allowed label does not decide alone: a stricter word anywhere on the line, labelled or not, refuses it."""
+    Exact: every label on the line must name an allowed class, whole; a line with a character that does not show is
+    refused. On top of that, as far as the word lists go: a stricter word anywhere on the line refuses it too."""
     if line is None:
         return "okunamıyor"
     folded = fold(line)
     values = label_values(folded)
     if not values:
         return "etiketsiz"
-    if (any(v not in ALLOWED_CLASSES for v in values) or stricter(folded)
+    if (any(v not in ALLOWED_CLASSES for v in values) or unseen(line) or stricter(folded)
             or any(stricter(fold(reading)) for reading in split_joined(line))):
         return "uygun değil"
     return "Internal" if "Internal" in {ALLOWED_CLASSES[v] for v in values} else "Public"
 
 
-def stricter_labels(lines):
-    """How many class labels in these lines name a class stricter than Internal."""
-    return sum(1 for line in lines for value in label_values(fold(line)) if stricter(value))
+def other_labels(lines):
+    """How many class labels in these lines name anything but an allowed class. No word list is asked: a value that
+    is not exactly Internal or Public is counted, whatever it says."""
+    return sum(1 for line in lines for value in label_values(fold(line)) if value not in ALLOWED_CLASSES)
 
 
 def is_noise(path, name):
@@ -383,7 +456,7 @@ def walk(folder, cap=None):
         for entry in entries:
             rel = f"{rel_dir}/{entry.name}" if rel_dir else entry.name
             if (entry.name.startswith(".") and not entry.is_symlink() and entry.is_file(follow_symlinks=False)
-                    and is_noise(os.path.join(folder, rel), entry.name)):
+                    and is_noise(Under(folder, rel), entry.name)):
                 hidden += 1
                 continue
             if entry.is_symlink():
@@ -404,10 +477,11 @@ class Package:
 
     def __init__(self, inbox, name):
         self.name = name
+        self.store = str(inbox)    # in/ or own/: every file is opened from here, folder by folder
         self.path = os.path.join(inbox, name)
         self.base = self.path      # folder the relative names start from
         self.files, self.others, self.too_many, self.hidden = [], [], False, 0
-        self.sizes, self.hashes, self.oversize = {}, {}, []
+        self.sizes, self.hashes, self.heads, self.oversize = {}, {}, {}, []
         mode = os.lstat(self.path).st_mode
         if stat.S_ISLNK(mode):
             self.kind = "bağlantı"
@@ -430,12 +504,17 @@ class Package:
         else:
             self.kind = "tür dışı"
 
+    def full(self, rel):
+        """The path of one of the package's files, to be opened from the store folder down."""
+        return Under(self.store, rel if self.base == self.store else f"{self.name}/{rel}")
+
     def measure(self):
-        """Sizes and SHA-256 of every file (a file over the cap is not read; a package over the file cap not at all)."""
+        """Sizes, SHA-256 and first bytes of every file, each from one open (a file over the cap is not read; a
+        package over the file cap not at all)."""
         if self.too_many:
             return
         for rel in self.files:
-            full = os.path.join(self.base, rel)
+            full = self.full(rel)
             try:
                 size = os.lstat(full).st_size
             except OSError:
@@ -444,9 +523,10 @@ class Package:
             if size > MAX_BYTES:
                 self.oversize.append(rel)
                 continue
-            digest = sha256_of(full)
+            digest, head = measured(full)
             if digest is not None:      # an unreadable file has no hash: its row says okunamadı, nothing passes
                 self.hashes[rel] = digest
+                self.heads[rel] = head
 
     @property
     def limit(self):
@@ -509,7 +589,7 @@ def manifest_entries(pkg):
             continue
         trusted.append(rel)
         folder = rel.rsplit("/", 1)[0] + "/" if "/" in rel else ""
-        data = read_regular(os.path.join(pkg.base, rel), MAX_MANIFEST_BYTES)
+        data = read_regular(pkg.full(rel), MAX_MANIFEST_BYTES)
         text = None
         if data is not None and len(data) <= MAX_MANIFEST_BYTES and hashlib.sha256(data).hexdigest() == digest:
             try:
@@ -543,7 +623,8 @@ def manifest_entries(pkg):
 
 def checked(pkg):
     """Rows (name, size, sha256, list result, class result, is a manifest), problems, whether a manifest exists.
-    The class line of a document is read only after its list result; a manifest is a list, never a document."""
+    The class line of a document is looked at only after its list result, and in the bytes that were hashed: the
+    file is not opened a second time. A manifest is a list, never a document."""
     pkg.measure()
     if pkg.too_many:           # over the file cap: nothing is hashed, no class line is read
         return [], [], False
@@ -567,7 +648,7 @@ def checked(pkg):
         if is_manifest:
             klass = "—"
         elif listed in PASS_LIST:
-            klass = class_of_line(first_line_of(os.path.join(pkg.base, rel)))
+            klass = class_of_line(first_line(pkg.heads.get(rel)))
         else:
             klass = "okunmadı"
         rows.append((rel, pkg.sizes.get(rel, -1), digest, listed, klass, is_manifest))
@@ -603,7 +684,7 @@ def find_package(root, name):
     if len(name) > MAX_NAME_CHARS:
         raise Refused(f"paket adı {MAX_NAME_CHARS} karakteri aşıyor; kişi kısa adla koyar")
     if not usable(name):
-        raise Refused("paket adı kullanılamıyor (gösterilemeyen karakter ya da sır biçimi); kişi adını düzeltir")
+        raise Refused(f"paket adı kullanılamıyor ({WHY_UNUSABLE}); kişi adını düzeltir")
     pkg = Package(base, name)
     if pkg.kind == "zip":
         raise Refused("zip: kişi açıp klasör olarak koyar")
@@ -620,7 +701,7 @@ def cmd_list(records, root, out):
         name = shown(pkg.name)
         if not usable(pkg.name):
             other += 1
-            print(f"AD KULLANILAMIYOR · {name[:60]} · gösterilemeyen karakter ya da sır biçimi; kişi adını düzeltir", file=out)
+            print(f"AD KULLANILAMIYOR · {name[:60]} · {WHY_UNUSABLE}; kişi adını düzeltir", file=out)
             continue
         if pkg.kind == "zip":
             other += 1
@@ -714,7 +795,7 @@ def cmd_scan(root, name, out):
             dirty = True
             print(f"dosya · {shown(rel)} · taranmadı (denetimi geçmedi)", file=out)   # the name may come from a list
             continue
-        data = read_regular(os.path.join(pkg.base, rel), MAX_BYTES)
+        data = read_regular(pkg.full(rel), MAX_BYTES)
         text = None
         if data is not None and len(data) <= MAX_BYTES:
             if hashlib.sha256(data).hexdigest() != row[2]:
@@ -738,10 +819,11 @@ def cmd_scan(root, name, out):
         warnings = sum(1 for f in findings if f.severity == scanner.WARNING)
         notices = len(findings) - warnings
         cut = stats.get("truncated", 0)
-        strict = stricter_labels(lines[1:])
+        strict = other_labels(lines[1:])
         if warnings or notices or cut or strict:
             dirty = True
-        extra = (f" · {cut} satır kısaltıldı" if cut else "") + (f" · gövdede sıkı sınıf işareti {strict}" if strict else "")
+        extra = ((f" · {cut} satır kısaltıldı" if cut else "")
+                 + (f" · gövdede Internal ya da Public olmayan sınıf etiketi {strict}" if strict else ""))
         print(f"dosya · {shown(rel)} · uyarı {warnings} · not {notices}{extra}", file=out)
     if pkg.hidden:
         print(f"not · {pkg.hidden} işletim sistemi dosyası (.DS_Store, ._ad) sayılmadı", file=out)
@@ -750,13 +832,19 @@ def cmd_scan(root, name, out):
     return 1 if dirty else 0
 
 
-def resolve_inside(root, relative):
-    """The file's full path when every component under the real root exists, is no link and the last is a file."""
+def relative_form(relative):
+    """A path is taken only when it is relative to the exchange root and starts with in/ or own/."""
     if (not relative or relative.startswith("/") or "\\" in relative or re.match(r"^[A-Za-z]:", relative)
             or any(part in ("", ".", "..") for part in relative.split("/"))):
         raise UsageError("yol değişim köküne göreli olmalı; mutlak yol ve üst klasör reddedilir")
     if relative.split("/")[0] not in STORES or "/" not in relative:
         raise UsageError("yol `in/…` ya da `own/…` ile başlamalı")
+
+
+def resolve_inside(root, relative):
+    """The file's full path when every component under the real root exists, is no link and the last is a file.
+    This look is for the message; the read itself opens every folder again, none through a link (open_nofollow)."""
+    relative_form(relative)
     current = os.path.realpath(root)
     for part in relative.split("/"):
         current = os.path.join(current, part)
@@ -775,12 +863,13 @@ def cmd_verify(root, relative, wanted, out):
     if not HEX64.fullmatch(wanted):
         raise UsageError("SHA-256 değeri 64 küçük harfli onaltılık hane olmalı")
     inbox_of(root)   # a missing exchange root is a configuration error, not "file not found"
+    relative_form(relative)    # a malformed path is a usage error, whatever else is wrong with it
     if not usable(relative):   # what could not be printed exactly could not be typed back: no TUTTU for it
-        raise Refused("yol kullanılamıyor (gösterilemeyen karakter ya da sır biçimi); kişi adını düzeltir")
+        raise Refused(f"yol kullanılamıyor ({WHY_UNUSABLE}); kişi adını düzeltir")
     full = resolve_inside(root, relative)
     if os.lstat(full).st_size > MAX_BYTES:
         raise Refused("dosya sınırı aşıyor; okunmadı")
-    if sha256_of(full) != wanted:
+    if sha256_of(Under(os.path.realpath(root), relative)) != wanted:
         print(f"UYMUYOR · {shown(relative)} · belge okunmaz, kişiye söylenir", file=out)
         return 1
     print(f"TUTTU · {shown(relative)}", file=out)
@@ -801,7 +890,7 @@ def cmd_find(root, wanted, out):
         if too_many:
             raise Refused(f"{store}/ altında {MAX_FIND_FILES} dosyadan çok var; aranmadı (kişi eskileri arşivler)")
         for rel in files:
-            full = os.path.join(folder, rel)
+            full = Under(folder, rel)
             try:
                 if os.lstat(full).st_size > MAX_BYTES:
                     continue
@@ -813,18 +902,31 @@ def cmd_find(root, wanted, out):
         print("BULUNAMADI · bu bilgisayarda bu özetle belge yok; belge okunmaz, kişiye söylenir", file=out)
         return 1
     relative, full = hits[0]
-    if not usable(relative) or clean(full) != full:
+    if not usable(relative):
         # the path could not be printed exactly, so it could not be used: the reader must not guess it
         print(f"RET · bulunan dosyanın adı kullanılamıyor: {shown(relative)}; kişi adını düzeltir", file=out)
+        return 1
+    if not printable(full):
+        # the folders above the exchange root are printed too: a name up there is data like any other
+        print("RET · değişim kökünün yolu aynen yazdırılamıyor (gösterilemeyen karakter ya da sır biçimi); "
+              "kişi klasör adını düzeltir", file=out)
         return 1
     print(f"BULUNDU · {relative}", file=out)
     print(f"yol: {full}", file=out)
     return 0
 
 
+class Parser(argparse.ArgumentParser):
+    """argparse repeats the argument it could not read, and a mistyped argument can be anything. This one names
+    no value: the error is a usage error like the others."""
+
+    def error(self, message):
+        raise UsageError("komut ya da argüman okunamadı; `inbox.py --help` komutları gösterir")
+
+
 def main(argv=None, out=None):
     out = out or sys.stdout
-    parser = argparse.ArgumentParser(
+    parser = Parser(
         description="EES gelen kutusu: salt okunur (.ees/standards/inbox.md)",
         epilog="Çıkış kodu: 0 temiz · 1 geçmeyen var (satırlar nedenini yazar) · 2 ayar ya da kullanım hatası.")
     parser.add_argument("--paths", default=str(Path.home() / ".config" / "ees" / "paths"),
@@ -839,8 +941,8 @@ def main(argv=None, out=None):
     verify.add_argument("sha256", help="64 küçük harfli onaltılık hane")
     sub.add_parser("find", help="bu SHA-256'lı dosya in/ ya da own/ altında nerede"
                    ).add_argument("sha256", help="64 küçük harfli onaltılık hane")
-    args = parser.parse_args(argv)
     try:
+        args = parser.parse_args(argv)
         records, root = read_config(args.paths)
         detectors()   # every command prints names; none runs without the check for the shape of a secret
         if args.command == "list":
@@ -866,8 +968,23 @@ def main(argv=None, out=None):
         return 1
 
 
+def run(argv=None):
+    """main() for the command line. A reader that went away (a closed pipe) is not a crash: nothing more is written
+    to that stream, no error text either, and the run ends 1 because its result was not delivered."""
+    try:
+        code = main(argv)
+        sys.stdout.flush()
+    except BrokenPipeError:
+        try:      # what is still buffered must not be flushed into the closed pipe when the interpreter exits
+            os.dup2(os.open(os.devnull, os.O_WRONLY), sys.stdout.fileno())
+        except (OSError, ValueError):
+            pass
+        return 1
+    return code
+
+
 if __name__ == "__main__":
     for stream in (sys.stdout, sys.stderr):
         if hasattr(stream, "reconfigure"):
             stream.reconfigure(encoding="utf-8", errors="replace")
-    sys.exit(main())
+    sys.exit(run())

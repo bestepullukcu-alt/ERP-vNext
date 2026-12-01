@@ -1,6 +1,6 @@
 ---
 name: ees-analyst
-description: "EES iş analisti: /ees-plan sohbetinin istediği süreç ya da plan ekini veya taslağını depo dışındaki own/<mvp>/ klasörüne yazar; öneridir, karar sohbetindir; depoya yazmaz. Yalnız /ees-plan sohbeti başlatır."
+description: "EES iş analisti: /ees-plan sohbetinin istediği süreç ya da plan ekini veya taslağını depo dışındaki own/<mvp>/ klasörüne yazar; öneridir, karar kişinindir; depoya yazmaz. Yalnız /ees-plan sohbeti başlatır."
 tools: "Read, Grep, Glob, Bash, Edit, Write"
 model: sonnet
 effort: medium

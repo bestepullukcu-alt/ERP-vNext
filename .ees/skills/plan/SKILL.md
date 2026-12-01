@@ -66,12 +66,12 @@ bizim taslağımızı geçer, fark sahibe sorulur; taslağımızın yeni sürüm
 
 ## "Geçerli"
 - **Deneme:** sahip bu sohbette "geçerli" der ("ek geçerli" = adı verilen ek için). Sohbet `lanes/plan.md`'ye
-  geçerlilik girdisi yazar: belge adı, sürüm, SHA-256. Kule sahibe bir kez sorup `teyit` yazar, ardından kendi kaydına
+  geçerlilik girdisi yazar: belge adı, sürüm, SHA-256. Kule sahibe bir kez sorup `teyit`, sonra kendi kaydına
   `belge` ya da MVP girdisini yazar. Hiçbir şey depoya yazılmaz, gönderilmez.
 - **GitHub biçimi** (canlıya geçişe dek yürürlükte değil): `.ees/standards/github-form.md` G6.
 
 Takımlar bu sohbetin `plan:` girdisine değil, kulenin teyitten sonra yazdığı girdiye ya da brifteki ada ve SHA-256'ya
-dayanır. Geçerliden önce belgeyi yalnız bu sohbet okur.
+dayanır. Geçerliden önce belgeyi yalnız bu sohbet ve analisti okur.
 
 ## Kayıt
 - Tek kayıt: kayıt klasöründe (yolu `~/.config/ees/paths`) `lanes/plan.md`. Biçim kule komutundaki gibi (`yazar · tür ·
