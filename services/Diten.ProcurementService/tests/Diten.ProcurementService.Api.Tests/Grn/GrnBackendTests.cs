@@ -1,5 +1,6 @@
 using Diten.ProcurementService.Api.Tests.RequisitionPo;
 using Diten.ProcurementService.Api.Tests.Sourcing;
+using Diten.ProcurementService.Application.Common;
 using Diten.ProcurementService.Application.Features.Grn;
 using Diten.ProcurementService.Application.Features.Grn.Commands;
 using Diten.ProcurementService.Application.Features.Grn.Handlers.CommandHandlers;
@@ -8,6 +9,7 @@ using Diten.ProcurementService.Application.Features.Grn.Queries;
 using Diten.ProcurementService.Application.Features.Grn.Validators;
 using Diten.ProcurementService.Domain.Entities;
 using Diten.ProcurementService.Domain.Repositories;
+using Microsoft.Extensions.Logging.Abstractions;
 using Xunit;
 using GoodsReceiptEntity = Diten.ProcurementService.Domain.Entities.GoodsReceipt;
 using PurchaseOrderEntity = Diten.ProcurementService.Domain.Entities.PurchaseOrder;
@@ -41,11 +43,30 @@ public sealed class GrnBackendTests
         public required FakeProductReferenceValidator Products;
         public required FakeInventoryPostingClient Inventory;
 
-        public RecordGrnHandler Record() => new(Grns, PurchaseOrders, Products, Inventory);
-        public ReverseGrnHandler Reverse() => new(Grns, Inventory);
-        public DeleteGrnHandler Delete() => new(Grns);
-        public BulkDeleteGrnHandler BulkDelete() => new(Grns);
+        public RecordGrnHandler Record() => RecordHandler(Grns, PurchaseOrders, Products, Inventory);
+        public ReverseGrnHandler Reverse() => ReverseHandler(Grns, Inventory);
+        public DeleteGrnHandler Delete() => new(Grns, Caller, TimeProvider.System);
+        public BulkDeleteGrnHandler BulkDelete() => new(Grns, Caller, TimeProvider.System);
     }
+
+    // MOD-0142-FU01: the handlers post through GrnInventoryPostingService; these older tests keep the seam-level doubles
+    // (INVENTORY: FakeInventoryPostingClient; TRACE / LOCATION: the Testing-only mocks). The state machine itself is measured
+    // against the real repository and the real HTTP clients in Grn/Fu01.
+    private static readonly StubCallContext Caller = new(LeA, Guid.NewGuid());
+
+    private static RecordGrnHandler RecordHandler(
+        IGrnRepository grns, IPurchaseOrderRepository purchaseOrders, FakeProductReferenceValidator products, FakeInventoryPostingClient inventory)
+        => new(
+            grns,
+            purchaseOrders,
+            products,
+            GrnTestKit.Service(grns, inventory, new MockTraceLotClient(), new MockLocationReferenceClient(), Caller, TimeProvider.System),
+            Caller,
+            Caller,
+            NullLogger<RecordGrnHandler>.Instance);
+
+    private static ReverseGrnHandler ReverseHandler(IGrnRepository grns, FakeInventoryPostingClient inventory)
+        => new(grns, inventory, Caller, new GrnPostingOptions(), TimeProvider.System);
 
     private static Fixture NewFixture(IEnumerable<string>? knownItems = null, Guid? le = null)
     {
@@ -82,7 +103,7 @@ public sealed class GrnBackendTests
         string? locationId = "loc-A-12-3",
         List<GrnLineInput>? lines = null,
         string? idem = null)
-        => new(poId, warehouseId, locationId, lines ?? new List<GrnLineInput> { Line() }, null, null, idem);
+        => new(poId, warehouseId, locationId, lines ?? new List<GrnLineInput> { Line() }, null, null, idem ?? "key-" + Guid.NewGuid().ToString("N"));
 
     // ── G2A / NO SHADOW STOCK (CRITICAL): recordGrn posts to INVENTORY (GOODS_RECEIPT_PO) + stores txn id ──────
     [Fact]
@@ -319,7 +340,7 @@ public sealed class GrnBackendTests
         var products = new FakeProductReferenceValidator(new[] { Item1, Item2 });
         var inventory = new FakeInventoryPostingClient();
 
-        var created = await new RecordGrnHandler(repoA, poA, products, inventory).Handle(NewRecord(), default);
+        var created = await RecordHandler(repoA, poA, products, inventory).Handle(NewRecord(), default);
         var grnId = created.Data!.GrnId;
 
         // Same store, same tenant, DIFFERENT legal entity → invisible.
@@ -344,10 +365,10 @@ public sealed class GrnBackendTests
         var products = new FakeProductReferenceValidator(new[] { Item1, Item2 });
         var inventory = new FakeInventoryPostingClient();
 
-        var created = await new RecordGrnHandler(repoA, poA, products, inventory).Handle(NewRecord(), default);
+        var created = await RecordHandler(repoA, poA, products, inventory).Handle(NewRecord(), default);
         var grnId = created.Data!.GrnId;
 
-        var reverseB = await new ReverseGrnHandler(repoB, inventory).Handle(new ReverseGrnCommand(grnId, null), default);
+        var reverseB = await ReverseHandler(repoB, inventory).Handle(new ReverseGrnCommand(grnId, null), default);
         Assert.False(reverseB.IsSuccessful);
         Assert.Equal(404, reverseB.StatusCode);
 
@@ -356,20 +377,27 @@ public sealed class GrnBackendTests
         Assert.Equal(GrnStatus.Posted, readA.Data!.Status);
     }
 
-    // ── BULK DELETE: only Draft removed ─────────────────────────────────────────────────────────────────────
+    // ── BULK DELETE: all or nothing (MOD-0142-FU01 WP F-5; owner decision 2026-11-27 (2) item 7) ─────────────
     [Fact]
-    public async Task BulkDelete_removes_only_draft_grns()
+    public async Task BulkDelete_is_all_or_nothing()
     {
         var f = NewFixture();
         var posted = (await f.Record().Handle(NewRecord(), default)).Data!.GrnId;
         var draft = (await f.Grns.CreateAsync(new GoodsReceiptEntity { GrnId = "GRN-DRAFT", WarehouseId = "wh-01", Status = GrnStatus.Draft }, default)).GrnId;
 
-        var result = await f.BulkDelete().Handle(new BulkDeleteGrnCommand(new List<string> { posted, draft }), default);
-        Assert.True(result.IsSuccessful);
-        Assert.Equal(1, result.Data); // only the Draft one deleted
+        // One record that cannot be deleted (Posted) stops them all: 409, the Draft is still there.
+        var refused = await f.BulkDelete().Handle(new BulkDeleteGrnCommand(new List<string> { posted, draft }), default);
+        Assert.False(refused.IsSuccessful);
+        Assert.Equal(409, refused.StatusCode);
+        Assert.Contains("INVALID_STATE", refused.Errors);
 
         var list = await new GetGrnListHandler(f.Grns).Handle(new GetGrnListQuery(), default);
-        Assert.DoesNotContain(list.Data!.Items, i => i.GrnId == draft);
+        Assert.Contains(list.Data!.Items, i => i.GrnId == draft);
         Assert.Contains(list.Data.Items, i => i.GrnId == posted);
+
+        // Control: the Draft alone (plus an unknown id, skipped silently) is deleted.
+        var ok = await f.BulkDelete().Handle(new BulkDeleteGrnCommand(new List<string> { draft, "GRN-NONE" }), default);
+        Assert.True(ok.IsSuccessful);
+        Assert.Equal(1, ok.Data);
     }
 }

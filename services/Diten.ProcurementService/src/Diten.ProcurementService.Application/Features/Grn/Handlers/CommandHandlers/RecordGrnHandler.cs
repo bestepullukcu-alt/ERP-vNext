@@ -1,81 +1,84 @@
 using Diten.ProcurementService.Application.Common;
 using Diten.ProcurementService.Application.Features.Grn.Commands;
+using Diten.ProcurementService.Application.Features.Grn.Services;
 using Diten.ProcurementService.Application.Features.Grn.Validators;
+using Diten.ProcurementService.Application.Interfaces;
 using Diten.ProcurementService.Domain.Repositories;
 using Diten.Shared.Core;
 using MediatR;
+using Microsoft.Extensions.Logging;
 using GoodsReceiptEntity = Diten.ProcurementService.Domain.Entities.GoodsReceipt;
 using GrnLineEntity = Diten.ProcurementService.Domain.Entities.GrnLine;
-using GrnStatusEnum = Diten.ProcurementService.Domain.Entities.GrnStatus;
-using GoodsReceivedEventEntity = Diten.ProcurementService.Domain.Entities.GoodsReceivedEventRecord;
+using GrnPostingStateEnum = Diten.ProcurementService.Domain.Entities.GrnPostingState;
 
 namespace Diten.ProcurementService.Application.Features.Grn.Handlers.CommandHandlers;
 
 /// <summary>
-/// recordGrn — THE CRITICAL SLICE (INVENTORY posting). Idempotent (Idempotency-Key). line.itemId MOD-0290'da
-/// (fail-closed → 422 UNKNOWN_ITEM). poId verilirse mevcut olmalı (aksi 422). HER satır frozen INVENTORY-BUNDLE
-/// <c>POST /movements</c> (GOODS_RECEIPT_PO) ile <see cref="IInventoryPostingClient"/> üzerinden post edilir ve dönen
-/// <c>inventoryTransactionId</c> GRN satırında SALT REFERANS olarak saklanır.
+/// recordGrn — MOD-0142-FU01 §8.2. The handler settles what needs no upstream call (step 1 preconditions, step 2 items
+/// (i)–(v) in the order they are written — the first that holds applies) and hands the posting itself to
+/// <see cref="GrnInventoryPostingService"/> (LOCATION check, lease, lots, movements, compensation).
 ///
-/// ⚠ NO SHADOW STOCK (MOD-0142 §2/§8): GRN yalnız mal-kabul DOKÜMANINI (+ dönen transaction/lot referansını) tutar;
-/// hiçbir stok balance/ledger AÇMAZ. Envanter gerçeği tek SoR MOD-0173'te. line.Quantity mal-kabul dokümanı
-/// miktarıdır (ne teslim alındı), on-hand balance DEĞİL. Idempotency: replay → mevcut GRN döner, INVENTORY seam
-/// TEKRAR çağrılmaz (mükerrer hareket yok).
+/// ⚠ NO SHADOW STOCK (MOD-0142 §2/§8): GRN keeps the receipt DOCUMENT and the references INVENTORY / TRACE returned;
+/// it opens no balance or ledger. A GRN is <c>Posted</c> only when every line was posted in the same attempt.
 /// </summary>
 public sealed class RecordGrnHandler : IRequestHandler<RecordGrnCommand, Response<GrnResponseDto>>
 {
     private readonly IGrnRepository _repository;
     private readonly IPurchaseOrderRepository _purchaseOrderRepository;
     private readonly IProductReferenceValidator _productValidator;
-    private readonly IInventoryPostingClient _inventoryClient;
+    private readonly GrnInventoryPostingService _posting;
+    private readonly ICurrentUserContext _user;
+    private readonly IUpstreamCallContext _context;
+    private readonly ILogger<RecordGrnHandler> _logger;
 
     public RecordGrnHandler(
         IGrnRepository repository,
         IPurchaseOrderRepository purchaseOrderRepository,
         IProductReferenceValidator productValidator,
-        IInventoryPostingClient inventoryClient)
+        GrnInventoryPostingService posting,
+        ICurrentUserContext user,
+        IUpstreamCallContext context,
+        ILogger<RecordGrnHandler> logger)
     {
         _repository = repository;
         _purchaseOrderRepository = purchaseOrderRepository;
         _productValidator = productValidator;
-        _inventoryClient = inventoryClient;
+        _posting = posting;
+        _user = user;
+        _context = context;
+        _logger = logger;
     }
 
     public async Task<Response<GrnResponseDto>> Handle(RecordGrnCommand request, CancellationToken cancellationToken)
     {
-        // ── Idempotent create (MOD-0142 §8): aynı Idempotency-Key ile replay → mevcut GRN döner. INVENTORY seam
-        //    TEKRAR çağrılmaz → mükerrer hareket YOK, ikinci balance artışı YOK. ──
-        if (!string.IsNullOrWhiteSpace(request.IdempotencyKey))
-        {
-            var replay = await _repository.GetByIdempotencyKeyAsync(request.IdempotencyKey!, cancellationToken);
-            if (replay is not null)
-            {
-                return Response<GrnResponseDto>.Success(GrnMapping.ToDto(replay), 201);
-            }
-        }
-
+        // ── Step 1 — preconditions, no call: the key, the location (S-5) and the body shape (contract 422). ──
         var lines = request.Lines ?? new List<GrnLineInput>();
-
-        // ── İş kuralı (contract GrnUnprocessable 422): warehouse + ≥1 satır + satır alanları + Decimal/enum ──
-        if (string.IsNullOrWhiteSpace(request.WarehouseId))
+        if (string.IsNullOrWhiteSpace(request.IdempotencyKey)
+            || string.IsNullOrWhiteSpace(request.WarehouseId)
+            || string.IsNullOrWhiteSpace(request.LocationId)
+            || lines.Count == 0
+            || lines.Any(l => string.IsNullOrWhiteSpace(l.ItemId)
+                              || string.IsNullOrWhiteSpace(l.SkuId)
+                              || string.IsNullOrWhiteSpace(l.UomId)
+                              || !GrnValidationRules.IsPositiveDecimal(l.Quantity)
+                              || !GrnValidationRules.TryParseSkuLevel(l.SkuLevel, out _)
+                              || !GrnValidationRules.TryParseStockStatus(l.ToStockStatus, out _)))
         {
-            return Response<GrnResponseDto>.Fail("VALIDATION_FAILED", 422);
-        }
-        if (lines.Count == 0)
-        {
-            return Response<GrnResponseDto>.Fail("VALIDATION_FAILED", 422);
-        }
-        if (lines.Any(l => string.IsNullOrWhiteSpace(l.ItemId)
-                           || string.IsNullOrWhiteSpace(l.SkuId)
-                           || string.IsNullOrWhiteSpace(l.UomId)
-                           || !GrnValidationRules.IsPositiveDecimal(l.Quantity)
-                           || !GrnValidationRules.TryParseSkuLevel(l.SkuLevel, out _)
-                           || !GrnValidationRules.TryParseStockStatus(l.ToStockStatus, out _)))
-        {
-            return Response<GrnResponseDto>.Fail("VALIDATION_FAILED", 422);
+            return Fail(GrnErrorCodes.ValidationFailed, 422);
         }
 
-        // ── PRODUCT-MASTER (0290) consume — fail-closed: bilinmeyen itemId → 422 UNKNOWN_ITEM (silent-pass YOK) ──
+        var key = request.IdempotencyKey!;
+        var fingerprint = GrnRequestFingerprint.Compute(request, _user.UserId);
+
+        // ── Step 2 — is there a record with this key? Tenant + LE scoped; this ONE read also sees soft-deleted records. ──
+        var existing = await _repository.GetByIdempotencyKeyIncludingDeletedAsync(key, cancellationToken);
+        if (existing is not null)
+        {
+            return await ExistingAsync(existing, fingerprint, cancellationToken);
+        }
+
+        // ── (ix) no record: the remaining local checks, then LOCATION, the Draft and the posting. ──
+        // PRODUCT-MASTER (0290) consume — fail-closed: an unknown itemId → 422 UNKNOWN_ITEM.
         var itemIds = lines.Select(l => l.ItemId).Distinct(StringComparer.Ordinal).ToList();
         var unknownItems = await _productValidator.GetUnknownItemIdsAsync(itemIds, cancellationToken);
         if (unknownItems.Count > 0)
@@ -83,108 +86,108 @@ public sealed class RecordGrnHandler : IRequestHandler<RecordGrnCommand, Respons
             return Response<GrnResponseDto>.Fail("UNKNOWN_ITEM", 422);
         }
 
-        // ── poId verilirse: upstream MOD-0141 PO mevcut olmalı (tenant+LE filtreli); aksi 422 UNKNOWN_PO ──
+        // A named PO must exist (tenant + LE scoped); otherwise 422 UNKNOWN_PO.
         var poId = string.IsNullOrWhiteSpace(request.PoId) ? null : request.PoId!.Trim();
-        if (poId is not null)
+        if (poId is not null && await _purchaseOrderRepository.GetByPoIdAsync(poId, cancellationToken) is null)
         {
-            var po = await _purchaseOrderRepository.GetByPoIdAsync(poId, cancellationToken);
-            if (po is null)
-            {
-                return Response<GrnResponseDto>.Fail("UNKNOWN_PO", 422);
-            }
+            return Response<GrnResponseDto>.Fail("UNKNOWN_PO", 422);
         }
 
-        // GrnId post ÖNCESİ üretilir — INVENTORY MovementRequest.sourceDocumentId olarak gönderilir (§19).
-        var grnId = GenerateGrnId();
-        var warehouseId = request.WarehouseId.Trim();
-        var locationId = string.IsNullOrWhiteSpace(request.LocationId) ? null : request.LocationId!.Trim();
-        var receivedAt = DateTimeOffset.UtcNow;
-        var idempotencyKey = string.IsNullOrWhiteSpace(request.IdempotencyKey) ? null : request.IdempotencyKey;
-
-        var grnLines = new List<GrnLineEntity>(lines.Count);
-        var events = new List<GoodsReceivedEventEntity>(lines.Count);
-
-        for (var i = 0; i < lines.Count; i++)
+        // GrnId (and ReceivedAt, in the service) are produced ONCE, in the Draft; every continuation reuses them (B-2).
+        var draft = new GoodsReceiptEntity
         {
-            var input = lines[i];
-            GrnValidationRules.TryParseSkuLevel(input.SkuLevel, out var skuLevel);
-            GrnValidationRules.TryParseStockStatus(input.ToStockStatus, out var toStockStatus);
-            var quantity = input.Quantity.Trim();
-            var poLineId = string.IsNullOrWhiteSpace(input.PoLineId) ? null : input.PoLineId!.Trim();
-
-            // ── INVENTORY posting (stok değiştiren TEK yol) — GOODS_RECEIPT_PO. Satır bazlı deterministik
-            //    idempotencyKey → MOD-0173 replay-safe. Dönen transactionId GRN'de SALT REFERANS olarak saklanır. ──
-            var movement = new InventoryMovementRequest(
-                IdempotencyKey: LineMovementKey(idempotencyKey ?? grnId, i),
-                MovementType: InventoryMovementTypes.GoodsReceiptPo,
-                ItemId: input.ItemId.Trim(),
-                SkuId: input.SkuId.Trim(),
-                SkuLevel: skuLevel.ToString(),
-                WarehouseId: warehouseId,
-                LocationId: locationId,
-                Quantity: quantity,
-                UomId: input.UomId.Trim(),
-                LotNumber: string.IsNullOrWhiteSpace(input.LotNumber) ? null : input.LotNumber!.Trim(),
-                SerialIds: input.SerialIds,
-                ToStockStatus: toStockStatus.ToString(),
-                SourceModule: GrnMovementSource.SourceModule,
-                SourceType: GrnMovementSource.SourceType,
-                SourceDocumentId: grnId,
-                SourceLineId: poLineId);
-
-            var posted = await _inventoryClient.PostMovementAsync(movement, cancellationToken);
-
-            grnLines.Add(new GrnLineEntity
-            {
-                PoLineId = poLineId,
-                ItemId = input.ItemId.Trim(),
-                SkuId = input.SkuId.Trim(),
-                SkuLevel = skuLevel,
-                LotNumber = string.IsNullOrWhiteSpace(input.LotNumber) ? null : input.LotNumber!.Trim(),
-                SerialIds = input.SerialIds,
-                Quantity = quantity,
-                UomId = input.UomId.Trim(),
-                ToStockStatus = toStockStatus,
-                // SALT REFERANS — INVENTORY (MOD-0173) gerçeği; GRN balance DEĞİL.
-                InventoryTransactionId = posted.TransactionId,
-                LotId = posted.LotId
-            });
-
-            events.Add(new GoodsReceivedEventEntity
-            {
-                GrnId = grnId,
-                PoId = poId,
-                ItemId = input.ItemId.Trim(),
-                SkuId = input.SkuId.Trim(),
-                Quantity = quantity,
-                InventoryTransactionId = posted.TransactionId,
-                ReceivedAt = receivedAt
-            });
-        }
-
-        var entity = new GoodsReceiptEntity
-        {
-            GrnId = grnId,
+            GrnId = GenerateGrnId(),
             PoId = poId,
-            WarehouseId = warehouseId,
-            LocationId = locationId,
-            Status = GrnStatusEnum.Posted, // başarılı INVENTORY post sonrası Posted
-            Lines = grnLines,
-            EmittedEvents = events, // GoodsReceived — gömülü append-only outbox (ASSUMPTION-GRN-EVENT)
-            ReceivedAt = receivedAt,
+            WarehouseId = request.WarehouseId.Trim(),
+            LocationId = request.LocationId!.Trim(),
+            Lines = lines.Select(ToLine).ToList(),
             SourceSystem = string.IsNullOrWhiteSpace(request.SourceSystem) ? null : request.SourceSystem!.Trim(),
             ExternalRef = string.IsNullOrWhiteSpace(request.ExternalRef) ? null : request.ExternalRef!.Trim(),
-            IdempotencyKey = idempotencyKey
+            IdempotencyKey = key,
+            RequestFingerprint = fingerprint
         };
 
-        var created = await _repository.CreateAsync(entity, cancellationToken);
-        return Response<GrnResponseDto>.Success(GrnMapping.ToDto(created), 201);
+        try
+        {
+            return await _posting.StartNewAsync(draft, cancellationToken);
+        }
+        catch (GrnIdempotencyKeyConflictException)
+        {
+            // The unique index refused the Draft: a concurrent request with the same key, or the key of a soft-deleted
+            // record. ONE re-read (including deleted), then the same items from (i). No loop, no 500.
+            var winner = await _repository.GetByIdempotencyKeyIncludingDeletedAsync(key, cancellationToken);
+            if (winner is not null)
+            {
+                return await ExistingAsync(winner, fingerprint, cancellationToken);
+            }
+
+            _logger.LogError("GRN record: the key index refused a Draft but no record with that key was found on re-read.");
+            return Fail(GrnErrorCodes.PostingUncertain, 503);
+        }
     }
+
+    /// <summary>§8.2 step 2 items (i)–(viii), in order; the first that holds applies (r4, F-5@bdea9ecf).</summary>
+    private async Task<Response<GrnResponseDto>> ExistingAsync(GoodsReceiptEntity existing, string fingerprint, CancellationToken cancellationToken)
+    {
+        // (i) the key of a soft-deleted receipt is never reused (r4, F-2@bdea9ecf) — only this key path answers 409 (WP F-3).
+        if (existing.IsDeleted)
+        {
+            return Fail(GrnErrorCodes.IdempotencyKeyReused, 409);
+        }
+
+        var state = existing.EffectivePostingState();
+
+        // (ii) a record written before FU01 has no fingerprint: Completed → the existing GRN (today's behaviour); anything
+        // else cannot be verified → closed.
+        if (existing.RequestFingerprint is null)
+        {
+            return state == GrnPostingStateEnum.Completed
+                ? Response<GrnResponseDto>.Success(GrnMapping.ToDto(existing), 201)
+                : Fail(GrnErrorCodes.IdempotencyKeyReused, 409);
+        }
+
+        // (iii) another body or another user under the same key — whatever the state, Completed included.
+        if (!string.Equals(existing.RequestFingerprint, fingerprint, StringComparison.Ordinal))
+        {
+            return Fail(GrnErrorCodes.IdempotencyKeyReused, 409);
+        }
+
+        // (iv) replay of a finished receipt: no upstream call, no lease.
+        if (state == GrnPostingStateEnum.Completed)
+        {
+            return Response<GrnResponseDto>.Success(GrnMapping.ToDto(existing), 201);
+        }
+
+        // (v) a manually resolved receipt is terminal.
+        if (state == GrnPostingStateEnum.ManuallyResolved)
+        {
+            return Fail(GrnErrorCodes.InvalidState, 409);
+        }
+
+        // (vi)–(viii) continue: lease, then from where it stopped.
+        return await _posting.ResumeAsync(existing, GrnPostingOrigin.Form, cancellationToken);
+    }
+
+    private static GrnLineEntity ToLine(GrnLineInput input)
+    {
+        GrnValidationRules.TryParseSkuLevel(input.SkuLevel, out var skuLevel);
+        GrnValidationRules.TryParseStockStatus(input.ToStockStatus, out var toStockStatus);
+        return new GrnLineEntity
+        {
+            PoLineId = string.IsNullOrWhiteSpace(input.PoLineId) ? null : input.PoLineId!.Trim(),
+            ItemId = input.ItemId.Trim(),
+            SkuId = input.SkuId.Trim(),
+            SkuLevel = skuLevel,
+            LotNumber = string.IsNullOrWhiteSpace(input.LotNumber) ? null : input.LotNumber!.Trim(),
+            SerialIds = input.SerialIds,
+            Quantity = input.Quantity.Trim(),
+            UomId = input.UomId.Trim(),
+            ToStockStatus = toStockStatus
+        };
+    }
+
+    private Response<GrnResponseDto> Fail(string code, int status) => GrnFailure.Of<GrnResponseDto>(code, status, _context.Language);
 
     private static string GenerateGrnId()
         => "GRN-" + Guid.NewGuid().ToString("N")[..8].ToUpperInvariant();
-
-    /// <summary>Satır bazlı INVENTORY idempotency anahtarı — (grn key/id, satır index) çifti; stabil ve replay-safe.</summary>
-    private static string LineMovementKey(string root, int lineIndex)
-        => $"{root}#{lineIndex}";
 }
