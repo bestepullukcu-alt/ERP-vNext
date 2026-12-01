@@ -6,7 +6,7 @@ Artifact/ArtifactData aracı bu ortamda yok; kullanıcının verdiği claude.ai 
 
 ## Güncel odak
 
-- **Test:** R4 teknik READY. Sekiz girdi/env ve145182 baytlık matris/iki reader recipe bağımsız UYGUN; güncel paket dal onayı0. Exact normal paket, geçmişsiz HIGH ve registered kapı hazırlanıyor; source/measurement GO yok, geçerli çift0/8. Kaynak: `docs/records/audits/2026-12/pvg-acl-neg-r4-01/DOR-01.md`.
+- **Test:** R4 teknik READY; resmî normal paket actual0/N67 ve exact final prompt dondu. Geçmişsiz HIGH incelemesi sürüyor; registered kapı ve ayrı source/measurement GO yok, geçerli çift0/8. Kaynak: `docs/records/audits/2026-12/pvg-acl-neg-r4-01/NORMAL-PACK-CT-01.md`.
 
 - **Belge:** S-86 üreticisinin gerçek require kapısı 0; normal v1.1 prompt kapısı keşif aracının CRLF/Git-LF kaynak hash farkını reddetti. Orijinal Git baytlarıyla dış kopyadan yeni keşif ve üretim araç-sürüm denetimi yapıldı, yöntem bağımsız UYGUN. v1.2 normal kapısı 0; ilk üretici teslimi statik incelemede reddedildi; R1 yalnız aynı PS1 düzeltmesidir. Kayıt: `docs/records/audits/2026-11/pvg-s86-dispatch-01/DOR-UPDATE-02.md`.
 
