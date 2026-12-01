@@ -6,7 +6,7 @@ Artifact/ArtifactData aracı bu ortamda yok; kullanıcının verdiği claude.ai 
 
 ## Güncel odak
 
-- **Test:** R3 kaynak adayı01 bağımsız tam incelemede bir engelleyici bulgu aldı; Root benimsedi. Adres karşılaştırması düzeltmesi ayrı işçide; kaynak02 tam incelemesi ve ayrı ölçüm GO bekleniyor. R3 IN_PROGRESS, yeni çift 0/8. Kaynak: `docs/records/audits/2026-12/pvg-acl-neg-r3-01/G3-SOURCE-CANDIDATE-01-CT-01.md`.
+- **Test:** R3 aday02 kaynak kapanışı ve taze fiziksel önkontrol UYGUN; Root benimsedi. Kaynak yazarından ayrı ölçüm işçisine tek koşu için MEASUREMENT GO kaydedildi. Başlangıç sonucu 0/8; gerçek koşu ve bağımsız E2 bekleniyor. Kaynak: `docs/records/audits/2026-12/pvg-acl-neg-r3-01/MEASUREMENT-GO-01.md`.
 
 - **Belge:** S-86 üreticisinin gerçek require kapısı 0; normal v1.1 prompt kapısı keşif aracının CRLF/Git-LF kaynak hash farkını reddetti. Orijinal Git baytlarıyla dış kopyadan yeni keşif ve üretim araç-sürüm denetimi yapıldı, yöntem bağımsız UYGUN. v1.2 normal kapısı 0; ilk üretici teslimi statik incelemede reddedildi; R1 yalnız aynı PS1 düzeltmesidir. Kayıt: `docs/records/audits/2026-11/pvg-s86-dispatch-01/DOR-UPDATE-02.md`.
 
@@ -47,7 +47,7 @@ Bu özet alt işlerin durumunu sayar; tüm dilimlerin kabul edildiği veya opera
 
 ## Şimdi ve sırada
 
-- [ ] **Belge: AC-45 R3 yöntem ve kaynak kapanışı** — İlk adayın frozen01 ve olumsuz tam incelemesi korundu. B1 özgün adres için ordinal eşitlik düzeltmesi, ardından aday02 tam bağımsız incelemesi ve ayrı ölçüm GO/sekiz yeni çift bekleniyor. Kaynak: `docs/records/audits/2026-12/pvg-acl-neg-r3-01/G3-SOURCE-CANDIDATE-01-CT-01.md`.
+- [ ] **Test: AC-45 R3 sekiz bağımsız çift** — Aday02 tam kaynak ve dosya önkontrolü UYGUN, ayrı ölçüm GO verildi. Tek koşunun gerçek RED/restore-GREEN sonuçları ve bağımsız E2 bekleniyor; ilk adayın olumsuz incelemesi korunur. Kaynak: `docs/records/audits/2026-12/pvg-acl-neg-r3-01/MEASUREMENT-GO-01.md`.
 
 - [ ] **Test: Windows ACL iki PID araması R2** — `WP-0230-DL12-ACL-NEG-01-R2` · `REWORK`;NEG011/8,NEG02observer98/driver98,mutantkorunur;Y3 teknik yöntem kararı bağlandı, R3 normal hazırlığı bekler. Kaynak: `docs/records/audits/2026-11/pvg-acl-neg-r2-01/G2-FIRST-STOP-CT-DISPOSITION-01.md`.
 
