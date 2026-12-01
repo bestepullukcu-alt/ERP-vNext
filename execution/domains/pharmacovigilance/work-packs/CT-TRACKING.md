@@ -6,7 +6,7 @@ Artifact/ArtifactData aracı bu ortamda yok; kullanıcının verdiği claude.ai 
 
 ## Güncel odak
 
-- **Test:** R3 teknik READY; v1.0 HIGH UYGUN DEĞİL/2engel korunur. v1.1 exactprompt219806B/8ab7db50 ve normal66/4c82ff9a; tam HIGH UYGUN0/0/0 ve review-check0, require-in-force0. NormalPQG ve ikiGO bekler; yeniçift0/8, R2REWORK1/8 korunur. Kaynak: `docs/records/audits/2026-12/pvg-acl-neg-r3-01/DOR-01.md`.
+- **Test:** R3 teknik READY; v1.1 HIGH UYGUN0/0/0, review-check0, normal registeredPQG0 ve integrity0. Güncel önkontrol ajanı kullanım kotasıyla sonlandı; işçi atanması/kaynak hazırlığı bekliyor, ikiGOyok/yeniçift0/8. R2REWORK1/8 ve v1.0HIGH2engel tarihçede korunur. Kaynak: `docs/records/audits/2026-12/pvg-acl-neg-r3-01/G3-V11-REGISTERED-CONTROL-CT-01.md`.
 
 - **Belge:** S-86 üreticisinin gerçek require kapısı 0; normal v1.1 prompt kapısı keşif aracının CRLF/Git-LF kaynak hash farkını reddetti. Orijinal Git baytlarıyla dış kopyadan yeni keşif ve üretim araç-sürüm denetimi yapıldı, yöntem bağımsız UYGUN. v1.2 normal kapısı 0; ilk üretici teslimi statik incelemede reddedildi; R1 yalnız aynı PS1 düzeltmesidir. Kayıt: `docs/records/audits/2026-11/pvg-s86-dispatch-01/DOR-UPDATE-02.md`.
 
@@ -47,7 +47,7 @@ Bu özet alt işlerin durumunu sayar; tüm dilimlerin kabul edildiği veya opera
 
 ## Şimdi ve sırada
 
-- [ ] **Belge: AC-45 R3 yöntem yeniden değerlendirmesi** — Y3 teknik yöntem seçimi çözüldü; getter-free örnek bazlı retained ownership, endpoint öncelemesi ve çoğul/bozuk aday STOP bağımsız UYGUN. R3 teknik READY; G3/8girdi/matris ve DoR tamam, v1.1tamHIGH/registered0/kaynak kapanışı/sekiz taze çift bekler; kod/ölçüm GO yok. Karar: `docs/records/decisions/2026-11/pvg-mod0230-acl-neg-r3-method-reassessment-01.md`.
+- [ ] **Belge: AC-45 R3 yöntem yeniden değerlendirmesi** — Y3 teknik yöntem seçimi çözüldü; getter-free örnek bazlı retained ownership, endpoint öncelemesi ve çoğul/bozuk aday STOP bağımsız UYGUN. R3 teknik READY; G3/8girdi/matris ve DoR tamam, v1.1tamHIGH/registered0 tamam; ajan kotası sonrası güncel önkontrol/kaynak kapanışı/sekiz taze çift bekler; kod/ölçüm GO yok. Karar: `docs/records/decisions/2026-11/pvg-mod0230-acl-neg-r3-method-reassessment-01.md`.
 
 - [ ] **Test: Windows ACL iki PID araması R2** — `WP-0230-DL12-ACL-NEG-01-R2` · `REWORK`;NEG011/8,NEG02observer98/driver98,mutantkorunur;Y3 teknik yöntem kararı bağlandı, R3 normal hazırlığı bekler. Kaynak: `docs/records/audits/2026-11/pvg-acl-neg-r2-01/G2-FIRST-STOP-CT-DISPOSITION-01.md`.
 
