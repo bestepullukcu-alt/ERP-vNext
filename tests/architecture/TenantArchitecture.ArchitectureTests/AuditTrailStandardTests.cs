@@ -77,6 +77,7 @@ public sealed class AuditTrailStandardTests(ITestOutputHelper output)
         // + 2 İ5 istisna (RetireGskuIdentityPair / RetireLskuIdentity — her zaman 403 DirectRetirementIsSystemOnly).
         // CT kararı 2026-10-15 (MOD-0290-FU05 T-3): CreateGlobalProductDraftCommand borçtan çıktı (10 → 9) — oluşturma niyeti
         // GlobalProductDraftCreated ürünle aynı ekleme yazımında; belirteçe IGlobalProductRepository.CreateDraftAsync girdi.
+        // CT kararı 2026-11-17 (WP-0289-DL1, MOD-0289 DL-1): 11 banka / şube yazma komutu izle (mdm-guvenilir-kaynak-niyeti) denetlenir; borç, istisna ve dolaylı sayısı DEĞİŞMEZ.
         ["Diten.MdmService"] = new(Debt: 9, Exceptions: 2, Indirect: 19),
         // Birleştirme WP-CT-LANE-TKO-MERGE-01: hattın WP-PLATFORM-AUDIT-INTX-01'i 25 borcu kapattı (164 → 139); takeover'ın
         // 3 dolaylı işleyicisi (Indirect: 3) aşağıdaki CT kararıyla kalır.
@@ -85,7 +86,9 @@ public sealed class AuditTrailStandardTests(ITestOutputHelper output)
         ["Diten.Platform"] = new(Debt: 139, Exceptions: 5, K2Debt: 192, WritingQueries: 3, Indirect: 3),
         ["Diten.PlanningService"] = new(Debt: 2, Exceptions: 0, Indirect: 5),
         ["Diten.PpmService"] = new(Debt: 26, Exceptions: 0, Indirect: 25),
-        ["Diten.ProcurementService"] = new(Debt: 35, Exceptions: 0),
+        // measured 2026-11-10 — MOD-0140 DL-3 (BL-501, pack §21): the eight supplier write commands audited through
+        // procurement-merkezi-iletim; Create/Update/Delete/BulkDelete Supplier left the debt (35 → 31). SubmitOnboardingCase stays (DL-4).
+        ["Diten.ProcurementService"] = new(Debt: 27, Exceptions: 0),
         ["Diten.SafetyStockService"] = new(Debt: 0, Exceptions: 0),
         // measured 2026-10-21 — WP-A1 (MVP-6, E-2 / BL-501): all 17 write commands audited through supplychain-merkezi-iletim
         // (shared forwarder, written in the command's own transaction), no debt, no exception. CT decision: CT-DECISIONS.md.
@@ -126,6 +129,15 @@ public sealed class AuditTrailStandardTests(ITestOutputHelper output)
             + "/ILskuRepository.AcquireLifecycleOperationAsync"
             + "/IFirstGskuIdentityWorkflowOperationRepository.ApplyWithdrawalAsync"
             + "/ILskuIdentityWorkflowOperationRepository.ApplyWithdrawalAsync"
+            // CT kararı 2026-11-17 (WP-0289-DL1, MOD-0289 DL-1; KARAR D27/11, D24/2): banka / şube yazmaları — iş belgesi ve niyeti
+            // TEK koşullu yazımda (Version süzgeçli); toplu silme tek işlemde. Niyet MasterDataAuditOperation taşır.
+            + "/IBankRepository.CreateAsync"
+            + "/IBankRepository.UpdateAsync"
+            + "/IBankRepository.SoftDeleteAsync"
+            + "/IBankRepository.SoftDeleteManyAsync"
+            + "/IBankBranchRepository.CreateAsync"
+            + "/IBankBranchRepository.UpdateAsync"
+            + "/IBankBranchRepository.SoftDeleteAsync"
             + "/IProductAbbreviationRegisterRepository.AppendAuditIntentIfAbsentAsync"),
         // CT acceptance 2026-10-06 (MVP-3 lane, MOD-0193 pack §21): the BOM version history is written in the SAME Mongo
         // transaction as the BOM (K2 fail-closed), has no update/delete member, and is read on the BOM's own screen.
@@ -138,6 +150,9 @@ public sealed class AuditTrailStandardTests(ITestOutputHelper output)
         // CT decision 2026-11-02 (CRM-AUD-KN-01; owner decisions K-AUD-1 Crm = 19 and K-AUD-2 not K2, Beste 2026-11-02): CRM on
         // the same shared forwarder, path b — first slice: the 34 Knowledge commands, recorded right after they succeed.
         ("Diten.CrmService", "crm-merkezi-iletim", "b", "ICentralAuditDeclaration"),
+        // MOD-0140 DL-3 (pack §7, §21; Natig HIGH approval of Revizyon 9.3, 2026-11-06): Procurement on the same shared forwarder,
+        // path b, every supplier write enlisted in its own Mongo transaction (RequireEnlistment).
+        ("Diten.ProcurementService", "procurement-merkezi-iletim", "b", "ICentralAuditDeclaration"),
         // CT decision 2026-10-14 (WP-MVP1-AUDIT1, CT-DECISIONS.md): MOD-0022 e-signature commands write their central audit
         // intent INSIDE the business transaction; accepted as a trail, path a markers are NOT added (double record, §4.4).
         ("Diten.Platform", "esign-islem-ici-denetim", "a", "ESignatureAuditIntent.EnqueueAsync"),

@@ -4,11 +4,11 @@ using Diten.ProcurementService.Domain.Repositories;
 namespace Diten.ProcurementService.Api.Tests.Grn;
 
 /// <summary>
-/// In-memory IGrnRepository test double. Models the PRODUCTION repository's binding contract: every read/write is
-/// scoped to (TenantId, LegalEntityId, IsDeleted=false), exactly as GrnRepository.TenantFilter() enforces via Mongo.
-/// Two instances over the SAME shared store but DIFFERENT legal entities let handler tests prove cross-LE isolation
-/// (a record written under LE-A is invisible to an LE-B scope → handler 404). The Mongo filter itself is pinned in
-/// GrnRepository.cs (no Mongo in unit env).
+/// In-memory IGrnRepository test double for the MOD-0142 handler tests (<see cref="GrnBackendTests"/>). Models the PRODUCTION
+/// repository's binding contract: every read/write is scoped to (TenantId, LegalEntityId, IsDeleted=false). Two instances
+/// over the SAME shared store but DIFFERENT legal entities let handler tests prove cross-LE isolation.
+/// The MOD-0142-FU01 conditional writes (lease, conditional delete, resolution) are measured against the REAL
+/// <c>GrnRepository</c> over the test replica set (<c>Grn/Fu01</c>) — this double only keeps the older tests running.
 /// </summary>
 public sealed class FakeGrnRepository : IGrnRepository
 {
@@ -23,8 +23,10 @@ public sealed class FakeGrnRepository : IGrnRepository
         _legalEntityId = legalEntityId;
     }
 
-    private IEnumerable<GoodsReceipt> Scoped()
-        => _store.Where(x => x.TenantId == _tenantId && x.LegalEntityId == _legalEntityId && !x.IsDeleted);
+    private IEnumerable<GoodsReceipt> InScope()
+        => _store.Where(x => x.TenantId == _tenantId && x.LegalEntityId == _legalEntityId);
+
+    private IEnumerable<GoodsReceipt> Scoped() => InScope().Where(x => !x.IsDeleted);
 
     public Task<IReadOnlyList<GoodsReceipt>> GetAllAsync(string? poId = null, GrnStatus? status = null, CancellationToken cancellationToken = default)
     {
@@ -49,6 +51,12 @@ public sealed class FakeGrnRepository : IGrnRepository
     public Task<GoodsReceipt?> GetByIdempotencyKeyAsync(string idempotencyKey, CancellationToken cancellationToken = default)
         => Task.FromResult(Scoped().FirstOrDefault(x => x.IdempotencyKey == idempotencyKey));
 
+    public Task<GoodsReceipt?> GetByIdempotencyKeyIncludingDeletedAsync(string idempotencyKey, CancellationToken cancellationToken = default)
+        => Task.FromResult(InScope().FirstOrDefault(x => x.IdempotencyKey == idempotencyKey));
+
+    public Task<GoodsReceipt?> GetByIdIncludingDeletedAsync(Guid id, CancellationToken cancellationToken = default)
+        => Task.FromResult(InScope().FirstOrDefault(x => x.Id == id));
+
     public Task<GoodsReceipt> CreateAsync(GoodsReceipt entity, CancellationToken cancellationToken = default)
     {
         entity.TenantId = _tenantId;
@@ -60,49 +68,106 @@ public sealed class FakeGrnRepository : IGrnRepository
         return Task.FromResult(entity);
     }
 
+    public Task<GoodsReceipt> CreateDraftAsync(GoodsReceipt entity, CancellationToken cancellationToken = default)
+        => entity.IdempotencyKey is not null && InScope().Any(x => x.IdempotencyKey == entity.IdempotencyKey)
+            ? throw new GrnIdempotencyKeyConflictException()
+            : CreateAsync(entity, cancellationToken);
+
     public Task<bool> UpdateAsync(GoodsReceipt entity, int expectedVersion, CancellationToken cancellationToken = default)
     {
-        var existing = _store.FirstOrDefault(x =>
-            x.TenantId == _tenantId && x.LegalEntityId == _legalEntityId && !x.IsDeleted
-            && x.Id == entity.Id && x.Version == expectedVersion);
+        var existing = Scoped().FirstOrDefault(x => x.Id == entity.Id && x.Version == expectedVersion);
         if (existing is null)
         {
             return Task.FromResult(false);
         }
 
+        Replace(existing, entity, expectedVersion + 1);
+        return Task.FromResult(true);
+    }
+
+    public Task<GoodsReceipt?> TryAcquireClaimAsync(Guid id, int expectedVersion, DateTimeOffset now, DateTimeOffset claimExpiresAt, CancellationToken cancellationToken = default)
+    {
+        var existing = Scoped().FirstOrDefault(x => x.Id == id && x.Version == expectedVersion && !x.HasLiveClaim(now));
+        if (existing is null)
+        {
+            return Task.FromResult<GoodsReceipt?>(null);
+        }
+
+        existing.ClaimToken = Guid.NewGuid().ToString("D");
+        existing.ClaimExpiresAt = claimExpiresAt;
+        existing.Version += 1;
+        return Task.FromResult<GoodsReceipt?>(existing);
+    }
+
+    public Task<bool> SaveClaimedAsync(GoodsReceipt entity, int expectedVersion, string claimToken, bool enlistCentralAudit, CancellationToken cancellationToken = default)
+    {
+        // The handler under test mutates the stored instance itself, so the lease token is compared with the one it was given.
+        var existing = Scoped().FirstOrDefault(x => x.Id == entity.Id && x.Version == expectedVersion);
+        if (existing is null)
+        {
+            return Task.FromResult(false);
+        }
+
+        Replace(existing, entity, expectedVersion + 1);
+        return Task.FromResult(true);
+    }
+
+    public Task<bool> DeleteConditionalAsync(Guid id, int expectedVersion, DateTimeOffset now, CancellationToken cancellationToken = default)
+    {
+        var existing = Scoped().FirstOrDefault(x => x.Id == id && x.Version == expectedVersion && x.IsDeletableState() && !x.HasLiveClaim(now));
+        if (existing is null)
+        {
+            return Task.FromResult(false);
+        }
+
+        existing.IsDeleted = true;
+        existing.DeletedAt = DateTimeOffset.UtcNow;
+        existing.Version += 1;
+        return Task.FromResult(true);
+    }
+
+    public async Task<bool> BulkDeleteConditionalAsync(IReadOnlyList<(Guid Id, int ExpectedVersion)> targets, DateTimeOffset now, CancellationToken cancellationToken = default)
+    {
+        if (targets.Count == 0 || targets.Any(t => !Scoped().Any(x => x.Id == t.Id && x.Version == t.ExpectedVersion && x.IsDeletableState() && !x.HasLiveClaim(now))))
+        {
+            return false;
+        }
+
+        foreach (var (id, version) in targets)
+        {
+            await DeleteConditionalAsync(id, version, now, cancellationToken);
+        }
+
+        return true;
+    }
+
+    public Task<bool> ResolveCompensationAsync(Guid id, int expectedVersion, DateTimeOffset now, string resolvedBy, string note, CancellationToken cancellationToken = default)
+    {
+        var existing = Scoped().FirstOrDefault(x => x.Id == id && x.Version == expectedVersion
+            && x.PostingState == GrnPostingState.CompensationBlocked && !x.HasLiveClaim(now));
+        if (existing is null)
+        {
+            return Task.FromResult(false);
+        }
+
+        existing.PostingState = GrnPostingState.ManuallyResolved;
+        existing.ResolvedBy = resolvedBy;
+        existing.ResolvedAt = now;
+        existing.ResolutionNote = note;
+        existing.Version += 1;
+        return Task.FromResult(true);
+    }
+
+    private void Replace(GoodsReceipt existing, GoodsReceipt entity, int version)
+    {
         entity.TenantId = _tenantId;
         entity.LegalEntityId = _legalEntityId;
         entity.UpdatedAt = DateTimeOffset.UtcNow;
-        entity.Version = expectedVersion + 1;
+        entity.Version = version;
         if (!ReferenceEquals(existing, entity))
         {
             _store.Remove(existing);
             _store.Add(entity);
         }
-        return Task.FromResult(true);
-    }
-
-    public Task<bool> DeleteAsync(Guid id, CancellationToken cancellationToken = default)
-    {
-        var e = Scoped().FirstOrDefault(x => x.Id == id);
-        if (e is null)
-        {
-            return Task.FromResult(false);
-        }
-        e.IsDeleted = true;
-        e.DeletedAt = DateTimeOffset.UtcNow;
-        return Task.FromResult(true);
-    }
-
-    public Task<int> BulkDeleteAsync(IReadOnlyList<Guid> ids, CancellationToken cancellationToken = default)
-    {
-        var count = 0;
-        foreach (var e in Scoped().Where(x => ids.Contains(x.Id)).ToList())
-        {
-            e.IsDeleted = true;
-            e.DeletedAt = DateTimeOffset.UtcNow;
-            count++;
-        }
-        return Task.FromResult(count);
     }
 }
