@@ -1,12 +1,12 @@
 # PVG İş Takibi
 
-Son güncelleme: **2026-11-30 (Asia/Baku)**. CT dalı `chore/ct/pvg-ct-01`; PR #460 kesin başı `b5639b2569ce44ecb836a3a941e4bb56803ad11e`, main merge `22d30cc75b75215c6efc3094cebe0ef9c0c470b6`. Bu güncelleme yerel CT kayıtlarıdır; yeni ürün, push veya canlı kullanım izni değildir. Çelişkide kuyruk ve kesin kaynağa bağlı kayıt esas alınır.
+Son güncelleme: **2026-12-01 (Asia/Baku)**. CT dalı `chore/ct/pvg-ct-01`; PR #460 kesin başı `b5639b2569ce44ecb836a3a941e4bb56803ad11e`, main merge `22d30cc75b75215c6efc3094cebe0ef9c0c470b6`. Bu güncelleme yerel CT kayıtlarıdır; yeni ürün, push veya canlı kullanım izni değildir. Çelişkide kuyruk ve kesin kaynağa bağlı kayıt esas alınır.
 
 Artifact/ArtifactData aracı bu ortamda yok; kullanıcının verdiği claude.ai bağlantısı web okuyucusunda erişilemedi, içeriği/rolü doğrulanmadı. Yeni bir site veya farklı tasarım açılmadı. SOP22.2/9 uyarınca aynı iş listesi bu Markdown dosyasında tutulur; uygun Artifact aracı geldiğinde mevcut tek sayfayla eşleştirilir. Onay kutuları durum gösterimidir; değişiklik için PVG Control Tower sohbetine yazılır.
 
 ## Güncel odak
 
-- **Test:** R3 dış kaynak hazırlığı IN_PROGRESS; ayrı işçi BAŞLADI, bağımsız inceleyen tabanı paralel okuyor. Tamfreeze/diff/S1–S4 ve ayrıölçümGO bekler; yeniçift0/8. Kaynak: `docs/records/audits/2026-12/pvg-acl-neg-r3-01/G3-PREPARATION-STARTED-01.md`.
+- **Test:** R3 kaynak adayı01 bağımsız tam incelemede bir engelleyici bulgu aldı; Root benimsedi. Adres karşılaştırması düzeltmesi ayrı işçide; kaynak02 tam incelemesi ve ayrı ölçüm GO bekleniyor. R3 IN_PROGRESS, yeni çift 0/8. Kaynak: `docs/records/audits/2026-12/pvg-acl-neg-r3-01/G3-SOURCE-CANDIDATE-01-CT-01.md`.
 
 - **Belge:** S-86 üreticisinin gerçek require kapısı 0; normal v1.1 prompt kapısı keşif aracının CRLF/Git-LF kaynak hash farkını reddetti. Orijinal Git baytlarıyla dış kopyadan yeni keşif ve üretim araç-sürüm denetimi yapıldı, yöntem bağımsız UYGUN. v1.2 normal kapısı 0; ilk üretici teslimi statik incelemede reddedildi; R1 yalnız aynı PS1 düzeltmesidir. Kayıt: `docs/records/audits/2026-11/pvg-s86-dispatch-01/DOR-UPDATE-02.md`.
 
@@ -47,7 +47,7 @@ Bu özet alt işlerin durumunu sayar; tüm dilimlerin kabul edildiği veya opera
 
 ## Şimdi ve sırada
 
-- [ ] **Belge: AC-45 R3 yöntem ve kaynak kapanışı** — Y3/normalv1.1HIGH/PQG/integrity ve yeni önkontrol tamam; kaynak PREPARATION GO sonrası işçi IN_PROGRESS. Üçprogram/üçverifreeze, bağımsız S1–S4 ve ayrı ölçümGO/sekiztazeçift bekler. Kaynak: `docs/records/audits/2026-12/pvg-acl-neg-r3-01/G3-PREPARATION-GO-01.md`.
+- [ ] **Belge: AC-45 R3 yöntem ve kaynak kapanışı** — İlk adayın frozen01 ve olumsuz tam incelemesi korundu. B1 özgün adres için ordinal eşitlik düzeltmesi, ardından aday02 tam bağımsız incelemesi ve ayrı ölçüm GO/sekiz yeni çift bekleniyor. Kaynak: `docs/records/audits/2026-12/pvg-acl-neg-r3-01/G3-SOURCE-CANDIDATE-01-CT-01.md`.
 
 - [ ] **Test: Windows ACL iki PID araması R2** — `WP-0230-DL12-ACL-NEG-01-R2` · `REWORK`;NEG011/8,NEG02observer98/driver98,mutantkorunur;Y3 teknik yöntem kararı bağlandı, R3 normal hazırlığı bekler. Kaynak: `docs/records/audits/2026-11/pvg-acl-neg-r2-01/G2-FIRST-STOP-CT-DISPOSITION-01.md`.
 
