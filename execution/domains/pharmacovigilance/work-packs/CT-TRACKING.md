@@ -6,7 +6,7 @@ Artifact/ArtifactData aracı bu ortamda yok; kullanıcının verdiği claude.ai 
 
 ## Güncel odak
 
-- **Test:** R3 REWORK/0 geçerli çift. Bağımsız E2 ve Root ilk STOP hükmünde aynı: özgün test Passed, taze listener CIM0 nedeniyle gözlemci98. Hamlar korundu; sonraki yöntem salt okunur değerlendiriliyor, yeni kaynak/ölçüm GO yok. Kaynak: `docs/records/audits/2026-12/pvg-acl-neg-r3-01/G3-FIRST-STOP-CT-DISPOSITION-01.md`.
+- **Test:** R3 REWORK/0 geçerli çift ve tüm hamlar korundu. R4 için yalnız normal listener sıfır-CIM tarihsel PID korelasyonu yöntemi bağımsız UYGUN; Root teknik kararı verdi. Yeni satır/DoR/normal paket ve kapılar hazırlanacak; kaynak/ölçüm GO yok. Kaynak: `docs/records/decisions/2026-12/pvg-mod0230-acl-neg-r4-method-reassessment-01.md`.
 
 - **Belge:** S-86 üreticisinin gerçek require kapısı 0; normal v1.1 prompt kapısı keşif aracının CRLF/Git-LF kaynak hash farkını reddetti. Orijinal Git baytlarıyla dış kopyadan yeni keşif ve üretim araç-sürüm denetimi yapıldı, yöntem bağımsız UYGUN. v1.2 normal kapısı 0; ilk üretici teslimi statik incelemede reddedildi; R1 yalnız aynı PS1 düzeltmesidir. Kayıt: `docs/records/audits/2026-11/pvg-s86-dispatch-01/DOR-UPDATE-02.md`.
 
