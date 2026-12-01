@@ -2538,7 +2538,7 @@ internal sealed class WarehouseWorld
             return Task.CompletedTask;
         }
 
-        public Task<bool> TryRemoveByIdAsync(Guid id, Guid tenantId, CancellationToken ct)
+        public Task<bool> TryRemoveByIdAsync(Guid id, Guid tenantId, DateTime assignedAt, CancellationToken ct)
         {
             var removed = Rows.RemoveAll(g => g.Id == id && g.TenantId == tenantId) == 1;
             if (removed) Removals++;

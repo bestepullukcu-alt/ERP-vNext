@@ -1,0 +1,27 @@
+001-scope-AC17: geçti
+002-AC17-sabotage-file-outside-list: geçti
+003-AC16-check-deferred: geçti
+004-AC16-sabotage-one-char-space: geçti
+005-V3-auth-api-release-build: geçti
+006-V1-auth-authorization-roles-operational: geçti
+007-V2-auth-application-full: geçti
+008-dev-dryrun-equivalent-readonly: geçti
+009-sab-AC-18: geçti
+010-sab-AC-20: geçti
+011-sab-E-5: geçti
+012-sab-D-4d-i: geçti
+013-sab-D-5b-2: geçti
+014-sab-D-5c: geçti
+015-sab-D-6: geçti
+016-sab-D-9a: geçti
+017-sab-N1: geçti
+018-sab-Version: geçti
+019-sab-R1-1-quick-check: geçti
+020-sab-R1-2a-no-i: geçti
+021-sab-R1-3-f3-never: geçti
+022-sab-R1-3-f3-removed: geçti
+023-sab-R1-3-kd-catalog-removed: geçti
+024-sab-R1-4-hosted-recorder: geçti
+025-sab-R2-1-no-caret: geçti
+026-sab-R2-2-no-dollar: geçti
+zorunlu geçti 26 / 26
