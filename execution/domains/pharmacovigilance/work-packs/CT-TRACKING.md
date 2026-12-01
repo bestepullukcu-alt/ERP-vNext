@@ -6,7 +6,7 @@ Artifact/ArtifactData aracı bu ortamda yok; kullanıcının verdiği claude.ai 
 
 ## Güncel odak
 
-- **Test:** R3 teknik READY; v1.1 HIGH UYGUN0/0/0, review-check0, normal registeredPQG0 ve integrity0. Güncel önkontrol ajanı kullanım kotasıyla sonlandı; işçi atanması/kaynak hazırlığı bekliyor, ikiGOyok/yeniçift0/8. R2REWORK1/8 ve v1.0HIGH2engel tarihçede korunur. Kaynak: `docs/records/audits/2026-12/pvg-acl-neg-r3-01/G3-V11-REGISTERED-CONTROL-CT-01.md`.
+- **Test:** R3 v1.1 HIGH/PQG/integrity0 ve yeni bağımsız önkontrolUYGUN; yalnız dış kaynak PREPARATION GO, DISPATCHED. Kaynakfreeze/bağımsızkapanış ve ayrıölçümGO bekler; yeniçift0/8. Kaynak: `docs/records/audits/2026-12/pvg-acl-neg-r3-01/G3-PREPARATION-GO-01.md`.
 
 - **Belge:** S-86 üreticisinin gerçek require kapısı 0; normal v1.1 prompt kapısı keşif aracının CRLF/Git-LF kaynak hash farkını reddetti. Orijinal Git baytlarıyla dış kopyadan yeni keşif ve üretim araç-sürüm denetimi yapıldı, yöntem bağımsız UYGUN. v1.2 normal kapısı 0; ilk üretici teslimi statik incelemede reddedildi; R1 yalnız aynı PS1 düzeltmesidir. Kayıt: `docs/records/audits/2026-11/pvg-s86-dispatch-01/DOR-UPDATE-02.md`.
 
@@ -35,7 +35,7 @@ Artifact/ArtifactData aracı bu ortamda yok; kullanıcının verdiği claude.ai 
 | DL-9 | Operasyonel çalışma | Ayrı WP satırı yok; paket/backlog üzerinden izlenir |
 | DL-10 | Mongo kalıcılık | 1 INTEGRATED, 1 REWORK |
 | DL-11 | Kapalı katalog kaydı | 1 INTEGRATED |
-| DL-12 | Düzenlemede veriyi koruma | 6 INTEGRATED,2 IN_PROGRESS (parent,Windows R1),2 REWORK (NEG R1/0çift,R2/1çift),1 READY (NEG R3),1 SUPERSEDED (ilk NEG STOP); E2 bekliyor |
+| DL-12 | Düzenlemede veriyi koruma | 6 INTEGRATED,2 IN_PROGRESS (parent,Windows R1),2 REWORK (NEG R1/0çift,R2/1çift),1 DISPATCHED (NEG R3),1 SUPERSEDED (ilk NEG STOP); E2 bekliyor |
 
 Bu özet alt işlerin durumunu sayar; tüm dilimlerin kabul edildiği veya operasyonun açıldığı sonucu çıkarılmaz.
 
@@ -43,11 +43,11 @@ Bu özet alt işlerin durumunu sayar; tüm dilimlerin kabul edildiği veya opera
 
 **Güncel doğrulama engeli:** Altı eski ACCEPTED satırı silinmedi; güncel paket-onay zinciriyle denetimleri altı hata veriyor. Yeni kabul veya kuyruk PASS iddiası yok.
 
-`ACCEPTED`:6, `DISCOVERED`:10, `INSPECTED`:1, `INSPECTION_REQUIRED`:4, `INTEGRATED`:19, `IN_PROGRESS`:2, `REPORTED`:0, `VERIFYING`:0, `BLOCKED`:1, `REWORK`:8, `SUPERSEDED`:2, `PLANNED`:0. `READY`:1, `DISPATCHED`:0. Toplam **54**; R3 READY; R2 ölçümü REWORK/1geçerliçift; eski v1.0 HIGH3engel kendi sürümünde kalır. Önceki53satır korunur; yeniACCEPTED/Done/kuyrukPASS yok.
+`ACCEPTED`:6, `DISCOVERED`:10, `INSPECTED`:1, `INSPECTION_REQUIRED`:4, `INTEGRATED`:19, `IN_PROGRESS`:2, `REPORTED`:0, `VERIFYING`:0, `BLOCKED`:1, `REWORK`:8, `SUPERSEDED`:2, `PLANNED`:0. `READY`:0, `DISPATCHED`:1. Toplam **54**; R3 kaynak hazırlığı DISPATCHED; R2 ölçümü REWORK/1geçerliçift; eski v1.0 HIGH3engel kendi sürümünde kalır. Önceki53satır korunur; yeniACCEPTED/Done/kuyrukPASS yok.
 
 ## Şimdi ve sırada
 
-- [ ] **Belge: AC-45 R3 yöntem yeniden değerlendirmesi** — Y3 teknik yöntem seçimi çözüldü; getter-free örnek bazlı retained ownership, endpoint öncelemesi ve çoğul/bozuk aday STOP bağımsız UYGUN. R3 teknik READY; G3/8girdi/matris ve DoR tamam, v1.1tamHIGH/registered0 tamam; ajan kotası sonrası güncel önkontrol/kaynak kapanışı/sekiz taze çift bekler; kod/ölçüm GO yok. Karar: `docs/records/decisions/2026-11/pvg-mod0230-acl-neg-r3-method-reassessment-01.md`.
+- [ ] **Belge: AC-45 R3 yöntem ve kaynak kapanışı** — Y3/normalv1.1HIGH/PQG/integrity ve yeni önkontrol tamam; kaynak PREPARATION GO DISPATCHED. Üçprogram/üçverifreeze, bağımsız S1–S4 ve ayrı ölçümGO/sekiztazeçift bekler. Kaynak: `docs/records/audits/2026-12/pvg-acl-neg-r3-01/G3-PREPARATION-GO-01.md`.
 
 - [ ] **Test: Windows ACL iki PID araması R2** — `WP-0230-DL12-ACL-NEG-01-R2` · `REWORK`;NEG011/8,NEG02observer98/driver98,mutantkorunur;Y3 teknik yöntem kararı bağlandı, R3 normal hazırlığı bekler. Kaynak: `docs/records/audits/2026-11/pvg-acl-neg-r2-01/G2-FIRST-STOP-CT-DISPOSITION-01.md`.
 
