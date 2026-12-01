@@ -904,6 +904,13 @@ class CheckTests(InboxCase):
             # marks at the two ends of the value are not part of it
             "parantez-icinde.md": ("Sınıf: (Internal)\n", "Internal"),
             "koseli-icinde.md": ("Sınıf: [Public],\n", "Public"),
+            # ONE byte-order mark at the very start is let through, not two
+            "cift-bom.md": (b"\xef\xbb\xbf\xef\xbb\xbfS\xc4\xb1n\xc4\xb1f: Internal\n", "uygun değil"),
+            # a stricter word inside a longer word, found only by one of the two split readings
+            "gomulu-ozel.md": ("Sınıf: Internal · HİZMETEÖZELDoküman\n", "uygun değil"),
+            "gomulu-kisaltma.md": ("Sınıf: Internal · VeriNDAlar\n", "uygun değil"),
+            "gomulu-kisaltma-2.md": ("Sınıf: Internal · RaporPIIler\n", "uygun değil"),
+            "deve-ozel.md": ("Sınıf: Internal · ProjeÖzelDoküman\n", "uygun değil"),
         }
         for name, (content, _) in cases.items():
             self.root.put(f"sinif/{name}", content)
@@ -913,7 +920,7 @@ class CheckTests(InboxCase):
             row = next(line for line in text.splitlines() if line.startswith("dosya · " + name + " · "))
             self.assertTrue(row.endswith(f"sınıf: {expected}"), row)
         good = sum(1 for _, expected in cases.values() if expected in ("Internal", "Public"))
-        self.assertEqual((good, len(cases) - good), (30, 96))
+        self.assertEqual((good, len(cases) - good), (30, 101))
         self.assertIn(f"paket · {len(cases)} belge · geçen {good} · geçmeyen {len(cases) - good}", text)
 
     def test_every_entry_of_the_stricter_lists_refuses_a_file(self):
@@ -1411,7 +1418,8 @@ class ExactnessTests(InboxCase):
         self.good_package()
         for flags in ([], ["-u"]):
             for argv in (["list"], ["check", "teslim-1"], ["scan", "teslim-1"],
-                         ["verify", "in/teslim-1/plan_v0.1.md", sha(PUBLIC)], ["find", sha(PUBLIC)]):
+                         ["verify", "in/teslim-1/plan_v0.1.md", sha(PUBLIC)], ["find", sha(PUBLIC)],
+                         ["--help"], ["list", "-h"]):
                 read_end, write_end = os.pipe()
                 os.close(read_end)
                 try:
@@ -1470,6 +1478,62 @@ class ExactnessTests(InboxCase):
         (self.root.records / "lanes" / "plan.md").write_text("\n".join(entries) + "\n", encoding="utf-8")
         code, text = self.root.run("list")
         self.assertIn("gelen kutusu: 0 yeni, 2 görüldü, 0 paket değil", text)
+
+    def test_a_name_cut_short_shows_no_secret_either(self):
+        key = "AK" + "IA" + "QWERTYUIOPASDFGH"
+        long_name = "x-" * 10 + key + "ZZZZ" + "-" * 60        # cut at 40 characters, it ends with the key
+        odd_name = "x-" * 20 + key + "ZZZZ" + " "              # cut at 60, the same
+        made = []
+        for name in (long_name, odd_name):
+            # the whole name does not have the shape, the piece that would be printed has
+            self.assertFalse(inbox.detectors().scan_line("belge.md", 0, name))
+            try:
+                self.root.put(f"{name}/belge.md", INTERNAL)
+                made.append(name)
+            except OSError:
+                pass
+        self.assertTrue(inbox.detectors().scan_line("belge.md", 0, long_name[:40]))
+        self.assertTrue(inbox.detectors().scan_line("belge.md", 0, odd_name[:60]))
+        if not made:
+            self.skipTest("bu dosya sistemi bu adları kabul etmiyor")
+        code, text = self.root.run("list")
+        self.assertEqual(code, 1)
+        self.assertNotIn(key, text)
+        self.assertEqual(text.count("(ad gizlendi: sır biçimi taşıyor)"), len(made))
+
+    def test_nothing_about_a_document_is_asked_of_its_path(self):
+        self.good_package()
+        pkg = inbox.Package(str(self.root.inbox), "teslim-1")       # the listing; from here on only opened files count
+        real = (os.stat, os.lstat)
+
+        def refuse(*args, **kwargs):
+            raise AssertionError("bir yol soruldu")
+
+        os.stat = os.lstat = refuse
+        try:
+            rows, _problems, _has_list = inbox.checked(pkg)
+        finally:
+            os.stat, os.lstat = real
+        self.assertEqual({row[0]: row[1] for row in rows if not row[5]},
+                         {"surec_v0.1.md": len(INTERNAL.encode("utf-8")), "plan_v0.1.md": len(PUBLIC.encode("utf-8"))})
+
+    def test_the_fingerprint_does_not_depend_on_how_the_package_name_is_composed(self):
+        marks = []
+        for form in ("NFC", "NFD"):
+            root = Root(os.path.join(self._tmp.name, form))
+            root.put(unicodedata.normalize(form, "s\u00fcre\u00e7") + "/belge.md", INTERNAL)
+            pkg = inbox.Package(str(root.inbox), os.listdir(root.inbox)[0])
+            pkg.measure()
+            marks.append(pkg.fingerprint())
+        self.assertIsNotNone(marks[0])
+        self.assertEqual(marks[0], marks[1])
+
+    def test_find_hands_back_a_copy_whose_name_can_be_used(self):
+        self.root.put("teslim-1/S\u00fcre\u00e7 \u00b7 v1.md", INTERNAL)      # found first, cannot be typed back
+        self.root.put("teslim-2/belge.md", INTERNAL)
+        code, text = self.root.run("find", sha(INTERNAL))
+        self.assertEqual(code, 0, text)
+        self.assertTrue(text.startswith("BULUNDU · in/teslim-2/belge.md\n"), text)
 
     def test_a_document_is_opened_once_for_its_hash_and_its_class_line(self):
         self.good_package()

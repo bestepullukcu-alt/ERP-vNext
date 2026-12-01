@@ -80,7 +80,8 @@ title on the class line that contains a stem is refused too (Gizlilik politikas�
 line should carry the class and the version only; a stricter word split by a space is two words and is
 not found, and one of NDA, PII, Özel in the middle of a longer word in capitals is not found either; an operating-system leftover is told by its first bytes and nothing after
 them is looked at (no agent opens such a file, nothing of it enters a record); where a file cannot be opened from the descriptor of its folder (Windows) a folder swapped for a link
-after the listing is followed, and that system was not measured; a file over 64 MiB or a package over 500 files is refused, not read; .docx, .xlsx and
+after the listing is followed, and that system was not measured; the listing itself goes by path: when a folder
+becomes a link between two listing calls the names in it can still be listed, and nothing of such a file is read; a file over 64 MiB or a package over 500 files is refused, not read; .docx, .xlsx and
 .pdf have no readable first line and come out okunamıyor.
 """
 import sys
@@ -191,11 +192,15 @@ def detectors():
     return _SCANNER[0]
 
 
-def shown(name):
-    """A name as it may be printed: masked characters as "?"; a name with the shape of a secret is not printed."""
-    if detectors().scan_line(NEUTRAL_NAME, 0, str(name)):
+def shown(name, limit=None):
+    """A name as it may be printed: masked characters as "?"; a name with the shape of a secret is not printed.
+    With limit only that many characters are printed, and the piece that is printed must not have that shape
+    either: cutting a name can leave a secret at its end where the whole name showed none."""
+    name = str(name)
+    piece = name if limit is None else name[:limit]
+    if detectors().scan_line(NEUTRAL_NAME, 0, name) or detectors().scan_line(NEUTRAL_NAME, 0, piece):
         return "(ad gizlendi: sır biçimi taşıyor)"
-    return clean(name)
+    return clean(piece)
 
 
 def printable(text):
@@ -363,16 +368,18 @@ def unseen(line):
 
 
 def split_joined(text):
-    """Two readings of text for words written in one piece. The first puts a space before a capital that follows a
-    small letter (ÖzelDoküman: Özel Doküman) or that ends a run of capitals and begins a word (ÖZELDoküman: ÖZEL
-    Doküman); the second before a small letter that follows two capitals (NDAlar: NDA lar)."""
+    """Two readings of text for words written in one piece. Both put a space before a capital that follows a small
+    letter (ÖzelDoküman: Özel Doküman). The first also puts one before a capital that ends a run of capitals and
+    begins a word (HİZMETEÖZELDoküman: HİZMETEÖZEL Doküman); the second before a small letter that follows two
+    capitals (VeriNDAlar: Veri NDA lar)."""
     words, endings = [], []
     for at, ch in enumerate(text):
         before = text[at - 1] if at else ""
         after = text[at + 1] if at + 1 < len(text) else ""
         if ch.isupper() and (before.islower() or (before.isupper() and after.islower())):
             words.append(" ")
-        if ch.islower() and before.isupper() and at >= 2 and text[at - 2].isupper():
+        if (ch.isupper() and before.islower()) or (ch.islower() and before.isupper() and at >= 2
+                                                   and text[at - 2].isupper()):
             endings.append(" ")
         words.append(ch)
         endings.append(ch)
@@ -700,7 +707,7 @@ def cmd_list(records, root, out):
         name = shown(pkg.name)
         if not usable(pkg.name):
             other += 1
-            print(f"AD KULLANILAMIYOR · {name[:60]} · {WHY_UNUSABLE}; kişi adını düzeltir", file=out)
+            print(f"AD KULLANILAMIYOR · {shown(pkg.name, 60)} · {WHY_UNUSABLE}; kişi adını düzeltir", file=out)
             continue
         if pkg.kind == "zip":
             other += 1
@@ -716,7 +723,7 @@ def cmd_list(records, root, out):
             continue
         if len(pkg.name) > MAX_NAME_CHARS:
             other += 1
-            print(f"UZUN AD · {name[:40]}… · paket adı {MAX_NAME_CHARS} karakteri aşıyor; kişi kısa adla koyar", file=out)
+            print(f"UZUN AD · {shown(pkg.name, 40)}… · paket adı {MAX_NAME_CHARS} karakteri aşıyor; kişi kısa adla koyar", file=out)
             continue
         if not pkg.files and not pkg.too_many:
             other += 1
@@ -896,11 +903,12 @@ def cmd_find(root, wanted, out):
     if not hits:
         print("BULUNAMADI · bu bilgisayarda bu özetle belge yok; belge okunmaz, kişiye söylenir", file=out)
         return 1
-    relative, full = hits[0]
-    if not usable(relative):
+    named = [hit for hit in hits if usable(hit[0])]      # the same bytes under a name that can be used, if any
+    if not named:
         # the path could not be printed exactly, so it could not be used: the reader must not guess it
-        print(f"RET · bulunan dosyanın adı kullanılamıyor: {shown(relative)}; kişi adını düzeltir", file=out)
+        print(f"RET · bulunan dosyanın adı kullanılamıyor: {shown(hits[0][0])}; kişi adını düzeltir", file=out)
         return 1
+    relative, full = named[0]
     if not printable(full):
         # the folders above the exchange root are printed too: a name up there is data like any other
         print("RET · değişim kökünün yolu aynen yazdırılamıyor (gösterilemeyen karakter ya da sır biçimi); "
@@ -968,7 +976,10 @@ def run(argv=None):
     not a crash: nothing more is written to it, no error text either, and the run ends 1 because its result was not
     delivered. With no output stream at all the run keeps its own code."""
     try:
-        code = main(argv)
+        try:
+            code = main(argv)
+        except SystemExit as stop:      # --help prints and leaves this way; what it printed is flushed below
+            code = stop.code if isinstance(stop.code, int) else 0
         if sys.stdout is not None:
             sys.stdout.flush()
     except OSError:

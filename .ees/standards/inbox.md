@@ -113,10 +113,10 @@
   tuttu, uymuyor, listede yok, eksik, manifest yok, liste dosyası, okunamadı; sınıf sonucu: Internal, Public, uygun değil,
   etiketsiz, okunamıyor, okunmadı; taramada "taranmadı"), `liste sorunu`, `sınır`, `not`, sonda `paket ·` (sayım) ve `tarama ·` (sonuç) özet satırı, ikisinde de paket adı
   en sonda (`ad: …`): hiçbir ad sonucun önüne geçemez;
-  `verify`de `TUTTU`, `UYMUYOR` (aynen yazdırılamayan yol `RET`); `find`da `BULUNDU` (ardından `yol:`; ikisi de aynen kullanılabilir), `BULUNAMADI`; her komutta `RET` geçmedi, `AYAR`
+  `verify`de `TUTTU`, `UYMUYOR` (aynen yazdırılamayan yol `RET`; ters eğik çizgili yol biçim hatasıdır: `KULLANIM`); `find`da `BULUNDU` (ardından `yol:`; ikisi de aynen kullanılabilir), `BULUNAMADI`; her komutta `RET` geçmedi, `AYAR`
   ve `KULLANIM` çıkış 2 (okuyamadığı argümanı yinelemez). `find`, değişim kökünün üstündeki bir klasör adı aynen
   yazdırılamıyorsa yolu yazmaz (`RET`); çıktı yazılamazsa (okuyan taraf kapandı, disk doldu) araç hata dökümü yazmaz, 1 ile biter. Sınırlar: pakette en çok 500 dosya, dosya en çok 64 MiB;
-  `find` ilk bulduğunu verir, bir klasörde 5000 dosyadan çoğunu aramaz (kişi eskileri arşivler). 1 ve
+  `find` adı kullanılabilen ilk bulduğunu verir (aynı içerik iki adla duruyorsa kullanılabilen adı), bir klasörde 5000 dosyadan çoğunu aramaz (kişi eskileri arşivler). 1 ve
   2'de sohbet tahmin yürütmez, satırı kişiye aynen verir. — *Sessiz geçiş olmaz.*
 
 ## 3. Bağlantı aşamasına kalanlar
