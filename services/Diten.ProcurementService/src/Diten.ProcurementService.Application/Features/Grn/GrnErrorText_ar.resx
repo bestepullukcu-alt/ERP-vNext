@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Grn.Error.Upstream" xml:space="preserve">
+    <value>تعذر ترحيل استلام البضاعة إلى المخزون: {0}</value>
+  </data>
+  <data name="Grn.Error.VALIDATION_FAILED" xml:space="preserve">
+    <value>طلب استلام البضاعة غير صالح.</value>
+  </data>
+  <data name="Grn.Error.NOT_FOUND" xml:space="preserve">
+    <value>لم يتم العثور على استلام البضاعة.</value>
+  </data>
+  <data name="Grn.Error.INVALID_STATE" xml:space="preserve">
+    <value>استلام البضاعة ليس في حالة تسمح بهذا الإجراء.</value>
+  </data>
+  <data name="Grn.Error.UNAUTHORIZED" xml:space="preserve">
+    <value>انتهت صلاحية جلستك. سجّل الدخول مجددًا وأعد محاولة الاستلام.</value>
+  </data>
+  <data name="Grn.Error.IDEMPOTENCY_KEY_REUSED" xml:space="preserve">
+    <value>مفتاح الطلب هذا مستخدم مسبقًا لاستلام آخر أو لمستخدم آخر أو لاستلام محذوف.</value>
+  </data>
+  <data name="Grn.Error.UNKNOWN_LOCATION" xml:space="preserve">
+    <value>الموقع ليس موقعًا نشطًا وقابلًا للتخزين لهذه الشركة ضمن المستودع المحدد.</value>
+  </data>
+  <data name="Grn.Error.LOCATION_MASTER_UNAVAILABLE" xml:space="preserve">
+    <value>تتعذر قراءة سجلات المواقع حاليًا. حاول مرة أخرى بعد قليل.</value>
+  </data>
+  <data name="Grn.Error.INVENTORY_FORBIDDEN" xml:space="preserve">
+    <value>ليست لديك صلاحية ترحيل حركات المخزون أو التشغيلات لهذا الاستلام.</value>
+  </data>
+  <data name="Grn.Error.CROSS_LE_FORBIDDEN" xml:space="preserve">
+    <value>رفضت خدمة المخزون الطلب لهذه الشركة.</value>
+  </data>
+  <data name="Grn.Error.INVENTORY_UNAVAILABLE" xml:space="preserve">
+    <value>خدمة المخزون غير متاحة حاليًا. احفظ مرة أخرى دون تغيير أو أعد محاولة الاستلام من صفحة التفاصيل.</value>
+  </data>
+  <data name="Grn.Error.LOT_RESOLUTION_FAILED" xml:space="preserve">
+    <value>تعذر تحديد التشغيلة الموجودة بهذا الرقم.</value>
+  </data>
+  <data name="Grn.Error.GRN_POSTING_UNCERTAIN" xml:space="preserve">
+    <value>تعذر إكمال استلام البضاعة. احفظ مرة أخرى دون تغيير أو أعد المحاولة من صفحة التفاصيل.</value>
+  </data>
+  <data name="Grn.Error.GRN_POSTING_IN_PROGRESS" xml:space="preserve">
+    <value>استلام البضاعة هذا قيد المعالجة. حاول مرة أخرى بعد بضع ثوانٍ.</value>
+  </data>
+  <data name="Grn.Error.GRN_COMPENSATION_BLOCKED" xml:space="preserve">
+    <value>بقي جزء من الاستلام في المخزون لأن التراجع رُفض. يجب أن يعالجه مستخدم مخوّل بعكس الاستلام.</value>
+  </data>
+  <data name="Grn.Error.GRN_POSTING_ATTEMPTS_EXHAUSTED" xml:space="preserve">
+    <value>بلغ استلام البضاعة هذا الحد الأقصى لعدد محاولات الترحيل.</value>
+  </data>
+</root>

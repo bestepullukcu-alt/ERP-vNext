@@ -81,6 +81,30 @@ public sealed class GrnController : CustomBaseController
         return CreateActionResultInstance(response);
     }
 
+    /// <summary>
+    /// resolveGrnCompensation (MOD-0142-FU01 r3; O-R3-2) — a <c>CompensationBlocked</c> GRN is marked "resolved manually" with a
+    /// mandatory note by the holder of the reverse permission. No INVENTORY / TRACE call.
+    /// </summary>
+    [HttpPost("{grnId}/compensation/resolve")]
+    [HasPermission("procurement.grn.reverse")]
+    public async Task<IActionResult> ResolveCompensation(string grnId, [FromBody] ResolveGrnCompensationBody? body, CancellationToken cancellationToken)
+    {
+        var response = await _mediator.Send(new ResolveGrnCompensationCommand(grnId, body?.Note), cancellationToken);
+        return CreateActionResultInstance(response);
+    }
+
+    /// <summary>
+    /// retryGrnPosting (MOD-0142-FU01 r4, §8.2 step 2c) — a half-way GRN is continued from the record itself (no body, no
+    /// Idempotency-Key header: the key is on the record). Retrying IS recording, so it takes the create permission.
+    /// </summary>
+    [HttpPost("{grnId}/posting/retry")]
+    [HasPermission("procurement.grn.create")]
+    public async Task<IActionResult> RetryPosting(string grnId, CancellationToken cancellationToken)
+    {
+        var response = await _mediator.Send(new RetryGrnPostingCommand(grnId), cancellationToken);
+        return CreateActionResultInstance(response);
+    }
+
     /// <summary>Soft delete — pack §14 procurement.grn.delete (yalnız Draft; Posted → 409). Hard delete YOK.</summary>
     [HttpDelete("{grnId}")]
     [HasPermission("procurement.grn.delete")]
