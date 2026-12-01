@@ -6,7 +6,7 @@ Artifact/ArtifactData aracı bu ortamda yok; kullanıcının verdiği claude.ai 
 
 ## Güncel odak
 
-- **Test:** R3 teknik READY; actualG3+8yeni alan/girdi/matris bağımsız UYGUN, dosya ortamı0,45keşif kararı bağlı. Exactprompt/normalHIGH/registered0 ve ikiayrıGO bekler; yeniçift0/8. R2REWORK1/8korunur. Kaynak: `docs/records/audits/2026-12/pvg-acl-neg-r3-01/DOR-01.md`.
+- **Test:** R3 teknik READY; exactv1.0 prompt142660B/2a85d91a ve normal66 kaynak/4c82ff9a üretici0 ile bağlı. Geçmişsiz tam HIGH incelemesi sürüyor; normalregistered0 ve ikiayrıGO bekler, yeniçift0/8. R2REWORK1/8 korunur. Kaynak: `docs/records/audits/2026-12/pvg-acl-neg-r3-01/DOR-01.md`.
 
 - **Belge:** S-86 üreticisinin gerçek require kapısı 0; normal v1.1 prompt kapısı keşif aracının CRLF/Git-LF kaynak hash farkını reddetti. Orijinal Git baytlarıyla dış kopyadan yeni keşif ve üretim araç-sürüm denetimi yapıldı, yöntem bağımsız UYGUN. v1.2 normal kapısı 0; ilk üretici teslimi statik incelemede reddedildi; R1 yalnız aynı PS1 düzeltmesidir. Kayıt: `docs/records/audits/2026-11/pvg-s86-dispatch-01/DOR-UPDATE-02.md`.
 
