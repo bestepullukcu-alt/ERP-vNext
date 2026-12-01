@@ -6,7 +6,7 @@ Artifact/ArtifactData aracı bu ortamda yok; kullanıcının verdiği claude.ai 
 
 ## Güncel odak
 
-- **Test:** R3 ölçüm raporu REPORTED; tek koşu NEG01 restore aşamasında CIM0 nedeniyle STOP/0 çift. RED geçerli ve özgün test Passed, gözlemci98; bağımsız E2 ile Root sonuç kararı bekleniyor. Tam raw korundu. Kaynak: `docs/records/audits/2026-12/pvg-acl-neg-r3-01/G3-FIRST-STOP-REPORTED-01.md`.
+- **Test:** R3 REWORK/0 geçerli çift. Bağımsız E2 ve Root ilk STOP hükmünde aynı: özgün test Passed, taze listener CIM0 nedeniyle gözlemci98. Hamlar korundu; sonraki yöntem salt okunur değerlendiriliyor, yeni kaynak/ölçüm GO yok. Kaynak: `docs/records/audits/2026-12/pvg-acl-neg-r3-01/G3-FIRST-STOP-CT-DISPOSITION-01.md`.
 
 - **Belge:** S-86 üreticisinin gerçek require kapısı 0; normal v1.1 prompt kapısı keşif aracının CRLF/Git-LF kaynak hash farkını reddetti. Orijinal Git baytlarıyla dış kopyadan yeni keşif ve üretim araç-sürüm denetimi yapıldı, yöntem bağımsız UYGUN. v1.2 normal kapısı 0; ilk üretici teslimi statik incelemede reddedildi; R1 yalnız aynı PS1 düzeltmesidir. Kayıt: `docs/records/audits/2026-11/pvg-s86-dispatch-01/DOR-UPDATE-02.md`.
 
@@ -35,7 +35,7 @@ Artifact/ArtifactData aracı bu ortamda yok; kullanıcının verdiği claude.ai 
 | DL-9 | Operasyonel çalışma | Ayrı WP satırı yok; paket/backlog üzerinden izlenir |
 | DL-10 | Mongo kalıcılık | 1 INTEGRATED, 1 REWORK |
 | DL-11 | Kapalı katalog kaydı | 1 INTEGRATED |
-| DL-12 | Düzenlemede veriyi koruma | 6 INTEGRATED,2 IN_PROGRESS (parent,Windows R1),1 REPORTED (NEG R3),2 REWORK (NEG R1/0çift,R2/1çift),1 SUPERSEDED (ilk NEG STOP); E2 bekliyor |
+| DL-12 | Düzenlemede veriyi koruma | 6 INTEGRATED,2 IN_PROGRESS (parent,Windows R1),3 REWORK (NEG R1/0çift,R2/1çift,R3/0çift),1 SUPERSEDED (ilk NEG STOP); E2 bekliyor |
 
 Bu özet alt işlerin durumunu sayar; tüm dilimlerin kabul edildiği veya operasyonun açıldığı sonucu çıkarılmaz.
 
@@ -43,11 +43,11 @@ Bu özet alt işlerin durumunu sayar; tüm dilimlerin kabul edildiği veya opera
 
 **Güncel doğrulama engeli:** Altı eski ACCEPTED satırı silinmedi; güncel paket-onay zinciriyle denetimleri altı hata veriyor. Yeni kabul veya kuyruk PASS iddiası yok.
 
-`ACCEPTED`:6, `DISCOVERED`:10, `INSPECTED`:1, `INSPECTION_REQUIRED`:4, `INTEGRATED`:19, `IN_PROGRESS`:2, `REPORTED`:1, `VERIFYING`:0, `BLOCKED`:1, `REWORK`:8, `SUPERSEDED`:2, `PLANNED`:0. `READY`:0, `DISPATCHED`:0. Toplam **54**; R3 ölçüm teslimi REPORTED/0geçerliçift; R2 ölçümü REWORK/1geçerliçift; eski v1.0 HIGH3engel kendi sürümünde kalır. Önceki53satır korunur; yeniACCEPTED/Done/kuyrukPASS yok.
+`ACCEPTED`:6, `DISCOVERED`:10, `INSPECTED`:1, `INSPECTION_REQUIRED`:4, `INTEGRATED`:19, `IN_PROGRESS`:2, `REPORTED`:0, `VERIFYING`:0, `BLOCKED`:1, `REWORK`:9, `SUPERSEDED`:2, `PLANNED`:0. `READY`:0, `DISPATCHED`:0. Toplam **54**; R3 REWORK/0geçerliçift; R2 ölçümü REWORK/1geçerliçift; eski v1.0 HIGH3engel kendi sürümünde kalır. Önceki53satır korunur; yeniACCEPTED/Done/kuyrukPASS yok.
 
 ## Şimdi ve sırada
 
-- [ ] **Test: AC-45 R3 ilk STOP** — Tek ölçüm0/8, NEG01 restore testPassed fakat observer98; kalan7çalışmadı. Değişmez ilkerror ve tümhamlar korundu. Bağımsız E2/Root sonuç kararı bekleniyor. Kaynak: `docs/records/audits/2026-12/pvg-acl-neg-r3-01/G3-FIRST-STOP-REPORTED-01.md`.
+- [ ] **Test: AC-45 R3 ilk STOP** — REWORK/0 çift, bağımsız E2/Root benimsedi. Tek restore testPassed fakat CIM0/observer98; kalan7çalışmadı. Sonraki yöntem değerlendirmesi salt okunur; yeni R4/GO yok. Kaynak: `docs/records/audits/2026-12/pvg-acl-neg-r3-01/G3-FIRST-STOP-CT-DISPOSITION-01.md`.
 
 - [ ] **Test: Windows ACL iki PID araması R2** — `WP-0230-DL12-ACL-NEG-01-R2` · `REWORK`;NEG011/8,NEG02observer98/driver98,mutantkorunur;Y3 teknik yöntem kararı bağlandı, R3 normal hazırlığı bekler. Kaynak: `docs/records/audits/2026-11/pvg-acl-neg-r2-01/G2-FIRST-STOP-CT-DISPOSITION-01.md`.
 
