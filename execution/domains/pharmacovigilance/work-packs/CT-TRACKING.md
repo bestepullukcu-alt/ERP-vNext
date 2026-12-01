@@ -6,7 +6,7 @@ Artifact/ArtifactData aracı bu ortamda yok; kullanıcının verdiği claude.ai 
 
 ## Güncel odak
 
-- **Test:** R4 PLANNED. Tek CT ölçümüyle sekiz yeni alanın tam girdi envanteri actual0 ve bağımsız UYGUN; araç/7578 dosyalık offline cache dosya kontrolleri geçti. Güncel keşif46 kararı kayıtta. Matris/reader recipe, DoR/normal paket/HIGH/registered kapıları sürüyor; kaynak veya ölçüm GO yok, geçerli test çifti0/8. Eski helper/G3 case01–03 kaybının nedeni bilinmiyor; Git ve ham kanıtlar korunuyor. Kaynak: `docs/records/audits/2026-12/pvg-acl-neg-r4-01/G4-SCRATCH-INPUTS-CT-01.md`.
+- **Test:** R4 teknik READY. Sekiz girdi/env ve145182 baytlık matris/iki reader recipe bağımsız UYGUN; güncel paket dal onayı0. Exact normal paket, geçmişsiz HIGH ve registered kapı hazırlanıyor; source/measurement GO yok, geçerli çift0/8. Kaynak: `docs/records/audits/2026-12/pvg-acl-neg-r4-01/DOR-01.md`.
 
 - **Belge:** S-86 üreticisinin gerçek require kapısı 0; normal v1.1 prompt kapısı keşif aracının CRLF/Git-LF kaynak hash farkını reddetti. Orijinal Git baytlarıyla dış kopyadan yeni keşif ve üretim araç-sürüm denetimi yapıldı, yöntem bağımsız UYGUN. v1.2 normal kapısı 0; ilk üretici teslimi statik incelemede reddedildi; R1 yalnız aynı PS1 düzeltmesidir. Kayıt: `docs/records/audits/2026-11/pvg-s86-dispatch-01/DOR-UPDATE-02.md`.
 
@@ -35,7 +35,7 @@ Artifact/ArtifactData aracı bu ortamda yok; kullanıcının verdiği claude.ai 
 | DL-9 | Operasyonel çalışma | Ayrı WP satırı yok; paket/backlog üzerinden izlenir |
 | DL-10 | Mongo kalıcılık | 1 INTEGRATED, 1 REWORK |
 | DL-11 | Kapalı katalog kaydı | 1 INTEGRATED |
-| DL-12 | Düzenlemede veriyi koruma | 6 INTEGRATED,2 IN_PROGRESS (parent,Windows R1),3 REWORK (NEG R1/0çift,R2/1çift,R3/0çift),1 PLANNED (NEG R4),1 SUPERSEDED (ilk NEG STOP); E2 bekliyor |
+| DL-12 | Düzenlemede veriyi koruma | 6 INTEGRATED,2 IN_PROGRESS (parent,Windows R1),3 REWORK (NEG R1/0çift,R2/1çift,R3/0çift),1 READY (NEG R4),1 SUPERSEDED (ilk NEG STOP); E2 bekliyor |
 
 Bu özet alt işlerin durumunu sayar; tüm dilimlerin kabul edildiği veya operasyonun açıldığı sonucu çıkarılmaz.
 
@@ -43,13 +43,13 @@ Bu özet alt işlerin durumunu sayar; tüm dilimlerin kabul edildiği veya opera
 
 **Güncel doğrulama engeli:** Altı eski ACCEPTED satırı silinmedi; güncel paket-onay zinciriyle denetimleri altı hata veriyor. Yeni kabul veya kuyruk PASS iddiası yok.
 
-`ACCEPTED`:6, `DISCOVERED`:10, `INSPECTED`:1, `INSPECTION_REQUIRED`:4, `INTEGRATED`:19, `IN_PROGRESS`:2, `REPORTED`:0, `VERIFYING`:0, `BLOCKED`:1, `REWORK`:9, `SUPERSEDED`:2, `PLANNED`:1. `READY`:0, `DISPATCHED`:0. Toplam **55**; R3 REWORK/0geçerliçift; R2 ölçümü REWORK/1geçerliçift; eski v1.0 HIGH3engel kendi sürümünde kalır. Önceki54satır korunur; yeniACCEPTED/Done/kuyrukPASS yok.
+`ACCEPTED`:6, `DISCOVERED`:10, `INSPECTED`:1, `INSPECTION_REQUIRED`:4, `INTEGRATED`:19, `IN_PROGRESS`:2, `REPORTED`:0, `VERIFYING`:0, `BLOCKED`:1, `REWORK`:9, `SUPERSEDED`:2, `PLANNED`:0. `READY`:1, `DISPATCHED`:0. Toplam **55**; R3 REWORK/0geçerliçift; R2 ölçümü REWORK/1geçerliçift; eski v1.0 HIGH3engel kendi sürümünde kalır. Önceki54satır korunur; yeniACCEPTED/Done/kuyrukPASS yok.
 
 ## Şimdi ve sırada
 
-- [ ] **Belge: AC45 R4 hazırlığı** — PLANNED; sekiz case girdi ölçümü/bağımsız inceleme ve dosya-only ortam kontrolü uygun. Matris/reader recipe, DoR/normal paket/HIGH/registered kapıları açık. Kaynak/ölçüm GO yok. Kaynak: `docs/records/audits/2026-12/pvg-acl-neg-r4-01/G4-SCRATCH-INPUTS-CT-01.md`.
+- [ ] **Belge: AC45 R4 dağıtım hazırlığı** — teknik READY; matris/readers/DoR uygun. Normal paket/HIGH/registered kapıları açık; ayrı source/measurement GO yok. Kaynak: `docs/records/audits/2026-12/pvg-acl-neg-r4-01/DOR-01.md`.
 
-- [ ] **Test: AC-45 R3 ilk STOP** — REWORK/0 çift, bağımsız E2/Root benimsedi. Tek restore testPassed fakat CIM0/observer98; kalan7çalışmadı. R4 PLANNED ardılı kendi hazırlık fazında; R3 tekrar açılmaz. Kaynak: `docs/records/audits/2026-12/pvg-acl-neg-r3-01/G3-FIRST-STOP-CT-DISPOSITION-01.md`.
+- [ ] **Test: AC-45 R3 ilk STOP** — REWORK/0 çift, bağımsız E2/Root benimsedi. Tek restore testPassed fakat CIM0/observer98; kalan7çalışmadı. R4 teknik READY ardılı normal dağıtım kapılarında; R3 tekrar açılmaz. Kaynak: `docs/records/audits/2026-12/pvg-acl-neg-r3-01/G3-FIRST-STOP-CT-DISPOSITION-01.md`.
 
 - [ ] **Test: Windows ACL iki PID araması R2** — `WP-0230-DL12-ACL-NEG-01-R2` · `REWORK`;NEG011/8,NEG02observer98/driver98,mutantkorunur; R3 ardılı da REWORK0/8, yeni R4 hazırlığı ayrı PLANNED. Kaynak: `docs/records/audits/2026-11/pvg-acl-neg-r2-01/G2-FIRST-STOP-CT-DISPOSITION-01.md`.
 
