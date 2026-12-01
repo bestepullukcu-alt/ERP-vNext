@@ -940,6 +940,7 @@
   <data name="Perm.Entity.PACKAGES" xml:space="preserve"><value>Packages</value></data>
   <data name="Perm.Entity.ACTIVITY" xml:space="preserve"><value>Activity Trace</value></data>
   <data name="Perm.Entity.INTEGRATIONMONITOR" xml:space="preserve"><value>Integration Monitor</value></data>
+  <data name="Perm.Entity.PRODUCTMASTER" xml:space="preserve"><value>Product Master Data</value></data>
   <data name="Nav.Page.PRODUCTS" xml:space="preserve"><value>Products</value></data>
   <data name="Nav.Page.ACCOUNT" xml:space="preserve"><value>Account</value></data>
   <data name="Nav.Page.CAMPAIGN" xml:space="preserve"><value>Campaign</value></data>

@@ -875,6 +875,7 @@
   <data name="Perm.Entity.PACKAGES" xml:space="preserve"><value>Paquetes</value></data>
   <data name="Perm.Entity.ACTIVITY" xml:space="preserve"><value>Registro de actividad</value></data>
   <data name="Perm.Entity.INTEGRATIONMONITOR" xml:space="preserve"><value>Monitor de integración</value></data>
+  <data name="Perm.Entity.PRODUCTMASTER" xml:space="preserve"><value>Datos Maestros de Producto</value></data>
   <data name="Nav.Page.PRODUCTS" xml:space="preserve"><value>Productos</value></data>
   <data name="Nav.Page.ACCOUNT" xml:space="preserve"><value>Cuenta</value></data>
   <data name="Nav.Page.CAMPAIGN" xml:space="preserve"><value>Campaña</value></data>

@@ -874,6 +874,7 @@
   <data name="Perm.Entity.PACKAGES" xml:space="preserve"><value>Упаковки</value></data>
   <data name="Perm.Entity.ACTIVITY" xml:space="preserve"><value>Журнал активности</value></data>
   <data name="Perm.Entity.INTEGRATIONMONITOR" xml:space="preserve"><value>Мониторинг интеграции</value></data>
+  <data name="Perm.Entity.PRODUCTMASTER" xml:space="preserve"><value>Основные данные о продуктах</value></data>
   <data name="Nav.Page.PRODUCTS" xml:space="preserve"><value>Продукты</value></data>
   <data name="Nav.Page.ACCOUNT" xml:space="preserve"><value>Клиент</value></data>
   <data name="Nav.Page.CAMPAIGN" xml:space="preserve"><value>Кампания</value></data>
