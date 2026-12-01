@@ -1,0 +1,42 @@
+---
+work_package: WP-0230-DL12-ACL-NEG-01-R3
+phase: technical-preparation-verified
+source_preparation_GO: false
+measurement_GO: false
+---
+
+# G3 kaynağı ve sekiz yeni çalışma ağacı — CT değerlendirmesi
+
+1 Aralık 2026, Asia/Baku. Kaynak Root c6876a15743a4886c35c81e878ab335f7b261fa7. Root bütün yeni bağımsız raporları ve proof yapılarını, gerçek kaynakları ve aşağıdaki kontrolleri karşılaştırdı. İtiraz0. Bu kayıt teknik hazırlık ve READY geçişidir; normal HIGH/registered0 veya kaynak/çalışma başarısı değildir. R2 REWORK1/8 ve bütün eski failed alanlar korunur.
+
+## Gerçek metadata snapshot ve sınırlı taşıyıcı
+
+G3=c194df82d92bc55113375a0f444f2ecd7097898d, parent G2=02ea69de4fe487b500f5054a3091ddfeff497abf, treefe451b738c06d0666cd772f56f2ba865cf7e01cf. CT'nin kendi chore/ct/pvg-acl-neg-g2-01 dalında normal hook/imza yolu actual0 ve temiz durum. Root'un indeks yazmadan hesapladığı tree actual Git ile eş. Yalnız mevcut audit dizinine100644 metadata ZIP eklendi: docs/records/audits/2026-11/pvg-acl-neg-01/ACL-NEG-R3-REVIEW-CONTEXT-01.zip, blob bdb68d11de6c1ebc6940bbfb1d72ce5c0de92cce,6570318B/SHA148aca459031890b58f9683a5aff8f5d4a299117adb8a7bc52f4bc265999648d.0yeni dizin; F→G3 değişik13yol,27149 tamamlayıcı yol/mod/tür/blob eş. ÜrünF/Windows metodu bu kayıtla geliştirilmedi veya Root'a merge edilmedi.
+
+Taşıyıcı için ayrı geçmişsiz inceleyen8597B/6a70091c094a32a7d01b3e40a56a68a3b2847580b9bd479dd7298d9d7b00e4ca, proof246537B/9675959fd598ddcf80a8cf1855961736bc69f717060cd47b643a82974fce8fd1 **UYGUN0/0/0**. Root tamamını okuyup kendi569rol/65direct/98Gitkökeni/93blob/11ZIP CRC ve güvenli üye adı kontrolüyle karşılaştırdı. Eski4510910B R2 normal ZIP'i gerçek prompt+62G2blobdan tam bayt eş yeniden kuruldu. Güncel SOURCE01'in10üyesi/6kaynak-veri gövdesi gerçek R2 STOP arşivinde; SOURCE04 tarihsel önceki sürümdür. İki eski dışZIP yalnız tarihselhash referansı; bu sınırlı kaynak incelemesinde boşluk oluşturmadığı Root ve inceleyence gerekçelendirildi.110tarihselatfın tümü veya eskiR1runtime yeniden denetlendi denmez. G3 önceki Kasım denetiminin seçili kaynaklarını taşıyan sabit konteynerdir; yeni1Aralık inceleme kayıtları bu Aralık dizinindedir. Eski yollar K8 gereği taşınmadı.
+
+## Gerçek girdi ölçümü ve ilk metadata hatası
+
+V'deki CT okuyucu01 ilkdiff-treejoined-rz çağrısında Git129/Python1 ile3.1234644s'de, envanter çıkmadan durdu. Ayrı orijinal Python stdout/stderr yoktu; araçtaki birleşik metin açık transkripsiyon olarak korundu. Sonraki Git tanısı ayrı zamanlı ham stdout/stderr olarak saklandı. Eski script değişmedi. Yeni02 sadece diff-tree seçeneklerini ayrı argv yapmak, çıktıstem02 ve schema02 düzeltmeleridir; tam fark/normalizeAST eşliği ayrı inceleyen UYGUN0/0/0 aldı. Bu CT metadata hatası ürün/native ölçümü veya R3 REWORK değildir.
+
+02tekçağrı PID17016/07:10:47.841398–07:11:51.294151UTC actual0; ayrı373Bstdout/0Bstderr korunur. Manifest17455819B/SHAd0be6e970dabac9f65077b0992a1bd6de36336fbb00d8adad2afa74f6c57687a. Tek helper27163fiziksel dosya/4681dizin,503550770B tüm dosya SHA haritası bir kez ölçüldü. Bunun dışındaki bağımsız girdi incelemesi7060B/c6bb88477c0a9c166c8429c07c1c9c960456b496fc521a7724e1553855327ebd, proof30128B/01d546432be54d11ec7e3faca3185dbb5b480d39ecff2609359fed669cb1fac7 UYGUN0/0/0: dörtGit ağacı/beşdiff/27149complement ve gerçek beşüretimtest seçicisinden türeyen7küme59/59/302/5/10/8/6 eş.321karar=302MD+19diğer,8XMLproje/16ref/0Import/149proje-alt-ağacı+8sabit/21ata.546etkin ve66aday doğrudan kaynağın birleşiminde596dosya15452290B ve593Gitblob yeniden okundu. Tam503MBhash ikinci kez koşmuş sayılmaz. İki taşıyıcı hiçbir etkin seçiciye girmez.
+
+## Sekiz actual scratch, literal matris ve Root kararı
+
+Managed API tamamlandı; ayrı feature/pvg/mod-0230-acl-neg-r3-g3-01…08 dalları aynı gerçekG3/tree'de, status/ignored/bypass/reparse0. Actualrevision100,101,101,101,100,100,100,101; APIprocessExit belirtilmediğinden null, gerçekbranchcreation8×0. Eski ağaçlara ff/silme yok. Her ağaçta27162tracked+gitpointer=27163file/4681dir. İki tammetadata/index envanteri ve168gerçek ata gözlemi eş.4368etkin RAW/kanonik+528aday kaynak karşılaştırması,4768benzersizWT/dosya. Bütün8ağaçtaki503MBiçerik8kez hash'lendi denmez.
+
+Literal MATRIX86791B/SHAfcf0b5077ea00dcfc0fc573060b42c69660cb78e9907b55ee28d977cb016cfd4. Eski1223→yeni1321yaprak:999aynı/218değişen/104ek/6kalkan=328fark.104argv-env özel yol+8private root actualO3/cwd'ye bağlı.16stage protokolü/filtre/TRX/classifier/sıra/exit/fixture/Mongo/deadline anlamı korunur. Eski auditprose örnek8diye yazmıştı; gerçek7/7/7/7/5/5/5/5=48 örnek ve ayrıca hercase tam546 karşılaştırma olarak ayrı düzeltme kaydına bağlandı; özgünler değiştirilmedi.
+
+Ayrı inceleme6227B/8d384fbff1998c167af7bf553a71407a6c08b3ce802e48aba44e454c8b8b8fb0, proof165132B/0991dc66c635d4fd9c48f9b9fe23bc4f15fb18f3ba136d1ed9611768b4c5094d UYGUN0/0/0;181readonlyGitactual0. Root iki raporun tamamını ve47fizikselpini karşılaştırdı; kendi8HEAD/tree/branch/clean/flags ve4768seçili RAW/kanonik/bridge karşılaştırması da geçti. Rootproof23716B/bd1e03f391da4260ff608c0f1abca138e18c178ea5de694ae0bb23ee73e8a538. Tam8metadata/168ata ve593canonicalblob geçişleri bağımsız rapordan sınırlı olarak benimsendi. Bridge1353148B/dc18a3180bcdc1c0474f18c6433f8cbcb773b5e0e253a50367f91d6f044ebed4 ve ancestors44104B/fe37cd1a5bd60795bf179274ddd0d84fd90e13e47f08a46a01e2917baff76691 özgün byte kimlikleriyle kullanılabilir.66 yalnız ölçülmüş adaydır; gerçek normalN/digest henüz yoktur.
+
+## Dosya ortamı ve güncel keşif
+
+1Aralık ordinaryhost FILE-ONLY önkontrolü07:35:14.991281–07:35:27.444136UTC exit0/stderr0,1492618B/d58dc4acec11b119c2c195cf6d917602cf282334ad3eba4f8d7e173040244533; capture11437B/3d9ad50cbc17789f5f1080d79ee20b2b9301672dfda8aa5e80c9f7a276b351b7. Üçaraçexe exactbyte/SHA,5gerçekprofil(HOMEnull),22Gitadı/10KEY ve7578cachefile1325445325B/5014dir kararlı. SOURCE01 ordinalUTF8-LF özeti c53a8769a8212c1b97fcc1d36380a8e81e5577b36cb193be709a3fb1873a3ad8. Root araçları tekrar bytehashledi ve kayıtlı7578satırdan özeti yeniden hesapladı;1.3GBcachefile geçişini Root ayrıca tekrarlamadı. SDK8.0.428/host8.0.34 ve pwshnet10/10.0.14 yalnız dosya bildirimi; CLI/CLR/nativeProcess/port/SDKversion/restore/test koşmadı. O3+8privateoutput önce/sonra yoktu. Gerçek runtime önkontrolü/freshness daha sonra ayrı kalır.
+
+G3+8dal için bir resmî keşif: Rootc6876a15743a4886c35c81e878ab335f7b261fa7,45BULGU/4EKSİK,581kapsam/597tümyerelref, refsön-son byteeş; rawexit3 ve check-report0.72132BraporSHA6c04fe9d453ed1c37cb8e8fb99cfe6431a80fe6a2336568ec475a6b03d7411aa/footer0d42e79d2b715be462849544d2d1b91729719dbdf720c2cebc265b7bcbf457b7.45gerekçeli karar docs/records/audits/2026-12/pvg-acl-neg-r3-01/G3-DISCOVERY-DECISIONS-01.md dosyasında; normal kapının commit adresli okuması için aynı rapor ayrıca G3-DISCOVERY-REPORT-01.txt dosyasında UTF8/LF olarak saklandı (rapor footer özeti değişmedi); raporun özgün iki alıntısındaki satırsonu boşluğu footer bütünlüğü için korunur, diff-check bu iki rapor satırında2 döner; diğer dosyalar0, rapor yeniden yazılmadı; türetilmişMarkdown alıntılarında yalnız iki satırsonu boşluğu temizlendi, özgün rapor veEkarardraftı RAW içinde byte-eş korundu; dört görünmeyen kapsam/künye sınırı korunur. Yerelorigin/main85e3b1... uzakgüncellik iddiası değildir. Bu as-ofPLANNED keşfi sonrası kendi CT metadata READY geçişi ayrı kayıttır.
+
+## Koruma, K7 ve açık kapılar
+
+docs/records/audits/2026-12/pvg-acl-neg-r3-01/G3-PREPARATION-RAW-01.zip **3988207B/SHA4e56c3c5f9901c4f07e945a19ed39c16ba6a8251bed88b36217b6c99c916b27d**,85üye. Tam özgün rapor,45karardraftı, adaymanifest/proof, incelemeler, gerçek yeniG3 ve8girdi/matris/ata/bridge/ortam ve ilkbaşarısızCTokuyucu/düzeltme hamları korunur. Root ikinci6570318Bcarrier kopyası oluşturmadı; actualG3/parent/tree/path/mode/blob/bytes/SHA yukarıdadır. K7: yeni17.4MBmanifest ve7578dosyalı önbellek envanteri/ilkhamlar yeniden üretilebilirliği sağlar;1.3GBcache veya8ignoredbuild ağacı kopyalanmadı. SHA yalnız uygun sınırlı body/RAW kimliğidir, başarı yetkisi değildir.
+
+R3 teknikREADY olacak; exactprompt/normalpack/fullgeçmişsizHIGH/registered0 yok, CODE veyaMEASUREMENT GO yok. Y3@ed30 ve sahibi3af kapsamı aynı; S1–S4 sonraki kaynakkapanışında gösterilir. FcommonGREENhistorical; yeni8/8yok. Parent/WindowsIN_PROGRESS, producerR4BLOCKED ve6eskiACCEPTEDbağı açık. Kaynak/ürünF-G3merge, producer/Unix/yayın/ops/push/PR/mainmerge ve failedalan temizliği yok. İstenenCodexgpt-6.2-astra/high, fiilîayarunknown.
