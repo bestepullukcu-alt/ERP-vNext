@@ -868,6 +868,7 @@
   <data name="Perm.Entity.PACKAGES" xml:space="preserve"><value>包裹</value></data>
   <data name="Perm.Entity.ACTIVITY" xml:space="preserve"><value>活动轨迹</value></data>
   <data name="Perm.Entity.INTEGRATIONMONITOR" xml:space="preserve"><value>集成监控</value></data>
+  <data name="Perm.Entity.PRODUCTMASTER" xml:space="preserve"><value>产品主数据</value></data>
   <data name="Nav.Page.PRODUCTS" xml:space="preserve"><value>产品</value></data>
   <data name="Nav.Page.ACCOUNT" xml:space="preserve"><value>客户</value></data>
   <data name="Nav.Page.CAMPAIGN" xml:space="preserve"><value>营销活动</value></data>
