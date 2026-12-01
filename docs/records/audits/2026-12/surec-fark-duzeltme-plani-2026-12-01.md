@@ -74,3 +74,9 @@
 6. **D-11**, **D-12**, **D-13**, **D-18** (planlama zinciri; D-13 MOD-0141 sipariş satırlarından sonra).
 7. **D-07**, **D-09**, **D-17**, **D-06**.
 8. **D-19**, **D-20** (karar ve büyük kapsam).
+
+## D. Ekler
+
+| # | Kaynak | Ne yapılacak | Taşıyıcı | Etki | Öncelik |
+|---|---|---|---|---|---|
+| D-22 | Süreç testi ön koşulları (Beste, 2026-12-01) | Yayında çalışan kod sürümünü (commit) gösteren salt okunur uç ya da ekran; o zamana kadar sürüm kite elle yazılır | Platform (sahibi sorulur, XMC-001) | küçük | düşük |
