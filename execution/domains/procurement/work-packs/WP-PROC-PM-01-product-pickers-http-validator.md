@@ -2,6 +2,8 @@
 
 > **TASLAK — başlama kapısı KAPALI.** Program: `docs/roadmap/plans/product-from-mdm-program-2026-11-30.md`. Kod, commit ya da dağıtım izni değildir.
 
+> **Karar notu — Revizyon 5 (2026-12-01).** Sahip kararı Y-1 (`docs/records/decisions/2026-12/ct-owner-decisions-2026-12-01-03.md`) MOD-0142 Revizyon 5 olarak pakete yazıldı (onaysız): GRN formundaki **sipariş satırı seçicisi** bu işi beklemez — MOD-0142 DL-6'da, `poLineId` zorunluluğuyla aynı PR'da gelir; liste siparişin kendi satırlarıdır (MDM'ye çağrı yok). Siparişli GRN satırında ürün / SKU / birim sipariş satırından salt okunur dolar (MOD-0142 §8 (f), CT önerisi) — K-b4'ün GRN için önerisiyle aynı. Bu işin GRN formundaki ürün seçicisi yalnız **siparişsiz** GRN satırı için geçerli kalır; çakışmada paket kazanır.
+
 ## 1. Künye
 
 | Alan | Değer |
