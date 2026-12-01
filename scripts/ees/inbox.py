@@ -23,8 +23,8 @@ say how many they skipped. A folder is never skipped, and any other name that st
 the rest: hashed, checked and scanned. A symbolic link is reported and never followed. A .zip is reported, not
 opened. A package over 500 files is not read at all. A name that cannot be printed, recorded and typed back
 exactly is not used: a character that does not show (told by its Unicode category, not by a list of code points:
-control, format, line separator, private use, unassigned), the field separator, a backslash, a blank at either end,
-or the shape of a secret. Such a file is reported and not read, such a package is not a package; the person renames
+control, format, line separator, private use, unassigned), the field separator, a backslash, a blank at either end of
+a folder or file name, or the shape of a secret. Such a file is reported and not read, such a package is not a package; the person renames
 it. A folder that became a link after it was listed is not followed either: every file is opened from in/ (or own/)
 down, folder by folder, none through a link.
 
@@ -38,9 +38,10 @@ Order of `check`, per file:
      liste dosyası (a manifest at the package root) / okunamadı (the file could not be read).
   2. Class. ONLY the first line is read, only when step 1 said tuttu or manifest yok, and in the bytes that were
      hashed: the file is not opened a second time. A label `Sınıf: <value>` or
-     `Classification: <value>` anywhere in that line decides, the WHOLE value up to the next separator: Internal /
-     Public, uygun değil (any other value, `Internal-Confidential` included, or a word of the stricter list anywhere
-     on the line, labelled or not: `Sınıf: Internal (Confidential)`, `Gizli · Sınıf: Internal`), etiketsiz (no
+     `Classification: <value>` anywhere in that line decides, with its WHOLE value: the rest of its field, up to the
+     next field separator (· or |) or the end of the line, only the marks at its two ends taken off. Internal /
+     Public, uygun değil (any other value: `Internal-Confidential`, `Internal (Confidential)`, `Internal, Gizli`;
+     or a word of the stricter list anywhere on the line, labelled or not: `Gizli · Sınıf: Internal`), etiketsiz (no
      label), okunamıyor (not UTF-8 text, or a first line longer than 4096 bytes: a label further along could not be
      seen). Two things are exact. Every label on the line must name an allowed class, whole. And a line
      with a character that does not show (a tab, and one byte-order mark at the very start, excepted) is uygun
@@ -60,7 +61,8 @@ class label in the body that names anything but Internal or Public (no word list
 The package fingerprint is the SHA-256 over the package name, the sorted (SHA-256, relative name) pairs of its
 regular files (every file but the operating-system leftovers above) and what was reported and not read (links,
 special files, unusable names), encoded so that no file name can imitate another pair; `list` shows its first 12 hex and marks a package GÖRÜLDÜ when a `plan: · gelen · ...` entry
-of <records>/lanes/plan.md carries that name and that value: the same files under another name are a new package.
+of <records>/lanes/plan.md carries that name (however its letters are composed) and that value: the same files under another name are a new
+package.
 
 Every row about a file starts with `dosya · `; the count line starts with `paket · ` and the verdict line with
 `tarama · `, and both carry the package name as their LAST field (`ad: <name>`): no name can come before a result.
@@ -68,7 +70,8 @@ Every row about a file starts with `dosya · `; the count line starts with `pake
 Exit codes: 0 clean; 1 something did not pass (the lines say what); 2 usage or configuration error (a malformed
 SHA-256, package name or path included; the secret detectors missing: without them no name could be checked for the
 shape of a secret, so no command runs). A usage error names no argument: what could not be read is not repeated.
-When the reader of the output went away (a closed pipe) the run ends 1 and writes no error text.
+When the output cannot be written (the reader went away, the disk is full) the run ends 1 and writes no error text.
+Size, hash and class line of a document come from ONE open of the file; nothing about it is asked of its path.
 
 Known limits: the class gate knows a fixed list of stricter words and stems (STRICT_WORDS, STRICT_STEMS; English,
 Turkish and the common words of a few other languages); a class name outside it, written on the first line without
@@ -107,8 +110,9 @@ STORES = ("in", "own")   # folders under the exchange root that `find` looks in
 HEX64 = re.compile(r"^[0-9a-f]{64}$")
 MANIFEST_LINE = re.compile(r"^([0-9a-fA-F]{64})(?:  | \*)(.+)$")
 # every class text is compared after fold(); the word lists below are folded the same way when the module loads
-# a markdown wrapper around the label (*, _, `) is not part of it; the value runs to the next separator
-CLASS_LABEL = re.compile(r"(?<![^\W_])(?:sinif|classification)[\s*_`]*:[\s*_`]*([^·|;,()\[\]\r\n]*)")
+# a markdown wrapper around the label (*, _, `) is not part of it; the value is the WHOLE rest of its field: it runs
+# to the next field separator (· or |) or to the end of the line, and only marks at its two ends are taken off
+CLASS_LABEL = re.compile(r"(?<![^\W_])(?:sinif|classification)[\s*_`]*:[\s*_`]*([^·|\r\n]*)")
 WORD = re.compile(r"[^\W\d_]+")
 ALLOWED_CLASSES = {"internal": "Internal", "internal use only": "Internal", "internal use": "Internal",
                    "public": "Public"}
@@ -202,9 +206,9 @@ def printable(text):
 def usable(name):
     """True when a name (relative, `/` between folders) can be printed, recorded and typed back exactly as it is:
     printable, no backslash (a folder separator on some systems; `verify` takes none) and no blank at either end
-    (a record field is trimmed, so such a package could never be marked as handled)."""
+    of any folder or file name in it (a record field is trimmed, so such a package could never be marked as handled)."""
     name = str(name)
-    return printable(name) and "\\" not in name and name == name.strip()
+    return printable(name) and "\\" not in name and all(part == part.strip() for part in name.split("/"))
 
 
 # ------------------------------------------------------------------------------------------------------- configuration
@@ -282,17 +286,21 @@ def read_regular(path, limit):
 
 
 def measured(path):
-    """(hex SHA-256, the first FIRST_LINE_BYTES + 1 bytes) of a regular file, from ONE open: the class line is later
-    read from the very bytes that were hashed. (None, None) when the file cannot be read."""
+    """(hex SHA-256, the first FIRST_LINE_BYTES + 1 bytes, size) of a regular file, all from ONE open: the size is
+    asked of the opened file, and the class line is later read from the very bytes that were hashed. A file over
+    MAX_BYTES is not read: (None, None, size). What cannot be opened, or is no regular file: (None, None, -1)."""
     try:
         fd = open_nofollow(path)
     except OSError:
-        return None, None
+        return None, None, -1
     digest, head = hashlib.sha256(), b""
     try:
         with os.fdopen(fd, "rb") as handle:
-            if not stat.S_ISREG(os.fstat(handle.fileno()).st_mode):
-                return None, None
+            status = os.fstat(handle.fileno())
+            if not stat.S_ISREG(status.st_mode):
+                return None, None, -1
+            if status.st_size > MAX_BYTES:
+                return None, None, status.st_size
             while True:
                 chunk = handle.read(READ_CHUNK)
                 if not chunk:
@@ -301,13 +309,8 @@ def measured(path):
                     head += chunk[:FIRST_LINE_BYTES + 1 - len(head)]
                 digest.update(chunk)
     except OSError:
-        return None, None
-    return digest.hexdigest(), head
-
-
-def sha256_of(path):
-    """Hex SHA-256 of a regular file, read without following a link; None when it cannot be read."""
-    return measured(path)[0]
+        return None, None, -1
+    return digest.hexdigest(), head, status.st_size
 
 
 def first_line(chunk):
@@ -396,8 +399,9 @@ def stricter(folded):
 
 
 def label_values(folded):
-    """Every class value a folded line names, whole: `internal-confidential` is one value, not internal."""
-    return [m.group(1).strip(" \t.*_`<>!-") for m in CLASS_LABEL.finditer(folded)]
+    """Every class value a folded line names, whole: `internal-confidential`, `internal (confidential)` and
+    `internal, gizli` are each one value, and none of them is internal."""
+    return [m.group(1).strip(" \t.,;*_`<>!()[]-") for m in CLASS_LABEL.finditer(folded)]
 
 
 def class_of_line(line):
@@ -514,16 +518,11 @@ class Package:
         if self.too_many:
             return
         for rel in self.files:
-            full = self.full(rel)
-            try:
-                size = os.lstat(full).st_size
-            except OSError:
-                size = -1
+            digest, head, size = measured(self.full(rel))
             self.sizes[rel] = size
             if size > MAX_BYTES:
                 self.oversize.append(rel)
                 continue
-            digest, head = measured(full)
             if digest is not None:      # an unreadable file has no hash: its row says okunamadı, nothing passes
                 self.hashes[rel] = digest
                 self.heads[rel] = head
@@ -568,7 +567,7 @@ def seen_fingerprints(records):
     for line in text.splitlines():
         fields = [field.strip() for field in line.split("·")]
         if len(fields) >= 5 and fields[0] == "plan:" and fields[1] == "gelen":
-            seen.add((fields[3], fields[4]))      # plan: · gelen · <time> · <package> · <first 12>
+            seen.add((nfc(fields[3]), fields[4]))      # plan: · gelen · <time> · <package> · <first 12>
     return seen
 
 
@@ -732,7 +731,7 @@ def cmd_list(records, root, out):
             print(f"SINIR · {name} · {pkg.limit or 'okunamayan dosya var'}", file=out)
             continue
         note = f" · {len(pkg.others)} bağlantı ya da özel dosya izlenmedi" if pkg.others else ""
-        if (name, mark[:12]) in seen:
+        if (nfc(name), mark[:12]) in seen:
             old += 1
             print(f"GÖRÜLDÜ · {name} · {len(pkg.files)} dosya · {mark[:12]}{note}", file=out)
         else:
@@ -866,10 +865,11 @@ def cmd_verify(root, relative, wanted, out):
     relative_form(relative)    # a malformed path is a usage error, whatever else is wrong with it
     if not usable(relative):   # what could not be printed exactly could not be typed back: no TUTTU for it
         raise Refused(f"yol kullanılamıyor ({WHY_UNUSABLE}); kişi adını düzeltir")
-    full = resolve_inside(root, relative)
-    if os.lstat(full).st_size > MAX_BYTES:
+    resolve_inside(root, relative)
+    digest, _head, size = measured(Under(os.path.realpath(root), relative))
+    if size > MAX_BYTES:
         raise Refused("dosya sınırı aşıyor; okunmadı")
-    if sha256_of(Under(os.path.realpath(root), relative)) != wanted:
+    if digest != wanted:
         print(f"UYMUYOR · {shown(relative)} · belge okunmaz, kişiye söylenir", file=out)
         return 1
     print(f"TUTTU · {shown(relative)}", file=out)
@@ -891,12 +891,7 @@ def cmd_find(root, wanted, out):
             raise Refused(f"{store}/ altında {MAX_FIND_FILES} dosyadan çok var; aranmadı (kişi eskileri arşivler)")
         for rel in files:
             full = Under(folder, rel)
-            try:
-                if os.lstat(full).st_size > MAX_BYTES:
-                    continue
-            except OSError:
-                continue
-            if sha256_of(full) == wanted:
+            if measured(full)[0] == wanted:      # a file over the byte cap has no hash here: it is not read
                 hits.append((f"{store}/{rel}", full))
     if not hits:
         print("BULUNAMADI · bu bilgisayarda bu özetle belge yok; belge okunmaz, kişiye söylenir", file=out)
@@ -969,15 +964,17 @@ def main(argv=None, out=None):
 
 
 def run(argv=None):
-    """main() for the command line. A reader that went away (a closed pipe) is not a crash: nothing more is written
-    to that stream, no error text either, and the run ends 1 because its result was not delivered."""
+    """main() for the command line. A stream that cannot take the output (the reader went away, the disk is full) is
+    not a crash: nothing more is written to it, no error text either, and the run ends 1 because its result was not
+    delivered. With no output stream at all the run keeps its own code."""
     try:
         code = main(argv)
-        sys.stdout.flush()
-    except BrokenPipeError:
-        try:      # what is still buffered must not be flushed into the closed pipe when the interpreter exits
+        if sys.stdout is not None:
+            sys.stdout.flush()
+    except OSError:
+        try:      # what is still buffered must not be flushed into the same stream when the interpreter exits
             os.dup2(os.open(os.devnull, os.O_WRONLY), sys.stdout.fileno())
-        except (OSError, ValueError):
+        except (OSError, ValueError, AttributeError):
             pass
         return 1
     return code

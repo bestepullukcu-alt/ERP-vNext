@@ -49,7 +49,7 @@
   başlayan başka her ad öteki dosyalar gibidir: özeti alınır, denetlenir, taranır. Noktayla başlayan paket adı "NOKTALI
   AD" çıkar. 500 dosyayı aşan paket hiç okunmaz. Aynen yazılıp geri yazılamayan ad kullanılmaz: görünmeyen bir karakter
   (denetim, biçim, yön, satır ayırıcı, özel kullanım, dolgu; tek tek sayılmaz, Unicode sınıfına bakılır), alan ayırıcı `·`,
-  ters eğik çizgi, başında ya da sonunda boşluk ya da sır biçimi taşıyan dosya "ad kullanılamıyor" diye bildirilir ve okunmaz, öyle adlı paket
+  ters eğik çizgi, bir klasör ya da dosya adının başında ya da sonunda boşluk ya da sır biçimi taşıyan dosya "ad kullanılamıyor" diye bildirilir ve okunmaz, öyle adlı paket
   "AD KULLANILAMIYOR" çıkar; adını kişi düzeltir (IB9). Sembolik bağlantı (dosya sistemindeki kısayol) bildirilir, izlenmez; listelendikten sonra bağlantıyla
   değiştirilen klasör de izlenmez: her dosya `in/` ya da `own/` klasöründen başlayarak klasör klasör, bağlantı izlemeden
   açılır (dosyayı klasörünün tanıtıcısından açamayan sistemde, Windows'ta, bu koruma yoktur; ölçülmedi). `.zip` bildirilir, açılmaz: "kişi açıp
@@ -65,7 +65,8 @@
   yoktur: araç değerleri yazar ve yalnız ilk satırı okur; giriş sohbeti `check`ten sonra, `scan`den ve gövdeyi
   okumadan önce kişiye "koyduğunuz dosyalar bunlar mı?" diye sorar ve girdiye "elle konan paket" yazar;
   (b) **sınıf:** yalnız ilk satır okunur, ve özeti alınan baytlardan (dosya ikinci kez açılmaz): `Sınıf: Internal`, `Sınıf: Public` ya da `Classification: …` (satırda başka alan
-  olabilir; alanlar `·` ile ayrılır; `Internal Use Only` Internal sayılır). Kesin olan iki şey vardır. Birincisi, değerin tamamı sayılır:
+  olabilir; alanlar `·` ile ayrılır; `Internal Use Only` Internal sayılır). Kesin olan iki şey vardır. Birincisi, değerin tamamı sayılır (değer, etiketten sonra alan ayırıcıya, `·` ya da `|`, ya da satır
+  sonuna kadar olan metnin hepsidir; yalnız iki ucundaki noktalama sayılmaz: `Internal (Confidential)` ve `Internal, Gizli` de uygun değildir):
   `Internal-Confidential` ve `Internal Taslak` uygun değildir; satırda birden çok etiket varsa her biri izinli olmalıdır. İkincisi, ilk satırda
   görünmeyen bir karakter varsa (denetim, biçim, sıfır genişlik, yön, satır ayırıcı, dolgu, birleşmeden kalan işaret;
   baştaki tek bayt sırası işareti ve sekme sayılmaz) belge uygun değildir: araç böyle bir karakterin arkasını okumaya
@@ -101,7 +102,7 @@
   sayılarıdır: liste dosyası belge sayılmaz). Belgenin `kaydedildi` girdisindeki SHA-256, `check`in o dosyanın `dosya ·` satırında yazdığı değerdir; paketin
   parmak izi ayrı bir değerdir ve yalnız `gelen` girdisine girer. Paket adı ve parmak izi aracın `list` satırındaki
   gibi yazılır:
-  "görüldü" ikisine birden bağlıdır; aynı dosyalar başka adla gelirse yeni pakettir. — *Bu girdi paketi "görüldü" yapar;
+  "görüldü" ikisine birden bağlıdır (adda harfin tek parça ya da harf + işaret olarak yazılması fark etmez); aynı dosyalar başka adla gelirse yeni pakettir. — *Bu girdi paketi "görüldü" yapar;
   yazılmayan paket her açılışta yeni görünür.*
 - **IB13.** Aracın çıkış kodu: 0 temiz · 1 geçmeyen var (satırlar nedenini yazar) · 2 ayar ya da kullanım hatası
   (bozuk SHA-256, paket adı ya da yol; değişim kökü ya da `in/` yoksa, ya da sır tarama aracı yüklenemezse her komut:
@@ -114,7 +115,7 @@
   en sonda (`ad: …`): hiçbir ad sonucun önüne geçemez;
   `verify`de `TUTTU`, `UYMUYOR` (aynen yazdırılamayan yol `RET`); `find`da `BULUNDU` (ardından `yol:`; ikisi de aynen kullanılabilir), `BULUNAMADI`; her komutta `RET` geçmedi, `AYAR`
   ve `KULLANIM` çıkış 2 (okuyamadığı argümanı yinelemez). `find`, değişim kökünün üstündeki bir klasör adı aynen
-  yazdırılamıyorsa yolu yazmaz (`RET`); çıktıyı okuyan taraf kapanırsa araç hata dökümü yazmaz, 1 ile biter. Sınırlar: pakette en çok 500 dosya, dosya en çok 64 MiB;
+  yazdırılamıyorsa yolu yazmaz (`RET`); çıktı yazılamazsa (okuyan taraf kapandı, disk doldu) araç hata dökümü yazmaz, 1 ile biter. Sınırlar: pakette en çok 500 dosya, dosya en çok 64 MiB;
   `find` ilk bulduğunu verir, bir klasörde 5000 dosyadan çoğunu aramaz (kişi eskileri arşivler). 1 ve
   2'de sohbet tahmin yürütmez, satırı kişiye aynen verir. — *Sessiz geçiş olmaz.*
 
