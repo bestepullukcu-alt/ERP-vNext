@@ -5,7 +5,9 @@ namespace Diten.InventoryService.Application.Features.Expiry;
 // FEFO-BUNDLE v1.0.0 wire shapes served by F1 (§2.1, §2.2, §2.5, §2.6, prepareResolution). Null members are omitted on the
 // wire (Program.cs JSON options). Times are UTC "yyyy-MM-ddTHH:mm:ssZ", dates "yyyy-MM-dd".
 
-public sealed record ExpiryUserRefDto(string UserId);
+/// <summary>A person. <c>Name</c> (FEFO-BUNDLE 1.4.0, D-28) = the name at the time of the action, filled only on the policy reads
+/// (<see cref="Services.ExpiryPolicyPeople"/>); null — omitted — when none was recorded and on every other answer.</summary>
+public sealed record ExpiryUserRefDto(string UserId, string? Name = null);
 
 public sealed record ExpiryPolicyDto(
     string LegalEntityId,

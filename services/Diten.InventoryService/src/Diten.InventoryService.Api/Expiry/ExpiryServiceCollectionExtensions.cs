@@ -23,6 +23,7 @@ public static class ExpiryServiceCollectionExtensions
         services.TryAddSingleton(TimeProvider.System);
         services.AddScoped<ExpirySupport>();
         services.AddScoped<ExpiryReads>();
+        services.AddScoped<ExpiryPolicyPeople>(); // D-28: policy / history people by the name at the save
         services.AddScoped<ExpiryLotView>(); // F4 reads
         services.AddScoped<IExpiryRepository, ExpiryRepository>();
         // F3 — MOD-0022 (CT decision F3-A: getSignature + the local fx-v1 / do-v1 hash); F1 / F2 fail-closed classes stay as fallbacks.
