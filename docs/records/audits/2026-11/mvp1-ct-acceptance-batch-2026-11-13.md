@@ -633,3 +633,36 @@ K-1 metnin yeri (müşteriler sekmesinde müşteri hücresi altı, kapsam sekmes
 K-4 yalnız müşteriler sekmesi, kapsam sekmesi ve iz ekranı, K-5 açılış + `Draft` yeniden izleme + revizyon deltası, K-7 r10 onayına
 kadar DL-1 / DL-2 kabul kayıtları r9'u (`c12df7b7`) anar. K-6 daha önce kapandı (CT, inceleme F-1@329d81c0c). Paket metni değişmez;
 sıradaki adım onaylayanın (Ali, MOD-0177-FU01 sahibi) r10 onay satırı, ardından DL-3 iş paketi.
+
+### MOD-0049-FU01 AC-15 başka kiracı 404 — canlı ölçüm (CT, 2026-11-30) · PASS
+
+- Ortam: dev filosu (hat dalı), Gateway 5000, Web 5001. İkinci kiracı **CT Test AC15** (`62d31535-08af-41ed-9dda-844d7b928a98`, 2026-11-25'te
+  Platform'dan açıldı; modül hakkı BUSINESS-PARTNER-MASTER; yönetici Beste'nin ikinci hesabı, Admin rolü). Girişi Beste yaptı; ölçümler
+  tarayıcı oturumunda, yalnız GET (yazma isteği gönderilmedi — başka kiracının verisine yazma denemesi yapılmaz).
+- Kendi kiracısı: `GET /MasterData/BusinessPartners/api` → 200, `items: []`, `total: 0`; `role=ThirdPartyLogistics&status=Active` → 200, boş;
+  dışa aktarım → 200, yalnız başlık satırı (GMG kaydı yok).
+- GMG kiracısının iki kaydı (`1403f89f…` GMG-BPT-000001, `486c7a84…` GMG-BPT-000002): API ayrıntı → **404 `MDM_BP_NOT_FOUND`**; API geçmiş →
+  **404 `MDM_BP_NOT_FOUND`**; Details sayfası → **404** ("İş ortağı bulunamadı", yalnız Geri düğmesi; sayfa iskeleti / veri yok); Edit
+  sayfası → **404**. Yanıt gövdelerinde GMG kodu ya da firma adı geçmiyor (ölçüldü).
+- Hiç var olmamış kimlik (`…0000aa`): aynı dört uçta **birebir aynı yanıt** (durum, kod, gövde uzunluğu 135 / 104930 / 104921) — başka
+  kiracının kaydı ile olmayan kayıt ayırt edilemiyor.
+- Karşı ölçüm (2026-11-24, GMG oturumu): aynı `1403f89f…` kaydı 200 ve GMG-BPT-000001 döndü.
+- AC-15'in diğer bacakları 2026-11-23 kaydında (kod biçimi, rol / durum süzgeci, kod servisi kullanılamazken 503). **AC-15 kapandı.**
+- Bu ölçüme giderken bulunan üç Platform / Auth hatası ayrı iş paketlerinde: WP-0027-FIX-01, WP-0009-FU03-FIX-01, WP-0018-FIX-01.
+
+### CT doğrulaması — dört yerel commit (2026-11-30) · üç VERIFIED, bir KOŞULLU
+
+Koşular sırayla, ayrık worktree'lerde; 27017 kullanılmadı; kod değişmedi, hatta alma yapılmadı (filo çalışıyordu).
+
+- **WP-0018-FIX-01 (`f729afec1`, Auth rol ataması) · VERIFIED.** Auth Application.Tests tam: 2941 / 2870 yeşil / 52 kırmızı / 19 atlanan; 52
+  kırmızı üst commit `85e3b1eec`'te aynı adlarla var (taban). Ali koşulu 2 ölçüldü: `UserRoleIndexStartupCheck` yalnız listeler ve log yazar,
+  index silen çağrı yok. Sabotaj: açılış kontrolüne `DropOneAsync` eklendi → kırmızı; `ExistsAsync` doğrulaması kaldırıldı → 4 kırmızı.
+  Açık: WP §9 soruları, `ROLE_GRANT_FAILED` için ekran metni; yabancı index varken Register ve platform yöneticisi yakınsaması artık hata verir (Ali'ye bilgi).
+- **Satın alma manifestleri (`269fbf5d4` + `a72c574d4`) · VERIFIED.** Procurement Api.Tests 257/257; Web.Tests 4585 / 25 kırmızı (taban aynı
+  25); vitest 5631 / 2 kırmızı (taban aynı 2); 83 yeni anahtar × 7 dil eksiksiz. Dört sabotaj kırmızı. **İki commit ayrılmadan alınır**
+  (ilki tek başına vitest'te iki ledger kırmızısı verir).
+- **MOD-0147 izin sertleştirmesi (`5b855c675`) · VERIFIED.** SupplyChain tam: 1039 / 1038 yeşil / 0 kırmızı / 1 atlanan. İki sabotaj kırmızı.
+- **P9C (`7172faafe`) · KOŞULLU.** Platform Application.Tests tam: 9688 / 20 kırmızı; 19'u hat ucu `8c32f4d90`'da aynı (taban), 20.'si
+  (`InternalRecordCodesHttpTests.AC26`, zaman bütçesi) yeniden koşuda yeşil. Sabotaj 9 kırmızı. **Koşul:** üst commit `aeb582748`
+  (P12-PLATFORM-CONTRACT-AUDIT-MAP-01) hatta ve main'de yok; ayrı CT kabulü ister ve P9C ile birlikte alınır.
+- Makine taban kırmızıları (main tarafında da): Auth 52, Platform 19, Web.Tests 25, vitest 2 — CI'da yeşil mi ayrıca ölçülecek.

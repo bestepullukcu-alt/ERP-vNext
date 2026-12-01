@@ -8,8 +8,8 @@ golden_reference: slim
 entity_base: EntityBase
 status: ready-for-dev
 approval_status: pending
-revision: "r1 (2026-11-27) — §34 (new): the claim's correlation root is the service's (option C of MOD-0183 r11, as applied to Returns by MOD-0186 r11/r12, applied to Claims; mandate: Beste 2026-11-27 'devam edelim' on D7, docs/records/decisions/2026-11/ct-owner-decisions-2026-11-27.md §3; precedent docs/records/decisions/2026-11/mod-0186-correlation-c-path-owner-decision-01.md). The root is the X-Correlation-Id the service received on createClaim (behind the Gateway: the Gateway's); createClaim no longer compares it with the shipment's lifecycleCorrelationId, transitionClaim and idempotent replay do not compare the request's correlation with any root; 409 CLAIM_CORRELATION_MISMATCH leaves the Claims operations and, as no other operation declares it, the contract; the Web adapter sends its own trace and no longer needs the root. Cause (CT measurement 2026-11-27 on main 85e3b1eec, inference from code, not live): ClaimRepository.cs:32, :71, :102 answer 409 behind the Gateway on every create, transition and replay; the ReturnsClaimsHttpHost.cs:112-117 stub echoes the request's correlation as the shipment root, so the tests did not see it. New rules CLR-1…CLR-9, AC CLC-1…CLC-9 with sabotages, slice DL-2, SHIPMENT-BUNDLE 3.8.0 proposed (CT decision) with claims-semantics-v3.1.0.md. Changed outside §34: front matter, §7, §8, §16 (correlation item), §32.4 (adapter headers note), §32.8 (CLAIM_CORRELATION_MISMATCH row), §32.11 (CU-VS1), slice table (new). The text before r1 is the baseline LF sha256 251512c7e0687dfb4147379a2e938f1f21655d5fe3221d37cd2d2abce5906ec1 (main 85e3b1eec); this pack had no numbered revision before r1. Identity preflight re-run 2026-11-27: OK."
-status_note: "Owner-promoted isolated pack d035d420… (PACK-ACTIVATE-01, 2026-09-20) bound to CT-accepted bounded work package MVP6-MOD0187-CT-ACCEPT-01, accepted on published SHIPMENT-BUNDLE 3.0.0 and re-pinned to 3.1.0 / wire v1 (§31, Q380). Common-checkout integration, gateway, live producer uptake, UI, E5/G5 and rollout remain open. r1 (2026-11-27, §34: correlation root behind the Gateway, option C; slice DL-2): ready-for-dev / approval_status pending — needs an independent review (CT-APR-02) and a CT-APR-01 row before code; that approval covers DL-2 only. DL-2 also waits for the SHIPMENT-BUNDLE / Claims annex version of §34.2."
+revision: "r2 (2026-11-30) — closes the independent review docs/records/reviews/MOD-0187/2026-11-30-ef9dec61.md (KOŞULLU; F-1…F-7) of r1 (LF sha256 ef9dec61805d04b4dbcfa09de074522d743e05620fbfea7444474912024e699f); closure table and change log in §34.9; every finding re-measured on origin/main e51672524. F-1: a nil X-Correlation-Id is never a root — createClaim refuses it with 400 INVALID_REQUEST (new CLR-10, CLC-12 with S-CLC-12; the nil contradiction of claims-semantics-v3.0.0.md :131 / :8 / :145 / :188 is bound to one rule in v3.1.0, K-4). F-2: a claim created before DL-2 (root = the shipment's) is transitioned and replayed under a new correlation and keeps its root (CLC-11). F-3: one combined delivery (CT decision 2026-11-30) — MOD-0187 DL-2 and MOD-0185 DL-2 are one work package and one PR, which carries the single SHIPMENT-BUNDLE 3.8.0 patch and both ContractErrorCodes.cs removals; the patch owner is the MOD-0187 DL-2 work package, MOD-0185 DL-2 is its second part; contract order 3.5.1 → 3.6.0 → 3.7.0 → 3.8.0 (§34.2). F-4: post-commit recovery under a new correlation (CLC-10). F-5: the BL-501 central audit row carries the request's trace, claims_audit the claim's root (§34.6, CLC-13). F-6: the contract versions before 3.8.0 are a stated precondition (P-1…P-4); K-1…K-4 places re-measured, K-2 corrected. F-7: ClaimRootResolution and ClaimRootState are deleted together with their test (CLR-8). O-187-1 and O-187-2 closed (docs/records/decisions/2026-11/ct-owner-decisions-2026-11-27-02.md item 3; CT 2026-11-30). No new owner question. status and approval_status unchanged; r1 is described in §34.8. Identity preflight re-run 2026-11-30: OK."
+status_note: "Owner-promoted isolated pack d035d420… (PACK-ACTIVATE-01, 2026-09-20) bound to CT-accepted bounded work package MVP6-MOD0187-CT-ACCEPT-01, accepted on published SHIPMENT-BUNDLE 3.0.0 and re-pinned to 3.1.0 / wire v1 (§31, Q380). Common-checkout integration, gateway, live producer uptake, UI, E5/G5 and rollout remain open. r1 (2026-11-27, §34: correlation root behind the Gateway, option C; slice DL-2) was reviewed KOŞULLU on 2026-11-30; r2 (2026-11-30, §34.9) closes F-1…F-7: ready-for-dev / approval_status pending — needs a narrow re-review (CT-APR-02) of r2 and a CT-APR-01 row before code; that approval covers DL-2 only. DL-2 is delivered with MOD-0185 DL-2 as one work package and one PR that carries the single SHIPMENT-BUNDLE 3.8.0 patch (§34.2); it merges only after 3.5.1, 3.6.0 (MOD-0186 DL-6) and 3.7.0 (MOD-0183 DL-5) are on its line."
 owner: supply-chain-execution / control-tower
 branch: feature/mvp6-logistics
 started: 2026-09-15
@@ -73,7 +73,7 @@ Frozen contracts remain read-only. Future DEV requires explicit pack and shared-
 | MOD-0183 Shipment/POD | Required before runtime | Claim must reference an existing eligible shipment |
 | MOD-0184 Carrier | Optional reference | No Carrier mutation or local copy |
 | `SHIPMENT-BUNDLE` v1 | Frozen | Claim schema/lifecycle/event/mock authority |
-| SHIPMENT-BUNDLE 3.8.0 (proposed) + Claims annex `claims-semantics-v3.1.0.md` (r1, §34.2) | Not written; proposal and patch are MVP-6 CT work, written before DL-2 development and checked with `git apply --check` (CLC-9); number and base are a CT decision (§34.7 O-187-2) | DL-2 does not merge before both are on the line; single writer MVP-6 CT; this pack touches no contract file |
+| SHIPMENT-BUNDLE 3.8.0 + Claims annex `claims-semantics-v3.1.0.md` (r1, §34.2; r2: one patch shared with MOD-0185, owned by this module's DL-2 work package) | Not written; proposal and patch are MVP-6 CT work, written before DL-2 development and checked with `git apply --check` (CLC-9). Number and grouping are set (Beste 2026-11-27, `docs/records/decisions/2026-11/ct-owner-decisions-2026-11-27-02.md` item 3; CT 2026-11-30: one combined delivery). Versions before it, measured 2026-11-30 (§34.2 P-1…P-4): `origin/main` `e51672524` is 3.5.0; 3.5.1 (MOD-0183 DL-8) is on the MVP-1 line only; 3.6.0 (MOD-0186 DL-6) has a tracked patch, not applied; 3.7.0 (MOD-0183 DL-5 intake) is not written | DL-2 does not merge before 3.5.1, 3.6.0 and 3.7.0 are on the line it merges into, in that order, and merges only together with MOD-0185 DL-2, in the one PR that carries the 3.8.0 patch (§34.2); single writer MVP-6 CT; this pack touches no contract file |
 | Warehouse outbound | Frozen read-only upstream seam exists | No inbound return, receiving or automatic ingress implied; see §21 |
 
 ## 8. Runtime Constraints
@@ -846,6 +846,10 @@ The provider, its `AddSingleton<IModuleManifestProvider, …>` line and its navi
 > D7). Needs an independent review (CT-APR-02) and a CT-APR-01 row before any code; that approval covers DL-2 only. Code facts below are
 > measured on `main` `85e3b1eec` (2026-11-27; the Claims sources are byte-identical on the MVP-1 line); the claim that the rule fails
 > behind the Gateway is an inference from code, not a live measurement.
+>
+> **Revision r2 (2026-11-30)** closes the independent review of r1 (KOŞULLU; F-1…F-7); the closure table and the change log are 34.9.
+> What r2 adds is measured on `origin/main` `e51672524`; every source this section cites is byte-identical between `85e3b1eec` and
+> `e51672524` (`git diff --stat` over the cited paths: empty), so the r1 line numbers stand.
 
 **Cause.** The Gateway does not adopt a caller's `X-Correlation-Id`: it removes the caller's header and forwards a value it minted
 (`gateway/Diten.ApiGateway/Observability/EdgeCorrelation.cs:16-17`, `CorrelationPropagationDelegatingHandler.cs:24-27`); the caller's
@@ -865,56 +869,85 @@ echoes the request's correlation back as the shipment root (`services/Diten.Supp
 file comment `:41-45`). Q279 (§32.4, 2026-10-03) measured the old rule without the Gateway.
 
 **Decision.** Option C, as for Shipments (MOD-0183 r11) and Returns (MOD-0186 r11): the service decides the root. Options A (match on
-`X-Client-Correlation-Id`) and B (a body field) are not chosen, for the reasons recorded in MOD-0183 r11. Confirming C for Claims is open
-item O-187-1 (Beste).
+`X-Client-Correlation-Id`) and B (a body field) are not chosen, for the reasons recorded in MOD-0183 r11. Option C for Claims is
+confirmed (r2): Beste, 2026-11-27, `docs/records/decisions/2026-11/ct-owner-decisions-2026-11-27-02.md` item 3; O-187-1 is closed (34.7).
 
 ### 34.1 Rules
 
 | # | Rule |
 |---|---|
-| CLR-1 | The claim's root is the `X-Correlation-Id` the service received on `createClaim` (behind the Gateway: the Gateway's). It is stored as `Claim.CorrelationRoot` at create (`ClaimRepository.cs:76` already stores the request's value; with CLR-2 it is no longer forced to equal the shipment's), never changed, never derived from the shipment and never taken from `X-Client-Correlation-Id`. The link to the shipment stays `ShipmentId`. Claims created before DL-2 keep the root they have (the shipment's); nothing is back-filled. |
+| CLR-1 | The claim's root is the `X-Correlation-Id` the service received on `createClaim` (behind the Gateway: the Gateway's). It is stored as `Claim.CorrelationRoot` at create (`ClaimRepository.cs:76` already stores the request's value; with CLR-2 it is no longer forced to equal the shipment's), never changed, never derived from the shipment and never taken from `X-Client-Correlation-Id`. The link to the shipment stays `ShipmentId`. Claims created before DL-2 keep the root they have (the shipment's); nothing is back-filled, and such a claim is transitioned and replayed under any later correlation exactly like a new one (r2, CLC-11). A nil UUID never becomes a root (r2, CLR-10). |
 | CLR-2 | `createClaim` does not compare the shipment's `lifecycleCorrelationId` with the request (`ClaimRepository.cs:71` removed); `transitionClaim` does not compare the request's correlation with the claim's root (`:102` removed). A different correlation is not a refusal. No other check moves: scope, permissions, lifecycle, carrier, amount rules, `RequireIndexes`, and the reference reader's `CLAIM_REFERENCE_INCOMPLETE` (503) / `CLAIM_REFERENCE_INVALID` (502) for a missing or malformed shipment root (`Infrastructure/Features/Claims/ClaimReferenceReader.cs:10-11`, `:49-50`) stay as they are (O-187-3). |
 | CLR-3 | Every claim event and outbox envelope and every `claims_audit` row carries the stored root: the envelope's `correlationId` (`ClaimRepository.cs:132`, today the request value `root`) and the audit's `CorrelationRoot` (`:127`, today the request value) are written from `claim.CorrelationRoot`. On create the two are equal. `causationId` is unchanged. |
 | CLR-4 | The request's correlation is the command's trace: it is the response `X-Correlation-Id` and `error.correlationId` (`Api/Features/Claims/ClaimContextMiddleware.cs:50-51`), it is written on that command's idempotency receipt in the existing field (`ClaimRepository.cs:119`; field name kept, no migration, read as the trace) and on its log lines (`ClaimContextMiddleware.cs:109`). The shipment read keeps its own fresh trace (`ClaimReferenceReader.cs:96`, unchanged). |
 | CLR-5 | Replay: a receipt is found by (tenant, legal entity, operation, target-or-create, key). Same fingerprint → the original result with `idempotentReplay: true` and the **current** request's correlation in the header; the correlation is not compared (`ClaimRepository.cs:32` removed; the comment `:63` "root is checked before fingerprint" changes). Different fingerprint → 409 `IDEMPOTENCY_KEY_REUSED` as today. Same rule as MOD-0183 R11-5 and MOD-0186 RR-5. |
-| CLR-6 | No caller value decides a root or gates a write: `X-Client-Correlation-Id` is not read by the service. The 400 `INVALID_REQUEST` for a missing or non-UUID `X-Correlation-Id` (`ClaimContextMiddleware.cs:68`) is unchanged; its generated trace (`:50`) is never a root. |
-| CLR-7 | 409 `CLAIM_CORRELATION_MISMATCH` leaves `createClaim` and `transitionClaim`: no Claims path returns it. No other operation declares the code, so it leaves the contract (34.2 K-3) and, in the same change, `ContractErrorCodes.ClaimCorrelationMismatch` (`Application/Common/ContractErrorCodes.cs:95`, `:121`) and its message entry (`Api/Features/Claims/ClaimContractError.cs:21`); `ContractErrorCodeParityTests` stays green in both directions. |
-| CLR-8 | Web adapter: `X-Correlation-Id` on every Claims call is the adapter's trace for that call (as for GET today, `SupplyChainClaimsController.cs:182`, `:302`). It no longer reads `lifecycleCorrelationId`; `ClaimRootResolution` (`Models/SupplyChain/Claims/ClaimViewModels.cs:126`) and its adapter-originated 503 / 502 mapping (`SupplyChainClaimsController.cs:233-240`) leave the mutation path. The answer log line writes the adapter's trace together with the `X-Correlation-Id` of the Gateway's response (the correlation the service received; on create, the claim's root), read before the adapter replaces the response header with its trace (`:256`), so the support reference the user sees reaches the service log and the claim's root without the Gateway request log (MOD-0186 RR-8 wording). The shipment pre-read stays for its 404 mapping (O-187-4). The browser never had the root and still does not. |
+| CLR-6 | No caller value decides a root or gates a write: `X-Client-Correlation-Id` is not read by the service. The 400 `INVALID_REQUEST` for a missing or non-UUID `X-Correlation-Id` (`ClaimContextMiddleware.cs:68`) is unchanged; its generated trace (`:50`) is never a root. On `createClaim` the same refusal also covers the nil UUID (r2, CLR-10). |
+| CLR-7 | 409 `CLAIM_CORRELATION_MISMATCH` leaves `createClaim` and `transitionClaim`: no Claims path returns it. No other operation declares the code, so it leaves the contract (34.2 K-3) and, in the same change, `ContractErrorCodes.ClaimCorrelationMismatch` (`Application/Common/ContractErrorCodes.cs:95`, `:121`) and its message entry (`Api/Features/Claims/ClaimContractError.cs:21`); `ContractErrorCodeParityTests` stays green in both directions. r2: the constant is removed in the one contract commit of the shared PR, together with `CorrelationRootMismatch` of MOD-0185 (34.2). |
+| CLR-8 | Web adapter: `X-Correlation-Id` on every Claims call is the adapter's trace for that call (as for GET today, `SupplyChainClaimsController.cs:182`, `:302`). It no longer reads `lifecycleCorrelationId`; `ClaimRootResolution` (`Models/SupplyChain/Claims/ClaimViewModels.cs:126`) and its adapter-originated 503 / 502 mapping (`SupplyChainClaimsController.cs:233-240`) leave the mutation path. r2 (F-7): the types are deleted, not kept — once `:233-240` goes, `ClaimRootResolution` (`ClaimViewModels.cs:125-153`) and `ClaimRootState` (`:116-123`) have no production user; the only other user is the theory `Root_resolution_follows_the_annex` (`frontend/Diten.Web.Tests/Forms/ClaimFormContractTests.cs:82-94`), so both types and that theory are deleted in DL-2. The answer log line writes the adapter's trace together with the `X-Correlation-Id` of the Gateway's response (the correlation the service received; on create, the claim's root), read before the adapter replaces the response header with its trace (`:256`), so the support reference the user sees reaches the service log and the claim's root without the Gateway request log (MOD-0186 RR-8 wording). The shipment pre-read stays for its 404 mapping (O-187-4). The browser never had the root and still does not. |
 | CLR-9 | UI code set: `CLAIM_CORRELATION_MISMATCH` leaves the adapter's published-code list (`SupplyChainClaimsController.cs:44`) and comment (`:133`), the page map and branch comment (`wwwroot/assets/js/SupplyChain/Claims/index.js:81`, `:657`), `index.l10n.js:112`, `Views/SupplyChain/Claims/_IndexL10n.cshtml:124`, the `ErrClaimCorrelationMismatch` key of the 7 `ClaimsIndex` languages (`Resources/Views/SupplyChain/Claims/ClaimsIndex.{en,tr,fr,es,zh,ar,ru}.resx:95`) and the Web tests that list it (`frontend/Diten.Web.Tests/Forms/ClaimFormContractTests.cs:250`, `JavaScript/ClaimIndexBehaviorTests.cs:152`), in DL-2, together with the contract version of 34.2. |
+| CLR-10 | **Nil is never a root (r2, F-1; CT decision 2026-11-30).** On `createClaim` the nil UUID (`00000000-0000-0000-0000-000000000000`) is not an acceptable `X-Correlation-Id`: it is refused exactly as a missing or non-UUID header is — 400 `INVALID_REQUEST` at the header gate (`ClaimContextMiddleware.cs:68`), with the generated rejection trace of `:50` as the response `X-Correlation-Id` and `error.correlationId` — after 401 / 403 and before the body, the receipt lookup and the shipment read. Nothing is written and no key is reserved: a create replay sent with nil is refused the same way, and the same key sent again with a non-nil correlation is served normally. On `queryClaims` and `transitionClaim` nil stays a syntactically valid trace, echoed as today (CLR-4); there it is written on that command's receipt only, never on a claim, an envelope or a `claims_audit` row (CLR-3). A root already stored as nil — possible only for a claim created before DL-2 on a shipment whose root was nil (`ClaimReplayTests.cs:11`) — is kept (CLR-1); whether such a claim exists is a data question, not measured here. Through the Gateway a nil cannot arrive: it forwards the value it minted (`services/Diten.Platform.Common/src/Diten.Platform.Common/Observability/CorrelationIdMiddleware.cs:74`), so the rule guards a direct call to the service. The shipment reader's rule is separate and unchanged: a nil shipment `lifecycleCorrelationId` is still a present value for `CLAIM_REFERENCE_INCOMPLETE` / `CLAIM_REFERENCE_INVALID` (CLR-2, O-187-3), but it is no claim's root. |
 
 ### 34.2 Contract versions needed
 
-No contract file is touched here. Single writer MVP-6 CT. **Proposed number: SHIPMENT-BUNDLE 3.8.0**, one minor shared with MOD-0185 r1
-(Loads, same defect) — because 3.6.0 is MOD-0186 Returns and 3.7.0 is MOD-0183 warehouse intake (CT decision
-`docs/records/decisions/2026-11/shipment-bundle-version-assignment-ct-decision-01.md`), and the change has the same shape and the same
-justified semver exception as 3.6.0 (removing an error the server no longer sends after the slice breaks no client; the only client is the
-Web Claims adapter and page, which drop it in the same slice, CLR-9). Base: the version on the line when the patch is written (3.7.0 under
-the current order). The number, the base, and one shared or two separate versions are CT decisions (O-187-2). The proposal and patch are CT
-work, written before DL-2 development and measured with `git apply --check` on the line DL-2 merges into; CLC-9 measures DL-2 against
-that patch. Places below are measured on the 3.6.0 result (CT scratch copy of the 3.6.0 patch on 3.5.1, 2026-11-27); they move with 3.7.0.
+No contract file is touched here. Single writer MVP-6 CT. **Number: SHIPMENT-BUNDLE 3.8.0**, one minor shared with MOD-0185 (Loads, same
+defect) — set by Beste on 2026-11-27 (`docs/records/decisions/2026-11/ct-owner-decisions-2026-11-27-02.md` item 3). 3.6.0 is MOD-0186
+Returns and 3.7.0 is MOD-0183 warehouse intake (CT decision `docs/records/decisions/2026-11/shipment-bundle-version-assignment-ct-decision-01.md`),
+and the change has the same shape and the same justified semver exception as 3.6.0 (removing an error the server no longer sends after the
+slice breaks no client; the only client is the Web Claims adapter and page, which drop it in the same slice, CLR-9). The proposal and patch
+are CT work, written before DL-2 development and measured with `git apply --check` on the line DL-2 merges into; CLC-9 measures DL-2
+against that patch.
+
+**Versions before 3.8.0 are a precondition, in this order (r2, F-6).** State measured on 2026-11-30:
+
+| # | Version | Carried by | State |
+|---|---|---|---|
+| P-1 | 3.5.1 | MOD-0183 DL-8 | on the MVP-1 line (commit `20aaffc78`; `info.version` 3.5.1 at its head `8c32f4d90` and, same file, at the CT worktree head `4a93f5da6`); not on `origin/main` `e51672524`, where `docs/analysis/contracts/shipment-bundle.openapi.yaml:15` reads 3.5.0 |
+| P-2 | 3.6.0 | MOD-0186 DL-6 | proposal and patch tracked (`docs/roadmap/plans/mvp6-integration-wp-p1-01/SHIPMENT-BUNDLE-3.6.0.patch`); applied on neither line |
+| P-3 | 3.7.0 | MOD-0183 DL-5 (warehouse intake) | number assigned; patch not written |
+| P-4 | 3.8.0 | the DL-2 of this pack together with MOD-0185 DL-2 | not written; cut on 3.7.0 |
+
+DL-2 does not merge before P-1, P-2 and P-3 are on the line it merges into. If 3.7.0 is still gated when DL-2 is ready, exchanging the
+numbers is a CT decision (same record, item 3); this pack does not re-number. The places below are on the 3.6.0 result: r2 re-measured them
+by applying the tracked 3.6.0 patch to the 3.5.1 file of `4a93f5da6` in a scratch copy (`git apply --check` clean; `info.version` 3.6.0).
+They move with 3.7.0 and are measured again when the 3.8.0 patch is written.
 
 | # | Place | Change |
 |---|---|---|
-| K-1 | `createClaim` and `transitionClaim` descriptions (`:3003-3011`, `:3027-3035`) and the `queryClaims` description (`:2701-2709`) | annex v3.0.0 → v3.1.0; the embedded JSON's `"root": [409, "CLAIM_CORRELATION_MISMATCH"]` leaves; a 3.8.0 paragraph states CLR-1…CLR-6 (root = the correlation the service received on `createClaim`; later commands and replays not compared) |
-| K-2 | `components/parameters/CorrelationId` (`:3336-3343`) | its "Loads ve Claims yollari degismez" sentence becomes: on Claims paths the "envelope correlation = request correlation" rule holds only for `createClaim` |
-| K-3 | 409 of `createClaim` (`:2862-2868`) and of `transitionClaim` (`:3186-3192`) | the `CLAIM_CORRELATION_MISMATCH` example leaves both; the 409 status stays (`IDEMPOTENCY_KEY_REUSED`). The code then appears nowhere in the contract → CLR-7 constant removal |
-| K-4 | Claims annex `claims-semantics-v3.0.0.md` | a new file `claims-semantics-v3.1.0.md` (v3.0.0 kept) replaces `:8` ("different valid UUID→409 CLAIM_CORRELATION_MISMATCH"), `:125` (create needs the Shipment-root seam), `:138-139` (root check before fingerprint), `:141-147` (create uses the Shipment root; transitions/replays must match; same-root replay), `:179` (code row), `:188-191` (H02, H03, "wrong root+changed payload"). It keeps the 503 / 502 shipment-root rules for create (O-187-3) and says: the `correlationId` of a claim envelope carries no link to the shipment; the link is `shipmentId` only; claims created before DL-2 carry the shipment's root |
+| K-1 | `createClaim` and `transitionClaim` descriptions (`:3003-3011`, `:3027-3035`) and the `queryClaims` description (`:2701-2709`) | annex v3.0.0 → v3.1.0; the embedded JSON's `"root": [409, "CLAIM_CORRELATION_MISMATCH"]` leaves; a 3.8.0 paragraph states CLR-1…CLR-6 and CLR-10 (root = the correlation the service received on `createClaim`; later commands and replays not compared; a nil refused on create) |
+| K-2 | `components/parameters/CorrelationId` (`:3333-3345`; its description is `:3337-3344` — r2 corrects the `:3336-3343` of r1) | its "Loads ve Claims yollari degismez" sentence (`:3344`) becomes: on Claims paths the "envelope correlation = request correlation" rule holds only for `createClaim`, and `createClaim` refuses a nil UUID (CLR-10). The sentence is written once, for Claims and Loads, in the shared patch (MOD-0185 L-2) |
+| K-3 | 409 of `createClaim` (`:2862-2868`) and of `transitionClaim` (`:3186-3192`) | the `CLAIM_CORRELATION_MISMATCH` example leaves both; the 409 status stays (`IDEMPOTENCY_KEY_REUSED`). The code then has no `code:` occurrence in the contract — the extraction rule of `ContractErrorCodeParityTests.cs:16`; a description may still name it as history, as 3.6.0 does for the Returns code — → CLR-7 constant removal |
+| K-4 | Claims annex `claims-semantics-v3.0.0.md` | a new file `claims-semantics-v3.1.0.md` (v3.0.0 kept) replaces `:8` ("different valid UUID→409 CLAIM_CORRELATION_MISMATCH"), `:125` (create needs the Shipment-root seam), `:131` (nil "syntactically allowed"), `:138-139` (root check before fingerprint), `:141-147` (create uses the Shipment root; transitions/replays must match; same-root replay), `:179` (code row), `:188-191` (H02, H03, "wrong root+changed payload"). It keeps the 503 / 502 shipment-root rules for create (O-187-3) and says: the `correlationId` of a claim envelope carries no link to the shipment; the link is `shipmentId` only; claims created before DL-2 carry the shipment's root. **Nil, one rule (r2, F-1).** Once the root is the correlation of the request, v3.0.0 contradicts itself: it lets a nil correlation in (`:131`), compares it with the shipment root (`:8` and `:145`, "including nil when different") and says a nil is "never a new root" (`:188`) — yet under C a nil sent on create would be exactly a new root. v3.1.0 states one rule and nothing else about a nil correlation: on `createClaim` it is refused with 400 `INVALID_REQUEST`; on `queryClaims` and `transitionClaim` it is a valid trace (the "valid GET nil trace echoed" half of `:188` stays). A nil shipment `lifecycleCorrelationId` stays a present value for the 503 / 502 rules of the reader ("Same nil is not automatically missing", `:8`) |
 
-DocsPathGuard: the YAML target is re-pinned from the base's digest to the 3.8.0 digest in a separate owner record (3.5.0 / 3.5.1 / 3.6.0
-pattern). **Dependency:** DL-2 does not merge before the new SHIPMENT-BUNDLE version and annex version are on the line it merges into;
-CT proposal: the patch lands in the same commit as the service change, so the contract never omits a code the server still sends.
-Gateway routes are unchanged.
+**One delivery (r2, F-3; CT decision 2026-11-30).** MOD-0187 DL-2 and MOD-0185 DL-2 are delivered together: one work package, one PR.
+The patch owner is the MOD-0187 DL-2 work package; MOD-0185 DL-2 is the second part of that work package, not a separate dispatch. The PR
+carries the one SHIPMENT-BUNDLE 3.8.0 patch (the YAML, `claims-semantics-v3.1.0.md` and `loads-semantics-v3.2.0.md`), both removals in
+`ContractErrorCodes.cs` (`ClaimCorrelationMismatch` and `CorrelationRootMismatch`, each with its list entry), the Claims and the Loads
+service changes and both UI code sets (CLR-9; MOD-0185 LR-9). Why one PR and not two: `ContractErrorCodeParityTests` compares the one YAML
+with the one constants file in both directions (`ContractErrorCodeParityTests.cs:27`, `:35`), so the patch and both constant removals
+cannot be split over two changes; and both repositories return their code as a string literal (`ClaimRepository.cs:32`, `:71`, `:102`;
+`LoadRepository.cs:17`, `:45`), so a PR that carried the patch with the service change of only one module would leave the other module
+answering a code the contract no longer declares, with no compile error to show it. Inside the PR the contract commit — the patch and both
+constant removals, one commit — comes after the two service changes or is the same commit; it never precedes either. Neither DL-2 merges
+alone.
+
+DocsPathGuard: the YAML target is re-pinned from the digest of the base to the 3.8.0 digest once, in a separate owner record and CT commit
+(3.5.0 / 3.5.1 / 3.6.0 pattern). Gateway routes are unchanged.
 
 ### 34.3 Not changed
 
 Lifecycle and arrows, permissions (`supplychain.claims.*`, G-SHIPREAD), scope and 404 rules, amounts and decimal rules, carrier rules,
-event types and payloads, status codes other than CLR-7, the §32 screens other than CLR-9, every MOD-0183, MOD-0185 and MOD-0186 file.
+event types and payloads, status codes other than CLR-7 and the nil refusal of CLR-10 (an existing code, 400 `INVALID_REQUEST`), the §32
+screens other than CLR-9, every MOD-0183, MOD-0185 and MOD-0186 file (the Loads files of the same PR change under MOD-0185 DL-2, not under
+this pack; the one shared edit is described in 34.2).
 
 ### 34.4 Other modules
 
 MOD-0186 DL-6 changes only the Returns stub of the shared `ReturnsClaimsHttpHost.cs` (`StubReturnReferenceReader`, `:104-108`); DL-2 changes
-only the Claims stub (`StubClaimReferenceReader`, `:112-117`) and must run after DL-6 (34.6). MOD-0185 r1 (Loads) fixes the same defect
-for Loads and is proposed to share 3.8.0 (O-187-2).
+only the Claims stub (`StubClaimReferenceReader`, `:112-117`) and must run after DL-6 (34.6). MOD-0185 (Loads) fixes the same defect for
+Loads; its DL-2 is the second part of the DL-2 work package of this module and shares the PR and the 3.8.0 patch (34.2). The nil rule covers
+Claims (CLR-10) and Loads (MOD-0185 LR-10) only: the Returns annex keeps its own wording — a nil correlation is "syntactically valid"
+(`docs/analysis/contracts/returns-semantics-v3.0.0.md:16-17`, carried unchanged into the 3.6.0 annex) — and no MOD-0183 or MOD-0186 file
+is touched here (XMC-001). r2 records that difference; it changes nothing in those modules.
 
 ### 34.5 Acceptance and sabotage
 
@@ -926,44 +959,65 @@ Each sabotage turns its row red on production code.
 | AC | Measurable acceptance | Sabotage |
 |---|---|---|
 | CLC-1 | Create over HTTP with correlation c1 while the shipment's root is s0 ≠ c1: 201; stored `CorrelationRoot` = c1; `ClaimOpened` envelope `correlationId` = c1 | S-CLC-1: restoring `ClaimRepository.cs:71` turns it red |
-| CLC-2 | Transitions Investigating, Approved (with amount), Settled, Closed (and the Rejected and Withdrawn paths) each with a new correlation c2, c3…: 200, not 409 | S-CLC-2: restoring `:102` turns it red |
+| CLC-2 | Transitions Investigating, Approved (with amount), Settled, Closed (and the Rejected and Withdrawn paths) each with a new correlation c2, c3…: 200, not 409. A claim created before DL-2 is CLC-11 (r2) | S-CLC-2: restoring `:102` turns it red |
 | CLC-3 | Every envelope and every `claims_audit` row of CLC-1 and CLC-2 carries c1; each command's receipt carries its own request correlation; each response `X-Correlation-Id` and `error.correlationId` equals that request's correlation. Replaces the assertion of `ClaimSettlementBoundaryTests.Every_claim_event_type_carries_the_shipment_root` (§16) | S-CLC-3: writing the request correlation into the envelope (`:132`) or the audit (`:127`) turns it red |
 | CLC-4 | §16 item: the 7 event types carry the claim's root (CLC-3 over all types) | as CLC-3 |
-| CLC-5 | Replay of create and transition with the same key and body and a new correlation: original result, `idempotentReplay: true`, header = the new correlation, no second write, receipt, audit or event; a changed body → 409 `IDEMPOTENCY_KEY_REUSED`. `ClaimReplayTests.cs:39` (`wrongRoot` → 409) becomes "a different correlation is accepted" | S-CLC-5: restoring `:32` turns it red |
+| CLC-5 | Replay of create and transition with the same key and body and a new correlation: original result, `idempotentReplay: true`, header = the new correlation, no second write, receipt, audit or event; a changed body → 409 `IDEMPOTENCY_KEY_REUSED`. `ClaimReplayTests.cs:39` (`wrongRoot` → 409) becomes "a different correlation is accepted". The post-commit recovery is CLC-10 (r2) | S-CLC-5: restoring `:32` turns it red |
 | CLC-6 | Host self-test: two requests with different correlations to the Claims reader stub return the same fixed shipment root, different from both | S-CLC-6: making the stub echo `context.CorrelationId` again turns it red |
 | CLC-7 | Web adapter: create and transition send the adapter's trace; the fixture shipment's `lifecycleCorrelationId` appears in no outgoing header, log line or response; the adapter originates no 503 / 502 root code; the answer log line carries the trace with the `X-Correlation-Id` of the Gateway's response (fixture: a value different from the trace); the browser receives the trace | S-CLC-7: sending the root as `X-Correlation-Id` turns it red; S-CLC-7b: leaving the Gateway response's `X-Correlation-Id` out of the answer log line turns it red |
 | CLC-8 | Through the real Gateway (lane stack): create, then Investigating, Approved and Settled on that claim succeed; a caller-sent `X-Client-Correlation-Id` changes nothing; the stored root equals the Gateway's create correlation (also measures CU-VS1's root clause and the §16 item) | — (E4 evidence) |
-| CLC-9 | The SHIPMENT-BUNDLE / `claims-semantics` proposal and patch the CT writes for 34.2 applied byte-for-byte; all contract example tests green; `ContractErrorCodeParityTests` green with `ClaimCorrelationMismatch` removed; no Claims UI file, adapter list or test names `CLAIM_CORRELATION_MISMATCH`; the 7 `ClaimsIndex` languages stay in parity | Any contract or annex byte that differs from the CT patch, a leftover constant (parity red) or a leftover UI reference turns it red |
+| CLC-9 | The SHIPMENT-BUNDLE / `claims-semantics` / `loads-semantics` proposal and the one 3.8.0 patch the CT writes for 34.2 applied byte-for-byte, in the one PR that carries both modules (r2, 34.2); all contract example tests green; `ContractErrorCodeParityTests` green in both directions with `ClaimCorrelationMismatch` and `CorrelationRootMismatch` both removed; at the head of that PR this table and MOD-0185 LC-1…LC-11 are green in the same run; no Claims UI file, adapter list or test names `CLAIM_CORRELATION_MISMATCH`, and no file under `services/Diten.SupplyChainService/src` or `frontend/Diten.Web` contains it (CT check: `git grep`); the 7 `ClaimsIndex` languages stay in parity | Any contract or annex byte that differs from the CT patch, a leftover constant (parity red) or a leftover UI reference turns it red; S-CLC-9b: applying the patch with only one of the two constants removed turns the parity test red |
+| CLC-10 | Post-commit recovery (r2, F-4; the counterpart of MOD-0185 LC-6): with the commit probe failing at `afterCommit` (the arrangement of `ClaimAtomicityTests.cs:50`), for create and for transition, (a) the request itself answers the original result with `idempotentReplay: true` through the recovery read (`ClaimRepository.cs:169`), not 409 and not 503; (b) the retry with the same key and body under a new correlation answers the same result and the four collection counts do not change; (c) when the receipt the recovery read finds carries another correlation than the request — arranged by the test probe rewriting the stored correlation of the just-committed receipt before it fails, the only deterministic way to reach `:169` with a different correlation — the answer is still the original result, not 409 | S-CLC-10: restoring `:32` turns (b) and (c) red |
+| CLC-11 | A claim created before DL-2 (r2, F-2): a claim whose stored `CorrelationRoot` is the shipment root s0 and whose create receipt carries s0 — the same documents the code before DL-2 writes (`ClaimRepository.cs:76`, `:119`; DL-2 renames no stored field), seeded by creating the claim with s0 as the request correlation on a host whose shipment root is s0. Each transition under a new correlation c2, c3…: 200; every envelope and every `claims_audit` row of those transitions carries s0; the stored root is still s0 afterwards (nothing back-filled); the replay of the old create and of a transition (same key and body, new correlation) answers the original result with `idempotentReplay: true` and writes nothing | S-CLC-11: restoring `:102` or `:32` turns it red; writing the request correlation into `Claim.CorrelationRoot` on a transition turns the root assertion red |
+| CLC-12 | Nil is never a root (r2, F-1; CLR-10): `createClaim` over HTTP with a nil `X-Correlation-Id` → 400 `INVALID_REQUEST`; the response `X-Correlation-Id` and `error.correlationId` are one generated non-nil UUID; `claims`, `claims_receipts`, `claims_audit`, `claims_outbox` and `central_audit_outbox` are unchanged and the Claims reader stub is not called; the same key and body sent again with a non-nil correlation → 201 (no key was reserved); a nil sent with a key that already has a create receipt → 400, not a replay; without a valid token the nil create is 401, without the permission 403 (the order of `ClaimContextMiddleware.cs:64-68`). `queryClaims` and `transitionClaim` with nil → 200 with nil echoed, and the envelope and `claims_audit` row of that transition carry the stored root. Replaces `ClaimReplayTests.cs:11` (a nil root persists) and the create case of `ClaimIsolationTests.cs:111` (a nil create proceeds; the nil-trace case moves to GET) | S-CLC-12: removing the nil refusal turns it red (a claim with a nil root is stored) |
+| CLC-13 | Central audit (r2, F-5; BL-501, 34.6): for CLC-1 and CLC-2 each fresh command leaves exactly one `central_audit_outbox` row with `EntityId` = the claim id; its `CorrelationId` is the correlation of that request (c1 on create; c2, c3… on the transitions), while the `claims_audit` rows of the same commands carry c1. A replay (CLC-5) and a refused request (CLC-12) leave no central row | S-CLC-13: assigning anything but the request correlation to `loggingContext.CorrelationId` (`ClaimContextMiddleware.cs:109`) turns it red; S-CLC-3 covers the `claims_audit` half |
 
 The full SupplyChain and Web test assemblies run unfiltered; the phase-1 gates and the Python script tests run before any PR.
 
 ### 34.6 Owned files (DL-2)
 
-Prefix S as in §25. Changed: `S.Persistence/Features/Claims/ClaimRepository.cs`, `S.Application/Common/ContractErrorCodes.cs` (only the
-`ClaimCorrelationMismatch` constant and its list entry; shared file — the same-change exception of 34.2, as MOD-0183 DL-8 §5),
-`S.Api/Features/Claims/ClaimContractError.cs` (`:21` only); tests `services/Diten.SupplyChainService/tests/Diten.SupplyChainService.Tests/Claims/{ClaimReplayTests.cs, ClaimSettlementBoundaryTests.cs}`,
-new `…/Claims/ClaimCorrelationRootTests.cs`, and `…/Common/ReturnsClaimsHttpHost.cs` (Claims stub and the file comment only). Web:
-`frontend/Diten.Web/Controllers/SupplyChainClaimsController.cs`, `frontend/Diten.Web/Models/SupplyChain/Claims/ClaimViewModels.cs`
-(`ClaimRootResolution`, if no other user remains), and the CLR-9 files (`wwwroot/assets/js/SupplyChain/Claims/{index.js, index.l10n.js}`,
+Prefix S as in §25. Changed: `S.Persistence/Features/Claims/ClaimRepository.cs`, `S.Api/Features/Claims/ClaimContextMiddleware.cs` (r2: the
+nil refusal of CLR-10 only), `S.Application/Common/ContractErrorCodes.cs` (shared file — the same-change exception of 34.2, as MOD-0183
+DL-8 §5; r2: this work package removes both constants with their list entries in the one contract commit, `ClaimCorrelationMismatch` for
+this pack and `CorrelationRootMismatch` for MOD-0185 LR-7), `S.Api/Features/Claims/ClaimContractError.cs` (`:21` only); tests
+`services/Diten.SupplyChainService/tests/Diten.SupplyChainService.Tests/Claims/{ClaimReplayTests.cs, ClaimSettlementBoundaryTests.cs, ClaimIsolationTests.cs, ClaimAtomicityTests.cs}`
+(r2: `ClaimReplayTests.cs:11` and `ClaimIsolationTests.cs:111` for CLC-12; the fixture and probe of `ClaimAtomicityTests.cs` only as far
+as the CLC-10 arrangement needs them), new `…/Claims/ClaimCorrelationRootTests.cs`, and `…/Common/ReturnsClaimsHttpHost.cs` (Claims stub
+and the file comment only). Web: `frontend/Diten.Web/Controllers/SupplyChainClaimsController.cs`, `frontend/Diten.Web/Models/SupplyChain/Claims/ClaimViewModels.cs`
+(r2, F-7: `ClaimRootResolution` and `ClaimRootState` are deleted — CLR-8), and the CLR-9 files (`wwwroot/assets/js/SupplyChain/Claims/{index.js, index.l10n.js}`,
 `Views/SupplyChain/Claims/_IndexL10n.cshtml`, `Resources/Views/SupplyChain/Claims/ClaimsIndex.{en,tr,fr,es,zh,ar,ru}.resx`) with
-`frontend/Diten.Web.Tests/{Forms/ClaimFormContractTests.cs, JavaScript/ClaimIndexBehaviorTests.cs}` and the Claims controller tests.
-Contract files (34.2) only by applying the CT patch. Not written by DL-2: `gateway/**`, service `Program.cs`, any Shipment, Returns or
-Loads source, the Returns stub. **Order:** DL-2 starts after MOD-0186 DL-6 is on its line (shared host file; 3.8.0 builds on 3.6.0).
+`frontend/Diten.Web.Tests/{Forms/ClaimFormContractTests.cs, JavaScript/ClaimIndexBehaviorTests.cs}` (r2: the theory
+`Root_resolution_follows_the_annex`, `Forms/ClaimFormContractTests.cs:82-94`, is deleted with the types) and the Claims controller tests.
+Contract files (34.2) only by applying the CT patch, once, for both modules. Not written under this pack: `gateway/**`, service
+`Program.cs`, any building-block or Platform file, any Shipment, Returns or Loads source, the Returns stub (the Loads sources of the same
+PR are changed under MOD-0185 DL-2). **Order:** DL-2 starts after MOD-0186 DL-6 is on its line (shared host file) and merges only together
+with MOD-0185 DL-2, after 3.5.1, 3.6.0 and 3.7.0 are on that line (34.2).
 
 **Audited Events (AUD-001):** DL-2 adds no write command; the `CreateClaimCommand` and `TransitionClaimCommand` audit rows are unchanged
-(the module-local `claims_audit` row keeps its fields; only the `CorrelationRoot` value source changes, CLR-3).
+(the module-local `claims_audit` row keeps its fields; only the `CorrelationRoot` value source changes, CLR-3). **Central audit (BL-501;
+r2, F-5):** the central row (`central_audit_outbox`, enlisted with the claim id at `ClaimRepository.cs:137`) carries the correlation of the
+request — the trace of the command — while the module row in `claims_audit` carries the root of the claim; on create the two are equal, on
+a transition they differ, and that is intended (CLC-13). This is measured, no longer an inference: the recorder takes the correlation from
+the scope (`CentralAuditRecorder.cs:110`), the SupplyChain scope adapter returns the request context value
+(`SupplyChainCentralAuditScope.cs:52`), and the Claims gate sets that value from the request header (`ClaimContextMiddleware.cs:109`). A
+nil trace is replaced by the own id of the central row (same recorder line). DL-2 changes neither the recorder nor the scope adapter and
+keeps the assignment of `:109`.
 
 ### 34.7 Open items
 
-- **O-187-1 (Beste):** confirm option C for Claims (the 2026-11-27 "devam edelim" covers the D7 fix; this pack proposes C as for Returns).
-- **O-187-2 (CT / Beste):** the contract number and grouping. Proposal: one SHIPMENT-BUNDLE 3.8.0 for Claims and Loads (one patch, one
-  review, one DocsPathGuard re-pin, the parity change once), with a justified semver exception as 3.6.0. Base 3.7.0 under the current
-  order; if MOD-0183 DL-5 (3.7.0) is still gated when DL-2 is ready, the CT re-decides the order (3.7.0 is only assigned, not written).
+- **O-187-1 — closed (r2).** Option C for Claims is confirmed: Beste, 2026-11-27 (`docs/records/decisions/2026-11/ct-owner-decisions-2026-11-27-02.md`
+  item 3).
+- **O-187-2 — closed (r2).** One SHIPMENT-BUNDLE 3.8.0 for Claims and Loads (same record, item 3), delivered as one work package and one
+  PR whose patch owner is the DL-2 work package of this module (CT, 2026-11-30; 34.2). The base is 3.7.0; exchanging the numbers if 3.7.0
+  is still gated stays a CT decision under the same item and is not a question of this pack.
 - **O-187-3 (CT / Beste):** `CLAIM_REFERENCE_INCOMPLETE` (503) and `CLAIM_REFERENCE_INVALID` (502) still refuse a create when the
   shipment detail has no valid `lifecycleCorrelationId`, although the claim no longer uses it. Proposal: keep them in r1 (CLR-2, no other
   check moves) and decide in the annex version, as MOD-0186 O-R11-2.
 - **O-187-4 (CT):** the adapter's shipment pre-read now only maps a 404 the backend gives anyway. Proposal: keep it in DL-2; removing it is
   a later clean-up (as MOD-0186 O-R11-3).
+
+r2 opens no new item. The nil rule (CLR-10), the claim created before DL-2 (CLC-11) and the one delivery (34.2) are CT decisions of
+2026-11-30, applied here; they were given with the r2 dispatch, and their record file is CT work, not part of this pack.
 
 ### 34.8 Revision r1 — what changed and why
 
@@ -981,15 +1035,59 @@ Loads source, the Returns stub. **Order:** DL-2 starts after MOD-0186 DL-6 is on
 No other section changes meaning. Earlier text describing the Shipment-root rule (§23 rows, §28–§31, annex D187-05 citations, Q279) is
 history; where it conflicts with §34, §34 governs from DL-2 on.
 
+### 34.9 Revision r2 — review closure and what changed
+
+r2 (2026-11-30) closes the independent review `docs/records/reviews/MOD-0187/2026-11-30-ef9dec61.md` of r1 (LF sha256
+`ef9dec61805d04b4dbcfa09de074522d743e05620fbfea7444474912024e699f`; KOŞULLU; 3 ORTA, 4 DÜŞÜK). Each finding was measured again on
+`origin/main` `e51672524` before it was closed. The CT decisions applied are those of 2026-11-30, given with the r2 dispatch. Scope stays
+DL-2; no rule of r1 changes meaning except where a row below says so.
+
+| Finding | Measured on `origin/main` `e51672524` | Closed by |
+|---|---|---|
+| F-1 ORTA — a nil UUID becomes a root | Holds. The header parser accepts any `D`-format UUID, nil included (`ClaimContextMiddleware.cs:12-21`); `:68` refuses only a missing or non-UUID header; the handler passes the value as the root (`CreateClaimHandler.cs:13`) and `ClaimRepository.cs:76` stores it. Annex v3.0.0: `:131` allows nil, `:8` and `:145` compare it with the shipment root, `:188` says "never a new root". Two tests pin the old behaviour: `ClaimReplayTests.cs:11` (a nil root persists) and `ClaimIsolationTests.cs:111` (a nil create proceeds) | CLR-10 (refused, 400 `INVALID_REQUEST`), CLR-1, CLR-6; K-2 and K-4 (one rule in annex v3.1.0); CLC-12 with S-CLC-12; the middleware and the two tests added to 34.6 |
+| F-2 ORTA — no AC for a claim created before DL-2 | Holds: CLC-2 and CLC-5 use only claims created inside the test under the new rule. The stored fields are the same before and after DL-2 (`ClaimRepository.cs:76`, `:119`), so no migration is involved | CLC-11 with S-CLC-11; CLR-1 and CLC-2 point to it |
+| F-3 ORTA — which slice carries the 3.8.0 patch | Holds, and is tighter than written: the parity test reads every `code:` of the one YAML (`ContractErrorCodeParityTests.cs:16`) and compares it with the one constants file in both directions (`:27`, `:35`), so the patch and both constant removals cannot be split; both repositories return their code as a string literal (`ClaimRepository.cs:32`, `:71`, `:102`; `LoadRepository.cs:17`, `:45`), so a patch-first PR would still compile | 34.2 "One delivery": one work package and one PR, patch owner MOD-0187 DL-2, MOD-0185 DL-2 its second part; CLC-9 with S-CLC-9b; 34.6; §7; slice note. O-187-2 closed |
+| F-4 DÜŞÜK — post-commit recovery not tried under a new correlation | Holds: the recovery read (`ClaimRepository.cs:169`) calls the same `Replay` as `:65` and `:94`; the existing test retries under the same root (`ClaimAtomicityTests.cs:57`) | CLC-10 with S-CLC-10; CLC-5 points to it |
+| F-5 DÜŞÜK — which correlation the BL-501 central row carries | Measured, no longer an inference: recorder `CentralAuditRecorder.cs:110`, scope adapter `SupplyChainCentralAuditScope.cs:52`, gate `ClaimContextMiddleware.cs:109` — the correlation of the request. `CreateClaimCommand.cs:10` returns null and the repository supplies the claim id when it enlists (`ClaimRepository.cs:137`) | the central-audit sentence of 34.6; CLC-13 with S-CLC-13 |
+| F-6 DÜŞÜK — the earlier contract versions are a precondition; K places not measurable on `main` | Holds: `origin/main` is 3.5.0; 3.5.1 is on the MVP-1 line only (`20aaffc78`); 3.6.0 is not applied; 3.7.0 and 3.8.0 are not written. The K-1, K-3 and K-4 places were reproduced by applying the tracked 3.6.0 patch to 3.5.1 in a scratch copy; K-2 was off (`:3336-3343` → `:3333-3345`, sentence on `:3344`) | 34.2 table P-1…P-4 and its merge rule; K-2 corrected; §7; slice note |
+| F-7 DÜŞÜK — `ClaimRootResolution` still used by a test | Holds: its users are the adapter (`SupplyChainClaimsController.cs:233`, leaving with CLR-8) and one theory (`ClaimFormContractTests.cs:82-94`); `ClaimRootState` has the same two users | CLR-8 and 34.6: both types and the theory are deleted in DL-2; "if no other user remains" is gone |
+
+Also measured for r2, because the review had not read them: the Gateway drops the caller value and forwards the correlation it minted
+(`gateway/Diten.ApiGateway/Observability/CorrelationPropagationDelegatingHandler.cs:24-27`; minted at
+`services/Diten.Platform.Common/src/Diten.Platform.Common/Observability/CorrelationIdMiddleware.cs:74`), so the premise of the Cause
+paragraph holds in code. Not measured: a live Gateway run (CLC-8 is the live row), stored data (whether any claim has a nil root), and
+the MOD-0186 pack beyond its §36.
+
+Change log (r1 → r2):
+
+| Place | r1 | r2 | Finding |
+|---|---|---|---|
+| Front matter `revision`, `status_note` | r1 | r2 named; `status` and `approval_status` unchanged | — |
+| §7 contract row | "proposed"; number and base a CT decision | number set; the versions before it and the one PR stated | F-3, F-6 |
+| §34 header, Decision | C to be confirmed (O-187-1) | r2 note; C confirmed | — |
+| 34.1 CLR-1, CLR-6, CLR-7, CLR-8; new CLR-10 | nil not named; constant removal "in the same change"; `ClaimRootResolution` only "leaves the mutation path" | a nil is never a root; a claim created before DL-2 named; the removal is made once in the shared contract commit; both types deleted | F-1, F-2, F-3, F-7 |
+| 34.2 | proposed number; "same commit" as a proposal; K-2 at `:3336-3343`; "appears nowhere in the contract" | number set; P-1…P-4; "One delivery"; K-2 re-measured; K-3 says "no `code:` occurrence"; K-4 adds `:131` and the one nil rule | F-1, F-3, F-6 |
+| 34.3, 34.4 | — | the nil refusal named; MOD-0185 DL-2 is the second part; the Returns nil wording recorded | F-1, F-3 |
+| 34.5 | CLC-1…CLC-9 | pointers in CLC-2 and CLC-5; CLC-9 at the head of the one PR, S-CLC-9b; new CLC-10…CLC-13 with sabotages | F-1…F-5 |
+| 34.6 | middleware and two test files not listed; one constant; "if no other user remains" | `ClaimContextMiddleware.cs`, `ClaimIsolationTests.cs`, `ClaimAtomicityTests.cs` added; both constants; types and theory deleted; central-audit sentence; order | F-1, F-3, F-4, F-5, F-7 |
+| 34.7 | O-187-1 and O-187-2 waiting | both closed; no new item | F-3 |
+| Slice table DL-2 and its note | r1; CLC-1…CLC-9 | one work package and one PR with MOD-0185 DL-2; CLC-1…CLC-13 | F-3 |
+
+Not changed by r2: §1–§33, 34.8, every other rule and row of §34, the `status` and `approval_status` fields. Earlier texts: before r1 the
+LF sha256 was `251512c7e0687dfb4147379a2e938f1f21655d5fe3221d37cd2d2abce5906ec1` (main `85e3b1eec`); r1 is `ef9dec61…e699f`. r2 needs a
+narrow re-review (CT-APR-02) before the CT-APR-01 row.
+
 ## Teslim dilimleri
 
 | dilim | ad | kapsadığı bölümler | gerekli kanıt seviyesi | plan yetenek kimliği | plan MVP |
 |---|---|---|---|---|---|
 | DL-1 | talep çekirdeği ve ekranı (önceki sürümlerde kabul edildi) | Owned Objects, Entity Fields, Accepted bounded scope binding, Tenant UI scope (UI-REVISION-01) — GoldenReferenceSlim | önceki sürümde | plan kimliği yok | plan satırı yok |
-| DL-2 | talep korelasyon kökü servisin (C yolu, r1) | Correlation root behind the Gateway (r1), Rules, Contract versions needed, Acceptance and sabotage, Owned files (DL-2) | E4 | plan kimliği yok | plan satırı yok |
+| DL-2 | talep korelasyon kökü servisin (C yolu, r1; r2: MOD-0185 DL-2 ile tek iş paketi ve tek PR) | Correlation root behind the Gateway (r1), Rules, Contract versions needed, Acceptance and sabotage, Owned files (DL-2) | E4 | plan kimliği yok | plan satırı yok |
 
-DL-1 names the work accepted before r1 (isolated core and UI, §31, §32); it is not re-opened. DL-2 (r1) covers CLC-1…CLC-9 and re-measures
-the §16 correlation item and the root clause of CU-VS1. It needs the SHIPMENT-BUNDLE and Claims annex versions of 34.2 on its line before
-merge and starts after MOD-0186 DL-6. It changes no Shipment, Returns or Loads file. Until DL-2 ships, every Claims create, transition and
-replay behind the Gateway answers 409 (inference from code, §34). Plan columns: the MVP-6 plan (`mvp6-development-plan-v10.3.md`, rows D7
-and MOD-0187) gives no capability id. CT-APR-01 note for r1: "only DL-2"; evidence level is a proposal.
+DL-1 names the work accepted before r1 (isolated core and UI, §31, §32); it is not re-opened. DL-2 (r1, r2) covers CLC-1…CLC-13 and
+re-measures the §16 correlation item and the root clause of CU-VS1. It is delivered with MOD-0185 DL-2 as one work package and one PR that
+carries the single SHIPMENT-BUNDLE 3.8.0 patch and both `ContractErrorCodes.cs` removals; the DL-2 work package of this module owns the
+patch and MOD-0185 DL-2 is its second part (34.2). It starts after MOD-0186 DL-6 and merges only when 3.5.1, 3.6.0 and 3.7.0 are on its
+line. Under this pack it changes no Shipment, Returns or Loads source. Until DL-2 ships, every Claims create, transition and replay behind
+the Gateway answers 409 (inference from code, §34). Plan columns: the MVP-6 plan (`mvp6-development-plan-v10.3.md`, rows D7 and MOD-0187)
+gives no capability id. CT-APR-01 note for r2: "only DL-2; one PR with MOD-0185 DL-2"; evidence level is a proposal.
