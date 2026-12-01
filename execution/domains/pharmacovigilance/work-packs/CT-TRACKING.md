@@ -6,7 +6,7 @@ Artifact/ArtifactData aracı bu ortamda yok; kullanıcının verdiği claude.ai 
 
 ## Güncel odak
 
-- **Test:** R4 PLANNED; yöntem ve tek-ref taşıyıcı bağımsız UYGUN, gerçek G4 b50d3822b üretim kodu değişmeden oluştu. Girdi/çalışma ağacı, keşif/DoR/normal paket kapıları hazırlanıyor; kaynak/ölçüm GO yok. R3 REWORK/0 çift ve hamlar korundu. Kaynak: `docs/records/audits/2026-12/pvg-acl-neg-r4-01/G4-PREPARATION-PLANNED-01.md`.
+- **Test:** R4 PLANNED. G4 helper tarihli tam envanteri bağımsız UYGUN; sekiz yeni managed alanın G4/dal/temiz başlangıcı ölçüldü. Güncel keşif46 eşleşme/4 sınır ve bütünlük0 ile gerekçelendirildi. Eski helper ve G3 case01–03 sonraki kontrolde yok; neden bilinmiyor, Git/ham kanıt korunuyor. Yeni sekiz alanın tam envanteri ve DoR/normal paket kapıları sürüyor; kaynak/ölçüm GO yok. Kaynak: `docs/records/audits/2026-12/pvg-acl-neg-r4-01/G4-HELPER-CT-01.md`.
 
 - **Belge:** S-86 üreticisinin gerçek require kapısı 0; normal v1.1 prompt kapısı keşif aracının CRLF/Git-LF kaynak hash farkını reddetti. Orijinal Git baytlarıyla dış kopyadan yeni keşif ve üretim araç-sürüm denetimi yapıldı, yöntem bağımsız UYGUN. v1.2 normal kapısı 0; ilk üretici teslimi statik incelemede reddedildi; R1 yalnız aynı PS1 düzeltmesidir. Kayıt: `docs/records/audits/2026-11/pvg-s86-dispatch-01/DOR-UPDATE-02.md`.
 
@@ -47,7 +47,7 @@ Bu özet alt işlerin durumunu sayar; tüm dilimlerin kabul edildiği veya opera
 
 ## Şimdi ve sırada
 
-- [ ] **Belge: AC45 R4 hazırlığı** — PLANNED; yöntem/taşıyıcı UYGUN, gerçek G4 kaynak ölçümü ve sekiz yeni ağaç/DoR/paket kapıları bekliyor. Kaynak/ölçüm GO yok. Kaynak: `docs/records/audits/2026-12/pvg-acl-neg-r4-01/G4-PREPARATION-PLANNED-01.md`.
+- [ ] **Belge: AC45 R4 hazırlığı** — PLANNED; helper tarihli envanteri UYGUN ve keşif46 kararı kayıtta, sekiz yeni alan oluşturuldu. Tam case girdileri/matris/DoR/normal paket/HIGH kapıları açık. Kaynak/ölçüm GO yok. Kaynak: `docs/records/audits/2026-12/pvg-acl-neg-r4-01/G4-HELPER-CT-01.md`.
 
 - [ ] **Test: AC-45 R3 ilk STOP** — REWORK/0 çift, bağımsız E2/Root benimsedi. Tek restore testPassed fakat CIM0/observer98; kalan7çalışmadı. R4 PLANNED ardılı kendi hazırlık fazında; R3 tekrar açılmaz. Kaynak: `docs/records/audits/2026-12/pvg-acl-neg-r3-01/G3-FIRST-STOP-CT-DISPOSITION-01.md`.
 
