@@ -1,0 +1,27 @@
+{
+ "id": "R1-3-f3-removed",
+ "expect_prefix": "D6_",
+ "apply_check_rc": 0,
+ "revert_rc": 0,
+ "red": {
+  "total": 48,
+  "executed": 48,
+  "passed": 47,
+  "failed": 1,
+  "notExecuted": 0,
+  "not_passed": [
+   "Diten.AuthService.Application.Tests.Authorization.Q10aViewerOutboundReadRetractionRunnerTests.D6_the_runner_forwards_its_revoked_record_once_when_the_depot_sync_loses_the_race"
+  ],
+  "rc": 1
+ },
+ "green": {
+  "total": 48,
+  "executed": 48,
+  "passed": 48,
+  "failed": 0,
+  "notExecuted": 0,
+  "not_passed": [],
+  "rc": 0
+ },
+ "tree_clean_after_revert": true
+}

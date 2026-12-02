@@ -126,6 +126,8 @@ public sealed class SupplierPortalExplicitGrantPermissionTests
             new NamedRoleRepository(admin, viewer),
             grants,
             new PpmEntitlementPermissionPolicy(),
+            WarehouseWorld.UnusedRoleAudit,
+            WarehouseWorld.UnusedAuthAudit,
             NullLogger<EntitlementPermissionSyncService>.Instance);
 
         await service.GrantModuleAsync(TenantId, GrantableModule, "entitlement-sync", CancellationToken.None);

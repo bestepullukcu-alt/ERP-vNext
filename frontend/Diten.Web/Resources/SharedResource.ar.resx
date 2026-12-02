@@ -504,6 +504,12 @@
   <data name="RoleName_Admin" xml:space="preserve"><value>مسؤول</value></data>
   <data name="RoleName_Viewer" xml:space="preserve"><value>مشاهد</value></data>
   <data name="RoleName_ReadOnly" xml:space="preserve"><value>للقراءة فقط</value></data>
+  <data name="RoleName_WarehouseSupervisor" xml:space="preserve"><value>مشرف المستودع</value></data>
+  <data name="RoleName_ShippingPlanner" xml:space="preserve"><value>مخطط الشحن</value></data>
+  <data name="RoleName_WarehouseOperator" xml:space="preserve"><value>مشغل المستودع</value></data>
+  <data name="RoleDescription_WarehouseSupervisor" xml:space="preserve"><value>يدير جميع مهام المستودع وأدوار المواقع والشحنات الصادرة والطرود، بما في ذلك معالجة أخطاء السلامة.</value></data>
+  <data name="RoleDescription_ShippingPlanner" xml:space="preserve"><value>يخطط الشحنات الصادرة ويجهزها للشحن ويطّلع على الطرود؛ يرى عنوان المستلم.</value></data>
+  <data name="RoleDescription_WarehouseOperator" xml:space="preserve"><value>يؤكد مهام التخزين والالتقاط ويجهز الطرود؛ لا يرى عنوان المستلم.</value></data>
   <data name="WorkCenterNextMenu" xml:space="preserve">
     <value>مركز العمل (الجديد)</value>
   </data>

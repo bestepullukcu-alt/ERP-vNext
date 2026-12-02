@@ -504,6 +504,12 @@
   <data name="RoleName_Admin" xml:space="preserve"><value>Администратор</value></data>
   <data name="RoleName_Viewer" xml:space="preserve"><value>Наблюдатель</value></data>
   <data name="RoleName_ReadOnly" xml:space="preserve"><value>Только чтение</value></data>
+  <data name="RoleName_WarehouseSupervisor" xml:space="preserve"><value>Начальник склада</value></data>
+  <data name="RoleName_ShippingPlanner" xml:space="preserve"><value>Планировщик отгрузок</value></data>
+  <data name="RoleName_WarehouseOperator" xml:space="preserve"><value>Оператор склада</value></data>
+  <data name="RoleDescription_WarehouseSupervisor" xml:space="preserve"><value>Управляет всеми складскими задачами, ролями мест хранения, исходящими отгрузками и упаковками, включая устранение ошибок целостности.</value></data>
+  <data name="RoleDescription_ShippingPlanner" xml:space="preserve"><value>Планирует и выпускает исходящие отгрузки, просматривает упаковки; видит адрес получателя.</value></data>
+  <data name="RoleDescription_WarehouseOperator" xml:space="preserve"><value>Подтверждает задачи размещения и отбора и упаковывает; не видит адрес получателя.</value></data>
   <data name="WorkCenterNextMenu" xml:space="preserve">
     <value>Рабочий центр (новый)</value>
   </data>
