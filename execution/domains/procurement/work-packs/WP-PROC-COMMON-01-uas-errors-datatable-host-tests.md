@@ -18,6 +18,7 @@
 >
 > **Karar notu — Revizyon 8 (2026-12-01).** Paketler yeniden yazıldı (hepsi onaysız): MOD-0141 Revizyon 6, MOD-0142 Revizyon 8, MOD-0143 Revizyon 7, MOD-0144 Revizyon 8, MOD-0145 Revizyon 8 (girdi: incelemeler `docs/records/reviews/MOD-014x/2026-12-01-{d5b74b43,6bf14c20,03c5b8fe,78cc44b7,49a40cc8}.md`; sahip kararları `docs/records/decisions/2026-12/ct-owner-decisions-2026-12-01-08.md` J-1…J-4; yeni taban `origin/main` `5d4b97957` — PR #465, #466, #467 birleşti). Çakışmada **paket kazanır**. Bu işin dilimlerine düşen ekler (hepsi CT önerisi): (DL-4 = paketlerin DL-5'i) çoklu durum süzgecinin yeni, isteğe bağlı, tekrarlı `statuses` parametresi MOD-0142 (Grn) ve MOD-0144 (Contracts) listelerine de uygulanır — mevcut `status` değişmez, sözleşme yalnız eklemeli; MOD-0144'te her değer türetilmiş durumla süzülür; MOD-0141 talep dışa aktarmasında `lineCount` = satır sayısı, `needBy` = en erken dolu satır tarihi (yoksa boş hücre), iki sütun sunucu modunda sıralanamaz (`orderBy` 400); sabotaj ekleri MOD-0141 SC-14, SC-15, MOD-0142 SC-13, SC-14, MOD-0144 SC-12…SC-14. **V-7 kapısı sağlandı:** MOD-0142-FU01 DL-1 (PR #467) `origin/main` `5d4b97957`'dedir — bu işin MOD-0142'ye ait DL-3 ve DL-4'ü yalnız paket onayını bekler (Bölüm 3'teki iki kapı cümlesi buna göre işaretlendi). Ortak denetim defteri / `Debt` listesi beş pakette tek metindir (sabit 27; paketlerin §5'i); bu işin dilimleri o iki dosyaya dokunmaz. J-1…J-4 bu işin dilimlerinde değildir (MOD-0141 DL-9 / DL-10, MOD-0142 DL-6, MOD-0143 DL-7, MOD-0144 DL-6).
 > **Karar notu — Revizyon 9 (2026-12-01).** Paketler yeniden yazıldı (hepsi onaysız): MOD-0141 Revizyon 7, MOD-0142 Revizyon 9, MOD-0143 Revizyon 8, MOD-0145 Revizyon 9; MOD-0144 Revizyon 8 değişmedi (inceleme `docs/records/reviews/MOD-0144/2026-12-01-65a47d93.md` UYGUN, bulgusuz). Girdi: incelemeler `docs/records/reviews/MOD-014x/2026-12-01-{f83faebf,c19dfc98,63d5a9c3,d6e98148}.md`; sahip kararları `docs/records/decisions/2026-12/ct-owner-decisions-2026-12-01-09.md` L-1, L-2. Çakışmada **paket kazanır**; bu belgede çelişen satır yoktur. Bu işin dilimlerine düşen ek (CT önerisi): (DL-4 = MOD-0143 DL-5) istisna kuyruğunda neden süzgecinin çoklu seçimi yeni, isteğe bağlı, tekrarlı `reasonCodes` parametresiyle gider — mevcut tekil `reasonCode` değişmez, ikisi aynı çağrıda 400, bilinmeyen değer 400; dışa aktarma aynı anahtarı taşır; sözleşme yalnız eklemeli (MOD-0143 AC-C3, AC-C7, SC-16…SC-18). L-1, L-2 ve MOD-0145'in ilk puan `If-Match: 0` Web ölçütü bu işin dilimlerinde değildir (MOD-0141 DL-9 / DL-10, MOD-0143 DL-7, MOD-0145 DL-7). Ortak denetim defteri paragrafı değişmedi (sabit 27; bu işin dilimleri o iki dosyaya dokunmaz).
+> **Karar notu — Revizyon 10 (2026-12-02).** Sahip kararı U-8 (`docs/records/decisions/2026-12/ct-owner-decisions-2026-12-02-03.md`; sıra U-0: D-25 ilk) bu işe **yeni bir dilim, DL-5** ekler: düzeltme planı D-25 (`docs/records/audits/2026-12/surec-fark-duzeltme-plani-2026-12-01.md`) — canlıda menüde iki "Satın Alma" başlığı. DL-5 **MVP-1 hattında** yapılır (main'de değil: main'de yalnız Suppliers manifesti var, altı sayfa menüden kaybolur); `_LayoutTenantShell.cshtml`'deki statik Procurement bloğu kaldırılır, tek kaynak dinamik menüdür; önce manifestlerin `RequiredPermission` / rota değerlerinin statik bloktaki `Perms.Has` anahtarları ve adreslerle eşitliği kanıtlanır. Ölçüm (Bölüm 11.2, hat dalı `dcb3685a1`): **yedi bağlantının yedisinde anahtar ve adres eşit** — manifest eşitlemesi gerekmez; anahtar dışı sunum farkları (grup yapısı, sıra, etkin durum, kiracı ataması) CT kararıdır (Bölüm 11.11). **Kod izni değildir:** kabuk hiçbir Procurement paketinin Repo Scope'unda değil — paket revizyonu / sahip onayı gerekir (Bölüm 11.4). Bu işin DL-5'i **paketlerin DL-5'i değildir** (bu işin DL-4'ü = paketlerin DL-5'i, Revizyon 4). Bu belgede çelişen satır çizilmedi; iki satıra yalnız ek not kondu (Bölüm 2 kapsam dışı listesi, Bölüm 8 dal kuralı); Bölüm 3'e DL-5 satırı, sona Bölüm 11 eklendi.
 
 ## 1. Künye
 
@@ -57,7 +58,7 @@ Revizyon güncel standardın zorunlu bölümleriyle ölçülür: `data_mode` / `
 **Kapsam dışı (bu WP yazmaz):** MOD-0140 Suppliers ekranı (aynı bulgular ölçüldü: Create / Edit / Details kapısı yok, doğrulayıcıda
 aynı üç sapma — MOD-0140 DL-5'in işi); ürün seçiciler (`WP-PROC-PM-01`); talep onayı ve güncelleme (`WP-0141-APPROVAL-UPDATE-01`);
 durum geçişleri (`WP-0144-0145-STATES-01`); üç üretim taklidi (O-2), sahte onay kimlikleri (O-3), denetim izi (O-7), sözleşme
-testleri (O-9); `ocelot.json`; `.antigravity/**`; `Views/Shared/**` ve ortak betikler (`personalization-client.js`, `diten-datatable.js`).
+testleri (O-9); `ocelot.json`; `.antigravity/**`; `Views/Shared/**` (Karar notu — Revizyon 10: tek istisna DL-5 — `_LayoutTenantShell.cshtml`'den statik Procurement bloğunun silinmesi, Bölüm 11; paket revizyonu ister) ve ortak betikler (`personalization-client.js`, `diten-datatable.js`).
 
 ## 3. Başlama kapısı
 
@@ -68,6 +69,7 @@ testleri (O-9); `ocelot.json`; `.antigravity/**`; `Views/Shared/**` ve ortak bet
 | DL-2 | Parça A — UAS-001 | (1) |
 | DL-3 | Parça D — gerçek ana makine testleri | (1). İzin anahtarları `[HasPermission]`'dan okunur; manifestlere bağlı değildir |
 | DL-4 | Parça C — liste standardı | (1) + Soru 2'nin cevabı (sunucu modu bu işte mi) |
+| DL-5 (Revizyon 10) | D-25 — kabuktan statik Procurement bloğunun kaldırılması (MVP-1 hattında) | Bölüm 11.5: paket revizyonu / sahip onayı (11.4), dilim başında eşitlik yeniden ölçümü, canlı ön ölçüm (dinamik menüde yedi sayfa). (1)'e bağlı değildir |
 
 Ortak kapılar: MVP-2 sırası (bu iş 3. sıradadır: önce MOD-0142-FU01 DL-1 (Karar notu — Revizyon 8: `origin/main` `5d4b97957`'de — sağlandı) ve `WP-0140-DL6`; sıra CT'dedir, DL-1'in (1) ve (2)
 kapıları geçiyorsa DL-6 kodunun birleşmesi beklenmez — metin kod adına bağlıdır, koda değil). Aynı dosyaya aynı anda iki dal açılmaz:
@@ -243,7 +245,7 @@ UAS-001 kuralı gereği Parça A ayrıca **canlı** denenir (gap planı T-3, T-4
 
 - **Dal (P-5):** her dilim (DL-0…DL-4) `origin/main`'den ayrı kısa dal + ayrı PR (öneri: `docs/procurement/wp-proc-common-01-dl0-pack-revisions`,
   `feature/procurement/wp-proc-common-01-{dl1-error-l10n | dl2-uas | dl3-host-tests | dl4-list-standard}`). `main`'e commit yok; hat
-  dalında çalışılmaz; stage yalnız açık dosya yoluyla. Push ve PR P-5 kararıyla izinlidir; merge Ali / Beste onayıyla. Push öncesi
+  dalında çalışılmaz (Karar notu — Revizyon 10: DL-0…DL-4 için; DL-5 sahip kararı U-8 gereği MVP-1 hattındadır — Bölüm 11.6); stage yalnız açık dosya yoluyla. Push ve PR P-5 kararıyla izinlidir; merge Ali / Beste onayıyla. Push öncesi
   `origin/main` birleştirilir ve ölçüm yenilenir.
 - **Çalışma yeri:** ana checkout'ta filo `dotnet watch` çalışıyorsa build ve sabotaj ayrı worktree'de; worktree `-c core.autocrlf=false`
   ile açılır (aksi halde `supplier*.yaml` CRLF gelir, sözleşme testleri sahte kırmızı verir).
@@ -276,3 +278,137 @@ UAS-001 kuralı gereği Parça A ayrıca **canlı** denenir (gap planı T-3, T-4
 Dilim başı / sonu commit'leri; AC'ler için test adı + sonuç; sabotaj çıktıları; suite sayıları (önce / sonra, atlanan = 0); doğrulayıcı
 çıktıları (altı ekran, numaralı sapma listesi); `git diff --stat`; canlı tur kanıtı (Parça A ve B: T-2, T-3, T-4, T-5, T-7); onay
 ölçümü çıktıları. Kanıt yeri önerisi: `docs/records/acceptance-reports/<yıl-ay>/mvp2-acceptance-01/` (gap planı Bölüm 5).
+
+## 11. DL-5 — D-25: menüde tek "Satın Alma" başlığı (Karar notu — Revizyon 10, 2026-12-02)
+
+> **TASLAK — DL-5 başlama kapısı KAPALI** (11.5). Kod, commit ya da dağıtım izni değildir.
+
+### 11.1 Kaynak ve ölçüm tabanı
+
+- **Karar:** U-8 (`docs/records/decisions/2026-12/ct-owner-decisions-2026-12-02-03.md:16`), sıra U-0 (`:8`). **Bulgu:** D-25 (`docs/records/audits/2026-12/surec-fark-duzeltme-plani-2026-12-01.md`).
+- **Ölçüm tabanı:** MVP-1 hattı `feature/sce/mod-0173-inventory-ledger-valuation` `dcb3685a1` (2026-12-02), `git show <dal>:<yol>` ile salt okunur. Ana checkout'ta dosya değiştirilmedi; build ve test **koşulmadı**. `origin/main` `7eb4c8354` hat dalının atası değildir.
+- **Neden iki başlık:** kabuktaki statik blok başlığı `@SharedLocalizer["Nav.Domain.PROCUREMENT"]` ile yazar (`frontend/Diten.Web/Views/Shared/_LayoutTenantShell.cshtml:331-333`); hemen ardından `@await Component.InvokeAsync("DynamicModuleMenu")` (`:415`) aynı alanı katalogdan çizer: altı manifestin `Domain: "Procurement"` değeri `NavNameLocalizer.Normalize` ile (`frontend/Diten.Web/Services/Navigation/NavNameLocalizer.cs:21,52,66-79`) yine `Nav.Domain.PROCUREMENT` anahtarına düşer ve başlık `Views/Shared/Components/DynamicModuleMenu/Default.cshtml:59-61`'de ikinci kez çizilir (tr "Satın Alma", `SharedResource.tr.resx:1049`).
+- **main:** aynı statik blok main'de de aynı satırlardadır (`:316-409`); main'de Procurement'ta yalnız `SupplierOnboardingManifestProvider.cs` vardır → main'de kaldırmak altı sayfayı menüden düşürür (U-8). Düzeltme main'e hattın birleşmesiyle gelir.
+
+### 11.2 Eşitlik tablosu (statik blok ↔ manifest; hat dalı `dcb3685a1`)
+
+Kabuk: `frontend/Diten.Web/Views/Shared/_LayoutTenantShell.cshtml`. Manifestler: `services/Diten.ProcurementService/src/Diten.ProcurementService.Api/ModuleRegistration/` (aşağıda `MR/`).
+Dinamik menüde tek sayfalı modül **modül adını** (`Nav.Module.{ModuleCode normalize}`), çok sayfalı modül grup + **sayfa adlarını** (`Nav.Page.{PageCode}`) yazar (`Default.cshtml:65-81, 93-138`; `DynamicModuleMenuViewComponent.cs:323`).
+
+| # | Statik: `Perms.Has` (satır) | Statik: `href` (satır) | Statik etiket | Manifest: `RequiredPermission` (dosya:satır) | Manifest: `RoutePath` (satır) | `PageCode` / nav-görünür | Dinamik etiket | Anahtar | Adres |
+|---|---|---|---|---|---|---|---|---|---|
+| 1 | `procurement.suppliers.read` (:334) | `/Suppliers` (:337) | `Nav.Module.SUPPLIERS` (:339) | `procurement.suppliers.read` (`MR/SupplierOnboardingManifestProvider.cs:30`) | `/Suppliers` (:29) | `SUPPLIERS` (:27) / `true` (:32) | `Nav.Module.PROCUREMENTSUPPLIERS` (modül `procurement-suppliers` :15) | eşit | eşit |
+| 2 | `procurement.sourcing.read` (:345) | `/Sourcing` (:348) | `Nav.Module.SOURCING` (:350) | `procurement.sourcing.read` (`MR/SourcingManifestProvider.cs:32`) | `/Sourcing` (:31) | `SOURCING` (:29) / `true` (:34) | `Nav.Module.PROCUREMENTSOURCING` (:17) | eşit | eşit |
+| 3 | `procurement.requisitions.read` (:356) | `/Requisitions` (:359) | `Nav.Module.REQUISITIONS` (:361) | `procurement.requisitions.read` (`MR/RequisitionPurchaseOrdersManifestProvider.cs:34`) | `/Requisitions` (:33) | `REQUISITIONS` (:31) / `true` (:36) | grup `Nav.Module.PROCUREMENTREQUISITIONPO` (:18) → `Nav.Page.REQUISITIONS` | eşit | eşit |
+| 4 | `procurement.purchase-orders.read` (:367) | `/PurchaseOrders` (:370) | `Nav.Module.PURCHASEORDERS` (:372) | `procurement.purchase-orders.read` (aynı dosya :86) | `/PurchaseOrders` (:85) | `PURCHASEORDERS` (:83) / `true` (:88) | aynı grup → `Nav.Page.PURCHASEORDERS` | eşit | eşit |
+| 5 | `procurement.grn.read` (:378) | `/Grn` (:381) | `Nav.Module.GRN` (:383) | `procurement.grn.read` (`MR/ReceivingGrnManifestProvider.cs:31`) | `/Grn` (:30) | `GRN` (:28) / `true` (:33) | `Nav.Module.PROCUREMENTGRN` (:16) | eşit | eşit |
+| 6 | `procurement.invoice-match.read` (:389) | `/InvoiceMatch` (:392) | `Nav.Module.INVOICEMATCH` (:394) | `procurement.invoice-match.read` (`MR/InvoiceMatchManifestProvider.cs:32`) | `/InvoiceMatch` (:31) | `INVOICEMATCH` (:29) / `true` (:34) | `Nav.Module.PROCUREMENTINVOICEMATCH` (:17) | eşit | eşit |
+| 7 | `procurement.contracts.read` (:400) | `/Contracts` (:403) | `Nav.Module.CONTRACTS` (:405) | `procurement.contracts.read` (`MR/ContractingManifestProvider.cs:34`) | `/Contracts` (:33) | `CONTRACTS` (:31) / `true` (:36) | `Nav.Module.PROCUREMENTCONTRACTS` (:19) | eşit | eşit |
+| B | Başlık kapısı: yedi `read`'in VEYA'sı (:323-329) | — | `Nav.Domain.PROCUREMENT` (:332) | Başlık, en az bir modülde izinli düğüm varsa (`Default.cshtml:53-57`; izin `:10-14`) | — | — | `Nav.Domain.PROCUREMENT` (`Domain: "Procurement"`: Suppliers :18, Sourcing :20, ReqPO :21, Grn :19, InvoiceMatch :20, Contracting :22) | eşdeğer | — |
+
+- **Alt sayfalar menüye girmez:** Create / Edit / Details sayfalarının yirmisi de `IsNavigationVisible: false` (ör. `MR/ReceivingGrnManifestProvider.cs:47,60,70`); Platform menü ucu yalnız `IsNavigationVisible && Active` sayfaları döner (`services/Diten.Platform/src/Diten.Platform.Application/Features/Navigation/Handlers/GetTenantNavigationMenuQueryHandler.cs:98`, ana checkout).
+- **Etiketlerin metni (tr / en):** dinamik anahtarların metni statik etiketlerle aynıdır (Tedarikçiler, Tedarik, Talepler, Satın Alma Siparişleri, Mal Kabul, Fatura Eşleştirme, Sözleşmeler — `SharedResource.tr.resx:1049-1073`, `en.resx` aynı satırlar); yedi dil `NavManifestL10nGuardTests` ile korunur (`frontend/Diten.Web.Tests/Navigation/NavManifestL10nGuardTests.cs:42,55,68`).
+- **Sonuç: yedi bağlantının yedisinde `Perms.Has` anahtarı = `RequiredPermission` ve `href` = `RoutePath`. Manifest anahtar eşitlemesi gerekmez.** Manifest anahtarlarının servisin `[HasPermission]`'ına eşitliğini ayrıca `services/Diten.ProcurementService/tests/Diten.ProcurementService.Api.Tests/ModuleRegistration/ProcurementModuleManifestsTests.cs:65-67` (anahtar), `:92-94` (rota), `:163-164` (yalnız liste sayfaları nav) korur.
+
+**Anahtar dışı farklar (ölçüm; karar CT'nin, öneriyle):**
+
+| # | Fark | Kanıt | Öneri |
+|---|---|---|---|
+| F-1 | Talepler ve Satın Alma Siparişleri dinamik menüde **tek açılır grup** ("Talepler ve Satın Alma Siparişleri", ikon `bx-clipboard`, alt bağlantılar ikonsuz); statikte iki düz bağlantı (`bx-clipboard`, `bx-cart`) | `RequisitionPurchaseOrdersManifestProvider.cs:18,26` (bir modül, iki nav sayfası); `Default.cshtml:82-138` | Kabul (katalog standardı); ayırmak manifest değişikliğidir, bu dilimin işi değildir |
+| F-2 | **Sıra** katalogdan gelir (modül `SortOrder` 140 Suppliers, 141 ReqPO, 142 Grn, 143 InvoiceMatch, 144 Contracts, 145 Sourcing); statik sıra Suppliers, Sourcing, Requisitions, PurchaseOrders, Grn, InvoiceMatch, Contracts | manifestler (Suppliers :22, ReqPO :25, Grn :23, InvoiceMatch :24, Contracting :26, Sourcing :24); `DynamicModuleMenuViewComponent.cs:134-135` | Kabul; sıra kiracı menü ayarından değiştirilebilir. Canlı denemede gözlenen sıra yazılır |
+| F-3 | **Etkin durum:** statik denetleyici adıyla, dinamik adres önekiyle (`/Grn/Create` de "Mal Kabul"u etkin yapar) | `_LayoutTenantShell.cshtml:336,347,…`; `Default.cshtml:20-24` | Kabul |
+| F-4 | **Kiracı ataması:** dinamik menü yalnız kiracıya atanmış (`IsTenantAssignable: true`, ör. `SupplierOnboardingManifestProvider.cs:21`) modülleri çizer; statik blok yalnız izne bakıyordu | `DynamicModuleMenuViewComponent.cs` (menü ucu yanıtı) | Kabul (doğru davranış); hat filosundaki kiracıda altı modülün atanmış olduğu 11.5 (3)'te ölçülür |
+| F-5 | **Menü ucu düşerse** Procurement bağlantıları da düşer; yerine BL-294 uyarısı çıkar (statik yedek kalmaz) | `Default.cshtml:34-45` | **Bilinen sınır** (öteki katalog alanlarıyla aynı); AC-N6 ile sabitlenir |
+| F-6 | Statik blok `LEGACY-NAV` çitinin **dışındaydı** (çit "elle yazılan her bağlantı içeride" der) | `_LayoutTenantShell.cshtml:240-313`; `frontend/Diten.Web/tests/dynamic-module-menu-never-silent.test.js:117-141` | Bilgi: kaldırma bu boşluğu kapatır; vitest testi değişmez |
+| F-7 | Statik etiket anahtarları (`Nav.Module.SUPPLIERS`, `.SOURCING`, `.REQUISITIONS`, `.PURCHASEORDERS`, `.GRN`, `.INVOICEMATCH`, `.CONTRACTS`) kabukta kullanılmaz olur | `SharedResource.*.resx:1049-1073` | Yerinde kalır (BL-060 emsali, `_LayoutTenantShell.cshtml:258-260`); `SharedResource` ortak dosyadır (XMC-001). Başka kullanıcıları iş başında ölçülür |
+
+### 11.3 Kapsam
+
+- **Yalnız** `frontend/Diten.Web/Views/Shared/_LayoutTenantShell.cshtml` `:316-409` (yorum `:316-322` + `@if` bloğu `:323-409`) silinir; yerine WC-1b emsalinde (`:225-233`) kısa bir Razor yorumu kalır (görünür metin değil): bloğun neden kalktığı, tek kaynağın altı Procurement manifesti olduğu, U-8 / D-25. Satır numaraları dilim başında hattın güncel ucunda yeniden ölçülür.
+- **Manifest anahtar eşitlemesi:** 11.2'ye göre gerekmez. Dilim başındaki yeniden ölçümde fark çıkarsa düzeltme **manifestte** yapılır (ilgili paketin `Api/ModuleRegistration/{X}ManifestProvider.cs` satırı, Bölüm 5 R-2), kabukta değil; o durumda Procurement tam suite koşulur (11.9).
+- **Yeni test dosyası:** `frontend/Diten.Web.Tests/Navigation/ProcurementNavSingleSourceTests.cs` (öneri adı; 11.8).
+- **Dokunulmaz:** `DynamicModuleMenuViewComponent.cs`, `DynamicModuleMenu/Default.cshtml`, `NavNameLocalizer.cs`, `SharedResource.*.resx`, `LEGACY-NAV` çiti ve içindeki iki bağlantı, Platform kodu, `ocelot.json`, `_Layout.cshtml`, main.
+
+### 11.4 Paket kapsamı değerlendirmesi
+
+- **Ölçüm:** beş paket `Views/Shared/**`'ı ortak dosya olarak sayar — "kullanılır, yazılmaz; değişiklik gerekirse dokunmadan önce sorulur (XMC-001)": `MOD-0141-requisition-purchase-orders.md:157`, `MOD-0142-receiving-grn.md:157`, `MOD-0143-invoice-capture-3-way-match.md:127`, `MOD-0144-contracting-clause-library.md:131`, `MOD-0145-sourcing-rfq-rfp.md:124`. `MOD-0140-supplier-onboarding.md` §5 (`:320-337`) kabuğu saymaz. `MOD-0142-FU01` kabuğu yalnız `Layout =` beyanı için anar. Procurement `domain-config.md`'de kabuk satırı yok. Bu WP'nin Bölüm 2'si (`Views/Shared/**` kapsam dışı) ve Bölüm 5 R-2 önerisi de kabuğu ve `frontend/Diten.Web.Tests/Navigation/**`'ı saymaz (R-2 yalnız `frontend/Diten.Web.Tests/Procurement/**`).
+- **Emsal:** `execution/domains/platform-shared-services/module-packs/MOD-0024-WC1B-frontend-wiring-module-manifest.md:168` — kabuktan statik `<li>` kaldırma Repo Scope'ta dosya adı ve satır aralığıyla yazılmış, paket `ready-for-dev`.
+- **Yargı: `_LayoutTenantShell.cshtml` hiçbir onaylı paketin Repo Scope'unda değildir → paket revizyonu / sahip onayı gerekir.** Blok altı modülün yüzeyidir (MOD-0140…0145; blame: `74e04c454`, `b1345159d`, `d348d727f`, `12c29078c`, `6abaae4cf`, `109024a6c`, 2026-09-16/17). Revizyon şu satırları ister: (a) Repo Scope: `frontend/Diten.Web/Views/Shared/_LayoutTenantShell.cshtml` — **yalnız DL-5: statik Procurement bloğunun silinmesi** (satır aralığıyla; başka satır yok); (b) `frontend/Diten.Web.Tests/Navigation/ProcurementNavSingleSourceTests.cs`; (c) §16 / §17'ye AC-N1…N9 ve SN-1…SN-4. Taşıyıcı seçimi açık karardır (11.11 A-1).
+
+### 11.5 Başlama kapısı (DL-5)
+
+1. 11.4'teki paket revizyonu CT-APR-02 incelemesinden geçmiş ve CT-APR-01 onay satırı yazılmış (`pack_approval.py check` → "onaylı"; ölçümün ref'i açık karar A-2).
+2. Dilim başında 11.2 tablosu hattın güncel ucunda yeniden ölçülür; fark → önce manifest düzeltmesi (11.3).
+3. **Canlı ön ölçüm (kaldırmadan önce):** hat filosunda yedi `read` izinli kullanıcının dinamik menüsünde yedi sayfa zaten görünür (Procurement servisi altı manifesti Platform'a kaydetmiş, kiracıya altı modül atanmış — F-4). Görünmüyorsa kaldırma **yapılmaz** (sayfalar menüden kaybolur); eksik kayıt / atama önce giderilir.
+4. Sıra U-0: D-25 ilk — sağlandı. Bölüm 3'teki (1) kapısına bağlı değildir.
+
+**DL-5 kapı durumu: KAPALI** (1).
+
+### 11.6 Dal kuralı
+
+- MVP-1 hattının güncel ucundan **detached worktree**, satır sonu dönüşümü kapalı:
+  `git -c core.autocrlf=false worktree add --detach <worktree yolu> feature/sce/mod-0173-inventory-ledger-valuation`.
+  Ana checkout'ta filo `dotnet watch` çalışır: orada dosya değişikliği, build, test ve sabotaj **yok**.
+- Worktree'de yerel commit; stage yalnız açık dosya yoluyla (`git add -A` / `git add .` yok). Push ve PR bu dilimde yok (tek dal; push / PR modül sonunda).
+- Hatta birleştirmeyi **CT** yapar: `--no-ff` merge; merge öncesi filo durdurulur, merge sonrası filo sırayla yeniden başlatılır, sonra 11.10 canlı denemesi.
+- main'e commit yok; DL-5 main'de yapılmaz (U-8). Bölüm 8'deki "her dilim `origin/main`'den kısa dal + PR" kuralı DL-5'e uygulanmaz.
+
+### 11.7 Kabul kriterleri (DL-5)
+
+- **AC-N1:** Kabuk kaynağında statik Procurement bloğu yoktur: `_LayoutTenantShell.cshtml`'de `Nav.Domain.PROCUREMENT` **0** satır, `Perms.Has("procurement.` **0** satır, yedi adresin (`/Suppliers`, `/Sourcing`, `/Requisitions`, `/PurchaseOrders`, `/Grn`, `/InvoiceMatch`, `/Contracts`) hiçbiri `href` olarak geçmez.
+- **AC-N2:** Yedi `read` izinli kullanıcının çizilmiş kabuğunda "Procurement" alan başlığı **tam bir kez**, yedi bağlantının her biri **tam bir kez**; hepsi dinamik menüden gelir.
+- **AC-N3:** Tek izinli kullanıcı (ör. yalnız `procurement.grn.read`): başlık bir kez, yalnız `/Grn` bağlantısı.
+- **AC-N4 (UAS-001):** Hiçbir Procurement izni olmayan kullanıcı: başlık yok, yedi bağlantıdan hiçbiri yok.
+- **AC-N5 (eşitlik):** Yedi nav-görünür manifest sayfasının (`RoutePath`, `RequiredPermission`) çifti 11.2'de sabitlenen yedi çifte eşittir; Procurement'ta başka nav-görünür sayfa yoktur.
+- **AC-N6 (bilinen sınır):** Menü ucu yanıt vermezse BL-294 uyarısı görünür ve Procurement bağlantısı yoktur (statik yedek yok) — testle sabitlenir, kusur sayılmaz (F-5).
+- **AC-N7:** Kabuğun öteki bölümleri değişmez (`LEGACY-NAV` çiti ve içindeki iki bağlantı, WC-1b yorumları, `:415` çağrısı); vitest `dynamic-module-menu-never-silent.test.js` yeşil.
+- **AC-N8:** Yeni görünür metin ve RESX değişikliği yok.
+- **AC-N9:** `frontend/Diten.Web.Tests` ve Web vitest'te dilim başına göre yeni kırmızı yok; `git diff --stat` yalnız 11.3 dosyaları (ve fark çıkarsa manifest satırları).
+
+### 11.8 Testler ve sabotajlar (DL-5)
+
+Yeni dosya `frontend/Diten.Web.Tests/Navigation/ProcurementNavSingleSourceTests.cs`. Emsaller: kabuk çizimi `frontend/Diten.Web.Tests/Controllers/LayoutRenderer.cs` (görünüm + `_LayoutTenantShell`, izin talepleriyle); menü ucu taklidi `frontend/Diten.Web.Tests/Navigation/WorkCenterMenuWithoutPermissionsTests.cs` (`StubHandler` `:110`); manifest kaynaklarını depodan okuma `frontend/Diten.Web.Tests/Navigation/NavManifestL10nGuardTests.cs` (`ProviderFiles` `:286`, `RepoRoot` `:466`).
+
+| Test | Ölçer | AC |
+|---|---|---|
+| T-1 | Kabuk + menü ucu taklidi (altı modül, yedi nav sayfası, `Domain: "Procurement"`) + yedi izin → "Procurement" başlığı 1, her adres 1 | N2 |
+| T-2 | Aynı taklit + yalnız `procurement.grn.read` → başlık 1, yalnız `/Grn` | N3 |
+| T-3 | Aynı taklit + Procurement izni yok → başlık 0, yedi adres 0 | N4 |
+| T-4 | Menü ucu 500 → `data-nav-load-failed-notice` var, yedi adres 0 | N6 |
+| T-5 | Kaynak eşitliği: altı `*ManifestProvider.cs`'ten nav-görünür sayfaların (`RoutePath`, `RequiredPermission`) kümesi = sabit yedi çift | N5 |
+| T-6 | Kabuk kaynağında `Nav.Domain.PROCUREMENT` ve `Perms.Has("procurement.` geçmez | N1 |
+
+| Sabotaj (üretim kodunda tek değişiklik) | Kırmızı olması gereken |
+|---|---|
+| SN-1 Statik blok geri konur (hattın `dcb3685a1` hâlindeki `:316-409`) | T-1 (başlık 2, adresler 2), T-2 (başlık 2), T-4 (adresler görünür), T-6. T-3 yeşil kalır (statik blok da izin kapılıdır) — beklenen |
+| SN-2 Bir manifestte `RequiredPermission` değişir (ör. `ReceivingGrnManifestProvider.cs:31` `procurement.grn.read` → `procurement.grn.view`) | T-5 (Procurement suite'te `ProcurementModuleManifestsTests` de kırmızı olabilir — ölçülür, şart değil) |
+| SN-3 Bir manifestte `RoutePath` değişir (`/Grn` → `/Grns`) | T-5 |
+| SN-4 Dinamik görünümde izin kapısı koşulsuz yapılır (`Default.cshtml:10-11` → `true`) | T-3 (UAS-001 testinin boş geçmediğinin kanıtı) |
+
+Her sabotaj için: bozuk hâlde kırmızı test adı + geri alınmış hâlde yeşil, kanıt dosyasında çıktıyla; sonunda worktree'de `git status` temiz. Sabotajlar yalnız detached worktree'de yapılır.
+
+### 11.9 Test komutları (Bölüm 8 biçimi; Platform testi yok)
+
+Hepsi DL-5 worktree'sinde, süzgeçsiz, çıktı dosyaya; dilim başında aynı komutlar hattın ucunda koşulur ve sayılar yazılır:
+
+- **Web testleri:** `dotnet test frontend/Diten.Web.Tests/Diten.Web.Tests.csproj -c Release > <kanıt klasörü>/web-tests.txt 2>&1`
+- **Web vitest:** `frontend/Diten.Web` altında `npx vitest run > <kanıt klasörü>/vitest.txt 2>&1` (Windows'ta worktree'ye `node_modules` bağlantısı gerekir; bilinen sahte kırmızılar aynı gün hattın ucuyla karşılaştırılır).
+- **Procurement tam suite:** yalnız manifest değişirse (11.3) — Bölüm 8'deki komut (`DITEN_TEST_MONGOD`, 27017 yok, aynı anda ikinci koşu yok).
+- **Platform testi yok:** Platform kodu değişmez. Mimari testler: servis kodu değişmediği için gerekmez; manifest değişirse Bölüm 8 komutu.
+
+### 11.10 Canlı deneme (merge ve filo yeniden başlatma sonrası)
+
+- **L-1 yetkili kullanıcı** (yedi `read`): kenar çubuğunda tek "Satın Alma" başlığı (tr) / "Procurement" (en); yedi sayfa açılır (Tedarikçiler; "Talepler ve Satın Alma Siparişleri" grubu altında Talepler ve Satın Alma Siparişleri; Mal Kabul; Fatura Eşleştirme; Sözleşmeler; Tedarik); her sayfada etkin durum doğru; gözlenen sıra yazılır (F-2).
+- **L-2 yetkisiz kullanıcı** (Procurement izni yok): başlık ve bağlantı yok; adres çubuğundan `/Grn` → yönlendirme yok, `_AccessDenied` (Bölüm 4.1 liste kapısı).
+- **L-3 kısmi izin** (yalnız `procurement.grn.read`): başlık bir kez, yalnız Mal Kabul.
+- Kanıt: ekran görüntüsü + DOM sayımı (`.menu-header-text` içinde "Satın Alma" sayısı = 1), kullanıcı ve kiracı adı kanıt dosyasında.
+
+### 11.11 Açık kararlar (DL-5)
+
+| # | Karar | Öneri |
+|---|---|---|
+| A-1 | Paket taşıyıcısı: (a) tek paket — MOD-0141 (bloğun en büyük payı ve başlık kapısı onun commit'inde, `d348d727f`) dar Repo Scope satırıyla + öteki beş modülün bağlantısı için XMC-001 sahip onayı karar kaydında (emsal `MOD-0140-supplier-onboarding.md:330`, K-7); ya da (b) DL-0 R-2 satırına beş pakette aynı dar satır + MOD-0140'a ayrı revizyon satırı | (a) — tek inceleme, tek onay; (b) altı paketin onay korumasını düşürür |
+| A-2 | Onay ölçümünün ref'i: `pack_approval.py check … --ref origin/main` mı, hat dalı mı (kod hatta yazılır) | Onay satırı main'de (Bölüm 3 (1) ile aynı); hat dalı main'i alınca ölçülür — CT karar verir |
+| A-3 | Sunum farkları F-1 (grup), F-2 (sıra), F-3 (etkin durum), F-4 (kiracı ataması) kabul mü | Kabul |
+| A-4 | Kullanılmayan yedi `Nav.Module.*` anahtarı (F-7) | Yerinde kalsın |
+| A-5 | main'de de aynı statik blok + Suppliers manifesti var; main'de Suppliers katalogdan çiziliyorsa orada da çift başlık olabilir (**ölçülmedi**) | main'de iş yok (U-8); hat birleşince kapanır — CT bilgi notu |
