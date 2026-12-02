@@ -3,12 +3,12 @@
 MDM-0220-DL1 — tek koşuluk kabul kanıtı (MOD-0220 §22 AC-T1…AC-T14; talimat MDM-0220-DL1-P v1.8, kart S-83, kule betiği).
 
 Kule yazar; işçi DEĞİŞTİRMEZ, KOPYALAMAZ, yerine başka betik koşmaz. Tek koşu, run_record altında, temiz ağaçta (aynı
-dizin iki kez verilir; --base talimatın <EXPECTED_HEAD>'i, yani bu betiği taşıyan kule commit'idir):
+dizin iki kez verilir; --base talimatın <BASE>'i = <EXPECTED_HEAD>^2, yani bu betiği taşıyan kule commit'idir):
 
     DITEN_TEST_MONGOD=/opt/homebrew/bin/mongod PYTHONDONTWRITEBYTECODE=1 python3 scripts/run_record.py run \
         --out docs/records/audits/2026-11/mdm-0220-dl1/accept-run-2 -- \
         python3 execution/domains/master-data-management/work-packs/scripts/mdm_0220_dl1_accept.py \
-        --base <EXPECTED_HEAD> --out-dir docs/records/audits/2026-11/mdm-0220-dl1/accept-run-2
+        --base <BASE> --out-dir docs/records/audits/2026-11/mdm-0220-dl1/accept-run-2
 
 Neden: scripts/acceptance_record.py `check` her 'geçti' satırının kanıtını TEK run_record koşusunun artefaktı olarak ister
 (CT-FIX-05 F3). Bu betik testleri, sabotajları, Platform Release derlemesini, iki MdmService süitinin süzgeçsiz Release
@@ -28,12 +28,13 @@ hazırlık kapısı §22.3.1 G, AC-T7 yeniden, AC-T14 yeni; sahip kararları 04 
   · TAM SÜİT adımı (yeni; kabul kaydı 01'in ikinci engeli): Platform API Release derlemesi (çıkış 0 şart), sonra
     Diten.MdmService.Application.Tests ve Diten.MdmService.Api.Tests süzgeçsiz -c Release; Failed 0, izinli atlama
     yalnız ALLOWED_SKIPS (ad + neden kodu), Bl598IndexReadinessTests :254 / :313 Passed;
-  · taban kuralı: işçi dalı 44bcf9038'den sürer ve ilk adımda `git merge --no-edit <EXPECTED_HEAD>` yapar; --base..HEAD
-    içinde TAM BİR birleştirme commit'i olur ve ebeveynleri sırayla (WORKER_START, --base) olmalıdır.
+  · taban kuralı: kule dağıtımdan önce, hazırlık adımı olarak işçi dalında <EXPECTED_HEAD> = M birleştirmesini
+    oluşturur (ebeveynleri sırayla WORKER_START = 44bcf9038 ve <BASE>); --base..HEAD içinde TAM BİR birleştirme commit'i
+    olur ve ebeveynleri sırayla (WORKER_START, --base) olmalıdır. İşçi birleştirme yapmaz.
 
---base      talimatın <EXPECTED_HEAD>'i (40 hane commit, zorunlu) = bu betiği taşıyan kule commit'i. Kapsam tabanıdır:
-            HEAD'in atası, HEAD'den farklı; taban..HEAD'de yalnız işçinin başlangıç birleştirmesi (ebeveynler
-            WORKER_START ve --base); betiğin blob'u tabanda ve HEAD'de aynı (birleştirme betiği tabandan alır, işçi
+--base      talimatın <BASE>'i (40 hane commit, zorunlu) = <EXPECTED_HEAD>^2 = bu betiği taşıyan kule commit'i. Kapsam
+            tabanıdır: HEAD'in atası, HEAD'den farklı; taban..HEAD'de yalnız <EXPECTED_HEAD> = M birleştirmesi
+            (ebeveynler WORKER_START ve --base); betiğin blob'u tabanda ve HEAD'de aynı (birleştirme betiği tabandan alır, işçi
             dalı betiği değiştirmez).
 
 --out-dir   run_record'un --out dizini (aynı yol; run_record onu önceden açar). Depo-göreli, normal yol,
@@ -63,8 +64,9 @@ PYTHONDONTWRITEBYTECODE=1 (scripts/ altında __pycache__ izlenmeyen dosya bırak
         yok (kapı, süzgeç, depo, çalıştırıcı: her Log* çağrısının ilk argümanı ileti şablonu), depo ve çalıştırıcıda
         "start stops" metni yok, depo yorumu "the attempt fails; the gate stays closed"; M3 test dosyasında "Release"
         yolu yok; paket tabanda ve HEAD'de sha256 d46afd73…; iki sahip kararı (04, 05) tabanda; tutuş kaldırma kaydı
-        (docs/records/decisions/** altında adı "hold-lift" içeren ve d46afd73'ün tam sha256'sını taşıyan bir dosya)
-        tabanda.
+        tabanda — YALNIZ docs/records/decisions/2026-12/mdm-0220-s22-hold-lift-owner-decision-03.md, `status: approved`
+        satırı ve d46afd73'ün tam sha256'sıyla (başka dosya sayılmaz); tests altında yalnız .cs dosyaları A;
+        accept-run-1 ve full-suite-1 WORKER_START'taki hâliyle aynı (`git diff --quiet WORKER_START HEAD -- …`).
   1  tests-<p>.trx/.log · tests-summary.json
         DOĞRULA 1–4 (FILTER, -c Debug; py için unittest). Süzgeç §22'ye daraltılmıştır; her terim `.Sınıf.` biçiminde.
         Başlangıçta adı verilen her dotnet testinin sınıfı süzgeçte mi denetlenir; değilse çıkış 5. Yeşil: çıkış 0,
@@ -127,7 +129,7 @@ betikte sabittir (talimat v1.5'ten beri böyle); sabotaj planı dosyası (sabota
 betik tarafından OKUNMAZ.
 
 KIRMIZI TABAN (beklenen): betik kule commit'inde (--base) yazıldı. O ağaçta (kod, yeni dosyalar ve yeni test sınıfları
-yok) `--base <EXPECTED_HEAD>` ile koşulursa: KAPSAM kapısı tutmaz (--base = HEAD), taban testleri yeşil değildir (yeni
+yok) `--base <BASE>` ile koşulursa: KAPSAM kapısı tutmaz (--base = HEAD), taban testleri yeşil değildir (yeni
 test sınıfları "yok"; py koşusu 0 test), çapa ön denetimi LegalEntityModels.cs içindeki ApprovalStatus çapalarını ve yeni
 dosyaları bulamaz ve betik "DURUR — çapa yok" ile ÇIKIŞ 2 verir; sabotaj, son koşu, tam süit, derleme ve duman koşmaz.
 
@@ -163,17 +165,21 @@ PROMPT = "execution/domains/master-data-management/work-packs/prompts/MDM-0220-D
 TALIMAT = "MDM-0220-DL1-P v1.8"
 PACK = "execution/domains/master-data-management/module-packs/MOD-0220-legal-entity-foundation.md"
 PACK_SHA256 = "d46afd73da7c2fde320abdfb95d86d59130f0a15f6cca72efd514111eacc7c8c"
-# İşçi dalı feature/mdm/mdm-0220-dl1-r2'nin v1.8 öncesi ucu (full-suite-1 commit'i). Talimat v1.8: işçi buradan sürer ve
-# ilk adımda `git merge --no-edit <EXPECTED_HEAD>` yapar; taban..HEAD'deki tek birleştirmenin ebeveynleri (bu, --base).
+# İşçi dalı feature/mdm/mdm-0220-dl1-r2'nin v1.8 öncesi ucu (full-suite-1 commit'i). Talimat v1.8: kule dağıtımdan önce
+# bu dalda <EXPECTED_HEAD> = M birleştirmesini oluşturur; taban..HEAD'deki tek birleştirmenin ebeveynleri (bu, --base).
 WORKER_START = "44bcf9038949952146087f5bacf753bdf49b7e10"
 DECISIONS = (
     "docs/records/decisions/2026-12/mdm-0220-startup-backfill-owner-decision-04.md",
     "docs/records/decisions/2026-12/mdm-0220-gate-scope-owner-decision-05.md",
 )
 # Paket §22.5: D84/4 / D97/5 tutuşu, tutuşu koyan kişi BU sürümün onayıyla kaldırdığını yazana kadar sürer. hold-lift-02
-# 0227b308'e bağlıdır; d46afd73'e bağlı bir kayıt 2026-12-02'de ölçüldüğünde YOKTU. Betik ad uydurmaz: tabanda
-# docs/records/decisions/** altında adı "hold-lift" içeren ve d46afd73'ün tam sha256'sını taşıyan bir dosya ister.
-HOLD_LIFT_PREFIX = "docs/records/decisions/"
+# 0227b308'e bağlıdır; d46afd73'e bağlı bir kayıt 2026-12-02'de ölçüldüğünde YOKTU. Kule kararı (inceleme K-1): tabanda
+# YALNIZ bu dosya sayılır; `status: approved` satırı ve d46afd73'ün tam sha256'sı şart.
+HOLD_LIFT = "docs/records/decisions/2026-12/mdm-0220-s22-hold-lift-owner-decision-03.md"
+# D-6: önceki kanıt kayıtları değişmez (git diff --quiet WORKER_START HEAD -- …)
+PRIOR_RECORDS = ("docs/records/audits/2026-11/mdm-0220-dl1/accept-run-1",
+                 "docs/records/audits/2026-11/mdm-0220-dl1/full-suite-1")
+HOLD_LIFT_STATUS = re.compile(r"(?m)^status: approved\b")
 EVIDENCE_PREFIX = "docs/records/audits/2026-11/mdm-0220-dl1/"
 MONGOD = "/opt/homebrew/bin/mongod"
 FILTER_CLASSES = (
@@ -283,6 +289,8 @@ ARCH_KNOWN = frozenset({
 })
 # TAM SÜİT'te izinli atlamalar: paket hiçbir atlama adlandırmaz; önceki kanıt (full-suite-1 @44bcf9038, mdm-api-full.trx)
 # tek bir atlama listeler. Ad (Sınıf.Yöntem) → iletide geçmesi gereken neden kodu. Başka her NotExecuted satırı → kaldı.
+# D-1: tam süit toplamı full-suite-1'in sayılarından az olamaz (mdm-app-full.trx 3078, mdm-api-full.trx 1255)
+FULL_MIN_TOTAL = {"app": 3078, "api": 1255}
 ALLOWED_SKIPS = {
     "ProductMasterContractFixtureTests.S4_Fixture_v11_is_the_contract_lines_current_file": "CONTRACT_LINE_ABSENT",
 }
@@ -1253,6 +1261,9 @@ def log_first_arg_problems(text: str) -> list:
     """Log* çağrıları: ilk argüman ileti şablonu olmalı (paket G.4: hiçbir günlük çağrısına istisna nesnesi verilmez)."""
     problems = []
     for m in LOG_FIRST_ARG.finditer(text):
+        start = text.rfind("\n", 0, m.start()) + 1
+        if text[start:m.start()].lstrip().startswith("//"):
+            continue                                   # yorum satırı (// ya da ///) — çağrı değil (inceleme D-4)
         line = text.count("\n", 0, m.start()) + 1
         problems.append(f":{line} " + text[m.start():m.start() + 60].replace("\n", " "))
     return problems
@@ -1360,19 +1371,18 @@ def parents_of(commit: str) -> list:
 
 
 def hold_lift_records(base: str) -> list:
-    """Tabanda docs/records/decisions/** altında adı "hold-lift" içeren ve PACK_SHA256'yı taşıyan dosyalar."""
-    found = []
-    for path in git("ls-tree", "-r", "--name-only", base, "--", HOLD_LIFT_PREFIX).splitlines():
-        if "hold-lift" in Path(path).name:
-            data = cat_blob(base, path)
-            if data is not None and PACK_SHA256.encode("ascii") in data:
-                found.append(path)
-    return found
+    """Tabanda YALNIZ HOLD_LIFT: `status: approved` satırı ve PACK_SHA256'nın tamamı metinde (inceleme K-1). Başka dosya
+    sayılmaz."""
+    data = cat_blob(base, HOLD_LIFT)
+    if data is None:
+        return []
+    text = data.decode("utf-8", errors="replace")
+    return [HOLD_LIFT] if HOLD_LIFT_STATUS.search(text) and PACK_SHA256 in text else []
 
 
 def scope_step(base_arg: str) -> None:
-    # Taban talimatın <EXPECTED_HEAD>'idir (--base, zorunlu) = bu betiği taşıyan kule commit'i; betik tabanı kendisi
-    # türetmez. v1.8: işçi dalı WORKER_START'tan sürer ve ilk adımda tabanı birleştirir — taban..HEAD'de tam bir
+    # Taban talimatın <BASE>'idir (--base, zorunlu) = <EXPECTED_HEAD>^2 = bu betiği taşıyan kule commit'i; betik tabanı
+    # kendisi türetmez. v1.8: kule dağıtımdan önce işçi dalında <EXPECTED_HEAD> birleştirmesini oluşturur — taban..HEAD'de tam bir
     # birleştirme commit'i olur; ebeveynleri sırayla (WORKER_START, taban) olmalıdır. Başka birleştirme yok.
     head = git("rev-parse", "HEAD").strip()
     code, out, _ = run(["git", "-C", str(ROOT), "rev-parse", "--verify", "--quiet", f"{base_arg}^{{commit}}"])
@@ -1408,12 +1418,17 @@ def scope_step(base_arg: str) -> None:
     missing = [p for p in ALLOWED_FILES if p not in status]
     protected = [p for p in PROTECTED_UNCHANGED if p in status]
     recovery = [p for p in names if p.startswith(SRC_PREFIX) and p.endswith("RecoveryRunner.cs")]
+    # D-5: tests altında yalnız .cs dosyaları yeni (A) olabilir
+    tests_non_cs = sorted(p for p in names if p.startswith(TESTS_PREFIX) and not p.endswith(".cs"))
+    # D-6: önceki kanıt kayıtları (accept-run-1, full-suite-1) işçi dalının eski ucundaki hâliyle aynı
+    records_same = git_code("diff", "--quiet", WORKER_START, "HEAD", "--", *PRIOR_RECORDS) == 0
     ok = (base_ok and not outside and not wrong_kind and not missing and not protected and not recovery
+          and not tests_non_cs and records_same
           and script_same and pack_ok and bool(holds) and bool(decisions) and all(decisions.values())
           and bool(checks) and all(c["geçti"] for c in checks.values()))
     scope = {
         "head": head, "taban_argümanı": base_arg, "taban": base or None,
-        "taban_kuralı": "--base = talimatın <EXPECTED_HEAD>'i (bu betiği taşıyan kule commit'i); HEAD'in atası, HEAD'den "
+        "taban_kuralı": "--base = talimatın <BASE>'i (= <EXPECTED_HEAD>^2, bu betiği taşıyan kule commit'i); HEAD'in atası, HEAD'den "
                         "farklı; taban..HEAD'de tam bir birleştirme, ebeveynleri (WORKER_START, taban)",
         "taban_ata": base_is_ancestor, "birleştirmeler": merge_parents,
         "başlangıç_birleştirmesi": {"işçi_başlangıcı": WORKER_START, "geçti": start_merge_ok},
@@ -1422,11 +1437,13 @@ def scope_step(base_arg: str) -> None:
                    "önekler": list(ALLOWED_PREFIXES), "tests_altında": "yalnız A"},
         "izinli_dışı": outside, "yanlış_tür": wrong_kind, "eksik_izinli_dosya": missing,
         "korunan_değişen": protected, "korunan": list(PROTECTED_UNCHANGED), "recovery_runner_adlı": recovery,
+        "tests_altında_cs_dışı": tests_non_cs,
+        "önceki_kayıtlar": {"yollar": list(PRIOR_RECORDS), "WORKER_START_ile_aynı": records_same},
         "dosya_denetimleri": checks,
         "paket_sha256": {"beklenen": PACK_SHA256, "tabanda_ve_headde": pack_ok},
         "sahip_kararları_tabanda": decisions,
-        "tutuş_kaldırma_kaydı": {"kural": f"{HOLD_LIFT_PREFIX}** altında adı 'hold-lift' içeren, d46afd73'ün tam sha256'sını "
-                                          "taşıyan dosya tabanda", "bulunan": holds, "geçti": bool(holds)},
+        "tutuş_kaldırma_kaydı": {"kural": f"yalnız {HOLD_LIFT} tabanda, `status: approved` satırı ve d46afd73'ün tam "
+                                          "sha256'sıyla", "bulunan": holds, "geçti": bool(holds)},
         "betik_blob": {"taban": script_blob_base, "head": script_blob_head, "aynı": script_same},
         "geçti": ok,
     }
@@ -1477,7 +1494,9 @@ def full_project(pkey: str) -> dict:
     s["adlandırılmış"] = {c: {"test": n, "sonuç": outcome_of(results, n)} for c, (p, n) in TESTS.items() if p == pkey}
     must = ("BL1", "BL2") if pkey == "api" else ()
     s["zorunlu_geçenler"] = {c: s["adlandırılmış"][c]["sonuç"] for c in must}
-    s["yeşil"] = bool(s["trx_okundu"] and not s["derleme_hatası"] and s["toplam"] > 0 and not s["kalan"]
+    s["asgari_toplam"] = FULL_MIN_TOTAL[pkey]
+    s["yeşil"] = bool(s["trx_okundu"] and not s["derleme_hatası"] and s["çıkış"] == 0
+                      and s["toplam"] >= FULL_MIN_TOTAL[pkey] and not s["kalan"]
                       and not s["owned_test_mongo"] and all(j["izinli"] for j in judged)
                       and all(v == "Passed" for v in s["zorunlu_geçenler"].values()))
     emit(f"  tam süit {pkey}: {'YEŞİL' if s['yeşil'] else 'KIRMIZI'} · atlama {len(skips)} "
@@ -1769,7 +1788,7 @@ def ac_table() -> dict:
 # ── main ──────────────────────────────────────────────────────────────────────────────────────────────────────────
 def usage_problem(out: str, base: str) -> str | None:
     if not re.fullmatch(r"[0-9a-f]{40}", base or ""):
-        return "--base talimatın Expected HEAD'i olmalı (40 küçük onaltılık hane)"
+        return "--base talimatın <BASE>'i olmalı (= <EXPECTED_HEAD>^2; 40 küçük onaltılık hane)"
     if (not out or out.startswith("/") or "\\" in out or posixpath.normpath(out) != out or ".." in out.split("/")
             or not out.startswith(EVIDENCE_PREFIX) or out.rstrip("/") == EVIDENCE_PREFIX.rstrip("/")):
         return f"--out-dir {EVIDENCE_PREFIX} altında normal, depo-göreli bir koşu dizini olmalı (run_record --out)"
@@ -1887,7 +1906,7 @@ def main() -> int:
                                  description=f"MDM-0220-DL1 tek koşuluk kabul kanıtı (MOD-0220 §22 AC-T1…AC-T14; talimat "
                                              f"{TALIMAT}); öz-denetim: --self-check [REV]")
     ap.add_argument("--base", required=True,
-                    help="talimatın <EXPECTED_HEAD>'i = bu betiği taşıyan kule commit'i (kapsam tabanı)")
+                    help="talimatın <BASE>'i = <EXPECTED_HEAD>^2 = bu betiği taşıyan kule commit'i (kapsam tabanı)")
     ap.add_argument("--out-dir", required=True)
     args = ap.parse_args()
 
@@ -1942,18 +1961,20 @@ def main() -> int:
     acs = ac_table()
     scope = STATE.get("scope")
     full = STATE.get("full")
-    gates = {"KAPSAM": {"ölçüt": "--base (<EXPECTED_HEAD>, kule commit'i) HEAD'in atası, HEAD'den farklı; taban..HEAD'de tek "
+    gates = {"KAPSAM": {"ölçüt": "--base (<BASE> = <EXPECTED_HEAD>^2, kule commit'i) HEAD'in atası, HEAD'den farklı; taban..HEAD'de tek "
                                  "birleştirme (ebeveynler WORKER_START, --base); taban..HEAD yalnız §22.3 İzinli yollar (yeni "
                                  "A / değişen M birebir), tests altında yalnız yeni dosya, korunan dosyalar (Bl598 ve "
                                  "MdmHttpHost dahil) değişmedi, dosya denetimleri (tek AcceptedTrails girdisi, tek defter "
                                  "satırı, tek depo kaydı, Program.cs'te paket B.1 kapı çağrısı ve eski çağrı yok, denetleyicide "
                                  "tek sınıf düzeyi öznitelik, kapı dosyaları, istisnasız günlük çağrıları, depo yorumu, M3 "
-                                 "testinde Release yok), paket d46afd73… ve sahip kararları 04 / 05 ve d46afd73'e bağlı "
-                                 "tutuş kaldırma kaydı tabanda, betik blob'u taban ve HEAD'de aynı",
+                                 "testinde Release yok, tests altında yalnız .cs), paket d46afd73… ve sahip kararları 04 / 05 "
+                                 "ve hold-lift-03 (status: approved, d46afd73) tabanda, accept-run-1 ve full-suite-1 değişmedi, "
+                                 "betik blob'u taban ve HEAD'de aynı",
                         "sonuç": verdict_of(scope is not None, bool(scope and scope["geçti"])),
                         "kanıt": [{"artefakt": rel("diff-scope.json"), "satır": "geçti"}]},
              "TAM_SÜİT": {"ölçüt": "Platform API Release derlemesi çıkış 0; Diten.MdmService.Application.Tests ve "
-                                   "Diten.MdmService.Api.Tests süzgeçsiz -c Release: Failed 0, atlamalar yalnız "
+                                   "Diten.MdmService.Api.Tests süzgeçsiz -c Release: çıkış 0, toplam ≥ full-suite-1 (3078 / "
+                                   "1255), Failed 0, atlamalar yalnız "
                                    "ALLOWED_SKIPS (ad + neden kodu), Bl598 :254 / :313 Passed; known_failures check 0",
                           "sonuç": verdict_of(bool(full and full.get("derleme") is not None), bool(full and full["geçti"])),
                           "kanıt": [{"artefakt": rel("full-suite-summary.json"), "satır": "geçti"}]}}
