@@ -60,6 +60,34 @@ internal static class SupplierEligibilityContract
                 pair => ((YamlScalarNode)pair.Key).Value!,
                 pair => Scalar((YamlMappingNode)pair.Value, "$ref").Split('/')[^1]);
 
+    /// <summary>
+    /// The surface the reader depends on, as one canonical text: the eligibility operation (path, parameters, every
+    /// response), the <c>SupplierEligibility</c> and <c>Error</c> schemas, and the three error responses it references.
+    /// Formatting (flow / block style, comments, line endings) does not count; a changed member, value or order does.
+    /// </summary>
+    public static string EligibilitySurface()
+    {
+        var schemas = Map(Map(Root.Value, "components"), "schemas");
+        var text = new System.Text.StringBuilder();
+        text.Append("path=").Append(Canonical(Map(Map(Root.Value, "paths"), EligibilityPath))).Append('\n');
+        text.Append("SupplierEligibility=").Append(Canonical(Map(schemas, "SupplierEligibility"))).Append('\n');
+        text.Append("Error=").Append(Canonical(Map(schemas, "Error"))).Append('\n');
+        foreach (var response in new[] { "LegalEntityLookupForbidden", "UnknownSupplierOrLegalEntity", "DependencyUnavailable" })
+        {
+            text.Append(response).Append('=').Append(Canonical(ResponseNode(response))).Append('\n');
+        }
+
+        return text.ToString();
+    }
+
+    private static string Canonical(YamlNode node) => node switch
+    {
+        YamlMappingNode mapping => "{" + string.Join(",", mapping.Children.Select(pair => Canonical(pair.Key) + ":" + Canonical(pair.Value))) + "}",
+        YamlSequenceNode sequence => "[" + string.Join(",", sequence.Children.Select(Canonical)) + "]",
+        YamlScalarNode scalar => System.Text.Json.JsonSerializer.Serialize(scalar.Value ?? string.Empty),
+        _ => throw new InvalidOperationException("Unsupported YAML node in the supplier contract.")
+    };
+
     private static YamlMappingNode EligibilityResponses() =>
         Map(Map(Map(Map(Root.Value, "paths"), EligibilityPath), "get"), "responses");
 
