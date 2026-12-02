@@ -3,7 +3,7 @@
 MDM-0220-DL1 — tek koşuluk kabul kanıtı (MOD-0220 §22 AC-T1…AC-T14; talimat MDM-0220-DL1-P v1.8, kart S-83, kule betiği).
 
 Kule yazar; işçi DEĞİŞTİRMEZ, KOPYALAMAZ, yerine başka betik koşmaz. Tek koşu, run_record altında, temiz ağaçta (aynı
-dizin iki kez verilir; --base talimatın <BASE>'i = <EXPECTED_HEAD>^2, yani bu betiği taşıyan kule commit'idir):
+dizin iki kez verilir; --base talimatın <BASE>'i = <EXPECTED_HEAD>^1, yani bu betiği taşıyan kule commit'idir):
 
     DITEN_TEST_MONGOD=/opt/homebrew/bin/mongod PYTHONDONTWRITEBYTECODE=1 python3 scripts/run_record.py run \
         --out docs/records/audits/2026-11/mdm-0220-dl1/accept-run-2 -- \
@@ -29,12 +29,12 @@ hazırlık kapısı §22.3.1 G, AC-T7 yeniden, AC-T14 yeni; sahip kararları 04 
     Diten.MdmService.Application.Tests ve Diten.MdmService.Api.Tests süzgeçsiz -c Release; Failed 0, izinli atlama
     yalnız ALLOWED_SKIPS (ad + neden kodu), Bl598IndexReadinessTests :254 / :313 Passed;
   · taban kuralı: kule dağıtımdan önce, hazırlık adımı olarak işçi dalında <EXPECTED_HEAD> = M birleştirmesini
-    oluşturur (ebeveynleri sırayla WORKER_START = 44bcf9038 ve <BASE>); --base..HEAD içinde TAM BİR birleştirme commit'i
-    olur ve ebeveynleri sırayla (WORKER_START, --base) olmalıdır. İşçi birleştirme yapmaz.
+    oluşturur (ebeveynleri sırayla <BASE> ve WORKER_START = 44bcf9038; kule önde — defterlerin yalnız-ekleme kuralı birinci ebeveyni esas alır); --base..HEAD içinde TAM BİR birleştirme commit'i
+    olur ve ebeveynleri sırayla (--base, WORKER_START) olmalıdır. İşçi birleştirme yapmaz.
 
---base      talimatın <BASE>'i (40 hane commit, zorunlu) = <EXPECTED_HEAD>^2 = bu betiği taşıyan kule commit'i. Kapsam
+--base      talimatın <BASE>'i (40 hane commit, zorunlu) = <EXPECTED_HEAD>^1 = bu betiği taşıyan kule commit'i. Kapsam
             tabanıdır: HEAD'in atası, HEAD'den farklı; taban..HEAD'de yalnız <EXPECTED_HEAD> = M birleştirmesi
-            (ebeveynler WORKER_START ve --base); betiğin blob'u tabanda ve HEAD'de aynı (birleştirme betiği tabandan alır, işçi
+            (ebeveynler --base ve WORKER_START); betiğin blob'u tabanda ve HEAD'de aynı (birleştirme betiği tabandan alır, işçi
             dalı betiği değiştirmez).
 
 --out-dir   run_record'un --out dizini (aynı yol; run_record onu önceden açar). Depo-göreli, normal yol,
@@ -51,7 +51,7 @@ ve geri alınır, bekleme sırasında ağaç sabotajlı kalmaz. Çocuk süreç o
 PYTHONDONTWRITEBYTECODE=1 (scripts/ altında __pycache__ izlenmeyen dosya bırakmaz).
   0  diff-scope.json · mongod-before.txt
         KAPSAM kapısı (AC-T10) --base..HEAD (`--no-renames`). Kapı: --base HEAD'in atası, HEAD'den farklı; taban..HEAD'de
-        tam bir birleştirme commit'i, ebeveynleri (WORKER_START, --base); betiğin blob'u --base'de ve HEAD'de aynı;
+        tam bir birleştirme commit'i, ebeveynleri (--base, WORKER_START); betiğin blob'u --base'de ve HEAD'de aynı;
         değişen her yol İzinli; yeni dosyalar (A) ve değişen dosyalar (M) listeyle birebir ve hepsi var;
         services/Diten.MdmService/tests altında yalnız yeni dosya (A); korunan dosyalar değişmedi (PROTECTED_UNCHANGED,
         Bl598IndexReadinessTests.cs ve MdmHttpHost.cs dahil); adı RecoveryRunner ile biten yeni dosya yok; dosya
@@ -1383,16 +1383,16 @@ def hold_lift_records(base: str) -> list:
 
 
 def scope_step(base_arg: str) -> None:
-    # Taban talimatın <BASE>'idir (--base, zorunlu) = <EXPECTED_HEAD>^2 = bu betiği taşıyan kule commit'i; betik tabanı
+    # Taban talimatın <BASE>'idir (--base, zorunlu) = <EXPECTED_HEAD>^1 = bu betiği taşıyan kule commit'i; betik tabanı
     # kendisi türetmez. v1.8: kule dağıtımdan önce işçi dalında <EXPECTED_HEAD> birleştirmesini oluşturur — taban..HEAD'de tam bir
-    # birleştirme commit'i olur; ebeveynleri sırayla (WORKER_START, taban) olmalıdır. Başka birleştirme yok.
+    # birleştirme commit'i olur; ebeveynleri sırayla (taban, WORKER_START) olmalıdır. Başka birleştirme yok.
     head = git("rev-parse", "HEAD").strip()
     code, out, _ = run(["git", "-C", str(ROOT), "rev-parse", "--verify", "--quiet", f"{base_arg}^{{commit}}"])
     base = out.strip() if code == 0 else ""
     base_is_ancestor = bool(base) and git_code("merge-base", "--is-ancestor", base, "HEAD") == 0
     merges = ([l for l in git("rev-list", "--merges", f"{base}..HEAD").splitlines() if l] if base_is_ancestor else [])
     merge_parents = {m: parents_of(m) for m in merges}
-    start_merge_ok = len(merges) == 1 and merge_parents[merges[0]] == [WORKER_START, base]
+    start_merge_ok = len(merges) == 1 and merge_parents[merges[0]] == [base, WORKER_START]
     base_ok = base_is_ancestor and base != head and start_merge_ok
     names, status, commits, checks = [], {}, [], {}
     script_blob_base = script_blob_head = None
@@ -1430,8 +1430,8 @@ def scope_step(base_arg: str) -> None:
           and bool(checks) and all(c["geçti"] for c in checks.values()))
     scope = {
         "head": head, "taban_argümanı": base_arg, "taban": base or None,
-        "taban_kuralı": "--base = talimatın <BASE>'i (= <EXPECTED_HEAD>^2, bu betiği taşıyan kule commit'i); HEAD'in atası, HEAD'den "
-                        "farklı; taban..HEAD'de tam bir birleştirme, ebeveynleri (WORKER_START, taban)",
+        "taban_kuralı": "--base = talimatın <BASE>'i (= <EXPECTED_HEAD>^1, bu betiği taşıyan kule commit'i); HEAD'in atası, HEAD'den "
+                        "farklı; taban..HEAD'de tam bir birleştirme, ebeveynleri (taban, WORKER_START)",
         "taban_ata": base_is_ancestor, "birleştirmeler": merge_parents,
         "başlangıç_birleştirmesi": {"işçi_başlangıcı": WORKER_START, "geçti": start_merge_ok},
         "commitler": commits, "değişen_yollar": {p: status[p] for p in names},
@@ -1790,7 +1790,7 @@ def ac_table() -> dict:
 # ── main ──────────────────────────────────────────────────────────────────────────────────────────────────────────
 def usage_problem(out: str, base: str) -> str | None:
     if not re.fullmatch(r"[0-9a-f]{40}", base or ""):
-        return "--base talimatın <BASE>'i olmalı (= <EXPECTED_HEAD>^2; 40 küçük onaltılık hane)"
+        return "--base talimatın <BASE>'i olmalı (= <EXPECTED_HEAD>^1; 40 küçük onaltılık hane)"
     if (not out or out.startswith("/") or "\\" in out or posixpath.normpath(out) != out or ".." in out.split("/")
             or not out.startswith(EVIDENCE_PREFIX) or out.rstrip("/") == EVIDENCE_PREFIX.rstrip("/")):
         return f"--out-dir {EVIDENCE_PREFIX} altında normal, depo-göreli bir koşu dizini olmalı (run_record --out)"
@@ -1908,7 +1908,7 @@ def main() -> int:
                                  description=f"MDM-0220-DL1 tek koşuluk kabul kanıtı (MOD-0220 §22 AC-T1…AC-T14; talimat "
                                              f"{TALIMAT}); öz-denetim: --self-check [REV]")
     ap.add_argument("--base", required=True,
-                    help="talimatın <BASE>'i = <EXPECTED_HEAD>^2 = bu betiği taşıyan kule commit'i (kapsam tabanı)")
+                    help="talimatın <BASE>'i = <EXPECTED_HEAD>^1 = bu betiği taşıyan kule commit'i (kapsam tabanı)")
     ap.add_argument("--out-dir", required=True)
     args = ap.parse_args()
 
@@ -1963,8 +1963,8 @@ def main() -> int:
     acs = ac_table()
     scope = STATE.get("scope")
     full = STATE.get("full")
-    gates = {"KAPSAM": {"ölçüt": "--base (<BASE> = <EXPECTED_HEAD>^2, kule commit'i) HEAD'in atası, HEAD'den farklı; taban..HEAD'de tek "
-                                 "birleştirme (ebeveynler WORKER_START, --base); taban..HEAD yalnız §22.3 İzinli yollar (yeni "
+    gates = {"KAPSAM": {"ölçüt": "--base (<BASE> = <EXPECTED_HEAD>^1, kule commit'i) HEAD'in atası, HEAD'den farklı; taban..HEAD'de tek "
+                                 "birleştirme (ebeveynler --base, WORKER_START); taban..HEAD yalnız §22.3 İzinli yollar (yeni "
                                  "A / değişen M birebir), tests altında yalnız yeni dosya, korunan dosyalar (Bl598 ve "
                                  "MdmHttpHost dahil) değişmedi, dosya denetimleri (tek AcceptedTrails girdisi, tek defter "
                                  "satırı, tek depo kaydı, Program.cs'te paket B.1 kapı çağrısı ve eski çağrı yok, denetleyicide "
