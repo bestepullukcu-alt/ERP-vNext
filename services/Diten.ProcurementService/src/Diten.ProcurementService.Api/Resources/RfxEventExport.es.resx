@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Title" xml:space="preserve"><value>Abastecimiento (RFQ/RFP)</value></data>
+  <data name="RfxId" xml:space="preserve"><value>ID RFx</value></data>
+  <data name="Type" xml:space="preserve"><value>Tipo</value></data>
+  <data name="RfxTitle" xml:space="preserve"><value>Título</value></data>
+  <data name="Status" xml:space="preserve"><value>Estado</value></data>
+  <data name="ClosesAt" xml:space="preserve"><value>Cierra el</value></data>
+  <data name="TypeRFQ" xml:space="preserve"><value>Solicitud de cotización (RFQ)</value></data>
+  <data name="TypeRFP" xml:space="preserve"><value>Solicitud de propuesta (RFP)</value></data>
+  <data name="TypeRFI" xml:space="preserve"><value>Solicitud de información (RFI)</value></data>
+  <data name="StatusDraft" xml:space="preserve"><value>Borrador</value></data>
+  <data name="StatusPublished" xml:space="preserve"><value>Publicado</value></data>
+  <data name="StatusEvaluating" xml:space="preserve"><value>En evaluación</value></data>
+  <data name="StatusAwarded" xml:space="preserve"><value>Adjudicado</value></data>
+  <data name="StatusCancelled" xml:space="preserve"><value>Cancelado</value></data>
+  <data name="StatusClosed" xml:space="preserve"><value>Cerrado</value></data>
+</root>

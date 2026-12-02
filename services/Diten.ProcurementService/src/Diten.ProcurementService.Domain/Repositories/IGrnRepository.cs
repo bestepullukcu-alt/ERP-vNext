@@ -13,6 +13,15 @@ public interface IGrnRepository
     /// <summary>Tenant+LE filtreli liste; opsiyonel poId + status filtresi.</summary>
     Task<IReadOnlyList<GoodsReceipt>> GetAllAsync(string? poId = null, GrnStatus? status = null, CancellationToken cancellationToken = default);
 
+    /// <summary>
+    /// WP-PROC-COMMON-01 DL-4 (MOD-0142 DL-5, AC-C3 / AC-C5 / AC-C7) — the server-mode page and the export read: counts and
+    /// rows from the tenant + company + live-record scope, then <paramref name="criteria"/>, ordered by a key of
+    /// <see cref="GrnListKeys.OrderBy"/> (then <c>_id</c>). A default body keeps the hand-written test doubles compiling;
+    /// the Mongo repository is the only implementation.
+    /// </summary>
+    Task<ServerListPage<GoodsReceipt>> ListPageAsync(GrnListCriteria criteria, ServerListOrder order, ServerListWindow window,
+        CancellationToken cancellationToken = default) => throw new NotSupportedException("Server-mode list: Mongo repository only.");
+
     /// <summary>İç Mongo Id ile getirir (tenant+LE filtreli).</summary>
     Task<GoodsReceipt?> GetByIdAsync(Guid id, CancellationToken cancellationToken = default);
 
@@ -88,4 +97,15 @@ public sealed class GrnIdempotencyKeyConflictException : Exception
     public GrnIdempotencyKeyConflictException(Exception? inner = null) : base("A goods receipt with this Idempotency-Key already exists.", inner)
     {
     }
+}
+
+/// <summary>WP-PROC-COMMON-01 DL-4 (MOD-0142 DL-5) — the list's filters: the purchase order (exact), the statuses (any of) and the search text.</summary>
+public sealed record GrnListCriteria(string? PoId, IReadOnlyCollection<GrnStatus> Statuses, string? Search);
+
+/// <summary>WP-PROC-COMMON-01 DL-4 (MOD-0142 DL-5) — the keys the list may be ordered by: the screen's sortable columns (<c>receivedAt</c> orders by the stored instant's ticks — the DateTimeOffset is a [ticks, offset] array).</summary>
+public static class GrnListKeys
+{
+    public const string Default = "grnId";
+
+    public static readonly IReadOnlyList<string> OrderBy = ["grnId", "poId", "receivedAt", "status"];
 }

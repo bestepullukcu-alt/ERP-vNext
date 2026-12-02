@@ -42,6 +42,29 @@ public sealed class InvoiceMatchRepository : IInvoiceMatchRepository
         return await _invoices.Find(filter).SortBy(x => x.InvoiceId).ToListAsync(cancellationToken);
     }
 
+    /// <summary>WP-PROC-COMMON-01 DL-4 (MOD-0143 DL-5): server-mode page / export read over <see cref="ExceptionTenantFilter"/>.</summary>
+    public Task<ServerListPage<MatchException>> ListPageAsync(MatchExceptionListCriteria criteria, ServerListOrder order, ServerListWindow window,
+        CancellationToken cancellationToken = default)
+    {
+        var filter = ServerListMongo.Search<MatchException>(criteria.Search, nameof(MatchException.ExceptionId), nameof(MatchException.InvoiceId), nameof(MatchException.PoId));
+        if (criteria.Reasons.Count > 0)
+            filter &= Builders<MatchException>.Filter.In(x => x.ReasonCode, criteria.Reasons);
+        if (criteria.Statuses.Count > 0)
+            filter &= Builders<MatchException>.Filter.In(x => x.Status, criteria.Statuses);
+
+        var element = order.Key switch
+        {
+            "exceptionId" => "ExceptionId",
+            "invoiceId" => "InvoiceId",
+            "poId" => "PoId",
+            "reasonCode" => "ReasonCode",
+            "status" => "Status",
+            _ => throw new ArgumentOutOfRangeException(nameof(order), order.Key, "Not a MatchException list key.")
+        };
+        return ServerListMongo.PageAsync(_exceptions, ExceptionTenantFilter(), filter, ServerListMongo.Sort<MatchException>(element, order.Descending),
+            window, cancellationToken);
+    }
+
     public async Task<Invoice?> GetByIdAsync(Guid id, CancellationToken cancellationToken = default)
     {
         var filter = Builders<Invoice>.Filter.And(
