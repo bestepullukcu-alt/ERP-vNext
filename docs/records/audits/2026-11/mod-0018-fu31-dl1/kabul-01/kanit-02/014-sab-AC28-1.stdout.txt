@@ -1,0 +1,45 @@
+{
+ "id": "AC28-1",
+ "ac": "AC-28 (1)",
+ "anchors": [
+  {
+   "file": "services/Diten.AuthService/src/Diten.AuthService.Application/Common/Services/EntitlementPermissionSyncService.cs",
+   "anchor_count": 1
+  },
+  {
+   "file": "services/Diten.AuthService/src/Diten.AuthService.Application/Common/Services/EntitlementPermissionSyncService.cs",
+   "anchor_count": 1
+  }
+ ],
+ "expect": [
+  "AC28_a_first_run_writes_3_role_created_and_57_granted"
+ ],
+ "red": {
+  "total": 78,
+  "executed": 78,
+  "passed": 70,
+  "failed": 8,
+  "notExecuted": 0,
+  "not_passed": [
+   "Diten.AuthService.Application.Tests.Roles.PutawayPickingPackingEntitlementSyncTests.AC28_a_first_run_writes_3_role_created_and_57_granted_rows_each_forwarded_once_and_a_replay_writes_nothing",
+   "Diten.AuthService.Application.Tests.Roles.PutawayPickingPackingEntitlementSyncTests.AC31_F2_a_throwing_forwarder_cannot_stop_the_setup_and_each_failure_is_a_warning",
+   "Diten.AuthService.Application.Tests.Roles.PutawayPickingPackingEntitlementSyncTests.AC31_case1_case2_central_log_down_or_unconfigured_the_setup_completes_with_local_rows_and_a_warning(kind: \"503\", warning: \"Audit forwarding got 503\")",
+   "Diten.AuthService.Application.Tests.Roles.PutawayPickingPackingEntitlementSyncTests.AC31_case1_case2_central_log_down_or_unconfigured_the_setup_completes_with_local_rows_and_a_warning(kind: \"unconfigured\", warning: \"Audit forwarding skipped\")",
+   "Diten.AuthService.Application.Tests.Roles.PutawayPickingPackingEntitlementSyncTests.AC31_case1_case2_central_log_down_or_unconfigured_the_setup_completes_with_local_rows_and_a_warning(kind: \"unreachable\", warning: \"Audit forwarding could not reach Platform\")",
+   "Diten.AuthService.Application.Tests.Roles.PutawayPickingPackingEntitlementSyncTests.AC31_case3_a_failed_local_granted_record_leaves_the_insert_and_the_completion_pass_records_it_late",
+   "Diten.AuthService.Application.Tests.Roles.PutawayPickingPackingEntitlementSyncTests.AC31_case3_a_failed_local_revoked_record_stops_the_delete_and_the_next_run_completes_under_the_same_id",
+   "Diten.AuthService.Application.Tests.Roles.PutawayPickingPackingEntitlementSyncTests.F4_the_first_run_records_pre_FU31_admin_and_viewer_rows_late_and_counts_them_apart"
+  ],
+  "rc": 1
+ },
+ "green": {
+  "total": 78,
+  "executed": 78,
+  "passed": 78,
+  "failed": 0,
+  "notExecuted": 0,
+  "not_passed": [],
+  "rc": 0
+ },
+ "tree_clean_after_restore": true
+}

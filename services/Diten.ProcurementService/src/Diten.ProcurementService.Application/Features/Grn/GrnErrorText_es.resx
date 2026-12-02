@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Grn.Error.Upstream" xml:space="preserve">
+    <value>La recepción no se pudo registrar en el inventario: {0}</value>
+  </data>
+  <data name="Grn.Error.VALIDATION_FAILED" xml:space="preserve">
+    <value>La solicitud de recepción no es válida.</value>
+  </data>
+  <data name="Grn.Error.NOT_FOUND" xml:space="preserve">
+    <value>No se encontró la recepción.</value>
+  </data>
+  <data name="Grn.Error.INVALID_STATE" xml:space="preserve">
+    <value>La recepción no está en un estado que permita esta acción.</value>
+  </data>
+  <data name="Grn.Error.UNAUTHORIZED" xml:space="preserve">
+    <value>Su sesión ha caducado. Inicie sesión de nuevo y reintente la recepción.</value>
+  </data>
+  <data name="Grn.Error.IDEMPOTENCY_KEY_REUSED" xml:space="preserve">
+    <value>Esta clave de solicitud ya se usó para otra recepción, otro usuario o una recepción eliminada.</value>
+  </data>
+  <data name="Grn.Error.UNKNOWN_LOCATION" xml:space="preserve">
+    <value>La ubicación no es una ubicación activa y almacenable de esta empresa bajo el almacén seleccionado.</value>
+  </data>
+  <data name="Grn.Error.LOCATION_MASTER_UNAVAILABLE" xml:space="preserve">
+    <value>Los registros de ubicación no se pueden leer ahora. Inténtelo de nuevo en breve.</value>
+  </data>
+  <data name="Grn.Error.INVENTORY_FORBIDDEN" xml:space="preserve">
+    <value>No tiene permiso para registrar movimientos de inventario o lotes para esta recepción.</value>
+  </data>
+  <data name="Grn.Error.CROSS_LE_FORBIDDEN" xml:space="preserve">
+    <value>El servicio de inventario rechazó la solicitud para esta empresa.</value>
+  </data>
+  <data name="Grn.Error.INVENTORY_UNAVAILABLE" xml:space="preserve">
+    <value>El servicio de inventario no está disponible. Guarde de nuevo sin cambios o reintente la recepción desde su detalle.</value>
+  </data>
+  <data name="Grn.Error.LOT_RESOLUTION_FAILED" xml:space="preserve">
+    <value>No se pudo identificar el lote existente con este número.</value>
+  </data>
+  <data name="Grn.Error.GRN_POSTING_UNCERTAIN" xml:space="preserve">
+    <value>La recepción no se pudo completar. Guarde de nuevo sin cambios o reinténtela desde su detalle.</value>
+  </data>
+  <data name="Grn.Error.GRN_POSTING_IN_PROGRESS" xml:space="preserve">
+    <value>Esta recepción se está procesando. Inténtelo de nuevo en unos segundos.</value>
+  </data>
+  <data name="Grn.Error.GRN_COMPENSATION_BLOCKED" xml:space="preserve">
+    <value>Parte de la recepción quedó en el inventario porque se rechazó la reversión. Un usuario autorizado para revertir debe resolverlo.</value>
+  </data>
+  <data name="Grn.Error.GRN_POSTING_ATTEMPTS_EXHAUSTED" xml:space="preserve">
+    <value>Esta recepción alcanzó el número máximo de intentos de registro.</value>
+  </data>
+</root>

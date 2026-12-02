@@ -1,0 +1,30 @@
+{
+ "id": "AC-20",
+ "expect_prefix": "AC20_",
+ "apply_check_rc": 0,
+ "revert_rc": 0,
+ "red": {
+  "total": 48,
+  "executed": 48,
+  "passed": 44,
+  "failed": 4,
+  "notExecuted": 0,
+  "not_passed": [
+   "Diten.AuthService.Application.Tests.Authorization.Q10aViewerOutboundReadRetractionPlanTests.AC20_the_plan_and_IsCandidate_take_only_the_putaway_sourced_module_grant",
+   "Diten.AuthService.Application.Tests.Authorization.Q10aViewerOutboundReadRetractionPlanTests.D1_IsCandidate_ignores_ascii_case_only_and_takes_system_but_never_another_key",
+   "Diten.AuthService.Application.Tests.Authorization.Q10aViewerOutboundReadRetractionRunnerTests.AC20_a_tenant_with_only_the_putaway_module_row_is_retracted_other_sources_get_no_audit_row",
+   "Diten.AuthService.Application.Tests.Authorization.Q10aViewerOutboundReadRetractionRunnerTests.D4_3b_the_filter_is_anchored_a_code_that_only_contains_the_module_code_is_refused"
+  ],
+  "rc": 1
+ },
+ "green": {
+  "total": 48,
+  "executed": 48,
+  "passed": 48,
+  "failed": 0,
+  "notExecuted": 0,
+  "not_passed": [],
+  "rc": 0
+ },
+ "tree_clean_after_revert": true
+}

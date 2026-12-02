@@ -1,0 +1,35 @@
+{
+ "id": "AC1-de",
+ "ac": "AC-1 (de)",
+ "anchors": [
+  {
+   "file": "services/Diten.AuthService/src/Diten.AuthService.Domain/Authorization/DefaultRolePermissionTemplate.cs",
+   "anchor_count": 1
+  }
+ ],
+ "expect": [
+  "FU31_AC1_default_Viewer_template"
+ ],
+ "red": {
+  "total": 43,
+  "executed": 43,
+  "passed": 41,
+  "failed": 2,
+  "notExecuted": 0,
+  "not_passed": [
+   "Diten.AuthService.Application.Tests.Roles.DefaultRolePermissionTemplateTests.FU31_AC1_default_Viewer_template_excludes_the_outbound_read_and_keeps_the_other_four_warehouse_reads",
+   "Diten.AuthService.Application.Tests.Roles.DefaultRolePermissionTemplateTests.Viewer_baseline_excludes_exact_Product_Item_Sku_Master_entitlement_permissions"
+  ],
+  "rc": 1
+ },
+ "green": {
+  "total": 43,
+  "executed": 43,
+  "passed": 43,
+  "failed": 0,
+  "notExecuted": 0,
+  "not_passed": [],
+  "rc": 0
+ },
+ "tree_clean_after_restore": true
+}

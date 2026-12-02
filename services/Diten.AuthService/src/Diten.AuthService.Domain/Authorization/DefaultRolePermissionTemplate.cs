@@ -164,7 +164,23 @@ public static class DefaultRolePermissionTemplate
             // Viewer receives these two read keys through the product module's entitlement — never from the general
             // read baseline (a tenant without the module must not get them).
             "mdm.items.read",
-            "mdm.product-master.read"
+            "mdm.product-master.read",
+            // MOD-0018-FU31 (MOD-0178 AC-76, Q-10a): the outbound read carries the ship-to name and address (personal
+            // data). A NEW default Viewer never receives it from the template; the depot roles get it through the
+            // PUTAWAY-PICKING-PACKING entitlement profile. The other warehouse.*.read keys stay in the read baseline.
+            "warehouse.outbound-shipments.read"
+        };
+
+    /// <summary>
+    /// MOD-0018-FU31 — keys NO module entitlement sync ever grants to the Viewer role (neither the general Admin/Viewer
+    /// loop nor any special profile's Viewer plan), whatever module declares them. Keep this list EXACT: one key.
+    /// <see cref="SelectFor"/> deliberately does not read it — the template rule stays bound to
+    /// <see cref="EntitlementOnlyViewerPermissions"/> alone, so removing the key there is visible on its own.
+    /// </summary>
+    public static readonly IReadOnlySet<string> ViewerAutoGrantExcludedPermissions =
+        new HashSet<string>(StringComparer.OrdinalIgnoreCase)
+        {
+            "warehouse.outbound-shipments.read"
         };
 
     /// <summary>

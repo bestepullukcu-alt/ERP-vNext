@@ -568,6 +568,12 @@
   <data name="RoleName_Admin" xml:space="preserve"><value>Administrator</value></data>
   <data name="RoleName_Viewer" xml:space="preserve"><value>Viewer</value></data>
   <data name="RoleName_ReadOnly" xml:space="preserve"><value>Read Only</value></data>
+  <data name="RoleName_WarehouseSupervisor" xml:space="preserve"><value>Warehouse Supervisor</value></data>
+  <data name="RoleName_ShippingPlanner" xml:space="preserve"><value>Shipping Planner</value></data>
+  <data name="RoleName_WarehouseOperator" xml:space="preserve"><value>Warehouse Operator</value></data>
+  <data name="RoleDescription_WarehouseSupervisor" xml:space="preserve"><value>Manages all warehouse tasks, location roles, outbound shipments and packages, including integrity resolution.</value></data>
+  <data name="RoleDescription_ShippingPlanner" xml:space="preserve"><value>Plans and releases outbound shipments and reads packages; sees the ship-to address.</value></data>
+  <data name="RoleDescription_WarehouseOperator" xml:space="preserve"><value>Confirms putaway and pick tasks and packs; does not see the ship-to address.</value></data>
   <data name="WorkCenterNextMenu" xml:space="preserve">
     <value>Work Center (Next)</value>
   </data>
@@ -934,6 +940,7 @@
   <data name="Perm.Entity.PACKAGES" xml:space="preserve"><value>Packages</value></data>
   <data name="Perm.Entity.ACTIVITY" xml:space="preserve"><value>Activity Trace</value></data>
   <data name="Perm.Entity.INTEGRATIONMONITOR" xml:space="preserve"><value>Integration Monitor</value></data>
+  <data name="Perm.Entity.PRODUCTMASTER" xml:space="preserve"><value>Product Master Data</value></data>
   <data name="Nav.Page.PRODUCTS" xml:space="preserve"><value>Products</value></data>
   <data name="Nav.Page.ACCOUNT" xml:space="preserve"><value>Account</value></data>
   <data name="Nav.Page.CAMPAIGN" xml:space="preserve"><value>Campaign</value></data>

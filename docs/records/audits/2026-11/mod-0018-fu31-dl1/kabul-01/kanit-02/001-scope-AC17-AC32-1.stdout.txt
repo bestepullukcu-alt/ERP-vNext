@@ -1,0 +1,13 @@
+{
+ "head": "3cce9806ebecc2e8ea076d0a87ddca0abfaf2051",
+ "base": "603802760e1cb51eff6e581a1138f7545daa13e3",
+ "evidence_dir": "docs/records/audits/2026-11/mod-0018-fu31-dl1/kabul-01/",
+ "allowed": 39,
+ "code_changed": 39,
+ "changed_not_allowed": [],
+ "allowed_not_changed": [],
+ "other_changes_outside_evidence_dir": [],
+ "diff_check_rc": 0,
+ "diff_check_out": "",
+ "ac32_1_minus_lines": []
+}

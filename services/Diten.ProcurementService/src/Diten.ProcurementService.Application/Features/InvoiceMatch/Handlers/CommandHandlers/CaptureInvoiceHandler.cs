@@ -7,6 +7,7 @@ using MediatR;
 using InvoiceEntity = Diten.ProcurementService.Domain.Entities.Invoice;
 using InvoiceLineEntity = Diten.ProcurementService.Domain.Entities.InvoiceLine;
 using InvoiceStatusEnum = Diten.ProcurementService.Domain.Entities.InvoiceStatus;
+using SupplierTransactionGuard = Diten.ProcurementService.Application.Features.Supplier.SupplierTransactionGuard;
 
 namespace Diten.ProcurementService.Application.Features.InvoiceMatch.Handlers.CommandHandlers;
 
@@ -87,6 +88,12 @@ public sealed class CaptureInvoiceHandler : IRequestHandler<CaptureInvoiceComman
         if (knownSuppliers.All(s => !string.Equals(s.SupplierId, supplierId, StringComparison.Ordinal)))
         {
             return Response<InvoiceDto>.Fail("UNKNOWN_REFERENCE", 404);
+        }
+
+        // ── MOD-0140 DL-6: ilişkisi Active olmayan tedarikçiye yeni işlem yok → 422 (kural tek yerde) ──
+        if (SupplierTransactionGuard.RejectIfAnyNotTransactable<InvoiceDto>(knownSuppliers) is { } notTransactable)
+        {
+            return notTransactable;
         }
 
         // ── PO (0141) consume — fail-closed: bilinmeyen PO → 404 UNKNOWN_REFERENCE ──

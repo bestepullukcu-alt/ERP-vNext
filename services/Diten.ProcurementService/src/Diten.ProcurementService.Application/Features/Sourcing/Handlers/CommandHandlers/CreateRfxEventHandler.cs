@@ -5,6 +5,7 @@ using Diten.ProcurementService.Domain.Entities;
 using Diten.ProcurementService.Domain.Repositories;
 using Diten.Shared.Core;
 using MediatR;
+using SupplierTransactionGuard = Diten.ProcurementService.Application.Features.Supplier.SupplierTransactionGuard;
 
 namespace Diten.ProcurementService.Application.Features.Sourcing.Handlers.CommandHandlers;
 
@@ -75,6 +76,12 @@ public sealed class CreateRfxEventHandler : IRequestHandler<CreateRfxEventComman
             if (invited.Any(id => !knownSet.Contains(id)))
             {
                 return Response<RfxEventDto>.Fail("UNKNOWN_REFERENCE", 404);
+            }
+
+            // ── MOD-0140 DL-6: davetlilerden biri bile Active değilse bütün istek 422 (kısmi davet listesi yazılmaz) ──
+            if (SupplierTransactionGuard.RejectIfAnyNotTransactable<RfxEventDto>(knownSuppliers) is { } notTransactable)
+            {
+                return notTransactable;
             }
         }
 

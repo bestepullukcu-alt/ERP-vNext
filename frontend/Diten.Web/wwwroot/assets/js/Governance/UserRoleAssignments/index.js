@@ -144,7 +144,9 @@ const UserRoleAssignments = (function () {
         if (role.name) codeEl.textContent = role.name; else codeEl.remove();
 
         const desc = node.querySelector('.ura-role-desc');
-        if (role.description) desc.textContent = role.description; else desc.remove();
+        // MOD-0018-FU31 — a SYSTEM role's description is localized from its CODE like its name; custom roles keep theirs.
+        const description = (role.isSystem && L.RoleDescriptions && L.RoleDescriptions[role.name]) || role.description;
+        if (description) desc.textContent = description; else desc.remove();
 
         node.querySelector('.ura-role-permcount-text').textContent = fmt(L.PermissionCountFormat, permCount(role));
 

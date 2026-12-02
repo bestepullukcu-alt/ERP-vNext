@@ -1,0 +1,29 @@
+{
+ "id": "D-4d-i",
+ "expect_prefix": "D4d_",
+ "apply_check_rc": 0,
+ "revert_rc": 0,
+ "red": {
+  "total": 48,
+  "executed": 48,
+  "passed": 45,
+  "failed": 3,
+  "notExecuted": 0,
+  "not_passed": [
+   "Diten.AuthService.Application.Tests.Authorization.Q10aViewerOutboundReadRetractionRunnerTests.AC18_off_reads_nothing_dryrun_writes_nothing_apply_retracts_the_viewer_rows_audit_first_and_a_replay_is_a_no_op",
+   "Diten.AuthService.Application.Tests.Authorization.Q10aViewerOutboundReadRetractionRunnerTests.D4_3b_the_filter_is_anchored_a_code_that_only_contains_the_module_code_is_refused",
+   "Diten.AuthService.Application.Tests.Authorization.Q10aViewerOutboundReadRetractionRunnerTests.D4d_the_soft_delete_filter_refuses_a_manual_row_and_another_modules_row_that_a_broken_plan_takes"
+  ],
+  "rc": 1
+ },
+ "green": {
+  "total": 48,
+  "executed": 48,
+  "passed": 48,
+  "failed": 0,
+  "notExecuted": 0,
+  "not_passed": [],
+  "rc": 0
+ },
+ "tree_clean_after_revert": true
+}

@@ -71,4 +71,55 @@ public sealed class RoleAuditRecorder : IRoleAuditRecorder
             _logger.LogWarning(ex, "Role audit forwarding failed for {EventName}. The local audit row stands.", eventName);
         }
     }
+
+    /// <summary>
+    /// MOD-0018-FU31 — see <see cref="IRoleAuditRecorder.RecordOnceAsync"/>. The local row is certain (its failure reaches the
+    /// caller); the Platform forward is best effort and happens only when this call wrote the local row. The forwarded body is
+    /// the metadata as given (a late completion carries its own <c>recordedLate</c> / <c>occurredAt</c>).
+    /// </summary>
+    public async Task<bool> RecordOnceAsync(
+        Guid auditId,
+        string eventName,
+        Guid tenantId,
+        Guid roleId,
+        IReadOnlyDictionary<string, object?> metadata,
+        CancellationToken ct = default)
+    {
+        var local = new Dictionary<string, object?>(StringComparer.Ordinal) { ["roleId"] = roleId };
+        foreach (var (key, value) in metadata) local[key] = value;
+
+        // Local first and NOT guarded: a change without its local record must not stand.
+        if (!await _localAudit.RecordOnceAsync(auditId, eventName, tenantId, local, ct))
+        {
+            return false; // already recorded (and forwarded, best effort) by the call that wrote it
+        }
+
+        if (!RoleAuditEvents.Operations.TryGetValue(eventName, out var operation))
+        {
+            _logger.LogError("Role audit event {EventName} has no Platform operation; not forwarded.", eventName);
+            return true;
+        }
+
+        try
+        {
+            await _forwarder.ForwardAsync(
+                new PlatformAuditEvent(
+                    eventName,
+                    tenantId,
+                    RoleAuditEvents.EntityType,
+                    roleId,
+                    operation,
+                    RoleAuditEvents.OutcomeSucceeded,
+                    metadata,
+                    null,
+                    null),
+                ct);
+        }
+        catch (Exception ex)
+        {
+            _logger.LogWarning(ex, "Role audit forwarding failed for {EventName}. The local audit row stands.", eventName);
+        }
+
+        return true;
+    }
 }

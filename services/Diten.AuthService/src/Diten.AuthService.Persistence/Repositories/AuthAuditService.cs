@@ -48,4 +48,20 @@ public sealed class AuthAuditService : IAuthAuditService
             throw;
         }
     }
+
+    // MOD-0018-FU31 (decision 08) — read members only; tenant-bounded, no new index, schema or registration.
+    public async Task<bool> ExistsAsync(Guid auditId, Guid tenantId, CancellationToken ct = default)
+    {
+        var filter = Builders<AuthAuditLog>.Filter.Eq(x => x.Id, auditId)
+                     & Builders<AuthAuditLog>.Filter.Eq(x => x.TenantId, tenantId);
+        return await _collection.CountDocumentsAsync(filter, new CountOptions { Limit = 1 }, ct) == 1;
+    }
+
+    public async Task<IReadOnlyList<AuthAuditLog>> ListByEventAsync(string eventName, Guid tenantId, CancellationToken ct = default)
+    {
+        if (tenantId == Guid.Empty) throw new ArgumentException("A tenant is required.", nameof(tenantId));
+        var filter = Builders<AuthAuditLog>.Filter.Eq(x => x.EventName, eventName)
+                     & Builders<AuthAuditLog>.Filter.Eq(x => x.TenantId, tenantId);
+        return await _collection.Find(filter).SortBy(x => x.OccurredAt).ToListAsync(ct);
+    }
 }

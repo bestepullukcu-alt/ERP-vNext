@@ -21,6 +21,12 @@ public static class RoleAuditEvents
     public const string PermissionGranted = "role_permission_granted";
     public const string PermissionRevoked = "role_permission_revoked";
 
+    /// <summary>
+    /// MOD-0018-FU31 (MOD-0178 r27 AC-76 (f)) — the entitlement sync left a dedicated depot system role unprovisioned because
+    /// the tenant already has a NON-system role of that name; the entity is that custom role, which was not touched.
+    /// </summary>
+    public const string ProvisioningSkipped = "role_provisioning_skipped";
+
     public const string EntityType = "Role";
 
     // Platform AuditOperation values.
@@ -29,6 +35,7 @@ public static class RoleAuditEvents
     private const int OperationDelete = 3;
     private const int OperationAssign = 8;
     private const int OperationRevoke = 9;
+    private const int OperationExecute = 15;
 
     /// <summary>Platform AuditOutcome.Succeeded — only completed mutations are audited here.</summary>
     public const int OutcomeSucceeded = 1;
@@ -40,6 +47,7 @@ public static class RoleAuditEvents
         [Updated] = OperationUpdate,
         [Deleted] = OperationDelete,
         [PermissionGranted] = OperationAssign,
-        [PermissionRevoked] = OperationRevoke
+        [PermissionRevoked] = OperationRevoke,
+        [ProvisioningSkipped] = OperationExecute
     };
 }

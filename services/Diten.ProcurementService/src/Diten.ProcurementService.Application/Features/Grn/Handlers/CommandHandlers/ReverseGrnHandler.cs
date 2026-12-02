@@ -8,82 +8,140 @@ using GrnStatusEnum = Diten.ProcurementService.Domain.Entities.GrnStatus;
 namespace Diten.ProcurementService.Application.Features.Grn.Handlers.CommandHandlers;
 
 /// <summary>
-/// reverseGrn (ASSUMPTION-GRN-02). GRN kaydı EDIT EDİLMEZ; her satır için INVENTORY REVERSAL hareketi post edilir
-/// (append-only, DEC-INV-07) ve Status → Reversed olur. Yalnız Posted reverse edilebilir (aksi 409 INVALID_STATE).
-/// Cross-tenant/LE → 404 (repository null). Idempotency-Key ile idempotent: aynı key ile replay → ikinci REVERSAL
-/// hareketi YOK. Balance düzeltmesi INVENTORY'de (MOD-0173); GRN yalnız reverse transaction referansını günceller.
+/// reverseGrn (ASSUMPTION-GRN-02). Only a <c>Posted</c> GRN is reversed (otherwise 409 <c>INVALID_STATE</c> — a Draft in any
+/// posting state and a <c>ManuallyResolved</c> one included). Cross-tenant/LE → 404.
+///
+/// <para>MOD-0142-FU01 DL-1 gives this command the shared rules only: the lease (a second reverse of the same GRN while one
+/// runs → 409 <c>GRN_POSTING_IN_PROGRESS</c>; renewed before every INVENTORY call), the deleted-in-a-race answer (WP F-3:
+/// 404 <c>NOT_FOUND</c>, this endpoint has no create key), <c>PostingState</c> staying <c>Completed</c> (WP F-4), a stable
+/// <c>ReverseStartedAt</c> and the central-audit row in the final write. The REVERSAL ENVELOPE INVENTORY requires
+/// (<c>MOD-0173 / REVERSAL / original transactionId</c>), the per-line <c>ReversalTransactionId</c> and the partial-reverse
+/// continuation are DL-2 (AC-9) — until then the movement keeps today's GRN envelope.</para>
 /// </summary>
 public sealed class ReverseGrnHandler : IRequestHandler<ReverseGrnCommand, Response<GrnResponseDto>>
 {
     private readonly IGrnRepository _repository;
     private readonly IInventoryPostingClient _inventoryClient;
+    private readonly IUpstreamCallContext _context;
+    private readonly GrnPostingOptions _options;
+    private readonly TimeProvider _clock;
 
-    public ReverseGrnHandler(IGrnRepository repository, IInventoryPostingClient inventoryClient)
+    public ReverseGrnHandler(
+        IGrnRepository repository,
+        IInventoryPostingClient inventoryClient,
+        IUpstreamCallContext context,
+        GrnPostingOptions options,
+        TimeProvider clock)
     {
         _repository = repository;
         _inventoryClient = inventoryClient;
+        _context = context;
+        _options = options;
+        _clock = clock;
     }
 
     public async Task<Response<GrnResponseDto>> Handle(ReverseGrnCommand request, CancellationToken cancellationToken)
     {
-        var entity = await _repository.GetByGrnIdAsync(request.GrnId, cancellationToken);
-        if (entity is null)
+        var found = await _repository.GetByGrnIdAsync(request.GrnId, cancellationToken);
+        if (found is null)
         {
             return Response<GrnResponseDto>.Fail("UNKNOWN_GRN", 404);
         }
 
-        // Idempotent replay: aynı reverse key + zaten Reversed → mevcut kaydı döner (ikinci REVERSAL yok).
+        // Idempotent replay: the same reverse key on an already Reversed GRN → the record (no second REVERSAL).
         if (!string.IsNullOrWhiteSpace(request.IdempotencyKey)
-            && entity.Status == GrnStatusEnum.Reversed
-            && string.Equals(entity.ReverseIdempotencyKey, request.IdempotencyKey, StringComparison.Ordinal))
+            && found.Status == GrnStatusEnum.Reversed
+            && string.Equals(found.ReverseIdempotencyKey, request.IdempotencyKey, StringComparison.Ordinal))
         {
-            return Response<GrnResponseDto>.Success(GrnMapping.ToDto(entity));
+            return Response<GrnResponseDto>.Success(GrnMapping.ToDto(found));
         }
 
-        // Yalnız Posted reverse edilebilir (MOD-0142 §16).
-        if (entity.Status != GrnStatusEnum.Posted)
+        if (found.Status != GrnStatusEnum.Posted)
         {
-            return Response<GrnResponseDto>.Fail("INVALID_STATE", 409);
+            return Fail(GrnErrorCodes.InvalidState, 409);
         }
 
+        // The lease (§8.2 step 2b): one worker per GRN.
+        var entity = await _repository.TryAcquireClaimAsync(found.Id, found.Version, _clock.GetUtcNow(), LeaseEnd(), cancellationToken);
+        if (entity is null)
+        {
+            var again = await _repository.GetByIdIncludingDeletedAsync(found.Id, cancellationToken);
+            return again is { IsDeleted: true }
+                ? Fail(GrnErrorCodes.NotFound, 404)
+                : Fail(GrnErrorCodes.PostingInProgress, 409);
+        }
+
+        var token = entity.ClaimToken!;
         var reverseKey = string.IsNullOrWhiteSpace(request.IdempotencyKey)
             ? entity.GrnId + ":reverse"
             : request.IdempotencyKey!;
 
+        // Written once (UTC, whole milliseconds): the REVERSAL's dates do not change between tries.
+        entity.ReverseStartedAt ??= GrnClock.NowMs(_clock);
+
         for (var i = 0; i < entity.Lines.Count; i++)
         {
             var line = entity.Lines[i];
-            // INVENTORY REVERSAL — düzeltme yalnız yeni hareketle (GRN edit edilmez).
+
+            // The renewal right before the call; it also persists ReverseStartedAt on the first pass.
+            entity.ClaimExpiresAt = LeaseEnd();
+            if (!await _repository.SaveClaimedAsync(entity, entity.Version, token, enlistCentralAudit: false, cancellationToken))
+            {
+                return Fail(GrnErrorCodes.PostingUncertain, 503);
+            }
+
+            // DL-2 replaces this envelope with INVENTORY's REVERSAL envelope (AC-9).
             var movement = new InventoryMovementRequest(
                 IdempotencyKey: $"{reverseKey}#{i}",
                 MovementType: InventoryMovementTypes.Reversal,
                 ItemId: line.ItemId,
                 SkuId: line.SkuId,
                 SkuLevel: line.SkuLevel.ToString(),
-                WarehouseId: entity.WarehouseId,
-                LocationId: entity.LocationId,
                 Quantity: line.Quantity,
                 UomId: line.UomId,
-                LotNumber: line.LotNumber,
-                SerialIds: line.SerialIds,
-                ToStockStatus: line.ToStockStatus.ToString(),
                 SourceModule: GrnMovementSource.SourceModule,
                 SourceType: GrnMovementSource.SourceType,
                 SourceDocumentId: entity.GrnId,
+                TransactionDate: entity.ReverseStartedAt.Value,
+                PostingDate: entity.ReverseStartedAt.Value,
+                ToWarehouseId: entity.WarehouseId,
+                ToLocationId: entity.LocationId,
+                ToStockStatus: line.ToStockStatus.ToString(),
+                LotId: line.LotId,
+                SerialIds: line.SerialIds,
                 SourceLineId: line.PoLineId);
 
-            await _inventoryClient.PostMovementAsync(movement, cancellationToken);
+            var outcome = await _inventoryClient.PostMovementAsync(movement, cancellationToken);
+            if (outcome.Kind != UpstreamOutcomeKind.Success)
+            {
+                // The GRN stays Posted; the lease is given back.
+                entity.ClaimToken = null;
+                entity.ClaimExpiresAt = null;
+                await _repository.SaveClaimedAsync(entity, entity.Version, token, enlistCentralAudit: false, cancellationToken);
+                return outcome.Kind switch
+                {
+                    UpstreamOutcomeKind.Rejected when outcome.HttpStatus == 403 => Fail(GrnErrorCodes.InventoryForbidden, 403),
+                    UpstreamOutcomeKind.Rejected => Fail(outcome.ErrorCode ?? GrnErrorCodes.UpstreamRejected, 422),
+                    UpstreamOutcomeKind.Unauthorized => Fail(GrnErrorCodes.Unauthorized, 401),
+                    UpstreamOutcomeKind.Unavailable => Fail(outcome.ErrorCode ?? GrnErrorCodes.PostingUncertain, 503),
+                    _ => Fail(GrnErrorCodes.PostingUncertain, 503)
+                };
+            }
         }
 
+        // WP F-4: PostingState is not touched (it stays Completed); the reverse shows as Status + ReverseStartedAt.
         entity.Status = GrnStatusEnum.Reversed;
         entity.ReverseIdempotencyKey = reverseKey;
+        entity.ClaimToken = null;
+        entity.ClaimExpiresAt = null;
 
-        var ok = await _repository.UpdateAsync(entity, entity.Version, cancellationToken);
-        if (!ok)
-        {
-            return Response<GrnResponseDto>.Fail("CONFLICT", 409);
-        }
-
-        return Response<GrnResponseDto>.Success(GrnMapping.ToDto(entity));
+        // The final write and the central-audit row in ONE transaction (AC-24).
+        return await _repository.SaveClaimedAsync(entity, entity.Version, token, enlistCentralAudit: true, cancellationToken)
+            ? Response<GrnResponseDto>.Success(GrnMapping.ToDto(entity))
+            : Fail(GrnErrorCodes.PostingUncertain, 503);
     }
+
+    private DateTimeOffset LeaseEnd() => _clock.GetUtcNow().AddSeconds(_options.PostingLeaseSeconds);
+
+    private Response<GrnResponseDto> Fail(string code, int status) => GrnFailure.Of<GrnResponseDto>(code, status, _context.Language);
 }

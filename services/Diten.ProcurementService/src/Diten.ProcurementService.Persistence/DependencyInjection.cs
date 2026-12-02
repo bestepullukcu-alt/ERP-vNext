@@ -71,16 +71,13 @@ public static class DependencyInjection
         // Varsayılan permissive (hard-fail etmez); gerçek 0290 gateway'i bağlanınca bu kayıt değiştirilir.
         services.AddSingleton<IProductReferenceValidator, PermissiveProductReferenceValidator>();
 
-        // INVENTORY (MOD-0173) posting seam — progressive integration (0173 bu dilimde bağlı değil). Varsayılan
-        // MockInventoryPostingClient deterministik transactionId üretir (çalışan 0173 GEREKMEZ); gerçek HTTP client
-        // sonraki wiring — bu kayıt değiştirilir, GRN kodu DEĞİŞMEZ (contract sınırı, AD-2/§8). Shadow stock YOK:
-        // stok yalnız INVENTORY POST /movements ile artar; GRN yalnız dönen inventoryTransactionId referansını saklar.
-        services.AddSingleton<IInventoryPostingClient, MockInventoryPostingClient>();
+        // INVENTORY / TRACE / LOCATION seams (MOD-0142-FU01): registered by Infrastructure
+        // (InventoryModeRegistration.AddGrnInventoryIntegration, Inventory:Mode = Http | Mock) — no mock is registered here.
 
         // TOLERANCE POLICY (MOD-0143) seam — 3-way match toleransı POLICY-DRIVEN (ASSUMPTION-P2P-01). Varsayılan
         // ZeroToleranceMatchPolicy: eşikler (0) BU SEAM'DE yaşar, match mantığında DEĞİL; herhangi bir sapma →
         // exception (fail-closed). Gerçek Finance/EA tolerans policy servisi bağlanınca yalnız bu kayıt değişir,
-        // runThreeWayMatch kodu DEĞİŞMEZ. IProductReferenceValidator / IInventoryPostingClient deseninin aynısı.
+        // runThreeWayMatch kodu DEĞİŞMEZ. IProductReferenceValidator deseninin aynısı.
         services.AddSingleton<IMatchTolerancePolicy, ZeroToleranceMatchPolicy>();
 
         services.AddScoped<IModuleSeedDataInitializer, NoOpModuleSeedDataInitializer>();

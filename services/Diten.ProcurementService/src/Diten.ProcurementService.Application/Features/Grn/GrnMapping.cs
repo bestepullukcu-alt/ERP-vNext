@@ -14,5 +14,6 @@ internal static class GrnMapping
         e.Lines.Select(l => new GrnLineResultDto(l.PoLineId, l.InventoryTransactionId, l.LotId, l.Quantity)).ToList(),
         e.ReceivedAt,
         e.Version,
-        GrnContract.Version);
+        GrnContract.Version,
+        e.EffectivePostingState());
 }

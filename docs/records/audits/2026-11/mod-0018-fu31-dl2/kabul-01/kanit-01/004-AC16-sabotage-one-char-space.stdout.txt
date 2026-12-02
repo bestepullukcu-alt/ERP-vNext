@@ -1,0 +1,4 @@
+dangling commit fd669593a0aacc422d5d9dd081481cadf4560fa0
+PACK-APPROVAL v1 — execution/domains/platform-shared-services/module-packs/MOD-0018-FU31-warehouse-outbound-shipment-read-viewer-exclusion.md @ fd669593a0aacc422d5d9dd081481cadf4560fa0 · dal onayı okuması (S-115)
+sonuç: paket onaydan sonra değişti (2 satır) — yeniden onay gerekli
+çıkış: 1

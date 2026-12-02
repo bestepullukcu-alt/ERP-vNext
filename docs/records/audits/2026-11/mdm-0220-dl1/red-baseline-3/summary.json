@@ -1,0 +1,306 @@
+{
+ "betik": "execution/domains/master-data-management/work-packs/scripts/mdm_0220_dl1_accept.py",
+ "betik_sha256": "39a68e8f3ad83439ab2df0bfd1d446931d77b169bd7f64790bbc9ee49a669dd2",
+ "out_dir": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-3",
+ "çıkış": 2,
+ "sonuç": "DURUR — çapa yok: sabotaj S2, services/Diten.MdmService/src/Diten.MdmService.Application/Features/LegalEntity/LegalEntityModels.cs dosyada 0 kez (tam 1 olmalı): 'bool Referenceable,\\n    string ApprovalStatus);' (+3 sabotajda daha; anchors.json)",
+ "yük": [
+  {
+   "adım": "taban app",
+   "yük_1dk": 7.61
+  },
+  {
+   "adım": "taban api",
+   "yük_1dk": 10.19
+  }
+ ],
+ "adımlar": {
+  "kapsam": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-3/diff-scope.json",
+  "taban": {
+   "özet": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-3/tests-summary.json",
+   "yeşil": {
+    "app": false,
+    "api": false
+   }
+  },
+  "çapa_ön_denetimi": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-3/anchors.json",
+  "sabotaj": null,
+  "son": null,
+  "known_failures": null,
+  "ac_t5": null,
+  "mongod": {
+   "önce": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-3/mongod-before.txt",
+   "sonra": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-3/mongod-after.txt"
+  }
+ },
+ "ac": {
+  "AC-T1": {
+   "ölçüt": "Active varlıkta approvalStatus = ApprovalStatus büyük harfle, dört değer (işleyici + HTTP); S4 kırmızı",
+   "sonuç": "ölçülmedi",
+   "kanıt": [
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-3/tests-app.trx",
+     "test": "LegalEntityLookupApprovalStatusTests.Active_entity_returns_approval_status_in_upper_case",
+     "özet": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-3/tests-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-3/tests-api.trx",
+     "test": "LegalEntityLookupValidationHttpTests.Lookup_validation_carries_approval_status_over_http",
+     "özet": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-3/tests-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-3/tests-final-app.trx",
+     "test": "LegalEntityLookupApprovalStatusTests.Active_entity_returns_approval_status_in_upper_case",
+     "özet": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-3/tests-final-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-3/tests-final-api.trx",
+     "test": "LegalEntityLookupValidationHttpTests.Lookup_validation_carries_approval_status_over_http",
+     "özet": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-3/tests-final-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-3/sabotage-summary.json",
+     "satır": "sabotajlar[S4].tuttu"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-3/sabotage-S4-app.trx",
+     "test": "outcome=Failed: LegalEntityLookupApprovalStatusTests.Active_entity_returns_approval_status_in_upper_case"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-3/sabotage-S4-api.trx",
+     "test": "outcome=Failed: LegalEntityLookupValidationHttpTests.Lookup_validation_carries_approval_status_over_http"
+    }
+   ]
+  },
+  "AC-T2": {
+   "ölçüt": "404 aynen (kayıt yok, silinmiş, başka kiracı, beş Active-dışı × Approved); Active + Rejected 200 ve referenceable; var olan LegalEntityReferenceValidationTests değişmeden geçer; S1a / S1b kırmızı",
+   "sonuç": "ölçülmedi",
+   "kanıt": [
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-3/tests-app.trx",
+     "test": "LegalEntityLookupApprovalStatusTests.Non_active_entity_is_404_even_when_approved",
+     "özet": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-3/tests-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-3/tests-app.trx",
+     "test": "LegalEntityLookupApprovalStatusTests.Active_rejected_entity_is_200_and_referenceable",
+     "özet": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-3/tests-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-3/tests-app.trx",
+     "test": "LegalEntityReferenceValidationTests.Active_same_tenant_legal_entity_is_referenceable",
+     "özet": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-3/tests-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-3/tests-api.trx",
+     "test": "LegalEntityLookupValidationHttpTests.Not_found_answers_are_unchanged_for_missing_deleted_other_tenant_and_non_active_approved",
+     "özet": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-3/tests-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-3/tests-api.trx",
+     "test": "LegalEntityLookupValidationHttpTests.Active_rejected_is_200_and_referenceable_over_http",
+     "özet": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-3/tests-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-3/tests-final-app.trx",
+     "test": "LegalEntityLookupApprovalStatusTests.Non_active_entity_is_404_even_when_approved",
+     "özet": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-3/tests-final-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-3/tests-final-app.trx",
+     "test": "LegalEntityLookupApprovalStatusTests.Active_rejected_entity_is_200_and_referenceable",
+     "özet": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-3/tests-final-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-3/tests-final-app.trx",
+     "test": "LegalEntityReferenceValidationTests.Active_same_tenant_legal_entity_is_referenceable",
+     "özet": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-3/tests-final-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-3/tests-final-api.trx",
+     "test": "LegalEntityLookupValidationHttpTests.Not_found_answers_are_unchanged_for_missing_deleted_other_tenant_and_non_active_approved",
+     "özet": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-3/tests-final-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-3/tests-final-api.trx",
+     "test": "LegalEntityLookupValidationHttpTests.Active_rejected_is_200_and_referenceable_over_http",
+     "özet": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-3/tests-final-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-3/sabotage-summary.json",
+     "satır": "sabotajlar[S1a, S1b].tuttu"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-3/sabotage-S1a-app.trx",
+     "test": "outcome=Failed: LegalEntityLookupApprovalStatusTests.Active_entity_returns_approval_status_in_upper_case, LegalEntityLookupApprovalStatusTests.Active_rejected_entity_is_200_and_referenceable, LegalEntityReferenceValidationTests.Active_same_tenant_legal_entity_is_referenceable"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-3/sabotage-S1a-api.trx",
+     "test": "outcome=Failed: LegalEntityLookupValidationHttpTests.Lookup_validation_carries_approval_status_over_http, LegalEntityLookupValidationHttpTests.Active_rejected_is_200_and_referenceable_over_http"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-3/sabotage-S1b-app.trx",
+     "test": "outcome=Failed: LegalEntityLookupApprovalStatusTests.Non_active_entity_is_404_even_when_approved"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-3/sabotage-S1b-api.trx",
+     "test": "outcome=Failed: LegalEntityLookupValidationHttpTests.Not_found_answers_are_unchanged_for_missing_deleted_other_tenant_and_non_active_approved"
+    }
+   ]
+  },
+  "AC-T3": {
+   "ölçüt": "200 JSON yedi özellik (ad, tür), /lookup öğeleri aynı; sözleşme örneği okunur; tüketici okuma biçimi testi; S2 / S3 / S5 / S6 kırmızı",
+   "sonuç": "ölçülmedi",
+   "kanıt": [
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-3/tests-app.trx",
+     "test": "LegalEntityLookupApprovalStatusTests.Contract_example_deserializes_unchanged",
+     "özet": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-3/tests-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-3/tests-api.trx",
+     "test": "LegalEntityLookupValidationHttpTests.Lookup_validation_json_has_exactly_seven_properties",
+     "özet": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-3/tests-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-3/tests-api.trx",
+     "test": "LegalEntityLookupValidationHttpTests.Lookup_list_items_have_the_same_seven_properties",
+     "özet": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-3/tests-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-3/tests-api.trx",
+     "test": "LegalEntityLookupConsumerReadFormTests.Lookup_validation_body_reads_in_both_consumer_forms",
+     "özet": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-3/tests-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-3/tests-api.trx",
+     "test": "LegalEntityLookupConsumerReadFormTests.Lookup_list_item_reads_in_both_consumer_forms",
+     "özet": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-3/tests-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-3/tests-final-app.trx",
+     "test": "LegalEntityLookupApprovalStatusTests.Contract_example_deserializes_unchanged",
+     "özet": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-3/tests-final-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-3/tests-final-api.trx",
+     "test": "LegalEntityLookupValidationHttpTests.Lookup_validation_json_has_exactly_seven_properties",
+     "özet": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-3/tests-final-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-3/tests-final-api.trx",
+     "test": "LegalEntityLookupValidationHttpTests.Lookup_list_items_have_the_same_seven_properties",
+     "özet": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-3/tests-final-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-3/tests-final-api.trx",
+     "test": "LegalEntityLookupConsumerReadFormTests.Lookup_validation_body_reads_in_both_consumer_forms",
+     "özet": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-3/tests-final-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-3/tests-final-api.trx",
+     "test": "LegalEntityLookupConsumerReadFormTests.Lookup_list_item_reads_in_both_consumer_forms",
+     "özet": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-3/tests-final-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-3/sabotage-summary.json",
+     "satır": "sabotajlar[S2, S3, S5, S6].tuttu"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-3/sabotage-S2-api.trx",
+     "test": "outcome=Failed: LegalEntityLookupValidationHttpTests.Lookup_validation_json_has_exactly_seven_properties, LegalEntityLookupValidationHttpTests.Lookup_list_items_have_the_same_seven_properties, LegalEntityLookupValidationHttpTests.Lookup_validation_carries_approval_status_over_http, LegalEntityLookupConsumerReadFormTests.Lookup_validation_body_reads_in_both_consumer_forms, LegalEntityLookupConsumerReadFormTests.Lookup_list_item_reads_in_both_consumer_forms"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-3/sabotage-S3-app.trx",
+     "test": "outcome=Failed: LegalEntityLookupApprovalStatusTests.Contract_example_deserializes_unchanged"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-3/sabotage-S3-api.trx",
+     "test": "outcome=Failed: LegalEntityLookupValidationHttpTests.Lookup_validation_json_has_exactly_seven_properties, LegalEntityLookupValidationHttpTests.Lookup_list_items_have_the_same_seven_properties, LegalEntityLookupValidationHttpTests.Lookup_validation_carries_approval_status_over_http, LegalEntityLookupConsumerReadFormTests.Lookup_validation_body_reads_in_both_consumer_forms, LegalEntityLookupConsumerReadFormTests.Lookup_list_item_reads_in_both_consumer_forms"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-3/sabotage-S5-api.trx",
+     "test": "outcome=Failed: LegalEntityLookupConsumerReadFormTests.Lookup_validation_body_reads_in_both_consumer_forms, LegalEntityLookupConsumerReadFormTests.Lookup_list_item_reads_in_both_consumer_forms, LegalEntityLookupValidationHttpTests.Lookup_validation_json_has_exactly_seven_properties, LegalEntityLookupValidationHttpTests.Lookup_list_items_have_the_same_seven_properties"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-3/sabotage-S6-api.trx",
+     "test": "outcome=Failed: LegalEntityLookupConsumerReadFormTests.Lookup_validation_body_reads_in_both_consumer_forms, LegalEntityLookupConsumerReadFormTests.Lookup_list_item_reads_in_both_consumer_forms, LegalEntityLookupValidationHttpTests.Lookup_validation_json_has_exactly_seven_properties, LegalEntityLookupValidationHttpTests.Lookup_list_items_have_the_same_seven_properties"
+    }
+   ]
+  },
+  "AC-T4": {
+   "ölçüt": "MDM WP kısmı (kabul şartı): LegalEntityLookupConsumerReadFormTests yeşil ve S5 / S6 kırmızı; var olan MdmService testleri süzgeçte değişmeden geçer (taban ve son koşu yeşil, LegalEntityReferenceValidationTests ve LegalEntitiesControllerPermissionTests koştu ve geçti); known_failures check mdm-app / mdm-api çıkış 0",
+   "sonuç": "ölçülmedi",
+   "kanıt": [
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-3/tests-api.trx",
+     "test": "LegalEntityLookupConsumerReadFormTests.Lookup_validation_body_reads_in_both_consumer_forms",
+     "özet": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-3/tests-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-3/tests-api.trx",
+     "test": "LegalEntityLookupConsumerReadFormTests.Lookup_list_item_reads_in_both_consumer_forms",
+     "özet": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-3/tests-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-3/tests-final-api.trx",
+     "test": "LegalEntityLookupConsumerReadFormTests.Lookup_validation_body_reads_in_both_consumer_forms",
+     "özet": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-3/tests-final-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-3/tests-final-api.trx",
+     "test": "LegalEntityLookupConsumerReadFormTests.Lookup_list_item_reads_in_both_consumer_forms",
+     "özet": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-3/tests-final-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-3/sabotage-summary.json",
+     "satır": "sabotajlar[S5, S6].tuttu"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-3/sabotage-S5-api.trx",
+     "test": "outcome=Failed: LegalEntityLookupConsumerReadFormTests.Lookup_validation_body_reads_in_both_consumer_forms, LegalEntityLookupConsumerReadFormTests.Lookup_list_item_reads_in_both_consumer_forms, LegalEntityLookupValidationHttpTests.Lookup_validation_json_has_exactly_seven_properties, LegalEntityLookupValidationHttpTests.Lookup_list_items_have_the_same_seven_properties"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-3/sabotage-S6-api.trx",
+     "test": "outcome=Failed: LegalEntityLookupConsumerReadFormTests.Lookup_validation_body_reads_in_both_consumer_forms, LegalEntityLookupConsumerReadFormTests.Lookup_list_item_reads_in_both_consumer_forms, LegalEntityLookupValidationHttpTests.Lookup_validation_json_has_exactly_seven_properties, LegalEntityLookupValidationHttpTests.Lookup_list_items_have_the_same_seven_properties"
+    }
+   ]
+  },
+  "AC-T5": {
+   "ölçüt": "dotnet build MdmService Api çıkış 0; git grep LegalEntityLookupDto taramasında tek yapım yeri ToLookupDto",
+   "sonuç": "ölçülmedi",
+   "kanıt": [
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-3/build-api.log",
+     "satır": "çıkış (ac-t5-summary.json derleme.çıkış)"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-3/ac-t5-grep.txt",
+     "satır": "tümü"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-3/ac-t5-summary.json",
+     "satır": "tarama.yapım_yerleri"
+    }
+   ]
+  }
+ },
+ "kapılar": {
+  "KAPSAM": {
+   "ölçüt": "taban..HEAD yalnız İzinli yollar; src yalnız LegalEntityModels.cs; tests D/M yok; betik tabanda var ve değişmedi",
+   "sonuç": "kaldı",
+   "kanıt": [
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-3/diff-scope.json",
+     "satır": "geçti"
+    }
+   ]
+  }
+ },
+ "ac_t4_regresyon_dumanı": {
+  "not": "regresyon dumanı; uyumluluk kanıtı değildir — kabul şartı değil, çıkış kodunu değiştirmez",
+  "özet": null,
+  "sonuç": "ölçülmedi"
+ },
+ "sınır": "Kayıt yalnız bu koşuda bu sonuçların alındığını gösterir; sabotajın ölçütü ölçtüğünü ya da çapaların talimatın tarif ettiği değişikliği seçtiğini kanıtlamaz (bağımsız inceleme)."
+}

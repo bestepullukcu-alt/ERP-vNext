@@ -8,6 +8,7 @@ using PurchaseOrderEntity = Diten.ProcurementService.Domain.Entities.PurchaseOrd
 using PoLineEntity = Diten.ProcurementService.Domain.Entities.PoLine;
 using PoStatusEnum = Diten.ProcurementService.Domain.Entities.PoStatus;
 using RequisitionStatusEnum = Diten.ProcurementService.Domain.Entities.RequisitionStatus;
+using SupplierTransactionGuard = Diten.ProcurementService.Application.Features.Supplier.SupplierTransactionGuard;
 
 namespace Diten.ProcurementService.Application.Features.PurchaseOrder.Handlers.CommandHandlers;
 
@@ -73,6 +74,12 @@ public sealed class CreatePurchaseOrderHandler : IRequestHandler<CreatePurchaseO
         if (knownSuppliers.All(s => !string.Equals(s.SupplierId, supplierId, StringComparison.Ordinal)))
         {
             return Response<PurchaseOrderDto>.Fail("UNKNOWN_REFERENCE", 404);
+        }
+
+        // ── MOD-0140 DL-6: ilişkisi Active olmayan tedarikçiye yeni işlem yok → 422 (kural tek yerde) ──
+        if (SupplierTransactionGuard.RejectIfAnyNotTransactable<PurchaseOrderDto>(knownSuppliers) is { } notTransactable)
+        {
+            return notTransactable;
         }
 
         // ── PRODUCT-MASTER (0290) consume — fail-closed: bilinmeyen itemId → 404 UNKNOWN_REFERENCE ──

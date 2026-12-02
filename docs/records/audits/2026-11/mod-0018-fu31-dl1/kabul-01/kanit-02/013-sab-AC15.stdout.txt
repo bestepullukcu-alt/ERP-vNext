@@ -1,0 +1,52 @@
+{
+ "id": "AC15",
+ "ac": "AC-15 (+R2-3: AC-7, AC-8, AC-21)",
+ "anchors": [
+  {
+   "file": "services/Diten.AuthService/src/Diten.AuthService.Application/Common/Services/EntitlementPermissionSyncService.cs",
+   "anchor_count": 1
+  }
+ ],
+ "expect": [
+  "AC15_manual_assign_is_409",
+  "AC7_i_blank_or_duplicate",
+  "AC7_ii_an_empty",
+  "AC7_iii_a_declaration",
+  "AC7_iv_unknown",
+  "AC8_a_platform_admin"
+ ],
+ "red": {
+  "total": 91,
+  "executed": 91,
+  "passed": 77,
+  "failed": 14,
+  "notExecuted": 0,
+  "not_passed": [
+   "Diten.AuthService.Application.Tests.Roles.PutawayPickingPackingEntitlementSyncTests.AC7_i_blank_or_duplicate_descriptors_are_refused_after_the_narrowing(kind: \"blank\")",
+   "Diten.AuthService.Application.Tests.Roles.PutawayPickingPackingEntitlementSyncTests.AC7_i_blank_or_duplicate_descriptors_are_refused_after_the_narrowing(kind: \"duplicate\")",
+   "Diten.AuthService.Application.Tests.Roles.PutawayPickingPackingEntitlementSyncTests.AC7_ii_an_empty_descriptor_set_with_a_depot_catalog_is_refused",
+   "Diten.AuthService.Application.Tests.Roles.PutawayPickingPackingEntitlementSyncTests.AC7_iii_a_declaration_unequal_to_the_active_module_catalog_is_refused",
+   "Diten.AuthService.Application.Tests.Roles.PutawayPickingPackingEntitlementSyncTests.AC7_iv_unknown_upper_case_or_wildcard_keys_are_refused_by_the_K3_set_rule(unknown: \"WAREHOUSE.PUTAWAY-TASKS.READ\")",
+   "Diten.AuthService.Application.Tests.Roles.PutawayPickingPackingEntitlementSyncTests.AC7_iv_unknown_upper_case_or_wildcard_keys_are_refused_by_the_K3_set_rule(unknown: \"warehouse.*\")",
+   "Diten.AuthService.Application.Tests.Roles.PutawayPickingPackingEntitlementSyncTests.AC7_iv_unknown_upper_case_or_wildcard_keys_are_refused_by_the_K3_set_rule(unknown: \"warehouse.outbound-shipments.export\")",
+   "Diten.AuthService.Application.Tests.Roles.PutawayPickingPackingEntitlementSyncTests.AC8_a_declared_key_of_another_module_or_deleted_is_refused_after_the_narrowing(kind: \"deleted\")",
+   "Diten.AuthService.Application.Tests.Roles.PutawayPickingPackingEntitlementSyncTests.AC8_a_declared_key_of_another_module_or_deleted_is_refused_after_the_narrowing(kind: \"other-module\")",
+   "Diten.AuthService.Application.Tests.Roles.PutawayPickingPackingEntitlementSyncTests.AC8_a_declared_key_outside_the_warehouse_namespace_is_refused_after_the_narrowing(path: \"GrantModuleAsync\", outside: \"goldenslim.records.read\")",
+   "Diten.AuthService.Application.Tests.Roles.PutawayPickingPackingEntitlementSyncTests.AC8_a_declared_key_outside_the_warehouse_namespace_is_refused_after_the_narrowing(path: \"GrantModuleWithKeysAsync\", outside: \"platform.tenants.manage\")",
+   "Diten.AuthService.Application.Tests.Roles.PutawayPickingPackingEntitlementSyncTests.AC8_a_platform_admin_scoped_definition_is_refused_after_the_narrowing",
+   "Diten.AuthService.Application.Tests.Roles.PutawayPickingPackingPermissionOnboardingMongoTests.AC15_manual_assign_is_409_while_the_module_row_stands_and_succeeds_as_Manual_after_the_narrowing",
+   "Diten.AuthService.Application.Tests.Roles.PutawayPickingPackingPermissionOnboardingMongoTests.AC31_crashes_between_change_and_record_are_completed_by_the_next_run_with_one_record_each"
+  ],
+  "rc": 1
+ },
+ "green": {
+  "total": 91,
+  "executed": 91,
+  "passed": 91,
+  "failed": 0,
+  "notExecuted": 0,
+  "not_passed": [],
+  "rc": 0
+ },
+ "tree_clean_after_restore": true
+}

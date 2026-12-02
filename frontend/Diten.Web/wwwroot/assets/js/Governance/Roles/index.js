@@ -98,17 +98,23 @@ const RolesList = (function () {
         return html + '</span>';
     };
 
+    // MOD-0018-FU31 (K-8) — a SYSTEM role's display name and description come from the UI-language bridge keyed by its
+    // CODE (window.L10n.RoleNames / RoleDescriptions); a custom role keeps what its owner typed; a code missing from the
+    // bridge falls back to the stored value.
+    const roleDisplayName = (role) => (role?.isSystem && L().RoleNames?.[role.name]) || role?.displayName || '';
+    const roleDescription = (role) => (role?.isSystem && L().RoleDescriptions?.[role.name]) || role?.description || '';
+
     // ─── Quick view: only how the fields are filled ──────────────────────────
     const populateDetailsOffcanvas = (data) => {
         const setText = (id, value) => { const el = byId(id); if (el) { el.innerText = value; el.setAttribute('title', value); } };
-        byId('oc-title').innerText = data.displayName || data.name || '-';
+        byId('oc-title').innerText = roleDisplayName(data) || data.name || '-';
         byId('oc-subtitle').innerText = data.name || '-';
         setText('oc-name', data.name || '-');
-        setText('oc-displayname', data.displayName || '-');
+        setText('oc-displayname', roleDisplayName(data) || '-');
         const permsEl = byId('oc-permissions');
         if (permsEl) permsEl.innerHTML = renderModuleChips(data.modulePermissions, data.permissionCount);
         byId('oc-usercount').innerText = data.userCount != null ? String(data.userCount) : '-';
-        byId('oc-desc').innerText = data.description || '-';
+        byId('oc-desc').innerText = roleDescription(data) || '-';
         const typeEl = byId('oc-type');
         if (typeEl) { typeEl.className = `badge ${data.isSystem ? 'bg-label-primary' : 'bg-label-secondary'}`; typeEl.innerText = typeLabel(!!data.isSystem); }
         const editBtn = byId('oc-btn-edit');
@@ -224,7 +230,7 @@ const RolesList = (function () {
                 columnDefs: [
                     { targets: 0, className: 'control', searchable: false, orderable: false, responsivePriority: 2, render: () => '' },
                     { targets: 1, render: (data, type) => type === 'display' ? `<span class="fw-medium text-heading">${escapeHtml(data)}</span>` : (data ?? '') },
-                    { targets: 2, render: (data, type) => type === 'display' ? escapeHtml(data) : (data ?? '') },
+                    { targets: 2, render: (data, type, full) => type === 'display' ? escapeHtml(roleDisplayName(full) || data) : (roleDisplayName(full) || data || '') },
                     { targets: 3, render: (data, type) => type === 'display' ? typeBadge(!!data) : typeLabel(!!data) },
                     // Sorted by the number; shown, searched and exported as the modules the number is made of.
                     { targets: 4, className: 'text-start', render: (data, type, full) => type === 'display' ? renderModuleChips(full.modulePermissions, data, { collapse: true }) : (type === 'sort' || type === 'type' ? (data ?? 0) : moduleText(full.modulePermissions, data)) },

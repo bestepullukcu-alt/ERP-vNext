@@ -1,3 +1,4 @@
+using Diten.BuildingBlocks.CentralAudit;
 using Diten.Shared.Core;
 using MediatR;
 
@@ -17,4 +18,10 @@ public sealed record RecordGrnCommand(
     List<GrnLineInput>? Lines,
     string? SourceSystem,
     string? ExternalRef,
-    string? IdempotencyKey) : IRequest<Response<GrnResponseDto>>;
+    string? IdempotencyKey) : IRequest<Response<GrnResponseDto>>, ICentralAuditDeclaration
+{
+    /// <summary>§21: <c>Create</c> · <c>GoodsReceipt</c> — only the request that ends <c>Posted</c> files it (it enlists in the final write).</summary>
+    public CentralAuditMetadata CentralAudit => GrnCentralAudit.Of("Create");
+
+    public Guid? CentralAuditEntityId(object? response) => (response as Response<GrnResponseDto>)?.Data?.Id;
+}

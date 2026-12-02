@@ -26,6 +26,37 @@ public static class GrnMovementSource
     public const string SourceType = "GOODS_RECEIPT";
 }
 
+/// <summary>
+/// MOD-0142-FU01 §19.2 — the envelope INVENTORY requires of a REVERSAL (<c>ReversalRules</c>): source module MOD-0173,
+/// source type REVERSAL, source document = the ORIGINAL movement's transaction id. Used by the compensation of a rejected
+/// receipt (DL-1); <c>ReverseGrn</c> moves to it in DL-2.
+/// </summary>
+public static class GrnReversalEnvelope
+{
+    public const string SourceModule = "MOD-0173";
+    public const string SourceType = "REVERSAL";
+}
+
+/// <summary>GRN error codes (MOD-0142-FU01 §13). Upstream 422 / 400 codes are passed through as they came.</summary>
+public static class GrnErrorCodes
+{
+    public const string ValidationFailed = "VALIDATION_FAILED";
+    public const string NotFound = "NOT_FOUND";
+    public const string InvalidState = "INVALID_STATE";
+    public const string Unauthorized = "UNAUTHORIZED";
+    public const string IdempotencyKeyReused = "IDEMPOTENCY_KEY_REUSED";
+    public const string UnknownLocation = "UNKNOWN_LOCATION";
+    public const string LocationMasterUnavailable = "LOCATION_MASTER_UNAVAILABLE";
+    public const string InventoryForbidden = "INVENTORY_FORBIDDEN";
+    public const string CrossLeForbidden = "CROSS_LE_FORBIDDEN";
+    public const string UpstreamRejected = "INVENTORY_REJECTED";
+    public const string AlreadyReversed = "ALREADY_REVERSED";
+    public const string PostingUncertain = "GRN_POSTING_UNCERTAIN";
+    public const string PostingInProgress = "GRN_POSTING_IN_PROGRESS";
+    public const string CompensationBlocked = "GRN_COMPENSATION_BLOCKED";
+    public const string AttemptsExhausted = "GRN_POSTING_ATTEMPTS_EXHAUSTED";
+}
+
 // ══ READ DTOs (grn-event.openapi.yaml şekilleriyle uyumlu) ═══════════════════════════
 
 /// <summary>GrnResponse.lines[] öğesi — contract {poLineId, inventoryTransactionId, lotId?, quantity}.</summary>
@@ -45,7 +76,8 @@ public sealed record GrnResponseDto(
     IReadOnlyList<GrnLineResultDto> Lines,
     DateTimeOffset ReceivedAt,
     int Version,
-    string ContractVersion);
+    string ContractVersion,
+    GrnPostingState? PostingState = null);
 
 /// <summary>Sayfalı liste sonucu (pack §3 GetGrnList; contract-additive zarf).</summary>
 public sealed record GrnListResultDto(
@@ -66,6 +98,9 @@ public sealed record GrnLineInput(
     string Quantity,
     string UomId,
     string ToStockStatus);
+
+/// <summary>MOD-0142-FU01: body of <c>POST /api/grn/{grnId}/compensation/resolve</c> — the mandatory note (1–500 characters after trim).</summary>
+public sealed record ResolveGrnCompensationBody(string? Note);
 
 /// <summary>contract GrnRequest body. idempotencyKey teknik header; TenantId/LegalEntityId server-resolved (payload'da YOK).</summary>
 public sealed record GrnRequestBody(

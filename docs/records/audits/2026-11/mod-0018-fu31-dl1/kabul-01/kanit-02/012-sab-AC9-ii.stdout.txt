@@ -1,0 +1,43 @@
+{
+ "id": "AC9-ii",
+ "ac": "AC-9 (ii), AC-30 (IsSystem)",
+ "anchors": [
+  {
+   "file": "services/Diten.AuthService/src/Diten.AuthService.Application/Common/Services/EntitlementPermissionSyncService.cs",
+   "anchor_count": 1
+  }
+ ],
+ "expect": [
+  "AC9_a_same_named_custom_role_is_skipped_untouched",
+  "AC30_custom_ShippingPlanner",
+  "AC21_AC30_real_mongo"
+ ],
+ "red": {
+  "total": 91,
+  "executed": 91,
+  "passed": 83,
+  "failed": 8,
+  "notExecuted": 0,
+  "not_passed": [
+   "Diten.AuthService.Application.Tests.Roles.PutawayPickingPackingEntitlementSyncTests.AC21_with_a_custom_WarehouseOperator_the_Viewer_is_narrowed_the_rest_provisioned_and_the_skip_recorded_once",
+   "Diten.AuthService.Application.Tests.Roles.PutawayPickingPackingEntitlementSyncTests.AC28_iii_iv_narrowing_and_skip_rows_carry_their_derived_ids_and_the_skip_is_forwarded_as_Execute",
+   "Diten.AuthService.Application.Tests.Roles.PutawayPickingPackingEntitlementSyncTests.AC30_custom_ShippingPlanner_with_goldenslim_in_the_same_call_is_skipped_recorded_once_and_nothing_throws",
+   "Diten.AuthService.Application.Tests.Roles.PutawayPickingPackingEntitlementSyncTests.AC9_a_same_named_custom_role_is_skipped_untouched_the_others_are_provisioned_and_nothing_throws(name: \"ShippingPlanner\")",
+   "Diten.AuthService.Application.Tests.Roles.PutawayPickingPackingEntitlementSyncTests.AC9_a_same_named_custom_role_is_skipped_untouched_the_others_are_provisioned_and_nothing_throws(name: \"WarehouseOperator\")",
+   "Diten.AuthService.Application.Tests.Roles.PutawayPickingPackingEntitlementSyncTests.AC9_a_same_named_custom_role_is_skipped_untouched_the_others_are_provisioned_and_nothing_throws(name: \"WarehouseSupervisor\")",
+   "Diten.AuthService.Application.Tests.Roles.PutawayPickingPackingPermissionOnboardingMongoTests.AC21_AC30_real_mongo_custom_ShippingPlanner_is_skipped_untouched_and_recorded_once_while_the_rest_converges",
+   "Diten.AuthService.Application.Tests.Roles.PutawayPickingPackingPermissionOnboardingMongoTests.AC29_concurrent_first_runs_and_a_replay_leave_one_role_one_row_and_one_record_per_fact"
+  ],
+  "rc": 1
+ },
+ "green": {
+  "total": 91,
+  "executed": 91,
+  "passed": 91,
+  "failed": 0,
+  "notExecuted": 0,
+  "not_passed": [],
+  "rc": 0
+ },
+ "tree_clean_after_restore": true
+}

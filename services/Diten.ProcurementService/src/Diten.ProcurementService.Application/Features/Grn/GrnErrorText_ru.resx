@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Grn.Error.Upstream" xml:space="preserve">
+    <value>Приёмку не удалось провести по складу: {0}</value>
+  </data>
+  <data name="Grn.Error.VALIDATION_FAILED" xml:space="preserve">
+    <value>Запрос приёмки недействителен.</value>
+  </data>
+  <data name="Grn.Error.NOT_FOUND" xml:space="preserve">
+    <value>Приёмка не найдена.</value>
+  </data>
+  <data name="Grn.Error.INVALID_STATE" xml:space="preserve">
+    <value>Приёмка находится в состоянии, не допускающем это действие.</value>
+  </data>
+  <data name="Grn.Error.UNAUTHORIZED" xml:space="preserve">
+    <value>Срок сеанса истёк. Войдите снова и повторите приёмку.</value>
+  </data>
+  <data name="Grn.Error.IDEMPOTENCY_KEY_REUSED" xml:space="preserve">
+    <value>Этот ключ запроса уже использован для другой приёмки, другим пользователем или для удалённой приёмки.</value>
+  </data>
+  <data name="Grn.Error.UNKNOWN_LOCATION" xml:space="preserve">
+    <value>Место хранения не является активным складируемым местом этой компании в выбранном складе.</value>
+  </data>
+  <data name="Grn.Error.LOCATION_MASTER_UNAVAILABLE" xml:space="preserve">
+    <value>Данные мест хранения сейчас недоступны. Повторите попытку чуть позже.</value>
+  </data>
+  <data name="Grn.Error.INVENTORY_FORBIDDEN" xml:space="preserve">
+    <value>У вас нет права проводить движения запасов или партии для этой приёмки.</value>
+  </data>
+  <data name="Grn.Error.CROSS_LE_FORBIDDEN" xml:space="preserve">
+    <value>Служба запасов отклонила запрос для этой компании.</value>
+  </data>
+  <data name="Grn.Error.INVENTORY_UNAVAILABLE" xml:space="preserve">
+    <value>Служба запасов сейчас недоступна. Сохраните ещё раз без изменений или повторите приёмку из её карточки.</value>
+  </data>
+  <data name="Grn.Error.LOT_RESOLUTION_FAILED" xml:space="preserve">
+    <value>Не удалось определить существующую партию с этим номером.</value>
+  </data>
+  <data name="Grn.Error.GRN_POSTING_UNCERTAIN" xml:space="preserve">
+    <value>Приёмку не удалось завершить. Сохраните ещё раз без изменений или повторите её из карточки.</value>
+  </data>
+  <data name="Grn.Error.GRN_POSTING_IN_PROGRESS" xml:space="preserve">
+    <value>Эта приёмка сейчас обрабатывается. Повторите попытку через несколько секунд.</value>
+  </data>
+  <data name="Grn.Error.GRN_COMPENSATION_BLOCKED" xml:space="preserve">
+    <value>Часть приёмки осталась на складе, так как откат был отклонён. Решить это должен пользователь с правом сторнирования.</value>
+  </data>
+  <data name="Grn.Error.GRN_POSTING_ATTEMPTS_EXHAUSTED" xml:space="preserve">
+    <value>Для этой приёмки достигнуто максимальное число попыток проведения.</value>
+  </data>
+</root>

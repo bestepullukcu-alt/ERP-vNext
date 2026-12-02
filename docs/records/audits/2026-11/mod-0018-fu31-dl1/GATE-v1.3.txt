@@ -1,0 +1,14 @@
+PQG RAPORU v1
+prompt-sha256: cc2a8b001562b713cb2df9c0fa4d362753ab23c9e013e547a7715ea3679a2109
+kip: DAĞITIM DENETİMİ
+wp: AUTH-FU31-DL1 · prompt PSS-AUTH-FU31-DL1-P v1.3 · risk HIGH · sınıf ürün
+kaynak-paketi-sha256: a80da8c503c67cb16834661fdd9089d2f50f2802cc2dcb7f5bb9f3233333991b · 22 dosya
+BİLGİ sözleşme: 4 alıntı Expected HEAD'de birebir denetlendi
+BİLGİ dilim: DL-1 · paketin 2 diliminden
+BİLGİ dağıtım kapısı (S-5): bu sürümün dalda ya da main'deki incelemesi geçerli (execution/domains/platform-shared-services/module-packs/MOD-0018-FU31-warehouse-outbound-shipment-read-viewer-exclusion.md)
+BİLGİ dağıtım kapısı (S-5): dal onayı (S-115): 1 inceleme satırı henüz main'de değil — insan adımı modül PR'ında ölçülür (execution/domains/platform-shared-services/module-packs/MOD-0018-FU31-warehouse-outbound-shipment-read-viewer-exclusion.md)
+BİLGİ kuyruk: DAĞITILABİLİR AUTH-FU31-DL1: READY
+BİLGİ YÜRÜRLÜK: yerel origin/main 0a4438aebf436bd5f6ca3a190df13c93e6b9f08a — kayıtlı
+sonuç: geçti
+çıkış: 0
+rapor-sha256: 90d31ae5261d94bf5dc81d1a48ffc72ef195f78b7d6bb8341ed32bdd98831103

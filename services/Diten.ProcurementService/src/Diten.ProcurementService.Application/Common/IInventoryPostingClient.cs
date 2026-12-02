@@ -1,10 +1,11 @@
 namespace Diten.ProcurementService.Application.Common;
 
 /// <summary>
-/// INVENTORY (MOD-0173) consume seam'ine gönderilen hareket isteği — frozen INVENTORY-BUNDLE
-/// <c>POST /api/inventory/movements</c> (MovementRequest) ŞEKLİNE map edilir. CONSUMED tip (MovementType/MovementRequest)
-/// burada REDEFINE EDİLMEZ (K16): <see cref="MovementType"/> canonical string olarak taşınır (GOODS_RECEIPT_PO /
-/// SUPPLIER_RETURN / REVERSAL), enum kopyalanmaz. quantity Decimal string (float YASAK).
+/// One INVENTORY movement as GRN sends it (MOD-0142-FU01 §19.1 / §19.2) — the members are the frozen INVENTORY-BUNDLE
+/// <c>MovementRequest</c> members GRN uses; the wire names live in the HTTP client (no inner type is shared with INVENTORY).
+/// A receipt carries <c>to*</c> and — for a lot-controlled SKU — the TRACE <see cref="LotId"/> (never a lot number);
+/// a compensation REVERSAL carries neither direction, lot nor serials (INVENTORY derives the reverse legs).
+/// quantity is a Decimal string (no float).
 /// </summary>
 public sealed record InventoryMovementRequest(
     string IdempotencyKey,
@@ -12,59 +13,88 @@ public sealed record InventoryMovementRequest(
     string ItemId,
     string SkuId,
     string SkuLevel,
-    string? WarehouseId,
-    string? LocationId,
     string Quantity,
     string UomId,
-    string? LotNumber,
-    IReadOnlyList<string>? SerialIds,
-    string ToStockStatus,
     string SourceModule,
     string SourceType,
-    string? SourceDocumentId,
-    string? SourceLineId);
+    string SourceDocumentId,
+    DateTimeOffset TransactionDate,
+    DateTimeOffset PostingDate,
+    string? DocumentGroupId = null,
+    string? ToWarehouseId = null,
+    string? ToLocationId = null,
+    string? ToStockStatus = null,
+    string? LotId = null,
+    IReadOnlyList<string>? SerialIds = null,
+    string? SourceLineId = null);
 
-/// <summary>
-/// INVENTORY <c>POST /movements</c> sonucu (MovementResponse) — GRN yalnız <see cref="TransactionId"/> ve
-/// <see cref="LotId"/> referanslarını saklar; balance/ledger DEĞİL (no-shadow-stock).
-/// </summary>
-public sealed record InventoryMovementResult(
-    string TransactionId,
-    string? LotId,
-    bool IdempotentReplay);
-
-/// <summary>
-/// INVENTORY (MOD-0173) posting seam'i — stok değiştiren TEK yol frozen INVENTORY-BUNDLE <c>POST /movements</c>'tır
-/// (append-only, idempotent). GRN her satırı bu seam üzerinden post eder (GOODS_RECEIPT_PO / reverse için
-/// REVERSAL|SUPPLIER_RETURN) ve dönen <c>transactionId</c>'yi SALT REFERANS olarak saklar. SHADOW STOCK YASAK: GRN
-/// kendi stok balance'ını tutmaz; envanter gerçeği MOD-0173'te kalır (MOD-0142 §2/§8). MOD-0173 bu dilimde bağlı
-/// değil: entegrasyon progressive (mock şimdi, gerçek HTTP client sonra — GRN kodu değişmez, contract sınırı AD-2/§8).
-/// IProductReferenceValidator seam deseninin aynısı (interface + varsayılan implementasyon; DI'da register edilir).
-/// </summary>
-public interface IInventoryPostingClient
+/// <summary>How an upstream call (INVENTORY / TRACE / LOCATION) ended — MOD-0142-FU01 §13.</summary>
+public enum UpstreamOutcomeKind
 {
-    Task<InventoryMovementResult> PostMovementAsync(InventoryMovementRequest request, CancellationToken cancellationToken = default);
+    /// <summary>2xx that could be read.</summary>
+    Success = 0,
+
+    /// <summary>Definite rejection, nothing processed: 422, 400, 403.</summary>
+    Rejected = 1,
+
+    /// <summary>401 — nothing processed; the caller signs in again and continues.</summary>
+    Unauthorized = 2,
+
+    /// <summary>The upstream's own 503 (its error envelope with a code) — nothing processed.</summary>
+    Unavailable = 3,
+
+    /// <summary>
+    /// Whether the upstream processed the request is unknown: timeout, connection lost, 409, 500 / 502 / 504, a 503 without
+    /// the envelope, a 3xx, a 2xx that cannot be read.
+    /// </summary>
+    Uncertain = 4,
+
+    /// <summary>The lease renewal before the call did not hold — the call was NOT made (§8.2 step 2b).</summary>
+    LeaseLost = 5
 }
 
 /// <summary>
-/// Varsayılan (progressive-integration) implementasyon: MOD-0173 bu dilimde bağlı DEĞİL. Çalışan bir 0173 OLMADAN
-/// deterministik bir <c>inventoryTransactionId</c> üretir (aynı idempotencyKey → aynı id; replay-safe). Gerçek
-/// MOD-0173 HTTP client'ı SONRAKİ bir wiring'dir — bu kayıt değiştirilir, GRN kodu DEĞİŞMEZ (contract sınırı).
-/// Bu mock hiçbir stok balance TUTMAZ; yalnız frozen MovementResponse şeklinin transactionId/lotId alanlarını taklit
-/// eder (no-shadow-stock korunur — mock bile balance sahibi değildir).
+/// The result of INVENTORY <c>postMovement</c>. GRN keeps only <see cref="TransactionId"/> (a reference, never a balance).
+/// <see cref="HttpStatus"/> 0 = no answer; <see cref="ErrorCode"/> / <see cref="RecordNumber"/> come from the error envelope.
+/// </summary>
+public sealed record InventoryCallOutcome(
+    UpstreamOutcomeKind Kind,
+    int HttpStatus = 0,
+    string? TransactionId = null,
+    bool IdempotentReplay = false,
+    string? SnapshotLotId = null,
+    string? ErrorCode = null,
+    string? RecordNumber = null)
+{
+    public static InventoryCallOutcome Posted(string transactionId, string? lotId = null, bool replay = false, int status = 201)
+        => new(UpstreamOutcomeKind.Success, status, transactionId, replay, lotId);
+}
+
+/// <summary>
+/// INVENTORY (MOD-0173) posting seam — the ONLY way stock changes is the frozen INVENTORY-BUNDLE <c>POST /movements</c>
+/// (append-only, idempotent). GRN posts each line through it and keeps the returned <c>transactionId</c> as a reference.
+/// SHADOW STOCK FORBIDDEN: GRN holds no balance. Implementations: <c>HttpInventoryPostingClient</c> (Gateway, the caller's
+/// token — the default) and <see cref="MockInventoryPostingClient"/> (only in the <c>Testing</c> environment,
+/// <c>Inventory:Mode = Mock</c>).
+/// </summary>
+public interface IInventoryPostingClient
+{
+    Task<InventoryCallOutcome> PostMovementAsync(InventoryMovementRequest request, CancellationToken cancellationToken = default);
+}
+
+/// <summary>
+/// <c>Inventory:Mode = Mock</c> (accepted only in the <c>Testing</c> environment): a deterministic <c>transactionId</c> per
+/// idempotency key, no stock anywhere. Never registered in Development / Production.
 /// </summary>
 public sealed class MockInventoryPostingClient : IInventoryPostingClient
 {
-    public Task<InventoryMovementResult> PostMovementAsync(InventoryMovementRequest request, CancellationToken cancellationToken = default)
-    {
-        // Deterministik id: aynı idempotencyKey → aynı transactionId (0173'ün idempotent replay davranışını taklit eder).
-        var transactionId = "txn-" + Deterministic(request.IdempotencyKey);
-        // lotNumber verildiyse deterministik lot referansı (TRACE createLot sonucunu taklit); yoksa null.
-        var lotId = string.IsNullOrWhiteSpace(request.LotNumber) ? null : "lot-" + Deterministic(request.LotNumber!);
-        return Task.FromResult(new InventoryMovementResult(transactionId, lotId, IdempotentReplay: false));
-    }
+    public Task<InventoryCallOutcome> PostMovementAsync(InventoryMovementRequest request, CancellationToken cancellationToken = default)
+        => Task.FromResult(InventoryCallOutcome.Posted("txn-" + MockIds.Deterministic(request.IdempotencyKey), request.LotId));
+}
 
-    private static string Deterministic(string seed)
+internal static class MockIds
+{
+    public static string Deterministic(string seed)
     {
         var bytes = System.Security.Cryptography.SHA256.HashData(System.Text.Encoding.UTF8.GetBytes(seed));
         return Convert.ToHexString(bytes)[..12].ToLowerInvariant();

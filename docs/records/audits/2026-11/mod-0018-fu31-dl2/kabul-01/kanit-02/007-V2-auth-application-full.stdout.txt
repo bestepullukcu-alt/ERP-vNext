@@ -1,0 +1,32 @@
+{
+ "total": 3070,
+ "executed": 3070,
+ "passed": 3048,
+ "failed": 22,
+ "notExecuted": 0,
+ "not_passed": [
+  "Diten.AuthService.Application.Tests.ServiceIdentityTokens.ServiceClientOperationalProvisioningMongoTests.Actual_pipe_peer_closing_after_preflight_preserves_completed_outcome_but_reports_secret_uncertainty",
+  "Diten.AuthService.Application.Tests.ServiceIdentityTokens.ServiceClientOperationalProvisioningRunnerTests.Actual_anonymous_pipe_receives_one_secret_only_and_rejects_second_delivery",
+  "Diten.AuthService.Application.Tests.ServiceIdentityTokens.ServiceClientOperationalProvisioningRunnerTests.Already_broken_pipe_peer_is_rejected_before_operation_can_mutate",
+  "Diten.AuthService.Application.Tests.ServiceIdentityTokens.ServiceClientOperationalProvisioningRunnerTests.Broken_peer_runner_has_zero_service_calls",
+  "Diten.AuthService.Application.Tests.ServiceIdentityTokens.ServiceClientOperationalProvisioningRunnerTests.Closed_pipe_handle_is_rejected_without_opening_a_file",
+  "Diten.AuthService.Application.Tests.ServiceIdentityTokens.ServiceClientSecretOutputSinkUnixTests.A_close_on_exec_pipe_is_refused_as_not_inherited",
+  "Diten.AuthService.Application.Tests.ServiceIdentityTokens.ServiceClientSecretOutputSinkUnixTests.A_duplicate_of_stdout_or_stderr_is_refused_even_though_it_is_a_pipe",
+  "Diten.AuthService.Application.Tests.ServiceIdentityTokens.ServiceClientSecretOutputSinkUnixTests.A_named_fifo_is_a_channel_only_when_owned_by_this_user_and_closed_to_group_and_others(mode: \"600\", owned: False, expected: \"FIFO_NOT_OWNED\")",
+  "Diten.AuthService.Application.Tests.ServiceIdentityTokens.ServiceClientSecretOutputSinkUnixTests.A_named_fifo_is_a_channel_only_when_owned_by_this_user_and_closed_to_group_and_others(mode: \"600\", owned: True, expected: null)",
+  "Diten.AuthService.Application.Tests.ServiceIdentityTokens.ServiceClientSecretOutputSinkUnixTests.A_named_fifo_is_a_channel_only_when_owned_by_this_user_and_closed_to_group_and_others(mode: \"601\", owned: True, expected: \"FIFO_TOO_PERMISSIVE\")",
+  "Diten.AuthService.Application.Tests.ServiceIdentityTokens.ServiceClientSecretOutputSinkUnixTests.A_named_fifo_is_a_channel_only_when_owned_by_this_user_and_closed_to_group_and_others(mode: \"602\", owned: True, expected: \"FIFO_TOO_PERMISSIVE\")",
+  "Diten.AuthService.Application.Tests.ServiceIdentityTokens.ServiceClientSecretOutputSinkUnixTests.A_named_fifo_is_a_channel_only_when_owned_by_this_user_and_closed_to_group_and_others(mode: \"604\", owned: True, expected: \"FIFO_TOO_PERMISSIVE\")",
+  "Diten.AuthService.Application.Tests.ServiceIdentityTokens.ServiceClientSecretOutputSinkUnixTests.A_named_fifo_is_a_channel_only_when_owned_by_this_user_and_closed_to_group_and_others(mode: \"610\", owned: True, expected: \"FIFO_TOO_PERMISSIVE\")",
+  "Diten.AuthService.Application.Tests.ServiceIdentityTokens.ServiceClientSecretOutputSinkUnixTests.A_named_fifo_is_a_channel_only_when_owned_by_this_user_and_closed_to_group_and_others(mode: \"620\", owned: True, expected: \"FIFO_TOO_PERMISSIVE\")",
+  "Diten.AuthService.Application.Tests.ServiceIdentityTokens.ServiceClientSecretOutputSinkUnixTests.A_named_fifo_is_a_channel_only_when_owned_by_this_user_and_closed_to_group_and_others(mode: \"640\", owned: True, expected: \"FIFO_TOO_PERMISSIVE\")",
+  "Diten.AuthService.Application.Tests.ServiceIdentityTokens.ServiceClientSecretOutputSinkUnixTests.A_named_fifo_whose_path_was_removed_is_not_taken_for_an_anonymous_pipe",
+  "Diten.AuthService.Application.Tests.ServiceIdentityTokens.ServiceClientSecretOutputSinkUnixTests.A_read_write_named_fifo_or_a_read_only_pipe_end_is_refused_as_not_write_only",
+  "Diten.AuthService.Application.Tests.ServiceIdentityTokens.ServiceClientSecretOutputSinkUnixTests.A_real_anonymous_pipe_receives_the_secret_once_and_it_appears_nowhere_else",
+  "Diten.AuthService.Application.Tests.ServiceIdentityTokens.ServiceClientSecretOutputSinkUnixTests.A_regular_file_dev_null_a_terminal_or_a_socket_is_refused_as_not_a_fifo_and_nothing_is_written",
+  "Diten.AuthService.Application.Tests.ServiceIdentityTokens.ServiceClientSecretOutputSinkUnixTests.A_second_delivery_while_the_first_is_still_writing_is_refused_and_one_envelope_arrives",
+  "Diten.AuthService.Application.Tests.ServiceIdentityTokens.ServiceClientSecretOutputSinkUnixTests.Anonymous_means_exactly_like_a_fresh_pipe_of_this_process",
+  "Diten.AuthService.Application.Tests.ServiceIdentityTokens.ServiceClientSecretOutputSinkUnixTests.Only_a_private_named_fifo_of_this_user_is_a_channel"
+ ],
+ "rc": 1
+}

@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Grn.Error.Upstream" xml:space="preserve">
+    <value>Mal kabul stok kaydına işlenemedi: {0}</value>
+  </data>
+  <data name="Grn.Error.VALIDATION_FAILED" xml:space="preserve">
+    <value>Mal kabul isteği geçerli değil.</value>
+  </data>
+  <data name="Grn.Error.NOT_FOUND" xml:space="preserve">
+    <value>Mal kabul bulunamadı.</value>
+  </data>
+  <data name="Grn.Error.INVALID_STATE" xml:space="preserve">
+    <value>Mal kabul bu işleme izin veren durumda değil.</value>
+  </data>
+  <data name="Grn.Error.UNAUTHORIZED" xml:space="preserve">
+    <value>Oturumunuzun süresi doldu. Yeniden giriş yapıp mal kabulü tekrar deneyin.</value>
+  </data>
+  <data name="Grn.Error.IDEMPOTENCY_KEY_REUSED" xml:space="preserve">
+    <value>Bu istek anahtarı başka bir mal kabul, başka bir kullanıcı ya da silinmiş bir mal kabul için kullanılmış.</value>
+  </data>
+  <data name="Grn.Error.UNKNOWN_LOCATION" xml:space="preserve">
+    <value>Konum, seçilen deponun altında bu şirkete ait etkin ve stoklanabilir bir konum değil.</value>
+  </data>
+  <data name="Grn.Error.LOCATION_MASTER_UNAVAILABLE" xml:space="preserve">
+    <value>Konum kayıtları şu anda okunamıyor. Kısa süre sonra yeniden deneyin.</value>
+  </data>
+  <data name="Grn.Error.INVENTORY_FORBIDDEN" xml:space="preserve">
+    <value>Bu mal kabul için stok hareketi ya da lot kaydetme yetkiniz yok.</value>
+  </data>
+  <data name="Grn.Error.CROSS_LE_FORBIDDEN" xml:space="preserve">
+    <value>Stok servisi bu şirket için isteği reddetti.</value>
+  </data>
+  <data name="Grn.Error.INVENTORY_UNAVAILABLE" xml:space="preserve">
+    <value>Stok servisi şu anda kullanılamıyor. Değiştirmeden yeniden kaydedin ya da kaydı ayrıntı sayfasından yeniden deneyin.</value>
+  </data>
+  <data name="Grn.Error.LOT_RESOLUTION_FAILED" xml:space="preserve">
+    <value>Bu numaraya sahip mevcut lot belirlenemedi.</value>
+  </data>
+  <data name="Grn.Error.GRN_POSTING_UNCERTAIN" xml:space="preserve">
+    <value>Mal kabul tamamlanamadı. Değiştirmeden yeniden kaydedin ya da kaydı ayrıntı sayfasından yeniden deneyin.</value>
+  </data>
+  <data name="Grn.Error.GRN_POSTING_IN_PROGRESS" xml:space="preserve">
+    <value>Bu mal kabul şu anda işleniyor. Birkaç saniye sonra yeniden deneyin.</value>
+  </data>
+  <data name="Grn.Error.GRN_COMPENSATION_BLOCKED" xml:space="preserve">
+    <value>Geri alma reddedildiği için mal kabulün bir kısmı stokta kaldı. Ters kayıt yetkisi olan bir kullanıcı çözmeli.</value>
+  </data>
+  <data name="Grn.Error.GRN_POSTING_ATTEMPTS_EXHAUSTED" xml:space="preserve">
+    <value>Bu mal kabul en yüksek kayıt denemesi sayısına ulaştı.</value>
+  </data>
+</root>

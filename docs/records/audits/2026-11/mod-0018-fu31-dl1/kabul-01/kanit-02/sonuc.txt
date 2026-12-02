@@ -1,0 +1,21 @@
+001-scope-AC17-AC32-1: geçti
+002-AC16-check-deferred: geçti
+003-AC16-sabotage-one-char-space: geçti
+004-V3-auth-api-release-build: geçti
+005-V2-auth-application-full: geçti
+006-V4-web-build: geçti
+007-V4-web-governance-roleassignments: geçti
+008-V5-AC32-4ii-platform-audit: geçti
+009-sab-AC1-de: geçti
+010-sab-AC10: geçti
+011-sab-R1-4: geçti
+012-sab-AC9-ii: geçti
+013-sab-AC15: geçti
+014-sab-AC28-1: geçti
+015-sab-AC31-3: geçti
+016-sab-R1-1a: geçti
+017-sab-R1-2: geçti
+018-sab-AC29-granted: geçti
+019-sab-E1: geçti
+020-sab-AC14-ar: geçti
+zorunlu geçti 20 / 20

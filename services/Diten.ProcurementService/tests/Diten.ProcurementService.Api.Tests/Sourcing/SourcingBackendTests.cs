@@ -525,4 +525,76 @@ public sealed class SourcingBackendTests
         var readA = await new GetRfxEventByIdHandler(repoA).Handle(new GetRfxEventByIdQuery(code), default);
         Assert.Equal(RfxStatus.Draft, readA.Data!.Status);
     }
+
+    // ══ MOD-0140 DL-6 (AC-DL6-1, AC-DL6-2): relationship not Active → 422 SUPPLIER_NOT_TRANSACTABLE, nothing written ══
+    [Theory]
+    [InlineData(SupplierStatus.OnHold)]
+    [InlineData(SupplierStatus.Blocked)]
+    [InlineData(SupplierStatus.Inactive)]
+    public async Task Dl6_rfx_with_one_not_active_invitee_is_422_not_transactable_and_writes_nothing(SupplierStatus status)
+    {
+        var f = NewFixture();
+        await SeedSupplier(f, "SUP-OK");
+        await f.Suppliers.CreateAsync(new Supplier { SupplierId = "SUP-CLOSED", Name = "SUP-CLOSED", Status = status }, default);
+
+        // the closed supplier is the SECOND invitee: every invitee is checked, not only the first
+        var refused = await f.Create().Handle(NewCreate(invited: new List<string> { "SUP-OK", "SUP-CLOSED" }), default);
+        Assert.False(refused.IsSuccessful);
+        Assert.Equal(422, refused.StatusCode);
+        Assert.Equal("SUPPLIER_NOT_TRANSACTABLE", Assert.Single(refused.Errors));
+        Assert.Empty(f.RfxStore);
+
+        // an RFx without invitees is created as today
+        Assert.Equal(201, (await f.Create().Handle(NewCreate(), default)).StatusCode);
+
+        // Vacuity control: the same invited request with the relationship Active succeeds.
+        f.SupplierStore.Single(s => s.SupplierId == "SUP-CLOSED").Status = SupplierStatus.Active;
+        Assert.Equal(201, (await f.Create().Handle(NewCreate(invited: new List<string> { "SUP-OK", "SUP-CLOSED" }), default)).StatusCode);
+    }
+
+    [Theory]
+    [InlineData(SupplierStatus.OnHold)]
+    [InlineData(SupplierStatus.Blocked)]
+    [InlineData(SupplierStatus.Inactive)]
+    public async Task Dl6_bid_from_a_not_active_supplier_is_422_not_transactable_and_writes_nothing(SupplierStatus status)
+    {
+        var f = NewFixture();
+        await SeedSupplier(f, "SUP-BID");
+        var code = (await f.Create().Handle(NewCreate(invited: new List<string> { "SUP-BID" }), default)).Data!.RfxId;
+        await f.Publish().Handle(new PublishRfxEventCommand(code, null), default);
+        f.SupplierStore.Single(s => s.SupplierId == "SUP-BID").Status = status;
+
+        var refused = await f.Bid().Handle(new SubmitBidCommand(code, "SUP-BID", new List<BidLineInput> { new(Item1, "1", null) }, null), default);
+        Assert.False(refused.IsSuccessful);
+        Assert.Equal(422, refused.StatusCode);
+        Assert.Equal("SUPPLIER_NOT_TRANSACTABLE", Assert.Single(refused.Errors));
+        Assert.Empty(f.BidStore);
+        Assert.Equal(RfxStatus.Published, f.RfxStore.Single(r => r.RfxId == code).Status);
+
+        // Vacuity control: the same bid with the relationship Active succeeds.
+        f.SupplierStore.Single(s => s.SupplierId == "SUP-BID").Status = SupplierStatus.Active;
+        Assert.Equal(201, (await f.Bid().Handle(new SubmitBidCommand(code, "SUP-BID", new List<BidLineInput> { new(Item1, "1", null) }, null), default)).StatusCode);
+    }
+
+    [Fact]
+    public async Task Dl6_replays_after_the_supplier_closes_return_the_existing_rfx_and_bid()
+    {
+        var f = NewFixture();
+        await SeedSupplier(f, "SUP-R");
+        var rfx = await f.Create().Handle(NewCreate(invited: new List<string> { "SUP-R" }, idem: "rfx-dl6"), default);
+        Assert.Equal(201, rfx.StatusCode);
+        await f.Publish().Handle(new PublishRfxEventCommand(rfx.Data!.RfxId, null), default);
+        var bid = await f.Bid().Handle(new SubmitBidCommand(rfx.Data.RfxId, "SUP-R", new List<BidLineInput> { new(Item1, "1", null) }, "bid-dl6"), default);
+        Assert.Equal(201, bid.StatusCode);
+
+        f.SupplierStore.Single(s => s.SupplierId == "SUP-R").Status = SupplierStatus.Inactive;
+        var rfxReplay = await f.Create().Handle(NewCreate(invited: new List<string> { "SUP-R" }, idem: "rfx-dl6"), default);
+        Assert.Equal(201, rfxReplay.StatusCode);
+        Assert.Equal(rfx.Data.RfxId, rfxReplay.Data!.RfxId);
+        var bidReplay = await f.Bid().Handle(new SubmitBidCommand(rfx.Data.RfxId, "SUP-R", new List<BidLineInput> { new(Item1, "1", null) }, "bid-dl6"), default);
+        Assert.Equal(201, bidReplay.StatusCode);
+        Assert.Equal(bid.Data!.BidId, bidReplay.Data!.BidId);
+        Assert.Single(f.RfxStore);
+        Assert.Single(f.BidStore);
+    }
 }

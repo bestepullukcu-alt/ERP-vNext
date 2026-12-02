@@ -39,7 +39,7 @@ dependencies:
 > `git log --all -S 'MOD-0290-FU07'` ve `git log --all -- '*MOD-0290-FU07*'`: 0 commit.
 > `--discover "Product Identifiers GTIN Barcode"`: çıkış 0, bulgu 0, rapor-sha256 `0cdf07bba888…`. Kayıtlı keşif [`DISCOVERY-mod0290-fu07-p6.txt`](../../../../docs/records/audits/2026-11/mdm-ct-02-dl1-inspection-01/DISCOVERY-mod0290-fu07-p6.txt) (rapor-sha256 `548c79266bb6…`) ile tek fark ref listesinin özeti. Keşif EKSİK satırları geçerli.
 >
-> **Değişen bölümler:** 2026-11-10 `0d271a2e6` sonrası: §0.4. İnceleme turu 1 (KOŞULLU): K-11…K-14; §2–§25 düzeltildi; §23 eklendi. İnceleme turu 2 (KOŞULLU, engel yok): künye; §4 durum anlamı, hedef kodu; §12 hane kuralı, GTIN-8, hedef durum matrisi; F-18 taslak iptalleri (§12, §13); §15 göç denetimi; §16 TRACE koli / palet; §17 AC numaraları tur 1'e döndü, yeniler AC-15…AC-19; §21 N-7 depo yollarıyla; §23 DL-1 canlı adımı; §24 DL-2 bölümleri. İnceleme turu 3 (KOŞULLU, engel yok): K-15 dizin hazırlığı, K-16 Viewer / Auth değişikliği, K-17 göç komutu; §8, §12 matrisi (LSKU iptali 404), §13, §14, §15, §17 (AC-7, AC-15, AC-17, AC-19, yeni AC-20), §18, §20, §21 N-2 / N-4 / N-7, §23, §25. İnceleme turu 4 (KOŞULLU): DL-2 canlı kapısı tek ifade (K-16, §7, §20, §23, AC-19); §23'te Auth dağıtımı ayrı adım; AK-12 kapandı; §10 göç komutu; K-17 notu.
+> **Değişen bölümler:** 2026-11-10 `0d271a2e6` sonrası: §0.4. İnceleme turu 1 (KOŞULLU): K-11…K-14; §2–§25 düzeltildi; §23 eklendi. İnceleme turu 2 (KOŞULLU, engel yok): künye; §4 durum anlamı, hedef kodu; §12 hane kuralı, GTIN-8, hedef durum matrisi; F-18 taslak iptalleri (§12, §13); §15 göç denetimi; §16 TRACE koli / palet; §17 AC numaraları tur 1'e döndü, yeniler AC-15…AC-19; §21 N-7 depo yollarıyla; §23 DL-1 canlı adımı; §24 DL-2 bölümleri. İnceleme turu 3 (KOŞULLU, engel yok): K-15 dizin hazırlığı, K-16 Viewer / Auth değişikliği, K-17 göç komutu; §8, §12 matrisi (LSKU iptali 404), §13, §14, §15, §17 (AC-7, AC-15, AC-17, AC-19, yeni AC-20), §18, §20, §21 N-2 / N-4 / N-7, §23, §25. İnceleme turu 4 (KOŞULLU): DL-2 canlı kapısı tek ifade (K-16, §7, §20, §23, AC-19); §23'te Auth dağıtımı ayrı adım; AK-12 kapandı; §10 göç komutu; K-17 notu. rev 6 (2026-11-30): yalnız DL-1 test destek yolları ve AC-8 açıklaması. rev 7 (2026-11-30): SOURCE.txt kaynağı, yanıt kuralı §16.
 >
 > Otorite sırası: **Blueprint Excel** > Module Pack > [Domain Config](../domain-config.md) > `AGENTS.md` > `.antigravity/rules/`.
 
@@ -156,6 +156,8 @@ Dizinler: tekil (TenantId, Gtin) kısmi `IsDeleted = false` — `Active` ve `Ret
 ## 5. Repo Scope
 
 Tam liste depo yollarıyla §21 N-7 (yeni dosyalar "(yeni)" işaretli; değişen ve dayanılan dosyalar düz yol). Özet: MDM Domain / Persistence / Application / Api yeni dosyaları; değişenler `FinishedGoodRepository`, `LskuRepository`, `ProductStockBehaviourRepository`, `ProductMasterReadStore`, `StockBehaviourHandlers`, `CancelFinishedGoodDraftHandler`, `CancelLskuDraftHandler`, `ProductMasterContract`, `ProductMasterController`, `Program.cs`, manifest sağlayıcısı (DL-2), testler (§18), DL-2 ön yüzü (§11), sözleşme dosyası (§16).
+
+**DL-1 test destek yolları (değişen):** AC-8 sözleşme testi Api.Tests'teki sabit fikstürden okur. Sözleşme eki (§16, `docs/analysis/contracts/product-master-bundle.openapi.yaml` zaten izinli) fikstürle birebir eşitlenir; fikstür sözleşmenin sabit kopyasıdır, yeni davranış değildir. Yollar §21 N-7 "Değişen" listesinde.
 
 ## 6. Protected Paths
 
@@ -314,7 +316,7 @@ Göç çakışma raporu denetim olayı değildir: günlük satırı + sayaç (ki
 | Ek | Ne |
 |---|---|
 | `GET /product-master/identifiers/{gtin}` | §12 hane kuralı; `{gtin, packagingLevel, targetKind, targetId, skuLevel, canonicalCode, status, origin, targetLifecycleStatus}` — `status` tanımlayıcının, `targetLifecycleStatus` hedefin durumu; bilinmeyen, geri çekilmiş ya da kapsam dışı 404 `UNKNOWN_GTIN`; geçersiz 400 (AK-7) |
-| `SkuRef.identifiers[]` (isteğe bağlı) | `{gtin, packagingLevel, status, origin}` (yalnız etkin ve emekli; geri çekilenler yok) |
+| `SkuRef.identifiers[]` (isteğe bağlı) | `{gtin, packagingLevel, status, origin}` (yalnız etkin ve emekli; geri çekilenler yok). Kayıtta tanımlayıcı yoksa alan yanıta **yazılmaz** (boş dizi ya da null dönmez); isteğe bağlı alan olduğu için v1.1 şeması ve bugünkü katı doğrulama değişmez |
 | `GET /product-master/gs1-company-prefixes` | Etkin önekler (SSCC için) |
 | `gtin` (v1.0 alanı) | Anlamı aynı: FG'de satış kutusu; LSKU ve Kalem'de null |
 | Metin düzeltmesi | `info.x-notes` "LSKU … P6'ya kadar null" ve `SkuRef` tablosundaki "null (P6'ya kadar, O-6)" → "null; LSKU GTIN'i `identifiers[]`'ta; kalıcılığı stok ekibinin yazılı kabulüne bağlı (AK-11)" |
@@ -336,7 +338,7 @@ Göç çakışma raporu denetim olayı değildir: günlük satırı + sayaç (ki
 - [ ] AC-5 (zorunlu) — DL-1: `Own` önek kuralı 422 (GTIN-8 `Own` dahil); önek ekleme 422 / 409 (§12).
 - [ ] AC-6 (zorunlu) — DL-1: FG ucu — mevcut testler yeşil (`A_gtin_with_a_wrong_check_digit_is_refused_by_name`, `The_unique_index_refuses_a_gtin_race_the_pre_check_cannot_see_and_null_gtins_never_collide`, `A_cancelled_draft_gives_its_gtin_back_and_a_new_finished_good_takes_it`, `StockBehaviourHttpTests`); `A_gtin_held_by_another_live_finished_good_is_refused_and_a_retired_ones_is_free` emekli yarısında 409 bekleyecek biçimde değişir; koli düzeyindeki GTIN 409 `FG_GTIN_CONFLICT`; taslakta A → B'de A geri çekilir; işlem içi hata kancasıyla iki koleksiyonda değişiklik yok; aynı anahtar ikinci yazım yapmaz.
 - [ ] AC-7 (zorunlu) — DL-1: göç K-11'e uyar (canlı `Active`; canlı yoksa en son emekli `Retired`; diğerleri raporda); ikinci koşu değişiklik üretmez; açılış durmaz; komut MediatR'dan sistem aktörüyle gider, çiti kapalı kiracı atlanır.
-- [ ] AC-8 (zorunlu) — DL-1: çözümleme, `identifiers[]` ve önek okuması sözleşme dosyasındaki şemaya uyar; FG `gtin` ve LSKU / Kalem `gtin: null` değişmez (mevcut S4 testleri yeşil).
+- [ ] AC-8 (zorunlu) — DL-1: çözümleme, `identifiers[]` ve önek okuması sözleşme dosyasındaki şemaya uyar; FG `gtin` ve LSKU / Kalem `gtin: null` değişmez (mevcut S4 testleri yeşil); fikstür sözleşmeyle birebir (sha sabitleri `V11YamlSha256` / `V11JsonSha256` ve sürüm satırı yenilenir); `identifiers[]` boşken alan yanıta yazılmaz (§16); `ProductMasterS4HttpTests.cs:1210–1220` katı doğrulama ve S4 FIX1 testleri — `S4_Fixture_v11_is_the_contract_lines_current_file` **hariç** — değişmeden yeşil. **SOURCE.txt:** yeni kaynağı kalıcı biçimde gösterir: "v1.1 copied at:" satırı `docs/analysis/contracts/product-master-bundle.openapi.yaml` depo yolu, sözleşme sürümü ve sözleşme değişikliğinin commit'i (işçi doldurur); dal ya da çalışma ağacı adı kaynak olarak yazılmaz. Testin okuduğu üç satır (`worktree:`, `v1.1:`, `v1.0:`) biçimiyle kalır: `ContractLine.Locate` onları `Single` ile okur, satır silinirse öznitelik kurucusu hata atar ve test atlanmak yerine keşifte kırılır (kod okuması). **`[ContractLineFact] S4_Fixture_v11_is_the_contract_lines_current_file` (`ProductMasterContractFixtureTests.cs:33–41`) için tek kural: adıyla atlanır.** Ölçüm (2026-11-30): `kanban-preview` çalışma ağacı bu makinede yok, `ContractLine.Locate` null döner, test `CONTRACT_LINE_ABSENT` ile SKIPPED raporlanır; CI'da aynı (`scripts/ci-skip-allowlist.tsv`, `mdm-api CONTRACT_LINE_ABSENT`, en çok 1). DL-1 kabul koşusunda bu test bu adla atlanmış görünür; yeşil sayılmaz, kırmızı olamaz; kabul koşusu `kanban-preview` çalışma ağacı bulunan bir makinede yapılmaz.
 - [ ] AC-9 (zorunlu) — DL-1: §15'teki her yazma tam bir yol b denetim kaydı üretir; göç kaydı sistem aktörüyle; olay adları tablodakiyle aynı.
 - [ ] AC-10 (zorunlu) — DL-1: §18 sabotajlarının her biri adlı testte kırmızı, geri alınca yeşil; `git status --porcelain` boş.
 - [ ] AC-11 (zorunlu) — DL-2: manifestte §14 sayfa ve eylemleri; `ApiPermissions` boş; mevcut 53 beyan (FU06 T2 listesi; DL-2 öncesi yeniden sayılır) değişmez, sayı 4 artar; Auth günlüğünde `complete active module descriptor set` hatası yok.
@@ -430,6 +432,11 @@ DL-2: 7 dilde — GTIN, düzeyler, `Own` / `External`, emekli GTIN'in neden yeni
   - `services/Diten.MdmService/tests/Diten.MdmService.Application.Tests/StockBehaviourMongoTests.cs`
   - `services/Diten.MdmService/tests/Diten.MdmService.Application.Tests/ProductLegalEntityScopeWriteAdmissionContractTests.cs`
   - `services/Diten.MdmService/tests/Diten.MdmService.Application.Tests/ModuleRegistration/ProductItemSkuMasterManifestProviderTests.cs` (DL-2)
+  - `services/Diten.MdmService/tests/Diten.MdmService.Api.Tests/Fixtures/ProductMasterBundle/product-master-bundle.openapi.yaml` (DL-1 test desteği: sözleşmenin sabit kopyası)
+  - `services/Diten.MdmService/tests/Diten.MdmService.Api.Tests/Fixtures/ProductMasterBundle/product-master-bundle.openapi.json` (DL-1 test desteği)
+  - `services/Diten.MdmService/tests/Diten.MdmService.Api.Tests/Fixtures/ProductMasterBundle/SOURCE.txt` (DL-1 test desteği)
+  - `services/Diten.MdmService/tests/Diten.MdmService.Api.Tests/ProductMasterContractFixtureTests.cs` (DL-1: `V11YamlSha256` / `V11JsonSha256` sabitleri ve :62 sürüm satırı)
+  - `services/Diten.MdmService/tests/Diten.MdmService.Api.Tests/ProductMasterContractSchema.cs` (DL-1 test desteği)
   - `frontend/Diten.Web/Views/MasterDataManagement/FinishedGoods/`, `frontend/Diten.Web/Views/MasterDataManagement/Lskus/`, `frontend/Diten.Web/Views/MasterDataManagement/Items/` (DL-2, ayrıntı bölümü)
   - `docs/analysis/contracts/product-master-bundle.openapi.yaml`
 

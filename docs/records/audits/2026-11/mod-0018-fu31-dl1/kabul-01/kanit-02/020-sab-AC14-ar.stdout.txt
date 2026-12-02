@@ -1,0 +1,34 @@
+{
+ "id": "AC14-ar",
+ "ac": "AC-14 (ar satırı silinir)",
+ "anchors": [
+  {
+   "file": "frontend/Diten.Web/Resources/SharedResource.ar.resx",
+   "anchor_count": 1
+  }
+ ],
+ "expect": [
+  "Every_depot_role_has_a_name"
+ ],
+ "red": {
+  "total": 6,
+  "executed": 6,
+  "passed": 5,
+  "failed": 1,
+  "notExecuted": 0,
+  "not_passed": [
+   "Diten.Web.Tests.Governance.WarehouseRoleNameL10nGuardTests.Every_depot_role_has_a_name_and_a_description_in_all_seven_languages_equal_to_the_approved_table"
+  ],
+  "rc": 1
+ },
+ "green": {
+  "total": 6,
+  "executed": 6,
+  "passed": 6,
+  "failed": 0,
+  "notExecuted": 0,
+  "not_passed": [],
+  "rc": 0
+ },
+ "tree_clean_after_restore": true
+}

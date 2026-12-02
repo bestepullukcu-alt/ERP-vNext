@@ -1,0 +1,352 @@
+{
+ "argv": [
+  "python3",
+  "-B",
+  "docs/records/audits/2026-11/mod-0018-fu31-dl1/kabul-01/auth-fu31-dl1-kanit-02.py",
+  "docs/records/audits/2026-11/mod-0018-fu31-dl1/kabul-01/kanit-02"
+ ],
+ "artifacts": [
+  {
+   "bytes": 2,
+   "path": "docs/records/audits/2026-11/mod-0018-fu31-dl1/kabul-01/kanit-02/001-scope-AC17-AC32-1.exit.txt",
+   "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+  },
+  {
+   "bytes": 0,
+   "path": "docs/records/audits/2026-11/mod-0018-fu31-dl1/kabul-01/kanit-02/001-scope-AC17-AC32-1.stderr.txt",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "bytes": 391,
+   "path": "docs/records/audits/2026-11/mod-0018-fu31-dl1/kabul-01/kanit-02/001-scope-AC17-AC32-1.stdout.txt",
+   "sha256": "4950b6da1b33e07a3bc7fc381f6ea4adfa5fe705fcda4782cf73b074da4ed456"
+  },
+  {
+   "bytes": 2,
+   "path": "docs/records/audits/2026-11/mod-0018-fu31-dl1/kabul-01/kanit-02/002-AC16-check-deferred.exit.txt",
+   "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+  },
+  {
+   "bytes": 0,
+   "path": "docs/records/audits/2026-11/mod-0018-fu31-dl1/kabul-01/kanit-02/002-AC16-check-deferred.stderr.txt",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "bytes": 957,
+   "path": "docs/records/audits/2026-11/mod-0018-fu31-dl1/kabul-01/kanit-02/002-AC16-check-deferred.stdout.txt",
+   "sha256": "211b2907844041ff5dc88572820fdc3f65605fa282cf5766d8da33ef85c249ce"
+  },
+  {
+   "bytes": 2,
+   "path": "docs/records/audits/2026-11/mod-0018-fu31-dl1/kabul-01/kanit-02/003-AC16-sabotage-one-char-space.exit.txt",
+   "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+  },
+  {
+   "bytes": 0,
+   "path": "docs/records/audits/2026-11/mod-0018-fu31-dl1/kabul-01/kanit-02/003-AC16-sabotage-one-char-space.stderr.txt",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "bytes": 450,
+   "path": "docs/records/audits/2026-11/mod-0018-fu31-dl1/kabul-01/kanit-02/003-AC16-sabotage-one-char-space.stdout.txt",
+   "sha256": "b1ffa04ecab65f4fecdb524b2aab7935eae1a9eab82bd57e84d6915c58977c66"
+  },
+  {
+   "bytes": 2,
+   "path": "docs/records/audits/2026-11/mod-0018-fu31-dl1/kabul-01/kanit-02/004-V3-auth-api-release-build.exit.txt",
+   "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+  },
+  {
+   "bytes": 0,
+   "path": "docs/records/audits/2026-11/mod-0018-fu31-dl1/kabul-01/kanit-02/004-V3-auth-api-release-build.stderr.txt",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "bytes": 2898,
+   "path": "docs/records/audits/2026-11/mod-0018-fu31-dl1/kabul-01/kanit-02/004-V3-auth-api-release-build.stdout.txt",
+   "sha256": "0e60f68bf4885e8ed1aab9c7caf708941a8204716fadb657ba5b828b868920c0"
+  },
+  {
+   "bytes": 2,
+   "path": "docs/records/audits/2026-11/mod-0018-fu31-dl1/kabul-01/kanit-02/005-V2-auth-application-full.exit.txt",
+   "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+  },
+  {
+   "bytes": 0,
+   "path": "docs/records/audits/2026-11/mod-0018-fu31-dl1/kabul-01/kanit-02/005-V2-auth-application-full.stderr.txt",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "bytes": 116,
+   "path": "docs/records/audits/2026-11/mod-0018-fu31-dl1/kabul-01/kanit-02/005-V2-auth-application-full.stdout.txt",
+   "sha256": "0a4502490e5b2e7390cfa405c54d62190ef6742bf1056f1a084022b22072b097"
+  },
+  {
+   "bytes": 540114,
+   "path": "docs/records/audits/2026-11/mod-0018-fu31-dl1/kabul-01/kanit-02/005-V2-auth-application-full.tests.txt",
+   "sha256": "c8dc28064a63ab52e5c1ecc327cc8d25adb068b2d7f5993412ba5364eeed87f7"
+  },
+  {
+   "bytes": 2,
+   "path": "docs/records/audits/2026-11/mod-0018-fu31-dl1/kabul-01/kanit-02/006-V4-web-build.exit.txt",
+   "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+  },
+  {
+   "bytes": 0,
+   "path": "docs/records/audits/2026-11/mod-0018-fu31-dl1/kabul-01/kanit-02/006-V4-web-build.stderr.txt",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "bytes": 4867,
+   "path": "docs/records/audits/2026-11/mod-0018-fu31-dl1/kabul-01/kanit-02/006-V4-web-build.stdout.txt",
+   "sha256": "cbce2143d6bee57fb6e29a2f840441b8bc68aa55f9fdb14e13bb5f0434a6811f"
+  },
+  {
+   "bytes": 2,
+   "path": "docs/records/audits/2026-11/mod-0018-fu31-dl1/kabul-01/kanit-02/007-V4-web-governance-roleassignments.exit.txt",
+   "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+  },
+  {
+   "bytes": 0,
+   "path": "docs/records/audits/2026-11/mod-0018-fu31-dl1/kabul-01/kanit-02/007-V4-web-governance-roleassignments.stderr.txt",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "bytes": 110,
+   "path": "docs/records/audits/2026-11/mod-0018-fu31-dl1/kabul-01/kanit-02/007-V4-web-governance-roleassignments.stdout.txt",
+   "sha256": "fa1039fd79d4fc87632fb343418819d3ed89d2c0e9f8e294cab517498d1047a2"
+  },
+  {
+   "bytes": 14398,
+   "path": "docs/records/audits/2026-11/mod-0018-fu31-dl1/kabul-01/kanit-02/007-V4-web-governance-roleassignments.tests.txt",
+   "sha256": "1f5a7dce92bdc1c576b953798d3b9b820034b029abc2d29aedd96eabab74c255"
+  },
+  {
+   "bytes": 2,
+   "path": "docs/records/audits/2026-11/mod-0018-fu31-dl1/kabul-01/kanit-02/008-V5-AC32-4ii-platform-audit.exit.txt",
+   "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+  },
+  {
+   "bytes": 0,
+   "path": "docs/records/audits/2026-11/mod-0018-fu31-dl1/kabul-01/kanit-02/008-V5-AC32-4ii-platform-audit.stderr.txt",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "bytes": 113,
+   "path": "docs/records/audits/2026-11/mod-0018-fu31-dl1/kabul-01/kanit-02/008-V5-AC32-4ii-platform-audit.stdout.txt",
+   "sha256": "98a6dc3e652236af3323ba2ef9761ca8561485d4c01f72e398e94c304728fc4d"
+  },
+  {
+   "bytes": 119056,
+   "path": "docs/records/audits/2026-11/mod-0018-fu31-dl1/kabul-01/kanit-02/008-V5-AC32-4ii-platform-audit.tests.txt",
+   "sha256": "e0d59edb879b7434cccac5b32caf89691d70d97c863b3bd239dabd6145674683"
+  },
+  {
+   "bytes": 2,
+   "path": "docs/records/audits/2026-11/mod-0018-fu31-dl1/kabul-01/kanit-02/009-sab-AC1-de.exit.txt",
+   "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+  },
+  {
+   "bytes": 0,
+   "path": "docs/records/audits/2026-11/mod-0018-fu31-dl1/kabul-01/kanit-02/009-sab-AC1-de.stderr.txt",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "bytes": 898,
+   "path": "docs/records/audits/2026-11/mod-0018-fu31-dl1/kabul-01/kanit-02/009-sab-AC1-de.stdout.txt",
+   "sha256": "328eec64c8794ae961e7282f114f8ed426f3e27e5cfa5847af1a40c5e0ba268b"
+  },
+  {
+   "bytes": 2,
+   "path": "docs/records/audits/2026-11/mod-0018-fu31-dl1/kabul-01/kanit-02/010-sab-AC10.exit.txt",
+   "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+  },
+  {
+   "bytes": 0,
+   "path": "docs/records/audits/2026-11/mod-0018-fu31-dl1/kabul-01/kanit-02/010-sab-AC10.stderr.txt",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "bytes": 727,
+   "path": "docs/records/audits/2026-11/mod-0018-fu31-dl1/kabul-01/kanit-02/010-sab-AC10.stdout.txt",
+   "sha256": "97118e54cffef67f0b0a8a140ecd1376ae8287d3d7a75a941606f78d4eacb7d2"
+  },
+  {
+   "bytes": 2,
+   "path": "docs/records/audits/2026-11/mod-0018-fu31-dl1/kabul-01/kanit-02/011-sab-R1-4.exit.txt",
+   "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+  },
+  {
+   "bytes": 0,
+   "path": "docs/records/audits/2026-11/mod-0018-fu31-dl1/kabul-01/kanit-02/011-sab-R1-4.stderr.txt",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "bytes": 780,
+   "path": "docs/records/audits/2026-11/mod-0018-fu31-dl1/kabul-01/kanit-02/011-sab-R1-4.stdout.txt",
+   "sha256": "79c8bc7308d43c515e88d596645cb7f8530b6af64a7e02cc27bddc5a2afe6cc2"
+  },
+  {
+   "bytes": 2,
+   "path": "docs/records/audits/2026-11/mod-0018-fu31-dl1/kabul-01/kanit-02/012-sab-AC9-ii.exit.txt",
+   "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+  },
+  {
+   "bytes": 0,
+   "path": "docs/records/audits/2026-11/mod-0018-fu31-dl1/kabul-01/kanit-02/012-sab-AC9-ii.stderr.txt",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "bytes": 2276,
+   "path": "docs/records/audits/2026-11/mod-0018-fu31-dl1/kabul-01/kanit-02/012-sab-AC9-ii.stdout.txt",
+   "sha256": "8a022939691c4a98e0e366397259c57b35f9ec26f6fb71005f143c77057c1c5f"
+  },
+  {
+   "bytes": 2,
+   "path": "docs/records/audits/2026-11/mod-0018-fu31-dl1/kabul-01/kanit-02/013-sab-AC15.exit.txt",
+   "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+  },
+  {
+   "bytes": 0,
+   "path": "docs/records/audits/2026-11/mod-0018-fu31-dl1/kabul-01/kanit-02/013-sab-AC15.stderr.txt",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "bytes": 3393,
+   "path": "docs/records/audits/2026-11/mod-0018-fu31-dl1/kabul-01/kanit-02/013-sab-AC15.stdout.txt",
+   "sha256": "d83c44a10f7d8ecb87e3aa4bd346722518b69b2eeb391b50533330c8791a807e"
+  },
+  {
+   "bytes": 2,
+   "path": "docs/records/audits/2026-11/mod-0018-fu31-dl1/kabul-01/kanit-02/014-sab-AC28-1.exit.txt",
+   "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+  },
+  {
+   "bytes": 0,
+   "path": "docs/records/audits/2026-11/mod-0018-fu31-dl1/kabul-01/kanit-02/014-sab-AC28-1.stderr.txt",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "bytes": 2429,
+   "path": "docs/records/audits/2026-11/mod-0018-fu31-dl1/kabul-01/kanit-02/014-sab-AC28-1.stdout.txt",
+   "sha256": "9fed4ed08ac85682522e05babc0c5ab92bd8714fcb3489d268659f5181371dc4"
+  },
+  {
+   "bytes": 2,
+   "path": "docs/records/audits/2026-11/mod-0018-fu31-dl1/kabul-01/kanit-02/015-sab-AC31-3.exit.txt",
+   "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+  },
+  {
+   "bytes": 0,
+   "path": "docs/records/audits/2026-11/mod-0018-fu31-dl1/kabul-01/kanit-02/015-sab-AC31-3.stderr.txt",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "bytes": 1285,
+   "path": "docs/records/audits/2026-11/mod-0018-fu31-dl1/kabul-01/kanit-02/015-sab-AC31-3.stdout.txt",
+   "sha256": "d7b8890142344030ddc32c5fa2c5a1ab11444cfee17e078cfd7463edb639fdff"
+  },
+  {
+   "bytes": 2,
+   "path": "docs/records/audits/2026-11/mod-0018-fu31-dl1/kabul-01/kanit-02/016-sab-R1-1a.exit.txt",
+   "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+  },
+  {
+   "bytes": 0,
+   "path": "docs/records/audits/2026-11/mod-0018-fu31-dl1/kabul-01/kanit-02/016-sab-R1-1a.stderr.txt",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "bytes": 1644,
+   "path": "docs/records/audits/2026-11/mod-0018-fu31-dl1/kabul-01/kanit-02/016-sab-R1-1a.stdout.txt",
+   "sha256": "2c7b912dea00f39cb6331db82558d8c010323981e5f2d7fc5166923fa614feca"
+  },
+  {
+   "bytes": 2,
+   "path": "docs/records/audits/2026-11/mod-0018-fu31-dl1/kabul-01/kanit-02/017-sab-R1-2.exit.txt",
+   "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+  },
+  {
+   "bytes": 0,
+   "path": "docs/records/audits/2026-11/mod-0018-fu31-dl1/kabul-01/kanit-02/017-sab-R1-2.stderr.txt",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "bytes": 1038,
+   "path": "docs/records/audits/2026-11/mod-0018-fu31-dl1/kabul-01/kanit-02/017-sab-R1-2.stdout.txt",
+   "sha256": "6716fd25011cd7a4245b712918f7a113323cbb6ee6ade788989839ed7d7b4d17"
+  },
+  {
+   "bytes": 2,
+   "path": "docs/records/audits/2026-11/mod-0018-fu31-dl1/kabul-01/kanit-02/018-sab-AC29-granted.exit.txt",
+   "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+  },
+  {
+   "bytes": 0,
+   "path": "docs/records/audits/2026-11/mod-0018-fu31-dl1/kabul-01/kanit-02/018-sab-AC29-granted.stderr.txt",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "bytes": 1377,
+   "path": "docs/records/audits/2026-11/mod-0018-fu31-dl1/kabul-01/kanit-02/018-sab-AC29-granted.stdout.txt",
+   "sha256": "9dd46cc3721a037cefb44b7f79a8098cd9e5a550ad29d8aeec650631991b72b6"
+  },
+  {
+   "bytes": 2,
+   "path": "docs/records/audits/2026-11/mod-0018-fu31-dl1/kabul-01/kanit-02/019-sab-E1.exit.txt",
+   "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+  },
+  {
+   "bytes": 0,
+   "path": "docs/records/audits/2026-11/mod-0018-fu31-dl1/kabul-01/kanit-02/019-sab-E1.stderr.txt",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "bytes": 1146,
+   "path": "docs/records/audits/2026-11/mod-0018-fu31-dl1/kabul-01/kanit-02/019-sab-E1.stdout.txt",
+   "sha256": "655b79b8cd6ee9cf3426fac7ae3598b8afe49143e7c0b055b841a8dcf30e0207"
+  },
+  {
+   "bytes": 2,
+   "path": "docs/records/audits/2026-11/mod-0018-fu31-dl1/kabul-01/kanit-02/020-sab-AC14-ar.exit.txt",
+   "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+  },
+  {
+   "bytes": 0,
+   "path": "docs/records/audits/2026-11/mod-0018-fu31-dl1/kabul-01/kanit-02/020-sab-AC14-ar.stderr.txt",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "bytes": 671,
+   "path": "docs/records/audits/2026-11/mod-0018-fu31-dl1/kabul-01/kanit-02/020-sab-AC14-ar.stdout.txt",
+   "sha256": "b098f102bd8aad8e546c75a6f4957c851b6ef5a307fe7fb249a43626b677f5e4"
+  },
+  {
+   "bytes": 581,
+   "path": "docs/records/audits/2026-11/mod-0018-fu31-dl1/kabul-01/kanit-02/sonuc.txt",
+   "sha256": "d2cb5efa3179c55525237a5ccb465b2904047dca5697d5412a696075f900a99b"
+  },
+  {
+   "bytes": 0,
+   "path": "docs/records/audits/2026-11/mod-0018-fu31-dl1/kabul-01/kanit-02/stderr.txt",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "bytes": 581,
+   "path": "docs/records/audits/2026-11/mod-0018-fu31-dl1/kabul-01/kanit-02/stdout.txt",
+   "sha256": "d2cb5efa3179c55525237a5ccb465b2904047dca5697d5412a696075f900a99b"
+  }
+ ],
+ "commit": "3cce9806ebecc2e8ea076d0a87ddca0abfaf2051",
+ "cwd": ".",
+ "exit": 0,
+ "finished_utc": "2026-11-17T14:19:04Z",
+ "format": "run-record-v1",
+ "out": "docs/records/audits/2026-11/mod-0018-fu31-dl1/kabul-01/kanit-02",
+ "started_utc": "2026-11-17T14:02:42Z",
+ "tool": {
+  "path": "scripts/run_record.py",
+  "sha256": "37bd43bae3296df1a569f73aa29d1bc15732ab703177321989aa171354ef09cf"
+ },
+ "tree": "842806eca5ea01deb0d690b9eaba5b24c40cd441"
+}
