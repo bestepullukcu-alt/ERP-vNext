@@ -70,12 +70,15 @@ public sealed class ProductIdentifierMigrationTests : IClassFixture<AuditIntentT
         // Review B3: three retired holders with explicit ids. Created in the order X, Y, Z; retired in the order X, Z, Y.
         // The one retired most recently (Y) is neither the first nor the last created, and its id is neither the
         // smallest nor the largest — "first / last created" or "smallest / largest id" picks the wrong one.
+        // The holder read has no sort, so it may come back in the order of any tenant-prefixed index (code, reservation,
+        // creation command, GSKU): those four keys are fixed too, with Y in the middle of every one, so taking the first
+        // or the last holder found picks the wrong one on every run.
         var x = await SeedFinishedGoodAsync(Guid.Parse("30000000-0000-0000-0000-000000000003"),
-            ProductIdentityLifecycleStatus.Retired, created: 1, retired: 10);
+            ProductIdentityLifecycleStatus.Retired, created: 1, retired: 10, orderKey: 1);
         var y = await SeedFinishedGoodAsync(Guid.Parse("20000000-0000-0000-0000-000000000002"),
-            ProductIdentityLifecycleStatus.Retired, created: 2, retired: 30);
+            ProductIdentityLifecycleStatus.Retired, created: 2, retired: 30, orderKey: 2);
         var z = await SeedFinishedGoodAsync(Guid.Parse("10000000-0000-0000-0000-000000000001"),
-            ProductIdentityLifecycleStatus.Retired, created: 3, retired: 20);
+            ProductIdentityLifecycleStatus.Retired, created: 3, retired: 20, orderKey: 3);
 
         var response = await Handler().Handle(new MigrateFinishedGoodGtinsCommand(_tenantId, Gtin), default);
 
@@ -168,20 +171,26 @@ public sealed class ProductIdentifierMigrationTests : IClassFixture<AuditIntentT
             TimeProvider.System, _log);
     }
 
-    private async Task<FinishedGood> SeedFinishedGoodAsync(Guid id, ProductIdentityLifecycleStatus status, int created, int retired)
+    /// <param name="orderKey">When given, the code, reservation, creation command and GSKU are fixed and sort in this order.</param>
+    private async Task<FinishedGood> SeedFinishedGoodAsync(Guid id, ProductIdentityLifecycleStatus status, int created, int retired,
+        int? orderKey = null)
     {
         _ = new FinishedGoodRepository(_database, Tenant());
         var origin = new DateTimeOffset(2026, 11, 1, 8, 0, 0, TimeSpan.Zero);
         var finishedGood = new FinishedGood
         {
-            Id = id, TenantId = _tenantId, GskuId = Guid.NewGuid(),
-            CanonicalCode = "FG-" + Guid.NewGuid().ToString("N")[..12].ToUpperInvariant(), CodeReservationId = Guid.NewGuid(),
-            CreationCommandId = Guid.NewGuid().ToString("N"), LifecycleStatus = status, Version = 4, Gtin = Gtin,
+            Id = id, TenantId = _tenantId, GskuId = orderKey is { } g ? OrderedGuid(g) : Guid.NewGuid(),
+            CanonicalCode = "FG-" + (orderKey is { } c ? $"{c:D12}" : Guid.NewGuid().ToString("N")[..12].ToUpperInvariant()),
+            CodeReservationId = orderKey is { } r ? OrderedGuid(r) : Guid.NewGuid(),
+            CreationCommandId = orderKey is { } k ? $"{k:D32}" : Guid.NewGuid().ToString("N"), LifecycleStatus = status, Version = 4, Gtin = Gtin,
             CreatedAt = origin.AddHours(created), UpdatedAt = origin.AddDays(retired)
         };
         await _database.GetCollection<FinishedGood>("mdm_finished_goods").InsertOneAsync(finishedGood);
         return finishedGood;
     }
+
+    // Standard GUID representation: the stored bytes sort as the text does.
+    private static Guid OrderedGuid(int key) => Guid.Parse($"{key:D8}-0000-0000-0000-000000000000");
 
     private sealed class ListLogger : ILogger<MigrateFinishedGoodGtinsHandler>
     {
