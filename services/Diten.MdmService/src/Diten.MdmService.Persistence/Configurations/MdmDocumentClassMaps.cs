@@ -45,6 +45,8 @@ public static class MdmDocumentClassMaps
         typeof(LskuRetirementRequestOperation), typeof(ProductAbbreviationAllocationLedger),
         typeof(ProductAbbreviationHistoryEntry), typeof(ProductAbbreviationRegisterEntry), typeof(ProductDefinitionRevision),
         typeof(Brand), typeof(Product), typeof(LocalAuditIntent), typeof(LocalAuditIntentReceipt),
+        // MOD-0290-FU07 DL-1: the identifier ledger (mdm_product_identifiers) and the GS1 company prefixes (mdm_gs1_company_prefixes).
+        typeof(ProductIdentifier), typeof(Gs1CompanyPrefix),
         // CT merge reconciliation (BL-576 → takeover, 2026-10-08): FU04 S1's Item. ItemMasterClassMaps maps it first (same
         // AutoMap + flag); the walk then covers what it embeds.
         typeof(Item),
