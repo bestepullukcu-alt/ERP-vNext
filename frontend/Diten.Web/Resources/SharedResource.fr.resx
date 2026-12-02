@@ -504,6 +504,12 @@
   <data name="RoleName_Admin" xml:space="preserve"><value>Administrateur</value></data>
   <data name="RoleName_Viewer" xml:space="preserve"><value>Lecteur</value></data>
   <data name="RoleName_ReadOnly" xml:space="preserve"><value>Lecture seule</value></data>
+  <data name="RoleName_WarehouseSupervisor" xml:space="preserve"><value>Responsable d'entrepôt</value></data>
+  <data name="RoleName_ShippingPlanner" xml:space="preserve"><value>Planificateur des expéditions</value></data>
+  <data name="RoleName_WarehouseOperator" xml:space="preserve"><value>Opérateur d'entrepôt</value></data>
+  <data name="RoleDescription_WarehouseSupervisor" xml:space="preserve"><value>Gère toutes les tâches d'entrepôt, les rôles d'emplacement, les expéditions sortantes et les colis, y compris la résolution des incohérences.</value></data>
+  <data name="RoleDescription_ShippingPlanner" xml:space="preserve"><value>Planifie et libère les expéditions sortantes et consulte les colis ; voit l'adresse du destinataire.</value></data>
+  <data name="RoleDescription_WarehouseOperator" xml:space="preserve"><value>Confirme les tâches de rangement et de prélèvement et prépare les colis ; ne voit pas l'adresse du destinataire.</value></data>
   <data name="WorkCenterNextMenu" xml:space="preserve">
     <value>Centre de travail (Nouveau)</value>
   </data>
@@ -869,6 +875,7 @@
   <data name="Perm.Entity.PACKAGES" xml:space="preserve"><value>Colis</value></data>
   <data name="Perm.Entity.ACTIVITY" xml:space="preserve"><value>Journal d'activité</value></data>
   <data name="Perm.Entity.INTEGRATIONMONITOR" xml:space="preserve"><value>Suivi de l'intégration</value></data>
+  <data name="Perm.Entity.PRODUCTMASTER" xml:space="preserve"><value>Données de base produit</value></data>
   <data name="Nav.Page.PRODUCTS" xml:space="preserve"><value>Produits</value></data>
   <data name="Nav.Page.ACCOUNT" xml:space="preserve"><value>Compte</value></data>
   <data name="Nav.Page.CAMPAIGN" xml:space="preserve"><value>Campagne</value></data>

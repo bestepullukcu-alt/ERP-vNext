@@ -1,0 +1,4 @@
+dangling commit 5ca1490799d34d398ce6984cae9a5a82efc219d4; sabotaged pack sha256 c79a0f66364d206c0b43723aa216c18c58751cb92e6178dc0811fa4aeab9266c
+PACK-APPROVAL v1 — execution/domains/platform-shared-services/module-packs/MOD-0018-FU31-warehouse-outbound-shipment-read-viewer-exclusion.md @ 5ca1490799d34d398ce6984cae9a5a82efc219d4 · dal onayı okuması (S-115)
+sonuç: paket onaydan sonra değişti (2 satır) — yeniden onay gerekli
+çıkış: 1

@@ -504,6 +504,12 @@
   <data name="RoleName_Admin" xml:space="preserve"><value>Администратор</value></data>
   <data name="RoleName_Viewer" xml:space="preserve"><value>Наблюдатель</value></data>
   <data name="RoleName_ReadOnly" xml:space="preserve"><value>Только чтение</value></data>
+  <data name="RoleName_WarehouseSupervisor" xml:space="preserve"><value>Начальник склада</value></data>
+  <data name="RoleName_ShippingPlanner" xml:space="preserve"><value>Планировщик отгрузок</value></data>
+  <data name="RoleName_WarehouseOperator" xml:space="preserve"><value>Оператор склада</value></data>
+  <data name="RoleDescription_WarehouseSupervisor" xml:space="preserve"><value>Управляет всеми складскими задачами, ролями мест хранения, исходящими отгрузками и упаковками, включая устранение ошибок целостности.</value></data>
+  <data name="RoleDescription_ShippingPlanner" xml:space="preserve"><value>Планирует и выпускает исходящие отгрузки, просматривает упаковки; видит адрес получателя.</value></data>
+  <data name="RoleDescription_WarehouseOperator" xml:space="preserve"><value>Подтверждает задачи размещения и отбора и упаковывает; не видит адрес получателя.</value></data>
   <data name="WorkCenterNextMenu" xml:space="preserve">
     <value>Рабочий центр (новый)</value>
   </data>
@@ -868,6 +874,7 @@
   <data name="Perm.Entity.PACKAGES" xml:space="preserve"><value>Упаковки</value></data>
   <data name="Perm.Entity.ACTIVITY" xml:space="preserve"><value>Журнал активности</value></data>
   <data name="Perm.Entity.INTEGRATIONMONITOR" xml:space="preserve"><value>Мониторинг интеграции</value></data>
+  <data name="Perm.Entity.PRODUCTMASTER" xml:space="preserve"><value>Основные данные о продуктах</value></data>
   <data name="Nav.Page.PRODUCTS" xml:space="preserve"><value>Продукты</value></data>
   <data name="Nav.Page.ACCOUNT" xml:space="preserve"><value>Клиент</value></data>
   <data name="Nav.Page.CAMPAIGN" xml:space="preserve"><value>Кампания</value></data>
