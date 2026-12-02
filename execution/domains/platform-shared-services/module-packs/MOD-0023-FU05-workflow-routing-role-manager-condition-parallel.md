@@ -13,7 +13,7 @@ entity_base: TenantScopedEntity
 form_field_count: 0
 status: draft
 approval_status: none
-revision: "r6 (2026-12-02) — bağımsız inceleme docs/records/reviews/MOD-0023/2026-12-02-23ce610a.md (r5, F-1…F-3, KOŞULLU) CT kararlarıyla işlendi: F-1 koordinatör arayüzü değişmez, politika koordinatöre sona isteğe bağlı kurucu parametresiyle gelir (null = fail-closed), başlatma denetimi şablon düzeyine indi ve IsMultiTaskEvidenceReady düştü; F-2 CRM ve Inventory genel başlatma tüketicileri ölçüldü ve tek görev şablon kümesine girdi (Ali'ye ve CRM / Inventory sahiplerine bilgi); F-3 rol dizininde yalnız 2xx + geçerli gövde 'ulaşıldı' sayılır; CT kararları 'CT kararı (r6)' diye işaretli; kapanış tablosu 'Revizyon 6' bölümünde; açık: T-21 (sahip, Beste); r6 için CT-APR-02 ve CT-APR-01 yok. r5 (2026-12-02) — bağımsız inceleme docs/records/reviews/MOD-0023/2026-12-02-41210a6e.md (F-1…F-3, KOŞULLU) ve Ali'nin cevapları docs/records/decisions/2026-12/ali-answers-workflow-fu05-2026-12-02.md X-1…X-3 işlendi; T-2, T-3, T-18, T-19 kapandı; DL-2 `:n > 1` ve DL-3 kapıları açıldı; AC-53 koşulsuz, AC-54 yeni; CT kararları 'CT kararı (r5)' diye işaretli; kapanış tablosu 'Revizyon 5' bölümünde; açık: T-21 (sahip, Beste); r5 için CT-APR-02 ve CT-APR-01 yok. r4 (2026-12-02) — bağımsız inceleme docs/records/reviews/MOD-0023/2026-12-02-0b19c432.md (F-1…F-4, KOŞULLU) ve sahip kararları docs/records/decisions/2026-12/ct-owner-decisions-2026-12-02-06.md CC-1…CC-3 işlendi; MDM ve TimeEntry / Tasks tüketici bağları ölçüldü (origin/main e4b57133f); yeni açık kararlar T-18, T-19 (Ali, XMC-001), T-21; T-20 (CC-3) kapandı; CT kararları 'CT kararı (r4)' diye işaretli; kapanış tablosu 'Revizyon 4' bölümünde; r4 için CT-APR-02 ve CT-APR-01 yok. r3 (2026-12-02) — bağımsız inceleme docs/records/reviews/MOD-0023/2026-12-02-3eb075f7.md (F-1…F-12, KOŞULLU) ve sahip kararları docs/records/decisions/2026-12/ct-owner-decisions-2026-12-02-05.md BB-1…BB-3 işlendi (T-14, T-16, T-17 kapandı); CT kararları 'CT kararı (r3)' diye işaretli; kapanış tablosu 'Revizyon 3' bölümünde; r3 için CT-APR-02 ve CT-APR-01 yok. r2 (2026-12-02) — bağımsız inceleme docs/records/reviews/MOD-0023/2026-12-02-2a305583.md (F-1…F-16, UYGUN DEĞİL) ve sahip kararları docs/records/decisions/2026-12/ct-owner-decisions-2026-12-02-04.md AA-14…AA-16 işlendi; kapanış tablosu 'Revizyon 2' bölümünde; r2 için CT-APR-02 ve CT-APR-01 yok. r1 (2026-12-02) — ilk taslak. Girdi: sahip kararları 2026-12-02 (3) U-1…U-6 (docs/records/decisions/2026-12/ct-owner-decisions-2026-12-02-03.md), düzeltme planı D-27 (docs/records/audits/2026-12/surec-fark-duzeltme-plani-2026-12-01.md:87), ana paket MOD-0023 (§17 ve Teslim dilimleri), iş kuyruğu work-packs/workflow/CT-QUEUE.tsv, motor kodu origin/main 7eb4c8354. r1 bağımsız incelemesi (CT-APR-02, 2026-12-02): UYGUN DEĞİL."
+revision: "r6b (2026-12-02) — bağımsız inceleme docs/records/reviews/MOD-0023/2026-12-02-8064291e.md (r6, UYGUN, tek DÜŞÜK F-1) ve sahip kararları docs/records/decisions/2026-12/ct-owner-decisions-2026-12-02-07.md DD-3 ve DD-8 işlendi: DD-3 CRM ve Inventory şablonlarında yalnız decision yasak, role: serbest (AC-53 (k), S-53j); DD-8 T-21 kapandı, paralel adımda eskale kardeşi genel yoldan kapatma girişimi 409 WORKFLOW_TASK_INVALID_STATE (AC-30 eki, S-30c…S-30e); kapanış 'Revizyon 6b' bölümünde; açık karar: T-4…T-12; r6b için CT-APR-02 ve CT-APR-01 yok. r6 (2026-12-02) — bağımsız inceleme docs/records/reviews/MOD-0023/2026-12-02-23ce610a.md (r5, F-1…F-3, KOŞULLU) CT kararlarıyla işlendi: F-1 koordinatör arayüzü değişmez, politika koordinatöre sona isteğe bağlı kurucu parametresiyle gelir (null = fail-closed), başlatma denetimi şablon düzeyine indi ve IsMultiTaskEvidenceReady düştü; F-2 CRM ve Inventory genel başlatma tüketicileri ölçüldü ve tek görev şablon kümesine girdi (Ali'ye ve CRM / Inventory sahiplerine bilgi); F-3 rol dizininde yalnız 2xx + geçerli gövde 'ulaşıldı' sayılır; CT kararları 'CT kararı (r6)' diye işaretli; kapanış tablosu 'Revizyon 6' bölümünde; açık: T-21 (sahip, Beste); r6 için CT-APR-02 ve CT-APR-01 yok. r5 (2026-12-02) — bağımsız inceleme docs/records/reviews/MOD-0023/2026-12-02-41210a6e.md (F-1…F-3, KOŞULLU) ve Ali'nin cevapları docs/records/decisions/2026-12/ali-answers-workflow-fu05-2026-12-02.md X-1…X-3 işlendi; T-2, T-3, T-18, T-19 kapandı; DL-2 `:n > 1` ve DL-3 kapıları açıldı; AC-53 koşulsuz, AC-54 yeni; CT kararları 'CT kararı (r5)' diye işaretli; kapanış tablosu 'Revizyon 5' bölümünde; açık: T-21 (sahip, Beste); r5 için CT-APR-02 ve CT-APR-01 yok. r4 (2026-12-02) — bağımsız inceleme docs/records/reviews/MOD-0023/2026-12-02-0b19c432.md (F-1…F-4, KOŞULLU) ve sahip kararları docs/records/decisions/2026-12/ct-owner-decisions-2026-12-02-06.md CC-1…CC-3 işlendi; MDM ve TimeEntry / Tasks tüketici bağları ölçüldü (origin/main e4b57133f); yeni açık kararlar T-18, T-19 (Ali, XMC-001), T-21; T-20 (CC-3) kapandı; CT kararları 'CT kararı (r4)' diye işaretli; kapanış tablosu 'Revizyon 4' bölümünde; r4 için CT-APR-02 ve CT-APR-01 yok. r3 (2026-12-02) — bağımsız inceleme docs/records/reviews/MOD-0023/2026-12-02-3eb075f7.md (F-1…F-12, KOŞULLU) ve sahip kararları docs/records/decisions/2026-12/ct-owner-decisions-2026-12-02-05.md BB-1…BB-3 işlendi (T-14, T-16, T-17 kapandı); CT kararları 'CT kararı (r3)' diye işaretli; kapanış tablosu 'Revizyon 3' bölümünde; r3 için CT-APR-02 ve CT-APR-01 yok. r2 (2026-12-02) — bağımsız inceleme docs/records/reviews/MOD-0023/2026-12-02-2a305583.md (F-1…F-16, UYGUN DEĞİL) ve sahip kararları docs/records/decisions/2026-12/ct-owner-decisions-2026-12-02-04.md AA-14…AA-16 işlendi; kapanış tablosu 'Revizyon 2' bölümünde; r2 için CT-APR-02 ve CT-APR-01 yok. r1 (2026-12-02) — ilk taslak. Girdi: sahip kararları 2026-12-02 (3) U-1…U-6 (docs/records/decisions/2026-12/ct-owner-decisions-2026-12-02-03.md), düzeltme planı D-27 (docs/records/audits/2026-12/surec-fark-duzeltme-plani-2026-12-01.md:87), ana paket MOD-0023 (§17 ve Teslim dilimleri), iş kuyruğu work-packs/workflow/CT-QUEUE.tsv, motor kodu origin/main 7eb4c8354. r1 bağımsız incelemesi (CT-APR-02, 2026-12-02): UYGUN DEĞİL."
 risk: HIGH
 risk_reason: "Onay yetkisi (kim karar verebilir: rol üyeliği Auth'tan canlı, yönetici zinciri), durum geçişi (paralel sayım, imkânsızlık reddi, kardeş iptali, koşulla atlama), kalıcı şema eki (örnek bağlamı, sürüm şema işareti, adım karar alanları), dış servis çağrısı (Auth iç uçları), güvenilir tüketici sözleşmesine eklemeli alan (Treasury / MDM başlatmaları) ve tek görev varsayan tüketiciler (MDM kanıt bağı; Platform içi genel başlatan TimeEntry / Tasks — r4 ölçümü; r5: MDM'nin genel başlatmalı şablonu ve Tasks incelemesi; r6: CRM ve Inventory genel başlatmaları), başka modüllerin üç arayüzüne varsayılan yöntem eki (X-3, F-2; r6: politika arayüzünde tek yöntem). CONTRACT §3.2 tetikleyicileri: yetki, şema değişikliği, entegrasyon; ayrıca ilk onay. Belirsizlikte HIGH."
 owner: "platform-shared-services — MOD-0023 sahibi (CT · İş akışı); kodu sahip yazar, başka kişi merge eder (ana paket D32/1 emsali)"
@@ -35,6 +35,33 @@ dependencies: [MOD-0023 (ebeveyn; §17 DL-1 ve DL-2 — kuyrukta VERIFYING), MOD
 >
 > **İşaretler.** "**CT önerisi**" yazan her seçim sahip kararı değildir; §25'teki açık kararlarla birlikte onaya gider. "**ölçülmedi**"
 > yazan her şey bu oturumda ölçülmemiştir ve iddia değildir.
+
+## Revizyon 6b (2026-12-02) — küçük düzeltme
+
+- **Girdiler.** Bağımsız inceleme `docs/records/reviews/MOD-0023/2026-12-02-8064291e.md` (r6, sha `8064291e…`; UYGUN; tek DÜŞÜK F-1) ve
+  sahip kararları `docs/records/decisions/2026-12/ct-owner-decisions-2026-12-02-07.md` DD-3 ve DD-8 (Beste).
+- **DD-3 (sahip kararı).** CRM ve Inventory şablonlarında **yalnız `decision`** (paralel / n'de m) yasaktır; `role:` adımı **serbesttir**.
+  TimeEntry / Tasks / MDM satırları değişmez (X-1, X-2).
+- **Gerekçe (ölçüm, origin/main `e4b57133f`).** `role:` yalnız `decision` yazılmamış adımda kullanılabilir (BB-1; `decision`'lı adımda
+  yayında 400, §8.4). Böyle bir adım tek görev açar; ilk yanıtlayan rol üyesi karar verir. r6'da ölçülen tek görev varsayımları bu adımda
+  bozulmaz: geri çekme tek açık görevi seçip tek iptal gönderir (CRM `WorkflowApprovalCore.cs:221-230`, Inventory `WorkflowHandlers.cs:122-136`);
+  CRM kararı ilk açık görevle verir (`WorkflowApprovalCore.cs:299-313`); onaylayan son `ActionedBy`'dır (`:651-655`) ve tek görevde tek
+  kişidir. Yasak, U-2'nin rol onaycısı özelliğini bu tüketiciler için sahipleri sorulmadan kapatıyordu (inceleme F-1).
+- **DD-8 → T-21 kapandı (sahip kararı).** Paralel adımda eskale kardeşi genel yoldan kapatma girişimi 409 `WORKFLOW_TASK_INVALID_STATE`;
+  görev, kardeş, örnek ve geçiş günlüğü yazılmaz. Ölçüm (`WorkflowTaskTransitionSupport.cs:629-697`; origin/main `e4b57133f`, dosya `170cc09a2`'ye kadar
+  değişmedi): genel iptal bugün yalnız **verilen** görevi sınar; görev `WasEscalated` (`Status = Escalated` ya da `EscalationLevel > 0`,
+  `:1031-1032`) ve `allowEscalated = false` ise `InvalidState` (`:679-682`) → 409 `WORKFLOW_TASK_INVALID_STATE` (`:1034-1039`). Genel uç
+  `AllowEscalated`'ı istek gövdesinden hiç bağlamaz (`CancelWorkflowTaskCommand.cs:8`; B3 yorumu `:670-673`); yalnız sahip modülün süreç
+  içi geri çekmesi `true` verir (ör. `TimesheetApprovalService.cs:265`, `TaskApprovalService.cs:383`). FU05 aynı sınamayı aynı
+  `StepRunId`'nin açık kardeşlerine genişletir (§8.6.5). AC-30 eki; S-30c…S-30e.
+- **Değişen yerler.** DD-3: Revizyon 6 notu (F-2 "Yasak" maddesi; "Onaylayanın dikkatine" 3. madde), §8.6.5 tablosunun CRM ve Inventory
+  satırları ve "Yasak neden" maddesi, AC-53 (g), (h); yeni AC-53 (k) ve S-53j; S-53f, S-53g daraldı; r6 kapanış tablosunun F-2 satırı,
+  §7, §12, §13, §19.3, §23 DL-3 satırı, §24 DL-3 satırı (AC-53 (k), S-53j; (g)…(i) ve S-53f…S-53h DL-5'te kaldı) ve §24 DL-5 satırı ((k)
+  yinelenir, S-53j), künye `revision`. DD-8: §8.6.5 "Eskale kardeş" ve "Tek iptal gönderen tüketiciler" maddeleri, §13, AC-30 eki
+  (S-30c…S-30e), §18 açık kararlar satırı, §20, §24 DL-5 satırı, §25 T-21.
+- **Tarihsel metin.** Eski revizyon notlarında (r3…r6 bölümleri) CRM / Inventory `role:` yasağını ya da "T-21 açık"ı anlatan cümleler o
+  revizyonun kaydıdır; geçerli durum bu not, §8.6.5, AC-53 ve §25'tir.
+- **Bu revizyon kod izni vermez.** Durum `draft`, onay `none`; r6b için CT-APR-02 ve CT-APR-01 yok.
 
 ## Revizyon 6 (2026-12-02) — karar notu
 
@@ -79,9 +106,10 @@ dependencies: [MOD-0023 (ebeveyn; §17 DL-1 ve DL-2 — kuyrukta VERIFYING), MOD
       düzenleyen, gönderen; `WorkflowApprovalCore.cs:79-82`, `:467-472`, `:486-492`) yalnız o kişiye uygular. Inventory onaylayanı ve imza
       kimliğini son karar satırından okur (`QuarantineWorkflow.cs:256-271`, dört göz V17) ve başlatma yorumu açıkça "MOD-0023 assigns ONE
       candidate" der (`:42-44`). Çıkarım: aday başına görevli adımda öteki onaylayanlar bu denetimlerden geçmez.
-  - **Yasak** X-2 satırlarıyla aynıdır: v2 sürümde en az bir `decision` adımı ya da en az bir `role:` belirteci → yayında 400, genel
-    başlatmada 409, kod `WORKFLOW_DEFINITION_CONSUMER_BINDING_CONFLICT`. `role:`'a özgü bir CRM / Inventory kırılması **ölçülmedi**; `role:`
-    yasağı fail-closed tekdüzelik için X-2 satırlarıyla aynı tutuldu (CT kararı r6).
+  - **Yasak** (r6b, DD-3 sahip kararı): v2 sürümde en az bir `decision` adımı → yayında 400, genel başlatmada 409, kod
+    `WORKFLOW_DEFINITION_CONSUMER_BINDING_CONFLICT`. `role:` adımı bu şablonlarda **serbesttir**: `decision` yazılmamış rol adımı tek görev
+    açar ve yukarıdaki üç varsayımı (tek iptal, ilk açık görevle karar, tek onaylayan) bozmaz (`WorkflowApprovalCore.cs:221-230`,
+    `:299-313`, `:651-655`; Inventory `WorkflowHandlers.cs:122-136`). AC-53 (k), S-53j.
   - **Küme kaynakları (CT kararı r6).** Platform CRM ve Inventory yapılandırmasını okuyamaz; MDM satırının deseni kullanılır: kod
     sabitleri (CRM ve Inventory varsayılanları), CRM'in ülke biçimli kodları için ordinal önekler (`CLAIM-LOCAL-MLR-`, `KP-MLR-`,
     `KP-REG-`) ve Platform yapılandırmasıyla **yalnız eklenebilen** listeler (`Workflow:SingleTaskConsumers:CrmTemplateCodes`,
@@ -119,8 +147,8 @@ dependencies: [MOD-0023 (ebeveyn; §17 DL-1 ve DL-2 — kuyrukta VERIFYING), MOD
      varsa 409.
   2. `ITrustedWorkflowStartAuthorizationPolicy`'ye iki değil **tek** varsayılan yöntem eklenir (`HasUnreadyMultiTaskBinding`).
   3. CRM'in on nesne türlü onay akışları (itiraz yanıtı, ziyaret kanıtı istisnası, fiyat listesi / fiyat kuralı, ön sipariş, claim çekirdek / yerel /
-     ülke sürümü, bilgi yolu revizyonu, güvenlilik metni / ülke yasal profili) ve Inventory karantina kararı onayı `decision` ya da `role:`
-     içeren v2 sürüme kapalıdır (yayında 400); `crm.`, `commercial.` önekli ya da `quarantine.decision` nesne türüyle genel başlatma,
+     ülke sürümü, bilgi yolu revizyonu, güvenlilik metni / ülke yasal profili) ve Inventory karantina kararı onayı `decision` içeren v2
+     sürüme kapalıdır (yayında 400; r6b, DD-3: `role:` serbest); `crm.`, `commercial.` önekli ya da `quarantine.decision` nesne türüyle genel başlatma,
      etkin sürüm yasağı çiğniyorsa 409.
   4. Rol dizini: 401 / 403, boş anahtar / kiracı, bozuk gövde ve öteki 2xx dışı yanıtlar yayında artık 503'tür (r5'te 400
      `WORKFLOW_DEFINITION_ROLE_UNKNOWN` idi).
@@ -131,7 +159,7 @@ dependencies: [MOD-0023 (ebeveyn; §17 DL-1 ve DL-2 — kuyrukta VERIFYING), MOD
 | Bulgu | Önem | Kapanış (r6) | Yer | Durum |
 |---|---|---|---|---|
 | F-1 | ORTA | CT kararı (r6): `IWorkflowInstanceStartCoordinator` ve `StartTrustedWorkflowInstanceHandler` değişmez; koordinatör politikayı sona eklenen isteğe bağlı kurucu parametresiyle alır (`null` = fail-closed, çok görevli v2 reddi). Ölçüm: koordinatör `ServiceName` / `Audience` almaz → başlatma denetimi şablon düzeyi (`HasUnreadyMultiTaskBinding(template.Id, template.TemplateCode)`), `IsMultiTaskEvidenceReady` düştü. `ItemActivationTrustedStartAuthorizationTests.cs:114` ve `TrustedWorkflowStartAuthorizationTests.cs:22-37` değişmeden derlenir; S-54d (CS0535 / CS0854), S-54e (`null` politika), S-52j (şablon düzeyi). | Revizyon 6, §3, §5, §8.6.5, §19.2 r6, AC-52 (i), (j), AC-54, §17, §24 | kapandı |
-| F-2 | ORTA | CT kararı (r6): CRM (altı başlatma çağrısı, sekiz şablon kodu, on nesne türü) ve Inventory (karantina) ölçüldü; aynı tek görev varsayımı (tek iptal, ilk açık görevle karar, onaylayan = son `ActionedBy` / son karar satırı) → tek görev şablon kümesine girdi; yasak `decision` / `role:` (400 / 409). Kodlar ve nesne türleri §8.6.5 tablosunda. AC-53 (g)…(j); S-53f…S-53i. AC-52 (h) kontrol türü `other.x`. Ali'ye ve CRM / Inventory sahiplerine bilgi. | Revizyon 6, §1, §2.2, §3, §5, §6, §8.6.1, §8.6.5, §12, §13, §19.2 r6, §19.3, §20, §21, §24, AC-52 (h), AC-53 | kapandı (pakette); bilgi notu gider |
+| F-2 | ORTA | CT kararı (r6): CRM (altı başlatma çağrısı, sekiz şablon kodu, on nesne türü) ve Inventory (karantina) ölçüldü; aynı tek görev varsayımı (tek iptal, ilk açık görevle karar, onaylayan = son `ActionedBy` / son karar satırı) → tek görev şablon kümesine girdi; yasak yalnız `decision` (400 / 409; r6b, DD-3: `role:` serbest). Kodlar ve nesne türleri §8.6.5 tablosunda. AC-53 (g)…(k); S-53f…S-53j. AC-52 (h) kontrol türü `other.x`. Ali'ye ve CRM / Inventory sahiplerine bilgi. | Revizyon 6, §1, §2.2, §3, §5, §6, §8.6.1, §8.6.5, §12, §13, §19.2 r6, §19.3, §20, §21, §24, AC-52 (h), AC-53 | kapandı (pakette); bilgi notu gider |
 | F-3 | DÜŞÜK | CT kararı (r6): `TryResolveAsync`'te yalnız 2xx + geçerli gövde "ulaşıldı"; boş anahtar / kiracı, 401 / 403, öteki 2xx dışı, taşıma / zaman aşımı, bozuk gövde → `DirectoryReachable = false` (yayında 503, adım açılışında 409). AC-17 satırları; S-17c…S-17e. | §8.4, §12, §13, AC-17, §17, §24 | kapandı |
 
 ## Revizyon 5 (2026-12-02) — karar notu
@@ -587,7 +615,7 @@ Moq) değişmeden derlenir ve yeşil kalır; koordinatörü doğrudan kuran `Tru
 | `ILineManagerResolver` / `LineManagerResolver` | origin/main'de var; en fazla 32 koltuk (`LineManagerResolver.cs:21`), döngüde durur (`:68-71`), kişi kendini bulmaz (`:73-76`), boş koltukta yukarı çıkar (`:85-86`), başka kiracıda kimse dönmez (`:42-49`). Arayüzün tek üyesi kullanıcıdan başlar (`ILineManagerResolver.cs:41`); başka uygulama yalnız test sahtesi (`W5Fix2InternalDispatchMongoTests.cs:368`). | DL-2 `manager:requester`; r5 (X-3): `:n > 1` için varsayılan arayüz yöntemi (§8.3) |
 | TimeEntry `ApproverResolver` | aynı çözücüyü çağırır (`ApproverResolver.cs:65`) ve üstüne kendi havuzunu ekler (`:77-85`). FU05 havuzu **almaz**. | DL-2 emsal |
 | `IApprovalRoleDirectory` + `AuthServiceApprovalRoleDirectory` | `ResolveAsync` → Auth `internal/roles/resolve` (`AuthServiceApprovalRoleDirectory.cs:40`), `UserHasRoleAsync` → `internal/roles/authorize` (`:81`); her hata `false` / boş (`:89-105`). Emsal: doküman onayı 403 (`DocumentApprovalService.cs:239-247`). Arayüz iki üyelidir (`IApprovalRoleDirectory.cs:5-12`); başka uygulamalar yalnız test sahteleri (`DocumentApprovalRouteTests.cs:596`, `:627`). | DL-3; r5 (X-3): yayında 503 ayrımı için varsayılan arayüz yöntemi (§8.4) |
-| CRM ve Inventory genel başlatma tüketicileri (r6) | Gateway üzerinden kullanıcının belirteciyle genel başlatır (`GatewayClaimWorkflowClient.cs:80`, Inventory `GatewayWorkflowClient.cs:76`); tek görev varsayar (Revizyon 6, §19.2 r6). Kodları değişmez. | DL-3 / DL-5 tek görev şablon kümesi satırları (§8.6.5, AC-53 (g)…(j)); sahiplerine bilgi |
+| CRM ve Inventory genel başlatma tüketicileri (r6) | Gateway üzerinden kullanıcının belirteciyle genel başlatır (`GatewayClaimWorkflowClient.cs:80`, Inventory `GatewayWorkflowClient.cs:76`); tek görev varsayar (Revizyon 6, §19.2 r6). Kodları değişmez. | DL-5 tek görev şablon kümesi satırları, yasak yalnız `decision` (§8.6.5, AC-53 (g)…(j)); r6b, DD-3: `role:` serbest, DL-3'te ölçülür (AC-53 (k)); sahiplerine bilgi |
 | Auth rol üyesi listeleme ucu | **Yok** (ölçüm: Platform'da yalnız resolve / authorize çağrısı var). | Gerekmez (AA-16; T-1 kapandı) |
 | `ITenantAuthorizationContext.RoleIds` / `RoleNames` | arayüzde var (`ITenantAuthorizationContext.cs:17-19`); Görev Merkezi aktörüne taşınıp taşınmadığı **ölçülmedi**. | DL-3 projeksiyon (yalnız gösterim) |
 | Merkezi denetim | `tests/architecture/audit-ledger/Diten.Platform.md` izler: `platform-merkezi` (a), `is-akisi-gecis-gunlugu` (c) kabul edilmiş. | §21 |
@@ -1018,11 +1046,14 @@ Güvenilir başlatma (`WorkflowInstanceStartCoordinator`) şu sırayla çalış�
 - **Genel iptal** (`CancelWorkflowTaskCommand`, `CancelAsync`, `WorkflowTaskTransitionSupport.cs:629-697`): paralel adımda örnek
   `Cancelled` olur, verilen görev `Cancelled` olur, öteki açık kardeşler aynı işlemde `Cancelled` / `WORKFLOW_STEP_CLOSED` olur. Satır
   sırası §8.6.7'dedir.
-  - **Eskale kardeş (r4, açık: T-21).** Ölçüm: genel uç eskale görevi iptal etmez; yalnız sahip modülün süreç içi geri çekmesi
-    (`allowEscalated = true`) eder (`WorkflowTaskTransitionSupport.cs:670-682`). Paralel adımda verilen görev eskale değilken bir kardeşi
-    eskale olmuşsa, kardeş kapanışı bu kuralı örnek düzeyinde aşar. CT önerisi: `allowEscalated = false` iken açık kardeşlerden biri
-    eskale olmuşsa iptal 409 `WORKFLOW_TASK_INVALID_STATE`, hiçbir şey yazılmaz (güvenilir iptalin "eskale görev varsa ret" kuralıyla
-    aynı); `allowEscalated = true` bütün kardeşleri kapatır. Karar T-21; DL-5'in kapısıdır.
+  - **Eskale kardeş (r4; r6b: T-21 kapandı, DD-8 sahip kararı).** Ölçüm: genel uç eskale görevi iptal etmez; yalnız sahip modülün süreç
+    içi geri çekmesi (`allowEscalated = true`) eder (`WorkflowTaskTransitionSupport.cs:670-682`). Paralel adımda verilen görev eskale
+    değilken bir kardeşi eskale olmuşsa, kardeş kapanışı bu kuralı örnek düzeyinde aşardı. **Kural (DD-8):** `allowEscalated = false`
+    iken aynı `StepRunId`'nin açık kardeşlerinden biri `WasEscalated` ise (`Status = Escalated` ya da `EscalationLevel > 0`, `:1031-1032`)
+    iptal 409 `WORKFLOW_TASK_INVALID_STATE`; görev, kardeşler, örnek ve geçiş günlüğü yazılmaz (merkezi denetim bugünkü gibi `Failed`
+    sonuçlu satır yazar, `AuditBehavior.cs:69-71`). Sınama verilen görevin
+    `:679-682` sınamasından sonra, ilk yazımdan önce, kardeşleri yazacak aynı işlemin okumasıyla yapılır. `allowEscalated = true` bütün
+    kardeşleri kapatır. Kardeşi eskale olmayan paralel adımda ve `decision` yazılmamış adımda davranış değişmez. AC-30 eki; DL-5.
   - **Görev başına iptal eden tüketiciler (r4 ölçümü, F-2).** TimeEntry, Tasks ve yetim taraması açık görevleri listeleyip her birine
     ayrı `CancelWorkflowTaskCommand` gönderir (§19.2 r4). Bu kuralla ilk komut örneği ve kardeşleri kapatır; sonraki komut kapalı görevi
     bulur ve 409 `WORKFLOW_TASK_INVALID_STATE` alır (`:674-677`; kardeş satırının anahtarı `{anahtar}:closed:{görevId}`, tüketicinin
@@ -1031,7 +1062,7 @@ Güvenilir başlatma (`WorkflowInstanceStartCoordinator`) şu sırayla çalış�
     görev şablon kümesi", AC-53) bu yol FU05'le birlikte oluşmaz; kalıcı çözüm Ali'nin sonraki işidir (§20).
   - **Tek iptal gönderen tüketiciler (r6 ölçümü, F-2).** CRM ve Inventory açık görevlerden yalnız birini seçip tek iptal gönderir
     (`WorkflowApprovalCore.cs:221-230`, Inventory `WorkflowHandlers.cs:122-136`). Bu kuralla tek iptal örneği ve kardeşleri kapatır;
-    eskale kardeşte sonuç T-21'e bağlıdır. Asıl kırılma iptal değil, onaylayanın tek kişi diye okunmasıdır (Revizyon 6); bu şablonlar
+    eskale kardeşte sonuç 409'dur (r6b, DD-8; bu şablonlarda `decision` yasak olduğundan kardeş oluşmaz). Asıl kırılma iptal değil, onaylayanın tek kişi diye okunmasıdır (Revizyon 6); bu şablonlar
     da yasağa girdi (aşağıda tablo, AC-53).
 - **Delege.** Paralel görev, aynı `StepRunId`'de görevi olan kişiye (aday ya da karar veren) devredilemez. Yanıt 409
   `WORKFLOW_STEP_DUPLICATE_APPROVER` (ad CT önerisi); hiçbir şey yazılmaz.
@@ -1156,8 +1187,8 @@ Güvenilir başlatma (`WorkflowInstanceStartCoordinator`) şu sırayla çalış�
     | Tasks onayı | `TaskApprovalOptions.TemplateCode` canlı okunur, varsayılan `task-approval` (`TaskApprovalService.cs:135`) | `task` (`:143`) | aynı | X-2 |
     | Tasks incelemesi | `TaskReviewOptions.TemplateCode` canlı okunur, varsayılan `task-review` (`TaskReviewService.cs:142`) | `task-review` (`:178`) | aynı | X-2'nin kapsam genişletmesi (CT kararı r5; Ali'ye bilgi) |
     | MDM genel başlatma | kod sabiti `MDM-COMP-PROPOSAL` + Platform yapılandırması `Workflow:SingleTaskConsumers:MdmTemplateCodes` (ad CT önerisi; yalnız ekler, sabiti çıkaramaz) | `mdm.` öneki (ordinal) | çok görevli v2 (yukarıdaki tanım) | X-1 (genel yol: CT kararı r5; Ali'ye bilgi) |
-    | CRM onay akışları (r6) | kod sabitleri `CRM-OBJ-RESP`, `CRM-VISIT-EVIDENCE-EXC`, `COM-PRICING-PUBLISH`, `COM-PREORDER-APPROVAL`, `CLAIM-CORE-MLR`; ordinal kod önekleri `CLAIM-LOCAL-MLR-`, `KP-MLR-`, `KP-REG-` (ülke biçimli kodlar); + Platform yapılandırması `Workflow:SingleTaskConsumers:CrmTemplateCodes` (ad CT önerisi; yalnız ekler) — kaynaklar aşağıdaki CRM alt tablosu | `crm.` ve `commercial.` önekleri (ordinal) | en az bir `decision` adımı ya da en az bir `role:` belirteci | CT kararı (r6); Ali'ye ve CRM sahibine bilgi |
-    | Inventory karantina onayı (r6) | kod sabiti `INV-QUARANTINE-RELEASE` (`QuarantineContract.cs:17`, `QuarantineWorkflowPort.cs:83`) + Platform yapılandırması `Workflow:SingleTaskConsumers:InventoryTemplateCodes` (ad CT önerisi; yalnız ekler) | `quarantine.decision` (`QuarantineWorkflowPort.cs:88`; tam eşitlik) | aynı | CT kararı (r6); Ali'ye ve Inventory sahibine bilgi |
+    | CRM onay akışları (r6) | kod sabitleri `CRM-OBJ-RESP`, `CRM-VISIT-EVIDENCE-EXC`, `COM-PRICING-PUBLISH`, `COM-PREORDER-APPROVAL`, `CLAIM-CORE-MLR`; ordinal kod önekleri `CLAIM-LOCAL-MLR-`, `KP-MLR-`, `KP-REG-` (ülke biçimli kodlar); + Platform yapılandırması `Workflow:SingleTaskConsumers:CrmTemplateCodes` (ad CT önerisi; yalnız ekler) — kaynaklar aşağıdaki CRM alt tablosu | `crm.` ve `commercial.` önekleri (ordinal) | yalnız en az bir `decision` adımı; `role:` serbest (r6b) | CT kararı (r6); yasak kapsamı DD-3 (r6b, sahip); Ali'ye ve CRM sahibine bilgi |
+    | Inventory karantina onayı (r6) | kod sabiti `INV-QUARANTINE-RELEASE` (`QuarantineContract.cs:17`, `QuarantineWorkflowPort.cs:83`) + Platform yapılandırması `Workflow:SingleTaskConsumers:InventoryTemplateCodes` (ad CT önerisi; yalnız ekler) | `quarantine.decision` (`QuarantineWorkflowPort.cs:88`; tam eşitlik) | yalnız en az bir `decision` adımı; `role:` serbest (r6b) | CT kararı (r6); yasak kapsamı DD-3 (r6b, sahip); Ali'ye ve Inventory sahibine bilgi |
 
     - **CRM alt tablosu (r6 ölçümü, origin/main `e4b57133f`).** Hepsi `GatewayClaimWorkflowClient.StartAsync` → `POST /api/v1/workflow/instances`
       (`GatewayClaimWorkflowClient.cs:52-80`, kullanıcının belirteci; `templateId` hep `null`, kodla başlatır `:56-57`).
@@ -1183,8 +1214,13 @@ Güvenilir başlatma (`WorkflowInstanceStartCoordinator`) şu sırayla çalış�
       önceki kısmıyla ordinal önek olarak tanır. Önek, aynı önekle başlayan başka bir şablonu da yakalar (fail-closed, kabul edildi).
       CRM / Inventory kodu ya da biçimi kendi yapılandırmasında değiştirirse yayın denetimi yeni kodu ancak Platform listesine eklenince
       yakalar; genel başlatma denetimi nesne türüyle yine yakalar (409).
-    - **Yasak neden `decision` / `role:` (CT kararı r6).** X-2 satırlarıyla aynı biçim seçildi. `decision` adımı aday başına görev açar ve
-      yukarıdaki varsayımları doğrudan bozar. `role:`'a özgü bir CRM / Inventory kırılması ölçülmedi; yasak fail-closed tekdüzelik içindir.
+    - **Yasak neden yalnız `decision` (r6b, DD-3 sahip kararı; r6'daki `role:` yasağı kalktı, inceleme `8064291e` F-1).** `decision`
+      adımı aday başına görev açar ve yukarıdaki varsayımları doğrudan bozar. `role:` belirteci yalnız `decision` yazılmamış adımda
+      kullanılabilir (BB-1, §8.4); böyle bir adım tek görev açar ve ilk yanıtlayan rol üyesi karar verir. Ölçülen varsayımlar bu adımda
+      tutar: tek açık görev seçilip tek iptal gönderilir (CRM `WorkflowApprovalCore.cs:221-230`, Inventory `WorkflowHandlers.cs:122-136`),
+      karar ilk açık görevle verilir (`WorkflowApprovalCore.cs:299-313`), onaylayan son `ActionedBy`'dır ve tek görevde tek kişidir
+      (`:651-655`). Yasak U-2'nin rol onaycısını bu tüketiciler için sahipleri sorulmadan kapatıyordu; X-2 yalnız TimeEntry / Tasks
+      içindi. TimeEntry / Tasks satırlarında `role:` yasağı sürer (X-2); MDM satırı değişmez (X-1). AC-53 (k), S-53j.
       Tek görevli çok adımlı v2 sürüm (yasak dışı) bugünkü çok adımlı v1 tanımla aynı risktir: CRM'in görevler ayrılığı yalnız son
       onaylayanı denetler (çıkarım; FU05 değiştirmez, §19.4).
 
@@ -1370,7 +1406,7 @@ resx); yeni sayfa, DataTable ya da partial yok → `golden_reference: none`, `da
 | `when` + genel başlatma | — | etkin v2 sürümünde `when` varsa genel başlatma reddedilir (AA-14) | 400 `WORKFLOW_CONDITION_REQUIRES_TRUSTED_START` |
 | `context` (genel başlatma) | — | dolu gelirse reddedilir; yokluk ya da `null` kabul (CC-3; r3, F-8) | 400 `WORKFLOW_CONTEXT_REQUIRES_TRUSTED_START` |
 | çok görevli v2 sürüm × güvenilir şablon bağı | — | şablon `MultiTaskEvidenceReady = false` olan bir bağ girişine bağlıysa çok görevli v2 sürüm (en az bir `decision` adımı ya da birden çok adım) yayımlanamaz ve güvenilir başlatmada kullanılamaz (r4, CC-1; r5, X-1: FU05'te hiçbir giriş hazır değil; r6, F-1: başlatmada da şablon düzeyi, koordinatörde politika yoksa ret; §8.6.5) | yayında 400 / güvenilir başlatmada 409 `WORKFLOW_DEFINITION_CONSUMER_BINDING_CONFLICT` |
-| v2 sürüm × tek görev şablon kümesi (r5; r6) | — | TimeEntry onay, Tasks onay, Tasks inceleme şablonunda `decision` adımı ya da `role:` belirteci yok (X-2); r6: CRM onay akışlarının ve Inventory karantina onayının şablonlarında da yok (CT kararı r6); MDM genel başlatmalı şablonda çok görevli v2 yok (X-1); şablon kodu ya da (başlatmada) nesne türü kümedeyse (§8.6.5) | yayında 400 / genel başlatmada 409 `WORKFLOW_DEFINITION_CONSUMER_BINDING_CONFLICT` |
+| v2 sürüm × tek görev şablon kümesi (r5; r6) | — | TimeEntry onay, Tasks onay, Tasks inceleme şablonunda `decision` adımı ya da `role:` belirteci yok (X-2); r6: CRM onay akışlarının ve Inventory karantina onayının şablonlarında `decision` adımı yok (CT kararı r6; r6b, DD-3: `role:` serbest, AC-53 (k)); MDM genel başlatmalı şablonda çok görevli v2 yok (X-1); şablon kodu ya da (başlatmada) nesne türü kümedeyse (§8.6.5) | yayında 400 / genel başlatmada 409 `WORKFLOW_DEFINITION_CONSUMER_BINDING_CONFLICT` |
 | `context` biçimi (güvenilir ayrıştırıcı) | — | kapalı iç içe biçim, değer türü, ham ≤ 8 KB (r3, F-5) | 400 `WORKFLOW_TRUSTED_START_INVALID` |
 | `when` × bağlam (güvenilir başlatma) | — | bütün adımlarda: alan var, para birimi aynı, tür uyar; `when` varken bağlam var (r3, F-2) | 400 `WORKFLOW_CONTEXT_INVALID` / `WORKFLOW_CONTEXT_CURRENCY_MISMATCH` |
 | aday başına görevli adımda m | — | ≤ 32 (r3, F-6) | başlatmada 400 / ara adımda 409 `WORKFLOW_STEP_TOO_MANY_CANDIDATES`; yalnız `user:` adımda yayında 400 `WORKFLOW_DEFINITION_SCHEMA_INVALID` |
@@ -1426,7 +1462,9 @@ etkilemez (CT önerisi; reddetme seçeneği T-6). Genel başlatmada `context` hi
 - **Çok görevli v2 sürüm MDM şablonuna yayımlanıyor (r4, CC-1):** 400 `WORKFLOW_DEFINITION_CONSUMER_BINDING_CONFLICT`; sürüm yok. Bağ
   girişi yayından sonra eklendiyse güvenilir başlatma 409 aynı kod, rezervasyondan önce; örnek yok.
 - **Kardeş satırının `FromState`'i karar verilebilir durum değil (r4, F-3):** kanıt 409 `WORKFLOW_TERMINAL_EVIDENCE_INCONSISTENT`.
-- **Genel iptal, eskale kardeş (r4):** davranış T-21'e bağlı (CT önerisi: `allowEscalated` yoksa 409 `WORKFLOW_TASK_INVALID_STATE`).
+- **Genel iptal, eskale kardeş (r4; r6b, DD-8 — T-21 kapandı):** `allowEscalated = false` iken aynı `StepRunId`'de açık bir kardeş
+  `WasEscalated` ise 409 `WORKFLOW_TASK_INVALID_STATE`; görev, kardeş, örnek ve geçiş günlüğü yazılmaz. `allowEscalated = true` (sahip
+  modülün geri çekmesi) bütün kardeşleri kapatır. AC-30 eki.
 - **Çok görevli v2 sürüm MDM'nin genel başlatmalı şablonuna (r5, X-1):** yayın 400 `WORKFLOW_DEFINITION_CONSUMER_BINDING_CONFLICT`;
   `mdm.` önekli nesne türüyle genel başlatma, etkin sürüm çok görevliyse 409 aynı kod, claim'den önce; örnek yok.
 - **TimeEntry / Tasks onay / Tasks inceleme şablonuna `decision` ya da `role:` içeren v2 sürüm (r5, X-2):** yayın 400 aynı kod; bu
@@ -1440,7 +1478,8 @@ etkilemez (CT önerisi; reddetme seçeneği T-6). Genel başlatmada `context` hi
 - **Koordinatör politikasız kuruldu (r6, F-1):** çok görevli v2 sürümle güvenilir başlatma 409
   `WORKFLOW_DEFINITION_CONSUMER_BINDING_CONFLICT`, rezervasyondan önce; v1 başlatma bugünkü gibi.
 - **Aynı şablona iki bağ girişi, biri hazır (r6, F-1):** hazır girişin istemcisi de 409 alır (şablon düzeyi, fail-closed).
-- **CRM / Inventory şablonuna `decision` ya da `role:` içeren v2 sürüm (r6, F-2):** yayın 400 aynı kod; `crm.` / `commercial.` önekli ya
+- **CRM / Inventory şablonuna `decision` içeren v2 sürüm (r6, F-2; r6b, DD-3: `role:` içeren, `decision`'sız sürüm 200, AC-53 (k)):**
+  yayın 400 aynı kod; `crm.` / `commercial.` önekli ya
   da `quarantine.decision` nesne türüyle genel başlatma, etkin sürüm yasağı çiğniyorsa 409, claim'den önce; hiçbir şey yazılmaz. CRM
   bunu kullanıcıya 400 `workflow_request_rejected` (ön siparişte 503), Inventory 400 `WorkflowRejected` olarak gösterir (§19.2 r6).
 - **Rol dizini: boş `InternalApiKey` ya da boş kiracı, Auth 401 / 403, öteki 2xx dışı yanıt, 2xx bozuk gövde (r6, F-3):** yayında 503
@@ -1712,8 +1751,19 @@ Ortak kurallar:
   - Açık `any`, 3 aday: 1. ret → örnek `Active`, iki görev açık; 2. ret → `Active`; 3. ret → `Rejected`.
   - `any`: ret ardından onay → adım ilerler; kalan kardeş kapanır.
   - `decision` yazılmamış adımda tek ret → `Rejected` (bugünkü davranış).
+  - (r6b, DD-8 — T-21 kapandı; §8.6.5 "Eskale kardeş") Genel iptal, eskale kardeş: `all`, 3 aday (A, B, C), A'nın görevi eskale değil.
+    - B'nin görevi `Status = Escalated`; A'nın görevine genel uçtan iptal (`AllowEscalated` yok) → 409 `WORKFLOW_TASK_INVALID_STATE`;
+      A, B, C ve örnek önceki durumda; o örneğe yeni geçiş günlüğü satırı yok (merkezi denetimde yalnız `Failed` sonuçlu satır, AC-41);
+      aynı anahtarla tekrar aynı 409.
+    - Ayrı koşu: C eskale olduktan sonra delege edilmiş (`Status = WaitingApproval`, `EscalationLevel > 0`), B eskale değil → aynı 409.
+    - Aynı durumda sahip modülün süreç içi geri çekmesi (`CancelWorkflowTaskCommand` `AllowEscalated = true`) → örnek `Cancelled`, A
+      `Cancelled`, B ve C `Cancelled` / `WORKFLOW_STEP_CLOSED`.
+    - Hiçbir kardeş eskale değilken genel iptal → bugünkü gibi örnek ve kardeşler kapanır (§8.6.5 "Genel iptal").
   - Sabotaj **S-30:** kardeş iptalini kaldır → test kırmızı.
   - Sabotaj **S-30b:** `any`'de ilk reti adım reddi say (veto) → test kırmızı.
+  - Sabotaj **S-30c** (r6b, DD-8): kardeş sınamasını kaldır (yalnız verilen görevin `WasEscalated`'ı sınanır) → B koşusu 200 ile kırmızı.
+  - Sabotaj **S-30d** (r6b, DD-8): kardeş sınamasında `WasEscalated` yerine `Status == Escalated` kullan → C koşusu 200 ile kırmızı.
+  - Sabotaj **S-30e** (r6b, DD-8): kardeş sınamasını `allowEscalated`'dan bağımsız yap → geri çekme koşusu 409 ile kırmızı.
 - [ ] AC-31 (zorunlu, AA-15) — `quorum: 2`, 3 aday:
   - ret → `Active` (0 + 2 ≥ 2);
   - ikinci ret → `Rejected`, son açık kardeş `Cancelled`;
@@ -1877,10 +1927,12 @@ Ortak kurallar:
   - (f) `task-upward-request` şablonu ve `ObjectType = task-request` etkilenmez (200 / bugünkü başlatma); başka şablonlar etkilenmez.
   - **r6 (inceleme F-2; CT kararı r6; Ali'ye ve CRM / Inventory sahiplerine bilgi) — CRM ve Inventory satırları (§8.6.5 tablosu):**
   - (g) CRM sabit kodlarının her birine (`CRM-OBJ-RESP`, `CRM-VISIT-EVIDENCE-EXC`, `COM-PRICING-PUBLISH`, `COM-PREORDER-APPROVAL`,
-    `CLAIM-CORE-MLR`) ve önekli birer koda (`CLAIM-LOCAL-MLR-TR`, `KP-MLR-TR`, `KP-REG-TR`) `role:` belirteçli v2 sürüm → 400 (DL-3
-    kabulünde), `decision` adımlı v2 sürüm → 400 (DL-5 kabulünde); `decision` ve `role:` içermeyen v2 ve her v1 sürüm → 200;
-    `Workflow:SingleTaskConsumers:CrmTemplateCodes = ["CRM-X"]` eklenince `CRM-X` de 400; yapılandırma sabiti çıkaramaz;
-  - (h) `INV-QUARANTINE-RELEASE`'e aynı iki sürüm → 400 (DL-3 / DL-5); Inventory'nin kendi yayımladığı biçimdeki v1 tanım
+    `CLAIM-CORE-MLR`) ve önekli birer koda (`CLAIM-LOCAL-MLR-TR`, `KP-MLR-TR`, `KP-REG-TR`) `decision` adımlı v2 sürüm → 400 (DL-5
+    kabulünde); `decision` içermeyen v2 (r6b, DD-3: `role:` belirteçli dahil, (k)) ve her v1 sürüm → 200;
+    `Workflow:SingleTaskConsumers:CrmTemplateCodes = ["CRM-X"]` eklenince `CRM-X`'e `decision` adımlı v2 de 400; yapılandırma sabiti
+    çıkaramaz;
+  - (h) `INV-QUARANTINE-RELEASE`'e `decision` adımlı v2 sürüm → 400 (DL-5; r6b, DD-3: `role:` belirteçli v2 → 200, (k)); Inventory'nin
+    kendi yayımladığı biçimdeki v1 tanım
     (`SchemaVersion = "workflow_schema_v1"`, tek adım, `QuarantineWorkflowPort.cs:86-94`) → 200; `InventoryTemplateCodes` eki CRM satırıyla
     aynı biçimde ölçülür;
   - (i) önek tam ön ektir: `KP-MLR-TR` 400, ama `XKP-MLR-TR` ve `KP-ML` kümede değildir (200);
@@ -1888,17 +1940,25 @@ Ortak kurallar:
     `crm.objection-response`, `crm.claim`, `commercial.pre-order`, `commercial.price-list`, `quarantine.decision` → 409 aynı kod, claim'den
     önce; örnek, görev, günlük ve anahtar kaydı yok; `ObjectType = quarantine.other` → bugünkü davranış (Inventory türü tam eşitlikle
     denetlenir).
+  - (k) (r6b, DD-3 sahip kararı — CRM / Inventory'de `role:` serbest) (g)'deki sekiz CRM koduna ve `INV-QUARANTINE-RELEASE`'e `decision`
+    yazılmamış, `role:` belirteçli v2 sürüm (tek adımlı ve çok adımlı birer tane) → 200, sürüm yazılır; kümede olmayan bir şablona
+    yayımlanmış aynı biçimdeki sürümle `ObjectType` = `crm.claim`, `commercial.pre-order` ve `quarantine.decision` ile genel başlatma (her
+    biri ayrı; rolü çözen sahte dizinle) → `WORKFLOW_DEFINITION_CONSUMER_BINDING_CONFLICT` yok, örnek açılır ve tek açık görev oluşur.
+    Aynı rol belirteçli sürüm `timesheet-approval`'a → 400 (X-2 satırı değişmedi; (a)). DL-3 kabulünde ölçülür, DL-5 kabulünde yinelenir
+    (`decision` yasağı geldikten sonra da 200 kalır).
   - Sabotaj **S-53a:** yayındaki küme denetimini kaldır → (a) ve (b) 200 ile kırmızı.
   - Sabotaj **S-53b:** Tasks inceleme satırını kümeden çıkar → `task-review` testleri 200 ile kırmızı (inceleme F-1 kapsamı).
   - Sabotaj **S-53c:** genel başlatmadaki küme denetimini kaldır → (e) örnek yazılır; kırmızı.
   - Sabotaj **S-53d:** yasaktan `role:` denetimini çıkar (yalnız `decision`) → (a) 200 ile kırmızı.
   - Sabotaj **S-53e:** Tasks kodlarını seçenekten değil sabit varsayılandan oku → (d) kırmızı.
-  - Sabotaj **S-53f** (r6): CRM satırını kümeden çıkar → (g) 200 ile kırmızı.
-  - Sabotaj **S-53g** (r6): Inventory satırını kümeden çıkar → (h) 200 ile kırmızı.
+  - Sabotaj **S-53f** (r6; r6b daraldı): CRM satırını kümeden çıkar → (g)'nin `decision` adımlı sürümleri 200 ile kırmızı.
+  - Sabotaj **S-53g** (r6; r6b daraldı): Inventory satırını kümeden çıkar → (h)'nin `decision` adımlı sürümü 200 ile kırmızı.
   - Sabotaj **S-53h** (r6): CRM öneklerini tam kod eşitliğine çevir → (g)'nin `CLAIM-LOCAL-MLR-TR`, `KP-MLR-TR`, `KP-REG-TR` satırları 200 ile
     kırmızı.
   - Sabotaj **S-53i** (r6): genel başlatmadaki `commercial.` önekini ve `quarantine.decision` türünü kümeden çıkar (iki ayrı koşu) → (j)'nin
     ilgili satırlarında örnek yazılır; kırmızı.
+  - Sabotaj **S-53j** (r6b, DD-3): CRM ve Inventory satırlarının yasağına `role:` denetimini geri koy (X-2 satırlarının yasağıyla aynı
+    yap; CRM ve Inventory için iki ayrı koşu) → (k)'nin ilgili yayın satırları 400, başlatma satırları 409 ile kırmızı.
 - [ ] AC-54 (zorunlu; r5, X-3 ve F-2; r6, F-1 — arayüz şartı; DL-2, DL-3, DL-5) — Yeni yöntemler soyut üye değil varsayılan arayüz
   yöntemidir; koordinatör arayüzü değişmez; mevcut sahteler değişmeden derlenir:
   - `IApprovalRoleDirectory.TryResolveAsync` (§8.4): `DocumentApprovalRouteTests.cs:596` `FakeApprovalRoleDirectory` ve `:627`
@@ -2003,8 +2063,8 @@ Ortak kurallar:
       eklendi). Sabotajsız, yalnız ölçümle kapanan zorunlu AC: AC-42. r1'deki "her zorunlu AC'nin
       sabotajı ya da ölçümü yazılı" iddiası yanlıştı (F-11) ve düzeltildi.
 - [ ] Audited Events her yazma komutunu tam bir kez içeriyor.
-- [ ] §25 açık kararları: T-1, T-2, T-3, T-13…T-20 kapandı (AA-16, X-3, X-3, AA-15, BB-2, AA-14, BB-1, BB-3, X-1, X-2, CC-3). Açık:
-      T-4…T-12 ve T-21; §24'teki dilim kapısında kapanır. Ali'ye açık XMC-001 sorusu kalmadı; r5'in iki kapsam kararı (MDM genel yolu,
+- [ ] §25 açık kararları: T-1, T-2, T-3, T-13…T-21 kapandı (AA-16, X-3, X-3, AA-15, BB-2, AA-14, BB-1, BB-3, X-1, X-2, CC-3, DD-8;
+      T-21 r6b). Açık: T-4…T-12; §24'teki dilim kapısında kapanır. Ali'ye açık XMC-001 sorusu kalmadı; r5'in iki kapsam kararı (MDM genel yolu,
       `task-review`) Ali'ye bilgi olarak gider. r6: CRM ve Inventory şablonlarının kümeye girmesi (CT kararı) Ali'ye ve CRM / Inventory
       sahiplerine bilgi olarak gider; FU05 o servislerin dosyalarına dokunmadığı için XMC-001 sorusu değildir.
 - [ ] r3 CT kararları (F-1, F-2, F-4…F-12; "CT kararı (r3)" işaretli), r4 CT kararları ("CT kararı (r4)" işaretli: K-4 `FromState`,
@@ -2321,7 +2381,9 @@ Workflow görünümleri değişmedi).
   - CRM'in olay yolu (tamamlanma olayının `completedBy`'ı nasıl doldurduğu) ve claim / bilgi yolu / düzenleyici metin uygulayıcılarının
     gövdeleri (yalnız `WorkflowApprovalCore`, `PricingApproval` ve `PreOrderApprovalService` uzlaştırması okundu); Inventory olay kutusu
     (`IQuarantineEventInbox`) ve `QuarantineOutcomeApplier`'ın dört göz denetiminin gövdesi.
-  - `role:` adımının CRM / Inventory'de özgül bir kırılma yaratıp yaratmadığı (yasak fail-closed tekdüzelik için konuldu).
+  - (r6b, DD-3) `role:` adımının CRM / Inventory'de yukarıdaki okunmayan gövdelerdeki etkisi. Ölçülen üç tek görev varsayımını bozmadığı
+    ölçüldü (Revizyon 6b gerekçesi). Rol adımında görevin `AssigneeRef`'i `role:{RoleId}` olabilir (§8.4); CRM claim adım listesi bu alanı
+    yalnız gösterir (`ClaimReviewHandlers.cs:481`), Inventory okumaz (`services/Diten.InventoryService/src` araması).
   - C# dışı tüketiciler (betikler, ön yüz) ve `services/*/src` dışındaki kod: arama yalnız `services/*/src/*.cs`'i kapsadı.
   - Auth'un `internal/roles/resolve` ucunun aynı ada iki satır döndürüp döndüremediği (§8.4 istisnası).
 - Güvenilir tüketicilerin `context` gönderen istemci kodu ve 400 `WORKFLOW_TRUSTED_START_INVALID` / `WORKFLOW_CONTEXT_INVALID`'i nasıl
@@ -2366,7 +2428,7 @@ Workflow görünümleri değişmedi).
   "ulaşılamadı" diye gösterilmesi (`PreOrderApprovalService.cs:84-93`) CRM sahibine bilgi olarak gider; FU05 değiştirmez.
 - (r6) CRM ve Inventory ortam yapılandırmalarındaki şablon kodlarının ölçülüp Platform listelerine (`CrmTemplateCodes`,
   `InventoryTemplateCodes`) yazılması — DL-3 kabulünden önce (§24).
-- Genel iptalde eskale kardeş (T-21) kararından sonra AC eki (AC-30 / AC-41).
+- ~~Genel iptalde eskale kardeş (T-21) kararından sonra AC eki (AC-30 / AC-41).~~ r6b: yapıldı (DD-8; AC-30 eki, S-30c…S-30e).
 - Sürüme bağlı SLA kuralları (bugün kurallar şablon başınadır ve her yayında yeniden yazılır, §8.6.4) — gerekirse ayrı takip işi.
 - Güvenilir iptal satırının ters alan kullanımının (`TrustedWorkflowCancellationCoordinator.cs:173-176`) düzeltilmesi — kanıt ve tüketici
   etkisi ölçülmeden yapılmaz; gerekirse ayrı takip işi.
@@ -2407,7 +2469,7 @@ Yeni kayıt türü yok; görünen kod üretilmez (RCS-001 kapsamı dışında).
 |---|---|---|---|---|---|
 | DL-1 | çekirdek: tanım şeması v2 (katı yayın, dilim başına izinli küme, v1 aynen) + başlatma bağlamı (yalnız güvenilir; genel başlatmada 400; güvenilir ayrıştırıcı; değişmez; parmak izi) + yayın denetimi | Owned Objects, Entity Fields, Şema sürümü (DL-1), Başlatma bağlamı (DL-1), Validation Rules, Failure Path to Verify, Authorization Convention, Audited Events | E4 | plan kimliği yok | plan satırı yok |
 | DL-2 | `manager:requester[:n]`, n ∈ 1…3 (döngü güvenli, en fazla 32 koltuk, başlatan atlanır, kökte 409; `:n > 1` koltuktan başlayan varsayılan arayüz yöntemiyle, X-3) | Talep edenin yöneticisi `manager:requester[:n]` (DL-2, U-3), Validation Rules, Failure Path to Verify | E4 | plan kimliği yok | plan satırı yok |
-| DL-3 | `role:{kod}` (karar anında canlı üyelik, 403, yayında 503 ayrımı — X-3, Görev Merkezi gösterimi) + TimeEntry / Tasks şablonlarında `role:` yasağı (X-2; r6: CRM ve Inventory şablonlarında da) | Rol onaycısı `role:{kod}` (DL-3, U-2), İptal, delege ve güvenilir tüketici sözleşmesi (tek görev şablon kümesi), Validation Rules, Failure Path to Verify, Authorization Convention | E4 | plan kimliği yok | plan satırı yok |
+| DL-3 | `role:{kod}` (karar anında canlı üyelik, 403, yayında 503 ayrımı — X-3, Görev Merkezi gösterimi) + TimeEntry / Tasks şablonlarında `role:` yasağı (X-2); r6b, DD-3: CRM ve Inventory şablonlarında `role:` serbest (AC-53 (k)) | Rol onaycısı `role:{kod}` (DL-3, U-2), İptal, delege ve güvenilir tüketici sözleşmesi (tek görev şablon kümesi), Validation Rules, Failure Path to Verify, Authorization Convention | E4 | plan kimliği yok | plan satırı yok |
 | DL-4 | `when` koşulu (yalnız güvenilir başlatma, AA-14) + `step_skipped:condition` kaydı | Koşul `when` (DL-4, U-4), Validation Rules, Failure Path to Verify, Audited Events | E4 | plan kimliği yok | plan satırı yok |
 | DL-5 | `decision.mode` (all / any / quorum(n); BB-1), aday başına görev (en fazla 32), sürümlü sayım ve yeniden deneme, imkânsızlık reddi (AA-15), kardeş iptali, zaman aşımı (BB-2), güvenilir kanıt (kota sayımı) / örnek düzeyi güvenilir iptal (BB-3), tüketici bağı kapısı (CC-1, X-1: MDM'nin bütün şablonları), TimeEntry / Tasks şablonlarında `decision` yasağı (X-2; r6: CRM ve Inventory şablonlarında da), Görev Merkezi projeksiyonu, görev başına SLA | Paralel ve n'de m (DL-5, U-5), Entity Fields, Failure Path to Verify, Audited Events | E4 | plan kimliği yok | plan satırı yok |
 | DL-6 | isteğe bağlı, ayrı onay: tasarım ekranı alanları ve etiketleri | Layout & Shell Contract, Frontend File Contract | E4 | plan kimliği yok | plan satırı yok |
@@ -2426,9 +2488,9 @@ Paket onaylanmadan (künye `approved` / `ready-for-dev` + r6 için CT-APR-02 + C
 |---|---|---|---|---|
 | DL-1 | WF-S17-DL2 kabulü (T-10); T-4, T-5, T-6 (v2 metni), T-9 | yok | AC-1…AC-9, AC-47, AC-50, AC-40…AC-42 | S-1, S-1b, S-2, S-2b, S-3…S-9, S-4b, S-47, S-50a…S-50c, S-40, S-41 |
 | DL-2 | DL-1; T-8. `:n > 1` kapısı **açıldı** (r5: T-3, X-3 ile kapandı). | X-3 karşılandı (Ali onayı): `ILineManagerResolver` / `LineManagerResolver` yalnız varsayılan arayüz yöntemi (MOD-0288 / PLT-NOTIFY kökenli kod); `W5Fix2InternalDispatchMongoTests.cs:368` sahtesi değişmez | AC-10…AC-16, AC-47, AC-54, AC-40 | S-10…S-16, S-13b, S-14b, S-14c, S-54b, S-54c |
-| DL-3 | DL-1; T-2 **kapandı** (r5, X-3); T-12 (ölçüm: aktör rol kimliği taşımıyor, §8.4); rol yalnız `decision` yazılmamış adımda (T-16, BB-1 ile kapandı); TimeEntry / Tasks şablonlarında `role:` yasağı aynı değişiklikte (X-2, AC-53 (a)); r6: CRM ve Inventory şablonlarında `role:` yasağı aynı değişiklikte (AC-53 (g)…(i)) ve CRM / Inventory ortam şablon kodlarının ölçülüp Platform listelerine yazılması (§20) | X-3 karşılandı (Ali onayı): `IApprovalRoleDirectory` / `AuthServiceApprovalRoleDirectory` yalnız varsayılan arayüz yöntemi (DocumentManagementApproval kodu; `DocumentApprovalRouteTests.cs:596`, `:627` sahteleri değişmez); Auth'a yeni uç yok. T-12'de `WorkItemActor` eklemeli `RoleIds` gerekirse Görev Merkezi sahibine (sahiplik ölçülmedi). TimeEntry / Tasks dosyalarına dokunulmaz (yalnız sabit ve seçenek okunur); r6: CRM / Inventory dosyalarına dokunulmaz (değerler Platform'da sabit), sahiplerine bilgi | AC-17…AC-22, AC-46, AC-47, AC-53 (a), (c), (d), (f), (g), (h), (i), AC-54, AC-40 | S-17…S-22, S-17b, S-17c…S-17e, S-46, S-53a, S-53b, S-53d, S-53e, S-53f…S-53h, S-54a |
+| DL-3 | DL-1; T-2 **kapandı** (r5, X-3); T-12 (ölçüm: aktör rol kimliği taşımıyor, §8.4); rol yalnız `decision` yazılmamış adımda (T-16, BB-1 ile kapandı); TimeEntry / Tasks şablonlarında `role:` yasağı aynı değişiklikte (X-2, AC-53 (a)); r6b, DD-3: CRM ve Inventory şablonlarında `role:` serbest; `role:` kabulüyle aynı değişiklikte bu serbestliği koruyan AC-53 (k) (S-53j); CRM / Inventory ortam şablon kodlarının ölçülüp Platform listelerine yazılması (§20) | X-3 karşılandı (Ali onayı): `IApprovalRoleDirectory` / `AuthServiceApprovalRoleDirectory` yalnız varsayılan arayüz yöntemi (DocumentManagementApproval kodu; `DocumentApprovalRouteTests.cs:596`, `:627` sahteleri değişmez); Auth'a yeni uç yok. T-12'de `WorkItemActor` eklemeli `RoleIds` gerekirse Görev Merkezi sahibine (sahiplik ölçülmedi). TimeEntry / Tasks dosyalarına dokunulmaz (yalnız sabit ve seçenek okunur); r6: CRM / Inventory dosyalarına dokunulmaz (değerler Platform'da sabit), sahiplerine bilgi | AC-17…AC-22, AC-46, AC-47, AC-53 (a), (c), (d), (f), (k), AC-54, AC-40 | S-17…S-22, S-17b, S-17c…S-17e, S-46, S-53a, S-53b, S-53d, S-53e, S-53j, S-54a |
 | DL-4 | DL-1; T-6, T-7 (T-15, AA-14 ile kapandı) | yok | AC-23…AC-27, AC-43, AC-47, AC-49, AC-40, AC-41 | S-23…S-26, S-27a, S-27b, S-43, S-49a…S-49c, S-41 (r4: `StepSkipped` satırında yinelenir) |
-| DL-5 | DL-1 (T-13, T-14, T-16, T-17 kapandı: AA-15, BB-2, BB-1, BB-3); T-21 (genel iptalde eskale kardeş; CT önerisi yazılı; **açık**, sahip). **CC-1 / X-1 kapısı:** çok görevli v2 tanım hiçbir MDM şablonuna bağlanamaz (güvenilir bağlar ve genel başlatmalı MDM şablonu); DL-5 bu kuralı kendi içinde zorlar (§8.6.5, AC-52). **X-2 kapısı:** TimeEntry / Tasks onay / Tasks inceleme şablonlarında `decision` yasağı aynı değişiklikte (AC-53 (b), (e)). **r6 kapıları:** CRM / Inventory şablonlarında `decision` yasağı ve genel başlatmada nesne türü denetimi aynı değişiklikte (AC-53 (g)…(j)); koordinatöre sona isteğe bağlı politika parametresi, şablon düzeyi başlatma denetimi (AC-52 (i), (j)). T-18 ve T-19 kapandı (X-1, X-2). | Ali'ye açık soru yok. FU05 MDM, TimeEntry / Tasks, CRM ve Inventory kodlarına dokunmaz; PR #49 dosyalarına dokunmaz. Politika arayüzü yalnız tek varsayılan arayüz yöntemi (`TrustedWorkflowStartAuthorizationTests.cs:107`, `:112` sahteleri değişmez); r6: `IWorkflowInstanceStartCoordinator` ve `StartTrustedWorkflowInstanceHandler` değişmez (`ItemActivationTrustedStartAuthorizationTests.cs:114`, `TrustedWorkflowStartAuthorizationTests.cs:22-37` değişmez) | AC-8b, AC-28…AC-37, AC-44, AC-45, AC-47, AC-48, AC-51, AC-52, AC-53 (b)…(j), AC-54, AC-40, AC-41 | S-8b…S-8e, S-28…S-36, S-29b, S-29c, S-30b, S-37a…S-37h, S-44, S-45, S-51, S-48h, S-41b, S-52a…S-52j (S-52e iki koşu), S-53a…S-53c, S-53e…S-53i (S-53i iki koşu), S-54d, S-54e, **S-40 ve S-41 (r4, F-3: yinelenir — kardeş okuması ve kardeş `Cancel` satırı DL-5'te doğar)** |
+| DL-5 | DL-1 (T-13, T-14, T-16, T-17 kapandı: AA-15, BB-2, BB-1, BB-3); T-21 (genel iptalde eskale kardeş) **kapandı** (r6b, DD-8 sahip kararı: 409 `WORKFLOW_TASK_INVALID_STATE`; AC-30 eki). **CC-1 / X-1 kapısı:** çok görevli v2 tanım hiçbir MDM şablonuna bağlanamaz (güvenilir bağlar ve genel başlatmalı MDM şablonu); DL-5 bu kuralı kendi içinde zorlar (§8.6.5, AC-52). **X-2 kapısı:** TimeEntry / Tasks onay / Tasks inceleme şablonlarında `decision` yasağı aynı değişiklikte (AC-53 (b), (e)). **r6 kapıları:** CRM / Inventory şablonlarında `decision` yasağı ve genel başlatmada nesne türü denetimi aynı değişiklikte (AC-53 (g)…(j)); koordinatöre sona isteğe bağlı politika parametresi, şablon düzeyi başlatma denetimi (AC-52 (i), (j)). T-18 ve T-19 kapandı (X-1, X-2). | Ali'ye açık soru yok. FU05 MDM, TimeEntry / Tasks, CRM ve Inventory kodlarına dokunmaz; PR #49 dosyalarına dokunmaz. Politika arayüzü yalnız tek varsayılan arayüz yöntemi (`TrustedWorkflowStartAuthorizationTests.cs:107`, `:112` sahteleri değişmez); r6: `IWorkflowInstanceStartCoordinator` ve `StartTrustedWorkflowInstanceHandler` değişmez (`ItemActivationTrustedStartAuthorizationTests.cs:114`, `TrustedWorkflowStartAuthorizationTests.cs:22-37` değişmez) | AC-8b, AC-28…AC-37, AC-44, AC-45, AC-47, AC-48, AC-51, AC-52, AC-53 (b)…(k) ((k) r6b: DL-3 ölçümü yinelenir), AC-54, AC-40, AC-41 | S-8b…S-8e, S-28…S-36, S-29b, S-29c, S-30b, S-30c…S-30e (r6b, DD-8), S-37a…S-37h, S-44, S-45, S-51, S-48h, S-41b, S-52a…S-52j (S-52e iki koşu), S-53a…S-53c, S-53e…S-53j (S-53i ve S-53j iki koşu), S-54d, S-54e, **S-40 ve S-41 (r4, F-3: yinelenir — kardeş okuması ve kardeş `Cancel` satırı DL-5'te doğar)** |
 | DL-6 | DL-1…DL-5'ten ilgili olanlar; ayrı onay; brief + mockup; T-11 | yok | AC-38, AC-39 | — (ölçüm) |
 
 ## 25. Açık kararlar (TBD)
@@ -2455,7 +2517,7 @@ Paket onaylanmadan (künye `approved` / `ready-for-dev` + r6 için CT-APR-02 + C
 | T-18 | MDM'nin güvenilir kanıt bağı (`ApprovalTaskId` eşitliği, preflight'ta yalnız açık görev, iptal kanıtında `TaskStatus == "Cancelled"`) gevşetilsin mi; MDM şablonları ne zaman çok görevli v2 tanıma bağlanabilir? | **Kapandı (X-1, Ali, 2026-12-02):** yasak kalır ve **kapsam genişler**: FU05'te çok görevli tanım MDM'nin **bütün** iş akışı şablonlarına bağlanamaz (kalem etkinleştirme, GP, GSKU, LSKU kimlik akışları ve öteki MDM şablonları). Gevşetme ileride MDM'de ayrı iş. Uygulama §8.6.5: güvenilir bağlar (bugün hepsi MDM, `ConfiguredTrustedWorkflowStartAuthorizationPolicy.cs:79`; FU05'te `MultiTaskEvidenceReady` hiçbir girişte `true` değil) + genel başlatmalı MDM şablonu `MDM-COMP-PROPOSAL` ve `mdm.` nesne türü (**CT kararı r5; X-1'in ölçümle kapsamı; Ali'ye bilgi**). AC-52. | — |
 | T-19 | TimeEntry / Tasks şablonlarında (`timesheet-approval`, `task-approval`) `decision` (paralel) ve `role:` adımı ne olsun? | **Kapandı (X-2, Ali, 2026-12-02): "evet", şimdilik yasak.** Bugün her adımda tek görev açıldığı için mevcut kullanım etkilenmez. AC-53 koşulsuz ve sabotajlı. Kapsam (**CT kararı r5; X-2'nin kapsam genişletmesi; Ali'ye bilgi**): `timesheet-approval`, Tasks onay (seçenek, varsayılan `task-approval`) ve Tasks inceleme (seçenek, varsayılan `task-review`; aynı görev başına iptal döngüsü `TaskReviewService.cs:424-445`, inceleme F-1). `task-upward-request` ölçüldü, riski taşımıyor → dışarıda (CT kararı r5). Kalıcı çözüm (örnek zaten iptalse geri çekmeyi başarı saymak) Ali'nin sonraki işi (§20). | — |
 | T-20 | U-4'ün "bağlam değişmez saklanır, idempotency parmak izine girer" kuralı genel (elle) başlatmada da geçerli mi? | **Kapandı (CC-3, 2026-12-02): hayır.** Genel başlatmada bağlam hiç kabul edilmez (400 `WORKFLOW_CONTEXT_REQUIRES_TRUSTED_START`); U-4'ün genel yoldaki saklama ve parmak izi kısmı bu kararla daraltıldı; bağlam yalnız güvenilir tüketici başlatmasından gelir. §2.1, §8.2, AC-4, AC-5. | — |
-| T-21 | Paralel adımda genel iptal (genel uç, `allowEscalated = false`) eskale bir kardeşi kapatabilsin mi? | **Açık** (r4, F-3 sırasında bulundu). CT önerisi: hayır — açık kardeşlerden biri eskale olmuşsa 409 `WORKFLOW_TASK_INVALID_STATE`, hiçbir şey yazılmaz (B3 kuralı `WorkflowTaskTransitionSupport.cs:670-682` ve güvenilir iptalin "eskale görev varsa ret" kuralıyla aynı); `allowEscalated = true` (sahip modülün geri çekmesi) bütün kardeşleri kapatır. DL-5'in kapısıdır; karardan sonra AC eki. | sahip |
+| T-21 | Paralel adımda genel iptal (genel uç, `allowEscalated = false`) eskale bir kardeşi kapatabilsin mi? | **Kapandı (DD-8, Beste, 2026-12-02; `ct-owner-decisions-2026-12-02-07.md`): hayır.** Paralel adımda eskale kardeşi genel yoldan kapatma girişimi 409 `WORKFLOW_TASK_INVALID_STATE`; görev, kardeş, örnek ve geçiş günlüğü yazılmaz. `WasEscalated` (`Status = Escalated` ya da `EscalationLevel > 0`; `WorkflowTaskTransitionSupport.cs:1031-1032`) ölçütü verilen görevdeki B3 sınamasıyla (`:670-682`) aynıdır; `allowEscalated = true` (sahip modülün geri çekmesi) bütün kardeşleri kapatır. §8.6.5, §13, AC-30 eki (S-30c…S-30e); DL-5. | — |
 
 ## 26. Page Help (UXH-001)
 
