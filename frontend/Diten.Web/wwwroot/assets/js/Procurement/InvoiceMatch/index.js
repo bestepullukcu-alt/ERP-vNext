@@ -250,7 +250,7 @@ const InvoiceMatchList = (function () {
                                     attrs: { 'data-id': full.invoiceId, 'data-json': rowJson, 'title': L().QuickView }
                                 }
                             ];
-                            if (can('resolve') && statusName(full.status) === 'Open' && full.exceptionId) {
+                            if (statusName(full.status) === 'Open' && full.exceptionId) {
                                 actions.push({
                                     key: 'resolve',
                                     className: 'text-warning me-1',
@@ -259,7 +259,8 @@ const InvoiceMatchList = (function () {
                                     attrs: { 'data-json': rowJson }
                                 });
                             }
-                            return window.DitenDataTable.renderActions(actions);
+                            // DL-2 (AC-A3): resolve only with procurement.invoice-match.resolve-exception (page flags).
+                            return window.DitenDataTable.renderActions(can('resolve') ? actions : actions.filter((a) => a.key !== 'resolve'));
                         }
                     }
                 ],

@@ -317,7 +317,7 @@ public sealed class ProcurementAccessDeniedTests(WebApplicationFactory<Program> 
         var js = IndexJs("InvoiceMatch");
         Assert.Contains("JSON.parse(document.getElementById('invoice-match-page-flags')?.textContent || '{}')", js);
         Assert.Contains("addNewText: can('create') ? L().AddNew : '',", js);
-        Assert.Contains("if (can('resolve') && statusName(full.status) === 'Open' && full.exceptionId) {", js);
+        Assert.Contains("return window.DitenDataTable.renderActions(can('resolve') ? actions : actions.filter((a) => a.key !== 'resolve'));", js);
     }
 
     // M-3 guard (paket Revizyon 3): no list offers an "Edit" row action — the Edit pages do not save (Contracts: the
