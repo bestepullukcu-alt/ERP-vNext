@@ -114,18 +114,18 @@
   sayılarıdır: liste dosyası belge sayılmaz). Belgenin `kaydedildi` girdisindeki SHA-256, `check`in o dosyanın `dosya ·` satırında yazdığı değerdir; paketin
   parmak izi ayrı bir değerdir ve yalnız `gelen` girdisine girer. Paket adı ve parmak izi aracın `list` satırındaki
   gibi yazılır:
-  "görüldü" ikisine birden bağlıdır (ad birebir karşılaştırılır; girdi tek satırdır, satır yalnız satır sonuyla biter; alanların iki ucunda yalnız boşluk karakteri sayılmaz); aynı dosyalar başka adla gelirse yeni pakettir. — *Bu girdi paketi "görüldü" yapar;
+  "görüldü" ikisine birden bağlıdır (ad birebir karşılaştırılır; girdi, satır sonu karakteriyle (LF) biten bir satırdır; LF'den hemen önceki tek satır başı karakteri (CR) satırdan sayılmaz; son LF'den sonra kalan metin girdi değildir; alanların iki ucunda yalnız boşluk karakteri sayılmaz); aynı dosyalar başka adla gelirse yeni pakettir. — *Bu girdi paketi "görüldü" yapar;
   yazılmayan paket her açılışta yeni görünür.*
 - **IB13.** Aracın çıkış kodu: 0 temiz · 1 geçmeyen var (satırlar nedenini yazar) · 2 ayar ya da kullanım hatası
   (bozuk SHA-256, paket adı ya da yol; değişim kökü ya da `in/` yoksa, ya da sır tarama aracı yüklenemezse her komut:
-  ad sır biçimi için denetlenemez); olmayan ya da 80 karakteri aşan
-  adlı paket 1'dir. `list`, paket olmayan çocuk (zip,
+  ad sır biçimi için denetlenemez); olmayan, kullanılamayan ya da 80 karakteri aşan
+  adlı paket 1'dir (biçimi bozuk ad, yani boş ad, içinde eğik çizgi ya da başında nokta olan ad 2'dir); var olamayacak bir değişim kökü (örneğin adı çok uzun) de ayar hatasıdır. `list`, paket olmayan çocuk (zip,
   sembolik bağlantı, boş klasör, uzun ad, sınırı aşan) varsa 1 döner. Satır başları: `list`te `YENİ`, `GÖRÜLDÜ`, `ZİP`,
   `BAĞLANTI`, `TÜR DIŞI`, `BOŞ`, `NOKTALI AD`, `UZUN AD`, `AD KULLANILAMIYOR`, `SINIR`; `check` ve `scan`de `dosya ·` bir dosyanın satırı (liste sonucu:
   tuttu, uymuyor, listede yok, eksik, manifest yok, liste dosyası, okunamadı; sınıf sonucu: Internal, Public, uygun değil,
   etiketsiz, okunamıyor, okunmadı, liste dosyasının satırında `—`; taramada "taranmadı"), `liste sorunu`, `sınır`, `not`, sonda `paket ·` (sayım) ve `tarama ·` (sonuç) özet satırı, ikisinde de paket adı
   en sonda (`ad: …`): hiçbir ad sonucun önüne geçemez;
-  `verify`de `TUTTU`, `UYMUYOR` (kullanılamayan adlı yol `RET`; ters eğik çizgili yol biçim hatasıdır: `KULLANIM`); `find`da `BULUNDU` (ardından `yol:`; ikisi de aynen kullanılabilir), `BULUNAMADI`; her komutta `RET` geçmedi, `AYAR`
+  `verify`de `TUTTU`, `UYMUYOR` (kullanılamayan adlı yol ve okunamayan dosya `RET`; ters eğik çizgili yol biçim hatasıdır: `KULLANIM`); `find`da `BULUNDU` (ardından `yol:`; ikisi de aynen kullanılabilir), `BULUNAMADI`; her komutta `RET` geçmedi, `AYAR`
   ve `KULLANIM` çıkış 2 (okuyamadığı argümanı yinelemez). `find`, değişim kökünün üstündeki bir klasör adı aynen
   yazdırılamıyorsa ya da sır biçimi taşıyorsa yolu yazmaz (`RET`; kişinin ev klasörü sır sayılmaz); çıktı yazılamazsa (okuyan taraf kapandı, disk doldu) araç hata dökümü yazmaz, 1 ile biter; çıktı akışı hiç yoksa kendi koduyla biter (Python'un, araç daha başlamadan verdiği hata aracın değildir: örneğin çıktı bir klasöre yönlendirilmişse). Sınırlar: pakette en çok 500 dosya, dosya en çok 64 MiB;
   `find` adı kullanılabilen ilk bulduğunu verir (aynı içerik iki adla duruyorsa kullanılabilen adı), `in/` ya da `own/` altında, alt klasörleriyle birlikte, 5000 dosyadan çok varsa aramaz (kişi eskileri arşivler). 1 ve

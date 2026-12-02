@@ -14,6 +14,7 @@ import sys
 import tempfile
 import unicodedata
 import unittest
+import unittest.mock
 from pathlib import Path
 
 TOOL = Path(__file__).resolve().parents[1] / "ees" / "inbox.py"
@@ -1494,6 +1495,65 @@ class ExactnessTests(InboxCase):
         self.assertIn("GÖRÜLDÜ · p1 · ", text)
         for name in names[1:]:
             self.assertIn(f"YENİ · {name} · ", text)
+
+    def test_a_record_entry_ends_at_a_line_feed_and_one_carriage_return_before_it_is_dropped(self):
+        names = ["q1", "q2", "q3", "q4", "q5"]
+        for name in names:
+            self.root.put(f"{name}/belge.md", INTERNAL + name + "\n")
+        mark = {name: self.fingerprint(name) for name in names}
+        record = self.root.records / "lanes" / "plan.md"
+        record.write_bytes("".join([
+            f"plan: · gelen · t · q1 · {mark['q1']}\r\n",          # one carriage return before the line feed
+            f"plan: · gelen · t · q2 · {mark['q2']}\r\r\n",       # two: the second one belongs to the value
+            f"plan: · gelen · t · q3 · {mark['q3']}\n",
+            f"plan: · gelen · t · q4 · {mark['q4']} · 1 belge\r\n",
+            f"plan: · gelen · t · q5 · {mark['q5']}",               # no line feed after it: no entry
+        ]).encode("utf-8"))
+        text = self.root.run("list")[1]
+        for name in ("q1", "q3", "q4"):
+            self.assertIn(f"GÖRÜLDÜ · {name} · ", text)
+        for name in ("q2", "q5"):
+            self.assertIn(f"YENİ · {name} · ", text)
+        record.write_bytes(f"plan: · gelen · t · q5 · {mark['q5']}\r".encode("utf-8"))   # a carriage return alone ends nothing
+        self.assertIn("YENİ · q5 · ", self.root.run("list")[1])
+
+    def test_a_root_that_cannot_exist_is_a_configuration_error(self):
+        long_root = "/tmp/" + "a" * 300 + "/exchange"
+        self.root.paths.write_text(f"{self.root.records}\n{self.root.base / 'private'}\n{long_root}\n", encoding="utf-8")
+        for argv in (("list",), ("check", "teslim-1"), ("scan", "teslim-1"), ("find", "0" * 64),
+                     ("verify", "in/teslim-1/belge.md", "0" * 64)):
+            code, text = self.root.run(*argv)
+            self.assertEqual(code, 2, argv)
+            self.assertTrue(text.startswith("AYAR · gelen klasörü yok"), text)
+        long_records = "/tmp/" + "b" * 300 + "/records"
+        self.root.paths.write_text(f"{long_records}\n{self.root.base / 'private'}\n{self.root.exchange}\n", encoding="utf-8")
+        code, text = self.root.run("list")
+        self.assertEqual(code, 2)
+        self.assertTrue(text.startswith("AYAR · kayıt klasörü yok"), text)
+
+    def test_the_settings_file_is_split_at_line_feeds_only(self):
+        odd = self.root.base / ("kok" + chr(0x2028) + "x")
+        try:
+            (odd / "in").mkdir(parents=True)
+        except OSError:
+            self.skipTest("bu dosya sistemi bu adı kabul etmiyor")
+        (odd / "in" / "p1").mkdir()
+        (odd / "in" / "p1" / "belge.md").write_text(INTERNAL, encoding="utf-8")
+        self.root.paths.write_text(f"{self.root.records}\n{self.root.base / 'private'}\n{odd}\n", encoding="utf-8")
+        code, text = self.root.run("list")
+        self.assertEqual(code, 0, text)
+        self.assertIn("YENİ · p1 · ", text)
+
+    def test_verify_says_a_file_that_cannot_be_read_was_not_read(self):
+        target = self.root.put("teslim-1/belge.md", INTERNAL)
+        real = inbox.measured
+        with unittest.mock.patch.object(inbox, "measured", lambda path: (None, None, -1)):
+            code, text = self.root.run("verify", "in/teslim-1/belge.md", sha(INTERNAL))
+        self.assertEqual(code, 1)
+        self.assertTrue(text.startswith("RET · dosya okunamadı"), text)
+        self.assertNotIn("UYMUYOR", text)
+        self.assertEqual(real(inbox.Under(str(self.root.exchange), "in/teslim-1/belge.md"))[0], sha(INTERNAL))
+        self.assertTrue(target.exists())
 
     def test_the_two_folders_are_spelled_in_and_own_exactly(self):
         content = INTERNAL + "own altında\n"

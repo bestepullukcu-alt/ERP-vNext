@@ -85,14 +85,18 @@ The package fingerprint is the SHA-256 over the package name, the sorted (SHA-25
 regular files (every file but the operating-system leftovers above) and what was reported and not read (links,
 special files, unusable names), encoded so that no file name can imitate another pair; `list` shows its first 12 hex and marks a package GÖRÜLDÜ when a `plan: · gelen · ...` entry
 of <records>/lanes/plan.md carries exactly that name and that value: the same files under another name are a new
-package. An entry is one line, ended by a line feed; only ordinary spaces around a field are set aside.
+package. An entry is a line that a line feed ends (one carriage return right before it is dropped; what follows the
+last line feed is no entry); only ordinary spaces around a field are set aside.
 
 Every row about a file starts with `dosya · `; the count line starts with `paket · ` and the verdict line with
 `tarama · `, and both carry the package name as their LAST field (`ad: <name>`): no name can come before a result.
 
 Exit codes: 0 clean; 1 something did not pass (the lines say what); 2 usage or configuration error (a malformed
 SHA-256, package name or path included; the secret detectors missing: without them no name could be checked for the
-shape of a secret, so no command runs). A usage error names no argument: what could not be read is not repeated.
+shape of a secret, so no command runs). Malformed means the form: an empty name, a slash in a package name, a
+leading dot, an absolute path. A name of the right form that cannot be used, that names nothing or that is too long
+is refused with 1, and so is a file that could not be read. A usage error names no argument: what could not be read
+is not repeated.
 When the output cannot be written (the reader went away, the disk is full) the run ends 1 and writes no error text;
 with no output stream at all a run keeps its own code, --help included. What the interpreter itself says before
 the tool starts (an output that is a folder) is not the tool's.
@@ -293,7 +297,7 @@ def read_config(paths_file):
     raw = text_of(paths_file)
     if raw is None:
         raise ConfigError("ayar dosyası okunamadı; önce kule açılmalı (/ees-ct)")
-    lines = [line.strip() for line in raw.splitlines() if line.strip()]
+    lines = [line.strip() for line in raw.split("\n") if line.strip()]      # a line ends at a line feed, nothing else
     if len(lines) < 3:
         raise ConfigError("ayar dosyasında üçüncü satır (değişim kökü) yok; kule kurar (/ees-ct)")
 
@@ -311,7 +315,11 @@ def read_config(paths_file):
 def inbox_of(root):
     inbox = Path(root) / "in"
     # spelled `in`, exactly: a folder the file system would also answer for (In/) is not the inbox
-    if os.path.islink(inbox) or not inbox.is_dir() or "in" not in on_disk(root):
+    try:
+        there = inbox.is_dir()
+    except OSError:      # a root that cannot exist (a name too long) is missing like any other
+        there = False
+    if os.path.islink(inbox) or not there or "in" not in on_disk(root):
         raise ConfigError("gelen klasörü yok: değişim kökünde `in/` bir klasör olmalı; kule kurar (/ees-ct)")
     return inbox
 
@@ -690,15 +698,21 @@ def package_names(inbox):
 def seen_fingerprints(records):
     """(package name, first 12) pairs of the `plan: · gelen · ...` entries; a missing record means nothing was
     handled yet."""
-    if not Path(records).is_dir():
+    try:
+        kept = Path(records).is_dir()
+    except OSError:
+        kept = False
+    if not kept:
         raise ConfigError("kayıt klasörü yok; önce kule açılmalı (/ees-ct)")
     text = text_of(Path(records) / "lanes" / "plan.md", MAX_BYTES)
     if text is None:
         return set()
     seen = set()
-    for line in text.split("\n"):      # an entry is one line, ended by a line feed and by nothing else
+    for line in text.split("\n")[:-1]:      # an entry is a line that a line feed ends; what follows the last one is none
+        if line.endswith("\r"):          # one carriage return right before the line feed is not part of the line
+            line = line[:-1]
         # only ordinary spaces around a field are set aside: the name and the value are compared exactly
-        fields = [field.strip(" ") for field in line.rstrip("\r").split("·")]
+        fields = [field.strip(" ") for field in line.split("·")]
         if len(fields) >= 5 and fields[0] == "plan:" and fields[1] == "gelen":
             seen.add((fields[3], fields[4]))      # plan: · gelen · <time> · <package> · <first 12>
     return seen
@@ -1008,6 +1022,8 @@ def cmd_verify(root, relative, wanted, out):
     digest, _head, size = measured(Under(os.path.realpath(root), relative))
     if size > MAX_BYTES:
         raise Refused("dosya sınırı aşıyor; okunmadı")
+    if digest is None:      # it became a link or could not be read after the look: nothing was compared
+        raise Refused("dosya okunamadı")
     if digest != wanted:
         print(f"UYMUYOR · {shown(relative)} · belge okunmaz, kişiye söylenir", file=out)
         return 1
