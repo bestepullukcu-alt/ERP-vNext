@@ -404,4 +404,44 @@ public sealed class PurchaseOrderBackendTests
         var readA = await new GetPurchaseOrderByIdHandler(repoA).Handle(new GetPurchaseOrderByIdQuery(code), default);
         Assert.Equal(PoStatus.Draft, readA.Data!.Status);
     }
+
+    // ══ MOD-0140 DL-6 (AC-DL6-1, AC-DL6-2): relationship not Active → 422 SUPPLIER_NOT_TRANSACTABLE, nothing written ══
+    [Theory]
+    [InlineData(SupplierStatus.OnHold)]
+    [InlineData(SupplierStatus.Blocked)]
+    [InlineData(SupplierStatus.Inactive)]
+    public async Task Dl6_create_with_a_not_active_supplier_is_422_not_transactable_and_writes_nothing(SupplierStatus status)
+    {
+        var f = NewFixture();
+        await f.Suppliers.CreateAsync(new Supplier { SupplierId = "SUP-1", Name = "SUP-1", Status = status }, default);
+
+        var refused = await f.Create().Handle(NewCreate(), default);
+        Assert.False(refused.IsSuccessful);
+        Assert.Equal(422, refused.StatusCode);
+        Assert.Equal("SUPPLIER_NOT_TRANSACTABLE", Assert.Single(refused.Errors));
+        Assert.Empty(f.PoStore);
+
+        // Vacuity control: the same request with the relationship Active succeeds.
+        f.SupplierStore.Single(s => s.SupplierId == "SUP-1").Status = SupplierStatus.Active;
+        Assert.Equal(201, (await f.Create().Handle(NewCreate(), default)).StatusCode);
+    }
+
+    [Fact]
+    public async Task Dl6_replay_after_the_supplier_closes_returns_the_existing_po_and_a_new_key_is_refused()
+    {
+        var f = NewFixture();
+        await SeedSupplier(f, "SUP-1");
+        var first = await f.Create().Handle(NewCreate(idem: "po-dl6"), default);
+        Assert.Equal(201, first.StatusCode);
+
+        f.SupplierStore.Single(s => s.SupplierId == "SUP-1").Status = SupplierStatus.Blocked;
+        var replay = await f.Create().Handle(NewCreate(idem: "po-dl6"), default);
+        Assert.Equal(201, replay.StatusCode);
+        Assert.Equal(first.Data!.PoId, replay.Data!.PoId);
+        Assert.Single(f.PoStore);
+
+        var fresh = await f.Create().Handle(NewCreate(idem: "po-dl6-2"), default);
+        Assert.Equal(422, fresh.StatusCode);
+        Assert.Single(f.PoStore);
+    }
 }
