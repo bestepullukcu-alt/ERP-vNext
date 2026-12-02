@@ -21,12 +21,15 @@ leaves behind is ignored everywhere, but only when the file itself says so: a re
 nothing else). Such a file is skipped whole: not hashed, not checked, not scanned, never recorded; `check` and `scan`
 say how many they skipped. A folder is never skipped, and any other name that starts with a dot is a file like
 the rest: hashed, checked and scanned. A symbolic link is reported and never followed. A .zip is reported, not
-opened. A package over 500 files is not read at all. A name that cannot be printed, recorded and typed back
-exactly is not used: a character that does not show (told by its Unicode category, not by a list of code points:
-control, format, line separator, private use, unassigned), the field separator, a backslash, a blank at either end of
-a folder or file name, or the shape of a secret. Such a file is reported and not read, such a package is not a package; the person renames
-it. A folder that became a link after it was listed is not followed either: every file is opened from in/ (or own/)
-down, folder by folder, none through a link.
+opened. A package over 500 files is not read at all.
+
+Names. A folder or file name under the exchange root may hold only the English and Turkish letters, the digits, a
+space and . _ - ( ) + , ' & (NAME_ALLOWED; a letter written as letter + mark counts as the letter). A name with any
+other character, an empty name, a blank at either end of a folder or file name, or the shape of a secret (asked of
+the path and of every folder name in it) is not used: such a file is reported and not read, such a package is not a
+package; the person renames it. A character outside the list is printed as "?", so no row can be forged by a name.
+Every file is opened from the exchange root down, folder by folder, none through a link: in/ and own/ are folders
+like the rest, and a folder that became a link after it was listed is refused.
 
 Order of `check`, per file:
   1. Fingerprint. A manifest is a file named MANIFEST_SHA256.txt or MANIFEST.sha256; its lines are
@@ -37,32 +40,39 @@ Order of `check`, per file:
      there) / manifest yok (the package has no manifest: the values are printed for the person to confirm) /
      liste dosyası (a manifest at the package root) / okunamadı (the file could not be read).
   2. Class. ONLY the first line is read, only when step 1 said tuttu or manifest yok, and in the bytes that were
-     hashed: the file is not opened a second time. A label `Sınıf: <value>` or
-     `Classification: <value>` anywhere in that line decides, with its WHOLE value: the rest of its field, up to the
-     next field separator (· or |) or the end of the line, only the marks at its two ends taken off. Internal /
-     Public, uygun değil (any other value: `Internal-Confidential`, `Internal (Confidential)`, `Internal, Gizli`;
-     or a word of the stricter list anywhere on the line, labelled or not: `Gizli · Sınıf: Internal`), etiketsiz (no
-     label), okunamıyor (not UTF-8 text, or a first line longer than 4096 bytes: a label further along could not be
-     seen). Two things are exact. Every label on the line must name an allowed class, whole. And a line
-     with a character that does not show (a tab, and one byte-order mark at the very start, excepted) is uygun
-     değil whatever stands around it: nothing is read through such a character. The look for a stricter word comes
-     on top of that, as far as its lists go: the line is compared after folding (compatibility forms, case,
-     accents); look-alike Cyrillic, Greek and Armenian letters are read as the Latin letters they imitate; a word of
-     four letters or more that mixes those scripts refuses the file; words written in one piece are also read split
-     (ÖzelDoküman, ÖZELDoküman, NDAlar); a word that begins with NDA, PII or Özel is refused (NDALAR, PIIVERİSİ,
-     ÖZELDOKÜMAN) unless it goes on as an ordinary word does (özellik, özelleştirme, özelge, özeleştiri). A markdown or comment wrapper around the label is ignored (`**Sınıf:** Internal`,
-     `_Sınıf: Internal_`). A file that failed step 1 is never opened for reading: okunmadı.
+     hashed: the file is not opened a second time. Two things are exact.
+     (a) The line may hold only the listed characters (LINE_ALLOWED): the English and Turkish letters, a space, a
+     tab, a no-break space, the printable ASCII marks and eight typographic ones (middle dot, en and em dash,
+     ellipsis, the four curly quotes); a letter written as letter + mark counts as the letter, and one byte-order
+     mark at the very start of the file is not part of the line. Any other character refuses the file, whatever it
+     is: the gate does not try to tell what an unlisted character is, shows as or imitates.
+     (b) A label `Sınıf: <value>` or `Classification: <value>` anywhere in the line decides, with its WHOLE value:
+     the rest of its field, up to the next field separator (· or |) or the end of the line, only the marks at its
+     two ends taken off; every label on the line must name an allowed class.
+     Results: Internal / Public, uygun değil (an unlisted character; any other value: `Internal-Confidential`,
+     `Internal (Confidential)`, `Internal, Gizli`; or a word of the stricter lists anywhere on the line, labelled or
+     not: `Gizli · Sınıf: Internal`), etiketsiz (no label), okunamıyor (not UTF-8 text, or a first line longer than
+     4096 bytes: a label further along could not be seen). The look for a stricter word comes on top of the two
+     exact rules, as far as its lists go: case and accents are set aside; words written in one piece are also read
+     split (ÖzelDoküman, HİZMETEÖZELDoküman, VeriNDAlar); a word that begins with NDA, PII or Özel is refused
+     (NDALAR, PIIVERİSİ, ÖZELDOKÜMAN) unless it goes on as an ordinary word does (özellik, özelleştirme, özelge,
+     özeleştiri). A markdown or comment wrapper around the label is ignored (`**Sınıf:** Internal`,
+     `_Sınıf: Internal_`). A file that failed step 1 is never looked at for its class: okunmadı.
      WHAT THE GATE IS FOR: an honest sender's mistake (a stricter document sent by error). It is not a defence against
      a sender who hides the class on purpose: such a sender would simply write another label.
 `scan` reads the body of the files that passed both steps with the detectors of scripts/scan_added_lines.py (nothing
-is staged or committed; the detectors never see the delivered path, so no path can switch one off) and counts every
-class label in the body that names anything but Internal or Public (no word list is asked there). Values and matched text are never printed. It does not look for people's names.
+is staged or committed; the detectors never see the delivered path, so no path can switch one off) and counts the
+lines of the body that carry a class label naming anything but Internal or Public. No word list is asked there, and
+a line is read twice, as it is written and with compatibility forms resolved: a symbol that resolves to letters
+cannot glue itself to the label, a look-alike of the field separator cannot cut the value short. The body is not
+held to the list of characters: a label hidden there on purpose (a letter glued to it, the label word split over two
+lines) is not found. Values and matched text are never printed. It does not look for people's names.
 
 The package fingerprint is the SHA-256 over the package name, the sorted (SHA-256, relative name) pairs of its
 regular files (every file but the operating-system leftovers above) and what was reported and not read (links,
 special files, unusable names), encoded so that no file name can imitate another pair; `list` shows its first 12 hex and marks a package GÖRÜLDÜ when a `plan: · gelen · ...` entry
-of <records>/lanes/plan.md carries that name (however its letters are composed) and that value: the same files under another name are a new
-package.
+of <records>/lanes/plan.md carries that name (compared after composition: Unicode's canonical equivalence, NFC) and
+that value: the same files under another name are a new package.
 
 Every row about a file starts with `dosya · `; the count line starts with `paket · ` and the verdict line with
 `tarama · `, and both carry the package name as their LAST field (`ad: <name>`): no name can come before a result.
@@ -70,19 +80,27 @@ Every row about a file starts with `dosya · `; the count line starts with `pake
 Exit codes: 0 clean; 1 something did not pass (the lines say what); 2 usage or configuration error (a malformed
 SHA-256, package name or path included; the secret detectors missing: without them no name could be checked for the
 shape of a secret, so no command runs). A usage error names no argument: what could not be read is not repeated.
-When the output cannot be written (the reader went away, the disk is full) the run ends 1 and writes no error text.
+When the output cannot be written (the reader went away, the disk is full) the run ends 1 and writes no error text;
+with no output stream at all a run keeps its own code, --help included.
 Size, hash and class line of a document come from ONE open of the file; nothing about it is asked of its path.
+The path above the exchange root is the person's own: `find` prints it only when nothing in it would be masked (a
+character that does not show, a mark that composes with no letter, the field separator) and neither it nor one of
+its folder names has the shape of a secret.
 
-Known limits: the class gate knows a fixed list of stricter words and stems (STRICT_WORDS, STRICT_STEMS; English,
-Turkish and the common words of a few other languages); a class name outside it, written on the first line without
-a `Sınıf:` label, is not recognised (TLP:AMBER, Limited Distribution); the gate errs on the strict side: an ordinary
-title on the class line that contains a stem is refused too (Gizlilik politikası, Hassasiyet analizi), so the first
-line should carry the class and the version only; a stricter word split by a space is two words and is
-not found, and one of NDA, PII, Özel in the middle of a longer word in capitals is not found either; an operating-system leftover is told by its first bytes and nothing after
-them is looked at (no agent opens such a file, nothing of it enters a record); where a file cannot be opened from the descriptor of its folder (Windows) a folder swapped for a link
-after the listing is followed, and that system was not measured; the listing itself goes by path: when a folder
-becomes a link between two listing calls the names in it can still be listed, and nothing of such a file is read; a file over 64 MiB or a package over 500 files is refused, not read; .docx, .xlsx and
-.pdf have no readable first line and come out okunamıyor.
+Known limits: the stricter-word look knows fixed lists (STRICT_STARTS, STRICT_ENDS, STRICT_STEMS; English, Turkish
+and the common words of a few other languages in Latin letters); a class name outside them, written on the first
+line without a `Sınıf:` label, is not recognised (TLP:AMBER, Limited Distribution); the gate errs on the strict
+side: an ordinary title on the class line that contains a stem is refused too (Gizlilik politikası, Hassasiyet
+analizi), and so is a line with a letter of another alphabet, a unit sign or a full-width form, so the first line
+should carry the class and the version only; a stricter word split by a space is two words and is not found, and
+one of NDA, PII, Özel in the middle of a longer word in capitals is not found either; an operating-system leftover
+is told by its first bytes and nothing after them is looked at (no agent opens such a file, nothing of it enters a
+record); where a file cannot be opened from the descriptor of its folder (Windows) a folder swapped for a link
+after the listing is followed, and that system was not measured; the exchange root itself is taken as the person
+configured it (a root replaced while a command runs is not noticed); the listing goes by path: when a folder
+becomes a link between two listing calls the names in it can still be listed, and nothing of such a file is read;
+a file over 64 MiB or a package over 500 files is refused, not read; .docx, .xlsx and .pdf have no readable first
+line and come out okunamıyor.
 """
 import sys
 
@@ -119,31 +137,31 @@ ALLOWED_CLASSES = {"internal": "Internal", "internal use only": "Internal", "int
                    "public": "Public"}
 DROPPED = {"Cc", "Cf", "Cn", "Co", "Cs", "Mn", "Mc", "Me"}      # controls, format, unassigned, private use, marks
 FILLERS = "\u115f\u1160\u3164\uffa0\u0640\u2800"               # blank or only stretching: Hangul fillers, tatweel, Braille blank
-MIXED = ("LATIN", "CYRILLIC", "GREEK", "ARMENIAN", "CHEROKEE", "LISU")   # one word in two of these is a look-alike
-MIXED_MIN = 4       # shorter mixed words are units (kΩ, µs), not look-alike spellings of a class word
 HYPHENS = re.compile("[-\u2010-\u2015]")                       # a word split by a hyphen is read joined as well
 DS_STORE_MAGIC = b"\x00\x00\x00\x01Bud1"                       # how a real .DS_Store begins
 APPLE_DOUBLE_MAGIC = b"\x00\x05\x16\x07"                        # how a real ._<name> companion file begins
 NOISE_BYTES = 8                                                # all that is read to tell such a file
-WHY_UNUSABLE = "gösterilemeyen karakter, ters eğik çizgi, uçta boşluk ya da sır biçimi"
+WHY_UNUSABLE = "izinli olmayan karakter, uçta boşluk ya da sır biçimi"
 UNUSABLE = f"ad kullanılamıyor ({WHY_UNUSABLE}): okunmadı"
-RAW_STRICT_WORDS = ("privé", "سري", "سرية")                    # whole words only
 RAW_STRICT_STARTS = ("nda", "pii", "özel")                     # a word that begins with one: NDAs, NDALAR, PIIVERİSİ, Özeldir
 RAW_STRICT_ENDS = ("pii", "özel")                              # a word that ends with one: HİZMETEÖZEL
 ORDINARY = re.compile("ozel(?:l|ge|estir)")                    # ... but not özellik, özelleştirme, özelge, özeleştiri
 RAW_STRICT_STEMS = ("confidenti", "confidenci", "confidenz", "restrict", "restreint", "restring", "reservad", "riservat",
                     "propriet", "classified", "secret", "private", "privad", "sensitiv", "embargo", "gizli", "kısıtlı",
-                    "mahrem", "hassas", "dağıtılamaz", "vertraulich", "vertrouwelijk", "geheim", "poufn", "секрет",
-                    "конфиденц", "机密", "秘密", "保密", "绝密", "機密", "社外秘", "極秘")           # anywhere inside a word
+                    "mahrem", "hassas", "dağıtılamaz", "vertraulich", "vertrouwelijk", "geheim", "poufn")   # anywhere inside a word
 EXEMPT = re.compile("secretar(?:iat|ies|ial|ia|y)?")           # secretary, secretariat: taken out before the stems
-# letters of other scripts that imitate a Latin letter, as they look after fold() (their capitals are the look-alikes)
-CONFUSABLE = str.maketrans({
-    "а": "a", "в": "b", "е": "e", "к": "k", "м": "m", "н": "h", "о": "o", "р": "p", "с": "c", "т": "t", "у": "y", "х": "x",
-    "і": "i", "ј": "j", "ѕ": "s", "ԁ": "d", "ԛ": "q", "ԝ": "w", "һ": "h", "ӏ": "l",
-    "α": "a", "β": "b", "ε": "e", "ζ": "z", "η": "h", "ι": "i", "κ": "k", "μ": "m", "ν": "n", "ο": "o", "ρ": "p", "τ": "t",
-    "υ": "y", "χ": "x", "տ": "s", "օ": "o", "ս": "u", "հ": "h",
-})
-# what does not show in a printed name or line, by Unicode category and not by a list of code points: control,
+# The class line and every name under the exchange root are held to a short list of characters. What is not on the
+# list is refused or masked; the tool does not try to tell what an unlisted character is or what it imitates.
+LETTERS = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZçğıöşüâîûÇĞİÖŞÜÂÎÛ"   # English and Turkish, nothing else
+DIGITS = "0123456789"
+BOM = "\ufeff"                                                  # one, at the very start of a file, is not text
+# a class line: the letters, a space, a tab, a no-break space, the printable ASCII marks and eight typographic ones
+# (middle dot, en and em dash, ellipsis, the four curly quotes)
+LINE_ALLOWED = frozenset(LETTERS + " \t\u00a0" + "".join(chr(code) for code in range(0x21, 0x7f))
+                         + "\u00b7\u2013\u2014\u2026\u2018\u2019\u201c\u201d")
+NAME_ALLOWED = frozenset(LETTERS + DIGITS + " ._-()+,'&")   # a file or folder name
+HIDDEN = "(ad gizlendi: sır biçimi taşıyor)"
+# what does not show in a printed path above the root or in a problem line, by Unicode category and not by a list of code points: control,
 # format (zero width, direction, invisible operators), line and paragraph separators, private use, unassigned, surrogates
 UNSEEN = {"Cc", "Cf", "Zl", "Zp", "Co", "Cn", "Cs"}
 MARKS = {"Mn", "Mc", "Me"}                                      # a combining mark left over after composition
@@ -172,9 +190,15 @@ class UsageError(Exception):
 
 
 def clean(text):
-    """A name is data: a character that does not show, and the field separator, never reach the terminal."""
-    return "".join("?" if unicodedata.category(ch) in UNSEEN or ch in FILLERS or ch in SEPARATORS else ch
-                   for ch in str(text))
+    """Text that is no name under the exchange root (the path above it, a problem line) as it may be printed: a
+    character that does not show, a mark that composes with no letter and the field separator become "?"."""
+    text = str(text)
+    composed = nfc(text)
+    stray = any(unicodedata.category(ch) in MARKS for ch in composed)
+    if stray:
+        text = composed      # what is still a mark after composition belongs to no letter
+    return "".join("?" if (unicodedata.category(ch) in UNSEEN or ch in FILLERS or ch in SEPARATORS
+                           or (stray and unicodedata.category(ch) in MARKS)) else ch for ch in text)
 
 
 def nfc(text):
@@ -192,28 +216,45 @@ def detectors():
     return _SCANNER[0]
 
 
+def named(text):
+    """A name under the exchange root with every character outside NAME_ALLOWED as "?" (`/` stands between folders)."""
+    return "".join(ch if ch in NAME_ALLOWED or ch == "/" else "?" for ch in nfc(str(text)))
+
+
+def shaped(text):
+    """True when text, or one of the folder or file names in it, has the shape of a secret."""
+    text = str(text)
+    return any(detectors().scan_line(NEUTRAL_NAME, 0, part) for part in {text, *re.split(r"[/\\]", text)} if part)
+
+
 def shown(name, limit=None):
-    """A name as it may be printed: masked characters as "?"; a name with the shape of a secret is not printed.
-    With limit only that many characters are printed, and the piece that is printed must not have that shape
-    either: cutting a name can leave a secret at its end where the whole name showed none."""
+    """A name as it may be printed: a character outside NAME_ALLOWED as "?"; with limit, only that many characters.
+    Nothing is printed of a name when the name, or the piece that would be printed, has the shape of a secret, in
+    whole or in one of its folder names: cutting a name can leave such a shape at its end where the whole name
+    showed none. Masking cannot: it puts "?" where a character was and neither removes nor joins anything."""
     name = str(name)
     piece = name if limit is None else name[:limit]
-    if detectors().scan_line(NEUTRAL_NAME, 0, name) or detectors().scan_line(NEUTRAL_NAME, 0, piece):
-        return "(ad gizlendi: sır biçimi taşıyor)"
-    return clean(piece)
+    printed = named(piece)
+    if shaped(name) or shaped(piece):
+        return HIDDEN
+    return piece if printed == nfc(piece) else printed      # as it stands on the disk when nothing was masked
 
 
 def printable(text):
-    """True when text can be printed exactly as it is: nothing masked, no shape of a secret."""
-    return shown(text) == str(text)
+    """True for a path above the exchange root that can be printed exactly as it is: nothing in it is masked and
+    neither it nor one of its folder names has the shape of a secret."""
+    text = str(text)
+    return clean(text) == text and not shaped(text)
 
 
 def usable(name):
-    """True when a name (relative, `/` between folders) can be printed, recorded and typed back exactly as it is:
-    printable, no backslash (a folder separator on some systems; `verify` takes none) and no blank at either end
-    of any folder or file name in it (a record field is trimmed, so such a package could never be marked as handled)."""
+    """True when a name under the exchange root (relative, `/` between folders) can be printed, recorded and typed
+    back exactly as it is: every character is in NAME_ALLOWED, no folder or file name in it is empty or has a blank
+    at either end (a record field is trimmed), and nothing in it has the shape of a secret."""
     name = str(name)
-    return printable(name) and "\\" not in name and all(part == part.strip() for part in name.split("/"))
+    return (all(ch in NAME_ALLOWED or ch == "/" for ch in nfc(name))
+            and all(part and part == part.strip() for part in name.split("/"))
+            and not shaped(name))
 
 
 # ------------------------------------------------------------------------------------------------------- configuration
@@ -352,19 +393,22 @@ def fold(text):
     return "".join(out).casefold().replace("ı", "i")   # the dot of a capital dotted İ went with the marks above
 
 
-STRICT_WORDS = {fold(word) for word in RAW_STRICT_WORDS}
+def fold_plain(text):
+    """Text compared as it is written: only case and the marks of composed letters are set aside. No compatibility
+    form is resolved and no character is dropped, so a symbol stays a symbol and a look-alike stays what it is."""
+    return "".join(ch for ch in unicodedata.normalize("NFD", text)
+                   if unicodedata.category(ch) not in MARKS).casefold().replace("ı", "i")
+
+
 STRICT_STARTS = tuple(fold(word) for word in RAW_STRICT_STARTS)
 STRICT_ENDS = tuple(fold(word) for word in RAW_STRICT_ENDS)
 STRICT_STEMS = tuple(fold(stem) for stem in RAW_STRICT_STEMS)
 
 
-def unseen(line):
-    """True when a line carries a character that does not show: one of the UNSEEN categories, a blank filler, or a
-    combining mark that is still there after composition. A tab, and one byte-order mark at the very start, are
-    the exceptions. The class gate does not try to read through such a character: the line is refused."""
-    text = unicodedata.normalize("NFC", line[1:] if line.startswith("\ufeff") else line)
-    return any((unicodedata.category(ch) in UNSEEN and ch != "\t") or unicodedata.category(ch) in MARKS
-               or ch in FILLERS for ch in text)
+def plain_line(line):
+    """True when a class line, composed, holds nothing but LINE_ALLOWED. One byte-order mark at the very start of
+    the file is not part of the line. The gate reads no other character: a line that has one is refused."""
+    return all(ch in LINE_ALLOWED for ch in nfc(line[1:] if line.startswith(BOM) else line))
 
 
 def split_joined(text):
@@ -387,20 +431,15 @@ def split_joined(text):
 
 
 def stricter(folded):
-    """True when folded text carries a stricter class word: one of STRICT_WORDS as a whole word, a word that begins
-    with one of STRICT_STARTS (unless it goes on as an ordinary word does) or ends with one of STRICT_ENDS, one of
-    STRICT_STEMS inside a word (secretary and its forms taken out first), the same after look-alike letters are read
-    as Latin, or a word of four letters or more that mixes Latin with a look-alike script."""
+    """True when folded text carries a stricter class word: a word that begins with one of STRICT_STARTS (unless it
+    goes on as an ordinary word does) or ends with one of STRICT_ENDS, or one of STRICT_STEMS inside a word
+    (secretary and its forms taken out first). A helper on top of the exact rules: it knows what its lists know."""
     for text in (folded, HYPHENS.sub("", folded)):
         for word in WORD.findall(text):
-            for form in {word, word.translate(CONFUSABLE)}:
-                probe = EXEMPT.sub("", form)
-                if (probe in STRICT_WORDS or any(stem in probe for stem in STRICT_STEMS)
-                        or (probe.startswith(STRICT_STARTS) and not ORDINARY.match(probe))
-                        or probe.endswith(STRICT_ENDS)):
-                    return True
-            scripts = {unicodedata.name(ch, "").split(" ")[0] for ch in word}
-            if len(word) >= MIXED_MIN and len(scripts.intersection(MIXED)) > 1:
+            probe = EXEMPT.sub("", word)
+            if (any(stem in probe for stem in STRICT_STEMS)
+                    or (probe.startswith(STRICT_STARTS) and not ORDINARY.match(probe))
+                    or probe.endswith(STRICT_ENDS)):
                 return True
     return False
 
@@ -413,24 +452,28 @@ def label_values(folded):
 
 def class_of_line(line):
     """Internal / Public / uygun değil / etiketsiz / okunamıyor from the first line (None = not readable).
-    Exact: every label on the line must name an allowed class, whole; a line with a character that does not show is
-    refused. On top of that, as far as the word lists go: a stricter word anywhere on the line refuses it too."""
+    Exact: the line holds only LINE_ALLOWED, and every label on it names an allowed class, whole. On top of that, as
+    far as the word lists go: a stricter word anywhere on the line refuses it too."""
     if line is None:
         return "okunamıyor"
     folded = fold(line)
     values = label_values(folded)
     if not values:
         return "etiketsiz"
-    if (any(v not in ALLOWED_CLASSES for v in values) or unseen(line) or stricter(folded)
+    if (not plain_line(line) or any(v not in ALLOWED_CLASSES for v in values) or stricter(folded)
             or any(stricter(fold(reading)) for reading in split_joined(line))):
         return "uygun değil"
     return "Internal" if "Internal" in {ALLOWED_CLASSES[v] for v in values} else "Public"
 
 
 def other_labels(lines):
-    """How many class labels in these lines name anything but an allowed class. No word list is asked: a value that
-    is not exactly Internal or Public is counted, whatever it says."""
-    return sum(1 for line in lines for value in label_values(fold(line)) if value not in ALLOWED_CLASSES)
+    """How many of these lines carry a class label that names anything but an allowed class. A line is read twice,
+    as it is written and with compatibility forms resolved, and counts when either reading has such a label: a
+    symbol that resolves to letters cannot glue itself to the label, a look-alike of the field separator cannot
+    cut the value short. No word list is asked: a value that is not exactly Internal or Public counts."""
+    return sum(1 for line in lines
+               if any(value not in ALLOWED_CLASSES for reading in (fold(line), fold_plain(line))
+                      for value in label_values(reading)))
 
 
 def is_noise(path, name):
@@ -453,7 +496,7 @@ def is_noise(path, name):
 
 def walk(folder, cap=None):
     """(regular non-dot files, links and special files, too_many, skipped dot names) below folder, as sorted relative
-    posix names."""
+    posix names. folder is an `Under` path: what is read here (eight bytes of a leftover) is opened from its anchor."""
     cap = MAX_FILES if cap is None else cap
     files, others, hidden = [], [], 0
     stack = [""]
@@ -467,7 +510,7 @@ def walk(folder, cap=None):
         for entry in entries:
             rel = f"{rel_dir}/{entry.name}" if rel_dir else entry.name
             if (entry.name.startswith(".") and not entry.is_symlink() and entry.is_file(follow_symlinks=False)
-                    and is_noise(Under(folder, rel), entry.name)):
+                    and is_noise(Under(folder.folder, f"{folder.inside}/{rel}"), entry.name)):
                 hidden += 1
                 continue
             if entry.is_symlink():
@@ -488,7 +531,9 @@ class Package:
 
     def __init__(self, inbox, name):
         self.name = name
-        self.store = str(inbox)    # in/ or own/: every file is opened from here, folder by folder
+        self.store = str(inbox)    # in/ or own/
+        # every file is opened from the exchange root down, folder by folder: in/ and own/ are folders like the rest
+        self.anchor, self.store_name = os.path.split(self.store)
         self.path = os.path.join(inbox, name)
         self.base = self.path      # folder the relative names start from
         self.files, self.others, self.too_many, self.hidden = [], [], False, 0
@@ -498,7 +543,7 @@ class Package:
             self.kind = "bağlantı"
         elif stat.S_ISDIR(mode):
             self.kind = "paket"
-            found, self.others, self.too_many, self.hidden = walk(self.path)
+            found, self.others, self.too_many, self.hidden = walk(Under(self.anchor, f"{self.store_name}/{name}"))
             for rel in found:      # a name that cannot be printed exactly is reported, never read
                 if usable(rel):
                     self.files.append(rel)
@@ -516,8 +561,9 @@ class Package:
             self.kind = "tür dışı"
 
     def full(self, rel):
-        """The path of one of the package's files, to be opened from the store folder down."""
-        return Under(self.store, rel if self.base == self.store else f"{self.name}/{rel}")
+        """The path of one of the package's files, to be opened from the exchange root down."""
+        inside = rel if self.base == self.store else f"{self.name}/{rel}"
+        return Under(self.anchor, f"{self.store_name}/{inside}")
 
     def measure(self):
         """Sizes, SHA-256 and first bytes of every file, each from one open (a file over the cap is not read; a
@@ -557,7 +603,8 @@ def packages(inbox):
     entries = list(os.scandir(inbox))
     names = sorted(entry.name for entry in entries
                    if not (entry.name.startswith(".") and not entry.is_symlink() and entry.is_file(follow_symlinks=False)
-                           and is_noise(entry.path, entry.name)))
+                           and is_noise(Under(os.path.dirname(str(inbox)), f"{os.path.basename(str(inbox))}/{entry.name}"),
+                                        entry.name)))
     return [Package(str(inbox), name) for name in names]
 
 
@@ -829,7 +876,7 @@ def cmd_scan(root, name, out):
         if warnings or notices or cut or strict:
             dirty = True
         extra = ((f" · {cut} satır kısaltıldı" if cut else "")
-                 + (f" · gövdede Internal ya da Public olmayan sınıf etiketi {strict}" if strict else ""))
+                 + (f" · gövdede Internal ya da Public olmayan sınıf etiketli satır {strict}" if strict else ""))
         print(f"dosya · {shown(rel)} · uyarı {warnings} · not {notices}{extra}", file=out)
     if pkg.hidden:
         print(f"not · {pkg.hidden} işletim sistemi dosyası (.DS_Store, ._ad) sayılmadı", file=out)
@@ -893,11 +940,11 @@ def cmd_find(root, wanted, out):
         folder = os.path.join(base, store)
         if os.path.islink(folder) or not os.path.isdir(folder):
             continue
-        files, _others, too_many, _hidden = walk(folder, MAX_FIND_FILES)
+        files, _others, too_many, _hidden = walk(Under(base, store), MAX_FIND_FILES)
         if too_many:
             raise Refused(f"{store}/ altında {MAX_FIND_FILES} dosyadan çok var; aranmadı (kişi eskileri arşivler)")
         for rel in files:
-            full = Under(folder, rel)
+            full = Under(base, f"{store}/{rel}")
             if measured(full)[0] == wanted:      # a file over the byte cap has no hash here: it is not read
                 hits.append((f"{store}/{rel}", full))
     if not hits:
@@ -925,6 +972,11 @@ class Parser(argparse.ArgumentParser):
 
     def error(self, message):
         raise UsageError("komut ya da argüman okunamadı; `inbox.py --help` komutları gösterir")
+
+    def _print_message(self, message, file=None):
+        stream = file if file is not None else sys.stdout      # help; with no output stream there is nothing to do
+        if message and stream is not None:
+            stream.write(message)
 
 
 def main(argv=None, out=None):
