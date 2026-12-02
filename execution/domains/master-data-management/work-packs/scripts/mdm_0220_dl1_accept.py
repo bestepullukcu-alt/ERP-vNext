@@ -180,6 +180,8 @@ HOLD_LIFT = "docs/records/decisions/2026-12/mdm-0220-s22-hold-lift-owner-decisio
 PRIOR_RECORDS = ("docs/records/audits/2026-11/mdm-0220-dl1/accept-run-1",
                  "docs/records/audits/2026-11/mdm-0220-dl1/full-suite-1")
 HOLD_LIFT_STATUS = re.compile(r"(?m)^status: approved\b")
+# kapanış K-1b: "status: approved" yalnız kaydı söyler; kaldırma cevabı ayrıca bu tek işaret satırını taşır
+HOLD_LIFT_MARK = re.compile(r"(?m)^hold_lifted_for: " + re.escape("d46afd73da7c2fde320abdfb95d86d59130f0a15f6cca72efd514111eacc7c8c") + r"\s*$")
 EVIDENCE_PREFIX = "docs/records/audits/2026-11/mdm-0220-dl1/"
 MONGOD = "/opt/homebrew/bin/mongod"
 FILTER_CLASSES = (
@@ -1377,7 +1379,7 @@ def hold_lift_records(base: str) -> list:
     if data is None:
         return []
     text = data.decode("utf-8", errors="replace")
-    return [HOLD_LIFT] if HOLD_LIFT_STATUS.search(text) and PACK_SHA256 in text else []
+    return [HOLD_LIFT] if HOLD_LIFT_STATUS.search(text) and HOLD_LIFT_MARK.search(text) and PACK_SHA256 in text else []
 
 
 def scope_step(base_arg: str) -> None:
