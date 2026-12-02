@@ -13,7 +13,7 @@ entity_base: TenantScopedEntity
 form_field_count: 0
 status: draft
 approval_status: none
-revision: "r2 (2026-12-02) — bağımsız inceleme docs/records/reviews/MOD-0023/2026-12-02-2a305583.md (F-1…F-16, UYGUN DEĞİL) ve sahip kararları docs/records/decisions/2026-12/ct-owner-decisions-2026-12-02-04.md AA-14…AA-16 işlendi; kapanış tablosu 'Revizyon 2' bölümünde; r2 için CT-APR-02 ve CT-APR-01 yok. r1 (2026-12-02) — ilk taslak. Girdi: sahip kararları 2026-12-02 (3) U-1…U-6 (docs/records/decisions/2026-12/ct-owner-decisions-2026-12-02-03.md), düzeltme planı D-27 (docs/records/audits/2026-12/surec-fark-duzeltme-plani-2026-12-01.md:87), ana paket MOD-0023 (§17 ve Teslim dilimleri), iş kuyruğu work-packs/workflow/CT-QUEUE.tsv, motor kodu origin/main 7eb4c8354. r1 bağımsız incelemesi (CT-APR-02, 2026-12-02): UYGUN DEĞİL."
+revision: "r3 (2026-12-02) — bağımsız inceleme docs/records/reviews/MOD-0023/2026-12-02-3eb075f7.md (F-1…F-12, KOŞULLU) ve sahip kararları docs/records/decisions/2026-12/ct-owner-decisions-2026-12-02-05.md BB-1…BB-3 işlendi (T-14, T-16, T-17 kapandı); CT kararları 'CT kararı (r3)' diye işaretli; kapanış tablosu 'Revizyon 3' bölümünde; r3 için CT-APR-02 ve CT-APR-01 yok. r2 (2026-12-02) — bağımsız inceleme docs/records/reviews/MOD-0023/2026-12-02-2a305583.md (F-1…F-16, UYGUN DEĞİL) ve sahip kararları docs/records/decisions/2026-12/ct-owner-decisions-2026-12-02-04.md AA-14…AA-16 işlendi; kapanış tablosu 'Revizyon 2' bölümünde; r2 için CT-APR-02 ve CT-APR-01 yok. r1 (2026-12-02) — ilk taslak. Girdi: sahip kararları 2026-12-02 (3) U-1…U-6 (docs/records/decisions/2026-12/ct-owner-decisions-2026-12-02-03.md), düzeltme planı D-27 (docs/records/audits/2026-12/surec-fark-duzeltme-plani-2026-12-01.md:87), ana paket MOD-0023 (§17 ve Teslim dilimleri), iş kuyruğu work-packs/workflow/CT-QUEUE.tsv, motor kodu origin/main 7eb4c8354. r1 bağımsız incelemesi (CT-APR-02, 2026-12-02): UYGUN DEĞİL."
 risk: HIGH
 risk_reason: "Onay yetkisi (kim karar verebilir: rol üyeliği Auth'tan canlı, yönetici zinciri), durum geçişi (paralel sayım, imkânsızlık reddi, kardeş iptali, koşulla atlama), kalıcı şema eki (örnek bağlamı, sürüm şema işareti, adım karar alanları), dış servis çağrısı (Auth iç uçları), güvenilir tüketici sözleşmesine eklemeli alan (Treasury / MDM / TimeEntry başlatmaları). CONTRACT §3.2 tetikleyicileri: yetki, şema değişikliği, entegrasyon; ayrıca ilk onay. Belirsizlikte HIGH."
 owner: "platform-shared-services — MOD-0023 sahibi (CT · İş akışı); kodu sahip yazar, başka kişi merge eder (ana paket D32/1 emsali)"
@@ -28,13 +28,63 @@ dependencies: [MOD-0023 (ebeveyn; §17 DL-1 ve DL-2 — kuyrukta VERIFYING), MOD
 
 # MOD-0023-FU05 — İş akışı motoru yönlendirme: rol onaycısı, talep edenin yöneticisi, koşullu dal / tutar eşiği, paralel ve n'de m
 
-> **Taslak (r2, 2026-12-02; r1 aynı gün).** `status: draft`. Bu paket kod izni vermez. Kod ancak (1) künye `approved` / `ready-for-dev`, (2) bağımsız
+> **Taslak (r3, 2026-12-02; r1 ve r2 aynı gün).** `status: draft`. Bu paket kod izni vermez. Kod ancak (1) künye `approved` / `ready-for-dev`, (2) bağımsız
 > inceleme kaydı (CT-APR-02), (3) onay satırı (CT-APR-01; HIGH: yazan ≠ onaylayan, `approvers.tsv` `high: evet`) ve (4) §24 dilim
 > kapıları kapandıktan sonra yazılır. Ana paketin onayı yalnız §17'yi kapsar (`execution/approvals/approvals.tsv:31`, "yalnız §17");
 > bu FU o onaya dayanmaz (U-1). Açık PR #49 (MOD-0023-FU01) olduğu gibi kalır; FU05 onun üstüne kurulmaz (U-6).
 >
 > **İşaretler.** "**CT önerisi**" yazan her seçim sahip kararı değildir; §25'teki açık kararlarla birlikte onaya gider. "**ölçülmedi**"
 > yazan her şey bu oturumda ölçülmemiştir ve iddia değildir.
+
+## Revizyon 3 (2026-12-02) — karar notu
+
+- **Girdiler.** Bağımsız inceleme `docs/records/reviews/MOD-0023/2026-12-02-3eb075f7.md` (r2, sha `3eb075f7…`; F-1…F-12; sonuç
+  KOŞULLU; engel yok). Sahip kararları `docs/records/decisions/2026-12/ct-owner-decisions-2026-12-02-05.md` BB-1, BB-2, BB-3 (Beste,
+  sohbette: "hepsi önerin gibi"). Önceki kararlar U-1…U-6 ve AA-14…AA-16 değişmedi.
+- **Sahip kararlarının pakete etkisi.**
+  - **BB-1 → T-16 kapandı.** `decision` yazılmamış adım bugünkü tek ortak görevdir (ilk onay ya da ilk ret sonucu belirler). Açık
+    `decision.mode: any` aday başına görev açar; biri onaylarsa adım geçer, bütün adaylar reddedince ret. Rol onaycısı yalnız
+    `decision` yazılmamış adımda kullanılır. r2'deki CT okuması aynen karar oldu; davranış metni değişmedi, "T-16" atıfları "BB-1" oldu.
+  - **BB-2 → T-14 kapandı.** Paralel adımda bir görevin süresi dolunca örnek `TimedOut` olur; açık kardeş görevler aynı işlemde kapanır
+    (§8.6.4, AC-44). Alternatif (görev kapanır, imkânsızlık kuralı uygulanır) düştü.
+  - **BB-3 → T-17 kapandı (F-3).** Güvenilir iptal v2 örnekte örnek düzeyinde çözülür: tüketicinin bildiği görev karara bağlanmış olsa
+    da örnek ve bütün açık görevler kapanır. İstek ve yanıt biçimi değişmez. Preflight ve iptal koşulları §8.6.5'te yeniden yazıldı;
+    AC-8b yeniden yazıldı. v1 örnekte bugünkü kural kalır (CT kararı, §2.3 kural 1).
+- **CT kararları (bu revizyon).** F-1, F-2, F-4…F-12 için seçimler aşağıdaki tabloda ve ilgili bölümde "**CT kararı (r3)**" diye
+  işaretlidir. CT kararı sahip kararı değildir; paketle birlikte onaya gider. Yeni hata kodu adları CT önerisidir.
+- **Kod ölçümü.** Atıflar origin/main `6bf6e1d38` üzerinde `git show origin/main:<yol>` ile okundu. `7eb4c8354..6bf6e1d38` arasında
+  `Features/Workflow/**`, `Diten.Platform.API/**` ve `Views/Platform/Workflow/**` altında fark yok (`git diff --stat` boş); r2 atıfları
+  geçerli. Build ve test koşulmadı.
+- **Onaylayanın dikkatine: r2'den r3'e anlam değişiklikleri.**
+  1. Genel (kişi) başlatma artık `context` kabul etmez: dolu `context` 400 `WORKFLOW_CONTEXT_REQUIRES_TRUSTED_START` alır (F-8, AA-14'ün
+     sıkı okuması). Genel başlatmanın parmak izi hiçbir durumda değişmez; bağlam yalnız güvenilir başlatmada saklanır.
+  2. Güvenilir başlatma ilk adımı değil **bütün** adımların `when` alanlarını bağlama karşı denetler; ara adımda değerlendirme hatası
+     fail-closed 409 verir (F-2).
+  3. v2 doğrulayıcısı yalnız ana dala teslim edilmiş dilimlerin alanlarını kabul eder; DL-1 `decision`, `when`, `role:` ve `manager:`'ı
+     400 ile reddeder (F-4).
+  4. Kanıt kuralına kota sayımı girdi: Completed koşuda A = q, Rejected koşuda A + C = q − 1 (F-1).
+  5. Aday başına görevli adımda en fazla 32 aday (F-6).
+  6. v1 yayınında tek bir yeni ret var: tanım JSON'unun kökü `schemaVersion: "workflow_schema_v2"` diyorsa ve istek v2 değilse 400
+     (F-10). v2 sanılan tanım v1 olarak yayımlanıp `when` / `decision` alanları sessizce yok sayılmasın diye.
+  7. v2 örnekte güvenilir iptal kanıtının `ApprovalTaskId` alanı, bilinen görev karara bağlanmışsa kapanış görevidir (BB-3, §8.6.5).
+- **Bu revizyon kod izni vermez.** Durum `draft`, onay `none`. r3 için yeni bir bağımsız inceleme (CT-APR-02) gerekir.
+
+### Bulgu → kapanış tablosu (r3)
+
+| Bulgu | Önem | Kapanış (r3) | Yer | Durum |
+|---|---|---|---|---|
+| F-1 | ORTA | CT kararı: K-3'e kota sayımı. Terminal satırın görevi `StepRunId` taşıyorsa koşunun bütün görevleri aynı `StepDecisionMode` / `StepQuorum`'u taşır; A + R + C = m; Completed'da A = q, Rejected'da A + C = q − 1; örneğin önceki her aday başına görevli koşusunda A = q. K-6'ya kapanış koşusu için A < q ve A + C′ ≥ q. Negatif AC-48 (a)…(g); sabotajlar S-37g, S-37h. | §8.6.6 K-3, K-6; AC-48 | kapandı (pakette) |
+| F-2 | ORTA | CT kararı: güvenilir başlatma bütün adımların `when` alanlarını bağlama karşı statik denetler (alan var mı, para birimi, tür) ve 400'ü rezervasyondan önce verir. Ara adımda değerlendirme hatası fail-closed: 409 `WORKFLOW_CONDITION_EVALUATION_FAILED` (ad CT önerisi); onay alınmaz, hiçbir şey yazılmaz. AC-26 yeniden yazıldı; AC-49; S-49a/b/c. | §8.5, §8.5.1, §12, §13, AC-26, AC-49 | kapandı (pakette) |
+| F-3 | ORTA | BB-3 (sahip): v2 örnekte güvenilir iptal örnek düzeyinde; bilinen görev karara bağlanmış olsa da örnek ve açık görevler kapanır. CT kararı (uygulama): kapanış satırı ordinal sıradaki ilk açık görevde ve son satır; tekrar araması örnek düzeyinde; v1 örnekte davranış aynen. "Sınırlama" paragrafı kaldırıldı. AC-8b yeniden yazıldı; S-8c/d/e. | §8.6.5, §13, §20, §25 T-17, AC-8b | kapandı (BB-3) |
+| F-4 | ORTA | CT kararı: v2 izinli alan kümesi dilim başına büyür (§8.1.2); her dilim kendi alanını çalışma zamanıyla aynı değişiklikte açar; teslim edilmemiş alan 400. Her dilim kabulünde "önceki dilimde reddedilen alan artık kabul" ve "teslim edilmemiş alan hâlâ 400" testi. AC-47, S-47. | §8.1.2, §23, §24, AC-47 | kapandı (pakette) |
+| F-5 | ORTA | CT kararı: `TrustedWorkflowConsumerRequestParser.cs` Repo Scope'ta (DL-1). İzinli anahtar kümesine `context`; iç içe kapalı biçim ve tür denetimi; ham `context` ≤ 8 KB; biçim ihlali bugünkü 400 `WORKFLOW_TRUSTED_START_INVALID`. Eski istek baytları aynı taşıma isteğine bağlanır (sözleşme testi). AC-50, S-50a/b/c. | §5, §8.2, §12, AC-8, AC-50 | kapandı (pakette) |
+| F-6 | ORTA | CT kararı: aday başına görevli modlarda m ≤ 32. Başlatmada rezervasyondan önce 400 `WORKFLOW_STEP_TOO_MANY_CANDIDATES` (ad CT önerisi); ara adımda 409 aynı kod, onay alınmaz; yalnız `user:` belirteçli adımda yayında 400. m eşzamanlı kararın beklenen sonucu §8.6.3 ve AC-29 (e). AC-51, S-51. | §8.6.1, §8.6.3, §12, §13, AC-29, AC-51 | kapandı (pakette) |
+| F-7 | DÜŞÜK | AC-6 iki yola ayrıldı: genel yol `WORKFLOW_INSTANCE_START_CONFLICT` (`StartWorkflowInstanceHandler.cs:760`), güvenilir yol `WORKFLOW_START_IDEMPOTENCY_CONFLICT` (`WorkflowInstanceStartCoordinator.cs:251-254`, `WorkflowModels.cs:42`). §3 ve §13 düzeltildi. | AC-6, §3, §13 | kapandı |
+| F-8 | DÜŞÜK | CT kararı (AA-14'ün sıkı okuması): genel başlatmada dolu `context` 400 `WORKFLOW_CONTEXT_REQUIRES_TRUSTED_START` (ad CT önerisi); doğrulayıcı aşamasında, hiçbir okuma ve yazmadan önce. `RoutingContext` yalnız güvenilir başlatmada yazılır; kaynak alanına gerek kalmadı. AC-4, AC-5, AC-43; S-4b. | §2.1, §3, §4.2, §8.2, §12, §21, AC-4, AC-43 | kapandı (pakette) |
+| F-9 | DÜŞÜK | CT kararı: K-2 (a) `Escalated`, K-6 `Rejected` genişlemesi, K-4, K-3 ve K-6 kota sayımı için sabotajlar S-37d…S-37h; gerçekten tutarsız paralel örnekte "inconsistent" negatif testleri AC-48. | AC-37, AC-48, §17 | kapandı (pakette) |
+| F-10 | DÜŞÜK | CT kararı: DL-6'da v2 seçiliyken tür listesinde yalnız `approval`; `VisualDesigner.cshtml` ve `visual-designer-page.js` Repo Scope'a girdi (DL-6; yalnız tür kısıtı, yeni v2 alanı yok). v2 doğrulayıcısı JSON kökündeki `schemaVersion` ile istekteki `SchemaVersion`'ın ordinal eşitliğini ister; v1 istekte kök `workflow_schema_v2` ise 400. AC-2 (S-2b), AC-38. | §5, §8.1, §12, AC-2, AC-38 | kapandı (pakette) |
+| F-11 | DÜŞÜK | §19.3 satırı kapandı (ölçüldü). §8.6.4'e iki gerçek yazıldı: kurallar yayında `sla` alanından üretilir ve her yayında şablonun bütün kuralları pasifleştirilip yeniden yazılır (sürümsüz; yeni yayın açık eski örneklerin SLA'sını da değiştirir); bağımsız kural ucu v2 denetiminden geçmez ve bu FU'da değişmez. Etkisi AC-34 (d)/(e) ve AC-44 (e). | §2.2, §8.6.4, §19.3, AC-34, AC-44 | kapandı (pakette) |
+| F-12 | DÜŞÜK | CT kararı: kardeş `Cancel` satırının bütün alanları yazıldı (`FromState` = kardeşin önceki görev durumu, `ToState` = `Cancelled`, `FromStatus` = `ToStatus` = örneğin işlem başındaki durumu, aktör, anahtar, `Comment`); K-4 bunları denetler. Geçmiş sırası: tek sıra her işlemde (kardeş → atlama → karar → sonraki), ara adımda da; motor satırlarında geçmiş `Comment` döndürmez. | §8.6.7, K-4, AC-41, AC-48 (g) | kapandı (pakette) |
 
 ## Revizyon 2 (2026-12-02) — karar notu
 
@@ -64,7 +114,7 @@ dependencies: [MOD-0023 (ebeveyn; §17 DL-1 ve DL-2 — kuyrukta VERIFYING), MOD
   5. Aynı işlemde yazılan günlük satırlarının sırası sabittir (§8.6.7).
 - **Bu revizyon kod izni vermez.** Durum `draft`, onay `none`. r2 için yeni bir bağımsız inceleme (CT-APR-02) gerekir.
 
-### Bulgu → kapanış tablosu
+### Bulgu → kapanış tablosu (r2)
 
 | Bulgu | Önem | Kapanış (r2) | Yer | Durum |
 |---|---|---|---|---|
@@ -116,7 +166,8 @@ Hedef kullanıcı: iş akışı tanımı yayımlayan kiracı yöneticisi (`platf
 ### 2.1 Kapsam
 
 - Tanım şeması v2: katı yayın doğrulaması (tanınmayan tür / alan / önek → 400), v1 aynen (DL-1).
-- Başlatma bağlamı (`context`): genel başlatma ve güvenilir başlatmada; değişmez saklanır; idempotency parmak izine girer (DL-1, U-4).
+- Başlatma bağlamı (`context`): yalnız güvenilir başlatmada; değişmez saklanır; idempotency parmak izine girer (DL-1, U-4). Genel
+  başlatmada dolu `context` 400 alır (r3, F-8, CT kararı).
 - Aday belirteçleri: `manager:requester[:n]` (DL-2, U-3) ve `role:{kod}` (DL-3, U-2).
 - Adım koşulu `when` (sınırlı karşılaştırma; yalnız güvenilir başlatmada, AA-14) ve atlama kaydı `step_skipped:condition` (DL-4, U-4).
 - Adım karar biçimi (`decision` yazılmamış = tek görev; `all | any | quorum(n)` = aday başına görev), sürümlü sayım ve yeniden deneme,
@@ -135,12 +186,16 @@ Hedef kullanıcı: iş akışı tanımı yayımlayan kiracı yöneticisi (`platf
 - Görev açıkken adayın uygunluğunu yitirmesinin algılanması (koltuktan ayrılma, kullanıcı pasifleşmesi): algılayan mekanizma yok;
   görev SLA / zaman aşımıyla çözülür (§8.6.2, F-3).
 - Genel (kişi) başlatmada koşullu yönlendirme: `when` yalnız güvenilir tüketici başlatmasında değerlendirilir (AA-14, §8.5).
+- Genel (kişi) başlatmada bağlam: kabul edilmez (r3, F-8; §8.2).
+- Bağımsız SLA kural ucu (`CreateSlaEscalationRuleHandler`) ve SLA kurallarının sürüme bağlanması: değişmez (r3, F-11; gerçekler §8.6.4).
 
 ### 2.3 Sınır kuralları
 
 1. **v1 dokunulmazlığı.** Şema işareti taşımayan her yayımlanmış sürüm v1'dir ve bugünkü okuyucuyla (`WorkflowDefinitionRuntimePlan`)
    aynen yürür. v2 davranışı yalnız v2 doğrulayıcısından geçmiş sürüme uygulanır. `role:` / `manager:` önek yorumu da yalnız v2 tanım
-   adaylarına uygulanır; istek ve eskalasyon adayları bugünkü dille okunur (§8.1.1, F-5).
+   adaylarına uygulanır; istek ve eskalasyon adayları bugünkü dille okunur (§8.1.1, F-5). İki dar istisna (r3): v1 yayın isteğinde
+   tanım JSON'unun kökü `schemaVersion: "workflow_schema_v2"` diyorsa 400 (F-10, §8.1); güvenilir iptalin örnek düzeyi çözümü (BB-3)
+   yalnız v2 örnekte uygulanır, v1 örnekte bugünkü kural kalır (§8.6.5).
 2. **Karar anı canlı, atama anı anlık.** Rol üyeliği karar anında Auth'a sorulur (U-2). Yönetici ve pozisyon adayları adım açılırken
    çözülür ve anlık görüntüye yazılır (bugünkü pozisyon kuralı, `WorkflowCandidateResolver.cs:66-81`).
 3. **Başlatan hiçbir zaman onaycı değildir.** Yönetici zinciri başlatanı atlar; rol adımında başlatan rol üyesi olsa da onaylayamaz
@@ -156,22 +211,22 @@ FU05 yeni koleksiyon eklemez; ebeveynin dört varlığına eklemeli alan ve tan�
 | Nesne | Değişiklik | Dilim |
 |---|---|---|
 | `WorkflowTemplateVersion` | eklemeli `DefinitionSchemaLevel` (yalnız v2 doğrulayıcısı `2` yazar) | DL-1 |
-| `WorkflowInstance` | eklemeli `RoutingContext` (değişmez bağlam) + `RoutingContextHash` | DL-1 |
+| `WorkflowInstance` | eklemeli `RoutingContext` (değişmez bağlam; yalnız güvenilir başlatma, r3 F-8) + `RoutingContextHash` | DL-1 |
 | `RuntimeAssignmentSnapshot` | eklemeli `RoleTokens` (rol kodu + çözülen rol kimliği), `ManagerResolution` (seviye, çözüm türü, koltuk), `StepRunCandidatePrincipalIds` (paralel koşunun ilk görevinde; kurtarma girdisi) | DL-2, DL-3, DL-5 |
 | `ApprovalTask` | eklemeli `StepDecisionMode`, `StepQuorum`, `StepRunId` (aynı adım koşusunun kardeş görevlerini bağlar) | DL-5 |
 | `WorkflowTransitionLog` | yeni eylem değeri `StepSkipped` (CT önerisi; karar T-7) ve kardeş iptali gerekçe kodu; aynı işlemde satır sırası §8.6.7 | DL-4, DL-5 |
 | Tanım şeması v2 | `when`, `decision`, yeni aday önekleri, katı alan kümesi | DL-1…DL-5 |
-| Başlatma sözleşmesi | `StartWorkflowInstanceRequest`, `TrustedWorkflowStartRequest`, `TrustedWorkflowStartTransportRequest` sona isteğe bağlı `Context` | DL-1 |
+| Başlatma sözleşmesi | `TrustedWorkflowStartRequest`, `TrustedWorkflowStartTransportRequest` sona isteğe bağlı `Context` (güvenilir ayrıştırıcı iç içe okur, §8.2); `StartWorkflowInstanceRequest` sona isteğe bağlı `Context` **yalnız reddetmek için**: dolu gelirse 400 (r3, F-8) | DL-1 |
 
 - **Komutlar** (yeni yok; davranışı değişenler): `PublishWorkflowDefinitionCommand` (DL-1), `StartWorkflowInstanceCommand` ve
   `StartTrustedWorkflowInstanceCommand` (DL-1…DL-5), `ApproveWorkflowTaskCommand`, `RejectWorkflowTaskCommand`,
   `DelegateWorkflowTaskCommand`, `RequestInfoWorkflowTaskCommand`, `CancelWorkflowTaskCommand` (DL-3, DL-5),
-  `RunWorkflowEscalationsCommand` (DL-5), `CancelTrustedWorkflowInstanceCommand` (DL-5; paralel adımda kardeş kapanışı, §8.6.5 —
-  r2, F-6).
+  `RunWorkflowEscalationsCommand` (DL-5), `CancelTrustedWorkflowInstanceCommand` (DL-5; v2 örnekte örnek
+  düzeyi çözüm ve bütün açık görevlerin kapanışı, §8.6.5 — BB-3).
 - **Sorgular** (davranışı değişenler): `GetMyWorkflowTasksQuery` (rol ve paralel görevler), `GetWorkflowInstanceByIdQuery` (bağlam
   yalnız özet ve anahtar adı — T-5, F-16), `GetWorkflowInstanceHistoryQuery` (`step-skipped`, F-12), Görev Merkezi
   `WorkflowApprovalWorkItemProvider`, güvenilir terminal karar kanıtı (`GetTrustedWorkflowTerminalDecisionEvidenceHandler`, kurallar
-  §8.6.6), `GetTrustedWorkflowCancellationPreflightQuery` (paralel adım koşulları, §8.6.5). Ölçülen ve değişmeyen:
+  §8.6.6), `GetTrustedWorkflowCancellationPreflightQuery` (v2 örnekte örnek düzeyi koşullar, §8.6.5 — BB-3). Ölçülen ve değişmeyen:
   `GetTrustedWorkflowStartResultQuery` (`InitialApprovalTaskId` ile okur, `GetTrustedWorkflowStartResultHandler.cs:67-91`).
 - **API uçları:** yeni uç yok. Değişen gövdeler: `POST api/v1/workflow/definitions/{id}/publish`, `POST api/v1/workflow/instances`,
   güvenilir başlatma (`api/internal/v1/workflow/trusted-consumer`, `InternalTrustedWorkflowConsumerController.cs:16`). Davranışı
@@ -181,9 +236,14 @@ FU05 yeni koleksiyon eklemez; ebeveynin dört varlığına eklemeli alan ve tan�
 - **Hata kodları** (yeni; adlar CT önerisi): `WORKFLOW_DEFINITION_SCHEMA_INVALID` (400), `WORKFLOW_DEFINITION_ROLE_UNKNOWN` (400),
   `WORKFLOW_ROLE_DIRECTORY_UNAVAILABLE` (503, yalnız yayında), `WORKFLOW_CONTEXT_INVALID` (400),
   `WORKFLOW_CONTEXT_CURRENCY_MISMATCH` (400), `WORKFLOW_NO_APPLICABLE_STEP` (409), `WORKFLOW_STEP_CLOSED` (kardeş görev iptal
-  gerekçesi), `WORKFLOW_CONDITION_REQUIRES_TRUSTED_START` (400, AA-14), `WORKFLOW_STEP_DUPLICATE_APPROVER` (409, paralel delege).
+  gerekçesi), `WORKFLOW_CONDITION_REQUIRES_TRUSTED_START` (400, AA-14), `WORKFLOW_STEP_DUPLICATE_APPROVER` (409, paralel delege);
+  r3 ekleri: `WORKFLOW_CONTEXT_REQUIRES_TRUSTED_START` (400, genel başlatmada `context`, F-8), `WORKFLOW_CONDITION_EVALUATION_FAILED`
+  (409, ara adımda koşul değerlendirilemedi, F-2), `WORKFLOW_STEP_TOO_MANY_CANDIDATES` (başlatmada 400, ara adımda 409, F-6).
   Mevcut ve kullanılan: `WORKFLOW_NO_ELIGIBLE_APPROVER` (`WorkflowModels.cs:94`; U-3'te 409), `WORKFLOW_ACTOR_DENIED`
-  (403), `SOD_VIOLATION` (409), `WORKFLOW_TRANSITION_CONFLICT` (409), `WORKFLOW_INSTANCE_START_CONFLICT` (409).
+  (403), `SOD_VIOLATION` (409), `WORKFLOW_TRANSITION_CONFLICT` (409), `WORKFLOW_INSTANCE_START_CONFLICT` (409, genel yol),
+  `WORKFLOW_START_IDEMPOTENCY_CONFLICT` (409, güvenilir yol; `WorkflowModels.cs:42`, F-7), `WORKFLOW_TRUSTED_START_INVALID` (400,
+  güvenilir ayrıştırıcı; `TrustedWorkflowConsumerRequestExecutor.cs:307-309`, F-5), `WORKFLOW_TASK_INVALID_STATE` (409,
+  `WorkflowModels.cs:77`).
 
 ## 4. Entity Fields
 
@@ -200,7 +260,7 @@ göçü yok. Teknik `Version` alanı yalnız eşzamanlılık içindir; iş sür�
 
 | Alan | Tip | Zorunluluk | Kural |
 |---|---|---|---|
-| `RoutingContext` | kanonik JSON metni (CT önerisi; BSON belge seçeneği karar T-4) | isteğe bağlı | Başlatmada bir kez yazılır; hiçbir yazma yolu değiştirmez. Biçim ve sınırlar §8.2. Değeri hiçbir API yanıtında dönmez (F-16). |
+| `RoutingContext` | kanonik JSON metni (CT önerisi; BSON belge seçeneği karar T-4) | isteğe bağlı | Yalnız güvenilir başlatmada bir kez yazılır (genel başlatma bağlam kabul etmez, r3 F-8); hiçbir yazma yolu değiştirmez. Biçim ve sınırlar §8.2. Değeri hiçbir API yanıtında dönmez (F-16). |
 | `RoutingContextHash` | string (sha256, küçük harf hex) | bağlam varsa | Kanonik bağlamın özeti; parmak izi ve denetim kaydı özeti taşır, değeri taşımaz. |
 
 ### 4.3 `RuntimeAssignmentSnapshot`
@@ -217,7 +277,7 @@ Rol adımında `CandidatePrincipalIds`, `ResolvedPrincipalId` ve `AssigneeRef` d
 
 | Alan | Tip | Kural |
 |---|---|---|
-| `StepDecisionMode` | enum? `All`, `Any`, `Quorum` | `null` = tek görev (v1 ya da `decision` yazılmamış v2 adımı; bugünkü davranış). `Any` = aday başına görev, kota 1 (T-16). |
+| `StepDecisionMode` | enum? `All`, `Any`, `Quorum` | `null` = tek görev (v1 ya da `decision` yazılmamış v2 adımı; bugünkü davranış). `Any` = aday başına görev, kota 1 (BB-1). |
 | `StepQuorum` | int? | `Quorum` için n; `All` için adım açılırken çözülen uygun aday sayısı; `Any` için 1. |
 | `StepRunId` | Guid? | Aynı adım koşusunun kardeş görevlerini bağlar; sayım yalnız bu kimlikle yapılır. |
 
@@ -236,20 +296,21 @@ Tümü `services/Diten.Platform/**` (bizim alanımız). Dosya, ilk dokunan dilim
 | Yol | Dilim | Değişiklik |
 |---|---|---|
 | `src/Diten.Platform.Application/Features/Workflow/Handlers/CommandHandlers/WorkflowDefinitionRuntimePlan.cs` | DL-1…DL-5 | v1 okuyucu aynen; v2 okuyucu ayrı giriş (aynı dosya ya da kardeş `WorkflowDefinitionRuntimePlanV2.cs`, CT önerisi: kardeş dosya) |
-| `src/Diten.Platform.Application/Features/Workflow/Services/WorkflowDefinitionSchemaV2.cs` (yeni) | DL-1 | katı doğrulayıcı: izinli alan kümesi, tür, önek, `decision`, `when` |
+| `src/Diten.Platform.Application/Features/Workflow/Services/WorkflowDefinitionSchemaV2.cs` (yeni) | DL-1 (her dilim kendi alanını ekler) | katı doğrulayıcı: dilim başına izinli alan kümesi (§8.1.2, r3 F-4), tür, önek, `decision`, `when`, kök `schemaVersion` eşitliği (F-10), yalnız `user:` belirteçli aday başına görevli adımda ≤ 32 kullanıcı (F-6) |
 | `src/Diten.Platform.Application/Features/Workflow/Handlers/CommandHandlers/PublishWorkflowDefinitionHandler.cs`, `Commands/PublishWorkflowDefinitionCommand.cs`, `Validators/PublishWorkflowDefinitionValidator.cs` | DL-1 (DL-3 rol çözümü) | v2 yolu, `DefinitionSchemaLevel`, denetim işareti (§21) |
 | `src/Diten.Platform.Application/Features/Workflow/WorkflowModels.cs` | DL-1…DL-5 | istek sonuna isteğe bağlı `Context`; yeni hata kodu sabitleri |
-| `src/Diten.Platform.Application/Features/Workflow/Handlers/CommandHandlers/StartWorkflowInstanceHandler.cs`, `Validators/StartWorkflowInstanceValidator.cs` | DL-1…DL-5 | bağlam doğrulama ve saklama, parmak izi, ilk adım seçimi (koşul, mod); AA-14 reddi; paralel ilk adım claim işleminde; v2 tekrarında `InitialApprovalTaskId` (§8.5.1, §8.6.5) |
-| `src/Diten.Platform.Application/Features/Workflow/Services/WorkflowInstanceStartCoordinator.cs`, `Handlers/CommandHandlers/StartTrustedWorkflowInstanceHandler.cs` | DL-1…DL-5 | güvenilir başlatmada aynı kurallar; parmak izi; koşul değerlendirmesi rezervasyondan önce; `StartLogPersisted` adımında sabit kimlikli kardeş / atlama satırları; geri çekme bütün görevler (§8.5.1) |
+| `src/Diten.Platform.Application/Features/Workflow/Handlers/CommandHandlers/StartWorkflowInstanceHandler.cs`, `Validators/StartWorkflowInstanceValidator.cs` | DL-1…DL-5 | dolu `context` reddi (doğrulayıcıda, r3 F-8); ilk adım seçimi (mod); AA-14 reddi; m ≤ 32 (F-6); paralel ilk adım claim işleminde; v2 tekrarında `InitialApprovalTaskId` (§8.5.1, §8.6.5) |
+| `src/Diten.Platform.Application/Features/Workflow/Services/WorkflowInstanceStartCoordinator.cs`, `Handlers/CommandHandlers/StartTrustedWorkflowInstanceHandler.cs` | DL-1…DL-5 | güvenilir başlatmada bağlam doğrulama ve saklama; parmak izi; bütün adımların `when` statik denetimi ve koşul değerlendirmesi rezervasyondan önce (r3 F-2); m ≤ 32 (F-6); `StartLogPersisted` adımında sabit kimlikli kardeş / atlama satırları; geri çekme bütün görevler (§8.5.1) |
 | `src/Diten.Platform.API/Models/Workflow/TrustedWorkflowConsumerRequestModels.cs`, `src/Diten.Platform.API/Controllers/Internal/InternalTrustedWorkflowConsumerController.cs` | DL-1 | taşıma isteğine sona isteğe bağlı `Context`, eşleme |
+| `src/Diten.Platform.API/Models/Workflow/TrustedWorkflowConsumerRequestParser.cs` | DL-1 | r3, F-5: `StartProperties` kümesine `context`; iç içe kapalı biçim ve tür denetimi, ham `context` ≤ 8 KB (§8.2); ihlal bugünkü 400 `WORKFLOW_TRUSTED_START_INVALID` (`TrustedWorkflowConsumerRequestExecutor.cs:307-309`, değişmez); öteki `TryParse*` yöntemleri değişmez |
 | `src/Diten.Platform.Application/Features/Workflow/Handlers/CommandHandlers/WorkflowCandidateResolver.cs` | DL-1…DL-3 | eklemeli dil parametresi (v1 / v2 tanım, §8.1.1); `manager:` ve `role:` önekleri yalnız v2 tanım dilinde |
-| `src/Diten.Platform.Application/Features/Workflow/Handlers/CommandHandlers/WorkflowTaskTransitionSupport.cs` | DL-3, DL-4, DL-5 | canlı rol kontrolü, sonraki adım seçimi (koşul), paralel karar ve yeniden deneme döngüsü (§8.6.3), imkânsızlık reddi (§8.6.2), kardeş iptali, delege kısıtı |
-| `src/Diten.Platform.Application/Features/Workflow/Handlers/CommandHandlers/WorkflowTerminalTransitionWriter.cs` | DL-4, DL-5 | atlama satırı, "onayla ama ilerleme", "ilerle + kardeşleri kapat" yazımları (tek Platform işlemi); satır sırası §8.6.7; `AfterUnavailableAsync` paralel görevde örnek sürümünü de okur (§8.6.3) |
+| `src/Diten.Platform.Application/Features/Workflow/Handlers/CommandHandlers/WorkflowTaskTransitionSupport.cs` | DL-3, DL-4, DL-5 | canlı rol kontrolü, sonraki adım seçimi (koşul; değerlendirme hatası fail-closed 409, r3 F-2), sonraki adımda m ≤ 32 (F-6), paralel karar ve yeniden deneme döngüsü (§8.6.3), imkânsızlık reddi (§8.6.2), kardeş iptali, delege kısıtı |
+| `src/Diten.Platform.Application/Features/Workflow/Handlers/CommandHandlers/WorkflowTerminalTransitionWriter.cs` | DL-4, DL-5 | atlama satırı, "onayla ama ilerleme", "ilerle + kardeşleri kapat" yazımları (tek Platform işlemi); satır sırası ve kardeş satır alanları §8.6.7 (r3, F-12); `AfterUnavailableAsync` paralel görevde örnek sürümünü de okur (§8.6.3) |
 | `src/Diten.Platform.Application/Features/Workflow/Handlers/CommandHandlers/RunWorkflowEscalationsHandler.cs` | DL-5 | görev başına SLA; kapalı kardeş taranmaz; eskalasyon adayı kısıtı (F-8); zaman aşımında kardeş kapanışı (F-3) |
 | `src/Diten.Platform.Application/Features/Workflow/Handlers/QueryHandlers/GetMyWorkflowTasksHandler.cs` | DL-3, DL-5 | rol ve paralel görev listesi; senkron rol eşleşmesi, görev başına Auth çağrısı yok (§8.4) |
-| `src/Diten.Platform.Application/Features/Workflow/Handlers/QueryHandlers/GetTrustedWorkflowTerminalDecisionEvidenceHandler.cs` | DL-5 | kanıt kuralları K-1…K-6 (§8.6.6); `StepRunId`'siz yol aynen |
-| `src/Diten.Platform.Application/Features/Workflow/Services/TrustedWorkflowCancellationCoordinator.cs` | DL-5 | paralel adımda preflight / iptal koşulları ve kardeş kapanışı (§8.6.5) |
-| `src/Diten.Platform.Application/Features/Workflow/Handlers/QueryHandlers/GetWorkflowInstanceHistoryHandler.cs` | DL-4 | `ActionName`: `StepSkipped → "step-skipped"`; bugün varsayılan dal `stepskipped` döner (`:129-141`; F-12) |
+| `src/Diten.Platform.Application/Features/Workflow/Handlers/QueryHandlers/GetTrustedWorkflowTerminalDecisionEvidenceHandler.cs` | DL-5 | kanıt kuralları K-1…K-6 (§8.6.6); K-3 / K-6 kota sayımı ve K-4 kardeş satır alanları (r3, F-1, F-12); `StepRunId`'siz yol aynen |
+| `src/Diten.Platform.Application/Features/Workflow/Services/TrustedWorkflowCancellationCoordinator.cs` | DL-5 | v2 örnekte örnek düzeyi preflight / iptal (BB-3): bilinen görevin durumu koşul değildir; kapanış görevi seçimi; bütün açık görevlerin kapanışı; örnek düzeyi tekrar araması (§8.6.5). v1 yolu aynen |
+| `src/Diten.Platform.Application/Features/Workflow/Handlers/QueryHandlers/GetWorkflowInstanceHistoryHandler.cs` | DL-4, DL-5 | `ActionName`: `StepSkipped → "step-skipped"`; bugün varsayılan dal `stepskipped` döner (`:129-141`; F-12). Motor satırlarında (`StepSkipped`, `WORKFLOW_STEP_CLOSED` gerekçeli `Cancel`) `Comment` döndürülmez, `Start` satırı gibi (`:114`; r3, F-12) |
 | `src/Diten.Platform.Application/Features/Workflow/Handlers/QueryHandlers/GetWorkflowInstanceByIdHandler.cs` | DL-1 | bağlam yalnız özet + anahtar adı (F-16) |
 | `src/Diten.Platform.Application/Features/WorkAggregation/Providers/WorkflowApprovalWorkItemProvider.cs` | DL-3, DL-5 | Görev Merkezi projeksiyonu |
 | `src/Diten.Platform.Application/Features/WorkAggregation/WorkAggregationModels.cs` | DL-3 | yalnız T-12 kararıyla: `WorkItemActor` eklemeli `RoleIds` (varsayılan boş) |
@@ -262,6 +323,10 @@ Tümü `services/Diten.Platform/**` (bizim alanımız). Dosya, ilk dokunan dilim
 DL-6 (isteğe bağlı, ayrı onay): `frontend/Diten.Web/Views/Platform/Workflow/Designer.cshtml`,
 `frontend/Diten.Web/wwwroot/assets/js/Platform/Workflow/designer-page.js`,
 `frontend/Diten.Web/Resources/Views/Platform/Workflow/WorkflowIndex.{en,tr}.resx` (dil kapsamı karar T-11).
+r3 (F-10, CT kararı): `frontend/Diten.Web/Views/Platform/Workflow/VisualDesigner.cshtml` ve
+`frontend/Diten.Web/wwwroot/assets/js/Platform/Workflow/visual-designer-page.js` de DL-6 kapsamındadır, **yalnız tür kısıtı için** (v2
+metni seçiliyken tür listesinde yalnız `approval`; yeni v2 alanı bu ekrana eklenmez). Ölçüm: iki ekran da `review` ve `task` sunuyor ve
+seçenek etiketleri hardcoded (`Designer.cshtml:143-147`, `VisualDesigner.cshtml:114-118`); dokunulan satırlar resx'e taşınır (AC-39).
 
 **Tüketilir, değiştirilmez** (değişiklik gerekirse XMC-001 sorusu): `src/Diten.Platform.Application/Contracts/ILineManagerResolver.cs`,
 `src/Diten.Platform.Application/Features/OrganizationSeats/LineManagerResolver.cs` (`:n` için karar T-3),
@@ -320,8 +385,15 @@ DL-6 (isteğe bağlı, ayrı onay): `frontend/Diten.Web/Views/Platform/Workflow/
     (CT önerisi; v1 çıplak kimliği kabul etmeye devam eder, `WorkflowCandidateResolver.cs:63`).
   - Her adımda en az bir aday belirteci (r2, F-5): adayı boş adım → 400; v2'de istek adayı geri düşüşü oluşmaz (§8.1.1).
   - `sla.escalationPrincipalIds`: yalnız `user:` ve `position:` (r2, F-5); `role:`, `manager:` ve çıplak kimlik → 400.
-  - `decision` ile `role:` aynı adımda → 400 (T-16); `quorum` için statik üst sınır denetimi §8.6.1 (F-15).
+  - `decision` ile `role:` aynı adımda → 400 (BB-1); `quorum` için statik üst sınır denetimi §8.6.1 (F-15); yalnız `user:` belirteçli
+    aday başına görevli adımda tekil kullanıcı sayısı > 32 → 400 (r3, F-6).
   - Kod tekilliği: aşama içinde adım kodu, tanımda aşama kodu tekil (v1'de denetlenmiyor; v2'de 400).
+- **Kök `schemaVersion` eşitliği (CT kararı r3, F-10).** v2 yayınında tanım JSON'unun kökündeki `schemaVersion` zorunludur ve istekteki
+  `SchemaVersion` ile ordinal eşittir (ikisi de `workflow_schema_v2`); değilse 400 `WORKFLOW_DEFINITION_SCHEMA_INVALID` (yol
+  `$.schemaVersion`). Ters durum: istek v2 değil ama kök `workflow_schema_v2` → 400. Kökte başka her değer ya da kök alanının yokluğu
+  v1'de bugünkü gibi serbesttir. Ölçüm: tasarım ekranı iki metni iki ayrı alandan okur ve eşitliği bugün denetlenmiyor
+  (`designer-page.js:268`, `:338-344`).
+- Kabul edilen alanlar dilim başına büyür (§8.1.2, F-4). Yukarıdaki liste bütün dilimler teslim edildikten sonraki kümedir.
 - v1 okuyucu değişmez: geçersiz JSON boş plan, tanınmayan alan yok sayılır (`WorkflowDefinitionRuntimePlan.cs:93-96`, `:154-170`).
 
 #### 8.1.1 Aday dili (F-5)
@@ -338,22 +410,62 @@ DL-6 (isteğe bağlı, ayrı onay): `frontend/Diten.Web/Views/Platform/Workflow/
   `V1`'de `role:x` / `manager:requester` bugünkü gibi çıplak kimliktir (`WorkflowCandidateResolver.cs:63`); anlamı değişmez.
 - v2 tanımda istek adayları görev adaylarını hiçbir zaman belirlemez. v2 yayını adayı boş adımı reddettiği için geri düşüş yolu oluşmaz.
   İstekteki `candidatePrincipalIds` bugünkü kuralla yok sayılır; parmak izi kuralı değişmez.
-- Eskalasyon kurallarının (`SlaEscalationRule`) tanımın `sla` alanından mı yoksa başka bir kaynaktan mı üretildiği **ölçülmedi**. Kaynak
-  ne olursa olsun eskalasyon adayları `V1` diliyle çözülür.
+- Eskalasyon kurallarının (`SlaEscalationRule`) kaynağı r3'te ölçüldü (F-11): yayın tanımın `sla` alanından üretir, bağımsız kural ucu
+  da yazabilir (§8.6.4). Kaynak ne olursa olsun eskalasyon adayları `V1` diliyle çözülür.
+
+#### 8.1.2 Dilim başına izinli küme (CT kararı r3, F-4; fail-closed)
+
+v2 doğrulayıcısı yalnız ana dala **teslim edilmiş** dilimlerin alanlarını kabul eder. Henüz teslim edilmemiş dilimin alanı, öneki ya da
+biçimi 400 `WORKFLOW_DEFINITION_SCHEMA_INVALID` alır (yanıtta JSON yolu). Böylece hiçbir sürüm, çalışma zamanının henüz uygulamadığı bir
+kuralla yayımlanamaz; sonradan gelen dilim, önceden yayımlanmış bir sürümün anlamını değiştirmez (o sürüm yeni alanı içeremez).
+
+| Dilim | Kümeye eklenen |
+|---|---|
+| DL-1 | kök, aşama ve adım alanları (`decision` ve `when` hariç); `type: approval`; `assignment`; `requirements`; `sla`; kök `schemaVersion` eşitliği; önekler `user:`, `position:` |
+| DL-2 | `manager:requester`; `manager:requester:{n}` (n > 1 yalnız T-3 "evet" ise; değilse yalnız `manager:requester` ve `manager:requester:1`) |
+| DL-3 | `role:{kod}` |
+| DL-4 | `when` |
+| DL-5 | `decision` (`mode`, `quorum`), `quorum` statik denetimi (F-15) ve m ≤ 32 statik denetimi (F-6) |
+
+- Küme bir kod sabitidir; ayar ya da özellik bayrağı yoktur. Dilim, kümeyi kendi çalışma zamanı koduyla **aynı değişiklikte**
+  genişletir; çalışma zamanı olmadan alan açılmaz.
+- `decision` ile `role:` aynı adımda 400 kuralı (BB-1), ikisinin de teslim edildiği dilimde (DL-3 ile DL-5'ten sonra gelen) ölçülür;
+  ondan önce alanlardan biri zaten 400 alır.
+- Kanıt: AC-47 (her dilim kabulünde iki test: "bu dilimin alanı artık kabul" ve "teslim edilmemiş alan hâlâ 400"), S-47.
 
 ### 8.2 Başlatma bağlamı (DL-1)
 
-- İstek alanı `context` (CT önerisi ad; mevcut `displayContext` ile karışmasın diye `routingContext` seçeneği karar T-5). Biçim:
+- İstek alanı `context` (CT önerisi ad; mevcut `displayContext` ile karışmasın diye `routingContext` seçeneği karar T-5). Yalnız
+  güvenilir başlatmada kabul edilir (r3, F-8). Biçim:
   `{ "amount": { "value": "5000.00", "currency": "EUR" }, "attributes": { "<anahtar>": <metin | sayı-metni | bool> } }`.
 - Sınırlar (CT önerisi): tutar ondalık metin (`decimal`, değişmez kültür, en fazla 18 basamak / 4 ondalık; kayan nokta yok); para birimi
   ISO 4217 üç büyük harf; en fazla 32 öznitelik; anahtar `^[a-z][a-zA-Z0-9_]{0,63}$`; metin en fazla 256; tüm bağlam en fazla 8 KB.
   İhlal → 400 `WORKFLOW_CONTEXT_INVALID`, hiçbir şey yazılmaz.
+- **Genel başlatma (CT kararı r3, F-8; AA-14'ün sıkı okuması).** `POST api/v1/workflow/instances` bağlam kabul etmez. Dolu `context`
+  (boş nesne dahil; yalnız alanın yokluğu ya da `null` kabul) 400 `WORKFLOW_CONTEXT_REQUIRES_TRUSTED_START` alır (ad CT önerisi).
+  - Denetim doğrulayıcıdadır (`StartWorkflowInstanceValidator`): şablon okunmadan, anahtar tekrarı aranmadan ve hiçbir yazmadan önce.
+  - Gerekçe: genel başlatmada bağlam talep edenin kendi beyanıdır; saklanırsa kaynağını taşımadan ileride güvenilir veri sanılabilir.
+  - `StartWorkflowInstanceRequest`'e alan yalnız bu reddi yapabilmek için eklenir; bugün bilinmeyen gövde alanı sessizce yok sayılır.
+- **Güvenilir ayrıştırıcı (CT kararı r3, F-5).** Güvenilir başlatma gövdesi `TrustedWorkflowConsumerRequestParser` ile okunur. Bugün
+  10 anahtarlık kapalı kümenin dışındaki her anahtar ve tekrarlanan anahtar 400 `WORKFLOW_TRUSTED_START_INVALID` alır
+  (`TrustedWorkflowConsumerRequestParser.cs:7-19`, `:206-212`; `TrustedWorkflowConsumerRequestExecutor.cs:307-309`). Değişiklik:
+  - `StartProperties` kümesine `context` eklenir. Alan yoksa ya da `null` ise `Context = null` olur; eski istek aynen bağlanır.
+  - `context` bir nesnedir ve yalnız `amount` ve `attributes` anahtarlarını taşır. `amount` nesnesi tam olarak `value` (JSON metni) ve
+    `currency` (JSON metni) taşır. `attributes` değerleri yalnız JSON metni ya da `true` / `false`'tur; JSON sayısı, `null`, dizi ve iç
+    nesne yoktur (sayı metin olarak gelir; kayan nokta yolu kapanır). Tekrarlanan anahtar her düzeyde reddedilir.
+  - Ham `context` öğesinin UTF-8 uzunluğu en fazla 8 KB'dir (8192 bayt). Gövde sınırı 32 KB
+    (`TrustedWorkflowConsumerRequestExecutor.cs:15`) ve `MaxDepth = 8` (ayrıştırıcı `:198`) değişmez; `context` en fazla 3 düzey ekler.
+  - Biçim ve tür ihlali ayrıştırıcıda bugünkü 400 `WORKFLOW_TRUSTED_START_INVALID`'i alır. İçerik kuralları (basamak, ISO 4217, anahtar
+    deseni, sayılar, kanonik 8 KB) uygulama katmanında 400 `WORKFLOW_CONTEXT_INVALID` alır. İkisi de yönlendirmeden ve her yazmadan
+    önce.
+  - Öteki `TryParse*` yöntemleri ve kümeleri değişmez.
 - Kanonik biçim: anahtarlar sıralı, tutar normalize (sondaki sıfırlar atılmış), UTF-8. `RoutingContextHash` = sha256(kanonik).
 - Değişmezlik: örneği güncelleyen hiçbir yol `RoutingContext`'i yazmaz (mimari testi, AC-7).
-- Parmak izi (U-4): bağlam **verilmezse** iki parmak izi de bugünkü baytlarla aynı kalır (`StartWorkflowInstanceHandler.cs:767-789`
-  "generic-start-v1"; `WorkflowInstanceStartCoordinator.cs:697-715` "fingerprint:v2:declared"); bağlam verilirse olgu listesine
-  `RoutingContextHash` eklenir ve yeni etiket yazılır (CT önerisi: `generic-start-v2-context`, `fingerprint:v3:context`). Böylece §17
-  DL-2'nin tekrar sözleşmesi ve eski anahtarların tekrarı değişmez.
+- Parmak izi (U-4): genel başlatmanın parmak izi (`StartWorkflowInstanceHandler.cs:767-789`, "generic-start-v1") hiçbir durumda
+  değişmez, çünkü genel başlatma bağlam kabul etmez (r3, F-8). Güvenilir başlatmada bağlam **verilmezse** parmak izi bugünkü baytlarla
+  aynı kalır (`WorkflowInstanceStartCoordinator.cs:697-715`, "fingerprint:v2:declared"); bağlam verilirse olgu listesine
+  `RoutingContextHash` eklenir ve yeni etiket yazılır (CT önerisi: `fingerprint:v3:context`). Böylece §17 DL-2'nin tekrar sözleşmesi ve
+  eski anahtarların tekrarı değişmez.
 - Kişisel veri: bağlam iş verisidir; denetim kaydına ve geçiş günlüğüne **değer yazılmaz**, yalnız özet ve anahtar adları (§21).
 - Okuma (F-16, T-5): bağlam değerleri hiçbir API yanıtında dönmez; `GET instances/{id}` yalnız `routingContextHash` ve anahtar adlarını
   döner. Değerler yalnız koşul değerlendirmesi için saklanır; `instances.view` sahibi iş verisini (tutar, öznitelik) bu yoldan okuyamaz.
@@ -385,7 +497,7 @@ DL-6 (isteğe bağlı, ayrı onay): `frontend/Diten.Web/Views/Platform/Workflow/
 - Rol üyeleri listelenemez (AA-16: Auth'a yeni uç yok). Bu kabul edilmiş bir sınırdır: boş rolde başlatma reddedilmez, görev SLA /
   eskalasyona kadar bekler; rol adımında "en az bir uygun onaycı var mı" başlatmada denetlenemez. `role:` belirteci yalnız `decision`
   yazılmamış (tek görevli) adımda kullanılabilir. `decision` yazılmış (aday başına görevli) adımda `role:` yayında 400 alır, çünkü üyeler
-  sayılamaz (CT okuması, T-16). Rol adımı "rolündeki herkes, ilk yanıtlayan" anlamındadır (D-27 a): ilk onay da ilk ret de adımı belirler
+  sayılamaz (BB-1; T-16 kapandı). Rol adımı "rolündeki herkes, ilk yanıtlayan" anlamındadır (D-27 a): ilk onay da ilk ret de adımı belirler
   (bugünkü tek görev davranışı).
 - **Rol adımının alanları (F-7).**
   - Anlık görüntü: `CandidatePrincipalIds` adımın kullanıcı adaylarıdır (`user:`, `position:`, `manager:` çözümü); yalnız rolden oluşan
@@ -427,9 +539,22 @@ DL-6 (isteğe bağlı, ayrı onay): `frontend/Diten.Web/Views/Platform/Workflow/
   - Gerekçe: genel başlatmada bağlam, talep edenin kendi isteğidir. Düşük tutar yazarak eşik adımını atlatabilir; SoD bunu kapatmaz.
     Güvenilir başlatmada bağlamı tüketici servis kendi kaydından üretir.
   - Yayında `when` serbesttir. Tanım yalnız güvenilir tüketiciyle kullanılabilir hale gelir.
-- `amount` karşılaştırması `decimal` ile yapılır; koşulda `currency` zorunludur. Bağlamın para birimi farklıysa başlatma 400
-  `WORKFLOW_CONTEXT_CURRENCY_MISMATCH` alır, hiçbir şey yazılmaz. Çeviri yapılmaz (U-4).
-- Koşulun okuduğu alan bağlamda yoksa başlatma 400 `WORKFLOW_CONTEXT_INVALID` alır (CT önerisi: sessiz atlama yok; karar T-6).
+- `amount` karşılaştırması `decimal` ile yapılır; koşulda `currency` zorunludur. Çeviri yapılmaz (U-4).
+- **Başlatmada statik denetim (CT kararı r3, F-2).** Güvenilir başlatma, etkin v2 sürümünün **bütün** adımlarındaki `when` alanlarını
+  bağlama karşı denetler; yalnız ilk adımı değil. Denetim koşulun sonucunu değil, değerlendirilebilirliğini ölçer:
+  - okunan alan bağlamda var mı (`amount` ya da `attributes.<anahtar>`); yoksa 400 `WORKFLOW_CONTEXT_INVALID` (sessiz atlama yok);
+  - `amount` koşulunda bağlamın para birimi koşulunkiyle aynı mı; değilse 400 `WORKFLOW_CONTEXT_CURRENCY_MISMATCH`;
+  - tür uyuyor mu: `gt`, `gte`, `lt`, `lte` yalnız `amount`'u ya da değişmez kültürde `decimal`'e çevrilebilen öznitelik metnini okur;
+    `eq` ve `in` aynı türde karşılaştırır (metin ile metin, bool ile bool); uymazsa 400 `WORKFLOW_CONTEXT_INVALID`;
+  - tanımda `when` varken bağlam hiç verilmemişse 400 `WORKFLOW_CONTEXT_INVALID`.
+  - Denetim §8.5.1 sırasında rezervasyondan önce yapılır; hiçbir belge yazılmaz; aynı anahtarın tekrarı aynı 400'ü alır.
+- **Ara adımda değerlendirme hatası (CT kararı r3, F-2; fail-closed).** Bağlam ve sürüm değişmediği için statik denetimden geçmiş bir
+  örnekte ara adım değerlendirmesi hata vermemelidir. Yine de verirse (bozuk belge, kod hatası):
+  - adımı tamamlayan onay 409 `WORKFLOW_CONDITION_EVALUATION_FAILED` alır (ad CT önerisi); karar alınmaz, hiçbir şey yazılmaz;
+  - görev açık kalır; sonraki adım ne atlanır ne açılır;
+  - bu, bugünkü D2 "onay alınmaz, adım ilerlemez" yolunun (`WorkflowTaskTransitionSupport.cs:216-227`) eşidir; örnek SLA / zaman aşımı
+    ya da iptalle kapanır.
+  - Ret ve adımı bitirmeyen onay sonraki adımı değerlendirmez; etkilenmez.
 - Değerlendirme adım açılırken yapılır. Bağlam değişmediği için sonuç deterministiktir. Tutmayan adım açılmaz; yerine `StepSkipped`
   satırı yazılır (Comment `step_skipped:condition:{stage}/{step}`) ve sıradaki adıma geçilir. Hepsi aynı Platform işleminde olur; satır
   sırası §8.6.7'dedir.
@@ -442,13 +567,14 @@ DL-6 (isteğe bağlı, ayrı onay): `frontend/Diten.Web/Views/Platform/Workflow/
 Güvenilir başlatma (`WorkflowInstanceStartCoordinator`) şu sırayla çalışır:
 
 1. Şablon ve etkin sürüm okunur (bugünkü `:100-109`).
-2. Bağlam doğrulanır (§8.2). İhlal 400 alır, yazma olmaz.
+2. Bağlam doğrulanır (§8.2). Ardından bütün adımların `when` alanları bağlama karşı statik denetlenir (§8.5, r3 F-2). İhlal 400
+   alır, yazma olmaz.
 3. Koşullar değerlendirilir ve ilk uygulanabilir adım bulunur. Bulunamazsa 409 `WORKFLOW_NO_APPLICABLE_STEP` döner.
    - Bu değerlendirme **rezervasyondan önce** yapılır; hiçbir belge yazılmaz.
    - Bağlam ve sürüm değişmediği için aynı anahtarın her tekrarı aynı 409'u alır.
    - MDM'nin 409'u karantinaya alması (koordinatör yorumu `:739-741`) bu durumda doğru sonuçtur: istek bu tanımla hiçbir zaman yürümez.
 4. İlk uygulanabilir adımın adayları çözülür (bugünkü `:111-165`; ilk adımın yerine bu adım). Yönetici kökü boşsa 409 burada döner
-   (AC-12).
+   (AC-12). Aday başına görevli adımda m > 32 ise 400 `WORKFLOW_STEP_TOO_MANY_CANDIDATES` de burada döner (r3, F-6).
 5. Rezervasyon yapılır (`:216`). `CurrentStage` / `CurrentStep` ilk uygulanabilir adımdır (`:196-197`).
 
 **Satırlar.**
@@ -492,8 +618,9 @@ Güvenilir başlatma (`WorkflowInstanceStartCoordinator`) şu sırayla çalış�
   - `decision.mode: any`: kota 1.
   - `decision.mode: all`: kota, adım açılırken çözülen uygun aday sayısı m'dir (`StepQuorum = m`).
   - `decision.mode: quorum` + `decision.quorum: n` (2 ≤ n ≤ 32): kota n.
-  - CT okuması (T-16): AA-15, `any` için "bütün adaylar reddedince ret" der. Bu kural tek ortak görevde ölçülemez, çünkü görev ilk retle
-    kapanır. Bu yüzden açık `any` aday başına görev açar; `decision` yazılmamış adım ise bugünkü tek görevdir.
+  - BB-1 (sahip kararı, 2026-12-02; T-16 kapandı): açık `any` aday başına görev açar; biri onaylarsa geçer, bütün adaylar reddedince
+    ret. `decision` yazılmamış adım bugünkü tek görevdir. Gerekçe: AA-15'in `any` kuralı tek ortak görevde ölçülemez, çünkü görev ilk
+    retle kapanır.
 - **Aday başına görev nasıl açılır.** Her uygun aday için bir `ApprovalTask` ve tek adaylı bir `RuntimeAssignmentSnapshot` açılır;
   hepsi aynı yeni `StepRunId`'yi taşır.
   - Tekilleştirme bugünkü `CanonicalPrincipal` + `Distinct` kuralıyla yapılır (`WorkflowCandidateResolver.cs:85-90`); başlatan
@@ -503,6 +630,13 @@ Güvenilir başlatma (`WorkflowInstanceStartCoordinator`) şu sırayla çalış�
 - **`role:` belirteci** aday başına görevli adımda kullanılamaz, çünkü üyeler sayılamaz (AA-16). Yayında 400 alır (§8.4).
 - **Uygun aday kotadan azsa** (`any` için 0, `quorum` için n'den az): 409 `WORKFLOW_NO_ELIGIBLE_APPROVER`, hiçbir şey yazılmaz.
   Başlatmada bu yanıt rezervasyondan önce verilir. Ara adımda onay alınmaz (bugünkü D2 yolu, `:216-227`).
+- **Aday üst sınırı (CT kararı r3, F-6).** Aday başına görevli adımda (`all`, `any`, `quorum`) tekilleştirilmiş ve başlatanı çıkarılmış
+  uygun aday sayısı m en fazla 32'dir. Gerekçe: tek işlem m görev + m anlık görüntü + m günlük satırı yazar ve m eşzamanlı karar aynı
+  örnek sürümünde sıraya girer (§8.6.3).
+  - Başlatmada m > 32 → 400 `WORKFLOW_STEP_TOO_MANY_CANDIDATES` (ad CT önerisi), rezervasyondan önce, hiçbir şey yazılmaz.
+  - Ara adımda m > 32 → onay 409 aynı kod; onay alınmaz, adım ilerlemez (D2 yolu).
+  - Yayında yalnız `user:` belirteçli adımda tekil kullanıcı sayısı > 32 → 400 `WORKFLOW_DEFINITION_SCHEMA_INVALID`.
+  - `decision` yazılmamış (tek görevli) adım bu sınırdan etkilenmez; bugünkü kurallar kalır.
 - **Yayında statik denetim (F-15).** Adımın bütün belirteçleri `user:` ise ve tekil kullanıcı sayısı n'den azsa (`quorum`) yayın 400
   `WORKFLOW_DEFINITION_SCHEMA_INVALID` alır.
   - `position:` / `manager:` belirteçli adımda kişi sayısı yayında bilinemez. Bu **açıkça kabul edildi**: çalışma zamanında 409 döner.
@@ -560,12 +694,31 @@ Güvenilir başlatma (`WorkflowInstanceStartCoordinator`) şu sırayla çalış�
   `Conflict` döner, yeni deneme başlar. Gerçekten okunamıyorsa 503 kalır.
 - **Üç deneme sonunda** hâlâ çakışma varsa 409 `WORKFLOW_TRANSITION_CONFLICT` döner; hiçbir şey yazılmamıştır. Sessiz üzerine yazma
   yoktur.
+- **m eşzamanlı karar (r3, F-6).** Aynı koşuda m (≤ 32) karar aynı anda gelirse kararlar örnek sürümünde sıraya girer; her istek en
+  fazla 3 deneme yapar. Beklenen sonuç:
+  - her yanıt 200, 409 `WORKFLOW_TRANSITION_CONFLICT` (hiçbir şey yazılmadan) ya da adım o arada kapandıysa 409
+    `WORKFLOW_TASK_INVALID_STATE`'tir; 500 ve 503 yoktur;
+  - kayıtlı karar sayısı 200 sayısına eşittir; adım tam bir kez tamamlanır ya da reddedilir (K-3 kota sayımı tutar);
+  - 409 `WORKFLOW_TRANSITION_CONFLICT` alan istemci aynı anahtarla yeniden gönderir (AC-29 e).
 - **`StepRunId`'siz görev** (v1 ve tek görevli adım): bugünkü yol aynen kalır (kaybeden 409 alır, yeniden deneme yok).
 
 #### 8.6.4 SLA, eskalasyon ve zaman aşımı (F-3, F-8)
 
 - **SLA.** Her görevin kendi `DueAt` alanı vardır; adım açılırken hepsine aynı değer yazılır. Kural adım başınadır
   (`RunWorkflowEscalationsHandler.cs`, `FindForStepAsync`). Eskalasyon taraması kapalı kardeşi taramaz (bugünkü durum filtresi).
+- **SLA kurallarının kaynağı ve ömrü (r3, F-11; ölçüm; FU05 değiştirmez).**
+  - Kurallar yayında tanımın `sla` alanından üretilir. Her yayında şablonun **bütün** kuralları pasifleştirilir ve yeni sürümün
+    adımlarından yeniden yazılır (`PublishWorkflowDefinitionHandler.cs:177-203`, `DeactivateRulesForTemplateAsync`). Kural sürüm
+    kimliği taşımaz; anahtarı şablon + aşama kodu + adım kodudur. Tarama kuralı görev başına o anda okur
+    (`RunWorkflowEscalationsHandler.cs:229-242`); eşikler görevin adım açılırken yazılan `DueAt`'ine göre hesaplanır.
+  - Sonuç 1: yeni bir yayın, eski sürümle açılmış ve hâlâ açık örneklerin SLA'sını da değiştirir. Adım kodu yeni sürümde yoksa ya da
+    `sla` kaldırıldıysa eski örneğin görevleri eskale olmaz ve zaman aşımına uğramaz. `WorkflowSlaLookReset` görevleri yeniden
+    taramaya açar (`PublishWorkflowDefinitionHandler.cs:201-203`). Bu bugünkü davranıştır; AC-34 (d)/(e) ve AC-44 (e) bunu sabitler.
+  - Sonuç 2: bağımsız kural ucu (`CreateSlaEscalationRuleHandler.cs:56-81`) v2 denetiminden geçmez; `role:`, `manager:` ya da çıplak
+    kimlikli eskalasyon adayı yazabilir. Eskalasyon adayları her zaman `V1` diliyle çözülür (§8.1.1): `role:x` çıplak metin kalır ve
+    gerçek bir kullanıcı kimliğiyle eşleşmez (fail-closed: karar veren olmaz, görev zaman aşımıyla kapanır). Bu uçla yazılan kural bir
+    sonraki yayında pasifleşir.
+  - FU05 bu iki gerçeği değiştirmez (§2.2). Sürüme bağlı SLA kuralı gerekirse ayrı takip işidir (§20).
 - **Eskalasyon adayı kısıtı (F-8, "bir kişi bir oy").** Paralel görevin eskalasyon adayları başlatan çıkarıldıktan sonra (`:320`) bir
   kez daha süzülür: aynı `StepRunId`'deki **başka** bir görevin anlık görüntüsünde aday olan ya da o görevi karara bağlamış
   (`ActionedBy`) kişiler çıkarılır.
@@ -576,13 +729,13 @@ Güvenilir başlatma (`WorkflowInstanceStartCoordinator`) şu sırayla çalış�
   - Adımı bitirmeyen bir karardan sonra açık kardeşlerden biri `Escalated` ise örnek `Escalated` kalır; değilse `Active` olur. Karar
     satırının `ToStatus` alanı bu değerdir.
   - Adım bitince sonraki adım için örnek `Active` olur (bugünkü davranış).
-- **Zaman aşımı (T-14 CT önerisi, fail-closed).** Bu, bugünkü anlamın paralel karşılığıdır.
+- **Zaman aşımı (BB-2, sahip kararı; T-14 kapandı; fail-closed).** Bu, bugünkü anlamın paralel karşılığıdır.
   - Bir paralel görev zaman aşımına uğrayınca görev `TimedOut`, örnek `TimedOut` olur (bugünkü `:288-293`).
   - Açık kardeşler aynı işlemde `Cancelled` / `WORKFLOW_STEP_CLOSED` olur. Satır sırası §8.6.7'dedir: kardeş satırları önce,
     `Timeout` satırı en son.
   - Aynı `DueAt`'i taşıyan kardeşler aynı taramaya düşer. İlki örneği kapatır; sonrakiler kapalı örnek nedeniyle atlanır (bugünkü
     "stray" yolu).
-  - Sahip alternatifi seçerse (görev kapanır ve imkânsızlık kuralı uygulanır) §8.6.2 ve AC-44 değişir. T-14 DL-5'in kapısıdır.
+  - Alternatif (görev kapanır ve imkânsızlık kuralı uygulanır) BB-2 ile düştü.
 
 #### 8.6.5 İptal, delege ve güvenilir tüketici sözleşmesi (F-6)
 
@@ -597,19 +750,38 @@ Güvenilir başlatma (`WorkflowInstanceStartCoordinator`) şu sırayla çalış�
     (`GetTrustedWorkflowStartResultHandler.cs:67-91`) biçim değiştirmez; bu görevi döner.
   - Tekrar ve kurtarma, v2 örneğinde ilk görevi `GetFirstByInstanceIdAsync` ile değil `InitialApprovalTaskId` ile okur
     (`StartWorkflowInstanceHandler.cs:386`, `:572`, `:739`); "ilk" sırası paralel adımda belirsizdir. v1 yolu aynen kalır.
-- **Güvenilir iptal ve preflight** (`TrustedWorkflowCancellationCoordinator.cs:31-200`, `GetTrustedWorkflowCancellationPreflightHandler`).
-  İstek bugünkü gibi tek `ApprovalTaskId`, `ExpectedApprovalTaskVersion` ve `ExpectedWorkflowInstanceVersion` taşır; sözleşme
-  değişmez.
-  - Paralel adımda kabul koşulları: verilen görev açıktır (`WaitingApproval` / `WaitingEvidence`); hiç eskale olmamıştır; örneğin
-    **geçerli** `StepRunId`'sine aittir; adım koşusunun hiçbir açık kardeşi eskale olmamıştır. Son koşul, bugünkü "eskale olmuş görev
-    iptal edilmez" kuralının (`:52-54`) adım geneline taşınmasıdır.
-  - İptal: verilen görev, bütün açık kardeşler ve örnek tek işlemde kapanır. Kardeş satırları önce, istek sahibinin `Cancel` satırı en
-    son yazılır.
-  - Koşullar karşılanmazsa bugünkü yanıtlar döner: preflight 404, iptal 409.
-- **Sınırlama (açıkça kabul edildi).** Tüketicinin bildiği görev (genellikle ilk görev) karara bağlanmışsa, örneğin ilk aday onaylamış
-  ve ötekiler açıksa, bu kimlikle preflight 404 ve iptal 409 alır. Tüketici başka bir görev kimliği bilmez.
-  - Bugün Treasury / MDM / TimeEntry / Tasks tanımları v1'dir ve paralel adım kullanmaz; etkisi yoktur.
-  - v2 paralel tanıma geçen tüketici bunu kendi paketinde ele alır (§20).
+- **Güvenilir iptal ve preflight** (`TrustedWorkflowCancellationCoordinator.cs:31-360`, `GetTrustedWorkflowCancellationPreflightHandler`).
+  İstek bugünkü gibi tek `ApprovalTaskId`, `ExpectedApprovalTaskVersion` ve `ExpectedWorkflowInstanceVersion` taşır; istek ve yanıt
+  biçimi değişmez.
+  - **v1 örnek** (sürümün `DefinitionSchemaLevel` değeri boş): bugünkü kurallar aynen kalır (`:41-59`, `:115-121`). Bilinen görev
+    karara bağlanmışsa preflight 404, iptal 409 (CT kararı r3: §2.3 kural 1; v1 örnek paralel adım taşımaz).
+  - **v2 örnek: örnek düzeyinde çözüm (BB-3, sahip kararı; T-17 kapandı).** İptal, tüketicinin bildiği görevden bağımsız olarak örneği
+    ve bütün açık görevleri kapatır. Koordinatör örneğin sürümünü (`TemplateVersionId`) okuyarak v1 / v2 ayrımını yapar. Kabul
+    koşulları (preflight ve iptal aynı):
+    - grafik tam eşleşir (`IsExactGraph`, `:319-332`): bilinen görev bu örneğe aittir. Bilinen görevin durumu **koşul değildir**; açık,
+      `Approved` ya da adımı bitirmeyen retle `Rejected` olabilir;
+    - örnek `Active`'tir (bugünkü kural; `Escalated`, `Pending` ve terminal örnek reddedilir);
+    - örneğin en az bir açık görevi vardır ve açık görevlerin hiçbiri eskale olmamıştır. Bugünkü "eskale olmuş görev iptal edilmez"
+      kuralı (`:52-54`) örneğin açık görevlerine taşınır;
+    - iptalde ayrıca `ExpectedWorkflowInstanceVersion` örnek sürümüne, `ExpectedApprovalTaskVersion` bilinen görevin sürümüne eşittir.
+      Bu bugünkü iyimser kilittir; karara bağlanmış görevin sürümü sabit kalır ve tüketici değeri preflight'tan alır.
+    - Koşul karşılanmazsa bugünkü yanıtlar döner: preflight 404, iptal 409.
+  - **Preflight yanıtı.** Alanlar bugünkü gibi bilinen görevin değerlerini taşır; `TaskStatus` karara bağlanmış görevde `Approved` ya da
+    `Rejected` olabilir. Tüketicilerin bu alanı nasıl okuduğu ölçülmedi (§19.3); bugünkü tüketici tanımları v1'dir.
+  - **Kapanış görevi (CT kararı r3).** Bilinen görev açıksa kapanış görevi odur (bugünkü yol). Değilse örneğin açık görevlerinden görev
+    kimliğinin ordinal sırasında ilkidir. Tek işlemde:
+    - öteki açık görevler `Cancelled` / `WORKFLOW_STEP_CLOSED` olur; satırları önce yazılır (§8.6.7);
+    - kapanış görevi istek sahibinin aktörü ve gerekçesiyle `Cancelled` olur; örnek `Cancelled` olur;
+    - istek sahibinin `Cancel` satırı (anahtar, `Comment`, parmak izi `EvidenceRef`) kapanış görevine yazılır ve **son** satırdır.
+    - Böylece K-6'nın "kapatan satırın görevi `Cancelled`" kuralı (kanıt `:341-347`) ve iptal kanıtının "görev `Cancelled`, satır bu
+      görevde" kuralı (`:279-291`) değişmeden tutar.
+  - **Tekrar (CT kararı r3).** v2 örnekte tekrar araması görev kimliğiyle değil örnek düzeyinde yapılır: örneğin günlüğünde
+    `Action = Cancel` ve `IdempotencyKey` = istek anahtarı olan satır. Kardeş satırlarının anahtarı `{anahtar}:closed:{görevId}`
+    biçimindedir; çakışmaz. Okuma, kanıt handler'ının kullandığı `ListByInstanceIdAsync`'tir; yeni depo yöntemi ve indeks yok. Parmak
+    izi karşılaştırması (`:288`) değişmez. Bugünkü `FindByIdempotencyAsync(request.ApprovalTaskId, …)` (`:105-109`, `:217-221`,
+    `:237-241`) v1 yolunda kalır.
+  - **İptal kanıtı.** `TrustedWorkflowCancellationEvidence.ApprovalTaskId` ve görev sürümü kapanış görevininkidir. Bilinen görev açıksa
+    bugünkü gibi aynıdır; karara bağlanmışsa farklıdır. Biçim değişmez. Tüketicinin bu farkı işlemesi kendi paketidir (§20).
 
 #### 8.6.6 Güvenilir terminal kanıtı: kurallar (F-1)
 
@@ -630,12 +802,27 @@ yeşil kalır).
   - (b) **Adımı bitirmeyen ret.** Bu bir `Reject` satırıdır ve şunları sağlar: görevi `StepRunId` taşır; görev `Rejected`'dir;
     `CompletedAt` doludur; `ActionedBy` = `ActorId`; `ActionReasonCode` = `ReasonCode`; `ToState` = `Rejected`; `ToStatus` `Active` ya
     da `Escalated`'dir.
-- **K-3 — terminal görev ve örnek (`:139-158`): değişmez.** Approve için kotayı dolduran onayın görevi `Approved`'dir. Reject için
-  imkânsızlığı doğuran retin görevi `Rejected`'dir.
+- **K-3 — terminal görev ve örnek (`:142-161`).** Bugünkü alan denetimleri değişmez: Approve için kotayı dolduran onayın görevi
+  `Approved`'dir; Reject için imkânsızlığı doğuran retin görevi `Rejected`'dir.
+  - **Kota sayımı (CT kararı r3, F-1).** Terminal satırın görevi `StepRunId` taşıyorsa o koşunun (aynı `StepRunId`) bütün görevleri
+    okunur ve şunlar sağlanır; biri tutmazsa "inconsistent":
+    - koşunun her görevi aynı `StepDecisionMode` ve aynı `StepQuorum`'u taşır; `Any` için q = 1; `All` için q = m (koşunun görev
+      sayısı); `Quorum` için 2 ≤ q ≤ m;
+    - A = `Approved`, R = `Rejected`, C = `Cancelled` ve `ActionReasonCode = WORKFLOW_STEP_CLOSED` olan görev sayısıdır;
+      A + R + C = m (koşuda başka durumda görev yoktur);
+    - **Completed:** A = q. Kota dolduğu anda adım kapandığı için A q'yu aşamaz; A > q, kota dolduktan sonra yazılmış bir onaydır.
+    - **Rejected:** A + C = q − 1. İmkânsızlık, A + O < q olduğu ilk anda doğar: son retten önce A + C + 1 ≥ q, sonra A + C < q'dur.
+  - Örneğin önceki her aday başına görevli koşusu (adımı ilerlemiş koşu) için de aynı mod / q tutarlılığı, A + R + C = m ve A = q aranır.
+  - Örnekler: `quorum: 2`, 3 aday, onay–ret–onay → A = 2, R = 1, C = 0 (Completed); `all`, 3 aday, tek ret → A = 0, C = 2, q − 1 = 2
+    (Rejected); açık `any`, 3 ret → A = 0, C = 0, q − 1 = 0 (Rejected).
+  - `StepRunId` taşımayan terminal görevde bugünkü kural aynen kalır (sayım yok).
 - **K-4 — yeni kural.** Terminal örnekte, terminal satırın görevi `StepRunId` taşıyorsa uygulanır:
   - Açık görev yoktur.
   - Terminal adım koşusunun her görevi `Approved`, `Rejected` ya da `Cancelled`'dır (`ActionReasonCode` = `WORKFLOW_STEP_CLOSED`).
   - Her `Cancelled` kardeşin `Cancel` satırı vardır ve terminal satırdan önce gelir.
+  - Kardeş satırı §8.6.7'deki alanları taşır (CT kararı r3, F-12): `ReasonCode = WORKFLOW_STEP_CLOSED`; `ToState = Cancelled`;
+    `FromStatus` ile `ToStatus` eşit ve terminal olmayan örnek durumu; `ActorId` ile `ActorRef` eşit ve görevin `ActionedBy` değerine
+    eşit; görevin `ActionReasonCode = WORKFLOW_STEP_CLOSED` ve `CompletedAt` dolu.
   - Bu kuralın ihlali "inconsistent" yanıtını verir.
 - **K-5 — açık örnek (`:271-284`).**
   - `StepRunId`'siz görevde bugünkü kural geçerlidir: `tasks.Count(IsOpenTask) == 1`.
@@ -650,14 +837,29 @@ yeşil kalır).
   - `Approved` sayısı Approve satırı sayısına eşittir (bugünkü `:334`). `StepRunId`'li `Rejected` sayısı K-2 (b) satırı sayısına
     eşittir.
   - `decisionLogs` K-2'deki (a) ya da (b) türündendir. Açık görev yoktur (bugünkü kural).
+  - **Kota sayımı (CT kararı r3, F-1).** Kapatan satırın görevi `StepRunId` taşıyorsa o koşuda K-3'teki mod / q tutarlılığı aranır ve
+    C′ = kapatan işlemde kapanan görevler (kapatan görev, `Cancelled` ya da `TimedOut`, ve `WORKFLOW_STEP_CLOSED` gerekçeli kardeşler)
+    olmak üzere: A + R + C′ = m, A < q (kota dolsaydı adım ilerlerdi) ve A + C′ ≥ q (imkânsızlık doğsaydı adım reddedilirdi). Önceki
+    koşular için A = q. Kardeş satırları K-4'teki alanları taşır.
 
 #### 8.6.7 Aynı işlemde satır sırası (F-1, F-10)
 
 Bir Platform işleminde birden çok günlük satırı yazılıyorsa sıra numaraları ardışıktır ve satırlar şu sırayla yazılır:
 
-1. **Kardeş kapanış satırları.** Eylem `Cancel`, `ReasonCode` = `WORKFLOW_STEP_CLOSED`. Görev başına bir satır yazılır; sıra, görev
-   kimliğinin ordinal sırasıdır. Aktör kararı veren kişidir; zaman aşımında `SystemActor`'dır. `IdempotencyKey` =
-   `{anahtar}:closed:{görevId}`.
+1. **Kardeş kapanış satırları.** Görev başına bir satır yazılır; sıra, görev kimliğinin ordinal sırasıdır. Alanlar (CT kararı r3,
+   F-12; genel kural "State = görev, Status = örnek", `WorkflowTaskTransitionSupport.cs:834-837`):
+   - `Action = Cancel`; `ApprovalTaskId` = kapanan kardeş görev; `ReasonCode = WORKFLOW_STEP_CLOSED`.
+   - `FromState` = kardeşin önceki görev durumu (`WaitingApproval` / `WaitingEvidence`); `ToState = Cancelled`.
+   - `FromStatus` = `ToStatus` = örneğin işlem başındaki durumu (`Active` ya da `Escalated`). Örnek durumunu yalnız karar satırı
+     değiştirir; böylece kardeş satırı hiçbir zaman terminal örnek durumu taşımaz ve K-6'nın `MaxBy` kapatan satırı sanılmaz.
+   - `ActorId` = `ActorRef` = kararı veren kişi (zaman aşımında `SystemActor`, güvenilir iptalde istek sahibi). Kapanan görevde
+     `ActionedBy` aynı değer, `ActionReasonCode = WORKFLOW_STEP_CLOSED`, `CompletedAt` = işlem zamanı.
+   - `IdempotencyKey` = `{anahtar}:closed:{görevId}`; `{anahtar}` karar satırının anahtarıdır (zaman aşımında tarama anahtarı,
+     `RunWorkflowEscalationsHandler.cs:578-584`). `Comment` = `step_closed:{tetikleyenGörevId}`; `EvidenceRef` boş; `CorrelationId` ve
+     `CreatedAt` karar satırıyla aynı.
+   - Ölçüm: bugünkü güvenilir iptal satırı alanları ters kullanır (`FromState` / `ToState` örnek, `FromStatus` / `ToStatus` görev;
+     `TrustedWorkflowCancellationCoordinator.cs:173-176`). O satır değişmez; iki `To` değeri de `Cancelled` olduğu için K-6 tutar.
+     Güvenilir iptalin yazdığı kardeş satırları yukarıdaki genel kuralı izler.
 2. **Atlama satırları.** Eylem `StepSkipped`, tanım sırasıyla. `ApprovalTaskId` kararı tetikleyen görevdir. `IdempotencyKey` =
    `{anahtar}:skip:{aşama}/{adım}`. Bu biçim `ux_workflow_transition_logs_task_action_idempotency_active` ile çakışmaz.
 3. **Karar satırı.** `Approve`, `Reject`, `Cancel` ya da `Timeout`.
@@ -666,6 +868,12 @@ Bir Platform işleminde birden çok günlük satırı yazılıyorsa sıra numara
 
 Örneği bitiren işlemde 4. grup yoktur ve karar satırı son satırdır (K-1). Başlatmadaki sıra §8.5.1'dedir. Sıra numarası işlem içinde
 okunur (§8.6.3). Bugünkü tek görevli yolda 1. ve 2. grup boştur; yol aynı satırları aynı sırayla yazmaya devam eder.
+
+**Geçmiş sırası (CT kararı r3, F-12).** Sıra her işlemde aynıdır; ara adımda da değişmez (kardeş → atlama → karar → sonraki). Gerekçe:
+tek yazıcı yolu olur ve terminal işlemde K-1 için ayrı dal gerekmez. Sonuç: geçmişte (`GET instances/{id}/history`, `SequenceNo` sırası,
+`GetWorkflowInstanceHistoryHandler.cs:63`) kardeş kapanış ve atlama satırları tetikleyen karardan önce görünür. Aynı işlemin satırları
+aynı `CreatedAt` değerini taşır (`:116`). Motor satırlarında (`StepSkipped` ve `WORKFLOW_STEP_CLOSED` gerekçeli `Cancel`) geçmiş
+`Comment` döndürmez; `Start` satırıyla aynı kural (`:114`).
 
 #### 8.6.8 Görev Merkezi ve geçiş kapısı
 
@@ -707,20 +915,27 @@ resx); yeni sayfa, DataTable ya da partial yok → `golden_reference: none`, `da
 | `SchemaVersion` (yayın) | Evet | bugünkü kural (boş değil, ≤ 32); v2 için tam metin (§8.1) | 400 |
 | Tanım v2 alanları | — | §8.1 kapalı küme; tür `approval`; `assignment.mode` `candidate_principals`; önekler | 400 `WORKFLOW_DEFINITION_SCHEMA_INVALID` + JSON yolu |
 | `manager:requester:{n}` | — | n tam sayı, 1…3 (CT önerisi) | 400 |
-| `role:{kod}` | — | boş değil, Auth'ta çözülür; `all/quorum` ile aynı adımda değil | 400 / 503 |
+| `role:{kod}` | — | boş değil, Auth'ta çözülür; `decision` ile aynı adımda değil (BB-1) | 400 / 503 |
 | `decision.mode` / `decision.quorum` | — | `all`, `any` ya da `quorum`; `quorum` için 2 ≤ n ≤ 32 (CT önerisi üst sınır) | 400 |
 | `when` | — | §8.5 biçimi; `op` listesi; `in` için 1…32 değer; `amount` için `currency` zorunlu | 400 |
 | `context.amount.value` | koşul okuyorsa | ondalık metin, ≤ 18 basamak / 4 ondalık | 400 `WORKFLOW_CONTEXT_INVALID` |
 | `context.amount.currency` | tutar varsa | ISO 4217, 3 büyük harf; koşulla aynı | 400 `WORKFLOW_CONTEXT_CURRENCY_MISMATCH` |
 | `context.attributes` | Hayır | ≤ 32 anahtar, anahtar deseni, metin ≤ 256 | 400 |
 | `context` (tamamı) | Hayır | ≤ 8 KB kanonik | 400 |
-| v2 adım aday listesi | Evet (v2) | en az bir belirteç; `decision` ile `role:` birlikte değil (T-16) | 400 `WORKFLOW_DEFINITION_SCHEMA_INVALID` |
+| v2 adım aday listesi | Evet (v2) | en az bir belirteç; `decision` ile `role:` birlikte değil (BB-1) | 400 `WORKFLOW_DEFINITION_SCHEMA_INVALID` |
 | `sla.escalationPrincipalIds` (v2) | — | yalnız `user:` / `position:` (F-5) | 400 `WORKFLOW_DEFINITION_SCHEMA_INVALID` |
 | `decision.quorum` (statik) | — | adımın bütün belirteçleri `user:` ise n ≤ tekil kullanıcı sayısı (F-15); öteki belirteçlerde çalışma zamanında 409 | 400 / 409 |
 | `when` + genel başlatma | — | etkin v2 sürümünde `when` varsa genel başlatma reddedilir (AA-14) | 400 `WORKFLOW_CONDITION_REQUIRES_TRUSTED_START` |
+| `context` (genel başlatma) | — | dolu gelirse reddedilir; yokluk ya da `null` kabul (r3, F-8) | 400 `WORKFLOW_CONTEXT_REQUIRES_TRUSTED_START` |
+| `context` biçimi (güvenilir ayrıştırıcı) | — | kapalı iç içe biçim, değer türü, ham ≤ 8 KB (r3, F-5) | 400 `WORKFLOW_TRUSTED_START_INVALID` |
+| `when` × bağlam (güvenilir başlatma) | — | bütün adımlarda: alan var, para birimi aynı, tür uyar; `when` varken bağlam var (r3, F-2) | 400 `WORKFLOW_CONTEXT_INVALID` / `WORKFLOW_CONTEXT_CURRENCY_MISMATCH` |
+| aday başına görevli adımda m | — | ≤ 32 (r3, F-6) | başlatmada 400 / ara adımda 409 `WORKFLOW_STEP_TOO_MANY_CANDIDATES`; yalnız `user:` adımda yayında 400 `WORKFLOW_DEFINITION_SCHEMA_INVALID` |
+| kök `schemaVersion` (yayın) | v2'de evet | istekteki `SchemaVersion` ile ordinal eşit; v1 istekte kök `workflow_schema_v2` değil (r3, F-10) | 400 `WORKFLOW_DEFINITION_SCHEMA_INVALID` |
+| teslim edilmemiş dilimin alanı (v2) | — | §8.1.2 dilim kümesi (r3, F-4) | 400 `WORKFLOW_DEFINITION_SCHEMA_INVALID` |
 
-İlişkili kontroller: koşulun okuduğu her alan güvenilir başlatmada bağlamda olmalı (T-6, AA-14); v1 tanımla gelen `context` kabul edilir, saklanır ve
-parmak izine girer ama yönlendirmeyi etkilemez (CT önerisi; reddetme seçeneği T-6).
+İlişkili kontroller: koşulun okuduğu her alan güvenilir başlatmada bağlamda olmalı ve türü uymalı (AA-14; r3 F-2: bütün adımlar
+başlatmada denetlenir). Güvenilir başlatmada v1 tanımla gelen `context` kabul edilir, saklanır ve parmak izine girer ama yönlendirmeyi
+etkilemez (CT önerisi; reddetme seçeneği T-6). Genel başlatmada `context` hiçbir tanımla kabul edilmez (r3, F-8).
 
 ## 13. Failure Path to Verify
 
@@ -733,7 +948,8 @@ parmak izine girer ama yönlendirmeyi etkilemez (CT önerisi; reddetme seçeneğ
 - **Başlatan rol üyesi onaylıyor:** 409 `SOD_VIOLATION`.
 - **Para birimi uyuşmazlığı:** 400 `WORKFLOW_CONTEXT_CURRENCY_MISMATCH`; hiçbir şey yazılmaz.
 - **Hiçbir adım uygulanmıyor:** 409 `WORKFLOW_NO_APPLICABLE_STEP`.
-- **Aynı anahtar, farklı bağlam:** 409 `WORKFLOW_INSTANCE_START_CONFLICT`; ikinci örnek yok.
+- **Aynı anahtar, farklı bağlam (güvenilir başlatma):** 409 `WORKFLOW_START_IDEMPOTENCY_CONFLICT`; ikinci örnek yok (r3, F-7). Genel
+  başlatmada anahtar tekrarı bugünkü gibi 409 `WORKFLOW_INSTANCE_START_CONFLICT`.
 - **Eşzamanlılık (quorum):** iki eşzamanlı onay → ikisi sayılır, adım bir kez ilerler; yeniden deneme bitince 409
   `WORKFLOW_TRANSITION_CONFLICT`, sessiz üzerine yazma yok.
 - **Kapanmış kardeş görevde karar:** 409 `WORKFLOW_TASK_INVALID_STATE` (bugünkü kapalı görev kuralı).
@@ -747,10 +963,22 @@ parmak izine girer ama yönlendirmeyi etkilemez (CT önerisi; reddetme seçeneğ
   iptal + yeniden başlatma (açık kabul).
 - **Quorum için yeterli kişi yok (F-15):** yalnız `user:` belirteçli adımda yayında 400; öteki adımlarda her başlatmada 409, güvenilir
   tüketicide kalıcı (açık kabul; çare yeni sürüm).
-- **Paralel adımda zaman aşımı:** örnek `TimedOut` olur, açık kardeşler kapanır (T-14 önerisi, §8.6.4).
+- **Paralel adımda zaman aşımı:** örnek `TimedOut` olur, açık kardeşler kapanır (BB-2, §8.6.4).
 - **Eskalasyon adayı kardeş görevin sahibi (F-8):** o kişi çıkarılır; kimse kalmazsa görev park edilir, eskalasyon yazılmaz.
 - **Paralel görev aynı adımdaki görev sahibine delege ediliyor:** 409 `WORKFLOW_STEP_DUPLICATE_APPROVER`.
-- **Güvenilir iptal, bilinen görev karara bağlanmış (paralel):** preflight 404, iptal 409 (sınırlama, §8.6.5).
+- **Güvenilir iptal, bilinen görev karara bağlanmış:** v2 örnekte preflight 200, iptal 200; örnek ve bütün açık görevler kapanır (BB-3,
+  §8.6.5). v1 örnekte bugünkü gibi preflight 404, iptal 409.
+- **Güvenilir iptal, açık görevlerden biri eskale olmuş:** preflight 404, iptal 409.
+- **Genel başlatmada `context` (F-8):** 400 `WORKFLOW_CONTEXT_REQUIRES_TRUSTED_START`; okuma ve yazma yok.
+- **Güvenilir başlatmada bozuk `context` biçimi (F-5):** 400 `WORKFLOW_TRUSTED_START_INVALID` (ayrıştırıcı); içerik ihlali 400
+  `WORKFLOW_CONTEXT_INVALID`; ikisinde de hiçbir şey yazılmaz.
+- **Sonraki bir adımın `when`'i bağlamda olmayan alanı okuyor (F-2):** başlatma 400 `WORKFLOW_CONTEXT_INVALID`, rezervasyondan önce.
+- **Ara adımda koşul değerlendirilemiyor (F-2):** onay 409 `WORKFLOW_CONDITION_EVALUATION_FAILED`; hiçbir şey yazılmaz; görev açık.
+- **Aday başına görevli adımda 32'den fazla aday (F-6):** başlatmada 400, ara adımda onay 409 `WORKFLOW_STEP_TOO_MANY_CANDIDATES`.
+- **Henüz teslim edilmemiş dilimin alanıyla v2 yayını (F-4):** 400 `WORKFLOW_DEFINITION_SCHEMA_INVALID`; sürüm yok.
+- **Kök `schemaVersion` ile istek `SchemaVersion` farklı (F-10):** 400; sürüm yok.
+- **Tutarsız paralel kanıt (F-1, F-9):** kota dolmadan Completed, açık görevli Completed, kota hâlâ mümkünken Rejected, kota dolmuşken
+  kararsız kapanış → 409 `WORKFLOW_TERMINAL_EVIDENCE_INCONSISTENT`.
 
 ## 14. Authorization Convention
 
@@ -801,31 +1029,41 @@ Ortak kurallar:
   - `approval` dışında bir `type`; bilinmeyen önek; çıplak kimlik;
   - adayı boş adım;
   - `sla.escalationPrincipalIds` içinde `role:` / `manager:` (F-5);
-  - yalnız `user:` belirteçli adımda n'nin tekil kullanıcı sayısından büyük olması (F-15).
+  - yalnız `user:` belirteçli adımda n'nin tekil kullanıcı sayısından büyük olması (F-15);
+  - (r3, F-10) kökte `schemaVersion` yok ya da istekteki `SchemaVersion`'dan farklı; v1 istekte kök `workflow_schema_v2` (v1 istekte
+    kökte başka değer 200 kalır).
   - Sabotaj **S-2:** yayın doğrulamasını kapat → şema testi kırmızı.
+  - Sabotaj **S-2b:** kök `schemaVersion` eşitlik denetimini kaldır → eşitsizlik testleri 200 ile kırmızı.
 - [ ] AC-3 (zorunlu) — Çalışma zamanı v2'yi yalnız `DefinitionSchemaLevel = 2`'den tanır. `SchemaVersion` metni v2 metnine eşit ama
   işaretsiz (eski) bir sürüm v1 gibi yürür.
   - Sabotaj **S-3:** çalışma zamanında metne göre karar ver → test kırmızı.
-- [ ] AC-4 (zorunlu) — `POST api/v1/workflow/instances` ve güvenilir başlatma `context` alanını kabul eder.
-  - §12 ihlalleri 400 `WORKFLOW_CONTEXT_INVALID` alır ve hiçbir şey yazılmaz (örnek / görev / günlük sayısı değişmez).
+- [ ] AC-4 (zorunlu; r3 F-8) — Güvenilir başlatma `context` alanını kabul eder; genel başlatma etmez.
+  - Güvenilir başlatmada §12 içerik ihlalleri 400 `WORKFLOW_CONTEXT_INVALID` alır ve hiçbir şey yazılmaz (örnek / görev / günlük sayısı
+    değişmez). Biçim ihlalleri AC-50'dedir.
   - Geçerli bağlam örnekte kanonik biçimde ve özetiyle saklanır.
+  - `POST api/v1/workflow/instances` dolu `context` (boş nesne dahil) ile 400 `WORKFLOW_CONTEXT_REQUIRES_TRUSTED_START` alır; v1 ve v2
+    tanımda aynı; örnek, görev, günlük ve anahtar kaydı yazılmaz. `context` yok ya da `null` → bugünkü davranış.
   - `GET instances/{id}` bağlam değerini döndürmez; yalnız özet ve anahtar adlarını döndürür (F-16).
   - Sabotaj **S-4:** kanonikleştirmede anahtar sıralamasını kaldır → aynı bağlamın farklı anahtar sırasıyla gelen iki isteği farklı
     özet üretir; test kırmızı.
+  - Sabotaj **S-4b:** genel başlatma doğrulayıcısındaki `context` reddini kaldır → genel başlatma testi 200 ile kırmızı.
 - [ ] AC-5 (zorunlu) — Bağlamsız başlatmanın iki parmak izi bugünkü değerlerle bayt bayt aynıdır. Sabit beklenen değerli test, genel ve
-  güvenilir yol için ayrı ayrı.
+  güvenilir yol için ayrı ayrı (genel yol r3'ten sonra hiçbir zaman bağlam taşımaz, F-8).
   - Sabotaj **S-5:** bağlamsız istekte de yeni etiketi kullan → sabit değer testi kırmızı.
-- [ ] AC-6 (zorunlu) — Genel ve güvenilir yolda ayrı ayrı:
-  - aynı anahtar + aynı bağlam → 200 tekrar (`idempotentReplay = true`), ikinci örnek yok;
-  - aynı anahtar + farklı bağlam (tutar, para birimi ya da öznitelik) → 409 `WORKFLOW_INSTANCE_START_CONFLICT`, ikinci örnek yok.
-  - Sabotaj **S-6:** bağlamı parmak izinden çıkar → tekrar testi kırmızı.
+- [ ] AC-6 (zorunlu; r3 F-7) — İki yol iki ayrı kodla ölçülür:
+  - **Güvenilir yol:** aynı anahtar + aynı bağlam → 200 tekrar (`idempotentReplay = true`), ikinci örnek yok. Aynı anahtar + farklı
+    bağlam (tutar, para birimi ya da öznitelik) ya da bağlamlı / bağlamsız fark → 409 `WORKFLOW_START_IDEMPOTENCY_CONFLICT`
+    (`WorkflowInstanceStartCoordinator.cs:251-254`), ikinci örnek yok.
+  - **Genel yol:** bağlam kabul edilmediği için (AC-4) bağlam farkı ölçülmez. Bugünkü anahtar tekrarı sözleşmesi değişmez: aynı anahtar +
+    farklı gövde → 409 `WORKFLOW_INSTANCE_START_CONFLICT` (`StartWorkflowInstanceHandler.cs:760`); mevcut test değiştirilmeden yeşil.
+  - Sabotaj **S-6:** bağlamı güvenilir parmak izinden çıkar → güvenilir tekrar testi kırmızı.
 - [ ] AC-7 (zorunlu) — Bağlam değişmez.
   - Başlatma dışındaki hiçbir yazma yolu `RoutingContext` / `RoutingContextHash` yazmaz. Mimari testi: alanın atandığı tek yer
     başlatmadır.
   - Onay, ret ve eskalasyon sonrasında değer aynı kalır.
   - Sabotaj **S-7:** onay yolunda bağlama yaz → test kırmızı.
 - [ ] AC-8 (zorunlu) — Güvenilir tüketici sözleşmesi eklemelidir: `context` göndermeyen mevcut taşıma isteği aynen bağlanır ve aynı yanıtı
-  alır (sözleşme testi). Paralel adım ekleri AC-8b'dedir (DL-5).
+  alır (sözleşme testi). Paralel adım ekleri AC-8b'dedir (DL-5); ayrıştırıcının `context` kuralları AC-50'dedir (r3, F-5).
   - Sabotaj **S-8:** taşıma modelinde `Context`'i zorunlu yap → eski istek testi kırmızı.
 - [ ] AC-9 (zorunlu; T-9 kararı "evet" ise) — Yayın merkezi denetime yazar.
   - `workflow.definition.published` olayı `audit_events`'e düşer: TemplateId, VersionNumber, SchemaVersion, tanım özeti; tanım JSON'u
@@ -833,6 +1071,25 @@ Ortak kurallar:
   - `PublishWorkflowDefinitionCommand` "Bilinen borç" listesinden çıkar ve defter testi yeşil kalır.
   - T-9 "hayır" ise AC-9 düşmez; bunun yerine "Bilinen borç" satırının kaldığı kanıtlanır.
   - Sabotaj **S-9:** olay yazımını kaldır → denetim testi kırmızı.
+
+- [ ] AC-47 (zorunlu; r3 F-4) — v2 doğrulayıcısı yalnız teslim edilmiş dilimlerin alanlarını kabul eder (§8.1.2).
+  - DL-1 kabulünde: `decision`, `when`, `role:x`, `manager:requester` ya da `manager:requester:2` içeren v2 tanımların her biri 400
+    `WORKFLOW_DEFINITION_SCHEMA_INVALID` alır; yanıtta JSON yolu bulunur; sürüm satırı yazılmaz.
+  - DL-2…DL-5'in her birinin kabulünde iki test: (a) bu dilimin alanı artık kabul edilir ve çalışma zamanında uygulanır (önceki dilimde
+    400 alan test girdisi aynen kullanılır, beklenen sonuç bu dilimin değişikliğinde güncellenir); (b) henüz teslim edilmemiş dilimlerin
+    alanları hâlâ 400 alır.
+  - Test, teslim edilmiş dilim kümesini tek bir tablodan okur; DL-2, DL-3 ve DL-4 hangi sırayla gelirse gelsin aynı test geçerlidir.
+  - Sabotaj **S-47:** DL-1'de izinli kümeye `when` ekle (çalışma zamanı yokken) → "teslim edilmemiş alan 400" testi kırmızı.
+- [ ] AC-50 (zorunlu; r3 F-5) — Güvenilir ayrıştırıcı (`TrustedWorkflowConsumerRequestParser`) `context`'i iç içe okur.
+  - `context` içermeyen bugünkü istek baytları, değişiklikten önceki ayrıştırıcıyla aynı `TrustedWorkflowStartTransportRequest` değerini
+    üretir (`Context = null`); sabit girdi, alan alan karşılaştırma. Mevcut `TrustedWorkflowConsumerSecurityTests` değiştirilmeden yeşil.
+  - Geçerli `context` ayrıştırılır ve komuta aynen taşınır.
+  - Şunların her biri 400 `WORKFLOW_TRUSTED_START_INVALID` alır ve hiçbir şey yazılmaz: `context` nesne değil; `context`'te `amount` /
+    `attributes` dışında anahtar; `amount`'ta eksik ya da fazla anahtar; `value` JSON sayısı; öznitelik değeri JSON sayısı, `null`, dizi
+    ya da nesne; tekrarlanan anahtar; ham `context` 8193 bayt (8192 bayt kabul edilir).
+  - Sabotaj **S-50a:** `StartProperties`'e `context` ekleme → bağlamlı güvenilir başlatma 400 alır; AC-4 güvenilir testi kırmızı.
+  - Sabotaj **S-50b:** öznitelik tür denetimini kaldır (JSON sayısı kabul) → tür testi kırmızı.
+  - Sabotaj **S-50c:** 8 KB denetimini kaldır → 8193 bayt testi kırmızı.
 
 **DL-2 — `manager:requester[:n]`**
 
@@ -866,7 +1123,7 @@ Ortak kurallar:
 - [ ] AC-17 (zorunlu) — Yayında:
   - bilinmeyen rol 400 `WORKFLOW_DEFINITION_ROLE_UNKNOWN` alır;
   - Auth erişilemezse 503 (T-2 "evet" ise) ya da 400 (T-2 "hayır" ise) döner;
-  - `role:` ile `decision` aynı adımda yazılırsa 400 alır (T-16).
+  - `role:` ile `decision` aynı adımda yazılırsa 400 alır (BB-1; ikisinin de teslim edildiği dilimde ölçülür, §8.1.2).
   - Sabotaj **S-17:** yayında rol çözümünü atla → bilinmeyen rol testi kırmızı.
 - [ ] AC-18 (zorunlu) — Rol üyesi (başlatan değil) onaylar → 200, adım ilerler. Üye olmayan → 403 `WORKFLOW_ACTOR_DENIED`, görev açık
   kalır.
@@ -903,9 +1160,17 @@ Ortak kurallar:
   - Sabotaj **S-24:** `gte`'yi `gt` olarak uygula → sınır testi kırmızı.
 - [ ] AC-25 (zorunlu) — USD bağlamı + EUR koşulu → 400 `WORKFLOW_CONTEXT_CURRENCY_MISMATCH`, hiçbir şey yazılmaz; çeviri yapılmaz.
   - Sabotaj **S-25:** para birimi denetimini kaldır → test kırmızı (örnek yazılır).
-- [ ] AC-26 (zorunlu) — Koşulun okuduğu alan bağlamda yoksa 400 (T-6 kararına göre). Hiçbir adım uygulanmıyorsa 409
-  `WORKFLOW_NO_APPLICABLE_STEP`.
+- [ ] AC-26 (zorunlu; r3 F-2) — Güvenilir başlatma bütün adımların `when` alanlarını bağlama karşı denetler. Üç adımlı tanımda yalnız
+  **üçüncü** adımın `when`'i sorunluyken:
+  - okunan alan bağlamda yok → 400 `WORKFLOW_CONTEXT_INVALID`;
+  - para birimi farklı → 400 `WORKFLOW_CONTEXT_CURRENCY_MISMATCH`;
+  - tür uymuyor (`gte` sayıya çevrilemeyen öznitelik metnini okuyor; metinli `eq` koşulu bool değer okuyor) → 400
+    `WORKFLOW_CONTEXT_INVALID`;
+  - tanımda `when` var, bağlam yok → 400 `WORKFLOW_CONTEXT_INVALID`;
+  - her durumda rezervasyondan önce: örnek belgesi yok; aynı anahtarın tekrarı aynı 400'ü alır.
+  - Hiçbir adım uygulanmıyorsa 409 `WORKFLOW_NO_APPLICABLE_STEP`.
   - Sabotaj **S-26:** alan yokken adımı atla (400 yerine) → test kırmızı.
+  - Sabotaj **S-49a:** statik denetimi yalnız ilk adıma uygula → üçüncü adım testleri 200 ile kırmızı.
 - [ ] AC-27 (zorunlu) — Atlama ve başlatma (F-10):
   - (a) **Ara adımda tek işlem.** Onay, atlama satırları ve sonraki görev tek işlemde yazılır. İşlem ortasında kesinti enjekte edilir:
     ya hepsi yazılır ya hiçbiri. Satır sırası §8.6.7'ye uyar.
@@ -916,12 +1181,20 @@ Ortak kurallar:
     Kapatılan başlatmanın geri çekme yolu bütün görevleri geri çeker.
   - Sabotaj **S-27a:** atlama satırını işlem dışında ayrı yaz → (a) kesinti testi kırmızı.
   - Sabotaj **S-27b:** koşul değerlendirmesini rezervasyondan sonraya taşı → (c) "örnek yok" testi kırmızı.
-- [ ] AC-43 (zorunlu, AA-14 / F-2) — Genel başlatma + `when` içeren v2 tanım → 400 `WORKFLOW_CONDITION_REQUIRES_TRUSTED_START`; örnek,
-  görev ve günlük yazılmaz.
-  - Bağlamda tutar düşük, yüksek ya da hiç yok: üç durumda da aynı sonuç.
+- [ ] AC-43 (zorunlu, AA-14 / F-2; r3 F-8) — Genel başlatma + `when` içeren v2 tanım → 400
+  `WORKFLOW_CONDITION_REQUIRES_TRUSTED_START`; örnek, görev ve günlük yazılmaz.
+  - Bağlam yok: bu kod. Bağlam var (tutar düşük ya da yüksek): doğrulayıcı önce davranır, 400 `WORKFLOW_CONTEXT_REQUIRES_TRUSTED_START`
+    (AC-4). Üç durumda da hiçbir şey yazılmaz ve hiçbir adım atlanmaz.
   - Aynı tanım güvenilir başlatmada değerlendirilir.
-  - `when` içermeyen v2 tanım genel başlatmada çalışır.
-  - Sabotaj **S-43:** genel başlatmadaki reddi kaldır → düşük tutarlı genel başlatma eşik adımını atlar; test kırmızı.
+  - `when` içermeyen v2 tanım genel başlatmada (bağlamsız) çalışır.
+  - Sabotaj **S-43:** genel başlatmadaki `when` reddini kaldır → bağlamsız genel başlatma beklenen kodu almaz; test kırmızı.
+- [ ] AC-49 (zorunlu; r3 F-2) — Ara adımda koşul değerlendirme hatası fail-closed'dur. Test kurulumu, statik denetimden geçmiş bir
+  örneğin `RoutingContext` belgesinden ikinci adımın okuduğu alanı gerçek Mongo'da doğrudan siler (üretim yolu bunu yapamaz, AC-7):
+  - birinci adımı tamamlayan onay 409 `WORKFLOW_CONDITION_EVALUATION_FAILED` alır;
+  - görev açık kalır; örnek, görev ve günlük sayıları ile örnek sürümü değişmez; ikinci adım ne açılır ne atlanır;
+  - aynı örnekte ret bugünkü gibi çalışır (sonraki adımı değerlendirmez).
+  - Sabotaj **S-49b:** değerlendirme hatasında adımı atla → test kırmızı (atlama satırı yazılır).
+  - Sabotaj **S-49c:** değerlendirme hatasında adımı aç → test kırmızı (sonraki görev yazılır).
 
 **DL-5 — paralel ve n'de m**
 
@@ -936,10 +1209,15 @@ Ortak kurallar:
     - (b) Zorlanan sıra numarası çakışması 500 vermez; yeniden denemeyle 200 döner.
     - (c) Üç denemenin üçünde de çakışma enjekte edilirse 409 `WORKFLOW_TRANSITION_CONFLICT` döner ve hiçbir şey yazılmaz.
     - (d) "İşlem kullanılamıyor" + ilerlemiş örnek sürümü yeni denemeye yol açar, 503'e değil.
+    - (e) (r3, F-6) `all`, m = 32 aday, 32 eşzamanlı onay: her yanıt 200 ya da 409 `WORKFLOW_TRANSITION_CONFLICT`'tir (409'da hiçbir
+      şey yazılmaz); 500 ve 503 yok; kayıtlı onay sayısı 200 sayısına eşit; 409 alanlar aynı anahtarla yeniden gönderilince adım tam bir
+      kez ilerler, tek sonraki görev açılır. `quorum: 2`, m = 32, 32 eşzamanlı onay: tam iki onay kaydedilir; öteki istekler 409
+      `WORKFLOW_TASK_INVALID_STATE` ya da `WORKFLOW_TRANSITION_CONFLICT` alır; adım bir kez ilerler; 30 kardeş `WORKFLOW_STEP_CLOSED`
+      olur.
   - Sabotaj **S-29:** örnek sürüm kontrolünü kaldır → yarış testi kırmızı.
   - Sabotaj **S-29b:** `AfterUnavailableAsync`'in örnek sürümü okumasını kaldır → (d) 503 ile kırmızı.
   - Sabotaj **S-29c:** sıra çift anahtar hatasını yeniden denemek yerine yukarı fırlat → (b) 500 ile kırmızı.
-- [ ] AC-30 (zorunlu, AA-15) — `all` ve açık `any`:
+- [ ] AC-30 (zorunlu, AA-15, BB-1) — `all` ve açık `any`:
   - `all`, 3 aday: tek ret → adım ve örnek `Rejected`; açık iki kardeş `Cancelled` / `WORKFLOW_STEP_CLOSED`; her biri için `Cancel`
     satırı ret satırından önce yazılır.
   - Açık `any`, 3 aday: 1. ret → örnek `Active`, iki görev açık; 2. ret → `Active`; 3. ret → `Rejected`.
@@ -960,7 +1238,10 @@ Ortak kurallar:
 - [ ] AC-34 (zorunlu) — Görev başına SLA:
   - her paralel görev kendi `DueAt`'iyle bir kez eskale olur;
   - kapanmış kardeş hiç eskale olmaz;
-  - tarama tekrarında çift eskalasyon olmaz.
+  - tarama tekrarında çift eskalasyon olmaz;
+  - (d) (r3, F-11) açık paralel görevler varken şablonun yeni sürümü farklı `sla` ile yayımlanır → sonraki tarama eski örneğin görevlerini
+    yeni kuralla değerlendirir (bugünkü sürümsüz davranış; sabitlenir);
+  - (e) (r3, F-11) yeni sürümde adımın `sla`'sı yok → eski örneğin açık paralel görevleri eskale olmaz.
   - Sabotaj **S-34:** taramanın durum filtresine `Cancelled`'ı ekle (kapalı kardeşi de tara) → test kırmızı.
 - [ ] AC-35 (zorunlu) — Uygun aday < kota → 409 `WORKFLOW_NO_ELIGIBLE_APPROVER`. Aynı kişi iki belirteçten gelirse tek görev açılır.
   - Sabotaj **S-35:** tekilleştirmeyi kaldır → test kırmızı.
@@ -979,19 +1260,56 @@ Ortak kurallar:
     inconsistent ile kırmızı.
   - Sabotaj **S-37b:** K-2 (b)'yi kaldır → onay–ret–onay testi kırmızı.
   - Sabotaj **S-37c:** K-5'i `== 1` bırak → açık paralel test kırmızı.
-- [ ] AC-8b (zorunlu, F-6) — Paralel ilk adımlı güvenilir başlatma:
+  - (r3, F-9) Ek pozitif senaryolar: eskale kardeş açıkken adımı bitirmeyen onay, sonra Completed (K-2 a `Escalated`); adımı
+    bitirmeyen retten sonra genel iptal ve zaman aşımı (K-6 `Rejected` genişlemesi).
+  - Sabotaj **S-37d:** K-2 (a)'da `Escalated` kabulünü kaldır → eskale kardeşli Completed ve açık paralel (eskale kardeş) testleri
+    inconsistent ile kırmızı.
+  - Sabotaj **S-37e:** K-6'da `Rejected` genişlemesini kaldır → adımı bitirmeyen retten sonra iptal / zaman aşımı testleri kırmızı.
+  - Sabotaj **S-37f:** K-4'ü kaldır → AC-48 (b) ve (g) tutarlı döner; kırmızı.
+  - Sabotaj **S-37g:** K-3 kota sayımını kaldır → AC-48 (a), (c), (d), (f) tutarlı döner; kırmızı.
+  - Sabotaj **S-37h:** K-6 kota sayımını kaldır → AC-48 (e) tutarlı döner; kırmızı.
+- [ ] AC-48 (zorunlu; r3 F-1 / F-9) — Gerçekten tutarsız paralel örnekte kanıt 409 `WORKFLOW_TERMINAL_EVIDENCE_INCONSISTENT` döner.
+  Test kurulumu belgeleri gerçek Mongo'ya doğrudan yazar (sahte depo yok); handler gerçektir:
+  - (a) `all`, 3 aday: tek `Approve`, iki kardeş `Cancelled` / `WORKFLOW_STEP_CLOSED`, örnek `Completed` (kota dolmadan Completed);
+  - (b) `quorum: 2`, 3 aday: iki `Approve`, örnek `Completed`, üçüncü görev hâlâ `WaitingApproval` (açık görev varken Completed);
+  - (c) `quorum: 2`, 3 aday: bir `Approve`, bir `Reject` (terminal), bir kardeş `WORKFLOW_STEP_CLOSED`, örnek `Rejected` (A + C = 2:
+    kota hâlâ mümkünken ret);
+  - (d) `quorum: 2`, 3 aday: üç `Approve`, örnek `Completed` (A > q);
+  - (e) `quorum: 2`, 3 aday: iki `Approve`, üçüncü görev `Cancelled`, örnek `Cancelled` (kota dolmuşken kararsız kapanış);
+  - (f) aynı `StepRunId`'de görevlerin `StepQuorum` değerleri farklı;
+  - (g) kardeş `Cancel` satırının `ReasonCode`'u `WORKFLOW_STEP_CLOSED` değil ya da `ToStatus`'u terminal örnek durumu (F-12);
+  - her senaryonun tek alanı düzeltilmiş tutarlı eşi tutarlı yanıt alır; v1 kanıt testleri değişmeden yeşil kalır.
+  - Sabotajlar: S-37f, S-37g, S-37h (AC-37).
+- [ ] AC-8b (zorunlu, F-6; r3 BB-3) — Paralel ilk adımlı güvenilir başlatma ve örnek düzeyi güvenilir iptal:
   - Yanıt biçimi aynıdır. `ApprovalTaskId` = `InitialApprovalTaskId` = ordinal sıradaki ilk adayın görevi. Sonuç sorgusu aynı görevi
     döner. Tekrar aynı yanıtı alır.
-  - İlk görev açıkken güvenilir iptal: bütün açık kardeşler ve örnek tek işlemde kapanır; satır sırası §8.6.7'ye uyar; kanıt "karar
-    olmadan kapandı" döner.
-  - İlk görev karara bağlanmışken preflight 404, iptal 409 alır (sınırlama, §8.6.5).
-  - Bir kardeş eskale olmuşsa preflight 404 alır.
+  - **İlk görev açıkken** güvenilir iptal: bütün açık kardeşler ve örnek tek işlemde kapanır; kapanış görevi ilk görevdir; satır sırası
+    §8.6.7'ye uyar; terminal kanıt "karar olmadan kapandı" döner; iptal kanıtının `ApprovalTaskId`'si ilk görevdir.
+  - **İlk aday onaylamış, iki kardeş açık** (`quorum: 2`, 3 aday; BB-3):
+    - preflight 200; biçim aynı; görev alanları ilk görevin değerleri (`TaskStatus = Approved`);
+    - iptal (ilk görevin sürümü ve örnek sürümüyle) 200: iki açık görev ve örnek tek işlemde kapanır; ilk görev `Approved` kalır;
+    - kardeş `Cancel` satırı önce, istek sahibinin `Cancel` satırı ordinal sıradaki ilk açık görevde ve son;
+    - iptal kanıtının `ApprovalTaskId`'si bu kapanış görevidir; terminal kanıt "karar olmadan kapandı" (K-6 kota: A = 1 < 2,
+      A + C′ = 3 ≥ 2).
+  - **v2 sıralı iki adım** (paralel değil): 1. adım onaylanmış, 2. adım açıkken ilk görevle iptal → 200; kapanış görevi 2. adımın
+    görevi; aynı kurallar.
+  - **Tekrar:** aynı anahtarla ikinci istek `isReplay = true` ile aynı kanıtı alır (örnek düzeyi arama); aynı anahtar ve farklı gövde
+    bugünkü gibi 409.
+  - **Reddedilenler:** açık görevlerden biri eskale olmuşsa (ya da örnek `Escalated` ise) preflight 404, iptal 409; örnek terminalse 404 /
+    409; bilinen görevin ya da örneğin sürümü uymuyorsa iptal 409; başka örneğin görevi 404.
+  - **v1 regresyonu:** v1 örnekte bilinen görev karara bağlıyken preflight 404, iptal 409 (bugünkü test değişmeden yeşil).
   - Sabotaj **S-8b:** güvenilir iptalde kardeş kapanışını kaldır → kanıt testi inconsistent ile kırmızı.
-- [ ] AC-44 (zorunlu, F-3; T-14 önerisi) — Paralel adımda bir görev zaman aşımına uğrar:
+  - Sabotaj **S-8c:** v2 yolunda bilinen görevin "açık" koşulunu geri koy → "ilk aday onaylamış" testi 404 ile kırmızı.
+  - Sabotaj **S-8d:** v2 tekrar aramasını bilinen görev kimliğiyle yap → tekrar testi 409 ile kırmızı.
+  - Sabotaj **S-8e:** örnek düzeyi çözümü v1 örneğe de uygula → v1 regresyon testi kırmızı.
+- [ ] AC-44 (zorunlu, F-3; BB-2) — Paralel adımda bir görev zaman aşımına uğrar:
   - örnek `TimedOut` olur;
-  - açık kardeşler aynı işlemde `Cancelled` / `WORKFLOW_STEP_CLOSED` olur; satırları `Timeout` satırından önce yazılır;
+  - açık kardeşler aynı işlemde `Cancelled` / `WORKFLOW_STEP_CLOSED` olur; satırları `Timeout` satırından önce yazılır ve §8.6.7
+    alanlarını taşır (aktör `SystemActor`);
   - sonraki tarama açık kardeş bulmaz;
-  - kanıt "karar olmadan kapandı" döner.
+  - kanıt "karar olmadan kapandı" döner;
+  - (e) (r3, F-11) zaman aşımı eşiği taramanın o anda okuduğu kuraldan gelir: yeni sürüm `timeoutAfterMinutes`'ı kaldırdıysa eski
+    örneğin görevi zaman aşımına uğramaz (bugünkü sürümsüz davranış; sabitlenir).
   - Sabotaj **S-44:** zaman aşımında kardeş kapanışını kaldır → kanıt ve "açık kardeş yok" testleri kırmızı.
 - [ ] AC-45 (zorunlu, F-8) — `quorum: 2`, görevler T1 / T2 / T3; T1 eskale olur:
   - eskalasyon adayları {X (T2'nin adayı), Y} → yeni aday yalnız Y olur;
@@ -999,11 +1317,22 @@ Ortak kurallar:
   - T3'ü onaylamış Z de çıkarılır;
   - örnek durumu §8.6.4 kuralına uyar.
   - Sabotaj **S-45:** kısıtı kaldır → X aynı adımda iki görevin sahibi olur; test kırmızı.
+- [ ] AC-51 (zorunlu; r3 F-6) — Aday başına görevli adımda en fazla 32 aday:
+  - güvenilir başlatmada 33 uygun aday (`position:` ile) → 400 `WORKFLOW_STEP_TOO_MANY_CANDIDATES`, rezervasyondan önce, örnek yok;
+    32 aday → 32 görev açılır;
+  - genel başlatmada aynı sonuç (claim işleminden önce, yazma yok);
+  - ara adımda sonraki adımın 33 adayı varsa onay 409 aynı kod alır; görev açık kalır, adım ilerlemez;
+  - yalnız `user:` belirteçli adımda 33 tekil kullanıcı → yayın 400 `WORKFLOW_DEFINITION_SCHEMA_INVALID`;
+  - `decision` yazılmamış adımda 33 aday → bugünkü gibi tek görev (sınır uygulanmaz).
+  - Sabotaj **S-51:** sınırı 33 yap → 33 aday testleri kırmızı.
 
 **DL-6 — tasarım ekranı (isteğe bağlı)**
 
 - [ ] AC-38 (isteğe bağlı) — Dokunulan `Views/Platform/Workflow/*.cshtml` dosyalarında `Layout = "_LayoutTenantShell"` açıkça yazılıdır.
   Tasarım ekranı `decision`, `when`, `role:` ve `manager:` alanlarını yazar ve v2 yayınında 400 alan yolu gösterir.
+  - (r3, F-10) v2 metni seçiliyken `Designer` ve `VisualDesigner` tür listesinde yalnız `approval` sunar; v1'de bugünkü üç seçenek
+    kalır. Yeni v2 alanları yalnız `Designer`'dadır. Tasarım ekranının yazdığı JSON kökündeki `schemaVersion` yayın isteğindeki
+    `SchemaVersion` ile aynıdır.
   - Ölçüm: dosya taraması ve ekran testi.
 - [ ] AC-39 (isteğe bağlı) — Kullanıcıya görünen her yeni metin resx'ten gelir (en ve tr zorunlu; T-11); hardcoded metin yok.
   - Ölçüm: RESX parite testi.
@@ -1016,7 +1345,9 @@ Ortak kurallar:
 - [ ] AC-41 (zorunlu) — Denetim:
   - §21 tablosundaki her komut kendi izinde satır üretir;
   - atlama ve kardeş iptali geçiş günlüğünde (`GET instances/{id}/history`) görünür; `StepSkipped` → `"step-skipped"` (F-12);
-  - denetim ve günlük satırlarında bağlam değeri yoktur.
+  - denetim ve günlük satırlarında bağlam değeri yoktur;
+  - (r3, F-12) geçmiş satırları `SequenceNo` sırasıyla döner (kardeş → atlama → karar → sonraki); motor satırlarında (`StepSkipped`,
+    `WORKFLOW_STEP_CLOSED` gerekçeli `Cancel`) `Comment` boştur.
   - Sabotaj **S-41:** günlüğe bağlam değeri yaz → "bağlam değeri yok" testi kırmızı.
 - [ ] AC-42 (zorunlu) — Yeni izin anahtarı yok; `[HasPermission]` öznitelikleri değişmez.
   - Ölçüm: mimari / izin testi yeşil; izin anahtarı listesinin farkı boş.
@@ -1024,14 +1355,17 @@ Ortak kurallar:
 ## 17. Test Expectations
 
 - **Birim.** v2 doğrulayıcı (alan başına olumsuz durum), koşul değerlendirici (op × sınır), bağlam kanonikleştirme ve özet, sabit parmak
-  izi, sayım kuralı (A / O / q tablosu), kanıt kuralları K-1…K-6.
-- **Gerçek Mongo replika kümesi (işlem ve yarış).** AC-6, AC-8b, AC-12, AC-27, AC-29, AC-30, AC-31, AC-34, AC-37, AC-40, AC-44, AC-45.
+  izi, sayım kuralı (A / O / q tablosu), kanıt kuralları K-1…K-6 ve kota sayımı (A / R / C / q tablosu, r3), ayrıştırıcının `context`
+  biçimi (r3), dilim başına izinli küme (r3), `when` statik denetimi (r3).
+- **Gerçek Mongo replika kümesi (işlem ve yarış).** AC-6, AC-8b, AC-12, AC-26, AC-27, AC-29, AC-30, AC-31, AC-34, AC-37, AC-40, AC-44,
+  AC-45, AC-48, AC-49, AC-51.
   Platform'da makine çapında Mongo kilidi vardır; iki Platform koşusu aynı anda yapılmaz (bilinen ortam kuralı).
-- **HTTP düzeyi.** AC-2, AC-4, AC-17…AC-20, AC-43, AC-46 (gerçek `Program` sunucusu, sahte Auth HTTP işleyicisi).
+- **HTTP düzeyi.** AC-2, AC-4, AC-17…AC-20, AC-43, AC-46, AC-47, AC-50 (gerçek `Program` sunucusu, sahte Auth HTTP işleyicisi; güvenilir
+  uçta gerçek ayrıştırıcı ve yürütücü).
 - **Mimari.** AC-7 (bağlam tek yazıcı), AC-42 (izin), denetim defteri testi (AC-9).
-- **Sabotaj kanıtı.** Her biri ayrı koşu, kırmızı TRX ve geri alma ile: S-1, S-1b, S-2…S-9, S-8b, S-10…S-16, S-13b, S-17…S-22, S-23…S-26,
-  S-27a, S-27b, S-28, S-29, S-29b, S-29c, S-30, S-30b, S-31…S-36, S-37a, S-37b, S-37c, S-40, S-41, S-43, S-44, S-45, S-46. Yalnız
-  ölçümle kapanan AC'ler: AC-38, AC-39, AC-42.
+- **Sabotaj kanıtı.** Her biri ayrı koşu, kırmızı TRX ve geri alma ile: S-1, S-1b, S-2, S-2b, S-3…S-9, S-4b, S-8b…S-8e, S-10…S-16,
+  S-13b, S-17…S-22, S-23…S-26, S-27a, S-27b, S-28, S-29, S-29b, S-29c, S-30, S-30b, S-31…S-36, S-37a…S-37h, S-40, S-41, S-43…S-46,
+  S-47, S-49a…S-49c, S-50a…S-50c, S-51. Yalnız ölçümle kapanan AC'ler: AC-38, AC-39, AC-42.
 - **Tam Platform paketi** (filtre yok): taban koşusu ve son koşu. Parmak izi `check` sonucu BİLİNEN=0 YENİ=0 (§17 DL-2 işçi raporu
   biçimi).
 - **Build.** `Diten.Platform` çözümü. DL-6'da `frontend/Diten.Web` + vitest ve RESX paritesi.
@@ -1049,13 +1383,15 @@ Ortak kurallar:
 - [ ] Authorization: izin listesi + policy + aktör; yeni anahtar yok.
 - [ ] Gateway kararı açık (gereksiz).
 - [ ] Lookup kararı: yeni Platform lookup anahtarı yok; DL-6'da rol listesi araması yok (AA-16).
-- [ ] AC'ler test edilebilir. r2 durumu: AC-1…AC-46 ve AC-8b'den zorunlu olan 45 AC'nin her birinde **Sabotaj** ya da **Ölçüm** satırı
+- [ ] AC'ler test edilebilir. r3 durumu: AC-1…AC-51 ve AC-8b'den zorunlu olan 50 AC'nin her birinde **Sabotaj** ya da **Ölçüm** satırı
       var (§16). Sabotajsız, yalnız ölçümle kapanan zorunlu AC: AC-42. r1'deki "her zorunlu AC'nin sabotajı ya da ölçümü yazılı" iddiası
       yanlıştı (F-11) ve düzeltildi.
 - [ ] Audited Events her yazma komutunu tam bir kez içeriyor.
-- [ ] §25 açık kararları: T-1, T-13 ve T-15 kapandı (AA-16, AA-15, AA-14). Kalanlar §24'teki dilim kapısında kapanır.
+- [ ] §25 açık kararları: T-1, T-13, T-14, T-15, T-16 ve T-17 kapandı (AA-16, AA-15, BB-2, AA-14, BB-1, BB-3). Açık: T-2…T-12; her
+      biri §24'teki dilim kapısında kapanır.
+- [ ] r3 CT kararları (F-1, F-2, F-4…F-12; "CT kararı (r3)" işaretli) onaylayan tarafından görüldü.
 - [ ] WF-S17-DL2 kabul kaydı kapandı (T-10).
-- [ ] r2 için CT-APR-02 bağımsız inceleme + CT-APR-01 onay satırı (HIGH, yazan ≠ onaylayan).
+- [ ] r3 için CT-APR-02 bağımsız inceleme + CT-APR-01 onay satırı (HIGH, yazan ≠ onaylayan).
 - [ ] Sayfa yardımı ve tur: §26.
 
 ## 19. Implementation Notes
@@ -1086,7 +1422,25 @@ satırı, `MOD-0181-FU01` (biçim emsali), WF-S17-DL2 işçi raporu başı. Kod:
   - `IWorkflowRepositories.cs` (imza satırları), `PlatformSchemaManifest.WorkflowWorkCenter.cs` (`:200-228`);
   - `tests/architecture/audit-ledger/Diten.Platform.md` (iz satırları).
 
-### 19.2 Ölçülen gerçekler (origin/main `7eb4c8354`)
+**r3 (2026-12-02) için ek okunanlar** (kod origin/main `6bf6e1d38`; `7eb4c8354..6bf6e1d38` arasında `Features/Workflow/**`,
+`Diten.Platform.API/**` ve `Views/Platform/Workflow/**` değişmedi).
+
+- Belgeler: bağımsız inceleme `docs/records/reviews/MOD-0023/2026-12-02-3eb075f7.md`; sahip kararları
+  `ct-owner-decisions-2026-12-02-05.md` (BB-1…BB-3).
+- Kod (`git show origin/main:<yol>`):
+  - `TrustedWorkflowConsumerRequestParser.cs` (`:1-150`, `:186-330`), `TrustedWorkflowConsumerRequestExecutor.cs` (`:15`,
+    `:295-325`), `InternalTrustedWorkflowConsumerController.cs` (`:1-120`);
+  - `GetTrustedWorkflowTerminalDecisionEvidenceHandler.cs` (`:60-200`, `:300-370`);
+  - `TrustedWorkflowCancellationCoordinator.cs` (`:25-360`);
+  - `WorkflowTaskTransitionSupport.cs` (`:190-250`; günlük alanları `:311-314`, `:834-837`);
+  - `PublishWorkflowDefinitionHandler.cs` (`:140-217`), `CreateSlaEscalationRuleHandler.cs` (`:40-99`), `RunWorkflowEscalationsHandler.cs`
+    (kural okuması ve anahtar satırları);
+  - `WorkflowModels.cs` (`:35-50`, `:395-410`), `StartWorkflowInstanceHandler.cs` (`:752-765`), `WorkflowInstanceStartCoordinator.cs`
+    (`:245-258`), `GetWorkflowInstanceHistoryHandler.cs` (sıralama ve `Comment` satırları);
+  - `Designer.cshtml` (`:140-149`), `VisualDesigner.cshtml` (`:112-120`), `designer-page.js` ve `visual-designer-page.js`
+    (`schemaVersion` satırları).
+
+### 19.2 Ölçülen gerçekler (origin/main `7eb4c8354`; r3 satırları `6bf6e1d38`)
 
 - `WorkflowDefinitionRuntimePlan.cs`: `stages[].steps[]` düz listeye açılır (`:43-89`); `type` okunur (`:63`), `StepType` yalnız kayıtta
   bildirilir (`:10`), depoda başka kullanımı yok (`git grep StepType` → tek satır); aday yalnız `assignment.candidatePrincipalIds`
@@ -1143,13 +1497,39 @@ satırı, `MOD-0181-FU01` (biçim emsali), WF-S17-DL2 işçi raporu başı. Kod:
   - `WorkItemActor` (`WorkAggregationModels.cs:1448-1451`) ve `ICurrentUserContext` rol kimliği taşımıyor.
   - `WorkflowTransitionAction` son değeri `Cancel = 7`; `StepSkipped = 8` sona eklenebilir.
 
+- r3 ölçümleri (F-1…F-12 için):
+  - Güvenilir başlatma gövdesi 10 anahtarlık kapalı kümeyle okunur (`TrustedWorkflowConsumerRequestParser.cs:7-19`); bilinmeyen ya da
+    tekrarlanan anahtar reddedilir (`:206-212`); `MaxDepth = 8` (`:198`); `candidatePrincipalIds` boş olamaz (`:298-301`); ret 400
+    `WORKFLOW_TRUSTED_START_INVALID` (`TrustedWorkflowConsumerRequestExecutor.cs:307-309`); gövde ≤ 32 KB (`:15`).
+  - Kanıt K-3 alan denetimleri `:142-161`; kota sayımı yok. `decisionLogs` yalnız Approve / Reject (`:75-78`).
+  - Güvenilir iptal: preflight ve iptal bilinen görevin açık olmasını ister (`:50-51`, `:115-116`); tekrar araması görev kimliğiyle
+    (`:105-109`, `:217-221`, `:237-241`); iptal kanıtı bilinen görevin `Cancelled` olmasını ve satırın o görevde olmasını ister
+    (`:279-291`); iptal satırı `FromState` / `ToState`'e örnek, `FromStatus` / `ToStatus`'a görev durumunu yazar (`:173-176`). Genel
+    kural tersidir: State = görev, Status = örnek (`WorkflowTaskTransitionSupport.cs:834-837`; kanıt `:155-156`, `:363-364`).
+  - Ara adımda sonraki adım onay anında çözülür (`WorkflowTaskTransitionSupport.cs:196-228`).
+  - Hata kodları: genel yol `WORKFLOW_INSTANCE_START_CONFLICT` (`StartWorkflowInstanceHandler.cs:760`), güvenilir yol
+    `WORKFLOW_START_IDEMPOTENCY_CONFLICT` (`WorkflowInstanceStartCoordinator.cs:251-254`, `WorkflowModels.cs:42`).
+  - SLA kuralları yayında `sla`'dan üretilir; her yayında şablonun bütün kuralları pasifleşir ve yeniden yazılır
+    (`PublishWorkflowDefinitionHandler.cs:177-203`); bağımsız uç v2 denetimi olmadan yazar (`CreateSlaEscalationRuleHandler.cs:56-81`);
+    tarama kuralı görev başına o anda okur (`RunWorkflowEscalationsHandler.cs:229-242`); tarama anahtarı `{run}:{taskId:N}:{action}`
+    (`:578-584`).
+  - İki tasarım ekranı `approval`, `review` ve `task` sunuyor; etiketler hardcoded (`Designer.cshtml:143-147`,
+    `VisualDesigner.cshtml:114-118`). `designer-page.js` kök `schemaVersion`'ı bir alandan (`:268`, varsayılan `workflow_schema_v1`),
+    yayın isteğinin `SchemaVersion`'ını başka alandan (`:338-344`) okur; iki metnin eşitliği bugün denetlenmiyor.
+  - Geçmiş `SequenceNo` sırasıyla okunur (`GetWorkflowInstanceHistoryHandler.cs:63`); `Start` satırında `Comment` döndürülmez (`:114`).
+
 ### 19.3 Ölçülmeyenler
 
 - Üretim / dev veride `SchemaVersion` metinleri ve v2 metnine eşit eski satır olup olmadığı.
 - (r2'de ölçüldü: `WorkItemActor` rol kimliği taşımıyor.) Rol kimliklerini aktöre taşımanın yükü ve sahipliği (T-12).
 - Tüketicilerin (MDM, Treasury) "inconsistent" yanıtında kaydı gerçekten serbest bırakıp bırakmadığı. Bu yalnız kanıt handler'ının
   yorumundan biliniyor (`:108-116`); tüketici kodu okunmadı.
-- `SlaEscalationRule` kaynağı (tanımın `sla` alanından mı üretiliyor).
+- (r3'te ölçüldü: `SlaEscalationRule` kaynağı ve ömrü, §8.6.4.)
+- Tüketicilerin (MDM, Treasury) preflight yanıtındaki `TaskStatus` ve iptal kanıtındaki `ApprovalTaskId` alanlarını nasıl okuduğu. BB-3
+  ile v2 örnekte bu değerler bilinen görevden farklı olabilir; bugünkü tüketici tanımları v1'dir, etkisi yoktur.
+- Güvenilir tüketicilerin `context` gönderen istemci kodu ve 400 `WORKFLOW_TRUSTED_START_INVALID` / `WORKFLOW_CONTEXT_INVALID`'i nasıl
+  işlediği (tüketici kodu okunmadı).
+- 32 eşzamanlı kararın gerçek Mongo replika kümesinde süre ve deneme dağılımı (AC-29 e ölçer).
 - `ix_approval_tasks_tenant_instance_status`'un sayım okumasına yetip yetmediği.
 - Güvenilir tüketicilerin (Treasury, MDM, TimeEntry, Tasks) 409 `WORKFLOW_NO_ELIGIBLE_APPROVER`'ı ve yeni 400 kodlarını nasıl işlediği
   (MDM'nin 409'u karantinaya aldığı yalnız koordinatör yorumundan, `WorkflowInstanceStartCoordinator.cs:739-741`).
@@ -1170,7 +1550,11 @@ satırı, `MOD-0181-FU01` (biçim emsali), WF-S17-DL2 işçi raporu başı. Kod:
 - Rol üyelerine bildirim (Auth üye listesi ucu gerekir — Auth sahibi Ali; bugün gerekmez).
 - WF-TPL-01 (Treasury şablonları) v2 özelliklerini kullanacaksa paket eki.
 - PR #49 (MOD-0023-FU01) birleşirse `WorkflowModels.cs` çatışması — onun sahibinde.
-- v2 paralel tanıma geçen güvenilir tüketicinin iptal sınırlaması (§8.6.5) — tüketicinin kendi paketi.
+- v2 tanıma geçen güvenilir tüketicinin, iptal kanıtındaki `ApprovalTaskId`'nin bildiği görevden farklı olabileceğini işlemesi (BB-3,
+  §8.6.5) — tüketicinin kendi paketi.
+- Sürüme bağlı SLA kuralları (bugün kurallar şablon başınadır ve her yayında yeniden yazılır, §8.6.4) — gerekirse ayrı takip işi.
+- Güvenilir iptal satırının ters alan kullanımının (`TrustedWorkflowCancellationCoordinator.cs:173-176`) düzeltilmesi — kanıt ve tüketici
+  etkisi ölçülmeden yapılmaz; gerekirse ayrı takip işi.
 - Görev açıkken adayın uygunluğunu yitirmesini algılama (§2.2) — gerekirse ayrı takip işi.
 - Rol silinip yeniden oluşturulunca açık görevlerin yeniden bağlanması (§8.4) — gerekirse ayrı takip işi.
 
@@ -1184,15 +1568,15 @@ mevcut komutların davranışı değişir (AUD-001 geçiş kuralı gereği hepsi
 | Komut | Olay adı | Nesne (tür) | Yol | Önceki/sonraki ya da değişen alanlar | İstisna sınıfı + gerekçe |
 |---|---|---|---|---|---|
 | PublishWorkflowDefinitionCommand | `workflow.definition.published` (yeni, CT önerisi) | WorkflowTemplateVersion | a (T-9 evetse; hayırsa "Bilinen borç"ta kalır) | AfterState: TemplateId, VersionNumber, SchemaVersion, DefinitionSchemaLevel, tanım özeti (JSON değil) | — |
-| StartWorkflowInstanceCommand | geçiş günlüğü `Start` (+ kardeş `Start`; AA-14 gereği `StepSkipped` yok) | WorkflowInstance, ApprovalTask | c (`is-akisi-gecis-gunlugu`) | aktör, durum, adım; `RoutingContextHash` (değer değil) | — |
-| StartTrustedWorkflowInstanceCommand | geçiş günlüğü `Start` (+ `StepSkipped`, kardeş `Start`) | WorkflowInstance, ApprovalTask | c (Dolaylı, `IWorkflowInstanceStartCoordinator`) | aynı; satır sırası §8.5.1 | — |
-| ApproveWorkflowTaskCommand | `workflow.task.approve` + günlük `Approve` (+ `StepSkipped`, kardeş `Cancel`) | ApprovalTask | a + c | görev / örnek önceki → sonraki durum, sayım, kardeş iptalleri | — |
+| StartWorkflowInstanceCommand | geçiş günlüğü `Start` (+ kardeş `Start`; AA-14 gereği `StepSkipped` yok) | WorkflowInstance, ApprovalTask | c (`is-akisi-gecis-gunlugu`) | aktör, durum, adım; bağlam yok (genel başlatma `context` kabul etmez, r3 F-8) | — |
+| StartTrustedWorkflowInstanceCommand | geçiş günlüğü `Start` (+ `StepSkipped`, kardeş `Start`) | WorkflowInstance, ApprovalTask | c (Dolaylı, `IWorkflowInstanceStartCoordinator`) | aktör, durum, adım; `RoutingContextHash` (değer değil); satır sırası §8.5.1 | — |
+| ApproveWorkflowTaskCommand | `workflow.task.approve` + günlük `Approve` (+ `StepSkipped`, kardeş `Cancel`) | ApprovalTask | a + c | görev / örnek önceki → sonraki durum, sayım, kardeş iptalleri; r3'ün yeni 409'ları (F-2, F-6) satır yazmaz | — |
 | RejectWorkflowTaskCommand | `workflow.task.reject` + günlük `Reject` (+ kardeş `Cancel`) | ApprovalTask | a + c | aynı; adımı bitirmeyen ret (AA-15) de satır yazar | — |
 | DelegateWorkflowTaskCommand | mevcut olay + günlük `Delegate` | ApprovalTask | a + c | yeni ret yolu (403 rol, 409 bir kişi bir oy) yazmaz | — |
 | RequestInfoWorkflowTaskCommand | mevcut olay + günlük `RequestInfo` | ApprovalTask | a + c | rol kontrolü eklenir | — |
 | CancelWorkflowTaskCommand | mevcut olay + günlük `Cancel` (+ kardeş `Cancel`) | ApprovalTask, WorkflowInstance | a + c | kardeş iptalleri | — |
 | RunWorkflowEscalationsCommand | günlük `Escalate` / `Timeout` (+ kardeş `Cancel`) | ApprovalTask, WorkflowInstance | c (Dolaylı, `WorkflowTerminalTransitionWriter`) | görev başına; zaman aşımında kardeş kapanışı (§8.6.4) | — |
-| CancelTrustedWorkflowInstanceCommand | geçiş günlüğü `Cancel` (+ kardeş `Cancel`) | ApprovalTask, WorkflowInstance | c (Dolaylı, `ITrustedWorkflowCancellationCoordinator`; origin/main `audit-ledger/Diten.Platform.md:48`) | kardeş iptalleri; satır sırası §8.6.7 | — |
+| CancelTrustedWorkflowInstanceCommand | geçiş günlüğü `Cancel` (+ kardeş `Cancel`) | ApprovalTask, WorkflowInstance | c (Dolaylı, `ITrustedWorkflowCancellationCoordinator`; origin/main `audit-ledger/Diten.Platform.md:48`) | v2 örnekte örnek düzeyi çözüm (BB-3): bütün açık görevlerin kapanışı, kapanış görevi; satır sırası ve alanlar §8.6.7 | — |
 
 Kayda yazılmayacak: bağlam değerleri (tutar, öznitelik metinleri) — yalnız `RoutingContextHash` ve anahtar adları; tanım JSON'u — yalnız
 özeti. Parola / token / özel nitelikli veri yok. Reddedilen kararlar (403 / 409) bugünkü gibi `AuditBehavior` ile "denendi" olarak
@@ -1206,29 +1590,30 @@ Yeni kayıt türü yok; görünen kod üretilmez (RCS-001 kapsamı dışında).
 
 | dilim | ad | kapsadığı bölümler | gerekli kanıt seviyesi | plan yetenek kimliği | plan MVP |
 |---|---|---|---|---|---|
-| DL-1 | çekirdek: tanım şeması v2 (katı yayın, v1 aynen) + başlatma bağlamı (genel ve güvenilir; değişmez; parmak izi) + yayın denetimi | Owned Objects, Entity Fields, Şema sürümü (DL-1), Başlatma bağlamı (DL-1), Validation Rules, Failure Path to Verify, Authorization Convention, Audited Events | E4 | plan kimliği yok | plan satırı yok |
+| DL-1 | çekirdek: tanım şeması v2 (katı yayın, dilim başına izinli küme, v1 aynen) + başlatma bağlamı (yalnız güvenilir; genel başlatmada 400; güvenilir ayrıştırıcı; değişmez; parmak izi) + yayın denetimi | Owned Objects, Entity Fields, Şema sürümü (DL-1), Başlatma bağlamı (DL-1), Validation Rules, Failure Path to Verify, Authorization Convention, Audited Events | E4 | plan kimliği yok | plan satırı yok |
 | DL-2 | `manager:requester[:n]` (döngü güvenli, en fazla 32 koltuk, başlatan atlanır, kökte 409) | Talep edenin yöneticisi `manager:requester[:n]` (DL-2, U-3), Validation Rules, Failure Path to Verify | E4 | plan kimliği yok | plan satırı yok |
 | DL-3 | `role:{kod}` (karar anında canlı üyelik, 403, Görev Merkezi gösterimi) | Rol onaycısı `role:{kod}` (DL-3, U-2), Validation Rules, Failure Path to Verify, Authorization Convention | E4 | plan kimliği yok | plan satırı yok |
 | DL-4 | `when` koşulu (yalnız güvenilir başlatma, AA-14) + `step_skipped:condition` kaydı | Koşul `when` (DL-4, U-4), Validation Rules, Failure Path to Verify, Audited Events | E4 | plan kimliği yok | plan satırı yok |
-| DL-5 | `decision.mode` (all / any / quorum(n)), aday başına görev, sürümlü sayım ve yeniden deneme, imkânsızlık reddi (AA-15), kardeş iptali, güvenilir kanıt / iptal uyarlaması, Görev Merkezi projeksiyonu, görev başına SLA | Paralel ve n'de m (DL-5, U-5), Entity Fields, Failure Path to Verify, Audited Events | E4 | plan kimliği yok | plan satırı yok |
+| DL-5 | `decision.mode` (all / any / quorum(n); BB-1), aday başına görev (en fazla 32), sürümlü sayım ve yeniden deneme, imkânsızlık reddi (AA-15), kardeş iptali, zaman aşımı (BB-2), güvenilir kanıt (kota sayımı) / örnek düzeyi güvenilir iptal (BB-3), Görev Merkezi projeksiyonu, görev başına SLA | Paralel ve n'de m (DL-5, U-5), Entity Fields, Failure Path to Verify, Audited Events | E4 | plan kimliği yok | plan satırı yok |
 | DL-6 | isteğe bağlı, ayrı onay: tasarım ekranı alanları ve etiketleri | Layout & Shell Contract, Frontend File Contract | E4 | plan kimliği yok | plan satırı yok |
 
 DL-2…DL-6 DL-1'e dayanır (v2 şeması ve bağlam). DL-2, DL-3, DL-4 birbirinden bağımsızdır; DL-5 DL-3'ün "rol yalnız `decision` yazılmamış adımda" kuralını
-(T-16) kullanır (DL-3'ten önce gelirse `role:` yayında henüz tanınmaz, kural kendiliğinden tutar). Plan hizalaması: plan satırı bu oturuma
+(BB-1) kullanır (DL-3'ten önce gelirse `role:` yayında henüz tanınmaz, kural kendiliğinden tutar). Plan hizalaması: plan satırı bu oturuma
 verilmedi; plan dosyası depoda değil → "plan satırı yok" (`module-pack-standard.md` §16). Teslim: MOD-0023 sahibinin WP'si; her dilim
-ayrı WP, paketin tamamı tek WP'ye verilmez.
+ayrı WP, paketin tamamı tek WP'ye verilmez. Her dilim v2 izinli kümesini kendi alanıyla, kendi çalışma zamanı koduyla aynı
+değişiklikte genişletir (§8.1.2, AC-47).
 
 ## 24. Dilim kapıları ve bağlı kararlar
 
-Paket onaylanmadan (künye `approved` / `ready-for-dev` + r2 için CT-APR-02 + CT-APR-01) hiçbir dilim başlamaz.
+Paket onaylanmadan (künye `approved` / `ready-for-dev` + r3 için CT-APR-02 + CT-APR-01) hiçbir dilim başlamaz.
 
 | Dilim | Başlamadan kapanması gereken | XMC-001 | AC | Sabotajlar |
 |---|---|---|---|---|
-| DL-1 | WF-S17-DL2 kabulü (T-10); T-4, T-5, T-6 (v2 metni), T-9 | yok | AC-1…AC-9, AC-40…AC-42 | S-1, S-1b, S-2…S-9, S-40, S-41 |
-| DL-2 | DL-1; T-8. `:n > 1` için ayrıca T-3 (Ali'ye XMC-001 sorusu, AA-16; **açık**). n = 1 kapsamı T-3'ü beklemez. | T-3 "evet" ise `LineManagerResolver` / `ILineManagerResolver` eklemeli yöntem (MOD-0288 / PLT-NOTIFY kökenli kod) | AC-10…AC-16, AC-40 | S-10…S-16, S-13b |
-| DL-3 | DL-1; T-2 (Ali'ye XMC-001 sorusu, AA-16; **açık**); T-12 (ölçüm: aktör rol kimliği taşımıyor, §8.4); T-16 (rol yalnız `decision` yazılmamış adımda) | T-2 "evet" ise `AuthServiceApprovalRoleDirectory` / `IApprovalRoleDirectory` eklemeli yöntem (DocumentManagementApproval kodu); T-12'de `WorkItemActor` eklemeli `RoleIds` gerekirse Görev Merkezi sahibine (sahiplik ölçülmedi) | AC-17…AC-22, AC-46, AC-40 | S-17…S-22, S-46 |
-| DL-4 | DL-1; T-6, T-7 (T-15, AA-14 ile kapandı) | yok | AC-23…AC-27, AC-43, AC-40, AC-41 | S-23…S-26, S-27a, S-27b, S-43 |
-| DL-5 | DL-1; T-14, T-16 (T-13, AA-15 ile kapandı) | yok (PR #49 dosyalarına dokunmaz) | AC-8b, AC-28…AC-37, AC-44, AC-45, AC-40, AC-41 | S-8b, S-28…S-36, S-29b, S-29c, S-30b, S-37a/b/c, S-44, S-45 |
+| DL-1 | WF-S17-DL2 kabulü (T-10); T-4, T-5, T-6 (v2 metni), T-9 | yok | AC-1…AC-9, AC-47, AC-50, AC-40…AC-42 | S-1, S-1b, S-2, S-2b, S-3…S-9, S-4b, S-47, S-50a…S-50c, S-40, S-41 |
+| DL-2 | DL-1; T-8. `:n > 1` için ayrıca T-3 (Ali'ye XMC-001 sorusu, AA-16; **açık**). n = 1 kapsamı T-3'ü beklemez. | T-3 "evet" ise `LineManagerResolver` / `ILineManagerResolver` eklemeli yöntem (MOD-0288 / PLT-NOTIFY kökenli kod) | AC-10…AC-16, AC-47, AC-40 | S-10…S-16, S-13b |
+| DL-3 | DL-1; T-2 (Ali'ye XMC-001 sorusu, AA-16; **açık**); T-12 (ölçüm: aktör rol kimliği taşımıyor, §8.4); rol yalnız `decision` yazılmamış adımda (T-16, BB-1 ile kapandı) | T-2 "evet" ise `AuthServiceApprovalRoleDirectory` / `IApprovalRoleDirectory` eklemeli yöntem (DocumentManagementApproval kodu); T-12'de `WorkItemActor` eklemeli `RoleIds` gerekirse Görev Merkezi sahibine (sahiplik ölçülmedi) | AC-17…AC-22, AC-46, AC-47, AC-40 | S-17…S-22, S-46 |
+| DL-4 | DL-1; T-6, T-7 (T-15, AA-14 ile kapandı) | yok | AC-23…AC-27, AC-43, AC-47, AC-49, AC-40, AC-41 | S-23…S-26, S-27a, S-27b, S-43, S-49a…S-49c |
+| DL-5 | DL-1 (T-13, T-14, T-16, T-17 kapandı: AA-15, BB-2, BB-1, BB-3) | yok (PR #49 dosyalarına dokunmaz) | AC-8b, AC-28…AC-37, AC-44, AC-45, AC-47, AC-48, AC-51, AC-40, AC-41 | S-8b…S-8e, S-28…S-36, S-29b, S-29c, S-30b, S-37a…S-37h, S-44, S-45, S-51 |
 | DL-6 | DL-1…DL-5'ten ilgili olanlar; ayrı onay; brief + mockup; T-11 | yok | AC-38, AC-39 | — (ölçüm) |
 
 ## 25. Açık kararlar (TBD)
@@ -1239,8 +1624,8 @@ Paket onaylanmadan (künye `approved` / `ready-for-dev` + r2 için CT-APR-02 + C
 | T-2 | Auth erişilemezken yayında 503 / kararda 403 ayrımı için `IApprovalRoleDirectory`'ye eklemeli yöntem ("ulaşılamadı ≠ üye değil") eklensin mi? | **Açık.** AA-16 gereği Ali'ye XMC-001 sorusu (DocumentManagementApproval kodu). Öneri: yayında evet (503); kararda gerek yok (403, U-2 "reddedilir"). DL-3'ün kapısıdır. | Ali (XMC-001) |
 | T-3 | `manager:requester:n` (n > 1) nasıl çalışsın? | **Açık.** AA-16 gereği Ali'ye XMC-001 sorusu. Öneri: n ∈ 1…3; `ILineManagerResolver`'a koltuktan başlayan eklemeli yöntem (mevcut yöntem değişmez). Cevap "hayır" ise DL-2 yalnız n = 1 ile yapılır (`:2` / `:3` yayında 400). Yalnız `:n > 1` kapısıdır. | Ali (XMC-001) |
 | T-4 | `RoutingContext` hangi biçimde saklansın? | Kanonik JSON metni + özet (sorgulanmaz; özet sabit). | CT |
-| T-5 | Alan adı `context` mi `routingContext` mi olsun? | `routingContext` (mevcut `displayContext` ile karışmasın). **r2'de daraltıldı (F-16):** bağlam değerleri hiçbir API yanıtında dönmez; `GET instances/{id}` yalnız `routingContextHash` ve anahtar adlarını döner. Değerler yalnız koşul değerlendirmesi için saklanır. | sahip (ad) |
-| T-6 | v2 metni ne olsun; `when` yalnız VE mi; koşulun okuduğu alan yoksa başlatma 400 mü alsın yoksa adım mı atlansın; v1 tanımla gelen bağlam ne olsun? | `workflow_schema_v2`; yalnız VE; **400** (sessiz atlama yok); v1 tanımla gelen bağlam kabul edilir ve saklanır, yönlendirmeyi etkilemez. Koşullar yalnız güvenilir başlatmada değerlendirilir (AA-14). | sahip |
+| T-5 | Alan adı `context` mi `routingContext` mi olsun? | `routingContext` (mevcut `displayContext` ile karışmasın). **r2'de daraltıldı (F-16):** bağlam değerleri hiçbir API yanıtında dönmez; `GET instances/{id}` yalnız `routingContextHash` ve anahtar adlarını döner. Değerler yalnız koşul değerlendirmesi için saklanır. **r3:** alan yalnız güvenilir başlatmada kabul edilir (F-8). | sahip (ad) |
+| T-6 | v2 metni ne olsun; `when` yalnız VE mi; koşulun okuduğu alan yoksa başlatma 400 mü alsın yoksa adım mı atlansın; v1 tanımla gelen bağlam ne olsun? | `workflow_schema_v2`; yalnız VE; **400** (sessiz atlama yok); v1 tanımla gelen bağlam kabul edilir ve saklanır, yönlendirmeyi etkilemez. Koşullar yalnız güvenilir başlatmada değerlendirilir (AA-14). **r3:** "alan yoksa 400" kuralı başlatmada bütün adımlara uygulanır (F-2, CT kararı); açık kalan: v2 metni, yalnız VE, v1 tanımla gelen bağlam. | sahip |
 | T-7 | Atlama satırı için yeni eylem değeri `StepSkipped` mı, mevcut değer + yorum mu? | Yeni değer (`StepSkipped = 8`, sona eklenir); geçmiş adı `step-skipped`. Geçmiş okuyan tüketicilerin toleransı DL-4'te ölçülür. | CT + tüketici sahipleri |
 | T-8 | Güvenilir başlatmada `manager:` kökü boşsa 409 (U-3) dönsün mü, 503 mü kalsın? MDM 409'u karantinaya alır. | U-3 gereği 409, rezervasyondan önce (AC-12). Güvenilir tüketicilerin v1 tanımları `manager:` kullanmadığı için bugün etkisi yok; v2'ye geçen tüketici 409'u kalıcı ret olarak işler. | sahip |
 | T-9 | `PublishWorkflowDefinitionCommand` yol `a` ile denetlenip "Bilinen borç"tan çıksın mı? | **Evet**, DL-1'de (AUD-001 geçiş kuralı: yazma komutunu değiştiren ilk iş). | CT |
@@ -1248,9 +1633,10 @@ Paket onaylanmadan (künye `approved` / `ready-for-dev` + r2 için CT-APR-02 + C
 | T-11 | DL-6 dil kapsamı ne olsun? Görev "Platform modülü 2 dil" diyor; ölçüm: ekran `_LayoutTenantShell`, resx 7 dilde. | en + tr zorunlu; öteki beş dil için RESX parite testi ölçülür; test istiyorsa 7 dil. | sahip |
 | T-12 | Rol görevi Görev Merkezi'nde ve `tasks/mine`'da nasıl gösterilsin? | Ölçüm: `ICurrentUserContext` ve `WorkItemActor` (`WorkAggregationModels.cs:1448-1451`) rol kimliği taşımıyor; `ITenantAuthorizationContext.RoleIds` var. Öneri: eşleşme `ITenantAuthorizationContext.RoleIds` ile yapılır; `WorkItemActor`'a eklemeli `RoleIds` eklenir (varsayılan boş). Görev başına Auth çağrısı yasak. DL-3'ün kapısıdır. | CT + Görev Merkezi sahibi (XMC-001 gerekirse) |
 | T-13 | U-5'in n'de m yorumu: ilk ret veto mu? | **Kapandı (AA-15, 2026-12-02): çoğunluk.** Ret, kotaya ulaşmak imkânsızlaşınca adımı reddeder; `all`'da tek ret, `any`'de bütün adayların reddi. | — |
-| T-14 | Paralel adımda bir görevin zaman aşımı ne anlama gelsin? | **Açık.** Öneri (§8.6.4, AC-44): bugünkü gibi örnek `TimedOut` olur (fail-closed); açık kardeşler aynı işlemde kapanır, `Timeout` satırı son yazılır. Alternatif: görev kapanır ve imkânsızlık kuralı uygulanır (§8.6.2 ve AC-44 değişir). DL-5'in kapısıdır. | sahip |
+| T-14 | Paralel adımda bir görevin zaman aşımı ne anlama gelsin? | **Kapandı (BB-2, 2026-12-02):** örnek `TimedOut`; açık kardeş görevler aynı işlemde kapanır (§8.6.4, AC-44). | — |
 | T-15 | Tutar eşiği güveni (F-2): `when` bağlamı genel başlatmadan kabul edilsin mi? | **Kapandı (AA-14, 2026-12-02): hayır.** Yalnız güvenilir tüketici başlatması; genel başlatmada `when` içeren tanım 400 (§8.5, AC-43). | — |
-| T-16 | `decision` yazılmamış adım ile açık `any` farkı. | **Yeni (r2), CT okuması.** `decision` yazılmamış adım tek görevdir (bugünkü davranış, ilk ret reddeder). Açık `decision.mode: any` aday başına görev açar; bütün adaylar reddedince ret (AA-15). `role:` yalnız `decision` yazılmamış adımda kullanılır. DL-3 ve DL-5'in kapısıdır. | sahip (teyit) |
+| T-16 | `decision` yazılmamış adım ile açık `any` farkı. | **Kapandı (BB-1, 2026-12-02):** `decision` yazılmamış adım bugünkü tek ortak görevdir (ilk onay ya da ilk ret sonucu belirler); açık `decision.mode: any` aday başına görev açar, biri onaylarsa geçer, bütün adaylar reddedince ret; rol onaycısı yalnız `decision` yazılmamış adımda. | — |
+| T-17 | v2 örnekte tüketicinin bildiği görev karara bağlanmışken (ör. paralel adımda ilk onaydan sonra) güvenilir iptal ne olsun? | **Kapandı (BB-3, 2026-12-02):** iptal edilebilir; tüketicinin bildiği görevden bağımsız olarak örnek ve açık görevler kapanır (örnek düzeyinde; sözleşme biçimi değişmez). v1 örnekte bugünkü kural kalır (CT kararı r3, §2.3 kural 1). §8.6.5, AC-8b. | — |
 
 ## 26. Page Help (UXH-001)
 
