@@ -1,0 +1,31 @@
+MDM-0220-DL1 kabul kanıtı (talimat v1.6) · betik execution/domains/master-data-management/work-packs/scripts/mdm_0220_dl1_accept.py (sha256 c9b0caa54609cbc1be30c7bd6455162e69af603f15fb276cc5c454671756eed4) · repo HEAD 4f53c5862d919d2f2e21f48d930eb32d73fe6f4a · --base 4f53c5862d919d2f2e21f48d930eb32d73fe6f4a · --out-dir docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-4
+kapsam: taban 4f53c5862d91 (ata True, birleştirme 0) · 0 yol · izinli dışı 0 · yanlış tür 0 · eksik 12 · dosya denetimi 0/0 · TUTMADI
+== testler (taban)
+yük (taban app): 1 dakikalık 8.12 (eşik 12)
+dotnet test (taban app) → docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-4/tests-app.trx
+  taban app: çıkış 0 · 40 / 40 geçti · NotExecuted 0 · kalan: yok
+  taban app: KIRMIZI
+yük (taban api): 1 dakikalık 22.81 (eşik 12)
+yük (taban api): 1 dakikalık 12.55 (eşik 12)
+yük (taban api): 1 dakikalık 16.32 (eşik 12)
+yük (taban api): 1 dakikalık 34.88 (eşik 12)
+yük (taban api): 1 dakikalık 19.66 (eşik 12)
+yük (taban api): 1 dakikalık 13.10 (eşik 12)
+yük (taban api): 1 dakikalık 8.77 (eşik 12)
+dotnet test (taban api) → docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-4/tests-api.trx
+  taban api: çıkış 0 · 0 / 0 geçti · NotExecuted 0 · kalan: yok
+  taban api: KIRMIZI
+yük (taban arch): 1 dakikalık 14.15 (eşik 12)
+yük (taban arch): 1 dakikalık 8.07 (eşik 12)
+dotnet test (taban arch) → docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-4/tests-arch.trx
+  taban arch: çıkış 0 · 22 / 22 geçti · NotExecuted 0 · kalan: yok
+  taban arch: YEŞİL
+yük (taban py): 1 dakikalık 14.78 (eşik 12)
+yük (taban py): 1 dakikalık 12.98 (eşik 12)
+yük (taban py): 1 dakikalık 9.89 (eşik 12)
+unittest (taban py) → docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-4/tests-py.log
+  taban py: çıkış 0 · 0 / 0 geçti · NotExecuted 0 · kalan: yok
+  taban py: KIRMIZI
+çapa ön denetimi: 3 / 25 tamam
+ÖZET: AC-T1=ÖLÇÜLMEDI, AC-T2=ÖLÇÜLMEDI, AC-T3=ÖLÇÜLMEDI, AC-T4=ÖLÇÜLMEDI, AC-T5=ÖLÇÜLMEDI, AC-T6=ÖLÇÜLMEDI, AC-T7=ÖLÇÜLMEDI, AC-T8=ÖLÇÜLMEDI, AC-T9=ÖLÇÜLMEDI, AC-T10=ÖLÇÜLMEDI, AC-T11=ÖLÇÜLMEDI, AC-T12=ÖLÇÜLMEDI, AC-T13=ÖLÇÜLMEDI, KAPSAM=KALDI
+SONUÇ: DURUR — çapa yok: sabotaj S2, services/Diten.MdmService/src/Diten.MdmService.Application/Features/LegalEntity/LegalEntityModels.cs dosyada 0 kez (tam 1 olmalı): 'bool Referenceable,\n    string ApprovalStatus);' (+21 sabotajda daha; anchors.json)
