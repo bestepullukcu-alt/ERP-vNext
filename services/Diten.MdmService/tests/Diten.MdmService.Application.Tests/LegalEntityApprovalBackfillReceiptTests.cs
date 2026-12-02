@@ -13,7 +13,7 @@ namespace Diten.MdmService.Application.Tests;
 /// <summary>
 /// MOD-0220 §22.4 AC-T13 (MDM-0220-DL1) — the durable receipt is written in the same Mongo transaction as the row
 /// (approval-path decision Karar 3 "Kalıcı makbuz"), on a mongod that runs transactions (<see cref="MdmTestMongo"/>);
-/// without transactions (the fixture's own standalone mongod) nothing is written and the start stops.
+/// without transactions (the fixture's own standalone mongod) nothing is written and the run throws.
 /// </summary>
 public sealed class LegalEntityApprovalBackfillReceiptTests(AuditIntentTemporalMongoFixture mongo)
     : IClassFixture<AuditIntentTemporalMongoFixture>
@@ -155,10 +155,10 @@ public sealed class LegalEntityApprovalBackfillReceiptTests(AuditIntentTemporalM
     }
 
     [Fact]
-    public async Task Without_transactions_nothing_is_written_and_the_start_stops()
+    public async Task Without_transactions_nothing_is_written_and_the_run_throws()
     {
         // The fixture's own standalone mongod (no replica set): a transaction cannot start. Outside Development the store
-        // refuses (AllowNonTransactionalWrites = false) → Unavailable → 503 → the runner stops the start.
+        // refuses (AllowNonTransactionalWrites = false) → Unavailable → 503 → the run throws.
         const string standaloneDb = "diten_mdm_dl1_ac_t13_standalone";
         var forwarder = new BackfillRecordingForwarder();
         await using var provider = Kit.Provider(mongo.StandaloneConnectionString, standaloneDb, forwarder,

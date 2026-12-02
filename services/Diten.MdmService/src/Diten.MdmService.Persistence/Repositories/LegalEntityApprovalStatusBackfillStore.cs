@@ -57,8 +57,8 @@ public sealed class LegalEntityApprovalStatusBackfillStore : ILegalEntityApprova
 
     public async Task<IReadOnlyList<Guid>> GetCandidateTenantsAsync(CancellationToken cancellationToken)
     {
-        // A row with no TenantId element is not returned by Distinct; an explicit null fails the typed read (the start
-        // stops); the empty Guid is refused by the runner (§22.3.1 B.2).
+        // A row with no TenantId element is not returned by Distinct; an explicit null fails the typed read
+        // (the attempt fails; the gate stays closed); the empty Guid is refused by the runner (§22.3.1 B.2).
         using var cursor = await _legalEntities.DistinctAsync(x => x.TenantId, EligibleFilter(), cancellationToken: cancellationToken);
         return await cursor.ToListAsync(cancellationToken);
     }
@@ -118,9 +118,8 @@ public sealed class LegalEntityApprovalStatusBackfillStore : ILegalEntityApprova
         catch (MongoException exception) when (!cancellationToken.IsCancellationRequested)
         {
             // A receipt the server refused (duplicate key, validation) or a store fault: nothing committed — refused.
-            _logger?.LogWarning(exception,
-                "mdm.legal_entity.approval_backfill.transfer_failed: the row and its receipt were not written ({ErrorType}).",
-                exception.GetType().Name);
+            // No exception object and no exception text in the log (§22.3.1 G.4): driver messages carry host names.
+            _logger?.LogWarning("mdm.legal_entity.approval_backfill.transfer_failed: the row and its receipt were not written ({ErrorType}).", exception.GetType().Name);
             return new LegalEntityApprovalBackfillTransfer(BrandWriteOutcome.Unavailable, null);
         }
     }

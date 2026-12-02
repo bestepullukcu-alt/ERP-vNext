@@ -5,11 +5,12 @@ using MediatR;
 namespace Diten.MdmService.Api.Services.LegalEntities;
 
 /// <summary>
-/// MOD-0220 §22.3.1 B.1–B.2 (MDM-0220-DL1) — the one-time legacy approval backfill, run synchronously by Program.cs on a
-/// normal start (start-up maintenance on), BEFORE the replica serves: no replica answers DRAFT for an eligible row. Per
+/// MOD-0220 §22.3.1 B.1–B.2 (MDM-0220-DL1) — the one-time legacy approval backfill. It runs as one attempt of the
+/// replica's readiness gate (<see cref="LegalEntityApprovalBackfillGate"/>, start-up maintenance on); until an attempt
+/// returns, the Legal Entity endpoints answer 503 PENDING, so no replica answers DRAFT for an eligible row. Per
 /// candidate tenant without a completion marker it sends one audited command per eligible row (its own scope); success =
 /// transferred, NOT_APPLICABLE = already done (another replica or a concurrent write), anything else throws
-/// LEGAL_ENTITY_APPROVAL_BACKFILL_FAILED and writes no marker — the start stops (fail closed). After every listed row it
+/// LEGAL_ENTITY_APPROVAL_BACKFILL_FAILED and writes no marker — the attempt fails; the gate stays closed and retries. After every listed row it
 /// writes the tenant's marker: a later start never transfers in that tenant again (review F-2; §22.3.1 B.6).
 /// One log line per tenant: tenant id, counts, marker — no connection or company data.
 /// </summary>

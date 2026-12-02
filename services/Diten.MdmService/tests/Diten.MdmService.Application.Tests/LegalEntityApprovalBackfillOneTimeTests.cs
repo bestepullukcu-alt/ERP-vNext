@@ -59,7 +59,7 @@ public sealed class LegalEntityApprovalBackfillOneTimeTests
         var tenantA = Guid.NewGuid();
         var seed = await Kit.SeedAc6Async(database, tenantA, Guid.NewGuid());
         // The runner takes a tenant's eligible rows in _id order: the failure is injected on the SECOND, so the first is
-        // transferred before the start fails.
+        // transferred before the run throws.
         var eligibleA = await Kit.Raw(database)
             .Find(Builders<BsonDocument>.Filter.In("_id", seed.Where(x => x.TenantId == tenantA && x.Transferred)
                 .Select(x => (BsonValue)Kit.Uuid(x.Id))))
