@@ -1,0 +1,6 @@
+MDM-FU07-DL1 kabul kanıtı · betik execution/domains/master-data-management/work-packs/scripts/mdm_fu07_dl1_accept.py (sha256 edcf24b5c86f36e834adbe487645ed0bf959a549903c1e470e494996d693dbe8) · repo HEAD 16dd5a093e4f72929ae73423767a2f42e7822b07 · --out-dir docs/records/audits/2026-11/mdm-fu07-dl1/red-baseline-2
+kapsam: taban 1d1ba2c28fd6 · 8 yol · izinli dışı 7 · silinen 0 · tests izinsiz M 0 · 0220 kesişimi 0 · TUTMADI
+statik: 9 / 42 · TUTMADI
+sabotaj planı ön denetimi: 0 / 14 tamam
+ÖZET: AC-1=ÖLÇÜLMEDI, AC-2=ÖLÇÜLMEDI, AC-3=ÖLÇÜLMEDI, AC-4=ÖLÇÜLMEDI, AC-5=ÖLÇÜLMEDI, AC-6=ÖLÇÜLMEDI, AC-7=ÖLÇÜLMEDI, AC-8=ÖLÇÜLMEDI, AC-9=ÖLÇÜLMEDI, AC-10=ÖLÇÜLMEDI, AC-15=ÖLÇÜLMEDI, AC-16=ÖLÇÜLMEDI, AC-17=ÖLÇÜLMEDI, AC-18=ÖLÇÜLMEDI, AC-20=ÖLÇÜLMEDI, KAPSAM=KALDI, STATİK=KALDI, KNOWN_FAILURES=ÖLÇÜLMEDI
+SONUÇ: DURUR — sabotaj planı: docs/records/audits/2026-11/mdm-fu07-dl1/sabotage-plan.json HEAD'de izlenen dosya değil

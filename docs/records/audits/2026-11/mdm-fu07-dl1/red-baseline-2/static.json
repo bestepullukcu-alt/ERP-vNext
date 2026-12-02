@@ -1,0 +1,235 @@
+{
+ "denetimler": {
+  "src: product-identifier.assigned": {
+   "aranan": "\"product-identifier.assigned\"",
+   "satır": 0,
+   "geçti": false
+  },
+  "src: product-identifier.retired": {
+   "aranan": "\"product-identifier.retired\"",
+   "satır": 0,
+   "geçti": false
+  },
+  "src: product-identifier.withdrawn": {
+   "aranan": "\"product-identifier.withdrawn\"",
+   "satır": 0,
+   "geçti": false
+  },
+  "src: gs1-company-prefix.added": {
+   "aranan": "\"gs1-company-prefix.added\"",
+   "satır": 0,
+   "geçti": false
+  },
+  "src: gs1-company-prefix.retired": {
+   "aranan": "\"gs1-company-prefix.retired\"",
+   "satır": 0,
+   "geçti": false
+  },
+  "src: product-identifier.migrated": {
+   "aranan": "\"product-identifier.migrated\"",
+   "satır": 0,
+   "geçti": false
+  },
+  "src: system:mdm-gtin-migration": {
+   "aranan": "\"system:mdm-gtin-migration\"",
+   "satır": 0,
+   "geçti": false
+  },
+  "src: mdm.product-identifiers.read": {
+   "aranan": "\"mdm.product-identifiers.read\"",
+   "satır": 0,
+   "geçti": false
+  },
+  "src: mdm.product-identifiers.assign": {
+   "aranan": "\"mdm.product-identifiers.assign\"",
+   "satır": 0,
+   "geçti": false
+  },
+  "src: mdm.product-identifiers.retire": {
+   "aranan": "\"mdm.product-identifiers.retire\"",
+   "satır": 0,
+   "geçti": false
+  },
+  "src: mdm.gs1-company-prefixes.manage": {
+   "aranan": "\"mdm.gs1-company-prefixes.manage\"",
+   "satır": 0,
+   "geçti": false
+  },
+  "src: GTIN_INVALID": {
+   "aranan": "\"GTIN_INVALID\"",
+   "satır": 0,
+   "geçti": false
+  },
+  "src: GTIN_CONFLICT": {
+   "aranan": "\"GTIN_CONFLICT\"",
+   "satır": 0,
+   "geçti": false
+  },
+  "src: GTIN_LEVEL_USE_FINISHED_GOOD_ENDPOINT": {
+   "aranan": "\"GTIN_LEVEL_USE_FINISHED_GOOD_ENDPOINT\"",
+   "satır": 0,
+   "geçti": false
+  },
+  "src: TARGET_NOT_FOUND": {
+   "aranan": "\"TARGET_NOT_FOUND\"",
+   "satır": 0,
+   "geçti": false
+  },
+  "src: GTIN_LEVEL_TARGET_MISMATCH": {
+   "aranan": "\"GTIN_LEVEL_TARGET_MISMATCH\"",
+   "satır": 0,
+   "geçti": false
+  },
+  "src: TARGET_RETIRED": {
+   "aranan": "\"TARGET_RETIRED\"",
+   "satır": 0,
+   "geçti": false
+  },
+  "src: TARGET_DRAFT_CANCELLED": {
+   "aranan": "\"TARGET_DRAFT_CANCELLED\"",
+   "satır": 0,
+   "geçti": false
+  },
+  "src: GTIN_LEVEL_OCCUPIED": {
+   "aranan": "\"GTIN_LEVEL_OCCUPIED\"",
+   "satır": 0,
+   "geçti": false
+  },
+  "src: GTIN_PREFIX_MISMATCH": {
+   "aranan": "\"GTIN_PREFIX_MISMATCH\"",
+   "satır": 0,
+   "geçti": false
+  },
+  "src: GTIN_WITHDRAW_NOT_DRAFT": {
+   "aranan": "\"GTIN_WITHDRAW_NOT_DRAFT\"",
+   "satır": 0,
+   "geçti": false
+  },
+  "src: GS1_PREFIX_INVALID": {
+   "aranan": "\"GS1_PREFIX_INVALID\"",
+   "satır": 0,
+   "geçti": false
+  },
+  "src: GS1_PREFIX_CONFLICT": {
+   "aranan": "\"GS1_PREFIX_CONFLICT\"",
+   "satır": 0,
+   "geçti": false
+  },
+  "src: PRODUCT_IDENTIFIER_STORE_UNAVAILABLE": {
+   "aranan": "\"PRODUCT_IDENTIFIER_STORE_UNAVAILABLE\"",
+   "satır": 0,
+   "geçti": false
+  },
+  "src: UNKNOWN_GTIN": {
+   "aranan": "\"UNKNOWN_GTIN\"",
+   "satır": 0,
+   "geçti": false
+  },
+  "ModuleRegistration'da yok: mdm.product-identifiers": {
+   "aranan": "\"mdm.product-identifiers.",
+   "satır": 0,
+   "geçti": true
+  },
+  "ModuleRegistration'da yok: mdm.gs1-company-prefixes": {
+   "aranan": "\"mdm.gs1-company-prefixes.",
+   "satır": 0,
+   "geçti": true
+  },
+  "ProductLegalEntityScopeWriteAdmissionContractTests.cs: AssignProductIdentifierCommand": {
+   "aranan": "\"AssignProductIdentifierCommand\"",
+   "satır": 0,
+   "geçti": false
+  },
+  "ProductLegalEntityScopeWriteAdmissionContractTests.cs: RetireProductIdentifierCommand": {
+   "aranan": "\"RetireProductIdentifierCommand\"",
+   "satır": 0,
+   "geçti": false
+  },
+  "ProductLegalEntityScopeWriteAdmissionContractTests.cs: WithdrawProductIdentifierCommand": {
+   "aranan": "\"WithdrawProductIdentifierCommand\"",
+   "satır": 0,
+   "geçti": false
+  },
+  "ProductLegalEntityScopeWriteAdmissionContractTests.cs: MigrateFinishedGoodGtinsCommand": {
+   "aranan": "\"MigrateFinishedGoodGtinsCommand\"",
+   "satır": 0,
+   "geçti": false
+  },
+  "ProductLegalEntityScopeWriteAdmissionContractTests.cs: Mutation_inventory_is_exactly_the_frozen_30_commands_and_has_no_unclassified_thirty_first_writer": {
+   "aranan": "Mutation_inventory_is_exactly_the_frozen_30_commands_and_has_no_unclassified_thirty_first_writer(",
+   "satır": 0,
+   "geçti": false
+  },
+  "ProductLegalEntityScopeWriteAdmissionContractTests.cs: Assert.Equal(30,": {
+   "aranan": "Assert.Equal(30,",
+   "satır": 0,
+   "geçti": false
+  },
+  "fikstür YAML = sözleşme YAML (bayt)": {
+   "geçti": true
+  },
+  "pin V11YamlSha256 = sha256(product-master-bundle.openapi.yaml)": {
+   "pin": "4f71022f804ac05fe3e37c3b0f05b8e57408dc5a540d1b5f9b70b515ad4a7db2",
+   "gerçek": "4f71022f804ac05fe3e37c3b0f05b8e57408dc5a540d1b5f9b70b515ad4a7db2",
+   "geçti": true
+  },
+  "pin V11JsonSha256 = sha256(product-master-bundle.openapi.json)": {
+   "pin": "1d5431a93a367e69c41f0f401e26d76284a2e175be44e052ba2571e457a304e2",
+   "gerçek": "1d5431a93a367e69c41f0f401e26d76284a2e175be44e052ba2571e457a304e2",
+   "geçti": true
+  },
+  "JSON fikstürü = ruby ile YAML'dan üretilmiş hâli (bayt)": {
+   "komut": [
+    "LC_ALL=en_US.UTF-8",
+    "ruby",
+    "-E",
+    "UTF-8:UTF-8",
+    "-ryaml",
+    "-rjson",
+    "-e",
+    "puts JSON.pretty_generate(YAML.load(File.read(ARGV[0])))",
+    "services/Diten.MdmService/tests/Diten.MdmService.Api.Tests/Fixtures/ProductMasterBundle/product-master-bundle.openapi.yaml"
+   ],
+   "çıkış": 0,
+   "geçti": true
+  },
+  "ProductMasterContractFixtureTests.cs:62 sürüm satırı = sözleşme info.version": {
+   "sürüm": "1.1.0-draft.16",
+   "satır_62": "Assert.Equal(\"1.1.0-draft.16\", root.GetProperty(\"info\").GetProperty(\"version\").GetString());",
+   "geçti": true
+  },
+  "SOURCE.txt 'v1.1 copied at:' kalıcı biçim (sürüm, depo yolu, sözleşme commit'i; dal / çalışma ağacı adı yok)": {
+   "satır": [
+    "v1.1 copied at: 1.1.0-draft.16, kanban-preview 5169220cf (2026-10-10)"
+   ],
+   "sözleşme_commiti": null,
+   "geçti": false
+  },
+  "SOURCE.txt worktree: / v1.1: / v1.0: satırları tabandakiyle aynı": {
+   "taban": [
+    "worktree: kanban-preview",
+    "v1.1: docs/analysis/contracts/product-master-bundle.openapi.yaml",
+    "v1.0: docs/analysis/contracts/product-master-bundle.v1.0.openapi.yaml"
+   ],
+   "head": [
+    "worktree: kanban-preview",
+    "v1.1: docs/analysis/contracts/product-master-bundle.openapi.yaml",
+    "v1.0: docs/analysis/contracts/product-master-bundle.v1.0.openapi.yaml"
+   ],
+   "geçti": true
+  },
+  "v1.0 sözleşme ve fikstürleri değişmedi": {
+   "dosyalar": {
+    "services/Diten.MdmService/tests/Diten.MdmService.Api.Tests/Fixtures/ProductMasterBundle/product-master-bundle.v1.0.openapi.yaml": true,
+    "services/Diten.MdmService/tests/Diten.MdmService.Api.Tests/Fixtures/ProductMasterBundle/product-master-bundle.v1.0.openapi.json": true,
+    "docs/analysis/contracts/product-master-bundle.v1.0.openapi.yaml": true
+   },
+   "geçti": true
+  },
+  "göç koşucusu dosyası var, *RecoveryRunner değil (K-17)": {
+   "dosya": "services/Diten.MdmService/src/Diten.MdmService.Api/Services/ProductIdentifiers/ProductIdentifierMigrationRunner.cs",
+   "geçti": false
+  }
+ },
+ "geçti": false
+}

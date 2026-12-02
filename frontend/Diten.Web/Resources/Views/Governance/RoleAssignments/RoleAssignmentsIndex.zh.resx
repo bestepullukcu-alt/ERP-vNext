@@ -88,6 +88,8 @@
   <data name="ActionVerb_Run" xml:space="preserve"><value>运行</value></data>
   <data name="ActionVerb_Execute" xml:space="preserve"><value>执行</value></data>
   <data name="ActionVerb_Retry" xml:space="preserve"><value>重试</value></data>
+  <data name="ActionVerb_RecordDepotResponse" xml:space="preserve"><value>记录仓库回复</value></data>
+  <data name="ActionVerb_RetryTransmission" xml:space="preserve"><value>重试传输</value></data>
   <data name="ActionVerb_Evaluate" xml:space="preserve"><value>评估</value></data>
   <data name="ActionVerb_Initialize" xml:space="preserve"><value>初始化</value></data>
   <data name="ActionVerb_Compare" xml:space="preserve"><value>比较</value></data>

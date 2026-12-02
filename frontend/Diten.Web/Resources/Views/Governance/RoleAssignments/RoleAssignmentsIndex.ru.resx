@@ -88,6 +88,8 @@
   <data name="ActionVerb_Run" xml:space="preserve"><value>Запуск</value></data>
   <data name="ActionVerb_Execute" xml:space="preserve"><value>Выполнение</value></data>
   <data name="ActionVerb_Retry" xml:space="preserve"><value>Повтор</value></data>
+  <data name="ActionVerb_RecordDepotResponse" xml:space="preserve"><value>Записать ответ склада</value></data>
+  <data name="ActionVerb_RetryTransmission" xml:space="preserve"><value>Повторить передачу</value></data>
   <data name="ActionVerb_Evaluate" xml:space="preserve"><value>Оценка</value></data>
   <data name="ActionVerb_Initialize" xml:space="preserve"><value>Инициализация</value></data>
   <data name="ActionVerb_Compare" xml:space="preserve"><value>Сравнение</value></data>

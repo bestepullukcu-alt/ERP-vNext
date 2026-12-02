@@ -11,7 +11,7 @@ data_mode: server
 entity_base: EntityBase
 status: ready-for-dev
 runtime_code_allowed: true
-runtime_code_scope: "Yalniz §28 Teslim dilimleri DL-1 ve DL-2 (ITEM-ACTIVATION revizyonu, 2026-12-01), dilim basina; onay satiri ve prompt kapisi olmadan kod yazilmaz, dagitilmaz. Platform kodu bu paketin kapsami disinda (XMC-001)."
+runtime_code_scope: "Yalniz §28 Teslim dilimleri DL-1, DL-2 ve DL-3 (ITEM-ACTIVATION revizyonu, 2026-12-01), dilim basina; onay satiri ve prompt kapisi olmadan kod yazilmaz, dagitilmaz. DL-3 Platform dilimi yalniz §8.7 Repo Scope (iki Platform dosyasi + Platform testleri); sahip XMC-001 sozu 2026-12-01, kod oncesi kule teyidi; incelemesi MOD-0023 kulesinde."
 owner: module-pack-author
 branch: docs/mdm/item-master-s0
 started: 2026-10-06
@@ -23,7 +23,7 @@ data_classification: "Kiracı içinde herkese açık ana veri (kiracı geneli, �
 audit_class: "Ana veri (Karar 3a) — yol b, merkezi günlük; günlük yazılamazsa iş durmaz, uyarı kalır."
 dependencies:
   - MOD-0290 (Product / Item / SKU Master — ebeveyn; kod defteri, GSKU / LSKU / Bitmiş Ürün kümeleri, durum akışı, onay bağı, denetim yolu b)
-  - MOD-0023 (ortak onay motoru — etkinleştirme ve kritik alan düzeltmesi onayı; onaycı = kiracının ITEM-ACTIVATION şablonunun ilk adımındaki atama, ör. kalite pozisyonu — §8.6; Platform kodu değişmez, kurulum ve işletme bağımlılığı §7.1)
+  - MOD-0023 (ortak onay motoru — etkinleştirme ve kritik alan düzeltmesi onayı; onaycı = kiracının ITEM-ACTIVATION şablonunun ilk adımındaki atama, ör. kalite pozisyonu — §8.6; Platform tarafı FU04 içinde ayrı Platform dilimi DL-3, yalnız iki dosya — §8.7; kurulum ve işletme bağımlılığı §7.1)
   - MOD-0288 (organizasyon, kişi ve pozisyon dizini — onaycı pozisyonla çözülür)
   - MOD-0048 (Referans Veri Yönetimi — üç yeni evrensel liste `item-uom`, `storage-condition`, `material-type`; tanım MOD-0048-FU01'de; mevcut `uom`, `pack-applicability`, `market` listelerine dokunulmaz)
   - MOD-0018 (RBAC / katalog → Auth izin eşitlemesi — yalnız tüketim)
@@ -37,7 +37,7 @@ dependencies:
 
 # MOD-0290-FU04 — Item / Material Master (kalem / malzeme ana kaydı)
 
-> **ready-for-dev (ITEM-ACTIVATION revizyonu, 2026-12-01) · onay satırı yok · kod yalnız §28 DL-1 / DL-2.**
+> **ready-for-dev (ITEM-ACTIVATION revizyonu, 2026-12-01) · onay satırı yok · kod yalnız §28 DL-1 / DL-2 / DL-3 (DL-3 Platform dilimi, §8.7).**
 > Main'de bu paketin onay satırı yoktur; bu revizyon fiilen ilk onaya gider.
 >
 > **Değişen bölümler (2026-12-01, önceki sha256 `9bafec70…`, ölçüm tabanı origin/main `2cea20b67`):** künye (status,
@@ -45,7 +45,24 @@ dependencies:
 > satırlar; §5 yeni satırlar DL-1 / DL-2; §7.1 MOD-0023 satırı ve yeni bağımlılık satırları; §8.1 gönder satırı; §8.4 (A)
 > ve (B)'ye bağlı yeni (C); §8.6 yeni; §13 yeni satırlar; §14 insana verilemeyenler satırı; §17 S2 maddesi ve yeni
 > AC-1…AC-18; §18 yeni kodlar; §19 yeni maddeler; §21 not; §23 #3, #9, #10; §26, §27, §28 yeni. Diğer bölümler
-> değişmedi. Kaynak: [sahip kararı](../../../../docs/records/decisions/2026-12/mdm-fu04-item-activation-owner-decision-01.md)
+> değişmedi.
+>
+> **Değişen bölümler (inceleme turu 1, DÜZELT; önceki sha256 `56eda2b4…`, kayıt
+> `docs/records/reviews/MOD-0290-FU04/2026-12-01-56eda2b4-son-bakis.md`):** F-1 ve sahip kararı 02 — künye
+> (`runtime_code_scope`, MOD-0023 bağımlılığı), §0.4 R-3 ve yeni R-4, §2.6, §5 yeni DL-3 satırı, §7.1 Platform ayrıştırıcısı satırı ve reddedilen yer
+> tutucu seçeneği, yeni §8.7 Platform dilimi, AC-4, yeni AC-24…AC-29, §26 adım 1, §28 DL-3; F-2 §8.6.2 okuma kuralı, AC-8;
+> F-3 §8.6.2 altyapı hatası satırı, AC-19; F-4 §8.6.2 adım 3, §8.6.4 pencere, AC-20; F-5 §8.6.3 çitsiz kayıt satırı, AC-21;
+> F-6 yeni §8.6.6, §8.6.2 adım 1, AC-13; F-7 §8.6.1 dayanak dosyaları; F-8 §8.6.2 kapanmış anahtar ve
+> `ITEM_ACTIVATION_START_KEY_CONFLICT`, AC-22; F-9 §8.6.5 `TemplateId`, AC-4; F-10 §8.6.5 doğrulayıcı, AC-23; F-11 AC-14,
+> §8.6.3 pencere satırı, §23 #9; F-12 R-4, AK-R8. Ayrıca boş koltuk için `ITEM_ACTIVATION_APPROVER_SEAT_EMPTY` (AC-3, AC-17),
+> §13 yeni satırlar, §19, §27 AK-R7…AK-R10.
+>
+> **Değişen bölümler (inceleme turu 2, KOŞULLU; önceki sha256 `e0349ccf…`, kayıt
+> `docs/records/reviews/MOD-0290-FU04/2026-12-01-e0349ccf-son-bakis.md`):** F-13 §8.6.2 altyapı satırı (geçici yazım
+> çakışması), AC-8 (iii); F-14 §8.6.5 tekrar gövdesi kuralı, AC-4; F-15 §8.6.3 ilk iki satır, AC-11; F-16 §8.6.6 yol 1, 3,
+> 4 ve "yapan kalıcı yoksa" kuralı, §8.6.3 tarama kodları, yeni AC-30; F-11 §8.6.3 denetim cümlesi, §21 notu; F-17 §6
+> Platform istisnası, §26 adım 2 (`TemplateId`), §26 geri dönüş, §5 / §8.7 DL-3 test kapsamı
+> (`TrustedWorkflowConsumerSecurityTests.cs`); F-18 dayanak listesinde iki `appsettings.Development.json` tam yolla. Kaynak: [sahip kararı](../../../../docs/records/decisions/2026-12/mdm-fu04-item-activation-owner-decision-01.md)
 > ve kulenin 2026-12-01 yol (i) kararı (aktarılan).
 >
 > İlk taslak 2026-10-06 (G0); 2026-10-07 (S0) revizyonu stok ekibiyle
@@ -127,7 +144,8 @@ Platform başlatma çağrısı").
 | R-1 | Ara yol açılmaz: canlıda `ItemActivationWorkflow:Enabled` kapalı kalır; revizyon kabul edilip §26 canlı sırası tamamlanana kadar açılmaz | §26 |
 | R-2a | Yayımlanmış ITEM-ACTIVATION şablonu olmayan (ya da şablonunda onaycı ataması olmayan) kiracıda gönderim **hiçbir kayıt açmadan ve kalemi kilitlemeden** reddedilir; zaten kayıtlı bir işlem Platform'dan 404 / 409 (tanım hazır değil) alırsa kilit bırakılır | §8.6 |
 | R-2b | Onaycı servis genelinden kaldırılır, kiracının ITEM-ACTIVATION şablonunun ilk adımındaki atamaya taşınır; `ApproverPositionId` kalkar; `Enabled` yalnız canlıya alma ve acil kapatma anahtarı olarak kalır (gerekçe §8.6.5) | §2.6, §8.6 |
-| R-3 | Platform tarafı MOD-0023'ün işidir (XMC-001); bu pakette Platform dosyası yoktur. **Ölçüm (§8.6.1):** servis kimliğiyle şablon / yayım okuma ucu bu revizyon için **gerekmez**, çünkü var olan başlatma ucu hazır olmayan kiracıya hiçbir şey yazmadan kesin cevap verir. Kalan Platform işleri yapılandırma ve kurulumdur (§7.1, §27) | §7.1, §27 |
+| R-3 | Platform tarafı MOD-0023'ün işidir (XMC-001); sahip kararı 02'ye kadar bu pakette Platform dosyası yoktu, şimdi yalnız DL-3'ün iki dosyası var (§8.7). **Ölçüm (§8.6.1):** servis kimliğiyle şablon / yayım okuma ucu bu revizyon için **gerekmez**, çünkü var olan başlatma ucu hazır olmayan kiracıya hiçbir şey yazmadan kesin cevap verir. **Ama Platform kodu değişmeden olmaz (tur 1 F-1, kule doğruladı):** güvenilir başlatma ayrıştırıcısı boş ya da eksik `candidatePrincipalIds`'i 400 ile reddeder (`TrustedWorkflowConsumerRequestParser.cs:68`, `:275-277`, `:298-300`). Gereken Platform değişikliği ayrıştırıcıda ve başlatma koordinatöründedir, okuma ucunda değil. **Sahip kararı 02 (2026-12-01, aktarılan söz "Evet, FU04 içinde"; [kayıt](../../../../docs/records/decisions/2026-12/mdm-fu04-platform-slice-owner-decision-02.md)):** bu değişiklik FU04'ün içinde ayrı **Platform dilimi DL-3** olarak yazılır, yalnız iki Platform dosyası (§8.7); XMC-001 sözü verildi, kod başlamadan kule sahibe bir kez daha teyit ettirir; dilimi MOD-0023 kulesi inceler. Canlı sırası: DL-3 → MDM (§26) | §7.1, §8.7, §26, §27 |
+| R-4 (karar notu, tur 1 F-12) | Sahip kararı madde 3 Platform bağımlılığını "servis kimliğiyle şablon / yayım okuma ucu" olarak adlandırdı. Ölçümden sonra paket bu yönden **sapar**: okuma ucu yerine güvenilir başlatma ayrıştırıcısı değişikliği istenir; sahip kararı 02 ile bu değişiklik FU04'ün DL-3 Platform dilimidir (MOD-0023 dosyaları, XMC-001 sözüyle). Okuma ucundan ayrıştırıcıya dönüş sahibin kararı 02'yle kayda geçti (AK-R8 kapandı); okuma ucu ekran ihtiyacı için AK-R5'te açık kalır | §8.7, §27 |
 
 ## 1. Module Summary
 
@@ -219,7 +237,7 @@ uygulanmaz. GSKU / LSKU / Bitmiş Ürün'e eklenen stok alanları satırın bug�
 | Konu | Kural |
 |---|---|
 | Ne onaylanır | Kalemde etkinleştirme (Taslak → Etkin), **yeniden etkinleştirme** (Kullanım dışı → Etkin) ve etkin kalemde **kritik alan düzeltmesi** (sonraki dilim). Etkin kalemde yalnız ad ve açıklama onaysız, denetim iziyle düzenlenir; diğer bütün alanlar kritiktir (tasarım §C). Boş alanın ilk doldurulması onaysız, denetimle; onaylı GSKU / Bitmiş Ürün'de ve etkin kalemde dolu değerin değiştirilmesi MOD-0023 onayıyla (kritik alan düzeltmesi) — CT kararı O-8 |
-| Onaycı | **Kiracının ITEM-ACTIVATION şablonunun ilk adımındaki atama** (`assignment.candidatePrincipalIds`, ör. `position:<QA Müdürü pozisyonu>` — OD-7). Motor pozisyonu kişilere çözer, ilk karar veren karar verir (GP-1b kalıbı). MDM adayı **göndermez** (`candidatePrincipalIds: []`); servis genelindeki `ItemActivationWorkflow:ApproverPositionId` kalkar (R-2b, §8.6). *(2026-12-01 öncesi: servis genelinde tek pozisyon kimliği — `ItemActivationWorkflowStartRequestFactory.cs:68`.)* |
+| Onaycı | **Kiracının ITEM-ACTIVATION şablonunun ilk adımındaki atama** (`assignment.candidatePrincipalIds`, ör. `position:<QA Müdürü pozisyonu>` — OD-7). Motor pozisyonu kişilere çözer, ilk karar veren karar verir (GP-1b kalıbı). MDM adayı **göndermez** (`candidatePrincipalIds: []`; Platform'un bunu kabul etmesi DL-3 Platform dilimine bağlı — §8.7); servis genelindeki `ItemActivationWorkflow:ApproverPositionId` kalkar (R-2b, §8.6). *(2026-12-01 öncesi: servis genelinde tek pozisyon kimliği — `ItemActivationWorkflowStartRequestFactory.cs:68`.)* |
 | Yapan ≠ onaylayan | Kendi kaydını onaylayan kişinin kararı uygulanmaz; `platform_admin` atlatması bu alan kuralını geçemez |
 | Bağlantı noktası | GP / GSKU kalıbı (`ProductIdentityWorkflowBinding`, güvenli başlatma, iz arama); S2'de LSKU kopyası yerine **paylaşılan** bağlantı noktası. Paylaşılan dosyalar (`ProductIdentityWorkflowFaultPolicy.cs`, `IdentityApprovalBinding.cs`, `PlatformProductIdentityWorkflowClient.cs`) bu revizyonda **değişmez**; kaleme özgü sınıflama kalem işlemcisindedir (§8.6) |
 | Kiracı hazırlığı | Başlatma çağrısının kendisi hazırlık denetimidir: kalem kilitlenmeden **önce** gönderilir; kesin ret (404 / 409 / aday yok) hiçbir şey yazmaz (§8.6) |
@@ -370,7 +388,8 @@ tanımlı. Yeni dosya açılmadı.
 | S5 | `frontend/Diten.Web/Views/MasterDataManagement/Items/**`, `wwwroot/assets/js/MasterDataManagement/Items/**`; `Views/MasterDataManagement/Gskus/**` ve `FinishedGoods/**` içinde "Stok davranışı" parçaları; resx (7 dil); kendini kaydetme |
 | S6 | çevrim doğrulayıcısı (alan hizmeti) + testler (§4.4) |
 | S7 | dev verisi adımları (R-07 — stok ekibinin dev verisi isteği) `docs/guides/operations/` altında (nasıl yapılır belgesi — docs-organization 4. soru); stok ekibine bildirim |
-| DL-1 (2026-12-01) | `services/Diten.MdmService/src/Diten.MdmService.Application/Features/ItemMaster/Handlers/CommandHandlers/ItemActivationSkeletonHandlers.cs` · `…/Features/ItemMaster/Activation/ItemActivationWorkflowProcessor.cs` · `…/Features/ItemMaster/Activation/ItemActivationWorkflowStartRequestFactory.cs` · `services/Diten.MdmService/src/Diten.MdmService.Api/Configuration/ItemActivationWorkflowOptions.cs` · `services/Diten.MdmService/src/Diten.MdmService.Api/Program.cs` (yalnız kalem onayı kaydı) · `services/Diten.MdmService/src/Diten.MdmService.Api/appsettings.Development.json` (yalnız `ItemActivationWorkflow` notu ve bölümü) · `services/Diten.MdmService/src/Diten.MdmService.Api/Services/ItemMaster/ItemActivationWorkflowRecovery.cs` · `services/Diten.MdmService/src/Diten.MdmService.Domain/Repositories/IItemWorkflowOperationRepository.cs` · `services/Diten.MdmService/src/Diten.MdmService.Persistence/Repositories/ItemWorkflowOperationRepository.cs` · kalem onayı testleri `services/Diten.MdmService/tests/**` (kesin dosyalar DL-1 prompt'unda ölçülür) · `docs/guides/operations/service-trust-chain-runbook.md` (yalnız kalem onayı bölümü). **Değişmez:** paylaşılan `ProductItemSkuMaster/Workflow/**` ve `Infrastructure/Workflow/PlatformProductIdentityWorkflowClient.cs`; Platform'un hiçbir dosyası (XMC-001) |
+| DL-1 (2026-12-01) | `services/Diten.MdmService/src/Diten.MdmService.Application/Features/ItemMaster/Handlers/CommandHandlers/ItemActivationSkeletonHandlers.cs` · `…/Features/ItemMaster/Activation/ItemActivationWorkflowProcessor.cs` · `…/Features/ItemMaster/Activation/ItemActivationWorkflowStartRequestFactory.cs` · `services/Diten.MdmService/src/Diten.MdmService.Api/Configuration/ItemActivationWorkflowOptions.cs` · `services/Diten.MdmService/src/Diten.MdmService.Api/Program.cs` (yalnız kalem onayı kaydı) · `services/Diten.MdmService/src/Diten.MdmService.Api/appsettings.Development.json` (yalnız `ItemActivationWorkflow` notu ve bölümü) · `services/Diten.MdmService/src/Diten.MdmService.Api/Services/ItemMaster/ItemActivationWorkflowRecovery.cs` · `services/Diten.MdmService/src/Diten.MdmService.Domain/Repositories/IItemWorkflowOperationRepository.cs` · `services/Diten.MdmService/src/Diten.MdmService.Persistence/Repositories/ItemWorkflowOperationRepository.cs` · kalem onayı testleri `services/Diten.MdmService/tests/**` (kesin dosyalar DL-1 prompt'unda ölçülür) · `docs/guides/operations/service-trust-chain-runbook.md` (yalnız kalem onayı bölümü). **Değişmez:** paylaşılan `ProductItemSkuMaster/Workflow/**` ve `Infrastructure/Workflow/PlatformProductIdentityWorkflowClient.cs`; Platform dosyaları yalnız DL-3'te |
+| DL-3 (2026-12-01, Platform dilimi, §8.7) | Yalnız `services/Diten.Platform/src/Diten.Platform.API/Models/Workflow/TrustedWorkflowConsumerRequestParser.cs` · `services/Diten.Platform/src/Diten.Platform.Application/Features/Workflow/Services/WorkflowInstanceStartCoordinator.cs` · Platform testleri `services/Diten.Platform/tests/Diten.Platform.Application.Tests/Workflow/**` ve `services/Diten.Platform/tests/Diten.Platform.Application.Tests/Security/TrustedWorkflowConsumerSecurityTests.cs` (kesin dosyalar DL-3 prompt'unda ölçülür). `StartWorkflowInstanceHandler`, `WorkflowModels.cs` ve diğer Platform dosyaları **değişmez** |
 | DL-2 (2026-12-01) | `frontend/Diten.Web/Views/MasterDataManagement/Items/ItemRefusals.cs` · `frontend/Diten.Web/Resources/Views/MasterDataManagement/Items/ItemRefusals.{en,tr,fr,es,zh,ar,ru}.resx` · `frontend/Diten.Web.Tests/Controllers/ItemRefusalBridgeTests.cs` |
 
 ## 6. Protected Paths
@@ -385,7 +404,9 @@ tanımlı. Yeni dosya açılmadı.
 - GP / GSKU / LSKU / Bitmiş Ürün kümeleri: S3 yalnız **ekleme** yapar (stok alanları + yeni komutlar); mevcut
   komutlar, işlemciler ve testleri değişmez ve yeşil kalır. Paylaşılan onay bağlantı noktası S2'de yalnız çıkarılır.
 - MDM ve ağ geçidi `Program.cs` içindeki 64 KB başlık sınırı — düşürülemez (sözleşmenin parçası, §8.5).
-- Platform: yalnız ekleme (yeni denetim işlemleri ve referans listeleri); silme / değiştirme yok.
+- Platform: yalnız ekleme (yeni denetim işlemleri ve referans listeleri); silme / değiştirme yok. **İstisna (2026-12-01, sahip
+  kararı 02, XMC-001):** DL-3 yalnız iki Platform dosyasını değiştirir — `TrustedWorkflowConsumerRequestParser.cs` ve
+  `WorkflowInstanceStartCoordinator.cs` (§8.7); başka Platform dosyası değişmez.
 
 ## 7. Dependencies / Boundaries
 
@@ -395,7 +416,9 @@ tanımlı. Yeni dosya açılmadı.
 |---|---|---|
 | Denetim yolu b (`mdm-merkezi-iletim`) | **Var** (`tests/architecture/audit-ledger/Diten.MdmService.md`) | Hayır |
 | MDM HTTP test barındırıcısı (`MdmHttpHost`, gerçek Mongo) | G0 ölçümü (2026-10-06): bu dalda yok; `feature/mdm/product-five-takeover` ve `feature/mdm/product-fg-accept` dallarında var. S1 prompt'unda yeniden ölçülür | **S1 için evet** |
-| MOD-0023 onay motoru + pozisyonla aday | Var (GP-1b). **Ölçüldü (origin/main `2cea20b67`):** güvenilir başlatma yayımlanmış sürümün ilk adımında aday varsa onu kullanır, istekteki adaylar yok sayılır (`WorkflowInstanceStartCoordinator.cs:111-120`, `WorkflowDefinitionRuntimePlan.cs:154-170` `assignment.candidatePrincipalIds`); pozisyon kiracı kapsamlı depolarla çözülür (`WorkflowCandidateResolver.cs:29-80`, `PositionRepository.cs:10`); boş aday dizisi kabul edilir (`TrustedWorkflowConsumerRequestParser.cs:68`, `TryStringArray`) | **DL-1 için hayır** (Platform kodu değişmez). Canlı için evet: §26 adım 1–3 |
+| MOD-0023 onay motoru + pozisyonla aday | Var (GP-1b). **Ölçüldü (origin/main `2cea20b67`):** güvenilir başlatma yayımlanmış sürümün ilk adımında aday varsa onu kullanır, istekteki adaylar yok sayılır (`WorkflowInstanceStartCoordinator.cs:111-120`, `WorkflowDefinitionRuntimePlan.cs:154-170` `assignment.candidatePrincipalIds`); pozisyon kiracı kapsamlı depolarla çözülür (`WorkflowCandidateResolver.cs:29-80`, `PositionRepository.cs:10`). **Boş aday dizisi bugün reddedilir** (aşağıdaki satır; DL-3) | DL-1 kodu için hayır (MDM boş dizi gönderir, anahtar kapalı dağıtılır). Canlı için evet: §26 adım 1–4 |
+| **(2026-12-01, tur 1 F-1) → DL-3** Platform güvenilir başlatma ayrıştırıcısı ve koordinatörü: boş ya da eksik `candidatePrincipalIds` kabul; şablonda da istekte de aday yoksa yeni 400, hiçbir şey ayırmadan | **Yok.** `TrustedWorkflowConsumerRequestParser.cs:68` → `TryStringArray` alan yoksa ya da dizi değilse `false` (`:275-277`), boşsa `false` (`:298-300`) → 400. Ayrıştırma geçince ilk adım adaysızsa motor bugün 503 `WORKFLOW_ASSIGNMENT_CANDIDATES_REQUIRED` döner (`WorkflowInstanceStartCoordinator.cs:111-120`, `:153-165`) — boş koltukla ayırt edilemez | **Bu paketin DL-3 dilimi** (sahip kararı 02; §8.7). MDM DL-1'i durdurmaz (anahtar kapalı dağıtılır); §26 adım 1 |
+| Reddedilen seçenek (tur 1 F-1): ayrıştırıcıyı geçmek için yer tutucu aday göndermek | — | **Reddedildi.** Şablonun ilk adımı adaysızsa motor istekteki adaya düşer (`WorkflowInstanceStartCoordinator.cs:118-120`): çıplak bir değer olduğu gibi aday olur (`WorkflowCandidateResolver.cs:63`) ve görev kimsenin karar veremeyeceği bir sahibe atanır (sahipsiz onay — §8.4 A); geçerli bir pozisyon kimliği göndermek ise sahibin kaldırdığı servis geneli onaycıyı (R-2b) geri getirir. Kesin ret yerine sessiz yanlış atama verir |
 | (2026-12-01) Platform servis kimliğiyle şablon / yayım okuma ucu (sahip kararı madde 3) | Yok (servis kimliğiyle açık uçlar yalnız POST `start`, `start-result`, `terminal-decision-evidence`, `cancel-preflight`, `cancel` — `InternalTrustedWorkflowConsumerController.cs:30-68`) | **Hayır — ölçümle düştü:** başlatma ucu şablon yok → 404, yayım yok → 409, aday yok → 503 / 400 cevaplarını hiçbir şey ayırmadan verir (`WorkflowInstanceStartCoordinator.cs:85-109`, `153-165`). Ekranın gönderimden önce hazırlığı göstermesi istenirse MOD-0023'te ayrı FU gerekir (AK-R5) |
 | (2026-12-01) Platform canlı yapılandırması: `TrustedWorkflowStartAuthorization` satırı `{Diten.MDM, TRUSTED_WORKFLOW_CONSUMER, Item, ITEM-ACTIVATION}` | Yalnız `appsettings.Development.json:272-278`'de var; canlı yapılandırma ölçülmedi (dağıtım dosyası depoda yok) | **Canlı için evet** — §26 adım 1; sahibi MOD-0023 / işletme |
 | (2026-12-01) Kiracı başına ITEM-ACTIVATION tanımı + ilk adımda onaycı ataması | Katalog şablonu atamasız (`product-identity-templates.json:138-157`); kurulum `--ensure-workflow-templates --tenant <guid> --apply` (runbook §4); atamayı kiracı yöneticisi Platform tanım düzenleyicisiyle ekler ve yayımlar (`platform.workflow.definitions.manage`) | **Kiracı canlıya alınmadan evet** — §26 adım 3. Atama eklenince kurulum aracı o kiracıda `drift` (çıkış 2) der: AK-R6 |
@@ -541,32 +564,71 @@ yeniden ölçer.
 | Başlatma anahtarı belirlenimci | `ItemActivationWorkflowStartRequestFactory.cs:42-43` (`OperationIdFor(tenant, item, version, kind)` — yapanı içermez), `:64` (`item-activation:{tenant}:{operationId}`) |
 | Platform aynı anahtarın tekrarına aynı örneği döner; başka yapan ya da başka bilgi → 409 | `WorkflowInstanceStartCoordinator.cs:216-255` (parmak izi yapanı, şablon sürümünü, adayları ve `dueAt`'i içerir: `:179-185`) |
 | İptal | `TrustedWorkflowCancellationCoordinator.cs`: ön kontrol servis kimliğiyle, örnek `Active` + görev `WaitingApproval` / `WaitingEvidence` + yükseltilmemiş ise sürümleri döner; iptal yalnız aynı yapanın devredilmiş belirteciyle (`DelegatedMakerUserId` eşitliği, değilse 403 `WORKFLOW_TRUSTED_CANCEL_REQUESTER_FORBIDDEN`) ve sürüm eşitliğiyle. MDM istemcisinde ikisi de var (`PlatformProductIdentityWorkflowClient.cs:19-20`) |
+| Güvenilir başlatma ayrıştırıcısı boş / eksik aday dizisini reddeder (tur 1 F-1) | `TrustedWorkflowConsumerRequestParser.cs:68`, `:275-277`, `:298-300` → 400; DL-3 |
+| Şablon yeniden yayımlanırsa aynı anahtarın tekrarı aynı örneğe dönmez | parmak izi şablon sürümünü içerir (`WorkflowInstanceStartCoordinator.cs:179-185`) → 409 `WORKFLOW_START_IDEMPOTENCY_CONFLICT` (`:240-255`) |
+| Kapanmış rezervasyonun anahtarı her tekrarda kapanış nedenini döner, canlanmaz | `WorkflowInstanceStartCoordinator.cs:264-274` (`ClosedAnswer`) |
+| Rezervasyon doğrulayıcısı boş onaycı ve dolu gönderim izini reddeder | `ItemWorkflowOperationRepository.cs:588-605` (`:595` `ApproverPositionId != Guid.Empty`, `:605` `LastStartSentAtUtcTicksV1 == 0`) |
+
+**Dayanak dosyaları (tam yol, origin/main `2cea20b67`; inceleme paketine girer):**
+
+- `services/Diten.MdmService/src/Diten.MdmService.Application/Features/ItemMaster/Handlers/CommandHandlers/ItemActivationSkeletonHandlers.cs`
+- `services/Diten.MdmService/src/Diten.MdmService.Application/Features/ItemMaster/Activation/ItemActivationWorkflowProcessor.cs`
+- `services/Diten.MdmService/src/Diten.MdmService.Application/Features/ItemMaster/Activation/ItemActivationWorkflowStartRequestFactory.cs`
+- `services/Diten.MdmService/src/Diten.MdmService.Application/Features/ProductItemSkuMaster/Workflow/ProductIdentityWorkflowFaultPolicy.cs`
+- `services/Diten.MdmService/src/Diten.MdmService.Application/Features/ProductItemSkuMaster/Workflow/IdentityApprovalBinding.cs`
+- `services/Diten.MdmService/src/Diten.MdmService.Persistence/Repositories/ItemRepository.cs`
+- `services/Diten.MdmService/src/Diten.MdmService.Persistence/Repositories/ItemWorkflowOperationRepository.cs`
+- `services/Diten.MdmService/src/Diten.MdmService.Infrastructure/Workflow/PlatformProductIdentityWorkflowClient.cs`
+- `services/Diten.MdmService/src/Diten.MdmService.Api/Configuration/ItemActivationWorkflowOptions.cs`
+- `services/Diten.MdmService/src/Diten.MdmService.Api/Program.cs`
+- `services/Diten.MdmService/src/Diten.MdmService.Api/Services/ItemMaster/ItemActivationWorkflowRecovery.cs`
+- `services/Diten.MdmService/src/Diten.MdmService.Api/appsettings.Development.json` (`:53-57`; tam dosya ZIP'e girer)
+- `services/Diten.Platform/src/Diten.Platform.Application/Features/Workflow/Services/WorkflowInstanceStartCoordinator.cs`
+- `services/Diten.Platform/src/Diten.Platform.Application/Features/Workflow/Services/TrustedWorkflowCancellationCoordinator.cs`
+- `services/Diten.Platform/src/Diten.Platform.Application/Features/Workflow/Handlers/CommandHandlers/WorkflowDefinitionRuntimePlan.cs`
+- `services/Diten.Platform/src/Diten.Platform.Application/Features/Workflow/Handlers/CommandHandlers/WorkflowCandidateResolver.cs`
+- `services/Diten.Platform/src/Diten.Platform.Infrastructure/Persistence/Repositories/PositionRepository.cs`
+- `services/Diten.Platform/src/Diten.Platform.API/Models/Workflow/TrustedWorkflowConsumerRequestParser.cs`
+- `services/Diten.Platform/src/Diten.Platform.API/Controllers/Internal/InternalTrustedWorkflowConsumerController.cs`
+- `services/Diten.Platform/src/Diten.Platform.API/Seed/workflow-templates/product-identity-templates.json`
+- `services/Diten.Platform/src/Diten.Platform.API/appsettings.Development.json` (`:272-278`; tam dosya ZIP'e girer)
+- `frontend/Diten.Web/Views/MasterDataManagement/Items/ItemRefusals.cs`
+- `docs/guides/operations/service-trust-chain-runbook.md`
 
 #### 8.6.2 Başlatma sırası (yol i)
 
 Gönderim ve yeniden etkinleştirme isteği (`ItemActivationRequests.StartAsync`) şu sırayla yürür; anahtar, durum,
 sürüm, R-04 alan kapısı, yapan ve belirteç denetimleri bugünkü yerinde kalır (`ItemActivationSkeletonHandlers.cs:47-69`):
 
-1. **Aynı işlem kayıtlı mı** (`OperationIdFor` belirlenimci): kayıtlıysa bugünkü makine cevap verir (değişmez).
-2. **Başlatma isteği bellekte kurulur, yazılmaz.** İstekte `candidatePrincipalIds: []` ve `dueAt: null` gider. `dueAt`
-   gönderilmez, çünkü Platform parmak izine girer (`:179-185`) ve her çağrıda yeniden hesaplanan bir değer aynı isteğin
-   tekrarını 409 `WORKFLOW_START_IDEMPOTENCY_CONFLICT`'e çevirir; süre kiracı şablonunun adımındaki SLA'dan gelir.
+1. **Aynı işlem kayıtlı mı** (`OperationIdFor` belirlenimci): kayıtlıysa bugünkü makine cevap verir — **anahtardan
+   bağımsız** (tur 1 F-6). Anahtar yalnız **yeni** işlemi durdurur: bugün `:59` bilinen işlemi de 503'le kesiyor; DL-1'de
+   anahtar denetimi `known == false` dalına taşınır (§8.6.6).
+2. **Başlatma isteği bellekte kurulur, yazılmaz.** İstekte `candidatePrincipalIds: []` (DL-3) ve `dueAt: null` gider.
+   `dueAt` gönderilmez, çünkü Platform parmak izine girer (`:179-185`) ve her çağrıda yeniden hesaplanan bir değer aynı
+   isteğin tekrarını 409 `WORKFLOW_START_IDEMPOTENCY_CONFLICT`'e çevirir; süre kiracı şablonunun adımındaki SLA'dan gelir.
 3. **Platform `start` çağrısı** (servis kimliği + yapanın devredilmiş belirteci). Bütçe içinde aynı anahtarla en çok bir
-   kez daha gönderilebilir (anahtar belirlenimci; tekrar ikinci örnek açamaz).
+   kez daha gönderilebilir (anahtar belirlenimci; tekrar ikinci örnek açamaz). **Pencere ve iptal belirteci (tur 1
+   F-4, tek yol):** pencere başlatma isteğinin gönderildiği anda açılır. Gönderimden itibaren Platform çağrısı, tekrarı ve
+   ardından gelen yerel yazım (aşağıdaki tablonun hangi satırı olursa) HTTP isteğinin iptal belirtecinden **ayrılır**;
+   kendi bütçeleriyle (Platform istemcisinin 2 sn bütçesi, Mongo işlem zaman aşımı) sonuna kadar yürür. İstemci bağlantıyı
+   kesse ya da ağ geçidi zaman aşımına düşse de MDM ya kaydı yazar ya da tablodaki adlı sonuca gider; "iz kalmadı" yalnız
+   süreç ölümünde olur (§8.6.4).
 4. Cevaba göre:
 
 | Platform cevabı | MDM'nin yaptığı | Kullanıcıya |
 |---|---|---|
-| 201 / 200 başarı (örnek + görev) | Tek Mongo işleminde: işlem kaydı (`WorkflowStarted`, başlatma kanıtıyla) eklenir **ve** kalem çitlenir (koşul: sürüm = beklenen, durum = kaynak, çit boş). Ardından bugünkü `ApplyLocalPendingAsync` → `PendingActivation` | 202 / 200 (bugünkü gibi) |
-| Başarı, ama çitli yazım kalem koşulu yüzünden reddedildi (kalem bu arada düzenlendi / durumu değişti) | Aynı istekte `cancel-preflight` + `cancel` (yapanın belirteci, örnek ve görev sürümleriyle); işlem kaydı yazılmaz | 409 `ITEM_ACTIVATION_SUBMIT_TARGET_CHANGED` (var olan kod) |
-| Başarı, yazım işlem kimliği çakışmasıyla reddedildi | Kayıt yeniden okunur: aynı örneğe bağlıysa bu, eşzamanlı aynı isteğin kazananıdır → tekrar cevabı, **iptal yok**; başka örneğe bağlıysa 409 `ITEM_ACTIVATION_WORKFLOW_OPERATION_CONFLICT`, iptal yok (örnek kazananındır) | 200 / 202 ya da 409 |
-| Başarı, iptal de yapılamadı (onaycı o arada karar verdi, yükseltildi, Platform cevapsız) | İşlem kaydı **çitsiz** `ManualReconciliationRequired` olarak yazılır, son hata `ITEM_ACTIVATION_START_UNBOUND`; gösterge sayar (`manual_reconciliation`, `needing_a_person`); kararı kaleme uygulanmaz (kalem bağlı değil) | 409 `ITEM_ACTIVATION_WORKFLOW_MANUAL_RECONCILIATION_NEEDED` (var olan kod) |
+| 201 / 200 başarı (örnek + görev) | Tek Mongo işleminde: işlem kaydı (`WorkflowStarted`, başlatma kanıtıyla) eklenir **ve** kalem çitlenir (koşul: sürüm = beklenen, durum = kaynak, çit boş). Ardından bugünkü `ApplyLocalPendingAsync` → `PendingActivation`. Ekleme `ReserveAsync` doğrulayıcısını kullanmaz (o `ApproverPositionId != Guid.Empty` ve `LastStartSentAtUtcTicksV1 == 0` ister — `ItemWorkflowOperationRepository.cs:595`, `:605`); yeni doğrulayıcı §8.6.5 | 202 / 200 (bugünkü gibi) |
+| Başarı, çitli yazım **reddedildi** (herhangi bir nedenle: işlem kimliği çakışması, çit dolu, sürüm / durum tutmuyor) | **Önce okunur (tur 1 F-2):** `OperationId` ile işlem kaydı ve kalemin `ActivationSubmitOperationId` / `ActivationWorkflowBinding`'i. (a) Kayıt bu örneğe bağlı ya da kalemin çiti / bağı bu işleme ait → eşzamanlı aynı isteğin kazananı yazmıştır → tekrar cevabı, **iptal yok**. (b) Kayıt başka örneğe bağlı → 409, iptal yok. (c) Kayıt yok ve kalem bu işleme bağlı değil (kalem gerçekten değişti) → aynı istekte `cancel-preflight` + `cancel` (yapanın belirteci, örnek ve görev sürümleriyle); işlem kaydı yazılmaz | (a) 200 / 202 · (b) 409 `ITEM_ACTIVATION_WORKFLOW_OPERATION_CONFLICT` · (c) 409 `ITEM_ACTIVATION_SUBMIT_TARGET_CHANGED` |
+| Başarı, (c) iptali de yapılamadı (onaycı o arada karar verdi, yükseltildi, Platform cevapsız) | İşlem kaydı **çitsiz** `ManualReconciliationRequired` olarak yazılır, son hata `ITEM_ACTIVATION_START_UNBOUND`; gösterge sayar (`manual_reconciliation`, `needing_a_person`); kararı kaleme uygulanmaz (kalem bağlı değil) | 409 `ITEM_ACTIVATION_WORKFLOW_MANUAL_RECONCILIATION_NEEDED` (var olan kod) |
+| Başarı, yerel yazım **altyapı hatasıyla** düştü ya da commit sonucu bilinmiyor (Mongo bağlantı / zaman aşımı / yazım onayı hatası; tur 1 F-3) ya da **geçici yazım çakışması** (`WriteConflict`, `TransientTransactionError` etiketi — ör. eşzamanlı aynı isteğin işlemi açıkken; tur 2 F-13) | **İptal yok.** Geçici çakışmada tek Mongo işlemi aynı istek içinde sınırlı sayıda (en çok 3) yeniden denenir; her denemeden sonra reddedilirse yukarıdaki "çitli yazım reddedildi" okuma kuralı uygulanır. Diğer hatalarda ve denemeler tükenince önce kayıt yeniden okunur: yazılmışsa (a) gibi devam. Okunamıyor ya da yazılmamışsa: uyarı günlüğü (kiracı, kalem, işlem ve örnek kimliği — sahipsiz örnek izi, §8.6.4); yapanın aynı isteği aynı anahtarla aynı örneği alıp yazar | 503 `ITEM_ACTIVATION_WORKFLOW_RETRY_SCHEDULED` (tekrar deneyin) |
 | 404 (şablon yok) · 409 `WORKFLOW_TEMPLATE_NO_ACTIVE_VERSION` / `…_VERSION_NOT_FOUND` / `…_NOT_PUBLISHED` | **Hiçbir şey yazılmaz**, çit yok, sürüm değişmez | 409 `ITEM_ACTIVATION_TEMPLATE_NOT_READY` (yeni) |
-| 503 `WORKFLOW_ASSIGNMENT_CANDIDATES_REQUIRED` ya da 400 aynı kod (şablonda atama yok ya da koltuk boş) | Hiçbir şey yazılmaz | 409 `ITEM_ACTIVATION_APPROVER_NOT_ASSIGNED` (yeni) |
+| 400 `WORKFLOW_TEMPLATE_CANDIDATES_MISSING` (DL-3: şablonun ilk adımında da istekte de aday yok) ya da 400 `WORKFLOW_ASSIGNMENT_CANDIDATES_REQUIRED` | Hiçbir şey yazılmaz; **yeniden denenmez** (kurulum eksiği) | 409 `ITEM_ACTIVATION_APPROVER_NOT_ASSIGNED` (yeni) |
+| 503 `WORKFLOW_ASSIGNMENT_CANDIDATES_REQUIRED` (boş koltuk: şablonda pozisyon var, etkin sahibi yok; ilk çağrıda hiçbir şey ayrılmaz — `:153-165`) | Hiçbir şey yazılmaz; istek içinde yeniden denenmez | 503 `ITEM_ACTIVATION_APPROVER_SEAT_EMPTY` (yeni; "onay pozisyonunda şu an kimse yok, sonra yeniden gönderin") |
 | 400 `WORKFLOW_NO_ELIGIBLE_APPROVER` (koltukta yalnız yapan) | Hiçbir şey yazılmaz | 409 `ITEM_ACTIVATION_NO_ELIGIBLE_APPROVER` (yeni) |
-| 409 `WORKFLOW_START_IDEMPOTENCY_CONFLICT` (aynı sürümü başka kişi gönderiyor) | Hiçbir şey yazılmaz, iptal yok (örnek ötekinindir) | 409 `ITEM_ACTIVATION_WORKFLOW_OPERATION_CONFLICT` (var olan) |
-| Diğer 400 / 401 / 403 (yapanın oturumu, izni, servis kimliği, tüketici izni) | Hiçbir şey yazılmaz | Bugünkü eşleme: 401 oturum, 403 izin, 503 `ITEM_ACTIVATION_WORKFLOW_PROVIDER_UNAVAILABLE` |
-| Bilinmeyen sonuç: zaman aşımı, diğer 5xx / 503, okunamayan ya da kabul edilemeyen başarı, 409 `WORKFLOW_START_NOT_COMPLETED` (iki denemeden sonra) | İşlem kaydı `StartOutcomeUnknown` olarak, gönderim izi (`LastStartSentAtUtcTicksV1`) ile yazılır; kalem koşulu tutuyorsa çitle, tutmuyorsa çitsiz. Bundan sonrası bugünkü (A) / (B) makinesi + §8.6.3 | 503 `ITEM_ACTIVATION_WORKFLOW_RETRY_SCHEDULED` (var olan) |
+| Kapanmış rezervasyonun anahtarı (her tekrarda kapanış nedeni, `:264-274`): 400 / 503 aday yok, ya da başka 400 | Hiçbir şey yazılmaz; kod yukarıdaki aday satırlarıyla eşlenir, diğer 400'ler aşağıdaki "diğer" satırıyla | aynı yeni kodlar |
+| 409 `WORKFLOW_START_IDEMPOTENCY_CONFLICT` (tur 1 F-8: aynı sürümü başka kişi gönderiyor **ya da** şablon bu anahtarın ilk çağrısından sonra yeniden yayımlandı — parmak izi şablon sürümünü içerir) | Hiçbir şey yazılmaz, iptal yok (MDM o örneğin kimliğini bilmez) | 409 `ITEM_ACTIVATION_START_KEY_CONFLICT` (yeni; cümle: "Bu kalem sürümü için onay isteği başka bilgilerle zaten başlatılmış — başka bir kişi göndermiş ya da onay şablonu değişmiş olabilir. Sayfayı yenileyin; kalemi güncelleyip yeniden gönderin.") |
+| Diğer 400 / 401 / 403 (yapanın oturumu, izni, servis kimliği, tüketici izni; DL-3 canlıda yokken boş dizinin 400'ü dahil) | Hiçbir şey yazılmaz | Bugünkü eşleme: 401 oturum, 403 izin, 503 `ITEM_ACTIVATION_WORKFLOW_PROVIDER_UNAVAILABLE` |
+| Bilinmeyen sonuç: zaman aşımı, diğer 5xx / 503, okunamayan ya da kabul edilemeyen başarı, 409 `WORKFLOW_START_NOT_COMPLETED` (iki denemeden sonra) | İşlem kaydı `StartOutcomeUnknown` olarak, gönderim izi (`LastStartSentAtUtcTicksV1`) ile yazılır; kalem koşulu tutuyorsa çitle, tutmuyorsa çitsiz (çitsiz kaydın sonları §8.6.3). Bundan sonrası bugünkü (A) / (B) makinesi + §8.6.3 | 503 `ITEM_ACTIVATION_WORKFLOW_RETRY_SCHEDULED` (var olan) |
 
 **Neden bilinmeyen sonuçta kayıt yazılır:** R-2a "kayıt açılmadan red" hazır olmayan kiracı içindir; o cevaplar kesindir
 ve hiçbir şey yazmaz. Bilinmeyen sonuçta motor örneği açmış olabilir; kayıt yazılmazsa o örneği MDM bir daha bulamaz
@@ -581,13 +643,14 @@ gönderim izi karar verilen değerle aynı kalmalı; giriş noktaları `StartOut
 
 | Durum | Kural |
 |---|---|
-| Yapanın aynı isteği yeniden gönderildi, cevap 404 / 409 tanım hazır değil / aday yok, ve bu işlemin **hiç önceki gönderimi yoktu** (gönderim izi bu denemeden önce 0) | Hemen vazgeç (bu gönderimin cevabı kesin; Platform anahtarı okumadan reddetti — `:85-109`). Kod: yeni ret kodu (§8.6.2 tablosu) |
-| Aynı cevap, ama işlemin önceki gönderimi vardı | Önceki gönderim örnek açmış olabilir → aynı istekte `start-result` araması: bulundu → `WorkflowStarted` (bugünkü yol); `NotFound` ve bekleme penceresi geçti → vazgeç; pencere içinde → `AwaitingMakerReplay` + yeni ret kodu |
+| Yapanın aynı isteği yeniden gönderildi, cevap 404 / 409 tanım hazır değil / aday yok (DL-3'ün 400 `WORKFLOW_TEMPLATE_CANDIDATES_MISSING`'i dahil), ve bu işlemin **hiç önceki gönderimi yoktu** (gönderim izi bu denemeden önce 0) | Hemen vazgeç (bu gönderimin cevabı kesin; Platform anahtarı okumadan reddetti — `:85-109`). Kod: yeni ret kodu (§8.6.2 tablosu) |
+| Aynı cevap (400 `WORKFLOW_TEMPLATE_CANDIDATES_MISSING` dahil — tur 2 F-15: bu 400 yalnız bu gönderimin kesin cevabıdır, önceki gönderimin ne açtığını söylemez), ama işlemin önceki gönderimi vardı | Önceki gönderim örnek açmış olabilir → **doğrudan vazgeçme yok**; aynı istekte önce `start-result` araması: bulundu → `WorkflowStarted` (bugünkü yol); `NotFound` ve bekleme penceresi geçti → vazgeç; pencere içinde → `StartOutcomeUnknown`'a pencere sonuna yeniden deneme (işçi taşır; `AwaitingMakerReplay`'e gitmez, gösterge takılı saymaz — tur 1 F-11) + yeni ret kodu |
 | İşçi, `StartOutcomeUnknown` işleminde arama yaptı | `NotFound` ve pencere geçti → **vazgeç** (bugün `AwaitingMakerReplay`'e gidiyordu: `ItemActivationWorkflowProcessor.cs:520-523`); pencere içinde → pencere sonuna yeniden deneme (takılı sayılmaz); `Incomplete` → bugünkü gibi |
-| İşçi, `AwaitingMakerReplay` işleminde son hata `PRODUCT_IDENTITY_WORKFLOW_DEFINITION_NOT_READY`, `…_APPROVER_NOT_ASSIGNED`, `…_NO_ELIGIBLE_APPROVER` ya da `…_SERVICE_UNAVAILABLE_RESUBMIT` ya da yeni üç kod | **Kurtarma taraması:** işçi bu işlemleri de bulur (tarama süzgecine yalnız bu kodlarla ek) ve **yalnız arama** yapar (başlatma göndermez — belirteç yok): bulundu → `WorkflowStarted`; `NotFound` ve pencere geçti → vazgeç; diğer → dokunmaz. Diğer `AwaitingMakerReplay` işlemleri taranmaz (bugünkü gibi) |
+| İşçi, `AwaitingMakerReplay` işleminde son hata `PRODUCT_IDENTITY_WORKFLOW_DEFINITION_NOT_READY`, `…_APPROVER_NOT_ASSIGNED`, `…_NO_ELIGIBLE_APPROVER`, `…_SERVICE_UNAVAILABLE_RESUBMIT`, `…_SESSION_EXPIRED`, `…_START_PERMISSION_REQUIRED`, `WORKFLOW_START_NOT_COMPLETED` ya da yeni ret kodları (başlatma tarafı park; §8.6.6 yol 1–3) | **Kurtarma taraması:** işçi bu işlemleri de bulur (tarama süzgecine yalnız bu kodlarla ek) ve **yalnız arama** yapar (başlatma göndermez — belirteç yok): bulundu → `WorkflowStarted`; `NotFound` ve pencere geçti → vazgeç; diğer → dokunmaz. Diğer `AwaitingMakerReplay` işlemleri taranmaz (bugünkü gibi) |
+| **Çitsiz** `StartOutcomeUnknown` kaydı (§8.6.2 son satır; tur 1 F-5) | İki adlı son, ikisi de tarama dışı: (1) arama `NotFound` ve pencere geçti → işlem uç durum `Superseded` (son hata `ITEM_ACTIVATION_SUBMIT_TARGET_CHANGED`); **kalem yazılmaz** (`AbandonBeforeStartAsync` sürüm koşulu `:476` çitsiz kayıtta tutmaz — sürüm çatışmasında bitmeyen işlem kalmaz); (2) arama örneği **buldu** → çitsiz kayda karar uygulanmaz, `WorkflowStarted`'a geçilmez; işlem `ManualReconciliationRequired`, son hata `ITEM_ACTIVATION_START_UNBOUND` (iki gösterge sayar; işçinin belirteci olmadığından iptal edemez, çıkışı kişidir — BL-530). Yeni uç yazımı: yalnız işlem belgesini uç duruma geçiren, kaleme dokunmayan yazım (`Superseded` bugün `NotScanned`'de: `:162-167`) |
 
 Denetim: her vazgeçme bugünkü yoldan iz bırakır (işçide `ApplyItemActivationDecisionCommand` yerine vazgeçmenin
-uyarı günlüğü + işlem kaydında son hata; kullanıcı isteğinde `item.submitted` `Outcome = Failed` + `OutcomeCode`). Hiçbir
+uyarı günlüğü + işlem kaydında son hata; kullanıcı isteğinde `item.submitted` `Outcome = Failed`; ret nedeni kayıtta değil, cevapta ve uyarı günlüğünde — §21 S1 ölçümü, AC-14). Hiçbir
 kayıt fiziksel silinmez; vazgeçilen işlem uç durumdadır (`AbandonedBeforeWorkflowStart`).
 
 **Var olan kilitli kalemler (kurtarma):** canlıda anahtar hiç açılmadığından (R-1; kapalıyken gönderim yazmadan 503
@@ -610,8 +673,10 @@ Başlatma başarılı döner, MDM çitli yazımı yapamadan süreç ölürse Pla
 > bulamaz. Başarılı başlatma cevabı yazımdan **önce** uyarı günlüğüne düşer (kiracı, kalem, işlem ve örnek kimliği; kişisel
 > veri yok) — sahipsiz örneği bulan iz budur; kapatma MOD-0023'ün iş akışı yönetimindedir (AK-R2).
 
-Pencere: Platform cevabı ile tek Mongo işlemi arasındaki süredir (aynı istek içinde); bilinmeyen sonuçta kayıt yazıldığı
-için ağ zaman aşımı bu pencereye girmez, yalnız süreç ölümü girer.
+Pencere (tur 1 F-4): başlatma isteğinin **gönderildiği** anda açılır, tek Mongo işleminin sonucu bilinince kapanır.
+Gönderimden sonrası HTTP isteğinin iptal belirtecinden ayrıldığı için (§8.6.2 adım 3) istemci kopması ya da ağ geçidi zaman
+aşımı pencereye girmez; bilinmeyen Platform sonucunda kayıt yazıldığı için ağ zaman aşımı da girmez; yalnız süreç ölümü
+girer.
 
 **Eşzamanlı iki gönderim (aynı kalem, aynı sürüm):** anahtar aynıdır (işlem kimliği yapanı içermez). Aynı kişi → Platform
 benzersiz rezervasyonla tek örnek açar, ikinci çağrı aynı örneği alır; MDM'de tek işlem kaydı yazılır, kaybeden kayıt
@@ -626,18 +691,84 @@ zorunda kalmaz, çünkü kendi örneği yoktur.
 
 #### 8.6.5 Onaycı, yapılandırma ve anahtar
 
-- `ItemActivationWorkflowOptions`: `ApproverPositionId` ve `DueAfterSeconds` **kalkar**; bu anahtarlardan biri
-  yapılandırmada dolu ise açılış adla reddedilir (`ITEM_ACTIVATION_WORKFLOW_CONFIGURATION_INVALID`) — işletmeci etkisiz
-  bir ayarın çalıştığını sanmasın. `TemplateCode` (tek kod, her kiracının kendi tanımı o kodla), `ReasonCode`,
-  `CommentRequired`, `EvidenceRequired` kalır (sabit, parmak izinde aynı).
-- Fabrika: yeni istek `[]` aday ve `null` süre gönderir; işlem kaydına `ApproverPositionId` yazılmaz (`Guid.Empty`).
-  2026-12-01 öncesi kayıtların `Rehydrate`'i saklanan pozisyonu göndermeye devam eder (aynı anahtarın aynı parmak izi).
+- `ItemActivationWorkflowOptions`: `ApproverPositionId`, `DueAfterSeconds` ve `TemplateId` **kalkar** (tur 1 F-9:
+  `TemplateId` tek bir kiracının tanım kimliğidir, kiracılar arası tek değer olamaz); bu anahtarlardan biri yapılandırmada
+  dolu ise açılış adla reddedilir (`ITEM_ACTIVATION_WORKFLOW_CONFIGURATION_INVALID`) — işletmeci etkisiz ya da tek
+  kiracıya bağlı bir ayarın çalıştığını sanmasın. Kalanlar: `TemplateCode` (zorunlu; her kiracının kendi tanımı o kodla),
+  `ReasonCode`, `CommentRequired`, `EvidenceRequired` (sabit, parmak izinde aynı).
+- Fabrika: yeni istek `[]` aday, `null` süre ve yalnız `TemplateCode` gönderir; yeni işlem kaydına `ApproverPositionId`
+  yazılmaz (`Guid.Empty`). **Tekrar gövdesi kuralı (tur 2 F-14):** `Rehydrate` (`ItemActivationWorkflowStartRequestFactory.cs:103-110`,
+  aday `:107`) `ApproverPositionId == Guid.Empty` ise `candidatePrincipalIds: []` gönderir (bugün koşulsuz `position:{id}`
+  kurar — boş kimlikte `position:00000000-…` giderdi). 2026-12-01 öncesi kayıtların `Rehydrate`'i saklanan pozisyonu ve şablon kimliğini göndermeye
+  devam eder (aynı anahtarın aynı Platform parmak izi). MDM'nin işlem parmak izi formülü (`Fingerprint(tenant, operation,
+  item, kind, version, maker, reason)`) pozisyonu içermez ve **değişmez** — eski kayıtların talep ve tekrar eşleşmesi korunur.
+- **Doğrulayıcı (tur 1 F-10):** `ItemWorkflowOperationRepository.IsValidForReservation` (`:588-605`) eski yol için aynen
+  kalır (`:595` `ApproverPositionId != Guid.Empty`, `:605` "hiç gönderilmedi"). Başlatmadan sonra yazılan kayıt için yeni
+  doğrulayıcı: `ApproverPositionId == Guid.Empty` **zorunlu**, `WorkflowTemplateId == null` ve `WorkflowTemplateCode` dolu,
+  `LastStartSentAtUtcTicksV1 > 0`, giriş durumu yalnız `WorkflowStarted` (başlatma kanıtı tam), `StartOutcomeUnknown` ya da
+  `ManualReconciliationRequired` (`ITEM_ACTIVATION_START_UNBOUND`); diğer alanlar `:588-604` ile aynı.
 - `Enabled` kalır, gerekçe: (1) canlı sırasının son adımı ve geri dönüş tek anahtardır (§26); (2) kiracı hazırlığına
-  karar vermez (onu başlatma cevabı verir), yalnız servisin yeni gönderim kabul edip etmediğine; (3) kapalıyken Platform
-  çağrısı yapılmaz. Anahtar kapalıyken **geri çekme açık kalır** (bugün 503: `ItemActivationSkeletonHandlers.cs:135`),
-  böylece geri dönüş bekleyen onayları tuzağa düşürmez; işçi kendi anahtarıyla çalışmaya devam eder.
+  karar vermez (onu başlatma cevabı verir), yalnız servisin **yeni** gönderim kabul edip etmediğine; (3) kapalıyken Platform'a
+  yeni başlatma gitmez. Anahtar kapalıyken **geri çekme ve kayıtlı işlemin yapan tekrarı açık kalır** (§8.6.6); işçi kendi
+  anahtarıyla çalışmaya devam eder.
 - Kiracı izolasyonu: başlatma, arama, ön kontrol ve iptal kiracı kimliğiyle gider; şablon ve pozisyon Platform'da kiracı
   kapsamlı depolardan okunur; bir kiracının hazır olması başka kiracıya hiçbir şey açmaz. Başka kiracının kalemi 404.
+
+#### 8.6.6 `AwaitingMakerReplay`'e giden yollar ve çıkışları (tur 1 F-6)
+
+DL-1'den sonra bir işlemi `AwaitingMakerReplay`'e götüren yolların tamamı yalnız **kayıtlı** işlemlerdedir (yeni yol
+kesin retlerde kayıt açmaz):
+
+| # | Yol (kod) | Çıkış |
+|---|---|---|
+| 1 | Kayıtlı işlemin yeniden gönderiminde Platform "yapanın işi" cevabı: oturum düştü (401), başlatma izni yok (403), onaycı yok / yalnız yapan (400), tanım hazır değil (404 / 409) — `ItemActivationWorkflowProcessor.cs:500-504` | Tanım / onaycı kodları: §8.6.3 (hemen vazgeçme ya da arama + vazgeçme) ve işçi kurtarma taraması. Oturum / izin (`PRODUCT_IDENTITY_WORKFLOW_SESSION_EXPIRED`, `…_START_PERMISSION_REQUIRED`): yapanın aynı isteği; yapan kalıcı yoksa işçinin yalnız-arama kurtarma taraması (aşağıdaki kural) |
+| 2 | Servis kimliği / tüketici izni reddi, "hiçbir şey başlamadı" (`…_SERVICE_UNAVAILABLE_RESUBMIT`) — `:505-509` | İşçi kurtarma taraması (yalnız arama → vazgeçme) ya da yapanın aynı isteği |
+| 3 | Arama `Incomplete` (`WORKFLOW_START_NOT_COMPLETED`) — `:520-523` | **İşçinin yalnız-arama kurtarma taramasına girer** (tur 2 F-16): bulundu → `WorkflowStarted`; `NotFound` + pencere geçti → vazgeç; yine `Incomplete` → planlı yeniden deneme. Yapanın aynı isteği de çıkıştır |
+| 4 | Geri çekmenin iptali yapan belirteci bekliyor (`WithdrawalPreflightObserved` / `WithdrawalOutcomeUnknown` → park) — `:289-305` | Yapanın aynı geri çekme isteği. Yapan kalıcı yoksa (hesap kapalı, izni alındı): Platform iptali yalnız aynı yapana açıktır, MDM onu yapamaz → **kişi çıkışı: onaycının Görev Merkezi'ndeki kararı** (onay ya da red). İşçi parkı **yalnız ön kontrolle** tarar (servis kimliği, belirteç gerekmez): görev artık iptal edilemez (karar verildi) → bugünkü `ClosedBeforeWithdrawalAsync` (`:274-279`) işlemi `AwaitingDecision`'a döndürür ve olağan gözlem kararı uygular |
+| — | Arama `NotFound` | DL-1'de artık `AwaitingMakerReplay`'e gitmez: pencere içinde yeniden deneme, sonra vazgeçme (§8.6.3) |
+
+**Yapan kalıcı yoksa tek kural (tur 2 F-16):** başlatma tarafındaki park (yol 1–3) işçinin **yalnız-arama** kurtarma
+taramasına girer (başlatma göndermez); geri çekme parkı (yol 4) işçinin **yalnız-ön-kontrol** taramasına girer ve kişi
+çıkışı onaycının kararıdır. İkisi de yapanın belirtecini gerektirmez; bitene kadar `manual_reconciliation` sayar, geri çekme
+parkı bir saatten uzun cevapsızsa `needing_a_person` da sayar (`ItemWorkflowOperationRepository.cs:851`, `:895-900`).
+Onaycının da kalıcı olarak karar vermediği durum AK-R2'deki MOD-0023 yönetici yoluna bağlıdır.
+
+**Anahtar kuralı:** anahtar yalnız yeni işlemi kapatır. `ItemActivationRequests.StartAsync`'te anahtar denetimi (`:59`) yalnız
+`known == false` dalında; `WithdrawAsync`'te (`:135`) kaldırılır. Böylece 1–4'ün yapan tekrarı ve işçi kurtarma taraması
+anahtar kapalıyken de çalışır; kayıtlı işlem için Platform'a yalnız işlemin kendi anahtarıyla yeniden gönderim ya da arama gider; o anahtar
+altında en çok bir örnek olur.
+
+### 8.7 Platform dilimi (DL-3 · MOD-0023 dosyaları)
+
+Dayanak: tur 1 F-1 ve [sahip kararı 02](../../../../docs/records/decisions/2026-12/mdm-fu04-platform-slice-owner-decision-02.md)
+(aktarılan söz "Evet, FU04 içinde", 2026-12-01; XMC-001 sözü — MOD-0023 onayları sahibin hesabından verilir). Emsal: ebeveyn
+paketin Platform dosyalarını adıyla listeleyen dilimi (`MOD-0290-product-item-sku-master.md`, güvenilir iş akışı
+dosyaları). Kod başlamadan kule XMC-001 sözünü sahibe kendi sohbetinde bir kez daha teyit ettirir; dilimi **MOD-0023 kulesi
+inceler** (AK-R9). Bu dilim olmadan MDM'nin boş aday dizisi canlıda her gönderimde 400 alır.
+
+**Kapsam — yalnız iki üretim dosyası + Platform testleri:**
+
+| Dosya | Değişiklik |
+|---|---|
+| `services/Diten.Platform/src/Diten.Platform.API/Models/Workflow/TrustedWorkflowConsumerRequestParser.cs` (`:68`, `:267-305`) | Güvenilir başlatmada `candidatePrincipalIds` **eksik** ya da `[]` → boş liste (bugün `:275-277` ve `:298-300` reddediyor). Diğer kurallar aynen: dizi olmayan değer, dize olmayan / boş / sınır dışı öğe, tekrar, 100'den fazla öğe reddedilir. `TryStringArray` dosyada yalnız `:68`'de kullanılıyor (ölçüldü); değişiklik başka alanı etkilemez |
+| `services/Diten.Platform/src/Diten.Platform.Application/Features/Workflow/Services/WorkflowInstanceStartCoordinator.cs` | Yalnız güvenilir başlatma yolunda: yayımlı sürümün ilk adımında aday yok **ve** istekte aday yok ise (`:111-120`'deki aday kaynağı boş) → yeni 400 `WORKFLOW_TEMPLATE_CANDIDATES_MISSING`, anahtar araması ve rezervasyondan **önce** (hiçbir şey yazılmaz). Kod sabiti bu dosyada tanımlanır (`WorkflowModels.cs` değişmez). Boş koltuk (aday var, etkin sahibi yok) bugünkü gibi 503 `WORKFLOW_ASSIGNMENT_CANDIDATES_REQUIRED` kalır (`:153-165`, tekrar `:311`) |
+| Platform testleri `services/Diten.Platform/tests/Diten.Platform.Application.Tests/Workflow/**` ve `services/Diten.Platform/tests/Diten.Platform.Application.Tests/Security/TrustedWorkflowConsumerSecurityTests.cs` (ayrıştırıcı güvenlik / gövde testleri) | AC-24…AC-29; kesin dosyalar DL-3 prompt'unda ölçülür |
+
+**Değişmez:** normal başlatma (`StartWorkflowInstanceHandler`), `WorkflowModels.cs`, iptal / arama / kanıt uçları, yetki
+listesi (`TrustedWorkflowStartAuthorization`), şablon kataloğu ve diğer bütün Platform dosyaları. GLOBAL-PRODUCT-IDENTITY,
+GSKU ve LSKU akışları istekte `position:` adayı gönderdiği için yeni 400'e düşmez (AC-29).
+
+**MDM tarafı:** 400 `WORKFLOW_TEMPLATE_CANDIDATES_MISSING` kurulum eksiğidir, yeniden denenmez → 409
+`ITEM_ACTIVATION_APPROVER_NOT_ASSIGNED`; 503 boş koltuk → 503 `ITEM_ACTIVATION_APPROVER_SEAT_EMPTY`; ikisinde de MDM hiçbir
+şey yazmaz (§8.6.2). Sınıflama kalem işlemcisindedir; paylaşılan `ProductIdentityWorkflowFaultPolicy.cs` değişmez.
+
+**Kiracı izolasyonu ve yetki:** değişiklik ayrıştırma ve aday kaynağıyla sınırlıdır; kiracı çözümü, servis kimliği
+doğrulaması ve yetki listesi denetimi değişmez. Denetim: başlatma reddi Platform'da bugünkü gibi iz bırakmaz (rezervasyon
+yok); MDM tarafında `item.submitted` `Outcome = Failed` (AC-14).
+
+**Canlı sırası:** DL-3 canlıda ve doğrulanmış → MDM DL-1 / DL-2 (anahtar kapalı) → kiracı şablonları → anahtar (§26).
+**Geri dönüş:** DL-3 geri alınırsa MDM'nin boş dizisi yine 400 alır ve MDM hiçbir şey yazmaz (güvenli taraf); önce MDM
+anahtarı kapatılır.
 
 ## 9. Layout & Shell Contract
 
@@ -751,15 +882,21 @@ ACTIVE_INGREDIENT, EXCIPIENT, RAW_MATERIAL ve INTERMEDIATE türünde `Stockable 
 | Stok servisine ulaşılamıyor / bütçe doldu / kısmi kapsam | 503 `ITEM_RETIRE_STOCK_CHECK_UNAVAILABLE`; kalem Deactivated kalır; ret denetimde |
 | Kendi kaydını onaylama | uygulanmaz, taslağa döner |
 | (2026-12-01) Gönderim, kiracıda ITEM-ACTIVATION tanımı yok (Platform 404) ya da yayımlı sürüm yok (409) | 409 `ITEM_ACTIVATION_TEMPLATE_NOT_READY`; işlem kaydı yok, çit yok, sürüm aynı, kalem düzenlenebilir; denetimde `Outcome = Failed` (§8.6.2) |
-| (2026-12-01) Gönderim, şablonda onaycı ataması yok ya da koltuk boş (503 / 400 `WORKFLOW_ASSIGNMENT_CANDIDATES_REQUIRED`) | 409 `ITEM_ACTIVATION_APPROVER_NOT_ASSIGNED`; aynı "hiçbir şey yazılmaz" |
+| (2026-12-01) Gönderim, şablonda onaycı ataması yok (400) ya da koltuk boş (503) | 409 `ITEM_ACTIVATION_APPROVER_NOT_ASSIGNED` / 503 `ITEM_ACTIVATION_APPROVER_SEAT_EMPTY`; aynı "hiçbir şey yazılmaz" |
 | (2026-12-01) Gönderim, koltukta yalnız yapan (400 `WORKFLOW_NO_ELIGIBLE_APPROVER`) | 409 `ITEM_ACTIVATION_NO_ELIGIBLE_APPROVER`; aynı |
 | (2026-12-01) Başlatma başarılı, kalem araya giren düzenlemeyle değişti | aynı istekte iptal; 409 `ITEM_ACTIVATION_SUBMIT_TARGET_CHANGED`; işlem kaydı yok |
 | (2026-12-01) Başlatma başarılı, iptal reddedildi / cevapsız | çitsiz işlem kaydı `ManualReconciliationRequired` (`ITEM_ACTIVATION_START_UNBOUND`); 409 `ITEM_ACTIVATION_WORKFLOW_MANUAL_RECONCILIATION_NEEDED`; iki gösterge +1 |
-| (2026-12-01) Aynı kişi aynı kalemi aynı anda iki kez gönderir | tek Platform örneği, tek işlem kaydı, iptal yok; ikisi de başarı ya da tekrar cevabı |
-| (2026-12-01) Başka kişi aynı sürümü aynı anda gönderir | ikinciye 409 `ITEM_ACTIVATION_WORKFLOW_OPERATION_CONFLICT`; yazım ve iptal yok |
+| (2026-12-01) Aynı kişi aynı kalemi aynı anda iki kez gönderir (iki sıralama: kazanan önce yazar / kazanan yerel bekleme durumunu da yazar) | tek Platform örneği, tek işlem kaydı, kaybeden okur ve iptal etmez; ikisi de başarı ya da tekrar cevabı |
+| (2026-12-01) Başka kişi aynı sürümü aynı anda gönderir | ikinciye 409 `ITEM_ACTIVATION_START_KEY_CONFLICT`; yazım ve iptal yok |
 | (2026-12-01) Başlatma cevapsız (zaman aşımı) | işlem kaydı `StartOutcomeUnknown` (çitli); 503; pencere geçince arama `NotFound` → vazgeçme, çit kalkar, sürüm +1 |
-| (2026-12-01) Anahtar kapalı | gönderim 503 `ITEM_ACTIVATION_APPROVAL_UNAVAILABLE`, Platform çağrısı yok; bekleyen onayın geri çekilmesi çalışır |
-| (2026-12-01) Yapılandırmada `ApproverPositionId` ya da `DueAfterSeconds` dolu | servis açılmaz: `ITEM_ACTIVATION_WORKFLOW_CONFIGURATION_INVALID` |
+| (2026-12-01) Anahtar kapalı | yeni gönderim 503 `ITEM_ACTIVATION_APPROVAL_UNAVAILABLE`, Platform çağrısı yok; bekleyen onayın geri çekilmesi ve kayıtlı işlemin yapan tekrarı çalışır (§8.6.6) |
+| (2026-12-01) Yapılandırmada `ApproverPositionId`, `DueAfterSeconds` ya da `TemplateId` dolu | servis açılmaz: `ITEM_ACTIVATION_WORKFLOW_CONFIGURATION_INVALID` |
+| (2026-12-01) Platform 409 `WORKFLOW_START_IDEMPOTENCY_CONFLICT` (başka kişi ya da yeniden yayımlanan şablon) | 409 `ITEM_ACTIVATION_START_KEY_CONFLICT`; yazım ve iptal yok |
+| (2026-12-01) Başlatma başarılı, yerel yazım altyapı hatası / commit bilinmiyor | kayıt yeniden okunur; yoksa iptal yok, 503 `ITEM_ACTIVATION_WORKFLOW_RETRY_SCHEDULED`, sahipsiz örnek uyarı günlüğü |
+| (2026-12-01) Gönderimden sonra istemci bağlantıyı keser | Platform çağrısı ve yazım iptal belirtecinden ayrık sürer; kayıt yazılır ya da adlı sonuç |
+| (2026-12-01) DL-3 canlıda yokken gönderim (boş aday dizisi 400) | hiçbir şey yazılmaz; 503 `ITEM_ACTIVATION_WORKFLOW_PROVIDER_UNAVAILABLE` (canlı sırası bunu önler: DL-3 önce, anahtar en son) |
+| (2026-12-01) Şablonda onaycı ataması yok (DL-3: 400 `WORKFLOW_TEMPLATE_CANDIDATES_MISSING`) | 409 `ITEM_ACTIVATION_APPROVER_NOT_ASSIGNED`; yazım yok; Platform'a tek çağrı |
+| (2026-12-01) Şablonda pozisyon var, etkin sahibi yok (503 boş koltuk) | 503 `ITEM_ACTIVATION_APPROVER_SEAT_EMPTY`; yazım yok |
 | Denetim günlüğü yazılamıyor | iş tamamlanır, uyarı günlüğü + gösterge (Karar 3a) |
 | Retired kalemi geri alma | 409 |
 | FG GTIN kontrol hanesi yanlış / başka FG'de var | 422 `FG_GTIN_INVALID` / 409 `FG_GTIN_CONFLICT` |
@@ -894,7 +1031,7 @@ Tüketiciler 503 aldığında "sessizce geçer" demez (kapalı-başarısız). S�
   takılı onayın taslağı tutması, yeniden etkinleştirme reddinde `Deactivated`'a dönüş — her biri adlı test ve
   sabotajla kırmızı. **2026-12-01 revizyonu:** "takılı onay taslağı tutar" yalnız motorun bir şey tutuyor olabildiği
   durumlar içindir (§8.4 C); kesin başlatma reddinde kalem kilitlenmez, kayıtlı işlemde kilit §8.6.3 ile bırakılır. Yeni
-  ölçütler aşağıdaki AC-1…AC-18'dir (DL-1 / DL-2, §28).
+  ölçütler aşağıdaki AC-1…AC-30'dur (DL-1 / DL-2 / DL-3, §28).
 
 **ITEM-ACTIVATION revizyonu (2026-12-01) — kabul ölçütleri.** Testler MDM HTTP barındırıcısında gerçek geçici mongod
 ile; Platform HTTP taklidiyle (istek gövdesini ve başlıkları kaydeden, cevabı test başına seçilen). Her sabotaj üretim
@@ -902,22 +1039,34 @@ koduna tam bir kez uygulanır, kırmızı = adlı test; sonra geri alınır.
 
 - [ ] AC-1 (zorunlu) — DL-1: Platform başlatmaya 404 dönerken gönderim 409 `ITEM_ACTIVATION_TEMPLATE_NOT_READY` döner; `mdm_item_workflow_operations`'ta o kalem için belge yok, kalemde `ActivationSubmitOperationId` null, `Version` aynı, ardından düzenleme 200. Sabotaj: işlem kaydını başlatmadan önce yazan eski sıra geri konur → belge sayısı 1, test kırmızı.
 - [ ] AC-2 (zorunlu) — DL-1: 409 `WORKFLOW_TEMPLATE_NO_ACTIVE_VERSION`, `…_VERSION_NOT_FOUND`, `…_NOT_PUBLISHED` her biri ayrı test satırında AC-1 ile aynı sonucu verir. Sabotaj: üç koddan biri sınıflamadan çıkarılır → o satır kırmızı.
-- [ ] AC-3 (zorunlu) — DL-1: 503 ve 400 `WORKFLOW_ASSIGNMENT_CANDIDATES_REQUIRED` → 409 `ITEM_ACTIVATION_APPROVER_NOT_ASSIGNED`; 400 `WORKFLOW_NO_ELIGIBLE_APPROVER` → 409 `ITEM_ACTIVATION_NO_ELIGIBLE_APPROVER`; üçünde de kayıt ve çit yok. Sabotaj: 503 aday-yok genel "bilinmeyen sonuç" yoluna bırakılır → kayıt yazılır, test kırmızı.
-- [ ] AC-4 (zorunlu) — DL-1: taklidin kaydettiği başlatma gövdesinde `candidatePrincipalIds` boş dizi ve `dueAt` null; `ItemActivationWorkflowOptions`'ta `ApproverPositionId` ve `DueAfterSeconds` yok; bu anahtarlardan biri yapılandırmada doluyken barındırıcı `ITEM_ACTIVATION_WORKFLOW_CONFIGURATION_INVALID` ile açılmaz. Sabotaj: (a) fabrikaya pozisyon adayı geri eklenir → gövde testi kırmızı; (b) açılış reddi kaldırılır → yapılandırma testi kırmızı.
+- [ ] AC-3 (zorunlu) — DL-1: 400 `WORKFLOW_TEMPLATE_CANDIDATES_MISSING` ve 400 `WORKFLOW_ASSIGNMENT_CANDIDATES_REQUIRED` → 409 `ITEM_ACTIVATION_APPROVER_NOT_ASSIGNED`, taklide tek çağrı (yeniden deneme yok); 503 `WORKFLOW_ASSIGNMENT_CANDIDATES_REQUIRED` → 503 `ITEM_ACTIVATION_APPROVER_SEAT_EMPTY`; 400 `WORKFLOW_NO_ELIGIBLE_APPROVER` → 409 `ITEM_ACTIVATION_NO_ELIGIBLE_APPROVER`; dördünde de kayıt ve çit yok. Sabotaj: (a) 503 aday-yok genel "bilinmeyen sonuç" yoluna bırakılır → kayıt yazılır, kırmızı; (b) 400 `WORKFLOW_TEMPLATE_CANDIDATES_MISSING` yeniden denemeye bağlanır → çağrı sayısı 2, kırmızı.
+- [ ] AC-4 (zorunlu) — DL-1: (a) taklidin kaydettiği ilk başlatma gövdesinde **ve** kayıtlı işlemin tekrar gövdesinde (`Rehydrate`, `ApproverPositionId == Guid.Empty`; tur 2 F-14) `candidatePrincipalIds` boş dizi, `dueAt` null, `templateId` yok, `templateCode` dolu; `ItemActivationWorkflowOptions`'ta `ApproverPositionId`, `DueAfterSeconds`, `TemplateId` yok; bu üç anahtardan biri yapılandırmada doluyken barındırıcı `ITEM_ACTIVATION_WORKFLOW_CONFIGURATION_INVALID` ile açılmaz. (b) **Adlı bağımlılık testi (tur 1 F-1):** gövdenin Platform sözleşmesine uyduğu bir HTTP taklidiyle değil, DL-3'ün Platform ayrıştırıcı testiyle (AC-24 / AC-25) kanıtlanır; o testin girdisi MDM'nin gönderdiği gövdenin birebir kopyasıdır; DL-1 kabul kaydı test adını ve main commit'ini yazar. DL-3 main'de yokken DL-1 kabul edilebilir ama §26 adım 4 atılamaz. Sabotaj: (a) fabrikaya pozisyon adayı ya da `dueAt` geri eklenir → gövde testi kırmızı; `Rehydrate` koşulsuz `position:{id}` kurar → tekrar gövdesinde `position:00000000-…`, kırmızı; açılış reddinden `TemplateId` çıkarılır → yapılandırma testi kırmızı; (b) Platform ayrıştırıcısında `items.Count == 0 → false` geri konur → AC-25 testi kırmızı (DL-3 kanıtı, DL-1 kabul kaydına bağlanır).
 - [ ] AC-5 (zorunlu) — DL-1: başarılı başlatmadan sonra işlem kaydı (`WorkflowStarted`, başlatma kanıtıyla) ve kalem çiti tek Mongo işleminde yazılır; kalem `PendingActivation`'a geçer (bugünkü devam). Hata enjeksiyonu: işlem içinde çit yazımı reddedilince işlem kaydı da yoktur. Sabotaj: iki yazım işlem dışına alınır → enjeksiyon testinde yarım yazım görülür, kırmızı.
 - [ ] AC-6 (zorunlu) — DL-1: taklit başlatmayı onaylarken kalem araya giren düzenlemeyle değiştirilir → aynı istekte taklit tam bir `cancel-preflight` ve tam bir `cancel` alır (örnek ve görev kimliği, yapanın belirteci); cevap 409 `ITEM_ACTIVATION_SUBMIT_TARGET_CHANGED`; işlem kaydı yok. Sabotaj: iptal çağrısı kaldırılır → iptal sayısı 0, kırmızı.
 - [ ] AC-7 (zorunlu) — DL-1: AC-6 düzeninde iptal 409 / zaman aşımı döner → çitsiz işlem kaydı `ManualReconciliationRequired`, son hata `ITEM_ACTIVATION_START_UNBOUND`; `manual_reconciliation` ve `needing_a_person` göstergeleri birer artar; sonradan taklidin "onaylandı" kararı kaleme hiçbir şey yazmaz. Sabotaj: kayıt yazımı atlanır → göstergeler 0, kırmızı.
-- [ ] AC-8 (zorunlu) — DL-1: aynı kişi aynı kalemi aynı sürümle paralel iki kez gönderir → taklit iki çağrıda aynı `Idempotency-Key`'i görür ve aynı örneği döner; tek işlem kaydı; iptal sayısı 0; iki cevap da başarı / tekrar. Başka kişi aynı anda → ikinci 409 `ITEM_ACTIVATION_WORKFLOW_OPERATION_CONFLICT`, yazım ve iptal yok. Sabotaj: kayıt çakışmasında kaybeden iptal eder → iptal sayısı 1, kırmızı.
+- [ ] AC-8 (zorunlu) — DL-1 (tur 1 F-2): aynı kişi aynı kalemi aynı sürümle iki kez gönderir; iki sıralama **belirlenimci** ayrı testlerle (paralel yarışa bırakılmadan, taklidin ve depo kancasının adım adım sürülmesiyle): (i) kazanan işlem kaydı + çiti yazdıktan sonra kaybeden yazar → işlem kimliği çakışması; (ii) kazanan ayrıca `ApplyLocalPendingAsync`'i de yazdıktan sonra kaybeden yazar → sürüm / durum koşulu tutmaz; (iii) kazananın Mongo işlemi **açıkken** kaybeden yazar → `WriteConflict` / `TransientTransactionError` → kaybeden sınırlı yeniden dener, sonra okuma kuralına düşer (tur 2 F-13). İkisinde de taklit aynı `Idempotency-Key`'i görür ve aynı örneği döner; kaybeden işlem kaydını ve kalemin çitini / bağını okur, tekrar cevabı verir; tek işlem kaydı; iptal sayısı 0. Başka kişi → 409 `ITEM_ACTIVATION_START_KEY_CONFLICT`, yazım ve iptal yok. Sabotaj: reddedilen yazımdan sonraki okuma kaldırılır (doğrudan iptal) → üç sıralamada da iptal sayısı 1, kırmızı; geçici çakışma altyapı hatası gibi iptale bağlanır → (iii) kırmızı.
 - [ ] AC-9 (zorunlu) — DL-1: başlatma iki kez zaman aşımı → işlem kaydı `StartOutcomeUnknown`, çitli, gönderim izi dolu, 503; işçi pencere içinde arama `NotFound` görürse yeniden deneme planlar (takılı sayılmaz); pencere geçince vazgeçer: `AbandonedBeforeWorkflowStart`, çit null, `Version` +1. Sabotaj: (a) pencere denetimi kaldırılır → pencere içinde vazgeçme, kırmızı; (b) eski `AwaitingMakerReplay` dalı geri konur → çit kalır, kırmızı.
 - [ ] AC-10 (zorunlu) — DL-1 kurtarma: 2026-12-01 öncesi biçimde tohumlanmış `AwaitingMakerReplay` işlemleri (son hata `PRODUCT_IDENTITY_WORKFLOW_DEFINITION_NOT_READY`, `…_APPROVER_NOT_ASSIGNED`, `…_NO_ELIGIBLE_APPROVER`, `…_SERVICE_UNAVAILABLE_RESUBMIT`) bir işçi turunda bulunur; arama `NotFound` ve pencere geçmiş → kilit kalkar; arama bulursa `WorkflowStarted`; başka son hatalı `AwaitingMakerReplay` dokunulmadan kalır ve işçi hiçbirine başlatma göndermez. Sabotaj: tarama süzgecindeki kod listesi kaldırılır → ya kurtarma olmaz ya da dokunulmaması gereken işlem taranır, kırmızı.
-- [ ] AC-11 (zorunlu) — DL-1: kayıtlı işlemde yapanın aynı isteği 404 / 409 alır: önceki gönderimi yoksa hemen vazgeçer; varsa arama yapar, `NotFound` + pencere geçmiş → vazgeçer; cevap yeni ret kodudur. Sabotaj: "önceki gönderim yok" denetimi her zaman doğru döndürülür → önceki gönderimli işlem aramasız bırakılır, kırmızı.
+- [ ] AC-11 (zorunlu) — DL-1: kayıtlı işlemde yapanın aynı isteği 404 / 409 ya da DL-3'ün 400 `WORKFLOW_TEMPLATE_CANDIDATES_MISSING`'ini alır: önceki gönderimi yoksa hemen vazgeçer; varsa **doğrudan vazgeçmez**, önce arama yapar, `NotFound` + pencere geçmiş → vazgeçer, bulundu → `WorkflowStarted` (tur 2 F-15); cevap yeni ret kodudur. Ayrı test satırı: önceki gönderimli işlem + 400 `WORKFLOW_TEMPLATE_CANDIDATES_MISSING` + taklidin aramada örnek döndürmesi → işlem `WorkflowStarted`, kilit bırakılmaz. Sabotaj: (a) "önceki gönderim yok" denetimi her zaman doğru döndürülür → aramasız vazgeçme, kırmızı; (b) yeni 400 kesin-ret kısayoluna bağlanır → örnek bulunan satır kırmızı.
 - [ ] AC-12 (zorunlu) — DL-1 kiracı izolasyonu: aynı test içinde A kiracısına taklit başarı, B kiracısına 404 döner → B'de kayıt ve çit yok, A'da onay bekliyor; taklit her çağrıda doğru kiracı başlığını görür; B'nin kullanıcısı A'nın kalemini 404 görür. Sabotaj: Platform çağrısının kiracısı yapılandırmadan / sabitten alınır → kırmızı.
-- [ ] AC-13 (zorunlu) — DL-1: anahtar kapalı → gönderim 503 `ITEM_ACTIVATION_APPROVAL_UNAVAILABLE`, taklide çağrı 0, kayıt yok; anahtar kapalıyken bekleyen bir onayın geri çekilmesi başarılı. Sabotaj: (a) anahtar denetimi Platform çağrısından sonraya alınır → çağrı 1, kırmızı; (b) geri çekmedeki anahtar denetimi geri konur → 503, kırmızı.
-- [ ] AC-14 (zorunlu) — DL-1 denetim: AC-1, AC-3, AC-6, AC-7 gönderimlerinin her biri yol b'de `item.submitted` kaydı bırakır (`Outcome = Failed`, `OutcomeCode`), serbest metin yok; vazgeçme işçide uyarı günlüğü + işlem kaydında son hata. Sabotaj: ret dalında denetim kaydı atlanır → kırmızı.
+- [ ] AC-13 (zorunlu) — DL-1 (tur 1 F-6): anahtar kapalı → yeni gönderim 503 `ITEM_ACTIVATION_APPROVAL_UNAVAILABLE`, taklide çağrı 0, kayıt yok; anahtar kapalıyken §8.6.6'nın 1–4 yollarının her biri için tohumlanmış kayıtlı işlemde yapanın aynı isteği işlenir (Platform'a yalnız işlemin kendi anahtarıyla gider), bekleyen onayın geri çekilmesi başarılı, işçi kurtarma taraması çalışır. Sabotaj: (a) anahtar denetimi Platform çağrısından sonraya alınır → yeni gönderimde çağrı 1, kırmızı; (b) anahtar denetimi `known` dalına geri konur → yapan tekrarı 503, kırmızı; (c) geri çekmedeki anahtar denetimi geri konur → 503, kırmızı.
+- [ ] AC-14 (zorunlu) — DL-1 denetim (tur 1 F-11, §21 S1 ölçümüyle uyumlu): AC-1, AC-3, AC-6, AC-7 gönderimlerinin her biri yol b'de `item.submitted` kaydı bırakır, `Outcome = Failed`; ret nedeni kayıtta değil, cevapta (`errors`) ve uyarı günlüğündedir (yol b kaydı neden alanı taşımaz — §21); serbest metin yok; vazgeçme işçide uyarı günlüğü + işlem kaydında son hata. Sabotaj: ret dalında denetim kaydı atlanır → kırmızı.
 - [ ] AC-15 (zorunlu) — DL-1: `[HasPermission]` değişmez — `mdm.items.submit` olmayan kullanıcıya gönderim 403, Platform çağrısı 0; yeni uç yok. Sabotaj: gönderim ucundaki öznitelik kaldırılır → mimari ve HTTP testleri kırmızı.
 - [ ] AC-16 (zorunlu) — DL-1: paylaşılan `ProductIdentityWorkflowFaultPolicy.cs`, `IdentityApprovalBinding.cs`, `PlatformProductIdentityWorkflowClient.cs` dalın tabanına göre farksız; GP / GSKU / LSKU onay testleri değişmeden yeşil. Sabotaj: `ProductIdentityWorkflowFaultPolicy.cs`'te 404'ü vazgeçmeye çeviren tek satır → fark denetimi ve GSKU testi kırmızı.
-- [ ] AC-17 (zorunlu) — DL-2: `ITEM_ACTIVATION_TEMPLATE_NOT_READY`, `ITEM_ACTIVATION_APPROVER_NOT_ASSIGNED`, `ITEM_ACTIVATION_NO_ELIGIBLE_APPROVER` ve eski kayıtların `PRODUCT_IDENTITY_WORKFLOW_DEFINITION_NOT_READY` / `…_APPROVER_NOT_ASSIGNED` / `…_NO_ELIGIBLE_APPROVER` kodları `ItemRefusals.cs`'te cümleye bağlı; yedi dil (en, tr, fr, es, zh, ar, ru) resx anahtarları eşit; `ItemRefusalBridgeTests` sunucu kodu taramasıyla köprüsüz kod bırakmaz. Sabotaj: `ItemRefusals.ar.resx`'ten bir anahtar silinir → kırmızı.
+- [ ] AC-17 (zorunlu) — DL-2: `ITEM_ACTIVATION_TEMPLATE_NOT_READY`, `ITEM_ACTIVATION_APPROVER_NOT_ASSIGNED`, `ITEM_ACTIVATION_NO_ELIGIBLE_APPROVER`, `ITEM_ACTIVATION_APPROVER_SEAT_EMPTY`, `ITEM_ACTIVATION_START_KEY_CONFLICT` ve eski kayıtların `PRODUCT_IDENTITY_WORKFLOW_DEFINITION_NOT_READY` / `…_APPROVER_NOT_ASSIGNED` / `…_NO_ELIGIBLE_APPROVER` kodları `ItemRefusals.cs`'te cümleye bağlı; yedi dil (en, tr, fr, es, zh, ar, ru) resx anahtarları eşit; `ItemRefusalBridgeTests` sunucu kodu taramasıyla köprüsüz kod bırakmaz. Sabotaj: `ItemRefusals.ar.resx`'ten bir anahtar silinir → kırmızı.
 - [ ] AC-18 (zorunlu) — DL-2 canlı doğrulama (dev, sahip verisiyle): ITEM-ACTIVATION şablonu ilk adımında `position:<QA>` atamalı kiracıda gönderim, o pozisyondaki kişinin Görev Merkezi'nde görev açar; şablonu olmayan kiracıda ekran adlı cümleyi gösterir ve kalem düzenlenebilir kalır. Sabotaj (negatif kanıt): aynı kiracıda atama kaldırılıp yeniden yayımlanınca gönderim "onaycı atanmamış" cümlesiyle reddedilir ve kalem kilitlenmez.
+- [ ] AC-19 (zorunlu) — DL-1 (tur 1 F-3): taklit başlatmayı onaylar, depo kancası tek Mongo işleminde (i) bağlantı hatası, (ii) commit sonrası zaman aşımı (yazım gerçekleşmiş) üretir. (i) → kayıt yeniden okunur, yok → iptal sayısı 0, 503 `ITEM_ACTIVATION_WORKFLOW_RETRY_SCHEDULED`, uyarı günlüğünde örnek kimliği; ardından yapanın aynı isteği aynı anahtarla aynı örneği alır ve kaydı yazar. (ii) → yeniden okuma kaydı bulur, cevap başarı, iptal yok. Sabotaj: altyapı hatası dalı iptale bağlanır → iptal sayısı 1, kırmızı.
+- [ ] AC-20 (zorunlu) — DL-1 (tur 1 F-4): istemci, başlatma gönderildikten sonra isteği iptal eder (iptal belirteci tetiklenir) → Platform çağrısı ve yazım sürer; işlem kaydı yazılır (başarıda `WorkflowStarted` + çit; zaman aşımında `StartOutcomeUnknown`). Sabotaj: Platform çağrısına istek iptal belirteci geri verilir → kayıt yok, kırmızı.
+- [ ] AC-21 (zorunlu) — DL-1 (tur 1 F-5): çitsiz `StartOutcomeUnknown` kaydı — (1) arama `NotFound` + pencere geçti → işlem `Superseded`, kalem yazılmadı (sürüm ve alanlar aynı), işlem bir sonraki taramada bulunmaz; (2) arama örneği buldu → karar uygulanmaz, işlem `ManualReconciliationRequired` + `ITEM_ACTIVATION_START_UNBOUND`, iki gösterge +1. Sabotaj: (1)'de vazgeçme `AbandonBeforeStartAsync`'e bağlanır → sürüm çatışmasıyla işlem bitmez, kırmızı; (2)'de `WorkflowStarted`'a geçilir → kırmızı.
+- [ ] AC-22 (zorunlu) — DL-1 (tur 1 F-8): Platform 409 `WORKFLOW_START_IDEMPOTENCY_CONFLICT` → 409 `ITEM_ACTIVATION_START_KEY_CONFLICT`, yazım ve iptal yok; kapanmış anahtarın 400 / 503 aday-yok cevabı → `ITEM_ACTIVATION_APPROVER_NOT_ASSIGNED`, diğer 400 → `ITEM_ACTIVATION_WORKFLOW_PROVIDER_UNAVAILABLE`; hiçbirinde kayıt yok. Sabotaj: idempotency çakışması "bilinmeyen sonuç"a bırakılır → kayıt yazılır, kırmızı.
+- [ ] AC-23 (zorunlu) — DL-1 (tur 1 F-10): yeni doğrulayıcı başlatma sonrası kaydı `ApproverPositionId == Guid.Empty`, `WorkflowTemplateId == null`, `LastStartSentAtUtcTicksV1 > 0` ile kabul eder, dolu pozisyonlu yeni kaydı reddeder; eski `IsValidForReservation` (`:595`, `:605`) eski yol için değişmez; 2026-12-01 öncesi biçimde tohumlanmış kayıt aynı parmak iziyle talep edilir ve `Rehydrate` saklı pozisyonu gönderir. Sabotaj: (a) yeni ekleme `IsValidForReservation`'dan geçirilir → başarılı başlatma kaydedilemez, kırmızı; (b) parmak izi formülüne pozisyon eklenir → eski kayıt talep edilemez, kırmızı.
+- [ ] AC-24 (zorunlu) — DL-3 Platform: güvenilir başlatma gövdesinde `candidatePrincipalIds` alanı **yok** → ayrıştırıcı boş liste döner, istek 400 değildir (şablon adayı varsa başlatma 201). Sabotaj: eksik alan için `false` geri konur → 400, kırmızı.
+- [ ] AC-25 (zorunlu) — DL-3 Platform: `candidatePrincipalIds: []` (MDM'nin gerçek gövdesinin kopyası) → boş liste, 201; dizi olmayan değer, dize olmayan öğe, tekrar eden öğe, 100'den fazla öğe ve 256'dan uzun öğe yine reddedilir. Sabotaj: `items.Count == 0 → false` geri konur → kırmızı; dizi-dışı değer kabul edilecek biçimde gevşetilir → ret testi kırmızı.
+- [ ] AC-26 (zorunlu) — DL-3 Platform: ITEM-ACTIVATION tanımının yayımlı ilk adımında `assignment.candidatePrincipalIds: ["position:<P>"]`, istekte aday yok → görev P'nin etkin sahibine açılır, atama kanıtı (snapshot) şablonun adayını taşır; aynı anahtarın tekrarı aynı örneği döner. Sabotaj: aday kaynağı yalnız istekten alınır → aday yok, kırmızı.
+- [ ] AC-27 (zorunlu) — DL-3 Platform: şablonun ilk adımında da istekte de aday yok → 400 `WORKFLOW_TEMPLATE_CANDIDATES_MISSING` (sabit koordinatörde; `WorkflowModels.cs` değişmez), örnek / rezervasyon yazılmaz, anahtar boş kalır. Sabotaj: denetim kaldırılır → 503 `WORKFLOW_ASSIGNMENT_CANDIDATES_REQUIRED`, kırmızı.
+- [ ] AC-28 (zorunlu) — DL-3 Platform: şablonda pozisyon var, etkin sahibi yok (boş koltuk) → yine 503 `WORKFLOW_ASSIGNMENT_CANDIDATES_REQUIRED`, ilk çağrıda hiçbir şey ayrılmaz; tekrarın davranışı (`:311`) değişmez. Sabotaj: yeni 400 denetimi çözülmüş aday sayısına bağlanır → boş koltuk 400 olur, kırmızı.
+- [ ] AC-29 (zorunlu) — DL-3 Platform: GLOBAL-PRODUCT-IDENTITY, GSKU ve LSKU güvenilir başlatmaları (istekte `position:` adayı, şablonda aday yok) değişmeden çalışır — var olan Platform güvenilir başlatma testleri ve MDM GP / GSKU / LSKU onay testleri yeşil; normal başlatma (`StartWorkflowInstanceHandler`) dalın tabanına göre farksız. Sabotaj: yeni 400 denetimi "şablonda aday yok" koşuluna (istek adayına bakmadan) bağlanır → GP / GSKU / LSKU başlatma testleri kırmızı.
+- [ ] AC-30 (zorunlu) — DL-1 (tur 2 F-16): yapan belirteci olmadan — (1) `AwaitingMakerReplay` işlemleri son hata `…_SESSION_EXPIRED`, `…_START_PERMISSION_REQUIRED` ve `WORKFLOW_START_NOT_COMPLETED` ile tohumlanır; işçi turu yalnız arama yapar (taklide başlatma 0): bulundu → `WorkflowStarted`, `NotFound` + pencere geçti → vazgeçme, çit kalkar; (2) geri çekme parkı tohumlanır, taklit onaycının kararını verir (ön kontrol "iptal edilemez" döner) → işçi işlemi `AwaitingDecision`'a döndürür ve kararı uygular (red → `Draft` / `Deactivated`, onay → `Active`); taklide iptal 0. Sabotaj: (a) tarama süzgecinden üç kod çıkarılır → işlemler dokunulmadan kalır, kırmızı; (b) park taramasında ön kontrol yerine iptal çağrılır → belirteçsiz iptal denemesi, kırmızı.
 - **S3:** §4.2 alanları GSKU / LSKU / Bitmiş Ürün'de; FG raf ömrü mirası (`Own` / `Gsku`); FG GTIN kontrol hanesi ve
   tekilliği; eksik zorunlu alanla `Stockable = true` reddi ve dolu alanı onaysız değiştirme reddi (O-8); FG raf ömrü ≤ GSKU (O-15);
   LSKU alanlarının GSKU'dan mirası (O-3); mevcut GSKU / LSKU / FG testleri
@@ -944,9 +1093,10 @@ köprüsü (7 dil) ve kod taraması (`GskuRefusalBridgeTests` kalıbı) — yeni
 `ITEM_RETIRE_STOCK_CHECK_UNAVAILABLE`, `UOM_CONVERSION_INVALID`, `ITEM_STORAGE_CONDITION_CONFLICT`,
 `STOCK_BEHAVIOUR_INCOMPLETE`, `STOCK_BEHAVIOUR_FIELD_LOCKED`, `FG_SHELF_LIFE_EXCEEDS_GSKU`, `FG_GTIN_INVALID`,
 `FG_GTIN_CONFLICT`; 2026-12-01: `ITEM_ACTIVATION_TEMPLATE_NOT_READY`, `ITEM_ACTIVATION_APPROVER_NOT_ASSIGNED`,
-`ITEM_ACTIVATION_NO_ELIGIBLE_APPROVER` (kullanıcıya; iç son hata `ITEM_ACTIVATION_START_UNBOUND` ekrana var olan
+`ITEM_ACTIVATION_NO_ELIGIBLE_APPROVER`, `ITEM_ACTIVATION_APPROVER_SEAT_EMPTY`, `ITEM_ACTIVATION_START_KEY_CONFLICT` (kullanıcıya; iç son hata `ITEM_ACTIVATION_START_UNBOUND` ekrana var olan
 `…_MANUAL_RECONCILIATION_NEEDED` koduyla çıkar). Platform onay ucu (start, start-result, cancel-preflight, cancel) test
-çiftiyle değil HTTP taklidiyle ölçülür (AC-1…AC-13). Stok uygunluk istemcisi test çiftiyle değil
+çiftiyle değil HTTP taklidiyle ölçülür (AC-1…AC-13, AC-19…AC-23); Platform dilimi (DL-3) Platform'un kendi Mongo test
+barındırıcısında ölçülür (AC-24…AC-29). Stok uygunluk istemcisi test çiftiyle değil
 HTTP taklidiyle (bütçe, 5xx, kısmi kapsam) ölçülür. Sözleşme testi cevapları `product-master-bundle.openapi.yaml`
 şemasına karşı doğrular.
 
@@ -972,9 +1122,12 @@ HTTP taklidiyle (bütçe, 5xx, kısmi kapsam) ölçülür. Sözleşme testi ceva
 - [ ] `storage-condition` ve `item-uom` değer listelerinin kalite / stok birimiyle teyidi — S1'den önce
 - [x] Ebeveyn MOD-0290 paket revizyonu (O-16) — 2026-10-07
 - [ ] P0 kabulü (GSKU, LSKU, Bitmiş Ürün) — S3'ten önce
-- [x] Paket `ready-for-dev` (ITEM-ACTIVATION revizyonu, 2026-12-01) — yalnız §28 DL-1 / DL-2
+- [x] Paket `ready-for-dev` (ITEM-ACTIVATION revizyonu, 2026-12-01) — yalnız §28 DL-1 / DL-2 / DL-3
 - [x] Sahip kararı R-1, R-2a, R-2b, R-3 işlendi (§0.4, §8.6)
-- [x] Platform ölçümü: okuma ucu bu revizyon için gerekmez; şablon adayı istek adayını ezer; iptal yeni örneği iptal edebilir (§7.1, §8.6.1, §8.6.4)
+- [x] Platform ölçümü: okuma ucu bu revizyon için gerekmez; şablon adayı istek adayını ezer; iptal yeni örneği iptal edebilir (§7.1, §8.6.1, §8.6.4); boş aday dizisi bugün 400 (tur 1 F-1) → DL-3
+- [x] Sahip kararı 02 (Platform dilimi FU04 içinde, XMC-001 sözü) işlendi (§8.7)
+- [ ] XMC-001 sözünün DL-3 kodundan önce sahibe kendi sohbetinde teyidi (kule)
+- [ ] AK-R9 DL-3'ün MOD-0023 kulesince incelenmesi — DL-3 prompt'undan önce
 - [ ] Onay satırı (ilk onay) — AK-R4 (onaylayan ve `target` TBD)
 - [ ] AK-R1 (bilinmeyen sonuçta kayıt yazımı) kule kabulü — DL-1 prompt'undan önce
 - [ ] AK-R2 sahipsiz örneğin kapatılması — MOD-0023 cevabı; DL-1'i durdurmaz, §26 adım 4'ü durdurur
@@ -1024,7 +1177,8 @@ yok, ana veri okuması (AUD-001 §7 kapsamı dışı).
 | AssignFinishedGoodGtinCommand (S3) | finished-good.gtin-assigned | FinishedGood | b | Önce / sonra: GTIN | — |
 
 **2026-12-01 (§8.6):** yeni olay adı yok. Kesin başlatma reddi, aynı istekte iptal ve "iptal de yapılamadı" sonuçları
-`SubmitItemCommand` / `RequestItemReactivationCommand` kaydında `Outcome = Failed` + `OutcomeCode` olarak iz bırakır
+`SubmitItemCommand` / `RequestItemReactivationCommand` kaydında `Outcome = Failed` olarak iz bırakır; neden kodu kayıtta değil,
+cevapta (`errors`) ve uyarı günlüğündedir (yukarıdaki S1 ölçümü; AC-14)
 (AUD-001 §3); işçinin vazgeçmesi uyarı günlüğü ve işlem kaydındaki son hatayla izlenir (bugünkü `AbandonAsync` yolu).
 
 Kayda yazılmayan alan yok (kişisel veri, sır ya da belirteç taşımıyor). Platform denetim haritasına yeni işlemler
@@ -1067,7 +1221,7 @@ Kayda yazılmayan alan yok (kişisel veri, sır ya da belirteç taşımıyor). P
 | 6 | Denetim | Yol b, §21; defterde yeni borç yok | S1–S6 |
 | 7 | Manifest (kendini kaydetme) | `product-item-sku-master` modülüne `ITEMS` sayfası + eylemleri (ADD_NEW, VIEW_DETAILS, EDIT, SUBMIT, WITHDRAW_APPROVAL, DEACTIVATE, REACTIVATE, RETIRE); GSKU / FG sayfalarına `EDIT_STOCK_BEHAVIOUR` (O-12); modül sürümü 1.0.0 → 1.1.0; yeni modül yok, alan `MASTER-DATA-MANAGEMENT`. **S5 ön koşulu (S1 ölçümü):** Auth `EntitlementOnlyViewerPermissions` listesine `mdm.items.read` eklenir; eklenmezse Viewer şablonu tenant kapsamlı `*.read` ile yetkisiz Viewer'a verir → S5'te DUR | S5 |
 | 8 | Plan / yetki | Katalog → Auth izin eşitlemesi; modül hakkı olan kiracının Admin'i izinleri plan eşitlemesiyle alır; kalite pozisyonu için rol önerisi; stok / satın alma servis kimlikleri (S4) | S1 / S4 / S5 |
-| 9 | Gösterge | Onay işçisi: `manual_reconciliation` + `needing_a_person` (akış adı `ITEM_ACTIVATION`); denetim iletim hatası sayacı; stok uygunluk sorgusu ret / ulaşılamadı sayacı. **2026-12-01:** tanım / onaycı hazır değil kodlarıyla bekleyen işlemler kurtarma taramasından sonra `manual_reconciliation`'dan düşer; `ITEM_ACTIVATION_START_UNBOUND` ikisinde de sayılır (§8.6.2, §8.6.3) | S1 / S2 / DL-1 |
+| 9 | Gösterge | Onay işçisi: `manual_reconciliation` + `needing_a_person` (akış adı `ITEM_ACTIVATION`); denetim iletim hatası sayacı; stok uygunluk sorgusu ret / ulaşılamadı sayacı. **2026-12-01:** tanım / onaycı hazır değil kodlarıyla bekleyen işlemler kurtarma taramasından sonra `manual_reconciliation`'dan düşer; bekleme penceresi içindeki arama `StartOutcomeUnknown`'da planlı yeniden denemedir, `AwaitingMakerReplay`'e gitmez ve `manual_reconciliation` onu **saymaz** (o süzgeç `AwaitingMakerReplay`'i ve sınırına varmış yeniden denemeyi sayar — `ItemWorkflowOperationRepository.cs:880-892`; tur 1 F-11); `ITEM_ACTIVATION_START_UNBOUND` ikisinde de sayılır (§8.6.2, §8.6.3) | S1 / S2 / DL-1 |
 | 10 | Runbook | `docs/guides/operations/service-trust-chain-runbook.md`'ye kalem onay akışı (durum ⇔ çıkış tablosu, ayarlar, geri alma); dev'de onay zinciri; R-07 dev verisi adımları. **2026-12-01:** kiracı başına şablon + ilk adım ataması adımı, `ApproverPositionId` kaldırma notu, sahipsiz örnek izi (§8.6.4), §26 canlı sırası ve geri dönüş | S2 / S7 / DL-1 |
 
 KVKK: kişisel veri yok; yalnız işlemi yapanın kullanıcı kimliği. Bildirim: onay görevi motordan ve Görev Merkezi'nden;
@@ -1192,15 +1346,16 @@ Sıra (her adım bir öncekinin ölçülmüş sonucunu bekler; anahtar en sondad
 
 | Adım | Ne | Sahibi | Ölçüm / kapı |
 |---|---|---|---|
-| 1 | **Platform:** canlı yapılandırmada `TrustedWorkflowStartAuthorization` satırı `{Diten.MDM, TRUSTED_WORKFLOW_CONSUMER, Item, ITEM-ACTIVATION}`; Platform kodu değişmez (okuma ucu gerekmez — §7.1) | MOD-0023 / işletme | Satır canlı yapılandırmada okundu; dev'de `appsettings.Development.json:272-278` ile aynı |
-| 2 | **MDM DL-1 + DL-2 dağıtımı**, `ItemActivationWorkflow:Enabled = false` ve yapılandırmada `ApproverPositionId` / `DueAfterSeconds` yok (varsa servis açılmaz — AC-4) | MDM | Servis açıldı; `mdm_item_workflow_operations`'ta `Checkpoint ∈ {StartOutcomeUnknown, AwaitingMakerReplay}` sayısı kiracı başına (canlıda beklenen 0; değilse kurtarma taraması bir tur sonra yeniden sayılır) |
+| 1 | **Platform:** DL-3 Platform dilimi canlıda (ayrıştırıcı boş / eksik aday dizisini kabul eder, iki taraf boşsa 400 `WORKFLOW_TEMPLATE_CANDIDATES_MISSING`) **ve** canlı yapılandırmada `TrustedWorkflowStartAuthorization` satırı `{Diten.MDM, TRUSTED_WORKFLOW_CONSUMER, Item, ITEM-ACTIVATION}` (okuma ucu gerekmez — §7.1) | MDM kulesi yazar, MOD-0023 kulesi inceler; yapılandırma MOD-0023 / işletme | DL-3 sürümü canlıda; AC-24…AC-29 main'de yeşil; satır canlı yapılandırmada okundu (dev'de `appsettings.Development.json:272-278` ile aynı) |
+| 2 | **MDM DL-1 + DL-2 dağıtımı**, `ItemActivationWorkflow:Enabled = false` ve yapılandırmada `ApproverPositionId` / `DueAfterSeconds` / `TemplateId` yok (varsa servis açılmaz — AC-4) | MDM | Servis açıldı; `mdm_item_workflow_operations`'ta `Checkpoint ∈ {StartOutcomeUnknown, AwaitingMakerReplay}` sayısı kiracı başına (canlıda beklenen 0; değilse kurtarma taraması bir tur sonra yeniden sayılır) |
 | 3 | **Kiracı şablonları:** her kiracı için `--ensure-workflow-templates --tenant <guid> --apply` (ITEM-ACTIVATION kurulur), ardından kiracı yöneticisi ilk adıma `assignment.candidatePrincipalIds: ["position:<QA Müdürü pozisyonu>"]` ekleyip yayımlar (tohum şablonda atama yok — `product-identity-templates.json:138-157`); pozisyonun en az bir etkin sahibi olmalı (OD-7: vekil / en az iki kişi önerisi) | Kiracı yöneticisi + sahip verisi; araç MOD-0023'ün | Kiracı başına: yayımlı sürüm var, ilk adımda aday var, pozisyon `Active` ve etkin atama ≥ 1. Hazır olmayan kiracı canlıya alınmaz ama zarar da görmez: gönderim adlı hatayla reddedilir, kalem kilitlenmez (R-2a) |
 | 4 | **Anahtar:** `ItemActivationWorkflow:Enabled = true` (işçi açık) | MDM / sahip onayı | AC-18 canlı doğrulaması canlıda tek kiracıda tekrarlanır; AK-R2 kapanmadan bu adım atılmaz |
 
 **Geri dönüş:**
 
-- Yeni gönderimi durdurmak: `Enabled = false` (yeniden başlatma). Gönderim 503 döner, Platform çağrısı yok; bekleyen onaylar
-  işçiyle sürer ve **geri çekilebilir** (§8.6.5). Bekleyen sayısı 0 olana kadar işçi kapatılmaz.
+- Yeni gönderimi durdurmak: `Enabled = false` (yeniden başlatma). Yalnız **yeni** gönderim 503 döner, Platform'a yeni
+  başlatma gitmez; kayıtlı işlemler anahtardan bağımsız sürer (§8.6.6): bekleyen onaylar işçiyle sürer, geri çekilebilir,
+  kayıtlı işlemin yapan tekrarı ve işçi kurtarma taramaları çalışır. Bekleyen sayısı 0 olana kadar işçi kapatılmaz.
 - Kiracıyı tek başına durdurmak: o kiracının ITEM-ACTIVATION şablonundan atamayı kaldırıp yeniden yayımlamak ya da
   sürümü yayından almak → yeni gönderim adlı hatayla reddedilir, kalem kilitlenmez; o kiracıda açık onaylar sürer.
 - Kodu geri almak (DL-1 öncesi sürüme dönmek): yalnız anahtar kapalıyken ve bekleyen yeni-kod işlemi sayısı 0 iken.
@@ -1214,12 +1369,15 @@ Sıra (her adım bir öncekinin ölçülmüş sonucunu bekler; anahtar en sondad
 | # | Karar | Kim | Durum |
 |---|---|---|---|
 | AK-R1 | Bilinmeyen başlatma sonucunda (zaman aşımı, 5xx) işlem kaydı ve çit yazılır (§8.6.2) — kayıt yalnız motorun örnek açmış olabildiği durumda; kesin retlerde hiçbir şey yazılmaz. Alternatif (hiç kayıt yazmamak) her ağ zaman aşımında sahipsiz örnek riskini açar | Kule | Açık — DL-1 prompt'undan önce |
-| AK-R2 | Sahipsiz Platform örneğinin (§8.6.4 madde 3) kapatılması: MOD-0023'ün iş akışı yönetiminde yönetici iptali mi, zaman aşımı arka plan işi mi, başka yol mu | MOD-0023 kulesi / sahip | Açık — §26 adım 4'ü durdurur |
+| AK-R2 | Sahipsiz Platform örneğinin (§8.6.4 madde 3; §8.6.2 altyapı hatası satırı) kapatılması: MOD-0023'ün iş akışı yönetiminde yönetici iptali mi, zaman aşımı arka plan işi mi, başka yol mu | MOD-0023 kulesi / sahip | Açık — §26 adım 4'ü durdurur |
 | AK-R3 | `Enabled` silinsin mi? Öneri: kalsın (canlıya alma ve acil kapatma anahtarı; kiracı hazırlığına karar vermez — §8.6.5) | Sahip / kule | Öneri yazıldı; ret gelirse §26 sırası yeniden yazılır |
 | AK-R4 | `target` ve ilk onay satırını yazacak onaylayan (kule tahmini: onay 2026-12-04, MDM kodu 2026-12-09) | Sahip / Beste | TBD |
 | AK-R5 | Ekranın gönderimden önce "bu kiracıda onay hazır değil" göstermesi istenir mi? İstenirse MOD-0023'te servis kimliğiyle okuma ucu için ayrı FU (sahip kararı madde 3); bu revizyon onsuz güvenlidir | Sahip | Açık — DL-1 / DL-2'yi durdurmaz |
 | AK-R6 | Kiracı ilk adıma atama ekleyince `--ensure-workflow-templates` o kiracıda `drift` (çıkış 2) der; araç atama farkını kiracıya ait saymalı mı | MOD-0023 kulesi | Açık — araç üzerine yazmadığı için §26 adım 3'ü durdurmaz |
-| AK-R7 | Platform'da "şablon adımı adayı istek adayını ezer" davranışını koruyan güvenilir başlatma testi ölçülmedi (`WorkflowCandidateDecisionMongoTests` bu yolu kapsamıyor görünüyor) | MOD-0023 kulesi | Açık — AC-18 canlı kanıtı geçici olarak yerini tutar |
+| AK-R7 | Platform'da "şablon adımı adayı istek adayını ezer" davranışını koruyan güvenilir başlatma testi | MOD-0023 kulesi | **DL-3'e girdi** (AC-26); DL-3 inceleme sonucu kapatır |
+| AK-R8 | Sahip kararı 01 madde 3'teki Platform bağımlılığı (okuma ucu) yerine ayrıştırıcı + koordinatör değişikliği (tur 1 F-12) | Sahip | **Kapandı** — sahip kararı 02 (2026-12-01): FU04 içinde DL-3, yalnız iki dosya |
+| AK-R9 | DL-3 Platform diliminin incelemesi ve XMC-001 sözünün kod öncesi teyidi | MOD-0023 kulesi (inceleme) · kule → sahip (teyit) | Açık — DL-3 prompt'undan önce |
+| AK-R10 | Yeni Platform kodunun adı (`WORKFLOW_TEMPLATE_CANDIDATES_MISSING`, sahip kararı 02'de "ör.") — MOD-0023 kulesi başka ad seçerse MDM eşlemesi (§8.6.2, AC-3) aynı satırda güncellenir | MOD-0023 kulesi | Öneri yazıldı |
 
 ## 28. Teslim dilimleri
 
@@ -1227,10 +1385,11 @@ Sıra (her adım bir öncekinin ölçülmüş sonucunu bekler; anahtar en sondad
 |---|---|---|---|---|---|
 | DL-1 | ITEM-ACTIVATION revizyonu, arka uç: başlatma kilitten önce, kesin retlerde kayıtsız ret, kilidi bırakan vazgeçme, kurtarma taraması, onaycı kiracı şablonunda, anahtar ve geri çekme | Onay bağlantısı (MOD-0023), Runtime Constraints, Kiracı hazırlığı ve başlatma sırası, Authorization Convention, Audited Events (AUD-001), Acceptance Criteria (dilim başına), Test Expectations, Canlı sıra ve geri dönüş | E4 | plan kimliği yok | plan satırı yok |
 | DL-2 | Yeni ret kodlarının 7 dilde ekran köprüsü ve canlı doğrulama | Frontend File Contract, Acceptance Criteria (dilim başına), Test Expectations, Canlı sıra ve geri dönüş | E4 | plan kimliği yok | plan satırı yok |
+| DL-3 | Platform dilimi (MOD-0023 dosyaları, sahip kararı 02): güvenilir başlatmada boş / eksik aday dizisi kabul ve iki taraf boşsa adlı 400 — yalnız iki Platform dosyası + Platform testleri | Platform dilimi (DL-3 · MOD-0023 dosyaları), Acceptance Criteria (dilim başına), Test Expectations, Canlı sıra ve geri dönüş | E4 | plan kimliği yok | plan satırı yok |
 
-DL-1 çekirdektir; DL-2 DL-1'in kodlarına dayanır. S0–S7 (§20) bu revizyonun dilimleri değildir; yeni dilim CT kararıdır.
+DL-1 çekirdektir; DL-2 DL-1'in kodlarına dayanır. DL-3 kodlamada DL-1'den bağımsızdır, **canlıda DL-1'den önce** gelir (§26 adım 1); incelemesi MOD-0023 kulesindedir (AK-R9). S0–S7 (§20) bu revizyonun dilimleri değildir; yeni dilim CT kararıdır.
 
 ## Orchestrator handoff
 
-Module pack `ready-for-dev` (ITEM-ACTIVATION revizyonu, 2026-12-01); onay satırı yok (AK-R4). Kod yalnız §28 DL-1 / DL-2,
-her biri ayrı CT prompt'uyla. Golden Reference **compact** şablon alındı — sapma yok.
+Module pack `ready-for-dev` (ITEM-ACTIVATION revizyonu, 2026-12-01); onay satırı yok (AK-R4). Kod yalnız §28 DL-1 / DL-2 / DL-3,
+her biri ayrı CT prompt'uyla; DL-3 (Platform) MOD-0023 kulesinin incelemesinden ve XMC-001 teyidinden sonra. Golden Reference **compact** şablon alındı — sapma yok.

@@ -1,0 +1,8 @@
+{
+ "plan": "docs/records/audits/2026-11/mdm-fu07-dl1/sabotage-plan.json",
+ "plan_sha256": null,
+ "ölçülen": 0,
+ "tamam": false,
+ "sabotajlar": [],
+ "sınır": "Düzenlemenin kule tanımını gerçekleştirdiğini betik ölçmez; bağımsız inceleme kule_tanımı ile düzenlemeler'i yan yana okur."
+}
