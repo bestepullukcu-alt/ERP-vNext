@@ -88,4 +88,5 @@
   <data name="ErrorDuplicateInvoice" xml:space="preserve"><value>该供应商已存在相同号码的发票。</value></data>
   <data name="ErrorInvalidState" xml:space="preserve"><value>发票当前状态下不允许执行此操作。</value></data>
   <data name="ErrorNotFound" xml:space="preserve"><value>找不到发票或异常。</value></data>
+  <data name="ErrorSupplierNotTransactable" xml:space="preserve"><value>该供应商在本公司已停止交易。请在供应商记录中检查其状态。</value></data>
 </root>

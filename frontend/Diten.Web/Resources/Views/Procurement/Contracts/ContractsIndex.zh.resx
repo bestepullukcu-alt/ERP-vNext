@@ -64,4 +64,10 @@
   <data name="ClauseBodyPlaceholder" xml:space="preserve"><value>输入标准条款文本</value></data>
   <data name="AddClause" xml:space="preserve"><value>添加条款</value></data>
   <data name="ClauseCreated" xml:space="preserve"><value>条款已添加到条款库。</value></data>
+  <data name="ErrorInvalidState" xml:space="preserve"><value>合同当前状态下不允许执行此操作。</value></data>
+  <data name="ErrorNotFound" xml:space="preserve"><value>找不到合同。</value></data>
+  <data name="ErrorUnknownReference" xml:space="preserve"><value>找不到供应商或 RFx 活动。</value></data>
+  <data name="ErrorValidationFailed" xml:space="preserve"><value>提交的信息不完整或包含无效值。请检查字段后重试。</value></data>
+  <data name="ErrorDuplicateClause" xml:space="preserve"><value>库中已存在具有此类别和标题的条款。</value></data>
+  <data name="ErrorSupplierNotTransactable" xml:space="preserve"><value>该供应商在本公司已停止交易。请在供应商记录中检查其状态。</value></data>
 </root>

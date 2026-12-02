@@ -67,4 +67,9 @@
   <data name="AwardedBidPlaceholder" xml:space="preserve"><value>Выберите победившее предложение</value></data>
   <data name="AwardRationale" xml:space="preserve"><value>Обоснование</value></data>
   <data name="AwardRationalePlaceholder" xml:space="preserve"><value>напр. наименьшая совокупная стоимость владения</value></data>
+  <data name="ErrorInvalidState" xml:space="preserve"><value>Это действие недоступно в текущем статусе события RFx.</value></data>
+  <data name="ErrorNotFound" xml:space="preserve"><value>Событие RFx или предложение не найдены.</value></data>
+  <data name="ErrorUnknownReference" xml:space="preserve"><value>Поставщик или позиция не найдены.</value></data>
+  <data name="ErrorValidationFailed" xml:space="preserve"><value>Отправленные данные неполны или содержат недопустимые значения. Проверьте поля и повторите попытку.</value></data>
+  <data name="ErrorSupplierNotTransactable" xml:space="preserve"><value>Для этого поставщика операции в данной компании закрыты. Проверьте его статус в карточке поставщика.</value></data>
 </root>

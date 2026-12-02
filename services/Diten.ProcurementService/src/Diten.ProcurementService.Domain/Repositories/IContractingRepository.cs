@@ -15,6 +15,15 @@ public interface IContractingRepository
     /// <summary>Tenant+LE filtreli liste; opsiyonel supplierId + status filtresi (contract listContracts).</summary>
     Task<IReadOnlyList<Contract>> GetAllAsync(string? supplierId = null, ContractStatus? status = null, CancellationToken cancellationToken = default);
 
+    /// <summary>
+    /// WP-PROC-COMMON-01 DL-4 (MOD-0144 DL-5, AC-C3 / AC-C5 / AC-C7) — the server-mode page and the export read: counts and
+    /// rows from the tenant + company + live-record scope, then <paramref name="criteria"/>, ordered by a key of
+    /// <see cref="ContractListKeys.OrderBy"/> (then <c>_id</c>). A default body keeps the hand-written test doubles compiling;
+    /// the Mongo repository is the only implementation.
+    /// </summary>
+    Task<ServerListPage<Contract>> ListPageAsync(ContractListCriteria criteria, ServerListOrder order, ServerListWindow window,
+        CancellationToken cancellationToken = default) => throw new NotSupportedException("Server-mode list: Mongo repository only.");
+
     /// <summary>İç Mongo Id ile getirir (tenant+LE filtreli).</summary>
     Task<Contract?> GetByIdAsync(Guid id, CancellationToken cancellationToken = default);
 
@@ -56,4 +65,15 @@ public interface IContractingRepository
 
     /// <summary>Clause library — opsiyonel category filtresi (tenant+LE filtreli; ClauseId sıralı).</summary>
     Task<IReadOnlyList<Clause>> ListClausesAsync(string? category = null, CancellationToken cancellationToken = default);
+}
+
+/// <summary>WP-PROC-COMMON-01 DL-4 (MOD-0144 DL-5) — the list's filters: the supplier (exact), the statuses (any of) and the search text.</summary>
+public sealed record ContractListCriteria(string? SupplierId, IReadOnlyCollection<ContractStatus> Statuses, string? Search);
+
+/// <summary>WP-PROC-COMMON-01 DL-4 (MOD-0144 DL-5) — the keys the list may be ordered by: the screen's sortable columns.</summary>
+public static class ContractListKeys
+{
+    public const string Default = "contractId";
+
+    public static readonly IReadOnlyList<string> OrderBy = ["contractId", "supplierId", "title", "status", "effectiveFrom"];
 }

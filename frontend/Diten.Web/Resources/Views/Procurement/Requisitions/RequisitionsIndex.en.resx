@@ -40,4 +40,8 @@
   <data name="ActionSubmit" xml:space="preserve"><value>Submit for Approval</value></data>
   <data name="ConfirmSubmit" xml:space="preserve"><value>Submit this requisition for approval?</value></data>
   <data name="SubmitSuccess" xml:space="preserve"><value>Requisition submitted for approval.</value></data>
+  <data name="ErrorInvalidState" xml:space="preserve"><value>This action is not allowed in the requisition's current status.</value></data>
+  <data name="ErrorNotFound" xml:space="preserve"><value>The requisition could not be found.</value></data>
+  <data name="ErrorUnknownReference" xml:space="preserve"><value>An item on the requisition could not be found in the product master.</value></data>
+  <data name="ErrorValidationFailed" xml:space="preserve"><value>The submitted data is incomplete or contains invalid values. Check the fields and try again.</value></data>
 </root>
