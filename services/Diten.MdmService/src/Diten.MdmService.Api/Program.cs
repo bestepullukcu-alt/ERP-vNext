@@ -6,6 +6,7 @@ using Diten.BuildingBlocks.Security.Secrets;
 using Diten.MdmService.Api.Configuration;
 using Diten.MdmService.Api.ModuleRegistration;
 using Diten.MdmService.Api.Services.Audit;
+using Diten.MdmService.Api.Services.LegalEntities;
 using Diten.MdmService.Api.Services.ProductLegalEntityScopes;
 using Diten.MdmService.Api.Services.ProductItemSkuMaster;
 using Diten.MdmService.Application;
@@ -470,6 +471,8 @@ builder.Services.AddSingleton(new Diten.MdmService.Persistence.Repositories.Bran
 {
     AllowNonTransactionalWrites = builder.Environment.IsDevelopment()
 });
+// MOD-0220 §22.3.1 B.2 (MDM-0220-DL1) — the one-time legacy approval backfill runner (called once, below, before serving).
+builder.Services.AddSingleton<LegalEntityApprovalStatusBackfillRunner>();
 
 var app = builder.Build();
 
@@ -617,6 +620,13 @@ if (runGskuRetirementRequestRecovery)
     return;
 }
 
+// MOD-0220 §22.3.1 B.1 (MDM-0220-DL1) — on a normal start (maintenance on), every eligible legacy Legal Entity row is
+// transferred to APPROVED BEFORE this replica serves; any failure stops the start (fail closed). One-shot commands
+// (returned above) and the Development no-maintenance mode do not run it.
+if (apiStartupExecutionMode.RunStartupMaintenance)
+{
+    await app.Services.GetRequiredService<LegalEntityApprovalStatusBackfillRunner>().RunAsync(app.Lifetime.ApplicationStopping);
+}
 
 app.UseSwagger();
 app.UseSwaggerUI();

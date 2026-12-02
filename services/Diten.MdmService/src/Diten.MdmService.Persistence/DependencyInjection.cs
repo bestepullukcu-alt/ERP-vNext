@@ -63,6 +63,8 @@ public static class DependencyInjection
         services.AddSingleton<IMongoClient>(client);
         services.AddScoped<IMongoDatabase>(_ => client.GetDatabase(databaseName));
         services.AddScoped<ILegalEntityRepository, LegalEntityRepository>();
+        // MOD-0220 §22.3.1 B.4 (MDM-0220-DL1) — the legacy approval backfill store (rows, receipts, completion markers).
+        services.AddScoped<ILegalEntityApprovalStatusBackfillStore, LegalEntityApprovalStatusBackfillStore>();
         services.AddScoped<ICodeReservationRepository, CodeReservationRepository>();
         services.AddScoped<IGlobalProductRepository, GlobalProductRepository>();
         services.AddScoped<IProductDefinitionRevisionRepository, ProductDefinitionRevisionRepository>();
