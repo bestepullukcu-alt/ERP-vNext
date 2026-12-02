@@ -362,7 +362,7 @@ line below names its AC-T label, and the §22.4 text is the criterion.
 - [ ] AC-1 (zorunlu) — AC-T1: `lookup-validation` for an Active entity returns `approvalStatus` equal to the entity's `ApprovalStatus` in upper case, for each of the four values; full text in §22.4
 - [ ] AC-2 (zorunlu) — AC-T2: 404 unchanged (missing, soft-deleted, other-tenant, every non-Active `OperationalStatus`, also when `ApprovalStatus = Approved`), Active + `Rejected` still 200, with its sabotage; full text in §22.4
 - [ ] AC-3 (zorunlu) — AC-T3: JSON compatibility (six existing properties unchanged, exactly one added `approvalStatus`) and the consumer read-form test with its sabotage; full text in §22.4
-- [ ] AC-4 (zorunlu) — AC-T4, MDM WP part only: the AC-T3 consumer read-form test passes with its sabotage and the existing MdmService tests pass unchanged; the named existing consumer tests are also run unchanged and their results written into the MDM WP evidence as regression smoke, not compatibility evidence; the AC-T4 follow-up part (§22.6a) is not a DL-1 acceptance condition; full text in §22.4
+- [ ] AC-4 (zorunlu) — AC-T4, MDM WP part only: the AC-T3 consumer read-form test passes, and its sabotage (applied to production code) turns it red, observed, reverted and recorded; the existing MdmService tests pass unchanged; the named existing consumer tests are run with no test file changed and each result is written into the MDM WP evidence as regression smoke, not compatibility evidence — the run and its record are required, but a green or red smoke result neither passes nor fails AC-4; not DL-1 acceptance conditions: the AC-T4 follow-up part (§22.6a), read point 14 (Platform, not run in the MDM WP) and the Treasury O-5 interim-period record; full text in §22.4
 - [ ] AC-5 (zorunlu) — AC-T5: code compatibility: `dotnet build` of `Diten.MdmService` succeeds and the re-run construction-site scan shows no construction outside `ToLookupDto`; full text in §22.4
 - [ ] AC-6 (zorunlu) — AC-T6: legacy transfer rule (scope decision-02) on a real mongod, including the cross-tenant call, markers and its sabotages; full text in §22.4
 - [ ] AC-7 (zorunlu) — AC-T7: no `DRAFT` window through the shipped host, start-up failure stops the host, no-maintenance mode leaves the element absent, with its sabotage; full text in §22.4
@@ -965,8 +965,7 @@ new AC-T6…AC-T13), §22.5 (acceptance list, D82/2 bullet, release order, open 
 (Karar 1: "bağımsız incelemeden geçer ve Beste yeniden onaylar"). The D84/4 / D97/5 hold text of §22.5 is not changed by
 this revision.
 
-**Revision 2026-12-02 (format only):** §16 holds AC-1…AC-13 mapped to §22.4 AC-T1…T13; the old §16 list moved to §16a
-verbatim; `Teslim dilimleri` DL-1 gerekli kanıt seviyesi E4; meaning unchanged.
+**Revision 2026-12-02 (format, plus one new acceptance parameter):** approved base sha256 `0227b308…` (`execution/approvals/approvals.tsv:126`); §16 holds AC-1…AC-13, one per §22.4 AC-T1…T13 (the §22.4 text is the criterion; §16 gains a two-line preamble); the old §16 list moved to §16a verbatim with a one-line intro marking it historical; `Teslim dilimleri` gains the column `gerekli kanıt seviyesi`, DL-1 E4 (new value, SOP §23.1 state-changing backend); no criterion, scope, path or decision changed.
 
 ### 22.1 Why
 
