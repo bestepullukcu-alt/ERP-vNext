@@ -1,8 +1,11 @@
+using Diten.ProcurementService.Api.Export;
 using Diten.ProcurementService.Application.Features.Sourcing;
 using Diten.ProcurementService.Application.Features.Sourcing.Commands;
 using Diten.ProcurementService.Application.Features.Sourcing.Queries;
 using Diten.ProcurementService.Domain.Entities;
+using Diten.ProcurementService.Domain.Repositories;
 using Diten.ProcurementService.Infrastructure.Authorization;
+using Diten.Shared.Core;
 using MediatR;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
@@ -37,11 +40,49 @@ public sealed class SourcingController : CustomBaseController
     public async Task<IActionResult> GetEvents(
         [FromQuery] RfxStatus? status,
         [FromQuery] string? cursor,
-        CancellationToken cancellationToken)
+        CancellationToken cancellationToken,
+        [FromQuery] string[]? statuses = null,
+        [FromQuery] string[]? types = null,
+        [FromQuery] string? search = null,
+        [FromQuery] string? orderBy = null,
+        [FromQuery] string? orderDir = null,
+        [FromQuery] int? start = null,
+        [FromQuery] int? length = null)
     {
+        // WP-PROC-COMMON-01 DL-4 (MOD-0145 DL-5, additive): start / length → server mode ({ items, total, filteredTotal });
+        // cursor together with them → 400; without them today's cursor page, unchanged.
+        if (start.HasValue || length.HasValue)
+        {
+            if (!string.IsNullOrWhiteSpace(cursor))
+                return CreateActionResultInstance(Response<object>.Fail(ServerListRules.InvalidCode, 400));
+            return CreateActionResultInstance(await _mediator.Send(
+                new GetRfxEventPageQuery(status, statuses, types, search, orderBy, orderDir, start, length), cancellationToken));
+        }
+
         var response = await _mediator.Send(new GetRfxEventListQuery(status, cursor), cancellationToken);
         return CreateActionResultInstance(response);
     }
+
+    /// <summary>
+    /// exportRfxEvents — WP-PROC-COMMON-01 DL-4 (MOD-0145 DL-5, AC-C5; sahip kararı V-2; BL-452): the list's own query, every
+    /// matching RFx row up to 50 000 (no bids, prices or scores), the requested columns in the caller's order, headers,
+    /// types and statuses in the request culture. <c>start</c> / <c>length</c> are not parameters.
+    /// </summary>
+    [HttpGet("events/export")]
+    [HasPermission("procurement.sourcing.read")]
+    public Task<IActionResult> Export(
+        [FromQuery] string? format,
+        [FromQuery] string[]? columns,
+        [FromQuery] RfxStatus? status,
+        [FromQuery] string[]? statuses,
+        [FromQuery] string[]? types,
+        [FromQuery] string? search,
+        [FromQuery] string? orderBy,
+        [FromQuery] string? orderDir,
+        CancellationToken cancellationToken) =>
+        ProcurementListExport.FileAsync(this, format, columns, RfxEventExportColumns.Set, RfxEventExportColumns.Screen,
+            c => RfxEventExportColumns.Label("Title", c),
+            cap => _mediator.Send(new GetRfxEventPageQuery(status, statuses, types, search, orderBy, orderDir, null, null, cap), cancellationToken));
 
     /// <summary>getRfxEvent — contract GET /events/{rfxId}.</summary>
     [HttpGet("events/{rfxId}")]
