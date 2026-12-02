@@ -181,6 +181,10 @@ MIGRATE_HANDLER = PI_FEATURE + "Handlers/CommandHandlers/MigrateFinishedGoodGtin
 STOCK_HANDLERS = f"{APPF}/ProductItemSkuMaster/StockBehaviour/StockBehaviourHandlers.cs"
 CANCEL_FG_HANDLER = f"{APPF}/ProductItemSkuMaster/Lifecycle/Handlers/CommandHandlers/CancelFinishedGoodDraftHandler.cs"
 CANCEL_LSKU_HANDLER = f"{APPF}/ProductItemSkuMaster/Lifecycle/Handlers/CommandHandlers/CancelLskuDraftHandler.cs"
+# paket §15 denetim tablosu (satır 303–304, AC-9): bu üç komut "değişir" — ek alan için yalnız IAuditDetailsProvider; §21 N-7 dosya listesinde eksikti (talimat v1.6, işçi durma bildirimi 2026-12-02)
+STOCK_MODELS = f"{APPF}/ProductItemSkuMaster/StockBehaviour/StockBehaviourModels.cs"
+CANCEL_FG_MODELS = f"{APPF}/ProductItemSkuMaster/Lifecycle/FinishedGoodDraftCancellationModels.cs"
+CANCEL_LSKU_COMMAND = f"{APPF}/ProductItemSkuMaster/Lifecycle/Commands/CancelLskuDraftCommand.cs"
 PM_CONTRACT = f"{APPF}/ProductMaster/ProductMasterContract.cs"
 INITIALIZER = f"{API}/Services/ProductIdentifiers/ProductIdentifierIndexInitializer.cs"
 RUNNER = f"{API}/Services/ProductIdentifiers/ProductIdentifierMigrationRunner.cs"
@@ -207,6 +211,7 @@ ALLOWED_FILES = frozenset({
     f"{DOM}/Repositories/IProductIdentifierRepository.cs", f"{DOM}/Repositories/IGs1CompanyPrefixRepository.cs",
     GS1_RULES, PI_REPO, GS1_REPO, FG_REPO, LSKU_REPO, PSB_REPO, READ_STORE,
     STOCK_HANDLERS, CANCEL_FG_HANDLER, CANCEL_LSKU_HANDLER, PM_CONTRACT,
+    STOCK_MODELS, CANCEL_FG_MODELS, CANCEL_LSKU_COMMAND,
     f"{API}/Controllers/ProductIdentifiersController.cs", f"{API}/Controllers/Gs1CompanyPrefixesController.cs",
     f"{API}/Controllers/ProductMasterController.cs", INITIALIZER, RUNNER, f"{API}/Program.cs",
     f"{APP_T}/Gs1RulesTests.cs", f"{APP_T}/FinishedGoodGtinRegistryTransactionTests.cs",
