@@ -128,7 +128,7 @@ public sealed class PutawayPickingPackingPermissionOnboardingMongoTests(Disposab
     private async Task<Fixture> OpenAsync(IEnumerable<Permission>? catalog = null, bool roles = true)
     {
         var url = new MongoUrl(ownedMongo.ConnectionString);
-        if (url.Servers.Count() != 1 || url.Server.Host != "127.0.0.1" || url.Server.Port == 27017 || url.Username is not null || url.Password is not null)
+        if (url.Servers.Count() != 1 || url.Server.Host != "127.0.0.1" || url.Server.Port != ownedMongo.Port || url.Username is not null || url.Password is not null)
             throw new InvalidOperationException("FU31 requires an isolated loopback test Mongo port, never application Mongo.");
         var settings = MongoClientSettings.FromUrl(url);
         settings.ServerSelectionTimeout = TimeSpan.FromSeconds(5);
