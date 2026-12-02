@@ -15,14 +15,14 @@ screens:
     data_mode: client
     data_mode_max_rows: 5000
 entity_base: EntityBase
-status: ready-for-dev
+status: draft
 approval_status: pending
 revision: "r4 (2026-12-02) — bağımsız inceleme 2026-12-02-047f8849 (r3 @ 047f8849, KOŞULLU, F-1…F-8) CT kararlarıyla işlendi; kapanış tablosu 'Revizyon 4' notunda; yeni kod atıfları HEAD 7c0dfb60f'te ölçüldü (§19.2 G-21…G-27). data_mode_max_rows = MaxBins geçici 5 000 (ölçülmedi — K-4). Önceki: r3 (2026-12-02) — bağımsız inceleme 2026-12-02-f643540f (r2 @ f643540f, KOŞULLU, F-1…F-7) CT kararlarıyla işlendi; kapanış tablosu 'Revizyon 3' notunda. r2 (2026-12-02) — bağımsız inceleme 2026-12-02-8cbf01ff (KOŞULLU, F-1…F-11) ve sahip kararları AA-17…AA-21 (ct-owner-decisions-2026-12-02-04.md) işlendi; kapanış tablosu 'Revizyon 2' notunda. r1 (2026-12-02) — ilk taslak. Kaynak: CT sahip kararları O-1…O-9 (Beste, 2026-12-02; docs/records/decisions/2026-12/ct-owner-decisions-2026-12-02-02.md), CT fizibilite yanıtı ve salt okunur tasarım notu (HEAD dcb3685a1). Kod atıfları bu CT zincirinin HEAD'inde (c77022209) yeniden ölçüldü (§19.2)."
 risk: HIGH
 risk_reason: "İlk onay; yeni izin anahtarı (warehouse.layout-view.read) ve onu taşıyan, kiracı + şirket verisi okuyan yeni uç (/api/warehouse/layout-view; stok miktarı, SKU ve lot sayısı yalnız inventory.stock.read ile döner — AA-17); donmuş WMS-BUNDLE'a eklemeli yeni sürüm (CT tek yazıcı adımı; MVP-6 bu sözleşmeyi tüketir); ürün kodu yolu (InventoryService + Web); yeni üçüncü taraf kütüphane (Three.js, wwwroot/assets/vendor/libs) ve standarttan adlı istisna (ESM, frontend-js-standard.md:25). CT-APR-01: yüksek riskli iş — high: evet onaylayıcı, paketi yazmamış biri."
 status_note: "draft r4 — yalnız sahip incelemesi için; kod izni yok. r3 incelemesinin (2026-12-02-047f8849, KOŞULLU) F-1…F-8 bulguları r4'te CT kararlarıyla kapandı (Revizyon 4 notu); r4 yeni bir bağımsız inceleme (CT-APR-02) + onay satırı (CT-APR-01) ister. Açık kararlar §19.5 (K-1, K-2, K-3, K-4, K-6, K-7, K-9, K-12), her biri bir dilim kapısına bağlı; K-2 ve K-7'nin CT önerileri onayda kesinleşir; K-5, K-8, K-10, K-11, K-13 kapandı. Registry satırı yok (CT ekler; FU-0178-FU02-REG). branch / target: TBD — CT hattı kararı."
 owner: supply-chain-execution / merkez (Beste) — MVP-5
-approver: GMG-ERP (CT-APR-01; yüksek risk) — sahip Beste 2026-12-02 PR açılışını onayladı
+approver: TBD (CT-APR-01; yüksek risk)
 branch: TBD
 started: 2026-12-02
 target: TBD
