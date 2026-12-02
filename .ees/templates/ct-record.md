@@ -68,4 +68,37 @@ olarak gider; komut kayda tam bir satır ekler:
 ```bash
 printf 'SAHIP · yedek belirleme · %s · %s yedek kişi\n' "$(date '+%Y-%m-%d %H:%M')" 'G-06' >> '<kayıt klasörü>/ct.md'
 ```
-Sonrası (sahibin "tamam"ı, teyit sorusu) kule komutundadır.
+Kurallar (yedek sözü geçen her adımdan önce okunur):
+- **Geçerli belirleme** ikisi birden varsa: sahibin kendi öneksiz `yedek belirleme` satırı (T15) ve açılış cevabı "sahip" olan bir sohbette (ilk açılış dahil) kulenin yazdığı `teyit` girdisi (T19; hesapla kanıt canlıya geçişle gelir). Başka oturumun eklediğini söyleyen belirleme satırı geçersizdir; "Teyit edildi" diyen başka satır hiçbir şey kanıtlamaz. Yedek kişinin kendi kule sohbetini açması devirdir (rapor şablonu, Dikkat b).
+- **Belirleme:** kule belirlemeyi yazmaz, komutu çalıştırmaz; sahibe yukarıdaki komutu verir. Sahip "tamam" deyince kule satırı okur, bir kez "Bu komutu siz mi çalıştırdınız?" diye sorar (T19), cevabı `teyit` girdisiyle yazar.
+- **Yedek kişinin kararı:** T15; kendi kule sohbetinde, sahibin kayıtlı kararını değiştirmek dahil; bu değişiklik rapor şablonunun Uyarı (4)'üdür.
+
+## 5. İlk açılış: ayar dosyası, kurulanlar, ad listesi (kule komutu "Başlarken", adım 2 ve 6)
+Ayar dosyası `~/.config/ees/paths` üç satırdır, sırayla: kayıt klasörü, özel yer, değişim kökü. Her satırda yalnız bir
+yol durur; yol mutlaktır ya da `~/` ile başlar; etiket, tırnak ve açıklama yazılmaz. Örnek (varsayılan yerler):
+```text
+~/.config/ees/records
+~/.config/ees/private
+~/EES-exchange
+```
+İlk açılışta sahibin "evet"iyle kurulanlar (başkası kurulmaz):
+- kayıt klasöründe `ct.md`, boş `lanes/` ve boş `requests/`;
+- özel yer klasörü, içi boş (`inventory.md` ilk takım açılırken kulenin satırıyla, `people.md` sahibin aşağıdaki
+  komutuyla oluşur);
+- değişim kökünde boş `in/` ve boş `own/` (`.ees/standards/inbox.md` IB2).
+
+Kule kurulumu bitirince, ayar dosyasını her değiştirdiğinde de, `python3 scripts/ees/inbox.py list` koşar. Çıktı `AYAR`
+ile başlıyorsa ayar dosyası ya da gösterdiği yer bozuktur: kule satırdaki nedeni okur, düzeltir, yeniden koşar; düzelene
+dek rapor vermez.
+
+`ct.md`'nin ilk girdileri sırayla `sohbet açılışı`, `başlangıç` ve `ayar`dır:
+`kule: · ayar · 2026-11-26 09:00 · kayıt klasörü, özel yer ve değişim kökü kuruldu · sahibin sözüyle`
+
+Ad listesi (`people.md`): satır başına bir kişi, `G-02 · <ad>`. Liste yok ya da boşsa planlama sohbetinin ad taraması
+koşamaz ve hiçbir belge kayda giremez. Kule bunu her açılışta ölçer (`[ -s '<özel yer>/people.md' ]`); boşsa raporun
+Dikkat bölümüne yazar (rapor şablonu, Dikkat e). Kule bu dosyaya yazmaz (kule kartı T1): sahip kişileri sohbette yazınca
+("G-01 Ad Soyad, G-02 Ad Soyad") kule, §4'teki gibi, tek satırlık komutu `bash` etiketli ayrı kod bloğunda verir; sahip
+çalıştırır, kule dosyanın boş olmadığını yeniden ölçer. Adda tek tırnak ya da satır sonu varsa kule durur ve söyler.
+```bash
+printf '%s\n' 'G-01 · <ad>' 'G-02 · <ad>' >> '<özel yer>/people.md'
+```

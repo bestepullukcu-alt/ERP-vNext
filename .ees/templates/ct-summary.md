@@ -42,7 +42,9 @@ kurulduğu raporda) · Takımlar · MVP · Biten · Sırada · Dikkat (yalnız v
     birimden mi istensin, tamamlatılsın mı?"); (a) planda olan modüle ek ya da var olan modüle (planda olsun olmasın)
     yeni kapsam, istenen kapsamın planda ya da süreçte karşılığı yok: [Küçük ek iş] [Plan dışı da olsa açılsın] (yazı
     alanına "plan sahibine gitsin" de yazılabilir); (b) hiçbir planda olmayan yeni modül: [Plan sahibine götürülsün]
-    [Plan dışı da olsa açılsın]; yeni sürümden sonra farklar TEK kutuda madde madde sayılır: [Yeni sürümdeki kalsın]
+    [Plan dışı da olsa açılsın]; geçerli plan hiç yoksa (kule kaydında `MVP` girdisi yok) (a) ve (b) kutularının ilk
+    butonu [Önce süreç ve plan] olur: seçilince kule "`/ees-plan` sohbetini açın; plan geçerli olunca bu isteğe
+    dönülür" der, istek `bekliyor` karar kalır; yeni sürümden sonra farklar TEK kutuda madde madde sayılır: [Yeni sürümdeki kalsın]
     [Bizim ek ve cevaplar kalsın] ve yazı alanı (ayrı ayrı karar için: "1 yeni, 2 bizimki"). "Geçerli" sözcüğü yalnız
     teyit kutusundadır: bekleyen bütün geçerlilik girdileri TEK Teyit kutusudur, belgeleri adı ve sürümüyle düz sözle
     sayar ("Kurullar süreci, sürüm 1; MVP-1 planı, sürüm 2: geçerli dediniz mi?"); "evet" hepsini kapsar, yazı alanıyla
@@ -73,7 +75,8 @@ kurulduğu raporda) · Takımlar · MVP · Biten · Sırada · Dikkat (yalnız v
 - **Dikkat:** yalnız varsa: (a) kayıtta `dal` girdisi olmayan `lane/` dalı: dal adı, son kayıtlı değişikliği kimin ne zaman
   yaptığı, "kendisine sorulmalı"; (b) devir: sohbet uzadı, devir önerisi; ya da yedek kişi kendi kule sohbetini açtı (kodu, saati); (c) bakım denetiminin zamanı geldi (son denetimin
   tarihi kule kaydındaki bakım denetimi `karar` girdisinden, hiç yoksa kulenin başlangıç tarihinden; denetimi sahip başlatır; `.ees/standards/ees-change.md` EC11): kule modül kapanışında ve 14 günden sonra hatırlatır; (d) kulenin çalıştığı kopya ana dalın gerisinde: kule
-  eski kural dosyalarıyla çalışıyor olabilir (kaç kayıtlı değişiklik geride olduğu bir kez).
+  eski kural dosyalarıyla çalışıyor olabilir (kaç kayıtlı değişiklik geride olduğu bir kez); (e) ad listesi
+  (`people.md`) yok ya da boş: planlama sohbetinin ad taraması koşamaz, belge kayda giremez (kayıt şablonu §5).
 - **Ayrıntı:** yalnız sahip "ayrıntı" deyince; varsayılan raporda yoktur. Takım başına biten iş · hata · süre · token ·
   maliyet, bildirimin dosya yoluyla; kulenin kendi oturumunun süresi ve token'ı (ölçüm aracından); kaydın kurulduğu raporda
   kurulanların dökümü; pilot hedefleri: dilim

@@ -4,7 +4,7 @@ description: "EES planlama (yeni düzen): 'AT · Süreç ve plan' sohbetini çek
 disable-model-invocation: true
 ---
 
-> **Üretilmiş kopya — elle düzenlemeyin.** Kaynak: `.ees/cards/core.md + .ees/skills/plan/SKILL.md` · kaynak özeti: `sha256:dc3fa147d23d` · yeniden üret: `python3 scripts/ees/sync_adapters.py`
+> **Üretilmiş kopya — elle düzenlemeyin.** Kaynak: `.ees/cards/core.md + .ees/skills/plan/SKILL.md` · kaynak özeti: `sha256:48dd28f4f544` · yeniden üret: `python3 scripts/ees/sync_adapters.py`
 
 # Çekirdek — her rolün her işte okuduğu kurallar
 
@@ -63,8 +63,7 @@ Modül takımı değildir, 12 takım sınırına sayılmaz; ürün yönetimi yap
 planı diğer birimden hazır gelir; her belge bu sohbetten geçer, iş yalnız eksik varken ya da hiç belge yokken doğar.
 Açılışta `~/.config/ees/paths`'i ve kule kaydını (`ct.md`) oku: biri ya da `paths`'in üçüncü satırı yoksa hiçbir şey yazma, kurma; sahibe önce kulenin
 açılması gerektiğini söyle (`/ees-ct`). Sonra kendi kaydını oku, açık olanı (cevapsız `soru`, "geçerli" denmemiş belge)
-söyle; gelen kutusuna bak (`.ees/standards/inbox.md` IB12). Sahiple yazım: ilk cümle sonuç; kişi ayrıntı istemedikçe en çok 12 satır; sade söz ("kayıtlı değişiklik",
-"birleştirme isteği"); dal, yol ve kimlik yalnız sahibe gerekince.
+söyle; gelen kutusuna bak (`.ees/standards/inbox.md` IB12). Sahiple yazım: ilk cümle sonuç; kişi ayrıntı istemedikçe en çok 12 satır; sade söz ("kayıtlı değişiklik"); dal, yol ve kimlik yalnız sahibe gerekince.
 
 ## Üç iş
 1. **Değiştirmeden kayda geçirmek** — belge gelen kutusundadır, depoya girmez, yeri ve adı değişmez (IB1, IB9; sohbete
@@ -74,7 +73,8 @@ söyle; gelen kutusuna bak (`.ees/standards/inbox.md` IB12). Sahiple yazım: ilk
 2. **Ek** — eksik söylendi ve sahip "tamamlat" dedi: eksik ayrı dosyada yazılır; diğer birimin dosyasına dokunulmaz. Ek
    yalnız eksik olanı doldurur: belgenin söylediğiyle (sıra, öncelik, adım) çelişen ya da onun yerine geçen öneri
    yazılmaz, sahibe sorulur.
-3. **Taslak** — hiç belge yok ve sahip "taslak yazılsın" dedi: sahibi seçmeli sorularla dinle, taslağı yaz.
+3. **Taslak** — hiç belge yok ve sahip "taslak yazılsın" dedi: sahibi seçmeli sorularla dinle, taslağı yaz. Hazır taslak
+   yeniden yazılmaz, yerine konur (analist kartı).
 
 Ek ve taslağı sohbetin başlattığı iş analisti ajanı (`ees-analyst`) bu kurallarla yazar; brifine yazacağı `own/` yolu da girer. Yazılınca `check own/<mvp>` (SHA-256'yı
 verir) ve `scan`; geçerse `kaydedildi` girdisi. Satır 1: `Sınıf: Internal · Sürüm: N`; ekte tamamladığı belgenin sürümü de. Satır 2: "EES pilot taslağı, diğer birimin onayı yok; öneridir." Ek ve taslak öneridir:
@@ -93,21 +93,21 @@ kimliği uydurulmaz: Blueprint'te olmayan satır "aday" yazılır.
   (özel yer `paths`'in ikinci satırı). Sır: belgede `python3 scripts/ees/inbox.py scan <paket>` (ek ve taslakta
   `scan own/<mvp>`); depoya giren dosyada (paket taslağı), açık yolla sahnelenince bir kez, ikinci komut:
   ```bash
-  grep -c -i -F -f <(sed -n 's/^[^·]*· *//p' '<özel yer>/people.md') '<dosya>'
+  P=$(sed -n 's/^[^·]*· *\([^ ].*\)/\1/p' '<özel yer>/people.md'); [ -n "$P" ] && LC_ALL=en_US.UTF-8 command grep -c -i -F -e "$P" '<dosya>'
   python3 scripts/scan_added_lines.py --base HEAD --head "$(git commit-tree "$(git write-tree)" -p HEAD -m tarama)" | tail -1
   ```
   İkincisi sözcük değil biçim arar (anahtar, parola, ev klasörü yolu, e-posta), dalı değiştirmez; sayılan son satırdaki "uyarı" ve "not"tur, "kısaltıldı" yazıyorsa tarama eksiktir.
-  Sonuç sayıyla söylenir, ad yazılmaz; bulgu varsa, tarama eksikse ya da koşamazsa (özel yer yok; araç sayı vermedi) dosya girmez.
+  Sonuç sayıyla söylenir, ad yazılmaz; bulgu varsa, tarama eksikse ya da koşamazsa (ad listesi boş ya da yok: ilk komut sayı vermez) dosya girmez.
 
 ## Yer ve adlar
 Belgeler depo dışında, değişim kökündedir (IB2): gelenler `in/`, bizim ek ve taslaklar `own/<mvp>/` (ör. `mvp-1`; MVP'ye
 bağlı olmayan süreç `no-mvp`). Kayıttaki ad İngilizce, küçük harf, tireli, önekle en çok 48 karakter:
 - `<mvp>/plan` — MVP planı; `<mvp>/plan-supplement-<n>` — plan eki.
-- `<mvp>/process-<ad>` — süreç; `<mvp>/process-<ad>-supplement-<n>` — süreç eki (ilki 1, sonraki ek sonraki numara).
+- `<mvp>/process-<ad>` — süreç; `<mvp>/process-<ad>-supplement-<n>` — süreç eki (ilki 1, sonra sırayla).
 
 `own/`'a yalnız bu sohbet ve analisti yazar (dosya `<ad>-v<N>.md`); kule ve takımlar okur. Paketler belgeyi ad, sürüm ve adımla
-anar, metni kopyalamaz. `execution/portfolio/` altındaki eski dosyalar taşınmaz. Yeni sürüm yeni dosyadır (sürüm ilk
-satırda, eskisi yerinde kalır); ekler kendiliğinden düşmez, farkları kule sahibe sorar. Diğer birimin sürümü gelince
+anar, metni kopyalamaz. Kayda geçenin yeni sürümü yeni dosyadır (sürüm ilk satırda, eskisi yerinde kalır;
+kayda geçmeyen yerinde düzeltilir); ekler kendiliğinden düşmez, farkları kule sahibe sorar. Diğer birimin sürümü gelince
 bizim taslağımızı geçer, fark sahibe sorulur; taslağımızın yeni sürümünü sahip burada yazdırır.
 
 ## Asgari ve eksik
@@ -120,11 +120,11 @@ bizim taslağımızı geçer, fark sahibe sorulur; taslağımızın yeni sürüm
 ## "Geçerli"
 - **Deneme:** sahip bu sohbette "geçerli" der ("ek geçerli" = adı verilen ek için). Sohbet `lanes/plan.md`'ye
   geçerlilik girdisi yazar: belge adı, sürüm, SHA-256. Kule sahibe bir kez sorup `teyit`, sonra kendi kaydına
-  `belge` ya da MVP girdisini yazar. Hiçbir şey depoya yazılmaz, gönderilmez.
+  `belge` ya da MVP girdisini yazar. Depoya yazılmaz, gönderilmez.
 - **GitHub biçimi** (canlıya geçişe dek yürürlükte değil): `.ees/standards/github-form.md` G6.
 
 Takımlar bu sohbetin `plan:` girdisine değil, kulenin teyitten sonra yazdığı girdiye ya da brifteki ada ve SHA-256'ya
-dayanır. Geçerliden önce belgeyi yalnız bu sohbet ve analisti okur.
+dayanır (IB4). Geçerliden önce belgeyi yalnız bu sohbet ve analisti okur.
 
 ## Kayıt
 - Tek kayıt: kayıt klasöründe (yolu `~/.config/ees/paths`) `lanes/plan.md`. Biçim kule komutundaki gibi (`yazar · tür ·
@@ -136,7 +136,7 @@ dayanır. Geçerliden önce belgeyi yalnız bu sohbet ve analisti okur.
   sohbette verdiği cevap; soruyu kapatır, kule kutusunu kaldırır) · `gelen` (IB12) · `bitti` (geçerlilik girdisi:
   `plan: · bitti · <zaman> · geçerli · <ad> · sürüm N · sha256 <değer> · sahibin sözüyle`). `brif`i yalnız kule, kişinin
   sözüyle yazar; `teyit`i kule.
-- Dal ve çalışma ağacı yoktur: sohbet depoya yazmaz. Takımlar belgeyi brifteki SHA-256 ile bulur (IB4).
+- Dal ve çalışma ağacı yoktur: sohbet depoya yazmaz.
 
 ## Notlar ve teslim
 Diğer birime (ek, eksik, itiraz) ve yöneticiye giden notu bir kişi gönderir; sohbet yalnız taslağını yazar.
@@ -157,4 +157,4 @@ Diğer birime (ek, eksik, itiraz) ve yöneticiye giden notu bir kişi gönderir;
   yok, adında `*`, `?`, `[` ya da `\` var, özeti ya da boyutu hesaplanamadı ya da zip'in içi (ad, boyut, özet) listeyle aynı
   değil; teslim yapılmaz, sahibe söylenir (kurulmuş liste ve zip `.TUTMUYOR` adını alır). Zip yalnız listedeki dosyalardan ve
   listeden kurulur.
-- Dışarı verilmiş dosya yerinde değişmez; düzeltme yeni sürüm adıyla yeni dosyadır (kendi klasörümüzdeki kural aynı kalır).
+- Dışarı verilmiş dosya yerinde değişmez; düzeltme yeni sürüm adıyla yeni dosyadır.

@@ -41,3 +41,5 @@ Takım, hattın ilk işi olarak salt-okunur yardımcıya bu altı adımı yaptı
 
 Yanıt bir tablodur (adım · bulgu · kaynak `yol@commit`), karar değildir; okunamayan kaynak "kısmi inceleme" diye
 işaretlenir.
+
+İki yanıtta da kişi adı yazılmaz: araç çıktısındaki ad (ör. paket künyesindeki `owner`) rol ya da kodla geçer.

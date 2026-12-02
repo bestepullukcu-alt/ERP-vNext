@@ -12,7 +12,8 @@
   öneridir."
 - **Doldurma:** adım anahtarı `<SÜREÇ KISALTMASI>-<nn>` (ör. `SF-04`), değişmez, yeniden numaralanmaz, kaldırılanı tekrar
   kullanılmaz, yeni adım en büyük numaranın bir fazlası; düz iş dili; kişi adı yok, rol var; her eşik "örnek" diye
-  işaretlenir; her adım tek satır.
+  işaretlenir; her adım tek satır. Hiçbir satır 4.096 karakteri geçmez: tarama daha uzun satırı keser ve belge
+  kayda girmez; tabloya sığmayan metin tablonun altına yazılır.
 - Modül kimliği uydurulmaz: Blueprint'te olmayan modül "aday" yazılır. Köşeli alanlar doldurulur, açıklama satırları silinir.
 
 ## Biçim (kopyala, doldur)
@@ -73,7 +74,7 @@ Düz yol, hata, "ajan reddetmeli", "ajan kişiye sormalı". Bağımsız değerle
 - Saklama süresi (konuşma ve taslak kayıtları; asıl kayıt iş kalemindedir):
 
 ## H. Sürüm ve sınıf
-- Sürüm satırı ilk satırdır: `Sınıf: … · Sürüm: … · Tarih: … · Süreç sahibi rolü: …`
+- Sınıf ve sürüm ilk satırdadır; tarih ve süreç sahibi rolü üçüncü satırdadır.
 - Süreç değişirse belge yeni sürüm alır; fark EES sahibine gider, ek iş onun kararıdır. Var olan adım anahtarları
   değişmez; yeni adım en büyük numaranın bir fazlasını alır; kaldırılan adımın anahtarı bir daha kullanılmaz.
 

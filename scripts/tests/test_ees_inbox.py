@@ -1137,6 +1137,20 @@ class ScanTests(InboxCase):
         self.assertIn("dosya · belge.md · uyarı 0 · not 0 · 1 satır kısaltıldı", text)
         self.assertIn("bulgu ya da eksik var", text)
 
+    def test_a_draft_filled_from_our_own_template_is_clean(self):
+        # Dry run 2026-12-02: the template's own H section carried a line the scan counts as a class label, so every
+        # draft written from it stayed out of the record. The template is read from the repository, not copied here.
+        template = (TOOL.parents[2] / ".ees" / "templates" / "process-draft.md").read_text(encoding="utf-8")
+        form = template.split("```markdown\n", 1)[1].split("\n```", 1)[0] + "\n"
+        self.assertTrue(form.startswith("Sınıf: Internal · Sürüm: <N>\n"), form[:40])
+        self.root.put("teslim-1/process-ornek-v1.md", form.replace("<N>", "1", 1))
+        code, text = self.root.run("scan", "teslim-1")
+        self.assertEqual(code, 0, text)
+        self.assertIn("process-ornek-v1.md · uyarı 0 · not 0\n", text)
+        self.assertIn("tarama · temiz", text)
+        limit = f"{inbox.load_scanner().MAX_LINE:,}".replace(",", ".")
+        self.assertIn(f"Hiçbir satır {limit} karakteri geçmez", template)
+
     def test_a_package_without_a_document_is_not_clean(self):
         self.root.put("yalniz-liste/MANIFEST_SHA256.txt", "")
         code, text = self.root.run("scan", "yalniz-liste")

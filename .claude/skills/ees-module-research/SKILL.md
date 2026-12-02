@@ -4,7 +4,7 @@ description: "EES modül araştırması (salt-okunur): adı verilen yeni modül 
 disable-model-invocation: true
 ---
 
-> **Üretilmiş kopya — elle düzenlemeyin.** Kaynak: `.ees/skills/module-research/SKILL.md` · kaynak özeti: `sha256:72e5d1b26517` · yeniden üret: `python3 scripts/ees/sync_adapters.py`
+> **Üretilmiş kopya — elle düzenlemeyin.** Kaynak: `.ees/skills/module-research/SKILL.md` · kaynak özeti: `sha256:45dca9659b9e` · yeniden üret: `python3 scripts/ees/sync_adapters.py`
 
 # Modül araştırması — salt-okunur keşif (asıl tanım)
 
@@ -45,3 +45,5 @@ Takım, hattın ilk işi olarak salt-okunur yardımcıya bu altı adımı yaptı
 
 Yanıt bir tablodur (adım · bulgu · kaynak `yol@commit`), karar değildir; okunamayan kaynak "kısmi inceleme" diye
 işaretlenir.
+
+İki yanıtta da kişi adı yazılmaz: araç çıktısındaki ad (ör. paket künyesindeki `owner`) rol ya da kodla geçer.

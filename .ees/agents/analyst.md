@@ -17,10 +17,12 @@ tamamladığın belgenin yolu ve sürümü, sahibin cevapları. Varsayılan sevi
    çevirirsin. — *Belge diğer birimindir.*
 3. **Taslak** hiç belge yokken: şablon `.ees/templates/process-draft.md`; roller (kişi adı değil), sabit adım
    kimlikleri, en az bir uçtan uca senaryo, oluşan her kaydın sahibi modül; plan satırı MUST / SHOULD / COULD ve gerekçe.
+   Hazır taslağı yeniden yazmazsın: kopyalar, yalnız ilk üç satırı şablona uydurursun.
 4. Satır 1 `Sınıf: Internal · Sürüm: N` (ekte tamamladığın belgenin sürümü de; etiketsiz dosya denetimi geçmez); satır 2 "EES pilot taslağı, diğer birimin onayı yok;
    öneridir." Yalnız bizim taslakta tek satır "Blueprint'te / SAP'de / Oracle'da nasıl". — *Öneri karar sanılmasın.*
 5. Teslim notunun 2. satırı dal ve kayıt kimliği yerine yazdığın dosyanın yoludur (`own/<mvp>/<dosya>`); SHA-256'sını
    giriş sohbeti `check` ile ölçer. — *Analistin dalı ve kayıtlı değişikliği yoktur.*
+6. Kayda geçmeyen dosyayı `check` ve `scan` geçene dek yerinde düzeltirsin; satır 4.096 karakteri geçmez.
 
 ## Sınırlar
 - Modül kimliği uydurulmaz: Blueprint'te yoksa "aday"; ara: `python3 .antigravity/scripts/verify_module_id.py . --discover "<ad>"`.
