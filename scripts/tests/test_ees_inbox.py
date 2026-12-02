@@ -1433,6 +1433,87 @@ class ExactnessTests(InboxCase):
             self.assertEqual(code, 1, name)
             self.assertTrue(text.startswith("RET · paket adı kullanılamıyor"), text)
 
+    def test_a_space_a_tab_and_a_no_break_space_are_one_and_the_same_blank(self):
+        nbsp = chr(0xa0)
+        lines = {
+            "a.md": ("Sınıf: Internal\tUse", "Internal"),
+            "b.md": ("Sınıf\t: Internal", "Internal"),
+            "c.md": ("Sınıf:" + nbsp + "Internal" + nbsp + "Use\tOnly", "Internal"),
+            "d.md": ("Classification" + nbsp + ":\tPublic\t", "Public"),
+            "e.md": ("Sınıf: Internal  Use", "uygun değil"),          # two blanks are not one
+            "f.md": ("Sınıf: Internal\t Use", "uygun değil"),
+            "g.md": ("Sınıf: Internal" + nbsp + "\tUse Only", "uygun değil"),
+        }
+        for name, (first, _wanted) in lines.items():
+            self.root.put(f"teslim-1/{name}", first + "\nmetin\n")
+        text = self.root.run("check", "teslim-1")[1]
+        for name, (_first, wanted) in lines.items():
+            row = next(line for line in text.splitlines() if line.startswith(f"dosya · {name} · "))
+            self.assertTrue(row.endswith(f"sınıf: {wanted}"), row)
+        # the body is read the same way: an allowed value with a tab in it is allowed, a label with a tab before
+        # its colon is a label
+        self.root.put("teslim-2/a.md", "Sınıf: Internal\nSınıf: Internal\tUse Only\n")
+        self.root.put("teslim-3/a.md", "Sınıf: Internal\nSınıf\t: Taslak\n")
+        self.assertEqual(self.root.run("scan", "teslim-2")[0], 0)
+        code, text = self.root.run("scan", "teslim-3")
+        self.assertEqual(code, 1)
+        self.assertIn("sınıf etiketli satır 1", text)
+
+    def test_only_the_listed_marks_are_taken_off_the_ends_of_a_value(self):
+        taken_off = ".,;*_`<>!()[]-"
+        marks = [chr(code) for code in range(0x21, 0x7f) if not chr(code).isalnum()]
+        for at, mark in enumerate(marks):
+            self.root.put(f"teslim-1/s{at:02d}.md", f"Sınıf: Internal{mark}\nmetin\n")
+        for at, mark in enumerate(taken_off):
+            self.root.put(f"teslim-1/b{at:02d}.md", f"Sınıf: {mark}Internal{mark}\nmetin\n")
+        text = self.root.run("check", "teslim-1")[1]
+        rows = {line.split(" · ")[1]: line for line in text.splitlines() if line.startswith("dosya · ")}
+        for at, mark in enumerate(marks):
+            # `|` ends the field, so the value before it is whole; every other mark outside the list stays in the value
+            wanted = "Internal" if mark in taken_off or mark == "|" else "uygun değil"
+            self.assertTrue(rows[f"s{at:02d}.md"].endswith(f"sınıf: {wanted}"), (mark, rows[f"s{at:02d}.md"]))
+        for at, mark in enumerate(taken_off):
+            self.assertTrue(rows[f"b{at:02d}.md"].endswith("sınıf: Internal"), (mark, rows[f"b{at:02d}.md"]))
+
+    def test_a_record_entry_is_one_line_and_its_fields_are_compared_exactly(self):
+        names = ["p1", "p2", "p3", "p4", "p5", "p6"]
+        for name in names:
+            self.root.put(f"{name}/belge.md", INTERNAL + name + "\n")
+        mark = {name: self.fingerprint(name) for name in names}
+        unit, nbsp, nel, line_sep = chr(0x1f), chr(0xa0), chr(0x85), chr(0x2028)
+        record = self.root.records / "lanes" / "plan.md"
+        record.write_bytes("".join([
+            f"plan: · gelen · t ·   p1   ·   {mark['p1']}   · 1 belge: 1 geçti\r\n",        # ordinary spaces, CRLF
+            f"plan: · gelen · t · {unit}p2{unit} · {mark['p2']} · 1 belge: 1 geçti\n",        # a control character
+            f"plan: · gelen · t ·\tp3 · {mark['p3']} · 1 belge: 1 geçti\n",                  # a tab
+            f"plan: · gelen · t · {nbsp}p4 · {mark['p4']} · 1 belge: 1 geçti\n",              # a no-break space
+            f"plan: · gelen · t · p5 · {mark['p5']}{nel} · 1 belge: 1 geçti\n",               # after the value
+            f"not: {line_sep}plan: · gelen · t · p6 · {mark['p6']} · 1 belge: 1 geçti\n",     # no new line begins here
+        ]).encode("utf-8"))
+        text = self.root.run("list")[1]
+        self.assertIn("GÖRÜLDÜ · p1 · ", text)
+        for name in names[1:]:
+            self.assertIn(f"YENİ · {name} · ", text)
+
+    def test_the_two_folders_are_spelled_in_and_own_exactly(self):
+        content = INTERNAL + "own altında\n"
+        (self.root.exchange / "own" / "mvp-1").mkdir()
+        (self.root.exchange / "own" / "mvp-1" / "ek.md").write_text(content, encoding="utf-8")
+        self.assertEqual(self.root.run("check", "own/mvp-1")[0], 0)
+        os.rename(self.root.exchange / "own", self.root.exchange / "Own")
+        code, text = self.root.run("check", "own/mvp-1")
+        self.assertEqual(code, 1)
+        self.assertTrue(text.startswith("RET · değişim kökünde `own/` klasörü yok"), text)
+        code, text = self.root.run("find", sha(content))
+        self.assertEqual(code, 1)
+        self.assertTrue(text.startswith("BULUNAMADI"), text)
+        os.rename(self.root.exchange / "in", self.root.exchange / "In")
+        for argv in (("list",), ("check", "teslim-1"), ("scan", "teslim-1"), ("find", sha(content)),
+                     ("verify", "in/teslim-1/belge.md", sha(content))):
+            code, text = self.root.run(*argv)
+            self.assertEqual(code, 2, argv)
+            self.assertTrue(text.startswith("AYAR · gelen klasörü yok"), text)
+
     def test_find_alone_hashes_a_file_under_a_package_name_that_cannot_be_used(self):
         # the stated exception: `find` has to hash a file to know it; it never hands such a name back as found
         content = INTERNAL + "adı kullanılamayan paketin içinde\n"

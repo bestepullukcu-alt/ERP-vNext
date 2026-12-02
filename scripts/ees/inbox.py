@@ -17,7 +17,8 @@ changes, moves, renames or deletes anything, anywhere; it also keeps Python from
 
 A package is a direct child of in/: a folder (sub-folders allowed) or one regular file. What the operating system
 leaves behind is ignored everywhere, but only when the file itself says so: a regular file named .DS_Store or
-._<name> whose first bytes are that format's signature, or an empty .localized (eight bytes are read for this and
+._<name> whose first bytes are that format's signature, or an empty .localized (.DS_Store and .localized in any
+case of their letters; eight bytes are read for this and
 nothing else, and only under a name that can be used). Such a file is skipped whole: not hashed, not checked, not
 scanned, never recorded; `check` and `scan` say how many they skipped. A folder is never skipped, and any other name
 that starts with a dot is a file like the rest: hashed, checked and scanned. A symbolic link is reported and never followed. A .zip is reported, not
@@ -34,7 +35,8 @@ BULUNDU only under a name that can be used. A character outside the list is prin
 forged by a name. A name is asked for exactly as the disk spells it: where the file system would also answer to
 another spelling (another case, a character that composes to a letter), that spelling names nothing.
 Every file is opened from the exchange root down, folder by folder, none through a link: in/ and own/ are folders
-like the rest, and a folder that became a link after it was listed is refused.
+like the rest, and a folder that became a link after it was listed is refused. The two are spelled in/ and own/,
+exactly: under another spelling (In/) they are missing.
 
 Order of `check`, per file:
   1. Fingerprint. A manifest is a file named MANIFEST_SHA256.txt or MANIFEST.sha256; its lines are
@@ -56,7 +58,9 @@ Order of `check`, per file:
      the rest of its field, up to the next field separator (· or |) or the end of the line, only the marks at its
      two ends taken off (a blank, a tab and . , ; * _ ` < > ! ( ) [ ] -, nothing else); every label on the line must
      name an allowed class. Case and accents are set aside in
-     the label and in the value alike (Înternal is Internal).
+     the label and in the value alike (Înternal is Internal). A space, a tab and a no-break space are one and the
+     same blank, in the label and in the value (`Internal<tab>Use` is Internal Use); two blanks between the words
+     of a value are not one, and such a value is no allowed class.
      Results: Internal / Public, uygun değil (an unlisted character; any other value: `Internal-Confidential`,
      `Internal (Confidential)`, `Internal, Gizli`; or a word of the stricter lists anywhere on the line, labelled or
      not: `Gizli · Sınıf: Internal`), etiketsiz (no label), okunamıyor (not UTF-8 text, or a first line longer than
@@ -81,7 +85,7 @@ The package fingerprint is the SHA-256 over the package name, the sorted (SHA-25
 regular files (every file but the operating-system leftovers above) and what was reported and not read (links,
 special files, unusable names), encoded so that no file name can imitate another pair; `list` shows its first 12 hex and marks a package GÖRÜLDÜ when a `plan: · gelen · ...` entry
 of <records>/lanes/plan.md carries exactly that name and that value: the same files under another name are a new
-package.
+package. An entry is one line, ended by a line feed; only ordinary spaces around a field are set aside.
 
 Every row about a file starts with `dosya · `; the count line starts with `paket · ` and the verdict line with
 `tarama · `, and both carry the package name as their LAST field (`ad: <name>`): no name can come before a result.
@@ -306,7 +310,8 @@ def read_config(paths_file):
 
 def inbox_of(root):
     inbox = Path(root) / "in"
-    if os.path.islink(inbox) or not inbox.is_dir():
+    # spelled `in`, exactly: a folder the file system would also answer for (In/) is not the inbox
+    if os.path.islink(inbox) or not inbox.is_dir() or "in" not in on_disk(root):
         raise ConfigError("gelen klasörü yok: değişim kökünde `in/` bir klasör olmalı; kule kurar (/ees-ct)")
     return inbox
 
@@ -652,8 +657,8 @@ class Package:
         return ""
 
     def fingerprint(self):
-        """Hex SHA-256 over the package name and the sorted `<sha256>  <name>` lines; None when a file could not be
-        measured. The name is part of it: the same files under another name are another package."""
+        """Hex SHA-256 over the package name, the sorted (SHA-256, name) pairs and what was reported and not read,
+        written as one JSON text; None when a file could not be measured. The name is part of it: the same files under another name are another package."""
         if self.limit or len(self.hashes) != len(self.files):
             return None
         # JSON keeps every name inside its own string: a name with a line break cannot imitate another pair
@@ -691,8 +696,9 @@ def seen_fingerprints(records):
     if text is None:
         return set()
     seen = set()
-    for line in text.splitlines():
-        fields = [field.strip() for field in line.split("·")]
+    for line in text.split("\n"):      # an entry is one line, ended by a line feed and by nothing else
+        # only ordinary spaces around a field are set aside: the name and the value are compared exactly
+        fields = [field.strip(" ") for field in line.rstrip("\r").split("·")]
         if len(fields) >= 5 and fields[0] == "plan:" and fields[1] == "gelen":
             seen.add((fields[3], fields[4]))      # plan: · gelen · <time> · <package> · <first 12>
     return seen
@@ -799,7 +805,7 @@ def find_package(root, name):
     store, _, rest = name.partition("/")
     if store == "own" and rest:
         base, name = os.path.join(os.path.realpath(root), "own"), rest
-        if os.path.islink(base) or not os.path.isdir(base):
+        if os.path.islink(base) or not os.path.isdir(base) or "own" not in on_disk(os.path.realpath(root)):
             raise Refused("değişim kökünde `own/` klasörü yok")
     else:
         base = str(inbox)
@@ -1017,7 +1023,7 @@ def cmd_find(root, wanted, out):
     hits = []
     for store in STORES:
         folder = os.path.join(base, store)
-        if os.path.islink(folder) or not os.path.isdir(folder):
+        if os.path.islink(folder) or not os.path.isdir(folder) or store not in on_disk(base):
             continue
         files, _others, too_many, _hidden = walk(Under(base, store), MAX_FIND_FILES)
         if too_many:

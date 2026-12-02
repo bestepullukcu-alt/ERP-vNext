@@ -43,7 +43,7 @@
   klasör ya da özel depo) hiçbir kuralı değiştirmez. — *"Geldi" ile "EES'te geçerli" ayrı şeylerdir.*
 - **IB8.** Paket `in/`'in doğrudan çocuğudur: klasör (alt klasör olabilir) ya da tek dosya; adı en çok 80 karakterdir
   (uzunu "UZUN AD" çıkar, kişi kısa adla koyar). Yalnız işletim sisteminin bıraktıkları hiçbir yerde sayılmaz, ve yalnız dosyanın kendisi öyle diyorsa: adı
-  `.DS_Store` ya da `._<ad>` olan ve o biçimin ilk baytlarıyla başlayan dosya, ya da boş `.localized` (bunu anlamak için
+  `.DS_Store` ya da `._<ad>` olan ve o biçimin ilk baytlarıyla başlayan dosya, ya da boş `.localized` (`.DS_Store` ve `.localized` adında büyük-küçük harfe bakılmaz; bunu anlamak için
   sekiz bayt okunur, başka hiçbir şey; adı kullanılamayan dosyada bu da yapılmaz, o dosya "ad kullanılamıyor" diye bildirilir). Böyle dosya bütünüyle atlanır: özeti alınmaz, denetlenmez, taranmaz, kayda
   girmez; hiçbir ajan açmaz. `check` ve `scan` kaç tane atladığını yazar. Klasör hiç atlanmaz; noktayla
   başlayan başka her ad öteki dosyalar gibidir: özeti alınır, denetlenir, taranır. Noktayla başlayan paket adı "NOKTALI
@@ -55,7 +55,7 @@
   dosyayı açmadan geri çevirir; adını kişi düzeltir (IB9). Tek istisna `find`'dır: aradığı özeti tanıyabilmek için adı kullanılamayan
   dosyanın da özetini alır, ama onu "BULUNDU" diye vermez (`RET`, IB13). Listede olmayan karakter
   çıktıya `?` olarak yazılır: hiçbir ad bir satırı taklit edemez. Ad, diskte yazıldığı gibi sorulur: dosya sisteminin başka bir yazımı da
-  (büyük-küçük harf, bileşince harfe dönen karakter) kabul ettiği yerde o yazımla verilen ad "yok" sayılır. Sembolik bağlantı (dosya sistemindeki kısayol) bildirilir, izlenmez; listelendikten sonra bağlantıyla değiştirilen klasör de
+  (büyük-küçük harf, bileşince harfe dönen karakter) kabul ettiği yerde o yazımla verilen ad "yok" sayılır; iki klasörün adı da tam olarak `in` ve `own`'dur, başka yazımla (`In/`) duran klasör yok sayılır. Sembolik bağlantı (dosya sistemindeki kısayol) bildirilir, izlenmez; listelendikten sonra bağlantıyla değiştirilen klasör de
   izlenmez: her dosya değişim kökünden başlayarak klasör klasör, bağlantı izlemeden açılır (`in/` ve `own/` da öteki klasörler
   gibidir; dosyayı klasörünün tanıtıcısından açamayan sistemde, Windows'ta, bu koruma yoktur; ölçülmedi). `.zip` bildirilir, açılmaz: "kişi açıp
   klasör olarak koyar". — *Araç yalnız gördüğü dosyayı sayar.*
@@ -66,7 +66,7 @@
   boşluk ya da boşluk ve yıldız, listenin kendi klasörüne göreli ad; liste kendini saymaz, sayarsa tutmaz; dosya adında büyük-küçük harfe
   bakılmaz). Paketin kökündeki TEK liste esastır (kökte iki liste varsa hiçbiri okunmaz, hiçbir dosya sayılmış olmaz); alt klasördeki liste
   ancak kök liste onu sayıyor ve tutuyorsa sayılır, yoksa okunmaz ve altındakiler "listede yok" çıkar. Listelenen her
-  dosya tutmalıdır; tutmayan ya da sayılan hiçbir listede olmayan dosya hiç okunmaz. Liste yoksa bütünlük kanıtı da
+  dosya tutmalıdır; tutmayan ya da sayılan hiçbir listede olmayan dosyanın özeti alınır ama sınıf satırına bakılmaz, gövdesi taranmaz ("okunmadı"). Liste yoksa bütünlük kanıtı da
   yoktur: araç değerleri yazar ve yalnız ilk satırı okur; giriş sohbeti `check`ten sonra, `scan`den ve gövdeyi
   okumadan önce kişiye "koyduğunuz dosyalar bunlar mı?" diye sorar ve girdiye "elle konan paket" yazar;
   (b) **sınıf:** yalnız ilk satır okunur, ve özeti alınan baytlardan (dosya ikinci kez açılmaz): `Sınıf: Internal`, `Sınıf: Public` ya da `Classification: …` (satırda başka alan
@@ -79,7 +79,8 @@
   bakmaz. İkincisi, değerin tamamı sayılır (değer, etiketten sonra alan ayırıcıya, `·` ya da `|`, ya da satır sonuna kadar olan
   metnin hepsidir; yalnız iki ucundaki boşluk, sekme ve şu işaretler sayılmaz: `. , ; * _ ` < > ! ( ) [ ] -`): `Internal-Confidential`, `Internal Taslak`, `Internal (Confidential)` ve
   `Internal, Gizli` uygun değildir; satırda birden çok etiket varsa her biri izinli olmalıdır; etikette de değerde de büyük-küçük harf ve
-  aksan ayırt edilmez (`Înternal` Internal'dır). Bunlara ek olarak, sözcük listesinin
+  aksan ayırt edilmez (`Înternal` Internal'dır); boşluk, sekme ve kesmesiz boşluk etikette de değerde de aynı tek boşluk sayılır
+  (`Internal<sekme>Use` Internal Use'dur; sözcükler arasında iki boşluk tek boşluk değildir, öyle değer izinli sayılmaz). Bunlara ek olarak, sözcük listesinin
   yettiği kadar: izinli etiket tek başına yetmez, aynı satırda, etiketli ya da etiketsiz, daha sıkı bir sınıf sözcüğü varsa
   (Confidential, Restricted, Secret, Private, Proprietary, Sensitive, Gizli, Kısıtlı, Hassas, Özel; ekli, çoğul, bitişik ve tireyle
   bölünmüş yazımları, Latin harfleriyle yazılan birkaç dildeki karşılıkları; büyük harf ve aksan fark etmez; bitişik yazım da okunur:
@@ -113,7 +114,7 @@
   sayılarıdır: liste dosyası belge sayılmaz). Belgenin `kaydedildi` girdisindeki SHA-256, `check`in o dosyanın `dosya ·` satırında yazdığı değerdir; paketin
   parmak izi ayrı bir değerdir ve yalnız `gelen` girdisine girer. Paket adı ve parmak izi aracın `list` satırındaki
   gibi yazılır:
-  "görüldü" ikisine birden bağlıdır (ad birebir karşılaştırılır); aynı dosyalar başka adla gelirse yeni pakettir. — *Bu girdi paketi "görüldü" yapar;
+  "görüldü" ikisine birden bağlıdır (ad birebir karşılaştırılır; girdi tek satırdır, satır yalnız satır sonuyla biter; alanların iki ucunda yalnız boşluk karakteri sayılmaz); aynı dosyalar başka adla gelirse yeni pakettir. — *Bu girdi paketi "görüldü" yapar;
   yazılmayan paket her açılışta yeni görünür.*
 - **IB13.** Aracın çıkış kodu: 0 temiz · 1 geçmeyen var (satırlar nedenini yazar) · 2 ayar ya da kullanım hatası
   (bozuk SHA-256, paket adı ya da yol; değişim kökü ya da `in/` yoksa, ya da sır tarama aracı yüklenemezse her komut:
@@ -122,12 +123,12 @@
   sembolik bağlantı, boş klasör, uzun ad, sınırı aşan) varsa 1 döner. Satır başları: `list`te `YENİ`, `GÖRÜLDÜ`, `ZİP`,
   `BAĞLANTI`, `TÜR DIŞI`, `BOŞ`, `NOKTALI AD`, `UZUN AD`, `AD KULLANILAMIYOR`, `SINIR`; `check` ve `scan`de `dosya ·` bir dosyanın satırı (liste sonucu:
   tuttu, uymuyor, listede yok, eksik, manifest yok, liste dosyası, okunamadı; sınıf sonucu: Internal, Public, uygun değil,
-  etiketsiz, okunamıyor, okunmadı; taramada "taranmadı"), `liste sorunu`, `sınır`, `not`, sonda `paket ·` (sayım) ve `tarama ·` (sonuç) özet satırı, ikisinde de paket adı
+  etiketsiz, okunamıyor, okunmadı, liste dosyasının satırında `—`; taramada "taranmadı"), `liste sorunu`, `sınır`, `not`, sonda `paket ·` (sayım) ve `tarama ·` (sonuç) özet satırı, ikisinde de paket adı
   en sonda (`ad: …`): hiçbir ad sonucun önüne geçemez;
   `verify`de `TUTTU`, `UYMUYOR` (kullanılamayan adlı yol `RET`; ters eğik çizgili yol biçim hatasıdır: `KULLANIM`); `find`da `BULUNDU` (ardından `yol:`; ikisi de aynen kullanılabilir), `BULUNAMADI`; her komutta `RET` geçmedi, `AYAR`
   ve `KULLANIM` çıkış 2 (okuyamadığı argümanı yinelemez). `find`, değişim kökünün üstündeki bir klasör adı aynen
   yazdırılamıyorsa ya da sır biçimi taşıyorsa yolu yazmaz (`RET`; kişinin ev klasörü sır sayılmaz); çıktı yazılamazsa (okuyan taraf kapandı, disk doldu) araç hata dökümü yazmaz, 1 ile biter; çıktı akışı hiç yoksa kendi koduyla biter (Python'un, araç daha başlamadan verdiği hata aracın değildir: örneğin çıktı bir klasöre yönlendirilmişse). Sınırlar: pakette en çok 500 dosya, dosya en çok 64 MiB;
-  `find` adı kullanılabilen ilk bulduğunu verir (aynı içerik iki adla duruyorsa kullanılabilen adı), bir klasörde 5000 dosyadan çoğunu aramaz (kişi eskileri arşivler). 1 ve
+  `find` adı kullanılabilen ilk bulduğunu verir (aynı içerik iki adla duruyorsa kullanılabilen adı), `in/` ya da `own/` altında, alt klasörleriyle birlikte, 5000 dosyadan çok varsa aramaz (kişi eskileri arşivler). 1 ve
   2'de sohbet tahmin yürütmez, satırı kişiye aynen verir. — *Sessiz geçiş olmaz.*
 
 ## 3. Bağlantı aşamasına kalanlar
