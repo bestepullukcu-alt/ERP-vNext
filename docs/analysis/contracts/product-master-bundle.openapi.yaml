@@ -16,7 +16,7 @@ info:
     satırlarına tüzel kişi süzmesi uygulanmaz; ürün satırlarının kapsamı aynen kalır. Yanıt enum'ları AÇIKTIR:
     tüketici bilinmeyen değeri hata saymaz (kural `x-notes` içinde). v1.0'ın dondurulmuş kopyası ve Prism taklidinin
     kullandığı dosya `product-master-bundle.v1.0.openapi.yaml`'dır; bu dosya v1.1 taslağıdır.
-  version: 1.1.0-draft.16
+  version: 1.1.0-draft.17
   x-status: "FROZEN v1.0 (`product-master-bundle.v1.0.openapi.yaml`; v1.0 Prism taklidi bunu kullanır) · DRAFT v1.1 (bu dosya) — v1.0 parçaları dondurulmuş ve değişmez; bu dosyadaki bilinçli istisnalar changelog'un draft.4 satırında sayılıdır. v1.1 eklemeleri stok ekibinin 2026-10-07 kabulüne göre yazıldı (plan §4a); Control Tower dondurana kadar DRAFT kalır ve değişebilir. Tüketiciler v1.1'e Prism taklidiyle karşı geliştirebilir; canlı bağ dondurmadan sonra kurulur."
   x-frozen-baseline: 1.0.0
   x-owner: MOD-0290
@@ -47,7 +47,7 @@ info:
     - "Prism ile büyük başlık: Node'un varsayılan başlık sınırı küçüktür; taklidi `NODE_OPTIONS=--max-http-header-size=65536 npx @stoplight/prism-cli mock <dosya>` ile çalıştırın (DOĞRULANMADI)."
     - "Sözdizimi: v1.0 alanları OpenAPI 3.0 tarzı `nullable: true` taşır ve değiştirilmez; v1.1'de eklenen alanlar 3.1 sözdizimini (`type: [x, 'null']`, `anyOf: [$ref, {type: 'null'}]`) kullanır. Anlam aynıdır."
     - "Örnekler (draft.11, stok ekibinin isteği): her işlem adlı örnekler (`examples`) taşır ve İLK örnek tam v1.1 biçimindedir; Prism başlıksız istekte ilk örneği döndürür, yani bu dosyanın taklidi v1.1 cevabı verir. v1.0 dosyasındaki örnek değerleri değiştirilmeden `v1.0-mock` adıyla SON sıradadır. v1.0 Prism taklidi bu dosyayı değil dondurulmuş v1.0 dosyasını kullanır (x-status). Belli bir örnek için Prism'e `Prefer: example=<ad>` başlığı gönderilir (ör. `example=gsku`)."
-    - "v1.1'de OLMAYAN (sonra): kalem GTIN'i; LSKU satış kutusu GTIN'i (alan var, ürün ana verisi planı P6'ya kadar null); GSKU seri takibi; koli / palet GTIN'i ve ambalaj hiyerarşisi (MOD-0178 Yerleştirme / Toplama / Paketleme, P9); tehlike sınıfı, CoA zorunlu mu, girişte varsayılan karantina (MOD-0175 Karantina / Bloke Stok)."
+    - "v1.1'de OLMAYAN (sonra): kalem GTIN'i; LSKU satış kutusu GTIN'i (alan var: null; LSKU GTIN'i `identifiers[]`'ta; kalıcılığı stok ekibinin yazılı kabulüne bağlı (AK-11)); GSKU seri takibi; koli / palet GTIN'i ve ambalaj hiyerarşisi (MOD-0178 Yerleştirme / Toplama / Paketleme, P9); tehlike sınıfı, CoA zorunlu mu, girişte varsayılan karantina (MOD-0175 Karantina / Bloke Stok)."
     - "Açık maddeler ve CT kararları (2026-10-07): execution/domains/master-data-management/module-packs/MOD-0290-FU04-item-material-master.md §25.1."
   x-changelog:
     - date: "2026-10-06"
@@ -98,6 +98,9 @@ info:
     - date: "2026-10-10"
       version: 1.1.0-draft.16
       note: "S4 FIX3 incelemesi: okunamayan kayıt gösterilmediği için kısa sayfa son sayfa değildir; tüketici `totalCount`'a göre sayfalar. Şema değişmedi."
+    - date: "2026-12-02"
+      version: 1.1.0-draft.17
+      note: "MOD-0290-FU07 DL-1 (ürün tanımlayıcıları, K-13) — YALNIZ EKLEME: `GET /identifiers/{gtin}` (`resolveGtin`, GTIN → kayıt + düzey; 8 / 12 / 13 / 14 hane, soldan sıfırla 14'e), `GET /gs1-company-prefixes` (`listGs1CompanyPrefixes`, etkin GS1 şirket önekleri, SSCC için), SkuRef'e isteğe bağlı `identifiers[]` (etkin ve emekli GTIN'ler; kayıtta tanımlayıcı yoksa alan yanıta yazılmaz), yeni şemalar `SkuIdentifier`, `GtinResolution`, `Gs1CompanyPrefixList` ve yanıt `UnknownGtin`. Metin düzeltmesi (§16): LSKU `gtin` null; LSKU GTIN'i `identifiers[]`'ta; kalıcılığı stok ekibinin yazılı kabulüne bağlı (AK-11). v1.0 parçaları ve var olan işlemlerin örnekleri değişmedi; `gtin` alanının anlamı aynı (FinishedGood'da satış kutusu; LSKU ve Item'da null)."
 servers:
   - url: /api/product-master
 security:
@@ -564,6 +567,55 @@ paths:
                     contractVersion: v1
         '400': { $ref: '#/components/responses/BadRequest' }
         '413': { $ref: '#/components/responses/RequestTooLarge' }
+  /identifiers/{gtin}:
+    get:
+      operationId: resolveGtin
+      summary: "v1.1 (draft.17, MOD-0290-FU07) — GTIN çözümleme: GTIN → kayıt ve ambalaj düzeyi"
+      description: "`gtin` 8, 12, 13 ya da 14 ASCII hanedir; sunucu soldan sıfırla 14 haneye tamamlar ve GS1 kontrol hanesini denetler (geçersizse 400 `GTIN_INVALID`). Yanıt tanımlayıcı defterinin satırıdır: `status` tanımlayıcının yaşam döngüsü (Active / Retired), `targetLifecycleStatus` hedef kaydın yayımlanan durumu — ikisi ayrıdır; hedefi sonradan emekli olan GTIN'in `status`'u değişmez. Bilinmeyen, geri çekilmiş, başka kiracıya ait ya da çağıranın tüzel kişi kapsamı dışındaki GTIN 404 `UNKNOWN_GTIN`. Koli ve palet GTIN'i Bitmiş Ürüne (`skuLevel: FinishedGood`) ve düzeyine çözülür."
+      parameters:
+        - { name: gtin, in: path, required: true, schema: { type: string, pattern: '^[0-9]{8}([0-9]{4,6})?$' } }
+      responses:
+        '200':
+          description: GTIN'in kaydı ve düzeyi
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/GtinResolution' }
+              examples:
+                case:
+                  summary: "v1.1 — Bitmiş Ürünün koli GTIN'i"
+                  value:
+                    gtin: "14006381333938"
+                    packagingLevel: Case
+                    targetKind: FinishedGood
+                    targetId: e5f6a7b8-0000-0000-0000-000000000004
+                    skuLevel: FinishedGood
+                    canonicalCode: FG-000000000004
+                    status: Active
+                    origin: External
+                    targetLifecycleStatus: Active
+                    contractVersion: v1.1
+        '400':
+          description: "GTIN 8 / 12 / 13 / 14 hane değil ya da kontrol hanesi yanlış"
+          content: { application/json: { schema: { $ref: '#/components/schemas/Error' }, example: { error: { code: GTIN_INVALID, message: "geçersiz GTIN", correlationId: req-7 }, contractVersion: v1.1 } } }
+        '404': { $ref: '#/components/responses/UnknownGtin' }
+  /gs1-company-prefixes:
+    get:
+      operationId: listGs1CompanyPrefixes
+      summary: "v1.1 (draft.17, MOD-0290-FU07) — kiracının etkin GS1 şirket önekleri"
+      description: "Yalnız etkin önekler döner (emekliye ayrılanlar yok); önek kiracı geneli ana veridir, tüzel kişi süzmesi uygulanmaz. Depo SSCC (00) üretirken okur; SSCC MDM'de üretilmez."
+      responses:
+        '200':
+          description: Etkin önekler
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Gs1CompanyPrefixList' }
+              examples:
+                prefixes:
+                  summary: "v1.1 — bir etkin önek"
+                  value:
+                    items:
+                      - { prefix: "868001234", validFrom: "2026-12-01T00:00:00+00:00" }
+                    contractVersion: v1.1
 components:
   securitySchemes:
     bearerAuth: { type: http, scheme: bearer, bearerFormat: JWT }
@@ -720,7 +772,7 @@ components:
           | lotControlled      | dolu            | dolu              | GSKU'dan (O-3) | dolu                                    |
           | serialControlled   | false (uyg. değil) | null (seviyesi değil) | dolu    | dolu                                    |
           | stockable          | dolu            | dolu              | GSKU'dan (O-3) | dolu                                    |
-          | gtin (v1.0 alanı)  | null (sonra)    | null (gereksiz)   | null (P6'ya kadar, O-6) | satış kutusu GTIN-14, İTS (01) (D-1) |
+          | gtin (v1.0 alanı)  | null (sonra)    | null (gereksiz)   | null; LSKU GTIN'i `identifiers[]`'ta; kalıcılığı stok ekibinin yazılı kabulüne bağlı (AK-11) | satış kutusu GTIN-14, İTS (01) (D-1) |
         "dolu" sütunları `Active` kayıt içindir; taslakta null olabilir. `lotControlled` ve `serialControlled` için
         `Active` kayıtta seviyesinde uygulanan bayrak null olmaz (etkinleştirme kuralı, x-notes). `retestDays` ve
         `minRemainingShelfLifeDays` her seviyede isteğe bağlıdır (null = tanımsız; stok tarafı OD-5'i uygular:
@@ -751,6 +803,50 @@ components:
         lotControlled: { type: [boolean, 'null'], description: "v1.1 — Item, Gsku ve FinishedGood kendi değeri, Lsku GSKU'dan; Active kayıtta null olmaz (etkinleştirme kuralı)" }
         serialControlled: { type: [boolean, 'null'], description: "v1.1 — SKU düzeyi seri takibi (pazara bağlı, İTS): Lsku ve FinishedGood'da dolu (Active kayıtta null olmaz); Item'da false = uygulanmaz; Gsku'da her zaman null (seri takibi LSKU / Bitmiş Ürün düzeyinde karar verilir)" }
         stockable: { type: [boolean, 'null'], description: "v1.1 — false ise stok yeni hareket kabul etmez (ters kayıt hariç)" }
+        identifiers:
+          type: array
+          items: { $ref: '#/components/schemas/SkuIdentifier' }
+          description: "v1.1 (draft.17, MOD-0290-FU07) — isteğe bağlı: kaydın etkin ve emekli GTIN'leri (geri çekilenler yok). Kayıtta tanımlayıcı yoksa alan yanıta YAZILMAZ (ne boş dizi ne null). `gtin` alanının anlamı değişmez: FinishedGood'da satış kutusu, LSKU ve Item'da null; LSKU GTIN'i burada (kalıcılığı stok ekibinin yazılı kabulüne bağlı, AK-11)."
+          example:
+            - { gtin: "08680012345003", packagingLevel: Lsku, status: Active, origin: Own }
+    SkuIdentifier:
+      type: object
+      description: "v1.1 (draft.17, MOD-0290-FU07) — bir kaydın tek GTIN'i. Hep GTIN-14."
+      required: [gtin, packagingLevel, status, origin]
+      properties:
+        gtin: { type: string, pattern: '^[0-9]{14}$' }
+        packagingLevel: { type: string, enum: [Item, Lsku, SalesBox, Case, Pallet], description: "Açık enum. SalesBox, Case, Pallet Bitmiş Ürünün düzeyleridir; koli / palet P9'a kadar Bitmiş Ürüne bağlıdır" }
+        status: { type: string, enum: [Active, Retired], description: "Tanımlayıcının yaşam döngüsü (hedefin durumu değil). Emekli GTIN hiç yeniden verilmez" }
+        origin: { type: string, enum: [Own, External], description: "Own: kiracının etkin GS1 öneki altında; External: dış kaynaklı" }
+    GtinResolution:
+      type: object
+      description: "v1.1 (draft.17, MOD-0290-FU07) — `resolveGtin` cevabı."
+      required: [gtin, packagingLevel, targetKind, targetId, skuLevel, canonicalCode, status, origin, targetLifecycleStatus, contractVersion]
+      properties:
+        gtin: { type: string, pattern: '^[0-9]{14}$' }
+        packagingLevel: { type: string, enum: [Item, Lsku, SalesBox, Case, Pallet] }
+        targetKind: { type: string, enum: [Item, Lsku, FinishedGood], description: "Hedef kaydın türü" }
+        targetId: { type: string, format: uuid }
+        skuLevel: { $ref: '#/components/schemas/SkuLevel' }
+        canonicalCode: { type: string, description: "Hedefin kodu (atamada kopyalanır; opak, ayrıştırılmaz)" }
+        status: { type: string, enum: [Active, Retired], description: "Tanımlayıcının yaşam döngüsü" }
+        origin: { type: string, enum: [Own, External] }
+        targetLifecycleStatus: { $ref: '#/components/schemas/LifecycleStatus' }
+        contractVersion: { type: string }
+    Gs1CompanyPrefixList:
+      type: object
+      description: "v1.1 (draft.17, MOD-0290-FU07) — `listGs1CompanyPrefixes` cevabı."
+      required: [items, contractVersion]
+      properties:
+        items:
+          type: array
+          items:
+            type: object
+            required: [prefix, validFrom]
+            properties:
+              prefix: { type: string, pattern: '^[0-9]{4,12}$' }
+              validFrom: { type: string, format: date-time }
+        contractVersion: { type: string }
     UomConversion:
       type: object
       properties:
@@ -815,6 +911,9 @@ components:
     UnknownSku:
       description: SKU bulunamadı
       content: { application/json: { schema: { $ref: '#/components/schemas/Error' }, example: { error: { code: UNKNOWN_SKU, message: "sku bulunamadı", correlationId: req-2 }, contractVersion: v1 } } }
+    UnknownGtin:
+      description: "v1.1 (draft.17, MOD-0290-FU07) — GTIN bilinmiyor, geri çekilmiş ya da çağıranın kapsamı dışında"
+      content: { application/json: { schema: { $ref: '#/components/schemas/Error' }, example: { error: { code: UNKNOWN_GTIN, message: "GTIN bulunamadı", correlationId: req-8 }, contractVersion: v1.1 } } }
     RequestTooLarge:
       description: "v1.1 (draft.13) — istek gövdesi 64 KB'tan büyük (`/skus/bulk-read`, `/validate`). Gövde okunmaz, istek reddedilir; kimlik listesi parçalanarak gönderilir."
       content: { application/json: { schema: { $ref: '#/components/schemas/Error' }, example: { error: { code: REQUEST_TOO_LARGE, message: "istek gövdesi çok büyük", details: { maxBytes: 65536 }, correlationId: req-5 }, contractVersion: v1.1 } } }
