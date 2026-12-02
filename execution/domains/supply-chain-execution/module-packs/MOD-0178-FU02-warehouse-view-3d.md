@@ -17,10 +17,10 @@ screens:
 entity_base: EntityBase
 status: draft
 approval_status: pending
-revision: "r3 (2026-12-02) — bağımsız inceleme 2026-12-02-f643540f (r2 @ f643540f, KOŞULLU, F-1…F-7) CT kararlarıyla işlendi; kapanış tablosu 'Revizyon 3' notunda. data_mode_max_rows = MaxBins geçici 5 000 (ölçülmedi — K-4). Önceki: r2 (2026-12-02) — bağımsız inceleme 2026-12-02-8cbf01ff (KOŞULLU, F-1…F-11) ve sahip kararları AA-17…AA-21 (ct-owner-decisions-2026-12-02-04.md) işlendi; kapanış tablosu 'Revizyon 2' notunda. r1 (2026-12-02) — ilk taslak. Kaynak: CT sahip kararları O-1…O-9 (Beste, 2026-12-02; docs/records/decisions/2026-12/ct-owner-decisions-2026-12-02-02.md), CT fizibilite yanıtı ve salt okunur tasarım notu (HEAD dcb3685a1). Kod atıfları bu CT zincirinin HEAD'inde (c77022209) yeniden ölçüldü (§19.2)."
+revision: "r4 (2026-12-02) — bağımsız inceleme 2026-12-02-047f8849 (r3 @ 047f8849, KOŞULLU, F-1…F-8) CT kararlarıyla işlendi; kapanış tablosu 'Revizyon 4' notunda; yeni kod atıfları HEAD 7c0dfb60f'te ölçüldü (§19.2 G-21…G-27). data_mode_max_rows = MaxBins geçici 5 000 (ölçülmedi — K-4). Önceki: r3 (2026-12-02) — bağımsız inceleme 2026-12-02-f643540f (r2 @ f643540f, KOŞULLU, F-1…F-7) CT kararlarıyla işlendi; kapanış tablosu 'Revizyon 3' notunda. r2 (2026-12-02) — bağımsız inceleme 2026-12-02-8cbf01ff (KOŞULLU, F-1…F-11) ve sahip kararları AA-17…AA-21 (ct-owner-decisions-2026-12-02-04.md) işlendi; kapanış tablosu 'Revizyon 2' notunda. r1 (2026-12-02) — ilk taslak. Kaynak: CT sahip kararları O-1…O-9 (Beste, 2026-12-02; docs/records/decisions/2026-12/ct-owner-decisions-2026-12-02-02.md), CT fizibilite yanıtı ve salt okunur tasarım notu (HEAD dcb3685a1). Kod atıfları bu CT zincirinin HEAD'inde (c77022209) yeniden ölçüldü (§19.2)."
 risk: HIGH
 risk_reason: "İlk onay; yeni izin anahtarı (warehouse.layout-view.read) ve onu taşıyan, kiracı + şirket verisi okuyan yeni uç (/api/warehouse/layout-view; stok miktarı, SKU ve lot sayısı yalnız inventory.stock.read ile döner — AA-17); donmuş WMS-BUNDLE'a eklemeli yeni sürüm (CT tek yazıcı adımı; MVP-6 bu sözleşmeyi tüketir); ürün kodu yolu (InventoryService + Web); yeni üçüncü taraf kütüphane (Three.js, wwwroot/assets/vendor/libs) ve standarttan adlı istisna (ESM, frontend-js-standard.md:25). CT-APR-01: yüksek riskli iş — high: evet onaylayıcı, paketi yazmamış biri."
-status_note: "draft r3 — yalnız sahip incelemesi için; kod izni yok. r2 incelemesinin (2026-12-02-f643540f, KOŞULLU) F-1…F-7 bulguları r3'te CT kararlarıyla kapandı (Revizyon 3 notu); r3 yeni bir bağımsız inceleme (CT-APR-02) + onay satırı (CT-APR-01) ister. Açık kararlar §19.5 (K-1, K-2, K-3, K-4, K-6, K-7, K-9, K-12), her biri bir dilim kapısına bağlı; K-2 ve K-7'nin CT önerileri onayda kesinleşir; K-5, K-8, K-10, K-11, K-13 kapandı. Registry satırı yok (CT ekler; FU-0178-FU02-REG). branch / target: TBD — CT hattı kararı."
+status_note: "draft r4 — yalnız sahip incelemesi için; kod izni yok. r3 incelemesinin (2026-12-02-047f8849, KOŞULLU) F-1…F-8 bulguları r4'te CT kararlarıyla kapandı (Revizyon 4 notu); r4 yeni bir bağımsız inceleme (CT-APR-02) + onay satırı (CT-APR-01) ister. Açık kararlar §19.5 (K-1, K-2, K-3, K-4, K-6, K-7, K-9, K-12), her biri bir dilim kapısına bağlı; K-2 ve K-7'nin CT önerileri onayda kesinleşir; K-5, K-8, K-10, K-11, K-13 kapandı. Registry satırı yok (CT ekler; FU-0178-FU02-REG). branch / target: TBD — CT hattı kararı."
 owner: supply-chain-execution / merkez (Beste) — MVP-5
 approver: TBD (CT-APR-01; yüksek risk)
 branch: TBD
@@ -33,9 +33,31 @@ dependencies: [MOD-0178 (ebeveyn; warehouse.* ad alanı, manifest PUTAWAY-PICKIN
 
 # MOD-0178-FU02 — Warehouse View 3D (Depo Görünümü 3D)
 
-> **Taslak r3 (2026-12-02).** Bu paket sahip kararlarını (O-1…O-9, AA-17…AA-21) uygulanabilir bir sözleşmeye çevirir. "CT önerisi"
+> **Taslak r4 (2026-12-02).** Bu paket sahip kararlarını (O-1…O-9, AA-17…AA-21) uygulanabilir bir sözleşmeye çevirir. "CT önerisi"
 > diye işaretli her madde paket incelemesinde kesinleşir (O-9); kesinleşmeyenler §19.5'te bir dilim kapısına bağlı açık karardır.
 > Ölçülmemiş hiçbir sayı ölçülmüş gibi yazılmadı: performans ve yanıt boyutu "ölçülmedi"dir, ölçüm planı §8.7'dedir.
+
+### Revizyon 4 (2026-12-02) — karar notu
+
+Girdi: bağımsız inceleme `docs/records/reviews/MOD-0178/2026-12-02-047f8849.md` (r3 @ `047f8849…`, **KOŞULLU**, F-1…F-8) ve bu
+bulgular için CT kararları (2026-12-02; metinde "CT kararı, r4 F-n" diye işaretli). Yeni kod atıfları HEAD `7c0dfb60f`'te ölçüldü
+(§19.2 G-21…G-27); önceki atıflar değişmedi. Var olan AC kimlikleri değişmedi; yeni **AC-42** (servis `Cache-Control`) ve **AC-43** (Web
+proxy `Cache-Control`). Sabotaj kimlikleri yeniden numaralanmadı: S-FU02-1…42 aynı kalır, yenileri sona eklendi (**S-FU02-43…64**,
+ardışık); tanımı değişen **S-FU02-32** (F-1: "N" tanımı).
+
+| Bulgu | Konu | Kapanış | Pakette |
+|---|---|---|---|
+| F-1 | Panel balance ucunun `OnHand = 0` satırlarını da döndürmesi; "toplam N, ilk 200" sıfır satırları sayıyordu, sıfır satırı çok gözde gerçek satırlar kaybolabiliyordu | **Kapandı — CT kararı.** Panel için **"N" = `OnHand ≠ 0` satır sayısı**. Web proxy balance ucunu `OnHand ≠ 0` satırları 200'ü aşana (201. satır "daha fazlası var"ın kanıtıdır — "200'e ulaşana" kararının paket yazarı okuması, onayda teyit) ya da kaynak bitene dek sayfa sayfa okur; **üst sınır en çok 5 sayfa / 1 000 satır**; aşılırsa "ilk 200, daha fazlası var" ve Stok Defteri bağlantısı (`/StockLedger?locationId=…` — var olan derin bağlantı, G-22). `total` yalnız kaynağın bittiğini anlamak için okunur, "N" değildir (G-21). AC-37'ye sıfır satırlı göz fikstürü ve üç fikstür daha; sabotajlar **S-FU02-53…55**; **S-FU02-32** yeniden tanımlandı ("N" `total`'dan alınırsa kırmızı); AC-36'nın "tek balance çağrısı" cümlesi "en çok 5"e güncellendi | §8.4 madde 1–3 ve 6, §11 resx, §13, §17, §19.2 G-21, G-22, AC-36, AC-37, §24 |
+| F-2 | Plan B (`WarehouseId = depo` + bellekte eşleme) plan A'ya eşdeğer değildi; doluluk kaçabilirdi | **Kapandı — CT kararı.** Doluluk tanımı sabit: **`LocationId ∈ ağaç`**. Plan B kaldırıldı; yalnız `LocationId` planı vardır; §8.7'den plan B karşılaştırması çıktı. Plan yetmezse çözüm eşiktir (K-4) ya da MOD-0173'e XMC indeks isteği (§4.2), plan B değil. AC-4 ve AC-40 fikstürüne `LocationId`'si ağaçtaki bir gözde olup `WarehouseId`'si boş ya da başka depo olan satır; sabotaj **S-FU02-56** | §8.2 adım 7, §8.7, AC-4, AC-13, AC-40, §24 |
+| F-3 | "Ağaç" tanımı yoktu; durum süzgeçli okunursa Inactive göz stoku "ağaç dışı" sayılırdı | **Kapandı — CT kararı.** **Ağaç = depo düğümü + silinmemiş tüm alt ağacı, durumdan bağımsız** (LOCATION emsali `LocationRepository.cs:269-281`; `descendantsFilter` `:271` durum süzmez — G-23). Görünür göz kümesi (`Status ∈ S`) ağacı daraltmaz. Sonucu (paket yazarının çıkarımı, onayda teyit): görünür kümede olmayan gözdeki stok bu görünümde gösterilmez ve ağaç dışı sayılmaz — K-7 satırına yazıldı. AC-5'e Inactive / Archived gözde stok fikstürü; sabotaj **S-FU02-57** | §4.1 `hasStockOutsideTree`, §8.2 adım 6 ve 7, AC-5, §19.5 K-7, §24 |
+| F-4 | `scopes[]` düğüm durumunu süzmüyordu; `scopes[].status` enum'u tanımsızdı; Archived bölge seçicide çıkıp 404 dönebilirdi | **Kapandı — CT kararı.** `scopes[]` **Archived düğümleri dışlar** (adım 2'nin kabul ettiği kümeyle aynı); `scopes[].status` ∈ `Active`, `Inactive`. AC-41'e satır; sabotaj **S-FU02-58** | §4.1, §8.2 adım 3, AC-41, §24 |
+| F-5 | WMS-BUNDLE kural 2 (`wms-bundle.openapi.yaml:14-16`) pakette yoktu; "bilinmeyen parametre yok sayılır" bununla çelişiyordu | **Kapandı — CT kararı.** Sorguda `tenantId` / `legalEntityId` → 400 `INVALID_REQUEST`; başlık / token / üyelik uyuşmazlığı → 403 `CROSS_LE_FORBIDDEN`. **MOD-0178 ailesinin davranışı ölçüldü (G-24)** ve aynısı yapılır: `/api/warehouse` ortak kapsam ara katmanındadır (`InventoryScopeResolutionMiddleware.cs:57-61`), kural ara katmanda uygulanır (`:105-110`, `:115-120`, `:172-179`); yeni uç onu devralır, yeni kod yazılmaz, davranış yeni yol için testle kanıtlanır. "Bilinmeyen parametre yok sayılır" cümlesine istisna yazıldı. Sabotajlar **S-FU02-59, -60** | §8.2 giriş, §12, §13, §19.2 G-24, G-25, AC-8, §24 |
+| F-6 | WMS-BUNDLE kural 7 ("bu sözleşme stok bakiyesi tutmaz") ile yeni yolun `OnHand` toplamı ve doluluğu arasındaki ilişki yazılı değildi | **Kapandı — CT kararı.** §15'e CT sözleşme adımı notu: kural 7 "bakiye tutmaz / stok değiştirmez" der; yeni yol bakiyenin **salt okunur izdüşümüdür**, bakiye sahibi INVENTORY'dir (MOD-0173); CT adımı bu açıklamayı yeni sürümün changelog'una yazar. AC-12'ye satır (belge maddesi, §24 gerekçesi) | §15, AC-12, §24 |
+| F-7 | Sabotajsız koruyucu satırlar: AC-7 `zoneId` koşulları, AC-9 / AC-5 ağaç dışı stok üyelerinin yokluğu, AC-41 Inactive depo / bölge `status` ve Archived bölge, AC-20 izinsizde yalnız boolean metni, AC-11 `aisle` dize / sıfır dolgusu | **Kapandı — CT kararı.** Listedeki her koruyucu satıra adlı sabotaj, ardışık: **S-FU02-43, -44** (AC-7), **-45** (AC-9), **-46** (AC-5), **-47…-50** (AC-41; -50 ekran uyarısı, DL-2), **-51** (AC-20), **-52** (AC-11) | AC-5, AC-7, AC-9, AC-11, AC-20, AC-41, §17, §24 |
+| F-8 | Aynı URL'nin yanıtı çağıranın iznine göre değişiyor (`stockDetail`, `occ`); önbellek yasağı yoktu (Gateway rotasında `CacheOptions` yok) | **Kapandı — CT kararı.** Servis ucu ve Web proxy JSON yanıtları **`Cache-Control: no-store`** taşır (emsal G-26); `no-store` her önbelleği kapattığı için `Vary` yazılmaz (paket yazarının gerekçesi). Yeni **AC-42** (servis, denetleyici testi) ve **AC-43** (Web proxy, denetleyici testi); sabotajlar **S-FU02-61…64**; başlığın Gateway'den geçtiği AC-15 canlı turunda ölçülür (ölçülmedi, G-27) | §8.2, §8.4 madde 6, §13, §14, §17, §19.2 G-26, G-27, AC-42, AC-43, §24 |
+
+Kalan açıklar: K-1, K-2, K-3, K-4, K-6, K-7, K-9, K-12 (§19.5); r4'ün bağımsız incelemesi (CT-APR-02) ve onay satırı (CT-APR-01);
+registry satırı (FU-0178-FU02-REG).
 
 ### Revizyon 3 (2026-12-02) — karar notu
 
@@ -194,10 +216,10 @@ CT önerisi (O-9; ad ve biçim paket incelemesinde kesinleşir — K-1). WMS-BUN
 | `stockDetail` | boolean | her zaman var; `true` yalnız çağıranın token'ında `inventory.stock.read` varsa (AA-17). `false` iken yanıtta hiçbir `occ` yoktur |
 | `warehouse` | `{ id, code, name, status }` | istenen depo düğümü (`Type = Warehouse`); `status` ∈ `Active`, `Inactive` (Archived 404 — §8.2 adım 1) |
 | `scope` | `{ id, code, type, status }` | yalnız `zoneId` verildiyse; `type` ∈ `Zone`, `StorageLocation`; `status` ∈ `Active`, `Inactive` |
-| `scopes[]` | `{ id, code, name, type, status, bins }` | depo altındaki, alt ağacında en az bir göz (`Status ∈ S`, §8.2 adım 3) bulunan `Zone` / `StorageLocation` düğümleri (Bin'in ebeveyni yalnız bu ikisi olabilir — `LocationHierarchyRules.cs:36`); bölge seçicinin kaynağı. `bins` = düğümün **alt ağacındaki** (`AncestorIds ∋ düğüm`, `Type = Bin`, `Status ∈ S`) göz sayısı — o düğüm `zoneId` olarak seçildiğinde adım 3'ün sayacağı sayının aynısı (CT kararı, r3 F-4); `ParentId` ile sayılmaz. İç içe düğümlerde bir göz hem üst hem alt düğümün sayısına girer; `scopes[].bins` toplamı `counts.bins`'i aşabilir |
+| `scopes[]` | `{ id, code, name, type, status, bins }` | depo altındaki, **Archived olmayan** ve alt ağacında en az bir göz (`Status ∈ S`, §8.2 adım 3) bulunan `Zone` / `StorageLocation` düğümleri — Archived düğüm listede yoktur, böylece seçicide görünen her düğüm adım 2'de kabul edilir; `status` ∈ `Active`, `Inactive` (CT kararı, r4 F-4) (Bin'in ebeveyni yalnız bu ikisi olabilir — `LocationHierarchyRules.cs:36`); bölge seçicinin kaynağı. `bins` = düğümün **alt ağacındaki** (`AncestorIds ∋ düğüm`, `Type = Bin`, `Status ∈ S`) göz sayısı — o düğüm `zoneId` olarak seçildiğinde adım 3'ün sayacağı sayının aynısı (CT kararı, r3 F-4); `ParentId` ile sayılmaz. İç içe düğümlerde bir göz hem üst hem alt düğümün sayısına girer; `scopes[].bins` toplamı `counts.bins`'i aşabilir |
 | `requiresScope` | boolean | kapsamdaki göz sayısı `MaxBins`'i aşıyorsa `true`; o zaman `placed` / `unplaced` / `stockOnNonBin` boş dizidir, `scopes[]` doludur ve `counts` yalnız `bins` taşır: `counts.occupied`, `counts.empty`, `counts.stockOutsideTree` ve `hasStockOutsideTree` **üye olarak yoktur** — null değil (CT kararı, r3 F-3); `counts.placed`, `counts.unplaced`, `counts.stockOnNonBin` da yoktur, gözler okunmadı (paket yazarının çıkarımı, onayda teyit) (§8.2 adım 4). Bölge kapsamında da (`scope` varken) aynı kural; ekran ayrı metin gösterir (F-8) |
 | `counts` | `{ bins, placed?, unplaced?, occupied?, empty?, stockOnNonBin?, stockOutsideTree? }` | sayılar. `requiresScope: false` iken `bins`, `placed`, `unplaced`, `occupied`, `empty`, `stockOnNonBin` hep vardır; `requiresScope: true` iken yalnız `bins` (r3 F-3). `stockOutsideTree` yalnız depo kapsamında (`zoneId` yokken), `requiresScope: false` **ve** `stockDetail: true` iken — izinsiz kullanıcıya ağaç dışı stok satır sayısı dönmez (CT kararı, r3 F-2) |
-| `hasStockOutsideTree` | boolean | yalnız depo kapsamında (`zoneId` yokken) ve `requiresScope: false` iken; `stockDetail`'den bağımsız iki yanıtta da vardır: `OnHand ≠ 0` olup `WarehouseId = depo` ve `LocationId`'si ağaç dışında ya da boş en az bir bakiye satırı varsa `true` (anahtarlıda `counts.stockOutsideTree > 0` ile aynı). İzinsiz kullanıcının ağaç dışı stok hakkında gördüğü tek bilgi budur — var / yok, sayı değil (CT kararı, r3 F-2; AA-17'nin sıkı okuması) |
+| `hasStockOutsideTree` | boolean | yalnız depo kapsamında (`zoneId` yokken) ve `requiresScope: false` iken; `stockDetail`'den bağımsız iki yanıtta da vardır: `OnHand ≠ 0` olup `WarehouseId = depo` ve `LocationId`'si ağaç dışında ya da boş en az bir bakiye satırı varsa `true` — **ağaç** = depo düğümü + silinmemiş tüm alt ağacı, durumdan bağımsız (Inactive / Archived düğümler ağaçtadır; CT kararı, r4 F-3; §8.2 adım 7) (anahtarlıda `counts.stockOutsideTree > 0` ile aynı). İzinsiz kullanıcının ağaç dışı stok hakkında gördüğü tek bilgi budur — var / yok, sayı değil (CT kararı, r3 F-2; AA-17'nin sıkı okuması) |
 | `placed[]` | `{ id, code, status, aisle, rack, level, position, parentId, occupied, occ? }` | K-12 biçimine uyan gözler; sıra §8.1 |
 | `unplaced[]` | `{ id, code, status, parentId, occupied, occ? }` | biçime uymayan gözler; `code`'a göre ordinal sıralı |
 | `stockOnNonBin[]` | `{ id, code, type, occ? }` | kapsamda göz olmayan ama stok tutan düğümler (ör. stoklanabilir `StorageLocation`, depo düğümünün kendisi); listede olmak dolu demektir |
@@ -328,6 +350,12 @@ ile ölçülür (§8.7). İndeks yetmezse yeni indeks **bu pakette yazılmaz**: 
 `GET /api/warehouse/layout-view?warehouseId={uuid}&zoneId={uuid}&includeInactive={true|false}` — CT önerisi (ad K-1). Kapsam token'ın
 kiracısı + seçili şirket (`X-Legal-Entity-Id`, W-0173-02); başka şirketin ya da kiracının düğümü **404** (MOD-0178 ailesinin kuralı —
 §19.2 G-9; LOCATION'ın 403 `CROSS_LE_FORBIDDEN` deseni burada kullanılmaz).
+**WMS-BUNDLE kural 2 (CT kararı, r4 F-5; `wms-bundle.openapi.yaml:14-16`):** 403 `CROSS_LE_FORBIDDEN` yalnız **başlık / token / üyelik
+uyuşmazlığındadır** — token'daki şirket ≠ `X-Legal-Entity-Id`, ya da claim'siz token'da MDM'nin çağıranın kiracısının etkin şirketi saymadığı
+şirket; başka şirketin / kiracının **kaydı** 404 kalır. Sorguda `tenantId` / `legalEntityId` (ayrıca `tenant_id` / `legal_entity_id`,
+büyük / küçük harf duyarsız) → 400 `INVALID_REQUEST`. İkisini de MOD-0178 ailesinin bugünkü yolu uygular: ortak kapsam ara katmanı
+`/api/warehouse`'u kapsar (`InventoryScopeResolutionMiddleware.cs:57-61`) — sorgu `:105-110`, başlık ≠ token `:115-120`, üyelik
+`:172-179` (§19.2 G-24). Uç bu davranışı devralır, yeni kod yazılmaz; yeni yol için testle kanıtlanır (AC-8).
 
 0. **Ayrıntı izni (AA-17):** denetleyici token'da `inventory.stock.read` iddiasını okur (aynı iddia testi — emsal
    `services/Diten.InventoryService/src/Diten.InventoryService.Api/Controllers/Traceability/TraceController.cs:178-180`) ve sorguya
@@ -342,12 +370,15 @@ kiracısı + seçili şirket (`X-Legal-Entity-Id`, W-0173-02); başka şirketin 
    `Inactive` geri dönebilir, gözleri `includeInactive` ile görülebilmelidir. Depo seçici zaten yalnız `Active` depoları listeler
    (`LocationPickerSource.cs:31`); pasif depo yalnız doğrudan kimlikle açılır.
 2. **Bölge (isteğe bağlı):** `Scope & Id = zoneId & AncestorIds ∋ warehouseId & Type ∈ {Zone, StorageLocation} & Status ≠ Archived`; değilse
-   404 `UNKNOWN_LOCATION`. `Inactive` bölge → 200 ve `scope.status = Inactive`, aynı uyarı deseni (CT önerisi, F-7).
+   404 `UNKNOWN_LOCATION`. `Inactive` bölge → 200 ve `scope.status = Inactive`, aynı uyarı deseni (CT önerisi, F-7). Üç koşulun her biri
+   ayrı sabotajla korunur: `AncestorIds ∋ warehouseId` S-FU02-43, `Type ∈ {Zone, StorageLocation}` S-FU02-44, `Status ≠ Archived`
+   S-FU02-47 (r4 F-7).
 3. **Göz sayısı ve bölge listesi:** kök = `zoneId ?? warehouseId`. `CountDocuments(Scope & AncestorIds ∋ kök & Type = Bin & Status ∈ S)`;
    `S` = `{Active}`, `includeInactive=true` ise `{Active, Inactive}`; `Archived` ve silinmiş hiçbir zaman (CT önerisi, K-7). `scopes[]`:
    depo altındaki `Zone` / `StorageLocation` düğümleri ve her birinin **alt ağaç** göz sayısı — `Aggregate`: `$match Scope & AncestorIds ∋
-   warehouseId & Type = Bin & Status ∈ S` → `$unwind AncestorIds` → `$group _id: AncestorIds` (sayı); sonuç Zone / StorageLocation
-   kimlikleriyle eşlenir (`ix_location_ancestors`). Sayı `AncestorIds` ile alınır, `ParentId` ile değil (CT kararı, r3 F-4): bir
+   warehouseId & Type = Bin & Status ∈ S` → `$unwind AncestorIds` → `$group _id: AncestorIds` (sayı); sonuç `Scope & AncestorIds ∋ warehouseId &
+   Type ∈ {Zone, StorageLocation} & Status ≠ Archived` düğümleriyle eşlenir (`ix_location_ancestors`): **Archived düğüm `scopes[]`'e
+   girmez**, seçicideki küme adım 2'nin kabul ettiği kümeyle aynıdır; `scopes[].status` yalnız `Active` / `Inactive` (CT kararı, r4 F-4). Sayı `AncestorIds` ile alınır, `ParentId` ile değil (CT kararı, r3 F-4): bir
    StorageLocation hem doğrudan göz hem göz taşıyan Zone tutuyorsa sayısı ikisini de kapsar ve o düğüm seçildiğinde adım 4'ün `MaxBins`
    karşılaştırmasıyla aynı sayıdır. Bu toplamanın süresi §8.7'de ölçülür.
 4. **Eşik:** göz sayısı > `WarehouseLayoutViewOptions.MaxBins` → 200 + `requiresScope: true`, gözler okunmaz (bellek ve yanıt boyutu sınırı).
@@ -358,11 +389,21 @@ kiracısı + seçili şirket (`X-Legal-Entity-Id`, W-0173-02); başka şirketin 
    (koridor süzgeci) yoktur — bilinen sınır. `requiresScope: true` yanıtında `counts` yalnız `bins` taşır; `counts.occupied`,
    `counts.empty`, `counts.stockOutsideTree` ve `hasStockOutsideTree` üye olarak yoktur (null değil — CT kararı, r3 F-3; §4.1).
 5. **Gözler:** `Find(Scope & AncestorIds ∋ kök & Type = Bin & Status ∈ S)`, yalnız `Id, Code, Status, ParentId` izdüşümü.
-6. **Göz olmayan düğümler:** kök + kök altındaki `Type ≠ Bin` düğümler (yalnız `stockOnNonBin` için).
+6. **Göz olmayan düğümler:** kök + kök altındaki silinmemiş `Type ≠ Bin` düğümler, durumdan bağımsız (yalnız `stockOnNonBin` için;
+   adım 7'nin ağaç tanımıyla tutarlı — r4 F-3; paket yazarının çıkarımı, onayda teyit).
 7. **Doluluk:** `inventory_balances` üzerinde `Aggregate`: `$match BalanceScope & OnHand ≠ 0 & LocationId ∈ {5 ve 6'nın kimlikleri, "D" biçimli}`
    → `$group _id: LocationId` (`rows` sayısı, (`SkuId`,`SkuLevel`) / `LotId` / `BaseUomId` kümeleri, `OnHand` toplamı); `qty` yalnız
-   `skus = 1` ve `uoms = 1` olan düğümde yanıta yazılır (CT kararı, r3 F-1). **LocationId ile
-   toplanır** — `WarehouseId` ağaçtan sapabilir (LOCATION paketinin K-10 varlık kuralı bunu ayrıca sayar: `LocationRepository.cs:281-282`).
+   `skus = 1` ve `uoms = 1` olan düğümde yanıta yazılır (CT kararı, r3 F-1). **Doluluk tanımı sabittir: `LocationId ∈ ağaç`** (CT kararı,
+   r4 F-2); `$match`'teki kimlik kümesi ağacın görünür düğümleridir (adım 5 ve 6). `WarehouseId` doluluğa hiç girmez: ağaçtaki bir gözü gösteren satır `WarehouseId`'si boş ya da başka depo olsa da o gözü
+   doldurur — `WarehouseId` ağaçtan sapabilir (LOCATION'ın K-10 varlık kuralı bunu ayrıca sayar: `LocationRepository.cs:281`). Tek sorgu
+   planı budur; r3'ün `WarehouseId` + bellekte eşleme planı (plan B) eşdeğer olmadığı için **kaldırıldı** (§8.7).
+   **Ağaç** (CT kararı, r4 F-3) = depo düğümü + `Scope & AncestorIds ∋ warehouseId` ile okunan **silinmemiş bütün** alt düğümler,
+   **durumdan bağımsız** (Active, Inactive, Archived — LOCATION emsali `LocationRepository.cs:269-281`; `descendantsFilter` `:271` durum
+   süzmez). Görünür göz kümesi (`Status ∈ S`, adım 3) ağacı daraltmaz: Inactive ya da Archived gözdeki stok ağaç dışı sayılmaz. Bu stok,
+   göz görünür kümede değilse bu görünümde gösterilmez (`includeInactive=true` Inactive gözleri getirir; Archived göz hiç gösterilmez — K-7).
+   Stoklu düğüm Inactive / Archived'a geçemez (`ChangeLocationStatusHandler.cs:55-58`); pasif bir göze sonradan stok yazılıp yazılamayacağı
+   ölçülmedi — bilinen sınır (paket yazarının çıkarımı, onayda teyit). Ağaç kimlik listesi görünür göz sayısından büyük olabilir
+   (Inactive / Archived gözler, göz olmayan düğümler); boyutu §8.7'de ölçülür.
    **Ağaç dışı stok** (yalnız depo kapsamında): süzgeç `BalanceScope & OnHand ≠ 0 & WarehouseId = warehouseId & LocationId ∉ ağaç` —
    tek süzgeç kurucusu, iki kullanım: `stockDetail: true` iken `CountDocuments` → `counts.stockOutsideTree` (satır sayısı; miktar, SKU,
    lot değil) ve `hasStockOutsideTree = sayı > 0`; `stockDetail: false` iken **sayım yapılmaz**, yalnız varlık sorgusu
@@ -371,11 +412,16 @@ kiracısı + seçili şirket (`X-Legal-Entity-Id`, W-0173-02); başka şirketin 
    `BalanceScope` = token kiracısı + seçili şirket (`TenantId`, `LegalEntityId`, silinmemiş — emsal `LocationRepository.cs:277`, `:317`);
    doluluk ve ağaç dışı stok **iki kolu da** bu kapsamla süzülür (ağaç dışı kolda sayım ve varlık sorgusu aynı süzgeç kurucusunu kullanır)
    ve ayrı ayrı sabotajla korunur (AC-40, r1 F-5).
-   Bu satırların bugün var olup olmadığı **ölçülmedi**. `MaxBins` kadar (geçici 5 000) kimlikli `$in` yerine `WarehouseId` + bellekte eşleme planı DL-1'de
-   `explain()` ile karşılaştırılır (§8.7); seçilen plan kabul kaydına yazılır.
+   Bu satırların bugün var olup olmadığı **ölçülmedi**. `MaxBins` kadar (geçici 5 000) kimlikli `$in` ve ağaç kimlikli `$nin` planının
+   süresi DL-1'de `explain()` ile ölçülür (§8.7); yetmezse önce eşik düşer (K-4) ya da MOD-0173'e XMC indeks isteği gider (§4.2) —
+   doluluk tanımı değişmez, plan B'ye dönülmez (r4 F-2).
 8. **Ayrıştırma ve sıralama** §8.1; yanıt §4.1.
 
 Uç tek GET'tir; gövde, `Idempotency-Key`, `If-Match` yoktur. Bütün okumalar aynı `CancellationToken`'la yürür.
+**Önbellek (CT kararı, r4 F-8):** yanıt — 200 ve denetleyiciye ulaşan her hata yanıtı — `Cache-Control: no-store` taşır: aynı URL'nin
+gövdesi çağıranın iznine (`stockDetail`, `occ`) ve şirketine göre değişir, paylaşılan ya da tarayıcı önbelleğinde tutulamaz (emsal
+`services/Diten.InventoryService/src/Diten.InventoryService.Api/Controllers/Barcode/ScanDevicesController.cs:133`; AC-42). `no-store` her
+önbelleği kapattığı için `Vary` yazılmaz (paket yazarının gerekçesi).
 
 ### 8.3 Doluluk
 
@@ -393,18 +439,40 @@ Uç tek GET'tir; gövde, `Idempotency-Key`, `If-Match` yoktur. Bütün okumalar 
 ### 8.4 Göz paneli
 
 Yeni uç yok (O-8). Web proxy eylemi `GET /Warehouse/WarehouseView/api/bin/{locationId}` sunucu tarafında:
-1. `GET /api/inventory/balance?locationId={id}&page=1&pageSize=200` (`inventory.stock.read`; `InventoryController.cs:92-106`); `OnHand ≠ 0`
-   satırları gösterilir. Satır sayısı 200'ü aşarsa ilk 200 ve "toplam N; ilk 200 gösteriliyor" (`total` yanıttan; `MaxPageSize = 200` —
-   `InventoryContract.cs:30`).
-2. Ürün / SKU adları `MasterLabelResolver.ResolveAsync` ile (sayfadaki kimlikler, tek çağrı kümesi). Çözücü eksik adı ham kimlikle gösterir
+1. **Sayfa sayfa okuma (CT kararı, r4 F-1).** Balance ucu sıfır satırlarını süzmez: `QueryBalancesAsync`
+   (`InventoryLedgerRepository.cs:121-134`) süzgeci `BalanceFilter` (`:646-656`) `OnHand` koşulu taşımaz ve `total` süzgeçteki bütün
+   satırlardır (`:128`; §19.2 G-21). Bu yüzden panel tek sayfayla yetinmez: proxy
+   `GET /api/inventory/balance?locationId={id}&page={p}&pageSize=200` (`inventory.stock.read`; `InventoryController.cs:92-106`;
+   `MaxPageSize = 200` — `InventoryContract.cs:30`) çağrısını `p = 1, 2, …` ile yineler ve her sayfada yalnız `OnHand ≠ 0` satırlarını
+   tutar (`OnHand` ondalık dizesi değişmez kültürle sayıya çevrilir; `0`, `0.000`, `-0` sıfırdır). Okuma şu üç koşuldan biri olunca durur:
+   (a) toplanan `OnHand ≠ 0` satırı 200'ü aştı (201. satır görüldü — "daha fazlası var"ın kanıtı; "200'e ulaşana" kararının paket yazarı
+   okuması, onayda teyit); (b) kaynak bitti (`p × 200 ≥ total` ya da sayfa 200'den az satır döndü); (c) **üst sınır:** 5 sayfa / 1 000
+   satır okundu. `total` yalnız (b) için okunur, ekranda gösterilmez.
+   - **"N"** = okunan sayfalardaki `OnHand ≠ 0` satır sayısı (CT kararı); sıfır satırları saymaz.
+   - Kaynak bitti, N ≤ 200 → bütün satırlar, kesme metni yok.
+   - Kaynak bitti, N > 200 → ilk 200 satır ve "toplam N; ilk 200 gösteriliyor" (`Panel.Truncated`; N kesindir).
+   - Kaynak bitmedi, N > 200 → ilk 200 satır ve "İlk 200 satır gösteriliyor; daha fazlası var" (`Panel.MoreExists`) + Stok Defteri
+     bağlantısı; toplam yazılmaz (bilinmiyor).
+   - Kaynak bitmedi, N ≤ 200 (üst sınır sıfır satırlarla doldu) → toplanan N satır ve "İlk 1 000 bakiye satırı okundu; daha fazlası
+     olabilir" (`Panel.ScanLimit`) + Stok Defteri bağlantısı (paket yazarının eklemesi: "daha fazlası var" burada kanıtsız olurdu; onayda
+     teyit).
+   - **Stok Defteri bağlantısı:** `/StockLedger?locationId={id}` — var olan derin bağlantı (`frontend/Diten.Web/wwwroot/assets/js/Inventory/StockLedger/index.js:134-143`,
+     LOCATION'ın "stok listesinde gör" emsali; §19.2 G-22); yalnız `inventory.stock.read` sahibine çizilir (panelin stok bölümü zaten bu
+     izinle çizilir). Stok Defteri ekranının kendi süzgeç davranışı (`:142`) bu paketin kapsamı dışıdır.
+   - **Bilinen sınır (paket yazarının ölçümü):** sayfalar tek anlık görüntü değildir (skip / limit); balance sıralaması (`:130-132`:
+     ItemId, SkuId, WarehouseId, LocationId, LotId, StockStatus) boyut anahtarının tamamı değildir (`ux_balance_dimension` ayrıca
+     `SkuLevel`, `OwnerId`, `ProjectId` içerir — `InventoryIndexConfiguration.cs:66-70`), bu yüzden sıralaması eşit satırlar sayfa
+     sınırında yer değiştirebilir. MOD-0173 dosyası değişmez; düzeltme gerekirse XMC-001 isteğidir (§20 XMC-FU02-02).
+2. Ürün / SKU adları `MasterLabelResolver.ResolveAsync` ile (gösterilen en çok 200 satırın kimlikleri, tek çağrı kümesi). Çözücü eksik adı ham kimlikle gösterir
    (`frontend/Diten.Web/Models/Inventory/MasterLabelResolver.cs:5`); bu ekranda GUID gösterilmez → "Ad okunamadı" metni (CT önerisi).
-3. Lot no `LotNumberResolver.ResolveAsync` ile — **ayrık SKU başına tek TRACE çağrısı** (`frontend/Diten.Web/Models/Traceability/LotNumberResolver.cs:26-32`;
+3. Lot no `LotNumberResolver.ResolveAsync` ile (gösterilen satırlar) — **ayrık SKU başına tek TRACE çağrısı** (`frontend/Diten.Web/Models/Traceability/LotNumberResolver.cs:26-32`;
    SKU başına ilk 200 lot okunur — `:16`; 200'den fazla lotlu SKU'da bazı lotlar "çözülemedi" kalır, bilinen sınır).
    Kullanıcıda `trace.lots.read` yoksa TRACE çağrılmaz, lot hücresi "çözülemedi" der.
 4. Kullanıcıda `inventory.stock.read` yoksa adım 1–3 çağrılmaz; panel yalnız uç yanıtındaki göz bilgisini (kod, koridor / raf / seviye /
    poz, durum, dolu / boş) gösterir — `occ` özeti yanıtta zaten yoktur (AA-17, AC-39); stok satırları bölümü **çizilmez** (UAS-001).
 5. v1'de panel satırları (`SkuId`, `SkuLevel`, `LotId`, `BaseUomId`) üzerinden `OnHand` toplanır; **stok durumu metni ve sütunu yoktur**
    (sahip kararı AA-21; K-11 kapandı).
+6. Proxy JSON yanıtı `Cache-Control: no-store` taşır (CT kararı, r4 F-8; AC-43).
 
 ### 8.5 3D sahne
 
@@ -451,7 +519,7 @@ Hiçbir eşik ölçülmeden yazılmaz; ölçüm kayıtları dilim kabul kaydına
 
 | Ölçüm | Nasıl | Boyutlar | Dilim |
 |---|---|---|---|
-| Uç süresi p50 / p95 (soğuk + sıcak) | InventoryService testi gerçek replica set'le; fikstür `PlanBulkBins` ile 1 000 / 5 000 / 10 000 / 50 000 göz, gözlerin ~%30'unda bakiye | 4 boyut × 2 sorgu planı (§8.2 adım 7) × `stockDetail` açık / kapalı | DL-1 |
+| Uç süresi p50 / p95 (soğuk + sıcak) | InventoryService testi gerçek replica set'le; fikstür `PlanBulkBins` ile 1 000 / 5 000 / 10 000 / 50 000 göz, gözlerin ~%30'unda bakiye | 4 boyut × `stockDetail` açık / kapalı; tek sorgu planı (`LocationId ∈ ağaç` — §8.2 adım 7; plan B karşılaştırması r4 F-2'de çıkarıldı); ağaç kimlik listesi (`$nin`) boyutu kayda yazılır | DL-1 |
 | Sorgu planı | `explain("executionStats")` — kullanılan indeks adları, okunan belge / anahtar sayısı | aynı | DL-1 |
 | Yanıt boyutu | ham bayt; Gateway ve Web üzerinden sıkıştırılmış bayt (sıkıştırmanın açık olup olmadığı **ölçülmedi**) | aynı | DL-1 / DL-2 |
 | Web proxy + tablo çizimi | DL-2 canlı tur; DataTable v2 istemci modunda ilk çizim ve süzme süresi (50k ancak `MaxBins` test için yükseltilirse) | 1k / 5k / 10k / 50k | DL-2 |
@@ -557,7 +625,9 @@ r3 F-1), `Unplaced.*` ("Bu gözlerin kodu
 (`hasStockOutsideTree`, izinsiz kullanıcı — r3 F-2)),
 `RequiresScope` ("Bu depoda {0} göz var; görüntülemek için bir bölge seçin"), `RequiresScopeZone` (F-8 — §8.2 adım 4 metni),
 `WarehouseInactive` ("Bu depo pasif"), `ScopeInactive` ("Bu bölge pasif"), `Scene.*` (lejant, "şematik, ölçekli değil", WebGL yok metni,
-"Sahne / Tablo"), `Live.*` (duyurular), `Panel.*` (DL-4: başlık, sütunlar, "Ad okunamadı", "çözülemedi", "toplam {0}; ilk 200 gösteriliyor"),
+"Sahne / Tablo"), `Live.*` (duyurular), `Panel.*` (DL-4: başlık, sütunlar, "Ad okunamadı", "çözülemedi", `Panel.Truncated` "toplam {0}; ilk 200 gösteriliyor" ({0} = `OnHand ≠ 0`
+satır sayısı), `Panel.MoreExists` "İlk 200 satır gösteriliyor; daha fazlası var", `Panel.ScanLimit` "İlk 1 000 bakiye satırı okundu; daha
+fazlası olabilir", `Panel.StockLedgerLink` "Stok Defteri'nde gör" — r4 F-1),
 `Shortcuts.*` (kısayol açıklaması), `Company*` (şirket seçici — emsal). Kiracı modülü → **7 dil**; bir dil eksikse dilim bitmemiştir.
 
 ## 12. Validation Rules
@@ -572,7 +642,9 @@ Kullanıcı formu yok; doğrulanan, uç ve proxy girdileridir.
 | `zoneId` | — | kapsamda var + `AncestorIds ∋ warehouseId` + `Type ∈ {Zone, StorageLocation}` + `Status ≠ Archived` | işleyici | 404 `UNKNOWN_LOCATION` |
 | `inventory.stock.read` (token iddiası) | — | parametre değildir; yalnız token'dan okunur (§8.2 adım 0) | denetleyici | — (yoksa `stockDetail: false`) |
 | `includeInactive` | Hayır | `true` / `false` (büyük / küçük harf kuralı var olan WMS okuma uçlarıyla aynı — geliştiricinin ilk ölçümü) | doğrulayıcı | 400 `INVALID_REQUEST` |
-| Bilinmeyen sorgu parametresi | — | yok sayılır (var olan WMS GET uçlarının davranışı — ölçülecek) | — | — |
+| `tenantId` / `legalEntityId` (ve `tenant_id` / `legal_entity_id`, büyük / küçük harf duyarsız) sorguda | — | **yasak** — WMS-BUNDLE kural 2 (`wms-bundle.openapi.yaml:14-16`); kapsam yalnız token + `X-Legal-Entity-Id`'den (CT kararı, r4 F-5) | ortak kapsam ara katmanı (`InventoryScopeResolutionMiddleware.cs:51`, `:105-110`) — işleyiciye ulaşmaz | 400 `INVALID_REQUEST` |
+| `X-Legal-Entity-Id` başlığı | — | token'da `legal_entity_id` varsa ona eşit; yoksa zorunlu ve MDM'ye göre çağıranın kiracısının etkin şirketi (W-0173-02) | aynı ara katman (`:115-120`, `:139-144`, `:172-179`) | başlık ≠ token ya da üyelik reddi → 403 `CROSS_LE_FORBIDDEN`; claim'siz token'da başlık yok → 403 (kodsuz, "şirket seçin") |
+| Bilinmeyen sorgu parametresi | — | yok sayılır (var olan WMS GET uçlarının davranışı — ölçülecek). **İstisna:** yukarıdaki kapsam anahtarları yok sayılmaz, 400'dür (CT kararı, r4 F-5) | — | — |
 | Web `api/layout` | — | `warehouseId` / `zoneId` `WarehouseProxy.TryId` ile (Gateway'e gitmeden) | Web proxy | 400 |
 | Web `api/bin/{locationId}` (DL-4) | — | `TryId` | Web proxy | 400 |
 
@@ -590,6 +662,9 @@ Kullanıcı formu yok; doğrulanan, uç ve proxy girdileridir.
 | Başka kiracının / şirketin bakiye satırı depo ağacındaki bir göze ya da `WarehouseId = depo`'ya işaret ediyor | doluluğa, `occ`'a ve `stockOutsideTree`'ye katılmaz (AC-40) |
 | `zoneId` başka deponun bölgesi / Bin / Warehouse | 404 `UNKNOWN_LOCATION` (AC-7) |
 | Eksik / bozuk parametre | 400 `INVALID_REQUEST` (AC-8) |
+| Sorguda `tenantId` / `legalEntityId` (ya da `tenant_id` / `legal_entity_id`) | 400 `INVALID_REQUEST`; okuyucu çağrılmaz (WMS-BUNDLE kural 2; CT kararı, r4 F-5) (AC-8) |
+| `X-Legal-Entity-Id` token'daki şirketten farklı / MDM üyeliği reddediyor | 403 `CROSS_LE_FORBIDDEN`; okuyucu çağrılmaz (kural 2; başka şirketin **kaydı** ise 404 kalır) (AC-8) |
+| Paylaşılan / tarayıcı önbelleği | yanıt `Cache-Control: no-store`; izinli kullanıcının `occ`'lu yanıtı başka bir çağırana önbellekten dönemez (CT kararı, r4 F-8) (AC-42, AC-43) |
 | Şirket seçilmemiş (token şirketsiz, seçim yok) | sayfada şirket seçici uyarısı; proxy Gateway'e gitmez (emsal `WarehouseIntegrationController.cs:64`) (AC-18) |
 | Göz sayısı eşik üstü | 200 `requiresScope: true`; `counts` yalnız `bins` (`occupied`, `empty`, ağaç dışı stok üyeleri yok — CT kararı, r3 F-3); ekranda bölge seçimi istenir, kısmi çizim yok (AC-9, AC-21) |
 | Seçili bölgede de göz sayısı eşik üstü | 200 `requiresScope: true` + `scope` dolu; ekranda ayrı metin (`RequiresScopeZone`: daha dar bölge ya da Lokasyonlar ekranı), kısmi çizim yok (AC-21, F-8) |
@@ -605,6 +680,7 @@ Kullanıcı formu yok; doğrulanan, uç ve proxy girdileridir.
 | Panel — `trace.lots.read` yok | lot hücresi "çözülemedi", TRACE çağrılmaz (AC-35) |
 | Panel — ürün ana verisi okunamadı | "Ad okunamadı", GUID gösterilmez (AC-33) |
 | Panel — göz silinmiş / başka şirkete ait | balance boş ya da 404 → "Bu göz okunamadı" (AC-33) |
+| Panel — gözde çok sayıda `OnHand = 0` satırı (ilk sayfa tümüyle sıfır) | sıfır satırlar gösterilmez ve N'e girmez; proxy sonraki sayfaları okur (en çok 5); gerçek satırlar kaybolmaz; sınır dolarsa `Panel.ScanLimit` / `Panel.MoreExists` + Stok Defteri bağlantısı (CT kararı, r4 F-1) (AC-37) |
 
 ## 14. Authorization Convention
 
@@ -618,6 +694,9 @@ Kullanıcı formu yok; doğrulanan, uç ve proxy girdileridir.
   miktar, SKU ve lot sayısı (`occ`) ve ağaç dışı stok satır sayısı (`counts.stockOutsideTree`) yalnız token'da `inventory.stock.read`
   varsa üretilir; izinsiz kullanıcı ağaç dışı stok için yalnız `hasStockOutsideTree` alır (r3 F-2). Denetim denetleyicide, `PermissionAuthorizationHandler`
   ile aynı iddia testiyle (`TraceController.cs:178-180` emsali); bir sorgu parametresi bunu açamaz (§8.2 adım 0, AC-39).
+- **Önbellek (CT kararı, r4 F-8):** yanıt çağıranın iznine göre değiştiği için servis ucu ve Web proxy JSON eylemleri
+  `Cache-Control: no-store` yazar (AC-42, AC-43); Gateway rotasında `CacheOptions` yoktur (`ocelot.json:1153-1170`); başlığın Gateway'den
+  geçtiği AC-15 canlı turunda ölçülür (ölçülmedi — §19.2 G-27).
 - **Panel alt çağrıları kendi anahtarlarıyla:** `inventory.stock.read` (balance), `trace.lots.read` (lot no), ürün ana verisi okuma anahtarı
   (adlar). Manifest yalnız `warehouse.*` bildirir; dış anahtarlar bildirilmez (ebeveyn §14.1, `ManifestNamespaceOwnershipTests`).
 - Web: sayfa ve her proxy eylemi anahtarı sunucuda yeniden ister (`_permissions.Has` — emsal `WarehouseIntegrationController.cs:43`, `:50`);
@@ -643,33 +722,38 @@ Kullanıcı formu yok; doğrulanan, uç ve proxy girdileridir.
   DL-1 kabulünden önce CT adımında yazılır; `stockDetail`, `occupied`, `hasStockOutsideTree`, koşullu `counts` üyeleri (r3 F-2, F-3) ve `Quantity` tipli `qty` (yalnız `skus = 1` ve
   `uoms = 1` — r3 F-1) şemaya girer. Var olan hiçbir yol, şema,
   zorunlu liste, durum kodu değişmez; additive bekçisi yeşil kalır.
+- **CT sözleşme adımı notu — WMS-BUNDLE kural 7 (CT kararı, r4 F-6).** Kural 7 "bu sözleşme stok bakiyesi tutmaz ve stok değiştirmez" der
+  (`wms-bundle.openapi.yaml:30-31`). `/layout-view` bu kuralla çelişmez: bakiye tutmaz, yazmaz, stok değiştirmez; INVENTORY'nin
+  `inventory_balances` projeksiyonunun **salt okunur izdüşümünü** döner (dolu / boş, `occ` sayıları, tek SKU + tek birimde `OnHand`
+  toplamı). **Bakiyenin sahibi INVENTORY'dir** (MOD-0173); bakiyenin sözleşmesi `/api/inventory/balance`'tır. CT sözleşme adımı bu
+  açıklamayı yeni sürümün changelog'una yazar (kural 7'nin okunuşu; kural metni değişmez — eklemeli sürüm) (AC-12).
 
 ## 16. Acceptance Criteria
 
 Her bekçi maddesi **üretim koduna karşı** ölçülür ve adlı sabotaj kanıtı ister: ilgili üretim satırı geçici bozulur, test kırmızıya döner,
-bozma geri alınır. Sabotaj kimlikleri `S-FU02-n` biçimindedir ve ardışıktır (S-FU02-1…42, §24; r3 eki 37…42). Sabotaj almayan zorunlu maddeler
+bozma geri alınır. Sabotaj kimlikleri `S-FU02-n` biçimindedir ve ardışıktır (S-FU02-1…64, §24; r3 eki 37…42, r4 eki 43…64). Sabotaj almayan zorunlu maddeler
 (ölçüm, canlı tur, kayıt, var olan bekçiye bağlı işlev) gerekçesiyle §24'te listelidir.
 
 - [ ] AC-1 (zorunlu) — DL-1: `GET /api/warehouse/layout-view` yalnız GET'tir ve `[HasPermission("warehouse.layout-view.read")]` taşır; anahtarsız kullanıcı 403 alır, okuyucu çağrılmaz. Anahtar `WarehousePermissions.Implemented`'tadır ve DL-1'de manifest `ApiPermissions`'ında (Tenant) bildirilir. Sabotaj **S-FU02-1:** `[HasPermission]` kaldır → `AuthorizationGuardTests` kırmızı.
 - [ ] AC-2 (zorunlu) — DL-1: `BinCodeLayout.TryParse` §8.1 düzenini katı uygular; `PlanBulkBins` ile üretilen her kod (harf koridor A–Z, hane koridor `1`–`12` ve `001`–`003`, raf / seviye / poz 01–99 sınırları) ayrışır ve yeniden biçimlenen kod bayt-eşittir; ret tablosu (`A-1-01-01`, `A-00-01-01`, `a-01-01-01`, `AB-01-01-01`, `1234-01-01-01`, `A-01-01-01-01`, ` A-01-01-01`, `"A-01-01-01\n"` (sonda satır sonu), `"A-01-01-01\r\n"`, `"A-01-01-01 "` (sonda boşluk), `WH2-A-01-01-01`, `A-01-01-100`) yerleşimsizdir; düzen `\A…\z` çapalıdır. Sabotaj **S-FU02-2:** raf kesimini `[0-9]{1,2}` yap ya da `00`'a izin ver → ret tablosu kırmızı; **S-FU02-3:** son çapayı `\z` yerine `$` yap → `"A-01-01-01\n"` satırı kırmızı.
 - [ ] AC-3 (zorunlu) — DL-1: uç kapsamdaki gözleri `placed[]` (§8.1 sırasıyla, `aisle / rack / level / position` dolu) ve `unplaced[]` (kod sıralı) olarak döner; `requiresScope: false` yanıtında `counts.bins = placed + unplaced`, `occupied + empty = bins` (`requiresScope: true` için AC-9); göz yoksa 200 ve sayılar 0. Sabotaj **S-FU02-4:** sıralamada hane koridorları ordinal (dize) sırala → `10` / `9` sıra testi kırmızı.
-- [ ] AC-4 (zorunlu) — DL-1: doluluk `OnHand ≠ 0` satırlarından, `LocationId` ile toplanır; her stok durumu sayılır; `OnHand = 0` satırı gözü dolu yapmaz; `occ.rows / skus / lots / uoms` fikstürle birebir; `qty` yalnız `skus = 1` **ve** `uoms = 1` iken vardır ve toplamdır; fikstürde tek SKU / iki birim gözünde ve **iki SKU / tek birim** gözünde `qty` yoktur (CT kararı, r3 F-1 — WMS-BUNDLE kural 10). Sabotaj **S-FU02-5:** `OnHand ≠ 0` süzgecini kaldır → sıfır satırlı göz testi kırmızı; **S-FU02-6:** `uoms = 1` koşulunu kaldır → iki birim testi kırmızı; **S-FU02-38:** `skus = 1` koşulunu kaldır → iki SKU / tek birim testi kırmızı (r3 F-1).
-- [ ] AC-5 (zorunlu) — DL-1: kapsam altındaki göz olmayan stoklu düğümler (stoklanabilir `StorageLocation`, depo düğümünün kendisi) `stockOnNonBin[]`'de; depo kapsamında `WarehouseId = depo` olup `LocationId`'si ağaç dışında ya da boş olan satırlar anahtarlı yanıtta `counts.stockOutsideTree`'de sayılır ve `hasStockOutsideTree` = sayı > 0'dır (anahtarsız yanıt AC-39); bölge kapsamında ikisi de yoktur. Sabotaj **S-FU02-7:** `stockOutsideTree` sayımından `LocationId ∉ ağaç` koşulunu kaldır → ağaç içi satırlar da sayılır, sayı testi kırmızı.
+- [ ] AC-4 (zorunlu) — DL-1: doluluk `OnHand ≠ 0` satırlarından, `LocationId` ile toplanır; her stok durumu sayılır; `OnHand = 0` satırı gözü dolu yapmaz; `occ.rows / skus / lots / uoms` fikstürle birebir; `qty` yalnız `skus = 1` **ve** `uoms = 1` iken vardır ve toplamdır; fikstürde tek SKU / iki birim gözünde ve **iki SKU / tek birim** gözünde `qty` yoktur (CT kararı, r3 F-1 — WMS-BUNDLE kural 10). Doluluk `LocationId ∈ ağaç` ile tanımlıdır (CT kararı, r4 F-2): fikstürde `LocationId`'si ağaçtaki bir gözde olup `WarehouseId`'si **boş** olan satır ve `WarehouseId`'si **başka depo** olan satır o gözü doldurur ve ağaç dışı stoka girmez. Sabotaj **S-FU02-5:** `OnHand ≠ 0` süzgecini kaldır → sıfır satırlı göz testi kırmızı; **S-FU02-6:** `uoms = 1` koşulunu kaldır → iki birim testi kırmızı; **S-FU02-38:** `skus = 1` koşulunu kaldır → iki SKU / tek birim testi kırmızı (r3 F-1); **S-FU02-56:** doluluk `$match`'inde `LocationId ∈ ağaç` yerine `WarehouseId = depo` (plan B) kullan → `WarehouseId`'si boş / başka depo satırlı göz boş görünür, test kırmızı (r4 F-2).
+- [ ] AC-5 (zorunlu) — DL-1: kapsam altındaki göz olmayan stoklu düğümler (stoklanabilir `StorageLocation`, depo düğümünün kendisi) `stockOnNonBin[]`'de; depo kapsamında `WarehouseId = depo` olup `LocationId`'si ağaç dışında ya da boş olan satırlar anahtarlı yanıtta `counts.stockOutsideTree`'de sayılır ve `hasStockOutsideTree` = sayı > 0'dır (anahtarsız yanıt AC-39); bölge kapsamında ikisi de yoktur. **Ağaç** = depo + silinmemiş tüm alt ağaç, durumdan bağımsız (CT kararı, r4 F-3): fikstürde bir **Inactive** ve bir **Archived** gözde `OnHand ≠ 0` satırı vardır; ikisi de ağaç dışı stoka girmez (`counts.stockOutsideTree`'yi artırmaz; ağaç dışı başka satır yokken `hasStockOutsideTree: false`); `includeInactive=true` iken Inactive göz dolu görünür, Archived göz hiç görünmez. Sabotaj **S-FU02-7:** `stockOutsideTree` sayımından `LocationId ∉ ağaç` koşulunu kaldır → ağaç içi satırlar da sayılır, sayı testi kırmızı; **S-FU02-46:** ağaç dışı stok kolunu bölge kapsamında da koş (`zoneId` dalını kaldır) → "bölge kapsamında `counts.stockOutsideTree` / `hasStockOutsideTree` yok" testi kırmızı (r4 F-7); **S-FU02-57:** ağaç kimlik okumasına durum süzgeci ekle (`Status ∈ S` ya da `Status ≠ Archived`) → Inactive / Archived gözdeki stok ağaç dışı sayılır, fikstür testi kırmızı (r4 F-3).
 - [ ] AC-6 (zorunlu) — DL-1: varsayılan yalnız `Active` gözler; `includeInactive=true` `Inactive`'i ekler; `Archived` ve silinmiş göz hiçbir koşulda gelmez. Sabotaj **S-FU02-8:** durum süzgecini kaldır → arşiv gözü testi kırmızı.
-- [ ] AC-7 (zorunlu) — DL-1: başka kiracının, aynı kiracının başka şirketinin, var olmayan, `Type ≠ Warehouse` depo kimliği 404 `UNKNOWN_LOCATION`; depo altında olmayan ya da `Zone` / `StorageLocation` olmayan `zoneId` 404; 404 gövdesi düğüm adı / kodu taşımaz; başka şirketin gözü ve bakiyesi hiçbir yanıtta görünmez. Sabotaj **S-FU02-9:** okuyucunun Location `Scope()`'undan `LegalEntityId` (ayrıca `TenantId`) eşitliğini kaldır → kiracı / şirket testi kırmızı; **S-FU02-10:** `Type = Warehouse` denetimini kaldır → Zone kimliği testi kırmızı. (Bakiye kolunun kapsamı AC-40'tadır.)
-- [ ] AC-8 (zorunlu) — DL-1: `warehouseId` yok / UUID değil, `zoneId` UUID değil, `includeInactive` `true` / `false` değil → 400 `INVALID_REQUEST`, okuyucu çağrılmaz. Sabotaj **S-FU02-11:** doğrulayıcıdan `warehouseId` UUID kuralını kaldır → "bozuk kimlik 400, okuyucu çağrı sayacı 0" testi kırmızı.
-- [ ] AC-9 (zorunlu) — DL-1: kapsamdaki göz sayısı `MaxBins`'i aşınca 200 + `requiresScope: true`, `counts.bins` ve `scopes[]` dolu, `placed` / `unplaced` / `stockOnNonBin` boş ve göz / bakiye okuması yapılmaz (okuyucu çağrı sayacıyla); `MaxBins` seçenekten okunur. Bu yanıtta `counts` yalnız `bins` taşır: `counts.occupied`, `counts.empty`, `counts.stockOutsideTree` ve `hasStockOutsideTree` **üye olarak yoktur** — null değil (CT kararı, r3 F-3); `counts.placed` / `unplaced` / `stockOnNonBin` da yoktur (paket yazarının çıkarımı, onayda teyit). Sabotaj **S-FU02-12:** eşik denetimini kaldır → küçük `MaxBins`'li test kırmızı; **S-FU02-40:** `requiresScope` dalında `counts.occupied` / `counts.empty`'yi 0 olarak yaz → "eşik yanıtında üye yok" testi kırmızı (r3 F-3).
+- [ ] AC-7 (zorunlu) — DL-1: başka kiracının, aynı kiracının başka şirketinin, var olmayan, `Type ≠ Warehouse` depo kimliği 404 `UNKNOWN_LOCATION`; depo altında olmayan ya da `Zone` / `StorageLocation` olmayan `zoneId` 404; 404 gövdesi düğüm adı / kodu taşımaz; başka şirketin gözü ve bakiyesi hiçbir yanıtta görünmez. Sabotaj **S-FU02-9:** okuyucunun Location `Scope()`'undan `LegalEntityId` (ayrıca `TenantId`) eşitliğini kaldır → kiracı / şirket testi kırmızı; **S-FU02-10:** `Type = Warehouse` denetimini kaldır → Zone kimliği testi kırmızı; **S-FU02-43:** bölge okumasından `AncestorIds ∋ warehouseId` koşulunu kaldır → "başka deponun bölgesi 404" testi kırmızı; **S-FU02-44:** bölge okumasından `Type ∈ {Zone, StorageLocation}` koşulunu kaldır → "Bin / Warehouse kimliği `zoneId` olarak 404" testi kırmızı (r4 F-7). (Bakiye kolunun kapsamı AC-40'tadır.)
+- [ ] AC-8 (zorunlu) — DL-1: `warehouseId` yok / UUID değil, `zoneId` UUID değil, `includeInactive` `true` / `false` değil → 400 `INVALID_REQUEST`, okuyucu çağrılmaz. **WMS-BUNDLE kural 2 (CT kararı, r4 F-5):** sorguda `tenantId` ya da `legalEntityId` (ayrıca `tenant_id` / `legal_entity_id`, büyük / küçük harf duyarsız) → 400 `INVALID_REQUEST`, okuyucu çağrılmaz (bilinmeyen parametre kuralının istisnası); token'ında `legal_entity_id` olan çağıranın `X-Legal-Entity-Id`'si ondan farklıysa → 403 `CROSS_LE_FORBIDDEN`, okuyucu çağrılmaz. Davranış ortak kapsam ara katmanındandır (yeni kod yok — §19.2 G-24); testler yeni yol `/api/warehouse/layout-view` üzerinden koşar (emsal `WarehouseLocationRoleAccessTests.cs:156-166`, `PutawayAccessAuditTests.cs:104-106`). Sabotaj **S-FU02-11:** doğrulayıcıdan `warehouseId` UUID kuralını kaldır → "bozuk kimlik 400, okuyucu çağrı sayacı 0" testi kırmızı; **S-FU02-59:** ara katmanın `ForbiddenQueryKeys` listesinden (`InventoryScopeResolutionMiddleware.cs:51`) `legalEntityId`'yi çıkar → layout-view "sorguda `legalEntityId` → 400" testi kırmızı; **S-FU02-60:** başlık ≠ token denetimini (`:115`) her zaman eşit say → layout-view "başlık ≠ token → 403 `CROSS_LE_FORBIDDEN`" testi kırmızı. S-FU02-59 / -60 ortak dosyada geçici bozmadır; dosya değişmez (MOD-0173'ün).
+- [ ] AC-9 (zorunlu) — DL-1: kapsamdaki göz sayısı `MaxBins`'i aşınca 200 + `requiresScope: true`, `counts.bins` ve `scopes[]` dolu, `placed` / `unplaced` / `stockOnNonBin` boş ve göz / bakiye okuması yapılmaz (okuyucu çağrı sayacıyla); `MaxBins` seçenekten okunur. Bu yanıtta `counts` yalnız `bins` taşır: `counts.occupied`, `counts.empty`, `counts.stockOutsideTree` ve `hasStockOutsideTree` **üye olarak yoktur** — null değil (CT kararı, r3 F-3); `counts.placed` / `unplaced` / `stockOnNonBin` da yoktur (paket yazarının çıkarımı, onayda teyit). Sabotaj **S-FU02-12:** eşik denetimini kaldır → küçük `MaxBins`'li test kırmızı; **S-FU02-40:** `requiresScope` dalında `counts.occupied` / `counts.empty`'yi 0 olarak yaz → "eşik yanıtında üye yok" testi kırmızı (r3 F-3); **S-FU02-45:** `requiresScope` dalında `hasStockOutsideTree` (anahtarlıda ayrıca `counts.stockOutsideTree`) yaz → "eşik yanıtında ağaç dışı stok üyesi yok" testi kırmızı (r4 F-7).
 - [ ] AC-10 (zorunlu) — DL-1: özellik hiçbir şey yazmaz: `WarehouseLayoutReads.cs` `.Find(` / `.Aggregate(` / `.CountDocuments` dışında Mongo çağrısı, `$out` / `$merge` aşaması içermez; `Features/WarehouseLayoutView/` altında `Commands` / komut türü yoktur; uç çağrısı yerel olay, merkezi denetim kaydı ve outbox satırı üretmez (sayaçla). Sabotaj **S-FU02-13:** okuyucuya bir `UpdateOneAsync` ekle → mimari test kırmızı.
-- [ ] AC-11 (zorunlu) — DL-1: yanıt JSON `null` taşımaz; uygulanmayan üye (`scope`, `occ`, `qty`, `counts.stockOutsideTree`, `hasStockOutsideTree`, `requiresScope: true` yanıtında `counts`'un `bins` dışı üyeleri) yoktur; GUID'ler yalnız `id` / `parentId` üyelerindedir; tel tipleri §4.1 tablosundaki gibidir (`aisle` dize ve sıfır dolgusu korunur — `01` ≠ `1`; `rack` / `level` / `position` tam sayı; `qty` `Quantity` ondalık dizesi, JSON sayısı değil). Sabotaj **S-FU02-14:** `qty`'yi `decimal` olarak (JSON sayısı) yaz ya da yanıt yazıcısının null-atlama ayarını kaldır → tel tipi / "null yok" testi kırmızı.
-- [ ] AC-12 (zorunlu) — DL-1: WMS-BUNDLE'ın CT adımıyla dondurulan eklemeli sürümü `/layout-view` yolunu `x-permission` ile ve yanıt şemasını taşır; `Every_served_warehouse_route_is_an_operation_with_its_permission_key` yeni sayıyla yeşil, sürümler arası additive testi yeşil; uç yanıtı sözleşme şemasıyla doğrulanır. Sabotaj **S-FU02-15:** yanıta şemada olmayan bir üye ekle → şema doğrulaması kırmızı.
-- [ ] AC-13 (zorunlu) — DL-1: §8.7'nin DL-1 ölçümleri (1k / 10k / 50k; p50 / p95; `explain` indeks adları; yanıt baytı; iki sorgu planı) kabul kaydına yazılmıştır ve seçilen plan adıyla gerekçelidir. Ölçüm eşik değildir; eşik K-4'tür.
+- [ ] AC-11 (zorunlu) — DL-1: yanıt JSON `null` taşımaz; uygulanmayan üye (`scope`, `occ`, `qty`, `counts.stockOutsideTree`, `hasStockOutsideTree`, `requiresScope: true` yanıtında `counts`'un `bins` dışı üyeleri) yoktur; GUID'ler yalnız `id` / `parentId` üyelerindedir; tel tipleri §4.1 tablosundaki gibidir (`aisle` dize ve sıfır dolgusu korunur — `01` ≠ `1`; `rack` / `level` / `position` tam sayı; `qty` `Quantity` ondalık dizesi, JSON sayısı değil). Sabotaj **S-FU02-14:** `qty`'yi `decimal` olarak (JSON sayısı) yaz ya da yanıt yazıcısının null-atlama ayarını kaldır → tel tipi / "null yok" testi kırmızı; **S-FU02-52:** yanıt eşlemesinde `aisle`'ı tam sayıya çevir (ya da koridoru sayıdan yeniden biçimle) → fikstürdeki `01` ve `1` koridorları aynı değere düşer, "`aisle` dize, sıfır dolgusu korunur" testi kırmızı (r4 F-7).
+- [ ] AC-12 (zorunlu) — DL-1: WMS-BUNDLE'ın CT adımıyla dondurulan eklemeli sürümü `/layout-view` yolunu `x-permission` ile ve yanıt şemasını taşır; `Every_served_warehouse_route_is_an_operation_with_its_permission_key` yeni sayıyla yeşil, sürümler arası additive testi yeşil; uç yanıtı sözleşme şemasıyla doğrulanır; sürümün changelog'u kural 7 açıklamasını taşır (yeni yol bakiyenin salt okunur izdüşümü, bakiye sahibi INVENTORY — CT kararı, r4 F-6; §15). Sabotaj **S-FU02-15:** yanıta şemada olmayan bir üye ekle → şema doğrulaması kırmızı.
+- [ ] AC-13 (zorunlu) — DL-1: §8.7'nin DL-1 ölçümleri (1k / 10k / 50k; p50 / p95; `explain` indeks adları; yanıt baytı; ağaç kimlik listesi boyutu) tek sorgu planı (`LocationId ∈ ağaç`; plan B yok — r4 F-2) için kabul kaydına yazılmıştır. Ölçüm eşik değildir; eşik K-4'tür.
 - [ ] AC-14 (zorunlu) — DL-1: `asOf` sunucunun okuma başlangıcıdır (UTC); yanıt aynı isteğin içinde tutarlıdır ama tek işlem değildir — bu, sözleşme açıklamasında ve ekran yardımında yazılıdır.
 - [ ] AC-15 (zorunlu) — DL-1: dilim başında Gateway 5000 üzerinden `GET /api/warehouse/layout-view` canlı ölçülür (anahtarsız 403, anahtarlı 200) ve dilim boyunca `git diff -- gateway/` boştur.
 - [ ] AC-16 (zorunlu) — DL-2: `/Warehouse/WarehouseView` sayfası `Layout = "_LayoutTenantShell"` AÇIKÇA taşır; manifestte `WAREHOUSEVIEW` sayfası (nav'da, Scope Tenant, `RequiredPermission = warehouse.layout-view.read`, eylemsiz) vardır ve anahtar `ApiPermissions`'tan çıkar; `Nav.Page.WAREHOUSEVIEW` 7 dilde. Sabotaj **S-FU02-16:** manifestte `WAREHOUSEVIEW` sayfasının `RequiredPermission`'ını başka bir `warehouse.*` anahtarına çevir → `WarehouseRegistrationTests` kırmızı.
 - [ ] AC-17 (zorunlu) — DL-2: anahtarsız kullanıcıya sayfa yalnız `_AccessDenied` çizer (başlık, seçici, tablo, sahne alanı, importmap, `<script type="module">` yok; yönlendirme yok); `warehouses` ve `api/layout` proxy eylemleri anahtarsız 403 döner ve Gateway'i çağırmaz. Sabotaj **S-FU02-17:** görünümdeki `Perms.Has` dalını sil → görünüm testi kırmızı; **S-FU02-18:** proxy'deki anahtar denetimini sil → proxy testi (sahte HTTP işleyicisi çağrılmadı) kırmızı.
 - [ ] AC-18 (zorunlu) — DL-2: şirket seçici (W-0173-02) çalışır; depo seçici `LocationPickerSource.ActiveWarehousesAsync`'ten dolar; okunamazsa "depolar okunamadı" yazar ve sabit liste yoktur; bölge seçici yanıttaki `scopes[]`'ten (göz sayısıyla) dolar; "pasifleri göster" `includeInactive`'i yollar. **`scopes[].bins` alt ağaç sayısıdır (CT kararı, r3 F-4):** fikstürde bir `StorageLocation` altında hem doğrudan göz hem göz taşıyan bir `Zone` vardır; StorageLocation'ın `bins`'i iki kümeyi birlikte sayar, Zone'unki yalnız kendi gözlerini; ikisi de o düğüm `zoneId` olarak seçildiğinde uç yanıtındaki `counts.bins`'e eşittir ve seçici bu sayıyı gösterir. Sayı kuralı sunucudadır; fikstürün servis satırı DL-1 servis testinde koşar. Sabotaj **S-FU02-41:** alt ağaç sayımını `ParentId` gruplamasına çevir → StorageLocation yalnız doğrudan gözlerini sayar, fikstür testi kırmızı.
 - [ ] AC-19 (zorunlu) — DL-2: tablo `data-dt-standard="v2"` ve `data-dt-data-mode="client"` taşır, `DtDefaults.create` ile kurulur; URL'de `pageSize=` yoktur; sütunlar kod, koridor, raf, seviye, poz, durum (metin), dolu / boş ve **yalnız `stockDetail: true` iken** SKU sayısı, lot sayısı, miktar (toplam yalnız `qty` varken; yoksa "N SKU" / "N birim" — r3 F-1); koridor ve durum süzgeci çalışır; GUID görünmez; `verify_datatable_page.py . --area Warehouse --module WarehouseView --format gaps` koşar ve her sapma sahibine sorulur (BL-440) — `data_mode_max_rows` > 200 sapması G-FU02-04'te adıyla kabul edilmiştir. Tablo ve dışa aktarım sütun kümesi tek bir saf kuraldan (`layout-rules.js`, `stockDetail` girdili) gelir; `stockDetail: false` iken SKU / lot / miktar sütunu ne tabloda ne dışa aktarımda vardır (`verify_datatable_page.py` bunu ölçmez — CT kararı, r3 F-6). Sabotaj **S-FU02-37:** sütun kümesini `stockDetail`'den kopar (stok sütunlarını hep ekle) → "`stockDetail: false` iken stok sütunu ve dışa aktarım sütunu yok" vitest'i kırmızı.
-- [ ] AC-20 (zorunlu) — DL-2: yerleşimsiz göz sayısı sıfırdan büyükse sayfa üstünde sayıyla belirgin uyarı ve `_Unplaced` listesi (kod, durum, doluluk) çizilir; `stockOnNonBin` ve ağaç dışı stok ayrı satırlarla gösterilir (anahtarlıda sayıyla, anahtarsızda yalnız "Depo ağacı dışında stok var" — `hasStockOutsideTree`, r3 F-2); yerleşimsiz gözler tabloda "yerleşimsiz" durumuyla da yer alır. Sabotaj **S-FU02-19:** `layout-rules.js`'te tablo satırlarına `unplaced[]`'i katmayı kaldır → "yerleşimsiz göz tabloda" vitest'i kırmızı.
+- [ ] AC-20 (zorunlu) — DL-2: yerleşimsiz göz sayısı sıfırdan büyükse sayfa üstünde sayıyla belirgin uyarı ve `_Unplaced` listesi (kod, durum, doluluk) çizilir; `stockOnNonBin` ve ağaç dışı stok ayrı satırlarla gösterilir (anahtarlıda sayıyla, anahtarsızda yalnız "Depo ağacı dışında stok var" — `hasStockOutsideTree`, r3 F-2); yerleşimsiz gözler tabloda "yerleşimsiz" durumuyla da yer alır. Sabotaj **S-FU02-19:** `layout-rules.js`'te tablo satırlarına `unplaced[]`'i katmayı kaldır → "yerleşimsiz göz tabloda" vitest'i kırmızı; **S-FU02-51:** `layout-rules.js`'te ağaç dışı stok metninin seçimini `stockDetail`'den kopar (anahtarsızda da sayılı metin seçilir) → "anahtarsızda yalnız 'Depo ağacı dışında stok var', sayı yok; anahtarlıda sayı" vitest'i kırmızı (r4 F-7).
 - [ ] AC-21 (zorunlu) — DL-2: `requiresScope: true` yanıtında ekran göz sayısını ve "bir bölge seçin" metnini (`RequiresScope`) gösterir, tablo ve sahne çizilmez; bölge seçilince yeniden okur.
   - Bölge kapsamında (`scope` dolu) `requiresScope: true` gelirse ekran **ayrı** metni (`RequiresScopeZone`: daha dar bölge ya da Lokasyonlar ekranı) gösterir; tablo ve sahne çizilmez (F-8).
   - Sabotaj **S-FU02-20:** `index.js`'te `requiresScope` dalını kaldır → "eşik üstünde tablo / sahne çizilmez" vitest'i kırmızı (iki kapsam satırı da).
@@ -687,32 +771,37 @@ bozma geri alınır. Sabotaj kimlikleri `S-FU02-n` biçimindedir ve ardışıkt�
 - [ ] AC-33 (zorunlu) — DL-4: göz seçilince `_DetailsQuickView` paneli açılır: kod, koridor / raf / seviye / poz, durum, dolu / boş; `inventory.stock.read` varsa `occ` özeti ve stok satırları (ürün adı, SKU adı, lot no, birim, miktar — (`SkuId`, `SkuLevel`, `LotId`, `BaseUomId`) ile toplanmış; stok durumu metni yok — AA-21); çözülemeyen ad "Ad okunamadı", GUID yok; okunamayan göz "Bu göz okunamadı". Sabotaj **S-FU02-28:** proxy'de `MasterLabelResolver`'ın ham kimlik geri dönüşünü "Ad okunamadı"ya çevirmeyi kaldır → "panelde GUID yok" testi kırmızı.
 - [ ] AC-34 (zorunlu) — DL-4: `inventory.stock.read` yoksa panel yalnız göz bilgisi ve dolu / boş gösterir (`occ` özeti yanıtta yok — AC-39); stok satırları bölümü çizilmez ve balance çağrılmaz. Sabotaj **S-FU02-29:** proxy'deki anahtar denetimini kaldır → çağrı sayacı testi kırmızı.
 - [ ] AC-35 (zorunlu) — DL-4: `trace.lots.read` yoksa TRACE çağrılmaz, lot hücresi "çözülemedi" der. Sabotaj **S-FU02-30:** anahtar denetimini kaldır → çağrı sayacı testi kırmızı.
-- [ ] AC-36 (zorunlu) — DL-4: panel açılışı tek balance çağrısı yapar; TRACE çağrısı ayrık SKU sayısı kadardır (aynı SKU'nun iki lotu → bir çağrı); göz başına ayrı stock-presence çağrısı yoktur. Sabotaj **S-FU02-31:** lot çözümünü satır başına çağır → "SKU başına tek TRACE çağrısı" testi kırmızı.
-- [ ] AC-37 (zorunlu) — DL-4: 200'den fazla bakiye satırlı gözde ilk 200 satır ve "toplam N; ilk 200 gösteriliyor" metni. Sabotaj **S-FU02-32:** proxy'de yanıtın `total`'ını okumayı kaldır (metin hiç çizilmez) → 201 satırlı fikstür testi kırmızı.
+- [ ] AC-36 (zorunlu) — DL-4: panel açılışı balance ucunu §8.4 madde 1 kuralıyla çağırır — tek sayfalık gözde bir, en çok 5 çağrı (CT kararı, r4 F-1); TRACE çağrısı ayrık SKU sayısı kadardır (aynı SKU'nun iki lotu → bir çağrı); göz başına ayrı stock-presence çağrısı yoktur. Sabotaj **S-FU02-31:** lot çözümünü satır başına çağır → "SKU başına tek TRACE çağrısı" testi kırmızı.
+- [ ] AC-37 (zorunlu) — DL-4: panel "N"'i `OnHand ≠ 0` satır sayısı olarak tanımlar ve sıfır satırları göstermez; balance ucunu §8.4 madde 1 kuralıyla sayfa sayfa okur (CT kararı, r4 F-1). Fikstürler (sahte HTTP işleyicisi, sayfa başına 200): (i) **sıfır satırlı göz** — 1. sayfa 200 `OnHand = 0` satırı, 2. sayfa 3 gerçek satır (`total` 203) → panel 3 satır gösterir, kesme metni yok, 2 balance çağrısı; (ii) 1. sayfa 150 gerçek + 50 sıfır, 2. sayfa 51 gerçek (`total` 251) → ilk 200 satır ve "toplam 201; ilk 200 gösteriliyor"; (iii) 5 sayfa tümüyle sıfır, ardından gerçek satırlar (`total` > 1 000) → en çok 5 çağrı, `Panel.ScanLimit` metni ve Stok Defteri bağlantısı; (iv) 3 sayfa tümüyle gerçek satır (`total` 600) → 2. sayfadan sonra okuma durur, ilk 200 ve `Panel.MoreExists` + bağlantı, toplam yazılmaz. Sabotaj **S-FU02-32** (r4'te yeniden tanımlandı): "N"'i `OnHand ≠ 0` sayısı yerine balance `total`'ından al → (ii) "toplam 251" der, kırmızı; **S-FU02-53:** proxy'deki `OnHand ≠ 0` süzgecini kaldır → (i) sıfır satırları gösterir, kırmızı; **S-FU02-54:** sayfa döngüsünü kaldır (yalnız 1. sayfa) → (i) gerçek satırlar kaybolur, kırmızı; **S-FU02-55:** 5 sayfa üst sınırını kaldır → (iii) 6. çağrı yapılır, çağrı sayacı testi kırmızı.
 - [ ] AC-38 (isteğe bağlı) — DL-4: panelden göze ait listelere bağlantı (ör. stok defteri, lokasyon) — hedef sayfa okuyucunun menüsündeyse çizilir (PageHelpCatalog deseni).
 - [ ] AC-39 (zorunlu) — DL-1: çağıranın token'ında `inventory.stock.read` yoksa uç 200 döner, `stockDetail: false`'tur ve **hiçbir** düğümde `occ` yoktur (miktar, SKU, lot, satır, birim sayısı dönmez); depo kapsamında `counts.stockOutsideTree` **yoktur**, yerine `hasStockOutsideTree` vardır (CT kararı, r3 F-2); `occupied`, `counts.occupied`, `counts.empty` ve `hasStockOutsideTree` anahtarlı yanıtla birebir aynıdır; anahtarlıda `stockDetail: true`, `occ` ve `counts.stockOutsideTree` fikstürle birebir. Fikstür bir **iki SKU / tek birim** gözü içerir — anahtarlıda `occ.skus = 2` ve `qty` yok, anahtarsızda `occ` hiç yok (r3 F-1) — ve en az bir ağaç dışı stok satırı içerir — anahtarlıda sayı ≥ 1, anahtarsızda `hasStockOutsideTree: true` ve sayı yok. Ayrıntı yalnız token iddiasından açılır, hiçbir sorgu parametresi açamaz (sahip kararı AA-17, r1 inceleme F-3). Sabotaj **S-FU02-33:** denetleyicide `IncludeStockDetail`'i her zaman `true` geçir (ya da işleyicide bayrağı yok say) → "anahtarsız kullanıcıya `qty` / `skus` / `lots` dönmez" testi kırmızı; **S-FU02-39:** ağaç dışı stok kolunu `stockDetail`'den bağımsız say (anahtarsız yanıta `counts.stockOutsideTree` yaz) → "anahtarsız yanıtta ağaç dışı stok sayısı yok" testi kırmızı (r3 F-2).
-- [ ] AC-40 (zorunlu) — DL-1: iki kiracı / iki şirket fikstüründe (aynı `LocationId` ve `WarehouseId` dizeleri başka kiracıda ve aynı kiracının başka şirketinde de bakiye taşır) doluluk, `occ`, `counts.stockOutsideTree` ve `hasStockOutsideTree` yalnız token kiracısı + seçili şirketin `BalanceScope`'undan sayılır (r1 F-5; r3 F-2). Sabotaj **S-FU02-34:** bakiye toplamasının `BalanceScope`'undan `TenantId` (ayrı koşuda `LegalEntityId`) eşitliğini kaldır → başka kiracının / şirketin satırı göz doluluğuna katılır, test kırmızı; **S-FU02-35:** ağaç dışı stok süzgeç kurucusunda (sayım ve varlık sorgusu ortak) `BalanceScope` yerine yalnız `WarehouseId` süzgeci kullan → sayı testi ve anahtarsız `hasStockOutsideTree` testi kırmızı.
-- [ ] AC-41 (zorunlu) — DL-1: `Archived` depo kimliği ve `Archived` bölge kimliği 404 `UNKNOWN_LOCATION`; `Inactive` depo 200 ve `warehouse.status = Inactive`, `Inactive` bölge 200 ve `scope.status = Inactive`; DL-2'de ekran bu durumda "Bu depo pasif" / "Bu bölge pasif" uyarısını 7 dilde gösterir (CT önerisi, F-7 — paket incelemesinde kesinleşir). Sabotaj **S-FU02-36:** depo okumasından `Status ≠ Archived` koşulunu kaldır → "arşiv depo 404" testi kırmızı.
+- [ ] AC-40 (zorunlu) — DL-1: iki kiracı / iki şirket fikstüründe (aynı `LocationId` ve `WarehouseId` dizeleri başka kiracıda ve aynı kiracının başka şirketinde de bakiye taşır) doluluk, `occ`, `counts.stockOutsideTree` ve `hasStockOutsideTree` yalnız token kiracısı + seçili şirketin `BalanceScope`'undan sayılır (r1 F-5; r3 F-2). Fikstür, ağaçtaki bir gözü gösteren ve `WarehouseId`'si boş ya da başka depo olan satırı hem kendi kapsamında hem başka kiracıda / şirkette taşır: kendi kapsamındaki o gözü doldurur, başkasınınki doldurmaz (CT kararı, r4 F-2; S-FU02-56 AC-4'te). Sabotaj **S-FU02-34:** bakiye toplamasının `BalanceScope`'undan `TenantId` (ayrı koşuda `LegalEntityId`) eşitliğini kaldır → başka kiracının / şirketin satırı göz doluluğuna katılır, test kırmızı; **S-FU02-35:** ağaç dışı stok süzgeç kurucusunda (sayım ve varlık sorgusu ortak) `BalanceScope` yerine yalnız `WarehouseId` süzgeci kullan → sayı testi ve anahtarsız `hasStockOutsideTree` testi kırmızı.
+- [ ] AC-41 (zorunlu) — DL-1: `Archived` depo kimliği ve `Archived` bölge kimliği 404 `UNKNOWN_LOCATION`; `Inactive` depo 200 ve `warehouse.status = Inactive`, `Inactive` bölge 200 ve `scope.status = Inactive`; DL-2'de ekran bu durumda "Bu depo pasif" / "Bu bölge pasif" uyarısını 7 dilde gösterir (CT önerisi, F-7 — paket incelemesinde kesinleşir). **`scopes[]` (CT kararı, r4 F-4):** Archived `Zone` / `StorageLocation` düğümü `scopes[]`'te yoktur (fikstürde alt ağacında göz olsa bile); Inactive düğüm vardır; `scopes[].status` yalnız `Active` ya da `Inactive`'dir; `scopes[]`'teki her kimlik `zoneId` olarak 200 döner. Sabotaj **S-FU02-36:** depo okumasından `Status ≠ Archived` koşulunu kaldır → "arşiv depo 404" testi kırmızı; **S-FU02-47:** bölge okumasından `Status ≠ Archived` koşulunu kaldır → "arşiv bölge 404" testi kırmızı; **S-FU02-48:** yanıt eşlemesinde `warehouse.status`'ü sabit `Active` yaz → "pasif depo 200 + `warehouse.status = Inactive`" testi kırmızı; **S-FU02-49:** `scope.status`'ü sabit `Active` yaz → "pasif bölge 200 + `scope.status = Inactive`" testi kırmızı; **S-FU02-50** (DL-2): `index.js`'te `warehouse.status` / `scope.status` = `Inactive` uyarı dalını kaldır → "pasif depo / bölge uyarısı" vitest'i kırmızı (S-FU02-47…50 r4 F-7); **S-FU02-58:** `scopes[]` eşlemesinden `Status ≠ Archived` koşulunu kaldır → "Archived bölge `scopes[]`'te yok" testi kırmızı (r4 F-4).
+- [ ] AC-42 (zorunlu) — DL-1: `GET /api/warehouse/layout-view` yanıtı — 200 (anahtarlı ve anahtarsız) ve denetleyiciye ulaşan hata yanıtları (400 doğrulayıcı, 404) — `Cache-Control: no-store` başlığını taşır (CT kararı, r4 F-8; emsal `ScanDevicesController.cs:133`, test emsali `BarcodeDeviceTests.cs:295`); denetleyici testi başlığı okur. Başlığın Gateway 5000'den değişmeden geçtiği AC-15 canlı turunda ölçülür (ölçülmedi). Sabotaj **S-FU02-61:** denetleyicideki `no-store` satırını kaldır → denetleyici başlık testi kırmızı.
+- [ ] AC-43 (zorunlu) — DL-2 / DL-4: Web proxy JSON eylemleri `warehouses`, `api/layout` (DL-2) ve `api/bin/{locationId}` (DL-4) `Cache-Control: no-store` yazar (CT kararı, r4 F-8; emsal `frontend/Diten.Web/Controllers/ScanDevicesController.cs:297`, test emsali `frontend/Diten.Web.Tests/Warehouse/BarcodeProxyControllerTests.cs:207`); proxy testi her eylemde başlığı okur. Sabotaj **S-FU02-62:** `warehouses` eyleminden `no-store` satırını kaldır → proxy başlık testi kırmızı; **S-FU02-63:** `api/layout` eyleminden kaldır → proxy başlık testi kırmızı; **S-FU02-64** (DL-4): `api/bin` eyleminden kaldır → panel proxy başlık testi kırmızı.
 
 ## 17. Test Expectations
 
 - **Servis (xUnit, gerçek replica set):** AC-1…AC-14 — `services/Diten.InventoryService/tests/Diten.InventoryService.Tests/Warehouse/`;
-  ve AC-39…AC-41; ayrıştırıcı birim testleri (gidiş-dönüş + ret tablosu, sonda satır sonu / boşluk dahil), işleyici + okuyucu entegrasyon
+  ve AC-39…AC-42; ayrıştırıcı birim testleri (gidiş-dönüş + ret tablosu, sonda satır sonu / boşluk dahil), işleyici + okuyucu entegrasyon
   testleri iki kiracı / iki şirket fikstürüyle — Location kolu (AC-7) ve bakiye kolu (AC-40) ayrı testlerle, anahtarlı / anahtarsız
   `inventory.stock.read` iddiasıyla (AC-39), iki SKU / tek birim gözü (AC-4, AC-39), `requiresScope` yanıtında üye yokluğu (AC-9), alt ağaç
-  `scopes[].bins` fikstürü (AC-18'in servis satırı),
+  `scopes[].bins` fikstürü (AC-18'in servis satırı), kapsam ara katmanı satırları yeni yol üzerinden (AC-8: sorguda kapsam anahtarı 400,
+  başlık ≠ token 403), `Cache-Control: no-store` (AC-42), Inactive / Archived göz stoku ve `WarehouseId`'si boş / başka depo satırı fikstürleri
+  (AC-5, AC-4, AC-40), `scopes[]` Archived dışlaması (AC-41), `zoneId` koşulları (AC-7), `aisle` sıfır dolgusu (AC-11) — r4,
   çağrı sayaçlı okuyucu sahtesi (AC-8, AC-9), mimari test (AC-10; emsal `services/Diten.InventoryService/tests/Diten.InventoryService.Tests/Barcode/BarcodeArchitectureTests.cs:250-253`),
   sözleşme testi (AC-12). Servise dokunulduğu için **bütün** InventoryService paketi koşar; `INVENTORY_TEST_MONGO` yoksa paket kendi replica
   set'ini başlatır.
 - **Performans (DL-1, AC-13):** ayrı ölçüm testi / betiği; CI'ya bağlanmaz, sonucu kabul kaydına yazılır.
 - **Web (xUnit, `frontend/Diten.Web.Tests/Warehouse/`):** görünüm testleri (AC-16, AC-17 — anahtarlı / anahtarsız izin anlık görüntüsü;
   emsal `WarehouseS2ScreensTests`; AC-26 anahtarsız çıktıda importmap / modül betiği yok), proxy testleri sahte HTTP işleyicisiyle
-  (AC-17, AC-18, AC-33…AC-37), resx paritesi (AC-22),
+  (AC-17, AC-18, AC-33…AC-37; AC-37'nin dört sayfa fikstürü ve balance çağrı sayacı — r4 F-1; `Cache-Control: no-store` her proxy
+  eyleminde — AC-43), resx paritesi (AC-22),
   nav / manifest l10n bekçisi (`NavManifestL10nGuardTests`).
 - **Web (vitest, `frontend/Diten.Web/tests/`):** gerçek `layout-rules.js` / `index.js`'e karşı (jsdom + fetch sahtesi): sıra, eşleme
   (AC-27), seçim köprüsü (AC-28), WebGL düşüşü (AC-29), reduced-motion (AC-30), istek üzerine çizim zamanlayıcısı (AC-31), yerleşimsiz
   listesi ve `requiresScope` depo / bölge (AC-20, AC-21), modülsüz tablo (AC-26), `stockDetail: false` iken tablo ve dışa aktarım stok sütunlarının
-  yokluğu (AC-19, S-FU02-37), olay köprüsü ve `window`'da yeni ad yokluğu (AC-26, S-FU02-42), pasif depo uyarısı (AC-41), duyurular (AC-23). Var olan bekçiler: `role-assignments-label-ledger.test.js`,
+  yokluğu (AC-19, S-FU02-37), olay köprüsü ve `window`'da yeni ad yokluğu (AC-26, S-FU02-42), pasif depo / bölge uyarısı (AC-41, S-FU02-50), ağaç dışı stok metninin `stockDetail`'e bağı (AC-20, S-FU02-51), duyurular (AC-23). Var olan bekçiler: `role-assignments-label-ledger.test.js`,
   `page-help-ledger.test.js`, l10n / resx bekçileri.
 - **Liste ekranı protokolü (BL-440):** `verify_datatable_page.py . --area Warehouse --module WarehouseView --format gaps` DL-2'de ve dosyaya her
   dokunuşta; sapmalar numaralı listeyle sahibine sorulur.
@@ -732,13 +821,14 @@ bozma geri alınır. Sabotaj kimlikleri `S-FU02-n` biçimindedir ve ardışıkt�
 - [x] Failure Path en az 4 senaryo (yetkisiz, eksik, başka kiracı / şirket, eşzamanlılık) (§13)
 - [x] Authorization Convention: yeni anahtar, politika, aktör, PKS-001 doğrulaması (§14)
 - [x] Gateway kararı: değişiklik yok; dilim başında ölçülür (§15)
-- [x] AC'ler test edilebilir; her bekçi adlı sabotajlı (S-FU02-1…42 ardışık), sabotaj gerekmeyenler gerekçeli (§16, §24)
+- [x] AC'ler test edilebilir; her bekçi adlı sabotajlı (S-FU02-1…64 ardışık), sabotaj gerekmeyenler gerekçeli (§16, §24)
 - [x] Audited Events (§21) ve Page Help (§25) yazılı
 - [x] Mockup: CT mockup (AA-20) — https://claude.ai/artifact/F1gTVUKywkwxhBVkGhkYda (görsel referans; çelişkide paket kazanır)
 - [x] r1 incelemesinin (8cbf01ff) bulguları F-1…F-6, F-8, F-9, F-11 kapandı ya da gerekçeyle kabul edildi; F-7 ve F-10 "kapandı" değil, onayda kesinleşecek CT önerisidir (K-7, K-2) (Revizyon 2 notu; r3'te yeniden etiketlendi)
 - [x] r2 incelemesinin (f643540f) bulguları F-1…F-7 CT kararlarıyla kapandı (Revizyon 3 notu)
+- [x] r3 incelemesinin (047f8849) bulguları F-1…F-8 CT kararlarıyla kapandı (Revizyon 4 notu)
 - [ ] Açık kararlar K-1, K-2, K-3, K-4, K-6, K-7, K-9, K-12 (§19.5): onaydan önce cevap ya da "öneri kabul"; dilim kapısı olanlar o dilimden önce
-- [ ] r3'ün bağımsız incelemesi (CT-APR-02) ve onay satırı (CT-APR-01; yüksek risk)
+- [ ] r4'ün bağımsız incelemesi (CT-APR-02) ve onay satırı (CT-APR-01; yüksek risk)
 - [ ] Registry FU satırı (CT; FU-0178-FU02-REG)
 
 ## 19. Implementation Notes
@@ -815,6 +905,32 @@ r2 ölçümleri (HEAD `48d161a05`, salt okuma):
 - **G-20** WMS-BUNDLE 1.3.0 adımının CT kararı: sürümler dondurulma sırasıyla numaralanır; MVP-6 Item adımı bir sonraki eklemeli sürümdür
   (WMS-BUNDLE 1.4.0 + WAREHOUSE-OUTBOUND 1.2.0) (`wms-bundle.openapi.yaml:107-109`, changelog `:124`); `info.version` 1.3.0 (`:112`).
 
+r4 ölçümleri (HEAD `7c0dfb60f`, salt okuma):
+
+- **G-21** Balance listesi `OnHand`'i süzmez: `QueryBalancesAsync` (`…/Persistence/Repositories/InventoryLedgerRepository.cs:121-134`)
+  süzgeci `BalanceFilter` (`:646-656`) — kapsam + `ItemId` / `SkuId` / `SkuLevel` / `WarehouseId` / `LocationId`, `OnHand` koşulu yok;
+  `total` süzgeçteki bütün satırlardır (`:128`). Sıralama `:130-132` (ItemId, SkuId, WarehouseId, LocationId, LotId, StockStatus); boyut
+  anahtarı `ux_balance_dimension` ayrıca `SkuLevel`, `OwnerId`, `ProjectId` içerir (`InventoryIndexConfiguration.cs:66-70`). Uç
+  `inventory.stock.read` ister (`InventoryController.cs:92-93`).
+- **G-22** Stok Defteri derin bağlantısı `/StockLedger?locationId=…` (`frontend/Diten.Web/wwwroot/assets/js/Inventory/StockLedger/index.js:134-143`;
+  rota `frontend/Diten.Web/Controllers/StockLedgerController.cs:20`; `InventoryPermissionKeys.Read` = `inventory.stock.read` —
+  `frontend/Diten.Web/Models/Inventory/InventoryProxy.cs:10`).
+- **G-23** LOCATION alt ağacı durumdan bağımsızdır: `descendantsFilter = Scope() & AncestorIds ∋ düğüm` (`LocationRepository.cs:271`), stok
+  kolu `:277-281`; stoklu düğüm Inactive / Archived'a geçemez (`…/Features/Locations/Handlers/CommandHandlers/ChangeLocationStatusHandler.cs:55-58`),
+  etkin çocuklu düğüm de (`:60`).
+- **G-24** Kapsam ara katmanı `/api/warehouse`'u kapsar (`…/Infrastructure/Middleware/InventoryScopeResolutionMiddleware.cs:57-61`; bekçi
+  `WarehouseRegistrationTests.cs:213-214`): sorguda `tenantId` / `legalEntityId` / `tenant_id` / `legal_entity_id` (büyük / küçük harf
+  duyarsız; tek istisna `GET /api/locations?legalEntityId=` — `:195-199`) → 400 `INVALID_REQUEST` (`:51`, `:105-110`); token şirketi ≠
+  `X-Legal-Entity-Id` → 403 `CROSS_LE_FORBIDDEN` (`:115-120`); claim'siz token'da başlık yok → 403 kodsuz (`:139-144`); MDM üyelik reddi →
+  403 `CROSS_LE_FORBIDDEN` (`:172-179`); `X-Tenant-Id` ≠ token → 403 kodsuz (`:97-103`). Aile testleri: `WarehouseLocationRoleAccessTests.cs:156-166`,
+  `PutawayAccessAuditTests.cs:104-106`.
+- **G-25** WMS-BUNDLE kural 2 `docs/analysis/contracts/wms-bundle.openapi.yaml:14-16`, kural 7 `:30-31`.
+- **G-26** `no-store` emsalleri: servis `services/Diten.InventoryService/src/Diten.InventoryService.Api/Controllers/Barcode/ScanDevicesController.cs:133`,
+  test `services/Diten.InventoryService/tests/Diten.InventoryService.Tests/Barcode/BarcodeDeviceTests.cs:295`; Web
+  `frontend/Diten.Web/Controllers/ScanDevicesController.cs:297`, test `frontend/Diten.Web.Tests/Warehouse/BarcodeProxyControllerTests.cs:207`.
+- **G-27** Gateway `/api/warehouse/{everything}` rotasında `CacheOptions` yok (`gateway/Diten.ApiGateway/ocelot.json:1153-1170`); Ocelot'un
+  aşağı akış yanıt başlığını geçirip geçirmediği ölçülmedi (AC-42'nin canlı satırı).
+
 ### 19.3 Varsayımlar (yalnız yeni paket sürümüyle değişir)
 
 - A-1: Gözlerin büyük çoğunluğu toplu üretimle (`bins/bulk`) açıldı ve K-12 biçimindedir. Gerçek kiracı verisinde oran **ölçülmedi**;
@@ -834,13 +950,13 @@ r2 ölçümleri (HEAD `48d161a05`, salt okuma):
 
 | # | Karar | CT önerisi / karar | Kim | Bekleyen dilim | Durum (r2) |
 |---|---|---|---|---|---|
-| K-1 | Uç adı, sorgu parametreleri, yanıt biçimi (§4.1, §8.2; r2'de `stockDetail`, `occupied`, tel tipleri, `scope.status`; r3'te `hasStockOutsideTree`, koşullu `counts` üyeleri, alt ağaç `scopes[].bins` — CT kararları); `Type ≠ Warehouse` → 404 | §4.1 / §8.2 olduğu gibi; 404 `UNKNOWN_LOCATION` | paket incelemesi (O-9) | DL-1 | açık |
+| K-1 | Uç adı, sorgu parametreleri, yanıt biçimi (§4.1, §8.2; r2'de `stockDetail`, `occupied`, tel tipleri, `scope.status`; r3'te `hasStockOutsideTree`, koşullu `counts` üyeleri, alt ağaç `scopes[].bins` — CT kararları; r4'te `scopes[]`'in Archived dışlaması ve `status` enum'u, ağaç tanımı, `Cache-Control: no-store` — CT kararları); `Type ≠ Warehouse` → 404 | §4.1 / §8.2 olduğu gibi; 404 `UNKNOWN_LOCATION` | paket incelemesi (O-9) | DL-1 | açık |
 | K-2 | WMS-BUNDLE'a giriş ve sürüm numarası; denetleyici `Controllers.Warehouse`'ta | sözleşmeye girer (bekçiden kaçılmaz); numara = bir sonraki **boş** eklemeli sürüm; MVP-6 Item adımıyla (1.4.0'a ayrılmış — G-20) çakışırsa sıra CT'nin dondurma sırası (F-10) | CT | DL-1 kabulü | açık — onayda kesinleşecek CT önerisi (r3'te yeniden etiketlendi; numara CT adımında) |
 | K-3 | Ayrıştırıcı düzeni (`\A…\z`, küçük harf ve sondaki satır sonu / boşluk yerleşimsiz) ve koridor sırası (harf → hane, `1` < `01` < `001`) | §8.1 olduğu gibi | paket incelemesi | DL-1 | açık |
 | K-4 | `MaxBins` eşiği (bölge seçimi zorunluluğu) = `data_mode_max_rows` | **geçici 5 000** (F-2; r1'in ölçülmemiş 50 000'i geri alındı); ölçümden sonra kesin değer | CT + sahip | DL-1 başlangıç değeri, DL-3 sonunda kesin | açık |
 | K-5 | Koridor yüzü: tek sıra mı, tek / çift raf karşılıklı mı | v1 tek sıra | sahip | DL-3 | **kapandı — AA-18** |
 | K-6 | Yeni anahtarın rollere dağılımı (Viewer dahil) ve FU31 hibe profiliyle ilişkisi | Admin, Viewer, üç depo rolü alır (kişisel veri yok; miktar yalnız `inventory.stock.read` ile — AA-17) | Ali (Auth, XMC-001) | DL-2 canlı tur | açık |
-| K-7 | `Archived` gözler hiç gösterilmez mi; `Archived` depo / bölge 404, `Inactive` depo / bölge 200 + uyarı (F-7) | hiç gösterilmez; Archived 404, Inactive 200 + uyarı | paket incelemesi | DL-1 | açık — onayda kesinleşecek CT önerisi (r3'te yeniden etiketlendi) |
+| K-7 | `Archived` gözler hiç gösterilmez mi; `Archived` depo / bölge 404, `Inactive` depo / bölge 200 + uyarı (F-7); r4 F-3 sonucu: görünür kümede olmayan gözdeki (Archived; `includeInactive=false` iken Inactive) stok bu görünümde gösterilmez ve ağaç dışı sayılmaz (§8.2 adım 7) | hiç gösterilmez; Archived 404, Inactive 200 + uyarı | paket incelemesi | DL-1 | açık — onayda kesinleşecek CT önerisi (r3'te yeniden etiketlendi) |
 | K-8 | Three.js sürümü, indirme, kullanılacak eklenti dosyaları (ör. OrbitControls) | tek sürüm; yalnız gereken dosyalar; indirme öncesi sahip onayı | sahip | DL-3 başlangıcı | **kapandı — AA-19** (indirme onayı DL-3 başlama kapısı olarak kalır) |
 | K-9 | "Dolu" tanımı `OnHand ≠ 0` (LOCATION) mı `OnHand > 0` (MOD-0178 okuyucusu) mı | `≠ 0` (LOCATION stok varlığıyla aynı) | paket incelemesi | DL-1 | açık |
 | K-10 | Mockup / brief gerekli mi | CT hazırlar | sahip | DL-2 | **kapandı — AA-20; CT mockup: https://claude.ai/artifact/F1gTVUKywkwxhBVkGhkYda** (görsel referans, bağlayıcı değil; çelişkide paket kazanır) |
@@ -864,6 +980,8 @@ kararı O-1 işi "MVP-5 depo alanı"na koyar; plan MVP kimliği uydurulmadı.
 - Kapsam dışı, bu pakette iş yok: araç canlı konumu (O-4), yazma işlemleri, sevkiyat / yük katmanı, dalga katmanı (MOD-0180'in).
 - **INT-FU02-01 (isteğe bağlı, integration-agent):** `Mod0178WarehouseRouteTests`'e `/api/warehouse/layout-view` GET satırı.
 - **XMC-FU02-01:** MOD-0173 sahibine bilgi notu (§7).
+- **XMC-FU02-02 (isteğe bağlı, bilgi):** MOD-0173 sahibine — balance listesinin sıralaması boyut anahtarının tamamı değil (§8.4 madde 1,
+  §19.2 G-21); sayfa sınırında eşit sıralı satırlar yer değiştirebilir. Bu paket MOD-0173 dosyasını değiştirmez.
 
 ## 21. Audited Events
 
@@ -904,10 +1022,10 @@ Paket onaylanmadan (künye `approved` / `ready-for-dev` + CT-APR-02 inceleme kay
 
 | Dilim | Başlamadan kapanması gereken | Kabul kapısı | Seam'ler (XMC-001) | AC | Sabotajlar |
 |---|---|---|---|---|---|
-| DL-1 | K-1, K-3, K-7, K-9; Gateway canlı ölçümü dilimin ilk adımı (AC-15) | WMS-BUNDLE eklemeli sürüm CT adımı (K-2); XMC-FU02-01 bilgi notu | MOD-0173 / MOD-0173-FU02 (yalnız okuma; dosya değişmez) | AC-1…AC-15, AC-39, AC-40, AC-41; AC-18'in sunucu satırı (`scopes[].bins`) | S-FU02-1…15, -33…-36, -38…-41 |
-| DL-2 | DL-1 kabulü; CT mockup (AA-20, K-10 kapandı — https://claude.ai/artifact/F1gTVUKywkwxhBVkGhkYda) | K-6 (rol dağılımı — canlı tur için) | Auth (yalnız soru), Rol İzinleri satır adı (`SharedResource`) | AC-16…AC-24 | S-FU02-16…21, -37 |
+| DL-1 | K-1, K-3, K-7, K-9; Gateway canlı ölçümü dilimin ilk adımı (AC-15) | WMS-BUNDLE eklemeli sürüm CT adımı (K-2); XMC-FU02-01 bilgi notu | MOD-0173 / MOD-0173-FU02 (yalnız okuma; dosya değişmez) | AC-1…AC-15, AC-39…AC-42; AC-18'in sunucu satırı (`scopes[].bins`) | S-FU02-1…15, -33…-36, -38…-41, -43…-49, -52, -56…-61 |
+| DL-2 | DL-1 kabulü; CT mockup (AA-20, K-10 kapandı — https://claude.ai/artifact/F1gTVUKywkwxhBVkGhkYda) | K-6 (rol dağılımı — canlı tur için) | Auth (yalnız soru), Rol İzinleri satır adı (`SharedResource`) | AC-16…AC-24; AC-41'in ekran satırı; AC-43 (`warehouses`, `api/layout`) | S-FU02-16…21, -37, -50, -51, -62, -63 |
 | DL-3 | DL-2 kabulü; Three.js tek sürümü için **indirme öncesi sahip onayı** (AA-19); K-12 | K-4 kesin değeri (AC-32 ölçümüyle) | yok | AC-25…AC-32 | S-FU02-22…27, -42 |
-| DL-4 | DL-2 kabulü (DL-3'ten bağımsız yürüyebilir; seçim tablodan da gelir) | — | TRACE / ürün ana verisi (var olan uçlar, yalnız okuma) | AC-33…AC-38 | S-FU02-28…32 |
+| DL-4 | DL-2 kabulü (DL-3'ten bağımsız yürüyebilir; seçim tablodan da gelir) | — | TRACE / ürün ana verisi (var olan uçlar, yalnız okuma) | AC-33…AC-38; AC-43 (`api/bin`) | S-FU02-28…32, -53…-55, -64 |
 
 **Sabotaj listesi** (her biri: üretim satırı bozulur → adı geçen test kırmızı → geri alınır; kanıt kabul kaydında):
 
@@ -944,7 +1062,7 @@ Paket onaylanmadan (künye `approved` / `ready-for-dev` + CT-APR-02 inceleme kay
 | S-FU02-29 | AC-34 | panel proxy'sinde `inventory.stock.read` denetimi | balance çağrı sayacı |
 | S-FU02-30 | AC-35 | panelde `trace.lots.read` denetimi | TRACE çağrı sayacı |
 | S-FU02-31 | AC-36 | lot çözümünün SKU başına değil satır başına çağrılması | "SKU başına tek TRACE çağrısı" testi |
-| S-FU02-32 | AC-37 | proxy'de balance `total`'ının okunması | 201 satırlı fikstür testi ("toplam N; ilk 200") |
+| S-FU02-32 | AC-37 | "N"'in `OnHand ≠ 0` sayısından alınması (bozma: balance `total`'ından al) — r4 F-1'de yeniden tanımlandı | AC-37 fikstür (ii): "toplam 201; ilk 200" (bozukta "toplam 251") |
 | S-FU02-33 | AC-39 | denetleyicide `inventory.stock.read` iddia denetimi (`IncludeStockDetail` hep `true`) | "anahtarsız kullanıcıya miktar / SKU / lot dönmez" testi |
 | S-FU02-34 | AC-40 | bakiye toplamasının `BalanceScope`'unda `TenantId` ve ayrı koşuda `LegalEntityId` eşitliği | iki kiracı / iki şirket testi (bakiye kolu) |
 | S-FU02-35 | AC-40 | ağaç dışı stok süzgeç kurucusunda `BalanceScope` (yerine yalnız `WarehouseId`; sayım ve varlık sorgusu ortak) | iki kiracı / iki şirket `stockOutsideTree` ve `hasStockOutsideTree` testi |
@@ -955,6 +1073,28 @@ Paket onaylanmadan (künye `approved` / `ready-for-dev` + CT-APR-02 inceleme kay
 | S-FU02-40 | AC-9 | `requiresScope` dalında `counts.occupied` / `counts.empty` 0 olarak yazılır — r3 F-3 | "eşik yanıtında üye yok" testi |
 | S-FU02-41 | AC-18 | `scopes[].bins` alt ağaç (`AncestorIds`) sayımı yerine `ParentId` gruplaması — r3 F-4 | StorageLocation (doğrudan göz + Zone) fikstür testi (servis) |
 | S-FU02-42 | AC-26 | `index.js` / `scene.module.js`'e `window.WarehouseViewScene = …` — r3 F-5 | "genel ad yok" vitest'i (`window` anahtar farkı) |
+| S-FU02-43 | AC-7 | bölge okumasında `AncestorIds ∋ warehouseId` koşulu — r4 F-7 | "başka deponun bölgesi 404" testi |
+| S-FU02-44 | AC-7 | bölge okumasında `Type ∈ {Zone, StorageLocation}` koşulu — r4 F-7 | "Bin / Warehouse kimliği `zoneId` olarak 404" testi |
+| S-FU02-45 | AC-9 | `requiresScope` dalında ağaç dışı stok üyelerinin yokluğu (bozma: `hasStockOutsideTree` / `counts.stockOutsideTree` yazılır) — r4 F-7 | "eşik yanıtında ağaç dışı stok üyesi yok" testi |
+| S-FU02-46 | AC-5 | ağaç dışı stok kolunun yalnız depo kapsamında koşması (bozma: `zoneId` dalı kaldırılır) — r4 F-7 | "bölge kapsamında `counts.stockOutsideTree` / `hasStockOutsideTree` yok" testi |
+| S-FU02-47 | AC-41 | bölge okumasında `Status ≠ Archived` koşulu — r4 F-7 | "arşiv bölge 404" testi |
+| S-FU02-48 | AC-41 | `warehouse.status`'ün düğümden yazılması (bozma: sabit `Active`) — r4 F-7 | "pasif depo 200 + `warehouse.status = Inactive`" testi |
+| S-FU02-49 | AC-41 | `scope.status`'ün düğümden yazılması (bozma: sabit `Active`) — r4 F-7 | "pasif bölge 200 + `scope.status = Inactive`" testi |
+| S-FU02-50 | AC-41 | `index.js`'te pasif depo / bölge uyarı dalı (DL-2) — r4 F-7 | "pasif depo / bölge uyarısı" vitest'i |
+| S-FU02-51 | AC-20 | `layout-rules.js`'te ağaç dışı stok metninin `stockDetail`'e bağı — r4 F-7 | "anahtarsızda yalnız 'Depo ağacı dışında stok var', sayı yok" vitest'i |
+| S-FU02-52 | AC-11 | `aisle`'ın koddaki yazımıyla dize yazılması (bozma: tam sayıya çevir) — r4 F-7 | "`aisle` dize, `01` ≠ `1`" tel tipi testi |
+| S-FU02-53 | AC-37 | panel proxy'sinde `OnHand ≠ 0` süzgeci — r4 F-1 | AC-37 fikstür (i): sıfır satırlı göz |
+| S-FU02-54 | AC-37 | panel proxy'sinde sayfa döngüsü (bozma: yalnız 1. sayfa) — r4 F-1 | AC-37 fikstür (i): 2. sayfadaki gerçek satırlar |
+| S-FU02-55 | AC-37 | panel proxy'sinde 5 sayfa üst sınırı — r4 F-1 | AC-37 fikstür (iii): balance çağrı sayacı ≤ 5 |
+| S-FU02-56 | AC-4 | doluluk `$match`'inde `LocationId ∈ ağaç` (bozma: `WarehouseId = depo`) — r4 F-2 | `WarehouseId`'si boş / başka depo satırlı göz testi (AC-4 ve AC-40 fikstürü) |
+| S-FU02-57 | AC-5 | ağaç kimlik okumasının durumdan bağımsızlığı (bozma: durum süzgeci eklenir) — r4 F-3 | Inactive / Archived gözde stok fikstür testi |
+| S-FU02-58 | AC-41 | `scopes[]` eşlemesinde `Status ≠ Archived` koşulu — r4 F-4 | "Archived bölge `scopes[]`'te yok" testi |
+| S-FU02-59 | AC-8 | kapsam ara katmanının `ForbiddenQueryKeys` listesi (`InventoryScopeResolutionMiddleware.cs:51`; bozma: `legalEntityId` çıkarılır) — r4 F-5; geçici, dosya değişmez | layout-view "sorguda `legalEntityId` → 400" testi |
+| S-FU02-60 | AC-8 | ara katmanda başlık ≠ token denetimi (`:115`; bozma: her zaman eşit) — r4 F-5; geçici, dosya değişmez | layout-view "başlık ≠ token → 403 `CROSS_LE_FORBIDDEN`" testi |
+| S-FU02-61 | AC-42 | `WarehouseLayoutViewController`'da `Cache-Control: no-store` satırı — r4 F-8 | denetleyici başlık testi |
+| S-FU02-62 | AC-43 | Web `warehouses` eyleminde `no-store` satırı (DL-2) — r4 F-8 | proxy başlık testi |
+| S-FU02-63 | AC-43 | Web `api/layout` eyleminde `no-store` satırı (DL-2) — r4 F-8 | proxy başlık testi |
+| S-FU02-64 | AC-43 | Web `api/bin/{locationId}` eyleminde `no-store` satırı (DL-4) — r4 F-8 | panel proxy başlık testi |
 
 **Sabotaj gerekmeyen zorunlu maddeler (gerekçe):**
 
@@ -969,6 +1109,8 @@ Paket onaylanmadan (künye `approved` / `ready-for-dev` + CT-APR-02 inceleme kay
 | AC-25 | kayıt maddesi (sürüm, kaynak, sha256, lisans dosyası) + sahip onayı (AA-19) |
 | AC-28 | işlev; seçimin çekirdeği eşlemedir ve S-FU02-24 ile korunur |
 | AC-38 | isteğe bağlı |
+| AC-12 (changelog satırı) | belge maddesi: kural 7 açıklaması CT adımının changelog'undadır (r4 F-6); şema bekçisi S-FU02-15 |
+| AC-42 (Gateway satırı) | canlı ölçüm; başlığın Gateway 5000'den geçtiği komut çıktısıyla (AC-15 turu) — denetleyici satırı S-FU02-61 ile korunur |
 
 Sıra: DL-1 → DL-2 → (DL-3 ‖ DL-4). DL-3 gecikirse DL-1 + DL-2 + DL-4 tablo ve panelle kendi başına canlıya çıkabilir (sahne yokken ekran
 tam çalışır — AC-26).
