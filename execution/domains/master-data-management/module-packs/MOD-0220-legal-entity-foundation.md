@@ -996,7 +996,17 @@ empty or `null` tenant id) ends the attempt and is retried with the gate closed,
 the next attempt", and the duplicate-key consequence reads "fail every attempt"; B.6 — a failed attempt is treated like
 a crash inside one process, and rows of marked tenants that read `DRAFT` are named as outside the gate (clarification).
 **Not changed:** B.3 (eligible rule), B.5 (command and handler), C (audit and receipt trace), E (count script), the
-one-time-per-tenant rule, markers, receipts, the release order other than steps 3 and 6, the DL-1 row and its E4. The
+one-time-per-tenant rule, markers, receipts, the release order other than steps 3 and 6, the DL-1 row and its E4.
+Review fixes (blind review of `161f02ed…`, KOŞULLU, K-1…K-3, D-1, D-3…D-9): no exception object in any gate or store
+log call, measured by a test-local logger provider, and the store's `transfer_failed` warning and `:59-60` comment
+added to the allowed changes (K-1); a `StartWait` timeout never opens the gate, measured by the new AC-T7 (e) with a
+`failCommand` block (K-2); the concurrent-variant case removed from AC-T14 (K-3); the G.1 reasons for rows 5–10
+corrected — 7–9 required (lost update), 6 only for Development's ordered mode, 5 and 10 the author's choice for the
+owner to confirm (D-1); recovery bounds tied to the gate's last Error line (D-3); the no-maintenance check waits
+`StartWait` and counts an unmarked tenant as a failed attempt (D-4); stale text in E, the precedent naming and the
+store comment (D-5); the GET-only sabotage probes suspend and create (D-6); meter ownership and no Error after dispose
+(D-7); release step 6 uses the Information line and a paused rollout (D-8); a middleware-before-authentication sabotage
+(D-9); and an O-6 line. The
 pack hash changes; neither the 2026-12-02 format revision nor this revision is approved: the code changes this revision
 asks for (§22.3.1 B.1, G and the paths above) are not authorized until a new CT-APR-02 review and a new CT-APR-01 row
 bound to this hash.
@@ -1050,7 +1060,10 @@ Allowed paths (rev 2026-11-19; `(new)` = file created by the WP):
 - `services/Diten.MdmService/src/Diten.MdmService.Application/Features/LegalEntity/Commands/BackfillLegacyLegalEntityApprovalStatusCommand.cs` (new)
 - `services/Diten.MdmService/src/Diten.MdmService.Application/Features/LegalEntity/Handlers/CommandHandlers/BackfillLegacyLegalEntityApprovalStatusHandler.cs` (new)
 - `services/Diten.MdmService/src/Diten.MdmService.Domain/Repositories/ILegalEntityApprovalStatusBackfillStore.cs` (new)
-- `services/Diten.MdmService/src/Diten.MdmService.Persistence/Repositories/LegalEntityApprovalStatusBackfillStore.cs` (new)
+- `services/Diten.MdmService/src/Diten.MdmService.Persistence/Repositories/LegalEntityApprovalStatusBackfillStore.cs` (new;
+  rev 2026-12-02b, two changes only: its `transfer_failed` warning (`:118-121`@a9735d9df, `LogWarning(exception, …)`)
+  drops the exception object and keeps only `exception.GetType().Name` as a template argument (G.4); the comment at
+  `:59-60` ("the start stops") reads "the attempt fails; the gate stays closed")
 - `services/Diten.MdmService/src/Diten.MdmService.Persistence/DependencyInjection.cs` (one scoped registration of the store;
   the store also writes the per-tenant completion marker in the new collection `mdm_maintenance_markers`, §22.3.1 B.4)
 - `services/Diten.MdmService/src/Diten.MdmService.Api/Services/LegalEntities/LegalEntityApprovalStatusBackfillRunner.cs` (new;
@@ -1201,9 +1214,13 @@ synchronous fail-closed step of rev 2026-11-19** — measured: it is the call at
 503, BL-598) turn red (MDM-0220-DL1 full suite, `docs/records/audits/2026-11/mdm-0220-dl1/full-suite-1` @44bcf9038), and
 the AC-T4 MDM WP part ("existing MdmService tests pass unchanged") cannot hold; owner decision
 `docs/records/decisions/2026-12/mdm-0220-startup-backfill-owner-decision-04.md` ("Açılsın, yalnız şirket araması
-beklesin"). Chosen: the first attempt at the place of precedent (i) but bounded in time and never thrown, the retry of
-precedent (ii) (`ProductStockBehaviourIndexInitializer.cs:7-19`: never fails the start, waits at most a bounded time,
-retries, logs and counts), the gate of G in front of the Legal Entity surface, and the audit of precedent (iii).
+beklesin"). Chosen: the first attempt at the place of precedent (i) but bounded in time and never thrown; the retry of the
+hosted-initializer pattern of precedent (ii) as MdmService has it today — named here by one file,
+`Api/Services/StockBehaviour/ProductStockBehaviourIndexInitializer.cs:7-19`@a9735d9df (which follows
+`ProductLegalEntityScopeProofIndexInitializer.cs`, the file precedent (ii) cites): never fails the start, waits at most a
+bounded time, retries, logs and counts — but **not** its log call, which passes the exception object
+(`ProductStockBehaviourIndexInitializer.cs:101-104`, `LogWarning(exception, …)`) and is not to be copied (G.4); the gate
+of G in front of the Legal Entity surface; and the audit of precedent (iii).
 
 1. **Where and when.** `Program.cs`, at the place of the rev 2026-11-19 call — after the one-shot command branches and
    before `app.UseSwagger()` (`Program.cs:623-631`@a9735d9df) — on **every** API-serving start (maintenance on or off):
@@ -1389,8 +1406,8 @@ touched. Tertiary: the runner's per-tenant log line and the count script (`aktar
     of **transfers**, not of rows — a row transferred again after the remedy of §22.5 step 8 counts twice (B.4).
   - Then one `TOPLAM` row summing every column (the script also reads `mdm_maintenance_markers` and the receipts
     collection, read-only), and `bos_kiracili` — eligible rows whose `TenantId` element is missing, `null` or the empty
-    Guid (B.2: a missing element is skipped by the runner, `null` and the empty Guid stop the start; all three stop the
-    release, exit 4).
+    Guid (B.2: a missing element is skipped by the runner, `null` and the empty Guid (rev 2026-12-02b: fail every
+    attempt; the gate stays closed); all three stop the release, exit 4).
 - List of the `dokunulmayan` companies per tenant: short code (`Code`), legal name, operational status, approval value —
   no internal id, no personal data.
 - Output: the table on screen and the same content in the `--out` JSON file. Never printed or written: the connection
@@ -1454,12 +1471,12 @@ handlers, the four product-scope files below, the repository, its interface and 
 | 2 | `GET /api/legal-entities/lookup` | reads Active rows | gated | `LegalEntitiesController.cs:32-38` → `GetLegalEntitiesLookupHandler.cs:21-22` → `ToLookupDto` (`LegalEntityModels.cs:251`) |
 | 3 | `GET /api/legal-entities/{id}` (detail) | reads one row | gated | `LegalEntitiesController.cs:40-46` → `GetLegalEntityByIdHandler.cs:18-21` → `ToDetailDto` |
 | 4 | `GET /api/legal-entities/{id}/lookup-validation` | reads one row | gated | `LegalEntitiesController.cs:48-54` → `ValidateLegalEntityReferenceHandler.cs:19-25` → `ToLookupDto`; the contract consumers' read point |
-| 5 | `POST /api/legal-entities` (create) | reads (code, parent), inserts | gated | `LegalEntitiesController.cs:56-62` → `CreateLegalEntityHandler.cs:20-39`; writes `APPROVED` itself (§22.3 item 4), gated because every Legal Entity write is (owner decision) and its 201 leads straight to reads 1–4 |
-| 6 | `PUT /api/legal-entities/{id}` (update) | reads, targeted CAS write | gated | `LegalEntitiesController.cs:64-70` → `UpdateLegalEntityHandler.cs:25-65` → `LegalEntityRepository.cs:33-87` (does not write `ApprovalStatus`); a write |
-| 7 | `PATCH /api/legal-entities/{id}/activate` | reads, whole-document replace | gated | `LegalEntitiesController.cs:72-78` → `ActivateLegalEntityHandler.cs:19-35` → `RepositoryBase.cs:40-52`: replaces the whole document with the typed value, so an absent element is persisted as `1` (`Draft`) outside any audit — the case B rejected |
-| 8 | `PATCH /api/legal-entities/{id}/suspend` | same | gated | `LegalEntitiesController.cs:80-86` → `SuspendLegalEntityHandler.cs:31` → `RepositoryBase.cs:40-52` |
-| 9 | `PATCH /api/legal-entities/{id}/archive` | same | gated | `LegalEntitiesController.cs:88-94` → `ArchiveLegalEntityHandler.cs:31` → `RepositoryBase.cs:40-52` |
-| 10 | `DELETE /api/legal-entities/{id}` | soft delete | gated | `LegalEntitiesController.cs:96-102` → `DeleteLegalEntityHandler.cs:18` → `RepositoryBase.cs:54-67` (sets `IsDeleted`, no `ApprovalStatus`); a write, and a row deleted in the window leaves the eligible set (B.3) un-transferred |
+| 5 | `POST /api/legal-entities` (create) | reads (code, parent), inserts | gated (author's choice, owner to confirm) | `LegalEntitiesController.cs:56-62` → `CreateLegalEntityHandler.cs:20-39`; writes `APPROVED` itself (§22.3 item 4), so decision 04's safety clause does not require the gate here; gated for one class-level attribute and a uniform Legal Entity surface |
+| 6 | `PUT /api/legal-entities/{id}` (update) | reads, targeted CAS write | gated (needed only in Development's ordered mode) | `LegalEntitiesController.cs:64-70` → `UpdateLegalEntityHandler.cs:25-65` → `LegalEntityRepository.cs:33-87`: does not write `ApprovalStatus` but bumps `Version`; in the ordered mode of B.4 (`MasterDataAtomicWrite.cs:57-66`, the write filtered by the read `Version`) an update between the store's read and its write gives `Stale` → `NOT_APPLICABLE` → the runner marks the tenant with the row still eligible → a permanent `DRAFT`. With transactions the server re-evaluates the eligible filter and the update is harmless |
+| 7 | `PATCH /api/legal-entities/{id}/activate` | reads, whole-document replace | gated (required) | `LegalEntitiesController.cs:72-78` → `ActivateLegalEntityHandler.cs:19-35` (on a non-Active row; an Active row → 409, `:29-31`) → `RepositoryBase.cs:40-52`: **lost update** — `UpdateAsync` replaces the whole document without a version condition, so a call that read the row before the transfer and writes after it puts `1` back over `3`; the tenant's marker is then written and the row reads `DRAFT` for ever (B.6). Needed for decision 04's safety clause ("no answer from un-backfilled data") |
+| 8 | `PATCH /api/legal-entities/{id}/suspend` | same | gated (required) | `LegalEntitiesController.cs:80-86` → `SuspendLegalEntityHandler.cs:31` → `RepositoryBase.cs:40-52`: the same lost update (an Active row read before the transfer, written after it) |
+| 9 | `PATCH /api/legal-entities/{id}/archive` | same | gated (required) | `LegalEntitiesController.cs:88-94` → `ArchiveLegalEntityHandler.cs:31` → `RepositoryBase.cs:40-52`: the same lost update |
+| 10 | `DELETE /api/legal-entities/{id}` | soft delete | gated (author's choice, owner to confirm) | `LegalEntitiesController.cs:96-102` → `DeleteLegalEntityHandler.cs:18` → `RepositoryBase.cs:54-67` (sets `IsDeleted`, no `ApprovalStatus`; a deleted row leaves the eligible set, B.3, and is invisible); decision 04's safety clause does not require the gate here; gated for one class-level attribute and a uniform Legal Entity surface |
 | 11 | `GET /api/legal-entities/lookups/{type}` | no Legal Entity row; static reference data | safe, not gated | `Api/Controllers/LegalEntityLookupsController.cs:14, 24-30` → `GetLegalEntityLookupQuery.cs:11-13` (`LegalEntityReferenceData`, no Mongo); the route `{legalEntityId:guid}` of 3–10 never matches it |
 | 12 | product scope candidates (and the product-abbreviation handlers that use them) | reads ids of Active rows | safe | `Application/Features/ProductLegalEntityScopes/ProductLegalEntityScopeCandidateFacade.cs:110-116` → `GetReferenceableByIdsAsync` (`LegalEntityRepository.cs:98-126`, filter `OperationalStatus == Active`); uses ids only; no `ApprovalStatus` anywhere in `Features/ProductLegalEntityScopes/**`; writes no Legal Entity |
 | 13 | product scope policy create | same | safe | `CreateProductLegalEntityScopePolicyHandler.cs:119`; ids only; writes the scope policy, not a Legal Entity |
@@ -1492,7 +1509,8 @@ handlers directly) and not in the repository (rows 12–15 are safe and would tu
 *G.3 Readiness model — per replica, in memory.* `LegalEntityApprovalBackfillGate` (new, singleton) holds one flag. It
 starts **closed** and is set **open** only (a) with maintenance on: when one `RunAsync` call returned without an
 exception — every candidate tenant transferred and marked, or already marked, at that run's listing; or (b) with
-maintenance off: when the read-only check of G.5 succeeds. It never closes again in the process. Why per replica and not
+maintenance off: when the read-only check of G.5 succeeds. It never closes again in the process. **A `StartWait`
+timeout never opens the gate**: it only lets the start go on with the gate closed while the attempt continues (AC-T7 (e)). Why per replica and not
 per tenant by marker: (1) a tenant with no legacy rows never gets a marker (B.2 marks only candidate tenants), so a
 marker gate would close such a tenant forever or need a per-request Mongo query on every Legal Entity request, which
 itself fails while Mongo is away; (2) a marker says the tenant's transfer was done once, not that this replica's run
@@ -1508,7 +1526,11 @@ failure: 5 s, then doubled each time — 5, 10, 20, 40, 80, 160 s — **capped a
 until one succeeds or `ApplicationStopping` is signalled. One attempt at a time per replica. Each attempt is one full
 `RunAsync` (it lists the candidate tenants again). A stop is not a failure (not counted, not logged as an error). Log
 lines, category `LegalEntityApprovalBackfillGate`, carrying no connection data, no company data and no exception
-message — only the exception's type name, because driver messages carry host names:
+text, because driver messages carry host names. **The gate passes no `Exception` object to any log call; only
+`exception.GetType().Name` as a template argument** (a logger provider that renders the exception would otherwise print
+its message and stack). The same rule binds the store's `transfer_failed` warning
+(`LegalEntityApprovalStatusBackfillStore.cs:118-121`@a9735d9df, today `LogWarning(exception, …)`; changed, §22.3). The
+precedent's log call (`ProductStockBehaviourIndexInitializer.cs:101-104`) passes the exception object and is not copied:
 
 - each failed attempt: Error — attempt number, exception type name, next delay, and that the Legal Entity endpoints
   answer 503 `LEGAL_ENTITY_APPROVAL_BACKFILL_PENDING`;
@@ -1516,8 +1538,9 @@ message — only the exception's type name, because driver messages carry host n
 - success: Information — the attempt number and that the Legal Entity endpoints are open;
 - the runner's per-tenant lines (B.2) unchanged.
 
-Meter `Diten.MdmService.LegalEntities`, instruments of a meter the gate instance owns (not a static meter as in the
-precedent, so two hosts in one test process never share a value): `mdm.legal_entity.approval_backfill_pending`
+Meter `Diten.MdmService.LegalEntities`, instruments of a meter the gate instance owns — created through `IMeterFactory`,
+or created by the gate and disposed in its `Dispose` (not a static meter as in the precedent, so two hosts in one test
+process never share a value): `mdm.legal_entity.approval_backfill_pending`
 (observable gauge, 1 while the gate is closed, 0 after); `mdm.legal_entity.approval_backfill_attempt_failed` (counter,
 tag `error` = exception type name); `mdm.legal_entity.approval_backfill_completed` (counter, 1 per process when the
 gate opens); `mdm.legal_entity.approval_backfill_refused` (counter, one per 503 the filter answers).
@@ -1531,7 +1554,10 @@ gate opens); `mdm.legal_entity.approval_backfill_refused` (counter, one per 503 
 - Development no-maintenance mode (`RunStartupMaintenance` false, `ApiStartupExecutionMode.cs:40-48`): the backfill does
   not run and nothing is written (rev 2026-11-19 unchanged). The gate runs, on the same schedule as G.4, a **read-only
   check** with existing store members — `GetCandidateTenantsAsync`, then `MarkerExistsAsync` per candidate tenant — and
-  opens iff there is no candidate tenant without a marker. So that mode serves the Legal Entity surface only where the
+  opens iff there is no candidate tenant without a marker. `StartAsync` waits for the first check at most `StartWait`, as
+  for the first attempt. A check that finds an unmarked candidate tenant is a **failed attempt**: a Warning line (count of
+  such tenants, next delay), the failed-attempt counter with tag `error=UnmarkedCandidateTenant`, and the G.4 back-off; a
+  check that throws is a failed attempt as in G.4. So that mode serves the Legal Entity surface only where the
   transfer is already done (for example shared development data a normal start transferred) and never serves an
   un-backfilled row; a gate closed for ever in that mode was not chosen, because it would disable the Legal Entity
   pages there even on fully transferred data. Rows of marked tenants that read `DRAFT` are B.6 rows (B.6 last sentence).
@@ -1674,23 +1700,35 @@ red, reverted, and the red result is recorded in the MDM WP evidence.
   absent, `Version` 0), no row was created, no receipt and no marker exists, and the recording audit forwarder holds no
   user-command forward. A request without a token → 401 and one without the permission → 403 (not 503). Not gated:
   `/health` → 200, `GET /api/legal-entities/lookups/legal-form` → 200, and one non-Legal-Entity data endpoint (a product
-  master item read) answers anything but the gate's code. Then the validator is removed (`collMod`) → within 30 s the
-  gate opens: `lookup-validation` → 200 `APPROVED`, `/lookup` item `APPROVED`, exactly one receipt for the row.
+  master item read) answers anything but the gate's code. Then the validator is removed (`collMod`) → within the delay
+  named in the gate's last Error line + 10 s the gate opens: `lookup-validation` → 200 `APPROVED`, `/lookup` item `APPROVED`, exactly one receipt for the row.
   (c) **Mongo away at start:** `Bl598IndexReadinessTests.cs:254` (`Bl598_Fix2_The_store_built_by_the_container_logs_a_failed_preparation`)
   and `:313` (`Bl598_With_Mongo_away_the_S4_read_and_a_policy_write_answer_a_coded_503_not_a_500`) pass with the file
   unchanged (`git diff <main base> -- <that file>` empty). A new test builds a variant whose `IMongoClient` /
   `IMongoDatabase` point at a test-local loopback TCP forwarder (`directConnection=true`, server-selection timeout ≤ 2 s)
   that refuses connections, with row 1 seeded on the host's own mongod in a fresh tenant: the variant opens within
   `StartWait` + 5 s; `lookup-validation` for the row → 503 `LEGAL_ENTITY_APPROVAL_BACKFILL_PENDING`; `/health` → 200.
-  (d) **Mongo returns:** the forwarder starts forwarding to the host's throwaway mongod → within 30 s the variant's
-  `lookup-validation` for the row → 200 `APPROVED`, the row's element is 3 with one receipt, and the tenant's marker exists.
+  (d) **Mongo returns:** the forwarder starts forwarding to the host's throwaway mongod → within the delay named in the
+  gate's last Error line + 10 s the variant's `lookup-validation` for the row → 200 `APPROVED`, the row's element is 3
+  with one receipt, and the tenant's marker exists.
+  (e) **First attempt still running at `StartWait` (review K-2):** the same seed in a derived host; before the host is
+  built, a `failCommand` fail point is set on that host's own mongod (test commands are enabled there,
+  `MdmHttpHost.cs:139`): `mode {times: 1}`, `data {failCommands: ["distinct"], blockConnection: true, blockTimeMS: 15000}`
+  — the store's candidate-tenant `Distinct` (§22.3.1 B.4) waits 15 s and then succeeds. The host opens after about
+  `StartWait` (10 s, not before it and well before 15 s) and logs the gate's Warning line (G.4); while the command is
+  blocked `lookup-validation` for the row → 503 `LEGAL_ENTITY_APPROVAL_BACKFILL_PENDING`; after the attempt ends → 200
+  `APPROVED`, and no failed attempt is counted.
   Sabotage: (a) the filter attribute removed from `LegalEntitiesController` → (b) answers 200 `DRAFT` → red; (b) the
-  filter lets non-GET requests through → (b)'s activate writes `ApprovalStatus 1` and `Version 1` → red; (c) the gate
+  filter lets non-GET requests through → (b)'s suspend writes `ApprovalStatus 1` and `Version 1` and its create inserts
+  a row → red (activate is not the probe: the seeded row is Active, so activate answers 409,
+  `ActivateLegalEntityHandler.cs:27-31`); (c) the gate
   opened when the first attempt ends whatever its outcome → (b) answers 200 `DRAFT` → red; (d) `StartAsync` rethrows the
   attempt's exception (the rev 2026-11-19 fail-closed) → (b) and (c), including the two Bl598 tests, fail to build the
   host → red; (e) the retry removed (one attempt only) → (b)'s last step and (d) stay 503 → red; (f) the gate started
   through `AddHostedService` instead of `Program.cs` → `MdmHttpHost` removes it (`MdmHttpHost.cs:270-274`) → (a) answers
-  503 → red.
+  503 → red; (g) the gate moved to a middleware before `UseAuthentication` → (b)'s 401 / 403 cases answer 503 → red
+  (review D-9); (h) the gate opened when `StartWait` elapses → (e) answers 200 `DRAFT` while the command is blocked →
+  red (review K-2).
 - [ ] AC-T8 (zorunlu) — Audit through the real MediatR pipeline with a recording `IPlatformAuditForwarder`: exactly one
   forward per transfer (a row transferred again in AC-T11 forwards again) — `RequestType BackfillLegacyLegalEntityApprovalStatusCommand`, `Category MasterData`,
   `Operation Update`, `EntityType LegalEntity`, `SourceModule legal-entity`, `EntityId` = row id, `TenantId` = row tenant,
@@ -1768,26 +1806,34 @@ red, reverted, and the red result is recorded in the MDM WP evidence.
 - [ ] AC-T14 (zorunlu) — The start is never stopped; retry, logs, counters and the no-maintenance mode (rev 2026-12-02b;
   §22.3.1 B.1, G.3–G.5). (a) **Back-off:** a unit test of `RetryDelay(n)`: n = 1…8 → 5, 10, 20, 40, 80, 160, 300,
   300 s, and n = 50 → 300 s (no overflow). (b) **No attempt limit:** in AC-T7 (b)'s derived host the server-side failure
-  is kept until at least three failed attempts are counted, then removed → the gate opens on a later attempt. (c) **Logs:**
-  for each failed attempt exactly one Error entry of category `LegalEntityApprovalBackfillGate` names the attempt number,
-  the exception type name and the next delay; no entry of that category contains the forwarder's port number (AC-T7 (c))
-  or an exception message; on success one Information entry. (d) **Counters** (a `MeterListener` on the gate's meter):
+  is kept until at least three failed attempts are counted, then removed → the gate opens on a later attempt. (c) **Logs
+  (review K-1):** for each failed attempt exactly one Error entry of category `LegalEntityApprovalBackfillGate` names the
+  attempt number, the exception type name and the next delay; on success one Information entry. A test-local
+  `ILoggerProvider`, registered in the derived host or variant (the host's `LogSink` stores only the formatter's output,
+  `MdmHttpHost.cs:529-533`), records the `exception` argument of every call: every entry of the categories
+  `LegalEntityApprovalBackfillGate` and `LegalEntityApprovalStatusBackfillStore` has `exception == null` (AC-T7 (b)'s
+  receipt failure goes through the store's `transfer_failed` warning), and no rendered entry of those categories contains
+  the forwarder's port number (AC-T7 (c)) or an exception message. (d) **Counters** (a `MeterListener` on the gate's meter):
   `mdm.legal_entity.approval_backfill_attempt_failed` +1 per failed attempt with tag `error` = the exception type name;
   `mdm.legal_entity.approval_backfill_pending` 1 while closed and 0 after; `mdm.legal_entity.approval_backfill_completed`
   1 after the gate opens; `mdm.legal_entity.approval_backfill_refused` +1 per 503 the filter answered; disposing a host
-  whose gate is closed adds no failed attempt. (e) **No-maintenance mode** (`--serve-api-without-startup-maintenance`,
+  whose gate is closed adds no failed attempt and no Error line of the gate's category after the dispose (review D-7).
+  (e) **No-maintenance mode** (`--serve-api-without-startup-maintenance`,
   child process as in `LegalEntityApprovalBackfillNoMaintenanceModeTests.cs`@a9735d9df, with a token made from the child's
   own JWT settings): with AC-T6 row 1 seeded in an unmarked tenant, the process becomes healthy, `lookup-validation` for
   the row → 503 `LEGAL_ENTITY_APPROVAL_BACKFILL_PENDING`, and the element stays absent, `Version` 0, no receipt and no
   marker (the rev 2026-11-19 assertions kept); with the same row stored as `ApprovalStatus 3` and its tenant's marker
-  present (as after a normal run) → `lookup-validation` → 200 `APPROVED`. (f) **Several replicas** (information, not a
-  sabotage target, because its outcome depends on timing): two variants of one host (`MdmHttpHost.Variant`, one
-  database), built at the same time after the AC-T6 seed in fresh tenants, both open their gates, and each eligible row
-  has exactly one receipt. Sabotage: (a) the cap removed → n = 7 gives 320 s →
-  red; (b) the doubling replaced by a constant → n = 2 gives 5 s → red; (c) the exception's message written into the log
-  line → (c) red; (d) the failed-attempt counter not incremented → (d) red; (e) the no-maintenance gate opened without the
-  read-only check → (e)'s first case answers 200 `DRAFT` → red; (f) the read-only check replaced by `RunAsync` → (e)'s
-  element is present → red.
+  present (as after a normal run) → `lookup-validation` → 200 `APPROVED`. In the first case the child's output carries
+  the gate's Warning line for the unmarked tenant (review D-4); in process, the gate's check run against the real store
+  on a test mongod with the same seed counts one failed attempt with tag `error=UnmarkedCandidateTenant` and keeps the
+  gate closed. Concurrency of several replicas is measured by AC-T13's two runners; no concurrent-variant test is
+  written (`MdmHttpHost.Variant` sets and restores process environment variables, `MdmHttpHost.cs:365-382`, and is not
+  safe to call in parallel — review K-3). Sabotage: (a) the cap removed → n = 7 gives 320 s → red; (b) the doubling
+  replaced by a constant → n = 2 gives 5 s → red; (c) `LogError(exception, …)` in the gate, or the store's
+  `LogWarning(exception, …)` kept → (c) red; (d) the exception's message written into the log line → (c) red; (e) the
+  failed-attempt counter not incremented → (d) red; (f) the no-maintenance gate opened without the read-only check →
+  (e)'s first case answers 200 `DRAFT` → red; (g) the read-only check replaced by `RunAsync` → (e)'s element is present
+  → red.
 
 ### 22.5 Delivery
 
@@ -1861,8 +1907,11 @@ red, reverted, and the red result is recorded in the MDM WP evidence.
      until its gate opens the ten Legal Entity paths of G.1 answer 503 `LEGAL_ENTITY_APPROVAL_BACKFILL_PENDING`. Each
      replica runs its own backfill; the gate of one replica does not open because another finished. **Old copies are
      closed only after every new replica's gate is open** — the person who runs the release checks, per new replica, the
-     gauge `mdm.legal_entity.approval_backfill_pending` = 0 or the gate's success log line (§22.3.1 G.4) — so that during
-     the rollout a Legal Entity request can still be answered by an old copy. A new replica whose gate stays closed
+     gate's success Information line (§22.3.1 G.4) as the primary check (the gauge `mdm.legal_entity.approval_backfill_pending`
+     = 0 only through `dotnet-counters`, because MdmService has no metrics exporter); the rollout is **paused**, keeping
+     the old copies, until every replica's line is seen, so that during the rollout a Legal Entity request can still be
+     answered by an old copy. If the deployment tool cannot pause a rollout, O-7 is decided before that environment's
+     release. A new replica whose gate stays closed
      (its failed-attempt log lines and counter say why) stops the release in that environment; the CT reports to the
      owner.
   7. After every old copy is closed, the count runs again with `--verify`. Required: every `aktarilacak_*` = 0, and
@@ -1903,6 +1952,8 @@ red, reverted, and the red result is recorded in the MDM WP evidence.
     synchronous `LegalEntityOperationalStatusMigration` in `AddPersistence` (by code reading, not run; §22.3.1 G.6),
     before the gate exists; BL-598's tests do not reach that call. Whether "the service opens without Mongo" (owner
     decision 04, Karar 1) must also hold there is the owner's decision; changing it is outside this WP's allowed paths.
+    Karar 1 holds as the BL-598 tests define it; a real process with Mongo away still fails at the pre-DL-1
+    `LegalEntityOperationalStatusMigration` in `AddPersistence` — separate job, owner to confirm at approval.
   - O-7 (rev 2026-12-02b) — Whether the deployment's readiness probe (load balancer, orchestrator) should wait for the
     gate, so that no request is routed to a replica whose Legal Entity surface still answers 503: `/health` is not
     changed by this WP (owner decision 04: other endpoints are not affected); owner: MDM domain owner with the person who
