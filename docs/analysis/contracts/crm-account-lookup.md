@@ -5,7 +5,7 @@
     x-status       : FROZEN 1.1.0 (2026-11-27, commercial-suite sahibi Beste) — U-1 (§2) ve U-3 (§2a) 1.0.0'da
                      (2026-11-05), U-4 (§2b) 1.1.0'da donmuştur; değişiklik yalnız yeni sürümle ve yalnız ekleme (§10).
                      U-2 bölümü (§3) DL-2 ile (MOD-0120 O-10) 1.x içinde ayrıca dondurulur; o güne kadar bağlayıcı taslaktır.
-                     U-4'ün kodu DL-3'tedir (x-implemented); bu dosyanın PR'ı DL-3 main'e girdikten sonra birleşir
+                     U-4'ün kodu main'dedir (DL-3, PR #476, merge 170cc09a2; x-implemented)
     x-gates        : pack eki onayı PR #372 (merge 1e5aad3ff; pack sha256 2840220b…); DL-1 CT K13 kabulü 2026-11-05
                      (WP-0149-AR-DL1 + FIX-1, CT bağımsız sabotajları kırmızı); DL-1 main'de PR #377 (merge 38f7ea08d).
                      1.1.0: pack §32 onayı PR #421 (merge 5b95e90ab; pack sha256 8749bc2a…, CT-APR-01 2026-11-13, onaylayan
@@ -33,9 +33,10 @@
                      satır numaraları bu sürümdendir
     x-implemented  : U-1, U-3 — origin/main 38f7ea08d: `AccountController.cs` (`lookup`, `{accountId:guid}/lookup-validation`),
                      `Api/Filters/RequireTokenTenantAttribute.cs` (K-11), `Application/Features/Account/AccountLookupContract.cs`;
-                     U-2 yok (DL-2). U-4 — `feature/crm/wp-0149-shipto-dl3` c8cc4f34e (7dade1db6 DL-3: `AccountController.cs`
+                     U-2 yok (DL-2). U-4 — origin/main 170cc09a2 (PR #476; 7dade1db6 DL-3: `AccountController.cs`
                      `{accountId:guid}/ship-to`, `GetAccountShipToQuery` / `GetAccountShipToHandler`, `AccountLookupContract.ToShipTo`;
-                     c8cc4f34e DL-3b: `CrmManifestProvider.cs` `crm.account-ship-to.read`); main'e girişi DL-3 PR'ı ile
+                     c8cc4f34e DL-3b: `CrmManifestProvider.cs` `crm.account-ship-to.read`; c3ab2776a Rol İzinleri satır adı
+                     `Perm.Entity.ACCOUNTSHIPTO` 7 dilde)
     x-draft        : docs/analysis/contracts/drafts/crm-account-lookup-validation-v1.0-proposal.md @ sha256
                      ec5a10625d0662f4a84bc73dfd799eb7e80ab4b2c8643319d6b786fc1d14b8b0 (değişmedi; onaylı paket ve MOD-0120
                      kabulü ona bağlı). Bu dosya o metindir; yalnız başlık, künye, bu giriş paragrafı, §7'de iki cümle,
@@ -44,7 +45,7 @@
                      fb75840983bac16b01bcd366e563dd918ae68df1e3261618c98a402f477e363b — §2 → §2b, §4 → §5b, §6 → §9 (S- satırları),
                      §5 → §10; taslağın §5 "donmada işleniş" listesiyle işlendi
 
-U-1 ve U-3 yazıldı ve main'de (38f7ea08d); U-4 yazıldı (DL-3, c8cc4f34e); U-2 yazılmadı (DL-2). Bu dosya pack eklerinin
+U-1 ve U-3 yazıldı ve main'de (38f7ea08d); U-4 yazıldı ve main'de (DL-3, PR #476, 170cc09a2); U-2 yazılmadı (DL-2). Bu dosya pack eklerinin
 (§30, §32) dondurulmuş sözleşme hâlidir.
 
 Ölçülen kaynaklar (satır numaraları numaralı okumadan, @4dbcd67a8; aşağıdaki dosyalar bf3b0cd57'den beri yalnız
