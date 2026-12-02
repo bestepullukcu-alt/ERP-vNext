@@ -94,8 +94,25 @@ public sealed class SupplierEligibilityContractTests
         Assert.Equal("LEGAL_ENTITY_LOOKUP_FORBIDDEN", SupplierEligibilityClient.ReadErrorCode(SupplierEligibilityContract.LegalEntityLookupForbidden().ToJsonString()));
         Assert.Equal("DEPENDENCY_UNAVAILABLE", SupplierEligibilityClient.ReadErrorCode(SupplierEligibilityContract.DependencyUnavailable().ToJsonString()));
 
-        // Not the contract's shape: no code is read from anywhere else.
-        Assert.Null(SupplierEligibilityClient.ReadErrorCode("""{"isSuccessful":false,"errors":["UNKNOWN_SUPPLIER"]}"""));
+        // MOD-0140's envelope (owner decision 2026-11-17 "zarf ↔ sözleşme"): a failed envelope's code is errors[0].
+        Assert.Equal("UNKNOWN_SUPPLIER", SupplierEligibilityClient.ReadErrorCode("""{"data":null,"statusCode":404,"isSuccessful":false,"errors":["UNKNOWN_SUPPLIER"]}"""));
+        Assert.Equal("UNKNOWN_SUPPLIER", SupplierEligibilityClient.ReadErrorCode("""{"data":null,"statusCode":404,"isSuccessful":false,"errors":[{"code":"UNKNOWN_SUPPLIER"}]}"""));
+        // … and the envelope's data is the SupplierEligibility only when isSuccessful is true.
+        var enveloped = new System.Text.Json.Nodes.JsonObject
+        {
+            ["data"] = SupplierEligibilityContract.EligibilityExample(),
+            ["statusCode"] = 200,
+            ["isSuccessful"] = true,
+            ["errors"] = new System.Text.Json.Nodes.JsonArray()
+        };
+        Assert.Equal("SUP-2001", SupplierEligibilityClient.ReadEligibility(enveloped.ToJsonString())?.SupplierId);
+        enveloped["isSuccessful"] = false;
+        Assert.Null(SupplierEligibilityClient.ReadEligibility(enveloped.ToJsonString()));
+
+        // Neither shape: no code is read from anywhere else.
+        Assert.Null(SupplierEligibilityClient.ReadErrorCode("""{"errors":["UNKNOWN_SUPPLIER"]}"""));
+        Assert.Null(SupplierEligibilityClient.ReadErrorCode("""{"isSuccessful":true,"errors":["UNKNOWN_SUPPLIER"]}"""));
+        Assert.Null(SupplierEligibilityClient.ReadErrorCode("""{"isSuccessful":false,"errors":[]}"""));
         Assert.Null(SupplierEligibilityClient.ReadErrorCode("""{"code":"UNKNOWN_SUPPLIER"}"""));
         Assert.Null(SupplierEligibilityClient.ReadErrorCode("not json"));
     }
