@@ -51,7 +51,9 @@
   İngilizce harfler (a–z, A–Z), rakamlar, boşluk ve `. _ - ( ) + , ' &` bulunabilir; Türkçe harf de geçmez (bir adın tek yazımı olsun diye;
   diğer birimin adlandırma kuralı da böyledir). Listede olmayan bir karakter taşıyan, boş olan, başında ya da sonunda boşluk bulunan ya da sır
   biçimi taşıyan ad (yolun bütününe ve her klasör adına ayrı bakılır) kullanılmaz: dosya "ad kullanılamıyor" diye bildirilir ve okunmaz, öyle
-  adlı paket "AD KULLANILAMIYOR" çıkar ve altındaki hiçbir şey listelenmez, açılmaz; adını kişi düzeltir (IB9). Listede olmayan karakter
+  adlı paket "AD KULLANILAMIYOR" çıkar ve altındaki hiçbir şey listelenmez, açılmaz (`list`, `check`, `scan`); `verify` öyle bir yolu
+  dosyayı açmadan geri çevirir; adını kişi düzeltir (IB9). Tek istisna `find`'dır: aradığı özeti tanıyabilmek için adı kullanılamayan
+  dosyanın da özetini alır, ama onu "BULUNDU" diye vermez (`RET`, IB13). Listede olmayan karakter
   çıktıya `?` olarak yazılır: hiçbir ad bir satırı taklit edemez. Ad, diskte yazıldığı gibi sorulur: dosya sisteminin başka bir yazımı da
   (büyük-küçük harf, bileşince harfe dönen karakter) kabul ettiği yerde o yazımla verilen ad "yok" sayılır. Sembolik bağlantı (dosya sistemindeki kısayol) bildirilir, izlenmez; listelendikten sonra bağlantıyla değiştirilen klasör de
   izlenmez: her dosya değişim kökünden başlayarak klasör klasör, bağlantı izlemeden açılır (`in/` ve `own/` da öteki klasörler

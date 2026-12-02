@@ -1433,6 +1433,23 @@ class ExactnessTests(InboxCase):
             self.assertEqual(code, 1, name)
             self.assertTrue(text.startswith("RET · paket adı kullanılamıyor"), text)
 
+    def test_find_alone_hashes_a_file_under_a_package_name_that_cannot_be_used(self):
+        # the stated exception: `find` has to hash a file to know it; it never hands such a name back as found
+        content = INTERNAL + "adı kullanılamayan paketin içinde\n"
+        self.root.put("teslim#1/belge.md", content)
+        code, text = self.root.run("find", sha(content))
+        self.assertEqual(code, 1)
+        self.assertTrue(text.startswith("RET · bulunan dosyanın adı kullanılamıyor: in/teslim?1/belge.md"), text)
+        self.assertNotIn("BULUNDU", text)
+        self.assertNotIn("yol:", text)
+        for command in ("check", "scan"):      # the two that would read it refuse the name before anything is opened
+            code, text = self.root.run(command, "teslim#1")
+            self.assertEqual(code, 1, command)
+            self.assertTrue(text.startswith("RET · paket adı kullanılamıyor"), text)
+        code, text = self.root.run("verify", "in/teslim#1/belge.md", sha(content))
+        self.assertEqual(code, 1)
+        self.assertTrue(text.startswith("RET · yol kullanılamıyor"), text)
+
     def test_find_prints_no_path_that_could_not_be_printed_exactly(self):
         for folder in (self.token(), "kok\u200bx"):
             root = Root(os.path.join(self._tmp.name, "ust", folder))

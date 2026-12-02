@@ -27,8 +27,10 @@ Names. A folder or file name under the exchange root may hold only the letters a
 and . _ - ( ) + , ' & (NAME_ALLOWED). No letter outside ASCII: a name then has one spelling, and the other unit's
 naming rule asks for the same. A name with any other character, an empty name, a blank at either end of a folder or
 file name, or the shape of a secret (asked of the path and of every folder name in it, as written and composed) is
-not used: such a file is reported and not read, nothing under such a package name is listed or opened, and such a
-package is not a package; the person renames it. A character outside the list is printed as "?", so no row can be
+not used: `list`, `check` and `scan` report such a file and do not read it, list and open nothing under such a
+package name, and such a package is not a package; `verify` refuses such a path before it opens the file; the person
+renames it. `find` alone also hashes a file whose name cannot be used (a file has to be hashed to be known); it says
+BULUNDU only under a name that can be used. A character outside the list is printed as "?", so no row can be
 forged by a name. A name is asked for exactly as the disk spells it: where the file system would also answer to
 another spelling (another case, a character that composes to a letter), that spelling names nothing.
 Every file is opened from the exchange root down, folder by folder, none through a link: in/ and own/ are folders
