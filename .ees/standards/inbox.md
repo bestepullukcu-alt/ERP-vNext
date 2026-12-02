@@ -47,7 +47,7 @@
   sekiz bayt okunur, başka hiçbir şey; adı kullanılamayan dosyada bu da yapılmaz, o dosya "ad kullanılamıyor" diye bildirilir). Böyle dosya bütünüyle atlanır: özeti alınmaz, denetlenmez, taranmaz, kayda
   girmez; hiçbir ajan açmaz. `check` ve `scan` kaç tane atladığını yazar. Klasör hiç atlanmaz; noktayla
   başlayan başka her ad öteki dosyalar gibidir: özeti alınır, denetlenir, taranır. Noktayla başlayan paket adı "NOKTALI
-  AD" çıkar. 500 dosyayı aşan paket hiç okunmaz. Ad izin listesine bağlıdır: klasör ve dosya adında yalnız
+  AD" çıkar. 500 dosyayı aşan paket okunmaz: hiçbir dosyasının özeti alınmaz, sınıf satırına bakılmaz, taranmaz (tek istisna, listeleme sırasında adı `.DS_Store`, `.localized` olan ya da `._` ile başlayan dosyaya yukarıdaki sekiz baytlık bakıştır). Ad izin listesine bağlıdır: klasör ve dosya adında yalnız
   İngilizce harfler (a–z, A–Z), rakamlar, boşluk ve `. _ - ( ) + , ' &` bulunabilir; Türkçe harf de geçmez (bir adın tek yazımı olsun diye;
   diğer birimin adlandırma kuralı da böyledir). Listede olmayan bir karakter taşıyan, boş olan, başında ya da sonunda boşluk bulunan ya da sır
   biçimi taşıyan ad (yolun bütününe ve her klasör adına ayrı bakılır) kullanılmaz: dosya "ad kullanılamıyor" diye bildirilir ve okunmaz, öyle
@@ -117,9 +117,9 @@
   "görüldü" ikisine birden bağlıdır (ad birebir karşılaştırılır; girdi, satır sonu karakteriyle (LF) biten bir satırdır; LF'den hemen önceki tek satır başı karakteri (CR) satırdan sayılmaz; son LF'den sonra kalan metin girdi değildir; alanların iki ucunda yalnız boşluk karakteri sayılmaz); aynı dosyalar başka adla gelirse yeni pakettir. — *Bu girdi paketi "görüldü" yapar;
   yazılmayan paket her açılışta yeni görünür.*
 - **IB13.** Aracın çıkış kodu: 0 temiz · 1 geçmeyen var (satırlar nedenini yazar) · 2 ayar ya da kullanım hatası
-  (bozuk SHA-256, paket adı ya da yol; değişim kökü ya da `in/` yoksa, ya da sır tarama aracı yüklenemezse her komut:
+  (bozuk SHA-256, paket adı ya da yol; kayıt klasörü, değişim kökü ya da `in/` yoksa, ya da sır tarama aracı yüklenemezse her komut:
   ad sır biçimi için denetlenemez); olmayan, kullanılamayan ya da 80 karakteri aşan
-  adlı paket 1'dir (biçimi bozuk ad, yani boş ad, içinde eğik çizgi ya da başında nokta olan ad 2'dir); var olamayacak bir değişim kökü (örneğin adı çok uzun) de ayar hatasıdır. `list`, paket olmayan çocuk (zip,
+  adlı paket 1'dir (biçimi bozuk ad, yani boş ad, içinde eğik çizgi ya da başında nokta olan ad 2'dir); var olamayacak bir değişim kökü ya da kayıt klasörü (örneğin adı çok uzun) de her komutta ayar hatasıdır. `list`, paket olmayan çocuk (zip,
   sembolik bağlantı, boş klasör, uzun ad, sınırı aşan) varsa 1 döner. Satır başları: `list`te `YENİ`, `GÖRÜLDÜ`, `ZİP`,
   `BAĞLANTI`, `TÜR DIŞI`, `BOŞ`, `NOKTALI AD`, `UZUN AD`, `AD KULLANILAMIYOR`, `SINIR`; `check` ve `scan`de `dosya ·` bir dosyanın satırı (liste sonucu:
   tuttu, uymuyor, listede yok, eksik, manifest yok, liste dosyası, okunamadı; sınıf sonucu: Internal, Public, uygun değil,

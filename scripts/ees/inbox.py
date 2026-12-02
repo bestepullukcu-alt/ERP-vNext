@@ -92,7 +92,8 @@ Every row about a file starts with `dosya · `; the count line starts with `pake
 `tarama · `, and both carry the package name as their LAST field (`ad: <name>`): no name can come before a result.
 
 Exit codes: 0 clean; 1 something did not pass (the lines say what); 2 usage or configuration error (a malformed
-SHA-256, package name or path included; the secret detectors missing: without them no name could be checked for the
+SHA-256, package name or path included; a record folder or an exchange root that is missing or cannot exist, for
+every command; the secret detectors missing: without them no name could be checked for the
 shape of a secret, so no command runs). Malformed means the form: an empty name, a slash in a package name, a
 leading dot, an absolute path. A name of the right form that cannot be used, that names nothing or that is too long
 is refused with 1, and so is a file that could not be read. A usage error names no argument: what could not be read
@@ -695,15 +696,22 @@ def package_names(inbox):
                                        entry.name)))
 
 
-def seen_fingerprints(records):
-    """(package name, first 12) pairs of the `plan: · gelen · ...` entries; a missing record means nothing was
-    handled yet."""
+def records_of(records):
+    """The record folder, which must exist for EVERY command: the tower sets it up before any document is looked
+    at, and a settings file that names no usable record folder is not a setting to work from."""
     try:
         kept = Path(records).is_dir()
-    except OSError:
+    except OSError:      # a folder that cannot exist (a name too long) is missing like any other
         kept = False
     if not kept:
         raise ConfigError("kayıt klasörü yok; önce kule açılmalı (/ees-ct)")
+    return Path(records)
+
+
+def seen_fingerprints(records):
+    """(package name, first 12) pairs of the `plan: · gelen · ...` entries; a missing record means nothing was
+    handled yet."""
+    records_of(records)
     text = text_of(Path(records) / "lanes" / "plan.md", MAX_BYTES)
     if text is None:
         return set()
@@ -1100,6 +1108,7 @@ def main(argv=None, out=None):
     try:
         args = parser.parse_args(argv)
         records, root = read_config(args.paths)
+        records_of(records)   # every command needs the two folders of the settings file, not only `list`
         detectors()   # every command prints names; none runs without the check for the shape of a secret
         if args.command == "list":
             return cmd_list(records, root, out)

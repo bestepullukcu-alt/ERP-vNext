@@ -1527,9 +1527,19 @@ class ExactnessTests(InboxCase):
             self.assertTrue(text.startswith("AYAR · gelen klasörü yok"), text)
         long_records = "/tmp/" + "b" * 300 + "/records"
         self.root.paths.write_text(f"{long_records}\n{self.root.base / 'private'}\n{self.root.exchange}\n", encoding="utf-8")
-        code, text = self.root.run("list")
-        self.assertEqual(code, 2)
-        self.assertTrue(text.startswith("AYAR · kayıt klasörü yok"), text)
+        self.root.put("teslim-1/belge.md", INTERNAL)
+        commands = (("list",), ("check", "teslim-1"), ("scan", "teslim-1"), ("find", sha(INTERNAL)),
+                    ("verify", "in/teslim-1/belge.md", sha(INTERNAL)))
+        for argv in commands:      # every command, not only the one that reads the record
+            code, text = self.root.run(*argv)
+            self.assertEqual(code, 2, argv)
+            self.assertTrue(text.startswith("AYAR · kayıt klasörü yok"), text)
+        missing = self.root.base / "yok-kayit"
+        self.root.paths.write_text(f"{missing}\n{self.root.base / 'private'}\n{self.root.exchange}\n", encoding="utf-8")
+        for argv in commands:
+            code, text = self.root.run(*argv)
+            self.assertEqual(code, 2, argv)
+            self.assertTrue(text.startswith("AYAR · kayıt klasörü yok"), text)
 
     def test_the_settings_file_is_split_at_line_feeds_only(self):
         odd = self.root.base / ("kok" + chr(0x2028) + "x")
@@ -1554,6 +1564,24 @@ class ExactnessTests(InboxCase):
         self.assertNotIn("UYMUYOR", text)
         self.assertEqual(real(inbox.Under(str(self.root.exchange), "in/teslim-1/belge.md"))[0], sha(INTERNAL))
         self.assertTrue(target.exists())
+
+    def test_a_package_over_the_file_cap_is_not_read_but_for_the_eight_bytes_of_a_leftover_name(self):
+        for at in range(inbox.MAX_FILES):
+            self.root.put(f"cok/f{at:03d}.md", INTERNAL)
+        self.root.put("cok/._rapor.md", INTERNAL)      # an ordinary text under a leftover's name
+        opened = []
+        real = inbox.read_regular
+
+        def spy(path, limit):
+            opened.append((str(path).rsplit("/", 1)[-1], limit))
+            return real(path, limit)
+
+        with unittest.mock.patch.object(inbox, "read_regular", spy), \
+                unittest.mock.patch.object(inbox, "measured", side_effect=AssertionError("no file is measured")):
+            code, text = self.root.run("check", "cok")
+        self.assertEqual(code, 1)
+        self.assertIn("sınır · 500 dosyadan çok; paket okunmadı", text)
+        self.assertEqual(opened, [("._rapor.md", inbox.NOISE_BYTES - 1)])
 
     def test_the_two_folders_are_spelled_in_and_own_exactly(self):
         content = INTERNAL + "own altında\n"

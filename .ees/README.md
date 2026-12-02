@@ -52,7 +52,7 @@ Bayt sayıları bu yazıda `wc -c` ile ölçüldü; sınırın 100 bayt yakını
 | `scripts/ees/sync_adapters.py` | Kopyaları üretir ve denetler (eski ve yeni düzen birlikte) | yürürlükte; bu yeniden kurulumda `scripts/ees/` altına taşındı ve güncellendi |
 | `scripts/ees/pack_fingerprint.py` | Paketin iki özet değerini ve uyum dökümünü hesaplar | yazıldı; ipucusuz denetim ve kırma denemesinden geçti; ikinci araç: metinler uygun, araç koşullu (engel yok) (25 Kasım); sahip denemedi |
 | `scripts/pack_contract_check.py` | Yeni biçimli pakete bakan uyarı aracı (hiçbir işi durdurmaz) | yazıldı; ipucusuz denetim ve kırma denemesinden geçti; ikinci araç: metinler uygun, araç koşullu (engel yok) (25 Kasım); sahip denemedi |
-| `scripts/ees/inbox.py` | Gelen kutusu aracı (salt okunur): paket listesi, parmak izi ve sınıf denetimi, sır taraması, SHA-256 ile belge bulma | yazıldı (30 Kasım); 132 test yeşil, sınanan her koruma bozulunca bir test kırmızı; beş tur ipucusuz denetimin ve ikinci aracın iki bakışının bulguları işlendi (son bakış 1 Aralık: sekiz engel, sekizi de düzeltildi; ardından iki ipucusuz iç denetim iki ve yedi engel daha buldu; araç 2 Aralık'ta izin listesine sadeleştirildi: ilk satırda ve adlarda yalnız listelenen karakterler; bu hâle bakan üçüncü iç denetim bir engel ve gerçek bir kullanım hatası buldu (ev klasörü altındaki kökte `find` yol yazamıyordu), ikisi de düzeltildi; dördüncü iç denetim adlarla ilgili üç engel buldu, adlar yalnız İngilizce harflere indirildi ve diskteki yazımla birebir sorulur oldu; ikinci araç henüz bakmadı) |
+| `scripts/ees/inbox.py` | Gelen kutusu aracı (salt okunur): paket listesi, parmak izi ve sınıf denetimi, sır taraması, SHA-256 ile belge bulma | yazıldı (30 Kasım); 133 test yeşil, sınanan her koruma bozulunca bir test kırmızı; beş tur ipucusuz denetimin ve ikinci aracın iki bakışının bulguları işlendi (son bakış 1 Aralık: sekiz engel, sekizi de düzeltildi; ardından iki ipucusuz iç denetim iki ve yedi engel daha buldu; araç 2 Aralık'ta izin listesine sadeleştirildi: ilk satırda ve adlarda yalnız listelenen karakterler; bu hâle bakan üçüncü iç denetim bir engel ve gerçek bir kullanım hatası buldu (ev klasörü altındaki kökte `find` yol yazamıyordu), ikisi de düzeltildi; dördüncü iç denetim adlarla ilgili üç engel buldu, adlar yalnız İngilizce harflere indirildi ve diskteki yazımla birebir sorulur oldu; ikinci araç henüz bakmadı) |
 | `scripts/ees/ees_run_record.py` | Tek ölçüm aracı: süre, token, dokunuş, uyarılar | eski düzenden; başlık 8'de `scripts/` kökünden taşındı (iki satır değişti): A; 77 test yeşil (bu yazıda koşuldu) |
 | `scripts/known_failures.py` | Ortak hata defterine göre bilinen kırmızıları ayırır (CI ve eski akış) | eski düzenden, yerinde, değişmedi; takım komutu başlık 8'de bağlamıştı, ikinci aracın bulgusuyla ÇIKARILDI: araç dilimin tabanını değil ortak defteri ölçer ve defter bugün kendi doğrulamasından geçmiyor (ana dalda da; beş satır) |
 | `scripts/hooks/command_brake.py` | Komut freni (Claude Code kancası) | eski düzenden, yürürlükte (`.claude/settings.json`); başlık 9'da üç yeni ret (toplu ekleme, ana dalda kayıtlı değişiklik, sığ fetch) ve ikinci aracın bulgusuyla dizin izlemesinin, yorum satırı, tırnak ve satır sonu okumasının düzeltilmesi; 26 Kasım'da iki kabuk kuralı (bash ile zsh'in ayrıştığı yerde ret), metin içi dal değişimi ve komut yerine koymanın okunması: C; 78 test yeşil (bu yazıda koşuldu) |
@@ -226,7 +226,7 @@ python3 -m unittest discover -s scripts/tests -p 'test_sync_adapters_*.py'
   `/ees-plan` sohbetinde "gelen kutusuna bak" → parmak izi, sınıf, ad ve sır sırasıyla denetler, geçeni kayda geçirir.
   Listesi olan bir pakette tek baytı değiştirmek → o dosya "uymuyor" çıkar ve okunmaz. Araç tek başına:
   `python3 scripts/ees/inbox.py list` · `check <paket>` · `scan <paket>` · `find <sha256>`; testleri
-  `python3 -m unittest discover -s scripts/tests -p 'test_ees_inbox.py'` (132 test).
+  `python3 -m unittest discover -s scripts/tests -p 'test_ees_inbox.py'` (133 test).
 
 **Hangi kararlara dayanır**
 
@@ -257,7 +257,7 @@ python3 -m unittest discover -s scripts/tests -p 'test_sync_adapters_*.py'
 - Kule kaydı kaybolursa (dosyalar duruyor, `ct.md` yok) kurtarma yolu henüz yok.
 - Kule komutu 6. başlıkta kural eksiltmeden 17,6 KB'tan 13,8 KB'a kısaldı (sınır 14.000 bayt); planlama komutu
   9.497 / 9.500 bayttır.
-- Gelen kutusu (30 Kasım) yazıldı, 132 testi yeşil (sınanan her koruma bozulunca bir test kızardı); beş tur ipucusuz
+- Gelen kutusu (30 Kasım) yazıldı, 133 testi yeşil (sınanan her koruma bozulunca bir test kızardı); beş tur ipucusuz
   denetimin ve ikinci aracın iki bakışının bulguları işlendi. İkinci aracın son bakışı (1 Aralık) "uygun değil" dedi:
   sekiz engel; sekizi de düzeltildi, düzeltmelere ikinci araç bakmadı (tur bütçesi doldu; yeni tur sahibin sözüyledir).
   Sahibin denemesi henüz yok. Sınıf kapısında kesin olan iki şeydir: ilk satırın izin listesi (yalnız listelenen karakterler) ve
