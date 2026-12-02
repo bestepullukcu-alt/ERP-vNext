@@ -356,6 +356,28 @@ Future gateway changes require:
 
 ## 16. Acceptance Criteria
 
+These are the §22 DL-1 (WP `MDM-0220-DL1`) acceptance criteria, defined in full in §22.4 under their AC-T labels; each
+line below names its AC-T label, and the §22.4 text is the criterion.
+
+- [ ] AC-1 (zorunlu) — AC-T1: `lookup-validation` for an Active entity returns `approvalStatus` equal to the entity's `ApprovalStatus` in upper case, for each of the four values; full text in §22.4
+- [ ] AC-2 (zorunlu) — AC-T2: 404 unchanged (missing, soft-deleted, other-tenant, every non-Active `OperationalStatus`, also when `ApprovalStatus = Approved`), Active + `Rejected` still 200, with its sabotage; full text in §22.4
+- [ ] AC-3 (zorunlu) — AC-T3: JSON compatibility (six existing properties unchanged, exactly one added `approvalStatus`) and the consumer read-form test with its sabotage; full text in §22.4
+- [ ] AC-4 (zorunlu) — AC-T4, MDM WP part only: the AC-T3 consumer read-form test passes with its sabotage and the existing MdmService tests pass unchanged; the named existing consumer tests are also run unchanged and their results written into the MDM WP evidence as regression smoke, not compatibility evidence; the AC-T4 follow-up part (§22.6a) is not a DL-1 acceptance condition; full text in §22.4
+- [ ] AC-5 (zorunlu) — AC-T5: code compatibility: `dotnet build` of `Diten.MdmService` succeeds and the re-run construction-site scan shows no construction outside `ToLookupDto`; full text in §22.4
+- [ ] AC-6 (zorunlu) — AC-T6: legacy transfer rule (scope decision-02) on a real mongod, including the cross-tenant call, markers and its sabotages; full text in §22.4
+- [ ] AC-7 (zorunlu) — AC-T7: no `DRAFT` window through the shipped host, start-up failure stops the host, no-maintenance mode leaves the element absent, with its sabotage; full text in §22.4
+- [ ] AC-8 (zorunlu) — AC-T8: audit through the real MediatR pipeline, exactly one forward per transfer and none on a not-applicable call, with its sabotages; full text in §22.4
+- [ ] AC-9 (zorunlu) — AC-T9: count script read-only and correct (static AST test, filters, dry-run / verify numbers, exit codes, no secret in output), with its sabotages; full text in §22.4
+- [ ] AC-10 (zorunlu) — AC-T10: scope and rollback: the WP diff touches only the §22.3 allowed paths, named files unchanged, MdmService build green; full text in §22.4
+- [ ] AC-11 (zorunlu) — AC-T11: one-time transfer per tenant (marker, interrupted run, remedy, re-transfer), with its sabotages; full text in §22.4
+- [ ] AC-12 (zorunlu) — AC-T12: create writes `APPROVED` through the real handler and `POST /api/legal-entities`, with its sabotage; full text in §22.4
+- [ ] AC-13 (zorunlu) — AC-T13: durable receipt in the same transaction, one per transfer, with its sabotages; full text in §22.4
+
+## 16a. Initial readiness conditions (scaffold, historical)
+
+These are the pack's original ready-for-dev readiness conditions from the scaffold era, kept verbatim for history; they
+are not acceptance criteria of any slice.
+
 This pack is ready-for-dev when:
 
 1. `MOD-0220` is reserved in the registry as MDM-owned and ready-for-dev after schema reconciliation approval.
@@ -942,6 +964,9 @@ new AC-T6…AC-T13), §22.5 (acceptance list, D82/2 bullet, release order, open 
 **not** carry over: no §22 code is written until a new CT-APR-02 review and a new CT-APR-01 row bound to this hash
 (Karar 1: "bağımsız incelemeden geçer ve Beste yeniden onaylar"). The D84/4 / D97/5 hold text of §22.5 is not changed by
 this revision.
+
+**Revision 2026-12-02 (format only):** §16 holds AC-1…AC-13 mapped to §22.4 AC-T1…T13; the old §16 list moved to §16a
+verbatim; `Teslim dilimleri` DL-1 gerekli kanıt seviyesi E4; meaning unchanged.
 
 ### 22.1 Why
 
@@ -1615,9 +1640,9 @@ Legal Entity document.
 
 ## Teslim dilimleri
 
-| dilim | ad | kapsadığı bölümler |
-|---|---|---|
-| DL-1 | TRM-14 `approvalStatus` eki + eski kayıt aktarımı ve sayım betiği (yalnız §22) | Change (additive only), Legacy approval backfill and count script, Acceptance criteria (defined; not implemented or run), Delivery |
+| dilim | ad | kapsadığı bölümler | gerekli kanıt seviyesi |
+|---|---|---|---|
+| DL-1 | TRM-14 `approvalStatus` eki + eski kayıt aktarımı ve sayım betiği (yalnız §22) | Change (additive only), Legacy approval backfill and count script, Acceptance criteria (defined; not implemented or run), Delivery | E4 |
 
 Bu tablo **yalnız §22 ekini** kapsar (CT-APR-02 bulgusu F-1, 2026-10-25). §1–§21'in eski kapsamı ve pack'in mevcut
 `ready-for-dev` durumu bu dilime yetki **vermez**; bu dilim de eski kapsamdan yetki almaz. Bitiş (MDM WP kabulü, MDM WP
