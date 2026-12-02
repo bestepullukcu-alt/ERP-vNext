@@ -1,0 +1,38 @@
+{
+ "id": "R1-1a",
+ "ac": "AC-8 (CT r1 m1, K-3 only warehouse.)",
+ "anchors": [
+  {
+   "file": "services/Diten.AuthService/src/Diten.AuthService.Application/Common/Services/PutawayPickingPackingEntitlementGrantProfile.cs",
+   "anchor_count": 1
+  }
+ ],
+ "expect": [
+  "AC8_a_declared_key_outside_the_warehouse_namespace_is_refused_by_the_set_rule",
+  "AC8_a_declared_key_outside_the_warehouse_namespace_is_refused_after_the_narrowing"
+ ],
+ "red": {
+  "total": 78,
+  "executed": 78,
+  "passed": 74,
+  "failed": 4,
+  "notExecuted": 0,
+  "not_passed": [
+   "Diten.AuthService.Application.Tests.Roles.PutawayPickingPackingEntitlementGrantProfileTests.AC8_a_declared_key_outside_the_warehouse_namespace_is_refused_by_the_set_rule(outside: \"goldenslim.records.read\")",
+   "Diten.AuthService.Application.Tests.Roles.PutawayPickingPackingEntitlementGrantProfileTests.AC8_a_declared_key_outside_the_warehouse_namespace_is_refused_by_the_set_rule(outside: \"platform.tenants.manage\")",
+   "Diten.AuthService.Application.Tests.Roles.PutawayPickingPackingEntitlementSyncTests.AC8_a_declared_key_outside_the_warehouse_namespace_is_refused_after_the_narrowing(path: \"GrantModuleAsync\", outside: \"goldenslim.records.read\")",
+   "Diten.AuthService.Application.Tests.Roles.PutawayPickingPackingEntitlementSyncTests.AC8_a_declared_key_outside_the_warehouse_namespace_is_refused_after_the_narrowing(path: \"GrantModuleWithKeysAsync\", outside: \"platform.tenants.manage\")"
+  ],
+  "rc": 1
+ },
+ "green": {
+  "total": 78,
+  "executed": 78,
+  "passed": 78,
+  "failed": 0,
+  "notExecuted": 0,
+  "not_passed": [],
+  "rc": 0
+ },
+ "tree_clean_after_restore": true
+}

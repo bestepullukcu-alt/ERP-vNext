@@ -504,6 +504,12 @@
   <data name="RoleName_Admin" xml:space="preserve"><value>Administrador</value></data>
   <data name="RoleName_Viewer" xml:space="preserve"><value>Visualizador</value></data>
   <data name="RoleName_ReadOnly" xml:space="preserve"><value>Solo lectura</value></data>
+  <data name="RoleName_WarehouseSupervisor" xml:space="preserve"><value>Supervisor de almacén</value></data>
+  <data name="RoleName_ShippingPlanner" xml:space="preserve"><value>Planificador de envíos</value></data>
+  <data name="RoleName_WarehouseOperator" xml:space="preserve"><value>Operario de almacén</value></data>
+  <data name="RoleDescription_WarehouseSupervisor" xml:space="preserve"><value>Gestiona todas las tareas de almacén, los roles de ubicación, los envíos de salida y los paquetes, incluida la resolución de incidencias de integridad.</value></data>
+  <data name="RoleDescription_ShippingPlanner" xml:space="preserve"><value>Planifica y libera los envíos de salida y consulta los paquetes; ve la dirección del destinatario.</value></data>
+  <data name="RoleDescription_WarehouseOperator" xml:space="preserve"><value>Confirma las tareas de ubicación y de preparación y prepara paquetes; no ve la dirección del destinatario.</value></data>
   <data name="WorkCenterNextMenu" xml:space="preserve">
     <value>Centro de trabajo (Nuevo)</value>
   </data>
