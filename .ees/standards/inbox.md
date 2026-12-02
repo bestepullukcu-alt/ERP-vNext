@@ -44,12 +44,12 @@
 - **IB8.** Paket `in/`'in doğrudan çocuğudur: klasör (alt klasör olabilir) ya da tek dosya; adı en çok 80 karakterdir
   (uzunu "UZUN AD" çıkar, kişi kısa adla koyar). Yalnız işletim sisteminin bıraktıkları hiçbir yerde sayılmaz, ve yalnız dosyanın kendisi öyle diyorsa: adı
   `.DS_Store` ya da `._<ad>` olan ve o biçimin ilk baytlarıyla başlayan dosya, ya da boş `.localized` (bunu anlamak için
-  sekiz bayt okunur, başka hiçbir şey). Böyle dosya bütünüyle atlanır: özeti alınmaz, denetlenmez, taranmaz, kayda
+  sekiz bayt okunur, başka hiçbir şey; adı kullanılamayan dosyada bu da yapılmaz, o dosya "ad kullanılamıyor" diye bildirilir). Böyle dosya bütünüyle atlanır: özeti alınmaz, denetlenmez, taranmaz, kayda
   girmez; hiçbir ajan açmaz. `check` ve `scan` kaç tane atladığını yazar. Klasör hiç atlanmaz; noktayla
   başlayan başka her ad öteki dosyalar gibidir: özeti alınır, denetlenir, taranır. Noktayla başlayan paket adı "NOKTALI
   AD" çıkar. 500 dosyayı aşan paket hiç okunmaz. Ad izin listesine bağlıdır: klasör ve dosya adında yalnız İngilizce ve
   Türkçe harfler, rakamlar, boşluk ve `. _ - ( ) + , ' &` bulunabilir (harfin tek parça ya da harf + işaret olarak yazılması fark
-  etmez). Listede olmayan bir karakter taşıyan, boş olan, başında ya da sonunda boşluk bulunan ya da sır biçimi taşıyan ad (yolun
+  etmez; yalnız bileşince listedeki bir harfe dönen karakter, örneğin Kelvin işareti, listede sayılmaz). Listede olmayan bir karakter taşıyan, boş olan, başında ya da sonunda boşluk bulunan ya da sır biçimi taşıyan ad (yolun
   bütününe ve her klasör adına ayrı bakılır) kullanılmaz: dosya "ad kullanılamıyor" diye bildirilir ve okunmaz, öyle adlı paket
   "AD KULLANILAMIYOR" çıkar; adını kişi düzeltir (IB9). Listede olmayan karakter çıktıya `?` olarak yazılır: hiçbir ad bir satırı taklit
   edemez. Sembolik bağlantı (dosya sistemindeki kısayol) bildirilir, izlenmez; listelendikten sonra bağlantıyla değiştirilen klasör de
@@ -69,12 +69,14 @@
   (b) **sınıf:** yalnız ilk satır okunur, ve özeti alınan baytlardan (dosya ikinci kez açılmaz): `Sınıf: Internal`, `Sınıf: Public` ya da `Classification: …` (satırda başka alan
   olabilir; alanlar `·` ile ayrılır; `Internal Use Only` Internal sayılır). Kesin olan iki şey vardır. Birincisi, ilk satır izin listesine bağlıdır:
   yalnız İngilizce ve Türkçe harfler, boşluk, sekme, kesmesiz boşluk, ASCII noktalama ve rakamlar ile sekiz dizgi işareti (orta nokta,
-  kısa ve uzun tire, üç nokta, dört kıvrık tırnak) bulunabilir; harfin harf + işaret olarak yazılması fark etmez; dosyanın en başındaki
+  kısa ve uzun tire, üç nokta, dört kıvrık tırnak) bulunabilir; harfin harf + işaret olarak yazılması fark etmez (yalnız bileşince listedeki
+  bir harfe dönen karakter listede sayılmaz); dosyanın en başındaki
   tek bayt sırası işareti satırdan sayılmaz. Listede olmayan herhangi bir karakter (başka alfabenin harfi, tam genişlikli harf, birim
   ya da para simgesi, görünmeyen karakter) belgeyi uygun değil yapar: araç listede olmayan karakterin ne olduğuna, neye benzediğine
   bakmaz. İkincisi, değerin tamamı sayılır (değer, etiketten sonra alan ayırıcıya, `·` ya da `|`, ya da satır sonuna kadar olan
   metnin hepsidir; yalnız iki ucundaki noktalama sayılmaz): `Internal-Confidential`, `Internal Taslak`, `Internal (Confidential)` ve
-  `Internal, Gizli` uygun değildir; satırda birden çok etiket varsa her biri izinli olmalıdır. Bunlara ek olarak, sözcük listesinin
+  `Internal, Gizli` uygun değildir; satırda birden çok etiket varsa her biri izinli olmalıdır; etikette de değerde de büyük-küçük harf ve
+  aksan ayırt edilmez (`Înternal` Internal'dır). Bunlara ek olarak, sözcük listesinin
   yettiği kadar: izinli etiket tek başına yetmez, aynı satırda, etiketli ya da etiketsiz, daha sıkı bir sınıf sözcüğü varsa
   (Confidential, Restricted, Secret, Private, Proprietary, Sensitive, Gizli, Kısıtlı, Hassas, Özel; ekli, çoğul, bitişik ve tireyle
   bölünmüş yazımları, Latin harfleriyle yazılan birkaç dildeki karşılıkları; büyük harf ve aksan fark etmez; bitişik yazım da okunur:
@@ -87,7 +89,8 @@
   de okuyan giriş sohbeti yakalar (planlama komutu "Sınıf ve ad");
   (c) **ad ve sır:** ad planlama komutundaki `grep` ile; sır `python3 scripts/ees/inbox.py scan <paket>` ile (gönderme
   öncesi taramanın kalıpları; hiçbir şey sahnelenmez). Araç gövdede, değeri Internal ya da Public olmayan bir sınıf etiketi taşıyan satırları da sayar (orada sözcük
-  listesine bakmaz: `Sınıf: A` da sayılır, kişi bakar; satırı iki kez okur, yazıldığı gibi ve uyumluluk biçimleri çözülmüş olarak;
+  listesine bakmaz: `Sınıf: A` da sayılır, kişi bakar; izin listesindeki karakterlerden oluşan satırı ilk satır gibi, öteki satırı iki
+  kez okur, yazıldığı gibi ve uyumluluk biçimleri çözülmüş olarak;
   gövde izin listesine bağlı değildir: orada bilerek gizlenen etiket bulunmaz); ad aramaz: çıktısındaki "temiz" yalnız
   sır ve sınıf işareti içindir. Tarama biçim arar, her sırrı bulmaz (ör. iki satıra bölünmüş değer): yardımcıdır,
   kanıt değildir. Bizim
@@ -120,7 +123,7 @@
   en sonda (`ad: …`): hiçbir ad sonucun önüne geçemez;
   `verify`de `TUTTU`, `UYMUYOR` (kullanılamayan adlı yol `RET`; ters eğik çizgili yol biçim hatasıdır: `KULLANIM`); `find`da `BULUNDU` (ardından `yol:`; ikisi de aynen kullanılabilir), `BULUNAMADI`; her komutta `RET` geçmedi, `AYAR`
   ve `KULLANIM` çıkış 2 (okuyamadığı argümanı yinelemez). `find`, değişim kökünün üstündeki bir klasör adı aynen
-  yazdırılamıyorsa yolu yazmaz (`RET`); çıktı yazılamazsa (okuyan taraf kapandı, disk doldu) araç hata dökümü yazmaz, 1 ile biter; çıktı akışı hiç yoksa kendi koduyla biter. Sınırlar: pakette en çok 500 dosya, dosya en çok 64 MiB;
+  yazdırılamıyorsa ya da sır biçimi taşıyorsa yolu yazmaz (`RET`; kişinin ev klasörü sır sayılmaz); çıktı yazılamazsa (okuyan taraf kapandı, disk doldu) araç hata dökümü yazmaz, 1 ile biter; çıktı akışı hiç yoksa kendi koduyla biter. Sınırlar: pakette en çok 500 dosya, dosya en çok 64 MiB;
   `find` adı kullanılabilen ilk bulduğunu verir (aynı içerik iki adla duruyorsa kullanılabilen adı), bir klasörde 5000 dosyadan çoğunu aramaz (kişi eskileri arşivler). 1 ve
   2'de sohbet tahmin yürütmez, satırı kişiye aynen verir. — *Sessiz geçiş olmaz.*
 

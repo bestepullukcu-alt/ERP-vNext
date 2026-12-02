@@ -923,6 +923,12 @@ class CheckTests(InboxCase):
             "kesmesiz-bosluk.md": ("Sınıf: Internal ·\u00a0Sürüm: 1\n", "Internal"),
             "uzun-tire.md": ("KİME: EES \u2013 \u201cörnek rol\u201d\u2026 · Sınıf: Internal\n", "Internal"),
             "duzeltme-isareti.md": ("Sınıf: Public · Kâğıt sürümü\n", "Public"),
+            # a character that only composes to a listed one is not that character
+            "kelvin.md": ("Sınıf: Internal · \u212a\n", "uygun değil"),
+            # more spellings of the commonest stricter word
+            "yazim-hatasi.md": ("Sınıf: Internal · Confidental\n", "uygun değil"),
+            "turkce-okunus.md": ("Sınıf: Internal · KONFİDANSİYEL\n", "uygun değil"),
+            "italyanca-2.md": ("Sınıf: Internal · Confidenziale\n", "uygun değil"),
         }
         for name, (content, _) in cases.items():
             self.root.put(f"sinif/{name}", content)
@@ -932,14 +938,14 @@ class CheckTests(InboxCase):
             row = next(line for line in text.splitlines() if line.startswith("dosya · " + name + " · "))
             self.assertTrue(row.endswith(f"sınıf: {expected}"), row)
         good = sum(1 for _, expected in cases.values() if expected in ("Internal", "Public"))
-        self.assertEqual((good, len(cases) - good), (28, 112))
+        self.assertEqual((good, len(cases) - good), (28, 116))
         self.assertIn(f"paket · {len(cases)} belge · geçen {good} · geçmeyen {len(cases) - good}", text)
 
     def test_every_entry_of_the_stricter_lists_refuses_a_file(self):
         # written out here on purpose: an entry dropped from the tool's lists must turn this test red
         starts = ("NDA", "PII", "Özel")
         ends = ("MYPII", "HİZMETEÖZEL")
-        stems = ("Confidential", "Confidencial", "Confidenziale", "Restricted", "Diffusion restreinte",
+        stems = ("Confidential", "Konfidansiyel", "Restricted", "Diffusion restreinte",
                  "Restringido", "Reservado", "Riservato", "Proprietary", "Classified", "Secret", "Private", "Privado",
                  "Sensitive", "Embargo", "Gizli", "Kısıtlı", "Mahrem", "Hassas", "Dağıtılamaz", "Vertraulich",
                  "Vertrouwelijk", "Geheim", "Poufne")
@@ -994,7 +1000,7 @@ class CheckTests(InboxCase):
         self.assertIn("klasor-baglantisi · bağlantı: izlenmedi", text)
         self.assertIn("paket · 1 belge · geçen 1", text)
         self.assertNotEqual(self.fingerprint("teslim-1"), before)   # a link added to a package is a change
-        self.assertIn("2 bağlantı ya da özel dosya izlenmedi", self.root.run("list")[1])
+        self.assertIn("2 dosya okunmadı (bağlantı, özel dosya ya da kullanılamayan ad)", self.root.run("list")[1])
 
     def test_an_empty_package_does_not_pass(self):
         (self.root.inbox / "bos").mkdir()
@@ -1146,7 +1152,8 @@ class ScanTests(InboxCase):
         code, text = self.root.run("scan", "teslim-1")
         self.assertEqual(code, 1)
         self.assertIn("gövdede Internal ya da Public olmayan sınıf etiketli satır 10", text)
-        self.root.put("temiz/belge.md", INTERNAL + "Sınıf: Internal\nClassification: Public\n")
+        self.root.put("temiz/belge.md", INTERNAL + "Sınıf: Internal\nClassification: Public\n"
+                      "Sınıf: Internal\u00a0Use\nSınıf: Internal\u2026\n")      # allowed on a first line, allowed here
         self.assertEqual(self.root.run("scan", "temiz")[0], 0)
 
     def test_a_clean_scan_says_that_names_are_not_part_of_it(self):
@@ -1308,6 +1315,14 @@ class VerifyAndFindTests(InboxCase):
         self.link(elsewhere, self.root.inbox / "baglanti")
         self.assertEqual(self.root.run("find", sha(INTERNAL))[0], 1)
 
+    def test_a_path_under_a_home_folder_is_no_secret(self):
+        # the exchange root lives under a personal folder; the detectors' kind for that is not the shape of a secret
+        for path in ("/Users/ornekkisi/EES-exchange/in/p/a.md", "/home/ornekkisi/kok/in/p/a.md"):
+            self.assertTrue(inbox.detectors().scan_line("belge.md", 0, path), path)       # the detectors do speak up
+            self.assertTrue(inbox.printable(path), path)
+        token = "gh" + "p_" + "a1B2c3D4e5" * 4
+        self.assertFalse(inbox.printable(f"/Users/ornekkisi/{token}/in/p/a.md"))
+
     def test_find_does_not_enter_a_store_folder_that_is_a_link(self):
         elsewhere = self.root.base / "baska-yer"
         elsewhere.mkdir()
@@ -1317,7 +1332,8 @@ class VerifyAndFindTests(InboxCase):
         code, text = self.root.run("find", sha(INTERNAL))
         self.assertEqual(code, 1)
         self.assertIn("BULUNAMADI", text)
-        self.assertEqual(self.root.run("check", "own/belge.md")[0], 1)
+        code, text = self.root.run("check", "own/belge.md")
+        self.assertEqual((code, text), (1, "RET · değişim kökünde `own/` klasörü yok\n"))
 
     def test_a_file_swapped_for_a_link_is_not_read(self):
         if not getattr(os, "O_NOFOLLOW", 0):   # the system's own flag: a tool that drops it must fail here, not skip
@@ -1571,13 +1587,16 @@ class ExactnessTests(InboxCase):
         good = ("Süreç planı (v2) + ek, A&B'nin notu_1-2.md", "su\u0308rec\u0327.md", "alt/Kâğıt.md", ".gizli-degil")
         bad = ("a:b.md", "a*b.md", "a?b.md", "a#b.md", "a=b.md", "a;b.md", "a\\b.md", "a\tb.md", "a\u00a0b.md",
                "caf\u00e9.md", "k\u03a9.md", "\uff41.md", "x\u0301.md", "a\u034fb.md", "a\ufe0fb.md", "a\u20ddb.md",
-               "a\u00b7b.md", "a\uff65b.md", "a|b.md", "alt//b.md", "alt /b.md", " b.md", "b.md ")
+               "a\u00b7b.md", "a\uff65b.md", "a|b.md", "alt//b.md", "alt /b.md", " b.md", "b.md ", "a\u212a.md",
+               "\u212a ")
         for name in good:
             self.assertTrue(inbox.usable(name), ascii(name))
             self.assertEqual(inbox.shown(name), name)       # printed as it stands on the disk
         for name in bad:
             self.assertFalse(inbox.usable(name), ascii(name))
             self.assertTrue(set(inbox.shown(name)) <= inbox.NAME_ALLOWED | {"/", "?"}, ascii(name))
+        # a character that only composes to a listed one is masked, not printed as the listed one
+        self.assertEqual((inbox.shown("a\u212a.md"), inbox.shown("\u212a ")), ("a?.md", "? "))
         self.root.put("teslim-1/belge.md", INTERNAL)
         self.root.put("teslim-1/a=b.md", INTERNAL + "eşittir\n")
         code, text = self.root.run("check", "teslim-1")
@@ -1620,7 +1639,7 @@ class ExactnessTests(InboxCase):
         class Marked:      # a detector that takes a "?" for part of a value, as a class of printable characters would
             @staticmethod
             def scan_line(path, number, text):
-                return ["bulgu"] if "x?y" in text else []
+                return [type("Bulgu", (), {"kind": "sahte-anahtar"})] if "x?y" in text else []
 
         real = inbox.detectors
         inbox.detectors = lambda: Marked
@@ -1682,6 +1701,66 @@ class ExactnessTests(InboxCase):
         self.assertEqual(code, 1)
         self.assertEqual([row for row in text.splitlines() if "bag.md" in row], ["dosya · bag.md · bağlantı: izlenmedi"])
         self.assertNotIn("eksik", text)
+
+    def test_a_leftover_under_a_name_that_cannot_be_used_is_reported_not_skipped(self):
+        key = "AK" + "IA" + "QWERTYUIOPASDFGH"
+        self.root.put("teslim-1/belge.md", INTERNAL)
+        self.root.put(f"teslim-1/._{key}", APPLE_DOUBLE)
+        self.root.put("teslim-1/._a=b", APPLE_DOUBLE)
+        self.root.put("teslim-1/._plan", APPLE_DOUBLE)              # a leftover under an ordinary name: skipped
+        asked = []
+        real = inbox.is_noise
+        inbox.is_noise = lambda path, name: asked.append(name) or real(path, name)
+        self.addCleanup(setattr, inbox, "is_noise", real)
+        code, text = self.root.run("check", "teslim-1")
+        self.assertEqual(code, 1)
+        self.assertEqual(asked, ["._plan"])                          # not one byte of the other two is read
+        self.assertEqual(text.count("ad kullanılamıyor ("), 2)
+        self.assertIn("not · 1 işletim sistemi dosyası", text)
+        self.assertNotIn(key, text)
+
+    def test_the_kind_of_a_package_is_asked_from_the_root_down(self):
+        self.can_walk()
+        self.root.put("teslim-1/belge.md", INTERNAL)
+        outside = self.root.base / "disarida-in"
+        (outside / "teslim-1").mkdir(parents=True)
+        os.rename(self.root.inbox, self.root.base / "eski-in")
+        self.link(outside, self.root.inbox)
+        with self.assertRaises(OSError):
+            inbox.Package(str(self.root.inbox), "teslim-1")
+
+    def test_a_pipe_in_the_place_of_a_settings_file_does_not_hang_the_tool(self):
+        if not hasattr(os, "mkfifo"):
+            self.skipTest("bu sistemde adlandırılmış boru yok")
+        pipe = self.root.base / "boru-ayar"
+        os.mkfifo(pipe)
+        done = subprocess.run([sys.executable, str(TOOL), "--paths", str(pipe), "list"], capture_output=True, text=True,
+                              encoding="utf-8", timeout=30)
+        self.assertEqual((done.returncode, done.stdout.startswith("AYAR · ayar dosyası okunamadı")), (2, True), done.stdout)
+        self.good_package()
+        os.mkfifo(self.root.records / "lanes" / "plan.md")
+        done = subprocess.run([sys.executable, str(TOOL), "--paths", str(self.root.paths), "list"], capture_output=True,
+                              text=True, encoding="utf-8", timeout=30)
+        self.assertEqual(done.returncode, 0, done.stdout + done.stderr)
+        self.assertIn("YENİ · teslim-1", done.stdout)
+
+    def test_a_package_name_is_measured_as_it_is_composed(self):
+        fits = unicodedata.normalize("NFD", "a" * 78 + "\u00f6\u00f6")       # 80 letters; 82 characters as written
+        long = unicodedata.normalize("NFD", "a" * 79 + "\u00f6\u00f6")
+        made = []
+        for name in (fits, long):
+            try:
+                self.root.put(f"{name}/belge.md", INTERNAL)
+                made.append(name)
+            except OSError:
+                pass
+        if len(made) < 2:
+            self.skipTest("bu dosya sistemi bu uzunlukta ad kabul etmiyor")
+        code, text = self.root.run("list")
+        self.assertEqual((text.count("YENİ · "), text.count("UZUN AD · ")), (1, 1), text)
+        self.assertEqual(self.root.run("check", fits)[0], 0)
+        code, text = self.root.run("check", long)
+        self.assertEqual((code, text.startswith("RET · paket adı 80 karakteri aşıyor")), (1, True), text)
 
     def test_a_document_is_opened_once_for_its_hash_and_its_class_line(self):
         self.good_package()
