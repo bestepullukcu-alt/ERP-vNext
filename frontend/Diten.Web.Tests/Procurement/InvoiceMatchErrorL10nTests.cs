@@ -109,7 +109,7 @@ public sealed class InvoiceMatchErrorL10nTests
             Assert.Contains($"{key} = Localizer[\"{key}\"].Value", view, StringComparison.Ordinal);
     }
 
-    // WP-PROC-COMMON-01 DL-1 (MOD-0143 AC-B3): the exception-queue delete, bulk delete and resolve paths map codes like
+    // WP-PROC-COMMON-01 DL-1 (MOD-0143 AC-B3; DL-4 removed the queue's delete and bulk delete — X-4, Q-1): the resolve path maps codes like
     // details.js and show the refusal instead of a bare "error occurred".
     [Fact]
     public void Index_js_maps_the_same_codes_and_list_actions_show_the_refusal()
@@ -129,7 +129,10 @@ public sealed class InvoiceMatchErrorL10nTests
         Assert.DoesNotContain("throw new Error('Delete failed.')", index, StringComparison.Ordinal);
         Assert.DoesNotContain("throw new Error('Bulk delete failed.')", index, StringComparison.Ordinal);
         Assert.DoesNotContain("throw new Error('Resolve failed.')", index, StringComparison.Ordinal);
-        Assert.Equal(3, Regex.Matches(index, @"if \(!res\.ok\) \{ window\.showToast\?\.\(await readErrors\(res\), 'error'\); return; \}").Count);
+        // WP-PROC-COMMON-01 DL-4 (MOD-0143 DL-5; sahip kararları X-4, Q-1): the queue has no delete and no bulk delete any
+        // more — the resolve path is the one list action left, and it still shows the refusal.
+        Assert.Equal(1, Regex.Matches(index, @"if \(!res\.ok\) \{ window\.showToast\?\.\(await readErrors\(res\), 'error'\); return; \}").Count);
+        Assert.DoesNotContain("invoice-match/invoices/bulk", index, StringComparison.Ordinal);
     }
 
     private static Dictionary<string, string> Values(string path) =>
