@@ -1,0 +1,5 @@
+Elik merhaba, depoda (origin/main) aradık. Kısa ömürlü testhost'u **dışarıdan** gözleyip kimliğini ve tutamak ömrünü güvenilir bağlayan, CLR davranışını koruduğu doğrulanmış bir örnek **yok**.
+En yakın iki kalıp:
+services/Diten.PvgService/tests/Diten.PvgService.Api.Tests/Persistence/PvgMongoTestHarness.cs:169, :296: süreç kendi başlatılıyor, StartTime saklanıyor, kapatmadan önce PID + StartTime eşleşmesi kontrol ediliyor (PID yeniden kullanımına karşı). Tutamak başlatan Process nesnesinden geliyor; sonradan edinilmiyor.
+services/Diten.InventoryService/tests/runtime-probe/run-runtime-probe.ps1: kendi başlattığı servis süreçlerinin PID, başlama zamanı ve ikili SHA-256 kaydı. Uzun ömürlü servis; exception / CLR gözlemi yok.
+İkisinde de kimlik, tutamak süreci başlatan tarafta başta alınarak bağlanıyor. CIM'den görüp sonra native tutamak edinme yolu bu projede doğrulanmış değil. Bu bilgi bir uygulama ya da ölçüm önerisi değildir; kanıt olarak yalnız bu iki dosya var. ZIP'i açmadık, erişimimiz yok.
