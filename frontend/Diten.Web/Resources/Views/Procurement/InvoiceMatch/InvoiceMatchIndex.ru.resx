@@ -89,4 +89,8 @@
   <data name="ErrorInvalidState" xml:space="preserve"><value>Это действие недоступно в текущем статусе счёта.</value></data>
   <data name="ErrorNotFound" xml:space="preserve"><value>Счёт или исключение не найдены.</value></data>
   <data name="ErrorSupplierNotTransactable" xml:space="preserve"><value>Для этого поставщика операции в данной компании закрыты. Проверьте его статус в карточке поставщика.</value></data>
+  <data name="RecordNotFoundTitle" xml:space="preserve"><value>Счёт не найден</value></data>
+  <data name="RecordNotFoundMessage" xml:space="preserve"><value>Возможно, запись удалена или относится к другой компании. Вернитесь к списку и откройте запись оттуда.</value></data>
+  <data name="RecordLoadFailedTitle" xml:space="preserve"><value>Не удалось загрузить запись</value></data>
+  <data name="RecordLoadFailedMessage" xml:space="preserve"><value>Сервис ответил не так, как ожидалось. Обновите страницу через некоторое время; если проблема не исчезнет, обратитесь к администратору.</value></data>
 </root>

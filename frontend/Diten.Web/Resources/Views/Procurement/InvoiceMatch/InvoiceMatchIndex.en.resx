@@ -89,4 +89,8 @@
   <data name="ErrorInvalidState" xml:space="preserve"><value>This action is not allowed in the invoice's current status.</value></data>
   <data name="ErrorNotFound" xml:space="preserve"><value>The invoice or exception could not be found.</value></data>
   <data name="ErrorSupplierNotTransactable" xml:space="preserve"><value>This supplier is closed for transactions in this company. Check the supplier's status on the supplier record.</value></data>
+  <data name="RecordNotFoundTitle" xml:space="preserve"><value>Invoice not found</value></data>
+  <data name="RecordNotFoundMessage" xml:space="preserve"><value>It may have been deleted, or it belongs to another company. Go back to the list and open the record from there.</value></data>
+  <data name="RecordLoadFailedTitle" xml:space="preserve"><value>The record could not be loaded</value></data>
+  <data name="RecordLoadFailedMessage" xml:space="preserve"><value>The service did not respond as expected. Refresh the page in a moment; if the problem continues, contact your administrator.</value></data>
 </root>
