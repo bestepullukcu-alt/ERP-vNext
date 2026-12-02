@@ -9,31 +9,46 @@ using MediatR;
 
 namespace Diten.InventoryService.Application.Features.Expiry.Handlers;
 
-/// <summary>§4.7 getPolicy — the company's row, or the KF-A…KF-D defaults at version 0 (<c>isDefault: true</c>).</summary>
+/// <summary>
+/// §4.7 getPolicy — the company's row, or the KF-A…KF-D defaults at version 0 (<c>isDefault: true</c>). D-28 (1.4.0): <c>updatedBy.name</c> is the
+/// saving user's name of the last save (<see cref="ExpiryPolicyPeople"/>), read from the history rows of the current version.
+/// </summary>
 public sealed class GetExpiryPolicyHandler : IRequestHandler<GetExpiryPolicyQuery, Response<ExpiryPolicyDto>>
 {
     private readonly IExpiryRepository _repository;
     private readonly ExpirySupport _support;
+    private readonly ExpiryPolicyPeople _people;
 
-    public GetExpiryPolicyHandler(IExpiryRepository repository, ExpirySupport support)
+    public GetExpiryPolicyHandler(IExpiryRepository repository, ExpirySupport support, ExpiryPolicyPeople people)
     {
         _repository = repository;
         _support = support;
+        _people = people;
     }
 
     public async Task<Response<ExpiryPolicyDto>> Handle(GetExpiryPolicyQuery request, CancellationToken ct)
     {
         var stored = await _repository.FindPolicyAsync(ct);
-        return Response<ExpiryPolicyDto>.Success(ExpiryMapping.Policy(stored ?? ExpiryPolicyRules.Defaults(), _support.LegalEntityId, stored is null));
+        var policy = ExpiryMapping.Policy(stored ?? ExpiryPolicyRules.Defaults(), _support.LegalEntityId, stored is null);
+        if (stored is null || policy.UpdatedBy is null) return Response<ExpiryPolicyDto>.Success(policy);
+
+        // one save writes one row per changed field (newest first); the rows of the current version fit in the largest page
+        var latest = await _repository.PolicyHistoryAsync(1, ExpiryContract.MaxPageSize, ct);
+        return Response<ExpiryPolicyDto>.Success(await _people.NamedAsync(policy, stored, latest.Items, ct));
     }
 }
 
-/// <summary>§4.8 getPolicyHistory — one row per changed field of every save, newest first.</summary>
+/// <summary>§4.8 getPolicyHistory — one row per changed field of every save, newest first; D-28 (1.4.0): <c>changedBy.name</c> = the name at the save.</summary>
 public sealed class GetExpiryPolicyHistoryHandler : IRequestHandler<GetExpiryPolicyHistoryQuery, Response<ExpiryPolicyHistoryPageDto>>
 {
     private readonly IExpiryRepository _repository;
+    private readonly ExpiryPolicyPeople _people;
 
-    public GetExpiryPolicyHistoryHandler(IExpiryRepository repository) => _repository = repository;
+    public GetExpiryPolicyHistoryHandler(IExpiryRepository repository, ExpiryPolicyPeople people)
+    {
+        _repository = repository;
+        _people = people;
+    }
 
     public async Task<Response<ExpiryPolicyHistoryPageDto>> Handle(GetExpiryPolicyHistoryQuery request, CancellationToken ct)
     {
@@ -44,8 +59,9 @@ public sealed class GetExpiryPolicyHistoryHandler : IRequestHandler<GetExpiryPol
 
         var (page, size) = paging;
         var result = await _repository.PolicyHistoryAsync(page, size, ct);
+        var names = await _people.NamesAsync(result.Items, ct);
         return Response<ExpiryPolicyHistoryPageDto>.Success(new ExpiryPolicyHistoryPageDto(
-            result.Items.Select(ExpiryMapping.History).ToList(), result.Total, page, size));
+            result.Items.Select(row => ExpiryPolicyPeople.Named(row, names)).ToList(), result.Total, page, size));
     }
 }
 

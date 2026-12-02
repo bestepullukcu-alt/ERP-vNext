@@ -21,6 +21,9 @@ public sealed class FefoRecalledContractTests
 
     internal static string FixtureV120Path => Path.Combine(RepoPaths.ServiceRoot, "tests", "Diten.InventoryService.Tests", "Contract", "Fixtures", "fefo-v1.2.0.openapi.yaml");
 
+    /// <summary>D-28: the 1.3.0 file is now a fixture (1.4.0 is measured against it, ExpiryPolicyNameTests); 1.3.0 is measured against 1.2.0 here.</summary>
+    internal static string FixtureV130Path => Path.Combine(RepoPaths.ServiceRoot, "tests", "Diten.InventoryService.Tests", "Contract", "Fixtures", "fefo-v1.3.0.openapi.yaml");
+
     private static JsonObject Load(string path)
         => (JsonObject)JsonNode.Parse(JsonSerializer.Serialize(new DeserializerBuilder().Build().Deserialize<object>(File.ReadAllText(path))))!;
 
@@ -35,7 +38,7 @@ public sealed class FefoRecalledContractTests
     public void The_1_3_0_change_is_RECALLED_on_ExcludedReason_and_one_changelog_line()
     {
         var before = Load(FixtureV120Path);
-        var after = Load(ContractSchemas.FefoContractPath);
+        var after = Load(FixtureV130Path);
         Assert.Equal(("1.2.0", "1.3.0"), (before["info"]!["version"]!.GetValue<string>(), after["info"]!["version"]!.GetValue<string>()));
         Assert.Equal([.. Strings(before["components"]!["schemas"]!["ExcludedReason"]!["enum"]), "RECALLED"], Strings(after["components"]!["schemas"]!["ExcludedReason"]!["enum"]));
         var oldLog = Strings(before["info"]!["x-changelog"]);
