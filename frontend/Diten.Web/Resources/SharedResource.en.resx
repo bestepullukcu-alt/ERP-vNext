@@ -568,6 +568,12 @@
   <data name="RoleName_Admin" xml:space="preserve"><value>Administrator</value></data>
   <data name="RoleName_Viewer" xml:space="preserve"><value>Viewer</value></data>
   <data name="RoleName_ReadOnly" xml:space="preserve"><value>Read Only</value></data>
+  <data name="RoleName_WarehouseSupervisor" xml:space="preserve"><value>Warehouse Supervisor</value></data>
+  <data name="RoleName_ShippingPlanner" xml:space="preserve"><value>Shipping Planner</value></data>
+  <data name="RoleName_WarehouseOperator" xml:space="preserve"><value>Warehouse Operator</value></data>
+  <data name="RoleDescription_WarehouseSupervisor" xml:space="preserve"><value>Manages all warehouse tasks, location roles, outbound shipments and packages, including integrity resolution.</value></data>
+  <data name="RoleDescription_ShippingPlanner" xml:space="preserve"><value>Plans and releases outbound shipments and reads packages; sees the ship-to address.</value></data>
+  <data name="RoleDescription_WarehouseOperator" xml:space="preserve"><value>Confirms putaway and pick tasks and packs; does not see the ship-to address.</value></data>
   <data name="WorkCenterNextMenu" xml:space="preserve">
     <value>Work Center (Next)</value>
   </data>
@@ -1220,6 +1226,51 @@
   <data name="Nav.Page.CRMDOCTORINSIGHTTHRESHOLDS" xml:space="preserve">
     <value>Potential Thresholds</value>
   </data>
+  <data name="Nav.Page.CRMVISITQRCODES" xml:space="preserve">
+    <value>Visit QR Codes</value>
+  </data>
+  <data name="Nav.Page.CRMVISITEVIDENCEFLAGS" xml:space="preserve">
+    <value>Visit Evidence Flags</value>
+  </data>
+  <data name="Nav.Page.CRMVISITNOTIFICATIONS" xml:space="preserve">
+    <value>Sent Visit E-mails</value>
+  </data>
+  <data name="Nav.Page.PREORDERS" xml:space="preserve">
+    <value>Pre-Orders</value>
+  </data>
+  <data name="Nav.Page.PREORDERSETTINGS" xml:space="preserve">
+    <value>Pre-Order Settings</value>
+  </data>
+  <data name="Nav.Page.COMPREORDERFORM" xml:space="preserve">
+    <value>Pre-Order</value>
+  </data>
+  <data name="Nav.Page.COMPREORDERAPPROVE" xml:space="preserve">
+    <value>Pre-Order Approval</value>
+  </data>
+  <data name="Nav.Page.COMMERCIALPRICING" xml:space="preserve">
+    <value>Price Lists and Rules</value>
+  </data>
+  <data name="Nav.Page.COMPRICELISTFORM" xml:space="preserve">
+    <value>Price List</value>
+  </data>
+  <data name="Nav.Page.COMPRICELISTIMPORT" xml:space="preserve">
+    <value>Price List Import</value>
+  </data>
+  <data name="Nav.Page.COMPRICINGRULELIST" xml:space="preserve">
+    <value>MF / Discount Rules</value>
+  </data>
+  <data name="Nav.Page.COMPRICINGRULEFORM" xml:space="preserve">
+    <value>MF / Discount Rule</value>
+  </data>
+  <data name="Nav.Page.COMPRICINGTRIAL" xml:space="preserve">
+    <value>Rule Trial</value>
+  </data>
+  <data name="Nav.Page.COMPRICINGHISTORY" xml:space="preserve">
+    <value>Pricing Change History</value>
+  </data>
+  <data name="Nav.Page.COMFXRATELIST" xml:space="preserve">
+    <value>FX Rates</value>
+  </data>
   <data name="Nav.Domain.MANUFACTURING" xml:space="preserve"><value>Manufacturing</value></data>
   <data name="Nav.Module.BOMROUTINGS" xml:space="preserve"><value>BOM &amp; Routings</value></data>
   <data name="Nav.Page.BOMS" xml:space="preserve"><value>Bills of Materials</value></data>
@@ -1344,6 +1395,21 @@
   </data>
   <data name="Perm.Entity.WAVESSETTINGS" xml:space="preserve">
     <value>Wave Settings</value>
+  </data>
+  <data name="Perm.Entity.FXRATES" xml:space="preserve">
+    <value>FX Rates</value>
+  </data>
+  <data name="Perm.Entity.PRICELISTS" xml:space="preserve">
+    <value>Price Lists</value>
+  </data>
+  <data name="Perm.Entity.PRICINGRULES" xml:space="preserve">
+    <value>Pricing Rules</value>
+  </data>
+  <data name="Perm.Entity.VISITNOTIFICATIONS" xml:space="preserve">
+    <value>Visit E-mails</value>
+  </data>
+  <data name="Perm.Entity.VISITNOTIFICATIONSSETTINGS" xml:space="preserve">
+    <value>Visit E-mail Settings</value>
   </data>
   <data name="Perm.Entity.BANKS" xml:space="preserve">
     <value>Banks</value>

@@ -1,0 +1,36 @@
+{
+ "id": "R1-2",
+ "ac": "AC-31 (CT r1 m2, retained-failure LogError removed)",
+ "anchors": [
+  {
+   "file": "services/Diten.AuthService/src/Diten.AuthService.Application/Common/Services/EntitlementPermissionSyncService.cs",
+   "anchor_count": 1
+  }
+ ],
+ "expect": [
+  "AC31_case3_a_failed_local_revoked_record",
+  "AC31_case3_a_failed_local_granted_record"
+ ],
+ "red": {
+  "total": 78,
+  "executed": 78,
+  "passed": 76,
+  "failed": 2,
+  "notExecuted": 0,
+  "not_passed": [
+   "Diten.AuthService.Application.Tests.Roles.PutawayPickingPackingEntitlementSyncTests.AC31_case3_a_failed_local_granted_record_leaves_the_insert_and_the_completion_pass_records_it_late",
+   "Diten.AuthService.Application.Tests.Roles.PutawayPickingPackingEntitlementSyncTests.AC31_case3_a_failed_local_revoked_record_stops_the_delete_and_the_next_run_completes_under_the_same_id"
+  ],
+  "rc": 1
+ },
+ "green": {
+  "total": 78,
+  "executed": 78,
+  "passed": 78,
+  "failed": 0,
+  "notExecuted": 0,
+  "not_passed": [],
+  "rc": 0
+ },
+ "tree_clean_after_restore": true
+}
