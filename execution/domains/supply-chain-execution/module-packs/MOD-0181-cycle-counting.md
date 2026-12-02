@@ -16,8 +16,8 @@ screens:
 entity_base: EntityBase
 status: ready-for-dev
 approval_status: pending
-revision: "r8 (2026-11-11) — EES 2.14 altında yeniden onay sürümü + DL-3 / DL-4 sahip kararları. (1) r7'nin onayı main'de geçersiz okunur: `scripts/pack_approval.py check` (EES 2.14, PR #403) r7'nin inceleme satırını ve onay satırını PR #397'nin iç içe merge'üne (7e8aa77d87) bağlar → yeni sürüm + yeni bağımsız inceleme + yeni onay satırı; onaylayan Ali (GitHub GMG-ERP), satırları yazan hesap Beste'nin (sahip kararı 2026-11-11; emsal MOD-0178 D-6, MOD-0262-FU01 D-3). (2) ORTA-2 sahip kararı (Beste «Ekle», 2026-11-10; DL-3 CT kabul kaydı): `resolve-integrity` `AcceptHolder` aynılığı tutucu hareketin SkuId ve ItemId'sini de karşılaştırır (§8.3, §12, AC-26) — DL-4'te uygulandı ve testli (e9946f076). (3) Dilim durumu kaydedildi (§19.5): DL-1…DL-4 CT VERIFIED (DL-4 ACCEPTED değil), DL-5 / DL-6 başlamadı, WMS-COUNT-BUNDLE taslak. (4) DL-4 kayıt kararları: AC-35 / §9 Layout 'her sayfa görünümünde' (partial hariç); §15 0178 rota testi sayısı; diğerleri §19.5 tablosunda; son bakış 04 DÜŞÜK F-1…F-3 (künye / bant / §18) kapatıldı. Başka AC'nin anlamı değişmedi; davranış değişikliği yalnız AC-26 (uygulanmış). Önceki: r7 (2026-11-06) — yalnız künye: status draft → ready-for-dev (S-49; sahip «onayla» Beste 2026-11-06, onay satırı bu sürüme yazılır); gövde r6 (3fdc88a8) ile aynı. Son bakış 03 (3fdc88a8, KOŞULLU, 0 ENGEL, 0 ORTA, 2 DÜŞÜK) DÜŞÜK bulguları DL-1 talimatına (S-101). Önceki: r6 (2026-11-06) — bağımsız son bakış 02 (CT-APR-02, KOŞULLU, docs/records/reviews/MOD-0181/2026-11-06-b4e3f879-son-bakis-02.md) bulguları SB2/F-1…F-3 kapatıldı (submit koşulu Recount satırlarını kapsar, yeniden sayımda seçilmemiş anahtar için bulunan satır yasağı, Evidence dili taşıma + paylaşılan anahtar paritesi). Önceki: r5 (2026-11-06) — bağımsız son bakış 01 (CT-APR-02, KOŞULLU, docs/records/reviews/MOD-0181/2026-11-06-334b07df-son-bakis-01.md) bulguları SB1/F-1…F-9 kapatıldı (yeniden sayım sözleşmesi, Evidence Pack dili, test kancası ve saatler, ilk posting anahtar çakışması, olay izdüşümü, bulunan satır kuralları, ortak resx ve Web rotaları, sabotaj satırları). Önceki: r4 (2026-11-06) — bağımsız inceleme 02 (CT-APR-02, KOŞULLU, docs/records/reviews/MOD-0181/2026-11-06-170e4d66.md) yeni bulguları F-1…F-7 kapatıldı (SnapshotDrift kapalı-başarısız, iki yönlü Sayım eşleşmesi, dilim atamaları, tek olay türü, controller tabanı, G-0181-01 izin tarafı, .antigravity kapısı). Önceki: r3 (2026-11-06) — bağımsız inceleme 01 (CT-APR-02, KOŞULLU, docs/records/reviews/MOD-0181/2026-11-06-108cbf41.md) bulguları F-1…F-18 kapatıldı; F-1 sahip kararı A (Beste, 2026-11-06): PUT/DELETE yerine komut uçları, tek adlı istisna PUT /count-settings. Önceki: r2 (2026-11-06) — iki sahip teyidi işlendi (Beste, 2026-11-06): Q-21 = A (elle COUNT_* bugünkü izinle kalır, yeni izin yok, MOD-0173'e dokunulmaz; 0181 yalnız okuma tarafında \"elle\" ayrıştırır) ve Q-22 kapsamı (yalnız görev modeli; Q-7 = B geçerli). Önceki: r1 (2026-11-06) — sahip kararları işlendi, Q-1…Q-24 kapandı, Slim/Compact yeniden sayıldı (8 alan → slim). Önceki: r0 (2026-11-05) — ilk taslak, sahip kararı Beste 2026-11-05 \"başlatalım\" (MVP-5, merkez). Bağımsız inceleme (CT-APR-02) ve onay satırı (CT-APR-01) ayrı adımdır; r0 itibarıyla onay satırı yoktu (ilk onay satırı r7'ye yazıldı, approvals.tsv:67)."
-status_note: "ready-for-dev r8 (2026-11-11) — approval_status pending: r8 yeni bağımsız inceleme (CT-APR-02) ve yeni onay satırı (CT-APR-01, onaylayan Ali / GMG-ERP) bekler; r7'nin onay satırı (approvals.tsv:67) EES 2.14 ile main'de geçersiz okunur (pack_approval.py check: 'iç içe ya da ters merge', 7e8aa77d87, PR #397). Kod durumu (§19.5): DL-1 CT VERIFIED ve main'de (PR #397); DL-2, DL-3, DL-4 CT VERIFIED yalnız MVP-1 hattında (ct/line-ff-2026-11-11b); DL-4 ACCEPTED değil (canlı ölçüm AC-39 / AC-38 / ar ve §24 AuthService rol şablonu kapısı, Q-4 = A, MOD-0018-FU31); DL-5, DL-6 başlamadı; WMS-COUNT-BUNDLE taslak (dondurma ayrı CT adımı). r8 davranış farkı yalnız AC-26 (SKU + kalem aynılığı, ORTA-2, uygulanmış). target: TBD — plan satırı verilmedi (§19.4 Plan hizalaması), sahip tarihi yok. Önceki not: ready-for-dev r7 (2026-11-06) — künye S-49 gereği ready-for-dev (onay satırı ready-for-dev künyeli sürüme yazılır); approval_status pending: kod CT-APR-02 künye farkı incelemesi ve CT-APR-01 onay satırından sonra yazılır. ready-for-dev geliştirme başlangıcı ya da kabul değildir. Bağımsız inceleme 01 (F-1…F-18), 02 (F-1…F-7), son bakış 01 (SB1/F-1…F-9), 02 (SB2/F-1…F-3) r3–r6'da kapandı; son bakış 03 (r6, 3fdc88a8) 0 ENGEL / 0 ORTA, iki DÜŞÜK bulgu (numara alma sırası ve boşluk kuralı §8.12; durum öneki parite bekçisi) DL-1 talimatına (S-101). İzlenen kapı: .antigravity/** satırları (PKS-001 §4 cycle-count.*, RCS-001 §3 CNT) — onaylayan Beste, ayrı WP, modül PR'ından önce."
+revision: "r9 (2026-12-02) — sahip kararı AA-7 / D-26 (docs/records/decisions/2026-12/ct-owner-decisions-2026-12-02-04.md; Beste): ret kararına dört göz. Kapsam yalnız `reject` (AwaitingApproval ve Approved + Refused); `recount` ve `resolve-integrity` (Reject kararı dahil) kapsam dışı; mevcut 403 `COUNT_SELF_APPROVAL_FORBIDDEN` «onay ya da ret kararı» anlamına genişler (yeni hata kodu yok); 7 dil metni dört resx ailesinde; Fark İzi ret seçeneği selfApproval satırında gizlenir; WMS-COUNT-BUNDLE 1.3.0 yalnız ekleme (rejectCountVariance x-error-codes; CT tek yazıcı adımı, bu paket YAML yazmaz). Yeni dilim DL-7 + AC-53…AC-58. Başka AC'nin anlamı değişmedi. r8 onaylıdır (approvals.tsv:83, Ali / GMG-ERP, 2026-11-12); r9 yeni bağımsız inceleme (CT-APR-02) ve yeni onay satırı (CT-APR-01) ister. Önceki: r8 (2026-11-11) — EES 2.14 altında yeniden onay sürümü + DL-3 / DL-4 sahip kararları. (1) r7'nin onayı main'de geçersiz okunur: `scripts/pack_approval.py check` (EES 2.14, PR #403) r7'nin inceleme satırını ve onay satırını PR #397'nin iç içe merge'üne (7e8aa77d87) bağlar → yeni sürüm + yeni bağımsız inceleme + yeni onay satırı; onaylayan Ali (GitHub GMG-ERP), satırları yazan hesap Beste'nin (sahip kararı 2026-11-11; emsal MOD-0178 D-6, MOD-0262-FU01 D-3). (2) ORTA-2 sahip kararı (Beste «Ekle», 2026-11-10; DL-3 CT kabul kaydı): `resolve-integrity` `AcceptHolder` aynılığı tutucu hareketin SkuId ve ItemId'sini de karşılaştırır (§8.3, §12, AC-26) — DL-4'te uygulandı ve testli (e9946f076). (3) Dilim durumu kaydedildi (§19.5): DL-1…DL-4 CT VERIFIED (DL-4 ACCEPTED değil), DL-5 / DL-6 başlamadı, WMS-COUNT-BUNDLE taslak. (4) DL-4 kayıt kararları: AC-35 / §9 Layout 'her sayfa görünümünde' (partial hariç); §15 0178 rota testi sayısı; diğerleri §19.5 tablosunda; son bakış 04 DÜŞÜK F-1…F-3 (künye / bant / §18) kapatıldı. Başka AC'nin anlamı değişmedi; davranış değişikliği yalnız AC-26 (uygulanmış). Önceki: r7 (2026-11-06) — yalnız künye: status draft → ready-for-dev (S-49; sahip «onayla» Beste 2026-11-06, onay satırı bu sürüme yazılır); gövde r6 (3fdc88a8) ile aynı. Son bakış 03 (3fdc88a8, KOŞULLU, 0 ENGEL, 0 ORTA, 2 DÜŞÜK) DÜŞÜK bulguları DL-1 talimatına (S-101). Önceki: r6 (2026-11-06) — bağımsız son bakış 02 (CT-APR-02, KOŞULLU, docs/records/reviews/MOD-0181/2026-11-06-b4e3f879-son-bakis-02.md) bulguları SB2/F-1…F-3 kapatıldı (submit koşulu Recount satırlarını kapsar, yeniden sayımda seçilmemiş anahtar için bulunan satır yasağı, Evidence dili taşıma + paylaşılan anahtar paritesi). Önceki: r5 (2026-11-06) — bağımsız son bakış 01 (CT-APR-02, KOŞULLU, docs/records/reviews/MOD-0181/2026-11-06-334b07df-son-bakis-01.md) bulguları SB1/F-1…F-9 kapatıldı (yeniden sayım sözleşmesi, Evidence Pack dili, test kancası ve saatler, ilk posting anahtar çakışması, olay izdüşümü, bulunan satır kuralları, ortak resx ve Web rotaları, sabotaj satırları). Önceki: r4 (2026-11-06) — bağımsız inceleme 02 (CT-APR-02, KOŞULLU, docs/records/reviews/MOD-0181/2026-11-06-170e4d66.md) yeni bulguları F-1…F-7 kapatıldı (SnapshotDrift kapalı-başarısız, iki yönlü Sayım eşleşmesi, dilim atamaları, tek olay türü, controller tabanı, G-0181-01 izin tarafı, .antigravity kapısı). Önceki: r3 (2026-11-06) — bağımsız inceleme 01 (CT-APR-02, KOŞULLU, docs/records/reviews/MOD-0181/2026-11-06-108cbf41.md) bulguları F-1…F-18 kapatıldı; F-1 sahip kararı A (Beste, 2026-11-06): PUT/DELETE yerine komut uçları, tek adlı istisna PUT /count-settings. Önceki: r2 (2026-11-06) — iki sahip teyidi işlendi (Beste, 2026-11-06): Q-21 = A (elle COUNT_* bugünkü izinle kalır, yeni izin yok, MOD-0173'e dokunulmaz; 0181 yalnız okuma tarafında \"elle\" ayrıştırır) ve Q-22 kapsamı (yalnız görev modeli; Q-7 = B geçerli). Önceki: r1 (2026-11-06) — sahip kararları işlendi, Q-1…Q-24 kapandı, Slim/Compact yeniden sayıldı (8 alan → slim). Önceki: r0 (2026-11-05) — ilk taslak, sahip kararı Beste 2026-11-05 \"başlatalım\" (MVP-5, merkez). Bağımsız inceleme (CT-APR-02) ve onay satırı (CT-APR-01) ayrı adımdır; r0 itibarıyla onay satırı yoktu (ilk onay satırı r7'ye yazıldı, approvals.tsv:67)."
+status_note: "ready-for-dev r9 (2026-12-02) — approval_status pending: r9 yeni bağımsız inceleme (CT-APR-02) ve yeni onay satırı (CT-APR-01, yazan ≠ onaylayan) bekler; DL-7 kodu bunlardan sonra yazılır. r8'in onay satırı approvals.tsv:83'tedir (origin/main; onaylayan Ali / GMG-ERP, 2026-11-12); r9 main'e girince r8 onayı bu dosyanın sha256'sına uymaz, bütün dilimler r9 onayına bağlanır. WMS-COUNT-BUNDLE ölçümü: origin/main 1.1.0, MVP-1 hattı 1.2.0 (MOD-0181-FU01), r9 eki 1.3.0 (CT adımı). target: TBD. Önceki not (r8 yazımında): ready-for-dev r8 (2026-11-11) — approval_status pending: r8 yeni bağımsız inceleme (CT-APR-02) ve yeni onay satırı (CT-APR-01, onaylayan Ali / GMG-ERP) bekler; r7'nin onay satırı (approvals.tsv:67) EES 2.14 ile main'de geçersiz okunur (pack_approval.py check: 'iç içe ya da ters merge', 7e8aa77d87, PR #397). Kod durumu (§19.5): DL-1 CT VERIFIED ve main'de (PR #397); DL-2, DL-3, DL-4 CT VERIFIED yalnız MVP-1 hattında (ct/line-ff-2026-11-11b); DL-4 ACCEPTED değil (canlı ölçüm AC-39 / AC-38 / ar ve §24 AuthService rol şablonu kapısı, Q-4 = A, MOD-0018-FU31); DL-5, DL-6 başlamadı; WMS-COUNT-BUNDLE taslak (dondurma ayrı CT adımı). r8 davranış farkı yalnız AC-26 (SKU + kalem aynılığı, ORTA-2, uygulanmış). target: TBD — plan satırı verilmedi (§19.4 Plan hizalaması), sahip tarihi yok. Önceki not: ready-for-dev r7 (2026-11-06) — künye S-49 gereği ready-for-dev (onay satırı ready-for-dev künyeli sürüme yazılır); approval_status pending: kod CT-APR-02 künye farkı incelemesi ve CT-APR-01 onay satırından sonra yazılır. ready-for-dev geliştirme başlangıcı ya da kabul değildir. Bağımsız inceleme 01 (F-1…F-18), 02 (F-1…F-7), son bakış 01 (SB1/F-1…F-9), 02 (SB2/F-1…F-3) r3–r6'da kapandı; son bakış 03 (r6, 3fdc88a8) 0 ENGEL / 0 ORTA, iki DÜŞÜK bulgu (numara alma sırası ve boşluk kuralı §8.12; durum öneki parite bekçisi) DL-1 talimatına (S-101). İzlenen kapı: .antigravity/** satırları (PKS-001 §4 cycle-count.*, RCS-001 §3 CNT) — onaylayan Beste, ayrı WP, modül PR'ından önce."
 owner: supply-chain-execution / merkez (Beste) — MVP-5
 branch: feature/sce/mod-0173-inventory-ledger-valuation
 started: 2026-11-05
@@ -27,6 +27,36 @@ dependencies: [MOD-0173, MOD-0173-FU02, MOD-0173-FU03, MOD-0174, MOD-0175, MOD-0
 ---
 
 # MOD-0181 — Cycle Counting (Sayım)
+
+> **Revizyon 9 (2026-12-02) — karar notu (AA-7, D-26).** Sahip kararı: `docs/records/decisions/2026-12/ct-owner-decisions-2026-12-02-04.md` AA-7
+> (Beste, 2026-12-02). Kayıt kod izni değildir: DL-7 kodu r9'un bağımsız incelemesi (CT-APR-02) ve onay satırından (CT-APR-01) sonra yazılır.
+> - **Karar:** dört göz kuralı (Q-5 = A) ret kararını da kapsar. Satırı sayan (`CountedBy`) ya da sayımı gönderen (`SubmittedBy`) kullanıcı o
+>   satırın farkını **reddedemez** → 403 `COUNT_SELF_APPROVAL_FORBIDDEN`. Kapsam yalnız `POST /api/warehouse/count-variances/{lineId}/reject`
+>   (`rejectCountVariance`), satırın iki ret durumunda da: `AwaitingApproval` ve (`Approved` + `Adjustment.Refused`). **Kapsam dışı:** `recount`
+>   (yeniden sayım) ve `resolve-integrity` (`AcceptHolder` / `Reject` kararları dahil); bunların bugünkü davranışı değişmez.
+> - **Hata kodu:** yeni kod yok. Mevcut `COUNT_SELF_APPROVAL_FORBIDDEN` (403) "onay ya da ret kararı" anlamına genişler (§8.5, §8.14); kullanıcı
+>   metni 7 dilde buna göre güncellenir (§11 r9).
+> - **Ölçülen kod yeri** (origin/main `7eb4c8354`; MVP-1 hattı `dcb3685a1` ve bu çalışma ağacında aynı blob): ret işleyicisinin yazım adımı
+>   `INV/Application/Features/CountVariances/Handlers/CommandHandlers/RejectCountVarianceHandler.cs:36-49` dört göz denetimi içermez — durum (`:38`),
+>   sürüm (`:39`), `CanReject` (`:40`), ardından doğrudan `Rejected` yazımı (`:43-44`). Kural `CycleCountDecisionRules.IsSelfApproval`
+>   (`INV/Domain/CycleCount/Rules/CycleCountDecisionRules.cs:63-64`: `approver == line.CountedBy || approver == count.SubmittedBy`) yalnız onayda
+>   çağrılır: emsal `ApproveCountVarianceHandler.cs:45-47`. Ekran: `frontend/Diten.Web/wwwroot/assets/js/Warehouse/CountVariances/index.js:103` onayı
+>   `!row.selfApproval` ile gizler, `:104` reddi gizlemez; `:154` `SelfApprovalNote` yalnız `AwaitingApproval`'da gösterilir. `selfApproval`
+>   bayrağını Web proxy hesaplar (`frontend/Diten.Web/Controllers/CountVariancesController.cs:298-299`). Ekran (`Approved` + `Refused`) satırda ret
+>   seçeneğini bugün hiç sunmaz (`index.js:107` yalnız `retry`); sunucu kuralı iki durumu da kapsar, ekran değişikliği `AwaitingApproval`'dadır.
+> - **Ölçülen metin yeri (CT talimatından fark):** `CycleCount.Error.COUNT_SELF_APPROVAL_FORBIDDEN` anahtarı **dört** resx ailesinde × 7 dil = 28
+>   dosyadadır: `Resources/Views/Warehouse/CountVariances/CountVariancesIndex`, `CountEvidenceExports/CountEvidenceExportsIndex`,
+>   `CycleCounts/CountSheet`, `CycleCounts/CycleCountsIndex` (origin/main'de `git grep -c` 28 dosya; kodları `Models/Warehouse/CycleCountProxy.cs:262`
+>   `CycleCount.Error.{kod}` anahtarına çevirir). `SelfApprovalNote` yalnız `CountVariancesIndex` × 7. Talimat iki aileyi saymıştı; r9 dört ailenin
+>   hepsini aynı metne bağlar (aynı anahtar, her dilde dört ailede aynı metin).
+> - **Sözleşme:** WMS-COUNT-BUNDLE sürümü ölçüldü — origin/main **1.1.0** (`docs/analysis/contracts/wms-count-bundle.openapi.yaml:74`), MVP-1 hattı
+>   ve bu çalışma ağacı **1.2.0** (`:91`, MOD-0181-FU01). r9 eki **1.3.0, yalnız ekleme**: `rejectCountVariance` `x-error-codes` listesine
+>   `COUNT_SELF_APPROVAL_FORBIDDEN` (bugünkü liste `:443`). Yazan CT'nin tek yazıcı adımıdır; bu paket YAML'a dokunmaz.
+> - **Geriye dönük etki yok:** r9'dan önce sayan ya da gönderen tarafından verilmiş ret kararları geçerli kalır; düzeltme ya da yeniden açma yok.
+> - **Dal:** MVP-1 hattı `feature/sce/mod-0173-inventory-ledger-valuation` (künye `branch:`; Q-23 = A).
+> Etkiler: künye (revision, status_note), bu not, §8.5, §8.14, §11, §13, §14, §16 (yeni DL-7: AC-53…AC-58), §17, §18, §19.6 (yeni), §23 (DL-7),
+> §24 (DL-7). §21 değişmez: başarısız komut merkezi denetime 0 kayıt yazar (§8.11), `RejectCountVarianceCommand` satırı aynı kalır. §5 Repo Scope
+> değişmez — dokunulacak dosyaların hepsi 0181'indir. Aşağıdaki r8 bandı r8 anının durumudur; r8 sonradan onaylandı (`approvals.tsv:83`).
 
 > **ready-for-dev (r8, 2026-11-11).** Bu paket `status: ready-for-dev`, `approval_status: pending`'dir. **Paket onaylanmadan geliştirme
 > başlamaz:** kod yalnız `ready-for-dev` künye + bağımsız inceleme kaydı (CT-APR-02) + onay satırı (CT-APR-01) ile yazılır (AGENTS.md Çekirdek
@@ -712,8 +742,12 @@ yok. Her iki sonuç da satırı son duruma getirir; `Closed` koşulu böylece ul
   (AuthService WP). MOD-0023 iş akışı v1'de kullanılmaz. Blueprint "approvals optional" der (satır 182 L).
 - **Dört göz (Q-5 = A, karar 2026-11-06):** zorunlu — onaylayan, satırın `CountedBy`'ı ve sayımın `SubmittedBy`'ı olamaz → 403 `COUNT_SELF_APPROVAL_FORBIDDEN`
   (emsal `ExpiryRules.SeparationOfDuties`, `c101e22fa:INV/Domain/Expiry/Rules/ExpiryRules.cs:205`; `RecallRules.cs:211`). Ayarla kapatılamaz;
-  e-imza (MOD-0022) v1'de yok.
-- **Ret:** gerekçe zorunlu (≤ 500) → `Rejected`, hareket yok.
+  e-imza (MOD-0022) v1'de yok. **r9 (AA-7, D-26):** kural ret kararını da kapsar — satırın `CountedBy`'ı ve sayımın `SubmittedBy`'ı satırı
+  **reddedemez** (`AwaitingApproval` ve `Approved` + `Refused` durumlarında) → aynı 403 `COUNT_SELF_APPROVAL_FORBIDDEN`, satır, karar, sürüm ve
+  olaylar değişmez. Denetim sırası onaydaki gibidir: sayım durumu, `If-Match`, `CanReject`, sonra dört göz (emsal `ApproveCountVarianceHandler.cs:42-47`);
+  aynı kural fonksiyonu kullanılır (`CycleCountDecisionRules.IsSelfApproval`; ad değişebilir, ikinci kopya yazılmaz). `recount` ve
+  `resolve-integrity` dört göze tabi değildir (AA-7 kapsam dışı).
+- **Ret:** gerekçe zorunlu (≤ 500) → `Rejected`, hareket yok. Sayan ve gönderen reddedemez (r9, dört göz yukarıda).
 - **Yeniden sayım (Q-11 = A, karar 2026-11-06; sözleşme r5, SB1/F-1):** yalnız elle tetiklenir (otomatik yeniden sayım yok).
   **Uç:** `POST /api/warehouse/cycle-counts/{countId}/recount` (`CountVariancesController`, izin `cycle-count.variances.recount`, `Idempotency-Key`
   zorunlu, `If-Match` = kaynak sayımın `Version`'ı). **Gövde:** `{ lineIds: uuid[1..200], reason: string, assignedTo?: uuid, plannedDate?: date,
@@ -844,7 +878,7 @@ yazmaz" — 0181 ayrı sayaç **yazmaz**. RCS-001 §3 tablosuna `CNT` satırı k
 | `COUNT_SNAPSHOT_DRIFT` | 409 | `SnapshotDrift` satırda onay (F-5) |
 | `COUNT_LINES_UNCOUNTED` | 422 | submit'te sayılmamış satır |
 | `COUNT_QUANTITY_INVALID` | 400 | negatif, > 6 ondalık, sayı değil |
-| `COUNT_SELF_APPROVAL_FORBIDDEN` | 403 | dört göz (Q-5 = A) |
+| `COUNT_SELF_APPROVAL_FORBIDDEN` | 403 | dört göz (Q-5 = A): onay **ya da ret** kararı (r9, AA-7 / D-26); `recount` ve `resolve-integrity` dışında |
 | `COUNT_LOT_UNKNOWN` | 422 | `Found` satırda MOD-0174'te kayıtlı olmayan lot (Q-10 = A) |
 | `COUNT_SERIAL_NOT_POSTABLE` | 422 | seri kontrollü satırda onay — v1'de post edilmez (Q-10 = A) |
 | `COUNT_REASON_REQUIRED` | 400 | ret / iptal gerekçesiz |
@@ -929,6 +963,20 @@ Compact'a özgü `Create/Edit/Details.cshtml` ve `_Form.cshtml` **yok**. Liste e
 --module {Module} --format gaps` koşar ve sapmayı sahibine sorar (liste ekranı dokunma protokolü). Sayım formu DataTable değildir; satırlar
 sunucu sayfalıdır.
 
+**r9 (AA-7, D-26) — ret seçeneği ve metin (DL-7):**
+- Fark İzi karar formunda `selfApproval = true` olan satırda **onay ve ret** seçenekleri gizli ve devre dışıdır
+  (`wwwroot/assets/js/Warehouse/CountVariances/index.js` `choicesFor`; bugün `:103` yalnız onayı gizler, `:104` reddi gizlemez). Yeniden sayım
+  izinle görünür kalır; hiçbir seçenek kalmazsa karar düğmesi gizlenir (`:156`, mevcut davranış). Ekran kuralı sunucu kuralının yerine geçmez;
+  `Controllers/CountVariancesController.cs:15-16` yorumu "Onayla / Reddet" olarak güncellenir.
+- `CycleCount.Error.COUNT_SELF_APPROVAL_FORBIDDEN` — dört ailede (`CountVariancesIndex`, `CountEvidenceExportsIndex`, `CountSheet`,
+  `CycleCountsIndex`) × 7 dil, her dilde dört ailede aynı metin. en: "You cannot approve or reject a variance you counted or submitted." · tr:
+  "Saydığınız ya da gönderdiğiniz bir fark için onay ya da ret kararı veremezsiniz." · fr, es, zh, ar, ru: aynı anlam (bugünkü metinler yalnız
+  "onaylayamazsınız" der).
+- `SelfApprovalNote` — `CountVariancesIndex` × 7. en: "You counted or submitted this line, so another person must approve or reject it." · tr:
+  "Bu satırı siz saydınız ya da gönderdiniz; onay ya da ret kararını başka biri vermelidir." · öteki beş dil aynı anlam.
+- Servis iletisi (kullanıcıya gösterilmez; Web kodu yerelleştirir): onay ve ret için tek İngilizce ileti, "The user who counted the line or
+  submitted the count may not approve or reject its variance." (bugün `ApproveCountVarianceHandler.cs:47` yalnız "approve" der).
+
 ## 12. Validation Rules
 
 | Field | Required | Format/Rule | DB-level | Pre-check |
@@ -968,6 +1016,8 @@ sunucu sayfalıdır.
 - **Başka kiracı / şirket kaydı** — Expected: 404 (403 değil).
 - **Sayılmamış satırla submit** — Expected: 422 `COUNT_LINES_UNCOUNTED`; durum değişmez.
 - **Kendi saydığını onaylama** — Expected: 403 `COUNT_SELF_APPROVAL_FORBIDDEN` (Q-5 = A).
+- **Kendi saydığını ya da gönderdiğini reddetme (r9, AA-7)** — Expected: 403 `COUNT_SELF_APPROVAL_FORBIDDEN`; satır, karar, sürüm ve olaylar
+  değişmez; başka bir yetkili aynı satırı reddedebilir.
 - **Kayıtsız lotla bulunan satır** — Expected: 422 `COUNT_LOT_UNKNOWN`; satır yazılmaz (Q-10 = A).
 - **Seri kontrollü satırda onay** — Expected: 422 `COUNT_SERIAL_NOT_POSTABLE`; defterde hareket yok (Q-10 = A).
 - **MOD-0173 elle `COUNT_*` hareketi, `sourceModule = "MOD-0181"` beyanıyla** — Expected: 0181 görünümünde "Sayım" değil "Elle" + "kaynak beyanı
@@ -996,7 +1046,7 @@ bu pakette (`SCE/MOD-0178-putaway-picking-packing.md:2062-2064`). Depoda `cycle-
 | `cycle-count.counts.cancel` | 3 (`cancel`) | DL-1 | `POST …/cancel` — Draft'ta soft delete, sonrasında iptal (r3: ayrı `.delete` anahtarı yok, F-1) |
 | `cycle-count.counts.record` | 3 (bu pakette kayıtlı) | DL-2 | miktar gir (`POST …/lines/{lineId}/count`), bulunan satır ekle, submit |
 | `cycle-count.variances.read` | 1 | DL-3 | Variance Trace, beklenen / fark görünümü |
-| `cycle-count.variances.approve` / `.reject` | 2 | DL-3 | onay / ret |
+| `cycle-count.variances.approve` / `.reject` | 2 | DL-3 | onay / ret — ikisi de dört göze tabi (ret: r9, AA-7, DL-7); izin dört gözü aşmaz |
 | `cycle-count.variances.recount` | 3 (bu pakette kayıtlı) | DL-3 | yeniden sayım iste (`POST …/cycle-counts/{countId}/recount`, §8.5) |
 | `cycle-count.variances.post` | 3 (bu pakette kayıtlı) | DL-3 | `Pending` / rezervasyon engelli düzeltmeyi yeniden dene |
 | `cycle-count.variances.resolve` | 3 (bu pakette kayıtlı) | DL-3 | `IntegrityError` uzlaştır (yalnız sorumlu) |
@@ -1115,6 +1165,15 @@ bozma geri alınır (kendi kopyasıyla ölçen test guard sayılmaz).
 
 - [ ] AC-45 (zorunlu) — Gateway kapsama testi (`Mod0181CycleCountRouteTests`, ayrı dosya) 0181'in her ucunu mevcut `/api/warehouse/{everything}` rotasıyla 5067'ye yönlendirildiği haliyle doğrular; `ocelot.json` değişmez (Q-15 = A) — integration-agent.
 
+**DL-7 — ret kararına dört göz (r9, AA-7 / D-26; arka uç + ekran)**
+
+- [ ] AC-53 (zorunlu) — Ret dört göz, sayan: satırı sayan kullanıcı (`CountedBy`; `cycle-count.variances.reject` taşısa da) `POST …/count-variances/{lineId}/reject` (geçerli gerekçe, `Idempotency-Key`, doğru `If-Match`) → 403 `COUNT_SELF_APPROVAL_FORBIDDEN`; satırın `Status`, `Decision` ve `Version`'ı değişmez, `wms_count_events`'te yeni `Rejected` olayı yok, merkezi denetim kaydı 0, defter hareketi yok. İki ayrı vaka: (a) `AwaitingApproval`, (b) `Approved` + `Adjustment.Refused` (AC-27 kurgusu). Sabotaj: `RejectCountVarianceHandler`'daki dört göz denetimini kaldır → (a) ve (b) kırmızı.
+- [ ] AC-54 (zorunlu) — Ret dört göz, gönderen: sayımı gönderen (`SubmittedBy`) ama satırı saymamış kullanıcı için AC-53'ün (a) ve (b) vakaları aynı sonucu verir. Sabotaj: kural fonksiyonundan `SubmittedBy` karşılaştırmasını kaldır → AC-54 ve AC-22 birlikte kırmızı (tek kural iki komut; ikinci kopya yazılmadığının kanıtı).
+- [ ] AC-55 (zorunlu) — Başkası reddeder: sayan da gönderen de olmayan, `variances.reject` sahibi kullanıcı (a) ve (b) durumlarında 200 → `Rejected`, `Decision.Kind = Rejected`, `Decision.By` = o kullanıcı, gerekçe saklı, hareket yok; aynı satıra önce sayanın 403'ü gelmiş olsa da (403 satırı kilitlemez). Kapsam bekçisi (AA-7): sayan kullanıcının aynı satır için `recount` isteği 200 alır (dört göz 403'ü yok); `ResolveCountAdjustmentIntegrityHandler` DL-7'de değişmez. Sabotaj: dört göz denetimini `RequestCountRecount` işleyicisine de ekle → kapsam bekçisi kırmızı.
+- [ ] AC-56 (zorunlu) — Tekrar istek: (i) başkasının başarılı reddi aynı `Idempotency-Key` ve aynı gövdeyle tekrarlanınca 200 replay, ikinci olay ve denetim kaydı yok (§8.11); (ii) sayanın 403 alan isteği aynı anahtarla tekrarlanınca yine 403 (403 replay kaydı bırakmaz); (iii) aynı anahtar, farklı gerekçe → 400 `IDEMPOTENCY_KEY_REUSED` (mevcut kural); (iv) sayan, başkasının başarılı ret isteğindeki anahtar ve gövdeyle istek atarsa replay almaz — anahtar istek sahibi kullanıcıya bağlıdır (WMS-COUNT-BUNDLE kural 5), satır artık `Rejected` olduğundan 409 `COUNT_INVALID_STATE`. Sabotaj: anahtar aramasından kullanıcıyı düşür → (iv) 200 replay alır, kırmızı.
+- [ ] AC-57 (zorunlu) — Ekran (vitest; üretim betiği jsdom'da, emsal `frontend/Diten.Web/tests/cycle-count-dashboard-variances-no-guid.test.js`): `selfApproval = true` + `AwaitingApproval` satırında karar formunun `approve` ve `reject` seçenekleri gizli ve devre dışı, `recount` izinle görünür; `recount` izni yoksa karar düğmesi (`oc-btn-decide`) gizli ve `SelfApprovalNote` gösterilir; `selfApproval = false` satırında üç seçenek görünür. Sabotaj: `index.js`'te ret satırındaki `!row.selfApproval` koşulunu kaldır → kırmızı.
+- [ ] AC-58 (zorunlu) — Metin ve sözleşme: `CycleCount.Error.COUNT_SELF_APPROVAL_FORBIDDEN` dört resx ailesinde (`CountVariancesIndex`, `CountEvidenceExportsIndex`, `CountSheet`, `CycleCountsIndex`) 7 dilde var ve her dilde dört ailede aynı metin; en ve tr metni §11 r9'daki dizgeye eşit (test sabit dizgeyle ölçer); `SelfApprovalNote` 7 dilde var, en / tr §11 r9 dizgesi; WMS-COUNT-BUNDLE 1.3.0'da `rejectCountVariance` `x-error-codes` `COUNT_SELF_APPROVAL_FORBIDDEN` içerir ve sözleşme testi (§17 Sözleşme) bunu doğrular. Sabotaj (ayrı ayrı): bir ailenin `tr` metnini eski metne geri çevir → aile eşitliği kırmızı; sözleşme listesinden kodu çıkar → sözleşme testi kırmızı.
+
 **İsteğe bağlı**
 
 - [ ] AC-46 (isteğe bağlı) — Sayım formunda opak `scanRef` alanı kabul edilir ve saklanır, doğrulanmaz (MOD-0182 kapısı; Q-12 = A).
@@ -1137,6 +1196,10 @@ bozma geri alınır (kendi kopyasıyla ölçen test guard sayılmaz).
   "delete" `:218` karşılığı, 02/F-6).
 - **Build:** `Diten.InventoryService`, `Diten.Web` PASS; Gateway test projesi (AC-45) PASS (Q-15 = A — `ocelot.json` değişmez).
 - **Sözleşme:** WMS-COUNT-BUNDLE taslağına karşı sözleşme testi (`WmsDraftContract.cs` emsali, `c101e22fa:INVT/Warehouse/WmsDraftContract.cs`).
+- **r9 (DL-7):** AC-53…AC-56 InventoryService test ağacında gerçek Mongo ile; emsal `AC22_the_counter_and_the_submitter_may_not_approve_and_nothing_posts`
+  (`services/Diten.InventoryService/tests/Diten.InventoryService.Tests/CycleCount/CycleCountDecisionTests.cs:64-86`). AC-57 vitest üretim betiğini
+  jsdom'da koşar. AC-58 resx parite (AC-37) + en / tr sabit metin + aile eşitliği; sözleşme testi 1.3.0'a karşı. Servise dokunulduğu için
+  **bütün** InventoryService test paketi koşar (filtre yok). Her "Sabotaj:" maddesi kabul kaydında komut + kırmızı çıktı + geri alma ile yazılır.
 
 ## 18. Ready-for-dev Checklist
 **r8 (son bakış 04 F-1):** standart bu listeyi ready-for-dev'den önce onaylanacak maddeler sayar (`module-pack-standard.md:279`). Belge maddeleri
@@ -1168,6 +1231,9 @@ Doğası gereği ready-for-dev **sonrası** olan kapılar ayrı alt başlıktad�
   WP-MOD0181-ANTIGRAVITY-ROWS ile MVP-1 hattında yazıldı (`99ea4c5c1`, sahip onayı Beste 2026-11-10; `LINE:.antigravity/rules/permission-key-standard.md:103`,
   `LINE:.antigravity/rules/record-coding-standard.md:71`); main'de yok — hat PR'ı main'e girince kapanır
 - [ ] WMS-COUNT-BUNDLE dondurma (CT adımı, `docs/analysis/contracts/wms-count-bundle.openapi.yaml`)
+- [ ] **r9:** bağımsız inceleme (CT-APR-02) ve onay satırı (CT-APR-01, yazan ≠ onaylayan) — ikisi de yok; DL-7 kodu bunlardan sonra
+- [ ] **r9:** WMS-COUNT-BUNDLE 1.3.0 eki — CT tek yazıcı adımı, yalnız ekleme (`rejectCountVariance` `x-error-codes`; `info.version`,
+  `x-source-pack` ve `x-changelog`'a ekleme, 1.2.0 deseni `wms-count-bundle.openapi.yaml:89-90`); DL-7 kabulünden önce
 
 ## 19. Implementation Notes
 
@@ -1397,6 +1463,30 @@ bekleniyor**; `wms_count_settings` bildirimi de teyit bekliyor), `SharedResource
 `CentralAuditDeclarationTests` sayısı AC-11'de `c101e22fa` tabanıyla "87 + …" yazılı; ölçüm dilim anındaki tabana göredir (DL-1 101 → 106, DL-3
 109 → 116 — kayıtlar `:18`, `:48`); AC-11 metni değiştirilmedi.
 
+### 19.6 r9 — okunan kaynaklar, ölçümler, açık noktalar (2026-12-02)
+
+**Okunan kaynaklar (salt okuma):** karar kaydı `docs/records/decisions/2026-12/ct-owner-decisions-2026-12-02-04.md` (tamamı; AA-7). origin/main
+`7eb4c8354` (MVP-1 hattı `dcb3685a1` ve bu çalışma ağacında aynı blob): `RejectCountVarianceHandler.cs:1-56`, `ApproveCountVarianceHandler.cs:30-60`,
+`CycleCountDecisionRules.cs:40-90`, `CycleCountErrorCodes.cs:23`, `frontend/Diten.Web/wwwroot/assets/js/Warehouse/CountVariances/index.js:90-215`,
+`frontend/Diten.Web/Controllers/CountVariancesController.cs:10-20`, `:255-305`, `frontend/Diten.Web/Models/Warehouse/CycleCountProxy.cs:252-262`,
+`services/Diten.InventoryService/tests/Diten.InventoryService.Tests/CycleCount/CycleCountDecisionTests.cs:60-95`,
+`frontend/Diten.Web/tests/cycle-count-dashboard-variances-no-guid.test.js:1-90`; resx `git grep` (anahtar 28 dosya, `SelfApprovalNote` 7 dosya);
+`docs/analysis/contracts/wms-count-bundle.openapi.yaml` (çalışma ağacı `:1-105`, `:418-445`; origin/main `:74`); `execution/approvals/approvals.tsv:83`
+(origin/main). Ölçümler Revizyon 9 notundadır.
+
+**Kapsam dışı gözlem (r9 değiştirmez; sahibe soru):** Fark İzi, (`Approved` + `Refused`) satırda her ret kodunda yalnız "Yeniden dene"yi sunar
+(`index.js:107`), oysa sunucu `retry`'ı yalnız rezervasyon engelinde (`INSUFFICIENT_STOCK`) kabul eder (`CycleCountDecisionRules.cs:84-87`) ve bu
+satırda `reject` / `recount`'a izin verir (§8.3; `CanReject` `:75`, `CanRecount` `:78`). Sonuç (çıkarım, canlı ölçülmedi): rezervasyon dışı bir
+ret kodunda kullanıcı ekrandan yalnız 409 alan "Yeniden dene"yi görür, reddi ya da yeniden sayımı ekrandan yapamaz. Bu, DL-4 ekranının konusudur;
+r9 kapsamına alınmadı (Ö-R9-1).
+
+**Açık noktalar:**
+
+| Kimlik | Soru | Seçenekler | Karar sahibi | Durum |
+|---|---|---|---|---|
+| Ö-R9-1 | (`Approved` + `Refused`) satırda ekranın sunduğu seçenekler (yukarıdaki gözlem) | A ayrı paket revizyonu + ekran düzeltmesi · B FU · C olduğu gibi kalır | Beste | **açık** |
+| Ö-R9-2 | r9 onay satırının zamanı: r9 main'e girince r8 onayı düşer (bütün dilimler) | A r9 kendi turunda · B açık bir MOD-0181 dilim kabulüyle aynı tur | Beste (CT önerir) | **açık** |
+
 ## 20. Follow-up Items
 - **FU-0181-ABC** — ABC sınıfına göre otomatik döngü (Q-2).
 - **FU-0181-AI** — Blueprint AI Assist (Summarize / Extract / Recommend / Route) ve AI kapıları (Q-14).
@@ -1466,6 +1556,7 @@ RCS-001 §3 tablosuna yazılması korunan yol değişikliğidir (ayrı sahip ona
 | DL-4 | ekranlar (Cycle Count Dashboard, sayım formu, Variance Trace) + manifest + 7 dil + 375 px + yardım | Layout & Shell Contract, Frontend File Contract, Ekranlar ve Blueprint soft pages, Page Help (UXH-001) | E4 | plan kimliği yok | plan satırı yok |
 | DL-5 | Evidence Pack dışa aktarımı (arka uç + ekran) | CountEvidenceExport, Ekranlar ve Blueprint soft pages, Audited Events | E4 | plan kimliği yok | plan satırı yok |
 | DL-6 | yalnız Gateway kapsama testi (integration-agent; DL-1'den sonra; `ocelot.json` değişmez — Q-15 = A, F-9) | Gateway / API Routing Decision | E3 | plan kimliği yok | plan satırı yok |
+| DL-7 | ret kararına dört göz (r9, AA-7 / D-26): `reject`'te sayan ya da gönderen 403 `COUNT_SELF_APPROVAL_FORBIDDEN`, Fark İzi ret seçeneği `selfApproval` satırında gizli, 7 dil metni (arka uç + ekran) | Onay ve eşik, Hata kodları, Frontend File Contract, Failure Path to Verify, Authorization Convention, Acceptance Criteria, Test Expectations, Implementation Notes | E4 | plan kimliği yok | plan satırı yok |
 
 ## 24. Dilim kapıları ve bağlı kararlar
 
@@ -1479,12 +1570,14 @@ Paket onaylanmadan (künye `approved` / `ready-for-dev` + CT-APR-02 inceleme kay
 | DL-4 | karar kapandı (Q-12 — r1); AuthService rol şablonu WP'si (Q-4 = A; Ali) kabul kapısı | — | AC-35…AC-42, AC-46 |
 | DL-5 | karar kapandı (Q-18 — r1) | `CentralAuditDeclarationTests`, `SingleSystemOfRecordArchitectureTests` (kanıt koleksiyonları) | AC-43, AC-44, AC-50 |
 | DL-6 | karar kapandı (Q-15 = A — r1) | gateway test projesi (integration-agent); `ocelot.json` değişmez | AC-45 |
+| DL-7 | karar kapandı (AA-7 / D-26 — r9); DL-3 (ret ucu) ve DL-4 (Fark İzi) kodu yerinde; WMS-COUNT-BUNDLE 1.3.0 eki CT adımı | — (0181 içi; yeni komut yok, `CentralAuditDeclarationTests` sayısı değişmez) | AC-53…AC-58 |
 
 Sıra: DL-1 → DL-2 → DL-3 → DL-4 → DL-5. DL-4'ün geliştirmesi DL-2'den sonra DL-3 ile paralel yürüyebilir, ama **DL-4 kabulü DL-3 kabulünden
 sonradır** (AC-38 `variances.read` sayfası, AC-40 `Refused` ve elle `COUNT_*` KPI'ları, Variance Trace onay / ret / retry eylemleri DL-3 uçlarına
 dayanır — F-10); DL-6 DL-1'den sonra her an. Bütün dilimler tek çalışma
 dalında yürür: `feature/sce/mod-0173-inventory-ledger-valuation` (Q-23 = A, karar 2026-11-06). MOD-0178 ile paralel
 yürür (`SCE/MOD-0178-putaway-picking-packing.md:136`); paylaşılan test dosyalarında (§5) sayı / liste çakışması birleştirmede sırayla çözülür.
+**r9:** DL-7, DL-3 ve DL-4 kodundan sonra, aynı çalışma dalında; DL-5 / DL-6'ya bağlı değildir.
 
 ## 25. Page Help (UXH-001)
 - `CYCLECOUNTS` → `Help.CYCLECOUNTS.Purpose`, `.Audience`, `.Step1Title`/`.Step1` … `.Step4` (1: depo ve kapsamı seç, 2: sayımı başlat — anlık
