@@ -1616,6 +1616,18 @@ class ExactnessTests(InboxCase):
         self.assertNotIn(value, text)
         self.assertTrue(text.startswith("RET · değişim kökünün yolu aynen yazdırılamıyor"), text)
 
+    def test_a_name_is_asked_for_a_secret_as_it_would_be_printed_too(self):
+        class Marked:      # a detector that takes a "?" for part of a value, as a class of printable characters would
+            @staticmethod
+            def scan_line(path, number, text):
+                return ["bulgu"] if "x?y" in text else []
+
+        real = inbox.detectors
+        inbox.detectors = lambda: Marked
+        self.addCleanup(setattr, inbox, "detectors", real)
+        self.assertEqual(inbox.shown("ax\u00e9yb.md"), "(ad gizlendi: sır biçimi taşıyor)")      # printed, it would read ax?yb.md
+        self.assertEqual(inbox.shown("ax\u00e9zb.md"), "ax?zb.md")
+
     def test_the_store_folder_swapped_for_a_link_is_not_followed(self):
         self.can_walk()
         self.root.put("teslim-1/belge.md", INTERNAL)

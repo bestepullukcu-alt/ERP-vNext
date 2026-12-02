@@ -229,13 +229,13 @@ def shaped(text):
 
 def shown(name, limit=None):
     """A name as it may be printed: a character outside NAME_ALLOWED as "?"; with limit, only that many characters.
-    Nothing is printed of a name when the name, or the piece that would be printed, has the shape of a secret, in
+    Nothing is printed of a name when the name, or what would be printed of it, has the shape of a secret, in
     whole or in one of its folder names: cutting a name can leave such a shape at its end where the whole name
-    showed none. Masking cannot: it puts "?" where a character was and neither removes nor joins anything."""
+    showed none, and a detector may take a "?" for part of a value."""
     name = str(name)
     piece = name if limit is None else name[:limit]
     printed = named(piece)
-    if shaped(name) or shaped(piece):
+    if shaped(name) or shaped(printed):
         return HIDDEN
     return piece if printed == nfc(piece) else printed      # as it stands on the disk when nothing was masked
 
