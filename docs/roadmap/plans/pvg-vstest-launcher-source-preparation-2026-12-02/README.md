@@ -1,5 +1,5 @@
 ---
-status: awaiting-owner-method-scope-approval
+status: owner-method-scope-approved-awaiting-preparation-gates
 module: MOD-0230
 execution_authority: none
 ---
@@ -35,7 +35,7 @@ Sekiz ayrı mutant ve 16 aşama, gerçek başarısız/başarılı assertion çif
 3. İşçi kaynakları ve manifesti üretir. Bütün yeni kaynaklar, bağımlılıklar ve sekiz tüketici farkı bağımsız tam inceleme ve Root benimsemesinden geçer.
 4. Bundan sonra somut komut/ortam/kaynak/süre sınırları olan ayrı build/runtime/ölçüm kapıları değerlendirilir. Bu paket onları açmaz.
 
-Aynı onaylı yöntemin sonraki Root kontrolleri yeniden insan onayı istemez. Yeni kapsam, kaynak veya kabul şartı değişikliği doğarsa ayrı karar gerekir. Bugün yeni WP/R5/GO, pack revizyonu, PR veya yayın kararı yoktur.
+Aynı onaylı yöntemin sonraki Root kontrolleri yeniden insan onayı istemez. Yeni kapsam, kaynak veya kabul şartı değişikliği doğarsa ayrı karar gerekir. Önerinin hazırlandığı anda yeni WP/R5/GO, pack revizyonu, PR veya yayın kararı yoktu; sonraki sahip kararı aşağıdadır.
 
 ## Paket içeriği ve kaynakların statüsü
 
@@ -53,3 +53,7 @@ Ali'nin iki örneği sonradan kısa ömürlü testhost edinimini doğrulamaz; bu
 Kararın dayanağı: `docs/guides/operations/control-tower-operating-card.md` §7, “Mimari veya kapsam değişikliği — Her seferinde açık onay”; S-117 mevcut kapsam içinde özerk ilerlemeyi sürdürür. Bu üç somut fark önceki dar yöntemin dışındadır. Yeni karar yalnız bunları kapsar; mevcut modül onayı yeniden istenmez.
 
 Git gorunumlerinde yalniz sondaki bos satirlar temizlendi; yazarlarin byte-exact asil belgeleri ve proof hashleri RAW-01.zip icinde korunur.
+
+## Doğrudan sahip onayı — 2 Aralık 2026
+
+Kullanıcı somut üç yöntem farkına “onaylıyorum” dedi. Karar: `docs/records/decisions/2026-12/pvg-mod0230-vstest-launcher-method-owner-approval-01.md`. Yöntem kapsamı onaylandı; yeni successor WP-0230-DL12-ACL-NEG-01-R5 kaynak hazırlığı için normal kapılara hazırlanıyor. Önceki öneri ve inceleme ifadeleri kendi tarihli sınırlarını korur. Bu güncelleme kaynak yazım/build/runtime/ölçüm GO değildir. Aynı onaylı yöntemin sonraki Root kapıları için yeniden insan kapsam onayı istenmez.
