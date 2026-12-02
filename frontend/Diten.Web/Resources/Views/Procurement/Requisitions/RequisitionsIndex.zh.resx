@@ -40,4 +40,8 @@
   <data name="ActionSubmit" xml:space="preserve"><value>提交审批</value></data>
   <data name="ConfirmSubmit" xml:space="preserve"><value>提交此申请以供审批？</value></data>
   <data name="SubmitSuccess" xml:space="preserve"><value>申请已提交审批。</value></data>
+  <data name="ErrorInvalidState" xml:space="preserve"><value>采购申请当前状态下不允许执行此操作。</value></data>
+  <data name="ErrorNotFound" xml:space="preserve"><value>找不到采购申请。</value></data>
+  <data name="ErrorUnknownReference" xml:space="preserve"><value>在产品主数据中找不到采购申请中的某个项目。</value></data>
+  <data name="ErrorValidationFailed" xml:space="preserve"><value>提交的信息不完整或包含无效值。请检查字段后重试。</value></data>
 </root>

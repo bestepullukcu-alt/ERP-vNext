@@ -40,4 +40,8 @@
   <data name="ActionSubmit" xml:space="preserve"><value>إرسال للموافقة</value></data>
   <data name="ConfirmSubmit" xml:space="preserve"><value>هل تريد إرسال هذا الطلب للموافقة؟</value></data>
   <data name="SubmitSuccess" xml:space="preserve"><value>تم إرسال الطلب للموافقة.</value></data>
+  <data name="ErrorInvalidState" xml:space="preserve"><value>هذا الإجراء غير مسموح به في الحالة الحالية لطلب الشراء.</value></data>
+  <data name="ErrorNotFound" xml:space="preserve"><value>تعذّر العثور على طلب الشراء.</value></data>
+  <data name="ErrorUnknownReference" xml:space="preserve"><value>تعذّر العثور على أحد أصناف طلب الشراء في البيانات الرئيسية للمنتجات.</value></data>
+  <data name="ErrorValidationFailed" xml:space="preserve"><value>البيانات المرسلة غير مكتملة أو تحتوي على قيم غير صالحة. تحقق من الحقول وحاول مرة أخرى.</value></data>
 </root>

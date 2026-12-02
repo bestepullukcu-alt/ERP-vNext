@@ -39,6 +39,36 @@ const InvoiceMatchList = (function () {
         if (current && typeof current === 'object' && Object.keys(current).length) L = current;
     };
 
+    // WP-PROC-COMMON-01 DL-1: Procurement error codes are never shown raw — each maps to a page resource
+    // (InvoiceMatchIndex.*.resx). An unmapped code, free text or a non-JSON body shows the shared GatewayError text;
+    // 403 is AccessDenied, 401 is Unauthorized.
+    const ERROR_CODE_KEYS = {
+        VALIDATION_FAILED: 'ErrorValidationFailed',
+        LINE_AMOUNT_MISMATCH: 'ErrorLineAmountMismatch',
+        UNKNOWN_REFERENCE: 'ErrorUnknownReference',
+        CURRENCY_MISMATCH: 'ErrorCurrencyMismatch',
+        DUPLICATE_INVOICE: 'ErrorDuplicateInvoice',
+        INVALID_STATE: 'ErrorInvalidState',
+        NOT_FOUND: 'ErrorNotFound',
+        SUPPLIER_NOT_TRANSACTABLE: 'ErrorSupplierNotTransactable'
+    };
+    const errorText = (value) => {
+        const key = ERROR_CODE_KEYS[String(value ?? '').trim()];
+        return (key && L[key]) || L.GatewayError || L.ErrorOccurred || '';
+    };
+    const readErrors = async (res) => {
+        if (res?.status === 403) return L.AccessDenied || L.ErrorOccurred || '';
+        if (res?.status === 401) return L.Unauthorized || L.ErrorOccurred || '';
+        try {
+            const body = await res.json();
+            const errs = body?.errors || body?.Errors;
+            if (Array.isArray(errs) && errs.length) return [...new Set(errs.map(errorText).filter(Boolean))].join(' ');
+            const code = body?.error?.code || body?.data?.error?.code;
+            if (code) return errorText(code);
+        } catch (e) { }
+        return L.GatewayError || L.ErrorOccurred || '';
+    };
+
     const getAuthHeaders = (includeJson = false) =>
         window.DitenDataTable?.getAuthHeaders?.(includeJson) || {};
 
@@ -386,7 +416,7 @@ const InvoiceMatchList = (function () {
                             headers: getAuthHeaders(true),
                             body: JSON.stringify(ids)
                         });
-                        if (!res.ok) throw new Error('Bulk delete failed.');
+                        if (!res.ok) { window.showToast?.(await readErrors(res), 'error'); return; }
                         reloadWithSuccessToast('BulkDeleteSuccess', String(ids.length));
                     } catch (error) {
                         console.error(error);
@@ -415,7 +445,7 @@ const InvoiceMatchList = (function () {
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({ decision })
                 });
-                if (!res.ok) throw new Error('Resolve failed.');
+                if (!res.ok) { window.showToast?.(await readErrors(res), 'error'); return; }
                 reloadWithSuccessToast('ResolveSuccess');
             } catch (error) {
                 console.error(error);
@@ -448,7 +478,7 @@ const InvoiceMatchList = (function () {
                         credentials: 'include',
                         headers: getAuthHeaders()
                     });
-                    if (!res.ok) throw new Error('Delete failed.');
+                    if (!res.ok) { window.showToast?.(await readErrors(res), 'error'); return; }
                     reloadWithSuccessToast('RecordDeleted');
                 } catch (error) {
                     console.error(error);

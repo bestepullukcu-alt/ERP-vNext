@@ -26,10 +26,10 @@ public sealed class InvoiceMatchErrorL10nTests
     private const string Gateway = "http://gateway.test";
 
     private static readonly string[] Codes =
-        ["VALIDATION_FAILED", "LINE_AMOUNT_MISMATCH", "UNKNOWN_REFERENCE", "CURRENCY_MISMATCH", "DUPLICATE_INVOICE", "INVALID_STATE", "NOT_FOUND"];
+        ["VALIDATION_FAILED", "LINE_AMOUNT_MISMATCH", "UNKNOWN_REFERENCE", "CURRENCY_MISMATCH", "DUPLICATE_INVOICE", "INVALID_STATE", "NOT_FOUND", "SUPPLIER_NOT_TRANSACTABLE"];
 
     private static readonly string[] Keys =
-        ["ErrorValidationFailed", "ErrorLineAmountMismatch", "ErrorUnknownReference", "ErrorCurrencyMismatch", "ErrorDuplicateInvoice", "ErrorInvalidState", "ErrorNotFound"];
+        ["ErrorValidationFailed", "ErrorLineAmountMismatch", "ErrorUnknownReference", "ErrorCurrencyMismatch", "ErrorDuplicateInvoice", "ErrorInvalidState", "ErrorNotFound", "ErrorSupplierNotTransactable"];
 
     private static readonly string[] Languages = ["en", "tr", "fr", "es", "zh", "ar", "ru"];
 
@@ -37,6 +37,7 @@ public sealed class InvoiceMatchErrorL10nTests
     [InlineData("LINE_AMOUNT_MISMATCH", "page:ErrorLineAmountMismatch")]
     [InlineData("VALIDATION_FAILED", "page:ErrorValidationFailed")]
     [InlineData("DUPLICATE_INVOICE", "page:ErrorDuplicateInvoice")]
+    [InlineData("SUPPLIER_NOT_TRANSACTABLE", "page:ErrorSupplierNotTransactable")] // WP-PROC-COMMON-01 DL-1, MOD-0143 AC-B2
     [InlineData("SOMETHING_NEW", "shared:GatewayError")]
     public async Task Capture_refusal_shows_the_localized_text_not_the_code(string code, string expected)
     {
@@ -106,6 +107,29 @@ public sealed class InvoiceMatchErrorL10nTests
         Assert.Equal(expected, fromScript);
         foreach (var key in Keys)
             Assert.Contains($"{key} = Localizer[\"{key}\"].Value", view, StringComparison.Ordinal);
+    }
+
+    // WP-PROC-COMMON-01 DL-1 (MOD-0143 AC-B3): the exception-queue delete, bulk delete and resolve paths map codes like
+    // details.js and show the refusal instead of a bare "error occurred".
+    [Fact]
+    public void Index_js_maps_the_same_codes_and_list_actions_show_the_refusal()
+    {
+        var web = Path.Combine(ProxyHarness.RepoRoot(), "frontend", "Diten.Web");
+        var index = File.ReadAllText(Path.Combine(web, "wwwroot", "assets", "js", "Procurement", "InvoiceMatch", "index.js"));
+        var indexL10n = File.ReadAllText(Path.Combine(web, "Views", "Procurement", "InvoiceMatch", "_IndexL10n.cshtml"));
+
+        var fromIndex = Regex.Matches(index, "([A-Z_]+): '(Error[A-Za-z]+)'").Select(m => (m.Groups[1].Value, m.Groups[2].Value)).ToList();
+        Assert.Equal(Codes.Zip(Keys).ToList(), fromIndex);
+        foreach (var key in Keys)
+            Assert.Contains($"{key} = Localizer[\"{key}\"].Value", indexL10n, StringComparison.Ordinal);
+        foreach (var shared in new[] { "GatewayError", "AccessDenied", "Unauthorized" })
+            Assert.Contains($"{shared} = SharedLocalizer[\"{shared}\"].Value", indexL10n, StringComparison.Ordinal);
+
+        Assert.DoesNotContain("errs.join(", index, StringComparison.Ordinal);
+        Assert.DoesNotContain("throw new Error('Delete failed.')", index, StringComparison.Ordinal);
+        Assert.DoesNotContain("throw new Error('Bulk delete failed.')", index, StringComparison.Ordinal);
+        Assert.DoesNotContain("throw new Error('Resolve failed.')", index, StringComparison.Ordinal);
+        Assert.Equal(3, Regex.Matches(index, @"if \(!res\.ok\) \{ window\.showToast\?\.\(await readErrors\(res\), 'error'\); return; \}").Count);
     }
 
     private static Dictionary<string, string> Values(string path) =>

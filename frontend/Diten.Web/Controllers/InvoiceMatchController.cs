@@ -50,7 +50,9 @@ public sealed class InvoiceMatchController : Controller
         ["CURRENCY_MISMATCH"] = "ErrorCurrencyMismatch",
         ["DUPLICATE_INVOICE"] = "ErrorDuplicateInvoice",
         ["INVALID_STATE"] = "ErrorInvalidState",
-        ["NOT_FOUND"] = "ErrorNotFound"
+        ["NOT_FOUND"] = "ErrorNotFound",
+        // WP-PROC-COMMON-01 DL-1 (MOD-0140 DL-6 code; mapped by its string — no compile-time link to the service constant)
+        ["SUPPLIER_NOT_TRANSACTABLE"] = "ErrorSupplierNotTransactable"
     };
 
     private readonly HttpClient _httpClient;
