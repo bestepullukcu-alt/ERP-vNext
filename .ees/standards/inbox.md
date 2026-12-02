@@ -47,12 +47,13 @@
   sekiz bayt okunur, başka hiçbir şey; adı kullanılamayan dosyada bu da yapılmaz, o dosya "ad kullanılamıyor" diye bildirilir). Böyle dosya bütünüyle atlanır: özeti alınmaz, denetlenmez, taranmaz, kayda
   girmez; hiçbir ajan açmaz. `check` ve `scan` kaç tane atladığını yazar. Klasör hiç atlanmaz; noktayla
   başlayan başka her ad öteki dosyalar gibidir: özeti alınır, denetlenir, taranır. Noktayla başlayan paket adı "NOKTALI
-  AD" çıkar. 500 dosyayı aşan paket hiç okunmaz. Ad izin listesine bağlıdır: klasör ve dosya adında yalnız İngilizce ve
-  Türkçe harfler, rakamlar, boşluk ve `. _ - ( ) + , ' &` bulunabilir (harfin tek parça ya da harf + işaret olarak yazılması fark
-  etmez; yalnız bileşince listedeki bir harfe dönen karakter, örneğin Kelvin işareti, listede sayılmaz). Listede olmayan bir karakter taşıyan, boş olan, başında ya da sonunda boşluk bulunan ya da sır biçimi taşıyan ad (yolun
-  bütününe ve her klasör adına ayrı bakılır) kullanılmaz: dosya "ad kullanılamıyor" diye bildirilir ve okunmaz, öyle adlı paket
-  "AD KULLANILAMIYOR" çıkar; adını kişi düzeltir (IB9). Listede olmayan karakter çıktıya `?` olarak yazılır: hiçbir ad bir satırı taklit
-  edemez. Sembolik bağlantı (dosya sistemindeki kısayol) bildirilir, izlenmez; listelendikten sonra bağlantıyla değiştirilen klasör de
+  AD" çıkar. 500 dosyayı aşan paket hiç okunmaz. Ad izin listesine bağlıdır: klasör ve dosya adında yalnız
+  İngilizce harfler (a–z, A–Z), rakamlar, boşluk ve `. _ - ( ) + , ' &` bulunabilir; Türkçe harf de geçmez (bir adın tek yazımı olsun diye;
+  diğer birimin adlandırma kuralı da böyledir). Listede olmayan bir karakter taşıyan, boş olan, başında ya da sonunda boşluk bulunan ya da sır
+  biçimi taşıyan ad (yolun bütününe ve her klasör adına ayrı bakılır) kullanılmaz: dosya "ad kullanılamıyor" diye bildirilir ve okunmaz, öyle
+  adlı paket "AD KULLANILAMIYOR" çıkar ve altındaki hiçbir şey listelenmez, açılmaz; adını kişi düzeltir (IB9). Listede olmayan karakter
+  çıktıya `?` olarak yazılır: hiçbir ad bir satırı taklit edemez. Ad, diskte yazıldığı gibi sorulur: dosya sisteminin başka bir yazımı da
+  (büyük-küçük harf, bileşince harfe dönen karakter) kabul ettiği yerde o yazımla verilen ad "yok" sayılır. Sembolik bağlantı (dosya sistemindeki kısayol) bildirilir, izlenmez; listelendikten sonra bağlantıyla değiştirilen klasör de
   izlenmez: her dosya değişim kökünden başlayarak klasör klasör, bağlantı izlemeden açılır (`in/` ve `own/` da öteki klasörler
   gibidir; dosyayı klasörünün tanıtıcısından açamayan sistemde, Windows'ta, bu koruma yoktur; ölçülmedi). `.zip` bildirilir, açılmaz: "kişi açıp
   klasör olarak koyar". — *Araç yalnız gördüğü dosyayı sayar.*
@@ -74,7 +75,7 @@
   tek bayt sırası işareti satırdan sayılmaz. Listede olmayan herhangi bir karakter (başka alfabenin harfi, tam genişlikli harf, birim
   ya da para simgesi, görünmeyen karakter) belgeyi uygun değil yapar: araç listede olmayan karakterin ne olduğuna, neye benzediğine
   bakmaz. İkincisi, değerin tamamı sayılır (değer, etiketten sonra alan ayırıcıya, `·` ya da `|`, ya da satır sonuna kadar olan
-  metnin hepsidir; yalnız iki ucundaki noktalama sayılmaz): `Internal-Confidential`, `Internal Taslak`, `Internal (Confidential)` ve
+  metnin hepsidir; yalnız iki ucundaki boşluk, sekme ve şu işaretler sayılmaz: `. , ; * _ ` < > ! ( ) [ ] -`): `Internal-Confidential`, `Internal Taslak`, `Internal (Confidential)` ve
   `Internal, Gizli` uygun değildir; satırda birden çok etiket varsa her biri izinli olmalıdır; etikette de değerde de büyük-küçük harf ve
   aksan ayırt edilmez (`Înternal` Internal'dır). Bunlara ek olarak, sözcük listesinin
   yettiği kadar: izinli etiket tek başına yetmez, aynı satırda, etiketli ya da etiketsiz, daha sıkı bir sınıf sözcüğü varsa
@@ -110,7 +111,7 @@
   sayılarıdır: liste dosyası belge sayılmaz). Belgenin `kaydedildi` girdisindeki SHA-256, `check`in o dosyanın `dosya ·` satırında yazdığı değerdir; paketin
   parmak izi ayrı bir değerdir ve yalnız `gelen` girdisine girer. Paket adı ve parmak izi aracın `list` satırındaki
   gibi yazılır:
-  "görüldü" ikisine birden bağlıdır (ad, Unicode'un kanonik eşdeğerliğiyle karşılaştırılır: harfin tek parça ya da harf + işaret olarak yazılması fark etmez); aynı dosyalar başka adla gelirse yeni pakettir. — *Bu girdi paketi "görüldü" yapar;
+  "görüldü" ikisine birden bağlıdır (ad birebir karşılaştırılır); aynı dosyalar başka adla gelirse yeni pakettir. — *Bu girdi paketi "görüldü" yapar;
   yazılmayan paket her açılışta yeni görünür.*
 - **IB13.** Aracın çıkış kodu: 0 temiz · 1 geçmeyen var (satırlar nedenini yazar) · 2 ayar ya da kullanım hatası
   (bozuk SHA-256, paket adı ya da yol; değişim kökü ya da `in/` yoksa, ya da sır tarama aracı yüklenemezse her komut:
@@ -123,7 +124,7 @@
   en sonda (`ad: …`): hiçbir ad sonucun önüne geçemez;
   `verify`de `TUTTU`, `UYMUYOR` (kullanılamayan adlı yol `RET`; ters eğik çizgili yol biçim hatasıdır: `KULLANIM`); `find`da `BULUNDU` (ardından `yol:`; ikisi de aynen kullanılabilir), `BULUNAMADI`; her komutta `RET` geçmedi, `AYAR`
   ve `KULLANIM` çıkış 2 (okuyamadığı argümanı yinelemez). `find`, değişim kökünün üstündeki bir klasör adı aynen
-  yazdırılamıyorsa ya da sır biçimi taşıyorsa yolu yazmaz (`RET`; kişinin ev klasörü sır sayılmaz); çıktı yazılamazsa (okuyan taraf kapandı, disk doldu) araç hata dökümü yazmaz, 1 ile biter; çıktı akışı hiç yoksa kendi koduyla biter. Sınırlar: pakette en çok 500 dosya, dosya en çok 64 MiB;
+  yazdırılamıyorsa ya da sır biçimi taşıyorsa yolu yazmaz (`RET`; kişinin ev klasörü sır sayılmaz); çıktı yazılamazsa (okuyan taraf kapandı, disk doldu) araç hata dökümü yazmaz, 1 ile biter; çıktı akışı hiç yoksa kendi koduyla biter (Python'un, araç daha başlamadan verdiği hata aracın değildir: örneğin çıktı bir klasöre yönlendirilmişse). Sınırlar: pakette en çok 500 dosya, dosya en çok 64 MiB;
   `find` adı kullanılabilen ilk bulduğunu verir (aynı içerik iki adla duruyorsa kullanılabilen adı), bir klasörde 5000 dosyadan çoğunu aramaz (kişi eskileri arşivler). 1 ve
   2'de sohbet tahmin yürütmez, satırı kişiye aynen verir. — *Sessiz geçiş olmaz.*
 

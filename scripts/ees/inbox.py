@@ -23,12 +23,14 @@ scanned, never recorded; `check` and `scan` say how many they skipped. A folder 
 that starts with a dot is a file like the rest: hashed, checked and scanned. A symbolic link is reported and never followed. A .zip is reported, not
 opened. A package over 500 files is not read at all (the eight bytes the listing itself looks at, above, excepted).
 
-Names. A folder or file name under the exchange root may hold only the English and Turkish letters, the digits, a
-space and . _ - ( ) + , ' & (NAME_ALLOWED; a letter written as letter + mark counts as the letter, a character
-that merely composes to a listed one, the Kelvin sign for K, does not). A name with any
-other character, an empty name, a blank at either end of a folder or file name, or the shape of a secret (asked of
-the path and of every folder name in it) is not used: such a file is reported and not read, such a package is not a
-package; the person renames it. A character outside the list is printed as "?", so no row can be forged by a name.
+Names. A folder or file name under the exchange root may hold only the letters a-z and A-Z, the digits, a space
+and . _ - ( ) + , ' & (NAME_ALLOWED). No letter outside ASCII: a name then has one spelling, and the other unit's
+naming rule asks for the same. A name with any other character, an empty name, a blank at either end of a folder or
+file name, or the shape of a secret (asked of the path and of every folder name in it, as written and composed) is
+not used: such a file is reported and not read, nothing under such a package name is listed or opened, and such a
+package is not a package; the person renames it. A character outside the list is printed as "?", so no row can be
+forged by a name. A name is asked for exactly as the disk spells it: where the file system would also answer to
+another spelling (another case, a character that composes to a letter), that spelling names nothing.
 Every file is opened from the exchange root down, folder by folder, none through a link: in/ and own/ are folders
 like the rest, and a folder that became a link after it was listed is refused.
 
@@ -50,7 +52,8 @@ Order of `check`, per file:
      is: the gate does not try to tell what an unlisted character is, shows as or imitates.
      (b) A label `Sınıf: <value>` or `Classification: <value>` anywhere in the line decides, with its WHOLE value:
      the rest of its field, up to the next field separator (· or |) or the end of the line, only the marks at its
-     two ends taken off; every label on the line must name an allowed class. Case and accents are set aside in
+     two ends taken off (a blank, a tab and . , ; * _ ` < > ! ( ) [ ] -, nothing else); every label on the line must
+     name an allowed class. Case and accents are set aside in
      the label and in the value alike (Înternal is Internal).
      Results: Internal / Public, uygun değil (an unlisted character; any other value: `Internal-Confidential`,
      `Internal (Confidential)`, `Internal, Gizli`; or a word of the stricter lists anywhere on the line, labelled or
@@ -75,8 +78,8 @@ lines) is not found. Values and matched text are never printed. It does not look
 The package fingerprint is the SHA-256 over the package name, the sorted (SHA-256, relative name) pairs of its
 regular files (every file but the operating-system leftovers above) and what was reported and not read (links,
 special files, unusable names), encoded so that no file name can imitate another pair; `list` shows its first 12 hex and marks a package GÖRÜLDÜ when a `plan: · gelen · ...` entry
-of <records>/lanes/plan.md carries that name (compared after composition: Unicode's canonical equivalence, NFC) and
-that value: the same files under another name are a new package.
+of <records>/lanes/plan.md carries exactly that name and that value: the same files under another name are a new
+package.
 
 Every row about a file starts with `dosya · `; the count line starts with `paket · ` and the verdict line with
 `tarama · `, and both carry the package name as their LAST field (`ad: <name>`): no name can come before a result.
@@ -85,7 +88,8 @@ Exit codes: 0 clean; 1 something did not pass (the lines say what); 2 usage or c
 SHA-256, package name or path included; the secret detectors missing: without them no name could be checked for the
 shape of a secret, so no command runs). A usage error names no argument: what could not be read is not repeated.
 When the output cannot be written (the reader went away, the disk is full) the run ends 1 and writes no error text;
-with no output stream at all a run keeps its own code, --help included.
+with no output stream at all a run keeps its own code, --help included. What the interpreter itself says before
+the tool starts (an output that is a folder) is not the tool's.
 Size, hash and class line of a document come from ONE open of the file; nothing about it is asked of its path.
 The path above the exchange root is the person's own: `find` prints it only when nothing in it would be masked (a
 character that does not show, a mark that composes with no letter, the field separator) and neither it nor one of
@@ -165,7 +169,8 @@ BOM = "\ufeff"                                                  # one, at the ve
 # (middle dot, en and em dash, ellipsis, the four curly quotes)
 LINE_ALLOWED = frozenset(LETTERS + " \t\u00a0" + "".join(chr(code) for code in range(0x21, 0x7f))
                          + "\u00b7\u2013\u2014\u2026\u2018\u2019\u201c\u201d")
-NAME_ALLOWED = frozenset(LETTERS + DIGITS + " ._-()+,'&")   # a file or folder name
+# a file or folder name: no letter outside ASCII, so that a name has one spelling (the other unit's naming rule too)
+NAME_ALLOWED = frozenset("abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ" + DIGITS + " ._-()+,'&")
 NAME_PATH = NAME_ALLOWED | {"/"}                                  # ... and `/` between folders
 HIDDEN = "(ad gizlendi: sır biçimi taşıyor)"
 OWN_FOLDER = "home-path"   # the detectors' kind for a personal folder: it is no secret, and the exchange root lives in one
@@ -233,18 +238,17 @@ def listed(text, allowed):
 
 
 def named(text):
-    """A name under the exchange root as it may be printed: composed, with every character that is not on the list
-    of names as "?" (`/` stands between folders)."""
-    kept = "".join(ch if ch in NAME_PATH or unicodedata.category(ch) in MARKS else "?" for ch in str(text))
-    return "".join(ch if ch in NAME_PATH or ch == "?" else "?" for ch in nfc(kept))
+    """A name under the exchange root as it may be printed: every character that is not on the list of names as "?"
+    (`/` stands between folders)."""
+    return "".join(ch if ch in NAME_PATH else "?" for ch in str(text))
 
 
 def shaped(text):
-    """True when text, or one of the folder or file names in it, has the shape of a secret. The detectors' kind for
-    a personal folder (/Users/<name>/) is no secret: the exchange root lives in one."""
+    """True when text, or one of the folder or file names in it, has the shape of a secret, as it is written or
+    composed. The detectors' kind for a personal folder (/Users/<name>/) is no secret: the exchange root lives in one."""
     text = str(text)
-    return any(finding.kind != OWN_FOLDER for part in {text, *re.split(r"[/\\]", text)} if part
-               for finding in detectors().scan_line(NEUTRAL_NAME, 0, part))
+    parts = {piece for form in (text, nfc(text)) for piece in (form, *re.split(r"[/\\]", form)) if piece}
+    return any(finding.kind != OWN_FOLDER for part in parts for finding in detectors().scan_line(NEUTRAL_NAME, 0, part))
 
 
 def shown(name, limit=None):
@@ -257,7 +261,7 @@ def shown(name, limit=None):
     printed = named(piece)
     if shaped(name) or shaped(printed):
         return HIDDEN
-    return piece if printed == nfc(piece) else printed      # as it stands on the disk when nothing is masked
+    return printed
 
 
 def printable(text):
@@ -272,7 +276,7 @@ def usable(name):
     back exactly as it is: every character is in NAME_ALLOWED, no folder or file name in it is empty or has a blank
     at either end (a record field is trimmed), and nothing in it has the shape of a secret."""
     name = str(name)
-    return (listed(name, NAME_PATH)
+    return (all(ch in NAME_PATH for ch in name)
             and all(part and part == part.strip() for part in name.split("/"))
             and not shaped(name))
 
@@ -651,18 +655,29 @@ class Package:
         if self.limit or len(self.hashes) != len(self.files):
             return None
         # JSON keeps every name inside its own string: a name with a line break cannot imitate another pair
-        text = json.dumps([nfc(self.name), [[self.hashes[rel], nfc(rel)] for rel in sorted(self.files)],
+        text = json.dumps([self.name, [[self.hashes[rel], rel] for rel in sorted(self.files)],
                            sorted([nfc(rel), why] for rel, why in self.others)])   # a link added later is a change
         return hashlib.sha256(text.encode("ascii")).hexdigest()
 
 
-def packages(inbox):
-    entries = list(os.scandir(inbox))
-    names = sorted(entry.name for entry in entries
-                   if not (entry.name.startswith(".") and not entry.is_symlink() and entry.is_file(follow_symlinks=False)
-                           and usable(entry.name) and is_noise(Under(os.path.dirname(str(inbox)), f"{os.path.basename(str(inbox))}/{entry.name}"),
-                                        entry.name)))
-    return [Package(str(inbox), name) for name in names]
+def on_disk(folder):
+    """The names a folder really holds, as the disk spells them. A name is asked for exactly: where the file system
+    would also answer to another spelling (another case, another composition of a letter), that spelling names
+    nothing here."""
+    try:
+        return {entry.name for entry in os.scandir(folder)}
+    except OSError:
+        return set()
+
+
+def package_names(inbox):
+    """The names of the children of in/, sorted. A leftover of the operating system (under a name that can be used)
+    is no child. Nothing is opened under a name that cannot be used."""
+    return sorted(entry.name for entry in os.scandir(inbox)
+                  if not (entry.name.startswith(".") and not entry.is_symlink() and entry.is_file(follow_symlinks=False)
+                          and usable(entry.name)
+                          and is_noise(Under(os.path.dirname(str(inbox)), f"{os.path.basename(str(inbox))}/{entry.name}"),
+                                       entry.name)))
 
 
 def seen_fingerprints(records):
@@ -677,7 +692,7 @@ def seen_fingerprints(records):
     for line in text.splitlines():
         fields = [field.strip() for field in line.split("·")]
         if len(fields) >= 5 and fields[0] == "plan:" and fields[1] == "gelen":
-            seen.add((nfc(fields[3]), fields[4]))      # plan: · gelen · <time> · <package> · <first 12>
+            seen.add((fields[3], fields[4]))      # plan: · gelen · <time> · <package> · <first 12>
     return seen
 
 
@@ -788,10 +803,12 @@ def find_package(root, name):
         base = str(inbox)
     if not name or "/" in name or "\\" in name or name.startswith(".") or name in (".", ".."):
         raise UsageError("paket adı gelen klasörünün (ya da `own/`'un) doğrudan çocuğu olmalı")
-    if len(nfc(name)) > MAX_NAME_CHARS:
+    if len(name) > MAX_NAME_CHARS:
         raise Refused(f"paket adı {MAX_NAME_CHARS} karakteri aşıyor; kişi kısa adla koyar")
     if not usable(name):
         raise Refused(f"paket adı kullanılamıyor ({WHY_UNUSABLE}); kişi adını düzeltir")
+    if name not in on_disk(base):      # exactly as the disk spells it, whatever the file system would also answer to
+        raise Refused("bu adda paket yok")
     try:
         pkg = Package(base, name)
     except OSError:
@@ -807,12 +824,13 @@ def cmd_list(records, root, out):
     inbox = inbox_of(root)
     seen = seen_fingerprints(records)
     new = old = other = 0
-    for pkg in packages(inbox):
-        name = shown(pkg.name)
-        if not usable(pkg.name):
+    for package_name in package_names(inbox):
+        if not usable(package_name):      # nothing under such a name is listed, opened or measured
             other += 1
-            print(f"AD KULLANILAMIYOR · {shown(pkg.name, 60)} · {WHY_UNUSABLE}; kişi adını düzeltir", file=out)
+            print(f"AD KULLANILAMIYOR · {shown(package_name, 60)} · {WHY_UNUSABLE}; kişi adını düzeltir", file=out)
             continue
+        pkg = Package(str(inbox), package_name)
+        name = pkg.name
         if pkg.kind == "zip":
             other += 1
             print(f"ZİP · {name} · kişi açıp klasör olarak koyar", file=out)
@@ -825,7 +843,7 @@ def cmd_list(records, root, out):
             other += 1
             print(f"NOKTALI AD · {name} · noktayla başlayan ad paket olamaz; kişi adını düzeltir", file=out)
             continue
-        if len(nfc(pkg.name)) > MAX_NAME_CHARS:
+        if len(pkg.name) > MAX_NAME_CHARS:
             other += 1
             print(f"UZUN AD · {shown(pkg.name, 40)}… · paket adı {MAX_NAME_CHARS} karakteri aşıyor; kişi kısa adla koyar", file=out)
             continue
@@ -842,7 +860,7 @@ def cmd_list(records, root, out):
             print(f"SINIR · {name} · {pkg.limit or 'okunamayan dosya var'}", file=out)
             continue
         note = f" · {len(pkg.others)} dosya okunmadı (bağlantı, özel dosya ya da kullanılamayan ad)" if pkg.others else ""
-        if (nfc(name), mark[:12]) in seen:
+        if (pkg.name, mark[:12]) in seen:
             old += 1
             print(f"GÖRÜLDÜ · {name} · {len(pkg.files)} dosya · {mark[:12]}{note}", file=out)
         else:
@@ -957,6 +975,8 @@ def resolve_inside(root, relative):
     relative_form(relative)
     current = os.path.realpath(root)
     for part in relative.split("/"):
+        if part not in on_disk(current):      # exactly as the disk spells it
+            raise Refused("dosya bulunamadı")
         current = os.path.join(current, part)
         try:
             mode = os.lstat(current).st_mode

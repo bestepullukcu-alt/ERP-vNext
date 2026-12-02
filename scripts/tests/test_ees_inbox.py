@@ -156,13 +156,14 @@ class ListTests(InboxCase):
             marks.append(package.fingerprint())
         self.assertNotEqual(marks[0], marks[1])
 
-    def test_the_fingerprint_does_not_depend_on_how_a_name_is_composed(self):
+    def test_the_fingerprint_does_not_depend_on_how_a_reported_name_is_composed(self):
         (self.root.inbox / "pk").mkdir()
         marks = []
         for name in ("s\u00fcre\u00e7.md", "su\u0308rec\u0327.md"):       # the same name, composed and decomposed
             package = inbox.Package(str(self.root.inbox), "pk")
-            package.kind, package.files, package.hashes = "paket", [name], {name: "0" * 64}
+            package.kind, package.others = "paket", [(name, inbox.UNUSABLE)]
             marks.append(package.fingerprint())
+        self.assertIsNotNone(marks[0])
         self.assertEqual(marks[0], marks[1])
 
     def test_a_package_name_too_long_for_a_record_entry_is_not_a_package(self):
@@ -286,7 +287,7 @@ class ListTests(InboxCase):
         code, text = self.root.run("list")
         self.assertEqual(code, 1)
         self.assertEqual([line for line in text.splitlines() if line.startswith("YENİ")], [])
-        self.assertIn("AD KULLANILAMIYOR · a?YENİ ? sahte", text)
+        self.assertIn("AD KULLANILAMIYOR · a?YEN? ? sahte", text)
 
     def test_a_name_cannot_forge_the_fields_of_a_row(self):
         self.root.put("x \u00b7 liste: tuttu \u00b7 sınıf: Internal/belge.md", INTERNAL)
@@ -295,7 +296,7 @@ class ListTests(InboxCase):
         self.root.put("sifir\u200bgenislik/belge.md", INTERNAL)       # a space that has no width
         code, text = self.root.run("list")
         self.assertEqual(code, 1)
-        self.assertIn("AD KULLANILAMIYOR · x ? liste? tuttu ? sınıf? Internal · ", text)
+        self.assertIn("AD KULLANILAMIYOR · x ? liste? tuttu ? s?n?f? Internal · ", text)
         self.assertIn("AD KULLANILAMIYOR · ters?yaz · ", text)
         self.assertIn("AD KULLANILAMIYOR · ust?denetim · ", text)
         self.assertIn("AD KULLANILAMIYOR · sifir?genislik · ", text)
@@ -315,14 +316,14 @@ class ListTests(InboxCase):
         self.addCleanup(setattr, inbox, "measured", real)
         code, text = self.root.run("check", "teslim-1")
         self.assertEqual(code, 1)
-        self.assertIn("dosya · S\u00fcre\u00e7 ? v1.md · ad kullanılamıyor (izinli olmayan karakter, "
+        self.assertIn("dosya · S?re? ? v1.md · ad kullanılamıyor (izinli olmayan karakter, "
                       "uçta boşluk ya da sır biçimi): okunmadı", text)
         self.assertIn("paket · 1 belge · geçen 1 · geçmeyen 0", text)
         self.assertEqual(calls, ["belge.md"])
         # `find` never hands back a path that could not be used
         code, text = self.root.run("find", sha(INTERNAL + "ikinci\n"))
         self.assertEqual(code, 1)
-        self.assertTrue(text.startswith("RET · bulunan dosyanın adı kullanılamıyor: in/teslim-1/S\u00fcre\u00e7 ? v1.md"), text)
+        self.assertTrue(text.startswith("RET · bulunan dosyanın adı kullanılamıyor: in/teslim-1/S?re? ? v1.md"), text)
         self.assertNotIn("yol:", text)
         code, text = self.root.run("find", sha(INTERNAL))
         self.assertEqual(code, 0)
@@ -380,7 +381,7 @@ class ListTests(InboxCase):
         rows = text.splitlines()
         self.assertEqual([row for row in rows if row.startswith("paket ")], [rows[-1]])
         self.assertTrue(all(row.startswith(("dosya · ", "paket ")) for row in rows), text)
-        self.assertIn("dosya · a ? liste? tuttu ? sınıf? Internal · ", text)
+        self.assertIn("dosya · a ? liste? tuttu ? s?n?f? Internal · ", text)
         code, text = self.root.run("scan", "p")
         self.assertEqual(code, 1)
         rows = text.splitlines()
@@ -389,7 +390,7 @@ class ListTests(InboxCase):
 
     def test_a_package_name_cannot_come_before_the_result(self):
         token = "gh" + "p_" + "a1B2c3D4e5" * 4
-        name = "z temiz (sır ve sınıf işareti, ad taraması ayrıdır)"       # every character of it may stand in a name
+        name = "z temiz (sir ve sinif isareti, ad taramasi ayridir)"       # every character of it may stand in a name
         self.root.put(f"{name}/belge.md", INTERNAL + f"anahtar: {token}\n")
         code, text = self.root.run("scan", name)
         self.assertEqual(code, 1)
@@ -727,15 +728,18 @@ class CheckTests(InboxCase):
         self.assertIn("dosya · belge.md · uyarı 0 · not 0", text)
         self.assertIn("tarama · bulgu ya da eksik var", text)
 
-    def test_a_manifest_name_is_matched_however_it_is_composed(self):
+    def test_a_listed_name_outside_the_list_is_reported_once_however_it_is_composed(self):
         composed, decomposed = "s\u00fcre\u00e7.md", "su\u0308rec\u0327.md"
-        # the file one way, the list the other way, in both directions
+        # the file one way, the list the other way, in both directions: the name cannot be used, the file is
+        # reported once and is not also counted as missing
         for package, on_disk, listed in (("teslim-1", decomposed, composed), ("teslim-2", composed, decomposed)):
             self.root.put(f"{package}/{on_disk}", INTERNAL)
             self.root.put(f"{package}/MANIFEST_SHA256.txt", f"{sha(INTERNAL)}  {listed}\n")
             code, text = self.root.run("check", package)
-            self.assertEqual(code, 0, text)
-            self.assertIn("liste: tuttu · sınıf: Internal", text)
+            self.assertEqual(code, 1, text)
+            self.assertEqual(text.count("ad kullanılamıyor ("), 1, text)
+            self.assertNotIn("eksik", text)
+            self.assertNotIn("sınıf: Internal", text)
 
     def test_a_manifest_name_that_leaves_the_package_is_refused(self):
         (self.root.inbox.parent / "own" / "gizli.md").write_text(INTERNAL, encoding="utf-8")
@@ -929,6 +933,9 @@ class CheckTests(InboxCase):
             "yazim-hatasi.md": ("Sınıf: Internal · Confidental\n", "uygun değil"),
             "turkce-okunus.md": ("Sınıf: Internal · KONFİDANSİYEL\n", "uygun değil"),
             "italyanca-2.md": ("Sınıf: Internal · Confidenziale\n", "uygun değil"),
+            # the label word stands on its own: glued to a letter or a digit before it, it is no label
+            "alt-sinif.md": ("Altsınıf: Internal\n", "etiketsiz"),
+            "rakam-sinif.md": ("2Sınıf: Internal\n", "etiketsiz"),
         }
         for name, (content, _) in cases.items():
             self.root.put(f"sinif/{name}", content)
@@ -938,7 +945,7 @@ class CheckTests(InboxCase):
             row = next(line for line in text.splitlines() if line.startswith("dosya · " + name + " · "))
             self.assertTrue(row.endswith(f"sınıf: {expected}"), row)
         good = sum(1 for _, expected in cases.values() if expected in ("Internal", "Public"))
-        self.assertEqual((good, len(cases) - good), (28, 116))
+        self.assertEqual((good, len(cases) - good), (28, 118))
         self.assertIn(f"paket · {len(cases)} belge · geçen {good} · geçmeyen {len(cases) - good}", text)
 
     def test_every_entry_of_the_stricter_lists_refuses_a_file(self):
@@ -968,7 +975,8 @@ class CheckTests(InboxCase):
         letters = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZçğıöşüâîûÇĞİÖŞÜÂÎÛ"
         marks = " \t\u00a0!\"#$%&'()*+,-./0123456789:;<=>?@[\\]^_`{|}~\u00b7\u2013\u2014\u2026\u2018\u2019\u201c\u201d"
         self.assertEqual(inbox.LINE_ALLOWED, frozenset(letters + marks))
-        self.assertEqual(inbox.NAME_ALLOWED, frozenset(letters + "0123456789 ._-()+,'&"))
+        self.assertEqual(inbox.NAME_ALLOWED, frozenset("abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ"
+                                                       + "0123456789 ._-()+,'&"))
         for ch in sorted(inbox.LINE_ALLOWED):
             self.assertEqual(inbox.class_of_line(f"Sınıf: Internal · a{ch}b"), "Internal", hex(ord(ch)))
 
@@ -1379,7 +1387,6 @@ class ExactnessTests(InboxCase):
         # a letter handed over as letter + mark shows: it stays, and the name is usable
         self.assertEqual(inbox.clean("Su\u0308rec\u0327.md"), "Su\u0308rec\u0327.md")
         self.assertEqual(inbox.clean("q\u0301x"), "q?x")          # a mark that composes with no letter is masked
-        self.assertTrue(inbox.usable("Su\u0308rec\u0327.md"))
 
     def test_a_name_that_could_not_be_typed_back_is_reported_and_not_read(self):
         self.root.put("teslim-1/belge.md", INTERNAL)
@@ -1501,22 +1508,6 @@ class ExactnessTests(InboxCase):
                                   timeout=60)
             self.assertEqual((done.returncode, done.stderr), (wanted, ""), argv)
 
-    def test_a_package_is_seen_however_its_name_is_composed(self):
-        names = [unicodedata.normalize("NFC", "s\u00fcre\u00e7-a"), unicodedata.normalize("NFD", "s\u00fcre\u00e7-b")]
-        for name in names:
-            self.root.put(f"{name}/belge.md", INTERNAL + name[-1] + "\n")
-        code, text = self.root.run("list")
-        self.assertEqual(code, 0)
-        rows = [line.split(" · ") for line in text.splitlines() if line.startswith("YENİ")]
-        self.assertEqual(len(rows), 2, text)
-        entries = []
-        for row in rows:      # each record entry spells the name the other way round
-            other = "NFD" if row[1] == unicodedata.normalize("NFC", row[1]) else "NFC"
-            entries.append(f"plan: · gelen · 2026-12-01 10:00 · {unicodedata.normalize(other, row[1])} · {row[3]} · 1 belge: 1 geçti")
-        (self.root.records / "lanes" / "plan.md").write_text("\n".join(entries) + "\n", encoding="utf-8")
-        code, text = self.root.run("list")
-        self.assertIn("gelen kutusu: 0 yeni, 2 görüldü, 0 paket değil", text)
-
     def test_a_name_cut_short_shows_no_secret_either(self):
         key = "AK" + "IA" + "QWERTYUIOPASDFGH"
         long_name = "x-" * 10 + key + "ZZZZ" + "-" * 60        # cut at 40 characters, it ends with the key
@@ -1565,17 +1556,6 @@ class ExactnessTests(InboxCase):
         self.assertEqual({row[0]: row[1] for row in rows if not row[5]},
                          {"surec_v0.1.md": len(INTERNAL.encode("utf-8")), "plan_v0.1.md": len(PUBLIC.encode("utf-8"))})
 
-    def test_the_fingerprint_does_not_depend_on_how_the_package_name_is_composed(self):
-        marks = []
-        for form in ("NFC", "NFD"):
-            root = Root(os.path.join(self._tmp.name, form))
-            root.put(unicodedata.normalize(form, "s\u00fcre\u00e7") + "/belge.md", INTERNAL)
-            pkg = inbox.Package(str(root.inbox), os.listdir(root.inbox)[0])
-            pkg.measure()
-            marks.append(pkg.fingerprint())
-        self.assertIsNotNone(marks[0])
-        self.assertEqual(marks[0], marks[1])
-
     def test_find_hands_back_a_copy_whose_name_can_be_used(self):
         self.root.put("teslim-1/S\u00fcre\u00e7 \u00b7 v1.md", INTERNAL)      # found first, cannot be typed back
         self.root.put("teslim-2/belge.md", INTERNAL)
@@ -1584,11 +1564,11 @@ class ExactnessTests(InboxCase):
         self.assertTrue(text.startswith("BULUNDU · in/teslim-2/belge.md\n"), text)
 
     def test_a_name_holds_only_the_listed_characters(self):
-        good = ("Süreç planı (v2) + ek, A&B'nin notu_1-2.md", "su\u0308rec\u0327.md", "alt/Kâğıt.md", ".gizli-degil")
+        good = ("Surec plani (v2) + ek, A&B'nin notu_1-2.md", "alt/Kagit.md", ".gizli-degil")
         bad = ("a:b.md", "a*b.md", "a?b.md", "a#b.md", "a=b.md", "a;b.md", "a\\b.md", "a\tb.md", "a\u00a0b.md",
                "caf\u00e9.md", "k\u03a9.md", "\uff41.md", "x\u0301.md", "a\u034fb.md", "a\ufe0fb.md", "a\u20ddb.md",
                "a\u00b7b.md", "a\uff65b.md", "a|b.md", "alt//b.md", "alt /b.md", " b.md", "b.md ", "a\u212a.md",
-               "\u212a ")
+               "\u212a ", "S\u00fcre\u00e7.md", "su\u0308rec\u0327.md", "K\u00e2\u011f\u0131t.md")
         for name in good:
             self.assertTrue(inbox.usable(name), ascii(name))
             self.assertEqual(inbox.shown(name), name)       # printed as it stands on the disk
@@ -1744,23 +1724,52 @@ class ExactnessTests(InboxCase):
         self.assertEqual(done.returncode, 0, done.stdout + done.stderr)
         self.assertIn("YENİ · teslim-1", done.stdout)
 
-    def test_a_package_name_is_measured_as_it_is_composed(self):
-        fits = unicodedata.normalize("NFD", "a" * 78 + "\u00f6\u00f6")       # 80 letters; 82 characters as written
-        long = unicodedata.normalize("NFD", "a" * 79 + "\u00f6\u00f6")
-        made = []
-        for name in (fits, long):
-            try:
-                self.root.put(f"{name}/belge.md", INTERNAL)
-                made.append(name)
-            except OSError:
-                pass
-        if len(made) < 2:
-            self.skipTest("bu dosya sistemi bu uzunlukta ad kabul etmiyor")
+    def test_a_name_is_asked_for_exactly_as_the_disk_spells_it(self):
+        # where the file system also answers to another spelling (another case, a character that composes to a
+        # letter), that spelling names nothing: the disk's own name is what is checked
+        self.good_package()
+        self.root.put("\u212aelvin-paket/belge.md", INTERNAL)
+        self.root.put("teslim-1/\u212aey.md", INTERNAL + "kelvin\n")
+        for name in ("TESLIM-1", "Teslim-1", "Kelvin-paket"):
+            self.assertEqual(self.root.run("check", name), (1, "RET · bu adda paket yok\n"), name)
+            self.assertEqual(self.root.run("scan", name), (1, "RET · bu adda paket yok\n"), name)
+        for path, content in (("in/TESLIM-1/surec_v0.1.md", INTERNAL), ("in/teslim-1/SUREC_V0.1.MD", INTERNAL),
+                              ("in/teslim-1/Key.md", INTERNAL + "kelvin\n")):
+            self.assertEqual(self.root.run("verify", path, sha(content)), (1, "RET · dosya bulunamadı\n"), path)
+        code, text = self.root.run("verify", "in/teslim-1/surec_v0.1.md", sha(INTERNAL))
+        self.assertEqual((code, text), (0, "TUTTU · in/teslim-1/surec_v0.1.md\n"))
         code, text = self.root.run("list")
-        self.assertEqual((text.count("YENİ · "), text.count("UZUN AD · ")), (1, 1), text)
-        self.assertEqual(self.root.run("check", fits)[0], 0)
-        code, text = self.root.run("check", long)
-        self.assertEqual((code, text.startswith("RET · paket adı 80 karakteri aşıyor")), (1, True), text)
+        self.assertIn("AD KULLANILAMIYOR · ?elvin-paket · ", text)
+
+    def test_nothing_is_opened_under_a_package_name_that_cannot_be_used(self):
+        self.root.put("\u212aapp/._a", APPLE_DOUBLE)
+        self.root.put("\u212aapp/belge.md", INTERNAL)
+        self.root.put("a=b/belge.md", INTERNAL)
+        self.root.put("._a=b", APPLE_DOUBLE)              # a leftover right under in/, under a name that cannot be used
+        opened = []
+        real = inbox.open_nofollow
+        inbox.open_nofollow = lambda path: opened.append(str(path)) or real(path)
+        self.addCleanup(setattr, inbox, "open_nofollow", real)
+        code, text = self.root.run("list")
+        self.assertEqual(code, 1)
+        self.assertEqual(text.count("AD KULLANILAMIYOR · "), 3)
+        self.assertEqual(opened, [])
+
+    def test_a_secret_is_also_looked_for_in_the_composed_text(self):
+        key = "AK" + "IA" + "QWERTYUIOPASDFGH"
+        written = key + "U\u0308"                        # as written no shape; composed, the key ends where the letter begins
+        scan = inbox.detectors().scan_line
+        self.assertFalse(scan("belge.md", 0, written))
+        self.assertTrue(scan("belge.md", 0, unicodedata.normalize("NFC", written)))
+        self.assertTrue(inbox.shaped(written))
+        self.assertFalse(inbox.printable(f"/tmp/{written}/kok/in/p/a.md"))
+        self.root.put(f"{written}/belge.md", INTERNAL)
+        (self.root.records / "lanes" / "plan.md").write_text(
+            "plan: · gelen · 2026-12-02 10:00 · (ad gizlendi: sır biçimi taşıyor) · 000000000000 · 1 belge: 1 geçti\n",
+            encoding="utf-8")
+        code, text = self.root.run("list")
+        self.assertEqual((code, text.count("AD KULLANILAMIYOR · "), "GÖRÜLDÜ" in text), (1, 1, False), text)
+        self.assertNotIn(key, text)
 
     def test_a_document_is_opened_once_for_its_hash_and_its_class_line(self):
         self.good_package()
