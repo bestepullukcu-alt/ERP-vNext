@@ -1,12 +1,12 @@
 # PVG İş Takibi
 
-Son güncelleme: **2026-12-01 (Asia/Baku)**. CT dalı `chore/ct/pvg-ct-01`; PR #460 kesin başı `b5639b2569ce44ecb836a3a941e4bb56803ad11e`, main merge `22d30cc75b75215c6efc3094cebe0ef9c0c470b6`. Bu güncelleme yerel CT kayıtlarıdır; yeni ürün, push veya canlı kullanım izni değildir. Çelişkide kuyruk ve kesin kaynağa bağlı kayıt esas alınır.
+Son güncelleme: **2026-12-03 (Asia/Baku)**. CT dalı `chore/ct/pvg-ct-01`; PR #460 kesin başı `b5639b2569ce44ecb836a3a941e4bb56803ad11e`, main merge `22d30cc75b75215c6efc3094cebe0ef9c0c470b6`. Bu güncelleme yerel CT kayıtlarıdır; yeni ürün, push veya canlı kullanım izni değildir. Çelişkide kuyruk ve kesin kaynağa bağlı kayıt esas alınır.
 
 Artifact/ArtifactData aracı bu ortamda yok; kullanıcının verdiği claude.ai bağlantısı web okuyucusunda erişilemedi, içeriği/rolü doğrulanmadı. Yeni bir site veya farklı tasarım açılmadı. SOP22.2/9 uyarınca aynı iş listesi bu Markdown dosyasında tutulur; uygun Artifact aracı geldiğinde mevcut tek sayfayla eşleştirilir. Onay kutuları durum gösterimidir; değişiklik için PVG Control Tower sohbetine yazılır.
 
 ## Güncel odak
 
-- **Test:** R4REWORK/0 çift; R5PLANNED. Hazırlıkv1.0 HIGH UYGUN DEĞİL (1engel/2diğer): mevcut reader/env/producer gövdeleri tamamlanıyor. Yetki/sıra A1 açık, auto-review ret korunur; kaynak/runtime GO yok. Kayıt: `docs/records/audits/2026-12/pvg-acl-neg-r5-01/PREPARED-v10-CT-DISPOSITION-01.md`.
+- **Test:** R4REWORK/0 çift; R5PLANNED. Hazırlıkv1.1 bağımsız teknikHIGH UYGUN/açık0; F1/F2/F3 kapandı, normalreview-check0. TeknikDoR PASS; auto-reviewREADYret/B1 yeniden değerlendirme bekliyor, source/runtimeGO yok. Kayıt: `docs/records/audits/2026-12/pvg-acl-neg-r5-01/PREPARED-v11-CT-DISPOSITION-03.md`.
 
 - **Belge:** S-86 üreticisinin gerçek require kapısı 0; normal v1.1 prompt kapısı keşif aracının CRLF/Git-LF kaynak hash farkını reddetti. Orijinal Git baytlarıyla dış kopyadan yeni keşif ve üretim araç-sürüm denetimi yapıldı, yöntem bağımsız UYGUN. v1.2 normal kapısı 0; ilk üretici teslimi statik incelemede reddedildi; R1 yalnız aynı PS1 düzeltmesidir. Kayıt: `docs/records/audits/2026-11/pvg-s86-dispatch-01/DOR-UPDATE-02.md`.
 
@@ -43,9 +43,11 @@ Bu özet alt işlerin durumunu sayar; tüm dilimlerin kabul edildiği veya opera
 
 **Güncel doğrulama engeli:** Altı eski ACCEPTED satırı silinmedi; güncel paket-onay zinciriyle denetimleri altı hata veriyor. Yeni kabul veya kuyruk PASS iddiası yok.
 
-`ACCEPTED`:6, `DISCOVERED`:10, `INSPECTED`:1, `INSPECTION_REQUIRED`:4, `INTEGRATED`:19, `IN_PROGRESS`:2, `REPORTED`:0, `VERIFYING`:0, `BLOCKED`:1, `REWORK`:10, `SUPERSEDED`:2, `PLANNED`:0. `READY`:0, `DISPATCHED`:0. Toplam **55**; R4 REWORK/0geçerliçift; R3 REWORK/0geçerliçift; R2 ölçümü REWORK/1geçerliçift; eski v1.0 HIGH3engel kendi sürümünde kalır. Önceki54satır korunur; yeniACCEPTED/Done/kuyrukPASS yok.
+`ACCEPTED`:6, `BLOCKED`:1, `DISCOVERED`:10, `INSPECTED`:1, `INSPECTION_REQUIRED`:4, `INTEGRATED`:19, `IN_PROGRESS`:2, `PLANNED`:1, `REWORK`:10, `SUPERSEDED`:2. Toplam **56**; R5PLANNED/READY0/DISPATCHED0. R4REWORK/0çift, R3REWORK/0çift, R2REWORK/1çift ve altı eski kabul sürüm bağı kusuru korunur; kuyrukPASS veya yeniACCEPTED yok.
 
 ## Şimdi ve sırada
+
+- [ ] **Test: AC45 R5 kaynak hazırlığı** — PLANNED; v1.1 bağımsız teknikUYGUN0 ve DoR değerlendirmesi hazır. READY eylemi yeni somut kanıtlarla yeniden değerlendirilir; finalnormalHIGH/registered0/ayrıRootPGO olmadan kaynak yazılmaz.
 
 - [ ] **Test: AC45 R4 ilk durma** — REWORK/0 çift; edinilemeyen testhost kimliği kabul engeli, mevcut GO tüketildi. Yeni yöntem yalnız tasarım ve bağımsız belge incelemesi hazırlığında. Kaynak: `docs/records/audits/2026-12/pvg-acl-neg-r4-01/G4-FIRST-STOP-CT-DISPOSITION-01.md`.
 

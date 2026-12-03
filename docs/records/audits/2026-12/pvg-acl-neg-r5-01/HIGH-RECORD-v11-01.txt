@@ -1,0 +1,24 @@
+PROMPT İNCELEME KAYDI v1
+wp: WP-0230-DL12-ACL-NEG-01-R5
+prompt: WP-0230-DL12-ACL-NEG-01-R5 v1.1
+prompt-sha256: 96d40118e1c3921b63033ec2d0e4e0b1fcba6393decc88d978e414c596756efd
+kaynak-paketi-sha256: f306b562add2a2a9e2bac2871f07e8265ba59617cfa151ee90809fbbbb94d782
+yazar: PVG CT Root + ayrı taslak yazarı
+inceleyen: Codex /root/pvg_r5_v11_high_review_01
+kontrol sözleşme: tamam — docs/roadmap/plans/pvg-vstest-launcher-source-preparation-2026-12-02/CONTRACT-02.md:7-22,34-51 ile METHOD-SCOPE-03.md ve GATE-ADDENDUM-01.md karşılaştırıldı; PRIMARY borrow, child ayrı receiver, Job emergency98, actual driver/event/TRX bağı ve source-write sonrası full-source inceleme sırası korunuyor.
+kontrol dosyalar: tamam — docs/records/audits/2026-12/pvg-acl-neg-r5-01/READER-ENV-FULL-BODIES-01.zip tam altı actual gövdeyi taşır; G4-PREPARED-SOURCE-02.zip içindeki sekiz gerçek consumer ve .antigravity/scripts/verify_module_id.py canonical gövdesi mevcut; 63/63 normal readlist kaynağı, bağımsız blob/digest ve actual body pinleri eş.
+kontrol ct-onayı: tamam — docs/records/decisions/2026-12/pvg-mod0230-vstest-launcher-method-owner-approval-01.md:20-36 üç yöntem farkı için decided/R5 bağlı kapsam kararıdır, GO değildir; execution/domains/pharmacovigilance/work-packs/CT-QUEUE.tsv:57 PLANNED, DOR-PREPARED-01.md:28 ve PREPARED-v10-CT-DISPOSITION-01.md:11-13 otomatik READY reddini korur. Ayrı authority B1 retained yürütme engelidir; bu teknik inceleme onu kapatmaz.
+kontrol kabul: tamam — docs/records/audits/2026-11/pvg-acl-neg-01/CASE-SPEC.json sekiz distinct kusur/assertion gövdesi F-CANONICAL-SOURCE-ROLE-01.zip gerçek F kaynaklarında tekildir; exact RAW restore/16 stage, actual exit/TRX/PE-PDB ve classifier1/0 yükümlülükleri korunur; başarı ölçülmedi.
+kontrol durma: tamam — docs/records/audits/2026-12/pvg-acl-neg-r5-01/DOR-PREPARED-01.md:18-28 ve scripts/ct_queue.py:664-711 karşılaştırıldı; final READY/normal registered0/ayrı PREPARATION_GO yokken kaynak yazımı kapalı, pin/output/reparse/guard/mandatory-body değişiminde STOP; eski failed alanlar runtime varsayılanı değildir.
+kontrol risk: tamam — execution/domains/pharmacovigilance/module-packs/MOD-0230-case-intake-triage.md:11-17 HIGH ve operational closed; METHOD-SCOPE-03.md:9-24 load-order/assign/rights/nesting/ABI/crash belirsizliklerini ayrı faza bırakır. Bu exact prepared teknik HIGH sonucu UYGUN; READY/dispatch/source/runtime GO veya uygulama başarısı değildir.
+bulgu: engelleyici · kapandı · F1: actual helper/proof/bridge/ancestor tam gövdeleri normal READER-ENV-FULL-BODIES-01.zip içinden exact eski pinlerle okundu; 8x546/8x21 bağları statik doğrulandı; d0be yeniden türetme iddiası yok.
+bulgu: diğer · kapandı · F2 ORTA: iki orijinal environment makbuzu tamdır; inherited GIT22, CTremove21 ve all8case explicit delta21/value hashleri ayrıştırılıp doğrulandı.
+bulgu: diğer · kapandı · F3 ORTA: .antigravity/scripts/verify_module_id.py 55791B canonical Git-LF SHA72d27f77…/blob2ca25964… tam gövde; report producer/footer/GAPS bağı eş.
+kritik-açık: 0
+engelleyici-açık: 0
+diğer-açık: 0
+sonuç: UYGUN — yalnız exact v1.1 prepared promptunun teknik HIGH kaynak incelemesi; ayrı authority B1 ve otomatik READY reddi yürütme engeli olarak açık korunur, bu sayımlar B1 kapanışı değildir.
+model-efor-istenen: inherited
+model-efor-kullanılan: unknown
+source-parent: none
+sınır: Yalnız exact ZIP; canlı repo/Git/SDK/native/query/probe/test/production guard yok; arşiv programı import/exec yok. Henüz yazılmamış full source ve gelecekteki runtime kanıtı kaynak yazımına döngülü ön şart yapılmadı. Final metadata değişirse yeni freeze/review gerekir. Teknik açık0, ayrı önceki authority B1 açık1 olarak korunur.
