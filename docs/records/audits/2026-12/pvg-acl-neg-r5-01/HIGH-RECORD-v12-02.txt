@@ -1,0 +1,22 @@
+PROMPT İNCELEME KAYDI v1
+wp: WP-0230-DL12-ACL-NEG-01-R5
+prompt: WP-0230-DL12-ACL-NEG-01-R5 v1.2
+prompt-sha256: 8bc9f8ac7639ebc3383ea3e65dfa01eeaec78e44dfcdde382795d00adf618c65
+kaynak-paketi-sha256: 4c883bb62798193556983ca09a9701ed1a8df35b65a042c33c02ca948e3aa173
+yazar: PVG CT Root + /root/pvg_r5_final_prompt_v12_author_01
+inceleyen: /root/pvg_r5_final_high_v12_02
+kontrol sözleşme: tamam — docs/roadmap/plans/pvg-vstest-launcher-source-preparation-2026-12-02/CONTRACT-02.md:7–22/34–50, METHOD-SCOPE-03.md:5–24 ve GATE-ADDENDUM-01.md:4–9; owner kararının 20/26–36 satırları. Source-only dokuz dosya, sonraki full review ve runtime gate ayrımı incelendi; uygulama başarısı verilmedi.
+kontrol dosyalar: tamam — docs/records/audits/2026-12/pvg-acl-neg-r4-01/G4-PREPARED-SOURCE-02.zip içindeki üç program ve üç data; docs/records/audits/2026-12/pvg-acl-neg-r5-01/READER-ENV-FULL-BODIES-01.zip içindeki altı actual body ve F-CANONICAL-SOURCE-ROLE-01.zip içindeki dört test/proje. 74 kaynak Git blob digest eş; 8×546 bridge, 8×21 ancestor ve sekiz CASE anchor/assertion bağımsız karşılaştırıldı. Listener span açıklığı F-01 açık.
+kontrol ct-onayı: tamam — docs/records/decisions/2026-12/pvg-mod0230-vstest-launcher-method-owner-approval-01.md:20/26–36/40–44; execution/domains/pharmacovigilance/work-packs/CT-QUEUE.tsv:57 READY exact prompt row ile eş; docs/records/audits/2026-12/pvg-acl-neg-r5-01/DOR-ASSESSMENT-03.md:2–9/14/38 ve READY-TRANSITION-04.md:3/7–11 karşılaştırıldı. Teknik PASS ve daha yeni READY source GO değildir. Canlı onay/Git/require/PQG ölçülmedi.
+kontrol kabul: tamam — docs/records/audits/2026-11/pvg-acl-neg-01/CASE-SPEC.json ve execution/domains/pharmacovigilance/module-packs/MOD-0230-case-intake-triage.md:73–96; scripts/known_failures.py:13–24/619–703 ve tests/known-failures-items.json. Sekiz distinct fault/16 stage, actual assertion/PE-PDB/TRX/genuine classifier1/0 ve exact RAW restore korunur; yeni başarı sayılmaz.
+kontrol durma: tamam — docs/roadmap/plans/pvg-vstest-launcher-source-preparation-2026-12-02/GATE-ADDENDUM-01.md:5–7; docs/records/decisions/2026-12/pvg-mod0230-vstest-launcher-method-owner-approval-01.md:34–40; scripts/ct_queue.py:664–711. PREPARATION_GO yoksa yazmama, pin/body/guard/output çakışmasında STOP ve runtime fazının ayrı kapısı incelendi.
+kontrol risk: tamam — docs/roadmap/plans/pvg-vstest-launcher-source-preparation-2026-12-02/METHOD-SCOPE-03.md:9–24; docs/records/decisions/2026-12/pvg-mod0230-vstest-launcher-method-owner-approval-01.md:26–40. HIGH sözleşme/uyum/denetim; assign aralığı/load-order/ACK/Job ve kimlik/cleanup sınırları açık. SDK/native/runtime uyumluluğu kanıtlanmadı.
+bulgu: diğer · açık · F-01: PROMPT.md:204 listener505–589 aralığı G4-PREPARED-SOURCE-02.zip!observe-case-r4-02b.ps1 içinde Record-PartialListener484–557 ve Record-ZeroListener560–658 gövdelerini yarıda keser; 601–637 aynı-Poll/query-order/uniqueness ve 660–705 çağrı guardları dışarıda. Tam gövde, tam karşılaştırma ve guard weakening STOP mitigasyonu nedeniyle kritik/engelleyici değil; final consumer mapte tam exact sembol/aralıklar belirtilmeli.
+kritik-açık: 0
+engelleyici-açık: 0
+diğer-açık: 1
+hüküm: KOŞULLU
+source_parent: none
+istenen-model-effort: inherited
+fiilî-model-effort: unknown
+sınır: Yalnız exact ZIP; canlı repo/çalışma ağacı/sohbet geçmişi okunmadı. Paket programları import/exec edilmedi; Git/SDK/compiler/native/Job/IPC/CIM/TCP/FSW/probe/test/classifier/guard koşmadı. Bu kayıt READY/dispatch/PREPARATION_GO/build/runtime/ölçüm/kabul vermez; önceki rapor hükmü bugünkü hüküm yerine kullanılmadı.
