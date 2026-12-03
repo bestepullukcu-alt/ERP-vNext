@@ -1,0 +1,11 @@
+# Karar: MOD-0230 DL-12 SDK edinimi — ayrı dar destek işi, PLANNED
+
+2026-12-03 Asia/Baku. Kimlik: WP-0230-DL12-SDK-ACQUIRE-01; bu bir WP'dir, yeni MOD/pack değildir. Sahip yeni exact SDK kapsamını aynı sohbette onayladı: SDK-REPAIR-OWNER-APPROVAL-01.md@80e9065de302950d457e58e662d1b1ec600a7808. Module pack rev23 ready-for-dev/approved ve DL12 aynıdır. Kuyruk pvg aynı registered source; registry/baseline/vocabulary değişmez.
+
+Gerekçe: SOP19.4 material scope change authority/plan→newWP→redispatch ister. Çalışan R5 IN_PROGRESS normal dispatch için uygun değildir; mevcut R5 prompt/GO tüketilmiş veya kendi faz sınırındadır. Ayrı SDK dosya edinimi R5'e destek sağlar. R5 satırı ve eski bütün satırlar aynen korunur. depends_on='-': edinimin ön koşulu R5'in tamamlanması değil, Source05 frozen9 ve mevcut immutable araç/kanıt pinleridir; döngü yaratılmaz. Destek ilişkisinin kendisi predecessor completion kanıtı diye sunulmaz.
+
+Görev kapsamı sahibi onaylı PROPOSAL-01.md exact resmi SDK8.0.428 win-x64 URL/SHA512, yalnız yeni V/sdk-repair-8.0.428-01, 900/960s ve tüm byte/ZIP/closure/eşlik sınırlarıdır. Kod işi sınıfı HIGH araç edinimidir; ürün kodu geliştirildiği veya yönetişim istisnası olduğu iddia edilmez. OldSDK, Source05 exact9, W/e00, B ve tarihsel raw alanlar immutable. Edinimde SDK binary'si çalışmaz; build/native/Job/IPC/runtime/test/ölçüm/kabul ve push/PR/main merge yetkisi yok.
+
+Normal kapı tasarımı: immutable W/e00 repo kaynak pack'i ve exact prompt SHA ayrı doğrulanır; R'nin güncel registered queue satırı aynı common-repo üzerinden okunur. Yeni owner/proposal/source05/inline command tam gövdeleri ayrı pinned external annex'tir; e00 kaynak pack'inin içinde varmış gibi gösterilmez. Yeni HIGH review kaydı exact prompt+repo digest+external annex'e bağlanır. --prepare veya IN_PROGRESS→READY geriletme yok. Gerekirse gerçek normal check hatası kapıyı kapatır; PASS uydurulmaz.
+
+Durum yalnız PLANNED. Exact komut taslağı ve bağımsız inceleme henüz bitmedi. DoR/normal prompt check0 ve Root acquisition-only GO olmadan indirme/A yaratımı yok. R5 IN_PROGRESS ve V runtime engeli korunur. Planlama öncesi ct_queue guard0 alındı; eski queue baytları + yalnız tek yeni satır kontrol edildi. Bu destek işi AC45'i veya R5'i kapatmaz.
