@@ -6,7 +6,7 @@ Artifact/ArtifactData aracı bu ortamda yok; kullanıcının verdiği claude.ai 
 
 ## Güncel odak
 
-- **Test:** R4 REWORK/0 çift; R5 IN_PROGRESS. Source03 tam incelemeler sonrası yalnız3projeofflinecompile için koşullu benimsendi; ayrı dar compileGO verildi, henüz çalışmadı. F1 komut guard kapalı, F2 eksikV kanıtı açık ve runtime kaynakta kesin kapalı. Kayıt: `docs/records/audits/2026-12/pvg-acl-neg-r5-01/SOURCE03-COMPILE-ONLY-GO-01.md`.
+- **Test:** R4 REWORK/0 çift; R5 IN_PROGRESS. Source03 derleme denemesi SDKrestoreassembly hatasında durdu; CSharp hiçderlenmedi. Yerel runtime181girdinin84eksik; ayrıSDK önerisi hazırlanıyor. Source04 yalnızfirsterror/cleanupmask onarımı içinGO; actualV açık/runtimeguard sabit. Kayıt: `docs/records/audits/2026-12/pvg-acl-neg-r5-01/COMPILE-STOP-03.md`.
 
 - **Belge:** S-86 üreticisinin gerçek require kapısı 0; normal v1.1 prompt kapısı keşif aracının CRLF/Git-LF kaynak hash farkını reddetti. Orijinal Git baytlarıyla dış kopyadan yeni keşif ve üretim araç-sürüm denetimi yapıldı, yöntem bağımsız UYGUN. v1.2 normal kapısı 0; ilk üretici teslimi statik incelemede reddedildi; R1 yalnız aynı PS1 düzeltmesidir. Kayıt: `docs/records/audits/2026-11/pvg-s86-dispatch-01/DOR-UPDATE-02.md`.
 
