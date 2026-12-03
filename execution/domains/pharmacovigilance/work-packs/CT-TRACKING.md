@@ -6,7 +6,7 @@ Artifact/ArtifactData aracı bu ortamda yok; kullanıcının verdiği claude.ai 
 
 ## Güncel odak
 
-- **Test:** R4 REWORK/0 çift; R5 DISPATCHED. Gerçek require/registered PQG0, exact v1.3 HIGH UYGUN/açık0 ve Root benimsemesi tamamlandı. Ayrı source-only PREPARATION_GO verildi; tek ayrı kaynak yazarı başlatılıyor. Build/runtime kapalı. Kayıt: `docs/records/audits/2026-12/pvg-acl-neg-r5-01/SOURCE-PREPARATION-GO-v13-01.md`.
+- **Test:** R4 REWORK/0 çift; R5 IN_PROGRESS. Ayrı kaynak yazarı PREFLIGHT_OK/BAŞLADI bildirdi; exact prompt/ZIP eşliği ve yeni çıktı kökü doğrulandı. Yalnız9dosya kaynak hazırlığı; ardından bağımsız full kaynak incelemesi. Build/runtime kapalı. Kayıt: `docs/records/audits/2026-12/pvg-acl-neg-r5-01/SOURCE-PREPARATION-START-v13-01.md`.
 
 - **Belge:** S-86 üreticisinin gerçek require kapısı 0; normal v1.1 prompt kapısı keşif aracının CRLF/Git-LF kaynak hash farkını reddetti. Orijinal Git baytlarıyla dış kopyadan yeni keşif ve üretim araç-sürüm denetimi yapıldı, yöntem bağımsız UYGUN. v1.2 normal kapısı 0; ilk üretici teslimi statik incelemede reddedildi; R1 yalnız aynı PS1 düzeltmesidir. Kayıt: `docs/records/audits/2026-11/pvg-s86-dispatch-01/DOR-UPDATE-02.md`.
 
@@ -43,11 +43,11 @@ Bu özet alt işlerin durumunu sayar; tüm dilimlerin kabul edildiği veya opera
 
 **Güncel doğrulama engeli:** Altı eski ACCEPTED satırı silinmedi; güncel paket-onay zinciriyle denetimleri altı hata veriyor. Yeni kabul veya kuyruk PASS iddiası yok.
 
-`ACCEPTED`:6, `BLOCKED`:1, `DISCOVERED`:10, `INSPECTED`:1, `INSPECTION_REQUIRED`:4, `INTEGRATED`:19, `IN_PROGRESS`:2, `DISPATCHED`:1, `REWORK`:10, `SUPERSEDED`:2. Toplam **56**; R5DISPATCHED/PLANNED0/READY0. R4REWORK/0çift, R3REWORK/0çift, R2REWORK/1çift ve altı eski kabul sürüm bağı kusuru korunur; kuyrukPASS veya yeniACCEPTED yok.
+`ACCEPTED`:6, `BLOCKED`:1, `DISCOVERED`:10, `INSPECTED`:1, `INSPECTION_REQUIRED`:4, `INTEGRATED`:19, `IN_PROGRESS`:3, `REWORK`:10, `SUPERSEDED`:2. Toplam **56**; R5IN_PROGRESS/PLANNED0/READY0/DISPATCHED0. R4REWORK/0çift, R3REWORK/0çift, R2REWORK/1çift ve altı eski kabul sürüm bağı kusuru korunur; kuyrukPASS veya yeniACCEPTED yok.
 
 ## Şimdi ve sırada
 
-- [ ] **Test: AC45 R5 kaynak hazırlığı** — DISPATCHED; exact v1.3 normal HIGH UYGUN0, require/registered PQG0 ve ayrı Root kaynak GO tamamlandı. Ayrı yazar yalnız9dosya hazırlar; yazılmış full kaynak bağımsız inceleme/Root adoption ve sonraki somut build/runtime kapıları beklenir.
+- [ ] **Test: AC45 R5 kaynak hazırlığı** — IN_PROGRESS; exact v1.3 normal HIGH UYGUN0, require/registered PQG0 ve ayrı Root kaynak GO tamamlandı. Ayrı yazar PREFLIGHT_OK/BAŞLADI sonrası yalnız9dosya hazırlar; yazılmış full kaynak bağımsız inceleme/Root adoption ve sonraki somut build/runtime kapıları beklenir.
 
 - [ ] **Test: AC45 R4 ilk durma** — REWORK/0 çift; edinilemeyen testhost kimliği kabul engeli, mevcut GO tüketildi. Yeni yöntem yalnız tasarım ve bağımsız belge incelemesi hazırlığında. Kaynak: `docs/records/audits/2026-12/pvg-acl-neg-r4-01/G4-FIRST-STOP-CT-DISPOSITION-01.md`.
 
