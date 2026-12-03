@@ -10,15 +10,15 @@ status: draft
 owner: auth-owner
 branch: chore/ct/auth-ct-01
 started: 2026-12-03
-target: 2026-12-10
+target: "FU03 DL-1 main'e girdikten sonra ölçülür"
 form_field_count: 0
 parent_module: MOD-0033
 consumers: MOD-0140 (receiver, Diten.ProcurementService) / Diten.SupplyChainService (MOD-0148)
 ---
 
-# MOD-0033-FU04 — Trusted Supplier Eligibility Consumer Audience (rev 2)
+# MOD-0033-FU04 — Trusted Supplier Eligibility Consumer Audience (rev 3)
 
-> **Draft rev 2, not approved.** `status: draft`. No code may be written from this text. Code needs: the owner's own word
+> **Draft rev 3, not approved.** `status: draft`. No code may be written from this text. Code needs: the owner's own word
 > «onayla» on a revision of this file, an independent review (CT-APR-02) of its hash, a CT-APR-01 approval row on main,
 > the registry row (K-7) on main before that row, and FU03 DL-1 on main (K-4).
 > Nothing here authorizes a credential, secret, tenant grant, configuration, data change, service start, push or PR.
@@ -26,15 +26,25 @@ consumers: MOD-0140 (receiver, Diten.ProcurementService) / Diten.SupplyChainServ
 > **Revision.** rev 1 = sha256 `c95cdc096e29ae5ca1eda61a526eabbf632c88902b8efec9d1d3e4ee0366e9a2` (commit `ea19c2b45`).
 > rev 2 answers its independent review `docs/records/reviews/MOD-0033-FU04/2026-12-03-c95cdc09.md` (KOŞULLU; F-1…F-3
 > ÖNEMLİ, F-4…F-10 DÜŞÜK) and takes in decision record 01. Closure table: "Review closure (rev 2)" at the end.
+> rev 2 = sha256 `d5cb08230e9b603af254d0d179bc3db21b22b5ca26b5c861161956be92fa1318` (commit `1315b3fbe`).
+> **rev 3** takes in decision records 02 (commit `5f86d047a`: K-1 (i), K-1 (ii), K-4, K-6, K-8 closed; record 01's
+> question text corrected) and 03 (commit `8f35f8f57`: K-2, K-5 closed), and closes the ÖNEMLİ finding F-1 of the rev 2
+> review `docs/records/reviews/MOD-0033-FU04/2026-12-03-d5cb0823.md` (KOŞULLU; F-1 ÖNEMLİ, F-2…F-7 DÜŞÜK) by rewriting
+> AC-15 as a base diff. Of the DÜŞÜK findings only what the K closures bring with them changed (F-2: the K-1 question is
+> gone; F-7: K-8 is closed); F-3…F-6 are closed in the approval note and are unchanged in rev 3. Closure table: "Review
+> closure (rev 3)" at the end. rev 3 is a new hash and needs its own narrow independent review.
 >
 > **Authority.** `AGENTS.md` §1 (authority order) and §7 (approved pack before code; DCP-002), then the owner decision
 > record `docs/records/decisions/2026-12/mod-0033-fu04-decisions-01.md` (commit `ea19c2b45`). Decision 1 (`:20`): a
 > separate service audience and a new, small Auth pack are opened for the supplier eligibility read; word «Evet, açılsın»,
-> relayed by CT · Destek on 2026-12-03 (`:4-5`); **a scope decision, not an approval**. The question, quoted from the
-> record (`:24`): **"Tedarikçi uygunluk okuması için ayrı izin adı ve yeni küçük Auth paketi açılsın mı?"** The record's
-> context for it is MOD-0140 `:375`, `:763` and FU03's "one audience = one receiver" (`:25-27`). How "ayrı izin adı" is read
-> is **not** settled by the owner: this pack reads it as the audience literal with no RBAC key and asks him to confirm
-> that reading in K-1.
+> relayed by CT · Destek on 2026-12-03 (`:4-5`); **a scope decision, not an approval**. The question, in the corrected
+> text of record 02 (`docs/records/decisions/2026-12/mod-0033-fu04-decisions-02.md:17`; record 01 `:24` left the name
+> out): **"Tedarikçi uygunluk okuması için ayrı bir izin adı (`TRUSTED_SUPPLIER_ELIGIBILITY_CONSUMER`) ve yeni küçük bir
+> Auth paketi açılsın mı?"** The record's context for it is MOD-0140 `:375`, `:763` and FU03's "one audience = one
+> receiver" (`:25-27`). How "ayrı izin adı" is read is settled in record 02 (K-1 (ii), CT reading of the owner's answer):
+> the named thing is the service audience; no RBAC permission key is opened. Record 03
+> (`docs/records/decisions/2026-12/mod-0033-fu04-decisions-03.md:15-16`; word «Evet, öyle olsun», relayed) closes K-2
+> (only `Diten.SupplyChain`) and K-5 (Treasury out of scope). Records 02 and 03 are not approvals.
 > The need comes from MOD-0140 §20 S-5 (`execution/domains/procurement/module-packs/MOD-0140-supplier-onboarding.md:763`:
 > "AÇIK; zaman: DL-7 öncesi; sahip: Auth sahibi") and from MOD-0033-FU03, which left this receiver out on purpose
 > (`MOD-0033-FU03-service-identity-reference-read-audience.md:117-119`: "The receiver is Procurement, not MDM … Separate
@@ -61,7 +71,8 @@ consumers: MOD-0140 (receiver, Diten.ProcurementService) / Diten.SupplyChainServ
 > the commits between them are FU32 decision records, this pack and its review). `origin/main` `a778a32a9`
 > (`git rev-list --left-right --count HEAD...origin/main` → `13 0`). For the code paths cited here `git diff --stat`
 > against `origin/main` differed only in one Auth test file (`OperationalSingleInstanceLockTests.cs`, rev 1 measure), which
-> this pack does not cite. Every `file:line` was read with numbered reads or `grep -n`. A CT pre-measurement note
+> this pack does not cite. rev 3's changed citations were measured at HEAD `1fa25e147` (`origin/main` still `a778a32a9`;
+> `19 0`). Every `file:line` was read with numbered reads or `grep -n`. A CT pre-measurement note
 > (2026-12-03) was used only as a list of claims; each claim used here was measured again. Nothing was built or run.
 > Text marked **(aktarılan)** is relayed and was not measured.
 
@@ -78,8 +89,9 @@ non-Platform receiver, Procurement**: one audience literal and one allowed pair.
 | `svc-supplychain-supplier-eligibility` | `Diten.SupplyChain` | `TRUSTED_SUPPLIER_ELIGIBILITY_CONSUMER` |
 
 - **Audience** `TRUSTED_SUPPLIER_ELIGIBILITY_CONSUMER` — MOD-0140's proposal (`MOD-0140-supplier-onboarding.md:375`,
-  `:763`: "öneri …, yalnız öneri"). The Auth owner decides; K-1 asks for the name and for the reading of "ayrı izin adı".
-- **Allowed `service_name`:** only `Diten.SupplyChain` (MOD-0140 S-5 list, `:763`). Treasury is **out of scope** (K-5):
+  `:763`: "öneri …, yalnız öneri"). Name and the reading of "ayrı izin adı" closed in K-1 (record 02).
+- **Allowed `service_name`:** only `Diten.SupplyChain` (MOD-0140 S-5 list, `:763`; K-2 closed, record 03). Treasury is
+  **out of scope** (K-5 closed, record 03):
   there is no Treasury service and no Treasury service name (`AGENTS.md:84`: "FinanceTreasury Service (planlı — kod yok)";
   `ls services/Diten.FinanceTreasuryService` → no such directory), and MOD-0119 says its v1 does not use a service token
   (`execution/domains/finance-treasury/module-packs/MOD-0119-accounts-payable.md:1416`). S-5's wording "MOD-0119 pack'i
@@ -99,8 +111,8 @@ with no repository change.
 ## 2. Ownership and Boundaries
 
 - **MOD-0033 (Auth)** owns the audience literal, the closed `(service_name, audience)` pair policy, the client identity
-  and tenant-grant model and issuance (FU02 §2; FU03 §2). Who approves FU04 for MOD-0033 is K-6 (FU03 D-2 named the Auth
-  owner for FU03).
+  and tenant-grant model and issuance (FU02 §2; FU03 §2). FU04 is approved for MOD-0033 by the Auth owner, as FU03
+  (K-6 closed, record 02).
 - **MOD-0140 (Procurement)** owns the receiver: the authentication scheme, the accepted `service_name` list, the two
   endpoints, the `X-Tenant-Id` / `X-Legal-Entity-Id` rules and every answer (401 / 404 / 503). See the named section
   "Procurement bağımlılığı (XMC-001)". This pack touches no Procurement file.
@@ -119,8 +131,8 @@ with no repository change.
   `aud = TRUSTED_SUPPLIER_ELIGIBILITY_CONSUMER` and `service_name = Diten.SupplyChain` fails every Platform scheme twice.
   MDM: no receiver for Auth service tokens exists in code (FU08 is not merged; `git grep -l -E
   "TRUSTED_MDM_REFERENCE_CONSUMER|TRUSTED_SUPPLIER_ELIGIBILITY_CONSUMER" -- services` → 0 files). Procurement: no receiver
-  yet either (named section, item 1). So today no service accepts the new literal; AC-15 keeps it that way except for
-  Procurement.
+  yet either (named section, item 1). So today no service accepts the new literal; AC-15 allows it only in Auth, in
+  Procurement's receiver and in SupplyChain's client configuration.
 - **Not this pack — other audiences on the same file.** Listed and measured in "Order with MOD-0033-FU03 and other packs
   on the same policy file" (F-1). FU04 adds none of them.
 
@@ -341,8 +353,8 @@ DL-1 policy:
   the new identity cannot obtain any other audience, including `TRUSTED_MDM_REFERENCE_CONSUMER`, although
   `Diten.SupplyChain` × that audience is an allowed pair (FU03): the identity-audience equality check stops it
   (`IssueServiceIdentityTokenHandler.cs:77-82`), even when a wrong-purpose grant row exists.
-- No wildcard, prefix match, case folding or configuration-driven extension. Adding Treasury (K-5) is a code change with
-  its own approval.
+- No wildcard, prefix match, case folding or configuration-driven extension. Adding Treasury (K-5, closed) needs a new
+  owner word, a new revision of this pack and its own approval before any code change (record 03, `:16`).
 - **SEC-001 deviation, with reason (F-8).** `.antigravity/rules/security-jwt.md:14` says Authority, Audience and Secret
   are never hard-coded but come from configuration. The audience literal and pair table here are compile-time constants
   on purpose, as in FU02 Section D and FU03: (1) they are the issuer's **trust boundary**, not a validator's connection
@@ -419,9 +431,9 @@ None. No view, JS, l10n resource or route.
 - The issuance endpoint takes no user JWT. Client authentication proves the service; the persisted tenant/audience grant
   authorizes issuance; the pair table bounds which service may ever ask which audience.
 - The token carries no permission, role, email or user claim and grants only `TRUSTED_SUPPLIER_ELIGIBILITY_CONSUMER` for
-  one tenant. **No new permission key** — this is the pack's reading of "ayrı izin adı" in the owner's question, to be
-  confirmed in K-1. CT recommendation: the "izin adı" is the audience, because the receiver's own rule is that the
-  service token carries no permission claim (MOD-0140 `:375`: "Servis token'ı izin claim'i taşımaz"; `:463`). The user
+  one tenant. **No new permission key** — "ayrı izin adı" in the owner's question is the audience (K-1 (ii) closed,
+  record 02), because the receiver's own rule is that the service token carries no permission claim (MOD-0140 `:375`:
+  "Servis token'ı izin claim'i taşımaz"; `:463`) and FU02 forbids roles/permissions claims in it (FU02 `:115`). The user
   path keeps `procurement.suppliers.eligibility.read` / `procurement.suppliers.read` (`SuppliersController.cs:52`), which
   this pack neither adds nor changes. `Modules.*` / `Platform.*` formats do not apply.
 - What the token may do at Procurement is decided by MOD-0140 alone: "the scheme itself is the authorization" on the two
@@ -454,7 +466,7 @@ main (FU03 DL-1 included, K-4); no criterion assumes a fixed number of pairs or 
 - [ ] AC-12 (zorunlu) — Pilot enablement: in the pilot environment, after DL-1 is deployed, Auth starts with the one declaration; the startup notices show the identity and its pilot-tenant grant created, by client code only. Negative check: no hash, secret or token text in the startup output.
 - [ ] AC-13 (zorunlu) — Pilot issuance: a real token request by the new client for the pilot tenant and the new audience gets 200; each attempt has its issued or denied audit row. Negative check: the same client for a non-granted tenant and for `TRUSTED_MDM_REFERENCE_CONSUMER` gets 403 and no token.
 - [ ] AC-14 (isteğe bağlı) — Cross-service (E5): the real Auth-issued token of AC-13 is accepted by Procurement on `GET /{supplierId}/eligibility` for the pilot tenant. Negative check: the same token is refused on `GET /eligible` (never 200). Measured and recorded under MOD-0140 DL-7 (`:517`), which this pack does not duplicate.
-- [ ] AC-15 (zorunlu) — **Receiver isolation, one audience = one receiver (F-7):** the DL-1 delivery record shows `git grep -n "TRUSTED_SUPPLIER_ELIGIBILITY_CONSUMER" -- services` listing only the Auth policy file and Auth tests, and the Platform lines that bind each scheme to one exact audience and to `service_name` `Diten.MDM` (`TrustedServiceTokenValidationExtensions.cs:224-225`, `:306`, `:309`, `:331-332`) unchanged against the baseline; the DL-2 record repeats the grep and may add only Procurement's receiver files (MOD-0140 DL-7). Negative check: any other service file that names the literal (MDM, Platform, SupplyChain except its client configuration, any other) fails the slice; the receiver's own wrong-audience 401 test is MOD-0140's (`:536`).
+- [ ] AC-15 (zorunlu) — **Receiver isolation, one audience = one receiver, measured as a base diff (rev 3, F-1):** B = the baseline above (merge base of the DL-1 branch with main). **Allowed set** (one set for the positive and the negative check): Auth `services/Diten.AuthService/**`; Procurement's receiver `services/Diten.ProcurementService/**` (MOD-0140 DL-7); SupplyChain's client configuration `services/Diten.SupplyChainService/**/appsettings*.json` (MVP-6). The DL-1 delivery record shows: (1) **FU04's own diff** — `git diff --name-only -G "TRUSTED_SUPPLIER_ELIGIBILITY_CONSUMER" B..<DL-1 head> -- services` lists only paths under `services/Diten.AuthService/` (DL-1 adds the literal only in Auth), and `git diff --name-only B..<DL-1 head>` does not list `services/Diten.Platform/src/Diten.Platform.API/Security/TrustedServiceTokenValidationExtensions.cs` (the lines that bind each Platform scheme to one exact audience and to `service_name` `Diten.MDM`, `:224-225`, `:306`, `:309`, `:331-332`, stay as in B); (2) **the tree at the DL-1 head** — `git grep -l "TRUSTED_SUPPLIER_ELIGIBILITY_CONSUMER" -- services` lists only files in the allowed set. The criterion does not assume whether MOD-0140 DL-7 or the SupplyChain client merged before or after B: files of the allowed set pass whether present or absent. Negative check: a path outside `services/Diten.AuthService/` in (1), or any grep hit outside the allowed set in (2) (MDM, Platform, SupplyChain code outside `appsettings*.json`, any other service), fails the slice. DL-2 changes no repository file; its record repeats (2) on the main commit deployed in the pilot, with the same allowed set. The receiver's own wrong-audience 401 test is MOD-0140's (`:536`).
 
 ## 17. Test Expectations
 
@@ -473,9 +485,9 @@ main (FU03 DL-1 included, K-4); no criterion assumes a fixed number of pairs or 
 | AC-11 | `git diff --name-only` in the delivery record | process | none (process proof) |
 | AC-12, AC-13 | pilot startup notices and audit rows, read-only, by the CT after the owner's declaration | live tour | none (operational) |
 | AC-14 | MOD-0140 DL-7 record | live tour (E5) | none (MOD-0140's) |
-| AC-15 | `git grep` of the literal and `git diff` of the Platform lines in the DL-1 and DL-2 records | process | none (process proof; the negative check is the grep) |
+| AC-15 | base diff `B..<DL-1 head>` (`-G` on the literal; Platform file not in `--name-only`) and `git grep -l` of the literal against the allowed set, in the DL-1 record; the grep repeated in the DL-2 record | process | none (process proof; the negative check is the diff and the grep) |
 
-Slice map: AC-1…AC-11 and AC-15 are DL-1, AC-12…AC-14 are DL-2 (AC-15 is repeated in the DL-2 record).
+Slice map: AC-1…AC-11 and AC-15 are DL-1, AC-12…AC-14 are DL-2 (AC-15's grep (2) is repeated in the DL-2 record).
 
 Real-Mongo tests use the test-owned dynamic `127.0.0.1` replica and a fixed test database, never the application
 database on 27017 (FU02 E.5). Counts are real run numbers compared with a baseline; known pre-existing reds are named.
@@ -483,7 +495,7 @@ A test that never turns red under its sabotage is not a guard.
 
 ## 18. Ready-for-dev Checklist
 
-- [x] Golden Reference decision written (`none`, header note); front matter complete (`target` is a proposal, K-8).
+- [x] Golden Reference decision written (`none`, header note); front matter complete (`target` carries no date: "FU03 DL-1 main'e girdikten sonra ölçülür", K-8 closed).
 - [x] Layout & Shell Contract: no `.cshtml`, no `Layout` line.
 - [x] Validation Rules, Failure Path to Verify (duplicate, missing, unauthorized, cross-tenant, concurrency), Authorization Convention and Gateway decision written.
 - [x] Audited Events written; no new write command.
@@ -491,8 +503,8 @@ A test that never turns red under its sabotage is not a guard.
 - [x] Procurement dependency written as its own section (XMC-001); no Procurement file in scope.
 - [x] Every pack and draft that edits the same policy file listed (F-1); option (b) removed (F-2).
 - [x] K-11 decision record: `docs/records/decisions/2026-12/mod-0033-fu04-decisions-01.md` (commit `ea19c2b45`).
-- [ ] K-1 audience literal and the reading of "ayrı izin adı", and K-2 service-name list, confirmed by the Auth owner (and mirrored by the MOD-0140 owner).
-- [ ] K-3 client code; K-4 order; K-5 Treasury out; K-6 MOD-0033 approver; K-8 target.
+- [x] K-1 (i) audience literal and K-1 (ii) reading of "ayrı izin adı", K-4 order, K-6 MOD-0033 approver, K-8 target closed (record 02); K-2 service-name list and K-5 Treasury out closed (record 03). MOD-0140's mirroring of K-1/K-2 is its own pack's work.
+- [ ] K-3 client code.
 - [ ] K-7 registry row `MOD-0033-FU04` on main before the approval row.
 - [ ] Independent review (CT-APR-02) of this hash and CT-APR-01 approval row on main.
 - [ ] FU03 DL-1 merged to main before FU04 DL-1 code starts (K-4).
@@ -545,9 +557,9 @@ MOD-0148 FU01 DL-2 to FU04 and the pending second FU03 fix are relayed (aktarıl
 ## 20. Follow-up Items
 
 1. **Treasury client (K-5).** When a Treasury service exists and has a `service_name` (PKG-A leaves the name to an owner,
-   `:126`), and a Treasury pack asks for the service-token read (MOD-0119 v1 says no, `:1416`), one pair here (revision
-   or new FU) and the name on MOD-0140's list. Treasury's bulk `GET /eligible` stays closed unless MOD-0140 changes S-4
-   (`:375`).
+   `:126`), and a Treasury pack asks for the service-token read (MOD-0119 v1 says no, `:1416`), one pair here and the
+   name on MOD-0140's list; per K-5 (record 03) only with a new owner word and a new revision of this pack. Treasury's
+   bulk `GET /eligible` stays closed unless MOD-0140 changes S-4 (`:375`).
 2. MOD-0140 S-5 text (`:763`) still says "MOD-0119 pack'i `draft`"; MOD-0119 is now `ready-for-dev`. **To be reported**
    to the MOD-0140 owner by the CT; not done by this pack and not changed here (XMC-001).
 3. MOD-0262-FU01 DL-2 relies on today's "MDM × any"; after FU03 DL-1 it needs a pair row (Order section, pack 2).
@@ -592,14 +604,14 @@ or are asked later.
 
 | # | Topic | Options | Pack recommendation (not a decision) | Owner | Ask the owner | Needed before |
 |---|---|---|---|---|---|---|
-| K-1 | Audience literal (MOD-0140 S-5 proposal) **and the reading of "ayrı izin adı"** | (i) name: `TRUSTED_SUPPLIER_ELIGIBILITY_CONSUMER` · other; (ii) "izin adı" = the audience, no RBAC permission key · a new RBAC key as well | (i) **`TRUSTED_SUPPLIER_ELIGIBILITY_CONSUMER`**; (ii) **audience only, no RBAC key** — CT recommendation, because the service token carries no permission claim (MOD-0140 `:375`); Procurement must use the same literal | Auth owner (decides) + MOD-0140 owner (mirrors) | **yes** — question: "Ayrı izin adı = servis audience'ı (`TRUSTED_SUPPLIER_ELIGIBILITY_CONSUMER`), yeni RBAC izin anahtarı yok; doğru mu?" | DL-1 code |
-| K-2 | Allowed `service_name` list | only `Diten.SupplyChain` · add more | **only `Diten.SupplyChain`**; closes the Auth half of S-5; MOD-0140's accepted list must match | Auth owner + MOD-0140 owner | **yes** | DL-1 code |
+| K-1 | Audience literal (MOD-0140 S-5 proposal) **and the reading of "ayrı izin adı"** | — | **closed (record 02, `:25-26`):** (i) `TRUSTED_SUPPLIER_ELIGIBILITY_CONSUMER` (named in the owner's question, answered «Evet, açılsın»); (ii) "ayrı izin adı" = the service audience; no RBAC permission key — a service token carries no permission claim (MOD-0140 `:375`, `:463`) and FU02 forbids roles/permissions claims in it (FU02 `:115`). Procurement must use the same literal (MOD-0140's work) | CT (reading of the owner's answer) | no (closed) | — |
+| K-2 | Allowed `service_name` list | — | **closed (record 03, `:15`):** only `Diten.SupplyChain`; word «Evet, öyle olsun» (relayed). Closes the Auth half of S-5; MOD-0140's accepted list must match | Auth owner | no (closed) | — |
 | K-3 | Client code of SupplyChain's second identity | `svc-supplychain-supplier-eligibility` · other | `svc-supplychain-supplier-eligibility` (one identity per (service, audience), FU03 §4); same code in every environment | Auth owner + MVP-6 owner | **yes** | DL-1 code (test data) / DL-2 |
-| K-4 | Order on the shared policy file (FU03 and the packs of the Order section) | (a) FU03 DL-1 first, then FU04; one change on main at a time, each branch cut after the previous merge; order among the others free · FU04 before FU03 = a new revision of this pack | **(a)**; (b) of rev 1 removed (F-2); parallel branches refused | Auth owner | **yes** (confirm) | DL-1 code |
-| K-5 | Treasury in the list | out of scope now, follow-up · include now | **out of scope**: no Treasury service or service name (`AGENTS.md:84`; PKG-A `:126` TBD), MOD-0119 v1 uses no service token (`:1416`) | Auth owner + MOD-0119 owner | **yes** (confirm) | — (closes scope) |
-| K-6 | Who approves FU04 for MOD-0033 | Auth owner (as FU03 D-2) · another MOD-0033 owner | Auth owner, as for FU03 | product owner | **yes** | approval row |
+| K-4 | Order on the shared policy file (FU03 and the packs of the Order section) | — | **closed (record 02, `:27`):** (a) FU03 DL-1 first, then FU04; one change to the file on main at a time; each branch cut from main after the previous merge. FU04 before FU03 = a new revision of this pack | CT (technical order) | no (closed) | — |
+| K-5 | Treasury in the list | — | **closed (record 03, `:16`):** out of scope; added later only with a new owner word and a new revision of this pack; word «Evet, öyle olsun» (relayed) | Auth owner | no (closed) | — |
+| K-6 | Who approves FU04 for MOD-0033 | — | **closed (record 02, `:28`):** the Auth owner, as for FU03; asked when the approval is due | relayed by CT · Destek | no (closed) | — |
 | K-7 | Registry row `MOD-0033-FU04` | separate change on main | before the approval row | CT · Auth (prepares) + owner (merge) | no (CT work; owner only merges) | approval row |
-| K-8 | Target date (front matter `2026-12-10` is a proposal) | confirm · other | confirm or replace **before** the review, so the reviewed hash does not change afterwards | Auth owner | **yes** | CT-APR-02 review |
+| K-8 | Target date | — | **closed (record 02, `:29`):** no date; front matter `target` says "FU03 DL-1 main'e girdikten sonra ölçülür"; the `2026-12-10` proposal of rev 1–2 is removed | CT | no (closed) | — |
 | K-9 | When DL-2 runs | after MOD-0140 DL-7 receiver and SupplyChain client exist in the pilot · right after DL-1 | after receiver and client | Auth owner + MOD-0140 owner + MVP-6 owner | **yes** | DL-2 |
 | K-10 | Pilot environment, tenant and grant model | named by the owner; per-tenant list (FU02 F.1) · entitlement-driven | one tenant in Local Development first; per-tenant list | owner + environment owner | later (at DL-2) | DL-2 |
 | K-11 | Decision record for the relayed scope word «Evet, açılsın» | — | **closed:** `docs/records/decisions/2026-12/mod-0033-fu04-decisions-01.md` (commit `ea19c2b45`) | CT · Auth | no (closed) | — |
@@ -620,3 +632,21 @@ Review `docs/records/reviews/MOD-0033-FU04/2026-12-03-c95cdc09.md` (rev 1, KOŞU
 | F-8 | DÜŞÜK | SEC-001 deviation unexplained | Runtime Constraints, "SEC-001 deviation, with reason" (`security-jwt.md:14`) | closed |
 | F-9 | DÜŞÜK | Cross-tenant 403 not written as an exception | Runtime Constraints, "Cross-tenant answers 403, not 404 — recorded exception"; Validation Rules, Failure Path and AC-3 point to it | closed |
 | F-10 | DÜŞÜK | Relayed facts written as measured; MOD-0148 FU01 DL-2 link missing | "(aktarılan)" marking defined in the header and used; Follow-up 2–3 "to be reported"; named section quotes the record's MOD-0148 FU01 DL-2 link as relayed and records that this clone has no MOD-0148-FU01 pack | closed |
+
+## Review closure (rev 3)
+
+Review `docs/records/reviews/MOD-0033-FU04/2026-12-03-d5cb0823.md` (rev 2, KOŞULLU). The rev 2 table above stays as
+history. rev 3 changes only the K closures of records 02 and 03 and the ÖNEMLİ finding F-1; DÜŞÜK findings not brought in
+by a K closure are left to the approval note.
+
+| F | Level | Finding (short) | Closure in rev 3 | State |
+|---|---|---|---|---|
+| F-1 | ÖNEMLİ | AC-15 assumed when other modules merge; positive and negative text named different sets | AC-15 rewritten as a base diff against B (merge base): FU04's own diff adds the literal only under `services/Diten.AuthService/`; the tree grep at the DL-1 head is checked against one allowed set (Auth, Procurement receiver, SupplyChain `appsettings*.json`) for both the positive and the negative check; files of the allowed set pass whether merged before B or not; DL-2 repeats the grep with the same set. Test Expectations row, slice map and Ownership sentence aligned | closed |
+| F-2 | DÜŞÜK | K-1 question bundled two decisions; RBAC option contradicted FU02 `:115`, MOD-0140 `:375`, `:463` | brought in by the K-1 closure: the question is gone; the K-1 row states the closure with FU02 `:115` and MOD-0140 `:375`, `:463` as the reason | closed (by K-1) |
+| F-3 | DÜŞÜK | "every scheme" / "twice" wrong for `TrustedWorkflowDelegatedUser` | onay notunda kapatılır, rev 3'te değişmedi | open (approval note) |
+| F-4 | DÜŞÜK | AC-1 audience list "+1" without "−0" | onay notunda kapatılır, rev 3'te değişmedi | open (approval note) |
+| F-5 | DÜŞÜK | K-4 rule written as binding the other six packs; MOD-0262-FU01 Platform half not in the table | onay notunda kapatılır, rev 3'te değişmedi | open (approval note) |
+| F-6 | DÜŞÜK | 403 exception without citation of `multi-tenancy.md:54` and FU02 `:141` | onay notunda kapatılır, rev 3'te değişmedi | open (approval note) |
+| F-7 | DÜŞÜK | K-8 open while rev 2 was reviewed; records 02/03 change the hash | brought in by the K-8 closure: K-8 is closed (no date, front matter `target` per record 02). rev 3 is a new hash; the d5cb0823 review covers only rev 2, so rev 3 needs its own narrow independent review | closed (by K-8); new review owed |
+
+Open after rev 3: K-3, K-7, K-9, K-10 (K-11 closed since rev 2).
