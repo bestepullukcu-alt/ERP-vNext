@@ -8,7 +8,7 @@ Biçim örneği (öneksiz, bir kişinin girdisi): `G-02 · soru · 2026-11-19 10
 
 ## 1. Kule kaydı (`ct.md`)
 Türler: başlangıç (tarih, sessizlik süresi) · sohbet açılışı ("yeni kule sohbeti açıldı" ve kim: sahip, yedek kişinin
-kodu ya da başka biri) · ayar · yedek belirleme · teyit (kulenin ölçüp ya da sorup yazdığı not) · MVP · belge · hat durumu · karar ·
+kodu ya da başka biri) · ayar · yedek belirleme · teyit (kulenin sorup yazdığı not) · MVP · belge · hat durumu · karar ·
 son rapor saati (kime gittiğiyle) · araç eşlemesi (doğrulanmamış seviye eşlemesi).
 - **Karar:** `kule: · karar · 2026-11-19 10:30 · K-03 · bekliyor · "<kişinin sözü>" · sahibin sözüyle` (yedek kişininse
   "yedek kişinin sözüyle (<kod>)"); yapılınca aynı K-nn ile `uygulandı`. Girdide yalnız kişinin sözü durur, kulenin
@@ -91,18 +91,18 @@ Kule kurulumu bitirince, ayar dosyasını her değiştirdiğinde de, `python3 sc
 ile başlıyorsa ayar dosyası ya da gösterdiği yer bozuktur: kule satırdaki nedeni okur, düzeltir, yeniden koşar; düzelene
 dek rapor vermez.
 
-Sahibin kodu ilk açılışta bir kez sorulur (önerilen `G-01`), `sohbet açılışı` girdisine yazılır (`… yazan: sahip (G-01)`) ve atamada yeniden sorulmaz.
+Sahibin kodu ilk açılışta, sahip sorusuyla aynı mesajda bir kez sorulur (önerilen `G-01`), `sohbet açılışı` girdisine yazılır (`… yazan: sahip (G-01)`) ve atamada yeniden sorulmaz.
 
-Komut bloklarında tek tırnak içine yazılan yolda ya da metinde her `'` karakteri `'\''` yazılır (ör. Google Drive'ın `Ortak Drive'lar` klasörü, `MOD-0023'ün` sözü); gelen kutusu aracı yolu ayar dosyasından kendi okur, tırnak gerekmez.
+Komut bloklarında tek tırnak içine yazılan yolda ya da metinde her `'` karakteri `'\''` yazılır (ör. Google Drive'ın `Ortak Drive'lar` klasörü, `MOD-0023'ün` sözü); gelen kutusu aracı yolu ayar dosyasından kendi okur, tırnak gerekmez. Ayar dosyasındaki `~/` ile başlayan yol tek tırnak içinde açılmaz: komuta tam yol yazılır (`~` yerine ev klasörünün yolu).
 
 `ct.md`'nin ilk girdileri sırayla `sohbet açılışı`, `başlangıç` ve `ayar`dır:
 `kule: · ayar · 2026-11-26 09:00 · kayıt klasörü, özel yer ve değişim kökü kuruldu · sahibin sözüyle`
 
 Ad listesi (`people.md`): satır başına bir kişi, `G-02 · <ad>`. Liste yok ya da boşsa planlama sohbetinin ad taraması
 koşamaz ve hiçbir belge kayda giremez. Kule bunu her açılışta ölçer (`[ -s '<özel yer>/people.md' ]`); boşsa raporun
-Dikkat bölümüne yazar (rapor şablonu, Dikkat e). Kule bu dosyaya yazmaz (kule kartı T1): sahip kişileri sohbette yazınca
+"Sizden beklenenler"ine Ad listesi kutusunu koyar (rapor şablonu). Kule bu dosyaya yazmaz (kule kartı T1): sahip kişileri sohbette yazınca
 ("G-01 Ad Soyad, G-02 Ad Soyad") kule, §4'teki gibi, tek satırlık komutu `bash` etiketli ayrı kod bloğunda verir; sahip
-çalıştırır, kule dosyanın boş olmadığını yeniden ölçer. Adda tek tırnak ya da satır sonu varsa kule durur ve söyler.
+çalıştırır, kule dosyanın boş olmadığını yeniden ölçer. Adda tek tırnak ya da satır sonu varsa kule durur ve söyler (yukarıdaki `'\''` yazımı ad listesinde kullanılmaz).
 ```bash
 printf '%s\n' 'G-01 · <ad>' 'G-02 · <ad>' >> '<özel yer>/people.md'
 ```

@@ -1,6 +1,6 @@
 # Şablon — modül kapanışı
 
-Kim kullanır: takım sohbeti, modülün son diliminde (`.ees/skills/lane/SKILL.md` adım 9). `<…>` alanları doldurulur.
+Kim kullanır: takım sohbeti, modülün son diliminde (`.ees/templates/lane-slices.md` adım 9). `<…>` alanları doldurulur.
 Örnekler Legal Entity (MOD-0220) içindir; kayıt kimlikleri ve sayılar uydurmadır.
 
 ## 1. Modül sonu belgeleri
@@ -35,7 +35,7 @@ Kim kullanır: takım sohbeti, modülün son diliminde (`.ees/skills/lane/SKILL.
 Takım salt okunur ölçer; `gerekmez` gerekçesini takım yazar, kişi kabul mesajında görür. Tek `eksik` "teslime hazır"ı durdurur.
 
 ## 3. Kapanış adımları
-1. Son dilimin olağan döngüsü, dilim adım 1–6 (takım komutu); adım 7'nin yerini aşağıdaki 8–9 alır, adım 8 "Kabul"den hemen sonra koşar.
+1. Son dilimin olağan döngüsü, dilim adım 1–6 (`lane-slices.md`); adım 7'nin yerini aşağıdaki 8–9 alır, adım 8 "Kabul"den hemen sonra koşar.
 2. Bağlantı tablosu (§2).
 3. Canlı kullanım listesi: sahibin gireceği veri ve iş soruları, tek satır; veriyi sahip girer, ajan hiçbir zaman. Takım paketten ve canlı denemeden çıkarır; emin değilse kişiye sorar.
 4. Modül MVP'sinin son kapanan modülüyse ve planda ortak senaryo varsa senaryo canlı denemede koşulur; yoksa

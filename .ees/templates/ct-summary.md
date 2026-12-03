@@ -8,7 +8,7 @@ kurulduğu raporda) · Takımlar · MVP · Biten · Sırada · Dikkat (yalnız v
 - **Sayılar elle yazılmaz, tahmin edilmez.** Takım başına sayılar takımın kayda yazdığı bildirimden aynen alınır;
   bildirilmeyen alana "bildirilmedi" yazılır. Takım sayısı ve MVP sayısı kayıttan okunur. Yaklaşık işareti (~) yok.
 - **Boş bölüm yazılmaz,** başlığıyla birlikte. Tek istisna: bekleyen iş yoksa "Sizden beklenenler" yerine tek cümle:
-  "Şu an sizden bir şey beklenmiyor." Raporun sonuna kapanış açıklaması ya da not yazılmaz: mesaj raporun son satırıyla
+  "Şu an sizden bir şey beklenmiyor." Ad listesi yok ya da boşken bu cümle yazılmaz (aşağıda "Ad listesi" kutusu). Raporun sonuna kapanış açıklaması ya da not yazılmaz: mesaj raporun son satırıyla
   biter; kurulum dökümü, depo ölçümü, öneri ya da "isterseniz…" cümlesi eklenmez.
 - **Uyarı:** raporun en üst satırı, durum başına tek cümle; yalnız şu dört durumda:
   (1) kayıt kulenin dışında değişmiş: kulenin yazmadığı dosya ya da girdi, yerinde değişmiş girdi, eksik dosya; kayıtta
@@ -37,6 +37,10 @@ kurulduğu raporda) · Takımlar · MVP · Biten · Sırada · Dikkat (yalnız v
     kutusu · <paket> · <n> dosya` (ad ve sayı aracın çıktısından; süre yazılmaz), gövdesi "Giriş sohbetinde işlenir:
     `/ees-plan` açıp 'gelen kutusuna bak' deyin."; öneri de buton da yoktur. Paket olmayan satır (zip, bağlantı, sınır)
     aracın yazdığı sözle aynı kutuda aktarılır.
+  - Ad listesi (`people.md`) yok ya da boşsa ilk kutu budur, türü İstek, buton yok: "Kişileri yazın (örnek: G-01 Ad
+    Soyad, G-02 Ad Soyad). Size tek satırlık bir komut vereceğim; onu çalıştırınca liste yalnız bu bilgisayarda, depo
+    dışında kurulur. Liste olmadan planlama sohbeti belgelerde kişi adı tarayamaz ve hiçbir belge kayda giremez."
+    (kayıt şablonu §5). Dikkat (e) o raporda ayrıca yazılmaz.
   - Başka takıma sorulmuş soru yalnız süresi geçince kutu olur; üst satırında "süresi geçti" yazar (kule komutu).
   - Süreç ve plan (kule komutu), Karar kutuları, kule önermez, ilk buton vurgusuzdur: belgenin eksiği ("Eksik diğer
     birimden mi istensin, tamamlatılsın mı?"); (a) planda olan modüle ek ya da var olan modüle (planda olsun olmasın)
@@ -45,16 +49,24 @@ kurulduğu raporda) · Takımlar · MVP · Biten · Sırada · Dikkat (yalnız v
     [Plan dışı da olsa açılsın]; geçerli plan hiç yoksa (kule kaydında `MVP` girdisi yok) (a) ve (b) kutularının ilk
     butonu [Önce süreç ve plan] olur: seçilince kule "`/ees-plan` sohbetini açın; plan geçerli olunca bu isteğe
     dönülür" der, istek `bekliyor` karar kalır; yeni sürümden sonra farklar TEK kutuda madde madde sayılır: [Yeni sürümdeki kalsın]
-    [Bizim ek ve cevaplar kalsın] ve yazı alanı (ayrı ayrı karar için: "1 yeni, 2 bizimki"). Yazan sahipse geçerlilik
-    sorulmaz (kule komutu "Geçerlilik"): kulenin bu açılışta teyit yazdığı belgeler "Kule" satırının altında tek bilgi
-    satırıdır: "Geçerli sayılan belgeler: Kurullar süreci, sürüm 1; MVP-1 planı, sürüm 2 (planlama sohbetindeki
-    sözünüzle). Yanlışsa 'geçerli değil' yazın." Yazan sahip değilse (yedek dahil) bekleyen bütün geçerlilik girdileri
-    TEK Teyit kutusudur, belgeleri adı ve sürümüyle düz sözle sayar ("…: sahip geçerli dedi mi?"); "evet" hepsini
-    kapsar, yazı alanıyla biri dışarıda bırakılır. SHA-256 değeri yazılmaz.
-  - Atama kutusu (kule komutu "Hat açılırken" adım 2), türü Karar: açılacak bütün takımlar tek kutuda, takım başına bir
-    satır: modül numarası ve adı · geliştirici (ad ve kod) · iş türü · etkin hatları ve bekleyen onayları · eksikler
-    (envanter satırı, örnek görevler) ya da "eksik yok"; altında açık takım sayısı. Butonlar [Hepsi açılsın]
-    [Şimdi değil]; yazı alanıyla biri dışarıda bırakılır ya da geliştirici değiştirilir.
+    [Bizim ek ve cevaplar kalsın] ve yazı alanı (ayrı ayrı karar için: "1 yeni, 2 bizimki"). "Geçerli" sözcüğü yalnız
+    teyit sorusundadır ve yalnız sahibe sorulur (kule komutu "Geçerlilik"): bekleyen bütün geçerlilik girdileri tek
+    sorudur, belgeleri adı ve sürümüyle düz sözle sayar ("Kurullar süreci, sürüm 1; MVP-1 planı, sürüm 2: geçerli
+    dediniz mi?"); "evet" hepsini kapsar, yazıyla biri dışarıda bırakılır; SHA-256 değeri yazılmaz. Sohbet açılırken
+    bekleyen girdi varsa soru ayrı durak olmaz: "Bu sohbette kim yazıyor?" sorusuyla aynı mesajda, "Sahipseniz:" diye
+    başlar. Cevap yalnız kimliği söylüyorsa ("Sahip.") teyit yazılmaz: geçerlilik için açık söz gerekir, soru ilk
+    raporda Teyit kutusu olarak yeniden gelir. Sohbet sürerken gelen girdi raporda TEK Teyit kutusudur. Yazan sahip değilse (yedek dahil) sorulmaz, teyit
+    yazılmaz: "Kule" satırının altında "Sahibin teyidi bekleniyor: <belgeler>" yazar. "Sahip geçerli dedi mi?" diye
+    başkasına sorulmaz: aktarılan söz geçmez (kart T11).
+  - Atama kutusu (kule komutu "Hat açılırken" adım 2), türü Karar: açılabilecek bütün takımlar tek kutuda, takım başına
+    bir satır: modül numarası ve adı · geliştirici (ad ve kod; planda kodla yazılı değilse "kim?" ve kişi yazar) · iş
+    türü · geliştiricinin açık işleri ve onay bekleyenleri · eksikler ya da "eksik yok". Eksik iki şey olabilir, kutuda
+    düz sözle yazılır: "takımın kimlik kartı yok" (envanter satırı) ve "takımı sınayacak örnek görevler yazılmamış".
+    Altında açık takım sayısı. Sınıra takılan takım kutuya girmez, altında nedeniyle yazılır ("12 açık takım sınırı",
+    "modül başka takımda"); düğme onu açmaz. Yer adaydan azsa önce plandaki takımlar planın sırasıyla, sonra öbürleri
+    karar numarasıyla girer. Butonlar: hiçbir satırda eksik yoksa [Hepsi açılsın] [Şimdi değil];
+    eksikli satır varsa [Yalnız eksiksizler açılsın] [Eksikleriyle birlikte hepsi açılsın] [Şimdi değil]. Yazı
+    alanıyla biri dışarıda bırakılır ya da geliştirici değiştirilir. Kutuda "hat" değil "takım" denir.
   - Araç kutu ve buton sunmuyorsa: aynı içerik düz metin, işler arasında çizgi; her seçeneğin cevap metni butonun
     yazısıyla birebir aynıdır ve kendini açıklar (ör. "Masraf formu (KURGU-02): öne alınsın"); `owner-question.md`
     madde 4'ün kısa sözcüğü yerine budur.

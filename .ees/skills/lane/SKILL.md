@@ -22,14 +22,15 @@ Kurallar çekirdek kart ve takım kartıdır (`.ees/cards/lane.md`, L…). Araç
    dilimler ve brifin andığı bölümler yeter; gerisi karşılaştırma tablosunu çıkaran yardımcınındır. Kayıtta
    `durdurma istendi` varsa kişiye söyle, onun sözüyle dur; `durduruldu`yu durduran kişi yazar (`ct.md` T34). Dilim başında da bak.
 6. **İlk mesaj** (≤12 satır): ilk cümle durum; ilk iş ve kişiden istenecekler, düz sözle; eksik envanter satırı, örnek
-   görevler, seviye ve efor (yoksa sor); son satır tek soru, atamadaki kodu anarak: "Atamadaki geliştirici (G-02) siz
-   misiniz? Düzenin sahibi de siz misiniz?"
-7. **Cevap işi başlatır; ayrıca "başla" istenmez.** İlkine "evet" yerel kayıt iznidir (L6); "hayır" → sohbet yalnız okur.
-   "Onayla" ve "Kabul" bu kişinindir (bu metinde "kişi"). Denemede onay ve kabul yalnız kişi ikincisine "evet" dediyse
-   geçer (MP34); demediyse `onay bekliyor` yazılır; söz yalnız sahip bu sohbete gelip "sahibim" diyerek verirse geçer
+   görevler, seviye ve efor (yoksa sor); son iki satır aynen, atamadaki kodla: "Atamadaki geliştirici (G-02) siz
+   misiniz? 'Evet' derseniz işe başlarım ve değişiklikleri yalnız bu bilgisayarda, takımın kendi dalında kaydederim;
+   GitHub'a hiçbir şey gitmez." ve "Düzenin sahibi de sizseniz ayrıca 'sahip de benim' yazın."
+7. **Cevap işi başlatır; ayrıca "başla" istenmez.** "Evet" kimlik teyidi ve yerel kayıt iznidir (L6); "hayır" → sohbet yalnız okur.
+   "Onayla" ve "Kabul" bu kişinindir (bu metinde "kişi"). Denemede onay ve kabul yalnız kişi açıkça "sahip de benim"
+   dediyse geçer (MP34; yalın "evet" yalnız ilk soruya sayılır); demediyse `onay bekliyor` yazılır; söz yalnız sahip bu sohbete gelip "sahibim" diyerek verirse geçer
    (kule onay taşımaz, T11). Cevabı `cevap`, ardından açılış `durum` girdisini yaz. Kayıtta önceden `takım:` girdisi
    varsa önce sor: "önceki sohbet durdu mu?"; "evet"ten sonra `durum · devir alındı`. İlk dosya yazmadan önce kendi
-   çalışma ağacını aç (Ç25), depo kökünde: `git worktree add -b <dal> .tmp/wt/<dal, "/" yerine "-"> main` (dal adı `dal`
+   çalışma ağacını aç (Ç25), sohbetin açıldığı depo klasöründe, yerel `main`den: `git worktree add -b <dal> .tmp/wt/<dal, "/" yerine "-"> main` (dal adı `dal`
    girdisinden; dal zaten varsa `git worktree add <yol> <dal>`); devirde ağaç varsa o kullanılır, soru yeni sohbette yeniden sorulur.
 
 ## İş türüne göre fark
@@ -67,7 +68,7 @@ yazarın brifiyle karar dosyasına girer; özeti kayda. Her soru ayrı `soru` gi
      `durum` (engel ve not sayısı) → yazara tek mesaj: engeller, denetçinin not tablosu (aynen) ve şu söz: "paket yalnız engel
      için değişir; notlar karar dosyasına aynen girer" → yeniden kaydet, adım 3'teki `diff` ile neyin değiştiğini ölç → aynı
      denetçi oturumuna yeni kapsam satırı. Bir denetim, bir düzeltme (MP32); engel kalırsa karar kişinin.
-3. **Özet değerleri.** `python3 scripts/ees/pack_fingerprint.py fingerprint <paket>`; her yeni kayıtta
+3. **Özet değerleri.** `python3 scripts/ees/pack_fingerprint.py fingerprint <paket>`; ikinci kayıttan başlayarak her yeni kayıtta
    `… diff --base <önceki kayıt kimliği> <paket>` (ne değişti; kime ne gider).
 4. **Riskli** (MP33): ikinci aracın metnini tek ```text bloğunda ver; sahip taşır, cevabı yapıştırır. İkinci araca giden
    her metin iki satırla başlar: `Korunan özellik: <tek cümle>` ve

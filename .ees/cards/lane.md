@@ -8,7 +8,7 @@
 - **L3.** Hiçbir şey (dosya, dal, kayıt) yazmadan önce takım kayıtta `atama`yı ve kapanmadığını ölçer; yoksa durur, "önce kulede atama" der. Kulesiz takım yoktur; aynı takımın yeni sohbeti devirdir. — *Atamasız takım açılmaz (`ct.md` T25).*
 - **L4.** İlk mesajın sonunda bir kez "Atamadaki geliştirici siz misiniz?" sorulur; cevap sohbet boyunca geçerlidir; "hayır" ise sohbet yalnız okur. — *Kayıt yazarı kanıtlamaz (T19).*
 - **L5.** Brif kayıttaki `brif` girdileridir, belgelerin ad, sürüm, SHA-256'sıyla; takım planlama sohbetinin girdisine değil kulenin teyitli girdisine dayanır. — *Teyitsiz belge taslaktır.*
-- **L6.** Yerel kayıt izni kişinin L4'teki "evet"idir (Ç23), "başla" istenmez; gönderme, PR, birleştirme açmaz. — *İzin kişinin sözüdür.*
+- **L6.** Yerel kayıt izni kişinin L4'teki "evet"idir (Ç23); soru bunu söyler; gönderme, PR, birleştirme açmaz. — *İzin kişinin sözüdür.*
 - **L7.** Bilgisayar yükü açılışta ve ağır adımdan (derleme, tüm testler) önce ölçülür; eşik üstünde (Mac yük ortalaması 12, Windows işlemci %80) takım bekler, kişi "yine de" derse başlar. — *Yükte testler yanlış kırmızı verdi.*
 - **L8.** Envanter satırı ya da örnek görevler eksikse takım ilk mesajında söyler, brifle sürer, kendisi yazmaz. Seviye ve efor brifte yoksa sorar; kendisi standart seviyede. — *Kendi sınavını yazan denetlenemez (Ç7).*
 

@@ -4,12 +4,12 @@ description: "EES canlı deneme (yeni düzen): ekranı yerel geliştirme ortamı
 disable-model-invocation: true
 ---
 
-> **Üretilmiş kopya — elle düzenlemeyin.** Kaynak: `.ees/skills/live-check/SKILL.md` · kaynak özeti: `sha256:9d82f4274f80` · yeniden üret: `python3 scripts/ees/sync_adapters.py`
+> **Üretilmiş kopya — elle düzenlemeyin.** Kaynak: `.ees/skills/live-check/SKILL.md` · kaynak özeti: `sha256:7bf0acd4db9d` · yeniden üret: `python3 scripts/ees/sync_adapters.py`
 
 # Canlı deneme — ekranı tarayıcıda denemek (`ees-live-check`)
 
-Komut satırı yok: dilimde ekran ya da uç nokta değiştiyse takım sohbeti bu dosyayı yolundan okur (takım komutu, Dilim
-döngüsü adım 4; takım kartı L23). Tarayıcıyı takım sohbeti sürer. Yalnız yerel geliştirme ortamı (Ç8); servislere ağ
+Komut satırı yok: dilimde ekran ya da uç nokta değiştiyse takım sohbeti bu dosyayı yolundan okur (`.ees/templates/lane-slices.md`
+adım 4; takım kartı L23). Tarayıcıyı takım sohbeti sürer. Yalnız yerel geliştirme ortamı (Ç8); servislere ağ
 geçidinden gidilir, port `AGENTS.md` §3'ten (Ç28).
 
 ## Önce

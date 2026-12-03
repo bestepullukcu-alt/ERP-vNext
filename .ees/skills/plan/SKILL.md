@@ -38,7 +38,7 @@ kimliği uydurulmaz: Blueprint'te olmayan satır "aday" yazılır.
 - Kişi adının göründüğü belge kayda geçmez; adlar silinmez (belge yeniden yazılmaz); sahipten rol adlı sürümü istenir.
 - Tarama yardımcıdır, adın yokluğunu kanıtlamaz; geçici dosya açmaz. Ad: her belgede ve her yeni ya da değişen dosyada ilk komut
   (özel yer `paths`'in ikinci satırı). Sır: belgede `python3 scripts/ees/inbox.py scan <paket>` (ek ve taslakta
-  `scan own/<mvp>`); depoya giren dosyada (paket taslağı), açık yolla sahnelenince bir kez, ikinci komut:
+  `scan own/<mvp>`); depoya giren dosyada (paket taslağı), açık yolla sahnelenince bir kez, ikinci komut (tırnakta `'` → `'\''`, `~` → tam yol):
   ```bash
   P=$(sed -n 's/^[^·]*· *\([^ ].*\)/\1/p' '<özel yer>/people.md'); [ -n "$P" ] && LC_ALL=en_US.UTF-8 command grep -c -i -F -e "$P" '<dosya>'
   python3 scripts/scan_added_lines.py --base HEAD --head "$(git commit-tree "$(git write-tree)" -p HEAD -m tarama)" | tail -1
@@ -74,10 +74,10 @@ Takımlar bu sohbetin `plan:` girdisine değil, kulenin teyitten sonra yazdığ�
 dayanır (IB4). Geçerliden önce belgeyi yalnız bu sohbet ve analisti okur.
 
 ## Kayıt
-- Tek kayıt: kayıt klasöründe (yolu `~/.config/ees/paths`) `lanes/plan.md`. Biçim kule komutundaki gibi (`yazar · tür ·
+- Tek kayıt: kayıt klasöründe `lanes/plan.md`. Biçim kule komutundaki gibi (`yazar · tür ·
   YYYY-AA-GG SS:DD · metin`, tek cümle, en çok 200 karakter, kural numarası yok); yazar `plan:`. Kişi yalnız koduyla
   (`people.md`) görünür; kodu olmayan ad `[ad çıkarıldı]` yazılır ve sahibe söylenir.
-- Girdiler yalnız eklenir: uzunluğu yazmadan önce ölç (`printf '%s' '<girdi>' | LC_ALL=en_US.UTF-8 wc -m`; tırnak içindeki `'` yerine `'\''`); yazılmış girdi silinmez,
+- Girdiler yalnız eklenir: uzunluğu yazmadan önce ölç (`printf '%s' '<girdi>' | LC_ALL=en_US.UTF-8 wc -m`; `'` yerine `'\''`); yazılmış girdi silinmez,
   kısaltılmaz; düzeltme yeni girdidir.
 - Sohbetin türleri: `durum` (sahibin burada verdiği iş, sahibin sözüyle; ilerleme) · `soru` · `cevap` (sahibin bu
   sohbette verdiği cevap; soruyu kapatır, kule kutusunu kaldırır) · `gelen` (IB12) · `bitti` (geçerlilik girdisi:

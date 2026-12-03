@@ -4,8 +4,8 @@ tier: standard
 
 # Canlı deneme — ekranı tarayıcıda denemek (`ees-live-check`)
 
-Komut satırı yok: dilimde ekran ya da uç nokta değiştiyse takım sohbeti bu dosyayı yolundan okur (takım komutu, Dilim
-döngüsü adım 4; takım kartı L23). Tarayıcıyı takım sohbeti sürer. Yalnız yerel geliştirme ortamı (Ç8); servislere ağ
+Komut satırı yok: dilimde ekran ya da uç nokta değiştiyse takım sohbeti bu dosyayı yolundan okur (`.ees/templates/lane-slices.md`
+adım 4; takım kartı L23). Tarayıcıyı takım sohbeti sürer. Yalnız yerel geliştirme ortamı (Ç8); servislere ağ
 geçidinden gidilir, port `AGENTS.md` §3'ten (Ç28).
 
 ## Önce
