@@ -504,6 +504,12 @@
   <data name="RoleName_Admin" xml:space="preserve"><value>Administrateur</value></data>
   <data name="RoleName_Viewer" xml:space="preserve"><value>Lecteur</value></data>
   <data name="RoleName_ReadOnly" xml:space="preserve"><value>Lecture seule</value></data>
+  <data name="RoleName_WarehouseSupervisor" xml:space="preserve"><value>Responsable d'entrepôt</value></data>
+  <data name="RoleName_ShippingPlanner" xml:space="preserve"><value>Planificateur des expéditions</value></data>
+  <data name="RoleName_WarehouseOperator" xml:space="preserve"><value>Opérateur d'entrepôt</value></data>
+  <data name="RoleDescription_WarehouseSupervisor" xml:space="preserve"><value>Gère toutes les tâches d'entrepôt, les rôles d'emplacement, les expéditions sortantes et les colis, y compris la résolution des incohérences.</value></data>
+  <data name="RoleDescription_ShippingPlanner" xml:space="preserve"><value>Planifie et libère les expéditions sortantes et consulte les colis ; voit l'adresse du destinataire.</value></data>
+  <data name="RoleDescription_WarehouseOperator" xml:space="preserve"><value>Confirme les tâches de rangement et de prélèvement et prépare les colis ; ne voit pas l'adresse du destinataire.</value></data>
   <data name="WorkCenterNextMenu" xml:space="preserve">
     <value>Centre de travail (Nouveau)</value>
   </data>
@@ -851,6 +857,7 @@
   <data name="Perm.Entity.ELIGIBILITY" xml:space="preserve"><value>Éligibilité</value></data>
   <data name="Perm.Entity.MASTER" xml:space="preserve"><value>Fiche maître</value></data>
   <data name="Perm.Entity.VISITFREQUENCYPOLICY" xml:space="preserve"><value>Politique de fréquence des visites</value></data>
+  <data name="Perm.Entity.ACCOUNTSHIPTO" xml:space="preserve"><value>Adresse de livraison du compte</value></data>
   <data name="Perm.Entity.CASES" xml:space="preserve"><value>Dossiers</value></data>
   <data name="Perm.Entity.CONSUMPTIONS" xml:space="preserve"><value>Déclarations de consommation</value></data>
   <data name="Perm.Entity.DASHBOARD" xml:space="preserve"><value>Tableau de bord</value></data>
@@ -1167,6 +1174,51 @@
   <data name="Nav.Page.CRMDOCTORINSIGHTTHRESHOLDS" xml:space="preserve">
     <value>Seuils de potentiel</value>
   </data>
+  <data name="Nav.Page.CRMVISITQRCODES" xml:space="preserve">
+    <value>Codes QR de visite</value>
+  </data>
+  <data name="Nav.Page.CRMVISITEVIDENCEFLAGS" xml:space="preserve">
+    <value>Alertes de preuve de visite</value>
+  </data>
+  <data name="Nav.Page.CRMVISITNOTIFICATIONS" xml:space="preserve">
+    <value>E-mails de visite envoyés</value>
+  </data>
+  <data name="Nav.Page.PREORDERS" xml:space="preserve">
+    <value>Pré-commandes</value>
+  </data>
+  <data name="Nav.Page.PREORDERSETTINGS" xml:space="preserve">
+    <value>Paramètres des pré-commandes</value>
+  </data>
+  <data name="Nav.Page.COMPREORDERFORM" xml:space="preserve">
+    <value>Pré-commande</value>
+  </data>
+  <data name="Nav.Page.COMPREORDERAPPROVE" xml:space="preserve">
+    <value>Validation de pré-commande</value>
+  </data>
+  <data name="Nav.Page.COMMERCIALPRICING" xml:space="preserve">
+    <value>Listes de prix et règles</value>
+  </data>
+  <data name="Nav.Page.COMPRICELISTFORM" xml:space="preserve">
+    <value>Liste de prix</value>
+  </data>
+  <data name="Nav.Page.COMPRICELISTIMPORT" xml:space="preserve">
+    <value>Import de liste de prix</value>
+  </data>
+  <data name="Nav.Page.COMPRICINGRULELIST" xml:space="preserve">
+    <value>Règles UG / remise</value>
+  </data>
+  <data name="Nav.Page.COMPRICINGRULEFORM" xml:space="preserve">
+    <value>Règle UG / remise</value>
+  </data>
+  <data name="Nav.Page.COMPRICINGTRIAL" xml:space="preserve">
+    <value>Essai de règle</value>
+  </data>
+  <data name="Nav.Page.COMPRICINGHISTORY" xml:space="preserve">
+    <value>Historique des prix</value>
+  </data>
+  <data name="Nav.Page.COMFXRATELIST" xml:space="preserve">
+    <value>Taux de change</value>
+  </data>
   <data name="Nav.Domain.SUPPLYCHAINEXECUTION" xml:space="preserve"><value>Exécution de la chaîne d’approvisionnement</value></data>
   <data name="Nav.Module.CARRIERMANAGEMENT" xml:space="preserve"><value>Gestion des transporteurs</value></data>
   <data name="Nav.Page.CARRIERS" xml:space="preserve"><value>Transporteurs</value></data>
@@ -1294,6 +1346,21 @@
   </data>
   <data name="Perm.Entity.WAVESSETTINGS" xml:space="preserve">
     <value>Paramètres des vagues</value>
+  </data>
+  <data name="Perm.Entity.FXRATES" xml:space="preserve">
+    <value>Taux de change</value>
+  </data>
+  <data name="Perm.Entity.PRICELISTS" xml:space="preserve">
+    <value>Listes de prix</value>
+  </data>
+  <data name="Perm.Entity.PRICINGRULES" xml:space="preserve">
+    <value>Règles de tarification</value>
+  </data>
+  <data name="Perm.Entity.VISITNOTIFICATIONS" xml:space="preserve">
+    <value>E-mails de visite</value>
+  </data>
+  <data name="Perm.Entity.VISITNOTIFICATIONSSETTINGS" xml:space="preserve">
+    <value>Paramètres des e-mails de visite</value>
   </data>
   <data name="Perm.Entity.WAVESKPIS" xml:space="preserve">
     <value>Performance des vagues</value>

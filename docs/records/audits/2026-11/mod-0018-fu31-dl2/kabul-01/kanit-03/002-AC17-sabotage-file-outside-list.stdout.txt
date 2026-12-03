@@ -1,0 +1,23 @@
+{
+ "ref": "d60d3ae65ba77f108ad01e19129d841d9e294e29",
+ "allowed": 11,
+ "code_changed": [
+  "services/Diten.AuthService/src/Diten.AuthService.Application/Common/Interfaces/IRolePermissionRepository.cs",
+  "services/Diten.AuthService/src/Diten.AuthService.Application/Common/Services/EntitlementPermissionSyncService.cs",
+  "services/Diten.AuthService/src/Diten.AuthService.Domain/Authorization/BaselineGrantRetraction.cs",
+  "services/Diten.AuthService/src/Diten.AuthService.Domain/Authorization/Q10aViewerOutboundReadRetraction.cs",
+  "services/Diten.AuthService/src/Diten.AuthService.Infrastructure/Authorization/Q358ShipmentGrantRetractionHostedService.cs",
+  "services/Diten.AuthService/src/Diten.AuthService.Persistence/Repositories/RolePermissionRepository.cs",
+  "services/Diten.AuthService/src/Diten.AuthService.Persistence/Seed/Q358ShipmentGrantRetractionRunner.cs",
+  "services/Diten.AuthService/tests/Diten.AuthService.Application.Tests/Authorization/Q10aViewerOutboundReadRetractionTests.cs",
+  "services/Diten.AuthService/tests/Diten.AuthService.Application.Tests/Roles/EntitlementPermissionSyncServiceTests.cs",
+  "services/Diten.Platform/AC17-sabotage.txt"
+ ],
+ "changed_not_allowed": [
+  "services/Diten.Platform/AC17-sabotage.txt"
+ ],
+ "allowed_not_changed": [
+  "services/Diten.AuthService/tests/Diten.AuthService.Application.Tests/Authorization/G7SandopCapacityGrantRetractionTests.cs",
+  "services/Diten.AuthService/tests/Diten.AuthService.Application.Tests/Authorization/Q358ShipmentGrantRetractionTests.cs"
+ ]
+}

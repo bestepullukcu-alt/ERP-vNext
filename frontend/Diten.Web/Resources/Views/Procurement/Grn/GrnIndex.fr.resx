@@ -62,4 +62,11 @@
   <data name="ActionReverse" xml:space="preserve"><value>Contre-passer</value></data>
   <data name="ConfirmReverse" xml:space="preserve"><value>Contre-passer ce BR ? Un mouvement de stock d'annulation sera posté.</value></data>
   <data name="ReverseSuccess" xml:space="preserve"><value>BR contre-passé.</value></data>
+  <data name="ErrorConflict" xml:space="preserve"><value>L'enregistrement a été modifié par une autre opération. Rechargez la page et réessayez.</value></data>
+  <data name="ErrorInvalidState" xml:space="preserve"><value>Cette action n'est pas autorisée dans le statut actuel de la réception de marchandises.</value></data>
+  <data name="ErrorNotFound" xml:space="preserve"><value>La réception de marchandises est introuvable.</value></data>
+  <data name="ErrorUnknownGrn" xml:space="preserve"><value>La réception de marchandises référencée est introuvable.</value></data>
+  <data name="ErrorUnknownItem" xml:space="preserve"><value>Un article de la réception est introuvable dans les données produit.</value></data>
+  <data name="ErrorUnknownPo" xml:space="preserve"><value>Le bon de commande est introuvable.</value></data>
+  <data name="ErrorValidationFailed" xml:space="preserve"><value>Les données envoyées sont incomplètes ou contiennent des valeurs non valides. Vérifiez les champs et réessayez.</value></data>
 </root>

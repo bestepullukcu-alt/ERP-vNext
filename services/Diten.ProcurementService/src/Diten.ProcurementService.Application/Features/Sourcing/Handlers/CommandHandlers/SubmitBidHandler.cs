@@ -5,6 +5,7 @@ using Diten.ProcurementService.Domain.Entities;
 using Diten.ProcurementService.Domain.Repositories;
 using Diten.Shared.Core;
 using MediatR;
+using SupplierTransactionGuard = Diten.ProcurementService.Application.Features.Supplier.SupplierTransactionGuard;
 
 namespace Diten.ProcurementService.Application.Features.Sourcing.Handlers.CommandHandlers;
 
@@ -82,6 +83,12 @@ public sealed class SubmitBidHandler : IRequestHandler<SubmitBidCommand, Respons
         if (known.All(s => !string.Equals(s.SupplierId, supplierId, StringComparison.Ordinal)))
         {
             return Response<BidDto>.Fail("UNKNOWN_REFERENCE", 404);
+        }
+
+        // ── MOD-0140 DL-6: ilişkisi Active olmayan tedarikçiye yeni işlem yok → 422 (kural tek yerde) ──
+        if (SupplierTransactionGuard.RejectIfAnyNotTransactable<BidDto>(known) is { } notTransactable)
+        {
+            return notTransactable;
         }
 
         // ── Invited-list zorunluluğu (MOD-0145 §12): invited listesi doluysa bidder o listede olmalı ──

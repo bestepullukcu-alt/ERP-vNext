@@ -67,4 +67,9 @@
   <data name="AwardedBidPlaceholder" xml:space="preserve"><value>اختر العرض الفائز</value></data>
   <data name="AwardRationale" xml:space="preserve"><value>المبرر</value></data>
   <data name="AwardRationalePlaceholder" xml:space="preserve"><value>مثال: أقل تكلفة إجمالية للملكية</value></data>
+  <data name="ErrorInvalidState" xml:space="preserve"><value>هذا الإجراء غير مسموح به في الحالة الحالية لحدث RFx.</value></data>
+  <data name="ErrorNotFound" xml:space="preserve"><value>تعذّر العثور على حدث RFx أو العرض.</value></data>
+  <data name="ErrorUnknownReference" xml:space="preserve"><value>تعذّر العثور على المورد أو الصنف.</value></data>
+  <data name="ErrorValidationFailed" xml:space="preserve"><value>البيانات المرسلة غير مكتملة أو تحتوي على قيم غير صالحة. تحقق من الحقول وحاول مرة أخرى.</value></data>
+  <data name="ErrorSupplierNotTransactable" xml:space="preserve"><value>هذا المورد مغلق أمام المعاملات في هذه الشركة. تحقّق من حالته في سجل المورد.</value></data>
 </root>

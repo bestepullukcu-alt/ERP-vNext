@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Title" xml:space="preserve"><value>Заявки на закупку</value></data>
+  <data name="RequisitionId" xml:space="preserve"><value>Номер заявки</value></data>
+  <data name="Status" xml:space="preserve"><value>Статус</value></data>
+  <data name="LineCount" xml:space="preserve"><value>Строки</value></data>
+  <data name="NeedBy" xml:space="preserve"><value>Требуется к</value></data>
+  <data name="StatusDraft" xml:space="preserve"><value>Черновик</value></data>
+  <data name="StatusSubmitted" xml:space="preserve"><value>Отправлена</value></data>
+  <data name="StatusApproved" xml:space="preserve"><value>Утверждена</value></data>
+  <data name="StatusRejected" xml:space="preserve"><value>Отклонена</value></data>
+  <data name="StatusConverted" xml:space="preserve"><value>Преобразована</value></data>
+  <data name="StatusCancelled" xml:space="preserve"><value>Отменена</value></data>
+</root>

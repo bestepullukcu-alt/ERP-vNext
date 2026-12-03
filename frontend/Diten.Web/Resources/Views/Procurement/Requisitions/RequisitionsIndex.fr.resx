@@ -40,4 +40,8 @@
   <data name="ActionSubmit" xml:space="preserve"><value>Soumettre pour approbation</value></data>
   <data name="ConfirmSubmit" xml:space="preserve"><value>Soumettre cette demande pour approbation ?</value></data>
   <data name="SubmitSuccess" xml:space="preserve"><value>Demande envoyée pour approbation.</value></data>
+  <data name="ErrorInvalidState" xml:space="preserve"><value>Cette action n'est pas autorisée dans le statut actuel de la demande d'achat.</value></data>
+  <data name="ErrorNotFound" xml:space="preserve"><value>La demande d'achat est introuvable.</value></data>
+  <data name="ErrorUnknownReference" xml:space="preserve"><value>Un article de la demande d'achat est introuvable dans les données produit.</value></data>
+  <data name="ErrorValidationFailed" xml:space="preserve"><value>Les données envoyées sont incomplètes ou contiennent des valeurs non valides. Vérifiez les champs et réessayez.</value></data>
 </root>

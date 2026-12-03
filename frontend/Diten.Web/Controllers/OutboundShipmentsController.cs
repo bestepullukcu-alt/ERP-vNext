@@ -34,7 +34,8 @@ public sealed class OutboundShipmentsController : Controller
 
     // ── MOD-0178-FU01 DL-3 — the recipient from CRM (FU01 pack §8.4, §14; WP-0178-FU01-DL3) ──────────────────────────────────────────
     // CRM's own keys (never a warehouse key — WarehousePermissionKeys carries none): the picker searches with the first (CRM-ACCOUNT-LOOKUP 1.0.0
-    // U-3), the delivery address list and the Q-12 status read need the second (1.1 U-4 `ship-to`, draft r7). The form draws a CRM control only
+    // U-3), the delivery address list and the Q-12 status read need the second (1.1 U-4 `ship-to`: written against draft r7, CRM's implementation
+    // main #476 170cc09a2 re-measured in OutboundCustomerPickerTests "G-1"). The form draws a CRM control only
     // for a reader who holds its key (UAS-001 — _Form.cshtml) and every proxy action asks for it again here. CRM's general account endpoints and
     // its general account read key are not used anywhere in this screen (pack §8.7, CT finding).
 
@@ -432,7 +433,8 @@ public sealed class OutboundShipmentsController : Controller
     }
 
     /// <summary>
-    /// The U-4 answer as the contract draft (r7 §2.2, §4) allows it, or null: 200, the asked account, a 1.x contract version, a name, a code and a
+    /// The U-4 answer as the contract draft (r7 §2.2, §4) and CRM's implementation (main #476: <c>crm-account-lookup/1.1</c>, the main address as the
+    /// one <c>"primary"</c> entry) allow it, or null: 200, the asked account, a 1.x contract version, a name, a code and a
     /// status, an address list whose ids are filled, at most one default and a <c>defaultAddressId</c> that is in the list. Anything else is
     /// "could not be read" — the caller decides by the HTTP status whether that means "not found".
     /// </summary>
