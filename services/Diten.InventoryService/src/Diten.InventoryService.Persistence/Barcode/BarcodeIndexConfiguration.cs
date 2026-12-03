@@ -8,10 +8,11 @@ using MongoDB.Driver;
 namespace Diten.InventoryService.Persistence.Barcode;
 
 /// <summary>
-/// MOD-0182 indexes of DL-1 (pack §4.10 — tenant + company first). The unique ones are load-bearing: the device number (tenant-wide), one
-/// registration per installation and company, a name among the devices that are not blocked, an unused pairing code, the scan's request key
-/// (per user), one override per scan, one PIN per user, one setting per company and the command request key. The session-binding, label, SSCC
-/// and trace indexes of §4.10 come with their slices. Other modules' collections get no index from here.
+/// MOD-0182 indexes of DL-1 and DL-4 (pack §4.10 — tenant + company first). The unique ones are load-bearing: the device number (tenant-wide),
+/// one registration per installation and company, a name among the devices that are not blocked, an unused pairing code, the scan's request
+/// key (per user), one override per scan, one PIN per user, one setting per company, the command request key — and (DL-4) a template name per
+/// company, ONE default template per kind (partial: <c>IsDefault = true</c>, which only an active template holds) and the print-job number
+/// (tenant-wide). The session-binding, SSCC and trace indexes of §4.10 come with their slices. Other modules' collections get no index from here.
 /// </summary>
 public static class BarcodeIndexConfiguration
 {
@@ -24,11 +25,14 @@ public static class BarcodeIndexConfiguration
     public const string PinUserIndex = "ux_wms_barcode_pin_user";
     public const string SettingsCompanyIndex = "ux_wms_barcode_settings_company";
     public const string CommandRequestIndex = "ux_wms_barcode_command_request";
+    public const string LabelTemplateNameIndex = "ux_wms_barcode_label_template_name";
+    public const string LabelTemplateDefaultIndex = "ux_wms_barcode_label_template_default";
+    public const string LabelPrintNumberIndex = "ux_wms_barcode_label_print_number";
 
     public static readonly IReadOnlyList<string> UniqueIndexes =
     [
         DeviceNumberIndex, DeviceInstallationIndex, DeviceNameIndex, DevicePairingIndex, ScanKeyIndex, OverrideScanIndex, PinUserIndex,
-        SettingsCompanyIndex, CommandRequestIndex
+        SettingsCompanyIndex, CommandRequestIndex, LabelTemplateNameIndex, LabelTemplateDefaultIndex, LabelPrintNumberIndex
     ];
 
     private static BsonDocument IsString(string field) => new(field, new BsonDocument("$type", "string"));
@@ -99,6 +103,34 @@ public static class BarcodeIndexConfiguration
                 new CreateIndexOptions { Name = "ix_wms_barcode_attempt_device_at" }),
             new(attempts.Ascending(x => x.TenantId).Ascending(x => x.LegalEntityId).Ascending(x => x.SupervisorUserId).Descending(x => x.At),
                 new CreateIndexOptions { Name = "ix_wms_barcode_attempt_supervisor_at" })
+        ], ct);
+
+        var templates = Builders<LabelTemplate>.IndexKeys;
+        await database.GetCollection<LabelTemplate>(BarcodeCollections.LabelTemplates).Indexes.CreateManyAsync(
+        [
+            new(templates.Ascending(x => x.TenantId).Ascending(x => x.LegalEntityId).Ascending(x => x.NameNormalized),
+                new CreateIndexOptions { Name = LabelTemplateNameIndex, Unique = true }),
+            // one default per kind: only an ACTIVE template holds IsDefault (deactivation clears it), so the flag alone is the filter
+            new(templates.Ascending(x => x.TenantId).Ascending(x => x.LegalEntityId).Ascending(x => x.LabelType),
+                new CreateIndexOptions<LabelTemplate>
+                    { Name = LabelTemplateDefaultIndex, Unique = true, PartialFilterExpression = new BsonDocument(nameof(LabelTemplate.IsDefault), true) }),
+            new(templates.Ascending(x => x.TenantId).Ascending(x => x.LegalEntityId).Ascending(x => x.LabelType).Ascending(x => x.Name),
+                new CreateIndexOptions { Name = "ix_wms_barcode_label_template_type_name" })
+        ], ct);
+
+        var prints = Builders<LabelPrintJob>.IndexKeys;
+        await database.GetCollection<LabelPrintJob>(BarcodeCollections.LabelPrints).Indexes.CreateManyAsync(
+        [
+            new(prints.Ascending(x => x.TenantId).Ascending(x => x.Number), new CreateIndexOptions { Name = LabelPrintNumberIndex, Unique = true }),
+            new(prints.Ascending(x => x.TenantId).Ascending(x => x.LegalEntityId).Descending(x => x.CreatedAt),
+                new CreateIndexOptions { Name = "ix_wms_barcode_label_print_created" })
+        ], ct);
+
+        var files = Builders<LabelFile>.IndexKeys;
+        await database.GetCollection<LabelFile>(BarcodeCollections.LabelFiles).Indexes.CreateManyAsync(
+        [
+            new(files.Ascending(x => x.TenantId).Ascending(x => x.LegalEntityId).Ascending(x => x.JobId),
+                new CreateIndexOptions { Name = "ix_wms_barcode_label_file_job" })
         ], ct);
     }
 }

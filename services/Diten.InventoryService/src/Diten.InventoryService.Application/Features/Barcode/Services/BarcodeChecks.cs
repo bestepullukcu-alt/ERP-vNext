@@ -78,4 +78,17 @@ public sealed class BarcodeChecks
             return (null, _support.Fail<T>(BarcodeErrorCodes.RecordCodeUnavailable, 503));
         }
     }
+
+    /// <summary>The next label print job number, <c>{COMPANY}-LBL-{000001}</c>, from MOD-0178's counter (X-4) — or 503 (no job is written).</summary>
+    public async Task<(string? Number, Response<T>? Refusal)> LabelNumberAsync<T>(string companyCode, CancellationToken ct)
+    {
+        try
+        {
+            return (await _numbers.NextAsync(companyCode, BarcodeContract.LabelRecordType, ct), null);
+        }
+        catch (Exception ex) when (ex is WarehouseRecordCodeUnavailableException or ArgumentException)
+        {
+            return (null, _support.Fail<T>(BarcodeErrorCodes.RecordCodeUnavailable, 503));
+        }
+    }
 }

@@ -3,8 +3,8 @@ namespace Diten.InventoryService.Infrastructure.Authorization;
 /// <summary>
 /// MOD-0182 permission keys — sub-namespace <c>warehouse.barcode.*</c>, owned by MOD-0182 (pack §14; owner decision Q-1 = A; PKS-001 §4 names
 /// the sub-namespace as MOD-0182's inside MOD-0178's <c>warehouse.*</c>). All Tenant scope; no new verb. <see cref="Implemented"/> are the keys
-/// the controllers enforce so far — exactly what the manifest declares; the label keys (DL-4) and the trace keys (DL-7) come with their
-/// slices. There is no <c>delete</c> key: a device is blocked, a scan event is insert-only (pack §10 G-0182-01).
+/// the controllers enforce so far — exactly what the manifest declares; the label keys came with DL-4, the trace keys (DL-7) come with their
+/// slice. There is no <c>delete</c> key: a device is blocked, a scan event is insert-only (pack §10 G-0182-01).
 /// </summary>
 public static class BarcodePermissions
 {
@@ -41,6 +41,27 @@ public static class BarcodePermissions
     /// <summary>Write the company setting (Tier 3).</summary>
     public const string SettingsConfigure = "warehouse.barcode.settings.configure";
 
+    /// <summary>Label template list and detail (DL-4).</summary>
+    public const string LabelTemplatesRead = "warehouse.barcode.label-templates.read";
+
+    /// <summary>Create a label template (DL-4).</summary>
+    public const string LabelTemplatesCreate = "warehouse.barcode.label-templates.create";
+
+    /// <summary>Edit a label template, its default flag included (DL-4).</summary>
+    public const string LabelTemplatesUpdate = "warehouse.barcode.label-templates.update";
+
+    /// <summary>Re-activate an inactive label template (Tier 2, DL-4).</summary>
+    public const string LabelTemplatesActivate = "warehouse.barcode.label-templates.activate";
+
+    /// <summary>Deactivate a label template (Tier 2, DL-4) — templates are never deleted.</summary>
+    public const string LabelTemplatesDeactivate = "warehouse.barcode.label-templates.deactivate";
+
+    /// <summary>Print job list, detail and the PDF download (DL-4).</summary>
+    public const string LabelPrintsRead = "warehouse.barcode.label-prints.read";
+
+    /// <summary>Print and reprint labels; the preview needs it too (DL-4).</summary>
+    public const string LabelPrintsCreate = "warehouse.barcode.label-prints.create";
+
     /// <summary>The keys DL-1's controllers enforce (pack §14 "Dilim" column) — exactly the manifest's.</summary>
     public static readonly IReadOnlyList<string> Dl1 =
     [
@@ -48,6 +69,12 @@ public static class BarcodePermissions
         SettingsConfigure
     ];
 
+    /// <summary>The keys DL-4's controllers add (pack §14): the label templates and the print jobs.</summary>
+    public static readonly IReadOnlyList<string> Dl4 =
+    [
+        LabelTemplatesRead, LabelTemplatesCreate, LabelTemplatesUpdate, LabelTemplatesActivate, LabelTemplatesDeactivate, LabelPrintsRead, LabelPrintsCreate
+    ];
+
     /// <summary>Every key the controllers enforce so far.</summary>
-    public static IReadOnlyList<string> Implemented => Dl1;
+    public static IReadOnlyList<string> Implemented => [.. Dl1, .. Dl4];
 }

@@ -14,7 +14,8 @@ namespace Diten.InventoryService.Persistence.Barcode;
 /// is no overload without the scope (AC-4 sabotage: drop the tenant / company predicate → the isolation tests are red). Multi-document
 /// commands run in ONE transaction through <see cref="BarcodeTransactions"/>; scan events and overrides are only inserted; the heartbeat, the
 /// PIN counter and the attempt trail are single-document atomic writes outside any transaction. Only the <c>wms_barcode_*</c> collections are
-/// written here — no other module's collection is touched (pack §2.3 rule 2).
+/// written here — no other module's collection is touched (pack §2.3 rule 2). DL-4: label templates (Version CAS; the default handover in
+/// the same transaction) and the insert-only print jobs and their PDF files.
 /// </summary>
 public sealed class BarcodeRepository : IBarcodeRepository
 {
@@ -26,6 +27,9 @@ public sealed class BarcodeRepository : IBarcodeRepository
     private readonly IMongoCollection<SupervisorPin> _pins;
     private readonly IMongoCollection<BarcodeSettings> _settings;
     private readonly IMongoCollection<BarcodeCommandRequest> _requests;
+    private readonly IMongoCollection<LabelTemplate> _templates;
+    private readonly IMongoCollection<LabelPrintJob> _prints;
+    private readonly IMongoCollection<LabelFile> _files;
     private readonly Guid _tenantId;
     private readonly Guid _legalEntityId;
 
@@ -39,6 +43,9 @@ public sealed class BarcodeRepository : IBarcodeRepository
         _pins = database.GetCollection<SupervisorPin>(BarcodeCollections.SupervisorPins);
         _settings = database.GetCollection<BarcodeSettings>(BarcodeCollections.Settings);
         _requests = database.GetCollection<BarcodeCommandRequest>(BarcodeCollections.CommandRequests);
+        _templates = database.GetCollection<LabelTemplate>(BarcodeCollections.LabelTemplates);
+        _prints = database.GetCollection<LabelPrintJob>(BarcodeCollections.LabelPrints);
+        _files = database.GetCollection<LabelFile>(BarcodeCollections.LabelFiles);
         _tenantId = tenant.TenantId;
         _legalEntityId = tenant.LegalEntityId;
     }
@@ -271,6 +278,66 @@ public sealed class BarcodeRepository : IBarcodeRepository
     public Task<BarcodeSettings?> FindSettingsAsync(CancellationToken cancellationToken = default)
         => ReadAsync(async () => (BarcodeSettings?)await _settings.Find(Company<BarcodeSettings>()).FirstOrDefaultAsync(cancellationToken));
 
+    // ── label templates and print jobs (DL-4) ─────────────────────────────────────────────────────────────
+
+    public Task<LabelTemplate?> FindLabelTemplateAsync(Guid templateId, CancellationToken cancellationToken = default)
+        => ReadAsync(async () => (LabelTemplate?)await _templates.Find(Company<LabelTemplate>() & Builders<LabelTemplate>.Filter.Eq(x => x.Id, templateId))
+            .FirstOrDefaultAsync(cancellationToken));
+
+    public Task<bool> LabelTemplateNameTakenAsync(string nameNormalized, Guid? exceptTemplateId, CancellationToken cancellationToken = default)
+    {
+        var f = Builders<LabelTemplate>.Filter;
+        var filter = Company<LabelTemplate>() & f.Eq(x => x.NameNormalized, nameNormalized);
+        if (exceptTemplateId is { } except) filter &= f.Ne(x => x.Id, except);
+        return ReadAsync(async () => await _templates.Find(filter).AnyAsync(cancellationToken));
+    }
+
+    public Task<LabelTemplatePage> ListLabelTemplatesAsync(LabelTemplateQuery query, CancellationToken cancellationToken = default)
+    {
+        var f = Builders<LabelTemplate>.Filter;
+        var filter = Company<LabelTemplate>();
+        if (query.Types.Count > 0) filter &= f.In(x => x.LabelType, query.Types);
+        if (query.Statuses.Count > 0) filter &= f.In(x => x.Status, query.Statuses);
+        if (query.Search is not null) filter &= f.Regex(x => x.Name, new BsonRegularExpression(Regex.Escape(query.Search), "i"));
+
+        return ReadAsync(async () =>
+        {
+            var total = await _templates.CountDocumentsAsync(filter, cancellationToken: cancellationToken);
+            var items = await _templates.Find(filter).Sort(Builders<LabelTemplate>.Sort.Ascending(x => x.LabelType).Ascending(x => x.NameNormalized))
+                .Skip((query.Page - 1) * query.PageSize).Limit(query.PageSize).ToListAsync(cancellationToken);
+            return new LabelTemplatePage(items, total);
+        });
+    }
+
+    public Task<LabelPrintJob?> FindLabelPrintJobAsync(Guid jobId, CancellationToken cancellationToken = default)
+        => ReadAsync(async () => (LabelPrintJob?)await _prints.Find(Company<LabelPrintJob>() & Builders<LabelPrintJob>.Filter.Eq(x => x.Id, jobId))
+            .FirstOrDefaultAsync(cancellationToken));
+
+    public Task<LabelPrintJobPage> ListLabelPrintJobsAsync(LabelPrintJobQuery query, CancellationToken cancellationToken = default)
+    {
+        var f = Builders<LabelPrintJob>.Filter;
+        var filter = Company<LabelPrintJob>();
+        if (query.Types.Count > 0) filter &= f.In(x => x.LabelType, query.Types);
+        if (query.Reprint is { } reprint) filter &= f.Eq(x => x.IsReprint, reprint);
+        if (query.Search is not null)
+        {
+            var pattern = new BsonRegularExpression(Regex.Escape(query.Search), "i");
+            filter &= f.Regex(x => x.Number, pattern) | f.Regex(x => x.TemplateName, pattern);
+        }
+
+        return ReadAsync(async () =>
+        {
+            var total = await _prints.CountDocumentsAsync(filter, cancellationToken: cancellationToken);
+            var items = await _prints.Find(filter).Sort(Builders<LabelPrintJob>.Sort.Descending(x => x.CreatedAt).Descending(x => x.Number))
+                .Skip((query.Page - 1) * query.PageSize).Limit(query.PageSize).ToListAsync(cancellationToken);
+            return new LabelPrintJobPage(items, total);
+        });
+    }
+
+    public Task<LabelFile?> FindLabelFileAsync(Guid fileId, CancellationToken cancellationToken = default)
+        => ReadAsync(async () => (LabelFile?)await _files.Find(Company<LabelFile>() & Builders<LabelFile>.Filter.Eq(x => x.Id, fileId))
+            .FirstOrDefaultAsync(cancellationToken));
+
     public Task<BarcodeCommandRequest?> FindRequestAsync(Guid actorUserId, string requestOp, string idempotencyKey, CancellationToken cancellationToken = default)
     {
         var f = Builders<BarcodeCommandRequest>.Filter;
@@ -318,7 +385,10 @@ public sealed class BarcodeRepository : IBarcodeRepository
         if (message.Contains(BarcodeIndexConfiguration.OverrideScanIndex, StringComparison.Ordinal)) return BarcodeUniqueIndex.Override;
         if (message.Contains(BarcodeIndexConfiguration.PinUserIndex, StringComparison.Ordinal)) return BarcodeUniqueIndex.Pin;
         if (message.Contains(BarcodeIndexConfiguration.SettingsCompanyIndex, StringComparison.Ordinal)) return BarcodeUniqueIndex.Settings;
-        return message.Contains(BarcodeIndexConfiguration.CommandRequestIndex, StringComparison.Ordinal) ? BarcodeUniqueIndex.CommandRequest : null;
+        if (message.Contains(BarcodeIndexConfiguration.CommandRequestIndex, StringComparison.Ordinal)) return BarcodeUniqueIndex.CommandRequest;
+        if (message.Contains(BarcodeIndexConfiguration.LabelTemplateNameIndex, StringComparison.Ordinal)) return BarcodeUniqueIndex.LabelTemplateName;
+        if (message.Contains(BarcodeIndexConfiguration.LabelTemplateDefaultIndex, StringComparison.Ordinal)) return BarcodeUniqueIndex.LabelTemplateDefault;
+        return message.Contains(BarcodeIndexConfiguration.LabelPrintNumberIndex, StringComparison.Ordinal) ? BarcodeUniqueIndex.LabelPrintNumber : null;
     }
 
     private sealed class WriteSession(BarcodeRepository owner, IClientSessionHandle session) : IBarcodeWriteSession
@@ -407,6 +477,46 @@ public sealed class BarcodeRepository : IBarcodeRepository
         {
             owner.Stamp(request);
             return owner._requests.InsertOneAsync(session, request, cancellationToken: cancellationToken);
+        }
+
+        public Task InsertLabelTemplateAsync(LabelTemplate template, CancellationToken cancellationToken = default)
+        {
+            owner.Stamp(template);
+            return owner._templates.InsertOneAsync(session, template, cancellationToken: cancellationToken);
+        }
+
+        public async Task<bool> UpdateLabelTemplateAsync(LabelTemplate template, int expectedVersion, CancellationToken cancellationToken = default)
+        {
+            var f = Builders<LabelTemplate>.Filter;
+            var filter = owner.Company<LabelTemplate>() & f.Eq(x => x.Id, template.Id) & f.Eq(x => x.Version, expectedVersion);
+            // the template's own members; the kind, the creator and the creation time are written once
+            var update = Builders<LabelTemplate>.Update.Set(x => x.Name, template.Name).Set(x => x.NameNormalized, template.NameNormalized)
+                .Set(x => x.Size, template.Size).Set(x => x.HumanReadableFields, template.HumanReadableFields).Set(x => x.IsDefault, template.IsDefault)
+                .Set(x => x.Status, template.Status).Set(x => x.Note, template.Note).Set(x => x.UpdatedBy, template.UpdatedBy)
+                .Set(x => x.UpdatedAt, template.UpdatedAt).Set(x => x.Version, template.Version);
+            var result = await owner._templates.UpdateOneAsync(session, filter, update, cancellationToken: cancellationToken);
+            return result.MatchedCount == 1;
+        }
+
+        public async Task<int> ClearLabelDefaultAsync(LabelType type, Guid exceptTemplateId, DateTimeOffset at, Guid by, CancellationToken cancellationToken = default)
+        {
+            var f = Builders<LabelTemplate>.Filter;
+            var filter = owner.Company<LabelTemplate>() & f.Eq(x => x.LabelType, type) & f.Eq(x => x.IsDefault, true) & f.Ne(x => x.Id, exceptTemplateId);
+            var update = Builders<LabelTemplate>.Update.Set(x => x.IsDefault, false).Inc(x => x.Version, 1).Set(x => x.UpdatedAt, at).Set(x => x.UpdatedBy, by);
+            var result = await owner._templates.UpdateManyAsync(session, filter, update, cancellationToken: cancellationToken);
+            return (int)result.ModifiedCount;
+        }
+
+        public Task InsertLabelPrintJobAsync(LabelPrintJob job, CancellationToken cancellationToken = default)
+        {
+            owner.Stamp(job);
+            return owner._prints.InsertOneAsync(session, job, cancellationToken: cancellationToken);
+        }
+
+        public Task InsertLabelFileAsync(LabelFile file, CancellationToken cancellationToken = default)
+        {
+            owner.Stamp(file);
+            return owner._files.InsertOneAsync(session, file, cancellationToken: cancellationToken);
         }
     }
 }

@@ -131,7 +131,12 @@ public sealed class Mod0178WarehouseRouteTests
         // MOD-0180 DL-5 (pack §5.1 X-14, XMC-001 Beste 2026-11-13 + scope confirmation `6235794ab`; measured 128 at aa3ea53d3): + 2 —
         // WaveKpisController: GET /waves/kpis, GET /waves/kpis/export (130). Both GET, served by the single
         // /api/warehouse/{everything} route; ocelot.json unchanged.
-        Assert.Equal(130, endpoints.Count);
+        // MOD-0182 DL-4 (pack §5.1 X-12, owner-approved `ad1100158`; measured 130 at dcb3685a1): + 11 —
+        // LabelTemplatesController: GET /barcode/label-templates, POST /barcode/label-templates, GET /barcode/label-templates/{templateId},
+        // POST /barcode/label-templates/{templateId}/update | /activate | /deactivate (6); LabelPrintsController: POST /barcode/label-previews,
+        // GET /barcode/label-prints, POST /barcode/label-prints, GET /barcode/label-prints/{jobId}, GET /barcode/label-prints/{jobId}/file (5)
+        // (141). All GET / POST, served by the single /api/warehouse/{everything} route; ocelot.json unchanged.
+        Assert.Equal(141, endpoints.Count);
         Assert.All(endpoints, ep =>
         {
             var route = Assert.Single(Matching(ep.Path));

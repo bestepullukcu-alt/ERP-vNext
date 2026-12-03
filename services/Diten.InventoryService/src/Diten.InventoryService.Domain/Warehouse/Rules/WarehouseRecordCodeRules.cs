@@ -31,7 +31,10 @@ public static partial class WarehouseRecordCodeRules
     /// <summary>MOD-0182 scan device (pack §8.13, XMC-001 X-4 Beste 2026-11-13 — additive; moves to MOD-0040-FU02 with FU-0182-RCS).</summary>
     public const string ScanDevice = "DVC";
 
-    public static readonly IReadOnlyList<string> TypePrefixes = [PutawayTask, PickTask, OutboundShipment, Package, CycleCount, Wave, ScanDevice];
+    /// <summary>MOD-0182 label print job (pack §8.13, §22, XMC-001 X-4 Beste 2026-11-13 — additive, DL-4; moves to MOD-0040-FU02 with FU-0182-RCS).</summary>
+    public const string LabelPrintJob = "LBL";
+
+    public static readonly IReadOnlyList<string> TypePrefixes = [PutawayTask, PickTask, OutboundShipment, Package, CycleCount, Wave, ScanDevice, LabelPrintJob];
 
     /// <summary>M-2: <c>^[A-Z]{2,5}$</c> — otherwise no new record is opened (422 <c>WMS_COMPANY_CODE_INVALID</c>).</summary>
     public static bool IsValidCompanyCode(string? code) => code is not null && CompanyCode().IsMatch(code);

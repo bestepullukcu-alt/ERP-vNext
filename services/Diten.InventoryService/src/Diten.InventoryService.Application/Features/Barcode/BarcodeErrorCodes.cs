@@ -1,7 +1,7 @@
 namespace Diten.InventoryService.Application.Features.Barcode;
 
 /// <summary>
-/// SCAN-BUNDLE's own HTTP error codes (draft §5.1; pack §8.15) — the DL-1 ones. The codes it reuses (<c>INVALID_REQUEST</c>,
+/// SCAN-BUNDLE's own HTTP error codes (draft §5.1; pack §8.15) — the DL-1 and DL-4 ones. The codes it reuses (<c>INVALID_REQUEST</c>,
 /// <c>IDEMPOTENCY_KEY_REUSED</c>, <c>UNKNOWN_LOCATION</c>, <c>LEGAL_ENTITY_MASTER_UNAVAILABLE</c>) stay <c>InventoryErrorCodes</c>'. A scan
 /// RESULT code is not here — it is <c>ScanReasonCodes</c> (the body of a 201).
 /// </summary>
@@ -69,6 +69,27 @@ public static class BarcodeErrorCodes
 
     /// <summary>503 — the number could not be issued; no device was created.</summary>
     public const string RecordCodeUnavailable = "BARCODE_RECORD_CODE_UNAVAILABLE";
+
+    // ── DL-4 (pack §8.15; draft §5.1) ──
+
+    /// <summary>404 — no such label template, or another tenant's / company's (draft §9: an added name, like the four DL-1 404s).</summary>
+    public const string LabelTemplateNotFound = "LABEL_TEMPLATE_NOT_FOUND";
+
+    /// <summary>404 — no such label print job (or its file), or another tenant's / company's (an added name).</summary>
+    public const string LabelPrintNotFound = "LABEL_PRINT_NOT_FOUND";
+
+    /// <summary>409 — another template of the company holds the name (case-insensitive).</summary>
+    public const string LabelTemplateNameTaken = "LABEL_TEMPLATE_NAME_TAKEN";
+
+    /// <summary>
+    /// 422 — the template or a source cannot be printed: the template is missing, inactive or of another kind; the kind is not printed in DL-4;
+    /// a location is unknown, not a labelable shelf, has none below it or its code is not Code 128 text; more than 500 labels; the reprinted job
+    /// is missing or of another kind. <c>details.reason</c> names which.
+    /// </summary>
+    public const string LabelSourceInvalid = "LABEL_SOURCE_INVALID";
+
+    /// <summary>422 — a reprint without its reason code.</summary>
+    public const string LabelReprintReasonRequired = "LABEL_REPRINT_REASON_REQUIRED";
 
     /// <summary>503 — Mongo / LOCATION / PRODUCT-MASTER / MOD-0178 / MOD-0181 could not be read, or the attempt trail not written. Nothing is written.</summary>
     public const string InventoryUnavailable = "BARCODE_INVENTORY_UNAVAILABLE";

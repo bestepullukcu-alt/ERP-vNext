@@ -25,7 +25,7 @@ public sealed class BarcodeAccessTests : IClassFixture<BarcodeApiFactory>
 
     // ── AC-1 ─────────────────────────────────────────────────────────────────────────────────────────────
 
-    /// <summary>Every binding operation answers in the draft's shape — one walk through all 17 (DL-1's 16 + DL-2's PIN status), each validated by the contract handler.</summary>
+    /// <summary>Every binding operation answers in the draft's shape — one walk through all 28 (DL-1's 16 + DL-2's PIN status + DL-4's 11), each validated by the contract handler.</summary>
     [Fact]
     public async Task AC1_every_binding_operation_answers_in_the_draft_shape()
     {
@@ -59,8 +59,9 @@ public sealed class BarcodeAccessTests : IClassFixture<BarcodeApiFactory>
         await BarcodeScenario.Expect(s.Post($"{Base}/settings/update", BarcodeDeviceTests.BarcodeSettingsBody(silentDeviceHours: 12),
             ifMatch: BarcodeScenario.ETag(settings)), 200);                                                     // updateBarcodeSettings
         await s.BlockAsync(device with { Json = edited.GetProperty("device") });                                // deactivateScanDevice
+        await BarcodeLabelTests.WalkLabelOperationsAsync(s);                                                    // the 11 of DL-4 (§4.4)
 
-        // the handler validated a SUCCESS answer of each of the 17 operations (and the error envelope where one was asked for)
+        // the handler validated a SUCCESS answer of each of the 28 operations (and the error envelope where one was asked for)
         foreach (var operation in BarcodeDraftContract.Operations)
         {
             Assert.Contains(BarcodeDraftContract.Validated.Keys, k => k.StartsWith(operation.OperationId + " 20", StringComparison.Ordinal));

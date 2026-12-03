@@ -33,6 +33,14 @@ public static class BarcodeDraftContract
     public const string Settings = "BarcodeSettings";
     public const string SupervisorPin = "SupervisorPin";
     public const string SupervisorPinStatus = "SupervisorPinStatus";
+    public const string LabelTemplate = "LabelTemplate";
+    public const string LabelTemplatePage = "LabelTemplatePage";
+    public const string LabelPrintJob = "LabelPrintJob";
+    public const string LabelPrintJobPage = "LabelPrintJobPage";
+    public const string LabelPreview = "LabelPreview";
+
+    /// <summary>Draft §4.4 <c>getLabelPrintJobFile</c>: a 200 is <c>application/pdf</c> bytes with <c>X-Content-SHA256</c> (no JSON body).</summary>
+    public const string Pdf = "Pdf";
 
     private const string Defs = """
     {
@@ -264,6 +272,75 @@ public static class BarcodeDraftContract
           "lastLockedUntil": { "$ref": "#/$defs/DateTime" }, "contractVersion": { "$ref": "#/$defs/ContractVersion" }
         },
         "dependentRequired": { "setAt": ["expiresAt"], "expiresAt": ["setAt"], "lockedUntil": ["lastLockedUntil"] }
+      },
+      "LabelType": { "enum": ["Location", "LotCase", "Sscc"] },
+      "LabelSize": { "enum": ["100x150", "100x50", "50x25"] },
+      "LabelField": { "enum": ["BinCode", "WarehousePath", "Role", "ProductName", "SkuCode", "Gtin", "Lot", "Expiry", "Sscc", "ShipperCompany",
+                               "PackageNumber", "OutboundNumber", "ShipToCity", "ShipToDistrict", "ShipToPostalCode"] },
+      "Language": { "enum": ["en", "tr", "fr", "es", "zh", "ar", "ru"] },
+      "LabelTemplate": {
+        "type": "object", "additionalProperties": false,
+        "required": ["templateId", "name", "labelType", "size", "humanReadableFields", "isDefault", "status", "createdBy", "createdByName", "createdAt",
+                     "version", "contractVersion"],
+        "properties": {
+          "templateId": { "$ref": "#/$defs/Uuid" }, "name": { "type": "string", "minLength": 2, "maxLength": 80 },
+          "labelType": { "$ref": "#/$defs/LabelType" }, "size": { "$ref": "#/$defs/LabelSize" },
+          "humanReadableFields": { "type": "array", "minItems": 1, "maxItems": 8, "uniqueItems": true, "items": { "$ref": "#/$defs/LabelField" } },
+          "isDefault": { "type": "boolean" }, "status": { "enum": ["Active", "Inactive"] }, "note": { "type": "string", "minLength": 1, "maxLength": 500 },
+          "createdBy": { "$ref": "#/$defs/Uuid" }, "createdByName": { "$ref": "#/$defs/Text" }, "createdAt": { "$ref": "#/$defs/DateTime" },
+          "updatedBy": { "$ref": "#/$defs/Uuid" }, "updatedAt": { "$ref": "#/$defs/DateTime" },
+          "version": { "type": "integer", "minimum": 1 }, "contractVersion": { "$ref": "#/$defs/ContractVersion" }
+        },
+        "if": { "properties": { "status": { "const": "Inactive" } } }, "then": { "properties": { "isDefault": { "const": false } } }
+      },
+      "LabelPrintJob": {
+        "type": "object", "additionalProperties": false,
+        "required": ["jobId", "number", "labelType", "templateId", "templateVersion", "templateName", "size", "sources", "copies", "labelCount", "language",
+                     "isReprint", "fileSha256", "fileSize", "createdBy", "createdByName", "createdAt", "contractVersion"],
+        "properties": {
+          "jobId": { "$ref": "#/$defs/Uuid" }, "number": { "type": "string", "pattern": "^[A-Z]{2,5}-LBL-\\d{6,}$" },
+          "labelType": { "$ref": "#/$defs/LabelType" }, "templateId": { "$ref": "#/$defs/Uuid" }, "templateVersion": { "type": "integer", "minimum": 1 },
+          "templateName": { "type": "string", "minLength": 2, "maxLength": 80 }, "size": { "$ref": "#/$defs/LabelSize" },
+          "sources": {
+            "type": "array", "minItems": 1, "maxItems": 500,
+            "items": {
+              "type": "object", "additionalProperties": false, "required": ["locationId", "locationCode", "scope", "binCount"],
+              "properties": {
+                "locationId": { "$ref": "#/$defs/Uuid" }, "locationCode": { "$ref": "#/$defs/Text" }, "scope": { "enum": ["Single", "Below"] },
+                "binCount": { "type": "integer", "minimum": 1 }
+              }
+            }
+          },
+          "copies": { "type": "integer", "minimum": 1, "maximum": 20 }, "labelCount": { "type": "integer", "minimum": 1, "maximum": 500 },
+          "language": { "$ref": "#/$defs/Language" }, "isReprint": { "type": "boolean" },
+          "reprintOfJobId": { "$ref": "#/$defs/Uuid" }, "reprintOfNumber": { "type": "string", "pattern": "^[A-Z]{2,5}-LBL-\\d{6,}$" },
+          "reprintReasonCode": { "enum": ["Damaged", "Lost", "PrinterError", "Relabel", "Other"] },
+          "reprintNote": { "type": "string", "minLength": 1, "maxLength": 500 },
+          "fileSha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" }, "fileSize": { "type": "integer", "minimum": 1 },
+          "createdBy": { "$ref": "#/$defs/Uuid" }, "createdByName": { "$ref": "#/$defs/Text" }, "createdAt": { "$ref": "#/$defs/DateTime" },
+          "contractVersion": { "$ref": "#/$defs/ContractVersion" }
+        },
+        "if": { "properties": { "isReprint": { "const": true } } },
+        "then": { "required": ["reprintOfJobId", "reprintOfNumber", "reprintReasonCode"] },
+        "else": { "allOf": [ { "not": { "required": ["reprintOfJobId"] } }, { "not": { "required": ["reprintOfNumber"] } },
+                             { "not": { "required": ["reprintReasonCode"] } }, { "not": { "required": ["reprintNote"] } } ] }
+      },
+      "LabelPreview": {
+        "type": "object", "additionalProperties": false,
+        "required": ["labelType", "templateId", "templateVersion", "size", "labelCount", "barcodeContent", "imagePng", "fields", "language", "contractVersion"],
+        "properties": {
+          "labelType": { "$ref": "#/$defs/LabelType" }, "templateId": { "$ref": "#/$defs/Uuid" }, "templateVersion": { "type": "integer", "minimum": 1 },
+          "size": { "$ref": "#/$defs/LabelSize" }, "labelCount": { "type": "integer", "minimum": 1, "maximum": 500 },
+          "barcodeContent": { "$ref": "#/$defs/Text" }, "imagePng": { "type": "string", "minLength": 100, "pattern": "^iVBORw0KGgo" },
+          "fields": {
+            "type": "array", "maxItems": 8,
+            "items": {
+              "type": "object", "additionalProperties": false, "required": ["field", "label", "value"],
+              "properties": { "field": { "$ref": "#/$defs/LabelField" }, "label": { "$ref": "#/$defs/Text" }, "value": { "$ref": "#/$defs/Text" } }
+            }
+          },
+          "language": { "$ref": "#/$defs/Language" }, "contractVersion": { "$ref": "#/$defs/ContractVersion" }
+        }
       }
     }
     """;
@@ -276,6 +353,8 @@ public static class BarcodeDraftContract
         var defs = JsonNode.Parse(Defs)!.AsObject();
         defs[DevicePage] = Page("ScanDeviceInResult");
         defs[ScanEventPage] = Page("ScanEventRow");
+        defs[LabelTemplatePage] = Page(LabelTemplate);
+        defs[LabelPrintJobPage] = Page(LabelPrintJob);
         return defs;
     });
 
@@ -336,7 +415,7 @@ public static class BarcodeDraftContract
         => new(method, template, operationId,
             new Regex("^/api/warehouse/" + Regex.Replace(Regex.Escape(template), @"\\\{[a-zA-Z]+}", "[^/]+") + "/?$", RegexOptions.Compiled), success);
 
-    /// <summary>Draft §4.1 + §4.3 — the 16 DL-1 operations and the DL-2 one (fixed segments first so a path parameter never shadows them).</summary>
+    /// <summary>Draft §4.1 + §4.3 + §4.4 — the 16 DL-1 operations, the DL-2 one and the 11 of DL-4 (fixed segments first so a path parameter never shadows them).</summary>
     internal static readonly Operation[] Operations =
     [
         Op("POST", "barcode/scans", "recordScan", ScanResult),
@@ -355,12 +434,23 @@ public static class BarcodeDraftContract
         Op("GET", "barcode/settings", "getBarcodeSettings", Settings),
         Op("POST", "barcode/settings/update", "updateBarcodeSettings", Settings),
         Op("POST", "barcode/supervisor-pin", "setSupervisorPin", SupervisorPin),
-        Op("GET", "barcode/supervisor-pin", "getSupervisorPinStatus", SupervisorPinStatus)
+        Op("GET", "barcode/supervisor-pin", "getSupervisorPinStatus", SupervisorPinStatus),
+        Op("GET", "barcode/label-templates", "listLabelTemplates", LabelTemplatePage),
+        Op("POST", "barcode/label-templates", "createLabelTemplate", LabelTemplate),
+        Op("GET", "barcode/label-templates/{templateId}", "getLabelTemplate", LabelTemplate),
+        Op("POST", "barcode/label-templates/{templateId}/update", "updateLabelTemplate", LabelTemplate),
+        Op("POST", "barcode/label-templates/{templateId}/activate", "activateLabelTemplate", LabelTemplate),
+        Op("POST", "barcode/label-templates/{templateId}/deactivate", "deactivateLabelTemplate", LabelTemplate),
+        Op("POST", "barcode/label-previews", "previewLabel", LabelPreview),
+        Op("GET", "barcode/label-prints", "listLabelPrintJobs", LabelPrintJobPage),
+        Op("POST", "barcode/label-prints", "createLabelPrintJob", LabelPrintJob),
+        Op("GET", "barcode/label-prints/{jobId}", "getLabelPrintJob", LabelPrintJob),
+        Op("GET", "barcode/label-prints/{jobId}/file", "getLabelPrintJobFile", Pdf)
     ];
 
     /// <summary>
     /// The operation rows of the draft FILE: (method, path, operationId, x-permission, binding) — read, never hand-copied. Binding = the
-    /// row stands in §4.1 (DL-1) or §4.3 (DL-2); §4.2 is the preliminary table of the later slices.
+    /// row stands in §4.1 (DL-1), §4.3 (DL-2) or §4.4 (DL-4) — anything after §4.3's heading; §4.2 is the preliminary table of the later slices.
     /// </summary>
     internal static IReadOnlyList<(string Method, string Path, string OperationId, string Permission, bool Binding)> DraftRows()
     {
@@ -391,6 +481,22 @@ public sealed class BarcodeDraftContractHandler : DelegatingHandler
         if (operation is null) return response;
 
         var status = (int)response.StatusCode;
+        if (operation.Success == BarcodeDraftContract.Pdf && status == 200)
+        {
+            // the PDF passes through untouched (a binary body is never turned into a string): its type, its hash header, its correlation id
+            if (response.Content.Headers.ContentType?.MediaType != "application/pdf")
+                throw new ContractViolationException($"{operation.OperationId} 200 is not application/pdf.");
+            if (!response.Headers.TryGetValues("X-Content-SHA256", out var sha) || !System.Text.RegularExpressions.Regex.IsMatch(sha.Single(), "^[0-9a-f]{64}$"))
+                throw new ContractViolationException($"{operation.OperationId} 200 carries no X-Content-SHA256 header.");
+            var bytes = await response.Content.ReadAsByteArrayAsync(cancellationToken);
+            if (bytes.Length < 5 || System.Text.Encoding.ASCII.GetString(bytes, 0, 5) != "%PDF-")
+                throw new ContractViolationException($"{operation.OperationId} 200 body is not a PDF.");
+            if (!response.Headers.TryGetValues("X-Correlation-Id", out var pdfCorrelation) || !Guid.TryParse(pdfCorrelation.Single(), out _))
+                throw new ContractViolationException($"{operation.OperationId} {status} carries no UUID X-Correlation-Id header.");
+            BarcodeDraftContract.Validated.AddOrUpdate($"{operation.OperationId} {status}", 1, (_, n) => n + 1);
+            return response;
+        }
+
         var body = await response.Content.ReadAsStringAsync(cancellationToken);
         // 401 / 500 and the permission 403 come from the service-wide auth and exception middleware (no MOD-0182 code there)
         var isBarcodeError = body.Contains("\"BARCODE_", StringComparison.Ordinal);

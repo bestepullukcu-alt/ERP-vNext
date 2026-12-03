@@ -100,3 +100,41 @@ public enum ScanStockBucket
     Quarantine,
     Blocked
 }
+
+/// <summary>
+/// The label kinds (pack §4.6, §8.9): a shelf label (<see cref="Location"/>, DL-4), a lot / case label (<see cref="LotCase"/>, DL-5) and an SSCC
+/// label (<see cref="Sscc"/>, DL-5). A template can be made for every kind; DL-4 previews and prints <see cref="Location"/> only.
+/// </summary>
+public enum LabelType
+{
+    Location,
+    LotCase,
+    Sscc
+}
+
+/// <summary>A label template is deactivated, never deleted (pack §4.6).</summary>
+public enum LabelTemplateStatus
+{
+    Active,
+    Inactive
+}
+
+/// <summary>Why a label is printed again (pack §8.9, S-10). <see cref="Other"/> needs a note.</summary>
+public enum LabelReprintReason
+{
+    Damaged,
+    Lost,
+    PrinterError,
+    Relabel,
+    Other
+}
+
+/// <summary>
+/// How a print source names its shelves (pack §8.9 "tek tek ya da bölge altındaki hepsi"): <see cref="Single"/> — the node itself is the
+/// shelf; <see cref="Below"/> — every labelable shelf under the node (a warehouse, a storage location or a zone).
+/// </summary>
+public enum LabelSourceScope
+{
+    Single,
+    Below
+}

@@ -3,8 +3,8 @@ namespace Diten.InventoryService.Persistence.Barcode;
 /// <summary>
 /// MOD-0182 collections in the InventoryService database (pack §3, §4.10; prefix <c>wms_barcode_</c>). A class of its own — never MOD-0178's
 /// <c>WarehouseCollections</c> (the MOD-0181 <c>CycleCountCollections</c> / MOD-0180 <c>WaveCollections</c> pattern). None is stock: no
-/// document carries an OnHand / Available / Reserved total (pack §2.3 rule 1) — the stock is the MOD-0173 ledger's. DL-1 collections; the
-/// session bindings (DL-3), label (DL-4), SSCC (DL-5), RFID (DL-6) and trace (DL-7) collections come with their slices.
+/// document carries an OnHand / Available / Reserved total (pack §2.3 rule 1) — the stock is the MOD-0173 ledger's. DL-1 and DL-4
+/// collections; the session bindings (DL-3), SSCC (DL-5), RFID (DL-6) and trace (DL-7) collections come with their slices.
 /// </summary>
 public static class BarcodeCollections
 {
@@ -29,6 +29,15 @@ public static class BarcodeCollections
     /// <summary>The local trail of failed override attempts (insert-only; no PIN).</summary>
     public const string OverrideAttempts = "wms_barcode_override_attempts";
 
+    /// <summary>DL-4: label templates (mutable, Version CAS; never deleted — a template is deactivated).</summary>
+    public const string LabelTemplates = "wms_barcode_label_templates";
+
+    /// <summary>DL-4: label print jobs (insert-only; a reprint is a new job).</summary>
+    public const string LabelPrints = "wms_barcode_label_prints";
+
+    /// <summary>DL-4: the PDF of each print job (insert-only; what was hashed is what is downloaded).</summary>
+    public const string LabelFiles = "wms_barcode_label_files";
+
     public static readonly IReadOnlyList<string> All =
-        [Devices, ScanEvents, ScanOverrides, SupervisorPins, Settings, CommandRequests, OverrideAttempts];
+        [Devices, ScanEvents, ScanOverrides, SupervisorPins, Settings, CommandRequests, OverrideAttempts, LabelTemplates, LabelPrints, LabelFiles];
 }

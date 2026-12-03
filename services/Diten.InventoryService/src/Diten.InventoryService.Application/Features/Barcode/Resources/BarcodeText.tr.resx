@@ -53,4 +53,15 @@
   <data name="Error.BARCODE_RECORD_CODE_UNAVAILABLE" xml:space="preserve"><value>Cihaz numarası üretilemedi; yeniden deneyin.</value></data>
   <data name="Error.BARCODE_INVENTORY_UNAVAILABLE" xml:space="preserve"><value>Depo servisine ulaşılamadı; hiçbir şey kaydedilmedi.</value></data>
   <data name="Error.LEGAL_ENTITY_MASTER_UNAVAILABLE" xml:space="preserve"><value>Şirket kodu okunamadı; hiçbir şey kaydedilmedi.</value></data>
+  <data name="Error.LABEL_TEMPLATE_NOT_FOUND" xml:space="preserve"><value>Etiket şablonu bulunamadı.</value></data>
+  <data name="Error.LABEL_PRINT_NOT_FOUND" xml:space="preserve"><value>Etiket basım işi bulunamadı.</value></data>
+  <data name="Error.LABEL_TEMPLATE_NAME_TAKEN" xml:space="preserve"><value>Bu adda başka bir etiket şablonu var.</value></data>
+  <data name="Error.LABEL_SOURCE_INVALID" xml:space="preserve"><value>Seçilen şablon ya da lokasyonlarla bu etiket basılamaz.</value></data>
+  <data name="Error.LABEL_REPRINT_REASON_REQUIRED" xml:space="preserve"><value>Yeniden basım için gerekçe gerekli.</value></data>
+  <data name="Error.BARCODE_INVALID_STATE.LabelTemplate" xml:space="preserve"><value>Şablonun bu durumunda bu işlem yapılamaz.</value></data>
+  <data name="Label.Field.BinCode" xml:space="preserve"><value>Raf kodu</value></data>
+  <data name="Label.Field.WarehousePath" xml:space="preserve"><value>Depo / bölge</value></data>
+  <data name="Label.Field.Role" xml:space="preserve"><value>Rol</value></data>
+  <data name="Label.Role.Receiving" xml:space="preserve"><value>Mal kabul</value></data>
+  <data name="Label.Role.Staging" xml:space="preserve"><value>Sevkiyat hazırlık</value></data>
 </root>

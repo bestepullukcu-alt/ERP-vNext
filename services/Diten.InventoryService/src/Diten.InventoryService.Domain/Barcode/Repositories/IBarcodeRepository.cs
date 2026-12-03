@@ -19,6 +19,15 @@ public sealed record ScanEventCounters(long ScanCount, long RejectedCount, long 
 /// <summary>The heartbeat members (pack §8.2): what a heartbeat and every scan write, never raising the device's version.</summary>
 public sealed record ScanDeviceHeartbeat(DateTimeOffset SeenAt, Guid UserId, string UserName, string? AppVersion, int? BatteryPercent);
 
+public sealed record LabelTemplateQuery(IReadOnlyCollection<LabelType> Types, IReadOnlyCollection<LabelTemplateStatus> Statuses, string? Search, int Page,
+    int PageSize);
+
+public sealed record LabelTemplatePage(IReadOnlyList<LabelTemplate> Items, long Total);
+
+public sealed record LabelPrintJobQuery(IReadOnlyCollection<LabelType> Types, bool? Reprint, string? Search, int Page, int PageSize);
+
+public sealed record LabelPrintJobPage(IReadOnlyList<LabelPrintJob> Items, long Total);
+
 /// <summary>What a write transaction did: how many records it changed and the entity the central record names.</summary>
 public sealed record BarcodeWriteOutcome(int Affected, Guid? EntityId);
 
@@ -33,7 +42,10 @@ public enum BarcodeUniqueIndex
     Override,
     Pin,
     Settings,
-    CommandRequest
+    CommandRequest,
+    LabelTemplateName,
+    LabelTemplateDefault,
+    LabelPrintNumber
 }
 
 public sealed class BarcodeDuplicateException(BarcodeUniqueIndex index, Exception? inner = null) : Exception($"Duplicate on {index}.", inner)
@@ -132,6 +144,21 @@ public interface IBarcodeRepository
     // ── setting ──
     Task<BarcodeSettings?> FindSettingsAsync(CancellationToken cancellationToken = default);
 
+    // ── label templates and print jobs (DL-4) ──
+    Task<LabelTemplate?> FindLabelTemplateAsync(Guid templateId, CancellationToken cancellationToken = default);
+
+    /// <summary>Is the (normalized) name held by another template of the company — any status?</summary>
+    Task<bool> LabelTemplateNameTakenAsync(string nameNormalized, Guid? exceptTemplateId, CancellationToken cancellationToken = default);
+
+    Task<LabelTemplatePage> ListLabelTemplatesAsync(LabelTemplateQuery query, CancellationToken cancellationToken = default);
+
+    Task<LabelPrintJob?> FindLabelPrintJobAsync(Guid jobId, CancellationToken cancellationToken = default);
+
+    Task<LabelPrintJobPage> ListLabelPrintJobsAsync(LabelPrintJobQuery query, CancellationToken cancellationToken = default);
+
+    /// <summary>The stored PDF of a job of the company (insert-only); null = none.</summary>
+    Task<LabelFile?> FindLabelFileAsync(Guid fileId, CancellationToken cancellationToken = default);
+
     // ── command idempotency ──
     Task<BarcodeCommandRequest?> FindRequestAsync(Guid actorUserId, string requestOp, string idempotencyKey, CancellationToken cancellationToken = default);
 
@@ -143,7 +170,7 @@ public interface IBarcodeRepository
         CancellationToken cancellationToken = default);
 }
 
-/// <summary>The writes of one MOD-0182 transaction. Scan events and overrides can only be inserted.</summary>
+/// <summary>The writes of one MOD-0182 transaction. Scan events, overrides, label print jobs and label files can only be inserted.</summary>
 public interface IBarcodeWriteSession
 {
     Task InsertDeviceAsync(ScanDevice device, CancellationToken cancellationToken = default);
@@ -180,4 +207,20 @@ public interface IBarcodeWriteSession
     Task<bool> UpdateSettingsAsync(BarcodeSettings settings, int expectedVersion, CancellationToken cancellationToken = default);
 
     Task InsertRequestAsync(BarcodeCommandRequest request, CancellationToken cancellationToken = default);
+
+    // ── labels (DL-4) ──
+    Task InsertLabelTemplateAsync(LabelTemplate template, CancellationToken cancellationToken = default);
+
+    /// <summary>Writes the template's own members with its new version if the stored version is still <paramref name="expectedVersion"/>; false = 0 records.</summary>
+    Task<bool> UpdateLabelTemplateAsync(LabelTemplate template, int expectedVersion, CancellationToken cancellationToken = default);
+
+    /// <summary>
+    /// The default handover (pack §4.6, AC-47): every OTHER template of the kind that is the default stops being it (its version is raised), in the
+    /// caller's transaction — so that the template made default next is the only one. Returns how many templates changed.
+    /// </summary>
+    Task<int> ClearLabelDefaultAsync(LabelType type, Guid exceptTemplateId, DateTimeOffset at, Guid by, CancellationToken cancellationToken = default);
+
+    Task InsertLabelPrintJobAsync(LabelPrintJob job, CancellationToken cancellationToken = default);
+
+    Task InsertLabelFileAsync(LabelFile file, CancellationToken cancellationToken = default);
 }
