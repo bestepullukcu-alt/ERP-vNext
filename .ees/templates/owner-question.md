@@ -8,8 +8,9 @@ satırı değil, biçim. Araç düğme kutusu sunuyorsa düğme; sunmuyorsa ceva
    kutusunda sorar (`ct-summary.md`). Onay soruları (push, PR, birleştirme, korunan yol, kapsam, başka modül)
    her zaman tek başına sorulur; onay olmayan 2–4 bağımsız küçük karar bir arada sorulabilir. İkinci istisna: paket
    yazarının soruları (en çok beş) tek mesajda, her biri kendi seçenekleriyle sorulur (takım komutu "Paket aşaması" 2). Üçüncü
-   istisna: kule açılışının soruları (kim yazıyor; ilk açılışta kod ve yerler; bekleyen geçerlilik) tek mesajdadır
-   (kule komutu "Başlarken").
+   istisna: kule açılışının soruları (kim yazıyor; kod; ilk açılışta yerler; boş ad listesi; bekleyen geçerlilik) tek mesajdadır
+   (kule komutu "Başlarken"). Dördüncü istisna: takımın "ek" işinde kapsam sorusu ayrı durak değildir, yazarın sorularıyla
+   aynı mesajda, en başta sorulur; cevabı yine kişinin açık sözüdür, söz gelmeden yazım başlamaz (takım komutu "İş türüne göre fark").
 3. Önerilen seçenek ilk sırada, "(Önerilen)" ve tek cümlelik nedenle; her seçenek neye izin verdiğini ve neyi yasakladığını
    söyler. Bir olgu soruluyorsa seçenekler olguyu ve izni birlikte adlandırır; izin dolaylı değil, doğrudan istenir.
 4. Düğme yoksa her seçeneğin kısa bir cevap sözcüğü olur, her sözcük ayrı kod bloğunda; kulenin raporunda ise cevap

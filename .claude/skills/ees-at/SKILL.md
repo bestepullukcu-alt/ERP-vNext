@@ -4,7 +4,7 @@ description: "EES takımı (yeni düzen): bir modülün takım sohbetini çekird
 disable-model-invocation: true
 ---
 
-> **Üretilmiş kopya — elle düzenlemeyin.** Kaynak: `.ees/cards/core.md + .ees/cards/lane.md + .ees/skills/lane/SKILL.md` · kaynak özeti: `sha256:00e034fb5e1c` · yeniden üret: `python3 scripts/ees/sync_adapters.py`
+> **Üretilmiş kopya — elle düzenlemeyin.** Kaynak: `.ees/cards/core.md + .ees/cards/lane.md + .ees/skills/lane/SKILL.md` · kaynak özeti: `sha256:a947434e0891` · yeniden üret: `python3 scripts/ees/sync_adapters.py`
 
 # Çekirdek — her rolün her işte okuduğu kurallar
 
@@ -131,7 +131,7 @@ Kurallar çekirdek kart ve takım kartıdır (`.ees/cards/lane.md`, L…). Araç
    kişi "yine de" derse sür. Derleme ve bütün testlerden önce yeniden ölç.
 5. **Oku.** `brif` girdileri (belge adı, sürümü, SHA-256'sı; kimlik, risk, seviye ve efor önerisi, envanter satırı ve örnek
    görevler var mı, ilk iş, beklenen sonuç), `dal` girdisi, son okumadan beri yeni `cevap` ve `sürüm` girdileri, varsa
-   paket (`execution/domains/*/module-packs/<MOD kimliği>-*.md`). Belgeyi brifteki SHA-256 ile bul (`inbox.md` IB4). Eski paketi ve belgeleri baştan sona okuma: künye, kapsam,
+   paket (`execution/domains/*/module-packs/<MOD kimliği>-*.md`; adında `-FU` olmayan ana pakettir, ekler ayrı). Belgeyi brifteki SHA-256 ile bul (`inbox.md` IB4). Eski paketi ve belgeleri baştan sona okuma: künye, kapsam,
    dilimler ve brifin andığı bölümler yeter; gerisi karşılaştırma tablosunu çıkaran yardımcınındır. Kayıtta
    `durdurma istendi` varsa kişiye söyle, onun sözüyle dur; `durduruldu`yu durduran kişi yazar (`ct.md` T34). Dilim başında da bak.
 6. **İlk mesaj** (≤12 satır): ilk cümle durum; ilk iş ve kişiden istenecekler, düz sözle; eksik envanter satırı, örnek
@@ -149,9 +149,9 @@ Kurallar çekirdek kart ve takım kartıdır (`.ees/cards/lane.md`, L…). Araç
 ## İş türüne göre fark
 - **sıfırdan:** paket aşamasıyla başlar.
 - **ek:** önce karşılaştırma tablosu (aşağıda); sonra eski pakete kısa ek paket (MP39). Brifin `kimlik` girdisi kapsamı
-  yazıyorsa kapsam ayrı durak olmaz: yazar, tablo çıkınca soru aşamasına o kapsamla başlar; tablo ve "kapsam brifteki gibi
-  alındı: <kapsam>; değiştirmek isterseniz yazın" satırı yazarın sorularıyla aynı mesajda gider. Kişi kapsamı değiştirirse
-  yazara bir kez yeniden sorulur. Paket onayı ayrıca ve açıkça istenir.
+  yazıyorsa kapsam ayrı durak olmaz: yazar, tablo çıkınca soru aşamasına o kapsamla başlar; tablo ve kapsam sorusu ("Kapsam brifteki
+  gibi mi kalsın: <kapsam>?") yazarın sorularıyla aynı mesajda, en başta gider (soru şablonu madde 2). Kişinin kapsam sözü
+  gelmeden yazım başlamaz; kapsamı değiştirirse yazara bir kez yeniden sorulur. Paket onayı ayrıca ve açıkça istenir.
 - **yarım:** karşılaştırma tablosu + açık dal ve bekleyen onay taraması (`git branch -a` içinde modülü anan dallar;
   kayıtta cevapsız `onay bekliyor`); sonra eksik dilimler; dokunulan eski paket ek paket olur.
 - **küçük:** paket yok; modülün paketi `approved` ya da `ready-for-dev` mi, ölç. Küçük düzeltme sınırının (L27) ilk iki
@@ -166,7 +166,7 @@ değildir: yalnız onaylı kapsam kod sayılır, kalanı sahibe tek mesajda gide
 yazarın brifiyle karar dosyasına girer; özeti kayda. Her soru ayrı `soru` girdisidir; cevap aynen, sığmazsa `ct-record.md` "Sığmayan alıntı".
 
 ## Paket aşaması
-1. **Kimlik.** Ek paketin adını takım seçer; kısa adı `dal` girdisindeki dal adının son parçasıdır (yeniden seçilmez); ikisini yazarın brifine yazar.
+1. **Kimlik.** Ek paketin adını takım seçer; kısa adı `dal` girdisindeki dal adında modül kodundan sonraki parçadır (`lane/mod-0220-legal-entity-tax` → `legal-entity-tax`; yeniden seçilmez); ikisini yazarın brifine yazar.
    `python3 .antigravity/scripts/verify_module_id.py . --check-id <ID> --name "<ad>"`; ek pakette numarayı
    klasöre bakarak seç: `--check-id <ID>-FU<nn> --parent <ID> --name "<ad>"`. Sıfır dışı çıkış → dur.
 2. **Sorular, taslak, ön uygunluk.**

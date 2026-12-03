@@ -37,17 +37,20 @@ kurulduğu raporda) · Takımlar · MVP · Biten · Sırada · Dikkat (yalnız v
     kutusu · <paket> · <n> dosya` (ad ve sayı aracın çıktısından; süre yazılmaz), gövdesi "Giriş sohbetinde işlenir:
     `/ees-plan` açıp 'gelen kutusuna bak' deyin."; öneri de buton da yoktur. Paket olmayan satır (zip, bağlantı, sınır)
     aracın yazdığı sözle aynı kutuda aktarılır.
-  - Ad listesi (`people.md`) yok ya da boşsa ilk kutu budur, türü İstek, buton yok: "Kişileri yazın (örnek: G-01 Ad
+  - Ad listesi (`people.md`) yok ya da boşsa ve kişi açılış mesajında yazmadıysa ilk kutu budur, türü İstek, buton yok
+    (üst satırı: İstek · ad listesi · kim için · ne zamandan beri): "Kişileri yazın (örnek: G-01 Ad
     Soyad, G-02 Ad Soyad). Size tek satırlık bir komut vereceğim; onu çalıştırınca liste yalnız bu bilgisayarda, depo
     dışında kurulur. Liste olmadan planlama sohbeti belgelerde kişi adı tarayamaz ve hiçbir belge kayda giremez."
-    (kayıt şablonu §5). Dikkat (e) o raporda ayrıca yazılmaz.
+    (kayıt şablonu §5). Dikkat (e) o raporda ayrıca yazılmaz. Kişi adları açılış cevabında yazdıysa kutu çizilmez: raporun
+    üstünde (Uyarı varsa onun hemen altında) tek cümle ("Ad listesi için bu satırı çalıştırın, 'çalıştırdım' yazın.") ve
+    `bash` etiketli komut bloğu gider; bu ikisi rapordan sayılmaz, "Şu an sizden bir şey beklenmiyor." o raporda yazılmaz.
   - Başka takıma sorulmuş soru yalnız süresi geçince kutu olur; üst satırında "süresi geçti" yazar (kule komutu).
   - Süreç ve plan (kule komutu), Karar kutuları, kule önermez, ilk buton vurgusuzdur: belgenin eksiği ("Eksik diğer
     birimden mi istensin, tamamlatılsın mı?"); (a) planda olan modüle ek ya da var olan modüle (planda olsun olmasın)
     yeni kapsam, istenen kapsamın planda ya da süreçte karşılığı yok: [Küçük ek iş] [Plan dışı da olsa açılsın] (yazı
     alanına "plan sahibine gitsin" de yazılabilir); (b) hiçbir planda olmayan yeni modül: [Plan sahibine götürülsün]
     [Plan dışı da olsa açılsın]; geçerli plan hiç yoksa (kule kaydında `MVP` girdisi yok) (a) ve (b) kutularının ilk
-    butonu [Önce süreç ve plan] olur: seçilince kule "`/ees-plan` sohbetini açın; plan geçerli olunca bu isteğe
+    butonunun yerine [Önce süreç ve plan] geçer (ikinci buton kalır; kutuda iki buton olur): seçilince kule "`/ees-plan` sohbetini açın; plan geçerli olunca bu isteğe
     dönülür" der, istek `bekliyor` karar kalır; yeni sürümden sonra farklar TEK kutuda madde madde sayılır: [Yeni sürümdeki kalsın]
     [Bizim ek ve cevaplar kalsın] ve yazı alanı (ayrı ayrı karar için: "1 yeni, 2 bizimki"). "Geçerli" sözcüğü yalnız
     teyit sorusundadır ve yalnız sahibe sorulur (kule komutu "Geçerlilik"): bekleyen bütün geçerlilik girdileri tek
@@ -70,7 +73,8 @@ kurulduğu raporda) · Takımlar · MVP · Biten · Sırada · Dikkat (yalnız v
     olmayan bir takımı yazıyla isterse kule önce o takımın satırını (açık işler, eksikler) gösterir; eksikliyse
     "eksikleriyle açılsın" sözü ancak o satır gösterildikten sonra geçer. Planın aynı modüle düşen sıraları sorusu
     (kule komutu "Kimlik geçişi") ayrı rapor beklemez: aynı raporda, atama kutusunun hemen üstünde ayrı kutudur; kişi
-    ikisini tek cevapla verebilir. Kutuda "hat" değil "takım" denir.
+    ikisini tek cevapla verebilir, ama sıra sorusunun cevabı açık yazılır: atama düğmesi onu cevaplamaz, cevabı bekleyen
+    sıraların takımı o söz gelmeden açılmaz. Kutuda "hat" değil "takım" denir.
   - Kutunun çizimi: Claude Code'da gömülü pencere (`show_widget`; önce aracın kılavuzu okunur), buton `sendPrompt` ile
     sahibin mesajını gönderir; kutu çizgi resmiyle metin olarak yazılmaz.
   - Araç kutu ve buton sunmuyorsa: aynı içerik düz metin, işler arasında çizgi; her seçeneğin cevap metni butonun

@@ -4,7 +4,7 @@ description: "EES kulesi (yeni düzen): kule sohbetini çekirdek kart ve kule ka
 disable-model-invocation: true
 ---
 
-> **Üretilmiş kopya — elle düzenlemeyin.** Kaynak: `.ees/cards/core.md + .ees/cards/ct.md + .ees/skills/ct/SKILL.md` · kaynak özeti: `sha256:84a8a09f2e57` · yeniden üret: `python3 scripts/ees/sync_adapters.py`
+> **Üretilmiş kopya — elle düzenlemeyin.** Kaynak: `.ees/cards/core.md + .ees/cards/ct.md + .ees/skills/ct/SKILL.md` · kaynak özeti: `sha256:d996994563a7` · yeniden üret: `python3 scripts/ees/sync_adapters.py`
 
 # Çekirdek — her rolün her işte okuduğu kurallar
 
@@ -130,7 +130,7 @@ Girdinin tek biçimi: `yazar · tür · YYYY-AA-GG SS:DD · metin`; yazar rol ya
 - Geliştiricinin etkin hatları = atamada kodu geçen açık hatlar. Bekleyen onaylar = sonrasında cevabı olmayan `onay bekliyor` girdileri.
 
 ## Başlarken
-Adım 2 ve 6'nın ve Geçerlilik'in soruları rapordan önce, tek mesajda sorulur; ilk açılışta önce sahip sorusu (6), sonra ayar ve kayıt yeri (2).
+Adım 2 ve 6'nın ve Geçerlilik'in soruları rapordan önce, tek mesajda sorulur; ilk açılışta önce sahip sorusu (6), sonra ayar ve kayıt yeri (2). Ad listesi boşsa kişiler de o mesajda istenir (kayıt şablonu §5).
 1. **Kuralları yükle.** Araçta bu komut yoksa (Codex, Gemini) aynı metinleri oku: `.ees/cards/core.md`, `.ees/cards/ct.md` ve bu dosya.
 2. **Ayar dosyası ve kayıt.** `~/.config/ees/paths`'i oku; yoksa varsayılanları öner (`~/.config/ees/records/`, `~/.config/ees/private/`), kişi onaylayınca yaz. Kayıt klasörünü ve dosyalarını yalnız ilk açılışta, adım 6'daki "evet"le kur (kurulanlar ve kurulumun araçla denetimi: kayıt şablonu §5) ve o zaman başlangıç tarihini ve sessizlik süresini (varsayılan 4 saat; sahip değiştirebilir) yaz. Kurulanlar raporda yalnız şablonun "İlk açılış" satırıyla söylenir. `~/.config/ees/` altında `paths` ve gösterdiği yerler (yoksa varsayılanları) dışına bakılmaz, eski yedek dahil. Üçüncü satır yoksa `.ees/standards/inbox.md` IB2; rapora satır girmez. Her açılışta ad listesini ölç (§5).
 3. **Depoyu ve dalı ölç.** `git status` ve dal; ana dalın gerisindeysen raporun Dikkat bölümüne yaz.

@@ -4,7 +4,7 @@ description: "EES planlama (yeni düzen): 'AT · Süreç ve plan' sohbetini çek
 disable-model-invocation: true
 ---
 
-> **Üretilmiş kopya — elle düzenlemeyin.** Kaynak: `.ees/cards/core.md + .ees/skills/plan/SKILL.md` · kaynak özeti: `sha256:f4aea11b6f37` · yeniden üret: `python3 scripts/ees/sync_adapters.py`
+> **Üretilmiş kopya — elle düzenlemeyin.** Kaynak: `.ees/cards/core.md + .ees/skills/plan/SKILL.md` · kaynak özeti: `sha256:4fbe360d4bbd` · yeniden üret: `python3 scripts/ees/sync_adapters.py`
 
 # Çekirdek — her rolün her işte okuduğu kurallar
 
@@ -71,10 +71,10 @@ paket yoksa belgenin yeri, üç yol:
 - **(a) Diğer birimden geldi** → "klasörünü `<değişim kökünün tam yolu>/in/` içine koyun, 'koydum' yazın" (iş 1; sohbet
   oraya kendisi koymaz, IB9).
 - **(b) Bizim hazır taslağımız** (diğer birimden gelmedi) → "klasörünün yolunu yazın" (iş 3; `in/`'e konmaz).
-- **(c) Belge yok** → "taslak yazılsın" (iş 3).
+- **(c) Belge yok** → "taslak yazılsın" (iş 3; yalnız sahip isteyebilir).
 
 İlk mesaj MVP adını da sorar: belgede ya da devir notunda yazmıyorsa kişi aynı cevapta yazar (IB3). Kimlik cevabı `durum` girdisidir: `sohbet açıldı ·
-yazan: <kod>` (sahip değilse `yazan: başka biri`).
+yazan: <kod>` (kod kule kaydının açılış girdisinden; sahip değilse `yazan: başka biri`).
 
 ## Üç iş
 1. **Değiştirmeden kayda geçirmek** — belge gelen kutusundadır, depoya girmez, yeri ve adı değişmez (IB1, IB9; sohbete
