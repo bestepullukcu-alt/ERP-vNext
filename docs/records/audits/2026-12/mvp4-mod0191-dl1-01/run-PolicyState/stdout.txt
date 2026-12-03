@@ -1,0 +1,10 @@
+  Geri yüklenecek projeler belirleniyor...
+  C:\Users\Ali\erp-vnext-wt-ss-dl1-accept\services\Diten.SafetyStockService\src\Diten.SafetyStockService.PolicyState\Diten.SafetyStockService.PolicyState.csproj geri yüklendi (185 ms içinde).
+  C:\Users\Ali\erp-vnext-wt-ss-dl1-accept\services\Diten.SafetyStockService\tests\Diten.SafetyStockService.PolicyState.Tests\Diten.SafetyStockService.PolicyState.Tests.csproj geri yüklendi (229 ms içinde).
+  Diten.SafetyStockService.PolicyState -> C:\Users\Ali\erp-vnext-wt-ss-dl1-accept\services\Diten.SafetyStockService\src\Diten.SafetyStockService.PolicyState\bin\Debug\net8.0\Diten.SafetyStockService.PolicyState.dll
+  Diten.SafetyStockService.PolicyState.Tests -> C:\Users\Ali\erp-vnext-wt-ss-dl1-accept\services\Diten.SafetyStockService\tests\Diten.SafetyStockService.PolicyState.Tests\bin\Debug\net8.0\Diten.SafetyStockService.PolicyState.Tests.dll
+C:\Users\Ali\erp-vnext-wt-ss-dl1-accept\services\Diten.SafetyStockService\tests\Diten.SafetyStockService.PolicyState.Tests\bin\Debug\net8.0\Diten.SafetyStockService.PolicyState.Tests.dll (.NETCoreApp,Version=v8.0) için test çalıştırması
+Toplam 1 test dosyası belirtilen desenle eşleşti.
+Sonuç Dosyası: C:\Users\Ali\erp-vnext-wt-ss-dl1-accept\docs\records\audits\2026-12\mvp4-mod0191-dl1-01\run-PolicyState\trx\Ali_ALIT_2026-12-03_22_08_41_net8.0.trx
+
+Başarılı!  - Başarısız:     0, Başarılı:    18, Atlanan:     0, Toplam:    18, Süre: 189 ms - Diten.SafetyStockService.PolicyState.Tests.dll (net8.0)

@@ -1,0 +1,22 @@
+  Geri yüklenecek projeler belirleniyor...
+  C:\Users\Ali\erp-vnext-wt-ss-dl1-accept\services\Diten.Building.Blocks\src\Diten.BuildingBlocks.ModuleRegistration.Abstractions\Diten.BuildingBlocks.ModuleRegistration.Abstractions.csproj geri yüklendi (277 ms içinde).
+  C:\Users\Ali\erp-vnext-wt-ss-dl1-accept\services\Diten.SafetyStockService\src\Diten.SafetyStockService.Domain\Diten.SafetyStockService.Domain.csproj geri yüklendi (277 ms içinde).
+  C:\Users\Ali\erp-vnext-wt-ss-dl1-accept\services\Diten.SafetyStockService\src\Diten.SafetyStockService.Application\Diten.SafetyStockService.Application.csproj geri yüklendi (361 ms içinde).
+  C:\Users\Ali\erp-vnext-wt-ss-dl1-accept\services\Diten.SafetyStockService\src\Diten.SafetyStockService.Infrastructure\Diten.SafetyStockService.Infrastructure.csproj geri yüklendi (361 ms içinde).
+  C:\Users\Ali\erp-vnext-wt-ss-dl1-accept\services\Diten.Building.Blocks\Diten.BuildingBlocks.Security.Secrets\Diten.BuildingBlocks.Security.Secrets.csproj geri yüklendi (368 ms içinde).
+  C:\Users\Ali\erp-vnext-wt-ss-dl1-accept\services\Diten.SafetyStockService\src\Diten.SafetyStockService.Persistence\Diten.SafetyStockService.Persistence.csproj geri yüklendi (411 ms içinde).
+  C:\Users\Ali\erp-vnext-wt-ss-dl1-accept\services\Diten.SafetyStockService\src\Diten.SafetyStockService.Api\Diten.SafetyStockService.Api.csproj geri yüklendi (411 ms içinde).
+  C:\Users\Ali\erp-vnext-wt-ss-dl1-accept\services\Diten.SafetyStockService\tests\Diten.SafetyStockService.Read.Tests\Diten.SafetyStockService.Read.Tests.csproj geri yüklendi (488 ms içinde).
+  Diten.BuildingBlocks.ModuleRegistration.Abstractions -> C:\Users\Ali\erp-vnext-wt-ss-dl1-accept\services\Diten.Building.Blocks\src\Diten.BuildingBlocks.ModuleRegistration.Abstractions\bin\Debug\net8.0\Diten.BuildingBlocks.ModuleRegistration.Abstractions.dll
+  Diten.SafetyStockService.Domain -> C:\Users\Ali\erp-vnext-wt-ss-dl1-accept\services\Diten.SafetyStockService\src\Diten.SafetyStockService.Domain\bin\Debug\net8.0\Diten.SafetyStockService.Domain.dll
+  Diten.BuildingBlocks.Security.Secrets -> C:\Users\Ali\erp-vnext-wt-ss-dl1-accept\services\Diten.Building.Blocks\Diten.BuildingBlocks.Security.Secrets\bin\Debug\net8.0\Diten.BuildingBlocks.Security.Secrets.dll
+  Diten.SafetyStockService.Application -> C:\Users\Ali\erp-vnext-wt-ss-dl1-accept\services\Diten.SafetyStockService\src\Diten.SafetyStockService.Application\bin\Debug\net8.0\Diten.SafetyStockService.Application.dll
+  Diten.SafetyStockService.Infrastructure -> C:\Users\Ali\erp-vnext-wt-ss-dl1-accept\services\Diten.SafetyStockService\src\Diten.SafetyStockService.Infrastructure\bin\Debug\net8.0\Diten.SafetyStockService.Infrastructure.dll
+  Diten.SafetyStockService.Persistence -> C:\Users\Ali\erp-vnext-wt-ss-dl1-accept\services\Diten.SafetyStockService\src\Diten.SafetyStockService.Persistence\bin\Debug\net8.0\Diten.SafetyStockService.Persistence.dll
+  Diten.SafetyStockService.Api -> C:\Users\Ali\erp-vnext-wt-ss-dl1-accept\services\Diten.SafetyStockService\src\Diten.SafetyStockService.Api\bin\Debug\net8.0\Diten.SafetyStockService.Api.dll
+  Diten.SafetyStockService.Read.Tests -> C:\Users\Ali\erp-vnext-wt-ss-dl1-accept\services\Diten.SafetyStockService\tests\Diten.SafetyStockService.Read.Tests\bin\Debug\net8.0\Diten.SafetyStockService.Read.Tests.dll
+C:\Users\Ali\erp-vnext-wt-ss-dl1-accept\services\Diten.SafetyStockService\tests\Diten.SafetyStockService.Read.Tests\bin\Debug\net8.0\Diten.SafetyStockService.Read.Tests.dll (.NETCoreApp,Version=v8.0) için test çalıştırması
+Toplam 1 test dosyası belirtilen desenle eşleşti.
+Sonuç Dosyası: C:\Users\Ali\erp-vnext-wt-ss-dl1-accept\docs\records\audits\2026-12\mvp4-mod0191-dl1-01\run-Read\trx\Ali_ALIT_2026-12-03_22_08_54_net8.0.trx
+
+Başarılı!  - Başarısız:     0, Başarılı:    46, Atlanan:     0, Toplam:    46, Süre: 3 s - Diten.SafetyStockService.Read.Tests.dll (net8.0)

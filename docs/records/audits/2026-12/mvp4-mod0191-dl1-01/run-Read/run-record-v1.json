@@ -1,0 +1,40 @@
+{
+ "argv": [
+  "dotnet",
+  "test",
+  "services/Diten.SafetyStockService/tests/Diten.SafetyStockService.Read.Tests/Diten.SafetyStockService.Read.Tests.csproj",
+  "--logger",
+  "trx",
+  "--results-directory",
+  "docs/records/audits/2026-12/mvp4-mod0191-dl1-01/run-Read/trx"
+ ],
+ "artifacts": [
+  {
+   "bytes": 0,
+   "path": "docs/records/audits/2026-12/mvp4-mod0191-dl1-01/run-Read/stderr.txt",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "bytes": 3943,
+   "path": "docs/records/audits/2026-12/mvp4-mod0191-dl1-01/run-Read/stdout.txt",
+   "sha256": "a36397bd379701162cdf730ab6047109e70c8632992129dfa1e935eddce50b41"
+  },
+  {
+   "bytes": 80490,
+   "path": "docs/records/audits/2026-12/mvp4-mod0191-dl1-01/run-Read/trx/Ali_ALIT_2026-12-03_22_08_54_net8.0.trx",
+   "sha256": "7470d8a95f24a78540734205973ab5f7bee1504cececd116a7455af0f42a70cf"
+  }
+ ],
+ "commit": "9ecce653c0f2a0d79757cc2054ca3facc38b6f94",
+ "cwd": ".",
+ "exit": 0,
+ "finished_utc": "2026-12-03T19:08:58Z",
+ "format": "run-record-v1",
+ "out": "docs/records/audits/2026-12/mvp4-mod0191-dl1-01/run-Read",
+ "started_utc": "2026-12-03T19:08:42Z",
+ "tool": {
+  "path": "scripts/run_record.py",
+  "sha256": "37bd43bae3296df1a569f73aa29d1bc15732ab703177321989aa171354ef09cf"
+ },
+ "tree": "8ba27ad28b2816861e6242e4ae29b3e9bd01944e"
+}
