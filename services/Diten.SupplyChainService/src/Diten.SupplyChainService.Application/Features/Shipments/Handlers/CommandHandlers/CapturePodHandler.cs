@@ -14,7 +14,6 @@ public sealed class CapturePodHandler(IShipmentRepository repository, RequestCon
         var result = await repository.MutateAsync(context.Scope, request.ShipmentId, "pod", context.IdempotencyKey, RequestFingerprint.For(normalized), context.CorrelationId, s =>
         {
             if (s is null) return ShipmentChange.Fail("SHIPMENT_NOT_FOUND", 404);
-            if (s.CorrelationId != context.CorrelationId) return ShipmentChange.Fail("INVALID_REQUEST", 400);
             // MOD-0183 §23.4: no POD while a dispatch attempt is open.
             if (s.DispatchAttempt?.State == DispatchState.InProgress) return ShipmentChange.Fail(ContractErrorCodes.DispatchInProgress, 409);
             if (s.DispatchAttempt?.State == DispatchState.CompensationFailed) return ShipmentChange.Fail(ContractErrorCodes.DispatchCompensationFailed, 409);
