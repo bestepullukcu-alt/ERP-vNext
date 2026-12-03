@@ -19,15 +19,31 @@
     const toast = (msg, type) => window.showToast?.(msg, type);
     const jsonHeaders = { 'Content-Type': 'application/json' };
 
+    // WP-PROC-COMMON-01 DL-1: Procurement error codes are never shown raw — each maps to a page resource
+    // (SourcingIndex.*.resx). An unmapped code, free text or a non-JSON body shows the shared GatewayError text;
+    // 403 is AccessDenied, 401 is Unauthorized.
+    const ERROR_CODE_KEYS = {
+        INVALID_STATE: 'ErrorInvalidState',
+        NOT_FOUND: 'ErrorNotFound',
+        UNKNOWN_REFERENCE: 'ErrorUnknownReference',
+        VALIDATION_FAILED: 'ErrorValidationFailed',
+        SUPPLIER_NOT_TRANSACTABLE: 'ErrorSupplierNotTransactable'
+    };
+    const errorText = (value) => {
+        const key = ERROR_CODE_KEYS[String(value ?? '').trim()];
+        return (key && L[key]) || L.GatewayError || L.ErrorOccurred || '';
+    };
     const readErrors = async (res) => {
+        if (res?.status === 403) return L.AccessDenied || L.ErrorOccurred || '';
+        if (res?.status === 401) return L.Unauthorized || L.ErrorOccurred || '';
         try {
             const body = await res.json();
             const errs = body?.errors || body?.Errors;
-            if (Array.isArray(errs) && errs.length) return errs.join(' ');
+            if (Array.isArray(errs) && errs.length) return [...new Set(errs.map(errorText).filter(Boolean))].join(' ');
             const code = body?.error?.code || body?.data?.error?.code;
-            if (code) return code;
+            if (code) return errorText(code);
         } catch (e) { }
-        return L.ErrorOccurred || 'Error';
+        return L.GatewayError || L.ErrorOccurred || '';
     };
 
     // ── Bids sub-list ──

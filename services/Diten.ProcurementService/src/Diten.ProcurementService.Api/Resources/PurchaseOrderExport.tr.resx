@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Title" xml:space="preserve"><value>Satın Alma Siparişleri</value></data>
+  <data name="PoId" xml:space="preserve"><value>Sipariş No</value></data>
+  <data name="SupplierId" xml:space="preserve"><value>Tedarikçi</value></data>
+  <data name="Status" xml:space="preserve"><value>Durum</value></data>
+  <data name="TotalAmount" xml:space="preserve"><value>Toplam Tutar</value></data>
+  <data name="Currency" xml:space="preserve"><value>Para Birimi</value></data>
+  <data name="StatusDraft" xml:space="preserve"><value>Taslak</value></data>
+  <data name="StatusApproved" xml:space="preserve"><value>Onaylandı</value></data>
+  <data name="StatusPartiallyReceived" xml:space="preserve"><value>Kısmen Teslim Alındı</value></data>
+  <data name="StatusReceived" xml:space="preserve"><value>Teslim Alındı</value></data>
+  <data name="StatusClosed" xml:space="preserve"><value>Kapatıldı</value></data>
+  <data name="StatusCancelled" xml:space="preserve"><value>İptal Edildi</value></data>
+</root>

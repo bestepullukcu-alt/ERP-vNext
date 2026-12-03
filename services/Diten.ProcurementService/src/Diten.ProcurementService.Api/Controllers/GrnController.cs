@@ -1,8 +1,11 @@
+using Diten.ProcurementService.Api.Export;
 using Diten.ProcurementService.Application.Features.Grn;
 using Diten.ProcurementService.Application.Features.Grn.Commands;
 using Diten.ProcurementService.Application.Features.Grn.Queries;
 using Diten.ProcurementService.Domain.Entities;
+using Diten.ProcurementService.Domain.Repositories;
 using Diten.ProcurementService.Infrastructure.Authorization;
+using Diten.Shared.Core;
 using MediatR;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
@@ -39,11 +42,48 @@ public sealed class GrnController : CustomBaseController
         [FromQuery] string? poId,
         [FromQuery] GrnStatus? status,
         [FromQuery] string? cursor,
-        CancellationToken cancellationToken)
+        CancellationToken cancellationToken,
+        [FromQuery] string[]? statuses = null,
+        [FromQuery] string? search = null,
+        [FromQuery] string? orderBy = null,
+        [FromQuery] string? orderDir = null,
+        [FromQuery] int? start = null,
+        [FromQuery] int? length = null)
     {
+        // WP-PROC-COMMON-01 DL-4 (MOD-0142 DL-5, additive): start / length → server mode ({ items, total, filteredTotal });
+        // cursor together with them → 400; without them today's cursor page, unchanged.
+        if (start.HasValue || length.HasValue)
+        {
+            if (!string.IsNullOrWhiteSpace(cursor))
+                return CreateActionResultInstance(Response<object>.Fail(ServerListRules.InvalidCode, 400));
+            return CreateActionResultInstance(await _mediator.Send(
+                new GetGrnPageQuery(poId, status, statuses, search, orderBy, orderDir, start, length), cancellationToken));
+        }
+
         var response = await _mediator.Send(new GetGrnListQuery(poId, status, cursor), cancellationToken);
         return CreateActionResultInstance(response);
     }
+
+    /// <summary>
+    /// exportGrns — WP-PROC-COMMON-01 DL-4 (MOD-0142 DL-5, AC-C5; sahip kararı V-2; BL-452): the list's own query, every
+    /// matching GRN header row up to 50 000 (no lines, lots or stock quantities), the requested columns in the caller's
+    /// order, headers and statuses in the request culture. <c>start</c> / <c>length</c> are not parameters.
+    /// </summary>
+    [HttpGet("export")]
+    [HasPermission("procurement.grn.read")]
+    public Task<IActionResult> Export(
+        [FromQuery] string? format,
+        [FromQuery] string[]? columns,
+        [FromQuery] string? poId,
+        [FromQuery] GrnStatus? status,
+        [FromQuery] string[]? statuses,
+        [FromQuery] string? search,
+        [FromQuery] string? orderBy,
+        [FromQuery] string? orderDir,
+        CancellationToken cancellationToken) =>
+        ProcurementListExport.FileAsync(this, format, columns, GrnExportColumns.Set, GrnExportColumns.Screen,
+            c => GrnExportColumns.Label("Title", c),
+            cap => _mediator.Send(new GetGrnPageQuery(poId, status, statuses, search, orderBy, orderDir, null, null, cap), cancellationToken));
 
     /// <summary>getGrn — contract GET /api/grn/{grnId}. Cross-tenant/LE → 404 UNKNOWN_GRN.</summary>
     [HttpGet("{grnId}")]

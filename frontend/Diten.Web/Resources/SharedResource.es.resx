@@ -857,6 +857,7 @@
   <data name="Perm.Entity.ELIGIBILITY" xml:space="preserve"><value>Elegibilidad</value></data>
   <data name="Perm.Entity.MASTER" xml:space="preserve"><value>Registro maestro</value></data>
   <data name="Perm.Entity.VISITFREQUENCYPOLICY" xml:space="preserve"><value>Política de frecuencia de visitas</value></data>
+  <data name="Perm.Entity.ACCOUNTSHIPTO" xml:space="preserve"><value>Dirección de envío de la cuenta</value></data>
   <data name="Perm.Entity.CASES" xml:space="preserve"><value>Casos</value></data>
   <data name="Perm.Entity.CONSUMPTIONS" xml:space="preserve"><value>Declaraciones de consumo</value></data>
   <data name="Perm.Entity.DASHBOARD" xml:space="preserve"><value>Panel de control</value></data>

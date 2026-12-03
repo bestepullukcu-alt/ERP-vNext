@@ -64,4 +64,10 @@
   <data name="ClauseBodyPlaceholder" xml:space="preserve"><value>Введите текст стандартного положения</value></data>
   <data name="AddClause" xml:space="preserve"><value>Добавить положение</value></data>
   <data name="ClauseCreated" xml:space="preserve"><value>Положение добавлено в библиотеку.</value></data>
+  <data name="ErrorInvalidState" xml:space="preserve"><value>Это действие недоступно в текущем статусе договора.</value></data>
+  <data name="ErrorNotFound" xml:space="preserve"><value>Договор не найден.</value></data>
+  <data name="ErrorUnknownReference" xml:space="preserve"><value>Поставщик или событие RFx не найдены.</value></data>
+  <data name="ErrorValidationFailed" xml:space="preserve"><value>Отправленные данные неполны или содержат недопустимые значения. Проверьте поля и повторите попытку.</value></data>
+  <data name="ErrorDuplicateClause" xml:space="preserve"><value>Пункт с такой категорией и названием уже есть в библиотеке.</value></data>
+  <data name="ErrorSupplierNotTransactable" xml:space="preserve"><value>Для этого поставщика операции в данной компании закрыты. Проверьте его статус в карточке поставщика.</value></data>
 </root>

@@ -40,4 +40,8 @@
   <data name="ActionSubmit" xml:space="preserve"><value>Отправить на утверждение</value></data>
   <data name="ConfirmSubmit" xml:space="preserve"><value>Отправить эту заявку на утверждение?</value></data>
   <data name="SubmitSuccess" xml:space="preserve"><value>Заявка отправлена на утверждение.</value></data>
+  <data name="ErrorInvalidState" xml:space="preserve"><value>Это действие недоступно в текущем статусе заявки на закупку.</value></data>
+  <data name="ErrorNotFound" xml:space="preserve"><value>Заявка на закупку не найдена.</value></data>
+  <data name="ErrorUnknownReference" xml:space="preserve"><value>Позиция заявки на закупку не найдена в основных данных продуктов.</value></data>
+  <data name="ErrorValidationFailed" xml:space="preserve"><value>Отправленные данные неполны или содержат недопустимые значения. Проверьте поля и повторите попытку.</value></data>
 </root>

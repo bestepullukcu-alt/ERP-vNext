@@ -88,4 +88,5 @@
   <data name="ErrorDuplicateInvoice" xml:space="preserve"><value>An invoice with this number already exists for this supplier.</value></data>
   <data name="ErrorInvalidState" xml:space="preserve"><value>This action is not allowed in the invoice's current status.</value></data>
   <data name="ErrorNotFound" xml:space="preserve"><value>The invoice or exception could not be found.</value></data>
+  <data name="ErrorSupplierNotTransactable" xml:space="preserve"><value>This supplier is closed for transactions in this company. Check the supplier's status on the supplier record.</value></data>
 </root>

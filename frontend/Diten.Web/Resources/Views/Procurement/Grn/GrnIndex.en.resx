@@ -62,4 +62,11 @@
   <data name="ActionReverse" xml:space="preserve"><value>Reverse</value></data>
   <data name="ConfirmReverse" xml:space="preserve"><value>Reverse this GRN? A reversing inventory movement will be posted.</value></data>
   <data name="ReverseSuccess" xml:space="preserve"><value>GRN reversed.</value></data>
+  <data name="ErrorConflict" xml:space="preserve"><value>The record was changed by another operation. Reload the page and try again.</value></data>
+  <data name="ErrorInvalidState" xml:space="preserve"><value>This action is not allowed in the goods receipt's current status.</value></data>
+  <data name="ErrorNotFound" xml:space="preserve"><value>The goods receipt could not be found.</value></data>
+  <data name="ErrorUnknownGrn" xml:space="preserve"><value>The referenced goods receipt could not be found.</value></data>
+  <data name="ErrorUnknownItem" xml:space="preserve"><value>An item on the receipt could not be found in the product master.</value></data>
+  <data name="ErrorUnknownPo" xml:space="preserve"><value>The purchase order could not be found.</value></data>
+  <data name="ErrorValidationFailed" xml:space="preserve"><value>The submitted data is incomplete or contains invalid values. Check the fields and try again.</value></data>
 </root>

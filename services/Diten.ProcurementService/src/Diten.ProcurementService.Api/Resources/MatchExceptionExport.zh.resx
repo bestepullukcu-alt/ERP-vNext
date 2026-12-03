@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Title" xml:space="preserve"><value>发票采集与三方匹配</value></data>
+  <data name="InvoiceId" xml:space="preserve"><value>发票编号</value></data>
+  <data name="PoId" xml:space="preserve"><value>采购订单</value></data>
+  <data name="ReasonCode" xml:space="preserve"><value>原因</value></data>
+  <data name="Status" xml:space="preserve"><value>状态</value></data>
+  <data name="ReasonQtyMismatch" xml:space="preserve"><value>数量不符</value></data>
+  <data name="ReasonPriceMismatch" xml:space="preserve"><value>价格不符</value></data>
+  <data name="ReasonAmountMismatch" xml:space="preserve"><value>金额不符</value></data>
+  <data name="ReasonNoReceipt" xml:space="preserve"><value>无收货</value></data>
+  <data name="ReasonNoPo" xml:space="preserve"><value>无采购订单</value></data>
+  <data name="ReasonDuplicateInvoice" xml:space="preserve"><value>重复发票</value></data>
+  <data name="ReasonCurrencyMismatch" xml:space="preserve"><value>货币不符</value></data>
+  <data name="StatusOpen" xml:space="preserve"><value>未处理</value></data>
+  <data name="StatusResolved" xml:space="preserve"><value>已解决</value></data>
+</root>

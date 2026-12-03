@@ -88,4 +88,5 @@
   <data name="ErrorDuplicateInvoice" xml:space="preserve"><value>Счёт с таким номером уже существует для этого поставщика.</value></data>
   <data name="ErrorInvalidState" xml:space="preserve"><value>Это действие недоступно в текущем статусе счёта.</value></data>
   <data name="ErrorNotFound" xml:space="preserve"><value>Счёт или исключение не найдены.</value></data>
+  <data name="ErrorSupplierNotTransactable" xml:space="preserve"><value>Для этого поставщика операции в данной компании закрыты. Проверьте его статус в карточке поставщика.</value></data>
 </root>

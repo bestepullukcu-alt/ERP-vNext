@@ -52,4 +52,9 @@
   <data name="ActionApprove" xml:space="preserve"><value>Утвердить</value></data>
   <data name="ConfirmApprove" xml:space="preserve"><value>Утвердить этот заказ на закупку? Утверждённые заказы открыты для приёмки товаров.</value></data>
   <data name="ApproveSuccess" xml:space="preserve"><value>Заказ на закупку утверждён.</value></data>
+  <data name="ErrorInvalidState" xml:space="preserve"><value>Это действие недоступно в текущем статусе заказа на закупку.</value></data>
+  <data name="ErrorNotFound" xml:space="preserve"><value>Заказ на закупку не найден.</value></data>
+  <data name="ErrorUnknownReference" xml:space="preserve"><value>Поставщик, заявка на закупку или позиция не найдены.</value></data>
+  <data name="ErrorValidationFailed" xml:space="preserve"><value>Отправленные данные неполны или содержат недопустимые значения. Проверьте поля и повторите попытку.</value></data>
+  <data name="ErrorSupplierNotTransactable" xml:space="preserve"><value>Для этого поставщика операции в данной компании закрыты. Проверьте его статус в карточке поставщика.</value></data>
 </root>

@@ -88,4 +88,5 @@
   <data name="ErrorDuplicateInvoice" xml:space="preserve"><value>Ya existe una factura con este número para este proveedor.</value></data>
   <data name="ErrorInvalidState" xml:space="preserve"><value>Esta acción no está permitida en el estado actual de la factura.</value></data>
   <data name="ErrorNotFound" xml:space="preserve"><value>No se encontró la factura o la excepción.</value></data>
+  <data name="ErrorSupplierNotTransactable" xml:space="preserve"><value>Este proveedor está cerrado a transacciones en esta empresa. Compruebe su estado en la ficha del proveedor.</value></data>
 </root>

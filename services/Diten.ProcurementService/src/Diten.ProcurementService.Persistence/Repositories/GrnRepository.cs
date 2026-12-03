@@ -41,6 +41,28 @@ public sealed class GrnRepository : IGrnRepository
         return await _goodsReceipts.Find(filter).SortBy(x => x.GrnId).ToListAsync(cancellationToken);
     }
 
+    /// <summary>WP-PROC-COMMON-01 DL-4 (MOD-0142 DL-5): server-mode page / export read over <see cref="TenantFilter"/>.</summary>
+    public Task<ServerListPage<GoodsReceipt>> ListPageAsync(GrnListCriteria criteria, ServerListOrder order, ServerListWindow window,
+        CancellationToken cancellationToken = default)
+    {
+        var filter = ServerListMongo.Search<GoodsReceipt>(criteria.Search, nameof(GoodsReceipt.GrnId), nameof(GoodsReceipt.PoId));
+        if (!string.IsNullOrWhiteSpace(criteria.PoId))
+            filter &= Builders<GoodsReceipt>.Filter.Eq(x => x.PoId, criteria.PoId);
+        if (criteria.Statuses.Count > 0)
+            filter &= Builders<GoodsReceipt>.Filter.In(x => x.Status, criteria.Statuses);
+
+        var element = order.Key switch
+        {
+            "grnId" => "GrnId",
+            "poId" => "PoId",
+            "receivedAt" => "ReceivedAt.0",
+            "status" => "Status",
+            _ => throw new ArgumentOutOfRangeException(nameof(order), order.Key, "Not a Grn list key.")
+        };
+        return ServerListMongo.PageAsync(_goodsReceipts, TenantFilter(), filter, ServerListMongo.Sort<GoodsReceipt>(element, order.Descending),
+            window, cancellationToken);
+    }
+
     public async Task<GoodsReceipt?> GetByIdAsync(Guid id, CancellationToken cancellationToken = default)
     {
         var filter = Builders<GoodsReceipt>.Filter.And(

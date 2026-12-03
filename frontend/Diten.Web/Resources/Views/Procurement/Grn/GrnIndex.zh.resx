@@ -62,4 +62,11 @@
   <data name="ActionReverse" xml:space="preserve"><value>冲销</value></data>
   <data name="ConfirmReverse" xml:space="preserve"><value>要冲销此收货单吗？将过账一笔冲销库存移动。</value></data>
   <data name="ReverseSuccess" xml:space="preserve"><value>收货单已冲销。</value></data>
+  <data name="ErrorConflict" xml:space="preserve"><value>该记录已被其他操作更改。请重新加载页面后重试。</value></data>
+  <data name="ErrorInvalidState" xml:space="preserve"><value>收货单当前状态下不允许执行此操作。</value></data>
+  <data name="ErrorNotFound" xml:space="preserve"><value>找不到收货单。</value></data>
+  <data name="ErrorUnknownGrn" xml:space="preserve"><value>找不到所引用的收货单。</value></data>
+  <data name="ErrorUnknownItem" xml:space="preserve"><value>在产品主数据中找不到收货单中的某个项目。</value></data>
+  <data name="ErrorUnknownPo" xml:space="preserve"><value>找不到采购订单。</value></data>
+  <data name="ErrorValidationFailed" xml:space="preserve"><value>提交的信息不完整或包含无效值。请检查字段后重试。</value></data>
 </root>

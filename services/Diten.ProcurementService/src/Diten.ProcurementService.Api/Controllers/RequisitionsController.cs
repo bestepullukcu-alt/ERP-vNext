@@ -1,8 +1,11 @@
+using Diten.ProcurementService.Api.Export;
 using Diten.ProcurementService.Application.Features.Requisition;
 using Diten.ProcurementService.Application.Features.Requisition.Commands;
 using Diten.ProcurementService.Application.Features.Requisition.Queries;
 using Diten.ProcurementService.Domain.Entities;
+using Diten.ProcurementService.Domain.Repositories;
 using Diten.ProcurementService.Infrastructure.Authorization;
+using Diten.Shared.Core;
 using MediatR;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
@@ -31,17 +34,56 @@ public sealed class RequisitionsController : CustomBaseController
         _mediator = mediator;
     }
 
-    /// <summary>listRequisitions — contract GET /requisitions. Tenant+LE filtreli; opsiyonel status + cursor.</summary>
+    /// <summary>
+    /// listRequisitions — contract GET /requisitions. Tenant+LE filtreli; opsiyonel status + cursor.
+    /// WP-PROC-COMMON-01 DL-4 (MOD-0141 DL-5, additive): with <c>start</c> or <c>length</c> the list answers in server mode
+    /// (<c>{ items, total, filteredTotal }</c>; <c>search</c>, <c>orderBy</c>, <c>orderDir</c>, repeated <c>statuses</c>);
+    /// <c>cursor</c> together with <c>start</c> / <c>length</c> is 400. Without them: today's cursor page, unchanged.
+    /// </summary>
     [HttpGet]
     [HasPermission("procurement.requisitions.read")]
     public async Task<IActionResult> GetList(
         [FromQuery] RequisitionStatus? status,
         [FromQuery] string? cursor,
-        CancellationToken cancellationToken)
+        CancellationToken cancellationToken,
+        [FromQuery] string[]? statuses = null,
+        [FromQuery] string? search = null,
+        [FromQuery] string? orderBy = null,
+        [FromQuery] string? orderDir = null,
+        [FromQuery] int? start = null,
+        [FromQuery] int? length = null)
     {
+        if (start.HasValue || length.HasValue)
+        {
+            if (!string.IsNullOrWhiteSpace(cursor))
+                return CreateActionResultInstance(Response<object>.Fail(ServerListRules.InvalidCode, 400));
+            return CreateActionResultInstance(await _mediator.Send(
+                new GetRequisitionPageQuery(status, statuses, search, orderBy, orderDir, start, length), cancellationToken));
+        }
+
         var response = await _mediator.Send(new GetRequisitionListQuery(status, cursor), cancellationToken);
         return CreateActionResultInstance(response);
     }
+
+    /// <summary>
+    /// exportRequisitions — WP-PROC-COMMON-01 DL-4 (MOD-0141 DL-5, AC-C5; sahip kararı V-2; BL-452): the list's own query
+    /// (same filters, search, order and 400 rules), every matching row up to 50 000, the requested columns in the caller's
+    /// order, headers and statuses in the request culture. <c>start</c> / <c>length</c> are not parameters.
+    /// </summary>
+    [HttpGet("export")]
+    [HasPermission("procurement.requisitions.read")]
+    public Task<IActionResult> Export(
+        [FromQuery] string? format,
+        [FromQuery] string[]? columns,
+        [FromQuery] RequisitionStatus? status,
+        [FromQuery] string[]? statuses,
+        [FromQuery] string? search,
+        [FromQuery] string? orderBy,
+        [FromQuery] string? orderDir,
+        CancellationToken cancellationToken) =>
+        ProcurementListExport.FileAsync(this, format, columns, RequisitionExportColumns.Set, RequisitionExportColumns.Screen,
+            c => RequisitionExportColumns.Label("Title", c),
+            cap => _mediator.Send(new GetRequisitionPageQuery(status, statuses, search, orderBy, orderDir, null, null, cap), cancellationToken));
 
     /// <summary>getRequisition — contract GET /requisitions/{requisitionId}.</summary>
     [HttpGet("{requisitionId}")]

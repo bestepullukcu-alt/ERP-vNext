@@ -3,6 +3,7 @@ using System.Net.Http.Headers;
 using System.Net.Http.Json;
 using System.Text.Json;
 using Diten.Web.Models.Procurement.Requisitions;
+using Diten.Web.Views.Procurement.Requisitions;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Localization;
@@ -27,9 +28,21 @@ public sealed class RequisitionsController : Controller
     // (no JsonStringEnumConverter on the service) → map ordinals to canonical contract names. ASSUMPTION-P2P-FE-01.
     private static readonly string[] RequisitionStatusNames = ["Draft", "Submitted", "Approved", "Rejected", "Converted", "Cancelled"];
 
+    // WP-PROC-COMMON-01 DL-1: Procurement error codes (Response.Fail) → page resource keys (RequisitionsIndex.*.resx).
+    // Codes are never shown raw; an unmapped code, a free-text validator message or a non-JSON body falls back to
+    // the shared GatewayError text, a 403 is AccessDenied and a transport failure never shows the exception message.
+    private static readonly Dictionary<string, string> ErrorCodeKeys = new(StringComparer.Ordinal)
+    {
+        ["INVALID_STATE"] = "ErrorInvalidState",
+        ["NOT_FOUND"] = "ErrorNotFound",
+        ["UNKNOWN_REFERENCE"] = "ErrorUnknownReference",
+        ["VALIDATION_FAILED"] = "ErrorValidationFailed"
+    };
+
     private readonly HttpClient _httpClient;
     private readonly string _gatewayUrl;
     private readonly IStringLocalizer<SharedResource> _sharedLocalizer;
+    private readonly IStringLocalizer<RequisitionsIndex> _localizer;
     private readonly ILogger<RequisitionsController> _logger;
     private readonly JsonSerializerOptions _jsonOptions = new(JsonSerializerDefaults.Web)
     {
@@ -40,12 +53,14 @@ public sealed class RequisitionsController : Controller
         HttpClient httpClient,
         IConfiguration configuration,
         IStringLocalizer<SharedResource> sharedLocalizer,
+        IStringLocalizer<RequisitionsIndex> localizer,
         ILogger<RequisitionsController> logger)
     {
         _httpClient = httpClient;
         _gatewayUrl = configuration["GatewayUrl"]
             ?? throw new InvalidOperationException("GatewayUrl configuration is required.");
         _sharedLocalizer = sharedLocalizer;
+        _localizer = localizer;
         _logger = logger;
     }
 
@@ -89,7 +104,7 @@ public sealed class RequisitionsController : Controller
         catch (Exception ex)
         {
             _logger.LogError(ex, "Requisition create failed.");
-            AddGatewayErrorsToModelState(BuildExceptionErrors(ex));
+            ModelState.AddModelError(string.Empty, _sharedLocalizer["GatewayError"].Value);
         }
 
         return View($"{ViewRoot}/Create.cshtml", model);
@@ -176,7 +191,7 @@ public sealed class RequisitionsController : Controller
         catch (Exception ex)
         {
             _logger.LogError(ex, "Requisition lifecycle proxy failed for {Path}.", path);
-            return StatusCode(StatusCodes.Status502BadGateway, new { success = false, errors = new[] { ex.GetBaseException().Message } });
+            return StatusCode(StatusCodes.Status502BadGateway, new { success = false, errors = new[] { _sharedLocalizer["GatewayError"].Value } });
         }
     }
 
@@ -248,31 +263,26 @@ public sealed class RequisitionsController : Controller
             ModelState.AddModelError(string.Empty, error);
     }
 
-    private List<string> BuildExceptionErrors(Exception ex)
-    {
-        var message = ex.GetBaseException().Message;
-        if (string.IsNullOrWhiteSpace(message))
-            message = _sharedLocalizer["GatewayError"].Value;
-
-        return [message];
-    }
+    private string LocalizeErrorCode(string code) =>
+        ErrorCodeKeys.TryGetValue(code.Trim(), out var key) ? _localizer[key].Value : _sharedLocalizer["GatewayError"].Value;
 
     private async Task<List<string>> ExtractGatewayErrorsAsync(HttpResponseMessage response)
     {
         if (response.StatusCode == HttpStatusCode.Unauthorized)
             return [_sharedLocalizer["Unauthorized"].Value];
+        if (response.StatusCode == HttpStatusCode.Forbidden)
+            return [_sharedLocalizer["AccessDenied"].Value];
 
         try
         {
             var payload = await response.Content.ReadFromJsonAsync<GatewayResponse<object>>(_jsonOptions);
-            var errors = payload?.Errors?.Where(e => !string.IsNullOrWhiteSpace(e)).ToList();
+            var errors = payload?.Errors?.Where(e => !string.IsNullOrWhiteSpace(e)).Select(LocalizeErrorCode).Distinct().ToList();
             if (errors?.Count > 0)
                 return errors;
         }
         catch { }
 
-        var raw = await response.Content.ReadAsStringAsync();
-        return [string.IsNullOrWhiteSpace(raw) ? _sharedLocalizer["GatewayError"].Value : raw];
+        return [_sharedLocalizer["GatewayError"].Value];
     }
 
     private void SetIdempotencyKey()

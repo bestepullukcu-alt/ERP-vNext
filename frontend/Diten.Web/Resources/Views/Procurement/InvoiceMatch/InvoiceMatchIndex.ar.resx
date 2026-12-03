@@ -88,4 +88,5 @@
   <data name="ErrorDuplicateInvoice" xml:space="preserve"><value>توجد بالفعل فاتورة بهذا الرقم لهذا المورد.</value></data>
   <data name="ErrorInvalidState" xml:space="preserve"><value>هذا الإجراء غير مسموح به في الحالة الحالية للفاتورة.</value></data>
   <data name="ErrorNotFound" xml:space="preserve"><value>تعذّر العثور على الفاتورة أو الاستثناء.</value></data>
+  <data name="ErrorSupplierNotTransactable" xml:space="preserve"><value>هذا المورد مغلق أمام المعاملات في هذه الشركة. تحقّق من حالته في سجل المورد.</value></data>
 </root>

@@ -17,27 +17,6 @@
     return;
 }
 
-@{
-    var bulkActionBar = new DataTableBulkActionBarViewModel
-    {
-        SelectedText = SharedLocalizer["SelectedCount"].Value,
-        ClearSelectionText = SharedLocalizer["ClearSelection"].Value,
-        Actions =
-        [
-            new DataTableActionItemViewModel
-            {
-                Key = "delete",
-                Text = SharedLocalizer["BulkDelete"].Value,
-                Icon = "bx bx-trash",
-                ButtonClass = "btn btn-label-danger",
-                ConfirmKey = "BulkDeleteConfirm",
-                Endpoint = "/api/invoice-match/invoices/bulk",
-                Method = "DELETE"
-            }
-        ]
-    };
-}
-
 @* ① Inline Filter partial *@
 @* Contract marker: <partial name="_Filter" /> *@
 <partial name="~/Views/Procurement/InvoiceMatch/_Filter.cshtml" />
@@ -47,11 +26,11 @@
     <p class="mb-0 text-muted">@Localizer["PageDescription"]</p>
 </div>
 
-@* ② Bulk Action Bar *@
-<partial name="~/Views/Shared/Components/DataTable/_BulkActionBar.cshtml" model="bulkActionBar" />
+@* ② No bulk action bar: the exception queue has no selection and no bulk delete (sahip kararları X-4, Q-1 —
+   WP-PROC-COMMON-01 DL-4 / MOD-0143 DL-5). The invoice delete endpoints and their permissions are unchanged. *@
 
-@* ③ DataTable Card — the exception queue (GET /exceptions), the only list surface in the MATCH contract. *@
-@* Contract markers are rendered by _DataTable.cshtml: id="skeleton-loader", <table id="dt-invoice-match" data-dt-standard="v2"> *@
+@* ③ DataTable Card — the exception queue (GET /exceptions; sahip kararı V-1), server mode. *@
+@* Contract markers are rendered by _DataTable.cshtml (_ListShell): id="skeleton-loader", <table id="dt-invoice-match" data-dt-standard="v2" data-dt-data-mode="server"> *@
 <partial name="~/Views/Procurement/InvoiceMatch/_DataTable.cshtml" />
 
 

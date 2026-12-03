@@ -922,6 +922,7 @@
   <data name="Perm.Entity.ELIGIBILITY" xml:space="preserve"><value>Uygunluk</value></data>
   <data name="Perm.Entity.MASTER" xml:space="preserve"><value>Ana Kayıt</value></data>
   <data name="Perm.Entity.VISITFREQUENCYPOLICY" xml:space="preserve"><value>Ziyaret Sıklığı Politikası</value></data>
+  <data name="Perm.Entity.ACCOUNTSHIPTO" xml:space="preserve"><value>Hesap Sevkiyat Adresi</value></data>
   <data name="Perm.Entity.CASES" xml:space="preserve"><value>Vakalar</value></data>
   <data name="Perm.Entity.CONSUMPTIONS" xml:space="preserve"><value>Tüketim Beyanları</value></data>
   <data name="Perm.Entity.DASHBOARD" xml:space="preserve"><value>Panel</value></data>

@@ -62,4 +62,11 @@
   <data name="ActionReverse" xml:space="preserve"><value>Revertir</value></data>
   <data name="ConfirmReverse" xml:space="preserve"><value>¿Revertir este GRN? Se contabilizará un movimiento de inventario de reversión.</value></data>
   <data name="ReverseSuccess" xml:space="preserve"><value>GRN revertido.</value></data>
+  <data name="ErrorConflict" xml:space="preserve"><value>El registro fue modificado por otra operación. Vuelva a cargar la página e inténtelo de nuevo.</value></data>
+  <data name="ErrorInvalidState" xml:space="preserve"><value>Esta acción no está permitida en el estado actual de la recepción de mercancías.</value></data>
+  <data name="ErrorNotFound" xml:space="preserve"><value>No se encontró la recepción de mercancías.</value></data>
+  <data name="ErrorUnknownGrn" xml:space="preserve"><value>No se encontró la recepción de mercancías referenciada.</value></data>
+  <data name="ErrorUnknownItem" xml:space="preserve"><value>No se encontró un artículo de la recepción en el maestro de productos.</value></data>
+  <data name="ErrorUnknownPo" xml:space="preserve"><value>No se encontró la orden de compra.</value></data>
+  <data name="ErrorValidationFailed" xml:space="preserve"><value>Los datos enviados están incompletos o contienen valores no válidos. Revise los campos e inténtelo de nuevo.</value></data>
 </root>

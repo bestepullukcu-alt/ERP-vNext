@@ -40,4 +40,8 @@
   <data name="ActionSubmit" xml:space="preserve"><value>Onaya Gönder</value></data>
   <data name="ConfirmSubmit" xml:space="preserve"><value>Bu talep onaya gönderilsin mi?</value></data>
   <data name="SubmitSuccess" xml:space="preserve"><value>Talep onaya gönderildi.</value></data>
+  <data name="ErrorInvalidState" xml:space="preserve"><value>Bu işlem talebin mevcut durumunda yapılamaz.</value></data>
+  <data name="ErrorNotFound" xml:space="preserve"><value>Talep bulunamadı.</value></data>
+  <data name="ErrorUnknownReference" xml:space="preserve"><value>Talepteki bir kalem ürün ana verisinde bulunamadı.</value></data>
+  <data name="ErrorValidationFailed" xml:space="preserve"><value>Gönderilen bilgiler eksik ya da geçersiz değer içeriyor. Alanları kontrol edip yeniden deneyin.</value></data>
 </root>

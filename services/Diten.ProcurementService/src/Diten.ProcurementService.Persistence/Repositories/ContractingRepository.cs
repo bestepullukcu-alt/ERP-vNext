@@ -43,6 +43,29 @@ public sealed class ContractingRepository : IContractingRepository
         return await _contracts.Find(filter).SortBy(x => x.ContractId).ToListAsync(cancellationToken);
     }
 
+    /// <summary>WP-PROC-COMMON-01 DL-4 (MOD-0144 DL-5): server-mode page / export read over <see cref="ContractTenantFilter"/>.</summary>
+    public Task<ServerListPage<Contract>> ListPageAsync(ContractListCriteria criteria, ServerListOrder order, ServerListWindow window,
+        CancellationToken cancellationToken = default)
+    {
+        var filter = ServerListMongo.Search<Contract>(criteria.Search, nameof(Contract.ContractId), nameof(Contract.SupplierId), nameof(Contract.Title));
+        if (!string.IsNullOrWhiteSpace(criteria.SupplierId))
+            filter &= Builders<Contract>.Filter.Eq(x => x.SupplierId, criteria.SupplierId);
+        if (criteria.Statuses.Count > 0)
+            filter &= Builders<Contract>.Filter.In(x => x.Status, criteria.Statuses);
+
+        var element = order.Key switch
+        {
+            "contractId" => "ContractId",
+            "supplierId" => "SupplierId",
+            "title" => "Title",
+            "status" => "Status",
+            "effectiveFrom" => "EffectiveFrom",
+            _ => throw new ArgumentOutOfRangeException(nameof(order), order.Key, "Not a Contract list key.")
+        };
+        return ServerListMongo.PageAsync(_contracts, ContractTenantFilter(), filter, ServerListMongo.Sort<Contract>(element, order.Descending),
+            window, cancellationToken);
+    }
+
     public async Task<Contract?> GetByIdAsync(Guid id, CancellationToken cancellationToken = default)
     {
         var filter = Builders<Contract>.Filter.And(

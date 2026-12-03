@@ -14,6 +14,15 @@ public interface IRfxRepository
     /// <summary>Tenant+LE filtreli liste; opsiyonel status filtresi (contract listRfxEvents).</summary>
     Task<IReadOnlyList<RfxEvent>> GetAllAsync(RfxStatus? status = null, CancellationToken cancellationToken = default);
 
+    /// <summary>
+    /// WP-PROC-COMMON-01 DL-4 (MOD-0145 DL-5, AC-C3 / AC-C5 / AC-C7) — the server-mode page and the export read: counts and
+    /// rows from the tenant + company + live-record scope, then <paramref name="criteria"/>, ordered by a key of
+    /// <see cref="RfxEventListKeys.OrderBy"/> (then <c>_id</c>). A default body keeps the hand-written test doubles compiling;
+    /// the Mongo repository is the only implementation.
+    /// </summary>
+    Task<ServerListPage<RfxEvent>> ListPageAsync(RfxEventListCriteria criteria, ServerListOrder order, ServerListWindow window,
+        CancellationToken cancellationToken = default) => throw new NotSupportedException("Server-mode list: Mongo repository only.");
+
     /// <summary>İç Mongo Id ile getirir (tenant+LE filtreli).</summary>
     Task<RfxEvent?> GetByIdAsync(Guid id, CancellationToken cancellationToken = default);
 
@@ -48,4 +57,15 @@ public interface IRfxRepository
 
     /// <summary>Idempotency-Key ile bid replay tespiti (tenant+LE filtreli).</summary>
     Task<Bid?> GetBidByIdempotencyKeyAsync(string idempotencyKey, CancellationToken cancellationToken = default);
+}
+
+/// <summary>WP-PROC-COMMON-01 DL-4 (MOD-0145 DL-5) — the list's filters: the statuses (any of), the RFx types (any of) and the search text.</summary>
+public sealed record RfxEventListCriteria(IReadOnlyCollection<RfxStatus> Statuses, IReadOnlyCollection<RfxType> Types, string? Search);
+
+/// <summary>WP-PROC-COMMON-01 DL-4 (MOD-0145 DL-5) — the keys the list may be ordered by: the screen's sortable columns (<c>closesAt</c> orders by the stored instant's ticks — the DateTimeOffset is a [ticks, offset] array).</summary>
+public static class RfxEventListKeys
+{
+    public const string Default = "rfxId";
+
+    public static readonly IReadOnlyList<string> OrderBy = ["rfxId", "type", "title", "status", "closesAt"];
 }

@@ -33,6 +33,24 @@ public sealed class RequisitionRepository : IRequisitionRepository
         return await _requisitions.Find(filter).SortBy(x => x.RequisitionId).ToListAsync(cancellationToken);
     }
 
+    /// <summary>WP-PROC-COMMON-01 DL-4 (MOD-0141 DL-5): server-mode page / export read over <see cref="TenantFilter"/>.</summary>
+    public Task<ServerListPage<Requisition>> ListPageAsync(RequisitionListCriteria criteria, ServerListOrder order, ServerListWindow window,
+        CancellationToken cancellationToken = default)
+    {
+        var filter = ServerListMongo.Search<Requisition>(criteria.Search, nameof(Requisition.RequisitionId));
+        if (criteria.Statuses.Count > 0)
+            filter &= Builders<Requisition>.Filter.In(x => x.Status, criteria.Statuses);
+
+        var element = order.Key switch
+        {
+            "requisitionId" => nameof(Requisition.RequisitionId),
+            "status" => nameof(Requisition.Status),
+            _ => throw new ArgumentOutOfRangeException(nameof(order), order.Key, "Not a requisition list key.")
+        };
+        return ServerListMongo.PageAsync(_requisitions, TenantFilter(), filter, ServerListMongo.Sort<Requisition>(element, order.Descending),
+            window, cancellationToken);
+    }
+
     public async Task<Requisition?> GetByIdAsync(Guid id, CancellationToken cancellationToken = default)
     {
         var filter = Builders<Requisition>.Filter.And(

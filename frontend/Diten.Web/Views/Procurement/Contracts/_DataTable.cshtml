@@ -1,31 +1,29 @@
 @using Diten.Web.Views.Procurement.Contracts
+@using Diten.Web.Models.DataTable
 @using Microsoft.AspNetCore.Mvc.Localization
 @inject IHtmlLocalizer<ContractsIndex> Localizer
 @inject IHtmlLocalizer<Diten.Web.SharedResource> SharedLocalizer
+@{
+    // WP-PROC-COMMON-01 DL-4 (MOD-0144 DL-5): the table card is the shared component (BL-440) — _ListShell renders the card,
+    // the shared _TableSkeleton placeholder and <table data-dt-data-mode="server">. Server mode: the service pages,
+    // searches, sorts and filters (data_mode: server in the module pack).
+    var listShell = new DataTableListShellViewModel
+    {
+        TableId = "dt-contracts",
+        DataMode = "server",
+        Slug = "contracts",
+        HasSelection = true,
+        Columns =
+        [
+            new DataTableColumnViewModel { Header = Localizer["ContractId"].Value },
+            new DataTableColumnViewModel { Header = Localizer["SupplierId"].Value },
+            new DataTableColumnViewModel { Header = Localizer["ContractTitle"].Value, CssClass = "all" },
+            new DataTableColumnViewModel { Header = SharedLocalizer["Status"].Value },
+            new DataTableColumnViewModel { Header = Localizer["EffectiveFrom"].Value }
+        ],
+        ActionsHeader = Localizer["Actions"].Value
+    };
+}
 
-<div class="card">
-    <div id="skeleton-loader" class="backbone-skeleton p-4">
-        <div class="shimmer skeleton-row skeleton-row-lg"></div>
-        <div class="shimmer skeleton-row"></div>
-        <div class="shimmer skeleton-row"></div>
-        <div class="shimmer skeleton-row"></div>
-        <div class="shimmer skeleton-row skeleton-row-last"></div>
-    </div>
-
-    <div class="card-datatable table-responsive">
-        <table id="dt-contracts" data-dt-standard="v2" class="datatables-contracts table border-top">
-            <thead>
-                <tr>
-                    <th></th>
-                    <th class="cell-fit"><input type="checkbox" class="dt-checkboxes-select-all form-check-input"></th>
-                    <th>@Localizer["ContractId"]</th>
-                    <th>@Localizer["SupplierId"]</th>
-                    <th class="all">@Localizer["ContractTitle"]</th>
-                    <th>@SharedLocalizer["Status"]</th>
-                    <th>@Localizer["EffectiveFrom"]</th>
-                    <th class="cell-fit text-end pe-3 all">@Localizer["Actions"]</th>
-                </tr>
-            </thead>
-        </table>
-    </div>
-</div>
+@* Contract markers are rendered by _ListShell: <partial name="_TableSkeleton" /> (id="skeleton-loader"), <table id="dt-contracts" data-dt-standard="v2" data-dt-data-mode="server"> *@
+<partial name="~/Views/Shared/Components/DataTable/_ListShell.cshtml" model="listShell" />

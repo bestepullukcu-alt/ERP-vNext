@@ -62,4 +62,11 @@
   <data name="ActionReverse" xml:space="preserve"><value>Ters Çevir</value></data>
   <data name="ConfirmReverse" xml:space="preserve"><value>Bu GRN ters çevrilsin mi? Ters bir envanter hareketi post edilecek.</value></data>
   <data name="ReverseSuccess" xml:space="preserve"><value>GRN ters çevrildi.</value></data>
+  <data name="ErrorConflict" xml:space="preserve"><value>Kayıt başka bir işlemle değişti. Sayfayı yenileyip yeniden deneyin.</value></data>
+  <data name="ErrorInvalidState" xml:space="preserve"><value>Bu işlem mal kabul kaydının mevcut durumunda yapılamaz.</value></data>
+  <data name="ErrorNotFound" xml:space="preserve"><value>Mal kabul kaydı bulunamadı.</value></data>
+  <data name="ErrorUnknownGrn" xml:space="preserve"><value>Başvurulan mal kabul kaydı bulunamadı.</value></data>
+  <data name="ErrorUnknownItem" xml:space="preserve"><value>Mal kabuldeki bir kalem ürün ana verisinde bulunamadı.</value></data>
+  <data name="ErrorUnknownPo" xml:space="preserve"><value>Satın alma siparişi bulunamadı.</value></data>
+  <data name="ErrorValidationFailed" xml:space="preserve"><value>Gönderilen bilgiler eksik ya da geçersiz değer içeriyor. Alanları kontrol edip yeniden deneyin.</value></data>
 </root>

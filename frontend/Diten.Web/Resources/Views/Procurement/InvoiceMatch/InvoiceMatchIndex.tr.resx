@@ -88,4 +88,5 @@
   <data name="ErrorDuplicateInvoice" xml:space="preserve"><value>Bu tedarikçi için bu numarayla bir fatura zaten var.</value></data>
   <data name="ErrorInvalidState" xml:space="preserve"><value>Bu işlem faturanın mevcut durumunda yapılamaz.</value></data>
   <data name="ErrorNotFound" xml:space="preserve"><value>Fatura ya da istisna bulunamadı.</value></data>
+  <data name="ErrorSupplierNotTransactable" xml:space="preserve"><value>Tedarikçi bu şirkette işleme kapalı. Tedarikçi kaydındaki durumu kontrol edin.</value></data>
 </root>

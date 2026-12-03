@@ -62,4 +62,11 @@
   <data name="ActionReverse" xml:space="preserve"><value>Сторнировать</value></data>
   <data name="ConfirmReverse" xml:space="preserve"><value>Сторнировать этот GRN? Будет проведено обратное складское движение.</value></data>
   <data name="ReverseSuccess" xml:space="preserve"><value>GRN сторнирован.</value></data>
+  <data name="ErrorConflict" xml:space="preserve"><value>Запись была изменена другой операцией. Обновите страницу и повторите попытку.</value></data>
+  <data name="ErrorInvalidState" xml:space="preserve"><value>Это действие недоступно в текущем статусе документа приёмки товаров.</value></data>
+  <data name="ErrorNotFound" xml:space="preserve"><value>Документ приёмки товаров не найден.</value></data>
+  <data name="ErrorUnknownGrn" xml:space="preserve"><value>Указанный документ приёмки товаров не найден.</value></data>
+  <data name="ErrorUnknownItem" xml:space="preserve"><value>Позиция приёмки не найдена в основных данных продуктов.</value></data>
+  <data name="ErrorUnknownPo" xml:space="preserve"><value>Заказ на закупку не найден.</value></data>
+  <data name="ErrorValidationFailed" xml:space="preserve"><value>Отправленные данные неполны или содержат недопустимые значения. Проверьте поля и повторите попытку.</value></data>
 </root>

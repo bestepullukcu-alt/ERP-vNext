@@ -37,6 +37,29 @@ public sealed class RfxRepository : IRfxRepository
         return await _rfx.Find(filter).SortBy(x => x.RfxId).ToListAsync(cancellationToken);
     }
 
+    /// <summary>WP-PROC-COMMON-01 DL-4 (MOD-0145 DL-5): server-mode page / export read over <see cref="RfxTenantFilter"/>.</summary>
+    public Task<ServerListPage<RfxEvent>> ListPageAsync(RfxEventListCriteria criteria, ServerListOrder order, ServerListWindow window,
+        CancellationToken cancellationToken = default)
+    {
+        var filter = ServerListMongo.Search<RfxEvent>(criteria.Search, nameof(RfxEvent.RfxId), nameof(RfxEvent.Title));
+        if (criteria.Statuses.Count > 0)
+            filter &= Builders<RfxEvent>.Filter.In(x => x.Status, criteria.Statuses);
+        if (criteria.Types.Count > 0)
+            filter &= Builders<RfxEvent>.Filter.In(x => x.Type, criteria.Types);
+
+        var element = order.Key switch
+        {
+            "rfxId" => "RfxId",
+            "type" => "Type",
+            "title" => "Title",
+            "status" => "Status",
+            "closesAt" => "ClosesAt.0",
+            _ => throw new ArgumentOutOfRangeException(nameof(order), order.Key, "Not a RfxEvent list key.")
+        };
+        return ServerListMongo.PageAsync(_rfx, RfxTenantFilter(), filter, ServerListMongo.Sort<RfxEvent>(element, order.Descending),
+            window, cancellationToken);
+    }
+
     public async Task<RfxEvent?> GetByIdAsync(Guid id, CancellationToken cancellationToken = default)
     {
         var filter = Builders<RfxEvent>.Filter.And(
