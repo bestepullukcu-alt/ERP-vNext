@@ -6,7 +6,7 @@ Artifact/ArtifactData aracı bu ortamda yok; kullanıcının verdiği claude.ai 
 
 ## Güncel odak
 
-- **Test:** R4REWORK/0 çift; R5PLANNED. Hazırlıkv1.1 bağımsız teknikHIGH UYGUN/açık0; F1/F2/F3 kapandı, normalreview-check0. TeknikDoR PASS; auto-reviewREADYret/B1 yeniden değerlendirme bekliyor, source/runtimeGO yok. Kayıt: `docs/records/audits/2026-12/pvg-acl-neg-r5-01/PREPARED-v11-CT-DISPOSITION-03.md`.
+- **Test:** R4 REWORK/0 çift; R5 PLANNED. Hazırlık v1.1 teknik HIGH UYGUN/açık0 ve DoR kaydı tamam. READY yeniden değerlendirmesi otomatik reddedildi: bu kesin geçiş için açık sahip onayı bekleniyor (0 gün). Kaynak/runtime GO yok. Kayıt: `docs/records/audits/2026-12/pvg-acl-neg-r5-01/READY-REASSESSMENT-REJECTED-03.md`.
 
 - **Belge:** S-86 üreticisinin gerçek require kapısı 0; normal v1.1 prompt kapısı keşif aracının CRLF/Git-LF kaynak hash farkını reddetti. Orijinal Git baytlarıyla dış kopyadan yeni keşif ve üretim araç-sürüm denetimi yapıldı, yöntem bağımsız UYGUN. v1.2 normal kapısı 0; ilk üretici teslimi statik incelemede reddedildi; R1 yalnız aynı PS1 düzeltmesidir. Kayıt: `docs/records/audits/2026-11/pvg-s86-dispatch-01/DOR-UPDATE-02.md`.
 
