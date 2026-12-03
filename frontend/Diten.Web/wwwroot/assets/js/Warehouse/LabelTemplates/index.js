@@ -160,8 +160,15 @@ const LabelTemplatesList = (function () {
         const sketch = byId('templateSketch');
         if (!sketch) return;
         const [width, height] = (byId('templateSize')?.value || '100x50').split('x').map(Number);
-        sketch.style.aspectRatio = `${width} / ${height}`;
-        sketch.style.maxWidth = width >= 100 ? '100%' : '50%';
+        // classes only, no inline style (UIC CI-6): the narrow size draws at half width, a tall size gets a taller barcode bar
+        sketch.dataset.size = `${width}x${height}`;
+        sketch.classList.toggle('w-100', width >= 100);
+        sketch.classList.toggle('w-50', width < 100);
+        const bar = sketch.querySelector('[data-sketch-bar]');
+        if (bar) {
+            bar.classList.toggle('py-5', height >= 100);
+            bar.classList.toggle('py-4', height < 100);
+        }
         byId('templateSketchLines').innerHTML = fieldNames(chosenFields()).map((name, i) => `<li class="${i === 0 ? 'fw-bold' : ''}">${esc(name)}</li>`).join('');
     };
 
