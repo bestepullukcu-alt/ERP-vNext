@@ -1,0 +1,23 @@
+PROMPT İNCELEME KAYDI v1
+wp: WP-0230-DL12-ACL-NEG-01-R5
+prompt: WP-0230-DL12-ACL-NEG-01-R5 v1.3
+prompt-sha256: 4163eb832f1eab400e8c96e6e762346cab950b657a713d367784280d8bbbd15f
+kaynak-paketi-sha256: 4c883bb62798193556983ca09a9701ed1a8df35b65a042c33c02ca948e3aa173
+yazar: PVG CT Root + /root/pvg_r5_final_prompt_v12_author_01
+inceleyen: /root/pvg_r5_final_high_v12_02
+kontrol sözleşme: tamam — docs/roadmap/plans/pvg-vstest-launcher-source-preparation-2026-12-02/CONTRACT-02.md:7–22/34–50, METHOD-SCOPE-03.md:5–24 ve GATE-ADDENDUM-01.md:4–9; owner kararının20/26–36 satırları. Güncel prompt194–211 dokuz source-only dosya, yazım sonrası full review/adoption ve ayrı runtime fazlarını korur; yeni uygulama başarısı verilmedi.
+kontrol dosyalar: tamam — docs/records/audits/2026-12/pvg-acl-neg-r4-01/G4-PREPARED-SOURCE-02.zip içindeki üç program/üç data; docs/records/audits/2026-12/pvg-acl-neg-r5-01/READER-ENV-FULL-BODIES-01.zip altı actual body ve F-CANONICAL-SOURCE-ROLE-01.zip dört test/proje. Güncel 74 kaynak bağımsız Git blob digest eş ve önceki kendi proof'umla tüm satırlar birebir aynı. 8×546 bridge/8×21 ancestor ve sekiz CASE anchor/assertion yeniden hesaplandı. Listener431–809 tam zinciri okundu.
+kontrol ct-onayı: tamam — docs/records/decisions/2026-12/pvg-mod0230-vstest-launcher-method-owner-approval-01.md:20/26–36/40–44; execution/domains/pharmacovigilance/work-packs/CT-QUEUE.tsv:57 READY exact prompt row ile eş. docs/records/audits/2026-12/pvg-acl-neg-r5-01/DOR-ASSESSMENT-03.md:2–9/14/38 teknik PASS ve READY-TRANSITION-04.md:3/7–11 daha yeni kayıt durumu olarak ayrıldı; source GO değil. Canlı onay/Git/require/PQG ölçülmedi.
+kontrol kabul: tamam — docs/records/audits/2026-11/pvg-acl-neg-01/CASE-SPEC.json; execution/domains/pharmacovigilance/module-packs/MOD-0230-case-intake-triage.md:73–96; scripts/known_failures.py:13–24/619–703 ve tests/known-failures-items.json. Sekiz distinct fault/16 stage/actual assertion/PE-PDB/TRX/genuine classifier1/0/exact RAW restore korunur; eski başarı aktarımı veya waiver yok.
+kontrol durma: tamam — docs/roadmap/plans/pvg-vstest-launcher-source-preparation-2026-12-02/GATE-ADDENDUM-01.md:5–7; docs/records/decisions/2026-12/pvg-mod0230-vstest-launcher-method-owner-approval-01.md:34–40; scripts/ct_queue.py:664–711. PREPARATION_GO yoksa yazmama, pin/body/guard/output çakışmasında STOP ve ayrı runtime kapıları güncel prompt207/210/214–219 ile korunur.
+kontrol risk: tamam — docs/roadmap/plans/pvg-vstest-launcher-source-preparation-2026-12-02/METHOD-SCOPE-03.md:9–24 ve docs/records/decisions/2026-12/pvg-mod0230-vstest-launcher-method-owner-approval-01.md:26–40. HIGH sözleşme/uyum/denetim; assign aralığı/load-order/ACK/Job/kimlik/cleanup sınırları korunur. SDK/native/runtime uyumluluğu kanıtlanmış sayılmaz.
+bulgu: diğer · kapandı · F-01: PROMPT.md:204 artık sekiz gerçek listener fonksiyonunu ve tam 431–809 zincirini adlandırır; G4-PREPARED-SOURCE-02.zip!observe-case-r4-02b.ps1 actual 431–809, 601–637 ve 685–700 üzerinden ölçüldü. Önceki 505–589 kapsam dışı guardları artık referansa dahildir. Kod/guard/yetki değişikliği yok; yalnız sürüm etiketleri ve G satırı değişikliği önceki exact SHA'nın yeniden kurulmasıyla doğrulandı.
+kritik-açık: 0
+engelleyici-açık: 0
+diğer-açık: 0
+hüküm: UYGUN
+source_parent: /root/pvg_r5_final_high_v12_02 kendi v1.2/02 inceleme bağlamı; ilk inceleme source_parent none
+inceleme-türü: Aynı bağımsız Codex ajanıyla diyalog yeniden incelemesi; yeni geçmişsiz ajan iddiası yok
+istenen-model-effort: inherited
+fiilî-model-effort: unknown
+sınır: Yalnız yeni exact ZIP ve kendi önceki inceleme bağlamı. Canlı repo/çalışma ağacı/başka sohbet geçmişi/önceki ZIP okunmadı. Arşiv kodu import/exec veya Git/SDK/compiler/native/Job/IPC/CIM/TCP/FSW/probe/test/classifier/guard koşmadı. Bu kayıt READY/dispatch/GO veya uygulama/runtime başarısı vermez.

@@ -6,7 +6,7 @@ Artifact/ArtifactData aracı bu ortamda yok; kullanıcının verdiği claude.ai 
 
 ## Güncel odak
 
-- **Test:** R4 REWORK/0 çift; R5 READY ve gerçek require0. v1.2 final inceleme KOŞULLU/1diğer: listener kaynak referansı dar. v1.3 tam431–809 mapping düzeltmesi hazır; bağımsız kapanış, normalPQG ve ayrı kaynakGO bekleniyor. Kaynak/runtime başlamadı. Kayıt: `docs/records/audits/2026-12/pvg-acl-neg-r5-01/FINAL-v12-CT-DISPOSITION-02.md`.
+- **Test:** R4 REWORK/0 çift; R5 READY/require0. v1.3 normal HIGH UYGUN/açık0 ve Root benimsemesi; F-01 tam431–809 mapping ile kapandı, normalreview-check0. Son registeredPQG ve ayrı kaynakGO bekliyor; kaynak/runtime başlamadı. Kayıt: `docs/records/audits/2026-12/pvg-acl-neg-r5-01/FINAL-v13-CT-ADOPTION-01.md`.
 
 - **Belge:** S-86 üreticisinin gerçek require kapısı 0; normal v1.1 prompt kapısı keşif aracının CRLF/Git-LF kaynak hash farkını reddetti. Orijinal Git baytlarıyla dış kopyadan yeni keşif ve üretim araç-sürüm denetimi yapıldı, yöntem bağımsız UYGUN. v1.2 normal kapısı 0; ilk üretici teslimi statik incelemede reddedildi; R1 yalnız aynı PS1 düzeltmesidir. Kayıt: `docs/records/audits/2026-11/pvg-s86-dispatch-01/DOR-UPDATE-02.md`.
 
