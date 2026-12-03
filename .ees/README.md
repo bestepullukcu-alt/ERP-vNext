@@ -26,8 +26,8 @@ Bayt sayıları bu yazıda `wc -c` ile ölçüldü; sınırın 100 bayt yakını
 | `cards/writer.md` | Yazan ajanların ortak kartı (Y1–Y10) | Y1–Y9 (başlık 5): A; Y10 (başlık 9): B; 2.989 / 3.000 bayt, sınırda |
 | `cards/checker.md` | Denetleyen ajanların ortak kartı (D1–D10) | A; 2.492 / 2.500 bayt, sınırda |
 | `skills/ct/SKILL.md` | Kule komutu: sohbet açılınca yapılanlar | yazıldı, 19 Kasım'da denendi, iki araçla incelendi; "Süreç ve plan" eki başlık 2'de (iki araçla incelendi; sahip denemedi); başlık 6'da kural eksiltmeden kısaldı (13.781 / 14.000 bayt): A; kural turu (3 Aralık): açılış soruları tek mesajda, tek atama kutusu, aynı modül sorusu aynı raporda; boş ad listesi açılış mesajında istenir; 13.960 / 14.000 bayt |
-| `skills/plan/SKILL.md` | Planlama komutu: "AT · Süreç ve plan" sohbeti (`/ees-plan`) | başlık 2'de yazıldı; ajan provasında denendi, iki araçla incelendi (24 Kasım); başlık 6'daki küçük kısaltma: A; sır taraması ve GitHub biçimi satırı (başlık 9, 13): C; kural turu (3 Aralık): ilk mesaj (kim yazıyor, belgenin yeri, MVP adı), bizim hazır taslağımızın yolu, teslim bloğu `templates/handover.md`'ye taşındı; taslağı yalnız sahip ister; 9.373 / 9.500 bayt; sahip denemedi |
-| `skills/lane/SKILL.md` | Takım komutu (`/ees-at`) | başlık 4–8: A; devir işareti ve geçici kopya temizliği (başlık 10), son dilim adımı (başlık 12): B; paket taramasının kayıttan önceye alınması (başlık 9): C; kural turu (3 Aralık): açılışta tek soru, "başla" kalktı, dilim döngüsü `templates/lane-slices.md`'ye taşındı; "ek" işinde kapsam ayrı durak değil, yazarın soruları için mesaj biçimi; kapsam o mesajın başında soru olarak sorulur, söz gelmeden yazım başlamaz; 11.881 / 12.000 bayt |
+| `skills/plan/SKILL.md` | Planlama komutu: "AT · Süreç ve plan" sohbeti (`/ees-plan`) | başlık 2'de yazıldı; ajan provasında denendi, iki araçla incelendi (24 Kasım); başlık 6'daki küçük kısaltma: A; sır taraması ve GitHub biçimi satırı (başlık 9, 13): C; kural turu (3 Aralık): ilk mesaj (kim yazıyor, belgenin yeri, MVP adı), bizim hazır taslağımızın yolu, teslim bloğu `templates/handover.md`'ye taşındı; taslağı yalnız sahip ister; hazır taslağı sohbet kendisi kopyalar; 9.492 / 9.500 bayt; sahip denemedi |
+| `skills/lane/SKILL.md` | Takım komutu (`/ees-at`) | başlık 4–8: A; devir işareti ve geçici kopya temizliği (başlık 10), son dilim adımı (başlık 12): B; paket taramasının kayıttan önceye alınması (başlık 9): C; kural turu (3 Aralık): açılışta tek soru, "başla" kalktı, dilim döngüsü `templates/lane-slices.md`'ye taşındı; "ek" işinde kapsam ayrı durak değil, yazarın soruları için mesaj biçimi; kapsam o mesajın başında soru olarak sorulur, söz gelmeden yazım başlamaz; 11.920 / 12.000 bayt |
 | `skills/module-research/SKILL.md` | Modül araştırma talimatı (yeni, var olan ve yarım modül) | taşındı; başlık 6'da yeniden yazıldı: A; 2.918 / 3.500 bayt |
 | `skills/live-check/SKILL.md` | Canlı deneme talimatı (`ees-live-check`) | başlık 6, 8: A; 2.334 / 3.000 bayt |
 | `agents/` | Sekiz ajanın gövdesi (1.653–2.751 / 3.000 bayt) | başlık 5 ve 8: A; belge ajanının başlık 12 eki: B |
@@ -396,9 +396,9 @@ işi kendisi teslim almaz.
 
 - Bir kural → `.ees/cards/lane.md` (düzenin sahibinin onayıyla). Kart sınırdadır (10.000 / 10.000 bayt): yeni ayrıntı komuta
   ya da forma gider.
-- Bir adım ya da komut satırı → `.ees/skills/lane/SKILL.md` (11.881 / 12.000); dilim adımı →
+- Bir adım ya da komut satırı → `.ees/skills/lane/SKILL.md` (11.920 / 12.000); dilim adımı →
   `.ees/templates/lane-slices.md` (3.860 / 4.500). Bir kayıt örneği → `.ees/templates/lane-record.md`.
-- Bir formun alanı → `.ees/templates/lane-forms.md` (7.992 / 8.000). Ajan gövdeleri form numarasına gönderir (§1 brif, §2
+- Bir formun alanı → `.ees/templates/lane-forms.md` (7.988 / 8.000). Ajan gövdeleri form numarasına gönderir (§1 brif, §2
   kapsam satırı, §3 teslim notu): numara değişirse `.ees/agents/` ve iki rol kartı da değişir.
 - Ortak kart Ç… → `.ees/cards/core.md` (sınırda: 9.989 / 10.000 bayt; 26 Kasım'da bütün olarak ipucusuz denetlendi: sıkılaştırma ve gönderme düzeltmeleri yapıldı, sahibin "Hepsi evet" sözüyle beş açıklama eklendi: Ç6 kişinin sözünü önekli girdide aynen aktarmak onay değildir, Ç7 "değiştirmez" yalnız kendi talimatı için, Ç10 rol adı ya da kod, Ç12 alt ajana verilen brif de talimattır, Ç25 kayıt klasörü, ayar dosyası ve geçici klasör çalışma ağacının dışında yazılır); kart sekiz ajanın on altı kopyasına da girer, kopya
   sınırı 16.000 bayttır.
@@ -508,8 +508,8 @@ Benzetme: yönetmelik (kart), iş talimatı (komut), boş form (şablon).
 | Komut | Ne zaman | Kim çağırır | Kaynak | Sınır | Bugün |
 |---|---|---|---|---|---|
 | `/ees-ct` | Kule sohbeti | kişi | `.ees/skills/ct/SKILL.md` | 14.000 | 13.960 |
-| `/ees-plan` | "AT · Süreç ve plan" sohbeti | kişi | `.ees/skills/plan/SKILL.md` | 9.500 | 9.373 |
-| `/ees-at <modül> <iş türü>` | Takım sohbeti | kişi | `.ees/skills/lane/SKILL.md` | 12.000 | 11.881 |
+| `/ees-plan` | "AT · Süreç ve plan" sohbeti | kişi | `.ees/skills/plan/SKILL.md` | 9.500 | 9.492 |
+| `/ees-at <modül> <iş türü>` | Takım sohbeti | kişi | `.ees/skills/lane/SKILL.md` | 12.000 | 11.920 |
 | `/ees-module-research` | Yeni, var olan ya da yarım modülde salt okunur araştırma | kişi; kulenin ya da takımın yardımcısı dosyayı yolundan okur | `.ees/skills/module-research/SKILL.md` | 3.500 | 2.918 |
 | `ees-live-check` | Ekran ya da uç nokta değişince canlı deneme | takım dosyayı yolundan okur | `.ees/skills/live-check/SKILL.md` | 3.000 | 2.334 |
 
@@ -941,13 +941,38 @@ ek paketin kısa adı dal adında modül kodundan sonraki parçadır; takımın 
 planlamada taslağı yalnız sahip ister, yazanın kodu kule kaydından gelir. Altıncı not (bayt payının darlığı) ikinci
 dalgadadır. Üçüncü provanın ilk bulgusu da işlendi: ad listesi boşsa kişiler kulenin açılış mesajında istenir, komut ilk
 raporun başında verilir (ayrı iki durak kalkar); kayıtta sahibin kodu yoksa açılış sorusunda bir kez sorulur. Üçüncü
-provanın sonucu sonraki kayıttadır.
+provanın sonucu aşağıdadır.
 
-**Denenmeyenler.** Tek atama kutusu ve açılış mesajındaki teyit sorusu yalnız ajan provasında denendi; sahip denemedi. Dilim döngüsünün yeni
-dosyadan okunması bir dilimle denenmedi (D7 provası yapılmadı). İkinci provadan
-sonra yapılan birleştirmeler (planlamanın ilk mesajı ve bizim taslağımızın yolu, aynı raporda iki kutu, "ek" işinde
-kapsamın soru mesajına girmesi) bu kayıtta yalnız araçla ve metin okumasıyla sınandı; rol ajanlarıyla üçüncü prova bu
-kayıttan sonra koşulur. Alt ajanlar istenen eforu ölçemedi (hepsi ortamda aynı düşük değeri gördüğünü bildirdi); dilim
+**Üçüncü prova (3 Aralık; sahibin gerçek başlangıç durumundan: kayıt kurulu, ad listesi boş; paket yazarının sorularına
+kadar).** Kulenin ilk oturuşu kayıt `2d54e7d32` metniyle 6 durakta geçti (açılış, rapor, komut, doğrulama, karar kutusu,
+yönlendirme). Ad listesi açılış mesajına alınınca (kayıt `954ce0e71`) aynı açılış ayrı bir rol ajanıyla yeniden koşuldu:
+modül isteğine dek 2 durak (önce 4); oturuşun tamamı 4 olur (bu 2 + ilk koşunun karar kutusu ve yönlendirmesi). Planlama 2 durak, 5 soru (ikinci provada 4 ve 6). Kulenin ikinci
+oturuşu 3 durak, 3 soru: teyit kutusu; aynı raporda sıra sorusu ve atama kutusu; takımın açılışı. Takım, yazarın
+sorularına dek 2 durak, 9 soru (ikinci provada aynı bölüm 3 durak): kapsam sorusu mesajın ilk satırında, ardından tablo,
+ölçüm ve beş soru. Yazım, denetim ve onay yeniden koşulmadı (ikinci provada 2 durak).
+
+Aynı sayımla, sahibin gerçek durumundan paket onayına kadar durak 18 → 13 (18 = bu provanın eski metinle ölçtüğü 6 +
+ikinci provanın 4 + 3 + 5'i; 13 = 4 + 2 + 3 + 2 + yeniden koşulmayan 2). Soru sayısı neredeyse aynıdır (24 → 23): duraklar
+soru atılarak değil, sorular aynı mesajda birleştirilerek azaldı. Tahmin noktası 8 + 4 + 12 + 8 = 32 (açılış tekrarında 6).
+
+Bu provanın metne işlenen bulguları: hazır taslağın ilk iki satırı yerindeyse planlama sohbeti kopyayı kendisi yapar
+(araçla denendi: iki belge geçti, tarama temiz; yardımcı ajan turu 79 bin token ve bir el teslimdi); kişinin modül isteği
+geldiği mesajda `bekliyor` karar yazılır, [Önce süreç ve plan] yeni karar açmaz; belge teyidinde kule önermez; atama
+kutusunda geliştirici yazılmamışsa kişi yazı alanına yazar; ad listesi komutunun rapordaki yeri sıra satırına girdi; takım
+komutunda üç çelişki giderildi (ölçüm sonucunun yeri, yazarın sorularının tek kayıt girdisi, soru aşamasındaki brifte
+kapsam). Bu son netleştirmeler provadan sonra yazıldı: araçla ve metin okumasıyla sınandı, rol ajanıyla yeniden koşulmadı.
+
+İkinci dalgaya kalanlar (bu provadan): brif şablonu (alan listesi); MVP girdisinin türü (kart T21 ile kayıt şablonu);
+aynı modül cevabının kayıttaki yeri; örnek görevlerin yeri (bugün her takım eksikli çıkıyor); araç eşlemesi sorusu (T32);
+"kısıtlı içerik" sözü ile sınıf işareti; geçerli plan yokken araştırmanın sırası (bir yardımcı turu, 69 bin token);
+kuleye dönüşte teyidin ayrı durak olması (sahibin 20 Kasım kararına dokunur, onun sözünü ister); analist kartındaki "ilk
+üç satır" sözü; `check own/` çıktısındaki "elle konan paket" ibaresi; ek paket adının biçimi; modül türünün ölçütü; onay
+kaydının yeri; "devir" tanımı; bayt payları (planlama komutu 9.492 / 9.500, analist kopyası 15.997 / 16.000).
+
+**Denenmeyenler.** Tek atama kutusu ve teyit sorusu yalnız ajan provasında denendi; sahip denemedi. Dilim döngüsünün yeni
+dosyadan okunması bir dilimle denenmedi (D7 provası yapılmadı). Paketin yazımı, denetimi ve onayı son metinle yeniden
+koşulmadı (ikinci provada koşuldu). Üçüncü provada karşılaştırma tablosu ve yazarın soruları ikinci provanın yardımcı
+cevaplarından alındı (modül kodu aynı; yardımcılar yeniden koşmadı). Alt ajanlar istenen eforu ölçemedi (hepsi ortamda aynı düşük değeri gördüğünü bildirdi); dilim
 döngüsündeki "model ve efor istenenden düşükse kabule sunma" kuralı bu yüzden ikinci dalgada yeniden yazılmalıdır.
 
 ## Açık kararlar (sahibin sözünü bekleyenler)

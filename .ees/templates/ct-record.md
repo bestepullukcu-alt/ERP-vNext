@@ -12,7 +12,9 @@ kodu ya da başka biri) · ayar · yedek belirleme · teyit (kulenin sorup yazd�
 son rapor saati (kime gittiğiyle) · araç eşlemesi (doğrulanmamış seviye eşlemesi).
 - **Karar:** `kule: · karar · 2026-11-19 10:30 · K-03 · bekliyor · "<kişinin sözü>" · sahibin sözüyle` (yedek kişininse
   "yedek kişinin sözüyle (<kod>)"); yapılınca aynı K-nn ile `uygulandı`. Girdide yalnız kişinin sözü durur, kulenin
-  parantez içi açıklaması bile olmaz; kulenin takip notu ayrı `kule:` girdisidir.
+  parantez içi açıklaması bile olmaz; kulenin takip notu ayrı `kule:` girdisidir. Kişinin modül ya da kapsam isteği, kule
+  onu hemen yapamıyorsa (araştırma, plan ya da atama bekliyorsa), geldiği mesajda `bekliyor` yazılır; rapor kutusundaki
+  [Önce süreç ve plan] seçimi yeni karar açmaz: aynı K-nn `bekliyor` kalır.
 - **MVP:** `kule: · MVP · <zaman> · MVP-1 sürüm 2 · MOD-0288, MOD-0359 · <belge adı> · sha256 <değer>` (sırayla).
 - **Belge** (süreç ya da ek): adı, sürümü ve SHA-256'yı taşır. Belge depoya girmez; okuyan onu bu değerle bulur
   (`.ees/standards/inbox.md` IB4).

@@ -1,7 +1,8 @@
 # Şablon — kulenin sahibe raporu
 
 Kim yazar: kule (kart T37). Ne zaman: açılışta ve durum sorulunca; rapor tek mesajdır. Raporda hat "takım" diye anılır.
-Sıra değişmez: Uyarı (yalnız aşağıdaki dört durumda) · Sizden beklenenler · çizgi · Kule · İlk açılış (yalnız kaydın
+Sıra değişmez: Uyarı (yalnız aşağıdaki dört durumda) · ad listesi komutu (yalnız kişiler açılış cevabında yazıldıysa;
+rapordan sayılmaz) · Sizden beklenenler · çizgi · Kule · İlk açılış (yalnız kaydın
 kurulduğu raporda) · Takımlar · MVP · Biten · Sırada · Dikkat (yalnız varsa) · Ayrıntı (yalnız sahip "ayrıntı" deyince).
 
 ## Doldurma kuralları
@@ -29,7 +30,8 @@ kurulduğu raporda) · Takımlar · MVP · Biten · Sırada · Dikkat (yalnız v
   Buton ya da yazı alanından gelen metin sahibin sohbetteki mesajıdır ve onun sözü sayılır; kule kayda "sahibin sözüyle"
   yazar. Butonun gönderdiği metin üzerinde yazanla aynı anlamı taşır ve işi adıyla anar; gizli metin yoktur.
   - **Öneri kuralı:** koordinasyon kararında (sıra, öncelik, kapasite, teyit) kule önerir ve dayandığı ölçümü tek cümleyle
-    yazar. Takımın iş sorusunda kule önermez, takımın önerisini aktarır ("takımın önerisi: …"). Onay ve Kabul işinde öneri
+    yazar. Belge teyidinde ("… geçerli dediniz mi?") kule önermez: soru kişinin kendi sözünü sorar, ilk buton
+    vurgusuzdur. Takımın iş sorusunda kule önermez, takımın önerisini aktarır ("takımın önerisi: …"). Onay ve Kabul işinde öneri
     de buton da yoktur: kutu yalnız neyin kontrol edildiğini ve onayın nerede verileceğini söyler (denemede takımın
     sohbetinde; canlı biçim `.ees/standards/github-form.md` G2'de). Kule onay taşımaz (kart T10, T11, T14).
   - Takımı belli olmayan istek de bir kutudur: "Bu istek hangi takıma gitsin?"; kulenin önerdiği takım ilk buton.
@@ -41,7 +43,7 @@ kurulduğu raporda) · Takımlar · MVP · Biten · Sırada · Dikkat (yalnız v
     (üst satırı: İstek · ad listesi · kim için · ne zamandan beri): "Kişileri yazın (örnek: G-01 Ad
     Soyad, G-02 Ad Soyad). Size tek satırlık bir komut vereceğim; onu çalıştırınca liste yalnız bu bilgisayarda, depo
     dışında kurulur. Liste olmadan planlama sohbeti belgelerde kişi adı tarayamaz ve hiçbir belge kayda giremez."
-    (kayıt şablonu §5). Dikkat (e) o raporda ayrıca yazılmaz. Kişi adları açılış cevabında yazdıysa kutu çizilmez: raporun
+    (kayıt şablonu §5). Dikkat (e) o raporda ayrıca yazılmaz. Kişi adları açılış cevabında yazdıysa kutu çizilmez, Dikkat (e) de yazılmaz: raporun
     üstünde (Uyarı varsa onun hemen altında) tek cümle ("Ad listesi için bu satırı çalıştırın, 'çalıştırdım' yazın.") ve
     `bash` etiketli komut bloğu gider; bu ikisi rapordan sayılmaz, "Şu an sizden bir şey beklenmiyor." o raporda yazılmaz.
   - Başka takıma sorulmuş soru yalnız süresi geçince kutu olur; üst satırında "süresi geçti" yazar (kule komutu).
@@ -62,7 +64,8 @@ kurulduğu raporda) · Takımlar · MVP · Biten · Sırada · Dikkat (yalnız v
     yazılmaz: "Kule" satırının altında "Sahibin teyidi bekleniyor: <belgeler>" yazar. "Sahip geçerli dedi mi?" diye
     başkasına sorulmaz: aktarılan söz geçmez (kart T11).
   - Atama kutusu (kule komutu "Hat açılırken" adım 2), türü Karar: açılabilecek bütün takımlar tek kutuda, takım başına
-    bir satır: modül numarası ve adı · geliştirici (ad ve kod; planda kodla yazılı değilse "kim?" ve kişi yazar) · iş
+    bir satır: modül numarası ve adı · geliştirici (ad ve kod; planda kodla yazılı değilse "kim?" ve kişi yazı alanına yazar; düğmeyle gelen
+    cevapta geliştirici eksik kalırsa kule yalnız onu sorar) · iş
     türü · geliştiricinin açık işleri ve onay bekleyenleri · eksikler ya da "eksik yok". Eksik iki şey olabilir, kutuda
     düz sözle yazılır: "takımın kimlik kartı yok" (envanter satırı) ve "takımı sınayacak örnek görevler yazılmamış".
     Altında açık takım sayısı. Sınıra takılan takım kutuya girmez, altında nedeniyle yazılır ("12 açık takım sınırı",

@@ -32,8 +32,9 @@ yazan: <kod>` (kod kule kaydının açılış girdisinden; sahip değilse `yazan
    yalnız eksik olanı doldurur: belgenin söylediğiyle (sıra, öncelik, adım) çelişen ya da onun yerine geçen öneri
    yazılmaz, sahibe sorulur.
 3. **Taslak** — hiç belge yok ve sahip "taslak yazılsın" dedi: sahibi seçmeli sorularla dinle, taslağı yaz. Bizim hazır
-   taslağımız (ilk mesaj, b) yeniden yazılmaz: sohbet önce her dosyanın yalnız ilk satırını okur (sınıf), sonra analist
-   `own/<mvp>/`'ye kopyalar (analist kartı); brife kaynağın yolu da girer.
+   taslağımız (ilk mesaj, b) yeniden yazılmaz: sohbet önce her dosyanın yalnız ilk satırını okur (sınıf); ilk iki satır
+   aşağıdaki gibiyse dosyayı `own/<mvp>/`'ye kendisi kopyalar (`cp`), değilse analist kopyalar, baş satırları uydurur
+   (analist kartı; brife kaynağın yolu girer).
 
 Ek ve taslağı sohbetin başlattığı iş analisti ajanı (`ees-analyst`) bu kurallarla yazar; brifine yazacağı `own/` yolu da girer. Yazılınca `check own/<mvp>` (SHA-256'yı
 verir) ve `scan`; geçerse `kaydedildi` girdisi. Satır 1: `Sınıf: Internal · Sürüm: N`; ekte tamamladığı belgenin sürümü de. Satır 2: "EES pilot taslağı, diğer birimin onayı yok; öneridir." Ek ve taslak öneridir:
@@ -48,7 +49,7 @@ kimliği uydurulmaz: Blueprint'te olmayan satır "aday" yazılır.
   etiketsiz belge açılmaz: sahibe "okunabilir sürüm gerekiyor" denir. Gövdede daha sıkı sınıf işareti görülürse okuma
   durur, belge kayda geçmez, sahibe sorulur.
 - Kişi adının göründüğü belge kayda geçmez; adlar silinmez (belge yeniden yazılmaz); sahipten rol adlı sürümü istenir.
-- Tarama yardımcıdır, adın yokluğunu kanıtlamaz; geçici dosya açmaz. Ad: her belgede ve her yeni ya da değişen dosyada ilk komut
+- Tarama yardımcıdır, adın yokluğunu kanıtlamaz; geçici dosya açmaz. Ad: her belgede ve her yeni ya da değişen dosyada ilk komut (0 = eşleşme yok)
   (özel yer `paths`'in ikinci satırı). Sır: belgede `python3 scripts/ees/inbox.py scan <paket>` (ek ve taslakta
   `scan own/<mvp>`); depoya giren dosyada (paket taslağı), açık yolla sahnelenince bir kez, ikinci komut (tırnakta `'` → `'\''`, `~` → tam yol):
   ```bash

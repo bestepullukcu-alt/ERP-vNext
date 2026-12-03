@@ -16,7 +16,7 @@ Seviye ve efor: <üst|standart|hafif> · <efor>
 [Hata girdisi: <kayıttaki belirti ve teşhis> (küçük düzeltme)]
 ```
 Öteki ajanların brifi (tek satır; çalışma ağacı ve yerel kayıt alanları işçideki gibi; dal paket yazarında takım dalı, ötekilerde iş dalı):
-- `ees-pack-author`: brif girdileri · süreç ve plan yolları (sürümüyle) · üst paket | yok · modül türü (platform | kiracı | ikisi) · ad ve kısa ad · karar dosyasına girecekler: karşılaştırma tablosu, kişinin kapsam sözü (kayıttan, aynen)
+- `ees-pack-author`: brif girdileri · süreç ve plan yolları (sürümüyle) · üst paket | yok · modül türü (platform | kiracı | ikisi) · ad ve kısa ad · karar dosyasına girecekler: karşılaştırma tablosu, kapsam sözü (yoksa brifteki; aynen)
 - `ees-l10n`: dosyalar · modül türü: 2 dil (platform) | 7 dil (kiracı)
 - `ees-integration`: rota · servis (port `AGENTS.md` §3'ten)
 - `ees-docs`: belge listesi (`module-close.md` §1) · ekran görüntülerinin yolları · dil · denetim raporunun metni (denetçinin raporu, aynen) ve dosya adı

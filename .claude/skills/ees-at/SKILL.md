@@ -4,7 +4,7 @@ description: "EES takımı (yeni düzen): bir modülün takım sohbetini çekird
 disable-model-invocation: true
 ---
 
-> **Üretilmiş kopya — elle düzenlemeyin.** Kaynak: `.ees/cards/core.md + .ees/cards/lane.md + .ees/skills/lane/SKILL.md` · kaynak özeti: `sha256:a947434e0891` · yeniden üret: `python3 scripts/ees/sync_adapters.py`
+> **Üretilmiş kopya — elle düzenlemeyin.** Kaynak: `.ees/cards/core.md + .ees/cards/lane.md + .ees/skills/lane/SKILL.md` · kaynak özeti: `sha256:45d280b1e168` · yeniden üret: `python3 scripts/ees/sync_adapters.py`
 
 # Çekirdek — her rolün her işte okuduğu kurallar
 
@@ -163,7 +163,7 @@ Kurallar çekirdek kart ve takım kartıdır (`.ees/cards/lane.md`, L…). Araç
 seviye ve orta efor, brifi tek satır: modül, paket yolu, onay kaydı (paketin bugünkü SHA-256'sı onaydakiyle aynı mı), istenen sütunlar; yazma araçlı ajana değil): dilim · onay kapsamı · kodda var mı · testi var mı. İddianın
 dayandığı kayıt kimliğindeki kod ile güncel kod ayrı sütundur; denenmediyse "çalışma testi yapılmadı". Tablo karar
 değildir: yalnız onaylı kapsam kod sayılır, kalanı sahibe tek mesajda gider. Tablo sohbette durur, ek paket açılınca
-yazarın brifiyle karar dosyasına girer; özeti kayda. Her soru ayrı `soru` girdisidir; cevap aynen, sığmazsa `ct-record.md` "Sığmayan alıntı".
+yazarın brifiyle karar dosyasına girer; özeti kayda. Her soru ayrı `soru` girdisidir (yazarın soruları tek girdi); cevap aynen, sığmazsa `ct-record.md` "Sığmayan alıntı".
 
 ## Paket aşaması
 1. **Kimlik.** Ek paketin adını takım seçer; kısa adı `dal` girdisindeki dal adında modül kodundan sonraki parçadır (`lane/mod-0220-legal-entity-tax` → `legal-entity-tax`; yeniden seçilmez); ikisini yazarın brifine yazar.
@@ -174,7 +174,7 @@ yazarın brifiyle karar dosyasına girer; özeti kayda. Her soru ayrı `soru` gi
      durduracak soru beşin içinde olsun" yaz; döndürdüğü en çok beş soruyu tek mesajda sor (soru biçiminin "tek soru"
      kuralı ve 12 satır sınırı burada geçmez). Yazarın "kodlamada doğabilecekler" listesi mesajın sonunda gösterilir:
      "itirazınız yoksa öneri olarak yazılır". Yazar koddan ölçülecek bir şey isterse takım salt okunur ölçer, sonucu
-     mesajın başında söyler; başka modülün kodu çıkarsa dokunulmaz (XMC-001). Öyle bir soru dışarıda kaldıysa yazara bir kez geri sor. İçerik sorusu kişinindir; kişi "öneri" derse önerilen seçenek geçer. Kayıt: tek
+     soruların hemen üstünde söyler; başka modülün kodu çıkarsa dokunulmaz (XMC-001). Öyle bir soru dışarıda kaldıysa yazara bir kez geri sor. İçerik sorusu kişinindir; kişi "öneri" derse önerilen seçenek geçer. Kayıt: tek
      `soru` girdisi (soru sayısı), her cevap ayrı `cevap`: `S<n>: A (<seçeneğin adı>)`. Cevapları aynı ajana ilet, yeni ajan açma: `Aşama: yazım`,
      her soru için `S<n>: <harf> — <kişinin sözü aynen>`, itiraz edilmeyen liste (öneri olarak), takımın ölçümleri.
    - **Taslak:** yazar teslim notundaki `pack_contract_check` uyarılarını bir kez düzeltir, takım aracı aynı bayraklarla
