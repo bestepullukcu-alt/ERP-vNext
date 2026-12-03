@@ -8,6 +8,7 @@ golden_reference: slim
 entity_base: EntityBase
 status: ready-for-dev
 status_note: "Owner-promoted isolated pack d01bf7a0… (2026-09-22) bound to CT-accepted bounded evidence: hosted narrow close and BC successor dec28b6a… on published SANDOP-CAPACITY 3.0.0 / wire v1 (§22). Common-checkout integration, gateway/shared registration, live producers, UI, E5/G5 and rollout remain open."
+revision: "r2 (2026-12-03, taslak) — D-18 (K-221, Demand v2 alımı; sahip kararı yok, açık karar) ve D-19 (K-224, gerçek kapasite hesabı; sahip kararları Z-2 ve AA-13) için iki taslak dilim (DL-3, DL-4); ilk Teslim dilimleri tablosu, §25 ve §26, §27 Audited Events ve §28 değişiklik günlüğü eklendi. r1 metni (commit 8fd22ddaa, LF sha256 8d8769d4…bdc8) değişmedi; r2 kod izni vermez, bağımsız inceleme (CT-APR-02) ve onay satırı (CT-APR-01) bekler."
 owner: supply-chain-execution / control-tower
 branch: feature/mvp6-logistics
 started: 2026-09-15
@@ -17,6 +18,15 @@ form_field_count: 7
 
 # MOD-0192 — Capacity Planning
 
+> **Revizyon 2 notu (r2, 2026-12-03, taslak).** Kaynak: süreç fark düzeltme planı `docs/records/audits/2026-12/surec-fark-duzeltme-plani-2026-12-01.md` §B, satır **D-18** (K-221, "Kapasite planlamaya Demand v2 alım dilimi (MOD-0190 DL-3'ün eşi)") ve satır **D-19** (K-224, "Gerçek kapasite hesabı (yük / kapasite, sonlu ve sonsuz)"); sahip kararları (Beste) `docs/records/decisions/2026-12/ct-owner-decisions-2026-12-01-04.md` **Z-1** (sıra: D-18 altıncı, D-19 sekizinci adım) ve **Z-2** (D-19 hesap kuralı), `docs/records/decisions/2026-12/ct-owner-decisions-2026-12-02-04.md` **AA-13** (D-19 verisi ve formülü).
+>
+> - **D-19 kararlıdır** (Z-2, AA-13; §26.1 aynen). Kararların kapsamadığı ayrıntılar §26.5'te açık karar, §26.8'de teknik not olarak yazılıdır; hiçbiri karar diye yazılmadı.
+> - **D-18'in sahip kararı yoktur.** Z-1 yalnız sırasını koyar. MOD-0190 DL-3'ün kararları (G-2, G-3, G-4, G-6, D-3, D-4, S-1, S-2, S-A, S-B, S-C) S&OP içindir; kapasite tarafına uygulanıp uygulanmayacağı açık karardır (§25.3). Bu revizyon onları bu pakete kendiliğinden taşımaz.
+> - **r1 nedir.** Paketin numaralı revizyonu yoktu. r1, bu revizyondan önceki son metindir: commit `8fd22ddaa` (2026-10-19), LF sha256 `8d8769d4d3ed5da338f35195cfdf028427fa1c39897f4bc85e74984f1786bdc8`. r1'in hiçbir kuralı, ölçütü, sahip yolu, sabitlenmiş özeti, `status` ya da `status_note` değeri değişmez: r2 yalnız ekler (künyede `revision`, bu not, `Teslim dilimleri`, §25–§28). Geri alınan r1 cümlesi yoktur.
+> - **Kod izni yok.** DL-3 ve DL-4 taslaktır; `status: ready-for-dev` yalnız r1'in yalıtılmış kapsamı (§§21–22) içindir. r2 bağımsız inceleme (CT-APR-02) ve sürüme bağlı onay satırı (CT-APR-01) bekler. Bu paketin `execution/approvals/approvals.tsv`'de satırı yoktur (ölçüldü); r2 onaylanırsa ilk onay satırı r1 gövdesini de kapsar.
+> - **MOD-0190 ile ortak sözleşme.** SANDOP-CAPACITY'nin iki sahibi vardır (`docs/analysis/contracts/sandop-capacity.openapi.yaml:15`, `x-owner: [MOD-0190, MOD-0192]`). Ek sürüm işi MOD-0190 §26.7 C-1 satırında ve sahip kararı S-C'dedir (`docs/records/decisions/2026-11/ct-owner-decisions-2026-11-30-05.md`). r2 sözleşme dosyasını açmaz, C-1'e içerik yazmaz ve MOD-0190 paketine dokunmaz; kapasite tarafında sözleşme gerektiren her nokta yalnız atıfla yazılıdır (§25.3, §26.5, §26.8).
+> - **Ölçüm tabanı:** HEAD `2ce8fc2d5`. Kimlik kapısı `python3 .antigravity/scripts/verify_module_id.py . --check-id MOD-0192 --name "Capacity Planning"` 2026-12-03'te `OK  MOD-0192: proven against Blueprint/registry.` döndü (çıkış 0).
+
 > **Identity gate:** `python3 .antigravity/scripts/verify_module_id.py . --check-id MOD-0192 --name "Capacity Planning"`
 > returned `OK` on 2026-09-15. Blueprint 8.1 and the module ID registry prove the canonical identity.
 >
@@ -24,6 +34,17 @@ form_field_count: 7
 >
 > **ASSUMPTION:** UI journeys and form fields are not sufficiently defined, so the initial slice uses `shell: none` and
 > `golden_reference: none`. Any UI requires an approved revision or follow-up pack.
+
+## Teslim dilimleri
+
+| dilim | ad | kapsadığı bölümler | gerekli kanıt seviyesi | plan yetenek kimliği | plan MVP |
+|---|---|---|---|---|---|
+| DL-1 | Çekirdek (r1): yalıtılmış arka uç çekirdeği — kapasite planı, senaryo ve değerlendirme; altı SANDOP-CAPACITY işlemi; sabit DEMAND ve kısıt fikstürleri; değişmez fikstür kâhini ve çitli yürütücü; idempotency, denetim, Pending outbox — ve kabul edilmiş sınırlı kapsam bağı | Module Summary, Ownership and Boundaries, Owned Objects, Entity Fields, Repo Scope, Protected Paths, Dependencies, Runtime Constraints, Layout & Shell Contract, Backend File Convention, Frontend File Contract, Validation Rules, Failure Path to Verify, Authorization Convention, Gateway / API Routing Decision, Acceptance Criteria, Test Expectations, Ready-for-dev Checklist, Implementation Notes, Follow-up Items, Published 2.0.0 binding and bounded executor acceptance, Accepted bounded scope binding, Audited Events | E4 | plan kimliği yok | plan satırı yok |
+| DL-2 | Kiracı ekranı (UI-REVISION-01, GoldenReferenceSlim) ve kendini kaydetme (r1 §23, §24); DL-1'e dayanır | Tenant UI scope (UI-REVISION-01) — GoldenReferenceSlim, Self-registration | E4 | plan kimliği yok | plan satırı yok |
+| DL-3 | Demand v2 alımı (D-18, K-221; MOD-0190 DL-3'ün eşi): fikstür okuyucunun yerine gerçek Demand v2 okuyucusu, Gateway üzerinden kullanıcının token'ıyla; taslak, sahip kararı yok (§25.3), G-1'e bağlı; DL-1'e dayanır | Demand v2 alımı (D-18), Dependencies, Accepted bounded scope binding | E5 | plan kimliği yok | plan satırı yok |
+| DL-4 | Gerçek kapasite hesabı (D-19, K-224; Z-2, AA-13): sonsuz kapasite, yük = Demand v2 miktarı × kalem katsayısı, kapasiteyi aşan dönem darboğaz, yük kaydırılmaz; kaynak, dönem kapasitesi ve katsayı MOD-0192'nin kendi verisi; taslak; DL-1 ve DL-3'e dayanır | Gerçek kapasite hesabı (D-19), Audited Events | E5 | plan kimliği yok | plan satırı yok |
+
+Tablo r2'de eklendi; paketin ilk dilim tablosudur (module-pack-standard §6 satır 22, §16). DL-1 ve DL-2 yalnız r1'de zaten yazılı olanı adlandırır: hiçbir r1 kuralı, ölçütü, sahip yolu ya da sabitlenmiş özeti değişmez. Çekirdek ile ekranın ayrımı yazarın okumasıdır ve bağımsız inceleme teyit eder (aynı ayrım MOD-0190'ın dilim tablosunda vardır). Kanıt seviyeleri: DL-1 ve DL-2 durum değiştiren arka uç ve ekrandır (E4); DL-3 ve DL-4 gerçek üretici okuması olmadan kapanmaz (E5). Okuyucu dikişiyle yapılan hesap testleri E4 kanıtıdır, canlı kanıt değildir. Plan sütunları: modülün plan satırı bu yazım oturumuna verilmedi ve plan dosyası depoda değil; değer uydurulmadı. Plan satırı DL-3 ya da DL-4 için yeni bir plan MVP'si ya da yeni bir yetenek kimliği gösterirse o dilim bu pakette kalmaz; `MOD-0192-FUxx` takip paketi açılır (§16 "Plan hizalaması", DCP-002 `--parent MOD-0192`).
 
 ## 1. Module Summary
 
@@ -596,3 +617,179 @@ The provider, its `AddSingleton<IModuleManifestProvider, …>` line and its navi
 2. Closed: DCP-009 §21.1 no longer excludes MOD-0192 (applied DCP-009 text SHA-256 `ab728d67662037cd6bb73a8f5ad89f82c8fac64f2faf364d72d874cd21328fdf`; approved in `docs/records/decisions/2026-09/mvp6-text-patch-q83-signoff-owner-decision-01.md` (SHA-256 `d27458e19cda13c7453bd3c5378c22286078b3551f081ae5d91f0db1aff381da`)).
 3. The Capacity UI is scoped (§23) but not built; routes and actions are re-checked against the built UI (M-04/M-05, W-01/W-02).
 4. Runtime tests R-02…R-04 need a native executor and the integrated target.
+
+## 25. Demand v2 alımı (D-18)
+
+> Taslak, DL-3 (r2). Kaynak: düzeltme planı D-18 (K-221). **Sahip kararı yoktur**: bu bölüm bugünkü durumu, önerilen kapsamı ve açık kararları yazar, karar yazmaz. Kod izni vermez: r2'nin bağımsız incelemesi ve onay satırı, §25.3'teki kararlar ve §25.5'teki kapılar gerekir. Hiçbir r1 kuralı değişmez. Eşi MOD-0190 §26'dır (Demand v2 uptake); oradaki kararlar S&OP içindir ve burada yalnız atıfla anılır.
+
+### 25.1 Bugünkü durum (ölçüldü, HEAD `2ce8fc2d5`)
+
+- Kapasite talep başvurusunu yalnız fikstürle doğrular: `IDemandFixtureReader.IsExact(CapacityScope scope, CapacityPlan plan)` eşzamanlı `bool` döner (`services/Diten.SupplyChainService/src/Diten.SupplyChainService.Domain/Features/CapacityPlans/CapacityScope.cs:10-12`). MOD-0190'ın arayüzü ayrıdır (§22).
+- Kapasite yalnız bir talep kaynağı varken bileşir: `services/Diten.SupplyChainService/src/Diten.SupplyChainService.Api/Program.cs:80` (`DemandConsumerComposition.SeedFor`), `:125-132` (`demandSeed is not null`). Üretimde tohum yoktur ve modül bileşmez (aynı dosya `:123-124`).
+- Değerlendirme yürütücüsü fikstür kâhinidir: kapsamı fikstürün kiracı ve şirketiyle karşılaştırır, tek kaynak `line-4` bekler, başka her değerlendirme `Failed` biter (`services/Diten.SupplyChainService/src/Diten.SupplyChainService.Infrastructure/Features/CapacityPlans/CapacityEvaluationExecutor.cs:32-36`).
+- Üretici sözleşmesi taslaktır: `services/Diten.PlanningService/contracts/drafts/demand-v2.openapi.yaml:4` `2.0.0-draft.1` (G-1 karşılanmadı). Okuma uçları `getDemandRevisionStatus` (`:344`), `getDemandRevisionManifest` (`:362`), `pageDemandRevisionRows` (`:382`); üçü de `demand.plans.consume` ister (`services/Diten.PlanningService/src/Diten.PlanningService.Api/Features/DemandPlanning/RevisionReadController.cs:26`, `:39`, `:52`). `Superseded` içerik okuması kapalıdır (taslak `:392`).
+- Gateway'de üretici rotası vardır: `gateway/Diten.ApiGateway/ocelot.json:11-18` (`/api/v2/demand/{everything}`); bu dilim için yeni rota gerekmez.
+- Tüketici kabul incelemesi (2026-10-18) iki tüketici için üç koşul yazdı: kimliğin yeniden modellenmesi, kanonik özetin benimsenmesi, `demand.plans.consume` izni (`docs/records/audits/2026-10/mvp6-demand-v2-consumer-acceptance-01/REPORT.md`). MOD-0190 bunları G-2, G-3 ve G-4 kararlarıyla kapattı (kayıt `docs/records/decisions/2026-11/ct-owner-decisions-2026-11-30-02.md` madde 1); MOD-0192 için kapanmadı.
+
+### 25.2 DL-3'ün önerilen kapsamı (CT önerisi; §25.3 kararlarına bağlı)
+
+1. Bileşik barındırıcı MOD-0192 için `DemandFixtureReader` yerine gerçek bir Demand v2 okuyucusu kaydeder; fikstür okuyucu yalnız `Testing` ortamında kalır (MOD-0190 AC-DV05'in eşi). Okuyucu dikişi eşzamansız olur (bugün eşzamanlı `bool`, §25.1); biçimi teknik tasarımdır.
+2. Okuma yolu: Gateway (5000) üzerinden, çağıranın token'ıyla; her üretici çağrısında `Authorization` (değiştirilmeden), `X-Tenant-Id`, `X-Legal-Entity-Id` (bu modülün MDM ile doğruladığı şirket, §23.4 R-2 notu) ve `X-Correlation-Id`. Üretici portuna (5068) doğrudan çağrı yok, servis token'ı yok (altyapısı yok). Desen MOD-0190 §26.3'tekiyle aynıdır (atıf).
+3. `createCapacityPlan`: başvuru çağıranın kapsamında `Published` bir revizyon olmalıdır. Değilse yayımlı 422 `INVALID_DEMAND_REFERENCE`; üretici erişilemezse yayımlı 503 `DEPENDENCY_UNAVAILABLE`; ikisinde de sıfır yazma (r1 §13 ve ek; yeni kod yok).
+4. Talep serisi saklanmaz (r1 §2 ve §16 ikinci satır değişmez).
+5. `Program.cs` bileşim değişikliği §22'nin entegrasyon sahibi yüzeyidir: integration-agent uygular ve §22 tablosundaki "Accepted composition" özetini yeniden sabitler. r2 bunu yapmaz.
+6. DL-3 tek başına hesabı değiştirmez: DL-4 gelene kadar yürütücü fikstür kâhinidir ve gerçek kapsamdaki her değerlendirme `Failed` biter (§25.1). Bu yüzden D18-5 sorulur.
+
+### 25.3 Açık kararlar (D-18) — sahip: Beste
+
+| # | Soru (sade) | CT önerisi | Gerekçe / atıf |
+|---|---|---|---|
+| D18-1 | "Kapasite planı talep planına S&OP ile aynı biçimde mi bağlansın: `demandPlanId` = `revisionId`, `demandPlanVersion` = `contentVersion`, `sourceChecksum` = önekli özet metni (`MOD0188-CANONICAL-2/SHA-256:<digest>`)?" | Evet; `stateVersion` taşınmaz. | `CreateCapacityPlanRequest` aynı üç alanı taşır (`docs/analysis/contracts/sandop-capacity.openapi.yaml:928-957`). S&OP kararları G-2 ve G-3 (MOD-0190 §26.1, §26.2). G-3 ortak sözleşme alanının metin biçimidir; kapasitenin aynı biçimi kullanması sözleşme sürümü açmaz. |
+| D18-2 | "Kapasite tarafında talep planını kim okuyabilsin (`demand.plans.consume` kime verilsin)?" | `supplychain.capacity-plans.create` ve (DL-4 ile) `supplychain.capacity-plans.evaluate` tutan roller. Yalnız `.read` tutan role verilmez: o kişi planı ve sonucu görür, talep özetini görmez. İzni olmayan planlamacı 403 `FORBIDDEN` alır; sıfır yazma, üretici çağrısı yok. | S&OP eşi D-4 ve H-1 (MOD-0190 §26.3, §26.7). İzin üreticinin `Published` satır sayfasını da açar (`RevisionReadController.cs:51-52`); atamayı rol şablonlarının sahibi bunu bilerek yapar (devir; bu paketin yolu dışında). |
+| D18-3 | "Talep revizyonu `Superseded` olunca (yerine yenisi gelince) kapasite planı ne olsun?" | Var olan değerlendirmeler geçerli kalır; yeni değerlendirme açık bir kodla reddedilir; planlamacı güncel revizyon için yeni plan açar. Senaryo oluşturma talep okumadığı için etkilenmez. | DL-4 hesabı revizyonun satırlarını okur ve `Superseded` içerik kapalıdır (taslak `:392`): hesap zaten yapılamaz. Ret kodu SANDOP-CAPACITY'de yayımlı değildir: ortak sözleşme ek sürümüne gider (MOD-0190 §26.7 C-1, S-C; atıf). S&OP eşi S-2 ve S-A. |
+| D18-4 | "Talep revizyonu `Invalidated` olunca (içerik hatalı) kapasite planı ne olsun?" | Plan "kaynağı geçersiz" diye işaretlenir; eski değerlendirmeler silinmez, işaretle görünür; yeni değerlendirme reddedilir; yeni plan güncel revizyonla açılır. | S&OP eşi D-3, S-1, S-B ve W-1 penceresi: servis kimliği olmadığından işaret ancak izinli bir kullanıcının ilk okumasıyla kurulur (MOD-0190 §26.4). İşaretin gösterimi bir yanıt alanı ister: ortak sözleşme ek sürümü (C-1; atıf). MOD-0190 açık nokta O-1 bu soruyu bu pakete bıraktı (MOD-0190 §26.4). |
+| D18-5 | "Demand v2 alımı (DL-3) tek başına mı canlıya çıksın, gerçek hesapla (DL-4) birlikte mi?" | Birlikte. | DL-3 tek başına plan oluşturmayı gerçek talebe bağlar ama değerlendirme fikstür kâhininde kalır; gerçek kapsamdaki her değerlendirme `Failed` biter (§25.1). |
+
+### 25.4 Kabul ölçütleri (DL-3, taslak)
+
+- [ ] **AC-CV01** (D18-1'e bağlı) Bir planın saklanan `demandPlanId`, `demandPlanVersion` ve `sourceChecksum` değerleri D18-1 kararındaki eşlemedir; `stateVersion` hiçbir yerde saklanmaz; özet, revizyonun kendi tanım önekini ve 64 büyük harf onaltılık özeti taşır; farklı bir değer 422 `INVALID_DEMAND_REFERENCE` ve sıfır yazmadır.
+- [ ] **AC-CV02** Okuma Gateway'e çağıranın token'ıyla gider: 5068'e doğrudan istek yok, servis token'ı yok; her çağrıda `Authorization`, `X-Tenant-Id`, `X-Legal-Entity-Id` ve `X-Correlation-Id` vardır; `ocelot.json` değişmez.
+- [ ] **AC-CV03** `createCapacityPlan`: `Published` olmayan ya da kapsam dışı revizyon 422 `INVALID_DEMAND_REFERENCE`, erişilemeyen üretici 503 `DEPENDENCY_UNAVAILABLE`; ikisinde de `capacity_plans`, `capacity_receipts`, `capacity_audit` ve `capacity_outbox` sayıları değişmez. (D18-2'ye bağlı) Talep izni olmayan çağıran 403 `FORBIDDEN` alır ve üretici çağrılmaz.
+- [ ] **AC-CV04** Bileşik barındırıcı gerçek okuyucuyu kaydeder; fikstür okuyucu yalnız `Testing` ortamında kayıtlıdır; bileşik barındırıcı boş fikstür kümesiyle hiç çalışmaz.
+- [ ] **AC-CV05** (D18-3 ve D18-4'e bağlı) `Superseded` ve `Invalidated` kaynak davranışı karara göredir. Ret kodu ya da işaret gösterimi gerektiren kısım, ortak sözleşme ek sürümü yayımlanmadan kabul edilemez.
+- [ ] **AC-CV06** Talep miktarı, güveni ya da serisi saklanmaz: r1 §16 ikinci satırındaki `CapacityIsolationTests` döngüsü yeşil kalır.
+
+### 25.5 Test beklentileri ve kapılar (DL-3)
+
+Her ölçüt için bir test ve her kritik korumada sabotaj kanıtı (koruma kaldırılır → kırmızı, geri konur → yeşil): AC-CV01 eşleme `stateVersion`'a çevrilir; AC-CV02 okuyucu 5068'e yönlendirilir ve `X-Legal-Entity-Id` başlığı düşürülür; AC-CV03 talep izni denetimi kaldırılır; AC-CV04 fikstür okuyucu `Testing` dışı bir barındırıcıda kaydedilir. E5 kanıtı Gateway üzerinden gerçek üretici okumasıdır; fikstür ya da sahte okuyucu sonucu canlı kanıt değildir. Üretim kod yolunda sabit ya da varsayılan kiracı yoktur.
+
+Kapılar:
+
+- [ ] D18-1…D18-5 sahip kararları (Beste).
+- [ ] G-1: Demand v2 üretici sözleşmesi merkezi kararla donduruldu (MOD-0190 §26.7 G-1 ile aynı kapı; atıf).
+- [ ] `demand.plans.consume` rol ataması rol şablonlarının sahibince yapıldı (D18-2'den sonra).
+- [ ] `Program.cs` bileşimi ve §22 "Accepted composition" yeniden sabitlemesi (integration-agent).
+- [ ] SANDOP-CAPACITY sabitinin taşınması: bugünkü dosya `info.version: 3.1.0` (`docs/analysis/contracts/sandop-capacity.openapi.yaml:11`), LF sha256 `bbe466ad18d37ed99169be42d52e1939251a7b29f6cacf46398e132473f4b927`; r1 §22 ve §23.3 3.0.0 YAML'ını (`5213b5353267…adab`) sabitler. Taşıma bir CT kararıdır ve DL-3 kabulünden önce gelir (MOD-0190 TN-3'ün eşi; atıf). r2 taşımaz.
+- [ ] r2 bağımsız incelemesi (CT-APR-02) ve onay satırı (CT-APR-01).
+
+## 26. Gerçek kapasite hesabı (D-19)
+
+> Taslak, DL-4 (r2). Kaynak: düzeltme planı D-19 (K-224; planda "sahip kararı gerekir"). Sahip kararları: **Z-2** ve **AA-13** (Beste). Bu bölüm kod izni vermez. DL-4, DL-1'e ve gerçek talep miktarı için DL-3'e dayanır.
+
+### 26.1 Sahip kararları (aynen)
+
+- **Z-2** (`docs/records/decisions/2026-12/ct-owner-decisions-2026-12-01-04.md`): "**Sonsuz kapasite**: dönem yükü hesaplanır, kapasiteyi aşan yük raporlanır (darboğaz); yük başka döneme kaydırılmaz. Sonlu kapasite ayrı iş."
+- **AA-13** (`docs/records/decisions/2026-12/ct-owner-decisions-2026-12-02-04.md`): "Kaynak, dönem başına kapasite ve kalem başına birim yük katsayısı MOD-0192'nin kendi verisi, planlamacı girer; yük = Demand v2 miktarı × katsayı; sonsuz modda aşan dönem darboğaz (Z-2)."
+
+### 26.2 Hesap kuralı
+
+Değerlendirmenin `resourceRefs` listesindeki her kaynak `r` ve plan ufkundaki her dönem `p` için:
+
+- `yük(r, p)` = Σ (planın bağlı olduğu Demand v2 revizyonunun `p` dönemindeki satırları) `grossQuantityBaseUom` × `katsayı(kalem, r)` (AA-13). "Kalem", "dönem" ve depo okumaları D19-2, D19-3 ve D19-4'tür.
+- `kapasite(r, p)` = MOD-0192'de girilmiş dönem kapasitesi (AA-13); senaryo düzeltmesinin eklenip eklenmeyeceği D19-8'dir.
+- **Darboğaz (Z-2):** `yük(r, p) > kapasite(r, p)` ise tek bir `Bottleneck` satırı: `resourceRef` = `r`, `period` = `p`, `requiredCapacity` = yük, `availableCapacity` = kapasite, `shortfall` = yük − kapasite, `uomId` = kaynağın kapasite birimi. Şekil yayımlı `Bottleneck` şemasıdır (`docs/analysis/contracts/sandop-capacity.openapi.yaml:1080-1101`); alan eklenmez.
+- `yük(r, p) ≤ kapasite(r, p)` ise satır yoktur. CT okuması: Z-2 "aşan yük raporlanır" der; eşitlik aşma değildir.
+- **Yük kaydırılmaz (Z-2):** bir dönemin yükü yalnız o dönemin satırlarından gelir; aşan kısım ne önceki ne sonraki döneme eklenir.
+- Ondalık: yayımlı `Decimal` metni, değişmez kültür (r1 §8); hesap ondalık türde yapılır, kayan nokta yoktur; çarpımın ölçeği ve yuvarlama teknik nottur (TN-C1); sessiz yuvarlama yoktur.
+- Birim (CT önerisi, D19-3 ile teyit): katsayının anlamı "kalemin temel biriminin bir birimi başına kaynağın kapasite birimi"dir. Demand v2 miktarı temel birimdedir (`baseUomId`, `services/Diten.PlanningService/contracts/drafts/demand-v2.openapi.yaml:1093-1104`); birim dönüşümü yapılmaz.
+- Sonlu kapasite (yükü kaydıran hesap) DL-4'te yoktur (Z-2: "Sonlu kapasite ayrı iş"). Sözleşmede `evaluationMode` `Finite` değeri durur (`sandop-capacity.openapi.yaml:1072-1074`); DL-4'te `Finite` isteğinin ne olacağı D19-6'dır.
+
+### 26.3 MOD-0192'nin kendi verisi (AA-13)
+
+| Nesne (ad CT önerisi) | Anlam | Asgari alanlar (CT önerisi) |
+|---|---|---|
+| `CapacityResource` | Kaynak (ör. hat, iş merkezi) | `TenantId`, `LegalEntityId` (sunucu çözer), kod, ad, kapasite birimi (`uomId`); `EntityBase`, soft delete |
+| `ResourcePeriodCapacity` | Bir kaynağın bir dönemdeki kapasitesi | kaynak, dönem (D19-2), kapasite (`Decimal`, sıfır ya da pozitif) |
+| `ItemLoadFactor` | Bir kalemin bir kaynağa birim yükü | kalem (D19-3), kaynak, katsayı (`Decimal`, sıfır ya da pozitif) |
+
+- "Planlamacı girer" (AA-13) bir ekran, yazma komutları ve izin ister. Hiçbiri r1'de yoktur: altı SANDOP-CAPACITY işlemi kapasite verisi yazmaz (r1 §21). Yeni işlemler bir sözleşme sürümü ister; yeri D19-7'dir (atıf).
+- Yeni izin anahtarı, Gateway rotaları (integration-agent), sayfa ve eylem kaydı (§24) ve 7 dil metinleri gerekir. Adlar sözleşmeyle birlikte önerilir; r2 uydurmaz.
+- Form alan sayısı formlar yazılınca sayılır; 8 ve altıysa GoldenReferenceSlim (§23 ile aynı kabuk, `_LayoutTenantShell`).
+- Kiracı ve şirket kapsamı, çapraz kapsamda 404, soft delete, `Idempotency-Key` ve `X-Correlation-Id` kuralları r1'dekidir (§8, §12, §13).
+- Bu üç nesne talep miktarı taşımaz (r1 §2). Alan adları r1 §16 ikinci satırının yasak listesindeki adları (`DemandQuantity`, `ForecastSeries`, `Confidence`, `DemandConfidence`, `Quantity`, `Series`) kullanmaz.
+
+### 26.4 Değerlendirme nerede ve kimin adına çalışır
+
+- Ölçüldü: değerlendirme 202 ile kabul edilir ve sonucu arka plan yürütücüsü üretir (`CapacityEvaluationExecutor : BackgroundService`, `CapacityEvaluationExecutor.cs:5`; çitli kira tasarımı r1 §21). Yürütücünün kullanıcı token'ı yoktur; servis token'ı altyapısı da yoktur (MOD-0190 §26.3, G-4; atıf). Demand v2 satır okuması çağıranın token'ıyla ve `demand.plans.consume` ile yapılır (§25.2).
+- Bu yüzden yürütücü talep satırlarını kendisi okuyamaz. Seçenekler (D19-1):
+  - **(a) Gönderimde oku.** Değerlendirme isteği, çağıranın token'ıyla, revizyonun satırlarını sayfa sayfa okur, istenen kaynaklar için `(kaynak, dönem)` başına toplam yükü hesaplar ve değerlendirme kaydına yalnız bu türetilmiş yükü yazar; yürütücü yükü kapasiteyle karşılaştırır. Kalem miktarı saklanmaz. Okuma tam değilse (eksik sayfa, bütünlük hatası, üretici erişilemez) istek reddedilir ve değerlendirme açılmaz.
+  - **(b) Servis kimliğini bekle.** Yürütücü satırları servis kimliğiyle okur. Kimlik MDM / Auth işidir (MOD-0190 W-1 kapanış koşulu; Ali'nin tahmini Aralık 2026 ortası — tahmindir, taahhüt değildir).
+  - **(c) Eşzamanlı hesap.** 202 yerine 201: yayımlı işlem davranışını değiştirir, sözleşme sürümü ister; önerilmez.
+- **CT önerisi: (a).** Gerekçe: bugünkü 202, kira ve çit tasarımı ile r1'in "talep miktarı saklanmaz" kuralı korunur ve iş servis kimliğine bağlanmaz. Bedeli: gönderim isteği revizyonun satırlarını okur (sayfa başına en çok 500 satır, taslak `:398`); süre ölçülmedi (TN-C6). Saklanan yük talep miktarı değildir: katsayıyla çarpılmış kapasite yüküdür.
+
+### 26.5 Açık kararlar (D-19 ayrıntıları) — sahip: Beste
+
+| # | Soru (sade) | CT önerisi | Gerekçe / atıf |
+|---|---|---|---|
+| D19-1 | "Talep miktarları değerlendirme gönderilirken kullanıcının yetkisiyle mi okunsun, yoksa servis kimliği gelene kadar beklensin mi?" | Gönderimde oku, yalnız türetilmiş yükü sakla (§26.4 (a)). | §26.4. |
+| D19-2 | "Kapasite dönemi Demand v2'nin haftası mı olsun?" | Evet: dönem = revizyonun haftası (`weekNumber` 1–52, `weekStart`, `weekEnd`). Dönemin metin biçimi teknik tasarımdır (bugünkü fikstür `2027-W03` kullanır, `CapacityEvaluationExecutor.cs:13`). | Demand v2 satırları haftalıktır (taslak `:1093-1104`). Ay gibi başka bir dönem bir toplama kuralı ister. |
+| D19-3 | "Katsayı hangi 'kalem' için girilsin: Demand v2 satırının SKU'su mu, ürün (Item) mü?" | SKU (`skuId`). | Demand v2 satır anahtarı `skuId` + `warehouseId` + `weekNumber`'dır (taslak `:1096`). Ürün düzeyi bir SKU → ürün eşlemesi (MDM) ister. |
+| D19-4 | "Bir SKU'nun farklı depolardaki talebi aynı kaynağa toplanarak mı yüklensin?" | Evet; v1'de depo ayrımı yok, yük bütün depoların toplamıdır. Kaynak ile depo / tesis bağı sonraki iştir. | Satırlar depo başınadır (`warehouseId`); AA-13 depo anmaz. |
+| D19-5 | "Talep değeri bilinmeyen (`Missing` / `Unknown`) satır varsa ne olsun?" | Değerlendirme açılmaz ya da `Failed` biter; bilinmeyen değer sıfır sayılmaz. Bir SKU için bir kaynakta katsayı yoksa o SKU o kaynağı yüklemez (eksik veri değil, ilişki yok). | Taslakta `valueKind` `Known` / `Missing` / `Unknown`; miktar yalnız `Known`'da vardır (`:1105-1108`, `:1115-1118`). Sessiz sıfır yanlış bir "darboğaz yok" sonucu verir. Nedenin gösterimi: `CapacityEvaluation` şemasında hata nedeni alanı yok (`sandop-capacity.openapi.yaml:1102-1140`) → ortak sözleşme ek sürümü (atıf). |
+| D19-6 | "Sonlu kapasite ayrı iş olduğuna göre, DL-4'te biri `Finite` değerlendirme isterse ne olsun?" | Açık bir kodla reddedilir, sıfır yazma; sonsuz gibi hesaplanmaz. | Sözleşme `Finite` değerini taşır; bugün yalnız fikstür kâhini cevaplar. Ret kodu yayımlı değildir → ortak sözleşme ek sürümü (atıf). |
+| D19-7 | "Kaynak, dönem kapasitesi ve katsayı giriş işlemleri hangi sözleşmede yayımlansın?" | Ayrı, MOD-0192'ye ait bir sözleşme. | Bu veri yalnız MOD-0192'nindir (AA-13). SANDOP-CAPACITY'ye eklemek MOD-0190 ile ortak sürüm işidir (`x-owner`, `:15`; C-1 hattı, S-C; atıf); ayrı sözleşme ortak dosyaya dokunmaz. Karar sahip ve sözleşme sahiplerinindir. |
+| D19-8 | "Senaryodaki kapasite düzeltmesi (`adjustments`) girilen dönem kapasitesine eklensin mi; kısıt başvuruları (`constraintRefs`, SUPPLY-CONSTRAINTS) hesapta ne yapsın?" | Düzeltme eklenir: kullanılabilir kapasite = dönem kapasitesi + `availableCapacityDelta` (aynı kaynak, dönem ve birim). Temel kapasite artık MOD-0192 verisi olduğundan (AA-13) `constraintRefs` hesapta kullanılmaz. §22'deki Q292 kapısının "SUPPLY-CONSTRAINTS sözleşmesi var" koşulunun düşüp düşmediği ayrıca sorulur. | `adjustments` ve `constraintRefs` şeması §23.6 (`constraintRefs` zorunlu dizi, boş olabilir); kapı metni §22. |
+
+### 26.6 Kabul ölçütleri (DL-4, taslak)
+
+- [ ] **AC-CL01** Yük formülü: bilinen satırlar ve katsayılarla `yük(r, p)` = Σ miktar × katsayı; sonuç ondalık metin olarak beklenenle bayt bayt aynıdır; kayan nokta yoktur.
+- [ ] **AC-CL02** Sonsuz kapasite: yükün kapasiteyi aştığı her `(r, p)` için tek darboğaz satırı vardır ve `shortfall` = yük − kapasite'dir; yükün kapasiteye eşit ya da altında olduğu dönem için satır yoktur.
+- [ ] **AC-CL03** Kaydırma yok: iki dönemli örnekte ilk dönem aşar, ikinci dönemde boş kapasite vardır; ilk dönemin satırı fazlanın tamamını gösterir, ikinci dönem için satır yoktur ve ikinci dönemin yükü değişmez.
+- [ ] **AC-CL04** Kendi veri: kaynak, dönem kapasitesi ve katsayı izinli planlamacı tarafından girilir ve değiştirilir; başka kiracı ya da şirket 404; izinsiz istek 403 ve sıfır yazma; her yazma §27'deki denetim satırını bırakır; ekran metinleri 7 dilde; izinsiz kullanıcı sayfa iskeleti görmez (UAS-001).
+- [ ] **AC-CL05** (D19-1'e bağlı) Değerlendirme Demand v2 satırlarını yalnız çağıranın token'ıyla okur; eksik ya da doğrulanmamış okuma değerlendirme açmaz (sıfır yazma); kısmi yükle `Completed` bir değerlendirme yoktur.
+- [ ] **AC-CL06** Talep miktarı saklanmaz: yeni koleksiyonlar ve değerlendirme kaydı r1 §16 yasak listesindeki adları taşımaz; `CapacityIsolationTests` döngüsü yeni koleksiyonları da tarar.
+- [ ] **AC-CL07** (D19-5'e bağlı) `Missing` ya da `Unknown` satır sıfır sayılmaz.
+- [ ] **AC-CL08** (D19-6'ya bağlı) `Finite` isteği sonsuz gibi hesaplanmaz.
+- [ ] **AC-CL09** (D19-8'e bağlı) Senaryo düzeltmesi kullanılabilir kapasiteye karara göre yansır.
+
+### 26.7 Test beklentileri (DL-4)
+
+Her ölçüt için bir test ve sabotaj kanıtı: çarpma toplamaya çevrilir (AC-CL01 kırmızı); eşitlik darboğaz sayılır ya da `shortfall` işareti ters çevrilir (AC-CL02 kırmızı); fazla sonraki döneme eklenir (AC-CL03 kırmızı); kaynak ya da katsayı süzgecinden `TenantId` kaldırılır (AC-CL04 kırmızı); `Unknown` sıfır sayılır (AC-CL07 kırmızı); bir talep miktarı alanı saklanır (AC-CL06 kırmızı). Testler gerçek MongoDB işlemleriyle (süitin kendi replika kümesi) koşar, sahte depoyla değil. E5 kanıtı Gateway üzerinden gerçek Demand v2 okumasıdır. r1 CapacityPlans süiti ve yürütücünün kira / çit kanıtı (X01–X10, r1 §21) yeşil kalır.
+
+### 26.8 Teknik notlar (sahip sorusu değil)
+
+- **TN-C1** Çarpımın ölçeği ve yuvarlama kuralı teknik tasarımda yazılır ve AC-CL01 ile ölçülür.
+- **TN-C2** Ufuk ile hafta: CT önerisi, `weekStart` değeri `horizonStart`–`horizonEnd` aralığındaki hafta hesaba girer; teknik tasarımda teyit edilir.
+- **TN-C3** Okuyucu dikişi eşzamansızdır (bugün eşzamanlı `bool IsExact`, §25.1).
+- **TN-C4** Ek metni: yayımlı ek değerlendirmeyi fikstüre bağlar — "Terminal fixture-only Completed/Failed is not a general optimizer claim" ve fikstürle uyumsuz `resourceRefs` için 422 `INVALID_CONSTRAINT_REFERENCE` (`docs/analysis/contracts/sandop-capacity-semantics-v3.0.0.md:37`; kapsam sınırları `:55`). Gerçek hesapta 422'nin anlamı "MOD-0192 verisinde olmayan kaynak" olur. Ek metninin değişmesi ortak sözleşme ek sürümü işidir (atıf: MOD-0190 §26.7 C-1, S-C); o sürüm yayımlanmadan DL-4 "genel hesap" diye kabul edilemez.
+- **TN-C5** Fikstür kâhini `CAPACITY-EVAL-FIXTURE-192-01@1` yalnız `Testing` ortamında kalır (CT önerisi).
+- **TN-C6** Gönderimde bütün satırların okunma süresi ölçülmedi; teknik tasarımda gerçek boyutlu bir revizyonla ölçülür.
+
+### 26.9 Kapsam dışı ve kapılar
+
+Kapsam dışı: sonlu kapasite ve yük kaydırma (Z-2, ayrı iş); iyileştirici (optimizer); grafik; bütün dönemlerin yük tablosu (sözleşme yalnız darboğaz döndürür; gerekirse yeni alan → sözleşme sürümü); kaynak ile depo / tesis bağı; ürün düzeyi katsayı.
+
+Kapılar:
+
+- [ ] D19-1…D19-8 sahip kararları (Beste).
+- [ ] DL-3 kapıları (§25.5).
+- [ ] D19-7'nin sözleşmesi ve TN-C4'ün ek metni yayımlandı.
+- [ ] İzin anahtarı kaydı (platform sahibi), Gateway rotaları (integration-agent), §24 sayfa ve eylem güncellemesi.
+- [ ] Plan satırı kontrolü: yeni plan MVP'si ya da yetenek kimliği varsa takip paketi (Teslim dilimleri notu).
+- [ ] r2 bağımsız incelemesi (CT-APR-02) ve onay satırı (CT-APR-01).
+
+## 27. Audited Events
+
+Kural: `.antigravity/rules/audit-trail-standard.md` (AUD-001), module-pack-standard §10.1. Bu paketin ilk denetim tablosudur: geçiş kuralına göre yazma komutu ekleyen ilk iş (DL-4) modülün bütün yazma komutlarını kapsar. Servisin denetim altyapısı vardır: `tests/architecture/audit-ledger/Diten.SupplyChainService.md` `## İzler` tablosunda `supplychain-merkezi-iletim`, yol `b`, belirteç `ICentralAuditDeclaration`; kapasitenin üç komutu yazmasını merkezi kayıtla aynı Mongo işleminde yapar (aynı dosya, "İşlem bütünlüğü (K2)" notu; `CentralAuditTransaction.EnlistAsync`, `services/Diten.SupplyChainService/src/Diten.SupplyChainService.Persistence/Features/CapacityPlans/CapacityRepository.cs:93`, `:133`, `:169`).
+
+| Komut | Olay adı | Nesne (tür) | Yol | Önceki / sonraki ya da değişen alanlar | İstisna sınıfı + gerekçe |
+|---|---|---|---|---|---|
+| `CreateCapacityPlanCommand` (DL-1) | merkezi kayıt `Create` / `CapacityPlan` (modül `capacity-planning`); modül izi `capacity_audit` `Operation=createCapacityPlan`; yaşam döngüsü olayı `capacity.plan.created.v1` (Pending) | `CapacityPlan` | b | Sonraki: `Name`, ufuk, talep başvurusu (kimlik, sürüm, özet), `Status=Draft` | — |
+| `CreateCapacityScenarioCommand` (DL-1) | merkezi kayıt `Create` / `CapacityScenario`; modül izi `Operation=createCapacityScenario`; `capacity.scenario.created.v1` (Pending) | `CapacityScenario` | b | Sonraki: `Name`, kısıt başvuruları, düzeltmeler | — |
+| `EvaluateCapacityScenarioCommand` (DL-1; DL-4'te yük girdisi) | merkezi kayıt `Execute` / `CapacityEvaluation`; modül izi `Operation=evaluateCapacityScenario` | `CapacityEvaluation` | b | Sonraki: `Status=Accepted`, `evaluationMode`, `resourceRefs`; DL-4'te (D19-1 (a) seçilirse) türetilmiş yükün varlığı ve okunan revizyonun kimliği ve sürümü | — |
+| Kaynak oluştur / güncelle (DL-4; adlar CT önerisi `CreateCapacityResourceCommand`, `UpdateCapacityResourceCommand`) | merkezi kayıt `Create` ya da `Update` / `CapacityResource` | `CapacityResource` | b | Önceki / sonraki: kod, ad, kapasite birimi | — |
+| Dönem kapasitesi gir (DL-4; ad CT önerisi `SetResourcePeriodCapacityCommand`) | merkezi kayıt `Create` (ilk giriş) ya da `Update` / `ResourcePeriodCapacity` | `ResourcePeriodCapacity` | b | Önceki / sonraki: kaynak, dönem, kapasite | — |
+| Katsayı gir (DL-4; ad CT önerisi `SetItemLoadFactorCommand`) | merkezi kayıt `Create` (ilk giriş) ya da `Update` / `ItemLoadFactor` | `ItemLoadFactor` | b | Önceki / sonraki: kalem, kaynak, katsayı | — |
+
+- Komutlar K2 sınıfında değildir: kimlik, yetki, kiracı durumu, GxP ya da KVKK özel nitelikli veri değiştirmezler.
+- Kayda yazılmayan alanlar: token ve `Authorization` başlığı; Demand v2 satırları ve miktarları (r1 §2).
+- Tekrar (idempotent replay), ret ve geri alınan işlem kayıt bırakmaz (r1; merkezi kayıt yalnız başarılı komutta).
+- Değerlendirmenin sonlandırılması bir komut değildir: arka plan yürütücüsü `capacity_audit` `Operation=terminalCapacityEvaluation` satırını ve `capacity.evaluation.completed.v1` Pending olayını tek işlemde yazar (`services/Diten.SupplyChainService/src/Diten.SupplyChainService.Persistence/Features/CapacityPlans/CapacityLeaseStore.cs:96`, `:101`); `CapacityLeaseStore` merkezi bildirim denetiminin dışında adıyla durur (denetim defteri, "İşlem bütünlüğü (K2)" notu). r2 bunu değiştirmez.
+- DL-4 komut adları, olay türleri ve alan listesi sözleşme (D19-7) ile kesinleşir; bu tabloda olmayan bir DL-4 yazma komutu yazılamaz. Silme (soft delete) komutu r2'de önerilmez; gerekirse önce bu tabloya ve bir sahip kararına girer.
+
+## 28. Değişiklik günlüğü
+
+| Revizyon | Tarih | Metin | Değişiklik |
+|---|---|---|---|
+| r1 | 2026-09-15 … 2026-10-19 | commit `8fd22ddaa`, LF sha256 `8d8769d4d3ed5da338f35195cfdf028427fa1c39897f4bc85e74984f1786bdc8` | Yalıtılmış çekirdek (§§1–22), kiracı ekranı (§23), kendini kaydetme (§24) ve sahip kararlarıyla uygulanmış yamalar; kayıtlar §§21–24'te. Numarasızdı; r1 adı r2'de verildi. |
+| r2 | 2026-12-03 | bu commit | D-18 (DL-3, §25; sahip kararı yok, D18-1…D18-5 açık) ve D-19 (DL-4, §26; Z-2 ve AA-13, D19-1…D19-8 açık); ilk `Teslim dilimleri` tablosu; §27 Audited Events; bu günlük; künyede `revision`. r1 metni değişmedi. Kod izni yok. |
