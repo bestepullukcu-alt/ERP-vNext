@@ -6,7 +6,7 @@ service: Diten.AuthService
 shell: none
 golden_reference: none
 entity_base: GlobalEntityBase
-status: draft
+status: ready-for-dev
 owner: auth-owner
 branch: chore/ct/auth-ct-01
 started: 2026-12-03
@@ -16,9 +16,9 @@ parent_module: MOD-0033
 consumers: MOD-0140 (receiver, Diten.ProcurementService) / Diten.SupplyChainService (MOD-0148)
 ---
 
-# MOD-0033-FU04 — Trusted Supplier Eligibility Consumer Audience (rev 3.1)
+# MOD-0033-FU04 — Trusted Supplier Eligibility Consumer Audience (rev 3.2)
 
-> **Draft rev 3.1, not approved.** `status: draft`. No code may be written from this text. Code needs: the owner's own word
+> **Rev 3.2, not approved until its CT-APR-01 row is on main.** `status: ready-for-dev`. No code may be written from this text before that. Code needs: the owner's own word
 > «onayla» on a revision of this file, an independent review (CT-APR-02) of its hash, a CT-APR-01 approval row on main,
 > the registry row (K-7) on main before that row, and FU03 DL-1 on main (K-4).
 > Nothing here authorizes a credential, secret, tenant grant, configuration, data change, service start, push or PR.
@@ -38,6 +38,11 @@ consumers: MOD-0140 (receiver, Diten.ProcurementService) / Diten.SupplyChainServ
 > `services/Diten.SupplyChainService/**`, closing the ÖNEMLİ finding F-1 of the rev 3 review
 > `docs/records/reviews/MOD-0033-FU04/2026-12-03-d17ed3ed.md` (KOŞULLU; F-1 ÖNEMLİ, F-2…F-3 DÜŞÜK). Nothing else changed;
 > the DÜŞÜK findings go to the approval note. Closure table: "Review closure (rev 3.1)" at the end.
+> rev 3.1 = sha256 `d04048dc39270f47c54777eb5e532f57d1525f5b209e6ac2d914fe37df319758` (commit `0ab8b38dc`), review
+> `docs/records/reviews/MOD-0033-FU04/2026-12-03-d04048dc.md` UYGUN; owner «Onayla» (decision record 04).
+> **rev 3.2** (CT edit, wording fix) changes only the front matter `status: draft` → `ready-for-dev` and this banner's
+> first sentence, because `pack_approval.py` (S-49) says an approval row of a `draft` pack does not authorize code.
+> Nothing else changed; the eight acceptance conditions of record 04 apply unchanged.
 >
 > **Authority.** `AGENTS.md` §1 (authority order) and §7 (approved pack before code; DCP-002), then the owner decision
 > record `docs/records/decisions/2026-12/mod-0033-fu04-decisions-01.md` (commit `ea19c2b45`). Decision 1 (`:20`): a
