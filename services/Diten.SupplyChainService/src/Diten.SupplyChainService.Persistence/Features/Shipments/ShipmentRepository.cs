@@ -73,7 +73,6 @@ public sealed class ShipmentRepository(IMongoDatabase db, IShipmentCommitProbe p
      string operation, string fingerprint, Guid correlationId, CancellationToken ct)
     {
         if (receipt["Fingerprint"].AsString != fingerprint) return new ShipmentMutationResult(null, false, 409, "IDEMPOTENCY_KEY_REUSED");
-        if (receipt["CorrelationId"].AsString != correlationId.ToString()) return new ShipmentMutationResult(null, false, 400, "INVALID_REQUEST");
         var shipmentFilter = scopeFilter & Builders<Shipment>.Filter.Eq(x => x.Id, Guid.Parse(receipt["ShipmentId"].AsString));
         var visible = session is null ? await _shipments.Find(shipmentFilter).AnyAsync(ct) : await _shipments.Find(session, shipmentFilter).AnyAsync(ct);
         if (!visible) return new ShipmentMutationResult(null, false, 404, "SHIPMENT_NOT_FOUND");
