@@ -7,7 +7,8 @@
 <!--
   MOD-0147 Supplier Performance & Risk — D-17 tedarikçi karnesi mockup'ı (merkez CT, 2026-12-03, NN-8).
   BRIEF: BRIEF-MOD-0147-supplier-scorecard.md (aynı klasör). Tek dosya, harici kaynak yok, KURGUSAL veri.
-  Mockup paket kurallarını geçersiz kılmaz; çelişki BRIEF §10 açık sorulardadır.
+  Mockup paket kurallarını geçersiz kılmaz. BRIEF §10 Q-1…Q-13 KARARLANDI (OO-1…OO-13, ct-owner-decisions-2026-12-03-10.md);
+  sözleşme/servis eki isteyen öğeler "E-n" rozetiyle işaretli (BRIEF §11, D-17 paket revizyonu).
   Tema belirteçleri: execution/domains/commercial-suite/work-packs/mockups/visit-workspace/decoded/00-tema.css (Vuexy tabanlı kiracı kabuğu).
 -->
 <style>
@@ -69,11 +70,16 @@ td.n,th.n{text-align:end;font-variant-numeric:tabular-nums}
 .sub{font-size:12px;color:var(--mu)}
 .bdg{display:inline-block;padding:2px 9px;border-radius:4px;font-size:12px;font-weight:600;white-space:nowrap}
 .b-LOW{background:var(--okb);color:var(--ok)}.b-MEDIUM{background:var(--wab);color:var(--wa)}.b-HIGH{background:var(--orb);color:var(--or)}.b-CRITICAL{background:var(--dab);color:var(--da)}
-.b-DRAFT{background:var(--seb);color:var(--se)}.b-PUBLISHED{background:var(--inb);color:var(--in)}
+.b-DRAFT{background:var(--seb);color:var(--se)}.b-PUBLISHED{background:var(--inb);color:var(--in)}.b-CANCELLED{background:var(--dab);color:var(--da)}
+.prev{border:1px dashed var(--pbd);border-radius:8px;padding:10px 14px;margin:10px 0;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.prev .pv{font-size:24px;font-weight:700;color:var(--h)}
+.tag{display:inline-block;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;border:1px solid var(--pbd);color:var(--pt);border-radius:3px;padding:0 6px}
+.mi.sub2{padding-inline-start:30px;font-size:13.5px}
 .pager{display:flex;align-items:center;gap:8px;justify-content:space-between;padding:12px 20px;font-size:13px;flex-wrap:wrap}
 .note{border-inline-start:3px solid var(--in);background:var(--inb);color:var(--h);padding:10px 14px;border-radius:6px;font-size:13px;margin:10px 0}
 .note.w{border-color:var(--wa);background:var(--wab)}.note.e{border-color:var(--da);background:var(--dab)}
-.q{display:inline-block;font-size:11px;font-weight:700;color:#fff;background:#b27800;border-radius:3px;padding:0 5px;margin-inline-start:4px;vertical-align:1px;cursor:help}
+/* .q = sözleşme/servis eki rozeti (E-n, BRIEF §11) — ürünün parçası değildir */
+.q{display:inline-block;font-size:11px;font-weight:700;color:#fff;background:#028aa6;border-radius:3px;padding:0 5px;margin-inline-start:4px;vertical-align:1px;cursor:help}
 .grid2{display:grid;grid-template-columns:2fr 1fr;gap:20px}
 .big{font-size:44px;font-weight:700;color:var(--h);line-height:1}
 .dl{display:grid;grid-template-columns:max-content 1fr;gap:6px 16px;font-size:13.5px}.dl dt{color:var(--mu)}.dl dd{margin:0;color:var(--h)}
@@ -115,6 +121,8 @@ td.n,th.n{text-align:end;font-variant-numeric:tabular-nums}
   <label><input type="checkbox" id="pRead" checked> .read</label>
   <label><input type="checkbox" id="pEval" checked> .evaluate</label>
   <label><input type="checkbox" id="pPub" checked> .publish</label>
+  <label title="OO-13: procurement.suppliers.eligibility.read"><input type="checkbox" id="pElig" checked> uygunluk okuma</label>
+  <label title="OO-13: mdm.legal-entities.read"><input type="checkbox" id="pLe" checked> şirket okuma</label>
   <span>Liste durumu:
     <select id="ds"><option value="ok">Veri var</option><option value="empty">Boş</option><option value="loading">Yükleniyor</option><option value="error">Hata (503)</option></select></span>
   <span>Oluşturma yanıtı:
@@ -131,18 +139,18 @@ td.n,th.n{text-align:end;font-variant-numeric:tabular-nums}
   <span>Gönderim yanıtı:
     <select id="sr"><option value="200">200 Yayınlandı</option><option value="409">409 VERSION_CONFLICT</option><option value="422">422 yaşam döngüsü</option></select></span>
   <a style="color:#a3aaf5" data-go="states">Durum örnekleri →</a>
-  <span style="opacity:.7">Kurgusal veri · <span class="q" style="background:#b27800">Q-n</span> = BRIEF §10 açık soru</span>
+  <span style="opacity:.7">Kurgusal veri · Q-1…Q-13 kararlandı (OO-1…OO-13) · <span class="q">E-n</span> = sözleşme/servis eki (BRIEF §11)</span>
 </div>
 
 <div class="shell">
-  <!-- ===== SOL MENÜ (dinamik menü; grup adı Q-11) ===== -->
+  <!-- ===== SOL MENÜ (dinamik menü; OO-11: Satın Alma → Tedarikçiler, iki ayrı sayfa) ===== -->
   <aside class="side" aria-label="Menü">
     <div class="brand"><i></i>Diten</div>
     <div class="mi"><span class="d"></span>Pano</div>
-    <div class="mh">Satın Alma <span class="q" title="Q-11: menü grubu (Satın Alma mı, Tedarik Zinciri mi?)">Q-11</span></div>
+    <div class="mh">Satın Alma</div>
     <div class="mi"><span class="d"></span>Tedarikçiler</div>
-    <div class="mi menu-read" data-go="scorecards" id="m-sc"><span class="d"></span>Tedarikçi Karneleri</div>
-    <div class="mi menu-read" data-go="evaluations" id="m-ev"><span class="d"></span>Tedarikçi Değerlendirmeleri</div>
+    <div class="mi sub2 menu-read" data-go="scorecards" id="m-sc"><span class="d"></span>Tedarikçi Karneleri</div>
+    <div class="mi sub2 menu-read" data-go="evaluations" id="m-ev"><span class="d"></span>Tedarikçi Değerlendirmeleri</div>
     <div class="mh">Depo</div>
     <div class="mi"><span class="d"></span>Stok Defteri</div>
   </aside>
@@ -178,9 +186,9 @@ td.n,th.n{text-align:end;font-variant-numeric:tabular-nums}
     <div class="fld" style="margin-bottom:14px">
       <label for="fSup">Tedarikçi *</label>
       <select id="fSup"></select>
-      <div class="hint">Yalnız kanonik SUP- kodu (ya da ana kayıt kimliği). Eski tedarikçi kodu kullanılamaz.
-        <span class="q" title="Q-1: seçici hangi MOD-0140 okumasından beslenir?">Q-1</span>
-        <span class="q" title="Q-2: tedarikçi adı MOD-0140'tan okunarak mı gösterilir?">Q-2</span></div>
+      <div class="hint">Tüm tedarikçiler (Aktif, Askıda, Engelli, Pasif) seçilebilir; durum yalnız bilgi içindir. Yalnız kanonik SUP- kodu;
+        eski tedarikçi kodu kullanılamaz. Ad Tedarikçi kaydından okunur, değerlendirmeye kopyalanmaz.</div>
+      <div class="hint" id="supStHint"></div>
     </div>
     <div class="fld" style="margin-bottom:14px">
       <label for="fPer">Dönem (ay) *</label>
@@ -193,11 +201,10 @@ td.n,th.n{text-align:end;font-variant-numeric:tabular-nums}
     <div class="fld" style="margin-bottom:10px">
       <label for="fNotes">Not</label>
       <textarea id="fNotes" rows="3" maxlength="2000" placeholder="İsteğe bağlı (en çok 2000 karakter)"></textarea>
-      <div class="hint">Kişisel veri yazmayın. <span class="q" title="Q-7: not, değerlendirme yanıtında dönmüyor">Q-7</span></div>
+      <div class="hint">Kişisel veri yazmayın. Not, değerlendirme detayında okunur.</div>
     </div>
-    <div class="note">Puan ve risk bandını sunucu hesaplar; taslak oluşunca görünür. <span class="q" title="Q-9: istemci önizlemesi olsun mu?">Q-9</span></div>
-    <div class="note w">Oluşturma, tedarikçinin bu şirketle ilişkisini Tedarikçi servisinden okur. Rolünüzde ayrıca tedarikçi uygunluk okuma ve
-      şirket okuma izinleri olmalıdır. <span class="q" title="Q-13: ön denetim mi, yalnız hata mı?">Q-13</span></div>
+    <div class="prev" id="prevBox" aria-live="polite"></div>
+    <div class="note">Oluşturma, tedarikçinin bu şirketle ilişkisini Tedarikçi servisinden okur.</div>
   </div>
   <div class="ft"><span class="sub" id="ftMsg" style="margin-inline-end:auto"></span>
     <button class="btn o" data-close>Vazgeç</button><button class="btn p" id="btnCreate">Oluştur</button></div>
@@ -210,8 +217,11 @@ td.n,th.n{text-align:end;font-variant-numeric:tabular-nums}
     <div class="bd">
       <div id="mdErr"></div>
       <p style="margin-top:0;color:var(--h)">Gönderince karne yayınlanır ve <b>değiştirilemez</b>. Düzeltme ya da iptal yolu yoktur.</p>
+      <div class="fld" style="margin-bottom:12px"><label for="fSubAt">Gönderim tarihi ve saati *</label>
+        <input type="datetime-local" id="fSubAt">
+        <div class="hint">Sizin saat diliminizde; UTC olarak kaydedilir. Varsayılan, alt/üst sınır ve gelecek tarih kuralı paket revizyonunda belirlenecek <span class="q" title="E-6: submittedAt kuralları paketle hizalanacak (OO-8)">E-6</span></div>
+        <div class="err" id="subAtErr"></div></div>
       <div class="fld"><label for="fCom">Açıklama</label><textarea id="fCom" rows="3" maxlength="1000" placeholder="İsteğe bağlı (en çok 1000 karakter)"></textarea></div>
-      <div class="hint sub" style="margin-top:6px">Gönderim zamanı otomatik yazılır. <span class="q" title="Q-8: submittedAt">Q-8</span></div>
     </div>
     <div class="ft"><button class="btn o" data-mclose>Vazgeç</button><button class="btn p" id="btnSubmit">Gönder ve yayınla</button></div>
   </div>
@@ -240,17 +250,22 @@ td.n,th.n{text-align:end;font-variant-numeric:tabular-nums}
 
 <script>
 /* ---------- Kurgusal veri (KURGUSAL; gerçek tedarikçi değil) ---------- */
-const SUP = { // ad: MOD-0140 Supplier.name okuması (Q-2), saklanmaz
+const SUP = { // ad: MOD-0140 Supplier.name okuması (OO-2), saklanmaz
   'SUP-2001':'Anadolu Ambalaj San. A.Ş.','SUP-2002':'Ege Cam Şişe Ltd.','SUP-2003':'Marmara Etiket Matbaa A.Ş.',
   'SUP-2004':'Kuzey Soğuk Zincir Lojistik A.Ş.','SUP-2005':'Delta Hammadde Kimya Ltd.','SUP-2006':'Orta Toros Karton San.',
-  'SUP-2007':'Batı Laboratuvar Malz. A.Ş.' };
+  'SUP-2007':'Batı Laboratuvar Malz. A.Ş.','SUP-2008':'Güney Kapak Plastik Ltd.' };
+// OO-1: tam liste (listSuppliers); durum yalnız etiket, seçimi engellemez (KURGUSAL durumlar)
+const SUPST = {'SUP-2001':'Active','SUP-2002':'Active','SUP-2003':'Active','SUP-2004':'OnHold','SUP-2005':'Active','SUP-2006':'Blocked','SUP-2007':'Active','SUP-2008':'Inactive'};
+const SUPSTN = {Active:'Aktif',OnHold:'Askıda',Blocked:'Engelli',Inactive:'Pasif'};
+const supOpt=(k,sel)=>`<option ${sel?'selected':''} value="${k}">${k} — ${SUP[k]} · ${SUPSTN[SUPST[k]]}</option>`;
 const METRICS = [
   {c:'OTD',n:'Zamanında teslim',f:'Söz verilen tarihte ya da önce (en çok 3 gün erken) alınan teslim satırı ÷ teslim satırı × 100'},
   {c:'QTY_ACC',n:'Miktar doğruluğu',f:'Alınan miktarı sipariş miktarının ±%2 içinde olan teslim satırı ÷ teslim satırı × 100'},
   {c:'QUAL_ACC',n:'Kalite kabul oranı',f:'Kabul edilen miktar ÷ muayene edilen miktar × 100'},
   {c:'INV_MATCH',n:'Fatura eşleşme oranı',f:'İstisnasız 3\'lü eşleşen fatura ÷ fatura × 100'} ];
 const BAND = {LOW:'Düşük',MEDIUM:'Orta',HIGH:'Yüksek',CRITICAL:'Kritik'};
-const STAT = {DRAFT:'Taslak',PUBLISHED:'Yayınlandı'};
+const STAT = {DRAFT:'Taslak',PUBLISHED:'Yayınlandı',CANCELLED:'İptal edildi'}; // OO-5: CANCELLED süzgeçte görünür (v1 üretmez)
+const POLICY = 'supplier-score-policy/1'; // OO-6: sözleşme alanından okunur (E-3); mockup verisi
 const MONTHS=['Ocak','Şubat','Mart','Nisan','Mayıs','Haziran','Temmuz','Ağustos','Eylül','Ekim','Kasım','Aralık'];
 
 /* Sunucu hesabının taklidi (paket §0.0): Σ(v×25)/Σ25, tek bölme, yarıya-çift 2 ondalık; bant bölmeden, yuvarlanmamış değerden. */
@@ -267,7 +282,7 @@ function ev(id,sup,ym,m,status,ver,pub,scId){
   const [y,mo]=ym.split('-').map(Number); const last=new Date(Date.UTC(y,mo,0)).getUTCDate();
   const metrics=Object.entries(m).map(([c,v])=>({metricCode:c,score:v,weight:'25'}));
   const r=score(metrics.map(x=>x.score));
-  return {evaluationId:id,supplierId:sup,periodStart:`${ym}-01`,periodEnd:`${ym}-${last}`,status,metrics,overallScore:r.overall,riskLevel:r.band,version:ver,publishedAt:pub,scorecardId:scId,le:'le1'};
+  return {evaluationId:id,supplierId:sup,periodStart:`${ym}-01`,periodEnd:`${ym}-${last}`,status,metrics,overallScore:r.overall,riskLevel:r.band,version:ver,publishedAt:pub,submittedAt:pub,scorecardId:scId,policy:pub?POLICY:null,notes:null,comment:null,le:'le1'};
 }
 let EV = [
   ev('7f3c9a12-0b4e','SUP-2001','2026-10',{OTD:'90',QTY_ACC:'80',QUAL_ACC:'100',INV_MATCH:'70'},'PUBLISHED',2,'2026-11-03T09:12:00Z','c1a0e5d7-11f2'),
@@ -281,10 +296,22 @@ let EV = [
   ev('1a2b3c4d-5e6f','SUP-2007','2026-11',{OTD:'88',QTY_ACC:'92',QUAL_ACC:'95',INV_MATCH:'85'},'DRAFT',1,null,null),
 ];
 EV.push(Object.assign(ev('b1b2b3b4-c5c6','SUP-2003','2026-10',{OTD:'70',QTY_ACC:'85',QUAL_ACC:'90',INV_MATCH:'80'},'PUBLISHED',2,'2026-11-06T09:00:00Z','aa11bb22-cc33'),{le:'le2'}));
+EV.push(ev('3c4d5e6f-7a8b','SUP-2001','2026-08',{OTD:'86',QTY_ACC:'91',QUAL_ACC:'97',INV_MATCH:'88'},'PUBLISHED',2,'2026-09-04T08:30:00Z','5f6e7d8c-9b0a'));
+// OO-7: not ve gönderim açıklaması yanıtta döner (E-4) — KURGUSAL metin
+Object.assign(EV[0],{notes:'Ekim teslimlerinde iki parti geç geldi; kalite kabulü tam.',comment:'Satın alma müdürü onayıyla yayınlandı.'});
+Object.assign(EV[7],{notes:'Kalite muayenesi bu ay yapılmadı; QUAL_ACC girilmedi.'});
 
 /* ---------- yardımcılar ---------- */
 const $=s=>document.querySelector(s);
-const perm=()=>({read:$('#pRead').checked,evaluate:$('#pEval').checked,publish:$('#pPub').checked});
+const perm=()=>({read:$('#pRead').checked,evaluate:$('#pEval').checked,publish:$('#pPub').checked,elig:$('#pElig').checked,leRead:$('#pLe').checked});
+const canCreate=p=>p.evaluate&&p.elig&&p.leRead; // OO-13: ek iki okuma izni yoksa "Yeni değerlendirme" hiç çizilmez
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function pager(st,total,key){ // OO-3: standart DataTable, sunucu tarafı sayfalama + sunucu tarafı CSV dışa aktarma
+  const ps=(window._ps||{})[key]||50, pages=Math.max(1,Math.ceil(total/ps));
+  return `<div class="pager"><span>${st?'':`Toplam ${total} kayıt · Sayfa 1 / ${pages}`}</span>
+    <span style="display:inline-flex;gap:8px;align-items:center">Sayfa boyutu <select class="icb" data-ps="${key}" style="padding:3px">${[50,100,200].map(n=>`<option ${n===ps?'selected':''}>${n}</option>`).join('')}</select>
+    <button class="btn o s" disabled aria-label="Önceki sayfa">‹</button><button class="btn o s" ${pages>1?'':'disabled'} aria-label="Sonraki sayfa">›</button></span></div>`;
+}
 const num=s=>s.replace('.',',');
 const per=e=>{const [y,m]=e.periodStart.split('-');return `${MONTHS[+m-1]} ${y}`;};
 const dt=iso=>{const d=new Date(iso);return d.toLocaleDateString('tr-TR')+' '+d.toLocaleTimeString('tr-TR',{hour:'2-digit',minute:'2-digit'});};
@@ -323,7 +350,6 @@ function vScorecards(){
     .filter(e=>!fs.from||e.periodStart>=fs.from).filter(e=>!fs.to||e.periodEnd<=fs.to)
     .sort((a,b)=>b.periodStart.localeCompare(a.periodStart)||a.supplierId.localeCompare(b.supplierId));
   const st=listState(8); if($('#ds').value==='empty') rows=[];
-  const cnt=b=>rows.filter(r=>r.riskLevel===b).length;
   const body = st || (rows.length? rows.map(e=>`<tr>
       <td>${supCell(e.supplierId)}</td><td>${per(e)}</td>
       <td class="n"><b style="color:var(--h)">${num(e.overallScore)}</b></td><td>${band(e.riskLevel)}</td>
@@ -331,22 +357,20 @@ function vScorecards(){
       <td><span class="code sub">${e.scorecardId}</span></td>
       <td><a data-go="scorecard" data-id="${e.evaluationId}">Aç</a></td></tr>`).join('')
     : emptyRow(8,'Bu şirkette henüz yayınlanmış karne yok.', p.evaluate?`<p><a data-go="evaluations">Değerlendirmelere git</a></p>`:''));
-  return `<div class="crumb">Satın Alma / Tedarikçi Karneleri</div>
-  <div class="ph"><h1>Tedarikçi Karneleri</h1><span class="sp"></span></div>
-  <div class="kpis">
-    <div class="kpi"><div class="v">${st?'—':rows.length}</div><div class="l">Yayınlanmış karne <span class="q" title="Q-4: kartlar yalnız dönen listeden sayılır">Q-4</span></div></div>
-    ${['LOW','MEDIUM','HIGH','CRITICAL'].map(b=>`<div class="kpi"><div class="v">${st?'—':cnt(b)}</div><div class="l">${band(b)}</div></div>`).join('')}
-  </div>
+  return `<div class="crumb">Satın Alma / Tedarikçiler / Tedarikçi Karneleri</div>
+  <div class="ph"><h1>Tedarikçi Karneleri</h1><span class="sp"></span>
+    <button class="btn o" data-export="scorecards">Dışa aktar (CSV) <span class="q" title="E-2: sunucu tarafı CSV dışa aktarma ucu (OO-3, BL-452 emsali)">E-2</span></button></div>
   <div class="card"><div class="hd"><h3>Süzgeçler</h3></div><div class="bd"><div class="filters">
-    <div class="fld"><label>Tedarikçi</label><select id="fsSup"><option value="">Tümü</option>${Object.keys(SUP).map(k=>`<option ${fs.sup===k?'selected':''} value="${k}">${k} — ${SUP[k]}</option>`).join('')}</select></div>
+    <div class="fld"><label>Tedarikçi</label><select id="fsSup"><option value="">Tümü</option>${Object.keys(SUP).map(k=>supOpt(k,fs.sup===k)).join('')}</select></div>
     <div class="fld"><label>Dönem başlangıç</label><input type="date" id="fsFrom" value="${fs.from}"></div>
     <div class="fld"><label>Dönem bitiş</label><input type="date" id="fsTo" value="${fs.to}"></div>
     <div class="fld"><label>Risk bandı</label><select id="fsBand"><option value="">Tümü</option>${Object.keys(BAND).map(b=>`<option ${fs.band===b?'selected':''} value="${b}">${BAND[b]}</option>`).join('')}</select></div>
   </div></div></div>
   <div class="card"><div class="hd"><h3>Karneler</h3><span class="sub">Karneler yayınlandıktan sonra değiştirilemez.</span></div>
-    <div class="tw"><table><thead><tr><th>Tedarikçi <span class="q" title="Q-2: ad MOD-0140 okuması">Q-2</span></th><th>Dönem</th><th class="n">Genel puan</th><th>Risk bandı</th><th class="n">Metrik</th><th>Yayın zamanı</th><th>Karne no</th><th></th></tr></thead>
+    <div class="tw"><table><thead><tr><th>Tedarikçi</th><th>Dönem</th><th class="n">Genel puan</th><th>Risk bandı</th><th class="n">Metrik</th><th>Yayın zamanı</th><th>Karne no</th><th></th></tr></thead>
     <tbody>${body}</tbody></table></div>
-    <div class="pager"><span>${st?'':`Toplam ${rows.length} kayıt`}</span><span class="sub">Sayfalama sözleşmede yok <span class="q" title="Q-3: listSupplierScorecards page/pageSize taşımaz">Q-3</span></span></div>
+    ${pager(st,rows.length,'sc')}
+    <div class="sub" style="padding:0 20px 12px">Sunucu tarafı sayfalama <span class="q" title="E-1: listSupplierScorecards page/pageSize (OO-3)">E-1</span></div>
   </div>`;
 }
 
@@ -372,19 +396,28 @@ function scoreBox(e){
 function vScorecard(id){
   const p=perm(); if(!p.read) return uas();
   const e=EV.find(x=>x.evaluationId===id&&x.status==='PUBLISHED'&&x.le===le()); if(!e) return notFound();
+  // OO-12 (a): aynı tedarikçinin önceki dönem karneleri — var olan liste ucu + supplierId süzgeci, yeni uç yok
+  const prev=EV.filter(x=>x.status==='PUBLISHED'&&x.le===le()&&x.supplierId===e.supplierId&&x.evaluationId!==e.evaluationId)
+    .sort((a,b)=>b.periodStart.localeCompare(a.periodStart));
   return `<div class="crumb"><a data-go="scorecards">Tedarikçi Karneleri</a> / ${e.supplierId} · ${per(e)}</div>
   <div class="ph"><div><h1>${SUP[e.supplierId]||e.supplierId}</h1><div class="sub"><span class="code">${e.supplierId}</span> · ${per(e)} (${e.periodStart} – ${e.periodEnd})</div></div>
-    <span class="sp"></span>${stat('PUBLISHED')}</div>
+    <span class="sp"></span>${stat('PUBLISHED')}
+    <button class="btn o" data-go="evaluation" data-id="${e.evaluationId}">Kaynak değerlendirmeyi aç</button></div>
   <div class="grid2"><div>
     <div class="card"><div class="hd"><h3>Metrikler</h3></div>${metricTable(e)}</div>
-    <div class="note">Yayınlanmış karne değiştirilemez; sonraki politika değişiklikleri bu karneyi yeniden yazmaz.
-      <span class="q" title="Q-6: politika sürümü sözleşmede yok">Q-6</span></div>
+    <div class="note">Yayınlanmış karne değiştirilemez; sonraki politika değişiklikleri bu karneyi yeniden yazmaz.</div>
+    <div class="card"><div class="hd"><h3>Bu tedarikçinin önceki dönem karneleri</h3></div>
+      ${prev.length?`<div class="tw"><table><thead><tr><th>Dönem</th><th class="n">Genel puan</th><th>Risk bandı</th><th>Yayın zamanı</th><th></th></tr></thead><tbody>
+      ${prev.map(x=>`<tr><td>${per(x)}</td><td class="n"><b style="color:var(--h)">${num(x.overallScore)}</b></td><td>${band(x.riskLevel)}</td><td>${dt(x.publishedAt)}</td>
+        <td><a data-go="scorecard" data-id="${x.evaluationId}">Aç</a></td></tr>`).join('')}</tbody></table></div>`
+      :`<div class="bd sub">Bu tedarikçinin başka yayınlanmış karnesi yok.</div>`}</div>
   </div><div>
     ${scoreBox(e)}
     <div class="card"><div class="hd"><h3>Kayıt</h3></div><div class="bd"><dl class="dl">
       <dt>Karne no</dt><dd class="code">${e.scorecardId}</dd>
       <dt>Yayın zamanı</dt><dd>${dt(e.publishedAt)}</dd>
-      <dt>Değerlendirme</dt><dd><a data-go="evaluation" data-id="${e.evaluationId}" class="code">${e.evaluationId}</a></dd>
+      <dt>Puanlama politikası</dt><dd><span class="code">${e.policy}</span> <span class="q" title="E-3: SupplierScorecard yanıtına politika sürümü alanı (OO-6)">E-3</span></dd>
+      <dt>Kaynak değerlendirme</dt><dd><a data-go="evaluation" data-id="${e.evaluationId}" class="code">${e.evaluationId}</a></dd>
     </dl></div></div>
   </div></div>`;
 }
@@ -403,21 +436,21 @@ function vEvaluations(){
       <td class="n"><b style="color:var(--h)">${num(e.overallScore)}</b></td><td>${band(e.riskLevel)}</td><td class="n">${e.version}</td>
       <td style="white-space:nowrap"><a data-go="evaluation" data-id="${e.evaluationId}">Aç</a>
         ${e.status==='DRAFT'&&p.publish?` · <a data-submit="${e.evaluationId}">Gönder</a>`:''}</td></tr>`).join('')
-    : emptyRow(8,'Bu şirkette henüz değerlendirme yok.', p.evaluate?`<p><a data-new>Yeni değerlendirme oluşturun</a></p>`:''));
-  return `<div class="crumb">Satın Alma / Tedarikçi Değerlendirmeleri</div>
+    : emptyRow(8,'Bu şirkette henüz değerlendirme yok.', canCreate(p)?`<p><a data-new>Yeni değerlendirme oluşturun</a></p>`:''));
+  return `<div class="crumb">Satın Alma / Tedarikçiler / Tedarikçi Değerlendirmeleri</div>
   <div class="ph"><h1>Tedarikçi Değerlendirmeleri</h1><span class="sp"></span>
-    ${p.evaluate?`<button class="btn p" data-new>+ Yeni değerlendirme</button>`:''}</div>
+    <button class="btn o" data-export="evaluations">Dışa aktar (CSV) <span class="q" title="E-2 önerisi: OO-3 yalnız karne listesini anar; değerlendirme listesi için Beste teyidi gerekir (BRIEF §10 R-1)">E-2 · R-1</span></button>
+    ${canCreate(p)?`<button class="btn p" data-new>+ Yeni değerlendirme</button>`:''}</div>
   <div class="card"><div class="hd"><h3>Süzgeçler</h3></div><div class="bd"><div class="filters">
-    <div class="fld"><label>Tedarikçi</label><select id="feSup"><option value="">Tümü</option>${Object.keys(SUP).map(k=>`<option ${fe.sup===k?'selected':''} value="${k}">${k} — ${SUP[k]}</option>`).join('')}</select></div>
-    <div class="fld"><label>Durum <span class="q" title="Q-5: CANCELLED gösterilsin mi?">Q-5</span></label><select id="feSt"><option value="">Tümü</option>${Object.keys(STAT).map(s=>`<option ${fe.status===s?'selected':''} value="${s}">${STAT[s]}</option>`).join('')}</select></div>
+    <div class="fld"><label>Tedarikçi</label><select id="feSup"><option value="">Tümü</option>${Object.keys(SUP).map(k=>supOpt(k,fe.sup===k)).join('')}</select></div>
+    <div class="fld"><label>Durum</label><select id="feSt"><option value="">Tümü</option>${Object.keys(STAT).map(s=>`<option ${fe.status===s?'selected':''} value="${s}">${STAT[s]}</option>`).join('')}</select></div>
     <div class="fld"><label>Dönem başlangıç</label><input type="date" id="feFrom" value="${fe.from}"></div>
     <div class="fld"><label>Dönem bitiş</label><input type="date" id="feTo" value="${fe.to}"></div>
   </div></div></div>
   <div class="card"><div class="hd"><h3>Değerlendirmeler</h3><span class="sub">Silme, düzenleme ve iptal yoktur.</span></div>
     <div class="tw"><table><thead><tr><th>Değerlendirme no</th><th>Tedarikçi</th><th>Dönem</th><th>Durum</th><th class="n">Genel puan</th><th>Risk bandı</th><th class="n">Sürüm</th><th></th></tr></thead>
     <tbody>${body}</tbody></table></div>
-    <div class="pager"><span>${st?'':`Toplam ${rows.length} kayıt · Sayfa 1 / 1`}</span>
-      <span>Sayfa boyutu <select class="icb" style="padding:3px"><option>50</option><option>100</option><option>200</option></select></span></div>
+    ${pager(st,rows.length,'ev')}
   </div>`;
 }
 
@@ -429,19 +462,23 @@ function vEvaluation(id){
   return `<div class="crumb"><a data-go="evaluations">Tedarikçi Değerlendirmeleri</a> / <span class="code">${e.evaluationId}</span></div>
   <div class="ph"><div><h1>${SUP[e.supplierId]||e.supplierId}</h1><div class="sub"><span class="code">${e.supplierId}</span> · ${per(e)} (${e.periodStart} – ${e.periodEnd})</div></div>
     <span class="sp"></span>${!pub&&p.publish?`<button class="btn p" data-submit="${e.evaluationId}">Gönder ve yayınla</button>`:''}
-    ${pub?`<button class="btn o" data-go="scorecard" data-id="${e.evaluationId}">Karneyi aç</button>`:''}</div>
+    ${pub?`<button class="btn o" data-go="scorecard" data-id="${e.evaluationId}">İlgili karneyi aç</button>`:''}</div>
   <div class="card"><div class="bd"><div class="steps">
     <div class="st on"><i>1</i>Taslak</div><div class="ln"></div><div class="st ${pub?'on':''}"><i>2</i>Yayınlandı</div></div>
     ${pub?'<div class="sub">Yayınlandı; salt okunur.</div>':'<div class="sub">Taslak. Puan ve bant sunucunun hesabıdır. Taslak düzenlenemez.</div>'}</div></div>
   <div class="grid2"><div>
     <div class="card"><div class="hd"><h3>Metrikler</h3></div>${metricTable(e)}</div>
-    <div class="card"><div class="hd"><h3>Not</h3></div><div class="bd sub">Not, değerlendirme yanıtında yer almıyor. <span class="q" title="Q-7">Q-7</span></div></div>
+    <div class="card"><div class="hd"><h3>Not ve açıklama</h3><span class="q" title="E-4: Evaluation yanıtına notes ve comment (OO-7)">E-4</span></div><div class="bd"><dl class="dl">
+      <dt>Not</dt><dd style="white-space:pre-wrap">${e.notes?esc(e.notes):'—'}</dd>
+      ${pub?`<dt>Gönderim açıklaması</dt><dd style="white-space:pre-wrap">${e.comment?esc(e.comment):'—'}</dd>`:''}
+    </dl></div></div>
   </div><div>
     ${scoreBox(e)}
     <div class="card"><div class="hd"><h3>Kayıt</h3></div><div class="bd"><dl class="dl">
       <dt>Değerlendirme no</dt><dd class="code">${e.evaluationId}</dd>
       <dt>Durum</dt><dd>${stat(e.status)}</dd><dt>Sürüm</dt><dd>${e.version}</dd>
-      ${pub?`<dt>Karne no</dt><dd><a class="code" data-go="scorecard" data-id="${e.evaluationId}">${e.scorecardId}</a></dd><dt>Yayın zamanı</dt><dd>${dt(e.publishedAt)}</dd>`:''}
+      ${pub?`<dt>Gönderim zamanı</dt><dd>${dt(e.submittedAt)} <span class="q" title="E-4/E-6: submittedAt yanıtta; publishedAt ile ilişkisi revizyonda">E-6</span></dd>
+      <dt>İlgili karne</dt><dd><a class="code" data-go="scorecard" data-id="${e.evaluationId}">${e.scorecardId}</a></dd><dt>Yayın zamanı</dt><dd>${dt(e.publishedAt)}</dd>`:''}
     </dl></div></div>
   </div></div>`;
 }
@@ -451,7 +488,7 @@ function vStates(){
   return `<div class="crumb">Mockup / Durum örnekleri</div><div class="ph"><h1>Durum örnekleri</h1></div>
   <div class="card"><div class="hd"><h3>Yetkisiz (UAS-001) — .read yok</h3></div><div class="bd">
     <p class="sub">Sol menü ve üst çubuk kalır; içerikte yalnız bu açıklama. Başlık, kart, tablo, düğme iskeleti yok; yönlendirme yok; yalnız toast yok.</p>${uas()}
-    <p class="sub">.evaluate yoksa "Yeni değerlendirme", .publish yoksa "Gönder" hiç çizilmez (pasif düğme değil). Üstteki izin kutularıyla deneyin.</p></div></div>
+    <p class="sub">.evaluate ya da iki ek okuma izninden (tedarikçi uygunluk okuma, şirket okuma) biri yoksa "Yeni değerlendirme" (OO-13), .publish yoksa "Gönder" hiç çizilmez (pasif düğme değil); sunucu yine 403 döner. Üstteki izin kutularıyla deneyin.</p></div></div>
   <div class="card"><div class="hd"><h3>Boş liste</h3></div><table><tbody>${emptyRow(1,'Bu şirkette henüz yayınlanmış karne yok.')}</tbody></table></div>
   <div class="card"><div class="hd"><h3>Yükleniyor</h3></div><table><tbody>${Array.from({length:3},()=>`<tr>${'<td><div class="sk"></div></td>'.repeat(5)}</tr>`).join('')}</tbody></table></div>
   <div class="card"><div class="hd"><h3>Hata (503 DEPENDENCY_UNAVAILABLE)</h3></div><table><tbody><tr><td><div class="empty"><div class="ic" style="background:var(--dab)"></div>
@@ -483,8 +520,8 @@ function bindFilters(){
 
 /* ---------- yeni değerlendirme paneli ---------- */
 function openNew(){
-  if(!perm().evaluate) return;
-  $('#fSup').innerHTML='<option value="">Seçin…</option>'+Object.keys(SUP).map(k=>`<option value="${k}">${k} — ${SUP[k]}</option>`).join('');
+  if(!canCreate(perm())) return;
+  $('#fSup').innerHTML='<option value="">Seçin…</option>'+Object.keys(SUP).map(k=>supOpt(k,false)).join('');
   $('#mrows').innerHTML=METRICS.map(m=>`<div class="mrow">
     <input type="checkbox" id="on-${m.c}" checked aria-label="${m.n}: veri var">
     <div><div class="nm">${m.n} <span class="code sub">${m.c}</span></div><div class="sub">${m.f}</div></div>
@@ -506,13 +543,20 @@ function validate(){
   const [y,m]=($('#fPer').value||'').split('-').map(Number);
   $('#perHint').textContent = y?`Dönem: ${y}-${String(m).padStart(2,'0')}-01 – ${y}-${String(m).padStart(2,'0')}-${new Date(Date.UTC(y,m,0)).getUTCDate()} (takvim ayı)`:'';
   $('#mCount').innerHTML = n<3?`<span style="color:var(--da)">En az 3 metrik girilmeli (şu an ${n}).</span>`:`${n} / 4 metrik girilecek. Girilmeyen metrik "veri yok" sayılır.`;
-  ok = ok && n>=3 && !!$('#fSup').value && !!y;
+  const sv=$('#fSup').value;
+  $('#supStHint').innerHTML = sv?`Tedarikçi durumu: <b>${SUPSTN[SUPST[sv]]}</b>${SUPST[sv]!=='Active'?' — değerlendirilebilir; durum seçimi engellemez.':''}`:'';
+  // OO-9: istemci önizlemesi — sunucu hesabının birebir taklidi; kesin değer sunucudan
+  const metricsOk = ok && n>=3;
+  if(metricsOk){const r=score(METRICS.filter(x=>$('#on-'+x.c).checked).map(x=>$('#v-'+x.c).value.trim().replace(',','.')));
+    $('#prevBox').innerHTML=`<span class="tag">Önizleme</span><span class="pv">${num(r.overall)}</span>${band(r.band)}<span class="sub" style="flex-basis:100%">Kesin puan ve risk bandı sunucudan gelir; taslak oluşunca görünür.</span>`;}
+  else $('#prevBox').innerHTML=`<span class="tag">Önizleme</span><span class="sub">Değerler tamamlanınca puan ve bant önizlemesi burada görünür. Kesin değer sunucudan gelir.</span>`;
+  ok = ok && n>=3 && !!sv && !!y;
   $('#btnCreate').disabled=!ok; $('#ftMsg').textContent = ok?'':'Zorunlu alanları tamamlayın.';
   return ok;
 }
 const CERR={
   '404':['e','Tedarikçi bulunamadı ya da bu şirketle ilişkisi yok.'],
-  '409':['w','Bu tedarikçi ve ay için zaten bir değerlendirme var. <a data-dup>Mevcut kaydı bul</a> <span class="q" title="Q-10">Q-10</span>'],
+  '409':['w','Bu tedarikçi ve ay için zaten bir değerlendirme var. <a data-dup>Mevcut değerlendirmeyi aç</a> <span class="q" title="E-5: 409 yanıtında mevcut değerlendirme kimliği (OO-10)">E-5</span>'],
   '422c':['e','Eski tedarikçi kodu kullanılamaz; SUP- kodunu seçin.'],
   '403':['e','Bu işlem için yetkiniz yok (tedarikçi uygunluk okuması).'],
   '503s':['e','Tedarikçi servisine ulaşılamadı; kayıt oluşturulmadı. Tekrar deneyin.'],
@@ -522,23 +566,32 @@ function create(){
   if(!validate()) return;
   const r=$('#cr').value;
   if(r!=='201'){const [k,t]=CERR[r];$('#ocErr').innerHTML=`<div class="note ${k}">${t}<div class="sub">Destek kodu: <span class="code">${corr()}</span></div></div>`;
-    const d=document.querySelector('[data-dup]'); if(d) d.onclick=()=>{window._fev={sup:$('#fSup').value,status:'',from:'',to:''};closeNew();go('evaluations');}; return;}
+    // OO-10: kimlik 409 yanıtından gelir (E-5). Mockup: aynı tedarikçi+ay kaydı varsa o, yoksa örnek kayıt.
+    const d=document.querySelector('[data-dup]'); if(d) d.onclick=()=>{const ym=$('#fPer').value;
+      const x=EV.find(z=>z.le===le()&&z.supplierId===$('#fSup').value&&z.periodStart===`${ym}-01`)||EV.find(z=>z.le===le());
+      closeNew(); go('evaluation',x.evaluationId);}; return;}
   const sup=$('#fSup').value, ym=$('#fPer').value, m={};
   METRICS.forEach(x=>{if($('#on-'+x.c).checked) m[x.c]=$('#v-'+x.c).value.trim().replace(',','.');});
   const id=Math.random().toString(16).slice(2,10)+'-'+Math.random().toString(16).slice(2,6);
-  const e=ev(id,sup,ym,m,'DRAFT',1,null,null); e.le=le(); EV.unshift(e);
+  const e=ev(id,sup,ym,m,'DRAFT',1,null,null); e.le=le(); e.notes=$('#fNotes').value||null; EV.unshift(e);
   closeNew(); toast('Taslak oluşturuldu.'); go('evaluation',id);
 }
 
 /* ---------- gönder ---------- */
 let subId=null;
-function openSubmit(id){ if(!perm().publish) return; subId=id; $('#mdErr').innerHTML=''; $('#fCom').value=''; $('#ov').classList.add('on'); $('#md').classList.add('on'); }
+// OO-8: submittedAt kullanıcı seçer. Mockup boş başlar: varsayılan / sınır / gelecek tarih kuralı paket revizyonunda (E-6), burada uydurulmaz.
+function openSubmit(id){ if(!perm().publish) return; subId=id; $('#mdErr').innerHTML=''; $('#fCom').value=''; $('#fSubAt').value=''; $('#subAtErr').textContent='';
+  $('#ov').classList.add('on'); $('#md').classList.add('on'); }
 function closeSubmit(){ $('#md').classList.remove('on'); $('#ov').classList.remove('on'); }
 function submit(){
-  const r=$('#sr').value, e=EV.find(x=>x.evaluationId===subId);
+  const r=$('#sr').value, e=EV.find(x=>x.evaluationId===subId), sa=$('#fSubAt').value;
+  if(!sa){$('#subAtErr').textContent='Gönderim tarihi ve saati zorunludur.';return;}
+  $('#subAtErr').textContent='';
   if(r==='409'){$('#mdErr').innerHTML=`<div class="note e">Kayıt başka bir işlemle değişti. Sayfayı yenileyip tekrar deneyin.<div class="sub">Destek kodu: <span class="code">${corr()}</span></div></div>`;return;}
   if(r==='422'){$('#mdErr').innerHTML=`<div class="note e">Yalnız taslak durumundaki değerlendirme gönderilebilir.<div class="sub">Destek kodu: <span class="code">${corr()}</span></div></div>`;return;}
-  e.status='PUBLISHED'; e.version++; e.publishedAt=new Date().toISOString(); e.scorecardId=Math.random().toString(16).slice(2,10)+'-'+Math.random().toString(16).slice(2,6);
+  e.status='PUBLISHED'; e.version++; e.submittedAt=new Date(sa).toISOString(); e.comment=$('#fCom').value||null; e.policy=POLICY;
+  e.publishedAt=new Date().toISOString(); // mockup: sunucu yanıtı; publishedAt ↔ submittedAt ilişkisi revizyonda (E-6)
+  e.scorecardId=Math.random().toString(16).slice(2,10)+'-'+Math.random().toString(16).slice(2,6);
   closeSubmit(); toast('Karne yayınlandı.'); go('evaluation',e.evaluationId);
 }
 
@@ -546,6 +599,7 @@ function submit(){
 document.addEventListener('click',ev=>{
   const g=ev.target.closest('[data-go]'); if(g){ev.preventDefault();go(g.dataset.go,g.dataset.id);return;}
   if(ev.target.closest('[data-new]')){openNew();return;}
+  if(ev.target.closest('[data-export]')){toast('Dışa aktarma sunucuda hazırlanır (CSV, geçerli süzgeçlerle).');return;}
   const s=ev.target.closest('[data-submit]'); if(s){openSubmit(s.dataset.submit);return;}
   if(ev.target.closest('[data-close]')||ev.target.id==='ov'){closeNew();closeSubmit();return;}
   if(ev.target.closest('[data-mclose]')){closeSubmit();return;}
@@ -553,7 +607,8 @@ document.addEventListener('click',ev=>{
 });
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeNew();closeSubmit();}});
 $('#btnCreate').onclick=create; $('#btnSubmit').onclick=submit;
-['#pRead','#pEval','#pPub','#ds','#le'].forEach(s=>$(s).onchange=render);
+['#pRead','#pEval','#pPub','#pElig','#pLe','#ds','#le'].forEach(s=>$(s).onchange=render);
+document.addEventListener('change',e=>{const k=e.target.dataset&&e.target.dataset.ps;if(k){window._ps=Object.assign(window._ps||{},{[k]:+e.target.value});render();}});
 $('#theme').onclick=()=>{const b=document.body;b.dataset.theme=b.dataset.theme==='dark'?'':'dark';};
 $('#lang').onchange=e=>{document.documentElement.dir=e.target.value==='ar'?'rtl':'ltr';document.documentElement.lang=e.target.value;
   if(e.target.value!=='tr') toast('Mockup yalnız Türkçe metin içerir; dil seçici gösterim içindir.');};
