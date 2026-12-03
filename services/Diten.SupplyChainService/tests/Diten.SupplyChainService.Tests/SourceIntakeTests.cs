@@ -111,7 +111,14 @@ public sealed class SourceIntakeTests(ITestOutputHelper output)
         foreach (var name in Collections) Assert.Equal(1, await Db(app).GetCollection<BsonDocument>(name).CountDocumentsAsync(Filter()));
         var before = await Snapshot(app); var replay = await coordinator.IntakeAsync(context, "OB-1");
         Assert.True(replay.Replay); Assert.Equal(before, await Snapshot(app));
-        var wrongRoot = await coordinator.IntakeAsync(Context(_scope, Guid.NewGuid()), "OB-1");
+        // MOD-0183 r11 R11-8 / CR-9: another CALLER correlation is only the command's trace — the stored root answers.
+        // Before DL-8 this call was CONFLICTING_PERSISTED_ROOT. An envelope that is not the root still is.
+        var otherCaller = await coordinator.IntakeAsync(Context(_scope, Guid.NewGuid()), "OB-1");
+        Assert.Null(otherCaller.Error); Assert.Equal("Committed", otherCaller.State); Assert.True(otherCaller.Replay);
+        Assert.Equal(replay.Shipment!.CorrelationId, otherCaller.Shipment!.CorrelationId);
+        Assert.Equal(before, await Snapshot(app));
+        var envelope = Guid.NewGuid();
+        var wrongRoot = await coordinator.IntakeAsync(Context(_scope, envelope), "OB-1", null, envelope);
         Assert.Equal("CONFLICTING_PERSISTED_ROOT", wrongRoot.Error); Assert.Equal("Quarantined", wrongRoot.State);
         Assert.Equal(before, await Snapshot(app));
         var shipment = replay.Shipment!;
@@ -252,5 +259,81 @@ public sealed class SourceIntakeTests(ITestOutputHelper output)
         }
         Assert.Equal(before, await Snapshot(app));
         Assert.Equal(1, await Db(app).GetCollection<BsonDocument>("sce_shipment_source_links").CountDocumentsAsync(Filter()));
+    }
+
+    // ---- MOD-0183 r11 §26 CR-9 (R11-8, DL-8) -------------------------------------------------------------------------
+    private async Task<List<BsonDocument>> Evidence(Factory app) =>
+        await Db(app).GetCollection<BsonDocument>("sce_shipment_source_evidence").Find(Filter()).ToListAsync();
+
+    // The first intake request's caller correlation is the root. Behind the Gateway every later request has a new one:
+    // a retry and a later intake of the committed outbound answer with the stored root and leave no evidence row.
+    [Fact]
+    public async Task CR9_ARetryAndALaterIntakeWithOtherCallerCorrelationsKeepTheStoredRoot()
+    {
+        using var app = new Factory(new()); using var client = app.CreateClient(); var coordinator = Coordinator(app, new());
+        var c1 = Guid.NewGuid();
+        var first = await coordinator.IntakeAsync(Context(_scope, c1), "OB-1");
+        Assert.Equal(("Committed", false), (first.State, first.Replay)); Assert.Equal(c1, first.Shipment!.CorrelationId);
+        var before = await Snapshot(app);
+        foreach (var later in new[] { Guid.NewGuid(), Guid.NewGuid() })   // c2: the retry; c4: a later intake
+        {
+            var again = await coordinator.IntakeAsync(Context(_scope, later), "OB-1");
+            Assert.True(again.Error is null, $"an intake with another caller correlation answered {again.State} {again.Error}");
+            Assert.Equal(("Committed", true), (again.State, again.Replay));
+            Assert.Equal((first.Shipment.Id, c1), (again.Shipment!.Id, again.Shipment.CorrelationId));
+            Assert.Equal(before, await Snapshot(app));
+        }
+        Assert.Empty(await Evidence(app));
+        // The internal create receipt, the lifecycle entry and the event keep the root (R11-3, R11-4, §13.1 "Two keys").
+        foreach (var name in new[] { "sce_shipment_receipts", "sce_shipment_history", "sce_shipment_outbox", "sce_shipment_source_links" })
+            Assert.Equal(c1.ToString(), (await Db(app).GetCollection<BsonDocument>(name).Find(Filter()).SingleAsync())["CorrelationId"].AsString);
+    }
+
+    [Fact]
+    public async Task CR9_AResumeAfterCommitFailedWithAnotherCallerCorrelationCommitsWithTheStoredRoot()
+    {
+        var c1 = Guid.NewGuid(); var c3 = Guid.NewGuid();
+        using var app = new Factory(new Probe { Fail = 1 }); using var client = app.CreateClient(); var coordinator = Coordinator(app, new());
+        Assert.Equal("COMMIT_FAILED", (await coordinator.IntakeAsync(Context(_scope, c1), "OB-1")).Error); await AssertEmpty(app);
+        var pending = await Db(app).GetCollection<BsonDocument>("sce_shipment_source_intents").Find(Filter()).SingleAsync();
+        Assert.Equal("Pending", pending["State"].AsString);
+        Assert.Equal(c1, JsonSerializer.Deserialize<SourceIntent>(pending["IntentJson"].AsString)!.Shipment.CorrelationId);
+
+        var resumed = await coordinator.IntakeAsync(Context(_scope, c3), "OB-1");
+        Assert.True(resumed.Error is null, $"the resume with another caller correlation answered {resumed.State} {resumed.Error}");
+        Assert.Equal(("Committed", false), (resumed.State, resumed.Replay)); Assert.Equal(c1, resumed.Shipment!.CorrelationId);
+        foreach (var name in Collections) Assert.Equal(1, await Db(app).GetCollection<BsonDocument>(name).CountDocumentsAsync(Filter()));
+        // The only evidence row is the failed commit's; none says CONFLICTING_PERSISTED_ROOT.
+        var evidence = Assert.Single(await Evidence(app));
+        Assert.Contains("COMMIT_FAILED", evidence["Evidence"].AsString); Assert.DoesNotContain("CONFLICTING_PERSISTED_ROOT", evidence["Evidence"].AsString);
+    }
+
+    // What stays refused: an upstream or envelope correlation that is not the stored root (the user-triggered operation
+    // passes neither), and — first — an envelope that differs from its own caller.
+    [Theory]
+    [InlineData(true, false)]
+    [InlineData(false, true)]
+    [InlineData(true, true)]
+    public async Task CR9_AnEnvelopeOrUpstreamCorrelationOtherThanTheStoredRootIsStillRefused(bool envelope, bool upstream)
+    {
+        using var app = new Factory(new()); using var client = app.CreateClient(); var coordinator = Coordinator(app, new());
+        var c1 = Guid.NewGuid();
+        Assert.Equal("Committed", (await coordinator.IntakeAsync(Context(_scope, c1), "OB-1")).State);
+        var before = await Snapshot(app);
+        var c5 = Guid.NewGuid();
+        var refused = await coordinator.IntakeAsync(Context(_scope, c5), "OB-1", upstream ? c5.ToString() : null, envelope ? c5 : null);
+        Assert.Equal(("Quarantined", "CONFLICTING_PERSISTED_ROOT"), (refused.State, refused.Error)); Assert.Null(refused.Shipment);
+        Assert.Equal(before, await Snapshot(app));
+        var row = Assert.Single(await Evidence(app));
+        Assert.Equal("Quarantined", row["State"].AsString);
+        Assert.Contains("CONFLICTING_PERSISTED_ROOT", row["Evidence"].AsString); Assert.Contains(c1.ToString(), row["Evidence"].AsString);
+
+        // An envelope that is not its own caller's correlation is refused before the root is looked at (:26-28).
+        var mixed = await coordinator.IntakeAsync(Context(_scope, Guid.NewGuid()), "OB-1", null, Guid.NewGuid());
+        Assert.Equal(("Quarantined", "CONFLICTING_CORRELATION"), (mixed.State, mixed.Error));
+        // The stored root itself, as envelope and upstream of a request with that caller correlation, is still accepted.
+        var same = await coordinator.IntakeAsync(Context(_scope, c1), "OB-1", c1.ToString(), c1);
+        Assert.Equal(("Committed", true), (same.State, same.Replay));
+        Assert.Equal(before, await Snapshot(app));
     }
 }
