@@ -18,11 +18,12 @@ consumer_module: [MOD-0178, MOD-0178-FU02, MOD-0182, MOD-0181, MOD-0177, MOD-017
 
 # MOD-0018-FU32 — Warehouse CRM Barcode Count Recall Role Grants
 
-> **Rev 4.1 — `status: ready-for-dev` ama onaylı DEĞİL; kod izni yok.** Rev 3 (sha256 `26dbfecb76ede7be…`) sahip onaylıdır
+> **Rev 4.2 — `status: ready-for-dev` ama onaylı DEĞİL; kod izni yok.** Rev 3 (sha256 `26dbfecb76ede7be…`) sahip onaylıdır
 > (2026-11-30 16:55; `execution/approvals/approvals.tsv` satır 137, düzeltme satırı 142). Onay paketin tamamının sha256'sına bağlıdır
-> (CT-APR-01); rev 4.1 ilk onaydan sonraki bir **içerik değişikliğidir**, rev 3'ün onayı bu sürümü kapsamaz. Rev 4 (sha256
-> `256feb68…`, commit `6afbe34e9`) onaylanmadı; bağımsız incelemesi KOŞULLU döndü (`docs/records/reviews/MOD-0018-FU32/2026-12-03-256feb68.md`,
-> F-1…F-10) ve rev 4.1 onun yerine geçer. Rev 4.1 için yeni bir
+> (CT-APR-01); rev 4.2 ilk onaydan sonraki bir **içerik değişikliğidir**, rev 3'ün onayı bu sürümü kapsamaz. Rev 4 (sha256
+> `256feb68…`, commit `6afbe34e9`) ve rev 4.1 (sha256 `929fe4db…`, commit `5563c625a`) onaylanmadı; bağımsız incelemeleri KOŞULLU
+> döndü (`docs/records/reviews/MOD-0018-FU32/2026-12-03-256feb68.md`, `…/2026-12-03-929fe4db.md`) ve rev 4.2 onların yerine geçer.
+> Rev 4.2 son metin sürümüdür (kayıt 16 "Tur sınırı"). Rev 4.2 için yeni bir
 > bağımsız inceleme (CT-APR-02, yazandan ayrı oturum), sahibin bu sürüme yeni «onayla» sözü ve yeni CT-APR-01 onay satırı gerekir;
 > her dilim ayrıca kendi dilim kapısını bekler ("Açık kararlar" ilk tablosu). Künye `ready-for-dev` bırakıldı, çünkü onay aracı
 > `status: draft` künyeli sürüme yazılan onay satırının kodu yetkilendirmediğini söyler (S-49, `scripts/pack_approval.py:1511-1512`;
@@ -39,19 +40,23 @@ consumer_module: [MOD-0178, MOD-0178-FU02, MOD-0182, MOD-0181, MOD-0177, MOD-017
 > Viewer dışlaması ilk dilimdir), **12** (karar 14: K-16 (a), FU31 dondurmasına tek istisna — `warehouse.layout-view.read`), **13**
 > (karar 15: K-17 (a), C-10 yalnız `crm.account-ship-to.read`) ve **14** (karar 16: K-18 (a), `WarehouseOperator` açıklaması yedi
 > dilde ve FU31 profil dizesinde düzeltilir; FU31'e ikinci ve son dokunuş) ve **15** (karar 17: DL-0'lı Auth canlıya çıkana kadar
-> main'den hiçbir Platform canlı yayını yapılmaz; kayıt 11'i genişletir): `docs/records/decisions/2026-11/mod-0018-fu32-decisions-01.md`
-> … `-09.md`, `docs/records/decisions/2026-12/mod-0018-fu32-decisions-10.md` … `-15.md`. **Kapsam genişlemesi (kayıt 10):** kayıt 01
+> main'den hiçbir Platform canlı yayını yapılmaz; kayıt 11'i genişletir) ve **16** (karar 18: FU32, FU31 testlerinde yalnız kendi
+> değişikliğinin gerektirdiği beklenen değerleri — anahtar kümeleri, rol listeleri, sayılar — günceller, DL-0 ve DL-6 için; bu test
+> güncellemeleri kayıt 14'ün dokunuş sayımına girmez; FU31 üretim kodu ve davranışı değişmez; FU02 Auth testine dokunmaz):
+> `docs/records/decisions/2026-11/mod-0018-fu32-decisions-01.md` … `-09.md`, `docs/records/decisions/2026-12/mod-0018-fu32-decisions-10.md` … `-16.md`. **Kapsam genişlemesi (kayıt 10):** kayıt 01
 > DL-1'i yalnız `ShippingPlanner` ve `WarehouseSupervisor` için yazmıştı; karar 11 `WarehouseOperator`'ı ekler (C-10). Karar 12 yeni bir
 > dilim getirir (DL-6). Kayıt 01 karar 1 "FU31 donmuş kalır" der; kayıt 12 ve 14 bu kurala iki sınırlı istisna açar ve FU31'e başka
 > her dokunuşun yeni bir sahip sözü istediğini yazar (Runtime Constraints "FU31 dokunuş sınırı"). Kayıt 10…14'teki sözler CT · Destek
-> sohbetinin **aktardığı** sözlerdir (kayıt 15 de); kapsam kararıdır, onay değildir. Bu paket kapsamı başka yönde genişletmez ya da daraltmaz;
-> paketin tek açık CT varsayımı V-1'dir (Authorization Convention, C-11…C-13).
+> sohbetinin **aktardığı** sözlerdir (kayıt 15 ve 16 da); kapsam kararıdır, onay değildir. Bu paket kapsamı başka yönde genişletmez ya da daraltmaz.
+> **CT okumaları (tek liste):** paketin tek açık CT varsayımı V-1'dir (Authorization Convention, C-11…C-13). Rev 4.1'in iki CT okuması
+> (kayıt 12 "23 → 24" sözünün iki durumlu test biçimi; DL-0'ın FU31 test iddialarının kayıt 14 sayımı dışında kalması) artık okuma
+> değildir: ikisi de kayıt 16 karar 18'e dayanır (rev 4.2 notu).
 >
 > **Yöntem kaynağı.** FU31 (`execution/domains/platform-shared-services/module-packs/MOD-0018-FU31-warehouse-outbound-shipment-read-viewer-exclusion.md`,
 > sha256 `07db37117210ccad…`, sahip onaylı 2026-11-16) ile aynı yöntem: hakla açılan sistem rolleri, hak profili, aynı adlı
 > sistem dışı rolün atlanması, var olan kiracılarda uzlaştırma, yerel kesin + merkezi en iyi çaba denetim, kapalı yazıcı envanteri.
 >
-> **DCP-002 kimlik notu.** Ön kontrol rev 4 ve rev 4.1'den hemen önce yeniden koşuldu (2026-12-03, iki kez):
+> **DCP-002 kimlik notu.** Ön kontrol rev 4, rev 4.1 ve rev 4.2'den hemen önce yeniden koşuldu (2026-12-03, üç kez):
 > `python3 .antigravity/scripts/verify_module_id.py . --check-id MOD-0018-FU32 --name "Warehouse CRM Barcode Count Recall Role Grants"
 > --parent MOD-0018` → `OK  MOD-0018-FU32: proven against Blueprint/registry.` (çıkış 0). Keşif kayıt 01'dedir (sha256 `8ef90c8e…`,
 > mükerrer iş yok). Kayıt satırı artık var: `execution/registries/module-id-registry.md:96` (`MOD-0018-FU32`, durum `draft`); K-9
@@ -86,6 +91,15 @@ consumer_module: [MOD-0178, MOD-0178-FU02, MOD-0182, MOD-0181, MOD-0177, MOD-017
 > `DataSeeder.cs`, yazıcı envanterinin fiil listesi (`:293`), yedi resx dosyasının `RoleDescription_WarehouseOperator` satırları,
 > guard testi `:52-59`, MOD-0178-FU02 paketinin main sürümü. Kayıt 15 eklendikten sonra HEAD `1315b3fbe` oldu; `git diff --stat
 > 04cf5cf0c HEAD -- services frontend gateway .github execution/domains/supply-chain-execution execution/approvals` → boş, atıflar aynı.
+>
+> **Ölçüm tabanı (rev 4.2).** Çalışma ağacı HEAD `4af522fb2` (kayıt 16'nın commit'i). `git diff --stat 04cf5cf0c HEAD -- services
+> frontend gateway .github scripts/pack_approval.py scripts/prompt_gate.py` → boş; rev 4.1 atıfları aynı satırdır. Rev 4.2'nin değiştirdiği
+> ya da eklediği atıflar HEAD `4af522fb2`'de açılıp ölçüldü: `PutawayPickingPackingEntitlementGrantProfileTests.cs:54-61`, `:99`,
+> `:126-150` (`:132`, `:133`, `:144`); `PutawayPickingPackingPermissionOnboardingMongoTests.cs:257-273` (`:267`, `:269`);
+> `PutawayPickingPackingEntitlementGrantProfile.cs:83`, `:183-193`, `:196-201`; `EntitlementPermissionSyncService.cs:1089-1091`;
+> `DefaultRolePermissionTemplate.cs:176`, `:180-184`; `DefaultRolePermissionTemplateTests.cs:338`, `:368`, `:375`;
+> `EntitlementPermissionSyncServiceTests.cs:3020`; `.github/workflows/service-tests.yml:267-268`; `scripts/pack_approval.py` ve
+> `scripts/prompt_gate.py` dilim kuralı (Teslim dilimleri "DL-0 yolu").
 
 ## Module Summary
 
@@ -224,10 +238,11 @@ yazılmayan dosya HEAD `04cf5cf0c`'te mevcuttur.
   kesin dizi iddiası iki anahtara; yeni DL-0 testi (CRM hak eşitlemesinde Viewer almaz, Admin alır).
 - Bu üç dosyadaki değişiklik FU31'in **üretim** davranışını değiştirmez: depo profilinin `ViewerKeys`'i (`PutawayPickingPackingEntitlementGrantProfile.cs:187-193@576552baa`)
   ve ürün profili Viewer planı (`EntitlementPermissionSyncService.cs:768`) listeyi okur ama yeni anahtar onların modülünde bildirilmez.
-  FU31 testlerindeki iki kesin küme iddiası, kayıt 10'un "anahtar iki Viewer dışlama listesine girer" sözünün doğrudan sonucudur.
-  Kayıt 12 ve 14'ün FU31 dokunuş sınırı DL-0'ı kapsamaz: DL-0 FU31'in profil dosyasına ve davranışına dokunmaz; değişen iki liste
-  paylaşılan Görüntüleyici şablonunundur ve sahip onları kayıt 10'da (K-7 (a)) adıyla söyledi (CT okuması; rev 4.1 incelemesi ve
-  «onayla» ile kesinleşir).
+  **Dayanak (rev 4.2):** FU31 testlerindeki beklenen değer güncellemeleri (`DefaultRolePermissionTemplateTests.cs:338`, `:368`, `:375`;
+  `EntitlementPermissionSyncServiceTests.cs:3020`) kayıt 16 karar 18'e dayanır ve kayıt 14'ün dokunuş sayımına girmez (karar 18
+  bunu adıyla söyler). İki liste satırı ve onların özet yorumu (`DefaultRolePermissionTemplate.cs:176`) kayıt 10'un K-7 (a) yanıtının
+  ("anahtar iki Viewer dışlama listesine girer") ve kayıt 11 karar 13'ün (Viewer dışlaması ilk dilim) adıyla söylediği değişikliktir;
+  DL-0 FU31'in profil dosyasına ve davranışına dokunmaz.
 
 **DL-1 — Auth üretim kodu (çapraz modül kuralı, CRM):**
 
@@ -372,21 +387,46 @@ ayrı paket revizyonu. Dosya listesi K-2 cevabıyla kesinleşir.
   Admin ve Viewer profil kuralıyla alır (`AdminKeys` `:183-184`, `ViewerKeys` `:187-193`; anahtarın eylemi `read`, dışlama listesinde
   değil). Öteki anahtarlar, `PersonalDataReadKey`, rol adları ve açıklamaları, `fu31-` denetim kimlikleri değişmez.
 - `CrossModuleRoleGrantRules.cs` — C-11, C-12, C-13 satırları (sağlayıcı `inventory-ledger`).
-- `services/Diten.AuthService/tests/Diten.AuthService.Application.Tests/Roles/PutawayPickingPackingEntitlementGrantProfileTests.cs` —
-  **yalnız** iki yer (kayıt 12 "Testler": sayı iddiaları istisnanın doğrudan sonucudur): bilinen küme sayısı (`:99`, 23 → 24) ve üretim
-  beyanı testi (`:126-150`, bugün "23 / 7 / 23 / 9 / 7"). Bu test üretim beyanını InventoryService kaynağından okur
-  (`ProductionDeclaration` `:67-84`, `WarehousePermissions.Implemented`); DL-6 (a) FU02 DL-1'den önce main'e girdiği için o anda beyan
-  hâlâ 23'tür ve düz bir "24" iddiası kırmızı olurdu. Bu yüzden üretim beyanı testi **iki adlandırılmış duruma** döner: beyan yeni
-  anahtarı içermiyorsa 23 / 7 / 23 / 9 / 7, içeriyorsa 24 / 8 / 24 / 10 / 8; beyan ikisinden birine birebir eşit olmalıdır (AC-36).
-  Böylece FU02 DL-1'in PR'ı (InventoryService) Auth testine dokunmak zorunda kalmaz (XMC-001). Kayıt 12'nin "23 → 24" sözünün bu
-  iki durumlu biçimi bir CT okumasıdır; rev 4.1 incelemesi ve «onayla» ile kesinleşir. Bu dosyaya yeni test eklenmez; öteki iddiaları
-  değişmez.
+- **FU31'in iki test dosyası — yalnız beklenen değerler, iki durumlu (kayıt 12 "Testler", kayıt 16 karar 18).** İki dosya da üretim
+  beyanını InventoryService kaynağından okur (`ProductionDeclaration` `PutawayPickingPackingEntitlementGrantProfileTests.cs:67-84`,
+  `WarehousePermissions.Implemented`). DL-6 (a) FU02 DL-1'den önce main'e girdiği için o anda beyan hâlâ 23 anahtardır; FU02 DL-1
+  anahtarı beyana koyunca 24 olur. Bu yüzden beklenen değerler **iki adlandırılmış durumdur**, durum beyanın
+  `warehouse.layout-view.read`'i içerip içermediğinden okunur:
+
+  | Durum | Beyan | Admin | Viewer | `WarehouseSupervisor` | `ShippingPlanner` | `WarehouseOperator` |
+  |---|---|---|---|---|---|---|
+  | 1 (bugün) | 20 çekirdek + 3 S3 = 23 | 23 = beyan | 7 = Expected20 Viewer (4) + S3 | 23 = beyan | 9 = Expected20 Planner (6) + S3 | 7 = Expected20 Operator |
+  | 2 (FU02 DL-1 sonrası) | 23 + `warehouse.layout-view.read` = 24 | 24 = beyan | 8 = durum 1 + anahtar | 24 = beyan | 10 = durum 1 + anahtar | 8 = durum 1 + anahtar |
+
+  Türetme (kayıt 10 karar 12 "beş rol", kayıt 12 "İstisnanın sınırı", kodda ölçüm): Admin ve `WarehouseSupervisor` beyanın tamamını
+  alır (`AdminKeys` `PutawayPickingPackingEntitlementGrantProfile.cs:183-184`; Supervisor şablonu `KnownKeys`, `:83`); `ShippingPlanner`
+  ve `WarehouseOperator` kayıt 12'nin eklediği şablon satırıyla alır (`RoleKeys` `:196-201`, şablon ∩ beyan). **Viewer alır:**
+  `ViewerKeys` (`:187-193`) yalnız iki şeye bakar — eylem `read` ve anahtar `ViewerAutoGrantExcludedPermissions`'ta değil
+  (`DefaultRolePermissionTemplate.cs:180-184`; bugün yalnız `warehouse.outbound-shipments.read`, DL-0'dan sonra ek olarak
+  `crm.account-ship-to.read`; `warehouse.layout-view.read` hiçbir durumda listede değil). Depo yolunun Viewer planı yalnız depo
+  beyanını okur (`EntitlementPermissionSyncService.cs:1089-1091`); Viewer'ın Envanter (`INVENTORY-LEDGER`) hakkı bu anahtar için
+  aranmaz ve FU31 testlerinin hiçbir durumunu değiştirmez. Envanter hakkı yalnız iki `inventory.*` anahtarını belirler (genel döngü,
+  DL-6 (b), V-1); onlar FU31 testlerinde yoktur. Değişen yerler:
+  - `services/Diten.AuthService/tests/Diten.AuthService.Application.Tests/Roles/PutawayPickingPackingEntitlementGrantProfileTests.cs` —
+    `ExpectedProduction` (`:54-61`): Viewer, `ShippingPlanner` ve `WarehouseOperator` listelerine yeni anahtar yalnız beyanda varsa
+    katılır (Admin ve Supervisor zaten `declared`'dır); bilinen küme sayısı (`:99`, 23 → 24, koşulsuz: DL-6 (a) ile `KnownKeys` 24'tür);
+    üretim beyanı testi (`:126-150`): `:132` sayısı, `:133` küme eşitliği ve `:144` sayı dizisi durum 1 ya da 2; beyan ikisinden birine
+    birebir eşit olmalıdır, başka beyan kırmızıdır (AC-36).
+  - `services/Diten.AuthService/tests/Diten.AuthService.Application.Tests/Roles/PutawayPickingPackingPermissionOnboardingMongoTests.cs` —
+    üretim beyanı vakası (`:257-273`): `:269` sayı dizisi durum 1 ya da 2; `:267` iki durumlu `ExpectedProduction`'ı zaten okur.
+    Bu vaka `[OwnedMongoFact]`'tir ve `auth-app` CI takımında sahipli Mongo zorunlu olduğu için koşar (`service-tests.yml:267-268`,
+    `:70-71`).
+
+  Yeni test yöntemi, yeni vaka, yeni yardımcı ve yöntem adı değişikliği yoktur (adlardaki "23" bugünkü durumun adıdır); yalnız
+  beklenen değerler ve onları söyleyen iki yorum satırı (`:126`, `:257`) iki durumu anar. İki dosyanın öteki iddiaları değişmez.
+  **Gerekçe:** iki dosya iki durumlu yazıldığı için FU02 DL-1 beyanı değiştirdiğinde iki test de durum 2'ye geçer ve doğru sırada
+  (DL-6 (a) main'de) yeşil kalır; FU02 (MOD-0178-FU02) Auth testine dokunmaz (kayıt 16 karar 18; XMC-001).
 - `services/Diten.AuthService/tests/Diten.AuthService.Application.Tests/Roles/Fu32DepotLayoutViewKeyTests.cs` — **yeni**; DL-6 (a)'nın
   profil iddiaları (24 anahtarlı beyanın kabulü, beş rolün kümeleri, `fu31-` kimliklerinin değişmemesi; AC-35). FU31 test dosyalarına
   yeni vaka yazılmaz (kayıt 12 "FU31'in başka hiçbir dosyasına … dokunulmaz").
 - `services/Diten.AuthService/tests/Diten.AuthService.Application.Tests/Roles/EntitlementPermissionSyncServiceTests.cs`,
   `CrossModuleRoleGrantRulesTests.cs`, `RoleGrantsFu32MongoTests.cs` (yeni anahtarlı gerçek Mongo vakası burada; FU31'in
-  `PutawayPickingPackingPermissionOnboardingMongoTests.cs` dosyası değişmez).
+  `PutawayPickingPackingPermissionOnboardingMongoTests.cs` dosyasında yalnız yukarıdaki beklenen değerler değişir).
 - Web: `warehouse.layout-view.read`'in Rol İzinleri ekranındaki satır adı MOD-0178-FU02'nindir (FU02 §24 dilim kapıları tablosunun DL-2
   satırı, main'de satır 1026: "Rol İzinleri satır adı (`SharedResource`)"); bu paket görünen metin eklemez.
 
@@ -406,7 +446,8 @@ ayrı paket revizyonu. Dosya listesi K-2 cevabıyla kesinleşir.
   `appsettings*`, gizli bilgiler.
 - FU31'in dosyaları, kayıt 12 ve 14'ün sınırları dışında: `PutawayPickingPackingEntitlementGrantProfile.cs`'te DL-6 (a)'nın sabiti,
   `KnownKeys` ve iki şablon satırı ile K-18 (a)'nın tek açıklama dizesi dışında her şey; `PutawayPickingPackingEntitlementGrantProfileTests.cs`'te
-  `:99` ve üretim beyanı testi dışında her şey; `PutawayPickingPackingPermissionOnboardingMongoTests.cs`, `PutawayPickingPackingAuditIds`
+  `ExpectedProduction`, `:99` ve üretim beyanı testinin beklenen değerleri dışında her şey; `PutawayPickingPackingPermissionOnboardingMongoTests.cs`'te
+  üretim beyanı vakasının beklenen değerleri dışında her şey (kayıt 16 karar 18; Repo Scope DL-6); `PutawayPickingPackingAuditIds`
   ve eşitleme dosyasındaki depo yolu yöntemleri (K-14 cevabına kadar).
 - `services/Diten.InventoryService/**`, `services/Diten.Platform/**` (`CrmManifestProvider.cs` dahil), `services/Diten.MdmService/**`,
   `services/Diten.CrmService/**`, `gateway/**` (`ocelot.json` yalnız `integration-agent`).
@@ -565,12 +606,14 @@ henüz main'de değilken depo eşitlemesi bugünkü 23 anahtarla aynen sürer ve
 kiracının sonraki kesin hak olayı Admin, Viewer ve üç rolü yeni anahtarla tamamlar; olay gelmeyen var olan kiracı K-19'dedir. Ters
 sıranın (FU02 DL-1 önce) koruması FU31 profil testidir ve FU02'nin kendi PR'ında koşar (Dependencies, AC-36).
 
-**FU31 dokunuş sınırı (kayıt 12, kayıt 14).** FU31'e bu paketteki dokunuşlar ikidir ve sonuncusu kayıt 14'tür: (1) DL-6 (a) —
-`PutawayPickingPackingEntitlementGrantProfile.cs`'te yeni sabit, `KnownKeys`'e katılması, `ShippingPlanner` ve `WarehouseOperator`
-şablonlarına birer satır; FU31 testlerinde yalnız sayı iddiaları; (2) K-18 (a) — aynı dosyada `WarehouseOperator` açıklama dizesi, yedi
-resx değeri ve guard testinin o satırı. Başka her FU31 dosyası ve davranışı değişmez; K-14 (a) (FU31 depo yolunun profil parametreli
-genelleşmesi) yeni bir FU31 dokunuşudur ve ayrı sahip sözü ister. DL-0'ın Görüntüleyici şablonu değişikliği bu sayıma girmez (Repo
-Scope DL-0, CT okuması).
+**FU31 dokunuş sınırı (kayıt 12, kayıt 14, kayıt 16).** FU31'in üretim koduna ve metnine bu paketteki dokunuşlar ikidir ve sonuncusu
+kayıt 14'tür: (1) DL-6 (a) — `PutawayPickingPackingEntitlementGrantProfile.cs`'te yeni sabit, `KnownKeys`'e katılması, `ShippingPlanner`
+ve `WarehouseOperator` şablonlarına birer satır; (2) K-18 (a) — aynı dosyada `WarehouseOperator` açıklama dizesi, yedi resx değeri ve
+guard testinin o satırı. FU31 testlerindeki beklenen değer güncellemeleri (DL-0: `DefaultRolePermissionTemplateTests.cs:338`, `:368`,
+`:375`, `EntitlementPermissionSyncServiceTests.cs:3020`; DL-6: iki durumlu `PutawayPickingPackingEntitlementGrantProfileTests.cs` ve
+`PutawayPickingPackingPermissionOnboardingMongoTests.cs` değerleri) kayıt 16 karar 18'e dayanır ve bu sayıma girmez. Başka her FU31
+dosyası ve davranışı değişmez; K-14 (a) (FU31 depo yolunun profil parametreli genelleşmesi) yeni bir FU31 dokunuşudur ve ayrı sahip
+sözü ister. DL-0'ın iki liste satırı ve `:176` yorumu kayıt 10 (K-7 (a)) ve kayıt 11 karar 13'ün adıyla söylediği değişikliktir (Repo Scope DL-0).
 
 **Mimari sabit testler.** `AddPersistence` parmak izi (`ProductIdentityEntitlementReconciliationCommandContractTests.cs:700@576552baa`)
 değişmez: bu paket `Persistence/DependencyInjection.cs`'e dokunmaz. Kapalı yazıcı envanteri (`:121@576552baa`) eşitleme dosyasındaki çağrı
@@ -720,7 +763,7 @@ kalkar. Gerekçe: (1) Admin ve Viewer bu iki anahtarı bugün yalnız Envanter h
 modüller); depo rollerinin hak dışı bir modülün anahtarını taşıması, Admin'in bile taşımadığı bir yetki olurdu; (2) satırın kaynağı
 `SourceModuleCode = inventory-ledger`'dır ve hak düşünce geri alma bu kaynağa göre çalışır (AC-37); koşulsuz satır, hakkı düşen
 kiracıda kalırdı; (3) K-13 (a) (kayıt 09) sahibin aynı soruya verdiği cevaptır. Bu bir daraltma değil, hak modelinin kuralıdır; ama
-kayıttaki söz koşulsuz olduğu için açık varsayım olarak yazıldı. Rev 4.1'e verilecek «onayla» sözü V-1'i de kapsar; sahip
+kayıttaki söz koşulsuz olduğu için açık varsayım olarak yazıldı. Rev 4.2'ye verilecek «onayla» sözü V-1'i de kapsar; sahip
 "koşulsuz" derse C-11…C-13 ve AC-37 revizyonla değişir. Ayrı bir K açılmadı.
 
 **Görüntüleyici (ölçüm ve DL-0):** CRM, barkod ve Envanter modülleri genel döngüden geçer: Admin modülün bütün anahtarlarını, Viewer
@@ -845,8 +888,8 @@ Portlar AGENTS.md §3'tendir: Auth 5056, Inventory 5067, Gateway 5000.
 - [ ] AC-32 (zorunlu) — DL-1 C-10 ve `WarehouseOperator` açıklaması (K-17 (a) kayıt 13, K-18 (a) kayıt 14): (i) `putaway-picking-packing` ve `crm` kesin listede, katalogda `crm.account-ship-to.read` varken → `WarehouseOperator` `crm.account-ship-to.read`'i `Module` + `crm` ile alır ve `crm.account.lookup-validation`'ı almaz; `crm` hakkı düşünce ya da depo hakkı düşünce C-10 satırı kalkar (AC-4 ile aynı yol); aynı adlı sistem dışı `WarehouseOperator`'a hiçbir şey yazılmaz; (ii) profil dizesi (`PutawayPickingPackingEntitlementGrantProfile.cs:96`) ve `SharedResource.en.resx` değeri "Confirms putaway and pick tasks and packs." olur; öteki altı dosyanın değeri boş değil, en'den farklı ve Repo Scope kesim kuralına uyar (bugünkü yan cümlenin ayırıcısı ve sonrası yok); guard testi (`WarehouseRoleNameL10nGuardTests.cs:52-59`) yedi yeni dizeyle yeşildir; `git diff` yalnız bu yedi değeri, profil dizesini ve guard satırlarını değiştirir; (iii) FU32'den önce yaratılmış `WarehouseOperator` rolünün saklı `Description`'ı eşitlemeden sonra değişmez (gerçek Mongo). Sabotaj: kural tablosundan C-10 çıkarılınca `WarehouseOperator` anahtarı almaz ve (i) kırmızıya döner; C-10'a `crm.account.lookup-validation` eklenince (i) kırmızıya döner; `SharedResource.ar.resx` değerine eski yan cümle geri konunca guard testi kırmızıya döner.
 - [ ] AC-33 (zorunlu) — Koşucu, Off ve DryRun (K-12 (c); gerçek Mongo `diten_auth_fu32_itest`, sahipli loopback Mongo, 27017 yasak): fikstür dört kiracıdır — A (depo + CRM hakkı, FU31 rolleri, depo rollerinde `crm` satırı yok; ayrıca Admin'de hakkı artık olmayan bir FU32 dışı modülün bayat `Module` satırı ve Viewer'da FU31 daraltma adımının sileceği `System` kaynaklı `warehouse.outbound-shipments.read` satırı; kesin okumada depo beyanı `warehouse.layout-view.read`'i de içerir), B (depo + CRM hakkı, depo rollerinde C-1 / C-2 satırları zaten var; hak okuması kesin değil), C (yalnız CRM), D (`PlatformSystemTenant.Id`; A ile aynı hak ve rol durumu, bayat ve daraltma satırları olmadan). (i) Ayar yok / `""` / `"yes"` → Off: hiçbir koleksiyon okunmaz ya da yazılmaz (sahte hak istemcisi sıfır çağrı); (ii) DryRun → `roles`, `rolePermissions`, `authAuditLogs`, `auth_role_assignment_versions` (`RoleAssignmentVersionRepository.cs:17`) belge sayıları ve içerik özetleri önce / sonra aynı, sahte Platform iletimi sıfır çağrı; sonuç A ve D için C-1 / C-2 / C-10 planını (eklenecek satırlar, rol ve anahtar adıyla) listeler, B'yi "bilinmiyor" diye raporlar, C için boş plan verir; planda depo yolu satırı (`Module` + `putaway-picking-packing`) yoktur. Sabotaj: DryRun dalında Apply yolu (çapraz geçiş çağrısı) koşturulunca (ii) kırmızıya döner; kiracı süzgecine `TenantId != PlatformSystemTenant.Id` eklenince D'nin planı boş kalır ve (ii) kırmızıya döner.
 - [ ] AC-34 (zorunlu) — Koşucu, Apply (aynı fikstür): (i) Apply sonrası A'da `ShippingPlanner` / `WarehouseSupervisor` C-1 / C-2, `WarehouseOperator` C-10 satırlarını alır; Apply'ın eklediği ve sildiği satır kümesi DryRun planıyla birebir aynıdır (aynı fikstürün iki kopyasında DryRun sonucu ile Apply sonrası fark karşılaştırılır) ve her satır için FU31 yerel kesinlik denetim kaydı vardır; A'daki FU32 dışı bayat Admin satırı **yerinde kalır** (koşucu tam eşitleme ve bayat geri alma koşmaz); **depo dalı yok:** A'daki Viewer `warehouse.outbound-shipments.read` satırı yerinde kalır, hiçbir rolde `Module` + `putaway-picking-packing` satırı eklenmez ya da silinmez (`warehouse.layout-view.read` dahil), hiçbir rol yaratılmaz; D'de A ile aynı C satırları yazılır; B'ye hiçbir şey yazılmaz ve sonuçta "bilinmiyor" listesindedir; C'de hiçbir depo rolü yaratılmaz; kullanıcı-rol satırı sıfır; (ii) ikinci Apply (yeni barındırılan servis koşusu) `roles`, `rolePermissions`, `authAuditLogs` sayılarını değiştirmez ve sıfır yazma raporlar; (iii) A kiracısının Apply'ı başka kiracının satırına dokunmaz. Teslim kaydı ayrıca ortam başına koşu planını yazar: ortam, kip sırası (DryRun → rapor okuma → Apply → Off), kim, ne zaman, sonuç sayıları (kayıt 08). Sabotaj: Apply kiracı başına tam eşitlemeyi (`SyncTenantModulesWithKeysAsync`) çağırınca A'daki FU32 dışı bayat Admin satırı silinir ve (i) kırmızıya döner; Apply depo modülü için `GrantModuleWithKeysAsync` çağırınca (rev 4'teki dal) A'daki Viewer satırı daraltma adımıyla silinir, roller `warehouse.layout-view.read` alır ve (i) kırmızıya döner (rev 4 incelemesi F-3); Apply kesin olmayan okumayı boş hak listesi sayınca B'deki C-1 / C-2 satırları silinir ve (i) kırmızıya döner.
-- [ ] AC-35 (zorunlu) — DL-6 (a) depo profiline yeni anahtar (K-16 (a), kayıt 12; DL-6 kapısı "Açık kararlar"): (i) `ValidateDeclaredPermissionSet` bugünkü 23 anahtarlı beyanı ve `warehouse.layout-view.read` eklenmiş 24 anahtarlı beyanı kabul eder; (ii) 23 anahtarla sonuç bugünküyle aynıdır (Admin 23, Viewer 7, `WarehouseSupervisor` 23, `ShippingPlanner` 9, `WarehouseOperator` 7); 24 anahtarla Admin 24, Viewer 8, `WarehouseSupervisor` 24, `ShippingPlanner` 10, `WarehouseOperator` 8 ve yeni anahtar üç rolde ve Viewer'dadır; (iii) depo denetim kimlikleri `fu31-` önekiyle aynıdır, FU31'in öteki testleri değişmeden yeşildir, `PersonalDataReadKey` ve dışlama davranışı aynıdır; (iv) kayıt 12 sınırı: `git diff --name-only` FU31 dosyalarından yalnız `PutawayPickingPackingEntitlementGrantProfile.cs` ve `PutawayPickingPackingEntitlementGrantProfileTests.cs`'i gösterir, profil dosyasındaki fark yalnız yeni sabit, `KnownKeys` ve iki şablon satırıdır (K-18 (a)'nın açıklama dizesi DL-1'dedir), test dosyasındaki fark yalnız `:99` ve üretim beyanı testidir; yeni iddialar `Fu32DepotLayoutViewKeyTests.cs`'tedir (`git diff -U0` teslim kaydında). Sabotaj: anahtar `KnownKeys`'ten çıkarılınca 24 anahtarlı beyan reddedilir ve (i) kırmızıya döner; `WarehouseOperator` şablonundan çıkarılınca (ii) kırmızıya döner.
-- [ ] AC-36 (zorunlu) — DL-6 sıra koruması (rev 4 incelemesi F-2; DL-6 tesliminde ölçülür): (i) `PutawayPickingPackingEntitlementGrantProfileTests`'in üretim beyanı testi (`:126-150`) iki adlandırılmış durumu tanır: `Implemented` yeni anahtarı içermiyorsa 23 / 7 / 23 / 9 / 7, içeriyorsa 24 / 8 / 24 / 10 / 8; üretim beyanı ikisinden birine birebir eşit olmalıdır ve DL-6 (a) ile her iki durum yeşildir; (ii) bu test `auth-app` CI takımındadır ve her PR'da süzgeçsiz koşar (`.github/workflows/service-tests.yml:16`, `:70-71`, `:279-281`, sonuç işi `:424-443`); teslim kaydı bu satırları DL-6 tabanında yeniden ölçer; (iii) teslim kaydı DL-6 (a)'nın main'e giriş commit'ini yazar ve FU02 bildirim satırını (Dependencies) CT · Destek'e iletir. **Atalık ölçümü (`git merge-base --is-ancestor <DL-6 (a) commit'i> <FU02 DL-1 commit'i>`) DL-6 tesliminde ölçülemez** (DL-6 (a) FU02 DL-1'den önce main'e girer); FU02 DL-1 kabulüne aittir ve bu paket onu FU02'ye yazmaz — bildirim satırıdır. Sabotaj (üretim kodunda, yerel ve geri alınır): (a) DL-6 (a) geri alınmış bir ağaçta InventoryService `WarehousePermissions.Implemented`'a `warehouse.layout-view.read` eklenince üretim beyanı testi kırmızıya döner (yanlış sıranın FU02 PR'ında yakalandığının kanıtı); (b) DL-6 (a)'lı ağaçta beyana `KnownKeys` dışı bir anahtar (`warehouse.layout-view.export`) eklenince test kırmızıya döner. İki ret çıktısı ve geri koyunca yeşil teslim kaydında.
+- [ ] AC-35 (zorunlu) — DL-6 (a) depo profiline yeni anahtar (K-16 (a), kayıt 12; DL-6 kapısı "Açık kararlar"): (i) `ValidateDeclaredPermissionSet` bugünkü 23 anahtarlı beyanı ve `warehouse.layout-view.read` eklenmiş 24 anahtarlı beyanı kabul eder; (ii) 23 anahtarla sonuç bugünküyle aynıdır (Admin 23, Viewer 7, `WarehouseSupervisor` 23, `ShippingPlanner` 9, `WarehouseOperator` 7); 24 anahtarla Admin 24, Viewer 8, `WarehouseSupervisor` 24, `ShippingPlanner` 10, `WarehouseOperator` 8 ve yeni anahtar üç rolde ve Viewer'dadır; (iii) depo denetim kimlikleri `fu31-` önekiyle aynıdır, FU31'in öteki testleri değişmeden yeşildir, `PersonalDataReadKey` ve dışlama davranışı aynıdır; (iv) kayıt 12 ve kayıt 16 sınırı: `git diff --name-only` FU31 dosyalarından yalnız `PutawayPickingPackingEntitlementGrantProfile.cs`, `PutawayPickingPackingEntitlementGrantProfileTests.cs` ve `PutawayPickingPackingPermissionOnboardingMongoTests.cs`'i gösterir, profil dosyasındaki fark yalnız yeni sabit, `KnownKeys` ve iki şablon satırıdır (K-18 (a)'nın açıklama dizesi DL-1'dedir), profil test dosyasındaki fark yalnız `ExpectedProduction` (`:54-61`), `:99` ve üretim beyanı testinin (`:126-150`) beklenen değerleridir, Mongo test dosyasındaki fark yalnız üretim beyanı vakasının (`:257-273`) beklenen değerleridir (iki dosyada da yeni yöntem, vaka ya da yardımcı yok); yeni iddialar `Fu32DepotLayoutViewKeyTests.cs`'tedir (`git diff -U0` teslim kaydında). Sabotaj: anahtar `KnownKeys`'ten çıkarılınca 24 anahtarlı beyan reddedilir ve (i) kırmızıya döner; `WarehouseOperator` şablonundan çıkarılınca (ii) kırmızıya döner.
+- [ ] AC-36 (zorunlu) — DL-6 sıra koruması (rev 4 incelemesi F-2; DL-6 tesliminde ölçülür): (i) `PutawayPickingPackingEntitlementGrantProfileTests`'in üretim beyanı testi (`:126-150`, `ExpectedProduction` `:54-61`) ve `PutawayPickingPackingPermissionOnboardingMongoTests`'in üretim beyanı vakası (`:257-273`) iki adlandırılmış durumu tanır (Repo Scope DL-6 tablosu): `Implemented` yeni anahtarı içermiyorsa 23 / 7 / 23 / 9 / 7 ve bugünkü rol listeleri, içeriyorsa 24 / 8 / 24 / 10 / 8 ve Viewer, `ShippingPlanner`, `WarehouseOperator` listelerinde yeni anahtar; üretim beyanı ikisinden birine birebir eşit olmalıdır ve DL-6 (a) ile her iki durum iki testte de yeşildir. Pozitif kontrol (yerel, geri alınır): DL-6 (a)'lı ağaçta InventoryService `WarehousePermissions.Implemented`'a `warehouse.layout-view.read` eklenince (FU02 DL-1 benzetimi) iki test de yeşildir ve Auth test dosyalarında fark yoktur; (ii) iki test `auth-app` CI takımındadır ve her PR'da süzgeçsiz koşar (`.github/workflows/service-tests.yml:16`, `:70-71`, `:279-281`, sonuç işi `:424-443`; Mongo vakası için sahipli Mongo `auth-*` takımlarında zorunludur, `:267-268`); teslim kaydı bu satırları DL-6 tabanında yeniden ölçer; (iii) teslim kaydı DL-6 (a)'nın main'e giriş commit'ini yazar ve FU02 bildirim satırını (Dependencies) CT · Destek'e iletir. **Atalık ölçümü (`git merge-base --is-ancestor <DL-6 (a) commit'i> <FU02 DL-1 commit'i>`) DL-6 tesliminde ölçülemez** (DL-6 (a) FU02 DL-1'den önce main'e girer); FU02 DL-1 kabulüne aittir ve bu paket onu FU02'ye yazmaz — bildirim satırıdır. Sabotaj (üretim kodunda, yerel ve geri alınır): (a) DL-6 (a) geri alınmış bir ağaçta InventoryService `WarehousePermissions.Implemented`'a `warehouse.layout-view.read` eklenince iki üretim beyanı testi de kırmızıya döner (yanlış sıranın FU02 PR'ında yakalandığının kanıtı); (b) DL-6 (a)'lı ağaçta beyana `KnownKeys` dışı bir anahtar (`warehouse.layout-view.export`) eklenince test kırmızıya döner. İki ret çıktısı ve geri koyunca yeşil teslim kaydında.
 - [ ] AC-37 (zorunlu) — DL-6 (b) C-11…C-13 (DL-1'den sonra; iki hak koşulu V-1): `inventory-ledger` ve `putaway-picking-packing` kesin listede → `WarehouseSupervisor`, `ShippingPlanner`, `WarehouseOperator` `inventory.locations.read` ve `inventory.stock.read`'i `Module` + `inventory-ledger` ile alır; Admin ve Viewer iki anahtarı genel döngüden bugünkü gibi alır (C kuralı Admin / Viewer satırı yazmaz); `inventory-ledger` listede yoksa üç rolde `inventory-ledger` satırı yoktur; Envanter ya da depo hakkı düşünce üç roldeki kural satırları kalkar. Sabotaj: kural tablosundan C-13 çıkarılınca `WarehouseOperator` iki anahtarı almaz ve test kırmızıya döner.
 
 ## Test Expectations
@@ -859,7 +902,7 @@ Portlar AGENTS.md §3'tendir: Auth 5056, Inventory 5067, Gateway 5000.
 | Profil birim | Sayım ve geri çağırma profillerinin küme eşitliği, beyan kuralı, katalog tanımı (AC-17, AC-18, AC-21, AC-23) |
 | Gerçek Mongo | `diten_auth_fu32_itest`, ayrı sahipli örnek, uygulama 27017 yasak; AC-8, AC-9, AC-19, AC-25, AC-26, AC-28, AC-29, AC-33, AC-34. Tekrar vakaları yeni EventId ile ikinci olaydır (üçüncü tur F-2) |
 | Koşucu | Off / DryRun / Apply; DryRun yazmaz; Apply yalnız çapraz geçiş ve DryRun planıyla aynı satırlar; depo dalı yok (sabotajla); platform sistem kiracısı dahil; ikinci Apply sıfır yazma; kesin olmayan kiracı atlanır (AC-33, AC-34) |
-| Depo profili (DL-6) | 23 ve 24 anahtarlı beyan, iki durumlu üretim beyanı testi ve onun CI'daki yeri, kayıt 12 sınırının `git diff` ölçümü (AC-35, AC-36) |
+| Depo profili (DL-6) | 23 ve 24 anahtarlı beyan, iki durumlu iki FU31 testi (profil testi ve Mongo vakası), FU02 DL-1 benzetimiyle pozitif kontrol ve CI'daki yerleri, kayıt 12 sınırının `git diff` ölçümü (AC-35, AC-36) |
 | Denetim | Yerel satır sayısı ve deterministik kimlikler, forwarder çağrı sayısı, çökme kancası, yerel yazım hatası (AC-7, AC-19, AC-23) |
 | Gerileme | FU31 testlerinin tamamı (yalnız Repo Scope'ta adı geçen iddialar değişir), FU20 / FU22 / BL-592 profilleri, iki mimari sabit test, Görüntüleyici listeleri (AC-10, AC-11, AC-16, AC-35) |
 | Rol adı ve açıklaması | `frontend/Diten.Web.Tests` guard testi profil kaynaklarından (AC-20, AC-24, AC-32 (ii)) |
@@ -887,27 +930,29 @@ Yeni sayfa yok, sayfa yardımı yok. Bu paket mevcut rol ekranlarına yalnız ro
 ## Ready-for-dev Checklist
 
 - [x] Golden Reference kararı yazıldı (`none`; gerekçe künye notunda).
-- [x] Frontmatter zorunlu alanları dolu; `status: ready-for-dev` (rev 4.1, onaysız; künye notu); `target` 2026-12-18 (K-8, kayıt 05; DL-6 hariç).
+- [x] Frontmatter zorunlu alanları dolu; `status: ready-for-dev` (rev 4.2, onaysız; künye notu); `target` 2026-12-18 (K-8, kayıt 05; DL-6 hariç).
 - [x] Layout & Shell Contract: `.cshtml` oluşturulmuyor, yazılacak `Layout` satırı yok.
 - [x] Validation Rules, Failure Path to Verify (mükerrer, eksik küme, yetkisiz, eşzamanlılık), Authorization Convention ve Gateway kararı.
 - [x] Audited Events: yeni yazma komutu yok; eşitlemenin denetim satırları yazılı.
 - [x] Acceptance Criteria kimlikli; her maddede üretim kodu sabotajı.
-- [ ] Sahibin **rev 4.1'e** «onayla» sözü (kayıt 04: "Paket onayı yalnız sahibin «onayla» sözüyle"; rev 3'ün onayı rev 4.1'i kapsamaz). Söz V-1 varsayımını ve kayıt 12'nin "23 → 24" sözünün iki durumlu test okumasını da kapsar; ikisi onay kartında ayrı satır olarak gösterilir.
+- [ ] Sahibin **rev 4.2'ye** «onayla» sözü (kayıt 04: "Paket onayı yalnız sahibin «onayla» sözüyle"; rev 3'ün onayı rev 4.2'yi kapsamaz). Söz paketin tek açık CT varsayımı V-1'i de kapsar; V-1 onay kartında ayrı satır olarak gösterilir. FU31 testlerindeki beklenen değer güncellemeleri (DL-0: `DefaultRolePermissionTemplateTests.cs:338`, `:368`, `:375`, `EntitlementPermissionSyncServiceTests.cs:3020`; DL-6: iki durumlu `PutawayPickingPackingEntitlementGrantProfileTests.cs:54-61`, `:99`, `:126-150` ve `PutawayPickingPackingPermissionOnboardingMongoTests.cs:257-273`) CT okuması değildir, kayıt 16 karar 18'e dayanır ve kayıt 14'ün dokunuş sayımına girmez; onay kartında bu dayanakla tek bilgi satırı olarak gösterilir.
 - [x] Kayıt satırı `MOD-0018-FU32` (K-9) main'de (`module-id-registry.md:96`); `verify_module_id.py --check-id` 2026-12-03'te yeniden koşuldu (çıkış 0).
-- [ ] Rev 4.1 için yeni CT-APR-02 bağımsız inceleme (yazandan ayrı, ipucusuz, salt okunur oturum — kayıt 04 karar 5), `reviews.tsv` satırı, açık ENGEL yok. Rev 4'ün incelemesi (`2026-12-03-256feb68`, KOŞULLU) rev 4.1'i kapsamaz.
-- [ ] Rev 4.1 için yeni CT-APR-01 onay satırı (yüksek risk: yetki, kiracı verisi, Görüntüleyici dışlaması) — paketi yazmamış onaylayıcı.
+- [ ] Rev 4.2 için yeni CT-APR-02 bağımsız inceleme (yazandan ayrı, ipucusuz, salt okunur oturum — kayıt 04 karar 5), `reviews.tsv` satırı, açık ENGEL yok. Rev 4 ve rev 4.1'in incelemeleri (`2026-12-03-256feb68`, `2026-12-03-929fe4db`; ikisi KOŞULLU) rev 4.2'yi kapsamaz.
+- [ ] Rev 4.2 için yeni CT-APR-01 onay satırı (yüksek risk: yetki, kiracı verisi, Görüntüleyici dışlaması) — paketi yazmamış onaylayıcı.
 - [ ] Dilim kapıları ("Açık kararlar" ilk tablosu): DL-0 ← yalnız kod kapısı, kendi PR'ı, başka dilimi beklemez (kayıt 15); DL-1 ← yalnız kod kapısı (var olan kiracı kabulü AC-28 + AC-33 / AC-34); DL-2 ← MOD-0182 kodu main'de; DL-3 ← K-3, K-4, K-6, K-14 ve rev 5 (var olan kiracı AC-29 + koşucunun profil dalı); DL-4 ← K-1, K-6, K-14, DL-1, DL-3 ve rev 5 (var olan kiracı AC-25 + koşucunun profil dalı); DL-5 ← K-2 + iki modülün kodu; DL-6 ← kod kapısı + FU02'nin onay satırlı sürümü (bugün sağlanıyor) + (b) için DL-1. K-7, K-9…K-13, K-16, K-17, K-18 kapandı (kayıt 06…14).
 - [ ] MOD-0181 ve MOD-0177 sahiplerine kapalı anahtar kümesi bildirimi (Dependencies) yapıldı.
 - [ ] MVP-1 sahibine (CT · Destek üzerinden) üç bildirim: (1) #476 canlıya DL-0 main'e girmeden çıkmaz (kayıt 11) ve DL-0'lı
       Auth canlıya çıkana kadar main'den hiçbir Platform canlı yayını yapılmaz (kayıt 15 karar 17); (2) MOD-0178-FU02 DL-1'in
       `warehouse.layout-view.read` beyanı DL-6 (a) main'e girmeden main'e girmez; girerse FU31 profil testi FU02'nin kendi PR'ında
-      kırmızıya döner; FU02 DL-1 kabulü `auth-app` yeşilini ve atalık ölçümünü yazar (Dependencies, AC-36); (3) FU02 satır 320 / 891'in
+      kırmızıya döner; doğru sırada (DL-6 (a) ve iki durumlu iki FU31 testi main'de) FU02 DL-1'in PR'ında `auth-app` yeşil kalır, çünkü
+      iki test durum 2'ye geçer, ve FU02 Auth testine dokunmaz (kayıt 16 karar 18); FU02 DL-1 kabulü `auth-app` yeşilini ve atalık
+      ölçümünü yazar (Dependencies, AC-36); (3) FU02 satır 320 / 891'in
       FU31 ölçümü eskidir; MOD-0149 satır 875 ile K-17 (a) farkı (Follow-up).
 - [ ] Ekran yok, tur yok, sayfa yardımı yok (UXH-001).
 
 ## Implementation Notes
 
-**Okunan kaynaklar (tam yol; numaralı okuma ya da `grep -n`; rev 3 HEAD `576552baa`, rev 4 HEAD `9520066b4`, rev 4.1 HEAD `04cf5cf0c`):**
+**Okunan kaynaklar (tam yol; numaralı okuma ya da `grep -n`; rev 3 HEAD `576552baa`, rev 4 HEAD `9520066b4`, rev 4.1 HEAD `04cf5cf0c`, rev 4.2 HEAD `4af522fb2`):**
 
 1. Sahip kayıtları: `docs/records/decisions/2026-11/mod-0018-fu32-decisions-01.md` … `-09.md`, `docs/records/decisions/2026-12/mod-0018-fu32-decisions-10.md`,
    `…-11.md` (tamamı); üçüncü tur bulguları `docs/records/reviews/MOD-0018-FU32/2026-11-30-26dbfecb.md` (tamamı).
@@ -953,6 +998,15 @@ Yeni sayfa yok, sayfa yardımı yok. Bu paket mevcut rol ekranlarına yalnız ro
    280-345, 395-452; `InternalEventsController.cs` 270-310; `EntitlementPermissionSyncService.cs` 184-186, 210-218, 245-249, 575-598,
    1094-1098, 1158-1162; yedi resx dosyasının `RoleDescription_WarehouseOperator` satırı; `WarehouseRoleNameL10nGuardTests.cs` 45-59;
    kayıt 08 ve 11'in karar bölümleri; kayıt 15 (tamamı).
+10. Rev 4.2 (HEAD `4af522fb2`): kayıt 16 (tamamı); rev 4.1 incelemesi `docs/records/reviews/MOD-0018-FU32/2026-12-03-929fe4db.md`
+   (tamamı); kayıt 10, 12, 13, 14'ün karar bölümleri;
+   `services/Diten.AuthService/tests/Diten.AuthService.Application.Tests/Roles/PutawayPickingPackingPermissionOnboardingMongoTests.cs`
+   1-80, 155-175, 230-290; `PutawayPickingPackingEntitlementGrantProfileTests.cs` 1-170; `PutawayPickingPackingEntitlementGrantProfile.cs`
+   40-208; `EntitlementPermissionSyncService.cs` 1030-1100; `DefaultRolePermissionTemplate.cs` 112-235; `DefaultRolePermissionTemplateTests.cs`
+   335-376; `EntitlementPermissionSyncServiceTests.cs` 3018-3021; `OwnedMongoFactAttribute.cs` 27-35 (`services/Diten.AuthService/tests/
+   Diten.AuthService.Application.Tests/Persistence/`); `.github/workflows/service-tests.yml` 68-73, 265-282, 404-405; `scripts/pack_approval.py`
+   37-47, 78-79, 118-124, 412-450, 1486-1507; `scripts/prompt_gate.py` 205-217, 863-890, 940-986; FU31 paketi `DefaultRolePermissionTemplate`
+   satırları (`grep -n`; 146-147, 184, 229).
 
 **Makineyle okunan desenler ve sonuçları (bu oturumda koşuldu):**
 
@@ -978,6 +1032,14 @@ Yeni sayfa yok, sayfa yardımı yok. Bu paket mevcut rol ekranlarına yalnız ro
 - Rev 4.1: yazıcı envanteri kökleri altında `alıcı.Reconcile…Async(` → 0 (komut Repo Scope'ta).
 - Rev 4.1: `grep -rn "RoleDescription_WarehouseOperator"` yedi resx → en / tr `:576`, fr / es / zh / ar / ru `:512`; `grep -rln "does not see the ship-to"`
   `services frontend` → profil, guard testi, en resx (ve `CrmManifestProvider.cs`'te ilgisiz bir anahtar açıklaması).
+- Rev 4.2: `grep -rn --include='*.cs' "ProductionDeclaration()\|ExpectedProduction(\|KnownKeys.Count" services/Diten.AuthService/tests
+  frontend/Diten.Web.Tests` → yalnız iki FU31 dosyası (profil testi `:54`, `:67`, `:99`, `:131`, `:136`, `:249`; Mongo testi `:262`,
+  `:267`); `grep -rln --include='*.cs' "Diten.InventoryService" services/Diten.AuthService/tests` → yalnız profil testi. Yani üretim
+  beyanını okuyan Auth testi bu ikisidir; `:249` (`ValidatePermissionDefinitions`) anahtarın tanımından türettiği için iki durumda da
+  değişmez.
+- Rev 4.2: `pack_approval.slices(<bu paket>)` → `DL-0…DL-6` (7 dilim); `prompt_gate.slice_problems({"slices": ["DL-0"], "wp": W}, True,
+  <7 dilim>, None)` → sorun yok, not "dilim: DL-0 · paketin 7 diliminden"; yedi dilim tek WP'de, `whole_pack` yok → ENGEL
+  (Python ile doğrudan çağrıldı; koşulan tam araç değil, işlev).
 
 **Çıkarımlar (ölçülmedi, işaretli):**
 
@@ -1099,19 +1161,30 @@ ve eşitleme birim testleri, üretim kodu sabotajı). Dilim başına engeller "A
 hizalaması:** plan satırı verilmedi; DL-0 ve DL-6 da plan satırına bağlanmadı (`plan satırı yok`); DL-6 yeni bir plan MVP'si getirmez,
 MOD-0178-FU02'nin Auth eşlemesidir (takip paketi gerekmez; karar sahibin «onayla» sözüyle kesinleşir).
 
+**DL-0 yolu (araçlarla uyum; ölçüm HEAD `4af522fb2`).** Paket tek «onayla» sözü ve tek CT-APR-01 onay satırıyla onaylanır; dilim başına
+onay yoktur. `scripts/pack_approval.py` onay satırını paketin tamamının sha256'sına bağlar (`APPROVAL_COLUMNS` `:78-79`: `pack`,
+`pack_sha256`, … `note`; dilim sütunu yok) ve CT-APR-02 için yalnız paketin bir `## Teslim dilimleri` tablosu taşımasını ve tek dilimli
+olmamasını ister (`:440-445`; bu paket 7 dilim). Dilim kuralını dağıtımda `scripts/prompt_gate.py` uygular: her ürün WP isteminin
+`Kapsanan dilim:` satırı (`:208-217`) paketin dilim kimlikleriyle karşılaştırılır (`slice_problems` `:967-986`, `pa.slice_rule`
+`pack_approval.py:1486-1507`); ENGEL yalnız alan yoksa, paket sürümünde olmayan bir dilim yazılmışsa ya da bütün dilimler tek WP'deyse ve
+onay satırında o WP için `whole_pack=<WP>` yoksa doğar. Ayrıca her yeni dağıtım bu paket sürümünün geçerli bağımsız incelemesini ister
+(S-5, `check_dispatch_review` `:863`). Bu yüzden onaydan sonra DL-0 kendi WP'si (`Kapsanan dilim: DL-0`), kendi dalı ve kendi PR'ıyla
+gider; `whole_pack` gerekmez ve kullanılmaz; araçlar DL-1…DL-6'nın kapılarını ("Açık kararlar" ilk tablosu) okumaz, o kapılar CT
+dağıtımının paket metninden uyguladığı kurallardır ve DL-0'ı beklemeye almaz. DL-0'ın gerekli kanıtı E3'tür (AC-30, AC-31, AC-12, AC-13).
+
 ## Açık kararlar
 
 **Dilim kapıları (hangi açık karar ya da bağımlılık hangi dilimi engeller):**
 
 | Dilim | Engelleyen açık karar / bağımlılık |
 |---|---|
-| DL-0 | Yalnız kod kapısı (rev 4.1 onayı, AC-12). Başka K ya da dilim beklemez; kendi PR'ı ve yayını (kayıt 11, kayıt 15) |
+| DL-0 | Yalnız kod kapısı (rev 4.2 onayı, AC-12). Başka K ya da dilim beklemez; kendi PR'ı ve yayını (kayıt 11, kayıt 15) |
 | DL-1 | Yalnız kod kapısı. K kapısı yok: K-17 (kayıt 13) ve K-18 (kayıt 14) kapandı. Var olan kiracı kabulü AC-28 (olay yolu) + AC-33 / AC-34 (koşucu) |
 | DL-2 | Kod kapısı; MOD-0182 anahtarları ve `BARCODE-RFID` manifesti main'de. Var olan kiracılar koşucuyla. K-5 engellemez |
 | DL-3 | K-3, K-4, K-6, K-14 ve onları işleyen rev 5. Var olan kiracı AC-29 + koşucunun sayım profil dalı (rev 5) |
 | DL-4 | K-1, K-6, K-14 ve rev 5; DL-1 ve DL-3. Var olan kiracı AC-25 + koşucunun geri çağırma profil dalı (rev 5) |
 | DL-5 | K-2; `mdm.business-partners.*` (MOD-0049-FU01) ve `THIRD-PARTY-LOGISTICS` (MOD-0179) kodda |
-| DL-6 | **Kesin kapı (rev 4 incelemesi F-1):** (1) rev 4.1'in kod kapısı (AC-12); (2) MOD-0178-FU02'nin anahtar adını (`warehouse.layout-view.read`) ve beş rol dağılımını taşıyan sürümünün main'de, o sürümün sha256'sına bağlı bir CT-APR-01 onay satırıyla bulunması — **bugün sağlanıyor:** r4, sha256 `eb65bba9…`, `approvals.tsv:143`, `pack_approval.py check` çıkış 0; (3) (b) için DL-1 main'de. DL-6 FU02'nin **kod iznini beklemez** (FU02 künyesi `draft`; S-49 uyarısı: satır FU02 koduna izin vermez); tersine DL-6 (a) FU02 DL-1'den önce main'e girer (AC-36). FU02'nin sonraki bir sürümü anahtar adını ya da beş rol dağılımını değiştirirse DL-6 durur ve bu paket revizyonla güncellenir. K-16 kapandı (kayıt 12). K-19 DL-6 (a)'nın kodunu engellemez |
+| DL-6 | **Kesin kapı (rev 4 incelemesi F-1):** (1) rev 4.2'nin kod kapısı (AC-12); (2) MOD-0178-FU02'nin anahtar adını (`warehouse.layout-view.read`) ve beş rol dağılımını taşıyan sürümünün main'de, o sürümün sha256'sına bağlı bir CT-APR-01 onay satırıyla bulunması — **bugün sağlanıyor:** r4, sha256 `eb65bba9…`, `approvals.tsv:143`, `pack_approval.py check` çıkış 0; (3) (b) için DL-1 main'de. DL-6 FU02'nin **kod iznini beklemez** (FU02 künyesi `draft`; S-49 uyarısı: satır FU02 koduna izin vermez); tersine DL-6 (a) FU02 DL-1'den önce main'e girer (AC-36). FU02'nin sonraki bir sürümü anahtar adını ya da beş rol dağılımını değiştirirse DL-6 durur ve bu paket revizyonla güncellenir. K-16 kapandı (kayıt 12). K-19 DL-6 (a)'nın kodunu engellemez |
 
 **Kararlar:**
 
@@ -1132,10 +1205,39 @@ MOD-0178-FU02'nin Auth eşlemesidir (takip paketi gerekmez; karar sahibin «onay
 | K-13 | DL-2 koşulu | (a) iki hak · (b) yalnız barkod hakkı | **Kapandı 2026-11-30 (kayıt 09 #10): (a).** Depo hakkı düşünce C-3 / C-4 satırları da kalkar (AC-15) | MOD-0018 sahibi | — |
 | K-14 | Kayıt 01: "FU31 donmuş kalır; bu iş FU31'e eklenmez." Sayım ve geri çağırma profilleri FU31 depo yolunun yöntemini kullanır | (a) FU31 yolu profil parametreli hale gelir, depo profili ilk örnektir (tek kod, FU31 kodu değişir) · (b) FU31 kodu hiç değişmez, FU32 aynı adımlarla ayrı yol yazar (kopya, FU31'e dokunmaz) | Öneri yok; iki seçenekte de AC-16 FU31 davranışını korur, (b)'de ayrıca FU31 dosyalarında fark olmadığını ölçer. K-16 kapandı (kayıt 12) ve K-14'ü kapsamaz; kayıt 14 FU31'e başka her dokunuşun yeni sahip sözü istediğini yazar, yani (a) yeni bir FU31 dokunuşudur ve ayrı söz ister | MOD-0018 sahibi | DL-3, DL-4 (TBD) |
 | K-15 | Var olan Viewer rollerindeki `crm.account-ship-to.read` satırlarının geri alınması (DL-0 yalnız ileriye dönüktür: eşitleme yolu satır eklemekle yetinir, kural dışında kalan satırı silmez — `GrantPermissionsToRolesAsync` `:402-434`, `RevokeModuleAsync` yalnız hak düşünce) | — | **Canlı için soru boştur (kayıt 11 karar 13):** #476 canlıya DL-0 main'e girmeden çıkmaz; kayıt 15 karar 17 ile DL-0'lı Auth canlıya çıkana kadar main'den hiçbir Platform canlı yayını yapılmaz; yayın bu iki karara uyduğu sürece canlıda #476'dan gelen Viewer satırı beklenmez. **Dev / test için yalnız ölçüm notu:** DL-0 kabulünde CT · Auth her ortamda salt okunur sayar (Viewer sistem rolü, anahtar `crm.account-ship-to.read`, `IsDeleted = false`, kaynak System ya da Module `crm`) ve sonucu teslim kaydına yazar. Satır bulunursa geri alma bu paketin kapsamı değildir; sahibe ayrı soru olarak gider (emsal FU31 q10a, `Q10aViewerOutboundReadRetraction.cs:21-28`) | MOD-0018 sahibi (canlı yayın sırası: MVP-1 sahibi) | Hiçbiri (bilgi) |
-| K-16 | **FU31 dondurma istisnası (DL-6 (a)).** Kayıt 01 karar 1 "FU31 donmuş kalır; bu iş FU31'e eklenmez" der. Karar 12 `warehouse.layout-view.read`'in FU31 profiline girmesini gerektirir | (a) istisna kabul: DL-6 (a) FU31 profilini Repo Scope'taki satırlarla değiştirir; FU31'in öteki davranışı bit bit aynı (AC-35) · (b) istisna yok: FU31 kodu değişmez; FU02 anahtarı `PUTAWAY-PICKING-PACKING` manifestinde bildiremez ve başka bir modül kodu ya da sayfa düzeni seçmek zorunda kalır (MOD-0178 sahibinin işi; XMC-001) | **Kapandı 2026-12-03 (kayıt 12 karar 14): (a)**, «Evet, açılsın» (aktarılan). Tek istisna; sınırı kayıttadır: tek dosya `PutawayPickingPackingEntitlementGrantProfile.cs` (yeni sabit, `KnownKeys` 23 → 24, `ShippingPlanner` ve `WarehouseOperator` şablonlarına birer satır), FU31 testlerinde yalnız sayı iddiaları; K-18 ve K-14 ayrı (Runtime Constraints "FU31 dokunuş sınırı"). (b) seçilmediği için FU02'ye yeniden tasarım yükü doğmadı | MOD-0018 sahibi; bilgi MVP-1 sahibi (FU02, XMC-001; rev 4 incelemesi F-9) | — |
+| K-16 | **FU31 dondurma istisnası (DL-6 (a)).** Kayıt 01 karar 1 "FU31 donmuş kalır; bu iş FU31'e eklenmez" der. Karar 12 `warehouse.layout-view.read`'in FU31 profiline girmesini gerektirir | (a) istisna kabul: DL-6 (a) FU31 profilini Repo Scope'taki satırlarla değiştirir; FU31'in öteki davranışı bit bit aynı (AC-35) · (b) istisna yok: FU31 kodu değişmez; FU02 anahtarı `PUTAWAY-PICKING-PACKING` manifestinde bildiremez ve başka bir modül kodu ya da sayfa düzeni seçmek zorunda kalır (MOD-0178 sahibinin işi; XMC-001) | **Kapandı 2026-12-03 (kayıt 12 karar 14): (a)**, «Evet, açılsın» (aktarılan). Tek istisna; sınırı kayıttadır: tek dosya `PutawayPickingPackingEntitlementGrantProfile.cs` (yeni sabit, `KnownKeys` 23 → 24, `ShippingPlanner` ve `WarehouseOperator` şablonlarına birer satır), FU31 testlerinde yalnız sayı iddiaları (kayıt 16 karar 18 bunu beklenen değerlere — anahtar kümeleri, rol listeleri, sayılar — genişletti); K-18 ve K-14 ayrı (Runtime Constraints "FU31 dokunuş sınırı"). (b) seçilmediği için FU02'ye yeniden tasarım yükü doğmadı | MOD-0018 sahibi; bilgi MVP-1 sahibi (FU02, XMC-001; rev 4 incelemesi F-9) | — |
 | K-17 | `WarehouseOperator` `crm.account.lookup-validation`'ı da alsın mı? MOD-0149 satır 875 "Sevkiyat rolleri iki anahtarı birlikte alır" der; karar 11 bu rol için yalnız `crm.account-ship-to.read`'i söyler | (a) hayır: C-10 yalnız `crm.account-ship-to.read` · (b) evet: C-10 iki anahtar | **Kapandı 2026-12-03 (kayıt 13 karar 15): (a)**, «Hayır, almasın» (aktarılan). C-10 yalnız `crm.account-ship-to.read`; gerekçe `WarehouseOperator` sevkiyat yaratmaz ve güncellemez (`PutawayPickingPackingEntitlementGrantProfile.cs:94-98`). (a) karar 11'in harfiyen sözüydü; rev 4 C-10'u bu soruya bağlamıştı, rev 4.1'de bağ yok (rev 4 incelemesi F-6). MOD-0149 metni farkı MVP-1 sahibine bilgi (Follow-up) | MOD-0018 sahibi; bilgi MVP-1 sahibi | — |
 | K-18 | `WarehouseOperator` açıklaması "…does not see the ship-to address." C-10 ile artık doğru değil | (a) açıklama düzeltilir: en "Confirms putaway and pick tasks and packs."; yedi dilde aynı kesim; FU31 profil dizesi ve guard testi · (b) değişmez | **Kapandı 2026-12-03 (kayıt 14 karar 16): (a)**, «Evet, düzeltilsin» (aktarılan). FU31'e ikinci ve son dokunuş. Repo Scope "DL-1 — `WarehouseOperator` açıklaması" (yedi resx satırı, kesim kuralı, altı dilin metni l10n-agent'ın), AC-32 (ii)–(iii). Var olan kiracıların saklı açıklaması değişmez (`EntitlementPermissionSyncService.cs:1160-1161`) | MOD-0018 sahibi | — |
 | K-19 | **DL-6 (a)'nın var olan kiracılara ulaşması** (rev 4 incelemesi F-3'ün sonucu). Koşucu depo yolunu koşmaz; anahtar var olan kiracıya yalnız kiracının sonraki kesin hak olayında gelir (`EntitlementSyncConsumer.cs:165`, `:174`; sağlama yolu `InternalEventsController.cs:301` yalnız yeni kiracı). Olay gelmeyen kiracıda Admin dahil kimse 3D sayfasını açamaz (UAS-001 erişim reddi). Bugün manifeste eklenen her yeni anahtar için de durum budur | (a) doğal yol yeter · (b) koşucuya rev 5'te dar bir depo dalı: yalnız `warehouse.layout-view.read`'i, yalnız var olan `IsSystem` Admin / Viewer / üç depo rolüne, yalnız kesin okumada depo hakkı ve beyanda anahtar varken ekler; silmez, rol yaratmaz, FU31 yolunu ve FU31 dosyalarını çağırmaz / değiştirmez; DryRun ile aynı plan, kendi AC'si · (c) koşucu FU31 depo yolunun tamamını koşar | (b): kayıt 01 ve 08'in "var olan kiracılar dahil" ilkesini karşılayan seçenekler içinde en az yetkili olanıdır; (c) F-3'ün reddettiği yoldur (Viewer daraltma silmesi, rol yaratma, FU31 kodunda yeni dokunuş). (b) bu sürümde yazılmaz; seçilirse rev 5'te tasarım ve AC ile gelir | MOD-0018 sahibi; bilgi MVP-1 sahibi (FU02 DL-2 canlı turu) | DL-6'nın var olan kiracı kabulü (rev 5); DL-6 (a) kodunu engellemez |
+
+## Revizyon notu — rev 4.2 (2026-12-03)
+
+**Neden.** Rev 4.1 (sha256 `929fe4db…`, commit `5563c625a`) onaylanmadan bağımsız incelemeye gitti ve KOŞULLU döndü
+(`docs/records/reviews/MOD-0018-FU32/2026-12-03-929fe4db.md`: 1 ÖNEMLİ, 6 DÜŞÜK). Aynı gün sahip kayıt 16 karar 18'i verdi («Evet,
+güncellesin», CT · Destek'in aktardığı söz; kapsam kararı, onay değil). Rev 4.2 yalnız F-1 ve F-7'yi kapatır ve DL-0 yolunu araçlarla
+ölçerek yazar; tur bütçesi buydu. Rev 4.2 son metin sürümüdür (kayıt 16 "Tur sınırı": dar incelemeden sonra yalnız KRİTİK bir bulgu yeni
+sürüm açar). Rev 4.2 bir içerik değişikliğidir: yeni bağımsız inceleme (CT-APR-02), sahibin bu sürüme «onayla» sözü ve yeni CT-APR-01
+onay satırı gerekir. Rev 4.1 notu geçmiş olarak durur.
+
+**Numaralar.** DL-0…DL-6, C-1…C-13, AC-1…AC-37, K-1…K-19 korundu; yeni dilim, C, AC ya da K yok. Künye (frontmatter) değişmedi.
+Değişen AC'ler: AC-35 (iv), AC-36 (i), (ii) ve sabotaj (a).
+
+**Kapanış tablosu:**
+
+| Madde | Kaynak | Durum | Paketteki yeri |
+|---|---|---|---|
+| F-1 (ÖNEMLİ) — DL-6'nın iki durumlu test çözümü eksik; FU31 Mongo testi "değişmez" yazılmıştı | Rev 4.1 incelemesi; kayıt 16 karar 18 | Kapandı | Repo Scope DL-6: iki FU31 test dosyası (profil testi `ExpectedProduction` `:54-61`, `:99`, `:126-150`; Mongo testi `:257-273`) yalnız beklenen değerlerle iki durumlu; durum tablosu (23 / 7 / 23 / 9 / 7 ↔ 24 / 8 / 24 / 10 / 8) ve kodda türetmesi (Viewer alır: `ViewerKeys` yalnız eylem `read` ve `ViewerAutoGrantExcludedPermissions`'a bakar; Envanter hakkı aranmaz); yanlış gerekçe ("FU02 DL-1'in PR'ı Auth testine dokunmak zorunda kalmaz") doğrusuyla değişti (iki test iki durumlu; FU02 Auth testine dokunmaz, karar 18); Protected Paths FU31 satırı; Runtime Constraints "FU31 dokunuş sınırı"; AC-35 (iv) üç dosya; AC-36 (i) iki test + FU02 DL-1 benzetimiyle pozitif kontrol, (ii) `service-tests.yml:267-268`; hazırlık listesi bildirim (2) ("doğru sırada `auth-app` yeşil" artık iki durumlu testlere dayanır); Test Expectations DL-6 satırı; Implementation Notes 10 (Mongo test dosyası okunan kaynaklarda) |
+| F-7 (DÜŞÜK) — CT okumaları tutarsız sayılıyor; DL-0'ın FU31 test iddiaları kayıt 14 sayımında | Rev 4.1 incelemesi; kayıt 16 karar 18 | Kapandı | Künye "Kapsamın dayanağı" tek liste: açık CT varsayımı yalnız V-1; rev 4.1'in iki CT okuması kayıt 16'ya dayanır. Repo Scope DL-0 "Dayanak (rev 4.2)": test değerleri (`DefaultRolePermissionTemplateTests.cs:338`, `:368`, `:375`; `EntitlementPermissionSyncServiceTests.cs:3020`) karar 18, sayıma girmez; iki liste satırı ve `DefaultRolePermissionTemplate.cs:176` yorumu kayıt 10 (K-7 (a)) ve kayıt 11 karar 13. Runtime Constraints "FU31 dokunuş sınırı"; hazırlık listesi «onayla» satırı (onay kartında V-1 ayrı satır, FU31 test değerleri karar 18 dayanaklı tek bilgi satırı) |
+| DL-0 yolu, araçlarla uyum | Görev; `scripts/pack_approval.py`, `scripts/prompt_gate.py` | Yazıldı (ölçüldü) | Teslim dilimleri "DL-0 yolu": tek «onayla» + tek onay satırı paketin sha256'sına bağlı; `Kapsanan dilim: DL-0` ENGEL'siz; `whole_pack` yok; dilim kapıları araçta değil paket metninde |
+| F-2 (DÜŞÜK) — V-1 (1) gerekçesi | Rev 4.1 incelemesi | Onay notunda kabul koşulu, rev 4.2'de değişmedi | — |
+| F-3 (DÜŞÜK) — `Fu02Keys` önerisi ile CoreKeys / S3Keys eşitliği | Aynı | Onay notunda kabul koşulu, rev 4.2'de değişmedi | — |
+| F-4 (DÜŞÜK) — AC-31 bildirimi her ortama | Aynı | Onay notunda kabul koşulu, rev 4.2'de değişmedi | — |
+| F-5 (DÜŞÜK) — K-19 (a) ile kayıt 08 karar 9 | Aynı | Onay notunda kabul koşulu, rev 4.2'de değişmedi | — |
+| F-6 (DÜŞÜK) — AC-34 depo dalı sabotaj cümlesi | Aynı | Onay notunda kabul koşulu, rev 4.2'de değişmedi | — |
+| Atıflar | — | Ölçüldü | Künye "Ölçüm tabanı (rev 4.2)": kod `04cf5cf0c`'ten beri aynı; değişen atıflar HEAD `4af522fb2`'de açıldı |
+
+**Açık kalan (rev 4.2'den sonra):** rev 4.1 notundaki liste aynen geçerlidir (K-14, K-6, K-19, K-1…K-4, K-5 ve K-15 bilgi, bildirimler),
+şu farkla: «onayla» ile kesinleşen tek CT varsayımı V-1'dir. F-2…F-6 onay notunda kabul koşuludur.
 
 ## Revizyon notu — rev 4.1 (2026-12-03)
 
