@@ -8,8 +8,8 @@ golden_reference: slim
 entity_base: EntityBase
 status: ready-for-dev
 approval_status: pending
-revision: "r2 (2026-11-30) — closes the independent review docs/records/reviews/MOD-0185/2026-11-30-27ac8bca.md (KOŞULLU; F-1…F-5) of r1 (LF sha256 27ac8bcaa911bacdc6458f0c202ed93a17dfe2c27fe748cad7a108539e4b911c); closure table and change log in §31.9; every finding re-measured on origin/main e51672524. F-1: one combined delivery (CT decision 2026-11-30) — MOD-0185 DL-2 is the second part of the MOD-0187 DL-2 work package and lands in the same PR, which carries the single SHIPMENT-BUNDLE 3.8.0 patch and both ContractErrorCodes.cs removals; the patch owner is the MOD-0187 DL-2 work package; contract order 3.5.1 → 3.6.0 → 3.7.0 → 3.8.0 (§31.2). F-2: a nil X-Correlation-Id is never a root — createLoadPlan refuses it with 400 INVALID_REQUEST (new LR-10, LC-10 with S-LC-10; loads-semantics-v3.1.0.md :115, :178, :209 are bound to one rule in v3.2.0, L-4). F-3: the BL-501 central audit row carries the request's trace, loads_audit the load's root (§31.6, LC-11). F-4: annex v3.1.0 is published (owner decision and CT ACCEPTED, 2026-09-26) although its header and three contract descriptions still read candidate / Publication HELD; v3.2.0 and L-1 correct the wording. F-5: the two Web tests that assert the exact text LR-9 changes are named in §31.6. Also corrected while measuring: L-1 operation attribution, L-2 line numbers, L-4 adds :213, CreateLoadPlanCommand → CreateLoadCommand. O-185-1 and O-185-2 closed (docs/records/decisions/2026-11/ct-owner-decisions-2026-11-27-02.md item 3; CT 2026-11-30). No new owner question. status and approval_status unchanged; r1 is described in §31.8. Identity preflight re-run 2026-11-30: OK."
-status_note: "2026-09-18 explicit user Phase1.5, promotion and bounded mock-first DEV approval; effective section28 supersedes historical proposals. Pending-only outbox; no operational rollout. Tenant UI scope (list + create) owner-approved 2026-10-04 (section 30); UI DEV released to R-4b; independent UI VER open. r1 (2026-11-27, §31: correlation root behind the Gateway, option C; slice DL-2) was reviewed KOŞULLU on 2026-11-30; r2 (2026-11-30, §31.9) closes F-1…F-5: ready-for-dev / approval_status pending — needs a narrow re-review (CT-APR-02) of r2 and a CT-APR-01 row before code; that approval covers DL-2 only. DL-2 is the second part of the MOD-0187 DL-2 work package: one PR carries both modules and the single SHIPMENT-BUNDLE 3.8.0 patch (§31.2); it merges only after 3.5.1, 3.6.0 (MOD-0186 DL-6) and 3.7.0 (MOD-0183 DL-5) are on its line."
+revision: "r3 (2026-12-03) — D-15 (K-043) yük planı durum geçişi ekranı: yeni dilim DL-3 (§32). Sahip kararı docs/records/decisions/2026-12/mod0185-d15-load-plan-transition-ui-owner-decision-01.md (Beste, docs/records/decisions/2026-12/ct-owner-decisions-2026-12-03-09.md NN-1…NN-5; devam kararı -11.md PP-3). NN-1: seçenek B — DL-2'den sonra ayrı DL-3, /SupplyChain/Loads listesinde satır eylemi CHANGE_STATUS. NN-2: iptalde ek onay penceresi ve zorunlu not, ekranda ve serviste; servis kuralı yayımlı Loads annex'ine yeni bir iş kısıtı ekler (annex :15, :193), bu yüzden DL-3 kendi SHIPMENT-BUNDLE sürümünü ister — 3.8.0'dan sonraki ilk küçük sürüm, numara ve sınıf CT kararı, ret kodu var olan 400 INVALID_REQUEST, yeni hata kodu yok (§32.4). NN-3: occurredAt geçmiş tarih alır, varsayılan formun açıldığı an; gelecek tarih ve alt sınır yasağı eklenmez (annex loads-semantics-v3.1.0.md:151 ve §22 ile hizalı). NN-4: geçiş yapan rol supplychain.carriers.read ve supplychain.shipments.read alır; yeni anahtar yok. NN-5: DL-3'ü merkez geliştirir. ROOT-UI-01 DL-3'e bağlandı (§29 boşluk 2, §30.1, §30.5 ve §31.3 notları). DL-2 kapsamı, §31.1–§31.9 ve §31.2 (MOD-0187 DL-2 ile tek PR, tek 3.8.0 yaması) değişmez. status ve approval_status değişmez (S-49; gerekçe §32.0). Kimlik ön kontrolü 2026-12-03: OK. r2 (2026-11-30) — closes the independent review docs/records/reviews/MOD-0185/2026-11-30-27ac8bca.md (KOŞULLU; F-1…F-5) of r1 (LF sha256 27ac8bcaa911bacdc6458f0c202ed93a17dfe2c27fe748cad7a108539e4b911c); closure table and change log in §31.9; every finding re-measured on origin/main e51672524. F-1: one combined delivery (CT decision 2026-11-30) — MOD-0185 DL-2 is the second part of the MOD-0187 DL-2 work package and lands in the same PR, which carries the single SHIPMENT-BUNDLE 3.8.0 patch and both ContractErrorCodes.cs removals; the patch owner is the MOD-0187 DL-2 work package; contract order 3.5.1 → 3.6.0 → 3.7.0 → 3.8.0 (§31.2). F-2: a nil X-Correlation-Id is never a root — createLoadPlan refuses it with 400 INVALID_REQUEST (new LR-10, LC-10 with S-LC-10; loads-semantics-v3.1.0.md :115, :178, :209 are bound to one rule in v3.2.0, L-4). F-3: the BL-501 central audit row carries the request's trace, loads_audit the load's root (§31.6, LC-11). F-4: annex v3.1.0 is published (owner decision and CT ACCEPTED, 2026-09-26) although its header and three contract descriptions still read candidate / Publication HELD; v3.2.0 and L-1 correct the wording. F-5: the two Web tests that assert the exact text LR-9 changes are named in §31.6. Also corrected while measuring: L-1 operation attribution, L-2 line numbers, L-4 adds :213, CreateLoadPlanCommand → CreateLoadCommand. O-185-1 and O-185-2 closed (docs/records/decisions/2026-11/ct-owner-decisions-2026-11-27-02.md item 3; CT 2026-11-30). No new owner question. status and approval_status unchanged; r1 is described in §31.8. Identity preflight re-run 2026-11-30: OK."
+status_note: "2026-09-18 explicit user Phase1.5, promotion and bounded mock-first DEV approval; effective section28 supersedes historical proposals. Pending-only outbox; no operational rollout. Tenant UI scope (list + create) owner-approved 2026-10-04 (section 30); UI DEV released to R-4b; independent UI VER open. r1 (2026-11-27, §31: correlation root behind the Gateway, option C; slice DL-2) was reviewed KOŞULLU on 2026-11-30; r2 (2026-11-30, §31.9) closes F-1…F-5: ready-for-dev / approval_status pending — needs a narrow re-review (CT-APR-02) of r2 and a CT-APR-01 row before code; that approval covers DL-2 only. DL-2 is the second part of the MOD-0187 DL-2 work package: one PR carries both modules and the single SHIPMENT-BUNDLE 3.8.0 patch (§31.2); it merges only after 3.5.1, 3.6.0 (MOD-0186 DL-6) and 3.7.0 (MOD-0183 DL-5) are on its line. r3 (2026-12-03, §32: D-15 yük planı durum geçişi ekranı, dilim DL-3; Beste NN-1…NN-5): ready-for-dev / approval_status pending — r3 bağımsız inceleme (CT-APR-02) ve sürüme bağlı CT-APR-01 satırı (yazan bestepullukcu-alt, onaylayan Ali / GMG-ERP) olmadan DL-3 kodu yazılmaz. DL-3 kodu en erken DL-2 PR'ı (3.8.0) birleştikten ve DL-3'ün sözleşme sürümü (3.8.0'dan sonraki ilk küçük sürüm) CT tarafından numaralanıp yazıldıktan sonra başlar; geliştiren merkezdir."
 owner: supply-chain-execution / control-tower
 branch: feature/mvp6-logistics
 started: 2026-09-15
@@ -77,6 +77,7 @@ Frozen contracts remain read-only. Future DEV requires explicit pack and shared-
 | MOD-0183 Shipment | Required reference | Eligible shipment states only; no shipment SoR mutation |
 | `SHIPMENT-BUNDLE` v1 | Frozen | Load schema, transitions, event and mock authority |
 | SHIPMENT-BUNDLE 3.8.0 + Loads annex `loads-semantics-v3.2.0.md` (r1, §31.2; r2: one patch shared with MOD-0187, owned by the MOD-0187 DL-2 work package) | Not written; proposal and patch are MVP-6 CT work, written before DL-2 development and checked with `git apply --check` (LC-9). Number and grouping are set (Beste 2026-11-27, `docs/records/decisions/2026-11/ct-owner-decisions-2026-11-27-02.md` item 3; CT 2026-11-30: one combined delivery). Versions before it, measured 2026-11-30 (§31.2 P-1…P-4): `origin/main` `e51672524` is 3.5.0; 3.5.1 (MOD-0183 DL-8) is on the MVP-1 line only; 3.6.0 (MOD-0186 DL-6) has a tracked patch, not applied; 3.7.0 (MOD-0183 DL-5 intake) is not written | DL-2 does not merge before 3.5.1, 3.6.0 and 3.7.0 are on the line it merges into, in that order, and merges only together with MOD-0187 DL-2, in the one PR that carries the 3.8.0 patch (§31.2); single writer MVP-6 CT; this pack touches no contract file |
+| r3, DL-3: SHIPMENT-BUNDLE'ın 3.8.0'dan sonraki ilk küçük sürümü + Loads annex'inin v3.2.0'dan sonraki sürümü (aday ad `loads-semantics-v3.3.0.md`) — iptal geçişinde zorunlu not (NN-2, §32.4) | Yazılmadı; numara atanmadı (ölçüm 2026-12-03: 3.8.0 üstünde atanmış numara yok). Numara, semver sınıfı ve yama MVP-6 CT işidir; yama 3.8.0 sonucunun üstüne yazılır ve `git apply --check` ile ölçülür | DL-3 birleşmez: DL-2 PR'ı (3.8.0) DL-3'ün birleşeceği hatta değilken ve bu sürümün yaması yazılıp numaralanmadan. 3.8.0 ve §31.2 değişmez; DL-3 o sürüme binmez |
 | Warehouse outbound | Frozen read-only upstream seam exists | No inbound return, receiving or automatic ingress implied; see §21 |
 
 ## 8. Runtime Constraints
@@ -618,6 +619,8 @@ The provider, its `AddSingleton<IModuleManifestProvider, …>` line and its navi
 1. Loads UI scope is HELD and unbuilt; the RoutePath and the action table are proposals and must be re-checked against the approved UI before this section is applied.
 2. ~~If a transition button is later approved, `supplychain.loads.transition` moves from the allow-list into the action table.~~ Done
    2026-10-04 for a different reason (the key must be holdable at all); a transition **button** still needs its own approved scope.
+   **r3:** that scope is DL-3 (§32). The action stays the one `CHANGE_STATUS` row of the table above (same key, same placement,
+   `Dangerous` stays no); the cancel confirmation of NN-2 is page behaviour (§32.2 LU-4), not a second action. M-01…M-08 do not change.
 3. Runtime tests R-02…R-04 need a native executor and the integrated target.
 
 ## 30. Tenant UI scope — MVP6-LOADS-UI-SCOPE-PREP-01 (approved 2026-10-04)
@@ -631,6 +634,7 @@ this section states what it binds. It changes no backend, contract or acceptance
 - Page `/SupplyChain/Loads` in the tenant shell (`_LayoutTenantShell`), GoldenReferenceSlim, DataTables v2 (`serverSide: false`; client
   search/sort/paging over the returned set). Bound operations: `queryLoads` (list, refresh, filter) and `createLoadPlan` (create
   offcanvas). **No transition UI** in this slice (ROOT-UI-01); no detail, edit, delete, bulk, import, lookup or optimisation.
+  **r3:** the transition UI is the later slice DL-3 (§32), a row action on this page; this slice (DL-1) is not re-opened.
 - Browser → same-origin MVC adapter → Gateway 5000. The adapter alone holds the token and sends `X-Tenant-Id`/`X-Legal-Entity-Id` from the
   signed claims; scope never comes from browser input.
 - List columns: `loadNumber`, `carrierId`, `shipmentIds`, `status` (no enrichment; opaque ids shown escaped and LTR; an absent summary field
@@ -669,6 +673,10 @@ load runs; a failed load is an alert in place of the table, worded as a read fai
 - **LIVE-185:** the create reads Carrier and Shipment references live with the caller's token (`LoadReferenceReader`), so a creator also
   needs `supplychain.carriers.read` and `supplychain.shipments.read`, and Carrier's provider must be registered for the first to exist.
 - **ROOT-UI-01:** a transition UI needs its own approved scope. Independent UI VER remains open.
+  **r3 — DL-3'e bağlandı.** Kapsam §32'dir (sahip kararı `docs/records/decisions/2026-12/mod0185-d15-load-plan-transition-ui-owner-decision-01.md`,
+  NN-1). Engelin nedeni geçiş isteğinin yükün kökünü taşıma zorunluluğuydu (`LoadRepository.cs:45`); DL-2 LR-2 bu karşılaştırmayı kaldırır,
+  bu yüzden DL-3 DL-2 PR'ı birleşmeden başlamaz ve kök bilgisi istemez. ROOT-UI-01, DL-3 kabulüyle (LUC-1…LUC-13) kapanır; o güne kadar açık
+  kalır. Bağımsız UI VER açığının DL-3 kabulüyle mi ayrı mı kapanacağı açık sorudur (§32.9 O-185-8).
 
 ## 31. Correlation root behind the Gateway (r1)
 
@@ -783,6 +791,8 @@ Lifecycle and arrows, permissions (`supplychain.loads.*`), scope and 404 rules, 
 rules (LIVE-185), event types and payloads, status codes other than LR-7 and the nil refusal of LR-10 (an existing code, 400
 `INVALID_REQUEST`), the §30 screen other than LR-9, every MOD-0183, MOD-0186 and MOD-0187 file (the Claims files of the same PR change
 under MOD-0187 DL-2, not under this pack; the one shared edit is described in 31.2). No transition UI is added (ROOT-UI-01 stays a separate scope).
+(r3: that separate scope is DL-3, §32, which starts after this DL-2 has merged; DL-2 itself still adds no transition UI and its scope does
+not change.)
 
 ### 31.4 Other modules
 
@@ -908,12 +918,217 @@ Not changed by r2: §1–§30, 31.8, every other rule and row of §31, the `stat
 LF sha256 was `88716c8a493ab1be67bb26cfc0a6be5638c804dd578de7f5661c53f31f31a859` (main `85e3b1eec`); r1 is `27ac8bca…b911c`. r2 needs a
 narrow re-review (CT-APR-02) before the CT-APR-01 row.
 
+## 32. Yük planı durum geçişi ekranı — DL-3 (r3)
+
+> **Revizyon r3 (2026-12-03).** D-15 = K-043 ("Yük planı durum geçişleri için ekran düğmeleri";
+> `docs/records/audits/2026-12/surec-fark-duzeltme-plani-2026-12-01.md:54`). Sahip kararı:
+> `docs/records/decisions/2026-12/mod0185-d15-load-plan-transition-ui-owner-decision-01.md` (Beste, 2026-12-03,
+> `ct-owner-decisions-2026-12-03-09.md` NN-1…NN-5; devam: `ct-owner-decisions-2026-12-03-11.md` PP-3). Kod gerçekleri `origin/main`
+> `9ecce653c` üzerinde ölçüldü (bu bölümün andığı servis, Web, sözleşme ve annex dosyaları CT çalışma ağacının HEAD'i `ce2e1f983` ile
+> bayt bayt aynı: `git diff --stat` boş). **Kod izni değildir:** r3 bağımsız inceleme (CT-APR-02) ve sürüme bağlı CT-APR-01 satırı
+> (yazan `bestepullukcu-alt`, onaylayan Ali / GMG-ERP) ister. **[Çıkarım]** işaretli cümleler koddan çıkarımdır, canlı ölçüm değildir.
+
+### 32.0 Kararlar ve künye
+
+| Karar | Özü | Bu bölümde |
+|---|---|---|
+| NN-1 (S-2) | Seçenek B: DL-2'den sonra ayrı DL-3, liste satır eylemi | 32.1, LU-1 |
+| NN-2 (S-3) | İptalde ek onay penceresi ve zorunlu not | LU-4 (ekran), LU-5 (servis), 32.4 (sözleşme) |
+| NN-3 (S-4) | `occurredAt` geçmiş tarih alır; varsayılan "şimdi"; gelecek / alt sınır paketle hizalanır | LU-3 |
+| NN-4 (S-5) | Geçiş yapan rol `supplychain.carriers.read` ve `supplychain.shipments.read` alır; yeni anahtar yok | LU-10 |
+| NN-5 (S-7) | DL-3'ü merkez geliştirir | 32.8 |
+
+Kararda açık kalanlar: S-1 (K-043'ün özgün kapsamı), S-6 (bağımsız UI VER), S-8 (onay satırı) — 32.9.
+
+**Künye neden `draft` değil.** `status: ready-for-dev` ve `approval_status: pending` korunur. Gerekçe: (1) S-49 — onay satırı künyesi
+`ready-for-dev` olan sürüme yazılır; `draft` künyede `scripts/pack_approval.py` uyarır ve satır kodu yetkilendirmez
+(`scripts/pack_approval.py:1511-1512`, `:1541`). (2) Emsaller: MOD-0186 r11/r12 yeni dilim DL-6'yı `ready-for-dev` / `pending` künyesiyle
+ekledi; MOD-0187 r2 aynı; MOD-0192 r4b `ready-for-dev` künyeyle "Kod izni yok … CT-APR-02 ve CT-APR-01 bekler" notunu taşır; MOD-0023-FU05
+r6d künyesini S-49 için `ready-for-dev`'e çekti (commit `e03d20351`). (3) Bu paket ayrıca DL-2 için bekleyen bir onaya sahiptir
+(`execution/approvals/approvals.tsv:121`); `draft` künye o onayı da okunamaz kılar. Kod kapısı künye değil, sürüme bağlı onay satırıdır.
+
+**Onayın kapsamı.** r3'ün CT-APR-01 satırı r3 baytlarına bağlanır; DL-2 metni r2 ile aynıdır, DL-3 yenidir. r2'nin bekleyen satırı
+(`approvals.tsv:121`, `02ac2e24…`) r2 baytlarına bağlıdır; ikisinin ilişkisi açık sorudur (32.9 O-185-6).
+
+### 32.1 Kapsam
+
+| Kapsamda | Kapsam dışı |
+|---|---|
+| `/SupplyChain/Loads` listesinde satır eylemi `CHANGE_STATUS` ("Durumu değiştir"); geçiş offcanvas'ı (hedef, `occurredAt`, not); iptalde onay penceresi | Detay sayfası, by-ID GET, düzenleme, silme, toplu geçiş, geçiş geçmişi ya da not görüntüleme (S-1 açık), yeni durum ya da ok |
+| Web adaptöründe geçiş rotası (Gateway 5000 üzerinden) | Gateway (`ocelot.json`), servis `Program.cs`, manifest, izin kataloğu, Auth rol şablonları |
+| Servis: iptal geçişinde notun zorunlu olması (`LoadWire.TransitionValid`) ve testler | Durum makinesi (`LoadLifecycle.cs:4-9`), referans okuma kuralları (LIVE-185), atama ve bırakma kuralları |
+| Sözleşme: 3.8.0'dan sonraki ilk küçük sürümün yaması, yalnız CT yamasının uygulanmasıyla (32.4) | 3.8.0 yaması ve §31.2; MOD-0183 / MOD-0186 / MOD-0187 dosyaları |
+
+**[Çıkarım]** Bugün Gateway arkasında her `transitionLoad` 409 döner (§31 "Cause"); DL-2 LR-2 karşılaştırmayı kaldırır. DL-3 bu yüzden
+DL-2 PR'ı birleşmeden başlamaz; sayfa hiçbir kök bilgisi okumaz ve göndermez (`LoadSummary.lifecycleCorrelationId` kullanılmaz, O-185-3).
+
+### 32.2 Kurallar
+
+| # | Kural |
+|---|---|
+| LU-1 | **Yüzey.** Var olan sayfa (`_LayoutTenantShell`, GoldenReferenceSlim, DataTables v2, `serverSide: false`; §30.1). Tablonun sonuna bir eylem sütunu eklenir (Golden Reference Slim deseni: `targets: -1`, `className: 'cell-fit all'`, `window.DitenDataTable.renderActions`; `frontend/Diten.Web/wwwroot/assets/js/DevEnablement/GoldenReferenceSlim/index.js:210-223`). Tek eylem "Durumu değiştir"; Completed ve Cancelled satırlarında eylem çizilmez (terminal durum, §8). Eylem, modülün kendi partial'ı `Views/SupplyChain/Loads/_TransitionOffcanvas.cshtml`'deki offcanvas'ı açar (emsal `Views/SupplyChain/Shipments/_TransitionOffcanvas.cshtml`); offcanvas başlığında yükün `loadNumber`'ı LTR ve kaçışlı gösterilir. |
+| LU-2 | **Hedefler.** Seçenekler yalnız dondurulmuş oklardan, satırın o anki durumuna göre: Draft→Planned\|Cancelled; Planned→Tendered\|Cancelled; Tendered→Accepted\|Cancelled; Accepted→Dispatched\|Cancelled; Dispatched→Completed (§22 "Frozen transition description"; `LoadLifecycle.cs:4-9`). Etiketler var olan `Status*` anahtarlarından; tel değeri sözleşmenin İngilizce adı. Ekrandaki süzme kolaylıktır, kural değildir: arka uç yetkilidir (422 `INVALID_LOAD_TRANSITION`). |
+| LU-3 | **`occurredAt` (NN-3).** `datetime-local` alanı; varsayılan değer **formun açıldığı an** (kullanıcının yerel saati), gönderimde aynı an UTC olarak gider; kullanıcının saat diliminde olmayan bir yerel saat reddedilir (§30.2 `plannedDepartAt` kuralı). Geçmiş tarih girilebilir. **Gelecek tarih ve alt sınır yasağı yoktur — ne serviste ne ekranda:** annex "Geçmiş/gelecek `occurredAt` için yeni business yasağı konmaz" der (`docs/analysis/contracts/loads-semantics-v3.1.0.md:151`) ve §22 "Past/future/time-order restrictions are not in schema" der; yalnız ekranda bir yasak, arka ucun bilmediği bir iş kuralı olurdu (§30.2: arka uç her iş kuralında yetkilidir). Gelecek tarih yasağı istenirse annex değişikliğidir ve DL-3'ün sözleşme sürümüne girer (32.9 O-185-9). Varsayılan bir kez, form açılınca konur; yeniden deneme aynı gövdeyi gönderir (LU-7). Alanın yanında kullanıcının saat dilimi gösterilir (Shipments emsali `occurredAtZone`). |
+| LU-4 | **Not ve iptal onayı — ekran (NN-2).** Not alanı her hedefte görünür. Hedef Cancelled ise not **zorunludur**: boş ya da yalnız boşluktan oluşan not gönderimi engeller ve alanda yerelleştirilmiş uyarı çıkar. Hedef Cancelled ve not geçerliyse **ek onay penceresi** açılır: paylaşılan `window.showConfirm` (MOD-0013 `_GlobalConfirmation`; emsal `wwwroot/assets/js/SupplyChain/Claims/index.js:731-736`), metin iptalin geri alınamadığını ve yükün sevkiyat atamalarını bıraktığını söyler (annex `:11`; §28 "released only on Cancelled"). Onay verilmezse istek gönderilmez, form açık kalır, anahtar ve korelasyon değişmez. Diğer hedeflerde ek pencere yoktur (formdaki gönder düğmesi onaydır). Not metni kırpılmadan, yazıldığı gibi gönderilir; uzunluk sınırı yoktur (sözleşmede yok, §22). |
+| LU-5 | **Not — servis (NN-2).** `transitionLoad` gövdesinde `targetStatus` = `Cancelled` iken `note` yoksa, `null` ise ya da boşluk dışı en az bir karakter içermiyorsa istek **400 `INVALID_REQUEST`** ile reddedilir. Kural `LoadWire.TransitionValid`'e (`services/Diten.SupplyChainService/src/Diten.SupplyChainService.Application/Features/Loads/LoadModels.cs:46`) eklenir; `TransitionLoadValidator` onu zaten çağırır ve doğrulama hatası `ValidationBehavior` ile 400 `INVALID_REQUEST` olur (`Application/Behaviors/ValidationBehavior.cs:11`). Diğer hedeflerde not isteğe bağlı kalır (annex `:137`: yokluk ve `null` eşdeğer, boş dize farklı). Kabul edilen not değiştirilmeden saklanır (`loads_audit.Note`, `Persistence/Features/Loads/LoadRepository.cs:70`) ve parmak izine bugünkü gibi girer (`LoadRequestFingerprint.cs:9`). Yeni hata kodu yok; `ContractErrorCodes` ve `ContractErrorCodeParityTests` değişmez. |
+| LU-6 | **Aşama ve tekrar.** LU-5 annex'in 5. aşamasındadır (path → query → content type → JSON/şema; `loads-semantics-v3.1.0.md:68`): kimlik doğrulama, izin, başlık ve kapsam eşitliğinden **sonra**, alım kaydı (6), yük hedefi ve yaşam döngüsü (7) ve referans okumalarından **önce**. Sonuçlar: notsuz bir iptal Completed bir yükte 422 değil 400 alır; başka kiracının ya da silinmiş bir yükün kimliğiyle notsuz iptal de 400 alır (yükün varlığına bakılmadan; varlık sızmaz); notlu istekte 404 `LOAD_NOT_FOUND` kuralı değişmez. Annex `:132` gereği ("Aynı key + invalid payload → 400, receipt karşılaştırmasından önce") DL-3'ten önce notsuz yapılmış bir iptalin aynı anahtarla tekrarı 400 alır, özgün sonucu almaz. Reddedilen istek hiçbir şey yazmaz ve anahtar tüketmez (annex `:137`). |
+| LU-7 | **Niyet, anahtar, korelasyon.** Açılan bir geçiş formu bir niyettir (§30.3): `Idempotency-Key` ve `X-Correlation-Id` form açılınca üretilir, kapanana dek korunur; korelasyon çağrının izidir, kök değildir (LR-8). Belirsiz sonuçtan (5xx, ağ hatası) sonra yeniden deneme aynı anahtar ve aynı gövdeyle gider. Gövde değiştirilip aynı anahtarla gönderilirse 409 `IDEMPOTENCY_KEY_REUSED` döner: form durur, girdileri korur, yeni anahtar üretmez; kullanıcı formu kapatıp yeniden açar. 200 `idempotentReplay: true` tamamlandı sayılır, liste yenilenir. `CORRELATION_ROOT_MISMATCH` sayfa haritasında yoktur (DL-2 LR-9). |
+| LU-8 | **Web adaptörü.** `SupplyChainLoadsController`'a `[HttpPost("api/{loadId:guid}/transition")]`, `[JsonAdapterEndpoint]`, `[ValidateAntiForgeryToken]` (emsal `SupplyChainClaimsController.cs:135-137`). Sıra: `supplychain.loads.transition` yoksa 403 (Gateway çağrısı yok); JSON içerik türü değilse 415; gövde okunur; `targetStatus` okunamazsa 400 `INVALID_REQUEST`; hedef Planned, Tendered, Accepted ya da Dispatched ise ve kullanıcıda `supplychain.carriers.read` **ve** `supplychain.shipments.read` yoksa 403 (Gateway çağrısı yok; emsal Claims G-SHIPREAD, `SupplyChainClaimsController.cs:153`). Sonra gövde **gönderildiği metinle** (create gibi, `:71-74`) Gateway'e iletilir: `{GatewayUrl}/api/shipment-bundle/loads/{loadId:D}/transition`. Token ve `X-Tenant-Id` / `X-Legal-Entity-Id` yalnız imzalı taleplerden; `Idempotency-Key` ve `X-Correlation-Id` sayfadan; cevap durum kodu ve gövdesi değişmeden döner, `X-Correlation-Id` kopyalanır (var olan `ProxyAsync`). Adaptör notu denetlemez: iş kuralı servistedir (LU-5). Dosya başı açıklaması (`:11-18`) DL-3'ü anlatacak biçimde güncellenir. |
+| LU-9 | **İzin ve UAS-001.** `supplychain.loads.read` yoksa yalnız `_AccessDenied` (değişmez, `Index.cshtml:12-16`). `supplychain.loads.transition` yoksa: eylem sütununda düğme çizilmez ve `_TransitionOffcanvas` sunucuda hiç işlenmez (`Index.cshtml`'de `Perms.Has(...)` koşulu, create offcanvas'ı deseni `:34-37`). Sayfaya giden izin JSON'u (`load-permissions`, `:39-41`) `canTransition`, `canReadCarriers`, `canReadShipments` bayraklarını da taşır. Tıklanamayacak düğme gösterilmez (`.antigravity/rules/unauthorized-surface-standard.md` §1). Yeni izin anahtarı yok; `supplychain.loads.transition`'ın anlamı değişmez (`.antigravity/rules/permission-key-standard.md` §2). `transition` fiili rol ekranının etiket ailesinde zaten var (`wwwroot/assets/js/Governance/RoleAssignments/perm-label.js:52`). |
+| LU-10 | **Referans okuma izinleri (NN-4, LIVE-185).** Planned, Tendered, Accepted ve Dispatched hedefleri Carrier ve Shipment referanslarını yeniden okur; Completed ve Cancelled okumaz (annex `:9`; `LoadLifecycle.cs:10`). Okuma çağıranın token'ıyla yapılır (`Infrastructure/Features/Loads/LoadReferenceReader.cs:47`) ve üst servisin 401/403'ü 503 `DEPENDENCY_UNAVAILABLE` olur (`:52`; annex `:94`). Bu yüzden geçiş yapan rol `supplychain.loads.read`, `supplychain.loads.transition`, `supplychain.carriers.read` ve `supplychain.shipments.read` tutar. **Rolün bu izinleri nasıl aldığı:** depoda modüle özgü rol şablonu yoktur; varsayılan şablonlar yalnız Admin (kiracıya açık modüllerin bütün izinleri) ve Viewer'dır (yalnız okuma) (`services/Diten.AuthService/src/Diten.AuthService.Application/Common/Services/EntitlementPermissionSyncService.cs:575-577`) ve kiracı kurulumunda bir kez uygulanır; sonrasında rol içeriğine yönetici karar verir (`services/Diten.AuthService/tests/Diten.AuthService.Application.Tests/Roles/DefaultRoleTemplateOnceTests.cs:20-21`). DL-3 bu yüzden Auth kodu değiştirmez; NN-4 şu üç yerde bağlanır: (a) ekran, iki okuma izninden biri eksikse referans okuyan hedefleri listelemez ve formda bunun nedenini söyleyen yerelleştirilmiş bir not gösterir (Cancelled ve Completed her zaman listelenir; böylece terminal olmayan her satırda en az bir hedef kalır); (b) adaptör aynı durumda 403 döner (LU-8); (c) canlı tur ve süreç testi rol fikstürü dört izni birlikte tutar (LUC-12). Bir modül rol şablonu istenirse Auth değişikliğidir (XMC-001; 32.9 O-185-12). |
+| LU-11 | **Kiracı izolasyonu.** Başka kiracının, başka tüzel kişinin ya da silinmiş yükün geçişi 404 `LOAD_NOT_FOUND` (annex `:82`; `LoadRepository.cs:44`); ekran "bulunamadı" der, formu kapatır ve listeyi yeniler; varlık sızdırmaz. Kapsam tarayıcı girdisinden seçilmez (LU-8). |
+| LU-12 | **Hata eşlemesi (koda göre, ileti metnine göre değil; annex `:111`).** 400 / 415 → `ErrInvalidRequest`; 403 → `ErrForbidden`; 404 `LOAD_NOT_FOUND` → yeni metin + liste yenileme; 404 `CARRIER_NOT_FOUND` / `SHIPMENT_NOT_FOUND`, 422 `SHIPMENT_NOT_ELIGIBLE` / `SHIPMENT_CARRIER_MISMATCH` / `CARRIER_MODE_UNSUPPORTED`, 409 `SHIPMENT_ALREADY_ASSIGNED` → var olan metinler (`index.js:269-277`); 422 `INVALID_LOAD_TRANSITION` → yeni metin ("satır güncel değil") + liste yenileme; 409 `IDEMPOTENCY_KEY_REUSED` → LU-7; 502 / 503 (`DEPENDENCY_RESPONSE_INVALID`, `REFERENCE_STATE_UNAVAILABLE`, `DEPENDENCY_UNAVAILABLE`, `PERSISTENCE_UNAVAILABLE`) ve 500 → var olan metinler, aynı formdan aynı anahtarla yeniden deneme. Her hata iletisi destek referansını (`error.correlationId` ya da cevap `X-Correlation-Id`) taşır (`index.js:265-266`). |
+| LU-13 | **7 dil.** Yeni görünen metinler `LoadsIndex.{en,tr,fr,es,zh,ar,ru}.resx` yedisine birlikte, aynı anahtar kümesiyle girer; hardcoded metin yok; durum etiketleri var olan `StatusDraft`…`StatusCancelled`. Öneri anahtar adları (son ad DL-3'te): `Actions`, `ChangeStatus`, `TransitionTitle`, `TargetStatus`, `TargetsHiddenNoReferenceRead`, `OccurredAt`, `OccurredAtHelp`, `Note`, `NoteRequiredForCancel`, `CancelConfirmTitle`, `CancelConfirmText`, `CancelConfirmButton`, `SubmitTransition`, `TransitionSuccess`, `TransitionReplaySuccess`, `ErrLoadNotFound`, `ErrInvalidLoadTransition`. Yeni menü ya da `SharedResource` anahtarı yok. Bir dil eksikse dilim bitmemiştir. |
+| LU-14 | **Değişmeyenler.** Gateway (`ocelot.json`; rota var: `/api/shipment-bundle/loads/{loadId}/transition`, `origin/main` `:6640`, `:6648`), servis `Program.cs`, `LoadsController.cs`, `LoadPermissions.cs`, manifest sağlayıcısı ve testleri (M-01…M-08), izin kataloğu, Auth, `_Layout.cshtml`, `SharedResource`, MOD-0183 / MOD-0186 / MOD-0187 dosyaları, 3.8.0 yaması, §31 kuralları. |
+| LU-15 | **Liste ekranı dokunma protokolü (BL-440).** DL-3 `Index.cshtml`, `_DataTable.cshtml` ve `index.js`'e dokunduğu için geliştirici `python3 .antigravity/scripts/verify_datatable_page.py . --area SupplyChain --module Loads --api-profile proxy --format gaps` koşturur, sapmaları numaralı listeyle raporlar ve sahibe sorar; sessiz düzeltme ve sessiz atlama yasak. CT ölçümü (2026-12-03, bugünkü sayfa): **35 sapma** — 21'i eksik `_IndexL10n` anahtarı (`Actions` dahil), geri kalanları veri modu bildirimi (`data_mode` künyede yok, `data-dt-data-mode` yok), paylaşılan `_TableSkeleton`, `#skeleton-loader`, sıfırlama taban durumu, Quick View ve toplu işlem kablolaması. Detay, toplu işlem ve silme §30.1 gereği kapsam dışıdır; bunlar "bilinen sapma"dır. `Actions` anahtarı DL-3'ün kendi işidir. `data_mode` kararı 32.9 O-185-11. |
+
+### 32.3 Validation Rules (DL-3 formu)
+
+| Field | Required | Format/Rule | DB-level | Pre-check |
+|---|---|---|---|---|
+| `targetStatus` | Evet | `LoadStatus` adı; ekranda yalnız LU-2'deki hedefler; arka uç 422 `INVALID_LOAD_TRANSITION` | Yok (durum `loads` belgesinde; atomik geçiş, §28) | Ekran: satır durumu; adaptör: okunabilir hedef ve LU-8 izinleri |
+| `occurredAt` | Evet | `date-time`; yerel saat → aynı an UTC; olmayan yerel saat reddedilir; geçmiş ve gelecek kabul (annex `:151`) | Olay zarfında aynı an (annex `:149`) | Ekran: varsayılan form açılış anı |
+| `note` | Cancelled'da evet; diğerlerinde hayır | Cancelled: yok / `null` / yalnız boşluk → 400 `INVALID_REQUEST` (LU-5); kırpılmaz, uzunluk sınırı yok | `loads_audit.Note` (`LoadRepository.cs:70`) | Ekran: Cancelled'da zorunlu alan + onay penceresi (LU-4) |
+
+### 32.4 Sözleşme etkisi ve sürüm zinciri
+
+**Neden sözleşme değişir.** Şemada `note` isteğe bağlıdır (`docs/analysis/contracts/shipment-bundle.openapi.yaml:3551-3558`,
+`required: [targetStatus, occurredAt]`). Annex, şemanın değişmediğini ve ek koşulların annex'te yazılı iş kuralı olduğunu söyler
+("Existing request … schemas remain unchanged. Additional conditions below are business policy, not silent JSON-schema restrictions.",
+`loads-semantics-v3.1.0.md:15`) ve yeni iş kısıtının bazı şema-geçerli istekleri reddettiğini, bunun küçük sürüm uyumluluğunu
+kanıtlamadığını bağlar (`:192-196`, R185-C04). LU-5 bugün şema-geçerli olan bir isteği (notsuz iptal) reddeder; bu yüzden annex'te
+yazılmadan servis kuralı olamaz. Yalnız Web adaptöründe zorlamak sözleşmeyi değiştirmezdi ama Gateway üzerinden API çağıranı bağlamazdı;
+NN-2 servis doğrulamasını istediği için bu yol seçilmedi.
+
+**Hata kodu.** 400 `INVALID_REQUEST` (var olan kod; `transitionLoad` 400'ü bugün bildirir: `shipment-bundle.openapi.yaml:1242-1261`;
+annex `:79`). Yeni kod (örneğin 422 ile ayrı bir kod) seçilmedi: yeni sabit, parite testi değişikliği ve sayfa haritası ister; ekran isteği
+önceden engellediği için kullanıcıya fark yaratmaz. Bu bir CT önerisidir; inceleme teyit eder (32.9 O-185-10 ile birlikte).
+
+**Değişecek yerler (CT yaması; DL-3 yalnız uygular).** Satırlar `origin/main` 3.5.1 dosyasında ölçüldü; 3.6.0, 3.7.0 ve 3.8.0 yamaları
+onları kaydırır, CT yamayı yazarken yeniden ölçer.
+
+| # | Yer | Değişiklik |
+|---|---|---|
+| T-1 | `transitionLoad` açıklaması (`:1099-1101`) ve `x-loads-semantics` (`:1463`; 3.8.0'dan sonra v3.2.0'ı gösterir) | Annex'in yeni sürümüne işaret; açıklamaya bir cümle: hedef `Cancelled` iken `note` zorunludur, yoksa / `null` / yalnız boşluksa 400 `INVALID_REQUEST` |
+| T-2 | `transitionLoad` 400 yanıtı (`:1242-1261`) | İsteğe bağlı bir örnek (notsuz iptal); kod değişmez |
+| T-3 | Yeni annex dosyası (aday ad `loads-semantics-v3.3.0.md`; v3.1.0 ve v3.2.0 kalır) | v3.2.0'ın üstüne: D185-04 tablosuna bir satır (T, 400 `INVALID_REQUEST`, 5. aşama, alım kaydı aranmaz, yazım yok); `:137`'deki not cümlesi Cancelled istisnasını anar; LU-6'daki tekrar sonucu (DL-3'ten önceki notsuz iptal alımı → 400) yazılır; `:151` (geçmiş/gelecek `occurredAt` yasağı yok) **aynen kalır** |
+| T-4 | `TransitionLoadCommand` şeması (`:3551-3558`) | **Değişmez** (annex `:15` deseni: iş kuralı şemaya sessizce yazılmaz) |
+
+**Sürüm zinciri.**
+
+| # | Sürüm | Taşıyan | Durum (ölçüm 2026-12-03) |
+|---|---|---|---|
+| P-1 | 3.5.1 | MOD-0183 DL-8 | `origin/main` `9ecce653c`'de `info.version` 3.5.1 (`shipment-bundle.openapi.yaml:15`) |
+| P-2 | 3.6.0 | MOD-0186 DL-6 | yama izlenir, uygulanmadı |
+| P-3 | 3.7.0 | MOD-0183 DL-5 | numara atandı, yama yazılmadı |
+| P-4 | 3.8.0 | MOD-0187 DL-2 + bu paketin DL-2'si, tek PR (§31.2) | yazılmadı; **r3 değiştirmez** |
+| P-5 | 3.8.0'dan sonraki ilk küçük sürüm | bu paketin DL-3'ü | numara atanmadı: `docs/records/decisions/2026-11/shipment-bundle-version-assignment-ct-decision-01.md` yalnız 3.6.0 ve 3.7.0'ı atar; `origin/main` ve CT HEAD'de paket, MVP-6 planı ve 2026-12 kararlarında 3.8.0 üstünde numara geçmiyor. Numarayı CT kararı verir; D-16 (MOD-0183) gibi aynı hatta sözleşme isteyen başka iş varsa sırayı da o karar koyar |
+
+**Semver sınıfı.** R185-C04 (`:192-196`) yeni iş kısıtını küçük sürüm uyumlu saymaz. Ölçüm: depoda `transitionLoad`'ı çağıran üretim
+istemcisi yok — Web adaptöründe geçiş rotası yok (`SupplyChainLoadsController.cs:13`); `tests/loads/*.py` ve
+`tests/acceptance/real_role_probe.py` iptal göndermiyor; `tests/e2e`'de Loads geçişi yok. Notsuz iptal gönderenler yalnız servis
+testleridir (`LoadContractTests.cs:177` `TransitionBody` varsayılanı notsuz; `LoadAtomicityTests.cs:102`, `:105`; `LoadConcurrencyTests.cs:52`,
+`:56`, `:70`; `LoadReplayTests.cs:39`; `LoadLifecycleTests.cs:26-29`; `LoadEventCorrelationTests.cs:36`) ve DL-3'te güncellenir (32.6).
+**[Çıkarım]** Bu, 3.6.0'daki gerekçeli istisnaya (§31.2: değişiklik hiçbir istemciyi kırmaz, tek istemci aynı dilimde uyar) benzer bir
+küçük sürümü savunur; dış tüketici envanteri ölçülmedi. Sınıf CT kararıdır (32.9 O-185-4).
+
+**Sıra ve tek commit.** DL-3 yaması 3.8.0 sonucunun üstüne yazılır; DL-3 PR'ı, DL-2 PR'ı DL-3'ün birleşeceği hatta değilken birleşmez.
+Yama, LU-5 servis değişikliğiyle **aynı commit'te** uygulanır (LL-1 deseni: MOD-0183 DL-8, MOD-0186 DL-6). DocsPathGuard'ın YAML hedefi
+yeni özete ayrı bir sahip kaydı ve CT commit'iyle yeniden sabitlenir; aradaki tek beklenen kırmızı (`DocsPathGuardTests`) adıyla raporlanır
+ve `main`'e çıkmaz (LL-2 deseni). Gateway değişmez.
+
+### 32.5 Kabul ve sabotaj (DL-3)
+
+Servis testleri `services/Diten.SupplyChainService/tests/Diten.SupplyChainService.Tests/Loads/` (`LoadTestContext`); Web testleri
+`frontend/Diten.Web.Tests/`. Her istek yeni bir korelasyon taşır (Gateway gibi; §31.5). Her sabotaj üretim kodunda satırını kırmızıya
+çevirir.
+
+| AC | Ölçülebilir kabul | Sabotaj |
+|---|---|---|
+| LUC-1 | Draft, Planned, Tendered ve Accepted bir yükte `Cancelled` hedefi: `note` yok, `null`, `""`, `"   "` → 400 `INVALID_REQUEST`; `loads`, `loads_receipts`, `loads_audit`, `loads_outbox`, `load_assignments`, `central_audit_outbox` değişmez; Carrier ve Shipment sahtelerine çağrı yok; aynı anahtar notlu gövdeyle → 200 (anahtar tüketilmedi). `note: "  Hasar  "` → 200; `loads_audit.Note` bayt bayt `"  Hasar  "`; atamalar bırakılır | S-LUC-1: LU-5 kuralını kaldırmak satırı kırmızıya çevirir |
+| LUC-2 | Planned, Tendered, Accepted, Dispatched ve Completed hedefleri notsuz → 200 (kural yalnız Cancelled) | S-LUC-2: notu her hedefte zorunlu yapmak kırmızıya çevirir |
+| LUC-3 | Aşama (LU-6): Completed bir yükte notsuz iptal → 400 (422 değil); başka kiracının ve başka tüzel kişinin yükünün kimliğiyle notsuz iptal → 400, notlu iptal → 404 `LOAD_NOT_FOUND`; izinsiz notsuz iptal → 403 | S-LUC-3: kuralı yaşam döngüsü kontrolünden sonraya taşımak kırmızıya çevirir |
+| LUC-4 | Tekrar (LU-6): fikstürle yazılmış, DL-3'ten önceki notsuz bir iptal alımı aynı anahtar ve gövdeyle → 400, yazım yok; notlu iptal tekrarı → 200 `idempotentReplay: true`, ikinci audit / olay / bırakma yok | S-LUC-4: kuralı alım aramasından sonraya taşımak kırmızıya çevirir |
+| LUC-5 | `occurredAt` (NN-3): 30 gün önce ve 1 gün sonra → 200; `LoadCancelled` / `LoadPlanned` zarfının `occurredAt`'i gönderilen an | S-LUC-5: geçmiş ya da gelecek yasağı eklemek kırmızıya çevirir |
+| LUC-6 | Adaptör (LU-8): geçiş eylemi `[ValidateAntiForgeryToken]` ve `[JsonAdapterEndpoint]` taşır (öznitelik testi; emsal `frontend/Diten.Web.Tests/Controllers/SupplyChainClaimsControllerTests.cs:341`); `text/plain` → 415; izin yok → 403 ve Gateway çağrısı yok; hedef Planned iken `supplychain.carriers.read` ya da `supplychain.shipments.read` eksik → 403 ve Gateway çağrısı yok; hedef Cancelled ya da Completed iken okuma izni gerekmez; gövde bayt bayt iletilir; `X-Tenant-Id` / `X-Legal-Entity-Id` taleplerden (tarayıcı başlığı yok sayılır); `Idempotency-Key` ve `X-Correlation-Id` sayfadan; servis cevabı durum ve gövdesiyle değişmeden döner | S-LUC-6a: okuma izni kontrolünü kaldırmak; S-LUC-6b: kapsamı tarayıcı başlığından almak kırmızıya çevirir |
+| LUC-7 | Sayfa davranışı (JS): `canTransition` yoksa eylem sütununda düğme yok; Completed / Cancelled satırda eylem yok; hedef listesi LU-2 ile birebir; okuma bayrağı eksikse referans okuyan hedefler yok ve not görünür; varsayılan `occurredAt` form açılış anı; Cancelled'da boş not gönderilmez; Cancelled'da `showConfirm` çağrılır, reddedilirse istek yok; diğer hedeflerde `showConfirm` yok; form başına tek anahtar ve korelasyon, yeniden denemede aynı; 409 `IDEMPOTENCY_KEY_REUSED`'da form durur; 404 `LOAD_NOT_FOUND` ve 422 `INVALID_LOAD_TRANSITION`'da liste yenilenir; dallanma koda göre | S-LUC-7a: Cancelled'da onayı atlamak; S-LUC-7b: her denemede yeni anahtar üretmek kırmızıya çevirir |
+| LUC-8 | UAS-001 (sunucu çizimi): `supplychain.loads.read` yok → yalnız `_AccessDenied`; `supplychain.loads.transition` yok → `offcanvasLoadTransition` (son ad DL-3'te) HTML'de yok; varken var | S-LUC-8: offcanvas'ı izinden bağımsız çizmek kırmızıya çevirir |
+| LUC-9 | İzolasyon: iki kiracı × iki tüzel kişi; başka kapsamın ve silinmiş yükün notlu geçişi 404 `LOAD_NOT_FOUND`, gövde ve başlıkta yük bilgisi yok | as §28 A03 |
+| LUC-10 | 7 dil: `LoadsIndex` yedi dilde aynı anahtar kümesi; LU-13 anahtarlarının hepsi yedisinde dolu; `_IndexL10n` ve `index.l10n.js` yalnız resx'ten okur | Bir dilden bir anahtarı silmek parite testini kırmızıya çevirir |
+| LUC-11 | Sözleşme: CT'nin P-5 yaması bayt bayt uygulandı (servis değişikliğiyle aynı commit); bütün sözleşme örnek testleri yeşil; `ContractErrorCodeParityTests` iki yönde yeşil (yeni kod yok); DocsPathGuard yeniden sabitlemesi ayrı kayıtla | CT yamasından farklı bir bayt kırmızıya çevirir |
+| LUC-12 | Canlı (Gateway 5000, E4): rolü `supplychain.loads.read`, `.transition`, `supplychain.carriers.read`, `supplychain.shipments.read` olan kullanıcı sayfadan yük oluşturur, Planned'a geçirir, notla iptal eder; her adımdan sonra sayfa yenilenir ve veritabanı aynı durumu gösterir; `loads_audit` iptal satırında not var; okuma izinleri olmayan kullanıcı Planned hedefini görmez, Cancelled'ı görür | — (E4 kanıtı) |
+| LUC-13 | Gerileme: SupplyChain ve Web test derlemeleri filtresiz; manifest M-01…M-08 değişmeden yeşil; §31.5 LC-1…LC-11 yeşil kalır; LU-15 protokol raporu (numaralı sapma listesi ve sahibin cevabı) teslim kaydında | — |
+
+### 32.6 Sahip olunan dosyalar (DL-3)
+
+Önek S, §25'teki gibi. **Servis:** `S.Application/Features/Loads/LoadModels.cs` (yalnız `LoadWire.TransitionValid`). **Servis testleri**
+(`services/Diten.SupplyChainService/tests/Diten.SupplyChainService.Tests/Loads/`): `LoadContractTests.cs` (`TransitionBody` yardımcısı —
+Cancelled'da varsayılan not; `LoadTestContext` dışı değişiklik yok), yeni `LoadCancellationNoteTests.cs`; `LoadLifecycleTests.cs`,
+`LoadAtomicityTests.cs`, `LoadConcurrencyTests.cs`, `LoadReplayTests.cs`, `LoadEventCorrelationTests.cs` yalnız yardımcı değişikliği
+yetmezse. **Web:** `frontend/Diten.Web/Controllers/SupplyChainLoadsController.cs`; `frontend/Diten.Web/Views/SupplyChain/Loads/{Index.cshtml,
+_DataTable.cshtml, _IndexL10n.cshtml}` ve yeni `_TransitionOffcanvas.cshtml`; `frontend/Diten.Web/wwwroot/assets/js/SupplyChain/Loads/{index.js,
+index.l10n.js}`; `frontend/Diten.Web/Resources/Views/SupplyChain/Loads/LoadsIndex.{en,tr,fr,es,zh,ar,ru}.resx`. **Web testleri:**
+`frontend/Diten.Web.Tests/{Controllers/SupplyChainLoadsControllerTests.cs, Forms/LoadFormContractTests.cs, JavaScript/LoadIndexBehaviorTests.cs}`
+ve gerekirse yeni bir `JavaScript/LoadTransitionBehaviorTests.cs`. **Sözleşme:** P-5 dosyaları yalnız CT yamasının uygulanmasıyla.
+**Yazılmaz:** 32.1 "Kapsam dışı" ve LU-14'teki her yol; `gateway/**`; başka bir modülün dosyası (gerekirse önce sorulur, XMC-001).
+DL-2 dosyaları DL-3'te değişebilir (aynı dosyalar), ama yalnız DL-2 birleştikten sonra ve §31 kurallarını bozmadan (LUC-13).
+
+### 32.7 Audited Events (AUD-001)
+
+DL-3 yeni yazma komutu eklemez. `TransitionLoadCommand` (işlem `transitionLoad`) bugünkü gibi denetlenir: modül satırı `loads_audit`
+(`LoadRepository.cs:70`; iptalde artık her zaman dolu bir `Note`) ve BL-501 merkez satırı `central_audit_outbox` (§31.6). LU-5 ile
+reddedilen istek ne modül ne merkez satırı bırakır (LUC-1; §31.5 LC-11 deseni).
+
+### 32.8 Giriş kapıları (DL-3)
+
+- [x] Kimlik ön kontrolü: `python3 .antigravity/scripts/verify_module_id.py . --check-id MOD-0185 --name "Routing & Load Planning"` → OK (2026-12-03).
+- [x] Sahip kararı: NN-1…NN-5 (`ct-owner-decisions-2026-12-03-09.md`), kesin kayıt `mod0185-d15-load-plan-transition-ui-owner-decision-01.md`.
+- [ ] r3 bağımsız inceleme (CT-APR-02) ve sürüme bağlı CT-APR-01 satırı (yazan `bestepullukcu-alt`, onaylayan Ali / GMG-ERP).
+- [ ] DL-2 PR'ı (MOD-0187 DL-2 + bu paketin DL-2'si, 3.8.0) DL-3'ün birleşeceği hatta.
+- [ ] P-5 numarası ve semver sınıfı CT kararıyla; yama yazıldı ve `git apply --check` temiz.
+- [ ] LL-4 kod sırası: DL-3, MOD-0187 + MOD-0185 DL-2'den sonra gelir (`ct-owner-decisions-2026-12-03-07.md` LL-4).
+- [ ] Geliştiren: merkez (NN-5). Dal ve iş notu CT tarafından ayrıca verilir.
+
+### 32.9 Açık maddeler (r3)
+
+| # | Soru | Kime |
+|---|---|---|
+| O-185-4 | P-5'in semver sınıfı: gerekçeli istisnayla küçük sürüm mü (32.4 ölçümü), büyük sürüm mü (R185-C04)? | TBD — MVP-6 CT (sözleşme tek yazarı) |
+| O-185-5 | P-5 numarası ve aynı hatta sözleşme isteyen başka iş (ör. D-16, MOD-0183) varsa sıra | TBD — MVP-6 CT |
+| O-185-6 | r2'nin bekleyen onay satırı (`approvals.tsv:121`): önce r2 mi onaylanır (DL-2 iş paketi r2 baytlarına bağlanır), yoksa r3 satırı DL-2 + DL-3'ü birlikte mi kapsar? | TBD — Ali (GMG-ERP) / Beste |
+| O-185-7 | K-043'ün özgün kapsamı yalnız düğmeler mi, geçiş geçmişi ya da not görüntüleme de mi (karar S-1)? Kapsam dışıysa ayrı revizyon | TBD — Beste |
+| O-185-8 | Açık "Independent UI VER" (§30.5) DL-3 kabulüyle mi kapanır, ayrı mı (karar S-6)? | TBD — Beste |
+| O-185-9 | `occurredAt` için gelecek tarih yasağı istenir mi? İstenirse annex değişikliğidir ve P-5'e girer (LU-3) | TBD — Beste |
+| O-185-10 | "Zorunlu not" tanımı: yalnız boşluktan oluşan not geçersiz sayıldı (LU-4, LU-5; CT önerisi) ve ret kodu 400 `INVALID_REQUEST` seçildi (32.4). Teyit ya da değişiklik | TBD — Beste (tanım), inceleme (kod) |
+| O-185-11 | Künyede `data_mode` yok (MOD-0186, MOD-0187, MOD-0192 künyelerinde de yok); kural onu ready-for-dev için zorunlu sayar. Liste kiracının sınırsız eklediği bir varlık ama sözleşmede sayfalama yok (`queryLoads` hepsini döner, §30.1 `serverSide: false`). DL-3 veri modelini değiştirmez; karar ayrı | TBD — Beste / CT |
+| O-185-12 | NN-4 "rol alır": kiracı yöneticisinin ataması ve fikstür (LU-10) yeterli mi, yoksa modül rol şablonu mu isteniyor (Auth değişikliği, XMC-001)? | TBD — Beste |
+
+### 32.10 Revizyon r3 — değişiklik günlüğü
+
+r2'nin LF sha256'sı `02ac2e24d2a51594445edd37bd4ed303a5205e79a95869326ab90c880cd64e51` (`origin/main` `9ecce653c`'deki dosya; CT HEAD'deki
+dosya bayt bayt aynı).
+
+| Yer | r2 | r3 |
+|---|---|---|
+| Künye `revision`, `status_note` | r2 | r3 notu öne eklendi; r3 cümlesi; `status` ve `approval_status` değişmez (32.0) |
+| §7 | DL-2 sözleşme satırı | DL-3 sözleşme satırı (P-5) eklendi; DL-2 satırı değişmez |
+| §29 açık boşluk 2 | "a transition button still needs its own approved scope" | r3 notu: kapsam DL-3; eylem tablosu ve M-01…M-08 değişmez |
+| §30.1 | "No transition UI in this slice (ROOT-UI-01)" | r3 notu: DL-3 sonraki dilim; DL-1 yeniden açılmaz |
+| §30.5 ROOT-UI-01 | açık | DL-3'e bağlandı; DL-3 kabulüyle kapanır |
+| §31.3 son cümle | "ROOT-UI-01 stays a separate scope" | parantez içi r3 notu; DL-2 kapsamı değişmez |
+| §32 | — | yeni (DL-3) |
+| Teslim dilimleri | DL-1, DL-2 | DL-3 satırı ve notu |
+
+r3'te değişmeyen: §1–§6, §8–§28, §29'un boşluk 2 dışı, §30.2–§30.4, §31.1, §31.2, §31.4–§31.9 ve dilim tablosundaki DL-1 ve DL-2
+satırları ve notu; DL-2'nin hiçbir kuralı ve kabul ölçütü. Eklenen notlar var olan cümleleri silmez; her biri "r3" diye başlar.
+
 ## Teslim dilimleri
 
 | dilim | ad | kapsadığı bölümler | gerekli kanıt seviyesi | plan yetenek kimliği | plan MVP |
 |---|---|---|---|---|---|
 | DL-1 | yük planı çekirdeği ve ekranı (önceki sürümlerde kabul edildi) | Owned Objects, Entity Fields, Effective bounded Phase1.5 / ready-for-dev release — 2026-09-18, Tenant UI scope — MVP6-LOADS-UI-SCOPE-PREP-01 (approved 2026-10-04) | önceki sürümde | plan kimliği yok | plan satırı yok |
 | DL-2 | yük korelasyon kökü servisin (C yolu, r1; r2: MOD-0187 DL-2 iş paketinin ikinci bölümü, tek PR) | Correlation root behind the Gateway (r1), Rules, Contract versions needed, Acceptance and sabotage, Owned files (DL-2) | E4 | plan kimliği yok | plan satırı yok |
+| DL-3 | yük planı durum geçişi ekranı — liste satır eylemi, iptalde onay ve zorunlu not (r3, D-15 / K-043; DL-2'den sonra) | Yük planı durum geçişi ekranı — DL-3 (r3), Kurallar, Validation Rules (DL-3 formu), Sözleşme etkisi ve sürüm zinciri, Kabul ve sabotaj (DL-3), Sahip olunan dosyalar (DL-3), Audited Events (AUD-001), Giriş kapıları (DL-3) | E4 | plan kimliği yok | plan satırı yok |
 
 DL-1 names the work accepted before r1 (§28, §30); it is not re-opened. DL-2 (r1, r2) covers LC-1…LC-11 and re-measures the §16
 correlation item. It is the second part of the MOD-0187 DL-2 work package: one PR carries both modules, the single SHIPMENT-BUNDLE 3.8.0
@@ -922,3 +1137,10 @@ its line. Under this pack it changes no Shipment, Returns or Claims source. Unti
 (including the form's create retry) behind the Gateway answers 409 (inference from code, §31). Plan columns: the MVP-6 plan
 (`mvp6-development-plan-v10.3.md`, rows D7 and MOD-0185) gives no capability id. CT-APR-01 note for r2: "only DL-2; one PR with MOD-0187
 DL-2"; evidence level is a proposal.
+
+DL-3 (r3) LU-1…LU-15 ve LUC-1…LUC-13'ü kapsar; ROOT-UI-01'i kapatır (§30.5). DL-1'in ekranına dayanır ve DL-2'den sonra gelir: kodu DL-2
+PR'ı (3.8.0) DL-3'ün birleşeceği hatta olmadan başlamaz; kendi sözleşme sürümü (P-5, 3.8.0'dan sonraki ilk küçük sürüm, numara CT kararı)
+servis değişikliğiyle aynı commit'te uygulanır (§32.4). Yeni plan MVP'si ya da yeni yetenek kimliği getirmez; kaynak düzeltme planı
+satırıdır (`docs/records/audits/2026-12/surec-fark-duzeltme-plani-2026-12-01.md:54`, D-15 = K-043), MVP-6 planı yetenek kimliği vermez,
+bu yüzden takip paketi değil aynı pakette yeni dilim ve yeni onaydır (Bölüm 16 "Plan hizalaması"). Geliştiren merkezdir (NN-5).
+CT-APR-01 notu için öneri: "DL-3 (r3) — D-15 geçiş ekranı; DL-2 PR'ından sonra; P-5 sözleşme sürümüyle".
