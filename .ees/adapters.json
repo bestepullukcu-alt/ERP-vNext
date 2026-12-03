@@ -319,6 +319,10 @@
         "max_bytes": 2500
       },
       {
+        "path": ".ees/templates/lane-slices.md",
+        "max_bytes": 4500
+      },
+      {
         "path": ".ees/standards/ees-change.md",
         "max_bytes": 2500
       },
@@ -600,7 +604,7 @@
       ]
     },
     {
-      "id": "ees-lane",
+      "id": "ees-at",
       "kind": "skill",
       "source": ".ees/skills/lane/SKILL.md",
       "compose": [
@@ -611,10 +615,10 @@
         {
           "tool": "claude-code",
           "format": "markdown",
-          "path": ".claude/skills/ees-lane/SKILL.md",
+          "path": ".claude/skills/ees-at/SKILL.md",
           "frontmatter": {
-            "name": "ees-lane",
-            "description": "EES takımı (yeni düzen): bir modülün takım sohbetini çekirdek kart ve takım kartıyla başlatır (/ees-lane <modül> <iş türü>); kulede atama yoksa hiçbir şey yazmaz. Yalnız kişi çağırır ve yalnız deneme içindir; onay, kabul ve birleştirme kişinindir.",
+            "name": "ees-at",
+            "description": "EES takımı (yeni düzen): bir modülün takım sohbetini çekirdek kart ve takım kartıyla başlatır (/ees-at <modül> <iş türü>); kulede atama yoksa hiçbir şey yazmaz. Yalnız kişi çağırır ve yalnız deneme içindir; onay, kabul ve birleştirme kişinindir.",
             "disable-model-invocation": true
           }
         }
@@ -665,7 +669,7 @@
           "path": ".claude/agents/ees-pack-author.md",
           "frontmatter": {
             "name": "ees-pack-author",
-            "description": "EES paket yazarı: önce soruları döndürür, sonra kod yazmadan modül paketini ve karar dosyasını taslak olarak yazar; onaylamaz, commit atmaz. Yalnız /ees-lane takım sohbeti başlatır.",
+            "description": "EES paket yazarı: önce soruları döndürür, sonra kod yazmadan modül paketini ve karar dosyasını taslak olarak yazar; onaylamaz, commit atmaz. Yalnız /ees-at takım sohbeti başlatır.",
             "tools": "Read, Grep, Glob, Bash, Edit, Write"
           }
         },
@@ -675,7 +679,7 @@
           "path": ".codex/agents/ees-pack-author.toml",
           "fields": {
             "name": "ees-pack-author",
-            "description": "EES paket yazarı: önce soruları döndürür, sonra kod yazmadan modül paketini ve karar dosyasını taslak olarak yazar; onaylamaz, commit atmaz. Yalnız /ees-lane takım sohbeti başlatır."
+            "description": "EES paket yazarı: önce soruları döndürür, sonra kod yazmadan modül paketini ve karar dosyasını taslak olarak yazar; onaylamaz, commit atmaz. Yalnız /ees-at takım sohbeti başlatır."
           }
         }
       ]
@@ -695,7 +699,7 @@
           "path": ".claude/agents/ees-auditor.md",
           "frontmatter": {
             "name": "ees-auditor",
-            "description": "EES denetçi (salt okunur): yazmadığı işi ipucusuz denetler; paket kipinde MP30'un sekiz maddesi (engel/not), dilim kipinde kapsam satırıyla kod ve test. Dosya değiştirmez, onaylamaz. Yalnız /ees-lane takım sohbeti başlatır.",
+            "description": "EES denetçi (salt okunur): yazmadığı işi ipucusuz denetler; paket kipinde MP30'un sekiz maddesi (engel/not), dilim kipinde kapsam satırıyla kod ve test. Dosya değiştirmez, onaylamaz. Yalnız /ees-at takım sohbeti başlatır.",
             "tools": "Read, Grep, Glob, Bash",
             "disallowedTools": "Edit, Write, NotebookEdit",
             "model": "sonnet",
@@ -708,7 +712,7 @@
           "path": ".codex/agents/ees-auditor.toml",
           "fields": {
             "name": "ees-auditor",
-            "description": "EES denetçi (salt okunur): yazmadığı işi ipucusuz denetler; paket kipinde MP30'un sekiz maddesi (engel/not), dilim kipinde kapsam satırıyla kod ve test. Dosya değiştirmez, onaylamaz. Yalnız /ees-lane takım sohbeti başlatır."
+            "description": "EES denetçi (salt okunur): yazmadığı işi ipucusuz denetler; paket kipinde MP30'un sekiz maddesi (engel/not), dilim kipinde kapsam satırıyla kod ve test. Dosya değiştirmez, onaylamaz. Yalnız /ees-at takım sohbeti başlatır."
           }
         }
       ]
@@ -728,7 +732,7 @@
           "path": ".claude/agents/ees-worker.md",
           "frontmatter": {
             "name": "ees-worker",
-            "description": "EES işçi: takımın brifindeki tek dilimin kodunu ve testini kendi işçi dalında yazar, beş satırlık teslim notu verir; push ve PR açmaz. Yalnız /ees-lane takım sohbeti başlatır.",
+            "description": "EES işçi: takımın brifindeki tek dilimin kodunu ve testini kendi işçi dalında yazar, beş satırlık teslim notu verir; push ve PR açmaz. Yalnız /ees-at takım sohbeti başlatır.",
             "tools": "Read, Grep, Glob, Bash, Edit, Write"
           }
         },
@@ -738,7 +742,7 @@
           "path": ".codex/agents/ees-worker.toml",
           "fields": {
             "name": "ees-worker",
-            "description": "EES işçi: takımın brifindeki tek dilimin kodunu ve testini kendi işçi dalında yazar, beş satırlık teslim notu verir; push ve PR açmaz. Yalnız /ees-lane takım sohbeti başlatır."
+            "description": "EES işçi: takımın brifindeki tek dilimin kodunu ve testini kendi işçi dalında yazar, beş satırlık teslim notu verir; push ve PR açmaz. Yalnız /ees-at takım sohbeti başlatır."
           }
         }
       ]
@@ -758,7 +762,7 @@
           "path": ".claude/agents/ees-security-auditor.md",
           "frontmatter": {
             "name": "ees-security-auditor",
-            "description": "EES güvenlik denetçisi (salt okunur): kiracı, yetki, denetim kaydı ve sızıntı denetimi; dosya değiştirmez. Yalnız /ees-lane takım sohbeti, risk etiketi güvenlik, kiracı ya da yetki işi olan dilimde başlatır.",
+            "description": "EES güvenlik denetçisi (salt okunur): kiracı, yetki, denetim kaydı ve sızıntı denetimi; dosya değiştirmez. Yalnız /ees-at takım sohbeti, risk etiketi güvenlik, kiracı ya da yetki işi olan dilimde başlatır.",
             "tools": "Read, Grep, Glob, Bash",
             "disallowedTools": "Edit, Write, NotebookEdit"
           }
@@ -769,7 +773,7 @@
           "path": ".codex/agents/ees-security-auditor.toml",
           "fields": {
             "name": "ees-security-auditor",
-            "description": "EES güvenlik denetçisi (salt okunur): kiracı, yetki, denetim kaydı ve sızıntı denetimi; dosya değiştirmez. Yalnız /ees-lane takım sohbeti, risk etiketi güvenlik, kiracı ya da yetki işi olan dilimde başlatır."
+            "description": "EES güvenlik denetçisi (salt okunur): kiracı, yetki, denetim kaydı ve sızıntı denetimi; dosya değiştirmez. Yalnız /ees-at takım sohbeti, risk etiketi güvenlik, kiracı ya da yetki işi olan dilimde başlatır."
           }
         }
       ]
@@ -789,7 +793,7 @@
           "path": ".claude/agents/ees-l10n.md",
           "frontmatter": {
             "name": "ees-l10n",
-            "description": "EES çeviri ajanı: görünen metnin .resx dosyalarını yazar (platform 2, kiracı 7 dil); bilmediği çeviriyi uydurmaz. Yalnız /ees-lane takım sohbeti başlatır.",
+            "description": "EES çeviri ajanı: görünen metnin .resx dosyalarını yazar (platform 2, kiracı 7 dil); bilmediği çeviriyi uydurmaz. Yalnız /ees-at takım sohbeti başlatır.",
             "tools": "Read, Grep, Glob, Bash, Edit, Write",
             "model": "sonnet",
             "effort": "low"
@@ -801,7 +805,7 @@
           "path": ".codex/agents/ees-l10n.toml",
           "fields": {
             "name": "ees-l10n",
-            "description": "EES çeviri ajanı: görünen metnin .resx dosyalarını yazar (platform 2, kiracı 7 dil); bilmediği çeviriyi uydurmaz. Yalnız /ees-lane takım sohbeti başlatır."
+            "description": "EES çeviri ajanı: görünen metnin .resx dosyalarını yazar (platform 2, kiracı 7 dil); bilmediği çeviriyi uydurmaz. Yalnız /ees-at takım sohbeti başlatır."
           }
         }
       ]
@@ -821,7 +825,7 @@
           "path": ".claude/agents/ees-integration.md",
           "frontmatter": {
             "name": "ees-integration",
-            "description": "EES entegrasyon ajanı: ocelot.json ağ geçidi rotalarının tek yazarı; port uydurmaz, ağ geçidinden gerçek istekle dener. Yalnız /ees-lane takım sohbeti başlatır.",
+            "description": "EES entegrasyon ajanı: ocelot.json ağ geçidi rotalarının tek yazarı; port uydurmaz, ağ geçidinden gerçek istekle dener. Yalnız /ees-at takım sohbeti başlatır.",
             "tools": "Read, Grep, Glob, Bash, Edit, Write"
           }
         },
@@ -831,7 +835,7 @@
           "path": ".codex/agents/ees-integration.toml",
           "fields": {
             "name": "ees-integration",
-            "description": "EES entegrasyon ajanı: ocelot.json ağ geçidi rotalarının tek yazarı; port uydurmaz, ağ geçidinden gerçek istekle dener. Yalnız /ees-lane takım sohbeti başlatır."
+            "description": "EES entegrasyon ajanı: ocelot.json ağ geçidi rotalarının tek yazarı; port uydurmaz, ağ geçidinden gerçek istekle dener. Yalnız /ees-at takım sohbeti başlatır."
           }
         }
       ]
@@ -851,7 +855,7 @@
           "path": ".claude/agents/ees-docs.md",
           "frontmatter": {
             "name": "ees-docs",
-            "description": "EES belge ajanı: son dilimde modül sonu belgelerini (kullanıcı kılavuzu, API anlatısı, README, karar kaydı, sürüm notu) yazar. Yalnız /ees-lane takım sohbeti başlatır.",
+            "description": "EES belge ajanı: son dilimde modül sonu belgelerini (kullanıcı kılavuzu, API anlatısı, README, karar kaydı, sürüm notu) yazar. Yalnız /ees-at takım sohbeti başlatır.",
             "tools": "Read, Grep, Glob, Bash, Edit, Write"
           }
         },
@@ -861,7 +865,7 @@
           "path": ".codex/agents/ees-docs.toml",
           "fields": {
             "name": "ees-docs",
-            "description": "EES belge ajanı: son dilimde modül sonu belgelerini (kullanıcı kılavuzu, API anlatısı, README, karar kaydı, sürüm notu) yazar. Yalnız /ees-lane takım sohbeti başlatır."
+            "description": "EES belge ajanı: son dilimde modül sonu belgelerini (kullanıcı kılavuzu, API anlatısı, README, karar kaydı, sürüm notu) yazar. Yalnız /ees-at takım sohbeti başlatır."
           }
         }
       ]

@@ -5,7 +5,9 @@
 > edene dek istek yalnız teslim listesi ve zip'le gider (MP38): takım sohbeti aynı teslim komutunu koşar; paket teslim
 > klasörüne kayıt kimliğinin ilk yedi karakterini taşıyan adla kopyalanır (`<ID>-<kısa-ad>-<7 karakter>.md`; verilmiş dosya
 > yerinde değişmez); istekte "Depo ve dal" ile "Kayıt kimliği" satırları yerine "Zip içindeki dosya: <ad>" ve "Teslim
-> listesi: <handover-list-…tsv>" yazılır. Köşeli alanlar doldurulur, açıklama satırları silinir. İlk istek "İlk inceleme",
+> listesi: <handover-list-…tsv>" yazılır; karşı taraf kayıt kimliğini göremeyeceği için "Cevap biçimi"nin son satırı
+> "Onaylanan dosya ve kapsam: <zip içindeki ad> · SHA-256 <değer> · yalnız süreçle uyum", yeniden incelemede "Önceki
+> onayınız" satırı da o dosya adı ve SHA-256 olur. Köşeli alanlar doldurulur, açıklama satırları silinir. İlk istek "İlk inceleme",
 > aynı paketin sonraki sürümü "Yeniden inceleme" biçimidir; ikisi de kendi başına yeterlidir. Uyum dökümü bir sayfayı
 > geçmez (işlem başına bir satır) ve kendi özet değeriyle zorunludur.
 

@@ -1,14 +1,14 @@
 # Takım kartı — bir modülün tek çalışma sohbeti
 
-> Önce çekirdek kartı oku. **Durum:** taslak, yalnız deneme. Adımlar `/ees-lane` komutunda, formlar `lane-forms.md`'de, paket kuralları (MP…) `module-pack.md`'de. Her satır: **kural** — *neden*.
+> Önce çekirdek kartı oku. **Durum:** taslak, yalnız deneme. Adımlar `/ees-at` komutunda, formlar `lane-forms.md`'de, paket kuralları (MP…) `module-pack.md`'de. Her satır: **kural** — *neden*.
 
 ## 1. Rol ve açılış
 - **L1.** Takım sohbeti bir modülün tek çalışma sohbetidir: paketi ve kodu yazdırır, denetletir, onaya ve teslime sunar; karar vermez, onaylamaz, kabul etmez, birleştirmez. Metinde "takım", teknik adlarda `lane` denir. — *Üreten onaylamaz (Ç6, Ç7).*
-- **L2.** Tek komut `/ees-lane <modül> <iş türü>`: sıfırdan · yarım · ek · küçük düzeltme; türler yalnız farkı yazar. — *Dört komut ayrı ayrı eskir.*
+- **L2.** Tek komut `/ees-at <modül> <iş türü>`: sıfırdan · yarım · ek · küçük düzeltme; türler yalnız farkı yazar. — *Dört komut ayrı ayrı eskir.*
 - **L3.** Hiçbir şey (dosya, dal, kayıt) yazmadan önce takım kayıtta `atama`yı ve kapanmadığını ölçer; yoksa durur, "önce kulede atama" der. Kulesiz takım yoktur; aynı takımın yeni sohbeti devirdir. — *Atamasız takım açılmaz (`ct.md` T25).*
-- **L4.** Açılışta bir kez "Atamadaki geliştirici siz misiniz?" sorulur; cevap sohbet boyunca geçerlidir; "hayır" ise sohbet yalnız okur. — *Kayıt yazarı kanıtlamaz (T19).*
+- **L4.** İlk mesajın sonunda bir kez "Atamadaki geliştirici siz misiniz?" sorulur; cevap sohbet boyunca geçerlidir; "hayır" ise sohbet yalnız okur. — *Kayıt yazarı kanıtlamaz (T19).*
 - **L5.** Brif kayıttaki `brif` girdileridir, belgelerin ad, sürüm, SHA-256'sıyla; takım planlama sohbetinin girdisine değil kulenin teyitli girdisine dayanır. — *Teyitsiz belge taslaktır.*
-- **L6.** Yerel kayıt izni kişinin takım sohbetindeki kısa "başla" sözüdür (Ç23); gönderme, PR, birleştirme açmaz. — *İzin kişinin sözüdür.*
+- **L6.** Yerel kayıt izni kişinin L4'teki "evet"idir (Ç23), "başla" istenmez; gönderme, PR, birleştirme açmaz. — *İzin kişinin sözüdür.*
 - **L7.** Bilgisayar yükü açılışta ve ağır adımdan (derleme, tüm testler) önce ölçülür; eşik üstünde (Mac yük ortalaması 12, Windows işlemci %80) takım bekler, kişi "yine de" derse başlar. — *Yükte testler yanlış kırmızı verdi.*
 - **L8.** Envanter satırı ya da örnek görevler eksikse takım ilk mesajında söyler, brifle sürer, kendisi yazmaz. Seviye ve efor brifte yoksa sorar; kendisi standart seviyede. — *Kendi sınavını yazan denetlenemez (Ç7).*
 
@@ -54,6 +54,6 @@
 - **L35.** Ortak ön yüz parçası yeniden yazılmaz: önce var mı bakılır, varsa kullanılır, gömülüyse küçük bir çıkarma dilimi. — *Aynı parça yeniden yazıldı.*
 
 ## 9. Başka başlıkta
-- 5: ajanlar `.ees/agents/`, adları `/ees-lane`'de.
+- 5: ajanlar `.ees/agents/`, adları `/ees-at`'te.
 - 6: tarayıcılı doğrulayıcı beceri; yarım modül devralmanın eski adımları.
 - 13: GitHub biçimi `.ees/standards/github-form.md`'de; canlıya geçişe dek yürürlükte değil.

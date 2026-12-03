@@ -1442,9 +1442,15 @@ def render(item: dict, target: dict) -> str:
     return (head + "\n" if head else "") + generated_line(source, digest) + "\n" + body.rstrip("\n") + "\n"
 
 
-def check_instruction_budget(manifest: dict) -> tuple[list[str], list[str]]:
+def check_instruction_budget(manifest: dict, planned: dict[str, str] | None = None) -> tuple[list[str], list[str]]:
     """İ5-B: size budget, required headings and core rules, forbidden patterns and dead links in the instruction files.
-    Returns (problems, warnings)."""
+    Returns (problems, warnings).
+
+    `planned` maps a generated target's path to the text this run would write there. Such a file is measured as it
+    WOULD be written, not as it lies on disk (rule round 2026-12-03): measured on disk, an adapter that grew past its
+    limit was written first and refused afterwards, and from then on the oversize (or missing) file on disk stopped the
+    very run that would have repaired it. A difference between disk and plan is DRIFT, reported by main()."""
+    planned = planned or {}
     budget = manifest.get("instruction_budget") or {}
     problems: list[str] = []
     warnings: list[str] = []
@@ -1458,11 +1464,14 @@ def check_instruction_budget(manifest: dict) -> tuple[list[str], list[str]]:
             spec["max_bytes"] = min(spec.get("max_bytes", max_bytes), max_bytes)
     for spec in specs:
         path = spec["path"]
-        p = rel(path)
-        if not p.is_file():
-            problems.append(f"MISSING {path} (instruction file)")
-            continue
-        raw = p.read_bytes().replace(b"\r\n", b"\n")
+        if path in planned:
+            raw = planned[path].encode("utf-8").replace(b"\r\n", b"\n")
+        else:
+            p = rel(path)
+            if not p.is_file():
+                problems.append(f"MISSING {path} (instruction file)")
+                continue
+            raw = p.read_bytes().replace(b"\r\n", b"\n")
         text = raw.decode("utf-8")
         size = len(raw)
         lines = len(text.splitlines())   # a lone CR (or another line separator) ends a line too
@@ -1838,8 +1847,11 @@ def main() -> int:
         print(f"ERROR {e}")
         return 2
 
-    # İ5B-FIX-03 (V4B-B5): the instruction budget is read before anything is written — a budget problem writes nothing
-    budget_problems, budget_warnings = check_instruction_budget(manifest)
+    # İ5B-FIX-03 (V4B-B5): the instruction budget is read before anything is written — a budget problem writes nothing.
+    # Rule round 2026-12-03: a generated target is measured as this run would write it, so an oversize adapter is
+    # refused BEFORE the write and an oversize or missing adapter on disk no longer stops the run that repairs it.
+    budget_problems, budget_warnings = check_instruction_budget(
+        manifest, {path: content for path, (_, content) in expected.items()})
     if budget_problems and not args.check:
         for line in budget_warnings + budget_problems:
             print(line)

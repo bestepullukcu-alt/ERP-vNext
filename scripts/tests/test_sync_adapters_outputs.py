@@ -65,7 +65,7 @@ class RealGenerator(unittest.TestCase):
             shutil.copytree(REPO / rel, self.root / rel, symlinks=True)
         self.saved = (sa.ROOT, sa.check_instruction_budget)
         sa.ROOT = self.root
-        sa.check_instruction_budget = lambda manifest: ([], [])
+        sa.check_instruction_budget = lambda manifest, planned=None: ([], [])   # 2026-12-03: main() passes the planned text
 
     def tearDown(self):
         sa.ROOT, sa.check_instruction_budget = self.saved

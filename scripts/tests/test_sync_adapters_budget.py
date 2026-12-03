@@ -1429,6 +1429,77 @@ class InstructionBudget(unittest.TestCase):
         self.assertIn("nothing written", buf.getvalue())
         self.assertFalse(out.exists() and any(out.rglob("*")), "an adapter was written despite a budget problem")
 
+    # Rule round 2026-12-03 (dry-run finding): a generated adapter is measured as the run WOULD write it. Measured on
+    # disk, a grown adapter was written first and refused afterwards, and the oversize file then stopped its own repair.
+    PROBE = ".claude/agents/ees-docs.md"
+
+    def run_main_into(self, out: Path, manifest_file: Path | None = None) -> tuple[int, str]:
+        """Run the generator with every adapter target served from `out` (never the repository)."""
+        import contextlib
+        import io
+        import sys
+        targets = {t["path"] for i in self.manifest["items"] for t in i["targets"]}
+        sa.rel = lambda p: (manifest_file if manifest_file is not None and p == sa.MANIFEST
+                            else out / p if p in targets else self.real_rel(p))
+        argv, sys.argv = sys.argv, ["sync_adapters.py"]
+        try:
+            with contextlib.redirect_stdout(io.StringIO()) as buf:
+                code = sa.main()
+        finally:
+            sys.argv = argv
+            sa.rel = self.real_rel
+            sa.load_manifest()
+        return code, buf.getvalue()
+
+    def seeded_out(self) -> Path:
+        """A copy of today's adapters in a temporary folder: the state of a clone that is in step with its sources."""
+        out = Path(self.tmp.name) / "out"
+        for item in self.manifest["items"]:
+            for t in item["targets"]:
+                dst = out / t["path"]
+                dst.parent.mkdir(parents=True, exist_ok=True)
+                dst.write_bytes(self.real_rel(t["path"]).read_bytes())
+        return out
+
+    def test_an_adapter_that_would_be_oversize_is_refused_before_it_is_written(self):
+        import json
+        out = self.seeded_out()
+        (out / self.PROBE).write_text("old\n", encoding="utf-8")   # on disk: small and within any limit
+        data = json.loads(json.dumps(self.manifest))
+        row = next(x for x in data["instruction_budget"]["files"] if x["path"] == self.PROBE)
+        row["max_bytes"] = 100                                      # the text the run would write is far larger
+        tight = Path(self.tmp.name) / "adapters.json"
+        tight.write_text(json.dumps(data), encoding="utf-8")
+        code, text = self.run_main_into(out, tight)
+        self.assertEqual(code, 1, text)
+        self.assertIn(f"OVERSIZE {self.PROBE} is ", text)
+        self.assertIn("nothing written", text)
+        self.assertEqual((out / self.PROBE).read_text(encoding="utf-8"), "old\n", "the oversize adapter was written")
+
+    def test_an_oversize_adapter_on_disk_does_not_stop_its_own_repair(self):
+        out = self.seeded_out()
+        want = (out / self.PROBE).read_text(encoding="utf-8")
+        (out / self.PROBE).write_text("x" * 20000, encoding="utf-8")   # left over from an earlier run; limit 16000
+        code, text = self.run_main_into(out)
+        self.assertEqual(code, 0, text)
+        self.assertEqual((out / self.PROBE).read_text(encoding="utf-8"), want)
+
+    def test_a_missing_adapter_does_not_stop_its_own_generation(self):
+        out = self.seeded_out()
+        want = (out / self.PROBE).read_text(encoding="utf-8")
+        (out / self.PROBE).unlink()                                    # a fresh clone before the first generation
+        code, text = self.run_main_into(out)
+        self.assertEqual(code, 0, text)
+        self.assertEqual((out / self.PROBE).read_text(encoding="utf-8"), want)
+
+    def test_a_file_that_is_not_generated_is_still_measured_on_disk(self):
+        f = Path(self.tmp.name) / "x.md"
+        f.write_text("a" * 11, encoding="utf-8")
+        sa.rel = lambda p: f if p == "x.md" else self.real_rel(p)
+        budget = {"instruction_budget": {"files": [{"path": "x.md", "max_bytes": 10}]}}
+        self.assertEqual(sa.check_instruction_budget(budget, {"other.md": "b"})[0], ["OVERSIZE x.md is 11 bytes; limit 10"])
+        self.assertEqual(sa.check_instruction_budget(budget, {"x.md": "b"})[0], [])   # planned text wins for a target
+
 
 if __name__ == "__main__":
     unittest.main()

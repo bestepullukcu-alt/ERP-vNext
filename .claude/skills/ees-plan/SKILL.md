@@ -4,7 +4,7 @@ description: "EES planlama (yeni düzen): 'AT · Süreç ve plan' sohbetini çek
 disable-model-invocation: true
 ---
 
-> **Üretilmiş kopya — elle düzenlemeyin.** Kaynak: `.ees/cards/core.md + .ees/skills/plan/SKILL.md` · kaynak özeti: `sha256:48dd28f4f544` · yeniden üret: `python3 scripts/ees/sync_adapters.py`
+> **Üretilmiş kopya — elle düzenlemeyin.** Kaynak: `.ees/cards/core.md + .ees/skills/plan/SKILL.md` · kaynak özeti: `sha256:9be45b9e76af` · yeniden üret: `python3 scripts/ees/sync_adapters.py`
 
 # Çekirdek — her rolün her işte okuduğu kurallar
 
@@ -43,7 +43,7 @@ disable-model-invocation: true
 - **Ç22.** Bir işi ertelerken gelecekteki gerileme ya da yeniden iş maliyetini tek cümleyle yaz. — *Ertelenen işlerin bedeli sonradan görüldü.*
 
 ## 5. Git ve paylaşılan klasör
-- **Ç23.** Commit yalnız kendi dalında; `main`'e commit ve push yok. Denemede kişi takım sohbetinde "başla" dediyse takım ve işçiler kendi dallarında yerel commit atar, takım işçi dallarını yerelde alır; push ve PR yok, GitHub'a hiçbir şey gitmez. Paket onayı ("Onayla") ve dilim kabulü ("Kabul") kişinin takım sohbetindeki sözü ya da düğmesidir; denemede ikisini yalnız sahip verir (MP34). Söz yoksa ve başka her durumda her commit, push ve PR kişinin açık sözüyle. Birleştirme ve onay hiçbir zaman ajanın değildir; GitHub biçimi (canlıda): `.ees/standards/github-form.md`. — *Sahibin 16–17 ve 25 Kasım kararları: izin ve onay kişinin o sohbetteki kendi sözüdür; dosyadaki beyan onay değildir.*
+- **Ç23.** Commit yalnız kendi dalında; `main`'e commit ve push yok. Denemede kişi takım sohbetinde L4'e "evet" dediyse takım ve işçiler kendi dallarında yerel commit atar, takım işçi dallarını yerelde alır; push ve PR yok, GitHub'a hiçbir şey gitmez. Paket onayı ("Onayla") ve dilim kabulü ("Kabul") kişinin takım sohbetindeki sözü ya da düğmesidir; denemede ikisini yalnız sahip verir (MP34). Söz yoksa ve başka her durumda her commit, push ve PR kişinin açık sözüyle. Birleştirme ve onay hiçbir zaman ajanın değildir; GitHub biçimi (canlıda): `.ees/standards/github-form.md`. — *Sahibin 16–17 ve 25 Kasım kararları: izin ve onay kişinin o sohbetteki kendi sözüdür; dosyadaki beyan onay değildir.*
 - **Ç24.** Dosyalar yalnız açık yoluyla eklenir; toplu ekleme (`git add -A`, `git add .`) ve derinlik parametreli fetch yok. — *Ortak klasörde başkasının dosyası commit'e girdi; sığ fetch ortak klonu bozdu.*
 - **Ç25.** İlk yazmadan önce kendi çalışma ağacını (`git worktree`) aç, her yazma orada; işe başlarken `git status`'a bak, beklenmedik değişiklik varsa dur ve sor; başka oturumların paylaştığı klasörde dal değiştirme, stash, reset, zorla push yok; yeni dal yalnız `git worktree add` ile kendi ağacınla birlikte açılır; süreç adla değil yalnız kendi başlattığın PID ile durdurulur; yıkıcı komutu kişiye sor; kayıt klasörü, ayar dosyası, değişim kökü ve geçici klasör bilerek ağacın dışında yazılır. — *Başka oturumun işi ve süreci kayboldu: birkaç sohbet tek klasörü paylaşır, dal değiştirmek herkesin dosyasını değiştirir.*
 
@@ -118,8 +118,8 @@ bizim taslağımızı geçer, fark sahibe sorulur; taslağımızın yeni sürüm
 - Eksik engel değildir. Sahibe tek mesajda söylenir ve `soru` girdisi olur: diğer birimden mi istensin, tamamlatılsın mı?
 
 ## "Geçerli"
-- **Deneme:** sahip bu sohbette "geçerli" der ("ek geçerli" = adı verilen ek için). Sohbet `lanes/plan.md`'ye
-  geçerlilik girdisi yazar: belge adı, sürüm, SHA-256. Kule sahibe bir kez sorup `teyit`, sonra kendi kaydına
+- **Deneme:** sahip bu sohbette "geçerli" der; tek söz, sohbetin o mesajda adı ve sürümüyle saydığı bütün belgeler
+  içindir ("ek geçerli" = adı verilen ek). Sohbet belge başına `bitti` girdisi yazar ("Kayıt"); kule `teyit`i ve kendi
   `belge` ya da MVP girdisini yazar. Depoya yazılmaz, gönderilmez.
 - **GitHub biçimi** (canlıya geçişe dek yürürlükte değil): `.ees/standards/github-form.md` G6.
 
@@ -130,7 +130,7 @@ dayanır (IB4). Geçerliden önce belgeyi yalnız bu sohbet ve analisti okur.
 - Tek kayıt: kayıt klasöründe (yolu `~/.config/ees/paths`) `lanes/plan.md`. Biçim kule komutundaki gibi (`yazar · tür ·
   YYYY-AA-GG SS:DD · metin`, tek cümle, en çok 200 karakter, kural numarası yok); yazar `plan:`. Kişi yalnız koduyla
   (`people.md`) görünür; kodu olmayan ad `[ad çıkarıldı]` yazılır ve sahibe söylenir.
-- Girdiler yalnız eklenir: uzunluğu yazmadan önce ölç (`printf '%s' '<girdi>' | LC_ALL=en_US.UTF-8 wc -m`); yazılmış girdi silinmez,
+- Girdiler yalnız eklenir: uzunluğu yazmadan önce ölç (`printf '%s' '<girdi>' | LC_ALL=en_US.UTF-8 wc -m`; tırnak içindeki `'` yerine `'\''`); yazılmış girdi silinmez,
   kısaltılmaz; düzeltme yeni girdidir.
 - Sohbetin türleri: `durum` (sahibin burada verdiği iş, sahibin sözüyle; ilerleme) · `soru` · `cevap` (sahibin bu
   sohbette verdiği cevap; soruyu kapatır, kule kutusunu kaldırır) · `gelen` (IB12) · `bitti` (geçerlilik girdisi:
@@ -155,6 +155,5 @@ Diğer birime (ek, eksik, itiraz) ve yöneticiye giden notu bir kişi gönderir;
   ```
   `VAR`: o adda liste ya da zip daha önce kurulmuş; üstüne yazılmaz, ada sıra eklenir (`-2`). `TUTMUYOR`: dosya klasörde
   yok, adında `*`, `?`, `[` ya da `\` var, özeti ya da boyutu hesaplanamadı ya da zip'in içi (ad, boyut, özet) listeyle aynı
-  değil; teslim yapılmaz, sahibe söylenir (kurulmuş liste ve zip `.TUTMUYOR` adını alır). Zip yalnız listedeki dosyalardan ve
-  listeden kurulur.
+  değil; teslim yapılmaz, sahibe söylenir (kurulmuş liste ve zip `.TUTMUYOR` adını alır).
 - Dışarı verilmiş dosya yerinde değişmez; düzeltme yeni sürüm adıyla yeni dosyadır.

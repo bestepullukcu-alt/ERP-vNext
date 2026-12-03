@@ -28,7 +28,7 @@ Kısaltma: T… `cards/ct.md`, L… `cards/lane.md`, Ç… `cards/core.md`, Y…
 | integration-agent | yerini aldı: ees-integration |
 | l10n-agent | yerini aldı: ees-l10n |
 | module-pack-author | yerini aldı: ees-pack-author |
-| orchestrator | yerini aldı: /ees-ct, /ees-lane (T1, L1) |
+| orchestrator | yerini aldı: /ees-ct, /ees-at (T1, L1) |
 | performance-optimizer | donuk, üretilmez: ihtiyaç ölçülmedi |
 | product-manager | donuk, üretilmez: plan hazır gelir (T5) |
 | product-owner | donuk, üretilmez: plan hazır gelir (T5) |
@@ -49,8 +49,8 @@ Kısaltma: T… `cards/ct.md`, L… `cards/lane.md`, Ç… `cards/core.md`, Y…
 
 | Eski ad | Akıbet |
 |---|---|
-| add-module | yerini aldı: /ees-lane (L2 sıfırdan) |
-| add-page | yerini aldı: /ees-lane (L2 ek) |
+| add-module | yerini aldı: /ees-at (L2 sıfırdan) |
+| add-page | yerini aldı: /ees-at (L2 ek) |
 | prepare-module-pack | yerini aldı: ees-pack-author (MP2) |
 | prepare-capability-pack | donuk, üretilmez: yeni akışta çok modüllü iş L25 ile |
 | read-only-audit | yerini aldı: ees-auditor |
@@ -96,10 +96,10 @@ Kısaltma: T… `cards/ct.md`, L… `cards/lane.md`, Ç… `cards/core.md`, Y…
 | merge_append_only.py | donuk, üretilmez: yeni akış defter yazmaz |
 | approvals.tsv, reviews.tsv, append-only-exceptions.tsv, POLICY-START.md, POLICY-REVIEW-START.md, POLICY-DISPATCH-REVIEW-START.md, POLICY-BRANCH-START.md | donuk, üretilmez: değişmez geçmiş; CI'daki yalnız ekleme kontrolü sürer |
 | approvers.tsv | karar bekliyor: canlı biçimde onaylayanların listesi olabilir |
-| control-tower-sop.md, control-tower-operating-card.md | yerini aldı: cards/ct.md, cards/lane.md, /ees-ct, /ees-lane |
+| control-tower-sop.md, control-tower-operating-card.md | yerini aldı: cards/ct.md, cards/lane.md, /ees-ct, /ees-at |
 | AGENTS.md Çekirdek | karar bekliyor: ürün maddeleri kalır; süreç maddelerinin (1, 7, 8) yeni akıştaki karşılığı cards/core.md |
 | AGENTS.md §7 | karar bekliyor: yeni akıştaki karşılığı .ees/agents/ (ees-*) |
-| AGENTS.md §8 | karar bekliyor: yeni akıştaki karşılığı /ees-lane (L2) |
+| AGENTS.md §8 | karar bekliyor: yeni akıştaki karşılığı /ees-at (L2) |
 | AGENTS.md §9, `feature/` öneki | karar bekliyor: yeni akıştaki karşılığı `lane/` öneki (T28, L11) |
 | AGENTS.md §10 | karar bekliyor: yeni akıştaki karşılığı standards/module-pack.md (MP2) |
 

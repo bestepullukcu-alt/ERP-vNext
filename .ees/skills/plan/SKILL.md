@@ -65,8 +65,8 @@ bizim taslağımızı geçer, fark sahibe sorulur; taslağımızın yeni sürüm
 - Eksik engel değildir. Sahibe tek mesajda söylenir ve `soru` girdisi olur: diğer birimden mi istensin, tamamlatılsın mı?
 
 ## "Geçerli"
-- **Deneme:** sahip bu sohbette "geçerli" der ("ek geçerli" = adı verilen ek için). Sohbet `lanes/plan.md`'ye
-  geçerlilik girdisi yazar: belge adı, sürüm, SHA-256. Kule sahibe bir kez sorup `teyit`, sonra kendi kaydına
+- **Deneme:** sahip bu sohbette "geçerli" der; tek söz, sohbetin o mesajda adı ve sürümüyle saydığı bütün belgeler
+  içindir ("ek geçerli" = adı verilen ek). Sohbet belge başına `bitti` girdisi yazar ("Kayıt"); kule `teyit`i ve kendi
   `belge` ya da MVP girdisini yazar. Depoya yazılmaz, gönderilmez.
 - **GitHub biçimi** (canlıya geçişe dek yürürlükte değil): `.ees/standards/github-form.md` G6.
 
@@ -77,7 +77,7 @@ dayanır (IB4). Geçerliden önce belgeyi yalnız bu sohbet ve analisti okur.
 - Tek kayıt: kayıt klasöründe (yolu `~/.config/ees/paths`) `lanes/plan.md`. Biçim kule komutundaki gibi (`yazar · tür ·
   YYYY-AA-GG SS:DD · metin`, tek cümle, en çok 200 karakter, kural numarası yok); yazar `plan:`. Kişi yalnız koduyla
   (`people.md`) görünür; kodu olmayan ad `[ad çıkarıldı]` yazılır ve sahibe söylenir.
-- Girdiler yalnız eklenir: uzunluğu yazmadan önce ölç (`printf '%s' '<girdi>' | LC_ALL=en_US.UTF-8 wc -m`); yazılmış girdi silinmez,
+- Girdiler yalnız eklenir: uzunluğu yazmadan önce ölç (`printf '%s' '<girdi>' | LC_ALL=en_US.UTF-8 wc -m`; tırnak içindeki `'` yerine `'\''`); yazılmış girdi silinmez,
   kısaltılmaz; düzeltme yeni girdidir.
 - Sohbetin türleri: `durum` (sahibin burada verdiği iş, sahibin sözüyle; ilerleme) · `soru` · `cevap` (sahibin bu
   sohbette verdiği cevap; soruyu kapatır, kule kutusunu kaldırır) · `gelen` (IB12) · `bitti` (geçerlilik girdisi:
@@ -102,6 +102,5 @@ Diğer birime (ek, eksik, itiraz) ve yöneticiye giden notu bir kişi gönderir;
   ```
   `VAR`: o adda liste ya da zip daha önce kurulmuş; üstüne yazılmaz, ada sıra eklenir (`-2`). `TUTMUYOR`: dosya klasörde
   yok, adında `*`, `?`, `[` ya da `\` var, özeti ya da boyutu hesaplanamadı ya da zip'in içi (ad, boyut, özet) listeyle aynı
-  değil; teslim yapılmaz, sahibe söylenir (kurulmuş liste ve zip `.TUTMUYOR` adını alır). Zip yalnız listedeki dosyalardan ve
-  listeden kurulur.
+  değil; teslim yapılmaz, sahibe söylenir (kurulmuş liste ve zip `.TUTMUYOR` adını alır).
 - Dışarı verilmiş dosya yerinde değişmez; düzeltme yeni sürüm adıyla yeni dosyadır.

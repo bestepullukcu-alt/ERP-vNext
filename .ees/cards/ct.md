@@ -41,7 +41,7 @@
 - **T28.** Hat dalları `lane/` önekiyle açılır; adı hat kaydına yazılır. Kule her açılışta önekli dalları kayıtlarla karşılaştırır, kayıtsız olanı adıyla bildirir, engellemez; öneksiz dal eski düzenindir. — *Önek iki düzeni ayırır.*
 
 ## 6. Brif, risk, model seviyesi
-- **T29.** Brif iş türüne göre hazırlanır (sıfırdan modül, yarım modül, modüle ek, küçük düzeltme), "bu işte kişiden gerekenler" ile başlar, risk kademesi taşır, hattın ilk işini ve beklenen sonucunu adlandırır; adımlar takım komutundadır (`/ees-lane`). — *Geliştirici ilk işini baştan bilmeli.*
+- **T29.** Brif iş türüne göre hazırlanır (sıfırdan modül, yarım modül, modüle ek, küçük düzeltme), "bu işte kişiden gerekenler" ile başlar, risk kademesi taşır, hattın ilk işini ve beklenen sonucunu adlandırır; adımlar takım komutundadır (`/ees-at`). — *Geliştirici ilk işini baştan bilmeli.*
 - **T30.** Tek risk sözlüğü: düşük ve yüksek. Yüksek: güvenlik, kiracı ayrımı, kimlik ve yetki, para, veri göçü, modüller arası yazma, silme, geri alınamaz etki. **Yüksek etkili**: yüksek riskin herkesi durdurabilecek kısmı (onay akışı, komut freni, birleştirmeyi durduran kontrol, güvenlik). Denetim: düşük = bir ipucusuz denetim; yüksek = ayrıca bir üst seviye önerisi (T31), pakette MP33; yüksek etkili = ayrıca ikinci araç ve kişinin onayı. — *Listeler farklıydı.*
 - **T31.** Kule her iş için model seviyesi (üst, standart, hafif) ve efor önerir: en ucuz yeterli seviye; yüksek riskte ve kalite hatasından sonra bir üst. Kararı geliştirici verir; neden yazmaz, en pahalı seviyede bile onay gerekmez. — *Sahibin kararı; token maliyeti.*
 - **T32.** Aracın seviye eşlemesi doğrulanmamışsa kule kaydına "doğrulanmadı" yazılır ve araç başına bir kez sorulur. — *Her işte sormak adım ekler.*

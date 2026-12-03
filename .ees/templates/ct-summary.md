@@ -45,10 +45,16 @@ kurulduğu raporda) · Takımlar · MVP · Biten · Sırada · Dikkat (yalnız v
     [Plan dışı da olsa açılsın]; geçerli plan hiç yoksa (kule kaydında `MVP` girdisi yok) (a) ve (b) kutularının ilk
     butonu [Önce süreç ve plan] olur: seçilince kule "`/ees-plan` sohbetini açın; plan geçerli olunca bu isteğe
     dönülür" der, istek `bekliyor` karar kalır; yeni sürümden sonra farklar TEK kutuda madde madde sayılır: [Yeni sürümdeki kalsın]
-    [Bizim ek ve cevaplar kalsın] ve yazı alanı (ayrı ayrı karar için: "1 yeni, 2 bizimki"). "Geçerli" sözcüğü yalnız
-    teyit kutusundadır: bekleyen bütün geçerlilik girdileri TEK Teyit kutusudur, belgeleri adı ve sürümüyle düz sözle
-    sayar ("Kurullar süreci, sürüm 1; MVP-1 planı, sürüm 2: geçerli dediniz mi?"); "evet" hepsini kapsar, yazı alanıyla
-    biri dışarıda bırakılır; SHA-256 değeri yazılmaz.
+    [Bizim ek ve cevaplar kalsın] ve yazı alanı (ayrı ayrı karar için: "1 yeni, 2 bizimki"). Yazan sahipse geçerlilik
+    sorulmaz (kule komutu "Geçerlilik"): kulenin bu açılışta teyit yazdığı belgeler "Kule" satırının altında tek bilgi
+    satırıdır: "Geçerli sayılan belgeler: Kurullar süreci, sürüm 1; MVP-1 planı, sürüm 2 (planlama sohbetindeki
+    sözünüzle). Yanlışsa 'geçerli değil' yazın." Yazan sahip değilse (yedek dahil) bekleyen bütün geçerlilik girdileri
+    TEK Teyit kutusudur, belgeleri adı ve sürümüyle düz sözle sayar ("…: sahip geçerli dedi mi?"); "evet" hepsini
+    kapsar, yazı alanıyla biri dışarıda bırakılır. SHA-256 değeri yazılmaz.
+  - Atama kutusu (kule komutu "Hat açılırken" adım 2), türü Karar: açılacak bütün takımlar tek kutuda, takım başına bir
+    satır: modül numarası ve adı · geliştirici (ad ve kod) · iş türü · etkin hatları ve bekleyen onayları · eksikler
+    (envanter satırı, örnek görevler) ya da "eksik yok"; altında açık takım sayısı. Butonlar [Hepsi açılsın]
+    [Şimdi değil]; yazı alanıyla biri dışarıda bırakılır ya da geliştirici değiştirilir.
   - Araç kutu ve buton sunmuyorsa: aynı içerik düz metin, işler arasında çizgi; her seçeneğin cevap metni butonun
     yazısıyla birebir aynıdır ve kendini açıklar (ör. "Masraf formu (KURGU-02): öne alınsın"); `owner-question.md`
     madde 4'ün kısa sözcüğü yerine budur.

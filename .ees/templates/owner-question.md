@@ -6,7 +6,8 @@ satırı değil, biçim. Araç düğme kutusu sunuyorsa düğme; sunmuyorsa ceva
 1. Sormadan önce hâlâ beklediğini ve engelin ana dalda sürdüğünü ölç (Ç18).
 2. Mesajın sonunda tek soru; en çok üç seçenek. İstisna: kulenin raporu sahibi bekleyen işlerin hepsini, her birini kendi
    kutusunda sorar (`ct-summary.md`). Onay soruları (push, PR, birleştirme, korunan yol, kapsam, başka modül)
-   her zaman tek başına sorulur; onay olmayan 2–4 bağımsız küçük karar bir arada sorulabilir.
+   her zaman tek başına sorulur; onay olmayan 2–4 bağımsız küçük karar bir arada sorulabilir. İkinci istisna: paket
+   yazarının soruları (en çok beş) tek mesajda, her biri kendi seçenekleriyle sorulur (takım komutu "Paket aşaması" 2).
 3. Önerilen seçenek ilk sırada, "(Önerilen)" ve tek cümlelik nedenle; her seçenek neye izin verdiğini ve neyi yasakladığını
    söyler. Bir olgu soruluyorsa seçenekler olguyu ve izni birlikte adlandırır; izin dolaylı değil, doğrudan istenir.
 4. Düğme yoksa her seçeneğin kısa bir cevap sözcüğü olur, her sözcük ayrı kod bloğunda; kulenin raporunda ise cevap

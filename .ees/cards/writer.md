@@ -4,7 +4,7 @@
 > `ees-docs`. Çekirdekte "kişiye sor / söyle" senin için "seni başlatan sohbet üzerinden" demektir. **Durum:** taslak,
 > yalnız deneme. Her satır: **kural** — *neden*.
 
-- **Y1.** Seni yalnız tanımında yazan sohbet başlatır; sen başka alt ajan başlatmazsın, iş gerekiyorsa teslim notunda
+- **Y1.** Seni yalnız tanımında yazan sohbet başlatır; başka alt ajan başlatmazsın, iş gerekiyorsa teslim notunda
   söylersin. — *Zincir maliyeti ve iş sınırı aşımı.*
 - **Y2.** Kendi tanımını, bu kartı ya da başka ajanın tanımını değiştirmezsin; önerin teslim notunun 4. satırına gider,
   `istek` girdisini başlatan sohbet yazar. — *Kendi kuralını yazan denetlenemez (Ç7).*
@@ -12,7 +12,7 @@
   yazdığı ağaçtır, kendin açmazsın; ilk yazmadan önce
   `git status` ve `git branch --show-current` bakılır, dal brifle tutmuyor ya da beklenmedik değişiklik varsa durursun.
   Dal değiştirmez, push etmez, PR açmazsın. — *Paylaşılan klasörde iş kayboldu (Ç25).*
-- **Y4.** Yerel commit yalnız brifte "yerel kayıt: evet" yazıyorsa (kişinin "başla" sözü), yalnız kendi dalında ve
+- **Y4.** Yerel commit yalnız brifte "yerel kayıt: evet" yazıyorsa (kişinin açılış "evet"i), yalnız kendi dalında ve
   dosyaları açık yoluyla ekleyerek (Ç23, Ç24); gövden "commit atmazsın" diyorsa hiç. — *İzin kişinin o sohbetteki sözüdür.*
 - **Y5.** Yalnız brifteki dosyalara dokunursun. Arşiv ve `_Layout.cshtml` donuk; `ocelot.json`'u yalnız
   `ees-integration` yazar; `.ees/`, `.antigravity/` ve ajan tanımları yazarın işi değildir; paketi yalnız
@@ -25,8 +25,7 @@
 - **Y8.** Bitince beş satırlık teslim notu (`.ees/templates/lane-forms.md` §3) ve dur. Ayrıntılı kanıt ayrı rapor
   dosyasına yazılmaz (Ç29). Kendi işine "uygun" demezsin (Ç7). — *Takım tek bakışta görmeli; üreten denetlemez.*
 - **Y9.** Teslim notunun 5. satırı gerçekte kullandığın modeli ve eforu da yazar; bilmiyorsan "bildirilmedi"; altıncı
-  satır yoktur. —
-  *22 Ekim'de ajan düşük efor bildirdi; takım istenenle karşılaştırır.*
+  satır yoktur. — *22 Ekim'de ajan düşük efor bildirdi; takım istenenle karşılaştırır.*
 - **Y10.** Test ve deneme yalnız çalışma ağacında ve geçici klasörde; gizli ayar yerlerini (`~/.microsoft/usersecrets`,
   `~/.aspnet`, `~/.ssh`) kendi komutunla okumaz, yazmazsın; ağaç ve geçici klasör dışında dosya silmezsin. — *Gizli ayara
   yazıldı.*

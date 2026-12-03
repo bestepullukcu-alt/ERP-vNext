@@ -16,7 +16,9 @@ conditional: []
 > kullanılmayan satır silinir. Değer uydurulmaz: `plan satırı yok — <neden>`, `yok — teknik — <gerekçe>`, `yok — ek paket — <üst paket kimliği>`.
 > Adım tek anahtar, aralık (`L-2–L-4`) ya da liste (`L-2, L-4`) olabilir. Süreç adımı
 > taşımayan satır adım yerine `teknik` yazar. Tek belirsizlik işareti `[AÇIK SORU: …]`; her biri bölüm 7'de bir satırdır.
-> Geçmiş ve kararlar `kararlar/<ID>-<kısa-ad>.karar.md`'ye gider.
+> Geçmiş ve kararlar `kararlar/<ID>-<kısa-ad>.karar.md`'ye gider. Adım taşımayan ölçütler en az bir `teknik` dilimde
+> toplanır: karşı taraf beklenirken yalnız o dilimler başlar (MP36). Toplanamıyorsa dilim tablosunun altına düz satırla
+> "Beklerken başlayabilecek dilim yok." yazılır (alıntı `>` olarak değil: bölüm 2–6'da alıntı reddedilir).
 
 ## 1. Ne ve neden
 <Amaç, bir cümle.> Roller: <rol, rol>. <Servis sapması varsa bir cümle + adr.>

@@ -4,8 +4,10 @@ Kim kullanır: takım sohbeti. Biçim ve kurallar takım komutundadır ("Kayıt 
 <metin>`, en çok 200 karakter, yalnız ekleme, yazmadan önce ölçme. Örnekler MOD-0220 içindir; FU01, G-02, G-03, kimlik ve
 özet değerleri uydurmadır.
 
+- `takım: · cevap · 2026-11-26 09:05 · "evet, sahip de benim" · G-02'nin sözüyle`
 - `takım: · durum · 2026-11-26 09:05 · sohbet açıldı, G-02 yazıyor (sahip: evet), ek iş, ilk iş karşılaştırma tablosu`
-- `takım: · cevap · 2026-11-26 09:07 · "başla" · G-02'nin sözüyle`
+- `takım: · soru · 2026-11-26 10:10 · paket yazarının 5 sorusu soruldu`
+- `takım: · cevap · 2026-11-26 10:14 · S4: B (teknik ek) · G-02'nin sözüyle`
 - `takım: · soru · 2026-11-26 09:40 · kime: G-03 · Legal Entity silinince bağlı örgüt birimine ne olur?`
 - `takım: · onay bekliyor · 2026-11-26 14:10 · MOD-0220-FU01 @ a1b2c3d, ön uygunluk 0 engel 2 not, riskli değil`
 - `takım: · durum · 2026-11-26 14:31 · MOD-0220-FU01 @ a1b2c3d onaylandı; onaya bağlı kısmın özeti 3f2a…` (64 karakterin tamamı; 160 karakter)

@@ -7,7 +7,7 @@ karakter kuralına uyar.
 ## 1. İşçi brifi
 ```text
 Dilim: DL-<n> "<kısa ad>" · iş <i>/<toplam> · dal: <dilim dalı>-w<n> · çalışma ağacı: <yol> (takım açar)
-Paket: <yol> · <ID> · yerel kayıt: evet (kişinin "başla" sözü var) | hayır
+Paket: <yol> · <ID> · yerel kayıt: evet (kişi açılışta "evet" dedi) | hayır
 Hedef: <tek cümle>
 Sınırlar: yalnız <dosya ya da klasör listesi>; paketin <bölüm adı>; kural haritası satırı: <satır>; başka modül gerekirse dur, takıma sor
 Çıkış ölçütü: <AC-n listesi> testleri yeşil (test adında [<ID>:AC-n])
@@ -16,16 +16,15 @@ Seviye ve efor: <üst|standart|hafif> · <efor>
 [Hata girdisi: <kayıttaki belirti ve teşhis> (küçük düzeltme)]
 ```
 Öteki ajanların brifi (tek satır; çalışma ağacı ve yerel kayıt alanları işçideki gibi; dal paket yazarında takım dalı, ötekilerde iş dalı):
-- `ees-pack-author`: brif girdileri · süreç ve plan yolları (sürümüyle) · üst paket | yok · modül türü (platform | kiracı)
+- `ees-pack-author`: brif girdileri · süreç ve plan yolları (sürümüyle) · üst paket | yok · modül türü (platform | kiracı | ikisi) · ad ve kısa ad · karar dosyasına girecekler: karşılaştırma tablosu, kişinin kapsam sözü (kayıttan, aynen)
 - `ees-l10n`: dosyalar · modül türü: 2 dil (platform) | 7 dil (kiracı)
 - `ees-integration`: rota · servis (port `AGENTS.md` §3'ten)
 - `ees-docs`: belge listesi (`module-close.md` §1) · ekran görüntülerinin yolları · dil · denetim raporunun metni (denetçinin raporu, aynen) ve dosya adı
 
-Örnek: `Dilim: DL-2 "LE düzenleme ekranı" · Hedef: düzenleme ekranı · Sınırlar: _Layout.cshtml'e dokunma · Çıkış: AC-4…AC-6 yeşil · Canlı deneme: takım`
 
 ## 2. Denetçinin kapsam satırı (kip sözcüğüyle başlar)
 ```text
-paket · <paket yolu> @ <kayıt kimliği> · süreç <yol> · ek bölüm koşulları <yol> · ad taraması <sayı> · sır taraması <sayı>
+paket · <paket yolu> @ <kayıt kimliği> · çalışma ağacı <yol> · süreç <yol> · ek bölüm koşulları <yol> · ad taraması <sayı> · sır taraması <sayı>
 dilim · <dal> @ <kayıt kimliği> · taban <kayıt kimliği> · çalışma ağacı <yol> · paket <yol> · standart <kiracı, yetki, dil …> [· taban kırmızısı: <test adları>] [· belirti: <…> (küçük düzeltme; teşhis yazılmaz)]
 ```
 Ad ve sır taramasını takım kayıttan önce koşar (planlama komutundaki iki komut; sır sayısı aracın "uyarı" ve "not" toplamıdır) ve sayıyı yazar. `dil` standardı çeviri denetimidir
@@ -51,7 +50,7 @@ Paket: <ID> — <ad> @ <kayıt kimliği>
 Riskli mi: evet (<neden>) · ikinci aracın sonucu: <…> | hayır
 Açık soru: <n>
 Paket onaylansın mı?
-1 Onayla (önerilen: <tek cümlelik neden>) — künyeye `ready-for-dev`; teknik dilimler başlar, adım taşıyanlar karşı tarafı bekler (MP36); birleştirme değildir
+1 Onayla (önerilen: <tek cümlelik neden>) — künyeye `ready-for-dev`; başlayabilecek dilim: <liste | yok>, adım taşıyanlar karşı tarafı bekler (MP36); birleştirme değildir
 2 İkinci araca baktır — onay yok; ikinci aracın metni hazırlanır
 3 Geri gönder — onay yok; yazar bir kez düzeltir
 ```

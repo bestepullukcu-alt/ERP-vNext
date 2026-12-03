@@ -34,7 +34,7 @@
 - **G10.** PR açıklaması var olan şablonladır (`.github/pull_request_template.md`). — *Şablon var.*
 
 ## 3. Kayıtların yeri
-- **G11.** Kayıt klasörünün yerini GitHub iş kayıtları (issue) alır: takım başına bir kayıt (etiket `ees-lane`, başlık
+- **G11.** Kayıt klasörünün yerini GitHub iş kayıtları (issue) alır: takım başına bir kayıt (etiket `ees-at`, başlık
   `<birim> · <ID> · <modül adı>`), tek kule kaydı (`ees-ct`), bir planlama kaydı, takımı belli olmayan istek başına bir
   kayıt (`ees-request`). Girdiler aynı tek satır biçiminde yorumdur; yazarı hesap kanıtlar; "atanan" alanı kullanılmaz.
   — *Sahibin 18 Kasım kararı.* Örnek: LE takımı `takım: · durum · …` satırını kendi iş kaydına yorum olarak yazar.

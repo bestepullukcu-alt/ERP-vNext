@@ -8,7 +8,7 @@ Biçim örneği (öneksiz, bir kişinin girdisi): `G-02 · soru · 2026-11-19 10
 
 ## 1. Kule kaydı (`ct.md`)
 Türler: başlangıç (tarih, sessizlik süresi) · sohbet açılışı ("yeni kule sohbeti açıldı" ve kim: sahip, yedek kişinin
-kodu ya da başka biri) · ayar · yedek belirleme · teyit (kulenin sorup yazdığı not) · MVP · belge · hat durumu · karar ·
+kodu ya da başka biri) · ayar · yedek belirleme · teyit (kulenin ölçüp ya da sorup yazdığı not) · MVP · belge · hat durumu · karar ·
 son rapor saati (kime gittiğiyle) · araç eşlemesi (doğrulanmamış seviye eşlemesi).
 - **Karar:** `kule: · karar · 2026-11-19 10:30 · K-03 · bekliyor · "<kişinin sözü>" · sahibin sözüyle` (yedek kişininse
   "yedek kişinin sözüyle (<kod>)"); yapılınca aynı K-nn ile `uygulandı`. Girdide yalnız kişinin sözü durur, kulenin
@@ -90,6 +90,10 @@ yol durur; yol mutlaktır ya da `~/` ile başlar; etiket, tırnak ve açıklama 
 Kule kurulumu bitirince, ayar dosyasını her değiştirdiğinde de, `python3 scripts/ees/inbox.py list` koşar. Çıktı `AYAR`
 ile başlıyorsa ayar dosyası ya da gösterdiği yer bozuktur: kule satırdaki nedeni okur, düzeltir, yeniden koşar; düzelene
 dek rapor vermez.
+
+Sahibin kodu ilk açılışta bir kez sorulur (önerilen `G-01`), `sohbet açılışı` girdisine yazılır (`… yazan: sahip (G-01)`) ve atamada yeniden sorulmaz.
+
+Komut bloklarında tek tırnak içine yazılan yolda ya da metinde her `'` karakteri `'\''` yazılır (ör. Google Drive'ın `Ortak Drive'lar` klasörü, `MOD-0023'ün` sözü); gelen kutusu aracı yolu ayar dosyasından kendi okur, tırnak gerekmez.
 
 `ct.md`'nin ilk girdileri sırayla `sohbet açılışı`, `başlangıç` ve `ayar`dır:
 `kule: · ayar · 2026-11-26 09:00 · kayıt klasörü, özel yer ve değişim kökü kuruldu · sahibin sözüyle`

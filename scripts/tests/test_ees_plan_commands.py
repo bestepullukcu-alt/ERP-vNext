@@ -110,5 +110,71 @@ class NameScan(unittest.TestCase):
         self.assertEqual(self.run_scan("G-01 · Deneme Kisi\n", command=OLD_COMMAND), "999")
 
 
+APOSTROPHE_RULE = "her `'` karakteri `'\\''` yazılır"          # .ees/templates/ct-record.md §5
+MEASURE = "printf '%s' '<girdi>' | LC_ALL=en_US.UTF-8 wc -m"    # the entry-length command of the planning and team commands
+ENTRY_SLOT = "'<girdi>'"
+
+
+def as_the_rule_says(value: str) -> str:
+    """A path or a text put between single quotes the way the rule writes it: every ' becomes '\\''."""
+    return "'" + value.replace("'", "'\\''") + "'"
+
+
+@unittest.skipUnless(shutil.which("bash"), "bash yok")
+class ApostropheInAQuotedSlot(unittest.TestCase):
+    """Rule round 2026-12-03: the shared record may live under a folder whose own name carries an apostrophe (Google
+    Drive names the shared drives' folder `Ortak Drive'lar` on a Turkish system) and a recorded sentence may carry one
+    too. The commands of the rule texts put such values between single quotes; the rule says how. The commands are
+    read from the rule texts and run by bash in a temporary folder."""
+
+    def setUp(self):
+        self._tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self._tmp.cleanup)
+        self.folder = Path(self._tmp.name) / "Ortak Drive'lar" / "ozel"
+        self.folder.mkdir(parents=True)
+        self.people = self.folder / "people.md"
+        self.people.write_text("G-01 · Deneme Kisi\n", encoding="utf-8")
+        self.target = self.folder / "belge.md"
+        self.target.write_text(DOCUMENT, encoding="utf-8")
+        self.scan = name_scan(SKILL.read_text(encoding="utf-8"))
+
+    def bash(self, line: str, locale: str = "C"):
+        env = {k: v for k, v in os.environ.items() if not k.startswith("LC_")}
+        env.update(LANG=locale, LC_ALL=locale)
+        return subprocess.run(["bash", "-c", line], capture_output=True, text=True, timeout=60, env=env)
+
+    def test_the_rule_is_written_where_the_commands_are(self):
+        record = (REPO / ".ees" / "templates" / "ct-record.md").read_text(encoding="utf-8")
+        team = (REPO / ".ees" / "skills" / "lane" / "SKILL.md").read_text(encoding="utf-8")
+        plan = SKILL.read_text(encoding="utf-8")
+        self.assertIn(APOSTROPHE_RULE, record)
+        for name, text in (("planlama komutu", plan), ("takım komutu", team)):
+            with self.subTest(text=name):
+                self.assertIn(MEASURE, text)
+                self.assertIn("`'` yerine `'\\''`", text.split(MEASURE, 1)[1][:120])
+
+    def test_a_path_with_an_apostrophe_written_as_the_rule_says_is_read(self):
+        line = self.scan.replace(LIST_SLOT, as_the_rule_says(str(self.people))).replace(
+            FILE_SLOT, as_the_rule_says(str(self.target)))
+        done = self.bash(line)
+        self.assertEqual(done.stdout.strip(), "1", done.stderr)
+
+    def test_the_same_path_written_plainly_gives_no_number(self):
+        # The witness: without the rule the quote ends at the apostrophe and the command does not answer at all.
+        line = self.scan.replace(LIST_SLOT, f"'{self.people}'").replace(FILE_SLOT, f"'{self.target}'")
+        done = self.bash(line)
+        self.assertNotEqual(done.returncode, 0)
+        self.assertEqual(done.stdout.strip(), "")
+
+    def test_an_entry_with_an_apostrophe_is_measured_whole(self):
+        if not has_utf8_locale():
+            self.skipTest("en_US.UTF-8 yereli yok")
+        entry = "takım: · cevap · MOD-0023'ün kapsamı: ek"
+        done = self.bash(MEASURE.replace(ENTRY_SLOT, as_the_rule_says(entry)), locale="en_US.UTF-8")
+        self.assertEqual(done.stdout.strip(), str(len(entry)), done.stderr)
+        plain = self.bash(MEASURE.replace(ENTRY_SLOT, f"'{entry}'"), locale="en_US.UTF-8")
+        self.assertNotEqual(plain.stdout.strip(), str(len(entry)))   # the witness: cut at the apostrophe or refused
+
+
 if __name__ == "__main__":
     unittest.main()

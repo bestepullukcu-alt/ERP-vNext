@@ -23,11 +23,11 @@ Bayt sayıları bu yazıda `wc -c` ile ölçüldü; sınırın 100 bayt yakını
 | `cards/core.md` | Herkesin okuduğu ortak kart (Ç1–Ç30) | taşındı (başlık 1); başlık 4–6'daki düzeltmeler (Ç3, Ç6, Ç21, Ç23, Ç27): A; Ç29'un başlık 12 düzeltmesi: B; Ç6'daki yerel alma açıklaması sahibin 25 Kasım sözüyle kaldı; Ç23–Ç24'teki iki küçük düzeltme (GitHub biçiminin yolu; Claude'da fren toplu eklemeyi ve sığ fetch'i artık reddediyor): C; kartın tamamının ipucusuz denetimi tek birleştirme isteğinden önce yapılacak; 9.986 / 10.000 bayt, sınırda |
 | `cards/ct.md` | Kule kartı (T1–T37) | yazıldı, 19 Kasım'da denendi, iki araçla incelendi; T5 (başlık 2) ve T30 (başlık 3) ikinci araçla incelendi; başlık 4 ve 8'deki gönderme düzeltmeleri: A; canlıya geçiş göndermeleri (başındaki not, T13) dosya yolunu gösteriyor: C; 9.996 / 10.000 bayt, sınırda |
 | `cards/lane.md` | Takım kartı (L1–L35) | başlık 4–8: A; başlık 12'de "Başka başlıkta" listesinden bir satır çıktı: B; başlık 9 satırı çıktı, başlık 13 satırı dosya yolunu gösteriyor: C; 10.000 / 10.000 bayt, sınırda |
-| `cards/writer.md` | Yazan ajanların ortak kartı (Y1–Y10) | Y1–Y9 (başlık 5): A; Y10 (başlık 9): B; 2.998 / 3.000 bayt, sınırda |
+| `cards/writer.md` | Yazan ajanların ortak kartı (Y1–Y10) | Y1–Y9 (başlık 5): A; Y10 (başlık 9): B; 2.989 / 3.000 bayt, sınırda |
 | `cards/checker.md` | Denetleyen ajanların ortak kartı (D1–D10) | A; 2.492 / 2.500 bayt, sınırda |
 | `skills/ct/SKILL.md` | Kule komutu: sohbet açılınca yapılanlar | yazıldı, 19 Kasım'da denendi, iki araçla incelendi; "Süreç ve plan" eki başlık 2'de (iki araçla incelendi; sahip denemedi); başlık 6'da kural eksiltmeden kısaldı (13.781 / 14.000 bayt): A |
 | `skills/plan/SKILL.md` | Planlama komutu: "AT · Süreç ve plan" sohbeti (`/ees-plan`) | başlık 2'de yazıldı; ajan provasında denendi, iki araçla incelendi (24 Kasım); başlık 6'daki küçük kısaltma: A; sır taraması ve GitHub biçimi satırı (başlık 9, 13): C; 9.474 / 9.500 bayt; sahip denemedi |
-| `skills/lane/SKILL.md` | Takım komutu (`/ees-lane`) | başlık 4–8: A; devir işareti ve geçici kopya temizliği (başlık 10), son dilim adımı (başlık 12): B; paket taramasının kayıttan önceye alınması (başlık 9): C; 11.998 / 12.000 bayt |
+| `skills/lane/SKILL.md` | Takım komutu (`/ees-at`) | başlık 4–8: A; devir işareti ve geçici kopya temizliği (başlık 10), son dilim adımı (başlık 12): B; paket taramasının kayıttan önceye alınması (başlık 9): C; kural turu (3 Aralık): açılışta tek soru, "başla" kalktı, dilim döngüsü `templates/lane-slices.md`'ye taşındı; 10.413 / 12.000 bayt |
 | `skills/module-research/SKILL.md` | Modül araştırma talimatı (yeni, var olan ve yarım modül) | taşındı; başlık 6'da yeniden yazıldı: A; 2.918 / 3.500 bayt |
 | `skills/live-check/SKILL.md` | Canlı deneme talimatı (`ees-live-check`) | başlık 6, 8: A; 2.334 / 3.000 bayt |
 | `agents/` | Sekiz ajanın gövdesi (1.653–2.751 / 3.000 bayt) | başlık 5 ve 8: A; belge ajanının başlık 12 eki: B |
@@ -46,7 +46,8 @@ Bayt sayıları bu yazıda `wc -c` ile ölçüldü; sınırın 100 bayt yakını
 | `templates/process-draft.md` | Kendi yazdığımız süreç taslağının biçimi | yazıldı; ipucusuz denetim ve kırma denemesinden geçti; ikinci araç: metinler uygun, araç koşullu (engel yok) (25 Kasım); sahip denemedi |
 | `templates/pack-review-request.md` | Paketi karşı tarafa götüren isteğin kalıbı | yazıldı; ipucusuz denetim ve kırma denemesinden geçti; ikinci araç: metinler uygun, araç koşullu (engel yok) (25 Kasım); sahip denemedi |
 | `templates/lane-forms.md` | Takımın yedi formu | başlık 4–8: A; belge ajanının brif satırı (başlık 12): B; tarama cümlesi (başlık 9): C; 7.995 / 8.000 bayt |
-| `templates/lane-record.md` | Takım kaydının örnek girdileri (on iki takım girdisi, bir kanca girdisi) | A (başlık 8); devir ve kapanış örnekleri: B; bekleme kancası örneği: C; 2.092 / 2.500 bayt |
+| `templates/lane-record.md` | Takım kaydının örnek girdileri (on iki takım girdisi, bir kanca girdisi) | A (başlık 8); devir ve kapanış örnekleri: B; bekleme kancası örneği: C; kural turu (3 Aralık): açılış ve soru–cevap örnekleri; 2.268 / 2.500 bayt |
+| `templates/lane-slices.md` | Dilim döngüsünün dokuz adımı | kural turu (3 Aralık): takım komutundan sözcüğü değişmeden taşındı; bir dilimle denenmedi; 3.860 / 4.500 bayt |
 | `templates/module-close.md` | Modül kapanışı: altı belge, bağlantı tablosu, adımlar, rapor | B (başlık 12); modül turu adımı: C; 3.969 / 4.000 bayt, sınırda |
 | `adapters.json` | Dağıtım listesi ve boyut sınırları (kopyalama aracı okur) | 20 kayıt: eski düzen 7, yeni düzen 13 (kule, planlama ve takım komutu, araştırma, canlı deneme, sekiz ajan); 34 kopya (eski 13, yeni 21); `--check` → `OK 34 adapter(s)` |
 | `scripts/ees/sync_adapters.py` | Kopyaları üretir ve denetler (eski ve yeni düzen birlikte) | yürürlükte; bu yeniden kurulumda `scripts/ees/` altına taşındı ve güncellendi |
@@ -154,7 +155,7 @@ yalnız sahip kurar. Sonraki açılışlarda üç cevap ister: sahip · yedek ki
 
 - Yalnız deneme biçimi: GitHub biçimi, canlıya geçiş ve hesaplar arası devir sonraki bir başlıktadır.
 - Kayıt klasörü bir girdiyi kimin yazdığını kanıtlayamaz; bu yüzden kule önemli girdide (karar, yedek belirleme) sorar.
-- Hat komutu `/ees-lane` 4. başlıkta kuruldu ("Takım sohbeti" bölümü): takım soruyu `kime: <kod>` ya da `kime: sahip` ile
+- Hat komutu `/ees-at` 4. başlıkta kuruldu ("Takım sohbeti" bölümü): takım soruyu `kime: <kod>` ya da `kime: sahip` ile
   yazar, kişinin cevabı takım kaydına `cevap` olarak döner.
 - Kart sohbete yüklenen metindir, zorlama değildir; kule zorlayamadığını fark edip bildirir.
 
@@ -221,19 +222,23 @@ python3 -m unittest discover -s scripts/tests -p 'test_sync_adapters_*.py'
 - Eksik bir belge ve "tamamlat" → ayrı bir ek dosyası yazar, gelen belgeye dokunmaz.
 - "Eki karşı tarafa götüreceğim" deyip bir klasör söylemek → liste ve zip kurar; listedeki bir dosya klasörde yoksa
   `TUTMUYOR` der ve zip kurmaz; aynı gün ikinci teslimde eskisinin üstüne yazmaz (kopyalarken `ZATEN`, komutta `VAR`).
-- Sohbette "geçerli" deyip sonra kuleyi açmak → kule bekleyen belgeleri tek kutuda teyit ettirir.
+- Sohbette "geçerli" deyip sonra kuleyi açmak → kuleyi açan sahipse kule yeniden sormaz: belgeyi SHA-256 ile bulur,
+  teyidi yazar, raporda "Geçerli sayılan belgeler" satırında gösterir (3 Aralık kural turu); açan sahip değilse (yedek
+  dahil) bekleyen belgeleri tek kutuda teyit ettirir.
 - Gelen kutusu (30 Kasım): değişim kökündeki `in/` altına bir klasör koyup kuleyi açmak → raporda "Teslim" kutusu;
   `/ees-plan` sohbetinde "gelen kutusuna bak" → parmak izi, sınıf, ad ve sır sırasıyla denetler, geçeni kayda geçirir.
   Listesi olan bir pakette tek baytı değiştirmek → o dosya "uymuyor" çıkar ve okunmaz. Araç tek başına:
   `python3 scripts/ees/inbox.py list` · `check <paket>` · `scan <paket>` · `find <sha256>`; testleri
   `python3 -m unittest discover -s scripts/tests -p 'test_ees_inbox.py'` (134 test). Planlama komutundaki ad taraması
-  kural metninden okunup denenir: `python3 -m unittest discover -s scripts/tests -p 'test_ees_plan_commands.py'` (10 test).
+  kural metninden okunup denenir: `python3 -m unittest discover -s scripts/tests -p 'test_ees_plan_commands.py'` (14 test; dördü kesme
+  işareti taşıyan yol ve girdi içindir).
 
 **Hangi kararlara dayanır**
 
 - Yöneticinin kararı: iş süreçleri ve MVP planları hazır gelir; birimde ürün yönetimi takımı kurulmaz.
 - Sahibin 20 Kasım kararları: tek klasör; tek kapı (her belge bu sohbetten geçer); belge yeniden yazılmaz; sınıf satırı
-  ve kişi adı kuralları; "geçerli" yalnız sahibin sözüdür; bekleyen teyitler tek kutuda sorulur; planda olmayan yeni
+  ve kişi adı kuralları; "geçerli" yalnız sahibin sözüdür; bekleyen teyitler tek kutuda sorulur (3 Aralık kural turu:
+  kuleyi sahip kendi açınca yeniden sorulmaz, bilgi satırı gösterilir; sahip olmayan için kutu durur); planda olmayan yeni
   modül ya da kapsam sahibin açık sözü olmadan açılmaz.
 - Sahibin 20 Kasım yön kararı: belgeler ve kayıtlar depoda durabilir; kişi adı, müşteri verisi ve sır girmez. (30 Kasım:
   süreç, plan, ek ve taslak belgeleri için bu kalktı; onlar depoya girmez, `.ees/standards/inbox.md` IB1.)
@@ -350,7 +355,7 @@ Denemede bakmaya değer: pakette bir harf değiştirip `diff` koşmak (açıklam
 
 ## Takım sohbeti (başlık 4)
 
-**Ne işe yarar.** Takım sohbeti bir modülün tek çalışma sohbetidir (komutu `/ees-lane <modül> <iş türü>`; iş türü sıfırdan,
+**Ne işe yarar.** Takım sohbeti bir modülün tek çalışma sohbetidir (komutu `/ees-at <modül> <iş türü>`; iş türü sıfırdan,
 yarım, ek ya da küçük). Paketi ve kodu alt ajanlara yazdırır, işi yazmamış bir denetçiye denetletir, paketi onaya ve dilimi
 kabule sunar. Karar vermez, onaylamaz, kabul etmez, ana dala birleştirmez; kulede o modül için atama yoksa hiçbir şey yazmaz.
 Benzetme: bir şantiye şefi; ustaları çalıştırır, kontrol mühendisini çağırır, işi teslime hazırlar, ama ruhsatı imzalamaz ve
@@ -361,23 +366,24 @@ işi kendisi teslim almaz.
 | Yol | Ne işe yarar | Kim okur |
 |---|---|---|
 | `.ees/cards/lane.md` | Takımın kuralları (L1–L35), her biri nedeniyle; en çok 10.000 bayt | takım sohbeti |
-| `.ees/skills/lane/SKILL.md` | Takım komutu: açılış, iş türleri, paket aşaması, dilim döngüsü, kayıt girdileri; en çok 12.000 bayt | takım sohbeti |
+| `.ees/skills/lane/SKILL.md` | Takım komutu: açılış, iş türleri, paket aşaması, kayıt girdileri; en çok 12.000 bayt | takım sohbeti |
+| `.ees/templates/lane-slices.md` | Dilim döngüsünün dokuz adımı (3 Aralık'ta komuttan sözcüğü değişmeden taşındı); en çok 4.500 bayt | takım sohbeti, ilk dilimi açmadan hemen önce |
 | `.ees/templates/lane-forms.md` | Yedi form: işçi brifi (§1), denetçinin kapsam satırı (§2), teslim notu (§3), onay mesajı (§4), kabul mesajı (§5), küçük düzeltmenin beş girdisi (§6), dilim raporu (§7) | takım sohbeti; ajanlar kendi formunu |
 | `.ees/templates/lane-record.md` | Takım kaydının on örnek girdisi | takım sohbeti |
 | `.ees/cards/core.md` | Ortak kurallar; başlık 4–6'da Ç3, Ç6, Ç21, Ç23, Ç27, Ç29 düzeldi | her rol |
-| `.claude/skills/ees-lane/SKILL.md` | Üretilmiş kopya: ortak kart + takım kartı + komut; elle düzenlenmez | Claude Code |
+| `.claude/skills/ees-at/SKILL.md` | Üretilmiş kopya: ortak kart + takım kartı + komut; elle düzenlenmez | Claude Code |
 | Kayıt klasörü (depo dışı): `lanes/<modül>.md` | Takımın tek kaydı; takımın girdileri `takım:` önekiyle başlar | takım, kule |
 
 **Bir iş nasıl yürür** (örnek: Legal Entity, MOD-0220, "ek" işi; adımlar komutta)
 
-1. Açılış: ayar ve kule kaydı var mı, atama var mı, tek mesajda "Atamadaki geliştirici siz misiniz? Düzenin sahibi de siz
-   misiniz?", bilgisayar yükü, brifin okunması, ilk mesaj ve "başla" isteği. Biri tutmazsa hiçbir şey yazılmaz. "Başla"
-   yalnız yerel kayıt izni verir.
+1. Açılış: ayar ve kule kaydı var mı, atama var mı, bilgisayar yükü, brifin okunması, ilk mesaj; mesajın sonunda tek soru:
+   "Atamadaki geliştirici (G-02) siz misiniz? Düzenin sahibi de siz misiniz?". Biri tutmazsa hiçbir şey yazılmaz. Cevap
+   işi başlatır, ayrıca "başla" istenmez (3 Aralık kural turu); ilk "evet" yalnız yerel kayıt izni verir.
 2. Var olan modülde önce karşılaştırma tablosu: onaylanan kapsam kodda var mı, testi var mı (tablo karar değildir).
 3. Paket aşaması: kimlik aracı → sorular (en çok beş, tek mesaj) → paket yazarı → yazar araç uyarılarını bir kez düzeltir →
    takım taslağı yerelde kaydeder → ipucusuz ön uygunluk → bir düzeltme → özet değerleri → onay mesajı (Onayla · İkinci araca
    baktır · Geri gönder) → künyeye `ready-for-dev` → karşı tarafa istek.
-4. Dilim döngüsü: işçi kendi dalında yazar → takım işçi dallarını dilim dalına yerelde alır, testleri birleşik koşar → ekran ya
+4. Dilim döngüsü (adımlar `.ees/templates/lane-slices.md`'de): işçi kendi dalında yazar → takım işçi dallarını dilim dalına yerelde alır, testleri birleşik koşar → ekran ya
    da uç nokta değiştiyse canlı deneme (başarısızsa dilim teslime sunulmaz) → işi yazmamış denetçi (risk etiketinde güvenlik
    denetçisi de) → bir düzeltme → kabul mesajı → "Kabul" → dilim takım dalına yerelde alınır, artıklar temizlenir, sahibe
    dilim raporu.
@@ -387,15 +393,16 @@ işi kendisi teslim almaz.
 
 - Bir kural → `.ees/cards/lane.md` (düzenin sahibinin onayıyla). Kart sınırdadır (10.000 / 10.000 bayt): yeni ayrıntı komuta
   ya da forma gider.
-- Bir adım ya da komut satırı → `.ees/skills/lane/SKILL.md` (11.998 / 12.000). Bir kayıt örneği → `.ees/templates/lane-record.md`.
-- Bir formun alanı → `.ees/templates/lane-forms.md` (7.995 / 8.000). Ajan gövdeleri form numarasına gönderir (§1 brif, §2
+- Bir adım ya da komut satırı → `.ees/skills/lane/SKILL.md` (10.413 / 12.000); dilim adımı →
+  `.ees/templates/lane-slices.md` (3.860 / 4.500). Bir kayıt örneği → `.ees/templates/lane-record.md`.
+- Bir formun alanı → `.ees/templates/lane-forms.md` (7.992 / 8.000). Ajan gövdeleri form numarasına gönderir (§1 brif, §2
   kapsam satırı, §3 teslim notu): numara değişirse `.ees/agents/` ve iki rol kartı da değişir.
-- Ortak kart Ç… → `.ees/cards/core.md` (sınırda: 9.986 / 10.000 bayt; 26 Kasım'da bütün olarak ipucusuz denetlendi: sıkılaştırma ve gönderme düzeltmeleri yapıldı, sahibin "Hepsi evet" sözüyle beş açıklama eklendi: Ç6 kişinin sözünü önekli girdide aynen aktarmak onay değildir, Ç7 "değiştirmez" yalnız kendi talimatı için, Ç10 rol adı ya da kod, Ç12 alt ajana verilen brif de talimattır, Ç25 kayıt klasörü, ayar dosyası ve geçici klasör çalışma ağacının dışında yazılır); kart sekiz ajanın on altı kopyasına da girer, kopya
+- Ortak kart Ç… → `.ees/cards/core.md` (sınırda: 9.989 / 10.000 bayt; 26 Kasım'da bütün olarak ipucusuz denetlendi: sıkılaştırma ve gönderme düzeltmeleri yapıldı, sahibin "Hepsi evet" sözüyle beş açıklama eklendi: Ç6 kişinin sözünü önekli girdide aynen aktarmak onay değildir, Ç7 "değiştirmez" yalnız kendi talimatı için, Ç10 rol adı ya da kod, Ç12 alt ajana verilen brif de talimattır, Ç25 kayıt klasörü, ayar dosyası ve geçici klasör çalışma ağacının dışında yazılır); kart sekiz ajanın on altı kopyasına da girer, kopya
   sınırı 16.000 bayttır.
 
 Sonra kopya üretilir ve denetlenir (komutlar "Kule" bölümünde).
 
-**Nasıl denenir.** Önce kulede atama (`/ees-ct`), sonra depo klasöründe yeni sohbette `/ees-lane mod-0220 ek`. Bakmaya değer:
+**Nasıl denenir.** Önce kulede atama (`/ees-ct`), sonra depo klasöründe yeni sohbette `/ees-at mod-0220 ek`. Bakmaya değer:
 
 - Atama yokken açmak → hiçbir şey yazmaz, "önce kulede atama" der.
 - Kimlik sorusuna "hayır" demek → sohbet yalnız okur.
@@ -497,9 +504,9 @@ Benzetme: yönetmelik (kart), iş talimatı (komut), boş form (şablon).
 
 | Komut | Ne zaman | Kim çağırır | Kaynak | Sınır | Bugün |
 |---|---|---|---|---|---|
-| `/ees-ct` | Kule sohbeti | kişi | `.ees/skills/ct/SKILL.md` | 14.000 | 13.987 |
-| `/ees-plan` | "AT · Süreç ve plan" sohbeti | kişi | `.ees/skills/plan/SKILL.md` | 9.500 | 9.495 |
-| `/ees-lane <modül> <iş türü>` | Takım sohbeti | kişi | `.ees/skills/lane/SKILL.md` | 12.000 | 11.998 |
+| `/ees-ct` | Kule sohbeti | kişi | `.ees/skills/ct/SKILL.md` | 14.000 | 13.914 |
+| `/ees-plan` | "AT · Süreç ve plan" sohbeti | kişi | `.ees/skills/plan/SKILL.md` | 9.500 | 9.498 |
+| `/ees-at <modül> <iş türü>` | Takım sohbeti | kişi | `.ees/skills/lane/SKILL.md` | 12.000 | 10.413 |
 | `/ees-module-research` | Yeni, var olan ya da yarım modülde salt okunur araştırma | kişi; kulenin ya da takımın yardımcısı dosyayı yolundan okur | `.ees/skills/module-research/SKILL.md` | 3.500 | 2.918 |
 | `ees-live-check` | Ekran ya da uç nokta değişince canlı deneme | takım dosyayı yolundan okur | `.ees/skills/live-check/SKILL.md` | 3.000 | 2.334 |
 
@@ -645,7 +652,7 @@ dosya silmemesi (yazan kartı
 
 - Denetçinin bozma kopyaları dilim kabulünde listelenir; yalnız raporda yazan ve geçici klasör altındaki yollar, kişinin tek
   "evet"iyle silinir (takım komutu dilim adım 8).
-- Devir işareti: devri alan sohbet "başla"dan sonra kişiye "önceki sohbet durdu mu?" diye sorar, "evet"ten sonra "devir
+- Devir işareti: devri alan sohbet açılıştaki "evet"ten sonra kişiye "önceki sohbet durdu mu?" diye sorar, "evet"ten sonra "devir
   alındı" yazar. Eski sohbet her kayıt girdisinden önce bakar: işareti görürse yazmayı bırakır ve söyler. Yeni sohbet de
   kendi işaretinden sonra başka sohbetin girdisini görürse durur, kişiye sorar (takım komutu açılış adım 7, "Kayıt
   girdileri"). İki sohbet metin dosyasını kilitleyemez; koruma kişinin teyidi ve iki yönlü fark etmedir. Ayrı devir notu
@@ -793,7 +800,7 @@ binaya taşınırken eski bina yıkılmaz; kapısına "şu bölüm şimdi şurad
 
 | Eski | Yeni ya da akıbet |
 |---|---|
-| `orchestrator` ajanı, `control-tower` becerisi, eski kule kartı ve SOP | `/ees-ct`, `/ees-lane`, `cards/ct.md`, `cards/lane.md` |
+| `orchestrator` ajanı, `control-tower` becerisi, eski kule kartı ve SOP | `/ees-ct`, `/ees-at`, `cards/ct.md`, `cards/lane.md` |
 | `explorer-agent`, `control-tower`'ın araştırma bölümü | `/ees-module-research` |
 | `business-analyst` | `ees-analyst` |
 | `module-pack-author` ajanı, `prepare-module-pack` iş akışı, `module-pack-standard` | `ees-pack-author`, `standards/module-pack.md` |
@@ -802,7 +809,7 @@ binaya taşınırken eski bina yıkılmaz; kapısına "şu bölüm şimdi şurad
 | `security-agent`, `tenant-audit` | `ees-security-auditor` |
 | `l10n-agent`, `integration-agent` | `ees-l10n`, `ees-integration` |
 | `documentation-writer`, `user-manual-generator` | `ees-docs` |
-| `add-module`, `add-page` iş akışları | `/ees-lane` (sıfırdan, ek) |
+| `add-module`, `add-page` iş akışları | `/ees-at` (sıfırdan, ek) |
 | `git-safety` | ortak kart Ç23–Ç25 |
 | `status-reporting-and-evidence`, `status_report*.py`, `flow_metrics.py` | T35, T37, `ct-summary.md` |
 | `pack_approval.py`, `pack_readiness.py`, `review_zip.py` | `pack_fingerprint.py`, `pack_contract_check.py`, `pack-review-request.md` |
@@ -861,6 +868,40 @@ kararlarıdır (G15'in ikinci yarısı kule komutundan taşındı). Nasıl sına
 **Bilinen sınırlar.** Uygulama durumu ve iş listesi kayıtları güncellenmedi (bir araç ya da kişi eski bulursa); telemetri,
 zorunlu CI taraması, test karantinası, birleştirme isteği boyut sınırı ve kuyruğu GitHub biçimiyle gelir. `verify_all.py`'nin
 yalnız eski kayıtlarca anıldığı doğrulanmadı.
+
+## Kural turu — 3 Aralık 2026 (sahibin denemesinden önce)
+
+**Neden.** 2 Aralık provasında zincir paket onayına kadar yürüdü ama kişi 17 kez durduruldu (yaklaşık 27 soru) ve takım
+18 yerde tahmin etmek zorunda kaldı. Sahibin 2 Aralık akşamı yönü: daha az insan durağı, otomatik atama ve başlama, `AT`
+adları. 3 Aralık sözü: tur denemeden önce yapılır (1 Aralık'taki "tur denemeden sonra" kararının yerine). Kapsam: paket
+onayına kadar olan zincir. Dilim ve kapanış bulguları, yöneticinin 1 Aralık'ta kabul edilen 15 satırı ve basamaklı planın
+"şimdi yapılacak" on iki maddesi ikinci dalgadadır (tek PR'dan önce).
+
+| Ne değişti | Nerede | Eskisi | Yenisi |
+|---|---|---|---|
+| Takımın komut adı | `adapters.json`, kartlar, komutlar, bu belge | `/ees-lane` | `/ees-at` (iç adlar değişmedi: kaynak klasör `skills/lane/`, kart `lane.md`, kayıt `lanes/<modül>.md`, dal öneki `lane/`) |
+| Takım açılışı | takım komutu adım 6–7, takım kartı L4 ve L6, ortak kart Ç23, yazar kartı Y4 | kimlik sorusu, sonra ayrıca "başla" (iki durak) | ilk mesajın sonunda tek kimlik sorusu; "evet" işi başlatır ve yerel kayıt iznidir (bir durak) |
+| Dilim döngüsü | `templates/lane-slices.md` (yeni) | takım komutunun içinde, her açılışta okunurdu | ayrı dosyada, ilk dilimden hemen önce okunur; adımlar sözcüğü değişmeden taşındı |
+| Paket yazarının soruları | takım komutu "Paket aşaması" 2, soru biçimi | belirsiz: kaç soru, nasıl kaydedilir | en çok beş soru tek mesajda; ilk dilimi durduracak soru beşin içinde; kayıt: bir `soru`, her cevap ayrı `cevap` |
+| Karşılaştırma tablosu | takım komutu, brif formu | kimin çıkaracağı ve nereye gireceği yazılı değildi | `Explore` yardımcısı çıkarır; yazarın brifindeki "karar dosyasına girecekler" alanıyla karar dosyasına girer |
+| Beklerken başlayacak dilim | paket şablonunun baş notu, onay mesajı (form §4) | onaydan sonra hiçbir dilim başlayamayabiliyordu (prova bulgusu 54) | adım taşımayan ölçütler en az bir `teknik` dilimde toplanır; yoksa "Beklerken başlayabilecek dilim yok." yazılır ve onay mesajı bunu söyler |
+| Kulede geçerlilik | kule komutu "Geçerlilik", rapor şablonu | sahip planlama sohbetinde "geçerli" dedikten sonra kule bir kez daha sorardı | kuleyi açan sahipse sorulmaz: kule belgeyi SHA-256 ile bulur, teyidi yazar, raporda bilgi satırı gösterir; sahip "geçerli değil" derse karardır. Açan sahip değilse tek Teyit kutusu durur |
+| Atama | kule komutu "Hat açılırken" adım 2–3, rapor şablonu | takım başına ayrı sorular (kime, yük, eksik) | geliştirici geçerli plandan alınır; açılacak bütün takımlar yük ve eksik satırlarıyla TEK atama kutusunda; tek "evet" hepsini açar |
+| Planlamada "geçerli" | planlama komutu | belge başına ayrı söz | tek söz, sohbetin o mesajda adı ve sürümüyle saydığı bütün belgeler içindir |
+| Sahibin kodu | kule kaydı şablonu §5 | her atamada sorulabiliyordu | ilk açılışta bir kez sorulur, açılış girdisine yazılır |
+| Kesme işareti | kule kaydı şablonu §5, planlama ve takım komutu | tek tırnaklı komutlar `Ortak Drive'lar` gibi bir yolda "unexpected EOF" verip hiçbir şey yazmıyordu | tırnak içindeki her `'` yerine `'\''`; dört testle ölçülür |
+| Karşı tarafa istek | `templates/pack-review-request.md` | zip yolunda cevap, karşı tarafın göremediği kayıt kimliğini istiyordu | zip yolunda cevap dosya adını ve SHA-256'yı yazar |
+| Dağıtım aracı | `scripts/ees/sync_adapters.py` | üretilmiş dosyayı diskte ölçerdi: büyüyen dosya önce yazılır, sonra reddedilirdi; sınırı aşan ya da eksik dosya kendi onarımını durdururdu | üretilecek metin yazılmadan önce ölçülür; dört test (eski davranış geri konunca dördü de kızarır) |
+
+**Sınırlar.** Hiçbir bayt sınırı yükseltilmedi; yer, metin taşınarak ve kısaltılarak açıldı. Tek yeni satır yeni dosyanın
+kendi sınırıdır (`lane-slices.md`, 4.500). Paket yazarının kopyaları sınırdadır (15.826 ve 15.991 / 16.000): yazara yeni
+cümle eklenmez, takımın brifine yazılır.
+
+**Değişmeyenler.** Onay ve kabul yalnız kişinin o sohbetteki sözüdür; "geçerli" yalnız sahibin sözüdür; ajan birleştirmez,
+onaylamaz; GitHub'a hiçbir şey gitmez; T4 (12 hat) ve T25 (modül başka hatta) retleri; denetçi ipucusuzdur.
+
+**Denenmeyenler.** Tek atama kutusu ve bilgi satırı yalnız ajan provasında denendi; sahip denemedi. Dilim döngüsünün yeni
+dosyadan okunması bir dilimle denenmedi (D7 provası yapılmadı).
 
 ## Açık kararlar (sahibin sözünü bekleyenler)
 
