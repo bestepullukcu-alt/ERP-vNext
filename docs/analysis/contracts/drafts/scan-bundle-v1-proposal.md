@@ -25,6 +25,11 @@
 > çıkarılmış **ön taslaktır**; her dilim kendi satırlarını ilk adımında bağlayıcı yapar (yalnız eklemeli). **§4.3 (DL-2, 1 işlem) bağlayıcı
 > taslaktır** (paket r9 metninden; DL-2 sözleşme testi bu işlemi de kapalı şemayla doğrular — paket §17). DL-3 ve DL-5 servis ucu eklemez;
 > onların kablo ekleri §7'dedir (bilgi).
+>
+> **DL-4 eki (2026-12-03, geliştirici oturumu — WP-0182-DL4):** etiket şablonu ve basım işlemlerinin 11 satırı §4.2 ön taslağından **§4.4
+> DL-4 — bağlayıcı** bölümüne taşındı (satır metni aynı; şemalar §3.14 – §3.17, hata kodları §5.1). Paket r9 (LF sha256 `6838d397…05d`,
+> onay satırı `approvals.tsv` — Ali / `GMG-ERP` 2026-11-14). DL-1 ve DL-2 satırları ve şemaları **değişmedi**; §4.2'de DL-6 / DL-7'nin 6 satırı
+> kaldı. Sürüm `1.0.0-draft` (dondurma ayrı CT adımı). Değişiklik notu §10'da.
 
 ## 1. Rules
 
@@ -307,6 +312,73 @@
 - Sır değildir: `lockedUntil` / `lastLockedUntil` değeri 423 `BARCODE_PIN_LOCKED` gövdesinde (`details.lockedUntil`) zaten verilir; sayaç, kalan
   hak ya da deneyen bilgisi taşımaz.
 
+### 3.14 `LabelTemplate` (DL-4; paket §4.6, §8.9, §12)
+```json
+{
+  "templateId": "uuid", "name": "string", "labelType": "Location | LotCase | Sscc", "size": "100x150 | 100x50 | 50x25",
+  "humanReadableFields": ["BinCode | WarehousePath | Role | …"], "isDefault": false, "status": "Active | Inactive", "note": "string?",
+  "createdBy": "uuid", "createdByName": "string", "createdAt": "date-time", "updatedBy": "uuid?", "updatedAt": "date-time?",
+  "version": 1, "contractVersion": "v1"
+}
+```
+- Zorunlu: `templateId`, `name`, `labelType`, `size`, `humanReadableFields`, `isDefault`, `status`, `createdBy`, `createdByName`, `createdAt`,
+  `version`, `contractVersion`. Kapalı nesne (bilinmeyen üye = sözleşme ihlali).
+- `name` 2..80, şirkette tekil (büyük / küçük harf farkı aynı addır); `labelType` bir kez yazılır (düzenlemede gövdede yoktur).
+- `humanReadableFields` türün izinli kümesinden 1..8, tekrarsız, basım sırasında: `Location` → `BinCode`, `WarehousePath`, `Role`;
+  `LotCase` → `ProductName`, `SkuCode`, `Gtin`, `Lot`, `Expiry`; `Sscc` → `Sscc`, `ShipperCompany`, `PackageNumber`, `OutboundNumber`,
+  `ShipToCity`, `ShipToDistrict`, `ShipToPostalCode` (paket §8.9; kişi adı ve açık adres hiçbir kümede yok).
+- `isDefault`: tür başına **en çok bir** etkin varsayılan. Bir şablon varsayılan olunca türün önceki varsayılanı **aynı işlemde** düşer
+  (önceki şablonun `version`'ı artar); pasifleştirilen şablon varsayılan olmaktan çıkar. Pasif şablona `isDefault = true` → 409
+  `BARCODE_INVALID_STATE`.
+- `version`, `status`, `createdBy*`, `updatedBy`, `updatedAt` sunucu üyesidir; istekte gelirse 400 `INVALID_REQUEST`.
+
+### 3.15 `LabelPrintJob` (DL-4; paket §4.6, §8.9; insert-only)
+```json
+{
+  "jobId": "uuid", "number": "GMG-LBL-000001", "labelType": "Location | LotCase | Sscc", "templateId": "uuid", "templateVersion": 1,
+  "templateName": "string", "size": "100x150 | 100x50 | 50x25",
+  "sources": [ { "locationId": "uuid", "locationCode": "string", "scope": "Single | Below", "binCount": 1 } ],
+  "copies": 1, "labelCount": 1, "language": "en | tr | fr | es | zh | ar | ru",
+  "isReprint": false, "reprintOfJobId": "uuid?", "reprintOfNumber": "string?",
+  "reprintReasonCode": "Damaged | Lost | PrinterError | Relabel | Other ?", "reprintNote": "string?",
+  "fileSha256": "hex64", "fileSize": 1, "createdBy": "uuid", "createdByName": "string", "createdAt": "date-time", "contractVersion": "v1"
+}
+```
+- Zorunlu: `reprint*` dışındaki bütün üyeler. `isReprint = true` ise `reprintOfJobId`, `reprintOfNumber`, `reprintReasonCode` de yazılır;
+  `false` ise dördü de yoktur. Kapalı nesne.
+- `number` `{ŞİRKET}-LBL-{000001}` (MOD-0178 geçici sayacı, tür `LBL` — paket §8.13, §22). `templateVersion` basım anındaki sürümdür.
+- `labelCount` = farklı raf sayısı × `copies` ≤ 500 (CT F-4: kopyalar dahil). PDF'te etiket başına bir sayfa, kopyalar art arda.
+- `fileSha256` saklanan PDF baytlarının SHA-256'sı (küçük harf hex); indirme cevabının `X-Content-SHA256` başlığı aynı değerdir. Dosya
+  kimliği kabloda yoktur (dosya `GET …/{jobId}/file` ile alınır).
+
+### 3.16 `LabelPreview` (`previewLabel` cevabı — DL-4; paket §8.9 E-1; CT F-7)
+```json
+{
+  "labelType": "Location", "templateId": "uuid", "templateVersion": 1, "size": "100x50", "labelCount": 12,
+  "barcodeContent": "string", "imagePng": "base64", "fields": [ { "field": "BinCode", "label": "string", "value": "string" } ],
+  "language": "tr", "contractVersion": "v1"
+}
+```
+- **İlk** etiketin (kodu en küçük raf) Code 128 simgesi PNG olarak (`imagePng`, base64) ve satırları (`fields[]` — şablon sırasında; `label`
+  etiket dilinde alan adı, `value` basılacak değer; değeri boş alan — örn. rolü olmayan raf — yazılmaz). `labelCount` basımın üreteceği sayıdır.
+- **Hiçbir şey yazmaz:** iş, dosya, LBL numarası, idempotency kaydı, merkezi kayıt yok (paket AC-48). Bu yüzden `Idempotency-Key` almaz.
+
+### 3.17 İstek gövdeleri (DL-4)
+- `createLabelTemplate`: `{ idempotencyKey, name, labelType, size, humanReadableFields[], isDefault?, note? }`.
+- `updateLabelTemplate`: `{ idempotencyKey, name, size, humanReadableFields[], isDefault?, note? }` + `If-Match` — formun tamamı; `isDefault`
+  verilmezse değişmez; `note` verilmezse silinir. Alanlar **kayıtlı türün** izinli kümesine göre denetlenir (400).
+- `activateLabelTemplate`, `deactivateLabelTemplate`: `{ idempotencyKey }` + `If-Match`.
+- `previewLabel`: `{ labelType, templateId, sources[], copies?, language? }`.
+- `createLabelPrintJob`: `{ idempotencyKey, labelType, templateId, sources[], copies?, language?, isReprint?, reprintOfJobId?,
+  reprintReasonCode?, reprintNote? }`.
+- `sources[]`: 1..500 öğe `{ locationId, scope? }`; `scope` `Single` (varsayılan — düğüm etiketlenebilir rafın kendisi) \| `Below` (düğümün
+  altındaki bütün etiketlenebilir raflar; düğüm kendisi rafsa o da). Etiketlenebilir raf = okutmanın raf koduyla bulduğu düğüm: `Active`,
+  stoklanabilir, `Bin` \| `StorageLocation`. Raflar tekilleştirilir ve koda göre sıralanır.
+- `copies` 1..20 (varsayılan 1); `language` 7 dilden biri (varsayılan isteğin `Accept-Language`'ı). PDF yazı tipinde `zh` / `ar` glifi
+  olmadığından bu dillerde PDF'teki **sözcükler** İngilizce çizilir; iş `language`'ı istenen dili tutar, önizleme `fields[].label` istenen
+  dildedir; barkod ve kodlar dilden bağımsızdır.
+- Kapsam üyesi (`tenantId`, `legalEntityId`) gövdenin hiçbir yerinde kabul edilmez (iç içe `sources[]` dahil) — 400 (kural 2).
+
 ## 4. Operations
 
 ### 4.1 DL-1 — bağlayıcı (16 işlem)
@@ -400,21 +472,12 @@ sayacı ve deneme izi aşım işleminin **dışında**, tek belgelik atomik yaz�
 (yetki PIN belirlenirken ölçülür; sonradan geri alınan yetki PIN süresi dolana kadar geçerli kalır — bilinen sınır, FU-0182-PIN-LIVE). Yeni PIN
 sayacı ve kilidi sıfırlar. Zayıf PIN (§2) → 400 `INVALID_REQUEST`.
 
-### 4.2 DL-4, DL-6, DL-7 — ön taslak (17 işlem; paket §3; her dilimde bağlayıcı olur)
+### 4.2 DL-6, DL-7 — ön taslak (6 işlem; paket §3; her dilimde bağlayıcı olur)
+
+> 2026-12-03 (DL-4): DL-4'ün 11 satırı **§4.4**'e taşındı (bağlayıcı); aşağıdaki sayım paragrafı tarihsel sayımdır, toplam değişmedi (34).
 
 | Yöntem + yol | operationId | x-permission | Başarı | Dilim |
 |---|---|---|---|---|
-| `GET /barcode/label-templates` | `listLabelTemplates` | `warehouse.barcode.label-templates.read` | 200 sayfa `LabelTemplate` | DL-4 |
-| `POST /barcode/label-templates` | `createLabelTemplate` | `warehouse.barcode.label-templates.create` | 201 `LabelTemplate` + ETag | DL-4 |
-| `GET /barcode/label-templates/{templateId}` | `getLabelTemplate` | `warehouse.barcode.label-templates.read` | 200 `LabelTemplate` + ETag | DL-4 |
-| `POST /barcode/label-templates/{templateId}/update` | `updateLabelTemplate` | `warehouse.barcode.label-templates.update` | 200 `LabelTemplate` + ETag | DL-4 |
-| `POST /barcode/label-templates/{templateId}/activate` | `activateLabelTemplate` | `warehouse.barcode.label-templates.activate` | 200 `LabelTemplate` + ETag | DL-4 |
-| `POST /barcode/label-templates/{templateId}/deactivate` | `deactivateLabelTemplate` | `warehouse.barcode.label-templates.deactivate` | 200 `LabelTemplate` + ETag | DL-4 |
-| `POST /barcode/label-previews` | `previewLabel` | `warehouse.barcode.label-prints.create` | 200 önizleme (salt okuma; yazım yok) | DL-4 |
-| `GET /barcode/label-prints` | `listLabelPrintJobs` | `warehouse.barcode.label-prints.read` | 200 sayfa `LabelPrintJob` | DL-4 |
-| `POST /barcode/label-prints` | `createLabelPrintJob` | `warehouse.barcode.label-prints.create` | 201 `LabelPrintJob` | DL-4 (SSCC ve lot / koli türleri DL-5) |
-| `GET /barcode/label-prints/{jobId}` | `getLabelPrintJob` | `warehouse.barcode.label-prints.read` | 200 `LabelPrintJob` | DL-4 |
-| `GET /barcode/label-prints/{jobId}/file` | `getLabelPrintJobFile` | `warehouse.barcode.label-prints.read` | 200 `application/pdf` | DL-4 |
 | `POST /barcode/rfid-sweeps` | `recordRfidSweep` | `warehouse.barcode.scans.create` | 201 `RfidSweep` | DL-6 |
 | `GET /barcode/rfid-sweeps/{sweepId}` | `getRfidSweep` | `warehouse.barcode.scans.create` | 200 `RfidSweep` | DL-6 |
 | `GET /barcode/trace` | `getScanTrace` | `warehouse.barcode.trace.read` | 200 `ScanTrace` | DL-7 |
@@ -441,6 +504,53 @@ son kullanma tarihini, süren kilidin bitişini ve son kilit zamanını bu uçta
 §5.2); kayıt yokluğu hata değildir (404 yok); PIN kaydı ya da iz okunamazsa → 503 `BARCODE_INVENTORY_UNAVAILABLE` (§8.15 503 "bağımlılık erişilemez").
 Gateway: aynı `/api/warehouse/{everything}` rotası (`ocelot.json` değişmez); `Mod0178WarehouseRouteTests` uç sayısı DL-2'de +1 (paket X-12, sahip
 onaylı `222446efe`; dilim başında ölçülür).
+
+### 4.4 DL-4 — bağlayıcı (11 işlem; paket r9 §3, §4.6, §8.9, §12, §13, §21; WP-0182-DL4)
+
+| Yöntem + yol | operationId | x-permission | Gövde / parametre | Başarı | x-error-codes |
+|---|---|---|---|---|---|
+| `GET /barcode/label-templates` | `listLabelTemplates` | `warehouse.barcode.label-templates.read` | sorgu `labelType[]?`, `status[]?`, `q?` (ad), `page`, `pageSize` | 200 sayfa `LabelTemplate` (tür, ad sırası) | INVALID_REQUEST, BARCODE_INVENTORY_UNAVAILABLE |
+| `POST /barcode/label-templates` | `createLabelTemplate` | `warehouse.barcode.label-templates.create` | §3.17; `Idempotency-Key` | 201 `LabelTemplate` + ETag (`Active`) | INVALID_REQUEST, IDEMPOTENCY_KEY_REUSED, LABEL_TEMPLATE_NAME_TAKEN, BARCODE_CONFLICT, BARCODE_INVENTORY_UNAVAILABLE |
+| `GET /barcode/label-templates/{templateId}` | `getLabelTemplate` | `warehouse.barcode.label-templates.read` | — | 200 `LabelTemplate` + ETag | LABEL_TEMPLATE_NOT_FOUND, BARCODE_INVENTORY_UNAVAILABLE |
+| `POST /barcode/label-templates/{templateId}/update` | `updateLabelTemplate` | `warehouse.barcode.label-templates.update` | §3.17; `Idempotency-Key`, `If-Match` | 200 `LabelTemplate` + ETag | INVALID_REQUEST, IDEMPOTENCY_KEY_REUSED, LABEL_TEMPLATE_NOT_FOUND, BARCODE_CONFLICT, BARCODE_INVALID_STATE, LABEL_TEMPLATE_NAME_TAKEN, BARCODE_INVENTORY_UNAVAILABLE |
+| `POST /barcode/label-templates/{templateId}/activate` | `activateLabelTemplate` | `warehouse.barcode.label-templates.activate` | `{ idempotencyKey }`; `If-Match` | 200 `LabelTemplate` + ETag (`Inactive` → `Active`) | INVALID_REQUEST, IDEMPOTENCY_KEY_REUSED, LABEL_TEMPLATE_NOT_FOUND, BARCODE_CONFLICT, BARCODE_INVALID_STATE, BARCODE_INVENTORY_UNAVAILABLE |
+| `POST /barcode/label-templates/{templateId}/deactivate` | `deactivateLabelTemplate` | `warehouse.barcode.label-templates.deactivate` | `{ idempotencyKey }`; `If-Match` | 200 `LabelTemplate` + ETag (`Active` → `Inactive`, `isDefault = false`) | INVALID_REQUEST, IDEMPOTENCY_KEY_REUSED, LABEL_TEMPLATE_NOT_FOUND, BARCODE_CONFLICT, BARCODE_INVALID_STATE, BARCODE_INVENTORY_UNAVAILABLE |
+| `POST /barcode/label-previews` | `previewLabel` | `warehouse.barcode.label-prints.create` | §3.17 (salt okuma; `Idempotency-Key` yok) | 200 `LabelPreview` (§3.16; yazım yok) | INVALID_REQUEST, LABEL_SOURCE_INVALID, BARCODE_INVENTORY_UNAVAILABLE |
+| `GET /barcode/label-prints` | `listLabelPrintJobs` | `warehouse.barcode.label-prints.read` | sorgu `labelType[]?`, `reprint?` (`true` \| `false`), `q?` (numara / şablon adı), `page`, `pageSize` | 200 sayfa `LabelPrintJob` (yeni → eski) | INVALID_REQUEST, BARCODE_INVENTORY_UNAVAILABLE |
+| `POST /barcode/label-prints` | `createLabelPrintJob` | `warehouse.barcode.label-prints.create` | §3.17; `Idempotency-Key` | 201 `LabelPrintJob` (`ETag` yok — insert-only) | INVALID_REQUEST, IDEMPOTENCY_KEY_REUSED, LABEL_REPRINT_REASON_REQUIRED, LABEL_SOURCE_INVALID, BARCODE_COMPANY_CODE_INVALID, LEGAL_ENTITY_MASTER_UNAVAILABLE, BARCODE_RECORD_CODE_UNAVAILABLE, BARCODE_INVENTORY_UNAVAILABLE |
+| `GET /barcode/label-prints/{jobId}` | `getLabelPrintJob` | `warehouse.barcode.label-prints.read` | — | 200 `LabelPrintJob` | LABEL_PRINT_NOT_FOUND, BARCODE_INVENTORY_UNAVAILABLE |
+| `GET /barcode/label-prints/{jobId}/file` | `getLabelPrintJobFile` | `warehouse.barcode.label-prints.read` | — | 200 `application/pdf` (saklanan baytlar; `X-Content-SHA256`, `Content-Disposition` `{number}.pdf`) | LABEL_PRINT_NOT_FOUND, BARCODE_INVENTORY_UNAVAILABLE |
+
+**Ortak kurallar:** her uç `[HasPermission]` (izin yok → 403, kural 15); kapsam token + şirket seçicisinden; başka kiracının / şirketin şablonu,
+işi ve dosyası **404**; `{templateId}` / `{jobId}` UUID değilse yönlendirici 404'ü (kural 14). PUT / DELETE yok — şablon pasifleştirilir, iş
+insert-only. Yazan beş komut (şablon: yarat, düzenle, etkinleştir, pasifleştir; basım) idempotency deposunu kullanır (kural 6): anahtar
+**önce** bakılır — tekrar ilk durum kodu ve gövdeyi döner, ikinci yazım / numara / dosya / merkezi kayıt yoktur; başarılı düzenlemenin
+tekrarı eski `If-Match`'le 409 değil ilk cevaptır. Değişebilir kayıt yalnız `LabelTemplate`'tir (kural 7: `If-Match` zorunlu, bayat → 409
+`BARCODE_CONFLICT`). Sıra: izin → şekil 400 → anahtar → 404 → `If-Match` 409 → durum 409 → tekillik 409 → 422.
+
+**Basım kaynağı (`LABEL_SOURCE_INVALID`, 422, `details.reason` + varsa `details.id`):** `TypeNotInThisSlice` (DL-4'te yalnız `Location`
+basılır / önizlenir — `LotCase`, `Sscc` DL-5; CT F-3), `TemplateNotFound` (şablon yok ya da başka şirketin), `TemplateInactive`,
+`TemplateTypeMismatch`, `LocationNotFound` (düğüm yok, `Active` değil ya da başka şirketin — paket §12 "kaynak okuması" 422'dir),
+`NotALabelableBin` (`Single` kaynak raf değil), `NoBinsBelow` (`Below` altında raf yok), `TooManyLabels` (raf × kopya > 500),
+`NotCode128` (raf kodu Code 128'in yazdırılabilir ASCII kümesinde değil), `ReprintOfNotFound` (yeniden basılan iş yok ya da başka
+şirketin), `ReprintOfOtherType` (yeniden basılan işin türü farklı). Önizleme aynı denetimleri aynı kodla verir.
+
+**Yeniden basım (paket §8.9 S-10, AC-50):** `isReprint = true` + `reprintOfJobId` (yoksa 400) + `reprintReasonCode` `Damaged` \| `Lost` \|
+`PrinterError` \| `Relabel` \| `Other`. Gerekçe yok → **422 `LABEL_REPRINT_REASON_REQUIRED`** (anahtar bakıldıktan sonra); listede olmayan
+gerekçe → 400; `Other`'da `reprintNote` 10..500 değilse → 400; diğer gerekçelerde not isteğe bağlı (≤ 500). Yeniden basımın yeniden basımı
+izinlidir (CT F-6). İlk basımda `reprint*` üyeleri gelirse → 400.
+
+**Lokasyon etiketi (paket §8.9 `Location`):** barkod Code 128, içerik **raf kodu** — LOCATION'ın sakladığı dizge, okutmanın tam kod eşleşmesiyle
+aynı; insan okunur satırlar şablonun alanları: `BinCode` (raf kodu), `WarehousePath` (depodan rafın üst düğümüne kodlar, " / " ile), `Role`
+(rafın ve üst düğümlerinin MOD-0178 rolleri, etiket dilinde). LOCATION ve `wms_location_roles` yalnız `Find` ile okunur (CT F-5). **Sunucu
+yazıcıya bağlanmaz** (Q-5 = A, AC-51): PDF cevapla döner, Web tarayıcının yazdırma penceresinde açar.
+
+**Merkezi denetim (§8):** beş komut `ICentralAuditDeclaration` (yol b, `SourceModule = BARCODE-RFID`): `Create` / `Update` /
+`LifecycleTransition` ×2 `LabelTemplate`, `Create` `LabelPrintJob`; yazan başarılı çağrıda 1 kayıt, tekrar ve başarısızlıkta 0. Önizleme,
+liste, ayrıntı ve PDF indirme okumadır — kayıt yok.
+
+Gateway: aynı `/api/warehouse/{everything}` rotası (`ocelot.json` değişmez); `Mod0178WarehouseRouteTests` uç sayısı DL-4'te +11 (paket X-12,
+sahip onaylı `ad1100158`; dilim başında ölçülür).
 
 ## 5. Error codes
 
@@ -471,8 +581,10 @@ onaylı `222446efe`; dilim başında ölçülür).
 | `BARCODE_RECORD_CODE_UNAVAILABLE` | 503 | sayaç yazılamadı / tür reddedildi; cihaz yaratılmaz — **ek** (MOD-0180 / 0181 emsali) | DL-1 |
 | `BARCODE_INVENTORY_UNAVAILABLE` | 503 | Mongo / LOCATION / PRODUCT-MASTER / MOD-0178 – 0181 okuması yapılamadı; aşım denemesi izi yazılamadı; yazım yok | DL-1 |
 | `BARCODE_SESSION_REQUIRED`, `BARCODE_SESSION_CONSUMED` | 422 | okutma zorunlu depoda okutmasız onay; oturum harcanmış (0178 / 0181 onay uçlarında — X-14) | DL-3 |
-| `LABEL_TEMPLATE_NAME_TAKEN` | 409 | şablon adı şirkette var | DL-4 |
-| `LABEL_SOURCE_INVALID`, `LABEL_REPRINT_REASON_REQUIRED` | 422 | basım kaynağı / yeniden basım gerekçesi | DL-4 |
+| `LABEL_TEMPLATE_NOT_FOUND` | 404 | şablon yok, başka kiracı / şirket — **ek ad** (DL-1 `BARCODE_DEVICE_NOT_FOUND` emsali) | DL-4 |
+| `LABEL_PRINT_NOT_FOUND` | 404 | basım işi (ve dosyası) yok, başka kiracı / şirket — **ek ad** | DL-4 |
+| `LABEL_TEMPLATE_NAME_TAKEN` | 409 | şablon adı şirkette var (büyük / küçük harf farkı aynı ad) | DL-4 |
+| `LABEL_SOURCE_INVALID`, `LABEL_REPRINT_REASON_REQUIRED` | 422 | basım / önizleme kaynağı (`details.reason` — §4.4 listesi) / yeniden basım gerekçesi yok | DL-4 |
 | `SSCC_PREFIX_NOT_SET`, `SSCC_CAPACITY_EXHAUSTED` | 422 | SSCC öneki / kapasite | DL-5 |
 | `BARCODE_GTIN_RESOLUTION_UNAVAILABLE` | 503 | MOD-0290-FU07 okuması yapılamadı | DL-5 |
 | `BARCODE_TRACE_TOO_LARGE` | 422 | iz sorgusu sınırı | DL-7 |
@@ -692,3 +804,15 @@ yazılıdır. Dilim başı: `5591b1213` (`ct/line-ff-2026-11-13i`). **İkinci s�
   "SupervisorPin okuma ucu yok" ek bulgusu "kapandı" notuyla.
 - Değişmedi: §4.1 DL-1 16 işlemi, §5 hata kodları, kurallar 1–17, DL-1 doğrulama kaydı. Üretim kodu bu sürümde **henüz** §4.3'ü uygulamaz —
   uygulama ve sözleşme testinin genişletilmesi WP-0182-DL2'dedir. Dondurma ayrı CT adımıdır.
+
+**Değişiklik notu — dördüncü sürüm (DL-4 eki, geliştirici oturumu 2026-12-03; paket r9 LF sha256 `6838d397…0d05d`, dilim başı `dcb3685a1`):**
+- Eklendi: §3.14 `LabelTemplate`, §3.15 `LabelPrintJob`, §3.16 `LabelPreview`, §3.17 DL-4 istek gövdeleri; §4.4 DL-4 bağlayıcı tablosu
+  (11 işlem — §4.2'deki satırların yöntem, yol, operationId ve izni **aynı**; gövde, başarı ve hata sütunları eklendi) ve ortak kuralları
+  (`LABEL_SOURCE_INVALID` `details.reason` listesi, yeniden basım, lokasyon etiketi, merkezi denetim); §5.1 `LABEL_TEMPLATE_NOT_FOUND`,
+  `LABEL_PRINT_NOT_FOUND` (404 ek adları).
+- Güncellendi: başlık (DL-4 eki), §4.2 başlığı (DL-6, DL-7 — 6 işlem; DL-4 satırları §4.4'e taşındı), §5.1 DL-4 satırları (`details.reason`).
+- CT önerileri F-3 (DL-4'te basım / önizleme yalnız `Location`), F-4 (500 sınırı kopyalar dahil), F-5 (rol `Find` ile), F-6 (yeniden basımın
+  yeniden basımı izinli), F-7 (önizleme JSON + base64 PNG), F-8 (tür başına varsayılan devri aynı işlemde + kısmi tekil index) taslağa
+  yazıldı. Paketten ayrılış yok; WP §1.1'in "başka şirketin kaynak bin'i 404" ifadesi yerine paket §12 ("kaynak okuması — `LABEL_SOURCE_INVALID`")
+  uygulandı: kaynak düğümü 422 `LABEL_SOURCE_INVALID` `LocationNotFound` (CT'ye yazıldı).
+- Değişmedi: §4.1, §4.3 ve şemaları §3.1 – §3.13, kurallar 1–17. Dondurma ayrı CT adımıdır.
