@@ -358,6 +358,165 @@ public sealed class OutboundCustomerPickerTests(WebApplicationFactory<Program> f
         Assert.Equal(expected == 404 ? "Customer.NotFound" : "Customer.AddressFailed", error.GetProperty("message").GetString());
     }
 
+    // ── G-1: the IMPLEMENTED U-4 (CrmService, main #476 = 170cc09a2; MOD-0149 DL-3) ──────────────────────────────────────────────
+    // The B part was written against draft r7 (<see cref="Draft"/>). CRM now answers U-4 for real. These cases read the PRODUCER's own source
+    // (read only — XMC-001: nothing of CRM is changed here) and push the bytes it writes through the production proxy, so a CRM change to the
+    // body's members, its contract version or its "primary" id turns a Web test red instead of a live screen.
+
+    /// <summary>The CRM commit the B part is re-measured against (WP-0178-FU01-DL3 §2.2, owner record 2026-12-03 (01) II-3).</summary>
+    public const string Implemented = "CrmService U-4 ship-to, main #476 170cc09a2 (MOD-0149 DL-3)";
+
+    private static readonly string CrmAccountFeature =
+        Path.Combine(TraceViewRenderer.RepoRoot(), "services", "Diten.CrmService", "src", "Diten.CrmService.Application", "Features", "Account");
+
+    private static string CrmSource(string file) => File.ReadAllText(Path.Combine(CrmAccountFeature, file));
+
+    private static string Camel(string name) => char.ToLowerInvariant(name[0]) + name[1..];
+
+    /// <summary>The JSON member names of a CRM positional record (System.Text.Json camelCase, as CRM's API writes them), in declaration order.</summary>
+    private static string[] ProducerMembers(string record)
+    {
+        var match = Regex.Match(CrmSource("AccountModels.cs"), @"record\s+" + record + @"\s*\((?<members>[^;]*?)\)\s*;", RegexOptions.Singleline);
+        Assert.True(match.Success, $"{record} is not in CRM's AccountModels.cs any more ({Implemented}) — re-read the U-4 body");
+        return match.Groups["members"].Value.Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries)
+            .Select(member => Camel(member.Split(' ', StringSplitOptions.RemoveEmptyEntries).Last())).ToArray();
+    }
+
+    private static string ProducerConstant(string name)
+    {
+        var match = Regex.Match(CrmSource("AccountLookupContract.cs"), @"const\s+string\s+" + name + @"\s*=\s*""(?<value>[^""]*)""");
+        Assert.True(match.Success, $"AccountLookupContract.{name} is not in CRM any more ({Implemented})");
+        return match.Groups["value"].Value;
+    }
+
+    /// <summary>
+    /// A U-4 answer built the way CRM builds it: <c>AccountLookupContract.ToShipTo</c> (the main address is the one <c>"primary"</c> entry,
+    /// default, label and postal code null; listed only when one of its four fields is filled) inside CRM's <c>Response&lt;T&gt;</c> envelope.
+    /// The members are written in the PRODUCER's order and every producer member must have a value here — a member CRM adds fails loudly.
+    /// </summary>
+    private static string Producer(string status, string? countryRef, string? cityRef, string? districtRef, string? addressLine)
+    {
+        var primary = ProducerConstant("PrimaryAddress");
+        var listed = countryRef is not null || cityRef is not null || districtRef is not null || addressLine is not null;
+        var address = new Dictionary<string, object?>
+        {
+            ["addressId"] = primary, ["kind"] = primary, ["label"] = null, ["isDefault"] = true, ["countryRef"] = countryRef, ["cityRef"] = cityRef,
+            ["districtRef"] = districtRef, ["postalCode"] = null, ["addressLine"] = addressLine
+        };
+        var data = new Dictionary<string, object?>
+        {
+            ["accountId"] = Account, ["code"] = SecretCode, ["name"] = SecretName, ["status"] = status, ["defaultAddressId"] = listed ? primary : null,
+            ["addresses"] = listed ? new[] { ProducerMembers("AccountShipToAddressDto").ToDictionary(m => m, m => address[m]) } : [],
+            ["contractVersion"] = ProducerConstant("ShipToContractVersion")
+        };
+        var ordered = ProducerMembers("AccountShipToDto").ToDictionary(m => m, m => data[m]);
+        return JsonSerializer.Serialize(new Dictionary<string, object?> { ["data"] = ordered, ["errors"] = null, ["statusCode"] = 200, ["isSuccessful"] = true });
+    }
+
+    [Fact]
+    public void G1_the_proxy_reads_exactly_the_members_CRMs_U4_producer_writes()
+    {
+        static string[] Web(Type type) => type.GetProperties().Select(p => Camel(p.Name)).Order(StringComparer.Ordinal).ToArray();
+
+        Assert.Equal(ProducerMembers("AccountShipToDto").Order(StringComparer.Ordinal), Web(typeof(CrmShipToDto)));
+        Assert.Equal(ProducerMembers("AccountShipToAddressDto").Order(StringComparer.Ordinal), Web(typeof(CrmShipToAddressDto)));
+        // the envelope CRM writes every answer in (CreateActionResultInstance → Response<T>): the proxy reads its `data`
+        Assert.Contains("public T? Data", File.ReadAllText(Path.Combine(TraceViewRenderer.RepoRoot(), "services", "Diten.CrmService", "src",
+            "Diten.CrmService.Application", "Common", "Models", "Response.cs")), StringComparison.Ordinal);
+    }
+
+    [Theory]
+    [InlineData("customer-ship-to", Create)]
+    [InlineData("edit-customer-ship-to", Update)]
+    public async Task G1_the_producers_S_OK_answer_is_read_its_version_and_primary_id_pass_and_the_id_fits_customerAddressId(string action, string pageKey)
+    {
+        var gateway = WithReferenceData(new FakeGateway());
+        gateway.On(ShipToPath, 200, Producer("active", "tr", "ist", "kadikoy", SecretLine));
+
+        var result = await InCulture("tr", () => Invoke(Outbound(gateway, [pageKey, CrmShipTo]), action));
+
+        Assert.Null(Assert.IsType<JsonResult>(result).StatusCode);
+        var body = Body(result);
+        var primary = ProducerConstant("PrimaryAddress");
+        Assert.Equal(primary, body.GetProperty("defaultAddressId").GetString());
+        var address = Assert.Single(body.GetProperty("addresses").EnumerateArray());
+        Assert.Equal(primary, address.GetProperty("addressId").GetString());
+        Assert.Equal("tr", address.GetProperty("country").GetProperty("code").GetString());
+        Assert.Equal("Türkiye", address.GetProperty("country").GetProperty("name").GetString());
+        Assert.Equal("İstanbul", address.GetProperty("city").GetProperty("name").GetString());
+        Assert.Equal("Kadıköy", address.GetProperty("district").GetProperty("name").GetString());
+        Assert.Equal(JsonValueKind.Null, address.GetProperty("postalCode").ValueKind);
+        Assert.Equal(JsonValueKind.Null, address.GetProperty("label").ValueKind);
+        Assert.Equal(SecretLine, address.GetProperty("addressLine").GetString());
+        // the form sends this id as customerAddressId; WAREHOUSE-OUTBOUND 1.1.0 takes 1-100 characters (InventoryService OutboundAllocationPlanner)
+        Assert.InRange(primary.Length, 1, 100);
+    }
+
+    [Fact]
+    public async Task G1_the_producers_S_PART_and_S_EMPTY_answers_are_answers_not_failures()
+    {
+        var part = WithReferenceData(new FakeGateway());
+        part.On(ShipToPath, 200, Producer("active", null, "ist", null, null)); // only CityRef filled: still the "primary" entry
+        var partial = Body(await Outbound(part, [Create, CrmShipTo]).CustomerShipTo(Account, CancellationToken.None));
+        var address = Assert.Single(partial.GetProperty("addresses").EnumerateArray());
+        Assert.Equal(JsonValueKind.Null, address.GetProperty("country").ValueKind);
+        Assert.Equal("ist", address.GetProperty("city").GetProperty("code").GetString());
+        Assert.Equal(JsonValueKind.Null, address.GetProperty("district").ValueKind);
+        Assert.Equal(JsonValueKind.Null, address.GetProperty("addressLine").ValueKind);
+
+        var none = WithReferenceData(new FakeGateway());
+        none.On(ShipToPath, 200, Producer("active", null, null, null, null)); // no address field: an empty list, no default
+        var empty = Body(await Outbound(none, [Create, CrmShipTo]).CustomerShipTo(Account, CancellationToken.None));
+        Assert.Empty(empty.GetProperty("addresses").EnumerateArray());
+        Assert.Equal(JsonValueKind.Null, empty.GetProperty("defaultAddressId").ValueKind);
+        Assert.Equal(SecretName, empty.GetProperty("name").GetString());
+    }
+
+    [Theory]
+    [InlineData("edit")]
+    [InlineData("release")]
+    public async Task G1_a_status_CRM_stores_outside_active_still_lists_the_address_and_Q12_warns(string action)
+    {
+        // K-14: the status is not part of CRM's 404 decision — a "draft" account answers 200 with its status as stored
+        var shipTo = WithReferenceData(new FakeGateway());
+        shipTo.On(ShipToPath, 200, Producer("draft", "tr", "ist", "kadikoy", SecretLine));
+        Assert.Single(Body(await Outbound(shipTo, [Create, CrmShipTo]).CustomerShipTo(Account, CancellationToken.None)).GetProperty("addresses").EnumerateArray());
+
+        var gateway = Inventory();
+        gateway.On(ShipToPath, 200, Producer("draft", "tr", "ist", "kadikoy", SecretLine));
+        var result = Assert.IsType<JsonResult>(await Run(Outbound(gateway, [Update, Release, CrmShipTo]), action));
+        Assert.Null(result.StatusCode);
+        var warning = Body(result).GetProperty("customerWarning");
+        Assert.Equal("CustomerNotActive", warning.GetProperty("code").GetString());
+        Assert.Equal(SecretCode, warning.GetProperty("accountCode").GetString());
+    }
+
+    public static TheoryData<int, string, int, string> ProducerRefusals() => new()
+    {
+        // U-1's 404 body (missing / soft-deleted / other tenant — one answer): no link
+        { 404, """{"data":null,"errors":["Account not found."],"statusCode":404,"isSuccessful":false}""", 404, OutboundShipmentsController.CustomerNotFound },
+        // K-11: a token without tenant_id — RequireTokenTenant's problem body, no data
+        { 400, """{"type":"https://tools.ietf.org/html/rfc9110#section-15.5.1","title":"Tenant token required","status":400}""", 503, OutboundShipmentsController.CustomerAddressFailed },
+        // the key is checked by CRM too (K-13): a reader CRM refuses gets "the address could not be read", never a "no permission" text
+        { 403, "", 503, OutboundShipmentsController.CustomerAddressFailed },
+        // §7: the store could not be read
+        { 503, """{"data":null,"errors":["x"],"statusCode":503,"isSuccessful":false}""", 503, OutboundShipmentsController.CustomerAddressFailed }
+    };
+
+    [Theory]
+    [MemberData(nameof(ProducerRefusals))]
+    public async Task G1_the_producers_refusals_map_to_not_found_or_address_could_not_be_read(int status, string body, int expected, string code)
+    {
+        var gateway = WithReferenceData(new FakeGateway());
+        gateway.On(ShipToPath, status, body);
+
+        var result = Assert.IsType<JsonResult>(await Outbound(gateway, [Create, CrmShipTo]).CustomerShipTo(Account, CancellationToken.None));
+
+        Assert.Equal(expected, result.StatusCode);
+        Assert.Equal(code, Body(result).GetProperty("error").GetProperty("code").GetString());
+        Assert.DoesNotContain(gateway.Requests, r => r.Path.Contains("reference-data", StringComparison.Ordinal)); // nothing to name
+    }
+
     // ── AC-25 (r3, F-9): nothing CRM said reaches a log line ───────────────────────────────────────────────────────────────
 
     [Fact]

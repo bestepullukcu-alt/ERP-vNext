@@ -404,7 +404,7 @@ public sealed class CrmLookupEnvelope
     public CrmLookupPageDto? Data { get; set; }
 }
 
-/// <summary>One U-4 address (draft r7 §2.2): codes only — the proxy resolves the names.</summary>
+/// <summary>One U-4 address (draft r7 §2.2; CRM <c>AccountShipToAddressDto</c>, main #476): codes only — the proxy resolves the names.</summary>
 public sealed class CrmShipToAddressDto
 {
     public string? AddressId { get; set; }

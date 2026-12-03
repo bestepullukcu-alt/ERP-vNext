@@ -539,6 +539,36 @@ describe('MOD-0178-FU01 DL-3 — the outbound recipient: by hand or from CRM', (
             expect(body.shipTo).toMatchObject({ name: 'Ada Hastanesi A.Ş.', country: 'tr', line1: 'Elle adres' });
         });
 
+        // G-1 (CRM U-4 implemented, main #476 170cc09a2 — AccountLookupContract.ToShipTo, draft r7 §6 S-PART): the main address is listed as soon as
+        // ONE of its four fields is filled, so CRM may answer a "primary" address with a city and nothing else. The proxy then answers country /
+        // district / addressLine null; the form fills what it got, leaves the country to the reader and refuses the save until one is chosen.
+        it('G-1 S-PART: a main address with a city only — the city with its code, the country left to the reader, no save until it is chosen', async () => {
+            const cityOnly = shipTo([Object.assign({}, PRIMARY, { isDefault: true, country: null, district: null, addressLine: null })], 'primary');
+            const { fetchMock, configs } = await bootForm({ lookup: true, shipTo: true }, service({ 'customer-ship-to': () => reply(cityOnly) }));
+            await pick(configs);
+            expect(val('CustomerRef')).toBe(ACCOUNT);
+            expect(val('CustomerAddressId')).toBe('primary');
+            expect(val('ShipToCountry')).toBe('');
+            expect(val('ShipToCity')).toBe('İstanbul');
+            expect(val('ShipToCityRef')).toBe('ist');
+            expect(val('ShipToDistrict')).toBe('');
+            expect(val('ShipToDistrictRef')).toBe('');
+            expect(val('ShipToLine1')).toBe('');
+            expect(text('ShipToCityHint')).toBe('');
+
+            await addLine();
+            await save();
+            expect(posts(fetchMock, '/create')).toEqual([]);
+            expect(text('ShipToError')).toBe(WORDS.ValidationShipTo);
+
+            choose('ShipToCountry', 'tr');
+            await save();
+            const [body] = posts(fetchMock, '/create');
+            expect(body.customerRef).toBe(ACCOUNT);
+            expect(body.customerAddressId).toBe('primary');
+            expect(body.shipTo).toMatchObject({ name: 'Ada Hastanesi A.Ş.', country: 'tr', city: 'İstanbul', cityRef: 'ist', district: null, districtRef: null, line1: null });
+        });
+
         it('a city / district name changed by hand sends no code (the name and the code never disagree)', async () => {
             const { fetchMock, configs } = await bootForm({ lookup: true, shipTo: true });
             await pick(configs);
