@@ -6,7 +6,7 @@ Artifact/ArtifactData aracı bu ortamda yok; kullanıcının verdiği claude.ai 
 
 ## Güncel odak
 
-- **Test:** R4 REWORK/0 çift; R5 IN_PROGRESS/V runtime engeli1. SDK destekWP PLANNED; command07/v1.3 tam diyalog+geçmişsizHIGH04 incelemesine teslim edildi. Finitefileinputmatrix/3guardcontrol kapanışı sonuç bekliyor. NormalPQG/phaseGO/GET/A/SDKexec yok; sourcepack0 yalnız üretim. Kayıt: `docs/records/audits/2026-12/pvg-acl-neg-r5-01/SDK-ACQUISITION-REVIEWS-START-04.md`.
+- **Test:** R4 REWORK/0 çift; R5 IN_PROGRESS/V runtime engeli1. SDK destekWP PLANNED; command07/v1.3 iki inceleme UYGUN0/Root teknik benimsemesi. Operatör taşıma ön kontrolü Win32 206: 70KB inline komut başlatılamıyor; SDKmain/A/GET0. Aynı gövdenin bounded inline aktarım onarımı08 hazırlanıyor; normalPQG/phaseGO yok. Kayıt: `docs/records/audits/2026-12/pvg-acl-neg-r5-01/SDK-ACQUISITION-CT-ADOPTION-04.md`.
 
 - **Belge:** S-86 üreticisinin gerçek require kapısı 0; normal v1.1 prompt kapısı keşif aracının CRLF/Git-LF kaynak hash farkını reddetti. Orijinal Git baytlarıyla dış kopyadan yeni keşif ve üretim araç-sürüm denetimi yapıldı, yöntem bağımsız UYGUN. v1.2 normal kapısı 0; ilk üretici teslimi statik incelemede reddedildi; R1 yalnız aynı PS1 düzeltmesidir. Kayıt: `docs/records/audits/2026-11/pvg-s86-dispatch-01/DOR-UPDATE-02.md`.
 
