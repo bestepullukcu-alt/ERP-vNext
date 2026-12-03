@@ -130,12 +130,28 @@ public sealed class ProcurementModuleManifestsTests
         // List page: JS row actions (minus quickView) + the bulk bar's Key (always "delete" → BULKDELETE) + Razor buttons
         // on the list view (the Contracts clause library's "Add clause").
         var script = File.ReadAllText(Path.Combine(WebRoot, "wwwroot", "assets", "js", "Procurement", name, "index.js"));
-        var rowKeys = Regex.Matches(script, @"key:\s*'(?<key>\w+)'").Select(m => m.Groups["key"].Value)
+        // Server-mode filter specs ({ id: 'filterX', key: '<query parameter>', kind: … }, WP-PROC-COMMON-01 DL-4) are not row actions.
+        var rowKeys = Regex.Matches(script, @"(?<!id:\s*'filter\w*',\s*)key:\s*'(?<key>\w+)'").Select(m => m.Groups["key"].Value)
             .Where(k => k != "quickView").Distinct().ToList();
         Assert.All(rowKeys, k => Assert.True(ListActionOfKey.ContainsKey(k), $"{name} renders row action '{k}' with no manifest mapping"));
         var listExpected = rowKeys.Select(k => ListActionOfKey[k]).ToHashSet(StringComparer.Ordinal);
         var index = File.ReadAllText(Path.Combine(views, "Index.cshtml"));
-        Assert.Contains("Key = \"delete\"", index);
+        // X-4 (owner decision, WP-PROC-COMMON-01 DL-4 / MOD-0143 DL-5): the invoice-match exception queue draws no selection
+        // and no bulk bar, while the bulk-delete endpoint and its permission stay unchanged - so InvoiceMatch is the one list
+        // whose BULKDELETE manifest action has no drawn button. Every other list must still draw the bulk bar's delete.
+        // X-4 / Q-1 also removes the queue's row Delete, while the delete endpoint and its permission stay - so the
+        // manifest's row DELETE is the second action of this list with no drawn button, and the script must not draw it.
+        if (name == "InvoiceMatch")
+        {
+            Assert.DoesNotContain("Key = \"delete\"", index);
+            Assert.Contains("No bulk action bar", index);
+            Assert.DoesNotContain("delete", rowKeys);
+            listExpected.Add("DELETE");
+        }
+        else
+        {
+            Assert.Contains("Key = \"delete\"", index);
+        }
         listExpected.Add("BULKDELETE");
         if (File.Exists(Path.Combine(views, "_ClauseLibrary.cshtml"))
             && File.ReadAllText(Path.Combine(views, "_ClauseLibrary.cshtml")).Contains("Perms.Has(\"procurement.clauses.create\")", StringComparison.Ordinal))
