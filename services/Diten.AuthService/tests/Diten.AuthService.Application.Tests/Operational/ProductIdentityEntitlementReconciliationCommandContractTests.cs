@@ -128,13 +128,35 @@ public sealed class ProductIdentityEntitlementReconciliationCommandContractTests
             .GroupBy(row => row, StringComparer.Ordinal).Select(group => group.Key + "|" + group.Count())
             .Order(StringComparer.Ordinal).ToArray();
         var expected = (FrozenWriterCalls + "\n" + OwnerCorrection20261014WriterCalls + "\n" + OwnerCorrection20261014B1WriterCalls + "\n" + OwnerCorrection20261014TenantAdminWriterCalls + "\n" + OwnerCorrection20261015AdminBootstrapWriterCalls + "\n" + OwnerCorrection20261020Q358CleanupWriterCalls + "\n" + ApprovedOperationalWriterCalls + "\n" + ApprovedBookkeepingWriterCalls
-            + "\n" + ApprovedDeclaredServiceClientWriterCalls + "\n" + OwnerCorrection20261114SupplierBindingWriterCalls).Split('\n', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries)
+            + "\n" + ApprovedDeclaredServiceClientWriterCalls + "\n" + PackCorrectionFu31DepotWriterCalls + "\n" + OwnerCorrection20261114SupplierBindingWriterCalls).Split('\n', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries)
             .Order(StringComparer.Ordinal).ToArray();
         var unclassified = actual.Where(row => row.Contains("|UNCLASSIFIED|", StringComparison.Ordinal)).ToArray();
         Assert.True(unclassified.Length == 0, "UNCLASSIFIED writer calls (bind their receiver or fix the call):\n" + string.Join('\n', unclassified));
         Assert.True(expected.SequenceEqual(actual, StringComparer.Ordinal),
             "Closed inventory changed; do not regenerate without owner correction.\nADDED:\n" + string.Join('\n', actual.Except(expected, StringComparer.Ordinal)) +
             "\nREMOVED:\n" + string.Join('\n', expected.Except(actual, StringComparer.Ordinal)));
+    }
+
+    // MOD-0018-FU31 AC-27 (i) (K-1 condition 3, no user assignment): the entitlement sync and the depot profile hold NO
+    // user-role writer call — zero UserRole / IUserRoleRepository rows. Sabotage: an IUserRoleRepository field with an
+    // AssignAsync call in the sync service → this test, the constructor reflection test and the closed inventory are red.
+    [Fact]
+    public void FU31_AC27_the_entitlement_sync_and_the_depot_profile_have_no_user_role_writer()
+    {
+        var root = new DirectoryInfo(AppContext.BaseDirectory);
+        while (!File.Exists(Path.Combine(root.FullName, "AGENTS.md"))) root = root.Parent ?? throw new InvalidOperationException("Checkout required");
+        foreach (var relative in new[]
+                 {
+                     "services/Diten.AuthService/src/Diten.AuthService.Application/Common/Services/EntitlementPermissionSyncService.cs",
+                     "services/Diten.AuthService/src/Diten.AuthService.Application/Common/Services/PutawayPickingPackingEntitlementGrantProfile.cs"
+                 })
+        {
+            var source = File.ReadAllText(Path.Combine(root.FullName, relative));
+            var calls = AuthorityCalls(relative, source);
+            Assert.DoesNotContain(calls, call => call.Contains("|UserRole|", StringComparison.Ordinal)
+                                                 || call.Contains("IUserRoleRepository", StringComparison.Ordinal));
+            Assert.DoesNotContain("IUserRoleRepository", source, StringComparison.Ordinal);
+        }
     }
 
     [Theory]
@@ -395,6 +417,18 @@ public sealed class ProductIdentityEntitlementReconciliationCommandContractTests
     services/Diten.AuthService/src/Diten.AuthService.Application/Features/ESignReauth/ESignReauthHandlers.cs|IUserRepository|_users.RecordLoginOutcomeAsync|1
     services/Diten.AuthService/src/Diten.AuthService.Application/Features/ESignReauth/ESignReauthHandlers.cs|IUserRepository|_users.TryClaimSignInAsync|1
     """;
+    // MOD-0018-FU31 DL-1 (pack Repo Scope "yazıcı envanteri"; Runtime Constraints "Mimari sabit testler"), measured at code
+    // time on 603802760: the depot profile path of EntitlementPermissionSyncService adds ONE insert call site (the depot plan:
+    // AssignAsync 2 → 3), ONE hard delete with an answer (TryRemoveByIdAsync, write-ahead recorded, K-B) and ONE system-role
+    // creation that says whether it created the role (CreateSystemRoleIfMissingAsync, K-1 conditions 4–5); the Mongo
+    // repository's new TryRemoveByIdAsync is its third DeleteOneAsync (2 → 3). The audit calls (RecordOnceAsync on the
+    // non-authority recorder, IAuthAuditService.WriteOnceAsync / ExistsAsync / ListByEventAsync) are not counted by design.
+    private const string PackCorrectionFu31DepotWriterCalls = """
+    services/Diten.AuthService/src/Diten.AuthService.Application/Common/Services/EntitlementPermissionSyncService.cs|IRolePermissionRepository|_rolePermissions.AssignAsync|3
+    services/Diten.AuthService/src/Diten.AuthService.Application/Common/Services/EntitlementPermissionSyncService.cs|IRolePermissionRepository|_rolePermissions.TryRemoveByIdAsync|1
+    services/Diten.AuthService/src/Diten.AuthService.Application/Common/Services/EntitlementPermissionSyncService.cs|IRoleRepository|_roles.CreateSystemRoleIfMissingAsync|1
+    services/Diten.AuthService/src/Diten.AuthService.Persistence/Repositories/RolePermissionRepository.cs|RolePermission|Collection.DeleteOneAsync|3
+    """;
     private const string FrozenWriterCalls = """
     services/Diten.AuthService/src/Diten.AuthService.Api/Controllers/InternalEventsController.cs|AdminPasswordReset|AdminPasswordReset.ResetAsync|1
     services/Diten.AuthService/src/Diten.AuthService.Api/Controllers/InternalEventsController.cs|IIntegrationEventInboxRepository|_inboxRepository.TryInsertAsync|1
@@ -414,7 +448,6 @@ public sealed class ProductIdentityEntitlementReconciliationCommandContractTests
     services/Diten.AuthService/src/Diten.AuthService.Api/Controllers/PlatformAuthController.cs|IUserRepository|_userRepository.CreateAsync|1
     services/Diten.AuthService/src/Diten.AuthService.Api/Controllers/PlatformAuthController.cs|IUserRepository|_userRepository.SetPasswordResetTokenAsync|1
     services/Diten.AuthService/src/Diten.AuthService.Api/Controllers/PlatformAuthController.cs|IUserRepository|_userRepository.TryWriteChangesAsync|3
-    services/Diten.AuthService/src/Diten.AuthService.Application/Common/Services/EntitlementPermissionSyncService.cs|IRolePermissionRepository|_rolePermissions.AssignAsync|2
     services/Diten.AuthService/src/Diten.AuthService.Application/Common/Services/EntitlementPermissionSyncService.cs|IRolePermissionRepository|_rolePermissions.RemoveByIdAsync|2
     services/Diten.AuthService/src/Diten.AuthService.Application/Common/Services/EntitlementPermissionSyncService.cs|IRoleRepository|_roles.UpsertSystemRoleAsync|1
     services/Diten.AuthService/src/Diten.AuthService.Application/Common/Services/FullCatalogPermissionGrantService.cs|IRolePermissionRepository|_rolePermissionRepository.AssignAsync|1
@@ -504,7 +537,6 @@ public sealed class ProductIdentityEntitlementReconciliationCommandContractTests
     services/Diten.AuthService/src/Diten.AuthService.Persistence/Repositories/RepositoryBase.cs|TEntity|Collection.UpdateOneAsync|1
     services/Diten.AuthService/src/Diten.AuthService.Persistence/Repositories/RoleAssignmentVersionRepository.cs|RoleAssignmentVersionDocument|_collection.FindOneAndUpdateAsync|1
     services/Diten.AuthService/src/Diten.AuthService.Persistence/Repositories/RolePermissionRepository.cs|RolePermission|Collection.DeleteManyAsync|1
-    services/Diten.AuthService/src/Diten.AuthService.Persistence/Repositories/RolePermissionRepository.cs|RolePermission|Collection.DeleteOneAsync|2
     services/Diten.AuthService/src/Diten.AuthService.Persistence/Repositories/UserRepository.cs|User|Collection.FindOneAndUpdateAsync|1
     services/Diten.AuthService/src/Diten.AuthService.Persistence/Repositories/UserRepository.cs|User|Collection.UpdateOneAsync|6
     services/Diten.AuthService/src/Diten.AuthService.Persistence/Repositories/UserRoleRepository.cs|UserRole|Collection.DeleteManyAsync|1

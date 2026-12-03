@@ -154,7 +154,11 @@
             ["SuperAdmin"] = SharedLocalizer["RoleName_SuperAdmin"].Value,
             ["Admin"] = SharedLocalizer["RoleName_Admin"].Value,
             ["Viewer"] = SharedLocalizer["RoleName_Viewer"].Value,
-            ["ReadOnly"] = SharedLocalizer["RoleName_ReadOnly"].Value
+            ["ReadOnly"] = SharedLocalizer["RoleName_ReadOnly"].Value,
+            // MOD-0018-FU31 — the three depot system roles (PutawayPickingPackingEntitlementGrantProfile.DedicatedRoles).
+            ["WarehouseSupervisor"] = SharedLocalizer["RoleName_WarehouseSupervisor"].Value,
+            ["ShippingPlanner"] = SharedLocalizer["RoleName_ShippingPlanner"].Value,
+            ["WarehouseOperator"] = SharedLocalizer["RoleName_WarehouseOperator"].Value
         },
         // FEAT-ROLEPERMS-LABEL-DERIVE — action-verb dictionary (keyed by the raw permission ACTION segment) that the
         // frontend uses to derive each Role Permissions row label from the permission KEY ("{Verb} · {Entity}"),
@@ -267,6 +271,7 @@
             ["post"] = Localizer["ActionVerb_Post"].Value,
             ["recall"] = Localizer["ActionVerb_Recall"].Value,
             ["recount"] = Localizer["ActionVerb_Recount"].Value,
+            ["record-depot-response"] = Localizer["ActionVerb_RecordDepotResponse"].Value,
             ["release"] = Localizer["ActionVerb_Release"].Value,
             ["reopen"] = Localizer["ActionVerb_Reopen"].Value,
             ["replace"] = Localizer["ActionVerb_Replace"].Value,
@@ -276,6 +281,7 @@
             ["reserve"] = Localizer["ActionVerb_Reserve"].Value,
             ["resolve"] = Localizer["ActionVerb_Resolve"].Value,
             ["retire"] = Localizer["ActionVerb_Retire"].Value,
+            ["retry-transmission"] = Localizer["ActionVerb_RetryTransmission"].Value,
             ["rollback"] = Localizer["ActionVerb_Rollback"].Value,
             ["route"] = Localizer["ActionVerb_Route"].Value,
             ["series-manage"] = Localizer["ActionVerb_SeriesManage"].Value,

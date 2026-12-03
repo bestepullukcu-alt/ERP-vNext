@@ -6,6 +6,7 @@ using MediatR;
 using ClauseRefEntity = Diten.ProcurementService.Domain.Entities.ClauseRef;
 using ContractEntity = Diten.ProcurementService.Domain.Entities.Contract;
 using ContractStatusEnum = Diten.ProcurementService.Domain.Entities.ContractStatus;
+using SupplierTransactionGuard = Diten.ProcurementService.Application.Features.Supplier.SupplierTransactionGuard;
 
 namespace Diten.ProcurementService.Application.Features.Contract.Handlers.CommandHandlers;
 
@@ -62,6 +63,12 @@ public sealed class CreateContractHandler : IRequestHandler<CreateContractComman
         if (supplier is null)
         {
             return Response<ContractDto>.Fail("UNKNOWN_REFERENCE", 404);
+        }
+
+        // ── MOD-0140 DL-6: ilişkisi Active olmayan tedarikçiye yeni işlem yok → 422 (kural tek yerde) ──
+        if (SupplierTransactionGuard.RejectIfAnyNotTransactable<ContractDto>([supplier]) is { } notTransactable)
+        {
+            return notTransactable;
         }
 
         // ── SOURCING award/rfx (0145) consume — verilirse fail-closed: bilinmeyen rfx → 404 UNKNOWN_REFERENCE ──

@@ -21,6 +21,7 @@ public sealed class RecordCodeTypeCatalogTests
     /// catalogue entry comes with a later slice. Each row names that slice; the test turns red when the rule row is gone or the catalogue
     /// gains the type, so the row is removed then. CNT (MOD-0181 count number): MOD-0178's temporary counter (Q-7 = B) until MOD-0040-FU02
     /// DL-8 (owner decision 2026-11-10, option a).
+    /// ORD (RCS-001 §3, MOD-0168, kullanıcı onayı 2026-10-20): ortak üretici gelene kadar CRM kendi sayacıyla üretir; FU-0040-FU02-ORD ile kalkar.
     /// </summary>
     private static readonly IReadOnlyDictionary<string, string> RuleAheadOfCatalogue = new Dictionary<string, string>(StringComparer.Ordinal)
     {
@@ -33,6 +34,7 @@ public sealed class RecordCodeTypeCatalogTests
         ["PCK"] = "MOD-0040-FU02 DL-8",
         ["OUT"] = "MOD-0040-FU02 DL-8",
         ["PKG"] = "MOD-0040-FU02 DL-8",
+        ["ORD"] = "FU-0040-FU02-ORD",
     };
 
     [Fact]
@@ -67,6 +69,7 @@ public sealed class RecordCodeTypeCatalogTests
     [InlineData("PFL")]
     [InlineData("PUT")]
     [InlineData("CTR")]
+    [InlineData("ORD")]
     [InlineData("XYZ")]
     public void AC14_kalsin_ikisi_de_old_and_unknown_types_are_not_in_the_catalogue(string recordType) =>
         Assert.False(RecordCodeTypeCatalog.TryGet(recordType, out _));

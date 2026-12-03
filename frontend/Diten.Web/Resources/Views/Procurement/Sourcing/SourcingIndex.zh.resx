@@ -67,4 +67,9 @@
   <data name="AwardedBidPlaceholder" xml:space="preserve"><value>选择中标报价</value></data>
   <data name="AwardRationale" xml:space="preserve"><value>理由</value></data>
   <data name="AwardRationalePlaceholder" xml:space="preserve"><value>例如：最低总拥有成本</value></data>
+  <data name="ErrorInvalidState" xml:space="preserve"><value>RFx 活动当前状态下不允许执行此操作。</value></data>
+  <data name="ErrorNotFound" xml:space="preserve"><value>找不到 RFx 活动或报价。</value></data>
+  <data name="ErrorUnknownReference" xml:space="preserve"><value>找不到供应商或项目。</value></data>
+  <data name="ErrorValidationFailed" xml:space="preserve"><value>提交的信息不完整或包含无效值。请检查字段后重试。</value></data>
+  <data name="ErrorSupplierNotTransactable" xml:space="preserve"><value>该供应商在本公司已停止交易。请在供应商记录中检查其状态。</value></data>
 </root>

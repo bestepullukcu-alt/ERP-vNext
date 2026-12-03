@@ -181,6 +181,12 @@ MIGRATE_HANDLER = PI_FEATURE + "Handlers/CommandHandlers/MigrateFinishedGoodGtin
 STOCK_HANDLERS = f"{APPF}/ProductItemSkuMaster/StockBehaviour/StockBehaviourHandlers.cs"
 CANCEL_FG_HANDLER = f"{APPF}/ProductItemSkuMaster/Lifecycle/Handlers/CommandHandlers/CancelFinishedGoodDraftHandler.cs"
 CANCEL_LSKU_HANDLER = f"{APPF}/ProductItemSkuMaster/Lifecycle/Handlers/CommandHandlers/CancelLskuDraftHandler.cs"
+# paket §15 denetim tablosu (satır 303–304, AC-9): bu üç komut "değişir" — ek alan için yalnız IAuditDetailsProvider; §21 N-7 dosya listesinde eksikti (talimat v1.6, işçi durma bildirimi 2026-12-02)
+STOCK_MODELS = f"{APPF}/ProductItemSkuMaster/StockBehaviour/StockBehaviourModels.cs"
+CANCEL_FG_MODELS = f"{APPF}/ProductItemSkuMaster/Lifecycle/FinishedGoodDraftCancellationModels.cs"
+CANCEL_LSKU_COMMAND = f"{APPF}/ProductItemSkuMaster/Lifecycle/Commands/CancelLskuDraftCommand.cs"
+# var olan bekçi MdmDocumentClassMapsTests.Every_document_type_the_repositories_store_is_covered: kalıcı kök türleri tek kayıtta — yalnız Roots listesine ProductIdentifier ve Gs1CompanyPrefix (talimat v1.7, işçi durma bildirimi 2026-12-02)
+CLASS_MAPS = "services/Diten.MdmService/src/Diten.MdmService.Persistence/Configurations/MdmDocumentClassMaps.cs"
 PM_CONTRACT = f"{APPF}/ProductMaster/ProductMasterContract.cs"
 INITIALIZER = f"{API}/Services/ProductIdentifiers/ProductIdentifierIndexInitializer.cs"
 RUNNER = f"{API}/Services/ProductIdentifiers/ProductIdentifierMigrationRunner.cs"
@@ -207,6 +213,7 @@ ALLOWED_FILES = frozenset({
     f"{DOM}/Repositories/IProductIdentifierRepository.cs", f"{DOM}/Repositories/IGs1CompanyPrefixRepository.cs",
     GS1_RULES, PI_REPO, GS1_REPO, FG_REPO, LSKU_REPO, PSB_REPO, READ_STORE,
     STOCK_HANDLERS, CANCEL_FG_HANDLER, CANCEL_LSKU_HANDLER, PM_CONTRACT,
+    STOCK_MODELS, CANCEL_FG_MODELS, CANCEL_LSKU_COMMAND, CLASS_MAPS,
     f"{API}/Controllers/ProductIdentifiersController.cs", f"{API}/Controllers/Gs1CompanyPrefixesController.cs",
     f"{API}/Controllers/ProductMasterController.cs", INITIALIZER, RUNNER, f"{API}/Program.cs",
     f"{APP_T}/Gs1RulesTests.cs", f"{APP_T}/FinishedGoodGtinRegistryTransactionTests.cs",

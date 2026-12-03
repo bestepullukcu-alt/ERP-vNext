@@ -568,6 +568,12 @@
   <data name="RoleName_Admin" xml:space="preserve"><value>Yönetici</value></data>
   <data name="RoleName_Viewer" xml:space="preserve"><value>İzleyici</value></data>
   <data name="RoleName_ReadOnly" xml:space="preserve"><value>Salt Okunur</value></data>
+  <data name="RoleName_WarehouseSupervisor" xml:space="preserve"><value>Depo Sorumlusu</value></data>
+  <data name="RoleName_ShippingPlanner" xml:space="preserve"><value>Sevkiyat Planlayıcısı</value></data>
+  <data name="RoleName_WarehouseOperator" xml:space="preserve"><value>Depo Operatörü</value></data>
+  <data name="RoleDescription_WarehouseSupervisor" xml:space="preserve"><value>Bütün depo görevlerini, lokasyon rollerini, outbound sevkiyatları ve kolileri yönetir; bütünlük hatalarını uzlaştırır.</value></data>
+  <data name="RoleDescription_ShippingPlanner" xml:space="preserve"><value>Outbound sevkiyatları planlar ve sevke hazırlar, kolileri okur; alıcı adresini görür.</value></data>
+  <data name="RoleDescription_WarehouseOperator" xml:space="preserve"><value>Yerleştirme ve toplama görevlerini onaylar, koli hazırlar; alıcı adresini görmez.</value></data>
   <data name="WorkCenterNextMenu" xml:space="preserve">
     <value>Görev Merkezi (Yeni)</value>
   </data>
@@ -916,6 +922,7 @@
   <data name="Perm.Entity.ELIGIBILITY" xml:space="preserve"><value>Uygunluk</value></data>
   <data name="Perm.Entity.MASTER" xml:space="preserve"><value>Ana Kayıt</value></data>
   <data name="Perm.Entity.VISITFREQUENCYPOLICY" xml:space="preserve"><value>Ziyaret Sıklığı Politikası</value></data>
+  <data name="Perm.Entity.ACCOUNTSHIPTO" xml:space="preserve"><value>Hesap Sevkiyat Adresi</value></data>
   <data name="Perm.Entity.CASES" xml:space="preserve"><value>Vakalar</value></data>
   <data name="Perm.Entity.CONSUMPTIONS" xml:space="preserve"><value>Tüketim Beyanları</value></data>
   <data name="Perm.Entity.DASHBOARD" xml:space="preserve"><value>Panel</value></data>
@@ -1225,6 +1232,51 @@
   <data name="Nav.Page.CRMDOCTORINSIGHTTHRESHOLDS" xml:space="preserve">
     <value>Potansiyel Eşikleri</value>
   </data>
+  <data name="Nav.Page.CRMVISITQRCODES" xml:space="preserve">
+    <value>Ziyaret QR Kodları</value>
+  </data>
+  <data name="Nav.Page.CRMVISITEVIDENCEFLAGS" xml:space="preserve">
+    <value>Ziyaret Kanıt İşaretleri</value>
+  </data>
+  <data name="Nav.Page.CRMVISITNOTIFICATIONS" xml:space="preserve">
+    <value>Gönderilen Ziyaret E-postaları</value>
+  </data>
+  <data name="Nav.Page.PREORDERS" xml:space="preserve">
+    <value>Ön Siparişler</value>
+  </data>
+  <data name="Nav.Page.PREORDERSETTINGS" xml:space="preserve">
+    <value>Ön Sipariş Ayarları</value>
+  </data>
+  <data name="Nav.Page.COMPREORDERFORM" xml:space="preserve">
+    <value>Ön Sipariş</value>
+  </data>
+  <data name="Nav.Page.COMPREORDERAPPROVE" xml:space="preserve">
+    <value>Ön Sipariş Onayı</value>
+  </data>
+  <data name="Nav.Page.COMMERCIALPRICING" xml:space="preserve">
+    <value>Fiyat Listeleri ve Kurallar</value>
+  </data>
+  <data name="Nav.Page.COMPRICELISTFORM" xml:space="preserve">
+    <value>Fiyat Listesi</value>
+  </data>
+  <data name="Nav.Page.COMPRICELISTIMPORT" xml:space="preserve">
+    <value>Fiyat Listesi İçe Aktarma</value>
+  </data>
+  <data name="Nav.Page.COMPRICINGRULELIST" xml:space="preserve">
+    <value>MF-İskonto Kuralları</value>
+  </data>
+  <data name="Nav.Page.COMPRICINGRULEFORM" xml:space="preserve">
+    <value>MF-İskonto Kuralı</value>
+  </data>
+  <data name="Nav.Page.COMPRICINGTRIAL" xml:space="preserve">
+    <value>Kural Deneme</value>
+  </data>
+  <data name="Nav.Page.COMPRICINGHISTORY" xml:space="preserve">
+    <value>Fiyat Değişiklik Geçmişi</value>
+  </data>
+  <data name="Nav.Page.COMFXRATELIST" xml:space="preserve">
+    <value>Kurlar</value>
+  </data>
   <data name="Nav.Domain.MANUFACTURING" xml:space="preserve"><value>Üretim</value></data>
   <data name="Nav.Module.BOMROUTINGS" xml:space="preserve"><value>Reçete ve Rotalar</value></data>
   <data name="Nav.Page.BOMS" xml:space="preserve"><value>Ürün Reçeteleri</value></data>
@@ -1352,6 +1404,21 @@
   </data>
   <data name="Perm.Entity.WAVESSETTINGS" xml:space="preserve">
     <value>Dalga Ayarları</value>
+  </data>
+  <data name="Perm.Entity.FXRATES" xml:space="preserve">
+    <value>Döviz Kurları</value>
+  </data>
+  <data name="Perm.Entity.PRICELISTS" xml:space="preserve">
+    <value>Fiyat Listeleri</value>
+  </data>
+  <data name="Perm.Entity.PRICINGRULES" xml:space="preserve">
+    <value>Fiyatlandırma Kuralları</value>
+  </data>
+  <data name="Perm.Entity.VISITNOTIFICATIONS" xml:space="preserve">
+    <value>Ziyaret E-postaları</value>
+  </data>
+  <data name="Perm.Entity.VISITNOTIFICATIONSSETTINGS" xml:space="preserve">
+    <value>Ziyaret E-posta Ayarları</value>
   </data>
   <data name="Perm.Entity.WAVESKPIS" xml:space="preserve">
     <value>Dalga Performansı</value>

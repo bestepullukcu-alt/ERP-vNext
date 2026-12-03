@@ -7,7 +7,7 @@ info:
     Sözleşme + clause library + clause deviation + approval. Award (MOD-0145) veya
     supplier (MOD-0140) bağlanabilir; evidence/retention MOD-0029/0031 üzerinden (binary burada tutulmaz).
     Tenant + Legal-Entity scoped; server-resolved. Parasal alanlar Decimal (string); float YASAK.
-  version: 1.1.0                    # 1.0.0 → 1.1.0: pack §14 update/terminate/delete/bulk-delete folded in (additive; existing ops unchanged)
+  version: 1.2.0                    # 1.1.0 → 1.2.0 (WP-PROC-COMMON-01 DL-4 = MOD-0144 DL-5): listContracts server mode + statuses, exportContracts (additive; existing ops unchanged)
   x-status: FROZEN                  # frozen 2026-09-23 (CT A2); implementation-accurate, additive-only sonrası genişletilir
   x-owner: MOD-0144
   x-authored-by: control-tower
@@ -44,6 +44,12 @@ paths:
         - { name: supplierId, in: query, required: false, schema: { type: string } }
         - { name: status, in: query, required: false, schema: { $ref: '#/components/schemas/ContractStatus' } }
         - { name: cursor, in: query, required: false, schema: { type: string } }
+        - { name: start, in: query, required: false, description: "(DL-4) server mode: first row (0-based). With start or length the answer is { items, total, filteredTotal } (no nextCursor); together with cursor → 400 VALIDATION_FAILED", schema: { type: integer, minimum: 0 } }
+        - { name: length, in: query, required: false, description: "(DL-4) server mode: page size 1…500; outside → 400 VALIDATION_FAILED", schema: { type: integer, minimum: 1, maximum: 500 } }
+        - { name: search, in: query, required: false, description: "(DL-4) server mode: case-insensitive plain-text search (not a pattern)", schema: { type: string } }
+        - { name: orderBy, in: query, required: false, description: "(DL-4) server mode: sort key; any other value → 400 VALIDATION_FAILED", schema: { type: string, enum: [contractId, supplierId, title, status, effectiveFrom] } }
+        - { name: orderDir, in: query, required: false, description: "(DL-4) server mode: sort direction; any other value → 400", schema: { type: string, enum: [asc, desc] } }
+        - { name: statuses, in: query, required: false, style: form, explode: true, description: "(DL-4) repeated status filter (multi-select); with status → 400", schema: { type: array, items: { $ref: '#/components/schemas/ContractStatus' } } }
       responses:
         '200':
           description: Sözleşme sayfası
@@ -55,6 +61,27 @@ paths:
                   items: { type: array, items: { $ref: '#/components/schemas/Contract' } }
                   nextCursor: { type: string, nullable: true }
                   contractVersion: { type: string }
+                  total: { type: integer, description: "(DL-4, server mode only) every live record of the caller's tenant + company" }
+                  filteredTotal: { type: integer, description: "(DL-4, server mode only) the same after filters and search" }
+        '400': { description: '(DL-4) VALIDATION_FAILED — server-mode rule broken (orderBy, orderDir, length, unknown filter value, single + repeated filter together, cursor + start/length)', content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } } }
+  /export:
+    get:
+      operationId: exportContracts
+      summary: "(DL-4) BL-452 — the list's own query; no clause texts, deviations or evidence"
+      parameters:
+        - { name: format, in: query, required: false, schema: { type: string, enum: [csv, xlsx], default: csv } }
+        - { name: columns, in: query, required: false, style: form, explode: true, description: "visible columns in screen order (repeated or comma-separated); none = all; any other key → 400 EXPORT_COLUMNS_INVALID", schema: { type: array, items: { type: string, enum: [contractId, supplierId, title, status, effectiveFrom] } } }
+        - { name: supplierId, in: query, required: false, schema: { type: string } }
+        - { name: status, in: query, required: false, schema: { $ref: '#/components/schemas/ContractStatus' } }
+        - { name: search, in: query, required: false, schema: { type: string } }
+        - { name: orderBy, in: query, required: false, schema: { type: string, enum: [contractId, supplierId, title, status, effectiveFrom] } }
+        - { name: orderDir, in: query, required: false, schema: { type: string, enum: [asc, desc] } }
+        - { name: statuses, in: query, required: false, style: form, explode: true, schema: { type: array, items: { $ref: '#/components/schemas/ContractStatus' } } }
+      responses:
+        '200': { description: "File: every matching row (max 50 000) of the caller's tenant + company, live records only; headers and values in the Accept-Language culture (en, tr, fr, es, zh, ar, ru; default en)", content: { text/csv: {}, application/vnd.openxmlformats-officedocument.spreadsheetml.sheet: {} } }
+        '400': { description: 'EXPORT_FORMAT_INVALID | EXPORT_COLUMNS_INVALID | VALIDATION_FAILED (the list rules)', content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } } }
+        '403': { description: 'read permission missing' }
+        '413': { description: 'EXPORT_TOO_LARGE — more than 50 000 matching rows; no file', content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } } }
   /{contractId}:
     get:
       operationId: getContract

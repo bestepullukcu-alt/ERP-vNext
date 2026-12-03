@@ -1,0 +1,23 @@
+{
+ "ref": "HEAD",
+ "allowed": 11,
+ "code_changed": [
+  "services/Diten.AuthService/src/Diten.AuthService.Application/Common/Interfaces/IRolePermissionRepository.cs",
+  "services/Diten.AuthService/src/Diten.AuthService.Application/Common/Services/EntitlementPermissionSyncService.cs",
+  "services/Diten.AuthService/src/Diten.AuthService.Domain/Authorization/BaselineGrantRetraction.cs",
+  "services/Diten.AuthService/src/Diten.AuthService.Domain/Authorization/Q10aViewerOutboundReadRetraction.cs",
+  "services/Diten.AuthService/src/Diten.AuthService.Infrastructure/Authorization/Q358ShipmentGrantRetractionHostedService.cs",
+  "services/Diten.AuthService/src/Diten.AuthService.Persistence/Repositories/RolePermissionRepository.cs",
+  "services/Diten.AuthService/src/Diten.AuthService.Persistence/Seed/Q358ShipmentGrantRetractionRunner.cs",
+  "services/Diten.AuthService/tests/Diten.AuthService.Application.Tests/Authorization/Q10aViewerOutboundReadRetractionTests.cs",
+  "services/Diten.AuthService/tests/Diten.AuthService.Application.Tests/Roles/EntitlementPermissionSyncServiceTests.cs"
+ ],
+ "changed_not_allowed": [],
+ "allowed_not_changed": [
+  "services/Diten.AuthService/tests/Diten.AuthService.Application.Tests/Authorization/G7SandopCapacityGrantRetractionTests.cs",
+  "services/Diten.AuthService/tests/Diten.AuthService.Application.Tests/Authorization/Q358ShipmentGrantRetractionTests.cs"
+ ],
+ "head": "db8682af00788b6c39e3d202dd66fde25ec0518b",
+ "base": "e2c008d09b9556267475e06632a56a4c1da646e4",
+ "diff_check_rc": 2
+}

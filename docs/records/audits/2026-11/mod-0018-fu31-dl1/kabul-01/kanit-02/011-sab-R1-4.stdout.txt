@@ -1,0 +1,34 @@
+{
+ "id": "R1-4",
+ "ac": "AC-10 (CT r1 m4, the narrowing uses the all-tenant delete)",
+ "anchors": [
+  {
+   "file": "services/Diten.AuthService/src/Diten.AuthService.Application/Common/Services/EntitlementPermissionSyncService.cs",
+   "anchor_count": 1
+  }
+ ],
+ "expect": [
+  "AC12_real_mongo"
+ ],
+ "red": {
+  "total": 1,
+  "executed": 1,
+  "passed": 0,
+  "failed": 1,
+  "notExecuted": 0,
+  "not_passed": [
+   "Diten.AuthService.Application.Tests.Roles.PutawayPickingPackingPermissionOnboardingMongoTests.AC12_real_mongo_reconciles_replays_narrows_keeps_manual_revokes_restores_and_isolates_tenants"
+  ],
+  "rc": 1
+ },
+ "green": {
+  "total": 1,
+  "executed": 1,
+  "passed": 1,
+  "failed": 0,
+  "notExecuted": 0,
+  "not_passed": [],
+  "rc": 0
+ },
+ "tree_clean_after_restore": true
+}

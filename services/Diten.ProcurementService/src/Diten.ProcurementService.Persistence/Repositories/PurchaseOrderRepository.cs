@@ -37,6 +37,28 @@ public sealed class PurchaseOrderRepository : IPurchaseOrderRepository
         return await _purchaseOrders.Find(filter).SortBy(x => x.PoId).ToListAsync(cancellationToken);
     }
 
+    /// <summary>WP-PROC-COMMON-01 DL-4 (MOD-0141 DL-5): server-mode page / export read over <see cref="TenantFilter"/>.</summary>
+    public Task<ServerListPage<PurchaseOrder>> ListPageAsync(PurchaseOrderListCriteria criteria, ServerListOrder order, ServerListWindow window,
+        CancellationToken cancellationToken = default)
+    {
+        var filter = ServerListMongo.Search<PurchaseOrder>(criteria.Search, nameof(PurchaseOrder.PoId), nameof(PurchaseOrder.SupplierId));
+        if (!string.IsNullOrWhiteSpace(criteria.SupplierId))
+            filter &= Builders<PurchaseOrder>.Filter.Eq(x => x.SupplierId, criteria.SupplierId);
+        if (criteria.Statuses.Count > 0)
+            filter &= Builders<PurchaseOrder>.Filter.In(x => x.Status, criteria.Statuses);
+
+        var element = order.Key switch
+        {
+            "poId" => "PoId",
+            "supplierId" => "SupplierId",
+            "status" => "Status",
+            "currency" => "Currency",
+            _ => throw new ArgumentOutOfRangeException(nameof(order), order.Key, "Not a PurchaseOrder list key.")
+        };
+        return ServerListMongo.PageAsync(_purchaseOrders, TenantFilter(), filter, ServerListMongo.Sort<PurchaseOrder>(element, order.Descending),
+            window, cancellationToken);
+    }
+
     public async Task<PurchaseOrder?> GetByIdAsync(Guid id, CancellationToken cancellationToken = default)
     {
         var filter = Builders<PurchaseOrder>.Filter.And(

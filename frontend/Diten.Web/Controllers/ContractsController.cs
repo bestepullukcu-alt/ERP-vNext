@@ -4,6 +4,7 @@ using System.Net.Http.Headers;
 using System.Net.Http.Json;
 using System.Text.Json;
 using Diten.Web.Models.Procurement.Contracts;
+using Diten.Web.Views.Procurement.Contracts;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Localization;
@@ -28,9 +29,23 @@ public sealed class ContractsController : Controller
     // (no JsonStringEnumConverter) → map ordinals to canonical contract names. Dates are contract date strings.
     private static readonly string[] StatusNames = ["Draft", "InReview", "Active", "Expired", "Terminated"];
 
+    // WP-PROC-COMMON-01 DL-1: Procurement error codes (Response.Fail) → page resource keys (ContractsIndex.*.resx).
+    // Codes are never shown raw; an unmapped code, a free-text validator message or a non-JSON body falls back to
+    // the shared GatewayError text, a 403 is AccessDenied and a transport failure never shows the exception message.
+    private static readonly Dictionary<string, string> ErrorCodeKeys = new(StringComparer.Ordinal)
+    {
+        ["INVALID_STATE"] = "ErrorInvalidState",
+        ["NOT_FOUND"] = "ErrorNotFound",
+        ["UNKNOWN_REFERENCE"] = "ErrorUnknownReference",
+        ["VALIDATION_FAILED"] = "ErrorValidationFailed",
+        ["DUPLICATE_CLAUSE"] = "ErrorDuplicateClause",
+        ["SUPPLIER_NOT_TRANSACTABLE"] = "ErrorSupplierNotTransactable"
+    };
+
     private readonly HttpClient _httpClient;
     private readonly string _gatewayUrl;
     private readonly IStringLocalizer<SharedResource> _sharedLocalizer;
+    private readonly IStringLocalizer<ContractsIndex> _localizer;
     private readonly ILogger<ContractsController> _logger;
     private readonly JsonSerializerOptions _jsonOptions = new(JsonSerializerDefaults.Web)
     {
@@ -41,12 +56,14 @@ public sealed class ContractsController : Controller
         HttpClient httpClient,
         IConfiguration configuration,
         IStringLocalizer<SharedResource> sharedLocalizer,
+        IStringLocalizer<ContractsIndex> localizer,
         ILogger<ContractsController> logger)
     {
         _httpClient = httpClient;
         _gatewayUrl = configuration["GatewayUrl"]
             ?? throw new InvalidOperationException("GatewayUrl configuration is required.");
         _sharedLocalizer = sharedLocalizer;
+        _localizer = localizer;
         _logger = logger;
     }
 
@@ -90,7 +107,7 @@ public sealed class ContractsController : Controller
         catch (Exception ex)
         {
             _logger.LogError(ex, "Contract create failed.");
-            AddGatewayErrorsToModelState(BuildExceptionErrors(ex));
+            ModelState.AddModelError(string.Empty, _sharedLocalizer["GatewayError"].Value);
         }
 
         return View($"{ViewRoot}/Create.cshtml", model);
@@ -153,7 +170,7 @@ public sealed class ContractsController : Controller
         catch (Exception ex)
         {
             _logger.LogError(ex, "Contract update failed for {ContractId}.", id);
-            AddGatewayErrorsToModelState(BuildExceptionErrors(ex));
+            ModelState.AddModelError(string.Empty, _sharedLocalizer["GatewayError"].Value);
         }
 
         return View($"{ViewRoot}/Edit.cshtml", model);
@@ -275,7 +292,7 @@ public sealed class ContractsController : Controller
         catch (Exception ex)
         {
             _logger.LogError(ex, "Contract lifecycle proxy failed for {Path}.", path);
-            return StatusCode(StatusCodes.Status502BadGateway, new { success = false, errors = new[] { ex.GetBaseException().Message } });
+            return StatusCode(StatusCodes.Status502BadGateway, new { success = false, errors = new[] { _sharedLocalizer["GatewayError"].Value } });
         }
     }
 
@@ -392,31 +409,26 @@ public sealed class ContractsController : Controller
             ModelState.AddModelError(string.Empty, error);
     }
 
-    private List<string> BuildExceptionErrors(Exception ex)
-    {
-        var message = ex.GetBaseException().Message;
-        if (string.IsNullOrWhiteSpace(message))
-            message = _sharedLocalizer["GatewayError"].Value;
-
-        return [message];
-    }
+    private string LocalizeErrorCode(string code) =>
+        ErrorCodeKeys.TryGetValue(code.Trim(), out var key) ? _localizer[key].Value : _sharedLocalizer["GatewayError"].Value;
 
     private async Task<List<string>> ExtractGatewayErrorsAsync(HttpResponseMessage response)
     {
         if (response.StatusCode == HttpStatusCode.Unauthorized)
             return [_sharedLocalizer["Unauthorized"].Value];
+        if (response.StatusCode == HttpStatusCode.Forbidden)
+            return [_sharedLocalizer["AccessDenied"].Value];
 
         try
         {
             var payload = await response.Content.ReadFromJsonAsync<GatewayResponse<object>>(_jsonOptions);
-            var errors = payload?.Errors?.Where(e => !string.IsNullOrWhiteSpace(e)).ToList();
+            var errors = payload?.Errors?.Where(e => !string.IsNullOrWhiteSpace(e)).Select(LocalizeErrorCode).Distinct().ToList();
             if (errors?.Count > 0)
                 return errors;
         }
         catch { }
 
-        var raw = await response.Content.ReadAsStringAsync();
-        return [string.IsNullOrWhiteSpace(raw) ? _sharedLocalizer["GatewayError"].Value : raw];
+        return [_sharedLocalizer["GatewayError"].Value];
     }
 
     private void SetIdempotencyKey()

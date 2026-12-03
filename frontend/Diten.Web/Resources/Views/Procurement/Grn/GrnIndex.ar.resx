@@ -62,4 +62,11 @@
   <data name="ActionReverse" xml:space="preserve"><value>عكس</value></data>
   <data name="ConfirmReverse" xml:space="preserve"><value>هل تريد عكس هذا الاستلام؟ سيتم ترحيل حركة مخزون عكسية.</value></data>
   <data name="ReverseSuccess" xml:space="preserve"><value>تم عكس الاستلام.</value></data>
+  <data name="ErrorConflict" xml:space="preserve"><value>تم تغيير السجل بواسطة عملية أخرى. أعد تحميل الصفحة وحاول مرة أخرى.</value></data>
+  <data name="ErrorInvalidState" xml:space="preserve"><value>هذا الإجراء غير مسموح به في الحالة الحالية لإيصال استلام البضائع.</value></data>
+  <data name="ErrorNotFound" xml:space="preserve"><value>تعذّر العثور على إيصال استلام البضائع.</value></data>
+  <data name="ErrorUnknownGrn" xml:space="preserve"><value>تعذّر العثور على إيصال استلام البضائع المشار إليه.</value></data>
+  <data name="ErrorUnknownItem" xml:space="preserve"><value>تعذّر العثور على أحد أصناف الاستلام في البيانات الرئيسية للمنتجات.</value></data>
+  <data name="ErrorUnknownPo" xml:space="preserve"><value>تعذّر العثور على أمر الشراء.</value></data>
+  <data name="ErrorValidationFailed" xml:space="preserve"><value>البيانات المرسلة غير مكتملة أو تحتوي على قيم غير صالحة. تحقق من الحقول وحاول مرة أخرى.</value></data>
 </root>
