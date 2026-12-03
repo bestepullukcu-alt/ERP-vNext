@@ -18,7 +18,7 @@ Kurallar çekirdek kart ve takım kartıdır (`.ees/cards/lane.md`, L…). Araç
    kişi "yine de" derse sür. Derleme ve bütün testlerden önce yeniden ölç.
 5. **Oku.** `brif` girdileri (belge adı, sürümü, SHA-256'sı; kimlik, risk, seviye ve efor önerisi, envanter satırı ve örnek
    görevler var mı, ilk iş, beklenen sonuç), `dal` girdisi, son okumadan beri yeni `cevap` ve `sürüm` girdileri, varsa
-   paket. Belgeyi brifteki SHA-256 ile bul (`inbox.md` IB4). Eski paketi ve belgeleri baştan sona okuma: künye, kapsam,
+   paket (`execution/domains/*/module-packs/<MOD kimliği>-*.md`). Belgeyi brifteki SHA-256 ile bul (`inbox.md` IB4). Eski paketi ve belgeleri baştan sona okuma: künye, kapsam,
    dilimler ve brifin andığı bölümler yeter; gerisi karşılaştırma tablosunu çıkaran yardımcınındır. Kayıtta
    `durdurma istendi` varsa kişiye söyle, onun sözüyle dur; `durduruldu`yu durduran kişi yazar (`ct.md` T34). Dilim başında da bak.
 6. **İlk mesaj** (≤12 satır): ilk cümle durum; ilk iş ve kişiden istenecekler, düz sözle; eksik envanter satırı, örnek
@@ -35,7 +35,10 @@ Kurallar çekirdek kart ve takım kartıdır (`.ees/cards/lane.md`, L…). Araç
 
 ## İş türüne göre fark
 - **sıfırdan:** paket aşamasıyla başlar.
-- **ek:** önce karşılaştırma tablosu (aşağıda); sonra eski pakete kısa ek paket (MP39).
+- **ek:** önce karşılaştırma tablosu (aşağıda); sonra eski pakete kısa ek paket (MP39). Brifin `kimlik` girdisi kapsamı
+  yazıyorsa kapsam ayrı durak olmaz: yazar, tablo çıkınca soru aşamasına o kapsamla başlar; tablo ve "kapsam brifteki gibi
+  alındı: <kapsam>; değiştirmek isterseniz yazın" satırı yazarın sorularıyla aynı mesajda gider. Kişi kapsamı değiştirirse
+  yazara bir kez yeniden sorulur. Paket onayı ayrıca ve açıkça istenir.
 - **yarım:** karşılaştırma tablosu + açık dal ve bekleyen onay taraması (`git branch -a` içinde modülü anan dallar;
   kayıtta cevapsız `onay bekliyor`); sonra eksik dilimler; dokunulan eski paket ek paket olur.
 - **küçük:** paket yok; modülün paketi `approved` ya da `ready-for-dev` mi, ölç. Küçük düzeltme sınırının (L27) ilk iki
@@ -44,20 +47,23 @@ Kurallar çekirdek kart ve takım kartıdır (`.ees/cards/lane.md`, L…). Araç
   denetim aynen, denetçinin kapsam satırına yalnız belirti ya da paketin ilgili satırı girer (teşhis girmez).
 
 **Karşılaştırma tablosu** (var olan modülde ilk iş; salt okunur yardımcıya yaptırılır: Claude Code'da `Explore`, standart
-seviye, brifi tek satır: modül, paket yolu, onay kaydı, istenen sütunlar; yazma araçlı ajana değil): dilim · onay kapsamı · kodda var mı · testi var mı. İddianın
+seviye ve orta efor, brifi tek satır: modül, paket yolu, onay kaydı (paketin bugünkü SHA-256'sı onaydakiyle aynı mı), istenen sütunlar; yazma araçlı ajana değil): dilim · onay kapsamı · kodda var mı · testi var mı. İddianın
 dayandığı kayıt kimliğindeki kod ile güncel kod ayrı sütundur; denenmediyse "çalışma testi yapılmadı". Tablo karar
 değildir: yalnız onaylı kapsam kod sayılır, kalanı sahibe tek mesajda gider. Tablo sohbette durur, ek paket açılınca
 yazarın brifiyle karar dosyasına girer; özeti kayda. Her soru ayrı `soru` girdisidir; cevap aynen, sığmazsa `ct-record.md` "Sığmayan alıntı".
 
 ## Paket aşaması
-1. **Kimlik.** Ek paketin adını ve kısa adını takım seçer (kısa ad dal adının son parçası), yazarın brifine yazar.
+1. **Kimlik.** Ek paketin adını takım seçer; kısa adı `dal` girdisindeki dal adının son parçasıdır (yeniden seçilmez); ikisini yazarın brifine yazar.
    `python3 .antigravity/scripts/verify_module_id.py . --check-id <ID> --name "<ad>"`; ek pakette numarayı
    klasöre bakarak seç: `--check-id <ID>-FU<nn> --parent <ID> --name "<ad>"`. Sıfır dışı çıkış → dur.
 2. **Sorular, taslak, ön uygunluk.**
    - **Sorular:** yazarı (`ees-pack-author`; brif form §1) soru aşamasında başlat, brifin sonuna "ilk dilimi
      durduracak soru beşin içinde olsun" yaz; döndürdüğü en çok beş soruyu tek mesajda sor (soru biçiminin "tek soru"
-     kuralı burada geçmez). Öyle bir soru dışarıda kaldıysa yazara bir kez geri sor. İçerik sorusu kişinindir; kişi "öneri" derse önerilen seçenek geçer. Kayıt: tek
-     `soru` girdisi (soru sayısı), her cevap ayrı `cevap`: `S<n>: A (<seçeneğin adı>)`. Cevapları aynı ajana ilet, yeni ajan açma.
+     kuralı ve 12 satır sınırı burada geçmez). Yazarın "kodlamada doğabilecekler" listesi mesajın sonunda gösterilir:
+     "itirazınız yoksa öneri olarak yazılır". Yazar koddan ölçülecek bir şey isterse takım salt okunur ölçer, sonucu
+     mesajın başında söyler; başka modülün kodu çıkarsa dokunulmaz (XMC-001). Öyle bir soru dışarıda kaldıysa yazara bir kez geri sor. İçerik sorusu kişinindir; kişi "öneri" derse önerilen seçenek geçer. Kayıt: tek
+     `soru` girdisi (soru sayısı), her cevap ayrı `cevap`: `S<n>: A (<seçeneğin adı>)`. Cevapları aynı ajana ilet, yeni ajan açma: `Aşama: yazım`,
+     her soru için `S<n>: <harf> — <kişinin sözü aynen>`, itiraz edilmeyen liste (öneri olarak), takımın ölçümleri.
    - **Taslak:** yazar teslim notundaki `pack_contract_check` uyarılarını bir kez düzeltir, takım aracı aynı bayraklarla
      yeniden koşar (MP32'nin tek düzeltmesi sayılmaz; kalan uyarı onay mesajının notlarına, kapsam satırına değil). Takım
      taslağı sahneler (paket taslağında L29'un satır bakışı denetçinindir), ad ve sır taramasını koşar
@@ -84,7 +90,7 @@ yazarın brifiyle karar dosyasına girer; özeti kayda. Her soru ayrı `soru` gi
 7. **Karşı tarafa istek** (teknik paket gitmez, MP17): `python3 scripts/ees/pack_fingerprint.py sheet <paket>` ile döküm,
    `pack-review-request.md` ile istek. Geçici zip yolu (MP38): paketi teslim klasörüne `<ID>-<kısa-ad>-<7 karakter>.md`
    adıyla kopyala (teslim klasörünü kişiye sor; yoksa değişim kökünde `out/<YYYY-AA-GG>-<kısa-ad>/` öner, "evet"le kur),
-   sonra `.ees/skills/plan/SKILL.md` "Notlar ve teslim"deki tek çağrılık
+   sonra `.ees/templates/handover.md`'deki tek çağrılık
    teslim komutunu aynen koş. Sahip gönderir; yapıştırdığı cevabın sonuç satırı kayda `cevap` olur, tamamı karar dosyasına
    yazılır. Cevap UYGUN değilse bulgular yazara gider (bir düzeltme), özet değerleri yeniden hesaplanır, istek
    `pack-review-request.md` "Yeniden inceleme" biçimiyle gider; adım taşıyan dilimler UYGUN gelince açılır.

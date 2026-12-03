@@ -60,7 +60,7 @@
 
 ## 6. Karşı tarafa gidiş
 - **MP37. Paket, bizim onaydan sonra süreç mühendisliğine GitHub bağlantısı ve prompt ile gider:** dal yüklenir (Ç23); birleştirme ya da PR onayı beklenmez. Prompt `pack-review-request.md` biçimindedir; uyum dökümü paketin o kayıt kimliğindeki hâlinden araçla üretilir, isteğin içine kendi özet değeriyle yazılır. Takım sohbeti hazırlar; sahip gönderir, cevabı geri yapıştırır; "Süreç ve plan" sohbetine yeni izin, sabit teslim günü yok. — *Döküm paketle ayrışmasın.*
-- **MP38. Karşı taraf bu yolu kabul edene dek izinli tek yol** `.ees/skills/plan/SKILL.md` "Notlar ve teslim"deki teslim listesi ve zip'tir; takım sohbeti aynı komutu koşar. Paket teslim klasörüne kayıt kimliğinin ilk yedi karakterini taşıyan adla kopyalanır (verilmiş dosya yerinde değişmez); istekte "Depo ve dal" ile "Kayıt kimliği" satırlarının yerine zip içindeki dosya adı ve teslim listesinin adı yazılır. — *Karşı tarafın kuralı.*
+- **MP38. Karşı taraf bu yolu kabul edene dek izinli tek yol** `.ees/templates/handover.md`'deki teslim listesi ve zip'tir; takım sohbeti aynı komutu koşar. Paket teslim klasörüne kayıt kimliğinin ilk yedi karakterini taşıyan adla kopyalanır (verilmiş dosya yerinde değişmez); istekte "Depo ve dal" ile "Kayıt kimliği" satırlarının yerine zip içindeki dosya adı ve teslim listesinin adı yazılır. — *Karşı tarafın kuralı.*
 
 ## 7. Eski paketler ve kimlik
 - **MP39. Eski paketler taşınmaz,** geriye dönük süreç ve plan bağı yazılmaz. Dokunulan eski paket (yeni dilim, yeni kapsam ya da modülün ajanlara açılması) büyütülmez, çevrilmez: yanına kısa ek paket açılır; ajanlara açılıyorsa işlem tablosu ek pakettedir ve ek paket süreci anar (MP21). — *Çevirme kodsuz belge işidir.*

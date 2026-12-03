@@ -323,6 +323,10 @@
         "max_bytes": 4500
       },
       {
+        "path": ".ees/templates/handover.md",
+        "max_bytes": 2000
+      },
+      {
         "path": ".ees/standards/ees-change.md",
         "max_bytes": 2500
       },

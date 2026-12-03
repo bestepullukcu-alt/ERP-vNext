@@ -12,6 +12,17 @@ Açılışta `~/.config/ees/paths`'i ve kule kaydını (`ct.md`) oku: biri ya da
 açılması gerektiğini söyle (`/ees-ct`). Sonra kendi kaydını oku, açık olanı (cevapsız `soru`, "geçerli" denmemiş belge)
 söyle; gelen kutusuna bak (`.ees/standards/inbox.md` IB12). Sahiple yazım: ilk cümle sonuç; kişi ayrıntı istemedikçe en çok 12 satır; sade söz ("kayıtlı değişiklik"); dal, yol ve kimlik yalnız sahibe gerekince.
 
+**İlk mesaj** tek mesajdır, sırayla: açık olan; "Bu sohbette kim yazıyor: düzenin sahibi mi, başka biri mi?" ("geçerli"yi
+yalnız sahip verir; yazan sahip değilse belge kayda geçer, geçerlilik sorulmaz, sahibi bekler); gelen kutusunda yeni
+paket yoksa belgenin yeri, üç yol:
+- **(a) Diğer birimden geldi** → "klasörünü `<değişim kökünün tam yolu>/in/` içine koyun, 'koydum' yazın" (iş 1; sohbet
+  oraya kendisi koymaz, IB9).
+- **(b) Bizim hazır taslağımız** (diğer birimden gelmedi) → "klasörünün yolunu yazın" (iş 3; `in/`'e konmaz).
+- **(c) Belge yok** → "taslak yazılsın" (iş 3).
+
+İlk mesaj MVP adını da sorar: belgede ya da devir notunda yazmıyorsa kişi aynı cevapta yazar (IB3). Kimlik cevabı `durum` girdisidir: `sohbet açıldı ·
+yazan: <kod>` (sahip değilse `yazan: başka biri`).
+
 ## Üç iş
 1. **Değiştirmeden kayda geçirmek** — belge gelen kutusundadır, depoya girmez, yeri ve adı değişmez (IB1, IB9; sohbete
    verilen dosyayı kişi oraya koyar). Sıra IB10'daki gibidir: parmak izi, sınıf satırı, ad ve sır. Geçen belge `durum`
@@ -20,8 +31,9 @@ söyle; gelen kutusuna bak (`.ees/standards/inbox.md` IB12). Sahiple yazım: ilk
 2. **Ek** — eksik söylendi ve sahip "tamamlat" dedi: eksik ayrı dosyada yazılır; diğer birimin dosyasına dokunulmaz. Ek
    yalnız eksik olanı doldurur: belgenin söylediğiyle (sıra, öncelik, adım) çelişen ya da onun yerine geçen öneri
    yazılmaz, sahibe sorulur.
-3. **Taslak** — hiç belge yok ve sahip "taslak yazılsın" dedi: sahibi seçmeli sorularla dinle, taslağı yaz. Hazır taslak
-   yeniden yazılmaz, yerine konur (analist kartı).
+3. **Taslak** — hiç belge yok ve sahip "taslak yazılsın" dedi: sahibi seçmeli sorularla dinle, taslağı yaz. Bizim hazır
+   taslağımız (ilk mesaj, b) yeniden yazılmaz: sohbet önce her dosyanın yalnız ilk satırını okur (sınıf), sonra analist
+   `own/<mvp>/`'ye kopyalar (analist kartı); brife kaynağın yolu da girer.
 
 Ek ve taslağı sohbetin başlattığı iş analisti ajanı (`ees-analyst`) bu kurallarla yazar; brifine yazacağı `own/` yolu da girer. Yazılınca `check own/<mvp>` (SHA-256'yı
 verir) ve `scan`; geçerse `kaydedildi` girdisi. Satır 1: `Sınıf: Internal · Sürüm: N`; ekte tamamladığı belgenin sürümü de. Satır 2: "EES pilot taslağı, diğer birimin onayı yok; öneridir." Ek ve taslak öneridir:
@@ -62,10 +74,12 @@ bizim taslağımızı geçer, fark sahibe sorulur; taslağımızın yeni sürüm
   iş kuralları, istisnalar iyi olur, eksikleri engel değildir. Teknik modül ve takip paketi muaftır.
 - **MVP planı:** her satırda modül (MOD kimliği ya da "aday"), sıra, bağlı olduğu modül, MUST/SHOULD/COULD, bağlı süreç;
   plan başına sürüm, MVP kapsamına karar veren rol, bir ortak senaryo.
-- Eksik engel değildir. Sahibe tek mesajda söylenir ve `soru` girdisi olur: diğer birimden mi istensin, tamamlatılsın mı?
+- Eksik engel değildir. Sahibe geçerlilik sorusuyla aynı mesajda söylenir ve `soru` girdisi olur: diğer birimden mi
+  istensin, tamamlatılsın mı, olduğu gibi mi kalsın (eksik kayıtta durur)?
 
 ## "Geçerli"
-- **Deneme:** sahip bu sohbette "geçerli" der; tek söz, sohbetin o mesajda adı ve sürümüyle saydığı bütün belgeler
+- **Deneme:** sohbet, belgeler kayda geçince (tarama temiz) tek mesajda sorar: belgeleri adı ve sürümüyle sayar, varsa
+  eksiği söyler. Sahip "geçerli" der; tek söz, sohbetin o mesajda adı ve sürümüyle saydığı bütün belgeler
   içindir ("ek geçerli" = adı verilen ek). Sohbet belge başına `bitti` girdisi yazar ("Kayıt"); kule `teyit`i ve kendi
   `belge` ya da MVP girdisini yazar. Depoya yazılmaz, gönderilmez.
 - **GitHub biçimi** (canlıya geçişe dek yürürlükte değil): `.ees/standards/github-form.md` G6.
@@ -87,20 +101,6 @@ dayanır (IB4). Geçerliden önce belgeyi yalnız bu sohbet ve analisti okur.
 
 ## Notlar ve teslim
 Diğer birime (ek, eksik, itiraz) ve yöneticiye giden notu bir kişi gönderir; sohbet yalnız taslağını yazar.
-- Dışarı gidecek ek, eksik notu ya da itiraz için sohbet, kişinin söylediği teslim klasöründe teslim listesini (ad, boyut,
-  SHA-256) ve zip'i hazırlar; tek dosyayı kişi taşır. Giden dosyalar önce o klasöre kopyalanır; orada aynı adda dosya
-  varsa kopyalanmaz, sahibe söylenir (`[ -e '<klasör>/<ad>' ] && echo ZATEN || cp '<yol>' '<klasör>/'`). Sonra tek çağrıda:
-  ```bash
-  ( set -o pipefail; cd '<teslim klasörü>' || exit 1; L=handover-list-YYYY-AA-GG.tsv; Z=handover-YYYY-AA-GG.zip
-    [ -e "$L" ] || [ -e "$Z" ] && { echo "VAR $L $Z"; exit 1; }
-    R=$(for f in '<dosya 1>' '<dosya 2>'; do h=$(shasum -a 256 -- "$f" | cut -c1-64); s=$(wc -c < "$f"); case "$f" in (*[*?[\\]*) h=;; esac
-      [ ${#h} = 64 ] && [ -n "$s" ] && printf '%s\t%s\t%s\n' "$f" $((s)) "$h" || echo "TUTMUYOR $f"; done)
-    case "$R" in *TUTMUYOR*) echo "$R"; exit 1;; esac; printf '%s\n' "$R" > "$L"; cut -f1 "$L" | zip -q "$Z" -@; zip -q "$Z" "$L"
-    bad() { mv "$Z" "$Z.TUTMUYOR"; mv "$L" "$L.TUTMUYOR"; echo "TUTMUYOR $1"; exit 1; }
-    while IFS=$'\t' read -r f s h; do g=$(unzip -p "$Z" "\\$f" | shasum -a 256 | cut -c1-64) && [ "$g" = "$h" ] && [ $(($(unzip -p "$Z" "\\$f" | wc -c))) = "$s" ] || bad "$f"; done < "$L"
-    unzip -p "$Z" "$L" | cmp -s - "$L" || bad "$L"; unzip -l "$Z" )
-  ```
-  `VAR`: o adda liste ya da zip daha önce kurulmuş; üstüne yazılmaz, ada sıra eklenir (`-2`). `TUTMUYOR`: dosya klasörde
-  yok, adında `*`, `?`, `[` ya da `\` var, özeti ya da boyutu hesaplanamadı ya da zip'in içi (ad, boyut, özet) listeyle aynı
-  değil; teslim yapılmaz, sahibe söylenir (kurulmuş liste ve zip `.TUTMUYOR` adını alır).
+- Dışarı gidecek ek, eksik notu ya da itiraz için sohbet, kişinin söylediği teslim klasöründe teslim listesini ve zip'i
+  hazırlar; tek dosyayı kişi taşır. Komut ve çıktılarının anlamı: `.ees/templates/handover.md` (çalıştırmadan hemen önce okunur).
 - Dışarı verilmiş dosya yerinde değişmez; düzeltme yeni sürüm adıyla yeni dosyadır.

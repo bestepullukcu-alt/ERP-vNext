@@ -65,8 +65,14 @@ kurulduğu raporda) · Takımlar · MVP · Biten · Sırada · Dikkat (yalnız v
     Altında açık takım sayısı. Sınıra takılan takım kutuya girmez, altında nedeniyle yazılır ("12 açık takım sınırı",
     "modül başka takımda"); düğme onu açmaz. Yer adaydan azsa önce plandaki takımlar planın sırasıyla, sonra öbürleri
     karar numarasıyla girer. Butonlar: hiçbir satırda eksik yoksa [Hepsi açılsın] [Şimdi değil];
-    eksikli satır varsa [Yalnız eksiksizler açılsın] [Eksikleriyle birlikte hepsi açılsın] [Şimdi değil]. Yazı
-    alanıyla biri dışarıda bırakılır ya da geliştirici değiştirilir. Kutuda "hat" değil "takım" denir.
+    eksikli satır varsa [Yalnız eksiksizler açılsın] [Eksikleriyle birlikte hepsi açılsın] [Şimdi değil] (eksiksiz satır
+    hiç yoksa ilk düğme gösterilmez). Yazı alanıyla biri dışarıda bırakılır ya da geliştirici değiştirilir. Kişi kutuda
+    olmayan bir takımı yazıyla isterse kule önce o takımın satırını (açık işler, eksikler) gösterir; eksikliyse
+    "eksikleriyle açılsın" sözü ancak o satır gösterildikten sonra geçer. Planın aynı modüle düşen sıraları sorusu
+    (kule komutu "Kimlik geçişi") ayrı rapor beklemez: aynı raporda, atama kutusunun hemen üstünde ayrı kutudur; kişi
+    ikisini tek cevapla verebilir. Kutuda "hat" değil "takım" denir.
+  - Kutunun çizimi: Claude Code'da gömülü pencere (`show_widget`; önce aracın kılavuzu okunur), buton `sendPrompt` ile
+    sahibin mesajını gönderir; kutu çizgi resmiyle metin olarak yazılmaz.
   - Araç kutu ve buton sunmuyorsa: aynı içerik düz metin, işler arasında çizgi; her seçeneğin cevap metni butonun
     yazısıyla birebir aynıdır ve kendini açıklar (ör. "Masraf formu (KURGU-02): öne alınsın"); `owner-question.md`
     madde 4'ün kısa sözcüğü yerine budur.
