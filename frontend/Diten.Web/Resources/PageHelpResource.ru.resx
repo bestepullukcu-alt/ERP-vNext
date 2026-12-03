@@ -2547,6 +2547,69 @@
   <data name="Help.SUPERVISORPIN.Immediate" xml:space="preserve">
     <value>Никому не сообщайте свой PIN; переопределения записываются на ваше имя.</value>
   </data>
+  <data name="Help.LABELTEMPLATES.Purpose" xml:space="preserve">
+    <value>Определите вид каждого типа этикетки: размер и строки, печатаемые под штрихкодом.</value>
+  </data>
+  <data name="Help.LABELTEMPLATES.Audience" xml:space="preserve">
+    <value>Руководители склада и ответственные за этикетки.</value>
+  </data>
+  <data name="Help.LABELTEMPLATES.Step1Title" xml:space="preserve">
+    <value>Выберите тип и размер</value>
+  </data>
+  <data name="Help.LABELTEMPLATES.Step1" xml:space="preserve">
+    <value>Нажмите «Новый Шаблон», задайте название, выберите тип этикетки и размер под ваш рулон.</value>
+  </data>
+  <data name="Help.LABELTEMPLATES.Step2Title" xml:space="preserve">
+    <value>Выберите строки</value>
+  </data>
+  <data name="Help.LABELTEMPLATES.Step2" xml:space="preserve">
+    <value>Отметьте строки под штрихкодом — для этикетки места: код места, склад / зону и роль.</value>
+  </data>
+  <data name="Help.LABELTEMPLATES.Step3Title" xml:space="preserve">
+    <value>Проверьте макет</value>
+  </data>
+  <data name="Help.LABELTEMPLATES.Step3" xml:space="preserve">
+    <value>Макет показывает форму и строки; отметьте «Шаблон по умолчанию для этого типа», чтобы печать начиналась с него, и нажмите «Сохранить».</value>
+  </data>
+  <data name="Help.LABELTEMPLATES.Related.LABELPRINTS" xml:space="preserve">
+    <value>Печатать этикетки по шаблону</value>
+  </data>
+  <data name="Help.LABELPRINTS.Purpose" xml:space="preserve">
+    <value>Печатайте этикетки мест хранения в PDF и перепечатывайте повреждённые или утерянные.</value>
+  </data>
+  <data name="Help.LABELPRINTS.Audience" xml:space="preserve">
+    <value>Сотрудники склада, маркирующие места хранения, и их руководители.</value>
+  </data>
+  <data name="Help.LABELPRINTS.Step1Title" xml:space="preserve">
+    <value>Выберите тип и шаблон</value>
+  </data>
+  <data name="Help.LABELPRINTS.Step1" xml:space="preserve">
+    <value>Нажмите «Новая Печать»; шаблон по умолчанию уже выбран, при необходимости измените его.</value>
+  </data>
+  <data name="Help.LABELPRINTS.Step2Title" xml:space="preserve">
+    <value>Выберите места</value>
+  </data>
+  <data name="Help.LABELPRINTS.Step2" xml:space="preserve">
+    <value>Найдите место и нажмите «Добавить»: «Это место» печатает одну этикетку, «Все места ниже» — каждое активное место зоны или склада.</value>
+  </data>
+  <data name="Help.LABELPRINTS.Step3Title" xml:space="preserve">
+    <value>Проверьте предпросмотр</value>
+  </data>
+  <data name="Help.LABELPRINTS.Step3" xml:space="preserve">
+    <value>Нажмите «Показать Предпросмотр»: появятся первая этикетка и их число. «Печать» доступна только после предпросмотра.</value>
+  </data>
+  <data name="Help.LABELPRINTS.Step4Title" xml:space="preserve">
+    <value>Распечатайте PDF</value>
+  </data>
+  <data name="Help.LABELPRINTS.Step4" xml:space="preserve">
+    <value>Нажмите «Печать»: PDF откроется в новой вкладке; распечатайте его из браузера на принтере этикеток.</value>
+  </data>
+  <data name="Help.LABELPRINTS.Immediate" xml:space="preserve">
+    <value>Повторная печать требует причины и хранится рядом с первой; SSCC при перепечатке не меняется.</value>
+  </data>
+  <data name="Help.LABELPRINTS.Related.LABELTEMPLATES" xml:space="preserve">
+    <value>Изменить вид этикеток</value>
+  </data>
   <data name="Help.WAVES.Purpose" xml:space="preserve">
     <value>Объединяйте подходящие исходящие заказы склада в волны по времени отсечки, выпускайте их как задания на отбор и следите за ходом каждой волны.</value>
   </data>

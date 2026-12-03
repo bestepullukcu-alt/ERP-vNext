@@ -2547,6 +2547,69 @@
   <data name="Help.SUPERVISORPIN.Immediate" xml:space="preserve">
     <value>请勿与任何人共享您的 PIN；例外审批会记在您的名下。</value>
   </data>
+  <data name="Help.LABELTEMPLATES.Purpose" xml:space="preserve">
+    <value>确定每种标签的样式：尺寸以及条码下方打印的行。</value>
+  </data>
+  <data name="Help.LABELTEMPLATES.Audience" xml:space="preserve">
+    <value>仓库经理和标签负责人。</value>
+  </data>
+  <data name="Help.LABELTEMPLATES.Step1Title" xml:space="preserve">
+    <value>选择类型和尺寸</value>
+  </data>
+  <data name="Help.LABELTEMPLATES.Step1" xml:space="preserve">
+    <value>点击“新建模板”，输入名称，选择标签类型和与标签卷匹配的尺寸。</value>
+  </data>
+  <data name="Help.LABELTEMPLATES.Step2Title" xml:space="preserve">
+    <value>选择显示行</value>
+  </data>
+  <data name="Help.LABELTEMPLATES.Step2" xml:space="preserve">
+    <value>勾选要打印在条码下方的行——货位标签可选货位代码、仓库/区域及其角色。</value>
+  </data>
+  <data name="Help.LABELTEMPLATES.Step3Title" xml:space="preserve">
+    <value>检查草图</value>
+  </data>
+  <data name="Help.LABELTEMPLATES.Step3" xml:space="preserve">
+    <value>草图显示形状和行；若希望打印时默认使用该模板，请勾选“此类型的默认模板”，然后点击“保存”。</value>
+  </data>
+  <data name="Help.LABELTEMPLATES.Related.LABELPRINTS" xml:space="preserve">
+    <value>使用模板打印标签</value>
+  </data>
+  <data name="Help.LABELPRINTS.Purpose" xml:space="preserve">
+    <value>以 PDF 打印货位标签，并重新打印损坏或丢失的标签。</value>
+  </data>
+  <data name="Help.LABELPRINTS.Audience" xml:space="preserve">
+    <value>负责货位贴标的仓库员工及其主管。</value>
+  </data>
+  <data name="Help.LABELPRINTS.Step1Title" xml:space="preserve">
+    <value>选择类型和模板</value>
+  </data>
+  <data name="Help.LABELPRINTS.Step1" xml:space="preserve">
+    <value>点击“新建打印”；系统会预选该类型的默认模板，如有需要可更改。</value>
+  </data>
+  <data name="Help.LABELPRINTS.Step2Title" xml:space="preserve">
+    <value>选择库位</value>
+  </data>
+  <data name="Help.LABELPRINTS.Step2" xml:space="preserve">
+    <value>搜索库位并点击“添加”：“此货位”打印一张标签，“下级所有货位”打印区域或仓库下的每个启用货位。</value>
+  </data>
+  <data name="Help.LABELPRINTS.Step3Title" xml:space="preserve">
+    <value>检查预览</value>
+  </data>
+  <data name="Help.LABELPRINTS.Step3" xml:space="preserve">
+    <value>点击“显示预览”：将显示第一张标签和标签数量。只有预览后“打印”才可用。</value>
+  </data>
+  <data name="Help.LABELPRINTS.Step4Title" xml:space="preserve">
+    <value>打印 PDF</value>
+  </data>
+  <data name="Help.LABELPRINTS.Step4" xml:space="preserve">
+    <value>点击“打印”：PDF 将在新标签页中打开；请从浏览器打印到标签打印机。</value>
+  </data>
+  <data name="Help.LABELPRINTS.Immediate" xml:space="preserve">
+    <value>重新打印需要原因，并与首次打印一并保存；重新打印时 SSCC 不会改变。</value>
+  </data>
+  <data name="Help.LABELPRINTS.Related.LABELTEMPLATES" xml:space="preserve">
+    <value>更改标签样式</value>
+  </data>
   <data name="Help.WAVES.Purpose" xml:space="preserve">
     <value>按截止时间将仓库中符合条件的出库订单编入波次，释放为拣货任务，并跟踪每个波次的进度。</value>
   </data>

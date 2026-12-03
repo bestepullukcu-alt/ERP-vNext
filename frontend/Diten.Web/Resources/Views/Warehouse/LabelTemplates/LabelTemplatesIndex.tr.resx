@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, ...</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, ...</value></resheader>
+  <data name="Actions" xml:space="preserve"><value>İşlemler</value></data>
+  <data name="ActivateConfirm" xml:space="preserve"><value>“{0}” şablonu etkinleştirilsin mi?</value></data>
+  <data name="AddNewLabelTemplate" xml:space="preserve"><value>Yeni Şablon</value></data>
+  <data name="Barcode.Error.BARCODE_COMPANY_CODE_INVALID" xml:space="preserve"><value>Şirket kodu cihaz numarası için kullanılamıyor. Yöneticinizden şirket kaydını düzeltmesini isteyin.</value></data>
+  <data name="Barcode.Error.BARCODE_CONFLICT" xml:space="preserve"><value>Kayıt başkası tarafından değiştirildi. Yenileyip yeniden deneyin.</value></data>
+  <data name="Barcode.Error.BARCODE_DEVICE_ALREADY_REGISTERED" xml:space="preserve"><value>Bu kurulum kimliğiyle bir cihaz bu şirkette zaten kayıtlı.</value></data>
+  <data name="Barcode.Error.BARCODE_DEVICE_NAME_TAKEN" xml:space="preserve"><value>Kullanımdaki başka bir cihaz bu adı taşıyor.</value></data>
+  <data name="Barcode.Error.BARCODE_DEVICE_NOT_FOUND" xml:space="preserve"><value>Cihaz bulunamadı.</value></data>
+  <data name="Barcode.Error.BARCODE_INVALID_STATE" xml:space="preserve"><value>Bu işlem cihazın şu anki durumunda yapılamaz.</value></data>
+  <data name="Barcode.Error.BARCODE_INVENTORY_UNAVAILABLE" xml:space="preserve"><value>Depo servisine ulaşılamadı. Yeniden deneyin.</value></data>
+  <data name="Barcode.Error.BARCODE_PIN_LOCKED" xml:space="preserve"><value>Çok sayıda yanlış denemeden sonra PIN bir süre kilitlendi.</value></data>
+  <data name="Barcode.Error.BARCODE_REASON_REQUIRED" xml:space="preserve"><value>10–500 karakterlik bir gerekçe yazın.</value></data>
+  <data name="Barcode.Error.BARCODE_RECORD_CODE_UNAVAILABLE" xml:space="preserve"><value>Şu anda cihaz numarası üretilemedi. Biraz sonra yeniden deneyin.</value></data>
+  <data name="Barcode.Error.BARCODE_SCAN_NOT_FOUND" xml:space="preserve"><value>Okutma bulunamadı.</value></data>
+  <data name="Barcode.Error.COMPANY_NOT_SELECTED" xml:space="preserve"><value>Önce bir şirket seçin.</value></data>
+  <data name="Barcode.Error.Conflict" xml:space="preserve"><value>Kayıt değişti. Yenileyip yeniden deneyin.</value></data>
+  <data name="Barcode.Error.Generic" xml:space="preserve"><value>Bir şeyler ters gitti. Yeniden deneyin.</value></data>
+  <data name="Barcode.Error.IDEMPOTENCY_KEY_REUSED" xml:space="preserve"><value>Bu istek farklı içerikle zaten gönderildi. Sayfayı yenileyip yeniden deneyin.</value></data>
+  <data name="Barcode.Error.INVALID_REQUEST" xml:space="preserve"><value>Bazı değerler geçerli değil. Kontrol edip yeniden deneyin.</value></data>
+  <data name="Barcode.Error.Invalid" xml:space="preserve"><value>İstek kabul edilemedi. Değerleri kontrol edin.</value></data>
+  <data name="Barcode.Error.LABEL_PRINT_NOT_FOUND" xml:space="preserve"><value>Etiket basımı bulunamadı.</value></data>
+  <data name="Barcode.Error.LABEL_REPRINT_REASON_REQUIRED" xml:space="preserve"><value>Yeniden basım için gerekçe seçin; “Diğer” için 10–500 karakterlik not yazın.</value></data>
+  <data name="Barcode.Error.LABEL_SOURCE_INVALID" xml:space="preserve"><value>Seçilen şablon ve lokasyonlarla bu etiketler basılamaz.</value></data>
+  <data name="Barcode.Error.LABEL_TEMPLATE_NAME_TAKEN" xml:space="preserve"><value>Bu ad başka bir şablonda kullanılıyor.</value></data>
+  <data name="Barcode.Error.LABEL_TEMPLATE_NOT_FOUND" xml:space="preserve"><value>Etiket şablonu bulunamadı.</value></data>
+  <data name="Barcode.Error.LEGAL_ENTITY_MASTER_UNAVAILABLE" xml:space="preserve"><value>Şirket kaydı şu anda okunamadı. Biraz sonra yeniden deneyin.</value></data>
+  <data name="Barcode.Error.NoPermission" xml:space="preserve"><value>Bu işlem için yetkiniz yok.</value></data>
+  <data name="Barcode.Error.NotFound" xml:space="preserve"><value>Kayıt bulunamadı.</value></data>
+  <data name="Barcode.Error.ServiceUnavailable" xml:space="preserve"><value>Depo servisine ulaşılamadı.</value></data>
+  <data name="Barcode.Error.SessionExpired" xml:space="preserve"><value>Oturumunuz sona erdi. Yeniden giriş yapın.</value></data>
+  <data name="Barcode.Error.TooLarge" xml:space="preserve"><value>Dışa aktarılacak satır çok fazla. Süzgeçleri daraltın.</value></data>
+  <data name="Barcode.Error.UNKNOWN_LOCATION" xml:space="preserve"><value>Depo bu şirketin etkin bir deposu değil.</value></data>
+  <data name="Barcode.Error.VALIDATION_ERROR" xml:space="preserve"><value>İşaretli değerleri kontrol edip yeniden deneyin.</value></data>
+  <data name="ColDefault" xml:space="preserve"><value>Varsayılan</value></data>
+  <data name="ColFields" xml:space="preserve"><value>Etiketteki satırlar</value></data>
+  <data name="ColName" xml:space="preserve"><value>Şablon</value></data>
+  <data name="ColNumber" xml:space="preserve"><value>Numara</value></data>
+  <data name="ColSize" xml:space="preserve"><value>Boyut</value></data>
+  <data name="ColStatus" xml:space="preserve"><value>Durum</value></data>
+  <data name="ColType" xml:space="preserve"><value>Etiket türü</value></data>
+  <data name="ColUpdated" xml:space="preserve"><value>Son değişiklik</value></data>
+  <data name="CompanyLabel" xml:space="preserve"><value>Şirket</value></data>
+  <data name="CompanyPlaceholder" xml:space="preserve"><value>Şirket seçin</value></data>
+  <data name="CompanySelectHint" xml:space="preserve"><value>Cihazlarını yönetmek istediğiniz şirketi seçin.</value></data>
+  <data name="CompanyUnavailable" xml:space="preserve"><value>Şirketler şu anda yüklenemiyor.</value></data>
+  <data name="CreatedBy" xml:space="preserve"><value>Oluşturan</value></data>
+  <data name="DeactivateConfirm" xml:space="preserve"><value>“{0}” şablonu pasifleştirilsin mi? Artık basımda seçilemez ve varsayılan olmaz.</value></data>
+  <data name="DefaultBadge" xml:space="preserve"><value>Varsayılan</value></data>
+  <data name="DefaultHint" xml:space="preserve"><value>Seçerseniz türün önceki varsayılan şablonu bu işareti kaybeder.</value></data>
+  <data name="DefaultNo" xml:space="preserve"><value>Varsayılan değil</value></data>
+  <data name="DefaultYes" xml:space="preserve"><value>Türünün varsayılanı</value></data>
+  <data name="FieldDefault" xml:space="preserve"><value>Bu türün varsayılan şablonu</value></data>
+  <data name="FieldFields" xml:space="preserve"><value>Etiketteki satırlar</value></data>
+  <data name="FieldName" xml:space="preserve"><value>Ad</value></data>
+  <data name="FieldNote" xml:space="preserve"><value>Not</value></data>
+  <data name="FieldSize" xml:space="preserve"><value>Etiket boyutu</value></data>
+  <data name="FieldType" xml:space="preserve"><value>Etiket türü</value></data>
+  <data name="FieldsHint" xml:space="preserve"><value>En az 1, en çok 8 satır seçin; barkodun altında bu sırayla basılır.</value></data>
+  <data name="FilterSearch" xml:space="preserve"><value>Şablon adı</value></data>
+  <data name="FilterType" xml:space="preserve"><value>Etiket türü</value></data>
+  <data name="FormTitleCreate" xml:space="preserve"><value>Yeni etiket şablonu</value></data>
+  <data name="FormTitleEdit" xml:space="preserve"><value>Etiket şablonunu düzenle</value></data>
+  <data name="Label.Action.Activate" xml:space="preserve"><value>Etkinleştir</value></data>
+  <data name="Label.Action.Deactivate" xml:space="preserve"><value>Pasifleştir</value></data>
+  <data name="Label.Action.Edit" xml:space="preserve"><value>Düzenle</value></data>
+  <data name="Label.Field.BinCode" xml:space="preserve"><value>Raf kodu</value></data>
+  <data name="Label.Field.Expiry" xml:space="preserve"><value>Son kullanma tarihi</value></data>
+  <data name="Label.Field.Gtin" xml:space="preserve"><value>GTIN</value></data>
+  <data name="Label.Field.Lot" xml:space="preserve"><value>Lot numarası</value></data>
+  <data name="Label.Field.OutboundNumber" xml:space="preserve"><value>Sevkiyat numarası</value></data>
+  <data name="Label.Field.PackageNumber" xml:space="preserve"><value>Paket numarası</value></data>
+  <data name="Label.Field.ProductName" xml:space="preserve"><value>Ürün adı</value></data>
+  <data name="Label.Field.Role" xml:space="preserve"><value>Rol</value></data>
+  <data name="Label.Field.ShipToCity" xml:space="preserve"><value>Şehir</value></data>
+  <data name="Label.Field.ShipToDistrict" xml:space="preserve"><value>İlçe</value></data>
+  <data name="Label.Field.ShipToPostalCode" xml:space="preserve"><value>Posta kodu</value></data>
+  <data name="Label.Field.ShipperCompany" xml:space="preserve"><value>Gönderici firma</value></data>
+  <data name="Label.Field.SkuCode" xml:space="preserve"><value>SKU kodu</value></data>
+  <data name="Label.Field.Sscc" xml:space="preserve"><value>SSCC</value></data>
+  <data name="Label.Field.WarehousePath" xml:space="preserve"><value>Depo / bölge</value></data>
+  <data name="Label.Saved.TemplateActivated" xml:space="preserve"><value>Şablon etkinleştirildi.</value></data>
+  <data name="Label.Saved.TemplateCreated" xml:space="preserve"><value>Şablon kaydedildi.</value></data>
+  <data name="Label.Saved.TemplateDeactivated" xml:space="preserve"><value>Şablon pasifleştirildi.</value></data>
+  <data name="Label.Saved.TemplateUpdated" xml:space="preserve"><value>Şablon güncellendi.</value></data>
+  <data name="Label.Size.100x150" xml:space="preserve"><value>100 × 150 mm</value></data>
+  <data name="Label.Size.100x50" xml:space="preserve"><value>100 × 50 mm</value></data>
+  <data name="Label.Size.50x25" xml:space="preserve"><value>50 × 25 mm</value></data>
+  <data name="Label.Status.Active" xml:space="preserve"><value>Etkin</value></data>
+  <data name="Label.Status.Inactive" xml:space="preserve"><value>Pasif</value></data>
+  <data name="Label.Type.Location" xml:space="preserve"><value>Raf etiketi</value></data>
+  <data name="Label.Type.LotCase" xml:space="preserve"><value>Lot / koli etiketi</value></data>
+  <data name="Label.Type.Sscc" xml:space="preserve"><value>SSCC etiketi</value></data>
+  <data name="LabelTemplatesTitle" xml:space="preserve"><value>Etiket Şablonları</value></data>
+  <data name="Loading" xml:space="preserve"><value>Yükleniyor…</value></data>
+  <data name="NoResults" xml:space="preserve"><value>Sonuç yok</value></data>
+  <data name="PageDescription" xml:space="preserve"><value>Her etiket türünün boyutunu ve satırlarını belirleyin; her türün bir varsayılan şablonu olur.</value></data>
+  <data name="PickerUnavailable" xml:space="preserve"><value>Bazı seçenekler şu anda yüklenemiyor.</value></data>
+  <data name="QuickView" xml:space="preserve"><value>Hızlı Bakış</value></data>
+  <data name="Retry" xml:space="preserve"><value>Yeniden Dene</value></data>
+  <data name="Searching" xml:space="preserve"><value>Aranıyor…</value></data>
+  <data name="SectionTemplate" xml:space="preserve"><value>Şablon</value></data>
+  <data name="SketchHint" xml:space="preserve"><value>Boyutun biçimi ve seçilen satırlar; gerçek barkod basım önizlemesinde görünür.</value></data>
+  <data name="SketchTitle" xml:space="preserve"><value>Etiket taslağı</value></data>
+  <data name="ValidationFields" xml:space="preserve"><value>En az bir satır seçin.</value></data>
+  <data name="ValidationName" xml:space="preserve"><value>2–80 karakterlik bir ad yazın.</value></data>
+</root>

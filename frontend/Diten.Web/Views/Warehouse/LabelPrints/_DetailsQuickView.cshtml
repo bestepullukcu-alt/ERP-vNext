@@ -1,0 +1,47 @@
+@using Diten.Web.Views.Warehouse.LabelPrints
+@using Microsoft.AspNetCore.Mvc.Localization
+@inject IHtmlLocalizer<LabelPrintsIndex> Localizer
+@inject IHtmlLocalizer<Diten.Web.SharedResource> SharedLocalizer
+@*
+    QuickView: the job — number, kind, template (and the version printed), sources, copies, label count, language, who printed it and when,
+    the reprint it is (the earlier job, the reason, the note) — "PDF'i aç" (the stored file, opened by the browser) and "Yeniden bas" (written
+    by index.js only for label-prints.create). Names and codes only: no id is drawn.
+*@
+<div class="offcanvas offcanvas-end backbone-preview-offcanvas" tabindex="-1" id="offcanvasDetailsPreview" aria-labelledby="offcanvasDetailsPreviewLabel">
+    <div class="offcanvas-header p-4">
+        <div class="d-flex align-items-center min-w-0">
+            <div class="backbone-preview-avatar d-flex align-items-center justify-content-center me-3 flex-shrink-0">
+                <i class="bx bx-printer fs-4" aria-hidden="true"></i>
+            </div>
+            <div class="min-w-0">
+                <h5 id="offcanvasDetailsPreviewLabel" class="offcanvas-title mb-0 text-truncate">-</h5>
+                <small id="oc-subtitle" class="text-muted d-block text-truncate">-</small>
+            </div>
+        </div>
+        <button type="button" class="btn-close text-reset wh-touch" data-bs-dismiss="offcanvas" aria-label="@SharedLocalizer["Cancel"]"></button>
+    </div>
+
+    <div class="offcanvas-body flex-grow-1 p-4 border-top">
+        <div id="oc-error" class="alert alert-danger d-none" role="alert"></div>
+        <div class="d-flex flex-column gap-4">
+            <section class="card backbone-preview-section p-4">
+                <h6 class="mb-3">@Localizer["SectionJob"]</h6>
+                <div id="oc-reprint" class="mb-3"></div>
+                <dl class="row g-2 mb-0">
+                    <dt class="col-5 text-muted fw-normal">@Localizer["FieldTemplate"]</dt><dd class="col-7 mb-0" id="oc-template">-</dd>
+                    <dt class="col-5 text-muted fw-normal">@Localizer["ColLabels"]</dt><dd class="col-7 mb-0" id="oc-count">-</dd>
+                    <dt class="col-5 text-muted fw-normal">@Localizer["FieldLanguage"]</dt><dd class="col-7 mb-0" id="oc-language">-</dd>
+                    <dt class="col-5 text-muted fw-normal">@Localizer["ColCreatedBy"]</dt><dd class="col-7 mb-0" id="oc-created">-</dd>
+                    <dt class="col-5 text-muted fw-normal">@Localizer["FileSize"]</dt><dd class="col-7 mb-0" id="oc-file">-</dd>
+                </dl>
+            </section>
+
+            <section class="card backbone-preview-section p-4">
+                <h6 class="mb-3">@Localizer["FieldSources"]</h6>
+                <ul id="oc-sources" class="mb-0 ps-3"></ul>
+            </section>
+        </div>
+    </div>
+
+    <div class="offcanvas-footer backbone-offcanvas-actions border-top p-4 d-flex flex-wrap justify-content-end gap-2" id="oc-actions"></div>
+</div>

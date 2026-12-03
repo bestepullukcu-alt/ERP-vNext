@@ -22,6 +22,11 @@
   <data name="Barcode.Error.IDEMPOTENCY_KEY_REUSED" xml:space="preserve"><value>Этот запрос уже был отправлен с другим содержимым. Обновите страницу и повторите.</value></data>
   <data name="Barcode.Error.INVALID_REQUEST" xml:space="preserve"><value>Некоторые значения недопустимы. Проверьте их и повторите.</value></data>
   <data name="Barcode.Error.Invalid" xml:space="preserve"><value>Запрос не принят. Проверьте значения.</value></data>
+  <data name="Barcode.Error.LABEL_PRINT_NOT_FOUND" xml:space="preserve"><value>Печать этикеток не найдена.</value></data>
+  <data name="Barcode.Error.LABEL_REPRINT_REASON_REQUIRED" xml:space="preserve"><value>Для повторной печати нужна причина; для «Другое» — примечание от 10 до 500 символов.</value></data>
+  <data name="Barcode.Error.LABEL_SOURCE_INVALID" xml:space="preserve"><value>Эти этикетки нельзя напечатать с выбранным шаблоном и местами хранения.</value></data>
+  <data name="Barcode.Error.LABEL_TEMPLATE_NAME_TAKEN" xml:space="preserve"><value>Это имя уже используется другим шаблоном.</value></data>
+  <data name="Barcode.Error.LABEL_TEMPLATE_NOT_FOUND" xml:space="preserve"><value>Шаблон этикетки не найден.</value></data>
   <data name="Barcode.Error.LEGAL_ENTITY_MASTER_UNAVAILABLE" xml:space="preserve"><value>Сейчас не удалось прочитать запись компании. Повторите чуть позже.</value></data>
   <data name="Barcode.Error.NoPermission" xml:space="preserve"><value>У вас нет прав на это действие.</value></data>
   <data name="Barcode.Error.NotFound" xml:space="preserve"><value>Запись не найдена.</value></data>

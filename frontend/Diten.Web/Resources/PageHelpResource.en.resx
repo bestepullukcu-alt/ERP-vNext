@@ -2547,6 +2547,69 @@
   <data name="Help.SUPERVISORPIN.Immediate" xml:space="preserve">
     <value>Do not share your PIN with anyone; overrides are recorded under your name.</value>
   </data>
+  <data name="Help.LABELTEMPLATES.Purpose" xml:space="preserve">
+    <value>Decide how each label kind looks: its size and the lines printed under the barcode.</value>
+  </data>
+  <data name="Help.LABELTEMPLATES.Audience" xml:space="preserve">
+    <value>Warehouse managers and label owners.</value>
+  </data>
+  <data name="Help.LABELTEMPLATES.Step1Title" xml:space="preserve">
+    <value>Choose the kind and the size</value>
+  </data>
+  <data name="Help.LABELTEMPLATES.Step1" xml:space="preserve">
+    <value>Press “New Template”, give it a name, choose the label kind and the size that fits your label roll.</value>
+  </data>
+  <data name="Help.LABELTEMPLATES.Step2Title" xml:space="preserve">
+    <value>Choose the lines</value>
+  </data>
+  <data name="Help.LABELTEMPLATES.Step2" xml:space="preserve">
+    <value>Tick the lines to print under the barcode — for a shelf label the shelf code, the warehouse / zone and its role.</value>
+  </data>
+  <data name="Help.LABELTEMPLATES.Step3Title" xml:space="preserve">
+    <value>Check the sketch</value>
+  </data>
+  <data name="Help.LABELTEMPLATES.Step3" xml:space="preserve">
+    <value>The sketch shows the shape and the lines; tick “Default template of this kind” if prints should start with it, then press “Save”.</value>
+  </data>
+  <data name="Help.LABELTEMPLATES.Related.LABELPRINTS" xml:space="preserve">
+    <value>Print labels with a template</value>
+  </data>
+  <data name="Help.LABELPRINTS.Purpose" xml:space="preserve">
+    <value>Print shelf labels as a PDF and reprint a damaged or lost label.</value>
+  </data>
+  <data name="Help.LABELPRINTS.Audience" xml:space="preserve">
+    <value>Warehouse staff who label shelves, and their supervisors.</value>
+  </data>
+  <data name="Help.LABELPRINTS.Step1Title" xml:space="preserve">
+    <value>Choose the kind and the template</value>
+  </data>
+  <data name="Help.LABELPRINTS.Step1" xml:space="preserve">
+    <value>Press “New Print”; the default template of the kind is chosen for you, change it if needed.</value>
+  </data>
+  <data name="Help.LABELPRINTS.Step2Title" xml:space="preserve">
+    <value>Choose the locations</value>
+  </data>
+  <data name="Help.LABELPRINTS.Step2" xml:space="preserve">
+    <value>Search a location and press “Add”: “This shelf” prints one label, “Every shelf below” prints every active shelf under a zone or warehouse.</value>
+  </data>
+  <data name="Help.LABELPRINTS.Step3Title" xml:space="preserve">
+    <value>Check the preview</value>
+  </data>
+  <data name="Help.LABELPRINTS.Step3" xml:space="preserve">
+    <value>Press “Show Preview”: the first label and the number of labels appear. “Print” is enabled only after the preview.</value>
+  </data>
+  <data name="Help.LABELPRINTS.Step4Title" xml:space="preserve">
+    <value>Print the PDF</value>
+  </data>
+  <data name="Help.LABELPRINTS.Step4" xml:space="preserve">
+    <value>Press “Print”: the PDF opens in a new tab; print it from the browser on your label printer.</value>
+  </data>
+  <data name="Help.LABELPRINTS.Immediate" xml:space="preserve">
+    <value>A reprint needs a reason and is kept beside the first print; an SSCC never changes when its label is reprinted.</value>
+  </data>
+  <data name="Help.LABELPRINTS.Related.LABELTEMPLATES" xml:space="preserve">
+    <value>Change how the labels look</value>
+  </data>
   <data name="Help.WAVES.Purpose" xml:space="preserve">
     <value>Group the warehouse's eligible outbound orders into waves by cutoff time, release them as pick tasks and follow how far each wave is.</value>
   </data>

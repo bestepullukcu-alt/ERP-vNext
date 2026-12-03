@@ -1,0 +1,29 @@
+@using Diten.Web.Views.Warehouse.LabelPrints
+@using Diten.Web.Models.DataTable
+@using Microsoft.AspNetCore.Mvc.Localization
+@inject IHtmlLocalizer<LabelPrintsIndex> Localizer
+@inject IHtmlLocalizer<Diten.Web.SharedResource> SharedLocalizer
+@{
+    // SERVER data through the proxy profile (pack §11): /Warehouse/LabelPrints/api translates paging and the filters for listLabelPrintJobs.
+    // No selection: a print job is insert-only (no delete, no bulk action). A reprint carries its badge in the number column.
+    var listShell = new DataTableListShellViewModel
+    {
+        TableId = "dt-labelprints",
+        DataMode = "server",
+        Slug = "labelprints",
+        HasSelection = false,
+        Columns =
+        [
+            new DataTableColumnViewModel { Header = Localizer["ColNumber"].Value, CssClass = "all" },
+            new DataTableColumnViewModel { Header = Localizer["ColType"].Value },
+            new DataTableColumnViewModel { Header = Localizer["ColTemplate"].Value },
+            new DataTableColumnViewModel { Header = Localizer["ColSources"].Value },
+            new DataTableColumnViewModel { Header = Localizer["ColLabels"].Value },
+            new DataTableColumnViewModel { Header = Localizer["ColCreatedBy"].Value },
+            new DataTableColumnViewModel { Header = Localizer["ColCreatedAt"].Value }
+        ],
+        ActionsHeader = Localizer["Actions"].Value
+    };
+}
+
+<partial name="~/Views/Shared/Components/DataTable/_ListShell.cshtml" model="listShell" />

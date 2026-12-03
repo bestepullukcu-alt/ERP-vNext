@@ -2547,6 +2547,69 @@
   <data name="Help.SUPERVISORPIN.Immediate" xml:space="preserve">
     <value>Ne partagez votre code PIN avec personne ; les dérogations sont enregistrées à votre nom.</value>
   </data>
+  <data name="Help.LABELTEMPLATES.Purpose" xml:space="preserve">
+    <value>Définissez l’aspect de chaque type d’étiquette : sa taille et les lignes imprimées sous le code-barres.</value>
+  </data>
+  <data name="Help.LABELTEMPLATES.Audience" xml:space="preserve">
+    <value>Responsables d’entrepôt et responsables des étiquettes.</value>
+  </data>
+  <data name="Help.LABELTEMPLATES.Step1Title" xml:space="preserve">
+    <value>Choisissez le type et la taille</value>
+  </data>
+  <data name="Help.LABELTEMPLATES.Step1" xml:space="preserve">
+    <value>Cliquez sur « Nouveau Modèle », nommez-le, choisissez le type d’étiquette et la taille adaptée à votre rouleau.</value>
+  </data>
+  <data name="Help.LABELTEMPLATES.Step2Title" xml:space="preserve">
+    <value>Choisissez les lignes</value>
+  </data>
+  <data name="Help.LABELTEMPLATES.Step2" xml:space="preserve">
+    <value>Cochez les lignes à imprimer sous le code-barres — pour une étiquette d’emplacement : le code, l’entrepôt / la zone et le rôle.</value>
+  </data>
+  <data name="Help.LABELTEMPLATES.Step3Title" xml:space="preserve">
+    <value>Vérifiez l’aperçu</value>
+  </data>
+  <data name="Help.LABELTEMPLATES.Step3" xml:space="preserve">
+    <value>L’aperçu montre la forme et les lignes ; cochez « Modèle par défaut de ce type » pour le proposer en premier, puis cliquez sur « Enregistrer ».</value>
+  </data>
+  <data name="Help.LABELTEMPLATES.Related.LABELPRINTS" xml:space="preserve">
+    <value>Imprimer des étiquettes avec un modèle</value>
+  </data>
+  <data name="Help.LABELPRINTS.Purpose" xml:space="preserve">
+    <value>Imprimez les étiquettes d’emplacement en PDF et réimprimez une étiquette abîmée ou perdue.</value>
+  </data>
+  <data name="Help.LABELPRINTS.Audience" xml:space="preserve">
+    <value>Le personnel d’entrepôt qui étiquette les emplacements et ses responsables.</value>
+  </data>
+  <data name="Help.LABELPRINTS.Step1Title" xml:space="preserve">
+    <value>Choisissez le type et le modèle</value>
+  </data>
+  <data name="Help.LABELPRINTS.Step1" xml:space="preserve">
+    <value>Cliquez sur « Nouvelle Impression » ; le modèle par défaut du type est choisi, changez-le si besoin.</value>
+  </data>
+  <data name="Help.LABELPRINTS.Step2Title" xml:space="preserve">
+    <value>Choisissez les emplacements</value>
+  </data>
+  <data name="Help.LABELPRINTS.Step2" xml:space="preserve">
+    <value>Recherchez un emplacement et cliquez sur « Ajouter » : « Cet emplacement » imprime une étiquette, « Tous les emplacements en dessous » chaque emplacement actif d’une zone ou d’un entrepôt.</value>
+  </data>
+  <data name="Help.LABELPRINTS.Step3Title" xml:space="preserve">
+    <value>Vérifiez l’aperçu</value>
+  </data>
+  <data name="Help.LABELPRINTS.Step3" xml:space="preserve">
+    <value>Cliquez sur « Afficher l’Aperçu » : la première étiquette et le nombre d’étiquettes s’affichent. « Imprimer » n’est actif qu’après l’aperçu.</value>
+  </data>
+  <data name="Help.LABELPRINTS.Step4Title" xml:space="preserve">
+    <value>Imprimez le PDF</value>
+  </data>
+  <data name="Help.LABELPRINTS.Step4" xml:space="preserve">
+    <value>Cliquez sur « Imprimer » : le PDF s’ouvre dans un nouvel onglet ; imprimez-le depuis le navigateur sur votre imprimante d’étiquettes.</value>
+  </data>
+  <data name="Help.LABELPRINTS.Immediate" xml:space="preserve">
+    <value>Une réimpression exige un motif et reste liée à la première impression ; un SSCC ne change jamais lors d’une réimpression.</value>
+  </data>
+  <data name="Help.LABELPRINTS.Related.LABELTEMPLATES" xml:space="preserve">
+    <value>Modifier l’aspect des étiquettes</value>
+  </data>
   <data name="Help.WAVES.Purpose" xml:space="preserve">
     <value>Regroupez les commandes sortantes admissibles de l'entrepôt en vagues selon l'heure limite, libérez-les en tâches de prélèvement et suivez l'avancement de chaque vague.</value>
   </data>

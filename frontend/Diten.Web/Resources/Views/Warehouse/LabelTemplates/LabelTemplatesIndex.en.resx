@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, ...</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, ...</value></resheader>
+  <data name="Actions" xml:space="preserve"><value>Actions</value></data>
+  <data name="ActivateConfirm" xml:space="preserve"><value>Activate the template “{0}”?</value></data>
+  <data name="AddNewLabelTemplate" xml:space="preserve"><value>New Template</value></data>
+  <data name="Barcode.Error.BARCODE_COMPANY_CODE_INVALID" xml:space="preserve"><value>The company's code cannot be used for device numbers. Ask your administrator to correct the company record.</value></data>
+  <data name="Barcode.Error.BARCODE_CONFLICT" xml:space="preserve"><value>The record was changed by someone else. Reload and try again.</value></data>
+  <data name="Barcode.Error.BARCODE_DEVICE_ALREADY_REGISTERED" xml:space="preserve"><value>A device with this installation ID is already registered in this company.</value></data>
+  <data name="Barcode.Error.BARCODE_DEVICE_NAME_TAKEN" xml:space="preserve"><value>Another device in use already has this name.</value></data>
+  <data name="Barcode.Error.BARCODE_DEVICE_NOT_FOUND" xml:space="preserve"><value>The device was not found.</value></data>
+  <data name="Barcode.Error.BARCODE_INVALID_STATE" xml:space="preserve"><value>This action is not possible in the device's current status.</value></data>
+  <data name="Barcode.Error.BARCODE_INVENTORY_UNAVAILABLE" xml:space="preserve"><value>The warehouse service could not be reached. Try again.</value></data>
+  <data name="Barcode.Error.BARCODE_PIN_LOCKED" xml:space="preserve"><value>The PIN is locked for a while after too many wrong tries.</value></data>
+  <data name="Barcode.Error.BARCODE_REASON_REQUIRED" xml:space="preserve"><value>Enter a reason of 10 to 500 characters.</value></data>
+  <data name="Barcode.Error.BARCODE_RECORD_CODE_UNAVAILABLE" xml:space="preserve"><value>A device number could not be issued right now. Try again shortly.</value></data>
+  <data name="Barcode.Error.BARCODE_SCAN_NOT_FOUND" xml:space="preserve"><value>The scan was not found.</value></data>
+  <data name="Barcode.Error.COMPANY_NOT_SELECTED" xml:space="preserve"><value>Select a company first.</value></data>
+  <data name="Barcode.Error.Conflict" xml:space="preserve"><value>The record changed. Reload and try again.</value></data>
+  <data name="Barcode.Error.Generic" xml:space="preserve"><value>Something went wrong. Try again.</value></data>
+  <data name="Barcode.Error.IDEMPOTENCY_KEY_REUSED" xml:space="preserve"><value>This request was already sent with different content. Reload the page and try again.</value></data>
+  <data name="Barcode.Error.INVALID_REQUEST" xml:space="preserve"><value>Some of the values are not valid. Check them and try again.</value></data>
+  <data name="Barcode.Error.Invalid" xml:space="preserve"><value>The request could not be accepted. Check the values.</value></data>
+  <data name="Barcode.Error.LABEL_PRINT_NOT_FOUND" xml:space="preserve"><value>The label print was not found.</value></data>
+  <data name="Barcode.Error.LABEL_REPRINT_REASON_REQUIRED" xml:space="preserve"><value>A reprint needs a reason; “Other” needs a note of 10–500 characters.</value></data>
+  <data name="Barcode.Error.LABEL_SOURCE_INVALID" xml:space="preserve"><value>These labels cannot be printed from the chosen template and locations.</value></data>
+  <data name="Barcode.Error.LABEL_TEMPLATE_NAME_TAKEN" xml:space="preserve"><value>Another template already uses this name.</value></data>
+  <data name="Barcode.Error.LABEL_TEMPLATE_NOT_FOUND" xml:space="preserve"><value>The label template was not found.</value></data>
+  <data name="Barcode.Error.LEGAL_ENTITY_MASTER_UNAVAILABLE" xml:space="preserve"><value>The company record could not be read right now. Try again shortly.</value></data>
+  <data name="Barcode.Error.NoPermission" xml:space="preserve"><value>You do not have permission for this action.</value></data>
+  <data name="Barcode.Error.NotFound" xml:space="preserve"><value>The record was not found.</value></data>
+  <data name="Barcode.Error.ServiceUnavailable" xml:space="preserve"><value>The warehouse service could not be reached.</value></data>
+  <data name="Barcode.Error.SessionExpired" xml:space="preserve"><value>Your session has ended. Sign in again.</value></data>
+  <data name="Barcode.Error.TooLarge" xml:space="preserve"><value>There are too many rows to export. Narrow the filters.</value></data>
+  <data name="Barcode.Error.UNKNOWN_LOCATION" xml:space="preserve"><value>The warehouse is not an active warehouse of this company.</value></data>
+  <data name="Barcode.Error.VALIDATION_ERROR" xml:space="preserve"><value>Check the highlighted values and try again.</value></data>
+  <data name="ColDefault" xml:space="preserve"><value>Default</value></data>
+  <data name="ColFields" xml:space="preserve"><value>Lines on the label</value></data>
+  <data name="ColName" xml:space="preserve"><value>Template</value></data>
+  <data name="ColNumber" xml:space="preserve"><value>Number</value></data>
+  <data name="ColSize" xml:space="preserve"><value>Size</value></data>
+  <data name="ColStatus" xml:space="preserve"><value>Status</value></data>
+  <data name="ColType" xml:space="preserve"><value>Label kind</value></data>
+  <data name="ColUpdated" xml:space="preserve"><value>Last change</value></data>
+  <data name="CompanyLabel" xml:space="preserve"><value>Company</value></data>
+  <data name="CompanyPlaceholder" xml:space="preserve"><value>Select a company</value></data>
+  <data name="CompanySelectHint" xml:space="preserve"><value>Select the company whose devices you want to manage.</value></data>
+  <data name="CompanyUnavailable" xml:space="preserve"><value>Companies cannot be loaded right now.</value></data>
+  <data name="CreatedBy" xml:space="preserve"><value>Created by</value></data>
+  <data name="DeactivateConfirm" xml:space="preserve"><value>Deactivate the template “{0}”? It can no longer be chosen for a print, and it is no longer the default.</value></data>
+  <data name="DefaultBadge" xml:space="preserve"><value>Default</value></data>
+  <data name="DefaultHint" xml:space="preserve"><value>Choosing it removes the mark from the kind’s previous default.</value></data>
+  <data name="DefaultNo" xml:space="preserve"><value>Not the default</value></data>
+  <data name="DefaultYes" xml:space="preserve"><value>Default of its kind</value></data>
+  <data name="FieldDefault" xml:space="preserve"><value>Default template of this kind</value></data>
+  <data name="FieldFields" xml:space="preserve"><value>Lines on the label</value></data>
+  <data name="FieldName" xml:space="preserve"><value>Name</value></data>
+  <data name="FieldNote" xml:space="preserve"><value>Note</value></data>
+  <data name="FieldSize" xml:space="preserve"><value>Label size</value></data>
+  <data name="FieldType" xml:space="preserve"><value>Label kind</value></data>
+  <data name="FieldsHint" xml:space="preserve"><value>Choose 1–8 lines; they are printed under the barcode in this order.</value></data>
+  <data name="FilterSearch" xml:space="preserve"><value>Template name</value></data>
+  <data name="FilterType" xml:space="preserve"><value>Label kind</value></data>
+  <data name="FormTitleCreate" xml:space="preserve"><value>New label template</value></data>
+  <data name="FormTitleEdit" xml:space="preserve"><value>Edit label template</value></data>
+  <data name="Label.Action.Activate" xml:space="preserve"><value>Activate</value></data>
+  <data name="Label.Action.Deactivate" xml:space="preserve"><value>Deactivate</value></data>
+  <data name="Label.Action.Edit" xml:space="preserve"><value>Edit</value></data>
+  <data name="Label.Field.BinCode" xml:space="preserve"><value>Shelf code</value></data>
+  <data name="Label.Field.Expiry" xml:space="preserve"><value>Expiry date</value></data>
+  <data name="Label.Field.Gtin" xml:space="preserve"><value>GTIN</value></data>
+  <data name="Label.Field.Lot" xml:space="preserve"><value>Lot number</value></data>
+  <data name="Label.Field.OutboundNumber" xml:space="preserve"><value>Shipment number</value></data>
+  <data name="Label.Field.PackageNumber" xml:space="preserve"><value>Package number</value></data>
+  <data name="Label.Field.ProductName" xml:space="preserve"><value>Product name</value></data>
+  <data name="Label.Field.Role" xml:space="preserve"><value>Role</value></data>
+  <data name="Label.Field.ShipToCity" xml:space="preserve"><value>City</value></data>
+  <data name="Label.Field.ShipToDistrict" xml:space="preserve"><value>District</value></data>
+  <data name="Label.Field.ShipToPostalCode" xml:space="preserve"><value>Postal code</value></data>
+  <data name="Label.Field.ShipperCompany" xml:space="preserve"><value>Shipper</value></data>
+  <data name="Label.Field.SkuCode" xml:space="preserve"><value>SKU code</value></data>
+  <data name="Label.Field.Sscc" xml:space="preserve"><value>SSCC</value></data>
+  <data name="Label.Field.WarehousePath" xml:space="preserve"><value>Warehouse / zone</value></data>
+  <data name="Label.Saved.TemplateActivated" xml:space="preserve"><value>The template was activated.</value></data>
+  <data name="Label.Saved.TemplateCreated" xml:space="preserve"><value>The template was saved.</value></data>
+  <data name="Label.Saved.TemplateDeactivated" xml:space="preserve"><value>The template was deactivated.</value></data>
+  <data name="Label.Saved.TemplateUpdated" xml:space="preserve"><value>The template was updated.</value></data>
+  <data name="Label.Size.100x150" xml:space="preserve"><value>100 × 150 mm</value></data>
+  <data name="Label.Size.100x50" xml:space="preserve"><value>100 × 50 mm</value></data>
+  <data name="Label.Size.50x25" xml:space="preserve"><value>50 × 25 mm</value></data>
+  <data name="Label.Status.Active" xml:space="preserve"><value>Active</value></data>
+  <data name="Label.Status.Inactive" xml:space="preserve"><value>Inactive</value></data>
+  <data name="Label.Type.Location" xml:space="preserve"><value>Shelf label</value></data>
+  <data name="Label.Type.LotCase" xml:space="preserve"><value>Lot / case label</value></data>
+  <data name="Label.Type.Sscc" xml:space="preserve"><value>SSCC label</value></data>
+  <data name="LabelTemplatesTitle" xml:space="preserve"><value>Label Templates</value></data>
+  <data name="Loading" xml:space="preserve"><value>Loading…</value></data>
+  <data name="NoResults" xml:space="preserve"><value>No results</value></data>
+  <data name="PageDescription" xml:space="preserve"><value>Choose the size and the lines of each label kind; one template per kind is the default.</value></data>
+  <data name="PickerUnavailable" xml:space="preserve"><value>Some choices cannot be loaded right now.</value></data>
+  <data name="QuickView" xml:space="preserve"><value>Quick View</value></data>
+  <data name="Retry" xml:space="preserve"><value>Try Again</value></data>
+  <data name="Searching" xml:space="preserve"><value>Searching…</value></data>
+  <data name="SectionTemplate" xml:space="preserve"><value>Template</value></data>
+  <data name="SketchHint" xml:space="preserve"><value>The shape of the size and the chosen lines; the real barcode is shown in the print preview.</value></data>
+  <data name="SketchTitle" xml:space="preserve"><value>Label sketch</value></data>
+  <data name="ValidationFields" xml:space="preserve"><value>Choose at least one line.</value></data>
+  <data name="ValidationName" xml:space="preserve"><value>Write a name of 2–80 characters.</value></data>
+</root>

@@ -1,0 +1,113 @@
+@model Diten.Web.Models.Warehouse.LabelTemplateWriteRequest
+@using Diten.Web.Views.Warehouse.LabelTemplates
+@using Diten.Web.Models.Warehouse
+@using Microsoft.AspNetCore.Mvc.Localization
+@inject IHtmlLocalizer<LabelTemplatesIndex> Localizer
+@inject IHtmlLocalizer<Diten.Web.SharedResource> SharedLocalizer
+@*
+    New / edit template (pack §11: 6 fields — name, kind, size, the human-readable fields, default, note) + a live sketch of the label: the
+    chosen size's shape with the chosen lines in their order under the barcode. The kind is set once: the edit form shows it read-only. The
+    form is filled and sent by index.js (no asp-for binding); the model directive names the write contract it produces —
+    LabelTemplateWriteRequest, the body the proxy controller reads. The real barcode preview is on the print screen (it needs a shelf).
+*@
+<div class="offcanvas offcanvas-end" tabindex="-1" id="offcanvasCreateEdit" aria-labelledby="offcanvasCreateEditLabel">
+    <div class="offcanvas-header p-4">
+        <h5 id="offcanvasCreateEditLabel" class="offcanvas-title">-</h5>
+        <button type="button" class="btn-close text-reset wh-touch" data-bs-dismiss="offcanvas" aria-label="@SharedLocalizer["Cancel"]"></button>
+    </div>
+
+    <div class="offcanvas-body border-top p-4">
+        <div id="formLabelTemplateAlert" class="alert alert-danger d-none" role="alert"></div>
+
+        <form id="formLabelTemplate" class="pt-0" novalidate>
+            @Html.AntiForgeryToken()
+
+            <div class="row g-4">
+                <div class="col-12">
+                    <label for="templateName" class="form-label fw-medium">@Localizer["FieldName"] <span class="text-danger">*</span></label>
+                    <div class="diten-field">
+                        <i class="bx bx-purchase-tag diten-field-icon" aria-hidden="true"></i>
+                        <input id="templateName" type="text" class="form-control" minlength="2" maxlength="80" required autocomplete="off" />
+                    </div>
+                    <div class="invalid-feedback d-block" id="templateNameError"></div>
+                </div>
+
+                <div class="col-12 col-sm-6" data-create-only>
+                    <label for="templateType" class="form-label fw-medium">@Localizer["FieldType"] <span class="text-danger">*</span></label>
+                    <select id="templateType" class="form-select" required>
+                        @foreach (var type in BarcodeProxy.LabelTypes)
+                        {
+                            <option value="@type">@Localizer["Label.Type." + type]</option>
+                        }
+                    </select>
+                </div>
+
+                <div class="col-12 col-sm-6 d-none" data-edit-only>
+                    <span class="form-label fw-medium d-block">@Localizer["FieldType"]</span>
+                    <span id="templateTypeText">-</span>
+                </div>
+
+                <div class="col-12 col-sm-6">
+                    <label for="templateSize" class="form-label fw-medium">@Localizer["FieldSize"] <span class="text-danger">*</span></label>
+                    <select id="templateSize" class="form-select" required>
+                        @foreach (var size in BarcodeProxy.LabelSizes)
+                        {
+                            <option value="@size">@Localizer["Label.Size." + size]</option>
+                        }
+                    </select>
+                </div>
+
+                <div class="col-12">
+                    <fieldset>
+                        <legend class="form-label fw-medium fs-6">@Localizer["FieldFields"] <span class="text-danger">*</span></legend>
+                        <small class="text-muted d-block mb-2">@Localizer["FieldsHint"]</small>
+                        <div id="templateFields" class="d-flex flex-column gap-2">
+                            @foreach (var (type, fields) in BarcodeProxy.LabelFields)
+                            {
+                                foreach (var field in fields)
+                                {
+                                    <div class="form-check" data-field-type="@type">
+                                        <input class="form-check-input" type="checkbox" value="@field" id="field-@field" data-field />
+                                        <label class="form-check-label" for="field-@field">@Localizer["Label.Field." + field]</label>
+                                    </div>
+                                }
+                            }
+                        </div>
+                        <div class="invalid-feedback d-block" id="templateFieldsError"></div>
+                    </fieldset>
+                </div>
+
+                <div class="col-12">
+                    <div class="form-check form-switch">
+                        <input class="form-check-input" type="checkbox" role="switch" id="templateDefault" />
+                        <label class="form-check-label" for="templateDefault">@Localizer["FieldDefault"]</label>
+                    </div>
+                    <small class="text-muted d-block mt-1">@Localizer["DefaultHint"]</small>
+                </div>
+
+                <div class="col-12">
+                    <label for="templateNote" class="form-label fw-medium">@Localizer["FieldNote"]</label>
+                    <div class="diten-field">
+                        <i class="bx bx-note diten-field-icon diten-field-icon--top" aria-hidden="true"></i>
+                        <textarea id="templateNote" class="form-control" rows="3" maxlength="500"></textarea>
+                    </div>
+                </div>
+
+                @* The live sketch: the size's shape, a barcode bar and the chosen lines in order (index.js redraws it on every change). *@
+                <div class="col-12">
+                    <h6 class="mb-2">@Localizer["SketchTitle"]</h6>
+                    <div id="templateSketch" class="border rounded bg-white text-dark p-2 mx-auto" data-sketch aria-live="polite">
+                        <div class="bg-dark mb-2 py-4" aria-hidden="true"></div>
+                        <ol id="templateSketchLines" class="list-unstyled mb-0 small"></ol>
+                    </div>
+                    <small class="text-muted d-block mt-1">@Localizer["SketchHint"]</small>
+                </div>
+            </div>
+        </form>
+    </div>
+
+    <div class="offcanvas-footer backbone-offcanvas-actions border-top p-4 d-flex justify-content-between gap-2">
+        <button type="button" class="btn btn-label-secondary" data-bs-dismiss="offcanvas" id="btnCloseLabelTemplate">@SharedLocalizer["Cancel"]</button>
+        <button data-dt-primary="enter" type="button" id="btnSaveLabelTemplate" class="btn btn-primary">@SharedLocalizer["Save"]</button>
+    </div>
+</div>

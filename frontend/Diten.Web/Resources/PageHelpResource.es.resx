@@ -2547,6 +2547,69 @@
   <data name="Help.SUPERVISORPIN.Immediate" xml:space="preserve">
     <value>No comparta su PIN con nadie; las excepciones se registran a su nombre.</value>
   </data>
+  <data name="Help.LABELTEMPLATES.Purpose" xml:space="preserve">
+    <value>Decida cómo se ve cada tipo de etiqueta: su tamaño y las líneas impresas bajo el código de barras.</value>
+  </data>
+  <data name="Help.LABELTEMPLATES.Audience" xml:space="preserve">
+    <value>Responsables de almacén y de etiquetas.</value>
+  </data>
+  <data name="Help.LABELTEMPLATES.Step1Title" xml:space="preserve">
+    <value>Elija el tipo y el tamaño</value>
+  </data>
+  <data name="Help.LABELTEMPLATES.Step1" xml:space="preserve">
+    <value>Pulse «Nueva Plantilla», póngale un nombre y elija el tipo de etiqueta y el tamaño que encaja con su rollo.</value>
+  </data>
+  <data name="Help.LABELTEMPLATES.Step2Title" xml:space="preserve">
+    <value>Elija las líneas</value>
+  </data>
+  <data name="Help.LABELTEMPLATES.Step2" xml:space="preserve">
+    <value>Marque las líneas que se imprimen bajo el código de barras: para una ubicación, su código, el almacén / la zona y su rol.</value>
+  </data>
+  <data name="Help.LABELTEMPLATES.Step3Title" xml:space="preserve">
+    <value>Revise el boceto</value>
+  </data>
+  <data name="Help.LABELTEMPLATES.Step3" xml:space="preserve">
+    <value>El boceto muestra la forma y las líneas; marque «Plantilla predeterminada de este tipo» si las impresiones deben empezar con ella y pulse «Guardar».</value>
+  </data>
+  <data name="Help.LABELTEMPLATES.Related.LABELPRINTS" xml:space="preserve">
+    <value>Imprimir etiquetas con una plantilla</value>
+  </data>
+  <data name="Help.LABELPRINTS.Purpose" xml:space="preserve">
+    <value>Imprima etiquetas de ubicación en PDF y reimprima una etiqueta dañada o perdida.</value>
+  </data>
+  <data name="Help.LABELPRINTS.Audience" xml:space="preserve">
+    <value>El personal de almacén que etiqueta ubicaciones y sus responsables.</value>
+  </data>
+  <data name="Help.LABELPRINTS.Step1Title" xml:space="preserve">
+    <value>Elija el tipo y la plantilla</value>
+  </data>
+  <data name="Help.LABELPRINTS.Step1" xml:space="preserve">
+    <value>Pulse «Nueva Impresión»; la plantilla predeterminada del tipo ya está elegida, cámbiela si hace falta.</value>
+  </data>
+  <data name="Help.LABELPRINTS.Step2Title" xml:space="preserve">
+    <value>Elija las ubicaciones</value>
+  </data>
+  <data name="Help.LABELPRINTS.Step2" xml:space="preserve">
+    <value>Busque una ubicación y pulse «Añadir»: «Esta ubicación» imprime una etiqueta; «Todas las ubicaciones debajo», cada ubicación activa de una zona o un almacén.</value>
+  </data>
+  <data name="Help.LABELPRINTS.Step3Title" xml:space="preserve">
+    <value>Revise la vista previa</value>
+  </data>
+  <data name="Help.LABELPRINTS.Step3" xml:space="preserve">
+    <value>Pulse «Mostrar Vista Previa»: aparecen la primera etiqueta y el número de etiquetas. «Imprimir» solo se activa tras la vista previa.</value>
+  </data>
+  <data name="Help.LABELPRINTS.Step4Title" xml:space="preserve">
+    <value>Imprima el PDF</value>
+  </data>
+  <data name="Help.LABELPRINTS.Step4" xml:space="preserve">
+    <value>Pulse «Imprimir»: el PDF se abre en una pestaña nueva; imprímalo desde el navegador en su impresora de etiquetas.</value>
+  </data>
+  <data name="Help.LABELPRINTS.Immediate" xml:space="preserve">
+    <value>Una reimpresión necesita un motivo y queda junto a la primera impresión; un SSCC nunca cambia al reimprimir su etiqueta.</value>
+  </data>
+  <data name="Help.LABELPRINTS.Related.LABELTEMPLATES" xml:space="preserve">
+    <value>Cambiar el aspecto de las etiquetas</value>
+  </data>
   <data name="Help.WAVES.Purpose" xml:space="preserve">
     <value>Agrupe los pedidos de salida aptos del almacén en oleadas según la hora de corte, libérelas como tareas de picking y siga el avance de cada oleada.</value>
   </data>

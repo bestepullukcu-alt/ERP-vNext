@@ -39,6 +39,11 @@
   <data name="Barcode.Error.IDEMPOTENCY_KEY_REUSED" xml:space="preserve"><value>Bu istek farklı içerikle zaten gönderildi. Sayfayı yenileyip yeniden deneyin.</value></data>
   <data name="Barcode.Error.INVALID_REQUEST" xml:space="preserve"><value>Bazı değerler geçerli değil. Kontrol edip yeniden deneyin.</value></data>
   <data name="Barcode.Error.Invalid" xml:space="preserve"><value>İstek kabul edilemedi. Değerleri kontrol edin.</value></data>
+  <data name="Barcode.Error.LABEL_PRINT_NOT_FOUND" xml:space="preserve"><value>Etiket basımı bulunamadı.</value></data>
+  <data name="Barcode.Error.LABEL_REPRINT_REASON_REQUIRED" xml:space="preserve"><value>Yeniden basım için gerekçe seçin; “Diğer” için 10–500 karakterlik not yazın.</value></data>
+  <data name="Barcode.Error.LABEL_SOURCE_INVALID" xml:space="preserve"><value>Seçilen şablon ve lokasyonlarla bu etiketler basılamaz.</value></data>
+  <data name="Barcode.Error.LABEL_TEMPLATE_NAME_TAKEN" xml:space="preserve"><value>Bu ad başka bir şablonda kullanılıyor.</value></data>
+  <data name="Barcode.Error.LABEL_TEMPLATE_NOT_FOUND" xml:space="preserve"><value>Etiket şablonu bulunamadı.</value></data>
   <data name="Barcode.Error.LEGAL_ENTITY_MASTER_UNAVAILABLE" xml:space="preserve"><value>Şirket kaydı şu anda okunamadı. Biraz sonra yeniden deneyin.</value></data>
   <data name="Barcode.Error.NoPermission" xml:space="preserve"><value>Bu işlem için yetkiniz yok.</value></data>
   <data name="Barcode.Error.NotFound" xml:space="preserve"><value>Kayıt bulunamadı.</value></data>

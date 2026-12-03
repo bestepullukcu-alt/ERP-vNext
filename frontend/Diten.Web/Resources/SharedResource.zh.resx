@@ -1337,6 +1337,18 @@
   <data name="Nav.Page.SUPERVISORPIN" xml:space="preserve">
     <value>主管 PIN</value>
   </data>
+  <data name="Nav.Page.LABELTEMPLATES" xml:space="preserve">
+    <value>标签模板</value>
+  </data>
+  <data name="Nav.Page.LABELPRINTS" xml:space="preserve">
+    <value>标签打印</value>
+  </data>
+  <data name="Perm.Entity.BARCODELABELTEMPLATES" xml:space="preserve">
+    <value>标签模板</value>
+  </data>
+  <data name="Perm.Entity.BARCODELABELPRINTS" xml:space="preserve">
+    <value>标签打印</value>
+  </data>
   <data name="Nav.Module.BUSINESSPARTNERMASTER" xml:space="preserve">
     <value>业务伙伴主数据</value>
   </data>

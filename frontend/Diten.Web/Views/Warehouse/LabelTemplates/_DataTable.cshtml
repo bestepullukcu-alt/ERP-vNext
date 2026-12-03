@@ -1,0 +1,28 @@
+@using Diten.Web.Views.Warehouse.LabelTemplates
+@using Diten.Web.Models.DataTable
+@using Microsoft.AspNetCore.Mvc.Localization
+@inject IHtmlLocalizer<LabelTemplatesIndex> Localizer
+@inject IHtmlLocalizer<Diten.Web.SharedResource> SharedLocalizer
+@{
+    // SERVER data through the proxy profile (pack §11): /Warehouse/LabelTemplates/api translates paging and the filters for listLabelTemplates.
+    // No selection: there is no delete and no bulk action (pack §8.9 — a template is deactivated one at a time).
+    var listShell = new DataTableListShellViewModel
+    {
+        TableId = "dt-labeltemplates",
+        DataMode = "server",
+        Slug = "labeltemplates",
+        HasSelection = false,
+        Columns =
+        [
+            new DataTableColumnViewModel { Header = Localizer["ColName"].Value, CssClass = "all" },
+            new DataTableColumnViewModel { Header = Localizer["ColType"].Value },
+            new DataTableColumnViewModel { Header = Localizer["ColSize"].Value },
+            new DataTableColumnViewModel { Header = Localizer["ColFields"].Value },
+            new DataTableColumnViewModel { Header = Localizer["ColUpdated"].Value },
+            new DataTableColumnViewModel { Header = Localizer["ColStatus"].Value }
+        ],
+        ActionsHeader = Localizer["Actions"].Value
+    };
+}
+
+<partial name="~/Views/Shared/Components/DataTable/_ListShell.cshtml" model="listShell" />

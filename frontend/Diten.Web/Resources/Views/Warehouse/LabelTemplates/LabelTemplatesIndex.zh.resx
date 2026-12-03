@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, ...</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, ...</value></resheader>
+  <data name="Actions" xml:space="preserve"><value>操作</value></data>
+  <data name="ActivateConfirm" xml:space="preserve"><value>启用模板“{0}”？</value></data>
+  <data name="AddNewLabelTemplate" xml:space="preserve"><value>新建模板</value></data>
+  <data name="Barcode.Error.BARCODE_COMPANY_CODE_INVALID" xml:space="preserve"><value>公司代码无法用于设备编号。请让管理员更正公司记录。</value></data>
+  <data name="Barcode.Error.BARCODE_CONFLICT" xml:space="preserve"><value>记录已被他人更改。请刷新后重试。</value></data>
+  <data name="Barcode.Error.BARCODE_DEVICE_ALREADY_REGISTERED" xml:space="preserve"><value>此公司已注册具有该安装标识的设备。</value></data>
+  <data name="Barcode.Error.BARCODE_DEVICE_NAME_TAKEN" xml:space="preserve"><value>已有在用设备使用此名称。</value></data>
+  <data name="Barcode.Error.BARCODE_DEVICE_NOT_FOUND" xml:space="preserve"><value>未找到设备。</value></data>
+  <data name="Barcode.Error.BARCODE_INVALID_STATE" xml:space="preserve"><value>设备当前状态下无法执行此操作。</value></data>
+  <data name="Barcode.Error.BARCODE_INVENTORY_UNAVAILABLE" xml:space="preserve"><value>无法连接仓库服务。请重试。</value></data>
+  <data name="Barcode.Error.BARCODE_PIN_LOCKED" xml:space="preserve"><value>错误尝试次数过多，PIN 已暂时锁定。</value></data>
+  <data name="Barcode.Error.BARCODE_REASON_REQUIRED" xml:space="preserve"><value>请输入 10 至 500 个字符的原因。</value></data>
+  <data name="Barcode.Error.BARCODE_RECORD_CODE_UNAVAILABLE" xml:space="preserve"><value>目前无法生成设备编号。请稍后重试。</value></data>
+  <data name="Barcode.Error.BARCODE_SCAN_NOT_FOUND" xml:space="preserve"><value>未找到扫描记录。</value></data>
+  <data name="Barcode.Error.COMPANY_NOT_SELECTED" xml:space="preserve"><value>请先选择公司。</value></data>
+  <data name="Barcode.Error.Conflict" xml:space="preserve"><value>记录已更改。请刷新后重试。</value></data>
+  <data name="Barcode.Error.Generic" xml:space="preserve"><value>出了点问题。请重试。</value></data>
+  <data name="Barcode.Error.IDEMPOTENCY_KEY_REUSED" xml:space="preserve"><value>该请求已以不同内容发送过。请刷新页面后重试。</value></data>
+  <data name="Barcode.Error.INVALID_REQUEST" xml:space="preserve"><value>部分值无效。请检查后重试。</value></data>
+  <data name="Barcode.Error.Invalid" xml:space="preserve"><value>请求未被接受。请检查各项值。</value></data>
+  <data name="Barcode.Error.LABEL_PRINT_NOT_FOUND" xml:space="preserve"><value>未找到标签打印记录。</value></data>
+  <data name="Barcode.Error.LABEL_REPRINT_REASON_REQUIRED" xml:space="preserve"><value>重新打印需要原因；选择“其他”时需填写 10–500 个字符的备注。</value></data>
+  <data name="Barcode.Error.LABEL_SOURCE_INVALID" xml:space="preserve"><value>无法使用所选模板和库位打印这些标签。</value></data>
+  <data name="Barcode.Error.LABEL_TEMPLATE_NAME_TAKEN" xml:space="preserve"><value>已有其他模板使用此名称。</value></data>
+  <data name="Barcode.Error.LABEL_TEMPLATE_NOT_FOUND" xml:space="preserve"><value>未找到标签模板。</value></data>
+  <data name="Barcode.Error.LEGAL_ENTITY_MASTER_UNAVAILABLE" xml:space="preserve"><value>目前无法读取公司记录。请稍后重试。</value></data>
+  <data name="Barcode.Error.NoPermission" xml:space="preserve"><value>您没有执行此操作的权限。</value></data>
+  <data name="Barcode.Error.NotFound" xml:space="preserve"><value>未找到记录。</value></data>
+  <data name="Barcode.Error.ServiceUnavailable" xml:space="preserve"><value>无法连接仓库服务。</value></data>
+  <data name="Barcode.Error.SessionExpired" xml:space="preserve"><value>会话已结束。请重新登录。</value></data>
+  <data name="Barcode.Error.TooLarge" xml:space="preserve"><value>要导出的行过多。请缩小筛选范围。</value></data>
+  <data name="Barcode.Error.UNKNOWN_LOCATION" xml:space="preserve"><value>该仓库不是此公司的启用仓库。</value></data>
+  <data name="Barcode.Error.VALIDATION_ERROR" xml:space="preserve"><value>请检查标出的值后重试。</value></data>
+  <data name="ColDefault" xml:space="preserve"><value>默认</value></data>
+  <data name="ColFields" xml:space="preserve"><value>标签上的行</value></data>
+  <data name="ColName" xml:space="preserve"><value>模板</value></data>
+  <data name="ColNumber" xml:space="preserve"><value>编号</value></data>
+  <data name="ColSize" xml:space="preserve"><value>尺寸</value></data>
+  <data name="ColStatus" xml:space="preserve"><value>状态</value></data>
+  <data name="ColType" xml:space="preserve"><value>标签类型</value></data>
+  <data name="ColUpdated" xml:space="preserve"><value>最近修改</value></data>
+  <data name="CompanyLabel" xml:space="preserve"><value>公司</value></data>
+  <data name="CompanyPlaceholder" xml:space="preserve"><value>选择公司</value></data>
+  <data name="CompanySelectHint" xml:space="preserve"><value>选择要管理设备的公司。</value></data>
+  <data name="CompanyUnavailable" xml:space="preserve"><value>目前无法加载公司。</value></data>
+  <data name="CreatedBy" xml:space="preserve"><value>创建人</value></data>
+  <data name="DeactivateConfirm" xml:space="preserve"><value>停用模板“{0}”？停用后无法用于打印，也不再是默认模板。</value></data>
+  <data name="DefaultBadge" xml:space="preserve"><value>默认</value></data>
+  <data name="DefaultHint" xml:space="preserve"><value>选择后，该类型之前的默认模板将取消默认。</value></data>
+  <data name="DefaultNo" xml:space="preserve"><value>非默认</value></data>
+  <data name="DefaultYes" xml:space="preserve"><value>该类型的默认模板</value></data>
+  <data name="FieldDefault" xml:space="preserve"><value>此类型的默认模板</value></data>
+  <data name="FieldFields" xml:space="preserve"><value>标签上的行</value></data>
+  <data name="FieldName" xml:space="preserve"><value>名称</value></data>
+  <data name="FieldNote" xml:space="preserve"><value>备注</value></data>
+  <data name="FieldSize" xml:space="preserve"><value>标签尺寸</value></data>
+  <data name="FieldType" xml:space="preserve"><value>标签类型</value></data>
+  <data name="FieldsHint" xml:space="preserve"><value>选择 1–8 行；它们按此顺序打印在条码下方。</value></data>
+  <data name="FilterSearch" xml:space="preserve"><value>模板名称</value></data>
+  <data name="FilterType" xml:space="preserve"><value>标签类型</value></data>
+  <data name="FormTitleCreate" xml:space="preserve"><value>新建标签模板</value></data>
+  <data name="FormTitleEdit" xml:space="preserve"><value>编辑标签模板</value></data>
+  <data name="Label.Action.Activate" xml:space="preserve"><value>启用</value></data>
+  <data name="Label.Action.Deactivate" xml:space="preserve"><value>停用</value></data>
+  <data name="Label.Action.Edit" xml:space="preserve"><value>编辑</value></data>
+  <data name="Label.Field.BinCode" xml:space="preserve"><value>货位代码</value></data>
+  <data name="Label.Field.Expiry" xml:space="preserve"><value>有效期</value></data>
+  <data name="Label.Field.Gtin" xml:space="preserve"><value>GTIN</value></data>
+  <data name="Label.Field.Lot" xml:space="preserve"><value>批次号</value></data>
+  <data name="Label.Field.OutboundNumber" xml:space="preserve"><value>发运单号</value></data>
+  <data name="Label.Field.PackageNumber" xml:space="preserve"><value>包裹编号</value></data>
+  <data name="Label.Field.ProductName" xml:space="preserve"><value>产品名称</value></data>
+  <data name="Label.Field.Role" xml:space="preserve"><value>角色</value></data>
+  <data name="Label.Field.ShipToCity" xml:space="preserve"><value>城市</value></data>
+  <data name="Label.Field.ShipToDistrict" xml:space="preserve"><value>区县</value></data>
+  <data name="Label.Field.ShipToPostalCode" xml:space="preserve"><value>邮政编码</value></data>
+  <data name="Label.Field.ShipperCompany" xml:space="preserve"><value>发货公司</value></data>
+  <data name="Label.Field.SkuCode" xml:space="preserve"><value>SKU 代码</value></data>
+  <data name="Label.Field.Sscc" xml:space="preserve"><value>SSCC</value></data>
+  <data name="Label.Field.WarehousePath" xml:space="preserve"><value>仓库/区域</value></data>
+  <data name="Label.Saved.TemplateActivated" xml:space="preserve"><value>模板已启用。</value></data>
+  <data name="Label.Saved.TemplateCreated" xml:space="preserve"><value>模板已保存。</value></data>
+  <data name="Label.Saved.TemplateDeactivated" xml:space="preserve"><value>模板已停用。</value></data>
+  <data name="Label.Saved.TemplateUpdated" xml:space="preserve"><value>模板已更新。</value></data>
+  <data name="Label.Size.100x150" xml:space="preserve"><value>100 × 150 毫米</value></data>
+  <data name="Label.Size.100x50" xml:space="preserve"><value>100 × 50 毫米</value></data>
+  <data name="Label.Size.50x25" xml:space="preserve"><value>50 × 25 毫米</value></data>
+  <data name="Label.Status.Active" xml:space="preserve"><value>启用</value></data>
+  <data name="Label.Status.Inactive" xml:space="preserve"><value>停用</value></data>
+  <data name="Label.Type.Location" xml:space="preserve"><value>货位标签</value></data>
+  <data name="Label.Type.LotCase" xml:space="preserve"><value>批次/箱标签</value></data>
+  <data name="Label.Type.Sscc" xml:space="preserve"><value>SSCC 标签</value></data>
+  <data name="LabelTemplatesTitle" xml:space="preserve"><value>标签模板</value></data>
+  <data name="Loading" xml:space="preserve"><value>正在加载…</value></data>
+  <data name="NoResults" xml:space="preserve"><value>无结果</value></data>
+  <data name="PageDescription" xml:space="preserve"><value>为每种标签类型选择尺寸和显示行；每种类型有一个默认模板。</value></data>
+  <data name="PickerUnavailable" xml:space="preserve"><value>部分选项目前无法加载。</value></data>
+  <data name="QuickView" xml:space="preserve"><value>快速查看</value></data>
+  <data name="Retry" xml:space="preserve"><value>重试</value></data>
+  <data name="Searching" xml:space="preserve"><value>正在搜索…</value></data>
+  <data name="SectionTemplate" xml:space="preserve"><value>模板</value></data>
+  <data name="SketchHint" xml:space="preserve"><value>显示尺寸形状和所选行；真实条码在打印预览中显示。</value></data>
+  <data name="SketchTitle" xml:space="preserve"><value>标签草图</value></data>
+  <data name="ValidationFields" xml:space="preserve"><value>请至少选择一行。</value></data>
+  <data name="ValidationName" xml:space="preserve"><value>请输入 2–80 个字符的名称。</value></data>
+</root>

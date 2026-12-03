@@ -21,6 +21,11 @@
   <data name="Barcode.Error.IDEMPOTENCY_KEY_REUSED" xml:space="preserve"><value>أُرسل هذا الطلب من قبل بمحتوى مختلف. أعد تحميل الصفحة وحاول مجددًا.</value></data>
   <data name="Barcode.Error.INVALID_REQUEST" xml:space="preserve"><value>بعض القيم غير صالحة. تحقق منها وحاول مجددًا.</value></data>
   <data name="Barcode.Error.Invalid" xml:space="preserve"><value>تعذر قبول الطلب. تحقق من القيم.</value></data>
+  <data name="Barcode.Error.LABEL_PRINT_NOT_FOUND" xml:space="preserve"><value>لم يتم العثور على عملية طباعة الملصقات.</value></data>
+  <data name="Barcode.Error.LABEL_REPRINT_REASON_REQUIRED" xml:space="preserve"><value>تتطلب إعادة الطباعة سببًا؛ ويتطلب «أخرى» ملاحظة من 10 إلى 500 حرف.</value></data>
+  <data name="Barcode.Error.LABEL_SOURCE_INVALID" xml:space="preserve"><value>لا يمكن طباعة هذه الملصقات بالقالب والمواقع المختارة.</value></data>
+  <data name="Barcode.Error.LABEL_TEMPLATE_NAME_TAKEN" xml:space="preserve"><value>يستخدم قالب آخر هذا الاسم بالفعل.</value></data>
+  <data name="Barcode.Error.LABEL_TEMPLATE_NOT_FOUND" xml:space="preserve"><value>لم يتم العثور على قالب الملصق.</value></data>
   <data name="Barcode.Error.LEGAL_ENTITY_MASTER_UNAVAILABLE" xml:space="preserve"><value>تعذرت قراءة سجل الشركة الآن. حاول بعد قليل.</value></data>
   <data name="Barcode.Error.NoPermission" xml:space="preserve"><value>ليست لديك صلاحية لهذا الإجراء.</value></data>
   <data name="Barcode.Error.NotFound" xml:space="preserve"><value>لم يُعثر على السجل.</value></data>

@@ -1,0 +1,143 @@
+@model Diten.Web.Models.Warehouse.LabelPrintWriteRequest
+@using Diten.Web.Views.Warehouse.LabelPrints
+@using Diten.Web.Models.Warehouse
+@using Microsoft.AspNetCore.Mvc.Localization
+@inject IHtmlLocalizer<LabelPrintsIndex> Localizer
+@inject IHtmlLocalizer<Diten.Web.SharedResource> SharedLocalizer
+@*
+    "Yeni basım" only — a print job is never edited (pack §11: 8 fields — kind, template, sources (location + reach), copies, language and,
+    for a reprint, the earlier job, the reason and the note) + the preview. The panel is filled and sent by index.js / preview.js (no asp-for
+    binding); the model directive names the write contract it produces — LabelPrintWriteRequest, the body the proxy controller reads.
+
+    "Bas" (data-print-button) is DISABLED until the preview of the current form has loaded; any change to the form, or a failed preview,
+    disables it again (E-1, AC-52).
+*@
+<div class="offcanvas offcanvas-end" tabindex="-1" id="offcanvasCreateEdit" aria-labelledby="offcanvasCreateEditLabel">
+    <div class="offcanvas-header p-4">
+        <h5 id="offcanvasCreateEditLabel" class="offcanvas-title">-</h5>
+        <button type="button" class="btn-close text-reset wh-touch" data-bs-dismiss="offcanvas" aria-label="@SharedLocalizer["Cancel"]"></button>
+    </div>
+
+    <div class="offcanvas-body border-top p-4">
+        <div id="formLabelPrintAlert" class="alert alert-danger d-none" role="alert"></div>
+
+        <form id="formLabelPrint" class="pt-0" novalidate>
+            @Html.AntiForgeryToken()
+
+            <div class="row g-4">
+                @* Reprint (filled from the job's panel): the earlier job is read-only; the reason is required, "Other" needs a note *@
+                <div class="col-12 d-none" data-reprint-only>
+                    <div class="alert alert-warning mb-0" role="status">
+                        <i class="bx bx-revision me-1" aria-hidden="true"></i><span id="printReprintOf"></span>
+                    </div>
+                </div>
+
+                <div class="col-12 col-sm-6">
+                    <label for="printType" class="form-label fw-medium">@Localizer["FieldType"] <span class="text-danger">*</span></label>
+                    <select id="printType" class="form-select" required>
+                        @foreach (var type in BarcodeProxy.PrintableLabelTypes)
+                        {
+                            <option value="@type">@Localizer["Label.Type." + type]</option>
+                        }
+                    </select>
+                    <small class="text-muted d-block mt-1">@Localizer["TypeHint"]</small>
+                </div>
+
+                <div class="col-12 col-sm-6">
+                    <label for="printTemplate" class="form-label fw-medium">@Localizer["FieldTemplate"] <span class="text-danger">*</span></label>
+                    <select id="printTemplate" class="form-select" required>
+                        <option value=""></option>
+                    </select>
+                    <small id="printTemplateUnavailable" class="text-muted d-none"></small>
+                </div>
+
+                <div class="col-12">
+                    <span class="form-label fw-medium d-block">@Localizer["FieldSources"] <span class="text-danger">*</span></span>
+                    <div class="d-flex flex-wrap gap-2 align-items-end">
+                        <div class="flex-grow-1">
+                            <label for="printLocation" class="visually-hidden">@Localizer["FieldLocation"]</label>
+                            <select id="printLocation" class="form-select" data-placeholder="@Localizer["LocationPlaceholder"]">
+                                <option value=""></option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="printScope" class="visually-hidden">@Localizer["FieldScope"]</label>
+                            <select id="printScope" class="form-select">
+                                @foreach (var scope in BarcodeProxy.SourceScopes)
+                                {
+                                    <option value="@scope">@Localizer["Label.Scope." + scope]</option>
+                                }
+                            </select>
+                        </div>
+                        <button type="button" class="btn btn-outline-primary" id="btnAddSource"><i class="bx bx-plus me-1" aria-hidden="true"></i>@Localizer["AddSource"]</button>
+                    </div>
+                    <small class="text-muted d-block mt-1">@Localizer["SourcesHint"]</small>
+                    <small id="printLocationUnavailable" class="text-muted d-none"></small>
+                    <ul id="printSources" class="list-group mt-2"></ul>
+                    <div class="invalid-feedback d-block" id="printSourcesError"></div>
+                </div>
+
+                <div class="col-6">
+                    <label for="printCopies" class="form-label fw-medium">@Localizer["FieldCopies"]</label>
+                    <div class="diten-field">
+                        <i class="bx bx-copy diten-field-icon" aria-hidden="true"></i>
+                        <input id="printCopies" type="number" class="form-control" min="1" max="20" step="1" value="1" inputmode="numeric" />
+                    </div>
+                    <div class="invalid-feedback d-block" id="printCopiesError"></div>
+                </div>
+
+                <div class="col-6">
+                    <label for="printLanguage" class="form-label fw-medium">@Localizer["FieldLanguage"]</label>
+                    <select id="printLanguage" class="form-select">
+                        <option value="">@Localizer["LanguagePage"]</option>
+                        @foreach (var language in BarcodeProxy.LabelLanguages)
+                        {
+                            <option value="@language">@Localizer["Label.Language." + language]</option>
+                        }
+                    </select>
+                </div>
+
+                <div class="col-12 d-none" data-reprint-only>
+                    <label for="printReason" class="form-label fw-medium">@Localizer["FieldReason"] <span class="text-danger">*</span></label>
+                    <select id="printReason" class="form-select">
+                        <option value=""></option>
+                        @foreach (var reason in BarcodeProxy.ReprintReasons)
+                        {
+                            <option value="@reason">@Localizer["Label.ReprintReason." + reason]</option>
+                        }
+                    </select>
+                    <div class="invalid-feedback d-block" id="printReasonError"></div>
+                </div>
+
+                <div class="col-12 d-none" data-reprint-only>
+                    <label for="printNote" class="form-label fw-medium">@Localizer["FieldReprintNote"]</label>
+                    <div class="diten-field">
+                        <i class="bx bx-note diten-field-icon diten-field-icon--top" aria-hidden="true"></i>
+                        <textarea id="printNote" class="form-control" rows="2" maxlength="500"></textarea>
+                    </div>
+                    <small class="text-muted d-block mt-1">@Localizer["ReprintNoteHint"]</small>
+                    <div class="invalid-feedback d-block" id="printNoteError"></div>
+                </div>
+            </div>
+        </form>
+
+        @* The preview (previewLabel — writes nothing): the first label's image, its lines and how many labels the print makes *@
+        <section class="mt-4" data-preview aria-live="polite">
+            <div class="d-flex justify-content-between align-items-center mb-2">
+                <h6 class="mb-0">@Localizer["PreviewTitle"]</h6>
+                <button type="button" class="btn btn-sm btn-outline-secondary" id="btnPreviewLabel"><i class="bx bx-show me-1" aria-hidden="true"></i>@Localizer["PreviewButton"]</button>
+            </div>
+            <p class="text-muted small mb-2" data-preview-state>@Localizer["PreviewNeeded"]</p>
+            <div class="border rounded bg-white text-dark p-2 d-none" data-preview-card>
+                <img data-preview-image class="img-fluid d-block mx-auto" alt="@Localizer["PreviewAlt"]" />
+                <ol data-preview-lines class="list-unstyled small mb-0 mt-2"></ol>
+            </div>
+            <p class="small mb-0 mt-2" data-preview-count></p>
+        </section>
+    </div>
+
+    <div class="offcanvas-footer backbone-offcanvas-actions border-top p-4 d-flex justify-content-between gap-2">
+        <button type="button" class="btn btn-label-secondary" data-bs-dismiss="offcanvas" id="btnCloseLabelPrint">@SharedLocalizer["Cancel"]</button>
+        <button data-dt-primary="enter" data-print-button type="button" id="btnPrintLabels" class="btn btn-primary" disabled><i class="bx bx-printer me-1" aria-hidden="true"></i>@Localizer["PrintButton"]</button>
+    </div>
+</div>
