@@ -22,6 +22,11 @@
   <data name="Barcode.Error.IDEMPOTENCY_KEY_REUSED" xml:space="preserve"><value>Esta solicitud ya se envió con otro contenido. Recargue la página e inténtelo de nuevo.</value></data>
   <data name="Barcode.Error.INVALID_REQUEST" xml:space="preserve"><value>Algunos valores no son válidos. Revíselos e inténtelo de nuevo.</value></data>
   <data name="Barcode.Error.Invalid" xml:space="preserve"><value>No se pudo aceptar la solicitud. Revise los valores.</value></data>
+  <data name="Barcode.Error.LABEL_PRINT_NOT_FOUND" xml:space="preserve"><value>No se encontró la impresión de etiquetas.</value></data>
+  <data name="Barcode.Error.LABEL_REPRINT_REASON_REQUIRED" xml:space="preserve"><value>Una reimpresión necesita un motivo; «Otro» necesita una nota de 10 a 500 caracteres.</value></data>
+  <data name="Barcode.Error.LABEL_SOURCE_INVALID" xml:space="preserve"><value>Estas etiquetas no se pueden imprimir con la plantilla y las ubicaciones elegidas.</value></data>
+  <data name="Barcode.Error.LABEL_TEMPLATE_NAME_TAKEN" xml:space="preserve"><value>Otra plantilla ya usa este nombre.</value></data>
+  <data name="Barcode.Error.LABEL_TEMPLATE_NOT_FOUND" xml:space="preserve"><value>No se encontró la plantilla de etiqueta.</value></data>
   <data name="Barcode.Error.LEGAL_ENTITY_MASTER_UNAVAILABLE" xml:space="preserve"><value>No se pudo leer el registro de la empresa en este momento. Inténtelo de nuevo en breve.</value></data>
   <data name="Barcode.Error.NoPermission" xml:space="preserve"><value>No tiene permiso para esta acción.</value></data>
   <data name="Barcode.Error.NotFound" xml:space="preserve"><value>No se encontró el registro.</value></data>

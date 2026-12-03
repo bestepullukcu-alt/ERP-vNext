@@ -2,6 +2,8 @@ using System.Text.Json;
 using Diten.InventoryService.Application.Features.Barcode.Services;
 using Diten.InventoryService.Application.Features.BarcodeScans;
 using Diten.InventoryService.Application.Features.BarcodeSettings;
+using Diten.InventoryService.Application.Features.LabelPrints;
+using Diten.InventoryService.Application.Features.LabelTemplates;
 using Diten.InventoryService.Application.Features.ScanDevices;
 using Diten.InventoryService.Application.Features.ScanDevices.Commands;
 
@@ -74,6 +76,55 @@ public static class BarcodeRequestReader
         /// <summary>The whole company setting (draft §4.1 <c>updateBarcodeSettings</c>): every member named.</summary>
         public BarcodeSettingsInput Settings() => new(Int("silentDeviceHours"), Int("lowBatteryPercent"), Int("pinMaxAttempts"), Int("pinLockMinutes"),
             Int("pinValidityDays"), Int("scanSessionMaxMinutes"));
+
+        public bool? OptionalBool(string name)
+        {
+            if (!root.TryGetProperty(name, out var value) || value.ValueKind == JsonValueKind.Null) return null;
+            return value.ValueKind switch
+            {
+                JsonValueKind.True => true,
+                JsonValueKind.False => false,
+                _ => throw new FormatException($"{name} must be true or false.")
+            };
+        }
+
+        /// <summary>An array of strings, or null when the member is absent.</summary>
+        public IReadOnlyList<string>? Strings(string name)
+        {
+            if (!root.TryGetProperty(name, out var value) || value.ValueKind == JsonValueKind.Null) return null;
+            if (value.ValueKind != JsonValueKind.Array) throw new FormatException($"{name} must be an array of strings.");
+            return value.EnumerateArray()
+                .Select(item => item.ValueKind == JsonValueKind.String ? item.GetString()! : throw new FormatException($"{name} must be an array of strings."))
+                .ToList();
+        }
+
+        /// <summary>The print sources (draft §4.4): an array of objects with exactly <c>locationId</c> and <c>scope</c>.</summary>
+        public IReadOnlyList<LabelSourceInput>? Sources()
+        {
+            if (!root.TryGetProperty("sources", out var value) || value.ValueKind == JsonValueKind.Null) return null;
+            if (value.ValueKind != JsonValueKind.Array) throw new FormatException("sources must be an array.");
+            return value.EnumerateArray().Select((item, i) =>
+            {
+                if (item.ValueKind != JsonValueKind.Object) throw new FormatException("every source must be an object.");
+                CheckMembers(item, SourceMembers, $"sources[{i}].");
+                return new LabelSourceInput(Id(item, "locationId"), Str(item, "scope"));
+            }).ToList();
+        }
+
+        /// <summary>The template form (draft §4.4 <c>createLabelTemplate</c>).</summary>
+        public LabelTemplateInput LabelTemplate() => new(String("name"), String("labelType"), String("size"), Strings("humanReadableFields"),
+            OptionalBool("isDefault"), String("note"));
+
+        /// <summary>The template's editable members (draft §4.4 <c>updateLabelTemplate</c>).</summary>
+        public LabelTemplateUpdateInput LabelTemplateUpdate() => new(String("name"), String("size"), Strings("humanReadableFields"), OptionalBool("isDefault"),
+            String("note"));
+
+        /// <summary>The preview form (draft §4.4 <c>previewLabel</c>).</summary>
+        public LabelPreviewInput LabelPreview() => new(String("labelType"), OptionalUuid("templateId"), Sources(), OptionalInt("copies"), String("language"));
+
+        /// <summary>The print form (draft §4.4 <c>createLabelPrintJob</c>).</summary>
+        public LabelPrintInput LabelPrint() => new(String("labelType"), OptionalUuid("templateId"), Sources(), OptionalInt("copies"), String("language"),
+            OptionalBool("isReprint"), OptionalUuid("reprintOfJobId"), String("reprintReasonCode"), String("reprintNote"));
     }
 
     public static async Task<ReadResult<T>> ReadAsync<T>(Stream stream, IReadOnlySet<string> allowed, Func<Body, T> map, CancellationToken ct) where T : class
@@ -151,4 +202,20 @@ public static class BarcodeRequestReader
         { "idempotencyKey", "silentDeviceHours", "lowBatteryPercent", "pinMaxAttempts", "pinLockMinutes", "pinValidityDays", "scanSessionMaxMinutes" };
 
     public static readonly HashSet<string> PinMembers = new(StringComparer.Ordinal) { "idempotencyKey", "pin" };
+
+    // ── members (draft §4.4, DL-4) ──
+    public static readonly HashSet<string> LabelTemplateMembers = new(StringComparer.Ordinal)
+        { "idempotencyKey", "name", "labelType", "size", "humanReadableFields", "isDefault", "note" };
+
+    public static readonly HashSet<string> LabelTemplateUpdateMembers = new(StringComparer.Ordinal)
+        { "idempotencyKey", "name", "size", "humanReadableFields", "isDefault", "note" };
+
+    public static readonly HashSet<string> KeyOnlyMembers = new(StringComparer.Ordinal) { "idempotencyKey" };
+
+    public static readonly HashSet<string> SourceMembers = new(StringComparer.Ordinal) { "locationId", "scope" };
+
+    public static readonly HashSet<string> LabelPreviewMembers = new(StringComparer.Ordinal) { "labelType", "templateId", "sources", "copies", "language" };
+
+    public static readonly HashSet<string> LabelPrintMembers = new(StringComparer.Ordinal)
+        { "idempotencyKey", "labelType", "templateId", "sources", "copies", "language", "isReprint", "reprintOfJobId", "reprintReasonCode", "reprintNote" };
 }

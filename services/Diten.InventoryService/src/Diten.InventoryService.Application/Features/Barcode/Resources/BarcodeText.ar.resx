@@ -53,4 +53,15 @@
   <data name="Error.BARCODE_RECORD_CODE_UNAVAILABLE" xml:space="preserve"><value>تعذّر إصدار رقم الجهاز؛ حاول مرة أخرى.</value></data>
   <data name="Error.BARCODE_INVENTORY_UNAVAILABLE" xml:space="preserve"><value>تعذّر الوصول إلى خدمة المستودع؛ لم يُحفظ شيء.</value></data>
   <data name="Error.LEGAL_ENTITY_MASTER_UNAVAILABLE" xml:space="preserve"><value>تعذّرت قراءة رمز الشركة؛ لم يُحفظ شيء.</value></data>
+  <data name="Error.LABEL_TEMPLATE_NOT_FOUND" xml:space="preserve"><value>لم يتم العثور على قالب الملصق.</value></data>
+  <data name="Error.LABEL_PRINT_NOT_FOUND" xml:space="preserve"><value>لم يتم العثور على مهمة طباعة الملصقات.</value></data>
+  <data name="Error.LABEL_TEMPLATE_NAME_TAKEN" xml:space="preserve"><value>يوجد قالب ملصق آخر بهذا الاسم.</value></data>
+  <data name="Error.LABEL_SOURCE_INVALID" xml:space="preserve"><value>لا يمكن طباعة هذا الملصق بالقالب أو المواقع المحددة.</value></data>
+  <data name="Error.LABEL_REPRINT_REASON_REQUIRED" xml:space="preserve"><value>إعادة الطباعة تتطلب سببًا.</value></data>
+  <data name="Error.BARCODE_INVALID_STATE.LabelTemplate" xml:space="preserve"><value>هذا الإجراء غير مسموح في حالة القالب الحالية.</value></data>
+  <data name="Label.Field.BinCode" xml:space="preserve"><value>رمز الموقع</value></data>
+  <data name="Label.Field.WarehousePath" xml:space="preserve"><value>المستودع / المنطقة</value></data>
+  <data name="Label.Field.Role" xml:space="preserve"><value>الدور</value></data>
+  <data name="Label.Role.Receiving" xml:space="preserve"><value>الاستلام</value></data>
+  <data name="Label.Role.Staging" xml:space="preserve"><value>تجهيز الشحن</value></data>
 </root>

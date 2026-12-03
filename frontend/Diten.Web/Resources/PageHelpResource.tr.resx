@@ -2547,6 +2547,69 @@
   <data name="Help.SUPERVISORPIN.Immediate" xml:space="preserve">
     <value>PIN'inizi kimseyle paylaşmayın; aşımlar sizin adınızla kaydedilir.</value>
   </data>
+  <data name="Help.LABELTEMPLATES.Purpose" xml:space="preserve">
+    <value>Her etiket türünün nasıl görüneceğini belirleyin: boyutu ve barkodun altına basılan satırlar.</value>
+  </data>
+  <data name="Help.LABELTEMPLATES.Audience" xml:space="preserve">
+    <value>Depo yöneticileri ve etiket sorumluları.</value>
+  </data>
+  <data name="Help.LABELTEMPLATES.Step1Title" xml:space="preserve">
+    <value>Türü ve boyutu seçin</value>
+  </data>
+  <data name="Help.LABELTEMPLATES.Step1" xml:space="preserve">
+    <value>“Yeni Şablon”a basın, bir ad verin, etiket türünü ve etiket rulonuza uyan boyutu seçin.</value>
+  </data>
+  <data name="Help.LABELTEMPLATES.Step2Title" xml:space="preserve">
+    <value>Satırları seçin</value>
+  </data>
+  <data name="Help.LABELTEMPLATES.Step2" xml:space="preserve">
+    <value>Barkodun altına basılacak satırları işaretleyin — raf etiketi için raf kodu, depo / bölge ve rolü.</value>
+  </data>
+  <data name="Help.LABELTEMPLATES.Step3Title" xml:space="preserve">
+    <value>Taslağı kontrol edin</value>
+  </data>
+  <data name="Help.LABELTEMPLATES.Step3" xml:space="preserve">
+    <value>Taslak biçimi ve satırları gösterir; basımlar bununla başlasın istiyorsanız “Bu türün varsayılan şablonu”nu işaretleyip “Kaydet”e basın.</value>
+  </data>
+  <data name="Help.LABELTEMPLATES.Related.LABELPRINTS" xml:space="preserve">
+    <value>Bir şablonla etiket basın</value>
+  </data>
+  <data name="Help.LABELPRINTS.Purpose" xml:space="preserve">
+    <value>Raf etiketlerini PDF olarak basın, hasarlı ya da kaybolan etiketi yeniden basın.</value>
+  </data>
+  <data name="Help.LABELPRINTS.Audience" xml:space="preserve">
+    <value>Rafları etiketleyen depo çalışanları ve sorumluları.</value>
+  </data>
+  <data name="Help.LABELPRINTS.Step1Title" xml:space="preserve">
+    <value>Türü ve şablonu seçin</value>
+  </data>
+  <data name="Help.LABELPRINTS.Step1" xml:space="preserve">
+    <value>“Yeni Basım”a basın; türün varsayılan şablonu seçili gelir, gerekirse değiştirin.</value>
+  </data>
+  <data name="Help.LABELPRINTS.Step2Title" xml:space="preserve">
+    <value>Lokasyonları seçin</value>
+  </data>
+  <data name="Help.LABELPRINTS.Step2" xml:space="preserve">
+    <value>Bir lokasyon arayıp “Ekle”ye basın: “Bu raf” tek etiket basar, “Altındaki tüm raflar” bir bölge ya da deponun altındaki her etkin rafı basar.</value>
+  </data>
+  <data name="Help.LABELPRINTS.Step3Title" xml:space="preserve">
+    <value>Önizlemeyi kontrol edin</value>
+  </data>
+  <data name="Help.LABELPRINTS.Step3" xml:space="preserve">
+    <value>“Önizlemeyi Göster”e basın: ilk etiket ve etiket sayısı görünür. “Bas” ancak önizlemeden sonra etkin olur.</value>
+  </data>
+  <data name="Help.LABELPRINTS.Step4Title" xml:space="preserve">
+    <value>PDF'i yazdırın</value>
+  </data>
+  <data name="Help.LABELPRINTS.Step4" xml:space="preserve">
+    <value>“Bas”a basın: PDF yeni sekmede açılır; tarayıcıdan etiket yazıcınıza yazdırın.</value>
+  </data>
+  <data name="Help.LABELPRINTS.Immediate" xml:space="preserve">
+    <value>Yeniden basım gerekçe ister ve ilk basımın yanında saklanır; SSCC yeniden basımda değişmez.</value>
+  </data>
+  <data name="Help.LABELPRINTS.Related.LABELTEMPLATES" xml:space="preserve">
+    <value>Etiketlerin görünüşünü değiştirin</value>
+  </data>
   <data name="Help.WAVES.Purpose" xml:space="preserve">
     <value>Deponun uygun çıkış siparişlerini kesim saatine göre dalgalara toplayın, toplama görevi olarak serbest bırakın ve her dalganın nereye geldiğini izleyin.</value>
   </data>

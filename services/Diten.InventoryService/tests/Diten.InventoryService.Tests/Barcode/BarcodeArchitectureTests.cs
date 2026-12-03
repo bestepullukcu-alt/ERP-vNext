@@ -27,7 +27,8 @@ public sealed class BarcodeArchitectureTests
     [
         "Diten.InventoryService.Domain/Barcode/", "Diten.InventoryService.Application/Features/Barcode/",
         "Diten.InventoryService.Application/Features/BarcodeScans/", "Diten.InventoryService.Application/Features/ScanDevices/",
-        "Diten.InventoryService.Application/Features/BarcodeSettings/", "Diten.InventoryService.Persistence/Barcode/",
+        "Diten.InventoryService.Application/Features/BarcodeSettings/", "Diten.InventoryService.Application/Features/LabelTemplates/",
+        "Diten.InventoryService.Application/Features/LabelPrints/", "Diten.InventoryService.Persistence/Barcode/",
         "Diten.InventoryService.Api/Barcode/", "Diten.InventoryService.Api/Controllers/Barcode/"
     ];
 
@@ -73,9 +74,10 @@ public sealed class BarcodeArchitectureTests
 
         var binding = rows.Where(r => r.Binding).Select(r => $"{r.Method} {r.Path} {r.Permission}").Order(StringComparer.Ordinal).ToList();
         var served = Actions().SelectMany(a => a.GetCustomAttributes<HttpMethodAttribute>().Select(h => $"{Route(h)} {Key(a)}")).Order(StringComparer.Ordinal).ToList();
-        Assert.Equal(17, binding.Count); // §4.1 the 16 of DL-1 + §4.3 the one of DL-2
+        Assert.Equal(28, binding.Count); // §4.1 the 16 of DL-1 + §4.3 the one of DL-2 + §4.4 the 11 of DL-4
         Assert.Equal(binding, served); // the draft's binding tables = what the service serves (route, verb, key)
         Assert.Contains("GET /barcode/supervisor-pin " + BarcodePermissions.ScanOverridesApprove, binding);
+        Assert.Contains("POST /barcode/label-previews " + BarcodePermissions.LabelPrintsCreate, binding); // the preview needs the print key (pack §14)
 
         // the test's own operation table (what the contract handler validates) is the draft's binding tables too
         Assert.Equal(rows.Where(r => r.Binding).Select(r => $"{r.Method} {r.Path} {r.OperationId}").Order(StringComparer.Ordinal),
@@ -87,9 +89,9 @@ public sealed class BarcodeArchitectureTests
     [Fact]
     public void AC6_every_action_enforces_a_barcode_key_and_the_manifest_declares_exactly_those_keys()
     {
-        Assert.Equal(3, Controllers().Count());
+        Assert.Equal(5, Controllers().Count()); // DL-1: scans, devices, settings; DL-4: label templates, label prints
         Assert.All(Actions(), a => Assert.StartsWith(BarcodePermissions.Prefix, Key(a), StringComparison.Ordinal)); // no action without [HasPermission]
-        Assert.Equal(17, Actions().Count());
+        Assert.Equal(28, Actions().Count());
 
         var enforced = Actions().Select(Key).Distinct(StringComparer.Ordinal).Order(StringComparer.Ordinal).ToList();
         var manifest = new BarcodeRfidManifestProvider().GetManifest();
@@ -252,11 +254,32 @@ public sealed class BarcodeArchitectureTests
         Assert.Contains(".Find(", reader);
         Assert.DoesNotMatch(@"\.(Insert|Update|Replace|Delete|BulkWrite|FindOneAnd)\w*\(", reader);
 
+        // DL-4: the reader of LOCATION and MOD-0178's location roles for the shelf label — Find only, through the owners' constants
+        var labels = Assert.Single(sources, f => Path.GetFileName(f.RelativePath) == "LabelSourceReader.cs").Body;
+        Assert.Contains(".Find(", labels);
+        Assert.Contains("InventoryCollections.Locations", labels);
+        Assert.Contains("WarehouseCollections.LocationRoles", labels);
+        Assert.DoesNotMatch(@"\.(Insert|Update|Replace|Delete|BulkWrite|FindOneAnd)\w*\(", labels);
+
         // the repository writes only the wms_barcode_* collections
         var repository = Assert.Single(sources, f => Path.GetFileName(f.RelativePath) == "BarcodeRepository.cs").Body;
         Assert.All(Regex.Matches(repository, @"GetCollection<[^>]+>\(([^)]*)\)").Select(m => m.Groups[1].Value.Trim()),
             arg => Assert.StartsWith("BarcodeCollections.", arg, StringComparison.Ordinal));
         Assert.All(Diten.InventoryService.Persistence.Barcode.BarcodeCollections.All, name => Assert.StartsWith("wms_barcode_", name, StringComparison.Ordinal));
+    }
+
+    // ── AC-51 ────────────────────────────────────────────────────────────────────────────────────────────
+
+    [Fact]
+    public void AC51_the_server_never_reaches_a_printer_no_socket_no_tcp_and_no_http_client_in_MOD_0182()
+    {
+        var sources = OwnSources();
+        // Q-5 = A (owner decision 03): the PDF goes back to the caller; the browser / the phone prints it
+        var network = new Regex(@"\b(Socket|TcpClient|UdpClient|HttpClient|IHttpClientFactory|WebClient|WebRequest|NetworkStream|SslStream)\b|System\.Net\.Sockets");
+        Assert.DoesNotContain(sources, f => network.IsMatch(f.Body));
+        // the renderer is in the scan (the guard is not vacuous for DL-4)
+        Assert.Contains(sources, f => Path.GetFileName(f.RelativePath) == "LabelRenderer.cs");
+        Assert.Contains(sources, f => Path.GetFileName(f.RelativePath) == "CreateLabelPrintJobHandler.cs");
     }
 
     // ── AC-28 ────────────────────────────────────────────────────────────────────────────────────────────

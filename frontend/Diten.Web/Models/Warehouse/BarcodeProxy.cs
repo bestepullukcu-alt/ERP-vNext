@@ -19,6 +19,15 @@ public static class BarcodePermissionKeys
     public const string DevicesDeactivate = "warehouse.barcode.devices.deactivate";
     public const string SettingsRead = "warehouse.barcode.settings.read";
     public const string SettingsConfigure = "warehouse.barcode.settings.configure";
+
+    // DL-4 (pack §14): the label templates and the label prints (the preview needs the print key)
+    public const string LabelTemplatesRead = "warehouse.barcode.label-templates.read";
+    public const string LabelTemplatesCreate = "warehouse.barcode.label-templates.create";
+    public const string LabelTemplatesUpdate = "warehouse.barcode.label-templates.update";
+    public const string LabelTemplatesActivate = "warehouse.barcode.label-templates.activate";
+    public const string LabelTemplatesDeactivate = "warehouse.barcode.label-templates.deactivate";
+    public const string LabelPrintsRead = "warehouse.barcode.label-prints.read";
+    public const string LabelPrintsCreate = "warehouse.barcode.label-prints.create";
 }
 
 /// <summary>
@@ -36,6 +45,28 @@ public static class BarcodeProxy
     public static readonly IReadOnlyList<string> DeviceStatuses = ["Pending", "Active", "Blocked"];
     public static readonly IReadOnlyList<string> DeviceTypes = ["PhoneCamera", "HandheldScanner", "RfidReader"];
     public static readonly IReadOnlyList<string> Platforms = ["Android", "iOS", "Other"];
+
+    // DL-4 (SCAN-BUNDLE §3.14–§3.17): the label enums the two label screens offer
+    public static readonly IReadOnlyList<string> LabelTypes = ["Location", "LotCase", "Sscc"];
+    public static readonly IReadOnlyList<string> LabelSizes = ["100x150", "100x50", "50x25"];
+    public static readonly IReadOnlyList<string> TemplateStatuses = ["Active", "Inactive"];
+    public static readonly IReadOnlyList<string> SourceScopes = ["Single", "Below"];
+    public static readonly IReadOnlyList<string> ReprintReasons = ["Damaged", "Lost", "PrinterError", "Relabel", "Other"];
+    public static readonly IReadOnlyList<string> LabelLanguages = ["en", "tr", "fr", "es", "zh", "ar", "ru"];
+
+    /// <summary>The kinds DL-4 previews and prints (CT F-3): the shelf label. Lot / case and SSCC labels print from DL-5 on.</summary>
+    public static readonly IReadOnlyList<string> PrintableLabelTypes = ["Location"];
+
+    /// <summary>Each kind's human-readable fields (pack §8.9) — the service's LabelRules.AllowedFields.</summary>
+    public static readonly IReadOnlyDictionary<string, IReadOnlyList<string>> LabelFields = new Dictionary<string, IReadOnlyList<string>>(StringComparer.Ordinal)
+    {
+        ["Location"] = ["BinCode", "WarehousePath", "Role"],
+        ["LotCase"] = ["ProductName", "SkuCode", "Gtin", "Lot", "Expiry"],
+        ["Sscc"] = ["Sscc", "ShipperCompany", "PackageNumber", "OutboundNumber", "ShipToCity", "ShipToDistrict", "ShipToPostalCode"]
+    };
+
+    /// <summary>Every human-readable field of every kind, in the order above.</summary>
+    public static IReadOnlyList<string> AllLabelFields => [.. LabelFields.Values.SelectMany(f => f)];
 
     /// <summary>The scan-event list reads at most 31 days (pack §8.14, AC-35) — the same limit the service enforces.</summary>
     public const int MaxListDays = 31;
@@ -87,6 +118,8 @@ public static class BarcodeErrorMessages
         "BARCODE_DEVICE_NOT_FOUND", "BARCODE_SCAN_NOT_FOUND", "BARCODE_CONFLICT", "BARCODE_INVALID_STATE", "BARCODE_DEVICE_ALREADY_REGISTERED",
         "BARCODE_DEVICE_NAME_TAKEN", "BARCODE_REASON_REQUIRED", "BARCODE_COMPANY_CODE_INVALID", "BARCODE_RECORD_CODE_UNAVAILABLE",
         "BARCODE_INVENTORY_UNAVAILABLE", "BARCODE_PIN_LOCKED",
+        // DL-4 (SCAN-BUNDLE §5.1)
+        "LABEL_TEMPLATE_NOT_FOUND", "LABEL_PRINT_NOT_FOUND", "LABEL_TEMPLATE_NAME_TAKEN", "LABEL_SOURCE_INVALID", "LABEL_REPRINT_REASON_REQUIRED",
         // passed through from INVENTORY / the platform
         "IDEMPOTENCY_KEY_REUSED", "INVALID_REQUEST", "UNKNOWN_LOCATION", "LEGAL_ENTITY_MASTER_UNAVAILABLE", "VALIDATION_ERROR",
         InventoryGatewayClient.CompanyNotSelected
@@ -156,4 +189,38 @@ public sealed class SupervisorPinWriteRequest
     public string? Pin { get; set; }
 
     public override string ToString() => $"{nameof(SupervisorPinWriteRequest)} {{ IdempotencyKey = {IdempotencyKey}, Pin = *** }}";
+}
+
+/// <summary>The body of a label-template write the form script sends to its same-origin proxy (no asp-for binding).</summary>
+public sealed class LabelTemplateWriteRequest
+{
+    public string? IdempotencyKey { get; set; }
+    public string? IfMatch { get; set; }
+    public string? Name { get; set; }
+    public string? LabelType { get; set; }
+    public string? Size { get; set; }
+    public List<string>? HumanReadableFields { get; set; }
+    public bool? IsDefault { get; set; }
+    public string? Note { get; set; }
+}
+
+/// <summary>One source of a label print: a location and how far it reaches (Single = the shelf itself, Below = every shelf under it).</summary>
+public sealed class LabelSourceWriteRequest
+{
+    public string? LocationId { get; set; }
+    public string? Scope { get; set; }
+}
+
+/// <summary>The body of a label preview / print the "Yeni basım" panel sends; a reprint carries the earlier job, a reason code and a note.</summary>
+public sealed class LabelPrintWriteRequest
+{
+    public string? IdempotencyKey { get; set; }
+    public string? LabelType { get; set; }
+    public string? TemplateId { get; set; }
+    public List<LabelSourceWriteRequest>? Sources { get; set; }
+    public int? Copies { get; set; }
+    public string? Language { get; set; }
+    public string? ReprintOfJobId { get; set; }
+    public string? ReprintReasonCode { get; set; }
+    public string? ReprintNote { get; set; }
 }

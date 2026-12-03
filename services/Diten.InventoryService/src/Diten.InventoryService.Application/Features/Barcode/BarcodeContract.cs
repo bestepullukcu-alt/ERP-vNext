@@ -1,7 +1,7 @@
 namespace Diten.InventoryService.Application.Features.Barcode;
 
 /// <summary>
-/// SCAN-BUNDLE v1 (draft <c>docs/analysis/contracts/drafts/scan-bundle-v1-proposal.md</c>, owner MOD-0182) — the constants DL-1 serves: module
+/// SCAN-BUNDLE v1 (draft <c>docs/analysis/contracts/drafts/scan-bundle-v1-proposal.md</c>, owner MOD-0182) — the constants DL-1 and DL-4 serve: module
 /// id, the device headers, idempotency-key bounds, paging, the pairing rules and the <c>operationId</c>s stored as <c>RequestOp</c> on the
 /// command idempotency records (pack §4.11).
 /// </summary>
@@ -51,6 +51,19 @@ public static class BarcodeContract
     public const string OpDeactivateScanDevice = "deactivateScanDevice";
     public const string OpUpdateBarcodeSettings = "updateBarcodeSettings";
     public const string OpSetSupervisorPin = "setSupervisorPin";
+
+    // SCAN-BUNDLE operationIds of the DL-4 writes (draft §4.4)
+    public const string OpCreateLabelTemplate = "createLabelTemplate";
+    public const string OpUpdateLabelTemplate = "updateLabelTemplate";
+    public const string OpActivateLabelTemplate = "activateLabelTemplate";
+    public const string OpDeactivateLabelTemplate = "deactivateLabelTemplate";
+    public const string OpCreateLabelPrintJob = "createLabelPrintJob";
+
+    /// <summary>The <c>RecordCodeRules</c> type of a print job's number (pack §8.13, §22: MOD-0178's temporary counter, type LBL).</summary>
+    public const string LabelRecordType = "LBL";
+
+    /// <summary>The media type of a print job's file.</summary>
+    public const string PdfContentType = "application/pdf";
 
     // body notices (draft §5.3) — not HTTP errors
     public const string DeviceKeyNotReplayed = "BARCODE_DEVICE_KEY_NOT_REPLAYED";

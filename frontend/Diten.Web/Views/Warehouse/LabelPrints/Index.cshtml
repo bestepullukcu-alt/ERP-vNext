@@ -1,0 +1,88 @@
+@using Diten.Web.Views.Warehouse.LabelPrints
+@using Diten.Web.Models.Warehouse
+@using Microsoft.AspNetCore.Mvc.Localization
+@inject IHtmlLocalizer<LabelPrintsIndex> Localizer
+@inject IHtmlLocalizer<Diten.Web.SharedResource> SharedLocalizer
+@inject Diten.Web.Services.IPermissionSnapshot Perms
+@inject HttpClient Http
+@inject Microsoft.Extensions.Configuration.IConfiguration Configuration
+@{
+    ViewData["Title"] = Localizer["LabelPrintsTitle"].Value;
+    ViewData["PageCode"] = "LABELPRINTS"; // UXH-001: the "?" panel shows THIS page's help
+    Layout = "_LayoutTenantShell";
+}
+
+@*
+    MOD-0182 DL-4 — Etiket Basımları (Golden Reference Slim, server mode, proxy profile — pack §8.9, §8.10, §11, §14; AC-48 … AC-52, AC-31 … AC-34).
+
+    UAS-001 — nothing below is drawn without warehouse.barcode.label-prints.read: no heading, no filter, no empty table, no button. No redirect.
+    "Yeni basım", the preview and "Yeniden bas" are drawn only for warehouse.barcode.label-prints.create (absent, not disabled). The service's
+    [HasPermission] stays the authority.
+
+    A print job is insert-only: no edit, no delete. The server never reaches a printer (Q-5 = A): the job's PDF opens in the browser, which
+    prints it. "Bas" stays disabled until the preview has loaded (E-1, AC-52); a failed preview cannot be printed.
+*@
+@if (!Perms.Has(BarcodePermissionKeys.LabelPrintsRead))
+{
+    <partial name="_AccessDenied" model="@Localizer["LabelPrintsTitle"].Value" />
+    return;
+}
+
+@{
+    var company = await Diten.Web.Models.Inventory.CompanySelection.ResolveAsync(
+        Http, Configuration["GatewayUrl"] ?? string.Empty, Context.Request, User, Context.RequestAborted);
+    company.Label = Localizer["CompanyLabel"].Value;
+    company.Placeholder = Localizer["CompanyPlaceholder"].Value;
+    company.SelectHint = Localizer["CompanySelectHint"].Value;
+    company.UnavailableText = Localizer["CompanyUnavailable"].Value;
+    var canCreate = Perms.Has(BarcodePermissionKeys.LabelPrintsCreate);
+}
+
+@* Contract marker: <partial name="_Filter" /> *@
+@if (company.Ready)
+{
+    <partial name="~/Views/Warehouse/LabelPrints/_Filter.cshtml" />
+}
+
+<div class="mb-3">
+    <h5 class="mb-0">@Localizer["LabelPrintsTitle"]</h5>
+    <p class="mb-0 text-muted">@Localizer["PageDescription"]</p>
+</div>
+
+<partial name="~/Views/Inventory/Shared/_CompanySelector.cshtml" model="company" />
+
+@if (company.Ready)
+{
+    @* The list's own failure surface (index.js writes the localized sentence + "Yeniden dene"). *@
+    <div id="lp-list-error" class="alert alert-danger d-none d-flex flex-wrap align-items-center gap-3" role="alert">
+        <span data-lp-error-text></span>
+        <button type="button" class="btn btn-sm btn-outline-danger" id="lp-retry">@Localizer["Retry"]</button>
+    </div>
+
+    @* Contract markers are rendered by _DataTable.cshtml: the shared <partial name="_TableSkeleton" /> (which carries id="skeleton-loader"), <table id="dt-labelprints" data-dt-standard="v2"> *@
+    <partial name="~/Views/Warehouse/LabelPrints/_DataTable.cshtml" />
+
+    @* Contract marker rendered by _DetailsQuickView.cshtml: id="offcanvasDetailsPreview" (the job, its PDF and "Yeniden bas") *@
+    <partial name="~/Views/Warehouse/LabelPrints/_DetailsQuickView.cshtml" />
+
+    @if (canCreate)
+    {
+        <partial name="~/Views/Warehouse/LabelPrints/_CreateEditOffcanvas.cshtml" />
+    }
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/assets/css/Warehouse/warehouse.css" asp-append-version="true" />
+}
+
+@section Scripts {
+    <partial name="~/Views/Shared/_PermissionBootstrap.cshtml" />
+    @* Contract marker: <partial name="_IndexL10n" /> *@
+    <partial name="~/Views/Warehouse/LabelPrints/_IndexL10n.cshtml" />
+    <script src="~/assets/js/Warehouse/LabelPrints/index.l10n.js" asp-append-version="true"></script>
+    @if (company.Ready)
+    {
+        <script src="~/assets/js/Warehouse/LabelPrints/preview.js" asp-append-version="true"></script>
+        <script src="~/assets/js/Warehouse/LabelPrints/index.js" asp-append-version="true"></script>
+    }
+}

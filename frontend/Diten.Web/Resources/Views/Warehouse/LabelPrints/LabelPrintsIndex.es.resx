@@ -1,0 +1,150 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, ...</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, ...</value></resheader>
+  <data name="Actions" xml:space="preserve"><value>Acciones</value></data>
+  <data name="AddNewLabelPrint" xml:space="preserve"><value>Nueva Impresión</value></data>
+  <data name="AddSource" xml:space="preserve"><value>Añadir</value></data>
+  <data name="Barcode.Error.BARCODE_COMPANY_CODE_INVALID" xml:space="preserve"><value>El código de la empresa no puede usarse para los números de dispositivo. Pida a su administrador que corrija el registro de la empresa.</value></data>
+  <data name="Barcode.Error.BARCODE_CONFLICT" xml:space="preserve"><value>Otra persona cambió el registro. Recargue e inténtelo de nuevo.</value></data>
+  <data name="Barcode.Error.BARCODE_DEVICE_ALREADY_REGISTERED" xml:space="preserve"><value>Ya hay un dispositivo registrado con este identificador de instalación en esta empresa.</value></data>
+  <data name="Barcode.Error.BARCODE_DEVICE_NAME_TAKEN" xml:space="preserve"><value>Otro dispositivo en uso ya tiene este nombre.</value></data>
+  <data name="Barcode.Error.BARCODE_DEVICE_NOT_FOUND" xml:space="preserve"><value>No se encontró el dispositivo.</value></data>
+  <data name="Barcode.Error.BARCODE_INVALID_STATE" xml:space="preserve"><value>Esta acción no es posible en el estado actual del dispositivo.</value></data>
+  <data name="Barcode.Error.BARCODE_INVENTORY_UNAVAILABLE" xml:space="preserve"><value>No se pudo acceder al servicio de almacén. Inténtelo de nuevo.</value></data>
+  <data name="Barcode.Error.BARCODE_PIN_LOCKED" xml:space="preserve"><value>El PIN queda bloqueado un tiempo tras demasiados intentos erróneos.</value></data>
+  <data name="Barcode.Error.BARCODE_REASON_REQUIRED" xml:space="preserve"><value>Escriba un motivo de 10 a 500 caracteres.</value></data>
+  <data name="Barcode.Error.BARCODE_RECORD_CODE_UNAVAILABLE" xml:space="preserve"><value>No se pudo emitir un número de dispositivo en este momento. Inténtelo de nuevo en breve.</value></data>
+  <data name="Barcode.Error.BARCODE_SCAN_NOT_FOUND" xml:space="preserve"><value>No se encontró la lectura.</value></data>
+  <data name="Barcode.Error.COMPANY_NOT_SELECTED" xml:space="preserve"><value>Seleccione primero una empresa.</value></data>
+  <data name="Barcode.Error.Conflict" xml:space="preserve"><value>El registro cambió. Recargue e inténtelo de nuevo.</value></data>
+  <data name="Barcode.Error.Generic" xml:space="preserve"><value>Algo salió mal. Inténtelo de nuevo.</value></data>
+  <data name="Barcode.Error.IDEMPOTENCY_KEY_REUSED" xml:space="preserve"><value>Esta solicitud ya se envió con otro contenido. Recargue la página e inténtelo de nuevo.</value></data>
+  <data name="Barcode.Error.INVALID_REQUEST" xml:space="preserve"><value>Algunos valores no son válidos. Revíselos e inténtelo de nuevo.</value></data>
+  <data name="Barcode.Error.Invalid" xml:space="preserve"><value>No se pudo aceptar la solicitud. Revise los valores.</value></data>
+  <data name="Barcode.Error.LABEL_PRINT_NOT_FOUND" xml:space="preserve"><value>No se encontró la impresión de etiquetas.</value></data>
+  <data name="Barcode.Error.LABEL_REPRINT_REASON_REQUIRED" xml:space="preserve"><value>Una reimpresión necesita un motivo; «Otro» necesita una nota de 10 a 500 caracteres.</value></data>
+  <data name="Barcode.Error.LABEL_SOURCE_INVALID" xml:space="preserve"><value>Estas etiquetas no se pueden imprimir con la plantilla y las ubicaciones elegidas.</value></data>
+  <data name="Barcode.Error.LABEL_TEMPLATE_NAME_TAKEN" xml:space="preserve"><value>Otra plantilla ya usa este nombre.</value></data>
+  <data name="Barcode.Error.LABEL_TEMPLATE_NOT_FOUND" xml:space="preserve"><value>No se encontró la plantilla de etiqueta.</value></data>
+  <data name="Barcode.Error.LEGAL_ENTITY_MASTER_UNAVAILABLE" xml:space="preserve"><value>No se pudo leer el registro de la empresa en este momento. Inténtelo de nuevo en breve.</value></data>
+  <data name="Barcode.Error.NoPermission" xml:space="preserve"><value>No tiene permiso para esta acción.</value></data>
+  <data name="Barcode.Error.NotFound" xml:space="preserve"><value>No se encontró el registro.</value></data>
+  <data name="Barcode.Error.ServiceUnavailable" xml:space="preserve"><value>No se pudo acceder al servicio de almacén.</value></data>
+  <data name="Barcode.Error.SessionExpired" xml:space="preserve"><value>Su sesión ha finalizado. Inicie sesión de nuevo.</value></data>
+  <data name="Barcode.Error.TooLarge" xml:space="preserve"><value>Hay demasiadas filas para exportar. Acote los filtros.</value></data>
+  <data name="Barcode.Error.UNKNOWN_LOCATION" xml:space="preserve"><value>El almacén no es un almacén activo de esta empresa.</value></data>
+  <data name="Barcode.Error.VALIDATION_ERROR" xml:space="preserve"><value>Revise los valores señalados e inténtelo de nuevo.</value></data>
+  <data name="ColCreatedAt" xml:space="preserve"><value>Impreso el</value></data>
+  <data name="ColCreatedBy" xml:space="preserve"><value>Impreso por</value></data>
+  <data name="ColLabels" xml:space="preserve"><value>Etiquetas</value></data>
+  <data name="ColNumber" xml:space="preserve"><value>Número</value></data>
+  <data name="ColReprint" xml:space="preserve"><value>Reimpresión</value></data>
+  <data name="ColSources" xml:space="preserve"><value>Ubicaciones</value></data>
+  <data name="ColStatus" xml:space="preserve"><value>Estado</value></data>
+  <data name="ColTemplate" xml:space="preserve"><value>Plantilla</value></data>
+  <data name="ColType" xml:space="preserve"><value>Tipo de etiqueta</value></data>
+  <data name="CompanyLabel" xml:space="preserve"><value>Empresa</value></data>
+  <data name="CompanyPlaceholder" xml:space="preserve"><value>Seleccione una empresa</value></data>
+  <data name="CompanySelectHint" xml:space="preserve"><value>Seleccione la empresa cuyos dispositivos desea gestionar.</value></data>
+  <data name="CompanyUnavailable" xml:space="preserve"><value>Las empresas no se pueden cargar en este momento.</value></data>
+  <data name="DefaultTemplate" xml:space="preserve"><value>{0} (predeterminada)</value></data>
+  <data name="FieldCopies" xml:space="preserve"><value>Copias de cada etiqueta</value></data>
+  <data name="FieldLanguage" xml:space="preserve"><value>Idioma de la etiqueta</value></data>
+  <data name="FieldLocation" xml:space="preserve"><value>Ubicación</value></data>
+  <data name="FieldName" xml:space="preserve"><value>Nombre</value></data>
+  <data name="FieldNote" xml:space="preserve"><value>Nota</value></data>
+  <data name="FieldReason" xml:space="preserve"><value>Motivo de reimpresión</value></data>
+  <data name="FieldReprintNote" xml:space="preserve"><value>Nota</value></data>
+  <data name="FieldScope" xml:space="preserve"><value>Alcance</value></data>
+  <data name="FieldSources" xml:space="preserve"><value>Ubicaciones que etiquetar</value></data>
+  <data name="FieldTemplate" xml:space="preserve"><value>Plantilla</value></data>
+  <data name="FieldType" xml:space="preserve"><value>Tipo de etiqueta</value></data>
+  <data name="FileSize" xml:space="preserve"><value>Tamaño del PDF</value></data>
+  <data name="FileSizeValue" xml:space="preserve"><value>{0} KB</value></data>
+  <data name="FilterReprint" xml:space="preserve"><value>Primera impresión o reimpresión</value></data>
+  <data name="FilterReprintAll" xml:space="preserve"><value>Todas las impresiones</value></data>
+  <data name="FilterReprintFirst" xml:space="preserve"><value>Primeras impresiones</value></data>
+  <data name="FilterReprintOnly" xml:space="preserve"><value>Reimpresiones</value></data>
+  <data name="FilterSearch" xml:space="preserve"><value>Número o plantilla</value></data>
+  <data name="FilterType" xml:space="preserve"><value>Tipo de etiqueta</value></data>
+  <data name="FormTitleCreate" xml:space="preserve"><value>Nueva impresión de etiquetas</value></data>
+  <data name="FormTitleReprint" xml:space="preserve"><value>Reimprimir etiquetas</value></data>
+  <data name="Label.Action.OpenPdf" xml:space="preserve"><value>Abrir PDF</value></data>
+  <data name="Label.Action.Reprint" xml:space="preserve"><value>Reimprimir</value></data>
+  <data name="Label.Language.ar" xml:space="preserve"><value>العربية</value></data>
+  <data name="Label.Language.en" xml:space="preserve"><value>English</value></data>
+  <data name="Label.Language.es" xml:space="preserve"><value>Español</value></data>
+  <data name="Label.Language.fr" xml:space="preserve"><value>Français</value></data>
+  <data name="Label.Language.ru" xml:space="preserve"><value>Русский</value></data>
+  <data name="Label.Language.tr" xml:space="preserve"><value>Türkçe</value></data>
+  <data name="Label.Language.zh" xml:space="preserve"><value>中文</value></data>
+  <data name="Label.LocationType.Bin" xml:space="preserve"><value>ubicación</value></data>
+  <data name="Label.LocationType.StorageLocation" xml:space="preserve"><value>área de almacenamiento</value></data>
+  <data name="Label.LocationType.Warehouse" xml:space="preserve"><value>almacén</value></data>
+  <data name="Label.LocationType.Zone" xml:space="preserve"><value>zona</value></data>
+  <data name="Label.ReprintReason.Damaged" xml:space="preserve"><value>Dañada</value></data>
+  <data name="Label.ReprintReason.Lost" xml:space="preserve"><value>Perdida</value></data>
+  <data name="Label.ReprintReason.Other" xml:space="preserve"><value>Otro</value></data>
+  <data name="Label.ReprintReason.PrinterError" xml:space="preserve"><value>Error de impresora</value></data>
+  <data name="Label.ReprintReason.Relabel" xml:space="preserve"><value>Reetiquetado</value></data>
+  <data name="Label.Saved.Printed" xml:space="preserve"><value>Las etiquetas se imprimieron; el PDF se abre en una pestaña nueva.</value></data>
+  <data name="Label.Saved.Reprinted" xml:space="preserve"><value>Las etiquetas se reimprimieron; el PDF se abre en una pestaña nueva.</value></data>
+  <data name="Label.Scope.Below" xml:space="preserve"><value>Todas las ubicaciones debajo</value></data>
+  <data name="Label.Scope.Single" xml:space="preserve"><value>Esta ubicación</value></data>
+  <data name="Label.ScopeLine.Below" xml:space="preserve"><value>{0} y debajo — {1} ubicaciones</value></data>
+  <data name="Label.ScopeLine.Single" xml:space="preserve"><value>{0} — {1} ubicación</value></data>
+  <data name="Label.Size.100x150" xml:space="preserve"><value>100 × 150 mm</value></data>
+  <data name="Label.Size.100x50" xml:space="preserve"><value>100 × 50 mm</value></data>
+  <data name="Label.Size.50x25" xml:space="preserve"><value>50 × 25 mm</value></data>
+  <data name="Label.SourceReason.LocationNotFound" xml:space="preserve"><value>Una ubicación elegida no se encontró o no está activa.</value></data>
+  <data name="Label.SourceReason.NoBinsBelow" xml:space="preserve"><value>No hay ninguna ubicación activa debajo de una ubicación elegida.</value></data>
+  <data name="Label.SourceReason.NotALabelableBin" xml:space="preserve"><value>Una ubicación elegida como «Esta ubicación» no guarda existencias; elija «Todas las ubicaciones debajo».</value></data>
+  <data name="Label.SourceReason.NotCode128" xml:space="preserve"><value>Un código de ubicación no se puede escribir como código de barras; corríjalo en la ficha de ubicación.</value></data>
+  <data name="Label.SourceReason.ReprintOfNotFound" xml:space="preserve"><value>No se encontró la impresión que se repite.</value></data>
+  <data name="Label.SourceReason.ReprintOfOtherType" xml:space="preserve"><value>La impresión que se repite es de otro tipo de etiqueta.</value></data>
+  <data name="Label.SourceReason.TemplateInactive" xml:space="preserve"><value>La plantilla elegida está inactiva.</value></data>
+  <data name="Label.SourceReason.TemplateNotFound" xml:space="preserve"><value>No se encontró la plantilla elegida.</value></data>
+  <data name="Label.SourceReason.TemplateTypeMismatch" xml:space="preserve"><value>La plantilla elegida es de otro tipo de etiqueta.</value></data>
+  <data name="Label.SourceReason.TooManyLabels" xml:space="preserve"><value>Esta impresión generaría más de 500 etiquetas; elija menos ubicaciones o copias.</value></data>
+  <data name="Label.SourceReason.TypeNotInThisSlice" xml:space="preserve"><value>Este tipo de etiqueta aún no se puede imprimir.</value></data>
+  <data name="Label.Type.Location" xml:space="preserve"><value>Etiqueta de ubicación</value></data>
+  <data name="Label.Type.LotCase" xml:space="preserve"><value>Etiqueta de lote / caja</value></data>
+  <data name="Label.Type.Sscc" xml:space="preserve"><value>Etiqueta SSCC</value></data>
+  <data name="LabelCountLine" xml:space="preserve"><value>{0} etiquetas ({1} copias de cada una)</value></data>
+  <data name="LabelPrintsTitle" xml:space="preserve"><value>Impresiones de etiquetas</value></data>
+  <data name="LanguagePage" xml:space="preserve"><value>El idioma de la página</value></data>
+  <data name="Loading" xml:space="preserve"><value>Cargando…</value></data>
+  <data name="LocationPlaceholder" xml:space="preserve"><value>Buscar un código o un nombre</value></data>
+  <data name="NoActiveTemplate" xml:space="preserve"><value>No hay ninguna plantilla activa de este tipo; cree una en la página Plantillas de etiquetas.</value></data>
+  <data name="NoResults" xml:space="preserve"><value>Sin resultados</value></data>
+  <data name="PageDescription" xml:space="preserve"><value>Previsualice e imprima etiquetas de ubicación en PDF, busque impresiones anteriores y reimprima una etiqueta dañada o perdida con un motivo.</value></data>
+  <data name="PickerUnavailable" xml:space="preserve"><value>Algunas opciones no se pueden cargar en este momento.</value></data>
+  <data name="PreviewAlt" xml:space="preserve"><value>Vista previa de la primera etiqueta</value></data>
+  <data name="PreviewButton" xml:space="preserve"><value>Mostrar Vista Previa</value></data>
+  <data name="PreviewCount" xml:space="preserve"><value>Esta impresión genera {0} etiquetas.</value></data>
+  <data name="PreviewFailed" xml:space="preserve"><value>No se pudo mostrar la vista previa; estas etiquetas no se pueden imprimir.</value></data>
+  <data name="PreviewLoading" xml:space="preserve"><value>Cargando la vista previa…</value></data>
+  <data name="PreviewNeeded" xml:space="preserve"><value>Muestre la vista previa para poder imprimir.</value></data>
+  <data name="PreviewOf" xml:space="preserve"><value>Primera etiqueta: {0}</value></data>
+  <data name="PreviewTitle" xml:space="preserve"><value>Vista previa</value></data>
+  <data name="PrintButton" xml:space="preserve"><value>Imprimir</value></data>
+  <data name="QuickView" xml:space="preserve"><value>Vista Rápida</value></data>
+  <data name="RemoveSource" xml:space="preserve"><value>Quitar esta ubicación</value></data>
+  <data name="ReprintBadge" xml:space="preserve"><value>Reimpresión</value></data>
+  <data name="ReprintNoteHint" xml:space="preserve"><value>Obligatoria para «Otro» (de 10 a 500 caracteres).</value></data>
+  <data name="ReprintOfIntro" xml:space="preserve"><value>Esta impresión repite {0}. Elija por qué se vuelve a imprimir.</value></data>
+  <data name="ReprintOfLine" xml:space="preserve"><value>Repite {0} — {1}</value></data>
+  <data name="Retry" xml:space="preserve"><value>Reintentar</value></data>
+  <data name="Searching" xml:space="preserve"><value>Buscando…</value></data>
+  <data name="SectionJob" xml:space="preserve"><value>Impresión</value></data>
+  <data name="SourcesHint" xml:space="preserve"><value>«Esta ubicación» imprime la propia ubicación; «Todas las ubicaciones debajo» imprime cada ubicación activa bajo un almacén, una zona o un área de almacenamiento. Como máximo 500 etiquetas.</value></data>
+  <data name="TemplateVersion" xml:space="preserve"><value>{0} (versión {1})</value></data>
+  <data name="TypeHint" xml:space="preserve"><value>Las etiquetas de lote / caja y SSCC se imprimirán más adelante desde sus propias pantallas.</value></data>
+  <data name="ValidationCopies" xml:space="preserve"><value>Escriba un número de copias de 1 a 20.</value></data>
+  <data name="ValidationReason" xml:space="preserve"><value>Elija un motivo de reimpresión.</value></data>
+  <data name="ValidationReprintNote" xml:space="preserve"><value>Para «Otro», escriba una nota de 10 a 500 caracteres.</value></data>
+  <data name="ValidationSources" xml:space="preserve"><value>Añada al menos una ubicación.</value></data>
+</root>

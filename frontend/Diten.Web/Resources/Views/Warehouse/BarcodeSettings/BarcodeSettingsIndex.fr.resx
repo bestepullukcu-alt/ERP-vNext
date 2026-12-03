@@ -21,6 +21,11 @@
   <data name="Barcode.Error.IDEMPOTENCY_KEY_REUSED" xml:space="preserve"><value>Cette demande a déjà été envoyée avec un autre contenu. Rechargez la page et réessayez.</value></data>
   <data name="Barcode.Error.INVALID_REQUEST" xml:space="preserve"><value>Certaines valeurs ne sont pas valides. Vérifiez-les et réessayez.</value></data>
   <data name="Barcode.Error.Invalid" xml:space="preserve"><value>La demande n'a pas pu être acceptée. Vérifiez les valeurs.</value></data>
+  <data name="Barcode.Error.LABEL_PRINT_NOT_FOUND" xml:space="preserve"><value>L’impression d’étiquettes est introuvable.</value></data>
+  <data name="Barcode.Error.LABEL_REPRINT_REASON_REQUIRED" xml:space="preserve"><value>Une réimpression exige un motif ; « Autre » exige une note de 10 à 500 caractères.</value></data>
+  <data name="Barcode.Error.LABEL_SOURCE_INVALID" xml:space="preserve"><value>Ces étiquettes ne peuvent pas être imprimées avec le modèle et les emplacements choisis.</value></data>
+  <data name="Barcode.Error.LABEL_TEMPLATE_NAME_TAKEN" xml:space="preserve"><value>Un autre modèle utilise déjà ce nom.</value></data>
+  <data name="Barcode.Error.LABEL_TEMPLATE_NOT_FOUND" xml:space="preserve"><value>Le modèle d’étiquette est introuvable.</value></data>
   <data name="Barcode.Error.LEGAL_ENTITY_MASTER_UNAVAILABLE" xml:space="preserve"><value>La fiche société n'a pas pu être lue pour le moment. Réessayez dans un instant.</value></data>
   <data name="Barcode.Error.NoPermission" xml:space="preserve"><value>Vous n'avez pas l'autorisation d'effectuer cette action.</value></data>
   <data name="Barcode.Error.NotFound" xml:space="preserve"><value>L'enregistrement est introuvable.</value></data>

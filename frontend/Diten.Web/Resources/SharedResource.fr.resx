@@ -1338,6 +1338,18 @@
   <data name="Nav.Page.SUPERVISORPIN" xml:space="preserve">
     <value>Code PIN responsable</value>
   </data>
+  <data name="Nav.Page.LABELTEMPLATES" xml:space="preserve">
+    <value>Modèles d’étiquettes</value>
+  </data>
+  <data name="Nav.Page.LABELPRINTS" xml:space="preserve">
+    <value>Impressions d’étiquettes</value>
+  </data>
+  <data name="Perm.Entity.BARCODELABELTEMPLATES" xml:space="preserve">
+    <value>Modèles d’étiquettes</value>
+  </data>
+  <data name="Perm.Entity.BARCODELABELPRINTS" xml:space="preserve">
+    <value>Impressions d’étiquettes</value>
+  </data>
   <data name="Nav.Module.BUSINESSPARTNERMASTER" xml:space="preserve">
     <value>Référentiel Partenaires commerciaux</value>
   </data>

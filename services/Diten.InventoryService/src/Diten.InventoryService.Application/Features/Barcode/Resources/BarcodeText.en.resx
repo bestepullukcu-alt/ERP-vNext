@@ -53,4 +53,15 @@
   <data name="Error.BARCODE_RECORD_CODE_UNAVAILABLE" xml:space="preserve"><value>The device number could not be issued; try again.</value></data>
   <data name="Error.BARCODE_INVENTORY_UNAVAILABLE" xml:space="preserve"><value>The warehouse service could not be reached; nothing was saved.</value></data>
   <data name="Error.LEGAL_ENTITY_MASTER_UNAVAILABLE" xml:space="preserve"><value>The company's code could not be read; nothing was saved.</value></data>
+  <data name="Error.LABEL_TEMPLATE_NOT_FOUND" xml:space="preserve"><value>Label template not found.</value></data>
+  <data name="Error.LABEL_PRINT_NOT_FOUND" xml:space="preserve"><value>Label print job not found.</value></data>
+  <data name="Error.LABEL_TEMPLATE_NAME_TAKEN" xml:space="preserve"><value>Another label template already has this name.</value></data>
+  <data name="Error.LABEL_SOURCE_INVALID" xml:space="preserve"><value>This label cannot be printed from the selected template or locations.</value></data>
+  <data name="Error.LABEL_REPRINT_REASON_REQUIRED" xml:space="preserve"><value>A reprint needs a reason.</value></data>
+  <data name="Error.BARCODE_INVALID_STATE.LabelTemplate" xml:space="preserve"><value>This action is not allowed in the template's current state.</value></data>
+  <data name="Label.Field.BinCode" xml:space="preserve"><value>Bin code</value></data>
+  <data name="Label.Field.WarehousePath" xml:space="preserve"><value>Warehouse / zone</value></data>
+  <data name="Label.Field.Role" xml:space="preserve"><value>Role</value></data>
+  <data name="Label.Role.Receiving" xml:space="preserve"><value>Receiving</value></data>
+  <data name="Label.Role.Staging" xml:space="preserve"><value>Staging</value></data>
 </root>

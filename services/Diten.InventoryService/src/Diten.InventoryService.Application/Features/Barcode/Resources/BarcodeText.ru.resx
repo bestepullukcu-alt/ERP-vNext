@@ -53,4 +53,15 @@
   <data name="Error.BARCODE_RECORD_CODE_UNAVAILABLE" xml:space="preserve"><value>Не удалось выдать номер устройства; повторите попытку.</value></data>
   <data name="Error.BARCODE_INVENTORY_UNAVAILABLE" xml:space="preserve"><value>Сервис склада недоступен; ничего не сохранено.</value></data>
   <data name="Error.LEGAL_ENTITY_MASTER_UNAVAILABLE" xml:space="preserve"><value>Не удалось прочитать код компании; ничего не сохранено.</value></data>
+  <data name="Error.LABEL_TEMPLATE_NOT_FOUND" xml:space="preserve"><value>Шаблон этикетки не найден.</value></data>
+  <data name="Error.LABEL_PRINT_NOT_FOUND" xml:space="preserve"><value>Задание печати этикеток не найдено.</value></data>
+  <data name="Error.LABEL_TEMPLATE_NAME_TAKEN" xml:space="preserve"><value>Другой шаблон этикетки уже имеет это имя.</value></data>
+  <data name="Error.LABEL_SOURCE_INVALID" xml:space="preserve"><value>Эту этикетку нельзя напечатать с выбранным шаблоном или местами хранения.</value></data>
+  <data name="Error.LABEL_REPRINT_REASON_REQUIRED" xml:space="preserve"><value>Для повторной печати нужна причина.</value></data>
+  <data name="Error.BARCODE_INVALID_STATE.LabelTemplate" xml:space="preserve"><value>Это действие недопустимо в текущем состоянии шаблона.</value></data>
+  <data name="Label.Field.BinCode" xml:space="preserve"><value>Код ячейки</value></data>
+  <data name="Label.Field.WarehousePath" xml:space="preserve"><value>Склад / зона</value></data>
+  <data name="Label.Field.Role" xml:space="preserve"><value>Роль</value></data>
+  <data name="Label.Role.Receiving" xml:space="preserve"><value>Приёмка</value></data>
+  <data name="Label.Role.Staging" xml:space="preserve"><value>Подготовка отгрузки</value></data>
 </root>

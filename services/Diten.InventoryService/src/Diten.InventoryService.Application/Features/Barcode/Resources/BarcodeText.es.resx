@@ -53,4 +53,15 @@
   <data name="Error.BARCODE_RECORD_CODE_UNAVAILABLE" xml:space="preserve"><value>No se pudo emitir el número del dispositivo; inténtelo de nuevo.</value></data>
   <data name="Error.BARCODE_INVENTORY_UNAVAILABLE" xml:space="preserve"><value>No se pudo acceder al servicio de almacén; no se guardó nada.</value></data>
   <data name="Error.LEGAL_ENTITY_MASTER_UNAVAILABLE" xml:space="preserve"><value>No se pudo leer el código de la empresa; no se guardó nada.</value></data>
+  <data name="Error.LABEL_TEMPLATE_NOT_FOUND" xml:space="preserve"><value>Plantilla de etiqueta no encontrada.</value></data>
+  <data name="Error.LABEL_PRINT_NOT_FOUND" xml:space="preserve"><value>Trabajo de impresión de etiquetas no encontrado.</value></data>
+  <data name="Error.LABEL_TEMPLATE_NAME_TAKEN" xml:space="preserve"><value>Ya existe otra plantilla de etiqueta con este nombre.</value></data>
+  <data name="Error.LABEL_SOURCE_INVALID" xml:space="preserve"><value>Esta etiqueta no se puede imprimir con la plantilla o las ubicaciones seleccionadas.</value></data>
+  <data name="Error.LABEL_REPRINT_REASON_REQUIRED" xml:space="preserve"><value>Una reimpresión necesita un motivo.</value></data>
+  <data name="Error.BARCODE_INVALID_STATE.LabelTemplate" xml:space="preserve"><value>Esta acción no está permitida en el estado actual de la plantilla.</value></data>
+  <data name="Label.Field.BinCode" xml:space="preserve"><value>Código de ubicación</value></data>
+  <data name="Label.Field.WarehousePath" xml:space="preserve"><value>Almacén / zona</value></data>
+  <data name="Label.Field.Role" xml:space="preserve"><value>Rol</value></data>
+  <data name="Label.Role.Receiving" xml:space="preserve"><value>Recepción</value></data>
+  <data name="Label.Role.Staging" xml:space="preserve"><value>Preparación de envío</value></data>
 </root>

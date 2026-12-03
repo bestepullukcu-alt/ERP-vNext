@@ -1338,6 +1338,18 @@
   <data name="Nav.Page.SUPERVISORPIN" xml:space="preserve">
     <value>PIN de supervisor</value>
   </data>
+  <data name="Nav.Page.LABELTEMPLATES" xml:space="preserve">
+    <value>Plantillas de etiquetas</value>
+  </data>
+  <data name="Nav.Page.LABELPRINTS" xml:space="preserve">
+    <value>Impresiones de etiquetas</value>
+  </data>
+  <data name="Perm.Entity.BARCODELABELTEMPLATES" xml:space="preserve">
+    <value>Plantillas de etiquetas</value>
+  </data>
+  <data name="Perm.Entity.BARCODELABELPRINTS" xml:space="preserve">
+    <value>Impresiones de etiquetas</value>
+  </data>
   <data name="Nav.Module.BUSINESSPARTNERMASTER" xml:space="preserve">
     <value>Maestro de Socios Comerciales</value>
   </data>

@@ -2547,6 +2547,69 @@
   <data name="Help.SUPERVISORPIN.Immediate" xml:space="preserve">
     <value>لا تشارك رمزك مع أحد؛ تُسجَّل التجاوزات باسمك.</value>
   </data>
+  <data name="Help.LABELTEMPLATES.Purpose" xml:space="preserve">
+    <value>حدد شكل كل نوع من الملصقات: حجمه والسطور المطبوعة تحت الباركود.</value>
+  </data>
+  <data name="Help.LABELTEMPLATES.Audience" xml:space="preserve">
+    <value>مديرو المستودعات ومسؤولو الملصقات.</value>
+  </data>
+  <data name="Help.LABELTEMPLATES.Step1Title" xml:space="preserve">
+    <value>اختر النوع والحجم</value>
+  </data>
+  <data name="Help.LABELTEMPLATES.Step1" xml:space="preserve">
+    <value>اضغط «قالب جديد»، وأعطه اسمًا، واختر نوع الملصق والحجم المناسب لبكرة الملصقات.</value>
+  </data>
+  <data name="Help.LABELTEMPLATES.Step2Title" xml:space="preserve">
+    <value>اختر السطور</value>
+  </data>
+  <data name="Help.LABELTEMPLATES.Step2" xml:space="preserve">
+    <value>حدد السطور المطبوعة تحت الباركود — لملصق الرف: رمز الرف والمستودع / المنطقة ودوره.</value>
+  </data>
+  <data name="Help.LABELTEMPLATES.Step3Title" xml:space="preserve">
+    <value>تحقق من المخطط</value>
+  </data>
+  <data name="Help.LABELTEMPLATES.Step3" xml:space="preserve">
+    <value>يعرض المخطط الشكل والسطور؛ حدد «القالب الافتراضي لهذا النوع» إذا أردت أن تبدأ الطباعة به، ثم اضغط «حفظ».</value>
+  </data>
+  <data name="Help.LABELTEMPLATES.Related.LABELPRINTS" xml:space="preserve">
+    <value>اطبع ملصقات باستخدام قالب</value>
+  </data>
+  <data name="Help.LABELPRINTS.Purpose" xml:space="preserve">
+    <value>اطبع ملصقات الرفوف بصيغة PDF وأعد طباعة الملصق التالف أو المفقود.</value>
+  </data>
+  <data name="Help.LABELPRINTS.Audience" xml:space="preserve">
+    <value>موظفو المستودع الذين يضعون ملصقات الرفوف ومشرفوهم.</value>
+  </data>
+  <data name="Help.LABELPRINTS.Step1Title" xml:space="preserve">
+    <value>اختر النوع والقالب</value>
+  </data>
+  <data name="Help.LABELPRINTS.Step1" xml:space="preserve">
+    <value>اضغط «طباعة جديدة»؛ يتم اختيار القالب الافتراضي للنوع تلقائيًا، وغيّره عند الحاجة.</value>
+  </data>
+  <data name="Help.LABELPRINTS.Step2Title" xml:space="preserve">
+    <value>اختر المواقع</value>
+  </data>
+  <data name="Help.LABELPRINTS.Step2" xml:space="preserve">
+    <value>ابحث عن موقع واضغط «إضافة»: «هذا الرف» يطبع ملصقًا واحدًا، و«كل الرفوف التابعة» يطبع كل رف مفعّل تحت منطقة أو مستودع.</value>
+  </data>
+  <data name="Help.LABELPRINTS.Step3Title" xml:space="preserve">
+    <value>تحقق من المعاينة</value>
+  </data>
+  <data name="Help.LABELPRINTS.Step3" xml:space="preserve">
+    <value>اضغط «عرض المعاينة»: يظهر الملصق الأول وعدد الملصقات. لا يتفعل زر «طباعة» إلا بعد المعاينة.</value>
+  </data>
+  <data name="Help.LABELPRINTS.Step4Title" xml:space="preserve">
+    <value>اطبع ملف PDF</value>
+  </data>
+  <data name="Help.LABELPRINTS.Step4" xml:space="preserve">
+    <value>اضغط «طباعة»: يُفتح ملف PDF في علامة تبويب جديدة؛ اطبعه من المتصفح على طابعة الملصقات.</value>
+  </data>
+  <data name="Help.LABELPRINTS.Immediate" xml:space="preserve">
+    <value>تتطلب إعادة الطباعة سببًا وتُحفظ مع الطباعة الأولى؛ ولا يتغير رمز SSCC عند إعادة طباعة ملصقه.</value>
+  </data>
+  <data name="Help.LABELPRINTS.Related.LABELTEMPLATES" xml:space="preserve">
+    <value>غيّر شكل الملصقات</value>
+  </data>
   <data name="Help.WAVES.Purpose" xml:space="preserve">
     <value>اجمع طلبات الإخراج المؤهلة في المستودع ضمن موجات بحسب وقت الإغلاق، وأطلقها كمهام التقاط وتابع تقدّم كل موجة.</value>
   </data>

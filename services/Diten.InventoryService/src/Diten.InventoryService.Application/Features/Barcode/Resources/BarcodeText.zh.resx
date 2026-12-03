@@ -53,4 +53,15 @@
   <data name="Error.BARCODE_RECORD_CODE_UNAVAILABLE" xml:space="preserve"><value>无法生成设备编号；请重试。</value></data>
   <data name="Error.BARCODE_INVENTORY_UNAVAILABLE" xml:space="preserve"><value>无法连接仓库服务；未保存任何内容。</value></data>
   <data name="Error.LEGAL_ENTITY_MASTER_UNAVAILABLE" xml:space="preserve"><value>无法读取公司代码；未保存任何内容。</value></data>
+  <data name="Error.LABEL_TEMPLATE_NOT_FOUND" xml:space="preserve"><value>未找到标签模板。</value></data>
+  <data name="Error.LABEL_PRINT_NOT_FOUND" xml:space="preserve"><value>未找到标签打印任务。</value></data>
+  <data name="Error.LABEL_TEMPLATE_NAME_TAKEN" xml:space="preserve"><value>已有其他标签模板使用此名称。</value></data>
+  <data name="Error.LABEL_SOURCE_INVALID" xml:space="preserve"><value>无法使用所选模板或库位打印此标签。</value></data>
+  <data name="Error.LABEL_REPRINT_REASON_REQUIRED" xml:space="preserve"><value>重新打印需要原因。</value></data>
+  <data name="Error.BARCODE_INVALID_STATE.LabelTemplate" xml:space="preserve"><value>模板当前状态下不允许此操作。</value></data>
+  <data name="Label.Field.BinCode" xml:space="preserve"><value>库位代码</value></data>
+  <data name="Label.Field.WarehousePath" xml:space="preserve"><value>仓库 / 区域</value></data>
+  <data name="Label.Field.Role" xml:space="preserve"><value>角色</value></data>
+  <data name="Label.Role.Receiving" xml:space="preserve"><value>收货</value></data>
+  <data name="Label.Role.Staging" xml:space="preserve"><value>发运备货</value></data>
 </root>

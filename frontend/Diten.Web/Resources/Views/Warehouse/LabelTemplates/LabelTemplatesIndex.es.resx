@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, ...</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, ...</value></resheader>
+  <data name="Actions" xml:space="preserve"><value>Acciones</value></data>
+  <data name="ActivateConfirm" xml:space="preserve"><value>¿Activar la plantilla «{0}»?</value></data>
+  <data name="AddNewLabelTemplate" xml:space="preserve"><value>Nueva Plantilla</value></data>
+  <data name="Barcode.Error.BARCODE_COMPANY_CODE_INVALID" xml:space="preserve"><value>El código de la empresa no puede usarse para los números de dispositivo. Pida a su administrador que corrija el registro de la empresa.</value></data>
+  <data name="Barcode.Error.BARCODE_CONFLICT" xml:space="preserve"><value>Otra persona cambió el registro. Recargue e inténtelo de nuevo.</value></data>
+  <data name="Barcode.Error.BARCODE_DEVICE_ALREADY_REGISTERED" xml:space="preserve"><value>Ya hay un dispositivo registrado con este identificador de instalación en esta empresa.</value></data>
+  <data name="Barcode.Error.BARCODE_DEVICE_NAME_TAKEN" xml:space="preserve"><value>Otro dispositivo en uso ya tiene este nombre.</value></data>
+  <data name="Barcode.Error.BARCODE_DEVICE_NOT_FOUND" xml:space="preserve"><value>No se encontró el dispositivo.</value></data>
+  <data name="Barcode.Error.BARCODE_INVALID_STATE" xml:space="preserve"><value>Esta acción no es posible en el estado actual del dispositivo.</value></data>
+  <data name="Barcode.Error.BARCODE_INVENTORY_UNAVAILABLE" xml:space="preserve"><value>No se pudo acceder al servicio de almacén. Inténtelo de nuevo.</value></data>
+  <data name="Barcode.Error.BARCODE_PIN_LOCKED" xml:space="preserve"><value>El PIN queda bloqueado un tiempo tras demasiados intentos erróneos.</value></data>
+  <data name="Barcode.Error.BARCODE_REASON_REQUIRED" xml:space="preserve"><value>Escriba un motivo de 10 a 500 caracteres.</value></data>
+  <data name="Barcode.Error.BARCODE_RECORD_CODE_UNAVAILABLE" xml:space="preserve"><value>No se pudo emitir un número de dispositivo en este momento. Inténtelo de nuevo en breve.</value></data>
+  <data name="Barcode.Error.BARCODE_SCAN_NOT_FOUND" xml:space="preserve"><value>No se encontró la lectura.</value></data>
+  <data name="Barcode.Error.COMPANY_NOT_SELECTED" xml:space="preserve"><value>Seleccione primero una empresa.</value></data>
+  <data name="Barcode.Error.Conflict" xml:space="preserve"><value>El registro cambió. Recargue e inténtelo de nuevo.</value></data>
+  <data name="Barcode.Error.Generic" xml:space="preserve"><value>Algo salió mal. Inténtelo de nuevo.</value></data>
+  <data name="Barcode.Error.IDEMPOTENCY_KEY_REUSED" xml:space="preserve"><value>Esta solicitud ya se envió con otro contenido. Recargue la página e inténtelo de nuevo.</value></data>
+  <data name="Barcode.Error.INVALID_REQUEST" xml:space="preserve"><value>Algunos valores no son válidos. Revíselos e inténtelo de nuevo.</value></data>
+  <data name="Barcode.Error.Invalid" xml:space="preserve"><value>No se pudo aceptar la solicitud. Revise los valores.</value></data>
+  <data name="Barcode.Error.LABEL_PRINT_NOT_FOUND" xml:space="preserve"><value>No se encontró la impresión de etiquetas.</value></data>
+  <data name="Barcode.Error.LABEL_REPRINT_REASON_REQUIRED" xml:space="preserve"><value>Una reimpresión necesita un motivo; «Otro» necesita una nota de 10 a 500 caracteres.</value></data>
+  <data name="Barcode.Error.LABEL_SOURCE_INVALID" xml:space="preserve"><value>Estas etiquetas no se pueden imprimir con la plantilla y las ubicaciones elegidas.</value></data>
+  <data name="Barcode.Error.LABEL_TEMPLATE_NAME_TAKEN" xml:space="preserve"><value>Otra plantilla ya usa este nombre.</value></data>
+  <data name="Barcode.Error.LABEL_TEMPLATE_NOT_FOUND" xml:space="preserve"><value>No se encontró la plantilla de etiqueta.</value></data>
+  <data name="Barcode.Error.LEGAL_ENTITY_MASTER_UNAVAILABLE" xml:space="preserve"><value>No se pudo leer el registro de la empresa en este momento. Inténtelo de nuevo en breve.</value></data>
+  <data name="Barcode.Error.NoPermission" xml:space="preserve"><value>No tiene permiso para esta acción.</value></data>
+  <data name="Barcode.Error.NotFound" xml:space="preserve"><value>No se encontró el registro.</value></data>
+  <data name="Barcode.Error.ServiceUnavailable" xml:space="preserve"><value>No se pudo acceder al servicio de almacén.</value></data>
+  <data name="Barcode.Error.SessionExpired" xml:space="preserve"><value>Su sesión ha finalizado. Inicie sesión de nuevo.</value></data>
+  <data name="Barcode.Error.TooLarge" xml:space="preserve"><value>Hay demasiadas filas para exportar. Acote los filtros.</value></data>
+  <data name="Barcode.Error.UNKNOWN_LOCATION" xml:space="preserve"><value>El almacén no es un almacén activo de esta empresa.</value></data>
+  <data name="Barcode.Error.VALIDATION_ERROR" xml:space="preserve"><value>Revise los valores señalados e inténtelo de nuevo.</value></data>
+  <data name="ColDefault" xml:space="preserve"><value>Predeterminada</value></data>
+  <data name="ColFields" xml:space="preserve"><value>Líneas de la etiqueta</value></data>
+  <data name="ColName" xml:space="preserve"><value>Plantilla</value></data>
+  <data name="ColNumber" xml:space="preserve"><value>Número</value></data>
+  <data name="ColSize" xml:space="preserve"><value>Tamaño</value></data>
+  <data name="ColStatus" xml:space="preserve"><value>Estado</value></data>
+  <data name="ColType" xml:space="preserve"><value>Tipo de etiqueta</value></data>
+  <data name="ColUpdated" xml:space="preserve"><value>Último cambio</value></data>
+  <data name="CompanyLabel" xml:space="preserve"><value>Empresa</value></data>
+  <data name="CompanyPlaceholder" xml:space="preserve"><value>Seleccione una empresa</value></data>
+  <data name="CompanySelectHint" xml:space="preserve"><value>Seleccione la empresa cuyos dispositivos desea gestionar.</value></data>
+  <data name="CompanyUnavailable" xml:space="preserve"><value>Las empresas no se pueden cargar en este momento.</value></data>
+  <data name="CreatedBy" xml:space="preserve"><value>Creada por</value></data>
+  <data name="DeactivateConfirm" xml:space="preserve"><value>¿Desactivar la plantilla «{0}»? Ya no se podrá elegir para imprimir y dejará de ser la predeterminada.</value></data>
+  <data name="DefaultBadge" xml:space="preserve"><value>Predeterminada</value></data>
+  <data name="DefaultHint" xml:space="preserve"><value>Al elegirla, la anterior predeterminada del tipo deja de serlo.</value></data>
+  <data name="DefaultNo" xml:space="preserve"><value>No predeterminada</value></data>
+  <data name="DefaultYes" xml:space="preserve"><value>Predeterminada de su tipo</value></data>
+  <data name="FieldDefault" xml:space="preserve"><value>Plantilla predeterminada de este tipo</value></data>
+  <data name="FieldFields" xml:space="preserve"><value>Líneas de la etiqueta</value></data>
+  <data name="FieldName" xml:space="preserve"><value>Nombre</value></data>
+  <data name="FieldNote" xml:space="preserve"><value>Nota</value></data>
+  <data name="FieldSize" xml:space="preserve"><value>Tamaño de la etiqueta</value></data>
+  <data name="FieldType" xml:space="preserve"><value>Tipo de etiqueta</value></data>
+  <data name="FieldsHint" xml:space="preserve"><value>Elija de 1 a 8 líneas; se imprimen bajo el código de barras en este orden.</value></data>
+  <data name="FilterSearch" xml:space="preserve"><value>Nombre de la plantilla</value></data>
+  <data name="FilterType" xml:space="preserve"><value>Tipo de etiqueta</value></data>
+  <data name="FormTitleCreate" xml:space="preserve"><value>Nueva plantilla de etiqueta</value></data>
+  <data name="FormTitleEdit" xml:space="preserve"><value>Editar plantilla de etiqueta</value></data>
+  <data name="Label.Action.Activate" xml:space="preserve"><value>Activar</value></data>
+  <data name="Label.Action.Deactivate" xml:space="preserve"><value>Desactivar</value></data>
+  <data name="Label.Action.Edit" xml:space="preserve"><value>Editar</value></data>
+  <data name="Label.Field.BinCode" xml:space="preserve"><value>Código de ubicación</value></data>
+  <data name="Label.Field.Expiry" xml:space="preserve"><value>Fecha de caducidad</value></data>
+  <data name="Label.Field.Gtin" xml:space="preserve"><value>GTIN</value></data>
+  <data name="Label.Field.Lot" xml:space="preserve"><value>Número de lote</value></data>
+  <data name="Label.Field.OutboundNumber" xml:space="preserve"><value>Número de envío</value></data>
+  <data name="Label.Field.PackageNumber" xml:space="preserve"><value>Número de paquete</value></data>
+  <data name="Label.Field.ProductName" xml:space="preserve"><value>Nombre del producto</value></data>
+  <data name="Label.Field.Role" xml:space="preserve"><value>Rol</value></data>
+  <data name="Label.Field.ShipToCity" xml:space="preserve"><value>Ciudad</value></data>
+  <data name="Label.Field.ShipToDistrict" xml:space="preserve"><value>Distrito</value></data>
+  <data name="Label.Field.ShipToPostalCode" xml:space="preserve"><value>Código postal</value></data>
+  <data name="Label.Field.ShipperCompany" xml:space="preserve"><value>Remitente</value></data>
+  <data name="Label.Field.SkuCode" xml:space="preserve"><value>Código SKU</value></data>
+  <data name="Label.Field.Sscc" xml:space="preserve"><value>SSCC</value></data>
+  <data name="Label.Field.WarehousePath" xml:space="preserve"><value>Almacén / zona</value></data>
+  <data name="Label.Saved.TemplateActivated" xml:space="preserve"><value>La plantilla se activó.</value></data>
+  <data name="Label.Saved.TemplateCreated" xml:space="preserve"><value>La plantilla se guardó.</value></data>
+  <data name="Label.Saved.TemplateDeactivated" xml:space="preserve"><value>La plantilla se desactivó.</value></data>
+  <data name="Label.Saved.TemplateUpdated" xml:space="preserve"><value>La plantilla se actualizó.</value></data>
+  <data name="Label.Size.100x150" xml:space="preserve"><value>100 × 150 mm</value></data>
+  <data name="Label.Size.100x50" xml:space="preserve"><value>100 × 50 mm</value></data>
+  <data name="Label.Size.50x25" xml:space="preserve"><value>50 × 25 mm</value></data>
+  <data name="Label.Status.Active" xml:space="preserve"><value>Activa</value></data>
+  <data name="Label.Status.Inactive" xml:space="preserve"><value>Inactiva</value></data>
+  <data name="Label.Type.Location" xml:space="preserve"><value>Etiqueta de ubicación</value></data>
+  <data name="Label.Type.LotCase" xml:space="preserve"><value>Etiqueta de lote / caja</value></data>
+  <data name="Label.Type.Sscc" xml:space="preserve"><value>Etiqueta SSCC</value></data>
+  <data name="LabelTemplatesTitle" xml:space="preserve"><value>Plantillas de etiquetas</value></data>
+  <data name="Loading" xml:space="preserve"><value>Cargando…</value></data>
+  <data name="NoResults" xml:space="preserve"><value>Sin resultados</value></data>
+  <data name="PageDescription" xml:space="preserve"><value>Elija el tamaño y las líneas de cada tipo de etiqueta; una plantilla por tipo es la predeterminada.</value></data>
+  <data name="PickerUnavailable" xml:space="preserve"><value>Algunas opciones no se pueden cargar en este momento.</value></data>
+  <data name="QuickView" xml:space="preserve"><value>Vista Rápida</value></data>
+  <data name="Retry" xml:space="preserve"><value>Reintentar</value></data>
+  <data name="Searching" xml:space="preserve"><value>Buscando…</value></data>
+  <data name="SectionTemplate" xml:space="preserve"><value>Plantilla</value></data>
+  <data name="SketchHint" xml:space="preserve"><value>La forma del tamaño y las líneas elegidas; el código de barras real aparece en la vista previa de impresión.</value></data>
+  <data name="SketchTitle" xml:space="preserve"><value>Boceto de la etiqueta</value></data>
+  <data name="ValidationFields" xml:space="preserve"><value>Elija al menos una línea.</value></data>
+  <data name="ValidationName" xml:space="preserve"><value>Escriba un nombre de 2 a 80 caracteres.</value></data>
+</root>

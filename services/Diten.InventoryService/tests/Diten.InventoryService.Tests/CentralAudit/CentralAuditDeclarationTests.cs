@@ -70,7 +70,10 @@ public sealed class CentralAuditDeclarationTests
         // 151 after MOD-0180 DL-3 recall + exception actions (pack §5.1 X-10): RecallWaveRemaining, ResolveWaveException — 12 of 0180's 12;
         // measured 149 at the reconcile commit. Both write through WaveRepository.InTransactionAsync and MOD-0178's port through
         // OutboundShipmentRepository.InTransactionAsync: the callback count below is unchanged.
-        Assert.Equal(151, WriteCommands.Length);
+        // 156 after MOD-0182 DL-4 (pack §5.1 X-6 (a) "dilim başı + komutlar"; XMC-001, Beste 2026-11-13 decisions 03): CreateLabelTemplate,
+        // UpdateLabelTemplate, ActivateLabelTemplate, DeactivateLabelTemplate, CreateLabelPrintJob — measured 151 at dcb3685a1. All write
+        // through BarcodeTransactions.InTransactionAsync: the callback count below is unchanged.
+        Assert.Equal(156, WriteCommands.Length);
         Assert.Empty(WriteCommands.Where(t => !typeof(ICentralAuditDeclaration).IsAssignableFrom(t)).Select(t => t.Name));
     }
 

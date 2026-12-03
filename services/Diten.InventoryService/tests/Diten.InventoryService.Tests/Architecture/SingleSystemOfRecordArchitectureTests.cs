@@ -99,8 +99,11 @@ public sealed class SingleSystemOfRecordArchitectureTests
         // MOD-0182 (DL-1, XMC-001 X-5 decision Beste 2026-11-13) — the device registrations, the insert-only scan events and overrides, the
         // supervisor PINs (hash only), the company setting, the command idempotency records and the failed-override trail, prefix wms_barcode_
         // (pack §3, own BarcodeCollections). None is stock: no document carries a quantity.
-        Assert.Equal(["wms_barcode_command_requests", "wms_barcode_devices", "wms_barcode_override_attempts", "wms_barcode_scan_events",
-                "wms_barcode_scan_overrides", "wms_barcode_settings", "wms_barcode_supervisor_pins"],
+        // DL-4 (X-5, the same owner decision — confirmed for DL-4 in ct-owner-decisions-2026-11-27-02 #2): + the label files (PDF bytes), the
+        // insert-only print jobs and the label templates — no quantity either.
+        Assert.Equal(["wms_barcode_command_requests", "wms_barcode_devices", "wms_barcode_label_files", "wms_barcode_label_prints",
+                "wms_barcode_label_templates", "wms_barcode_override_attempts", "wms_barcode_scan_events", "wms_barcode_scan_overrides",
+                "wms_barcode_settings", "wms_barcode_supervisor_pins"],
             Diten.InventoryService.Persistence.Barcode.BarcodeCollections.All.OrderBy(x => x, StringComparer.Ordinal).ToList());
         // MOD-0179 (DL-1, XMC-001 X-5 decision Beste 2026-11-14) — the 3PL partner links, channels (secret references only, no secret value),
         // mappings and the command idempotency records, prefix wms_tpl_ (pack §3, own ThirdPartyLogisticsCollections). None is stock: no

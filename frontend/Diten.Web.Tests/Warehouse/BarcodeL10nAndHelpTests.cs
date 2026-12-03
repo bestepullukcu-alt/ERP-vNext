@@ -38,12 +38,12 @@ public sealed class BarcodeL10nAndHelpTests(WebApplicationFactory<Program> facto
 {
     private static readonly string Web = TraceViewRenderer.WebRoot;
     private static readonly string[] Languages = ["en", "tr", "fr", "es", "zh", "ar", "ru"];
-    private static readonly string[] Modules = ["ScanEvents", "ScanDevices", "BarcodeSettings", "SupervisorPin"];
+    private static readonly string[] Modules = ["ScanEvents", "ScanDevices", "BarcodeSettings", "SupervisorPin", "LabelTemplates", "LabelPrints"];
 
     /// <summary>Every MOD-0182 view folder that exists — the later slices' pages (LabelTemplates, LabelPrints, ScanTrace) join this scan as they arrive.</summary>
     private static readonly string[] AllModules = ["ScanEvents", "ScanDevices", "BarcodeSettings", "SupervisorPin", "LabelTemplates", "LabelPrints", "ScanTrace"];
 
-    public static readonly TheoryData<string> Families = new() { "ScanEvents", "ScanDevices", "BarcodeSettings", "SupervisorPin" };
+    public static readonly TheoryData<string> Families = new() { "ScanEvents", "ScanDevices", "BarcodeSettings", "SupervisorPin", "LabelTemplates", "LabelPrints" };
 
     // The enumerations the scripts and views read by prefix (the contract's enum values, SCAN-BUNDLE §3 / §6).
     private static readonly IReadOnlyDictionary<string, string[]> Enumerations = new Dictionary<string, string[]>(StringComparer.Ordinal)
@@ -62,7 +62,17 @@ public sealed class BarcodeL10nAndHelpTests(WebApplicationFactory<Program> facto
         ["Barcode.Platform."] = [.. BarcodeProxy.Platforms],
         ["Barcode.Health."] = ["silent", "lowBattery", "pinLock"],
         ["Field."] = [.. Diten.Web.Controllers.BarcodeSettingsController.Fields.Select(f => f.Name)],
-        ["Hint."] = [.. Diten.Web.Controllers.BarcodeSettingsController.Fields.Select(f => f.Name)]
+        ["Hint."] = [.. Diten.Web.Controllers.BarcodeSettingsController.Fields.Select(f => f.Name)],
+        // DL-4 (SCAN-BUNDLE §3.14–§3.17): the label screens' enums
+        ["Label.Type."] = [.. BarcodeProxy.LabelTypes],
+        ["Label.Size."] = [.. BarcodeProxy.LabelSizes],
+        ["Label.Field."] = [.. BarcodeProxy.AllLabelFields],
+        ["Label.Status."] = [.. BarcodeProxy.TemplateStatuses],
+        ["Label.Scope."] = [.. BarcodeProxy.SourceScopes],
+        ["Label.ScopeLine."] = [.. BarcodeProxy.SourceScopes],
+        ["Label.ReprintReason."] = [.. BarcodeProxy.ReprintReasons],
+        ["Label.Language."] = [.. BarcodeProxy.LabelLanguages],
+        ["Label.LocationType."] = ["Warehouse", "StorageLocation", "Zone", "Bin"]
     };
 
     /// <summary>
@@ -71,7 +81,11 @@ public sealed class BarcodeL10nAndHelpTests(WebApplicationFactory<Program> facto
     /// </summary>
     private static readonly HashSet<string> SameAsEnglish = new(StringComparer.Ordinal)
     {
-        "*:FieldGtin", "*:FieldSscc", "*:Barcode.Platform.Android", "*:Barcode.Platform.iOS", "fr:Actions", "fr:ColType", "tr:FieldPlatform", "es:ManualBadge"
+        "*:FieldGtin", "*:FieldSscc", "*:Barcode.Platform.Android", "*:Barcode.Platform.iOS", "fr:Actions", "fr:ColType", "tr:FieldPlatform", "es:ManualBadge",
+        // DL-4: GS1 names, millimetre sizes, a language's own name (a language picker names each language in itself), the "KB" unit, French "zone"
+        "*:Label.Field.Gtin", "*:Label.Field.Sscc", "*:Label.Size.100x150", "*:Label.Size.100x50", "*:Label.Size.50x25", "*:FileSizeValue",
+        "*:Label.Language.en", "*:Label.Language.tr", "*:Label.Language.fr", "*:Label.Language.es", "*:Label.Language.zh", "*:Label.Language.ar", "*:Label.Language.ru",
+        "fr:Label.LocationType.Zone"
     };
 
     private static Dictionary<string, string> Rows(string path) =>
@@ -83,9 +97,10 @@ public sealed class BarcodeL10nAndHelpTests(WebApplicationFactory<Program> facto
     /// <summary>A value that is only numbers, units, percent signs or placeholders may equal the English one.</summary>
     private static bool Neutral(string value) => Regex.IsMatch(value, @"^[\d{}\s:/.,–\-%]*$");
 
+    // every script of the page (DL-4: LabelPrints has preview.js beside index.js)
     private static IEnumerable<string> Sources(string module) =>
         Directory.GetFiles(Path.Combine(Web, "Views", "Warehouse", module), "*.cshtml")
-            .Append(Path.Combine(Web, "wwwroot", "assets", "js", "Warehouse", module, "index.js"))
+            .Concat(Directory.GetFiles(Path.Combine(Web, "wwwroot", "assets", "js", "Warehouse", module), "*.js"))
             .Append(Path.Combine(Web, "Controllers", $"{module}Controller.cs"));
 
     private static List<string> UsedKeys(string module)
@@ -178,7 +193,8 @@ public sealed class BarcodeL10nAndHelpTests(WebApplicationFactory<Program> facto
         foreach (var lang in Languages)
         {
             var shared = Rows(Path.Combine(Web, "Resources", $"SharedResource.{lang}.resx"));
-            foreach (var key in new[] { "Nav.Module.BARCODERFID", "Nav.Page.SCANEVENTS", "Nav.Page.SCANDEVICES", "Nav.Page.BARCODESETTINGS", "Nav.Page.SUPERVISORPIN" })
+            foreach (var key in new[] { "Nav.Module.BARCODERFID", "Nav.Page.SCANEVENTS", "Nav.Page.SCANDEVICES", "Nav.Page.BARCODESETTINGS", "Nav.Page.SUPERVISORPIN",
+                         "Nav.Page.LABELTEMPLATES", "Nav.Page.LABELPRINTS", "Perm.Entity.BARCODELABELTEMPLATES", "Perm.Entity.BARCODELABELPRINTS" })
                 Assert.False(string.IsNullOrWhiteSpace(shared.GetValueOrDefault(key)), $"{lang}: {key}");
             // AC-35: the cards' window label, in every language, names 24 (hours) — not "today"
             Assert.Contains("24", Family("ScanEvents")[lang]["Kpi.Window"], StringComparison.Ordinal);
@@ -195,7 +211,9 @@ public sealed class BarcodeL10nAndHelpTests(WebApplicationFactory<Program> facto
         { "SCANEVENTS", 3, true, "ScanEvents" },
         { "SCANDEVICES", 3, true, "ScanDevices" },
         { "BARCODESETTINGS", 2, false, "BarcodeSettings" },
-        { "SUPERVISORPIN", 2, true, "SupervisorPin" }
+        { "SUPERVISORPIN", 2, true, "SupervisorPin" },
+        { "LABELTEMPLATES", 3, false, "LabelTemplates" },
+        { "LABELPRINTS", 4, true, "LabelPrints" }
     };
 
     [Theory]
@@ -261,6 +279,9 @@ public sealed class BarcodeL10nAndHelpTests(WebApplicationFactory<Program> facto
         Assert.Equal(["Index.cshtml", "_CreateEditOffcanvas.cshtml", "_DataTable.cshtml", "_DetailsQuickView.cshtml", "_Filter.cshtml", "_IndexL10n.cshtml"], ViewNames("ScanDevices"));
         Assert.Equal(["Index.cshtml", "_IndexL10n.cshtml"], ViewNames("BarcodeSettings"));
         Assert.Equal(["Index.cshtml", "_IndexL10n.cshtml"], ViewNames("SupervisorPin"));
+        // DL-4 (WP §1.1 "Ekranlar"): both label pages are full Golden Slim lists with a form and a side panel
+        foreach (var module in new[] { "LabelTemplates", "LabelPrints" })
+            Assert.Equal(["Index.cshtml", "_CreateEditOffcanvas.cshtml", "_DataTable.cshtml", "_DetailsQuickView.cshtml", "_Filter.cshtml", "_IndexL10n.cshtml"], ViewNames(module));
     }
 
     private static List<string> ViewNames(string module) =>
@@ -272,7 +293,8 @@ public sealed class BarcodeL10nAndHelpTests(WebApplicationFactory<Program> facto
     private static readonly string[] Skeleton =
         ["inlineFilterHost", "skeleton-loader", "data-dt-data-mode", "<h5 class=\"mb-0\"", "offcanvasDetailsPreview", "offcanvasCreateEdit", "offcanvasDeviceReason",
          "dt-scanevents", "dt-scandevices", "data-se-kpi", "formScanDevice", "formDeviceReason", "formBarcodeSettings", "formSupervisorPin", "sp-status", "bs-card",
-         "inventory-company-selector", "ScanEvents/index.js", "ScanDevices/index.js", "BarcodeSettings/index.js", "SupervisorPin/index.js", "type=\"password\""];
+         "inventory-company-selector", "ScanEvents/index.js", "ScanDevices/index.js", "BarcodeSettings/index.js", "SupervisorPin/index.js", "type=\"password\"",
+         "dt-labeltemplates", "dt-labelprints", "formLabelTemplate", "formLabelPrint", "LabelTemplates/index.js", "LabelPrints/index.js", "LabelPrints/preview.js"];
 
     public static readonly TheoryData<string, string[]> WithoutTheKey = new()
     {
@@ -280,7 +302,10 @@ public sealed class BarcodeL10nAndHelpTests(WebApplicationFactory<Program> facto
         { "ScanEvents", [BarcodePermissionKeys.DevicesRead, BarcodePermissionKeys.SettingsRead, BarcodePermissionKeys.ScanOverridesApprove] },
         { "ScanDevices", [BarcodePermissionKeys.ScanEventsRead, BarcodePermissionKeys.DevicesCreate, BarcodePermissionKeys.DevicesUpdate, BarcodePermissionKeys.DevicesDeactivate] },
         { "BarcodeSettings", [BarcodePermissionKeys.SettingsConfigure, BarcodePermissionKeys.DevicesRead] },
-        { "SupervisorPin", [BarcodePermissionKeys.ScanEventsRead, BarcodePermissionKeys.SettingsRead, BarcodePermissionKeys.DevicesRead] }
+        { "SupervisorPin", [BarcodePermissionKeys.ScanEventsRead, BarcodePermissionKeys.SettingsRead, BarcodePermissionKeys.DevicesRead] },
+        { "LabelTemplates", [BarcodePermissionKeys.LabelPrintsRead, BarcodePermissionKeys.LabelTemplatesCreate, BarcodePermissionKeys.LabelTemplatesUpdate,
+            BarcodePermissionKeys.LabelTemplatesDeactivate, BarcodePermissionKeys.DevicesRead] },
+        { "LabelPrints", [BarcodePermissionKeys.LabelTemplatesRead, BarcodePermissionKeys.LabelPrintsCreate, BarcodePermissionKeys.ScanEventsRead] }
     };
 
     [Theory]
@@ -328,6 +353,46 @@ public sealed class BarcodeL10nAndHelpTests(WebApplicationFactory<Program> facto
         var configurer = await RenderAsync("BarcodeSettings", "en", BarcodePermissionKeys.SettingsRead, BarcodePermissionKeys.SettingsConfigure);
         Assert.Contains("btnSaveBarcodeSettings", configurer, StringComparison.Ordinal);
         Assert.Equal(0, Regex.Matches(configurer, "data-setting=\"[a-zA-Z]+\"[^>]*disabled").Count);
+    }
+
+    [Fact]
+    public async Task AC34_a_label_control_whose_key_the_reader_lacks_is_absent()
+    {
+        // label-templates.read only: the list and the side panel — no form
+        var reader = await RenderAsync("LabelTemplates", "en", BarcodePermissionKeys.LabelTemplatesRead);
+        Assert.Contains("dt-labeltemplates", reader, StringComparison.Ordinal);
+        Assert.Contains("offcanvasDetailsPreview", reader, StringComparison.Ordinal);
+        foreach (var marker in new[] { "offcanvasCreateEdit", "formLabelTemplate", "btnSaveLabelTemplate" })
+            Assert.False(reader.Contains(marker, StringComparison.Ordinal), $"a read-only template reader gets {marker}");
+        var editor = await RenderAsync("LabelTemplates", "en", BarcodePermissionKeys.LabelTemplatesRead, BarcodePermissionKeys.LabelTemplatesUpdate);
+        Assert.Contains("formLabelTemplate", editor, StringComparison.Ordinal);
+
+        // the script draws activate / deactivate only for their keys (the browser half is the vitest barcode-screens test)
+        var script = File.ReadAllText(Path.Combine(Web, "wwwroot", "assets", "js", "Warehouse", "LabelTemplates", "index.js"));
+        Assert.Contains("visible: canDeactivate() && full.status === 'Active'", script, StringComparison.Ordinal);
+        Assert.Contains("can('warehouse.barcode.label-templates.deactivate')", script, StringComparison.Ordinal);
+
+        // label-prints.read only: the jobs and their PDF — no "Yeni basım" panel, no preview, no print button
+        var jobs = await RenderAsync("LabelPrints", "en", BarcodePermissionKeys.LabelPrintsRead);
+        Assert.Contains("dt-labelprints", jobs, StringComparison.Ordinal);
+        foreach (var marker in new[] { "offcanvasCreateEdit", "formLabelPrint", "btnPrintLabels", "data-preview" })
+            Assert.False(jobs.Contains(marker, StringComparison.Ordinal), $"a read-only print reader gets {marker}");
+
+        // AC-52 (server half): the print button is drawn DISABLED — the preview enables it (preview.js; vitest barcode-screens)
+        var printer = await RenderAsync("LabelPrints", "en", BarcodePermissionKeys.LabelPrintsRead, BarcodePermissionKeys.LabelPrintsCreate);
+        Assert.Matches("<button[^>]*data-print-button[^>]*id=\"btnPrintLabels\"[^>]*disabled", printer);
+        Assert.Contains("data-preview", printer, StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public void AC33_every_label_source_reason_has_its_sentence_in_all_seven_languages()
+    {
+        var family = Family("LabelPrints");
+        foreach (var lang in Languages)
+            foreach (var reason in Diten.Web.Controllers.LabelPrintsController.SourceReasons)
+                Assert.False(string.IsNullOrWhiteSpace(family[lang].GetValueOrDefault($"Label.SourceReason.{reason}")), $"{lang}: Label.SourceReason.{reason}");
+        foreach (var key in new[] { "Label.Saved.Printed", "Label.Saved.Reprinted" })
+            Assert.All(Languages, lang => Assert.True(family[lang].ContainsKey(key), $"{lang}: {key}"));
     }
 
     // ── AC-35, AC-36, AC-37 (what the views draw) ────────────────────────────────────────────────────────
@@ -378,13 +443,15 @@ public sealed class BarcodeL10nAndHelpTests(WebApplicationFactory<Program> facto
     [InlineData("ScanDevices", BarcodePermissionKeys.DevicesRead)]
     [InlineData("BarcodeSettings", BarcodePermissionKeys.SettingsRead)]
     [InlineData("SupervisorPin", BarcodePermissionKeys.ScanOverridesApprove)]
+    [InlineData("LabelTemplates", BarcodePermissionKeys.LabelTemplatesRead)]
+    [InlineData("LabelPrints", BarcodePermissionKeys.LabelPrintsRead)]
     public async Task AC33_the_page_speaks_arabic_and_its_markup_has_no_physical_left_or_right(string module, string key)
     {
         var arabic = await RenderAsync(module, "ar", key);
         Assert.Contains(Family(module)["ar"][$"{module}Title"], arabic, StringComparison.Ordinal);
         Assert.DoesNotContain(Family(module)["en"]["PageDescription"], arabic, StringComparison.Ordinal);
         foreach (var file in Directory.GetFiles(Path.Combine(Web, "Views", "Warehouse", module), "*.cshtml")
-                     .Append(Path.Combine(Web, "wwwroot", "assets", "js", "Warehouse", module, "index.js")))
+                     .Concat(Directory.GetFiles(Path.Combine(Web, "wwwroot", "assets", "js", "Warehouse", module), "*.js")))
         {
             // RTL (localization-standard §5): logical spacing only — ms-/me-/ps-/pe-, text-start/-end; no ml-/mr-/pl-/pr-, no float/text left/right
             Assert.DoesNotMatch(@"\b(ml|mr|pl|pr)-\d\b|\bfloat-(left|right)\b|\btext-(left|right)\b|margin-(left|right)|padding-(left|right)", File.ReadAllText(file));

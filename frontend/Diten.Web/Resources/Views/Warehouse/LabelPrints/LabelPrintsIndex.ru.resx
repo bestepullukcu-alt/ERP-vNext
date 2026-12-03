@@ -1,0 +1,150 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, ...</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, ...</value></resheader>
+  <data name="Actions" xml:space="preserve"><value>Действия</value></data>
+  <data name="AddNewLabelPrint" xml:space="preserve"><value>Новая Печать</value></data>
+  <data name="AddSource" xml:space="preserve"><value>Добавить</value></data>
+  <data name="Barcode.Error.BARCODE_COMPANY_CODE_INVALID" xml:space="preserve"><value>Код компании нельзя использовать для номеров устройств. Попросите администратора исправить запись компании.</value></data>
+  <data name="Barcode.Error.BARCODE_CONFLICT" xml:space="preserve"><value>Запись изменена другим пользователем. Обновите страницу и повторите.</value></data>
+  <data name="Barcode.Error.BARCODE_DEVICE_ALREADY_REGISTERED" xml:space="preserve"><value>Устройство с таким идентификатором установки уже зарегистрировано в этой компании.</value></data>
+  <data name="Barcode.Error.BARCODE_DEVICE_NAME_TAKEN" xml:space="preserve"><value>Это имя уже носит другое используемое устройство.</value></data>
+  <data name="Barcode.Error.BARCODE_DEVICE_NOT_FOUND" xml:space="preserve"><value>Устройство не найдено.</value></data>
+  <data name="Barcode.Error.BARCODE_INVALID_STATE" xml:space="preserve"><value>Это действие невозможно в текущем состоянии устройства.</value></data>
+  <data name="Barcode.Error.BARCODE_INVENTORY_UNAVAILABLE" xml:space="preserve"><value>Не удалось связаться со службой склада. Повторите попытку.</value></data>
+  <data name="Barcode.Error.BARCODE_PIN_LOCKED" xml:space="preserve"><value>PIN временно заблокирован после слишком многих неверных попыток.</value></data>
+  <data name="Barcode.Error.BARCODE_REASON_REQUIRED" xml:space="preserve"><value>Укажите причину длиной от 10 до 500 символов.</value></data>
+  <data name="Barcode.Error.BARCODE_RECORD_CODE_UNAVAILABLE" xml:space="preserve"><value>Сейчас не удалось выдать номер устройства. Повторите чуть позже.</value></data>
+  <data name="Barcode.Error.BARCODE_SCAN_NOT_FOUND" xml:space="preserve"><value>Сканирование не найдено.</value></data>
+  <data name="Barcode.Error.COMPANY_NOT_SELECTED" xml:space="preserve"><value>Сначала выберите компанию.</value></data>
+  <data name="Barcode.Error.Conflict" xml:space="preserve"><value>Запись изменилась. Обновите страницу и повторите.</value></data>
+  <data name="Barcode.Error.Generic" xml:space="preserve"><value>Что-то пошло не так. Повторите попытку.</value></data>
+  <data name="Barcode.Error.IDEMPOTENCY_KEY_REUSED" xml:space="preserve"><value>Этот запрос уже был отправлен с другим содержимым. Обновите страницу и повторите.</value></data>
+  <data name="Barcode.Error.INVALID_REQUEST" xml:space="preserve"><value>Некоторые значения недопустимы. Проверьте их и повторите.</value></data>
+  <data name="Barcode.Error.Invalid" xml:space="preserve"><value>Запрос не принят. Проверьте значения.</value></data>
+  <data name="Barcode.Error.LABEL_PRINT_NOT_FOUND" xml:space="preserve"><value>Печать этикеток не найдена.</value></data>
+  <data name="Barcode.Error.LABEL_REPRINT_REASON_REQUIRED" xml:space="preserve"><value>Для повторной печати нужна причина; для «Другое» — примечание от 10 до 500 символов.</value></data>
+  <data name="Barcode.Error.LABEL_SOURCE_INVALID" xml:space="preserve"><value>Эти этикетки нельзя напечатать с выбранным шаблоном и местами хранения.</value></data>
+  <data name="Barcode.Error.LABEL_TEMPLATE_NAME_TAKEN" xml:space="preserve"><value>Это имя уже используется другим шаблоном.</value></data>
+  <data name="Barcode.Error.LABEL_TEMPLATE_NOT_FOUND" xml:space="preserve"><value>Шаблон этикетки не найден.</value></data>
+  <data name="Barcode.Error.LEGAL_ENTITY_MASTER_UNAVAILABLE" xml:space="preserve"><value>Сейчас не удалось прочитать запись компании. Повторите чуть позже.</value></data>
+  <data name="Barcode.Error.NoPermission" xml:space="preserve"><value>У вас нет прав на это действие.</value></data>
+  <data name="Barcode.Error.NotFound" xml:space="preserve"><value>Запись не найдена.</value></data>
+  <data name="Barcode.Error.ServiceUnavailable" xml:space="preserve"><value>Не удалось связаться со службой склада.</value></data>
+  <data name="Barcode.Error.SessionExpired" xml:space="preserve"><value>Сеанс завершён. Войдите снова.</value></data>
+  <data name="Barcode.Error.TooLarge" xml:space="preserve"><value>Слишком много строк для экспорта. Сузьте фильтры.</value></data>
+  <data name="Barcode.Error.UNKNOWN_LOCATION" xml:space="preserve"><value>Склад не является действующим складом этой компании.</value></data>
+  <data name="Barcode.Error.VALIDATION_ERROR" xml:space="preserve"><value>Проверьте отмеченные значения и повторите.</value></data>
+  <data name="ColCreatedAt" xml:space="preserve"><value>Время печати</value></data>
+  <data name="ColCreatedBy" xml:space="preserve"><value>Напечатал</value></data>
+  <data name="ColLabels" xml:space="preserve"><value>Этикеток</value></data>
+  <data name="ColNumber" xml:space="preserve"><value>Номер</value></data>
+  <data name="ColReprint" xml:space="preserve"><value>Повторная печать</value></data>
+  <data name="ColSources" xml:space="preserve"><value>Места хранения</value></data>
+  <data name="ColStatus" xml:space="preserve"><value>Статус</value></data>
+  <data name="ColTemplate" xml:space="preserve"><value>Шаблон</value></data>
+  <data name="ColType" xml:space="preserve"><value>Тип этикетки</value></data>
+  <data name="CompanyLabel" xml:space="preserve"><value>Компания</value></data>
+  <data name="CompanyPlaceholder" xml:space="preserve"><value>Выберите компанию</value></data>
+  <data name="CompanySelectHint" xml:space="preserve"><value>Выберите компанию, устройствами которой хотите управлять.</value></data>
+  <data name="CompanyUnavailable" xml:space="preserve"><value>Сейчас не удаётся загрузить компании.</value></data>
+  <data name="DefaultTemplate" xml:space="preserve"><value>{0} (по умолчанию)</value></data>
+  <data name="FieldCopies" xml:space="preserve"><value>Копий каждой этикетки</value></data>
+  <data name="FieldLanguage" xml:space="preserve"><value>Язык этикетки</value></data>
+  <data name="FieldLocation" xml:space="preserve"><value>Место хранения</value></data>
+  <data name="FieldName" xml:space="preserve"><value>Название</value></data>
+  <data name="FieldNote" xml:space="preserve"><value>Примечание</value></data>
+  <data name="FieldReason" xml:space="preserve"><value>Причина повторной печати</value></data>
+  <data name="FieldReprintNote" xml:space="preserve"><value>Примечание</value></data>
+  <data name="FieldScope" xml:space="preserve"><value>Охват</value></data>
+  <data name="FieldSources" xml:space="preserve"><value>Места хранения для этикеток</value></data>
+  <data name="FieldTemplate" xml:space="preserve"><value>Шаблон</value></data>
+  <data name="FieldType" xml:space="preserve"><value>Тип этикетки</value></data>
+  <data name="FileSize" xml:space="preserve"><value>Размер PDF</value></data>
+  <data name="FileSizeValue" xml:space="preserve"><value>{0} КБ</value></data>
+  <data name="FilterReprint" xml:space="preserve"><value>Первая или повторная печать</value></data>
+  <data name="FilterReprintAll" xml:space="preserve"><value>Все печати</value></data>
+  <data name="FilterReprintFirst" xml:space="preserve"><value>Первые печати</value></data>
+  <data name="FilterReprintOnly" xml:space="preserve"><value>Повторные печати</value></data>
+  <data name="FilterSearch" xml:space="preserve"><value>Номер или шаблон</value></data>
+  <data name="FilterType" xml:space="preserve"><value>Тип этикетки</value></data>
+  <data name="FormTitleCreate" xml:space="preserve"><value>Новая печать этикеток</value></data>
+  <data name="FormTitleReprint" xml:space="preserve"><value>Повторная печать этикеток</value></data>
+  <data name="Label.Action.OpenPdf" xml:space="preserve"><value>Открыть PDF</value></data>
+  <data name="Label.Action.Reprint" xml:space="preserve"><value>Перепечатать</value></data>
+  <data name="Label.Language.ar" xml:space="preserve"><value>العربية</value></data>
+  <data name="Label.Language.en" xml:space="preserve"><value>English</value></data>
+  <data name="Label.Language.es" xml:space="preserve"><value>Español</value></data>
+  <data name="Label.Language.fr" xml:space="preserve"><value>Français</value></data>
+  <data name="Label.Language.ru" xml:space="preserve"><value>Русский</value></data>
+  <data name="Label.Language.tr" xml:space="preserve"><value>Türkçe</value></data>
+  <data name="Label.Language.zh" xml:space="preserve"><value>中文</value></data>
+  <data name="Label.LocationType.Bin" xml:space="preserve"><value>ячейка</value></data>
+  <data name="Label.LocationType.StorageLocation" xml:space="preserve"><value>участок хранения</value></data>
+  <data name="Label.LocationType.Warehouse" xml:space="preserve"><value>склад</value></data>
+  <data name="Label.LocationType.Zone" xml:space="preserve"><value>зона</value></data>
+  <data name="Label.ReprintReason.Damaged" xml:space="preserve"><value>Повреждена</value></data>
+  <data name="Label.ReprintReason.Lost" xml:space="preserve"><value>Утеряна</value></data>
+  <data name="Label.ReprintReason.Other" xml:space="preserve"><value>Другое</value></data>
+  <data name="Label.ReprintReason.PrinterError" xml:space="preserve"><value>Ошибка принтера</value></data>
+  <data name="Label.ReprintReason.Relabel" xml:space="preserve"><value>Перемаркировка</value></data>
+  <data name="Label.Saved.Printed" xml:space="preserve"><value>Этикетки напечатаны; PDF откроется в новой вкладке.</value></data>
+  <data name="Label.Saved.Reprinted" xml:space="preserve"><value>Этикетки перепечатаны; PDF откроется в новой вкладке.</value></data>
+  <data name="Label.Scope.Below" xml:space="preserve"><value>Все места ниже</value></data>
+  <data name="Label.Scope.Single" xml:space="preserve"><value>Это место</value></data>
+  <data name="Label.ScopeLine.Below" xml:space="preserve"><value>{0} и ниже — мест: {1}</value></data>
+  <data name="Label.ScopeLine.Single" xml:space="preserve"><value>{0} — мест: {1}</value></data>
+  <data name="Label.Size.100x150" xml:space="preserve"><value>100 × 150 мм</value></data>
+  <data name="Label.Size.100x50" xml:space="preserve"><value>100 × 50 мм</value></data>
+  <data name="Label.Size.50x25" xml:space="preserve"><value>50 × 25 мм</value></data>
+  <data name="Label.SourceReason.LocationNotFound" xml:space="preserve"><value>Одно из выбранных мест не найдено или неактивно.</value></data>
+  <data name="Label.SourceReason.NoBinsBelow" xml:space="preserve"><value>Под одним из выбранных мест нет активных мест хранения.</value></data>
+  <data name="Label.SourceReason.NotALabelableBin" xml:space="preserve"><value>Место, выбранное как «Это место», не хранит запасы; выберите «Все места ниже».</value></data>
+  <data name="Label.SourceReason.NotCode128" xml:space="preserve"><value>Код места нельзя записать штрихкодом; исправьте его в карточке места хранения.</value></data>
+  <data name="Label.SourceReason.ReprintOfNotFound" xml:space="preserve"><value>Повторяемая печать не найдена.</value></data>
+  <data name="Label.SourceReason.ReprintOfOtherType" xml:space="preserve"><value>Повторяемая печать относится к другому типу этикетки.</value></data>
+  <data name="Label.SourceReason.TemplateInactive" xml:space="preserve"><value>Выбранный шаблон неактивен.</value></data>
+  <data name="Label.SourceReason.TemplateNotFound" xml:space="preserve"><value>Выбранный шаблон не найден.</value></data>
+  <data name="Label.SourceReason.TemplateTypeMismatch" xml:space="preserve"><value>Выбранный шаблон предназначен для другого типа этикетки.</value></data>
+  <data name="Label.SourceReason.TooManyLabels" xml:space="preserve"><value>Эта печать создаст более 500 этикеток; выберите меньше мест или копий.</value></data>
+  <data name="Label.SourceReason.TypeNotInThisSlice" xml:space="preserve"><value>Этот тип этикетки пока нельзя печатать.</value></data>
+  <data name="Label.Type.Location" xml:space="preserve"><value>Этикетка места хранения</value></data>
+  <data name="Label.Type.LotCase" xml:space="preserve"><value>Этикетка партии / короба</value></data>
+  <data name="Label.Type.Sscc" xml:space="preserve"><value>Этикетка SSCC</value></data>
+  <data name="LabelCountLine" xml:space="preserve"><value>Этикеток: {0} (по {1} копии)</value></data>
+  <data name="LabelPrintsTitle" xml:space="preserve"><value>Печать этикеток</value></data>
+  <data name="LanguagePage" xml:space="preserve"><value>Язык страницы</value></data>
+  <data name="Loading" xml:space="preserve"><value>Загрузка…</value></data>
+  <data name="LocationPlaceholder" xml:space="preserve"><value>Найдите код или название</value></data>
+  <data name="NoActiveTemplate" xml:space="preserve"><value>Нет активного шаблона этого типа; создайте его на странице «Шаблоны этикеток».</value></data>
+  <data name="NoResults" xml:space="preserve"><value>Нет результатов</value></data>
+  <data name="PageDescription" xml:space="preserve"><value>Просматривайте и печатайте этикетки мест хранения в PDF, находите прошлые печати и перепечатывайте повреждённую или утерянную этикетку с указанием причины.</value></data>
+  <data name="PickerUnavailable" xml:space="preserve"><value>Некоторые варианты сейчас не загружаются.</value></data>
+  <data name="PreviewAlt" xml:space="preserve"><value>Предпросмотр первой этикетки</value></data>
+  <data name="PreviewButton" xml:space="preserve"><value>Показать Предпросмотр</value></data>
+  <data name="PreviewCount" xml:space="preserve"><value>Эта печать создаст этикеток: {0}.</value></data>
+  <data name="PreviewFailed" xml:space="preserve"><value>Не удалось показать предпросмотр; эти этикетки нельзя напечатать.</value></data>
+  <data name="PreviewLoading" xml:space="preserve"><value>Загрузка предпросмотра…</value></data>
+  <data name="PreviewNeeded" xml:space="preserve"><value>Покажите предпросмотр, чтобы включить печать.</value></data>
+  <data name="PreviewOf" xml:space="preserve"><value>Первая этикетка: {0}</value></data>
+  <data name="PreviewTitle" xml:space="preserve"><value>Предпросмотр</value></data>
+  <data name="PrintButton" xml:space="preserve"><value>Печать</value></data>
+  <data name="QuickView" xml:space="preserve"><value>Быстрый Просмотр</value></data>
+  <data name="RemoveSource" xml:space="preserve"><value>Убрать это место</value></data>
+  <data name="ReprintBadge" xml:space="preserve"><value>Повтор</value></data>
+  <data name="ReprintNoteHint" xml:space="preserve"><value>Обязательно для «Другое» (от 10 до 500 символов).</value></data>
+  <data name="ReprintOfIntro" xml:space="preserve"><value>Эта печать повторяет {0}. Укажите причину повторной печати.</value></data>
+  <data name="ReprintOfLine" xml:space="preserve"><value>Повторяет {0} — {1}</value></data>
+  <data name="Retry" xml:space="preserve"><value>Повторить</value></data>
+  <data name="Searching" xml:space="preserve"><value>Поиск…</value></data>
+  <data name="SectionJob" xml:space="preserve"><value>Печать</value></data>
+  <data name="SourcesHint" xml:space="preserve"><value>«Это место» печатает само место; «Все места ниже» печатает каждое активное место под складом, зоной или участком хранения. Не более 500 этикеток.</value></data>
+  <data name="TemplateVersion" xml:space="preserve"><value>{0} (версия {1})</value></data>
+  <data name="TypeHint" xml:space="preserve"><value>Этикетки партий / коробов и SSCC позже будут печататься со своих экранов.</value></data>
+  <data name="ValidationCopies" xml:space="preserve"><value>Введите число копий от 1 до 20.</value></data>
+  <data name="ValidationReason" xml:space="preserve"><value>Выберите причину повторной печати.</value></data>
+  <data name="ValidationReprintNote" xml:space="preserve"><value>Для «Другое» напишите примечание от 10 до 500 символов.</value></data>
+  <data name="ValidationSources" xml:space="preserve"><value>Добавьте хотя бы одно место хранения.</value></data>
+</root>

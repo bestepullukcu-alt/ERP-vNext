@@ -53,4 +53,15 @@
   <data name="Error.BARCODE_RECORD_CODE_UNAVAILABLE" xml:space="preserve"><value>Le numéro de l'appareil n'a pas pu être attribué ; réessayez.</value></data>
   <data name="Error.BARCODE_INVENTORY_UNAVAILABLE" xml:space="preserve"><value>Le service d'entrepôt est injoignable ; rien n'a été enregistré.</value></data>
   <data name="Error.LEGAL_ENTITY_MASTER_UNAVAILABLE" xml:space="preserve"><value>Le code de la société n'a pas pu être lu ; rien n'a été enregistré.</value></data>
+  <data name="Error.LABEL_TEMPLATE_NOT_FOUND" xml:space="preserve"><value>Modèle d'étiquette introuvable.</value></data>
+  <data name="Error.LABEL_PRINT_NOT_FOUND" xml:space="preserve"><value>Travail d'impression d'étiquettes introuvable.</value></data>
+  <data name="Error.LABEL_TEMPLATE_NAME_TAKEN" xml:space="preserve"><value>Un autre modèle d'étiquette porte déjà ce nom.</value></data>
+  <data name="Error.LABEL_SOURCE_INVALID" xml:space="preserve"><value>Cette étiquette ne peut pas être imprimée avec le modèle ou les emplacements choisis.</value></data>
+  <data name="Error.LABEL_REPRINT_REASON_REQUIRED" xml:space="preserve"><value>Une réimpression nécessite un motif.</value></data>
+  <data name="Error.BARCODE_INVALID_STATE.LabelTemplate" xml:space="preserve"><value>Cette action n'est pas autorisée dans l'état actuel du modèle.</value></data>
+  <data name="Label.Field.BinCode" xml:space="preserve"><value>Code d'emplacement</value></data>
+  <data name="Label.Field.WarehousePath" xml:space="preserve"><value>Entrepôt / zone</value></data>
+  <data name="Label.Field.Role" xml:space="preserve"><value>Rôle</value></data>
+  <data name="Label.Role.Receiving" xml:space="preserve"><value>Réception</value></data>
+  <data name="Label.Role.Staging" xml:space="preserve"><value>Préparation d'expédition</value></data>
 </root>

@@ -35,6 +35,9 @@ public static class PageHelpCatalog
             ["WAVES"] = [new("WAVEPLANNER", "bx-grid-alt"), new("WAVEEXCEPTIONS", "bx-bell")],
             // MOD-0182 DL-2 (pack §25): the scan monitor points at the devices its scans came from (SCANTRACE joins with DL-7)
             ["SCANEVENTS"] = [new("SCANDEVICES", "bx-mobile-alt")],
+            // MOD-0182 DL-4 (pack §25): the label templates and the label prints point at each other
+            ["LABELTEMPLATES"] = [new("LABELPRINTS", "bx-printer")],
+            ["LABELPRINTS"] = [new("LABELTEMPLATES", "bx-purchase-tag")],
         };
 
     private static readonly IReadOnlyDictionary<string, IReadOnlyList<string>> StepIcons =
@@ -121,6 +124,8 @@ public static class PageHelpCatalog
             ["SCANDEVICES"] = ["bx-check-shield", "bx-battery", "bx-block"],
             ["BARCODESETTINGS"] = ["bx-slider-alt", "bx-lock-alt"],
             ["SUPERVISORPIN"] = ["bx-key", "bx-refresh"],
+            ["LABELTEMPLATES"] = ["bx-purchase-tag", "bx-list-check", "bx-show"],
+            ["LABELPRINTS"] = ["bx-purchase-tag", "bx-map-pin", "bx-show", "bx-printer"],
         };
 
     /// <summary>The icon of step <paramref name="step"/> (1-based) of a page, or <see cref="DefaultStepIcon"/>.</summary>
