@@ -115,37 +115,22 @@ public sealed class InvoiceRematchHostTests(ProcurementMongoReplicaSet mongo) : 
 
     public async Task InitializeAsync()
     {
-        var database = await mongo.FreshDatabaseAsync();
+        await mongo.FreshDatabaseAsync();
         _factory = new InvoiceMatchApiFactory(mongo, _policy);
         _ = _factory.Server;
-        await DropDefectiveResolveKeyIndexAsync(database);
+        await WaitForHostIndexesAsync();
     }
 
     /// <summary>
-    /// KNOWN DEFECT (pre-existing on <c>origin/main</c>, reported with DL-6, not fixed here — outside the slice's paths):
-    /// <c>ux_tenant_le_resolvekey</c> is a UNIQUE compound index declared <c>Sparse</c>, but a compound sparse index still
-    /// indexes every document that has <c>TenantId</c>, and the driver writes <c>ResolveIdempotencyKey: null</c> — so one
-    /// company can hold only ONE exception without a resolve key (measured on <c>a778a32a9</c>: the second invoice's match to
-    /// <c>Exception</c> answers 500 DuplicateKey). DL-6's rules (one closed + one new <c>Open</c>; orphans) need more than one
-    /// such exception, so these tests remove that one index once the host has created it (the host's index initializer runs
-    /// once at start-up) and measure DL-6 itself. Every other index stays as production creates it.
+    /// The host's index initializer runs once, in the background, after start-up; the tests that follow measure the match
+    /// against the indexes production creates (F-1: <c>ux_tenant_le_resolvekey</c> is a partial unique index, so several
+    /// exceptions without a resolve key coexist in one company). Waits for the initializer's own task, so no document is
+    /// written while an index build is still running.
     /// </summary>
-    private async Task DropDefectiveResolveKeyIndexAsync(IMongoDatabase database)
+    private async Task WaitForHostIndexesAsync()
     {
-        var exceptions = database.GetCollection<MatchException>(InvoiceMatchIndexConfiguration.MatchExceptionCollectionName);
-        for (var attempt = 0; attempt < 300; attempt++)
-        {
-            var names = (await (await exceptions.Indexes.ListAsync()).ToListAsync()).Select(i => i["name"].AsString).ToList();
-            if (names.Contains("ux_tenant_le_resolvekey"))
-            {
-                await exceptions.Indexes.DropOneAsync("ux_tenant_le_resolvekey");
-                return;
-            }
-
-            await Task.Delay(100);
-        }
-
-        throw new TimeoutException("The host did not create the match-exception indexes.");
+        var initializer = _factory.Services.GetServices<IHostedService>().OfType<MongoIndexInitializerHostedService>().Single();
+        await initializer.ExecuteTask!.WaitAsync(TimeSpan.FromSeconds(60));
     }
 
     public Task DisposeAsync()
@@ -220,7 +205,7 @@ public sealed class InvoiceRematchHostTests(ProcurementMongoReplicaSet mongo) : 
             SupplierId = "SUP-DL6",
             PoId = PoId,
             InvoiceNumber = "N-" + invoiceId,
-            IdempotencyKey = "capture-" + invoiceId,                     // the Web always sends one (a keyless capture meets the same index defect)
+            IdempotencyKey = "capture-" + invoiceId,                     // the Web always sends one
             Currency = "TRY",
             Status = status,
             Lines = [new InvoiceLine { PoLineId = "POL-1", ItemId = Item, Quantity = quantity, UnitPrice = "10", LineAmount = amount }],
