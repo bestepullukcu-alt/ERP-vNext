@@ -1,7 +1,6 @@
 # WP-MOD0188-DL3 — Talep planlama DL-3: bağlı koşu (bound-run 1.0.0) üretici kanıtları, Q-5 / Q-6 / Q-7, MOD-0190 okuma kanıtı
 
-Tarih: 2026-12-03 · Veren: CT (WMS CT oturumu, merkez / Beste adına) · Durum: **TASLAK — başlama kapısı kapalı (§0 K-2: §4 Karar 1
-ve 2 açık); kod kuyruğunda sırası LL-4'e bağlı**
+Tarih: 2026-12-03 · Veren: CT (WMS CT oturumu, merkez / Beste adına) · Durum: **TASLAK — §4 Karar 1–4 kararlandı (QQ-1…QQ-4, 2026-12-03); kod kuyruğunda sırası LL-4'e bağlı**
 
 - **Modül:** MOD-0188 Demand Planning (supply-chain-execution), kiracı modülü, MVP-4, sahip Beste (paket künyesi `owner`).
 - **Servis:** `Diten.PlanningService`, port **5068** — `AGENTS.md` §3 tablosu satır 82 (`origin/main` @ `9ecce653c`, ölçüldü); geçici
@@ -46,7 +45,7 @@ Bu belge kod, commit, push, PR ya da dağıtım izni değildir.
    - Bugün bu worktree: paket r5e `c72ac6e0…`, onay satırı yok → **tutmaz**.
    - r5e künyesinin `status_note`'u: "r5e main'e girince r4 onayı dosyanın sha256'sına uymaz ve bütün dilimler yeniden onay ister" ve BB-7
      (r5 / r5e, DL-3 ile aynı onay turu). Yani r5e onay satırı olmadan `main`'e girerse K-1 DL-3 dahil **bütün dilimler** için kırmızıya
-     döner. Hangi sürümle başlanacağı **§4 Karar 1 (TBD)**.
+     döner. Hangi sürümle başlanacağı **§4 Karar 1 — KARARLANDI: r4 (QQ-1)**.
    - DL-3 metni iki sürümde aynıdır (CT ölçümü: `diff` r4 → r5e; r4'ten kalkan satırlar yalnız künye `revision` / `status_note`, §3'te bir
      madde ve §14'te üç DL-4 izin satırı; AC-D30…AC-D38, §15 r2/r3/r4 maddeleri, §17 r2 paragrafı ve §18 r3/r4 kapıları bayt-eşit taşınmış,
      yalnız satır numaraları kaymış). Bu ölçüm onayın yerine geçmez.
@@ -168,9 +167,9 @@ canlı okuyucu — §4 Karar 4 aksini demedikçe); rol / izin şablonu ataması;
 DL-3 üretici tarafını **bağ okuyucu seam'i ile** kanıtlar (bağı test ikizi verir, kalıcı bağ gerekmez). Seam kanıtları: **AC-D30, AC-D31,
 AC-D34, AC-D36, AC-D37**. Bunlar yeşil olmadan MOD-0189 DL-2 başlamaz (MOD-0189 r4 §18 satır 306; AA-2). MOD-0189'un yarısı AC-BR18'dir.
 
-## 4. Kararlar (TBD — Beste)
+## 4. Kararlar (1–4 KARARLANDI — Beste 2026-12-03, `ct-owner-decisions-2026-12-03-12.md` QQ-1…QQ-4; 5–8 CT önerisiyle açık)
 
-1. **Bağlayıcı paket sürümü — TBD.** r4 (`5619413d…`, satır 123, `main`'de) onaylı; r5e (`c72ac6e0…`) onaysız ve yalnız bu worktree'de; BB-7
+1. **Bağlayıcı paket sürümü — KARARLANDI (QQ-1): kod r4 ile başlar; r5e onay satırı DL-3 kabul / PR turunda.** r4 (`5619413d…`, satır 123, `main`'de) onaylı; r5e (`c72ac6e0…`) onaysız ve yalnız bu worktree'de; BB-7
    "r5, DL-3 ile aynı onay turunda". Seçenekler:
    - (a) **DL-3 r4 ile:** dalda paket r4 kalır (K-1 bugün tutar). r5e, DL-3 dalı `main`'e girene kadar `main`'e alınmaz; r5e onay satırı ayrı
      turda bütün dilimleri yeniden onaylar. Risk: BB-7'deki "aynı tur" ile zamanlama ayrışır.
@@ -179,7 +178,7 @@ AC-D34, AC-D36, AC-D37**. Bunlar yeşil olmadan MOD-0189 DL-2 başlamaz (MOD-018
    - (c) **BB-7 harfiyen:** DL-3 kodu r4 ile başlar; r5e onay satırı DL-3'ün kabul / PR turunda verilir; r5e `main`'e DL-3 PR'ından önce
      girerse K-1 kırmızıdır ve DL-3 durur.
    CT önerisi yok; karar sahibin.
-2. **Dal — TBD.** Kaynaklarda MOD-0188 / MVP-4 için geçerli dal kuralı bulunamadı:
+2. **Dal — KARARLANDI (QQ-2): origin/main'den kısa dal (AA-12 / P-5 deseni).** Kaynaklarda MOD-0188 / MVP-4 için geçerli dal kuralı bulunamadı:
    - AA-12 (`ct-owner-decisions-2026-12-02-04.md`) yalnız **MVP-6** için "origin/main'den kısa dal (P-5 deseni)"; P-5
      (`docs/records/decisions/2026-11/ct-owner-decisions-2026-11-30-03.md:28`) yalnız **MVP-2** için.
    - Paket künyesi `branch: feature/sce/mod-0188-demand-planning` (uzakta `9bd834404`, 2026-10-15, `origin/main`'in atası — eski).
@@ -188,12 +187,12 @@ AC-D34, AC-D36, AC-D37**. Bunlar yeşil olmadan MOD-0189 DL-2 başlamaz (MOD-018
      değiştirdi; LL-4'teki "hat birleştirmesi" bu hatla ilgili olabilir (CT çıkarımı, doğrulanmadı).
    Seçenekler: (a) künyedeki dal adı, `origin/main`'den yeniden; (b) `origin/main`'den kısa dal (AA-12 / P-5 deseninin MVP-4'e uzatılması —
    yeni karar ister); (c) tek çalışma hattı. Push / PR izni bu seçimden bağımsız olarak ayrıca istenir.
-3. **Q-6 sayım ortamı — TBD.** Paket §15 r4 (c) paylaşılan geliştirme Mongo'sunda yalnız salt-okunur sayıma izin verir, (b) yalnız fixture
+3. **Q-6 sayım ortamı — KARARLANDI (QQ-3): geliştiricinin kendi test veritabanı; paylaşılan veriyle sayım canlı turda.** Paket §15 r4 (c) paylaşılan geliştirme Mongo'sunda yalnız salt-okunur sayıma izin verir, (b) yalnız fixture
    üzerindeki sayımı ölçüm saymaz. Bu brifin ortam kuralı "Mongo 27017 kullanılmaz". PlanningService `appsettings.json:9-11`'de bağlantı
    dizesi boş, veritabanı adı `DitenERP`; paylaşılan geliştirme Mongo'sunun adresi / portu repoda yok (ölçüldü). Seçenekler: (a) sayımı
    Beste / Ali'nin adını verdiği ortamda, adı verilen kişinin koşması (geliştirici paylaşılan Mongo'ya bağlanmaz); (b) geliştiriciye salt-okunur
    tek sorgu izni (ortam adıyla); (c) Q-6'yı DL-3 kabulünden ayırmak — paket AC-D35'i DL-3'e koyduğu için paket revizyonu ister.
-4. **AC-D38'in kanıt yolu — TBD.** Üretimde okuma yetki kaynakları "Unconfigured" (§1); gerçek Gateway'de izinli okuma bugün 503'tür (CT
+4. **AC-D38'in kanıt yolu — KARARLANDI (QQ-4): süreç içi HTTP host; Gateway kolu canlı turda; gerçek yetki kaynağı ayrı revizyon.** Üretimde okuma yetki kaynakları "Unconfigured" (§1); gerçek Gateway'de izinli okuma bugün 503'tür (CT
    çıkarımı). Seçenekler: (a) AC-D38 süreç içi HTTP host + test yetki kaynağıyla (`RevisionReadHttpMongoIntegrationTests` deseni) kanıtlanır;
    Gateway kolu "canlı turda" (WP-0186-DL6 RC-8 deseni), kabul o zamana dek KOŞULLU; (b) DL-3'e gerçek yetki kaynağı eklenir — paket
    kapsamında yazılı değil, paket revizyonu ister. İnceleme r4 F-1 (başlıksız / doğrulanamayan şirketin kodu yok) aynı kararda ele alınır:
