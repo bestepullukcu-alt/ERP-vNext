@@ -1,0 +1,31 @@
+# MOD-0230 — bağımsız yazılmış tam kaynak inceleme isteği R5/01
+
+- **Hedef:** external source-manifest.json @ sha256 `173c512311faf65983ce95e0d75869151273abe8e4a5b46c1e60d3806ff4a10a` (ilk yazılmış R5 kaynak teslimi)
+- **Kaynak commit:** canonical read-only input e00dda8a25fdf066d043d51cfbe0d04b2b378009; source files external, bu committe oldukları iddia edilmez. CT control `8d241c70cee327c6d6ff4852dd131b25dc528bd1` · chore/ct/pvg-ct-01 yerel.
+- **Risk:** HIGH — mevcut onaylı yöntemde dış süreç/IPC/Job/kimlik ve AC45 kanıt zinciri; actual prompt kapısı HIGH.
+- **Önceki sürüm ve incelemeler:** bu yazılmış source için ilk bağımsız inceleme; prompt ve method incelemeleri bu yeni kaynak incelemesinin yerine geçmez.
+- **Yetki:** kayıtlı kullanıcı yöntem kapsamı «onaylıyorum» (2026-12-02), doğrudan «ready-onay» (2026-12-03), actual require/PQG0 ve ayrı Root source-only GO6b9eff63; build/runtime kapalı.
+- **İsteyen / hazırlayan / tarih:** PVG Control Tower · /root ·2026-12-03 Asia/Baku.
+- **İnceleyen:** yeni geçmişsiz Codex alt ajan · istenen model/effort inherited · fiilî ölçülmedikçe unknown; author≠reviewer.
+- **ZIP:** VT-R5-WRITTEN-SOURCE-REVIEW-01.zip · sha256 `967a46c4a6fb6f5afdf08c4bfe7290ade4efa614ce9b3bb624f59f74d545b469` · 5816459B · 8 üye (MANIFEST.sha256 dahil).
+  - Yeri: `C:\Users\epenc\.codex\visualizations\2026\11\20\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\verification-raw\pvg-pr460-main-merge-01\GOVERNANCE-REVALIDATION-EXECUTION-01\VT-R5-WRITTEN-SOURCE-REVIEW-01.zip` (dış inceleme paketi depoya girmez).
+- **Bulgu dosyası:** docs/records/reviews/MOD-0230/2026-12-03-pvg-r5-written-source-01.md (inceleme sonrası kayıtlanacak).
+- **Prompt bloğunun SHA-256'sı:** `1fc73509f477beff3ecad840955cf62021d419853551e57e5ec7db7171f618be`.
+
+Paket, external yazılmış9dosyanın mekanik Root freeze'i ve değiştirilmemiş normal prompt_gate kaynak ZIP'ini tam taşır. review_zip.py yalnız Gitref/module-pack girdisi kabul eder; bu dış source review ZIP'i onun çıktısı diye sunulmaz. Module pack değiştirilmez/onaylanmaz; missing-source ayıklaması veya kısmi normal paket uydurulmaz. Bu kayıt teslimden önce commit edilir; inceleme henüz başlamadı.
+
+## İnceleme prompt'u
+
+```text
+Hedef: Codex — MOD-0230 R5 yazılmış FULL kaynak bağımsız incelemesi 01. İnceleyensin; kaynak yazarı veya bu CT'nin geçmişini gören oturum değilsin.
+Yalnız aşağıdaki exact ZIP'i oku; canlı repo/başka sohbet/ek dış kaynak kullanma. Kaynak, kuyruk, kayıt veya ZIP düzenleme; kod/commit/SDK/compiler/native/runtime/test çalıştırma yok. İki create-exclusive inceleme çıktısı dışında dosya yazma.
+Model · Effort: requested inherited; kullandığın model/effort/ajan kimliğini başta yaz; ölçülemiyorsa unknown. Yazar /root/pvg_r5_source_author_01; sen farklı ajan olmalısın.
+Önce ZIP byte/SHA ve MANIFEST.sha256 tüm üyelerini doğrula. WRITTEN-SOURCE.zip içindeki9full dosyanın tüm baytlarını, kendi MANIFEST'ini ve ROOT-FREEZE.json ile eşliğini doğrula; hedef source-manifest.json SHA256 173c512311faf65983ce95e0d75869151273abe8e4a5b46c1e60d3806ff4a10a. Manifest kendisini hashlemez; kendi hash'i dış Root freeze'dedir.
+CANONICAL-NORMAL-INPUT.zip değiştirilmemiş gerçek prompt_gate pack çıktısıdır:5737501B/SHAea8a0d35e7f3ea5aa5da6502bbd155f0cba0336f315acad449816acfe4b37665; PROMPT.md+74fullsources. Prompt SHA4163eb832f1eab400e8c96e6e762346cab950b657a713d367784280d8bbbd15f; single sourceHEAD e00dda8a25fdf066d043d51cfbe0d04b2b378009. İçerideki arşivleri yalnız statik oku, programları import/exec etme. Normal prompt ve normatif method/contract/gate/owner/module/domain/rules bağlarını oku. Eski belgelerin tarihsel state/GO ve yöntem alternatifleri güncel canonical prompt/owner kararı yerine geçmez. Control kayıtları kaynak fazının yetki sınırıdır; başarı kanıtı değildir.
+Görev: yeni yazılmış exact8kaynak+manifestin TAMAMINI incele. Gereksinim, giriş/çıkış/veri şekli ve bağımlılık/load-order/IPC/Job/native owner/deadline/sonuç/TRX/classifier/baseline observer+runner consumer kontratlarının kaynakta karşılığını kendin değerlendir. G4 kaynakZIP'i içindeki üç program/üç data, full reader/environment gövdeleri, CASE-SPEC ve canonical F kaynağı bağlamını kullan; sekiz consumer eşliğini ve sekiz fault/16stage kabulünü actual kaynakla karşılaştır. Manifest açıklaması tek başına kod kanıtı değildir. Kod doğru görünse bile ölçülmeyen API/ABI/compiler/CLR/nesting/crash/runtime uyumu için çalışma PASS'ı verme. Kaynak fazı henüz build/runtime istemez; future fresh matrix/config/Root GO dosyaları bu yazımın önkoşulu değildir, runtime parametreleri/güvenli ret yolları incelenir.
+Yalnız file read/hash/diff, JSON/XML parse, Python ast.parse (import/exec/py_compile yok), yerleşik PowerShell Parser AST kullanılabilir. DLL/own assembly yükleme, SDK/dotnet/compiler/Roslyn/Add-Type/native/process/job/CIM/TCP/FSW/IPC/test/classifier/probe/build/restore/install yok. Yeni parser/helper yazma. İnceleme raporu/proof'u host Python standard library ile yazmak hazırlanmış source programını çalıştırmak değildir.
+Eksik/atıf verilmiş fakat ZIP'te olmayan zorunlu girdiyi bulgu yaz. Her bulgu exact source dosyası/satırı ve somut karşıörnek/etkiyle desteklensin. Kapsam dışı history'yi tam semantik okumuş sayma; okunmuş gövde/algoritmik doğrulama/örnekleme/erişilemeyen alanı ayrı belirt.
+Çıktı: hedef source-manifest.json@173c512311faf65983ce95e0d75869151273abe8e4a5b46c1e60d3806ff4a10a; POLICY-REVIEW-START, model/effort/ajan/yazar ayrımı, read kapsamı ve input pins; F-n | ENGEL|ORTA|DÜŞÜK | bulgu+dosya:satır | açık | inceleyen |2026-12-03. Kritik/engelleyici/diğer açık sayıları ve sonuç UYGUN / KOŞULLU / UYGUN DEĞİL. JSON proof: raw pins,9source read hash, static checks, consumer/scope değerlendirmesi, okuma sınırları. Dosyalar yalnız C:/Users/epenc/.codex/visualizations/2026/11/20/01a1f7d8-bf54-7703-ae91-a8ba29312b0d/verification-raw/pvg-pr460-main-merge-01/GOVERNANCE-REVALIDATION-EXECUTION-01/VT-R5-WRITTEN-SOURCE-REVIEW-01.md ve aynı .proof.json, create-exclusive. Runtime/GO/ACCEPTED/ModuleDone kararı üretme.
+ZIP'in yeri: C:\Users\epenc\.codex\visualizations\2026\11\20\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\verification-raw\pvg-pr460-main-merge-01\GOVERNANCE-REVALIDATION-EXECUTION-01\VT-R5-WRITTEN-SOURCE-REVIEW-01.zip
+ZIP sha256: 967a46c4a6fb6f5afdf08c4bfe7290ade4efa614ce9b3bb624f59f74d545b469
+```
