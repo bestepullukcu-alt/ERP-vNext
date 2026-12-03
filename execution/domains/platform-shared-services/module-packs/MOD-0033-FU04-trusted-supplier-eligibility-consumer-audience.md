@@ -16,9 +16,9 @@ parent_module: MOD-0033
 consumers: MOD-0140 (receiver, Diten.ProcurementService) / Diten.SupplyChainService (MOD-0148)
 ---
 
-# MOD-0033-FU04 — Trusted Supplier Eligibility Consumer Audience (rev 3)
+# MOD-0033-FU04 — Trusted Supplier Eligibility Consumer Audience (rev 3.1)
 
-> **Draft rev 3, not approved.** `status: draft`. No code may be written from this text. Code needs: the owner's own word
+> **Draft rev 3.1, not approved.** `status: draft`. No code may be written from this text. Code needs: the owner's own word
 > «onayla» on a revision of this file, an independent review (CT-APR-02) of its hash, a CT-APR-01 approval row on main,
 > the registry row (K-7) on main before that row, and FU03 DL-1 on main (K-4).
 > Nothing here authorizes a credential, secret, tenant grant, configuration, data change, service start, push or PR.
@@ -33,6 +33,11 @@ consumers: MOD-0140 (receiver, Diten.ProcurementService) / Diten.SupplyChainServ
 > AC-15 as a base diff. Of the DÜŞÜK findings only what the K closures bring with them changed (F-2: the K-1 question is
 > gone; F-7: K-8 is closed); F-3…F-6 are closed in the approval note and are unchanged in rev 3. Closure table: "Review
 > closure (rev 3)" at the end. rev 3 is a new hash and needs its own narrow independent review.
+> rev 3 = sha256 `d17ed3ede65b44aa3a7b8af54f63e45153daa84460a7cf2c1cb0a29e8ea72d0b` (commit `0603cf4a8`).
+> **rev 3.1** (CT edit) changes one thing: AC-15's allowed set for SupplyChain widens from its `appsettings*.json` to
+> `services/Diten.SupplyChainService/**`, closing the ÖNEMLİ finding F-1 of the rev 3 review
+> `docs/records/reviews/MOD-0033-FU04/2026-12-03-d17ed3ed.md` (KOŞULLU; F-1 ÖNEMLİ, F-2…F-3 DÜŞÜK). Nothing else changed;
+> the DÜŞÜK findings go to the approval note. Closure table: "Review closure (rev 3.1)" at the end.
 >
 > **Authority.** `AGENTS.md` §1 (authority order) and §7 (approved pack before code; DCP-002), then the owner decision
 > record `docs/records/decisions/2026-12/mod-0033-fu04-decisions-01.md` (commit `ea19c2b45`). Decision 1 (`:20`): a
@@ -132,7 +137,7 @@ with no repository change.
   MDM: no receiver for Auth service tokens exists in code (FU08 is not merged; `git grep -l -E
   "TRUSTED_MDM_REFERENCE_CONSUMER|TRUSTED_SUPPLIER_ELIGIBILITY_CONSUMER" -- services` → 0 files). Procurement: no receiver
   yet either (named section, item 1). So today no service accepts the new literal; AC-15 allows it only in Auth, in
-  Procurement's receiver and in SupplyChain's client configuration.
+  Procurement's receiver and in SupplyChain's client (`services/Diten.SupplyChainService/**`; rev 3.1).
 - **Not this pack — other audiences on the same file.** Listed and measured in "Order with MOD-0033-FU03 and other packs
   on the same policy file" (F-1). FU04 adds none of them.
 
@@ -466,7 +471,7 @@ main (FU03 DL-1 included, K-4); no criterion assumes a fixed number of pairs or 
 - [ ] AC-12 (zorunlu) — Pilot enablement: in the pilot environment, after DL-1 is deployed, Auth starts with the one declaration; the startup notices show the identity and its pilot-tenant grant created, by client code only. Negative check: no hash, secret or token text in the startup output.
 - [ ] AC-13 (zorunlu) — Pilot issuance: a real token request by the new client for the pilot tenant and the new audience gets 200; each attempt has its issued or denied audit row. Negative check: the same client for a non-granted tenant and for `TRUSTED_MDM_REFERENCE_CONSUMER` gets 403 and no token.
 - [ ] AC-14 (isteğe bağlı) — Cross-service (E5): the real Auth-issued token of AC-13 is accepted by Procurement on `GET /{supplierId}/eligibility` for the pilot tenant. Negative check: the same token is refused on `GET /eligible` (never 200). Measured and recorded under MOD-0140 DL-7 (`:517`), which this pack does not duplicate.
-- [ ] AC-15 (zorunlu) — **Receiver isolation, one audience = one receiver, measured as a base diff (rev 3, F-1):** B = the baseline above (merge base of the DL-1 branch with main). **Allowed set** (one set for the positive and the negative check): Auth `services/Diten.AuthService/**`; Procurement's receiver `services/Diten.ProcurementService/**` (MOD-0140 DL-7); SupplyChain's client configuration `services/Diten.SupplyChainService/**/appsettings*.json` (MVP-6). The DL-1 delivery record shows: (1) **FU04's own diff** — `git diff --name-only -G "TRUSTED_SUPPLIER_ELIGIBILITY_CONSUMER" B..<DL-1 head> -- services` lists only paths under `services/Diten.AuthService/` (DL-1 adds the literal only in Auth), and `git diff --name-only B..<DL-1 head>` does not list `services/Diten.Platform/src/Diten.Platform.API/Security/TrustedServiceTokenValidationExtensions.cs` (the lines that bind each Platform scheme to one exact audience and to `service_name` `Diten.MDM`, `:224-225`, `:306`, `:309`, `:331-332`, stay as in B); (2) **the tree at the DL-1 head** — `git grep -l "TRUSTED_SUPPLIER_ELIGIBILITY_CONSUMER" -- services` lists only files in the allowed set. The criterion does not assume whether MOD-0140 DL-7 or the SupplyChain client merged before or after B: files of the allowed set pass whether present or absent. Negative check: a path outside `services/Diten.AuthService/` in (1), or any grep hit outside the allowed set in (2) (MDM, Platform, SupplyChain code outside `appsettings*.json`, any other service), fails the slice. DL-2 changes no repository file; its record repeats (2) on the main commit deployed in the pilot, with the same allowed set. The receiver's own wrong-audience 401 test is MOD-0140's (`:536`).
+- [ ] AC-15 (zorunlu) — **Receiver isolation, one audience = one receiver, measured as a base diff (rev 3, F-1; set widened in rev 3.1, review d17ed3ed F-1):** B = the baseline above (merge base of the DL-1 branch with main). **Allowed set** (one set for the positive and the negative check): Auth `services/Diten.AuthService/**`; Procurement's receiver `services/Diten.ProcurementService/**` (MOD-0140 DL-7); SupplyChain, the client, `services/Diten.SupplyChainService/**` (MVP-6; code, tests and configuration — the repository's client precedent keeps the audience literal in C# constants, e.g. `services/Diten.MdmService/src/Diten.MdmService.Infrastructure/ReferenceData/AuthWorkflowVerifiedMarketServiceIdentityProvider.cs:13`; a client is a sender, not a receiver). The DL-1 delivery record shows: (1) **FU04's own diff** — `git diff --name-only -G "TRUSTED_SUPPLIER_ELIGIBILITY_CONSUMER" B..<DL-1 head> -- services` lists only paths under `services/Diten.AuthService/` (DL-1 adds the literal only in Auth), and `git diff --name-only B..<DL-1 head>` does not list `services/Diten.Platform/src/Diten.Platform.API/Security/TrustedServiceTokenValidationExtensions.cs` (the lines that bind each Platform scheme to one exact audience and to `service_name` `Diten.MDM`, `:224-225`, `:306`, `:309`, `:331-332`, stay as in B); (2) **the tree at the DL-1 head** — `git grep -l "TRUSTED_SUPPLIER_ELIGIBILITY_CONSUMER" -- services` lists only files in the allowed set. The criterion does not assume whether MOD-0140 DL-7 or the SupplyChain client merged before or after B: files of the allowed set pass whether present or absent. Negative check: a path outside `services/Diten.AuthService/` in (1), or any grep hit outside the allowed set in (2) (MDM, Platform, any other service), fails the slice. DL-2 changes no repository file; its record repeats (2) on the main commit deployed in the pilot, with the same allowed set. The receiver's own wrong-audience 401 test is MOD-0140's (`:536`).
 
 ## 17. Test Expectations
 
@@ -650,3 +655,16 @@ by a K closure are left to the approval note.
 | F-7 | DÜŞÜK | K-8 open while rev 2 was reviewed; records 02/03 change the hash | brought in by the K-8 closure: K-8 is closed (no date, front matter `target` per record 02). rev 3 is a new hash; the d5cb0823 review covers only rev 2, so rev 3 needs its own narrow independent review | closed (by K-8); new review owed |
 
 Open after rev 3: K-3, K-7, K-9, K-10 (K-11 closed since rev 2).
+
+## Review closure (rev 3.1)
+
+Review `docs/records/reviews/MOD-0033-FU04/2026-12-03-d17ed3ed.md` (rev 3, KOŞULLU). The rev 3 table above stays as
+history. Round budget: rev 3.1 changes only the ÖNEMLİ finding; DÜŞÜK findings are closed in the approval note.
+
+| F | Level | Finding (short) | Closure in rev 3.1 | State |
+|---|---|---|---|---|
+| F-1 | ÖNEMLİ | AC-15 allowed only SupplyChain `appsettings*.json`; the client precedent keeps the literal in C# constants | AC-15's allowed set for SupplyChain is `services/Diten.SupplyChainService/**` (client, a sender); the negative list no longer names SupplyChain code; the "Receiver side" sentence says the same set | closed |
+| F-2 | DÜŞÜK | K-1 closure cites FU02 `:115` and MOD-0140 `:463`, not record 02's own reason (02:26) | onay notunda kapatılır, rev 3.1'de değişmedi | open (approval note) |
+| F-3 | DÜŞÜK | `pack_approval.py card` shows "Repo Scope: (bölüm yok)" and a history row under open decisions | onay notunda kapatılır, rev 3.1'de değişmedi (tool behaviour, not pack content) | open (approval note) |
+
+Open after rev 3.1: K-3, K-7, K-9, K-10.
