@@ -4,6 +4,9 @@
 //   AC-35      the scan monitor draws names and codes — no id reaches visible text; the cards say what the service counted;
 //   AC-36      the device screen never draws a key; the one-time pairing code is shown once and wiped when the panel closes;
 //   AC-34      a device action is drawn only for the reader who holds its key ("Engelle" needs warehouse.barcode.devices.deactivate).
+// MOD-0182 DL-4 — the two label screens:
+//   AC-52      "Bas" is disabled until the preview of the CURRENT form has loaded; a failed preview, or any change after it, disables it again;
+//   AC-34      a template action is drawn only for the reader who holds its key ("Pasifleştir" needs warehouse.barcode.label-templates.deactivate).
 const fs = require('fs');
 const path = require('path');
 
@@ -409,5 +412,130 @@ describe('MOD-0182 settings form — the whole setting with the If-Match the rea
         document.getElementById('formBarcodeSettings').dispatchEvent(new Event('submit', { cancelable: true }));
         await settle();
         expect(sent).toHaveLength(0);
+    });
+});
+
+// ── DL-4: the label template screen ───────────────────────────────────────────────────────────────────
+describe('MOD-0182 label templates — actions by key, no delete', () => {
+    const SCRIPT = 'wwwroot/assets/js/Warehouse/LabelTemplates/index.js';
+    const PAGE = `<table class="datatables-labeltemplates"></table>
+        <div id="lt-list-error" class="d-none"><span data-lt-error-text></span><button id="lt-retry"></button></div>
+        <form id="formLabelTemplate"></form>`;
+    const template = (status) => ({ templateId: ID(1), name: 'Raf 100x50', labelType: 'Location', size: '100x50', humanReadableFields: ['BinCode'], isDefault: status === 'Active',
+        status, version: 2, etag: 'W/"2"' });
+    const actionsOf = (options, data) => {
+        const host = document.createElement('div');
+        host.innerHTML = options.config.columnDefs.find((d) => d.targets === -1).render(null, 'display', data);
+        return Array.from(host.querySelectorAll('[data-action]')).map((a) => a.getAttribute('data-action'));
+    };
+    const only = (...keys) => (key) => keys.includes(key);
+
+    it('each action is drawn only with its own key and only in the status it applies to', async () => {
+        document.body.innerHTML = PAGE;
+        let page = await boot(SCRIPT, { permissions: only('warehouse.barcode.label-templates.read') });
+        for (const status of ['Active', 'Inactive']) expect(actionsOf(page.options, template(status))).toEqual(['quickView']);
+        expect(page.options.toolbar.addNewText).toBe('');
+
+        document.body.innerHTML = PAGE;
+        page = await boot(SCRIPT, { permissions: only('warehouse.barcode.label-templates.read', 'warehouse.barcode.label-templates.activate') });
+        expect(actionsOf(page.options, template('Inactive'))).toEqual(['quickView', 'activate']);
+        expect(actionsOf(page.options, template('Active'))).toEqual(['quickView']); // "Pasifleştir" needs label-templates.deactivate
+
+        document.body.innerHTML = PAGE;
+        page = await boot(SCRIPT, { permissions: () => true });
+        expect(actionsOf(page.options, template('Active'))).toEqual(['quickView', 'edit', 'deactivate']);
+        expect(JSON.stringify(Object.keys(page.options.actions.onRowAction))).not.toMatch(/delete/i);
+        expect(page.options.bulk).toBeUndefined();
+    });
+});
+
+// ── DL-4: the label print screen — AC-52 ──────────────────────────────────────────────────────────────
+describe('MOD-0182 label prints — "Bas" waits for the preview of the current form', () => {
+    const SCRIPT = 'wwwroot/assets/js/Warehouse/LabelPrints/index.js';
+    const PREVIEW = 'wwwroot/assets/js/Warehouse/LabelPrints/preview.js';
+    const PAGE = `<table class="datatables-labelprints"></table>
+        <div id="lp-list-error" class="d-none"><span data-lp-error-text></span><button id="lp-retry"></button></div>
+        <input name="__RequestVerificationToken" value="t" />
+        <div id="offcanvasCreateEdit"><h5 id="offcanvasCreateEditLabel"></h5><div id="formLabelPrintAlert" class="d-none"></div>
+          <form id="formLabelPrint">
+            <div data-reprint-only class="d-none"><span id="printReprintOf"></span></div>
+            <select id="printType"><option value="Location" selected></option></select>
+            <select id="printTemplate"><option value=""></option></select><small id="printTemplateUnavailable" class="d-none"></small>
+            <select id="printLocation"><option value=""></option></select><select id="printScope"><option value="Single" selected></option><option value="Below"></option></select>
+            <button type="button" id="btnAddSource"></button><small id="printLocationUnavailable" class="d-none"></small>
+            <ul id="printSources"></ul><div id="printSourcesError"></div>
+            <input id="printCopies" value="1" /><div id="printCopiesError"></div>
+            <select id="printLanguage"><option value="" selected></option><option value="tr"></option></select>
+            <div data-reprint-only class="d-none"><select id="printReason"><option value=""></option><option value="Damaged"></option><option value="Other"></option></select>
+              <div id="printReasonError"></div></div>
+            <div data-reprint-only class="d-none"><textarea id="printNote"></textarea><div id="printNoteError"></div></div>
+          </form>
+          <section data-preview><button type="button" id="btnPreviewLabel"></button><p data-preview-state></p>
+            <div class="d-none" data-preview-card><img data-preview-image /><ol data-preview-lines></ol></div><p data-preview-count></p></section>
+          <button data-print-button type="button" id="btnPrintLabels" disabled></button></div>`;
+    const PNG = 'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==';
+    const PREVIEW_OK = { labelType: 'Location', templateId: ID(1), templateVersion: 2, size: '100x50', labelCount: 2, barcodeContent: 'A-01', imagePng: PNG,
+        fields: [{ field: 'BinCode', label: 'Raf kodu', value: 'A-01' }], language: 'tr' };
+    const click = async (id) => { document.getElementById(id).click(); await settle(); };
+    const button = () => document.getElementById('btnPrintLabels');
+
+    async function open(previewAnswers) {
+        document.body.innerHTML = PAGE;
+        new Function(read(PREVIEW))();
+        const calls = [];
+        const answers = [...previewAnswers];
+        window.open = vi.fn();
+        const page = await boot(SCRIPT, {
+            fetchImpl: (url, init) => {
+                calls.push({ url, method: (init && init.method) || 'GET', body: init && init.body ? JSON.parse(init.body) : null });
+                if (url.startsWith('/Warehouse/LabelPrints/templates')) return json({ items: [{ value: ID(1), text: 'Raf 100x50', size: '100x50', isDefault: true }], available: true });
+                if (url === '/Warehouse/LabelPrints/preview') { const [body, status] = answers.shift(); return json(body, status); }
+                if (url === '/Warehouse/LabelPrints/create') return json({ success: true, message: 'ok', job: { jobId: ID(2), number: 'GMG-LBL-000001' } });
+                return json({});
+            }
+        });
+        await page.options.toolbar.onAddNew();
+        await settle();
+        // one source: A-01, "This shelf"
+        document.getElementById('printLocation').innerHTML = `<option value="${ID(3)}" selected>A-01</option>`;
+        await click('btnAddSource');
+        return { page, calls };
+    }
+
+    it('is disabled when the panel opens and stays disabled after a failed preview — and a click then prints nothing', async () => {
+        const { calls } = await open([[{ error: { code: 'LABEL_SOURCE_INVALID', message: 'too many' } }, 422]]);
+        expect(button().disabled).toBe(true);
+        await click('btnPreviewLabel');
+        expect(button().disabled).toBe(true);
+        expect(document.querySelector('[data-preview-state]').textContent).toBe('too many');
+        button().disabled = false; // even a forced click prints nothing without the current preview
+        await click('btnPrintLabels');
+        expect(calls.some((c) => c.url === '/Warehouse/LabelPrints/create')).toBe(false);
+    });
+
+    it('is enabled by the preview of the current form, disabled again by any change, and then prints with one idempotency key', async () => {
+        const { calls } = await open([[PREVIEW_OK, 200], [PREVIEW_OK, 200]]);
+        await click('btnPreviewLabel');
+        expect(button().disabled).toBe(false);
+        expect(document.querySelector('[data-preview-image]').getAttribute('src')).toBe(`data:image/png;base64,${PNG}`);
+        expect(document.querySelector('[data-preview-lines]').textContent).toContain('A-01');
+
+        // a change after the preview: the old preview no longer describes the print
+        document.getElementById('printCopies').value = '3';
+        document.getElementById('printCopies').dispatchEvent(new Event('input'));
+        expect(button().disabled).toBe(true);
+
+        await click('btnPreviewLabel');
+        expect(button().disabled).toBe(false);
+        const preview = calls.filter((c) => c.url === '/Warehouse/LabelPrints/preview').pop();
+        expect(preview.body).toEqual({ labelType: 'Location', templateId: ID(1), sources: [{ locationId: ID(3), scope: 'Single' }], copies: 3 });
+
+        await click('btnPrintLabels');
+        const create = calls.filter((c) => c.url === '/Warehouse/LabelPrints/create');
+        expect(create).toHaveLength(1);
+        expect(create[0].body.idempotencyKey).toMatch(GUID);
+        expect(create[0].body.copies).toBe(3);
+        // the browser prints the stored PDF: the server never reaches a printer
+        expect(window.open).toHaveBeenCalledWith(`/Warehouse/LabelPrints/file/${encodeURIComponent(ID(2))}`, '_blank', 'noopener');
     });
 });
