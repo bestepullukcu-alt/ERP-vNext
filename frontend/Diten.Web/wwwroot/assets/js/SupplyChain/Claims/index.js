@@ -506,6 +506,11 @@ const ClaimsList = (function () {
         if (!permissions.canCreate) return;
         const form = document.getElementById('formClaim');
         form?.reset();
+        // reset() returns a select to its first option, since the fill marks the choice with option.selected and not
+        // the selected attribute. The panel opens on the page's company (the applied filter scope), read now and not at
+        // fill time, because Apply moves the scope without a reload. A scope the list does not hold keeps the reset.
+        const company = document.getElementById('formLegalEntity');
+        if (company && legalEntities.some((item) => item.id === legalEntityScope)) company.value = legalEntityScope;
         const list = evidenceList();
         if (list) list.replaceChildren();
         hideAlert('formClaimAlert');
