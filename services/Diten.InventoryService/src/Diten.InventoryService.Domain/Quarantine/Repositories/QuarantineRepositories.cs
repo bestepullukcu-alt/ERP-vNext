@@ -54,6 +54,13 @@ public interface IQuarantineRepository
 
     Task<HoldPage> ListHoldsAsync(HoldQuery query, CancellationToken cancellationToken = default);
 
+    /// <summary>
+    /// FU-0175-Q5-03 <c>listHoldsBySource</c>: the holds whose <c>SourceDocument</c> is exactly (<paramref name="module"/>,
+    /// <paramref name="documentId"/>) in this tenant + company, every status, oldest first (<c>EnteredAtUtc</c>, then <c>HoldNumber</c>),
+    /// at most <paramref name="limit"/>.
+    /// </summary>
+    Task<IReadOnlyList<QuarantineHold>> ListHoldsBySourceAsync(string module, string documentId, int limit, CancellationToken cancellationToken = default);
+
     Task<BlockedStock?> FindBlockedAsync(Guid blockedId, CancellationToken cancellationToken = default);
 
     Task<BlockedStock?> FindBlockedBySourceMovementAsync(string transactionId, CancellationToken cancellationToken = default);

@@ -367,8 +367,10 @@ public sealed class QuarantineContractTests
             .SelectMany(m => m.GetCustomAttributes<HttpMethodAttribute>())
             .SelectMany(a => a.HttpMethods.Select(v => $"{v} /{Regex.Replace(a.Template ?? "", @"\{[^}]+\}", "{}")}")).ToList();
         // Q1 17 + Q2 refresh, withdraw, workflow-template + Q4 listRetest + Q5 getLotQualityStatus + WP-0174-ITEM updateHold (FU-0175-Q5-01)
-        Assert.Equal(23, served.Count);
+        // + FU-0175-Q5-03 listHoldsBySource
+        Assert.Equal(24, served.Count);
         Assert.Contains("PATCH /holds/{}", served);
+        Assert.Contains("GET /holds/by-source", served);
         Assert.All(served, s => Assert.Contains(s, contract));
     }
 }
