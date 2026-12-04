@@ -4,7 +4,7 @@ description: "EES takımı (yeni düzen): bir modülün takım sohbetini çekird
 disable-model-invocation: true
 ---
 
-> **Üretilmiş kopya — elle düzenlemeyin.** Kaynak: `.ees/cards/core.md + .ees/cards/lane.md + .ees/skills/lane/SKILL.md` · kaynak özeti: `sha256:45d280b1e168` · yeniden üret: `python3 scripts/ees/sync_adapters.py`
+> **Üretilmiş kopya — elle düzenlemeyin.** Kaynak: `.ees/cards/core.md + .ees/cards/lane.md + .ees/skills/lane/SKILL.md` · kaynak özeti: `sha256:a81de0601763` · yeniden üret: `python3 scripts/ees/sync_adapters.py`
 
 # Çekirdek — her rolün her işte okuduğu kurallar
 
@@ -124,7 +124,7 @@ Kurallar çekirdek kart ve takım kartıdır (`.ees/cards/lane.md`, L…). Araç
 
 ## Açılış (sırayla; biri tutmazsa hiçbir şey yazma: dosya, dal, çalışma ağacı, kayıt)
 1. **Ayar.** `~/.config/ees/paths`'i oku (kayıt klasörü, özel yer). Yoksa: "önce kule açılmalı (`/ees-ct`)" de, dur.
-2. **Kule kaydı.** Kayıt klasöründe `ct.md` ve `lanes/<modül, küçük harf>.md` (ör. `lanes/mod-0220.md`). Biri yoksa dur.
+2. **Kule kaydı.** Kayıt klasöründe `ct.md` ve `lanes/<modül, küçük harf>.md`. Biri yoksa dur.
 3. **Atama.** Takım kaydında bu modülün `kule: · atama` girdisi yoksa "önce kulede atama" de, dur. Takım kapanmışsa
    (tanımı kule komutunda "Kapanmış hat") söyle, dur. Atama var ve kapanmamışsa bu sohbet devirdir, yeni takım değil.
 4. **Yük.** Mac'te `sysctl -n vm.loadavg` (ilk sayı), Windows'ta işlemci yüzdesi. Eşik üstündeyse (12 / %80) bekle ve söyle;
@@ -134,7 +134,7 @@ Kurallar çekirdek kart ve takım kartıdır (`.ees/cards/lane.md`, L…). Araç
    paket (`execution/domains/*/module-packs/<MOD kimliği>-*.md`; adında `-FU` olmayan ana pakettir, ekler ayrı). Belgeyi brifteki SHA-256 ile bul (`inbox.md` IB4). Eski paketi ve belgeleri baştan sona okuma: künye, kapsam,
    dilimler ve brifin andığı bölümler yeter; gerisi karşılaştırma tablosunu çıkaran yardımcınındır. Kayıtta
    `durdurma istendi` varsa kişiye söyle, onun sözüyle dur; `durduruldu`yu durduran kişi yazar (`ct.md` T34). Dilim başında da bak.
-6. **İlk mesaj** (≤12 satır): ilk cümle durum; ilk iş ve kişiden istenecekler, düz sözle; eksik envanter satırı, örnek
+6. **İlk mesaj** (≤12 satır; önce sohbet adı: `EES-AT-<MOD-nnnn> - <Blueprint'teki ad>`, `set_session_title`, `self`; yoksa geç): ilk cümle durum; ilk iş ve kişiden istenecekler, düz sözle; eksik envanter satırı, örnek
    görevler, seviye ve efor (yoksa sor); son iki satır aynen, atamadaki kodla: "Atamadaki geliştirici (G-02) siz
    misiniz? 'Evet' derseniz işe başlarım ve değişiklikleri yalnız bu bilgisayarda, takımın kendi dalında kaydederim;
    GitHub'a hiçbir şey gitmez." ve "Düzenin sahibi de sizseniz ayrıca 'sahip de benim' yazın."

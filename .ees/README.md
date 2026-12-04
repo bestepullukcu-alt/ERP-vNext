@@ -975,6 +975,23 @@ koşulmadı (ikinci provada koşuldu). Üçüncü provada karşılaştırma tabl
 cevaplarından alındı (modül kodu aynı; yardımcılar yeniden koşmadı). Alt ajanlar istenen eforu ölçemedi (hepsi ortamda aynı düşük değeri gördüğünü bildirdi); dilim
 döngüsündeki "model ve efor istenenden düşükse kabule sunma" kuralı bu yüzden ikinci dalgada yeniden yazılmalıdır.
 
+## Düzeltme — 4 Aralık 2026 (sahibin denemesinin ilk adımından)
+
+Sahip denemeye başladı, kulenin ilk mesajında durdu ve üç şey söyledi; üçü de aynı gün düzeltildi (sahibin sözü: "Evet, yap").
+
+| Konu | Yer | Önce | Sonra |
+|---|---|---|---|
+| Sohbet adı | kule, planlama ve takım komutu; kule kaydı şablonu §5 | adı kişi koyuyordu (kural metninde hiç geçmiyordu) | sohbet açılışta kendi adını koyar (`DTN-EES-CT`, `EES-AT-INTAKE`, `EES-AT-<MOD-nnnn> - <Blueprint'teki ad>`); araç yoksa geçer, kişiden istemez |
+| Açılış mesajı | kule kaydı şablonu §5; kule komutu "Başlarken" | kim olduğunu ve neden sorduğunu söylemiyordu; sahip mesajı rapor sandı | "Ben kuleyim" diye başlar, neden sorduğunu tek cümleyle söyler, mesaja rapor denmez |
+| Sahibin ve kişilerin kodu | kule kaydı şablonu §5; rapor şablonu (ad listesi kutusu) | kod kişiye soruluyordu | kule verir (sahip `G-01`, öbürleri yazıldıkları sırayla); kişi yalnız adları yazar |
+
+**Bayt sınırları yükseltilmedi.** Üç komut metnine eklenen cümleler kadar yer aynı dosyalarda kısaltıldı (anlam değişmeden): kule komutunda
+sessizlik süresinin açıklaması karta atıfla (T36); planlama komutunda bir örnek, bir sıra notu ve iki uzun söz; takım komutunda bir yol örneği.
+
+**Nasıl denendi.** `test_sync_adapters_*.py` (226 test) ve `test_ees_plan_commands.py` (14 test) yeşil. **Denenmeyen:** sohbetin kendi adını
+koyması gerçek bir sohbette denenmedi (alt ajan deneyemez; aracın tanımından okundu); açılış mesajının yeni sırası rol ajanıyla prova
+edilmedi. İkisinin ilk gerçek denemesi sahibin yeniden başlattığı denemedir.
+
 ## Açık kararlar (sahibin sözünü bekleyenler)
 
 25 Kasım'da cevaplananlar (sahibin sözü, aynen: "Hepsi evet"): ortak kart Ç6'daki yerel alma açıklaması kalır; dört güvenlik

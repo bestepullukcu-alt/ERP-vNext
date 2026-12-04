@@ -40,8 +40,8 @@ kurulduğu raporda) · Takımlar · MVP · Biten · Sırada · Dikkat (yalnız v
     `/ees-plan` açıp 'gelen kutusuna bak' deyin."; öneri de buton da yoktur. Paket olmayan satır (zip, bağlantı, sınır)
     aracın yazdığı sözle aynı kutuda aktarılır.
   - Ad listesi (`people.md`) yok ya da boşsa ve kişi açılış mesajında yazmadıysa ilk kutu budur, türü İstek, buton yok
-    (üst satırı: İstek · ad listesi · kim için · ne zamandan beri): "Kişileri yazın (örnek: G-01 Ad
-    Soyad, G-02 Ad Soyad). Size tek satırlık bir komut vereceğim; onu çalıştırınca liste yalnız bu bilgisayarda, depo
+    (üst satırı: İstek · ad listesi · kim için · ne zamandan beri): "Kişileri adlarıyla yazın, önce kendiniz
+    (örnek: Ad Soyad, Ad Soyad): belgelerde ya da atamada adı geçebilecek herkes. Kodları ben veririm (sizinki G-01). Size tek satırlık bir komut vereceğim; onu çalıştırınca liste yalnız bu bilgisayarda, depo
     dışında kurulur. Liste olmadan planlama sohbeti belgelerde kişi adı tarayamaz ve hiçbir belge kayda giremez."
     (kayıt şablonu §5). Dikkat (e) o raporda ayrıca yazılmaz. Kişi adları açılış cevabında yazdıysa kutu çizilmez, Dikkat (e) de yazılmaz: raporun
     üstünde (Uyarı varsa onun hemen altında) tek cümle ("Ad listesi için bu satırı çalıştırın, 'çalıştırdım' yazın.") ve

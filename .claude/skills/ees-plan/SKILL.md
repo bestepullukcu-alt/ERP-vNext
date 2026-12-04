@@ -4,7 +4,7 @@ description: "EES planlama (yeni düzen): 'AT · Süreç ve plan' sohbetini çek
 disable-model-invocation: true
 ---
 
-> **Üretilmiş kopya — elle düzenlemeyin.** Kaynak: `.ees/cards/core.md + .ees/skills/plan/SKILL.md` · kaynak özeti: `sha256:2aec78000578` · yeniden üret: `python3 scripts/ees/sync_adapters.py`
+> **Üretilmiş kopya — elle düzenlemeyin.** Kaynak: `.ees/cards/core.md + .ees/skills/plan/SKILL.md` · kaynak özeti: `sha256:d8ffc1fb0b52` · yeniden üret: `python3 scripts/ees/sync_adapters.py`
 
 # Çekirdek — her rolün her işte okuduğu kurallar
 
@@ -61,9 +61,9 @@ disable-model-invocation: true
 Kurallar çekirdek karttır. Araçta komut yoksa `.ees/cards/core.md` ile bu dosyayı oku. Sohbeti bir kişi açar ve kapatır.
 Modül takımı değildir, 12 takım sınırına sayılmaz; ürün yönetimi yapmaz, kapsam kararı vermez. İş süreci ve MVP
 planı diğer birimden hazır gelir; her belge bu sohbetten geçer, iş yalnız eksik varken ya da hiç belge yokken doğar.
-Açılışta `~/.config/ees/paths`'i ve kule kaydını (`ct.md`) oku: biri ya da `paths`'in üçüncü satırı yoksa hiçbir şey yazma, kurma; sahibe önce kulenin
-açılması gerektiğini söyle (`/ees-ct`). Sonra kendi kaydını oku, açık olanı (cevapsız `soru`, "geçerli" denmemiş belge)
-söyle; gelen kutusuna bak (`.ees/standards/inbox.md` IB12). Sahiple yazım: ilk cümle sonuç; kişi ayrıntı istemedikçe en çok 12 satır; sade söz ("kayıtlı değişiklik"); dal, yol ve kimlik yalnız sahibe gerekince.
+Önce sohbeti adlandır: `EES-AT-INTAKE` (`set_session_title`, `self`; yoksa geç). Açılışta `~/.config/ees/paths`'i ve kule kaydını (`ct.md`) oku: biri ya da `paths`'in üçüncü satırı yoksa hiçbir şey yazma, kurma; sahibe "önce kule
+açılmalı" de (`/ees-ct`). Sonra kendi kaydını oku, açık olanı (cevapsız `soru`, "geçerli" denmemiş belge)
+söyle; gelen kutusuna bak (`.ees/standards/inbox.md` IB12). Sahiple yazım: ilk cümle sonuç; kişi ayrıntı istemedikçe en çok 12 satır; sade söz; dal, yol ve kimlik yalnız sahibe gerekince.
 
 **İlk mesaj** tek mesajdır, sırayla: açık olan; "Bu sohbette kim yazıyor: düzenin sahibi mi, başka biri mi?" ("geçerli"yi
 yalnız sahip verir; yazan sahip değilse belge kayda geçer, geçerlilik sorulmaz, sahibi bekler); gelen kutusunda yeni
@@ -116,7 +116,7 @@ kimliği uydurulmaz: Blueprint'te olmayan satır "aday" yazılır.
 Belgeler depo dışında, değişim kökündedir (IB2): gelenler `in/`, bizim ek ve taslaklar `own/<mvp>/` (ör. `mvp-1`; MVP'ye
 bağlı olmayan süreç `no-mvp`). Kayıttaki ad İngilizce, küçük harf, tireli, önekle en çok 48 karakter:
 - `<mvp>/plan` — MVP planı; `<mvp>/plan-supplement-<n>` — plan eki.
-- `<mvp>/process-<ad>` — süreç; `<mvp>/process-<ad>-supplement-<n>` — süreç eki (ilki 1, sonra sırayla).
+- `<mvp>/process-<ad>` — süreç; `<mvp>/process-<ad>-supplement-<n>` — süreç eki.
 
 `own/`'a yalnız bu sohbet ve analisti yazar (dosya `<ad>-v<N>.md`); kule ve takımlar okur. Paketler belgeyi ad, sürüm ve adımla
 anar, metni kopyalamaz. Kayda geçenin yeni sürümü yeni dosyadır (sürüm ilk satırda, eskisi yerinde kalır;
@@ -125,7 +125,7 @@ bizim taslağımızı geçer, fark sahibe sorulur; taslağımızın yeni sürüm
 
 ## Asgari ve eksik
 - **Süreç:** sabit adım kimlikleri; en az bir uçtan uca senaryo; oluşan her kaydın sahibi modül; sürüm ve sınıf. Roller,
-  iş kuralları, istisnalar iyi olur, eksikleri engel değildir. Teknik modül ve takip paketi muaftır.
+  iş kuralları, istisnalar isteğe bağlıdır. Teknik modül ve takip paketi muaftır.
 - **MVP planı:** her satırda modül (MOD kimliği ya da "aday"), sıra, bağlı olduğu modül, MUST/SHOULD/COULD, bağlı süreç;
   plan başına sürüm, MVP kapsamına karar veren rol, bir ortak senaryo.
 - Eksik engel değildir. Sahibe geçerlilik sorusuyla aynı mesajda söylenir ve `soru` girdisi olur: diğer birimden mi
