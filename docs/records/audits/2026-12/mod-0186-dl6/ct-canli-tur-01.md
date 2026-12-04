@@ -40,6 +40,16 @@ Sonuç: saklı kök, oluşturma isteğinin Gateway'den gelen korelasyonudur. Son
 | CT-T3 | Aynı pencerede aynı uyarı iki kez yazıyor ("Yalnız teslim edilmiş ya da kapanmış…" ve "Yalnızca Teslim Edildi veya Kapandı…") | Metin tekrarı, ayrı iş. |
 | CT-T4 | `returns_outbox`: 8 satırın 8'i `Pending` | Olay gönderimi bu filoda çalışmıyor olabilir; DL-6 kapsamı dışı, ayrıca ölçülecek. |
 
+### 4.1 Teşhis ve karar (2026-12-04, salt okunur teşhis + Beste'nin seçenekli yanıtı)
+
+| # | Kök neden | Karar |
+|---|---|---|
+| CT-T1 | Inventory `listHoldsBySource` uç noktasını sunmuyor (`QuarantineController.cs:21-22`, FU-0175-Q5-03). `by-source` `holds/{holdId}` rotasına düşüp 404 alıyor; Web adaptörü (`SupplyChainReturnsController.cs:292-293`, `:430-434`) bunu 503'e çeviriyor. Gateway rotası ve port doğru. | **İş B açılır** (MOD-0175, FU-0175-Q5-03; XMC-001 onayı Beste'den). Sonra karantina kutusu canlıda yeniden ölçülür. |
+| CT-T2 | `Returns/index.js:518` seçimi yalnız `option.selected` ile yapıyor; `openCreate` (`:765-768`) `form.reset()` sonrası select ilk öğeye dönüyor. | **İş A** (MOD-0186 Web). Aynı desen Carriers / Claims / Loads'da var → canlıda salt okunur ölçülür. |
+| CT-T3 | `_CreateEditOffcanvas.cshtml:45` `ShipmentPickerHelp` ve `:51` `EligibilityNote` aynı kuralı yazıyor; paket §35.3 `EligibilityNote`'u tutar. | **İş A** (MOD-0186 Web). |
+| CT-T4 | Tasarım gereği: Returns outbox'ı için yayımcı yok (`ReturnOutboxStore.cs:5`; paket :564, :605, :620, :643, :647). | **Kusur değil — kapandı.** Olay yayımı paketin "Still open" maddesi olarak kalır. |
+| "中文" (MOD-0182 turu) | Tarayıcıda yeniden ölçüldü: bağlantının erişilebilir adı "中文" (görünür metin). İlk turdaki boş ad ölçüm aracından. | **Kusur değil — kapandı.** |
+
 ## 5. Sonuç
 
 **RC-8 karşılandı.** Oluşturma ve üç geçiş gerçek Gateway üzerinden başarılı oldu; saklı kök oluşturma korelasyonu ve sabit kaldı. `X-Client-Correlation-Id` maddesi otomatik testlere dayanır (§3). `ct-kabul-01.md`'deki KOŞULLU kabul bu kayıtla **KABUL** olur. Push ve PR modül sonunda, Beste'nin açık onayıyla yapılır.
