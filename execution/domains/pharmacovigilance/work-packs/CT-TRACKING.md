@@ -6,7 +6,7 @@ Artifact/ArtifactData aracı bu ortamda yok; kullanıcının verdiği claude.ai 
 
 ## Güncel odak
 
-- **Test:** SDK02 PLANNED; Source16 DRAFT/statik01+02/yazar yeterlilik teslimi kayıtlı. Root93manifest/16pin tekrar eşledi;18ABI-tasarım/9host+167ref/typeddispatch alt bağları somut, context/registry/cwd/failclosedabsence/selectedIO-CRT koşulları açık. İki ayrı scope review KOŞULLU0ENGEL; yalnız plan02:86 outerraw/EOF için dar yeni koşul async kararı bekleniyor, onay varsayılmadı. Slotunused/A2veGO02yok;W/e00 korunur. Son ek code0/belge4. Kayıt: `docs/records/audits/2026-12/pvg-acl-neg-r5-01/SDK-ACQUISITION-02-SOURCE16-ADEQUACY-CT-01.md`.
+- **Test:** SDK02 PLANNED; sahibi dar outerraw/EOF alternatif koşulunu onayladı, owner05/method05. Source16 immutable; ayrı source17 teknik yazar ve seçili statik kanıt görevi hazırlanıyor. İki bağımsız scope review koşulları ve ilk4grup teknik eksikler açık, yeni freeze/native/GO yok. Aynı slotunused/A2veGO02yok/W-e00 korunur. Son ek code0/belge4. Kayıt: `docs/records/audits/2026-12/pvg-acl-neg-r5-01/SDK-TERMINAL-CONDITION-OWNER-APPROVAL-05.md`.
 
 - **Belge:** S-86 üreticisinin gerçek require kapısı 0; normal v1.1 prompt kapısı keşif aracının CRLF/Git-LF kaynak hash farkını reddetti. Orijinal Git baytlarıyla dış kopyadan yeni keşif ve üretim araç-sürüm denetimi yapıldı, yöntem bağımsız UYGUN. v1.2 normal kapısı 0; ilk üretici teslimi statik incelemede reddedildi; R1 yalnız aynı PS1 düzeltmesidir. Kayıt: `docs/records/audits/2026-11/pvg-s86-dispatch-01/DOR-UPDATE-02.md`.
 
