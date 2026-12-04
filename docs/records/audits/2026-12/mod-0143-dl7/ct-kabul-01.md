@@ -46,6 +46,6 @@ Geliştiricinin SX-15…SX-38 listesi raporda (35/35 kırmızı); CT yeniden ko�
 
 ## 6. Açık kalan
 
-- Sapma 1 ve 2 için Beste'nin kararı (kabul kaydına işlenir; paket revizyonu ayrı karar).
+- ~~Sapma 1 ve 2 için Beste'nin kararı~~ → **karar verildi** (`ct-owner-decisions-2026-12-04-11.md` BBB-4, BBB-5): geçersiz karar **400 kalır**; ret de **`Cancelled`** (tek durum). Kod işi yok; paket metni bir sonraki revizyonda hizalanır.
 - Canlı tur: AC-X10 ve AC-X13 sayfa metinlerinin 7 dilde gözle doğrulanması; Closed / Cancelled olguları yalnız tohum veriyle.
 - Push ve PR: modül sonunda, Beste'nin açık onayıyla.
