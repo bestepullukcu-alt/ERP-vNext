@@ -3,16 +3,24 @@ id: MOD-0147
 name: Supplier Performance & Risk
 domain: supply-chain-execution
 service: Diten.SupplyChainService
-shell: none
-golden_reference: none
+shell: tenant
+golden_reference: slim
+data_mode: server
+screens:
+  - module: SupplierScorecards
+    data_mode: server
+  - module: SupplierEvaluations
+    data_mode: server
 entity_base: EntityBase
 status: ready-for-dev
-status_note: "ready-for-dev by the module owner (Natig, 2026-10-27, CT card S-49: the CT-APR-01 row is written on the ready-for-dev version); the §0.0 code and enabling gates still bind; v1 scope revision 2026-10-22, D2 eligibility and RCS-001 added 2026-10-26, start-on-mock 2026-10-26 (§0.0): v1 = supplier performance scorecard with evaluator-entered metric values, risk part after MOD-0216 TPRM. No runtime code authority until this revision has CT-APR-02 and CT-APR-01 and the §0.0 code conditions (start-on-mock: CT-APR-01 row, PR #198, frozen SUPPLIER 1.3.0, replay receipt amendment — decided §0.5, permission/composition single writer — decided D2) are met; enabling for users waits for the §0.0 enabling gates. Placement CONCURRED (DC-01, 2026-10-18). SUPPLIER-BASE frozen (supplier.openapi.yaml v1.2.0, 780f8368a)."
+approval_status: pending
+revision: "D-17 (2026-12-04) — tedarikçi karnesi ekranı (K-168, K-169, K-170), §22 yeni: DL-3 etkinleştirme (manifest sağlayıcısı sayfasız ve üç izinle, KnownWithoutProvider girdisi silinir, rol ekranı satır adı 7 dilde, Gateway rotası ayrı integration-agent iş paketiyle) ve DL-4 ekran (Karneler ve Değerlendirmeler listeleri sunucu tarafı sayfalı, iki detay, yeni değerlendirme paneli, gönderme penceresi, sunucu tarafı dışa aktarma, 7 dil); sözleşme eki E-1…E-9, sürüm TBD; sahip kararları MM-1, NN-6…NN-9, OO-1…OO-13 (BRIEF Q-1…Q-13); sahiplik merkezde (Beste); açık sorular O-147-1…O-147-15; DL-1 ve DL-2 kuralları ve kabul ölçütleri değişmedi; günlük §22.13."
+status_note: "ready-for-dev by the then module owner (Natig, 2026-10-27, CT card S-49: the CT-APR-01 row is written on the ready-for-dev version); the §0.0 code and enabling gates still bind; v1 scope revision 2026-10-22, D2 eligibility and RCS-001 added 2026-10-26, start-on-mock 2026-10-26 (§0.0): v1 = supplier performance scorecard with evaluator-entered metric values, risk part after MOD-0216 TPRM. No runtime code authority until this revision has CT-APR-02 and CT-APR-01 and the §0.0 code conditions (start-on-mock: CT-APR-01 row, PR #198, frozen SUPPLIER 1.3.0, replay receipt amendment — decided §0.5, permission/composition single writer — decided D2) are met; enabling for users waits for the §0.0 enabling gates. Placement CONCURRED (DC-01, 2026-10-18). SUPPLIER-BASE frozen (supplier.openapi.yaml v1.2.0, 780f8368a). D-17 (2026-12-04): module owner is the centre (Beste, MM-1, 2026-12-03); that earlier ready-for-dev and its approval row stay valid for the earlier bytes; §22 adds DL-3 (enabling) and DL-4 (scorecard screens); approval_status pending until this version has its CT-APR-02 review and its own CT-APR-01 row (writer bestepullukcu-alt, approver Ali / GMG-ERP, NN-9)."
 owner: supply-chain-execution / control-tower
 branch: feature/sce/mod-0147-supplier-performance-risk
 started: 2026-09-15
 target: 2026-12-31
-form_field_count: 0
+form_field_count: 7
 ---
 
 # MOD-0147 — Supplier Performance & Risk
@@ -27,6 +35,10 @@ form_field_count: 0
 > **Placement (CONCURRED, DC-01 2026-10-18):** MOD-0147 is a Blueprint Procurement Suite (P2P) module placed in
 > `supply-chain-execution` / `Diten.SupplyChainService` for delivery (`docs/records/decisions/2026-10/mvp6-supplier-dc01-approved-01.md`). MOD-0140 remains the Supplier
 > master owner (domain `procurement`). Placement grants no runtime, contract, gateway or permission ownership.
+>
+> **D-17 (2026-12-04):** module ownership moved to the centre (Beste, MM-1). §22 adds the supplier scorecard screen as
+> DL-3 (enabling) and DL-4 (screens) and is the authority for those slices; DL-1 and DL-2 are unchanged. No code
+> authority until this version's CT-APR-01 row and the §22.10 gates.
 
 ## 0.0 v1 scope — performance scorecard now and risk after TPRM
 
@@ -45,7 +57,7 @@ Owner decision 2026-10-22; ready-for-dev 2026-10-27.
 | Supplier (DC-02) | tenant-wide supplier from MOD-0140 1.3.0; eligibility per **DC-02 D2** (below) | — |
 | Permissions | `create` → `.evaluate`; `submit` → `.publish`; the four GETs → `.read`; one person may hold both `.evaluate` and `.publish` (no separation of duty in v1 — Natig, 2026-10-22) | `.risk-manage` |
 | Audit (§21) | path b, `supplychain-merkezi-iletim` (central forwarder) — **valid: PR #198 merged 2026-10-23**, trail in the ledger on `main` | risk commands with the risk part |
-| UI | none in v1 (backend first, as §9); a scorecard screen is a later revision with 7-language scope | — |
+| UI | none in v1 (backend first, as §9); a scorecard screen is a later revision with 7-language scope | **D-17:** scorecard and evaluation screens — §22 (DL-3 enabling, DL-4 screens) |
 
 **Start on mock (Natig, 2026-10-26):** DL-1 code may be **written, tested and merged** once (1) this revision's CT-APR-01 row
 is on `main`, (2) the PR #198 audit path is on `main`, (3) the SUPPLIER **1.3.0 contract is frozen on `main`** (MOD-0140
@@ -501,6 +513,9 @@ After all ready-for-dev gates pass, the proposed Phase B slice may write only:
 The frozen `supplier-performance.openapi.yaml` is read-only implementation authority in Phase B. This draft grants
 no current write permission to runtime paths.
 
+**D-17:** DL-3 and DL-4 write only the paths listed in §22.8; the contract file
+only through the §22.5 CT patch, in the same commit as the DL-4 service change.
+
 ## 6. Protected Paths
 
 - `.antigravity/**`, all existing frozen contract files and MOD-0140 Supplier contract/schema.
@@ -508,6 +523,9 @@ no current write permission to runtime paths.
 - Archive controllers/views, frozen layout and all frontend paths in this backend-only slice.
 - Other domain services and non-MOD-0147 features, including MOD-0148 portal runtime paths.
 - Supplier master/profile/onboarding persistence and any direct foreign database access.
+- **D-17:** in DL-3 and DL-4 only the frontend paths listed in §22.8 are owned; every other frontend path stays
+  protected. `ocelot.json` stays the `integration-agent`'s (§22.2 EN-6); Procurement / MOD-0140 and Auth paths are
+  not written (§22.11 O-147-6, O-147-7; XMC-001).
 
 ## 7. Dependencies
 
@@ -533,6 +551,10 @@ no current write permission to runtime paths.
 
 `shell: none`. The proposed first slice has no Razor UI, route, menu, DataTable or localization surface.
 
+**D-17:** the DL-4 screens use the tenant shell: every view writes `Layout = "_LayoutTenantShell"` explicitly; Golden
+Slim with the declared differences of §22.3 KU-1. The frontmatter `shell`, `golden_reference`, `data_mode` and `screens`
+describe those screens only; DL-1 and DL-2 stay backend-only.
+
 ## 10. Backend File Convention
 
 Proposed feature root is `Features/SupplierPerformance/` with separate `Commands`, `Queries`,
@@ -544,6 +566,9 @@ apply after authorization; this section is not scaffold permission.
 
 Not applicable. Any UI requires an approved pack revision with tenant shell, exact fields, DataTable decision,
 golden reference and seven-language localization scope.
+
+**D-17:** that revision is §22: file set §22.8, fields §22.3 KU-10 and §22.4, DataTable decision `server` for both
+lists (§22.3 KU-5, KU-6), Golden Slim, seven languages (§22.3 KU-18).
 
 ## 12. Validation Rules
 
@@ -581,10 +606,17 @@ v1 mapping: `createSupplierEvaluation` → `.evaluate`; `submitSupplierEvaluatio
 MVP-6 CT (owner decision D2, 2026-10-26); DL-1 declares them with a `KnownWithoutProvider` entry, the provider and the
 definitions are written in the enabling change (§0.0).
 
+**D-17:** the enabling change is DL-3 (§22.2 EN-1…EN-7): a provider declaring the three v1 keys as `ApiPermissions`
+with no pages; `.risk-manage` stays undeclared. The DL-4 screens also read `procurement.suppliers.read` and
+`mdm.legal-entities.read` to decide what to draw (§22.3 KU-3, KU-4); the server stays the authority (403 / 503).
+
 ## 15. Gateway / API Routing Decision
 
 The frozen contract base is `/api/supplier-performance`. A future `integration-agent` WP must own Ocelot changes and
 verify auth, tenant/legal-entity context, correlation and idempotency propagation. This draft grants no gateway write.
+
+**D-17:** the route `/api/supplier-performance/{everything}` (GET, POST, OPTIONS) to the SupplyChain service is a DL-3
+gate and a separate `integration-agent` WP (§22.2 EN-6, §22.6 EA-5); this pack still writes no gateway file.
 
 ## 16. Acceptance Criteria
 
@@ -621,6 +653,8 @@ verify auth, tenant/legal-entity context, correlation and idempotency propagatio
       resolution — OPEN in `docs/roadmap/plans/mvp6-mod0147-spec-split-01/CONCURRENCE-OPEN.md`.
 - [x] SupplyChain service audit trail accepted under AUD-001 (§21) — **met: PR #198 merged 2026-10-23** (ledger `Diten.SupplyChainService.md`, trail `supplychain-merkezi-iletim`, path b).
 - [x] Module owner set `status: ready-for-dev` (Natig, 2026-10-27, CT card S-49: the CT-APR-01 row must be written on the ready-for-dev version). This is not code authority on its own: code starts only when the §0.0 code conditions are met, and the module is enabled for users only after the §0.0 enabling gates.
+- [ ] **D-17 (DL-3, DL-4):** independent review (CT-APR-02) and this version's CT-APR-01 row; owner confirmation of the §22.11 defaults before the row.
+- [ ] **D-17:** §22.10 entry gates (enabling gates, house `[HasPermission]` change on the line, Gateway WP, contract successor number and class).
 - [ ] Runtime implementation WP supplies base HEAD, agent lane and bounded allowed paths.
 
 ## 19. Implementation Notes
@@ -636,7 +670,9 @@ verify auth, tenant/legal-entity context, correlation and idempotency propagatio
 - SUPPLIER-BASE contract/mock owned by MOD-0140 is published and frozen: `docs/analysis/contracts/supplier.openapi.yaml` (x-status FROZEN, `c8badff96`, 2026-09-15), offering `listSuppliers`, `getSupplier` and `validateSuppliers`. What remains open is the authority to consume it — DC-02, AWAITING-CT per the 2026-10-05 CT ruling — not the contract's existence.
 - ~~Reconcile MOD-0147 ownership in domain-config and central records~~ — done 2026-10-19 (DC-01 governance alignment).
 - Separate permission/gateway integration WP after endpoints exist.
-- Future UI pack revision if an operator surface is approved.
+- Future UI pack revision if an operator surface is approved. **D-17:** written as §22 (2026-12-04).
+- **D-17 follow-ups:** visible record code (RCS-001, §22.11 O-147-9); the `listSuppliers` cursor defect in MOD-0140
+  (O-147-6, XMC-001); a module role template if wanted (O-147-7); a summary endpoint for band cards (OO-4: not now).
 - G5 cross-module verification with MOD-0148 and the MVP-6 logistics/planning feedback flow.
 
 ## 21. Audited Events
@@ -659,15 +695,337 @@ audit record keeps its **length and SHA-256, not the text**: in v1 the evaluatio
 text under `supplychain.supplier-performance.read`. (The central forwarder records no request body at all; this line binds
 any module-local trail.)
 
+**D-17:** no new write command (§22.9). The §22.5 E-6 rule refuses a submit before anything is written; the list
+export is a read and is not audited.
+
+## 22. Tedarikçi karnesi ekranı — D-17 (DL-3 ve DL-4)
+
+> **Revizyon D-17 (2026-12-04).** D-17 = K-168, K-169, K-170 ("Tedarikçi karnesi ekranı; önce Gateway rotası (integration-agent) ve
+> izin tanımı"; `docs/records/audits/2026-12/surec-fark-duzeltme-plani-2026-12-01.md:56`; düzeltme sırası Z-1,
+> `docs/records/decisions/2026-12/ct-owner-decisions-2026-12-01-04.md`). Sahip kararları (Beste): MM-1 (MOD-0147 merkeze alındı,
+> `docs/records/decisions/2026-12/ct-owner-decisions-2026-12-03-08.md`), NN-6…NN-9 (`docs/records/decisions/2026-12/ct-owner-decisions-2026-12-03-09.md`),
+> OO-1…OO-13 = BRIEF Q-1…Q-13 yanıtları (`docs/records/decisions/2026-12/ct-owner-decisions-2026-12-03-10.md`, bağlayıcı), LL-3, LL-4, LL-5
+> (`docs/records/decisions/2026-12/ct-owner-decisions-2026-12-03-07.md`). Ekran tanımı: BRIEF
+> `execution/domains/supply-chain-execution/work-packs/mockups/supplier-performance/BRIEF-MOD-0147-supplier-scorecard.md` ve tek dosyalık
+> mockup `MOD-0147-supplier-scorecard-mockup.html` (6 ekran: karne listesi, karne detayı, değerlendirme listesi, değerlendirme detayı,
+> yeni değerlendirme paneli, durum örnekleri). Karar taslağı `mod0147-d17-supplier-scorecard-ui-owner-decision-01-DRAFT.md` CT'nindir; bu
+> bölüm onu değiştirmez. Karar kayıtları 2026-12-03 (07…10) ve 2026-12-02 (09), BRIEF, mockup ve taslak CT çalışma ağacında izlenir,
+> `origin/main`'de henüz yoktur; paketle aynı belge PR'ıyla `main`'e girer. Kod gerçekleri `origin/main` `600d5ec27` üzerinde ölçüldü;
+> `origin/main` `e00c3f903`'e ilerlediğinde ölçülen yollar değişmemişti (2026-12-04). **Kod izni değildir:** bu revizyonun bağımsız
+> incelemesi (CT-APR-02), sürüme bağlı CT-APR-01 satırı (yazan `bestepullukcu-alt`, onaylayan Ali / GMG-ERP, NN-9) ve 22.10 kapıları
+> gerekir. **[Çıkarım]** işaretli cümleler koddan çıkarımdır, canlı ölçüm değildir.
+
+### 22.0 Kararlar, künye ve onayın kapsamı
+
+| Karar | Özü | Bu bölümde |
+|---|---|---|
+| Z-1 | D-17 düzeltme sırasında 7. grupta (D-07, D-09, D-17, D-06) | 22.10 |
+| LL-3 | CT taslak hazırlar, Beste onaylar; sonra yeni paket revizyonu, bağımsız inceleme ve Ali (GMG-ERP) onay satırı | 22.0, 22.10 |
+| LL-4 | Yeni kod işleri var olan kod kuyruğunun, hat birleştirmesinin ve MOD-0182 DL-4 FIX-01'in arkasına girer | 22.10 |
+| LL-5 | MOD-0147 sahipliği sorulmuştu; MM-1 ile kapandı | künye |
+| MM-1 | MOD-0147 sahipliği merkeze (Beste) alındı (MOD-0148 emsali); önceki ready-for-dev ve `approvals.tsv:25` geçerli kalır | künye, 22.11 |
+| NN-6 | MOD-0140 sahipliği bizde | 22.10, 22.11 (O-147-6) |
+| NN-7 | Seçenek B: revizyon şimdi; kod etkinleştirme kapıları kapanınca, DL-3 etkinleştirme → DL-4 tam v1 ekranı | 22.1, dilim tablosu |
+| NN-8 | Mockup ve BRIEF revizyondan önce, CT hazırlar (yapıldı) | 22.3 |
+| NN-9 | Yeni onay satırı: yazan `bestepullukcu-alt`, onaylayan Ali (GMG-ERP) | 22.0, 22.10 |
+| OO-1…OO-13 | BRIEF Q-1…Q-13 yanıtları | 22.12 (izlenebilirlik), 22.2…22.5 |
+
+**Künye.** `status: ready-for-dev` korunur ve `approval_status: pending` eklenir (S-49: onay satırı künyesi `ready-for-dev` olan sürüme
+yazılır; `draft` künyede `scripts/pack_approval.py:1511` uyarısı çıkar ve satır kodu yetkilendirmez, `scripts/pack_approval.py:1541`;
+MOD-0185 r3 / r4 ve MOD-0186 r11 / r12 emsali). Kod kapısı künye değil, bu sürüme bağlı onay satırıdır. Ekran künyesi: `shell: tenant`,
+`golden_reference: slim`, `form_field_count: 7` (yeni değerlendirme formundaki modül alanları: tedarikçi, ay, dört metrik değeri, not;
+"Veri var" anahtarları metrik satırının parçasıdır, ayrı alan sayılmaz), `data_mode: server` ve ekran başına `screens:` (22.3 KU-5,
+KU-6). `shell`, `golden_reference`, `data_mode` ve `form_field_count` yalnız D-17 ekranları içindir; DL-1 ve DL-2 arka ucu değişmez.
+
+**Onayın kapsamı.** Bu revizyonun CT-APR-01 satırı bu baytlara bağlanır ve DL-3 ile DL-4'ü kapsar. DL-1 ve DL-2'nin kuralları ve kabul
+ölçütleri bayt bayt aynıdır; o bölümlere yalnız "D-17" diye başlayan notlar eklendi (22.13). DL-1 ve DL-2 kodu `main`'dedir (mock
+üzerinde kabul, `docs/records/acceptance-reports/2026-11/mvp6-q502-q505-01/CT-DISPOSITION.md`). `approvals.tsv:25` satırı (`f1c951bc…`)
+önceki baytlara bağlı kalır; yeni satırın notu açık sorudur (O-147-10).
+
+### 22.1 Kapsam
+
+| Dilim | Kapsamda | Kapsam dışı |
+|---|---|---|
+| DL-3 etkinleştirme | MOD-0147 manifest sağlayıcısı (sayfasız, üç izin anahtarı), `AddSingleton`, `KnownWithoutProvider` girdisinin kaldırılması, rol ekranı satır adı (7 dil), Gateway rotası (ayrı `integration-agent` iş paketi), canlı kanıt | Menü girdisi ve sayfalar (DL-4), ekran, Auth rol şablonu (O-147-7), `.risk-manage` |
+| DL-4 ekran | Sözleşme halefinin D-17 ekleri (22.5 E-1, E-3…E-9) ve servis değişiklikleri; Web: iki liste sayfası, iki detay sayfası, yeni değerlendirme paneli, gönderme penceresi, hızlı bakış, sunucu tarafı dışa aktarma, tedarikçi adı okuması, manifest sayfaları, menü, sayfa yardımı, 7 dil | Risk kayıtları ve risk ekranı (MOD-0216 TPRM sonrası), v1.1 hesaplanan metrikler, bant özet kartları (OO-4), yeni metrik (OO-12), görünen kayıt kodu (O-147-9), düzenleme, silme, iptal, düzeltme, toplu işlem |
+
+### 22.2 Etkinleştirme kuralları (DL-3)
+
+| # | Kural |
+|---|---|
+| EN-1 | **Sağlayıcı.** Yeni `SupplierPerformanceManifestProvider` (`Api/ModuleRegistration/`; emsal `services/Diten.SupplyChainService/src/Diten.SupplyChainService.Api/ModuleRegistration/CarrierManagementManifestProvider.cs:11-39`). `ModuleCode` = `supplier-performance-risk`, yani `SupplyChainCentralAudit.SupplierPerformanceModule` (`services/Diten.SupplyChainService/src/Diten.SupplyChainService.Application/Common/SupplyChainCentralAudit.cs:28-29`); `Domain` = `Procurement` (menü grubu Satın Alma, OO-11; Blueprint yeri P2P, paket başı DC-01; O-147-1); `Service` diğer SupplyChain sağlayıcılarıyla aynı; `IsTenantAssignable: true`. DL-3'te **`Pages: []`** (emsal `services/Diten.PlanningService/src/Diten.PlanningService.Api/ModuleRegistration/MrpManifestProvider.cs:16`) ve üç anahtar `ApiPermissions` olarak bildirilir: `supplychain.supplier-performance.read`, `.evaluate`, `.publish` (emsal `services/Diten.ProcurementService/src/Diten.ProcurementService.Api/ModuleRegistration/SupplierOnboardingManifestProvider.cs:42-46`). `.risk-manage` bildirilmez (uygulanan bir uç yok). Neden sayfasız: menü yalnız görünür sayfası olan modülü çizer (`services/Diten.Platform/src/Diten.Platform.Application/Features/Navigation/Handlers/GetTenantNavigationMenuQueryHandler.cs:16-17`); DL-4'ten önce menüde ölü bağlantı olmaz ve guard'ın "gezinme anahtarları ekranla gelir" kuralı (`services/Diten.SupplyChainService/tests/Diten.SupplyChainService.Tests/ModuleRegistration/EnforcedPermissionDeclarationGuardTests.cs:24-27`) korunur. Sayfalar ve eylemler DL-4'te eklenir (KU-2). |
+| EN-2 | **Kompozisyon.** `Program.cs`'e bir `AddSingleton<IModuleManifestProvider, SupplierPerformanceManifestProvider>()` satırı, diğer sağlayıcıların yanına (`services/Diten.SupplyChainService/src/Diten.SupplyChainService.Api/Program.cs:148-163`). Anahtarların ve kompozisyonun tek yazıcısı D2 kuralıdır (§0.0, §14); kim olduğu O-147-12. |
+| EN-3 | **CI koruması.** `KnownWithoutProvider` içindeki `supplier-performance` girdisi silinir (`services/Diten.SupplyChainService/tests/Diten.SupplyChainService.Tests/ModuleRegistration/EnforcedPermissionDeclarationGuardTests.cs:33-34`); girdi kendini geçersiz kılar, sağlayıcı geldiğinde kalırsa test kızarır. `SupplyChainCentralAudit.cs:28`'deki "no manifest provider yet" yorumu güncellenir; sabitin değeri değişmez. |
+| EN-4 | **Ev deseni.** Denetleyici bugün modüle özel özniteliği kullanır (`services/Diten.SupplyChainService/src/Diten.SupplyChainService.Api/Features/SupplierPerformance/SupplierPerformanceController.cs:20-44`; `services/Diten.SupplyChainService/src/Diten.SupplyChainService.Infrastructure/Features/SupplierPerformance/SupplierPerformancePermissionAttribute.cs:13-14`). Ev `[HasPermission]` desenine geçiren `5b855c675` (2026-11-25) yalnız `feature/sce/mod-0173-inventory-ledger-valuation` hattındadır, `origin/main`'de ve CT HEAD'inde yoktur. DL-3 o değişikliğin bulunduğu hatta başlar (22.10); DL-3 onu yeniden yazmaz. |
+| EN-5 | **Rol ekranı.** Fiiller hazır: `publish` ve `evaluate` aileleri (`frontend/Diten.Web/wwwroot/assets/js/Governance/RoleAssignments/perm-label.js:54`, `:57`), köprü (`frontend/Diten.Web/Views/Governance/RoleAssignments/_IndexL10n.cshtml:198`, `:205`) ve `ActionVerb_Publish` / `ActionVerb_Evaluate` 7 dilde dolu (`frontend/Diten.Web/Resources/Views/Governance/RoleAssignments/RoleAssignmentsIndex.en.resx:84`, `:93`; yedi dil sayıldı). Satır adı için `SharedResource` 7 dilde bir `Perm.Entity.{KOD}` girdisi eklenir (`docs/roadmap/backlog/role-permission-label-ledger.md` kuralı); **[Çıkarım]** KOD `SUPPLIERPERFORMANCE`'tır, son kodu üretimdeki `PermLabel.split` verir ve `frontend/Diten.Web/tests/role-assignments-label-ledger.test.js` ölçer. Defter tavanı değişmez. |
+| EN-6 | **Gateway (ayrı `integration-agent` iş paketi).** Bugün `ocelot.json`'da `supplier-performance` yok (tedarikçi rotaları `gateway/Diten.ApiGateway/ocelot.json:610-638`). Eklenecek: Upstream `/api/supplier-performance/{everything}` → Downstream aynı yol, SupplyChain Service (5066), yöntemler GET, POST, OPTIONS. Bu paket `ocelot.json`'a yazmaz (§15). |
+| EN-7 | **Atama.** İzinler Roller → İzinler ekranından verilir; varsayılan rol şablonu değişmez (§14). SupplyChain modülleri Admin taban listesinde değildir (`services/Diten.AuthService/src/Diten.AuthService.Domain/Authorization/DefaultRolePermissionTemplate.cs:66`); anahtarlar kiracıya modül ataması (entitlement) ile gelir. Canlı turda kiracıya MOD-0147 ataması bir adımdır (EA-7). Modül rol şablonu O-147-7. |
+| EN-8 | **Sonuç.** DL-3'ten sonra uçlar Gateway üzerinden izni olan çağırana açıktır; ekran ve menü DL-4 ile gelir. §0.0 etkinleştirme kapıları DL-3'ün giriş kapısıdır (22.10). |
+
+### 22.3 Ekran kuralları (DL-4)
+
+| # | Kural |
+|---|---|
+| KU-1 | **Yüzey (OO-11).** İki ayrı sayfa, sekme değil: `/SupplyChain/SupplierScorecards` (Karneler) ve `/SupplyChain/SupplierEvaluations` (Değerlendirmeler); detaylar `/SupplyChain/SupplierScorecards/Details/{scorecardId:guid}` ve `/SupplyChain/SupplierEvaluations/Details/{evaluationId:guid}` (`Details/{id:guid}` deseni: `frontend/Diten.Web/Controllers/SupplyChainShipmentsController.cs:57`). Web adaptörleri `SupplyChainSupplierScorecardsController` ve `SupplyChainSupplierEvaluationsController`; Gateway yolu `/api/supplier-performance` (§15). Her `.cshtml`'de `Layout = "_LayoutTenantShell"` açıkça yazılır. Golden Slim; **beyan edilen farklar:** iki `Details.cshtml` (emsal MOD-0186, `frontend/Diten.Web/Views/SupplyChain/Returns/Details.cshtml:6-10`), Karneler'de `_CreateEditOffcanvas.cshtml` yok (karne yalnız gönderimle doğar), Değerlendirmeler'de `_SubmitDialog.cshtml`. Toplu işlem yok (`HasSelection = false`). |
+| KU-2 | **Manifest ve menü (OO-11).** DL-4, EN-1 sağlayıcısına sayfaları ekler: `SUPPLIER_SCORECARDS` (List, menüde, `.read`, sıra 10), `SUPPLIER_EVALUATIONS` (List, menüde, `.read`, sıra 20; eylemler `CREATE` → `.evaluate` araç çubuğu, `SUBMIT` → `.publish` satır), `SUPPLIER_SCORECARD_DETAILS` ve `SUPPLIER_EVALUATION_DETAILS` (Detail, menüde değil). Menü anahtarları 7 dilde `SharedResource`'ta: `Nav.Module.SUPPLIERPERFORMANCERISK`, `Nav.Page.SUPPLIERSCORECARDS`, `Nav.Page.SUPPLIEREVALUATIONS` (`frontend/Diten.Web.Tests/Navigation/NavManifestL10nGuardTests.cs` ölçer). Alan grubu var: `Nav.Domain.PROCUREMENT` = "Satın Alma" (`frontend/Diten.Web/Resources/SharedResource.tr.resx:1056`). **[Çıkarım]** Menü modeli alan → modül → sayfadır (`GetTenantNavigationMenuQueryHandler.cs`); başka modülün sayfası "Tedarikçiler" modülünün (`procurement-suppliers`, `SupplierOnboardingManifestProvider.cs:15-35`) altına giremez. İki girdi Satın Alma grubunda, "Tedarikçiler"in yanında "Tedarikçi Performansı" modülü altında görünür (O-147-1). |
+| KU-3 | **UAS-001 sayfa kapısı.** `.read` yoksa dört sayfada yalnız `_AccessDenied` çizilir (emsal `frontend/Diten.Web/Views/SupplyChain/Returns/Details.cshtml:16-20`); başlık, süzgeç, tablo, iskelet, düğme yok; yönlendirme yok. **Şirket okuma izni (O-147-5):** okumalar dahil her istek şirketi MDM'e çağıranın token'ıyla sorar (`services/Diten.SupplyChainService/src/Diten.SupplyChainService.Api/Features/SupplierPerformance/SupplierPerformanceContextMiddleware.cs:94-97`); MDM 403'ü 503 `DEPENDENCY_UNAVAILABLE` olur (`services/Diten.SupplyChainService/src/Diten.SupplyChainService.Infrastructure/Common/MdmLegalEntityScopeValidator.cs:55-58`). CT önerisi: sayfa `.read` **ve** `mdm.legal-entities.read` ister; ikincisi yoksa içerikte tek açıklama, eksik izni adıyla söyler, iskelet yok (her yüklemede hata yerine). |
+| KU-4 | **Eylem görünürlüğü (OO-13, OO-1).** "Yeni değerlendirme" (araç çubuğu ve boş liste bağlantısı) ve `_CreateEditOffcanvas` yalnız `.evaluate` ∧ `procurement.suppliers.read` ∧ `mdm.legal-entities.read` varken sunucuda çizilir. Gerekçe: seçici `listSuppliers`'ı okur ve o uç `procurement.suppliers.read` ister (`services/Diten.ProcurementService/src/Diten.ProcurementService.Api/Controllers/SuppliersController.cs:98-99`); uygunluk ucu `procurement.suppliers.eligibility.read` **ya da** `procurement.suppliers.read` kabul eder (`:51-52`), bu yüzden ikincisi iki okumayı da karşılar. "Gönder" ve `_SubmitDialog` yalnız `.publish` ile çizilir. Pasif düğme yok: çizilmez. Ekran denetimi güvenlik değildir; servis yine 403 / 503 döner (§0.0). |
+| KU-5 | **Karneler listesi (OO-2, OO-3, OO-4).** Sütunlar: tedarikçi (kod + ad, KU-8), dönem (ay adı, kullanıcının dili), genel puan (iki ondalık, kullanıcının sayı biçimi), risk bandı rozeti (metin + renk; yalnız renk değil), metrik sayısı (n / 4), yayın zamanı, karne no (opak `scorecardId`, LTR). Süzgeçler yalnız sözleşmedekiler: tedarikçi (`supplierId`, kanonik kod tam eşleşme), dönem başlangıç / bitiş, risk bandı (`docs/analysis/contracts/supplier-performance.openapi.yaml:139-143`). Bant özet kartı yok (OO-4). Satır eylemleri: Hızlı bakış (`_DetailsQuickView`, Golden Slim) ve Aç (detay). Veri modu `server` (E-1); serbest metin araması yok, sözleşmede yok (`searching: false`, emsal `frontend/Diten.Web/wwwroot/assets/js/Inventory/StockLedger/index.js:250-251`); varsayılan sıra dönem azalan (E-8). |
+| KU-6 | **Değerlendirmeler listesi (OO-5).** Sütunlar: değerlendirme no, tedarikçi, dönem, durum rozeti, genel puan, risk bandı, sürüm. Süzgeçler: tedarikçi, durum, dönem başlangıç / bitiş (`supplier-performance.openapi.yaml:35-42`). Durum süzgecinde `DRAFT`, `PUBLISHED` **ve `CANCELLED`** ("İptal edildi") seçilebilir (OO-5); v1 `CANCELLED` üretmez (§0.2), seçilince liste boş döner, ekran ayrıca açıklama yazmaz. Satır: Hızlı bakış, Aç; taslak satırında Gönder (KU-4). Veri modu `server`: sözleşmede `page` / `pageSize` var (`:41-42`); sıra E-8 ile. |
+| KU-7 | **Liste adaptörü.** `GET /SupplyChain/SupplierScorecards/api` ve `GET /SupplyChain/SupplierEvaluations/api`, `[JsonAdapterEndpoint]`. Sıra: `.read` yoksa 403, Gateway çağrısı yok; `start` ≥ 0, `length` 1…200 ve `start`, `length`'in katı değilse 400; `orderBy` beyaz liste dışıysa ya da `orderDir` asc / desc değilse 400; boş olmayan `search` 400 (sözleşmede arama yok). Çeviri `page = start / length + 1`, `pageSize = length` (Shipments emsali `SupplyChainShipmentsController.cs:81-87`). Şirket sayfanın `?legalEntityId=` değerinden (`:64`); token ve `X-Tenant-Id` yalnız oturumun imzalı taleplerinden; `X-Correlation-Id` yoksa adaptör üretir (`:128`). Cevap fabrikanın biçimi: `{ data: { items, total, filteredTotal } }` + `draw` (`.antigravity/rules/frontend-datatable-template.md:85-96`). Servis hata kodu değişmeden sayfaya döner; sayfa koda göre dallanır, metne göre değil. |
+| KU-8 | **Tedarikçi adı (OO-2).** Adaptör adı `getSupplier` ile okur (`GET /api/suppliers/{supplierId}`, `SuppliersController.cs:110-111`; Gateway `ocelot.json:630-638`), çağıranın token'ı ve aynı şirketle; istek başına her farklı `supplierId` için en çok bir çağrı. Kullanıcıda `procurement.suppliers.read` yoksa hiç çağrı yapılmaz, yalnız kod görünür. 404 / 403 / 503 / zaman aşımı → yalnız kod + yerelleştirilmiş "ad okunamadı" ipucu. Ad SupplyChain'e gönderilmez, kayda yazılmaz, istekler arası saklanmaz (§2, §4). Detay sayfaları ve dışa aktarma aynı kuralla. |
+| KU-9 | **Dışa aktarma (OO-3; O-147-2, O-147-11).** Web adaptörünün ucu: `GET …/api/export?format=csv` (BL-452 ev ucu `xlsx`'i de kabul eder) — servisi `pageSize=200` ile, listenin süzgeç ve sırasıyla sayfa sayfa okur (emsal `SupplyChainShipmentsController.cs:116-194`); eşleşen bütün satırlar, görünen sütunlar ekran sırasıyla; ortak satır sınırının üstü 413 (kesilmiş dosya yok); başlık, durum ve bant metinleri isteğin kültüründe ve ekranla aynı resx'ten (`frontend/Diten.Web/tests/list-export-labels-match-screen.test.js`); tedarikçi adları KU-8 ile; izin `.read`. **Servise dışa aktarma ucu eklenmez** (E-2 sözleşme değişikliği değildir). CT önerisi: iki listede de; sunucu modundaki liste sunucu dışa aktarmasını beyan etmezse doğrulayıcı sapma yazar (`.antigravity/rules/frontend-datatable-template.md:128-130`). |
+| KU-10 | **Yeni değerlendirme formu** (`_CreateEditOffcanvas.cshtml`, yalnız oluşturma). (1) **Tedarikçi** (OO-1): seçici `listSuppliers`'tan (`GET /api/suppliers`, adaptör üzerinden; Gateway `ocelot.json:610-618`; `docs/analysis/contracts/supplier.openapi.yaml:43-49`). 1.4.0'da bu liste çağıranın şirketinin ilişkileridir (`services/Diten.ProcurementService/src/Diten.ProcurementService.Application/Features/Supplier/Handlers/QueryHandlers/SupplierQueryHandlers.cs:8`); Active, OnHold, Blocked, Inactive hepsi seçilebilir, her seçenekte yerelleştirilmiş durum etiketi, durum seçimi engellemez (§0.0 D2 Q1/Q2). Değer kanonik `SUP-` kodudur; eski kod yazılamaz. İmleç (`nextCursor`) izlenir; 50'den fazla tedarikçide imleç kusuru O-147-6. (2) **Ay**: ay seçici → `periodStart` ayın ilk günü, `periodEnd` son günü (UTC). (3) **Metrikler**: dört sabit satır `OTD`, `QTY_ACC`, `QUAL_ACC`, `INV_MATCH`; her satırda "Veri var" anahtarı, değer (0…100, en çok 4 ondalık; kullanıcının ondalık ayırıcısı kabul, nokta ile gönderilir), ağırlık 25 salt okunur, formül ipucu (resx'ten). (4) **Not** (≤ 2000; kişisel veri yazılmaması ipucu, §21). En az 3 metrik, tedarikçi ve ay geçerli olmadan "Oluştur" pasif ve nedeni yazılı. |
+| KU-11 | **Puan önizlemesi (OO-9).** Panelde "Önizleme" etiketli genel puan ve bant, "Kesin puan ve bant sunucudan gelir" notuyla. Hesap §0.0 ile aynıdır: tek bölme, yarıya-çift iki ondalık; bant `Σ(değer × 25) ≥ eşik × Σ(25)` ile, bölmeden; kayan nokta yok (değerler 10⁴ ile ölçeklenmiş tam sayılarla). Önizleme gönderilmez; taslak oluşunca ekranda sunucunun değeri görünür. |
+| KU-12 | **Niyet ve hata eşlemesi (oluşturma; OO-10).** `Idempotency-Key` ve `X-Correlation-Id` form açılınca üretilir, yeniden denemede aynı kalır; form kapanıp açılınca yenilenir (§0.5). 201 ve 200 (yeniden gönderim) → bildirim + değerlendirme detayı. 404 `UNKNOWN_SUPPLIER` → "Tedarikçi bulunamadı ya da bu şirketle ilişkisi yok" (yabancı kiracı / şirket ayrımı yok). 422 `details.code` = `SUPPLIER_CODE_NOT_CANONICAL` → eski kod iletisi. 422 `BUSINESS_RULE_VIOLATION` → metrik / dönem kuralı. 409 `DUPLICATE_EVALUATION` → ileti + "Mevcut değerlendirmeyi aç" bağlantısı, hedef `error.details.existingEvaluationId` (E-5); bağlantı yalnız `.read` varken çizilir. 409 `IDEMPOTENCY_KEY_REUSED` → form durur, girdiler korunur. 403 `FORBIDDEN`. 503 `SUPPLIER_BASE_UNAVAILABLE`, `DEPENDENCY_UNAVAILABLE`, `PERSISTENCE_UNAVAILABLE` → "kayıt oluşturulmadı / sonuç bilinmiyor, aynı işlemi tekrar deneyin" (aynı anahtar). 400 → geçersiz istek. Her iletide destek kodu (`correlationId`). |
+| KU-13 | **Gönderme penceresi (`_SubmitDialog.cshtml`; OO-8).** Metin: gönderilince karne yayınlanır ve değiştirilemez. `submittedAt` tarih-saat alanını **kullanıcı seçer**: varsayılan pencerenin açıldığı an (kullanıcının saati, saat dilimi yanında yazılı), aynı an UTC olarak gider; geçmiş seçilebilir, alt sınır yok; gelecek an ekranda ve serviste reddedilir (E-6; O-147-3). `comment` ≤ 1000, isteğe bağlı. `If-Match` = ekrandaki `version`; pencere başına anahtar ve korelasyon. 200 → "Karne yayınlandı" + karne bağlantısı; 409 `VERSION_CONFLICT` → "kayıt değişti, yenileyin"; 422 yaşam döngüsü → "yalnız taslak gönderilebilir" + yenileme; 422 E-6 → alanda ileti; 404 `UNKNOWN_EVALUATION` → "Kayıt bulunamadı"; 409 `IDEMPOTENCY_KEY_REUSED` → KU-12 gibi. |
+| KU-14 | **Karne detayı (OO-6, OO-12).** Başlık: tedarikçi kodu + adı (KU-8), dönem, bant rozeti, genel puan, "Yayınlandı" ve yayın zamanı. Metrik tablosu dört satırı hep gösterir; `metrics[]`'te olmayan metrik "Bu dönemde veri yok" yazar (§0.0: yokluk işarettir); ağırlık 25; formül ipucu. Bant açıklaması: 90,00 görünen bir puanın Orta olabileceği notuyla (§0.0 örnek tablosu). Değişmezlik notu. "Kayıt" kartı: karne no, puanlama politikası sürümü yanıttaki alandan (E-3; sabit metin yazılmaz), kaynak değerlendirme bağlantısı (`evaluationId`, OO-12 b). **Önceki dönem karneleri (OO-12 a):** var olan `listSupplierScorecards`, `supplierId` = bu tedarikçi, `periodTo` = bu dönemin başından önceki gün, `orderBy=periodStart&orderDir=desc`, `pageSize=12` (CT önerisi); açık karne listede olmaz; yeni uç yok; kayıt yoksa "Bu tedarikçinin başka yayınlanmış karnesi yok". |
+| KU-15 | **Değerlendirme detayı (OO-7, OO-12).** Başlık, durum çizgisi (Taslak → Yayınlandı), genel puan + bant, sürüm; metrik tablosu KU-14 gibi; "Not ve açıklama" kartı salt okunur (`notes`, `comment`; boşsa "—"; E-4); yayınlanmışsa gönderim zamanı (`submittedAt`) ve yayın zamanı (`publishedAt`) ayrı satırlarda (E-4, E-9; ilki kullanıcının beyanı, ikincisi sunucu saati — `services/Diten.SupplyChainService/src/Diten.SupplyChainService.Domain/Features/SupplierPerformance/SupplierEvaluation.cs:27-28`). Taslakta Gönder (KU-4, KU-13); yayınlanmışta "İlgili karneyi aç" (`scorecardId`, E-9; OO-12 b). |
+| KU-16 | **Bulunamadı ve izolasyon.** Olmayan kimlik ya da başka kiracı / şirket → servis 404 `UNKNOWN_EVALUATION` / `UNKNOWN_SCORECARD` (§0.5) → tek tip "Kayıt bulunamadı"; "başka şirkete ait" ayrımı yok. Şirket seçici değişince listeler yeniden yüklenir; açık detay o şirkette yoksa aynı ileti. Kapsam tarayıcı girdisinden seçilmez (KU-7). |
+| KU-17 | **Durumlar ve erişilebilirlik.** Yükleniyor (paylaşılan iskelet), boş (liste başına metin; boş Değerlendirmeler'de oluşturma bağlantısı yalnız KU-4 izinleriyle), hata (ileti + destek kodu + "Tekrar dene"). Dört sayfada yardım paneli (UXH-001; 22.3 KU-18 anahtarları): bant tablosu, metrik formülleri, 3-of-4 kuralı. Tur yok (beş akıştan biri değil). 375 px'te sayfa yatay kaymaz; klavye ile kullanılır; açık / koyu tema. |
+| KU-18 | **7 dil.** Kiracı modülü: en, tr, fr, es, zh, ar, ru; ar sağdan sola; sayı ve tarih kullanıcının kültürüyle. Metrik, bant, durum adları ve hata metinleri dahil hiçbir görünen metin sabit yazılmaz. Dosyalar: `SupplierScorecardsIndex` ve `SupplierEvaluationsIndex` resx kümeleri (her biri 7 dil, aynı anahtar kümesi), `SharedResource` (KU-2 menü anahtarları, EN-5 satır adı), `PageHelpResource` (`Help.SUPPLIERSCORECARDS.*`, `Help.SUPPLIEREVALUATIONS.*`, `Help.SUPPLIERSCORECARDDETAILS.*`, `Help.SUPPLIEREVALUATIONDETAILS.*`: `Purpose`, `Audience`, `Step{n}` + `Step{n}Title`, 1–5 adım; ilgili sayfalar `PageHelpCatalog`). Öneri anahtarlar (son liste DL-4 teslim kaydında sabitlenir): liste ve süzgeç başlıkları (`ColSupplier`, `ColPeriod`, `ColOverallScore`, `ColRiskLevel`, `ColMetricCount`, `ColPublishedAt`, `ColScorecardNo`, `ColEvaluationNo`, `ColStatus`, `ColVersion`, `FilterPeriodFrom`, `FilterPeriodTo`), `RiskLevelLow` / `Medium` / `High` / `Critical`, `StatusDraft` / `Published` / `Cancelled`, `SupplierStatusActive` / `OnHold` / `Blocked` / `Inactive`, `MetricOtd` / `QtyAcc` / `QualAcc` / `InvMatch` + `…Formula`, `MetricNoData`, `BandLegend`, `ImmutableNote`, `PolicyRevision`, `PreviousScorecards`, `PreviousScorecardsEmpty`, `SupplierNameUnavailable`, `CompanyReadMissing`, `NewEvaluation`, `MinThreeMetrics`, `PreviewLabel`, `PreviewNote`, `SubmitWarning`, `SubmittedAtHelp`, `SubmittedAtFuture`, `OpenExistingEvaluation`, `OpenScorecard`, `OpenSourceEvaluation` ve KU-12 / KU-13 hata metinleri (`Err…`). Bir dil eksikse dilim bitmemiştir. |
+| KU-19 | **Liste ekranı dokunma protokolü (BL-440).** Geliştirici iki ekran için `python3 .antigravity/scripts/verify_datatable_page.py . --area SupplyChain --module SupplierScorecards --api-profile proxy --format gaps` (ve `--module SupplierEvaluations`) koşturur; KU-1'deki beyan edilen farklar dışındaki her sapmayı numaralı listeyle sahibe sorar. Sessiz düzeltme ve sessiz atlama yok. |
+
+### 22.4 Validation Rules (DL-4 formları ve sorguları)
+
+| Field | Required | Format/Rule | DB-level | Pre-check |
+|---|---|---|---|---|
+| Tedarikçi (form) | Evet | Seçiciden kanonik `SUP-` kodu; serbest metin yok | Kanonik kod saklanır (§0.0 D2) | `listSuppliers`; servis uygunluğu okur (§0.0) |
+| Ay | Evet | Ay → `periodStart` ilk gün, `periodEnd` son gün, UTC | Etkin dönem indeksi (§0.2) | Servis takvim ayı dışını 422 |
+| Metrik değeri | 4'ten en az 3 | 0…100, ≤ 4 ondalık, nokta ile metin; ağırlık metni `25` | — | Servis 422 (§0.0) |
+| `notes` | Hayır | ≤ 2000 kod noktası, yazıldığı gibi (kırpılmaz); yok = `null`, `""` ayrı (§0.5 parmak izi) | `Notes` | — |
+| `submittedAt` | Evet | RFC 3339 an; gelecek reddedilir (E-6); geçmiş serbest | `SubmittedAt` | Ekran: gönderimde tarayıcı saatiyle; servis: sunucu saatiyle |
+| `comment` | Hayır | ≤ 1000, yazıldığı gibi | `SubmitComment` | — |
+| `If-Match` | Evet | Ekrandaki `version` | Koşullu güncelleme | 409 `VERSION_CONFLICT` |
+| Liste sorgusu | — | `page` ≥ 1, `pageSize` 1…200 (varsayılan 1 / 50); `orderBy` beyaz liste, `orderDir` asc / desc (E-8); `periodFrom` / `periodTo` tarih; `status`, `riskLevel` enum | Sıra `_id` ile biter | Aksi 400 `INVALID_REQUEST` |
+
+### 22.5 Sözleşme eki ve servis değişiklikleri (DL-4)
+
+**Neden.** Dondurulmuş dosya 1.0.0'dır (`docs/analysis/contracts/supplier-performance.openapi.yaml:17-18`) ve ekranın istediği şunları taşımaz:
+karne listesinde sayfalama (`:134-143`, `:472-479`), puanlama politikası sürümü (`:457-471`), değerlendirme yanıtında not, açıklama, gönderim
+zamanı, karne kimliği ve yayın zamanı (`:416-430`), 409'da mevcut kaydın kimliği, iki listede sıralama, gelecek `submittedAt` kuralı
+(`:441-446` yalnız `date-time` der). Servis E-3, E-4 ve E-9'un verisini zaten saklar (`SupplierEvaluation.cs:18-30`).
+
+| # | Karar | Sözleşme | Servis | Geriye uyum |
+|---|---|---|---|---|
+| E-1 | OO-3 | `listSupplierScorecards`'a `page`, `pageSize` (değerlendirme listesiyle aynı: `:41-42`); `ScorecardList`'e `page`, `pageSize` | Bugün bütün satırlar döner ve `total` = dönen sayı (`services/Diten.SupplyChainService/src/Diten.SupplyChainService.Application/Features/SupplierPerformance/Handlers/QueryHandlers/GetSupplierScorecardListHandler.cs:11-13`); depo sayım + atlama + sınır ile okur, `ListAsync` gibi (`services/Diten.SupplyChainService/src/Diten.SupplyChainService.Persistence/Features/SupplierPerformance/EvaluationRepository.cs:142-153`; bugünkü `:159-165`) | **[Çıkarım]** Parametresiz çağrı bütün liste yerine ilk 50'yi alır. Ölçüm: `origin/main`'de bu ucu çağıran tek kod SupplierPerformance testleridir. Sınıf O-147-8 |
+| E-2 | OO-3 | Değişiklik yok: dışa aktarma Web adaptörünündür (KU-9) | — | — |
+| E-3 | OO-6 | `Scorecard`'a politika sürümü alanı (öneri ad `policyRevision`; iş sürümü olduğu için `version` adı kullanılmaz; son ad sözleşme yazarının) | Saklı `PolicyRevision`'dan (`SupplierEvaluation.cs:18`; oluşturmada yazılır, `CreateSupplierEvaluationHandler.cs:49`); `SupplierScorecard` kaydı alanı taşır (`SupplierScorecard.cs:3-4`) | Eklemeli |
+| E-4 | OO-7 | `Evaluation`'a `notes`, `comment`, `submittedAt` (taslakta `null`) | `EvaluationResponse.From` saklı `Notes`, `SubmitComment`, `SubmittedAt`'i eşler (`SupplierEvaluation.cs:19`, `:28`, `:30`; bugünkü eşleme `SupplierPerformanceModels.cs:8-12`) | Eklemeli. Bir yeniden gönderim alım kaydındaki özgün gövdeyi döner (§0.5, T-0147-RP-14); DL-4'ten önce yazılmış alımların gövdesinde yeni alanlar yoktur |
+| E-5 | OO-10 | 409 `DUPLICATE_EVALUATION` gövdesinde `error.details.existingEvaluationId` (409 paketin beyan ettiği bir durumdur, halef bildirir) | Depo, aynı Kiracı + şirket + kanonik tedarikçi + dönemdeki etkin değerlendirmenin kimliğini döner (bugün yalnız var / yok: `IEvaluationRepository.cs:15`); sıralı yol `CreateSupplierEvaluationHandler.cs:36-37` ve çakışma yolu `:72-75` ikisi de | Eklemeli; anahtar Kiracı + şirketi içerdiği için başka kapsamın kimliği hiç dönmez |
+| E-6 | OO-8 | Gönderimde `submittedAt` sunucu saatinden ilerideyse 422 `BUSINESS_RULE_VIOLATION`, `details.code` = `SUBMITTED_AT_IN_FUTURE` (CT önerisi; tolerans O-147-3) | §0.5 6. aşamaya, yaşam döngüsü denetiminden sonra; `TimeProvider` ile. Yeniden gönderim (5. aşama) etkilenmez; reddedilen istek hiçbir şey yazmaz, anahtarı tüketmez | Şema-geçerli bir isteği reddeder: sınıf O-147-8 |
+| E-7 | OO-11 | Yok (UI tanımı: KU-1, KU-2) | — | — |
+| E-8 | OO-12 (CT eki) | İki listeye `orderBy` ve `orderDir`. Beyaz liste: karneler `periodStart`, `supplierId`, `overallScore`, `publishedAt`; değerlendirmeler `periodStart`, `supplierId`, `overallScore`, `status`. Dışı → 400 `INVALID_REQUEST` | Sıra her zaman `_id` ile biter; `overallScore` metin olarak saklanır (`SupplierEvaluation.cs:13`), sayısal sıralanır (iki ondalık; `100.00` > `85.00` > `9.50`); parametresiz çağrı bugünkü sırayı korur (`EvaluationRepository.cs:168`) | Eklemeli |
+| E-9 | OO-12 b (CT eki) | `Evaluation`'a `scorecardId` ve `publishedAt` (yayınlanana dek `null`) | Saklı `ScorecardId`, `PublishedAt`'ten (`SupplierEvaluation.cs:22-23`) | Eklemeli. Sözleşmesiz yol (karne listesini tedarikçi + dönemle aramak) iki çağrı ister; seçilmedi |
+
+**Sürüm.** `origin/main`'deki dosya 1.0.0'dır; §0.5 ve §18'in andığı halef ("1.1.0": `IDEMPOTENCY_KEY_REUSED`, 503 kodları, başlıklar, 401 /
+403 / 500 ve 404 / 400 satırları) yazılmadı. D-17 eklerinin aynı halefe mi, ayrı bir sürüme mi gireceği, numarası ve semver sınıfı TBD
+(sözleşme yazarı; MOD-0185 SS-10 emsali: MVP-6 hattı merkezde, karar bu CT'de — O-147-8). Dosya MOD-0148 ile ortaktır
+(`supplier-performance.openapi.yaml:20`); halef MOD-0148 işlemlerini değiştirmez. Yama DL-4'ün servis değişikliğiyle **aynı commit'te**
+uygulanır (LL-1 deseni). `SupplierPerformanceErrorCodeTests` bu paketi ve sözleşmeyi okur
+(`services/Diten.SupplyChainService/tests/Diten.SupplyChainService.Tests/SupplierPerformance/SupplierPerformanceErrorCodeTests.cs:23-30`):
+DL-4'ün yaydığı her yeni kod ya sözleşmede ya bu pakette ters tırnak içinde yazılı olmalıdır (`SUBMITTED_AT_IN_FUTURE` burada yazılıdır).
+
+### 22.6 Kabul ve sabotaj (DL-3)
+
+Servis testleri `services/Diten.SupplyChainService/tests/Diten.SupplyChainService.Tests/ModuleRegistration/`; her sabotaj üretim kodunda
+yapılır ve satırını kırmızıya çevirir.
+
+| AC | Ölçülebilir kabul | Sabotaj |
+|---|---|---|
+| EA-1 | Yeni `SupplierPerformanceManifestProviderTests`: EN-1 alanları birebir; `ModuleCode` = `SupplyChainCentralAudit.SupplierPerformanceModule`; `Domain` = `Procurement`; DL-3'te `Pages` boş; `ApiPermissions` tam olarak üç anahtar | Sağlayıcıda `ModuleCode`'u değiştirmek kırmızı |
+| EA-2 | Kompozisyon: sağlayıcı bir kez kayıtlı; `ModuleRegistrationHostedService` onu okur | `AddSingleton` satırını silmek kırmızı |
+| EA-3 | `KnownWithoutProvider`'da `supplier-performance` yok; `Every_enforced_key_is_declared_by_its_module_provider` yeşil | Sağlayıcıdan `.publish`'i çıkarmak kırmızı (uygulanan anahtar bildirilmemiş) |
+| EA-4 | Rol ekranı defter testi yeşil, tavan değişmedi; satır adı 7 dilde | Bir dilden satır adını silmek kırmızı |
+| EA-5 | (`integration-agent`) `OcelotConfigurationTests` rotayı, yöntemleri ve 5066'yı ölçer | Rotayı silmek kırmızı |
+| EA-6 | Ev `[HasPermission]` desen testi DL-3'ün hattında yeşil (EN-4) | Bir eylemi modül özniteliğine geri çevirmek kırmızı |
+| EA-7 | Canlı (E4, Gateway 5000): §0.0'ın Natig P2 üçlüsü (uygunluk ucunda gerçek 200, 404 `UNKNOWN_SUPPLIER`, 403) kayıtlı; MOD-0147 atanmış kiracıda `.read`'li kullanıcı `GET /api/supplier-performance/scorecards` → 200, `.read`'siz → 403; menüde MOD-0147 girdisi yok | — (E4 kanıtı) |
+| EA-8 | Gerileme: SupplyChain test takımı filtresiz; T-0147-V1-*, T-0147-RP-* yeşil | — |
+
+### 22.7 Kabul ve sabotaj (DL-4)
+
+Servis testleri `services/Diten.SupplyChainService/tests/Diten.SupplyChainService.Tests/SupplierPerformance/`; Web testleri
+`frontend/Diten.Web.Tests/` ve `frontend/Diten.Web/tests/`. Her sabotaj üretim kodunda yapılır.
+
+| AC | Ölçülebilir kabul | Sabotaj |
+|---|---|---|
+| KA-1 | E-1: `page` 0, `pageSize` 201 ya da sayı dışı → 400; `total` bütün eşleşmeler; son sayfanın ötesi → boş `items`, doğru `total` | `total`'ı dönen sayfadan hesaplamak kırmızı |
+| KA-2 | E-8: beyaz liste dışı `orderBy` → 400; `overallScore` sayısal (`100.00`, `85.00`, `9.50`); eşit değerde sayfalar çakışmaz; parametresiz sıra bugünkü | `overallScore`'u metin sıralamak kırmızı; `_id` ile bitirmeyi kaldırmak sayfa çakışması testini kırmızı |
+| KA-3 | E-3, E-4, E-9: alanlar saklı değerlerden; taslakta `null`; politika sürümü saklı kayıttan | Eşleyicide `ScorePolicy.Revision` sabitini yazmak başka sürümle yazılmış fikstürde kırmızı; `comment`'i `Notes`'tan eşlemek kırmızı |
+| KA-4 | E-5: sıralı ve çakışma (bariyer) yolunda 409 gövdesi etkin değerlendirmenin kimliğini taşır; başka şirkette aynı tedarikçi + dönem → 201 | Kimliği şirket süzgeci olmadan aramak kırmızı |
+| KA-5 | E-6: bir saat ilerisi → 422 `SUBMITTED_AT_IN_FUTURE`, hiçbir şey yazılmaz, anahtar tüketilmez; şimdi ve geçmiş → 200; önceki bir alımın yeniden gönderimi etkilenmez | Kuralı kaldırmak kırmızı; kuralı alım aramasından önceye almak yeniden gönderim testini kırmızı |
+| KA-6 | Sözleşme: CT yaması bayt bayt, servis değişikliğiyle aynı commit'te; örnek testleri ve `SupplierPerformanceErrorCodeTests` yeşil | CT yamasından farklı bir bayt kırmızı |
+| KA-7 | UAS-001 (sunucu çizimi): `.read` yok → dört sayfada yalnız `_AccessDenied`; KU-3 şirket okuma izni kuralı | Sayfayı izin denetiminden önce çizmek kırmızı |
+| KA-8 | KU-4: üç anahtardan biri eksikse "Yeni değerlendirme" ve panel HTML'de yok; `.publish` yoksa Gönder ve pencere yok | `procurement.suppliers.read` koşulunu kaldırmak kırmızı |
+| KA-9 | KU-7 adaptörü: çeviri, 400'ler, izinsiz 403 ve Gateway çağrısı yok, şirket sorgudan, kapsam başlıkları taleplerden | `page`'i `+1`'siz hesaplamak kırmızı |
+| KA-10 | KU-8 adları: farklı kimlik başına bir `getSupplier`; izin yoksa çağrı yok; hata → yalnız kod; SupplyChain isteğinde ad yok | İzin denetimini kaldırmak kırmızı |
+| KA-11 | KU-9 dışa aktarma: sayfalar boyunca bütün satırlar, süzgeç ve sıra, sınır üstü 413, ekranla aynı başlıklar | Yalnız ilk sayfayı yazmak kırmızı |
+| KA-12 | KU-10 seçici: dört durum etiketiyle listelenir; imleç izlenir; değer kanonik kod | `status=Active` süzmek kırmızı |
+| KA-13 | KU-11 önizleme (JS): §0.0 v1 örnekleri — 85.00 MEDIUM; 80.00; 90.00 LOW; 80.33; 89.995 × 4 → 90.00 MEDIUM | Bandı yuvarlanmış değerden almak 89.995 satırını kırmızı |
+| KA-14 | KU-12, KU-13 niyet: form başına bir anahtar, yeniden denemede aynı; 409 anahtar tekrarında form durur; yinelenen bağlantı `details.existingEvaluationId`'ye gider; `If-Match` = sürüm; `submittedAt` varsayılanı pencere açılış anı; gelecek an istek gönderilmeden reddedilir | Her denemede yeni anahtar üretmek kırmızı; gelecek denetimini kaldırmak kırmızı |
+| KA-15 | KU-14, KU-15 detaylar: veri yok satırı, politika satırı yanıttan, iki yönlü bağlantılar, önceki karneler (açık karne yok, ≤ 12, azalan) | Açık karneyi önceki karnelerde göstermek kırmızı |
+| KA-16 | KU-5, KU-6 süzgeçler: `CANCELLED` seçeneği var; bant süzgeci var; özet kartı yok | `CANCELLED` seçeneğini kaldırmak kırmızı |
+| KA-17 | İzolasyon: başka kiracı / şirket kimliği → "Kayıt bulunamadı", veri yok; şirket değişince yeniden yükleme (T-0147-ISO-01'in ekranı) | — |
+| KA-18 | 7 dil: iki resx kümesi, menü ve yardım anahtarları 7 dilde aynı kümede | Bir dilden bir anahtarı silmek kırmızı |
+| KA-19 | KU-19 doğrulayıcı raporu ve sahibin cevabı teslim kaydında; yalnız beyan edilen farklar | — |
+| KA-20 | Canlı (E4, Gateway 5000): bütün izinli kullanıcı sayfadan oluşturur, gönderir, karneyi listede görür ve dışa aktarır; okuyucu görür, oluşturamaz; veritabanı ekranla aynı | — (E4 kanıtı) |
+| KA-21 | Gerileme: SupplyChain ve Web takımları filtresiz; vitest (rol etiket defteri, dışa aktarma etiketleri, sayfa yardımı) | — |
+
+### 22.8 Sahip olunan dosyalar (DL-3 ve DL-4)
+
+Önek S = `services/Diten.SupplyChainService/src/Diten.SupplyChainService`, T = `services/Diten.SupplyChainService/tests/Diten.SupplyChainService.Tests`,
+W = `frontend/Diten.Web`.
+
+- **DL-3:** `S.Api/ModuleRegistration/SupplierPerformanceManifestProvider.cs` (yeni); `S.Api/Program.cs` (yalnız EN-2 satırı);
+  `S.Application/Common/SupplyChainCentralAudit.cs` (yalnız yorum); `T/ModuleRegistration/EnforcedPermissionDeclarationGuardTests.cs`
+  (yalnız girdi silme); `T/ModuleRegistration/SupplierPerformanceManifestProviderTests.cs` (yeni); `W/Resources/SharedResource.{en,tr,fr,es,zh,ar,ru}.resx`
+  (yalnız EN-5 satır adı). Gateway dosyaları (`gateway/Diten.ApiGateway/ocelot.json`, `gateway/Diten.ApiGateway.Tests/OcelotConfigurationTests.cs`)
+  yalnız `integration-agent` iş paketiyle.
+- **DL-4 sözleşme:** `docs/analysis/contracts/supplier-performance.openapi.yaml` yalnız CT yamasının uygulanmasıyla (22.5).
+- **DL-4 servis:** `S.Application/Features/SupplierPerformance/` altında `SupplierPerformanceModels.cs`, `SupplierPerformanceErrorCodes.cs`,
+  iki liste sorgusu ve doğrulayıcısı, `SubmitSupplierEvaluationValidator.cs`, iki liste işleyicisi, `CreateSupplierEvaluationHandler.cs`,
+  `SubmitSupplierEvaluationHandler.cs`; `S.Domain/Features/SupplierPerformance/SupplierScorecard.cs`, `IEvaluationRepository.cs`;
+  `S.Persistence/Features/SupplierPerformance/EvaluationRepository.cs`; `S.Api/Features/SupplierPerformance/SupplierPerformanceController.cs`
+  (yeni sorgu parametreleri); `S.Api/ModuleRegistration/SupplierPerformanceManifestProvider.cs` (KU-2 sayfaları); testler `T/SupplierPerformance/`
+  ve `T/ModuleRegistration/SupplierPerformanceManifestProviderTests.cs`.
+- **DL-4 Web:** `W/Controllers/SupplyChainSupplierScorecardsController.cs`, `W/Controllers/SupplyChainSupplierEvaluationsController.cs` (yeni);
+  gerekirse ortak tedarikçi adı yardımcısı `W/Services/SupplyChain/` altında; `W/Views/SupplyChain/SupplierScorecards/` (`Index`, `Details`,
+  `_Filter`, `_DataTable`, `_IndexL10n`, `_DetailsQuickView` `.cshtml` + `SupplierScorecardsIndex.cs`); `W/Views/SupplyChain/SupplierEvaluations/`
+  (aynısı + `_CreateEditOffcanvas`, `_SubmitDialog` + `SupplierEvaluationsIndex.cs`); `W/wwwroot/assets/js/SupplyChain/SupplierScorecards/`
+  ve `…/SupplierEvaluations/` (`index.js`, `index.l10n.js`, `details.js`); `W/Resources/Views/SupplyChain/SupplierScorecards/SupplierScorecardsIndex.{7 dil}.resx`
+  ve `…/SupplierEvaluations/SupplierEvaluationsIndex.{7 dil}.resx`; `W/Resources/SharedResource.{7 dil}.resx` (KU-2);
+  `W/Resources/PageHelpResource.{7 dil}.resx` ve `W/Services/Help/PageHelpCatalog.cs` (KU-17). Testler `frontend/Diten.Web.Tests/` altında
+  yeni dosyalar ve `W/tests/` (vitest).
+- **Yazılmaz:** `ocelot.json` (`integration-agent` dışında), Auth servisi (O-147-7), Procurement servisi ve MOD-0140 dosyaları (O-147-6;
+  XMC-001), `_Layout.cshtml`, `.antigravity/**`, risk yolları, MOD-0148 yolları, başka modüllerin dosyaları (gerekirse önce sorulur).
+
+### 22.9 Audited Events (D-17)
+
+D-17 yeni yazma komutu eklemez. DL-3 yalnız kompozisyondur. DL-4 okumalara alan, 409'a bir ayrıntı ve var olan
+`SubmitSupplierEvaluationCommand`'a E-6 kuralını ekler; §21 tablosu eksiksiz kalır. E-6 ile reddedilen gönderim alım kaydı, denetim
+satırı ve olay yazmaz (§0.5 "Storage"). Dışa aktarma bir okumadır; bu serviste dışa aktarma denetim yazıcısı yoktur (BL-452 notu,
+`.antigravity/rules/frontend-datatable-template.md:129`). `notes` / `comment` için uzunluk + SHA-256 kuralı (§21) değişmez; metni ekran
+`.read` altında gösterir.
+
+### 22.10 Giriş kapıları (DL-3 ve DL-4)
+
+- [x] Kimlik ön kontrolü (2026-12-04): `verify_module_id.py . --check-id MOD-0147 --name "Supplier Performance & Risk"` → OK.
+- [x] Sahip kararları MM-1, NN-6…NN-9, OO-1…OO-13; mockup ve BRIEF (NN-8).
+- [ ] Bu revizyonun bağımsız incelemesi (CT-APR-02) ve CT-APR-01 satırı (yazan `bestepullukcu-alt`, onaylayan Ali / GMG-ERP).
+- [ ] 22.11'deki varsayılanların sahip teyidi, onay satırından önce (MOD-0185 r3 inceleme F-1 dersi).
+- [ ] **DL-3:** §0.0 etkinleştirme kapıları, `origin/main` `600d5ec27` ölçümü: SUPPLIER sözleşmesi donmuş (karşılandı,
+  `docs/analysis/contracts/supplier.openapi.yaml:30-31`, 1.4.0 FROZEN); MOD-0140 DL-3 uygunluk ucu `main`'de (karşılandı,
+  `SuppliersController.cs:51-53`); Gateway üzerinden canlı 200 / 404 `UNKNOWN_SUPPLIER` / 403 kaydı (açık; plan M7,
+  `docs/roadmap/plans/mvp6-development-plan-v10.3.md:65`); MOD-0140 DL-4 `main`'de (açık: Procurement kaynağında
+  `LEGAL_ENTITY_LOOKUP_FORBIDDEN` yok; NN-6'ya göre DL-4 Ali'nin S-3 şablonunu bekler); değerlendiren rolde `mdm.legal-entities.read`
+  (çalışma zamanı verisi, ölçülmedi).
+- [ ] **DL-3:** Ev `[HasPermission]` değişikliği (`5b855c675`) DL-3'ün hattında (EN-4).
+- [ ] **DL-3:** Gateway rotası `integration-agent` iş paketiyle (EN-6, EA-5).
+- [ ] **DL-4:** DL-3 birleşti; halef sözleşmenin numarası ve sınıfı belli (O-147-8), CT yaması yazıldı ve `git apply --check` temiz.
+- [ ] **DL-4:** O-147-6 kararı (50'den fazla tedarikçili kiracıda seçici).
+- [ ] Kod sırası: D-17 kodu LL-4 kuyruğunun, hat birleştirmesinin (NN-10) ve MOD-0182 DL-4 FIX-01'in arkasından (Z-1 sırasında 7. grup).
+- [ ] Geliştiren ve iş notu (O-147-15); dal ve taban CT'den.
+
+### 22.11 Açık sorular ve sahiplik (D-17)
+
+**Sahiplik.**
+
+| Konu | Durum | Kaynak |
+|---|---|---|
+| MOD-0147 modül sahibi | Merkez (Beste); önceki ready-for-dev ve `approvals.tsv:25` geçerli | MM-1 |
+| MOD-0140 (seçici, ad, uygunluk ucu) sahibi | Merkez | NN-6 |
+| MOD-0148 (sözleşme dosyasının ortak sahibi) | Merkez (FF-1, 2026-12-02) | `docs/records/decisions/2026-12/ct-owner-decisions-2026-12-02-09.md` |
+| Onay satırı | Yazan `bestepullukcu-alt`, onaylayan Ali (GMG-ERP) | NN-9 |
+| Gateway (`ocelot.json`) | `integration-agent` | §15, AGENTS.md §4 |
+| Natig'e bilgi | MM-1 "Natig'e bilgi verilir"; yapıldığına dair kayıt bulunamadı | O-147-13 |
+| D2 tek yazıcı (anahtarlar, kompozisyon) | **[Çıkarım]** merkez CT (MM-1 ve SS-10: MVP-6 hattı merkezde) | O-147-12 |
+| Sözleşme halefinin yazarı | **[Çıkarım]** merkez CT (SS-10 emsali) | O-147-8 |
+| Auth (rol şablonu istenirse) | Auth sahibi; onay Ali'ye (SS-11 emsali) | O-147-7 |
+| DL-3 / DL-4 geliştiricisi | TBD | O-147-15 |
+
+**Açık sorular.**
+
+| # | Soru | CT önerisi | Kime |
+|---|---|---|---|
+| O-147-1 | Menü: "Tedarikçiler altında" (OO-11), menü modelinde başka modülün altına girilemez (KU-2). Satın Alma grubunda "Tedarikçi Performansı" modülü altında iki girdi yeterli mi? | Evet (manifest `Domain` = `Procurement`) | Beste |
+| O-147-2 | Değerlendirme listesinde de dışa aktarma (BRIEF R-1)? | Evet; sunucu modundaki listede ev kuralı (KU-9) | Beste |
+| O-147-3 | `submittedAt`: varsayılan pencere açılış anı, geçmiş serbest ve alt sınırsız, gelecek yasak (ekran + servis, 422 `SUBMITTED_AT_IN_FUTURE`); saat kayması payı kaç? | Önerilen kurallar; pay 5 dakika (MOD-0185 TT-1 emsali, `docs/records/decisions/2026-12/ct-owner-decisions-2026-12-04-03.md`) | Beste (kural), sözleşme yazarı (kod) |
+| O-147-4 | Sütun sıralaması (E-8, CT eki) kabul mü? Seçenek: sıralama kapalı, sabit sıra (StockLedger emsali) | E-8 | Beste |
+| O-147-5 | `.read` olup `mdm.legal-entities.read` olmayan okuyucu: tek açıklama mı (KU-3), her yüklemede hata mı? | Tek açıklama | Beste |
+| O-147-6 | `listSuppliers` imleci ada göre sıralı listede kodla süzer (`SupplierQueryHandlers.cs:19-27`); 50'den fazla tedarikçide seçici tedarikçi atlayabilir. MOD-0140'ta düzeltilsin mi (XMC-001), yoksa DL-4 kabulü 50 ile mi sınırlansın? | MOD-0140'ta düzeltme, DL-4'ten önce | Beste |
+| O-147-7 | Değerlendiren rol için modül rol şablonu istenir mi (MOD-0185 SS-4 emsali), yoksa yalnız Roller → İzinler mi (§14)? | Yalnız Roller → İzinler (§14) | Beste; Auth için Ali |
+| O-147-8 | Sözleşme halefi: §0.5'in "1.1.0" halefiyle tek sürüm mü, ayrı sürüm mü; numara ve semver sınıfı (E-1 ve E-6 şema-geçerli isteğin anlamını değiştirir) | TBD | Sözleşme yazarı (merkez CT) |
+| O-147-9 | RCS-001: ortak kayıt kodu servisi artık `main`'de (MOD-0040-FU02, `services/Diten.Platform/src/Diten.Platform.API/Controllers/Internal/InternalRecordCodesController.cs`). Görünen `MG-…` kodu D-17'de mi, ayrı revizyonda mı? | Ayrı revizyon (yazma yoluna dokunur) | Beste |
+| O-147-10 | Yeni onay satırının notu: "D-17: DL-3, DL-4; DL-1, DL-2 `main`'de" yeterli mi? | Evet | Ali (GMG-ERP) / Beste |
+| O-147-11 | OO-3 "CSV" dedi; ev ucu `xlsx`'i de verir (fabrika CSV / Excel düğmesi çizer). Excel de açık kalsın mı? | Evet (ev standardı; MOD-0185 VV-1 emsali, `docs/records/decisions/2026-12/ct-owner-decisions-2026-12-04-05.md`) | Beste |
+| O-147-12 | D2 tek yazıcısı artık merkez CT mi? | Evet | Beste |
+| O-147-13 | MM-1'in "Natig'e bilgi verilir" adımı yapıldı mı? | — | Beste |
+| O-147-14 | Önceki dönem karnelerinde en çok 12 satır (KU-14) uygun mu? | 12 | Beste |
+| O-147-15 | DL-3 ve DL-4'ü kim geliştirir? | Merkez (D-15 NN-5 emsali) | Beste |
+
+### 22.12 Q-1…Q-13 izlenebilirlik
+
+BRIEF §10'un ilk sürümü (`ef78f2e0c`) soruları öneri sütunu olmadan sordu; CT önerileri sohbette verildi ve Beste "öneri gibi" dedi.
+Yorum notu, kararın pakete nasıl çevrildiğini söyler.
+
+| Q | Karar | Pakette | Yorum notu |
+|---|---|---|---|
+| Q-1 | OO-1: tam tedarikçi listesi `listSuppliers`; değerlendiren rol var olan okuma iznini alır; OnHold / Blocked / Inactive seçilebilir | KU-10, KU-4, KA-12 | Anahtar `procurement.suppliers.read` (BRIEF R-2 ölçüldü). BRIEF'in "liste ilişki değil tedarikçi listesidir" önermesi 1.4.0'da geçersiz: liste şirketin ilişkileridir (`SupplierQueryHandlers.cs:8`). İmleç kusuru O-147-6 |
+| Q-2 | OO-2: ad MOD-0140'tan okunur, kopyalanmaz | KU-8, KU-5, KU-14, KA-10 | Ad Web adaptöründe okunur; servis kaydına ve SupplyChain isteğine girmez |
+| Q-3 | OO-3: sunucu tarafı sayfalama (sözleşme eki), standart DataTable, sunucu CSV | E-1, E-2, KU-5, KU-9, künye `data_mode` / `screens` | Dışa aktarma servis ucu değil Web adaptörü (Shipments emsali); değerlendirme listesi O-147-2; Excel O-147-11 |
+| Q-4 | OO-4: bant kartı yok, yalnız bant süzgeci | KU-5, KA-16 | Özet ucu sonraki revizyon (§20) |
+| Q-5 | OO-5: `CANCELLED` süzgeçte görünür | KU-6, KA-16 | "Gözüksün" = durum süzgecinde "İptal edildi" seçeneği; v1 üretmez, seçim boş liste verir, ek açıklama yok |
+| Q-6 | OO-6: politika sürümü karne detayında, sözleşmeye alan | E-3, KU-14, KA-3 | Değer saklı kayıttan; sabit metin yok |
+| Q-7 | OO-7: not ve açıklama yanıtlarda, ekranda okunur | E-4, KU-15, KA-3 | Denetim kuralı (uzunluk + özet) değişmez (22.9) |
+| Q-8 | OO-8: `submittedAt` kullanıcı seçer; kurallar paketle hizalanır | KU-13, E-6, 22.4, KA-5, KA-14 | "Kullanıcı seçsin" = tarih-saat alanı, varsayılan açılış anı, geçmiş serbest; gelecek yasağı CT önerisi (SS-2 emsali), teyit O-147-3 |
+| Q-9 | OO-9: "Önizleme" etiketli önizleme, kesin puan sunucudan | KU-11, KA-13 | Ondalık aritmetik, bant yuvarlanmamış değerden |
+| Q-10 | OO-10: 409'a mevcut kimlik, "Mevcut değerlendirmeyi aç" | E-5, KU-12, KA-4, KA-14 | Kimlik yalnız aynı kiracı + şirketten; bağlantı `.read` ile |
+| Q-11 | OO-11: iki ayrı sayfa, menü Satın Alma → Tedarikçiler; rota ve sayfa anahtarını CT önerir | KU-1, KU-2 | Rota `/SupplyChain/…`, sayfa kodları KU-2; menü yeri O-147-1 |
+| Q-12 | OO-12: mockup kapsamı esas; CT ekleyebilir; önceki karneler ve iki yönlü bağlantı; risk ve yeni metrik yok | KU-14, KU-15, E-9, E-8, KU-1 | Bu revizyonun CT ekleri: E-8 sıralama, E-9 değerlendirmede karne kimliği (bağlantı için gerekli), Golden Slim hızlı bakış, KU-3 şirket izni kuralı, sayfa yardımı. Hepsi mockup kapsamında; teyit O-147-4, O-147-5, O-147-14 |
+| Q-13 | OO-13: ek izin eksikse "Yeni değerlendirme" gizli, sunucu yine 403 | KU-4, KA-8 | Üç anahtar: `.evaluate`, `procurement.suppliers.read` (OO-1 ile), `mdm.legal-entities.read`; `procurement.suppliers.eligibility.read` ikincisiyle karşılanır |
+
+### 22.13 Revizyon D-17 — değişiklik günlüğü
+
+Önceki sürüm: LF sha256 `f1c951bc4d68bd617326bed9f7c2e835393765424832fe46ee709cc12216aa03` (`origin/main` `e00c3f903` ile CT HEAD `52568c068`
+bayt bayt aynı; `execution/approvals/approvals.tsv:25`).
+
+| Yer | Önce | D-17 |
+|---|---|---|
+| Künye | `shell: none`, `golden_reference: none`, `form_field_count: 0`; `revision` ve `approval_status` yok; `status_note` "module owner (Natig)" | `shell: tenant`, `golden_reference: slim`, `data_mode: server`, `screens:`, `form_field_count: 7`, `approval_status: pending`, `revision`; `status_note`'ta sahiplik MM-1 ve D-17 cümlesi; `status` değişmez |
+| Paket başı | — | D-17 notu (sahiplik MM-1, §22) |
+| §0.0 UI satırı | "Later" sütunu boş | D-17 notu (§22) |
+| §5, §6 | ekran yolu yok, ön yüz korunur | D-17 notları (22.8) |
+| §9, §11 | `shell: none`, ön yüz yok | D-17 notları (KU-1, 22.8) |
+| §14, §15 | — | D-17 notları (EN-1, EN-6) |
+| §18 | — | iki D-17 maddesi |
+| §20 | "Future UI pack revision" | D-17 notu ve dört takip maddesi |
+| §21 | — | D-17 notu (22.9) |
+| §22 | — | yeni |
+| Teslim dilimleri | DL-1, DL-2; üç sütun | 2026-11-01 sütunları; DL-3, DL-4 satırları; plan hizalama notu; DL-1, DL-2'nin ilk üç hücresi ve notları aynen, önceki onay notuna bir cümle |
+
+D-17'de değişmeyen: §0.0'ın kuralları, §0, §0.1–§0.5, §1–§4, §7, §8, §10, §12, §13, §16, §17, §19 ve §21 tablosu; DL-1 ve DL-2'nin hiçbir kuralı
+ve kabul ölçütü. Eklenen notlar var olan cümleleri silmez; her biri "D-17" diye başlar.
+
 ## Teslim dilimleri
 
-| dilim | ad | kapsadığı bölümler |
-|---|---|---|
-| DL-1 | değerlendirme çekirdeği ve okumalar | v1 scope — performance scorecard now and risk after TPRM, v1 fixed metric set, Owned Objects, SupplierEvaluation / SupplierScorecard, Validation Rules, Failure Path to Verify, Authorization Convention, Replay receipt (Phase 1.5) |
-| DL-2 | gönderim, yayın ve değişmezlik | Transaction outbox and delivery, Runtime Constraints, Failure Path to Verify, Audited Events, Replay receipt (Phase 1.5) |
+| dilim | ad | kapsadığı bölümler | gerekli kanıt seviyesi | plan yetenek kimliği | plan MVP |
+|---|---|---|---|---|---|
+| DL-1 | değerlendirme çekirdeği ve okumalar | v1 scope — performance scorecard now and risk after TPRM, v1 fixed metric set, Owned Objects, SupplierEvaluation / SupplierScorecard, Validation Rules, Failure Path to Verify, Authorization Convention, Replay receipt (Phase 1.5) | mock üzerinde kabul (CT-DISPOSITION mvp6-q502-q505-01); canlı bağ plan M7 | plan kimliği yok | MVP-6 (plan v10.3 satır 102) |
+| DL-2 | gönderim, yayın ve değişmezlik | Transaction outbox and delivery, Runtime Constraints, Failure Path to Verify, Audited Events, Replay receipt (Phase 1.5) | mock üzerinde kabul (CT-DISPOSITION mvp6-q502-q505-01); canlı bağ plan M7 | plan kimliği yok | MVP-6 (plan v10.3 satır 102) |
+| DL-3 | etkinleştirme: manifest, rol satır adı ve Gateway rotası | Tedarikçi karnesi ekranı — D-17 (DL-3 ve DL-4), Etkinleştirme kuralları (DL-3), Kabul ve sabotaj (DL-3), Sahip olunan dosyalar (DL-3 ve DL-4), Giriş kapıları (DL-3 ve DL-4), Authorization Convention, Gateway / API Routing Decision | E4 canlı (Gateway üzerinden, EA-7) | plan kimliği yok | MVP-6 (plan v10.3 satır 102) |
+| DL-4 | karne ve değerlendirme ekranları | Tedarikçi karnesi ekranı — D-17 (DL-3 ve DL-4), Ekran kuralları (DL-4), Validation Rules (DL-4 formları ve sorguları), Sözleşme eki ve servis değişiklikleri (DL-4), Kabul ve sabotaj (DL-4), Sahip olunan dosyalar (DL-3 ve DL-4), Audited Events (D-17), Giriş kapıları (DL-3 ve DL-4), Layout & Shell Contract, Frontend File Contract | E4 canlı (Gateway üzerinden, KA-20) | plan kimliği yok | MVP-6 (plan v10.3 satır 102) |
 
 DL-1: oluşturma, dört GET, D2 uygunluk okuması (§0.0), v1 eşlemesi (§14). DL-2: gönderim (submit), yayın ve değişmezlik,
 değerlendirme komutlarının denetimi (§21).
 
 v1 dışı işler (v1.1 hesaplanan metrikler — okuma sözleşmeleri ve XMC-001; risk kısmı — MOD-0216 TPRM ve DC-05) bu sürümde dilim
 **değildir**; ayrı bir paket revizyonu ve onayıyla gelir. CT-APR-01 satırının not alanı: "yalnız DL-1, DL-2".
+
+D-17: bu not önceki satır içindir (`execution/approvals/approvals.tsv:25`). DL-3: §22.2 etkinleştirme (sağlayıcı sayfasız,
+`KnownWithoutProvider` girdisi silinir, rol ekranı satır adı 7 dilde; Gateway rotası ayrı `integration-agent` iş paketi).
+DL-4: §22.3–§22.7 (sözleşme eki ve servis değişikliği aynı commit'te, Web ekranları, manifest sayfaları, menü, 7 dil);
+DL-4, DL-3 birleşmeden başlamaz (NN-7 seçenek B). D-17 satırının not önerisi §22.11 O-147-10.
+
+Plan hizalaması: plan v10.3'ün MOD-0147 satırı (`docs/roadmap/plans/mvp6-development-plan-v10.3.md:102`) yetenek kimliği
+vermez ve "DL-3, DL-4, DL-7 open" der; bu paketin dilimleri DL-1…DL-4'tür, DL-7 yoktur. Paket kazanır (yetki sırası);
+plan bir sonraki sürümünde düzeltilir. D-17 yeni bir plan MVP'si ya da yetenek kimliği getirmez; takip paketi gerekmez.
