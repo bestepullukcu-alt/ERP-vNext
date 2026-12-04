@@ -87,6 +87,8 @@ public sealed class ContractValidatingHandler : DelegatingHandler
         // refusals every endpoint may give (the scope middleware covers /api/quarantine). Literal segments before {id}.
         Qrn("GET", "/api/quarantine/holds", [200, 400, 401, 403, 503], _ => ContractSchemas.HoldList),
         Qrn("POST", "/api/quarantine/holds", [200, 201, 400, 401, 403, 409, 422, 503], _ => ContractSchemas.HoldRefArray),
+        // FU-0175-Q5-03 listHoldsBySource — a literal segment: listed BEFORE holds/{id}, or the array would be read as a HoldDetail.
+        Qrn("GET", "/api/quarantine/holds/by-source", [200, 400, 401, 403, 503], _ => ContractSchemas.HoldRefArray),
         Qrn("GET", "/api/quarantine/holds/{id}", [200, 400, 401, 403, 404, 503], _ => ContractSchemas.HoldDetail, etag: true),
         Qrn("POST", "/api/quarantine/holds/{id}/review", [200, 400, 401, 403, 404, 409, 503], _ => ContractSchemas.HoldRef, etag: true),
         Qrn("POST", "/api/quarantine/decisions", [200, 201, 400, 401, 403, 404, 409, 503], _ => ContractSchemas.Decision),

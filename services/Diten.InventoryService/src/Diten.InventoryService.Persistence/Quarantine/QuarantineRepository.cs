@@ -120,6 +120,14 @@ public sealed class QuarantineRepository : IQuarantineRepository
         return new HoldPage(items, total);
     }
 
+    public async Task<IReadOnlyList<QuarantineHold>> ListHoldsBySourceAsync(string module, string documentId, int limit, CancellationToken cancellationToken = default)
+    {
+        var f = Builders<QuarantineHold>.Filter;
+        var filter = Scope<QuarantineHold>() & f.Eq(x => x.SourceDocument!.Module, module) & f.Eq(x => x.SourceDocument!.Id, documentId);
+        var sort = Builders<QuarantineHold>.Sort.Ascending(x => x.EnteredAtUtc).Ascending(x => x.HoldNumber);
+        return await _holds.Find(filter).Sort(sort).Limit(limit).ToListAsync(cancellationToken);
+    }
+
     public async Task<BlockedStock?> FindBlockedAsync(Guid blockedId, CancellationToken cancellationToken = default)
         => await _blocked.Find(Scope<BlockedStock>() & Builders<BlockedStock>.Filter.Eq(x => x.Id, blockedId)).FirstOrDefaultAsync(cancellationToken);
 

@@ -27,3 +27,9 @@ public sealed record ListRetestQuery(string? HorizonDays, string? State, string?
 
 /// <summary>getLotQualityStatus — the quality picture of one lot in the caller's company (Q5, O-Q4-2).</summary>
 public sealed record GetLotQualityStatusQuery(string LotId, string Language) : IRequest<Response<LotQualityStatusDto>>;
+
+/// <summary>
+/// listHoldsBySource (FU-0175-Q5-03) — the holds of one source document in the caller's company, every status, ≤ 200; raw query strings,
+/// the handler validates them (missing / blank / too long → 400).
+/// </summary>
+public sealed record ListHoldsBySourceQuery(string? SourceModule, string? SourceDocumentId) : IRequest<Response<IReadOnlyList<HoldRefDto>>>;

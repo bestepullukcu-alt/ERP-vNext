@@ -18,8 +18,8 @@ namespace Diten.InventoryService.Api.Controllers.Quarantine;
 /// implements: holds (list, get, "Karantinaya Al", "İncelemeye al"), decisions (draft, submit, get, re-apply), blocked stock
 /// (list, get, "İncelemeyi tamamla", "Stoğu bloke et"), settings (get / put) and block reasons (list / create / put). Slice
 /// Q2 adds the workflow operations (refresh, withdraw, template), Q4 the retest queue, Q5 the lot quality status, WP-0174-ITEM
-/// the hold PATCH (updateHold, FU-0175-Q5-01). The by-source list is frozen in the contract and not served yet (FU-0175-Q5-03,
-/// with MOD-0177). No DELETE anywhere;
+/// the hold PATCH (updateHold, FU-0175-Q5-01), FU-0175-Q5-03 the by-source list (listHoldsBySource — MOD-0186 returns, MOD-0177
+/// recall cases). No DELETE anywhere;
 /// the only PUTs are the two master-data replacements the contract names (settings, block reasons). No business rule here.
 /// </summary>
 [Route("api/quarantine")]
@@ -40,6 +40,15 @@ public sealed class QuarantineController : CustomBaseController
         CancellationToken ct)
         => CreateActionResultInstance(await _mediator.Send(
             new ListHoldsQuery(q, warehouseId, stockStatus, source, status, reviewState, lateOnly, lotId, page, pageSize), ct));
+
+    /// <summary>
+    /// FU-0175-Q5-03 listHoldsBySource. A literal segment, so it wins over <c>holds/{holdId}</c> whatever the declaration order; that
+    /// route has no "by-source" branch. Another tenant's or company's document answers an empty list (contract: 200 only).
+    /// </summary>
+    [HttpGet("holds/by-source")]
+    [HasPermission(QuarantinePermissions.HoldsRead)]
+    public async Task<IActionResult> ListHoldsBySource([FromQuery] string? sourceModule, [FromQuery] string? sourceDocumentId, CancellationToken ct)
+        => CreateActionResultInstance(await _mediator.Send(new ListHoldsBySourceQuery(sourceModule, sourceDocumentId), ct));
 
     [HttpGet("holds/{holdId}")]
     [HasPermission(QuarantinePermissions.HoldsRead)]

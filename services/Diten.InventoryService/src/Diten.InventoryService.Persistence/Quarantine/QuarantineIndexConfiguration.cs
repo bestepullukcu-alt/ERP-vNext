@@ -32,6 +32,9 @@ public static class QuarantineIndexConfiguration
     public const string BlockReasonIndex = "ux_quarantine_block_reason_code";
     public const string LotReleaseOpenIndex = "ux_quarantine_lot_release_open";
 
+    /// <summary>FU-0175-Q5-03: the <c>listHoldsBySource</c> read (not unique, so not in <see cref="UniqueIndexes"/>).</summary>
+    public const string HoldSourceDocumentIndex = "ix_quarantine_hold_source_document";
+
     public static readonly IReadOnlyList<string> UniqueIndexes =
     [
         HoldNumberIndex, HoldSourceMovementIndex, HoldCreateKeyIndex, DecisionNumberIndex, DecisionKeyIndex, DecisionEventOnceIndex,
@@ -53,7 +56,10 @@ public static class QuarantineIndexConfiguration
                     { Name = HoldCreateKeyIndex, Unique = true, PartialFilterExpression = IsString(nameof(QuarantineHold.CreateIdempotencyKey)) }),
             new(holds.Ascending(x => x.TenantId).Ascending(x => x.LegalEntityId).Ascending(x => x.Status).Ascending(x => x.EnteredAtUtc),
                 new CreateIndexOptions { Name = "ix_quarantine_hold_queue" }),
-            new(holds.Ascending(x => x.TenantId).Ascending(x => x.LotId), new CreateIndexOptions { Name = "ix_quarantine_hold_lot" })
+            new(holds.Ascending(x => x.TenantId).Ascending(x => x.LotId), new CreateIndexOptions { Name = "ix_quarantine_hold_lot" }),
+            // FU-0175-Q5-03 (K-9): listHoldsBySource — tenant-first (DB-001), NOT unique (a source document has many holds).
+            new(holds.Ascending(x => x.TenantId).Ascending(x => x.LegalEntityId).Ascending(x => x.SourceDocument!.Module).Ascending(x => x.SourceDocument!.Id),
+                new CreateIndexOptions { Name = HoldSourceDocumentIndex })
         ], ct);
 
         var decisions = Builders<QuarantineDecision>.IndexKeys;

@@ -177,6 +177,52 @@ public sealed class ListHoldsHandler : IRequestHandler<ListHoldsQuery, Response<
     }
 }
 
+/// <summary>
+/// FU-0175-Q5-03 listHoldsBySource — the holds of one source document (MOD-0186 return, MOD-0177 recall case, GRN …) in the caller's
+/// tenant + company, EVERY status (BBB-9), oldest first, at most <see cref="Limit"/> (contract "≤ 200", K-6). Nothing found — no such
+/// document, or another tenant's / company's — is an empty list, never 404 (the contract declares 200 only). Read only: no read-time
+/// reconciliation (K-7), no audit row. A Guid document id is looked up in its D form (K-4), the form the writers store.
+/// </summary>
+public sealed class ListHoldsBySourceHandler : IRequestHandler<ListHoldsBySourceQuery, Response<IReadOnlyList<HoldRefDto>>>
+{
+    public const int Limit = 200;
+
+    private readonly IQuarantineRepository _repository;
+    private readonly QuarantineFacts _facts;
+    private readonly QuarantineReads _reads;
+
+    public ListHoldsBySourceHandler(IQuarantineRepository repository, QuarantineFacts facts, QuarantineReads reads)
+    {
+        _repository = repository;
+        _facts = facts;
+        _reads = reads;
+    }
+
+    public async Task<Response<IReadOnlyList<HoldRefDto>>> Handle(ListHoldsBySourceQuery request, CancellationToken ct)
+    {
+        if (string.IsNullOrWhiteSpace(request.SourceModule) || string.IsNullOrWhiteSpace(request.SourceDocumentId)
+            || request.SourceModule.Length > QuarantineContract.MaxTextLength || request.SourceDocumentId.Length > QuarantineContract.MaxTextLength)
+        {
+            return QuarantineSupport.Invalid<IReadOnlyList<HoldRefDto>>("sourceModule and sourceDocumentId are required (non-blank, at most 200 characters).");
+        }
+
+        var documentId = Guid.TryParse(request.SourceDocumentId, out var guid) ? guid.ToString("D") : request.SourceDocumentId;
+        var holds = await _repository.ListHoldsBySourceAsync(request.SourceModule, documentId, Limit, ct);
+        if (holds.Count == 0)
+        {
+            return Response<IReadOnlyList<HoldRefDto>>.Success([]);
+        }
+
+        var settings = await _facts.SettingsAsync(ct);
+        var lots = await _facts.LotsAsync(holds.Select(h => h.LotId), ct);
+        var active = await _reads.ActiveAsync(holds.Select(h => h.ActiveDecisionId), ct);
+        var now = QuarantineSupport.Now();
+        return Response<IReadOnlyList<HoldRefDto>>.Success(holds
+            .Select(h => QuarantineMapping.HoldRef(h, lots, settings.WaitTargetDays, QuarantineMapping.Active(h.ActiveDecisionId, active), now))
+            .ToList());
+    }
+}
+
 /// <summary>§4.2 getHold — detail with history, the ledger movements of the hold and its decisions, decisions list.</summary>
 public sealed class GetHoldHandler : IRequestHandler<GetHoldQuery, Response<HoldDetailDto>>
 {
