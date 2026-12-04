@@ -6,7 +6,7 @@ Artifact/ArtifactData aracı bu ortamda yok; kullanıcının verdiği claude.ai 
 
 ## Güncel odak
 
-- **Test:** SDK01 DNS STOP/REWORK ve korunma UYGUN. Sahip ikinci-tek-deneme kapsamını onayladı; ayrı SDK02 PLANNED, kaynak/inceleme/normal gate/DoR/Root GO hazırlanıyor. A2/DNS/edinim/SDK yürütümü yok; R5 V/F2 engeli sürer. Kayıt: `docs/records/audits/2026-12/pvg-acl-neg-r5-01/SDK-RETRY-OWNER-APPROVAL-02.md`.
+- **Test:** SDK02 PLANNED; source12 tam5dosya hazır, v2.0/sourcepack0 ve iki S94 istek commit. İki geçmişsiz teknik inceleme sürüyor; B1 bootstrap watchdog sınırı ve proxy bağının yeterliliği açık. Normal gate/DoR/Root GO/A2/DNS/edinim yok. Kayıt: `docs/records/audits/2026-12/pvg-acl-neg-r5-01/SDK-ACQUISITION-02-SOURCE-REVIEW-START-01.md`.
 
 - **Belge:** S-86 üreticisinin gerçek require kapısı 0; normal v1.1 prompt kapısı keşif aracının CRLF/Git-LF kaynak hash farkını reddetti. Orijinal Git baytlarıyla dış kopyadan yeni keşif ve üretim araç-sürüm denetimi yapıldı, yöntem bağımsız UYGUN. v1.2 normal kapısı 0; ilk üretici teslimi statik incelemede reddedildi; R1 yalnız aynı PS1 düzeltmesidir. Kayıt: `docs/records/audits/2026-11/pvg-s86-dispatch-01/DOR-UPDATE-02.md`.
 
