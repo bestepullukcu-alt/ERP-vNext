@@ -1,7 +1,7 @@
 # WP-0182-DL4-FIX-01 — Etiket PDF dili (zh / ar), önizleme = PDF dili, PDF indirmede `nosniff`, WP-0182-DL4 satır 201
 
 Tarih: 2026-12-03 · Veren: CT (MVP-5 WMS CT) · Künye: **draft** · Sahip: **Beste** · Yürüten: geliştirici oturumu (MVP-5)
-Durum: **taslak — başlama kapıları açık (§0: G-3 taban, G-4 kod kuyruğu, G-5 seçenek kararı)**
+Durum: **hazır — §0 kapıları kapalı (G-3 taban `9b57823f9`, G-4 sıra, G-5 = B; `ct-owner-decisions-2026-12-04-01.md` RR-1…RR-2)**
 
 - Modül: **MOD-0182 — Barcode/RFID**, servis `Diten.InventoryService` (5067) + `Diten.Web` (5001, yalnız Gateway 5000 üzerinden); kiracı modülü (7 dil).
 - Kaynak karar: `docs/records/decisions/2026-12/ct-owner-decisions-2026-12-03-06.md` **KK-12** (Beste 2026-12-03; DL-4 açık madde 4; denetim F-1, F-4)
@@ -22,7 +22,7 @@ Durum: **taslak — başlama kapıları açık (§0: G-3 taban, G-4 kod kuyruğu
 ## 0. Başlamadan
 
 1. **Dal.** Tek çalışma dalı `feature/sce/mod-0173-inventory-ledger-valuation`; **yeni dal açma**. Taban = **hat birleştirmesinden sonraki hat HEAD'i —
-   CT belirler** (CT etiket / sha verir; aday `352be37fa`). `git merge-base --is-ancestor <CT tabanı> HEAD` → 0; değilse `git merge --ff-only <CT tabanı>`,
+   CT tabanı `9b57823f9`** (RR-2, 2026-12-04; `352be37fa` + Procurement test düzeltmesi). `git merge-base --is-ancestor <CT tabanı> HEAD` → 0; değilse `git merge --ff-only <CT tabanı>`,
    ff olmazsa **dur**. Doğrula (çıkış 0): `git merge-base --is-ancestor 4b4704dd0 HEAD` (DL-4 hatta).
 2. **Paket sha'sı:** `tr -d '\r' < execution/domains/supply-chain-execution/module-packs/MOD-0182-barcode-rfid.md | sha256sum` →
    `6838d3973246347770f424dd7fc3d75b476dc19f0ea5b00a43cc9403eef0d05d` (r9, `status: ready-for-dev`; CT ölçümü 2026-12-03: çalışma ağacı ve
@@ -33,9 +33,9 @@ Durum: **taslak — başlama kapıları açık (§0: G-3 taban, G-4 kod kuyruğu
    |---|---|---|
    | G-1 | Paket r9 onay satırı `main`'de | **kapalı** — `origin/main:execution/approvals/approvals.tsv:110` (onaylayan Ali, 2026-11-14; LF sha `6838d397…`). Yerel dalda aynı satır `:106` — satır numarası dala göre değişir, sha'yla eşle |
    | G-2 | KK-12 kararı | **kapalı** — `ct-owner-decisions-2026-12-03-06.md:9` |
-   | G-3 | Taban: hat birleştirmesi (`352be37fa` adayı) bitti, CT tabanı verdi | **açık** — CT belirler (PP-2, LL-4) |
-   | G-4 | Kod kuyruğu: "MOD-0143 F-1'den sonra" (KK-12); LL-4 (`…-07.md:11`): MOD-0186 DL-6 ve sonrakiler hat birleştirmesi + bu FIX'ten **sonra** | **açık** — CT sırayı teyit eder |
-   | G-5 | Madde 1 seçenek kararı (§2) | **açık** — Beste; karar kayda geçmeden madde 1'in kodu yazılmaz (madde 2 ve 3 beklemez) |
+   | G-3 | Taban: hat birleştirmesi (`352be37fa` adayı) bitti, CT tabanı verdi | **kapalı** — `9b57823f9` (RR-2, 2026-12-04) |
+   | G-4 | Kod kuyruğu: "MOD-0143 F-1'den sonra" (KK-12); LL-4 (`…-07.md:11`): MOD-0186 DL-6 ve sonrakiler hat birleştirmesi + bu FIX'ten **sonra** | **kapalı** — CT teyidi: FIX-01 sıradaki kod işi (RR-2) |
+   | G-5 | Madde 1 seçenek kararı (§2) | **kapalı** — **B** (Beste 2026-12-04, RR-1) |
 
 4. **Dilim başı commit'i (`<dilim-başı>`)** kaydet; "önce" ölçümleri bu commit'te, aynı gün.
 5. **Değişmeyecek sayaçlar (dilim başında ölçülür, sonra aynı):** yeni uç yok → Gateway `Mod0178WarehouseRouteTests.cs` `endpoints.Count` **değişmez**
@@ -225,11 +225,11 @@ Seçenek A seçilirse T-1a / T-1b "zh / ar PDF metni o dilde" olarak, S-1b "çö
 
 | # | Karar | Sahip | Not |
 |---|---|---|---|
-| A-1 | G-5: madde 1 seçenek A mı B mi (CT önerisi B) | Beste | B seçilirse FU-0182-PDF-L10N açılır (FU-0176-PDF-L10N ile tek yazı tipi kararı) |
-| A-2 | A seçilirse: yazı tipi ailesi / sürümü, ar şekillendirme yolu (paket mi el yazımı mı), çözücü için XMC-001 onayı (MOD-0176 sahibi) | Beste + CT | TBD |
+| A-1 | G-5: madde 1 seçenek A mı B mi (CT önerisi B) | Beste | **KARARLANDI: B** (RR-1, 2026-12-04); FU-0182-PDF-L10N açılır (FU-0176-PDF-L10N ile tek yazı tipi kararı, TBD) |
+| A-2 | A seçilirse: yazı tipi ailesi / sürümü, ar şekillendirme yolu (paket mi el yazımı mı), çözücü için XMC-001 onayı (MOD-0176 sahibi) | Beste + CT | düştü (B seçildi); FU-0182-PDF-L10N'ye taşındı |
 | A-3 | `nosniff` iki katmanda mı (CT önerisi: Web + servis) yoksa yalnız Web mi; global güvenlik başlığı ayrı iş mi | CT | global iş XMC-001 |
 | A-4 | DL-4 denetim kaydının (F-1…F-4) repoya konması ve F → madde eşlemesinin doğrulanması | CT | kayıt bulunamadı |
-| A-5 | Taban (G-3) ve kod kuyruğu sırası (G-4: MOD-0143 F-1'den sonra) | CT | — |
+| A-5 | Taban (G-3) ve kod kuyruğu sırası (G-4: MOD-0143 F-1'den sonra) | CT | **kapalı** — `9b57823f9`, FIX-01 sıradaki (RR-2) |
 
 ## 8. Kural haritası (AGENTS.md §6.1)
 
