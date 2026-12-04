@@ -15,9 +15,4 @@
 | YY-4 (Ali; açık) | MOD-0147 "Tedarikçi değerlendirme" şablonu | Rol kodu **`SupplierEvaluator`**, görünen ad "Tedarikçi değerlendirme". Şablon kararını Ali ayrıca gönderecek; RT kapılı alt madde olarak kalır. Ön koşul: şablon yalnız manifestte tanımlı izni verebilir. `supplier-performance.*` izinleri `origin/main` manifestinde henüz yoktur; önce MOD-0147 DL-3 bunları manifestte tanımlar. Şablona yalnız modülün kendi anahtarları girer (YY-2). `mdm.legal-entities.read` ve `procurement.suppliers.read` elle atanır. |
 | YY-5 (CT) | Ali'ye dönüş | Beste'nin onayıyla iletilecek metin: `loads.create` şablona girsin; kişi adını servis işlem anında kayda yazarak gösterecek, `auth.users.lookup` şablonda ve geçmiş için gerekmez. |
 | YY-6 (CT, r4c F-7; dar bakış F-2) | Sayfasız ama `search`, `orderBy` ya da `orderDir` taşıyan `queryLoads` | Eski biçimi döndürür. `total` süzme ve arama sonrası sayıdır. `filteredTotal` dönmez. Sayfalı çağrıda `total` arama öncesidir, `filteredTotal` arama sonrasıdır (r4 kuralı). Bu iki anlam P-5 yamasında T-5 ve T-3'e açıkça yazılır (dar bakış F-1). |
-| YY-7 (Ali; YY-4'ü kapatır) | İki şablonun onayı ve sırası | Ali **iki şablonu da onayladı**; ikisi de Auth kulesinin sırasında. Sıra: önce `LoadPlanner` ("Yük planlama"), sonra `SupplierEvaluator` ("Tedarikçi değerlendirme"); ikisi de Authtaki
-mevcut
-iki
-işten
-sonra.
-ın ön koşulu: `supplier-performance.*` izinleri MOD-0147 manifestinde tanımlanmış olmalı (MOD-0147 DL-3). |
+| YY-7 (Ali; YY-4'ü kapatır) | İki şablonun onayı ve sırası | Ali **iki şablonu da onayladı**; ikisi de Auth kulesinin sırasında. Sıra: önce `LoadPlanner` ("Yük planlama"), sonra `SupplierEvaluator` ("Tedarikçi değerlendirme"); ikisi de Auth'taki mevcut iki işten sonra. `SupplierEvaluator` için ön koşul: `supplier-performance.*` izinleri MOD-0147 manifestinde tanımlanmış olmalı (MOD-0147 DL-3). |
