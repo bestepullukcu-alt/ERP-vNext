@@ -6,7 +6,7 @@ Artifact/ArtifactData aracı bu ortamda yok; kullanıcının verdiği claude.ai 
 
 ## Güncel odak
 
-- **Test:** SDK02 PLANNED; sahibi A/B/C üç sınırlı farkı onayladı, owner06/method06. Source18 teknik yazar ve providerclock kanıtı ayrı ajanlarda;18/10/8 izinli, Source17immutable18/9/7. BF1–BF4 ve exactsource/gate/DoR kapıları açık; A2/GO02yok. Son ek code0/belge4. Kayıt: `docs/records/audits/2026-12/pvg-acl-neg-r5-01/SDK-PROTOCOL-SCOPE-OWNER-APPROVAL-06.md`.
+- **Test:** SDK02 PLANNED; A/B/C owner06 kayıtlı. Source18 ayrı ajanda hazırlanıyor; onaylanan A mode-query yasağı mevcut borrowedhandle validity guardını kaldırmaz, CT açıklaması kayıtta. Provider actualexit semantiği ayrıldı; Root-QPC hata/suspend bağı inceleniyor. BF1–BF4 açık; A2/GO02yok. Son ek code0/belge2. Kayıt: `docs/records/audits/2026-12/pvg-acl-neg-r5-01/SDK-PROTOCOL-OWNER06-CT-CLARIFICATION-01.md`.
 
 - **Belge:** S-86 üreticisinin gerçek require kapısı 0; normal v1.1 prompt kapısı keşif aracının CRLF/Git-LF kaynak hash farkını reddetti. Orijinal Git baytlarıyla dış kopyadan yeni keşif ve üretim araç-sürüm denetimi yapıldı, yöntem bağımsız UYGUN. v1.2 normal kapısı 0; ilk üretici teslimi statik incelemede reddedildi; R1 yalnız aynı PS1 düzeltmesidir. Kayıt: `docs/records/audits/2026-11/pvg-s86-dispatch-01/DOR-UPDATE-02.md`.
 
