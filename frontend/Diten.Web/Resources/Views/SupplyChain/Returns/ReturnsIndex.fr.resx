@@ -101,7 +101,6 @@
   <data name="ErrReturnUomMismatch" xml:space="preserve"><value>L’unité de mesure ne correspond pas à la ligne d’expédition.</value></data>
   <data name="ErrDuplicateReturnLine" xml:space="preserve"><value>La même ligne d’expédition apparaît plusieurs fois.</value></data>
   <data name="ErrShipmentNotReturnable" xml:space="preserve"><value>Le statut de l’expédition ne permet pas de retour.</value></data>
-  <data name="ErrCorrelationRootMismatch" xml:space="preserve"><value>La demande ne correspond plus à l’enregistrement de l’expédition.</value></data>
   <data name="ErrIdempotencyKeyReused" xml:space="preserve"><value>Cette demande a déjà été utilisée avec d’autres valeurs. Lancez une nouvelle action.</value></data>
   <data name="ErrReturnSourceChanged" xml:space="preserve"><value>L’expédition a changé depuis son premier retour. Vérifiez l’expédition ; rien n’a été ajusté automatiquement.</value></data>
   <data name="ErrReturnShipmentRootInvalid" xml:space="preserve"><value>Les données de référence de l’expédition sont invalides. Veuillez contacter le support.</value></data>

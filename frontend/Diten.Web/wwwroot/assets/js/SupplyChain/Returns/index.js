@@ -81,7 +81,6 @@ const ReturnsList = (function () {
         RETURN_UOM_MISMATCH: 'ErrReturnUomMismatch',
         DUPLICATE_RETURN_LINE: 'ErrDuplicateReturnLine',
         SHIPMENT_NOT_RETURNABLE: 'ErrShipmentNotReturnable',
-        CORRELATION_ROOT_MISMATCH: 'ErrCorrelationRootMismatch',
         IDEMPOTENCY_KEY_REUSED: 'ErrIdempotencyKeyReused',
         RETURN_SOURCE_CHANGED: 'ErrReturnSourceChanged',
         RETURN_SHIPMENT_ROOT_INVALID: 'ErrReturnShipmentRootInvalid',
@@ -873,7 +872,7 @@ const ReturnsList = (function () {
         const bodyText = buildCreateBody();
         if (!createIntent) createIntent = { key: uuid(), bodyText: null, blocked: false, blockedFailure: null };
         if (createIntent.blocked) {
-            // 409 IDEMPOTENCY_KEY_REUSED / CORRELATION_ROOT_MISMATCH: this form's intent is spent; a new form is a new one.
+            // 409 IDEMPOTENCY_KEY_REUSED: this form's intent is spent; a new form is a new one.
             showAlert('formReturnAlert', createIntent.blockedFailure);
             return;
         }
@@ -921,7 +920,7 @@ const ReturnsList = (function () {
             reloadList();
             return;
         }
-        if (failure.code === 'IDEMPOTENCY_KEY_REUSED' || failure.code === 'CORRELATION_ROOT_MISMATCH') {
+        if (failure.code === 'IDEMPOTENCY_KEY_REUSED') {
             // Stop; no automatic new key. A new user intent (an edited payload) is required.
             intent.blocked = true;
             intent.blockedFailure = failure;
@@ -1223,7 +1222,7 @@ const ReturnsList = (function () {
             reloadList();
             return;
         }
-        if (failure.code === 'IDEMPOTENCY_KEY_REUSED' || failure.code === 'CORRELATION_ROOT_MISMATCH') {
+        if (failure.code === 'IDEMPOTENCY_KEY_REUSED') {
             intent.blocked = true;
             intent.blockedFailure = failure;
         }

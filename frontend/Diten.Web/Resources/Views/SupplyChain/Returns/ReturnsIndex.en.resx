@@ -101,7 +101,6 @@
   <data name="ErrReturnUomMismatch" xml:space="preserve"><value>The unit of measure does not match the shipment line.</value></data>
   <data name="ErrDuplicateReturnLine" xml:space="preserve"><value>The same shipment line appears more than once.</value></data>
   <data name="ErrShipmentNotReturnable" xml:space="preserve"><value>The shipment’s status does not allow a return.</value></data>
-  <data name="ErrCorrelationRootMismatch" xml:space="preserve"><value>The request no longer matches the shipment record.</value></data>
   <data name="ErrIdempotencyKeyReused" xml:space="preserve"><value>This request was already used with different values. Start a new action.</value></data>
   <data name="ErrReturnSourceChanged" xml:space="preserve"><value>The shipment has changed since the first return for it. Review the shipment; nothing was adjusted automatically.</value></data>
   <data name="ErrReturnShipmentRootInvalid" xml:space="preserve"><value>The shipment reference data is invalid. Please contact support.</value></data>
