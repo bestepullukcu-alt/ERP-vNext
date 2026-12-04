@@ -6,7 +6,7 @@ Artifact/ArtifactData aracı bu ortamda yok; kullanıcının verdiği claude.ai 
 
 ## Güncel odak
 
-- **Test:** SDK02 PLANNED; source12 iki bağımsız incelemede UYGUN DEĞİL (herbiri0kritik/2engel/1diğer), her iki review-check1. Birleşik3engel: bootstrap, gerçek süreç kapanışı, proxy seçimi. Source13 ayrı yazarda; A1 gövdeleri paketlenecek, selector tanı O1 açık nonblocking taşınır. Normal/GO02/A2/DNS/edinim yok. Kayıt: `docs/records/audits/2026-12/pvg-acl-neg-r5-01/SDK-ACQUISITION-02-SOURCE12-DIALOGUE-CT-01.md`.
+- **Test:** SDK02 PLANNED; source13 beşdosya/v2.1/sourcepack0 yeni tam dialogue02+freshHIGH02 incelemesinde. Önceki üçengel kapanışı ve açık tanıO1 yeniden değerlendiriliyor; A1 fullgövdeler yeni pakette. Zararsız host boyut/API ölçümleri0, kaynak13/normal/GO02/A2/DNS/edinim yok. Kayıt: `docs/records/audits/2026-12/pvg-acl-neg-r5-01/SDK-ACQUISITION-02-SOURCE13-REVIEW-START-02.md`.
 
 - **Belge:** S-86 üreticisinin gerçek require kapısı 0; normal v1.1 prompt kapısı keşif aracının CRLF/Git-LF kaynak hash farkını reddetti. Orijinal Git baytlarıyla dış kopyadan yeni keşif ve üretim araç-sürüm denetimi yapıldı, yöntem bağımsız UYGUN. v1.2 normal kapısı 0; ilk üretici teslimi statik incelemede reddedildi; R1 yalnız aynı PS1 düzeltmesidir. Kayıt: `docs/records/audits/2026-11/pvg-s86-dispatch-01/DOR-UPDATE-02.md`.
 
