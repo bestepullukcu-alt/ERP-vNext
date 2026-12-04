@@ -1,0 +1,1774 @@
+{
+  "schema": "PVG-SDK-ACQUISITION-02-DIALOGUE-HIGH-REVIEW-PROOF-01",
+  "reviewer": "/root/sdk02_transport_dialogue_review_01",
+  "author": "/root/sdk_pinned_document_transport_author_01",
+  "requested_model_effort": "inherited",
+  "actual_model_effort": "unknown/unmeasured",
+  "verdict": "UYGUN DEĞİL",
+  "open_counts": {
+    "critical": 0,
+    "blocking": 2,
+    "other": 1
+  },
+  "request": {
+    "sha256": "5b70da1fcccaa13ed6cb0463851e1d813592f2152802477d8ef13093ea23b1c9",
+    "fully_read": true
+  },
+  "dispatch_CT_commit_from_request_only": "b48ec8fb93958e70f6aff1cbf48b36e10110da9c",
+  "prompt": {
+    "work_package": "WP-0230-DL12-SDK-ACQUIRE-02",
+    "version": "v2.0",
+    "bytes": 41571,
+    "sha256": "6ef07eca376250d672f4d1f77d373703ab5bbbf36a85e55add04301efabbebc7"
+  },
+  "findings": [
+    {
+      "id": "B1",
+      "severity": "blocking",
+      "status": "open",
+      "path": "EXTERNAL-ANNEX.zip!/evidence/VT-R5-SDK-ACQUISITION-02-SUPERVISOR-12.py.txt",
+      "lines": [
+        3,
+        6,
+        30,
+        170,
+        172
+      ],
+      "effect": "ENTRY before heavy imports; timers installed only after bootstrap. START has no independent owning launcher deadline. Bootstrap stall is not bounded by hard960.",
+      "fix": "Provide reviewed owning entry/bootstrap lifecycle deadline within unchanged fixed scope; update actual sources and pins. Merely moving timer earlier does not cover preceding bootstrap."
+    },
+    {
+      "id": "B2",
+      "severity": "blocking",
+      "status": "open",
+      "path": "EXTERNAL-ANNEX.zip!/evidence/VT-R5-SDK-ACQUISITION-02-SUPERVISOR-12.py.txt",
+      "lines": [
+        43,
+        48,
+        170,
+        172,
+        220,
+        224,
+        245,
+        248,
+        269,
+        276
+      ],
+      "support": "host-python-source/Lib/subprocess.py:1553-1578,1597-1612",
+      "effect": "Synchronous Popen creation/ownership gap; kill error recorded and wait error swallowed. Self-exit can occur without actual child exit/EOF. UNKNOWN_STOP label is not bounded child closure.",
+      "fix": "Bind spawn through actual retained-handle exit/stream close to fixed hard deadline; resolve constructor/kill/wait failure paths without generic PID/CIM/Job/helper expansion. Otherwise keep acquisition stopped."
+    },
+    {
+      "id": "O1",
+      "severity": "other",
+      "status": "open",
+      "path": "EXTERNAL-ANNEX.zip!/evidence/VT-R5-SDK-ACQUISITION-02-PAYLOAD-12.py.txt",
+      "lines": [
+        745,
+        807,
+        808
+      ],
+      "effect": "selected_tasks unknown_required rejected before inclusion in proof, losing computed new-SDK selector failure details.",
+      "fix": "Record sanitized diagnostic list before require; preserve rejection and no-secret policy."
+    }
+  ],
+  "review_coverage": {
+    "supervisor_full_lines": 276,
+    "payload_full_lines": 829,
+    "source07_full_via_exact_wrapper_body_and_whitelist_equivalence": true,
+    "START_full_via_exact_supervisor_body_and_wrapper": true,
+    "read_scope": "Full operational prompt, supervisor, derived checker and source07 equivalence; owner02/WP02/proposal. Source05 exact9 hashes and project/guard excerpts. Normative74/annex bodies fully read for hashing; not all normative/vendor bodies semantically audited end-to-end.",
+    "identity": "Narrow readonly TOKEN_QUERY on own supervisor/retained-child handles is technically compatible with same-normal-user requirement. No OpenProcess(PID), privilege change or SDK/native subject activity. Actual SID/auth baseline and Win32/ctypes ABI not measured.",
+    "proxy": "Actual pinned environment/registry/getproxies/ProxyHandler/proxy_bypass branches reviewed including empty-map/direct and unsupported/authenticated selection STOP. Private pre/before-spawn/post samples are observations, not atomic global/per-request child proof.",
+    "DNS": "One getaddrinfo per distinct destination/effective proxy hostname, max10s each within preflight45; no actual DNS or HTTP precheck performed.",
+    "budgets": "Metadata2MiB/checksum128KiB/ZIP512MiB/tree2GiB/entry50000/single256MiB/reports16MiB/free4GiB, phases60/300/180/300/report60, child900 retained. B1/B2 block hard outer960 lifecycle compliance.",
+    "complete_checker": "Full official metadata/checksum/SHA512/no-redirect, ZIP path/CRC/case/type/collision, complete inventory, runtime181/tool9 equality, deps/PE/XML targeted static closure and preservation/report/error paths inspected.",
+    "candidate_profile_limit": "Static file profile is not installed official SDK/compiler/runtime proof. Not whole vendor Target/evaluator/provider/loader semantic audit.",
+    "A1": "Source enforces two names and two pins pre/post. Original host report contents not read under archive-only review.",
+    "preservation": "119-path formula source9+tool9+survivor97+compile3+runtime-deps1; not current host pre/post measurements."
+  },
+  "governance": {
+    "normative_W_e00_separate_from_current_CT_annex": true,
+    "WP02_current": "PLANNED",
+    "WP02_READY_row": "future target only",
+    "WP01": "REWORK; GO01 consumed",
+    "R5": "IN_PROGRESS",
+    "future_required": [
+      "fixed exact source",
+      "fresh full independent review/committed HIGH record",
+      "DoR/READY",
+      "new normal registered HIGH gate0",
+      "actual normal-user SID/logon baseline receipt",
+      "new exact immutable Root acquisition-only GO02",
+      "actual official exec_command require_escalated safety acceptance with full readable input"
+    ],
+    "Source05_guards": [
+      {
+        "path": "Driver.cs",
+        "lines": [
+          34,
+          43
+        ]
+      },
+      {
+        "path": "observe-case.ps1",
+        "lines": [
+          14,
+          16
+        ]
+      },
+      {
+        "path": "run-matrix.py",
+        "lines": [
+          549,
+          552
+        ]
+      }
+    ],
+    "V": "OPEN",
+    "F2": "OPEN",
+    "new_pairs": 0,
+    "new_stages": 0,
+    "AC45": "OPEN",
+    "normal_gate_executed": false,
+    "DoR_granted": false,
+    "Root_GO_granted": false,
+    "tool_acceptance_measured": false,
+    "permission_exclusions": [
+      "SDK --version/build/restore/compiler/assembly execution",
+      "native subject/Job/IPC/test/runtime/measurement",
+      "guard/source/queue/approval changes",
+      "acquisition launch",
+      "WP01/GO01 replay",
+      "automatic retry/cleanup",
+      "environment/DNS/proxy/cert/IP/ACL/security changes"
+    ]
+  },
+  "not_performed": [
+    "prepared source/selector/guard/candidate import or execution",
+    "SDK binary/assembly/load/build/restore/native/test/runtime/measurement",
+    "DNS/HTTP/network/web",
+    "identity/token/native API call",
+    "Git/live repo/queue/gate execution",
+    "peer/author communication",
+    "subagents",
+    "archive extraction",
+    "source/GO mutation"
+  ],
+  "limits": [
+    "Exact S94/current ZIP only; CT commit claims are metadata only.",
+    "All74 blob identities and canonical digest recomputed; not all74 normative bodies semantically read end-to-end.",
+    "Manifest validation is outer77 plus annex158, not all nested historical manifests.",
+    "Python executable, original A1 reports, whole OldSDK/runtime binaries and future downloaded ZIP not measured on host; current pin/preservation remains future acquisition condition.",
+    "Bundled source notes/metadata include author and prior review attributions; no peer verdict substitutes for independent source reasoning.",
+    "PowerShell/Python parsing only; no prepared source executed.",
+    "Exact START source UTF16 measured; service command-line serialization/tool safety acceptance not measured.",
+    "Targeted closure source inspected, not executed; no compiler/runtime or whole vendor semantic proof.",
+    "Proof self-hash omitted intentionally; completed proof bytes/SHA reported by final host measurement."
+  ],
+  "measured_review_inputs": {
+    "review_zip": {
+      "bytes": 7970437,
+      "sha256": "a324d3003345882e36cbb4bd2dc666795033cfbf5ca243b6859f8e48a625efe5"
+    },
+    "outer_manifest_rows": 77,
+    "outer_all_match": true,
+    "annex_manifest_rows": 158,
+    "annex_all_match": true,
+    "normative_count": 74,
+    "canonical_digest": "4c883bb62798193556983ca09a9701ed1a8df35b65a042c33c02ca948e3aa173",
+    "normative_all_blob_match": true,
+    "source05_count": 9,
+    "source05_all_match": true,
+    "runtime_deps_unique_assets": 181,
+    "tool_union_unique_paths": 9,
+    "START_UTF16_code_units": 21980,
+    "START_UTF8_bytes": 21984,
+    "PowerShell_parse_only": {
+      "errors": 0,
+      "tokens": 57
+    },
+    "supervisor_ast_parse": true,
+    "payload_ast_parse": true,
+    "payload_ast_nodes": 14787,
+    "supervisor_in_START": 1,
+    "START_in_PROMPT": 1,
+    "derived_payload_exact": true
+  },
+  "exact_replacements": [
+    {
+      "old": "sdk-repair-8.0.428-01",
+      "new": "sdk-repair-8.0.428-02",
+      "expected": 3,
+      "actual": 3
+    },
+    {
+      "old": "VT-R5-SDK-ACQUISITION-GO-01.json",
+      "new": "VT-R5-SDK-ACQUISITION-GO-02.json",
+      "expected": 3,
+      "actual": 3
+    },
+    {
+      "old": "PowerShell literal here-string piped to existing Python -X utf8 -B stdin; no script/helper file execution",
+      "new": "PowerShell inline pinned Python stdlib supervisor reads existing pinned source07 as execution input and supplies derived source to its retained same-Python child stdin; no new helper file created",
+      "expected": 1,
+      "actual": 1
+    },
+    {
+      "old": "Exact tool cmd bytes are checked externally by the dispatching worker/Root; this field records the immutable GO pin, not a self-hash of consumed stdin",
+      "new": "Exact inline exec_command source bytes are checked externally by Root/worker; this records immutable GO02 command pin, not a self-hash of consumed stdin",
+      "expected": 1,
+      "actual": 1
+    },
+    {
+      "old": "/root/pvg_sdk_acquire_operator_01",
+      "new": "/root/pvg_sdk_acquire_operator_02",
+      "expected": 1,
+      "actual": 1
+    },
+    {
+      "old": "# SDK acquisition 01 — ",
+      "new": "# SDK acquisition 02 — ",
+      "expected": 1,
+      "actual": 1
+    }
+  ],
+  "normative74": [
+    {
+      "path": ".antigravity/AGENTS-REFERENCE.md",
+      "bytes": 19886,
+      "blob": "90da2a6b6156e848ac16d23f65d3f84b1897c097",
+      "sha256": "edd374a24b3590ed642dcabfcaced5a595b00c0b22734f5cbcc67e12e33afa3a",
+      "blob_matches": true
+    },
+    {
+      "path": ".antigravity/agents/testing-agent.md",
+      "bytes": 6049,
+      "blob": "b8bbffbb84b09fa19bbc51d2d915ec796057d1ce",
+      "sha256": "c6204179360ca340391905a774e9d9dedf60dae915e56befbb1e4c31c111056d",
+      "blob_matches": true
+    },
+    {
+      "path": ".antigravity/rules/code-style.md",
+      "bytes": 7831,
+      "blob": "dd89464c42e4a093d2d6f0da303cf765985df87c",
+      "sha256": "1d22691f317acddaafe8b24dbefa131cf9987bdccfe0aa352a6bc1ed14f24f63",
+      "blob_matches": true
+    },
+    {
+      "path": ".antigravity/rules/configuration-safety.md",
+      "bytes": 839,
+      "blob": "6060b696157b85364f92f819bfcb853e64a6a7fa",
+      "sha256": "31c0784ec9a25629b8408b2b10bae0a5e5b27f9c4160cd5c75a357d9ea7bd8d9",
+      "blob_matches": true
+    },
+    {
+      "path": ".antigravity/rules/cross-module-change-consent.md",
+      "bytes": 4057,
+      "blob": "2bc797a84fc06078cdf24fc6dc7964d4ed3e9e01",
+      "sha256": "ac5c6012cc9af7b1de8631e9ee1208776e7acb2f1cc6754cdca1811368dece2a",
+      "blob_matches": true
+    },
+    {
+      "path": ".antigravity/rules/dev-runbook.md",
+      "bytes": 4869,
+      "blob": "3799ed9ac1b81597b3ed5cc9cc69f976294fca05",
+      "sha256": "adf358009fd9161905a8575a9513c3bbdcdc36b0a31f3e722c723aff0b1f8de2",
+      "blob_matches": true
+    },
+    {
+      "path": ".antigravity/rules/docs-organization.md",
+      "bytes": 8891,
+      "blob": "102f158077a0e27eb2dbf7255b37918fa476f905",
+      "sha256": "d2470e111923e121758fd635c67b12875be3d816bffaa659aa0a37b046625519",
+      "blob_matches": true
+    },
+    {
+      "path": ".antigravity/rules/git-backup-policy.md",
+      "bytes": 3845,
+      "blob": "7caf64debe1df493b439117dd068dee9da4e3dbc",
+      "sha256": "5ca068a28b77893a118423478581f30bc222966b4c2a9e8cac598377fee99ba2",
+      "blob_matches": true
+    },
+    {
+      "path": ".antigravity/rules/git-safety.md",
+      "bytes": 5001,
+      "blob": "52868ae1af8269657cebabdd8dc72cb2486d191d",
+      "sha256": "6618a2ce1169e641f6312a6ac3afde4af9fdea90ff12763cc558e9b2bb04f6c9",
+      "blob_matches": true
+    },
+    {
+      "path": ".antigravity/rules/logging-observability.md",
+      "bytes": 2452,
+      "blob": "b1fb753923cda67c9188e09f2eb1ec93c90d857c",
+      "sha256": "b5d80d85532f00e7b4fb678744b6e58cbb2d70c90cd7240292e76c4b11a9a5df",
+      "blob_matches": true
+    },
+    {
+      "path": ".antigravity/rules/multi-tenancy.md",
+      "bytes": 4760,
+      "blob": "0375cd4722022e3c2226f8b3743b7a09fbf5aded",
+      "sha256": "4ba429f6729e4d6a073cc992044c4672675334e9021bb6708243fa6c1fe530f5",
+      "blob_matches": true
+    },
+    {
+      "path": ".antigravity/rules/ports.md",
+      "bytes": 2941,
+      "blob": "76faeee114941923e873e49e9c85f4fe0dcf12d4",
+      "sha256": "aefcc526d5e00ad4b97ad3af09017cbd33f3fde81cb1fdbcd1132afc986572f2",
+      "blob_matches": true
+    },
+    {
+      "path": ".antigravity/rules/security-jwt.md",
+      "bytes": 2882,
+      "blob": "8693b95babf4a9741f472878037e58fa7b9aa752",
+      "sha256": "1b99d7630fe883ff7babf1c6bdb9372215400d8c10580a12532698355a1996c5",
+      "blob_matches": true
+    },
+    {
+      "path": ".antigravity/rules/status-reporting-and-evidence.md",
+      "bytes": 19325,
+      "blob": "463241d81c7776fbe9f788e72c890a104ea53abb",
+      "sha256": "fa39202f1aca2ee171dedfc363d6653bf1a1cdb651603b2a15355140e4afacdd",
+      "blob_matches": true
+    },
+    {
+      "path": ".antigravity/scripts/verify_module_id.py",
+      "bytes": 55791,
+      "blob": "2ca25964b0adae45e31738dd532d51eada03d2c8",
+      "sha256": "72d27f77dcf4aa6c40cf6bd6c44808fe79b15c9911f4cae835da637e0763368f",
+      "blob_matches": true
+    },
+    {
+      "path": ".github/workflows/service-tests.yml",
+      "bytes": 28700,
+      "blob": "297415ad36131a3a2a65fbdc4f2d128f46260882",
+      "sha256": "6e63355ce22d208106bc85a5d836692930606f2f6b61ce84fe8366e816666208",
+      "blob_matches": true
+    },
+    {
+      "path": "AGENTS.md",
+      "bytes": 21877,
+      "blob": "cc048001792ae88d473da270814174138df6b4ee",
+      "sha256": "6aa0e1f5c1223340a473436ece2116d3fa78c68f56144ac85d909743631ac68a",
+      "blob_matches": true
+    },
+    {
+      "path": "docs/guides/operations/control-tower-operating-card.md",
+      "bytes": 101350,
+      "blob": "5616fd71405563a3b964d52c6a6bb0de4c981941",
+      "sha256": "d57026d1a0ce205eb26cb9356222e63a490e73426e14d4364f29ba667f215194",
+      "blob_matches": true
+    },
+    {
+      "path": "docs/guides/operations/control-tower-sop.md",
+      "bytes": 122665,
+      "blob": "2cebb8e4eb32e4da2fd690e2fe8124e1ea48ebbe",
+      "sha256": "ded8fb4d85e921b20e651454ca547712c7cb4f391507a8a1935a9801598a51fe",
+      "blob_matches": true
+    },
+    {
+      "path": "docs/records/audits/2026-11/pvg-acl-neg-01/CASE-SPEC.json",
+      "bytes": 25474,
+      "blob": "2b3f97493f72e4dae8f2f3a1ecc41c4182445a6d",
+      "sha256": "60f2102cec04189fad1bcd12de40e7148714c7dc19ca2fc100964eb1829e16aa",
+      "blob_matches": true
+    },
+    {
+      "path": "docs/records/audits/2026-12/pvg-acl-neg-r4-01/EXECUTION-MATRIX-02.json",
+      "bytes": 145182,
+      "blob": "e97c58bfdcf20f21b9e2c9e5f62efc7ca645d6a4",
+      "sha256": "a0c8a2b0041d2b7921a5ee4a4d10f2e100386f505f07c3b294d931f330f5f81d",
+      "blob_matches": true
+    },
+    {
+      "path": "docs/records/audits/2026-12/pvg-acl-neg-r4-01/G4-FIRST-STOP-CT-DISPOSITION-01.md",
+      "bytes": 4896,
+      "blob": "05bb5308a5c5a0e629b040f290249969cb4cf971",
+      "sha256": "a1d57bd2e02121a891e85accc1bc934b5ed97e062cb9653993698cb2e5e88703",
+      "blob_matches": true
+    },
+    {
+      "path": "docs/records/audits/2026-12/pvg-acl-neg-r4-01/G4-PREPARED-SOURCE-02.zip",
+      "bytes": 1052243,
+      "blob": "64bd55d7ca3bbadb2e8a0e87673fe40be6306743",
+      "sha256": "43051ec368a8ee921ee7b20eb272a77b9f8076542580b3e9adfc8335e256129e",
+      "blob_matches": true
+    },
+    {
+      "path": "docs/records/audits/2026-12/pvg-acl-neg-r4-01/READER-RECIPES-02.json",
+      "bytes": 3716,
+      "blob": "3303d7d22e2b5dfc96c1ab80844b257ba53b1900",
+      "sha256": "ef071ee7461cccdf4a3cd5ecea24da51d77c4fc35a99566907a87aeebd81c333",
+      "blob_matches": true
+    },
+    {
+      "path": "docs/records/audits/2026-12/pvg-acl-neg-r5-01/DISCOVERY-CORRECTION-CT-02.md",
+      "bytes": 2214,
+      "blob": "651505dbd88450dc4b35db077f037cc0d98930eb",
+      "sha256": "bc3764f525a9c2609273b9f5ea3f0ff76089cfa70057fc3a7325e9e6f413dc50",
+      "blob_matches": true
+    },
+    {
+      "path": "docs/records/audits/2026-12/pvg-acl-neg-r5-01/DISCOVERY-CORRECTION-RAW-02.zip",
+      "bytes": 32181,
+      "blob": "32cf1968ec09790e83ad297232c37a4eeef84424",
+      "sha256": "82507a73e26678e62f9d0d9327d47fde2726833c470fd7b02a6f3f4b18601ef5",
+      "blob_matches": true
+    },
+    {
+      "path": "docs/records/audits/2026-12/pvg-acl-neg-r5-01/DISCOVERY-DECISIONS-02.md",
+      "bytes": 7253,
+      "blob": "1f7040a4cfcd325de3ccb27550bbfb49dcfa5d42",
+      "sha256": "923d2ee0ec1183c7ed031476afa7db3709767d40d139bca9d43c0a66cd9ef721",
+      "blob_matches": true
+    },
+    {
+      "path": "docs/records/audits/2026-12/pvg-acl-neg-r5-01/DISCOVERY-DECISIONS-03.md",
+      "bytes": 8727,
+      "blob": "25ab6e4c6ba7cfb7f00d666d061623e6bb9ca4bb",
+      "sha256": "512f5640e9c79d20e4666b2f98713fcb3bb45d1f61d058456ce98bd25204a2e7",
+      "blob_matches": true
+    },
+    {
+      "path": "docs/records/audits/2026-12/pvg-acl-neg-r5-01/DOR-ASSESSMENT-03.md",
+      "bytes": 4580,
+      "blob": "df04c050e59f317284c6b58c3bfbea80ac67548e",
+      "sha256": "9f4d62b65ef26a336e0a2bdccf5f58bbe1a8bcfc4477df92f405e04148250645",
+      "blob_matches": true
+    },
+    {
+      "path": "docs/records/audits/2026-12/pvg-acl-neg-r5-01/DOR-PREPARED-01.md",
+      "bytes": 6868,
+      "blob": "01c3c06e68729d8ba6801ad3a9b29fd386400288",
+      "sha256": "341edb8131df20c3021181a8ad984a632db8ff1a9005f668664307a3715a7d2d",
+      "blob_matches": true
+    },
+    {
+      "path": "docs/records/audits/2026-12/pvg-acl-neg-r5-01/F-CANONICAL-SOURCE-ROLE-01.md",
+      "bytes": 2061,
+      "blob": "ef1da94dd30b506d0b0f94170e3463624e796dfa",
+      "sha256": "d24855d5d82792585168172d6f0f601b11d0c275469663a4ccb8039b0dce87b1",
+      "blob_matches": true
+    },
+    {
+      "path": "docs/records/audits/2026-12/pvg-acl-neg-r5-01/F-CANONICAL-SOURCE-ROLE-01.zip",
+      "bytes": 36109,
+      "blob": "ccd12aff70acfbf8fc301a0136041fd3c42f2920",
+      "sha256": "57efae9ee512797f1b99b1601a052d0ebc7000e930bcac4fc9b5f3e1c1bacc7b",
+      "blob_matches": true
+    },
+    {
+      "path": "docs/records/audits/2026-12/pvg-acl-neg-r5-01/HIGH-RECORD-v11-01.txt",
+      "bytes": 3845,
+      "blob": "d1b9f15480a527aaf7b6d5b876981dd4587b7af5",
+      "sha256": "96269b41ab6ac7063a4fdf70c1797418d15ce1d0f8f469b262ea35a0a4ac6f51",
+      "blob_matches": true
+    },
+    {
+      "path": "docs/records/audits/2026-12/pvg-acl-neg-r5-01/NORMAL-SOURCEPACK-v11-01.json",
+      "bytes": 21263,
+      "blob": "50ace02e068f8ee2de5156781d3bb2c52d117b71",
+      "sha256": "673ebd78c59d4a8b49326da629635149ba756442cb60fc4c4a090164dcd6d042",
+      "blob_matches": true
+    },
+    {
+      "path": "docs/records/audits/2026-12/pvg-acl-neg-r5-01/OWNER-AND-READINESS-01.md",
+      "bytes": 3117,
+      "blob": "7d966b4a56f560a55440244fe47a621ef36093ca",
+      "sha256": "a583096f1bb270f37ed7935b680798ebc4d88b12c8b8bdfd8e8a7e665496529d",
+      "blob_matches": true
+    },
+    {
+      "path": "docs/records/audits/2026-12/pvg-acl-neg-r5-01/OWNER-READINESS-RAW-01.zip",
+      "bytes": 53676,
+      "blob": "90a6d29dfec6244c4f02721faf25c67d4b42f264",
+      "sha256": "e3c29ef680ec38a0eee03dec88b7b133edebfa0f24077d842f8daa85bfb32f43",
+      "blob_matches": true
+    },
+    {
+      "path": "docs/records/audits/2026-12/pvg-acl-neg-r5-01/PREPARATION-PLANNED-01.md",
+      "bytes": 1988,
+      "blob": "4a2db384a24b64de06ba2ec933faf17fb2481162",
+      "sha256": "8d7dbab09fe8bdd1f22da8a2e049aa16d7cad842f68eb92308b51720c46bce51",
+      "blob_matches": true
+    },
+    {
+      "path": "docs/records/audits/2026-12/pvg-acl-neg-r5-01/PREPARED-v10-CONTROL-RAW-01.zip",
+      "bytes": 85797,
+      "blob": "ab0bd2f03ad8e30edd2dc49d9c521dde6b4917a4",
+      "sha256": "7fa39926cd6bc2d13bc6ad1348acea74c7bbc0908e41f906e9fdef923a4fa371",
+      "blob_matches": true
+    },
+    {
+      "path": "docs/records/audits/2026-12/pvg-acl-neg-r5-01/PREPARED-v10-CT-DISPOSITION-01.md",
+      "bytes": 3820,
+      "blob": "2158c289d723ca119654a3f9be92c24b19b108b8",
+      "sha256": "d1552ed9d4302712930f7af9508d8bb2fa8a09fc38db25a6cc9805dd9ee03c86",
+      "blob_matches": true
+    },
+    {
+      "path": "docs/records/audits/2026-12/pvg-acl-neg-r5-01/PREPARED-v11-CONTROL-RAW-03.zip",
+      "bytes": 113593,
+      "blob": "e95f99d35821e242581863c14e3fa1df9f1361f4",
+      "sha256": "cbd314bc3242ec48f9223321ca233c90c0c251d5f4d3d4d61f6948f43a52ea67",
+      "blob_matches": true
+    },
+    {
+      "path": "docs/records/audits/2026-12/pvg-acl-neg-r5-01/PREPARED-v11-CT-DISPOSITION-03.md",
+      "bytes": 2924,
+      "blob": "7487a871573f02018440341df262cce729208bc3",
+      "sha256": "98b42235ca83f4dfe3fd7aa97fedd1e99c7ccb2adeccad2661716a37193484f2",
+      "blob_matches": true
+    },
+    {
+      "path": "docs/records/audits/2026-12/pvg-acl-neg-r5-01/READER-ENV-FULL-BODIES-01.md",
+      "bytes": 3740,
+      "blob": "a40b8792fb698a435ff1d94474a7ffc4cf449b98",
+      "sha256": "7a96c9d4a741ca72e93c480f722efa77b2b8193a63951204f3b9032f14be1e39",
+      "blob_matches": true
+    },
+    {
+      "path": "docs/records/audits/2026-12/pvg-acl-neg-r5-01/READER-ENV-FULL-BODIES-01.zip",
+      "bytes": 3459775,
+      "blob": "74e44014f39d803c769e528b70f7cc4d12a45390",
+      "sha256": "e25dd29594f07783c01231c5fba72ed7f9bc8b7c00aa527e2521f4904bb5f881",
+      "blob_matches": true
+    },
+    {
+      "path": "docs/records/audits/2026-12/pvg-acl-neg-r5-01/READY-REASSESSMENT-REJECTED-03.md",
+      "bytes": 2570,
+      "blob": "fcf71a362a2e05fb5ec53067bfe162bc4dd67bd4",
+      "sha256": "fad072d301dcccb5e43b385bcad984caa32b790f40affa61d01efa352c7f0890",
+      "blob_matches": true
+    },
+    {
+      "path": "docs/records/audits/2026-12/pvg-acl-neg-r5-01/READY-REJECTION-RAW-03.zip",
+      "bytes": 7134,
+      "blob": "f3e72e7c4213d07403a2793b0c66d6c2a797062f",
+      "sha256": "14d82a4215e1ff38a52b779f2e14fc97d2ec14a0e5fadf948a84a8aae38e8b3f",
+      "blob_matches": true
+    },
+    {
+      "path": "docs/records/audits/2026-12/pvg-acl-neg-r5-01/READY-TRANSITION-04.md",
+      "bytes": 2263,
+      "blob": "e2c245a22a62b84da1c4cb29ea181d3e4db9e4ec",
+      "sha256": "5d83f076465e07373475fea3fd8438e48f45838501325273b48c781e132e27d8",
+      "blob_matches": true
+    },
+    {
+      "path": "docs/records/audits/2026-12/pvg-acl-neg-r5-01/discovery-report-02.txt",
+      "bytes": 73263,
+      "blob": "0402e6b4e858759a5ea25568a429ee3da099cca9",
+      "sha256": "e2f17dfa56c697ad209f3c65697a8f4a723f67248fc1e38549956b546a433781",
+      "blob_matches": true
+    },
+    {
+      "path": "docs/records/audits/2026-12/pvg-acl-neg-r5-01/discovery-report-03.txt",
+      "bytes": 73363,
+      "blob": "d3ad0d36035eab32beb21cc5dec6908c4dd4c002",
+      "sha256": "15fb26da12d9693f1d1a665be2e06901502cdb8a9634b642d93dc9ecf878f9f2",
+      "blob_matches": true
+    },
+    {
+      "path": "docs/records/audits/2026-12/pvg-ali-references-01/CT-ASSESSMENT-01.md",
+      "bytes": 9410,
+      "blob": "cf1da6f3cffbc648b3db0570f3e3a436c1e54b55",
+      "sha256": "8c7786affe082e3e75b4f8ca39c3398da085382bb7de5496e8bf81d270e028f0",
+      "blob_matches": true
+    },
+    {
+      "path": "docs/records/audits/2026-12/pvg-ali-references-01/RAW-01.zip",
+      "bytes": 98534,
+      "blob": "2e5556414ef19c869fc311ea12147b1a0532243a",
+      "sha256": "bca4037f8382ca0c1d4d6d851133e992f86b1bf853fbae85c7690c71958c1150",
+      "blob_matches": true
+    },
+    {
+      "path": "docs/records/decisions/2026-12/pvg-mod0230-vstest-launcher-method-owner-approval-01.md",
+      "bytes": 6611,
+      "blob": "86cd4ae65d0e8f458cd3a2be93ce54878daf9f17",
+      "sha256": "c499d94008645e86682183414aef0695876b7767aa8b760551524331f9db43fe",
+      "blob_matches": true
+    },
+    {
+      "path": "docs/records/reviews/MOD-0230/2026-12-02-pvg-r5-prepared-authority-v10-01.md",
+      "bytes": 12614,
+      "blob": "0d5f0a1e3acdbfb1d8a20f56cc563a647ca07844",
+      "sha256": "c3a85be67c2624fb06b3c36d00d588873482f8ceb3e288031fff865b5d5579ae",
+      "blob_matches": true
+    },
+    {
+      "path": "docs/records/reviews/MOD-0230/2026-12-02-pvg-r5-prepared-high-v10-01.md",
+      "bytes": 26536,
+      "blob": "ad88df7117ea298beceec6138e147e50ba4c83fb",
+      "sha256": "c99cd75b55ef5d2ecc6d402673b80f58b7a605597872d3b96c84da290fe8fd7f",
+      "blob_matches": true
+    },
+    {
+      "path": "docs/records/reviews/MOD-0230/2026-12-02-pvg-vstest-launcher-scope-03-review-01.md",
+      "bytes": 5668,
+      "blob": "0ad49c0cbd60b1d8339bcfff28619bf5ba40c063",
+      "sha256": "aedec38787cb30b0ef12fb8595f980c52ad0f148f16b0a0a15e72fa5eeb19326",
+      "blob_matches": true
+    },
+    {
+      "path": "docs/records/reviews/MOD-0230/2026-12-02-pvg-vstest-launcher-scope-03-review-addendum-01.md",
+      "bytes": 1861,
+      "blob": "5941933d742b8ace8fff166b27c2d6ef933ad774",
+      "sha256": "4680917c0712959debd69804d6d0a3188938b4f2dd1d3d46b298b0c6c08f3440",
+      "blob_matches": true
+    },
+    {
+      "path": "docs/records/reviews/MOD-0230/2026-12-03-pvg-r5-prepared-high-v11-01.md",
+      "bytes": 16108,
+      "blob": "63acc0d46bae40a22c956a568a7e7fc9fb4980ea",
+      "sha256": "df016908aa8d5005cbc0ee8a1960dcb8f4567fd41eb1cb15bab29664ff65ac6a",
+      "blob_matches": true
+    },
+    {
+      "path": "docs/roadmap/plans/pvg-vstest-launcher-source-preparation-2026-12-02/CONTRACT-02.md",
+      "bytes": 8081,
+      "blob": "a773828e6ed564d75144267be2780e350337885f",
+      "sha256": "26a39b5ad7ba7fe118fed1aac90239f62b3d130e272e0ed45fdfa67741250d61",
+      "blob_matches": true
+    },
+    {
+      "path": "docs/roadmap/plans/pvg-vstest-launcher-source-preparation-2026-12-02/GATE-ADDENDUM-01.md",
+      "bytes": 1873,
+      "blob": "222de2cdd46f6d4792854df1b5d11488391c9c05",
+      "sha256": "947d3a511bc9e81be6a786cbaecb49411350d7d9d03b3d6e60da8961dadc4098",
+      "blob_matches": true
+    },
+    {
+      "path": "docs/roadmap/plans/pvg-vstest-launcher-source-preparation-2026-12-02/METHOD-SCOPE-03.md",
+      "bytes": 4923,
+      "blob": "80b56f26edb29fd6d1397347ef124e3d17910f91",
+      "sha256": "1abfa0bbbdc3d1367cf8ad6c12b1aea38a4bb9f9ed9eba4cc78c0247160db326",
+      "blob_matches": true
+    },
+    {
+      "path": "docs/roadmap/plans/pvg-vstest-launcher-source-preparation-2026-12-02/README.md",
+      "bytes": 7063,
+      "blob": "3193fe5c5b7e68ed0cf1433f0d9cf5ef86b074c9",
+      "sha256": "9d2b041e5c2b905ef49c6397e93bd3a609aac149411333338c2f068384c97fb0",
+      "blob_matches": true
+    },
+    {
+      "path": "execution/approvals/approvals.tsv",
+      "bytes": 94606,
+      "blob": "8a936500e69479bd89f535c6b5b35d93da9eed97",
+      "sha256": "000b5b510dcde3d2531cc8a581d219ee2bcaf957a17f81ad4cc835aef36cb364",
+      "blob_matches": true
+    },
+    {
+      "path": "execution/approvals/reviews.tsv",
+      "bytes": 222487,
+      "blob": "caf6293ddd95ae6bccf581c4c185e2e065084bce",
+      "sha256": "b551a162f5249f88d3ed60f1e582fe4682cc9fd3346cac618b18c0fe171cd8ed",
+      "blob_matches": true
+    },
+    {
+      "path": "execution/delivery/ct-queue-registry.tsv",
+      "bytes": 11717,
+      "blob": "1197c18e8855df29b957cef4dfa440f76adc5913",
+      "sha256": "d18b3edacd60e025216da3699e07b5162a753f0e5e1acbec32f9afa399a66247",
+      "blob_matches": true
+    },
+    {
+      "path": "execution/delivery/ct-queue-states.tsv",
+      "bytes": 4109,
+      "blob": "fdd29ccf5dc3af853aa048b45cc52197424ef0b3",
+      "sha256": "4a9439c6831cbc8170464c0ff936d1d094559a749dd1f0580c0ad559520a6c8d",
+      "blob_matches": true
+    },
+    {
+      "path": "execution/delivery/ct-sop7-transitions.tsv",
+      "bytes": 4680,
+      "blob": "e3bcd3f8e3f4888e43ce56524ce61b02bcc79349",
+      "sha256": "563a1c10853ea1b9b72f31e2d2d6ac3ec26b02066aa331a99e8e9cd473c0e5ae",
+      "blob_matches": true
+    },
+    {
+      "path": "execution/domains/pharmacovigilance/domain-config.md",
+      "bytes": 51000,
+      "blob": "d79d1431cda448137997c61a88072e83953d266e",
+      "sha256": "b36529bae0057f9a7324004fb5e9c9ce91d154c3054222733337134ad904ce0a",
+      "blob_matches": true
+    },
+    {
+      "path": "execution/domains/pharmacovigilance/module-packs/MOD-0230-case-intake-triage.md",
+      "bytes": 526854,
+      "blob": "e53a4f50a862f168e8d343ee59ee9fe3b6db4385",
+      "sha256": "0fe3f57a827ea2977a170b6b98865536b70ea221e9975f760bb669a891c09bb9",
+      "blob_matches": true
+    },
+    {
+      "path": "execution/domains/pharmacovigilance/work-packs/CT-QUEUE.tsv",
+      "bytes": 22791,
+      "blob": "2e111fd51e0b80529ea23218ec4b87d3cc921f09",
+      "sha256": "e587fb5ffd2f35352d9859532f294bd771dd3248ce81c07d7d32eaff93cb1b55",
+      "blob_matches": true
+    },
+    {
+      "path": "scripts/ct_queue.py",
+      "bytes": 149959,
+      "blob": "4c6bcf5e3bb7bb4554942a0ec6ae6903ac093236",
+      "sha256": "ac0e3d683025a82c1b2ffaf732aa5231637b4df29ffd214bf20c4d7a33ad38c2",
+      "blob_matches": true
+    },
+    {
+      "path": "scripts/known_failures.py",
+      "bytes": 44530,
+      "blob": "633b704e1225b2d8732711205505485b6bcd0dde",
+      "sha256": "55abd9ac2f6e7dc2ccc2ec8890c68b26d25878d33d906e44b6aac1bc8e9a0771",
+      "blob_matches": true
+    },
+    {
+      "path": "scripts/pack_approval.py",
+      "bytes": 274152,
+      "blob": "5deeaac561622ffcbfc59b825e595979cc5a8c49",
+      "sha256": "b90a9b22d7aa35d19d63ea9e54d1eaaf0c9a3bbcca4f9853c37bc7f5068687f6",
+      "blob_matches": true
+    },
+    {
+      "path": "scripts/prompt_gate.py",
+      "bytes": 171060,
+      "blob": "67805ae389d9b4f1391357fa68714439305bf56e",
+      "sha256": "1179bb3692094d8a8b344ac574dc318efd6f4444b047d6c849570db90f28886f",
+      "blob_matches": true
+    },
+    {
+      "path": "tests/known-failures-items.json",
+      "bytes": 15614,
+      "blob": "1d2de48fafe5b8ec53015a8bff2c802d48136560",
+      "sha256": "989a917cd54977d4c245c98006d42dad85585c329763085bbe0de50f81694e0d",
+      "blob_matches": true
+    },
+    {
+      "path": "tests/known-failures.tsv",
+      "bytes": 3668,
+      "blob": "dbbcab82854dfa741f2e52f6823b023e0cf95878",
+      "sha256": "5a1a02ea3cdad99c0b22af4b6c8e4d759ff68888a6e27ae422062f1b9b16a70b",
+      "blob_matches": true
+    }
+  ],
+  "annex_input_pins": [
+    {
+      "path": "compile03/COMPILE-RESULT-03.md",
+      "bytes": 1966,
+      "sha256": "0b3190ddd9671ebf54424f2215d7a67bf85aca6004d1daae3d7e687c233288db",
+      "matches_manifest": true
+    },
+    {
+      "path": "compile03/COMPILE-RESULT-03.proof.json",
+      "bytes": 36555,
+      "sha256": "223a12aabe295c9c95bdb010cd22cbf21422abf2a055491d99f753529046ca41",
+      "matches_manifest": true
+    },
+    {
+      "path": "current-CT/docs/records/audits/2026-12/pvg-acl-neg-r5-01/SDK-ACQUISITION-RESULT-CT-DISPOSITION-01.md",
+      "bytes": 3622,
+      "sha256": "bc70ad86ab62bfd1f3ee0f027c3160778961a68b0e6e2c9b20591a8b99dae34c",
+      "matches_manifest": true
+    },
+    {
+      "path": "current-CT/docs/records/audits/2026-12/pvg-acl-neg-r5-01/SDK-ACQUISITION-SUPPORT-WP-PLANNED-01.md",
+      "bytes": 2370,
+      "sha256": "0c624a12cce3022fa4b911a866723052fea9a5bab99365c2a54f4d6f8c0f94a4",
+      "matches_manifest": true
+    },
+    {
+      "path": "current-CT/docs/records/audits/2026-12/pvg-acl-neg-r5-01/SDK-ACQUISITION-SUPPORT-WP-PLANNED-02.md",
+      "bytes": 1974,
+      "sha256": "184c301e914e1692f171342c7a82774259351f79c6fc182ec70ff8d28bdf504e",
+      "matches_manifest": true
+    },
+    {
+      "path": "current-CT/docs/records/audits/2026-12/pvg-acl-neg-r5-01/SDK-DNS-RETRY-SCOPE-CT-ADOPTION-01.md",
+      "bytes": 3677,
+      "sha256": "0b733d451bce02a1d18520a0d9fe8502628168b58bed512a7a74391650a5bb3e",
+      "matches_manifest": true
+    },
+    {
+      "path": "current-CT/docs/records/audits/2026-12/pvg-acl-neg-r5-01/SDK-REPAIR-OWNER-APPROVAL-01.md",
+      "bytes": 3163,
+      "sha256": "be237c5c7220fe1da1c21d58954bd04ec2f0de0bdacbe7a2cfe93a96d9576f32",
+      "matches_manifest": true
+    },
+    {
+      "path": "current-CT/docs/records/audits/2026-12/pvg-acl-neg-r5-01/SDK-RETRY-OWNER-APPROVAL-02.md",
+      "bytes": 2547,
+      "sha256": "711771a120100245d4daddb1c7f9b5719c97029336790f90d64f122f4e7c473a",
+      "matches_manifest": true
+    },
+    {
+      "path": "current-CT/docs/roadmap/plans/pvg-sdk-acquisition-retry-2026-12-04/PROPOSAL-01.md",
+      "bytes": 16261,
+      "sha256": "883dc46d99012edc16158910dcc79f1f2eb9d9d598162bef54186761c18b5060",
+      "matches_manifest": true
+    },
+    {
+      "path": "current-CT/docs/roadmap/plans/pvg-sdk-acquisition-retry-2026-12-04/PROPOSAL-01.proof.json",
+      "bytes": 11950,
+      "sha256": "a26392019bbc19f179816b47aa9561b014e8fcff8f9c227223076548d43da029",
+      "matches_manifest": true
+    },
+    {
+      "path": "current-CT/docs/roadmap/plans/pvg-sdk-repair-8.0.428-2026-12-03/PROPOSAL-01.md",
+      "bytes": 17621,
+      "sha256": "74f05cab09a9c17006d97dfc245bff5d7a21bb011d33bbf6a412eda24f286c34",
+      "matches_manifest": true
+    },
+    {
+      "path": "current-CT/execution/domains/pharmacovigilance/work-packs/CT-QUEUE.tsv",
+      "bytes": 23485,
+      "sha256": "6b10bd747377eed06b09d3f2aef648ea899b7b37869147f30573420b52626fd8",
+      "matches_manifest": true
+    },
+    {
+      "path": "evidence/VT-R5-SDK-ACQUISITION-02-CONTROL-ENV-PREFLIGHT-01.json",
+      "bytes": 957,
+      "sha256": "a045fef5b1becf5ba873bc5c71962f76b126185fc9b322dd6224acfe3173fc59",
+      "matches_manifest": true
+    },
+    {
+      "path": "evidence/VT-R5-SDK-ACQUISITION-02-FETCH-01.json",
+      "bytes": 305,
+      "sha256": "28061a883eb4d9d442ee5bbebfc2733e564deb9621ba96e3688b451f8e4ac2dd",
+      "matches_manifest": true
+    },
+    {
+      "path": "evidence/VT-R5-SDK-ACQUISITION-02-MAIN-MERGE-01.json",
+      "bytes": 960,
+      "sha256": "8c76ce06251541f411282b96faaf6f34526bb2a97a4a0d7f81d8f2220afb0969",
+      "matches_manifest": true
+    },
+    {
+      "path": "evidence/VT-R5-SDK-ACQUISITION-02-PAYLOAD-12.py.txt",
+      "bytes": 70779,
+      "sha256": "af4e03d27bc633afa3e5aa259acac60802daba21a1c78630c0f419e57a9319be",
+      "matches_manifest": true
+    },
+    {
+      "path": "evidence/VT-R5-SDK-ACQUISITION-02-PROXY-FEASIBILITY-01.json",
+      "bytes": 1473,
+      "sha256": "870962a234f4a3ce01ec28e2ed21ede905c70b45f165add9798ccb01402a3f6b",
+      "matches_manifest": true
+    },
+    {
+      "path": "evidence/VT-R5-SDK-ACQUISITION-02-SOURCE-NOTE-12.md",
+      "bytes": 8357,
+      "sha256": "082d52942805506ccbac5ce809a2d3ea29911a1555fedfafe1a6cfea3acc965d",
+      "matches_manifest": true
+    },
+    {
+      "path": "evidence/VT-R5-SDK-ACQUISITION-02-START-12.ps1.txt",
+      "bytes": 21984,
+      "sha256": "b999797704e8b6dfcde8e973c01c434039830ca8da07ef5b2fa05895f96f77f6",
+      "matches_manifest": true
+    },
+    {
+      "path": "evidence/VT-R5-SDK-ACQUISITION-02-SUPERVISOR-12.py.txt",
+      "bytes": 21592,
+      "sha256": "e747250ac8c8b37a4959a950795a5878ab8fe9f4fa9188e020bbf9352780c5a4",
+      "matches_manifest": true
+    },
+    {
+      "path": "evidence/VT-R5-SDK-ACQUISITION-02-TRANSPORT-PREPARATION-12.json",
+      "bytes": 30429,
+      "sha256": "f93241ae288bff5a91fd6a7752def3e2bf8e54d99e4a90f42df9456db8290746",
+      "matches_manifest": true
+    },
+    {
+      "path": "evidence/VT-R5-SDK-ACQUISITION-COMMAND-DRAFT-07.txt",
+      "bytes": 70779,
+      "sha256": "10093cb4ba3fb4064844b73242aab624812b6d498b672150d97b6cf64721b62d",
+      "matches_manifest": true
+    },
+    {
+      "path": "evidence/VT-R5-SDK-ACQUISITION-GUARD-CONTROL-07.json",
+      "bytes": 11210,
+      "sha256": "58a290e009ac147aa37bea076fc6d59e62b54ede710aae85bfea3337d63a85bc",
+      "matches_manifest": true
+    },
+    {
+      "path": "evidence/VT-R5-SDK-ACQUISITION-PINNED-INPUT-POLL-11.js.txt",
+      "bytes": 1093,
+      "sha256": "124b5a9f9859d3b791b3ceb7f2c0728572f8516cd748e57d48569ef91c4b7554",
+      "matches_manifest": true
+    },
+    {
+      "path": "evidence/VT-R5-SDK-ACQUISITION-PINNED-INPUT-START-11.js.txt",
+      "bytes": 11329,
+      "sha256": "8779c28ee6464f6810c9562a61d23d224807c3d5ae3a16904317a03c086f30b7",
+      "matches_manifest": true
+    },
+    {
+      "path": "evidence/VT-R5-SDK-ACQUISITION-RESOLVER-PREFLIGHT-07.json",
+      "bytes": 620098,
+      "sha256": "9f841491505b426545d1fb8c146a8ea52eaf72acf83864463ba07e2534429c53",
+      "matches_manifest": true
+    },
+    {
+      "path": "evidence/VT-R5-SDK-ACQUISITION-RESULT-REVIEW-01.md",
+      "bytes": 13113,
+      "sha256": "6718b845e3ab04dd4e31d3a068f2269e707d879833685b183d0055a0812fa123",
+      "matches_manifest": true
+    },
+    {
+      "path": "evidence/VT-R5-SDK-ACQUISITION-RESULT-REVIEW-01.proof.json",
+      "bytes": 143199,
+      "sha256": "5899710e8559e97d1892330f75b81b2de57770dd78aa30ab5f2cb647f47818c8",
+      "matches_manifest": true
+    },
+    {
+      "path": "evidence/VT-R5-SDK-ACQUISITION-TRANSPORT-PREPARATION-11.json",
+      "bytes": 18684,
+      "sha256": "02e47c0f619c1564092b2c52b7a350bf00d17d6d0d41723bf59523a849d1ae29",
+      "matches_manifest": true
+    },
+    {
+      "path": "evidence/VT-R5-SDK-DNS-RETRY-SCOPE-REVIEW-01.md",
+      "bytes": 11733,
+      "sha256": "d7e20486c2b6e2f9311395d09d5e0eb29bacf1307edefb1ccbb41c0a651a5f08",
+      "matches_manifest": true
+    },
+    {
+      "path": "evidence/VT-R5-SDK-DNS-RETRY-SCOPE-REVIEW-01.proof.json",
+      "bytes": 7105,
+      "sha256": "2ac75bfc1267da5de28944f461389f2fbd713e5e74638849dff409addc8fd98a",
+      "matches_manifest": true
+    },
+    {
+      "path": "evidence/VT-R5-SDK-RUNTIME-FILE-DIAGNOSIS-01.json",
+      "bytes": 17004,
+      "sha256": "3af2ef0e02678e51eb48e16353d25de8edfe940b5d4db982fd4ed62fecc90613",
+      "matches_manifest": true
+    },
+    {
+      "path": "evidence/VT-R5-SDK-SNAPSHOT-CLARIFICATION-01.json",
+      "bytes": 1127,
+      "sha256": "930fe9ff02c50754821f61752ac33116ffac3c4152fa4c64b4677ccfcc26e73e",
+      "matches_manifest": true
+    },
+    {
+      "path": "evidence/VT-R5-SDK-STATIC-FILE-PROFILE-CANDIDATE-04.json",
+      "bytes": 2302,
+      "sha256": "f434fa01c8fd1b4e2081890ab29aab8d84fcd5fecb57beee21eecdebab124404",
+      "matches_manifest": true
+    },
+    {
+      "path": "evidence/VT-R5-SDK-TRANSPORT-REJECTION-09-ROOT-NOTE-01.json",
+      "bytes": 853,
+      "sha256": "39d353198640bd03fdab6bae3bfe5654311d5e2e408da4c440e942d586270dcc",
+      "matches_manifest": true
+    },
+    {
+      "path": "evidence/VT-R5-SOURCE03-COMPILE-PLAN-01.json",
+      "bytes": 21226,
+      "sha256": "1565253f31c1c068b846562d23bddc188ff527de94cb573b45482f6afe919499",
+      "matches_manifest": true
+    },
+    {
+      "path": "evidence/VT-R5-WRITTEN-SOURCE-05.zip",
+      "bytes": 124805,
+      "sha256": "9aa1873a7fb7dc5b55ce965a864e33e62f541b65de43d5f4053a695f41ed2160",
+      "matches_manifest": true
+    },
+    {
+      "path": "evidence/VT-R5-WRITTEN-SOURCE-FREEZE-05.json",
+      "bytes": 2316,
+      "sha256": "a3e7c03e931e52b5e98857e49ce600539542afe4e76fffdb6a66cd0b1a02186a",
+      "matches_manifest": true
+    },
+    {
+      "path": "historical-rejected-transport/INLINE-COMMAND-08.txt",
+      "bytes": 31570,
+      "sha256": "2eda1b3985373488e2a69d43c771b3d8312de686b3b709f110635d903eac5c25",
+      "matches_manifest": true
+    },
+    {
+      "path": "historical-rejected-transport/TRANSPORT-PREPARATION-08.json",
+      "bytes": 6116,
+      "sha256": "3d9c6d0ed633c464c24e1a2719bab3f32194846193fee0879c59fb2a780a5434",
+      "matches_manifest": true
+    },
+    {
+      "path": "host-python-source/Lib/ctypes/__init__.py",
+      "bytes": 20168,
+      "sha256": "4de65813947684ce4f64705784ac7c811c77bbcc6c81d815333c58bc5c17a7ab",
+      "matches_manifest": true
+    },
+    {
+      "path": "host-python-source/Lib/ctypes/wintypes.py",
+      "bytes": 5831,
+      "sha256": "4d9150e8603bd922e9dbee8a5e9cf1379cf599a382b09a5cbf09bed520f6c459",
+      "matches_manifest": true
+    },
+    {
+      "path": "host-python-source/Lib/socket.py",
+      "bytes": 39206,
+      "sha256": "550e0287589bcca4a3a90924cfa25324d04f2879047c664592d918facb8d516e",
+      "matches_manifest": true
+    },
+    {
+      "path": "host-python-source/Lib/subprocess.py",
+      "bytes": 93053,
+      "sha256": "5ce782ff58a517656bf1069f760e8b1127eb63ff440ded7b92573197f03ece04",
+      "matches_manifest": true
+    },
+    {
+      "path": "host-python-source/Lib/urllib/parse.py",
+      "bytes": 47026,
+      "sha256": "67fbade4a5d2a09f321b5f2cfe151c8a6c53068af50de99159ce06efbb6fd715",
+      "matches_manifest": true
+    },
+    {
+      "path": "host-python-source/Lib/urllib/request.py",
+      "bytes": 105957,
+      "sha256": "26b82d9d12a5fc39a7ef89a1c528b20fb19f0756ea8a052b6e5cf38c23651f3b",
+      "matches_manifest": true
+    },
+    {
+      "path": "host-python-source/PINS.json",
+      "bytes": 1445,
+      "sha256": "ec43dab426b2a6c300ebc9fc0249318cc0d16a5aab46a96ae5a9df2c7ad0f039",
+      "matches_manifest": true
+    },
+    {
+      "path": "old-sdk-metadata/packs/Microsoft.NETCore.App.Ref/8.0.34/analyzers/dotnet/cs/Microsoft.Interop.ComInterfaceGenerator.dll",
+      "bytes": 316240,
+      "sha256": "0447de4544b028f26ad5912554bb1ef8a6428dde0fc39b1af4afef19bc1a4a81",
+      "matches_manifest": true
+    },
+    {
+      "path": "old-sdk-metadata/packs/Microsoft.NETCore.App.Ref/8.0.34/analyzers/dotnet/cs/Microsoft.Interop.JavaScript.JSImportGenerator.dll",
+      "bytes": 137512,
+      "sha256": "56e6e826092f6e004c72af01a1656ac533b966a9fd4fec68cacca444c918b852",
+      "matches_manifest": true
+    },
+    {
+      "path": "old-sdk-metadata/packs/Microsoft.NETCore.App.Ref/8.0.34/analyzers/dotnet/cs/Microsoft.Interop.LibraryImportGenerator.dll",
+      "bytes": 261416,
+      "sha256": "e831d78d5942e639f0367ddb8d5ef369755b65c373dd5c26ebd5ccd8016ebdce",
+      "matches_manifest": true
+    },
+    {
+      "path": "old-sdk-metadata/packs/Microsoft.NETCore.App.Ref/8.0.34/analyzers/dotnet/cs/Microsoft.Interop.SourceGeneration.dll",
+      "bytes": 450384,
+      "sha256": "7a9b67ae39fe05390fd6570767469a812d27421902b44cbd28b0d7b0531bc495",
+      "matches_manifest": true
+    },
+    {
+      "path": "old-sdk-metadata/packs/Microsoft.NETCore.App.Ref/8.0.34/analyzers/dotnet/cs/System.Text.Json.SourceGeneration.dll",
+      "bytes": 187176,
+      "sha256": "2d012c3255388352ad7d195817a4366001f35480a512eafe7bcbb3559a911248",
+      "matches_manifest": true
+    },
+    {
+      "path": "old-sdk-metadata/packs/Microsoft.NETCore.App.Ref/8.0.34/analyzers/dotnet/cs/System.Text.RegularExpressions.Generator.dll",
+      "bytes": 339240,
+      "sha256": "dc41706205ac60355ace982f251019e562a01676381ecb79193b36f8051e4d9d",
+      "matches_manifest": true
+    },
+    {
+      "path": "old-sdk-metadata/packs/Microsoft.NETCore.App.Ref/8.0.34/data/FrameworkList.xml",
+      "bytes": 34994,
+      "sha256": "49200a431d5d4be5b533b60d07d293a6df1f9c38f45fa56129eac6bba9d51436",
+      "matches_manifest": true
+    },
+    {
+      "path": "old-sdk-metadata/sdk/8.0.428/.version",
+      "bytes": 87,
+      "sha256": "6f16027a67d4d77b5e41a8468bc16fe8ea6f3bee352cc686c5bfa114e08537c0",
+      "matches_manifest": true
+    },
+    {
+      "path": "old-sdk-metadata/sdk/8.0.428/Containers/build/Microsoft.NET.Build.Containers.props",
+      "bytes": 1732,
+      "sha256": "96a30695954550c99b4d46a0c7b32336984b2d52b7fcb1e7a31f4dfe0fd592b6",
+      "matches_manifest": true
+    },
+    {
+      "path": "old-sdk-metadata/sdk/8.0.428/Containers/build/Microsoft.NET.Build.Containers.targets",
+      "bytes": 33144,
+      "sha256": "65cc73987b6399781e68676cd8693db93d2ecfcf67bd65d47e9dfcb1eeea4f5c",
+      "matches_manifest": true
+    },
+    {
+      "path": "old-sdk-metadata/sdk/8.0.428/Current/Microsoft.Common.props",
+      "bytes": 11953,
+      "sha256": "45f308f3577d6e3e45c32cb40979700e7cc9712b2e33babc59a90b2214ac4f3a",
+      "matches_manifest": true
+    },
+    {
+      "path": "old-sdk-metadata/sdk/8.0.428/Current/Microsoft.Common.targets/ImportAfter/Microsoft.NET.Build.Extensions.targets",
+      "bytes": 1042,
+      "sha256": "baca1184a3b2bd00e40b10ed401ca8cb9f2dfc845bddfe2e3fc2058bba841bf5",
+      "matches_manifest": true
+    },
+    {
+      "path": "old-sdk-metadata/sdk/8.0.428/Current/Microsoft.Common.targets/ImportAfter/Microsoft.TestPlatform.ImportAfter.targets",
+      "bytes": 1053,
+      "sha256": "c4ca13f9ce8f9ab3581eebcc3edc35249520d918c7fe7dd97bdd12c5bc9f5365",
+      "matches_manifest": true
+    },
+    {
+      "path": "old-sdk-metadata/sdk/8.0.428/MSBuild.deps.json",
+      "bytes": 132719,
+      "sha256": "157633c81e256bc22eb6ce913f998aa4e07af3c795173a84ec92db0fddd15e30",
+      "matches_manifest": true
+    },
+    {
+      "path": "old-sdk-metadata/sdk/8.0.428/MSBuild.runtimeconfig.json",
+      "bytes": 341,
+      "sha256": "58e12da1d72d132ad12b21304abfa66ac15d54f6f1327a4b54080c3088c0c40b",
+      "matches_manifest": true
+    },
+    {
+      "path": "old-sdk-metadata/sdk/8.0.428/Microsoft.CSharp.CurrentVersion.targets",
+      "bytes": 21556,
+      "sha256": "0beab5106149694f15213805ccb9cb4f42b61266defdcaca345cee0c26e727d4",
+      "matches_manifest": true
+    },
+    {
+      "path": "old-sdk-metadata/sdk/8.0.428/Microsoft.CSharp.targets",
+      "bytes": 1494,
+      "sha256": "994d4bdb3b6f8c8d19b3d30914ae8f70bb7323a74326385a3143604b4655e1d2",
+      "matches_manifest": true
+    },
+    {
+      "path": "old-sdk-metadata/sdk/8.0.428/Microsoft.Common.CurrentVersion.targets",
+      "bytes": 378769,
+      "sha256": "c7c7939728a59f64a920920a5955339c2dff5d764460f8ef66cad67d6256377f",
+      "matches_manifest": true
+    },
+    {
+      "path": "old-sdk-metadata/sdk/8.0.428/Microsoft.Common.targets",
+      "bytes": 4033,
+      "sha256": "7b9b0ae85bb340547e7a7a849953ec3fab2717d10c7ac6e914747e42a3bcdb86",
+      "matches_manifest": true
+    },
+    {
+      "path": "old-sdk-metadata/sdk/8.0.428/Microsoft.Managed.After.targets",
+      "bytes": 7524,
+      "sha256": "14892c64b44ff9ac56109b35daca20d8bd3e121cccc96ec53811c860ef502d2b",
+      "matches_manifest": true
+    },
+    {
+      "path": "old-sdk-metadata/sdk/8.0.428/Microsoft.Managed.Before.targets",
+      "bytes": 1168,
+      "sha256": "b126e4a8043a1c9028ef00ed175d953154d109aaa3605d27ed0a3f55048e978f",
+      "matches_manifest": true
+    },
+    {
+      "path": "old-sdk-metadata/sdk/8.0.428/Microsoft.NET.props",
+      "bytes": 2144,
+      "sha256": "d5cf644b423603ddd4ae347ec7dca77c1cf40f8268c964b00b8ea21827d8ecbc",
+      "matches_manifest": true
+    },
+    {
+      "path": "old-sdk-metadata/sdk/8.0.428/Microsoft.NETCoreSdk.BundledCliTools.props",
+      "bytes": 615,
+      "sha256": "0bc6c4417da1726e7e8859b43a764e219b0b68ea4c7c5f8e49ebef48fd5ebeb6",
+      "matches_manifest": true
+    },
+    {
+      "path": "old-sdk-metadata/sdk/8.0.428/Microsoft.NETCoreSdk.BundledVersions.props",
+      "bytes": 53874,
+      "sha256": "d0a8826ed36c2808b846a36705f52a7d90cdba1ca0cc8238465297cb359c1c01",
+      "matches_manifest": true
+    },
+    {
+      "path": "old-sdk-metadata/sdk/8.0.428/Microsoft.TestPlatform.targets",
+      "bytes": 8836,
+      "sha256": "760f8f5a6cb1801414d644d9a656247361bd20255f693f32293c2f9c02811535",
+      "matches_manifest": true
+    },
+    {
+      "path": "old-sdk-metadata/sdk/8.0.428/Microsoft/Microsoft.NET.Build.Extensions/Microsoft.NET.Build.Extensions.targets",
+      "bytes": 2009,
+      "sha256": "ca00f656820d11285e4ab70658df1196f85b75f143a7ce14900eba0d1399abe5",
+      "matches_manifest": true
+    },
+    {
+      "path": "old-sdk-metadata/sdk/8.0.428/NuGet.CommandLine.XPlat.deps.json",
+      "bytes": 132751,
+      "sha256": "2498df675516d6955c7728f4697f4c581dad157bf0f47d3189e8aa4f8678ce0f",
+      "matches_manifest": true
+    },
+    {
+      "path": "old-sdk-metadata/sdk/8.0.428/NuGet.props",
+      "bytes": 2523,
+      "sha256": "0bd56dea541dd607af6287264e4f5aa3dd223e42d2ffcac9a5230d41bbac3d7e",
+      "matches_manifest": true
+    },
+    {
+      "path": "old-sdk-metadata/sdk/8.0.428/NuGet.targets",
+      "bytes": 72270,
+      "sha256": "79b4b56a631f77fe2940226a9b9eafbb585110e10b91e5b4c22c0d3d17430034",
+      "matches_manifest": true
+    },
+    {
+      "path": "old-sdk-metadata/sdk/8.0.428/Roslyn/Microsoft.Build.Tasks.CodeAnalysis.deps.json",
+      "bytes": 15100,
+      "sha256": "3022b0392cc0b56f7dbee27e3d88786d4e06ebb83e9cf51ad715d2925208440c",
+      "matches_manifest": true
+    },
+    {
+      "path": "old-sdk-metadata/sdk/8.0.428/Roslyn/Microsoft.CSharp.Core.targets",
+      "bytes": 11827,
+      "sha256": "a8e4fea9c54f782faa552fab3cbe4ed398a6a8d3db02081601a3cc19ad7a9c66",
+      "matches_manifest": true
+    },
+    {
+      "path": "old-sdk-metadata/sdk/8.0.428/Roslyn/Microsoft.Managed.Core.CurrentVersions.targets",
+      "bytes": 119,
+      "sha256": "a9b5232a225c4fdc9478c2a834650bfaa1bbbf7b7e93aac391aad9e7f174c32a",
+      "matches_manifest": true
+    },
+    {
+      "path": "old-sdk-metadata/sdk/8.0.428/Roslyn/Microsoft.Managed.Core.targets",
+      "bytes": 19076,
+      "sha256": "ef42c17e2c4037b4d715b1463bac44f6e59fad1294458d10ba2c03115c983acd",
+      "matches_manifest": true
+    },
+    {
+      "path": "old-sdk-metadata/sdk/8.0.428/Roslyn/bincore/csc.deps.json",
+      "bytes": 13626,
+      "sha256": "0be4be860b146db7ce8bfbb2085ecd78734739ea236a6dd75cc797526fe8f130",
+      "matches_manifest": true
+    },
+    {
+      "path": "old-sdk-metadata/sdk/8.0.428/Roslyn/bincore/csc.runtimeconfig.json",
+      "bytes": 403,
+      "sha256": "52ba633f50b98afe4aa31108558777193cd13bcefd86c1ba3f0999d73b1ae14b",
+      "matches_manifest": true
+    },
+    {
+      "path": "old-sdk-metadata/sdk/8.0.428/Sdks/Microsoft.Build.Tasks.Git/build/Microsoft.Build.Tasks.Git.props",
+      "bytes": 665,
+      "sha256": "961813251f47a85a0928fcf33a8018ca6fdf9f3d122d8c790a2799255d690abd",
+      "matches_manifest": true
+    },
+    {
+      "path": "old-sdk-metadata/sdk/8.0.428/Sdks/Microsoft.Build.Tasks.Git/build/Microsoft.Build.Tasks.Git.targets",
+      "bytes": 3262,
+      "sha256": "40a9cbe6953117d9aef3069464bf64a8d0aa08dc48e460ba0cdfe9603dffd911",
+      "matches_manifest": true
+    },
+    {
+      "path": "old-sdk-metadata/sdk/8.0.428/Sdks/Microsoft.NET.Sdk.WindowsDesktop/targets/Microsoft.NET.Sdk.WindowsDesktop.WPF.props",
+      "bytes": 353,
+      "sha256": "c4e371c48ea73ec7f055919d6d13c20521aaad73df2130b1342d308d3ad4c99d",
+      "matches_manifest": true
+    },
+    {
+      "path": "old-sdk-metadata/sdk/8.0.428/Sdks/Microsoft.NET.Sdk.WindowsDesktop/targets/Microsoft.NET.Sdk.WindowsDesktop.WindowsForms.props",
+      "bytes": 1138,
+      "sha256": "7e8bc3f503cd1d0c547a9f286aca95083941eda37458467da399a6f42f6e77ec",
+      "matches_manifest": true
+    },
+    {
+      "path": "old-sdk-metadata/sdk/8.0.428/Sdks/Microsoft.NET.Sdk.WindowsDesktop/targets/Microsoft.NET.Sdk.WindowsDesktop.props",
+      "bytes": 9055,
+      "sha256": "7f48487fb82462b5cff21891ff4ddc8d73e304b01717b98396af2b7e22765543",
+      "matches_manifest": true
+    },
+    {
+      "path": "old-sdk-metadata/sdk/8.0.428/Sdks/Microsoft.NET.Sdk.WindowsDesktop/targets/System.Windows.Forms.Analyzers.props",
+      "bytes": 1334,
+      "sha256": "99df70c0c8e429f833b6d827b7cad54eaa72fd735d2ef8002c1808a0b8fdfe5d",
+      "matches_manifest": true
+    },
+    {
+      "path": "old-sdk-metadata/sdk/8.0.428/Sdks/Microsoft.NET.Sdk/Sdk/Sdk.props",
+      "bytes": 2483,
+      "sha256": "42878b86cad87994fc6341bc1dd37a2dbef2942a719f7d7573d5a5cfb792ea36",
+      "matches_manifest": true
+    },
+    {
+      "path": "old-sdk-metadata/sdk/8.0.428/Sdks/Microsoft.NET.Sdk/Sdk/Sdk.targets",
+      "bytes": 4698,
+      "sha256": "308cd0c7350110cb84bf1bf3a4d62b62721ef52243446dfdfe84c5f10deb53bb",
+      "matches_manifest": true
+    },
+    {
+      "path": "old-sdk-metadata/sdk/8.0.428/Sdks/Microsoft.NET.Sdk/Sdk/UseArtifactsOutputPath.props",
+      "bytes": 2432,
+      "sha256": "3a738c86476dd33e38f5b5906639748801c24189163bcec477e1548a509c80ce",
+      "matches_manifest": true
+    },
+    {
+      "path": "old-sdk-metadata/sdk/8.0.428/Sdks/Microsoft.NET.Sdk/analyzers/Microsoft.CodeAnalysis.CSharp.NetAnalyzers.dll",
+      "bytes": 120992,
+      "sha256": "d5d15c310850bdd3ab05d2eedd3f8c3125b8b2dc292c1f655a253a45c7af44e9",
+      "matches_manifest": true
+    },
+    {
+      "path": "old-sdk-metadata/sdk/8.0.428/Sdks/Microsoft.NET.Sdk/analyzers/Microsoft.CodeAnalysis.NetAnalyzers.dll",
+      "bytes": 2423456,
+      "sha256": "5717ba641176c42342da069359dd5be1b1edaca4ade23717deb3fd406ff2dca5",
+      "matches_manifest": true
+    },
+    {
+      "path": "old-sdk-metadata/sdk/8.0.428/Sdks/Microsoft.NET.Sdk/analyzers/build/Microsoft.CodeAnalysis.NetAnalyzers.props",
+      "bytes": 3614,
+      "sha256": "924d69c2972493bd65d58f1bc1509cf470d445c00e9ff2d72814dd0c711a38d8",
+      "matches_manifest": true
+    },
+    {
+      "path": "old-sdk-metadata/sdk/8.0.428/Sdks/Microsoft.NET.Sdk/analyzers/build/Microsoft.CodeAnalysis.NetAnalyzers.targets",
+      "bytes": 91364,
+      "sha256": "dbba32d76571186c96c8c684a173a86ff1b0b7ecd90af030626c85f44015609a",
+      "matches_manifest": true
+    },
+    {
+      "path": "old-sdk-metadata/sdk/8.0.428/Sdks/Microsoft.NET.Sdk/analyzers/build/config/analysislevel_8_default.globalconfig",
+      "bytes": 322,
+      "sha256": "b0cc89c3d9791837362988ebfd0444bcbeceb4f65abf02b7c37891f6ce7ded78",
+      "matches_manifest": true
+    },
+    {
+      "path": "old-sdk-metadata/sdk/8.0.428/Sdks/Microsoft.NET.Sdk/targets/Microsoft.NET.ApiCompat.Common.targets",
+      "bytes": 3953,
+      "sha256": "dcfd4e266d05abfade078e2cb203b94c5e215a523b0ac124ba6a117068f32a21",
+      "matches_manifest": true
+    },
+    {
+      "path": "old-sdk-metadata/sdk/8.0.428/Sdks/Microsoft.NET.Sdk/targets/Microsoft.NET.ApiCompat.ValidatePackage.targets",
+      "bytes": 5517,
+      "sha256": "bfc8557aef9d6d31fa1d7e7782f0358867b023542f77160f943ab08dd7aba56a",
+      "matches_manifest": true
+    },
+    {
+      "path": "old-sdk-metadata/sdk/8.0.428/Sdks/Microsoft.NET.Sdk/targets/Microsoft.NET.ApiCompat.targets",
+      "bytes": 1726,
+      "sha256": "eeb13dd87d3a3a0cdbea89ae42606d98dfc950dcf85ecff7f636e330a7d9cba4",
+      "matches_manifest": true
+    },
+    {
+      "path": "old-sdk-metadata/sdk/8.0.428/Sdks/Microsoft.NET.Sdk/targets/Microsoft.NET.ComposeStore.targets",
+      "bytes": 21045,
+      "sha256": "9909e392786bf7f9c71d3eb4612d432787ea96bf3a5736d798566e092764a25a",
+      "matches_manifest": true
+    },
+    {
+      "path": "old-sdk-metadata/sdk/8.0.428/Sdks/Microsoft.NET.Sdk/targets/Microsoft.NET.ConflictResolution.targets",
+      "bytes": 6035,
+      "sha256": "e2b955b34e8a0b7d8439a3c7f11c1373d2117dcdbbe33ab217b95bb1b1f1cc44",
+      "matches_manifest": true
+    },
+    {
+      "path": "old-sdk-metadata/sdk/8.0.428/Sdks/Microsoft.NET.Sdk/targets/Microsoft.NET.CrossGen.targets",
+      "bytes": 29834,
+      "sha256": "96381c300c2a7ab59fb79779ae9f1187e8103f90614ceacfa4094567dc7e0fe1",
+      "matches_manifest": true
+    },
+    {
+      "path": "old-sdk-metadata/sdk/8.0.428/Sdks/Microsoft.NET.Sdk/targets/Microsoft.NET.DefaultArtifactsPath.props",
+      "bytes": 2734,
+      "sha256": "e26d785f2d7def254b7c6ad631e69bbed0f7d4521ec50fce6af849a11c601081",
+      "matches_manifest": true
+    },
+    {
+      "path": "old-sdk-metadata/sdk/8.0.428/Sdks/Microsoft.NET.Sdk/targets/Microsoft.NET.DefaultAssemblyInfo.targets",
+      "bytes": 1310,
+      "sha256": "40fd84862735d33c434864aae190abc59191ac4717a499c456a9c87896228354",
+      "matches_manifest": true
+    },
+    {
+      "path": "old-sdk-metadata/sdk/8.0.428/Sdks/Microsoft.NET.Sdk/targets/Microsoft.NET.DefaultOutputPaths.targets",
+      "bytes": 11315,
+      "sha256": "4b263514a8ed2a6f744831adda4aa44f0e69ad5d560906b2ef38e614710bab99",
+      "matches_manifest": true
+    },
+    {
+      "path": "old-sdk-metadata/sdk/8.0.428/Sdks/Microsoft.NET.Sdk/targets/Microsoft.NET.DefaultPackageConflictOverrides.targets",
+      "bytes": 10860,
+      "sha256": "f0f69b2214dc59f1d131a82af2f4ab32dc85369ede72cdfe66b99bf529e53a76",
+      "matches_manifest": true
+    },
+    {
+      "path": "old-sdk-metadata/sdk/8.0.428/Sdks/Microsoft.NET.Sdk/targets/Microsoft.NET.DesignerSupport.targets",
+      "bytes": 7052,
+      "sha256": "039999fd26d1857cc6e617d8a1f9c8f3e98dfe4e4a7d0b0ffdc22be36da1f5b2",
+      "matches_manifest": true
+    },
+    {
+      "path": "old-sdk-metadata/sdk/8.0.428/Sdks/Microsoft.NET.Sdk/targets/Microsoft.NET.DisableStandardFrameworkResolution.targets",
+      "bytes": 1910,
+      "sha256": "255b8eba920f98b9c1a8474dcf5a2b76cc8695b1ff4c48041b0a82b10c89b700",
+      "matches_manifest": true
+    },
+    {
+      "path": "old-sdk-metadata/sdk/8.0.428/Sdks/Microsoft.NET.Sdk/targets/Microsoft.NET.EolTargetFrameworks.targets",
+      "bytes": 2390,
+      "sha256": "3cd564e7388cbf9b08970c1d47f2bdbb432037e17ff5e4c1c8089d755c53f21d",
+      "matches_manifest": true
+    },
+    {
+      "path": "old-sdk-metadata/sdk/8.0.428/Sdks/Microsoft.NET.Sdk/targets/Microsoft.NET.GenerateAssemblyInfo.targets",
+      "bytes": 16453,
+      "sha256": "e107be6d325d20f97551ab9015d4252a796cfe5286e671144bead8701d9a195a",
+      "matches_manifest": true
+    },
+    {
+      "path": "old-sdk-metadata/sdk/8.0.428/Sdks/Microsoft.NET.Sdk/targets/Microsoft.NET.GenerateGlobalUsings.targets",
+      "bytes": 2655,
+      "sha256": "dde0fcf5488dbac20d4f78a0b331c98bbe43a93e14572252c97a30899d9a6602",
+      "matches_manifest": true
+    },
+    {
+      "path": "old-sdk-metadata/sdk/8.0.428/Sdks/Microsoft.NET.Sdk/targets/Microsoft.NET.GenerateSupportedRuntime.targets",
+      "bytes": 2861,
+      "sha256": "38c886696151932db76122afcd509a9cf247b5415f14e0d0cb8b24e7cb5c3121",
+      "matches_manifest": true
+    },
+    {
+      "path": "old-sdk-metadata/sdk/8.0.428/Sdks/Microsoft.NET.Sdk/targets/Microsoft.NET.NuGetOfflineCache.targets",
+      "bytes": 2227,
+      "sha256": "49eab259eeae8e85cfcc46801168831ab20d0ae780c3e4818c44c8b7100ba9a7",
+      "matches_manifest": true
+    },
+    {
+      "path": "old-sdk-metadata/sdk/8.0.428/Sdks/Microsoft.NET.Sdk/targets/Microsoft.NET.ObsoleteReferences.targets",
+      "bytes": 1737,
+      "sha256": "dc1e5dd1a750b9f39828666f878cbfd7455d690db632de57b76b5afd01280cdd",
+      "matches_manifest": true
+    },
+    {
+      "path": "old-sdk-metadata/sdk/8.0.428/Sdks/Microsoft.NET.Sdk/targets/Microsoft.NET.PackProjectTool.props",
+      "bytes": 828,
+      "sha256": "d8d7d9dd18b11e60bae2b143c126bd8111529d7e451e70190e96f4baa1018b77",
+      "matches_manifest": true
+    },
+    {
+      "path": "old-sdk-metadata/sdk/8.0.428/Sdks/Microsoft.NET.Sdk/targets/Microsoft.NET.PackProjectTool.targets",
+      "bytes": 966,
+      "sha256": "6bad326195c329ab2eb93b0f7ac23384883b4d3e479f7b4cd462e876bbd3f94d",
+      "matches_manifest": true
+    },
+    {
+      "path": "old-sdk-metadata/sdk/8.0.428/Sdks/Microsoft.NET.Sdk/targets/Microsoft.NET.PackTool.props",
+      "bytes": 803,
+      "sha256": "a02a2585e0a83f676d291f6eb613450db0337ceb87d38d9549caf293ffc1246d",
+      "matches_manifest": true
+    },
+    {
+      "path": "old-sdk-metadata/sdk/8.0.428/Sdks/Microsoft.NET.Sdk/targets/Microsoft.NET.PackTool.targets",
+      "bytes": 12131,
+      "sha256": "73b2582bc269366222c1cea9e602398f4f6742b4fd0eac9d5ab0a21915fdd6a8",
+      "matches_manifest": true
+    },
+    {
+      "path": "old-sdk-metadata/sdk/8.0.428/Sdks/Microsoft.NET.Sdk/targets/Microsoft.NET.PreserveCompilationContext.targets",
+      "bytes": 4838,
+      "sha256": "3c8f76050a48b0c56180864be6ff46b68c241686398a903d3ee985bfd9b332f9",
+      "matches_manifest": true
+    },
+    {
+      "path": "old-sdk-metadata/sdk/8.0.428/Sdks/Microsoft.NET.Sdk/targets/Microsoft.NET.Publish.targets",
+      "bytes": 73332,
+      "sha256": "aaac62706f28c7892e3cd0e72e19faa0ae0235e47e226c3edf2eeeab6ef36836",
+      "matches_manifest": true
+    },
+    {
+      "path": "old-sdk-metadata/sdk/8.0.428/Sdks/Microsoft.NET.Sdk/targets/Microsoft.NET.RuntimeIdentifierInference.targets",
+      "bytes": 21273,
+      "sha256": "faf5a56ea7a0c55d67c10fe25b0ae416a5dd3c167f23e84a5d3fc5c8dd6ae691",
+      "matches_manifest": true
+    },
+    {
+      "path": "old-sdk-metadata/sdk/8.0.428/Sdks/Microsoft.NET.Sdk/targets/Microsoft.NET.Sdk.Analyzers.targets",
+      "bytes": 11646,
+      "sha256": "5f48d1ad466a7958d09069af1b3172ead5907fef9b4bf795d84e2488281c3b03",
+      "matches_manifest": true
+    },
+    {
+      "path": "old-sdk-metadata/sdk/8.0.428/Sdks/Microsoft.NET.Sdk/targets/Microsoft.NET.Sdk.BeforeCommon.targets",
+      "bytes": 20040,
+      "sha256": "75266f10b5fe7cb60204272fdf3849ec2bafca5bae1c007ace02c7f9ad7d3506",
+      "matches_manifest": true
+    },
+    {
+      "path": "old-sdk-metadata/sdk/8.0.428/Sdks/Microsoft.NET.Sdk/targets/Microsoft.NET.Sdk.CSharp.props",
+      "bytes": 1605,
+      "sha256": "1cb4c9a0a55a062a7b7d4336ac76eff17e0228adb3dc769439d994beba0c467c",
+      "matches_manifest": true
+    },
+    {
+      "path": "old-sdk-metadata/sdk/8.0.428/Sdks/Microsoft.NET.Sdk/targets/Microsoft.NET.Sdk.CSharp.targets",
+      "bytes": 3036,
+      "sha256": "4d195d1a4b500775051e7a1b2591eb221c314f9026f46ef3d6a7f9e38ee13fb5",
+      "matches_manifest": true
+    },
+    {
+      "path": "old-sdk-metadata/sdk/8.0.428/Sdks/Microsoft.NET.Sdk/targets/Microsoft.NET.Sdk.Common.targets",
+      "bytes": 3489,
+      "sha256": "9909d2e29807ad284d9bb7eb4ba49611d82d8883452951863bfec4f837c31007",
+      "matches_manifest": true
+    },
+    {
+      "path": "old-sdk-metadata/sdk/8.0.428/Sdks/Microsoft.NET.Sdk/targets/Microsoft.NET.Sdk.DefaultItems.Shared.targets",
+      "bytes": 14168,
+      "sha256": "42114bd24a86ef71bfc1a0c0b2e1f282ed9f078acd260b5b54492005fd7e6e78",
+      "matches_manifest": true
+    },
+    {
+      "path": "old-sdk-metadata/sdk/8.0.428/Sdks/Microsoft.NET.Sdk/targets/Microsoft.NET.Sdk.DefaultItems.props",
+      "bytes": 6881,
+      "sha256": "c226ad94e188f5f658c68f864fb644e7cdffb30ec01401ae57fabf2b7afd0fda",
+      "matches_manifest": true
+    },
+    {
+      "path": "old-sdk-metadata/sdk/8.0.428/Sdks/Microsoft.NET.Sdk/targets/Microsoft.NET.Sdk.DefaultItems.targets",
+      "bytes": 12494,
+      "sha256": "2188dd4509ae84edef51c0a70f9daf80a9d36f4e845d47fee12c8384890b7909",
+      "matches_manifest": true
+    },
+    {
+      "path": "old-sdk-metadata/sdk/8.0.428/Sdks/Microsoft.NET.Sdk/targets/Microsoft.NET.Sdk.FrameworkReferenceResolution.targets",
+      "bytes": 29600,
+      "sha256": "989385db67d7bd142d78b3f59a8e9df769c54aa7e90a6a27c16a7d95b1fb2618",
+      "matches_manifest": true
+    },
+    {
+      "path": "old-sdk-metadata/sdk/8.0.428/Sdks/Microsoft.NET.Sdk/targets/Microsoft.NET.Sdk.ImportPublishProfile.targets",
+      "bytes": 2930,
+      "sha256": "a802eb4416ec62e2e8de151e77b830e5a66ec95c8c38bb3f06c47fab757abc53",
+      "matches_manifest": true
+    },
+    {
+      "path": "old-sdk-metadata/sdk/8.0.428/Sdks/Microsoft.NET.Sdk/targets/Microsoft.NET.Sdk.Shared.targets",
+      "bytes": 5551,
+      "sha256": "214867f5434875725ec8832392c187c288dba3c124912234834587cc5d271ca9",
+      "matches_manifest": true
+    },
+    {
+      "path": "old-sdk-metadata/sdk/8.0.428/Sdks/Microsoft.NET.Sdk/targets/Microsoft.NET.Sdk.SourceLink.props",
+      "bytes": 1851,
+      "sha256": "0158c11fba98829651c84887be364626a0f3484ac01282c295c3011f32d465fb",
+      "matches_manifest": true
+    },
+    {
+      "path": "old-sdk-metadata/sdk/8.0.428/Sdks/Microsoft.NET.Sdk/targets/Microsoft.NET.Sdk.SourceLink.targets",
+      "bytes": 2236,
+      "sha256": "77f0c9e16bdd23f300e80b751c68cdee0eeefad0a3998a66ac1f6f989de08b11",
+      "matches_manifest": true
+    },
+    {
+      "path": "old-sdk-metadata/sdk/8.0.428/Sdks/Microsoft.NET.Sdk/targets/Microsoft.NET.Sdk.props",
+      "bytes": 11316,
+      "sha256": "b4efd2b11f68669415436eaf53fcd49d956a4c7720c35aefac115a023a66fcba",
+      "matches_manifest": true
+    },
+    {
+      "path": "old-sdk-metadata/sdk/8.0.428/Sdks/Microsoft.NET.Sdk/targets/Microsoft.NET.Sdk.targets",
+      "bytes": 80605,
+      "sha256": "e818215fff4f83159c2b8fc60ac9b16bb9fc1c02b7cf71391634bf0b54b3e5b4",
+      "matches_manifest": true
+    },
+    {
+      "path": "old-sdk-metadata/sdk/8.0.428/Sdks/Microsoft.NET.Sdk/targets/Microsoft.NET.SupportedPlatforms.props",
+      "bytes": 917,
+      "sha256": "cfe84e5627653a51a1959e9cc6bd36ba58701c239d3002cb3b62fbe6b5b651b0",
+      "matches_manifest": true
+    },
+    {
+      "path": "old-sdk-metadata/sdk/8.0.428/Sdks/Microsoft.NET.Sdk/targets/Microsoft.NET.SupportedTargetFrameworks.props",
+      "bytes": 6390,
+      "sha256": "ef7dafdc086cf6d2839ae2ebcd50ec73e2eb3b8620939431fcff2e76cee4d713",
+      "matches_manifest": true
+    },
+    {
+      "path": "old-sdk-metadata/sdk/8.0.428/Sdks/Microsoft.NET.Sdk/targets/Microsoft.NET.TargetFrameworkInference.targets",
+      "bytes": 17372,
+      "sha256": "4852a30e661393e9e3dde2b1044b9ef885f9b37c0fe173101c6a1adb4bd01208",
+      "matches_manifest": true
+    },
+    {
+      "path": "old-sdk-metadata/sdk/8.0.428/Sdks/Microsoft.NET.Sdk/targets/Microsoft.NET.Windows.props",
+      "bytes": 1220,
+      "sha256": "a5920b61f95cb842e65a7c2cbe329e21a80792c67562513452ac313cbafd57a2",
+      "matches_manifest": true
+    },
+    {
+      "path": "old-sdk-metadata/sdk/8.0.428/Sdks/Microsoft.NET.Sdk/targets/Microsoft.NET.WindowsSdkSupportedTargetPlatforms.props",
+      "bytes": 1796,
+      "sha256": "15a34930355705e6f879604b973fb6e05caf8f81c1773ce28e0d0f18cbbbf658",
+      "matches_manifest": true
+    },
+    {
+      "path": "old-sdk-metadata/sdk/8.0.428/Sdks/Microsoft.NET.Sdk/targets/Microsoft.PackageDependencyResolution.targets",
+      "bytes": 28375,
+      "sha256": "fb67385324453441390606ec27cc9dee9278b07870c9719dc2d87412f5a1badf",
+      "matches_manifest": true
+    },
+    {
+      "path": "old-sdk-metadata/sdk/8.0.428/Sdks/Microsoft.SourceLink.AzureRepos.Git/build/Microsoft.SourceLink.AzureRepos.Git.props",
+      "bytes": 445,
+      "sha256": "cda8b92a674e2d37cdb8f3b85050d1fbc412aa24ac12ce0d032b3a300bb7de40",
+      "matches_manifest": true
+    },
+    {
+      "path": "old-sdk-metadata/sdk/8.0.428/Sdks/Microsoft.SourceLink.AzureRepos.Git/build/Microsoft.SourceLink.AzureRepos.Git.targets",
+      "bytes": 3641,
+      "sha256": "44a19c1b016740e9c5f9bf4f5a31132b4f9161802a72a885aebe67d69f19a62c",
+      "matches_manifest": true
+    },
+    {
+      "path": "old-sdk-metadata/sdk/8.0.428/Sdks/Microsoft.SourceLink.Bitbucket.Git/build/Microsoft.SourceLink.Bitbucket.Git.props",
+      "bytes": 350,
+      "sha256": "50a27289e8454e1a259047e6f3389cfdf43b9355488e27290b312be0831ee6ea",
+      "matches_manifest": true
+    },
+    {
+      "path": "old-sdk-metadata/sdk/8.0.428/Sdks/Microsoft.SourceLink.Bitbucket.Git/build/Microsoft.SourceLink.Bitbucket.Git.targets",
+      "bytes": 4042,
+      "sha256": "7c9ac8942618fb7330d9dc45ab24d2e039bc5c4c4a6c1fe020804468b5aa1ef1",
+      "matches_manifest": true
+    },
+    {
+      "path": "old-sdk-metadata/sdk/8.0.428/Sdks/Microsoft.SourceLink.Common/build/InitializeSourceControlInformation.targets",
+      "bytes": 2593,
+      "sha256": "75ab2a42444513f851783e7246ab1f880fe2f3da31050c34beb440695ebe80f4",
+      "matches_manifest": true
+    },
+    {
+      "path": "old-sdk-metadata/sdk/8.0.428/Sdks/Microsoft.SourceLink.Common/build/Microsoft.SourceLink.Common.props",
+      "bytes": 1266,
+      "sha256": "ef501d66d5633cd6571f14a89b9edbd2e59030d83960b1a1e4c23e09d2d2029f",
+      "matches_manifest": true
+    },
+    {
+      "path": "old-sdk-metadata/sdk/8.0.428/Sdks/Microsoft.SourceLink.Common/build/Microsoft.SourceLink.Common.targets",
+      "bytes": 4568,
+      "sha256": "66ae2a18c3d006250b354d4a9a864c67f0870a7dc32f27e893868d4ca019de00",
+      "matches_manifest": true
+    },
+    {
+      "path": "old-sdk-metadata/sdk/8.0.428/Sdks/Microsoft.SourceLink.GitHub/build/Microsoft.SourceLink.GitHub.props",
+      "bytes": 362,
+      "sha256": "6625231658b424e76dd01ba887058e5155e897e3c89f79f14b78733255f7d5a8",
+      "matches_manifest": true
+    },
+    {
+      "path": "old-sdk-metadata/sdk/8.0.428/Sdks/Microsoft.SourceLink.GitHub/build/Microsoft.SourceLink.GitHub.targets",
+      "bytes": 3848,
+      "sha256": "1f55aee598e9b23ab293a8fa2e9c34bedc19d765951e4e2877a976899c3db579",
+      "matches_manifest": true
+    },
+    {
+      "path": "old-sdk-metadata/sdk/8.0.428/Sdks/Microsoft.SourceLink.GitLab/build/Microsoft.SourceLink.GitLab.props",
+      "bytes": 316,
+      "sha256": "c189a03e37a2fa11b024d1232a4841a5542cd09e8b432710736302c63e0f2bbe",
+      "matches_manifest": true
+    },
+    {
+      "path": "old-sdk-metadata/sdk/8.0.428/Sdks/Microsoft.SourceLink.GitLab/build/Microsoft.SourceLink.GitLab.targets",
+      "bytes": 3894,
+      "sha256": "3a694e228bb4e5ea25dd435aa36a7a3e916d9b82488ff1e92bbd31683e03de7f",
+      "matches_manifest": true
+    },
+    {
+      "path": "old-sdk-metadata/sdk/8.0.428/Sdks/NuGet.Build.Tasks.Pack/build/NuGet.Build.Tasks.Pack.targets",
+      "bytes": 27578,
+      "sha256": "71cae6a3dc4fdf57cea001fe0762d67e5d850a99736fe01fef6acdcf852fe6ab",
+      "matches_manifest": true
+    },
+    {
+      "path": "old-sdk-metadata/sdk/8.0.428/dotnet.deps.json",
+      "bytes": 81087,
+      "sha256": "b77f3a95942c7aa6a94b63e16aa254de0104931df64cb00be76f94842ca83ff2",
+      "matches_manifest": true
+    },
+    {
+      "path": "old-sdk-metadata/sdk/8.0.428/dotnet.runtimeconfig.json",
+      "bytes": 341,
+      "sha256": "58e12da1d72d132ad12b21304abfa66ac15d54f6f1327a4b54080c3088c0c40b",
+      "matches_manifest": true
+    },
+    {
+      "path": "old-sdk-metadata/sdk/8.0.428/vstest.console.deps.json",
+      "bytes": 29193,
+      "sha256": "56c3fdf266d9715fc472b43132db35258ed1331e87a367e74b4f71041e95f30f",
+      "matches_manifest": true
+    },
+    {
+      "path": "old-sdk-metadata/shared/Microsoft.NETCore.App/8.0.34/Microsoft.NETCore.App.deps.json",
+      "bytes": 28700,
+      "sha256": "005e0a60d1ed8c9a0a4d32e1c708be7fef3af195ac2fc588612a50a8100dd198",
+      "matches_manifest": true
+    }
+  ],
+  "source05_pins": [
+    {
+      "path": "Driver.csproj",
+      "bytes": 454,
+      "sha256": "8a17e147912c9e277fd6511dffebc98841153ac87924ced35a44d16c6cb0fa04",
+      "matches_freeze": true
+    },
+    {
+      "path": "Driver.cs",
+      "bytes": 35994,
+      "sha256": "e6c98b4c636865772d68b25d8ab7dba739f66ed9e28abaebee38907a7fa03f2e",
+      "matches_freeze": true
+    },
+    {
+      "path": "TLAdapter.csproj",
+      "bytes": 926,
+      "sha256": "c2b435a7b93a00ed13c827f09c2cc1b5bfc82609cab91616fc50517d96d529d9",
+      "matches_freeze": true
+    },
+    {
+      "path": "TLAdapter.cs",
+      "bytes": 10660,
+      "sha256": "57acc59eccb935682751c9eb373a8c4259da508123db290cf46ecae96c4c150d",
+      "matches_freeze": true
+    },
+    {
+      "path": "JobInterop.csproj",
+      "bytes": 394,
+      "sha256": "ab77a2002142ad6ad41fa309c0a4f805449bcd45f069e7987a1a6d087d08682d",
+      "matches_freeze": true
+    },
+    {
+      "path": "JobInterop.cs",
+      "bytes": 15184,
+      "sha256": "671fd77104465eab8afa39ad936ea32a85e64849b41183a90e804b1c864c2aff",
+      "matches_freeze": true
+    },
+    {
+      "path": "observe-case.ps1",
+      "bytes": 95963,
+      "sha256": "15ace86f3a7a99015da78ea45165171fb4a28dc7b026d1aae3c6afde75f8f080",
+      "matches_freeze": true
+    },
+    {
+      "path": "run-matrix.py",
+      "bytes": 82034,
+      "sha256": "24f711869dac5c50d5e9303d1d0cc9cbff2abd7caabd0450608eb576c287a84d",
+      "matches_freeze": true
+    },
+    {
+      "path": "source-manifest.json",
+      "bytes": 300125,
+      "sha256": "791fb2f8734578e181b4f02011a066af460ee6119bc061e69b433ff854df66f0",
+      "matches_freeze": true
+    }
+  ],
+  "completed_other_outputs": [
+    {
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\GOVERNANCE-REVALIDATION-EXECUTION-01\\VT-R5-SDK-ACQUISITION-02-DIALOGUE-REVIEW-01.md",
+      "bytes": 18479,
+      "sha256": "bb45cd57187774d160a73a0f5a542651eae27f1240cee968a8ee22079e302b48"
+    },
+    {
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\GOVERNANCE-REVALIDATION-EXECUTION-01\\VT-R5-SDK-ACQUISITION-02-DIALOGUE-HIGH-RECORD-01.txt",
+      "bytes": 3664,
+      "sha256": "d1a2d553b0e8324cb19141b897cfc1db1d5e0483d0431d5752703006b7928db0"
+    }
+  ]
+}
