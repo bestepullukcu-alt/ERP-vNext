@@ -121,6 +121,7 @@
   <data name="NoActiveTemplate" xml:space="preserve"><value>Aucun modèle actif de ce type ; créez-en un sur la page Modèles d’étiquettes.</value></data>
   <data name="NoResults" xml:space="preserve"><value>Aucun résultat</value></data>
   <data name="PageDescription" xml:space="preserve"><value>Prévisualisez et imprimez les étiquettes d’emplacement en PDF, retrouvez les impressions précédentes et réimprimez une étiquette abîmée ou perdue avec un motif.</value></data>
+  <data name="PdfLanguageNote" xml:space="preserve"><value>Les mots du PDF sont imprimés en {0} ; la langue choisie est {1}.</value></data>
   <data name="PickerUnavailable" xml:space="preserve"><value>Certains choix ne peuvent pas être chargés pour le moment.</value></data>
   <data name="PreviewAlt" xml:space="preserve"><value>Aperçu de la première étiquette</value></data>
   <data name="PreviewButton" xml:space="preserve"><value>Afficher l’Aperçu</value></data>

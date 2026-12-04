@@ -121,6 +121,7 @@
   <data name="NoActiveTemplate" xml:space="preserve"><value>Bu türde etkin şablon yok; Etiket Şablonları sayfasında oluşturun.</value></data>
   <data name="NoResults" xml:space="preserve"><value>Sonuç yok</value></data>
   <data name="PageDescription" xml:space="preserve"><value>Raf etiketlerini önizleyip PDF olarak basın, önceki basımları bulun, hasarlı ya da kaybolan etiketi gerekçeyle yeniden basın.</value></data>
+  <data name="PdfLanguageNote" xml:space="preserve"><value>PDF'teki sözcükler {0} dilinde çizilir; seçilen dil {1}.</value></data>
   <data name="PickerUnavailable" xml:space="preserve"><value>Bazı seçenekler şu anda yüklenemiyor.</value></data>
   <data name="PreviewAlt" xml:space="preserve"><value>İlk etiketin önizlemesi</value></data>
   <data name="PreviewButton" xml:space="preserve"><value>Önizlemeyi Göster</value></data>

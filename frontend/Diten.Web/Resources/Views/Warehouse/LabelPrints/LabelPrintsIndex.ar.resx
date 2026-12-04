@@ -121,6 +121,7 @@
   <data name="NoActiveTemplate" xml:space="preserve"><value>لا يوجد قالب مفعّل من هذا النوع؛ أنشئ واحدًا في صفحة قوالب الملصقات.</value></data>
   <data name="NoResults" xml:space="preserve"><value>لا توجد نتائج</value></data>
   <data name="PageDescription" xml:space="preserve"><value>عاين ملصقات الرفوف واطبعها بصيغة PDF، وابحث عن عمليات الطباعة السابقة، وأعد طباعة الملصق التالف أو المفقود مع ذكر السبب.</value></data>
+  <data name="PdfLanguageNote" xml:space="preserve"><value>تُرسم كلمات ملف PDF باللغة {0}؛ اللغة المختارة هي {1}.</value></data>
   <data name="PickerUnavailable" xml:space="preserve"><value>تعذر تحميل بعض الخيارات الآن.</value></data>
   <data name="PreviewAlt" xml:space="preserve"><value>معاينة الملصق الأول</value></data>
   <data name="PreviewButton" xml:space="preserve"><value>عرض المعاينة</value></data>

@@ -121,6 +121,7 @@
   <data name="NoActiveTemplate" xml:space="preserve"><value>There is no active template of this kind; create one on the Label Templates page.</value></data>
   <data name="NoResults" xml:space="preserve"><value>No results</value></data>
   <data name="PageDescription" xml:space="preserve"><value>Preview and print shelf labels as a PDF, find earlier prints and reprint a damaged or lost label with a reason.</value></data>
+  <data name="PdfLanguageNote" xml:space="preserve"><value>The words on the PDF are drawn in {0}; the language chosen is {1}.</value></data>
   <data name="PickerUnavailable" xml:space="preserve"><value>Some choices cannot be loaded right now.</value></data>
   <data name="PreviewAlt" xml:space="preserve"><value>Preview of the first label</value></data>
   <data name="PreviewButton" xml:space="preserve"><value>Show Preview</value></data>

@@ -395,6 +395,29 @@ public sealed class BarcodeL10nAndHelpTests(WebApplicationFactory<Program> facto
             Assert.All(Languages, lang => Assert.True(family[lang].ContainsKey(key), $"{lang}: {key}"));
     }
 
+    [Fact]
+    public void FIX01_the_pdf_language_note_is_in_all_seven_languages_with_both_language_holes()
+    {
+        // WP-0182-DL4-FIX-01 (KK-12, RR-1 = B): "the PDF's words are drawn in {0}; the language chosen is {1}" — the page's own language
+        var family = Family("LabelPrints");
+        var english = family["en"].GetValueOrDefault("PdfLanguageNote");
+        Assert.False(string.IsNullOrWhiteSpace(english), "en: PdfLanguageNote");
+        foreach (var lang in Languages)
+        {
+            var note = family[lang].GetValueOrDefault("PdfLanguageNote");
+            Assert.False(string.IsNullOrWhiteSpace(note), $"{lang}: PdfLanguageNote");
+            Assert.Contains("{0}", note, StringComparison.Ordinal);
+            Assert.Contains("{1}", note, StringComparison.Ordinal);
+            if (lang != "en") Assert.NotEqual(english, note);
+            // the two holes are filled with the language names the page already has
+            foreach (var code in BarcodeProxy.LabelLanguages) Assert.True(family[lang].ContainsKey($"Label.Language.{code}"), $"{lang}: Label.Language.{code}");
+        }
+
+        // the scripts read it (the preview panel and the job panel share preview.js's one sentence)
+        var preview = File.ReadAllText(Path.Combine(Web, "wwwroot", "assets", "js", "Warehouse", "LabelPrints", "preview.js"));
+        Assert.Contains("W('PdfLanguageNote')", preview, StringComparison.Ordinal);
+    }
+
     // ── AC-35, AC-36, AC-37 (what the views draw) ────────────────────────────────────────────────────────
 
     [Fact]
