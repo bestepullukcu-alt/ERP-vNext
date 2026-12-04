@@ -6,7 +6,7 @@ Artifact/ArtifactData aracı bu ortamda yok; kullanıcının verdiği claude.ai 
 
 ## Güncel odak
 
-- **Test:** SDK02 PLANNED; source13 sahiplik engeli açık. Tek hostJob/native/typed-compilation kapsam önerisi01 ayrı yazardan alındı, Root full okudu; geçmişsiz dialogue incelemesi başladı, HIGH son bakış sırada. Yeni insan izni veya Job/derleme/edinim yok; ikinci slot kullanılmadı. Kayıt: `docs/records/audits/2026-12/pvg-acl-neg-r5-01/SDK-ACQUISITION-02-OWNERSHIP-PROPOSAL-REVIEW-START-01.md`.
+- **Test:** SDK02 PLANNED; yeni hostJob kapsam önerisi dialogue UYGUN0engel/2düşüksınır; F3ps1yokluğu itirazı reviewer tarafından geri çekildi, diğer sınırlar açık. Geçmişsiz HIGH sonbakış sürüyor. Yeniownerizni/Job/derleme/GO02/DNS/edinim yok; slot kullanılmadı. Kayıt: `docs/records/audits/2026-12/pvg-acl-neg-r5-01/SDK-ACQUISITION-02-OWNERSHIP-DIALOGUE-CT-02.md`.
 
 - **Belge:** S-86 üreticisinin gerçek require kapısı 0; normal v1.1 prompt kapısı keşif aracının CRLF/Git-LF kaynak hash farkını reddetti. Orijinal Git baytlarıyla dış kopyadan yeni keşif ve üretim araç-sürüm denetimi yapıldı, yöntem bağımsız UYGUN. v1.2 normal kapısı 0; ilk üretici teslimi statik incelemede reddedildi; R1 yalnız aynı PS1 düzeltmesidir. Kayıt: `docs/records/audits/2026-11/pvg-s86-dispatch-01/DOR-UPDATE-02.md`.
 
