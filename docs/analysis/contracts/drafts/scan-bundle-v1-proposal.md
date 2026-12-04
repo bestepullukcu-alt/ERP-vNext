@@ -338,7 +338,7 @@
   "jobId": "uuid", "number": "GMG-LBL-000001", "labelType": "Location | LotCase | Sscc", "templateId": "uuid", "templateVersion": 1,
   "templateName": "string", "size": "100x150 | 100x50 | 50x25",
   "sources": [ { "locationId": "uuid", "locationCode": "string", "scope": "Single | Below", "binCount": 1 } ],
-  "copies": 1, "labelCount": 1, "language": "en | tr | fr | es | zh | ar | ru",
+  "copies": 1, "labelCount": 1, "language": "en | tr | fr | es | zh | ar | ru", "pdfLanguage": "en | tr | fr | es | zh | ar | ru",
   "isReprint": false, "reprintOfJobId": "uuid?", "reprintOfNumber": "string?",
   "reprintReasonCode": "Damaged | Lost | PrinterError | Relabel | Other ?", "reprintNote": "string?",
   "fileSha256": "hex64", "fileSize": 1, "createdBy": "uuid", "createdByName": "string", "createdAt": "date-time", "contractVersion": "v1"
@@ -350,18 +350,24 @@
 - `labelCount` = farklı raf sayısı × `copies` ≤ 500 (CT F-4: kopyalar dahil). PDF'te etiket başına bir sayfa, kopyalar art arda.
 - `fileSha256` saklanan PDF baytlarının SHA-256'sı (küçük harf hex); indirme cevabının `X-Content-SHA256` başlığı aynı değerdir. Dosya
   kimliği kabloda yoktur (dosya `GET …/{jobId}/file` ile alınır).
+- `pdfLanguage` (WP-0182-DL4-FIX-01, KK-12 / RR-1 = B — **eklemeli**, zorunlu): PDF'teki sözcüklerin **çizildiği** dil; `language` istenen
+  dili tutar. PDF yazı tipinde glifi olmayan dil (`zh`, `ar`) istenirse `pdfLanguage = "en"`; diğerlerinde `pdfLanguage = language`. Enum 7
+  dildir (bugün yalnız `en | tr | fr | es | ru` çıkar; yazı tipi kararı FU-0182-PDF-L10N). Bu üyeden önce yazılmış işlerde değer okumada
+  aynı kuralla türetilir (`zh` / `ar` → `en`, diğerleri `language`).
 
 ### 3.16 `LabelPreview` (`previewLabel` cevabı — DL-4; paket §8.9 E-1; CT F-7)
 ```json
 {
   "labelType": "Location", "templateId": "uuid", "templateVersion": 1, "size": "100x50", "labelCount": 12,
   "barcodeContent": "string", "imagePng": "base64", "fields": [ { "field": "BinCode", "label": "string", "value": "string" } ],
-  "language": "tr", "contractVersion": "v1"
+  "language": "tr", "pdfLanguage": "tr", "contractVersion": "v1"
 }
 ```
 - **İlk** etiketin (kodu en küçük raf) Code 128 simgesi PNG olarak (`imagePng`, base64) ve satırları (`fields[]` — şablon sırasında; `label`
-  etiket dilinde alan adı, `value` basılacak değer; değeri boş alan — örn. rolü olmayan raf — yazılmaz). `labelCount` basımın üreteceği sayıdır.
+  **`pdfLanguage`**'da alan adı, `value` basılacak değer; değeri boş alan — örn. rolü olmayan raf — yazılmaz). `labelCount` basımın üreteceği sayıdır.
 - **Hiçbir şey yazmaz:** iş, dosya, LBL numarası, idempotency kaydı, merkezi kayıt yok (paket AC-48). Bu yüzden `Idempotency-Key` almaz.
+- `language` istenen dil, `pdfLanguage` (zorunlu, eklemeli — WP-0182-DL4-FIX-01) basımın PDF'inin çizileceği dil (§3.15 kuralı); `fields[]`
+  (`label` ve dile bağlı `value`, ör. rol adı) **`pdfLanguage`**'dadır — önizleme ile PDF aynı dili gösterir.
 
 ### 3.17 İstek gövdeleri (DL-4)
 - `createLabelTemplate`: `{ idempotencyKey, name, labelType, size, humanReadableFields[], isDefault?, note? }`.
@@ -375,8 +381,9 @@
   altındaki bütün etiketlenebilir raflar; düğüm kendisi rafsa o da). Etiketlenebilir raf = okutmanın raf koduyla bulduğu düğüm: `Active`,
   stoklanabilir, `Bin` \| `StorageLocation`. Raflar tekilleştirilir ve koda göre sıralanır.
 - `copies` 1..20 (varsayılan 1); `language` 7 dilden biri (varsayılan isteğin `Accept-Language`'ı). PDF yazı tipinde `zh` / `ar` glifi
-  olmadığından bu dillerde PDF'teki **sözcükler** İngilizce çizilir; iş `language`'ı istenen dili tutar, önizleme `fields[].label` istenen
-  dildedir; barkod ve kodlar dilden bağımsızdır.
+  olmadığından bu dillerde PDF'teki **sözcükler** İngilizce çizilir; iş `language`'ı istenen dili tutar, çizilen dil `pdfLanguage`'dır
+  (§3.15, §3.16) ve önizleme `fields[]` de `pdfLanguage`'dadır (WP-0182-DL4-FIX-01; önceki metin: "önizleme `fields[].label` istenen
+  dildedir"); barkod ve kodlar dilden bağımsızdır.
 - Kapsam üyesi (`tenantId`, `legalEntityId`) gövdenin hiçbir yerinde kabul edilmez (iç içe `sources[]` dahil) — 400 (kural 2).
 
 ## 4. Operations
@@ -519,7 +526,7 @@ onaylı `222446efe`; dilim başında ölçülür).
 | `GET /barcode/label-prints` | `listLabelPrintJobs` | `warehouse.barcode.label-prints.read` | sorgu `labelType[]?`, `reprint?` (`true` \| `false`), `q?` (numara / şablon adı), `page`, `pageSize` | 200 sayfa `LabelPrintJob` (yeni → eski) | INVALID_REQUEST, BARCODE_INVENTORY_UNAVAILABLE |
 | `POST /barcode/label-prints` | `createLabelPrintJob` | `warehouse.barcode.label-prints.create` | §3.17; `Idempotency-Key` | 201 `LabelPrintJob` (`ETag` yok — insert-only) | INVALID_REQUEST, IDEMPOTENCY_KEY_REUSED, LABEL_REPRINT_REASON_REQUIRED, LABEL_SOURCE_INVALID, BARCODE_COMPANY_CODE_INVALID, LEGAL_ENTITY_MASTER_UNAVAILABLE, BARCODE_RECORD_CODE_UNAVAILABLE, BARCODE_INVENTORY_UNAVAILABLE |
 | `GET /barcode/label-prints/{jobId}` | `getLabelPrintJob` | `warehouse.barcode.label-prints.read` | — | 200 `LabelPrintJob` | LABEL_PRINT_NOT_FOUND, BARCODE_INVENTORY_UNAVAILABLE |
-| `GET /barcode/label-prints/{jobId}/file` | `getLabelPrintJobFile` | `warehouse.barcode.label-prints.read` | — | 200 `application/pdf` (saklanan baytlar; `X-Content-SHA256`, `Content-Disposition` `{number}.pdf`) | LABEL_PRINT_NOT_FOUND, BARCODE_INVENTORY_UNAVAILABLE |
+| `GET /barcode/label-prints/{jobId}/file` | `getLabelPrintJobFile` | `warehouse.barcode.label-prints.read` | — | 200 `application/pdf` (saklanan baytlar; `X-Content-SHA256`, `Content-Disposition` `{number}.pdf`, `X-Content-Type-Options: nosniff`) | LABEL_PRINT_NOT_FOUND, BARCODE_INVENTORY_UNAVAILABLE |
 
 **Ortak kurallar:** her uç `[HasPermission]` (izin yok → 403, kural 15); kapsam token + şirket seçicisinden; başka kiracının / şirketin şablonu,
 işi ve dosyası **404**; `{templateId}` / `{jobId}` UUID değilse yönlendirici 404'ü (kural 14). PUT / DELETE yok — şablon pasifleştirilir, iş
@@ -816,3 +823,11 @@ yazılıdır. Dilim başı: `5591b1213` (`ct/line-ff-2026-11-13i`). **İkinci s�
   yazıldı. Paketten ayrılış yok; WP §1.1'in "başka şirketin kaynak bin'i 404" ifadesi yerine paket §12 ("kaynak okuması — `LABEL_SOURCE_INVALID`")
   uygulandı: kaynak düğümü 422 `LABEL_SOURCE_INVALID` `LocationNotFound` (CT'ye yazıldı).
 - Değişmedi: §4.1, §4.3 ve şemaları §3.1 – §3.13, kurallar 1–17. Dondurma ayrı CT adımıdır.
+
+**Değişiklik notu — beşinci sürüm (WP-0182-DL4-FIX-01, geliştirici oturumu 2026-12-04; paket r9 LF sha256 `6838d397…0d05d`, dilim başı `9b57823f9`;
+karar KK-12, RR-1 = B):**
+- Eklendi (yalnız eklemeli): §3.15 `LabelPrintJob.pdfLanguage` ve §3.16 `LabelPreview.pdfLanguage` (zorunlu; 7 dil enum'u, bugün `zh` / `ar`
+  istenince `en`); §4.4 `getLabelPrintJobFile` cevabına `X-Content-Type-Options: nosniff`.
+- Güncellendi: §3.16 açıklaması (`fields[]` `pdfLanguage`'dadır — önizleme = PDF dili), §3.17 dil notu.
+- Değişmedi: işlem sayısı (DL-4 11), yollar, izinler, hata kodları, `LABEL_SOURCE_INVALID` gerekçeleri, DL-1 / DL-2 satırları. Sürüm
+  `1.0.0-draft`; dondurma ayrı CT adımıdır.
