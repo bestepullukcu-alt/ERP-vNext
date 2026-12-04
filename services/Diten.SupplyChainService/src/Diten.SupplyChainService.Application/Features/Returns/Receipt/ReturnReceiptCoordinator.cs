@@ -47,7 +47,6 @@ public sealed class ReturnReceiptCoordinator(IReturnRepository repository, IRetu
             if (string.IsNullOrWhiteSpace(location)) return Fail(InvalidRequest, 400);
             var order = await repository.GetAsync(context.Scope, request.ReturnId, ct);
             if (order is null) return Fail(ContractErrorCodes.ReturnNotFound, 404);
-            if (order.CorrelationRoot != context.CorrelationId) return Fail(ContractErrorCodes.CorrelationRootMismatch, 409);
             if (order.Status != ReturnStatus.InTransit) return Fail(ContractErrorCodes.InvalidReturnTransition, 422);
             var now = clock.GetUtcNow();
             var observed = order.ReceiptAttempt;

@@ -87,13 +87,16 @@ public sealed class ReturnReceiptHost : WebApplicationFactory<Program>
     public IMongoDatabase Db => Services.GetRequiredService<IMongoDatabase>();
 }
 
-/// <summary>One tenant, legal entity, actor and correlation root per test, and the HTTP helpers of the return lifecycle.</summary>
+/// <summary>One tenant, legal entity, actor and shipment root per test, and the HTTP helpers of the return lifecycle.</summary>
 public sealed class ReceiptScenario(ReturnReceiptHost app, ITestOutputHelper output)
 {
     public Guid Tenant { get; } = Guid.NewGuid();
     public Guid LegalEntity { get; } = Guid.NewGuid();
     public Guid Actor { get; } = Guid.NewGuid();
+    /// <summary>The shipment's lifecycleCorrelationId in <see cref="Shipment"/>. MOD-0186 r12 §36 (DL-6): no request sends it.</summary>
     public Guid Correlation { get; } = Guid.NewGuid();
+    /// <summary>The X-Correlation-Id of the last <see cref="Send"/>: each request carries a new one, as behind the Gateway.</summary>
+    public Guid LastCorrelation { get; private set; }
     public Guid ShipmentId { get; } = Guid.NewGuid();
     public static readonly string[] ReturnPermissionsAll = [ReturnPermissions.Read, ReturnPermissions.Create, ReturnPermissions.Transition,
         "supplychain.returns.authorize", "supplychain.returns.transit", "supplychain.returns.receive"];
@@ -124,7 +127,8 @@ public sealed class ReceiptScenario(ReturnReceiptHost app, ITestOutputHelper out
         using var request = new HttpRequestMessage(new HttpMethod(method), "/api/shipment-bundle/returns" + path);
         request.Headers.Add("Authorization", "Bearer " + Token(t));
         request.Headers.Add("X-Tenant-Id", t.ToString()); request.Headers.Add("X-Legal-Entity-Id", (le ?? LegalEntity).ToString());
-        request.Headers.Add("X-Correlation-Id", Correlation.ToString());
+        LastCorrelation = Guid.NewGuid();
+        request.Headers.Add("X-Correlation-Id", LastCorrelation.ToString());
         if (key is not null) request.Headers.Add("Idempotency-Key", key);
         if (body is not null) request.Content = JsonContent.Create(body);
         using var response = await client.SendAsync(request);

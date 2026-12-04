@@ -101,7 +101,6 @@
   <data name="ErrReturnUomMismatch" xml:space="preserve"><value>La unidad de medida no coincide con la línea del envío.</value></data>
   <data name="ErrDuplicateReturnLine" xml:space="preserve"><value>La misma línea del envío aparece más de una vez.</value></data>
   <data name="ErrShipmentNotReturnable" xml:space="preserve"><value>El estado del envío no permite una devolución.</value></data>
-  <data name="ErrCorrelationRootMismatch" xml:space="preserve"><value>La solicitud ya no coincide con el registro del envío.</value></data>
   <data name="ErrIdempotencyKeyReused" xml:space="preserve"><value>Esta solicitud ya se usó con otros valores. Inicie una nueva acción.</value></data>
   <data name="ErrReturnSourceChanged" xml:space="preserve"><value>El envío ha cambiado desde su primera devolución. Revise el envío; no se ajustó nada automáticamente.</value></data>
   <data name="ErrReturnShipmentRootInvalid" xml:space="preserve"><value>Los datos de referencia del envío no son válidos. Póngase en contacto con soporte.</value></data>

@@ -101,7 +101,6 @@
   <data name="ErrReturnUomMismatch" xml:space="preserve"><value>Ölçü birimi sevkiyat satırıyla eşleşmiyor.</value></data>
   <data name="ErrDuplicateReturnLine" xml:space="preserve"><value>Aynı sevkiyat satırı birden fazla kez yer alıyor.</value></data>
   <data name="ErrShipmentNotReturnable" xml:space="preserve"><value>Sevkiyatın durumu iadeye izin vermiyor.</value></data>
-  <data name="ErrCorrelationRootMismatch" xml:space="preserve"><value>İstek artık sevkiyat kaydıyla eşleşmiyor.</value></data>
   <data name="ErrIdempotencyKeyReused" xml:space="preserve"><value>Bu istek farklı değerlerle zaten kullanıldı. Yeni bir işlem başlatın.</value></data>
   <data name="ErrReturnSourceChanged" xml:space="preserve"><value>Sevkiyat, ilk iadesinden bu yana değişti. Sevkiyatı inceleyin; hiçbir şey otomatik olarak düzeltilmedi.</value></data>
   <data name="ErrReturnShipmentRootInvalid" xml:space="preserve"><value>Sevkiyat referans verisi geçersiz. Lütfen destek ekibine başvurun.</value></data>

@@ -101,7 +101,6 @@
   <data name="ErrReturnUomMismatch" xml:space="preserve"><value>计量单位与发运行不一致。</value></data>
   <data name="ErrDuplicateReturnLine" xml:space="preserve"><value>同一发运行出现了多次。</value></data>
   <data name="ErrShipmentNotReturnable" xml:space="preserve"><value>发运单的状态不允许退货。</value></data>
-  <data name="ErrCorrelationRootMismatch" xml:space="preserve"><value>该请求与货运记录已不再一致。</value></data>
   <data name="ErrIdempotencyKeyReused" xml:space="preserve"><value>此请求已使用不同的值提交过。请重新开始操作。</value></data>
   <data name="ErrReturnSourceChanged" xml:space="preserve"><value>自首次退货以来，该发运单已发生变化。请检查发运单；系统未自动调整任何内容。</value></data>
   <data name="ErrReturnShipmentRootInvalid" xml:space="preserve"><value>货运参考数据无效，请联系支持团队。</value></data>

@@ -14,12 +14,13 @@ public sealed class ReturnFormContractTests
     private const string ResxDir = "frontend/Diten.Web/Resources/Views/SupplyChain/Returns";
     private static readonly string[] Languages = ["en", "tr", "fr", "es", "zh", "ar", "ru"];
 
-    // The 21 published Returns codes (shipment-bundle.openapi.yaml /returns operations), one resx key each.
+    // The 20 published Returns codes (shipment-bundle.openapi.yaml /returns operations), one resx key each. MOD-0186 r12
+    // §36 RR-9 (SHIPMENT-BUNDLE 3.6.0): CORRELATION_ROOT_MISMATCH is no longer a Returns code.
     private static readonly string[] ErrorKeys =
     [
         "ErrInvalidRequest", "ErrReturnNotFound", "ErrShipmentNotFound", "ErrShipmentLineNotFound", "ErrInvalidReturnTransition",
         "ErrDispositionRequired", "ErrInvalidReturnQuantity", "ErrReturnQuantityExceeded", "ErrReturnUomMismatch",
-        "ErrDuplicateReturnLine", "ErrShipmentNotReturnable", "ErrCorrelationRootMismatch", "ErrIdempotencyKeyReused",
+        "ErrDuplicateReturnLine", "ErrShipmentNotReturnable", "ErrIdempotencyKeyReused",
         "ErrReturnSourceChanged", "ErrReturnShipmentRootInvalid", "ErrDependencyResponseInvalid", "ErrReturnShipmentRootUnavailable",
         "ErrReferenceStateUnavailable", "ErrDependencyUnavailable", "ErrPersistenceUnavailable", "ErrInternalError"
     ];
@@ -96,18 +97,23 @@ public sealed class ReturnFormContractTests
         Assert.Equal(target, read);
     }
 
-    [Theory] // returns-semantics-v3.0.0.md line 8: Missing/null503; malformed502
-    [InlineData("{\"lifecycleCorrelationId\":\"55555555-5555-4555-8555-555555555555\"}", ReturnRootState.Present)]
-    [InlineData("{\"lifecycleCorrelationId\":\"00000000-0000-0000-0000-000000000000\"}", ReturnRootState.Present)] // nil is not "missing"
-    [InlineData("{\"lifecycleCorrelationId\":null}", ReturnRootState.Unavailable)]
-    [InlineData("{\"lifecycleCorrelationId\":\"\"}", ReturnRootState.Unavailable)]
-    [InlineData("{}", ReturnRootState.Unavailable)]
-    [InlineData("{\"lifecycleCorrelationId\":\"root\"}", ReturnRootState.Invalid)]
-    [InlineData("{\"lifecycleCorrelationId\":7}", ReturnRootState.Invalid)]
-    public void Root_resolution_follows_the_annex(string json, ReturnRootState expected)
+    // MOD-0186 r12 §36 RR-9 / RC-9: no Returns UI file, adapter list or bridge names CORRELATION_ROOT_MISMATCH or its text key.
+    [Fact]
+    public void Rr9_no_returns_ui_file_names_the_correlation_root_code()
     {
-        using var document = JsonDocument.Parse(json);
-        Assert.Equal(expected, ReturnRootResolution.From(document.RootElement).State);
+        var files = new[]
+        {
+            "frontend/Diten.Web/Controllers/SupplyChainReturnsController.cs",
+            "frontend/Diten.Web/wwwroot/assets/js/SupplyChain/Returns/index.js",
+            "frontend/Diten.Web/wwwroot/assets/js/SupplyChain/Returns/index.l10n.js",
+            $"{ViewDir}/_IndexL10n.cshtml"
+        }.Concat(Languages.Select(language => $"{ResxDir}/ReturnsIndex.{language}.resx"));
+        foreach (var file in files)
+        {
+            var text = Read(file);
+            Assert.False(text.Contains("CORRELATION_ROOT_MISMATCH", StringComparison.Ordinal), file);
+            Assert.False(text.Contains("ErrCorrelationRootMismatch", StringComparison.Ordinal), file);
+        }
     }
 
     [Fact]
@@ -266,7 +272,7 @@ public sealed class ReturnFormContractTests
     }
 
     [Fact]
-    public void Mandatory_keys_and_all_twenty_five_error_codes_are_localized()
+    public void Mandatory_keys_and_all_twenty_four_error_codes_are_localized()
     {
         var english = Resx($"{ResxDir}/ReturnsIndex.en.resx");
         foreach (var key in new[] { "ReturnsTitle", "PageDescription", "AddNewReturns", "RmaNumber", "ShipmentId", "ActionsHeader" }.Concat(ErrorKeys))
@@ -274,7 +280,7 @@ public sealed class ReturnFormContractTests
             Assert.True(english.ContainsKey(key), key);
         }
 
-        Assert.Equal(25, english.Keys.Count(key => key.StartsWith("Err", StringComparison.Ordinal)));
+        Assert.Equal(24, english.Keys.Count(key => key.StartsWith("Err", StringComparison.Ordinal)));
         // One identical safe-not-found text for the Return and the Shipment 404 (pack §32.8).
         Assert.Equal(english["ErrReturnNotFound"], english["ErrShipmentNotFound"]);
     }

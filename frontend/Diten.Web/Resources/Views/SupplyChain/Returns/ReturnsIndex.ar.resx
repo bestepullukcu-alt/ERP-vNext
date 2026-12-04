@@ -101,7 +101,6 @@
   <data name="ErrReturnUomMismatch" xml:space="preserve"><value>وحدة القياس لا تطابق سطر الشحنة.</value></data>
   <data name="ErrDuplicateReturnLine" xml:space="preserve"><value>يظهر سطر الشحنة نفسه أكثر من مرة.</value></data>
   <data name="ErrShipmentNotReturnable" xml:space="preserve"><value>حالة الشحنة لا تسمح بالإرجاع.</value></data>
-  <data name="ErrCorrelationRootMismatch" xml:space="preserve"><value>لم يعد الطلب مطابقًا لسجل الشحنة.</value></data>
   <data name="ErrIdempotencyKeyReused" xml:space="preserve"><value>استُخدم هذا الطلب مسبقًا بقيم مختلفة. ابدأ إجراءً جديدًا.</value></data>
   <data name="ErrReturnSourceChanged" xml:space="preserve"><value>تغيّرت الشحنة منذ أول مرتجع لها. راجع الشحنة؛ لم يتم تعديل أي شيء تلقائيًا.</value></data>
   <data name="ErrReturnShipmentRootInvalid" xml:space="preserve"><value>بيانات مرجع الشحنة غير صالحة. يُرجى التواصل مع الدعم.</value></data>
