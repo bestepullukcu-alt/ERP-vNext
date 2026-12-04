@@ -1,0 +1,20 @@
+PROMPT İNCELEME KAYDI v1
+wp: WP-0230-DL12-SDK-ACQUIRE-02
+prompt: WP-0230-DL12-SDK-ACQUIRE-02 v2.0
+prompt-sha256: 6ef07eca376250d672f4d1f77d373703ab5bbbf36a85e55add04301efabbebc7
+kaynak-paketi-sha256: 4c883bb62798193556983ca09a9701ed1a8df35b65a042c33c02ca948e3aa173
+yazar: /root/sdk_pinned_document_transport_author_01; Root packaging
+inceleyen: /root/sdk02_transport_high_review_01
+kontrol sözleşme: eksik — docs/records/decisions/2026-12/pvg-mod0230-vstest-launcher-method-owner-approval-01.md:34-36 ve docs/guides/operations/control-tower-sop.md:1214-1226 maddi yeni kapsamı ayrı karara bağlar; owner02 onayı annexte vardır, fakat kaynak B1 outer960 ve B2 effective proxy şartını sağlamaz.
+kontrol dosyalar: eksik — AGENTS.md:95 Protected Paths ve .antigravity/rules/docs-organization.md kayıt ilkesiyle exact source-only sınır incelendi; normative74 ve manifestler eşleşti; A1 full iki rapor gövdesi eksik O1, canlı dosya/pin ölçümü yapılmadı.
+kontrol ct-onayı: tamam — docs/guides/operations/control-tower-sop.md:1214-1226 ve execution/domains/pharmacovigilance/work-packs/CT-QUEUE.tsv:57 e00 sınırı current-CT annexle ayrıldı; owner02 yalnız kapsam onayı, WP02 PLANNED/future READY; DoR/normal registered0/review commit/GO02/toolacceptance henüz yok, bu kayıt bunları vermiyor.
+kontrol kabul: tamam — execution/domains/pharmacovigilance/module-packs/MOD-0230-case-intake-triage.md:2699 AC-45/E4 ve .antigravity/rules/status-reporting-and-evidence.md:154-168 gereklilikleri korunur; Source05 üç ret guardı/V-F2 OPEN/0çift/0stage, edinim dosya profili SDK/runtime/kabul kanıtı değildir.
+kontrol durma: eksik — docs/guides/operations/control-tower-sop.md:1226 kapsam büyütmeyi yasaklar; exact annex proposal48,54,58-60 ve supervisor3-6,169-172,134-155 kaynak karşılaştırmasında B1/B2 açık; ilk STOP, no retry ve unknown session no resubmit şartı kaldırılmadı.
+kontrol risk: tamam — docs/guides/operations/control-tower-sop.md:605-620,1331-1358 ve scripts/prompt_gate.py:1176-1229 bağımsız HIGH/açık bulgu engelini gerektirir; risk HIGH, actual model/effort unknown/unmeasured; iki açık engelle olumlu dağıtım hükmü verilmedi.
+bulgu: engelleyici · açık · B1 SUPERVISOR12:3-6,169-172,220-224 / START12:1-5,281-287; watchdog öncesi bootstrap ve synchronous spawn için owning entry-to-close960 bağı yok; tam reviewed launcher/deadline çözümü ve yeni pinli inceleme gerekir.
+bulgu: engelleyici · açık · B2 SUPERVISOR12:134-155,195-209 / archived urllib.request.py:766-775,2739-2749; registry HTTPS anahtarı çocuğun handlerında lower olurken mapping.get('https') direct seçebilir; aynı seçim veya unsupported STOP gerekir.
+bulgu: diğer · açık · O1 SUPERVISOR12:22-23,78-79,251-253; A1 özgün262B ve679569B iki rapor gövdesi current ZIPte yok, yalnız metadata pinleri var; full gövdeler ayrı kaynak paketine eklenmeli, A1 yeniden çalıştırılmamalı/değiştirilmemeli.
+kritik-açık: 0
+engelleyici-açık: 2
+karar: UYGUN DEĞİL
+sınır: Bu kayıt normal gate geçişi veya dağıtım/GO/SDK/runtime/kabul izni değildir. Gate/SDK/identity/DNS/network/prepared-source execution yapılmadı. Açık kontroller için tamam uydurulmadı.
