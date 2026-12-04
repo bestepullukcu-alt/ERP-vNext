@@ -1,6 +1,11 @@
 using System.IdentityModel.Tokens.Jwt;
 using System.Security.Cryptography;
+using Diten.AuthService.Application.Common.Interfaces;
 using Diten.AuthService.Application.Features.ServiceIdentityTokens;
+using Diten.AuthService.Application.Features.ServiceIdentityTokens.Commands;
+using Diten.AuthService.Application.Features.ServiceIdentityTokens.Handlers.CommandHandlers;
+using Diten.AuthService.Domain.Entities;
+using Diten.AuthService.Domain.Repositories;
 using Diten.AuthService.Infrastructure.Services;
 using Diten.AuthService.Infrastructure.Settings;
 using Microsoft.Extensions.Options;
@@ -148,6 +153,14 @@ public sealed class ServiceIdentityTokenIssueTests
     [InlineData("Other.Service", "TRUSTED_WORKFLOW_CONSUMER")]
     [InlineData("Other.Service", "TRUSTED_REFERENCE_DATA_CONSUMER")]
     [InlineData("Diten.MDM", "OTHER_AUDIENCE")]
+    // MOD-0033-FU03 DL-1 AC-10: called directly, the issuer refuses every pair outside the closed table.
+    [InlineData("Diten.MDM", "TRUSTED_MDM_REFERENCE_CONSUMER")]
+    [InlineData("Diten.Manufacturing", "TRUSTED_AUDIT_SOURCE_INGEST")]
+    [InlineData("Diten.SupplyChain", "TRUSTED_WORKFLOW_CONSUMER")]
+    [InlineData("Diten.GOAL", "TRUSTED_REFERENCE_DATA_CONSUMER")]
+    [InlineData("Diten.Procurement", "TRUSTED_MDM_REFERENCE_CONSUMER")]
+    [InlineData("diten.manufacturing", "TRUSTED_MDM_REFERENCE_CONSUMER")]
+    [InlineData("Diten.Manufacturing", "trusted_mdm_reference_consumer")]
     public void Issuer_defends_the_first_bounded_pair(string serviceName, string audience)
     {
         using var rsa = RSA.Create(2048);
@@ -173,6 +186,127 @@ public sealed class ServiceIdentityTokenIssueTests
         }), TimeProvider.System);
         Assert.Throws<InvalidOperationException>(() => issuer.Issue(
             Guid.NewGuid(), "Diten.MDM", Guid.NewGuid(), "TRUSTED_AUDIT_SOURCE_INGEST"));
+    }
+
+    // ── MOD-0033-FU03 DL-1 AC-2: registered new clients get one RS256 token for the new audience ───────────────────
+
+    [Theory]
+    [InlineData("svc-manufacturing", "Diten.Manufacturing")]
+    [InlineData("svc-supplychain", "Diten.SupplyChain")]
+    [InlineData("svc-goal", "Diten.GOAL")]
+    public async Task Registered_reference_client_gets_one_rs256_token_naming_the_mdm_receiver(string clientCode, string serviceName)
+    {
+        using var rsa = RSA.Create(2048);
+        var now = DateTimeOffset.UtcNow;
+        var verifier = new ServiceClientCredentialVerifier();
+        var identity = ReferenceClient(verifier, clientCode, serviceName);
+        var tenantA = Guid.NewGuid();
+        var handler = new IssueServiceIdentityTokenHandler(
+            new SingleIdentity(identity), new SingleGrant(tenantA, identity.Id, MdmReference), verifier,
+            RealIssuer(rsa, now), new AcceptingAudit(), new FrozenTimeProvider(now));
+
+        var response = await handler.Handle(
+            new IssueServiceIdentityTokenCommand(clientCode, "reference-secret", tenantA, MdmReference), CancellationToken.None);
+
+        Assert.True(response.IsSuccessful);
+        Assert.Equal(300, response.Data!.ExpiresIn);
+        var jwt = new JwtSecurityTokenHandler().ReadJwtToken(response.Data.AccessToken);
+        Assert.Equal(SecurityAlgorithms.RsaSha256, jwt.Header.Alg);
+        Assert.Equal("service-key-1", jwt.Header.Kid);
+        Assert.Equal(MdmReference, Assert.Single(jwt.Audiences));
+        Assert.Equal(serviceName, jwt.Claims.Single(x => x.Type == "service_name").Value);
+        Assert.Equal(tenantA.ToString("D"), jwt.Claims.Single(x => x.Type == "tenant_id").Value);
+        Assert.Equal(ServiceClientIdentityIds.FromClientCode(clientCode).ToString("D"), jwt.Subject);
+        Assert.Equal("service", jwt.Claims.Single(x => x.Type == "actor_type").Value);
+        Assert.Equal(300,
+            long.Parse(jwt.Claims.Single(x => x.Type == JwtRegisteredClaimNames.Exp).Value)
+            - long.Parse(jwt.Claims.Single(x => x.Type == JwtRegisteredClaimNames.Nbf).Value));
+        Assert.Equal(
+            new[] { "actor_type", "aud", "exp", "iat", "iss", "jti", "nbf", "service_name", "sub", "tenant_id" },
+            jwt.Claims.Select(x => x.Type).OrderBy(x => x, StringComparer.Ordinal).ToArray());
+        Assert.DoesNotContain("reference-secret", response.Data.AccessToken, StringComparison.Ordinal);
+    }
+
+    // AC-10: the handler still maps an issuer refusal to 503 for a new-client pair (the issuer's own defense is above).
+    [Fact]
+    public async Task Issuer_refusal_for_a_reference_client_maps_to_503()
+    {
+        var verifier = new ServiceClientCredentialVerifier();
+        var identity = ReferenceClient(verifier, "svc-manufacturing", "Diten.Manufacturing");
+        var tenantA = Guid.NewGuid();
+        var invalidIssuer = new ServiceIdentityTokenIssuer(Options.Create(new ServiceIdentityTokenIssuerOptions
+        {
+            Issuer = "issuer",
+            ActiveKeyId = "key",
+            ActivePrivateKeyPem = "not-a-pem",
+            TokenLifetimeSeconds = 300
+        }), TimeProvider.System);
+        var handler = new IssueServiceIdentityTokenHandler(
+            new SingleIdentity(identity), new SingleGrant(tenantA, identity.Id, MdmReference), verifier,
+            invalidIssuer, new AcceptingAudit(), TimeProvider.System);
+
+        var response = await handler.Handle(
+            new IssueServiceIdentityTokenCommand("svc-manufacturing", "reference-secret", tenantA, MdmReference), CancellationToken.None);
+
+        Assert.Equal(503, response.StatusCode);
+        Assert.Null(response.Data);
+    }
+
+    [Theory]
+    [InlineData("Diten.Manufacturing")]
+    [InlineData("Diten.SupplyChain")]
+    [InlineData("Diten.GOAL")]
+    public void Issuer_emits_the_new_audience_for_each_reference_client_directly(string serviceName)
+    {
+        using var rsa = RSA.Create(2048);
+        var issued = RealIssuer(rsa, DateTimeOffset.UtcNow).Issue(Guid.NewGuid(), serviceName, Guid.NewGuid(), MdmReference);
+        var jwt = new JwtSecurityTokenHandler().ReadJwtToken(issued.AccessToken);
+
+        Assert.Equal(MdmReference, Assert.Single(jwt.Audiences));
+        Assert.Equal(serviceName, jwt.Claims.Single(x => x.Type == "service_name").Value);
+    }
+
+    private const string MdmReference = "TRUSTED_MDM_REFERENCE_CONSUMER";
+
+    private static ServiceIdentityTokenIssuer RealIssuer(RSA rsa, DateTimeOffset now) =>
+        new(Options.Create(new ServiceIdentityTokenIssuerOptions
+        {
+            Issuer = "https://auth.local",
+            ActiveKeyId = "service-key-1",
+            ActivePrivateKeyPem = rsa.ExportPkcs8PrivateKeyPem(),
+            TokenLifetimeSeconds = 300
+        }), new FrozenTimeProvider(now));
+
+    private static ServiceClientIdentity ReferenceClient(ServiceClientCredentialVerifier verifier, string clientCode, string serviceName) => new()
+    {
+        // The registry creates declared clients under the id derived from the code (FU02 §F); FU08 pins `sub` to it.
+        Id = ServiceClientIdentityIds.FromClientCode(clientCode),
+        ClientCode = clientCode,
+        ServiceName = serviceName,
+        AllowedAudience = MdmReference,
+        ActiveCredentialHash = verifier.Hash("reference-secret"),
+        ActiveCredentialVersion = "v1"
+    };
+
+    private sealed class SingleIdentity(ServiceClientIdentity identity) : IServiceClientIdentityRepository
+    {
+        public Task<ServiceClientIdentity?> GetByClientCodeAsync(string clientCode, CancellationToken ct) =>
+            Task.FromResult(string.Equals(clientCode, identity.ClientCode, StringComparison.Ordinal) ? identity : null);
+    }
+
+    private sealed class SingleGrant(Guid tenantId, Guid identityId, string audience) : IServiceClientTenantGrantRepository
+    {
+        public Task<bool> HasEnabledGrantAsync(Guid requestedTenant, Guid serviceClientIdentityId, string requestedAudience, CancellationToken ct) =>
+            Task.FromResult(requestedTenant == tenantId && serviceClientIdentityId == identityId
+                && string.Equals(requestedAudience, audience, StringComparison.Ordinal));
+    }
+
+    private sealed class AcceptingAudit : IAuthAuditService
+    {
+        public Task WriteEmptyRoleLoginAsync(Guid userId, Guid tenantId, string email, CancellationToken ct = default) => Task.CompletedTask;
+        public Task WriteAsync(string eventName, Guid? userId, Guid tenantId, string metadata, CancellationToken ct = default) => Task.CompletedTask;
+        public Task<bool> WriteOnceAsync(Guid auditId, string eventName, Guid? userId, Guid tenantId, string metadata, CancellationToken ct = default) =>
+            Task.FromResult(true);
     }
 }
 
