@@ -72,4 +72,8 @@
   <data name="ErrorUnknownReference" xml:space="preserve"><value>Поставщик или позиция не найдены.</value></data>
   <data name="ErrorValidationFailed" xml:space="preserve"><value>Отправленные данные неполны или содержат недопустимые значения. Проверьте поля и повторите попытку.</value></data>
   <data name="ErrorSupplierNotTransactable" xml:space="preserve"><value>Для этого поставщика операции в данной компании закрыты. Проверьте его статус в карточке поставщика.</value></data>
+  <data name="RecordNotFoundTitle" xml:space="preserve"><value>Событие RFx не найдено</value></data>
+  <data name="RecordNotFoundMessage" xml:space="preserve"><value>Возможно, запись удалена или относится к другой компании. Вернитесь к списку и откройте запись оттуда.</value></data>
+  <data name="RecordLoadFailedTitle" xml:space="preserve"><value>Не удалось загрузить запись</value></data>
+  <data name="RecordLoadFailedMessage" xml:space="preserve"><value>Сервис ответил не так, как ожидалось. Обновите страницу через некоторое время; если проблема не исчезнет, обратитесь к администратору.</value></data>
 </root>
