@@ -6,7 +6,7 @@ Artifact/ArtifactData aracı bu ortamda yok; kullanıcının verdiği claude.ai 
 
 ## Güncel odak
 
-- **Test:** SDK02 PLANNED. Koşul16 iki bağımsız kapsam incelemesinde KOŞULLU/0ENGEL aldı (DIALOGUE4ORTA,HIGH2ORTA). Root altı bulguyu açık kabul etti; örtüşen başlıklar var. Dar risk/API/aşama ve yalnız ayrı ajan kaynak hazırlığı için tek sahip kararı bekleniyor (bugün,0gün); önceki onaylar geçerli. Source21STOP/D20F1açık,A2/GOyok; kod0/belge6. Kayıt: `docs/records/audits/2026-12/pvg-acl-neg-r5-01/SDK-ACQUISITION-02-LOADER16-SCOPE-RESULTS-CT-01.md`; karar kartı: `docs/records/audits/2026-12/pvg-acl-neg-r5-01/SDK-ACQUISITION-02-LOADER16-OWNER-DECISION-CARD-01.md`.
+- **Test:** SDK02 PLANNED. Kullanıcı «Hazırlık-onayla» ile koşul16 dar risk/API/iki-aşama farkını ve yalnız ayrı ajan kaynak taslağını onayladı. Owner07/method07 kayda bağlandı; altı scope bulgusu teknik olarak açık. Ayrı Source22 hazırlığı sırada; CT doğrulama/kayıt. Source21STOP,A2/GOyok; kod0/belge3. Kayıt: `docs/records/audits/2026-12/pvg-acl-neg-r5-01/SDK-PROTOCOL-SCOPE-OWNER-APPROVAL-07.md`.
 
 - **Belge:** S-86 üreticisinin gerçek require kapısı 0; normal v1.1 prompt kapısı keşif aracının CRLF/Git-LF kaynak hash farkını reddetti. Orijinal Git baytlarıyla dış kopyadan yeni keşif ve üretim araç-sürüm denetimi yapıldı, yöntem bağımsız UYGUN. v1.2 normal kapısı 0; ilk üretici teslimi statik incelemede reddedildi; R1 yalnız aynı PS1 düzeltmesidir. Kayıt: `docs/records/audits/2026-11/pvg-s86-dispatch-01/DOR-UPDATE-02.md`.
 
