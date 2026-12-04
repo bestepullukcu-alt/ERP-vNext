@@ -50,6 +50,13 @@ Sonuç: saklı kök, oluşturma isteğinin Gateway'den gelen korelasyonudur. Son
 | CT-T4 | Tasarım gereği: Returns outbox'ı için yayımcı yok (`ReturnOutboxStore.cs:5`; paket :564, :605, :620, :643, :647). | **Kusur değil — kapandı.** Olay yayımı paketin "Still open" maddesi olarak kalır. |
 | "中文" (MOD-0182 turu) | Tarayıcıda yeniden ölçüldü: bağlantının erişilebilir adı "中文" (görünür metin). İlk turdaki boş ad ölçüm aracından. | **Kusur değil — kapandı.** |
 
+### 4.2 Düzeltmelerin canlı doğrulaması (2026-12-04 19:25, filo MVP-1 hattı `f60f16965`)
+
+- Hat: `02787331f` (İş A, `adc6d29c9`) + `f60f16965` (İş B, MOD-0175 FU-0175-Q5-03 `ae35c0cb6`). Filo sırayla yeniden başlatıldı, tüm servisler ayakta.
+- **CT-T2 kapandı:** Sayfa tüzel kişiliği GMG iken "İade Ekle" penceresi GMG ile açıldı.
+- **CT-T3 kapandı:** Pencerede uygunluk kuralı bir kez yazıyor; yardım metni "Sevkiyat numarası ya da kaynak belge numarasıyla arayın; her sonuçta müşteri ve tarih görünür."
+- **CT-T1 kapandı:** `GET /SupplyChain/Returns/api/23d0dc4a-…/holds` → **200**; satır 1 `holds: [KRN-2026-0007, Open]`, `linesMatched: true`. Ayrıntı sayfasının "Karantina kayıtları" sütununda `KRN-2026-0007 (Açık)` bağlantısı görünüyor. Tur iadesinin teslim alınması gerçekten `SourceDocument` = MOD-0186 / iade kimliği taşıyan bir karantina kaydı açmış (WP-0175-Q5-03 K-10 ayrı teşhis işi gerekmez).
+
 ## 5. Sonuç
 
 **RC-8 karşılandı.** Oluşturma ve üç geçiş gerçek Gateway üzerinden başarılı oldu; saklı kök oluşturma korelasyonu ve sabit kaldı. `X-Client-Correlation-Id` maddesi otomatik testlere dayanır (§3). `ct-kabul-01.md`'deki KOŞULLU kabul bu kayıtla **KABUL** olur. Push ve PR modül sonunda, Beste'nin açık onayıyla yapılır.
