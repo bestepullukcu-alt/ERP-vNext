@@ -6,7 +6,7 @@ Artifact/ArtifactData aracı bu ortamda yok; kullanıcının verdiği claude.ai 
 
 ## Güncel odak
 
-- **Test:** SDK02 PLANNED; owner03 onaylı. Source14 altı belge ayrı yazarda hazırlanıyor;49dosyalı host/primary kanıt korundu, seçili callgraph olumlu fakat transitif IO/pending-close argümanı teknik inceleme bekliyor. Dar evidence02 paralel; yeni GO/Job/derleme/DNS/edinim yok, slot kullanılmadı. Kayıt: `docs/records/audits/2026-12/pvg-acl-neg-r5-01/HOST-METHOD-EVIDENCE-CT-01.md`.
+- **Test:** SDK02 PLANNED; source14 hazırlanıyor. Evidence01+02 primary/compiler kaynakları korundu; somut PowerShell cache kolu için loaded-only/missing→STOP tasarımı incelenecek. Seçili Roslyn yolunda appwrite bulunmadı; sınırlı kaynak/ownership açıkları tam reviewe taşınır. Yeni GO/Job/derleme/DNS/edinim yok, slot kullanılmadı. Kayıt: `docs/records/audits/2026-12/pvg-acl-neg-r5-01/HOST-METHOD-EVIDENCE-CT-02.md`.
 
 - **Belge:** S-86 üreticisinin gerçek require kapısı 0; normal v1.1 prompt kapısı keşif aracının CRLF/Git-LF kaynak hash farkını reddetti. Orijinal Git baytlarıyla dış kopyadan yeni keşif ve üretim araç-sürüm denetimi yapıldı, yöntem bağımsız UYGUN. v1.2 normal kapısı 0; ilk üretici teslimi statik incelemede reddedildi; R1 yalnız aynı PS1 düzeltmesidir. Kayıt: `docs/records/audits/2026-11/pvg-s86-dispatch-01/DOR-UPDATE-02.md`.
 
