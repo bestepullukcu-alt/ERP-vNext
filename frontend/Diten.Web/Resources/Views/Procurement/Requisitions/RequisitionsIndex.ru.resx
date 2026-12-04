@@ -44,4 +44,8 @@
   <data name="ErrorNotFound" xml:space="preserve"><value>Заявка на закупку не найдена.</value></data>
   <data name="ErrorUnknownReference" xml:space="preserve"><value>Позиция заявки на закупку не найдена в основных данных продуктов.</value></data>
   <data name="ErrorValidationFailed" xml:space="preserve"><value>Отправленные данные неполны или содержат недопустимые значения. Проверьте поля и повторите попытку.</value></data>
+  <data name="RecordNotFoundTitle" xml:space="preserve"><value>Заявка на закупку не найдена</value></data>
+  <data name="RecordNotFoundMessage" xml:space="preserve"><value>Возможно, запись удалена или относится к другой компании. Вернитесь к списку и откройте запись оттуда.</value></data>
+  <data name="RecordLoadFailedTitle" xml:space="preserve"><value>Не удалось загрузить запись</value></data>
+  <data name="RecordLoadFailedMessage" xml:space="preserve"><value>Сервис ответил не так, как ожидалось. Обновите страницу через некоторое время; если проблема не исчезнет, обратитесь к администратору.</value></data>
 </root>

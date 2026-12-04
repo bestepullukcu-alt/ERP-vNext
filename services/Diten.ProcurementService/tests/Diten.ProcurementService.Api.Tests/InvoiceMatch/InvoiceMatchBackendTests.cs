@@ -55,7 +55,7 @@ public sealed class InvoiceMatchBackendTests
         public required FakeProductReferenceValidator Products;
 
         public CaptureInvoiceHandler Capture() => new(Invoices, Suppliers, PurchaseOrders, Products);
-        public RunThreeWayMatchHandler Match(FakeMatchTolerancePolicy policy) => new(Invoices, PurchaseOrders, Grns, policy);
+        public RunThreeWayMatchHandler Match(FakeMatchTolerancePolicy policy) => new(Invoices, PurchaseOrders, Grns, policy, new FakeCurrentUserContext("ap-matcher"));
         public ResolveMatchExceptionHandler Resolve() => new(Invoices, new FakeCurrentUserContext());
         public GetInvoiceByIdHandler Get() => new(Invoices);
         public ListInvoicesHandler ListInvoices() => new(Invoices);
@@ -318,6 +318,8 @@ public sealed class InvoiceMatchBackendTests
 
     // ══ 3-WAY MATCH ═══════════════════════════════════════════════════════════════════════════════
 
+    // MOD-0143 DL-6 (D-04; AC-X7): rewritten, not deleted — the invoice of a clean match is now ClearedForPayment while the
+    // outcome (and LastMatchResult) stays Matched. Before DL-6 this test expected the invoice status Matched.
     [Fact]
     public async Task Match_happy_path_is_matched_no_variance()
     {
@@ -336,7 +338,8 @@ public sealed class InvoiceMatchBackendTests
         Assert.Null(outcome.Data.ExceptionId);
 
         var read = await f.Get().Handle(new GetInvoiceByIdQuery(invoiceId), default);
-        Assert.Equal(InvoiceStatus.Matched, read.Data!.Status);
+        Assert.Equal(InvoiceStatus.ClearedForPayment, read.Data!.Status);
+        Assert.Equal(InvoiceMatchResult.Matched, f.InvoiceStore.Single().LastMatchResult);
     }
 
     // ── POLICY-DRIVEN tolerance (ASSUMPTION-P2P-01) — the SAME qty variance flips with the seam (K3) ──
@@ -582,10 +585,12 @@ public sealed class InvoiceMatchBackendTests
         var ids = all.Data.Items.Select(x => x.InvoiceId).ToList();
         Assert.Equal(ids.OrderBy(x => x, StringComparer.Ordinal), ids);
 
-        // Status filter: only the Matched one.
-        var matchedOnly = await f.ListInvoices().Handle(new ListInvoicesQuery(Status: InvoiceStatus.Matched), default);
+        // Status filter: only the matched one — MOD-0143 DL-6 (D-04; AC-X7): a clean match is ClearedForPayment now (rewritten,
+        // not deleted; before DL-6 the filter was Matched), and no invoice is left Matched.
+        var matchedOnly = await f.ListInvoices().Handle(new ListInvoicesQuery(Status: InvoiceStatus.ClearedForPayment), default);
         Assert.Single(matchedOnly.Data!.Items);
         Assert.Equal(matched, matchedOnly.Data.Items[0].InvoiceId);
+        Assert.Empty((await f.ListInvoices().Handle(new ListInvoicesQuery(Status: InvoiceStatus.Matched), default)).Data!.Items);
 
         // Status filter with no hit (control): empty, not error.
         var rejected = await f.ListInvoices().Handle(new ListInvoicesQuery(Status: InvoiceStatus.Rejected), default);

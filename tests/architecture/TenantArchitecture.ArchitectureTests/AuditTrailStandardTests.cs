@@ -88,7 +88,9 @@ public sealed class AuditTrailStandardTests(ITestOutputHelper output)
         ["Diten.PpmService"] = new(Debt: 26, Exceptions: 0, Indirect: 25),
         // measured 2026-11-10 — MOD-0140 DL-3 (BL-501, pack §21): the eight supplier write commands audited through
         // procurement-merkezi-iletim; Create/Update/Delete/BulkDelete Supplier left the debt (35 → 31). SubmitOnboardingCase stays (DL-4).
-        ["Diten.ProcurementService"] = new(Debt: 27, Exceptions: 0),
+        // MOD-0143 DL-6 (2026-12-03; pack §21, Y-2 + R-5 / Q-3): RunThreeWayMatchCommand audited through procurement-merkezi-iletim,
+        // in the match transaction — left the debt (27 → 26).
+        ["Diten.ProcurementService"] = new(Debt: 26, Exceptions: 0),
         ["Diten.SafetyStockService"] = new(Debt: 0, Exceptions: 0),
         // measured 2026-10-21 — WP-A1 (MVP-6, E-2 / BL-501): all 17 write commands audited through supplychain-merkezi-iletim
         // (shared forwarder, written in the command's own transaction), no debt, no exception. CT decision: CT-DECISIONS.md.
@@ -106,6 +108,10 @@ public sealed class AuditTrailStandardTests(ITestOutputHelper output)
         // BL-529 (2026-10-04) — every administrator password reset writes the same user audit row from inside the shared
         // AdminPasswordReset.ResetAsync (in a finally); a handler that calls it is audited through it.
         ("Diten.AuthService", "auth-kullanici-iletimi", "b", "IUserAuditRecorder.RecordAsync/AdminPasswordReset.ResetAsync"),
+        // CT decision A-1 (2026-11-13, WP-0360-FU01-DL1, CT-DECISIONS.md) — MOD-0360-FU01 supplier actor bindings: the three
+        // commands write their attempt row ahead of the business write (create-if-absent), the outcome row in the SAME Mongo
+        // transaction (K2 fail-closed), no update/delete member, read on the binding's own history endpoint. Path c.
+        ("Diten.AuthService", "auth-tedarikci-erisim-gecmisi", "c", "ISupplierAccessAuditWriter.WriteAttemptOnceAsync"),
         ("Diten.MdmService", "mdm-merkezi-iletim", "b", "IAuditableCommand+IAuditMetadataProvider"),
         ("Diten.MdmService", "mdm-kisaltma-gecmisi", "c", "IProductAbbreviationHistoryRepository.AppendIfAbsentAsync"),
         // CT kararı 2026-10-07 (WP-MDM-SETTLE-CAP-01): niyet durum değişikliğiyle aynı yazımda / işlemde, Platform'a iletilir.
