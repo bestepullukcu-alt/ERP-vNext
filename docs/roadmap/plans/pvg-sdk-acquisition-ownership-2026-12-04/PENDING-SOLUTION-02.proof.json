@@ -1,0 +1,512 @@
+{
+  "schema": "PVG-SDK-ACQUISITION-02-PENDING-SOLUTION-02",
+  "utc": "2026-12-04T17:25:13.266168+00:00",
+  "author": "/root/sdk02_pending_ownership_solution_01",
+  "requested_model_effort": "Codex HIGH/inherited",
+  "actual_model_effort": "unknown/unmeasured",
+  "work_package": "WP-0230-DL12-SDK-ACQUIRE-02",
+  "module_slice": "MOD-0230 DL-12",
+  "role": "immutable source-preparation permission proposal revision; no formal review/owner approval/source16/native/runtime/GO",
+  "report": {
+    "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\GOVERNANCE-REVALIDATION-EXECUTION-01\\VT-R5-SDK-ACQUISITION-02-PENDING-SOLUTION-02.md",
+    "bytes": 22040,
+    "sha256": "58b05f9d8de196fff974691257e7aa25de368c019808541161ab99dd1db9414c"
+  },
+  "UTF8_LF_exclusive_creation": true,
+  "revision": {
+    "prior_plan": "PENDING-SOLUTION-01 unchanged",
+    "new_plan": "PENDING-SOLUTION-02",
+    "four_corrections": [
+      {
+        "point": "exact ABI/provenance",
+        "plan_correction": "installed3.13.17 pins, exact conditional header arithmetic, public status helper API selection",
+        "technical_evidence_closed": false
+      },
+      {
+        "point": "CLI config/path0/stdin",
+        "plan_correction": "configure_c_stdio=0 and install_signal_handlers=0; original argv parsed; explicit one conditional visible post-init sys.path.insert(0,empty) compatibility exception; actual host identity separate",
+        "technical_evidence_closed": false
+      },
+      {
+        "point": "CRT buffers/cache/restore/export/terminal",
+        "plan_correction": "fflush(NULL) with explicit wider app-output scope and no-other-output gate; current fd handles restore; no managed Console reuse; retained binary _write; real tool exit separate",
+        "technical_evidence_closed": false
+      },
+      {
+        "point": "inheritance/GIL/finalize",
+        "plan_correction": "all new fd OS handle copies clear/query; selected8 IO cap; one dedicated OS thread, no controller/reader C API, independent hard960 STOP",
+        "technical_evidence_closed": false
+      }
+    ]
+  },
+  "permission_delta": {
+    "CPython_direct_exports": [
+      "Py_IsInitialized",
+      "PyPreConfig_InitPythonConfig",
+      "Py_PreInitializeFromBytesArgs",
+      "PyConfig_InitPythonConfig",
+      "PyConfig_SetBytesArgv",
+      "PyConfig_SetString",
+      "PyConfig_Read",
+      "Py_InitializeFromConfig",
+      "PyConfig_Clear",
+      "PyImport_AddModule",
+      "PyModule_GetDict",
+      "PyRun_StringFlags",
+      "PyErr_Occurred",
+      "PyErr_Clear",
+      "Py_DecRef",
+      "Py_FinalizeEx",
+      "PyStatus_Exception",
+      "PyStatus_IsExit"
+    ],
+    "CRT_direct_exports": [
+      "_pipe",
+      "_dup",
+      "_dup2",
+      "_close",
+      "_read",
+      "_write",
+      "_get_osfhandle",
+      "_setmode",
+      "fflush"
+    ],
+    "kernel32_direct_exports": [
+      "LoadLibraryExW",
+      "GetProcAddress",
+      "GetModuleFileNameW",
+      "GetStdHandle",
+      "SetStdHandle",
+      "GetHandleInformation",
+      "SetHandleInformation"
+    ],
+    "new_helpers_vs01": [
+      "PyStatus_Exception",
+      "PyStatus_IsExit",
+      "fflush"
+    ],
+    "kernel_handle_scope_extension": "Get/SetHandleInformation now covers all new own CRT fd handle copies; no process/Job duplicate",
+    "own_IO_peak_cap": 8,
+    "peak_components": {
+      "saved": 2,
+      "pipe_endpoints": 4,
+      "capture_target_duplicates": 2
+    },
+    "steady_after_original_writer_close": 6,
+    "no_extra_reader_FileStream_SafeHandle_or_own_duplicate": true,
+    "baseline_inherited_stdio_self_guard_and_modules_not_whole_runtime_cap": true,
+    "fflush_selection": "same app-mode UCRT fflush(NULL); no stdin flush; no _flushall/internal FILE-pointer helper/_o_ CRT export",
+    "fflush_extra_scope_and_gate": "all existing output FILE buffers in selected application CRT; no-other-unauthorized-output/file/buffer/writer proof required before call, not proven today",
+    "path_compatibility_exception": "one visible sys.path.insert(0,empty) after init/site before supervisor imports iff actual safe_path=false and isolated=false; record exact before/after; never assign sys.executable/argv/orig_argv/flags",
+    "configuration_deviations": {
+      "configure_c_stdio": 0,
+      "install_signal_handlers": 0,
+      "logical_program_name_and_executable": "pinned installed Python EXE set before init; actual process remains separately guarded PowerShell"
+    },
+    "terminal_contract_changed_from_START15_outer0": true,
+    "terminal_selection": "retained existing BCL self.Kill after complete low-level export; actual nonzero/unknown outer code never rewritten as payload0",
+    "outside_boundaries_remain": [
+      "global/environment/proxy/DNS/cert/ACL/log/policy changes",
+      "process creation/attach/PID/CIM/tree/process-Job duplicate/breakaway",
+      "SDK/native subject/compiler/build/restore/harness",
+      "new helper/temp/cache/output paths",
+      "unlisted direct native API"
+    ]
+  },
+  "ABI_candidate_arithmetic_only": {
+    "assumptions": [
+      "Windows LLP64",
+      "AMD64 pointer8/long4/wchar2",
+      "pack8",
+      "MS_WINDOWS",
+      "GIL-enabled release",
+      "Py_DEBUG and Py_STATS undefined"
+    ],
+    "sizes": {
+      "PyStatus": 32,
+      "PyWideStringList": 16,
+      "PyPreConfig": 44,
+      "PyConfig": 448
+    },
+    "PyStatus_offsets": {
+      "type": 0,
+      "func": 8,
+      "err_msg": 16,
+      "exitcode": 24
+    },
+    "selected_PyConfig_offsets": {
+      "parse_argv": 96,
+      "orig_argv": 104,
+      "argv": 120,
+      "configure_c_stdio": 212,
+      "program_name": 280,
+      "executable": 344,
+      "sys_path_0": 424
+    },
+    "actual_installed_ABI_measured": false,
+    "full_build_condition_provenance_available": false,
+    "SetBytesArgv_argc": "Py_ssize_t per exact v3.13.17 header; rolling docs int is not authority",
+    "SetString_target": "address of actual stable unmanaged config field; no local pointer copy"
+  },
+  "current_inputs_expected_hashes_match": [
+    {
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\GOVERNANCE-REVALIDATION-EXECUTION-01\\VT-R5-SDK-ACQUISITION-02-PENDING-SOLUTION-01.md",
+      "bytes": 16337,
+      "sha256": "fa434a999767b5b96e55862a16d0456441ece0b4b00bcce23f350ce1c79ecd37"
+    },
+    {
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\GOVERNANCE-REVALIDATION-EXECUTION-01\\VT-R5-SDK-ACQUISITION-02-PENDING-SOLUTION-01.proof.json",
+      "bytes": 10216,
+      "sha256": "5cadb57382d674c9289299bb9fbbc0d0099db82e71288e338bb805f74f561735"
+    },
+    {
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\GOVERNANCE-REVALIDATION-EXECUTION-01\\VT-R5-SDK-ACQUISITION-02-EMBEDDING-FEASIBILITY-01.md",
+      "bytes": 16966,
+      "sha256": "caa29507bf0be8a5f79c0dbdd7f5003f9d96e10abde287e074daca2b8fa3f812"
+    },
+    {
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\GOVERNANCE-REVALIDATION-EXECUTION-01\\VT-R5-SDK-ACQUISITION-02-EMBEDDING-FEASIBILITY-01.proof.json",
+      "bytes": 5776,
+      "sha256": "9e6ff9f6df02e7984267c331f4b9c36e7eacb08590e9f712f420592fb9e87e04"
+    }
+  ],
+  "input_baseline_provenance": "plan01 own prior frozen measurement plus Root-provided witness expected pins; this revision verifies current bytes match those immutable references; no claim an additional start-of-turn snapshot was taken",
+  "witness14_files_current_hashes_equal": [
+    {
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\GOVERNANCE-REVALIDATION-EXECUTION-01\\SDK02-EMBEDDING-FEASIBILITY-01\\CPYTHON-INIT-CONFIG.webbody.txt",
+      "bytes": 59840,
+      "sha256": "24481c031409a8af117a929fcf04a8f25faa968c81fa8f3a713d7e74e1681e99"
+    },
+    {
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\GOVERNANCE-REVALIDATION-EXECUTION-01\\SDK02-EMBEDDING-FEASIBILITY-01\\CPYTHON-INIT.webbody.txt",
+      "bytes": 113699,
+      "sha256": "9b69d020f5e9858017bb45b3cff713a1c66c7f53b247bdee30f9190a0f489d33"
+    },
+    {
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\GOVERNANCE-REVALIDATION-EXECUTION-01\\SDK02-EMBEDDING-FEASIBILITY-01\\CPYTHON-INITCONFIG-HEADER-31317.webbody.txt",
+      "bytes": 9598,
+      "sha256": "0279566a263f73ff1c6fd919fee5e39586e35e52c2c9bd9dd5509d4363c1d600"
+    },
+    {
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\GOVERNANCE-REVALIDATION-EXECUTION-01\\SDK02-EMBEDDING-FEASIBILITY-01\\CPYTHON-PYTHONRUN-31317.webbody.txt",
+      "bytes": 59563,
+      "sha256": "8e79a98cf62f2e5aa9a8667420b002babbb5079a3bd1c707ee1bf69f17d0ac11"
+    },
+    {
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\GOVERNANCE-REVALIDATION-EXECUTION-01\\SDK02-EMBEDDING-FEASIBILITY-01\\CPYTHON-VERYHIGH.webbody.txt",
+      "bytes": 23910,
+      "sha256": "6b312ac88a4f18e17316193e5a5e51aba2f6bdc275445d2896f6786ce9faffc0"
+    },
+    {
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\GOVERNANCE-REVALIDATION-EXECUTION-01\\SDK02-EMBEDDING-FEASIBILITY-01\\CRT-DUP.webbody.txt",
+      "bytes": 6059,
+      "sha256": "8c037df4d463d4b7d333912597b49b40dbe56785a163efd7f21b01e089bb9cba"
+    },
+    {
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\GOVERNANCE-REVALIDATION-EXECUTION-01\\SDK02-EMBEDDING-FEASIBILITY-01\\CRT-GET-OSFHANDLE.webbody.txt",
+      "bytes": 4204,
+      "sha256": "be93e3a8650ae3c253bbd055d238892068a4f1dac1b8941dd3a0d3a82cf5b5c2"
+    },
+    {
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\GOVERNANCE-REVALIDATION-EXECUTION-01\\SDK02-EMBEDDING-FEASIBILITY-01\\CRT-GLOBAL-STATE.webbody.txt",
+      "bytes": 5099,
+      "sha256": "02e41e3e4c2fde9a04335f64a128b6b6aaa2018e26f9b8d0d9c51233ba62a9d8"
+    },
+    {
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\GOVERNANCE-REVALIDATION-EXECUTION-01\\SDK02-EMBEDDING-FEASIBILITY-01\\CRT-PIPE.webbody.txt",
+      "bytes": 14518,
+      "sha256": "20eb4b88eeac0a983bd5b88f79d6dc4fff6c613e5a0167b73b38b6af17f74310"
+    },
+    {
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\GOVERNANCE-REVALIDATION-EXECUTION-01\\SDK02-EMBEDDING-FEASIBILITY-01\\CRT-SETMODE.webbody.txt",
+      "bytes": 5729,
+      "sha256": "0282a898bce42a8e960eab1edbb8ecdff50fd9bdbe5f8252a66ed4b278bd6cb1"
+    },
+    {
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\GOVERNANCE-REVALIDATION-EXECUTION-01\\SDK02-EMBEDDING-FEASIBILITY-01\\FETCH-ATTEMPT-01.json",
+      "bytes": 289,
+      "sha256": "d9047691927f1c3f00c238c288fe967a509638b6517ce15f8401ee588bdd50a5"
+    },
+    {
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\GOVERNANCE-REVALIDATION-EXECUTION-01\\SDK02-EMBEDDING-FEASIBILITY-01\\LOCAL-PE-METADATA-01.json",
+      "bytes": 31785,
+      "sha256": "cc5785f0236519433c6249c43d93ef5322bfecc2d4a156e7502575d0d2c5b2c4"
+    },
+    {
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\GOVERNANCE-REVALIDATION-EXECUTION-01\\SDK02-EMBEDDING-FEASIBILITY-01\\PRIMARY-MANIFEST-01.json",
+      "bytes": 5886,
+      "sha256": "f6759d1f62983e9d07fe1ceaa60e4d020d60be0187f548e1c218693b9a58ef30"
+    },
+    {
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\GOVERNANCE-REVALIDATION-EXECUTION-01\\SDK02-EMBEDDING-FEASIBILITY-01\\WEB-TOOL-TRANSCRIPTS-01.txt",
+      "bytes": 1099534,
+      "sha256": "7f803af08c1e3dab9b20bd27976f7e2cf549cb2433f711168bf8edaca72c8b14"
+    }
+  ],
+  "source15_and_review03_current_hashes_equal": [
+    {
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\GOVERNANCE-REVALIDATION-EXECUTION-01\\VT-R5-SDK-ACQUISITION-02-REVIEW-03.zip",
+      "bytes": 11606274,
+      "sha256": "a9c32d931eecfda1c92654f059de83e07f8a095cb6d6d3270e86362513af3a9d"
+    },
+    {
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\GOVERNANCE-REVALIDATION-EXECUTION-01\\VT-R5-SDK-ACQUISITION-02-DIALOGUE-REVIEW-03.md",
+      "bytes": 20969,
+      "sha256": "933637e56ab56601ebdf444360399fc3490de3eed769968aee994f176d3ba3f7"
+    },
+    {
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\GOVERNANCE-REVALIDATION-EXECUTION-01\\VT-R5-SDK-ACQUISITION-02-DIALOGUE-REVIEW-03.proof.json",
+      "bytes": 37829,
+      "sha256": "3d69c9c89a18aa6c5872debcc02c9e41850015bb296c824d2e0f6e7daceac11d"
+    },
+    {
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\GOVERNANCE-REVALIDATION-EXECUTION-01\\VT-R5-SDK-ACQUISITION-02-DIALOGUE-HIGH-RECORD-03.txt",
+      "bytes": 3623,
+      "sha256": "9795720d3c4777c31f74a5c44a91e23894ee71395d914215a76e8a56e6f0e7ab"
+    },
+    {
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\GOVERNANCE-REVALIDATION-EXECUTION-01\\VT-R5-SDK-ACQUISITION-02-SOURCE15-AUTHOR-PENDING-CLARIFICATION-01.md",
+      "bytes": 2822,
+      "sha256": "c1c733bd038edbe764b27777557ead82a438b8e029206e57a787d3ec834dc011"
+    },
+    {
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\GOVERNANCE-REVALIDATION-EXECUTION-01\\VT-R5-SDK-ACQUISITION-02-HOST-INTEROP-15.cs.txt",
+      "bytes": 21240,
+      "sha256": "0cf936e4ece7af5c851d34cf8678b66bedcf4cefb90b79175e76749d708ccdb5"
+    },
+    {
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\GOVERNANCE-REVALIDATION-EXECUTION-01\\VT-R5-SDK-ACQUISITION-02-START-15.ps1.txt",
+      "bytes": 13547,
+      "sha256": "124c70e65c2d147fbff230a5a0ddf2d710118e2128337764b171448df8598f09"
+    },
+    {
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\GOVERNANCE-REVALIDATION-EXECUTION-01\\VT-R5-SDK-ACQUISITION-02-SUPERVISOR-15.py.txt",
+      "bytes": 19530,
+      "sha256": "00f04d16dd19727821423950ead341df1c6ff321687e83d77f5f6c117923ea78"
+    },
+    {
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\GOVERNANCE-REVALIDATION-EXECUTION-01\\VT-R5-SDK-ACQUISITION-02-PAYLOAD-15.py.txt",
+      "bytes": 70798,
+      "sha256": "7e7f71575ddd3fefedc020b19a95e11757b9d88cf8673a1fba078f035f67749e"
+    },
+    {
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\GOVERNANCE-REVALIDATION-EXECUTION-01\\VT-R5-SDK-ACQUISITION-02-SOURCE-NOTE-15.md",
+      "bytes": 15549,
+      "sha256": "ec355ca963978f246d2d252ed0ff0528318268e36aa5e1ab591b8a38196fb38b"
+    },
+    {
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\GOVERNANCE-REVALIDATION-EXECUTION-01\\VT-R5-SDK-ACQUISITION-02-TRANSPORT-PREPARATION-15.json",
+      "bytes": 64199,
+      "sha256": "c95a706adb4b30f50e07c477aac76dba5a2407f51c429d88a1bb555e03c115a0"
+    }
+  ],
+  "old_plan01_evidence15_current_hashes_equal": [
+    {
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\GOVERNANCE-REVALIDATION-EXECUTION-01\\SDK02-PENDING-SOLUTION-01\\DEBUG-KILL-ON-EXIT.webbody.txt",
+      "bytes": 3096,
+      "sha256": "f6f53a48a787a56c7e2573c68237dfa34aa6fb34527af9b444e1e6f0d12264c4"
+    },
+    {
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\GOVERNANCE-REVALIDATION-EXECUTION-01\\SDK02-PENDING-SOLUTION-01\\EXISTING-ASSIGN-JOB.article.txt",
+      "bytes": 6598,
+      "sha256": "de3f3f6a1fb367fb2cb5398267f374dc766d30f34d87849fe747b6fca66ca1cc"
+    },
+    {
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\GOVERNANCE-REVALIDATION-EXECUTION-01\\SDK02-PENDING-SOLUTION-01\\EXISTING-CREATE-JOB.article.txt",
+      "bytes": 4088,
+      "sha256": "7c1c4d6d8035ff10c806d5af11b33fdbcc9d4a3d77f5db8960bbbeb0898d6b74"
+    },
+    {
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\GOVERNANCE-REVALIDATION-EXECUTION-01\\SDK02-PENDING-SOLUTION-01\\EXISTING-CREATE-PROCESS.article.txt",
+      "bytes": 18278,
+      "sha256": "52157f846998c3a66de0186fd85ac92f0f735a9fc511ba30ae194c29b1c53fe6"
+    },
+    {
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\GOVERNANCE-REVALIDATION-EXECUTION-01\\SDK02-PENDING-SOLUTION-01\\EXISTING-JOB-LIMITS.article.txt",
+      "bytes": 12344,
+      "sha256": "e55d544943ddabbf5692039959cd271a8ed6047863dc4b7562d5acbfb9fde7ab"
+    },
+    {
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\GOVERNANCE-REVALIDATION-EXECUTION-01\\SDK02-PENDING-SOLUTION-01\\EXISTING-OBJECT-LIFECYCLE.article.txt",
+      "bytes": 4240,
+      "sha256": "f478b987a197cbc152cdc095be5cbf52b1ba06435299c6d6c2e97248f9fc215b"
+    },
+    {
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\GOVERNANCE-REVALIDATION-EXECUTION-01\\SDK02-PENDING-SOLUTION-01\\EXISTING-TERMINATE-JOB.article.txt",
+      "bytes": 2710,
+      "sha256": "9d6fcd2c89e67a003afc31e0df40f952d2cb56605d8bc06d25c7a193c872eb53"
+    },
+    {
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\GOVERNANCE-REVALIDATION-EXECUTION-01\\SDK02-PENDING-SOLUTION-01\\EXISTING-UPDATE-ATTRIBUTE.article.txt",
+      "bytes": 25015,
+      "sha256": "91eca346aeee5520faf7e5de566c8b70dc969bcfcedf34f443cb3df0e414cf63"
+    },
+    {
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\GOVERNANCE-REVALIDATION-EXECUTION-01\\SDK02-PENDING-SOLUTION-01\\EXIT-PROCESS.webbody.txt",
+      "bytes": 5197,
+      "sha256": "b25718137164a2f4cb49e207f76832fec138223e43b32e508140c31642fa739b"
+    },
+    {
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\GOVERNANCE-REVALIDATION-EXECUTION-01\\SDK02-PENDING-SOLUTION-01\\GET-PROC-ADDRESS.webbody.txt",
+      "bytes": 5792,
+      "sha256": "eec91accf5295303ca9aa50320f64cd8bfa3bec12784cb93ad8080749da8b016"
+    },
+    {
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\GOVERNANCE-REVALIDATION-EXECUTION-01\\SDK02-PENDING-SOLUTION-01\\LOAD-LIBRARY-EX.webbody.txt",
+      "bytes": 25719,
+      "sha256": "269454928091ce116d355776bae84e5054467bcc77e803634514aa232857eaa7"
+    },
+    {
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\GOVERNANCE-REVALIDATION-EXECUTION-01\\SDK02-PENDING-SOLUTION-01\\PRIMARY-MANIFEST-01.json",
+      "bytes": 4486,
+      "sha256": "4411aed75035bad623a56b2fc3b9000f7715b778e57df7e6fb86be6d50265b25"
+    },
+    {
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\GOVERNANCE-REVALIDATION-EXECUTION-01\\SDK02-PENDING-SOLUTION-01\\STATIC-INSPECTION-01.json",
+      "bytes": 5345,
+      "sha256": "46c264243391410cd71675984b588c1ceb5b87e1dcab2ed9581ea1b5d1535de0"
+    },
+    {
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\GOVERNANCE-REVALIDATION-EXECUTION-01\\SDK02-PENDING-SOLUTION-01\\TERMINATE-PROCESS.webbody.txt",
+      "bytes": 4555,
+      "sha256": "95b2fcdae2bd564b804149523a67c9f31d994f14327226b28af1406a6d3fad04"
+    },
+    {
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\GOVERNANCE-REVALIDATION-EXECUTION-01\\SDK02-PENDING-SOLUTION-01\\WEB-BODIES-PROVENANCE-01.json",
+      "bytes": 2286,
+      "sha256": "5efc1303f7a2a10e74dcd550d3f2cdbb8d02822dff635b2c9d9691878c4924b6"
+    }
+  ],
+  "primary_full_numbered_body_coverage": [
+    {
+      "file": "CPYTHON-INIT-CONFIG.webbody.txt",
+      "lines": 1366,
+      "full_contiguous_numbered_lines": true
+    },
+    {
+      "file": "CPYTHON-INIT.webbody.txt",
+      "lines": 1561,
+      "full_contiguous_numbered_lines": true
+    },
+    {
+      "file": "CPYTHON-VERYHIGH.webbody.txt",
+      "lines": 314,
+      "full_contiguous_numbered_lines": true
+    },
+    {
+      "file": "CRT-PIPE.webbody.txt",
+      "lines": 356,
+      "full_contiguous_numbered_lines": true
+    },
+    {
+      "file": "CRT-GET-OSFHANDLE.webbody.txt",
+      "lines": 108,
+      "full_contiguous_numbered_lines": true
+    },
+    {
+      "file": "CRT-SETMODE.webbody.txt",
+      "lines": 161,
+      "full_contiguous_numbered_lines": true
+    },
+    {
+      "file": "CRT-DUP.webbody.txt",
+      "lines": 166,
+      "full_contiguous_numbered_lines": true
+    },
+    {
+      "file": "CPYTHON-INITCONFIG-HEADER-31317.webbody.txt",
+      "lines": 255,
+      "full_contiguous_numbered_lines": true
+    },
+    {
+      "file": "CPYTHON-PYTHONRUN-31317.webbody.txt",
+      "lines": 1698,
+      "full_contiguous_numbered_lines": true
+    },
+    {
+      "file": "CRT-GLOBAL-STATE.webbody.txt",
+      "lines": 112,
+      "full_contiguous_numbered_lines": true
+    }
+  ],
+  "selected_primary_semantic_reads": {
+    "CPYTHON-INITCONFIG-HEADER-31317": "full L0-L254",
+    "CRT-DUP": "full L0-L165",
+    "CRT-GET-OSFHANDLE": "full L0-L107",
+    "CRT-PIPE": "full L0-L355",
+    "CRT-SETMODE": "full L0-L160",
+    "CRT-GLOBAL-STATE": "L32-L47 and surrounding full document read",
+    "CPYTHON-INIT-CONFIG": [
+      "L270-L346",
+      "L370-L480",
+      "L560-L580",
+      "L700-L727",
+      "L830-L855",
+      "L887-L915",
+      "L1200-L1276"
+    ],
+    "CPYTHON-INIT": [
+      "L275-L310",
+      "L550-L590",
+      "L887-L900"
+    ],
+    "CPYTHON-VERYHIGH": [
+      "L21-L32",
+      "L84-L96"
+    ],
+    "CPYTHON-PYTHONRUN-31317": [
+      "L1182-L1224"
+    ]
+  },
+  "witness_PE_role": "11 supplied metadata records parsed; no new installed binary read or native load;16/8 existing named-export presence is not18/9 validation",
+  "source15_F1_closed": false,
+  "source15_formal03_preserved": {
+    "verdict": "UYGUN DEĞİL",
+    "critical": 0,
+    "blocking": 1,
+    "other": 4
+  },
+  "source16_created": false,
+  "before_freeze": [
+    "full exact3.13.17 selected header/build options/cdecl/by-value layout signatures",
+    "new public helper and fflush export/ABI contracts",
+    "exact main/getpath/site/stdio implementation relation to chosen config/path0 exception",
+    "same app-mode CRT/flush state and quiescence design, success-only inheritance/current-handle restore/EOF/cap proof",
+    "closed finite installed host-native dependency manifest and terminal BCL code/semantics binding"
+  ],
+  "before_GO": [
+    "two independent exact-source reviews and source pin freeze",
+    "F2 Add-Type startup/cache plus CPython import/site/extension helper/temp/cache/output closure",
+    "transitive no-child and genuine chosen-context environment/identity/proxy/dependency loaded-image closure",
+    "raw capture/runtime ABI/deadline and actual terminal/EOF/tool acceptance evidence contracts",
+    "normal registered gate/DoR/exact adoption/separate immutable Root GO"
+  ],
+  "actual_terminal_adoption_requirements": [
+    "full actual tool stdout/stderr byte/hash and two EOF",
+    "one complete bound outer candidate envelope and inner payload0/post-preservation receipt",
+    "finalize0, actual fd cleanup/restore and exact source/GO pins",
+    "real actual session/process ended status and unmodified actual outer code",
+    "terminal observation within outer960 without timeout/cancel/interrupt; unknown or ambiguous normal-selfKill versus hardSTOP means UNKNOWN_STOP",
+    "no inference self terminal requested equals observed self exit; no adoption from missing code/EOF/time/raw"
+  ],
+  "execution_limits": {
+    "new_internet_queries_or_fetches": 0,
+    "new_installed_binary_metadata_reads": 0,
+    "prepared_or_embedded_target_run": false,
+    "AddType_compile_assembly_native_dotnet_SDK_DNS_Git": false,
+    "R_W_old_evidence_or_GO_written": false,
+    "A2_created_or_slot_consumed": false,
+    "new_files": [
+      "VT-R5-SDK-ACQUISITION-02-PENDING-SOLUTION-02.md",
+      "VT-R5-SDK-ACQUISITION-02-PENDING-SOLUTION-02.proof.json"
+    ]
+  },
+  "limitations": [
+    "all four point corrections are plan-level choices; technical gates remain open",
+    "same app-mode/no-other-output writer state not proven",
+    "rolling docs do not establish exact installed build equivalence",
+    "full transitive no-child/no-IO/GIL/finalize/runtime/capture/terminal evidence absent",
+    "no live Git/HEAD/worktree state measurement",
+    "no formal scope review performed; Root manages S94/exact packet/two reviews/owner decision"
+  ]
+}

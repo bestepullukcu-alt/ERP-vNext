@@ -6,7 +6,7 @@ Artifact/ArtifactData aracı bu ortamda yok; kullanıcının verdiği claude.ai 
 
 ## Güncel odak
 
-- **Test:** SDK02 PLANNED; source15 formal03 HOLD/F1open ve own-record check1 korunur. Ayrı çözüm ajanı embeddedCPython plan01 önerdi; ayrı primary/static fizibilite3.13.17/16CPython+8CRT export varlığını ölçtü,4somut config/ABI/stdio/lifetime düzeltmesi buldu. Aynı yazar plan02 hazırlıyor; yeni scope/formalreview/GO yok, slotunused/A2yok. Son ek code0/belge7. Kayıt: `docs/records/audits/2026-12/pvg-acl-neg-r5-01/SDK-ACQUISITION-02-EMBEDDING-EVIDENCE-CT-01.md`.
+- **Test:** SDK02 PLANNED; Source15 HOLD/F1open/check1. Ayrı yazarın embeddedCPython kaynak-hazırlama plan02si58b05f9d…9414c sabit:18/9/7directAPI, config/path0/ownstdio8/terminal farkları açık. ABI/IO/no-child/terminal teknik kanıtları before-freeze/GO; yeni izin henüz yok. Current exact S94/two scope reviews hazırlanıyor; source16/normalgate/GO yok, slotunused/A2yok. Son ek code0/belge5. Kayıt: `docs/records/audits/2026-12/pvg-acl-neg-r5-01/SDK-ACQUISITION-02-EMBEDDING-PROPOSAL-CT-02.md`.
 
 - **Belge:** S-86 üreticisinin gerçek require kapısı 0; normal v1.1 prompt kapısı keşif aracının CRLF/Git-LF kaynak hash farkını reddetti. Orijinal Git baytlarıyla dış kopyadan yeni keşif ve üretim araç-sürüm denetimi yapıldı, yöntem bağımsız UYGUN. v1.2 normal kapısı 0; ilk üretici teslimi statik incelemede reddedildi; R1 yalnız aynı PS1 düzeltmesidir. Kayıt: `docs/records/audits/2026-11/pvg-s86-dispatch-01/DOR-UPDATE-02.md`.
 
