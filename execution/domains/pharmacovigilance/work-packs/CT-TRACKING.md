@@ -6,7 +6,7 @@ Artifact/ArtifactData aracı bu ortamda yok; kullanıcının verdiği claude.ai 
 
 ## Güncel odak
 
-- **Test:** SDK02 PLANNED; owner06 A/B/C kayıtlı. Source18 ayrı ajan hazırlıyor. Provider07 normative actualexit/settled247 ve tamreturnedframe sınırını destekledi; Root18pin doğruladı. BF4 deployedclock→hostQPC/suspend epsilon<1000ms bağı eksik, UNKNOWN_STOP; istemciversiyonu runtimekanıtı değil. Handler/ABI/FILE/IO/exactsource kapıları açık, A2/GO02yok. Son ek code0/belge4. Kayıt: `docs/records/audits/2026-12/pvg-acl-neg-r5-01/SDK-ACQUISITION-02-PROVIDER-CLOCK-CT-07.md`.
+- **Test:** SDK02 PLANNED; owner06 A/B/C kayıtlı. Handler08 seçili80stdlib/tekfaulthandlerbody kanıtlandı;09 aynıWindowsQPC Rootbracket yöntemi ekonaysız uygundur. Root ordinaryPS capability0/F10000000/aynıhostfamily pinleri doğrulandı; actualattemptbracket değil. Source18 typedprotocol ve finitegölgelemeprofili ayrıajanda tamamlanıyor; exactsource/gate kapıları açık,A2/GO02yok. Son ek code0/belge5. Kayıt: `docs/records/audits/2026-12/pvg-acl-neg-r5-01/SDK-ACQUISITION-02-HANDLER08-QPC09-CT-01.md`.
 
 - **Belge:** S-86 üreticisinin gerçek require kapısı 0; normal v1.1 prompt kapısı keşif aracının CRLF/Git-LF kaynak hash farkını reddetti. Orijinal Git baytlarıyla dış kopyadan yeni keşif ve üretim araç-sürüm denetimi yapıldı, yöntem bağımsız UYGUN. v1.2 normal kapısı 0; ilk üretici teslimi statik incelemede reddedildi; R1 yalnız aynı PS1 düzeltmesidir. Kayıt: `docs/records/audits/2026-11/pvg-s86-dispatch-01/DOR-UPDATE-02.md`.
 
