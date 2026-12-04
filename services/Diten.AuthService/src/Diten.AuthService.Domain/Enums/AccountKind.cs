@@ -23,5 +23,13 @@ public enum AccountKind
     Human = 1,
 
     /// <summary>A non-person (integration / service) account.</summary>
-    Service = 2
+    Service = 2,
+
+    /// <summary>
+    /// MOD-0360-FU01 (owner decision SQ-1, 2026-11-13) — a SUPPLIER person's account in this tenant: someone outside the
+    /// company who acts for a supplier through a supplier actor binding. A property of the ACCOUNT, not of its bindings:
+    /// removing the last binding does not turn it into a tenant user. Set only by the supplier binding create command
+    /// when it opens the account; it holds no tenant role (AssignRole refuses it).
+    /// </summary>
+    Supplier = 3
 }

@@ -23,6 +23,9 @@ public static class MongoDbIndexConfigurations
     /// <summary>FIX2's sparse index (held every user: the field is written as null). No longer created; to be removed later.</summary>
     public const string RetiredSparsePasswordResetTokenHashIndexName = "ix_users_password_reset_token_hash";
 
+    /// <summary>MOD-0360-FU01 (S-3) — <c>authAuditLogs</c> by tenant + entity type + entity id + time.</summary>
+    public const string AuditEntityIndexName = "ix_auth_audit_tenant_entity";
+
     public static async Task EnsureIndexesAsync(IMongoDatabase database)
     {
         // Users
@@ -86,7 +89,14 @@ public static class MongoDbIndexConfigurations
             new CreateIndexModel<AuthAuditLog>(
                 Builders<AuthAuditLog>.IndexKeys.Ascending(x => x.TenantId).Ascending(x => x.OccurredAt)),
             new CreateIndexModel<AuthAuditLog>(
-                Builders<AuthAuditLog>.IndexKeys.Ascending(x => x.EventName).Ascending(x => x.OccurredAt))
+                Builders<AuthAuditLog>.IndexKeys.Ascending(x => x.EventName).Ascending(x => x.OccurredAt)),
+            // MOD-0360-FU01 (owner decision S-3, as accepted 2026-11-14) — a record's own trail: the rows about ONE entity
+            // of a tenant, in order. EntityType / EntityId are written by the supplier access audit writer's own row type
+            // (AuthAuditLog itself is unchanged), so the two keys are named, not selected from the entity.
+            new CreateIndexModel<AuthAuditLog>(
+                Builders<AuthAuditLog>.IndexKeys
+                    .Ascending(x => x.TenantId).Ascending("EntityType").Ascending("EntityId").Ascending(x => x.OccurredAt),
+                new CreateIndexOptions { Name = AuditEntityIndexName })
         });
 
         var mfaCol = database.GetCollection<MfaChallenge>("mfaChallenges");
@@ -124,6 +134,44 @@ public static class MongoDbIndexConfigurations
         });
 
         await EnsureServiceIdentityIndexesAsync(database);
+        await EnsureSupplierActorBindingIndexesAsync(database);
+    }
+
+    /// <summary>MOD-0360-FU01 (D5) — at most ONE active binding per tenant + legal entity + user. Partial: a revoked
+    /// (soft-deleted) binding no longer holds the key, so the same person can be bound again later.</summary>
+    public const string SupplierBindingActiveIndexName = "ux_supplier_binding_tenant_le_user_active";
+
+    /// <summary>MOD-0360-FU01 — a person's bindings in the tenant (sign-in and refresh read them).</summary>
+    public const string SupplierBindingUserIndexName = "ix_supplier_binding_tenant_user";
+
+    /// <summary>MOD-0360-FU01 — the bindings that store a given canonical code (drift query, code correction).</summary>
+    public const string SupplierBindingCodeIndexName = "ix_supplier_binding_tenant_code";
+
+    public static async Task EnsureSupplierActorBindingIndexesAsync(IMongoDatabase database)
+    {
+        var bindings = database.GetCollection<SupplierActorBinding>(SupplierActorBindingRepository.CollectionName);
+        await bindings.Indexes.CreateManyAsync(new[]
+        {
+            new CreateIndexModel<SupplierActorBinding>(
+                Builders<SupplierActorBinding>.IndexKeys
+                    .Ascending(x => x.TenantId).Ascending(x => x.LegalEntityId).Ascending(x => x.UserId),
+                new CreateIndexOptions<SupplierActorBinding>
+                {
+                    Unique = true,
+                    Name = SupplierBindingActiveIndexName,
+                    PartialFilterExpression = Builders<SupplierActorBinding>.Filter.And(
+                        Builders<SupplierActorBinding>.Filter.Eq(x => x.Status, Diten.AuthService.Domain.Enums.SupplierActorBindingStatus.Active),
+                        Builders<SupplierActorBinding>.Filter.Eq(x => x.IsDeleted, false))
+                }),
+            new CreateIndexModel<SupplierActorBinding>(
+                Builders<SupplierActorBinding>.IndexKeys
+                    .Ascending(x => x.TenantId).Ascending(x => x.UserId).Ascending(x => x.Status),
+                new CreateIndexOptions { Name = SupplierBindingUserIndexName }),
+            new CreateIndexModel<SupplierActorBinding>(
+                Builders<SupplierActorBinding>.IndexKeys
+                    .Ascending(x => x.TenantId).Ascending(x => x.SupplierCode),
+                new CreateIndexOptions { Name = SupplierBindingCodeIndexName })
+        });
     }
 
     public static async Task EnsurePermissionOnboardingIndexesAsync(IMongoDatabase database)

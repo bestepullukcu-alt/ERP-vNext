@@ -324,6 +324,13 @@ public static class AccountKindAcceptance
         /// </summary>
         protected virtual IReadOnlyDictionary<string, string?> AdditionalEnvironment { get; } = new Dictionary<string, string?>();
 
+        /// <summary>
+        /// MOD-0360-FU01 — additive, test-only: true starts the test-owned mongod as a single-node REPLICA SET, which a
+        /// host whose endpoints write in a Mongo transaction needs (a standalone mongod refuses transactions). False —
+        /// a standalone mongod, as before — for every host that does not ask.
+        /// </summary>
+        protected virtual bool UseSingleNodeReplicaSet => false;
+
         /// <summary>BL-529 — the test-owned internal API key of a non-Development host (null on a Development host).</summary>
         public string? InternalApiKey { get; private set; }
 
@@ -421,6 +428,11 @@ public static class AccountKindAcceptance
                     if (mongoDataDirectory is not null)
                     {
                         runnerOptions.DataDirectory = mongoDataDirectory;
+                    }
+
+                    if (UseSingleNodeReplicaSet)
+                    {
+                        runnerOptions.UseSingleNodeReplicaSet = true; // MOD-0360-FU01 — transactions need a replica set
                     }
 
                     _runner = MongoRunner.Run(runnerOptions);

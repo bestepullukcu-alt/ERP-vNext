@@ -7,6 +7,8 @@ shell: tenant
 golden_reference: slim
 entity_base: EntityBase
 status: ready-for-dev
+approval_status: pending
+revision: "r1b (2026-12-02) — Revizyon 1b: bağımsız inceleme bulguları F-1…F-6 kapatıldı (docs/records/reviews/MOD-0184/2026-12-02-d38f5bd7.md; kapanış tablosu §33.8): §32.1 SupplyChain portu 5061 → 5066 (AGENTS.md §3; belge düzeltmesi, test dışı), Test A önce / sonra koleksiyon okuması ve birleşim taraması, M-04 sınır notu, §31 açık boşluk 1 güncel, eski draft kapısına §29 notu ve §16 atfı, DL-3 sınır notu, §33.6 Audited Events notu. Kod, sözleşme, iş kuralı, izin ve sahiplik yolu değişmez. · r1 (2026-12-02) — Revizyon 1, dar; yeni dilim yalnız test (r1b'nin §32.1 belge düzeltmesi bunun dışındadır): yeni Teslim dilimleri tablosu (DL-1 çekirdek, DL-2 ekran ve kendi kaydı, DL-3 yalnız test) ve yeni §33 — taşıyıcı için olay üretilmediğini gerçek MongoDB'de ölçen test ve manifest testleri M-01…M-08 ayrı ayrı, M-02 / M-03 iki yönlü tamlık; §16 üçüncü satırın PARTIAL durumu ve §31 açık boşluk 2 için kapanış yolu. İş kuralı, sözleşme, sahiplik yolu, manifest, izin sabiti ve üretim kodu değişmez. Paketin ilk sürüme bağlı onayına gider (CT-APR-02 bağımsız inceleme, CT-APR-01 onay satırı); onay satırı Revizyon 1 öncesi gövdeyi (LF sha256 aa62c338…) de ilk kez kapsar; kod izni vermez."
 status_note: "Bounded backend E4 remains CT-accepted under sections 29-30 and ready-for-dev; tenant UI scope owner-approved 2026-10-04 (section 32), UI DEV released to R-4a, independent UI VER open."
 owner: supply-chain-execution / control-tower
 branch: feature/mvp6-logistics
@@ -22,6 +24,21 @@ form_field_count: 4
 >
 > **Execution gate:** `status: draft`; this document defines a prospective backend/contract initial slice only.
 > Runtime implementation is forbidden until a separate owner approval changes the pack to `approved` or `ready-for-dev`.
+> **(Tarihsel; §29 ile yerini aldı** — yürürlükteki durum ön madde `status: ready-for-dev` ve §29–§30'dur; Revizyon 1b, F-4.)
+
+> **Revizyon 1b (2026-12-02, taslak) — inceleme düzeltmesi.** Kaynak: bağımsız inceleme `docs/records/reviews/MOD-0184/2026-12-02-d38f5bd7.md` (hedef sha256 `d38f5bd7…`, KOŞULLU, F-1…F-6) ve CT kararları (2026-12-02). Değişen yalnız bu dosyadır: §32.1 portu 5061 → 5066 (AGENTS.md §3: SupplyChain 5066, 5061 CRM'dir), §33.2 Test A ölçümü (koleksiyon adları önce ve sonra), §33.3 M-04 notu, §31 açık boşluk 1, üstteki eski draft kapısı ve §16 atfı, DL-3 satırı ve §33.6. Port düzeltmesi bir belge düzeltmesidir; Revizyon 1'in "yalnız test" niteliği yalnız DL-3 dilimi içindir. Kod, sözleşme, iş kuralı, izin sabiti, manifest ve sahiplik yolu değişmez; kod izni vermez. Kapanış tablosu: §33.8.
+
+> **Revizyon 1 (2026-12-02, taslak) — test eksiği (yeni dilim yalnız test; §32.1 port düzeltmesi Revizyon 1b'dedir).** Kaynak: WMS CT oturumunun isteği (2026-12-02), kanıt denetimi `docs/records/audits/2026-10/mvp6-pack16-evidence-audit-01/REPORT.md` (MOD-0184 #3 "no carrier event": hiçbir test ileri sürmüyor, PARTIAL) ve §31 açık boşluk 2 (M-02 / M-03 iki yönlü testler yazılmadı). Kod `git show origin/main:` ile okundu (origin/main `170cc09a2`). Bu revizyon yeni bir dilim açar: **DL-3, yalnız test** (§33). Üretim kodu, sözleşme (`SHIPMENT-BUNDLE`), manifest sağlayıcısı, izin sabitleri, iş kuralı ve sahiplik yolu değişmez; DL-3 yalnız iki var olan test dosyasına yazar (§33.6). Paketin dilim tablosu yoktu; `## Teslim dilimleri` eklendi: DL-1 ve DL-2 yalnız var olan kapsamı adlandırır (§§1–30 arka uç çekirdeği; §31 ve §32 ekran ve kendi kaydı), yeni kapsam değildir. Paketin `execution/approvals/approvals.tsv`'de satırı yoktur (ölçüldü 2026-12-02): bu revizyonun onay satırı paketin ilk sürüme bağlı onayıdır ve Revizyon 1 öncesi gövdeyi (LF sha256 `aa62c3386c3bde05535b14159b7fc33e0f48301bd25c768d416ed65377d92dee`) de ilk kez kapsar; bağımsız inceleme bu gövdeyi ya tam okur ya da okumadığını yazar. Önerilen onay satırı: yazan `bestepullukcu-alt`, onaylayan `GMG-ERP` (Ali), risk `HIGH` (AÇ-1, §33.7). Kimlik ön kontrolü 2026-12-02: `verify_module_id.py --check-id MOD-0184` OK. Bu revizyon kod izni vermez.
+
+## Teslim dilimleri
+
+| dilim | ad | kapsadığı bölümler | gerekli kanıt seviyesi | plan yetenek kimliği | plan MVP |
+|---|---|---|---|---|---|
+| DL-1 | Çekirdek: sınırlı arka uç taşıyıcı dilimi (üç SHIPMENT-BUNDLE işlemi; Active / Suspended / Retired yaşam döngüsü; tekrar; tek işlemde yazma ve denetim) — CT kabulü §29–§30 | Module Summary, Ownership and Boundaries, Owned Objects, Entity Fields, Repo Scope, Protected Paths, Dependencies, Runtime Constraints, Layout & Shell Contract, Backend File Convention, Frontend File Contract, Validation Rules, Failure Path to Verify, Authorization Convention, Gateway / API Routing Decision, Acceptance Criteria, Test Expectations, Ready-for-dev Checklist, Implementation Notes, Follow-up Items, Frozen Carrier parity — measured 2026-09-16 / PREP v1.0, ASSUMPTION / GAP decisions for owner approval, Exact prospective ownership and shared composition request, Acceptance and failure matrix (future DEV; gated by §22), Phase 1.5 — proposed architectural approval table, Definition of Ready / dispatch disposition, Preparation artifacts / approval scope, Runtime gate review v1.0 — current disposition, Effective owner approval and DEV release — 2026-09-17, Bounded CT acceptance — 2026-09-18 | E4 | plan kimliği yok | plan satırı yok |
+| DL-2 | Kiracı ekranı (MVP6-CARRIER-UI-SCOPE-01, GoldenReferenceSlim) ve kendi kaydı (manifest); DL-1'e dayanır | Self-registration, Tenant UI scope — MVP6-CARRIER-UI-SCOPE-01 (approved 2026-10-04) | E4 | plan kimliği yok | plan satırı yok |
+| DL-3 | Yalnız test (Revizyon 1): taşıyıcı için olay üretilmediğinin gerçek MongoDB'de ölçümü ve manifest testleri M-01…M-08; DL-1 ve DL-2'ye dayanır. Sınır (Revizyon 1b, F-5): DL-3 yalnız §33'ün test eklemelerini kapsar; listelenen Acceptance Criteria, Test Expectations ve Self-registration bölümleri DL-1 / DL-2'de sahiplidir, DL-3 onlara yalnız §33.4 kabul kaydını ve §33.3 testlerini ekler | Olay yokluğu ve manifest tamlık testleri (Revizyon 1), Acceptance Criteria, Test Expectations, Self-registration | E4 | plan kimliği yok | plan satırı yok |
+
+Tablo Revizyon 1'de eklendi (module-pack-standard §6 satır 22, §16). DL-1 ve DL-2 yalnız önceki metnin kapsadığını adlandırır; hiçbir kural, AC, sahiplik yolu ya da karar değişmez. DL-1 / DL-2 bölünmesi yazarın okumasıdır ve bağımsız incelemenin teyidine bırakılır (AÇ-3). Kanıt seviyeleri: DL-1 sınırlı E4 kabulüne (§29–§30) bağlıdır; DL-2 durum değiştiren bir ekrandır (E4); DL-3 yazma yolunu gerçek MongoDB'de ölçtüğü için E4'tür. Plan sütunları: modülün plan satırı yazar oturumuna verilmedi (plan dosyası depoda değil); değer uydurulmadı.
 
 ## 1. Module Summary
 
@@ -115,9 +132,9 @@ Desired family is the frozen `SHIPMENT-BUNDLE` carrier surface. Only `integratio
 
 ## 16. Acceptance Criteria
 
-- [ ] Runtime remains absent while status is `draft`. — **⊘ SUPERSEDED** (pack :391 supersedes draft-status statements; `docs/records/audits/2026-10/mvp6-pack16-evidence-audit-01/REPORT.md`)
+- [ ] Runtime remains absent while status is `draft`. — **⊘ SUPERSEDED** (§29 supersedes draft-status statements; `docs/records/audits/2026-10/mvp6-pack16-evidence-audit-01/REPORT.md`)
 - [x] Future implementation matches all Carrier schemas, examples, headers and deterministic errors in v1. — **✅ MET** (examples + live answers incl. deterministic errors validate (`CarrierContractTests.Live_responses_match_the_frozen_contract`); headers `OrderedHeaderBodyAndReplayValidation` — 2026-10-19; `docs/records/audits/2026-10/mvp6-pack16-evidence-audit-01/REPORT.md`)
-- [ ] Carrier status and idempotency tests prove no duplicate write/audit; no Carrier event is invented (the frozen event enum excludes Carrier). — **⚠ PARTIAL** (idempotency MET (`CarrierContractTests.*Replay*`, `AfterCommitFailure…`); "no event" asserted by no test; `docs/records/audits/2026-10/mvp6-pack16-evidence-audit-01/REPORT.md`)
+- [ ] Carrier status and idempotency tests prove no duplicate write/audit; no Carrier event is invented (the frozen event enum excludes Carrier). — **⚠ PARTIAL** (idempotency MET (`CarrierContractTests.*Replay*`, `AfterCommitFailure…`); "no event" asserted by no test; `docs/records/audits/2026-10/mvp6-pack16-evidence-audit-01/REPORT.md`) **Revizyon 1:** kapanış yolu DL-3'tür (§33.2, AC-CR01); satır, AC-CR01'in kabul kaydı olmadan PARTIAL kalır.
 - [x] Cross-tenant/cross-LE access returns 404. — **✅ MET** (`CarrierContractTests.TwoByTwoScopes…`, `OrderedHeaderBodyAndReplayValidation`; `docs/records/audits/2026-10/mvp6-pack16-evidence-audit-01/REPORT.md`)
 - [x] MOD-0185 consumes carrier by contract/reference without internal database/type sharing. — **✅ MET** (`LoadReferenceTests.*`; Q151-02 and G5 runs (load 201 with this carrier); `docs/records/audits/2026-10/mvp6-pack16-evidence-audit-01/REPORT.md`)
 
@@ -477,8 +494,8 @@ The provider, its `AddSingleton<IModuleManifestProvider, …>` line and its navi
 
 ### Open gaps (carried, not solved)
 
-1. The Carrier v2 UI source is not archived in the repository (VER `docs/records/audits/2026-09/mvp6-carrier-ui-ver-01/`, Index `da254157…`); the view-route set is proven only after integration.
-2. The candidate's both-direction completeness tests are not yet written (M-02/M-03).
+1. The Carrier v2 UI source is not archived in the repository (VER `docs/records/audits/2026-09/mvp6-carrier-ui-ver-01/`, Index `da254157…`); the view-route set is proven only after integration. **Revizyon 1b (F-3):** bu cümle eskidir; ekran kaynağı artık depodadır — origin/main `170cc09a2`: `frontend/Diten.Web/Controllers/SupplyChainCarriersController.cs:15` (`[Route("SupplyChain/Carriers")]`) ve `:43` (`[HttpGet("")]`), görünüm rotası `/SupplyChain/Carriers` (§33.1 ölçüm 8). Açık kalan: M-04 (§33.3) bu rotayı sabitlenmiş küme olarak karşılaştırır, denetleyicinin rota kaymasını ölçmez; denetleyici ile manifest arasındaki kaymayı ölçen test (W-01 ya da denetleyici rotalarının yansıtmayla okunması) yoktur.
+2. The candidate's both-direction completeness tests are not yet written (M-02/M-03). **Revizyon 1:** DL-3'te yazılır (§33.3, AC-CR02). Testler kimlik tablosundaki önerilen `ModuleRegistration/` yolunda değil, var olan `services/Diten.SupplyChainService/tests/Diten.SupplyChainService.Tests/Carriers/CarrierManagementManifestProviderTests.cs` dosyasındadır (AÇ-2).
 3. Runtime tests R-02…R-04 need a native executor and the integrated target.
 
 ## 32. Tenant UI scope — MVP6-CARRIER-UI-SCOPE-01 (approved 2026-10-04)
@@ -486,6 +503,7 @@ The provider, its `AddSingleton<IModuleManifestProvider, …>` line and its navi
 **Approved** by the owner on 2026-10-04: `docs/records/decisions/2026-10/mvp6-carrier-loads-ui-scope-owner-decision-01.md`. The text below is
 the scope package's proposed section (`docs/roadmap/plans/mvp6-carrier-ui-scope-01/PROPOSED-PACK.patch` `93ee76da…7777d`), renumbered from §31
 (§31 is now Self-registration) with two recorded changes: the intent sentence in §32.3 (see there) and the gate disposition in §32.5.
+A third recorded change (Revizyon 1b, 2026-12-02, F-1): the SupplyChain port in §32.1 is corrected from 5061 to 5066 (see there).
 
 This section began as a proposed expansion of the module pack. It does not alter or reopen the bounded backend E4
 acceptance in §§29–30. Because UI, gateway and shared permission/catalog work were expressly excluded from that
@@ -498,7 +516,8 @@ The first tenant UI owns only list, create and status change over the published 
 `queryCarriers`, `createCarrier` and `changeCarrierStatus`. It must not add detail-by-id, edit, delete, bulk,
 import/export, lookup, server paging/search/sort, Supplier ownership or a new backend operation. The browser uses
 same-origin MVC adapter routes; the adapter's only service egress is Gateway port 5000. It never calls SupplyChain
-port 5061 directly.
+port 5066 directly. (Revizyon 1b, F-1: the scope text said 5061; per AGENTS.md §3 SupplyChain is 5066 and 5061 is CRM;
+`gateway/Diten.ApiGateway/ocelot.json` routes SupplyChain to 5066. Document correction only; no code or contract change.)
 
 The create surface has exactly four user fields: required `carrierCode`, required `displayName`, required
 `supportedModes`, and optional nullable `externalReference`. Tenant/LE, identity, status, audit and version fields
@@ -564,3 +583,104 @@ SweetAlert2 interaction, permission split, acceptance matrix and owned paths are
 Disposition 2026-10-04: gate 3 closed by the owner decision above; gates 1–2 are answered by the R-4 dispatch (the integrated branch
 `feature/mvp6-logistics` is the source baseline; the R-4 lane is the single integration owner; no gateway route is added because C-03's
 catch-all already serves the family). **UI DEV released to R-4a. Independent UI VER (gate 4) remains open.**
+
+## 33. Olay yokluğu ve manifest tamlık testleri (Revizyon 1)
+
+> DL-3, taslak, yalnız test. Kod izni vermez: Revizyon 1'in bağımsız incelemesi (CT-APR-02) ve onay satırı (CT-APR-01) gerekir. Kod origin/main `170cc09a2`'den `git show` ile okundu; build ve test koşulmadı.
+
+### 33.1 Ölçüm
+
+Yollar `services/Diten.SupplyChainService/` altındadır.
+
+1. `src/Diten.SupplyChainService.Persistence/Features/Carriers/CarrierRepository.cs:8-9` — depo iki koleksiyon tanır: `carriers` ve `carrier_idempotency`; `:81` üçüncüsünü yazar: `carrier_audit`; `:86` merkezi kaydı aynı işleme yazar (`CentralAuditTransaction.EnlistAsync`, koleksiyon `central_audit_outbox`). Taşıyıcı deposunda giden kutusu (outbox) koleksiyonu yoktur. Servisteki giden kutuları başka modüllerindir: `capacity_outbox`, `claims_outbox`, `loads_outbox`, `returns_outbox`, `sandop_outbox`, `sce_shipment_outbox`.
+2. §21: dondurulmuş `LifecycleEventEnvelope` `aggregateType` ve `eventType` sıralamaları Carrier'ı içermez; §16 üçüncü satır "no Carrier event is invented" der. Bunu ölçen test yoktur (kanıt denetimi: PARTIAL).
+3. `tests/Diten.SupplyChainService.Tests/Carriers/CarrierContractTests.cs:24-26` — gerçek süreç (`WebApplicationFactory<Program>`) ve yalıtılmış MongoDB (`MOD0184_TEST_MONGO`, veritabanı `diten_mod0184_tests`); `:366-371` ve sonrasındaki test yalnız `central_audit_outbox`'ı ölçer.
+4. `src/Diten.SupplyChainService.Infrastructure/Features/Carriers/CarrierPermissions.cs:4-6` — üç sabit: `Read`, `Create`, `ChangeStatus`.
+5. `src/Diten.SupplyChainService.Api/ModuleRegistration/CarrierManagementManifestProvider.cs:7-9` — sağlayıcı bu sabitleri değil kendi özel metinlerini kullanır; iki liste arasındaki kaymayı yalnız M-02 / M-03 yakalar.
+6. `tests/Diten.SupplyChainService.Tests/Carriers/CarrierManagementManifestProviderTests.cs:11-30` — tek test (`Declares_exact_tenant_page_and_three_existing_permissions`); sabitleri yansıtmaz; M-03 yönü, M-04, M-06, M-07 ve M-08 yoktur.
+7. Emsal: `tests/Diten.SupplyChainService.Tests/ModuleRegistration/RoutingLoadPlanningManifestProviderTests.cs:32-113` — M-01…M-08 ayrı testler, `LoadPermissions` sabitleri yansıtmayla okunur, sabit sayısı M-02'de denetlenir.
+8. Ekran görünüm rotası: `frontend/Diten.Web/Controllers/SupplyChainCarriersController.cs:15` (`[Route("SupplyChain/Carriers")]`) ve `:43` (`[HttpGet("")]`); `:46`, `:60` ve `:78` JSON bağdaştırıcılarıdır, görünüm değildir.
+
+### 33.2 Test A — taşıyıcı için olay üretilmez (gerçek MongoDB)
+
+Yer: `tests/Diten.SupplyChainService.Tests/Carriers/CarrierContractTests.cs` (var olan dosya; gerçek süreç ve yalıtılmış MongoDB çoğaltma kümesi, işlemli). Önerilen ad: `No_carrier_lifecycle_event_is_written_for_create_transition_replay_or_refusal`.
+
+Adımlar (tek test kiracısı ve şirketi): oluşturma (201) → `Active→Suspended` (200) → `Suspended→Active` (200) → `Active→Retired` (200) → oluşturmanın aynı anahtarlı tekrarı (`idempotentReplay: true`) → `Retired→Active` (422 `INVALID_CARRIER_TRANSITION`) → aynı anahtar, değişmiş gövde (409 `IDEMPOTENCY_KEY_REUSED`).
+
+Ölçüm, adımlardan önce ve sonra, doğrudan veritabanından:
+
+1. Koleksiyon adları test içinde veritabanından iki kez okunur: adımlardan **önce** ve adımlardan **sonra** (sabit liste yok). Taranan küme iki okumanın **birleşimidir**. Adında `outbox` geçen her koleksiyonda (`central_audit_outbox` hariç) sonraki belge sayısı önceki sayıya eşittir (önce olmayan koleksiyonun önceki sayısı sıfır sayılır) ve hiçbir belgenin JSON biçimi taşıyıcı kimliğini ya da test kiracı kimliğini içermez — kiracı alanı olmayan bir satır da yakalanır. Önce olmayan bir outbox koleksiyonunun sonra var olması tek başına kırmızıdır (boş olsa bile). (Revizyon 1b, F-2.)
+2. Test kiracısının belgeleri yalnız `carriers`, `carrier_idempotency`, `carrier_audit` ve `central_audit_outbox` koleksiyonlarındadır; birleşim kümesindeki öteki her koleksiyonda `TenantId` = test kiracısı olan belge sayısı sıfırdır. Bir yazma yolu yeni bir koleksiyon açarsa bu madde onu sonraki okumada yakalar.
+3. `central_audit_outbox` istisnasının sınırı: bu kiracı için tam dört kayıt vardır (oluşturma ve üç geçiş), `SourceModule = carrier-management`, `RequestType` `CreateCarrierCommand` ya da `ChangeCarrierStatusCommand`. Bunlar AUD-001 yol `b` denetim kayıtlarıdır, yaşam döngüsü olayı değildir; tekrar, ret ve çatışma kayıt bırakmaz (var olan merkezi kayıt testiyle tutarlı, ölçüm 3).
+
+### 33.3 Test B — manifest testleri M-01…M-08 ayrı ayrı
+
+Yer: `tests/Diten.SupplyChainService.Tests/Carriers/CarrierManagementManifestProviderTests.cs` (var olan dosya; AÇ-2). Biçim emsaldeki gibidir (ölçüm 7): her M satırı kendi `[Fact]`'idir; `CarrierPermissions`'ın `public const string` alanları yansıtmayla okunur. Var olan tek test kaldırılır; onun her iddiası M-01 ve M-05'tedir.
+
+| ID | İddia |
+|---|---|
+| M-01 | `ModuleCode=carrier-management`, `ModuleName=CarrierManagement`, `DisplayName=Carrier Management`, `Domain=SupplyChainExecution`, `Service=DitenSupplyChainService`, `ModuleVersion=1.0.0`, `IsTenantAssignable=true`, `IsBaseline=false`, `SortOrder=400`, `Icon=bx-truck` (§31 kimlik tablosu) |
+| M-02 | Yansıyan sabit sayısı 3 (`CarrierPermissions.cs:4-6`); her sayfa `RequiredPermission`'ı, her eylem `PermissionKey`'i ve varsa her `ApiPermissions` anahtarı bir sabittir |
+| M-03 | Her sabit manifestte bildirilmiştir (sayfa, eylem ya da `ApiPermissions`); gerekçeli yalnız-API izin listesi boştur ve `ApiPermissions` boş ya da yoktur. M-02 ile birlikte iki yönlü tamlıktır: manifest anahtar kümesi sabit kümesine eşittir |
+| M-04 | Manifest rotaları = `{ /SupplyChain/Carriers }` (ölçüm 8); sayılar eşit, iki yönde. Not (Revizyon 1b, F-3): küme testte sabitlenmiştir; test denetleyiciyi okumaz, `SupplyChainCarriersController` rota kaymasını ölçmez (§31 açık boşluk 1) |
+| M-05 | Sayfa `CARRIERS` / `Carriers` / `List` / sıra 10 / `supplychain.carriers.read`; eylemler tam olarak §31 tablosu: `CREATE` / `Create` / `supplychain.carriers.create` / `Toolbar` / tehlikeli değil; `CHANGE_STATUS` / `Change Status` / `supplychain.carriers.status.change` / `RowAction` / tehlikeli değil; `IsToolbarAction` ve `IsRowAction` yerleşimle tutarlı |
+| M-06 | Sayfa kodları, rotalar ve (sayfa başına) eylem kodları büyük / küçük harf duyarsız tekil |
+| M-07 | Gezinmede görünen tam bir sayfa vardır (`CARRIERS`) ve üst sayfası yoktur; öteki her sayfanın üstü vardır |
+| M-08 | Her rota `/SupplyChain/` ile başlar, hiçbiri `/Platform/` ile başlamaz |
+
+### 33.4 Kabul ölçütleri (DL-3)
+
+- [ ] **AC-CR01** Test A (§33.2) gerçek MongoDB çoğaltma kümesinde yeşildir; üç ölçüm maddesinin her biri ayrı bir iddiadır. §16 üçüncü satırın "no Carrier event is invented" kısmı bu kanıtla kapanır.
+- [ ] **AC-CR02** M-01…M-08 sekiz ayrı test olarak yeşildir; M-02 ve M-03 birlikte manifest anahtar kümesi ile `CarrierPermissions.cs:4-6` kümesinin eşitliğini iki yönde ölçer. §31 açık boşluk 2 bu kanıtla kapanır.
+- [ ] **AC-CR03** §33.5'teki her sabotaj kırmızı, geri alındığında yeşildir; kanıt kaydı her satır için komutu ve sonucu yazar.
+- [ ] **AC-CR04** Dilimin farkı yalnız iki test dosyasıdır (§33.6); üretim kodu, sözleşme, manifest sağlayıcısı ve izin sabitleri değişmemiştir. SupplyChain test projesinin tamamı koşar; önceki kırmızılar aynı gün ana dalla karşılaştırılır.
+
+### 33.5 Sabotajlar
+
+İşçinin ayrı (detached) çalışma ağacında; sabotaj commit edilmez.
+
+| # | Sabotaj | Kırmızı olan |
+|---|---|---|
+| CR-S1 | `CarrierRepository` işleminde `carrier_audit` yazımından (`:81-85`) sonra yeni bir `carrier_outbox` koleksiyonuna bir olay satırı (`TenantId`, `CarrierId`, `EventType=CarrierCreated`) eklenir | Test A madde 1 (önce olmayan outbox koleksiyonu sonra var) ve 2 (test kiracısının belgesi izinli dört koleksiyonun dışında) |
+| CR-S2 | Aynı satır kiracı alanı olmadan var olan `sce_shipment_outbox`'a eklenir | Test A madde 1 (sayı / koleksiyon değişimi: koleksiyon test veritabanında önceden varsa belge sayısı değişir, yoksa önce olmayan outbox koleksiyonu sonra var olur; ayrıca belgede taşıyıcı kimliği) |
+| CR-S3 | Bir geçişte `central_audit_outbox`'a ikinci bir kayıt eklenir | Test A madde 3 |
+| CR-S4 | Sağlayıcıda `supplychain.carriers.status.change` metni `supplychain.carriers.status.update` yapılır | M-02 (ve M-03) |
+| CR-S5 | `CarrierPermissions`'a bildirilmemiş dördüncü sabit eklenir (`supplychain.carriers.export`) | M-03 (ve M-02 sayı denetimi) |
+| CR-S6 | `Icon` değiştirilir | M-01 |
+| CR-S7 | İkinci bir sayfa eklenir | M-04 (ve M-07) |
+| CR-S8 | `CHANGE_STATUS` için `IsDangerous=true` | M-05 |
+| CR-S9 | Bir eylem kodu yinelenir | M-06 |
+| CR-S10 | `IsNavigationVisible=false` | M-07 |
+| CR-S11 | Rota `/Platform/Carriers` yapılır | M-08 |
+
+### 33.6 Kapsam ve sınırlar
+
+- Yazılan yollar yalnız şu ikisidir: `services/Diten.SupplyChainService/tests/Diten.SupplyChainService.Tests/Carriers/CarrierContractTests.cs` ve `services/Diten.SupplyChainService/tests/Diten.SupplyChainService.Tests/Carriers/CarrierManagementManifestProviderTests.cs` (§23 test dizini).
+- Test bir üretim hatası gösterirse dilim durur ve CT'ye yazılır; DL-3 içinde üretim kodu düzeltilmez.
+- Testler `MOD0184_TEST_MONGO` ister; takımın kendi çoğaltma kümesi kullanılır, paylaşılan geliştirme veritabanı kullanılmaz.
+- DL-3 iş kuralı, hata kodu, sözleşme, manifest, izin ya da ekran değiştirmez. Audited Events bölümü gerekmez: yazma komutu değişmez (module-pack-standard §10.1 geçiş kuralı). Not (Revizyon 1b, F-6): paketin iki yazma komutu vardır (`CreateCarrierCommand`, `ChangeCarrierStatusCommand`) ve Audited Events tablosu yoktur; bu paketin yazma komutu ekleyen ya da değiştiren ilk işinde Audited Events tablosu zorunludur (module-pack-standard Bölüm 6 satır 21 ve §10.1, AUD-001).
+
+### 33.7 Açık kararlar
+
+| # | Konu | Öneri | Kimin |
+|---|---|---|---|
+| AÇ-1 | İlk onay satırının kimlikleri ve riski | Yazan `bestepullukcu-alt`, onaylayan `GMG-ERP` (Ali), risk `HIGH`: satır yalnız test dilimini değil, ilk kez bütün gövdeyi (arka uç çekirdeği, ekran, kendi kaydı) kapsar. Emsal: `docs/records/decisions/2026-11/ct-owner-decisions-2026-11-27-02.md` madde 6 ve 11 (başka paketler için verilmiş) | CT; onaylayan Ali |
+| AÇ-2 | Manifest testlerinin yeri | Var olan `Carriers/` dosyası (as built); §31'deki önerilen `ModuleRegistration/` yolu kullanılmaz. Seçenek: emsal gibi `ModuleRegistration/`'a taşımak | CT |
+| AÇ-3 | DL-1 / DL-2 bölünmesi | Yazarın okuması; bağımsız inceleme teyit eder | İnceleme |
+
+Gözlem (Revizyon 1'de kapsam dışı bırakılmıştı; Revizyon 1b'de düzeltildi, F-1): §32.1 SupplyChain portunu 5061 yazıyordu; AGENTS.md §3 ve `gateway/Diten.ApiGateway/ocelot.json` SupplyChain'i 5066'ya yönlendirir (aynı düzeltme MOD-0190 §8'de 2026-10-11'de yapıldı). §32.1 artık 5066 yazar.
+
+### 33.8 Revizyon 1b kapanış tablosu
+
+Girdi: `docs/records/reviews/MOD-0184/2026-12-02-d38f5bd7.md` (hedef sha256 `d38f5bd7…`, KOŞULLU) ve CT kararları 2026-12-02.
+
+| Bulgu | Önem | Karar (CT) | Bu revizyondaki değişiklik | Yer |
+|---|---|---|---|---|
+| F-1 | ORTA | 5061 → 5066; revizyon notundaki "yalnız test" ifadesi düzeltilir | Port 5066 ve gerekçe notu; §32 girişine üçüncü kayıtlı değişiklik; ön madde `revision` ve Revizyon 1 notu: "yalnız test" yalnız DL-3 için, port düzeltmesi belge düzeltmesi; §33.7 altındaki gözlem kapatıldı | §32, §32.1, ön madde, üst notlar, §33.7 |
+| F-2 | ORTA | Koleksiyon adları önce ve sonra okunur, birleşim taranır, önce olmayan outbox koleksiyonunun sonra var olması da kırmızı; CR-S2 gerekçesi "sayı / koleksiyon değişimi" | Test A madde 1 ve 2 yeniden yazıldı; CR-S1 ve CR-S2 gerekçeleri güncellendi | §33.2, §33.5 |
+| F-3 | DÜŞÜK | M-04'e not; §31 açık boşluk 1 güncel | M-04: sabitlenmiş küme, denetleyici rota kaymasını ölçmez; açık boşluk 1: ekran kaynağı depoda (`SupplyChainCarriersController.cs:15`, `:43`), kaymayı ölçen test yok | §33.3, §31 |
+| F-4 | DÜŞÜK | Eski draft kapısına "§29 ile yerini aldı"; §16 atfı "§29" | Not eklendi; "pack :391" → "§29" | üst bölüm, §16 |
+| F-5 | DÜŞÜK | DL-3 satırına sınır notu | DL-3 `ad` hücresine: yalnız §33'ün test eklemeleri, ortak bölümler DL-1 / DL-2'de sahipli (`kapsadığı bölümler` hücresi değişmedi, `slices()` okunur kalır). İncelemenin §19 plan kaynağı önerisi CT kararında yok, uygulanmadı | Teslim dilimleri |
+| F-6 | DÜŞÜK | §33.6'ya Audited Events notu | İlk yazma komutu değişikliğinde tablo zorunlu notu | §33.6 |
+
+İş kuralı, sözleşme, manifest, izin sabiti, sahiplik yolu, AC metinleri (AC-CR01…AC-CR04) ve üretim kodu değişmez. Build ve test koşulmadı. Revizyon 1b kod izni vermez; onay yolu Revizyon 1'deki gibidir (CT-APR-02, CT-APR-01).

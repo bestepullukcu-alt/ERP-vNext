@@ -56,6 +56,12 @@ public sealed class User : EntityBase
     public AccountKind AccountKind { get; private set; }
 
     /// <summary>
+    /// MOD-0360-FU01 (SQ-1) — A SUPPLIER ACCOUNT: an outside person bound to a supplier, not a tenant user. An account-level
+    /// fact (like <see cref="IsPlatformAccount"/>), so it survives the removal of every binding. Computed, not stored.
+    /// </summary>
+    public bool IsSupplierAccount => AccountKind == AccountKind.Supplier;
+
+    /// <summary>
     /// Classifies the account. The ONLY write path; callers are the explicit-grant-only SetAccountKind handler and a
     /// permitted explicit kind on create — never an automatic creation path (AccountKindCreationPathsGuardTests).
     /// </summary>

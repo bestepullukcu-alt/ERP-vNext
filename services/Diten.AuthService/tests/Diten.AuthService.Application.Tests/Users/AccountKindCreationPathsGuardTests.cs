@@ -33,6 +33,12 @@ public sealed class AccountKindCreationPathsGuardTests
     private const string KindWriter = "Diten.AuthService.Application/Features/Users/Services/AccountKindWriter.cs";
     private const string CreateHandler = "Diten.AuthService.Application/Features/Users/Handlers/CommandHandlers/CreateUserCommandHandler.cs";
 
+    // MOD-0360-FU01 (SQ-1) — the supplier binding create command is a NEW creation path: it opens the supplier account
+    // and classifies it Supplier at birth. It is the only site that may pass that kind, and it passes nothing else.
+    private const string SupplierBindingCreateHandler =
+        "Diten.AuthService.Application/Features/SupplierActorBindings/Handlers/CommandHandlers/CreateSupplierActorBindingHandler.cs";
+    private static readonly Regex SupplierArgument = new(@"^(Diten\.AuthService\.Domain\.Enums\.)?AccountKind\.Supplier$", RegexOptions.Compiled);
+
     private static readonly string[] AutomaticCreationPaths =
     {
         "Diten.AuthService.Application/Features/Auth/Handlers/CommandHandlers/RegisterCommandHandler.cs",
@@ -81,11 +87,12 @@ public sealed class AccountKindCreationPathsGuardTests
     [Fact]
     public void SetAccountKind_is_called_only_from_known_sites_and_automatic_paths_pass_Unknown()
     {
-        var allowedCallers = new HashSet<string>(StringComparer.Ordinal) { KindWriter, CreateHandler };
+        var allowedCallers = new HashSet<string>(StringComparer.Ordinal) { KindWriter, CreateHandler, SupplierBindingCreateHandler };
         allowedCallers.UnionWith(AutomaticCreationPaths);
 
         var unexpected = new List<string>();
         var notUnknown = new List<string>();
+        var notSupplier = new List<string>();
 
         foreach (var file in SourceFiles())
         {
@@ -102,6 +109,17 @@ public sealed class AccountKindCreationPathsGuardTests
                 continue;
             }
 
+            if (file.Relative == SupplierBindingCreateHandler)
+            {
+                foreach (Match call in calls)
+                {
+                    if (!SupplierArgument.IsMatch(call.Groups[1].Value.Trim()))
+                    {
+                        notSupplier.Add($"{file.Relative}: SetAccountKind({call.Groups[1].Value.Trim()})");
+                    }
+                }
+            }
+
             if (AutomaticCreationPaths.Contains(file.Relative))
             {
                 foreach (Match call in calls)
@@ -116,6 +134,7 @@ public sealed class AccountKindCreationPathsGuardTests
 
         Assert.True(unexpected.Count == 0, "SetAccountKind is called from a file that is not a known site:\n" + string.Join("\n", unexpected));
         Assert.True(notUnknown.Count == 0, "an automatic creation path classifies with something other than Unknown:\n" + string.Join("\n", notUnknown));
+        Assert.True(notSupplier.Count == 0, "the supplier binding create path classifies with something other than Supplier:\n" + string.Join("\n", notSupplier));
     }
 
     [Fact]

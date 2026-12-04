@@ -1,0 +1,29 @@
+@model string
+@using Diten.Web.Views.Procurement.Contracts
+@using Microsoft.AspNetCore.Mvc.Localization
+@inject IHtmlLocalizer<ContractsIndex> Localizer
+@inject IHtmlLocalizer<Diten.Web.SharedResource> SharedLocalizer
+@*
+    WP-PROC-COMMON-01 DL-2 (AC-A2) — the Contracts Edit / Details page when the record cannot be shown, drawn at the
+    SAME address inside the shell (no redirect to the list: the address stays, the back button does not loop).
+
+    MODEL: the controller's RecordState — "NotFound" (service 404 only), "Forbidden" (service 403) or "Failed" (5xx,
+    non-JSON body, transport failure). "Not found" and "could not be read" are different answers and stay different.
+    The page's permission gate stands in front of this partial, so a user without the page permission never sees it.
+*@
+@if (Model == "Forbidden")
+{
+    <partial name="_AccessDenied" model="@Localizer["ContractsTitle"].Value" />
+    return;
+}
+@{
+    var notFound = Model == "NotFound";
+}
+<div class="card procurement-record-unavailable" role="note" data-record-state="@(notFound ? "not-found" : "load-failed")">
+    <div class="card-body text-center py-5">
+        <i class="bx @(notFound ? "bx-search-alt" : "bx-error-circle") fs-1 text-muted mb-3" aria-hidden="true"></i>
+        <h5>@(notFound ? Localizer["RecordNotFoundTitle"] : Localizer["RecordLoadFailedTitle"])</h5>
+        <p class="text-muted mb-4">@(notFound ? Localizer["RecordNotFoundMessage"] : Localizer["RecordLoadFailedMessage"])</p>
+        <a href="/Contracts" class="btn btn-label-secondary">@SharedLocalizer["Back"]</a>
+    </div>
+</div>

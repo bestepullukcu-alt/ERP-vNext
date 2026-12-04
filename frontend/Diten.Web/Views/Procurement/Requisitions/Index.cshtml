@@ -18,6 +18,12 @@
 }
 
 @{
+    // WP-PROC-COMMON-01 DL-2 (UAS-001, AC-A3): an action this reader may not take is not drawn — no "+ New",
+    // no Delete, no selection or bulk delete. Display only; the service's [HasPermission] stays the authority.
+    var canCreate = Perms.Has("procurement.requisitions.create");
+    var canDelete = Perms.Has("procurement.requisitions.delete");
+    var canBulkDelete = Perms.Has("procurement.requisitions.bulk-delete");
+
     var bulkActionBar = new DataTableBulkActionBarViewModel
     {
         SelectedText = SharedLocalizer["SelectedCount"].Value,
@@ -48,7 +54,10 @@
 </div>
 
 @* ② Bulk Action Bar *@
-<partial name="~/Views/Shared/Components/DataTable/_BulkActionBar.cshtml" model="bulkActionBar" />
+@if (canBulkDelete)
+{
+    <partial name="~/Views/Shared/Components/DataTable/_BulkActionBar.cshtml" model="bulkActionBar" />
+}
 
 @* ③ DataTable Card *@
 @* Contract markers are rendered by _DataTable.cshtml: id="skeleton-loader", <table id="dt-requisitions" data-dt-standard="v2"> *@
@@ -59,5 +68,6 @@
     @* Contract marker: <partial name="_IndexL10n" /> *@
     <partial name="~/Views/Procurement/Requisitions/_IndexL10n.cshtml" />
     <script src="~/assets/js/Procurement/Requisitions/index.l10n.js" asp-append-version="true"></script>
+    <script id="requisitions-page-flags" type="application/json">@Json.Serialize(new { create = canCreate, @delete = canDelete, bulkDelete = canBulkDelete })</script>
     <script src="~/assets/js/Procurement/Requisitions/index.js" asp-append-version="true"></script>
 }

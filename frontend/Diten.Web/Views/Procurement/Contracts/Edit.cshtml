@@ -2,10 +2,28 @@
 @using Diten.Web.Views.Procurement.Contracts
 @using Microsoft.AspNetCore.Mvc.Localization
 @inject IHtmlLocalizer<ContractsIndex> Localizer
+@inject Diten.Web.Services.IPermissionSnapshot Perms
 @{
     ViewData["Title"] = Localizer["FormTitleEdit"].Value;
     Layout = "_LayoutTenantShell";
     ViewData["FormMode"] = "edit";
+}
+
+@* WP-PROC-COMMON-01 DL-2 (UAS-001): without procurement.contracts.update the page draws nothing but the access-denied explanation —
+   no title, no form, no card, no button, no page script or L10n block. No redirect: the address stays.
+   Display only: the service's [HasPermission] stays the authority (UAS-001 §4). *@
+@if (!Perms.Has("procurement.contracts.update"))
+{
+    <partial name="_AccessDenied" model="@Localizer["ContractsTitle"].Value" />
+    return;
+}
+
+@* AC-A2: the record could not be shown at this address — "not found" only for a service 404, the access-denied
+   face for a service 403, the general error text for any other failed read. No redirect to the list. *@
+@if (ViewData["RecordState"] is string recordState)
+{
+    <partial name="~/Views/Procurement/Contracts/_RecordUnavailable.cshtml" model="recordState" />
+    return;
 }
 
 <partial name="~/Views/Procurement/Contracts/_Form.cshtml" model="Model" />
