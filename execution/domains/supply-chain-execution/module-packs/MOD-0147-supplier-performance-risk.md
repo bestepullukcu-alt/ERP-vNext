@@ -14,7 +14,7 @@ screens:
 entity_base: EntityBase
 status: ready-for-dev
 approval_status: pending
-revision: "D-17b (2026-12-04) — sahip kararları WW-1…WW-12 (docs/records/decisions/2026-12/ct-owner-decisions-2026-12-04-06.md) işlendi: O-147-1…O-147-9 ve O-147-11…O-147-15 kapandı; iki listede sunucu tarafı CSV + Excel dışa aktarma; submittedAt gelecek yasak, 5 dakika pay (ekran + servis, 422 SUBMITTED_AT_IN_FUTURE, sınır testleri +4:59 / +5:00 kabul, +5:01 ret); DL-4 giriş kapısı MOD-0140 listSuppliers imleç düzeltmesi; modül rol şablonu ayrı kapılı alt madde RT (§22.14); sözleşme halefi önerisi 1.1.0, küçük sürüm gerekçeli istisna (CT önerisi, karar kaydı bekler); açık: O-147-10, O-147-16, O-147-17; günlük §22.15. Önceki: D-17 (2026-12-04) — tedarikçi karnesi ekranı (K-168, K-169, K-170), §22 yeni: DL-3 etkinleştirme (manifest sağlayıcısı sayfasız ve üç izinle, KnownWithoutProvider girdisi silinir, rol ekranı satır adı 7 dilde, Gateway rotası ayrı integration-agent iş paketiyle) ve DL-4 ekran (Karneler ve Değerlendirmeler listeleri sunucu tarafı sayfalı, iki detay, yeni değerlendirme paneli, gönderme penceresi, sunucu tarafı dışa aktarma, 7 dil); sözleşme eki E-1…E-9, sürüm TBD; sahip kararları MM-1, NN-6…NN-9, OO-1…OO-13 (BRIEF Q-1…Q-13); sahiplik merkezde (Beste); açık sorular O-147-1…O-147-15; DL-1 ve DL-2 kuralları ve kabul ölçütleri değişmedi; günlük §22.13."
+revision: "D-17c (2026-12-04) — kararlar XX-1 ve XX-2 (docs/records/decisions/2026-12/ct-owner-decisions-2026-12-04-07.md) işlendi: şirket okuma izni olmayan okuyucu tek açıklama görür, liste gösterilmez (§0.5 3b değişmez; WW-5 'liste çalışır' düştü); sözleşme halefi 1.1.0, küçük sürüm gerekçeli istisna, 422 SUBMITTED_AT_IN_FUTURE kalır; O-147-16 ve O-147-17 kapandı; açık yalnız O-147-10; günlük §22.16. Önceki: D-17b (2026-12-04) — sahip kararları WW-1…WW-12 (docs/records/decisions/2026-12/ct-owner-decisions-2026-12-04-06.md) işlendi: O-147-1…O-147-9 ve O-147-11…O-147-15 kapandı; iki listede sunucu tarafı CSV + Excel dışa aktarma; submittedAt gelecek yasak, 5 dakika pay (ekran + servis, 422 SUBMITTED_AT_IN_FUTURE, sınır testleri +4:59 / +5:00 kabul, +5:01 ret); DL-4 giriş kapısı MOD-0140 listSuppliers imleç düzeltmesi; modül rol şablonu ayrı kapılı alt madde RT (§22.14); sözleşme halefi önerisi 1.1.0, küçük sürüm gerekçeli istisna (CT önerisi, karar kaydı bekler); açık: O-147-10, O-147-16, O-147-17; günlük §22.15. Önceki: D-17 (2026-12-04) — tedarikçi karnesi ekranı (K-168, K-169, K-170), §22 yeni: DL-3 etkinleştirme (manifest sağlayıcısı sayfasız ve üç izinle, KnownWithoutProvider girdisi silinir, rol ekranı satır adı 7 dilde, Gateway rotası ayrı integration-agent iş paketiyle) ve DL-4 ekran (Karneler ve Değerlendirmeler listeleri sunucu tarafı sayfalı, iki detay, yeni değerlendirme paneli, gönderme penceresi, sunucu tarafı dışa aktarma, 7 dil); sözleşme eki E-1…E-9, sürüm TBD; sahip kararları MM-1, NN-6…NN-9, OO-1…OO-13 (BRIEF Q-1…Q-13); sahiplik merkezde (Beste); açık sorular O-147-1…O-147-15; DL-1 ve DL-2 kuralları ve kabul ölçütleri değişmedi; günlük §22.13."
 status_note: "ready-for-dev by the then module owner (Natig, 2026-10-27, CT card S-49: the CT-APR-01 row is written on the ready-for-dev version); the §0.0 code and enabling gates still bind; v1 scope revision 2026-10-22, D2 eligibility and RCS-001 added 2026-10-26, start-on-mock 2026-10-26 (§0.0): v1 = supplier performance scorecard with evaluator-entered metric values, risk part after MOD-0216 TPRM. No runtime code authority until this revision has CT-APR-02 and CT-APR-01 and the §0.0 code conditions (start-on-mock: CT-APR-01 row, PR #198, frozen SUPPLIER 1.3.0, replay receipt amendment — decided §0.5, permission/composition single writer — decided D2) are met; enabling for users waits for the §0.0 enabling gates. Placement CONCURRED (DC-01, 2026-10-18). SUPPLIER-BASE frozen (supplier.openapi.yaml v1.2.0, 780f8368a). D-17 (2026-12-04): module owner is the centre (Beste, MM-1, 2026-12-03); that earlier ready-for-dev and its approval row stay valid for the earlier bytes; §22 adds DL-3 (enabling) and DL-4 (scorecard screens); approval_status pending until this version has its CT-APR-02 review and its own CT-APR-01 row (writer bestepullukcu-alt, approver Ali / GMG-ERP, NN-9)."
 owner: supply-chain-execution / control-tower
 branch: feature/sce/mod-0147-supplier-performance-risk
@@ -707,7 +707,8 @@ export is a read and is not audited.
 > `docs/records/decisions/2026-12/ct-owner-decisions-2026-12-03-08.md`), NN-6…NN-9 (`docs/records/decisions/2026-12/ct-owner-decisions-2026-12-03-09.md`),
 > OO-1…OO-13 = BRIEF Q-1…Q-13 yanıtları (`docs/records/decisions/2026-12/ct-owner-decisions-2026-12-03-10.md`, bağlayıcı), LL-3, LL-4, LL-5
 > (`docs/records/decisions/2026-12/ct-owner-decisions-2026-12-03-07.md`); D-17b: WW-1…WW-12
-> (`docs/records/decisions/2026-12/ct-owner-decisions-2026-12-04-06.md`). Ekran tanımı: BRIEF
+> (`docs/records/decisions/2026-12/ct-owner-decisions-2026-12-04-06.md`); D-17c: XX-1, XX-2
+> (`docs/records/decisions/2026-12/ct-owner-decisions-2026-12-04-07.md`). Ekran tanımı: BRIEF
 > `execution/domains/supply-chain-execution/work-packs/mockups/supplier-performance/BRIEF-MOD-0147-supplier-scorecard.md` ve tek dosyalık
 > mockup `MOD-0147-supplier-scorecard-mockup.html` (6 ekran: karne listesi, karne detayı, değerlendirme listesi, değerlendirme detayı,
 > yeni değerlendirme paneli, durum örnekleri). Karar taslağı `mod0147-d17-supplier-scorecard-ui-owner-decision-01-DRAFT.md` CT'nindir; bu
@@ -732,6 +733,8 @@ export is a read and is not audited.
 | NN-9 | Yeni onay satırı: yazan `bestepullukcu-alt`, onaylayan Ali (GMG-ERP) | 22.0, 22.10 |
 | OO-1…OO-13 | BRIEF Q-1…Q-13 yanıtları | 22.12 (izlenebilirlik), 22.2…22.5 |
 | WW-1…WW-12 | D-17 açık sorularının (O-147-1…O-147-15) sahip yanıtları, 2026-12-04 (06); O-147-10 açık | 22.11, 22.14, 22.15 |
+| XX-1 | Şirket okuma izni olmayan okuyucu: tek açıklama, liste gösterilmez; §0.5 3b değişmez; WW-5'in "liste çalışır" kısmı düşer (Beste) | KU-3, KA-7, 22.11 |
+| XX-2 | Sözleşme halefi 1.1.0, küçük sürüm gerekçeli istisna; 422 `SUBMITTED_AT_IN_FUTURE` kalır (merkez CT, WW-8) | 22.5, 22.10, 22.11 |
 
 **Künye.** `status: ready-for-dev` korunur ve `approval_status: pending` eklenir (S-49: onay satırı künyesi `ready-for-dev` olan sürüme
 yazılır; `draft` künyede `scripts/pack_approval.py:1511` uyarısı çıkar ve satır kodu yetkilendirmez, `scripts/pack_approval.py:1541`;
@@ -771,7 +774,7 @@ KU-6). `shell`, `golden_reference`, `data_mode` ve `form_field_count` yalnız D-
 |---|---|
 | KU-1 | **Yüzey (OO-11).** İki ayrı sayfa, sekme değil: `/SupplyChain/SupplierScorecards` (Karneler) ve `/SupplyChain/SupplierEvaluations` (Değerlendirmeler); detaylar `/SupplyChain/SupplierScorecards/Details/{scorecardId:guid}` ve `/SupplyChain/SupplierEvaluations/Details/{evaluationId:guid}` (`Details/{id:guid}` deseni: `frontend/Diten.Web/Controllers/SupplyChainShipmentsController.cs:57`). Web adaptörleri `SupplyChainSupplierScorecardsController` ve `SupplyChainSupplierEvaluationsController`; Gateway yolu `/api/supplier-performance` (§15). Her `.cshtml`'de `Layout = "_LayoutTenantShell"` açıkça yazılır. Golden Slim; **beyan edilen farklar:** iki `Details.cshtml` (emsal MOD-0186, `frontend/Diten.Web/Views/SupplyChain/Returns/Details.cshtml:6-10`), Karneler'de `_CreateEditOffcanvas.cshtml` yok (karne yalnız gönderimle doğar), Değerlendirmeler'de `_SubmitDialog.cshtml`. Toplu işlem yok (`HasSelection = false`). |
 | KU-2 | **Manifest ve menü (OO-11).** DL-4, EN-1 sağlayıcısına sayfaları ekler: `SUPPLIER_SCORECARDS` (List, menüde, `.read`, sıra 10), `SUPPLIER_EVALUATIONS` (List, menüde, `.read`, sıra 20; eylemler `CREATE` → `.evaluate` araç çubuğu, `SUBMIT` → `.publish` satır), `SUPPLIER_SCORECARD_DETAILS` ve `SUPPLIER_EVALUATION_DETAILS` (Detail, menüde değil). Menü anahtarları 7 dilde `SharedResource`'ta: `Nav.Module.SUPPLIERPERFORMANCERISK`, `Nav.Page.SUPPLIERSCORECARDS`, `Nav.Page.SUPPLIEREVALUATIONS` (`frontend/Diten.Web.Tests/Navigation/NavManifestL10nGuardTests.cs` ölçer). Alan grubu var: `Nav.Domain.PROCUREMENT` = "Satın Alma" (`frontend/Diten.Web/Resources/SharedResource.tr.resx:1056`). **[Çıkarım]** Menü modeli alan → modül → sayfadır (`GetTenantNavigationMenuQueryHandler.cs`); başka modülün sayfası "Tedarikçiler" modülünün (`procurement-suppliers`, `SupplierOnboardingManifestProvider.cs:15-35`) altına giremez. İki girdi Satın Alma grubunda, "Tedarikçiler"in yanında "Tedarikçi Performansı" modülü altında görünür (WW-1). |
-| KU-3 | **UAS-001 sayfa kapısı.** `.read` yoksa dört sayfada yalnız `_AccessDenied` çizilir (emsal `frontend/Diten.Web/Views/SupplyChain/Returns/Details.cshtml:16-20`); başlık, süzgeç, tablo, iskelet, düğme yok; yönlendirme yok. **Şirket okuma izni (WW-5).** Okumalar dahil her istek şirketi MDM'e çağıranın token'ıyla sorar (`services/Diten.SupplyChainService/src/Diten.SupplyChainService.Api/Features/SupplierPerformance/SupplierPerformanceContextMiddleware.cs:94-97`); MDM 403'ü 503 `DEPENDENCY_UNAVAILABLE` olur (`services/Diten.SupplyChainService/src/Diten.SupplyChainService.Infrastructure/Common/MdmLegalEntityScopeValidator.cs:55-58`). Karar (WW-5): `.read` olup `mdm.legal-entities.read` olmayan kullanıcıya sayfada **tek açıklama** gösterilir; açıklama eksik izni adıyla söyler; her yüklemede hata iletisi ve iskelet yok. **Ölçümle çelişki:** kararın "liste çalışır" kısmı bugünkü kodla karşılanamaz. Anahtar yoksa her liste isteği 503 döner ve bu §0.5 3b kuralıdır (DL-1; bu revizyonda değişmez). Bu revizyonda liste bu kullanıcıda yüklenmez; listeyi çalıştırmak 3b'yi değiştiren ayrı bir revizyon ister (O-147-17). **[Çıkarım]** Elle atama ve rol şablonu (22.14) anahtarı verdiği için durum seyrek olur. |
+| KU-3 | **UAS-001 sayfa kapısı.** `.read` yoksa dört sayfada yalnız `_AccessDenied` çizilir (emsal `frontend/Diten.Web/Views/SupplyChain/Returns/Details.cshtml:16-20`); başlık, süzgeç, tablo, iskelet, düğme yok; yönlendirme yok. **Şirket okuma izni (WW-5, XX-1).** Okumalar dahil her istek şirketi MDM'e çağıranın token'ıyla sorar (`services/Diten.SupplyChainService/src/Diten.SupplyChainService.Api/Features/SupplierPerformance/SupplierPerformanceContextMiddleware.cs:94-97`); MDM 403'ü 503 `DEPENDENCY_UNAVAILABLE` olur (`services/Diten.SupplyChainService/src/Diten.SupplyChainService.Infrastructure/Common/MdmLegalEntityScopeValidator.cs:55-58`). Karar (XX-1): `.read` olup `mdm.legal-entities.read` olmayan kullanıcı dört sayfada da **tek açıklama** görür (anahtar `CompanyReadMissing`, eksik izni adıyla söyler; bir kez, sayfanın içerik alanında); **liste gösterilmez**: tablo, süzgeç, dışa aktarma, "Yeni değerlendirme", iskelet ve hata bildirimi (tost) çizilmez ve sayfa liste ya da detay isteği yapmaz. Karar sunucuda verilir (Razor'da izin anlık görüntüsü, `Perms.Has`); tarayıcıda 503 beklenip sonra gizlenmez. §0.5 3b (DL-1) değişmez; WW-5'in "liste çalışır" kısmı XX-1 ile düştü. **[Çıkarım]** Elle atama ve rol şablonu (22.14) anahtarı verdiği için durum seyrek olur. |
 | KU-4 | **Eylem görünürlüğü (OO-13, OO-1).** "Yeni değerlendirme" (araç çubuğu ve boş liste bağlantısı) ve `_CreateEditOffcanvas` yalnız `.evaluate` ∧ `procurement.suppliers.read` ∧ `mdm.legal-entities.read` varken sunucuda çizilir. Gerekçe: seçici `listSuppliers`'ı okur ve o uç `procurement.suppliers.read` ister (`services/Diten.ProcurementService/src/Diten.ProcurementService.Api/Controllers/SuppliersController.cs:98-99`); uygunluk ucu `procurement.suppliers.eligibility.read` **ya da** `procurement.suppliers.read` kabul eder (`:51-52`), bu yüzden ikincisi iki okumayı da karşılar. "Gönder" ve `_SubmitDialog` yalnız `.publish` ile çizilir. Pasif düğme yok: çizilmez. Ekran denetimi güvenlik değildir; servis yine 403 / 503 döner (§0.0). |
 | KU-5 | **Karneler listesi (OO-2, OO-3, OO-4).** Sütunlar: tedarikçi (kod + ad, KU-8), dönem (ay adı, kullanıcının dili), genel puan (iki ondalık, kullanıcının sayı biçimi), risk bandı rozeti (metin + renk; yalnız renk değil), metrik sayısı (n / 4), yayın zamanı, karne no (opak `scorecardId`, LTR). Süzgeçler yalnız sözleşmedekiler: tedarikçi (`supplierId`, kanonik kod tam eşleşme), dönem başlangıç / bitiş, risk bandı (`docs/analysis/contracts/supplier-performance.openapi.yaml:139-143`). Bant özet kartı yok (OO-4). Satır eylemleri: Hızlı bakış (`_DetailsQuickView`, Golden Slim) ve Aç (detay). Veri modu `server` (E-1); serbest metin araması yok, sözleşmede yok (`searching: false`, emsal `frontend/Diten.Web/wwwroot/assets/js/Inventory/StockLedger/index.js:250-251`); varsayılan sıra dönem azalan (E-8). |
 | KU-6 | **Değerlendirmeler listesi (OO-5).** Sütunlar: değerlendirme no, tedarikçi, dönem, durum rozeti, genel puan, risk bandı, sürüm. Süzgeçler: tedarikçi, durum, dönem başlangıç / bitiş (`supplier-performance.openapi.yaml:35-42`). Durum süzgecinde `DRAFT`, `PUBLISHED` **ve `CANCELLED`** ("İptal edildi") seçilebilir (OO-5); v1 `CANCELLED` üretmez (§0.2), seçilince liste boş döner, ekran ayrıca açıklama yazmaz. Satır: Hızlı bakış, Aç; taslak satırında Gönder (KU-4). Veri modu `server`: sözleşmede `page` / `pageSize` var (`:41-42`); sıra E-8 ile. |
@@ -828,14 +831,15 @@ kuralları 6. ve 7. aşamada 422'dir (yaşam döngüsü, 3-of-4 kuralı, eski ko
 zamana göre 400 ya da 200 alır ve 400'ün "biçim hatası" anlamı bozulur. (b) 1.0.0'da `submitSupplierEvaluation` 422'yi bildirir,
 400'ü bildirmez (`docs/analysis/contracts/supplier-performance.openapi.yaml:131-133`; §0.0 "Undeclared statuses"); 422 bugünkü bildirilmiş
 yüzeyde kalır. (c) Ekran durum koduna değil `details.code`'a göre dallanır (KU-12); kullanıcı iki modülde aynı payı ve aynı iletiyi
-görür. Hizalama seçeneği (4. aşamada 400) bu yüzden önerilmez. Karar merkez CT'nindir (WW-8): O-147-16.
+görür. Hizalama seçeneği (4. aşamada 400) bu yüzden seçilmedi. **Karar: XX-2** (merkez CT, WW-8): 422 `SUBMITTED_AT_IN_FUTURE`
+kalır (`docs/records/decisions/2026-12/ct-owner-decisions-2026-12-04-07.md`).
 
-**Sürüm (WW-8: sınıf ve numara merkez CT'de belirlenir). CT önerisi, karar kaydı bekler (O-147-16).** Ölçüm (`origin/main`
+**Sürüm. Karar: XX-2** (merkez CT, WW-8; kayıt 22.0'da). Ölçüm (`origin/main`
 `e00c3f903`): `docs/analysis/contracts/supplier-performance.openapi.yaml` 1.0.0 FROZEN (`:17-18`); dosyanın bütün dallardaki geçmişi
 iki commit (`4a8d4d4b3`, `eb1306590`), ikisinde de 1.0.0; halef dosya ya da numara yok. §0.5 ve §18'in andığı halef "1.1.0"
 (`IDEMPOTENCY_KEY_REUSED`, 503 kodları, başlıklar, 401 / 403 / 500 ve 404 / 400 satırları) yazılmadı; MOD-0148 numarasız bir halef
 bekler (sayfalı kendi listesi, portal kodları). Satın alma sözleşmesi `docs/analysis/contracts/supplier.openapi.yaml` 1.4.0 FROZEN'dir
-(`:30-31`, MOD-0140); D-17 onu değiştirmez. **Öneri:** (1) Numara **1.1.0**: §0.5 ve §18'in bildirimleri ile D-17'nin E-1, E-3…E-9
+(`:30-31`, MOD-0140); D-17 onu değiştirmez. **Karar (XX-2):** (1) Numara **1.1.0**: §0.5 ve §18'in bildirimleri ile D-17'nin E-1, E-3…E-9
 eki tek halefte. MOD-0148'in halefi daha önce `main`'e çıkarsa 1.1.0'ı o alır; D-17 bir sonraki boş küçük numarayı alır (MOD-0185
 TT-5 sıra kuralı). (2) Sınıf **küçük sürüm, gerekçeli istisna** (MOD-0185 TT-4 emsali): E-3, E-4, E-5, E-8 ve E-9 eklemelidir; E-1
 parametresiz karne listesini ilk 50 satıra indirir ve E-6 şema-geçerli bir isteği reddeder, ama bu uçları çağıran üretim istemcisi
@@ -878,7 +882,7 @@ Servis testleri `services/Diten.SupplyChainService/tests/Diten.SupplyChainServic
 | KA-4 | E-5: sıralı ve çakışma (bariyer) yolunda 409 gövdesi etkin değerlendirmenin kimliğini taşır; başka şirkette aynı tedarikçi + dönem → 201 | Kimliği şirket süzgeci olmadan aramak kırmızı |
 | KA-5 | E-6 (WW-3) sınırları, sahte `TimeProvider` ile sunucu saati T: `submittedAt` = T + 4:59 → 200; T + 5:00 → 200; T + 5:01 → 422 `BUSINESS_RULE_VIOLATION` / `SUBMITTED_AT_IN_FUTURE` ve hiçbir şey yazılmaz (değerlendirme `DRAFT` kalır; alım kaydı, denetim satırı, olay yok); aynı anahtarla geçerli bir gövde sonra 200 alır (anahtar tüketilmedi); T ve geçmiş → 200; kullanılmış anahtarla farklı ve gelecek tarihli gövde → 409 `IDEMPOTENCY_KEY_REUSED` (5. aşama önce); `PUBLISHED` değerlendirmede gelecek tarih → yaşam döngüsü 422 (E-6 değil) | Payı 0 yapmak T + 4:59 satırını kırmızı; karşılaştırmayı `>=` yapmak T + 5:00 satırını kırmızı; payı 6 dakika yapmak ya da kuralı kaldırmak T + 5:01 satırını kırmızı; kuralı 5. aşamadan önceye almak 409 satırını kırmızı; `TimeProvider` yerine `DateTime.UtcNow` okumak sahte saatli satırları kırmızı |
 | KA-6 | Sözleşme: CT yaması bayt bayt, servis değişikliğiyle aynı commit'te; örnek testleri ve `SupplierPerformanceErrorCodeTests` yeşil | CT yamasından farklı bir bayt kırmızı |
-| KA-7 | UAS-001 (sunucu çizimi): `.read` yok → dört sayfada yalnız `_AccessDenied`; KU-3 şirket okuma izni kuralı | Sayfayı izin denetiminden önce çizmek kırmızı |
+| KA-7 | UAS-001 (sunucu çizimi): `.read` yok → dört sayfada yalnız `_AccessDenied`. XX-1: `.read` var, `mdm.legal-entities.read` yok → dört sayfada HTML'de yalnız `CompanyReadMissing` açıklaması (bir kez); tablo, süzgeç, dışa aktarma ve oluşturma öğesi yok, iskelet yok; sayfa yüklenince liste ya da detay isteği gitmez (adaptöre çağrı sayısı 0), hata bildirimi yok. İki izin de varsa açıklama yok, liste çizilir | Sayfayı izin denetiminden önce çizmek kırmızı; açıklama yerine boş tablo çizmek (DataTable kurulur, 503 sonrası boş) kırmızı; açıklama yerine hata tostu göstermek (503'ü tarayıcıda yakalayıp bildirmek) kırmızı; `mdm.legal-entities.read` denetimini kaldırmak kırmızı |
 | KA-8 | KU-4: üç anahtardan biri eksikse "Yeni değerlendirme" ve panel HTML'de yok; `.publish` yoksa Gönder ve pencere yok | `procurement.suppliers.read` koşulunu kaldırmak kırmızı |
 | KA-9 | KU-7 adaptörü: çeviri, 400'ler, izinsiz 403 ve Gateway çağrısı yok, şirket sorgudan, kapsam başlıkları taleplerden | `page`'i `+1`'siz hesaplamak kırmızı |
 | KA-10 | KU-8 adları: farklı kimlik başına bir `getSupplier`; izin yoksa çağrı yok; hata → yalnız kod; SupplyChain isteğinde ad yok | İzin denetimini kaldırmak kırmızı |
@@ -936,7 +940,7 @@ satırı ve olay yazmaz (§0.5 "Storage"). Dışa aktarma bir okumadır; bu serv
 - [x] Sahip kararları MM-1, NN-6…NN-9, OO-1…OO-13; mockup ve BRIEF (NN-8).
 - [ ] Bu revizyonun bağımsız incelemesi (CT-APR-02) ve CT-APR-01 satırı (yazan `bestepullukcu-alt`, onaylayan Ali / GMG-ERP).
 - [x] 22.11'deki varsayılanların sahip teyidi (MOD-0185 r3 inceleme F-1 dersi): WW-1…WW-12, 2026-12-04.
-- [ ] Onay satırından önce kapanır: O-147-16 (CT karar kaydı) ve O-147-17 (Beste); O-147-10 satırın kendi notudur.
+- [x] O-147-16 (XX-2) ve O-147-17 (XX-1) kapandı, 2026-12-04; açık yalnız O-147-10 (onay satırının kendi notu).
 - [ ] **DL-3:** §0.0 etkinleştirme kapıları, `origin/main` `600d5ec27` ölçümü: SUPPLIER sözleşmesi donmuş (karşılandı,
   `docs/analysis/contracts/supplier.openapi.yaml:30-31`, 1.4.0 FROZEN); MOD-0140 DL-3 uygunluk ucu `main`'de (karşılandı,
   `SuppliersController.cs:51-53`); Gateway üzerinden canlı 200 / 404 `UNKNOWN_SUPPLIER` / 403 kaydı (açık; plan M7,
@@ -945,7 +949,7 @@ satırı ve olay yazmaz (§0.5 "Storage"). Dışa aktarma bir okumadır; bu serv
   (çalışma zamanı verisi, ölçülmedi).
 - [ ] **DL-3:** Ev `[HasPermission]` değişikliği (`5b855c675`) DL-3'ün hattında (EN-4).
 - [ ] **DL-3:** Gateway rotası `integration-agent` iş paketiyle (EN-6, EA-5).
-- [ ] **DL-4:** DL-3 birleşti; halef sözleşmenin numarası ve sınıfı CT karar kaydında (22.5, O-147-16), CT yaması yazıldı ve `git apply --check` temiz.
+- [ ] **DL-4:** DL-3 birleşti; halef sözleşmenin numarası ve sınıfı kararlaştı (XX-2: 1.1.0, ya da MOD-0148 halefi önce girerse bir sonraki boş küçük numara; 22.5), CT yaması yazıldı ve `git apply --check` temiz.
 - [ ] **DL-4:** MOD-0140 `listSuppliers` imleç düzeltmesi `main`'de (WW-6: ayrı MOD-0140 işi, merkezde; iş notunu CT açar; bu paket
   MOD-0140 dosyalarını yazmaz). DL-4 canlıya bundan önce çıkmaz; düzeltme olmadan 50'den fazla tedarikçili kiracıda seçici kayıt atlar.
 - [ ] **RT (22.14):** Ali'nin (GMG-ERP) Auth XMC-001 onayı yazılı; DL-3 ve DL-4 kabulü RT'yi beklemez.
@@ -969,7 +973,7 @@ satırı ve olay yazmaz (§0.5 "Storage"). Dışa aktarma bir okumadır; bu serv
 | Auth (modül rol şablonu) | Auth sahibi; XMC-001 onayı Ali'ye (GMG-ERP) yazılı sorulur | WW-7, 22.14 |
 | DL-3 / DL-4 geliştiricisi | Merkez | WW-12 |
 
-**Kapanan sorular** (2026-12-04, `docs/records/decisions/2026-12/ct-owner-decisions-2026-12-04-06.md`).
+**Kapanan sorular** (2026-12-04, `docs/records/decisions/2026-12/ct-owner-decisions-2026-12-04-06.md` ve `docs/records/decisions/2026-12/ct-owner-decisions-2026-12-04-07.md`).
 
 | # | Soru | Karar | Pakette |
 |---|---|---|---|
@@ -977,24 +981,24 @@ satırı ve olay yazmaz (§0.5 "Storage"). Dışa aktarma bir okumadır; bu serv
 | O-147-2 | Değerlendirme listesinde dışa aktarma | WW-2: karne ve değerlendirme listelerinde | KU-9, KA-11 |
 | O-147-3 | `submittedAt` kuralları ve pay | WW-3: varsayılan açılış anı, geçmiş serbest, gelecek yasak, 5 dakika pay; ekran ve servis | KU-13, 22.4, E-6, KA-5, KA-14 |
 | O-147-4 | Sütun sıralaması (E-8) | WW-4: kabul | E-8, KA-2 |
-| O-147-5 | Şirket okuma izni olmayan okuyucu | WW-5: sayfada tek açıklama. "Liste çalışır" kısmı ölçülen kodla çelişir: O-147-17 | KU-3, KA-7 |
+| O-147-5 | Şirket okuma izni olmayan okuyucu | WW-5: sayfada tek açıklama; "liste çalışır" kısmı XX-1 ile düştü | KU-3, KA-7 |
 | O-147-6 | `listSuppliers` imleç kusuru | WW-6: MOD-0140'ta ayrı düzeltme işi; DL-4 canlıya ondan önce çıkmaz | KU-10, 22.10 |
 | O-147-7 | Modül rol şablonu | WW-7: elle atama ve rol şablonu; şablon ayrı kapılı alt madde | EN-7, 22.14 |
-| O-147-8 | Sözleşme halefi | WW-8: sınıf ve numara merkez CT'de; öneri 22.5 "Sürüm", kayıt O-147-16 | 22.5 |
+| O-147-8 | Sözleşme halefi | WW-8: sınıf ve numara merkez CT'de; karar XX-2 | 22.5 |
 | O-147-9 | RCS-001 görünen kod | WW-9: ayrı revizyon, D-17 dışında | 22.1, §20 |
 | O-147-11 | Excel | WW-2: CSV + Excel | KU-9, KA-11 |
 | O-147-12 | D2 tek yazıcı | WW-8: merkez CT | EN-2 |
 | O-147-13 | Natig'e bilgi | WW-10: verildi | Sahiplik |
 | O-147-14 | Önceki karneler | WW-11: en çok 12 | KU-14, KA-15 |
 | O-147-15 | Geliştirici | WW-12: merkez | 22.10 |
+| O-147-16 | Sözleşme halefi ve E-6 ret kodu | XX-2 (merkez CT): 1.1.0, küçük sürüm gerekçeli istisna; MOD-0148 halefi önce girerse bir sonraki boş küçük numara; 422 `SUBMITTED_AT_IN_FUTURE` kalır; CT halefi dondururken tüketici yokluğunu yeniden ölçer | 22.5, 22.10 |
+| O-147-17 | Şirket okuma izni olmayan okuyucuda liste | XX-1 (Beste): tek açıklama, liste gösterilmez; §0.5 3b değişmez | KU-3, KA-7 |
 
 **Açık sorular.**
 
 | # | Soru | CT önerisi | Kime |
 |---|---|---|---|
 | O-147-10 | Yeni onay satırının notu: "D-17: DL-3, DL-4; DL-1, DL-2 `main`'de" yeterli mi? | Evet | Ali (GMG-ERP) / Beste |
-| O-147-16 | Sözleşme halefi: numara 1.1.0 (MOD-0148 halefi önce çıkarsa bir sonraki boş küçük numara); sınıf küçük sürüm, gerekçeli istisna; E-6 ret kodu 422 `SUBMITTED_AT_IN_FUTURE` (MOD-0185'in 400'ünden farkı gerekçeli, 22.5) | 22.5'teki öneri; CT karar kaydına yazılır | Merkez CT (WW-8) |
-| O-147-17 | WW-5 "liste çalışır": `mdm.legal-entities.read` olmayan okuyucuda liste yüklenemez (§0.5 3b, DL-1 kuralı). Çalıştırmak, okumalarda şirket doğrulamasını servis kimliğine çevirmek demektir: ayrı revizyon, DL-1 değişir, güvenlik etkisi var. Yoksa tek açıklama yeterli mi? | Tek açıklama yeterli; 3b değişmez; elle atama ve rol şablonu anahtarı verir | Beste |
 
 ### 22.12 Q-1…Q-13 izlenebilirlik
 
@@ -1014,7 +1018,7 @@ Yorum notu, kararın pakete nasıl çevrildiğini söyler.
 | Q-9 | OO-9: "Önizleme" etiketli önizleme, kesin puan sunucudan | KU-11, KA-13 | Ondalık aritmetik, bant yuvarlanmamış değerden |
 | Q-10 | OO-10: 409'a mevcut kimlik, "Mevcut değerlendirmeyi aç" | E-5, KU-12, KA-4, KA-14 | Kimlik yalnız aynı kiracı + şirketten; bağlantı `.read` ile |
 | Q-11 | OO-11: iki ayrı sayfa, menü Satın Alma → Tedarikçiler; rota ve sayfa anahtarını CT önerir | KU-1, KU-2 | Rota `/SupplyChain/…`, sayfa kodları KU-2; menü yeri WW-1 |
-| Q-12 | OO-12: mockup kapsamı esas; CT ekleyebilir; önceki karneler ve iki yönlü bağlantı; risk ve yeni metrik yok | KU-14, KU-15, E-9, E-8, KU-1 | Bu revizyonun CT ekleri: E-8 sıralama, E-9 değerlendirmede karne kimliği (bağlantı için gerekli), Golden Slim hızlı bakış, KU-3 şirket izni kuralı, sayfa yardımı. Hepsi mockup kapsamında; WW-4 (sıralama), WW-5 (şirket izni), WW-11 (12 satır) |
+| Q-12 | OO-12: mockup kapsamı esas; CT ekleyebilir; önceki karneler ve iki yönlü bağlantı; risk ve yeni metrik yok | KU-14, KU-15, E-9, E-8, KU-1 | Bu revizyonun CT ekleri: E-8 sıralama, E-9 değerlendirmede karne kimliği (bağlantı için gerekli), Golden Slim hızlı bakış, KU-3 şirket izni kuralı, sayfa yardımı. Hepsi mockup kapsamında; WW-4 (sıralama), WW-5 ve XX-1 (şirket izni), WW-11 (12 satır) |
 | Q-13 | OO-13: ek izin eksikse "Yeni değerlendirme" gizli, sunucu yine 403 | KU-4, KA-8 | Üç anahtar: `.evaluate`, `procurement.suppliers.read` (OO-1 ile), `mdm.legal-entities.read`; `procurement.suppliers.eligibility.read` ikincisiyle karşılanır |
 
 ### 22.13 Revizyon D-17 — değişiklik günlüğü
@@ -1102,6 +1106,22 @@ Kaynak: WW-1…WW-12 (`docs/records/decisions/2026-12/ct-owner-decisions-2026-12
 | Teslim dilimleri | — | DL-3 satırına RT alt maddesi ve 22.14 bölümü |
 
 D-17b'de değişmeyen: DL-1 ve DL-2'nin bütün kuralları ve kabul ölçütleri, DL-1 ve DL-2 satırları, D-17 öncesi §0.0–§21 metni, §22.13.
+
+### 22.16 Revizyon D-17c — değişiklik günlüğü
+
+Önceki sürüm: LF sha256 `53e0cfdcdd41592fef2733ddeca08b93cee1279eed0d2034d76d5357607bc956` (commit `f565cb5fa`; onay satırı yok).
+Kaynak: XX-1, XX-2 (`docs/records/decisions/2026-12/ct-owner-decisions-2026-12-04-07.md`).
+
+| Yer | D-17b | D-17c |
+|---|---|---|
+| Künye | `revision` D-17b | `revision` başına D-17c özeti; diğer alanlar aynı |
+| 22.0 | — | XX-1, XX-2 satırları |
+| KU-3, KA-7 | WW-5 ve ölçüm çelişkisi | XX-1: tek açıklama, liste gösterilmez, istek yok; sabotajlar (boş tablo, hata tostu, izin denetimi yok) |
+| 22.5 | 422 ve 1.1.0 CT önerisi | Karar XX-2 |
+| 22.10 | O-147-16, O-147-17 kapısı açık | kapandı; DL-4 sözleşme kapısı XX-2 ile |
+| 22.11 | açık O-147-10, O-147-16, O-147-17 | O-147-16, O-147-17 kapandı; açık yalnız O-147-10 |
+
+D-17c'de değişmeyen: DL-1 ve DL-2'nin bütün kuralları, kabul ölçütleri ve dilim satırları, D-17 öncesi §0.0–§21 metni, §22.13–§22.15.
 
 ## Teslim dilimleri
 
