@@ -90,7 +90,7 @@ public sealed class AuditTrailStandardTests(ITestOutputHelper output)
         // procurement-merkezi-iletim; Create/Update/Delete/BulkDelete Supplier left the debt (35 → 31). SubmitOnboardingCase stays (DL-4).
         // MOD-0143 DL-6 (2026-12-03; pack §21, Y-2 + R-5 / Q-3): RunThreeWayMatchCommand audited through procurement-merkezi-iletim,
         // in the match transaction — left the debt (27 → 26).
-        ["Diten.ProcurementService"] = new(Debt: 26, Exceptions: 0),
+        ["Diten.ProcurementService"] = new(Debt: 24, Exceptions: 0),
         ["Diten.SafetyStockService"] = new(Debt: 0, Exceptions: 0),
         // measured 2026-10-21 — WP-A1 (MVP-6, E-2 / BL-501): all 17 write commands audited through supplychain-merkezi-iletim
         // (shared forwarder, written in the command's own transaction), no debt, no exception. CT decision: CT-DECISIONS.md.

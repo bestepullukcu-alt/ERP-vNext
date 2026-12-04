@@ -20,3 +20,13 @@ public static class PurchaseOrderInvoiceability
     /// <summary>True when an invoice may be captured, matched or cleared against <paramref name="order"/>.</summary>
     public static bool IsInvoiceable(PurchaseOrderEntity order) => !NotInvoiceable.Contains(order.Status);
 }
+
+/// <summary>
+/// MOD-0143 DL-7 (owner decision D-03; pack §8, §12, §13) — segregation of duties: the user who captured an invoice cannot
+/// resolve its exception (any of the three decisions, no setting turns it off, no exception for a tenant administrator).
+/// </summary>
+public static class InvoiceSegregationOfDuties
+{
+    /// <summary>403 — the caller captured this invoice and may not resolve its exception.</summary>
+    public const string SelfResolutionForbiddenCode = "INVOICE_SELF_RESOLUTION_FORBIDDEN";
+}

@@ -128,4 +128,12 @@ public sealed class Invoice : EntityBase
 
     /// <summary>Match idempotency anahtarı. Aynı key ile replay → ikinci exception YOK, aynı outcome döner.</summary>
     public string? MatchIdempotencyKey { get; set; }
+
+    /// <summary>
+    /// MOD-0143 DL-7 (D-03, pack §4) — the user id (<c>ICurrentUserContext.UserId</c>) of whoever captured the invoice; written
+    /// once by a successful capture, never by its replay. An INTERNAL field: not in the request, the response or the contract.
+    /// <c>resolveMatchException</c> refuses this user (segregation of duties). Empty on invoices captured before DL-7 — then the
+    /// rule does not apply (H-3).
+    /// </summary>
+    public string? CapturedBy { get; set; }
 }

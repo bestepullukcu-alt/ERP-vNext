@@ -207,8 +207,8 @@ public abstract class InvoiceMatchDl7HostTestsBase(ProcurementMongoReplicaSet mo
         await Orders.UpdateOneAsync(x => x.TenantId == Tenant && x.LegalEntityId == Company && x.PoId == poId,
             Builders<PurchaseOrder>.Update.Set(x => x.IsDeleted, true).Set(x => x.DeletedAt, DateTimeOffset.UtcNow));
 
-    /// <summary>An invoice written to the store (1 × 10 against the order's line), in <paramref name="status"/>.</summary>
-    protected async Task<Invoice> SeedInvoice(string poId, InvoiceStatus status = InvoiceStatus.Captured, string? exceptionId = null)
+    /// <summary>An invoice written to the store (1 × 10 against the order's line), in <paramref name="status"/>; <paramref name="capturedBy"/> empty = captured before DL-7.</summary>
+    protected async Task<Invoice> SeedInvoice(string poId, InvoiceStatus status = InvoiceStatus.Captured, string? exceptionId = null, string? capturedBy = null)
     {
         var invoice = new Invoice
         {
@@ -221,6 +221,7 @@ public abstract class InvoiceMatchDl7HostTestsBase(ProcurementMongoReplicaSet mo
             Lines = [new InvoiceLine { PoLineId = "POL-1", ItemId = Item, Quantity = "1", UnitPrice = "10", LineAmount = "10" }],
             TotalAmount = "10",
             ExceptionId = exceptionId,
+            CapturedBy = capturedBy,
             LastMatchResult = status == InvoiceStatus.Exception ? InvoiceMatchResult.Exception : null,
             TenantId = Tenant,
             LegalEntityId = Company
@@ -230,10 +231,10 @@ public abstract class InvoiceMatchDl7HostTestsBase(ProcurementMongoReplicaSet mo
     }
 
     /// <summary>An invoice in <c>Exception</c> with its <c>Open</c> exception, both written to the store.</summary>
-    protected async Task<(Invoice Invoice, MatchException Exception)> SeedOpenException(string poId)
+    protected async Task<(Invoice Invoice, MatchException Exception)> SeedOpenException(string poId, string? capturedBy = null)
     {
         var exceptionId = Next("EXC");
-        var invoice = await SeedInvoice(poId, InvoiceStatus.Exception, exceptionId);
+        var invoice = await SeedInvoice(poId, InvoiceStatus.Exception, exceptionId, capturedBy);
         var exception = new MatchException
         {
             ExceptionId = exceptionId,

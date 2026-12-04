@@ -54,7 +54,7 @@ public sealed class InvoiceMatchBackendTests
         public required IGrnRepository Grns;
         public required FakeProductReferenceValidator Products;
 
-        public CaptureInvoiceHandler Capture() => new(Invoices, Suppliers, PurchaseOrders, Products);
+        public CaptureInvoiceHandler Capture() => new(Invoices, Suppliers, PurchaseOrders, Products, new FakeCurrentUserContext("ap-clerk"));
         public RunThreeWayMatchHandler Match(FakeMatchTolerancePolicy policy) => new(Invoices, PurchaseOrders, Grns, policy, new FakeCurrentUserContext("ap-matcher"));
         public ResolveMatchExceptionHandler Resolve() => new(Invoices, PurchaseOrders, new FakeCurrentUserContext());
         public GetInvoiceByIdHandler Get() => new(Invoices);
@@ -617,7 +617,7 @@ public sealed class InvoiceMatchBackendTests
 
         await suppliersA.CreateAsync(new SupplierEntity { SupplierId = Sup1 }, default);
         await posA.CreateAsync(new PurchaseOrderEntity { PoId = Po1, SupplierId = Sup1, Currency = Ccy, Status = PoStatus.Approved }, default);   // DL-7 J-2 (UU-1): a Draft order takes no invoice
-        await new CaptureInvoiceHandler(repoA, suppliersA, posA, products).Handle(NewCapture(), default);
+        await new CaptureInvoiceHandler(repoA, suppliersA, posA, products, new FakeCurrentUserContext("ap-clerk")).Handle(NewCapture(), default);
 
         // LE-A sees its invoice; LE-B (same tenant, same store) sees none.
         Assert.Single((await new ListInvoicesHandler(repoA).Handle(new ListInvoicesQuery(), default)).Data!.Items);
@@ -644,7 +644,7 @@ public sealed class InvoiceMatchBackendTests
         await suppliersA.CreateAsync(new SupplierEntity { SupplierId = Sup1 }, default);
         await posA.CreateAsync(new PurchaseOrderEntity { PoId = Po1, SupplierId = Sup1, Currency = Ccy, Status = PoStatus.Approved }, default);   // DL-7 J-2 (UU-1): a Draft order takes no invoice
 
-        var created = await new CaptureInvoiceHandler(repoA, suppliersA, posA, products).Handle(NewCapture(), default);
+        var created = await new CaptureInvoiceHandler(repoA, suppliersA, posA, products, new FakeCurrentUserContext("ap-clerk")).Handle(NewCapture(), default);
         var invoiceId = created.Data!.InvoiceId;
 
         // Same store, same tenant, DIFFERENT legal entity → invisible.

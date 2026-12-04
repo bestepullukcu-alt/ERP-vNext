@@ -23,6 +23,10 @@ Bu dosyada yalnız **bildirim** durur; bir komutun denetlenip denetlenmediği bu
 
 > **Fatura eşleştirme** — `RunThreeWayMatchCommand` aynı izle işaretlidir (`InvoiceMatchCentralAudit`: kategori `MasterData`, kaynak modül `procurement-invoice-match`, olay `LifecycleTransition` · `Invoice`; paket §21, sahip kararları Y-2, R-5 / Q-3). Olay; faturanın önceki `Open` istisnalarının `superseded` kapanışı, yeni istisna ve fatura yazımıyla (D-04 `ClearedForPayment` dahil) aynı Mongo işleminde yazılır (`InvoiceMatchRepository.SaveMatchAsync` → `CentralAuditTransaction.EnlistAsync`); ret (403 / 404 / 409) ve aynı `Idempotency-Key` ile tekrar satır bırakmaz. Satır "Bilinen borç"tan çıkarıldı (27 → 26). Bayat istisnaları bir kez kapatan bakım işi (`StaleMatchExceptionCloser`, Q-2) komut değildir; merkezi günlüğe yazmaz (sahip kararı J-3 — iz iş raporu + dilim kabul kaydı + `ResolvedBy` bakım işareti). `CaptureInvoiceCommand` ve `ResolveMatchExceptionCommand` MOD-0143 DL-7'ye kadar borçta kalır.
 
+Ölçüm notları (2026-12-04, MOD-0143 DL-7):
+
+> **Fatura yakalama ve istisna çözümü** — `CaptureInvoiceCommand` (olay `Create` · `Invoice`) ve `ResolveMatchExceptionCommand` (olay `LifecycleTransition` · `MatchException`) aynı izle işaretlidir (`InvoiceMatchCentralAudit`: kategori `MasterData`, kaynak modül `procurement-invoice-match`; paket §21, sahip kararları R-5 ve D-03). Yakalamada olay, faturanın eklenmesiyle aynı Mongo işleminde yazılır (`InvoiceMatchRepository.CreateCapturedAsync` → `CentralAuditTransaction.EnlistAsync`); çözmede istisna, fatura ve olay tek işlemdedir (`InvoiceMatchRepository.SaveResolutionAsync`). Ret (403 — görev ayrılığı dahil, 404, 409, 422) ve aynı `Idempotency-Key` ile tekrar satır bırakmaz; kayıtta not, tutar, fiyat ve anahtar değeri yoktur. İki satır "Bilinen borç"tan çıkarıldı (26 → 24). Silme komutları (`DeleteInvoiceCommand`, `BulkDeleteInvoiceCommand`) borçta kalır (paket §21).
+
 ## İstisnalar
 
 | komut | sınıf | gerekçe |
@@ -45,7 +49,6 @@ Bu liste **yalnız küçülür**. Satır eklemek yasaktır; denetlenen ya da sil
 - BulkDeletePurchaseOrderCommand
 - BulkDeleteRequisitionCommand
 - BulkDeleteRfxEventCommand
-- CaptureInvoiceCommand
 - CreateClauseCommand
 - CreateContractCommand
 - CreatePurchaseOrderCommand
@@ -57,7 +60,6 @@ Bu liste **yalnız küçülür**. Satır eklemek yasaktır; denetlenen ya da sil
 - DeleteRequisitionCommand
 - DeleteRfxEventCommand
 - PublishRfxEventCommand
-- ResolveMatchExceptionCommand
 - SubmitBidCommand
 - SubmitOnboardingCaseCommand
 - SubmitRequisitionCommand
