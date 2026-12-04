@@ -12,12 +12,14 @@ Bu dosyada yalnız **bildirim** durur; bir komutun denetlenip denetlenmediği bu
 | auth-kullanici-iletimi | b | yazıcı | IUserAuditRecorder.RecordAsync/AdminPasswordReset.ResetAsync |
 | auth-gunlugu | aday | yazıcı | IAuthAuditService.WriteAsync/IAuthAuditService.WriteEmptyRoleLoginAsync |
 | auth-rbac-gunlugu | aday | yazıcı | IRbacAuditRecorder.RecordAsync |
+| auth-tedarikci-erisim-gecmisi | c | yazıcı | ISupplierAccessAuditWriter.WriteAttemptOnceAsync |
 
 Ölçüm notları (2026-10-02; `yol = aday` kabul edilmemiş demektir ve o ize giden komut borçta kalır):
 
 > **auth-kullanici-iletimi** — `authAuditLogs` + `IPlatformAuditForwarder` ile merkezi günlüğe. En iyi çaba: iletim hatası yutulur. BL-529 (2026-10-04): yönetici parola sıfırlaması aynı yazıcıyı `AdminPasswordReset.ResetAsync` içinden çağırır (kayıt `finally`'de, her sıfırlama yolu bu yardımcıdan geçer) — belirteç o çağrıdır.
 > **auth-gunlugu** — `authAuditLogs`: yazılıyor, güncelleme/silme yok — ama okuyan uç YOK; eşdeğer iz kabul koşulu (kural §5.c-3) sağlanmıyor.
 > **auth-rbac-gunlugu** — `authAuditLogs` (rol/izin değişiklikleri): aynı gerekçe — okuyan uç yok.
+> **auth-tedarikci-erisim-gecmisi** — MOD-0360-FU01 DL-1 (CT kararı A-1, 2026-11-13, `CT-DECISIONS.md`): tedarikçi kullanıcı bağının üç komutu (`CreateSupplierActorBindingCommand`, `RevokeSupplierActorBindingCommand`, `CorrectSupplierActorBindingCodeCommand`) `authAuditLogs`'a `EntityType` + `EntityId` ile yazar. Kural §5.c beş koşul, her biri DL-1 testiyle: (1) kim / ne / ne zaman / kiracı — `SupplierAccessAuditWriterTests`; (2) yazıcı ve okuyucuda güncelleme / silme üyesi yok — aynı sınıf; (3) kiracı tarafında okunur: `GET api/users/supplier-bindings/{id}/history` (`auth.supplier-bindings.read`), okuma merkezi günlüğe meta-denetim satırı bırakır, teslim edilemezse 503 — `SupplierBindingHistoryHttpTests`; (4) gerçek depo, önce-yaz (çağıranın kimliğiyle bir kez), sonuç satırı iş yazımıyla AYNI Mongo işleminde, deneme yazılamazsa komut 503 ve iş verisi yok (K2) — `SupplierAccessAuditWriterTests`, `SupplierBindingHistoryHttpTests`; (5) bu satır + `AcceptedTrails`. Belirteç deneme satırının çağrısıdır; üç işleyici de onu iş yazımından önce çağırır.
 
 ## İstisnalar
 

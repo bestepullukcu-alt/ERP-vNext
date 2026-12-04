@@ -6,7 +6,26 @@
 @{
     ViewData["Title"] = SharedLocalizer["Details"].Value;
     Layout = "_LayoutTenantShell";
+}
 
+@* WP-PROC-COMMON-01 DL-2 (UAS-001): without procurement.grn.read the page draws nothing but the access-denied explanation —
+   no title, no form, no card, no button, no page script or L10n block. No redirect: the address stays.
+   Display only: the service's [HasPermission] stays the authority (UAS-001 §4). *@
+@if (!Perms.Has("procurement.grn.read"))
+{
+    <partial name="_AccessDenied" model="@Localizer["GrnTitle"].Value" />
+    return;
+}
+
+@* AC-A2: the record could not be shown at this address — "not found" only for a service 404, the access-denied
+   face for a service 403, the general error text for any other failed read. No redirect to the list. *@
+@if (ViewData["RecordState"] is string recordState)
+{
+    <partial name="~/Views/Procurement/Grn/_RecordUnavailable.cshtml" model="recordState" />
+    return;
+}
+
+@{
     var status = Model.Status ?? "Draft";
     var statusClass = status switch
     {

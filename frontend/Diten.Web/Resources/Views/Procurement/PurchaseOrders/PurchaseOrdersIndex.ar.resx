@@ -57,4 +57,8 @@
   <data name="ErrorUnknownReference" xml:space="preserve"><value>تعذّر العثور على المورد أو طلب الشراء أو الصنف.</value></data>
   <data name="ErrorValidationFailed" xml:space="preserve"><value>البيانات المرسلة غير مكتملة أو تحتوي على قيم غير صالحة. تحقق من الحقول وحاول مرة أخرى.</value></data>
   <data name="ErrorSupplierNotTransactable" xml:space="preserve"><value>هذا المورد مغلق أمام المعاملات في هذه الشركة. تحقّق من حالته في سجل المورد.</value></data>
+  <data name="RecordNotFoundTitle" xml:space="preserve"><value>لم يتم العثور على أمر الشراء</value></data>
+  <data name="RecordNotFoundMessage" xml:space="preserve"><value>ربما تم حذف السجل أو أنه يتبع شركة أخرى. ارجع إلى القائمة وافتح السجل منها.</value></data>
+  <data name="RecordLoadFailedTitle" xml:space="preserve"><value>تعذّر تحميل السجل</value></data>
+  <data name="RecordLoadFailedMessage" xml:space="preserve"><value>لم تستجب الخدمة كما هو متوقع. حدّث الصفحة بعد قليل؛ وإذا استمرت المشكلة فتواصل مع المسؤول.</value></data>
 </root>

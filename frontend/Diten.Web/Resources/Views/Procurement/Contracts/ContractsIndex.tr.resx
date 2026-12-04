@@ -70,4 +70,8 @@
   <data name="ErrorValidationFailed" xml:space="preserve"><value>Gönderilen bilgiler eksik ya da geçersiz değer içeriyor. Alanları kontrol edip yeniden deneyin.</value></data>
   <data name="ErrorDuplicateClause" xml:space="preserve"><value>Kütüphanede bu kategori ve başlıkta bir madde zaten var.</value></data>
   <data name="ErrorSupplierNotTransactable" xml:space="preserve"><value>Tedarikçi bu şirkette işleme kapalı. Tedarikçi kaydındaki durumu kontrol edin.</value></data>
+  <data name="RecordNotFoundTitle" xml:space="preserve"><value>Sözleşme bulunamadı</value></data>
+  <data name="RecordNotFoundMessage" xml:space="preserve"><value>Kayıt silinmiş ya da başka bir şirkete ait olabilir. Listeye dönün ve kaydı oradan açın.</value></data>
+  <data name="RecordLoadFailedTitle" xml:space="preserve"><value>Kayıt yüklenemedi</value></data>
+  <data name="RecordLoadFailedMessage" xml:space="preserve"><value>Servis beklendiği gibi yanıt vermedi. Biraz sonra sayfayı yenileyin; sorun sürerse yöneticinize başvurun.</value></data>
 </root>

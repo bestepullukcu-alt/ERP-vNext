@@ -150,6 +150,11 @@ public static class DependencyInjection
         })
             .WithoutRedirects(); // BL-454 — carries the internal API key: never follows a redirect.
 
+        // MOD-0360-FU01 — the supplier eligibility read (Auth -> Gateway -> Procurement) with the administrator's own
+        // bearer. The address comes from configuration only (SupplierEligibility:GatewayBaseUrl); no redirect is
+        // followed and the Authorization header is redacted in the client's request logging.
+        SupplierEligibilityClient.Register(services, configuration);
+
         // Tenant Context Registration
         services.AddScoped<TenantContext>();
         services.AddScoped<ITenantContext>(sp => sp.GetRequiredService<TenantContext>());
