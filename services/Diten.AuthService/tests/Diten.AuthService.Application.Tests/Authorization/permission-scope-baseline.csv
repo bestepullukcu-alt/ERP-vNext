@@ -25,6 +25,8 @@ auth.users.delete,0
 auth.users.lookup-validation,0
 auth.users.lookup,0
 auth.users.account-kind.manage,0
+auth.supplier-bindings.manage,0
+auth.supplier-bindings.read,0
 auth.users.read,0
 auth.users.update,0
 auth.users.export,0
