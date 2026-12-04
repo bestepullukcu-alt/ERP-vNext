@@ -1,0 +1,35 @@
+POLICY-REVIEW-START
+reviewer: /root/sdk_acquisition_result_review_01
+request-sha256: da055f8a0637939afa7fabd96156f61ca4447c4e7dd2924286534d9096a53e61
+outer-zip-bytes: 7819932
+outer-zip-sha256: 37b2837b13b93dd8470055706e2039afc2eead98e212bfe33fa4ce02dcbea585
+manifest-results: outer15/15 input77/77 annex132/132; CRC pass
+review-verdict: UYGUN
+critical: 0
+blocking: 0
+other: 1
+scope: STOP/report/preservation validity only
+REPORT_PRESERVATION_VALIDITY: true
+SDK_ACQUIRED: false
+FILES_VERIFIED: false
+actual-child-close: true (worker original closed-state export; no Root same-kernel capture)
+actual-exit: 98
+actual-stdout: 294 B dc22276b8fec4c9886ac1350774a5af2dce0f3ef4f5cd52c9adca84322b4ecf6
+actual-stderr: 0 B e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+preservation: current119/119 match before=after; missing84/84 absent; A exact2 reports
+network: metadata URL one GET-intent attempt; DNS/getaddrinfo11001; checksum0 binary0; outbound/server receipt unproven
+source-chain: command07/body07/two descriptive replacements/payload11/START11/POLL11/prompt/fullGO match
+sourcepack: 74 blob IDs, digest4c883bb62798193556983ca09a9701ed1a8df35b65a042c33c02ca948e3aa173
+normal: recorded02 exit0 + integrity03 exit0; raw/canonical producer hash rechecked, no gate execution
+profile: preflight unknown_required0 is candidate file profile only, no official SDK verification
+open: V/F2,3guards,0pairs,0runtimeStages,AC45/E4
+recommended-WP-result: REWORK after report/verification trace; no report rewrite or queue write
+retry-permission: none; second attempt/resource/context requires concrete owner scope + exact reviews/normal gate/new Root GO
+requested-model-effort: HIGH review/inherited
+actual-model-effort: unknown/unmeasured
+measured-at: 2026-12-04T09:11:56.117400+00:00
+execution-limits: host readonly archive/JSON/XML/presence/hash inspection only; no supplied code/Git/network/DNS/HTTP/SDK/native execution
+MD-bytes: 13113
+MD-sha256: 6718b845e3ab04dd4e31d3a068f2269e707d879833685b183d0055a0812fa123
+proof-bytes: 143199
+proof-sha256: 5899710e8559e97d1892330f75b81b2de57770dd78aa30ab5f2cb647f47818c8

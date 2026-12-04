@@ -1,0 +1,167 @@
+{
+  "schema": "PVG-SDK-DNS-RETRY-SCOPE-INDEPENDENT-REVIEW-01",
+  "date_context": "2026-12-04 Asia/Baku",
+  "reviewer": "/root/sdk_dns_retry_scope_review_01",
+  "author": "/root/sdk_pinned_document_transport_author_01",
+  "packager": "Root",
+  "requested_model_effort": "inherited HIGH",
+  "actual_model_effort": "unknown/unmeasured",
+  "verdict": "UYGUN",
+  "verdict_scope": "Only presentation of exact plan for owner scope decision; no launch, SDK, DNS, GO, acceptance or waiver",
+  "counts": {
+    "critical": 0,
+    "blocking": 0,
+    "other": 1
+  },
+  "input_request": {
+    "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\GOVERNANCE-REVALIDATION-EXECUTION-01\\VT-R5-SDK-DNS-RETRY-SCOPE-REQUEST-01.txt",
+    "bytes": 3664,
+    "sha256": "738d17785992e707d1023324b8688aac9bacc77cda0fe755b3516fd0aa411ccc"
+  },
+  "input_zip": {
+    "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\GOVERNANCE-REVALIDATION-EXECUTION-01\\VT-R5-SDK-DNS-RETRY-SCOPE-REVIEW-01.zip",
+    "bytes": 15581784,
+    "sha256": "dd1c75f62a614de9fea19febf2791532ea5b6721e7b28e0cc584733b520e3958"
+  },
+  "review": {
+    "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\GOVERNANCE-REVALIDATION-EXECUTION-01\\VT-R5-SDK-DNS-RETRY-SCOPE-REVIEW-01.md",
+    "bytes": 11733,
+    "sha256": "d7e20486c2b6e2f9311395d09d5e0eb29bacf1307edefb1ccbb41c0a651a5f08"
+  },
+  "provided_dispatch_CT_commit": "d3203dd4f171cc7dabcd6e19d53e02cf1f15fbff",
+  "CT_commit_verified_by_Git": false,
+  "top_proposal": {
+    "bytes": 16261,
+    "sha256": "883dc46d99012edc16158910dcc79f1f2eb9d9d598162bef54186761c18b5060",
+    "read": "full"
+  },
+  "top_proof": {
+    "bytes": 11950,
+    "sha256": "a26392019bbc19f179816b47aa9561b014e8fcff8f9c227223076548d43da029",
+    "read": "full"
+  },
+  "recursive_manifest_verification": {
+    "archive_instances": 28,
+    "manifest_files": 8,
+    "hash_references_checked": 456,
+    "hash_mismatches": 0,
+    "manifest_entry_missing": 0,
+    "exact_duplicate_entry_names": 0,
+    "includes_repeated_nested_copies": true,
+    "extracted_to_disk": false
+  },
+  "line_ending_pin_reconciliation": {
+    "files": [
+      "control-tower-sop.md",
+      "control-tower-operating-card.md",
+      "docs-organization.md",
+      "configuration-safety.md",
+      "status-reporting-and-evidence.md"
+    ],
+    "method": "Archive LF bytes read; only in-memory LF-to-CRLF reconstruction; all 5 claimed bytes and SHA256 matched",
+    "original_host_files_rehashed": false
+  },
+  "first_attempt": {
+    "status": "STOP",
+    "entered_UTC": "2026-12-04T08:44:08.052Z",
+    "closed_UTC": "2026-12-04T08:44:13.080Z",
+    "pid": 4036,
+    "exit_code": 98,
+    "signal": null,
+    "metadata_GET_attempt": 1,
+    "successful_metadata": 0,
+    "checksum_attempts": 0,
+    "binary_attempts": 0,
+    "SDK_execution_reported": false,
+    "error": "URLError: <urlopen error [Errno 11001] getaddrinfo failed>",
+    "before_rows": 119,
+    "after_rows": 119,
+    "recorded_preservation_pair_differences": 0,
+    "actual_119_host_files_rehashed": false,
+    "post_preservation_reported": true,
+    "source_files": 9,
+    "old_tools": 9,
+    "runtime_declared": 181,
+    "runtime_surviving": 97,
+    "runtime_missing": 84,
+    "compile_immutable": 3,
+    "report_inventory_empty": true,
+    "report_closure_empty": true
+  },
+  "findings": [
+    {
+      "id": "O1",
+      "severity": "other",
+      "blocking": false,
+      "title": "DNS raw tool transcripts absent; observation provenance remains secondary",
+      "references": [
+        "PROPOSAL-01.md:28-30",
+        "PROPOSAL-01.proof.json/root_supplied_DNS_observations",
+        "VT-R5-SDK-DNS-CONTEXT-OBSERVATION-01.json"
+      ],
+      "effect": "Does not establish exact same user/token, effective proxy, resolver failure host or root cause; must not substitute future actual same-context preflight or tool acceptance",
+      "proposal_discloses_limit": true,
+      "plan_decision_blocked": false
+    }
+  ],
+  "authority": {
+    "new_owner_scope_decision_required": true,
+    "reason": "Prior exact A1 owner approval explicitly forbids acquisition retry; first attempt STOP consumed GO",
+    "prior_proposal_sha256": "74f05cab09a9c17006d97dfc245bff5d7a21bb011d33bbf6a412eda24f286c34",
+    "owner_approval_sha256": "be237c5c7220fe1da1c21d58954bd04ec2f0de0bdacbe7a2cfe93a96d9576f32",
+    "normative_sections": [
+      "SOP 19.4:1214-1226",
+      "operating-card S-117:446-457",
+      "operating-card 7:774-799"
+    ],
+    "prior_reviews_adopted_as_current_verdict": false
+  },
+  "plan_recommendation": "Present only proposal line75 narrow owner decision with line77 yes/no effects and all later gates; do not launch",
+  "unresolved_before_launch": [
+    "Owner exact additional attempt/resource decision",
+    "Separate new WP/authority, not replay WP1/GO1",
+    "Future full readable launcher/payload/source and permitted in-memory diff pinning",
+    "Same normal user and genuine chosen-parent env; effective proxy/bypass without secret dumps",
+    "Exact <=25000 Win32 UTF16 code-unit command and actual bounded DNS/stdin/stream/capture/owned-handle behavior",
+    "New independent full source review and normal gate",
+    "New exact Root acquisition-only GO",
+    "Fresh actual official tool security acceptance",
+    "One same-context destination/effective-proxy DNS preflight; first failure consumes slot; no A2 before success",
+    "Fresh A2 absence/canonical/nonreparse/disk and all original acquisition/closure caps"
+  ],
+  "preserved_acceptance_state": {
+    "source9_guards": 3,
+    "source_guards_read_only": [
+      "Driver.cs:37",
+      "observe-case.ps1:15-16",
+      "run-matrix.py:551-552"
+    ],
+    "V": "OPEN",
+    "F2": "OPEN",
+    "AC45": "OPEN",
+    "valid_pairs": 0,
+    "runtime_stages": 0,
+    "SDK_or_runtime_GO": false
+  },
+  "read_scope_limits": [
+    "Large result proof selected result/host/STOP/network/preservation/count fields, not a new semantic audit of all static-selector evidence rows",
+    "Archive source07 and START11/POLL11 read as text only; no bundled code executed",
+    "DNS observation is Root summary without original transcript",
+    "Current host files, A1 enumeration, A2 absence, disk, proxy/environment, token and remote official ZIP not measured",
+    "No new full future-launcher review because future source does not exist",
+    "Read-only hash helper alias error corrected; no source or input mutation"
+  ],
+  "actual_actions": {
+    "archive_read_hash": true,
+    "output_files": 3,
+    "Git": false,
+    "network_DNS_HTTP_web": false,
+    "SDK_binary_assembly_native": false,
+    "bundled_source_parser_guard_gate_selector": false,
+    "A2_helper_WP_GO_approval_created": false,
+    "product_changed": false,
+    "other_agents_spawned": false,
+    "author_peer_chat_read": false
+  },
+  "encoding": "UTF-8 without BOM, LF only; exclusive CreateNew"
+}
