@@ -15,3 +15,7 @@
 | BBB-4 | MOD-0143 DL-7 AC-X14 — geçersiz karar 400 mü 422 mi | **400 kalır.** Procurement'ın genel doğrulama düzeni (MediatR `ValidationBehavior`) korunur. Paket metni ("422 `VALIDATION_FAILED`") bir sonraki revizyonda düzeltilir; kod işi yok. |
 | BBB-5 | MOD-0143 DL-7 — iptal ve ret ayrı durum mu | **Tek durum yeter.** Ret de `Cancelled`'dır; `PoStatus`'a yeni değer eklenmez, MOD-0141'e dokunulmaz. Paket metni bir sonraki revizyonda hizalanır. |
 | BBB-6 | Tüm MVP'lerin baştan canlı testi | **Ertelendi** ("şimdilik kalsın, daha sonra yaparız"). Önerilen biçim: MVP başına 3–5 uçtan uca akış turu. Sıra: önce iade kusurları. |
+| BBB-7 | MOD-0175 FU-0175-Q5-03 (`listHoldsBySource`) kodlama yetkisi — ana paketin `approvals.tsv` satırı yok, paket FU'yu yalnız adlandırıyor | **Karar kaydı yeter.** Yetki: BBB-1 + bu kayıt + `WP-0175-Q5-03-list-holds-by-source.md`. CT notu: "onaylı paket olmadan kod yok" kuralının sahip kararıyla bilinçli istisnasıdır (AAA-2 emsali); `pack_approval.py` kırmızı kalır ve PR açıklamasında belirtilir. Kapsam yalnız iş notundaki uç nokta, testleri ve indekstir. |
+| BBB-8 | FU-0175-Q5-03 dalı | Tek çalışma dalı (MVP-1 hattı); derleme, test ve sabotaj ayrık worktree'de. |
+| BBB-9 | İade karantina kutusunda kapanmış / iptal edilmiş kayıtlar | **Hepsi listelenir**; durum sütunu açık olanı gösterir. |
+| BBB-10 | WP-0175-Q5-03 K-10, K-11 | Öneriler kabul: canlıda iadeye bağlı kayıt çıkmazsa ayrı teşhis işi; Recall ekranına bağlama ayrı iş. Teknik sorular K-3, K-4, K-6…K-9 CT tarafından öneri yönünde kapatıldı. |

@@ -1,6 +1,6 @@
 # WP-0175-Q5-03 — MOD-0175 `listHoldsBySource`: bir kaynak belgenin karantina kayıtları (`GET /api/quarantine/holds/by-source`)
 
-Tarih: 2026-12-04 · Veren: merkez CT (Beste adına) · Durum: **TASLAK — başlama kapısı KAPALI (§0: G-2, G-5 açık); kod yok**
+Tarih: 2026-12-04 · Veren: merkez CT (Beste adına) · Durum: **hazır (ready) — G-1/G-2 sahip kararı BBB-7 ile (bilinçli istisna, `pack_approval.py` kırmızı kalır), G-5 BBB-8 ile kapandı (`ct-owner-decisions-2026-12-04-11.md`); kod sırası CT kuyruğunda (MOD-0186 İş A'dan sonra)**
 
 > Bu belge kod, commit, push, PR ya da dağıtım izni değildir. Paket ile bu iş notu çelişirse **paket geçerlidir**; çelişkiyi CT'ye
 > yaz, kendin çözme.
@@ -248,17 +248,17 @@ Her biri: değişiklik + kırmızı test adı + çıktı özeti → geri al (sha
 
 | # | Soru | Sahip | CT önerisi | Durum |
 |---|---|---|---|---|
-| K-1 | Bu işin **kodlama yetkisi** nereden gelir? Paket FU'yu yalnız adlandırıyor, kapsamını yazmıyor; ana paketin `approvals.tsv`'de satırı yok ve `pack_approval.py` `origin/main`'de "onay yok — onay satırı gerekli" diyor | Beste (yetki); onay satırı / paket revizyonu Ali (GMG-ERP, yazan ≠ onaylayan) | İki adım: (1) mevcut paket baytlarına onay satırı (ya da FU-0175-Q5-03 bölümü eklenmiş küçük revizyon + onay); (2) bu iş notu kapsamı sınırlar. Yalnız karar kaydıyla gitmek (AAA-2 emsali) mümkün ama G-1 aracı yine kırmızı kalır | TBD |
-| K-2 | Hangi dalda yazılır? | Beste | Tek çalışma dalı (MVP-1 hattı, `feature/sce/mod-0173-inventory-ledger-valuation`), ayrık worktree'de derleme; modül sonunda tek PR | TBD |
-| K-3 | Eksik ya da boş parametre: 400 mü, boş liste mi? Sözleşme bu operasyona `400` yazmıyor | merkez CT (sözleşme sahibi) | 400 `INVALID_REQUEST`, sözleşme değişmeden (genel hata şeması). Sözleşmeye `400` eklemek ayrı eklemeli sürüm ister; bu işte yok | TBD |
-| K-4 | `sourceDocumentId` büyük/küçük harf: Guid ise küçük harfe çevirelim mi? | merkez CT | Evet, Guid çözülürse `D` biçimi; değilse ordinal tam eşitlik | TBD |
-| K-5 | Kapanmış (`Decided`) ve iptal edilmiş (`Voided`) kayıtlar listede olsun mu? | Beste | Evet, hepsi; kullanıcı iadeden doğan kaydın sonucunu da görmeli. Web zaten durumu gösteriyor | TBD |
-| K-6 | 200'den fazla kayıt olursa ne olur? Sözleşmede sayfalama ya da "kesildi" işareti yok | merkez CT | İlk 200 (sabit sıra); bugün gerçekçi değil. Gerekirse ayrı eklemeli sürüm | TBD |
-| K-7 | `listHolds` gibi okuma anında karar uzlaştırması yapılsın mı? | merkez CT | Hayır; salt okunur kalsın. Durum, kayıt sayfasında `getHold` ile uzlaşır | TBD |
-| K-8 | Paketin ön bilgisinde Inventory portu 5066 yazıyor; §3 ve `ocelot.json` 5067 | CT (paket yazarı) | §3 geçerli; paket bir sonraki revizyonda düzeltilir. Bu iş paket dosyasına dokunmaz | TBD |
-| K-9 | `SourceDocument` için yeni Mongo indeksi eklensin mi? | merkez CT | Evet, `{ TenantId, LegalEntityId, SourceDocument.Module, SourceDocument.Id }`, benzersiz değil (DB-001). Hayır denirse A6/T2 düşer | TBD |
-| K-10 | Canlıda iadeye bağlı karantina kaydı yoksa (intake almadıysa) ne yapılır? | Beste | Ayrı teşhis işi (MOD-0175 intake / MOD-0186 hareket alanları); bu işin kabulü yalnız ucun doğru çalışmasıdır | TBD |
-| K-11 | MOD-0177 (Recall) bu ucu bugün kullanıyor mu, kullanmalı mı? | MOD-0177 sahibi (Beste) | Bugün kullanmıyor (Inventory testlerinde `by-source` çağrısı yok; ölçüldü). Recall ekranına bağlanması ayrı iş | TBD |
+| K-1 | Bu işin **kodlama yetkisi** nereden gelir? Paket FU'yu yalnız adlandırıyor, kapsamını yazmıyor; ana paketin `approvals.tsv`'de satırı yok ve `pack_approval.py` `origin/main`'de "onay yok — onay satırı gerekli" diyor | Beste (yetki); onay satırı / paket revizyonu Ali (GMG-ERP, yazan ≠ onaylayan) | İki adım: (1) mevcut paket baytlarına onay satırı (ya da FU-0175-Q5-03 bölümü eklenmiş küçük revizyon + onay); (2) bu iş notu kapsamı sınırlar. Yalnız karar kaydıyla gitmek (AAA-2 emsali) mümkün ama G-1 aracı yine kırmızı kalır | **karar BBB-7** — karar kaydı + bu iş notu yeter (AAA-2 emsali, bilinçli istisna); G-1 aracı kırmızı kalır, PR'da açıklanır (`ct-owner-decisions-2026-12-04-11.md`) |
+| K-2 | Hangi dalda yazılır? | Beste | Tek çalışma dalı (MVP-1 hattı, `feature/sce/mod-0173-inventory-ledger-valuation`), ayrık worktree'de derleme; modül sonunda tek PR | **karar BBB-8** — tek çalışma dalı (MVP-1 hattı), ayrık worktree'de derleme/test (`ct-owner-decisions-2026-12-04-11.md`) |
+| K-3 | Eksik ya da boş parametre: 400 mü, boş liste mi? Sözleşme bu operasyona `400` yazmıyor | merkez CT (sözleşme sahibi) | 400 `INVALID_REQUEST`, sözleşme değişmeden (genel hata şeması). Sözleşmeye `400` eklemek ayrı eklemeli sürüm ister; bu işte yok | **CT kararı** — öneri kabul: 400 `INVALID_REQUEST`, sözleşme değişmez |
+| K-4 | `sourceDocumentId` büyük/küçük harf: Guid ise küçük harfe çevirelim mi? | merkez CT | Evet, Guid çözülürse `D` biçimi; değilse ordinal tam eşitlik | **CT kararı** — öneri kabul |
+| K-5 | Kapanmış (`Decided`) ve iptal edilmiş (`Voided`) kayıtlar listede olsun mu? | Beste | Evet, hepsi; kullanıcı iadeden doğan kaydın sonucunu da görmeli. Web zaten durumu gösteriyor | **karar BBB-9** — hepsi listelenir (`ct-owner-decisions-2026-12-04-11.md`) |
+| K-6 | 200'den fazla kayıt olursa ne olur? Sözleşmede sayfalama ya da "kesildi" işareti yok | merkez CT | İlk 200 (sabit sıra); bugün gerçekçi değil. Gerekirse ayrı eklemeli sürüm | **CT kararı** — öneri kabul: ilk 200, sabit sıra |
+| K-7 | `listHolds` gibi okuma anında karar uzlaştırması yapılsın mı? | merkez CT | Hayır; salt okunur kalsın. Durum, kayıt sayfasında `getHold` ile uzlaşır | **CT kararı** — öneri kabul: uzlaştırma yok |
+| K-8 | Paketin ön bilgisinde Inventory portu 5066 yazıyor; §3 ve `ocelot.json` 5067 | CT (paket yazarı) | §3 geçerli; paket bir sonraki revizyonda düzeltilir. Bu iş paket dosyasına dokunmaz | **CT kararı** — öneri kabul; paket revizyonunda düzeltilir |
+| K-9 | `SourceDocument` için yeni Mongo indeksi eklensin mi? | merkez CT | Evet, `{ TenantId, LegalEntityId, SourceDocument.Module, SourceDocument.Id }`, benzersiz değil (DB-001). Hayır denirse A6/T2 düşer | **CT kararı** — öneri kabul: indeks eklenir |
+| K-10 | Canlıda iadeye bağlı karantina kaydı yoksa (intake almadıysa) ne yapılır? | Beste | Ayrı teşhis işi (MOD-0175 intake / MOD-0186 hareket alanları); bu işin kabulü yalnız ucun doğru çalışmasıdır | **karar BBB-10** — öneri kabul: ayrı teşhis işi (`ct-owner-decisions-2026-12-04-11.md`) |
+| K-11 | MOD-0177 (Recall) bu ucu bugün kullanıyor mu, kullanmalı mı? | MOD-0177 sahibi (Beste) | Bugün kullanmıyor (Inventory testlerinde `by-source` çağrısı yok; ölçüldü). Recall ekranına bağlanması ayrı iş | **karar BBB-10** — öneri kabul: bağlama ayrı iş (`ct-owner-decisions-2026-12-04-11.md`) |
 
 ## 11. Ölçüm kaydı (bu taslak için)
 
