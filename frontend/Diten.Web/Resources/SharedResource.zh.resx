@@ -1464,7 +1464,4 @@
   <data name="Nav.Page.CASEINTAKETRIAGEDETAILS" xml:space="preserve">
     <value>接收草稿详情</value>
   </data>
-  <data name="Perm.Entity.SUPPLIERBINDINGS" xml:space="preserve">
-    <value>供应商用户绑定</value>
-  </data>
 </root>

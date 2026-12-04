@@ -1464,7 +1464,4 @@
   <data name="Nav.Page.CASEINTAKETRIAGEDETAILS" xml:space="preserve">
     <value>Сведения о Черновике Приёма</value>
   </data>
-  <data name="Perm.Entity.SUPPLIERBINDINGS" xml:space="preserve">
-    <value>Привязки пользователей поставщиков</value>
-  </data>
 </root>
