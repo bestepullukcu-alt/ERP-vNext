@@ -23,6 +23,15 @@ const InvoiceMatchList = (function () {
     const dtTableEl = document.querySelector('.datatables-invoice-match');
     const apiUrl = window.API?.procurement;
     const L = () => window.L10n || {};
+
+    // WP-PROC-COMMON-01 DL-2 (UAS-001, AC-A3): the actions this reader may take, decided on the server from the
+    // permission snapshot (Index.cshtml → #invoice-match-page-flags). Absent or unreadable means not allowed:
+    // no "+ New", no "resolve" on a queue row. Display only — the service's [HasPermission] stays the authority.
+    const pageFlags = (() => {
+        try { return JSON.parse(document.getElementById('invoice-match-page-flags')?.textContent || '{}') || {}; }
+        catch (e) { return {}; }
+    })();
+    const can = (flag) => pageFlags[flag] === true;
     const personalizationContext = { moduleKey: 'Procurement', pageKey: 'InvoiceMatch' };
 
     // Y-2: the queue's default status filter.
@@ -188,7 +197,7 @@ const InvoiceMatchList = (function () {
             export: { mode: 'server', url: apiUrl + '/api/invoice-match/exceptions/export', fileName: 'invoice-match-exceptions' },
             actions: { onRowAction: rowActionHandlers },
             toolbar: {
-                addNewText: L().AddNew,
+                addNewText: can('create') ? L().AddNew : '',
                 addNewAttr: { href: '/InvoiceMatch/Create' },
                 onAddNew: () => { window.location.href = '/InvoiceMatch/Create'; },
                 exportColumns: [1, 2, 3, 4],
@@ -250,7 +259,8 @@ const InvoiceMatchList = (function () {
                                     attrs: { 'data-json': rowJson }
                                 });
                             }
-                            return window.DitenDataTable.renderActions(actions);
+                            // DL-2 (AC-A3): resolve only with procurement.invoice-match.resolve-exception (page flags).
+                            return window.DitenDataTable.renderActions(can('resolve') ? actions : actions.filter((a) => a.key !== 'resolve'));
                         }
                     }
                 ],

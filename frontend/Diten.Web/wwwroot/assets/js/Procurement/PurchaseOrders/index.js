@@ -20,6 +20,15 @@ const PurchaseOrdersList = (function () {
     const apiUrl = window.API?.procurement;
     const L = () => window.L10n || {};
 
+    // WP-PROC-COMMON-01 DL-2 (UAS-001, AC-A3): the actions this reader may take, decided on the server from the
+    // permission snapshot (Index.cshtml → #purchase-orders-page-flags). Absent or unreadable means not allowed:
+    // no "+ New", no Delete, no selection column (bulk delete). Display only — the service's [HasPermission] stays the authority.
+    const pageFlags = (() => {
+        try { return JSON.parse(document.getElementById('purchase-orders-page-flags')?.textContent || '{}') || {}; }
+        catch (e) { return {}; }
+    })();
+    const can = (flag) => pageFlags[flag] === true;
+
     // Contract PoStatus — the service answers names (JsonStringEnumConverter); numbers are still read.
     const PO_STATUS_NAMES = ['Draft', 'Approved', 'PartiallyReceived', 'Received', 'Closed', 'Cancelled'];
 
@@ -147,7 +156,7 @@ const PurchaseOrdersList = (function () {
             export: { mode: 'server', url: apiUrl + '/api/purchase-orders/export', fileName: 'purchase-orders' },
             actions: { onRowAction: rowActionHandlers },
             toolbar: {
-                addNewText: L().AddNew,
+                addNewText: can('create') ? L().AddNew : '',
                 addNewAttr: { href: '/PurchaseOrders/Create' },
                 onAddNew: () => { window.location.href = '/PurchaseOrders/Create'; },
                 exportColumns: [2, 3, 4, 5, 6],
@@ -174,7 +183,7 @@ const PurchaseOrdersList = (function () {
                 ],
                 columnDefs: [
                     { targets: 0, className: 'control', searchable: false, orderable: false, responsivePriority: 2, render: () => '' },
-                    { targets: 1, orderable: false, searchable: false, responsivePriority: 3, className: 'dt-checkboxes-cell cell-fit', render: (data) => `<input type="checkbox" class="dt-checkboxes form-check-input" value="${data}">` },
+                    { targets: 1, visible: can('bulkDelete'), orderable: false, searchable: false, responsivePriority: 3, className: 'dt-checkboxes-cell cell-fit', render: (data) => `<input type="checkbox" class="dt-checkboxes form-check-input" value="${data}">` },
                     { targets: 2, render: (data) => `<span class="fw-medium text-heading">${data ?? ''}</span>` },
                     { targets: 3, render: (data) => escapeHtml(data ?? '') },
                     {
@@ -198,21 +207,24 @@ const PurchaseOrdersList = (function () {
                         className: 'cell-fit all',
                         render: (data, type, full) => {
                             const rowJson = JSON.stringify(full).replace(/'/g, "&#39;");
-                            return window.DitenDataTable.renderActions([
+                            const actions = [
                                 {
                                     key: 'quickView',
                                     className: 'js-quick-view me-1',
                                     icon: 'bx bx-show',
                                     attrs: { 'data-id': full.poId, 'title': L().QuickView }
-                                },
-                                {
+                                }
+                            ];
+                            if (can('delete')) {
+                                actions.push({
                                     key: 'delete',
                                     className: 'text-danger',
                                     icon: 'bx bx-trash',
                                     text: L().Delete,
                                     attrs: { 'data-json': rowJson }
-                                }
-                            ]);
+                                });
+                            }
+                            return window.DitenDataTable.renderActions(actions);
                         }
                     }
                 ]
