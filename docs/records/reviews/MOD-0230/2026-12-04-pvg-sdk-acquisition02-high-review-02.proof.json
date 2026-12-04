@@ -1,0 +1,918 @@
+{
+  "schema": "PVG-SDK02-INDEPENDENT-HIGH-SOURCE-REVIEW-02",
+  "POLICY_REVIEW_START": true,
+  "reviewer": "/root/sdk02_transport_high_review_02",
+  "author": "/root/sdk_pinned_document_transport_author_01",
+  "packager": "Root",
+  "requested_model_effort": "Codex HIGH / inherited",
+  "actual_model_effort": "unknown/unmeasured",
+  "date_context": "2026-12-04 Asia/Baku",
+  "inputs_policy": "Exact S94 request and ZIP only; historical reports are claims independently rechecked.",
+  "dispatch_CT_commit_unverified_request_claim": "5eb2a9c546d562780bcf77cf1ab85423d806c6f7",
+  "decision": "UYGUN DEĞİL",
+  "open_counts": {
+    "kritik": 0,
+    "engelleyici": 1,
+    "diğer": 2
+  },
+  "findings": [
+    {
+      "id": "B1",
+      "severity": "engelleyici",
+      "state": "açık",
+      "path": "EXTERNAL-ANNEX.zip!evidence/VT-R5-SDK-ACQUISITION-02-START-13.ps1.txt",
+      "line_ranges": [
+        [
+          254,
+          258
+        ],
+        [
+          290,
+          298
+        ],
+        [
+          317,
+          329
+        ]
+      ],
+      "effect": "Pending native Start Task has no late-completion kill/wait owner responsibility. Owner may export UNKNOWN, disarm hard callback and exit without actual Python exit. Source stdin not yet delivered, so no claim of SDK acquisition in this branch.",
+      "evidence_kind": "Static control flow only; no measured late Start or orphan event.",
+      "fix": "Bind native Start request through definite failure or real owned Python exit within same budget. No unapproved PID/CIM/tree/Job/helper/privilege/budget enlargement; exact new source/prompt full review required."
+    },
+    {
+      "id": "O1",
+      "severity": "diğer",
+      "state": "açık",
+      "path": "EXTERNAL-ANNEX.zip!evidence/VT-R5-SDK-ACQUISITION-02-PAYLOAD-13.py.txt",
+      "line_ranges": [
+        [
+          745,
+          745
+        ],
+        [
+          807,
+          808
+        ]
+      ],
+      "effect": "selected_tasks unknown_required details are not attached before require; generic fail-closed STOP loses path/expression/reason details.",
+      "disposition": "Nonblocking diagnostic debt remains open; Root literal-only deferral reasonable, not closure."
+    },
+    {
+      "id": "O2",
+      "severity": "diğer",
+      "state": "açık",
+      "path": "PROMPT.md",
+      "line_ranges": [
+        [
+          523,
+          523
+        ]
+      ],
+      "counter_source": "sources/execution/domains/pharmacovigilance/work-packs/CT-QUEUE.tsv:57",
+      "effect": "Historical e00 R5 PLANNED claim conflicts with supplied normative READY row. Current annex R5 IN_PROGRESS and WP02 PLANNED are separate and correct.",
+      "fix": "Correct historical prompt wording and bind changed prompt in new record."
+    }
+  ],
+  "request": {
+    "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\GOVERNANCE-REVALIDATION-EXECUTION-01\\VT-R5-SDK-ACQUISITION-02-HIGH-REQUEST-02.txt",
+    "bytes": 5725,
+    "sha256": "3c7cfed4c43665216f46128af669f9bec557c95df9052fbfce084601ad49773b"
+  },
+  "review_zip": {
+    "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\GOVERNANCE-REVALIDATION-EXECUTION-01\\VT-R5-SDK-ACQUISITION-02-REVIEW-02.zip",
+    "bytes": 8150902,
+    "sha256": "c6d4c9f9c289b4c9cdba116fc0c01db05bf16dafc3ffe83d2ef6ed43d70505c2"
+  },
+  "prompt": {
+    "archive_member": "PROMPT.md",
+    "bytes": 45428,
+    "sha256": "e772578fbc7e9a779b8076415126bf9529c13192b4c747b6b464c86ab29d2547"
+  },
+  "annex": {
+    "archive_member": "EXTERNAL-ANNEX.zip",
+    "bytes": 2436059,
+    "sha256": "10207bdd7eb85b3cacdc3a2a144007334a5330def35cf7cfef45b2bdb4380b29"
+  },
+  "canonical_normative_count": 74,
+  "canonical_digest": "4c883bb62798193556983ca09a9701ed1a8df35b65a042c33c02ca948e3aa173",
+  "normative_byte_and_git_blob_checks": [
+    {
+      "path": ".antigravity/AGENTS-REFERENCE.md",
+      "bytes": 19886,
+      "sha256": "edd374a24b3590ed642dcabfcaced5a595b00c0b22734f5cbcc67e12e33afa3a",
+      "git_blob_sha1": "90da2a6b6156e848ac16d23f65d3f84b1897c097"
+    },
+    {
+      "path": ".antigravity/agents/testing-agent.md",
+      "bytes": 6049,
+      "sha256": "c6204179360ca340391905a774e9d9dedf60dae915e56befbb1e4c31c111056d",
+      "git_blob_sha1": "b8bbffbb84b09fa19bbc51d2d915ec796057d1ce"
+    },
+    {
+      "path": ".antigravity/rules/code-style.md",
+      "bytes": 7831,
+      "sha256": "1d22691f317acddaafe8b24dbefa131cf9987bdccfe0aa352a6bc1ed14f24f63",
+      "git_blob_sha1": "dd89464c42e4a093d2d6f0da303cf765985df87c"
+    },
+    {
+      "path": ".antigravity/rules/configuration-safety.md",
+      "bytes": 839,
+      "sha256": "31c0784ec9a25629b8408b2b10bae0a5e5b27f9c4160cd5c75a357d9ea7bd8d9",
+      "git_blob_sha1": "6060b696157b85364f92f819bfcb853e64a6a7fa"
+    },
+    {
+      "path": ".antigravity/rules/cross-module-change-consent.md",
+      "bytes": 4057,
+      "sha256": "ac5c6012cc9af7b1de8631e9ee1208776e7acb2f1cc6754cdca1811368dece2a",
+      "git_blob_sha1": "2bc797a84fc06078cdf24fc6dc7964d4ed3e9e01"
+    },
+    {
+      "path": ".antigravity/rules/dev-runbook.md",
+      "bytes": 4869,
+      "sha256": "adf358009fd9161905a8575a9513c3bbdcdc36b0a31f3e722c723aff0b1f8de2",
+      "git_blob_sha1": "3799ed9ac1b81597b3ed5cc9cc69f976294fca05"
+    },
+    {
+      "path": ".antigravity/rules/docs-organization.md",
+      "bytes": 8891,
+      "sha256": "d2470e111923e121758fd635c67b12875be3d816bffaa659aa0a37b046625519",
+      "git_blob_sha1": "102f158077a0e27eb2dbf7255b37918fa476f905"
+    },
+    {
+      "path": ".antigravity/rules/git-backup-policy.md",
+      "bytes": 3845,
+      "sha256": "5ca068a28b77893a118423478581f30bc222966b4c2a9e8cac598377fee99ba2",
+      "git_blob_sha1": "7caf64debe1df493b439117dd068dee9da4e3dbc"
+    },
+    {
+      "path": ".antigravity/rules/git-safety.md",
+      "bytes": 5001,
+      "sha256": "6618a2ce1169e641f6312a6ac3afde4af9fdea90ff12763cc558e9b2bb04f6c9",
+      "git_blob_sha1": "52868ae1af8269657cebabdd8dc72cb2486d191d"
+    },
+    {
+      "path": ".antigravity/rules/logging-observability.md",
+      "bytes": 2452,
+      "sha256": "b5d80d85532f00e7b4fb678744b6e58cbb2d70c90cd7240292e76c4b11a9a5df",
+      "git_blob_sha1": "b1fb753923cda67c9188e09f2eb1ec93c90d857c"
+    },
+    {
+      "path": ".antigravity/rules/multi-tenancy.md",
+      "bytes": 4760,
+      "sha256": "4ba429f6729e4d6a073cc992044c4672675334e9021bb6708243fa6c1fe530f5",
+      "git_blob_sha1": "0375cd4722022e3c2226f8b3743b7a09fbf5aded"
+    },
+    {
+      "path": ".antigravity/rules/ports.md",
+      "bytes": 2941,
+      "sha256": "aefcc526d5e00ad4b97ad3af09017cbd33f3fde81cb1fdbcd1132afc986572f2",
+      "git_blob_sha1": "76faeee114941923e873e49e9c85f4fe0dcf12d4"
+    },
+    {
+      "path": ".antigravity/rules/security-jwt.md",
+      "bytes": 2882,
+      "sha256": "1b99d7630fe883ff7babf1c6bdb9372215400d8c10580a12532698355a1996c5",
+      "git_blob_sha1": "8693b95babf4a9741f472878037e58fa7b9aa752"
+    },
+    {
+      "path": ".antigravity/rules/status-reporting-and-evidence.md",
+      "bytes": 19325,
+      "sha256": "fa39202f1aca2ee171dedfc363d6653bf1a1cdb651603b2a15355140e4afacdd",
+      "git_blob_sha1": "463241d81c7776fbe9f788e72c890a104ea53abb"
+    },
+    {
+      "path": ".antigravity/scripts/verify_module_id.py",
+      "bytes": 55791,
+      "sha256": "72d27f77dcf4aa6c40cf6bd6c44808fe79b15c9911f4cae835da637e0763368f",
+      "git_blob_sha1": "2ca25964b0adae45e31738dd532d51eada03d2c8"
+    },
+    {
+      "path": ".github/workflows/service-tests.yml",
+      "bytes": 28700,
+      "sha256": "6e63355ce22d208106bc85a5d836692930606f2f6b61ce84fe8366e816666208",
+      "git_blob_sha1": "297415ad36131a3a2a65fbdc4f2d128f46260882"
+    },
+    {
+      "path": "AGENTS.md",
+      "bytes": 21877,
+      "sha256": "6aa0e1f5c1223340a473436ece2116d3fa78c68f56144ac85d909743631ac68a",
+      "git_blob_sha1": "cc048001792ae88d473da270814174138df6b4ee"
+    },
+    {
+      "path": "docs/guides/operations/control-tower-operating-card.md",
+      "bytes": 101350,
+      "sha256": "d57026d1a0ce205eb26cb9356222e63a490e73426e14d4364f29ba667f215194",
+      "git_blob_sha1": "5616fd71405563a3b964d52c6a6bb0de4c981941"
+    },
+    {
+      "path": "docs/guides/operations/control-tower-sop.md",
+      "bytes": 122665,
+      "sha256": "ded8fb4d85e921b20e651454ca547712c7cb4f391507a8a1935a9801598a51fe",
+      "git_blob_sha1": "2cebb8e4eb32e4da2fd690e2fe8124e1ea48ebbe"
+    },
+    {
+      "path": "docs/records/audits/2026-11/pvg-acl-neg-01/CASE-SPEC.json",
+      "bytes": 25474,
+      "sha256": "60f2102cec04189fad1bcd12de40e7148714c7dc19ca2fc100964eb1829e16aa",
+      "git_blob_sha1": "2b3f97493f72e4dae8f2f3a1ecc41c4182445a6d"
+    },
+    {
+      "path": "docs/records/audits/2026-12/pvg-acl-neg-r4-01/EXECUTION-MATRIX-02.json",
+      "bytes": 145182,
+      "sha256": "a0c8a2b0041d2b7921a5ee4a4d10f2e100386f505f07c3b294d931f330f5f81d",
+      "git_blob_sha1": "e97c58bfdcf20f21b9e2c9e5f62efc7ca645d6a4"
+    },
+    {
+      "path": "docs/records/audits/2026-12/pvg-acl-neg-r4-01/G4-FIRST-STOP-CT-DISPOSITION-01.md",
+      "bytes": 4896,
+      "sha256": "a1d57bd2e02121a891e85accc1bc934b5ed97e062cb9653993698cb2e5e88703",
+      "git_blob_sha1": "05bb5308a5c5a0e629b040f290249969cb4cf971"
+    },
+    {
+      "path": "docs/records/audits/2026-12/pvg-acl-neg-r4-01/G4-PREPARED-SOURCE-02.zip",
+      "bytes": 1052243,
+      "sha256": "43051ec368a8ee921ee7b20eb272a77b9f8076542580b3e9adfc8335e256129e",
+      "git_blob_sha1": "64bd55d7ca3bbadb2e8a0e87673fe40be6306743"
+    },
+    {
+      "path": "docs/records/audits/2026-12/pvg-acl-neg-r4-01/READER-RECIPES-02.json",
+      "bytes": 3716,
+      "sha256": "ef071ee7461cccdf4a3cd5ecea24da51d77c4fc35a99566907a87aeebd81c333",
+      "git_blob_sha1": "3303d7d22e2b5dfc96c1ab80844b257ba53b1900"
+    },
+    {
+      "path": "docs/records/audits/2026-12/pvg-acl-neg-r5-01/DISCOVERY-CORRECTION-CT-02.md",
+      "bytes": 2214,
+      "sha256": "bc3764f525a9c2609273b9f5ea3f0ff76089cfa70057fc3a7325e9e6f413dc50",
+      "git_blob_sha1": "651505dbd88450dc4b35db077f037cc0d98930eb"
+    },
+    {
+      "path": "docs/records/audits/2026-12/pvg-acl-neg-r5-01/DISCOVERY-CORRECTION-RAW-02.zip",
+      "bytes": 32181,
+      "sha256": "82507a73e26678e62f9d0d9327d47fde2726833c470fd7b02a6f3f4b18601ef5",
+      "git_blob_sha1": "32cf1968ec09790e83ad297232c37a4eeef84424"
+    },
+    {
+      "path": "docs/records/audits/2026-12/pvg-acl-neg-r5-01/DISCOVERY-DECISIONS-02.md",
+      "bytes": 7253,
+      "sha256": "923d2ee0ec1183c7ed031476afa7db3709767d40d139bca9d43c0a66cd9ef721",
+      "git_blob_sha1": "1f7040a4cfcd325de3ccb27550bbfb49dcfa5d42"
+    },
+    {
+      "path": "docs/records/audits/2026-12/pvg-acl-neg-r5-01/DISCOVERY-DECISIONS-03.md",
+      "bytes": 8727,
+      "sha256": "512f5640e9c79d20e4666b2f98713fcb3bb45d1f61d058456ce98bd25204a2e7",
+      "git_blob_sha1": "25ab6e4c6ba7cfb7f00d666d061623e6bb9ca4bb"
+    },
+    {
+      "path": "docs/records/audits/2026-12/pvg-acl-neg-r5-01/DOR-ASSESSMENT-03.md",
+      "bytes": 4580,
+      "sha256": "9f4d62b65ef26a336e0a2bdccf5f58bbe1a8bcfc4477df92f405e04148250645",
+      "git_blob_sha1": "df04c050e59f317284c6b58c3bfbea80ac67548e"
+    },
+    {
+      "path": "docs/records/audits/2026-12/pvg-acl-neg-r5-01/DOR-PREPARED-01.md",
+      "bytes": 6868,
+      "sha256": "341edb8131df20c3021181a8ad984a632db8ff1a9005f668664307a3715a7d2d",
+      "git_blob_sha1": "01c3c06e68729d8ba6801ad3a9b29fd386400288"
+    },
+    {
+      "path": "docs/records/audits/2026-12/pvg-acl-neg-r5-01/F-CANONICAL-SOURCE-ROLE-01.md",
+      "bytes": 2061,
+      "sha256": "d24855d5d82792585168172d6f0f601b11d0c275469663a4ccb8039b0dce87b1",
+      "git_blob_sha1": "ef1da94dd30b506d0b0f94170e3463624e796dfa"
+    },
+    {
+      "path": "docs/records/audits/2026-12/pvg-acl-neg-r5-01/F-CANONICAL-SOURCE-ROLE-01.zip",
+      "bytes": 36109,
+      "sha256": "57efae9ee512797f1b99b1601a052d0ebc7000e930bcac4fc9b5f3e1c1bacc7b",
+      "git_blob_sha1": "ccd12aff70acfbf8fc301a0136041fd3c42f2920"
+    },
+    {
+      "path": "docs/records/audits/2026-12/pvg-acl-neg-r5-01/HIGH-RECORD-v11-01.txt",
+      "bytes": 3845,
+      "sha256": "96269b41ab6ac7063a4fdf70c1797418d15ce1d0f8f469b262ea35a0a4ac6f51",
+      "git_blob_sha1": "d1b9f15480a527aaf7b6d5b876981dd4587b7af5"
+    },
+    {
+      "path": "docs/records/audits/2026-12/pvg-acl-neg-r5-01/NORMAL-SOURCEPACK-v11-01.json",
+      "bytes": 21263,
+      "sha256": "673ebd78c59d4a8b49326da629635149ba756442cb60fc4c4a090164dcd6d042",
+      "git_blob_sha1": "50ace02e068f8ee2de5156781d3bb2c52d117b71"
+    },
+    {
+      "path": "docs/records/audits/2026-12/pvg-acl-neg-r5-01/OWNER-AND-READINESS-01.md",
+      "bytes": 3117,
+      "sha256": "a583096f1bb270f37ed7935b680798ebc4d88b12c8b8bdfd8e8a7e665496529d",
+      "git_blob_sha1": "7d966b4a56f560a55440244fe47a621ef36093ca"
+    },
+    {
+      "path": "docs/records/audits/2026-12/pvg-acl-neg-r5-01/OWNER-READINESS-RAW-01.zip",
+      "bytes": 53676,
+      "sha256": "e3c29ef680ec38a0eee03dec88b7b133edebfa0f24077d842f8daa85bfb32f43",
+      "git_blob_sha1": "90a6d29dfec6244c4f02721faf25c67d4b42f264"
+    },
+    {
+      "path": "docs/records/audits/2026-12/pvg-acl-neg-r5-01/PREPARATION-PLANNED-01.md",
+      "bytes": 1988,
+      "sha256": "8d7dbab09fe8bdd1f22da8a2e049aa16d7cad842f68eb92308b51720c46bce51",
+      "git_blob_sha1": "4a2db384a24b64de06ba2ec933faf17fb2481162"
+    },
+    {
+      "path": "docs/records/audits/2026-12/pvg-acl-neg-r5-01/PREPARED-v10-CONTROL-RAW-01.zip",
+      "bytes": 85797,
+      "sha256": "7fa39926cd6bc2d13bc6ad1348acea74c7bbc0908e41f906e9fdef923a4fa371",
+      "git_blob_sha1": "ab0bd2f03ad8e30edd2dc49d9c521dde6b4917a4"
+    },
+    {
+      "path": "docs/records/audits/2026-12/pvg-acl-neg-r5-01/PREPARED-v10-CT-DISPOSITION-01.md",
+      "bytes": 3820,
+      "sha256": "d1552ed9d4302712930f7af9508d8bb2fa8a09fc38db25a6cc9805dd9ee03c86",
+      "git_blob_sha1": "2158c289d723ca119654a3f9be92c24b19b108b8"
+    },
+    {
+      "path": "docs/records/audits/2026-12/pvg-acl-neg-r5-01/PREPARED-v11-CONTROL-RAW-03.zip",
+      "bytes": 113593,
+      "sha256": "cbd314bc3242ec48f9223321ca233c90c0c251d5f4d3d4d61f6948f43a52ea67",
+      "git_blob_sha1": "e95f99d35821e242581863c14e3fa1df9f1361f4"
+    },
+    {
+      "path": "docs/records/audits/2026-12/pvg-acl-neg-r5-01/PREPARED-v11-CT-DISPOSITION-03.md",
+      "bytes": 2924,
+      "sha256": "98b42235ca83f4dfe3fd7aa97fedd1e99c7ccb2adeccad2661716a37193484f2",
+      "git_blob_sha1": "7487a871573f02018440341df262cce729208bc3"
+    },
+    {
+      "path": "docs/records/audits/2026-12/pvg-acl-neg-r5-01/READER-ENV-FULL-BODIES-01.md",
+      "bytes": 3740,
+      "sha256": "7a96c9d4a741ca72e93c480f722efa77b2b8193a63951204f3b9032f14be1e39",
+      "git_blob_sha1": "a40b8792fb698a435ff1d94474a7ffc4cf449b98"
+    },
+    {
+      "path": "docs/records/audits/2026-12/pvg-acl-neg-r5-01/READER-ENV-FULL-BODIES-01.zip",
+      "bytes": 3459775,
+      "sha256": "e25dd29594f07783c01231c5fba72ed7f9bc8b7c00aa527e2521f4904bb5f881",
+      "git_blob_sha1": "74e44014f39d803c769e528b70f7cc4d12a45390"
+    },
+    {
+      "path": "docs/records/audits/2026-12/pvg-acl-neg-r5-01/READY-REASSESSMENT-REJECTED-03.md",
+      "bytes": 2570,
+      "sha256": "fad072d301dcccb5e43b385bcad984caa32b790f40affa61d01efa352c7f0890",
+      "git_blob_sha1": "fcf71a362a2e05fb5ec53067bfe162bc4dd67bd4"
+    },
+    {
+      "path": "docs/records/audits/2026-12/pvg-acl-neg-r5-01/READY-REJECTION-RAW-03.zip",
+      "bytes": 7134,
+      "sha256": "14d82a4215e1ff38a52b779f2e14fc97d2ec14a0e5fadf948a84a8aae38e8b3f",
+      "git_blob_sha1": "f3e72e7c4213d07403a2793b0c66d6c2a797062f"
+    },
+    {
+      "path": "docs/records/audits/2026-12/pvg-acl-neg-r5-01/READY-TRANSITION-04.md",
+      "bytes": 2263,
+      "sha256": "5d83f076465e07373475fea3fd8438e48f45838501325273b48c781e132e27d8",
+      "git_blob_sha1": "e2c245a22a62b84da1c4cb29ea181d3e4db9e4ec"
+    },
+    {
+      "path": "docs/records/audits/2026-12/pvg-acl-neg-r5-01/discovery-report-02.txt",
+      "bytes": 73263,
+      "sha256": "e2f17dfa56c697ad209f3c65697a8f4a723f67248fc1e38549956b546a433781",
+      "git_blob_sha1": "0402e6b4e858759a5ea25568a429ee3da099cca9"
+    },
+    {
+      "path": "docs/records/audits/2026-12/pvg-acl-neg-r5-01/discovery-report-03.txt",
+      "bytes": 73363,
+      "sha256": "15fb26da12d9693f1d1a665be2e06901502cdb8a9634b642d93dc9ecf878f9f2",
+      "git_blob_sha1": "d3ad0d36035eab32beb21cc5dec6908c4dd4c002"
+    },
+    {
+      "path": "docs/records/audits/2026-12/pvg-ali-references-01/CT-ASSESSMENT-01.md",
+      "bytes": 9410,
+      "sha256": "8c7786affe082e3e75b4f8ca39c3398da085382bb7de5496e8bf81d270e028f0",
+      "git_blob_sha1": "cf1da6f3cffbc648b3db0570f3e3a436c1e54b55"
+    },
+    {
+      "path": "docs/records/audits/2026-12/pvg-ali-references-01/RAW-01.zip",
+      "bytes": 98534,
+      "sha256": "bca4037f8382ca0c1d4d6d851133e992f86b1bf853fbae85c7690c71958c1150",
+      "git_blob_sha1": "2e5556414ef19c869fc311ea12147b1a0532243a"
+    },
+    {
+      "path": "docs/records/decisions/2026-12/pvg-mod0230-vstest-launcher-method-owner-approval-01.md",
+      "bytes": 6611,
+      "sha256": "c499d94008645e86682183414aef0695876b7767aa8b760551524331f9db43fe",
+      "git_blob_sha1": "86cd4ae65d0e8f458cd3a2be93ce54878daf9f17"
+    },
+    {
+      "path": "docs/records/reviews/MOD-0230/2026-12-02-pvg-r5-prepared-authority-v10-01.md",
+      "bytes": 12614,
+      "sha256": "c3a85be67c2624fb06b3c36d00d588873482f8ceb3e288031fff865b5d5579ae",
+      "git_blob_sha1": "0d5f0a1e3acdbfb1d8a20f56cc563a647ca07844"
+    },
+    {
+      "path": "docs/records/reviews/MOD-0230/2026-12-02-pvg-r5-prepared-high-v10-01.md",
+      "bytes": 26536,
+      "sha256": "c99cd75b55ef5d2ecc6d402673b80f58b7a605597872d3b96c84da290fe8fd7f",
+      "git_blob_sha1": "ad88df7117ea298beceec6138e147e50ba4c83fb"
+    },
+    {
+      "path": "docs/records/reviews/MOD-0230/2026-12-02-pvg-vstest-launcher-scope-03-review-01.md",
+      "bytes": 5668,
+      "sha256": "aedec38787cb30b0ef12fb8595f980c52ad0f148f16b0a0a15e72fa5eeb19326",
+      "git_blob_sha1": "0ad49c0cbd60b1d8339bcfff28619bf5ba40c063"
+    },
+    {
+      "path": "docs/records/reviews/MOD-0230/2026-12-02-pvg-vstest-launcher-scope-03-review-addendum-01.md",
+      "bytes": 1861,
+      "sha256": "4680917c0712959debd69804d6d0a3188938b4f2dd1d3d46b298b0c6c08f3440",
+      "git_blob_sha1": "5941933d742b8ace8fff166b27c2d6ef933ad774"
+    },
+    {
+      "path": "docs/records/reviews/MOD-0230/2026-12-03-pvg-r5-prepared-high-v11-01.md",
+      "bytes": 16108,
+      "sha256": "df016908aa8d5005cbc0ee8a1960dcb8f4567fd41eb1cb15bab29664ff65ac6a",
+      "git_blob_sha1": "63acc0d46bae40a22c956a568a7e7fc9fb4980ea"
+    },
+    {
+      "path": "docs/roadmap/plans/pvg-vstest-launcher-source-preparation-2026-12-02/CONTRACT-02.md",
+      "bytes": 8081,
+      "sha256": "26a39b5ad7ba7fe118fed1aac90239f62b3d130e272e0ed45fdfa67741250d61",
+      "git_blob_sha1": "a773828e6ed564d75144267be2780e350337885f"
+    },
+    {
+      "path": "docs/roadmap/plans/pvg-vstest-launcher-source-preparation-2026-12-02/GATE-ADDENDUM-01.md",
+      "bytes": 1873,
+      "sha256": "947d3a511bc9e81be6a786cbaecb49411350d7d9d03b3d6e60da8961dadc4098",
+      "git_blob_sha1": "222de2cdd46f6d4792854df1b5d11488391c9c05"
+    },
+    {
+      "path": "docs/roadmap/plans/pvg-vstest-launcher-source-preparation-2026-12-02/METHOD-SCOPE-03.md",
+      "bytes": 4923,
+      "sha256": "1abfa0bbbdc3d1367cf8ad6c12b1aea38a4bb9f9ed9eba4cc78c0247160db326",
+      "git_blob_sha1": "80b56f26edb29fd6d1397347ef124e3d17910f91"
+    },
+    {
+      "path": "docs/roadmap/plans/pvg-vstest-launcher-source-preparation-2026-12-02/README.md",
+      "bytes": 7063,
+      "sha256": "9d2b041e5c2b905ef49c6397e93bd3a609aac149411333338c2f068384c97fb0",
+      "git_blob_sha1": "3193fe5c5b7e68ed0cf1433f0d9cf5ef86b074c9"
+    },
+    {
+      "path": "execution/approvals/approvals.tsv",
+      "bytes": 94606,
+      "sha256": "000b5b510dcde3d2531cc8a581d219ee2bcaf957a17f81ad4cc835aef36cb364",
+      "git_blob_sha1": "8a936500e69479bd89f535c6b5b35d93da9eed97"
+    },
+    {
+      "path": "execution/approvals/reviews.tsv",
+      "bytes": 222487,
+      "sha256": "b551a162f5249f88d3ed60f1e582fe4682cc9fd3346cac618b18c0fe171cd8ed",
+      "git_blob_sha1": "caf6293ddd95ae6bccf581c4c185e2e065084bce"
+    },
+    {
+      "path": "execution/delivery/ct-queue-registry.tsv",
+      "bytes": 11717,
+      "sha256": "d18b3edacd60e025216da3699e07b5162a753f0e5e1acbec32f9afa399a66247",
+      "git_blob_sha1": "1197c18e8855df29b957cef4dfa440f76adc5913"
+    },
+    {
+      "path": "execution/delivery/ct-queue-states.tsv",
+      "bytes": 4109,
+      "sha256": "4a9439c6831cbc8170464c0ff936d1d094559a749dd1f0580c0ad559520a6c8d",
+      "git_blob_sha1": "fdd29ccf5dc3af853aa048b45cc52197424ef0b3"
+    },
+    {
+      "path": "execution/delivery/ct-sop7-transitions.tsv",
+      "bytes": 4680,
+      "sha256": "563a1c10853ea1b9b72f31e2d2d6ac3ec26b02066aa331a99e8e9cd473c0e5ae",
+      "git_blob_sha1": "e3bcd3f8e3f4888e43ce56524ce61b02bcc79349"
+    },
+    {
+      "path": "execution/domains/pharmacovigilance/domain-config.md",
+      "bytes": 51000,
+      "sha256": "b36529bae0057f9a7324004fb5e9c9ce91d154c3054222733337134ad904ce0a",
+      "git_blob_sha1": "d79d1431cda448137997c61a88072e83953d266e"
+    },
+    {
+      "path": "execution/domains/pharmacovigilance/module-packs/MOD-0230-case-intake-triage.md",
+      "bytes": 526854,
+      "sha256": "0fe3f57a827ea2977a170b6b98865536b70ea221e9975f760bb669a891c09bb9",
+      "git_blob_sha1": "e53a4f50a862f168e8d343ee59ee9fe3b6db4385"
+    },
+    {
+      "path": "execution/domains/pharmacovigilance/work-packs/CT-QUEUE.tsv",
+      "bytes": 22791,
+      "sha256": "e587fb5ffd2f35352d9859532f294bd771dd3248ce81c07d7d32eaff93cb1b55",
+      "git_blob_sha1": "2e111fd51e0b80529ea23218ec4b87d3cc921f09"
+    },
+    {
+      "path": "scripts/ct_queue.py",
+      "bytes": 149959,
+      "sha256": "ac0e3d683025a82c1b2ffaf732aa5231637b4df29ffd214bf20c4d7a33ad38c2",
+      "git_blob_sha1": "4c6bcf5e3bb7bb4554942a0ec6ae6903ac093236"
+    },
+    {
+      "path": "scripts/known_failures.py",
+      "bytes": 44530,
+      "sha256": "55abd9ac2f6e7dc2ccc2ec8890c68b26d25878d33d906e44b6aac1bc8e9a0771",
+      "git_blob_sha1": "633b704e1225b2d8732711205505485b6bcd0dde"
+    },
+    {
+      "path": "scripts/pack_approval.py",
+      "bytes": 274152,
+      "sha256": "b90a9b22d7aa35d19d63ea9e54d1eaaf0c9a3bbcca4f9853c37bc7f5068687f6",
+      "git_blob_sha1": "5deeaac561622ffcbfc59b825e595979cc5a8c49"
+    },
+    {
+      "path": "scripts/prompt_gate.py",
+      "bytes": 171060,
+      "sha256": "1179bb3692094d8a8b344ac574dc318efd6f4444b047d6c849570db90f28886f",
+      "git_blob_sha1": "67805ae389d9b4f1391357fa68714439305bf56e"
+    },
+    {
+      "path": "tests/known-failures-items.json",
+      "bytes": 15614,
+      "sha256": "989a917cd54977d4c245c98006d42dad85585c329763085bbe0de50f81694e0d",
+      "git_blob_sha1": "1d2de48fafe5b8ec53015a8bff2c802d48136560"
+    },
+    {
+      "path": "tests/known-failures.tsv",
+      "bytes": 3668,
+      "sha256": "5a1a02ea3cdad99c0b22af4b6c8e4d759ff68888a6e27ae422062f1b9b16a70b",
+      "git_blob_sha1": "dbbcab82854dfa741f2e52f6823b023e0cf95878"
+    }
+  ],
+  "manifest_checks": [
+    {
+      "archive": "REVIEW02!EXTERNAL-ANNEX.zip!evidence/VT-R5-WRITTEN-SOURCE-05.zip",
+      "manifest": "MANIFEST.sha256",
+      "rows_checked": 9,
+      "mismatches": []
+    },
+    {
+      "archive": "REVIEW02!EXTERNAL-ANNEX.zip",
+      "manifest": "MANIFEST.sha256",
+      "rows_checked": 180,
+      "mismatches": []
+    },
+    {
+      "archive": "REVIEW02",
+      "manifest": "MANIFEST.sha256",
+      "rows_checked": 77,
+      "mismatches": []
+    }
+  ],
+  "archive_CRC_occurrences": [
+    {
+      "archive": "REVIEW02",
+      "members": 78,
+      "CRC_bad_member": null
+    },
+    {
+      "archive": "REVIEW02!EXTERNAL-ANNEX.zip",
+      "members": 181,
+      "CRC_bad_member": null
+    },
+    {
+      "archive": "REVIEW02!EXTERNAL-ANNEX.zip!evidence/VT-R5-WRITTEN-SOURCE-05.zip",
+      "members": 10,
+      "CRC_bad_member": null
+    },
+    {
+      "archive": "REVIEW02!sources/docs/records/audits/2026-12/pvg-acl-neg-r4-01/G4-PREPARED-SOURCE-02.zip",
+      "members": 27,
+      "CRC_bad_member": null
+    },
+    {
+      "archive": "REVIEW02!sources/docs/records/audits/2026-12/pvg-acl-neg-r4-01/G4-PREPARED-SOURCE-02.zip!SOURCE02-FIRST-DRAFT-01.zip",
+      "members": 9,
+      "CRC_bad_member": null
+    },
+    {
+      "archive": "REVIEW02!sources/docs/records/audits/2026-12/pvg-acl-neg-r5-01/DISCOVERY-CORRECTION-RAW-02.zip",
+      "members": 11,
+      "CRC_bad_member": null
+    },
+    {
+      "archive": "REVIEW02!sources/docs/records/audits/2026-12/pvg-acl-neg-r5-01/F-CANONICAL-SOURCE-ROLE-01.zip",
+      "members": 5,
+      "CRC_bad_member": null
+    },
+    {
+      "archive": "REVIEW02!sources/docs/records/audits/2026-12/pvg-acl-neg-r5-01/OWNER-READINESS-RAW-01.zip",
+      "members": 26,
+      "CRC_bad_member": null
+    },
+    {
+      "archive": "REVIEW02!sources/docs/records/audits/2026-12/pvg-acl-neg-r5-01/PREPARED-v10-CONTROL-RAW-01.zip",
+      "members": 23,
+      "CRC_bad_member": null
+    },
+    {
+      "archive": "REVIEW02!sources/docs/records/audits/2026-12/pvg-acl-neg-r5-01/PREPARED-v11-CONTROL-RAW-03.zip",
+      "members": 33,
+      "CRC_bad_member": null
+    },
+    {
+      "archive": "REVIEW02!sources/docs/records/audits/2026-12/pvg-acl-neg-r5-01/READER-ENV-FULL-BODIES-01.zip",
+      "members": 9,
+      "CRC_bad_member": null
+    },
+    {
+      "archive": "REVIEW02!sources/docs/records/audits/2026-12/pvg-acl-neg-r5-01/READY-REJECTION-RAW-03.zip",
+      "members": 6,
+      "CRC_bad_member": null
+    },
+    {
+      "archive": "REVIEW02!sources/docs/records/audits/2026-12/pvg-ali-references-01/RAW-01.zip",
+      "members": 50,
+      "CRC_bad_member": null
+    }
+  ],
+  "manifest_scope_limit": "13 archive occurrences, three manifests with 266 matching SHA256 rows; not distinct physical files or host measurement.",
+  "source13_pins": [
+    {
+      "archive_member": "evidence/VT-R5-SDK-ACQUISITION-02-SUPERVISOR-13.py.txt",
+      "bytes": 18844,
+      "sha256": "4504f21615e63300be8ffc095137d67dfdf5413a52ab8b1a97c76c77c0e9f156"
+    },
+    {
+      "archive_member": "evidence/VT-R5-SDK-ACQUISITION-02-START-13.ps1.txt",
+      "bytes": 24848,
+      "sha256": "30bbfbb18ed09611959acb090801b12b79964654523f91e6279c1b30c33565b6"
+    },
+    {
+      "archive_member": "evidence/VT-R5-SDK-ACQUISITION-02-PAYLOAD-13.py.txt",
+      "bytes": 70766,
+      "sha256": "4dc0a802f383f7a0511287944e6b8cc0a9d8a9aa5c852975d3b319b828452a47"
+    },
+    {
+      "archive_member": "evidence/VT-R5-SDK-ACQUISITION-02-TRANSPORT-PREPARATION-13.json",
+      "bytes": 78279,
+      "sha256": "3743efe7779071d46fc5479346d8cb5a85200a367de2cbc7dfee2f53c6ccb989"
+    },
+    {
+      "archive_member": "evidence/VT-R5-SDK-ACQUISITION-02-SOURCE-NOTE-13.md",
+      "bytes": 9223,
+      "sha256": "2ad03438a6dfffb0f5ec1163f7f8114c9270a3967fe82db6f53d104751825b7f"
+    }
+  ],
+  "source07": {
+    "archive_member": "evidence/VT-R5-SDK-ACQUISITION-COMMAND-DRAFT-07.txt",
+    "bytes": 70779,
+    "sha256": "10093cb4ba3fb4064844b73242aab624812b6d498b672150d97b6cf64721b62d"
+  },
+  "source07_body": {
+    "slice_half_open": [
+      3,
+      70690
+    ],
+    "bytes": 70687,
+    "sha256": "4b4925c5b953d7687bf9f1de917ce3f7d00891f63c846c3a47b43bd967365b85"
+  },
+  "full_source_line_counts": {
+    "supervisor13": 235,
+    "START13": 329,
+    "payload13": 829,
+    "prompt": 525
+  },
+  "literal_derivation": {
+    "counts": [
+      {
+        "before": "sdk-repair-8.0.428-01",
+        "after": "sdk-repair-8.0.428-02",
+        "expected": 3,
+        "actual": 3
+      },
+      {
+        "before": "VT-R5-SDK-ACQUISITION-GO-01.json",
+        "after": "VT-R5-SDK-ACQUISITION-GO-02.json",
+        "expected": 3,
+        "actual": 3
+      },
+      {
+        "before": "PowerShell literal here-string piped to existing Python -X utf8 -B stdin; no script/helper file execution",
+        "after": "PowerShell/.NET owns one pinned Python supervisor; it reads existing reviewed source07 and executes derived checker in the same process with fresh globals; no new helper file created",
+        "expected": 1,
+        "actual": 1
+      },
+      {
+        "before": "Exact tool cmd bytes are checked externally by the dispatching worker/Root; this field records the immutable GO pin, not a self-hash of consumed stdin",
+        "after": "Exact inline exec_command source bytes are checked externally by Root/worker; this records immutable GO02 command pin, not a self-hash of consumed stdin",
+        "expected": 1,
+        "actual": 1
+      },
+      {
+        "before": "/root/pvg_sdk_acquire_operator_01",
+        "after": "/root/pvg_sdk_acquire_operator_02",
+        "expected": 1,
+        "actual": 1
+      },
+      {
+        "before": "# SDK acquisition 01 — ",
+        "after": "# SDK acquisition 02 — ",
+        "expected": 1,
+        "actual": 1
+      }
+    ],
+    "derived_bytes_equal_payload": true,
+    "reverse_bytes_equal_body07": true,
+    "normalized_AST_equal": true,
+    "supervisor_AST_parse": true,
+    "payload_AST_parse": true,
+    "candidate_executed": false
+  },
+  "actual_wrapper": {
+    "UTF8_pin": {
+      "bytes": 24848,
+      "sha256": "30bbfbb18ed09611959acb090801b12b79964654523f91e6279c1b30c33565b6"
+    },
+    "UTF16_Win32_units": 24844,
+    "exclusive_limit": 25000,
+    "embedded_supervisor_equal": true,
+    "START_in_prompt": true,
+    "independent_PowerShell_Language_Parser": {
+      "parse_only": true,
+      "errors": 0,
+      "tokens": 1484,
+      "SingleQuotedHereString_count": 1,
+      "literal_Value_plus_LF_UTF8_pin": {
+        "bytes": 18844,
+        "sha256": "4504f21615e63300be8ffc095137d67dfdf5413a52ab8b1a97c76c77c0e9f156"
+      }
+    },
+    "actual_tool_acceptance_or_final_serialization_measured": false
+  },
+  "historical_groups": {
+    "bootstrap": "Confirmed outer-start path guarded before Python imports; delayed outer-start gap B1 remains.",
+    "actual_close": "B1 remains pending Start ownership gap; actual close/EOF missing is honestly UNKNOWN, not closure.",
+    "proxy": "Prior uppercase/colliding Windows registry key counterexamples now STOP before DNS via canonical predicate.",
+    "HIGH01_O1": "Closed missing-original-A1-bodies packet gap; original full MD/proof pinned and structurally checked.",
+    "DIALOGUE01_O1": "Open nonblocking selector failure-detail reporting debt; not marked closed."
+  },
+  "authority_pins": [
+    {
+      "archive_member": "current-CT/docs/records/audits/2026-12/pvg-acl-neg-r5-01/SDK-RETRY-OWNER-APPROVAL-02.md",
+      "bytes": 2547,
+      "sha256": "711771a120100245d4daddb1c7f9b5719c97029336790f90d64f122f4e7c473a"
+    },
+    {
+      "archive_member": "current-CT/docs/records/audits/2026-12/pvg-acl-neg-r5-01/SDK-ACQUISITION-SUPPORT-WP-PLANNED-02.md",
+      "bytes": 1974,
+      "sha256": "184c301e914e1692f171342c7a82774259351f79c6fc182ec70ff8d28bdf504e"
+    },
+    {
+      "archive_member": "current-CT/docs/roadmap/plans/pvg-sdk-acquisition-retry-2026-12-04/PROPOSAL-01.md",
+      "bytes": 16261,
+      "sha256": "883dc46d99012edc16158910dcc79f1f2eb9d9d598162bef54186761c18b5060"
+    }
+  ],
+  "authority_assessment": "One Python/fresh globals under existing PowerShell.NET wrapper is a reasonable routine transport implementation choice with same WHAT/slot/permissions/resources/caps/unchanged checker. No new owner scope approval inferred necessary solely for this refactor; B1 not waived.",
+  "identity_limit": "Current own token only against future actual Root SID/LUID baseline; no fabricated second-child equality. Token/ABI/baseline unmeasured.",
+  "proxy_limit": "Pinned stdlib canonical mapping/bypass selection and bounded private samples; empty map is stdlib direct, not registry-disabled/atomic-global/per-request stability proof. No raw env/secrets dump.",
+  "Source05": {
+    "freeze": {
+      "archive_member": "evidence/VT-R5-WRITTEN-SOURCE-FREEZE-05.json",
+      "bytes": 2316,
+      "sha256": "a3e7c03e931e52b5e98857e49ce600539542afe4e76fffdb6a66cd0b1a02186a"
+    },
+    "zip": {
+      "archive_member": "evidence/VT-R5-WRITTEN-SOURCE-05.zip",
+      "bytes": 124805,
+      "sha256": "9aa1873a7fb7dc5b55ce965a864e33e62f541b65de43d5f4053a695f41ed2160"
+    },
+    "nine_body_checks": [
+      {
+        "path": "Driver.csproj",
+        "matches": true
+      },
+      {
+        "path": "Driver.cs",
+        "matches": true
+      },
+      {
+        "path": "TLAdapter.csproj",
+        "matches": true
+      },
+      {
+        "path": "TLAdapter.cs",
+        "matches": true
+      },
+      {
+        "path": "JobInterop.csproj",
+        "matches": true
+      },
+      {
+        "path": "JobInterop.cs",
+        "matches": true
+      },
+      {
+        "path": "observe-case.ps1",
+        "matches": true
+      },
+      {
+        "path": "run-matrix.py",
+        "matches": true
+      },
+      {
+        "path": "source-manifest.json",
+        "matches": true
+      }
+    ],
+    "guard_texts_read": [
+      "Driver.cs:34-43",
+      "observe-case.ps1:14-16",
+      "run-matrix.py:549-552"
+    ],
+    "V_F2": "OPEN",
+    "new_valid_pairs": 0,
+    "new_runtime_stages": 0,
+    "AC45": "OPEN"
+  },
+  "A1_inputs": [
+    {
+      "archive_member": "historical-attempt-01/ACQUISITION-RESULT-01.md",
+      "bytes": 262,
+      "sha256": "d10d041fb98253dfb131093ffbeb19e0e74046d1c3d66e912be046e2d9ad1445"
+    },
+    {
+      "archive_member": "historical-attempt-01/ACQUISITION-RESULT-01.proof.json",
+      "bytes": 679569,
+      "sha256": "311465b4b68bdb9ddd7182f1478a1451d9034ca10bddd56c3c1bd739812bc708"
+    },
+    {
+      "archive_member": "evidence/VT-R5-SDK-ACQUISITION-ACTUAL-01.json",
+      "bytes": 1898,
+      "sha256": "766cae350461c716b3e370d0376161db1f3234a6769165e6cd881facc031a645"
+    },
+    {
+      "archive_member": "evidence/VT-R5-SDK-ACQUISITION-ACTUAL-01.stdout",
+      "bytes": 294,
+      "sha256": "dc22276b8fec4c9886ac1350774a5af2dce0f3ef4f5cd52c9adca84322b4ecf6"
+    },
+    {
+      "archive_member": "evidence/VT-R5-SDK-ACQUISITION-ACTUAL-01.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "A1_structural_checks": {
+    "runtime_unique": 181,
+    "missing_reported": 84,
+    "surviving_reported": 97,
+    "tools_union_count": 9,
+    "preserved_count": 119,
+    "before_after_equal": true,
+    "inventory_count": 0,
+    "network_attempt_count": 1,
+    "selected_XML_count": 91,
+    "unknown_required_count": 0,
+    "actual01_raw_byte_and_SHA_pins_match": true,
+    "living119_or84_absence_remeasured": false,
+    "actual01_close_is_worker_export_claim_not_reviewer_kernel_capture": true
+  },
+  "full_checker_read_coverage": [
+    "official URL/SHA512/metadata/checksum/no redirects/HTTP bounds",
+    "ZIP paths/types/extra/method/flags/collisions/size/CRC/full inventory",
+    "runtime181/surviving97/tool9 vendor equality/version/RID/runtimeconfig",
+    "full bounded targeted selector/Csc finite file-input matrix/deps/PE metadata closure",
+    "phase/time/byte/disk caps/preservation/exclusive reports/errors/STOP paths"
+  ],
+  "semantic_limits": [
+    "Normative74 byte/blob verification complete, all74 bodies not semantically audited line by line.",
+    "Relevant daima rules/AGENTS-reference/SOP/domain/pack/owner/gate/queue sections; full13/07-equivalent/prompt/current owner-WP-proposal/Source05guards/A1JSON-MD-raw/old-reviewMD-records read.",
+    "Not a whole vendor Target scheduler/provider/loader semantic audit.",
+    "File profile not official runnable SDK/compiler/OS loader/runtime proof.",
+    "Host probe0/API reflection supplied narrow observations only, not candidate13 runtime or safety acceptance; API docs not host binary/ABI proof.",
+    "No living Python/OldSDK97/missing84/Source05/A1names/authority pins/diskfree/token/process/timing measurement.",
+    "Archive identities do not authenticate actual Git commit or original chat decision.",
+    "No peer/author contact or earlier chat history."
+  ],
+  "future_required": [
+    "Resolve B1/new exact full-source independent review",
+    "review commit/DoR/READY/normal registered HIGH actual0",
+    "actual ordinary-user SID/logon baseline",
+    "fresh immutable RootGO02/full command-supervisor-payload-receipt pins",
+    "actual official exec_command require_escalated automatic acceptance with full readable07/13 source",
+    "single same-session dispatch/no resubmit on unknown; independent result review"
+  ],
+  "not_executed": [
+    "prepared source/selector/guard/candidate/gate",
+    "DNS/HTTP/network",
+    "identity/native subject calls",
+    "SDK binary/assembly/build/native/test/runtime/measurement",
+    "Git"
+  ],
+  "new_GO_A2_agents_created": false,
+  "artifact_write_transport_limit": "First oversized host artifact-write command rejected before start with launcher206, no files produced; shorter host text write used. No candidate execution.",
+  "output_MD": {
+    "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\GOVERNANCE-REVALIDATION-EXECUTION-01\\VT-R5-SDK-ACQUISITION-02-HIGH-REVIEW-02.md",
+    "bytes": 14990,
+    "sha256": "89cc0825ce5b86e5049d8f503f7f858fec1a80dc0bce8bce0d003ebead47aff6"
+  },
+  "output_machine_record": {
+    "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\verification-raw\\pvg-pr460-main-merge-01\\GOVERNANCE-REVALIDATION-EXECUTION-01\\VT-R5-SDK-ACQUISITION-02-HIGH-HIGH-RECORD-02.txt",
+    "bytes": 3594,
+    "sha256": "24d5c475407bdfcdc8acd435b9e07105ba8dc34108d7997389d120f1477130fb"
+  },
+  "proof_self_pin": "Intentionally absent; actual three final file pins reported after write."
+}
