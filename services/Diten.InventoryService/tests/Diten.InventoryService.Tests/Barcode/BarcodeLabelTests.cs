@@ -517,6 +517,158 @@ public sealed class BarcodeLabelTests : IClassFixture<BarcodeApiFactory>
         Assert.Equal(bins.Select(b => b.Code).Append(storage.Code).Order(StringComparer.Ordinal).Take(3), pages.Take(3).Select(p => p.Barcode));
     }
 
+    // ── WP-0182-DL4-FIX-01 (KK-12, RR-1 = B): the preview and the PDF in ONE drawn language; nosniff ──────────
+
+    private static readonly string[] Drawable = ["en", "tr", "fr", "es", "ru"];
+
+    /// <summary>Letters and digits only — the minimal test PDF reader keeps no layout (the MOD-0176 pattern).</summary>
+    private static string Letters(string text) => System.Text.RegularExpressions.Regex.Replace(text, @"[^\p{L}\p{N}]", string.Empty);
+
+    [Fact]
+    public async Task FIX01_T1a_every_language_previews_and_prints_in_one_drawn_language_and_zh_or_ar_is_english_in_both()
+    {
+        var s = new BarcodeScenario(_factory);
+        await s.P.ReadyAsync(); // R-01 inherits the Receiving role: the Role line is a word that changes with the language
+        var template = await TemplateAsync(s, TemplateBody(fields: ["BinCode", "WarehousePath", "Role"]));
+        foreach (var lang in Diten.InventoryService.Application.Features.Barcode.Services.BarcodeText.Languages)
+        {
+            var expected = Drawable.Contains(lang) ? lang : "en";
+            var body = new Dictionary<string, object?>(PrintBody(Id(template), [Source(s.P.R01)])) { ["language"] = lang };
+
+            var preview = await BarcodeScenario.Expect(Preview(s, body), 200);
+            Assert.Equal(lang, preview.GetProperty("language").GetString());
+            Assert.Equal(expected, preview.GetProperty("pdfLanguage").GetString());
+            var fields = preview.GetProperty("fields").EnumerateArray().ToList();
+            Assert.Equal(["BinCode", "WarehousePath", "Role"], fields.Select(f => f.GetProperty("field").GetString()));
+
+            var job = await BarcodeScenario.Expect(Print(s, body), 201);
+            Assert.Equal(lang, job.GetProperty("language").GetString());
+            Assert.Equal(preview.GetProperty("pdfLanguage").GetString(), job.GetProperty("pdfLanguage").GetString());
+            var read = await BarcodeScenario.Expect(s.GetAsync($"{Prints}/{JobId(job)}", Labeler(s)), 200);
+            Assert.Equal(expected, read.GetProperty("pdfLanguage").GetString());
+
+            // the PDF itself (its text, read out of the bytes): every line the preview shows is drawn on the label — the same words
+            var pdf = Letters(ExpiryEvidenceTests.PdfText.Read(await FileAsync(s, JobId(job))).Text);
+            foreach (var field in fields)
+                Assert.True(pdf.Contains(Letters(field.GetProperty("value").GetString()!), StringComparison.Ordinal),
+                    $"{lang}: the preview's {field.GetProperty("field").GetString()} line '{field.GetProperty("value").GetString()}' is not on the PDF ({pdf})");
+            var role = fields[2].GetProperty("value").GetString()!;
+            var english = Diten.InventoryService.Application.Features.Barcode.Services.BarcodeText.Of("en", "Label.Role.Receiving");
+            var asked = Diten.InventoryService.Application.Features.Barcode.Services.BarcodeText.Of(lang, "Label.Role.Receiving");
+            if (expected == lang)
+            {
+                Assert.Equal(asked, role);
+            }
+            else
+            {
+                // zh / ar: the preview shows what the PDF draws — English — and the asked language's word is on neither
+                Assert.Equal(english, role);
+                Assert.NotEqual(english, asked);
+                Assert.DoesNotContain(Letters(asked), pdf, StringComparison.Ordinal);
+                Assert.Equal(Diten.InventoryService.Application.Features.Barcode.Services.BarcodeText.Of("en", "Label.Field.Role"), fields[2].GetProperty("label").GetString());
+            }
+
+            var stored = Assert.Single(s.Stored(BarcodeCollections.LabelPrints), d => d["Number"].AsString == job.GetProperty("number").GetString());
+            Assert.Equal(expected, stored["PdfLanguage"].AsString);
+            Assert.Equal(lang, stored["Language"].AsString);
+        }
+    }
+
+    [Fact]
+    public async Task FIX01_T1c_the_draft_requires_pdfLanguage_on_the_preview_and_the_job()
+    {
+        // the closed schemas name the member as required: an answer without it is a contract violation
+        var preview = new System.Text.Json.Nodes.JsonObject
+        {
+            ["labelType"] = "Location", ["templateId"] = "11111111-1111-1111-1111-111111111111", ["templateVersion"] = 1, ["size"] = "100x50",
+            ["labelCount"] = 1, ["barcodeContent"] = "A-01", ["imagePng"] = "iVBORw0KGgo" + new string('A', 120), ["fields"] = new System.Text.Json.Nodes.JsonArray(),
+            ["language"] = "zh", ["contractVersion"] = "v1"
+        };
+        Assert.Contains(BarcodeDraftContract.Validate(BarcodeDraftContract.LabelPreview, preview.ToJsonString()), e => e.Contains("pdfLanguage", StringComparison.Ordinal));
+        preview["pdfLanguage"] = "en";
+        Assert.Empty(BarcodeDraftContract.Validate(BarcodeDraftContract.LabelPreview, preview.ToJsonString()));
+
+        // and the real answers (through the scenario's contract handler) carry it
+        var s = new BarcodeScenario(_factory);
+        var template = await TemplateAsync(s);
+        var body = new Dictionary<string, object?>(PrintBody(Id(template), [Source(s.P.A01)])) { ["language"] = "ar" };
+        Assert.Equal("en", (await BarcodeScenario.Expect(Preview(s, body), 200)).GetProperty("pdfLanguage").GetString());
+        var job = await BarcodeScenario.Expect(Print(s, body), 201);
+        Assert.Equal("en", job.GetProperty("pdfLanguage").GetString());
+        var list = await BarcodeScenario.Expect(s.GetAsync(Prints, Labeler(s)), 200);
+        Assert.All(list.GetProperty("items").EnumerateArray(), j => Assert.Equal("en", j.GetProperty("pdfLanguage").GetString()));
+    }
+
+    [Fact]
+    public async Task FIX01_T1d_a_job_stored_before_pdfLanguage_reads_it_by_the_DL4_rule()
+    {
+        var s = new BarcodeScenario(_factory);
+        var template = await TemplateAsync(s);
+        var jobs = new Dictionary<string, string>();
+        foreach (var lang in new[] { "zh", "ar", "tr", "ru" })
+        {
+            var job = await BarcodeScenario.Expect(Print(s, new Dictionary<string, object?>(PrintBody(Id(template), [Source(s.P.A01)])) { ["language"] = lang }), 201);
+            jobs[lang] = JobId(job);
+            // the job as DL-4 (4b4704dd0) stored it: no PdfLanguage member at all
+            var unset = _factory.Collection(BarcodeCollections.LabelPrints).UpdateOne(
+                new BsonDocument { ["TenantId"] = s.Tenant.ToString("D"), ["Number"] = job.GetProperty("number").GetString() },
+                new BsonDocument("$unset", new BsonDocument("PdfLanguage", "")));
+            Assert.Equal(1, unset.ModifiedCount);
+        }
+
+        Assert.All(s.Stored(BarcodeCollections.LabelPrints), d => Assert.False(d.Contains("PdfLanguage")));
+        foreach (var (lang, expected) in new[] { ("zh", "en"), ("ar", "en"), ("tr", "tr"), ("ru", "ru") })
+        {
+            var read = await BarcodeScenario.Expect(s.GetAsync($"{Prints}/{jobs[lang]}", Labeler(s)), 200);
+            Assert.Equal(lang, read.GetProperty("language").GetString());
+            Assert.Equal(expected, read.GetProperty("pdfLanguage").GetString());
+        }
+
+        var list = await BarcodeScenario.Expect(s.GetAsync(Prints, Labeler(s)), 200);
+        Assert.Equal(["en", "en", "tr", "ru"], list.GetProperty("items").EnumerateArray()
+            .Select(j => (j.GetProperty("language").GetString(), j.GetProperty("pdfLanguage").GetString()))
+            .OrderBy(x => Array.IndexOf(new[] { "zh", "ar", "tr", "ru" }, x.Item1)).Select(x => x.Item2));
+
+        // the one derivation, language by language (the entity as an old document deserialises: PdfLanguage null)
+        foreach (var lang in Diten.InventoryService.Application.Features.Barcode.Services.BarcodeText.Languages)
+        {
+            var old = new Diten.InventoryService.Domain.Barcode.Entities.LabelPrintJob { Language = lang };
+            Assert.Equal(lang is "zh" or "ar" ? "en" : lang, Diten.InventoryService.Application.Features.LabelPrints.LabelPrintReads.PdfLanguageOf(old));
+            var stored = new Diten.InventoryService.Domain.Barcode.Entities.LabelPrintJob { Language = lang, PdfLanguage = "fr" };
+            Assert.Equal("fr", Diten.InventoryService.Application.Features.LabelPrints.LabelPrintReads.PdfLanguageOf(stored)); // a stored value wins
+        }
+    }
+
+    [Fact]
+    public async Task FIX01_T2b_the_pdf_is_served_with_nosniff_and_its_hash_and_another_company_gets_a_404_without_pdf_bytes()
+    {
+        var s = new BarcodeScenario(_factory);
+        var other = new BarcodeScenario(_factory, "GMB");
+        var template = await TemplateAsync(s);
+        var job = await BarcodeScenario.Expect(Print(s, PrintBody(Id(template), [Source(s.P.A01)])), 201);
+
+        using (var response = await s.GetAsync($"{Prints}/{JobId(job)}/file", Labeler(s)))
+        {
+            Assert.Equal(200, (int)response.StatusCode);
+            Assert.Equal("application/pdf", response.Content.Headers.ContentType!.MediaType);
+            Assert.Equal("nosniff", response.Headers.GetValues("X-Content-Type-Options").Single());
+            var bytes = await response.Content.ReadAsByteArrayAsync();
+            Assert.Equal(job.GetProperty("fileSha256").GetString(), response.Headers.GetValues("X-Content-SHA256").Single());
+            Assert.Equal(job.GetProperty("fileSha256").GetString(), Convert.ToHexString(SHA256.HashData(bytes)).ToLowerInvariant());
+        }
+
+        foreach (var token in new[] { s.TokenFor(s.User, LabelKeys, legalEntity: other.LegalEntity), other.TokenFor(other.User, LabelKeys) })
+        {
+            using var response = await s.GetAsync($"{Prints}/{JobId(job)}/file", token);
+            Assert.Equal(404, (int)response.StatusCode);
+            Assert.NotEqual("application/pdf", response.Content.Headers.ContentType?.MediaType);
+            var bytes = await response.Content.ReadAsByteArrayAsync();
+            Assert.False(bytes.AsSpan().StartsWith("%PDF"u8), "a 404 carries PDF bytes");
+            Assert.False(response.Headers.Contains("X-Content-SHA256"));
+            Assert.Equal("LABEL_PRINT_NOT_FOUND", JsonDocument.Parse(bytes).RootElement.GetProperty("error").GetProperty("code").GetString());
+        }
+    }
+
     // ── the PNG / PDF readers of the test (independent of the production renderer) ───────────────────────
 
     /// <summary>The Code 128 symbol of a greyscale PNG, read by ZXing's own reader.</summary>

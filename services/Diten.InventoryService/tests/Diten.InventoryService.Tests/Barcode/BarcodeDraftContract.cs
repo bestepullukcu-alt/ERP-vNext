@@ -296,7 +296,7 @@ public static class BarcodeDraftContract
       "LabelPrintJob": {
         "type": "object", "additionalProperties": false,
         "required": ["jobId", "number", "labelType", "templateId", "templateVersion", "templateName", "size", "sources", "copies", "labelCount", "language",
-                     "isReprint", "fileSha256", "fileSize", "createdBy", "createdByName", "createdAt", "contractVersion"],
+                     "pdfLanguage", "isReprint", "fileSha256", "fileSize", "createdBy", "createdByName", "createdAt", "contractVersion"],
         "properties": {
           "jobId": { "$ref": "#/$defs/Uuid" }, "number": { "type": "string", "pattern": "^[A-Z]{2,5}-LBL-\\d{6,}$" },
           "labelType": { "$ref": "#/$defs/LabelType" }, "templateId": { "$ref": "#/$defs/Uuid" }, "templateVersion": { "type": "integer", "minimum": 1 },
@@ -312,7 +312,7 @@ public static class BarcodeDraftContract
             }
           },
           "copies": { "type": "integer", "minimum": 1, "maximum": 20 }, "labelCount": { "type": "integer", "minimum": 1, "maximum": 500 },
-          "language": { "$ref": "#/$defs/Language" }, "isReprint": { "type": "boolean" },
+          "language": { "$ref": "#/$defs/Language" }, "pdfLanguage": { "$ref": "#/$defs/Language" }, "isReprint": { "type": "boolean" },
           "reprintOfJobId": { "$ref": "#/$defs/Uuid" }, "reprintOfNumber": { "type": "string", "pattern": "^[A-Z]{2,5}-LBL-\\d{6,}$" },
           "reprintReasonCode": { "enum": ["Damaged", "Lost", "PrinterError", "Relabel", "Other"] },
           "reprintNote": { "type": "string", "minLength": 1, "maxLength": 500 },
@@ -327,7 +327,8 @@ public static class BarcodeDraftContract
       },
       "LabelPreview": {
         "type": "object", "additionalProperties": false,
-        "required": ["labelType", "templateId", "templateVersion", "size", "labelCount", "barcodeContent", "imagePng", "fields", "language", "contractVersion"],
+        "required": ["labelType", "templateId", "templateVersion", "size", "labelCount", "barcodeContent", "imagePng", "fields", "language", "pdfLanguage",
+                     "contractVersion"],
         "properties": {
           "labelType": { "$ref": "#/$defs/LabelType" }, "templateId": { "$ref": "#/$defs/Uuid" }, "templateVersion": { "type": "integer", "minimum": 1 },
           "size": { "$ref": "#/$defs/LabelSize" }, "labelCount": { "type": "integer", "minimum": 1, "maximum": 500 },
@@ -339,7 +340,8 @@ public static class BarcodeDraftContract
               "properties": { "field": { "$ref": "#/$defs/LabelField" }, "label": { "$ref": "#/$defs/Text" }, "value": { "$ref": "#/$defs/Text" } }
             }
           },
-          "language": { "$ref": "#/$defs/Language" }, "contractVersion": { "$ref": "#/$defs/ContractVersion" }
+          "language": { "$ref": "#/$defs/Language" }, "pdfLanguage": { "$ref": "#/$defs/Language" },
+          "contractVersion": { "$ref": "#/$defs/ContractVersion" }
         }
       }
     }

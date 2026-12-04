@@ -83,7 +83,7 @@ public sealed class CreateLabelPrintJobHandler : IRequestHandler<CreateLabelPrin
 
             var language = input.Language ?? _support.Language;
             var template = labels!.Template;
-            var drawn = _renderer.CanDraw(language) ? language : BarcodeText.Default;
+            var drawn = _renderer.DrawnLanguage(language); // the preview's decision too (WP-0182-DL4-FIX-01)
             var pdf = _renderer.Pdf(new LabelDocument(LabelRules.Size(template.Size)!, template.Name, LabelComposer.Faces(template, labels.Shelves, drawn), copies));
 
             var (number, numberRefusal) = await _checks.LabelNumberAsync<LabelPrintJobDto>(companyCode!, ct);
@@ -107,6 +107,7 @@ public sealed class CreateLabelPrintJobHandler : IRequestHandler<CreateLabelPrin
                 Copies = copies,
                 LabelCount = labels.LabelCount,
                 Language = language,
+                PdfLanguage = drawn,
                 IsReprint = isReprint,
                 ReprintOfJobId = earlierJob?.Id,
                 ReprintOfNumber = earlierJob?.Number,

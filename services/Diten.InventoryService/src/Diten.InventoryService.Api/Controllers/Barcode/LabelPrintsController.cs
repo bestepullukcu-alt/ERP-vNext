@@ -62,6 +62,7 @@ public sealed class LabelPrintsController : BarcodeControllerBase
         var result = await _mediator.Send(new GetLabelPrintJobFileQuery(jobId), ct);
         if (!result.IsSuccessful || result.Data is not { } file) return CreateActionResultInstance(result);
         Response.Headers["X-Content-SHA256"] = file.Sha256;
+        Response.Headers["X-Content-Type-Options"] = "nosniff"; // WP-0182-DL4-FIX-01 (KK-12 (2)): the browser takes the PDF as a PDF
         return File(file.Content, BarcodeContract.PdfContentType, file.FileName);
     }
 
