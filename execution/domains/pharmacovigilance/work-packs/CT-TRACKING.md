@@ -6,7 +6,7 @@ Artifact/ArtifactData aracı bu ortamda yok; kullanıcının verdiği claude.ai 
 
 ## Güncel odak
 
-- **Test:** SDK02 PLANNED; Source16 DRAFT, statik01/02 kayıtlı. Dar terminal koşulu DIALOGUE01 KOŞULLU/0ENGEL4diğer; Root469CRC/458manifest doğruladı, tüm bulgular ileri gate koşulu. AynıZIP geçmişsiz HIGH sonbakış sürüyor; ilk4grup için teknik statik eşleme paralel. Clockcapability ikiörnek var, actualterminal kanıtı değil. Yeni koşul onayı/freeze/GO yok; slotunused/A2yok. Son ek code0/belge4. Kayıt: `docs/records/audits/2026-12/pvg-acl-neg-r5-01/SDK-ACQUISITION-02-TERMINAL-DIALOGUE-CT-01.md`.
+- **Test:** SDK02 PLANNED; Source16 DRAFT + statik01/02 kayıtlı. Dar dış-observation proposal DIALOGUE veHIGH ayrı ayrı KOŞULLU/0ENGEL4diğer; Root tüm bulguları ileri koşul kabul etti. Tek değişiklik actualouterraw/EOF yerine frame+innerraw/twoEOF+gerçekcode/time bileşimi; owner04 tekrarı değil, bu dar karar bekleniyor. Diğer5grup/gate/freeze/GO açık; slotunused/A2yok. Teknik finite statik eşleme sürüyor. Son ek code0/belge5. Kayıt: `docs/records/audits/2026-12/pvg-acl-neg-r5-01/SDK-ACQUISITION-02-TERMINAL-DECISION-READY-CT-01.md`.
 
 - **Belge:** S-86 üreticisinin gerçek require kapısı 0; normal v1.1 prompt kapısı keşif aracının CRLF/Git-LF kaynak hash farkını reddetti. Orijinal Git baytlarıyla dış kopyadan yeni keşif ve üretim araç-sürüm denetimi yapıldı, yöntem bağımsız UYGUN. v1.2 normal kapısı 0; ilk üretici teslimi statik incelemede reddedildi; R1 yalnız aynı PS1 düzeltmesidir. Kayıt: `docs/records/audits/2026-11/pvg-s86-dispatch-01/DOR-UPDATE-02.md`.
 
