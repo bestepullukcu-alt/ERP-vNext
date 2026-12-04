@@ -20,11 +20,14 @@ namespace Diten.ProcurementService.Application.Features.InvoiceMatch.Handlers.Co
 public sealed class ResolveMatchExceptionHandler : IRequestHandler<ResolveMatchExceptionCommand, Response<MatchOutcomeDto>>
 {
     private readonly IInvoiceMatchRepository _repository;
+    private readonly IPurchaseOrderRepository _purchaseOrderRepository;
     private readonly ICurrentUserContext _currentUser;
 
-    public ResolveMatchExceptionHandler(IInvoiceMatchRepository repository, ICurrentUserContext currentUser)
+    public ResolveMatchExceptionHandler(IInvoiceMatchRepository repository, IPurchaseOrderRepository purchaseOrderRepository,
+        ICurrentUserContext currentUser)
     {
         _repository = repository;
+        _purchaseOrderRepository = purchaseOrderRepository;
         _currentUser = currentUser;
     }
 
@@ -60,6 +63,16 @@ public sealed class ResolveMatchExceptionHandler : IRequestHandler<ResolveMatchE
         if (!InvoiceMatchValidationRules.IsValidDecision(decision))
         {
             return Response<MatchOutcomeDto>.Fail("VALIDATION_FAILED", 422);
+        }
+
+        // ── MOD-0143 DL-7 (J-2): approve / tolerance-override of an invoice whose order exists but is Draft / Closed / Cancelled
+        //    → 422 PO_NOT_INVOICEABLE, nothing written. reject stays open (the exception's only way out); a missing order
+        //    (deleted, or another company's / tenant's code — the read is scoped) does not trigger the rule ──
+        if (decision != InvoiceMatchValidationRules.DecisionReject
+            && await _purchaseOrderRepository.GetByPoIdAsync(invoice.PoId, cancellationToken) is { } order
+            && !PurchaseOrderInvoiceability.IsInvoiceable(order))
+        {
+            return Response<MatchOutcomeDto>.Fail(PurchaseOrderInvoiceability.NotInvoiceableCode, 422);
         }
 
         // ── Karara göre invoice durumu + outcome result (ÖDEME YÜRÜTÜLMEZ) ──

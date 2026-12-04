@@ -111,6 +111,13 @@ public sealed class CaptureInvoiceHandler : IRequestHandler<CaptureInvoiceComman
             return Response<InvoiceDto>.Fail("UNKNOWN_REFERENCE", 404);
         }
 
+        // ── MOD-0143 DL-7 (H-5, J-2): a Draft / Closed / Cancelled order takes no invoice → 422 PO_NOT_INVOICEABLE. After the
+        //    reference checks (an unknown item stays 404), before the currency and duplicate checks; nothing is written ──
+        if (!PurchaseOrderInvoiceability.IsInvoiceable(po))
+        {
+            return Response<InvoiceDto>.Fail(PurchaseOrderInvoiceability.NotInvoiceableCode, 422);
+        }
+
         // ── Currency PO ile eşleşmeli — uyumsuz → 422 CURRENCY_MISMATCH (capture engellenir) ──
         if (!string.Equals(currency, po.Currency?.Trim(), StringComparison.OrdinalIgnoreCase))
         {

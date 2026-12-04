@@ -80,6 +80,15 @@ public sealed class RunThreeWayMatchHandler : IRequestHandler<RunThreeWayMatchCo
         var tolerance = await _tolerancePolicy.ResolveAsync(request.ToleranceProfileId, cancellationToken);
 
         var po = await _purchaseOrderRepository.GetByPoIdAsync(invoice.PoId, cancellationToken);
+
+        // ── MOD-0143 DL-7 (H-5, J-2): the order exists but is Draft / Closed / Cancelled → 422 PO_NOT_INVOICEABLE before any
+        //    match or write — no exception is opened, an earlier Open one stays Open, the invoice is not written, no audit row.
+        //    A missing order keeps today's NoPo exception ──
+        if (po is not null && !PurchaseOrderInvoiceability.IsInvoiceable(po))
+        {
+            return Response<MatchOutcomeDto>.Fail(PurchaseOrderInvoiceability.NotInvoiceableCode, 422);
+        }
+
         var grns = (await _grnRepository.GetAllAsync(invoice.PoId, null, cancellationToken))
             .Where(g => g.Status == GrnStatusEnum.Posted)
             .ToList();

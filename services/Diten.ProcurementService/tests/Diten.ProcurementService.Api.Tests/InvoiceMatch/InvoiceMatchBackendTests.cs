@@ -56,7 +56,7 @@ public sealed class InvoiceMatchBackendTests
 
         public CaptureInvoiceHandler Capture() => new(Invoices, Suppliers, PurchaseOrders, Products);
         public RunThreeWayMatchHandler Match(FakeMatchTolerancePolicy policy) => new(Invoices, PurchaseOrders, Grns, policy, new FakeCurrentUserContext("ap-matcher"));
-        public ResolveMatchExceptionHandler Resolve() => new(Invoices, new FakeCurrentUserContext());
+        public ResolveMatchExceptionHandler Resolve() => new(Invoices, PurchaseOrders, new FakeCurrentUserContext());
         public GetInvoiceByIdHandler Get() => new(Invoices);
         public ListInvoicesHandler ListInvoices() => new(Invoices);
         public ListMatchExceptionsHandler ListExceptions() => new(Invoices);
@@ -616,7 +616,7 @@ public sealed class InvoiceMatchBackendTests
         var posA = new FakePurchaseOrderRepository(poStore, TenantA, LeA);
 
         await suppliersA.CreateAsync(new SupplierEntity { SupplierId = Sup1 }, default);
-        await posA.CreateAsync(new PurchaseOrderEntity { PoId = Po1, SupplierId = Sup1, Currency = Ccy }, default);
+        await posA.CreateAsync(new PurchaseOrderEntity { PoId = Po1, SupplierId = Sup1, Currency = Ccy, Status = PoStatus.Approved }, default);   // DL-7 J-2 (UU-1): a Draft order takes no invoice
         await new CaptureInvoiceHandler(repoA, suppliersA, posA, products).Handle(NewCapture(), default);
 
         // LE-A sees its invoice; LE-B (same tenant, same store) sees none.
@@ -642,7 +642,7 @@ public sealed class InvoiceMatchBackendTests
         var products = new FakeProductReferenceValidator(new[] { Item1, Item2 });
 
         await suppliersA.CreateAsync(new SupplierEntity { SupplierId = Sup1 }, default);
-        await posA.CreateAsync(new PurchaseOrderEntity { PoId = Po1, SupplierId = Sup1, Currency = Ccy }, default);
+        await posA.CreateAsync(new PurchaseOrderEntity { PoId = Po1, SupplierId = Sup1, Currency = Ccy, Status = PoStatus.Approved }, default);   // DL-7 J-2 (UU-1): a Draft order takes no invoice
 
         var created = await new CaptureInvoiceHandler(repoA, suppliersA, posA, products).Handle(NewCapture(), default);
         var invoiceId = created.Data!.InvoiceId;
