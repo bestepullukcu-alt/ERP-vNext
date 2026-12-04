@@ -32,7 +32,9 @@
         DUPLICATE_INVOICE: 'ErrorDuplicateInvoice',
         INVALID_STATE: 'ErrorInvalidState',
         NOT_FOUND: 'ErrorNotFound',
-        SUPPLIER_NOT_TRANSACTABLE: 'ErrorSupplierNotTransactable'
+        SUPPLIER_NOT_TRANSACTABLE: 'ErrorSupplierNotTransactable',
+        INVOICE_SELF_RESOLUTION_FORBIDDEN: 'ErrorSelfResolutionForbidden',
+        PO_NOT_INVOICEABLE: 'ErrorPoNotInvoiceable'
     };
     const ERROR_CODE_PATTERN = /^[A-Z][A-Z0-9_]*$/;
     const errorText = (value) => {
@@ -42,15 +44,23 @@
         return ERROR_CODE_PATTERN.test(text) ? (L.GatewayError || L.ErrorOccurred) : text;
     };
 
+    // MOD-0143 DL-7 (AC-X10): the body's code is read BEFORE the status code — a 403 that carries a mapped code (the
+    // segregation-of-duties rule, INVOICE_SELF_RESOLUTION_FORBIDDEN) shows that rule's text; any other 403 is access denied.
+    const isMapped = (value) => { const key = ERROR_CODE_KEYS[String(value ?? '').trim()]; return !!(key && L[key]); };
     const readErrors = async (res) => {
-        if (res.status === 403 && L.AccessDenied) return L.AccessDenied;
+        let codes = [];
         try {
             const body = await res.json();
             const errs = body?.errors || body?.Errors;
-            if (Array.isArray(errs) && errs.length) return [...new Set(errs.map(errorText).filter(Boolean))].join(' ');
             const code = body?.error?.code || body?.data?.error?.code;
-            if (code) return errorText(code);
+            codes = Array.isArray(errs) && errs.length ? errs : (code ? [code] : []);
         } catch (e) { }
+        if (res.status === 403) {
+            const mapped = codes.filter(isMapped);
+            if (mapped.length) return [...new Set(mapped.map(errorText))].join(' ');
+            if (L.AccessDenied) return L.AccessDenied;
+        }
+        if (codes.length) return [...new Set(codes.map(errorText).filter(Boolean))].join(' ');
         return L.ErrorOccurred || 'Error';
     };
 

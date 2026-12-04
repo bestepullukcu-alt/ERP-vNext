@@ -52,22 +52,32 @@ const InvoiceMatchList = (function () {
         DUPLICATE_INVOICE: 'ErrorDuplicateInvoice',
         INVALID_STATE: 'ErrorInvalidState',
         NOT_FOUND: 'ErrorNotFound',
-        SUPPLIER_NOT_TRANSACTABLE: 'ErrorSupplierNotTransactable'
+        SUPPLIER_NOT_TRANSACTABLE: 'ErrorSupplierNotTransactable',
+        INVOICE_SELF_RESOLUTION_FORBIDDEN: 'ErrorSelfResolutionForbidden',
+        PO_NOT_INVOICEABLE: 'ErrorPoNotInvoiceable'
     };
     const errorText = (value) => {
         const key = ERROR_CODE_KEYS[String(value ?? '').trim()];
         return (key && L()[key]) || L().GatewayError || L().ErrorOccurred || '';
     };
+    // MOD-0143 DL-7 (AC-X10, owner decision UU-2): the queue's resolve path reads the body's code BEFORE the status code,
+    // like Details — a 403 that carries a mapped code (INVOICE_SELF_RESOLUTION_FORBIDDEN) shows the rule's text; any other
+    // 403 is AccessDenied.
+    const isMapped = (value) => { const key = ERROR_CODE_KEYS[String(value ?? '').trim()]; return !!(key && L()[key]); };
     const readErrors = async (res) => {
-        if (res?.status === 403) return L().AccessDenied || L().ErrorOccurred || '';
         if (res?.status === 401) return L().Unauthorized || L().ErrorOccurred || '';
+        let codes = [];
         try {
             const body = await res.json();
             const errs = body?.errors || body?.Errors;
-            if (Array.isArray(errs) && errs.length) return [...new Set(errs.map(errorText).filter(Boolean))].join(' ');
             const code = body?.error?.code || body?.data?.error?.code;
-            if (code) return errorText(code);
+            codes = Array.isArray(errs) && errs.length ? errs : (code ? [code] : []);
         } catch (e) { }
+        if (res?.status === 403) {
+            const mapped = codes.filter(isMapped);
+            return mapped.length ? [...new Set(mapped.map(errorText))].join(' ') : (L().AccessDenied || L().ErrorOccurred || '');
+        }
+        if (codes.length) return [...new Set(codes.map(errorText).filter(Boolean))].join(' ');
         return L().GatewayError || L().ErrorOccurred || '';
     };
 

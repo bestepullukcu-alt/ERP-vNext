@@ -89,6 +89,8 @@
   <data name="ErrorInvalidState" xml:space="preserve"><value>Esta acción no está permitida en el estado actual de la factura.</value></data>
   <data name="ErrorNotFound" xml:space="preserve"><value>No se encontró la factura o la excepción.</value></data>
   <data name="ErrorSupplierNotTransactable" xml:space="preserve"><value>Este proveedor está cerrado a transacciones en esta empresa. Compruebe su estado en la ficha del proveedor.</value></data>
+  <data name="ErrorSelfResolutionForbidden" xml:space="preserve"><value>Usted registró esta factura, por lo que no puede resolver su excepción. Otro usuario autorizado debe resolverla (segregación de funciones).</value></data>
+  <data name="ErrorPoNotInvoiceable" xml:space="preserve"><value>La orden de compra no está aprobada, o está cerrada o cancelada. No se puede registrar ni conciliar ninguna factura con ella; su excepción solo puede rechazarse.</value></data>
   <data name="RecordNotFoundTitle" xml:space="preserve"><value>Factura no encontrada</value></data>
   <data name="RecordNotFoundMessage" xml:space="preserve"><value>Es posible que se haya eliminado o que pertenezca a otra empresa. Vuelva a la lista y abra el registro desde allí.</value></data>
   <data name="RecordLoadFailedTitle" xml:space="preserve"><value>No se pudo cargar el registro</value></data>

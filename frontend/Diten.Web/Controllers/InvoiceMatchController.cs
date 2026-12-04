@@ -57,7 +57,10 @@ public sealed class InvoiceMatchController : Controller
         ["INVALID_STATE"] = "ErrorInvalidState",
         ["NOT_FOUND"] = "ErrorNotFound",
         // WP-PROC-COMMON-01 DL-1 (MOD-0140 DL-6 code; mapped by its string — no compile-time link to the service constant)
-        ["SUPPLIER_NOT_TRANSACTABLE"] = "ErrorSupplierNotTransactable"
+        ["SUPPLIER_NOT_TRANSACTABLE"] = "ErrorSupplierNotTransactable",
+        // MOD-0143 DL-7 (D-03, AC-X10 / H-5, J-2, AC-X13)
+        ["INVOICE_SELF_RESOLUTION_FORBIDDEN"] = "ErrorSelfResolutionForbidden",
+        ["PO_NOT_INVOICEABLE"] = "ErrorPoNotInvoiceable"
     };
 
     private readonly HttpClient _httpClient;
@@ -400,17 +403,25 @@ public sealed class InvoiceMatchController : Controller
     {
         if (response.StatusCode == HttpStatusCode.Unauthorized)
             return [_sharedLocalizer["Unauthorized"].Value];
-        if (response.StatusCode == HttpStatusCode.Forbidden)
-            return [_sharedLocalizer["AccessDenied"].Value];
 
+        List<string>? codes = null;
         try
         {
             var payload = await response.Content.ReadFromJsonAsync<GatewayResponse<object>>(_jsonOptions);
-            var errors = payload?.Errors?.Where(e => !string.IsNullOrWhiteSpace(e)).Select(LocalizeErrorCode).Distinct().ToList();
-            if (errors?.Count > 0)
-                return errors;
+            codes = payload?.Errors?.Where(e => !string.IsNullOrWhiteSpace(e)).Select(e => e.Trim()).ToList();
         }
         catch { }
+
+        // MOD-0143 DL-7 (AC-X10): a mapped code is read before the status code — a 403 that names a business rule
+        // (segregation of duties) shows that rule's text; any other 403 stays "access denied".
+        if (response.StatusCode == HttpStatusCode.Forbidden)
+        {
+            var mapped = codes?.Where(ErrorCodeKeys.ContainsKey).Select(LocalizeErrorCode).Distinct().ToList();
+            return mapped?.Count > 0 ? mapped : [_sharedLocalizer["AccessDenied"].Value];
+        }
+
+        if (codes?.Count > 0)
+            return codes.Select(LocalizeErrorCode).Distinct().ToList();
 
         return [_sharedLocalizer["GatewayError"].Value];
     }

@@ -89,6 +89,8 @@
   <data name="ErrorInvalidState" xml:space="preserve"><value>Bu işlem faturanın mevcut durumunda yapılamaz.</value></data>
   <data name="ErrorNotFound" xml:space="preserve"><value>Fatura ya da istisna bulunamadı.</value></data>
   <data name="ErrorSupplierNotTransactable" xml:space="preserve"><value>Tedarikçi bu şirkette işleme kapalı. Tedarikçi kaydındaki durumu kontrol edin.</value></data>
+  <data name="ErrorSelfResolutionForbidden" xml:space="preserve"><value>Bu faturayı siz kaydettiniz; istisnasını siz çözemezsiniz. İstisnayı yetkili başka bir kullanıcı çözmelidir (görev ayrılığı).</value></data>
+  <data name="ErrorPoNotInvoiceable" xml:space="preserve"><value>Satın alma siparişi onaylanmamış, kapatılmış ya da iptal edilmiş. Bu siparişe fatura kaydedilemez ve eşleştirilemez; istisnası yalnız reddedilebilir.</value></data>
   <data name="RecordNotFoundTitle" xml:space="preserve"><value>Fatura bulunamadı</value></data>
   <data name="RecordNotFoundMessage" xml:space="preserve"><value>Kayıt silinmiş ya da başka bir şirkete ait olabilir. Listeye dönün ve kaydı oradan açın.</value></data>
   <data name="RecordLoadFailedTitle" xml:space="preserve"><value>Kayıt yüklenemedi</value></data>

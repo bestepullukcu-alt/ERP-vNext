@@ -89,6 +89,8 @@
   <data name="ErrorInvalidState" xml:space="preserve"><value>هذا الإجراء غير مسموح به في الحالة الحالية للفاتورة.</value></data>
   <data name="ErrorNotFound" xml:space="preserve"><value>تعذّر العثور على الفاتورة أو الاستثناء.</value></data>
   <data name="ErrorSupplierNotTransactable" xml:space="preserve"><value>هذا المورد مغلق أمام المعاملات في هذه الشركة. تحقّق من حالته في سجل المورد.</value></data>
+  <data name="ErrorSelfResolutionForbidden" xml:space="preserve"><value>لقد سجّلت هذه الفاتورة، لذا لا يمكنك معالجة استثنائها. يجب أن يعالجه مستخدم مخوّل آخر (الفصل بين المهام).</value></data>
+  <data name="ErrorPoNotInvoiceable" xml:space="preserve"><value>أمر الشراء غير معتمد أو مغلق أو ملغى. لا يمكن تسجيل فاتورة عليه أو مطابقتها، ولا يمكن إلا رفض استثنائها.</value></data>
   <data name="RecordNotFoundTitle" xml:space="preserve"><value>لم يتم العثور على الفاتورة</value></data>
   <data name="RecordNotFoundMessage" xml:space="preserve"><value>ربما تم حذف السجل أو أنه يتبع شركة أخرى. ارجع إلى القائمة وافتح السجل منها.</value></data>
   <data name="RecordLoadFailedTitle" xml:space="preserve"><value>تعذّر تحميل السجل</value></data>
