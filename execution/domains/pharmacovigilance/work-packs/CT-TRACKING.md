@@ -6,7 +6,7 @@ Artifact/ArtifactData aracı bu ortamda yok; kullanıcının verdiği claude.ai 
 
 ## Güncel odak
 
-- **Test:** R4 REWORK/0 çift; R5 IN_PROGRESS/V runtime engeli1. SDK destekWP PLANNED; pinned-source START11/POLL11 +v1.4 tam paketi dialogue05 ve geçmişsizHIGH05 incelemesinde. Sourcepack0 yalnız kaynak üretimi; normalPQG/phaseGO/platform execution kabulü/A/GET/SDKexec yok. Kayıt: `docs/records/audits/2026-12/pvg-acl-neg-r5-01/SDK-ACQUISITION-REVIEWS-START-05.md`.
+- **Test:** R4 REWORK/0 çift; R5 IN_PROGRESS/V runtime engeli1. SDK destekWP READY/DoR PASS; v1.4/START11/POLL11 dialogue05+freshHIGH05 UYGUN0/Rootbenimsemesi. Corrected05B veHIGHreviewcheck0; normalregisteredgate ve ayrıRootGO/platformacceptance beklenir. A/GET/SDKexec yok. Kayıt: `docs/records/audits/2026-12/pvg-acl-neg-r5-01/SDK-ACQUISITION-DOR-READY-01.md`.
 
 - **Belge:** S-86 üreticisinin gerçek require kapısı 0; normal v1.1 prompt kapısı keşif aracının CRLF/Git-LF kaynak hash farkını reddetti. Orijinal Git baytlarıyla dış kopyadan yeni keşif ve üretim araç-sürüm denetimi yapıldı, yöntem bağımsız UYGUN. v1.2 normal kapısı 0; ilk üretici teslimi statik incelemede reddedildi; R1 yalnız aynı PS1 düzeltmesidir. Kayıt: `docs/records/audits/2026-11/pvg-s86-dispatch-01/DOR-UPDATE-02.md`.
 
@@ -43,7 +43,7 @@ Bu özet alt işlerin durumunu sayar; tüm dilimlerin kabul edildiği veya opera
 
 **Güncel doğrulama engeli:** Altı eski ACCEPTED satırı silinmedi; güncel paket-onay zinciriyle denetimleri altı hata veriyor. Yeni kabul veya kuyruk PASS iddiası yok.
 
-`ACCEPTED`:6, `BLOCKED`:1, `DISCOVERED`:10, `INSPECTED`:1, `INSPECTION_REQUIRED`:4, `INTEGRATED`:19, `IN_PROGRESS`:3, `REWORK`:10, `SUPERSEDED`:2, `PLANNED`:1. Toplam **57**; R5IN_PROGRESS/PLANNED1/READY0/DISPATCHED0. R4REWORK/0çift, R3REWORK/0çift, R2REWORK/1çift ve altı eski kabul sürüm bağı kusuru korunur; kuyrukPASS veya yeniACCEPTED yok.
+`ACCEPTED`:6, `BLOCKED`:1, `DISCOVERED`:10, `INSPECTED`:1, `INSPECTION_REQUIRED`:4, `INTEGRATED`:19, `IN_PROGRESS`:3, `READY`:1, `REWORK`:10, `SUPERSEDED`:2. Toplam **57**; SDK destekREADY1/PLANNED0. R5IN_PROGRESS ve altı eski kabul sürüm bağı kusuru korunur; kuyrukPASS veya yeniACCEPTED yok.
 
 ## Şimdi ve sırada
 
