@@ -1,0 +1,41 @@
+{
+ "id": "AC-5a",
+ "file": "services/Diten.AuthService/src/Diten.AuthService.Application/Features/ServiceIdentityTokens/ServiceIdentityTokenAudiencePolicy.cs",
+ "expect": "New_client_identity_with_empty_audience_cannot_get_the_new_audience",
+ "project": "services/Diten.AuthService/tests/Diten.AuthService.Application.Tests/Diten.AuthService.Application.Tests.csproj",
+ "filter": "FullyQualifiedName~ServiceIdentityTokens",
+ "anchor_count": 1,
+ "restored_sha_equal": true,
+ "red": {
+  "total": 390,
+  "executed": 390,
+  "passed": 378,
+  "failed": 12,
+  "notExecuted": 0,
+  "not_passed": [
+   "Diten.AuthService.Application.Tests.ServiceIdentityTokens.ServiceIdentityTokenAudiencePolicyTests.Empty_persisted_audience_still_resolves_to_the_audit_audience(persisted: \"\")",
+   "Diten.AuthService.Application.Tests.ServiceIdentityTokens.ServiceIdentityTokenAudiencePolicyTests.Empty_persisted_audience_still_resolves_to_the_audit_audience(persisted: null)",
+   "Diten.AuthService.Application.Tests.ServiceIdentityTokens.ServiceIdentityTokenHandlerTests.A_refusal_writes_a_coded_row_once_a_day_and_its_answer_is_unchanged",
+   "Diten.AuthService.Application.Tests.ServiceIdentityTokens.ServiceIdentityTokenHandlerTests.A_second_token_the_same_day_adds_no_row_but_the_next_day_and_another_tenant_do",
+   "Diten.AuthService.Application.Tests.ServiceIdentityTokens.ServiceIdentityTokenHandlerTests.An_issued_token_writes_one_security_row_with_the_key_and_no_secret_or_token",
+   "Diten.AuthService.Application.Tests.ServiceIdentityTokens.ServiceIdentityTokenHandlerTests.Issuer_configuration_failure_maps_to_503",
+   "Diten.AuthService.Application.Tests.ServiceIdentityTokens.ServiceIdentityTokenHandlerTests.Legacy_missing_or_empty_purpose_remains_audit_only(legacyPurpose: \"\")",
+   "Diten.AuthService.Application.Tests.ServiceIdentityTokens.ServiceIdentityTokenHandlerTests.Legacy_missing_or_empty_purpose_remains_audit_only(legacyPurpose: null)",
+   "Diten.AuthService.Application.Tests.ServiceIdentityTokens.ServiceIdentityTokenHandlerTests.New_client_identity_with_empty_audience_cannot_get_the_new_audience(persisted: \"\")",
+   "Diten.AuthService.Application.Tests.ServiceIdentityTokens.ServiceIdentityTokenHandlerTests.New_client_identity_with_empty_audience_cannot_get_the_new_audience(persisted: null)",
+   "Diten.AuthService.Application.Tests.ServiceIdentityTokens.ServiceIdentityTokenHandlerTests.When_the_log_cannot_be_written_no_token_is_handed_out",
+   "Diten.AuthService.Application.Tests.ServiceIdentityTokens.ServiceIdentityTokenMongoTests.Fixed_database_enforces_unique_lifecycle_and_exact_tenant_grant_isolation"
+  ],
+  "rc": 1
+ },
+ "green": {
+  "total": 390,
+  "executed": 390,
+  "passed": 390,
+  "failed": 0,
+  "notExecuted": 0,
+  "not_passed": [],
+  "rc": 0
+ },
+ "tree_clean_after_restore": true
+}
