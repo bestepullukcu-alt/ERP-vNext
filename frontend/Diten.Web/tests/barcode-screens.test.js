@@ -471,15 +471,23 @@ describe('MOD-0182 label prints — "Bas" waits for the preview of the current f
             <div data-reprint-only class="d-none"><textarea id="printNote"></textarea><div id="printNoteError"></div></div>
           </form>
           <section data-preview><button type="button" id="btnPreviewLabel"></button><p data-preview-state></p>
-            <div class="d-none" data-preview-card><img data-preview-image /><ol data-preview-lines></ol></div><p data-preview-count></p></section>
-          <button data-print-button type="button" id="btnPrintLabels" disabled></button></div>`;
+            <div class="d-none" data-preview-card><img data-preview-image /><ol data-preview-lines></ol></div>
+            <p class="d-none" data-preview-language></p><p data-preview-count></p></section>
+          <button data-print-button type="button" id="btnPrintLabels" disabled></button></div>
+        <div id="offcanvasDetailsPreview"><h5 id="offcanvasDetailsPreviewLabel"></h5><small id="oc-subtitle"></small><div id="oc-error" class="d-none"></div>
+          <div id="oc-reprint"></div><dd id="oc-template"></dd><dd id="oc-count"></dd><dd id="oc-language"></dd><dd id="oc-created"></dd><dd id="oc-file"></dd>
+          <p id="oc-pdf-language" class="d-none"></p><ul id="oc-sources"></ul><div id="oc-actions"></div></div>`;
     const PNG = 'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==';
     const PREVIEW_OK = { labelType: 'Location', templateId: ID(1), templateVersion: 2, size: '100x50', labelCount: 2, barcodeContent: 'A-01', imagePng: PNG,
-        fields: [{ field: 'BinCode', label: 'Raf kodu', value: 'A-01' }], language: 'tr' };
+        fields: [{ field: 'BinCode', label: 'Raf kodu', value: 'A-01' }], language: 'tr', pdfLanguage: 'tr' };
+    // WP-0182-DL4-FIX-01: zh asked, the PDF (and so the preview's lines) in English
+    const PREVIEW_ZH = Object.assign({}, PREVIEW_OK, { fields: [{ field: 'Role', label: 'Role', value: 'Receiving' }], language: 'zh', pdfLanguage: 'en' });
+    const JOB = (language, pdfLanguage) => ({ jobId: ID(2), number: 'GMG-LBL-000002', labelType: 'Location', templateName: 'Raf 100x50', templateVersion: 2, size: '100x50',
+        sources: [], copies: 1, labelCount: 1, language, pdfLanguage, isReprint: false, fileSize: 2048, createdByName: 'Ayse', createdAt: '2026-12-04T08:00:00.000Z' });
     const click = async (id) => { document.getElementById(id).click(); await settle(); };
     const button = () => document.getElementById('btnPrintLabels');
 
-    async function open(previewAnswers) {
+    async function open(previewAnswers, job) {
         document.body.innerHTML = PAGE;
         new Function(read(PREVIEW))();
         const calls = [];
@@ -491,6 +499,7 @@ describe('MOD-0182 label prints — "Bas" waits for the preview of the current f
                 if (url.startsWith('/Warehouse/LabelPrints/templates')) return json({ items: [{ value: ID(1), text: 'Raf 100x50', size: '100x50', isDefault: true }], available: true });
                 if (url === '/Warehouse/LabelPrints/preview') { const [body, status] = answers.shift(); return json(body, status); }
                 if (url === '/Warehouse/LabelPrints/create') return json({ success: true, message: 'ok', job: { jobId: ID(2), number: 'GMG-LBL-000001' } });
+                if (job && url.startsWith('/Warehouse/LabelPrints/job/')) return json({ job });
                 return json({});
             }
         });
@@ -537,5 +546,49 @@ describe('MOD-0182 label prints — "Bas" waits for the preview of the current f
         expect(create[0].body.copies).toBe(3);
         // the browser prints the stored PDF: the server never reaches a printer
         expect(window.open).toHaveBeenCalledWith(`/Warehouse/LabelPrints/file/${encodeURIComponent(ID(2))}`, '_blank', 'noopener');
+    });
+
+    // ── WP-0182-DL4-FIX-01 (KK-12, RR-1 = B): the PDF's language, said in the page's language when it is not the one chosen ──
+    const note = () => document.querySelector('[data-preview-language]');
+    /** The note's sentence with the drawn language in hole {0} and the chosen one after it (the test words keep their own holes). */
+    const says = (text, drawn, chosen) => {
+        expect(text.startsWith('⟦PdfLanguageNote⟧ ')).toBe(true);
+        const d = text.indexOf(`⟦Label.Language.${drawn}⟧`);
+        const c = text.indexOf(`⟦Label.Language.${chosen}⟧`);
+        expect(d).toBeGreaterThan(0);
+        expect(c).toBeGreaterThan(d);
+    };
+
+    it('the preview says the PDF is drawn in another language when pdfLanguage is not the chosen language — and nothing when they match', async () => {
+        await open([[PREVIEW_ZH, 200], [PREVIEW_OK, 200]]);
+        await click('btnPreviewLabel');
+        expect(button().disabled).toBe(false); // the note does not hold "Bas" back (AC-52 unchanged)
+        expect(note().classList.contains('d-none')).toBe(false);
+        says(note().textContent, 'en', 'zh');
+        expect(document.querySelector('[data-preview-lines]').textContent).toContain('Receiving');
+
+        // the same language: no note; a change of the form wipes the old one
+        document.getElementById('printCopies').value = '2';
+        document.getElementById('printCopies').dispatchEvent(new Event('input'));
+        expect(note().textContent).toBe('');
+        expect(note().classList.contains('d-none')).toBe(true);
+        await click('btnPreviewLabel');
+        expect(note().textContent).toBe('');
+        expect(note().classList.contains('d-none')).toBe(true);
+    });
+
+    it('the job panel says the same for a job whose PDF language is not the chosen one — and nothing for a job whose languages match', async () => {
+        const detail = () => document.getElementById('oc-pdf-language');
+        const ar = await open([], JOB('ar', 'en'));
+        await ar.page.options.quickView.populate(JOB('ar', 'en'));
+        await settle();
+        expect(detail().classList.contains('d-none')).toBe(false);
+        says(detail().textContent, 'en', 'ar');
+
+        const tr = await open([], JOB('tr', 'tr'));
+        await tr.page.options.quickView.populate(JOB('tr', 'tr'));
+        await settle();
+        expect(detail().textContent).toBe('');
+        expect(detail().classList.contains('d-none')).toBe(true);
     });
 });

@@ -132,6 +132,8 @@
                 <img data-preview-image class="img-fluid d-block mx-auto" alt="@Localizer["PreviewAlt"]" />
                 <ol data-preview-lines class="list-unstyled small mb-0 mt-2"></ol>
             </div>
+            @* WP-0182-DL4-FIX-01: the PDF's language when it is not the one chosen (zh / ar → English) — written by preview.js in the page's language *@
+            <p class="alert alert-info small py-2 mb-0 mt-2 d-none" role="note" data-preview-language></p>
             <p class="small mb-0 mt-2" data-preview-count></p>
         </section>
     </div>

@@ -29,4 +29,11 @@ public interface ILabelRenderer
     /// (the job still records the requested language; the barcode and the codes do not depend on it).
     /// </summary>
     bool CanDraw(string language);
+
+    /// <summary>
+    /// The language the PDF's words are drawn in when <paramref name="requested"/> is asked for: the requested language when the font can draw
+    /// it, English otherwise (WP-0182-DL4-FIX-01, KK-12, RR-1 = B). The ONE decision: the preview's lines and the print's PDF both take it, and
+    /// both answers carry it as <c>pdfLanguage</c>.
+    /// </summary>
+    string DrawnLanguage(string requested);
 }

@@ -50,8 +50,8 @@ public sealed class LabelProxyControllerTests
     private static string Template(string status = "Active") =>
         $$"""{"templateId":"{{TemplateId}}","name":"Raf 100x50","labelType":"Location","size":"100x50","humanReadableFields":["BinCode","Role"],"isDefault":true,"status":"{{status}}","createdBy":"{{Me}}","createdByName":"Ayse Calisan","createdAt":"2026-12-01T08:00:00.000Z","version":2,"contractVersion":"v1"}""";
 
-    private static string Job(bool reprint = false) =>
-        $$"""{"jobId":"{{JobId}}","number":"GMG-LBL-000001","labelType":"Location","templateId":"{{TemplateId}}","templateVersion":2,"templateName":"Raf 100x50","size":"100x50","sources":[{"locationId":"{{LocationId}}","locationCode":"A-01","scope":"Single","binCount":1}],"copies":1,"labelCount":1,"language":"tr","isReprint":{{(reprint ? "true" : "false")}},"fileSha256":"{{new string('a', 64)}}","fileSize":1234,"createdBy":"{{Me}}","createdByName":"Ayse Calisan","createdAt":"2026-12-01T08:00:00.000Z","contractVersion":"v1"}""";
+    private static string Job(bool reprint = false, string language = "tr", string? pdfLanguage = null) =>
+        $$"""{"jobId":"{{JobId}}","number":"GMG-LBL-000001","labelType":"Location","templateId":"{{TemplateId}}","templateVersion":2,"templateName":"Raf 100x50","size":"100x50","sources":[{"locationId":"{{LocationId}}","locationCode":"A-01","scope":"Single","binCount":1}],"copies":1,"labelCount":1,"language":"{{language}}","pdfLanguage":"{{pdfLanguage ?? language}}","isReprint":{{(reprint ? "true" : "false")}},"fileSha256":"{{new string('a', 64)}}","fileSize":1234,"createdBy":"{{Me}}","createdByName":"Ayse Calisan","createdAt":"2026-12-01T08:00:00.000Z","contractVersion":"v1"}""";
 
     private static LabelTemplateWriteRequest TemplateBody() => new()
     {
@@ -175,6 +175,45 @@ public sealed class LabelProxyControllerTests
         Assert.True(string.IsNullOrEmpty(result.FileDownloadName)); // inline: the browser's viewer opens and prints it
         Assert.Equal(sha, controller.Response.Headers["X-Content-SHA256"].ToString());
         Assert.Equal("no-store", controller.Response.Headers.CacheControl.ToString());
+        // WP-0182-DL4-FIX-01 (KK-12 (2)): the browser is told not to sniff the bytes as anything but the declared PDF
+        Assert.Equal("nosniff", controller.Response.Headers["X-Content-Type-Options"].ToString());
+
+        // another company's job: the service's 404 stays a 404 — no PDF bytes, no hash
+        var foreign = new FakeGateway();
+        foreign.On($"/api/warehouse/barcode/label-prints/{JobId}/file", 404,
+            """{"error":{"code":"LABEL_PRINT_NOT_FOUND","message":"x","correlationId":"9f0c0a5e-0000-0000-0000-000000000002"},"contractVersion":"v1"}""");
+        var refusedController = Prints(foreign, [BarcodePermissionKeys.LabelPrintsRead]);
+        var refused = await refusedController.Download(JobId, CancellationToken.None);
+        Assert.IsNotType<FileContentResult>(refused);
+        Assert.Equal(404, Status(refused));
+        Assert.DoesNotContain("%PDF", Body(refused), StringComparison.Ordinal);
+        Assert.False(refusedController.Response.Headers.ContainsKey("X-Content-SHA256"));
+    }
+
+    [Fact]
+    public async Task FIX01_the_preview_and_the_job_hand_the_pdf_language_on_beside_the_chosen_one()
+    {
+        // WP-0182-DL4-FIX-01 (RR-1 = B): pdfLanguage passes the two closed member lists (preview answer, job row)
+        var gateway = new FakeGateway();
+        gateway.On("/api/warehouse/barcode/label-previews", 200,
+            $$"""{"labelType":"Location","templateId":"{{TemplateId}}","templateVersion":2,"size":"100x50","labelCount":1,"barcodeContent":"A-01","imagePng":"iVBORw0KGgoAAAA","fields":[{"field":"Role","label":"Role","value":"Receiving"}],"language":"zh","pdfLanguage":"en","contractVersion":"v1"}""");
+        var preview = await Prints(gateway, [BarcodePermissionKeys.LabelPrintsCreate], language: "zh").Preview(PrintBody(), CancellationToken.None);
+        Assert.Equal(200, Status(preview));
+        using (var answer = JsonDocument.Parse(Body(preview)))
+        {
+            Assert.Equal("zh", answer.RootElement.GetProperty("language").GetString());
+            Assert.Equal("en", answer.RootElement.GetProperty("pdfLanguage").GetString());
+        }
+
+        var row = LabelPrintsController.Row(System.Text.Json.Nodes.JsonNode.Parse(Job(pdfLanguage: "en", language: "ar"))!.AsObject());
+        Assert.Equal("ar", row["language"]!.GetValue<string>());
+        Assert.Equal("en", row["pdfLanguage"]!.GetValue<string>());
+
+        var printed = new FakeGateway();
+        printed.On("/api/warehouse/barcode/label-prints", 201, Job(pdfLanguage: "en", language: "ar"));
+        var created = await Prints(printed, [BarcodePermissionKeys.LabelPrintsCreate]).Create(PrintBody(), CancellationToken.None);
+        using var job = JsonDocument.Parse(Body(created));
+        Assert.Equal("en", job.RootElement.GetProperty("job").GetProperty("pdfLanguage").GetString());
     }
 
     [Fact]

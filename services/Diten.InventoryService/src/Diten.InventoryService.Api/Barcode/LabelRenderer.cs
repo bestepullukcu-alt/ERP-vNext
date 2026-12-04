@@ -1,5 +1,6 @@
 using Diten.InventoryService.Api.Expiry;
 using Diten.InventoryService.Application.Features.Barcode.Ports;
+using Diten.InventoryService.Application.Features.Barcode.Services;
 using PdfSharp.Drawing;
 using PdfSharp.Pdf;
 using ZXing;
@@ -16,7 +17,8 @@ namespace Diten.InventoryService.Api.Barcode;
 /// <item>The PDF (PDFsharp 6.1.1): one page of the label's size per printed label, copies one after the other; the barcode image on top,
 /// drawn without interpolation (crisp bars), the template's lines below, the first one bold. Fonts only from the package's embedded bytes
 /// through MOD-0176's <see cref="ExpiryEvidencePdfFontResolver"/> (called, not changed — the MOD-0181 precedent): Latin incl. Turkish and
-/// Cyrillic; a zh / ar job's words are drawn in English (<see cref="CanDraw"/>).</item>
+/// Cyrillic; a zh / ar job's words are drawn in English (<see cref="CanDraw"/>, <see cref="DrawnLanguage"/> — the preview shows the same
+/// language and both answers carry it as <c>pdfLanguage</c>; WP-0182-DL4-FIX-01).</item>
 /// <item>It only draws: no printer, no socket, no HTTP call (AC-51). The PDF goes back to the caller, the browser prints it.</item>
 /// </list>
 /// </summary>
@@ -33,6 +35,9 @@ public sealed class LabelRenderer : ILabelRenderer
     private static readonly string[] DrawableLanguages = ["en", "tr", "fr", "es", "ru"];
 
     public bool CanDraw(string language) => DrawableLanguages.Contains(language, StringComparer.Ordinal);
+
+    // WP-0182-DL4-FIX-01 (RR-1 = B): the preview and the print ask this one place which language the words are drawn in
+    public string DrawnLanguage(string requested) => CanDraw(requested) ? requested : BarcodeText.Default;
 
     public byte[] Code128Png(string content)
     {

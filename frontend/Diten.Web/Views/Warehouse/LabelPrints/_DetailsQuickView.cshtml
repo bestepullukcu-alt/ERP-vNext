@@ -34,6 +34,8 @@
                     <dt class="col-5 text-muted fw-normal">@Localizer["ColCreatedBy"]</dt><dd class="col-7 mb-0" id="oc-created">-</dd>
                     <dt class="col-5 text-muted fw-normal">@Localizer["FileSize"]</dt><dd class="col-7 mb-0" id="oc-file">-</dd>
                 </dl>
+                @* WP-0182-DL4-FIX-01: the PDF's language when it is not the one chosen (index.js, the page's language) *@
+                <p id="oc-pdf-language" class="alert alert-info small py-2 mt-3 mb-0 d-none" role="note"></p>
             </section>
 
             <section class="card backbone-preview-section p-4">

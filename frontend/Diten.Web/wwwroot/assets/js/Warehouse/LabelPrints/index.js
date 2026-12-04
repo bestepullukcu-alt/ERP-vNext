@@ -117,6 +117,12 @@ const LabelPrintsList = (function () {
         text('oc-template', format(W('TemplateVersion'), row.templateName, String(row.templateVersion)));
         text('oc-count', format(W('LabelCountLine'), String(row.labelCount), String(row.copies)));
         text('oc-language', W(`Label.Language.${row.language}`));
+        // WP-0182-DL4-FIX-01: the PDF's words may be drawn in another language than the one chosen (zh / ar → English) — said, in the page's language
+        const pdfNote = byId('oc-pdf-language');
+        if (pdfNote) {
+            pdfNote.textContent = window.LabelPrintPreview?.languageNote?.(W, row.language, row.pdfLanguage) || '';
+            pdfNote.classList.toggle('d-none', !pdfNote.textContent);
+        }
         text('oc-created', [row.createdByName, when(row.createdAt)].filter(Boolean).join(' · '));
         text('oc-file', row.fileSize ? format(W('FileSizeValue'), String(Math.max(1, Math.round(row.fileSize / 1024)))) : '');
         byId('oc-sources').innerHTML = (row.sources || []).map((s) => `<li>${esc(sourceText(s))}</li>`).join('');

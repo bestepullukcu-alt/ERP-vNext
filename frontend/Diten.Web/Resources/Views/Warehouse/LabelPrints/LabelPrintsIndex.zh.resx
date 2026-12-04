@@ -121,6 +121,7 @@
   <data name="NoActiveTemplate" xml:space="preserve"><value>此类型没有启用的模板；请在“标签模板”页面创建。</value></data>
   <data name="NoResults" xml:space="preserve"><value>无结果</value></data>
   <data name="PageDescription" xml:space="preserve"><value>预览并以 PDF 打印货位标签，查找以往的打印记录，并注明原因重新打印损坏或丢失的标签。</value></data>
+  <data name="PdfLanguageNote" xml:space="preserve"><value>PDF 中的文字以 {0} 绘制；所选语言为 {1}。</value></data>
   <data name="PickerUnavailable" xml:space="preserve"><value>部分选项目前无法加载。</value></data>
   <data name="PreviewAlt" xml:space="preserve"><value>第一张标签的预览</value></data>
   <data name="PreviewButton" xml:space="preserve"><value>显示预览</value></data>

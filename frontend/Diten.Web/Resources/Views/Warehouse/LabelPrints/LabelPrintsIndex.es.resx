@@ -121,6 +121,7 @@
   <data name="NoActiveTemplate" xml:space="preserve"><value>No hay ninguna plantilla activa de este tipo; cree una en la página Plantillas de etiquetas.</value></data>
   <data name="NoResults" xml:space="preserve"><value>Sin resultados</value></data>
   <data name="PageDescription" xml:space="preserve"><value>Previsualice e imprima etiquetas de ubicación en PDF, busque impresiones anteriores y reimprima una etiqueta dañada o perdida con un motivo.</value></data>
+  <data name="PdfLanguageNote" xml:space="preserve"><value>Las palabras del PDF se imprimen en {0}; el idioma elegido es {1}.</value></data>
   <data name="PickerUnavailable" xml:space="preserve"><value>Algunas opciones no se pueden cargar en este momento.</value></data>
   <data name="PreviewAlt" xml:space="preserve"><value>Vista previa de la primera etiqueta</value></data>
   <data name="PreviewButton" xml:space="preserve"><value>Mostrar Vista Previa</value></data>

@@ -11,7 +11,8 @@ namespace Diten.InventoryService.Application.Features.LabelPrints.Handlers.Query
 
 /// <summary>
 /// <c>previewLabel</c> (pack §8.9 E-1; AC-48; CT F-7): the same resolution as the print (template, kind, sources, the 500 limit — the same
-/// refusals), then the FIRST label's Code 128 symbol as a PNG and its lines in the label's language. It WRITES NOTHING: no job, no file, no
+/// refusals), then the FIRST label's Code 128 symbol as a PNG and its lines in the language the PDF draws (<c>pdfLanguage</c> —
+/// <see cref="ILabelRenderer.DrawnLanguage"/>; <c>language</c> stays the requested one — WP-0182-DL4-FIX-01). It WRITES NOTHING: no job, no file, no
 /// number (MOD-0178's counter is not called), no idempotency record and no central record.
 /// </summary>
 public sealed class PreviewLabelHandler : IRequestHandler<PreviewLabelQuery, Response<LabelPreviewDto>>
@@ -39,6 +40,8 @@ public sealed class PreviewLabelHandler : IRequestHandler<PreviewLabelQuery, Res
             if (refusal is not null) return refusal;
 
             var first = labels!.Shelves[0];
+            // WP-0182-DL4-FIX-01 (RR-1 = B): the lines in the language the PDF will draw — the print takes the same decision
+            var drawn = _renderer.DrawnLanguage(language);
             return Response<LabelPreviewDto>.Success(new LabelPreviewDto
             {
                 LabelType = type.ToString(),
@@ -48,8 +51,9 @@ public sealed class PreviewLabelHandler : IRequestHandler<PreviewLabelQuery, Res
                 LabelCount = labels.LabelCount,
                 BarcodeContent = first.Code,
                 ImagePng = Convert.ToBase64String(_renderer.Code128Png(first.Code)),
-                Fields = LabelComposer.Lines(labels.Template, first, language),
-                Language = language
+                Fields = LabelComposer.Lines(labels.Template, first, drawn),
+                Language = language,
+                PdfLanguage = drawn
             });
         }
         catch (BarcodeStoreUnavailableException)

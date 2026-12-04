@@ -121,6 +121,7 @@
   <data name="NoActiveTemplate" xml:space="preserve"><value>Нет активного шаблона этого типа; создайте его на странице «Шаблоны этикеток».</value></data>
   <data name="NoResults" xml:space="preserve"><value>Нет результатов</value></data>
   <data name="PageDescription" xml:space="preserve"><value>Просматривайте и печатайте этикетки мест хранения в PDF, находите прошлые печати и перепечатывайте повреждённую или утерянную этикетку с указанием причины.</value></data>
+  <data name="PdfLanguageNote" xml:space="preserve"><value>Слова в PDF напечатаны на языке {0}; выбран язык {1}.</value></data>
   <data name="PickerUnavailable" xml:space="preserve"><value>Некоторые варианты сейчас не загружаются.</value></data>
   <data name="PreviewAlt" xml:space="preserve"><value>Предпросмотр первой этикетки</value></data>
   <data name="PreviewButton" xml:space="preserve"><value>Показать Предпросмотр</value></data>

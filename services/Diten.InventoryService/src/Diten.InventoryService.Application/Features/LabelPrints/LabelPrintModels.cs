@@ -24,6 +24,8 @@ public sealed record LabelPrintJobDto
     public required int Copies { get; init; }
     public required int LabelCount { get; init; }
     public required string Language { get; init; }
+    /// <summary>The language the PDF's words are drawn in (draft §3.15, WP-0182-DL4-FIX-01): <c>language</c>, or English for zh / ar.</summary>
+    public required string PdfLanguage { get; init; }
     public required bool IsReprint { get; init; }
     public string? ReprintOfJobId { get; init; }
     public string? ReprintOfNumber { get; init; }
@@ -58,6 +60,8 @@ public sealed record LabelPreviewDto
     public required string ImagePng { get; init; }
     public required IReadOnlyList<LabelPreviewFieldDto> Fields { get; init; }
     public required string Language { get; init; }
+    /// <summary>The language the print's PDF draws the words in — the lines above are in it (draft §3.16, WP-0182-DL4-FIX-01).</summary>
+    public required string PdfLanguage { get; init; }
     public string ContractVersion { get; init; } = BarcodeContract.ContractVersion;
 }
 
@@ -90,6 +94,7 @@ public static class LabelPrintReads
         Copies = j.Copies,
         LabelCount = j.LabelCount,
         Language = j.Language,
+        PdfLanguage = PdfLanguageOf(j),
         IsReprint = j.IsReprint,
         ReprintOfJobId = j.ReprintOfJobId?.ToString("D"),
         ReprintOfNumber = j.ReprintOfNumber,
@@ -101,4 +106,12 @@ public static class LabelPrintReads
         CreatedByName = j.CreatedByName,
         CreatedAt = BarcodeSupport.Wire(j.CreatedAt)
     };
+
+    /// <summary>
+    /// The job's drawn language: the stored one; a job stored before WP-0182-DL4-FIX-01 has none and is read by the rule its PDF was drawn
+    /// with at DL-4 (<c>4b4704dd0</c>): zh / ar → English, every other language itself. The only place the old jobs are derived.
+    /// </summary>
+    public static string PdfLanguageOf(LabelPrintJob j) => j.PdfLanguage ?? (Dl4UndrawnLanguages.Contains(j.Language, StringComparer.Ordinal) ? BarcodeText.Default : j.Language);
+
+    private static readonly string[] Dl4UndrawnLanguages = ["zh", "ar"];
 }

@@ -156,6 +156,8 @@ public sealed class LabelPrintsController : Controller
         if (file.Refusal is { } refusal) return Failed("file", refusal);
         if (file.Sha256 is { } sha) Response.Headers["X-Content-SHA256"] = sha;
         Response.Headers.CacheControl = "no-store";
+        // WP-0182-DL4-FIX-01 (KK-12 (2)): the browser takes the bytes as the declared PDF, never sniffs them as something else
+        Response.Headers.XContentTypeOptions = "nosniff";
         // inline: the browser's own viewer opens it and prints it (no file name → no forced download)
         return File(file.Content!, "application/pdf");
     }
@@ -228,7 +230,7 @@ public sealed class LabelPrintsController : Controller
         if (!reply.IsSuccess) return Failed("preview", reply);
         if (BarcodeProxy.Node(reply) is not JsonObject preview) return Refuse(503, null, reply.CorrelationId);
         var answer = new JsonObject();
-        foreach (var name in new[] { "labelType", "templateId", "templateVersion", "size", "labelCount", "barcodeContent", "imagePng", "fields", "language" })
+        foreach (var name in new[] { "labelType", "templateId", "templateVersion", "size", "labelCount", "barcodeContent", "imagePng", "fields", "language", "pdfLanguage" })
             if (preview[name] is { } value) answer[name] = value.DeepClone();
         return Content(answer.ToJsonString(), "application/json");
     }
@@ -299,7 +301,7 @@ public sealed class LabelPrintsController : Controller
     {
         var row = new JsonObject();
         foreach (var name in new[] { "jobId", "number", "labelType", "templateId", "templateVersion", "templateName", "size", "sources", "copies", "labelCount",
-                     "language", "isReprint", "reprintOfJobId", "reprintOfNumber", "reprintReasonCode", "reprintNote", "fileSha256", "fileSize", "createdByName",
+                     "language", "pdfLanguage", "isReprint", "reprintOfJobId", "reprintOfNumber", "reprintReasonCode", "reprintNote", "fileSha256", "fileSize", "createdByName",
                      "createdAt" })
             if (j[name] is { } value) row[name] = value.DeepClone();
         return row;

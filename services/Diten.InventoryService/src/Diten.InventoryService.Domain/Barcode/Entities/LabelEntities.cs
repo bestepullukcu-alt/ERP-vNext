@@ -79,8 +79,14 @@ public sealed class LabelPrintJob : EntityBase
     /// <summary>Pages in the PDF = distinct shelves × copies (≤ 500 — pack §4.6, CT F-4).</summary>
     public int LabelCount { get; set; }
 
-    /// <summary>One of the seven tenant languages; the label's words are in it.</summary>
+    /// <summary>One of the seven tenant languages — the language the print asked for.</summary>
     public string Language { get; set; } = string.Empty;
+
+    /// <summary>
+    /// The language the PDF's words were drawn in (WP-0182-DL4-FIX-01, RR-1 = B; written once with the job). Jobs stored before it have none —
+    /// the read derives it by the DL-4 rule (<c>LabelPrintReads.PdfLanguageOf</c>).
+    /// </summary>
+    public string? PdfLanguage { get; set; }
 
     public bool IsReprint { get; set; }
 
