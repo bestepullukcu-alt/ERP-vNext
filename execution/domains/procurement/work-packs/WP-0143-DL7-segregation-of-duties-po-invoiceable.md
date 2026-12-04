@@ -1,6 +1,6 @@
 # WP-0143-DL7 — MOD-0143 Invoice Capture & 3-Way Match DL-7: faturayı kaydeden kendi istisnasını çözemez (D-03) + faturalanamaz sipariş 422 (H-5, J-2) + iki komutun denetimi (R-5)
 
-Tarih: 2026-12-04 · Veren: CT (merkez, Beste adına) · Durum: **taslak — kod sırası CT kuyruğunda (MOD-0186 DL-6 ve MOD-0191 DL-2'den sonra öneri)**
+Tarih: 2026-12-04 · Veren: CT (merkez, Beste adına) · Durum: **hazır (ready) — kapılar K-1…K-4 2026-12-04'te `origin/main` @ `fa6b5d517` üzerinde yeniden ölçüldü (§0.1); kod sırası CT kuyruğunda (MOD-0186 DL-6 ve MOD-0191 DL-2'den sonra)**
 
 - Modül: **MOD-0143 — Invoice Capture & 3-Way Match**, servis `Diten.ProcurementService` (5065, AGENTS.md §3), kiracı modülü (7 dil).
   Web `frontend/Diten.Web` (5001) servise yalnız Gateway (5000) üzerinden gider. `ocelot.json` bu WP'nin kapsamında **değildir**: yeni uç
@@ -25,6 +25,17 @@ Tarih: 2026-12-04 · Veren: CT (merkez, Beste adına) · Durum: **taslak — kod
   CT'ye yaz, kendin çözme. Bu WP push, PR, merge, `.antigravity/**` ya da `ocelot.json` değişikliği izni değildir.
 
 ## 0. Başlama kapıları (fail-closed — biri tutmazsa kod yok)
+
+### 0.1 CT yeniden ölçümü (2026-12-04, `origin/main` @ `fa6b5d517`)
+
+| Kapı | Ölçüm | Sonuç |
+|---|---|---|
+| K-1 | paket LF sha256 `b16dc0c3537426433eb6f924abb1025340128cc9592dce205cd77f5f60e9ced0` | tutuyor |
+| K-2 | `approvals.tsv` satır 131 tek satır, `b16dc0c3…ced0`, `approve`; `pack_approval.py check --ref origin/main` → "onaylı — HIGH · onaylayan GMG-ERP · 2026-12-01", çıkış 0 | tutuyor |
+| K-3 | #486 `MERGED` (merge commit `e00c3f903`); `a7966dc57` `origin/main`'in atası; `IInvoiceMatchRepository.cs`'te `SaveMatchAsync` 1 | tutuyor |
+| K-4 | `AuditTrailStandardTests.cs:93` `Debt: 26`; defterin "Bilinen borç" listesi 26 madde; `CaptureInvoiceCommand` satır 48, `ResolveMatchExceptionCommand` satır 60; iki dosyaya açık başka dal yok (MOD-0141 DL-7 / DL-9, MOD-0144 DL-6, MOD-0145 DL-6 uzak dalı yok) | tutuyor; DL-7 sonrası beklenen `Debt: 24` |
+
+K-4 metnindeki satır numaraları (`:91`, defter satır 44 / 56) DL-6 öncesi ölçümdür; geçerli olan bu tablodur. K-5…K-8 dilim başında koşulur.
 
 1. **K-1 — Paket sha'sı.**
    `git show origin/main:execution/domains/procurement/module-packs/MOD-0143-invoice-capture-3-way-match.md | tr -d '\r' | sha256sum`
@@ -333,10 +344,10 @@ SX-1…SX-14 ve SX-31 / SX-32 DL-5 / DL-6'nındır, bu dilimde koşulmaz. L-2'ni
 
 | # | Soru | Sahip | Öneri | Durum |
 |---|---|---|---|---|
-| 1 | #486 (DL-6) ne zaman birleşir? DL-7'nin başlama kapısı (K-3) | Ali / Beste (inceleme, merge) | önce #486; DL-7 dalı ondan sonra `origin/main`'den | TBD |
-| 2 | K-8 sayımları hangi ortamlarda ve kim koşar? Ortak geliştirme Mongo'suna salt okunur bağlantı izni | Beste | CT koşar; ortam listesi: geliştirme (`diten_procurement_dev`) + varsa öteki ortamlar | TBD |
-| 3 | **Paketle çelişki:** paket "değişen mevcut test beklenmez" der (§19 :384; AC-X10 :274). Ölçüm: J-2 iki testi kırar (`InvoiceMatchBackendTests` `:600`, `:625`; `Draft` tohum) ve üç yapıcı çağrısı imza için değişir (`:57`, `:615`, `:642`). DL-6'nın AC-X5 / AC-X7 kalıbıyla düzeltilmesi (tohuma `Approved`; silinmez; sayı rapora) | Beste (CT önerisi) | kabul; paket revizyonu açılmaz, kabul kaydına yazılır | TBD |
-| 4 | Kuyruk ekranındaki çözme yolu (`index.js:146`, 403 kısa devresi `:62`) da SoD metnini göstersin mi? Paket AC-X10 yalnız Details'i anar | Beste | evet — aynı kural, aynı metin (W3); dosya paket §5 :96 kapsamında | TBD |
+| 1 | #486 (DL-6) ne zaman birleşir? DL-7'nin başlama kapısı (K-3) | Ali / Beste (inceleme, merge) | önce #486; DL-7 dalı ondan sonra `origin/main`'den | **kapandı** — #486 `main`'de (`e00c3f903`; §0.1) |
+| 2 | K-8 sayımları hangi ortamlarda ve kim koşar? Ortak geliştirme Mongo'suna salt okunur bağlantı izni | Beste | CT koşar; ortam listesi: geliştirme (`diten_procurement_dev`) + varsa öteki ortamlar | **karar UU-3** — ortak geliştirme DB'si, salt okunur (`ct-owner-decisions-2026-12-04-04.md`) |
+| 3 | **Paketle çelişki:** paket "değişen mevcut test beklenmez" der (§19 :384; AC-X10 :274). Ölçüm: J-2 iki testi kırar (`InvoiceMatchBackendTests` `:600`, `:625`; `Draft` tohum) ve üç yapıcı çağrısı imza için değişir (`:57`, `:615`, `:642`). DL-6'nın AC-X5 / AC-X7 kalıbıyla düzeltilmesi (tohuma `Approved`; silinmez; sayı rapora) | Beste (CT önerisi) | kabul; paket revizyonu açılmaz, kabul kaydına yazılır | **karar UU-1** — izin (`-04-04.md`) |
+| 4 | Kuyruk ekranındaki çözme yolu (`index.js:146`, 403 kısa devresi `:62`) da SoD metnini göstersin mi? Paket AC-X10 yalnız Details'i anar | Beste | evet — aynı kural, aynı metin (W3); dosya paket §5 :96 kapsamında | **karar UU-2** — evet (`-04-04.md`) |
 | 5 | J-2'nin `Draft` siparişin istisna çözümüne de uygulanması | Ali (r8 onayıyla CT önerisi) | uygulanır (paket §8 :158) | onaylı metin; teyit gerekmez |
 | 6 | Künyedeki `approval_status: pending` ve satır 131'in "onay bekliyor" notu, onaylı satırla çelişir görünüyor | CT | paket metni sha korunsun diye değişmez; not bir sonraki paket revizyonunda düzeltilir | bilgi |
 | 7 | Yarış ve L-2 öncesi faturaların akıbeti (K-8'de sıfır dışı sayı çıkarsa) | Beste | kayıt kayıt sahibe sunulur; kendiliğinden işlem yok | TBD (sayıma bağlı) |
