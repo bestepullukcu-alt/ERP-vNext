@@ -6,7 +6,7 @@ Artifact/ArtifactData aracı bu ortamda yok; kullanıcının verdiği claude.ai 
 
 ## Güncel odak
 
-- **Test:** SDK02 PLANNED; owner05 onaylı. Statik03 Root25+93manifest doğrulandı; exactCPythonFileIO borrowedfd0 binarymode karşıkanıtı var, WindowsCLIpath0=V ayrıempty-prependistisnası,8IAT/readonlywrapper/1012lookup/PSstartup altbağları somut. Source17 yazar callbackjoin/context/strictframe düzeltmesi yapıyor; fd0/otherFILE/terminalcause-clock somut kalanlar, yeni scopealternatifleri henüz izin değil. A2/GO02yok, 18/9/7code değişmedi. Son ek code0/belge4. Kayıt: `docs/records/audits/2026-12/pvg-acl-neg-r5-01/SDK-ACQUISITION-02-SOURCE17-STATIC-CT-03.md`.
+- **Test:** SDK02 PLANNED; Source17 immutable11file DRAFT teslimi18/9/7 korundu; literalpayload eşliği Rootölçtü. Yetkili context/IAT/strictJSON/callbackjoin düzeltmeleri kodlandı, formalcodeacceptance yok. Fd0mode/normal247/hedefliFILEflush üç küçük uygulanmamış farkı tek S94 bağımsızscope incelemeye hazırlandı; mevcutowner05 değişmedi, bu3henüz onay değil. Diğerclock/provider/gate koşulları açık; A2/GO02yok. Son ek code0/belge5. Kayıt: `docs/records/audits/2026-12/pvg-acl-neg-r5-01/SDK-ACQUISITION-02-SOURCE17-DRAFT-NOTE-01.md`.
 
 - **Belge:** S-86 üreticisinin gerçek require kapısı 0; normal v1.1 prompt kapısı keşif aracının CRLF/Git-LF kaynak hash farkını reddetti. Orijinal Git baytlarıyla dış kopyadan yeni keşif ve üretim araç-sürüm denetimi yapıldı, yöntem bağımsız UYGUN. v1.2 normal kapısı 0; ilk üretici teslimi statik incelemede reddedildi; R1 yalnız aynı PS1 düzeltmesidir. Kayıt: `docs/records/audits/2026-11/pvg-s86-dispatch-01/DOR-UPDATE-02.md`.
 
