@@ -153,15 +153,32 @@ public sealed class PolicyMutationMongoTests
         Assert.Equal(1, await context.Audit.CountDocumentsAsync(a => a.TenantId == tenant.ToString("D")));
     }
 
-    internal static SafetyStockMongoContext Context()
+    internal static SafetyStockMongoContext Context() => Context(SharedDatabase);
+
+    private const string SharedDatabase = "DitenERPTests";
+
+    /// <summary>
+    /// <paramref name="database"/> is a FIXED name (never a per-run GUID): the shared test database, or one of the
+    /// MOD-0191 K1 migration databases that own the service-wide migration marker. On the shared database the K1 marker is
+    /// written Completed once (insert-only), as it is after the migration has run in a deployed service.
+    /// </summary>
+    internal static SafetyStockMongoContext Context(string database)
     {
         var uri = OwnedMongoConnection.Uri;
         EnsureReplicaSet(uri);
-        return new SafetyStockMongoContext(new ConfigurationBuilder().AddInMemoryCollection(new Dictionary<string, string?>
+        var context = new SafetyStockMongoContext(new ConfigurationBuilder().AddInMemoryCollection(new Dictionary<string, string?>
         {
             ["Mongo:ConnectionString"] = uri,
-            ["Mongo:DatabaseName"] = "DitenERPTests"
+            ["Mongo:DatabaseName"] = database
         }).Build());
+        if (database == SharedDatabase)
+            context.Migrations.UpdateOne(d => d.Id == Diten.SafetyStockService.Application.Features.ManualQuantities.MigrationK1.DocumentId,
+                Builders<SafetyStockMigrationDocument>.Update
+                    .SetOnInsert(d => d.State, Diten.SafetyStockService.Application.Features.ManualQuantities.MigrationK1.Completed)
+                    .SetOnInsert(d => d.StartedAtUtc, new DateTime(2026, 1, 1, 0, 0, 0, DateTimeKind.Utc))
+                    .SetOnInsert(d => d.CompletedAtUtc, new DateTime(2026, 1, 1, 0, 0, 0, DateTimeKind.Utc)),
+                new UpdateOptions { IsUpsert = true });
+        return context;
     }
 
     private static void EnsureReplicaSet(string uri)
