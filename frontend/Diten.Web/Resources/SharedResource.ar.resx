@@ -1464,4 +1464,7 @@
   <data name="Nav.Page.CASEINTAKETRIAGEDETAILS" xml:space="preserve">
     <value>تفاصيل مسودة الاستقبال</value>
   </data>
+  <data name="Perm.Entity.SUPPLIERBINDINGS" xml:space="preserve">
+    <value>روابط مستخدمي المورّدين</value>
+  </data>
 </root>

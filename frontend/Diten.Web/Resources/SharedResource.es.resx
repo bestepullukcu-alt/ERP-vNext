@@ -1465,4 +1465,7 @@
   <data name="Nav.Page.CASEINTAKETRIAGEDETAILS" xml:space="preserve">
     <value>Detalles del Borrador de Recepción</value>
   </data>
+  <data name="Perm.Entity.SUPPLIERBINDINGS" xml:space="preserve">
+    <value>Vinculaciones de usuarios de proveedor</value>
+  </data>
 </root>

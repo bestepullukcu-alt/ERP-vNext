@@ -15,8 +15,10 @@ namespace Diten.AuthService.Application.Tests.SupplierBindings;
 /// MOD-0360-FU01 — the contract the eligibility reader is written against, pinned, and the reader measured on its own
 /// (the production client from its production registration, a real <c>HttpClient</c>, the contract twin):
 /// <list type="bullet">
-/// <item>the file is <c>supplier.openapi.yaml</c> <b>1.3.0</b>, producer status <b>FROZEN</b>, byte-identical (LF) to
-/// the version the work pack measured — a changed contract turns this red before any mapping test is trusted;</item>
+/// <item>the file is <c>supplier.openapi.yaml</c> <b>1.4.0</b> (main, MOD-0140 DL-3), producer status <b>FROZEN</b>,
+/// byte-identical (LF) to the version measured — a changed contract turns this red before any mapping test is trusted;</item>
+/// <item>1.4.0 is additive: the eligibility surface the reader uses (path, SupplierEligibility, Error, the three error
+/// responses) is canonically identical to the 1.3.0 the work pack measured;</item>
 /// <item>the twin's bodies are the file's examples and they parse as the reader expects;</item>
 /// <item>no address configured / no bearer to forward / nothing listening → Unavailable, never a call that "passes";</item>
 /// <item>the administrator's bearer token never reaches a log line, even with the HTTP client's request logging at Trace.</item>
@@ -24,15 +26,28 @@ namespace Diten.AuthService.Application.Tests.SupplierBindings;
 /// </summary>
 public sealed class SupplierEligibilityContractTests
 {
-    // WP-0360-FU01-DL1 §0 — the LF sha256 of the frozen 1.3.0 contract (measured 2026-11-13).
-    private const string FrozenContractSha256 = "7204e6d4d795218ce1560d6e6a41ee51b709c69830831606c59fc7730bfd7035";
+    // The LF sha256 of the frozen 1.4.0 contract on main (MOD-0140 DL-3, FROZEN 2026-11-23; measured 2026-12-02).
+    // WP-0360-FU01-DL1 §0 measured 1.3.0 = 7204e6d4…bfd7035 (2026-11-13); 1.4.0 adds the relationship endpoints only.
+    private const string FrozenContractSha256 = "ea9e470fab22d4735357c507ef9927bc0b0bdba09d1501c850c4c258375e0979";
+
+    // The sha256 of EligibilitySurface(): the same value for 1.3.0 (cfd917df3) and 1.4.0 (main) — measured 2026-12-02.
+    private const string EligibilitySurfaceSha256 = "073ef3316e0eaf2dfd5643e9841a4c10afc9502a1533d699f9cf99bf3371f82d";
 
     [Fact]
-    public void The_contract_is_version_1_3_0_and_frozen()
+    public void The_contract_is_version_1_4_0_and_frozen()
     {
-        Assert.Equal("1.3.0", SupplierEligibilityContract.Version);
+        Assert.Equal("1.4.0", SupplierEligibilityContract.Version);
         Assert.StartsWith("FROZEN", SupplierEligibilityContract.ProducerStatus, StringComparison.Ordinal);
         Assert.Equal("/api/suppliers/{supplierId}/eligibility", SupplierEligibilityContract.EligibilityRouteTemplate);
+    }
+
+    [Fact]
+    public void The_eligibility_surface_is_unchanged_since_1_3_0()
+    {
+        var surface = SupplierEligibilityContract.EligibilitySurface();
+        var hash = Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(surface))).ToLowerInvariant();
+
+        Assert.True(EligibilitySurfaceSha256 == hash, $"the eligibility surface changed (sha256 {hash}):\n{surface}");
     }
 
     [Fact]
@@ -79,8 +94,25 @@ public sealed class SupplierEligibilityContractTests
         Assert.Equal("LEGAL_ENTITY_LOOKUP_FORBIDDEN", SupplierEligibilityClient.ReadErrorCode(SupplierEligibilityContract.LegalEntityLookupForbidden().ToJsonString()));
         Assert.Equal("DEPENDENCY_UNAVAILABLE", SupplierEligibilityClient.ReadErrorCode(SupplierEligibilityContract.DependencyUnavailable().ToJsonString()));
 
-        // Not the contract's shape: no code is read from anywhere else.
-        Assert.Null(SupplierEligibilityClient.ReadErrorCode("""{"isSuccessful":false,"errors":["UNKNOWN_SUPPLIER"]}"""));
+        // MOD-0140's envelope (owner decision 2026-11-17 "zarf ↔ sözleşme"): a failed envelope's code is errors[0].
+        Assert.Equal("UNKNOWN_SUPPLIER", SupplierEligibilityClient.ReadErrorCode("""{"data":null,"statusCode":404,"isSuccessful":false,"errors":["UNKNOWN_SUPPLIER"]}"""));
+        Assert.Equal("UNKNOWN_SUPPLIER", SupplierEligibilityClient.ReadErrorCode("""{"data":null,"statusCode":404,"isSuccessful":false,"errors":[{"code":"UNKNOWN_SUPPLIER"}]}"""));
+        // … and the envelope's data is the SupplierEligibility only when isSuccessful is true.
+        var enveloped = new System.Text.Json.Nodes.JsonObject
+        {
+            ["data"] = SupplierEligibilityContract.EligibilityExample(),
+            ["statusCode"] = 200,
+            ["isSuccessful"] = true,
+            ["errors"] = new System.Text.Json.Nodes.JsonArray()
+        };
+        Assert.Equal("SUP-2001", SupplierEligibilityClient.ReadEligibility(enveloped.ToJsonString())?.SupplierId);
+        enveloped["isSuccessful"] = false;
+        Assert.Null(SupplierEligibilityClient.ReadEligibility(enveloped.ToJsonString()));
+
+        // Neither shape: no code is read from anywhere else.
+        Assert.Null(SupplierEligibilityClient.ReadErrorCode("""{"errors":["UNKNOWN_SUPPLIER"]}"""));
+        Assert.Null(SupplierEligibilityClient.ReadErrorCode("""{"isSuccessful":true,"errors":["UNKNOWN_SUPPLIER"]}"""));
+        Assert.Null(SupplierEligibilityClient.ReadErrorCode("""{"isSuccessful":false,"errors":[]}"""));
         Assert.Null(SupplierEligibilityClient.ReadErrorCode("""{"code":"UNKNOWN_SUPPLIER"}"""));
         Assert.Null(SupplierEligibilityClient.ReadErrorCode("not json"));
     }

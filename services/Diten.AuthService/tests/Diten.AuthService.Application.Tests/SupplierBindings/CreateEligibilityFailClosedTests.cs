@@ -12,8 +12,8 @@ namespace Diten.AuthService.Application.Tests.SupplierBindings;
 /// <para>Real path: HTTP → controller → handler → the production <c>SupplierEligibilityClient</c> → real socket → twin
 /// (bodies from <c>supplier.openapi.yaml</c>).</para>
 /// <para>Sabotage (production): map a timeout to "eligible" or skip the call → the 503 cases go red.
-/// Sabotage (twin): serve the 404 in the non-contract <c>Errors[]</c> shape → the two 404 → 422 cases go red, because
-/// the reader keeps to the contract's <c>error.code</c> and answers 503.</para>
+/// Sabotage (twin): serve the 404 without any code → the two 404 → 422 cases go red (503). MOD-0140's envelope is
+/// read too (owner decision 2026-11-17 "zarf ↔ sözleşme"): <see cref="SupplierEligibilityEnvelopeTests"/>.</para>
 /// </summary>
 [Collection(SupplierBindingCollection.Name)]
 [Trait("Category", "Mongo")]
@@ -156,17 +156,11 @@ public sealed class CreateEligibilityFailClosedTests(SupplierBindingTestHost hos
     }
 
     [Fact]
-    public async Task A_404_in_the_non_contract_Errors_shape_is_503_not_supplier_unknown()
+    public async Task A_404_with_an_errors_array_but_no_envelope_is_503_not_supplier_unknown()
     {
-        // The reader reads error.code and nothing else: today's Procurement envelope ({ errors: [...] }) carries no code
-        // it recognises. MOD-0140 conforms to the contract; the reader is not bent to the envelope.
-        var envelope = new JsonObject
-        {
-            ["isSuccessful"] = false,
-            ["statusCode"] = 404,
-            ["errors"] = new JsonArray("UNKNOWN_SUPPLIER")
-        };
-        var response = await AttemptAsync(code => host.Twin.Answers(code, new ProcurementContractTwin.Answer(StatusCodes.Status404NotFound, envelope.ToJsonString())));
+        // Neither the contract's Error nor MOD-0140's envelope (no isSuccessful): no code is read, so not "unknown supplier".
+        var body = new JsonObject { ["errors"] = new JsonArray("UNKNOWN_SUPPLIER") };
+        var response = await AttemptAsync(code => host.Twin.Answers(code, new ProcurementContractTwin.Answer(StatusCodes.Status404NotFound, body.ToJsonString())));
 
         await AssertRefusedAsync(response, HttpStatusCode.ServiceUnavailable, Unavailable);
     }

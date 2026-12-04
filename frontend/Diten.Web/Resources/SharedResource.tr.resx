@@ -1523,4 +1523,7 @@
   <data name="Nav.Page.CASEINTAKETRIAGEDETAILS" xml:space="preserve">
     <value>Giriş Taslağı Ayrıntıları</value>
   </data>
+  <data name="Perm.Entity.SUPPLIERBINDINGS" xml:space="preserve">
+    <value>Tedarikçi Kullanıcı Bağları</value>
+  </data>
 </root>

@@ -28,13 +28,21 @@ public sealed class SupplierEligibilityOptions
 /// <c>GET /api/suppliers/{supplierId}/eligibility</c>, through the Gateway, with the bearer token of the administrator
 /// making the current request and <c>X-Legal-Entity-Id</c> = the binding's legal entity.
 ///
-/// <para>THE READER KNOWS THE CONTRACT ONLY (<c>docs/analysis/contracts/supplier.openapi.yaml</c> 1.3.0): a 200 body is
-/// <c>SupplierEligibility</c> with ALL its required members present; an error body is <c>Error</c> —
-/// <c>{ error: { code, message, correlationId }, contractVersion }</c> — and the code is read from
-/// <c>error.code</c>, nowhere else.</para>
+/// <para>TWO SHAPES ARE READ (owner decision 2026-11-17 "zarf ↔ sözleşme",
+/// <c>docs/records/decisions/2026-11/dc03-supplier-user-binding-owner-decisions-01.md</c>; simplified when MOD-0140's
+/// §20 decision lands):</para>
+/// <list type="bullet">
+/// <item>the CONTRACT's (<c>docs/analysis/contracts/supplier.openapi.yaml</c> 1.3.0 / 1.4.0 — the eligibility surface is
+/// the same): a 200 body is <c>SupplierEligibility</c>; an error body is <c>Error</c> —
+/// <c>{ error: { code, message, correlationId }, contractVersion }</c> — and the code is <c>error.code</c>;</item>
+/// <item>MOD-0140's response ENVELOPE as Procurement serves it today (<c>Response&lt;T&gt;</c>:
+/// <c>{ data, statusCode, isSuccessful, errors[] }</c>): a 200 is read from <c>data</c> only when
+/// <c>isSuccessful</c> is true, and an error code is <c>errors[0]</c> (a string, or an object's <c>code</c>).</item>
+/// </list>
+/// <para>Either way the 200 must be a COMPLETE <c>SupplierEligibility</c> (all required members present).</para>
 ///
 /// <para>CLOSED ON EVERYTHING ELSE. Found: 200 + complete body + a canonical <c>SUP-</c> id + relationshipExists.
-/// UnknownSupplier: 404 with <c>error.code</c> UNKNOWN_SUPPLIER / UNKNOWN_LEGAL_ENTITY. Forbidden: 403. Unavailable:
+/// UnknownSupplier: 404 with code UNKNOWN_SUPPLIER / UNKNOWN_LEGAL_ENTITY. Forbidden: 403. Unavailable:
 /// 503, any 5xx, a timeout, a connection failure, 401, a 404 whose code cannot be read, a 200 that is incomplete, not
 /// canonical, or says the relationship does not exist, a redirect, no address configured, no bearer to forward.</para>
 ///
@@ -142,9 +150,10 @@ public sealed class SupplierEligibilityClient : ISupplierEligibilityClient
     }
 
     /// <summary>
-    /// The contract's <c>SupplierEligibility</c>: every REQUIRED member must be present (a nullable one may be null);
-    /// <c>supplierId</c> must be a canonical SUP- code and <c>relationshipExists</c> true ("always true on this
-    /// endpoint"). Anything else is not an answer.
+    /// The contract's <c>SupplierEligibility</c> — the body itself, or the <c>data</c> of a successful MOD-0140
+    /// envelope: every REQUIRED member must be present (a nullable one may be null); <c>supplierId</c> must be a
+    /// canonical SUP- code and <c>relationshipExists</c> true ("always true on this endpoint"). Anything else is not an
+    /// answer.
     /// </summary>
     public static SupplierEligibilityFacts? ReadEligibility(string body)
     {
@@ -153,6 +162,13 @@ public sealed class SupplierEligibilityClient : ISupplierEligibilityClient
             using var document = JsonDocument.Parse(body);
             var root = document.RootElement;
             if (root.ValueKind != JsonValueKind.Object) return null;
+            if (IsEnvelope(root))
+            {
+                // A 200 envelope is an answer only when it says so and carries the object.
+                if (!root.TryGetProperty("isSuccessful", out var successful) || successful.ValueKind != JsonValueKind.True) return null;
+                if (!root.TryGetProperty("data", out var data) || data.ValueKind != JsonValueKind.Object) return null;
+                root = data;
+            }
 
             if (!root.TryGetProperty("supplierId", out var supplierId) || supplierId.ValueKind != JsonValueKind.String) return null;
             if (!root.TryGetProperty("supplierMasterId", out var supplierMasterId)) return null;
@@ -192,25 +208,51 @@ public sealed class SupplierEligibilityClient : ISupplierEligibilityClient
         }
     }
 
-    /// <summary>The contract's <c>Error</c> body: the code is <c>error.code</c>. A body of any other shape has no code.</summary>
+    /// <summary>
+    /// The error code: the contract's <c>Error</c> body (<c>error.code</c>), or a failed MOD-0140 envelope
+    /// (<c>errors[0]</c> — a string, or an object's <c>code</c>). A body of any other shape has no code.
+    /// </summary>
     public static string? ReadErrorCode(string body)
     {
         try
         {
             using var document = JsonDocument.Parse(body);
-            return document.RootElement.ValueKind == JsonValueKind.Object
-                   && document.RootElement.TryGetProperty("error", out var error)
-                   && error.ValueKind == JsonValueKind.Object
-                   && error.TryGetProperty("code", out var code)
-                   && code.ValueKind == JsonValueKind.String
-                ? code.GetString()
-                : null;
+            var root = document.RootElement;
+            if (root.ValueKind != JsonValueKind.Object) return null;
+
+            if (root.TryGetProperty("error", out var error)
+                && error.ValueKind == JsonValueKind.Object
+                && error.TryGetProperty("code", out var contractCode)
+                && contractCode.ValueKind == JsonValueKind.String)
+            {
+                return contractCode.GetString();
+            }
+
+            if (!IsEnvelope(root)
+                || !root.TryGetProperty("isSuccessful", out var successful) || successful.ValueKind != JsonValueKind.False
+                || !root.TryGetProperty("errors", out var errors) || errors.GetArrayLength() == 0)
+            {
+                return null;
+            }
+
+            var first = errors[0];
+            return first.ValueKind switch
+            {
+                JsonValueKind.String => first.GetString(),
+                JsonValueKind.Object when first.TryGetProperty("code", out var code) && code.ValueKind == JsonValueKind.String => code.GetString(),
+                _ => null
+            };
         }
         catch (JsonException)
         {
             return null;
         }
     }
+
+    /// <summary>MOD-0140's <c>Response&lt;T&gt;</c> envelope: a boolean <c>isSuccessful</c> and an <c>errors</c> array.</summary>
+    private static bool IsEnvelope(JsonElement root) =>
+        root.TryGetProperty("isSuccessful", out var successful) && IsBoolean(successful)
+        && root.TryGetProperty("errors", out var errors) && errors.ValueKind == JsonValueKind.Array;
 
     private static bool IsBoolean(JsonElement value) => value.ValueKind is JsonValueKind.True or JsonValueKind.False;
     private static bool IsBooleanOrNull(JsonElement value) => IsBoolean(value) || value.ValueKind == JsonValueKind.Null;

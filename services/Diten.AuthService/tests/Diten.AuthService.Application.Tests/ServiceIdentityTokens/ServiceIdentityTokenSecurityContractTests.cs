@@ -83,6 +83,7 @@ public sealed class ServiceIdentityTokenSecurityContractTests
     [InlineData("TRUSTED_AUDIT_SOURCE_INGEST")]
     [InlineData("TRUSTED_WORKFLOW_CONSUMER")]
     [InlineData("TRUSTED_REFERENCE_DATA_CONSUMER")]
+    [InlineData("TRUSTED_MDM_REFERENCE_CONSUMER")]
     public void Validator_accepts_only_each_exact_bounded_audience(string audience)
     {
         var result = new IssueServiceIdentityTokenValidator().Validate(new IssueServiceIdentityTokenCommand(
@@ -98,12 +99,84 @@ public sealed class ServiceIdentityTokenSecurityContractTests
     [InlineData("trusted_reference_data_consumer")]
     [InlineData("TRUSTED_REFERENCE_DATA_CONSUMER ")]
     [InlineData("TRUSTED_REFERENCE_DATA_CONSUMER,TRUSTED_WORKFLOW_CONSUMER")]
+    // MOD-0033-FU03 DL-1 AC-6: the decision record's example name, case, trim, prefix and list drift of the new audience.
+    [InlineData("MDM_REFERENCE_READ")]
+    [InlineData("trusted_mdm_reference_consumer")]
+    [InlineData("Trusted_Mdm_Reference_Consumer")]
+    [InlineData("TRUSTED_MDM_REFERENCE_CONSUMER ")]
+    [InlineData("TRUSTED_MDM_REFERENCE")]
+    [InlineData("TRUSTED_MDM_REFERENCE_CONSUMER_X")]
+    [InlineData("TRUSTED_DOCUMENT_REPOSITORY_CONSUMER")]
+    [InlineData("TRUSTED_MDM_REFERENCE_CONSUMER,TRUSTED_AUDIT_SOURCE_INGEST")]
     public void Validator_rejects_case_trim_and_multi_audience_drift(string audience)
     {
         var result = new IssueServiceIdentityTokenValidator().Validate(new IssueServiceIdentityTokenCommand(
             "client", "secret", Guid.NewGuid(), audience));
 
         Assert.False(result.IsValid);
+    }
+
+    [Fact]
+    public async Task Parser_accepts_the_new_audience_in_the_unchanged_two_field_body()
+    {
+        var tenantId = Guid.NewGuid();
+        await using var body = new MemoryStream(Encoding.UTF8.GetBytes(
+            $"{{\"tenantId\":\"{tenantId:D}\",\"audience\":\"TRUSTED_MDM_REFERENCE_CONSUMER\"}}"));
+        var parsed = await ServiceIdentityTokenRequestParser.ParseAsync(body, CancellationToken.None);
+        Assert.Equal(tenantId, parsed.TenantId);
+        Assert.Equal("TRUSTED_MDM_REFERENCE_CONSUMER", parsed.Audience);
+    }
+
+    // AC-2 security contract: a reference client's token names MDM as its one receiver. It validates for
+    // TRUSTED_MDM_REFERENCE_CONSUMER and for no audience Platform accepts — one audience = one receiver.
+    [Theory]
+    [InlineData("svc-manufacturing", "Diten.Manufacturing")]
+    [InlineData("svc-supplychain", "Diten.SupplyChain")]
+    [InlineData("svc-goal", "Diten.GOAL")]
+    public void Reference_client_token_validates_only_for_the_mdm_receiver_audience(string clientCode, string serviceName)
+    {
+        using var rsa = System.Security.Cryptography.RSA.Create(2048);
+        var issuer = new Diten.AuthService.Infrastructure.Services.ServiceIdentityTokenIssuer(
+            Microsoft.Extensions.Options.Options.Create(new Diten.AuthService.Infrastructure.Settings.ServiceIdentityTokenIssuerOptions
+            {
+                Issuer = "https://auth.local",
+                ActiveKeyId = "service-key-1",
+                ActivePrivateKeyPem = rsa.ExportPkcs8PrivateKeyPem(),
+                TokenLifetimeSeconds = 300
+            }), TimeProvider.System);
+        var subject = Diten.AuthService.Domain.Entities.ServiceClientIdentityIds.FromClientCode(clientCode);
+        var tenantId = Guid.NewGuid();
+        var token = issuer.Issue(subject, serviceName, tenantId, "TRUSTED_MDM_REFERENCE_CONSUMER").AccessToken;
+        var handler = new System.IdentityModel.Tokens.Jwt.JwtSecurityTokenHandler();
+        Microsoft.IdentityModel.Tokens.TokenValidationParameters For(string audience) => new()
+        {
+            ValidateIssuer = true,
+            ValidIssuer = "https://auth.local",
+            ValidateAudience = true,
+            ValidAudience = audience,
+            ValidateLifetime = true,
+            ClockSkew = TimeSpan.Zero,
+            ValidateIssuerSigningKey = true,
+            IssuerSigningKey = new Microsoft.IdentityModel.Tokens.RsaSecurityKey(rsa.ExportParameters(false)) { KeyId = "service-key-1" },
+            ValidAlgorithms = [Microsoft.IdentityModel.Tokens.SecurityAlgorithms.RsaSha256]
+        };
+
+        var principal = handler.ValidateToken(token, For("TRUSTED_MDM_REFERENCE_CONSUMER"), out var validated);
+
+        Assert.Equal(Microsoft.IdentityModel.Tokens.SecurityAlgorithms.RsaSha256,
+            ((System.IdentityModel.Tokens.Jwt.JwtSecurityToken)validated).Header.Alg);
+        Assert.Equal("service-key-1", ((System.IdentityModel.Tokens.Jwt.JwtSecurityToken)validated).Header.Kid);
+        Assert.Equal(subject.ToString("D"), ((System.IdentityModel.Tokens.Jwt.JwtSecurityToken)validated).Subject);
+        Assert.Equal(serviceName, principal.FindFirst("service_name")?.Value);
+        Assert.Equal(tenantId.ToString("D"), principal.FindFirst("tenant_id")?.Value);
+        Assert.Equal(300, (int)(validated.ValidTo - validated.ValidFrom).TotalSeconds);
+        foreach (var platformAudience in new[]
+                 {
+                     "TRUSTED_AUDIT_SOURCE_INGEST", "TRUSTED_WORKFLOW_CONSUMER", "TRUSTED_REFERENCE_DATA_CONSUMER",
+                     "TRUSTED_DOCUMENT_REPOSITORY_CONSUMER"
+                 })
+            Assert.ThrowsAny<Microsoft.IdentityModel.Tokens.SecurityTokenInvalidAudienceException>(
+                () => handler.ValidateToken(token, For(platformAudience), out _));
     }
 
     [Fact]

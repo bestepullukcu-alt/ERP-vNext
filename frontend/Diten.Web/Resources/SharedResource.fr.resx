@@ -1465,4 +1465,7 @@
   <data name="Nav.Page.CASEINTAKETRIAGEDETAILS" xml:space="preserve">
     <value>Détails du Brouillon de Réception</value>
   </data>
+  <data name="Perm.Entity.SUPPLIERBINDINGS" xml:space="preserve">
+    <value>Liaisons des utilisateurs fournisseurs</value>
+  </data>
 </root>

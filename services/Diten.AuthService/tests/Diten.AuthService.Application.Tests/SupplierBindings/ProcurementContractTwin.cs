@@ -135,6 +135,21 @@ public sealed class ProcurementContractTwin : IAsyncDisposable
         return body;
     }
 
+    /// <summary>
+    /// MOD-0140's response envelope as Procurement serves it today (<c>Response&lt;T&gt;</c>, camelCase:
+    /// <c>{ data, statusCode, isSuccessful, errors }</c>; <c>CustomBaseController.CreateActionResultInstance</c>).
+    /// A success carries the contract body in <c>data</c>; a failure carries <c>data: null</c> and its code in
+    /// <c>errors</c> (<c>Response.Fail("UNKNOWN_SUPPLIER", 404)</c>, <c>SupplierQueryHandlers.cs:86,94</c>).
+    /// </summary>
+    public static Answer Enveloped(int status, JsonObject? data, params string[] errors) =>
+        new(status, new JsonObject
+        {
+            ["data"] = data,
+            ["statusCode"] = status,
+            ["isSuccessful"] = status is >= 200 and < 300,
+            ["errors"] = new JsonArray(errors.Select(error => (JsonNode)JsonValue.Create(error)!).ToArray())
+        }.ToJsonString());
+
     public async ValueTask DisposeAsync()
     {
         await _app.StopAsync();
