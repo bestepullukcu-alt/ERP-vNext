@@ -1226,7 +1226,7 @@ dosya üretmek denetim satırı yazmaz (AUD-001 yazma komutlarını kapsar; dı�
 - [ ] Karar kayıtları (r4b: `ct-owner-decisions-2026-12-04-03.md` dahil) ve inceleme kayıtları r4b onay satırıyla aynı docs PR'ında `main`'e girer (r4, F-8; 32.12).
 - [ ] DL-2 PR'ı (MOD-0187 DL-2 + bu paketin DL-2'si, 3.8.0) DL-3'ün birleşeceği hatta.
 - [x] P-5 sınıfı ve numarası (r4b): TT-4 küçük sürüm, gerekçeli istisna; TT-5 3.9.0 (`ct-owner-decisions-2026-12-04-03.md`); pay TT-1 (5 dakika).
-- [ ] P-5 yaması (3.9.0; T-1…T-8) yazıldı ve 3.8.0 sonucunun üstüne `git apply --check` temiz; biçim kararı O-185-17 yamadan önce.
+- [ ] P-5 yaması (3.9.0; T-1…T-8) yazıldı ve 3.8.0 sonucunun üstüne `git apply --check` temiz; biçim kararı O-185-17 verildi: `csv` + `xlsx` (VV-1).
 - [ ] `integration-agent` iş notu: iki Gateway rotası — geçmiş ve (r4b) dışa aktarma (LU-23), DL-3 canlı turundan (LUC-12, LUC-23) önce.
 - [ ] LL-4 kod sırası: DL-3, MOD-0187 + MOD-0185 DL-2'den sonra gelir (`ct-owner-decisions-2026-12-03-07.md` LL-4).
 - [ ] Geliştiren: merkez (NN-5). Dal ve iş notu CT tarafından ayrıca verilir; DL-3 iş notu alt madde RT'yi kapsamaz.
@@ -1249,7 +1249,7 @@ dosya üretmek denetim satırı yazmaz (AUD-001 yazma komutlarını kapsar; dı�
 | O-185-14 | Kapandı (r4b): TT-2 — sunucu taraflı dışa aktarma DL-3'te (LU-25, LU-26, T-8, LUC-25, LUC-26) | — |
 | O-185-15 (yeni) | Alt madde RT için Auth onayı (XMC-001) ve tasarım noktaları: rol adı; `supplychain.loads.create`'in şablona girip girmeyeceği; başka modül kodlarının bildirdiği iki okuma anahtarının ve Shipments yetkilendirme koşulunun (Q358) nasıl ele alınacağı; var olan kiracılara uygulanıp uygulanmayacağı; r4b: içerik TT-3 ile beş anahtar, `auth.users.lookup` Auth'un kendi anahtarıdır (32.11) | TBD — Ali (GMG-ERP; Auth), SS-11 gereği yazılı |
 | O-185-16 | Kapandı (r4b): TT-3 — `auth.users.lookup` RT içeriğinde; elle atama da geçerli (LU-19, 32.11) | — |
-| O-185-17 (yeni, r4b) | Dışa aktarma biçimi. TT-2 CSV der. Ortak ekran fabrikası sunucu modunda CSV **ve** Excel girdisini birlikte çizer, Excel `format=xlsx` ister (`wwwroot/assets/js/dt-defaults.js:1385-1389`, `diten-datatable.js:826`); Excel girdisini tek başına gizleyen seçenek yok (`diten-datatable.js:928-940` yalnız `mode` ve `url` okur). r4b varsayılanı: uç ortak sözleşmenin iki biçimini de verir (aynı satırlar, aynı sütunlar; XLSX hücreleri metin, `.antigravity/rules/frontend-datatable-template.md:122`; emsal MOD-0143 DL-5 `format=csv\|xlsx`). Yalnız CSV istenirse `xlsx` → 400 `EXPORT_FORMAT_INVALID` olur ve Excel girdisi her tıklamada hata verir; girdiyi gizlemek ortak dosyaların (`diten-datatable.js`, `dt-defaults.js`) değişikliğidir, XMC-001. Excel de kalsın mı? Cevap P-5 yaması yazılmadan gerekir (T-8 içerik türleri) | TBD — Beste |
+| O-185-17 (yeni, r4b) | Dışa aktarma biçimi. TT-2 CSV der. Ortak ekran fabrikası sunucu modunda CSV **ve** Excel girdisini birlikte çizer, Excel `format=xlsx` ister (`wwwroot/assets/js/dt-defaults.js:1385-1389`, `diten-datatable.js:826`); Excel girdisini tek başına gizleyen seçenek yok (`diten-datatable.js:928-940` yalnız `mode` ve `url` okur). r4b varsayılanı: uç ortak sözleşmenin iki biçimini de verir (aynı satırlar, aynı sütunlar; XLSX hücreleri metin, `.antigravity/rules/frontend-datatable-template.md:122`; emsal MOD-0143 DL-5 `format=csv\|xlsx`). Yalnız CSV istenirse `xlsx` → 400 `EXPORT_FORMAT_INVALID` olur ve Excel girdisi her tıklamada hata verir; girdiyi gizlemek ortak dosyaların (`diten-datatable.js`, `dt-defaults.js`) değişikliğidir, XMC-001. Excel de kalsın mı? Cevap P-5 yaması yazılmadan gerekir (T-8 içerik türleri) | **KARARLANDI: CSV + Excel** (Beste 2026-12-04, `ct-owner-decisions-2026-12-04-05.md` VV-1): uç iki biçimi de verir (r4b varsayılanı); ortak dosyalar değişmez |
 
 ### 32.10 Revizyon r3 — değişiklik günlüğü
 
@@ -1383,7 +1383,7 @@ uçları, MOD-0143 dışa aktarma maddeleri, Procurement etiket koruma testi, `d
 | 32.6 | r4 dosyaları | r4b dosya paragrafı: `LoadExportColumns.cs`, `LoadExport` resx'leri, csproj satırı, `ContractErrorCodes.cs`, `LoadExportTests.cs`, Web dosyaları, yeni etiket koruma testi; değiştirilmeyen ortak dosyalar |
 | 32.7 | okumalar denetlenmez | `exportLoads` de denetim satırı yazmaz |
 | 32.8 | P-5 ve O-185-13 açık kapı; r4 onayı | P-5 sınıf ve numara kapısı kapandı (TT-4, TT-5), yama kapısı ayrı; r4b inceleme ve onayı; iki rota; RT yeri TT-6 |
-| 32.9 | O-185-4, -5, -13…-16 açık | O-185-4, -5, -13, -14, -16 kapandı; O-185-15 açık (Ali); yeni O-185-17 (Beste) |
+| 32.9 | O-185-4, -5, -13…-16 açık | O-185-4, -5, -13, -14, -16 kapandı; O-185-15 açık (Ali); yeni O-185-17 kapandı (VV-1: CSV + Excel) |
 | 32.11 | dört anahtar | beş anahtar (`auth.users.lookup`, TT-3); TT-6 atfı; Kısıt 1'e `auth.users.lookup` notu; LUC-RT1 ve LUC-RT2 r4b ekleri |
 | 32.13 | — | yeni |
 | Teslim dilimleri | DL-3 adı r4; r4 onay notu önerisi | DL-3 adına r4b; r4b paragrafı ve r4b onay notu önerisi |
