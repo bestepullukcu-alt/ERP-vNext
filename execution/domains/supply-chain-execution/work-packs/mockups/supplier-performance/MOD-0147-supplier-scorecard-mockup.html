@@ -1,0 +1,620 @@
+<!doctype html>
+<html lang="tr" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MOD-0147 Tedarikçi Karnesi — Mockup</title>
+<!--
+  MOD-0147 Supplier Performance & Risk — D-17 tedarikçi karnesi mockup'ı (merkez CT, 2026-12-03, NN-8).
+  BRIEF: BRIEF-MOD-0147-supplier-scorecard.md (aynı klasör). Tek dosya, harici kaynak yok, KURGUSAL veri.
+  Mockup paket kurallarını geçersiz kılmaz. BRIEF §10 Q-1…Q-13 KARARLANDI (OO-1…OO-13, ct-owner-decisions-2026-12-03-10.md);
+  sözleşme/servis eki isteyen öğeler "E-n" rozetiyle işaretli (BRIEF §11, D-17 paket revizyonu).
+  Tema belirteçleri: execution/domains/commercial-suite/work-packs/mockups/visit-workspace/decoded/00-tema.css (Vuexy tabanlı kiracı kabuğu).
+-->
+<style>
+:root{--bg:#f5f5f9;--card:#fff;--h:#384551;--tx:#646e78;--mu:#8592a3;--bd:#e4e6e8;--bd2:#d9dee3;--soft:#f5f5f9;--soft2:#fafafb;--pl:#e0e2f3;--pbd:#c5c9e8;--p:#0b1a8c;--pt:#0b1a8c;--pt2:#4b55a8;
+--okb:#e8fadf;--ok:#4a9a22;--wab:#fff2d6;--wa:#b27800;--dab:#ffe0db;--da:#d1301a;--inb:#d7f5fc;--in:#028aa6;--seb:#ebeef0;--se:#6d7887;--orb:#ffe6d1;--or:#b4520a;
+--sh:0 3px 8px rgba(34,48,62,.08);--sh2:0 6px 20px rgba(34,48,62,.18);--ov:rgba(34,48,62,.45)}
+body[data-theme=dark]{--bg:#232333;--card:#2b2c40;--h:#d5d5e2;--tx:#b2b2c4;--mu:#8a8ba5;--bd:#3d3e58;--bd2:#4e4f6c;--soft:#34354e;--soft2:#303148;--pl:#2f3163;--pbd:#4a4f8c;--p:#4655d6;--pt:#a3aaf5;--pt2:#9ca2e0;
+--okb:#344a35;--ok:#86e05a;--wab:#4d4130;--wa:#ffbf3d;--dab:#4f2e36;--da:#ff7a66;--inb:#23435a;--in:#4fd6f2;--seb:#3a3b55;--se:#a1a2b8;--orb:#4d3626;--or:#ffa266;
+--sh:0 3px 8px rgba(0,0,0,.25);--sh2:0 6px 24px rgba(0,0,0,.45);--ov:rgba(10,10,20,.6)}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);font-family:'Public Sans',-apple-system,'Segoe UI',Roboto,Arial,sans-serif;color:var(--tx);font-size:14px;line-height:1.45}
+a{color:var(--pt);text-decoration:none;cursor:pointer}a:hover{text-decoration:underline}
+button,input,select,textarea{font-family:inherit;font-size:14px}
+:focus-visible{outline:2px solid var(--p);outline-offset:2px}
+h1,h2,h3,h4{color:var(--h);margin:0}
+/* mockup control bar */
+.mk{background:#1f2235;color:#d5d5e2;font-size:12px;padding:6px 16px;display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center}
+.mk b{color:#ffab00}.mk label{display:inline-flex;gap:4px;align-items:center;cursor:pointer}.mk select{font-size:12px;padding:1px 4px}
+/* shell */
+.shell{display:flex;min-height:calc(100vh - 32px)}
+.side{width:248px;flex:0 0 248px;background:var(--card);box-shadow:var(--sh);padding:14px 0;position:sticky;top:0;align-self:flex-start;height:calc(100vh - 32px);overflow:auto}
+.brand{display:flex;align-items:center;gap:8px;padding:4px 22px 18px;font-weight:700;font-size:20px;color:var(--h)}
+.brand i{width:28px;height:28px;border-radius:7px;background:var(--p);display:inline-block}
+.mh{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--mu);padding:14px 22px 6px}
+.mi{display:flex;align-items:center;gap:10px;margin:2px 12px;padding:8px 12px;border-radius:6px;color:var(--h);cursor:pointer}
+.mi:hover{background:var(--soft)}.mi.on{background:var(--pl);color:var(--pt);font-weight:600}
+.mi .d{width:8px;height:8px;border-radius:50%;border:2px solid currentColor;opacity:.6}
+.main{flex:1;min-width:0;padding:0 24px 40px}
+.nav{background:var(--card);box-shadow:var(--sh);border-radius:0 0 8px 8px;padding:10px 16px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:22px}
+.nav .sp{flex:1}
+.nav select{padding:6px 8px;border:1px solid var(--bd2);border-radius:6px;background:var(--card);color:var(--h)}
+.av{width:34px;height:34px;border-radius:50%;background:var(--pl);color:var(--pt);display:grid;place-items:center;font-weight:700}
+.icb{border:1px solid var(--bd2);background:var(--card);color:var(--h);border-radius:6px;padding:6px 10px;cursor:pointer}
+.crumb{font-size:13px;color:var(--mu);margin-bottom:4px}
+.ph{display:flex;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.ph h1{font-size:22px}.ph .sp{flex:1}
+.card{background:var(--card);border-radius:8px;box-shadow:var(--sh);margin-bottom:20px}
+.card>.hd{padding:16px 20px;border-bottom:1px solid var(--bd);display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.card>.hd h3{font-size:16px}.card>.bd{padding:16px 20px}
+.btn{border:0;border-radius:6px;padding:8px 16px;cursor:pointer;font-weight:500;display:inline-flex;align-items:center;gap:6px}
+.btn.p{background:var(--p);color:#fff}.btn.p:disabled{opacity:.45;cursor:not-allowed}
+.btn.o{background:transparent;border:1px solid var(--bd2);color:var(--h)}
+.btn.s{padding:4px 10px;font-size:13px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:16px;margin-bottom:20px}
+.kpi{background:var(--card);border-radius:8px;box-shadow:var(--sh);padding:14px 16px}
+.kpi .v{font-size:24px;font-weight:700;color:var(--h)}.kpi .l{font-size:13px;color:var(--mu)}
+.filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.fld label{display:block;font-size:12px;color:var(--mu);margin-bottom:4px;font-weight:600;text-transform:uppercase;letter-spacing:.03em}
+.fld input,.fld select,.fld textarea{width:100%;padding:7px 10px;border:1px solid var(--bd2);border-radius:6px;background:var(--card);color:var(--h)}
+.fld .hint{font-size:12px;color:var(--mu);margin-top:3px}.fld .err{font-size:12px;color:var(--da);margin-top:3px}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse}
+th{font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--h);text-align:start;padding:11px 14px;background:var(--soft2);border-bottom:1px solid var(--bd);white-space:nowrap}
+td{padding:11px 14px;border-bottom:1px solid var(--bd);vertical-align:middle}
+tr:hover td{background:var(--soft2)}
+td.n,th.n{text-align:end;font-variant-numeric:tabular-nums}
+.code{font-family:ui-monospace,Consolas,monospace;font-size:12.5px;color:var(--h)}
+.sub{font-size:12px;color:var(--mu)}
+.bdg{display:inline-block;padding:2px 9px;border-radius:4px;font-size:12px;font-weight:600;white-space:nowrap}
+.b-LOW{background:var(--okb);color:var(--ok)}.b-MEDIUM{background:var(--wab);color:var(--wa)}.b-HIGH{background:var(--orb);color:var(--or)}.b-CRITICAL{background:var(--dab);color:var(--da)}
+.b-DRAFT{background:var(--seb);color:var(--se)}.b-PUBLISHED{background:var(--inb);color:var(--in)}.b-CANCELLED{background:var(--dab);color:var(--da)}
+.prev{border:1px dashed var(--pbd);border-radius:8px;padding:10px 14px;margin:10px 0;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.prev .pv{font-size:24px;font-weight:700;color:var(--h)}
+.tag{display:inline-block;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;border:1px solid var(--pbd);color:var(--pt);border-radius:3px;padding:0 6px}
+.mi.sub2{padding-inline-start:30px;font-size:13.5px}
+.pager{display:flex;align-items:center;gap:8px;justify-content:space-between;padding:12px 20px;font-size:13px;flex-wrap:wrap}
+.note{border-inline-start:3px solid var(--in);background:var(--inb);color:var(--h);padding:10px 14px;border-radius:6px;font-size:13px;margin:10px 0}
+.note.w{border-color:var(--wa);background:var(--wab)}.note.e{border-color:var(--da);background:var(--dab)}
+/* .q = sözleşme/servis eki rozeti (E-n, BRIEF §11) — ürünün parçası değildir */
+.q{display:inline-block;font-size:11px;font-weight:700;color:#fff;background:#028aa6;border-radius:3px;padding:0 5px;margin-inline-start:4px;vertical-align:1px;cursor:help}
+.grid2{display:grid;grid-template-columns:2fr 1fr;gap:20px}
+.big{font-size:44px;font-weight:700;color:var(--h);line-height:1}
+.dl{display:grid;grid-template-columns:max-content 1fr;gap:6px 16px;font-size:13.5px}.dl dt{color:var(--mu)}.dl dd{margin:0;color:var(--h)}
+.bar{height:8px;background:var(--soft);border-radius:4px;overflow:hidden;min-width:80px}.bar i{display:block;height:100%;background:var(--p)}
+.steps{display:flex;gap:0;align-items:center;margin:4px 0 8px}
+.st{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--mu)}.st i{width:22px;height:22px;border-radius:50%;border:2px solid var(--bd2);display:grid;place-items:center;font-style:normal;font-size:11px}
+.st.on{color:var(--h);font-weight:600}.st.on i{background:var(--p);border-color:var(--p);color:#fff}
+.ln{width:48px;height:2px;background:var(--bd2);margin:0 8px}
+.empty{text-align:center;padding:48px 20px;color:var(--mu)}
+.empty .ic{width:56px;height:56px;border-radius:50%;background:var(--pl);margin:0 auto 12px}
+.sk{height:14px;border-radius:4px;background:linear-gradient(90deg,var(--soft) 25%,var(--bd) 50%,var(--soft) 75%);background-size:200% 100%;animation:sk 1.2s infinite}
+@keyframes sk{to{background-position:-200% 0}}
+.uas{background:var(--card);border-radius:8px;box-shadow:var(--sh);padding:40px 24px;text-align:center;max-width:620px;margin:60px auto}
+/* offcanvas + modal */
+.ov{position:fixed;inset:0;background:var(--ov);display:none;z-index:20}.ov.on{display:block}
+.oc{position:fixed;top:0;inset-inline-end:0;height:100vh;width:min(560px,100vw);background:var(--card);box-shadow:var(--sh2);z-index:21;display:none;flex-direction:column}
+.oc.on{display:flex}
+.oc .hd{padding:16px 20px;border-bottom:1px solid var(--bd);display:flex;align-items:center}
+.oc .bd{padding:16px 20px;overflow:auto;flex:1}.oc .ft{padding:12px 20px;border-top:1px solid var(--bd);display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap;align-items:center}
+.x{margin-inline-start:auto;border:0;background:transparent;font-size:22px;color:var(--mu);cursor:pointer}
+.mrow{display:grid;grid-template-columns:auto 1fr 110px 60px;gap:10px;align-items:center;padding:10px 0;border-bottom:1px dashed var(--bd)}
+.mrow .nm{color:var(--h);font-weight:600}.mrow input[type=text]{width:100%;padding:6px 8px;border:1px solid var(--bd2);border-radius:6px;background:var(--card);color:var(--h);text-align:end}
+.mrow input:disabled{background:var(--soft);color:var(--mu)}
+.md{position:fixed;inset:0;display:none;place-items:center;z-index:22;padding:16px}.md.on{display:grid}
+.md .box{background:var(--card);border-radius:8px;box-shadow:var(--sh2);width:min(480px,100%)}
+.md .box .hd{padding:16px 20px;border-bottom:1px solid var(--bd);display:flex}.md .box .bd{padding:16px 20px}.md .box .ft{padding:12px 20px;display:flex;gap:10px;justify-content:flex-end;border-top:1px solid var(--bd)}
+.toast{position:fixed;bottom:20px;inset-inline-end:20px;background:var(--h);color:var(--card);padding:10px 16px;border-radius:6px;box-shadow:var(--sh2);display:none;z-index:30}
+.help{font-size:13px}.help table td,.help table th{padding:6px 8px}
+.hidden{display:none!important}
+@media (max-width:900px){.side{display:none}.grid2{grid-template-columns:1fr}.main{padding:0 16px 32px}.mrow{grid-template-columns:auto 1fr 90px}.mrow .w{display:none}}
+</style>
+</head>
+<body>
+
+<!-- ===== MOCKUP DENETİMİ (ürünün parçası değildir) ===== -->
+<div class="mk" role="region" aria-label="Mockup denetimi">
+  <b>MOCKUP</b>
+  <span>İzinler (UAS-001):</span>
+  <label><input type="checkbox" id="pRead" checked> .read</label>
+  <label><input type="checkbox" id="pEval" checked> .evaluate</label>
+  <label><input type="checkbox" id="pPub" checked> .publish</label>
+  <label title="OO-13: procurement.suppliers.eligibility.read"><input type="checkbox" id="pElig" checked> uygunluk okuma</label>
+  <label title="OO-13: mdm.legal-entities.read"><input type="checkbox" id="pLe" checked> şirket okuma</label>
+  <span>Liste durumu:
+    <select id="ds"><option value="ok">Veri var</option><option value="empty">Boş</option><option value="loading">Yükleniyor</option><option value="error">Hata (503)</option></select></span>
+  <span>Oluşturma yanıtı:
+    <select id="cr">
+      <option value="201">201 Taslak oluştu</option>
+      <option value="404">404 UNKNOWN_SUPPLIER</option>
+      <option value="409">409 DUPLICATE_EVALUATION</option>
+      <option value="422c">422 SUPPLIER_CODE_NOT_CANONICAL</option>
+      <option value="403">403 FORBIDDEN</option>
+      <option value="503s">503 SUPPLIER_BASE_UNAVAILABLE</option>
+      <option value="503d">503 DEPENDENCY_UNAVAILABLE</option>
+      <option value="503p">503 PERSISTENCE_UNAVAILABLE</option>
+    </select></span>
+  <span>Gönderim yanıtı:
+    <select id="sr"><option value="200">200 Yayınlandı</option><option value="409">409 VERSION_CONFLICT</option><option value="422">422 yaşam döngüsü</option></select></span>
+  <a style="color:#a3aaf5" data-go="states">Durum örnekleri →</a>
+  <span style="opacity:.7">Kurgusal veri · Q-1…Q-13 kararlandı (OO-1…OO-13) · <span class="q">E-n</span> = sözleşme/servis eki (BRIEF §11)</span>
+</div>
+
+<div class="shell">
+  <!-- ===== SOL MENÜ (dinamik menü; OO-11: Satın Alma → Tedarikçiler, iki ayrı sayfa) ===== -->
+  <aside class="side" aria-label="Menü">
+    <div class="brand"><i></i>Diten</div>
+    <div class="mi"><span class="d"></span>Pano</div>
+    <div class="mh">Satın Alma</div>
+    <div class="mi"><span class="d"></span>Tedarikçiler</div>
+    <div class="mi sub2 menu-read" data-go="scorecards" id="m-sc"><span class="d"></span>Tedarikçi Karneleri</div>
+    <div class="mi sub2 menu-read" data-go="evaluations" id="m-ev"><span class="d"></span>Tedarikçi Değerlendirmeleri</div>
+    <div class="mh">Depo</div>
+    <div class="mi"><span class="d"></span>Stok Defteri</div>
+  </aside>
+
+  <div class="main">
+    <!-- ===== ÜST ÇUBUK ===== -->
+    <div class="nav">
+      <span class="sub">Şirket</span>
+      <select id="le" aria-label="Şirket (X-Legal-Entity-Id)">
+        <option value="le1">GMG İlaç Dağıtım A.Ş.</option>
+        <option value="le2">GMG Lojistik Ltd.</option>
+      </select>
+      <span class="sp"></span>
+      <select id="lang" aria-label="Dil">
+        <option value="tr">Türkçe</option><option value="en">English</option><option value="fr">Français</option><option value="es">Español</option>
+        <option value="zh">中文</option><option value="ar">العربية</option><option value="ru">Русский</option>
+      </select>
+      <button class="icb" id="theme" aria-label="Tema">◐</button>
+      <button class="icb" id="helpBtn">Yardım</button>
+      <span class="av" aria-hidden="true">BK</span>
+    </div>
+
+    <div id="view"></div>
+  </div>
+</div>
+
+<!-- ===== YENİ DEĞERLENDİRME (offcanvas) ===== -->
+<div class="ov" id="ov"></div>
+<aside class="oc" id="oc" role="dialog" aria-modal="true" aria-labelledby="ocT">
+  <div class="hd"><h3 id="ocT">Yeni değerlendirme</h3><button class="x" data-close aria-label="Kapat">×</button></div>
+  <div class="bd">
+    <div id="ocErr"></div>
+    <div class="fld" style="margin-bottom:14px">
+      <label for="fSup">Tedarikçi *</label>
+      <select id="fSup"></select>
+      <div class="hint">Tüm tedarikçiler (Aktif, Askıda, Engelli, Pasif) seçilebilir; durum yalnız bilgi içindir. Yalnız kanonik SUP- kodu;
+        eski tedarikçi kodu kullanılamaz. Ad Tedarikçi kaydından okunur, değerlendirmeye kopyalanmaz.</div>
+      <div class="hint" id="supStHint"></div>
+    </div>
+    <div class="fld" style="margin-bottom:14px">
+      <label for="fPer">Dönem (ay) *</label>
+      <input type="month" id="fPer" value="2026-11">
+      <div class="hint" id="perHint"></div>
+    </div>
+    <div class="fld"><label>Metrikler * <span style="text-transform:none;font-weight:400">— en az 3 / 4, ağırlık sabit 25</span></label></div>
+    <div id="mrows"></div>
+    <div class="hint sub" id="mCount" style="margin:6px 0 14px"></div>
+    <div class="fld" style="margin-bottom:10px">
+      <label for="fNotes">Not</label>
+      <textarea id="fNotes" rows="3" maxlength="2000" placeholder="İsteğe bağlı (en çok 2000 karakter)"></textarea>
+      <div class="hint">Kişisel veri yazmayın. Not, değerlendirme detayında okunur.</div>
+    </div>
+    <div class="prev" id="prevBox" aria-live="polite"></div>
+    <div class="note">Oluşturma, tedarikçinin bu şirketle ilişkisini Tedarikçi servisinden okur.</div>
+  </div>
+  <div class="ft"><span class="sub" id="ftMsg" style="margin-inline-end:auto"></span>
+    <button class="btn o" data-close>Vazgeç</button><button class="btn p" id="btnCreate">Oluştur</button></div>
+</aside>
+
+<!-- ===== GÖNDER (modal) ===== -->
+<div class="md" id="md" role="dialog" aria-modal="true" aria-labelledby="mdT">
+  <div class="box">
+    <div class="hd"><h3 id="mdT">Değerlendirmeyi gönder</h3><button class="x" data-mclose aria-label="Kapat">×</button></div>
+    <div class="bd">
+      <div id="mdErr"></div>
+      <p style="margin-top:0;color:var(--h)">Gönderince karne yayınlanır ve <b>değiştirilemez</b>. Düzeltme ya da iptal yolu yoktur.</p>
+      <div class="fld" style="margin-bottom:12px"><label for="fSubAt">Gönderim tarihi ve saati *</label>
+        <input type="datetime-local" id="fSubAt">
+        <div class="hint">Sizin saat diliminizde; UTC olarak kaydedilir. Varsayılan, alt/üst sınır ve gelecek tarih kuralı paket revizyonunda belirlenecek <span class="q" title="E-6: submittedAt kuralları paketle hizalanacak (OO-8)">E-6</span></div>
+        <div class="err" id="subAtErr"></div></div>
+      <div class="fld"><label for="fCom">Açıklama</label><textarea id="fCom" rows="3" maxlength="1000" placeholder="İsteğe bağlı (en çok 1000 karakter)"></textarea></div>
+    </div>
+    <div class="ft"><button class="btn o" data-mclose>Vazgeç</button><button class="btn p" id="btnSubmit">Gönder ve yayınla</button></div>
+  </div>
+</div>
+
+<!-- ===== YARDIM (offcanvas) ===== -->
+<aside class="oc" id="hp" role="dialog" aria-modal="true" aria-labelledby="hpT">
+  <div class="hd"><h3 id="hpT">Yardım — Tedarikçi karnesi</h3><button class="x" data-hclose aria-label="Kapat">×</button></div>
+  <div class="bd help">
+    <p><b>Nasıl çalışır?</b> 1) Tedarikçi ve ay seçip metrik değerlerini girin → <b>Taslak</b>. 2) Taslağı gönderin → <b>Yayınlandı</b> ve karne oluşur. Karne değişmez.</p>
+    <p><b>Metrikler</b> (her biri yüzde, 0–100, ağırlık 25):</p>
+    <table><tbody id="helpMetrics"></tbody></table>
+    <p><b>Eksik veri:</b> verisi olmayan metrik girilmez; en az 3 metrik gerekir. Puan, girilen metriklerin ortalamasıdır.</p>
+    <p><b>Risk bandı</b> (yuvarlanmamış puandan):</p>
+    <table><tbody>
+      <tr><td><span class="bdg b-LOW">Düşük</span></td><td>90 – 100</td></tr>
+      <tr><td><span class="bdg b-MEDIUM">Orta</span></td><td>75 – 90'ın altı</td></tr>
+      <tr><td><span class="bdg b-HIGH">Yüksek</span></td><td>50 – 75'in altı</td></tr>
+      <tr><td><span class="bdg b-CRITICAL">Kritik</span></td><td>50'nin altı</td></tr>
+    </tbody></table>
+    <p class="sub">Örnek: 89,995 puan ekranda 90,00 görünür ama bandı <b>Orta</b>'dır. Bant bir risk kaydı açmaz.</p>
+  </div>
+</aside>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+/* ---------- Kurgusal veri (KURGUSAL; gerçek tedarikçi değil) ---------- */
+const SUP = { // ad: MOD-0140 Supplier.name okuması (OO-2), saklanmaz
+  'SUP-2001':'Anadolu Ambalaj San. A.Ş.','SUP-2002':'Ege Cam Şişe Ltd.','SUP-2003':'Marmara Etiket Matbaa A.Ş.',
+  'SUP-2004':'Kuzey Soğuk Zincir Lojistik A.Ş.','SUP-2005':'Delta Hammadde Kimya Ltd.','SUP-2006':'Orta Toros Karton San.',
+  'SUP-2007':'Batı Laboratuvar Malz. A.Ş.','SUP-2008':'Güney Kapak Plastik Ltd.' };
+// OO-1: tam liste (listSuppliers); durum yalnız etiket, seçimi engellemez (KURGUSAL durumlar)
+const SUPST = {'SUP-2001':'Active','SUP-2002':'Active','SUP-2003':'Active','SUP-2004':'OnHold','SUP-2005':'Active','SUP-2006':'Blocked','SUP-2007':'Active','SUP-2008':'Inactive'};
+const SUPSTN = {Active:'Aktif',OnHold:'Askıda',Blocked:'Engelli',Inactive:'Pasif'};
+const supOpt=(k,sel)=>`<option ${sel?'selected':''} value="${k}">${k} — ${SUP[k]} · ${SUPSTN[SUPST[k]]}</option>`;
+const METRICS = [
+  {c:'OTD',n:'Zamanında teslim',f:'Söz verilen tarihte ya da önce (en çok 3 gün erken) alınan teslim satırı ÷ teslim satırı × 100'},
+  {c:'QTY_ACC',n:'Miktar doğruluğu',f:'Alınan miktarı sipariş miktarının ±%2 içinde olan teslim satırı ÷ teslim satırı × 100'},
+  {c:'QUAL_ACC',n:'Kalite kabul oranı',f:'Kabul edilen miktar ÷ muayene edilen miktar × 100'},
+  {c:'INV_MATCH',n:'Fatura eşleşme oranı',f:'İstisnasız 3\'lü eşleşen fatura ÷ fatura × 100'} ];
+const BAND = {LOW:'Düşük',MEDIUM:'Orta',HIGH:'Yüksek',CRITICAL:'Kritik'};
+const STAT = {DRAFT:'Taslak',PUBLISHED:'Yayınlandı',CANCELLED:'İptal edildi'}; // OO-5: CANCELLED süzgeçte görünür (v1 üretmez)
+const POLICY = 'supplier-score-policy/1'; // OO-6: sözleşme alanından okunur (E-3); mockup verisi
+const MONTHS=['Ocak','Şubat','Mart','Nisan','Mayıs','Haziran','Temmuz','Ağustos','Eylül','Ekim','Kasım','Aralık'];
+
+/* Sunucu hesabının taklidi (paket §0.0): Σ(v×25)/Σ25, tek bölme, yarıya-çift 2 ondalık; bant bölmeden, yuvarlanmamış değerden. */
+function toS(v){const [i,f='']=String(v).split('.');return BigInt(i)*10000n+BigInt((f+'0000').slice(0,4));}
+function score(vals){ // vals: dizi metin
+  const n=BigInt(vals.length), sum=vals.reduce((a,v)=>a+toS(v),0n);
+  const num=sum*100n, den=n*10000n; let q=num/den; const r=num%den;
+  if(2n*r>den||(2n*r===den&&q%2n===1n)) q++;
+  const s=(q/100n)+'.'+String(q%100n).padStart(2,'0');
+  const band = sum>=90n*10000n*n?'LOW':sum>=75n*10000n*n?'MEDIUM':sum>=50n*10000n*n?'HIGH':'CRITICAL';
+  return {overall:s,band};
+}
+function ev(id,sup,ym,m,status,ver,pub,scId){
+  const [y,mo]=ym.split('-').map(Number); const last=new Date(Date.UTC(y,mo,0)).getUTCDate();
+  const metrics=Object.entries(m).map(([c,v])=>({metricCode:c,score:v,weight:'25'}));
+  const r=score(metrics.map(x=>x.score));
+  return {evaluationId:id,supplierId:sup,periodStart:`${ym}-01`,periodEnd:`${ym}-${last}`,status,metrics,overallScore:r.overall,riskLevel:r.band,version:ver,publishedAt:pub,submittedAt:pub,scorecardId:scId,policy:pub?POLICY:null,notes:null,comment:null,le:'le1'};
+}
+let EV = [
+  ev('7f3c9a12-0b4e','SUP-2001','2026-10',{OTD:'90',QTY_ACC:'80',QUAL_ACC:'100',INV_MATCH:'70'},'PUBLISHED',2,'2026-11-03T09:12:00Z','c1a0e5d7-11f2'),
+  ev('2d81b6e0-5c7a','SUP-2002','2026-10',{OTD:'90',QTY_ACC:'80',INV_MATCH:'70'},'PUBLISHED',2,'2026-11-03T09:20:00Z','9b44f0c2-73aa'),
+  ev('a90e4f31-d2c8','SUP-2003','2026-10',{OTD:'90',QTY_ACC:'90',INV_MATCH:'90'},'PUBLISHED',2,'2026-11-04T08:05:00Z','4e7d21b9-0c3f'),
+  ev('5be27d40-19af','SUP-2004','2026-10',{OTD:'89.995',QTY_ACC:'89.995',QUAL_ACC:'89.995',INV_MATCH:'89.995'},'PUBLISHED',2,'2026-11-04T10:41:00Z','e2f8a6c4-9d01'),
+  ev('c3d6e8f1-7a20','SUP-2005','2026-10',{OTD:'60',QTY_ACC:'55',QUAL_ACC:'70',INV_MATCH:'45'},'PUBLISHED',2,'2026-11-05T13:30:00Z','71b3c9e0-5f6d'),
+  ev('0e1f2a3b-4c5d','SUP-2006','2026-09',{OTD:'40',QTY_ACC:'50',QUAL_ACC:'45',INV_MATCH:'30'},'PUBLISHED',2,'2026-10-06T07:55:00Z','8a9b0c1d-2e3f'),
+  ev('f4e5d6c7-b8a9','SUP-2001','2026-09',{OTD:'95',QTY_ACC:'98',QUAL_ACC:'99',INV_MATCH:'92'},'PUBLISHED',2,'2026-10-03T11:02:00Z','d0c1b2a3-9485'),
+  ev('6a7b8c9d-0e1f','SUP-2002','2026-11',{OTD:'90',QTY_ACC:'80',INV_MATCH:'71'},'DRAFT',1,null,null),
+  ev('1a2b3c4d-5e6f','SUP-2007','2026-11',{OTD:'88',QTY_ACC:'92',QUAL_ACC:'95',INV_MATCH:'85'},'DRAFT',1,null,null),
+];
+EV.push(Object.assign(ev('b1b2b3b4-c5c6','SUP-2003','2026-10',{OTD:'70',QTY_ACC:'85',QUAL_ACC:'90',INV_MATCH:'80'},'PUBLISHED',2,'2026-11-06T09:00:00Z','aa11bb22-cc33'),{le:'le2'}));
+EV.push(ev('3c4d5e6f-7a8b','SUP-2001','2026-08',{OTD:'86',QTY_ACC:'91',QUAL_ACC:'97',INV_MATCH:'88'},'PUBLISHED',2,'2026-09-04T08:30:00Z','5f6e7d8c-9b0a'));
+// OO-7: not ve gönderim açıklaması yanıtta döner (E-4) — KURGUSAL metin
+Object.assign(EV[0],{notes:'Ekim teslimlerinde iki parti geç geldi; kalite kabulü tam.',comment:'Satın alma müdürü onayıyla yayınlandı.'});
+Object.assign(EV[7],{notes:'Kalite muayenesi bu ay yapılmadı; QUAL_ACC girilmedi.'});
+
+/* ---------- yardımcılar ---------- */
+const $=s=>document.querySelector(s);
+const perm=()=>({read:$('#pRead').checked,evaluate:$('#pEval').checked,publish:$('#pPub').checked,elig:$('#pElig').checked,leRead:$('#pLe').checked});
+const canCreate=p=>p.evaluate&&p.elig&&p.leRead; // OO-13: ek iki okuma izni yoksa "Yeni değerlendirme" hiç çizilmez
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function pager(st,total,key){ // OO-3: standart DataTable, sunucu tarafı sayfalama + sunucu tarafı CSV dışa aktarma
+  const ps=(window._ps||{})[key]||50, pages=Math.max(1,Math.ceil(total/ps));
+  return `<div class="pager"><span>${st?'':`Toplam ${total} kayıt · Sayfa 1 / ${pages}`}</span>
+    <span style="display:inline-flex;gap:8px;align-items:center">Sayfa boyutu <select class="icb" data-ps="${key}" style="padding:3px">${[50,100,200].map(n=>`<option ${n===ps?'selected':''}>${n}</option>`).join('')}</select>
+    <button class="btn o s" disabled aria-label="Önceki sayfa">‹</button><button class="btn o s" ${pages>1?'':'disabled'} aria-label="Sonraki sayfa">›</button></span></div>`;
+}
+const num=s=>s.replace('.',',');
+const per=e=>{const [y,m]=e.periodStart.split('-');return `${MONTHS[+m-1]} ${y}`;};
+const dt=iso=>{const d=new Date(iso);return d.toLocaleDateString('tr-TR')+' '+d.toLocaleTimeString('tr-TR',{hour:'2-digit',minute:'2-digit'});};
+const band=b=>`<span class="bdg b-${b}">${BAND[b]}</span>`;
+const stat=s=>`<span class="bdg b-${s}">${STAT[s]}</span>`;
+const supCell=id=>`<div class="code">${id}</div><div class="sub">${SUP[id]||'—'}</div>`;
+const corr=()=>'4ea6d5f2-'+Math.random().toString(16).slice(2,6)+'-4ad2-93d4-5fc6bf696fc5';
+const le=()=>$('#le').value;
+function toast(t){const e=$('#toast');e.textContent=t;e.style.display='block';clearTimeout(e._t);e._t=setTimeout(()=>e.style.display='none',2600);}
+let route={v:'scorecards'};
+function go(v,id){route={v,id};render();window.scrollTo(0,0);}
+
+/* ---------- ortak bloklar ---------- */
+function uas(){ // UAS-001: menü + üst çubuk kalır, içerikte tek açıklama; iskelet yok, yönlendirme yok
+  return `<div class="uas" role="alert"><h3 style="margin-bottom:8px">Bu sayfayı görmek için yetkiniz yok</h3>
+  <p style="margin:0">Yöneticinizden <b>Tedarikçi performansı — okuma</b> yetkisini isteyin.</p></div>`;
+}
+function listState(colspan){
+  const s=$('#ds').value;
+  if(s==='loading') return Array.from({length:5},()=>`<tr>${Array.from({length:colspan},()=>'<td><div class="sk"></div></td>').join('')}</tr>`).join('');
+  if(s==='error') return `<tr><td colspan="${colspan}"><div class="empty"><div class="ic" style="background:var(--dab)"></div>
+    <h4>Tedarikçi performans servisine ulaşılamadı</h4><p>Lütfen biraz sonra tekrar deneyin.</p>
+    <p class="sub">Destek kodu: <span class="code">${corr()}</span></p><button class="btn o s">Tekrar dene</button></div></td></tr>`;
+  return null;
+}
+function emptyRow(colspan,msg,extra){return `<tr><td colspan="${colspan}"><div class="empty"><div class="ic"></div><h4>${msg}</h4>${extra||''}</div></td></tr>`;}
+function notFound(){return `<div class="crumb">Satın Alma</div><div class="card"><div class="bd"><div class="empty"><div class="ic"></div>
+  <h4>Kayıt bulunamadı</h4><p>Kayıt yok ya da bu şirkette görüntülenemiyor.</p></div></div></div>`;}
+
+/* ---------- 1) KARNELER ---------- */
+function vScorecards(){
+  const p=perm(); if(!p.read) return uas();
+  const fs=window._fsc||{sup:'',from:'',to:'',band:''};
+  let rows=EV.filter(e=>e.status==='PUBLISHED'&&e.le===le())
+    .filter(e=>!fs.sup||e.supplierId===fs.sup).filter(e=>!fs.band||e.riskLevel===fs.band)
+    .filter(e=>!fs.from||e.periodStart>=fs.from).filter(e=>!fs.to||e.periodEnd<=fs.to)
+    .sort((a,b)=>b.periodStart.localeCompare(a.periodStart)||a.supplierId.localeCompare(b.supplierId));
+  const st=listState(8); if($('#ds').value==='empty') rows=[];
+  const body = st || (rows.length? rows.map(e=>`<tr>
+      <td>${supCell(e.supplierId)}</td><td>${per(e)}</td>
+      <td class="n"><b style="color:var(--h)">${num(e.overallScore)}</b></td><td>${band(e.riskLevel)}</td>
+      <td class="n">${e.metrics.length} / 4</td><td>${dt(e.publishedAt)}</td>
+      <td><span class="code sub">${e.scorecardId}</span></td>
+      <td><a data-go="scorecard" data-id="${e.evaluationId}">Aç</a></td></tr>`).join('')
+    : emptyRow(8,'Bu şirkette henüz yayınlanmış karne yok.', p.evaluate?`<p><a data-go="evaluations">Değerlendirmelere git</a></p>`:''));
+  return `<div class="crumb">Satın Alma / Tedarikçiler / Tedarikçi Karneleri</div>
+  <div class="ph"><h1>Tedarikçi Karneleri</h1><span class="sp"></span>
+    <button class="btn o" data-export="scorecards">Dışa aktar (CSV) <span class="q" title="E-2: sunucu tarafı CSV dışa aktarma ucu (OO-3, BL-452 emsali)">E-2</span></button></div>
+  <div class="card"><div class="hd"><h3>Süzgeçler</h3></div><div class="bd"><div class="filters">
+    <div class="fld"><label>Tedarikçi</label><select id="fsSup"><option value="">Tümü</option>${Object.keys(SUP).map(k=>supOpt(k,fs.sup===k)).join('')}</select></div>
+    <div class="fld"><label>Dönem başlangıç</label><input type="date" id="fsFrom" value="${fs.from}"></div>
+    <div class="fld"><label>Dönem bitiş</label><input type="date" id="fsTo" value="${fs.to}"></div>
+    <div class="fld"><label>Risk bandı</label><select id="fsBand"><option value="">Tümü</option>${Object.keys(BAND).map(b=>`<option ${fs.band===b?'selected':''} value="${b}">${BAND[b]}</option>`).join('')}</select></div>
+  </div></div></div>
+  <div class="card"><div class="hd"><h3>Karneler</h3><span class="sub">Karneler yayınlandıktan sonra değiştirilemez.</span></div>
+    <div class="tw"><table><thead><tr><th>Tedarikçi</th><th>Dönem</th><th class="n">Genel puan</th><th>Risk bandı</th><th class="n">Metrik</th><th>Yayın zamanı</th><th>Karne no</th><th></th></tr></thead>
+    <tbody>${body}</tbody></table></div>
+    ${pager(st,rows.length,'sc')}
+    <div class="sub" style="padding:0 20px 12px">Sunucu tarafı sayfalama <span class="q" title="E-1: listSupplierScorecards page/pageSize (OO-3)">E-1</span></div>
+  </div>`;
+}
+
+/* ---------- 2) KARNE DETAYI ---------- */
+function metricTable(e){
+  return `<div class="tw"><table><thead><tr><th>Metrik</th><th class="n">Değer (%)</th><th class="n">Ağırlık</th><th style="width:30%"></th></tr></thead><tbody>
+  ${METRICS.map(m=>{const r=e.metrics.find(x=>x.metricCode===m.c);
+    return r?`<tr><td><b style="color:var(--h)">${m.n}</b> <span class="code sub">${m.c}</span><div class="sub">${m.f}</div></td>
+      <td class="n"><b style="color:var(--h)">${num(r.score)}</b></td><td class="n">${r.weight}</td><td><div class="bar"><i style="width:${parseFloat(r.score)}%"></i></div></td></tr>`
+     :`<tr><td><b style="color:var(--mu)">${m.n}</b> <span class="code sub">${m.c}</span></td><td class="n sub" colspan="2">Bu dönemde veri yok</td><td class="sub">Puana katılmadı</td></tr>`;}).join('')}
+  </tbody></table></div>`;
+}
+function scoreBox(e){
+  return `<div class="card"><div class="bd" style="text-align:center">
+    <div class="sub" style="margin-bottom:6px">Genel puan</div><div class="big">${num(e.overallScore)}</div>
+    <div style="margin:10px 0">${band(e.riskLevel)}</div>
+    <div class="sub">${e.metrics.length} / 4 metrikten hesaplandı</div></div></div>
+  <div class="card"><div class="hd"><h3>Risk bandı</h3></div><div class="bd help">
+    <table><tbody><tr><td>${band('LOW')}</td><td>90 – 100</td></tr><tr><td>${band('MEDIUM')}</td><td>75 – 90'ın altı</td></tr>
+    <tr><td>${band('HIGH')}</td><td>50 – 75'in altı</td></tr><tr><td>${band('CRITICAL')}</td><td>50'nin altı</td></tr></tbody></table>
+    <p class="sub" style="margin-bottom:0">Bant yuvarlanmamış puandan hesaplanır; 89,995 → 90,00 görünür ama Orta'dır. Bant risk kaydı açmaz.</p></div></div>`;
+}
+function vScorecard(id){
+  const p=perm(); if(!p.read) return uas();
+  const e=EV.find(x=>x.evaluationId===id&&x.status==='PUBLISHED'&&x.le===le()); if(!e) return notFound();
+  // OO-12 (a): aynı tedarikçinin önceki dönem karneleri — var olan liste ucu + supplierId süzgeci, yeni uç yok
+  const prev=EV.filter(x=>x.status==='PUBLISHED'&&x.le===le()&&x.supplierId===e.supplierId&&x.evaluationId!==e.evaluationId)
+    .sort((a,b)=>b.periodStart.localeCompare(a.periodStart));
+  return `<div class="crumb"><a data-go="scorecards">Tedarikçi Karneleri</a> / ${e.supplierId} · ${per(e)}</div>
+  <div class="ph"><div><h1>${SUP[e.supplierId]||e.supplierId}</h1><div class="sub"><span class="code">${e.supplierId}</span> · ${per(e)} (${e.periodStart} – ${e.periodEnd})</div></div>
+    <span class="sp"></span>${stat('PUBLISHED')}
+    <button class="btn o" data-go="evaluation" data-id="${e.evaluationId}">Kaynak değerlendirmeyi aç</button></div>
+  <div class="grid2"><div>
+    <div class="card"><div class="hd"><h3>Metrikler</h3></div>${metricTable(e)}</div>
+    <div class="note">Yayınlanmış karne değiştirilemez; sonraki politika değişiklikleri bu karneyi yeniden yazmaz.</div>
+    <div class="card"><div class="hd"><h3>Bu tedarikçinin önceki dönem karneleri</h3></div>
+      ${prev.length?`<div class="tw"><table><thead><tr><th>Dönem</th><th class="n">Genel puan</th><th>Risk bandı</th><th>Yayın zamanı</th><th></th></tr></thead><tbody>
+      ${prev.map(x=>`<tr><td>${per(x)}</td><td class="n"><b style="color:var(--h)">${num(x.overallScore)}</b></td><td>${band(x.riskLevel)}</td><td>${dt(x.publishedAt)}</td>
+        <td><a data-go="scorecard" data-id="${x.evaluationId}">Aç</a></td></tr>`).join('')}</tbody></table></div>`
+      :`<div class="bd sub">Bu tedarikçinin başka yayınlanmış karnesi yok.</div>`}</div>
+  </div><div>
+    ${scoreBox(e)}
+    <div class="card"><div class="hd"><h3>Kayıt</h3></div><div class="bd"><dl class="dl">
+      <dt>Karne no</dt><dd class="code">${e.scorecardId}</dd>
+      <dt>Yayın zamanı</dt><dd>${dt(e.publishedAt)}</dd>
+      <dt>Puanlama politikası</dt><dd><span class="code">${e.policy}</span> <span class="q" title="E-3: SupplierScorecard yanıtına politika sürümü alanı (OO-6)">E-3</span></dd>
+      <dt>Kaynak değerlendirme</dt><dd><a data-go="evaluation" data-id="${e.evaluationId}" class="code">${e.evaluationId}</a></dd>
+    </dl></div></div>
+  </div></div>`;
+}
+
+/* ---------- 3) DEĞERLENDİRMELER ---------- */
+function vEvaluations(){
+  const p=perm(); if(!p.read) return uas();
+  const fe=window._fev||{sup:'',status:'',from:'',to:''};
+  let rows=EV.filter(e=>e.le===le()).filter(e=>!fe.sup||e.supplierId===fe.sup).filter(e=>!fe.status||e.status===fe.status)
+    .filter(e=>!fe.from||e.periodStart>=fe.from).filter(e=>!fe.to||e.periodEnd<=fe.to)
+    .sort((a,b)=>b.periodStart.localeCompare(a.periodStart)||a.supplierId.localeCompare(b.supplierId));
+  const st=listState(8); if($('#ds').value==='empty') rows=[];
+  const body = st || (rows.length? rows.map(e=>`<tr>
+      <td><a class="code" data-go="evaluation" data-id="${e.evaluationId}">${e.evaluationId}</a></td>
+      <td>${supCell(e.supplierId)}</td><td>${per(e)}</td><td>${stat(e.status)}</td>
+      <td class="n"><b style="color:var(--h)">${num(e.overallScore)}</b></td><td>${band(e.riskLevel)}</td><td class="n">${e.version}</td>
+      <td style="white-space:nowrap"><a data-go="evaluation" data-id="${e.evaluationId}">Aç</a>
+        ${e.status==='DRAFT'&&p.publish?` · <a data-submit="${e.evaluationId}">Gönder</a>`:''}</td></tr>`).join('')
+    : emptyRow(8,'Bu şirkette henüz değerlendirme yok.', canCreate(p)?`<p><a data-new>Yeni değerlendirme oluşturun</a></p>`:''));
+  return `<div class="crumb">Satın Alma / Tedarikçiler / Tedarikçi Değerlendirmeleri</div>
+  <div class="ph"><h1>Tedarikçi Değerlendirmeleri</h1><span class="sp"></span>
+    <button class="btn o" data-export="evaluations">Dışa aktar (CSV) <span class="q" title="E-2 önerisi: OO-3 yalnız karne listesini anar; değerlendirme listesi için Beste teyidi gerekir (BRIEF §10 R-1)">E-2 · R-1</span></button>
+    ${canCreate(p)?`<button class="btn p" data-new>+ Yeni değerlendirme</button>`:''}</div>
+  <div class="card"><div class="hd"><h3>Süzgeçler</h3></div><div class="bd"><div class="filters">
+    <div class="fld"><label>Tedarikçi</label><select id="feSup"><option value="">Tümü</option>${Object.keys(SUP).map(k=>supOpt(k,fe.sup===k)).join('')}</select></div>
+    <div class="fld"><label>Durum</label><select id="feSt"><option value="">Tümü</option>${Object.keys(STAT).map(s=>`<option ${fe.status===s?'selected':''} value="${s}">${STAT[s]}</option>`).join('')}</select></div>
+    <div class="fld"><label>Dönem başlangıç</label><input type="date" id="feFrom" value="${fe.from}"></div>
+    <div class="fld"><label>Dönem bitiş</label><input type="date" id="feTo" value="${fe.to}"></div>
+  </div></div></div>
+  <div class="card"><div class="hd"><h3>Değerlendirmeler</h3><span class="sub">Silme, düzenleme ve iptal yoktur.</span></div>
+    <div class="tw"><table><thead><tr><th>Değerlendirme no</th><th>Tedarikçi</th><th>Dönem</th><th>Durum</th><th class="n">Genel puan</th><th>Risk bandı</th><th class="n">Sürüm</th><th></th></tr></thead>
+    <tbody>${body}</tbody></table></div>
+    ${pager(st,rows.length,'ev')}
+  </div>`;
+}
+
+/* ---------- 4) DEĞERLENDİRME DETAYI ---------- */
+function vEvaluation(id){
+  const p=perm(); if(!p.read) return uas();
+  const e=EV.find(x=>x.evaluationId===id&&x.le===le()); if(!e) return notFound();
+  const pub=e.status==='PUBLISHED';
+  return `<div class="crumb"><a data-go="evaluations">Tedarikçi Değerlendirmeleri</a> / <span class="code">${e.evaluationId}</span></div>
+  <div class="ph"><div><h1>${SUP[e.supplierId]||e.supplierId}</h1><div class="sub"><span class="code">${e.supplierId}</span> · ${per(e)} (${e.periodStart} – ${e.periodEnd})</div></div>
+    <span class="sp"></span>${!pub&&p.publish?`<button class="btn p" data-submit="${e.evaluationId}">Gönder ve yayınla</button>`:''}
+    ${pub?`<button class="btn o" data-go="scorecard" data-id="${e.evaluationId}">İlgili karneyi aç</button>`:''}</div>
+  <div class="card"><div class="bd"><div class="steps">
+    <div class="st on"><i>1</i>Taslak</div><div class="ln"></div><div class="st ${pub?'on':''}"><i>2</i>Yayınlandı</div></div>
+    ${pub?'<div class="sub">Yayınlandı; salt okunur.</div>':'<div class="sub">Taslak. Puan ve bant sunucunun hesabıdır. Taslak düzenlenemez.</div>'}</div></div>
+  <div class="grid2"><div>
+    <div class="card"><div class="hd"><h3>Metrikler</h3></div>${metricTable(e)}</div>
+    <div class="card"><div class="hd"><h3>Not ve açıklama</h3><span class="q" title="E-4: Evaluation yanıtına notes ve comment (OO-7)">E-4</span></div><div class="bd"><dl class="dl">
+      <dt>Not</dt><dd style="white-space:pre-wrap">${e.notes?esc(e.notes):'—'}</dd>
+      ${pub?`<dt>Gönderim açıklaması</dt><dd style="white-space:pre-wrap">${e.comment?esc(e.comment):'—'}</dd>`:''}
+    </dl></div></div>
+  </div><div>
+    ${scoreBox(e)}
+    <div class="card"><div class="hd"><h3>Kayıt</h3></div><div class="bd"><dl class="dl">
+      <dt>Değerlendirme no</dt><dd class="code">${e.evaluationId}</dd>
+      <dt>Durum</dt><dd>${stat(e.status)}</dd><dt>Sürüm</dt><dd>${e.version}</dd>
+      ${pub?`<dt>Gönderim zamanı</dt><dd>${dt(e.submittedAt)} <span class="q" title="E-4/E-6: submittedAt yanıtta; publishedAt ile ilişkisi revizyonda">E-6</span></dd>
+      <dt>İlgili karne</dt><dd><a class="code" data-go="scorecard" data-id="${e.evaluationId}">${e.scorecardId}</a></dd><dt>Yayın zamanı</dt><dd>${dt(e.publishedAt)}</dd>`:''}
+    </dl></div></div>
+  </div></div>`;
+}
+
+/* ---------- 5) DURUM ÖRNEKLERİ ---------- */
+function vStates(){
+  return `<div class="crumb">Mockup / Durum örnekleri</div><div class="ph"><h1>Durum örnekleri</h1></div>
+  <div class="card"><div class="hd"><h3>Yetkisiz (UAS-001) — .read yok</h3></div><div class="bd">
+    <p class="sub">Sol menü ve üst çubuk kalır; içerikte yalnız bu açıklama. Başlık, kart, tablo, düğme iskeleti yok; yönlendirme yok; yalnız toast yok.</p>${uas()}
+    <p class="sub">.evaluate ya da iki ek okuma izninden (tedarikçi uygunluk okuma, şirket okuma) biri yoksa "Yeni değerlendirme" (OO-13), .publish yoksa "Gönder" hiç çizilmez (pasif düğme değil); sunucu yine 403 döner. Üstteki izin kutularıyla deneyin.</p></div></div>
+  <div class="card"><div class="hd"><h3>Boş liste</h3></div><table><tbody>${emptyRow(1,'Bu şirkette henüz yayınlanmış karne yok.')}</tbody></table></div>
+  <div class="card"><div class="hd"><h3>Yükleniyor</h3></div><table><tbody>${Array.from({length:3},()=>`<tr>${'<td><div class="sk"></div></td>'.repeat(5)}</tr>`).join('')}</tbody></table></div>
+  <div class="card"><div class="hd"><h3>Hata (503 DEPENDENCY_UNAVAILABLE)</h3></div><table><tbody><tr><td><div class="empty"><div class="ic" style="background:var(--dab)"></div>
+    <h4>Tedarikçi performans servisine ulaşılamadı</h4><p>Lütfen biraz sonra tekrar deneyin.</p><p class="sub">Destek kodu: <span class="code">${corr()}</span></p><button class="btn o s">Tekrar dene</button></div></td></tr></tbody></table></div>
+  <div class="card"><div class="hd"><h3>Bulunamadı (404 — yabancı kiracı / şirket ya da olmayan kimlik)</h3></div><div class="bd">
+    <p class="sub">Tek tip mesaj; "başka şirkete ait" ayrımı yapılmaz. Örnek: üst çubukta şirketi "GMG Lojistik Ltd." yapıp bir GMG İlaç karnesini açın.</p>
+    <div class="empty"><div class="ic"></div><h4>Kayıt bulunamadı</h4><p>Kayıt yok ya da bu şirkette görüntülenemiyor.</p></div></div></div>
+  <div class="card"><div class="hd"><h3>Gönderimde sürüm çakışması (409 VERSION_CONFLICT)</h3></div><div class="bd">
+    <div class="note e">Kayıt başka bir işlemle değişti. Sayfayı yenileyip tekrar deneyin. <span class="sub">Destek kodu: <span class="code">${corr()}</span></span></div></div></div>
+  <div class="card"><div class="hd"><h3>Dil: Arapça (sağdan sola)</h3></div><div class="bd sub">Üst çubuktaki dil seçicide العربية seçilince düzen sağdan sola döner (mockup metni çevrilmedi; yalnız yön gösterimi). 7 dil zorunludur.</div></div>`;
+}
+
+/* ---------- çizim ---------- */
+function render(){
+  const p=perm();
+  document.querySelectorAll('.menu-read').forEach(m=>m.classList.toggle('hidden',!p.read)); // dinamik menü: izinsiz öğe yok
+  $('#m-sc').classList.toggle('on',route.v==='scorecards'||route.v==='scorecard');
+  $('#m-ev').classList.toggle('on',route.v==='evaluations'||route.v==='evaluation');
+  const v={scorecards:vScorecards,scorecard:()=>vScorecard(route.id),evaluations:vEvaluations,evaluation:()=>vEvaluation(route.id),states:vStates}[route.v];
+  $('#view').innerHTML=v();
+  bindFilters();
+}
+function bindFilters(){
+  const sc=()=>{window._fsc={sup:$('#fsSup').value,from:$('#fsFrom').value,to:$('#fsTo').value,band:$('#fsBand').value};render();};
+  const evf=()=>{window._fev={sup:$('#feSup').value,status:$('#feSt').value,from:$('#feFrom').value,to:$('#feTo').value};render();};
+  ['#fsSup','#fsFrom','#fsTo','#fsBand'].forEach(s=>{const e=$(s);if(e)e.onchange=sc;});
+  ['#feSup','#feSt','#feFrom','#feTo'].forEach(s=>{const e=$(s);if(e)e.onchange=evf;});
+}
+
+/* ---------- yeni değerlendirme paneli ---------- */
+function openNew(){
+  if(!canCreate(perm())) return;
+  $('#fSup').innerHTML='<option value="">Seçin…</option>'+Object.keys(SUP).map(k=>supOpt(k,false)).join('');
+  $('#mrows').innerHTML=METRICS.map(m=>`<div class="mrow">
+    <input type="checkbox" id="on-${m.c}" checked aria-label="${m.n}: veri var">
+    <div><div class="nm">${m.n} <span class="code sub">${m.c}</span></div><div class="sub">${m.f}</div></div>
+    <div><input type="text" id="v-${m.c}" inputmode="decimal" placeholder="0–100" aria-label="${m.n} değeri"><div class="err" id="e-${m.c}"></div></div>
+    <div class="w sub" style="text-align:end">25 <span title="Ağırlık sabit">🔒</span></div></div>`).join('');
+  METRICS.forEach(m=>{$('#on-'+m.c).onchange=validate;$('#v-'+m.c).oninput=validate;});
+  $('#fPer').oninput=validate; $('#fSup').onchange=validate;
+  $('#ocErr').innerHTML=''; $('#fNotes').value='';
+  $('#ov').classList.add('on'); $('#oc').classList.add('on'); validate();
+}
+function closeNew(){ $('#ov').classList.remove('on'); $('#oc').classList.remove('on'); $('#hp').classList.remove('on'); }
+function validate(){
+  let ok=true,n=0;
+  METRICS.forEach(m=>{const on=$('#on-'+m.c).checked,inp=$('#v-'+m.c),er=$('#e-'+m.c);inp.disabled=!on;er.textContent='';
+    if(!on) return; n++; const v=inp.value.trim().replace(',','.');
+    if(!v){ok=false;return;}
+    if(!/^\d{1,3}(\.\d{1,4})?$/.test(v)||parseFloat(v)>100){ok=false;er.textContent='0–100, en çok 4 ondalık';}
+  });
+  const [y,m]=($('#fPer').value||'').split('-').map(Number);
+  $('#perHint').textContent = y?`Dönem: ${y}-${String(m).padStart(2,'0')}-01 – ${y}-${String(m).padStart(2,'0')}-${new Date(Date.UTC(y,m,0)).getUTCDate()} (takvim ayı)`:'';
+  $('#mCount').innerHTML = n<3?`<span style="color:var(--da)">En az 3 metrik girilmeli (şu an ${n}).</span>`:`${n} / 4 metrik girilecek. Girilmeyen metrik "veri yok" sayılır.`;
+  const sv=$('#fSup').value;
+  $('#supStHint').innerHTML = sv?`Tedarikçi durumu: <b>${SUPSTN[SUPST[sv]]}</b>${SUPST[sv]!=='Active'?' — değerlendirilebilir; durum seçimi engellemez.':''}`:'';
+  // OO-9: istemci önizlemesi — sunucu hesabının birebir taklidi; kesin değer sunucudan
+  const metricsOk = ok && n>=3;
+  if(metricsOk){const r=score(METRICS.filter(x=>$('#on-'+x.c).checked).map(x=>$('#v-'+x.c).value.trim().replace(',','.')));
+    $('#prevBox').innerHTML=`<span class="tag">Önizleme</span><span class="pv">${num(r.overall)}</span>${band(r.band)}<span class="sub" style="flex-basis:100%">Kesin puan ve risk bandı sunucudan gelir; taslak oluşunca görünür.</span>`;}
+  else $('#prevBox').innerHTML=`<span class="tag">Önizleme</span><span class="sub">Değerler tamamlanınca puan ve bant önizlemesi burada görünür. Kesin değer sunucudan gelir.</span>`;
+  ok = ok && n>=3 && !!sv && !!y;
+  $('#btnCreate').disabled=!ok; $('#ftMsg').textContent = ok?'':'Zorunlu alanları tamamlayın.';
+  return ok;
+}
+const CERR={
+  '404':['e','Tedarikçi bulunamadı ya da bu şirketle ilişkisi yok.'],
+  '409':['w','Bu tedarikçi ve ay için zaten bir değerlendirme var. <a data-dup>Mevcut değerlendirmeyi aç</a> <span class="q" title="E-5: 409 yanıtında mevcut değerlendirme kimliği (OO-10)">E-5</span>'],
+  '422c':['e','Eski tedarikçi kodu kullanılamaz; SUP- kodunu seçin.'],
+  '403':['e','Bu işlem için yetkiniz yok (tedarikçi uygunluk okuması).'],
+  '503s':['e','Tedarikçi servisine ulaşılamadı; kayıt oluşturulmadı. Tekrar deneyin.'],
+  '503d':['e','Şirket doğrulaması yapılamadı; kayıt oluşturulmadı. Tekrar deneyin.'],
+  '503p':['w','Sonuç bilinmiyor. Aynı işlemi tekrar deneyin; çift kayıt oluşmaz.'] };
+function create(){
+  if(!validate()) return;
+  const r=$('#cr').value;
+  if(r!=='201'){const [k,t]=CERR[r];$('#ocErr').innerHTML=`<div class="note ${k}">${t}<div class="sub">Destek kodu: <span class="code">${corr()}</span></div></div>`;
+    // OO-10: kimlik 409 yanıtından gelir (E-5). Mockup: aynı tedarikçi+ay kaydı varsa o, yoksa örnek kayıt.
+    const d=document.querySelector('[data-dup]'); if(d) d.onclick=()=>{const ym=$('#fPer').value;
+      const x=EV.find(z=>z.le===le()&&z.supplierId===$('#fSup').value&&z.periodStart===`${ym}-01`)||EV.find(z=>z.le===le());
+      closeNew(); go('evaluation',x.evaluationId);}; return;}
+  const sup=$('#fSup').value, ym=$('#fPer').value, m={};
+  METRICS.forEach(x=>{if($('#on-'+x.c).checked) m[x.c]=$('#v-'+x.c).value.trim().replace(',','.');});
+  const id=Math.random().toString(16).slice(2,10)+'-'+Math.random().toString(16).slice(2,6);
+  const e=ev(id,sup,ym,m,'DRAFT',1,null,null); e.le=le(); e.notes=$('#fNotes').value||null; EV.unshift(e);
+  closeNew(); toast('Taslak oluşturuldu.'); go('evaluation',id);
+}
+
+/* ---------- gönder ---------- */
+let subId=null;
+// OO-8: submittedAt kullanıcı seçer. Mockup boş başlar: varsayılan / sınır / gelecek tarih kuralı paket revizyonunda (E-6), burada uydurulmaz.
+function openSubmit(id){ if(!perm().publish) return; subId=id; $('#mdErr').innerHTML=''; $('#fCom').value=''; $('#fSubAt').value=''; $('#subAtErr').textContent='';
+  $('#ov').classList.add('on'); $('#md').classList.add('on'); }
+function closeSubmit(){ $('#md').classList.remove('on'); $('#ov').classList.remove('on'); }
+function submit(){
+  const r=$('#sr').value, e=EV.find(x=>x.evaluationId===subId), sa=$('#fSubAt').value;
+  if(!sa){$('#subAtErr').textContent='Gönderim tarihi ve saati zorunludur.';return;}
+  $('#subAtErr').textContent='';
+  if(r==='409'){$('#mdErr').innerHTML=`<div class="note e">Kayıt başka bir işlemle değişti. Sayfayı yenileyip tekrar deneyin.<div class="sub">Destek kodu: <span class="code">${corr()}</span></div></div>`;return;}
+  if(r==='422'){$('#mdErr').innerHTML=`<div class="note e">Yalnız taslak durumundaki değerlendirme gönderilebilir.<div class="sub">Destek kodu: <span class="code">${corr()}</span></div></div>`;return;}
+  e.status='PUBLISHED'; e.version++; e.submittedAt=new Date(sa).toISOString(); e.comment=$('#fCom').value||null; e.policy=POLICY;
+  e.publishedAt=new Date().toISOString(); // mockup: sunucu yanıtı; publishedAt ↔ submittedAt ilişkisi revizyonda (E-6)
+  e.scorecardId=Math.random().toString(16).slice(2,10)+'-'+Math.random().toString(16).slice(2,6);
+  closeSubmit(); toast('Karne yayınlandı.'); go('evaluation',e.evaluationId);
+}
+
+/* ---------- olaylar ---------- */
+document.addEventListener('click',ev=>{
+  const g=ev.target.closest('[data-go]'); if(g){ev.preventDefault();go(g.dataset.go,g.dataset.id);return;}
+  if(ev.target.closest('[data-new]')){openNew();return;}
+  if(ev.target.closest('[data-export]')){toast('Dışa aktarma sunucuda hazırlanır (CSV, geçerli süzgeçlerle).');return;}
+  const s=ev.target.closest('[data-submit]'); if(s){openSubmit(s.dataset.submit);return;}
+  if(ev.target.closest('[data-close]')||ev.target.id==='ov'){closeNew();closeSubmit();return;}
+  if(ev.target.closest('[data-mclose]')){closeSubmit();return;}
+  if(ev.target.closest('[data-hclose]')){$('#hp').classList.remove('on');$('#ov').classList.remove('on');return;}
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeNew();closeSubmit();}});
+$('#btnCreate').onclick=create; $('#btnSubmit').onclick=submit;
+['#pRead','#pEval','#pPub','#pElig','#pLe','#ds','#le'].forEach(s=>$(s).onchange=render);
+document.addEventListener('change',e=>{const k=e.target.dataset&&e.target.dataset.ps;if(k){window._ps=Object.assign(window._ps||{},{[k]:+e.target.value});render();}});
+$('#theme').onclick=()=>{const b=document.body;b.dataset.theme=b.dataset.theme==='dark'?'':'dark';};
+$('#lang').onchange=e=>{document.documentElement.dir=e.target.value==='ar'?'rtl':'ltr';document.documentElement.lang=e.target.value;
+  if(e.target.value!=='tr') toast('Mockup yalnız Türkçe metin içerir; dil seçici gösterim içindir.');};
+$('#helpBtn').onclick=()=>{$('#helpMetrics').innerHTML=METRICS.map(m=>`<tr><td><b>${m.n}</b><div class="code sub">${m.c}</div></td><td class="sub">${m.f}</td></tr>`).join('');
+  $('#ov').classList.add('on');$('#hp').classList.add('on');};
+render();
+</script>
+</body>
+</html>
