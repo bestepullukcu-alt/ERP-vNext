@@ -1,0 +1,10 @@
+pack sha256 at HEAD: ad07e8202014b882fe32bbd339901b716e138bb946da818a722faa1198e71fb4
+PACK-APPROVAL v1 — execution/domains/platform-shared-services/module-packs/MOD-0033-FU03-service-identity-reference-read-audience.md @ HEAD
+hesaplanan risk: HIGH
+  - ilk onay — paketin onaylı bir önceki sürümü yok
+inceleme (CT-APR-02): gerekli — onaylı önceki sürüm yok (ilk onay ya da iptal sonrası)
+  - başka sürümlere 1 inceleme (UYGUN DEĞİL: 0) — bu sürüm için sayılmaz
+  - bu sürüm için 1 inceleme: claude UYGUN
+insan adımı: satırı ekleyen bestepullukcu-alt, merge eden gmg-erp (bad2319b7dd6) — git'ten türetildi; PR #477: açan bestepullukcu-alt, merge eden gmg-erp (GitHub)
+sonuç: onaylı — HIGH · onaylayan GMG-ERP · 2026-11-30
+çıkış: 0

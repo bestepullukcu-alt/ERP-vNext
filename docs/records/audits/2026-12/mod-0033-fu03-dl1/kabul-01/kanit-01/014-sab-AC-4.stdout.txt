@@ -1,0 +1,38 @@
+{
+ "id": "AC-4",
+ "file": "services/Diten.AuthService/src/Diten.AuthService.Application/Features/ServiceIdentityTokens/Handlers/CommandHandlers/IssueServiceIdentityTokenHandler.cs",
+ "expect": "New_client_identity_whose_audience_differs_from_the_request",
+ "project": "services/Diten.AuthService/tests/Diten.AuthService.Application.Tests/Diten.AuthService.Application.Tests.csproj",
+ "filter": "FullyQualifiedName~ServiceIdentityTokens",
+ "anchor_count": 1,
+ "restored_sha_equal": true,
+ "red": {
+  "total": 390,
+  "executed": 390,
+  "passed": 381,
+  "failed": 9,
+  "notExecuted": 0,
+  "not_passed": [
+   "Diten.AuthService.Application.Tests.ServiceIdentityTokens.ServiceIdentityTokenHandlerTests.Dedicated_reference_data_identity_cannot_issue_other_purposes(audience: \"TRUSTED_AUDIT_SOURCE_INGEST\")",
+   "Diten.AuthService.Application.Tests.ServiceIdentityTokens.ServiceIdentityTokenHandlerTests.Dedicated_reference_data_identity_cannot_issue_other_purposes(audience: \"TRUSTED_WORKFLOW_CONSUMER\")",
+   "Diten.AuthService.Application.Tests.ServiceIdentityTokens.ServiceIdentityTokenHandlerTests.New_client_identity_whose_audience_differs_from_the_request_is_audience_not_permitted(persisted: \"TRUSTED_AUDIT_SOURCE_INGEST\")",
+   "Diten.AuthService.Application.Tests.ServiceIdentityTokens.ServiceIdentityTokenHandlerTests.New_client_identity_whose_audience_differs_from_the_request_is_audience_not_permitted(persisted: \"TRUSTED_REFERENCE_DATA_CONSUMER\")",
+   "Diten.AuthService.Application.Tests.ServiceIdentityTokens.ServiceIdentityTokenHandlerTests.New_client_identity_whose_audience_differs_from_the_request_is_audience_not_permitted(persisted: \"TRUSTED_WORKFLOW_CONSUMER\")",
+   "Diten.AuthService.Application.Tests.ServiceIdentityTokens.ServiceIdentityTokenHandlerTests.New_client_identity_with_empty_audience_cannot_get_the_new_audience(persisted: \"\")",
+   "Diten.AuthService.Application.Tests.ServiceIdentityTokens.ServiceIdentityTokenHandlerTests.New_client_identity_with_empty_audience_cannot_get_the_new_audience(persisted: null)",
+   "Diten.AuthService.Application.Tests.ServiceIdentityTokens.ServiceIdentityTokenHandlerTests.Same_identity_cannot_issue_both_audiences_even_when_grant_exists",
+   "Diten.AuthService.Application.Tests.ServiceIdentityTokens.ServiceIdentityTokenMongoTests.Fixed_database_enforces_unique_lifecycle_and_exact_tenant_grant_isolation"
+  ],
+  "rc": 1
+ },
+ "green": {
+  "total": 390,
+  "executed": 390,
+  "passed": 390,
+  "failed": 0,
+  "notExecuted": 0,
+  "not_passed": [],
+  "rc": 0
+ },
+ "tree_clean_after_restore": true
+}

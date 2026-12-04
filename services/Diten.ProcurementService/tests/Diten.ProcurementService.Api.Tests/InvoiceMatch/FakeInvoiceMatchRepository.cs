@@ -170,4 +170,36 @@ public sealed class FakeInvoiceMatchRepository : IInvoiceMatchRepository
         }
         return Task.FromResult(true);
     }
+
+    /// <summary>
+    /// MOD-0143 DL-6: the in-memory twin of the Mongo transaction — the version check first (so a conflict writes nothing),
+    /// then every scoped Open exception of the invoice superseded, the new exception added and the invoice written.
+    /// The transaction itself is measured on the real host (<c>InvoiceRematchHostTests</c>).
+    /// </summary>
+    public Task<bool> SaveMatchAsync(Invoice invoice, int expectedVersion, MatchException? newException, string? resolvedBy, DateTimeOffset resolvedAt,
+        CancellationToken cancellationToken = default)
+    {
+        var existing = ScopedInvoices().FirstOrDefault(x => x.Id == invoice.Id && x.Version == expectedVersion);
+        if (existing is null)
+        {
+            return Task.FromResult(false);
+        }
+
+        foreach (var open in ScopedExceptions().Where(x => x.InvoiceId == invoice.InvoiceId && x.Status == MatchExceptionStatus.Open).ToList())
+        {
+            open.Status = MatchExceptionStatus.Resolved;
+            open.ResolutionDecision = MatchExceptionResolution.Superseded;
+            open.ResolvedBy = resolvedBy;
+            open.ResolvedAt = resolvedAt;
+            open.ResolutionNote = null;
+            open.Version++;
+        }
+
+        if (newException is not null)
+        {
+            _ = CreateExceptionAsync(newException, cancellationToken);
+        }
+
+        return UpdateAsync(invoice, expectedVersion, cancellationToken);
+    }
 }

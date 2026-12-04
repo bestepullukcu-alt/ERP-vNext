@@ -133,6 +133,33 @@ public sealed class ServiceClientRegistryReconcilerTests
         Assert.Equal(["audit", "identity", "audit", "grant"], world.Trace);
     }
 
+    // MOD-0033-FU03 DL-1 AC-8: a declared reference client reconciles to the code-derived id and a grant for the new
+    // audience — the id FU08 pins as `sub`.
+    [Fact]
+    public async Task Apply_WhenAReferenceClientIsDeclared_CreatesItUnderTheCodeDerivedIdWithANewAudienceGrant()
+    {
+        const string reference = "TRUSTED_MDM_REFERENCE_CONSUMER";
+        var world = new World();
+        var declaration = new ServiceClientDeclaration("svc-supplychain", "Diten.SupplyChain", reference, "declared-hash", "v1", [Tenant]);
+
+        await world.Reconciler.ApplyAsync([declaration], CancellationToken.None);
+
+        var identity = world.Identities.Documents["svc-supplychain"];
+        Assert.Equal(ServiceClientIdentityIds.FromClientCode("svc-supplychain"), identity.Id);
+        Assert.Equal(("Diten.SupplyChain", reference), (identity.ServiceName, identity.AllowedAudience));
+        var grant = Assert.Single(world.Grants.Documents);
+        Assert.True(grant.IsEnabled);
+        Assert.Equal((Tenant, identity.Id, reference), (grant.TenantId, grant.ServiceClientIdentityId, grant.Audience));
+        Assert.All(world.Audit.Events, entry => Assert.DoesNotContain("declared-hash", entry.Metadata, StringComparison.Ordinal));
+        Assert.Equal(["audit", "identity", "audit", "grant"], world.Trace);
+
+        // A second start with the same declaration writes nothing (create-if-absent, never modified).
+        var notices = await world.Reconciler.ApplyAsync([declaration], CancellationToken.None);
+        Assert.Equal(1, world.Identities.CreateAttempts);
+        Assert.Equal(1, world.Grants.CreateAttempts);
+        Assert.DoesNotContain(notices, notice => notice.Outcome == ServiceClientRegistryOutcome.IdentityDiffers);
+    }
+
     // ── Item 1: write-ahead audit ─────────────────────────────────────────────────────────────────────────────
 
     [Fact]

@@ -1,0 +1,36 @@
+{
+ "id": "AC-2",
+ "file": "services/Diten.AuthService/src/Diten.AuthService.Application/Features/ServiceIdentityTokens/ServiceIdentityTokenAudiencePolicy.cs",
+ "expect": "Registered_reference_client_gets_one_rs256_token_naming_the_mdm_receiver",
+ "project": "services/Diten.AuthService/tests/Diten.AuthService.Application.Tests/Diten.AuthService.Application.Tests.csproj",
+ "filter": "FullyQualifiedName~ServiceIdentityTokens",
+ "anchor_count": 1,
+ "restored_sha_equal": true,
+ "red": {
+  "total": 390,
+  "executed": 390,
+  "passed": 383,
+  "failed": 7,
+  "notExecuted": 0,
+  "not_passed": [
+   "Diten.AuthService.Application.Tests.ServiceIdentityTokens.ServiceClientOperationalProvisioningRunnerTests.Operational_service_accepts_a_new_reference_pair(operation: \"rotate-credential\", clientCode: \"svc-goal\", serviceName: \"Diten.GOAL\")",
+   "Diten.AuthService.Application.Tests.ServiceIdentityTokens.ServiceIdentityTokenAudiencePolicyTests.Pair_matrix_of_known_services_and_audiences_is_the_closed_table(service: \"Diten.GOAL\", audience: \"TRUSTED_MDM_REFERENCE_CONSUMER\", expected: True)",
+   "Diten.AuthService.Application.Tests.ServiceIdentityTokens.ServiceIdentityTokenAudiencePolicyTests.Pair_table_allows_exactly_the_six_pairs",
+   "Diten.AuthService.Application.Tests.ServiceIdentityTokens.ServiceIdentityTokenHandlerTests.New_reference_client_with_enabled_exact_grant_succeeds_and_is_audited_under_its_code(clientCode: \"svc-goal\", service: \"Diten.GOAL\")",
+   "Diten.AuthService.Application.Tests.ServiceIdentityTokens.ServiceIdentityTokenIssueTests.Issuer_emits_the_new_audience_for_each_reference_client_directly(serviceName: \"Diten.GOAL\")",
+   "Diten.AuthService.Application.Tests.ServiceIdentityTokens.ServiceIdentityTokenIssueTests.Registered_reference_client_gets_one_rs256_token_naming_the_mdm_receiver(clientCode: \"svc-goal\", serviceName: \"Diten.GOAL\")",
+   "Diten.AuthService.Application.Tests.ServiceIdentityTokens.ServiceIdentityTokenSecurityContractTests.Reference_client_token_validates_only_for_the_mdm_receiver_audience(clientCode: \"svc-goal\", serviceName: \"Diten.GOAL\")"
+  ],
+  "rc": 1
+ },
+ "green": {
+  "total": 390,
+  "executed": 390,
+  "passed": 390,
+  "failed": 0,
+  "notExecuted": 0,
+  "not_passed": [],
+  "rc": 0
+ },
+ "tree_clean_after_restore": true
+}

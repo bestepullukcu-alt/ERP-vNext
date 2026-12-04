@@ -79,6 +79,46 @@ public sealed class ServiceIdentityTokenAuditMongoTests(OwnedMongo mongo)
         Assert.Contains($"\"result\":\"{ServiceIdentityTokenAudit.Results.TenantGrantMissing}\"", row.Metadata, StringComparison.Ordinal);
     }
 
+    // MOD-0033-FU03 DL-1 AC-11: the new audience leaves the same kind of rows, with nothing secret in the stored
+    // documents — issued rows per tenant and a coded refusal for a tenant without a grant.
+    [Fact]
+    public async Task Reference_client_issued_and_denied_rows_carry_its_code_and_audience_and_nothing_secret()
+    {
+        const string reference = "TRUSTED_MDM_REFERENCE_CONSUMER";
+        var (code, identity) = await SeedIdentityAsync("svc-manufacturing-" + Guid.NewGuid().ToString("N")[..12], "Diten.Manufacturing", reference);
+        var tenantA = Guid.NewGuid();
+        var tenantB = Guid.NewGuid();
+        await SeedGrantAsync(identity, tenantA, reference);
+        var issuer = new DistinctIssuer();
+        var handler = Handler(issuer, new FixedClock(new DateTimeOffset(2026, 12, 4, 8, 0, 0, TimeSpan.Zero)));
+
+        for (var i = 0; i < 3; i++)
+            Assert.True((await handler.Handle(new IssueServiceIdentityTokenCommand(code, Secret, tenantA, reference), CancellationToken.None)).IsSuccessful);
+        Assert.Equal(403, (await handler.Handle(new IssueServiceIdentityTokenCommand(code, Secret, tenantB, reference), CancellationToken.None)).StatusCode);
+        Assert.Equal(403, (await handler.Handle(new IssueServiceIdentityTokenCommand(code, Secret, tenantA, Audience), CancellationToken.None)).StatusCode);
+
+        var rows = await RowsForAsync(code);
+        Assert.Equal(3, rows.Count);
+        var issued = Assert.Single(rows, row => row.EventName == ServiceIdentityTokenAudit.IssuedEvent);
+        Assert.Equal(tenantA, issued.TenantId);
+        Assert.Contains($"\"audience\":\"{reference}\"", issued.Metadata, StringComparison.Ordinal);
+        Assert.Single(rows, row => row.TenantId == tenantB
+            && row.Metadata.Contains($"\"result\":\"{ServiceIdentityTokenAudit.Results.TenantGrantMissing}\"", StringComparison.Ordinal));
+        Assert.Single(rows, row => row.TenantId == tenantA && row.EventName == ServiceIdentityTokenAudit.DeniedEvent
+            && row.Metadata.Contains($"\"result\":\"{ServiceIdentityTokenAudit.Results.AudienceNotPermitted}\"", StringComparison.Ordinal));
+
+        var stored = (await Audits.Find(Builders<AuthAuditLog>.Filter.In(x => x.Id, rows.Select(r => r.Id))).ToListAsync())
+            .Select(row => row.ToBsonDocument().ToJson()).ToList();
+        var hash = identity.ActiveCredentialHash;
+        Assert.Equal(3, stored.Count);
+        foreach (var json in stored)
+        {
+            Assert.DoesNotContain(Secret, json, StringComparison.Ordinal);
+            Assert.DoesNotContain(hash, json, StringComparison.Ordinal);
+            Assert.All(issuer.Issued, token => Assert.DoesNotContain(token, json, StringComparison.Ordinal));
+        }
+    }
+
     private IssueServiceIdentityTokenHandler Handler(IServiceIdentityTokenIssuer issuer, TimeProvider clock) => new(
         new ServiceClientIdentityRepository(mongo.Database),
         new ServiceClientTenantGrantRepository(mongo.Database),
@@ -87,13 +127,15 @@ public sealed class ServiceIdentityTokenAuditMongoTests(OwnedMongo mongo)
         new AuthAuditService(mongo.Database),
         clock);
 
-    private async Task<(string Code, ServiceClientIdentity Identity)> SeedIdentityAsync()
+    private async Task<(string Code, ServiceClientIdentity Identity)> SeedIdentityAsync(
+        string? clientCode = null, string serviceName = "Diten.MDM", string? allowedAudience = null)
     {
-        var code = "token-audit-" + Guid.NewGuid().ToString("N")[..12];
+        var code = clientCode ?? "token-audit-" + Guid.NewGuid().ToString("N")[..12];
         var identity = new ServiceClientIdentity
         {
             ClientCode = code,
-            ServiceName = "Diten.MDM",
+            ServiceName = serviceName,
+            AllowedAudience = allowedAudience,
             ActiveCredentialHash = new ServiceClientCredentialVerifier().Hash(Secret),
             ActiveCredentialVersion = "v1"
         };
@@ -101,12 +143,12 @@ public sealed class ServiceIdentityTokenAuditMongoTests(OwnedMongo mongo)
         return (code, identity);
     }
 
-    private Task SeedGrantAsync(ServiceClientIdentity identity, Guid tenantId) =>
+    private Task SeedGrantAsync(ServiceClientIdentity identity, Guid tenantId, string audience = Audience) =>
         mongo.Database.GetCollection<ServiceClientTenantGrant>("serviceClientTenantGrants").InsertOneAsync(new ServiceClientTenantGrant
         {
             TenantId = tenantId,
             ServiceClientIdentityId = identity.Id,
-            Audience = Audience,
+            Audience = audience,
             IsEnabled = true
         });
 

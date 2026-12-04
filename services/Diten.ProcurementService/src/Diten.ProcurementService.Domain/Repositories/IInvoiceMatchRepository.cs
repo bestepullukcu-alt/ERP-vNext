@@ -64,6 +64,27 @@ public interface IInvoiceMatchRepository
 
     /// <summary>Exception state geçişi (resolve) optimistic concurrency altında.</summary>
     Task<bool> UpdateExceptionAsync(MatchException entity, int expectedVersion, CancellationToken cancellationToken = default);
+
+    /// <summary>
+    /// MOD-0143 DL-6 (Y-2, D-04, R-5) — the match write, in ONE Mongo transaction: every <c>Open</c> exception of the invoice
+    /// (tenant + company + live-record scope, <c>InvoiceId</c> equal — not only the one <c>invoice.ExceptionId</c> points at:
+    /// an earlier attempt whose invoice write failed left orphans) is closed as <see cref="MatchExceptionResolution.Superseded"/>
+    /// by <paramref name="resolvedBy"/> at <paramref name="resolvedAt"/>; then <paramref name="newException"/> (if any) is
+    /// inserted; then the invoice is replaced only while its version is <paramref name="expectedVersion"/>; then the running
+    /// marked command's central-audit row is enlisted. A step that does not take (version conflict, a failed write) rolls all of
+    /// them back → false (handler 409 <c>INVALID_STATE</c>).
+    /// </summary>
+    Task<bool> SaveMatchAsync(Invoice invoice, int expectedVersion, MatchException? newException, string? resolvedBy, DateTimeOffset resolvedAt,
+        CancellationToken cancellationToken = default);
+}
+
+/// <summary>
+/// MOD-0143 DL-6 (Y-2, Q-2) — the internal <c>ResolutionDecision</c> of an exception closed by a later match of its invoice or
+/// by the one-off stale close. Not a contract value: the contract's <c>MatchException</c> carries only <c>status</c>.
+/// </summary>
+public static class MatchExceptionResolution
+{
+    public const string Superseded = "superseded";
 }
 
 /// <summary>WP-PROC-COMMON-01 DL-4 (MOD-0143 DL-5) — the list's filters: the reasons (any of), the exception statuses (any of) and the search text.</summary>

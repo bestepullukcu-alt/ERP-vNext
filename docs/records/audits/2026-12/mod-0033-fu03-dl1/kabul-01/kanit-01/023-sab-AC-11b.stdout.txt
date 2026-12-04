@@ -1,0 +1,31 @@
+{
+ "id": "AC-11b",
+ "file": "services/Diten.AuthService/src/Diten.AuthService.Application/Features/ServiceIdentityTokens/Handlers/CommandHandlers/IssueServiceIdentityTokenHandler.cs",
+ "expect": "Issued_tokens_leave_one_row_per_client_tenant_audience_and_day_with_nothing_secret",
+ "project": "services/Diten.AuthService/tests/Diten.AuthService.ServiceClientRegistry.Tests/Diten.AuthService.ServiceClientRegistry.Tests.csproj",
+ "filter": null,
+ "anchor_count": 1,
+ "restored_sha_equal": true,
+ "red": {
+  "total": 172,
+  "executed": 172,
+  "passed": 170,
+  "failed": 2,
+  "notExecuted": 0,
+  "not_passed": [
+   "Diten.AuthService.ServiceClientRegistry.Tests.ServiceIdentityTokenAuditMongoTests.Issued_tokens_leave_one_row_per_client_tenant_audience_and_day_with_nothing_secret",
+   "Diten.AuthService.ServiceClientRegistry.Tests.ServiceIdentityTokenAuditMongoTests.Reference_client_issued_and_denied_rows_carry_its_code_and_audience_and_nothing_secret"
+  ],
+  "rc": 1
+ },
+ "green": {
+  "total": 172,
+  "executed": 172,
+  "passed": 172,
+  "failed": 0,
+  "notExecuted": 0,
+  "not_passed": [],
+  "rc": 0
+ },
+ "tree_clean_after_restore": true
+}

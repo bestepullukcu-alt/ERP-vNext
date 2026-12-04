@@ -1,0 +1,38 @@
+{
+ "id": "AC-6",
+ "file": "services/Diten.AuthService/src/Diten.AuthService.Application/Features/ServiceIdentityTokens/Validators/IssueServiceIdentityTokenValidator.cs",
+ "expect": "Validator_rejects_case_trim_and_multi_audience_drift",
+ "project": "services/Diten.AuthService/tests/Diten.AuthService.Application.Tests/Diten.AuthService.Application.Tests.csproj",
+ "filter": "FullyQualifiedName~ServiceIdentityTokens",
+ "anchor_count": 1,
+ "restored_sha_equal": true,
+ "red": {
+  "total": 390,
+  "executed": 390,
+  "passed": 381,
+  "failed": 9,
+  "notExecuted": 0,
+  "not_passed": [
+   "Diten.AuthService.Application.Tests.ServiceIdentityTokens.ServiceIdentityTokenSecurityContractTests.Validator_mirrors_transport_boundaries(client: \"client\", secret: \"secret\", audience: \"OTHER\")",
+   "Diten.AuthService.Application.Tests.ServiceIdentityTokens.ServiceIdentityTokenSecurityContractTests.Validator_rejects_case_trim_and_multi_audience_drift(audience: \"MDM_REFERENCE_READ\")",
+   "Diten.AuthService.Application.Tests.ServiceIdentityTokens.ServiceIdentityTokenSecurityContractTests.Validator_rejects_case_trim_and_multi_audience_drift(audience: \"TRUSTED_DOCUMENT_REPOSITORY_CONSUMER\")",
+   "Diten.AuthService.Application.Tests.ServiceIdentityTokens.ServiceIdentityTokenSecurityContractTests.Validator_rejects_case_trim_and_multi_audience_drift(audience: \"TRUSTED_MDM_REFERENCE\")",
+   "Diten.AuthService.Application.Tests.ServiceIdentityTokens.ServiceIdentityTokenSecurityContractTests.Validator_rejects_case_trim_and_multi_audience_drift(audience: \"TRUSTED_MDM_REFERENCE_CONSUMER_X\")",
+   "Diten.AuthService.Application.Tests.ServiceIdentityTokens.ServiceIdentityTokenSecurityContractTests.Validator_rejects_case_trim_and_multi_audience_drift(audience: \"Trusted_Mdm_Reference_Consumer\")",
+   "Diten.AuthService.Application.Tests.ServiceIdentityTokens.ServiceIdentityTokenSecurityContractTests.Validator_rejects_case_trim_and_multi_audience_drift(audience: \"trusted_mdm_reference_consumer\")",
+   "Diten.AuthService.Application.Tests.ServiceIdentityTokens.ServiceIdentityTokenSecurityContractTests.Validator_rejects_case_trim_and_multi_audience_drift(audience: \"trusted_reference_data_consumer\")",
+   "Diten.AuthService.Application.Tests.ServiceIdentityTokens.ServiceIdentityTokenSecurityContractTests.Validator_rejects_case_trim_and_multi_audience_drift(audience: \"trusted_workflow_consumer\")"
+  ],
+  "rc": 1
+ },
+ "green": {
+  "total": 390,
+  "executed": 390,
+  "passed": 390,
+  "failed": 0,
+  "notExecuted": 0,
+  "not_passed": [],
+  "rc": 0
+ },
+ "tree_clean_after_restore": true
+}
