@@ -282,3 +282,10 @@ satır; bir geliştirici günü + bir Inventory tam koşusunun iki katı (önce 
 5. S1…S9 çıktıları (kırmızı test adı, geri alma sha256, yeşil).
 6. `git diff --name-only` (yalnız Bölüm 3 tablosu) ve sözleşme / fikstür farkı boş kanıtı.
 7. Açık noktalar ve CT'ye sorular.
+
+## Ek CT-1 — izinli listeye eklenen iki test dosyası (merkez CT kararı, 2026-12-04)
+
+- **Neden:** Geliştirici ilk tam koşuda tek kırmızı ölçtü: `QuarantineContractTests.Every_route_slices_Q1_to_Q5_serve_is_an_operation_of_the_contract` sunulan rota sayısını 23'e sabitliyor; yeni uç bunu 24 yapıyor. Dosya §3 listesinde değildi; geliştirici dokunmadan durdu (doğru davranış).
+- **Karar (Q-A):** AC-9'un "değişmeden" ifadesi sözleşme YAML'ı ve fikstür baytları içindir. Rota sayacı sözleşmedeki operasyonların sunulma kapsamını izler; sunulan operasyon artınca güncellenmesi beklenir. `QuarantineContractTests.cs` izinli listeye eklenir: sayaç 23 → 24 + `GET /holds/by-source` kontrolü.
+- **Karar (Q-B):** `ContractValidatingHandler.cs` izinli listeye eklenir: by-source girdisi `{id}` kalıbından önce (`[200,400,401,403,503]`, `HoldRefArray`). Ek sabotaj: girdi `{id}`'den sonraya alınınca en az bir test kırmızı.
+- **Not:** Sürücü iç içe `SourceDocument.Id`'yi `SourceDocument._id` olarak saklar; §6 canlı ölçümü `SourceDocument._id` ile yapılır.
