@@ -69,4 +69,8 @@
   <data name="ErrorUnknownItem" xml:space="preserve"><value>在产品主数据中找不到收货单中的某个项目。</value></data>
   <data name="ErrorUnknownPo" xml:space="preserve"><value>找不到采购订单。</value></data>
   <data name="ErrorValidationFailed" xml:space="preserve"><value>提交的信息不完整或包含无效值。请检查字段后重试。</value></data>
+  <data name="RecordNotFoundTitle" xml:space="preserve"><value>未找到收货单</value></data>
+  <data name="RecordNotFoundMessage" xml:space="preserve"><value>该记录可能已被删除，或属于其他公司。请返回列表并从列表中打开该记录。</value></data>
+  <data name="RecordLoadFailedTitle" xml:space="preserve"><value>无法加载该记录</value></data>
+  <data name="RecordLoadFailedMessage" xml:space="preserve"><value>服务未按预期响应。请稍后刷新页面；如果问题仍然存在，请联系管理员。</value></data>
 </root>

@@ -44,4 +44,8 @@
   <data name="ErrorNotFound" xml:space="preserve"><value>La demande d'achat est introuvable.</value></data>
   <data name="ErrorUnknownReference" xml:space="preserve"><value>Un article de la demande d'achat est introuvable dans les données produit.</value></data>
   <data name="ErrorValidationFailed" xml:space="preserve"><value>Les données envoyées sont incomplètes ou contiennent des valeurs non valides. Vérifiez les champs et réessayez.</value></data>
+  <data name="RecordNotFoundTitle" xml:space="preserve"><value>Demande d'achat introuvable</value></data>
+  <data name="RecordNotFoundMessage" xml:space="preserve"><value>Il a peut-être été supprimé ou appartient à une autre société. Revenez à la liste et ouvrez l'enregistrement depuis celle-ci.</value></data>
+  <data name="RecordLoadFailedTitle" xml:space="preserve"><value>Impossible de charger l'enregistrement</value></data>
+  <data name="RecordLoadFailedMessage" xml:space="preserve"><value>Le service n'a pas répondu comme prévu. Actualisez la page dans un instant ; si le problème persiste, contactez votre administrateur.</value></data>
 </root>
