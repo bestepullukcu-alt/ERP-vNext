@@ -766,6 +766,11 @@ const ReturnsList = (function () {
         if (!permissions.canCreate) return;
         const form = document.getElementById('formReturn');
         form?.reset();
+        // CT-T2 (DL-6 live tour 01): reset() returns a select to its first option, since the fill marks the choice with
+        // option.selected and not the selected attribute. The panel opens on the page's company, read now and not at fill
+        // time, because adoptCompany can move the scope without a reload. A scope the list does not hold keeps the reset.
+        const company = document.getElementById('formLegalEntity');
+        if (company && legalEntities.some((item) => item.id === legalEntityScope)) company.value = legalEntityScope;
         const list = evidenceList();
         if (list) list.replaceChildren();
         hideAlert('formReturnAlert');
