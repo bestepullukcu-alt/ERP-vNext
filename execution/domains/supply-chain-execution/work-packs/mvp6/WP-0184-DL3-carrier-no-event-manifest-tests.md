@@ -220,3 +220,12 @@ Beklenen yan kırmızılar (bilgi; rapora adıyla): CR-S4…CR-S11 `T/Carriers/C
 - **Denetim:** `audit-trail-standard` (AUD-001; yalnız ölçüm, yazma komutu değişmez).
 
 Dosyalar `.antigravity/rules/<ad>.md`; okumak serbest, yazmak yasak.
+
+## Ek A — "Ekle" penceresinin tüzel kişilik varsayılanı (sahip kararı BBB-3, 2026-12-04)
+
+- **Kaynak:** `docs/records/decisions/2026-12/ct-owner-decisions-2026-12-04-11.md` BBB-3. MOD-0186 iade ekranında bulunan kusurun (CT-T2) aynısı bu ekranda canlıda ölçüldü (2026-12-04, salt okunur): sayfa süzgecinde GMG seçiliyken "Taşıyıcı Ekle" penceresi tüzel kişiliği listenin ilk öğesiyle (AZERBAIJAN RO) açıyor.
+- **Kök neden (teşhis):** `frontend/Diten.Web/wwwroot/assets/js/SupplyChain/Carriers/index.js` ~:254 seçimi yalnız `option.selected = true` ile yapıyor; ~:408 `form.reset()` select'i varsayılan seçili seçeneğe (yok → ilk öğe) döndürüyor.
+- **Kapsam (bu dilimin öteki kapsamından ayrı ve dar):** reset'ten sonra formun tüzel kişilik alanı sayfanın seçili kapsamına ayarlanır; düzenleme penceresi davranışı değişmez. Çözüm MOD-0186 İş A'daki düzeltmeyle aynı yaklaşımı izler (İş A teslim raporuna bakın).
+- **İzinli dosyalar (ek):** yukarıdaki `index.js` ve bu davranışı ölçen tek bir Web JS testi (vitest). Başka dosya bu ek kapsamında değişmez.
+- **Kabul:** yeni test düzeltmeyle yeşil, düzeltme geri alınınca kırmızı (sabotaj; sha256 önce = sonra). Canlı turda süzgeç GMG iken pencere GMG ile açılır.
+- **Not:** Bu ek, dilimin ana kapsamının ("yalnız test") sahip kararıyla bilinçli genişletilmesidir; yalnız bu kusuru kapsar.

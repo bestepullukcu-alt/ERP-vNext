@@ -329,3 +329,12 @@ depoyu (`LoadTestContext`, gerçek Mongo) çalıştırır.
 | Q-7 | Platform yöneticisi token'ının (`actor_type` `platform_admin`) Loads'a erişip erişmediği ve ad claim'leri (paket 32.15 "Ölçülmeyenler") — ad yoksa `null` yazılır; ayrı ölçüm gerekir mi? | Beste | TBD | açık |
 | Q-8 | Paketin LUC-12 / LU-10 (c) "dört izin" metni r5 ile F1-a'ya hizalansın mı, yoksa WP bağı yeterli mi? | Beste | TBD | açık — paket r4d onaylı; WP düzeltmesi yeterli önerilir |
 | Q-9 | RT (`LoadPlanner`) Auth paketinin tasarımı 32.11'den ayrılırsa paket r5 + dar bakış ister; Auth kulesinin sırası (YY-7) | Ali (GMG-ERP) | TBD | açık — DL-3'ü bekletmez (TT-6) |
+
+## Ek A — "Ekle" penceresinin tüzel kişilik varsayılanı (sahip kararı BBB-3, 2026-12-04)
+
+- **Kaynak:** `docs/records/decisions/2026-12/ct-owner-decisions-2026-12-04-11.md` BBB-3. MOD-0186 iade ekranında bulunan kusurun (CT-T2) aynısı bu ekranda canlıda ölçüldü (2026-12-04, salt okunur): sayfa süzgecinde GMG seçiliyken "Yük Ekle" penceresi tüzel kişiliği listenin ilk öğesiyle (AZERBAIJAN RO) açıyor.
+- **Kök neden (teşhis):** `frontend/Diten.Web/wwwroot/assets/js/SupplyChain/Loads/index.js` ~:233 seçimi yalnız `option.selected = true` ile yapıyor; ~:381 `form.reset()` select'i varsayılan seçili seçeneğe (yok → ilk öğe) döndürüyor.
+- **Kapsam (bu dilimin öteki kapsamından ayrı ve dar):** reset'ten sonra formun tüzel kişilik alanı sayfanın seçili kapsamına ayarlanır; düzenleme penceresi davranışı değişmez. Çözüm MOD-0186 İş A'daki düzeltmeyle aynı yaklaşımı izler (İş A teslim raporuna bakın).
+- **İzinli dosyalar (ek):** yukarıdaki `index.js` ve bu davranışı ölçen tek bir Web JS testi (vitest). Başka dosya bu ek kapsamında değişmez.
+- **Kabul:** yeni test düzeltmeyle yeşil, düzeltme geri alınınca kırmızı (sabotaj; sha256 önce = sonra). Canlı turda süzgeç GMG iken pencere GMG ile açılır.
+- **Not:** Bu ek, dilimin ana kapsamının ("paket 32.1") sahip kararıyla bilinçli genişletilmesidir; yalnız bu kusuru kapsar.
