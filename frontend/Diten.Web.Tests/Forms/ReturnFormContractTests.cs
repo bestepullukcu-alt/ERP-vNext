@@ -296,6 +296,26 @@ public sealed class ReturnFormContractTests
         Assert.Contains("not the remaining quantity", english["ReturnLinesHelp"]);
     }
 
+    // CT-T3 (DL-6 live tour 01): the create form wrote the eligibility rule twice. Pack r10 §35.3 keeps the eligibility
+    // note; the picker help says what the search matches (ShipmentRepository 3.5.0: shipment number and source document,
+    // never a customer name) and does not repeat the rule.
+    [Fact]
+    public void Create_form_states_the_eligibility_rule_once()
+    {
+        var form = Read($"{ViewDir}/_CreateEditOffcanvas.cshtml");
+        Assert.Equal(1, Count(form, "@Localizer[\"EligibilityNote\"]"));
+        Assert.Contains("aria-describedby=\"returnShipmentIdHelp\"", form);
+        Assert.Contains("<div id=\"returnShipmentIdHelp\" class=\"form-text\">@Localizer[\"ShipmentPickerHelp\"]</div>", form);
+        var english = Resx($"{ResxDir}/ReturnsIndex.en.resx");
+        Assert.Contains("source document", english["ShipmentPickerHelp"]);
+        Assert.DoesNotMatch("(?i)deliver|closed|customer name", english["ShipmentPickerHelp"]);
+        foreach (var language in Languages)
+        {
+            var values = Resx($"{ResxDir}/ReturnsIndex.{language}.resx");
+            Assert.NotEqual(values["EligibilityNote"], values["ShipmentPickerHelp"]);
+        }
+    }
+
     [Fact]
     public void L10n_bridge_exposes_every_module_key_once()
     {
