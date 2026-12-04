@@ -6,7 +6,7 @@ Artifact/ArtifactData aracı bu ortamda yok; kullanıcının verdiği claude.ai 
 
 ## Güncel odak
 
-- **Test:** SDK02 PLANNED; embedded composite scope formal01 UYGUN0kritik/0engel/5diğer182ddc651 commitinde korundu. AynıZIP6e4dbdc1…c21e27 ve önceden commitli HIGH01 ile geçmişsiz `/root/sdk02_embedding_scope_high_01` bağımsız son bakış başladı; formal bulgular verilmedi. Yeniowner/source16/native/normalgate/GO yok; Source15F1open/check1, slotunused/A2yok. Son ek code0/belge1. Kayıt: `docs/records/reviews/MOD-0230/REVIEW-REQUEST-PVG-SDK02-EMBEDDING-HIGH-01.md`.
+- **Test:** SDK02 PLANNED; embedded composite scope formalUYGUN0/0/5 ve geçmişsizHIGH KOŞULLU0/0/4. Root bütün açık ABI/config/dependencyIO/nochild/CRT/capture/postexportclose-terminal/provenance koşullarını kabul etti; exact plan02+ek01 için tek yeni conditionalmethod owner kararı hazır/bekleniyor. Source16/native/normalgate/GO yok; Source15F1open/check1, slotunused/A2yok. Son ek code0/belge4. Kayıt: `docs/records/audits/2026-12/pvg-acl-neg-r5-01/SDK-ACQUISITION-02-EMBEDDING-DECISION-READY-CT-01.md`.
 
 - **Belge:** S-86 üreticisinin gerçek require kapısı 0; normal v1.1 prompt kapısı keşif aracının CRLF/Git-LF kaynak hash farkını reddetti. Orijinal Git baytlarıyla dış kopyadan yeni keşif ve üretim araç-sürüm denetimi yapıldı, yöntem bağımsız UYGUN. v1.2 normal kapısı 0; ilk üretici teslimi statik incelemede reddedildi; R1 yalnız aynı PS1 düzeltmesidir. Kayıt: `docs/records/audits/2026-11/pvg-s86-dispatch-01/DOR-UPDATE-02.md`.
 

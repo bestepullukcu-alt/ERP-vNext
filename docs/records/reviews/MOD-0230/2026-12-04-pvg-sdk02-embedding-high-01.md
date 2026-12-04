@@ -1,0 +1,74 @@
+hedef: docs/roadmap/plans/pvg-sdk-acquisition-ownership-2026-12-04/PENDING-SOLUTION-02.md @ 58b05f9d8de196fff974691257e7aa25de368c019808541161ab99dd1db9414c; docs/roadmap/plans/pvg-sdk-acquisition-ownership-2026-12-04/DECISION-SCOPE-ADDENDUM-01.md @ 3d873644ab29a9164dd4123cdb81e3555821692958b3cda557f7e49f6932bf6f
+
+# MOD-0230 DL12 SDK02 — bağımsız composite kapsam son bakışı
+
+2026-12-04. İnceleyen Codex; agent ID /root/sdk02_embedding_scope_high_01. İstenen Codex HIGH/inherited; fiilî exact model ve effort unknown/unmeasured. Ajan kimliği görünür, backend seçimi ölçülmedi. Yazar /root/sdk02_pending_ownership_solution_01 ve Root değildir. Yalnız bu istek ve verilen ZIP kullanıldı. Canlı repo, önceki sohbet, peer/yazar görüşü veya web girdisi kullanılmadı; tarihsel raporlar iddia/provenance girdileridir.
+
+Sonuç: **KOŞULLU**. Tek somut, sonlu ve incelenebilir koşullu insan yöntem kararı vardır. Addendum:11,17–27, plan02'nin hazırlıkla sınırlı karar cümlesine açık öncelik getirir; teknik sınırları değiştirmez. İnsan aynı kapsamı bir kez kabul edebilir; yürütüm için açık statik güvenlik kanıtları, iki yeni exact-source incelemesi, registered gate/DoR, fresh identity, exact adoption, ayrı immutable Root GO ve actual tool acceptance gerekir. Bu görüş onay, freeze, dispatch, GO veya teknik yöntem başarısı değildir.
+
+## POLICY-REVIEW-START bulguları
+
+Sahip ve tarihler inceleyenin önerisidir; atanmış iş veya insan taahhüdü değildir. Açık diğer bulgular koşullu kapsam kararının görüşülmesini engellemez; ilgili yürütüm kapılarını kapatmaz. Plan02/addendum kısaltmaları ilk hedef satırına bağlıdır.
+
+F-1 | ORTA | plan02:32,42,44,48–54,90; EVIDENCE/SDK02-EMBEDDING-FEASIBILITY-01/CPYTHON-INITCONFIG-HEADER-31317.webbody.txt:L9–25,L123–242. Exact installed build/header/layout,18 ABI imzası ve seçili config/getpath/main/site/stdio eşliği açık. Etki: export/sürüm fotoğrafından güvenli by-value ABI veya genuine bağlam çıkarılamaz. Giderim: tam header/build provenance, Cdecl/struct-return/field-address/buffer-lifetime ve config/path0 argümanını before-freeze kaynakla bağla; actual ABI gözlemini yalnız sonraki tek izinli denemede yap. | açık | önerilen: ayrı SDK02 kaynak/kanıt yazarı; Root kapı sahibi | 2026-12-05
+F-2 | ORTA | plan02:36,40,54,58–74,78–80,90–92; addendum:23–24. Aynı app-mode CRT, quiescence/cache/buffer/fflush no-other-output, dependency/no-child/no-IO ve Add-Type AnalysisCache/startup closure kanıtları açık. Etki:18/9/7 direct liste transitif runtime güvenliği veya complete raw sağlamaz;8 yalnız explicit IO cap'tir. Giderim: sonlu dependency manifesti, statik callgraph/IO/lifecycle/partial-failure/noninherit/cap argümanını ilgili before-freeze/GO kapısında tamamla; bilinmeyeni host support sayma, ortam/policy bastırma; karşılanmayan koşul STOP, ek API/path/binary ayrı karar. | açık | önerilen: ayrı SDK02 kaynak/kanıt yazarı; Root kapı sahibi | 2026-12-05
+F-3 | ORTA | plan02:68–74,82–86; addendum:17,25,27. Candidate wire'dan sonra saved exporter fd kapanışı ve self-Kill olur; wire sonraki olayları kendi gözlemi olarak doğrulayamaz. Exact BCL/tool normal-terminal versus hardSTOP ve post-export cleanup bağı henüz yok. Etki: terminal-requested/payload0 yanlış dış başarı sayılabilir. Giderim: before-GO exact-source state/receipt tablosunda her close/restore dönüşünü ve normal terminali dış actual exit/EOF/zaman/raw ile bağla; sonraki close başarısını geçmiş wire alanına uydurma. Kaynak kontrol akışı ile dış terminal birlikte kanıtlamıyorsa UNKNOWN_STOP; nonzero kod korunur. Bu plan02:86'nın koşuludur, yeni terminal yöntemi izni değildir. | açık | önerilen: ayrı SDK02 kaynak yazarı ve Root dış-sonuç inceleyeni | 2026-12-05
+F-4 | DÜŞÜK | PACKAGE-INDEX.json:8–21; CURRENT-REPO-BUILD.json missing_original_refs_disclosed_not_fixed/excluded_without_equivalent; EVIDENCE/SDK02-EMBEDDING-FEASIBILITY-01/PRIMARY-MANIFEST-01.json origin_bytes_available/body_provenance; HISTORICAL-SOURCE15-REVIEW03.zip içindeki source/input manifestleri.14 allow-missing ve eski dış/önceki-versiyon girdileri ile primary/binary provenance sınırları var. Etki: packaging0 bütün modül/dispatch PASS veya eksiksiz tarihsel kaynak zinciri değildir. Giderim: sonraki exact paket için gerekli girdileri sağla, proof'taki unresolved envanteri ve provenance sınırlarını açık tut; eski missing test/bin yollarına tahminî eşlik üretme. Gerekli yeni input eksikse ilgili kapı geçmez. | açık | önerilen: Root paketleme/kayıt sahibi | 2026-12-05
+
+Kritik:0. Engelleyici:0. Diğer:4; üç orta, bir düşük; dördü açık. Bunlar mevcut taslağın sakladığı yürütüm koşullarıdır; tamamlanmış teknik kanıt sayılmaz.
+
+## Yetki ve ölçüm sırası
+
+Owner02:7–11 tek ikinci dosya edinimini, üç resmî URL/SHA512 ve900/960s/no-retry şartlarını verir; native/SDK execution izni vermez. Owner03:7–11 yalnız at-birth private Job, exact3 inherited stdio ve listelenmiş own-handle/Add-Type yolunu ekler. Bundan installed CPython/CRT duplicate/fflush veya değişmiş outer-code kabulü türetilemez. Plan02:7 ve addendum:19 bunu açık tutar. Güncel queue:59 SDK02 PLANNED'dır; source commit4725547… supplied paket beyanıdır, Git ile ölçülmedi.
+
+Addendum'ın açık sırası hazırlık → insanın tek koşullu yöntem grant'i → bütün statik güvenlik/teknik kapılar → tek izinli deneme → actual sonuç değerlendirmesidir. Aynı scope için ikinci insan sözü istememe, Root GO veya tool acceptance'ı kaldırmaz. Yeni API/path/binary, karşılanamayan koşul veya tool rejection yürütüme açılmaz; ret encoding/splitting/alternatif çağrıyla aşılmaz. Bu ayrım proposal seviyesinde yeterli ve exact-source/GO bağında uygulanabilirdir.
+
+İlk empirical denemeye izin vermek için aynı denemenin önceden başarılı olmasını istemek dairesel olur. Burada actual runtime/ABI/capture/finalize/EOF/deadline/exitcode ölçümleri yalnız o sonraki tek denemede yapılır; kaynakla statik güvenlik argümanı ve gözlem/STOP sözleşmesi önceden sabitlenir. Statik şartları umulan runtime başarısına bırakma izni yoktur. Gelecekteki adoption alanı tek başına teknik kanıt değildir.
+
+Direct sınır CPython18/CRT9/yeni caller kernel32 7'dir. PyStatus_Exception/IsExit ve fflush açık eklerdir. Supervisor'ın önceden izinli readonly token API'leri yeni genel native hak değildir. Own stdio duplicate process/Job DuplicateHandle izni vermez; peak8 bütün runtime handle toplamı değildir. Installed host runtime subject SDK'dan ayrılır; SDK binary/runtime/compiler/build/restore/harness/native subject veya ürün/E4/AC45 kabulü açılmaz.
+
+## F1, failure ownership ve lifetime
+
+Source15 C#136–149,211–248,298–310 ile tam START15:5–6,77–78,108–110,132–135 pending CreateProcess, korunmuş Job/attribute lifetime ve owner hard960 çiftini gösterir. UPDATE-ATTRIBUTE:150–162, JOB-LIMITS:131–137,206–210 ve object/process primary gövdeleri interrupted creation/son-handle association sırasını ayrıca garanti etmez. Orphan bulunduğu veya OS kusuru iddia edilmez.
+
+Yeni authored launcher child yaratmayıp aynı disposable process'te tek interpreter kullanırsa eski iki-process F1 bağına ihtiyaç kalmaz. Startup/Add-Type/DLL init/site/customization/import/extension/payload transitif no-child kanıtı gereklidir;18 exportta CreateProcess görünmemesi yeterli değildir. Source15 negatif/F1 açık kalır; topolojik kaldırma henüz uygulanmamıştır.
+
+Failed OUT sahiplenmeme, success-only state, borrowed _get_osfhandle değerine CloseHandle yapmama, failed rollback'te UNKNOWN_STOP ve pending reader/native/flush/finalize sırasında config/buffer/delegate/DLL bırakmama tutarlı failure ownership sınırlarıdır. Tek dedicated OS thread init→StringFlags→decref/error→FinalizeEx'i yürütür; controller/reader/guard Python API çağırmaz. Borrowed/new ref ayrımı açık, DLL host ölümüne kadar tutulur, unload/reinit yoktur. Finalize deadlock ve non-main GIL acquisition riski gerçek kalır; hard guard GIL/capture/Console lock'undan bağımsız olmalıdır. OS arızalarının tamamına mutlak gerçek zaman garantisi çıkarılmadı.
+
+## ABI, config, path0 ve genuine bağlam
+
+Exact3.13.17 header public status helper prototiplerini ve SetBytesArgv için Py_ssize_t argc'yi destekler. LLP64/pack8/GIL-enabled release varsayımlarındaki PyStatus32/PyPreConfig44/PyConfig448 aritmetiği installed ABI ölçümü değildir.18 imzanın tüm header/build/managed-return bağı ve setter'ın gerçek stable unmanaged field adresi before-freeze gerekir. ProductVersion/Py_Version/export adları binary-to-source/build seçeneklerini kanıtlamaz; rolling3.13.18 metni exact3.13.17 header yerine geçmez.
+
+Aynı mantıksal argv preinit/config'e verilir; bir parse/orig_argv, UTF8/-B ve init öncesi program_name/executable seçimi somuttur. Actual image PowerShell'dir; Python EXE çalıştırıldığı söylenmez. Owner PID/image/token/logon ve loaded DLL ayrıca bağlanır. configure_c_stdio=0 fd0 mode/buffering, install_signal_handlers=0 host signal handler değişimini önlemeyi amaçlar; bütün CLI global-state eşliği iddia edilmez. Preinit/getpath/site/stdio etkileri genuine bağlamda statik incelenmelidir.
+
+Path0 istisnası init/site sonrası ilk supervisor importundan önce yalnız safe_path ve isolated false iken bir kez empty prepend'dir. True bayraklar sıfırlanmaz; aynı empty zaten varsa CLI prepend olayı atlanmaz; tam before/after farkı kaydedilir. Sys.executable/argv/orig_argv/flags sonradan sahte değerle değiştirilmez. Registry/pyvenv/._pth/site bilinmeyeni yok sayılmıyor; eşlik/no-IO/no-child bilinmiyorsa STOP. -B genel IO kapatma değildir.
+
+## CRT, capture, cap ve değişmiş dış sonuç
+
+CRT fd, Win32 STD ve cached .NET Console aynı şey değildir. Seçili CRT app-state/extension ilişkisi, bütün writer/cache quiescence ve no-other-output olmadan complete raw/fflush(NULL) yoktur. _dup2 açık hedefi kapatır; _get_osfhandle borrowed/-2 olabilir; _setmode öncesi flush gerekir; pipe EOF ayrı _read==0 gözlemidir. Exact fflush semantiği ve seçili CRT implementasyon bağı açık before-freeze koşuludur.
+
+Saved2 + pipe4 + fd1/fd2 copies2 peak8 aritmetiği koşullu olarak tutarlı, steady6'dır. Reader owning FileStream/SafeHandle/ek duplicate açamaz. Her _dup/_dup2 ömründe clear+query ve geçici inheritable pencere boyunca no-child gerekir. Transient cap/partial failure hesabı sonraki kaynakta incelenir. Eski numeric STD restore edilmez; restore fd'nin güncel OS handle'ı kullanılır. Managed Console tekrar kullanma vaadi kaldırılmıştır.
+
+Normal finalize0/writer quiescence/flush → current-fd restore/writer copy closure → iki gerçek EOF/reader dönüşü → saved stdout short-write binary export → close/self-Kill sırası somuttur. Eksik raw/hash/retention/truncation/strictUTF8/restore/EOF/export veya pending iş olumlu sonuç vermez. Uygulanmış başarı iddia edilmez.
+
+Wire candidate'tır; kendi ölümünü gözlemez. Payload SystemExit0/finalize0 ile actual outer kod ayrıdır. Root actual tool stdout/stderr/hash/EOF, tek tam envelope/inner receipt, kaynak/GO pinleri, session/process-ended, değiştirilmemiş dış kod ve outer960 içi timeout/cancel/interrupt'sız terminali birlikte sağlamalıdır. Nonzero kod yalnız bütün koşullarla file-only değerlendirmeye açılır;0'a çevrilmez. Normal self-Kill ile hardSTOP ayrışmıyorsa UNKNOWN_STOP'tur. Export sonrası close için geçmiş receipt tek başına kanıt değildir; F-3 bu kontrol akışı/dış terminal bağını korur.
+
+## Bütünlük ve okuma sınırları
+
+Dış ZIP15297224 B/SHA2566e4dbdc1fe919fd155aaa52b238e72a705b48bd5f29f72c2d3dbcb7647c21e27,77 entry, CRC temiz. Hash ile tekilleştirilmiş24 archive'ın CRC'leri temiz; duplicate member yok.49 manifest adlı dosya okundu/parse edildi; altı SHA256 manifestindeki905 satır eşleşti. JSON declared file/hash satırları yerel/alias/dış-tarihsel diye ayrıca ayrıldı. Eski Source05 manifestindeki files_before değerleri current member hash'i değildir;5 önceki-versiyon farkı corruption olarak yanlış sayılmadı, kanıtlanamayan tarihsel referans olarak kaydedildi. Tam envanter proof'tadır.
+
+ORIGINAL-INPUT-MAPPING44/44 byte/hash eş. Canonical/EVIDENCE hedef aliasları ve current-tool-base hedefleri eş. Addendum proof permission_delta canonical hash'i yeniden üretildi. Tool base8986231 B/SHA25639bf6638bed290269b6f5a67e853a58e95ca3c2619fbc94909d4f2be9b564097,224 dosya+manifest; historical ZIP11606274 B/SHA256a9c32d931eecfda1c92654f059de83e07f8a095cb6d6d3270e86362513af3a9d. Build exit0/commit4725547db13dd5cfce83b8806efeea7b81db6828 supplied kayıttır, yeniden çalıştırılmadı.
+
+Tool base14 allow-missing; generated bin, eski WP ve test isimleri/eksik tarihsel test kökü içerir. Current dizin/test adlarını extra eklemek bütün içeriklerin seçildiğini kanıtlamaz. Directory/test selection/binary metadata sınırları korunur; packaging0 whole-module/dispatch PASS değildir.
+
+İki hedefin bütün metni ve iki proof JSON'unun bütün baytları okundu/parse edildi; substantive alanlar ve hash listeleri değerlendirildi. Plan01/witness raporları tam, owner02/03/method03/POLICY tam; ilgili kart/SOP ve domain/pack dilimi seçili okundu.10 primary body'nin L0…Lson kesintisizliği makineyle doğrulandı; bu tüm corpus/callgraph semantik incelemesi değildir. Header ve üç CRT gövdesi tam; diğer config/CRT/StringFlags/finalize/F1/loader/termination gövdeleri proof'taki seçili aralıklarla incelendi. START15 tam, C#/supervisor seçili; payload/source07 bütünü semantik denetlenmedi, önceki AST/literal iddiası yeniden ölçülmedi.
+
+11 PE kaydı supplied JSON metadata'sıdır; kurulu binary baytları yoktur, yükleme yapılmadı. Yeni primary'ler numbered tool-extracted UTF8, original HTTP entity/rawHTML/status değildir; exact binary/source eşliği yoktur. Failed fetch/query/body/pagination/time sınırları korunur.1.1MB transcript hash kontrolü tam semantik transcript okuması değildir. Uzun bazı çıktı dökümlerinde truncation/ilk konsol encoding hatası yaşandı; hedefler UTF8 ile baştan tam geri okundu, manifest JSON'ları bütünüyle parse edildi; diğer selected-read sınırları proof'ta dürüstçe yazıldı.
+
+Yalnız archive/file/hash/JSON/text ve reviewer-owned rapor yazımı yapıldı. Prepared C#/PS/Python/payload/selector/guard execution/import, compiler/Add-Type/assembly/CPython/native/Job/token/DNS/HTTP/SDK/Git/gate/probe ve alt ajan yok. Canlı repo/kuyruk/adoption/onay/GO değişmedi. Bu composite scope için machine PROMPT review kaydı üretilmedi.
+
+## Nihai hüküm
+
+**KOŞULLU — yalnız composite yöntem kapsamı.** Tek karar ve statik güvenlik/gelecekteki actual ölçüm ayrımı yeterlidir. Koşullar kanıtlanamazsa yöntem açılmaz; açık owner grant'i henüz yoktur. Yeni source16/probe/fixture, ek slot/retry, SDK subject/compiler/build/restore/harness/native fixture, ürün/runtime/E4/AC45 veya bütün modül kabulü çıkmaz. Source15 negatif; V/F2, üç ret guardı,0pair/0stage ve preservation/no-retry sınırları korunur.
+
+Makine bütünlük sayımı: {"local-match": 534, "sha256_manifest_rows": 905, "unresolved-external-reference": 69, "basename-and-hash-content-alias": 26, "historical-before-version-not-current-member": 5}.
