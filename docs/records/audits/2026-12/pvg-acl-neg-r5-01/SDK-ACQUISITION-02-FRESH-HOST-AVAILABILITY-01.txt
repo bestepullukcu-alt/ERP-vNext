@@ -1,0 +1,8 @@
+Context=official exec_command require_escalated; passive existing-module/assembly inventory only
+PowerShellVersion=7.6.9
+CLRVersion=10.0.14
+PSHome=C:\Program Files\WindowsApps\OpenAI.CodexPrimaryRuntime.v26-1203-760-0_26.1203.760.0_x64__3k8sg7r9htsxt\dependencies\native\powershell
+LanguageMode=FullLanguage
+UtilityModulesAlreadyLoaded=0
+UtilityAssemblyAlreadyLoaded=True
+NoAddTypeOrNewModuleImportOrAssemblyLoadOrPreparedSourceOrNativeApiOrSDKExecution=True
