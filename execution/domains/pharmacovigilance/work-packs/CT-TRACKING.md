@@ -6,7 +6,7 @@ Artifact/ArtifactData aracı bu ortamda yok; kullanıcının verdiği claude.ai 
 
 ## Güncel odak
 
-- **Test:** SDK destek WP REWORK: ilk metadata DNS hatası/exit98, SDK edinilmedi. Bağımsız STOP ve korunma incelemesi UYGUN (0 kritik/0 engelleyici/1 köken sınırlılığı),119 dosya eş/84 eksik yol değişmedi. R5 V/F2 engeli sürer. Kayıt: `docs/records/audits/2026-12/pvg-acl-neg-r5-01/SDK-ACQUISITION-RESULT-CT-DISPOSITION-01.md`.
+- **Test:** SDK01 DNS STOP/REWORK ve korunma UYGUN. Sahip ikinci-tek-deneme kapsamını onayladı; ayrı SDK02 PLANNED, kaynak/inceleme/normal gate/DoR/Root GO hazırlanıyor. A2/DNS/edinim/SDK yürütümü yok; R5 V/F2 engeli sürer. Kayıt: `docs/records/audits/2026-12/pvg-acl-neg-r5-01/SDK-RETRY-OWNER-APPROVAL-02.md`.
 
 - **Belge:** S-86 üreticisinin gerçek require kapısı 0; normal v1.1 prompt kapısı keşif aracının CRLF/Git-LF kaynak hash farkını reddetti. Orijinal Git baytlarıyla dış kopyadan yeni keşif ve üretim araç-sürüm denetimi yapıldı, yöntem bağımsız UYGUN. v1.2 normal kapısı 0; ilk üretici teslimi statik incelemede reddedildi; R1 yalnız aynı PS1 düzeltmesidir. Kayıt: `docs/records/audits/2026-11/pvg-s86-dispatch-01/DOR-UPDATE-02.md`.
 
@@ -43,7 +43,7 @@ Bu özet alt işlerin durumunu sayar; tüm dilimlerin kabul edildiği veya opera
 
 **Güncel doğrulama engeli:** Altı eski ACCEPTED satırı silinmedi; güncel paket-onay zinciriyle denetimleri altı hata veriyor. Yeni kabul veya kuyruk PASS iddiası yok.
 
-`ACCEPTED`:6, `BLOCKED`:1, `DISCOVERED`:10, `INSPECTED`:1, `INSPECTION_REQUIRED`:4, `INTEGRATED`:19, `IN_PROGRESS`:3, `REWORK`:11, `SUPERSEDED`:2. Toplam **57**; SDK destekREWORK1/SDKverified0. R5IN_PROGRESS ve altı eski kabul sürüm bağı kusuru korunur; kuyrukPASS veya yeniACCEPTED yok.
+`ACCEPTED`:6, `BLOCKED`:1, `DISCOVERED`:10, `INSPECTED`:1, `INSPECTION_REQUIRED`:4, `INTEGRATED`:19, `IN_PROGRESS`:3, `PLANNED`:1, `REWORK`:11, `SUPERSEDED`:2. Toplam **58**; SDK destekREWORK1/PLANNED1/SDKverified0. R5IN_PROGRESS ve altı eski kabul sürüm bağı kusuru korunur; kuyrukPASS veya yeniACCEPTED yok.
 
 ## Şimdi ve sırada
 
@@ -102,7 +102,7 @@ Aşağıdaki eski H51/önceki prompt ölçümleri tarihî E2 kayıtlarıdır; bu
 
 ## Karar bekleyenler
 
-- [ ] **Karar: SDK için ikinci tek deneme kapsamı** — bağımsız UYGUN/CT benimsedi; sahibi bekliyor (2026-12-04,0gün). İlk alan korunur, yalnız yeni sdk-repair-8.0.428-02 önerilir. Aynı resmi sürüm ve sınırlar; somut araç bağlamı için yeni sahip kararı gerekir. Plan: `docs/roadmap/plans/pvg-sdk-acquisition-retry-2026-12-04/PROPOSAL-01.md`. Yeni WP/GO/A2 yok.
+- [x] **Karar: SDK için ikinci tek deneme kapsamı** — sahibi2026-12-04 bu sohbette onayladı. Ayrı WP02 PLANNED; full exact kaynak/inceleme/normal gate/Root GO ve actual tool acceptance beklenir. Kayıt: `docs/records/audits/2026-12/pvg-acl-neg-r5-01/SDK-RETRY-OWNER-APPROVAL-02.md`.
 
 - [ ] **Karar: operasyonel runtime için açık sahip onayları listesi (RBAC, FieldSecurity, AuditEvent, WorkflowTransitionGate, EvidenceLin…** — `PVG-M1-03` · `INSPECTION_REQUIRED`
   - Kapsam/kuyruk kaydı: MOD-0230 Case Intake & Triage — operasyonel runtime için açık sahip onayları listesi (RBAC, FieldSecurity, AuditEvent, WorkflowTransitionGate, EvidenceLink, TraceBundle, Retention/LegalHold); onay değildir
