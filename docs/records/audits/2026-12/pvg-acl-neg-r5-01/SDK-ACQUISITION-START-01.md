@@ -1,0 +1,9 @@
+# Karar: SDK edinimi — Root START GO, platform kabulü şartıyla
+
+2026-12-04 Asia/Baku. İşçi aynı kanonik /root/pvg_sdk_acquire_operator_01 saltokunur PREFLIGHT_OK raporladı: tam prompt/annex132/mandatory9/07source/11payload/GO8472-ac133/owner/proposal/13receipt/source9/oldtool9/compile3 eş; W/e00 ve R/1e18 clean/commonrepo, Aabsent/Vcanonical/nonreparse,158671708160B free. Toplucheck1.338s/08:38:56UTC işçi ölçümüdür; Root yeniden ölçüm veya actual SDK çalışması gibi sunmaz. RaporyerelJSON'da kaydedildi.
+
+Normal02 gerçek0+canonicalintegrity03 gerçek0, iki fullUYGUN05/Rootadoption/DoR ve ayrı ACQUISITION_ONLY_GO@1e18 geçerlidir. Root şimdi supportWP'yi guard sonrası IN_PROGRESS yapıp exactSTART11 hücresinin tek dispatch'ine START GO verir. Bu kayıt henüz toolcellin çalıştığı veya platform güvenlik kabulü olduğu iddiası değildir. SDK başlatması yok: yalnız mevcut Python host acquisition programı officialSDK ZIP/file verification yapar; SDK --version/build/test/nativeJobIPC/runtime/measurement hâlâ yok.
+
+İşçi exact fullGOJSON8472/SHAac133ae1175ad51c18f958ccd71ad2ce8c4ac79e3ae48953a81e9bb9550fac54 ve actualtoolSTART11 source11329/SHA8779c28ee6464f6810c9562a61d23d224807c3d5ae3a16904317a03c086f30b7 dışpininidoğrular. Full07 readable executable source ve kısa11cell otomatiksecurityreview'a açık kalır; exactform unknown/ret STOP, gizliencoding/chunk yok. Kabulden sonra tekçağrı, poll-only<=45s/retainedcreator960souter/Python900s ve bütünbyte/ZIP/closure/eşlik/preservationcaps aynı. TekfailureSTOP/retry0/cleanup0; partialkorunur, eksikreport/close successsayılmaz. Global/controlchildSDKenvkarıştırılmaz.
+
+Root yalnız paket/kayıt/ölçüm/kapıyönetir, işçi gerçektekedInimi yapar. İlkactualtooloutcome ayrıactualreceiptte kaydedilecek. Geçerli çift0/stage0/VOPEN/3guard/AC45-E4 yükümlülükleri korunur. R5satırıveSourceW/OldSDK/B/history değişmez. Push/PR/mainbranchwrite yok.
