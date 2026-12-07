@@ -1,0 +1,59 @@
+---
+status: kayıt — sahip kararları alındı (Beste, 2026-12-07); bu belge yeni karar vermez, alınmış kararları kayda geçirir
+decided: 2026-12-07
+module: MOD-0155, MOD-0168, MOD-0149
+work_packages: MOD-0155-FU09 (Visit Mobile Contract Alignment), MOD-0168-FU01 (Pre-Order Mobile Hardening), MOD-0149-FU01 (CRM Mobile API Envelope and Account Version) — üçü de yazılacak taslak paket
+decision_ids: K-FC-1…K-FC-17 (kapalı, birinci tur) — hepsi 2026-12-07
+---
+
+# CRM mobil backend Faz C — sahip kararları (2026-12-07)
+
+> **Karar sahibi:** commercial-suite sahibi (Beste, K2). Sahip kararı koordinatör (CT) üzerinden iletildi: "hepsi önerin
+> gibi" (2026-12-07).
+> **Sınır:** Bu kayıt push, PR, birleştirme, kod ya da dağıtım izni değildir. Her paket ayrı bağımsız inceleme (CT-APR-02)
+> ve ayrı `ready-for-dev` onayı ister.
+
+## Kaynak
+
+- Mobil Backend İş Planı — CRM, Faz C (14 küçük CRM işi); Cihan'ın "Mobil Backend Beklentileri" belgesi repoda değildir,
+  maddeler planın Faz C satırlarından ve mobil cevap belgelerinden alındı (PR #508,
+  `execution/domains/commercial-suite/work-packs/mobile/2026-12-07-mobile-backend-answers/`).
+- Salt-okunur Faz C araştırması, `origin/main` 108e6137e. Kimlik ön kontrolü (`verify_module_id.py --check-id`) üç
+  kimlik için de çıkış 0; kimlikler hiçbir ref'te kullanılmıyor (MOD-0168-FU01 yalnız eski bir tasarım notunda ad olarak
+  geçiyor, K-FC-17).
+- CT'nin kendi teyidi (dört iddia): `PreOrderQueryHandlers.cs:197` eczane geçmişi kendi siparişinde bile 404;
+  `ConfirmPlannedVisitHandler` tarih denetimi yok; `VisitExecutionCommandHandlers.cs:138`, `:169` konum ve başlangıç
+  fotoğrafı kuralları türe bakmıyor; `PlannedVisitModels.cs:30` liste satırı `CampaignId` döndürüyor.
+
+## Birinci tur — Faz C kapsamı (2026-12-07, Beste: on yedi sorunun hepsinde öneri)
+
+| Kimlik | Soru | Karar |
+|---|---|---|
+| K-FC-1 | Paketleme | Üç paket, sahip modül başına bir: **MOD-0155-FU09** (uzaktan ziyarette konum A20-9 ve başlangıç fotoğrafı muafiyeti §5-5; geçmiş ziyarette onay 409 §5-12; planlı ziyaret liste satırına `workStatus` / `reportDeadline` A05-2.6; rapor listesinde tarih ve sayfa P-4; rakip listesi P-3; referans seti doğrulaması §5-9; bildirim ayarında adres maskeleme W5-1), **MOD-0168-FU01** (seçici uçları A05-2.3; eczane geçmişi A05-2.3b; tekrar anahtarı W6-1; geri çekme W6-5), **MOD-0149-FU01** (hesap güncellemesi yeni sürümü döner; CRM 403 zarfı G8). Her biri ayrı bağımsız inceleme ve ayrı `ready-for-dev` onayı alır. İlk yazılacak paket MOD-0155-FU09 |
+| K-FC-2 | Uzaktan başlatma kötüye kullanımı (A20-9) | Konum ve başlangıç fotoğrafı muafiyeti yalnız planlı ziyaretin türü uzaktan / telefon / dijital detaylama ise geçer. Sahada (`field-visit`) planlanmış ziyaret uzaktan başlatılırsa 409 (yeni kod). Konum durumuna yeni kapalı değer `remote` eklenir ve mobile bildirilir |
+| K-FC-3 | Uzaktan ziyarette cihaz işaretleri | Kaydedilmeye devam eder; ret sebebi olmaz (bugünkü gibi) |
+| K-FC-4 | §5-12 kuralı | İptaldeki kuralın aynısı: planlanan gün bugünden (UTC) önceyse onay 409 `visit_confirm_past_day`. UTC "bugün" konusu Faz G'de değişir |
+| K-FC-5 | A05-2.6 kapsamı | Yalnız `GET api/crm/planned-visits` liste satırı; rapor listesi ve ayrıntısı şimdi değil |
+| K-FC-6 | P-4 varsayılanları | `from` / `to` (`ExecutedAt`, `yyyy-MM-dd`) ve `page` / `pageSize` isteğe bağlı. Parametre yoksa bugünkü tam liste döner (geriye uyum); `pageSize` en çok 100 |
+| K-FC-7 | P-3 yorumu | CRM `competitor-usage` ucunda liste boşsa seçili dönemde raporlarda görülen rakipler döner (en çok 100); her satıra ad ve firma MDM'den eklenir. 50'yi aşan tekil okuma için MDM toplu okuması gerekirse MDM sahibine sorulur (XMC-001). Küçük hücre (<5) kuralı korunur |
+| K-FC-8 | A05-2.3 seçici süzme | Eczane: temsilcinin bölge atamalarındaki kurumlar (`scope=mine` deseni). Depo: eczanenin bağlı distribütörleri (K-W13); bağ yoksa tür süzgeci. Ürün: aktif SKU, temsilciye göre süzme yok |
+| K-FC-9 | A05-2.3b geçmiş satırları | `read-all` sahibi ve onaycı dışında geçmiş satırlar da `Sees` kuralıyla (kendisi + ekibi) süzülür; başka temsilcilerin siparişleri görünmez |
+| K-FC-10 | W6-1 tekrar anahtarı | `Idempotency-Key` başlığı isteğe bağlı; kapsam kiracı + kullanıcı + uç; anahtar sipariş kaydında tekil indeksle tutulur. Aynı anahtar + aynı gövde → ilk sonuç; aynı anahtar + farklı gövde → 422 (yeni kod) |
+| K-FC-11 | W6-5 geri çekme | Yalnız siparişin sahibi, mevcut `commercial.pre-orders.submit` izniyle (yeni anahtar yok). Temsilci rolüne Platform `platform.workflow.tasks.cancel` hibesi (RBAC, kod değil; canlıda kiracı yöneticisi uygular). E-posta onay bağlantısı geçersiz kılınır; imza "değişiklik iste" ile aynı biçimde silinir. Denetimli yeni komut (AUD-001) |
+| K-FC-12 | §5-9 geçiş | Referans seti yayımlanmamışken bugünkü serbest metin kabul edilir; yayımlanınca bilinmeyen kod 400. Setin yayımı Faz F'de veri sahibi + MOD-0048 işi; mobilden değer listesi beklenir |
+| K-FC-13 | W5-1 maske biçimi | Alan adı korunur, yerel kısım gizlenir: `***@alan.com`. Adres yoksa `null` (bugünkü anlam). Maske `crm.visit-notifications.settings.manage` olmayana uygulanır |
+| K-FC-14 | Hesap güncelleme yanıtı | `{ accountId, version }` |
+| K-FC-15 | G8 403 zarfı | CRM-yerel `IAuthorizationMiddlewareResultHandler`, yalnız 403; gövde CRM'in mevcut biçimiyle `[mesaj, "permission_denied"]`. 401 kapsam dışı; Gateway'in kendi 403'ü kapsam dışı. FU08 sağlayıcı uçlarının 403'ü durum koduyla okunur, FU08 paketine not düşülür |
+| K-FC-16 | Birleşme sırası | Faz C dalları FU08 ve FU06'dan sonra birleşir (ortak denetim defteri `tests/architecture/audit-ledger/Diten.CrmService.md` ve CRM borç sayısı `AuditTrailStandardTests.cs:65`); aksi halde defter satırları elle birleştirilir |
+| K-FC-17 | MOD-0168-FU01 adı | `DESIGN-GAP-W6-2026-10-19.md:110`'daki eski kullanım; ad yeniden kullanılır, pakete "eski etiket kullanılmadı, yerini ana paket aldı" notu düşülür |
+
+## Faz C dışında tutulan bulgu
+
+Planlı ziyaret liste satırı temsilciye `CampaignId` döndürüyor (`PlannedVisitModels.cs:30`). "Temsilci kampanya ve oynatma
+görmez" mimari kapısına aykırı görünüyor; FU08 bu alanı yasak sayıyor. Karar: Faz C paketlerine alınmaz, ayrı küçük iş
+olarak ele alınır (gizlemenin sunucuda mı, yalnız temsilci rolü için mi olacağı o işte sahibe sorulur).
+
+## Sahiplik notları
+
+- G8'in MOD-0149'a yerleşmesi commercial-suite sahibinin onayıdır (K-FC-1, K-FC-15).
+- Rakip okuma (MDM) ve `platform.workflow.tasks.cancel` hibesi Platform RBAC / MDM sahibinin bilgisine sunulur.
