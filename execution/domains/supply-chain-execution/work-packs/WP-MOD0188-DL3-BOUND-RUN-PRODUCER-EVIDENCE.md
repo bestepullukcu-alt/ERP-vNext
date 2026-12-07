@@ -1,6 +1,6 @@
 # WP-MOD0188-DL3 — Talep planlama DL-3: bağlı koşu (bound-run 1.0.0) üretici kanıtları, Q-5 / Q-6 / Q-7, MOD-0190 okuma kanıtı
 
-Tarih: 2026-12-03 · Veren: CT (WMS CT oturumu, merkez / Beste adına) · Durum: **TASLAK — §4 Karar 1–4 kararlandı (QQ-1…QQ-4, 2026-12-03); kod kuyruğunda sırası LL-4'e bağlı**
+Tarih: 2026-12-03 · Veren: CT (WMS CT oturumu, merkez / Beste adına) · Durum: **TASLAK — §4 Karar 1–4 kararlandı (QQ-1…QQ-4, 2026-12-03); Karar 5–8 açık (sahip); K-3 açık (LL-4: MOD-0191 DL-2 CT kabulü teyidi + CT brifi); kapılar 2026-12-07'de `origin/main` @ `fa6b5d517` üzerinde yeniden ölçüldü (§0 güncelleme)**
 
 - **Modül:** MOD-0188 Demand Planning (supply-chain-execution), kiracı modülü, MVP-4, sahip Beste (paket künyesi `owner`).
 - **Servis:** `Diten.PlanningService`, port **5068** — `AGENTS.md` §3 tablosu satır 82 (`origin/main` @ `9ecce653c`, ölçüldü); geçici
@@ -37,6 +37,24 @@ Bu belge kod, commit, push, PR ya da dağıtım izni değildir.
 ## 0. Başlama kapıları (fail-closed — biri tutmazsa kod yok)
 
 Ölçüm tabanı: `origin/main` `9ecce653c` (2026-12-03). Satır numaraları bu commit'tendir; dilim başında yeniden ölçülür.
+
+**Güncelleme 2026-12-07 (CT, `origin/main` @ `fa6b5d517`, 2026-12-04 15:02 +0300; salt-okunur `git show` / `git diff`):**
+
+| Kapı | Ölçüm (komut → sonuç) | Durum |
+|---|---|---|
+| K-1 | `git show fa6b5d517:<paket> \| tr -d '\r' \| sha256sum` → `5619413d…5e4` (r4); `approvals.tsv`'de bu yolun son satırı **123** (`5619413d…`, `approve`, HIGH; önceki satır 104 eski baytlara bağlı). Bu CT çalışma ağacında paket hâlâ r5e `c72ac6e0…`, onay satırı yok (QQ-1: r5e onay satırı olmadan `main`'e girmez). Not: bu çalışma ağacının `approvals.tsv`'sinde satır 123 **yok** (yalnız satır 104) — CT zinciri bu dosyada `main`'in gerisinde; dal `origin/main`'den açılacağı için K-1'i etkilemez | **tutar** (r4) |
+| K-2 | QQ-1 (r4) ve QQ-2 (`origin/main`'den kısa dal) kararlandı — `docs/records/decisions/2026-12/ct-owner-decisions-2026-12-03-12.md`; kayıt yalnız CT zincirinde, `main`'de değil (`main`'e taşınması CT kayıt işi) | **tutar** |
+| K-3 | LL-4 kaydı (`ct-owner-decisions-2026-12-03-07.md`) artık `main`'de; BB-7 (`-02-05`), DD-6 (`-02-07`) de `main`'de. LL-4 ön koşulları: hat birleştirmesi bitti (RR-2, `ct-owner-decisions-2026-12-04-01.md`, taban `9b57823f9`); MOD-0182 DL-4 FIX-01 birleşti ve canlı turu yazıldı (SS-9 `ddf17b87a`; `8ded6cb23`); MOD-0186 DL-6 CT kabulü (WP-0184-DL3 durum satırı, K-2). Sıradaki halka **MOD-0191 DL-2**: kod teslim edildi (`8c3717457`, `4eb67cd8d`); CT kabul kaydı DL-2 dalında görüldü (`50f3a9c20`, 2026-12-07, KABUL — KOŞULLU), CT teyidi ve "DL-3 başlar" brifi yok. Ayrıca Beste 2026-12-04'te MOD-0184 DL-3'ü "sıradaki kod işi" dedi (WP-0184-DL3 S-1); iki DL-3'ün sırası CT brifinde yazılır | **açık** |
+| K-4 | `git diff --stat 9ecce653c fa6b5d517 -- services/Diten.PlanningService gateway/Diten.ApiGateway/ocelot.json` → **boş**; aynı aralıkta `services/Diten.PlanningService/contracts` ve `docs/analysis/contracts/demand.openapi.yaml` de boş. §1 ve §2'deki bütün satır atıfları `fa6b5d517`'de geçerli; `ocelot.json:3-17` demand rotaları aynı (→ `localhost:5068`) | **tutar** |
+| K-5 | QQ-3: sayım geliştiricinin kendi test veritabanında; paylaşılan veriyle sayım canlı turda. Kayıt yeri §4 Karar 6'ya bağlı (açık) — sayım koşulabilir, kaydın yolu kararla kesinleşir | **tutar** (yer: Karar 6) |
+| K-6 | `AGENTS.md:82` Planning Service **5068** (`fa6b5d517`); Mongo test korumaları yerinde: `HistoryImportMongoIntegrationTests.cs:16` (değişken yoksa atla), `:59` (port 31994–39994, `rs-mod0188`); `AcceptedDemandHistoryMongoIntegrationTests.cs:31` (PlanningService farkı boş olduğundan aynı) | **tutar** |
+| K-7 | Dilim başı taban koşusu geliştiricinin ilk adımıdır; CT ölçemez | dilim başında |
+| K-8 | Paket r4 baytları `fa6b5d517`'de aynı (K-1) → satır numaraları geçerli; örnek: 44 DL-3 satırı, 212 `demand.plans.consume`, 303 r3/r4 AC başlığı, 315 ortak kanıt bölüşümü. Sözleşme `WP-MOD0189-BOUND-RUN-CONTRACT.md` `main`'de | **tutar** |
+
+Sonuç: K-1, K-2, K-4, K-5, K-6, K-8 tutar; **K-3 açık**; §4 Karar 5–8 açık. Bu nedenle durum **TASLAK** kalır; "hazır" yalnız Karar 5–8
+sahipçe kapanınca ve K-3 CT brifiyle açılınca yazılır. Dal (QQ-2): CT önerisi `feature/sce/mod-0188-dl3-bound-run-producer`, taban CT'nin
+"DL-3 başlar" dediği gündeki `origin/main` (bugün `fa6b5d517`); doğrulama `git merge-base --is-ancestor 8114a4392 HEAD` (r4 onay satırının PR #465
+birleştirmesi) çıkış 0.
 
 1. **K-1 — Bağlayıcı paket sürümü: dal HEAD'indeki paket sha'sı = `approvals.tsv`'de bu yolun son satırının 2. sütunu, 3. sütun `approve`.**
    Ölçüm: `git show HEAD:execution/domains/supply-chain-execution/module-packs/MOD-0188-demand-planning.md | tr -d '\r' | sha256sum` ve
@@ -167,7 +185,7 @@ canlı okuyucu — §4 Karar 4 aksini demedikçe); rol / izin şablonu ataması;
 DL-3 üretici tarafını **bağ okuyucu seam'i ile** kanıtlar (bağı test ikizi verir, kalıcı bağ gerekmez). Seam kanıtları: **AC-D30, AC-D31,
 AC-D34, AC-D36, AC-D37**. Bunlar yeşil olmadan MOD-0189 DL-2 başlamaz (MOD-0189 r4 §18 satır 306; AA-2). MOD-0189'un yarısı AC-BR18'dir.
 
-## 4. Kararlar (1–4 KARARLANDI — Beste 2026-12-03, `ct-owner-decisions-2026-12-03-12.md` QQ-1…QQ-4; 5–8 CT önerisiyle açık)
+## 4. Kararlar (1–4 KARARLANDI — Beste 2026-12-03, `ct-owner-decisions-2026-12-03-12.md` QQ-1…QQ-4; 5–8 CT önerisiyle açık — 2026-12-07'de sahibe soruldu, karar gelene dek TBD)
 
 1. **Bağlayıcı paket sürümü — KARARLANDI (QQ-1): kod r4 ile başlar; r5e onay satırı DL-3 kabul / PR turunda.** r4 (`5619413d…`, satır 123, `main`'de) onaylı; r5e (`c72ac6e0…`) onaysız ve yalnız bu worktree'de; BB-7
    "r5, DL-3 ile aynı onay turunda". Seçenekler:
