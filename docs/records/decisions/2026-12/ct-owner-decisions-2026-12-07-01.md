@@ -23,3 +23,9 @@
 | CCC-13 | Hasar Talebi hasar yeri | **Talep satırları eklenir (paket revizyonu):** ürün / paket, hasarlı adet, kısa açıklama. Sözleşme ve servis değişir; CCC-1 istisnasına girmez, paket revizyonu + bağımsız inceleme + onay satırı ister. Seçici (WP-0187-PICK-01) ve BRD işinden sonra. |
 | CCC-14 | MOD-0033-FU04 onay satırı | **Push + PR açılır** (dal `docs/ct/mod-0033-fu04-row-01`, önce origin/main alınır; Ali merge commit ile birleştirir). |
 | CCC-15 | WP-0187-PICK-01 açık soruları | S-1: dal **MVP-1 hattından** açılır, derleme ayrı detached çalışma kopyasında (BBB-8 emsali). S-2: **beş durum için ayrı `queryShipments` çağrısı** kabul, İadeler yolu izlenir. S-4: **liste süzgecindeki sevkiyat UUID kutusu da seçiciye** çevrilir (aynı iş). S-7: kullanılmayan eski anahtarlar (`ShipmentIdHelp`, `Resolve`, `ResolveFirst`) **silinir** (7 dil). S-5 (seçici satırında müşteri adı, XMC-001) **açık**. |
+| CCC-16 | WP-0187-PICK-01 S-5 | **Seçici satırında müşteri adı görünür;** XMC-001 onayı: İadeler'in ad okuma parçası (`ReturnNames`) paylaşılır, davranışı değişmez. |
+| CCC-17 | PM-LIVE-02 ikinci onaycı | Ürün kayıtlarını Work Center'da **Beste'nin belirlediği ikinci kullanıcı hesabı** onaylar (hesap adı sohbette; kayda e-posta yazılmaz). |
+| CCC-18 | MVP-1 hattı → main zamanlaması | **Şimdi;** açık canlı turlar (MOD-0180 DL-5, MOD-0175 Q5-03, MOD-0177-FU01 kısmi) PR açıklamasında açık yazılır. Push/PR ayrıca sorulur. |
+| CCC-19 | Hat PR'ı append-only kırmızısı | **Kırmızı kabul edilmez, çözülür.** (Yol CT önerisi olarak ayrıca sunulur; koruma gevşetilmez.) |
+| CCC-20 | Onay satırı olmayan MOD-0175 Q5-03 ve MOD-0176 D-28 | **Karar kaydı yeter** (BBB-7 emsali); dayanak kayıtlar hat PR'ından önce belge PR'ıyla main'e girer. |
+| CCC-21 | TENANT-SECRET-VAULT 1.0.0 DRAFT | **Hat PR'ından önce dondurulur** (CT). |
