@@ -46,20 +46,29 @@ public sealed class OwnedMongoDirectoryCleanupTests : IDisposable
     }
 
     [Fact]
-    public async Task DeleteWithRetry_d_SucceedsOnceTheLockIsReleased()
+    public void DeleteWithRetry_d_SucceedsOnceTheLockIsReleased()
     {
         var locked = Make("mod0191-mongo-locked", Now);
         var holder = new FileStream(Path.Combine(locked, "mongod.lock"), FileMode.Create, FileAccess.ReadWrite, FileShare.None);
-        var release = Task.Run(async () =>
+        // A dedicated thread, not the thread pool: the full Read run keeps the pool busy, and the release must come
+        // ~300 ms in, well inside the 10 x 200 ms retry window.
+        var release = new Thread(() =>
         {
-            await Task.Delay(300);
-            await holder.DisposeAsync();
-        });
+            Thread.Sleep(300);
+            holder.Dispose();
+        }) { IsBackground = true };
         var error = new StringWriter();
+        try
+        {
+            release.Start();
+            OwnedMongoDirectories.DeleteWithRetry(locked, attempts: 10, TimeSpan.FromMilliseconds(200), error);
+        }
+        finally
+        {
+            release.Join();
+            holder.Dispose();
+        }
 
-        OwnedMongoDirectories.DeleteWithRetry(locked, attempts: 10, TimeSpan.FromMilliseconds(200), error);
-
-        await release;
         Assert.False(Directory.Exists(locked));
         Assert.Equal(string.Empty, error.ToString());
     }
