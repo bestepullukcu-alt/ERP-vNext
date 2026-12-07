@@ -30,3 +30,6 @@
 | CCC-20 | Onay satırı olmayan MOD-0175 Q5-03 ve MOD-0176 D-28 | **Karar kaydı yeter** (BBB-7 emsali); dayanak kayıtlar hat PR'ından önce belge PR'ıyla main'e girer. |
 | CCC-21 | TENANT-SECRET-VAULT 1.0.0 DRAFT | **Hat PR'ından önce dondurulur** (CT). |
 | CCC-22 | Append-only kırmızısının çözüm yolu | **Onaylandı:** hat PR'ından önce ayrı küçük PR — `scripts/pack_approval.py` `HISTORY_BASELINE` hattın ölçülen commit'ine ilerletilir, `f9fabc641` ve `aaf5214ee` (yalnız sıra değiştiren birleştirmeler) gerekiyorsa `BASELINE_REORDERS`'a eklenir, EES 2.14 eki gerekçesiyle yazılır (#424 emsali). Koruma gevşetilmez: baseline sonrası her kırılma yine kırılmadır. Push/PR ayrıca sorulur. |
+| CCC-23 | PM-LIVE-02 yükleme yolu | Excel 20 üründen fazla → **Y-2: betik, yalnız MDM API üzerinden** (doğrudan Mongo yok; token'ı Beste verir; Excel depoya konmaz). |
+| CCC-24 | Aktif Bitmiş Ürün (FG-) | **Gerekiyor.** Bugün API ile Aktif yapılamıyor (submit ucu yok); Ali'den MDM işi olarak sıraya alınması istenir. |
+| CCC-25 | Ürün verisi eşlemesi | Ali'den gerçek veriler üzerinden "hangi bilgi hangi düzeye (GP / GSKU / LSKU / FG / Item) girer" örneği istenir; betik ve Excel sütunları bu örneğe göre kesinleşir. |
