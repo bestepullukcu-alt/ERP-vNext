@@ -271,7 +271,7 @@
 ### 3.9 `BarcodeSettings`
 ```json
 { "silentDeviceHours": 24, "lowBatteryPercent": 20, "pinMaxAttempts": 3, "pinLockMinutes": 5, "pinValidityDays": 90,
-  "scanSessionMaxMinutes": 30, "updatedAt": "date-time?", "version": 0, "contractVersion": "v1" }
+  "scanSessionMaxMinutes": 30, "scanRequiredWarehouseIds": [], "updatedAt": "date-time?", "version": 0, "contractVersion": "v1" }
 ```
 - Şirket başına bir kayıt. Kayıt yokken varsayılanlar ve `version: 0` döner (kural 7). `updateBarcodeSettings` **bütün ayarı** yazar (altı
   alanın hepsi zorunlu).
@@ -279,6 +279,12 @@
   `ssccExtensionDigit` (DL-5). DL-1'de bu üyeler şemada **yoktur**; istekte gelirse 400 `INVALID_REQUEST` (bilinmeyen üye).
   Eklendiklerinde **isteğe bağlı** istek üyesi olurlar (gönderilmezse mevcut değer korunur): "altı alan zorunlu, bütün ayarı yazar" kuralı
   sonradan gelen üyeler için kırıcı olmaz (CT kararı 2026-11-13).
+- **DL-3 — bağlayıcı (WP-0182-DL3, paket r9 §4.4, Q-9 = A):** cevapta `scanRequiredWarehouseIds` **her zaman** vardır (uuid dizisi, kayıt
+  yokken ya da hiç yazılmamışken `[]`; kanonik küçük harf, sıralı, tekrarsız). İstekte **isteğe bağlı**: gönderilmezse (ya da `null`) mevcut
+  değer korunur; gönderilirse dizinin **tamamı** yazılır (`[]` = hiçbir depoda okutma zorunlu değil). Her öğe kanonik uuid (değilse 400
+  `INVALID_REQUEST`), en çok 200 öğe (400), tekrarlar tek sayılır. Her öğe şirketin **`Active`** bir **depo** düğümü olmalıdır — yoksa, depo değilse,
+  `Active` değilse ya da başka şirketin / kiracının ise 422 `UNKNOWN_LOCATION` (`details.locationId` ilk uymayan; DL-1 cihaz deposu emsali), hiçbir şey yazılmaz.
+  Parmak izi (`IDEMPOTENCY_KEY_REUSED` kuralı) üyenin gönderilen değerini kapsar. Ayar MOD-0178 / 0181 onaylarında okunur (§7 DL-3).
 
 ### 3.10 `SupervisorPin` (`setSupervisorPin` cevabı)
 ```json
@@ -406,7 +412,7 @@
 | `POST /barcode/devices/{deviceId}/deactivate` | `deactivateScanDevice` | `warehouse.barcode.devices.deactivate` | If-Match; `{ idempotencyKey, reason }` — yalnız `Active → Blocked` | 200 `ScanDeviceResult` + ETag (replay 200) | INVALID_REQUEST, IDEMPOTENCY_KEY_REUSED, BARCODE_REASON_REQUIRED, BARCODE_DEVICE_NOT_FOUND, BARCODE_CONFLICT, BARCODE_INVALID_STATE |
 | `POST /barcode/devices/{deviceId}/heartbeat` | `recordDeviceHeartbeat` | `warehouse.barcode.scans.create` | cihaz başlıkları (`X-Scan-Device-Id` = `{deviceId}`); `{ appVersion, batteryPercent? }` — `Idempotency-Key` ve `If-Match` **istenmez** | 200 `DeviceHeartbeat` | INVALID_REQUEST, BARCODE_DEVICE_KEY_INVALID |
 | `GET /barcode/settings` | `getBarcodeSettings` | `warehouse.barcode.settings.read` | — | 200 `BarcodeSettings` + ETag | BARCODE_INVENTORY_UNAVAILABLE |
-| `POST /barcode/settings/update` | `updateBarcodeSettings` | `warehouse.barcode.settings.configure` | If-Match (`W/"0"` kayıt yokken); `{ idempotencyKey, silentDeviceHours, lowBatteryPercent, pinMaxAttempts, pinLockMinutes, pinValidityDays, scanSessionMaxMinutes }` | 200 `BarcodeSettings` + ETag (replay 200) | INVALID_REQUEST, IDEMPOTENCY_KEY_REUSED, BARCODE_CONFLICT |
+| `POST /barcode/settings/update` | `updateBarcodeSettings` | `warehouse.barcode.settings.configure` | If-Match (`W/"0"` kayıt yokken); `{ idempotencyKey, silentDeviceHours, lowBatteryPercent, pinMaxAttempts, pinLockMinutes, pinValidityDays, scanSessionMaxMinutes, scanRequiredWarehouseIds? }` (DL-3: son üye isteğe bağlı — §3.9) | 200 `BarcodeSettings` + ETag (replay 200) | INVALID_REQUEST, IDEMPOTENCY_KEY_REUSED, BARCODE_CONFLICT, UNKNOWN_LOCATION (DL-3), BARCODE_INVENTORY_UNAVAILABLE (DL-3: depo okuması) |
 | `POST /barcode/supervisor-pin` | `setSupervisorPin` | `warehouse.barcode.scan-overrides.approve` | `{ idempotencyKey, pin }` — çağıranın **kendi** PIN'i (başka kullanıcı hedeflenemez) | 200 `SupervisorPin` (replay 200) | INVALID_REQUEST, IDEMPOTENCY_KEY_REUSED |
 
 **Cihaz kaydı (`registerScanDevice`; paket §8.2, AC-2):** sıra — gövde şekli (400) → anahtar (kural 6) → depo (`warehouseId` doluysa LOCATION'da
@@ -677,8 +683,13 @@ Açık kör sayım bin'i = MOD-0181 bin talebi açık + sayım `Blind = true`. `
 `PRODUCT_NOT_VERIFIABLE` / `SERIAL_DUPLICATE` / `UNREADABLE` / `UNKNOWN_BARCODE` / `DEVICE_*` / `CONTEXT_CLOSED`, ve `Rejected`
 `WRONG_LOCATION`. `Accepted` olay da aşılamaz (422 `BARCODE_OVERRIDE_NOT_ALLOWED`).
 
-## 7. DL-3 / DL-5 kablo ekleri (bilgi — bu dilimde uygulanmaz)
-- **DL-3:** servis ucu yok; `ScanSessionBinding` MOD-0178 / 0181 onay işleminin içinde yazılır; `BarcodeSettings.scanRequiredWarehouseIds`.
+## 7. DL-3 / DL-5 kablo ekleri (DL-3 bağlayıcı — WP-0182-DL3; DL-5 bilgi)
+- **DL-3:** servis ucu yok; `ScanSessionBinding` MOD-0178 / 0181 onay işleminin içinde yazılır; `BarcodeSettings.scanRequiredWarehouseIds`
+  (§3.9). Kapının kablo kuralları MOD-0178 / 0181 sözleşmelerindedir (WMS-BUNDLE 1.4.0, WMS-COUNT-BUNDLE 1.4.0; CT dondurma `0b96f7b0c`):
+  `scanRef` = `scan-session:{sessionId}`; okutma zorunlu depoda `scanRef` yok / boş → 422 `BARCODE_SESSION_REQUIRED`, öneksiz `scanRef` →
+  422 `BARCODE_SESSION_INVALID` (CCC-79); harcanmış oturum → 422 `BARCODE_SESSION_CONSUMED`. Oturumun olayı **onaylayanın** olayıdır ve
+  `context.kind` + `context.refId` onayın işiyle aynıdır; `context.lineRef` dolu olan olay yalnız aynı `lineRef`'li onayda sayılır (boş
+  `lineRef` işin her satırında sayılır). SCAN-BUNDLE işlemi ve şeması eklenmez.
 - **DL-5:** `parsed.sscc`, `resolved.packageId` / `packageNumber`, GTIN'den ürün (`identifiers/{gtin}`), `Query`'de SSCC ve GTIN yolu, kapalı AI
   toleransı ((37), (310n), (240)), `BarcodeSettings.ssccCompanyPrefix` / `ssccExtensionDigit`.
 
@@ -831,3 +842,10 @@ karar KK-12, RR-1 = B):**
 - Güncellendi: §3.16 açıklaması (`fields[]` `pdfLanguage`'dadır — önizleme = PDF dili), §3.17 dil notu.
 - Değişmedi: işlem sayısı (DL-4 11), yollar, izinler, hata kodları, `LABEL_SOURCE_INVALID` gerekçeleri, DL-1 / DL-2 satırları. Sürüm
   `1.0.0-draft`; dondurma ayrı CT adımıdır.
+
+**Değişiklik notu — altıncı sürüm (DL-3 eki, geliştirici oturumu 2026-12-07; paket r9 LF sha256 `6838d397…0d05d`, dilim başı `b47e216bf`;
+WP-0182-DL3 §1.3 A, kararlar CCC-33…CCC-39, CCC-69, CCC-79):**
+- Bağlayıcı yapıldı (yalnız eklemeli): §3.9 `BarcodeSettings.scanRequiredWarehouseIds` (cevapta her zaman, istekte isteğe bağlı — gönderilmezse
+  mevcut değer korunur) ve doğrulaması (422 `UNKNOWN_LOCATION`); §4.1 `updateBarcodeSettings` satırı (istek üyesi + iki hata kodu); §7 DL-3
+  kablo eki (kapı kuralları MOD-0178 / 0181 sözleşmelerinde, CCC-79 öneksiz değer kuralı, `lineRef` eşleşmesi).
+- Değişmedi: işlem sayısı (34), yollar, izinler, diğer şemalar, kurallar 1–17. Sürüm `1.0.0-draft`; dondurma ayrı CT adımıdır.
