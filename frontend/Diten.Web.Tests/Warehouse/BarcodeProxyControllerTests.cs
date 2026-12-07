@@ -104,6 +104,7 @@ public sealed class BarcodeProxyControllerTests
             await Devices(gateway, Without(BarcodePermissionKeys.DevicesActivate)).Activate(DeviceId, device, CancellationToken.None),
             await Devices(gateway, Without(BarcodePermissionKeys.DevicesDeactivate)).Deactivate(DeviceId, device, CancellationToken.None),
             await Settings(gateway, Without(BarcodePermissionKeys.SettingsRead)).Data(CancellationToken.None),
+            await Settings(gateway, Without(BarcodePermissionKeys.SettingsRead)).Warehouses(CancellationToken.None),
             await Settings(gateway, Without(BarcodePermissionKeys.SettingsConfigure)).Save(settings, CancellationToken.None),
             await PinController(gateway, Without(BarcodePermissionKeys.ScanOverridesApprove), out _).Status(CancellationToken.None),
             await PinController(gateway, Without(BarcodePermissionKeys.ScanOverridesApprove), out _).Set(new SupervisorPinWriteRequest { IdempotencyKey = Key, Pin = Pin }, CancellationToken.None)
@@ -302,6 +303,43 @@ public sealed class BarcodeProxyControllerTests
             body.RootElement.EnumerateObject().Select(p => p.Name).Order(StringComparer.Ordinal).ToArray());
         Assert.Equal(48, body.RootElement.GetProperty("silentDeviceHours").GetInt32());
         Assert.Equal(6, BarcodeSettingsController.Fields.Count);
+    }
+
+    /// <summary>
+    /// MOD-0182 DL-3 (CCC-37 (a)) — "scan required warehouses": not sent → the member is not forwarded (the stored list stays); sent → the
+    /// whole list, canonical and distinct; more than 200 or a value that is not a uuid → refused here, the Gateway is not asked.
+    /// </summary>
+    [Fact]
+    public async Task DL3_the_scan_required_warehouses_travel_whole_and_distinct_and_a_bad_list_is_refused_here()
+    {
+        var gateway = new FakeGateway();
+        gateway.On("/api/warehouse/barcode/settings/update", 200, """{"silentDeviceHours":24,"version":5,"contractVersion":"v1"}""", "W/\"5\"");
+        string[] both = [BarcodePermissionKeys.SettingsRead, BarcodePermissionKeys.SettingsConfigure];
+        BarcodeSettingsWriteRequest Form(List<string?>? ids) => new()
+        {
+            IdempotencyKey = Key, IfMatch = "W/\"4\"", SilentDeviceHours = 24, LowBatteryPercent = 20, PinMaxAttempts = 3, PinLockMinutes = 5, PinValidityDays = 90,
+            ScanSessionMaxMinutes = 30, ScanRequiredWarehouseIds = ids
+        };
+
+        foreach (var bad in new List<string?>?[] { Enumerable.Range(0, 201).Select(_ => (string?)Guid.NewGuid().ToString("D")).ToList(), ["WH-01"], [null],
+                     [Guid.Empty.ToString("D")], [Guid.NewGuid().ToString("N")] })
+            Assert.Equal(400, Assert.IsType<JsonResult>(await Settings(gateway, both).Save(Form(bad), CancellationToken.None)).StatusCode);
+        Assert.Empty(gateway.Requests);
+
+        await Settings(gateway, both).Save(Form(null), CancellationToken.None);
+        using (var notSent = JsonDocument.Parse(Assert.Single(gateway.Requests).Body))
+            Assert.False(notSent.RootElement.TryGetProperty("scanRequiredWarehouseIds", out _));
+
+        gateway.Requests.Clear();
+        var other = "a3333333-0000-0000-0000-000000000003";
+        await Settings(gateway, both).Save(Form([WarehouseId.ToUpperInvariant(), " " + other + " ", WarehouseId]), CancellationToken.None);
+        using var body = JsonDocument.Parse(Assert.Single(gateway.Requests).Body);
+        Assert.Equal(new[] { WarehouseId, other }, body.RootElement.GetProperty("scanRequiredWarehouseIds").EnumerateArray().Select(e => e.GetString()).ToArray());
+
+        gateway.Requests.Clear();
+        await Settings(gateway, both).Save(Form([]), CancellationToken.None);
+        using var cleared = JsonDocument.Parse(Assert.Single(gateway.Requests).Body);
+        Assert.Equal(0, cleared.RootElement.GetProperty("scanRequiredWarehouseIds").GetArrayLength());
     }
 
     // ── AC-37: the supervisor PIN ────────────────────────────────────────────────────────────────────────

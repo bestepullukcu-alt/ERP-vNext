@@ -51,6 +51,7 @@
   <data name="Warehouse.Error.WMS_TASK_NOT_FOUND" xml:space="preserve"><value>No se encontró la tarea; actualice la lista.</value></data>
   <data name="Warehouse.Error.IDEMPOTENCY_KEY_REUSED" xml:space="preserve"><value>Esta solicitud ya se envió con otro contenido; cierre el cuadro y empiece de nuevo.</value></data>
   <data name="Warehouse.Error.REASON_REQUIRED" xml:space="preserve"><value>Escriba un motivo de al menos 10 caracteres.</value></data>
+  <data name="Warehouse.Error.BARCODE_SESSION_REQUIRED" xml:space="preserve"><value>En este almacén el escaneo es obligatorio: escanee los códigos de barras con un terminal antes de confirmar.</value></data>
   <data name="Warehouse.Error.INSUFFICIENT_STOCK" xml:space="preserve"><value>No hay stock suficiente en el origen para esta cantidad.</value></data>
   <data name="Warehouse.Error.LOT_UNDER_RECALL" xml:space="preserve"><value>El lote está en retirada; no se puede preparar.</value></data>
   <data name="Warehouse.Error.INVENTORY_UNAVAILABLE" xml:space="preserve"><value>No se puede acceder al servicio de stock; no se guardó nada. Inténtelo de nuevo en breve.</value></data>

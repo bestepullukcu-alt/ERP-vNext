@@ -180,6 +180,9 @@ public sealed class BarcodeSettingsWriteRequest
     public int? PinLockMinutes { get; set; }
     public int? PinValidityDays { get; set; }
     public int? ScanSessionMaxMinutes { get; set; }
+
+    /// <summary>MOD-0182 DL-3 (CCC-37 (a)) — the warehouses where a confirmation needs a scan session; null = not sent (the stored list stays).</summary>
+    public List<string?>? ScanRequiredWarehouseIds { get; set; }
 }
 
 /// <summary>The body of the supervisor's own PIN form. The PIN is never printed: no log line, no exception text and no model dump carries it.</summary>

@@ -16,6 +16,7 @@
   <data name="CycleCount.Action.AddFound" xml:space="preserve"><value>添加发现的库存</value></data>
   <data name="CycleCount.Action.Confirm" xml:space="preserve"><value>确认</value></data>
   <data name="CycleCount.Action.Submit" xml:space="preserve"><value>提交盘点</value></data>
+  <data name="CycleCount.Error.BARCODE_SESSION_REQUIRED" xml:space="preserve"><value>此仓库必须扫描：确认前请用手持终端扫描条码。</value></data>
   <data name="CycleCount.Error.COMPANY_NOT_SELECTED" xml:space="preserve"><value>请先选择公司。</value></data>
   <data name="CycleCount.Error.COUNT_ADJUSTMENT_INTEGRITY" xml:space="preserve"><value>更正的键已被另一笔移动占用。请解决完整性问题。</value></data>
   <data name="CycleCount.Error.COUNT_ASSIGNEE_DIRECTORY_UNAVAILABLE" xml:space="preserve"><value>用户目录暂时无法访问。请稍后重试。</value></data>

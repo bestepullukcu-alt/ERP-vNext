@@ -3187,16 +3187,16 @@
     <value>Responsables des appareils et responsables d'entrepôt.</value>
   </data>
   <data name="Help.BARCODESETTINGS.Step1Title" xml:space="preserve">
-    <value>Réglez les seuils</value>
+    <value>Réglez les seuils et les règles du PIN</value>
   </data>
   <data name="Help.BARCODESETTINGS.Step1" xml:space="preserve">
-    <value>Indiquez après combien d'heures un appareil est considéré comme silencieux et sous quel niveau de batterie il est signalé, puis appuyez sur « Enregistrer ».</value>
+    <value>Indiquez quand un appareil est considéré comme silencieux ou en batterie faible, combien de PIN erronés verrouillent un responsable, la durée du verrouillage et la validité du PIN en jours, puis appuyez sur « Enregistrer ».</value>
   </data>
   <data name="Help.BARCODESETTINGS.Step2Title" xml:space="preserve">
-    <value>Réglez les règles du PIN</value>
+    <value>Choisissez les entrepôts où la lecture est obligatoire</value>
   </data>
   <data name="Help.BARCODESETTINGS.Step2" xml:space="preserve">
-    <value>Indiquez combien de PIN erronés verrouillent un responsable, la durée du verrouillage et la validité du PIN en jours, puis appuyez sur « Enregistrer ».</value>
+    <value>Sélectionnez les entrepôts où le rangement, le prélèvement et la saisie d'inventaire doivent être confirmés par une lecture de code-barres, puis appuyez sur « Enregistrer ». Une confirmation sans lecture y est refusée.</value>
   </data>
   <data name="Help.SUPERVISORPIN.Purpose" xml:space="preserve">
     <value>Définissez le code PIN que vous utilisez pour approuver la lecture d'un opérateur nécessitant un responsable.</value>

@@ -3187,16 +3187,16 @@
     <value>مسؤولو الأجهزة ومديرو المستودعات.</value>
   </data>
   <data name="Help.BARCODESETTINGS.Step1Title" xml:space="preserve">
-    <value>اضبط الحدود</value>
+    <value>اضبط الحدود وقواعد الرمز</value>
   </data>
   <data name="Help.BARCODESETTINGS.Step1" xml:space="preserve">
-    <value>أدخل بعد كم ساعة يُعدّ الجهاز صامتًا وتحت أي مستوى بطارية يوسم، ثم اضغط «حفظ».</value>
+    <value>أدخل متى يُعدّ الجهاز صامتًا أو منخفض البطارية، وعدد الرموز الخاطئة التي تقفل المشرف، ومدة القفل، وعدد أيام صلاحية الرمز، ثم اضغط «حفظ».</value>
   </data>
   <data name="Help.BARCODESETTINGS.Step2Title" xml:space="preserve">
-    <value>اضبط قواعد الرمز</value>
+    <value>اختر المستودعات التي يكون فيها المسح إلزاميًا</value>
   </data>
   <data name="Help.BARCODESETTINGS.Step2" xml:space="preserve">
-    <value>أدخل عدد الرموز الخاطئة التي تقفل المشرف ومدة القفل وعدد أيام صلاحية الرمز، ثم اضغط «حفظ».</value>
+    <value>اختر المستودعات التي يجب فيها تأكيد التخزين والانتقاء وإدخال الجرد بمسح الرمز الشريطي، ثم اضغط «حفظ». يُرفض فيها التأكيد دون مسح.</value>
   </data>
   <data name="Help.SUPERVISORPIN.Purpose" xml:space="preserve">
     <value>عيّن الرمز الذي تستخدمه للموافقة على عملية مسح لعامل تتطلب مشرفًا.</value>

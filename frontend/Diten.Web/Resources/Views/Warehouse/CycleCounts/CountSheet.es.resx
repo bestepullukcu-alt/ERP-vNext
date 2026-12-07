@@ -16,6 +16,7 @@
   <data name="CycleCount.Action.AddFound" xml:space="preserve"><value>Añadir Stock Encontrado</value></data>
   <data name="CycleCount.Action.Confirm" xml:space="preserve"><value>Confirmar</value></data>
   <data name="CycleCount.Action.Submit" xml:space="preserve"><value>Enviar Recuento</value></data>
+  <data name="CycleCount.Error.BARCODE_SESSION_REQUIRED" xml:space="preserve"><value>En este almacén el escaneo es obligatorio: escanee los códigos de barras con un terminal antes de confirmar.</value></data>
   <data name="CycleCount.Error.COMPANY_NOT_SELECTED" xml:space="preserve"><value>Seleccione primero una empresa.</value></data>
   <data name="CycleCount.Error.COUNT_ADJUSTMENT_INTEGRITY" xml:space="preserve"><value>La clave de la corrección la tiene otro movimiento. Resuelva el problema de integridad.</value></data>
   <data name="CycleCount.Error.COUNT_ASSIGNEE_DIRECTORY_UNAVAILABLE" xml:space="preserve"><value>El directorio de usuarios no está disponible ahora. Inténtelo más tarde.</value></data>

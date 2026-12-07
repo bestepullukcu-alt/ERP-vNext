@@ -44,12 +44,14 @@
   <data name="Field.pinLockMinutes" xml:space="preserve"><value>Длительность блокировки PIN (минут)</value></data>
   <data name="Field.pinMaxAttempts" xml:space="preserve"><value>Неверных попыток PIN до блокировки</value></data>
   <data name="Field.pinValidityDays" xml:space="preserve"><value>Срок действия PIN (дней)</value></data>
+  <data name="Field.scanRequiredWarehouseIds" xml:space="preserve"><value>Склады с обязательным сканированием</value></data>
   <data name="Field.scanSessionMaxMinutes" xml:space="preserve"><value>Длительность сеанса сканирования (минут)</value></data>
   <data name="Field.silentDeviceHours" xml:space="preserve"><value>Нет связи с устройством после (часов)</value></data>
   <data name="Hint.lowBatteryPercent" xml:space="preserve"><value>Устройство с зарядом ниже этого помечается «Низкий заряд».</value></data>
   <data name="Hint.pinLockMinutes" xml:space="preserve"><value>Как долго заблокированный PIN остаётся заблокированным.</value></data>
   <data name="Hint.pinMaxAttempts" xml:space="preserve"><value>После стольких неверных PIN блокируется PIN ответственного.</value></data>
   <data name="Hint.pinValidityDays" xml:space="preserve"><value>Через столько дней ответственный должен задать новый PIN.</value></data>
+  <data name="Hint.scanRequiredWarehouseIds" xml:space="preserve"><value>На выбранных складах размещение, отбор и ввод данных инвентаризации подтверждаются только после сканирования штрихкода. Оставьте поле пустым, чтобы сканирование везде оставалось необязательным.</value></data>
   <data name="Hint.scanSessionMaxMinutes" xml:space="preserve"><value>Сканирование остаётся действительным для подтверждения задачи в течение этого времени.</value></data>
   <data name="Hint.silentDeviceHours" xml:space="preserve"><value>Устройство, не выходившее на связь столько времени, помечается «Нет связи».</value></data>
   <data name="Loading" xml:space="preserve"><value>Загрузка…</value></data>
@@ -58,5 +60,7 @@
   <data name="ReadOnlyNote" xml:space="preserve"><value>Вы можете просматривать эти настройки, но не изменять их.</value></data>
   <data name="Retry" xml:space="preserve"><value>Повторить</value></data>
   <data name="UpdatedAt" xml:space="preserve"><value>Последнее изменение: {0}</value></data>
+  <data name="ValidationMaxWarehouses" xml:space="preserve"><value>Выберите не более {0} складов.</value></data>
   <data name="ValidationRange" xml:space="preserve"><value>Введите целое число от {0} до {1}.</value></data>
+  <data name="WarehousesUnavailable" xml:space="preserve"><value>Список складов сейчас не загружается; сохранённый выбор остаётся.</value></data>
 </root>

@@ -44,12 +44,14 @@
   <data name="Field.pinLockMinutes" xml:space="preserve"><value>Durée du verrouillage PIN (minutes)</value></data>
   <data name="Field.pinMaxAttempts" xml:space="preserve"><value>Essais de PIN erronés avant verrouillage</value></data>
   <data name="Field.pinValidityDays" xml:space="preserve"><value>Validité du PIN (jours)</value></data>
+  <data name="Field.scanRequiredWarehouseIds" xml:space="preserve"><value>Entrepôts où la lecture est obligatoire</value></data>
   <data name="Field.scanSessionMaxMinutes" xml:space="preserve"><value>Durée de la session de lecture (minutes)</value></data>
   <data name="Field.silentDeviceHours" xml:space="preserve"><value>Appareil silencieux après (heures)</value></data>
   <data name="Hint.lowBatteryPercent" xml:space="preserve"><value>Un appareil signalant moins que cela est marqué « Batterie faible ».</value></data>
   <data name="Hint.pinLockMinutes" xml:space="preserve"><value>Durée pendant laquelle un PIN verrouillé le reste.</value></data>
   <data name="Hint.pinMaxAttempts" xml:space="preserve"><value>Après ce nombre de PIN erronés, le PIN du responsable est verrouillé.</value></data>
   <data name="Hint.pinValidityDays" xml:space="preserve"><value>Un responsable doit définir un nouveau PIN après ce nombre de jours.</value></data>
+  <data name="Hint.scanRequiredWarehouseIds" xml:space="preserve"><value>Dans les entrepôts sélectionnés, le rangement, le prélèvement et la saisie d'inventaire ne peuvent être confirmés qu'après lecture du code-barres. Laissez vide pour que la lecture reste facultative partout.</value></data>
   <data name="Hint.scanSessionMaxMinutes" xml:space="preserve"><value>Une lecture reste valable pour confirmer une tâche pendant cette durée.</value></data>
   <data name="Hint.silentDeviceHours" xml:space="preserve"><value>Un appareil non vu pendant cette durée est marqué « Silencieux ».</value></data>
   <data name="Loading" xml:space="preserve"><value>Chargement…</value></data>
@@ -58,5 +60,7 @@
   <data name="ReadOnlyNote" xml:space="preserve"><value>Vous pouvez consulter ces paramètres mais pas les modifier.</value></data>
   <data name="Retry" xml:space="preserve"><value>Réessayer</value></data>
   <data name="UpdatedAt" xml:space="preserve"><value>Dernière modification : {0}</value></data>
+  <data name="ValidationMaxWarehouses" xml:space="preserve"><value>Sélectionnez au plus {0} entrepôts.</value></data>
   <data name="ValidationRange" xml:space="preserve"><value>Saisissez un nombre entier de {0} à {1}.</value></data>
+  <data name="WarehousesUnavailable" xml:space="preserve"><value>La liste des entrepôts ne peut pas être chargée pour le moment ; la sélection enregistrée est conservée.</value></data>
 </root>

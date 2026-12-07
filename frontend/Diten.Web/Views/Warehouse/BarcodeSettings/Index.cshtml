@@ -90,6 +90,20 @@
                             <div class="invalid-feedback d-block" data-setting-error="@field.Name"></div>
                         </div>
                     }
+
+                    @* MOD-0182 DL-3 (CCC-37 (a)) — "scan required warehouses": a confirmation in these warehouses needs a scan session. *@
+                    <div class="col-12">
+                        <label for="bs-scanRequiredWarehouseIds" class="form-label fw-medium">@Localizer["Field.scanRequiredWarehouseIds"]</label>
+                        <div class="diten-field">
+                            <i class="bx bx-barcode-reader diten-field-icon" aria-hidden="true"></i>
+                            <select id="bs-scanRequiredWarehouseIds" class="form-select" multiple size="6" data-setting-list="scanRequiredWarehouseIds"
+                                    data-max="@BarcodeSettingsController.MaxScanRequiredWarehouses" aria-describedby="bs-scanRequiredWarehouseIds-hint"
+                                    @(canConfigure ? null : "disabled")></select>
+                        </div>
+                        <small class="text-muted d-block mt-1" id="bs-scanRequiredWarehouseIds-hint">@Localizer["Hint.scanRequiredWarehouseIds"]</small>
+                        <small class="text-warning d-block mt-1 d-none" id="bs-warehouses-unavailable" role="status">@Localizer["WarehousesUnavailable"]</small>
+                        <div class="invalid-feedback d-block" data-setting-error="scanRequiredWarehouseIds"></div>
+                    </div>
                 </div>
 
                 <p class="text-muted mt-4 mb-0" id="bs-updated"></p>

@@ -3187,16 +3187,16 @@
     <value>设备负责人和仓库经理。</value>
   </data>
   <data name="Help.BARCODESETTINGS.Step1Title" xml:space="preserve">
-    <value>设置阈值</value>
+    <value>设置阈值和 PIN 规则</value>
   </data>
   <data name="Help.BARCODESETTINGS.Step1" xml:space="preserve">
-    <value>输入设备多少小时后视为无信号、电量低于多少时标记，然后点“保存”。</value>
+    <value>输入设备何时视为无信号或电量低、多少次错误 PIN 会锁定主管、锁定时长以及 PIN 有效天数，然后点“保存”。</value>
   </data>
   <data name="Help.BARCODESETTINGS.Step2Title" xml:space="preserve">
-    <value>设置 PIN 规则</value>
+    <value>选择必须扫描的仓库</value>
   </data>
   <data name="Help.BARCODESETTINGS.Step2" xml:space="preserve">
-    <value>输入多少次错误 PIN 会锁定主管、锁定时长以及 PIN 有效天数，然后点“保存”。</value>
+    <value>选择上架、拣货和盘点录入必须通过扫描条码确认的仓库，然后点“保存”。在这些仓库中，未扫描的确认将被拒绝。</value>
   </data>
   <data name="Help.SUPERVISORPIN.Purpose" xml:space="preserve">
     <value>设置用于批准需要主管确认的员工扫描的 PIN。</value>

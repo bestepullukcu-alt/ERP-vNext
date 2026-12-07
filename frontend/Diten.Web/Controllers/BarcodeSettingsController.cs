@@ -26,6 +26,9 @@ public sealed class BarcodeSettingsController : Controller
         ("scanSessionMaxMinutes", 1, 480)
     ];
 
+    /// <summary>MOD-0182 DL-3 (CCC-37 (a)) — at most this many "scan required" warehouses (the service refuses more with 400).</summary>
+    public const int MaxScanRequiredWarehouses = 200;
+
     private readonly HttpClient _httpClient;
     private readonly string _gatewayUrl;
     private readonly IPermissionSnapshot _permissions;
@@ -59,6 +62,17 @@ public sealed class BarcodeSettingsController : Controller
         return Content(new JsonObject { ["settings"] = settings.DeepClone(), ["etag"] = reply.ETag ?? $"W/\"{settings["version"]}\"" }.ToJsonString(), "application/json");
     }
 
+    // MOD-0182 DL-3 (CCC-37 (a)) — the "scan required warehouses" picker: the company's active warehouses (LOCATION master).
+    [HttpGet("warehouses")]
+    public async Task<IActionResult> Warehouses(CancellationToken ct)
+    {
+        if (!_permissions.Has(BarcodePermissionKeys.SettingsRead)) return Refuse(403, null, null);
+        var inventory = InventoryProxy.Gateway(_httpClient, _gatewayUrl, Request, User);
+        if (inventory is null) return Refuse(401, null, null);
+        var result = await new LocationPickerSource(inventory).ActiveWarehousesAsync(ct);
+        return Json(new { items = result.Items.Select(o => new { value = o.Value, text = o.Text }), available = result.Available });
+    }
+
     // The whole setting, with If-Match (updateBarcodeSettings).
     [HttpPost("save")]
     [ValidateAntiForgeryToken]
@@ -73,6 +87,21 @@ public sealed class BarcodeSettingsController : Controller
         {
             if (values[i] is not { } value || value < Fields[i].Min || value > Fields[i].Max) return Refuse(400, "VALIDATION_ERROR", null);
             body[Fields[i].Name] = value;
+        }
+
+        // DL-3: the list is optional (not sent keeps the stored list); sent, it is written whole — distinct uuids, at most 200.
+        if (model.ScanRequiredWarehouseIds is { } scanRequired)
+        {
+            if (scanRequired.Count > MaxScanRequiredWarehouses) return Refuse(400, "VALIDATION_ERROR", null);
+            var ids = new List<string>(scanRequired.Count);
+            foreach (var raw in scanRequired)
+            {
+                if (!Guid.TryParseExact(raw?.Trim(), "D", out var id) || id == Guid.Empty) return Refuse(400, "VALIDATION_ERROR", null);
+                var text = id.ToString("D");
+                if (!ids.Contains(text, StringComparer.Ordinal)) ids.Add(text);
+            }
+
+            body["scanRequiredWarehouseIds"] = ids;
         }
 
         var gateway = BarcodeProxy.Gateway(_httpClient, _gatewayUrl, Request, User);

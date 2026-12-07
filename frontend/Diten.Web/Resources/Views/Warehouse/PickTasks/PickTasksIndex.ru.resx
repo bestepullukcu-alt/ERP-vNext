@@ -51,6 +51,7 @@
   <data name="Warehouse.Error.WMS_TASK_NOT_FOUND" xml:space="preserve"><value>Задача не найдена; обновите список.</value></data>
   <data name="Warehouse.Error.IDEMPOTENCY_KEY_REUSED" xml:space="preserve"><value>Этот запрос уже был отправлен с другим содержимым; закройте окно и начните заново.</value></data>
   <data name="Warehouse.Error.REASON_REQUIRED" xml:space="preserve"><value>Укажите причину длиной не менее 10 символов.</value></data>
+  <data name="Warehouse.Error.BARCODE_SESSION_REQUIRED" xml:space="preserve"><value>На этом складе сканирование обязательно: отсканируйте штрихкоды терминалом перед подтверждением.</value></data>
   <data name="Warehouse.Error.INSUFFICIENT_STOCK" xml:space="preserve"><value>В источнике недостаточно остатка для этого количества.</value></data>
   <data name="Warehouse.Error.LOT_UNDER_RECALL" xml:space="preserve"><value>Партия отзывается; её нельзя собрать.</value></data>
   <data name="Warehouse.Error.INVENTORY_UNAVAILABLE" xml:space="preserve"><value>Складская служба недоступна; ничего не сохранено. Повторите попытку чуть позже.</value></data>

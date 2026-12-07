@@ -29,6 +29,8 @@ const BarcodeSettingsForm = (function () {
     };
 
     let state = null; // { settings, etag, key }
+    let warehouses = null; // MOD-0182 DL-3: [{ value, text }] — the company's active warehouses (null = not loaded)
+    const listField = () => document.querySelector('#formBarcodeSettings [data-setting-list="scanRequiredWarehouseIds"]');
 
     const request = async (url, options) => {
         try {
@@ -50,13 +52,41 @@ const BarcodeSettingsForm = (function () {
         document.querySelectorAll('[data-setting-error]').forEach((el) => { el.textContent = ''; });
         const updated = byId('bs-updated');
         if (updated) updated.textContent = state?.settings?.updatedAt ? format(W('UpdatedAt'), when(state.settings.updatedAt)) : W('NeverUpdated');
+        paintWarehouses();
+    };
+
+    /**
+     * DL-3 (CCC-37 (a)) — the "scan required" warehouses: the active warehouses as options, the stored ids selected. A stored id that is no
+     * longer an active warehouse stays visible (its id as text) so the user can remove it — it is never dropped silently.
+     */
+    const paintWarehouses = () => {
+        const select = listField();
+        if (!select) return;
+        const stored = Array.isArray(state?.settings?.scanRequiredWarehouseIds) ? state.settings.scanRequiredWarehouseIds.map(String) : [];
+        const options = (warehouses || []).map((o) => ({ value: String(o.value), text: o.text || String(o.value) }));
+        stored.filter((id) => !options.some((o) => o.value === id)).forEach((id) => options.push({ value: id, text: id }));
+        select.replaceChildren(...options.map((o) => {
+            const option = document.createElement('option');
+            option.value = o.value;
+            option.textContent = o.text;
+            option.selected = stored.includes(o.value);
+            return option;
+        }));
+    };
+
+    const loadWarehouses = async () => {
+        if (!listField()) return;
+        const answer = await request(`${root}/warehouses`, { headers: getAuthHeaders() });
+        const items = answer.ok && Array.isArray(answer.json?.items) ? answer.json.items : [];
+        warehouses = answer.ok ? items : null; // a failed read is asked again on the next load (retry)
+        show('bs-warehouses-unavailable', !answer.ok || answer.json?.available === false);
     };
 
     const load = async () => {
         show('bs-loading', true);
         show('bs-error', false);
         show('bs-card', false);
-        const answer = await request(`${root}/data`, { headers: getAuthHeaders() });
+        const [answer] = await Promise.all([request(`${root}/data`, { headers: getAuthHeaders() }), warehouses ? Promise.resolve() : loadWarehouses()]);
         show('bs-loading', false);
         if (!answer.ok || !answer.json?.settings) {
             const box = byId('bs-error');
@@ -83,6 +113,14 @@ const BarcodeSettingsForm = (function () {
             if (error) error.textContent = ok ? '' : format(W('ValidationRange'), input.min, input.max);
             if (ok) body[name] = value; else valid = false;
         });
+        const select = listField();
+        if (select) {
+            const ids = Array.from(select.selectedOptions).map((o) => o.value);
+            const max = Number(select.getAttribute('data-max')) || 200;
+            const error = document.querySelector('[data-setting-error="scanRequiredWarehouseIds"]');
+            if (error) error.textContent = ids.length > max ? format(W('ValidationMaxWarehouses'), max) : '';
+            if (ids.length > max) valid = false; else body.scanRequiredWarehouseIds = ids;
+        }
         return valid ? body : null;
     };
 

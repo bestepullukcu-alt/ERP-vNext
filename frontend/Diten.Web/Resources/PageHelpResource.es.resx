@@ -3187,16 +3187,16 @@
     <value>Responsables de dispositivos y responsables de almacén.</value>
   </data>
   <data name="Help.BARCODESETTINGS.Step1Title" xml:space="preserve">
-    <value>Ajuste los umbrales</value>
+    <value>Ajuste los umbrales y las reglas del PIN</value>
   </data>
   <data name="Help.BARCODESETTINGS.Step1" xml:space="preserve">
-    <value>Indique tras cuántas horas un dispositivo se considera sin señal y por debajo de qué nivel de batería se marca, y pulse «Guardar».</value>
+    <value>Indique cuándo un dispositivo se considera sin señal o con batería baja, cuántos PIN erróneos bloquean a un supervisor, cuánto dura el bloqueo y cuántos días es válido un PIN, y pulse «Guardar».</value>
   </data>
   <data name="Help.BARCODESETTINGS.Step2Title" xml:space="preserve">
-    <value>Ajuste las reglas del PIN</value>
+    <value>Elija los almacenes donde el escaneo es obligatorio</value>
   </data>
   <data name="Help.BARCODESETTINGS.Step2" xml:space="preserve">
-    <value>Indique cuántos PIN erróneos bloquean a un supervisor, cuánto dura el bloqueo y cuántos días es válido un PIN, y pulse «Guardar».</value>
+    <value>Seleccione los almacenes donde la ubicación, la preparación y el registro de recuento deben confirmarse escaneando el código de barras, y pulse «Guardar». Allí se rechaza una confirmación sin escaneo.</value>
   </data>
   <data name="Help.SUPERVISORPIN.Purpose" xml:space="preserve">
     <value>Defina el PIN que usa para aprobar la lectura de un operario que requiere un supervisor.</value>

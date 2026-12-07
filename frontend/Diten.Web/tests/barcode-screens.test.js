@@ -413,6 +413,65 @@ describe('MOD-0182 settings form — the whole setting with the If-Match the rea
         await settle();
         expect(sent).toHaveLength(0);
     });
+
+    // MOD-0182 DL-3 (CCC-37 (a)) — the "scan required warehouses" field
+    const listField = (configure) => `<select data-setting-list="scanRequiredWarehouseIds" data-max="200" multiple ${configure ? '' : 'disabled'}></select>
+        <small id="bs-warehouses-unavailable" class="d-none"></small><div data-setting-error="scanRequiredWarehouseIds"></div>`;
+    const withList = (configure) => page(configure).replace('<p id="bs-updated">', `${listField(configure)}<p id="bs-updated">`);
+    const W1 = 'a2222222-0000-0000-0000-000000000001';
+    const W2 = 'a2222222-0000-0000-0000-000000000002';
+    const GONE = 'a2222222-0000-0000-0000-000000000009';
+
+    it('DL-3: the active warehouses are the options, the stored ones selected, a stored id no longer active stays visible; the save sends the selection', async () => {
+        document.body.innerHTML = withList(true);
+        const sent = [];
+        const urls = [];
+        await boot(SCRIPT, {
+            fetchImpl: (url, o) => {
+                urls.push(url);
+                if (o?.method === 'POST') { sent.push(JSON.parse(o.body)); return json({ settings: Object.assign({}, settings, { scanRequiredWarehouseIds: [W2] }), etag: 'W/"5"' }); }
+                if (String(url).endsWith('/warehouses')) return json({ items: [{ value: W1, text: 'ANK - Ankara' }, { value: W2, text: 'IST - Istanbul' }], available: true });
+                return json({ settings: Object.assign({}, settings, { scanRequiredWarehouseIds: [W1, GONE] }), etag: 'W/"4"' });
+            }
+        });
+        const select = document.querySelector('[data-setting-list="scanRequiredWarehouseIds"]');
+        expect(urls).toContain('/Warehouse/BarcodeSettings/warehouses');
+        expect(urls.every((u) => String(u).startsWith('/Warehouse/BarcodeSettings/'))).toBe(true); // same-origin proxy only
+        expect(Array.from(select.options).map((o) => [o.value, o.textContent, o.selected])).toEqual([[W1, 'ANK - Ankara', true], [W2, 'IST - Istanbul', false], [GONE, GONE, true]]);
+        expect(visible('bs-warehouses-unavailable')).toBe(false);
+
+        select.options[0].selected = false;
+        select.options[1].selected = true;
+        document.getElementById('formBarcodeSettings').dispatchEvent(new Event('submit', { cancelable: true }));
+        await settle();
+        expect(sent).toHaveLength(1);
+        expect(sent[0].scanRequiredWarehouseIds).toEqual([W2, GONE]);
+        expect(Array.from(select.selectedOptions).map((o) => o.value)).toEqual([W2]); // the answer is painted
+    });
+
+    it('DL-3: the picker unavailable says so and keeps the stored selection; a reader sends nothing', async () => {
+        document.body.innerHTML = withList(true);
+        const sent = [];
+        await boot(SCRIPT, {
+            fetchImpl: (url, o) => {
+                if (o?.method === 'POST') { sent.push(JSON.parse(o.body)); return json({ settings, etag: 'W/"5"' }); }
+                if (String(url).endsWith('/warehouses')) return json({ items: [], available: false });
+                return json({ settings: Object.assign({}, settings, { scanRequiredWarehouseIds: [W1] }), etag: 'W/"4"' });
+            }
+        });
+        expect(visible('bs-warehouses-unavailable')).toBe(true);
+        document.getElementById('formBarcodeSettings').dispatchEvent(new Event('submit', { cancelable: true }));
+        await settle();
+        expect(sent[0].scanRequiredWarehouseIds).toEqual([W1]);
+
+        document.body.innerHTML = withList(false);
+        sent.length = 0;
+        await boot(SCRIPT, { permissions: (key) => key !== 'warehouse.barcode.settings.configure', fetchImpl: (url, o) => { if (o?.method === 'POST') sent.push(1); return json({ settings, etag: 'W/"4"' }); } });
+        expect(document.querySelector('[data-setting-list="scanRequiredWarehouseIds"]').disabled).toBe(true);
+        document.getElementById('formBarcodeSettings').dispatchEvent(new Event('submit', { cancelable: true }));
+        await settle();
+        expect(sent).toHaveLength(0);
+    });
 });
 
 // ── DL-4: the label template screen ───────────────────────────────────────────────────────────────────
