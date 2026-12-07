@@ -301,6 +301,129 @@ public sealed class HttpWorkItemBridgeTests
         Assert.Equal("caller-token", seen.Headers.Authorization?.Parameter);
     }
 
+    // ── (f) THE READER'S LANGUAGE TRAVELS, AND NOTHING ELSE DOES ──────────────
+
+    /// <summary>
+    /// MOD-0155-FU08 — some labels a module returns come from reference data the tenant edits (a visit's
+    /// cancellation reason in CRM), which no resx file can translate. Only the module can answer in the reader's
+    /// language, and the token carries no language, so the bridge forwards the reader's <c>Accept-Language</c> —
+    /// on the READ path and the WRITE path alike, because both are this one gateway — unchanged.
+    /// </summary>
+    [Fact]
+    public async Task The_readers_accept_language_reaches_the_module_unchanged_on_read_and_write()
+    {
+        const string language = "tr-TR,tr;q=0.9,en;q=0.8";
+        var seen = new List<HttpRequestMessage>();
+        var gateway = Gateway(
+            (request, _) =>
+            {
+                seen.Add(request);
+                return Task.FromResult(Json(HttpStatusCode.OK, Projection("alpha", "remote-1")));
+            },
+            new Dictionary<string, string> { ["Accept-Language"] = language });
+
+        await new HttpWorkItemProvider(
+                OptionsRow([("approve", "alpha.approve")]), gateway, NullLogger<HttpWorkItemProvider>.Instance)
+            .GetWorkItemsAsync(Actor(), CancellationToken.None);
+        await new HttpWorkItemActionDispatcher(
+                OptionsRow([("approve", "alpha.approve")]),
+                gateway,
+                Options.Create(new WorkAggregationResilienceOptions { ProviderTimeout = TimeSpan.FromSeconds(30) }),
+                NullLogger<HttpWorkItemActionDispatcher>.Instance)
+            .DispatchAsync(DispatchRequest("approve"), CancellationToken.None);
+
+        Assert.Equal(2, seen.Count);
+        // NonValidated: the raw value as written, not the typed collection's re-rendering of it ("tr; q=0.9").
+        Assert.All(seen, request =>
+            Assert.Equal(language, request.Headers.NonValidated["Accept-Language"].ToString()));
+    }
+
+    /// <summary>
+    /// No inbound header → none outbound. The bridge does not invent a language; the module's own default is the
+    /// honest answer when the reader stated none.
+    /// </summary>
+    [Fact]
+    public async Task No_accept_language_is_invented_when_the_reader_sent_none()
+    {
+        HttpRequestMessage? seen = null;
+        var provider = Provider((request, _) =>
+        {
+            seen = request;
+            return Task.FromResult(Json(HttpStatusCode.OK, Projection("alpha", "remote-1")));
+        }, ("approve", "alpha.approve"));
+
+        await provider.GetWorkItemsAsync(Actor(), CancellationToken.None);
+
+        Assert.NotNull(seen);
+        Assert.False(seen!.Headers.Contains("Accept-Language"));
+    }
+
+    /// <summary>
+    /// A value that is not a quality-weighted language list, or is far longer than any browser sends, is not a
+    /// reader's preference: it is dropped whole, never trimmed into something the reader did not send.
+    /// </summary>
+    [Theory]
+    [InlineData("tr-TR, (not a token)")]
+    [InlineData("en;q=not-a-number")]
+    [InlineData(",,,")]
+    [InlineData("too-long")]
+    public async Task A_malformed_or_oversized_accept_language_is_not_forwarded(string inbound)
+    {
+        if (inbound == "too-long")
+        {
+            inbound = string.Join(",", Enumerable.Repeat("en-GB;q=0.5", 30)); // 30 × 11 + 29 = 359 > 256
+            Assert.True(inbound.Length > RemoteWorkItemGateway.MaxAcceptLanguageLength);
+        }
+
+        HttpRequestMessage? seen = null;
+        var gateway = Gateway(
+            (request, _) =>
+            {
+                seen = request;
+                return Task.FromResult(Json(HttpStatusCode.OK, Projection("alpha", "remote-1")));
+            },
+            new Dictionary<string, string> { ["Accept-Language"] = inbound });
+
+        await new HttpWorkItemProvider(
+                OptionsRow([("approve", "alpha.approve")]), gateway, NullLogger<HttpWorkItemProvider>.Instance)
+            .GetWorkItemsAsync(Actor(), CancellationToken.None);
+
+        Assert.NotNull(seen);
+        Assert.False(seen!.Headers.Contains("Accept-Language"));
+    }
+
+    /// <summary>
+    /// Forwarding ONE named header must not turn into forwarding headers: a cookie or an internal key on the
+    /// reader's request stays on Platform's side of the wire even while the language crosses it.
+    /// </summary>
+    [Fact]
+    public async Task Other_inbound_headers_such_as_cookies_are_still_not_forwarded()
+    {
+        HttpRequestMessage? seen = null;
+        var gateway = Gateway(
+            (request, _) =>
+            {
+                seen = request;
+                return Task.FromResult(Json(HttpStatusCode.OK, Projection("alpha", "remote-1")));
+            },
+            new Dictionary<string, string>
+            {
+                ["Accept-Language"] = "fr",
+                ["Cookie"] = "session=secret",
+                ["X-Api-Key"] = "internal-key"
+            });
+
+        await new HttpWorkItemProvider(
+                OptionsRow([("approve", "alpha.approve")]), gateway, NullLogger<HttpWorkItemProvider>.Instance)
+            .GetWorkItemsAsync(Actor(), CancellationToken.None);
+
+        Assert.NotNull(seen);
+        // Non-vacuity: the language did cross, so the request was built from the same inbound headers.
+        Assert.Equal("fr", Assert.Single(seen!.Headers.GetValues("Accept-Language")));
+        Assert.False(seen.Headers.Contains("Cookie"));
+        Assert.False(seen.Headers.Contains("X-Api-Key"));
+    }
+
     // ── The bridge decides permission and dispatchability, not the module ─────
 
     /// <summary>
@@ -510,8 +633,12 @@ public sealed class HttpWorkItemBridgeTests
     }
 
     private static RemoteWorkItemGateway Gateway(
-        Func<HttpRequestMessage, CancellationToken, Task<HttpResponseMessage>> handler)
-        => new(new StubClientFactory(handler), new FakeHttpContextAccessor(null), new FakeTenantContext(Tenant));
+        Func<HttpRequestMessage, CancellationToken, Task<HttpResponseMessage>> handler,
+        IReadOnlyDictionary<string, string>? inboundHeaders = null)
+        => new(
+            new StubClientFactory(handler),
+            new FakeHttpContextAccessor(null, inboundHeaders),
+            new FakeTenantContext(Tenant));
 
     /// <summary>
     /// The board as the READER gets it: the real aggregation handler over one healthy in-process provider and one
@@ -672,18 +799,24 @@ public sealed class HttpWorkItemBridgeTests
             => new(new StubHandler(reply)) { Timeout = Timeout.InfiniteTimeSpan };
     }
 
-    private sealed class FakeHttpContextAccessor(string? bearer) : IHttpContextAccessor
+    private sealed class FakeHttpContextAccessor(
+        string? bearer, IReadOnlyDictionary<string, string>? headers = null) : IHttpContextAccessor
     {
-        private readonly DefaultHttpContext _context = Build(bearer);
+        private readonly DefaultHttpContext _context = Build(bearer, headers);
 
         public HttpContext? HttpContext { get => _context; set => throw new NotSupportedException(); }
 
-        private static DefaultHttpContext Build(string? bearer)
+        private static DefaultHttpContext Build(string? bearer, IReadOnlyDictionary<string, string>? headers)
         {
             var context = new DefaultHttpContext();
             if (!string.IsNullOrWhiteSpace(bearer))
             {
                 context.Request.Headers.Authorization = bearer;
+            }
+
+            foreach (var (name, value) in headers ?? new Dictionary<string, string>())
+            {
+                context.Request.Headers[name] = value;
             }
 
             return context;
