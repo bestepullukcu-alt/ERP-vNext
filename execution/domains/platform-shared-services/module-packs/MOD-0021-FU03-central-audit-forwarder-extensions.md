@@ -59,8 +59,9 @@ servise kopyalamak AUD-001 §5 K4 gereği yasaktır (`audit-trail-standard.md:19
 - MOD-0230 DL-5'in kendisi (PVG'nin bu yüzeyi kullanması, AC-11 / AC-18 kanıtı) ve MOD-0230 DL-10 Mongo deposu.
 - `PVG-MOD0230-AuditEvent-v1` sözleşmesinin imzası (audit-owner kararı; bu paket onun **altyapısını** tanımlar, imzalamaz).
 - Mevcut komutların K2 borcu (`tests/architecture/audit-ledger/*.md` → `## K2 borcu`): hiçbir defter satırı değişmez.
-- **Liste okumaları** (ör. MOD-0230 `GetIntakeDraftListQuery`): AUD-001 §7'nin üç sınıfına girmez; okuma kaydı ve K-1 kapalı-başarısız
-  kuralı yalnız §7 sınıfındaki **tekil** hassas okumalar içindir.
+- **Liste okumaları** (ör. MOD-0230 `GetIntakeDraftListQuery`): AUD-001 §7'nin üç sınıfına girmez. Okuma kaydı ve
+  kapalı-başarısız kural yalnız **tekil** okumalar içindir: farmakovijilans vakasının tekil açılışında zorunlu (K-1, sahip
+  kararı); İK-gizli / KVKK özel nitelikli tekil okumalarda zorunluluk K-16'ya (açık) bağlıdır.
 - Mevcut tüketicilerin (CRM, SupplyChain, Procurement, Inventory) bildirimlerini yeni işaretlere taşımak.
 - MDM ve Auth'un eski iletici kopyaları (FU-BL501-MIGRATE; `PlatformCentralAuditClient.cs:27-28`).
 - Platform içi yol `a` (`AuditBehavior`), K1 (`ITransactionOwnedAuditCommand`) ve `audit_outbox` zaman alanları (FU02).
@@ -98,9 +99,9 @@ Hepsi **öneri adıdır**; ad ve imza Phase 1.5 incelemesinde dondurulur.
 | `ICentralAuditEventName` | public isteğe bağlı işaret (Abstractions) | DL-2 | Yazma bildirimi için olay adı (`string CentralAuditEventName`); `ICentralAuditDeclaration` değişmez (`ICentralAuditDeclaration.cs:13-30`) |
 | `ICentralAuditRegulated.ClassifyFailure(object? response, Exception? exception)` → `CentralAuditFailureClass` | işaretin zorunlu üyesi | DL-2 | Başarısız sonucu sınıflar; **koşucu** çağırır (MediatR ve MediatR'sız yol aynı kod); zarf servise özgüdür |
 | `ICentralAuditEventCatalog` | public arayüz (Abstractions), servis DI'da kaydeder | DL-2 | Servisin olay adları kümesi (`IReadOnlySet<string>`); katalog dışı olay adı reddedilir |
-| `ICentralAuditReadRecorder.RecordReadAsync<T>` | public arayüz | DL-4 | Yalnız AUD-001 §7 sınıfı **tekil** okuma: veriyi koşucu yükler, kaydı yazar, veriyi ancak sonra verir; kayıt yazılamazsa veri dönmez (K-1 kararı; seçenek yok) |
+| `ICentralAuditReadRecorder.RecordReadAsync<T>` | public arayüz | DL-4 | **Tekil** okuma mekanizması (sınıftan bağımsız): veriyi koşucu yükler, kaydı yazar, veriyi ancak sonra verir; kayıt yazılamazsa veri dönmez, seçenek yok. Kullanımı farmakovijilans vakasının tekil açılışında zorunlu (K-1, sahip kararı); İK-gizli / KVKK özel nitelikli tekil okumalarda zorunluluk K-16'ya (açık) bağlı |
 | `CentralAuditReadRequest` | public kayıt | DL-4 | `Metadata`, `RequestType` (zorunlu), `EventName` (isteğe bağlı), `EntityId`; **kiracı üyesi ve politika üyesi yok** |
-| `CentralAuditUnavailableException` | public istisna | DL-4 | Tekil hassas okumanın kaydı yazılamadığında (K-1); mesajda kiracı / kimlik / alan değeri yok |
+| `CentralAuditUnavailableException` | public istisna | DL-4 | Tekil okumanın kaydı yazılamadığında (mekanizma; zorunlu olduğu sınıflar K-1 / K-16); mesajda kiracı / kimlik / alan değeri yok |
 | `AuditOperation.Read = 17` | Platform enum (additive) | DL-4 | Okuma işlemi |
 | `CentralAuditEntityKey.ParsePrefixedGuid` | public statik yardımcı | DL-5 | `önek + 32 hex` → `Guid`; başka her biçim red |
 | `AuditCategory.Pharmacovigilance = 20` | Platform enum (additive) | DL-6 | Farmakovijilans kategorisi |
@@ -140,12 +141,20 @@ eklenir (`AuditEnums.cs:3-35`, `:37-59`).
 ### Ortak kütüphane — mevcut
 
 - `services/Diten.Building.Blocks/src/Diten.BuildingBlocks.CentralAudit/**` (davranış, DI uzantısı, csproj; çekirdeğe taşınan türler)
-- `services/Diten.Building.Blocks/src/Diten.BuildingBlocks.CentralAudit.Abstractions/ICentralAuditDeclaration.cs` (yalnız yeni işaret arayüzleri eklenir; mevcut üyeler değişmez)
+- `services/Diten.Building.Blocks/src/Diten.BuildingBlocks.CentralAudit.Abstractions/ICentralAuditDeclaration.cs` (**değişmez**: mevcut `ICentralAuditDeclaration`, `CentralAuditMetadata`, `ICentralAuditOutsideTransaction` olduğu gibi kalır; yeni türler aşağıdaki ayrı dosyalarda — §10 "bir dosyada bir public tür")
+
+### Ortak kütüphane — Abstractions, planlanan (her biri tek public tür)
+
+- `services/Diten.Building.Blocks/src/Diten.BuildingBlocks.CentralAudit.Abstractions/ICentralAuditRegulated.cs` (DL-2)
+- `services/Diten.Building.Blocks/src/Diten.BuildingBlocks.CentralAudit.Abstractions/CentralAuditFailureClass.cs` (DL-2)
+- `services/Diten.Building.Blocks/src/Diten.BuildingBlocks.CentralAudit.Abstractions/ICentralAuditEventName.cs` (DL-2)
+- `services/Diten.Building.Blocks/src/Diten.BuildingBlocks.CentralAudit.Abstractions/ICentralAuditEventCatalog.cs` (DL-2)
+- `services/Diten.Building.Blocks/src/Diten.BuildingBlocks.CentralAudit.Abstractions/ICentralAuditFieldCatalog.cs` (DL-3)
 
 ### Ortak kütüphane — planlanan
 
 - `services/Diten.Building.Blocks/src/Diten.BuildingBlocks.CentralAudit.Core/Diten.BuildingBlocks.CentralAudit.Core.csproj`
-- `services/Diten.Building.Blocks/src/Diten.BuildingBlocks.CentralAudit.Core/*.cs` (taşınan kaydedici / depo / gönderici / istemci / seçenekler / eşleme + `CentralAuditCommandRunner.cs`, `CentralAuditEnding.cs`, `CentralAuditChangedFields.cs`, `CentralAuditReadRecorder.cs`, `CentralAuditEntityKey.cs`, `CentralAuditCoreServiceCollectionExtensions.cs`)
+- `services/Diten.Building.Blocks/src/Diten.BuildingBlocks.CentralAudit.Core/*.cs` (taşınan kaydedici / depo / gönderici / istemci / seçenekler / eşleme + `CentralAuditCommandRunner.cs`, `CentralAuditEnding.cs`, `CentralAuditChangedFields.cs`, `CentralAuditReadRecorder.cs`, `CentralAuditEntityKey.cs`, `CentralAuditCoreServiceCollectionExtensions.cs`, `ICentralAuditCommandRunner.cs`, `ICentralAuditReadRecorder.cs`, `CentralAuditReadRequest.cs`, `CentralAuditUnavailableException.cs`, `CentralAuditEventCatalogGuard.cs` — olay adı katalog denetimi, DL-2)
 
 ### Ortak kütüphane — testler
 
@@ -322,10 +331,10 @@ uygulanmaz: yeni sayfa yok. `verify_datatable_page.py` gerekmez: liste ekranı d
 - **Gövde başarılı, `Complete` sırasında depo yazılamaz** → komut başarılı döner (bugünkü boşluk, `CentralAuditRecorder.cs:173-176`),
   hata loglanır; işleme katılmışsa satır zaten kalıcıdır.
 - **Red satırı yazılamaz** → komut zaten başarısızdır; hata loglanır (bugünkü `TryAsync`). Sağlığa yansımaz — bilinen boşluk (§26). Komutun sonucu değişmez.
-- **Tekil hassas okumanın kaydı yazılamaz** → `CentralAuditUnavailableException`; çağıran veri döndürmez (K-1 kararı).
+- **Tekil okumanın kaydı yazılamaz** → `CentralAuditUnavailableException`; çağıran veri döndürmez (mekanizma; farmakovijilans vaka açılışında K-1 kararı, diğer tekil sınıflarda K-16).
 - **Çok işlemli komutun ikinci işlemi değişen ad getirir** → adlar aynı satıra birleşir; ikinci işlem geri alınırsa yalnız ilk adlar kalır.
 - **Düzenlenmiş komut doğrulama yanıtı döner** → bildirim `NotRecorded` derse kayıt yok; `Failed` derse red satırı.
-- **Kapsam çözülmemiş (kiracı yok)** → yazma komutu bugünkü gibi çalışır + hata logu; tekil hassas okuma reddedilir (kayıt yazılamaz → veri yok).
+- **Kapsam çözülmemiş (kiracı yok)** → yazma komutu bugünkü gibi çalışır + hata logu; tekil okuma reddedilir (kayıt yazılamaz → veri yok; mekanizma, K-1 / K-16).
 - **Bulunamayan ya da başka kiracıya ait kimlikle okuma** → ikisi **aynı** işlemdir: 404, **hiçbir kayıt** (ne `Succeeded` ne
   `Denied`). Başka kiracının nesne kimliği çağıranın kiracısının günlüğüne yazılırsa varlığı sızar.
 - **İşlem içi V2 satırı, commit sonrası süreç ölür** → satır `AwaitingCommandV2` kalır; yeni gönderici sahipsiz bırakmada
@@ -409,8 +418,8 @@ Her eksik: sorun (kaynak:satır, 2026-12-07 `origin/main` 971652cb7 okuması) ·
   `Operation = Read`, işlem dışı tek ekleme) ve **ancak ondan sonra** veriyi döndürür. Çağıranın veriye kayıttan önce
   ulaşmasının API'de yolu yoktur.
   - **Teslim modeli — KARARLANDI (K-1, 2026-12-07).** Önce-yaz, kapalı-başarısız: veri hazır olduktan sonra, çağırana dönmeden
-    **önce** yerel outbox'a eklenir; eklenemezse veri dönmez (`CentralAuditUnavailableException`). Kapsam yalnız AUD-001 §7
-    sınıfındaki denetlenen **tekil** hassas okumalardır; liste okumaları kapsam dışıdır (§2). API'de "en iyi çaba" politikası
+    **önce** yerel outbox'a eklenir; eklenemezse veri dönmez (`CentralAuditUnavailableException`). Mekanizma sınıftan
+    bağımsızdır; kullanımı farmakovijilans vakasının tekil açılışında zorunlu (K-1, sahip kararı); İK-gizli / KVKK özel nitelikli tekil okumalarda zorunluluk K-16'ya (açık) bağlı. Liste okumaları kapsam dışıdır (§2). API'de "en iyi çaba" politikası
     **yoktur**. Bilinen bedel: yanıt istemciye ulaşmazsa "okundu" kaydı yine vardır (fazla kayıt, eksik değil). Değerlendirilip
     bırakılan yollar (sonra-yaz en iyi çaba; Platform'a eşzamanlı HTTP) yalnız tarihçe içindir.
   - Yalnız veri **döndüğünde** kayıt yazılır. Bulunamayan ve başka kiracıya ait kimlik **aynı** işlemdir: 404, hiçbir kayıt (ne `Succeeded` ne
@@ -473,9 +482,11 @@ Her eksik: sorun (kaynak:satır, 2026-12-07 `origin/main` 971652cb7 okuması) ·
   (gerçek Mongo; sabotaj: oku-varsa-dön davranışı korunur → ikinci adlar yok → kırmızı) ·
   `Aborted_second_transaction_leaves_only_the_first_names` (gerçek Mongo; sabotaj: birleştirme oturumsuz yazılır → geri alınan
   işlemin adları kalır → kırmızı) · `Merged_changed_names_over_100_fail_the_second_transaction` (gerçek Mongo; sabotaj: birleşik
-  sınır denetimi kaldırılır → 101 adlı satır yazılır → kırmızı) · `Merged_changed_names_are_unique_and_ordinal_sorted` (sabotaj:
-  sıralama kaldırılır → kırmızı) · `Merge_never_reopens_a_released_delivered_or_abandoned_row` (gerçek Mongo; satır `PendingV2` /
-  `Delivered` / `Abandoned`; sabotaj: durum süzgeci kaldırılır → satır değişir → kırmızı) ·
+  sınır denetimi kaldırılır → 101 adlı satır yazılır → kırmızı) · `Merged_changed_names_are_unique_and_ordinal_sorted` (gerçek
+  Mongo; iki ayrı sabotaj: sıralama kaldırılır → kırmızı; tekilleştirme kaldırılır → yinelenen ad → kırmızı) ·
+  `Merge_never_reopens_a_released_delivered_or_abandoned_row` (gerçek Mongo, teori; satır durumu olguları: `Pending` (V1 sahipsiz
+  bırakma, `CentralAuditOutboxStore.cs:121-129`), `PendingV2`, `Delivered`, `Rejected`, `Abandoned`; sabotaj: durum süzgeci
+  kaldırılır → satır değişir → kırmızı) ·
   `Backlog_counts_PendingV2_and_takes_the_oldest_of_both` (sabotaj: yalnız `Pending` sayılır → kırmızı).
 - **Geriye uyumluluk.** İşaretsiz bildirimlerde davranış **aynı**: başarısız komut satır bırakmaz (mevcut test
   `A_failed_marked_command_leaves_nothing` değişmeden yeşil). Tüketiciler `ICentralAuditRegulated` eklemedikçe hiçbir şey değişmez.
@@ -566,14 +577,14 @@ Her eksik: sorun (kaynak:satır, 2026-12-07 `origin/main` 971652cb7 okuması) ·
 - [ ] AC-6 (zorunlu) — DL-2: `ICentralAuditRegulated` bildiriminde başarısız komut, geri alınan işlemin dışında tam bir `Failed` satırı bırakır ve Platform'a `Outcome = 2` gider; testler `Regulated_command_that_throws_leaves_one_failed_row_outside_the_aborted_transaction`, `Failed_row_is_sent_with_platform_outcome_2_and_denied_with_3`.
 - [ ] AC-7 (zorunlu) — DL-2: işaretsiz bildirimde başarısız komut bugünkü gibi satır bırakmaz; test `Unregulated_command_that_fails_leaves_nothing_as_today` ve mevcut `A_failed_marked_command_leaves_nothing`.
 - [ ] AC-8 (zorunlu) — DL-2: `Denied` yalnız bildirimin `ClassifyFailure`'ı `Denied` dönerse; neden kodu §12 biçiminde, istisna mesajı / yığın izi yok; testler `Denied_is_written_only_when_the_body_reports_it`, `Failure_reason_never_carries_exception_message_or_stack`.
-- [ ] AC-9 (zorunlu) — DL-2: red satırı ve okuma satırı `PendingV2` durumuyla yazılır (satır durumu ölçülür; eski sürüm süzgeci test kodunda kopyalanmaz, §16 G-c); testler `Refusal_row_is_written_with_PendingV2_status`, `Read_row_is_written_with_PendingV2_status`.
+- [ ] AC-9 (zorunlu) — DL-2: red satırı `PendingV2` durumuyla yazılır (satır durumu ölçülür; eski sürüm süzgeci test kodunda kopyalanmaz, §16 G-c); test `Refusal_row_is_written_with_PendingV2_status`. Okuma satırının durumu AC-36'dadır (DL-4).
 - [ ] AC-10 (zorunlu) — DL-3: değişen alanlar yalnız ad olarak taşınır, değer alan API yoktur; test `Changed_fields_api_has_no_value_carrying_overload`.
 - [ ] AC-11 (zorunlu) — DL-3: katalog dışı, biçim dışı ya da sınır üstü ad gövde çalışmadan reddedilir; testler `Changed_field_not_in_the_catalog_is_refused_before_the_body_runs`, `Changed_field_name_with_spaces_or_value_shape_is_refused`, `Changed_fields_are_capped_at_100_names_of_64_chars`.
 - [ ] AC-12 (zorunlu) — DL-3: işlem içi satır adları aynı işlemde taşır ve Platform'da `Metadata["changedFields"]` olarak okunur; testler `Changed_names_survive_a_crash_between_commit_and_completion` (§16 G-d; sabotajlı) ve `CentralAuditAppendMongoTests` içinde yeni olgu.
-- [ ] AC-13 (zorunlu) — DL-0: K-1 (kararlandı 2026-12-07), K-2 (kararlandı 2026-12-07), K-3 (kararlandı 2026-12-07), K-5, K-6, K-7, K-8, K-9, K-12, K-14, K-15, K-16 sahip kararları bu pakette kayıtlıdır; bir kararın §22'de yazdığı dilim o karar kaydedilmeden başlamaz.
+- [ ] AC-13 (zorunlu) — DL-0: K-1 (kararlandı 2026-12-07), K-2 (kararlandı 2026-12-07), K-3 (kararlandı 2026-12-07), K-5, K-6, K-7, K-8, K-9, K-12, K-14, K-15 sahip kararları bu pakette kayıtlıdır; bir kararın §22'de yazdığı dilim o karar kaydedilmeden başlamaz. K-16 dilim kapısı **değildir** (CT kararı): DL-4 farmakovijilans için K-1 ile başlar; K-16 yalnız okuma mekanizmasını İK-gizli / KVKK özel nitelikli tekil okumalara uygulamanın kapısıdır.
 - [ ] AC-14 (zorunlu) — DL-4: `AuditOperation.Read = 17` Platform'da ve eşlemede aynı değişiklikte; test `The_platform_enum_mirror_matches_AuditEnums_cs`.
 - [ ] AC-15 (zorunlu) — DL-4: sıra API'de zorlanır — veri yalnız `RecordReadAsync<T>`'nin dönüşüyle verilir ve bu görev satır eklemesi tamamlanmadan tamamlanmaz; `load` `null` döndürürse (bulunamadı / başka kiracı) hiçbir kayıt yazılmaz; testler `Read_record_is_written_before_the_caller_receives_data`, `Read_of_missing_or_foreign_entity_writes_no_record`.
-- [ ] AC-16 (zorunlu) — DL-4: K-1 kararı (2026-12-07): AUD-001 §7 sınıfı tekil hassas okumanın kaydı yazılamazsa veri dönmez ve API'de en iyi çaba modu yoktur; liste okumaları bu yüzeyi kullanmaz; testler `Sensitive_read_returns_no_data_when_its_record_cannot_be_written`, `Read_recorder_has_no_best_effort_mode`.
+- [ ] AC-16 (zorunlu) — DL-4: tekil okuma mekanizmasında kayıt yazılamazsa veri dönmez ve API'de en iyi çaba modu yoktur (sınıftan bağımsız); kullanımı farmakovijilans vakasının tekil açılışında zorunludur (K-1, 2026-12-07), diğer tekil sınıflarda K-16'ya bağlıdır; liste okumaları bu yüzeyi kullanmaz; testler `Sensitive_read_returns_no_data_when_its_record_cannot_be_written`, `Read_recorder_has_no_best_effort_mode`.
 - [ ] AC-17 (zorunlu) — DL-4: okuma kaydı alan değeri taşımaz; `CentralAuditReadRequest`'te kiracı üyesi yoktur ve satır kiracısı `ICentralAuditScope.TenantId`'dir; testler `Read_record_carries_no_field_value`, `Read_request_has_no_tenant_member`, `Read_record_tenant_is_the_scope_tenant`.
 - [ ] AC-18 (zorunlu) — DL-5: `pvg-draft-` + 32 hex biçimi aynı `Guid`'e eşlenir; test `Prefixed_guid_maps_to_the_same_guid_in_D_and_N_form`.
 - [ ] AC-19 (zorunlu) — DL-5: başka her biçim reddedilir ve hata mesajı girdiyi yankılamaz; testler `Anything_but_prefix_plus_32_hex_is_refused`, `Refusal_message_does_not_echo_the_input`.
@@ -588,11 +599,13 @@ Her eksik: sorun (kaynak:satır, 2026-12-07 `origin/main` 971652cb7 okuması) ·
 - [ ] AC-28 (zorunlu) — DL-6: `Pharmacovigilance` kategorisinin `Default` saklama politikası K-14 kararındaki süre ve `AllowTenantOverride` değeriyle tohumlanır; gerçek-Mongo testi `Pharmacovigilance_retention_policy_is_seeded_as_decided_by_K14`.
 - [ ] AC-29 (zorunlu) — DL-4: `RequestType` boş okuma isteği `load` çağrılmadan reddedilir; `EventName` verilirse satırın `EventName` alanına yazılır ve istemci yükünde `Metadata["eventName"]` olarak Platform'a ulaşır; testler `Read_request_without_request_type_is_refused_before_load`, `Read_event_name_reaches_the_platform_payload` (sabotaj: istemci eşlemesinden `eventName` kaldırılır → kırmızı) ve `CentralAuditAppendMongoTests` içinde yeni olgu.
 - [ ] AC-30 (zorunlu) — DL-1: `ICentralAuditOutboxStore` üye kümesi değişmez ve Core projesi yalnız kütüphane test projesine `InternalsVisibleTo` verir; CRM ve Inventory testleri değiştirilmeden derlenir; test `Outbox_store_interface_members_are_exactly_the_v1_set`.
-- [ ] AC-31 (zorunlu) — DL-4: tekil hassas okumanın kaydı yazılamazsa `CentralAuditUnavailableException` atılır, mesajında kiracı / nesne kimliği / alan değeri yoktur ve `load`'un sonucu çağırana verilmez; test `Sensitive_read_returns_no_data_when_its_record_cannot_be_written`.
+- [ ] AC-31 (zorunlu) — DL-4: tekil okumanın kaydı yazılamazsa (mekanizma; farmakovijilans vaka açılışı K-1, diğer tekil sınıflar K-16) `CentralAuditUnavailableException` atılır, mesajında kiracı / nesne kimliği / alan değeri yoktur ve `load`'un sonucu çağırana verilmez; test `Sensitive_read_returns_no_data_when_its_record_cannot_be_written`.
 - [ ] AC-32 (zorunlu) — DL-2: `ICentralAuditRegulated` zorunlu `ClassifyFailure` üyesi taşır ve `CentralAuditFailureClass` döner (Abstractions); başarısız sonucu **koşucu** onunla sınıflar (MediatR ve MediatR'sız yol), `NotRecorded` dönen doğrulama yanıtı kayıt bırakmaz; testler `Regulated_validation_envelope_is_not_recorded_when_the_declaration_classifies_it_so`, `Runner_without_mediatr_classifies_failures_through_the_declaration`, `Regulated_marker_requires_a_failure_classifier`, `Failure_class_type_lives_in_abstractions`.
 - [ ] AC-33 (zorunlu) — DL-2: `ICentralAuditEventName` taşıyan yazma bildiriminin olay adı satırın `EventName` alanına ve Platform yükünde `Metadata["eventName"]`'e ulaşır; `ICentralAuditDeclaration` değişmez; test `Write_event_name_reaches_the_platform_payload`.
 - [ ] AC-34 (zorunlu) — DL-3: aynı komutun ikinci işlemi değişen adlarını aynı satıra birleştirir, geri alınan ikinci işlem yalnız ilk adları bırakır, birleşik liste tekil ve ordinal sıralıdır, 100'ü aşarsa o işlem başarısız olur, sahipsiz bırakılmış / gönderilmiş / `Abandoned` satır yeniden açılmaz (o işlem başarısız olur); gerçek-Mongo testleri `Second_transaction_of_one_command_adds_its_changed_names_to_the_same_row`, `Aborted_second_transaction_leaves_only_the_first_names`, `Merged_changed_names_over_100_fail_the_second_transaction`, `Merged_changed_names_are_unique_and_ordinal_sorted`, `Merge_never_reopens_a_released_delivered_or_abandoned_row` (hepsi sabotajlı, §16 G-c).
-- [ ] AC-35 (zorunlu) — DL-2: olay adı (okuma ve yazma) yalnız servisin `ICentralAuditEventCatalog` kümesindeyse kabul edilir, değilse gövde / `load` çalışmadan reddedilir; katalog kayıtlı değilse olay adı taşıyan her istek reddedilir; test `Event_name_not_in_the_service_catalog_is_refused` (girdi `pvg.case-intake.ahmet-yilmaz`; sabotaj: katalog denetimi kaldırılır → kırmızı).
+- [ ] AC-35 (zorunlu) — DL-2: yazma bildiriminin olay adı yalnız servisin `ICentralAuditEventCatalog` kümesindeyse kabul edilir, değilse gövde çalışmadan reddedilir; katalog kayıtlı değilse olay adı taşıyan her yazma reddedilir; teori testi `Event_name_not_in_the_service_catalog_is_refused` — olgular: (1) yazma, katalog dışı ad `pvg.case-intake.ahmet-yilmaz`; (2) katalog kayıtlı değil; sabotaj: `CentralAuditEventCatalogGuard` denetimi kaldırılır → iki olgu kırmızı. Üçüncü olgu (okuma) DL-4'tedir: AC-37.
+- [ ] AC-36 (zorunlu) — DL-4: okuma satırı `PendingV2` durumuyla yazılır (satır durumu ölçülür); test `Read_row_is_written_with_PendingV2_status` (sabotaj: `Pending` yazılır → kırmızı).
+- [ ] AC-37 (zorunlu) — DL-4: okuma isteğinin `EventName`'i aynı katalog denetiminden geçer, katalog dışıysa `load` çağrılmadan reddedilir; AC-35 teorisinin okuma olgusu `Event_name_not_in_the_service_catalog_is_refused` (olgu 3: okuma, `load` sayacı 0; sabotaj: okuma yolu denetimi atlar → kırmızı).
 
 ## 18. Test Expectations
 
@@ -666,7 +679,7 @@ sıkılaştırır (tanımsız enum reddi). CT-APR-01 gereği onaylayıcı listes
 | K-13 | Denetim ekranı kategori / işlem etiketleri yerelleştirilsin mi, bu FU'da mı? | **Ayrı MOD-0021 takibi; bu FU yalnız anahtarları ekler.** Eksik 6 kategori + `Unconfirmed` mevcut boşluktur; iki yeni değeri bağlayıp diğerlerini bırakmak tutarsız olur. | DL-4, DL-6 |
 | K-14 | Farmakovijilans denetim kayıtlarının saklama süresi ve kiracı geçersiz kılma izni ne olsun? | **Genel tohum değerini kullanma; ayrı, uzun süre ve `AllowTenantOverride = false`.** Tohum yeni kategoriye genel süreyi ve geçersiz kılma iznini kendiliğinden verir (`AuditRetentionPolicySeed.cs:15-29`); farmakovijilans kayıtları düzenleyici saklama yükümlülüğü taşır, kiracının kısaltması uygun değildir. Süre değeri sahibin / kalite-düzenleyici sorumlusunun; bu paket sayı önermez. | DL-6 |
 | K-15 | Yetki katmanındaki red (`Denied`) nasıl kaydedilsin? | **Ayrı takip FU'su; DL-2 yalnız gövde içi reddi kapsar.** Davranış pipeline'ın en içindedir (`CentralAuditBehavior.cs:15-16`), dış red ona ulaşmaz; yetki katmanına (yetki davranışı / `[HasPermission]` süzgeci) kayıt bağlamak her servisin güvenlik yüzeyine dokunur ve ayrı güvenlik incelemesi ister. MOD-0230 "denial events" bu karar kapanana kadar yalnız PVG'nin izin kapısını gövdede çağırdığı ölçüde karşılanır. | DL-2 |
-| K-16 | Aynı kural (kayıt yazılamazsa veri dönmez) İK-gizli (ücret, disiplin, sağlık) ve KVKK özel nitelikli **tekil** okumalara da uygulansın mı? | **Evet.** AUD-001 §7 bu üç sınıfı aynı satırda tutar (`audit-trail-standard.md:251`); erişimin kendisi korunan bilgidir gerekçesi üçü için aynıdır. K-1 yalnız vaka açılışını kapsar; bu karar olmadan `ICentralAuditReadRecorder` yalnız farmakovijilans tekil okumasında kullanılır. | DL-4 |
+| K-16 | Aynı kural (kayıt yazılamazsa veri dönmez) İK-gizli (ücret, disiplin, sağlık) ve KVKK özel nitelikli **tekil** okumalara da uygulansın mı? | **Evet.** AUD-001 §7 bu üç sınıfı aynı satırda tutar (`audit-trail-standard.md:251`); erişimin kendisi korunan bilgidir gerekçesi üçü için aynıdır. K-1 yalnız vaka açılışını kapsar; bu karar olmadan `ICentralAuditReadRecorder` yalnız farmakovijilans tekil okumasında kullanılır. | Dilim kapısı değil (CT kararı): DL-4 farmakovijilans için K-1 ile başlar; K-16 başka tekil sınıflara uygulamanın kapısıdır |
 
 ## 23. Önerilen Kural Metni Değişikliği — sahip onayı gerekir, bu paket yazmaz
 
@@ -681,7 +694,7 @@ sıkılaştırır (tanımsız enum reddi). CT-APR-01 gereği onaylayıcı listes
    ortak iletici + `CentralAuditTransaction.EnlistAsync` (aynı Mongo işlemi) bunu teslim eder (BL-501, Inventory ölçümü);
    Platform içi yol hâlâ K1'e bağlıdır." §4.4 tablosu (`:158-162`) aynı biçimde.
 3. `audit-trail-standard.md:251` (okuma denetimi "yok") → FU03 DL-4 kabul edilince: "ortak iletici okuma kaydı yolu var
-   (`ICentralAuditReadRecorder`, MOD-0021-FU03); yazılamazsa veri dönmez (K-1 kararı, 2026-12-07; yalnız tekil hassas okumalar); ilk tüketici MOD-0230." ve §9 tablosunda
+   (`ICentralAuditReadRecorder`, MOD-0021-FU03); yazılamazsa veri dönmez; farmakovijilans vakasının tekil açılışında zorunlu (K-1, 2026-12-07), İK-gizli / KVKK özel nitelikli tekil okumalarda K-16 kararına bağlı; ilk tüketici MOD-0230." ve §9 tablosunda
    "§7 Okuma denetimi — Hiçbir test" satırına kütüphane testlerinin adı.
 4. `audit-trail-standard.md:118-119` sonrasına: "Ortak iletici yolunda red kaydı K2 sınıfı bildirimlerde zorunludur
    (`ICentralAuditRegulated`), iş işleminin dışında yazılır; doğrulama hatası kaydedilmez." (K-5 kararına bağlı.)
@@ -692,10 +705,10 @@ sıkılaştırır (tanımsız enum reddi). CT-APR-01 gereği onaylayıcı listes
 - [x] Çalışma ağacında ve ilk 400 dal referansında `MOD-0021-FU03` geçmiyor (2026-12-07; 1041 referansın tamamı taranmadı).
 - [x] Backend + dil kaynağı; `shell: none`, `golden_reference: none`, `form_field_count: 0`.
 - [x] Kapsam dışı (PVG kodu, MOD-0230 DL-5, K2 borcu) yazıldı.
-- [x] K-1 kararlandı (2026-12-07, tekil hassas okuma kapalı-başarısız; liste okumaları kapsam dışı).
+- [x] K-1 kararlandı (2026-12-07, farmakovijilans vakasının tekil açılışı kapalı-başarısız; liste okumaları kapsam dışı; diğer tekil sınıflar K-16, açık).
 - [x] K-3 kararlandı (2026-12-07, ortak kütüphane MediatR'sız yüzeyle genişler; PVG MediatR'a geçmez).
 - [x] K-2 kararlandı (2026-12-07, `pvg-draft-` öneki ayrılır, GUID `EntityId`'ye; biçim dışı kimlik reddedilir).
-- [ ] Kalan sahip kararları (K-4 … K-16) kapandı (AC-13 kapısı: K-1, K-2, K-3, K-5, K-6, K-7, K-8, K-9, K-12, K-14, K-15, K-16).
+- [ ] Kalan sahip kararları (K-4 … K-16) kapandı (AC-13 kapısı: K-1, K-2, K-3, K-5, K-6, K-7, K-8, K-9, K-12, K-14, K-15; K-16 kapı değil).
 - [ ] K-10 CT kararı ve DL-0 ölçümü.
 - [ ] Repo Scope dondu (Phase 1.5).
 - [ ] Bağımsız inceleme (CT-APR-02) `UYGUN`.
@@ -715,6 +728,9 @@ sıkılaştırır (tanımsız enum reddi). CT-APR-01 gereği onaylayıcı listes
   `DateTimeOffset` dizi sorunu bu koleksiyonda yoktur.
 - Platform eklemesinde tanımsız enum sayısının kabul edildiği **kod okumasıdır**; JSON bağlayıcısının davranışı çalıştırılarak
   ölçülmedi (DL-6 DoR).
+- Revizyon 4 (tutarlılık): okuma kapsamı her yerde K-1 (farmakovijilans vaka açılışı) / K-16 (diğer tekil sınıflar) diye ayrıldı;
+  K-16 dilim kapısından çıkarıldı (CT kararı); okuma parçaları DL-4'e ait AC-36 / AC-37'ye taşındı; Abstractions dosyaları ve
+  katalog denetimi dosyası Repo Scope'a eklendi; birleştirme testi olguları genişledi.
 - Revizyon 3 (doğrulama KOŞULLU): K-2 kararlandı; K-1 satırında sahip sözü ile CT yorumu / çıkarımı ayrıldı, yayılma K-16'ya
   açıldı; okuma isteğinden `Policy` kaldırıldı; başarısızlık sınıflandırması koşucuya taşındı (`CentralAuditFailureClass`,
   Abstractions); birleştirme oku-birleştir-sırala-`$set` ve durum süzgeçli; olay adı kataloğu (AC-35); AC-9 satır durumu testine
@@ -744,7 +760,7 @@ sıkılaştırır (tanımsız enum reddi). CT-APR-01 gereği onaylayıcı listes
 - MDM / Auth eski kopyalarının ortak ileticiye taşınması (FU-BL501-MIGRATE) — ayrı.
 - Yazma hatası sayacı: `TryAsync` (`CentralAuditRecorder.cs:198-215`) yalnız loglar; tamamlama / red
   yazımının başarısızlığını sağlık denetimine yansıtan süreç içi sayaç ayrı iş (bu FU iddia etmez). Tekil hassas okumada
-  yazılamayan kayıt zaten veri döndürmez (K-1); sayaç yalnız tamamlama ve red yazımları içindir.
+  yazılamayan kayıt zaten veri döndürmez (mekanizma; K-1 / K-16); sayaç yalnız tamamlama ve red yazımları içindir.
 - K-15: yetki katmanı reddinin (`Denied`) merkezi kaydı — ayrı güvenlik-incelemeli FU.
 - §23 kural metni önerisi — sahip onayıyla ayrı iş.
 
@@ -754,9 +770,9 @@ sıkılaştırır (tanımsız enum reddi). CT-APR-01 gereği onaylayıcı listes
 |---|---|---|---|---|---|
 | DL-0 | karar ve ölçüm kapısı (kod yok) | §22, K-10 ölçümü, §5 dondurma, AC-13, AC-25 | E1 | plan satırı yok | plan satırı yok |
 | DL-1 | çekirdek: MediatR'sız koşucu + ince MediatR bağdaştırıcısı (G-a) | §3, §8 (arayüz uyumu, iç erişim), §10, §16 G-a, AC-1…AC-5, AC-24, AC-30 | E2 | plan satırı yok | plan satırı yok |
-| DL-2 | V2 satır altyapısı (`PendingV2`, `AwaitingCommandV2`, gönderici, birikim) + red kaydı Failed / Denied + olay adı (G-c) | §4, §8, §14, §16 G-c, AC-6…AC-9, AC-22, AC-26, AC-27, AC-32, AC-33, AC-35 | E4 | plan satırı yok | plan satırı yok |
+| DL-2 | V2 satır altyapısı (`PendingV2`, `AwaitingCommandV2`, gönderici, birikim) + red kaydı Failed / Denied + olay adı (G-c) | §4, §8, §14, §16 G-c, AC-6…AC-9, AC-22, AC-26, AC-27, AC-32, AC-33, AC-35 (yazma ve kayıtsız katalog olguları) | E4 | plan satırı yok | plan satırı yok |
 | DL-3 | değişen alan adları (G-d) — DL-1 + DL-2'ye dayanır | §4, §8 (çok işlemli komut), §12, §16 G-d, AC-10…AC-12, AC-34 | E4 | plan satırı yok | plan satırı yok |
-| DL-4 | okuma işlemi ve okuma kaydı (G-b) + `AuditLog.Operation.Read` — DL-1 + DL-2'ye dayanır | §16 G-b, §20, AC-14…AC-17, AC-23, AC-29, AC-31 | E4 | plan satırı yok | plan satırı yok |
+| DL-4 | okuma işlemi ve okuma kaydı (G-b) + `AuditLog.Operation.Read` — DL-1 + DL-2'ye dayanır | §16 G-b, §20, AC-14…AC-17, AC-23, AC-29, AC-31, AC-36, AC-37 | E4 | plan satırı yok | plan satırı yok |
 | DL-5 | GUID olmayan kimlik eşleme (G-e) — DL-1'den bağımsız | §16 G-e, AC-18, AC-19 | E2 | plan satırı yok | plan satırı yok |
 | DL-6 | farmakovijilans kategorisi + tanımsız enum reddi + saklama tohumu (G-f) — DL-1'den bağımsız | §16 G-f, §20, AC-20, AC-21, AC-23, AC-28 | E4 | plan satırı yok | plan satırı yok |
 
