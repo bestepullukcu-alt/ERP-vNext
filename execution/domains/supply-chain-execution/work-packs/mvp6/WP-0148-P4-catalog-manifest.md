@@ -1,0 +1,245 @@
+# WP-0148-P4 — MOD-0148 Supplier Portal P4: katalog manifesti (tek sağlayıcı, iki `Tenant` izin anahtarı, kayıt, test)
+
+Tarih: 2026-12-07 · Veren: CT (merkez, Beste adına) · Sahip: **Beste** (FF-1) · Yürüten: geliştirici oturumu
+Durum: **hazır (ready) — 2026-12-07 CT ölçümü, `origin/main` @ `fa6b5d517`:** K-1 paket LF sha `dab26a67…12e6` = `approvals.tsv` satır 101
+(`approve`, bu yolun son satırı) ve CT-APR-02 `reviews.tsv` satır 392 (**UYGUN**); K-2 Auth tarafı (P1) `main`'de; K-3 MOD-0360-FU01 DL-2
+başlamadı; K-4 sahiplik ve sıra (FF-1, FF-2); K-5 `supplier-portal` sağlayıcısı / sabiti `main`'de yok; K-6 Web etiket defteri ölçüldü (yeni fiil /
+satır gerekmez). Açık soru S-1 (rol ekranındaki grup adının 7 dili) çekirdek kapsamı bekletmez, **push'u bekletir** (§6).
+
+- Modül: **MOD-0148 — Supplier Portal**, servis `Diten.SupplyChainService` (5066, AGENTS.md §3 satır 80), kiracı modülü. Gateway 5000 ve
+  `ocelot.json` bu WP'nin kapsamında **değildir** (uç yok, rota yok).
+- Paket: `execution/domains/supply-chain-execution/module-packs/MOD-0148-supplier-portal.md`, LF sha256
+  `dab26a6728a0c2198856bc9cd02e3149dce100d2efe6ec0af50d233bf0d312e6` (CT ölçümü 2026-12-07: `git show origin/main:<yol> | tr -d '\r' | sha256sum`,
+  `origin/main` @ `fa6b5d517`; bu CT çalışma ağacında aynı bayt; 670 satır). Künye `status: ready-for-dev`.
+- Onay: `origin/main` `execution/approvals/approvals.tsv` **satır 101** — sha `dab26a67…12e6`, `approve`, risk **HIGH**, yazan `gmg-10`,
+  onaylayan `bestepullukcu-alt`, 2026-11-17, not "yalnız DL-1, DL-2; P4 öteki §0.0 kapılarından muaf; her §0.0 kapısı, start-on-mock yok"
+  (satır commit'i `56fa0e49e`; `main`'e PR #451 ile girdi, merge `bd5a2c851`, 2026-11-18). Bu yol için önceki satırlar 3 ve 22 eski baytlara
+  bağlı. İnceleme (CT-APR-02): `execution/approvals/reviews.tsv` satır 392 → `docs/records/reviews/MOD-0148/2026-11-17-dab26a67.md` (**UYGUN**, açık engel 0).
+- Karar kayıtları: `docs/records/decisions/2026-12/ct-owner-decisions-2026-12-02-09.md` **FF-1** (modül merkezde devralındı; sahip kararları
+  Beste'nin) ve **FF-2** (sıra: (1) P4 → (2) MOD-0360-FU01 DL-1 → (3) FU01 DL-2 → (4) servis kimliği sorusu; ikisi de `main`'de);
+  paketin sahip kararları `docs/records/decisions/2026-11/mod0148-dc03-consumer-owner-decisions-2026-11-15.md` (P1…P4, 2026-11-16 yanıtları F-2…F-4);
+  dal deseni `ct-owner-decisions-2026-12-02-04.md` **AA-12** (MVP-6 işleri `origin/main`'den kısa dal).
+- Adım: **P4** (paket §0.0 "DC-03 consumer rules" madde P4, satır 127-146; "Teslim dilimleri" notu satır 664-667: P4 DL-1'in ilk parçasıdır, DL-1'in
+  öteki kapılarından önce). Kabul: §16 P4 maddesi (satır 571-573), §0.0 test listesi **T-0148-V1-CAT-01** (satır 290-294); §18 hazırlık listesinin iki açık P4 maddesi (satır 598-599). Kanıt seviyesi: birim testi + sabotaj
+  (E2); katalog kaydı ayrıca (aşağıda §4.3).
+- Yetki: paket > `domain-config.md` > `AGENTS.md` > `.antigravity/`. WP ile paket çelişirse **paket geçerlidir**; çelişkiyi CT'ye yaz,
+  kendin çözme. Bu WP push, PR, `.antigravity/**`, `ocelot.json` ya da Auth değişikliği izni değildir.
+
+Önek: `S = services/Diten.SupplyChainService/src/Diten.SupplyChainService.`, `T = services/Diten.SupplyChainService/tests/Diten.SupplyChainService.Tests/`.
+
+## 0. Başlama kapıları (fail-closed — biri tutmazsa kod yok)
+
+CT ölçümü 2026-12-07; taban `origin/main` @ `fa6b5d517` (2026-12-04 15:02 +0300). Satır numaraları bu commit'tendir.
+
+1. **K-1 — Paket sha'sı, onay ve inceleme satırı.** `git show HEAD:execution/domains/supply-chain-execution/module-packs/MOD-0148-supplier-portal.md | tr -d '\r' | sha256sum`
+   → `dab26a67…12e6`; raporun ilk satırına yaz. `approvals.tsv`'de bu yolun **son** satırı: 2. sütun `dab26a67…`, 3. sütun `approve` (bugün satır 101);
+   `reviews.tsv`'de aynı sha için satır (bugün 392, **UYGUN**). Sha farklıysa ya da aynı yol için sonradan başka satır yazılmışsa **dur**.
+   CT ölçümü: **karşılandı**. `python3 scripts/pack_approval.py check <paket> --ref origin/main` 170 sn'de bitmedi, durduruldu — **ölçülmedi**;
+   satırlar elle okundu (WP-0147-DL3 K-2 ile aynı durum).
+2. **K-2 — Auth tarafı önce (P1, XMC-001).** İki anahtar Auth'un otomatik verme yollarının dışında olmalı:
+   `services/Diten.AuthService/src/Diten.AuthService.Domain/Authorization/ExplicitGrantOnlyPermissions.cs:116` (`SupplierPortalRead`), `:122`
+   (`SupplierPortalSubmit`), küme `:124-131`. `main`'e commit `264533f21` (MOD-0360-FU01 DL-2.0, AC-28) ile, PR #466 (merge `11633db7e`, 2026-12-01)
+   üzerinden girdi; onay `approvals.tsv:112` (MOD-0360-FU01 r4, onaylayan Ali). CT ölçümü: **karşılandı**. Dalda doğrula (çıkış 0):
+   `git merge-base --is-ancestor 11633db7e HEAD`.
+3. **K-3 — MOD-0360-FU01 DL-2 başlamadı.** P4, FU01 DL-2'den önce `main`'de olmalı (paket satır 132-133). CT ölçümü (`origin/main`): Auth'ta
+   tedarikçi giriş kapısı (`/api/supplier-auth/*`) yok; `main`'deki FU01 işi DL-1 (PR #483, merge `bf76872fb`) ve DL-2.0'dır. **Karşılandı.**
+   FU01 DL-2 bu WP'nin dalı `main`'e girmeden başlarsa **dur**, CT'ye yaz (sıra FF-2).
+4. **K-4 — Sahiplik ve sıra.** FF-1 (merkez devraldı) ve FF-2 madde (1) (P4 ilk iş) `main`'de. Paket §14 "tek yazıcı" (manifest ve kompozisyon
+   satırı) MVP-6 CT'dir; FF-1 ile modül merkez CT'ye geçti — bu WP'yi veren CT, `Program.cs`'teki **tek satırı** bu iş için yetkilendirir
+   (başka satır yok). **Karşılandı.**
+5. **K-5 — Çakışma yok.** `origin/main`'de `S.Api/ModuleRegistration/` altında `ModuleCode = "supplier-portal"` veren sağlayıcı yok;
+   `supplychain.supplier-portal.*` sabiti SupplyChain'de yok (`git grep -i "supplier-portal\|SupplierPortal" origin/main -- services/Diten.SupplyChainService`
+   boş). Slug kaynağı: `execution/registries/module-id-registry.md:367` (`MOD-0148 | Supplier Portal | supplier-portal`). **Karşılandı.**
+   Not: kayıt defteri satırının durum hücresi hâlâ `draft` / "NOT ready-for-dev" der; paket (`ready-for-dev`, onaylı) üstündür — defter
+   düzeltmesi bu WP'nin işi değildir (S-4).
+6. **K-6 — Web etiket defteri (ölçüldü, kod değişikliği gerektirmez).** `frontend/Diten.Web/tests/role-assignments-label-ledger.test.js` her
+   manifestin `ModuleManifestPermission` anahtarlarını da okur (dosya başı yorum, satır 10-16). Fiiller `read` ve `submit` köprüde var
+   (`frontend/Diten.Web/Views/Governance/RoleAssignments/_IndexL10n.cshtml:169`, `:199`). Satır adı: anahtarın kaynağı (`supplier-portal`) manifestin
+   `ModuleCode`'u ile aynı olduğundan satır grubun kendisidir, ayrı `Perm.Entity.*` gerekmez (aynı testte `platform.tasks.read` / modül `tasks` örneği, satır 295 — **CT çıkarımı**).
+   Geliştirici dilim sonunda bu vitest'i koşar; kırmızıysa **dur**, CT'ye yaz (frontend bu WP'nin izinli dosyası değildir; XMC-001).
+7. **K-7 — Kısa dal (AA-12).** Dal **CT tarafından** `origin/main`'den açılır; önerilen ad **`feature/sce/mod-0148-p4-catalog-manifest`** (S-2),
+   taban `fa6b5d517` ya da CT'nin vereceği daha yeni `origin/main` commit'i. Doğrula (çıkış 0): `git merge-base --is-ancestor bd5a2c851 HEAD`
+   (onay satırı) ve K-2'deki komut. Dal ana checkout'un hat dalı (`feature/sce/mod-0173-inventory-ledger-valuation`) **değildir**; paket künyesindeki
+   eski `feature/sce/mod-0148-supplier-portal` de kullanılmaz.
+8. **K-8 — Ortam.** Ana checkout'ta derleme / test **yok** (Inventory 5067 oradan `dotnet watch` ile koşar). Derleme, test ve sabotaj **ayrık LF
+   worktree**'de: `git -c core.autocrlf=false worktree add --detach <yol> <commit>`; kanıt `git ls-files --eol` örneğinde `w/lf` (CRLF kopyada
+   DocsPathGuard ve sözleşme özetleri yanlış kırmızı verir). Bu iş MongoDB gerektirmez (T-0148-V1-CAT-01 saf birim testi); dilim sonu SupplyChain
+   takımının **tamamı** koşulacağı için SupplyChain ortam tarifi WP-0184-DL3 §0 K-6'daki gibidir (sekiz değişken, tek üyeli replica set, port 27022+,
+   yalnız loopback; 27017 kullanılmaz; `INVENTORY_TEST_MONGO` boş). Aynı anda tek test koşusu.
+9. **K-9 — Dilim başı taban koşusu** (§4.4) koşulmadan kod yazılmaz; taban kırmızıları adıyla rapora, aynı gün `main`'de ölçülerek ayrılır.
+10. **K-10 — Paketi oku (satır numaralarıyla, özet yetmez):** §0.0 tablo 41-58, "Still gates" 59-72, P1 81-93, P4 127-146; §5 Repo Scope (Phase B yol listesi)
+    419-431; §14 507-525; §16 P4 571-573; CAT-01 290-294; §18 598-599; "Teslim dilimleri" 655-670. Kural: `.antigravity/rules/module-self-registration-standard.md`
+    §2d (satır 85-97: `ApiPermissions`, kapsam tam `"Tenant"`, ilk itişte doğru olmalı — Auth kapsamı düşürmez). Emsal:
+    `services/Diten.PlanningService/src/Diten.PlanningService.Api/ModuleRegistration/MrpManifestProvider.cs` (sayfasız manifest, `ApiPermissions`).
+
+## 1. Kapsam
+
+### 1.1 İzinli dosyalar (paket satır 135-138 ve 426-429 — başka yol yok)
+
+| # | Dosya | Değişiklik |
+|---|---|---|
+| F1 | `S.Api/ModuleRegistration/SupplierPortalManifestProvider.cs` (yeni) | Tek sağlayıcı (§2.1) |
+| F2 | `S.Infrastructure/Features/SupplierPortal/SupplierPortalPermissions.cs` (yeni) | İki `public const string` (§2.2); yer emsali `S.Infrastructure/Features/Carriers/CarrierPermissions.cs`, paket Phase B yolu `src/**/Features/SupplierPortal/**` |
+| F3 | `S.Api/Program.cs` | **Tek satır** `builder.Services.AddSingleton<IModuleManifestProvider, SupplierPortalManifestProvider>();` — `:157` (Claims) satırından sonra, `if (demandSeed is not null)` bloğunun **dışında**, kısa gerekçe yorumuyla (MOD-0148 P4, sayfasız; K-4) |
+| F4 | `T/SupplierPortal/SupplierPortalManifestProviderTests.cs` (yeni) | T-0148-V1-CAT-01 (§3) |
+
+Dosya adları öneridir; yer ve sayı bağlar. Ad değişirse rapora yazılır.
+
+**Değişmez (bağlayıcı):** controller, handler, rota, `[HasPermission]`, `.review` anahtarı (paket satır 138); öteki manifest sağlayıcıları;
+`T/ModuleRegistration/EnforcedPermissionDeclarationGuardTests.cs` (bu adımda değişmesi gerekmez — §5 not); `T/CentralAudit/**`;
+`services/Diten.AuthService/**` (P1 Auth'un işidir, K-2'de bitti); `services/Diten.Building.Blocks/**`; sözleşmeler (`docs/analysis/contracts/**`,
+`supplier-performance.openapi.yaml`); `frontend/**` (S-1 kararı başka demedikçe); `gateway/**`, `ocelot.json`; `.antigravity/**`; paket ve kayıt defteri.
+
+**XMC-001:** başka modülün dosyasında (Carrier, Loads, Returns, Claims, S&OP, Capacity, Shipment, SupplierPerformance, Auth, Platform, Web) kırmızı
+ya da değişiklik gerekirse **dur**, CT'ye yaz.
+
+### 1.2 Kapsam dışı
+
+DL-1 ve DL-2'nin bütün işi (uçlar, `actor_type` / `amr` / `binding_rev` denetimleri, depo, denetim kaydı); CAT-01'in ters yönü (DL-1'in ilk
+`[HasPermission]` ucuyla gelir, paket satır 293-294); ekran ve 7 dil ekran metni (paket: v1'de ekran yok); rol şablonu / tohum (paket satır 520-521:
+"No role seed for portal keys"); katalog kaydının canlı ölçümü (§4.3 — FU01 DL-2'nin ortamında); dev'e dağıtım.
+
+## 2. Üretim kodu
+
+### 2.1 Sağlayıcı (F1) — değerler
+
+Paketin bağladığı değerler (satır 130-131, 290-292): `ModuleCode = "supplier-portal"`, `IsTenantAssignable = true`, `Pages` **boş**,
+`ApiPermissions` = tam iki öğe, ikisinin de `Scope = "Tenant"`. Paketin bağlamadığı, emsalden alınan değerler (CT önerisi, SOFT metadata —
+Platform bir kez tohumlar, sonra operatörün; `ModuleManifestDocument.cs` başlık yorumu):
+
+| Alan | Değer | Kaynak |
+|---|---|---|
+| `ModuleName` | `SupplierPortal` | emsal deseni (PascalCase) |
+| `DisplayName` | `Supplier Portal` | paket başlığı / kayıt defteri |
+| `Domain` | `SupplyChainExecution` | SupplyChain sağlayıcılarının hepsi (`CarrierManagementManifestProvider.cs:16`) |
+| `Service` | `DitenSupplyChainService` | aynı (`:17`) |
+| `ModuleVersion` | `1.0.0` | aynı |
+| `SortOrder` | `460` | SCE dizisi 390…450 (Shipment 390, Carrier 400, Loads 410, Returns 420, Claims 430, S&OP 440, Capacity 450); sonraki boş onluk |
+| `Icon` | `bx-store` | öneri; SOFT |
+| `IsBaseline` | `false` | kiracı ataması gerekir |
+| `ApiPermissions[0]` | `new(SupplierPortalPermissions.Read, "Read supplier portal", "Tenant")` | §14 |
+| `ApiPermissions[1]` | `new(SupplierPortalPermissions.Submit, "Submit on supplier portal", "Tenant")` | §14 |
+
+Sağlayıcı anahtarları **F2 sabitlerinden** okur (ayrı özel metin yok; Carrier'daki kayma riskini burada baştan kapatır). Sınıf yorumu: MOD-0148 P4,
+§2d istisnası (paket satır 138-141: anahtarlar §14'te tanımlı, DL-1'den itibaren uygulanır; P4 sırasında hiçbir controller uygulamaz), K-2 (Auth
+önce), kapsamın ilk itişte doğru olması gerektiği.
+
+### 2.2 Sabitler (F2)
+
+`SupplierPortalPermissions.Read = "supplychain.supplier-portal.read"`, `SupplierPortalPermissions.Submit = "supplychain.supplier-portal.submit"`.
+**Yalnız bu iki sabit** — `.review` yok (paket satır 138, 291). Metin Auth'taki karşılıklarıyla (`ExplicitGrantOnlyPermissions.cs:116`, `:122`) bayt
+bayt aynıdır; bu eşitlik testte ölçülür (§3 CAT-01 (f)), çünkü fark olursa Auth'un otomatik verme yasağı yeni anahtarı kapsamaz.
+
+### 2.3 Kayıt (F3)
+
+Tek `AddSingleton` satırı; `ModuleRegistrationHostedService` (`Program.cs:165`) kayıtlı her sağlayıcıyı Platform'a iter (best-effort; boş yapılandırmada
+uyarı yazar ve döner). Sayfa olmadığı için "ölü gezinme" kuralı (`Program.cs:158-159` yorumu) bu sağlayıcıya uygulanmaz; satır `demandSeed`
+koşulunun **dışında** durur. `ComposedFeatureControllerFilter` (`Program.cs:233-270`) controller süzer; SupplierPortal'da controller olmadığı için
+etkisi yoktur.
+
+## 3. Test — T-0148-V1-CAT-01 (F4; MongoDB gerekmez)
+
+Her madde kendi `[Fact]`'i; yorum `// CAT-01 (x)`. Sabitler **yansıtmayla** okunur (`SupplierPortalPermissions`'ın `public const string` alanları).
+
+| # | Önerilen ad | İddia |
+|---|---|---|
+| (a) | `Cat01a_Identity_is_supplier_portal_tenant_assignable_with_no_pages` | `ModuleCode = "supplier-portal"`, `IsTenantAssignable = true`, `IsBaseline = false`, `Pages` boş (paket satır 290-292) |
+| (b) | `Cat01b_ApiPermissions_are_exactly_read_and_submit` | `ApiPermissions` null değil; anahtar kümesi = `{ supplychain.supplier-portal.read, supplychain.supplier-portal.submit }` (sıra bağımsız, ordinal), sayı 2, yinelenen yok |
+| (c) | `Cat01c_Every_ApiPermission_scope_is_Tenant` | her öğenin `Scope`'u ordinal olarak tam `"Tenant"` (§2d: başka değer atlanır ya da yanlış kapsamla kalıcı olur) |
+| (d) | `Cat01d_No_review_key` | hiçbir anahtar `.review` ile bitmez; yansıyan sabitlerde de yok |
+| (e) | `Cat01e_Reflected_constants_equal_declared_keys` | yansıyan sabit sayısı 2; sabit kümesi = (b) kümesi (iki yön) |
+| (f) | `Cat01f_Keys_match_Auth_explicit_grant_only_spelling` | (b)'deki iki metin, Auth kaynak dosyasındaki `SupplierPortalRead` / `SupplierPortalSubmit` değerleriyle ordinal eşit — dosya **metin olarak** okunur (repo kökünden göreli yol; derleme bağımlılığı eklenmez; emsal `T/CentralAudit/CentralAuditDeclarationTests.cs:36`, `:111` `RepositoryRoot()` deseni) |
+| (g) | `Cat01g_Provider_is_composed_once` | gerçek `Program.cs` host'unda `IModuleManifestProvider` kayıtları arasında **tam bir** `SupplierPortalManifestProvider`. Host, var olan kompozisyon guard'ının fikstürüyle kurulur (`T/CompositionRootGuardTests.cs:39` `IClassFixture<CompositionRootGuardTests.Host>`, aynı koleksiyon `:33`; emsal iddia `:104-109`); değişken `SUPPLYCHAIN_COMPOSITION_GUARD_MONGO_URI` (`:41`; boşsa guard **kırmızıdır**, atlanmaz — `:28`). Yeni ortam değişkeni eklenmez |
+
+(g) fikstürü yeniden kullanmak için `CompositionRootGuardTests.cs`'i değiştirmek gerekirse (ör. `Host` erişilebilir değilse) **dur**, CT'ye yaz (F4 dışında dosya yok).
+
+## 4. Sabotaj ve ölçüm
+
+### 4.1 Sabotajlar (hepsi **üretim koduna**; ayrık worktree; commit'e girmez)
+
+Her biri: değişiklik → kırmızı test adı + çıktı özeti → **bayt-eşit geri al** (dosyanın LF sha256'sı önce = sonra) → yeşil; `git status` temiz.
+Testin kendi kopyasını bozmak sabotaj sayılmaz (Çekirdek 10).
+
+| # | Üretim dosyası | Geçici değişiklik | Kırmızı olması gereken |
+|---|---|---|---|
+| CAT-S1 | F1 | `ApiPermissions`'tan `.submit` öğesi çıkarılır (paket satır 292) | (b), (e) |
+| CAT-S2 | F1 | `.read` öğesinin kapsamı `"PlatformAdmin"` (paket satır 292) | (c) |
+| CAT-S3 | F2 + F1 | üçüncü sabit `Review = "supplychain.supplier-portal.review"` ve manifeste eklenir | (b), (d), (e) |
+| CAT-S4 | F1 | `ModuleCode = "supplier-portals"` | (a) |
+| CAT-S5 | F1 | bir sayfa eklenir (`/SupplyChain/SupplierPortal`) | (a) |
+| CAT-S6 | F2 | `Submit` metni `supplychain.supplier-portal.send` | (f) (ve (b)) |
+| CAT-S7 | F3 | `AddSingleton` satırı kaldırılır | (g) |
+
+Beklenen yan kırmızılar (bilgi, rapora adıyla): CAT-S5 `role-assignments-label-ledger` vitest'ini kırmızı yapabilir (yeni sayfa satırı); bu, hedef
+testin kırmızısının yerine geçmez.
+
+### 4.2 AC → kanıt (paket §16 P4, §0.0 CAT-01)
+
+| Ölçüt | Kanıt |
+|---|---|
+| Manifest tam iki anahtar, kapsam `Tenant`, `.review` yok, kimlik değerleri | (a)…(e) yeşil; CAT-S1…CAT-S5 |
+| Auth yasağı aynı anahtarları kapsar | (f) yeşil; CAT-S6; K-2 |
+| Kompozisyonda tek kayıt | (g) yeşil; CAT-S7 |
+| `main`'de, CT-APR-01'den sonra, FU01 DL-2'den önce | K-1, K-3; push / PR / birleştirme anı (S-3) |
+| Katalog kaydı: iki anahtar `Tenant`, otomatik verme yok | §4.3 — bu WP'nin kod kabulünü bekletmez; FU01 DL-2'nin kapısıdır |
+
+### 4.3 Katalog kaydı (paket satır 141-142: "a record from the environment where MOD-0360-FU01 DL-2 measures the catalog")
+
+P4 kodu `main`'e girip dev ortamı çalıştıktan sonra, FU01 DL-2'nin ölçtüğü ortamda: Auth kataloğunda iki anahtar, kapsam `Tenant`, modül
+`supplier-portal`; Admin / Viewer şablonu ve SuperAdmin tam katalog yolunda **yok**. Kaydı CT (ya da FU01 DL-2 yürütücüsü) yazar; yer
+`docs/records/audits/<yyyy-aa>/mod0148-p4-catalog-<tarih>.md` (CT önerisi, `docs-organization`). Geliştirici filo başlatmaz.
+
+### 4.4 Ölçüm komutları (filtresiz; en fazla 2 tam koşu: dilim başı + dilim sonu)
+
+- **SupplyChain:** `dotnet test services/Diten.SupplyChainService/tests/Diten.SupplyChainService.Tests` (`~filter` yok; K-8 ortamı; çıktı dosyaya,
+  boruya verilmez). Sabotaj koşuları hedef test adıyla süzülebilir; kabul koşusu filtresizdir.
+- **Web (K-6):** `frontend/Diten.Web` içinde `npx vitest run tests/role-assignments-label-ledger.test.js` dilim başı ve sonu — sonuç aynı (yeşil).
+- **Mimari:** `dotnet test tests/architecture/TenantArchitecture.ArchitectureTests` — dilim başı ve sonu sayıları; yeni kırmızı yok.
+- **Kapsam kanıtı:** `git diff --name-only <taban>..<dilim-sonu>` yalnız F1…F4; `git diff <taban>..<dilim-sonu> -- S.Api/Program.cs` tek eklenen
+  satır (+ yorum).
+
+## 5. Kurallar
+
+- **Kiracı (Çekirdek 2):** bu adım veri okumaz / yazmaz. Kapsam `Tenant` (kiracıya atanabilir anahtar); `PlatformAdmin` yasak.
+- **Yetki (Çekirdek 3):** uç yok. `EnforcedPermissionDeclarationGuardTests.Declared()` yalnız `Pages`'i okur (`:127-130`); `ApiPermissions` onun
+  gözünde yoktur. P4'te uygulanan anahtar olmadığından guard yeşil kalır. **Not (DL-1 için, bu WP'de değişmez):** DL-1'in ilk `[HasPermission]` ucu
+  `supplier-portal` alanında "enforced but undeclared" kırmızısı verir; DL-1 iş notu guard'ın `ApiPermissions`'ı da okumasını kapsamına almalı (CT notu).
+- **Dil (Çekirdek 4):** yeni kullanıcı metni yok; `DisplayName` ve izin görünen adları katalog verisidir. Rol ekranındaki grup adı → S-1.
+- **Korunan yollar (Çekirdek 6):** `.antigravity/**`, `ocelot.json`, `_Layout.cshtml`, Archive, `services/Diten.Building.Blocks/**` dokunulmaz.
+- **Git (GIT-002):** `main`'e commit / push yok; stage **yalnız açık dosya yoluyla**; hook / imza atlanmaz; yıkıcı komut yok. Yerel commit serbest,
+  ileti `feat(sce): MOD-0148 P4 — …`. **Push ve PR yok** — Beste'nin açık onayıyla, öncesinde `origin/main` birleştirmesi (merge commit) ve K-1 / K-2 /
+  K-3 yeniden ölçümü. Anahtarlar itildikten sonra kalıcıdır (Auth silmez, kapsam düşürmez — paket satır 144-146): push öncesi (b) ve (c) son kez okunur.
+- **Commit sırası (öneri):** (1) F2 + F1 + F4 — sağlayıcı, sabitler, test; (2) F3 — kompozisyon satırı + (g). Her commit derlenir.
+
+## 6. Açık sorular
+
+| # | Soru | Sahip | Durum / öneri |
+|---|---|---|---|
+| S-1 | Rol İzinleri ekranında `supplier-portal` grubunun adı: SharedResource'ta `Nav.Module.SUPPLIERPORTAL` yok (sayfasız emsaller `Nav.Module.MRPREPLENISHMENT`, `Nav.Module.SAFETYSTOCKOPTIMIZATION` var). Eklenmezse grup başlığı her dilde kodun insanlaştırılmış hali ("Supplier Portal") görünür; test kırmızısı olmaz (`role-assignments-module-label.test.js` bunu bekler) ama Türkçe ekranda İngilizce kalır (Çekirdek 4). Paketin P4 listesi resx'i saymaz | Beste | **TBD** — CT önerisi: bu WP'ye dar ek (7 `SharedResource.{dil}.resx`'e tek `Nav.Module.SUPPLIERPORTAL` satırı; WP-0184-DL3 Ek A / BBB-3 deseni, sahip kararıyla bilinçli genişletme). Karar gelene dek kod commit'leri sürer, **push yapılmaz** |
+| S-2 | Dal adı `feature/sce/mod-0148-p4-catalog-manifest`, taban `fa6b5d517` | CT | öneri; CT dalı açınca kesinleşir |
+| S-3 | Push / PR: AA-12 kısa dalı için push izni, PR'ı kim açar, birleştirme kimde (merge commit). Paket P4'ün FU01 DL-2'den **önce** `main`'de olmasını ister | Beste; birleştiren Ali (GMG-ERP) | **TBD** — CT önerisi: RR-3 deseni (yazar açar, Ali birleştirir); FU01 DL-2 iş notu "P4 `main`'de" kapısını taşır |
+| S-4 | `execution/registries/module-id-registry.md:367` MOD-0148 satırı `draft` / "NOT ready-for-dev" diyor; paket `ready-for-dev` ve onaylı | CT | bu WP'yi bekletmez; defter düzeltmesi ayrı CT kayıt işi |
+| S-5 | Paket künyesindeki `owner`, `status_note` ve §14 "single writer = MVP-6 CT" metni FF-1'den önceki durumu anlatır | CT | FF-1: bir sonraki paket revizyonunda; sha değişeceği için ayrı onay ister. Bu WP K-4'te yorumu yazdı |
+
+## 7. Teslim raporu (bu sırayla)
+
+1. Paket sha256 (K-1), onay satırı (satır no + sha), inceleme satırı; `<taban>` ve iki `merge-base --is-ancestor` çıktısı (K-2, K-7); dal adı.
+2. K-3 yeniden ölçümü (FU01 DL-2 başladı mı).
+3. Ortam: worktree yolları ve LF kanıtı; SupplyChain değişkenlerinin adları (değer değil).
+4. Commit listesi (SHA + ileti) ve `git diff --stat <taban>..<dilim-sonu>`.
+5. Takım sayıları dilim başı / sonu: SupplyChain, mimari, label-ledger vitest (geçen / kalan / atlanan); kırmızılar adıyla; taban kırmızılarının `main` ölçümü.
+6. CAT-01 (a)…(g) — test adı + sonuç, ayrı satırlar.
+7. Sabotaj tablosu CAT-S1…CAT-S7: dosya, değişiklik, kırmızı test adı + çıktı özeti, yan kırmızılar, geri alma sha256 (önce = sonra), geri yeşil.
+8. Sağlayıcının son değerleri (§2.1 tablosu, uygulanan haliyle).
+9. XMC-001 bulguları; açık noktalar ve CT'ye sorular.
+
+## 8. Kural haritası (AGENTS.md §6.1)
+
+- **Daima:** `multi-tenancy`, `security-jwt`, `git-safety`, `code-style`, `docs-organization`, `cross-module-change-consent`.
+- **Kayıt / izin:** `module-self-registration-standard` (§2d), `permission-key-standard`.
+- **Test / kanıt:** `status-reporting-and-evidence`, `dev-runbook`.
+
+Dosyalar `.antigravity/rules/<ad>.md`; okumak serbest, yazmak yasak.
+
+**Tahmini boyut:** 4 dosya (2 yeni üretim, 1 satır kompozisyon, 1 yeni test); ~60 satır üretim + ~120 satır test; yarım gün (sabotajlar ve iki tam
+takım koşusu dahil).
