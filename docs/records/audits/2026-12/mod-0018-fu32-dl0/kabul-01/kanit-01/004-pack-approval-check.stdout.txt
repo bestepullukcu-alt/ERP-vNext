@@ -1,0 +1,21 @@
+pack sha256 at HEAD: 43130db8b940bff25d7d57ca34378e89d193505acc7d0e08669025ebbb162e2a
+PACK-APPROVAL v1 — execution/domains/platform-shared-services/module-packs/MOD-0018-FU32-warehouse-crm-barcode-count-recall-role-grants.md @ HEAD
+hesaplanan risk: HIGH
+  - 'Entity Fields' altında değişti: | `Permission.Module` | Manifest kodunun küçük harfi (`InternalPermiss
+  - 'Entity Fields' altında değişti: | `Permission.Module` | Manifest kodunun küçük harfi (`InternalPermiss
+  - 'Entity Fields' altında değişti: | `RolePermission.GrantSource` / `.SourceModuleCode` | Çapraz satır: `
+  - 'Entity Fields' altında değişti: | `RolePermission.IsDeleted` / `.DeletedAt` | Eşitlemenin silmesi bugü
+  - 'Entity Fields' altında değişti: | `RolePermission.GrantSource` / `.SourceModuleCode` | Çapraz satır: `
+  - 'Entity Fields' altında değişti: | `RolePermission.IsDeleted` / `.DeletedAt` | Eşitlemenin silmesi fizi
+  - 'Repo Scope' altında değişti: yazılmayan dosya HEAD `576552baa`'da mevcuttur.
+  - 'Repo Scope' altında değişti: yazılmayan dosya HEAD `04cf5cf0c`'te mevcuttur.
+  - 'Repo Scope' altında değişti: **DL-0 — Auth (Görüntüleyici dışlaması, K-7 (a); ilk dilim, başka K ka
+  - 'Repo Scope' altında değişti: - `services/Diten.AuthService/src/Diten.AuthService.Domain/Authorizati
+  - 'Repo Scope' altında değişti: `EntitlementOnlyViewerPermissions` (`:120-172`) ve `ViewerAutoGrantExc
+  - 'Repo Scope' altında değişti: `"crm.account-ship-to.read"` ve kaynak yorumu (MOD-0018-FU32 DL-0, K-7
+inceleme (CT-APR-02): gerekli — künye dışında içerik değişti; künye alanı 'consumer_module' değişti
+  - başka sürümlere 2 inceleme (UYGUN DEĞİL: 0) — bu sürüm için sayılmaz
+  - bu sürüm için 1 inceleme: claude UYGUN
+insan adımı: satırı ekleyen bestepullukcu-alt, merge eden gmg-erp (fa6b5d5175ef) — git'ten türetildi; PR #493: açan bestepullukcu-alt, merge eden gmg-erp (GitHub)
+sonuç: onaylı — HIGH · onaylayan GMG-ERP · 2026-12-03
+çıkış: 0
