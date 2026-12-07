@@ -6,7 +6,9 @@ Artifact/ArtifactData aracı bu ortamda yok; kullanıcının verdiği claude.ai 
 
 ## Güncel odak
 
-- **Test:** SDK02 PLANNED. Owner07 ile yalnız kaynak hazırlığı tamamlandı: ayrı yazar Source22(11dosya/1064110B) ve ayrı kanıt ajanı teslim etti; Root byte/745pin/AST/PSsyntax doğruladı. D16F1audit/F2erkenprincipal/F3pendingiş mekanizmaları açık; DRAFT_STOP ve3duruş noktası, A2/GOyok. Yeni sahip onayı beklenmiyor; teknik kanıt eksik. Ürünkodu0/taslak11/belge5. Kayıt: `docs/records/audits/2026-12/pvg-acl-neg-r5-01/SDK-ACQUISITION-02-SOURCE22-CT-VERIFICATION-01.md`.
+- **Belge:** Tek sonraki ürün önerisi DL-5 denetim yazımı; SDK gerektirmeyen kapsam/sözleşme taslağı hazır. İlk karar MOD-0021 sahibinde, imzacı kişi TBD; kod onayı beklenmeden yalnız hazırlık yapıldı. Taslak: `docs/roadmap/plans/pvg-mod0230-dl5-audit-write-2026-12-07/DRAFT-02.md`. Ürün kodu0/belge13.
+
+- **Test:** SDK ZIP/Source22 CANCELLED — durduruldu, gerekçe: kendi koyduğumuz kural. Normal Windows PowerShellde global SDK yokluğu doğrulandı; resmî Microsoft8.0.428 kurucusu SHA512/Authenticode doğrulanıp exit0 ile kuruldu. PVG restore0/Release build0(0hata/0uyarı); kök restore1 yalnız sln/csproj yokluğu. Ortam temizlenmiyor. Kayıt: `docs/records/audits/2026-12/pvg-normal-sdk-reset-2026-12-07-01/RECORD.md`.
 
 - **Belge:** S-86 üreticisinin gerçek require kapısı 0; normal v1.1 prompt kapısı keşif aracının CRLF/Git-LF kaynak hash farkını reddetti. Orijinal Git baytlarıyla dış kopyadan yeni keşif ve üretim araç-sürüm denetimi yapıldı, yöntem bağımsız UYGUN. v1.2 normal kapısı 0; ilk üretici teslimi statik incelemede reddedildi; R1 yalnız aynı PS1 düzeltmesidir. Kayıt: `docs/records/audits/2026-11/pvg-s86-dispatch-01/DOR-UPDATE-02.md`.
 
