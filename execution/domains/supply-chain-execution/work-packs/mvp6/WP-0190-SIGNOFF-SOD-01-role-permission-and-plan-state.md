@@ -2,8 +2,7 @@
 
 Tarih: 2026-12-07, akşam yeniden ölçüm (ilk taslak 2026-12-01, `6def2c7a0`; bu sürüm onu tamamen yerine koyar) · Veren: CT (merkez, Beste adına) ·
 Sahip: **Beste** · Yürüten: geliştirici oturumu (MVP-6, merkez)
-Durum: **taslak (draft) — kod yok.** Kod başlama kapılarından açık kalan: **K-1b** (paket künyesinde `approval_status: pending` → dağıtım kapısı
-durur; çözüm r9e, yalnız künye — §6) ve **K-3** (kod sırası, Beste kararı — §5 S-1). Bu ikisi kapanınca durum **hazır (ready-for-dev)** olur.
+Durum: **HAZIR (ready-for-dev) — CT, 2026-12-07 gece.** K-1b **KAPALI**: r9e (`4e1c29a6…`, yalnız künye) onay satırıyla PR #501 ile `main`'de (`971652cb7`). K-3 **KAPALI**: CCC-70 kod kuyruğu (0190 DL-4) ve CCC-81 (aynı anda iki kod işi, farklı servis). Dal: `feature/sce/mod-0190-dl4-signoff-sod`, CT tarafından `origin/main`'den açılır.
 Yayın kapıları (Y-1…Y-4) kodlamayı bloklamaz. Bu belge kod, commit, push ya da dağıtım izni değildir.
 
 > **Kapı sözcükleri (bu sürümden itibaren).** **KAPALI** = kapı karşılandı, engel değil. **AÇIK** = engel sürüyor. Önceki sürümde "KAPALI"
