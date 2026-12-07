@@ -2,7 +2,7 @@
 
 Tarih: 2026-12-07 · Veren: CT (merkez, Beste adına) · Sahip: **Beste** · Yürüten: (a) port satırı — CT / merkez belge işi;
 (b) rota ve gateway testleri — **integration-agent** (`.antigravity/agents/integration-agent.md`); (d) canlı tur — CT
-Durum: **TASLAK — başlama kapıları P-3 (`.antigravity/**` kapsamı, S-1), P-4 (dal tabanı, S-2) ve canlı tur ortamı (S-3) açık; kod yok**
+Durum: **HAZIR (ready-for-dev) — CT 2026-12-07; sahip kararları CCC-48…CCC-51, CCC-54. Dal `feature/scp/mod-0191-port-route-01` origin/main `b30aa12b2`'dan (CT açar). Canlı tur (S-3) ayrı adım: zaman dilimi ve hesaplar Beste'den.**
 
 - **Modül:** MOD-0191 Safety Stock Optimization (supply-chain-execution), servis `Diten.SafetyStockService`, MVP-4, kiracı modülü.
 - **Karar:** `docs/records/decisions/2026-12/ct-owner-decisions-2026-12-07-01.md` **CCC-5** (satır 15): "SafetyStock (5069) AGENTS.md §3 port
@@ -50,8 +50,8 @@ MVP-1 hattı (ana checkout) `ee02dfe11`.
 |---|---|---|
 | P-1 | CCC-5 karar kaydı main'de ya da CT zincirinde okunur | **karşılandı** (CT zinciri, `ct-owner-decisions-2026-12-07-01.md:15`) |
 | P-2 | Paket sha `588c451e…` + `approvals.tsv` son satırı `approve` (WP-MOD0191-DL1-TEST-GAPS T-1 ile aynı ölçüm) | **karşılandı** (`origin/main` `84b0713e4` sha yeniden ölçüldü) |
-| P-3 | **`.antigravity/**` kapsamı (S-1).** CCC-5 yalnız AGENTS.md §3'ü adlandırır; paket X-2 (satır 427, 881) `.antigravity/rules/ports.md` kaydını da ister; `AGENTS-REFERENCE.md:70` "5069 boş kalır" der. `.antigravity/**` değişikliği Çekirdek 6 / AGENTS.md §4 gereği **Beste'nin açık onayını** ister. Onay yoksa bu iş yalnız `AGENTS.md`'ye yazar ve `.antigravity/**`'e **hiç dokunmaz**; `sync_adapters.py` bir `.antigravity/**` ya da beklenmeyen dosya üretirse **dur**, CT'ye yaz | **açık** |
-| P-4 | **Dal tabanı (S-2)** — CT dalı açar; integration-agent dal açmaz | **açık** |
+| P-3 | **`.antigravity/**` kapsamı (S-1).** CCC-5 yalnız AGENTS.md §3'ü adlandırır; paket X-2 (satır 427, 881) `.antigravity/rules/ports.md` kaydını da ister; `AGENTS-REFERENCE.md:70` "5069 boş kalır" der. `.antigravity/**` değişikliği Çekirdek 6 / AGENTS.md §4 gereği **Beste'nin açık onayını** ister. Onay yoksa bu iş yalnız `AGENTS.md`'ye yazar ve `.antigravity/**`'e **hiç dokunmaz**; `sync_adapters.py` bir `.antigravity/**` ya da beklenmeyen dosya üretirse **dur**, CT'ye yaz | **KARŞILANDI — CCC-48:** Beste `.antigravity/rules/ports.md` 5069 satırını ve `.antigravity/AGENTS-REFERENCE.md:70` için tarihli düzeltme notunu onayladı (yalnız bu iki ek). `sync_adapters.py` başka `.antigravity/**` ya da beklenmeyen dosya üretirse yine **dur** |
+| P-4 | **Dal tabanı (S-2)** — CT dalı açar; integration-agent dal açmaz | **KARŞILANDI — CCC-49:** `origin/main` `b30aa12b2`'dan kısa dal `feature/scp/mod-0191-port-route-01` |
 | P-5 | Ortam: derleme / test **ayrık LF worktree**'de (`git -c core.autocrlf=false worktree add --detach …`); ana checkout'ta derleme / test yok (filo kilidi). Gateway testleri `GatewayProgramHost` ile aynı süreçte gerçek Program'ı açar (`GatewayPipelineCorrelationTests.cs:62,72`) — aynı anda tek gateway test koşusu | koşulur |
 | P-6 | Dilim başı taban koşusu (§5.3) koşulmadan değişiklik yok; taban kırmızıları adıyla rapora | koşulur |
 
