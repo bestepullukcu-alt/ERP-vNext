@@ -12,8 +12,9 @@ namespace Diten.Web.Controllers;
 // MOD-0181 DL-4 — Fark İzi (COUNTVARIANCES, Variance Trace) — pack §2.4, §8.5, §8.13, §11: tenant shell MVC controller, route
 // /Warehouse/CountVariances. The browser talks only to this same-origin controller; it calls Gateway 5000 /api/warehouse/count-variances (and the
 // recount under /cycle-counts) with CycleCountGatewayClient (cookie bearer, X-Tenant-Id, the company header, the page's Accept-Language). Decisions
-// only on "Sayım" rows; "Elle" rows are read-only (§2.4). Four eyes: the screen withholds "Onayla" from the line's counter / the count's submitter
-// (selfApproval) — the service still answers 403 COUNT_SELF_APPROVAL_FORBIDDEN; the screen rule never replaces the server's (§8.5).
+// only on "Sayım" rows; "Elle" rows are read-only (§2.4). Four eyes: the screen withholds "Onayla / Reddet" from the line's counter / the count's
+// submitter (selfApproval; r9 AA-7 / D-26 — reject too) — the service still answers 403 COUNT_SELF_APPROVAL_FORBIDDEN; the screen rule never replaces
+// the server's (§8.5).
 [Authorize]
 [Route("Warehouse/CountVariances")]
 public sealed class CountVariancesController : Controller
