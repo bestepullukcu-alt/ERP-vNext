@@ -58,19 +58,19 @@ bizim taslağımızı geçer, fark sahibe sorulur; taslağımızın yeni sürüm
 ## Asgari ve eksik
 - **Süreç:** sabit adım kimlikleri; en az bir uçtan uca senaryo; oluşan her kaydın sahibi modül; sürüm ve sınıf. Roller, iş kuralları, istisnalar isteğe bağlıdır. Teknik modül ve takip paketi muaftır.
 - **MVP planı:** her satırda modül (MOD kimliği ya da "aday"), sıra, bağlı olduğu modül, MUST/SHOULD/COULD, bağlı süreç; plan başına sürüm, MVP kapsamına karar veren rol, bir ortak senaryo.
-- Eksik engel değildir. Sahibe geçerlilik sorusuyla aynı mesajda söylenir ve `soru` girdisi olur: diğer birimden mi istensin, tamamlatılsın mı, olduğu gibi mi kalsın (eksik kayıtta durur)?
+- Eksik engel değildir. Sahibe geçerlilik sorusuyla aynı mesajda söylenir ve `soru` girdisi olur: diğer birimden mi istensin, tamamlatılsın mı, olduğu gibi mi kalsın?
 
 ## "Geçerli"
-- **Deneme:** sohbet, belgeler kayda geçince (tarama temiz) tek mesajda sorar: belgeleri adı ve sürümüyle sayar, varsa eksiği söyler. Sahip "geçerli" der; tek söz, sohbetin o mesajda adı ve sürümüyle saydığı bütün belgeler içindir ("ek geçerli" = adı verilen ek). Sohbet belge başına `bitti` girdisi yazar ("Kayıt"); kule `teyit`i ve kendi `belge` ya da MVP girdisini yazar.
+- **Deneme:** sohbet, belgeler kayda geçince (tarama temiz) tek mesajda sorar: belgeleri adı ve sürümüyle sayar, varsa eksiği söyler. Sahip "geçerli" der; tek söz, sohbetin o mesajda adı ve sürümüyle saydığı bütün belgeler içindir ("ek geçerli" = adı verilen ek). Sohbet belge başına `bitti` yazar ve kuleyi uyandırır (`wake.md`; açılışta teyitsiz geçerli belge varsa da); kule `teyit`i ve kendi `belge` ya da MVP girdisini yazar.
 - **GitHub biçimi** (canlıya geçişe dek yürürlükte değil): `.ees/standards/github-form.md` G6.
 
-Takımlar bu sohbetin `plan:` girdisine değil, kulenin teyitten sonra yazdığı girdiye ya da brifteki ada ve SHA-256'ya
+Takımlar `plan:` girdisine değil, kulenin teyitten sonraki girdisine ya da brifteki ada ve SHA-256'ya
 dayanır (IB4). Geçerliden önce belgeyi yalnız bu sohbet ve analisti okur.
 
 ## Kayıt
 - Tek kayıt: kayıt klasöründe `lanes/plan.md`. Biçim kule komutundaki gibi (`yazar · tür · YYYY-AA-GG SS:DD · metin`, tek cümle, en çok 200 karakter, kural numarası yok); yazar `plan:`. Kişi yalnız koduyla (`people.md`) görünür; kodu olmayan ad `[ad çıkarıldı]` yazılır ve sahibe söylenir.
 - Girdiler yalnız eklenir: uzunluğu yazmadan önce ölç (`printf '%s' '<girdi>' | LC_ALL=en_US.UTF-8 wc -m`; `'` yerine `'\''`); yazılmış girdi silinmez, kısaltılmaz; düzeltme yeni girdidir.
-- Sohbetin türleri: `durum` (sahibin burada verdiği iş, sahibin sözüyle; ilerleme) · `soru` · `cevap` (sahibin bu sohbette verdiği cevap; soruyu kapatır, kule kutusunu kaldırır) · `gelen` (IB12) · `bitti` (geçerlilik girdisi: `plan: · bitti · <zaman> · geçerli · <ad> · sürüm N · sha256 <değer> · sahibin sözüyle`). `brif`i yalnız kule, kişinin sözüyle yazar; `teyit`i kule.
+- Sohbetin türleri: `durum` (sahibin burada verdiği iş, sahibin sözüyle; ilerleme) · `soru` · `cevap` (sahibin bu sohbette verdiği cevap; soruyu kapatır, kule kutusunu kaldırır) · `gelen` (IB12) · `bitti` (geçerlilik girdisi: `plan: · bitti · <zaman> · geçerli · <ad> · sürüm N · sha256 <değer> · sahibin sözüyle`). `brif`i yalnız kule, kişinin sözüyle yazar.
 - Dal ve çalışma ağacı yoktur: sohbet depoya yazmaz.
 
 ## Notlar ve teslim

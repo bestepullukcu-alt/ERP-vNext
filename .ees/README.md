@@ -49,6 +49,7 @@ Bayt sayıları bu yazıda `wc -c` ile ölçüldü; sınırın 100 bayt yakını
 | `templates/lane-record.md` | Takım kaydının örnek girdileri (on iki takım girdisi, bir kanca girdisi) | A (başlık 8); devir ve kapanış örnekleri: B; bekleme kancası örneği: C; kural turu (3 Aralık): açılış ve soru–cevap örnekleri; 2.268 / 2.500 bayt |
 | `templates/lane-slices.md` | Dilim döngüsünün dokuz adımı | kural turu (3 Aralık): takım komutundan sözcüğü değişmeden taşındı; bir dilimle denenmedi; 3.860 / 4.500 bayt |
 | `templates/handover.md` | Teslim listesi ve zip: dışarı gidecek dosyaların tek çağrılık komutu ve çıktılarının anlamı | kural turu (3 Aralık): planlama komutundan taşındı, komut bloğu bayt bayt aynı (`cmp`); yeni yerinden okunarak denenmedi; 1.909 / 2.000 bayt |
+| `templates/wake.md` | Kuleyi uyandırma notu: planlama sohbeti "geçerli"den sonra kuleye tek satırlık haber gönderir; not onay değildir | 7 Aralık'ta yazıldı; iki rol ajanıyla denendi; gerçek iki sohbet arasında denenmedi |
 | `templates/module-close.md` | Modül kapanışı: altı belge, bağlantı tablosu, adımlar, rapor | B (başlık 12); modül turu adımı: C; 3.969 / 4.000 bayt, sınırda |
 | `adapters.json` | Dağıtım listesi ve boyut sınırları (kopyalama aracı okur) | 20 kayıt: eski düzen 7, yeni düzen 13 (kule, planlama ve takım komutu, araştırma, canlı deneme, sekiz ajan); 34 kopya (eski 13, yeni 21); `--check` → `OK 34 adapter(s)` |
 | `scripts/ees/sync_adapters.py` | Kopyaları üretir ve denetler (eski ve yeni düzen birlikte) | yürürlükte; bu yeniden kurulumda `scripts/ees/` altına taşındı ve güncellendi |
@@ -184,6 +185,7 @@ eksikse yanına not iliştirir, giden evrakı listesiyle zarfa koyar; imzayı at
 | Değişim kökü (depo dışı): `in/`, `own/<mvp>/` | Gelen paketler ve bizim eklerimiz (adları "Ne nerede durur" tablosunda) | kule, takımlar | dosya dolabı |
 | Kayıt klasörü (depo dışı): `lanes/plan.md` | Planlama sohbetinin tek kaydı: iş, soru, cevap, gelen paket, kayda geçen belgenin SHA-256'sı, geçerlilik | planlama sohbeti, kule | kayıt masasının defteri |
 | `.ees/templates/handover.md` | Teslim listesi ve zip komutu (3 Aralık'ta planlama komutundan taşındı); çalıştırmadan hemen önce okunur; en çok 2.000 bayt | planlama sohbeti, takım | zarfın üstündeki döküm kuralı |
+| `.ees/templates/wake.md` | Kuleyi uyandırma notu: ne zaman, kime, nasıl, ne yazılır; sınırı (başka sohbete yazılmaz, yazışma okunmaz) | planlama sohbeti | kapıyı çalmak; içeri girip karar vermek değil |
 | Teslim klasörü (depo dışı; yerini kişi söyler) | Giden dosyaların kopyası, teslim listesi (`handover-list-<tarih>.tsv`) ve zip (`handover-<tarih>.zip`) | taşıyan kişi | giden evrak zarfı |
 
 **Bir belge nasıl girer** (örnek: bir iş süreci belgesi)
@@ -1035,6 +1037,34 @@ iki dosya değişmeden kopyalandı (parmak izleri kaynakla aynı), denetim ve ta
 ajanda çıkan iki kusur (bir seçeneğe "(Önerilen)" yazılması; kapatmanın `durum` girdisiyle yazılıp eski sorunun açık kalması) kural
 metninde giderildi ve ikinci ajanla baştan denendi. **Denenmeyen:** düğme kutusunun kendisi (rol ajanında kutu aracı yoktur, sorular
 düz metin yazıldı); "sürsün" ve "başka biri" cevapları; yol (a) ve (c). İlk gerçek deneme sahibin yeniden açacağı sohbettir.
+
+**Dördüncü düzeltme (aynı gün): planlama sohbeti kuleyi kendisi uyandırır.** Sahibin sözü: "Neden ben uyandırıyorum? … Eğer benden
+onay aldıysa git bunu gönder. … gerekirse Intek'i yeniden arşive alalım. Tekrar açalım. O kendi uyandırsın." İkinci adım bitince
+(iki belge "geçerli") haberi kuleye sahibin taşıması gerekiyordu: kayıt ortaktı ama hiçbir sohbet ötekini uyandırmıyordu.
+
+| Konu | Yer | Önce | Sonra |
+|---|---|---|---|
+| "Geçerli"den sonra kule | planlama komutu "Geçerli"; yeni şablon `templates/wake.md` | sahip kule sohbetine geçip yazardı | sohbet `bitti` girdilerini yazınca kuleye tek satırlık not gönderir; açılışta teyitsiz geçerli belge varsa da |
+| Notun yetkisi | `templates/wake.md` | — | not yalnız haberdir; onay, teyit ya da sahibin sözü değildir; kule teyidi sahibe yine kendisi sorar (kule komutu "Geçerlilik", değişmedi) |
+| Kimi uyandırır | `templates/wake.md` | — | bu deponun klasöründe açık duran, adı tam `DTN-EES-CT` olan tek sohbet; yoksa ya da birden çoksa gönderilmez, sahibe söylenir |
+| Sınır | `templates/wake.md` | kuralda yoktu; gerçek sohbet öteki sohbetlerin yazışmalarında arama yaptı | oturum araçları yalnız bu not içindir; başka sohbete yazılmaz, yazışma okunmaz, aranmaz |
+
+**Güvenlik özelliği.** Bir sohbetin yazdığı hiçbir şey sahibin sözü sayılmaz: kule `teyit`i yalnız sahibin kule sohbetindeki kendi
+cevabıyla yazar. Uygulama, başka sohbetten gelen turu gönderen sohbetin adıyla işaretler; not da kendini `plan: · uyandırma` diye
+tanıtır. Kule komutu değişmedi (12 bayt boş yeri var, gerek olmadı).
+
+**Bayt sınırı yine yükseltilmedi.** Planlama komutunda bir cümleye ek yapıldı; yer, başka cümlede duran kısa sözler çıkarılarak açıldı
+("`teyit`i kule" aynı bölümde zaten yazıyor; "(eksik kayıtta durur)"; "bu sohbetin"; "("Kayıt")"): 9.491 → 9.496 bayt (sınır 9.500).
+Yeni şablonun bayt sınırı yoktur.
+
+**Nasıl denendi.** Aynı üç test dosyası (119 test) yeşil. İki kör rol ajanı, sahibin gerçek kaydının kopyası üzerinde (14 satır; iki
+belge geçerli, kule teyidi yok). Planlama sohbeti (standart seviye, yüksek efor): açılışta şablonu okudu, altı sohbetlik listeden
+doğru kuleyi tek başına seçti (arşivdeki, başka klasördeki ve adı yalnız benzeyen elendi), tek satırlık notu yazdı, kayda `kule
+uyandırıldı` girdisini ekledi, sahibe tek cümleyle söyledi. Kule (üst seviye, yüksek efor): notu onay saymadı, kayda hiçbir şey
+yazmadı, teyidi sahibe tek kutuyla sordu. Üçüncü bir rol ajanı "geçerli" sözünün geldiği turda da aynı notu gönderdi (aynı adlı ama
+başka klasördeki sohbet elendi). **Denenmeyen:** gerçek iki sohbet arasında gönderme (rol ajanında oturum aracı yoktur; araç
+çağrıları yazıyla gösterildi); gönderme aracının izin penceresi çıkarıp çıkarmadığı; "kule bulunamadı" ve "gönderilemedi" yolları.
+İlk gerçek deneme sahibin yeniden açacağı planlama sohbetidir.
 
 ## Açık kararlar (sahibin sözünü bekleyenler)
 
