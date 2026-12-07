@@ -25,8 +25,8 @@ public sealed class ReturnsController(ISender sender, ReturnRequestContext conte
     public async Task<IActionResult> Create([FromBody] JsonElement body, CancellationToken ct) => ReturnWireResponse("createReturn", await sender.Send(new CreateReturnCommand(body), ct));
     [HttpPost("{returnId}/transition"), ReturnPermission(ReturnPermissions.Transition)]
     public async Task<IActionResult> Transition(string returnId, [FromBody] JsonElement body, CancellationToken ct) => ReturnWireResponse("transitionReturn", await sender.Send(new TransitionReturnCommand(Guid.Parse(returnId), body), ct));
-    // Pack :437: logs carry operation/result/correlation/replay. The correlation (the Shipment root on mutations) is added by
-    // CorrelationIdEnricher (Program.cs).
+    // Pack :437: logs carry operation/result/correlation/replay. The correlation (the request's own X-Correlation-Id; on
+    // createReturn it becomes the return's root, MOD-0186 r12 §36 RR-1, RR-4) is added by CorrelationIdEnricher (Program.cs).
     private IActionResult ReturnWireResponse<T>(string operation, Response<T> response)
     {
         logger.LogInformation("Return outcome {Operation} {Status} {ErrorCode} {IdempotentReplay}",

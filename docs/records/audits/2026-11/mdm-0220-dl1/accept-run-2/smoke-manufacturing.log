@@ -1,0 +1,20 @@
+  Geri yüklenecek projeler belirleniyor...
+  Geri yükleme için tüm projeler güncel.
+  Diten.BuildingBlocks.Security.Secrets -> /Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.Building.Blocks/Diten.BuildingBlocks.Security.Secrets/bin/Debug/net8.0/Diten.BuildingBlocks.Security.Secrets.dll
+  Diten.BuildingBlocks.Eventing -> /Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.Building.Blocks/src/Diten.BuildingBlocks.Eventing/bin/Debug/net8.0/Diten.BuildingBlocks.Eventing.dll
+  Diten.BuildingBlocks.ModuleRegistration.Abstractions -> /Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.Building.Blocks/src/Diten.BuildingBlocks.ModuleRegistration.Abstractions/bin/Debug/net8.0/Diten.BuildingBlocks.ModuleRegistration.Abstractions.dll
+  Diten.BuildingBlocks.ListExport -> /Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.Building.Blocks/src/Diten.BuildingBlocks.ListExport/bin/Debug/net8.0/Diten.BuildingBlocks.ListExport.dll
+  Diten.ManufacturingService.Domain -> /Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.ManufacturingService/src/Diten.ManufacturingService.Domain/bin/Debug/net8.0/Diten.ManufacturingService.Domain.dll
+  Diten.ManufacturingService.Application -> /Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.ManufacturingService/src/Diten.ManufacturingService.Application/bin/Debug/net8.0/Diten.ManufacturingService.Application.dll
+  Diten.ManufacturingService.Persistence -> /Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.ManufacturingService/src/Diten.ManufacturingService.Persistence/bin/Debug/net8.0/Diten.ManufacturingService.Persistence.dll
+  Diten.ManufacturingService.Infrastructure -> /Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.ManufacturingService/src/Diten.ManufacturingService.Infrastructure/bin/Debug/net8.0/Diten.ManufacturingService.Infrastructure.dll
+  Diten.ManufacturingService.Api -> /Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.ManufacturingService/src/Diten.ManufacturingService.Api/bin/Debug/net8.0/Diten.ManufacturingService.Api.dll
+  Diten.ManufacturingService.Tests -> /Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.ManufacturingService/tests/Diten.ManufacturingService.Tests/bin/Debug/net8.0/Diten.ManufacturingService.Tests.dll
+/Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.ManufacturingService/tests/Diten.ManufacturingService.Tests/bin/Debug/net8.0/Diten.ManufacturingService.Tests.dll (.NETCoreApp,Version=v8.0) için test çalıştırması
+VSTest sürümü 17.11.1 (arm64)
+
+Test yürütmesi başlatılıyor, lütfen bekleyin...
+Toplam 1 test dosyası belirtilen desenle eşleşti.
+Sonuç Dosyası: /Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/docs/records/audits/2026-11/mdm-0220-dl1/accept-run-2/smoke-manufacturing.trx
+
+Başarılı!  - Başarısız:     0, Başarılı:    11, Atlanan:     0, Toplam:    11, Süre: 199 ms - Diten.ManufacturingService.Tests.dll (net8.0)

@@ -1,0 +1,81 @@
+{
+ "argv": [
+  "zsh",
+  "/private/tmp/claude-501/-Users-alitufanoglu-ERP-vNext--claude-worktrees-mdm-fu07-dl1-r1/8333d21d-59cc-4ea8-8b26-233454800462/scratchpad/full_suite.sh",
+  "docs/records/audits/2026-11/mdm-fu07-dl1/full-suite-1"
+ ],
+ "artifacts": [
+  {
+   "bytes": 5048,
+   "path": "docs/records/audits/2026-11/mdm-fu07-dl1/full-suite-1/full-api.log",
+   "sha256": "a1a60283669fe59266e0833a0f726e868952e4bbf376e93ba50cf6f772466ea1"
+  },
+  {
+   "bytes": 10516018,
+   "path": "docs/records/audits/2026-11/mdm-fu07-dl1/full-suite-1/full-api.trx",
+   "sha256": "02e16fd5fb478b62b0454cb7942010052fd0da268cf1b73bce5581018ed9b9bd"
+  },
+  {
+   "bytes": 17869,
+   "path": "docs/records/audits/2026-11/mdm-fu07-dl1/full-suite-1/full-app.log",
+   "sha256": "34ce836080065ce2242be1a3facadd29ace0c1b73ebf4f3fc99024df2def32e3"
+  },
+  {
+   "bytes": 5509647,
+   "path": "docs/records/audits/2026-11/mdm-fu07-dl1/full-suite-1/full-app.trx",
+   "sha256": "b2e4f0a17ea69f98d31b8c2a930b3776c023a41c0b2d3df7695b8eaf826090e5"
+  },
+  {
+   "bytes": 934,
+   "path": "docs/records/audits/2026-11/mdm-fu07-dl1/full-suite-1/full-arch.log",
+   "sha256": "a1ea26fe7dd2c986341e4932345e94a5d3cc4f7e100e8178e99dc1dbde1f83a4"
+  },
+  {
+   "bytes": 394410,
+   "path": "docs/records/audits/2026-11/mdm-fu07-dl1/full-suite-1/full-arch.trx",
+   "sha256": "25240dec70eb35f503a7e09d01c180028f62c3375583f7fb32f97c0dab2bf851"
+  },
+  {
+   "bytes": 2030,
+   "path": "docs/records/audits/2026-11/mdm-fu07-dl1/full-suite-1/full_suite.sh",
+   "sha256": "335a5c0dae8fbfe57f05f1981b1773e79236c352d81ba4f18e3f1f1b2c124e02"
+  },
+  {
+   "bytes": 486,
+   "path": "docs/records/audits/2026-11/mdm-fu07-dl1/full-suite-1/known-failures-arch.txt",
+   "sha256": "71b6e39a62d1eabcedb25a6a41375912941fe0cf8e8e344f6f1fa5478fa0615e"
+  },
+  {
+   "bytes": 125,
+   "path": "docs/records/audits/2026-11/mdm-fu07-dl1/full-suite-1/mongod-after.txt",
+   "sha256": "fca915c038913242493b52a8382a9d5c0db94ad72f3904cbc4ff011973d928ba"
+  },
+  {
+   "bytes": 125,
+   "path": "docs/records/audits/2026-11/mdm-fu07-dl1/full-suite-1/mongod-before.txt",
+   "sha256": "fca915c038913242493b52a8382a9d5c0db94ad72f3904cbc4ff011973d928ba"
+  },
+  {
+   "bytes": 0,
+   "path": "docs/records/audits/2026-11/mdm-fu07-dl1/full-suite-1/stderr.txt",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "bytes": 1769,
+   "path": "docs/records/audits/2026-11/mdm-fu07-dl1/full-suite-1/stdout.txt",
+   "sha256": "dd781d4e63f32fbf5ccc2681859fe80db61d7d01a51a880077e1feab2aab5726"
+  }
+ ],
+ "commit": "5ff9b1a79eb8357e05caca72d0496d1406c5683f",
+ "cwd": ".",
+ "exit": 0,
+ "finished_utc": "2026-12-02T11:30:27Z",
+ "format": "run-record-v1",
+ "out": "docs/records/audits/2026-11/mdm-fu07-dl1/full-suite-1",
+ "started_utc": "2026-12-02T11:10:42Z",
+ "tool": {
+  "path": "scripts/run_record.py",
+  "sha256": "37bd43bae3296df1a569f73aa29d1bc15732ab703177321989aa171354ef09cf"
+ },
+ "tree": "bc6505e1b7fcb0f3d262f2058e8fe1dfb6fbd388"
+}

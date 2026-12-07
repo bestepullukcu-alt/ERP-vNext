@@ -565,7 +565,14 @@ def today_problems(ctx: "Ctx", i: int) -> list[str]:
 # 2026-11-12/13) only REORDERED reviews.tsv rows — no row lost, none added (measured: `history --base origin/main` names
 # only these two; `git blame` credits 0 rows of either ledger to them at 5591b1213's descendants). Every break after
 # a1aba4066 is still a break.
-HISTORY_BASELINE = "a1aba4066cef02cac1a3801ab606049385aa2004"
+# EES 2.14 addendum (owner decision 2026-12-07, CCC-22): moved to the MVP-1 line merge f9fabc641 (2026-12-03; it descends
+# from a1aba4066, the earlier baseline, and from aaf5214ee). Two line merges under it (aaf5214ee 2026-11-23: approvals.tsv +
+# reviews.tsv; f9fabc641 2026-12-03: approvals.tsv) only REORDERED rows — no row lost, none added (measured against the
+# max-count union of their parents); `history --ref ee02dfe11 --base origin/main` (fa6b5d517) named only these two (and
+# 7af8b3000, an ancestor of both already on main, only because GitHub was unreachable); `git blame` credits 0 rows of either
+# ledger to them, at themselves and at the line tip ee02dfe11. f9fabc641 is the earliest commit under which both lie.
+# Every break after f9fabc641 is still a break.
+HISTORY_BASELINE = "f9fabc64192a07a4c6eb93595110c5b557780bfd"
 # The seven reorder merges under it. git blame credits a row such a merge MOVED to the merge itself, but the merge added
 # no row; so a row credited to one of them has no measurable human step (main_merge refuses it) — never the human step
 # of the pull request that carried the merge (review: 36 reviews.tsv rows are credited to 7bd1d0bae on main; their real
@@ -576,7 +583,10 @@ BASELINE_REORDERS = frozenset({
     "48d217a22b0b20568a0729748fb34cca68708cea", "1936c9ba34fb19dae15cb9be292778a19710ff3c",
     "8f9027ad87763927fb7377e9450986142a9bf3eb",
     # EES 2.14 addendum (2026-11-13): the two reorder merges under the moved baseline
-    "11c37f79d9629898e13c06dffc8365c08d1920ce", "727d99414a65ba5f991762390b0dffc0aefd5d7f"})
+    "11c37f79d9629898e13c06dffc8365c08d1920ce", "727d99414a65ba5f991762390b0dffc0aefd5d7f",
+    # EES 2.14 addendum (2026-12-07, CCC-22): the two reorder merges under the moved baseline (blame credits 0 rows to
+    # them today; listed like 11c37f79d / 727d99414 so a row ever credited to them is refused, not passed)
+    "aaf5214ee2aa19472f558e521cc8296910afff19", "f9fabc64192a07a4c6eb93595110c5b557780bfd"})
 
 
 @cached(1)
