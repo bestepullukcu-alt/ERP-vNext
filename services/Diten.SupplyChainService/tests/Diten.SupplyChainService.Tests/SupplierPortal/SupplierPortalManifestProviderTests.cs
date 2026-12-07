@@ -3,6 +3,7 @@ using System.Text.RegularExpressions;
 using Diten.BuildingBlocks.ModuleRegistration.Abstractions;
 using Diten.SupplyChainService.Api.ModuleRegistration;
 using Diten.SupplyChainService.Infrastructure.Features.SupplierPortal;
+using Microsoft.Extensions.DependencyInjection;
 using Xunit;
 
 namespace Diten.SupplyChainService.Tests.SupplierPortal;
@@ -104,3 +105,20 @@ public sealed class SupplierPortalManifestProviderTests
     }
 }
 
+/// <summary>
+/// T-0148-V1-CAT-01 (g) — the provider is composed exactly once in the production container (CompositionRootGuardTests' host;
+/// SUPPLYCHAIN_COMPOSITION_GUARD_MONGO_URI, red when unset). Outside the demand-seed condition, so it reaches the catalog
+/// registration on every host.
+/// </summary>
+[Collection(Diten.SupplyChainService.Tests.CompositionRootGuardCollection.Name)]
+public sealed class SupplierPortalManifestCompositionTests(Diten.SupplyChainService.Tests.CompositionRootGuardTests.Host host)
+    : IClassFixture<Diten.SupplyChainService.Tests.CompositionRootGuardTests.Host>
+{
+    [Fact] // CAT-01 (g)
+    public void Cat01g_Provider_is_composed_once()
+    {
+        var providers = host.Services.GetServices<IModuleManifestProvider>().ToArray();
+        Assert.Single(providers, p => p is SupplierPortalManifestProvider);
+        Assert.Single(providers, p => p.GetManifest().ModuleCode == "supplier-portal");
+    }
+}
