@@ -9,6 +9,11 @@ scope: D-17 (K-168, K-169, K-170) — MOD-0147 Supplier Performance & Risk, teda
 measured_against: origin/main @ 9ecce653c (2026-12-03); LL-* kararları çalışma ağacı HEAD aa25421a1'de (henüz main'de değil)
 ---
 
+> **SUPERSEDED (CT, 2026-12-07) — kararlar MM-1, NN-7… ile verildi.** Bu taslağın soruları (Q-1…Q-9) sahip kararlarıyla kapandı:
+> MM-1 (`ct-owner-decisions-2026-12-03-08.md`), NN-6…NN-10 (`…-12-03-09.md`), OO-1…OO-13 (`…-12-03-10.md`), WW-1…WW-12 (`…-12-04-06.md`),
+> XX (`…-12-04-07.md`), YY (`…-12-04-08.md`), ZZ (`…-12-04-09.md`); paket D-17e (`origin/main` `approvals.tsv:155`). Bu dosya yalnız tarihsel
+> kayıttır; bağlayıcı değildir, silinmez. Ön bilgi bloğu (YAML) bozulmasın diye not onun hemen altındadır.
+
 # MOD-0147 — D-17 tedarikçi karnesi ekranı (sahip kararı TASLAĞI)
 
 **Taslaktır; onay değildir, kod, commit ya da dağıtım izni değildir.** Sahip "evet" derse CT bu taslaktan kesin karar kaydını
