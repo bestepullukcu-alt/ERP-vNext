@@ -50,8 +50,13 @@ dependencies:
 >
 > **İkinci tur (2026-12-07).** Bağımsız inceleme `docs/records/reviews/MOD-0155-FU08/2026-12-07-9f25cf03.md` (F-1…F-15)
 > bulguları `origin/main` abfc43f0f'de yeniden ölçüldü ve pakete işlendi; ikinci tur sahip kararları K-FU08-5…K-FU08-8
-> (Beste, 2026-12-07) kilitli. Work Center tarafında üç ölçülmüş boşluk Ali'ye açık karar K-FU08-9 olarak yazıldı (§18).
+> (Beste, 2026-12-07) kilitli. Work Center tarafında üç ölçülmüş boşluk Ali'ye K-FU08-9 olarak soruldu (§18).
 > Bu turda eklenen kod atıfları abfc43f0f'den ölçüldü.
+>
+> **Üçüncü tur (2026-12-07).** K-FU08-9 Ali tarafından kapandı (9-A dil başlığı, 9-B Kanban, 9-C ret metinleri; §18,
+> §19); Beste geri çekme / zaman aşımı / görev ayrılığı sonuç kurallarını onayladı (K-FU08-10); FU06 ayna notu (FU06 incelemesi 7286779b F-3) AC-30 /
+> S-40 ve §5'e işlendi. Bu turda eklenen kod atıfları `origin/main` 971652cb7'den ölçüldü. Ölçümde çıkan tek yeni soru
+> K-FU08-11 (Ali): Tasks çeviri yükü `Views/Tasks/_IndexL10n.cshtml` dosyasına `CrmVisitWi` satırları (§18).
 
 ## 0. Kimlik Geçidi ve Ev Kararı
 
@@ -121,6 +126,8 @@ içindedir. Sabotaj ve test: §16 AC-6, §17 S-1.
 - Yeni izin anahtarı CRM manifestinde (§14) + `Perm.Entity` satır adı 7 dilde (Rol İzinleri defteri).
 - MOD-0149 `[RequireTokenTenant]` yerleşim testi `AC_AR_15` listesinin iki yeni uçla genişletilmesi ve özniteliğin
   yerleşim notunun güncellenmesi (K-FU08-5, Beste 2026-12-07; XMC-001 sahibi Beste, aynı domain).
+- Work Center ret metni köprüsüne yalnız `CRM_VISIT_WI_` önekli satırlar: `Tasks/api.js` `REASON_CODE_MESSAGE_KEYS` ve
+  `TasksIndex.*.resx` 7 dilde (K-FU08-9-C, Ali 2026-12-07; XMC-001); yükteki satırlar K-FU08-11'e bağlı (§5, §18).
 
 **Kapsam dışı:**
 - Platform yapılandırma satırı (`WorkAggregation:RemoteProviders`), servisler arası adres, geçici `dev-reference`
@@ -132,8 +139,9 @@ içindedir. Sabotaj ve test: §16 AC-6, §17 S-1.
   (`scope=team`), satır bazında yönetici panosu → sonraki FU (§20).
 - Mobil değişiklik: mobil Platform `work-items` API'sini kullanır (Ali, cevap 4); CRM'e yeni mobil ucu yok.
 - Tüzel kişilik / iş birimi katmanlı ayar → v1'de yalnız kiracı düzeyi (T8-3).
-- Work Center / Platform kodundaki üç boşluk (köprünün dil başlığı, Kanban hızlı düğmesi, `Tasks/api.js` ret haritası)
-  → **Ali** (K-FU08-9, §18).
+- Work Center / Platform kodunda iki değişiklik → **Ali** (K-FU08-9 kapandı, §18): köprünün kullanıcının
+  `Accept-Language` başlığını iletmesi (9-A, PR hazırlanıyor) ve Kanban hızlı düğmesinin satır kuralına hizalanması
+  (9-B, PR #503). FU08 bu iki değişikliği yazmaz; kabulü onlara bağlıdır (§18 dış bağımlılıklar).
 - `.antigravity/**`, `ocelot.json`, Platform kodu, Workflow motoru, başka domain'ler.
 
 **Sahip olunan nesneler** §3'te. **SoR sınırı:** ziyaret ve hafta planı CRM'de (MOD-0155) kalır; Work Center durum
@@ -151,9 +159,9 @@ tutmaz (`lifecycleOwner = crm-visits`); onay turu MOD-0023'tedir, sonucu CRM uyg
 | Zarf | `VisitWorkItemEnvelope` (yalnız bu iki uç; `data`, `statusCode`, `isSuccessful`, `errors`, `reason_code`) | CRM `Response<T>` `reason_code` taşımaz (`Diten.CrmService.Application/Common/Models/Response.cs:3-21`); Platform köprüsü yalnız `reason_code` okur (`RemoteWorkItemGateway.cs:212-218`). Emsal: `ReferenceWorkItemProviderController.cs:246-262` yerel `Envelope`'u (AC-26) |
 | Query | `GetVisitWorkItemsQuery` + `GetVisitWorkItemsHandler` (QueryHandlers/) | `VisitWorkStatus.Derive` yeniden kullanılır; iptal neden listesi `GetVisitReasonsHandler`'ın okuduğu küme (`visit-outcome-reason`, applies_to ∋ cancel) |
 | Query (koruma) | `GetVisitWorkItemActionTargetQuery` + handler (QueryHandlers/) | eylem hedefini doğrular: kiracı, **çağıranın kendi kaynağı** (read-all sahibi dahil başkasınınki 404), `actionCode`, iş durumu `today`; kalemin sürümünü döndürür. Yazma yapmaz |
-| Command | YENİ YAZMA KOMUTU YOK | `Dispatch` eylemi koruma sorgusundan sonra mevcut `CancelPlannedVisitCommand`'ı gönderir (`ReasonCode` = `payload.reasonCode`, `Note` = `payload.note`, `CancellationReason` = null, `ExpectedVersion` = `payload.expectedVersion`); yeni iş kuralı ve denetim istisnası yok (§21) |
+| Command | YENİ YAZMA KOMUTU YOK | `Dispatch` eylemi koruma sorgusundan sonra mevcut `CancelPlannedVisitCommand`'ı gönderir (`ReasonCode` = `payload.reasonCode`, `Note` = `payload.note`, `CancellationReason` = null, `ExpectedVersion` = `payload.expectedVersion`); yeni iş kuralı ve denetim istisnası yok (§21). Komutun retleri zarfta kapalı koda çevrilir: `planned_visit_concurrency_conflict` (`CancelPlannedVisitHandler.cs:128`, `:140`, `:143-146`; `PlannedVisitErrorCodes.cs:32`) → 409 `TASK_CONCURRENCY_CONFLICT`; neden doğrulaması (`VisitReasonValidator`) → 400 `CRM_VISIT_WI_REASON_INVALID`; 404 → `CRM_VISIT_WI_NOT_FOUND`; öteki 409'lar (geçmiş gün, başlamış, durum) → `CRM_VISIT_WI_NOT_CANCELLABLE` (K-FU08-9-C; §12) |
 | DTO | `VisitWorkItemProjectionDto` ve alt kayıtları | DCP-004 §2 alanları; isteğe bağlı alan GÖNDERİLMEZ (null değil) |
-| Sabit | `VisitWorkItemContract` (`ProviderCode = "crm-visits"`, `ContractVersion = "1.0"`, durum eşlemesi, eylem kodları, `reason_code`'lar) | |
+| Sabit | `VisitWorkItemContract` (`ProviderCode = "crm-visits"`, `ContractVersion = "1.0"`, durum eşlemesi, eylem kodları, `reason_code`'lar) | kapalı ret kümesi: `CRM_VISIT_WI_NOT_FOUND`, `_ACTION_UNKNOWN`, `_PROVIDER_MISMATCH`, `_VERSION_REQUIRED`, `_REASON_REQUIRED`, `_REASON_INVALID`, `_NOT_CANCELLABLE` + ortak `TASK_CONCURRENCY_CONFLICT` (CRM'e özgü sürüm çakışması kodu YOK — K-FU08-9-C). Web köprü testi bu listeyi kaynak dosyadan okur (AC-33) |
 
 Yol seçimi: CRM rotaları `api/crm/...` biçimindedir; satırdaki `ProjectionPath` / `ActionPathTemplate` varsayılanı
 (`api/v1/work-items/...`, `services/Diten.Platform/src/Diten.Platform.Infrastructure/Settings/RemoteWorkItemProviderOptions.cs`)
@@ -165,7 +173,8 @@ değiştirmeyen bir yönlendiriciydi ve denetim defterinde istisna satırı iste
 `AuditTrailStandardTests.cs:65`). Koruma bir sorguya, yazma mevcut işaretli komuta bırakıldı. Mevcut iptal handler'ı
 read-all sahibine başkasının ziyaretini açar (`CancelPlannedVisitHandler.cs:74-78`); Work Center yalnız `scope=self`
 olduğundan koruma sorgusu bunu **daraltır** (yalnız kendi kaynağı). Koruma ile yazma arasında ziyaret değişirse
-(`ResourceId` dahil) sürüm artar ve iptal `payload.expectedVersion` ile 409 döner (`CancelPlannedVisitHandler.cs:125-129`).
+(`ResourceId` dahil) sürüm artar ve iptal `payload.expectedVersion` ile 409 döner (`CancelPlannedVisitHandler.cs:125-129`);
+zarf bunu ortak `TASK_CONCURRENCY_CONFLICT` koduyla iletir (K-FU08-9-C).
 
 ### 3.2 Hafta planı yönetici onayı
 
@@ -220,7 +229,7 @@ DCP-004 §2 kuralı: her alan için modül değeri → kalemdeki değeri → yok
 | `workItemCapabilities` | — | boş dizi (veri olmadan yetenek yok, DCP-004 §2) | — |
 | `dueAt` | `PlannedDate` + `PlannedStartTime` / rapor son anı | `today` / `missed` / `in_progress` → planlı başlangıç (saat yoksa günün sonu, UTC); `report_missing` → `VisitReportDeadline.For(PlannedDate)` (`VisitReportDeadline.cs:21`) | alan gönderilmez |
 | `actions` | iş durumu + neden listesi | yalnız `cancel`, yalnız iş durumu `today` olan kalemde (başlamamış: başlamış ziyaret `in_progress`, bitmiş `report_missing` olur, `VisitWorkStatus.cs:72-91`) **ve** iptale uygulanan en az bir neden okunduysa. `missed` kalemde iptal YOK (geçmiş gün 409 `cancel-past-day`, `CancelPlannedVisitHandler.cs:93-103`); yalnız bağlantı (F-2). Eylem alanları aşağıda "İptal eylemi" | boş dizi |
-| `taskType` | iptal neden listesi (`visit-outcome-reason`, applies_to ∋ cancel; `GetVisitReasonsHandler.cs:58-62` süzgeci) | yalnız `cancel` projekte edilen kalemde: `{ id: "crm.planned-visit", code: "crm.planned-visit", name: "crm.planned-visit", cancellationOutcomes: [ { code, label: { kind: display, text, locale }, requiresReason } ] }`; `requiresReason` = nedenin `requires_note`'u; etiket `GetVisitReasonsHandler.LabelOf` (`:70-81`). `completionOutcomes` GÖNDERİLMEZ | gönderilmez (iptalsiz kalem) |
+| `taskType` | iptal neden listesi (`visit-outcome-reason`, applies_to ∋ cancel; `GetVisitReasonsHandler.cs:58-62` süzgeci) | yalnız `cancel` projekte edilen kalemde: `{ id: "crm.planned-visit", code: "crm.planned-visit", name: "crm.planned-visit", cancellationOutcomes: [ { code, label: { kind: display, text, locale }, requiresReason } ] }`; `requiresReason` = nedenin `requires_note`'u; etiket `GetVisitReasonsHandler.LabelOf` (`:70-81`) ile **kullanıcının dilinde** (gelen `Accept-Language`; yoksa CRM varsayılanı `en`, `NormalizeLanguage` `:84-95`), `locale` = o dil (K-FU08-9-A). Ali: Work Center `cancellationOutcomes`'ı `{ code, label, requiresReason }` olarak değiştirmeden taşır (2026-12-07). `completionOutcomes` GÖNDERİLMEZ | gönderilmez (iptalsiz kalem) |
 | `primaryActionCode` | — | GÖNDERİLMEZ: iptal hiçbir zaman satırın ana eylemi değildir (K-FU08-3, Ali 2026-12-07; `WorkAggregationModels.cs:392-396`) | — |
 | `concurrency` | `PlannedVisit.Version` (`EntityBase.cs:15`) | `{ kind: version, token }` | eylem varsa zorunlu (`ReferenceWorkItemProviderController.cs:233`) |
 | `priority`, `assignee`, `requester`, `checklist`, `subtasks`, `gates`, `escalation`, `waitingContext` | — | GÖNDERİLMEZ | — |
@@ -232,7 +241,7 @@ DCP-004 §2 kuralı: her alan için modül değeri → kalemdeki değeri → yok
 |---|---|---|
 | `code` / `semanticType` | `cancel` / `cancel` | Work Center kapanış sözlüğü `cancel` kodunu `cancellationOutcomes`'a bağlar (`WorkCenterNext/app.js:7979-7990`) |
 | `label` | `{ kind: resource, key: "CrmVisits_Action_Cancel" }` | K-FU08-8 (Beste 2026-12-07): yeni anahtar, 7 dil; `WorkAggregation_Action_Cancel` "Görevi iptal et" kullanılmaz |
-| `riskLevel` | `destructive` | satır önceliği yıkıcı eylemi öne almaz (`mock-data.js:264-265`, `app.js:675-678`) (F-3) |
+| `riskLevel` | `destructive` | satır önceliği yıkıcı eylemi öne almaz (`mock-data.js:264-265`, `app.js:675-678`) (F-3). Kanban bugün `actions[0]`'a düşer (`app.js:686-690`, 971652cb7); Ali Kanban'ı aynı kurala hizalıyor (K-FU08-9-B, PR #503) — CRM tarafı değişmez: `riskLevel: destructive`, `primaryActionCode` yok |
 | `requiresConfirmation` | `true` | emsal; neden listesi boşken bile tek tıkla iptal olmaz |
 | `requiresReason` | `false` | **ölçüm:** `true` iken tarayıcı yalnız metin kutulu gerekçe penceresini açar ve neden kodu göndermez (`app.js:10272`, `:10441-10444` → `applyAction(item, action, reason, …)`); neden seçicisi yalnız bu dalın SONRASINDA, `taskType.cancellationOutcomes` doluysa açılır (`:10461`, `:10480`). Neden zorunluluğu seçicidedir (`ClosureOutcomeRequired`, `:10605-10608`), not zorunluluğu nedenin `requiresReason`'ındadır (`:10611-10623`). T8-2'nin "neden kodu + not zorunlu" kuralı aynen; taşıyıcısı budur (§19) |
 | `targetStatus` | GÖNDERİLMEZ | Kanban sürüklemesiyle iptal tetiklenmez (`app.js:7166-7167` sürükleme yalnız `targetStatus`'lu eylemde) |
@@ -245,10 +254,14 @@ note: reason || null }` (`app.js:7968-7969`, `:8270-8274`) + `idempotencyKey`; P
 `payload.note` → `Note` okur; `payload.reason` OKUNMAZ (bu gövdede hep null). `reasonCode` yoksa 400
 `CRM_VISIT_WI_REASON_REQUIRED` — eski serbest metin yolu (`CancelPlannedVisitHandler.cs:51-60`) Work Center'dan açılmaz.
 
-**Etiket dili — AÇIK (K-FU08-9-A).** Platform köprüsü CRM'e yalnız `Authorization`, `X-Tenant-Id`, `X-Correlation-Id`
-iletir (`RemoteWorkItemGateway.cs:99-121`); `Accept-Language` yok, JWT'de dil talebi yok (ölçüldü). Dil gelmezse
-`GetVisitReasonsHandler.NormalizeLanguage` `en` döner (`:84-90`) → Türkçe kullanıcı İngilizce neden adı görür. Karar
-Ali'de (§18); karar gelene kadar DL-1'in iptal yarısı kabul edilemez (sözleşme taşır, dil kaynağı yok).
+**Etiket dili — KAPANDI (K-FU08-9-A, Ali 2026-12-07).** Bugün Platform köprüsü CRM'e yalnız `Authorization`,
+`X-Tenant-Id`, `X-Correlation-Id` iletir (`RemoteWorkItemGateway.cs:99-121`, 971652cb7'de yeniden ölçüldü); JWT'de dil
+talebi yok. Ali'nin kararı: köprü projeksiyon ve eylem çağrılarına kullanıcının `Accept-Language` başlığını da iletir
+(başka başlık eklenmez); değişiklik Ali'de hazırlanıyor (PR gelecek) → §18 dış bağımlılık. CRM tarafı: sağlayıcı ucu
+dili `Request.Headers.AcceptLanguage`'dan okur (mevcut `VisitWorkspaceController.cs:46` emsali), neden etiketlerini
+`visit-outcome-reason` setinden `{ kind: display, text, locale }` olarak o dilde gönderir; başlık yoksa CRM'in kendi
+varsayılanı (`NormalizeLanguage` → `en`, `GetVisitReasonsHandler.cs:84-95`). CRM birim testi Ali'nin değişikliğini
+beklemez (başlıklı / başlıksız istek, AC-32); canlı dil kabulü (AC-23) Ali'nin değişikliği main'e girince.
 
 **Yasak alanlar (ARCH GATE):** `CampaignId`, `StrategyTemplateId`, `SegmentId` (`PlannedVisit.cs:90`, `:246`, `:328-330`),
 içerik yolculuğu ve aşama alanları — `ContentEngagementJourneyId` / `ContentEngagementJourneyStageId`
@@ -339,7 +352,8 @@ iptal edilir. Başlamış ve geçmiş günün ziyaretleri **kalır** (geçmiş g
 ve süresi dolan raporun yönetici dikkati `VisitWorkStatus.cs:94-97` bozulmaz). Raporlananlar kalır (K-FU08-2).
 Yeniden açma mekaniği (`PlanningSessionCommandHandlers.cs:642-675`) örnek alınır ama tarih ve başlama süzgeci eklenir:
 yeniden açma geçmiş haftayı reddeder (`:630-634`), iade ise geçmişe kalmış haftaya da gelebilir — o hafta için iptal
-listesi boştur, yalnız durum değişir. Geri çekme ve zaman aşımı aynı kapsamı kullanır (ayrı karar yok; aynı mekanik).
+listesi boştur, yalnız durum değişir. Geri çekme, zaman aşımı ve görev ayrılığı reddi aynı kapsamı kullanır — sahip
+onaylı (K-FU08-10, Beste 2026-12-07).
 
 **Uzlaştırmayı tetikleyen okumalar.** Açık turu `ReconcileAfterSeconds`'tan (varsayılan 120 sn,
 `WorkflowApprovalCore.cs:33`, `:619`) eski kayıtlar şu okumalarda MOD-0023'e sorulur: `GET api/crm/visit-plan/sessions/{id}`
@@ -362,47 +376,33 @@ onaylanmaz; karar verilene ya da geri çekilene kadar sürer.
 
 ## 5. Repo Scope
 
-- `services/Diten.CrmService/src/Diten.CrmService.Api/Controllers/CRM/` — `VisitWorkItemProviderController.cs` (yeni),
-  `VisitPlanningController.cs` (submit / withdraw eylemleri, `week-approvals/{id}` okuması), `VisitPlanApprovalPolicyController.cs`
-  (yeni; rota `api/crm/visit-plan/approval-policy`).
-- `services/Diten.CrmService/src/Diten.CrmService.Application/Features/VisitWorkItems/` (yeni klasör: sözleşme, zarf,
-  projeksiyon sorgusu, eylem koruma sorgusu, handler'lar — yazma komutu yok).
-- `services/Diten.CrmService/src/Diten.CrmService.Application/Features/VisitPlanning/` — submit / withdraw komutları, iç
-  komut `ApplyPlanningWeekApprovalOutcomeCommand`, hafta durumu ekleri; `Commands/PlanningSessionCommands.cs`:
-  `ApplyPlanningSessionCommand`'a `ICentralAuditDeclaration` (yol b, davranış değişmez); bekleyen hafta kilidi (409
-  `week_pending_approval`) hafta onayı, yeniden planlama (`ReplanPlanningSessionHandler`) ve yeniden açma handler'larında.
-- `services/Diten.CrmService/src/Diten.CrmService.Application/Features/Approvals/WorkflowApprovalCore.cs` (yeni tür +
-  şablon ayarı + uygulayıcıda yönlendirme; mevcut iki tür DEĞİŞMEZ).
-- `services/Diten.CrmService/src/Diten.CrmService.Application/Features/PlannedVisit/Commands/CancelPlannedVisitCommand.cs`
-  (yalnız `ICentralAuditDeclaration` eklenir; davranış değişmez).
-- `services/Diten.CrmService/src/Diten.CrmService.Domain/Entities/` — `PlanningWeekApproval.cs`, `VisitPlanApprovalPolicy.cs`
-  (yeni), `PlanningSession.cs` (durum sabitleri ekleri).
-- `services/Diten.CrmService/src/Diten.CrmService.Infrastructure/` — iki repository + class-map + indeksler;
-  `IPlanningSessionApplyUnitOfWork` uygulamasına iki işlem yöntemi (§3.2); olay tüketicisi
-  (`Eventing/ClaimWorkflowOutcomeConsumer.cs`) yalnız `WorkflowApprovalOutcomeApplier.Handles` üzerinden yeni türü alır.
-- `services/Diten.CrmService/src/Diten.CrmService.Api/CentralAudit/CrmCentralAuditScope.cs` — uygulayıcının açtığı ortam
-  işaretiyle aktör `System` (§4.2 U-6) + testi.
-- `services/Diten.CrmService/src/Diten.CrmService.Api/Filters/RequireTokenTenantAttribute.cs` — yalnız yerleşim notu
-  (U-1 / U-3 / U-4 + iki sağlayıcı ucu) — K-FU08-5 (Beste, 2026-12-07).
-- `services/Diten.CrmService/tests/Diten.CrmService.Application.Tests/AccountLookup/AccountLookupApiTests.cs` — `AC_AR_15`
-  beklenen listesine `VisitWorkItemProviderController.Projection` ve `.Dispatch` eklenir (`:180-209`); başka değişiklik yok —
-  K-FU08-5 (MOD-0149 sahibi Beste; BL-324 kararı genişlemez: öznitelik yine yalnız adı geçen eylemlerde).
-- `services/Diten.CrmService/tests/**` — §17.
-- `tests/architecture/audit-ledger/Diten.CrmService.md` — `## Bilinen borç` listesinden `ApplyPlanningSessionCommand`
-  (`:65`) ve `CancelPlannedVisitCommand` (`:96`) satırları çıkar (liste yalnız küçülür); yeni satır, istisna ya da iz
-  eklenmez.
-- `tests/architecture/TenantArchitecture.ArchitectureTests/AuditTrailStandardTests.cs:65` — CRM sabiti
-  `Debt: 167 → 165` (`Exceptions: 0` aynen). Uygulama günü main'deki değerden 2 düşülür; değer o gün yeniden ölçülür.
-- `services/Diten.Platform/src/Diten.Platform.Application/Features/Crm/SelfRegistration/CrmManifestProvider.cs` — yalnız
-  yeni izin anahtarı satırı (DL-3b emsali; Platform'a tek dokunuş) + testi.
-- `frontend/Diten.Web/` — Ziyaret Çalışma Alanı (`?visit=` / `?weekApproval=` sorgu parametresi, hafta başlığı durumları,
-  "Onaya gönder" / "Geri çek"), Ziyaret Planlama hafta başlığı, Ziyaret Kanıt Ayarları üçüncü sekme, CRM'in kendi
-  resx dosyaları (7 dil), `SharedResource.*.resx` `Perm.Entity` satırı (7 dil), Web testleri (§17).
-- `frontend/Diten.Web/Resources/Views/WorkCenterNext/WorkCenterNextIndex.*.resx` — YALNIZ `CrmVisits_*` anahtarları
-  (`CrmVisits_Action_Cancel` dahil, K-FU08-8) eklenir; **Ali onayladı** (XMC-001; K-FU08-1, 2026-12-07): yalnız
-  `CrmVisits_` önekli anahtarlar, 7 dilin hepsinde; dosyadaki başka satırlara dokunulmaz.
-- Work Center ret metinleri (`wwwroot/assets/js/Tasks/api.js` `REASON_CODE_MESSAGE_KEYS` + Tasks resx) — **kapsam DIŞI,
-  K-FU08-9-C kararına bağlı**; Ali izin verirse buraya satır olarak eklenir.
+Dilime göre gruplu; her madde bir yol grubu (ayrıntı §3, §11, §17, §21). Onay kartı ilk 30 dolu satırı gösterir — bölüm buna sığar.
+
+**DL-1 — sağlayıcı (CRM)**
+- `services/Diten.CrmService/src/Diten.CrmService.Api/Controllers/CRM/VisitWorkItemProviderController.cs` (yeni; iki eylem, `[RequireTokenTenant]`, `VisitWorkItemEnvelope`).
+- `services/Diten.CrmService/src/Diten.CrmService.Application/Features/VisitWorkItems/` (yeni klasör: sözleşme + kapalı ret kümesi, zarf, projeksiyon ve eylem koruma sorguları, handler'lar — yazma komutu yok).
+- `services/Diten.CrmService/src/Diten.CrmService.Application/Features/PlannedVisit/Commands/CancelPlannedVisitCommand.cs` ve `Features/VisitPlanning/Commands/PlanningSessionCommands.cs` (`ApplyPlanningSessionCommand`) — yalnız `ICentralAuditDeclaration` (yol b; davranış değişmez).
+- `services/Diten.CrmService/src/Diten.CrmService.Api/Filters/RequireTokenTenantAttribute.cs` — yalnız XML yerleşim notu (`:13-16`: U-1 / U-3 / U-4 + FU08'in iki eylemi + birleşmiş öteki dalların eylemleri); öznitelik kodu değişmez (K-FU08-5).
+- `services/Diten.CrmService/tests/Diten.CrmService.Application.Tests/AccountLookup/AccountLookupApiTests.cs` (MOD-0149) — dosya başı yorumu `:31-33`, K-11 testinin `<summary>`'si `:176-179` ("on no other endpoint"), adı `AC_AR_15_K11_filter_is_on_u1_u3_and_u4_only_and_never_global` `:181` ve `Assert.Equal` beklenen listesi `:199-206`: listeye `VisitWorkItemProviderController.Projection` / `.Dispatch` eklenir; ad ve özet artık "yalnız u1/u3/u4" demez, listedeki eylemleri anar (K-FU08-5; FU06 ayna notu).
+- Birleştirme sırası (karşılıklı): MOD-0162-FU06 (dal `docs/crm/mod0162-fu06-pack-01`) aynı dosyada aynı yoruma, özete, ada ve listeye kendi iki eylemini (`KnowledgeContentFilesController`) ekler; **ikinci birleşen dal** listeyi, yorumu, özeti ve adı birleştirir, öbürünün satırını silmez (§18).
+- `tests/architecture/audit-ledger/Diten.CrmService.md` (`## Bilinen borç` `:65`, `:96` çıkar) + `tests/architecture/TenantArchitecture.ArchitectureTests/AuditTrailStandardTests.cs:65` (CRM `Debt` = uygulama günündeki değer − 2; `Exceptions: 0` aynen).
+
+**DL-2 — hafta onayı (CRM + tek Platform satırı)**
+- `services/Diten.CrmService/src/Diten.CrmService.Api/Controllers/CRM/VisitPlanningController.cs` (submit / withdraw, `week-approvals/{id}`) + `VisitPlanApprovalPolicyController.cs` (yeni; rota `api/crm/visit-plan/approval-policy`).
+- `services/Diten.CrmService/src/Diten.CrmService.Application/Features/VisitPlanning/` (submit / withdraw, iç komut `ApplyPlanningWeekApprovalOutcomeCommand`, hafta durumu ekleri, `week_pending_approval` kilidi: hafta onayı, `ReplanPlanningSessionHandler`, yeniden açma) + `Features/Approvals/WorkflowApprovalCore.cs` (yeni tür + şablon ayarı + yönlendirme; mevcut iki tür değişmez).
+- `services/Diten.CrmService/src/Diten.CrmService.Domain/Entities/` (`PlanningWeekApproval.cs`, `VisitPlanApprovalPolicy.cs` yeni; `PlanningSession.cs` durum ekleri) + `services/Diten.CrmService/src/Diten.CrmService.Infrastructure/` (iki repository, class-map, indeksler, `IPlanningSessionApplyUnitOfWork`'e iki işlem yöntemi; `Eventing/ClaimWorkflowOutcomeConsumer.cs` yalnız `Handles` üzerinden).
+- `services/Diten.CrmService/src/Diten.CrmService.Api/CentralAudit/CrmCentralAuditScope.cs` (uygulayıcının açtığı sistem aktörü işareti, §4.2 U-6) + testi.
+- `services/Diten.Platform/src/Diten.Platform.Application/Features/Crm/SelfRegistration/CrmManifestProvider.cs` — yalnız yeni izin anahtarı satırı + testi (Platform'a tek dokunuş).
+
+**DL-3 — ekranlar, çeviri, Work Center köprü satırları (Web)**
+- `frontend/Diten.Web/` CRM görünümleri ve JS: Ziyaret Çalışma Alanı (`?visit=` / `?weekApproval=`, hafta başlığı, "Onaya gönder" / "Geri çek"), Ziyaret Planlama hafta başlığı, Ziyaret Kanıt Ayarları üçüncü sekme; CRM resx'leri (7 dil); `SharedResource.*.resx` `Perm.Entity` satırı (7 dil).
+- `frontend/Diten.Web/Resources/Views/WorkCenterNext/WorkCenterNextIndex.{en,tr,fr,es,zh,ar,ru}.resx` — YALNIZ `CrmVisits_*` anahtarları, `CrmVisits_Action_Cancel` dahil (K-FU08-1, K-FU08-8; Ali onayı, XMC-001).
+- `frontend/Diten.Web/wwwroot/assets/js/Tasks/api.js` — YALNIZ `REASON_CODE_MESSAGE_KEYS` (`:71`) içine `CRM_VISIT_WI_*` satırları (K-FU08-9-C; Ali onayı, XMC-001).
+- `frontend/Diten.Web/Resources/Views/Tasks/TasksIndex.{en,tr,fr,es,zh,ar,ru}.resx` — YALNIZ `CRM_VISIT_WI_` kodlarının mesaj anahtarları, tek satırlık `<data>` girdileri, 7 dil (K-FU08-9-C; Ali onayı; ad biçimi K-FU08-11).
+- `frontend/Diten.Web/Views/Tasks/_IndexL10n.cshtml` — yalnız `CRM_VISIT_WI_` kodlarının yük satırları; **K-FU08-11 (Ali) cevabına bağlı**, izin gelmeden dokunulmaz (§18).
+
+**Testler (her dilim kendi testleriyle)**
+- `services/Diten.CrmService/tests/**` ve `frontend/Diten.Web/tests/**` (yeni Web testleri: sözleşme örneği, bağlantı, sekme, hafta başlığı, `crm-visits-reason-code-bridge.test.js`) — §17.
 
 ## 6. Protected Paths
 
@@ -411,6 +411,10 @@ onaylanmaz; karar verilene ya da geri çekilene kadar sürer.
 - `services/Diten.Platform/**` — `CrmManifestProvider.cs` satırı DIŞINDA; özellikle `appsettings*.json`
   (`WorkAggregation:RemoteProviders` satırı Ali'nin), `WorkAggregation/**`, Workflow motoru.
 - `frontend/Diten.Web/wwwroot/assets/js/WorkCenterNext/**` ve WorkCenterNext görünümleri (Ali'nin modülü).
+- `frontend/Diten.Web/wwwroot/assets/js/Tasks/api.js` ve `frontend/Diten.Web/Resources/Views/Tasks/TasksIndex.*.resx`
+  (Ali'nin modülü) — **yalnız `CRM_VISIT_WI_` satırları** eklenebilir (K-FU08-9-C); başka satır değişmez, silinmez,
+  yeniden sıralanmaz (fark denetimi S-45). `frontend/Diten.Web/Views/Tasks/_IndexL10n.cshtml` K-FU08-11 cevabına kadar
+  dokunulmaz. Tasks JS'in öteki dosyaları ve Tasks görünümleri dokunulmaz.
 - `_Layout.cshtml`, Archive.
 - FU01 / FU02 / WP-VW iş kuralları: iptal, başlatma, rapor, 48 saat kuralı — davranış değişmez.
 
@@ -425,9 +429,9 @@ onaylanmaz; karar verilene ya da geri çekilene kadar sürer.
 | CRM merkezi denetim iletici (`CrmCentralAudit`, `Diten.CrmService.Application/Common/CrmCentralAudit.cs:20-45`) | AUD-001 yol b | var (main) |
 | Reference Data `visit-outcome-reason` (applies_to ∋ cancel) | iptal neden kodu, `taskType.cancellationOutcomes` | var (WP-VW-W2, `CancelPlannedVisitCommand.cs:15-19`; liste okuması `GetVisitReasonsHandler.cs:58-62`) |
 | Work Center kapanış nedeni seçicisi (`taskType.cancellationOutcomes`, `WorkItemTaskTypeDto`) | neden kodunun Work Center'da seçilmesi | var (main): uzak kalem `WorkItemProjectionDto`'ya çözülür (`HttpWorkItemProvider.cs:230`, `RemoteWorkItemProjectionPayload`), `TaskType` alanı orada (`WorkAggregationModels.cs:483`, `:1260-1290`), tarayıcı kalemi olduğu gibi kopyalar (`work-items-api.js:61-62`, `mock-data.js:360`) ve sözleşme yalnız biçimi doğrular (`fixture-contract.js:606-616`) |
-| Çağıranın dili CRM'e (köprü başlığı) | neden etiketlerinin kullanıcının dilinde gelmesi | **yok** — K-FU08-9-A (Ali) |
-| Kanban hızlı düğmesinde yıkıcı eylemin öne düşmemesi | K-FU08-3 şartı Kanban görünümünde | **yok** — Kanban `actions[0]`'a düşer (`app.js:686-690`, `:7171-7174`); K-FU08-9-B (Ali) |
-| Work Center ret metni eşlemesi (`Tasks/api.js` `REASON_CODE_MESSAGE_KEYS`) | `CRM_VISIT_WI_*` kodlarının 7 dilde okunması | **yok** — eşlenmemiş kod genel "hata oluştu" olur (`Tasks/api.js:438-452`); K-FU08-9-C (Ali) |
+| Çağıranın dili CRM'e (köprü `Accept-Language` başlığı) | neden etiketlerinin kullanıcının dilinde gelmesi | **Ali'nin değişikliği hazırlanıyor** (K-FU08-9-A kapandı; PR gelecek) — main'de yok (`RemoteWorkItemGateway.cs:99-121`, 971652cb7); canlı dil kabulü (AC-23) buna bağlı |
+| Kanban hızlı düğmesinin satır kuralıyla hizalanması (yıkıcı eylem ana değil) | K-FU08-3 şartı Kanban görünümünde | **Ali PR #503** (testler yeşil, birleşme bekliyor; K-FU08-9-B kapandı) — main'de yok (`app.js:686-690` hâlâ `actions[0]`, 971652cb7); AC-23 Kanban denemesi buna bağlı |
+| Work Center ret metni köprüsü (`Tasks/api.js` `REASON_CODE_MESSAGE_KEYS` → `_IndexL10n.cshtml` yükü → `TasksIndex.*.resx`) | `CRM_VISIT_WI_*` kodlarının 7 dilde okunması | harita ve resx satırları FU08'de (K-FU08-9-C, Ali izni); yük satırı K-FU08-11'e bağlı. Sürüm çakışması ortak `TASK_CONCURRENCY_CONFLICT`: Work Center onu tanır, listeyi yeniler, `ErrorConcurrencyRefreshed` 7 dilde var (`Tasks/api.js:81`, `:421-424`; `app.js:8336-8340`; `WorkCenterNextIndex.*.resx:1566`); Platform modül kodunu değiştirmeden iletir (`IWorkItemActionDispatcher.cs:57-78`, `HttpWorkItemActionDispatcher.cs:145-154`) |
 | MOD-0023 olay tüketicisi + okumada uzlaştırıcı | sonucun CRM'e gelmesi | var (main): `ClaimWorkflowOutcomeConsumer.cs:77`, `:111`; `WorkflowApprovalCore.cs:597-672` |
 | Auth izin tohumu | yeni anahtar `crm.visit-plan-approval-policy.manage`'ın CRM Admin rolüne verilmesi | ayrı iş (§18 dış bağımlılık); manifest satırı bu FU'da |
 | MOD-0149 `AC_AR_15` | `[RequireTokenTenant]` yerleşim testi | K-FU08-5 kilitli (Beste, 2026-12-07): liste genişler, Repo Scope satırı §5 |
@@ -505,8 +509,17 @@ T8-5: CRM kendi anahtarlarını ekler; 7 dil en, tr, fr, es, zh, ar, ru.
 - **Ret metinleri ayrı yerde (ölçüm).** Work Center bir eylemin reddini WorkCenterNextIndex'ten değil `Tasks/api.js`
   `REASON_CODE_MESSAGE_KEYS` haritasından ve Tasks çevirisinden okur (`app.js:8336-8357` → `TasksApi.failureMessage`,
   `Tasks/api.js:438-452`). Bu yüzden ilk taslaktaki `CrmVisits_Error_*` anahtarları WorkCenterNextIndex'e EKLENMEZ
-  (okunmazlardı); `CRM_VISIT_WI_*` kodlarının metni K-FU08-9-C kararına bağlıdır.
-- **Neden etiketleri** Reference Data'dan gelir (`label_<dil>`), resx'e yazılmaz; dili K-FU08-9-A'ya bağlıdır (§4.1).
+  (okunmazlardı).
+- **Ret metni köprüsü — K-FU08-9-C (Ali, 2026-12-07).** Köprünün dört halkası (emsal ve ölçüsü
+  `frontend/Diten.Web/tests/self-approval-code-bridge.test.js:5-9`, `:30-46`): sunucu sabiti
+  (`VisitWorkItemContract`) → `Tasks/api.js` `REASON_CODE_MESSAGE_KEYS` → `Views/Tasks/_IndexL10n.cshtml` yükü (`#tasks-l10n`,
+  `index.l10n.js` okur; yük adları camelCase) → `TasksIndex.{7}.resx`. CRM, Ali'nin izniyle yalnız `CRM_VISIT_WI_`
+  satırlarını haritaya ve 7 resx'e ekler; sürüm çakışması için kod eklemez (ortak `TASK_CONCURRENCY_CONFLICT`, §12).
+  Önerilen biçim emsalle aynı: harita `CRM_VISIT_WI_NOT_FOUND: 'crmVisitWiNotFound'`, yük ve resx adı `CrmVisitWiNotFound`.
+  Üçüncü halka (`_IndexL10n.cshtml`) olmadan `TasksL10n.t` ham anahtarı döndürür (`index.l10n.js:28-40`) — izin ve ad
+  biçimi K-FU08-11 (Ali) sorusu.
+- **Neden etiketleri** Reference Data'dan gelir (`label_<dil>`), resx'e yazılmaz; dil kullanıcının `Accept-Language`
+  başlığıdır, başlık yoksa `en` (K-FU08-9-A kapandı; köprü değişikliği Ali'de, §4.1, §18).
 - Workflow onay turu başlığı / özeti: WorkflowApprovalCore'un mevcut görüntü bağlamı (`ClaimWorkflowDisplayContext`)
   kalıbıyla; yeni metinler CRM resx'inde.
 - CRM ekran metinleri: Ziyaret Çalışma Alanı, Ziyaret Planlama ve Ziyaret Kanıt Ayarları resx'leri (7 dil).
@@ -520,9 +533,9 @@ T8-5: CRM kendi anahtarlarını ekler; 7 dil en, tr, fr, es, zh, ar, ru.
 | `itemId` | GUID; çağıranın kiracısında ve **çağıranın kendi kaynağında** planlı ziyaret (koruma sorgusu) | yoksa / başkasınınsa 404 `CRM_VISIT_WI_NOT_FOUND` — read-all sahibi de dahil (Work Center yalnız `scope=self`; mevcut iptal handler'ı read-all'a açar, `CancelPlannedVisitHandler.cs:74-78`, koruma bunu daraltır) |
 | `actionCode` | ∈ {`cancel`} | diğerleri 400 `CRM_VISIT_WI_ACTION_UNKNOWN` |
 | `providerCode` (gövde) | = `crm-visits` | 400 `CRM_VISIT_WI_PROVIDER_MISMATCH` |
-| `payload.expectedVersion` | zorunlu int; kayıt sürümüne eşit | yoksa 400 `CRM_VISIT_WI_VERSION_REQUIRED`; farklıysa 409 `CRM_VISIT_WI_VERSION_CONFLICT` (sessiz üzerine yazma yok) |
-| `payload.reasonCode` | zorunlu; `visit-outcome-reason` setinde, applies_to ∋ cancel | yoksa 400 `CRM_VISIT_WI_REASON_REQUIRED`; geçersizse mevcut iptal doğrulamasının kodu (`VisitReasonValidator`) |
-| `payload.note` | ≤ 500; neden `requires_note` ise zorunlu | 400 (mevcut doğrulama) |
+| `payload.expectedVersion` | zorunlu int; kayıt sürümüne eşit | yoksa 400 `CRM_VISIT_WI_VERSION_REQUIRED`; farklıysa 409 ortak `TASK_CONCURRENCY_CONFLICT` (sessiz üzerine yazma yok; CRM'e özgü sürüm kodu YOK — K-FU08-9-C) |
+| `payload.reasonCode` | zorunlu; `visit-outcome-reason` setinde, applies_to ∋ cancel | yoksa 400 `CRM_VISIT_WI_REASON_REQUIRED`; geçersizse mevcut iptal doğrulaması (`VisitReasonValidator`) çalışır ve zarf 400 `CRM_VISIT_WI_REASON_INVALID` döner |
+| `payload.note` | ≤ 500; neden `requires_note` ise zorunlu | 400 `CRM_VISIT_WI_REASON_INVALID` (mevcut doğrulama, zarfta çevrilir) |
 | `payload.reason` | OKUNMAZ (Work Center genel gövdesi bu alanı göndermez, `app.js:7968-7969`) | — |
 | iptal edilebilir durum | `draft` / `planned` / `confirmed` ve iş durumu `today` | aksi 409 `CRM_VISIT_WI_NOT_CANCELLABLE` (`missed` dahil: geçmiş gün kuralı `CancelPlannedVisitHandler.cs:93-103` aynen) |
 | `weekStart` (submit / withdraw) | Pazartesi, `yyyy-MM-dd`; geçmiş hafta değil | 400 / 409 (`week_in_past` mevcut kodu) |
@@ -540,8 +553,8 @@ T8-5: CRM kendi anahtarlarını ekler; 7 dil en, tr, fr, es, zh, ar, ru.
 | Başka kiracının ziyareti | 404 `CRM_VISIT_WI_NOT_FOUND`; aynı kimlik sahibine 200 (farklı-çift test) |
 | Aynı kiracıda başka temsilcinin ziyareti (read-all sahibi dahil) | 404 `CRM_VISIT_WI_NOT_FOUND` (varlık sızmaz; AC-29) |
 | İzinsiz iptal | Platform düğmeyi `PERMISSION_DENIED` ile kapatır; CRM yine 403 |
-| Eşzamanlılık | 409 `CRM_VISIT_WI_VERSION_CONFLICT`; Work Center'daki metin ve yenileme K-FU08-9-C'ye bağlı (bugün eşlenmemiş kodlu 409 eşzamanlılık sayılmaz, `Tasks/api.js:421-431`) |
-| Ziyaret başlamış / raporlanmış / günü geçmiş iken iptal | 409 `CRM_VISIT_WI_NOT_CANCELLABLE` (koruma sorgusu); yarışta mevcut komutun kodu (`cancel-past-day`, başlamış ziyaret kodu) zarfta `reason_code` olur |
+| Eşzamanlılık (koruma sorgusunda ya da komutta `planned_visit_concurrency_conflict`) | 409 `TASK_CONCURRENCY_CONFLICT`, kayıt değişmez; Work Center bunu eşzamanlılık sayar, listeyi yeniler ve `ErrorConcurrencyRefreshed`'ı 7 dilde gösterir (`Tasks/api.js:421-424`, `app.js:8336-8340`) — K-FU08-9-C |
+| Ziyaret başlamış / raporlanmış / günü geçmiş iken iptal | 409 `CRM_VISIT_WI_NOT_CANCELLABLE` (koruma sorgusu); yarışta mevcut komutun 409'u (`cancel-past-day`, başlamış ziyaret kodu) zarfta yine `CRM_VISIT_WI_NOT_CANCELLABLE`'a çevrilir (Work Center'a yalnız kapalı küme gider, §3.1) |
 | Neden kodu yok (eski serbest metin) | 400 `CRM_VISIT_WI_REASON_REQUIRED` |
 | CRM kapalı | Platform kaynağı "erişilemiyor" gösterir; boş liste DEĞİL (DCP-004 §7.5) |
 | CRM zarf dışı gövde döner | Platform "erişilemedi" sayar (`RemoteWorkItemGateway.cs:159-167`) — zarf testi bunu önler (AC-26) |
@@ -554,8 +567,8 @@ T8-5: CRM kendi anahtarlarını ekler; 7 dil en, tr, fr, es, zh, ar, ru.
 | Onay zaman aşımı | hafta `returned`, kod `approval_timed_out` (§4.2 sonuç tablosu) |
 | Beklerken temsilci haftayı düzenler / yeniden planlar / yeniden açar | 409 `week_pending_approval` |
 
-Tüm `reason_code`'lar kararlı koddur. Work Center'da hangi dilde ve hangi cümleyle görüneceği K-FU08-9-C'ye bağlıdır
-(ölçüm §11.3); CRM tarafı zarfla kodu taşır (AC-26).
+Tüm `reason_code`'lar kararlı koddur ve §3.1'deki kapalı kümededir. Work Center'da cümlesi ret metni köprüsünden 7 dilde
+çözülür (K-FU08-9-C, §11.3; yük halkası K-FU08-11); CRM tarafı zarfla kodu taşır (AC-26, AC-33).
 
 ## 14. Authorization Convention
 
@@ -595,7 +608,7 @@ Karar: Gateway değişikliği **gereksiz**.
 - [ ] AC-7 (zorunlu) — `cancel` eylemi yalnız iş durumu `today` (başlamamış) olan ve iptale uygulanan en az bir neden okunan kalemde projekte edilir; `missed`, `in_progress`, `report_missing` kalemde yoktur. Eylem `riskLevel: destructive`, `semanticType: cancel`, `requiresConfirmation: true`, `requiresReason: false`, etiket `CrmVisits_Action_Cancel`, `targetStatus` yok; aynı kalem `taskType.cancellationOutcomes` ile iptal nedenlerini (`code`, display etiket, `requiresReason` = `requires_note`) taşır. Work Center genel gövdesi (`{ providerCode, payload: { expectedVersion, reason: null, reasonCode, note, idempotencyKey } }`) mevcut `CancelPlannedVisitCommand`'ı `ReasonCode` = `payload.reasonCode`, `Note` = `payload.note` ile çalıştırır; `reasonCode` yoksa 400 `CRM_VISIT_WI_REASON_REQUIRED`; sonuç Çalışma Alanı'nda iptal edilmiş görünür (gövde biçimi testi; S-8, S-24, S-25).
 - [ ] AC-8 (zorunlu) — Kalem `actionDepth: "deeplink"` ve `source.deepLink` göreli `/CRM/VisitWorkspace?visit={id}` (rapor eksikse `&panel=report`); Çalışma Alanı bu parametreyle ilgili ziyareti açar (CRM yarısı DL-1, Web yarısı DL-3; S-27).
 - [ ] AC-9 (zorunlu) — Pencere ve üst sınır: `PlannedDate` ∈ [bugün − 2, bugün] (`VisitReportDeadline.cs:16-23`); en çok 50 kalem, `dueAt` artan; 50'den fazla adayda kesme günlüğe yazılır; projeksiyon tek kiracı sorgusuyla (N+1 yok) yanıt verir.
-- [ ] AC-10 (zorunlu) — Eşzamanlılık: eski `expectedVersion` ile iptal 409 `CRM_VISIT_WI_VERSION_CONFLICT` ve kayıt değişmez.
+- [ ] AC-10 (zorunlu) — Eşzamanlılık: eski `expectedVersion` ile iptal (koruma sorgusunda) ve koruma ile yazma arasında değişen ziyaret (komutun `planned_visit_concurrency_conflict`'i) her ikisinde de 409 ortak `TASK_CONCURRENCY_CONFLICT` döner ve kayıt değişmez; `VisitWorkItemContract`'ta ve zarfta CRM'e özgü bir sürüm çakışması kodu yoktur (K-FU08-9-C) (S-9, S-47).
 - [ ] AC-11 (zorunlu) — Ayar kapalı (ya da kayıt yok) iken hafta onayı bugünkü gibi çalışır: "Haftayı onayla" → `approved`; Workflow turu başlamaz.
 - [ ] AC-12 (zorunlu) — Ayar açıkken "Onaya gönder" §4.2 G-1…G-5 sırasıyla çalışır: önce MOD-0023'te `crm.visit-plan-week` türünde tek tur açılır (idempotency anahtarı `crm.visit-plan-week:{id}:r{n}`, `id` belirlenimli), sonra tek işlemde atomlar + oturum haftası `pending_approval` + `PlanningWeekApproval` `in_review` yazılır; aynı haftanın ikinci göndermesi 409 (S-28).
 - [ ] AC-13 (zorunlu) — Beklerken ziyaret başlatılabilir ve raporlanabilir; hafta onayı, yeniden planlama, yeniden açma ve düzenleme 409 `week_pending_approval` (S-13, S-14, S-35).
@@ -608,15 +621,17 @@ Karar: Gateway değişikliği **gereksiz**.
 - [ ] AC-20 (zorunlu) — Yeni kullanıcı metinleri 7 dilde (en, tr, fr, es, zh, ar, ru); `CrmVisits_*` anahtarları (`CrmVisits_Action_Cancel` dahil, K-FU08-8) Work Center'da ham anahtar olarak görünmez (K-FU08-1 kapandı, Ali 2026-12-07); WorkCenterNextIndex resx'lerinde `CrmVisits_` öneki dışında satır değişmez (S-31).
 - [ ] AC-21 (zorunlu) — Denetim: §21'deki her yazma komutu merkezi denetime `SourceModule = "CRM"`, kategori `Crm` ile bir kayıt bırakır; Work Center'dan iptal tek kayıt bırakır (çift kayıt yok); denetim defteri borcu 2 satır küçülür (`AuditTrailStandardTests` CRM `Debt` sabiti) (S-18).
 - [ ] AC-22 (zorunlu) — Yetkisiz kullanıcıya yeni düğme / sekme çizilmez, yönlendirme yapılmaz (UAS-001) (S-32).
-- [ ] AC-23 (zorunlu, kabulde canlı — K-FU08-3, Ali 2026-12-07) — Platform satırı (Ali) yazıldıktan sonra canlı: temsilci Work Center'da bugünkü ziyaretini görür; iptal listede satır menüsünde, detayda "CRM'de tamamla" bağlantısının altındaki kırmızı bölümde çizilir ve satırın ana düğmesi değildir; **Kanban görünümünde** kartın hızlı düğmesi K-FU08-9-B kararına göre gözlenir ve kayda geçer; neden seçicisi kullanıcının dilinde neden adlarını gösterir (K-FU08-9-A); iptal eder; Çalışma Alanı aynı durumu gösterir (E4). Birim düzeyindeki karşılığı S-22.
+- [ ] AC-23 (zorunlu, kabulde canlı — K-FU08-3, K-FU08-9; Ali 2026-12-07) — Platform satırı (Ali) yazıldıktan sonra canlı: temsilci Work Center'da bugünkü ziyaretini görür; iptal listede satır menüsünde, detayda "CRM'de tamamla" bağlantısının altındaki kırmızı bölümde çizilir ve satırın ana düğmesi değildir; **Kanban görünümünde** kartın hızlı düğmesi iptal değildir (yıkıcı eylem ana değil) — bu adım yalnız Ali'nin PR #503'ü main'e girdikten sonra denenir (K-FU08-9-B, §18); neden seçicisi Türkçe arayüzde neden adlarını Türkçe gösterir — bu adım yalnız Ali'nin `Accept-Language` köprü değişikliği main'e girdikten sonra denenir (K-FU08-9-A, §18); iptal eder; Çalışma Alanı aynı durumu gösterir (E4). Birim düzeyindeki karşılığı S-22, S-46.
 - [ ] AC-24 (zorunlu) — Workflow sonucu yalnız işaretli iç komut `ApplyPlanningWeekApprovalOutcomeCommand` ile uygulanır (K-FU08-7, yol b): uygulanan her sonuç merkezi denetimde tam bir kayıt bırakır (`LifecycleTransition`, `PlanningWeekApproval`, kategori `Crm`, kaynak modül `CRM`, aktör türü `System` — olay tüketicisinde de okumada uzlaştırmada da); aynı sonucun ikinci uygulaması kayıt üretmez. Ölçüm merkezi kayıt (outbox satırı) üzerindendir, uygulama günlüğü değil (S-21, S-33, S-43).
 - [ ] AC-25 (zorunlu) — Projeksiyonda `primaryActionCode` gönderilmez; `cancel` hiçbir kalemde ana eylem olarak işaretlenmez ve `riskLevel: destructive` taşır (K-FU08-3) (S-22).
 - [ ] AC-26 (zorunlu) — İki sağlayıcı ucu `VisitWorkItemEnvelope` döner: başarısız her yanıtta `reason_code` (JSON adı tam olarak bu) dolu ve §12 / §13 kodlarından biri; Platform'un `RemoteEnvelope` biçimiyle çözülen test her ret kodunu okur (S-36).
 - [ ] AC-27 (zorunlu) — Gönderme telafisi: G-5 işlemi düşerse açık MOD-0023 görevi iptal edilir ve CRM'de hiçbir kayıt kalmaz; telafi de düşerse aynı haftanın yeniden göndermesi aynı idempotency anahtarını kullanır (S-37).
 - [ ] AC-28 (zorunlu) — Sonuç uygulaması atomiktir: onay kaydı, oturum haftası ve ziyaret iptalleri tek işlemde yazılır; işlem düşerse hiçbiri yazılmaz, tur açık kalır ve sonraki okumada uzlaştırma (`sessions/{id}`, `sessions`, `week-approvals/{id}`) sonucu uygular; `timed-out` haftayı `returned` yapar (onaylamaz) (S-38, S-39).
 - [ ] AC-29 (zorunlu) — Aynı kiracıda başka temsilcinin ziyaretine `POST …/actions/cancel` 404 `CRM_VISIT_WI_NOT_FOUND` döner — `crm.planned-visit.read-all` sahibi için de; ziyaret değişmez (S-34).
-- [ ] AC-30 (zorunlu) — `[RequireTokenTenant]` yalnız U-1 / U-3 / U-4 ve iki sağlayıcı eyleminde; `AC_AR_15` beklenen listesi bu beş eylemdir, öznitelik denetleyicide ya da genel filtrede değildir (K-FU08-5) (S-40).
+- [ ] AC-30 (zorunlu) — K-11 yerleşim testi (`AccountLookupApiTests.cs`, MOD-0149) özniteliği yalnız şu eylemlerde bulur: MOD-0149'un eylemleri (bugün `AccountController.Lookup`, `.LookupValidation`, `.ShipTo`) + FU08'in iki eylemi (`VisitWorkItemProviderController.Projection`, `.Dispatch`) + main'e o ana kadar aynı kararla birleşmiş öteki dalların eylemleri (MOD-0162-FU06 iki eylem ekler, K-FU06-14); sabit sayı yoktur, ikinci birleşen dal listeyi günceller. Öznitelik denetleyicide ya da genel filtre listesinde değildir. Testin adı (bugün `AC_AR_15_K11_filter_is_on_u1_u3_and_u4_only_and_never_global`, `:181`) ve `<summary>`'si (`:176-179`, "and on no other endpoint") ile dosya başı yorumu (`:31-33`) bu listeyi anar, "yalnız U-1 / U-3 / U-4" demez; `Assert.Equal` beklenen listesi (`:199-206`) aynı listedir (K-FU08-5; FU06 ayna notu) (S-40).
 - [ ] AC-31 (zorunlu) — Şablon yoksa göndermede 409 `workflow_template_missing` (çekirdek kodu) ve hiçbir kayıt yazılmaz; `WorkflowApprovalKind.VisitPlanWeek` bağlantısı onay kaydı kimliğinden `/CRM/VisitWorkspace?weekApproval={id}` üretir ve `GET api/crm/visit-plan/week-approvals/{id}` haftayı çözer (S-41).
+- [ ] AC-32 (zorunlu) — Neden etiketlerinin dili (K-FU08-9-A): projeksiyon isteği `Accept-Language: tr` taşıyınca `taskType.cancellationOutcomes[*].label` `{ kind: display, text, locale: "tr" }` ve `text` nedenin `label_tr` değeridir; başlıksız istekte CRM varsayılanı (`en`: görünen ad) ve `locale: "en"` döner; sağlayıcı ucu dili yalnız `Accept-Language`'dan okur (başka başlık, JWT talebi ya da kiracı ayarı okunmaz). Ali'nin köprü değişikliği CRM testinin önkoşulu değildir; canlı kabul AC-23'te (S-46).
+- [ ] AC-33 (zorunlu) — Ret metni köprüsü (K-FU08-9-C): `VisitWorkItemContract`'taki her `CRM_VISIT_WI_*` kodu `Tasks/api.js` `REASON_CODE_MESSAGE_KEYS`'te eşlenir, yük adı `_IndexL10n.cshtml`'de (K-FU08-11 cevabına göre) ve `TasksIndex.{en,tr,fr,es,zh,ar,ru}.resx`'te dolu ve İngilizceden farklı (en dışı) değerle bulunur; `api.js`, `TasksIndex.*.resx` (ve izin gelirse `_IndexL10n.cshtml`) farkında `CRM_VISIT_WI_` / `CrmVisitWi` içermeyen eklenen ya da silinen satır yoktur. Canlı: Work Center sayfasında her ret (en az `CRM_VISIT_WI_NOT_CANCELLABLE` ve `CRM_VISIT_WI_REASON_INVALID`) `TasksL10n` üzerinden kullanıcının dilinde cümle olarak görünür; ham anahtar ya da genel "hata oluştu" görünmez, konsolda `[TasksL10n] Missing localization key` / `[TasksApi] no message key` uyarısı yoktur (S-44, S-45).
 
 ## 17. Test Expectations
 
@@ -634,7 +649,7 @@ Her biri için ("for each"): her zorunlu AC'nin en az bir satırı vardır (AC-2
 | S-6 | İş durumunu `VisitWorkStatus.Derive` yerine yerel kuralla hesaplamak | `VisitWorkItemProjectionTests.Same_status_as_calendar` (AC-3) |
 | S-7 | İsteğe bağlı alanı null göndermek | `VisitWorkItemSerializationTests.Optional_fields_are_omitted` (AC-5) |
 | S-8 | `cancel`'ı `missed`, `in_progress` ya da `report_missing` kalemde projekte etmek | `VisitWorkItemActionsTests.Cancel_offered_only_on_today` (AC-7; dört durumun her biri) |
-| S-9 | `expectedVersion` denetimini atlamak | `VisitWorkItemActionsTests.Stale_version_is_409_and_unchanged` (AC-10) |
+| S-9 | `expectedVersion` denetimini atlamak | `VisitWorkItemActionsTests.Stale_version_is_409_task_concurrency_conflict_and_unchanged` (AC-10) |
 | S-10 | `actionCode` kümesine `start` eklemek | `VisitWorkItemActionsTests.Only_cancel_is_dispatchable` (T8-2) |
 | S-11 | Üst sınırı kaldırmak ya da pencereyi bugün − 3'e açmak | `VisitWorkItemProjectionTests.Caps_at_50_ordered_by_due` + `Window_is_today_minus_two` (AC-9) |
 | S-12 | Ayar kapalıyken Workflow turu başlatmak | `PlanningWeekApprovalTests.Setting_off_keeps_todays_behaviour` (AC-11) |
@@ -665,10 +680,14 @@ Her biri için ("for each"): her zorunlu AC'nin en az bir satırı vardır (AC-2
 | S-37 | G-5 başarısızlığında telafiyi atlamak ya da `Id`'yi rastgele üretmek | `PlanningWeekSubmitOrderTests.Failed_write_cancels_round` + `Retry_reuses_idempotency_key` (AC-27) |
 | S-38 | Onay kaydını işlem dışında yazmak (tur kapanır, iptaller düşer) | `PlanningWeekOutcomeAtomicityTests.Failed_side_effects_leave_round_open_and_reconcile_applies` (AC-28) |
 | S-39 | `timed-out`'u onay gibi uygulamak | `PlanningWeekOutcomeAtomicityTests.Timed_out_returns_week` (AC-28) |
-| S-40 | Özniteliği iki sağlayıcı eyleminden birinden kaldırmak ya da denetleyiciye taşımak | `AccountLookupApiTests.AC_AR_15_K11_filter_is_on_u1_u3_and_u4_only_and_never_global` (genişletilmiş liste; AC-30) |
+| S-40 | Özniteliği iki sağlayıcı eyleminden birinden kaldırmak ya da denetleyiciye / genel filtreye taşımak | K-11 yerleşim testi `AccountLookupApiTests` (bugünkü adı `AC_AR_15_K11_filter_is_on_u1_u3_and_u4_only_and_never_global`; ad ve özet listeyi anacak biçimde değişir): beklenen liste = MOD-0149'un eylemleri + FU08'in iki eylemi + birleşmiş öteki dalların eylemleri (ör. MOD-0162-FU06'nın iki eylemi); sabit sayı yok; ikinci birleşen dal günceller (AC-30) |
 | S-41 | Şablon yokken kendi kodunu döndürmek ya da bağlantıyı `weekStart`'tan kurmak | `PlanningWeekApprovalTests.Template_missing_is_409_workflow_template_missing` + `Kind_link_uses_approval_id` (AC-31) |
 | S-42 | İadede başlamış ya da geçmiş günün ziyaretini iptal etmek | `PlanningWeekApprovalTests.Return_keeps_started_and_past_day_visits` (AC-14) |
 | S-43 | Uzlaştırmada aktörü okuyan kullanıcı olarak yazmak (sistem işaretini kaldırmak) | `PlanningWeekApprovalOutcomeAuditTests.Reconcile_record_actor_is_system` (AC-24) |
+| S-44 | `VisitWorkItemContract`'taki bir `CRM_VISIT_WI_*` kodunu `Tasks/api.js` haritasından (ya da yükten / bir dilin resx'inden) çıkarmak | Web `crm-visits-reason-code-bridge.test.js` (kodları C# sabitinden okur; her kod: haritada, yükte, 7 resx'te dolu ve en dışı dilde İngilizceden farklı — emsal `self-approval-code-bridge.test.js`) (AC-33) |
+| S-45 | `Tasks/api.js` ya da `TasksIndex.*.resx`'te `CRM_VISIT_WI_` öneksiz bir satırı eklemek / değiştirmek / silmek | Fark denetimi (CT-E2 kapısı): `git diff -U0 origin/main...HEAD -- frontend/Diten.Web/wwwroot/assets/js/Tasks/api.js 'frontend/Diten.Web/Resources/Views/Tasks/TasksIndex.*.resx'` çıktısında `+`/`-` ile başlayan her içerik satırı `CRM_VISIT_WI_` ya da `CrmVisitWi` içerir; içermeyen satır kırmızıdır (izin gelirse `_IndexL10n.cshtml` da aynı denetime girer) (AC-33) |
+| S-46 | Sağlayıcı ucunda dili sabit `en` yapmak ya da `Accept-Language`'ı yok saymak | `VisitWorkItemProjectionTests.Reason_labels_follow_accept_language_and_default_to_en` (`tr` başlıklı istek Türkçe etiket + `locale: tr`; başlıksız istek `en`) (AC-32) |
+| S-47 | Sürüm çakışmasında CRM'e özgü bir kod döndürmek ya da komutun `planned_visit_concurrency_conflict`'ini çevirmeden iletmek | `VisitWorkItemEnvelopeTests.Concurrency_is_task_concurrency_conflict_from_guard_and_command` (AC-10) |
 
 ### 17.2 Diğer testler
 
@@ -680,23 +699,27 @@ gerekmez (yeni liste yok), build 0 hata, mimari testler taban sınıflarında.
 
 - [x] K-FU08-1 (WorkCenterNext resx'ine CRM anahtarları) kapandı — Ali 2026-12-07: evet, yalnız `CrmVisits_` önekli anahtarlar, 7 dil.
 - [x] K-FU08-2 (iadede raporsuz ziyaretlerin iptali) sahip kararıyla kapandı — Beste 2026-12-02: evet, `week_returned`; kapsamı K-FU08-6 ile daraldı.
-- [x] K-FU08-3 (Work Center'da `deeplink` kalemde satır içi `cancel` çizimi) kapandı — Ali 2026-12-07 (main'de ölçtü): çizilir; şart `cancel` ana eylem değil (AC-25, S-22); kabulde canlı deneme (AC-23). Kanban görünümü K-FU08-9-B'de açık.
+- [x] K-FU08-3 (Work Center'da `deeplink` kalemde satır içi `cancel` çizimi) kapandı — Ali 2026-12-07 (main'de ölçtü): çizilir; şart `cancel` ana eylem değil (AC-25, S-22); kabulde canlı deneme (AC-23). Kanban görünümü K-FU08-9-B ile kapandı (Ali PR #503).
 - [x] K-FU08-4 (Workflow sonuç uygulayıcısının denetim kaydı yolu) — CT 2026-12-02 ölçümü geçerli; "açık yayın" kararının **yerine K-FU08-7 geçti** (yol b, iç komut).
 - [x] K-FU08-5 — `[RequireTokenTenant]` iki yeni uçta, MOD-0149 `AC_AR_15` listesi genişler (Beste, 2026-12-07; F-5).
 - [x] K-FU08-6 — iadede iptal kapsamı: yalnız bugün ve sonrası, başlamamış (Beste, 2026-12-07; F-6).
 - [x] K-FU08-7 — Workflow sonucu işaretli iç komutla, yol b; AC-24 merkezi kayıtta ölçülür (Beste, 2026-12-07; F-8, F-11).
 - [x] K-FU08-8 — yeni `CrmVisits_Action_Cancel` anahtarı 7 dilde; Ali'ye bildirilir (Beste, 2026-12-07; F-12).
-- [ ] **K-FU08-9 (AÇIK, Ali)** — Work Center tarafında üç ölçülmüş boşluk (aşağıdaki tablo). 9-A karara bağlanmadan DL-1'in iptal yarısı kabul edilemez; 9-B ve 9-C kararı AC-23 canlı denemesinden önce gerekir.
+- [x] K-FU08-9 — Work Center tarafındaki üç boşluk kapandı (Ali, 2026-12-07; F-1, F-3, F-4 kuyruğu): 9-A köprü kullanıcının `Accept-Language` başlığını iletir (Ali'nin değişikliği, PR gelecek); 9-B Kanban satır kuralına hizalanır (Ali PR #503); 9-C sürüm çakışması ortak `TASK_CONCURRENCY_CONFLICT`, öteki `CRM_VISIT_WI_*` kodları için CRM'e yalnız önekli satır izni (`Tasks/api.js` haritası + `TasksIndex.*.resx` 7 dil). Ayrıntı aşağıdaki tablo; iki Ali değişikliği dış bağımlılıktır.
+- [x] K-FU08-10 — geri çekme → hafta `reopened` + kapsamdaki ziyaretler `week_withdrawn`; zaman aşımı → `returned` (`approval_timed_out`); görev ayrılığı reddi → `returned` (`crm_visit_plan_week_sod`); hepsi K-FU08-6 iptal kapsamıyla — sahip onaylı (Beste, 2026-12-07).
+- [ ] **K-FU08-11 (açık karar, Ali — üçüncü tur ölçümünden doğdu):** Work Center ret metni köprüsünün üçüncü halkası `frontend/Diten.Web/Views/Tasks/_IndexL10n.cshtml` (`#tasks-l10n` yükü) 9-C izninin dışında kaldı; yük satırı olmadan `TasksL10n.t` ham anahtarı döndürür (`index.l10n.js:28-40`) ve AC-33 canlı kabulü geçemez. Soru: (1) CRM bu dosyaya yalnız `CrmVisitWi*` yük satırlarını ekleyebilir mi? (2) resx / yük adı biçimi `CrmVisitWi<Ad>` (harita değeri `crmVisitWi<Ad>`) 9-C'nin "`CRM_VISIT_WI_` önekli anahtar" izni içinde sayılır mı? Gerekçe: emsal köprü yük adını harita değerinin PascalCase'i olarak arar (`self-approval-code-bridge.test.js:34-38`); `CRM_VISIT_WI_*` biçimli bir C# özellik adı camelCase politikasıyla harita değeriyle tutmayan bir yük adına döner (kural okundu, çalıştırılmadı). Öneri: **(a) iki soruya da evet**; (b) olmazsa Ali bu satırları kendi yazar. Cevaba kadar DL-3'ün AC-33 canlı kabulü bekler; DL-1 / DL-2 etkilenmez.
 - [ ] CT-APR-02 bağımsız inceleme (UYGUN ya da açık engel yok) + CT-APR-01 onay satırı.
 - [ ] `status: ready-for-dev` + `runtime_code_allowed: true` sahip kararı.
 
-**Açık sahip kararı (Ali / MOD-0024):**
+**K-FU08-9 — Ali'nin cevabı (2026-12-07, kapandı):**
 
-| # | Soru (ölçüm) | Seçenekler | Öneri | Sahip |
+| # | Ölçüm (önceki soru) | Ali'nin kararı | CRM tarafında | Pakette |
 |---|---|---|---|---|
-| K-FU08-9-A | Neden etiketlerinin dili: köprü CRM'e `Accept-Language` iletmez (`RemoteWorkItemGateway.cs:99-121`), JWT'de dil talebi yok; CRM dil almazsa `en` döner (`GetVisitReasonsHandler.cs:84-90`) | (a) Platform köprüsü çağıranın `Accept-Language` başlığını iletir (yeni sözleşme alanı değil, başlık; MDM ve sonraki sağlayıcılar da kazanır) → CRM etiketi `LabelOf(dil)` ile, `locale` = o dil; (b) CRM kiracının varsayılan dilini kullanır — CRM'de kaynak yok, Platform `Tenant.DefaultLanguage`'a yeni servisler arası okuma ister ve kullanıcının dili değildir; (c) yalnız İngilizce / görünen ad — 7 dil kuralını deler | **(a)** | Ali |
-| K-FU08-9-B | Kanban hızlı düğmesi: `primaryAction` birincil kod yoksa `actions[0]`'a düşer (`app.js:686-690`, `:7171-7174`) ve yıkıcılığa bakmaz; satır kuralı bakar (`:675-678`). Sözleşmede gezinme eylemi yok, satırda eşlenmemiş eylem düşürülür (`HttpWorkItemProvider.cs:172-176`) → CRM `cancel`'ın önüne yıkıcı olmayan bir eylem koyamaz | (a) Kanban `primaryAction` satır kuralıyla hizalanır (yıkıcı eylem öne düşmez); (b) Kanban'da iptal hızlı düğme olarak kalır — pencere açar, neden kodu zorunlu, tek tıkla iptal yok — ve K-FU08-3 şartından Kanban için sapma olarak kayda geçer; (c) CRM ikinci bir dispatch eylemi projekte eder — yeni CRM iş kuralı ve satır eşlemesi ister | **(a)**; olmazsa (b) | Ali |
-| K-FU08-9-C | Ret metinleri: Work Center ret cümlesini `Tasks/api.js` `REASON_CODE_MESSAGE_KEYS` + Tasks çevirisinden okur (`app.js:8336-8357`, `Tasks/api.js:438-452`); eşlenmemiş kod genel "hata oluştu" olur, eşlenmemiş kodlu 409 eşzamanlılık sayılmaz ve liste yenilenmez (`Tasks/api.js:421-431`) | (a) `CRM_VISIT_WI_*` kodları haritaya ve Tasks çevirisine 7 dilde eklenir (Ali yazar ya da K-FU08-1 gibi CRM'e yalnız bu satırlar için izin verir) ve `CRM_VISIT_WI_VERSION_CONFLICT` eşzamanlılık olarak tanınır; (b) CRM sürüm çakışmasında `reason_code` göndermez (çıplak 409 bugün eşzamanlılık okunur), diğer retler genel metinle görünür — DCP-004 §7.3 "kararlı kod" kuralından geri adım | **(a)** | Ali |
+| K-FU08-9-A | Köprü CRM'e `Accept-Language` iletmez (`RemoteWorkItemGateway.cs:99-121`, 971652cb7'de aynı); CRM dil almazsa `en` (`GetVisitReasonsHandler.cs:84-95`) | Köprü (`RemoteWorkItemGateway`) sağlayıcı çağrılarına kullanıcının `Accept-Language` başlığını iletir; başka başlık eklenmez. Değişiklik Ali'de hazırlanıyor (PR gelecek) | neden etiketleri `{ kind: display, text, locale }` kullanıcının dilinde, `visit-outcome-reason` setinden; başlık yoksa CRM varsayılanı (`en`) | §4.1, §11.3, AC-23, AC-32, S-46 |
+| K-FU08-9-B | Kanban `primaryAction` birincil kod yoksa `actions[0]`'a düşer (`app.js:686-690`); satır kuralı yıkıcıyı öne almaz (`:675-678`) | Work Center Kanban'ı satır kuralıyla hizalar (yıkıcı eylem ana değil) — Ali PR #503 (testler yeşil, birleşme bekliyor) | değişiklik yok: `cancel` `riskLevel: destructive`, `primaryActionCode` gönderilmez | §4.1, AC-23, AC-25, S-22 |
+| K-FU08-9-C | Ret cümlesi `Tasks/api.js` haritası + Tasks çevirisinden; eşlenmemiş kod genel hata, eşlenmemiş kodlu 409 eşzamanlılık sayılmaz (`Tasks/api.js:421-452`) | (1) Sürüm çakışmasına ayrı kod yok: 409 ortak `TASK_CONCURRENCY_CONFLICT` (Work Center eşzamanlılık sayar, listeyi yeniler, mesaj 7 dilde; Platform modül kodunu `IWorkItemActionDispatcher` / `HttpWorkItemActionDispatcher` ile değiştirmeden iletir). (2) Öteki `CRM_VISIT_WI_*` kodları: CRM yalnız `CRM_VISIT_WI_` önekli satırları `Tasks/api.js` `REASON_CODE_MESSAGE_KEYS`'e ve `TasksIndex.*.resx`'e 7 dilde ekleyebilir; başka satıra dokunulmaz. Kabul: anahtar Work Center sayfasında `TasksL10n` ile çözülür (ham anahtar yok) | `CRM_VISIT_WI_VERSION_CONFLICT` kaldırıldı; kapalı ret kümesi §3.1; yük halkası K-FU08-11 | §3.1, §5, §6, §7, §11.3, §12, §13, AC-10, AC-33, S-9, S-44, S-45, S-47 |
+
+Ali ayrıca teyit etti: Work Center `taskType.cancellationOutcomes`'ı `{ code, label, requiresReason }` olarak değiştirmeden taşır; `CrmVisits_Action_Cancel` (K-FU08-8) kabul.
 
 **Kalan dış bağımlılıklar (FU08 kodu değil, sırası belli):**
 
@@ -706,7 +729,10 @@ gerekmez (yeni liste yok), build 0 hata, mimari testler taban sınıflarında.
 | MOD-0024 takvim paketi (takvimde gösterim + takvim Gateway rotası) | Ali (T8-1) | kodun zamanı buna bağlı |
 | Workflow şablonu `CRM-VISIT-PLAN-WEEK` CFG adımı (kiracıda yayımlı şablon, onaycı pozisyonu) | CRM yapılandırma (W3-CFG emsali, §19) | DL-2 canlı kabulü öncesi; yoksa gönderme 409 `workflow_template_missing` |
 | Auth izin tohumu: `crm.visit-plan-approval-policy.manage` → CRM Admin | Auth / MOD-0018 tohum işi | DL-2 kabulü öncesi (manifest satırı bu FU'da) |
-| MOD-0149 `AC_AR_15` listesi | Beste (K-FU08-5 kilitli) | DL-1 ile aynı değişiklik |
+| Köprünün `Accept-Language` iletmesi (`RemoteWorkItemGateway`) | Ali (K-FU08-9-A; PR gelecek) | AC-23 canlı dil adımı öncesi; CRM birim testi (AC-32) beklemez |
+| Kanban hızlı düğmesinin satır kuralına hizalanması | Ali (K-FU08-9-B; PR #503, birleşme bekliyor) | AC-23 Kanban adımı yalnız #503 main'deyken |
+| `_IndexL10n.cshtml` yük satırları (izin ya da Ali'nin yazması) | Ali (K-FU08-11) | AC-33 canlı kabulü öncesi |
+| MOD-0149 `AC_AR_15` listesi + karşılıklı birleştirme sırası | Beste (K-FU08-5 kilitli) | DL-1 ile aynı değişiklik. MOD-0162-FU06 (dal `docs/crm/mod0162-fu06-pack-01`, K-FU06-14) aynı listeye, yoruma, özete ve ada iki eylem ekler: önce birleşen dal kendi listesini yazar, **ikinci birleşen** iki dalın eylemlerini birleştirir ve adı / özeti listeye göre günceller; hiçbir dal öbürünün satırını silmez (§5, AC-30) |
 | Gateway rotası | — | gerekmez: `/api/crm/visit-plan/{everything}` mevcut (§15) |
 
 ## 19. Implementation Notes / Decisions
@@ -721,6 +747,13 @@ gerekmez (yeni liste yok), build 0 hata, mimari testler taban sınıflarında.
   | K-FU08-7 | (a) Workflow sonucu işaretli iç komutla uygulanır (`ICentralAuditDeclaration`, yol b); AC-24 merkezi kayıt üzerinden ölçülür; K-FU08-4'ün "açık yayın" kararının yerine geçer | F-8 (F-11'i tamamlar) | §3.2, §4.2 U-1…U-6, §21, AC-24, S-21, S-33, S-43 |
   | K-FU08-8 | (a) Yeni `CrmVisits_Action_Cancel` anahtarı 7 dilde (K-FU08-1'in `CrmVisits_` izni içinde); Ali'ye bildirilir | F-12 | §4.1 iptal eylemi, §11.3, AC-20 |
 
+- **Kilitli kararlar (üçüncü tur, 2026-12-07; karar kaydı "Üçüncü tur"):**
+
+  | # | Karar | Kapattığı bulgu | Pakette |
+  |---|---|---|---|
+  | K-FU08-9 (Ali) | 9-A köprü `Accept-Language` iletir (PR gelecek); 9-B Kanban satır kuralına hizalanır (PR #503); 9-C sürüm çakışması ortak `TASK_CONCURRENCY_CONFLICT`, öteki `CRM_VISIT_WI_*` için CRM'e yalnız önekli satır izni (`Tasks/api.js` haritası + `TasksIndex.*.resx`, 7 dil). Teyit: `cancellationOutcomes` değişmeden taşınır; `CrmVisits_Action_Cancel` kabul | F-1 (dil kuyruğu), F-3 (Kanban kuyruğu), F-4 (ret metni kuyruğu) | §4.1, §7, §11.3, §12, §13, §18, AC-10, AC-23, AC-32, AC-33, S-44…S-47 |
+  | K-FU08-10 (Beste) | Türetilmiş sonuç kuralları onaylandı: geri çekme → `reopened` + `week_withdrawn`; zaman aşımı → `returned` (`approval_timed_out`); görev ayrılığı reddi → `returned` (`crm_visit_plan_week_sod`); hepsi K-FU08-6 kapsamıyla | F-7 (sonuç tablosunun sahip onayı) | §4.2 sonuç tablosu ve iptal kapsamı, AC-15, AC-16, AC-28 |
+
 - **T8-2'nin uygulanışı (ölçüm, karar değişikliği değil):** T8-2 iptal için "neden kodu + not, `requiresReason`" der.
   Work Center'da eylem düzeyindeki `requiresReason: true` neden kodu seçtirmez, yalnız metin ister ve gövdeye kod koymaz
   (`app.js:10272`, `:10441-10444`); neden seçicisi `taskType.cancellationOutcomes` ile açılır ve kodu `reasonCode`'a, metni
@@ -730,10 +763,10 @@ gerekmez (yeni liste yok), build 0 hata, mimari testler taban sınıflarında.
   taşımak için kullanır (`id` / `code` / `name` = `crm.planned-visit`). Bugün Work Center `taskType.name`'i çizmez
   (ölçüldü: `app.js`'de yalnız `:7988` ve `:10478` okur); Ali bir gün çizerse ad yerelleştirilmemiş kod olarak görünür —
   Ali'ye bilgi olarak iletilir.
-- **Geri çekme ve zaman aşımı sonuçları (türetilmiş):** K-FU08-2 / K-FU08-6 yalnız iadeyi karara bağladı. Atomlar
-  gönderimde yazıldığı için geri çekme ve zaman aşımı da haftayı düzenlenebilir duruma döndürmek zorundadır; FU08 aynı
-  iptal kapsamını kullanır (§4.2 sonuç tablosu: geri çekme → `reopened` + `week_withdrawn`, zaman aşımı → `returned` +
-  `approval_timed_out`). Ayrı bir sahip kararı alınmadı; Beste farklı isterse yalnız sonuç tablosu değişir.
+- **Geri çekme, zaman aşımı ve görev ayrılığı reddi sonuçları — sahip onaylı (K-FU08-10, Beste 2026-12-07).** Atomlar
+  gönderimde yazıldığı için bu üç sonuç da haftayı düzenlenebilir duruma döndürür ve K-FU08-6 iptal kapsamını kullanır:
+  geri çekme → `reopened` + `week_withdrawn`; zaman aşımı → `returned` + `approval_timed_out`; görev ayrılığı reddi →
+  `returned` + `crm_visit_plan_week_sod` (§4.2 sonuç tablosu).
 - **Ali'nin cevabından sapma (T8-2):** Ali "Ziyarete başla"nın Work Center içinde tamamlanabileceğini önerdi (cevap 3).
   Başlatma çok parçalı form + kanıt (konum, fotoğraf, QR; `VisitExecutionController.cs:44-60`, kiracı kanıt politikası)
   ister; Work Center eylem gövdesi bunu taşımaz. Kanıtsız başlatma W3E kanıt kuralını delerdi. Bu yüzden başlat ve
@@ -818,18 +851,22 @@ ya da özel nitelikli veri değiştirmez; K-AUD-2 emsali `CrmCentralAudit.cs:13-
 
 | dilim | ad | kapsadığı bölümler | gerekli kanıt seviyesi | plan yetenek kimliği | plan MVP |
 |---|---|---|---|---|---|
-| DL-1 | crm-visits sağlayıcısı: projeksiyon + iptal eylemi (neden seçicisi, gövde, zarf), ARCH GATE, kiracı ve kendi-kaynak koruması, `[RequireTokenTenant]` + `AC_AR_15`, iptal ve hafta onayı denetim bildirimi, Work Center canlı denemesi (AC-1…AC-10 CRM yarısı, AC-21, AC-23, AC-25, AC-26, AC-29, AC-30; S-1…S-11, S-18, S-22…S-27 CRM yarısı, S-34, S-36, S-40) — çekirdek; iptal yarısı K-FU08-9-A kararına bağlı | Sağlayıcı, Projeksiyon kalemi, Validation Rules, Failure Path to Verify, Authorization Convention, Gateway / API Routing Decision, Acceptance Criteria, Test Expectations, Audited Events (Denetlenen Olaylar) | CT-E2 + canlı E4 (Ali'nin satırı sonrası; AC-23 Kanban dahil) | plan kimliği yok | plan satırı yok |
+| DL-1 | crm-visits sağlayıcısı: projeksiyon + iptal eylemi (neden seçicisi, gövde, zarf), ARCH GATE, kiracı ve kendi-kaynak koruması, `[RequireTokenTenant]` + `AC_AR_15`, iptal ve hafta onayı denetim bildirimi, neden etiketi dili, ortak eşzamanlılık kodu, Work Center canlı denemesi (AC-1…AC-10 CRM yarısı, AC-21, AC-23, AC-25, AC-26, AC-29, AC-30, AC-32; S-1…S-11, S-18, S-22…S-27 CRM yarısı, S-34, S-36, S-40, S-46, S-47) — çekirdek; AC-23'ün dil ve Kanban adımları Ali'nin iki değişikliğine bağlı (dış bağımlılık, §18) | Sağlayıcı, Projeksiyon kalemi, Validation Rules, Failure Path to Verify, Authorization Convention, Gateway / API Routing Decision, Acceptance Criteria, Test Expectations, Audited Events (Denetlenen Olaylar) | CT-E2 + canlı E4 (Ali'nin satırı sonrası; AC-23 Kanban adımı PR #503, dil adımı `Accept-Language` PR'ı main'deyken) | plan kimliği yok | plan satırı yok |
 | DL-2 | Hafta planı yönetici onayı: kayıt, birim-iş, submit / withdraw + telafi, iç sonuç komutu, Workflow türü ve bağlantısı, uzlaştırma, ayar kaydı ve uçları, manifest anahtarı (AC-11…AC-17, AC-19, AC-24, AC-27, AC-28, AC-31; S-12…S-17, S-19, S-21, S-28, S-29, S-33, S-35, S-37…S-39, S-41…S-43) | Hafta planı yönetici onayı, Kiracı ayarı, Hafta onay kaydı, Onay ayarı kaydı, Validation Rules, Failure Path to Verify, Authorization Convention, Acceptance Criteria, Test Expectations, Audited Events (Denetlenen Olaylar) | CT-E2 | plan kimliği yok | plan satırı yok |
-| DL-3 | Ekranlar ve çeviri: ayar sekmesi, hafta başlığı durumları, `?visit=` / `?weekApproval=` okuması, CRM ve WorkCenterNext anahtarları (`CrmVisits_Action_Cancel` dahil), Perm.Entity, sözleşme örneği vitest (AC-8 Web yarısı, AC-18, AC-20, AC-22; S-20, S-23 Web yarısı, S-27 Web yarısı, S-30…S-32) | Layout & Shell Contract, Ayar sekmesi, Hafta başlığı ve ziyaret bağlantısı, Çeviri, Acceptance Criteria, Test Expectations | CT-E2 + E4 (görsel) | plan kimliği yok | plan satırı yok |
+| DL-3 | Ekranlar ve çeviri: ayar sekmesi, hafta başlığı durumları, `?visit=` / `?weekApproval=` okuması, CRM ve WorkCenterNext anahtarları (`CrmVisits_Action_Cancel` dahil), Work Center ret metni köprüsü (`Tasks/api.js` + `TasksIndex` resx, yalnız `CRM_VISIT_WI_` satırları; yük K-FU08-11), Perm.Entity, sözleşme örneği vitest (AC-8 Web yarısı, AC-18, AC-20, AC-22, AC-33; S-20, S-23 Web yarısı, S-27 Web yarısı, S-30…S-32, S-44, S-45) | Layout & Shell Contract, Ayar sekmesi, Hafta başlığı ve ziyaret bağlantısı, Çeviri, Acceptance Criteria, Test Expectations | CT-E2 + E4 (görsel) | plan kimliği yok | plan satırı yok |
 
 ## Handoff
 
-- **Sıradaki adım:** K-FU08-9 (Ali) cevabı → CT-APR-02 yeniden inceleme (yazandan ayrı oturum; 9f25cf03 bulgularının
+- **Sıradaki adım:** K-FU08-11 (Ali) cevabı → CT-APR-02 yeniden inceleme (yazandan ayrı oturum; 9f25cf03 bulgularının
   kapanışı ölçülür) → CT-APR-01 onay satırı.
-- **Ali'ye:** K-FU08-9-A / 9-B / 9-C (§18 tablosu); K-FU08-8 (iptal etiketi yeni `CrmVisits_Action_Cancel`, önerisinden
-  sapma); `taskType` alanının neden sözlüğü için kullanılması ve `name`'in çizilmediği ölçümü (§19); T8-2 sapması
-  (başlat = bağlantı), onay kalemlerinin Workflow'dan geleceği, satır alanları (`ProviderCode crm-visits`,
-  `ContractVersion 1.0`, `BaseUrl` CRM 5061 servisler arası, `ProjectionPath api/crm/work-items/projection`,
-  `ActionPathTemplate api/crm/work-items/{itemId}/actions/{actionCode}`, `Actions { cancel: crm.planned-visit.manage }`).
-- **Açık kararlar:** yalnız K-FU08-9 (Ali). K-FU08-1…K-FU08-8 kapalı / kilitli (K-FU08-4'ün kararı K-FU08-7 ile değişti).
+- **Ali'ye:** K-FU08-11 (§18: `_IndexL10n.cshtml` yük satırları ve `CrmVisitWi*` ad biçimi); bilgi: 9-A ve 9-B
+  değişiklikleri main'e girince AC-23 canlı adımları açılır; `taskType` alanının neden sözlüğü için kullanılması ve
+  `name`'in çizilmediği ölçümü (§19); T8-2 sapması (başlat = bağlantı), onay kalemlerinin Workflow'dan geleceği, satır
+  alanları (`ProviderCode crm-visits`, `ContractVersion 1.0`, `BaseUrl` CRM 5061 servisler arası, `ProjectionPath
+  api/crm/work-items/projection`, `ActionPathTemplate api/crm/work-items/{itemId}/actions/{actionCode}`,
+  `Actions { cancel: crm.planned-visit.manage }`).
+- **MOD-0162-FU06 sahibine (aynı sahip):** `AC_AR_15` listesinde karşılıklı birleştirme sırası (§5, §18) — ikinci birleşen
+  dal listeyi, yorumu, özeti ve adı birleştirir.
+- **Açık kararlar:** yalnız K-FU08-11 (Ali; DL-3 AC-33 canlı kabulünü etkiler). K-FU08-1…K-FU08-10 kapalı / kilitli
+  (K-FU08-4'ün kararı K-FU08-7 ile değişti). Dış bağımlılıklar §18 tablosunda.
 - Bu paket kod, commit, push ya da dağıtım izni değildir.

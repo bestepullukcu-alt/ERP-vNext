@@ -3,7 +3,7 @@ status: kayıt — sahip kararları alındı (Beste, 2026-12-02); bu belge yeni 
 decided: 2026-12-02
 module: MOD-0155
 work_packages: MOD-0155-FU08 (Ziyaretlerin Work Center sağlayıcısı ve hafta planı yönetici onayı) — taslak paket
-decision_ids: T8-1, T8-2, T8-3, T8-4, T8-5, T8-6, T8-AYAR (kapalı); K-FU08-2, K-FU08-4 (kapalı 2026-12-02); K-FU08-1, K-FU08-3 (kapalı 2026-12-07, Ali); K-FU08-5, K-FU08-6, K-FU08-7, K-FU08-8 (kilitli 2026-12-07, Beste — ikinci tur); K-FU08-9 (açık, Ali — pakette §18)
+decision_ids: T8-1, T8-2, T8-3, T8-4, T8-5, T8-6, T8-AYAR (kapalı); K-FU08-2, K-FU08-4 (kapalı 2026-12-02); K-FU08-1, K-FU08-3 (kapalı 2026-12-07, Ali); K-FU08-5, K-FU08-6, K-FU08-7, K-FU08-8 (kilitli 2026-12-07, Beste — ikinci tur); K-FU08-9 (kapalı 2026-12-07, Ali — üçüncü tur); K-FU08-10 (kilitli 2026-12-07, Beste — üçüncü tur); K-FU08-11 (açık, Ali — pakette §18)
 ---
 
 # MOD-0155-FU08 — T8 sahip kararları (2026-12-02)
@@ -72,3 +72,42 @@ izni değildir.
 Açık (Ali'ye): **K-FU08-9** — Work Center tarafında üç ölçülmüş boşluk: 9-A neden etiketlerinin dili (köprü
 `Accept-Language` iletmez), 9-B Kanban hızlı düğmesinin yıkıcı eyleme düşmesi, 9-C `CRM_VISIT_WI_*` ret metinlerinin
 eşlenmesi. Seçenekler ve öneriler paket §18'de.
+
+## Üçüncü tur (Ali cevapları ve sahip onayı, 2026-12-07)
+
+Kaynak: Ali'nin (Work Center / MOD-0024 sahibi) K-FU08-9 cevabı ve Beste'nin onayı — ikisi de CT · CRM oturumunda
+iletildi; repoda metin dosyaları yok. Kod ölçümleri `origin/main` 971652cb7'de yeniden yapıldı. Bu kayıt push, PR,
+birleştirme, kod ya da dağıtım izni değildir.
+
+| # | Konu | Karar | Bulgu | Tarih / sahip |
+|---|---|---|---|---|
+| K-FU08-9-A | Neden etiketlerinin dili | Work Center köprüsü (`RemoteWorkItemGateway`) sağlayıcı çağrılarına kullanıcının `Accept-Language` başlığını iletir; başka başlık eklenmez. Değişiklik Ali'de hazırlanıyor (PR gelecek) → paket §18 dış bağımlılığı. CRM iptal nedenlerini `visit-outcome-reason` setinden `{ kind: "display", text }` olarak kullanıcının dilinde gönderir; başlık gelmezse CRM kendi varsayılanını (`en`) kullanır. Paket AC-32: `Accept-Language: tr` → Türkçe etiket; başlıksız → varsayılan. İptal nedeni dilinin canlı kabulü (AC-23) Ali'nin değişikliğine bağlı | F-1 (dil kuyruğu) | 2026-12-07, Ali |
+| K-FU08-9-B | Kanban hızlı düğmesi | Work Center Kanban'ı satırla aynı kurala getirir (yıkıcı eylem asla ana değil) — Ali'nin PR #503'ü (testler yeşil, birleşme bekliyor). CRM planlandığı gibi `cancel`'ı `riskLevel: destructive` ile ve `primaryActionCode` göndermeden projekte eder. AC-23 Kanban canlı denemesi yalnız #503 main'e girdikten sonra → paket §18 dış bağımlılığı | F-3 (Kanban kuyruğu) | 2026-12-07, Ali |
+| K-FU08-9-C | Ret metinleri | (1) Sürüm çakışmasına ayrı kod eklenmez: 409 ortak `TASK_CONCURRENCY_CONFLICT` `reason_code`'uyla döner (Work Center eşzamanlılık sayar, listeyi yeniler, mesaj 7 dilde var; Platform modül kodunu `IWorkItemActionDispatcher` / `HttpWorkItemActionDispatcher` ile değiştirmeden iletir). CRM'e özgü sürüm çakışması kodu (`CRM_VISIT_WI_VERSION_CONFLICT`) paketten kaldırıldı. (2) Öteki `CRM_VISIT_WI_*` kodları: CRM yalnız `CRM_VISIT_WI_` önekli kod / anahtarları `frontend/Diten.Web/wwwroot/assets/js/Tasks/api.js` `REASON_CODE_MESSAGE_KEYS`'e ve `frontend/Diten.Web/Resources/Views/Tasks/TasksIndex.{en,tr,fr,es,zh,ar,ru}.resx`'e ekleyebilir; başka satıra dokunulmaz. Kabul: anahtar Work Center sayfasında `TasksL10n` ile çözülür (ham anahtar yok) — paket AC-33, S-44 (eksik eşleme → test kırmızı), S-45 (öneksiz satır değişikliği → fark denetimi kırmızı) | F-4 (ret metni kuyruğu) | 2026-12-07, Ali |
+| K-FU08-9 teyit | Taşıma ve etiket | Work Center `taskType.cancellationOutcomes`'ı `{ code, label, requiresReason }` olarak değiştirmeden taşır; `CrmVisits_Action_Cancel` (K-FU08-8) kabul | F-1, F-12 | 2026-12-07, Ali |
+| K-FU08-10 | Türetilmiş sonuç kurallarının onayı | Onaylandı: geri çekme → hafta `reopened`, kapsamdaki ziyaretler `week_withdrawn` ile iptal; zaman aşımı → `returned` (`approval_timed_out`); görev ayrılığı reddi → `returned` (`crm_visit_plan_week_sod`); hepsi K-FU08-6 kapsamıyla (yalnız bugün ve sonrası, başlamamış, raporsuz). Paket §19'daki "türetilmiş" çekincesi kaldırıldı | F-7 (sonuç tablosu) | 2026-12-07, Beste |
+
+**FU06 ayna notu (MOD-0162-FU06 incelemesi 7286779b F-3).** Paket AC-30 ve S-40 artık sabit "beş eylem" demez: K-11
+yerleşim testinin beklenen listesi = MOD-0149'un eylemleri + FU08'in iki eylemi + main'e o ana kadar birleşmiş öteki
+dalların eylemleri (MOD-0162-FU06, dal `docs/crm/mod0162-fu06-pack-01`, iki eylem ekler); ikinci birleşen dal listeyi,
+dosya başı yorumu (`AccountLookupApiTests.cs:31-33`), testin `<summary>`'sini (`:176-179`, "on no other endpoint") ve
+adını (`AC_AR_15_K11_filter_is_on_u1_u3_and_u4_only_and_never_global`, `:181`) birleştirir; `Assert.Equal` listesi
+`:199-206`. Karşılıklı birleştirme notu paket §5 ve §18'de.
+
+**İnceleme 9f25cf03 bulgularının kapanışı (bu turla tamamlanan).**
+
+| Bulgu | Kapanış | Pakette nerede |
+|---|---|---|
+| F-1 (ENGEL) | İkinci turda gövde eşlemesi (`reasonCode` / `note`), `taskType.cancellationOutcomes` ile neden seçimi ve `requiresReason: false` yazılmıştı; açık kalan dil kuyruğu K-FU08-9-A ile kapandı (CRM `Accept-Language`'dan okur, yoksa `en`; köprü değişikliği Ali'de, dış bağımlılık). Ali `cancellationOutcomes`'ın değişmeden taşındığını teyit etti | §4.1 (`taskType` satırı, "Gövde (ölçüldü)", "Etiket dili — KAPANDI"), §12, AC-7, AC-32, AC-23 dil adımı, S-24, S-25, S-46, §18 dış bağımlılık satırı |
+| F-3 (ORTA) | İkinci turda `riskLevel: destructive`, `semanticType: cancel`, `requiresConfirmation: true`, `primaryActionCode` yok ve S-22 riskLevel sabotajı yazılmıştı; açık kalan Kanban kuyruğu K-FU08-9-B ile kapandı (Ali PR #503; AC-23 Kanban adımı #503 main'deyken) | §4.1 iptal eylemi tablosu (`riskLevel` satırı), AC-23, AC-25, S-22, §18 dış bağımlılık satırı |
+
+F-4'ün Work Center'daki metin kuyruğu da K-FU08-9-C ile kapandı; yalnız üçüncü halka (`Views/Tasks/_IndexL10n.cshtml` yükü)
+izin dışında kaldı → K-FU08-11.
+
+**Açık (Ali'ye): K-FU08-11** — Üçüncü tur ölçümü: Work Center ret metni köprüsünün dört halkası vardır (sunucu sabiti →
+`Tasks/api.js` haritası → `Views/Tasks/_IndexL10n.cshtml` yükü → `TasksIndex.{7}.resx`; emsal ölçüm
+`frontend/Diten.Web/tests/self-approval-code-bridge.test.js:5-9`, `:30-46`). 9-C izni yükü kapsamaz; yük satırı yoksa
+`TasksL10n.t` ham anahtar döndürür (`frontend/Diten.Web/wwwroot/assets/js/Tasks/index.l10n.js:28-40`) ve 9-C'nin kendi
+kabul ölçütü geçemez. Sorular: (1) CRM `_IndexL10n.cshtml`'e yalnız `CrmVisitWi*` yük satırlarını ekleyebilir mi; (2) resx
+/ yük adı `CrmVisitWi<Ad>` (harita değeri `crmVisitWi<Ad>`) "`CRM_VISIT_WI_` önekli anahtar" izni içinde mi. Öneri: (a)
+ikisine de evet; olmazsa (b) Ali bu satırları yazar. Seçenekler paket §18'de.
