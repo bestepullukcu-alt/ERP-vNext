@@ -3,7 +3,7 @@ status: kayıt — sahip kararları alındı (Beste, 2026-12-07); bu belge yeni 
 decided: 2026-12-07
 module: MOD-0162
 work_packages: MOD-0162-FU06 (Saha temsilcisinin içerik dosyasına erişimi — DOC-2, DOC-1, DOC-6, DOC-3) — taslak paket
-decision_ids: FU06-K1…FU06-K6 (kapalı); K-FU06-1…K-FU06-8 ve FU06-K7 kapsam eki (kapalı, ikinci tur); K-FU06-9, K-FU06-10 (kapalı, üçüncü tur) — hepsi 2026-12-07
+decision_ids: FU06-K1…FU06-K6 (kapalı); K-FU06-1…K-FU06-8 ve FU06-K7 kapsam eki (kapalı, ikinci tur); K-FU06-9, K-FU06-10 (kapalı, üçüncü tur); K-FU06-11…K-FU06-16 (kapalı, dördüncü tur — inceleme 57ac11ff sonrası) — hepsi 2026-12-07
 ---
 
 # MOD-0162-FU06 — sahip kararları (2026-12-07)
@@ -63,3 +63,17 @@ yetkisiyle yapılır. Karar özü değişmez: MLR onayının verildiği sürüm 
 |---|---|---|
 | K-FU06-9 | Görünürlük kuralının istisnası yalnız `crm.knowledge.manage` mi? (yol, claim ve kavram ekranları içerik listesini kullanıcının kendi token'ıyla okuyor) | Evet, **yalnız `crm.knowledge.manage`**. `crm.knowledge.path.manage`, `.path.publish`, `crm.claim.manage`, `crm.knowledge.concept.manage` istisna değildir. Gerekçe: yol adımı zaten yayımlanmış içerik ister; kapı tek anahtarda kalır, temsilci rolüne yanlışlıkla verilecek bir düzenleme anahtarı taslakları açmaz |
 | K-FU06-10 | Yayından kalkan / arşivlenen içerik okuyucunun `updatedSince` yanıtında görünmez; mobil kaldırmayı nasıl öğrenir? | **Oturumun ilk eşitlemesi tam liste** (`updatedSince` olmadan); istemci listede olmayan yerel kopyaları siler. Sunucuda değişiklik yok; kaldırılan kimlik listesi ya da mezar taşı tutulmaz (görünmeyen kimlikler sızmasın). DOC-8 kuralıyla aynı; mobil nota yazılır |
+
+## Dördüncü tur — inceleme 57ac11ff sonrası (2026-12-07, Beste: altı sorunun hepsinde öneri (a))
+
+Kaynak: bağımsız inceleme `docs/records/reviews/MOD-0162-FU06/2026-12-07-57ac11ff.md` (F-1…F-6, ORTA ve DÜŞÜK). Kanıtlar
+`origin/main` abfc43f0f'de yeniden ölçüldü. Sahip kararı koordinatör (CT) üzerinden iletildi.
+
+| Kimlik | Soru (bulgu) | Karar |
+|---|---|---|
+| K-FU06-11 | Sabitleme yazarın yalnız görme hakkını mı, indirme hakkını da mı ispatlasın? (F-1: `GetVersionAsync` yalnız Katman 1 + Katman 2 View, indirme ayrıca Katman 2 `Download` ister — `ControlledDocumentService.cs:463-472`, `:573-581`) | **(a)** İndirme hakkı da ispatlanır: mevcut kullanıcı indirme ucu yazarın token'ıyla açılır, yalnız durum kodu okunur, gövde okunmaz; 403 → 400 `knowledge_file_download_not_permitted`. Platform değişikliği gerekmez (gerekseydi DL-1'e girerdi). S-12'ye görür-ama-indiremez çifti eklenir |
+| K-FU06-12 | MLR eşleşmesi yolun durumuna bakar mı? (F-2: önceki yol `inactive` olur ama revizyonu `released` kalır; yol arşivi revizyona dokunmaz) | **(a)** Yalnız bugün yayımda (`published`, arşivsiz) olan yolun released revizyonu eşleşir. AC-17'ye pasif ve arşivli yol satırları eklenir |
+| K-FU06-13 | Sayfalı tam eşitlemede sıra (F-3: değişebilen `max(CreatedAt, UpdatedAt)` sırası satır atlatır) | **(a)** Sayfalama sırası `CreatedAt` artan, sonra `Id` (değişmez alanlar); AC ve sabotaj eklenir |
+| K-FU06-14 | `RequireTokenTenant` yerleşim kuralı (K-11) FU06 uçlarına genişlesin mi? (F-4: öznitelik yorumu ve yerleşim testi yalnız MOD-0149'u anıyor) | **(a)** Genişler: `AccountLookupApiTests.cs` (MOD-0149) DL-2 kapsamına yazılır, öznitelik yorumunun güncellenmesine izin verilir, öznitelik kodu değişmez; XMC-001 notu. MOD-0155-FU08'deki K-FU08-5 (a) ile aynı karar |
+| K-FU06-15 | Türetilen `hcpFacing` değişikliği artımlı eşitlemede görünsün mü? (F-5: `updatedSince` yalnız içeriğin kendi zamanlarına bakıyor) | **(a)** `updatedSince` ölçütüne ilgili yol revizyonunun `ReleaseState.At`'i (yayın ve geri çekme anı) katılır; K-FU06-12 gereği ilgili yolun pasifleşme / arşiv anı da. AC ve sabotaj eklenir |
+| K-FU06-16 | `versionId`'siz önizleme (F-6: liste küçük görseli ve yol formu güncel sürümü gösteriyor) | **(a)** Kabul edilir ve yazılır: ikisi yazar araçlarıdır, temsilciye her zaman sabitlenmiş sürüm sunulur; `index.js` ve `KnowledgePaths/form.js` değişmez |
