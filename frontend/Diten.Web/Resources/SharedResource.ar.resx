@@ -856,6 +856,7 @@
   <data name="Perm.Entity.ELIGIBILITY" xml:space="preserve"><value>الأهلية</value></data>
   <data name="Perm.Entity.MASTER" xml:space="preserve"><value>السجل الرئيسي</value></data>
   <data name="Perm.Entity.VISITFREQUENCYPOLICY" xml:space="preserve"><value>سياسة تكرار الزيارات</value></data>
+  <data name="Perm.Entity.ACCOUNTSHIPTO" xml:space="preserve"><value>عنوان شحن الحساب</value></data>
   <data name="Perm.Entity.CASES" xml:space="preserve"><value>الحالات</value></data>
   <data name="Perm.Entity.CONSUMPTIONS" xml:space="preserve"><value>إقرارات الاستهلاك</value></data>
   <data name="Perm.Entity.DASHBOARD" xml:space="preserve"><value>لوحة المعلومات</value></data>
@@ -1369,5 +1370,8 @@
   </data>
   <data name="Nav.Page.CASEINTAKETRIAGEDETAILS" xml:space="preserve">
     <value>تفاصيل مسودة الاستقبال</value>
+  </data>
+  <data name="Perm.Entity.SUPPLIERBINDINGS" xml:space="preserve">
+    <value>روابط مستخدمي المورّدين</value>
   </data>
 </root>

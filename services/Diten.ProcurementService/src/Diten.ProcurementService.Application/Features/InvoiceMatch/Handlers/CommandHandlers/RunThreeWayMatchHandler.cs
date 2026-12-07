@@ -2,6 +2,7 @@ using System.Globalization;
 using Diten.ProcurementService.Application.Common;
 using Diten.ProcurementService.Application.Features.InvoiceMatch.Commands;
 using Diten.ProcurementService.Application.Features.InvoiceMatch.Validators;
+using Diten.ProcurementService.Application.Interfaces;
 using Diten.ProcurementService.Domain.Entities;
 using Diten.ProcurementService.Domain.Repositories;
 using Diten.Shared.Core;
@@ -21,6 +22,12 @@ namespace Diten.ProcurementService.Application.Features.InvoiceMatch.Handlers.Co
 /// Matched (sapma yok) | MatchedWithinTolerance (sapma policy içinde) | Exception (policy dışı → kuyruğa MatchException).
 /// PO yok → NoPo; GRN yok → NoReceipt; currency uyumsuz → CurrencyMismatch. Idempotent (Idempotency-Key → aynı
 /// outcome, ikinci exception YOK). Zaten sonuçlanmış faturaya tekrar match → 409 INVALID_STATE. Ödeme YÜRÜTMEZ.
+/// <para>MOD-0143 DL-6: (Y-2) a successful match closes EVERY earlier <c>Open</c> exception of the invoice as
+/// <c>superseded</c> by the matching user — at most one <c>Open</c> exception per invoice remains (the new one, when the result
+/// is again <c>Exception</c>); (D-04) a clean or within-tolerance result writes the invoice <c>ClearedForPayment</c> while
+/// <c>LastMatchResult</c> keeps the match result; (R-5) the closures, the new exception, the invoice write and the central
+/// audit row are ONE Mongo transaction (<see cref="IInvoiceMatchRepository.SaveMatchAsync"/>) — any of them failing writes
+/// none and answers today's 409 <c>INVALID_STATE</c>. Error codes and their order do not change.</para>
 /// </summary>
 public sealed class RunThreeWayMatchHandler : IRequestHandler<RunThreeWayMatchCommand, Response<MatchOutcomeDto>>
 {
@@ -28,17 +35,20 @@ public sealed class RunThreeWayMatchHandler : IRequestHandler<RunThreeWayMatchCo
     private readonly IPurchaseOrderRepository _purchaseOrderRepository;
     private readonly IGrnRepository _grnRepository;
     private readonly IMatchTolerancePolicy _tolerancePolicy;
+    private readonly ICurrentUserContext _currentUser;
 
     public RunThreeWayMatchHandler(
         IInvoiceMatchRepository repository,
         IPurchaseOrderRepository purchaseOrderRepository,
         IGrnRepository grnRepository,
-        IMatchTolerancePolicy tolerancePolicy)
+        IMatchTolerancePolicy tolerancePolicy,
+        ICurrentUserContext currentUser)
     {
         _repository = repository;
         _purchaseOrderRepository = purchaseOrderRepository;
         _grnRepository = grnRepository;
         _tolerancePolicy = tolerancePolicy;
+        _currentUser = currentUser;
     }
 
     public async Task<Response<MatchOutcomeDto>> Handle(RunThreeWayMatchCommand request, CancellationToken cancellationToken)
@@ -114,11 +124,11 @@ public sealed class RunThreeWayMatchHandler : IRequestHandler<RunThreeWayMatchCo
 
         var matchKey = string.IsNullOrWhiteSpace(request.IdempotencyKey) ? null : request.IdempotencyKey;
 
-        // ── Exception ise kuyruğa MatchException düşür ──
-        string? exceptionId = null;
+        // ── Exception ise kuyruğa MatchException düşer (yazım aşağıdaki tek işlemde) ──
+        MatchException? newException = null;
         if (result == InvoiceMatchResult.Exception)
         {
-            var exception = new MatchException
+            newException = new MatchException
             {
                 ExceptionId = GenerateExceptionId(),
                 InvoiceId = invoice.InvoiceId,
@@ -126,25 +136,26 @@ public sealed class RunThreeWayMatchHandler : IRequestHandler<RunThreeWayMatchCo
                 ReasonCode = reason!.Value,
                 Status = MatchExceptionStatus.Open
             };
-            var createdException = await _repository.CreateExceptionAsync(exception, cancellationToken);
-            exceptionId = createdException.ExceptionId;
         }
 
-        // ── Invoice'a match outcome persist (optimistic concurrency) ──
+        // ── Invoice'a match outcome (optimistic concurrency) ──
         invoice.LastMatchResult = result;
         invoice.Variances = variances;
         invoice.GrnIds = grnIds;
         invoice.ToleranceProfileId = tolerance.ProfileId;
-        invoice.ExceptionId = exceptionId;
+        invoice.ExceptionId = newException?.ExceptionId;
         invoice.MatchIdempotencyKey = matchKey;
         invoice.Status = result switch
         {
-            InvoiceMatchResult.Matched => InvoiceStatusEnum.Matched,
-            InvoiceMatchResult.MatchedWithinTolerance => InvoiceStatusEnum.MatchedWithinTolerance,
+            // D-04: a clean or within-tolerance match is ready for payment (a status flag only — no payment is executed);
+            // LastMatchResult / MatchOutcome.result keep the match result.
+            InvoiceMatchResult.Matched or InvoiceMatchResult.MatchedWithinTolerance => InvoiceStatusEnum.ClearedForPayment,
             _ => InvoiceStatusEnum.Exception
         };
 
-        var ok = await _repository.UpdateAsync(invoice, invoice.Version, cancellationToken);
+        // Y-2 + R-5: earlier Open exceptions closed, the new one inserted, the invoice written, the audit row enlisted — one transaction.
+        var ok = await _repository.SaveMatchAsync(invoice, invoice.Version, newException, _currentUser.UserName, DateTimeOffset.UtcNow,
+            cancellationToken);
         if (!ok)
         {
             return Response<MatchOutcomeDto>.Fail("INVALID_STATE", 409);

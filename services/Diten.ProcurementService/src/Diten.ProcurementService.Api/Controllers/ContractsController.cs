@@ -1,3 +1,4 @@
+using Diten.ProcurementService.Api.Export;
 using Diten.ProcurementService.Application.Features.Clause;
 using Diten.ProcurementService.Application.Features.Clause.Commands;
 using Diten.ProcurementService.Application.Features.Clause.Queries;
@@ -5,7 +6,9 @@ using Diten.ProcurementService.Application.Features.Contract;
 using Diten.ProcurementService.Application.Features.Contract.Commands;
 using Diten.ProcurementService.Application.Features.Contract.Queries;
 using Diten.ProcurementService.Domain.Entities;
+using Diten.ProcurementService.Domain.Repositories;
 using Diten.ProcurementService.Infrastructure.Authorization;
+using Diten.Shared.Core;
 using MediatR;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
@@ -96,11 +99,48 @@ public sealed class ContractsController : CustomBaseController
         [FromQuery] string? supplierId,
         [FromQuery] ContractStatus? status,
         [FromQuery] string? cursor,
-        CancellationToken cancellationToken)
+        CancellationToken cancellationToken,
+        [FromQuery] string[]? statuses = null,
+        [FromQuery] string? search = null,
+        [FromQuery] string? orderBy = null,
+        [FromQuery] string? orderDir = null,
+        [FromQuery] int? start = null,
+        [FromQuery] int? length = null)
     {
+        // WP-PROC-COMMON-01 DL-4 (MOD-0144 DL-5, additive): start / length → server mode ({ items, total, filteredTotal });
+        // cursor together with them → 400; without them today's cursor page, unchanged.
+        if (start.HasValue || length.HasValue)
+        {
+            if (!string.IsNullOrWhiteSpace(cursor))
+                return CreateActionResultInstance(Response<object>.Fail(ServerListRules.InvalidCode, 400));
+            return CreateActionResultInstance(await _mediator.Send(
+                new ListContractPageQuery(supplierId, status, statuses, search, orderBy, orderDir, start, length), cancellationToken));
+        }
+
         var response = await _mediator.Send(new ListContractsQuery(supplierId, status, cursor), cancellationToken);
         return CreateActionResultInstance(response);
     }
+
+    /// <summary>
+    /// exportContracts — WP-PROC-COMMON-01 DL-4 (MOD-0144 DL-5, AC-C5; sahip kararı V-2; BL-452): the list's own query, every
+    /// matching contract row up to 50 000 (no clause texts, deviations or evidence), the requested columns in the caller's
+    /// order, headers and statuses in the request culture. <c>start</c> / <c>length</c> are not parameters.
+    /// </summary>
+    [HttpGet("export")]
+    [HasPermission("procurement.contracts.read")]
+    public Task<IActionResult> Export(
+        [FromQuery] string? format,
+        [FromQuery] string[]? columns,
+        [FromQuery] string? supplierId,
+        [FromQuery] ContractStatus? status,
+        [FromQuery] string[]? statuses,
+        [FromQuery] string? search,
+        [FromQuery] string? orderBy,
+        [FromQuery] string? orderDir,
+        CancellationToken cancellationToken) =>
+        ProcurementListExport.FileAsync(this, format, columns, ContractExportColumns.Set, ContractExportColumns.Screen,
+            c => ContractExportColumns.Label("Title", c),
+            cap => _mediator.Send(new ListContractPageQuery(supplierId, status, statuses, search, orderBy, orderDir, null, null, cap), cancellationToken));
 
     /// <summary>getContract — contract GET /api/contracts/{contractId}. Cross-tenant/LE → 404 NOT_FOUND.</summary>
     [HttpGet("{contractId}")]

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Title" xml:space="preserve"><value>Contrats et bibliothèque de clauses</value></data>
+  <data name="ContractId" xml:space="preserve"><value>N° de contrat</value></data>
+  <data name="SupplierId" xml:space="preserve"><value>Fournisseur</value></data>
+  <data name="ContractTitle" xml:space="preserve"><value>Titre</value></data>
+  <data name="Status" xml:space="preserve"><value>Statut</value></data>
+  <data name="EffectiveFrom" xml:space="preserve"><value>Date de début</value></data>
+  <data name="StatusDraft" xml:space="preserve"><value>Brouillon</value></data>
+  <data name="StatusInReview" xml:space="preserve"><value>En révision</value></data>
+  <data name="StatusActive" xml:space="preserve"><value>Actif</value></data>
+  <data name="StatusExpired" xml:space="preserve"><value>Expiré</value></data>
+  <data name="StatusTerminated" xml:space="preserve"><value>Résilié</value></data>
+</root>

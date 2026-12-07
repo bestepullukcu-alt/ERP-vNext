@@ -64,4 +64,14 @@
   <data name="ClauseBodyPlaceholder" xml:space="preserve"><value>أدخل نص البند القياسي</value></data>
   <data name="AddClause" xml:space="preserve"><value>إضافة بند</value></data>
   <data name="ClauseCreated" xml:space="preserve"><value>تمت إضافة البند إلى المكتبة.</value></data>
+  <data name="ErrorInvalidState" xml:space="preserve"><value>هذا الإجراء غير مسموح به في الحالة الحالية للعقد.</value></data>
+  <data name="ErrorNotFound" xml:space="preserve"><value>تعذّر العثور على العقد.</value></data>
+  <data name="ErrorUnknownReference" xml:space="preserve"><value>تعذّر العثور على المورد أو حدث RFx.</value></data>
+  <data name="ErrorValidationFailed" xml:space="preserve"><value>البيانات المرسلة غير مكتملة أو تحتوي على قيم غير صالحة. تحقق من الحقول وحاول مرة أخرى.</value></data>
+  <data name="ErrorDuplicateClause" xml:space="preserve"><value>يوجد بالفعل في المكتبة بند بهذه الفئة وهذا العنوان.</value></data>
+  <data name="ErrorSupplierNotTransactable" xml:space="preserve"><value>هذا المورد مغلق أمام المعاملات في هذه الشركة. تحقّق من حالته في سجل المورد.</value></data>
+  <data name="RecordNotFoundTitle" xml:space="preserve"><value>لم يتم العثور على العقد</value></data>
+  <data name="RecordNotFoundMessage" xml:space="preserve"><value>ربما تم حذف السجل أو أنه يتبع شركة أخرى. ارجع إلى القائمة وافتح السجل منها.</value></data>
+  <data name="RecordLoadFailedTitle" xml:space="preserve"><value>تعذّر تحميل السجل</value></data>
+  <data name="RecordLoadFailedMessage" xml:space="preserve"><value>لم تستجب الخدمة كما هو متوقع. حدّث الصفحة بعد قليل؛ وإذا استمرت المشكلة فتواصل مع المسؤول.</value></data>
 </root>

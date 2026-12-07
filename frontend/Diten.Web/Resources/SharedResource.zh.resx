@@ -856,6 +856,7 @@
   <data name="Perm.Entity.ELIGIBILITY" xml:space="preserve"><value>资格</value></data>
   <data name="Perm.Entity.MASTER" xml:space="preserve"><value>主数据记录</value></data>
   <data name="Perm.Entity.VISITFREQUENCYPOLICY" xml:space="preserve"><value>访问频率策略</value></data>
+  <data name="Perm.Entity.ACCOUNTSHIPTO" xml:space="preserve"><value>客户发货地址</value></data>
   <data name="Perm.Entity.CASES" xml:space="preserve"><value>案例</value></data>
   <data name="Perm.Entity.CONSUMPTIONS" xml:space="preserve"><value>消耗申报</value></data>
   <data name="Perm.Entity.DASHBOARD" xml:space="preserve"><value>仪表板</value></data>
@@ -1369,5 +1370,8 @@
   </data>
   <data name="Nav.Page.CASEINTAKETRIAGEDETAILS" xml:space="preserve">
     <value>接收草稿详情</value>
+  </data>
+  <data name="Perm.Entity.SUPPLIERBINDINGS" xml:space="preserve">
+    <value>供应商用户绑定</value>
   </data>
 </root>

@@ -1,0 +1,32 @@
+{
+ "id": "AC-3",
+ "file": "services/Diten.AuthService/src/Diten.AuthService.Persistence/Repositories/ServiceClientTenantGrantRepository.cs",
+ "expect": "Reference_client_grants_keep_tenants_apart_for_the_new_audience",
+ "project": "services/Diten.AuthService/tests/Diten.AuthService.Application.Tests/Diten.AuthService.Application.Tests.csproj",
+ "filter": "FullyQualifiedName~ServiceIdentityTokens",
+ "anchor_count": 1,
+ "restored_sha_equal": true,
+ "red": {
+  "total": 390,
+  "executed": 390,
+  "passed": 387,
+  "failed": 3,
+  "notExecuted": 0,
+  "not_passed": [
+   "Diten.AuthService.Application.Tests.ServiceIdentityTokens.ServiceClientOperationalProvisioningMongoTests.Sanitized_grant_read_is_tenant_purpose_enabled_and_soft_delete_scoped_with_zero_writes",
+   "Diten.AuthService.Application.Tests.ServiceIdentityTokens.ServiceIdentityTokenMongoTests.Fixed_database_enforces_unique_lifecycle_and_exact_tenant_grant_isolation",
+   "Diten.AuthService.Application.Tests.ServiceIdentityTokens.ServiceIdentityTokenMongoTests.Reference_client_grants_keep_tenants_apart_for_the_new_audience"
+  ],
+  "rc": 1
+ },
+ "green": {
+  "total": 390,
+  "executed": 390,
+  "passed": 390,
+  "failed": 0,
+  "notExecuted": 0,
+  "not_passed": [],
+  "rc": 0
+ },
+ "tree_clean_after_restore": true
+}

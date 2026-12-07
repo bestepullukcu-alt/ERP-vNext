@@ -12,7 +12,7 @@ info:
     TUTAR ESASI (1.1.1): lineAmount ve totalAmount VERGİ HARİÇ (net) tutardır; bu sözleşme vergi (KDV vb.) TAŞIMAZ —
     vergi tutarı, oranı ve brüt toplam AP/Finance alanıdır (MOD-0119). lineAmount = quantity × unitPrice;
     totalAmount = Σ lineAmount.
-  version: 1.1.1                    # 1.1.0 → 1.1.1: tutar esası açıklaması (net, vergi taşınmaz) + KDV'li örnek + 422 LINE_AMOUNT_MISMATCH (yalnız ekleme; şema değişmedi)
+  version: 1.2.0                    # 1.1.1 → 1.2.0 (WP-PROC-COMMON-01 DL-4 = MOD-0143 DL-5; sahip kararları V-1, V-2): listMatchExceptions server mode (reasonCodes, status), exportMatchExceptions, captureInvoice 422 SUPPLIER_NOT_TRANSACTABLE note (additive)
   x-status: FROZEN                  # frozen 2026-09-23 (CT A2); shape stable & policy-driven (x-open-decision = runtime tolerance VALUE, not shape)
   x-owner: MOD-0143
   x-authored-by: control-tower
@@ -72,7 +72,7 @@ paths:
         '201': { description: "Fatura yakalandı (henüz eşleşmemiş); totalAmount = Σ net lineAmount", content: { application/json: { schema: { $ref: '#/components/schemas/Invoice' } } } }
         '404': { $ref: '#/components/responses/UnknownReference' }
         '409': { $ref: '#/components/responses/DuplicateInvoice' }
-        '422': { $ref: '#/components/responses/Unprocessable' }
+        '422': { $ref: '#/components/responses/Unprocessable', description: "(1.2.0 note) also SUPPLIER_NOT_TRANSACTABLE — the supplier is not open for transactions in this company (MOD-0140 DL-6); error.code is free text, the shape is unchanged" }
   /invoices/{invoiceId}:
     get:
       operationId: getInvoice
@@ -131,6 +131,13 @@ paths:
       parameters:
         - { name: reasonCode, in: query, required: false, schema: { $ref: '#/components/schemas/ExceptionReason' } }
         - { name: cursor, in: query, required: false, schema: { type: string } }
+        - { name: start, in: query, required: false, description: "(DL-4) server mode: first row (0-based). With start or length the answer is { items, total, filteredTotal } (no nextCursor); together with cursor → 400 VALIDATION_FAILED", schema: { type: integer, minimum: 0 } }
+        - { name: length, in: query, required: false, description: "(DL-4) server mode: page size 1…500; outside → 400 VALIDATION_FAILED", schema: { type: integer, minimum: 1, maximum: 500 } }
+        - { name: search, in: query, required: false, description: "(DL-4) server mode: case-insensitive plain-text search (not a pattern)", schema: { type: string } }
+        - { name: orderBy, in: query, required: false, description: "(DL-4) server mode: sort key; any other value → 400 VALIDATION_FAILED", schema: { type: string, enum: [exceptionId, invoiceId, poId, reasonCode, status] } }
+        - { name: orderDir, in: query, required: false, description: "(DL-4) server mode: sort direction; any other value → 400", schema: { type: string, enum: [asc, desc] } }
+        - { name: reasonCodes, in: query, required: false, style: form, explode: true, description: "(DL-4) repeated reason filter (multi-select); with reasonCode → 400; unknown value → 400", schema: { type: array, items: { $ref: '#/components/schemas/ExceptionReason' } } }
+        - { name: status, in: query, required: false, style: form, explode: true, description: "(DL-4) repeated exception-status filter; absent = Open and Resolved (the screen sends Open by default)", schema: { type: array, items: { $ref: '#/components/schemas/ExceptionStatus' } } }
       responses:
         '200':
           description: Exception sayfası
@@ -142,6 +149,27 @@ paths:
                   items: { type: array, items: { $ref: '#/components/schemas/MatchException' } }
                   nextCursor: { type: string, nullable: true }
                   contractVersion: { type: string }
+                  total: { type: integer, description: "(DL-4, server mode only) every live record of the caller's tenant + company" }
+                  filteredTotal: { type: integer, description: "(DL-4, server mode only) the same after filters and search" }
+        '400': { description: '(DL-4) VALIDATION_FAILED — server-mode rule broken (orderBy, orderDir, length, unknown filter value, single + repeated filter together, cursor + start/length)', content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } } }
+  /exceptions/export:
+    get:
+      operationId: exportMatchExceptions
+      summary: "(DL-4) BL-452 — the exception queue's own query; no amounts, prices, lines or resolution notes"
+      parameters:
+        - { name: format, in: query, required: false, schema: { type: string, enum: [csv, xlsx], default: csv } }
+        - { name: columns, in: query, required: false, style: form, explode: true, description: "visible columns in screen order (repeated or comma-separated); none = all; any other key → 400 EXPORT_COLUMNS_INVALID", schema: { type: array, items: { type: string, enum: [invoiceId, poId, reasonCode, status] } } }
+        - { name: reasonCode, in: query, required: false, schema: { $ref: '#/components/schemas/ExceptionReason' } }
+        - { name: search, in: query, required: false, schema: { type: string } }
+        - { name: orderBy, in: query, required: false, schema: { type: string, enum: [exceptionId, invoiceId, poId, reasonCode, status] } }
+        - { name: orderDir, in: query, required: false, schema: { type: string, enum: [asc, desc] } }
+        - { name: reasonCodes, in: query, required: false, style: form, explode: true, schema: { type: array, items: { $ref: '#/components/schemas/ExceptionReason' } } }
+        - { name: status, in: query, required: false, style: form, explode: true, schema: { type: array, items: { $ref: '#/components/schemas/ExceptionStatus' } } }
+      responses:
+        '200': { description: "File: every matching row (max 50 000) of the caller's tenant + company, live records only; headers and values in the Accept-Language culture (en, tr, fr, es, zh, ar, ru; default en)", content: { text/csv: {}, application/vnd.openxmlformats-officedocument.spreadsheetml.sheet: {} } }
+        '400': { description: 'EXPORT_FORMAT_INVALID | EXPORT_COLUMNS_INVALID | VALIDATION_FAILED (the list rules)', content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } } }
+        '403': { description: 'read permission missing' }
+        '413': { description: 'EXPORT_TOO_LARGE — more than 50 000 matching rows; no file', content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } } }
   /exceptions/{exceptionId}/resolve:
     post:
       operationId: resolveMatchException
@@ -171,6 +199,7 @@ components:
   schemas:
     Decimal: { type: string, pattern: '^-?\d+(\.\d+)?$' }
     InvoiceStatus: { type: string, enum: [Captured, Matched, MatchedWithinTolerance, Exception, Rejected, ClearedForPayment] }
+    ExceptionStatus: { type: string, enum: [Open, Resolved], description: "(1.2.0) exception queue filter values" }
     ExceptionReason: { type: string, enum: [QtyMismatch, PriceMismatch, AmountMismatch, NoReceipt, NoPo, DuplicateInvoice, CurrencyMismatch] }
     InvoiceLine:
       type: object

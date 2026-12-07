@@ -67,4 +67,13 @@
   <data name="AwardedBidPlaceholder" xml:space="preserve"><value>Kazanan teklifi seçin</value></data>
   <data name="AwardRationale" xml:space="preserve"><value>Gerekçe</value></data>
   <data name="AwardRationalePlaceholder" xml:space="preserve"><value>örn. en düşük toplam sahip olma maliyeti</value></data>
+  <data name="ErrorInvalidState" xml:space="preserve"><value>Bu işlem RFx etkinliğinin mevcut durumunda yapılamaz.</value></data>
+  <data name="ErrorNotFound" xml:space="preserve"><value>RFx etkinliği ya da teklif bulunamadı.</value></data>
+  <data name="ErrorUnknownReference" xml:space="preserve"><value>Tedarikçi ya da kalem bulunamadı.</value></data>
+  <data name="ErrorValidationFailed" xml:space="preserve"><value>Gönderilen bilgiler eksik ya da geçersiz değer içeriyor. Alanları kontrol edip yeniden deneyin.</value></data>
+  <data name="ErrorSupplierNotTransactable" xml:space="preserve"><value>Tedarikçi bu şirkette işleme kapalı. Tedarikçi kaydındaki durumu kontrol edin.</value></data>
+  <data name="RecordNotFoundTitle" xml:space="preserve"><value>RFx etkinliği bulunamadı</value></data>
+  <data name="RecordNotFoundMessage" xml:space="preserve"><value>Kayıt silinmiş ya da başka bir şirkete ait olabilir. Listeye dönün ve kaydı oradan açın.</value></data>
+  <data name="RecordLoadFailedTitle" xml:space="preserve"><value>Kayıt yüklenemedi</value></data>
+  <data name="RecordLoadFailedMessage" xml:space="preserve"><value>Servis beklendiği gibi yanıt vermedi. Biraz sonra sayfayı yenileyin; sorun sürerse yöneticinize başvurun.</value></data>
 </root>
