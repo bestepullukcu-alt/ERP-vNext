@@ -39,7 +39,7 @@
   <data name="CycleCount.Error.COUNT_SCOPE_NODE_INVALID" xml:space="preserve"><value>Un emplacement sélectionné n'appartient pas à cet entrepôt ou n'est pas actif.</value></data>
   <data name="CycleCount.Error.COUNT_SCOPE_OVERLAP" xml:space="preserve"><value>Un autre comptage ouvert couvre déjà certains de ces emplacements.</value></data>
   <data name="CycleCount.Error.COUNT_SCOPE_TOO_LARGE" xml:space="preserve"><value>Le périmètre est trop grand pour un seul comptage. Réduisez-le ou divisez-le.</value></data>
-  <data name="CycleCount.Error.COUNT_SELF_APPROVAL_FORBIDDEN" xml:space="preserve"><value>Vous ne pouvez pas approuver un écart que vous avez compté ou soumis.</value></data>
+  <data name="CycleCount.Error.COUNT_SELF_APPROVAL_FORBIDDEN" xml:space="preserve"><value>Vous ne pouvez ni approuver ni rejeter un écart que vous avez compté ou soumis.</value></data>
   <data name="CycleCount.Error.COUNT_SERIAL_NOT_POSTABLE" xml:space="preserve"><value>Le stock suivi par numéro de série ne peut pas être corrigé par un comptage.</value></data>
   <data name="CycleCount.Error.COUNT_SNAPSHOT_DRIFT" xml:space="preserve"><value>Le stock a changé pendant la prise de l'instantané. Réessayez.</value></data>
   <data name="CycleCount.Error.Conflict" xml:space="preserve"><value>L'enregistrement a changé entre-temps. Rechargez et réessayez.</value></data>

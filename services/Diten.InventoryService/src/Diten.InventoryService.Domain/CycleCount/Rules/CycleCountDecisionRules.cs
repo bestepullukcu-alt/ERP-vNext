@@ -59,7 +59,10 @@ public static class CycleCountDecisionRules
         return size <= policy.ToleranceAbsolute && size * 100m / atCount <= policy.TolerancePercent;
     }
 
-    /// <summary>Pack §8.5 (Q-5 = A): the line's counter and the count's submitter may not approve — no setting turns this off.</summary>
+    /// <summary>
+    /// Pack §8.5 (Q-5 = A; r9 AA-7 / D-26): the line's counter and the count's submitter may not approve OR reject — no setting turns this off.
+    /// The one rule of both decisions (approve and reject); recount and resolve-integrity are outside four eyes.
+    /// </summary>
     public static bool IsSelfApproval(CycleCount count, CycleCountLine line, Guid approver)
         => approver == line.CountedBy || approver == count.SubmittedBy;
 

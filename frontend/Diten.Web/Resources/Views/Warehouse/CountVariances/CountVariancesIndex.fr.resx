@@ -65,7 +65,7 @@
   <data name="CycleCount.Error.COUNT_SCOPE_NODE_INVALID" xml:space="preserve"><value>Un emplacement sélectionné n'appartient pas à cet entrepôt ou n'est pas actif.</value></data>
   <data name="CycleCount.Error.COUNT_SCOPE_OVERLAP" xml:space="preserve"><value>Un autre comptage ouvert couvre déjà certains de ces emplacements.</value></data>
   <data name="CycleCount.Error.COUNT_SCOPE_TOO_LARGE" xml:space="preserve"><value>Le périmètre est trop grand pour un seul comptage. Réduisez-le ou divisez-le.</value></data>
-  <data name="CycleCount.Error.COUNT_SELF_APPROVAL_FORBIDDEN" xml:space="preserve"><value>Vous ne pouvez pas approuver un écart que vous avez compté ou soumis.</value></data>
+  <data name="CycleCount.Error.COUNT_SELF_APPROVAL_FORBIDDEN" xml:space="preserve"><value>Vous ne pouvez ni approuver ni rejeter un écart que vous avez compté ou soumis.</value></data>
   <data name="CycleCount.Error.COUNT_SERIAL_NOT_POSTABLE" xml:space="preserve"><value>Le stock suivi par numéro de série ne peut pas être corrigé par un comptage.</value></data>
   <data name="CycleCount.Error.COUNT_SNAPSHOT_DRIFT" xml:space="preserve"><value>Le stock a changé pendant la prise de l'instantané. Réessayez.</value></data>
   <data name="CycleCount.Error.Conflict" xml:space="preserve"><value>L'enregistrement a changé entre-temps. Rechargez et réessayez.</value></data>
@@ -138,7 +138,7 @@
   <data name="RecountCreated" xml:space="preserve"><value>Nouveau comptage : {0}.</value></data>
   <data name="RefusalCode" xml:space="preserve"><value>Code de refus</value></data>
   <data name="Searching" xml:space="preserve"><value>Recherche…</value></data>
-  <data name="SelfApprovalNote" xml:space="preserve"><value>Vous avez compté ou soumis cette ligne : une autre personne doit l'approuver.</value></data>
+  <data name="SelfApprovalNote" xml:space="preserve"><value>Vous avez compté ou soumis cette ligne : une autre personne doit l'approuver ou la rejeter.</value></data>
   <data name="SourceDeclared" xml:space="preserve"><value>Source déclarée</value></data>
   <data name="ValidationDecision" xml:space="preserve"><value>Choisissez une décision.</value></data>
   <data name="WindowHint" xml:space="preserve"><value>Manuel et Tous exigent un entrepôt et 31 jours au plus.</value></data>

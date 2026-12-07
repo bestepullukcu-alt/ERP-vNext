@@ -54,7 +54,7 @@
   <data name="CycleCount.Error.COUNT_SCOPE_NODE_INVALID" xml:space="preserve"><value>所选位置不属于该仓库或未启用。</value></data>
   <data name="CycleCount.Error.COUNT_SCOPE_OVERLAP" xml:space="preserve"><value>另一个未结盘点已包含其中部分库位。</value></data>
   <data name="CycleCount.Error.COUNT_SCOPE_TOO_LARGE" xml:space="preserve"><value>范围过大，无法在一次盘点中完成。请缩小或拆分范围。</value></data>
-  <data name="CycleCount.Error.COUNT_SELF_APPROVAL_FORBIDDEN" xml:space="preserve"><value>您不能审批自己盘点或提交的差异。</value></data>
+  <data name="CycleCount.Error.COUNT_SELF_APPROVAL_FORBIDDEN" xml:space="preserve"><value>您不能审批或驳回自己盘点或提交的差异。</value></data>
   <data name="CycleCount.Error.COUNT_SERIAL_NOT_POSTABLE" xml:space="preserve"><value>序列号管理的库存不能通过盘点更正。</value></data>
   <data name="CycleCount.Error.COUNT_SNAPSHOT_DRIFT" xml:space="preserve"><value>生成快照期间库存发生变化。请重试。</value></data>
   <data name="CycleCount.Error.Conflict" xml:space="preserve"><value>记录已被更改。请刷新后重试。</value></data>

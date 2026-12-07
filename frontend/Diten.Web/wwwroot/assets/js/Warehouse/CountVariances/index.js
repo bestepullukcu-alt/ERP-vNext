@@ -101,7 +101,7 @@ const CountVariancesList = (function () {
         const out = [];
         if (line.status === 'AwaitingApproval') {
             if (can('cycle-count.variances.approve') && !row.selfApproval) out.push('approve');
-            if (can('cycle-count.variances.reject')) out.push('reject');
+            if (can('cycle-count.variances.reject') && !row.selfApproval) out.push('reject'); // r9 AA-7 / D-26: four eyes on reject too
             if (can('cycle-count.variances.recount') && row.countEtag && row.countStatus === 'Submitted') out.push('recount');
         }
         if (line.status === 'Approved' && adj?.status === 'Refused' && can('cycle-count.variances.post')) out.push('retry');

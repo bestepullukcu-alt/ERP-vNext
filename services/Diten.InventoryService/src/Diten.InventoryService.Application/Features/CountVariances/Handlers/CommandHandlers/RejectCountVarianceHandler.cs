@@ -13,8 +13,10 @@ namespace Diten.InventoryService.Application.Features.CountVariances.Handlers.Co
 
 /// <summary>
 /// <c>rejectCountVariance</c> (pack §8.5; AC-31, AC-48, AC-52 (c)). The reason is 1..500 characters (400 <c>COUNT_REASON_REQUIRED</c>) → line (404) → key
-/// replay → If-Match (409) → IN the transaction: the count Submitted, the line AwaitingApproval or (Approved + Refused) → <c>Rejected</c> with the
-/// decision; nothing is posted. A drift or serial line takes reject. The last final line closes the count (AC-33).
+/// replay → If-Match (409) → IN the transaction: the count Submitted, the line AwaitingApproval or (Approved + Refused), then four eyes (r9 AA-7 / D-26,
+/// AC-53…AC-56: the line's counter or the count's submitter → 403 <c>COUNT_SELF_APPROVAL_FORBIDDEN</c>, nothing written — the same rule as approve,
+/// <see cref="CycleCountDecisionRules.IsSelfApproval"/>) → <c>Rejected</c> with the decision; nothing is posted. A drift or serial line takes reject.
+/// The last final line closes the count (AC-33).
 /// </summary>
 public sealed class RejectCountVarianceHandler : CountVarianceLineHandler, IRequestHandler<RejectCountVarianceCommand, Response<CycleCountLineDto>>
 {
@@ -38,6 +40,9 @@ public sealed class RejectCountVarianceHandler : CountVarianceLineHandler, IRequ
             if (!CycleCountRules.TakesDecisions(c)) return Refuse(CycleCountSupport.InvalidState<CycleCountLineDto>(c.Status));
             if (l.Version != request.ExpectedVersion) return Refuse(CycleCountSupport.Conflict<CycleCountLineDto>());
             if (!CycleCountDecisionRules.CanReject(l)) return WrongLineState(l);
+            if (CycleCountDecisionRules.IsSelfApproval(c, l, by))
+                return Refuse(CycleCountSupport.Fail<CycleCountLineDto>(CycleCountErrorCodes.SelfApprovalForbidden,
+                    "The user who counted the line or submitted the count may not approve or reject its variance.", 403));
             var now = Support.Now();
             var changed = l.Copy();
             changed.Status = CycleCountLineStatus.Rejected;
