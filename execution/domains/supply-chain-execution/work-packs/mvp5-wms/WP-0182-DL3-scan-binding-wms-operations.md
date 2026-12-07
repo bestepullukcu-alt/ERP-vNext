@@ -1,15 +1,17 @@
 # WP-0182-DL3 — MOD-0182 Barkod / RFID DL-3: WMS işlemlerine okutma bağı (`scanRef` kapısı)
 
-Tarih: 2026-12-07 · Veren: CT (merkez, Beste adına) · Künye: **draft** · Sahip: **Beste** · Yürüten: geliştirici oturumu (MVP-5)
-Durum: **taslak — sahip kararları VERİLDİ (2026-12-07, `ct-owner-decisions-2026-12-07-01.md` CCC-33…CCC-39); kalan kapı: sözleşme ek
-sürümlerinin CT tarafından dondurulması (§3, dilim başından önce ayrı commit) ve kod sırası.** Bu WP kod, commit, push, PR ya da
-`.antigravity/**` değişikliği izni değildir.
+Tarih: 2026-12-07 · Veren: CT (merkez, Beste adına) · Künye: **HAZIR** · Sahip: **Beste** · Yürüten: geliştirici oturumu (MVP-5)
+Durum: **HAZIR — sahip kararları VERİLDİ (2026-12-07, `ct-owner-decisions-2026-12-07-01.md` CCC-33…CCC-39, CCC-69, CCC-72); sözleşme ek
+sürümleri CT tarafından donduruldu: dondurma commit B `0b96f7b0c` (dal `docs/ct/wms-count-contract-freeze-01`, A `b0e7ea18e` üstünde).
+Kalan kapılar: dondurma dalının hatta girmesi (§0 G-8) ve kod kuyruğu sırası (CCC-70: 0181 DL-7 → P4 → 0190 DL-4 → **0182 DL-3**).** Bu WP
+kod, commit, push, PR ya da `.antigravity/**` değişikliği izni değildir.
 
 **Sahip kararları (Beste, 2026-12-07 — tümü CT önerisiyle):** G-3 / X-2 → onay, `PutawayPostingEngine` isteğe bağlı portu dahil (CCC-33);
 G-4 / X-3 → onay, r9 metniyle (CCC-34); G-5 / X-14 → (a) "barkod modülünden ödünç" bölümü, sözleşme testleri genişler, dondurma CT'de dilimden
-önce (CCC-35); sürüm numarası → (a) önce donan sıradakini alır: WMS-BUNDLE 1.4.0, WMS-COUNT-BUNDLE 1.3.0 (CCC-36); Web → (a) + (b), 7 dil
-(CCC-37); sıra → DL-3, DL-5'ten önce (CCC-38); X-5 → onay (CCC-39). XMC-001 onayı bu kararlarla MOD-0178 / MOD-0181 dosyaları için
-verilmiştir (§4 tablosu); tablo "açık" yazan hücreler bu satırla kapanmış sayılır.
+önce (CCC-35); sürüm numarası → (a) önce donan sıradakini alır (CCC-36) — **sayım tarafı CCC-69 ile düzeltildi: WMS-COUNT-BUNDLE 1.3.0 MOD-0181
+D-26'nındır (dondurma commit A `b0e7ea18e`), MOD-0182 DL-3'ün sayım tarafı 1.4.0; WMS-BUNDLE 1.4.0 aynı**; Web → (a) + (b), 7 dil (CCC-37);
+sıra → DL-3, DL-5'ten önce (CCC-38); X-5 → onay (CCC-39); dal → iş başına kısa dal (CCC-72). XMC-001 onayı bu kararlarla MOD-0178 / MOD-0181
+dosyaları için verilmiştir (§4 tablosu).
 
 - Modül: **MOD-0182 — Barcode/RFID**, servis `Diten.InventoryService` (5067); Web 5001 yalnız Gateway 5000 üzerinden; kiracı modülü (7 dil).
 - Paket: `execution/domains/supply-chain-execution/module-packs/MOD-0182-barcode-rfid.md` **r9**, LF sha256
@@ -17,8 +19,10 @@ verilmiştir (§4 tablosu); tablo "açık" yazan hücreler bu satırla kapanmı�
   r9 onay satırı `origin/main:execution/approvals/approvals.tsv:110` (onaylayan Ali / `GMG-ERP`, 2026-11-14).
 - **Neden DL-3:** paket sırası `DL-1 → DL-2 ve DL-4 → DL-5 (FU07 kapısı) → DL-3 → DL-6 → DL-7; DL-8 her an` (paket `:2096`). DL-1, DL-2, DL-4
   (+ FIX-01) bitti (`CT-QUEUE.tsv:19`; `ct-owner-decisions-2026-12-04-02.md:18`). DL-5'in kapısı MOD-0290-FU07 DL-1'in `main`'de olmasıdır
-  (paket `:2091`); bugün `main`'de değil (Ali'nin PR #498'i — CT bu WP için ölçmedi). DL-3 GTIN'e bağlı değildir: paket `:2089` "öneri: DL-5'ten
-  sonra" der, ama r9 F-5 (GTIN'siz SKU uyarısı geçerli adım, paket `:830-836`) DL-3'ü DL-5'siz çalışır kılar → sıra sapması D-3'te sahibe sorulur.
+  (paket `:2091`); CT ölçümü 2026-12-07: PR #498 (`b30aa12b2`, `chore/ct/mdm-ct-02`, MDM-FU07-DL1 — `Gs1CompanyPrefixesController`,
+  `ProductIdentifiersController`) **`main`'e birleşti**, ama MVP-1 hattında (`ee02dfe11`) ve dondurma dalında **yok** — DL-5 kapısı `main` tarafında
+  kapandı, hatta henüz değil. DL-3 GTIN'e bağlı değildir: paket `:2089` "öneri: DL-5'ten sonra" der, ama r9 F-5 (GTIN'siz SKU uyarısı geçerli
+  adım, paket `:830-836`) DL-3'ü DL-5'siz çalışır kılar → sahip DL-3'ü DL-5'ten önce başlattı (CCC-38).
 - Yetki: paket > `domain-config.md` > `AGENTS.md` > `.antigravity/`. WP ile paket çelişirse **paket geçerlidir**; çelişkiyi CT'ye yaz.
 
 `INV` = `services/Diten.InventoryService/src/Diten.InventoryService.`, `INVT` = `services/Diten.InventoryService/tests/Diten.InventoryService.Tests/`.
@@ -26,9 +30,11 @@ Kod satırları MVP-1 hattı `ee02dfe11`'de ölçüldü (2026-12-07); çıkarım
 
 ## 0. Başlamadan
 
-1. **Dal.** Tek çalışma dalı `feature/sce/mod-0173-inventory-ledger-valuation` (ana checkout); **yeni dal açma**. `git merge-base --is-ancestor
-   ee02dfe11 HEAD` → 0; değilse `git merge --ff-only`, ff olmazsa **dur**. Derleme / test / sabotaj ayrık worktree'de
-   (`git worktree add --detach ..\erp-vnext-wt-0182-dl3 HEAD`); ana checkout'u `dotnet watch` filosu kilitler.
+1. **Dal (CCC-72 — iş başına kısa dal).** `feature/sce/mod-0182-dl3-scan-binding`, dondurma dalı `docs/ct/wms-count-contract-freeze-01`'in
+   ucundan (bugün `0b96f7b0c`; o tarihte CT başka bir uç verdiyse o uç). Ana checkout'u `dotnet watch` filosu kilitler — ayrık worktree:
+   `git -c core.autocrlf=false worktree add -b feature/sce/mod-0182-dl3-scan-binding ..\erp-vnext-wt-0182-dl3 docs/ct/wms-count-contract-freeze-01`,
+   ardından `git config core.autocrlf false`. Doğrula: `git merge-base --is-ancestor 0b96f7b0c HEAD` → 0 (B); değilse **dur**. Kuyrukta önce gelen
+   0181 DL-7 (CCC-70) aynı dondurma dalından ayrı dal açar; DL-3 başlarken DL-7'nin hatta girip girmediği CT'ye sorulur (paylaşılan dosya yok [Ç]).
 2. **Paket sha'sı:** `tr -d '\r' < <paket> | sha256sum` → `6838d397…05d`; raporun ilk satırı. Farklıysa **dur**.
 3. **Başlama kapıları:**
 
@@ -36,13 +42,14 @@ Kod satırları MVP-1 hattı `ee02dfe11`'de ölçüldü (2026-12-07); çıkarım
    |---|---|---|
    | G-1 | Paket onayı r9 `main`'de | **kapalı** — `approvals.tsv:110` |
    | G-2 | Q-9 (okutma zorunluluğu depo başına, varsayılan kapalı) | **kapalı** — karar 03 (paket `:398`) |
-   | G-3 | **X-2** sahip onayı, **r9 metniyle** (MOD-0178 onay davranışı) | **açık** — §2.1; karar kaydı yok (`grep` `docs/records/decisions/**`: 0182 için X-2 onayı bulunamadı) |
-   | G-4 | **X-3** sahip onayı, r9 metniyle (MOD-0181 sayım girişi / bulunan satır) | **açık** — §2.2 |
-   | G-5 | **X-14** sahip onayı + **CT dondurma adımı** (WMS-BUNDLE / WMS-COUNT-BUNDLE ek sürümleri) **dilim başından önce** commit'te | **açık** — §2.3, §3 |
-   | G-6 | D-1 (sürüm numarası), D-2 (Web kapsamı), D-3 (DL-5'ten önce başlama) | **açık** — §7 |
+   | G-3 | **X-2** sahip onayı, **r9 metniyle** (MOD-0178 onay davranışı) | **kapalı** — CCC-33 (`ct-owner-decisions-2026-12-07-01.md:43`), `PutawayPostingEngine` portu dahil |
+   | G-4 | **X-3** sahip onayı, r9 metniyle (MOD-0181 sayım girişi / bulunan satır) | **kapalı** — CCC-34 (`:44`) |
+   | G-5 | **X-14** sahip onayı + **CT dondurma adımı** (WMS-BUNDLE / WMS-COUNT-BUNDLE ek sürümleri) **dilim başından önce** commit'te | **kapalı** — onay CCC-35 / CCC-36 / CCC-69 (`:45`, `:46`, `:79`); **dondurma commit B `0b96f7b0c`** (WMS-BUNDLE 1.3.0 → 1.4.0, WMS-COUNT-BUNDLE 1.3.0 → 1.4.0; §3) |
+   | G-6 | D-1 (sürüm numarası), D-2 (Web kapsamı), D-3 (DL-5'ten önce başlama) | **kapalı** — D-1 CCC-36 + CCC-69 (WMS 1.4.0, COUNT 1.4.0), D-2 = (a) + (b) CCC-37, D-3 CCC-38 (§7) |
    | G-7 | X-6, X-12 | **değişmez** — DL-3 0182 komutu ve servis ucu eklemez (paket `:2089` seam sütunu) |
+   | G-8 | Dondurma dalı (A `b0e7ea18e` + B `0b96f7b0c`) hatta / `main`'de; kuyruk sırası (CCC-70) | **açık** — A ve B yalnız yerel `docs/ct/wms-count-contract-freeze-01` dalında (push yok, 2026-12-07); birleştirme yolu CT / Beste kararı |
 
-4. **`<dilim-başı>`** = CT dondurma commit'inden **sonraki** ilk commit (G-5). AC-41'in `git diff` aralığı bu commit'ten başlar (§3 son madde).
+4. **`<dilim-başı>`** = dondurma commit B `0b96f7b0c`'den **sonraki** ilk commit (G-5). AC-41'in `git diff` aralığı bu commit'ten başlar (§3 son madde).
 5. **Dilim başında ölçülecek sayaçlar** (değişmemeleri beklenir; satırın kendisine atıf):
 
    | Sayaç | Dosya / satır (`ee02dfe11`) | Bugün | DL-3 |
@@ -50,7 +57,7 @@ Kod satırları MVP-1 hattı `ee02dfe11`'de ölçüldü (2026-12-07); çıkarım
    | Gateway uç sayısı (X-12) | `gateway/Diten.ApiGateway.Tests/Mod0178WarehouseRouteTests.cs:139` `Assert.Equal(141, endpoints.Count)` | 141 | **0** |
    | Merkezi denetim yazma komutu (X-6 (a)) | `INVT/CentralAudit/CentralAuditDeclarationTests.cs:76` `Assert.Equal(156, WriteCommands.Length)` | 156 | **0** |
    | İşlem çağrı yeri (X-6 (b)) | aynı dosya `:159` `Assert.Equal(17, seen)` | 17 | **0** — bağlama 0178 / 0181'in kendi işlemine katılır; yeni `WithTransactionAsync(` açılırsa **dur** |
-   | 0182 koleksiyon listesi (X-5) | `INVT/Architecture/SingleSystemOfRecordArchitectureTests.cs` 0182 vakası | 10 ad | + `wms_barcode_session_bindings` → **X-5 teyidi gerekir** (DL-4 G-6 emsali) [Ç] |
+   | 0182 koleksiyon listesi (X-5) | `INVT/Architecture/SingleSystemOfRecordArchitectureTests.cs` 0182 vakası | 10 ad | + `wms_barcode_session_bindings` — **X-5 teyit edildi (CCC-39, `:49`)** |
 
 6. **Ortam:** aynı anda tek InventoryService takımı; `INVENTORY_TEST_MONGO` boş, 27017 yok, `DITEN_TEST_MONGOD="C:/Program Files/MongoDB/Server/9.0/bin/mongod.exe"`;
    `dotnet test` çıktısını boruya verme (dosyaya yönlendir).
@@ -96,10 +103,17 @@ Verify, Audited Events. Kanıt seviyesi **L3 + E5**.
   çalışır; `foundStock` yalnız sonuç uyarı ya da `Accepted` ise. 0182'nin kendi kodudur, XMC değil (paket `:2089`).
 - **Kayıt (paket `:2044`):** bağlama 0182 komutu değildir; 0178 / 0181 onay komutunun merkezi kaydına enlist olur. Yeni denetim olayı yok.
 
-**B. XMC-001 dokunuşları (yalnız G-3 / G-4 / G-5 kapandıktan sonra; §4):** 0178 / 0181 işleyicilerinde kapı çağrısı; 0178 işleminde bağlama
-yeri; sözleşme ek sürümleri.
+**B. XMC-001 dokunuşları (G-3 / G-4 / G-5 kapalı — CCC-33…CCC-35; §4):** 0178 / 0181 işleyicilerinde kapı çağrısı; 0178 işleminde bağlama
+yeri. Sözleşme ek sürümleri **CT'nin dondurma commit B `0b96f7b0c`'sinde yazıldı** — geliştirici sözleşmelere, fikstürlere ve iki sözleşme test
+dosyasına dokunmaz.
 
-**C. Web (D-2'ye bağlı):** ayar ekranına "okutma zorunlu depolar" alanı — paket §25 `BARCODESETTINGS` "Step1..2 (eşikleri ayarla, okutma zorunlu
+**A'ya ek (0182'nin kendi üretim kodu, B'nin bıraktığı iş):** `INV/Domain/Barcode/…/BarcodeErrorCodes.cs`'e (dosya yolu dilim başında ölçülür)
+`BARCODE_SESSION_REQUIRED` ve `BARCODE_SESSION_CONSUMED` sabitleri eklenir — B'de yalnız `SessionInvalid` (`BARCODE_SESSION_INVALID`) vardı. İki
+sözleşme testindeki `The_borrowed_barcode_codes_are_MOD_0182_codes_and_are_not_copied` bu iki kodu `BarcodeDl3Pending` listesiyle bugün de kabul
+eder; sabitler gelince test değişmeden yeşil kalır (test dosyasına dokunulmaz — AC-41). Kodlar `WarehouseErrorCodes` / `CycleCountErrorCodes`'a
+**eklenmez** (CCC-35 a; B'nin sabotajı S-B3 bunu kırmızıyla bekler).
+
+**C. Web (D-2 = (a) + (b), CCC-37):** ayar ekranına "okutma zorunlu depolar" alanı — paket §25 `BARCODESETTINGS` "Step1..2 (eşikleri ayarla, okutma zorunlu
 depoları seç)" der (`:2109`), ama DL-2'de Step2 "PIN kurallarını ayarlayın" olarak yazıldı (`frontend/Diten.Web/Resources/PageHelpResource.tr.resx:3195-3199`)
 ve alan yok (`frontend/Diten.Web/Controllers/BarcodeSettingsController.cs:26` yalnız `scanSessionMaxMinutes`). Ayrıca okutma zorunlu depoda Web'den
 okutmasız onay 422 `BARCODE_SESSION_REQUIRED` alır; Web ekranları bilinmeyen kodu genel hatayla gösterir
@@ -147,8 +161,8 @@ donmuş sözleşmesini** değiştirir (XMC-001; Çekirdek 9).
   beş kural metni eklenir.
 - **Neden onay:** iki dosya da `x-status: FROZEN`, sahibi MOD-0178 / MOD-0181 (`wms-bundle.openapi.yaml:112-114`; `wms-count-bundle.openapi.yaml:91-92`);
   dondurulmuş sözleşmeyi değiştirmek sahip + CT adımıdır. Mobil ekipler bu metne göre istemci yazar.
-- **CT bulgusu (pakette yok):** paket "1.1.0" / "1.0.0" der (`:506`) — bugün **WMS-BUNDLE 1.3.0**, **WMS-COUNT-BUNDLE 1.2.0** donmuş (hat
-  `ee02dfe11`). Dondurma, önceki emsallerde (`2a1ce1c85` WMS 1.3.0; `26e99b0ea` COUNT 1.2.0) şu dosyalara da dokundu: önceki sürümün bayt-eşit
+- **CT bulgusu (pakette yok):** paket "1.1.0" / "1.0.0" der (`:506`) — hat `ee02dfe11`'de **WMS-BUNDLE 1.3.0**, **WMS-COUNT-BUNDLE 1.2.0**
+  donmuştu; dondurma dalında artık COUNT 1.3.0 (A `b0e7ea18e`, MOD-0181 D-26) ve **WMS 1.4.0 + COUNT 1.4.0 (B `0b96f7b0c`, bu dilim)**. Dondurma, önceki emsallerde (`2a1ce1c85` WMS 1.3.0; `26e99b0ea` COUNT 1.2.0) şu dosyalara da dokundu: önceki sürümün bayt-eşit
   fikstürü (`INVT/Contract/Fixtures/`), `INVT/Warehouse/WmsBundleContractTests.cs` (`:99` sürüm, `:145-149` fikstür, `:305-311` eklemeli fark),
   `INVT/CycleCount/WmsCountBundleContractTests.cs` (`:82-87`, `:179-184`), `gateway/Diten.ApiGateway.Tests/Mod0181CycleCountRouteTests.cs:120`
   (`ContractVersion = "1.2.0"`), `docs/analysis/contracts/README.md`. Ayrıca katalog testleri kod sabitleriyle **iki yönlü** eşittir:
@@ -159,33 +173,46 @@ donmuş sözleşmesini** değiştirir (XMC-001; Çekirdek 9).
   (§8.15), 0178 / 0181'e kopyalamak iki kaynak yaratır; WMS sözleşmesinde `reused` grubu zaten var (`wms-bundle.openapi.yaml:2388-2389`);
   test değişiklikleri dondurma commit'inde ve `<dilim-başı>`'ndan **önce** olduğu için AC-41'in "0178 / 0181 test dizinleri boş diff" kanıtı
   dilim aralığında bozulmaz.
+- **Karar ve uygulama:** CCC-35 (a) ile onaylandı; B'de **ayrı ödünç grupları** olarak yazıldı (mevcut `reused` grubuna karıştırılmadı): WMS
+  kataloğunda `reused-barcode` (status 422, `source: MOD-0182`, `reused-s2`'den önce), COUNT'ta `components.x-reused-barcode-error-codes` (dosya sonu).
 
-## 3. Sözleşme ek sürümleri (CT tek yazıcı adımı — G-5)
+## 3. Sözleşme ek sürümleri (CT tek yazıcı adımı — G-5, **YAPILDI: dondurma commit B `0b96f7b0c`**)
 
-**Kim dondurur:** CT (merkez, `x-authored-by: control-tower`; emsal `2a1ce1c85`, `26e99b0ea`). **Ne zaman:** X-14 onayından sonra, DL-3
-`<dilim-başı>`'ndan önce, ayrı commit (paket `:2089` "DL-3 başlamadan önce yazılır ve dondurulur"). Geliştirici bu dosyalara dokunmaz.
+**Kim dondurdu:** CT (merkez, `x-authored-by: control-tower`; emsal `2a1ce1c85`, `26e99b0ea`). **Ne zaman:** X-14 onayından (CCC-35) sonra,
+DL-3 `<dilim-başı>`'ndan önce, ayrı commit (paket `:2089` "DL-3 başlamadan önce yazılır ve dondurulur") — 2026-12-07, dal
+`docs/ct/wms-count-contract-freeze-01`, taban MVP-1 hattı `ee02dfe11` → A `b0e7ea18e` (COUNT 1.2.0 → 1.3.0, MOD-0181 D-26) → **B `0b96f7b0c`**.
+Geliştirici bu dosyalara dokunmaz. Aşağıdaki tablo adımın planıdır; "B'de" sütunu uygulanan biçimi verir.
 
-| Sözleşme | Şimdi | Yeni (D-1) | Eklenen (hepsi eklemeli; var olan hiçbir yol, parametre, üye, tip, `required`, durum kodu, enum değeri değişmez) |
+**B'nin dosyaları:** iki sözleşme; fikstürler `INVT/Contract/Fixtures/wms-bundle-v1.3.0.openapi.yaml` (LF sha256 `5bec13fb…`) ve
+`INVT/Contract/Fixtures/wms-count-bundle-v1.3.0.openapi.yaml` (LF sha256 `1a5457d5…`); `INVT/Warehouse/WmsBundleContractTests.cs` (başlık 1.4.0,
+1.3.0 fikstür bayt testi, `The_1_4_0_change_is_additive_over_1_3_0`, `The_borrowed_barcode_codes_are_MOD_0182_codes_and_are_not_copied`);
+`INVT/CycleCount/WmsCountBundleContractTests.cs` (başlık 1.4.0, 1.3.0 fikstür bayt testi,
+`The_1_4_0_change_is_additive_only_the_MOD_0182_DL3_scan_session_gate`, ödünç grup testi, katalog testi ödünç grubu kabul eder);
+`gateway/Diten.ApiGateway.Tests/Mod0181CycleCountRouteTests.cs` `ContractVersion = "1.4.0"` (integration-agent rolünde; `ocelot.json` değişmedi);
+`docs/analysis/contracts/README.md` iki satır. CT koşuları B'de: sözleşme testleri 36 / 36, Gateway 477 / 477, `Diten.Web.Tests` (filtre
+`Diten.Web.Tests.Warehouse`) 646 / 646; InventoryService filtresiz **ölçülmedi**. Sabotajlar: S-B1 (`confirmPutawayTask`'tan `_CONSUMED`'ı çıkar →
+WMS 1.4.0 testi kırmızı), S-B2 (`recordCycleCountLine`'dan `_REQUIRED`'ı çıkar → COUNT 1.4.0 testi kırmızı), S-B3 (üretim `CycleCountErrorCodes.cs`'e
+`BARCODE_SESSION_REQUIRED` ekle → ödünç grup ve katalog testleri kırmızı); hepsi bayt-eşit geri alındı.
+
+| Sözleşme | Önce | Yeni (D-1, CCC-36 / CCC-69) | Eklenen (hepsi eklemeli; var olan hiçbir yol, parametre, üye, tip, `required`, durum kodu, enum değeri değişmez) |
 |---|---|---|---|
-| WMS-BUNDLE (`docs/analysis/contracts/wms-bundle.openapi.yaml`, sahip MOD-0178) | **1.3.0** FROZEN (`:112`) | **1.4.0** beklenen [Ç; D-1] | (1) `confirmPutawayTask` (`:847-853`) ve `confirmPickTask` (`:542`) `x-error-codes` + `BARCODE_SESSION_REQUIRED`, `BARCODE_SESSION_INVALID`, `BARCODE_SESSION_CONSUMED` (422); katalog `reused` grubuna aynı üç kod. (2) `TaskConfirmation` istek şemasındaki `scanRef` (`:1663`) ve cevaptaki `scanRef` (`:1352`) açıklaması: `scan-session:` öneki MOD-0182'ye ayrılmıştır; önekli değer depo ayarından bağımsız oturum kapısına gider; öneksiz değer opak kalır; istemciler öneki başka amaçla kullanmaz. (3) `confirmPutawayTask` açıklaması: aşılmış `WRONG_LOCATION` oturumunda `deviationReason` sunucu metnidir, istemci değeri yok sayılır; aşım yoksa bugünkü kural (400 `REASON_REQUIRED`). (4) bin eşitliği 422'si (yerleştirme `toLocationId`, toplama görev kaynağı) ve 400'den önce dönüşü. (5) geçerli sayılan uyarı: her onayda `Warning` `PRODUCT_NOT_VERIFIABLE`; diğer aşılmamış `Warning` 422. `x-changelog` satırı; 1.3.0'ın bayt-eşit fikstürü `INVT/Contract/Fixtures/wms-bundle-v1.3.0.openapi.yaml`. |
-| WMS-COUNT-BUNDLE (`docs/analysis/contracts/wms-count-bundle.openapi.yaml`, sahip MOD-0181) | **1.2.0** FROZEN (`:91`) | **1.3.0 ya da 1.4.0** [Ç; D-1 — MOD-0181 r9 DL-7 1.3.0'ı ayırmış] | (1) `recordCycleCountLine` (`:326-329`) ve `addCycleCountLine` (`:291-294`) `x-error-codes` + üç kod; katalogda `reused` grubu (bugün yok — eklenir). (2) `RecordCycleCountLineRequest.scanRef` (`:1026`), `AddCycleCountLineRequest.scanRef` (`:1038`) ve satır cevabındaki `scanRef` (`:717`, bugün "opaque (Q-12 = A)") açıklamasına önek kuralı. (3) bin eşitliği (sayım satırının / isteğin lokasyonu). (4) sayım kapısında `Warning` `LOT_EXPIRED` / `LOT_RECALLED` ve `PRODUCT_NOT_VERIFIABLE` 200; bu uyarıdan sonra `LOT_DATA_MISMATCH` / `SERIAL_DUPLICATE` son olayı 422. `x-changelog`; 1.2.0 fikstürü `INVT/Contract/Fixtures/wms-count-bundle-v1.2.0.openapi.yaml`. |
+| WMS-BUNDLE (`docs/analysis/contracts/wms-bundle.openapi.yaml`, sahip MOD-0178) | **1.3.0** FROZEN | **1.4.0** (B) | (1) `confirmPutawayTask` ve `confirmPickTask` `x-error-codes` + `BARCODE_SESSION_REQUIRED`, `BARCODE_SESSION_INVALID`, `BARCODE_SESSION_CONSUMED` (422, sona eklendi); katalogda **ödünç grubu `reused-barcode`** (`source: MOD-0182`; `WarehouseErrorCodes`'a kopyalanmadı). (2) `TaskConfirmation` istek şemasındaki `scanRef` (`:1663`) ve cevaptaki `scanRef` (`:1352`) açıklaması: `scan-session:` öneki MOD-0182'ye ayrılmıştır; önekli değer depo ayarından bağımsız oturum kapısına gider; öneksiz değer opak kalır; istemciler öneki başka amaçla kullanmaz. (3) `confirmPutawayTask` açıklaması: aşılmış `WRONG_LOCATION` oturumunda `deviationReason` sunucu metnidir, istemci değeri yok sayılır; aşım yoksa bugünkü kural (400 `REASON_REQUIRED`). (4) bin eşitliği 422'si (yerleştirme `toLocationId`, toplama görev kaynağı) ve 400'den önce dönüşü. (5) geçerli sayılan uyarı: her onayda `Warning` `PRODUCT_NOT_VERIFIABLE`; diğer aşılmamış `Warning` 422. `x-changelog` satırı; 1.3.0'ın bayt-eşit fikstürü `INVT/Contract/Fixtures/wms-bundle-v1.3.0.openapi.yaml`. **Sürüm sırası (CCC-36):** MVP-6 Item adımı WMS-BUNDLE 1.5.0 + WAREHOUSE-OUTBOUND 1.2.0'a kaydı; `x-superset-of` değişmedi. |
+| WMS-COUNT-BUNDLE (`docs/analysis/contracts/wms-count-bundle.openapi.yaml`, sahip MOD-0181) | **1.3.0** FROZEN (A `b0e7ea18e`, MOD-0181 D-26) | **1.4.0** (B; CCC-69) | (1) `recordCycleCountLine` ve `addCycleCountLine` `x-error-codes` + üç kod (sona eklendi); `recordCycleCountLine` cevaplarına `'422': CountError` (addCycleCountLine'da zaten vardı); **ödünç bölümü `components.x-reused-barcode-error-codes`** (`source: MOD-0182`; `CycleCountErrorCodes`'a kopyalanmadı); `x-source-pack` + `; MOD-0182 r9 (sha256 6838d397…)`. (2) `RecordCycleCountLineRequest.scanRef`, `AddCycleCountLineRequest.scanRef` ve satır cevabındaki `scanRef` (önek "opaque (Q-12 = A)" korunarak) açıklamasına önek kuralı. (3) bin eşitliği (sayım satırının / isteğin lokasyonu). (4) sayım kapısında `Warning` `LOT_EXPIRED` / `LOT_RECALLED` ve `PRODUCT_NOT_VERIFIABLE` 200; bu uyarıdan sonra `LOT_DATA_MISMATCH` / `SERIAL_DUPLICATE` son olayı 422. `x-changelog`; **1.3.0** fikstürü `INVT/Contract/Fixtures/wms-count-bundle-v1.3.0.openapi.yaml` (1.2.0 fikstürü A'nındır). 25 operasyon, 27 `COUNT_*` kodu değişmedi. |
 
-Aynı dondurma commit'inde (emsal dosya listesi §2.3): `WmsBundleContractTests.cs` ve `WmsCountBundleContractTests.cs` sürüm / fikstür / eklemeli
-fark vakaları + `reused` grubu doğrulaması; `Mod0181CycleCountRouteTests.cs:120` sürüm sabiti (**integration-agent**); `README.md` satırları.
-Sözleşme testleri ve Gateway testi dondurma commit'inde yeşil olmalı. **SCAN-BUNDLE** taslağı (`drafts/scan-bundle-v1-proposal.md`) 0182'nindir;
+Sözleşme testleri ve Gateway testi dondurma commit'inde yeşildi (yukarıdaki sayılar). **SCAN-BUNDLE** taslağı (`drafts/scan-bundle-v1-proposal.md`) 0182'nindir;
 DL-3 satırları (`scanRequiredWarehouseIds`) dilimin ilk commit'inde geliştirici tarafından bağlayıcı yapılır, dondurulmaz.
 
 ## 4. XMC-001 — başka modül dosyaları ve kime sorulur
 
 | # | Dosya | Değişiklik (yalnız eklemeli) | Sahip / sorulacak | Onay | Ne zaman |
 |---|---|---|---|---|---|
-| X-2 | `INV/Application/Features/PutawayTasks/Handlers/CommandHandlers/ConfirmPutawayTaskHandler.cs`, `…/PickTasks/Handlers/CommandHandlers/PickTaskCommandHandlers.cs` (`ConfirmPickTaskHandler`) | kapı çağrısı (gerekçe denetiminden **önce**), sunucu gerekçesi | MOD-0178 — **Beste** | açık (G-3) | dilim |
-| X-2 ek | `INV/Application/Features/PutawayTasks/Services/PutawayPostingEngine.cs` (`SaveAsync` `:367-379`) | isteğe bağlı port parametresi; port yoksa bayt-eşit davranış | MOD-0178 — **Beste** | açık (G-3 metnine girer) | dilim |
-| X-3 | `INV/Application/Features/CycleCounts/Handlers/CommandHandlers/RecordCountLineHandler.cs`, `AddCountLineHandler.cs` | kapı çağrısı işlem lambdasında | MOD-0181 — **Beste** | açık (G-4) | dilim |
-| X-14 | iki sözleşme + fikstürler + `INVT/Warehouse/WmsBundleContractTests.cs` + `INVT/CycleCount/WmsCountBundleContractTests.cs` + `README.md` | §3 | MOD-0178 / MOD-0181 — **Beste**; yazan CT | açık (G-5) | **dilim başından önce** (CT) |
-| X-14 ek | `gateway/Diten.ApiGateway.Tests/Mod0181CycleCountRouteTests.cs:120` | sürüm sabiti | integration-agent; rota ailesi MOD-0181 — **Beste** | açık (G-5 metnine girer) | CT dondurma commit'i |
-| X-5 | `INVT/Architecture/SingleSystemOfRecordArchitectureTests.cs` 0182 vakası | + `wms_barcode_session_bindings` | MOD-0173 — **Beste** | kural onaylı (`BarcodeCollections.All`), DL-3 için **teyit** (DL-4 G-6 emsali) | koleksiyon sabiti commit'i |
-| (D-2 b) | `frontend/Diten.Web/Resources/Views/Warehouse/{PutawayTasks/PutawayTasksIndex,PickTasks/PickTasksIndex,CycleCounts/CountSheet}.{7}.resx` | `…Error.BARCODE_SESSION_REQUIRED` metni (7 dil) | MOD-0178 / MOD-0181 Web — **Beste** | açık (D-2) | Web commit'i |
+| X-2 | `INV/Application/Features/PutawayTasks/Handlers/CommandHandlers/ConfirmPutawayTaskHandler.cs`, `…/PickTasks/Handlers/CommandHandlers/PickTaskCommandHandlers.cs` (`ConfirmPickTaskHandler`) | kapı çağrısı (gerekçe denetiminden **önce**), sunucu gerekçesi | MOD-0178 — **Beste** | **onaylı** CCC-33 | dilim |
+| X-2 ek | `INV/Application/Features/PutawayTasks/Services/PutawayPostingEngine.cs` (`SaveAsync` `:367-379`) | isteğe bağlı port parametresi; port yoksa bayt-eşit davranış | MOD-0178 — **Beste** | **onaylı** CCC-33 (port adıyla) | dilim |
+| X-3 | `INV/Application/Features/CycleCounts/Handlers/CommandHandlers/RecordCountLineHandler.cs`, `AddCountLineHandler.cs` | kapı çağrısı işlem lambdasında | MOD-0181 — **Beste** | **onaylı** CCC-34 | dilim |
+| X-14 | iki sözleşme + fikstürler + `INVT/Warehouse/WmsBundleContractTests.cs` + `INVT/CycleCount/WmsCountBundleContractTests.cs` + `README.md` | §3 | MOD-0178 / MOD-0181 — **Beste**; yazan CT | **onaylı** CCC-35 / CCC-36 / CCC-69 | **yapıldı** — dondurma commit B `0b96f7b0c` |
+| X-14 ek | `gateway/Diten.ApiGateway.Tests/Mod0181CycleCountRouteTests.cs:120` | sürüm sabiti `1.4.0` (A'da 1.3.0) | integration-agent; rota ailesi MOD-0181 — **Beste** | **onaylı** (G-5) | **yapıldı** — A `b0e7ea18e`, B `0b96f7b0c` |
+| X-5 | `INVT/Architecture/SingleSystemOfRecordArchitectureTests.cs` 0182 vakası | + `wms_barcode_session_bindings` | MOD-0173 — **Beste** | **onaylı** CCC-39 | koleksiyon sabiti commit'i |
+| (D-2 b) | `frontend/Diten.Web/Resources/Views/Warehouse/{PutawayTasks/PutawayTasksIndex,PickTasks/PickTasksIndex,CycleCounts/CountSheet}.{7}.resx` | `…Error.BARCODE_SESSION_REQUIRED` metni (7 dil) | MOD-0178 / MOD-0181 Web — **Beste** | **onaylı** CCC-37 (b) | Web commit'i |
 
 **Değişmez (bağlayıcı):** `<dilim-başı>..<dilim-sonu>` aralığında `INVT/Warehouse/**`, `INVT/CycleCount/**` hiçbir satırı (AC-41; paket `:508-511`);
 0178 / 0181'in başka üretim dosyaları; `WarehouseRequestReader.cs`, `CycleCountContract.cs` (yeni istek alanı yok); `Mod0178WarehouseRouteTests.cs`
@@ -203,8 +230,8 @@ DL-3 satırları (`scanRequiredWarehouseIds`) dilimin ilk commit'inde geliştiri
 - **Dil (Çekirdek 4):** sunucu gerekçe metni ve ayar alanı / hata metni 7 dilde (en, tr, fr, es, zh, ar, ru); `ar` RTL. Eksik dil = iş bitmedi.
 - **Git:** `main`'e commit / push yok; stage açık yolla; push / PR yok (modül sonunda, ayrı onayla, öncesinde `origin/main` merge'ü); hook /
   imza atlanmaz; `git stash` yalnız etiketli + SHA. İleti `feat(sce): MOD-0182 DL-3 — …`.
-- **Commit sırası (öneri):** (0) [CT] sözleşme dondurma → `<dilim-başı>` → (1) SCAN-BUNDLE taslağı DL-3 satırı → (2) F-4 `ScanVerifier` düzeltmesi
-  + AC-66 → (3) ayar alanı + doğrulama → (4) bağlama varlığı, koleksiyon, index + X-5 (aynı commit) → (5) kapı portu + uygulama + birim
+- **Commit sırası (öneri):** (0) [CT, yapıldı] sözleşme dondurma B `0b96f7b0c` → `<dilim-başı>` → (1) SCAN-BUNDLE taslağı DL-3 satırı → (2) F-4 `ScanVerifier` düzeltmesi
+  + AC-66 + `BarcodeErrorCodes` `_REQUIRED` / `_CONSUMED` sabitleri (§1.3 A eki) → (3) ayar alanı + doğrulama → (4) bağlama varlığı, koleksiyon, index + X-5 (aynı commit) → (5) kapı portu + uygulama + birim
   testleri → (6) X-2 (+ engine portu) → (7) X-3 → (8) entegrasyon vakaları `INVT/Barcode/` → (9) Web (D-2). Her adımda InventoryService filtresiz.
 
 ## 6. Kabul ölçütleri, test ve sabotaj
@@ -219,7 +246,7 @@ okutma zorunlu depoda **ve** okutma zorunlu olmayan depoda önekli `scanRef` ile
 | AC-43 (`:1464`) | aynı oturumla ikinci onay 422 `_CONSUMED`; eşzamanlı iki onaydan tam biri (görevli kanca) | **S-43:** `SessionId` tekil index'ini kaldır |
 | AC-44 (`:1466`) | başka kullanıcı / görev / satır, süre aşımı, `Rejected` / aşılmamış `Warning` → 422; yarış artığı başka kullanıcı olayı sayılmaz; (c) bin eşitliği beş vaka + kontrol vakaları, oturum harcanmaz; (d) GTIN'siz SKU uyarısı üç yolda 200, lojistik etiket 422 | **S-44:** kullanıcı süzgecini kaldır · **S-44b:** bin eşitliğini kaldır · **S-44c:** `PRODUCT_NOT_VERIFIABLE` istisnasını kaldır |
 | AC-45 (`:1488`) | sayım girişi + bulunan satır aynı kurallar; kör sayım cevabı değişmez; `LOT_EXPIRED` / `LOT_RECALLED` uyarısıyla 200; `SERIAL_DUPLICATE` 422 | **S-45:** 0181 kapı çağrısını kaldır · **S-45b:** `Count` uyarı istisnasını kaldır |
-| AC-46 (`:1495`) | iki ek sürüm `BARCODE_SESSION_*`'ı taşır; sözleşme testleri yeşil | **S-46:** bir kodu sözleşmeden çıkar → sözleşme testi kırmızı (dondurma commit'inde CT koşar; dilim kabulünde yeniden) |
+| AC-46 (`:1495`) | iki ek sürüm `BARCODE_SESSION_*`'ı taşır; sözleşme testleri yeşil | **S-46:** bir kodu sözleşmeden çıkar → sözleşme testi kırmızı — **dondurma commit B'de CT koştu** (S-B1 `confirmPutawayTask` / S-B2 `recordCycleCountLine` → 1.4.0 testleri kırmızı, geri alındı); dilim kabulünde yeniden koşulur |
 | AC-66 (`:1497`) | `Count`'ta süresi geçmiş / geri çağrılmış lot + SKT uyuşmazlığı → `Rejected` `LOT_DATA_MISMATCH`; + seri tekrarı → `Warning` `SERIAL_DUPLICATE`; ikisi yoksa uyarı aynen; (d) bu oturumlarla giriş 422 | **S-66a:** `ScanVerifier.cs:148` erken dönüşü geri koy → (a), (b) kırmızı · **S-66b:** uyarıda seri denetimini atla → yalnız (b) kırmızı |
 
 **WP ek vakaları (paketin genel kurallarından; ayrı satır):**
@@ -242,10 +269,10 @@ aynı oturumla ikinci onay 422; (4) yanlış bin okut → PIN aşımı → onay 
 (5) sayım: süresi geçmiş lot okut → giriş 200; (6) Web Okutma Olayları ekranında olaylar ve uyarı görünür; 375 px, `ar` RTL, izinsiz kullanıcı
 (UAS-001 — ayar alanı). Kayıt `docs/records/audits/2026-12/mod-0182-dl3/` (DL-4 `ct-canli-tur-01.md` biçimi).
 
-**Kabul kapıları:** K-0 §0; K-1 dondurma commit'i dilim başından önce ve sözleşme testleri yeşil; K-2 AC tablosu test adıyla; K-3 17 sabotaj;
+**Kabul kapıları:** K-0 §0; K-1 dondurma commit'i (B `0b96f7b0c`) dilim başından önce ve sözleşme testleri yeşil (CT: 36 / 36); K-2 AC tablosu test adıyla; K-3 17 sabotaj;
 K-4 sayaçlar değişmedi (§0 madde 5; X-5 +1); K-5 takımlar yeni kırmızısız; K-6 §4 "değişmez" diff'i boş; K-7 canlı tur; K-8 stage açık yol, push / PR yok.
 
-**Büyüklük tahmini [Ç]:** CT dondurma adımı ~0,5 gün (iki YAML, iki fikstür, iki test dosyası, Gateway sabiti). Geliştirici: arka uç ~2–3 gün —
+**Büyüklük tahmini [Ç]:** CT dondurma adımı yapıldı (B `0b96f7b0c`). Geliştirici: arka uç ~2–3 gün —
 üretim ~600–900 satır (port + uygulama + ayar + F-4 + dört işleyici + engine portu + 7 resx), test ~1.500–2.000 satır (≈ 40 vaka, dört yol × iki
 depo kipi), 17 sabotaj; Web (D-2 a + b) +0,5–1 gün. Toplam **orta-büyük dilim** (DL-4'ten küçük, DL-1'den küçük).
 
@@ -253,12 +280,12 @@ depo kipi), 17 sabotaj; Web (D-2 a + b) +0,5–1 gün. Toplam **orta-büyük dil
 
 | # | Konu | Seçenekler | CT önerisi | Kim |
 |---|---|---|---|---|
-| G-3 | X-2 onayı (§2.1) | onay r9 metni + engine portu / onay yalnız işleyiciler / ret | **onay, engine portu adıyla** | Beste |
-| G-4 | X-3 onayı (§2.2) | onay / ret | **onay r9 metniyle** | Beste |
-| G-5 | X-14 onayı + dondurma (§2.3, §3) | (a) kodlar `reused` grubunda, testler genişler; (b) kodlar 0178 / 0181 sabitlerine kopyalanır | **(a)** | Beste (onay), CT (yazım) |
-| D-1 | Sürüm numarası | WMS: 1.4.0 MVP-6 "Item adımı"na ayrılmış (`wms-bundle.openapi.yaml:107-109`); COUNT: 1.3.0 MOD-0181 r9 DL-7'ye ayrılmış (`MOD-0181-cycle-counting.md:34`, `:1287`). Kural: "sürümler dondurulma sırasıyla numaralanır" (`wms-bundle.openapi.yaml:79`, `:107`) | **dondurma sırası kuralı:** önce donan sıradaki boş numarayı alır (bugün WMS 1.4.0, COUNT 1.3.0); ayrılmış numaraların paket metinleri sonraki revizyonda hizalanır (1.3.0 adımı emsali) | CT (Beste'ye bilgi) |
-| D-2 | Web kapsamı | (a) ayar ekranına "okutma zorunlu depolar" alanı (0182'nin kendi ekranı, 7 dil, yardım Step metni); (b) 0178 / 0181 Web ekranlarına `BARCODE_SESSION_REQUIRED` metni (XMC); (c) ikisi de yok — ayar yalnız API'den, Web genel hata | **(a) + (b)** — paket §25 adımı (`:2109`) alanı vaat ediyor; okutma zorunlu depoda Web kullanıcısı nedenini görmeli | Beste |
-| D-3 | DL-3'ü DL-5'ten önce başlatmak | paket "öneri: DL-5'ten sonra" (`:2089`, `:2096`) | **DL-3 şimdi**; F-5 GTIN'siz akışı geçerli kılıyor; DL-5 gelince AC-44 (d) regresyon olarak yeniden koşulur | Beste |
+| G-3 | X-2 onayı (§2.1) | onay r9 metni + engine portu / onay yalnız işleyiciler / ret | **onay, engine portu adıyla** | Beste — **karar: onay (CCC-33)** |
+| G-4 | X-3 onayı (§2.2) | onay / ret | **onay r9 metniyle** | Beste — **karar: onay (CCC-34)** |
+| G-5 | X-14 onayı + dondurma (§2.3, §3) | (a) kodlar `reused` grubunda, testler genişler; (b) kodlar 0178 / 0181 sabitlerine kopyalanır | **(a)** | Beste — **karar: (a) (CCC-35)**; CT yazdı (B `0b96f7b0c`) |
+| D-1 | Sürüm numarası | WMS: 1.4.0 MVP-6 "Item adımı"na ayrılmış (`wms-bundle.openapi.yaml:107-109`); COUNT: 1.3.0 MOD-0181 r9 DL-7'ye ayrılmış (`MOD-0181-cycle-counting.md:34`, `:1287`). Kural: "sürümler dondurulma sırasıyla numaralanır" (`wms-bundle.openapi.yaml:79`, `:107`) | **dondurma sırası kuralı:** önce donan sıradaki boş numarayı alır (bugün WMS 1.4.0, COUNT 1.3.0); ayrılmış numaraların paket metinleri sonraki revizyonda hizalanır (1.3.0 adımı emsali) | **karar: CCC-36 + CCC-69** — COUNT 1.3.0 D-26'ya kaldı (A), DL-3 = WMS 1.4.0 + COUNT 1.4.0 (B); MVP-6 Item adımı WMS 1.5.0 |
+| D-2 | Web kapsamı | (a) ayar ekranına "okutma zorunlu depolar" alanı (0182'nin kendi ekranı, 7 dil, yardım Step metni); (b) 0178 / 0181 Web ekranlarına `BARCODE_SESSION_REQUIRED` metni (XMC); (c) ikisi de yok — ayar yalnız API'den, Web genel hata | **(a) + (b)** — paket §25 adımı (`:2109`) alanı vaat ediyor; okutma zorunlu depoda Web kullanıcısı nedenini görmeli | Beste — **karar: (a) + (b) (CCC-37)** |
+| D-3 | DL-3'ü DL-5'ten önce başlatmak | paket "öneri: DL-5'ten sonra" (`:2089`, `:2096`) | **DL-3 şimdi**; F-5 GTIN'siz akışı geçerli kılıyor; DL-5 gelince AC-44 (d) regresyon olarak yeniden koşulur | Beste — **karar: DL-3 önce (CCC-38)** |
 | A-1 | Reddedilen kayıt (`Refused`) | putaway / pick onay kaydı yazılır, stok kaydı sonra reddedilebilir (`ConfirmPutawayTaskHandler.cs` adım 2 → 3); bağlama kalır mı? | **kalır** — oturum onay kaydına harcanmıştır; "Yeniden dene" (`RetryPickConfirmation…`) yeni oturum istemez [Ç] | CT (kabulde not) |
 
 ## 8. DL-7 ve DL-8 — kısa not
@@ -272,13 +299,13 @@ depo kipi), 17 sabotaj; Web (D-2 a + b) +0,5–1 gün. Toplam **orta-büyük dil
   (DL-4 G-5 emsali teyit). Bağımlılık: **DL-3** (iz "okutuldu / elle / okutmasız" ayrımını 0178 onaylarındaki `scanRef` / bağlamadan okur) ve
   **DL-5** (SSCC ile arama). Paket sırası DL-7'yi DL-6'dan sonra koyar (`:2096`); DL-5 / DL-6'dan önce yapılırsa SSCC araması ya kapalı kalır
   ya da DL-5'te eklenir — **sıra sapması sahip kararı ister** [Ç]. Orta-büyük (~2–3 gün).
-- **Önerilen sıra:** **DL-3 → DL-8 → DL-7 (SSCC dalı DL-5'e bırakılarak) → DL-5 (MOD-0290-FU07 DL-1 `main`'e girince) → DL-6** (DL-6'nın ayrıca RFID
+- **Önerilen sıra:** **DL-3 → DL-8 → DL-7 (SSCC dalı DL-5'e bırakılarak) → DL-5 (MOD-0290-FU07 DL-1 `main`'de — PR #498 `b30aa12b2`; hatta değil, 2026-12-07) → DL-6** (DL-6'nın ayrıca RFID
   okuyucu donanım kararı Q-7 açık — paket `:2092`). DL-8 her an araya girebilir.
 
 ## 9. Rapor (geliştirici)
 
 1. Paket sha256; dal / `merge-base` doğrulamaları; dondurma commit'i ve `<dilim-başı>`.
-2. G-3 / G-4 / G-5 / D-2 karar kayıtlarının yolu — ya da "kayıt yok — dokunulmadı".
+2. Karar kaydı `docs/records/decisions/2026-12/ct-owner-decisions-2026-12-07-01.md` CCC-33…CCC-39, CCC-69, CCC-72 (atıf); dondurma A / B'nin ata kanıtı.
 3. Commit listesi, `git diff --stat`; AC-41 diff'i (boş).
 4. Sayaçlar önce → sonra (§0 madde 5).
 5. Takım sayıları önce / sonra; geçersiz koşular ayrı.
