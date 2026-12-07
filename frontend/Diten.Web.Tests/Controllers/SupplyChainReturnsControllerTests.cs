@@ -24,6 +24,8 @@ public sealed class SupplyChainReturnsControllerTests
     private static readonly Guid Shipment = Guid.Parse("44444444-4444-4444-8444-444444444444");
     private static readonly Guid Root = Guid.Parse("55555555-5555-4555-8555-555555555555");
     private static readonly Guid ReturnIdValue = Guid.Parse("66666666-6666-4666-8666-666666666666");
+    // The X-Correlation-Id of the Gateway's answer: the correlation the service received, never the adapter's trace (RC-7).
+    private static readonly Guid ServiceCorrelation = Guid.Parse("99999999-9999-4999-8999-999999999999");
 
     private const string Read = "supplychain.returns.read";
     private const string Create = "supplychain.returns.create";
@@ -159,7 +161,7 @@ public sealed class SupplyChainReturnsControllerTests
     // ── Create ──────────────────────────────────────────────────────────────────────────────────────────────────
 
     [Fact]
-    public async Task Create_forwards_the_exact_body_text_with_root_correlation_session_scope_and_the_intent_key()
+    public async Task Create_forwards_the_exact_body_text_with_the_trace_session_scope_and_the_intent_key()
     {
         const string body = "{\"shipmentId\":\"44444444-4444-4444-8444-444444444444\",\"reasonCode\":\"\",\"lines\":[{\"shipmentLineNumber\":\"1\",\"quantity\":\"002.50\",\"uomId\":\"EA\"}],\"evidenceReferenceIds\":[\"\",\"A\",\"A\"]}";
         var handler = new CaptureHandler(request => request.Uri.EndsWith("/returns", StringComparison.Ordinal)
@@ -175,7 +177,7 @@ public sealed class SupplyChainReturnsControllerTests
         Assert.Equal(HttpMethod.Post, post.Method);
         Assert.Equal($"{Gateway}/returns", post.Uri);
         Assert.Equal(body, post.Body); // byte-exact: no trim, no number conversion
-        Assert.Equal(Root.ToString("D"), post.Headers["X-Correlation-Id"]);
+        Assert.Equal(Trace.ToString("D"), post.Headers["X-Correlation-Id"]); // MOD-0186 r12 §36 RR-8: never the Shipment root
         Assert.Equal("intent-key-1, with comma", post.Headers["Idempotency-Key"]);
         Assert.Equal(Tenant.ToString("D"), post.Headers["X-Tenant-Id"]);
         Assert.Equal(LegalEntity.ToString("D"), post.Headers["X-Legal-Entity-Id"]);
@@ -192,18 +194,64 @@ public sealed class SupplyChainReturnsControllerTests
         Assert.Empty(handler.Requests);
     }
 
+    // MOD-0186 r12 §36 RC-7 (RR-8): the adapter no longer reads lifecycleCorrelationId, so whatever the shipment detail
+    // carries there, the create is forwarded under the trace and no RETURN_SHIPMENT_ROOT_* code is originated.
     [Theory]
-    [InlineData("null", StatusCodes.Status503ServiceUnavailable, "RETURN_SHIPMENT_ROOT_UNAVAILABLE")]
-    [InlineData("\"\"", StatusCodes.Status503ServiceUnavailable, "RETURN_SHIPMENT_ROOT_UNAVAILABLE")]
-    [InlineData(null, StatusCodes.Status503ServiceUnavailable, "RETURN_SHIPMENT_ROOT_UNAVAILABLE")]
-    [InlineData("\"not-a-uuid\"", StatusCodes.Status502BadGateway, "RETURN_SHIPMENT_ROOT_INVALID")]
-    [InlineData("42", StatusCodes.Status502BadGateway, "RETURN_SHIPMENT_ROOT_INVALID")]
-    public async Task Create_with_an_unusable_root_never_calls_returns(string? rootJson, int status, string code)
+    [InlineData("null")]
+    [InlineData("\"\"")]
+    [InlineData(null)]
+    [InlineData("\"not-a-uuid\"")]
+    [InlineData("42")]
+    [InlineData("\"55555555-5555-4555-8555-555555555555\"")]
+    public async Task Rc7_Create_forwards_under_the_trace_whatever_the_shipment_root_and_originates_no_root_code(string? rootJson)
     {
-        var handler = new CaptureHandler(_ => Json(HttpStatusCode.OK, ShipmentDetail(rootJson)));
-        AssertFailure(await CreateController(handler, [Create, ShipmentRead], "{\"shipmentId\":\"" + Shipment + "\"}", "k").Create(CancellationToken.None),
-            status, code);
-        Assert.Single(handler.Requests); // the Shipment lookup only
+        var log = new ReturnsCapturingLogger();
+        var handler = new CaptureHandler(request => request.Uri.EndsWith("/returns", StringComparison.Ordinal)
+            ? Json(HttpStatusCode.Created, $"{{\"returnId\":\"{ReturnIdValue:D}\",\"rmaNumber\":\"RMA-1\",\"shipmentId\":\"{Shipment:D}\",\"status\":\"Requested\",\"idempotentReplay\":false,\"contractVersion\":\"v1\"}}", ServiceCorrelation)
+            : Json(HttpStatusCode.OK, ShipmentDetail(rootJson)));
+        var controller = CreateController(handler, [Create, ShipmentRead], "{\"shipmentId\":\"" + Shipment + "\"}", "k", logger: log);
+
+        var result = Assert.IsType<ContentResult>(await controller.Create(CancellationToken.None));
+
+        Assert.Equal(StatusCodes.Status201Created, result.StatusCode);
+        Assert.Equal(2, handler.Requests.Count);
+        AssertTraceOnly(handler, controller, log, result.Content!);
+    }
+
+    // RC-7: a refused transition is forwarded under the trace; the browser gets the trace in the header and in
+    // error.correlationId; the answer log line carries the trace and the Gateway answer's X-Correlation-Id.
+    [Fact]
+    public async Task Rc7_Transition_sends_the_trace_and_logs_it_with_the_service_correlation()
+    {
+        var log = new ReturnsCapturingLogger();
+        var body = "{\"targetStatus\":\"Authorized\",\"occurredAt\":\"2026-09-26T10:00:00Z\"}";
+        var handler = new CaptureHandler(request => request.Uri.EndsWith("/transition", StringComparison.Ordinal)
+            ? Json(HttpStatusCode.Conflict, $"{{\"error\":{{\"code\":\"IDEMPOTENCY_KEY_REUSED\",\"message\":\"m\",\"correlationId\":\"{ServiceCorrelation:D}\"}},\"contractVersion\":\"v1\"}}", ServiceCorrelation)
+            : Json(HttpStatusCode.OK, ShipmentDetail("\"" + Root.ToString("D") + "\"")));
+        var controller = CreateController(handler, [Transition, Authorize, ShipmentRead], body, "k-7", logger: log);
+
+        var json = AssertFailure(await controller.Transition(ReturnIdValue, Shipment, CancellationToken.None),
+            StatusCodes.Status409Conflict, "IDEMPOTENCY_KEY_REUSED");
+
+        Assert.Equal(2, handler.Requests.Count);
+        Assert.Contains(Trace.ToString("D"), json);
+        Assert.DoesNotContain(ServiceCorrelation.ToString("D"), json);
+        AssertTraceOnly(handler, controller, log, json);
+    }
+
+    private static void AssertTraceOnly(CaptureHandler handler, SupplyChainReturnsController controller, ReturnsCapturingLogger log, string content)
+    {
+        var root = Root.ToString("D");
+        Assert.All(handler.Requests, r => Assert.Equal(Trace.ToString("D"), r.Headers["X-Correlation-Id"]));
+        Assert.DoesNotContain(handler.Requests, r => r.Headers.Values.Any(v => v.Contains(root, StringComparison.OrdinalIgnoreCase)));
+        Assert.DoesNotContain(handler.Requests, r => r.Body.Contains(root, StringComparison.OrdinalIgnoreCase));
+        Assert.DoesNotContain(log.Lines, l => l.Contains(root, StringComparison.OrdinalIgnoreCase));
+        Assert.DoesNotContain(root, content, StringComparison.OrdinalIgnoreCase);
+        Assert.DoesNotContain("RETURN_SHIPMENT_ROOT_", content, StringComparison.Ordinal);
+        Assert.Equal(Trace.ToString("D"), controller.Response.Headers["X-Correlation-Id"].ToString());
+        var answer = Assert.Single(log.Lines, l => l.StartsWith("Returns gateway answered", StringComparison.Ordinal));
+        Assert.Contains(Trace.ToString("D"), answer);
+        Assert.Contains(ServiceCorrelation.ToString("D"), answer);
     }
 
     [Fact]
@@ -340,7 +388,7 @@ public sealed class SupplyChainReturnsControllerTests
     [InlineData("Received", Receive)]
     [InlineData("Dispositioned", Disposition)]
     [InlineData("Closed", Close)]
-    public async Task Transition_forwards_body_text_with_root_and_no_shipment_hint(string target, string key)
+    public async Task Transition_forwards_body_text_with_the_trace_and_no_shipment_hint(string target, string key)
     {
         var body = $"{{\"targetStatus\":\"{target}\",\"occurredAt\":\"2026-09-26T10:00:00.5+03:00\",\"dispositionCode\":\" \"}}";
         var handler = new CaptureHandler(request => request.Uri.EndsWith("/transition", StringComparison.Ordinal)
@@ -354,7 +402,7 @@ public sealed class SupplyChainReturnsControllerTests
         Assert.Equal($"{Gateway}/returns/{ReturnIdValue:D}/transition", post.Uri);
         Assert.Equal(body, post.Body);
         Assert.DoesNotContain("shipmentId", post.Body);
-        Assert.Equal(Root.ToString("D"), post.Headers["X-Correlation-Id"]);
+        Assert.Equal(Trace.ToString("D"), post.Headers["X-Correlation-Id"]); // MOD-0186 r12 §36 RR-8
         Assert.Equal("k-2", post.Headers["Idempotency-Key"]);
         Assert.Equal(Tenant.ToString("D"), post.Headers["X-Tenant-Id"]);
     }

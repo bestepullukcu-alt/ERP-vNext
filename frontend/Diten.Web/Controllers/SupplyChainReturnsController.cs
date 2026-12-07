@@ -23,13 +23,15 @@ namespace Diten.Web.Controllers;
 // edb759a0…5a21):
 //   Returns family  → Authorization (server-side) + X-Tenant-Id / X-Legal-Entity-Id REQUIRED and filled only from the
 //                     caller's signed session claims (middleware lines 64, 67-68, 76: missing → 400, mismatch → 404) +
-//                     X-Correlation-Id (GET: the browser trace; POST: the Shipment lifecycle root) + Idempotency-Key
-//                     (POST, browser per-intent key, forwarded byte-exact). No scope query key is ever sent (line 78).
+//                     X-Correlation-Id (the adapter's trace on every call: the browser's valid trace, otherwise one the
+//                     adapter mints; MOD-0186 r12 §36 RR-8) + Idempotency-Key (POST, browser per-intent key, forwarded
+//                     byte-exact). No scope query key is ever sent (line 78).
 //   Shipment lookup → the existing Shipment adapter policy: Authorization + tenant/LE headers from the caller's claims +
 //                     the browser trace.
-//   The lifecycle root never reaches the browser: the Returns backend echoes X-Correlation-Id (= root on POST) in the
-//   response header and in error.correlationId (middleware lines 52-54, 60); both are replaced with the browser trace
-//   (README FINDING F8, CT verdict Q64a F8 precedent). The adapter log line binds trace ↔ root.
+//   The adapter never reads the Shipment lifecycle root (r12 RR-8). The Returns backend echoes the X-Correlation-Id it
+//   received (behind the Gateway: the Gateway's; on create, the return's root) in the response header and in
+//   error.correlationId (middleware lines 52-54, 60); both are replaced with the browser trace (README FINDING F8, CT
+//   verdict Q64a F8 precedent). The adapter's answer log line binds the trace to that service correlation.
 // Adapter-originated failures use published Returns codes only (shipment-bundle.openapi.yaml /returns operations;
 // annex "Auth401/context403/schema400/media415 use INVALID_REQUEST").
 // Depends on Diten.Web.Security.JsonAdapterEndpointAttribute and the JSON challenge branch in frontend Program.cs
@@ -52,7 +54,7 @@ public sealed class SupplyChainReturnsController : Controller
     {
         "INVALID_REQUEST", "RETURN_NOT_FOUND", "SHIPMENT_NOT_FOUND", "SHIPMENT_LINE_NOT_FOUND",
         "INVALID_RETURN_TRANSITION", "DISPOSITION_REQUIRED", "INVALID_RETURN_QUANTITY", "RETURN_QUANTITY_EXCEEDED",
-        "RETURN_UOM_MISMATCH", "DUPLICATE_RETURN_LINE", "SHIPMENT_NOT_RETURNABLE", "CORRELATION_ROOT_MISMATCH",
+        "RETURN_UOM_MISMATCH", "DUPLICATE_RETURN_LINE", "SHIPMENT_NOT_RETURNABLE",
         "IDEMPOTENCY_KEY_REUSED", "RETURN_SOURCE_CHANGED", "RETURN_SHIPMENT_ROOT_INVALID", "DEPENDENCY_RESPONSE_INVALID",
         "RETURN_SHIPMENT_ROOT_UNAVAILABLE", "REFERENCE_STATE_UNAVAILABLE", "DEPENDENCY_UNAVAILABLE",
         "PERSISTENCE_UNAVAILABLE", "INTERNAL_ERROR", "INVENTORY_REFUSED", "RETURN_SOURCE_MOVEMENT_MISSING",
@@ -345,8 +347,8 @@ public sealed class SupplyChainReturnsController : Controller
     }
 
     // ── Transition adapter: POST /SupplyChain/Returns/api/{returnId}/transition?shipmentId= ───────────────────────
-    // shipmentId is a lookup hint only (the row's shipmentId); the backend root check (409 CORRELATION_ROOT_MISMATCH) is
-    // authoritative. It travels in the query so the body text reaches the Gateway unchanged (README A2).
+    // shipmentId is a lookup hint only (the row's shipmentId), kept for the safe-not-found mapping (MOD-0186 r12 O-R11-3);
+    // the backend decides the return. It travels in the query so the body text reaches the Gateway unchanged (README A2).
     [HttpPost("api/{returnId:guid}/transition")]
     [JsonAdapterEndpoint]
     [ValidateAntiForgeryToken]
@@ -543,10 +545,12 @@ public sealed class SupplyChainReturnsController : Controller
     // ── Proxy helpers ───────────────────────────────────────────────────────────────────────────────────────────
 
     /// <summary>
-    /// Resolve the Shipment root, then forward the browser body text unchanged with the browser's Idempotency-Key,
-    /// X-Correlation-Id = root and the caller's own tenant/LE claims. Success bodies (ReturnResponse, no correlation) pass
-    /// through; the response correlation header and any error envelope correlationId, which would equal the root, are
-    /// replaced with the browser trace so the root never reaches the browser (README FINDING F8).
+    /// Look the shipment up (its 404 mapping only, O-R11-3), then forward the browser body text unchanged with the browser's
+    /// Idempotency-Key, X-Correlation-Id = the adapter's trace (MOD-0186 r12 §36 RR-8; the Shipment lifecycle root is not
+    /// read) and the caller's own tenant/LE claims. Success bodies (ReturnResponse, no correlation) pass through; the
+    /// response correlation header and any error envelope correlationId, which carry the correlation the service received,
+    /// are replaced with the browser trace (README FINDING F8). The answer log line writes the trace together with that
+    /// service correlation, read from the Gateway's response before the header is replaced (r12 F-4).
     /// </summary>
     private async Task<IActionResult> ProxyReturnsMutationAsync(Guid shipmentId, string targetUrl, string body,
         string shipmentNotFoundCode, CancellationToken cancellationToken)
@@ -557,30 +561,22 @@ public sealed class SupplyChainReturnsController : Controller
         var lookup = await LookupShipmentAsync(shipmentId, scope, shipmentNotFoundCode, cancellationToken);
         if (lookup.Failure is not null) return lookup.Failure;
 
-        var root = ReturnRootResolution.From(lookup.Detail);
-        switch (root.State)
-        {
-            case ReturnRootState.Unavailable:
-                return ContractFailure(StatusCodes.Status503ServiceUnavailable, "RETURN_SHIPMENT_ROOT_UNAVAILABLE");
-            case ReturnRootState.Invalid:
-                return ContractFailure(StatusCodes.Status502BadGateway, "RETURN_SHIPMENT_ROOT_INVALID");
-        }
-
         using var request = new HttpRequestMessage(HttpMethod.Post, targetUrl)
         {
             Content = new StringContent(body, Encoding.UTF8, "application/json")
         };
-        AddReturnsHeaders(request, scope, root.Root);
+        AddReturnsHeaders(request, scope, scope.Trace);
         request.Headers.TryAddWithoutValidation(IdempotencyHeader, idempotencyKey);
-        _logger.LogInformation("Returns mutation forwarded. Trace {Trace} Root {Root} Target {TargetUrl}.",
-            scope.Trace, root.Root, targetUrl);
+        _logger.LogInformation("Returns mutation forwarded. Trace {Trace} Target {TargetUrl}.", scope.Trace, targetUrl);
 
         try
         {
             using var response = await _httpClient.SendAsync(request, cancellationToken);
+            // Read before the header is replaced: the correlation the service received (on create, the return's root).
+            var serviceCorrelation = ServiceCorrelation(response);
             Response.Headers[CorrelationHeader] = scope.Trace.ToString("D");
-            _logger.LogInformation("Returns gateway answered {StatusCode} for POST {TargetUrl}. Trace {Trace} Root {Root}.",
-                (int)response.StatusCode, targetUrl, scope.Trace, root.Root);
+            _logger.LogInformation("Returns gateway answered {StatusCode} for POST {TargetUrl}. Trace {Trace} ServiceCorrelation {ServiceCorrelation}.",
+                (int)response.StatusCode, targetUrl, scope.Trace, serviceCorrelation);
             return (int)response.StatusCode >= 400
                 ? await ReenvelopeFailureAsync(response, scope.Trace, cancellationToken)
                 : await PassThroughWithoutCustomerAsync(response, cancellationToken);
@@ -597,6 +593,11 @@ public sealed class SupplyChainReturnsController : Controller
             return ContractFailure(StatusCodes.Status503ServiceUnavailable, "PERSISTENCE_UNAVAILABLE");
         }
     }
+
+    /// <summary>The X-Correlation-Id of the Gateway's answer when it is a UUID (logged only; never sent to the browser).</summary>
+    private static Guid? ServiceCorrelation(HttpResponseMessage response) =>
+        response.Headers.TryGetValues(CorrelationHeader, out var values)
+        && Guid.TryParse(values.FirstOrDefault(), out var correlation) ? correlation : null;
 
     private sealed record ShipmentLookup(JsonElement Detail, IActionResult? Failure);
 

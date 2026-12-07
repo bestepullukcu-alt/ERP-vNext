@@ -20,10 +20,14 @@ public static class FinishedGoodDraftCancellationPermissions
 }
 
 public sealed record CancelFinishedGoodDraftCommand(Guid FinishedGoodId, int ExpectedVersion, Guid OperationId, string ReasonCode)
-    : IRequest<Response<FinishedGoodDraftCancellationResult>>, IAuditableCommand, IAuditMetadataProvider,
+    : IRequest<Response<FinishedGoodDraftCancellationResult>>, IAuditableCommand, IAuditMetadataProvider, IAuditDetailsProvider,
       // WP-MDM-SCOPE-INT-01 (CT decision): born fenced — no product write while the scope rollout measures the inventory.
       global::Diten.MdmService.Application.Features.ProductLegalEntityScopes.IProductLegalEntityScopeInventoryMutation
 {
+    // MOD-0290-FU07 §15 (AC-9): the GTINs the cancel withdrew from the identifier ledger.
+    [System.Text.Json.Serialization.JsonIgnore]
+    public AuditDetails AuditDetails { get; } = new();
+
     public AuditMetadata GetAuditMetadata() => new(
         Category: AuditCategory.MasterData, Operation: AuditOperation.Update,
         EntityType: "FinishedGood", SourceModule: "product-item-sku-master");

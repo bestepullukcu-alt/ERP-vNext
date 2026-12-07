@@ -27,11 +27,14 @@ public sealed class ProductLegalEntityScopeWriteAdmissionContractTests
         "SetGskuStockBehaviourCommand", "SetLskuStockBehaviourCommand", "SetFinishedGoodStockBehaviourCommand",
         "AssignFinishedGoodGtinCommand",
         // MOD-0290-FU05 slice 2 (CT decision A): the approved product's brand change is born fenced.
-        "ChangeGlobalProductBrandCommand"
+        "ChangeGlobalProductBrandCommand",
+        // MOD-0290-FU07 DL-1 (K-14, K-17): the identifier ledger's three writers and the GTIN migration are born fenced.
+        "AssignProductIdentifierCommand", "RetireProductIdentifierCommand", "WithdrawProductIdentifierCommand",
+        "MigrateFinishedGoodGtinsCommand"
     ];
 
     [Fact]
-    public void Mutation_inventory_is_exactly_the_frozen_26_commands_and_has_no_unclassified_twenty_seventh_writer()
+    public void Mutation_inventory_is_exactly_the_frozen_30_commands_and_has_no_unclassified_thirty_first_writer()
     {
         var marker = typeof(IProductLegalEntityScopeInventoryMutation);
         var applicationTypes = marker.Assembly.GetTypes();
@@ -63,9 +66,9 @@ public sealed class ProductLegalEntityScopeWriteAdmissionContractTests
 
         Assert.True(unclassified.Length == 0,
             "Unclassified product inventory command(s): " + string.Join(", ", unclassified));
-        Assert.Equal(26, actual.Length);
+        Assert.Equal(30, actual.Length);
         Assert.Equal(ExactMutationCommands.OrderBy(name => name, StringComparer.Ordinal), actual);
-        Assert.Equal(26, ExactMutationCommands.Distinct(StringComparer.Ordinal).Count());
+        Assert.Equal(30, ExactMutationCommands.Distinct(StringComparer.Ordinal).Count());
     }
 
     private static bool IsProductCommandNamespace(string ns) =>

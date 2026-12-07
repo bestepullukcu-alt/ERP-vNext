@@ -2,6 +2,7 @@ using Diten.MdmService.Application.Common;
 using Diten.MdmService.Application.Contracts;
 using Diten.MdmService.Application.Features.ProductItemSkuMaster.Handlers.QueryHandlers;
 using Diten.MdmService.Application.Features.ProductLegalEntityScopes;
+using Diten.MdmService.Domain.Entities;
 using Diten.MdmService.Domain.Enums;
 using Diten.MdmService.Domain.Repositories;
 using Diten.MdmService.Domain.ValueObjects;
@@ -28,7 +29,10 @@ public sealed class CancelFinishedGoodDraftHandler(
     IProductLegalEntityScopeRolloutStateRepository rolloutStates,
     IProductLegalEntityScopePolicyRepository scopePolicies,
     ProductLegalEntityScopeCandidateFacade scopeCandidates,
-    TimeProvider clock)
+    TimeProvider clock,
+    // MOD-0290-FU07 §15: the ledger rows the cancel withdraws, for the audit record. Optional so an older construction
+    // (tests) still builds; DI always gives it.
+    IProductIdentifierRepository? identifiers = null)
     : IRequestHandler<CancelFinishedGoodDraftCommand, Response<FinishedGoodDraftCancellationResult>>
 {
     public async Task<Response<FinishedGoodDraftCancellationResult>> Handle(
@@ -78,13 +82,21 @@ public sealed class CancelFinishedGoodDraftHandler(
             BaseVersion = command.ExpectedVersion,
             RequestedAtUtc = now
         };
+        // The Active rows the store's cancel transaction withdraws with the draft (pack §12), read just before it.
+        var withdrawing = identifiers is null ? []
+            : (await identifiers.GetOfTargetAsync(ProductIdentifierTargetKind.FinishedGood, finishedGood.Id, cancellationToken))
+                .Where(row => row.Status == ProductIdentifierStatus.Active).Select(row => row.Gtin).ToList();
         var written = await finishedGoods.CancelDraftAsync(
             finishedGood.Id, command.ExpectedVersion, cancellation, intent, cancellationToken);
+        if (written.Succeeded && !written.IsReplay)
+            command.AuditDetails.Set("withdrawnGtins", withdrawing);
         if (!written.Succeeded || written.FinishedGood is not { } result)
             return Fail(written.ErrorCode ?? "FINISHED_GOOD_DRAFT_CANCEL_FAILED", written.ErrorCode switch
             {
                 "FINISHED_GOOD_NOT_FOUND" => 404,
                 "AUDIT_INTENT_CAPACITY_REACHED" => 503,
+                // MOD-0290-FU07 K-15: the draft's ledger rows could not be withdrawn with it — nothing written.
+                ProductIdentifiers.ProductIdentifierCodes.StoreUnavailable => 503,
                 "FINISHED_GOOD_DRAFT_CANCEL_CONTRACT_INVALID" => 400,
                 _ => 409
             });

@@ -37,7 +37,9 @@
                 </div>
                 <div class="col-12">
                     <label for="returnShipmentId" class="form-label fw-medium">@Localizer["ShipmentId"] <span class="text-danger">*</span></label>
-                    @* MOD-0186 r10 §35.3: a search picker (number, customer, date) through api/eligible-shipments; no UUID text input. *@
+                    @* MOD-0186 r10 §35.3: a search picker through api/eligible-shipments; no UUID text input. A row shows number,
+                       customer and date; the search matches the shipment number or source document only. The help below says
+                       that; the eligibility rule is written once, in returnEligibilityNote (CT-T3). *@
                     <div class="diten-field">
                         <i class="bx bx-package diten-field-icon" aria-hidden="true"></i>
                         <select id="returnShipmentId" class="form-select" data-placeholder="@Localizer["ShipmentSelect"]" aria-describedby="returnShipmentIdHelp"></select>

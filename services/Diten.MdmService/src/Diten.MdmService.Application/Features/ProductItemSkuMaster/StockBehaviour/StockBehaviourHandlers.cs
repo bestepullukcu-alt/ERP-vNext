@@ -2,6 +2,7 @@ using Diten.MdmService.Application.Common;
 using Diten.MdmService.Application.Contracts;
 using Diten.MdmService.Application.Contracts.ReferenceData;
 using Diten.MdmService.Application.Features.ProductItemSkuMaster.Handlers.QueryHandlers;
+using Diten.MdmService.Application.Features.ProductItemSkuMaster.ProductIdentifiers;
 using Diten.MdmService.Application.Features.ProductLegalEntityScopes;
 using Diten.MdmService.Domain.Entities;
 using Diten.MdmService.Domain.Enums;
@@ -80,6 +81,9 @@ public sealed class StockBehaviourContext(
     {
         if (written.Succeeded)
             return Response<StockBehaviourResult>.Success(new(recordId, written.Version!.Value, true, written.IsReplay), 200);
+        // MOD-0290-FU07 K-15: the GTIN write's ledger is not ready (or its transaction could not run) — nothing written.
+        if (written.ErrorCode == ProductIdentifierCodes.StoreUnavailable)
+            return Fail(ProductIdentifierCodes.StoreUnavailable, 503);
         var (status, code) = StockBehaviourPlan.StoreFailure(written.ErrorCode);
         return Fail(code, status);
     }
@@ -418,9 +422,18 @@ public sealed class AssignFinishedGoodGtinHandler(
         // R4: named before the write; the unique partial index refuses the race between two Finished Goods.
         if (await store.GtinHeldByAnotherAsync(command.Gtin, finishedGood.Id, cancellationToken))
             return StockBehaviourContext.Fail(StockBehaviourStoreCodes.GtinConflict, 409);
-        return StockBehaviourContext.Done(finishedGood.Id, await store.WriteFinishedGoodAsync(
+        var written = await store.WriteFinishedGoodAsync(
             context.Write(finishedGood.Id, command.ExpectedVersion, finishedGood.LifecycleStatus, plan,
                 command.OperationId, fingerprint, marksGtin: true),
-            cancellationToken));
+            cancellationToken);
+        if (written.Succeeded && !written.IsReplay)
+        {
+            // MOD-0290-FU07 §15: finished-good.gtin-assigned as before, plus the previous GTIN the ledger withdrew (A → B).
+            command.AuditDetails.Set(ProductIdentifierAudit.EventKey, "finished-good.gtin-assigned");
+            command.AuditDetails.Change("gtin", finishedGood.Gtin, command.Gtin);
+            if (finishedGood.Gtin is { } previous && previous != command.Gtin)
+                command.AuditDetails.Set("withdrawnGtin", previous);
+        }
+        return StockBehaviourContext.Done(finishedGood.Id, written);
     }
 }

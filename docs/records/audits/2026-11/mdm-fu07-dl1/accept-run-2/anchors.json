@@ -1,0 +1,351 @@
+{
+ "plan": "docs/records/audits/2026-11/mdm-fu07-dl1/sabotage-plan.json",
+ "plan_sha256": "d072672df8c94789a9978dc7b6c25bea8036b0ef728b3ed9bcfcb7a727158761",
+ "ölçülen": 14,
+ "tamam": true,
+ "sabotajlar": [
+  {
+   "sabotaj": "S1",
+   "kule_tanımı": "(1) tekil dizinden `Retired`'ı çıkar → AC-2 (kısmi süzgeç yalnız Active)",
+   "işçi_notu": "The (TenantId, Gtin) unique index covers Active rows only, so a Retired row no longer holds its GTIN in the index.",
+   "projeler": [
+    "api"
+   ],
+   "beklenen": [
+    "ProductIdentifierHttpTests.The_gtin_index_keeps_retired_rows_so_a_direct_second_insert_is_refused"
+   ],
+   "çapa": "tam bir kez",
+   "düzenlemeler": [
+    {
+     "dosya": "services/Diten.MdmService/src/Diten.MdmService.Persistence/Repositories/ProductIdentifierRepository.cs",
+     "çapa_satırı": 40,
+     "çapa": "    private static readonly ProductIdentifierStatus[] GtinIndexStatuses =\n        [ProductIdentifierStatus.Active, ProductIdentifierStatus.Retired];",
+     "değişiklik": {
+      "eski": "[ProductIdentifierStatus.Active, ProductIdentifierStatus.Retired]",
+      "yeni": "[ProductIdentifierStatus.Active]"
+     }
+    }
+   ]
+  },
+  {
+   "sabotaj": "S2",
+   "kule_tanımı": "(2) kiracı süzgecini kaldır → AC-3 (defter deposunun bir okumasında TenantId koşulu)",
+   "işçi_notu": "The ledger's GTIN read (holder of a GTIN) loses its TenantId condition and sees every tenant's rows.",
+   "projeler": [
+    "api"
+   ],
+   "beklenen": [
+    "ProductIdentifierHttpTests.Another_tenants_identifier_target_and_gtin_are_404_and_its_gtin_does_not_block"
+   ],
+   "çapa": "tam bir kez",
+   "düzenlemeler": [
+    {
+     "dosya": "services/Diten.MdmService/src/Diten.MdmService.Persistence/Repositories/ProductIdentifierRepository.cs",
+     "çapa_satırı": 146,
+     "çapa": "    internal Task<ProductIdentifier?> HolderAsync(IClientSessionHandle? session, string gtin14, CancellationToken cancellationToken) =>\n        Find(session, F.Eq(x => x.TenantId, _tenantId) & F.Eq(x => x.IsDeleted, false) & F.Eq(x => x.Gtin, gtin14))",
+     "değişiklik": {
+      "eski": "F.Eq(x => x.TenantId, _tenantId) & F.Eq(x => x.IsDeleted, false) & F.Eq(x => x.Gtin, gtin14)",
+      "yeni": "F.Eq(x => x.IsDeleted, false) & F.Eq(x => x.Gtin, gtin14)"
+     }
+    }
+   ]
+  },
+  {
+   "sabotaj": "S3",
+   "kule_tanımı": "(3) atama işleyicisinden kapsam korumasını kaldır → AC-15",
+   "işçi_notu": "The assignment handler's legal-entity scope check of the Finished Good / LSKU target is removed.",
+   "projeler": [
+    "api"
+   ],
+   "beklenen": [
+    "ProductIdentifierHttpTests.Out_of_scope_finished_good_and_lsku_targets_are_404_on_every_door_and_absent_from_the_list"
+   ],
+   "çapa": "tam bir kez",
+   "düzenlemeler": [
+    {
+     "dosya": "services/Diten.MdmService/src/Diten.MdmService.Application/Features/ProductItemSkuMaster/ProductIdentifiers/Handlers/CommandHandlers/AssignProductIdentifierHandler.cs",
+     "çapa_satırı": 57,
+     "çapa": "        // K-14: a Finished Good / LSKU outside the caller's legal-entity scope is not found.\n        if (!await targets.InScopeAsync(scope, target, cancellationToken))\n            return Fail(ProductIdentifierCodes.TargetNotFound, 404);",
+     "değişiklik": {
+      "eski": "        if (!await targets.InScopeAsync(scope, target, cancellationToken))\n            return Fail(ProductIdentifierCodes.TargetNotFound, 404);",
+      "yeni": "        // sabotage S3: the scope check of the target is removed"
+     }
+    }
+   ]
+  },
+  {
+   "sabotaj": "S4",
+   "kule_tanımı": "(4) tamamlamayı kaldır → AC-1",
+   "işçi_notu": "An 8 / 12 / 13-digit GTIN is no longer left-padded to GTIN-14 (it then fails the 14-digit check).",
+   "projeler": [
+    "app",
+    "api"
+   ],
+   "beklenen": [
+    "Gs1RulesTests.Eight_twelve_and_thirteen_digit_gtins_are_left_padded_to_fourteen",
+    "ProductIdentifierHttpTests.Each_level_assignment_is_201_and_stores_the_padded_gtin14"
+   ],
+   "çapa": "tam bir kez",
+   "düzenlemeler": [
+    {
+     "dosya": "services/Diten.MdmService/src/Diten.MdmService.Domain/ValueObjects/Gs1Rules.cs",
+     "çapa_satırı": 20,
+     "çapa": "        if (input is null || input.Length is not (8 or 12 or 13 or 14) || !input.All(char.IsAsciiDigit)) return null;\n        var gtin = input.PadLeft(GtinLength, '0');",
+     "değişiklik": {
+      "eski": "var gtin = input.PadLeft(GtinLength, '0');",
+      "yeni": "var gtin = input;"
+     }
+    }
+   ]
+  },
+  {
+   "sabotaj": "S5",
+   "kule_tanımı": "(5) FG ucunda defter denetimini kaldır → AC-6 koli satırı — en küçük gerçekleşme (B4): defter ön denetimi VE defter dizin çakışmasının FG_GTIN_CONFLICT'e eşlenmesi birlikte kaldırılır",
+   "işçi_notu": "The Finished Good door's ledger check is removed: no ledger holder is looked up (pre-check and in-transaction) and a refused ledger insert is no longer answered FG_GTIN_CONFLICT.",
+   "projeler": [
+    "app"
+   ],
+   "beklenen": [
+    "StockBehaviourMongoTests.A_gtin_held_on_a_case_level_row_is_refused_with_fg_gtin_conflict"
+   ],
+   "çapa": "tam bir kez",
+   "düzenlemeler": [
+    {
+     "dosya": "services/Diten.MdmService/src/Diten.MdmService.Persistence/Repositories/ProductStockBehaviourRepository.cs",
+     "çapa_satırı": 286,
+     "çapa": "    private async Task<ProductIdentifier?> LedgerHolderAsync(IClientSessionHandle? session, string gtin, Guid finishedGoodId,\n        CancellationToken cancellationToken)\n    {\n        var holder = await _ledger.HolderAsync(session, gtin, cancellationToken);",
+     "değişiklik": {
+      "eski": "var holder = await _ledger.HolderAsync(session, gtin, cancellationToken);",
+      "yeni": "ProductIdentifier? holder = null;"
+     }
+    },
+    {
+     "dosya": "services/Diten.MdmService/src/Diten.MdmService.Persistence/Repositories/ProductStockBehaviourRepository.cs",
+     "çapa_satırı": 264,
+     "çapa": "                if (!await _ledger.TryInsertAsync(session, row, cancellationToken))\n                    return (false, StockBehaviourWriteResult.Fail(StockBehaviourStoreCodes.GtinConflict));",
+     "değişiklik": {
+      "eski": "                if (!await _ledger.TryInsertAsync(session, row, cancellationToken))\n                    return (false, StockBehaviourWriteResult.Fail(StockBehaviourStoreCodes.GtinConflict));",
+      "yeni": "                await _ledger.TryInsertAsync(session, row, cancellationToken);"
+     }
+    }
+   ]
+  },
+  {
+   "sabotaj": "S6",
+   "kule_tanımı": "(6) FG ucunda emekli GTIN'i serbest say → AC-6 emekli satırı — en küçük gerçekleşme (B4, B9): GTIN'i tutan satırın hedefi emekli FG ise (targetLifecycleStatus Retired; satırın Status'u ne olursa olsun) satır aynı işlemde geri çekilir ve atamaya izin verilir",
+   "işçi_notu": "A ledger row whose target is a retired Finished Good counts as free at the Finished Good door: it is withdrawn in the same transaction and the assignment goes on.",
+   "projeler": [
+    "app"
+   ],
+   "beklenen": [
+    "StockBehaviourMongoTests.A_gtin_held_by_another_live_finished_good_is_refused_and_a_retired_ones_is_free"
+   ],
+   "çapa": "tam bir kez",
+   "düzenlemeler": [
+    {
+     "dosya": "services/Diten.MdmService/src/Diten.MdmService.Persistence/Repositories/ProductStockBehaviourRepository.cs",
+     "çapa_satırı": 286,
+     "çapa": "    private async Task<ProductIdentifier?> LedgerHolderAsync(IClientSessionHandle? session, string gtin, Guid finishedGoodId,\n        CancellationToken cancellationToken)\n    {\n        var holder = await _ledger.HolderAsync(session, gtin, cancellationToken);",
+     "değişiklik": {
+      "eski": "var holder = await _ledger.HolderAsync(session, gtin, cancellationToken);",
+      "yeni": "var holder = await _ledger.HolderAsync(session, gtin, cancellationToken);\n        if (holder is { TargetKind: ProductIdentifierTargetKind.FinishedGood }\n            && (await _finishedGoods.Find(Target<FinishedGood>(holder.TargetId)).FirstOrDefaultAsync(cancellationToken))?.LifecycleStatus\n            == ProductIdentityLifecycleStatus.Retired)\n        {\n            if (session is not null)\n                await _ledger.WithdrawInAsync(session, holder, \"TARGET_RETIRED\", Guid.Empty, DateTimeOffset.UtcNow, cancellationToken);\n            return null;\n        }"
+     }
+    }
+   ]
+  },
+  {
+   "sabotaj": "S7",
+   "kule_tanımı": "(7) FG ucunda işlemi iki ayrı yazıma böl → AC-6 atomiklik",
+   "işçi_notu": "The Finished Good door's ledger insert is written outside the transaction (two separate writes).",
+   "projeler": [
+    "app"
+   ],
+   "beklenen": [
+    "FinishedGoodGtinRegistryTransactionTests.A_failure_inside_the_finished_good_gtin_transaction_changes_neither_collection"
+   ],
+   "çapa": "tam bir kez",
+   "düzenlemeler": [
+    {
+     "dosya": "services/Diten.MdmService/src/Diten.MdmService.Persistence/Repositories/ProductStockBehaviourRepository.cs",
+     "çapa_satırı": 264,
+     "çapa": "                if (!await _ledger.TryInsertAsync(session, row, cancellationToken))\n                    return (false, StockBehaviourWriteResult.Fail(StockBehaviourStoreCodes.GtinConflict));",
+     "değişiklik": {
+      "eski": "_ledger.TryInsertAsync(session, row, cancellationToken)",
+      "yeni": "_ledger.TryInsertAsync(null, row, cancellationToken)"
+     }
+    }
+   ]
+  },
+  {
+   "sabotaj": "S8",
+   "kule_tanımı": "(8) göçte \"en son emekli\" seçimini kaldır → AC-7",
+   "işçi_notu": "With only retired holders the migration takes the first one found instead of the one retired most recently.",
+   "projeler": [
+    "app"
+   ],
+   "beklenen": [
+    "ProductIdentifierMigrationTests.With_only_retired_holders_the_most_recently_retired_finished_good_gets_a_retired_row"
+   ],
+   "çapa": "tam bir kez",
+   "düzenlemeler": [
+    {
+     "dosya": "services/Diten.MdmService/src/Diten.MdmService.Application/Features/ProductItemSkuMaster/ProductIdentifiers/Handlers/CommandHandlers/MigrateFinishedGoodGtinsHandler.cs",
+     "çapa_satırı": 90,
+     "çapa": "            // K-11: the Finished Good retired most recently — its retirement is its last write.\n            chosen = retired.OrderByDescending(RetiredAt).ThenBy(finishedGood => finishedGood.Id).FirstOrDefault();",
+     "değişiklik": {
+      "eski": "retired.OrderByDescending(RetiredAt).ThenBy(finishedGood => finishedGood.Id).FirstOrDefault()",
+      "yeni": "retired.FirstOrDefault()"
+     }
+    }
+   ]
+  },
+  {
+   "sabotaj": "S9",
+   "kule_tanımı": "(9) LSKU `gtin`'ini defterden doldur → AC-8",
+   "işçi_notu": "The LSKU SkuRef's v1.0 gtin is filled from the ledger's first identifier.",
+   "projeler": [
+    "api"
+   ],
+   "beklenen": [
+    "ProductMasterIdentifierContractTests.Lsku_gtin_stays_null_while_its_gtin_is_in_identifiers"
+   ],
+   "çapa": "tam bir kez",
+   "düzenlemeler": [
+    {
+     "dosya": "services/Diten.MdmService/src/Diten.MdmService.Application/Features/ProductMaster/ProductMasterContract.cs",
+     "çapa_satırı": 313,
+     "çapa": "        if (shown.Count == 0) return skuRef;",
+     "değişiklik": {
+      "eski": "        if (shown.Count == 0) return skuRef;",
+      "yeni": "        if (shown.Count == 0) return skuRef;\n        if ((string?)skuRef[\"skuLevel\"] == LevelLsku) skuRef[\"gtin\"] = shown[0].Gtin;"
+     }
+    }
+   ]
+  },
+  {
+   "sabotaj": "S10",
+   "kule_tanımı": "(10) FG taslak iptalinde yalnız satış kutusu satırını geri çek → AC-17",
+   "işçi_notu": "The Finished Good draft cancel withdraws only the sales-box row, not the case and pallet rows.",
+   "projeler": [
+    "app"
+   ],
+   "beklenen": [
+    "FinishedGoodGtinRegistryTransactionTests.Cancelling_a_finished_good_draft_withdraws_its_sales_box_case_and_pallet_rows"
+   ],
+   "çapa": "tam bir kez",
+   "düzenlemeler": [
+    {
+     "dosya": "services/Diten.MdmService/src/Diten.MdmService.Persistence/Repositories/FinishedGoodRepository.cs",
+     "çapa_satırı": 597,
+     "çapa": "                var rows = await _ledger.ActiveRowsOfTargetAsync(session, ProductIdentifierTargetKind.FinishedGood, id,\n                    cancellationToken);\n                foreach (var row in rows)",
+     "değişiklik": {
+      "eski": "foreach (var row in rows)",
+      "yeni": "foreach (var row in rows.Where(r => r.PackagingLevel == ProductIdentifierPackagingLevel.SalesBox))"
+     }
+    }
+   ]
+  },
+  {
+   "sabotaj": "S11",
+   "kule_tanımı": "(11) önek denetiminde emekli önekleri say → AC-18",
+   "işçi_notu": "The Own prefix rule counts retired prefixes too.",
+   "projeler": [
+    "api"
+   ],
+   "beklenen": [
+    "ProductIdentifierHttpTests.Own_assignment_under_a_retired_prefix_is_422_gtin_prefix_mismatch"
+   ],
+   "çapa": "tam bir kez",
+   "düzenlemeler": [
+    {
+     "dosya": "services/Diten.MdmService/src/Diten.MdmService.Application/Features/ProductItemSkuMaster/ProductIdentifiers/Handlers/CommandHandlers/AssignProductIdentifierHandler.cs",
+     "çapa_satırı": 68,
+     "çapa": "            var active = known.Where(prefix => prefix.Status == Gs1CompanyPrefixStatus.Active).ToList();",
+     "değişiklik": {
+      "eski": "known.Where(prefix => prefix.Status == Gs1CompanyPrefixStatus.Active).ToList()",
+      "yeni": "known.ToList()"
+     }
+    }
+   ]
+  },
+  {
+   "sabotaj": "S12",
+   "kule_tanımı": "(12) defter deposunda dizin hazırlık denetimini kaldır → AC-20",
+   "işçi_notu": "The ledger always reports itself ready: its writes no longer wait for the (TenantId, Gtin) index.",
+   "projeler": [
+    "app"
+   ],
+   "beklenen": [
+    "ProductIdentifierIndexReadinessTests.Without_the_gtin_index_ledger_writes_are_503_and_change_nothing_then_succeed_once_it_is_ready"
+   ],
+   "çapa": "tam bir kez",
+   "düzenlemeler": [
+    {
+     "dosya": "services/Diten.MdmService/src/Diten.MdmService.Persistence/Repositories/ProductIdentifierRepository.cs",
+     "çapa_satırı": 82,
+     "çapa": "    public bool Ready => _ready;",
+     "değişiklik": {
+      "eski": "public bool Ready => _ready;",
+      "yeni": "public bool Ready => true;"
+     }
+    }
+   ]
+  },
+  {
+   "sabotaj": "S13",
+   "kule_tanımı": "(13) göçte satırı MediatR'sız doğrudan yaz → AC-9 (`AuditTrailStandardTests` / `ProductIdentifierAuditTests`)",
+   "işçi_notu": "The migration runner writes the ledger row itself, without MediatR (no command, no audit record).",
+   "projeler": [
+    "api"
+   ],
+   "beklenen": [
+    "ProductIdentifierAuditTests.The_migration_runner_sends_the_command_through_mediatr_and_each_row_is_audited_with_the_system_actor"
+   ],
+   "çapa": "tam bir kez",
+   "düzenlemeler": [
+    {
+     "dosya": "services/Diten.MdmService/src/Diten.MdmService.Api/Services/ProductIdentifiers/ProductIdentifierMigrationRunner.cs",
+     "çapa_satırı": 76,
+     "çapa": "                        var answer = await sender.Send(new MigrateFinishedGoodGtinsCommand(tenantId, gtin), cancellationToken);",
+     "değişiklik": {
+      "eski": "var answer = await sender.Send(new MigrateFinishedGoodGtinsCommand(tenantId, gtin), cancellationToken);",
+      "yeni": "var holder = (await store.GetFinishedGoodHoldersAsync(gtin, cancellationToken))[0];\n                        await store.InsertAsync(new ProductIdentifier\n                        {\n                            Gtin = gtin, PackagingLevel = ProductIdentifierPackagingLevel.SalesBox,\n                            TargetKind = ProductIdentifierTargetKind.FinishedGood, TargetId = holder.Id,\n                            TargetCode = holder.CanonicalCode, Origin = ProductIdentifierOrigin.External,\n                            Status = holder.LifecycleStatus == Diten.MdmService.Domain.Enums.ProductIdentityLifecycleStatus.Retired\n                                ? ProductIdentifierStatus.Retired : ProductIdentifierStatus.Active,\n                            AssignedAt = DateTimeOffset.UtcNow\n                        }, cancellationToken);\n                        var answer = Diten.Shared.Core.Response<ProductIdentifierMigrationResult>.Success(\n                            new(null, holder.Id, null, []), 200);"
+     }
+    }
+   ]
+  },
+  {
+   "sabotaj": "S14",
+   "kule_tanımı": "(14) LSKU iptalinde geri çekmeyi işleyiciye, işlem dışına taşı → AC-17 atomiklik — en küçük gerçekleşme (B4): geri çekme LskuRepository.CancelDraftAsync işleminden çıkarılır ve CancelLskuDraftHandler'da depo çağrısından ÖNCE, ayrı yazımla yapılır",
+   "işçi_notu": "The LSKU draft cancel's withdrawal leaves the store's transaction and is written by the handler, as a separate write, before the store call.",
+   "projeler": [
+    "app"
+   ],
+   "beklenen": [
+    "FinishedGoodGtinRegistryTransactionTests.A_failure_inside_the_lsku_draft_cancel_transaction_changes_neither_the_lsku_nor_its_row"
+   ],
+   "çapa": "tam bir kez",
+   "düzenlemeler": [
+    {
+     "dosya": "services/Diten.MdmService/src/Diten.MdmService.Persistence/Repositories/LskuRepository.cs",
+     "çapa_satırı": 554,
+     "çapa": "            var rows = await _ledger.ActiveRowsOfTargetAsync(session, ProductIdentifierTargetKind.Lsku, id, cancellationToken);\n            foreach (var row in rows)\n                await _ledger.WithdrawInAsync(session, row, ProductIdentifierCodes.WithdrawnLskuDraftCancelled,\n                    auditIntent.IntentId, timestamp, cancellationToken);",
+     "değişiklik": {
+      "eski": "            var rows = await _ledger.ActiveRowsOfTargetAsync(session, ProductIdentifierTargetKind.Lsku, id, cancellationToken);\n            foreach (var row in rows)\n                await _ledger.WithdrawInAsync(session, row, ProductIdentifierCodes.WithdrawnLskuDraftCancelled,\n                    auditIntent.IntentId, timestamp, cancellationToken);",
+      "yeni": "            // sabotage S14: the withdrawal is the handler's, outside this transaction"
+     }
+    },
+    {
+     "dosya": "services/Diten.MdmService/src/Diten.MdmService.Application/Features/ProductItemSkuMaster/Lifecycle/Handlers/CommandHandlers/CancelLskuDraftHandler.cs",
+     "çapa_satırı": 121,
+     "çapa": "        var cancelled = await lskus.CancelDraftAsync(lsku.Id, expectedVersion, audit, cancellationToken);",
+     "değişiklik": {
+      "eski": "var cancelled = await lskus.CancelDraftAsync(lsku.Id, expectedVersion, audit, cancellationToken);",
+      "yeni": "if (identifiers is not null)\n            foreach (var row in (await identifiers.GetOfTargetAsync(\n                             Diten.MdmService.Domain.Entities.ProductIdentifierTargetKind.Lsku, lsku.Id, cancellationToken))\n                         .Where(r => r.Status == Diten.MdmService.Domain.Entities.ProductIdentifierStatus.Active))\n                await identifiers.WithdrawAsync(row.Id, row.Version, \"LSKU_DRAFT_CANCELLED\",\n                    new Diten.MdmService.Domain.Entities.ProductIdentifierCommandMark(command.OperationId, \"s14\", row.Version + 1),\n                    DateTimeOffset.UtcNow, cancellationToken);\n        var cancelled = await lskus.CancelDraftAsync(lsku.Id, expectedVersion, audit, cancellationToken);"
+     }
+    }
+   ]
+  }
+ ],
+ "sınır": "Düzenlemenin kule tanımını gerçekleştirdiğini betik ölçmez; bağımsız inceleme kule_tanımı ile düzenlemeler'i yan yana okur."
+}

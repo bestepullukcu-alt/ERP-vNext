@@ -154,7 +154,6 @@
         'ErrReturnUomMismatch',
         'ErrDuplicateReturnLine',
         'ErrShipmentNotReturnable',
-        'ErrCorrelationRootMismatch',
         'ErrIdempotencyKeyReused',
         'ErrReturnSourceChanged',
         'ErrReturnShipmentRootInvalid',

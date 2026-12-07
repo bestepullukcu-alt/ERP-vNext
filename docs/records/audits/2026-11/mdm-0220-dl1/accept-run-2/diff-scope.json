@@ -1,0 +1,324 @@
+{
+ "head": "03ee0bc12a2795c6087530ccb4df1ce10a1b8866",
+ "taban_argümanı": "42f0f29bad4aeeabdc12dcce01a81b47df7205ee",
+ "taban": "42f0f29bad4aeeabdc12dcce01a81b47df7205ee",
+ "taban_kuralı": "--base = talimatın <BASE>'i (= <EXPECTED_HEAD>^1, bu betiği taşıyan kule commit'i); HEAD'in atası, HEAD'den farklı; taban..HEAD'de tam bir birleştirme, ebeveynleri (taban, WORKER_START)",
+ "taban_ata": true,
+ "birleştirmeler": {
+  "f460a961e33e76743e67a7f3723049a4d0070990": [
+   "42f0f29bad4aeeabdc12dcce01a81b47df7205ee",
+   "44bcf9038949952146087f5bacf753bdf49b7e10"
+  ]
+ },
+ "başlangıç_birleştirmesi": {
+  "işçi_başlangıcı": "44bcf9038949952146087f5bacf753bdf49b7e10",
+  "geçti": true
+ },
+ "commitler": [
+  "03ee0bc12a2795c6087530ccb4df1ce10a1b8866 feat(mdm): legal entity approval backfill readiness gate — start never stops, legal entity surface answers 503 until the backfill completes, retry with logs and counters (MOD-0220 §22.3.1 G, MDM-0220-DL1)",
+  "f460a961e33e76743e67a7f3723049a4d0070990 Merge tower base 42f0f29ba into feature/mdm/mdm-0220-dl1-r2 (MDM-0220-DL1 code round 2 start; tower first parent for the ledgers' append-only rule; owner: 'Taşı')",
+  "44bcf9038949952146087f5bacf753bdf49b7e10 docs(mdm): MDM-0220-DL1 full-suite-1 (red: 37 missing Platform Release bin, 2 Bl598 timeouts) — measurement, not acceptance",
+  "a9735d9dfc29d0ff4b47db7c8f0b0853af72c603 docs(mdm): MDM-0220-DL1 accept-run-1 — single-run acceptance evidence",
+  "bc14d68aa41c6973a3225b92535a413c334c267a feat(mdm): legal entity lookup carries approvalStatus, create writes APPROVED, one-time legacy approval backfill and count script (MOD-0220 §22, MDM-0220-DL1)"
+ ],
+ "değişen_yollar": {
+  "docs/records/audits/2026-11/mdm-0220-dl1/accept-run-1/ac-t4-smoke-summary.json": "A",
+  "docs/records/audits/2026-11/mdm-0220-dl1/accept-run-1/ac-t5-grep.txt": "A",
+  "docs/records/audits/2026-11/mdm-0220-dl1/accept-run-1/ac-t5-summary.json": "A",
+  "docs/records/audits/2026-11/mdm-0220-dl1/accept-run-1/anchors.json": "A",
+  "docs/records/audits/2026-11/mdm-0220-dl1/accept-run-1/build-api.log": "A",
+  "docs/records/audits/2026-11/mdm-0220-dl1/accept-run-1/diff-scope.json": "A",
+  "docs/records/audits/2026-11/mdm-0220-dl1/accept-run-1/known-failures-api.txt": "A",
+  "docs/records/audits/2026-11/mdm-0220-dl1/accept-run-1/known-failures-app.txt": "A",
+  "docs/records/audits/2026-11/mdm-0220-dl1/accept-run-1/known-failures-arch.txt": "A",
+  "docs/records/audits/2026-11/mdm-0220-dl1/accept-run-1/mongod-after.txt": "A",
+  "docs/records/audits/2026-11/mdm-0220-dl1/accept-run-1/mongod-before.txt": "A",
+  "docs/records/audits/2026-11/mdm-0220-dl1/accept-run-1/run-record-v1.json": "A",
+  "docs/records/audits/2026-11/mdm-0220-dl1/accept-run-1/sabotage-S1a-api.log": "A",
+  "docs/records/audits/2026-11/mdm-0220-dl1/accept-run-1/sabotage-S1a-api.trx": "A",
+  "docs/records/audits/2026-11/mdm-0220-dl1/accept-run-1/sabotage-S1a-app.log": "A",
+  "docs/records/audits/2026-11/mdm-0220-dl1/accept-run-1/sabotage-S1a-app.trx": "A",
+  "docs/records/audits/2026-11/mdm-0220-dl1/accept-run-1/sabotage-S1b-api.log": "A",
+  "docs/records/audits/2026-11/mdm-0220-dl1/accept-run-1/sabotage-S1b-api.trx": "A",
+  "docs/records/audits/2026-11/mdm-0220-dl1/accept-run-1/sabotage-S1b-app.log": "A",
+  "docs/records/audits/2026-11/mdm-0220-dl1/accept-run-1/sabotage-S1b-app.trx": "A",
+  "docs/records/audits/2026-11/mdm-0220-dl1/accept-run-1/sabotage-S2-api.log": "A",
+  "docs/records/audits/2026-11/mdm-0220-dl1/accept-run-1/sabotage-S2-api.trx": "A",
+  "docs/records/audits/2026-11/mdm-0220-dl1/accept-run-1/sabotage-S3-api.log": "A",
+  "docs/records/audits/2026-11/mdm-0220-dl1/accept-run-1/sabotage-S3-api.trx": "A",
+  "docs/records/audits/2026-11/mdm-0220-dl1/accept-run-1/sabotage-S3-app.log": "A",
+  "docs/records/audits/2026-11/mdm-0220-dl1/accept-run-1/sabotage-S3-app.trx": "A",
+  "docs/records/audits/2026-11/mdm-0220-dl1/accept-run-1/sabotage-S4-api.log": "A",
+  "docs/records/audits/2026-11/mdm-0220-dl1/accept-run-1/sabotage-S4-api.trx": "A",
+  "docs/records/audits/2026-11/mdm-0220-dl1/accept-run-1/sabotage-S4-app.log": "A",
+  "docs/records/audits/2026-11/mdm-0220-dl1/accept-run-1/sabotage-S4-app.trx": "A",
+  "docs/records/audits/2026-11/mdm-0220-dl1/accept-run-1/sabotage-S5-api.log": "A",
+  "docs/records/audits/2026-11/mdm-0220-dl1/accept-run-1/sabotage-S5-api.trx": "A",
+  "docs/records/audits/2026-11/mdm-0220-dl1/accept-run-1/sabotage-S6-api.log": "A",
+  "docs/records/audits/2026-11/mdm-0220-dl1/accept-run-1/sabotage-S6-api.trx": "A",
+  "docs/records/audits/2026-11/mdm-0220-dl1/accept-run-1/sabotage-T11a-app.log": "A",
+  "docs/records/audits/2026-11/mdm-0220-dl1/accept-run-1/sabotage-T11a-app.trx": "A",
+  "docs/records/audits/2026-11/mdm-0220-dl1/accept-run-1/sabotage-T11b-app.log": "A",
+  "docs/records/audits/2026-11/mdm-0220-dl1/accept-run-1/sabotage-T11b-app.trx": "A",
+  "docs/records/audits/2026-11/mdm-0220-dl1/accept-run-1/sabotage-T12-api.log": "A",
+  "docs/records/audits/2026-11/mdm-0220-dl1/accept-run-1/sabotage-T12-api.trx": "A",
+  "docs/records/audits/2026-11/mdm-0220-dl1/accept-run-1/sabotage-T12-app.log": "A",
+  "docs/records/audits/2026-11/mdm-0220-dl1/accept-run-1/sabotage-T12-app.trx": "A",
+  "docs/records/audits/2026-11/mdm-0220-dl1/accept-run-1/sabotage-T13a-app.log": "A",
+  "docs/records/audits/2026-11/mdm-0220-dl1/accept-run-1/sabotage-T13a-app.trx": "A",
+  "docs/records/audits/2026-11/mdm-0220-dl1/accept-run-1/sabotage-T13b-app.log": "A",
+  "docs/records/audits/2026-11/mdm-0220-dl1/accept-run-1/sabotage-T13b-app.trx": "A",
+  "docs/records/audits/2026-11/mdm-0220-dl1/accept-run-1/sabotage-T6a-app.log": "A",
+  "docs/records/audits/2026-11/mdm-0220-dl1/accept-run-1/sabotage-T6a-app.trx": "A",
+  "docs/records/audits/2026-11/mdm-0220-dl1/accept-run-1/sabotage-T6b-app.log": "A",
+  "docs/records/audits/2026-11/mdm-0220-dl1/accept-run-1/sabotage-T6b-app.trx": "A",
+  "docs/records/audits/2026-11/mdm-0220-dl1/accept-run-1/sabotage-T6c-app.log": "A",
+  "docs/records/audits/2026-11/mdm-0220-dl1/accept-run-1/sabotage-T6c-app.trx": "A",
+  "docs/records/audits/2026-11/mdm-0220-dl1/accept-run-1/sabotage-T6d-app.log": "A",
+  "docs/records/audits/2026-11/mdm-0220-dl1/accept-run-1/sabotage-T6d-app.trx": "A",
+  "docs/records/audits/2026-11/mdm-0220-dl1/accept-run-1/sabotage-T6e-app.log": "A",
+  "docs/records/audits/2026-11/mdm-0220-dl1/accept-run-1/sabotage-T6e-app.trx": "A",
+  "docs/records/audits/2026-11/mdm-0220-dl1/accept-run-1/sabotage-T6f-app.log": "A",
+  "docs/records/audits/2026-11/mdm-0220-dl1/accept-run-1/sabotage-T6f-app.trx": "A",
+  "docs/records/audits/2026-11/mdm-0220-dl1/accept-run-1/sabotage-T7a-api.log": "A",
+  "docs/records/audits/2026-11/mdm-0220-dl1/accept-run-1/sabotage-T7a-api.trx": "A",
+  "docs/records/audits/2026-11/mdm-0220-dl1/accept-run-1/sabotage-T7b-api.log": "A",
+  "docs/records/audits/2026-11/mdm-0220-dl1/accept-run-1/sabotage-T7b-api.trx": "A",
+  "docs/records/audits/2026-11/mdm-0220-dl1/accept-run-1/sabotage-T7b-app.log": "A",
+  "docs/records/audits/2026-11/mdm-0220-dl1/accept-run-1/sabotage-T7b-app.trx": "A",
+  "docs/records/audits/2026-11/mdm-0220-dl1/accept-run-1/sabotage-T8a-api.log": "A",
+  "docs/records/audits/2026-11/mdm-0220-dl1/accept-run-1/sabotage-T8a-api.trx": "A",
+  "docs/records/audits/2026-11/mdm-0220-dl1/accept-run-1/sabotage-T8b-api.log": "A",
+  "docs/records/audits/2026-11/mdm-0220-dl1/accept-run-1/sabotage-T8b-api.trx": "A",
+  "docs/records/audits/2026-11/mdm-0220-dl1/accept-run-1/sabotage-T9a-py.log": "A",
+  "docs/records/audits/2026-11/mdm-0220-dl1/accept-run-1/sabotage-T9b-py.log": "A",
+  "docs/records/audits/2026-11/mdm-0220-dl1/accept-run-1/sabotage-T9c-py.log": "A",
+  "docs/records/audits/2026-11/mdm-0220-dl1/accept-run-1/sabotage-summary.json": "A",
+  "docs/records/audits/2026-11/mdm-0220-dl1/accept-run-1/smoke-manufacturing.log": "A",
+  "docs/records/audits/2026-11/mdm-0220-dl1/accept-run-1/smoke-manufacturing.trx": "A",
+  "docs/records/audits/2026-11/mdm-0220-dl1/accept-run-1/smoke-planning.log": "A",
+  "docs/records/audits/2026-11/mdm-0220-dl1/accept-run-1/smoke-planning.trx": "A",
+  "docs/records/audits/2026-11/mdm-0220-dl1/accept-run-1/smoke-supplychain.log": "A",
+  "docs/records/audits/2026-11/mdm-0220-dl1/accept-run-1/smoke-supplychain.trx": "A",
+  "docs/records/audits/2026-11/mdm-0220-dl1/accept-run-1/smoke-web.log": "A",
+  "docs/records/audits/2026-11/mdm-0220-dl1/accept-run-1/smoke-web.trx": "A",
+  "docs/records/audits/2026-11/mdm-0220-dl1/accept-run-1/stderr.txt": "A",
+  "docs/records/audits/2026-11/mdm-0220-dl1/accept-run-1/stdout.txt": "A",
+  "docs/records/audits/2026-11/mdm-0220-dl1/accept-run-1/summary.json": "A",
+  "docs/records/audits/2026-11/mdm-0220-dl1/accept-run-1/tests-api.log": "A",
+  "docs/records/audits/2026-11/mdm-0220-dl1/accept-run-1/tests-api.trx": "A",
+  "docs/records/audits/2026-11/mdm-0220-dl1/accept-run-1/tests-app.log": "A",
+  "docs/records/audits/2026-11/mdm-0220-dl1/accept-run-1/tests-app.trx": "A",
+  "docs/records/audits/2026-11/mdm-0220-dl1/accept-run-1/tests-arch.log": "A",
+  "docs/records/audits/2026-11/mdm-0220-dl1/accept-run-1/tests-arch.trx": "A",
+  "docs/records/audits/2026-11/mdm-0220-dl1/accept-run-1/tests-final-api.log": "A",
+  "docs/records/audits/2026-11/mdm-0220-dl1/accept-run-1/tests-final-api.trx": "A",
+  "docs/records/audits/2026-11/mdm-0220-dl1/accept-run-1/tests-final-app.log": "A",
+  "docs/records/audits/2026-11/mdm-0220-dl1/accept-run-1/tests-final-app.trx": "A",
+  "docs/records/audits/2026-11/mdm-0220-dl1/accept-run-1/tests-final-arch.log": "A",
+  "docs/records/audits/2026-11/mdm-0220-dl1/accept-run-1/tests-final-arch.trx": "A",
+  "docs/records/audits/2026-11/mdm-0220-dl1/accept-run-1/tests-final-py.log": "A",
+  "docs/records/audits/2026-11/mdm-0220-dl1/accept-run-1/tests-final-summary.json": "A",
+  "docs/records/audits/2026-11/mdm-0220-dl1/accept-run-1/tests-py.log": "A",
+  "docs/records/audits/2026-11/mdm-0220-dl1/accept-run-1/tests-summary.json": "A",
+  "docs/records/audits/2026-11/mdm-0220-dl1/full-suite-1/exits.txt": "A",
+  "docs/records/audits/2026-11/mdm-0220-dl1/full-suite-1/full_suite.sh": "A",
+  "docs/records/audits/2026-11/mdm-0220-dl1/full-suite-1/mdm-api-full.log": "A",
+  "docs/records/audits/2026-11/mdm-0220-dl1/full-suite-1/mdm-api-full.trx": "A",
+  "docs/records/audits/2026-11/mdm-0220-dl1/full-suite-1/mdm-app-full.log": "A",
+  "docs/records/audits/2026-11/mdm-0220-dl1/full-suite-1/mdm-app-full.trx": "A",
+  "docs/records/audits/2026-11/mdm-0220-dl1/full-suite-1/mongod-after.txt": "A",
+  "docs/records/audits/2026-11/mdm-0220-dl1/full-suite-1/mongod-before.txt": "A",
+  "docs/records/audits/2026-11/mdm-0220-dl1/full-suite-1/run-record-v1.json": "A",
+  "docs/records/audits/2026-11/mdm-0220-dl1/full-suite-1/stderr.txt": "A",
+  "docs/records/audits/2026-11/mdm-0220-dl1/full-suite-1/stdout.txt": "A",
+  "docs/records/audits/2026-11/mdm-0220-dl1/full-suite-1/uptime.log": "A",
+  "scripts/data-load/mdm_legal_entity_approval_backfill_count.py": "A",
+  "scripts/tests/test_mdm_legal_entity_approval_backfill_count.py": "A",
+  "services/Diten.MdmService/src/Diten.MdmService.Api/Controllers/LegalEntitiesController.cs": "M",
+  "services/Diten.MdmService/src/Diten.MdmService.Api/Program.cs": "M",
+  "services/Diten.MdmService/src/Diten.MdmService.Api/Services/LegalEntities/LegalEntityApprovalBackfillGate.cs": "A",
+  "services/Diten.MdmService/src/Diten.MdmService.Api/Services/LegalEntities/LegalEntityApprovalBackfillGateFilter.cs": "A",
+  "services/Diten.MdmService/src/Diten.MdmService.Api/Services/LegalEntities/LegalEntityApprovalStatusBackfillRunner.cs": "A",
+  "services/Diten.MdmService/src/Diten.MdmService.Application/Features/LegalEntity/Commands/BackfillLegacyLegalEntityApprovalStatusCommand.cs": "A",
+  "services/Diten.MdmService/src/Diten.MdmService.Application/Features/LegalEntity/Handlers/CommandHandlers/BackfillLegacyLegalEntityApprovalStatusHandler.cs": "A",
+  "services/Diten.MdmService/src/Diten.MdmService.Application/Features/LegalEntity/LegalEntityModels.cs": "M",
+  "services/Diten.MdmService/src/Diten.MdmService.Domain/Repositories/ILegalEntityApprovalStatusBackfillStore.cs": "A",
+  "services/Diten.MdmService/src/Diten.MdmService.Persistence/DependencyInjection.cs": "M",
+  "services/Diten.MdmService/src/Diten.MdmService.Persistence/Repositories/LegalEntityApprovalStatusBackfillStore.cs": "A",
+  "services/Diten.MdmService/tests/Diten.MdmService.Api.Tests/LegalEntityApprovalBackfillAuditTests.cs": "A",
+  "services/Diten.MdmService/tests/Diten.MdmService.Api.Tests/LegalEntityApprovalBackfillGateKit.cs": "A",
+  "services/Diten.MdmService/tests/Diten.MdmService.Api.Tests/LegalEntityApprovalBackfillGateObservabilityTests.cs": "A",
+  "services/Diten.MdmService/tests/Diten.MdmService.Api.Tests/LegalEntityApprovalBackfillHostControlTests.cs": "A",
+  "services/Diten.MdmService/tests/Diten.MdmService.Api.Tests/LegalEntityApprovalBackfillHttpKit.cs": "A",
+  "services/Diten.MdmService/tests/Diten.MdmService.Api.Tests/LegalEntityApprovalBackfillStartupTests.cs": "A",
+  "services/Diten.MdmService/tests/Diten.MdmService.Api.Tests/LegalEntityCreateApprovedHttpTests.cs": "A",
+  "services/Diten.MdmService/tests/Diten.MdmService.Api.Tests/LegalEntityLookupConsumerReadFormTests.cs": "A",
+  "services/Diten.MdmService/tests/Diten.MdmService.Api.Tests/LegalEntityLookupValidationHttpTests.cs": "A",
+  "services/Diten.MdmService/tests/Diten.MdmService.Application.Tests/LegalEntityApprovalBackfillGateRetryDelayTests.cs": "A",
+  "services/Diten.MdmService/tests/Diten.MdmService.Application.Tests/LegalEntityApprovalBackfillMongoControlTests.cs": "A",
+  "services/Diten.MdmService/tests/Diten.MdmService.Application.Tests/LegalEntityApprovalBackfillNoMaintenanceModeTests.cs": "A",
+  "services/Diten.MdmService/tests/Diten.MdmService.Application.Tests/LegalEntityApprovalBackfillOneTimeTests.cs": "A",
+  "services/Diten.MdmService/tests/Diten.MdmService.Application.Tests/LegalEntityApprovalBackfillReceiptTests.cs": "A",
+  "services/Diten.MdmService/tests/Diten.MdmService.Application.Tests/LegalEntityApprovalBackfillTestKit.cs": "A",
+  "services/Diten.MdmService/tests/Diten.MdmService.Application.Tests/LegalEntityApprovalBackfillTransferTests.cs": "A",
+  "services/Diten.MdmService/tests/Diten.MdmService.Application.Tests/LegalEntityCreateApprovedTests.cs": "A",
+  "services/Diten.MdmService/tests/Diten.MdmService.Application.Tests/LegalEntityLookupApprovalStatusTests.cs": "A",
+  "tests/architecture/TenantArchitecture.ArchitectureTests/AuditTrailStandardTests.cs": "M",
+  "tests/architecture/audit-ledger/Diten.MdmService.md": "M"
+ },
+ "izinli": {
+  "yeni_dosyalar_A": [
+   "services/Diten.MdmService/src/Diten.MdmService.Application/Features/LegalEntity/Commands/BackfillLegacyLegalEntityApprovalStatusCommand.cs",
+   "services/Diten.MdmService/src/Diten.MdmService.Application/Features/LegalEntity/Handlers/CommandHandlers/BackfillLegacyLegalEntityApprovalStatusHandler.cs",
+   "services/Diten.MdmService/src/Diten.MdmService.Domain/Repositories/ILegalEntityApprovalStatusBackfillStore.cs",
+   "services/Diten.MdmService/src/Diten.MdmService.Persistence/Repositories/LegalEntityApprovalStatusBackfillStore.cs",
+   "services/Diten.MdmService/src/Diten.MdmService.Api/Services/LegalEntities/LegalEntityApprovalStatusBackfillRunner.cs",
+   "services/Diten.MdmService/src/Diten.MdmService.Api/Services/LegalEntities/LegalEntityApprovalBackfillGate.cs",
+   "services/Diten.MdmService/src/Diten.MdmService.Api/Services/LegalEntities/LegalEntityApprovalBackfillGateFilter.cs",
+   "scripts/data-load/mdm_legal_entity_approval_backfill_count.py",
+   "scripts/tests/test_mdm_legal_entity_approval_backfill_count.py"
+  ],
+  "değişen_dosyalar_M": [
+   "services/Diten.MdmService/src/Diten.MdmService.Application/Features/LegalEntity/LegalEntityModels.cs",
+   "services/Diten.MdmService/src/Diten.MdmService.Persistence/DependencyInjection.cs",
+   "services/Diten.MdmService/src/Diten.MdmService.Api/Controllers/LegalEntitiesController.cs",
+   "services/Diten.MdmService/src/Diten.MdmService.Api/Program.cs",
+   "tests/architecture/audit-ledger/Diten.MdmService.md",
+   "tests/architecture/TenantArchitecture.ArchitectureTests/AuditTrailStandardTests.cs"
+  ],
+  "önekler": [
+   "services/Diten.MdmService/tests/",
+   "docs/records/audits/2026-11/mdm-0220-dl1/"
+  ],
+  "tests_altında": "yalnız A"
+ },
+ "izinli_dışı": [],
+ "yanlış_tür": [],
+ "eksik_izinli_dosya": [],
+ "korunan_değişen": [],
+ "korunan": [
+  "services/Diten.MdmService/src/Diten.MdmService.Domain/Entities/LegalEntity.cs",
+  "services/Diten.MdmService/src/Diten.MdmService.Persistence/Configurations/MdmDocumentClassMaps.cs",
+  "services/Diten.MdmService/src/Diten.MdmService.Persistence/Configurations/LegalEntityOperationalStatusMigration.cs",
+  "services/Diten.MdmService/src/Diten.MdmService.Application/Features/ProductLegalEntityScopes/ProductLegalEntityScopeActivationDebt.cs",
+  "services/Diten.MdmService/tests/Diten.MdmService.Api.Tests/Bl598IndexReadinessTests.cs",
+  "services/Diten.MdmService/tests/Diten.MdmService.Api.Tests/MdmHttpHost.cs",
+  "services/Diten.MdmService/src/Diten.MdmService.Api/Controllers/CustomBaseController.cs",
+  "services/Diten.MdmService/src/Diten.MdmService.Api/Controllers/LegalEntityLookupsController.cs",
+  "services/Diten.MdmService/src/Diten.MdmService.Persistence/Repositories/LegalEntityRepository.cs",
+  "services/Diten.MdmService/src/Diten.MdmService.Persistence/Repositories/RepositoryBase.cs"
+ ],
+ "recovery_runner_adlı": [],
+ "tests_altında_cs_dışı": [],
+ "önceki_kayıtlar": {
+  "yollar": [
+   "docs/records/audits/2026-11/mdm-0220-dl1/accept-run-1",
+   "docs/records/audits/2026-11/mdm-0220-dl1/full-suite-1"
+  ],
+  "WORKER_START_ile_aynı": true
+ },
+ "dosya_denetimleri": {
+  "AuditTrailStandardTests.cs": {
+   "silinen_satır": 0,
+   "yorum_dışı_eklenen": [
+    "        (\"Diten.MdmService\", \"mdm-sirket-onay-aktarim-makbuzu\", \"c\", \"ILegalEntityApprovalStatusBackfillStore.TransferAsync\"),"
+   ],
+   "geçti": true
+  },
+  "Diten.MdmService.md": {
+   "silinen_satır": 0,
+   "iz_satırları": [
+    "| mdm-sirket-onay-aktarim-makbuzu | c | yazıcı | ILegalEntityApprovalStatusBackfillStore.TransferAsync |"
+   ],
+   "geçti": true
+  },
+  "DependencyInjection.cs": {
+   "silinen_satır": 0,
+   "yorum_dışı_eklenen": [
+    "        services.AddScoped<ILegalEntityApprovalStatusBackfillStore, LegalEntityApprovalStatusBackfillStore>();"
+   ],
+   "geçti": true
+  },
+  "Program.cs": {
+   "silinen_satır": 0,
+   "kapı_çağrısı": 1,
+   "eski_çalıştırıcı_çağrısı": 0,
+   "eski_bakım_koşulu": 0,
+   "kapı_kaydı": 1,
+   "çalıştırıcı_kaydı": 1,
+   "addhostedservice_kapı": [],
+   "başlangıç_durur_metni": [],
+   "çağrı_UseSwagger_önünde": true,
+   "geçti": true
+  },
+  "LegalEntitiesController.cs": {
+   "silinen_satır": 0,
+   "yorum_dışı_eklenen": [
+    "using Diten.MdmService.Api.Services.LegalEntities;",
+    "[TypeFilter(typeof(LegalEntityApprovalBackfillGateFilter))]"
+   ],
+   "sınıf_düzeyinde": true,
+   "geçti": true
+  },
+  "kapı dosyaları": {
+   "var": true,
+   "barındırılan_servis_sözcükleri": [],
+   "durağan_meter": false,
+   "startwait_10sn": [
+    "public static readonly TimeSpan StartWait = TimeSpan.FromSeconds(10);"
+   ],
+   "ölçer_adları": {
+    "Diten.MdmService.LegalEntities": true,
+    "mdm.legal_entity.approval_backfill_pending": true,
+    "mdm.legal_entity.approval_backfill_attempt_failed": true,
+    "mdm.legal_entity.approval_backfill_completed": true,
+    "mdm.legal_entity.approval_backfill_refused": true
+   },
+   "geçti": true
+  },
+  "günlük çağrıları": {
+   "ilk_argümanı_şablon_olmayan": {
+    "LegalEntityApprovalBackfillGate.cs": [],
+    "LegalEntityApprovalBackfillGateFilter.cs": [],
+    "LegalEntityApprovalStatusBackfillStore.cs": [],
+    "LegalEntityApprovalStatusBackfillRunner.cs": []
+   },
+   "geçti": true
+  },
+  "depo ve çalıştırıcı yorumları": {
+   "start_stops_satırları": {
+    "LegalEntityApprovalStatusBackfillStore.cs": [],
+    "LegalEntityApprovalStatusBackfillRunner.cs": []
+   },
+   "depo_yorumu": true,
+   "geçti": true
+  },
+  "LegalEntityApprovalBackfillNoMaintenanceModeTests.cs": {
+   "var": true,
+   "release_satırları": [],
+   "geçti": true
+  }
+ },
+ "paket_sha256": {
+  "beklenen": "d46afd73da7c2fde320abdfb95d86d59130f0a15f6cca72efd514111eacc7c8c",
+  "tabanda_ve_headde": true
+ },
+ "sahip_kararları_tabanda": {
+  "docs/records/decisions/2026-12/mdm-0220-startup-backfill-owner-decision-04.md": true,
+  "docs/records/decisions/2026-12/mdm-0220-gate-scope-owner-decision-05.md": true
+ },
+ "tutuş_kaldırma_kaydı": {
+  "kural": "yalnız docs/records/decisions/2026-12/mdm-0220-s22-hold-lift-owner-decision-03.md tabanda, `status: approved` satırı ve d46afd73'ün tam sha256'sıyla",
+  "bulunan": [
+   "docs/records/decisions/2026-12/mdm-0220-s22-hold-lift-owner-decision-03.md"
+  ],
+  "geçti": true
+ },
+ "betik_blob": {
+  "taban": "48c373bfb9f218b842519407de7dd371da487729",
+  "head": "48c373bfb9f218b842519407de7dd371da487729",
+  "aynı": true
+ },
+ "geçti": true
+}

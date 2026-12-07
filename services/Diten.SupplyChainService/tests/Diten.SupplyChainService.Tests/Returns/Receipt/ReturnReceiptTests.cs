@@ -57,7 +57,8 @@ public sealed class ReturnReceiptTests(ITestOutputHelper output)
                 b["skuId"]!.GetValue<string>(), b["skuLevel"]!.GetValue<string>(), b["lotId"]!.GetValue<string>()));
             Assert.Equal((quantity, "wh-q", "loc-q1", s.ShipmentId.ToString()), (b["quantity"]!.GetValue<string>(), b["toWarehouseId"]!.GetValue<string>(),
                 b["toLocationId"]!.GetValue<string>(), b["documentGroupId"]!.GetValue<string>()));
-            Assert.Equal((s.LegalEntity.ToString(), s.Correlation.ToString()), (call.LegalEntity, call.Correlation));
+            // RR-4: INVENTORY receives the Received command's own correlation (DL-6: never the shipment's root).
+            Assert.Equal((s.LegalEntity.ToString(), s.LastCorrelation.ToString()), (call.LegalEntity, call.Correlation));
             Assert.StartsWith("Bearer ", call.Authorization);
             Assert.False(b.ContainsKey("serialIds"));
             var wire = Line(r.Body, line);

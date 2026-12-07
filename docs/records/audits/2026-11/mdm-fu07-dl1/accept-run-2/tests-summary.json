@@ -1,0 +1,3178 @@
+{
+ "süzgeçler": {
+  "app": "FullyQualifiedName~.Gs1RulesTests.|FullyQualifiedName~.StockBehaviourMongoTests.|FullyQualifiedName~.StockBehaviourRuleTests.|FullyQualifiedName~.FinishedGoodGtinRegistryTransactionTests.|FullyQualifiedName~.ProductIdentifierMigrationTests.|FullyQualifiedName~.ProductIdentifierIndexReadinessTests.|FullyQualifiedName~.ProductLegalEntityScopeWriteAdmissionContractTests.|FullyQualifiedName~.ProductIdentifierHttpTests.|FullyQualifiedName~.ProductMasterIdentifierContractTests.|FullyQualifiedName~.ProductIdentifierAuditTests.|FullyQualifiedName~.StockBehaviourHttpTests.|FullyQualifiedName~.ProductMasterS4HttpTests.|FullyQualifiedName~.FinishedGoodApiContractTests.|FullyQualifiedName~.LskuFix1ScopeTests.|FullyQualifiedName~.ProductLegalEntityScopeIntegrationTests.|FullyQualifiedName~.ProductLegalEntityScopeIntFix1Tests.|FullyQualifiedName~.FgFix1HttpTests.|FullyQualifiedName~.LskuFix2HttpTests.|FullyQualifiedName~.LskuFix3HttpTests.|FullyQualifiedName~.ProductMasterContractFixtureTests.",
+  "api": "FullyQualifiedName~.Gs1RulesTests.|FullyQualifiedName~.StockBehaviourMongoTests.|FullyQualifiedName~.StockBehaviourRuleTests.|FullyQualifiedName~.FinishedGoodGtinRegistryTransactionTests.|FullyQualifiedName~.ProductIdentifierMigrationTests.|FullyQualifiedName~.ProductIdentifierIndexReadinessTests.|FullyQualifiedName~.ProductLegalEntityScopeWriteAdmissionContractTests.|FullyQualifiedName~.ProductIdentifierHttpTests.|FullyQualifiedName~.ProductMasterIdentifierContractTests.|FullyQualifiedName~.ProductIdentifierAuditTests.|FullyQualifiedName~.StockBehaviourHttpTests.|FullyQualifiedName~.ProductMasterS4HttpTests.|FullyQualifiedName~.FinishedGoodApiContractTests.|FullyQualifiedName~.LskuFix1ScopeTests.|FullyQualifiedName~.ProductLegalEntityScopeIntegrationTests.|FullyQualifiedName~.ProductLegalEntityScopeIntFix1Tests.|FullyQualifiedName~.FgFix1HttpTests.|FullyQualifiedName~.LskuFix2HttpTests.|FullyQualifiedName~.LskuFix3HttpTests.|FullyQualifiedName~.ProductMasterContractFixtureTests.",
+  "arch": "FullyQualifiedName~.AuditTrailStandardTests."
+ },
+ "projeler": {
+  "app": {
+   "komut": [
+    "DITEN_TEST_MONGOD=/opt/homebrew/bin/mongod",
+    "dotnet",
+    "test",
+    "services/Diten.MdmService/tests/Diten.MdmService.Application.Tests/Diten.MdmService.Application.Tests.csproj",
+    "-c",
+    "Debug",
+    "--filter",
+    "FullyQualifiedName~.Gs1RulesTests.|FullyQualifiedName~.StockBehaviourMongoTests.|FullyQualifiedName~.StockBehaviourRuleTests.|FullyQualifiedName~.FinishedGoodGtinRegistryTransactionTests.|FullyQualifiedName~.ProductIdentifierMigrationTests.|FullyQualifiedName~.ProductIdentifierIndexReadinessTests.|FullyQualifiedName~.ProductLegalEntityScopeWriteAdmissionContractTests.|FullyQualifiedName~.ProductIdentifierHttpTests.|FullyQualifiedName~.ProductMasterIdentifierContractTests.|FullyQualifiedName~.ProductIdentifierAuditTests.|FullyQualifiedName~.StockBehaviourHttpTests.|FullyQualifiedName~.ProductMasterS4HttpTests.|FullyQualifiedName~.FinishedGoodApiContractTests.|FullyQualifiedName~.LskuFix1ScopeTests.|FullyQualifiedName~.ProductLegalEntityScopeIntegrationTests.|FullyQualifiedName~.ProductLegalEntityScopeIntFix1Tests.|FullyQualifiedName~.FgFix1HttpTests.|FullyQualifiedName~.LskuFix2HttpTests.|FullyQualifiedName~.LskuFix3HttpTests.|FullyQualifiedName~.ProductMasterContractFixtureTests.",
+    "--logger",
+    "trx;LogFileName=docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-app.trx"
+   ],
+   "proje": "services/Diten.MdmService/tests/Diten.MdmService.Application.Tests/Diten.MdmService.Application.Tests.csproj",
+   "süzgeç": "FullyQualifiedName~.Gs1RulesTests.|FullyQualifiedName~.StockBehaviourMongoTests.|FullyQualifiedName~.StockBehaviourRuleTests.|FullyQualifiedName~.FinishedGoodGtinRegistryTransactionTests.|FullyQualifiedName~.ProductIdentifierMigrationTests.|FullyQualifiedName~.ProductIdentifierIndexReadinessTests.|FullyQualifiedName~.ProductLegalEntityScopeWriteAdmissionContractTests.|FullyQualifiedName~.ProductIdentifierHttpTests.|FullyQualifiedName~.ProductMasterIdentifierContractTests.|FullyQualifiedName~.ProductIdentifierAuditTests.|FullyQualifiedName~.StockBehaviourHttpTests.|FullyQualifiedName~.ProductMasterS4HttpTests.|FullyQualifiedName~.FinishedGoodApiContractTests.|FullyQualifiedName~.LskuFix1ScopeTests.|FullyQualifiedName~.ProductLegalEntityScopeIntegrationTests.|FullyQualifiedName~.ProductLegalEntityScopeIntFix1Tests.|FullyQualifiedName~.FgFix1HttpTests.|FullyQualifiedName~.LskuFix2HttpTests.|FullyQualifiedName~.LskuFix3HttpTests.|FullyQualifiedName~.ProductMasterContractFixtureTests.",
+   "dotnet_çıkış": 0,
+   "süre_sn": 82.8,
+   "trx": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-app.trx",
+   "günlük": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-app.log",
+   "trx_okundu": true,
+   "derleme_hatası": false,
+   "toplam": 222,
+   "geçen": 222,
+   "not_executed": 0,
+   "izinli_atlama": [],
+   "kalan": [],
+   "trx_sayaçları": {
+    "total": "222",
+    "executed": "222",
+    "passed": "222",
+    "failed": "0",
+    "notExecuted": "0"
+   },
+   "testler": [
+    {
+     "ad": "Diten.MdmService.Application.Tests.FinishedGoodApiContractTests.Controller_is_an_authorized_thin_response_envelope_surface",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.FinishedGoodApiContractTests.Create_preserves_the_existing_response_envelope_status_contract(statusCode: 201, successful: True, errorCode: null)",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.FinishedGoodApiContractTests.Create_preserves_the_existing_response_envelope_status_contract(statusCode: 202, successful: False, errorCode: \"FINISHED_GOOD_BINDING_RECONCILIATION_REQUIRED\")",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.FinishedGoodApiContractTests.Create_preserves_the_existing_response_envelope_status_contract(statusCode: 404, successful: False, errorCode: \"GSKU_NOT_REFERENCEABLE\")",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.FinishedGoodApiContractTests.Create_preserves_the_existing_response_envelope_status_contract(statusCode: 409, successful: False, errorCode: \"IDEMPOTENCY_KEY_CONFLICT\")",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.FinishedGoodApiContractTests.Endpoint_route_and_verb_are_exact(methodName: \"CancelDraft\", verb: \"POST\", route: \"{id:guid}/cancel-draft\")",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.FinishedGoodApiContractTests.Endpoint_route_and_verb_are_exact(methodName: \"CreateDraft\", verb: \"POST\", route: \"drafts\")",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.FinishedGoodApiContractTests.Endpoint_route_and_verb_are_exact(methodName: \"GetAll\", verb: \"GET\", route: null)",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.FinishedGoodApiContractTests.Endpoint_route_and_verb_are_exact(methodName: \"GetById\", verb: \"GET\", route: \"{id:guid}\")",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.FinishedGoodApiContractTests.Endpoint_route_and_verb_are_exact(methodName: \"GetGskuSelector\", verb: \"GET\", route: \"gsku-selector\")",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.FinishedGoodApiContractTests.Endpoint_route_and_verb_are_exact(methodName: \"RepairChildAdmissions\", verb: \"POST\", route: \"operator/child-admission-repairs\")",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.FinishedGoodApiContractTests.Every_action_dispatches_the_exact_existing_CQRS_request",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.FinishedGoodApiContractTests.Json_projection_has_one_gsku_code_name_and_no_display_aliases",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.FinishedGoodApiContractTests.Surface_has_no_reservation_update_delete_bulk_or_lifecycle_endpoint",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.FinishedGoodApiContractTests.Unknown_or_forbidden_json_is_a_400_before_handler_dispatch(field: \"canonicalCode\")",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.FinishedGoodApiContractTests.Unknown_or_forbidden_json_is_a_400_before_handler_dispatch(field: \"codeReservationId\")",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.FinishedGoodApiContractTests.Unknown_or_forbidden_json_is_a_400_before_handler_dispatch(field: \"lskuId\")",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.FinishedGoodApiContractTests.Unknown_or_forbidden_json_is_a_400_before_handler_dispatch(field: \"tenantId\")",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.FinishedGoodApiContractTests.Unknown_or_forbidden_json_is_a_400_before_handler_dispatch(field: \"unknownField\")",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.FinishedGoodGtinRegistryTransactionTests.A_draft_change_from_a_to_b_withdraws_a_and_writes_b_active",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.FinishedGoodGtinRegistryTransactionTests.A_failure_inside_the_finished_good_draft_cancel_transaction_changes_nothing",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.FinishedGoodGtinRegistryTransactionTests.A_failure_inside_the_finished_good_gtin_transaction_changes_neither_collection",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.FinishedGoodGtinRegistryTransactionTests.A_failure_inside_the_lsku_draft_cancel_transaction_changes_neither_the_lsku_nor_its_row",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.FinishedGoodGtinRegistryTransactionTests.Cancelling_a_finished_good_draft_withdraws_its_sales_box_case_and_pallet_rows",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.FinishedGoodGtinRegistryTransactionTests.Cancelling_an_lsku_draft_withdraws_its_row",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.FinishedGoodGtinRegistryTransactionTests.The_same_idempotency_key_and_body_answers_the_same_result_without_a_second_write",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.Gs1RulesTests.A_prefix_that_extends_or_is_extended_by_an_active_prefix_conflicts",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.Gs1RulesTests.A_wrong_check_digit_fifteen_digits_or_a_letter_is_invalid(input: \"\")",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.Gs1RulesTests.A_wrong_check_digit_fifteen_digits_or_a_letter_is_invalid(input: \"140063813339380\")",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.Gs1RulesTests.A_wrong_check_digit_fifteen_digits_or_a_letter_is_invalid(input: \"14006381333939\")",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.Gs1RulesTests.A_wrong_check_digit_fifteen_digits_or_a_letter_is_invalid(input: \"4006381333\")",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.Gs1RulesTests.A_wrong_check_digit_fifteen_digits_or_a_letter_is_invalid(input: \"4006381333932\")",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.Gs1RulesTests.A_wrong_check_digit_fifteen_digits_or_a_letter_is_invalid(input: \"400638133393A\")",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.Gs1RulesTests.A_wrong_check_digit_fifteen_digits_or_a_letter_is_invalid(input: \"４００６３８１３３３９３１\")",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.Gs1RulesTests.A_wrong_check_digit_fifteen_digits_or_a_letter_is_invalid(input: null)",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.Gs1RulesTests.Eight_twelve_and_thirteen_digit_gtins_are_left_padded_to_fourteen(input: \"036000291452\", gtin14: \"00036000291452\")",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.Gs1RulesTests.Eight_twelve_and_thirteen_digit_gtins_are_left_padded_to_fourteen(input: \"14006381333938\", gtin14: \"14006381333938\")",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.Gs1RulesTests.Eight_twelve_and_thirteen_digit_gtins_are_left_padded_to_fourteen(input: \"4006381333931\", gtin14: \"04006381333931\")",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.Gs1RulesTests.Eight_twelve_and_thirteen_digit_gtins_are_left_padded_to_fourteen(input: \"96385074\", gtin14: \"00000096385074\")",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.Gs1RulesTests.Own_needs_an_active_prefix_and_gtin8_is_never_own",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.LskuFix1ScopeTests.In_an_enforced_tenant_a_draft_cancel_outside_the_makers_scope_is_not_found",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.LskuFix1ScopeTests.In_an_enforced_tenant_a_submit_outside_the_makers_scope_is_not_found_before_the_engine_is_asked",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.ProductIdentifierIndexReadinessTests.Without_the_gtin_index_ledger_writes_are_503_and_change_nothing_then_succeed_once_it_is_ready",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.ProductIdentifierIndexReadinessTests.Without_the_gtin_index_the_migration_skips_the_tenant",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.ProductIdentifierMigrationTests.A_conflict_gives_the_live_finished_good_an_active_row_and_reports_the_retired_ones",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.ProductIdentifierMigrationTests.A_failing_migration_never_stops_startup",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.ProductIdentifierMigrationTests.A_second_run_changes_nothing",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.ProductIdentifierMigrationTests.A_tenant_whose_fence_is_closed_is_skipped_and_reported",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.ProductIdentifierMigrationTests.With_only_retired_holders_the_most_recently_retired_finished_good_gets_a_retired_row",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.ProductLegalEntityScopeIntFix1Tests.A_finished_good_orphan_is_repaired_by_the_same_scope_rule",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.ProductLegalEntityScopeIntFix1Tests.A_policy_read_cancelled_by_its_own_caller_is_not_answered_as_an_unreachable_store",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.ProductLegalEntityScopeIntFix1Tests.A_product_write_cancelled_by_its_own_caller_is_not_answered_as_an_unreachable_store",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.ProductLegalEntityScopeIntFix1Tests.A_run_repairs_at_most_its_limit_of_in_scope_orphans",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.ProductLegalEntityScopeIntFix1Tests.A_suspended_tenant_refuses_the_repair_by_name_before_any_orphan_is_read(mode: FailClosedSuspended)",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.ProductLegalEntityScopeIntFix1Tests.Every_product_handler_answers_the_read_guards_own_status_never_its_own",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.ProductLegalEntityScopeIntFix1Tests.In_a_preparation_tenant_the_repair_releases_every_orphan_as_before",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.ProductLegalEntityScopeIntFix1Tests.In_an_enforced_tenant_a_finished_good_cancel_passes_the_scope_only_for_the_makers_legal_entity(policyForMaker: False, status: 404, code: \"FINISHED_GOOD_NOT_FOUND\")",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.ProductLegalEntityScopeIntFix1Tests.In_an_enforced_tenant_a_finished_good_cancel_passes_the_scope_only_for_the_makers_legal_entity(policyForMaker: True, status: 409, code: \"FINISHED_GOOD_NOT_A_DRAFT\")",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.ProductLegalEntityScopeIntFix1Tests.In_an_enforced_tenant_an_lsku_cancel_passes_the_scope_only_for_the_makers_legal_entity(policyForMaker: False, status: 404, code: \"LSKU_NOT_FOUND\")",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.ProductLegalEntityScopeIntFix1Tests.In_an_enforced_tenant_an_lsku_cancel_passes_the_scope_only_for_the_makers_legal_entity(policyForMaker: True, status: 409, code: \"LSKU_NOT_A_DRAFT\")",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.ProductLegalEntityScopeIntFix1Tests.In_an_enforced_tenant_the_repair_releases_only_in_scope_orphans_and_never_names_the_others",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.ProductLegalEntityScopeIntFix1Tests.Out_of_scope_orphans_in_front_no_longer_hide_the_in_scope_orphan_behind_them",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.ProductLegalEntityScopeIntFix1Tests.The_walk_stops_at_its_page_bound_and_says_it_was_truncated",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.ProductLegalEntityScopeIntFix1Tests.Through_the_real_registration_a_fenced_writer_is_refused_by_name_never_reaches_its_handler_and_takes_no_lease(writer: \"CancelFinishedGoodDraftCommand\")",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.ProductLegalEntityScopeIntFix1Tests.Through_the_real_registration_a_fenced_writer_is_refused_by_name_never_reaches_its_handler_and_takes_no_lease(writer: \"CancelLskuDraftCommand\")",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.ProductLegalEntityScopeIntFix1Tests.Through_the_real_registration_a_fenced_writer_is_refused_by_name_never_reaches_its_handler_and_takes_no_lease(writer: \"RepairLskuChildAdmissionsCommand\")",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.ProductLegalEntityScopeIntFix1Tests.Through_the_real_registration_an_invalid_repair_is_400_before_the_fence_and_takes_no_lease",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.ProductLegalEntityScopeIntFix1Tests.Two_repair_calls_with_the_same_parameters_are_two_lease_identities",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.ProductLegalEntityScopeIntegrationTests.A_newly_fenced_writer_goes_through_when_no_fence_is_up_and_frees_its_lease(writer: \"AssignFinishedGoodGtinCommand\")",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.ProductLegalEntityScopeIntegrationTests.A_newly_fenced_writer_goes_through_when_no_fence_is_up_and_frees_its_lease(writer: \"CancelFinishedGoodDraftCommand\")",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.ProductLegalEntityScopeIntegrationTests.A_newly_fenced_writer_goes_through_when_no_fence_is_up_and_frees_its_lease(writer: \"CancelLskuDraftCommand\")",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.ProductLegalEntityScopeIntegrationTests.A_newly_fenced_writer_goes_through_when_no_fence_is_up_and_frees_its_lease(writer: \"RepairLskuChildAdmissionsCommand\")",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.ProductLegalEntityScopeIntegrationTests.A_newly_fenced_writer_goes_through_when_no_fence_is_up_and_frees_its_lease(writer: \"SetFinishedGoodStockBehaviourCommand\")",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.ProductLegalEntityScopeIntegrationTests.A_newly_fenced_writer_goes_through_when_no_fence_is_up_and_frees_its_lease(writer: \"SetGskuStockBehaviourCommand\")",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.ProductLegalEntityScopeIntegrationTests.A_newly_fenced_writer_goes_through_when_no_fence_is_up_and_frees_its_lease(writer: \"SetLskuStockBehaviourCommand\")",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.ProductLegalEntityScopeIntegrationTests.A_newly_fenced_writer_is_refused_by_name_while_a_fence_is_up_and_never_reaches_its_handler(writer: \"AssignFinishedGoodGtinCommand\")",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.ProductLegalEntityScopeIntegrationTests.A_newly_fenced_writer_is_refused_by_name_while_a_fence_is_up_and_never_reaches_its_handler(writer: \"CancelFinishedGoodDraftCommand\")",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.ProductLegalEntityScopeIntegrationTests.A_newly_fenced_writer_is_refused_by_name_while_a_fence_is_up_and_never_reaches_its_handler(writer: \"CancelLskuDraftCommand\")",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.ProductLegalEntityScopeIntegrationTests.A_newly_fenced_writer_is_refused_by_name_while_a_fence_is_up_and_never_reaches_its_handler(writer: \"RepairLskuChildAdmissionsCommand\")",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.ProductLegalEntityScopeIntegrationTests.A_newly_fenced_writer_is_refused_by_name_while_a_fence_is_up_and_never_reaches_its_handler(writer: \"SetFinishedGoodStockBehaviourCommand\")",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.ProductLegalEntityScopeIntegrationTests.A_newly_fenced_writer_is_refused_by_name_while_a_fence_is_up_and_never_reaches_its_handler(writer: \"SetGskuStockBehaviourCommand\")",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.ProductLegalEntityScopeIntegrationTests.A_newly_fenced_writer_is_refused_by_name_while_a_fence_is_up_and_never_reaches_its_handler(writer: \"SetLskuStockBehaviourCommand\")",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.ProductLegalEntityScopeIntegrationTests.A_product_read_cancelled_by_its_own_client_is_not_answered_as_an_unreachable_store",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.ProductLegalEntityScopeIntegrationTests.A_product_read_whose_rollout_read_fails_answers_a_coded_503_never_a_500(failure: \"bson\", code: \"PRODUCT_LEGAL_ENTITY_SCOPE_ROLLOUT_INVALID\")",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.ProductLegalEntityScopeIntegrationTests.A_product_read_whose_rollout_read_fails_answers_a_coded_503_never_a_500(failure: \"format\", code: \"PRODUCT_LEGAL_ENTITY_SCOPE_ROLLOUT_INVALID\")",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.ProductLegalEntityScopeIntegrationTests.A_product_read_whose_rollout_read_fails_answers_a_coded_503_never_a_500(failure: \"invalid-record\", code: \"PRODUCT_LEGAL_ENTITY_SCOPE_ROLLOUT_INVALID\")",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.ProductLegalEntityScopeIntegrationTests.A_product_read_whose_rollout_read_fails_answers_a_coded_503_never_a_500(failure: \"mongo\", code: \"PRODUCT_SCOPE_ROLLOUT_STORE_UNAVAILABLE\")",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.ProductLegalEntityScopeIntegrationTests.A_product_read_whose_rollout_read_fails_answers_a_coded_503_never_a_500(failure: \"timeout\", code: \"PRODUCT_SCOPE_ROLLOUT_STORE_UNAVAILABLE\")",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.ProductLegalEntityScopeIntegrationTests.A_rollout_written_before_the_fence_and_the_lease_slot_existed_admits_writers_the_slot_and_a_fence",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.ProductLegalEntityScopeIntegrationTests.In_an_enforced_tenant_a_finished_good_draft_cancel_outside_the_makers_scope_is_not_found",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.ProductLegalEntityScopeWriteAdmissionContractTests.A_runner_reads_the_fence_only_when_it_asks_the_rule_not_when_it_merely_names_it(source: \"/* ProductIdentityBackgroundScope … await scope.In\"···, reads: False)",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.ProductLegalEntityScopeWriteAdmissionContractTests.A_runner_reads_the_fence_only_when_it_asks_the_rule_not_when_it_merely_names_it(source: \"// rollout.ActiveFence is null\\nvar x = 1;\", reads: False)",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.ProductLegalEntityScopeWriteAdmissionContractTests.A_runner_reads_the_fence_only_when_it_asks_the_rule_not_when_it_merely_names_it(source: \"private readonly ProductIdentityBackgroundScope _s\"···, reads: False)",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.ProductLegalEntityScopeWriteAdmissionContractTests.A_runner_reads_the_fence_only_when_it_asks_the_rule_not_when_it_merely_names_it(source: \"return rollout.Mode == ProductLegalEntityScopeRoll\"···, reads: True)",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.ProductLegalEntityScopeWriteAdmissionContractTests.A_runner_reads_the_fence_only_when_it_asks_the_rule_not_when_it_merely_names_it(source: \"var mode = await backgroundScope.ResolveAsync(ct);\"···, reads: False)",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.ProductLegalEntityScopeWriteAdmissionContractTests.A_runner_reads_the_fence_only_when_it_asks_the_rule_not_when_it_merely_names_it(source: \"var s = sp.GetRequiredService<ProductIdentityBackg\"···, reads: True)",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.ProductLegalEntityScopeWriteAdmissionContractTests.Comments_are_removed_but_never_what_a_string_holds(source: \"var a = \\\"/* not a comment */\\\"; Call();\", survives: \"Call();\")",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.ProductLegalEntityScopeWriteAdmissionContractTests.Comments_are_removed_but_never_what_a_string_holds(source: \"var b = @\\\"C:\\\\// path\\\"; Call();\", survives: \"Call();\")",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.ProductLegalEntityScopeWriteAdmissionContractTests.Comments_are_removed_but_never_what_a_string_holds(source: \"var c = '/'; /* gone */ Call(); // gone too\", survives: \"Call();\")",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.ProductLegalEntityScopeWriteAdmissionContractTests.Every_recovery_runner_reads_the_fence_or_is_a_named_debt",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.ProductLegalEntityScopeWriteAdmissionContractTests.Foreground_replace_authority_has_exactly_one_production_issuer_source",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.ProductLegalEntityScopeWriteAdmissionContractTests.Guarded_persistence_owns_one_transaction_rollout_write_policy_cas_and_never_uses_replace_one",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.ProductLegalEntityScopeWriteAdmissionContractTests.Guarded_repository_contract_requires_exact_authority_lease_policy_and_expected_version",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.ProductLegalEntityScopeWriteAdmissionContractTests.Mutation_inventory_is_exactly_the_frozen_30_commands_and_has_no_unclassified_thirty_first_writer",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.ProductLegalEntityScopeWriteAdmissionContractTests.No_mdm_http_surface_moves_the_scope_rollout_and_no_source_checks_its_permission_keys",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.ProductLegalEntityScopeWriteAdmissionContractTests.Only_the_operational_runner_creates_moves_or_fences_the_scope_rollout",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.ProductLegalEntityScopeWriteAdmissionContractTests.Only_the_rollout_repository_and_the_guarded_replace_write_the_rollout_collection",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.ProductLegalEntityScopeWriteAdmissionContractTests.The_application_registration_resolves_a_debt_that_blocks_activation_and_cannot_be_emptied",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.ProductLegalEntityScopeWriteAdmissionContractTests.The_scope_hosted_services_are_registered_on_the_api_host",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.ProductLegalEntityScopeWriteAdmissionContractTests.Unguarded_policy_update_rejects_replace_transition_and_guarded_repository_delegates",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.ProductLegalEntityScopeWriteAdmissionContractTests.Verified_writer_authority_cannot_be_publicly_constructed_or_issued_by_a_caller",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.ProductLegalEntityScopeWriteAdmissionContractTests.Write_fence_behavior_is_registered_after_validation_and_before_audit_forwarding",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.StockBehaviourMongoTests.A_cancellation_landing_between_the_read_and_the_write_is_refused_by_the_writes_own_condition",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.StockBehaviourMongoTests.A_cancelled_draft_gives_its_gtin_back_and_a_new_finished_good_takes_it",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.StockBehaviourMongoTests.A_complete_finished_good_becomes_stockable_with_its_gsku_base_unit_and_shelf_life",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.StockBehaviourMongoTests.A_conversion_re_entering_the_derived_pack_edge_is_a_duplicate_pair",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.StockBehaviourMongoTests.A_conversion_with_a_zero_numerator_is_refused_by_name",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.StockBehaviourMongoTests.A_deleted_active_retirement_request_does_not_block_the_stock_edit",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.StockBehaviourMongoTests.A_draft_gsku_takes_every_field_and_moves_its_version_and_the_pack_edge_is_never_stored",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.StockBehaviourMongoTests.A_finished_good_own_shelf_life_waits_for_the_gsku_one",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.StockBehaviourMongoTests.A_finished_good_shelf_life_longer_than_its_gsku_is_refused_by_name",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.StockBehaviourMongoTests.A_finished_good_with_an_unfinished_identity_operation_is_refused_by_name",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.StockBehaviourMongoTests.A_finished_good_without_its_gtin_cannot_be_stockable",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.StockBehaviourMongoTests.A_gsku_under_a_lifecycle_operation_is_refused_by_name",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.StockBehaviourMongoTests.A_gsku_with_a_retirement_operation_under_way_is_refused_by_the_writes_own_condition",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.StockBehaviourMongoTests.A_gtin_held_by_another_live_finished_good_is_refused_and_a_retired_ones_is_free",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.StockBehaviourMongoTests.A_gtin_held_on_a_case_level_row_is_refused_with_fg_gtin_conflict",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.StockBehaviourMongoTests.A_gtin_with_a_wrong_check_digit_is_refused_by_name",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.StockBehaviourMongoTests.A_legacy_finished_good_without_any_stock_field_takes_its_first_fill",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.StockBehaviourMongoTests.A_legacy_gsku_without_any_stock_field_reads_empty_and_takes_its_first_fill",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.StockBehaviourMongoTests.A_legacy_lsku_without_its_lock_field_and_an_old_completed_request_without_the_active_flag_is_free",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.StockBehaviourMongoTests.A_pack_unit_outside_item_uom_is_refused_by_its_own_name",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.StockBehaviourMongoTests.A_pending_or_retired_record_is_refused_by_name(status: PendingIdentityApproval)",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.StockBehaviourMongoTests.A_pending_or_retired_record_is_refused_by_name(status: Retired)",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.StockBehaviourMongoTests.A_request_in_manual_reconciliation_that_still_holds_the_lsku_blocks_the_stock_edit",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.StockBehaviourMongoTests.A_stock_edit_and_a_draft_edit_at_once_exactly_one_wins",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.StockBehaviourMongoTests.A_stock_edit_before_the_submit_is_carried_through_submit_and_approval",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.StockBehaviourMongoTests.A_submit_reservation_landing_between_the_operation_read_and_the_write_is_refused_by_the_count",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.StockBehaviourMongoTests.An_ended_retirement_request_that_holds_nothing_does_not_block_the_stock_edit",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.StockBehaviourMongoTests.An_lsku_stores_only_its_own_serial_control",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.StockBehaviourMongoTests.An_lsku_under_a_submit_fence_or_an_unfinished_identity_operation_is_refused_by_name",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.StockBehaviourMongoTests.An_lsku_whose_retirement_request_is_decided_but_not_completed_is_refused_and_does_not_move",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.StockBehaviourMongoTests.An_open_identity_submit_blocks_the_stock_edit_by_name_and_the_record_does_not_move",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.StockBehaviourMongoTests.Another_lskus_active_retirement_request_does_not_block_this_lsku",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.StockBehaviourMongoTests.Another_tenants_active_retirement_request_on_the_same_lsku_id_does_not_block_it",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.StockBehaviourMongoTests.Each_command_asks_its_own_temporary_key_and_a_caller_without_it_gets_403",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.StockBehaviourMongoTests.In_an_enforced_tenant_a_record_outside_the_callers_scope_is_not_found",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.StockBehaviourMongoTests.On_a_draft_gsku_a_filled_value_may_change",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.StockBehaviourMongoTests.On_an_approved_finished_good_a_new_conversion_is_added_and_a_stored_one_cannot_change",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.StockBehaviourMongoTests.On_an_approved_gsku_a_storage_condition_is_added_and_a_stored_one_cannot_be_removed",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.StockBehaviourMongoTests.On_an_approved_gsku_the_first_fill_is_free_and_changing_a_filled_value_is_locked",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.StockBehaviourMongoTests.Once_the_identity_operation_is_finished_the_stock_edit_goes_through",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.StockBehaviourMongoTests.S5b_FIX2_The_lock_filter_and_the_held_reading_agree_on_the_store(level: \"fg\", shape: \"DraftCancellation\")",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.StockBehaviourMongoTests.S5b_FIX2_The_lock_filter_and_the_held_reading_agree_on_the_store(level: \"fg\", shape: \"missing\")",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.StockBehaviourMongoTests.S5b_FIX2_The_lock_filter_and_the_held_reading_agree_on_the_store(level: \"fg\", shape: \"none\")",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.StockBehaviourMongoTests.S5b_FIX2_The_lock_filter_and_the_held_reading_agree_on_the_store(level: \"gsku\", shape: \"ActiveLifecycleOperation\")",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.StockBehaviourMongoTests.S5b_FIX2_The_lock_filter_and_the_held_reading_agree_on_the_store(level: \"gsku\", shape: \"RetirementOperationId\")",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.StockBehaviourMongoTests.S5b_FIX2_The_lock_filter_and_the_held_reading_agree_on_the_store(level: \"gsku\", shape: \"missing\")",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.StockBehaviourMongoTests.S5b_FIX2_The_lock_filter_and_the_held_reading_agree_on_the_store(level: \"gsku\", shape: \"none\")",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.StockBehaviourMongoTests.S5b_FIX2_The_lock_filter_and_the_held_reading_agree_on_the_store(level: \"lsku\", shape: \"ActiveLifecycleOperation\")",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.StockBehaviourMongoTests.S5b_FIX2_The_lock_filter_and_the_held_reading_agree_on_the_store(level: \"lsku\", shape: \"missing\")",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.StockBehaviourMongoTests.S5b_FIX2_The_lock_filter_and_the_held_reading_agree_on_the_store(level: \"lsku\", shape: \"none\")",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.StockBehaviourMongoTests.S5b_FIX3_A_gsku_held_by_its_retirement_refuses_the_stock_write_as_blocked",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.StockBehaviourMongoTests.S5b_FIX3_Every_property_of_a_stock_level_is_a_write_lock_or_named_as_not_one",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.StockBehaviourMongoTests.Stockable_true_with_a_required_field_missing_is_refused_and_nothing_is_written",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.StockBehaviourMongoTests.The_same_command_again_is_a_replay_and_the_same_key_with_other_content_is_refused",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.StockBehaviourMongoTests.The_unique_index_refuses_a_gtin_race_the_pre_check_cannot_see_and_null_gtins_never_collide",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.StockBehaviourMongoTests.Two_first_fills_at_once_exactly_one_wins_and_the_other_gets_a_named_409",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.StockBehaviourMongoTests.Two_temperature_conditions_are_refused_by_the_lists_own_attribute",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.StockBehaviourMongoTests.Without_the_item_lists_a_code_edit_is_a_named_503_and_a_flag_edit_still_works",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.StockBehaviourRuleTests.A_chain_box_to_pack_and_case_to_box_within_four_edges_is_valid",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.StockBehaviourRuleTests.A_unit_converted_to_itself_is_rejected",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.StockBehaviourRuleTests.A_unit_five_edges_from_the_base_is_rejected_and_four_is_accepted",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.StockBehaviourRuleTests.A_unit_outside_the_item_uom_list_is_rejected_by_name",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.StockBehaviourRuleTests.An_island_not_connected_to_the_base_unit_is_rejected",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.StockBehaviourRuleTests.Conversion_denominator_zero_is_rejected",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.StockBehaviourRuleTests.Conversion_numerator_zero_is_rejected",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.StockBehaviourRuleTests.Finished_good_is_complete_only_with_case_to_box_storage_lot_serial_and_gtin",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.StockBehaviourRuleTests.Finished_good_shelf_life_never_exceeds_the_gsku_shelf_life(finishedGood: 720, gsku: 730, expected: True)",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.StockBehaviourRuleTests.Finished_good_shelf_life_never_exceeds_the_gsku_shelf_life(finishedGood: 720, gsku: null, expected: True)",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.StockBehaviourRuleTests.Finished_good_shelf_life_never_exceeds_the_gsku_shelf_life(finishedGood: 730, gsku: 730, expected: True)",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.StockBehaviourRuleTests.Finished_good_shelf_life_never_exceeds_the_gsku_shelf_life(finishedGood: 731, gsku: 730, expected: False)",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.StockBehaviourRuleTests.Finished_good_shelf_life_never_exceeds_the_gsku_shelf_life(finishedGood: null, gsku: 730, expected: True)",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.StockBehaviourRuleTests.Gsku_is_complete_only_with_base_unit_shelf_life_storage_and_lot_control",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.StockBehaviourRuleTests.Lsku_inherits_stockable_from_its_gsku_and_needs_its_own_serial_control(gskuStockable: False, lskuSerial: True, expected: False)",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.StockBehaviourRuleTests.Lsku_inherits_stockable_from_its_gsku_and_needs_its_own_serial_control(gskuStockable: True, lskuSerial: False, expected: True)",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.StockBehaviourRuleTests.Lsku_inherits_stockable_from_its_gsku_and_needs_its_own_serial_control(gskuStockable: True, lskuSerial: True, expected: True)",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.StockBehaviourRuleTests.Lsku_inherits_stockable_from_its_gsku_and_needs_its_own_serial_control(gskuStockable: True, lskuSerial: null, expected: False)",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.StockBehaviourRuleTests.Lsku_inherits_stockable_from_its_gsku_and_needs_its_own_serial_control(gskuStockable: null, lskuSerial: True, expected: False)",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.StockBehaviourRuleTests.Numerator_and_denominator_are_positive_exact_decimal_text(text: \" 1\", expected: False)",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.StockBehaviourRuleTests.Numerator_and_denominator_are_positive_exact_decimal_text(text: \"\", expected: False)",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.StockBehaviourRuleTests.Numerator_and_denominator_are_positive_exact_decimal_text(text: \"+1\", expected: False)",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.StockBehaviourRuleTests.Numerator_and_denominator_are_positive_exact_decimal_text(text: \"-1\", expected: False)",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.StockBehaviourRuleTests.Numerator_and_denominator_are_positive_exact_decimal_text(text: \"0\", expected: False)",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.StockBehaviourRuleTests.Numerator_and_denominator_are_positive_exact_decimal_text(text: \"0.0\", expected: False)",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.StockBehaviourRuleTests.Numerator_and_denominator_are_positive_exact_decimal_text(text: \"0.5\", expected: True)",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.StockBehaviourRuleTests.Numerator_and_denominator_are_positive_exact_decimal_text(text: \"01\", expected: False)",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.StockBehaviourRuleTests.Numerator_and_denominator_are_positive_exact_decimal_text(text: \"1\", expected: True)",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.StockBehaviourRuleTests.Numerator_and_denominator_are_positive_exact_decimal_text(text: \"1,5\", expected: False)",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.StockBehaviourRuleTests.Numerator_and_denominator_are_positive_exact_decimal_text(text: \"100\", expected: True)",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.StockBehaviourRuleTests.Numerator_and_denominator_are_positive_exact_decimal_text(text: \"1e3\", expected: False)",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.StockBehaviourRuleTests.Numerator_and_denominator_are_positive_exact_decimal_text(text: \"2.000\", expected: True)",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.StockBehaviourRuleTests.Numerator_and_denominator_are_positive_exact_decimal_text(text: null, expected: False)",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.StockBehaviourRuleTests.Sales_box_gtin_is_fourteen_digits_with_a_gs1_mod10_check_digit(gtin: \"\", expected: False)",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.StockBehaviourRuleTests.Sales_box_gtin_is_fourteen_digits_with_a_gs1_mod10_check_digit(gtin: \"00012345678905\", expected: True)",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.StockBehaviourRuleTests.Sales_box_gtin_is_fourteen_digits_with_a_gs1_mod10_check_digit(gtin: \"04006381333931\", expected: True)",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.StockBehaviourRuleTests.Sales_box_gtin_is_fourteen_digits_with_a_gs1_mod10_check_digit(gtin: \"040063813339310\", expected: False)",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.StockBehaviourRuleTests.Sales_box_gtin_is_fourteen_digits_with_a_gs1_mod10_check_digit(gtin: \"04006381333932\", expected: False)",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.StockBehaviourRuleTests.Sales_box_gtin_is_fourteen_digits_with_a_gs1_mod10_check_digit(gtin: \"0400638133393A\", expected: False)",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.StockBehaviourRuleTests.Sales_box_gtin_is_fourteen_digits_with_a_gs1_mod10_check_digit(gtin: \"18690000000017\", expected: False)",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.StockBehaviourRuleTests.Sales_box_gtin_is_fourteen_digits_with_a_gs1_mod10_check_digit(gtin: \"4006381333931\", expected: False)",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.StockBehaviourRuleTests.Sales_box_gtin_is_fourteen_digits_with_a_gs1_mod10_check_digit(gtin: null, expected: False)",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.StockBehaviourRuleTests.Shelf_life_is_whole_days_between_one_and_ten_years(days: -5, expected: False)",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.StockBehaviourRuleTests.Shelf_life_is_whole_days_between_one_and_ten_years(days: 0, expected: False)",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.StockBehaviourRuleTests.Shelf_life_is_whole_days_between_one_and_ten_years(days: 1, expected: True)",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.StockBehaviourRuleTests.Shelf_life_is_whole_days_between_one_and_ten_years(days: 3650, expected: True)",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.StockBehaviourRuleTests.Shelf_life_is_whole_days_between_one_and_ten_years(days: 3651, expected: False)",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.StockBehaviourRuleTests.Shelf_life_is_whole_days_between_one_and_ten_years(days: null, expected: True)",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.StockBehaviourRuleTests.Storage_allows_one_temperature_condition_plus_other_conditions",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.StockBehaviourRuleTests.Storage_rejects_unknown_repeated_or_empty_codes",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.StockBehaviourRuleTests.The_pack_conversion_is_derived_from_pack_quantity_and_pack_unit_whatever_the_unit",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Application.Tests.StockBehaviourRuleTests.The_same_pair_twice_in_either_direction_is_rejected",
+     "sonuç": "Passed"
+    }
+   ],
+   "adlandırılmış": {
+    "G1": {
+     "test": "Gs1RulesTests.Eight_twelve_and_thirteen_digit_gtins_are_left_padded_to_fourteen",
+     "sonuç": "Passed"
+    },
+    "G2": {
+     "test": "Gs1RulesTests.A_wrong_check_digit_fifteen_digits_or_a_letter_is_invalid",
+     "sonuç": "Passed"
+    },
+    "G3": {
+     "test": "Gs1RulesTests.Own_needs_an_active_prefix_and_gtin8_is_never_own",
+     "sonuç": "Passed"
+    },
+    "G4": {
+     "test": "Gs1RulesTests.A_prefix_that_extends_or_is_extended_by_an_active_prefix_conflicts",
+     "sonuç": "Passed"
+    },
+    "M1": {
+     "test": "StockBehaviourMongoTests.A_gtin_with_a_wrong_check_digit_is_refused_by_name",
+     "sonuç": "Passed"
+    },
+    "M2": {
+     "test": "StockBehaviourMongoTests.A_gtin_held_by_another_live_finished_good_is_refused_and_a_retired_ones_is_free",
+     "sonuç": "Passed"
+    },
+    "M3": {
+     "test": "StockBehaviourMongoTests.The_unique_index_refuses_a_gtin_race_the_pre_check_cannot_see_and_null_gtins_never_collide",
+     "sonuç": "Passed"
+    },
+    "M4": {
+     "test": "StockBehaviourMongoTests.A_cancelled_draft_gives_its_gtin_back_and_a_new_finished_good_takes_it",
+     "sonuç": "Passed"
+    },
+    "M5": {
+     "test": "StockBehaviourMongoTests.A_gtin_held_on_a_case_level_row_is_refused_with_fg_gtin_conflict",
+     "sonuç": "Passed"
+    },
+    "T1": {
+     "test": "FinishedGoodGtinRegistryTransactionTests.A_draft_change_from_a_to_b_withdraws_a_and_writes_b_active",
+     "sonuç": "Passed"
+    },
+    "T2": {
+     "test": "FinishedGoodGtinRegistryTransactionTests.A_failure_inside_the_finished_good_gtin_transaction_changes_neither_collection",
+     "sonuç": "Passed"
+    },
+    "T3": {
+     "test": "FinishedGoodGtinRegistryTransactionTests.The_same_idempotency_key_and_body_answers_the_same_result_without_a_second_write",
+     "sonuç": "Passed"
+    },
+    "T4": {
+     "test": "FinishedGoodGtinRegistryTransactionTests.Cancelling_a_finished_good_draft_withdraws_its_sales_box_case_and_pallet_rows",
+     "sonuç": "Passed"
+    },
+    "T5": {
+     "test": "FinishedGoodGtinRegistryTransactionTests.Cancelling_an_lsku_draft_withdraws_its_row",
+     "sonuç": "Passed"
+    },
+    "T6": {
+     "test": "FinishedGoodGtinRegistryTransactionTests.A_failure_inside_the_finished_good_draft_cancel_transaction_changes_nothing",
+     "sonuç": "Passed"
+    },
+    "T7": {
+     "test": "FinishedGoodGtinRegistryTransactionTests.A_failure_inside_the_lsku_draft_cancel_transaction_changes_neither_the_lsku_nor_its_row",
+     "sonuç": "Passed"
+    },
+    "N1": {
+     "test": "ProductIdentifierMigrationTests.A_conflict_gives_the_live_finished_good_an_active_row_and_reports_the_retired_ones",
+     "sonuç": "Passed"
+    },
+    "N2": {
+     "test": "ProductIdentifierMigrationTests.With_only_retired_holders_the_most_recently_retired_finished_good_gets_a_retired_row",
+     "sonuç": "Passed"
+    },
+    "N3": {
+     "test": "ProductIdentifierMigrationTests.A_second_run_changes_nothing",
+     "sonuç": "Passed"
+    },
+    "N4": {
+     "test": "ProductIdentifierMigrationTests.A_tenant_whose_fence_is_closed_is_skipped_and_reported",
+     "sonuç": "Passed"
+    },
+    "N5": {
+     "test": "ProductIdentifierMigrationTests.A_failing_migration_never_stops_startup",
+     "sonuç": "Passed"
+    },
+    "I1": {
+     "test": "ProductIdentifierIndexReadinessTests.Without_the_gtin_index_ledger_writes_are_503_and_change_nothing_then_succeed_once_it_is_ready",
+     "sonuç": "Passed"
+    },
+    "I2": {
+     "test": "ProductIdentifierIndexReadinessTests.Without_the_gtin_index_the_migration_skips_the_tenant",
+     "sonuç": "Passed"
+    },
+    "W1": {
+     "test": "ProductLegalEntityScopeWriteAdmissionContractTests.Mutation_inventory_is_exactly_the_frozen_30_commands_and_has_no_unclassified_thirty_first_writer",
+     "sonuç": "Passed"
+    }
+   },
+   "izinli_atlama_durumu": "yok",
+   "zorunlu_sınıflar": {
+    "Gs1RulesTests": {
+     "satır": 14,
+     "yöntemler": [
+      "A_prefix_that_extends_or_is_extended_by_an_active_prefix_conflicts",
+      "A_wrong_check_digit_fifteen_digits_or_a_letter_is_invalid",
+      "Eight_twelve_and_thirteen_digit_gtins_are_left_padded_to_fourteen",
+      "Own_needs_an_active_prefix_and_gtin8_is_never_own"
+     ],
+     "hepsi_geçti": true
+    },
+    "StockBehaviourMongoTests": {
+     "satır": 58,
+     "yöntemler": [
+      "A_cancellation_landing_between_the_read_and_the_write_is_refused_by_the_writes_own_condition",
+      "A_cancelled_draft_gives_its_gtin_back_and_a_new_finished_good_takes_it",
+      "A_complete_finished_good_becomes_stockable_with_its_gsku_base_unit_and_shelf_life",
+      "A_conversion_re_entering_the_derived_pack_edge_is_a_duplicate_pair",
+      "A_conversion_with_a_zero_numerator_is_refused_by_name",
+      "A_deleted_active_retirement_request_does_not_block_the_stock_edit",
+      "A_draft_gsku_takes_every_field_and_moves_its_version_and_the_pack_edge_is_never_stored",
+      "A_finished_good_own_shelf_life_waits_for_the_gsku_one",
+      "A_finished_good_shelf_life_longer_than_its_gsku_is_refused_by_name",
+      "A_finished_good_with_an_unfinished_identity_operation_is_refused_by_name",
+      "A_finished_good_without_its_gtin_cannot_be_stockable",
+      "A_gsku_under_a_lifecycle_operation_is_refused_by_name",
+      "A_gsku_with_a_retirement_operation_under_way_is_refused_by_the_writes_own_condition",
+      "A_gtin_held_by_another_live_finished_good_is_refused_and_a_retired_ones_is_free",
+      "A_gtin_held_on_a_case_level_row_is_refused_with_fg_gtin_conflict",
+      "A_gtin_with_a_wrong_check_digit_is_refused_by_name",
+      "A_legacy_finished_good_without_any_stock_field_takes_its_first_fill",
+      "A_legacy_gsku_without_any_stock_field_reads_empty_and_takes_its_first_fill",
+      "A_legacy_lsku_without_its_lock_field_and_an_old_completed_request_without_the_active_flag_is_free",
+      "A_pack_unit_outside_item_uom_is_refused_by_its_own_name",
+      "A_pending_or_retired_record_is_refused_by_name",
+      "A_request_in_manual_reconciliation_that_still_holds_the_lsku_blocks_the_stock_edit",
+      "A_stock_edit_and_a_draft_edit_at_once_exactly_one_wins",
+      "A_stock_edit_before_the_submit_is_carried_through_submit_and_approval",
+      "A_submit_reservation_landing_between_the_operation_read_and_the_write_is_refused_by_the_count",
+      "An_ended_retirement_request_that_holds_nothing_does_not_block_the_stock_edit",
+      "An_lsku_stores_only_its_own_serial_control",
+      "An_lsku_under_a_submit_fence_or_an_unfinished_identity_operation_is_refused_by_name",
+      "An_lsku_whose_retirement_request_is_decided_but_not_completed_is_refused_and_does_not_move",
+      "An_open_identity_submit_blocks_the_stock_edit_by_name_and_the_record_does_not_move",
+      "Another_lskus_active_retirement_request_does_not_block_this_lsku",
+      "Another_tenants_active_retirement_request_on_the_same_lsku_id_does_not_block_it",
+      "Each_command_asks_its_own_temporary_key_and_a_caller_without_it_gets_403",
+      "In_an_enforced_tenant_a_record_outside_the_callers_scope_is_not_found",
+      "On_a_draft_gsku_a_filled_value_may_change",
+      "On_an_approved_finished_good_a_new_conversion_is_added_and_a_stored_one_cannot_change",
+      "On_an_approved_gsku_a_storage_condition_is_added_and_a_stored_one_cannot_be_removed",
+      "On_an_approved_gsku_the_first_fill_is_free_and_changing_a_filled_value_is_locked",
+      "Once_the_identity_operation_is_finished_the_stock_edit_goes_through",
+      "S5b_FIX2_The_lock_filter_and_the_held_reading_agree_on_the_store",
+      "S5b_FIX3_A_gsku_held_by_its_retirement_refuses_the_stock_write_as_blocked",
+      "S5b_FIX3_Every_property_of_a_stock_level_is_a_write_lock_or_named_as_not_one",
+      "Stockable_true_with_a_required_field_missing_is_refused_and_nothing_is_written",
+      "The_same_command_again_is_a_replay_and_the_same_key_with_other_content_is_refused",
+      "The_unique_index_refuses_a_gtin_race_the_pre_check_cannot_see_and_null_gtins_never_collide",
+      "Two_first_fills_at_once_exactly_one_wins_and_the_other_gets_a_named_409",
+      "Two_temperature_conditions_are_refused_by_the_lists_own_attribute",
+      "Without_the_item_lists_a_code_edit_is_a_named_503_and_a_flag_edit_still_works"
+     ],
+     "hepsi_geçti": true
+    },
+    "StockBehaviourRuleTests": {
+     "satır": 52,
+     "yöntemler": [
+      "A_chain_box_to_pack_and_case_to_box_within_four_edges_is_valid",
+      "A_unit_converted_to_itself_is_rejected",
+      "A_unit_five_edges_from_the_base_is_rejected_and_four_is_accepted",
+      "A_unit_outside_the_item_uom_list_is_rejected_by_name",
+      "An_island_not_connected_to_the_base_unit_is_rejected",
+      "Conversion_denominator_zero_is_rejected",
+      "Conversion_numerator_zero_is_rejected",
+      "Finished_good_is_complete_only_with_case_to_box_storage_lot_serial_and_gtin",
+      "Finished_good_shelf_life_never_exceeds_the_gsku_shelf_life",
+      "Gsku_is_complete_only_with_base_unit_shelf_life_storage_and_lot_control",
+      "Lsku_inherits_stockable_from_its_gsku_and_needs_its_own_serial_control",
+      "Numerator_and_denominator_are_positive_exact_decimal_text",
+      "Sales_box_gtin_is_fourteen_digits_with_a_gs1_mod10_check_digit",
+      "Shelf_life_is_whole_days_between_one_and_ten_years",
+      "Storage_allows_one_temperature_condition_plus_other_conditions",
+      "Storage_rejects_unknown_repeated_or_empty_codes",
+      "The_pack_conversion_is_derived_from_pack_quantity_and_pack_unit_whatever_the_unit",
+      "The_same_pair_twice_in_either_direction_is_rejected"
+     ],
+     "hepsi_geçti": true
+    },
+    "FinishedGoodGtinRegistryTransactionTests": {
+     "satır": 7,
+     "yöntemler": [
+      "A_draft_change_from_a_to_b_withdraws_a_and_writes_b_active",
+      "A_failure_inside_the_finished_good_draft_cancel_transaction_changes_nothing",
+      "A_failure_inside_the_finished_good_gtin_transaction_changes_neither_collection",
+      "A_failure_inside_the_lsku_draft_cancel_transaction_changes_neither_the_lsku_nor_its_row",
+      "Cancelling_a_finished_good_draft_withdraws_its_sales_box_case_and_pallet_rows",
+      "Cancelling_an_lsku_draft_withdraws_its_row",
+      "The_same_idempotency_key_and_body_answers_the_same_result_without_a_second_write"
+     ],
+     "hepsi_geçti": true
+    },
+    "ProductIdentifierMigrationTests": {
+     "satır": 5,
+     "yöntemler": [
+      "A_conflict_gives_the_live_finished_good_an_active_row_and_reports_the_retired_ones",
+      "A_failing_migration_never_stops_startup",
+      "A_second_run_changes_nothing",
+      "A_tenant_whose_fence_is_closed_is_skipped_and_reported",
+      "With_only_retired_holders_the_most_recently_retired_finished_good_gets_a_retired_row"
+     ],
+     "hepsi_geçti": true
+    },
+    "ProductIdentifierIndexReadinessTests": {
+     "satır": 2,
+     "yöntemler": [
+      "Without_the_gtin_index_ledger_writes_are_503_and_change_nothing_then_succeed_once_it_is_ready",
+      "Without_the_gtin_index_the_migration_skips_the_tenant"
+     ],
+     "hepsi_geçti": true
+    },
+    "ProductLegalEntityScopeWriteAdmissionContractTests": {
+     "satır": 22,
+     "yöntemler": [
+      "A_runner_reads_the_fence_only_when_it_asks_the_rule_not_when_it_merely_names_it",
+      "Comments_are_removed_but_never_what_a_string_holds",
+      "Every_recovery_runner_reads_the_fence_or_is_a_named_debt",
+      "Foreground_replace_authority_has_exactly_one_production_issuer_source",
+      "Guarded_persistence_owns_one_transaction_rollout_write_policy_cas_and_never_uses_replace_one",
+      "Guarded_repository_contract_requires_exact_authority_lease_policy_and_expected_version",
+      "Mutation_inventory_is_exactly_the_frozen_30_commands_and_has_no_unclassified_thirty_first_writer",
+      "No_mdm_http_surface_moves_the_scope_rollout_and_no_source_checks_its_permission_keys",
+      "Only_the_operational_runner_creates_moves_or_fences_the_scope_rollout",
+      "Only_the_rollout_repository_and_the_guarded_replace_write_the_rollout_collection",
+      "The_application_registration_resolves_a_debt_that_blocks_activation_and_cannot_be_emptied",
+      "The_scope_hosted_services_are_registered_on_the_api_host",
+      "Unguarded_policy_update_rejects_replace_transition_and_guarded_repository_delegates",
+      "Verified_writer_authority_cannot_be_publicly_constructed_or_issued_by_a_caller",
+      "Write_fence_behavior_is_registered_after_validation_and_before_audit_forwarding"
+     ],
+     "hepsi_geçti": true
+    },
+    "FinishedGoodApiContractTests": {
+     "satır": 19,
+     "yöntemler": [
+      "Controller_is_an_authorized_thin_response_envelope_surface",
+      "Create_preserves_the_existing_response_envelope_status_contract",
+      "Endpoint_route_and_verb_are_exact",
+      "Every_action_dispatches_the_exact_existing_CQRS_request",
+      "Json_projection_has_one_gsku_code_name_and_no_display_aliases",
+      "Surface_has_no_reservation_update_delete_bulk_or_lifecycle_endpoint",
+      "Unknown_or_forbidden_json_is_a_400_before_handler_dispatch"
+     ],
+     "hepsi_geçti": true
+    },
+    "LskuFix1ScopeTests": {
+     "satır": 2,
+     "yöntemler": [
+      "In_an_enforced_tenant_a_draft_cancel_outside_the_makers_scope_is_not_found",
+      "In_an_enforced_tenant_a_submit_outside_the_makers_scope_is_not_found_before_the_engine_is_asked"
+     ],
+     "hepsi_geçti": true
+    },
+    "ProductLegalEntityScopeIntegrationTests": {
+     "satır": 22,
+     "yöntemler": [
+      "A_newly_fenced_writer_goes_through_when_no_fence_is_up_and_frees_its_lease",
+      "A_newly_fenced_writer_is_refused_by_name_while_a_fence_is_up_and_never_reaches_its_handler",
+      "A_product_read_cancelled_by_its_own_client_is_not_answered_as_an_unreachable_store",
+      "A_product_read_whose_rollout_read_fails_answers_a_coded_503_never_a_500",
+      "A_rollout_written_before_the_fence_and_the_lease_slot_existed_admits_writers_the_slot_and_a_fence",
+      "In_an_enforced_tenant_a_finished_good_draft_cancel_outside_the_makers_scope_is_not_found"
+     ],
+     "hepsi_geçti": true
+    },
+    "ProductLegalEntityScopeIntFix1Tests": {
+     "satır": 19,
+     "yöntemler": [
+      "A_finished_good_orphan_is_repaired_by_the_same_scope_rule",
+      "A_policy_read_cancelled_by_its_own_caller_is_not_answered_as_an_unreachable_store",
+      "A_product_write_cancelled_by_its_own_caller_is_not_answered_as_an_unreachable_store",
+      "A_run_repairs_at_most_its_limit_of_in_scope_orphans",
+      "A_suspended_tenant_refuses_the_repair_by_name_before_any_orphan_is_read",
+      "Every_product_handler_answers_the_read_guards_own_status_never_its_own",
+      "In_a_preparation_tenant_the_repair_releases_every_orphan_as_before",
+      "In_an_enforced_tenant_a_finished_good_cancel_passes_the_scope_only_for_the_makers_legal_entity",
+      "In_an_enforced_tenant_an_lsku_cancel_passes_the_scope_only_for_the_makers_legal_entity",
+      "In_an_enforced_tenant_the_repair_releases_only_in_scope_orphans_and_never_names_the_others",
+      "Out_of_scope_orphans_in_front_no_longer_hide_the_in_scope_orphan_behind_them",
+      "The_walk_stops_at_its_page_bound_and_says_it_was_truncated",
+      "Through_the_real_registration_a_fenced_writer_is_refused_by_name_never_reaches_its_handler_and_takes_no_lease",
+      "Through_the_real_registration_an_invalid_repair_is_400_before_the_fence_and_takes_no_lease",
+      "Two_repair_calls_with_the_same_parameters_are_two_lease_identities"
+     ],
+     "hepsi_geçti": true
+    }
+   },
+   "yük_1dk": 9.85,
+   "yeşil": true
+  },
+  "api": {
+   "komut": [
+    "DITEN_TEST_MONGOD=/opt/homebrew/bin/mongod",
+    "dotnet",
+    "test",
+    "services/Diten.MdmService/tests/Diten.MdmService.Api.Tests/Diten.MdmService.Api.Tests.csproj",
+    "-c",
+    "Debug",
+    "--filter",
+    "FullyQualifiedName~.Gs1RulesTests.|FullyQualifiedName~.StockBehaviourMongoTests.|FullyQualifiedName~.StockBehaviourRuleTests.|FullyQualifiedName~.FinishedGoodGtinRegistryTransactionTests.|FullyQualifiedName~.ProductIdentifierMigrationTests.|FullyQualifiedName~.ProductIdentifierIndexReadinessTests.|FullyQualifiedName~.ProductLegalEntityScopeWriteAdmissionContractTests.|FullyQualifiedName~.ProductIdentifierHttpTests.|FullyQualifiedName~.ProductMasterIdentifierContractTests.|FullyQualifiedName~.ProductIdentifierAuditTests.|FullyQualifiedName~.StockBehaviourHttpTests.|FullyQualifiedName~.ProductMasterS4HttpTests.|FullyQualifiedName~.FinishedGoodApiContractTests.|FullyQualifiedName~.LskuFix1ScopeTests.|FullyQualifiedName~.ProductLegalEntityScopeIntegrationTests.|FullyQualifiedName~.ProductLegalEntityScopeIntFix1Tests.|FullyQualifiedName~.FgFix1HttpTests.|FullyQualifiedName~.LskuFix2HttpTests.|FullyQualifiedName~.LskuFix3HttpTests.|FullyQualifiedName~.ProductMasterContractFixtureTests.",
+    "--logger",
+    "trx;LogFileName=docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-api.trx"
+   ],
+   "proje": "services/Diten.MdmService/tests/Diten.MdmService.Api.Tests/Diten.MdmService.Api.Tests.csproj",
+   "süzgeç": "FullyQualifiedName~.Gs1RulesTests.|FullyQualifiedName~.StockBehaviourMongoTests.|FullyQualifiedName~.StockBehaviourRuleTests.|FullyQualifiedName~.FinishedGoodGtinRegistryTransactionTests.|FullyQualifiedName~.ProductIdentifierMigrationTests.|FullyQualifiedName~.ProductIdentifierIndexReadinessTests.|FullyQualifiedName~.ProductLegalEntityScopeWriteAdmissionContractTests.|FullyQualifiedName~.ProductIdentifierHttpTests.|FullyQualifiedName~.ProductMasterIdentifierContractTests.|FullyQualifiedName~.ProductIdentifierAuditTests.|FullyQualifiedName~.StockBehaviourHttpTests.|FullyQualifiedName~.ProductMasterS4HttpTests.|FullyQualifiedName~.FinishedGoodApiContractTests.|FullyQualifiedName~.LskuFix1ScopeTests.|FullyQualifiedName~.ProductLegalEntityScopeIntegrationTests.|FullyQualifiedName~.ProductLegalEntityScopeIntFix1Tests.|FullyQualifiedName~.FgFix1HttpTests.|FullyQualifiedName~.LskuFix2HttpTests.|FullyQualifiedName~.LskuFix3HttpTests.|FullyQualifiedName~.ProductMasterContractFixtureTests.",
+   "dotnet_çıkış": 0,
+   "süre_sn": 132.1,
+   "trx": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-api.trx",
+   "günlük": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-api.log",
+   "trx_okundu": true,
+   "derleme_hatası": false,
+   "toplam": 348,
+   "geçen": 347,
+   "not_executed": 0,
+   "izinli_atlama": [
+    {
+     "test": "Diten.MdmService.Api.Tests.ProductMasterContractFixtureTests.S4_Fixture_v11_is_the_contract_lines_current_file",
+     "neden": "CONTRACT_LINE_ABSENT: the contract line (SOURCE.txt) is not on this machine: the fixture was not compared with the line's current file."
+    }
+   ],
+   "kalan": [],
+   "trx_sayaçları": {
+    "total": "348",
+    "executed": "347",
+    "passed": "347",
+    "failed": "0",
+    "notExecuted": "0"
+   },
+   "testler": [
+    {
+     "ad": "Diten.MdmService.Api.Tests.FgFix1HttpTests.A_draft_of_another_maker_is_cancelled_and_the_canceller_is_recorded",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.FgFix1HttpTests.A_refused_completion_after_the_row_is_written_is_202_and_the_same_key_finishes_it",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.FgFix1HttpTests.Fix2_Item01_A_burn_without_transactions_is_a_503",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.FgFix1HttpTests.Fix2_Item01_A_commit_with_an_unknown_result_is_ambiguous_and_burns_nothing",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.FgFix1HttpTests.Fix2_Item01_A_transient_insert_error_to_the_last_attempt_is_ambiguous_and_burns_nothing",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.FgFix1HttpTests.Fix2_Item02_A_burn_between_the_precheck_and_the_transaction_is_refused_inside_it",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.FgFix1HttpTests.Fix2_Item03_05_The_gate_holds_a_legacy_or_pending_audit_fgs_code_and_releases_a_settled_one(shape: \"legacy\", burns: False)",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.FgFix1HttpTests.Fix2_Item03_05_The_gate_holds_a_legacy_or_pending_audit_fgs_code_and_releases_a_settled_one(shape: \"pending-audit\", burns: False)",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.FgFix1HttpTests.Fix2_Item03_05_The_gate_holds_a_legacy_or_pending_audit_fgs_code_and_releases_a_settled_one(shape: \"settled\", burns: True)",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.FgFix1HttpTests.Fix2_Item04_A_definite_consume_refusal_is_not_marked_for_the_same_key",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.FgFix1HttpTests.Fix2_Item04_A_transient_consume_refusal_names_the_same_key_and_its_repeat_completes",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.FgFix1HttpTests.Fix2_K3_A_refusal_after_the_row_is_written_is_marked_for_the_same_key",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.FgFix1HttpTests.Item01_A_cancel_needs_the_key_a_reason_and_the_current_version",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.FgFix1HttpTests.Item01_A_cancellation_waiting_for_its_audit_is_counted_until_it_is_finished",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.FgFix1HttpTests.Item01_A_draft_fg_blocks_its_gsku_until_its_cancellation_is_audited(request: \"correction\")",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.FgFix1HttpTests.Item01_A_draft_fg_blocks_its_gsku_until_its_cancellation_is_audited(request: \"retirement\")",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.FgFix1HttpTests.Item01_A_finished_good_without_the_new_fields_blocks_is_cancelled_and_frees_its_gsku",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.FgFix1HttpTests.Item01_A_receipt_that_does_not_match_the_cancellation_keeps_blocking",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.FgFix1HttpTests.Item01_An_active_sibling_still_blocks_after_the_other_is_cancelled",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.FgFix1HttpTests.Item01_The_same_cancel_is_a_replay_and_the_create_key_never_brings_the_draft_back",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.FgFix1HttpTests.Item02_A_crash_after_the_admission_gives_it_back",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.FgFix1HttpTests.Item02_A_crash_after_the_code_is_consumed_keeps_the_admission_until_the_repair_burns_and_releases",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.FgFix1HttpTests.Item02_A_refused_write_burns_its_code_and_failures_do_not_accumulate_admissions",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.FgFix1HttpTests.Item02_The_gate_keeps_a_live_fgs_code_and_burns_one_whose_cancellation_is_settled(settled: False)",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.FgFix1HttpTests.Item02_The_gate_keeps_a_live_fgs_code_and_burns_one_whose_cancellation_is_settled(settled: True)",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.FgFix1HttpTests.Item03_A_burn_and_an_fg_insert_racing_never_leave_a_live_row_with_a_burned_code(burnReadsFirst: False)",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.FgFix1HttpTests.Item03_A_burn_and_an_fg_insert_racing_never_leave_a_live_row_with_a_burned_code(burnReadsFirst: True)",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.FgFix1HttpTests.Item03_A_crash_between_the_write_and_the_confirmation_is_finished_by_the_replay",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.FgFix1HttpTests.Item06_The_create_key_of_a_cancelled_fg_completes_its_admission_before_the_409",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.FgFix1HttpTests.Item07_A_control_character_key_is_a_400_at_the_door_and_in_the_store",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.FgFix1HttpTests.Item07_A_crash_at_consume_leaves_a_reserved_code_that_the_repair_burns_by_age_then_releases",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.FgFix1HttpTests.Item07_A_store_that_does_not_answer_is_a_503_not_a_reconciliation",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.FgFix1HttpTests.Item08_A_fg_without_IsDeleted_is_read_listed_enforced_and_its_cancel_completes",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.FgFix1HttpTests.Item08_In_an_enforced_tenant_every_finished_good_door_keeps_to_the_product_scope",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.FgFix1HttpTests.Item09_The_repository_answers_a_cancelled_drafts_create_as_cancelled(path: \"duplicate\")",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.FgFix1HttpTests.Item09_The_repository_answers_a_cancelled_drafts_create_as_cancelled(path: \"existing\")",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.FgFix1HttpTests.Item11_The_cancel_never_confirms_a_code_consumed_by_another_identity",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.FgFix1HttpTests.Item12_A_refused_completion_is_named_and_the_same_cancel_finishes_it",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.FgFix1HttpTests.Item13_A_cancellation_pending_its_audit_still_holds(path: \"code\")",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.FgFix1HttpTests.Item13_A_cancellation_pending_its_audit_still_holds(path: \"row\")",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.FgFix1HttpTests.K1_A_confirm_lost_to_the_creators_own_confirm_is_not_a_409",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.FgFix1HttpTests.K2_The_repair_burns_the_pending_code_of_a_settled_cancelled_fg_and_releases",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.FgFix1HttpTests.M6_A_junk_fingerprint_with_a_valid_receipt_keeps_the_cancellation_pending",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.FgFix1HttpTests.R1_A_cancel_settles_a_creation_cut_off_with_its_admission_held(codeState: \"confirmed\")",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.FgFix1HttpTests.R1_A_cancel_settles_a_creation_cut_off_with_its_admission_held(codeState: \"pending\")",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.FgFix1HttpTests.R1_A_settled_cancelled_fg_does_not_hold_its_admission_and_the_repair_releases_it",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.FgFix1HttpTests.R2_A_cancel_from_another_tenant_or_out_of_scope_is_not_found(where: \"other-tenant\")",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.FgFix1HttpTests.R2_A_cancel_from_another_tenant_or_out_of_scope_is_not_found(where: \"out-of-scope\")",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.FgFix1HttpTests.R2_A_decision_without_its_evidence_keeps_blocking(fact: \"EvidenceHash\")",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.FgFix1HttpTests.R2_A_decision_without_its_evidence_keeps_blocking(fact: \"IdempotencyKey\")",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.FgFix1HttpTests.R2_A_decision_without_its_evidence_keeps_blocking(fact: \"IntentId\")",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.FgFix1HttpTests.R2_A_fresh_pending_cancellation_is_not_counted_by_the_gauge",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.FgFix1HttpTests.R2_A_full_audit_intent_list_refuses_the_cancel_with_503",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.FgFix1HttpTests.R2_A_malformed_cancel_is_a_400(shape: \"bad-key\", code: \"IDEMPOTENCY_KEY_INVALID\")",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.FgFix1HttpTests.R2_A_malformed_cancel_is_a_400(shape: \"long-reason\", code: \"FINISHED_GOOD_DRAFT_CANCEL_INVALID\")",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.FgFix1HttpTests.R2_A_malformed_cancel_is_a_400(shape: \"max-version\", code: \"FINISHED_GOOD_DRAFT_CANCEL_INVALID\")",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.FgFix1HttpTests.R2_A_malformed_cancel_is_a_400(shape: \"no-key\", code: \"IDEMPOTENCY_KEY_INVALID\")",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.FgFix1HttpTests.R2_A_malformed_cancel_is_a_400(shape: \"unmapped\", code: \"FINISHED_GOOD_DRAFT_CANCEL_INVALID\")",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.FgFix1HttpTests.R2_A_second_cancel_at_the_current_version_with_a_new_key_is_refused",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.FgFix1HttpTests.R2_Each_receipt_clause_that_does_not_match_keeps_the_cancellation_pending(clause: \"CentralAcknowledgement\")",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.FgFix1HttpTests.R2_Each_receipt_clause_that_does_not_match_keeps_the_cancellation_pending(clause: \"CentralIdempotencyKey\")",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.FgFix1HttpTests.R2_Each_receipt_clause_that_does_not_match_keeps_the_cancellation_pending(clause: \"CompactReceiptReference\")",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.FgFix1HttpTests.R2_Each_receipt_clause_that_does_not_match_keeps_the_cancellation_pending(clause: \"ContractVersion\")",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.FgFix1HttpTests.R2_Each_receipt_clause_that_does_not_match_keeps_the_cancellation_pending(clause: \"IdempotencyKey\")",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.FgFix1HttpTests.R2_Each_receipt_clause_that_does_not_match_keeps_the_cancellation_pending(clause: \"SourceService\")",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.FgFix1HttpTests.R2_Each_receipt_clause_that_does_not_match_keeps_the_cancellation_pending(clause: \"TenantId\")",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.FgFix1HttpTests.R2_The_blocker_reads_a_missing_IsDeleted_as_live_and_a_deleted_row_as_gone(shape: \"deleted\", blocks: False)",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.FgFix1HttpTests.R2_The_blocker_reads_a_missing_IsDeleted_as_live_and_a_deleted_row_as_gone(shape: \"unset\", blocks: True)",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.FgFix1HttpTests.R2_The_same_key_with_other_facts_or_another_actor_is_a_conflict(differs: \"actor\")",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.FgFix1HttpTests.R2_The_same_key_with_other_facts_or_another_actor_is_a_conflict(differs: \"reason\")",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.FgFix1HttpTests.R2_Two_receipts_or_an_intent_next_to_its_receipt_keep_the_cancellation_pending(shape: \"duplicate-receipt\")",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.FgFix1HttpTests.R2_Two_receipts_or_an_intent_next_to_its_receipt_keep_the_cancellation_pending(shape: \"intent-and-receipt\")",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.LskuFix2HttpTests.Item01_The_admission_gauge_counts_stale_admissions_of_two_tenants_on_its_own_worker",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.LskuFix2HttpTests.Item02_A_repeat_of_the_submit_during_its_withdrawal_is_refused_and_changes_nothing",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.LskuFix2HttpTests.Item02_A_withdrawal_whose_cancel_was_unanswered_is_applied_on_the_makers_repeat",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.LskuFix2HttpTests.Item03_A_refused_start_lookup_is_stuck_unabandoned_unreconciled_and_counted",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.LskuFix2HttpTests.Item04_A_draft_cancelled_after_a_pending_creation_burns_its_code_and_frees_the_gsku",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.LskuFix2HttpTests.Item05_A_burn_the_store_refuses_is_named_and_the_admission_stays",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.LskuFix2HttpTests.Item05_A_repeat_refused_early_burns_its_own_code_and_releases_its_admission",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.LskuFix2HttpTests.Item05_The_repair_burns_a_stale_unbound_code_then_releases_its_admission",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.LskuFix2HttpTests.Item06_The_same_draft_cancel_twice_answers_200_and_says_it_is_a_replay",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.LskuFix2HttpTests.Item07_A_provider_that_refuses_the_service_waits_and_a_contract_conflict_is_stuck",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.LskuFix2HttpTests.Item08_A_cancel_during_the_first_start_is_refused_by_the_submits_fence",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.LskuFix2HttpTests.Item08_A_sent_start_is_not_abandoned_when_the_draft_changed_since",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.LskuFix2HttpTests.Item08_The_store_refuses_a_draft_cancel_while_the_submit_fence_is_held",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.LskuFix2HttpTests.Item09_A_creation_replay_racing_the_repair_ends_coherent",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.LskuFix2HttpTests.Item09_Acquire_of_an_existing_admission_is_a_replay_that_keeps_its_time",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.LskuFix2HttpTests.Item09_Two_leaks_of_one_command_are_two_repairs_with_their_own_intents",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.LskuFix2HttpTests.Item10_A_draft_cancel_closes_a_submit_the_engine_never_started",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.LskuFix2HttpTests.Item10_A_draft_with_a_submit_in_flight_cannot_be_cancelled",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.LskuFix2HttpTests.Item10_Reconcile_abandons_a_start_the_engine_has_nothing_for_only_after_the_settle_window",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.LskuFix2HttpTests.Item11_H1_A_recorded_decision_of_another_actor_stays_stuck",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.LskuFix2HttpTests.Item11_H1_A_stuck_operation_whose_rejection_is_on_the_lsku_completes_on_the_repeat",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.LskuFix2HttpTests.Item11_H2_A_stuck_operation_with_a_pending_lsku_goes_back_to_awaiting_its_decision",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.LskuFix2HttpTests.Item11_H2_A_stuck_started_operation_whose_draft_is_not_pending_goes_back_to_started",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.LskuFix2HttpTests.Item13_A_gsku_without_the_admissions_field_is_corrected_retired_and_gets_a_child",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.LskuFix2HttpTests.Item13_A_retirement_request_without_the_fix1_fields_still_goes_end_to_end",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.LskuFix2HttpTests.Item13_A_submit_without_the_start_sent_field_is_never_abandoned_on_its_absence(legacy: False, abandoned: True)",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.LskuFix2HttpTests.Item13_A_submit_without_the_start_sent_field_is_never_abandoned_on_its_absence(legacy: True, abandoned: False)",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.LskuFix2HttpTests.L04_An_exception_before_a_code_is_reserved_gives_the_admission_back",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.LskuFix2HttpTests.L04_An_exception_while_the_code_is_live_keeps_the_admission",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.LskuFix2HttpTests.L05_An_approval_closed_without_a_decision_makes_the_submit_not_applicable",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.LskuFix2HttpTests.L06_Inconsistent_engine_evidence_is_stuck_and_the_requesters_repeat_reads_the_engine_again",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.LskuFix2HttpTests.L07_An_lsku_at_its_audit_intent_cap_waits_and_is_never_stuck",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.LskuFix2HttpTests.L11_The_repair_refuses_an_age_below_its_floor",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.LskuFix2HttpTests.L12_The_retirement_store_refuses_manual_reconciliation_as_retryable",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.LskuFix2HttpTests.L13_The_identity_store_refuses_manual_reconciliation_as_retryable",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.LskuFix3HttpTests.Bl607Fix1_A_run_of_real_faults_is_ended_by_the_next_not_decided_yet_answer",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.LskuFix3HttpTests.Bl607Fix1_An_open_answer_without_a_code_stores_the_flows_own_pending_code",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.LskuFix3HttpTests.Bl607Fix1_Every_other_fault_of_the_evidence_call_still_counts(outcome: Forbidden, code: \"WORKFLOW_SOMETHING_FORBIDDEN\")",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.LskuFix3HttpTests.Bl607Fix1_Every_other_fault_of_the_evidence_call_still_counts(outcome: Incomplete, code: \"WORKFLOW_RESPONSE_INCOMPLETE\")",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.LskuFix3HttpTests.Bl607Fix1_Every_other_fault_of_the_evidence_call_still_counts(outcome: NotFound, code: \"NOT_FOUND_NON_LEAKAGE\")",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.LskuFix3HttpTests.Bl607Fix1_Every_other_fault_of_the_evidence_call_still_counts(outcome: Timeout, code: \"WORKFLOW_TIMEOUT\")",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.LskuFix3HttpTests.Bl607Fix1_The_host_refuses_a_threshold_inside_the_ceiling_by_its_own_name",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.LskuFix3HttpTests.Bl607Fix1_The_open_approval_read_sees_only_what_the_worker_keeps_asking_about_and_the_oldest_of_it",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.LskuFix3HttpTests.Bl607Fix1_The_open_approval_read_uses_its_partial_index",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.LskuFix3HttpTests.Bl607_A_decision_after_a_long_wait_is_applied_as_before",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.LskuFix3HttpTests.Bl607_A_real_outage_of_the_engine_still_counts_and_reaches_the_limit",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.LskuFix3HttpTests.Bl607_The_next_look_grows_with_how_long_the_approval_has_been_open_up_to_the_ceiling",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.LskuFix3HttpTests.Bl607_The_runner_records_the_oldest_open_approval_age_from_when_the_engine_opened_it_and_the_threshold",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.LskuFix3HttpTests.Bl607_Thirty_five_not_decided_yet_answers_leave_the_approval_waiting_not_stuck_and_never_past_the_ceiling",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.LskuFix3HttpTests.Fix4_Item01_A_transient_insert_error_to_the_last_attempt_is_ambiguous_and_burns_nothing",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.LskuFix3HttpTests.Fix4_Item01_Fifty_racing_inserts_of_one_market_get_only_market_already_exists",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.LskuFix3HttpTests.Fix4_Item02_A_proxy_404_on_the_repeat_never_burns_the_commands_own_code",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.LskuFix3HttpTests.Fix4_Item03_A_burn_of_a_kind_whose_insert_is_not_transactional_is_refused(kind: GlobalProduct)",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.LskuFix3HttpTests.Fix4_Item03_A_burn_of_a_kind_whose_insert_is_not_transactional_is_refused(kind: Gsku)",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.LskuFix3HttpTests.Fix4_Item05_A_legacy_submit_updated_an_hour_ago_is_closed_by_the_draft_cancel",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.LskuFix3HttpTests.Fix4_Item06_The_retry_limit_is_logged_once_and_an_interactive_repeat_keeps_it",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.LskuFix3HttpTests.Fix4_Item07_A_refused_close_releases_the_lease_and_Item08_the_closure_names_the_canceller",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.LskuFix3HttpTests.Fix4_Item10a_A_cancel_cut_off_after_the_closure_is_completed_by_its_repeat_at_the_old_version",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.LskuFix3HttpTests.Fix4_Item10b_A_fence_whose_operation_is_gone_is_given_back_by_the_cancel",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.LskuFix3HttpTests.Fix4_Item12_The_identity_gauges_have_their_own_switch(admissionOn: False, identityOn: True, recorded: True)",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.LskuFix3HttpTests.Fix4_Item12_The_identity_gauges_have_their_own_switch(admissionOn: True, identityOn: False, recorded: False)",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.LskuFix3HttpTests.Fix5_Item01_A_refused_abandon_on_the_makers_repeat_does_not_move_the_streak",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.LskuFix3HttpTests.Fix5_Item03_Reconciliation_trusts_nothing_started_only_past_the_window_of_the_preclaim_update(minutesAgo: 1, ended: False)",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.LskuFix3HttpTests.Fix5_Item03_Reconciliation_trusts_nothing_started_only_past_the_window_of_the_preclaim_update(minutesAgo: 60, ended: True)",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.LskuFix3HttpTests.Fix5_Item04_Two_concurrent_requests_of_one_key_are_a_create_and_its_replay_never_a_conflict",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.LskuFix3HttpTests.Fix5_K1_The_admission_count_records_with_the_identity_gauges_switched_off",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.LskuFix3HttpTests.Fix5_K3_A_move_the_store_refuses_early_still_gives_the_lease_back",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.LskuFix3HttpTests.Fix5_K5_A_404_with_another_reason_on_the_repeat_never_burns_the_commands_own_code",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.LskuFix3HttpTests.Fix5_K6_A_commit_with_an_unknown_result_is_ambiguous_and_burns_nothing",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.LskuFix3HttpTests.Fix5_X8_The_gauge_worker_runs_its_loop_with_only_the_identity_gauges_on",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.LskuFix3HttpTests.Item02_A_provider_refusing_the_service_waits_to_its_limit_counted_then_completes",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.LskuFix3HttpTests.Item02_An_unanswered_withdrawal_past_the_threshold_needs_a_person(parkedForMaker: False)",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.LskuFix3HttpTests.Item02_An_unanswered_withdrawal_past_the_threshold_needs_a_person(parkedForMaker: True)",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.LskuFix3HttpTests.Item03_A_fence_left_by_an_ended_submit_is_given_back_by_the_cancel",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.LskuFix3HttpTests.Item03_The_draft_cancel_closes_a_parked_submit_in_one_write_with_its_own_audit_intent",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.LskuFix3HttpTests.Item04_A_maker_replay_between_the_cancels_read_and_its_claim_refuses_the_cancel",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.LskuFix3HttpTests.Item05_Only_the_same_request_and_a_definite_refusal_burn_the_keys_code",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.LskuFix3HttpTests.Item05c_A_burn_and_an_insert_racing_never_leave_a_live_row_with_a_burned_code(burnReadsFirst: False)",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.LskuFix3HttpTests.Item05c_A_burn_and_an_insert_racing_never_leave_a_live_row_with_a_burned_code(burnReadsFirst: True)",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.LskuFix3HttpTests.Item05c_A_code_with_a_live_row_is_not_burned_and_one_of_a_cancelled_row_is(rowCancelled: False)",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.LskuFix3HttpTests.Item05c_A_code_with_a_live_row_is_not_burned_and_one_of_a_cancelled_row_is(rowCancelled: True)",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.LskuFix3HttpTests.Item05c_Without_transactions_the_burn_is_refused_and_nothing_is_written",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.LskuFix3HttpTests.Item07_The_gauge_worker_is_registered_on_by_default_and_records",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.LskuFix3HttpTests.Item08_A_cancel_cut_off_after_its_commit_is_finished_by_its_repeat_and_a_refused_burn_is_named",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.LskuFix3HttpTests.Item08_A_never_sent_submit_is_closed_without_a_lookup",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.LskuFix3HttpTests.Item08_A_reserved_submit_starts_with_the_never_sent_mark",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.LskuFix3HttpTests.Item08_Needing_a_person_leaves_out_what_the_requesters_repeat_settles",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.LskuFix3HttpTests.Item08_The_fence_of_a_live_submit_refuses_the_cancel_on_its_own",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.LskuFix3HttpTests.L09_The_handler_refuses_a_cancel_while_a_submit_it_cannot_close_is_unfinished",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.LskuFix3HttpTests.M2_A_legacy_submit_updated_a_moment_ago_is_not_closed_inside_the_window",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.LskuFix3HttpTests.M3_The_worker_parks_an_unanswered_withdrawal_in_one_write_and_then_leaves_it",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.LskuFix3HttpTests.M4_The_identity_gauge_records_without_its_worker_and_names_a_failed_count",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.LskuFix3HttpTests.M5_The_admission_census_has_its_partial_index",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.LskuFix3HttpTests.M6_The_repair_closes_a_never_consumed_code_and_a_code_of_a_cancelled_row(neverConsumed: False)",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.LskuFix3HttpTests.M6_The_repair_closes_a_never_consumed_code_and_a_code_of_a_cancelled_row(neverConsumed: True)",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.ProductIdentifierAuditTests.Every_ledger_and_prefix_write_produces_one_path_b_audit_record_with_the_table_event_name",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.ProductIdentifierAuditTests.The_finished_good_door_and_the_draft_cancels_carry_the_withdrawn_gtins",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.ProductIdentifierAuditTests.The_migration_runner_sends_the_command_through_mediatr_and_each_row_is_audited_with_the_system_actor",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.ProductIdentifierHttpTests.A_wrong_check_digit_is_422_gtin_invalid_and_nothing_is_written",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.ProductIdentifierHttpTests.Another_tenants_identifier_target_and_gtin_are_404_and_its_gtin_does_not_block",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.ProductIdentifierHttpTests.Each_level_assignment_is_201_and_stores_the_padded_gtin14",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.ProductIdentifierHttpTests.Every_cell_of_the_target_status_matrix_answers_as_section_12",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.ProductIdentifierHttpTests.Item_rows_are_visible_whatever_the_legal_entity_scope",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.ProductIdentifierHttpTests.Out_of_scope_finished_good_and_lsku_targets_are_404_on_every_door_and_absent_from_the_list",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.ProductIdentifierHttpTests.Own_assignment_under_a_retired_prefix_is_422_gtin_prefix_mismatch",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.ProductIdentifierHttpTests.Own_origin_and_prefix_rules_answer_422_and_409",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.ProductIdentifierHttpTests.Retirement_needs_a_reason_and_a_retired_gtin_resolves_with_status_retired",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.ProductIdentifierHttpTests.Sales_box_rows_are_422_on_the_ledger_doors",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.ProductIdentifierHttpTests.The_gtin_index_keeps_retired_rows_so_a_direct_second_insert_is_refused",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.ProductIdentifierHttpTests.The_same_gtin_on_another_level_target_or_a_retired_row_is_409_gtin_conflict",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.ProductIdentifierHttpTests.The_same_idempotency_key_on_prefix_commands_writes_once",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.ProductIdentifierHttpTests.Two_concurrent_assignments_of_one_gtin_let_exactly_one_succeed",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.ProductMasterContractFixtureTests.S4_Fixture_json_names_only_what_the_yaml_says",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.ProductMasterContractFixtureTests.S4_Fixture_json_renderings_are_pinned",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.ProductMasterContractFixtureTests.S4_Fixture_v10_yaml_is_the_frozen_v10",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.ProductMasterContractFixtureTests.S4_Fixture_v11_is_the_contract_lines_current_file",
+     "sonuç": "NotExecuted",
+     "metin": "CONTRACT_LINE_ABSENT: the contract line (SOURCE.txt) is not on this machine: the fixture was not compared with the line's current file."
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.ProductMasterContractFixtureTests.S4_Fixture_v11_yaml_is_the_pinned_contract_draft_byte_for_byte",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.ProductMasterContractFixtureTests.S4_Validator_accepts_every_contract_example",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.ProductMasterContractFixtureTests.S4_Validator_refuses_a_stockable_row_without_its_required_fields",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.ProductMasterContractFixtureTests.S4_Validator_refuses_a_wrong_sku_answer(body: \"{\\\"skuId\\\":\\\"d4e5f6a7-0000-0000-0000-000000000003\\\"···, expected: \"'onHand' is not in the contract\")",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.ProductMasterContractFixtureTests.S4_Validator_refuses_a_wrong_sku_answer(body: \"{\\\"skuId\\\":\\\"d4e5f6a7-0000-0000-0000-000000000003\\\"···, expected: \"does not match\")",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.ProductMasterContractFixtureTests.S4_Validator_refuses_a_wrong_sku_answer(body: \"{\\\"skuId\\\":\\\"d4e5f6a7-0000-0000-0000-000000000003\\\"···, expected: \"is not boolean|null\")",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.ProductMasterContractFixtureTests.S4_Validator_refuses_a_wrong_sku_answer(body: \"{\\\"skuId\\\":\\\"d4e5f6a7-0000-0000-0000-000000000003\\\"···, expected: \"is not in the enum\")",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.ProductMasterContractFixtureTests.S4_Validator_refuses_a_wrong_sku_answer(body: \"{\\\"skuId\\\":\\\"d4e5f6a7-0000-0000-0000-000000000003\\\"···, expected: \"null is not allowed\")",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.ProductMasterContractFixtureTests.S4_Validator_refuses_a_wrong_sku_answer(body: \"{\\\"skuId\\\":\\\"not-a-uuid\\\",\\\"skuLevel\\\":\\\"Item\\\",\\\"\"···, expected: \"is not a uuid\")",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.ProductMasterIdentifierContractTests.Lsku_gtin_stays_null_while_its_gtin_is_in_identifiers",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.ProductMasterIdentifierContractTests.Resolution_identifiers_and_prefix_reads_match_the_contract_schema",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.ProductMasterS4HttpTests.S4_A_35KB_token_is_answered_200",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.ProductMasterS4HttpTests.S4_Another_tenants_records_are_none_on_every_path",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.ProductMasterS4HttpTests.S4_BulkRead_answers_in_request_order_with_notFound",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.ProductMasterS4HttpTests.S4_BulkRead_refuses_0_and_201_ids_and_accepts_200",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.ProductMasterS4HttpTests.S4_BulkRead_refuses_a_malformed_id_with_400_INVALID_UUID",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.ProductMasterS4HttpTests.S4_Contract_reads_are_not_audited",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.ProductMasterS4HttpTests.S4_Enforced_scope_out_of_scope_product_rows_are_none_on_every_path",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.ProductMasterS4HttpTests.S4_FIX1_A_bulk_read_without_skuIds_is_400_INVALID_PARAMETER",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.ProductMasterS4HttpTests.S4_FIX1_A_platform_admin_reads_the_tenant_its_token_names",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.ProductMasterS4HttpTests.S4_FIX1_A_policy_naming_other_legal_entities_keeps_the_product_out_of_scope",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.ProductMasterS4HttpTests.S4_FIX1_A_validate_with_no_ref_is_400",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.ProductMasterS4HttpTests.S4_FIX1_An_unreadable_record_is_a_coded_503_not_a_500",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.ProductMasterS4HttpTests.S4_FIX1_An_unreadable_row_is_skipped_by_the_search_and_logged",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.ProductMasterS4HttpTests.S4_FIX1_B1_A_scope_that_cannot_be_read_answers_an_existing_and_a_random_id_alike(path: \"bulkReadSkus\")",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.ProductMasterS4HttpTests.S4_FIX1_B1_A_scope_that_cannot_be_read_answers_an_existing_and_a_random_id_alike(path: \"getProduct\")",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.ProductMasterS4HttpTests.S4_FIX1_B1_A_scope_that_cannot_be_read_answers_an_existing_and_a_random_id_alike(path: \"getSku\")",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.ProductMasterS4HttpTests.S4_FIX1_B1_A_scope_that_cannot_be_read_answers_an_existing_and_a_random_id_alike(path: \"getSku-no-level\")",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.ProductMasterS4HttpTests.S4_FIX1_B1_A_scope_that_cannot_be_read_answers_an_existing_and_a_random_id_alike(path: \"getSkuUom\")",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.ProductMasterS4HttpTests.S4_FIX1_B1_A_scope_that_cannot_be_read_answers_an_existing_and_a_random_id_alike(path: \"resolveSkuProduct\")",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.ProductMasterS4HttpTests.S4_FIX1_B1_A_scope_that_cannot_be_read_answers_an_existing_and_a_random_id_alike(path: \"validateRefs\")",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.ProductMasterS4HttpTests.S4_FIX1_B1_Item_reads_do_not_ask_the_product_scope",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.ProductMasterS4HttpTests.S4_FIX1_B2_Note_the_test_scope_provider_accepts_every_permission_key",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.ProductMasterS4HttpTests.S4_FIX1_Every_answer_carries_the_field_names_of_its_operations_first_example",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.ProductMasterS4HttpTests.S4_FIX1_Every_stored_status_maps_to_the_one_published_list",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.ProductMasterS4HttpTests.S4_FIX1_R3_A_repeated_id_is_answered_once_where_it_first_appears",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.ProductMasterS4HttpTests.S4_FIX1_R4_The_search_asks_the_store_for_one_bounded_window_per_source",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.ProductMasterS4HttpTests.S4_FIX1_R4_The_search_window_is_bounded",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.ProductMasterS4HttpTests.S4_FIX1_R4_q_is_text_not_a_pattern",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.ProductMasterS4HttpTests.S4_FIX1_R5_A_body_just_under_64KB_is_answered",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.ProductMasterS4HttpTests.S4_FIX1_R5_A_body_past_64KB_is_413(path: \"skus/bulk-read\", declared: False)",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.ProductMasterS4HttpTests.S4_FIX1_R5_A_body_past_64KB_is_413(path: \"skus/bulk-read\", declared: True)",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.ProductMasterS4HttpTests.S4_FIX1_R5_A_body_past_64KB_is_413(path: \"validate\", declared: False)",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.ProductMasterS4HttpTests.S4_FIX1_R5_A_body_past_64KB_is_413(path: \"validate\", declared: True)",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.ProductMasterS4HttpTests.S4_FIX1_T4_A_deleted_record_answers_as_a_random_id(kind: \"finished-good\")",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.ProductMasterS4HttpTests.S4_FIX1_T4_A_deleted_record_answers_as_a_random_id(kind: \"global-product\")",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.ProductMasterS4HttpTests.S4_FIX1_T4_A_deleted_record_answers_as_a_random_id(kind: \"gsku\")",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.ProductMasterS4HttpTests.S4_FIX1_T4_A_deleted_record_answers_as_a_random_id(kind: \"item\")",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.ProductMasterS4HttpTests.S4_FIX1_T4_A_deleted_record_answers_as_a_random_id(kind: \"lsku\")",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.ProductMasterS4HttpTests.S4_FIX1_The_scope_providers_refusals_answer_by_name(providerStatus: 401, providerCode: \"TRUSTED_SUBJECT_REQUIRED\", status: 503, code: \"PRODUCT_MASTER_UNAVAILABLE\")",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.ProductMasterS4HttpTests.S4_FIX1_The_scope_providers_refusals_answer_by_name(providerStatus: 403, providerCode: \"LEGAL_ENTITY_SCOPE_FORBIDDEN\", status: 403, code: \"LEGAL_ENTITY_SCOPE_FORBIDDEN\")",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.ProductMasterS4HttpTests.S4_FIX1_The_scope_providers_refusals_answer_by_name(providerStatus: 503, providerCode: \"LEGAL_ENTITY_SCOPE_PROVIDER_UNAVAILABLE\", status: 503, code: \"LEGAL_ENTITY_SCOPE_PROVIDER_UNAVAILABLE\")",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.ProductMasterS4HttpTests.S4_FIX1_The_scope_providers_refusals_answer_by_name(providerStatus: 504, providerCode: \"LEGAL_ENTITY_SCOPE_PROVIDER_TIMEOUT\", status: 503, code: \"PRODUCT_MASTER_UNAVAILABLE\")",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.ProductMasterS4HttpTests.S4_FIX2_D6_Cross_tenant_same_id_parent_gsku_is_never_joined",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.ProductMasterS4HttpTests.S4_FIX2_D7_Cross_tenant_same_id_policy_is_never_read",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.ProductMasterS4HttpTests.S4_FIX2_D7_Cross_tenant_same_id_policy_is_not_returned_by_the_batched_read",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.ProductMasterS4HttpTests.S4_FIX2_M1_The_search_finds_the_pack_quantity_as_it_is_shown(enforced: False)",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.ProductMasterS4HttpTests.S4_FIX2_M1_The_search_finds_the_pack_quantity_as_it_is_shown(enforced: True)",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.ProductMasterS4HttpTests.S4_FIX2_M4_A_defect_is_not_turned_into_a_503",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.ProductMasterS4HttpTests.S4_FIX2_M6_The_read_store_refuses_an_unresolved_tenant",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.ProductMasterS4HttpTests.S4_FIX2_R1_A_page_with_nothing_readable_is_503",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.ProductMasterS4HttpTests.S4_FIX2_R1_One_unreadable_row_is_named_in_the_log_and_the_page_answers",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.ProductMasterS4HttpTests.S4_FIX2_R2_One_unreadable_policy_decides_only_its_own_product_in_a_batch",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.ProductMasterS4HttpTests.S4_FIX2_R4_A_control_character_in_q_is_400(q: \"%00\")",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.ProductMasterS4HttpTests.S4_FIX2_R4_A_control_character_in_q_is_400(q: \"%00%0A\")",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.ProductMasterS4HttpTests.S4_FIX2_R4_A_control_character_in_q_is_400(q: \"a%0Ab\")",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.ProductMasterS4HttpTests.S4_FIX2_R4_A_control_character_in_q_is_400(q: \"a%1Fb\")",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.ProductMasterS4HttpTests.S4_FIX2_R4_A_control_character_in_q_is_400(q: \"a%7Fb\")",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.ProductMasterS4HttpTests.S4_FIX2_R4_A_control_character_in_q_is_400(q: \"a%C2%85b\")",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.ProductMasterS4HttpTests.S4_FIX2_R4_A_control_character_in_q_is_400(q: \"a%C2%9Fb\")",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.ProductMasterS4HttpTests.S4_FIX2_R5_Rows_under_a_deleted_parent_are_never_listed(parent: \"global-product\", enforced: False)",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.ProductMasterS4HttpTests.S4_FIX2_R5_Rows_under_a_deleted_parent_are_never_listed(parent: \"global-product\", enforced: True)",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.ProductMasterS4HttpTests.S4_FIX2_R5_Rows_under_a_deleted_parent_are_never_listed(parent: \"parent-gsku\", enforced: False)",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.ProductMasterS4HttpTests.S4_FIX2_R5_Rows_under_a_deleted_parent_are_never_listed(parent: \"parent-gsku\", enforced: True)",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.ProductMasterS4HttpTests.S4_FIX2_R5_Rows_under_a_deleted_parent_are_never_listed(parent: \"revision\", enforced: False)",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.ProductMasterS4HttpTests.S4_FIX2_R5_Rows_under_a_deleted_parent_are_never_listed(parent: \"revision\", enforced: True)",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.ProductMasterS4HttpTests.S4_FIX2_R5_The_search_answers_exactly_what_the_production_rules_say(enforced: False)",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.ProductMasterS4HttpTests.S4_FIX2_R5_The_search_answers_exactly_what_the_production_rules_say(enforced: True)",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.ProductMasterS4HttpTests.S4_FIX3_R1_A_page_of_only_unreadable_rows_is_503_and_its_neighbours_answer",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.ProductMasterS4HttpTests.S4_FIX3_R1_An_unreadable_product_row_is_skipped_at_every_level(level: \"FinishedGood\")",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.ProductMasterS4HttpTests.S4_FIX3_R1_An_unreadable_product_row_is_skipped_at_every_level(level: \"Gsku\")",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.ProductMasterS4HttpTests.S4_FIX3_R1_An_unreadable_product_row_is_skipped_at_every_level(level: \"Lsku\")",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.ProductMasterS4HttpTests.S4_FIX3_R1_No_readable_row_slides_out_of_every_page",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.ProductMasterS4HttpTests.S4_FIX3_R1_Past_the_last_page_is_200_empty_with_an_unreadable_row",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.ProductMasterS4HttpTests.S4_FIX3_The_skipped_rows_of_a_request_are_one_log_line_with_at_most_20_ids",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.ProductMasterS4HttpTests.S4_FIX4_A_placeholder_keeps_its_slot_among_the_four_sources",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.ProductMasterS4HttpTests.S4_FIX4_A_window_ending_just_before_a_placeholder_answers_in_full",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.ProductMasterS4HttpTests.S4_FIX4_Missing_and_array_codes_sort_where_the_store_puts_them",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.ProductMasterS4HttpTests.S4_GetItem_answers_an_item_and_404_UNKNOWN_ITEM_for_a_global_product",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.ProductMasterS4HttpTests.S4_GetProduct_answers_the_item_with_its_v11_fields",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.ProductMasterS4HttpTests.S4_GetSkuUom_answers_each_kinds_chain",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.ProductMasterS4HttpTests.S4_GetSkuUom_reads_level_as_getSku_does",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.ProductMasterS4HttpTests.S4_GetSku_every_level_carries_lot_serial_retest_and_minimum_remaining",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.ProductMasterS4HttpTests.S4_GetSku_incomplete_gsku_answers_nulls_and_not_stockable",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.ProductMasterS4HttpTests.S4_GetSku_item_level_is_the_item_itself",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.ProductMasterS4HttpTests.S4_GetSku_product_levels_follow_the_s3_table",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.ProductMasterS4HttpTests.S4_Item_answers_carry_itemKind_Item_on_every_path",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.ProductMasterS4HttpTests.S4_Item_status_maps_as_16_3(status: Active, kind: null, expected: \"Active\")",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.ProductMasterS4HttpTests.S4_Item_status_maps_as_16_3(status: Deactivated, kind: null, expected: \"Deactivated\")",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.ProductMasterS4HttpTests.S4_Item_status_maps_as_16_3(status: Draft, kind: null, expected: \"Draft\")",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.ProductMasterS4HttpTests.S4_Item_status_maps_as_16_3(status: PendingActivation, kind: Activation, expected: \"Draft\")",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.ProductMasterS4HttpTests.S4_Item_status_maps_as_16_3(status: PendingActivation, kind: Reactivation, expected: \"Deactivated\")",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.ProductMasterS4HttpTests.S4_Item_status_maps_as_16_3(status: Retired, kind: null, expected: \"Retired\")",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.ProductMasterS4HttpTests.S4_Mdm_kestrel_header_limit_takes_a_35KB_token_over_the_wire",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.ProductMasterS4HttpTests.S4_No_token_is_401_and_no_contract_permission_is_403",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.ProductMasterS4HttpTests.S4_O1_GetProduct_of_a_global_product_returns_no_stock_field",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.ProductMasterS4HttpTests.S4_OD1_GetProduct_lot_is_true_in_doubt_over_the_live_gskus(lots: [\"false\", \"false\"], expected: \"false\")",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.ProductMasterS4HttpTests.S4_OD1_GetProduct_lot_is_true_in_doubt_over_the_live_gskus(lots: [\"false\", \"null\"], expected: \"true\")",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.ProductMasterS4HttpTests.S4_OD1_GetProduct_lot_is_true_in_doubt_over_the_live_gskus(lots: [\"true\", \"false\"], expected: \"true\")",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.ProductMasterS4HttpTests.S4_OD1_GetProduct_lot_is_true_in_doubt_over_the_live_gskus(lots: [\"true\", \"true\"], expected: \"true\")",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.ProductMasterS4HttpTests.S4_OD1_GetProduct_of_a_product_without_skus_answers_null_lot_and_serial",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.ProductMasterS4HttpTests.S4_OD1_GetProduct_serial_is_true_in_doubt_over_the_live_lskus_and_finished_goods(lskuSerial: \"false\", finishedGoodSerial: \"false\", expected: \"false\")",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.ProductMasterS4HttpTests.S4_OD1_GetProduct_serial_is_true_in_doubt_over_the_live_lskus_and_finished_goods(lskuSerial: \"false\", finishedGoodSerial: \"null\", expected: \"true\")",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.ProductMasterS4HttpTests.S4_OD1_GetProduct_serial_is_true_in_doubt_over_the_live_lskus_and_finished_goods(lskuSerial: \"null\", finishedGoodSerial: \"null\", expected: \"true\")",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.ProductMasterS4HttpTests.S4_OD1_GetProduct_serial_is_true_in_doubt_over_the_live_lskus_and_finished_goods(lskuSerial: \"true\", finishedGoodSerial: \"false\", expected: \"true\")",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.ProductMasterS4HttpTests.S4_OD1_GetProduct_without_live_skus_answers_null",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.ProductMasterS4HttpTests.S4_Product_status_maps_as_O4_and_never_Archived(status: Draft, expected: \"Draft\")",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.ProductMasterS4HttpTests.S4_Product_status_maps_as_O4_and_never_Archived(status: IdentityApproved, expected: \"Active\")",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.ProductMasterS4HttpTests.S4_Product_status_maps_as_O4_and_never_Archived(status: PendingIdentityApproval, expected: \"Draft\")",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.ProductMasterS4HttpTests.S4_Product_status_maps_as_O4_and_never_Archived(status: Retired, expected: \"Retired\")",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.ProductMasterS4HttpTests.S4_ResolveSkuProduct_links_an_item_to_itself_and_a_product_sku_to_its_global_product",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.ProductMasterS4HttpTests.S4_Search_answers_only_stockable_rows",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.ProductMasterS4HttpTests.S4_Search_filters_q_level_material_type_and_status",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.ProductMasterS4HttpTests.S4_Search_is_paged_and_ordered_by_canonical_code",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.ProductMasterS4HttpTests.S4_Search_refuses_a_bad_parameter_with_400_INVALID_PARAMETER(query: \"materialType=CONSUMABLE\")",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.ProductMasterS4HttpTests.S4_Search_refuses_a_bad_parameter_with_400_INVALID_PARAMETER(query: \"page=0\")",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.ProductMasterS4HttpTests.S4_Search_refuses_a_bad_parameter_with_400_INVALID_PARAMETER(query: \"page=x\")",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.ProductMasterS4HttpTests.S4_Search_refuses_a_bad_parameter_with_400_INVALID_PARAMETER(query: \"pageSize=0\")",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.ProductMasterS4HttpTests.S4_Search_refuses_a_bad_parameter_with_400_INVALID_PARAMETER(query: \"pageSize=101\")",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.ProductMasterS4HttpTests.S4_Search_refuses_a_bad_parameter_with_400_INVALID_PARAMETER(query: \"skuLevel=Box\")",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.ProductMasterS4HttpTests.S4_Search_refuses_a_bad_parameter_with_400_INVALID_PARAMETER(query: \"status=Inactive\")",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.ProductMasterS4HttpTests.S4_Search_refuses_q_over_200_characters",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.ProductMasterS4HttpTests.S4_Store_that_cannot_be_reached_is_503",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.ProductMasterS4HttpTests.S4_Unknown_ids_answer_v10_404s_in_the_contract_error_shape",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.ProductMasterS4HttpTests.S4_V10_fields_come_back_with_the_same_names_and_types",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.ProductMasterS4HttpTests.S4_Validate_refuses_201_refs_and_accepts_200",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.ProductMasterS4HttpTests.S4_Validate_refuses_a_bad_shape_with_400_INVALID_REF(body: \"not json\")",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.ProductMasterS4HttpTests.S4_Validate_refuses_a_bad_shape_with_400_INVALID_REF(body: \"{\\\"refs\\\":[42]}\")",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.ProductMasterS4HttpTests.S4_Validate_refuses_a_bad_shape_with_400_INVALID_REF(body: \"{\\\"refs\\\":[{\\\"itemId\\\":\\\"d4e5f6a7-0000-0000-0000-0\"···)",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.ProductMasterS4HttpTests.S4_Validate_refuses_a_bad_shape_with_400_INVALID_REF(body: \"{\\\"refs\\\":[{\\\"itemId\\\":\\\"d4e5f6a7-0000-0000-0000-0\"···)",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.ProductMasterS4HttpTests.S4_Validate_refuses_a_bad_shape_with_400_INVALID_REF(body: \"{\\\"refs\\\":[{\\\"skuId\\\":\\\"d4e5f6a7-0000-0000-0000-00\"···)",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.ProductMasterS4HttpTests.S4_Validate_refuses_a_bad_shape_with_400_INVALID_REF(body: \"{\\\"refs\\\":[{\\\"skuId\\\":\\\"nope\\\",\\\"skuLevel\\\":\\\"Item\"···)",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.ProductMasterS4HttpTests.S4_Validate_refuses_a_bad_shape_with_400_INVALID_REF(body: \"{\\\"refs\\\":[{\\\"skuLevel\\\":\\\"Item\\\"}]}\")",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.ProductMasterS4HttpTests.S4_Validate_refuses_a_bad_shape_with_400_INVALID_REF(body: \"{\\\"refs\\\":[{}]}\")",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.ProductMasterS4HttpTests.S4_Validate_refuses_a_bad_shape_with_400_INVALID_REF(body: \"{\\\"refs\\\":{}}\")",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.ProductMasterS4HttpTests.S4_Validate_refuses_a_bad_shape_with_400_INVALID_REF(body: \"{}\")",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.ProductMasterS4HttpTests.S4_Validate_resolves_items_and_products_and_checks_level_and_link",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.ProductMasterS4HttpTests.S4_X08_Validate_takes_sku_rows_without_a_level",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.ProductMasterS4HttpTests.S4_X08_Without_a_level_the_level_is_resolved_from_the_id",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.StockBehaviourHttpTests.A_caller_with_the_doors_own_key_moves_the_record_and_the_command_is_audited(door: \"finished-good\")",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.StockBehaviourHttpTests.A_caller_with_the_doors_own_key_moves_the_record_and_the_command_is_audited(door: \"gsku\")",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.StockBehaviourHttpTests.A_caller_with_the_doors_own_key_moves_the_record_and_the_command_is_audited(door: \"gtin\")",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.StockBehaviourHttpTests.A_caller_with_the_doors_own_key_moves_the_record_and_the_command_is_audited(door: \"lsku\")",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.StockBehaviourHttpTests.A_caller_without_the_doors_own_key_is_403_and_the_record_does_not_move(door: \"finished-good\")",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.StockBehaviourHttpTests.A_caller_without_the_doors_own_key_is_403_and_the_record_does_not_move(door: \"gsku\")",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.StockBehaviourHttpTests.A_caller_without_the_doors_own_key_is_403_and_the_record_does_not_move(door: \"gtin\")",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.StockBehaviourHttpTests.A_caller_without_the_doors_own_key_is_403_and_the_record_does_not_move(door: \"lsku\")",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.StockBehaviourHttpTests.A_code_edit_without_the_item_lists_is_the_named_503_of_the_production_registration",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.StockBehaviourHttpTests.An_unknown_field_or_a_missing_idempotency_key_is_400",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "Diten.MdmService.Api.Tests.StockBehaviourHttpTests.Without_a_token_the_door_is_401",
+     "sonuç": "Passed"
+    }
+   ],
+   "adlandırılmış": {
+    "H1": {
+     "test": "ProductIdentifierHttpTests.Each_level_assignment_is_201_and_stores_the_padded_gtin14",
+     "sonuç": "Passed"
+    },
+    "H2": {
+     "test": "ProductIdentifierHttpTests.A_wrong_check_digit_is_422_gtin_invalid_and_nothing_is_written",
+     "sonuç": "Passed"
+    },
+    "H3": {
+     "test": "ProductIdentifierHttpTests.The_same_gtin_on_another_level_target_or_a_retired_row_is_409_gtin_conflict",
+     "sonuç": "Passed"
+    },
+    "H4": {
+     "test": "ProductIdentifierHttpTests.Two_concurrent_assignments_of_one_gtin_let_exactly_one_succeed",
+     "sonuç": "Passed"
+    },
+    "H5": {
+     "test": "ProductIdentifierHttpTests.The_gtin_index_keeps_retired_rows_so_a_direct_second_insert_is_refused",
+     "sonuç": "Passed"
+    },
+    "H6": {
+     "test": "ProductIdentifierHttpTests.Another_tenants_identifier_target_and_gtin_are_404_and_its_gtin_does_not_block",
+     "sonuç": "Passed"
+    },
+    "H7": {
+     "test": "ProductIdentifierHttpTests.Retirement_needs_a_reason_and_a_retired_gtin_resolves_with_status_retired",
+     "sonuç": "Passed"
+    },
+    "H8": {
+     "test": "ProductIdentifierHttpTests.Every_cell_of_the_target_status_matrix_answers_as_section_12",
+     "sonuç": "Passed"
+    },
+    "H9": {
+     "test": "ProductIdentifierHttpTests.Own_origin_and_prefix_rules_answer_422_and_409",
+     "sonuç": "Passed"
+    },
+    "H10": {
+     "test": "ProductIdentifierHttpTests.Out_of_scope_finished_good_and_lsku_targets_are_404_on_every_door_and_absent_from_the_list",
+     "sonuç": "Passed"
+    },
+    "H11": {
+     "test": "ProductIdentifierHttpTests.Item_rows_are_visible_whatever_the_legal_entity_scope",
+     "sonuç": "Passed"
+    },
+    "H12": {
+     "test": "ProductIdentifierHttpTests.Sales_box_rows_are_422_on_the_ledger_doors",
+     "sonuç": "Passed"
+    },
+    "H13": {
+     "test": "ProductIdentifierHttpTests.Own_assignment_under_a_retired_prefix_is_422_gtin_prefix_mismatch",
+     "sonuç": "Passed"
+    },
+    "H14": {
+     "test": "ProductIdentifierHttpTests.The_same_idempotency_key_on_prefix_commands_writes_once",
+     "sonuç": "Passed"
+    },
+    "C1": {
+     "test": "ProductMasterIdentifierContractTests.Resolution_identifiers_and_prefix_reads_match_the_contract_schema",
+     "sonuç": "Passed"
+    },
+    "C2": {
+     "test": "ProductMasterIdentifierContractTests.Lsku_gtin_stays_null_while_its_gtin_is_in_identifiers",
+     "sonuç": "Passed"
+    },
+    "A1": {
+     "test": "ProductIdentifierAuditTests.Every_ledger_and_prefix_write_produces_one_path_b_audit_record_with_the_table_event_name",
+     "sonuç": "Passed"
+    },
+    "A2": {
+     "test": "ProductIdentifierAuditTests.The_migration_runner_sends_the_command_through_mediatr_and_each_row_is_audited_with_the_system_actor",
+     "sonuç": "Passed"
+    }
+   },
+   "izinli_atlama_durumu": "atlandı",
+   "zorunlu_sınıflar": {
+    "ProductIdentifierHttpTests": {
+     "satır": 14,
+     "yöntemler": [
+      "A_wrong_check_digit_is_422_gtin_invalid_and_nothing_is_written",
+      "Another_tenants_identifier_target_and_gtin_are_404_and_its_gtin_does_not_block",
+      "Each_level_assignment_is_201_and_stores_the_padded_gtin14",
+      "Every_cell_of_the_target_status_matrix_answers_as_section_12",
+      "Item_rows_are_visible_whatever_the_legal_entity_scope",
+      "Out_of_scope_finished_good_and_lsku_targets_are_404_on_every_door_and_absent_from_the_list",
+      "Own_assignment_under_a_retired_prefix_is_422_gtin_prefix_mismatch",
+      "Own_origin_and_prefix_rules_answer_422_and_409",
+      "Retirement_needs_a_reason_and_a_retired_gtin_resolves_with_status_retired",
+      "Sales_box_rows_are_422_on_the_ledger_doors",
+      "The_gtin_index_keeps_retired_rows_so_a_direct_second_insert_is_refused",
+      "The_same_gtin_on_another_level_target_or_a_retired_row_is_409_gtin_conflict",
+      "The_same_idempotency_key_on_prefix_commands_writes_once",
+      "Two_concurrent_assignments_of_one_gtin_let_exactly_one_succeed"
+     ],
+     "hepsi_geçti": true
+    },
+    "ProductMasterIdentifierContractTests": {
+     "satır": 2,
+     "yöntemler": [
+      "Lsku_gtin_stays_null_while_its_gtin_is_in_identifiers",
+      "Resolution_identifiers_and_prefix_reads_match_the_contract_schema"
+     ],
+     "hepsi_geçti": true
+    },
+    "ProductIdentifierAuditTests": {
+     "satır": 3,
+     "yöntemler": [
+      "Every_ledger_and_prefix_write_produces_one_path_b_audit_record_with_the_table_event_name",
+      "The_finished_good_door_and_the_draft_cancels_carry_the_withdrawn_gtins",
+      "The_migration_runner_sends_the_command_through_mediatr_and_each_row_is_audited_with_the_system_actor"
+     ],
+     "hepsi_geçti": true
+    },
+    "StockBehaviourHttpTests": {
+     "satır": 11,
+     "yöntemler": [
+      "A_caller_with_the_doors_own_key_moves_the_record_and_the_command_is_audited",
+      "A_caller_without_the_doors_own_key_is_403_and_the_record_does_not_move",
+      "A_code_edit_without_the_item_lists_is_the_named_503_of_the_production_registration",
+      "An_unknown_field_or_a_missing_idempotency_key_is_400",
+      "Without_a_token_the_door_is_401"
+     ],
+     "hepsi_geçti": true
+    },
+    "ProductMasterS4HttpTests": {
+     "satır": 138,
+     "yöntemler": [
+      "S4_A_35KB_token_is_answered_200",
+      "S4_Another_tenants_records_are_none_on_every_path",
+      "S4_BulkRead_answers_in_request_order_with_notFound",
+      "S4_BulkRead_refuses_0_and_201_ids_and_accepts_200",
+      "S4_BulkRead_refuses_a_malformed_id_with_400_INVALID_UUID",
+      "S4_Contract_reads_are_not_audited",
+      "S4_Enforced_scope_out_of_scope_product_rows_are_none_on_every_path",
+      "S4_FIX1_A_bulk_read_without_skuIds_is_400_INVALID_PARAMETER",
+      "S4_FIX1_A_platform_admin_reads_the_tenant_its_token_names",
+      "S4_FIX1_A_policy_naming_other_legal_entities_keeps_the_product_out_of_scope",
+      "S4_FIX1_A_validate_with_no_ref_is_400",
+      "S4_FIX1_An_unreadable_record_is_a_coded_503_not_a_500",
+      "S4_FIX1_An_unreadable_row_is_skipped_by_the_search_and_logged",
+      "S4_FIX1_B1_A_scope_that_cannot_be_read_answers_an_existing_and_a_random_id_alike",
+      "S4_FIX1_B1_Item_reads_do_not_ask_the_product_scope",
+      "S4_FIX1_B2_Note_the_test_scope_provider_accepts_every_permission_key",
+      "S4_FIX1_Every_answer_carries_the_field_names_of_its_operations_first_example",
+      "S4_FIX1_Every_stored_status_maps_to_the_one_published_list",
+      "S4_FIX1_R3_A_repeated_id_is_answered_once_where_it_first_appears",
+      "S4_FIX1_R4_The_search_asks_the_store_for_one_bounded_window_per_source",
+      "S4_FIX1_R4_The_search_window_is_bounded",
+      "S4_FIX1_R4_q_is_text_not_a_pattern",
+      "S4_FIX1_R5_A_body_just_under_64KB_is_answered",
+      "S4_FIX1_R5_A_body_past_64KB_is_413",
+      "S4_FIX1_T4_A_deleted_record_answers_as_a_random_id",
+      "S4_FIX1_The_scope_providers_refusals_answer_by_name",
+      "S4_FIX2_D6_Cross_tenant_same_id_parent_gsku_is_never_joined",
+      "S4_FIX2_D7_Cross_tenant_same_id_policy_is_never_read",
+      "S4_FIX2_D7_Cross_tenant_same_id_policy_is_not_returned_by_the_batched_read",
+      "S4_FIX2_M1_The_search_finds_the_pack_quantity_as_it_is_shown",
+      "S4_FIX2_M4_A_defect_is_not_turned_into_a_503",
+      "S4_FIX2_M6_The_read_store_refuses_an_unresolved_tenant",
+      "S4_FIX2_R1_A_page_with_nothing_readable_is_503",
+      "S4_FIX2_R1_One_unreadable_row_is_named_in_the_log_and_the_page_answers",
+      "S4_FIX2_R2_One_unreadable_policy_decides_only_its_own_product_in_a_batch",
+      "S4_FIX2_R4_A_control_character_in_q_is_400",
+      "S4_FIX2_R5_Rows_under_a_deleted_parent_are_never_listed",
+      "S4_FIX2_R5_The_search_answers_exactly_what_the_production_rules_say",
+      "S4_FIX3_R1_A_page_of_only_unreadable_rows_is_503_and_its_neighbours_answer",
+      "S4_FIX3_R1_An_unreadable_product_row_is_skipped_at_every_level",
+      "S4_FIX3_R1_No_readable_row_slides_out_of_every_page",
+      "S4_FIX3_R1_Past_the_last_page_is_200_empty_with_an_unreadable_row",
+      "S4_FIX3_The_skipped_rows_of_a_request_are_one_log_line_with_at_most_20_ids",
+      "S4_FIX4_A_placeholder_keeps_its_slot_among_the_four_sources",
+      "S4_FIX4_A_window_ending_just_before_a_placeholder_answers_in_full",
+      "S4_FIX4_Missing_and_array_codes_sort_where_the_store_puts_them",
+      "S4_GetItem_answers_an_item_and_404_UNKNOWN_ITEM_for_a_global_product",
+      "S4_GetProduct_answers_the_item_with_its_v11_fields",
+      "S4_GetSkuUom_answers_each_kinds_chain",
+      "S4_GetSkuUom_reads_level_as_getSku_does",
+      "S4_GetSku_every_level_carries_lot_serial_retest_and_minimum_remaining",
+      "S4_GetSku_incomplete_gsku_answers_nulls_and_not_stockable",
+      "S4_GetSku_item_level_is_the_item_itself",
+      "S4_GetSku_product_levels_follow_the_s3_table",
+      "S4_Item_answers_carry_itemKind_Item_on_every_path",
+      "S4_Item_status_maps_as_16_3",
+      "S4_Mdm_kestrel_header_limit_takes_a_35KB_token_over_the_wire",
+      "S4_No_token_is_401_and_no_contract_permission_is_403",
+      "S4_O1_GetProduct_of_a_global_product_returns_no_stock_field",
+      "S4_OD1_GetProduct_lot_is_true_in_doubt_over_the_live_gskus",
+      "S4_OD1_GetProduct_of_a_product_without_skus_answers_null_lot_and_serial",
+      "S4_OD1_GetProduct_serial_is_true_in_doubt_over_the_live_lskus_and_finished_goods",
+      "S4_OD1_GetProduct_without_live_skus_answers_null",
+      "S4_Product_status_maps_as_O4_and_never_Archived",
+      "S4_ResolveSkuProduct_links_an_item_to_itself_and_a_product_sku_to_its_global_product",
+      "S4_Search_answers_only_stockable_rows",
+      "S4_Search_filters_q_level_material_type_and_status",
+      "S4_Search_is_paged_and_ordered_by_canonical_code",
+      "S4_Search_refuses_a_bad_parameter_with_400_INVALID_PARAMETER",
+      "S4_Search_refuses_q_over_200_characters",
+      "S4_Store_that_cannot_be_reached_is_503",
+      "S4_Unknown_ids_answer_v10_404s_in_the_contract_error_shape",
+      "S4_V10_fields_come_back_with_the_same_names_and_types",
+      "S4_Validate_refuses_201_refs_and_accepts_200",
+      "S4_Validate_refuses_a_bad_shape_with_400_INVALID_REF",
+      "S4_Validate_resolves_items_and_products_and_checks_level_and_link",
+      "S4_X08_Validate_takes_sku_rows_without_a_level",
+      "S4_X08_Without_a_level_the_level_is_resolved_from_the_id"
+     ],
+     "hepsi_geçti": true
+    },
+    "FgFix1HttpTests": {
+     "satır": 72,
+     "yöntemler": [
+      "A_draft_of_another_maker_is_cancelled_and_the_canceller_is_recorded",
+      "A_refused_completion_after_the_row_is_written_is_202_and_the_same_key_finishes_it",
+      "Fix2_Item01_A_burn_without_transactions_is_a_503",
+      "Fix2_Item01_A_commit_with_an_unknown_result_is_ambiguous_and_burns_nothing",
+      "Fix2_Item01_A_transient_insert_error_to_the_last_attempt_is_ambiguous_and_burns_nothing",
+      "Fix2_Item02_A_burn_between_the_precheck_and_the_transaction_is_refused_inside_it",
+      "Fix2_Item03_05_The_gate_holds_a_legacy_or_pending_audit_fgs_code_and_releases_a_settled_one",
+      "Fix2_Item04_A_definite_consume_refusal_is_not_marked_for_the_same_key",
+      "Fix2_Item04_A_transient_consume_refusal_names_the_same_key_and_its_repeat_completes",
+      "Fix2_K3_A_refusal_after_the_row_is_written_is_marked_for_the_same_key",
+      "Item01_A_cancel_needs_the_key_a_reason_and_the_current_version",
+      "Item01_A_cancellation_waiting_for_its_audit_is_counted_until_it_is_finished",
+      "Item01_A_draft_fg_blocks_its_gsku_until_its_cancellation_is_audited",
+      "Item01_A_finished_good_without_the_new_fields_blocks_is_cancelled_and_frees_its_gsku",
+      "Item01_A_receipt_that_does_not_match_the_cancellation_keeps_blocking",
+      "Item01_An_active_sibling_still_blocks_after_the_other_is_cancelled",
+      "Item01_The_same_cancel_is_a_replay_and_the_create_key_never_brings_the_draft_back",
+      "Item02_A_crash_after_the_admission_gives_it_back",
+      "Item02_A_crash_after_the_code_is_consumed_keeps_the_admission_until_the_repair_burns_and_releases",
+      "Item02_A_refused_write_burns_its_code_and_failures_do_not_accumulate_admissions",
+      "Item02_The_gate_keeps_a_live_fgs_code_and_burns_one_whose_cancellation_is_settled",
+      "Item03_A_burn_and_an_fg_insert_racing_never_leave_a_live_row_with_a_burned_code",
+      "Item03_A_crash_between_the_write_and_the_confirmation_is_finished_by_the_replay",
+      "Item06_The_create_key_of_a_cancelled_fg_completes_its_admission_before_the_409",
+      "Item07_A_control_character_key_is_a_400_at_the_door_and_in_the_store",
+      "Item07_A_crash_at_consume_leaves_a_reserved_code_that_the_repair_burns_by_age_then_releases",
+      "Item07_A_store_that_does_not_answer_is_a_503_not_a_reconciliation",
+      "Item08_A_fg_without_IsDeleted_is_read_listed_enforced_and_its_cancel_completes",
+      "Item08_In_an_enforced_tenant_every_finished_good_door_keeps_to_the_product_scope",
+      "Item09_The_repository_answers_a_cancelled_drafts_create_as_cancelled",
+      "Item11_The_cancel_never_confirms_a_code_consumed_by_another_identity",
+      "Item12_A_refused_completion_is_named_and_the_same_cancel_finishes_it",
+      "Item13_A_cancellation_pending_its_audit_still_holds",
+      "K1_A_confirm_lost_to_the_creators_own_confirm_is_not_a_409",
+      "K2_The_repair_burns_the_pending_code_of_a_settled_cancelled_fg_and_releases",
+      "M6_A_junk_fingerprint_with_a_valid_receipt_keeps_the_cancellation_pending",
+      "R1_A_cancel_settles_a_creation_cut_off_with_its_admission_held",
+      "R1_A_settled_cancelled_fg_does_not_hold_its_admission_and_the_repair_releases_it",
+      "R2_A_cancel_from_another_tenant_or_out_of_scope_is_not_found",
+      "R2_A_decision_without_its_evidence_keeps_blocking",
+      "R2_A_fresh_pending_cancellation_is_not_counted_by_the_gauge",
+      "R2_A_full_audit_intent_list_refuses_the_cancel_with_503",
+      "R2_A_malformed_cancel_is_a_400",
+      "R2_A_second_cancel_at_the_current_version_with_a_new_key_is_refused",
+      "R2_Each_receipt_clause_that_does_not_match_keeps_the_cancellation_pending",
+      "R2_The_blocker_reads_a_missing_IsDeleted_as_live_and_a_deleted_row_as_gone",
+      "R2_The_same_key_with_other_facts_or_another_actor_is_a_conflict",
+      "R2_Two_receipts_or_an_intent_next_to_its_receipt_keep_the_cancellation_pending"
+     ],
+     "hepsi_geçti": true
+    },
+    "LskuFix2HttpTests": {
+     "satır": 35,
+     "yöntemler": [
+      "Item01_The_admission_gauge_counts_stale_admissions_of_two_tenants_on_its_own_worker",
+      "Item02_A_repeat_of_the_submit_during_its_withdrawal_is_refused_and_changes_nothing",
+      "Item02_A_withdrawal_whose_cancel_was_unanswered_is_applied_on_the_makers_repeat",
+      "Item03_A_refused_start_lookup_is_stuck_unabandoned_unreconciled_and_counted",
+      "Item04_A_draft_cancelled_after_a_pending_creation_burns_its_code_and_frees_the_gsku",
+      "Item05_A_burn_the_store_refuses_is_named_and_the_admission_stays",
+      "Item05_A_repeat_refused_early_burns_its_own_code_and_releases_its_admission",
+      "Item05_The_repair_burns_a_stale_unbound_code_then_releases_its_admission",
+      "Item06_The_same_draft_cancel_twice_answers_200_and_says_it_is_a_replay",
+      "Item07_A_provider_that_refuses_the_service_waits_and_a_contract_conflict_is_stuck",
+      "Item08_A_cancel_during_the_first_start_is_refused_by_the_submits_fence",
+      "Item08_A_sent_start_is_not_abandoned_when_the_draft_changed_since",
+      "Item08_The_store_refuses_a_draft_cancel_while_the_submit_fence_is_held",
+      "Item09_A_creation_replay_racing_the_repair_ends_coherent",
+      "Item09_Acquire_of_an_existing_admission_is_a_replay_that_keeps_its_time",
+      "Item09_Two_leaks_of_one_command_are_two_repairs_with_their_own_intents",
+      "Item10_A_draft_cancel_closes_a_submit_the_engine_never_started",
+      "Item10_A_draft_with_a_submit_in_flight_cannot_be_cancelled",
+      "Item10_Reconcile_abandons_a_start_the_engine_has_nothing_for_only_after_the_settle_window",
+      "Item11_H1_A_recorded_decision_of_another_actor_stays_stuck",
+      "Item11_H1_A_stuck_operation_whose_rejection_is_on_the_lsku_completes_on_the_repeat",
+      "Item11_H2_A_stuck_operation_with_a_pending_lsku_goes_back_to_awaiting_its_decision",
+      "Item11_H2_A_stuck_started_operation_whose_draft_is_not_pending_goes_back_to_started",
+      "Item13_A_gsku_without_the_admissions_field_is_corrected_retired_and_gets_a_child",
+      "Item13_A_retirement_request_without_the_fix1_fields_still_goes_end_to_end",
+      "Item13_A_submit_without_the_start_sent_field_is_never_abandoned_on_its_absence",
+      "L04_An_exception_before_a_code_is_reserved_gives_the_admission_back",
+      "L04_An_exception_while_the_code_is_live_keeps_the_admission",
+      "L05_An_approval_closed_without_a_decision_makes_the_submit_not_applicable",
+      "L06_Inconsistent_engine_evidence_is_stuck_and_the_requesters_repeat_reads_the_engine_again",
+      "L07_An_lsku_at_its_audit_intent_cap_waits_and_is_never_stuck",
+      "L11_The_repair_refuses_an_age_below_its_floor",
+      "L12_The_retirement_store_refuses_manual_reconciliation_as_retryable",
+      "L13_The_identity_store_refuses_manual_reconciliation_as_retryable"
+     ],
+     "hepsi_geçti": true
+    },
+    "LskuFix3HttpTests": {
+     "satır": 60,
+     "yöntemler": [
+      "Bl607Fix1_A_run_of_real_faults_is_ended_by_the_next_not_decided_yet_answer",
+      "Bl607Fix1_An_open_answer_without_a_code_stores_the_flows_own_pending_code",
+      "Bl607Fix1_Every_other_fault_of_the_evidence_call_still_counts",
+      "Bl607Fix1_The_host_refuses_a_threshold_inside_the_ceiling_by_its_own_name",
+      "Bl607Fix1_The_open_approval_read_sees_only_what_the_worker_keeps_asking_about_and_the_oldest_of_it",
+      "Bl607Fix1_The_open_approval_read_uses_its_partial_index",
+      "Bl607_A_decision_after_a_long_wait_is_applied_as_before",
+      "Bl607_A_real_outage_of_the_engine_still_counts_and_reaches_the_limit",
+      "Bl607_The_next_look_grows_with_how_long_the_approval_has_been_open_up_to_the_ceiling",
+      "Bl607_The_runner_records_the_oldest_open_approval_age_from_when_the_engine_opened_it_and_the_threshold",
+      "Bl607_Thirty_five_not_decided_yet_answers_leave_the_approval_waiting_not_stuck_and_never_past_the_ceiling",
+      "Fix4_Item01_A_transient_insert_error_to_the_last_attempt_is_ambiguous_and_burns_nothing",
+      "Fix4_Item01_Fifty_racing_inserts_of_one_market_get_only_market_already_exists",
+      "Fix4_Item02_A_proxy_404_on_the_repeat_never_burns_the_commands_own_code",
+      "Fix4_Item03_A_burn_of_a_kind_whose_insert_is_not_transactional_is_refused",
+      "Fix4_Item05_A_legacy_submit_updated_an_hour_ago_is_closed_by_the_draft_cancel",
+      "Fix4_Item06_The_retry_limit_is_logged_once_and_an_interactive_repeat_keeps_it",
+      "Fix4_Item07_A_refused_close_releases_the_lease_and_Item08_the_closure_names_the_canceller",
+      "Fix4_Item10a_A_cancel_cut_off_after_the_closure_is_completed_by_its_repeat_at_the_old_version",
+      "Fix4_Item10b_A_fence_whose_operation_is_gone_is_given_back_by_the_cancel",
+      "Fix4_Item12_The_identity_gauges_have_their_own_switch",
+      "Fix5_Item01_A_refused_abandon_on_the_makers_repeat_does_not_move_the_streak",
+      "Fix5_Item03_Reconciliation_trusts_nothing_started_only_past_the_window_of_the_preclaim_update",
+      "Fix5_Item04_Two_concurrent_requests_of_one_key_are_a_create_and_its_replay_never_a_conflict",
+      "Fix5_K1_The_admission_count_records_with_the_identity_gauges_switched_off",
+      "Fix5_K3_A_move_the_store_refuses_early_still_gives_the_lease_back",
+      "Fix5_K5_A_404_with_another_reason_on_the_repeat_never_burns_the_commands_own_code",
+      "Fix5_K6_A_commit_with_an_unknown_result_is_ambiguous_and_burns_nothing",
+      "Fix5_X8_The_gauge_worker_runs_its_loop_with_only_the_identity_gauges_on",
+      "Item02_A_provider_refusing_the_service_waits_to_its_limit_counted_then_completes",
+      "Item02_An_unanswered_withdrawal_past_the_threshold_needs_a_person",
+      "Item03_A_fence_left_by_an_ended_submit_is_given_back_by_the_cancel",
+      "Item03_The_draft_cancel_closes_a_parked_submit_in_one_write_with_its_own_audit_intent",
+      "Item04_A_maker_replay_between_the_cancels_read_and_its_claim_refuses_the_cancel",
+      "Item05_Only_the_same_request_and_a_definite_refusal_burn_the_keys_code",
+      "Item05c_A_burn_and_an_insert_racing_never_leave_a_live_row_with_a_burned_code",
+      "Item05c_A_code_with_a_live_row_is_not_burned_and_one_of_a_cancelled_row_is",
+      "Item05c_Without_transactions_the_burn_is_refused_and_nothing_is_written",
+      "Item07_The_gauge_worker_is_registered_on_by_default_and_records",
+      "Item08_A_cancel_cut_off_after_its_commit_is_finished_by_its_repeat_and_a_refused_burn_is_named",
+      "Item08_A_never_sent_submit_is_closed_without_a_lookup",
+      "Item08_A_reserved_submit_starts_with_the_never_sent_mark",
+      "Item08_Needing_a_person_leaves_out_what_the_requesters_repeat_settles",
+      "Item08_The_fence_of_a_live_submit_refuses_the_cancel_on_its_own",
+      "L09_The_handler_refuses_a_cancel_while_a_submit_it_cannot_close_is_unfinished",
+      "M2_A_legacy_submit_updated_a_moment_ago_is_not_closed_inside_the_window",
+      "M3_The_worker_parks_an_unanswered_withdrawal_in_one_write_and_then_leaves_it",
+      "M4_The_identity_gauge_records_without_its_worker_and_names_a_failed_count",
+      "M5_The_admission_census_has_its_partial_index",
+      "M6_The_repair_closes_a_never_consumed_code_and_a_code_of_a_cancelled_row"
+     ],
+     "hepsi_geçti": true
+    },
+    "ProductMasterContractFixtureTests": {
+     "satır": 13,
+     "yöntemler": [
+      "S4_Fixture_json_names_only_what_the_yaml_says",
+      "S4_Fixture_json_renderings_are_pinned",
+      "S4_Fixture_v10_yaml_is_the_frozen_v10",
+      "S4_Fixture_v11_is_the_contract_lines_current_file",
+      "S4_Fixture_v11_yaml_is_the_pinned_contract_draft_byte_for_byte",
+      "S4_Validator_accepts_every_contract_example",
+      "S4_Validator_refuses_a_stockable_row_without_its_required_fields",
+      "S4_Validator_refuses_a_wrong_sku_answer"
+     ],
+     "hepsi_geçti": true
+    }
+   },
+   "yük_1dk": 8.21,
+   "yeşil": true
+  },
+  "arch": {
+   "komut": [
+    "DITEN_TEST_MONGOD=/opt/homebrew/bin/mongod",
+    "dotnet",
+    "test",
+    "tests/architecture/TenantArchitecture.ArchitectureTests/TenantArchitecture.ArchitectureTests.csproj",
+    "-c",
+    "Debug",
+    "--filter",
+    "FullyQualifiedName~.AuditTrailStandardTests.",
+    "--logger",
+    "trx;LogFileName=docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-arch.trx"
+   ],
+   "proje": "tests/architecture/TenantArchitecture.ArchitectureTests/TenantArchitecture.ArchitectureTests.csproj",
+   "süzgeç": "FullyQualifiedName~.AuditTrailStandardTests.",
+   "dotnet_çıkış": 0,
+   "süre_sn": 17.4,
+   "trx": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-arch.trx",
+   "günlük": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-arch.log",
+   "trx_okundu": true,
+   "derleme_hatası": false,
+   "toplam": 22,
+   "geçen": 22,
+   "not_executed": 0,
+   "izinli_atlama": [],
+   "kalan": [],
+   "trx_sayaçları": {
+    "total": "22",
+    "executed": "22",
+    "passed": "22",
+    "failed": "0",
+    "notExecuted": "0"
+   },
+   "testler": [
+    {
+     "ad": "TenantArchitecture.ArchitectureTests.AuditTrailStandardTests.ACommandFiledUnderQueries_IsRefused_BecauseProductionSkipsItsAudit",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "TenantArchitecture.ArchitectureTests.AuditTrailStandardTests.AcceptedTrails_ArePinned_ALedgerCellCannotGrantCredit",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "TenantArchitecture.ArchitectureTests.AuditTrailStandardTests.CentralAuditForwarder_LivesOnlyInBuildingBlocks_OlderCopiesAreNamedOneByOne",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "TenantArchitecture.ArchitectureTests.AuditTrailStandardTests.CommandsThatBypassMediatR_ExistOnlyInTheServicesMeasuredByName",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "TenantArchitecture.ArchitectureTests.AuditTrailStandardTests.DebtAndExceptionCounts_ArePinned_AddingDebtNeedsAControlTowerDecision",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "TenantArchitecture.ArchitectureTests.AuditTrailStandardTests.DeclaredTrails_ExistInProductionCode_AndMarkersAreWiredIntoThePipeline",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "TenantArchitecture.ArchitectureTests.AuditTrailStandardTests.EveryRequestHandler_HandlesARequestThisMeasureCanSee",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "TenantArchitecture.ArchitectureTests.AuditTrailStandardTests.EveryServiceWithWriteCommands_HasALedger_AndCommandNamesAreUnambiguous",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "TenantArchitecture.ArchitectureTests.AuditTrailStandardTests.EveryWriteCommand_IsAudited_OrADeclaredException_OrKnownDebt",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "TenantArchitecture.ArchitectureTests.AuditTrailStandardTests.Exceptions_NameARealUnauditedCommand_AClassFromTheRule_AndAReason",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "TenantArchitecture.ArchitectureTests.AuditTrailStandardTests.IndirectDeclarations_AreProvenByTheHandlerAndTheTypeItGoesThrough",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "TenantArchitecture.ArchitectureTests.AuditTrailStandardTests.Inventory_PrintsTheTableTheInventoryDocumentQuotes",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "TenantArchitecture.ArchitectureTests.AuditTrailStandardTests.K2Debt_NamesAuditedCommands_AndOnlyShrinks",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "TenantArchitecture.ArchitectureTests.AuditTrailStandardTests.KnownDebt_OnlyShrinks_AnEntryThatIsAuditedOrGone_MustBeRemoved",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "TenantArchitecture.ArchitectureTests.AuditTrailStandardTests.LedgerFiles_AreReadableLineByLine_NothingIsSilentlySkipped",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "TenantArchitecture.ArchitectureTests.AuditTrailStandardTests.MarkedCommands_AreNotSilentlyExcludedByName",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "TenantArchitecture.ArchitectureTests.AuditTrailStandardTests.QueriesThatWrite_AreListed_AndNewOnesAreRefused",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "TenantArchitecture.ArchitectureTests.AuditTrailStandardTests.SharedBehavior_IsRegistered_OnlyWhereTheServiceCallsItsBuildingBlocksEntryPoint",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "TenantArchitecture.ArchitectureTests.AuditTrailStandardTests.WeakWriterForm_IsAccepted_WhenThatClassAloneDeclaresTheMethod_AndCallsAreNotDeclarations",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "TenantArchitecture.ArchitectureTests.AuditTrailStandardTests.WeakWriterForm_IsNeverAccepted_ForAnInterface_AndTheTypedFormStillIs",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "TenantArchitecture.ArchitectureTests.AuditTrailStandardTests.WeakWriterForm_IsRefused_WhenSeveralTypesDeclareThatMethodName",
+     "sonuç": "Passed"
+    },
+    {
+     "ad": "TenantArchitecture.ArchitectureTests.AuditTrailStandardTests.WeakWriterForm_IsRefused_WhenTheOnlyDeclarerIsAnotherType",
+     "sonuç": "Passed"
+    }
+   ],
+   "adlandırılmış": {},
+   "izinli_atlama_durumu": "yok",
+   "zorunlu_sınıflar": {},
+   "mimari": {
+    "satır": 22,
+    "bilinen_kırmızı_izinli": [
+     "AuditTrailStandardTests.EveryServiceWithWriteCommands_HasALedger_AndCommandNamesAreUnambiguous",
+     "AuditTrailStandardTests.EveryWriteCommand_IsAudited_OrADeclaredException_OrKnownDebt"
+    ],
+    "bilinen_dışı_kırmızı": []
+   },
+   "yük_1dk": 4.85,
+   "yeşil": true
+  }
+ },
+ "yeşil": true
+}

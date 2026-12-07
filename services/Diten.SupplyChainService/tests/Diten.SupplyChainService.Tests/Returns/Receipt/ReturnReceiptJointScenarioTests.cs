@@ -114,7 +114,8 @@ public sealed class ReturnReceiptJointScenarioTests(ITestOutputHelper output)
             using var request = new HttpRequestMessage(HttpMethod.Post, "/api/shipment-bundle/returns" + path) { Content = JsonContent.Create(body) };
             request.Headers.Add("Authorization", "Bearer " + AuthServiceToken.Mint(ReturnReceiptHost.Secret, s.Tenant, s.Actor, permissions));
             request.Headers.Add("X-Tenant-Id", s.Tenant.ToString()); request.Headers.Add("X-Legal-Entity-Id", s.LegalEntity.ToString());
-            request.Headers.Add("X-Correlation-Id", s.Correlation.ToString()); request.Headers.Add("Idempotency-Key", key);
+            // MOD-0186 r12 §36 (DL-6): each Returns request carries a correlation of its own, as behind the Gateway.
+            request.Headers.Add("X-Correlation-Id", Guid.NewGuid().ToString()); request.Headers.Add("Idempotency-Key", key);
             using var response = await client.SendAsync(request);
             var text = await response.Content.ReadAsStringAsync();
             return ((int)response.StatusCode, JsonNode.Parse(text)!.AsObject());

@@ -1,0 +1,91 @@
+{
+ "argv": [
+  "zsh",
+  "/private/tmp/claude-501/-Users-alitufanoglu-ERP-vNext/0d0a433f-17d4-42c7-bf47-7b50ebd3e6bb/scratchpad/wave_full_suite.sh",
+  "docs/records/audits/2026-12/mdm-wave-0220-fu07/full-suite-1"
+ ],
+ "artifacts": [
+  {
+   "bytes": 51091,
+   "path": "docs/records/audits/2026-12/mdm-wave-0220-fu07/full-suite-1/build-platform.log",
+   "sha256": "c5f0b17ab324c040c082aab7128df337e90039ae13c1c3be3918b5b395968cdf"
+  },
+  {
+   "bytes": 5499,
+   "path": "docs/records/audits/2026-12/mdm-wave-0220-fu07/full-suite-1/full-api.log",
+   "sha256": "1ad0b872927fbf371d62af7946c6c86f4b1dfadd190d23d5b09658dd0f99d6d6"
+  },
+  {
+   "bytes": 11037408,
+   "path": "docs/records/audits/2026-12/mdm-wave-0220-fu07/full-suite-1/full-api.trx",
+   "sha256": "02c089e70235a74b7f260106bc72b6de045788ca7e6782aea2a0384b781eb86f"
+  },
+  {
+   "bytes": 15967,
+   "path": "docs/records/audits/2026-12/mdm-wave-0220-fu07/full-suite-1/full-app.log",
+   "sha256": "36e1df347e858786cc8d1d0cd8b743080446cb1dd275c9fde255a19d539ade94"
+  },
+  {
+   "bytes": 5601466,
+   "path": "docs/records/audits/2026-12/mdm-wave-0220-fu07/full-suite-1/full-app.trx",
+   "sha256": "0252f95934a48d6ce63fdf313be639ceaa2de7525abd04430084102d37e8d61e"
+  },
+  {
+   "bytes": 978,
+   "path": "docs/records/audits/2026-12/mdm-wave-0220-fu07/full-suite-1/full-arch.log",
+   "sha256": "46251d3fb15c1cb5696395e5cfb91bbe33f1436b187b174d7ef3ea74cfed5bc5"
+  },
+  {
+   "bytes": 393166,
+   "path": "docs/records/audits/2026-12/mdm-wave-0220-fu07/full-suite-1/full-arch.trx",
+   "sha256": "53ca6d3b155b8b4bca8e2256ef8bfcce6c14f12c6b1705e7371c444d7d9baa05"
+  },
+  {
+   "bytes": 1534,
+   "path": "docs/records/audits/2026-12/mdm-wave-0220-fu07/full-suite-1/full_suite.sh",
+   "sha256": "162ea30c75145e330e14b7f28d2cfac6f9da3de1be3b3bbcdbffdbd6ccffee38"
+  },
+  {
+   "bytes": 486,
+   "path": "docs/records/audits/2026-12/mdm-wave-0220-fu07/full-suite-1/known-failures-arch.txt",
+   "sha256": "71b6e39a62d1eabcedb25a6a41375912941fe0cf8e8e344f6f1fa5478fa0615e"
+  },
+  {
+   "bytes": 178,
+   "path": "docs/records/audits/2026-12/mdm-wave-0220-fu07/full-suite-1/load.txt",
+   "sha256": "83d2cf3471b03733f9150492a65caacf974fe08f7a15517462a01822f186f070"
+  },
+  {
+   "bytes": 1987,
+   "path": "docs/records/audits/2026-12/mdm-wave-0220-fu07/full-suite-1/mongod-after.txt",
+   "sha256": "f129acff2ad78b62a13d08fb91de2c51f9d2626a4833e806d7a658fe835992b2"
+  },
+  {
+   "bytes": 1523,
+   "path": "docs/records/audits/2026-12/mdm-wave-0220-fu07/full-suite-1/mongod-before.txt",
+   "sha256": "c200fa675ba6e64e9260218696524b65a68021dcb18297e29550bf7ebc896def"
+  },
+  {
+   "bytes": 0,
+   "path": "docs/records/audits/2026-12/mdm-wave-0220-fu07/full-suite-1/stderr.txt",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "bytes": 0,
+   "path": "docs/records/audits/2026-12/mdm-wave-0220-fu07/full-suite-1/stdout.txt",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+ ],
+ "commit": "54ce6dc2588dfee539144e5e1e3bdb5d6ef81131",
+ "cwd": ".",
+ "exit": 0,
+ "finished_utc": "2026-12-07T07:54:07Z",
+ "format": "run-record-v1",
+ "out": "docs/records/audits/2026-12/mdm-wave-0220-fu07/full-suite-1",
+ "started_utc": "2026-12-07T07:31:22Z",
+ "tool": {
+  "path": "scripts/run_record.py",
+  "sha256": "37bd43bae3296df1a569f73aa29d1bc15732ab703177321989aa171354ef09cf"
+ },
+ "tree": "7966423a318395609da40bdb7e0b9406dd2dab6e"
+}

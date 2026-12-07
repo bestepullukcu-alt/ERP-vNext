@@ -15,7 +15,7 @@ public sealed class ReturnIndexBehaviorTests
     [
         "INVALID_REQUEST", "RETURN_NOT_FOUND", "SHIPMENT_NOT_FOUND", "SHIPMENT_LINE_NOT_FOUND", "INVALID_RETURN_TRANSITION",
         "DISPOSITION_REQUIRED", "INVALID_RETURN_QUANTITY", "RETURN_QUANTITY_EXCEEDED", "RETURN_UOM_MISMATCH", "DUPLICATE_RETURN_LINE",
-        "SHIPMENT_NOT_RETURNABLE", "CORRELATION_ROOT_MISMATCH", "IDEMPOTENCY_KEY_REUSED", "RETURN_SOURCE_CHANGED",
+        "SHIPMENT_NOT_RETURNABLE", "IDEMPOTENCY_KEY_REUSED", "RETURN_SOURCE_CHANGED",
         "RETURN_SHIPMENT_ROOT_INVALID", "DEPENDENCY_RESPONSE_INVALID", "RETURN_SHIPMENT_ROOT_UNAVAILABLE",
         "REFERENCE_STATE_UNAVAILABLE", "DEPENDENCY_UNAVAILABLE", "PERSISTENCE_UNAVAILABLE", "INTERNAL_ERROR"
     ];
@@ -174,7 +174,9 @@ public sealed class ReturnIndexBehaviorTests
         Assert.DoesNotContain("createIntent.bodyText !== bodyText", _script);
         Assert.DoesNotContain("transitionIntent.bodyText !== bodyText", _script);
         Assert.Contains("'Idempotency-Key': key", _script);
-        Assert.Contains("failure.code === 'IDEMPOTENCY_KEY_REUSED' || failure.code === 'CORRELATION_ROOT_MISMATCH'", _script);
+        // MOD-0186 r12 §36 RR-9: only a reused key spends the intent; CORRELATION_ROOT_MISMATCH is no longer a Returns code.
+        Assert.Contains("if (failure.code === 'IDEMPOTENCY_KEY_REUSED') {", _script);
+        Assert.DoesNotContain("CORRELATION_ROOT_MISMATCH", _script);
         Assert.Contains("intent.blocked = true;", _script);
         Assert.Contains("if (createPending)", _script);
         Assert.Contains("if (transitionPending)", _script);

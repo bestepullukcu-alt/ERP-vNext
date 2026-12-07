@@ -1,0 +1,37 @@
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  Diten.BuildingBlocks.Security.Secrets -> /Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-fu07-dl1-r1/services/Diten.Building.Blocks/Diten.BuildingBlocks.Security.Secrets/bin/Debug/net8.0/Diten.BuildingBlocks.Security.Secrets.dll
+  Diten.BuildingBlocks.ModuleRegistration.Abstractions -> /Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-fu07-dl1-r1/services/Diten.Building.Blocks/src/Diten.BuildingBlocks.ModuleRegistration.Abstractions/bin/Debug/net8.0/Diten.BuildingBlocks.ModuleRegistration.Abstractions.dll
+  Diten.BuildingBlocks.ListExport -> /Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-fu07-dl1-r1/services/Diten.Building.Blocks/src/Diten.BuildingBlocks.ListExport/bin/Debug/net8.0/Diten.BuildingBlocks.ListExport.dll
+  Diten.MdmService.Domain -> /Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-fu07-dl1-r1/services/Diten.MdmService/src/Diten.MdmService.Domain/bin/Debug/net8.0/Diten.MdmService.Domain.dll
+  Diten.MdmService.Application -> /Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-fu07-dl1-r1/services/Diten.MdmService/src/Diten.MdmService.Application/bin/Debug/net8.0/Diten.MdmService.Application.dll
+  Diten.MdmService.Persistence -> /Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-fu07-dl1-r1/services/Diten.MdmService/src/Diten.MdmService.Persistence/bin/Debug/net8.0/Diten.MdmService.Persistence.dll
+  Diten.MdmService.Infrastructure -> /Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-fu07-dl1-r1/services/Diten.MdmService/src/Diten.MdmService.Infrastructure/bin/Debug/net8.0/Diten.MdmService.Infrastructure.dll
+  Diten.MdmService.Api -> /Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-fu07-dl1-r1/services/Diten.MdmService/src/Diten.MdmService.Api/bin/Debug/net8.0/Diten.MdmService.Api.dll
+  Diten.MdmService.Api.Tests -> /Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-fu07-dl1-r1/services/Diten.MdmService/tests/Diten.MdmService.Api.Tests/bin/Debug/net8.0/Diten.MdmService.Api.Tests.dll
+Test run for /Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-fu07-dl1-r1/services/Diten.MdmService/tests/Diten.MdmService.Api.Tests/bin/Debug/net8.0/Diten.MdmService.Api.Tests.dll (.NETCoreApp,Version=v8.0)
+VSTest version 17.11.1 (arm64)
+
+Starting test execution, please wait...
+A total of 1 test files matched the specified pattern.
+[xUnit.net 00:00:01.38]     Diten.MdmService.Api.Tests.ProductMasterContractFixtureTests.S4_Fixture_v11_is_the_contract_lines_current_file [SKIP]
+  Skipped Diten.MdmService.Api.Tests.ProductMasterContractFixtureTests.S4_Fixture_v11_is_the_contract_lines_current_file [1 ms]
+[xUnit.net 00:02:16.92]     Diten.MdmService.Api.Tests.ProductIdentifierHttpTests.Each_level_assignment_is_201_and_stores_the_padded_gtin14 [FAIL]
+[xUnit.net 00:02:16.99]     Diten.MdmService.Api.Tests.ProductIdentifierHttpTests.Own_origin_and_prefix_rules_answer_422_and_409 [FAIL]
+  Failed Diten.MdmService.Api.Tests.ProductIdentifierHttpTests.Each_level_assignment_is_201_and_stores_the_padded_gtin14 [57 ms]
+  Error Message:
+   Item × 8: 422 {"data":null,"statusCode":422,"isSuccessful":false,"errors":["GTIN_INVALID"]}
+  Stack Trace:
+     at Diten.MdmService.Api.Tests.ProductIdentifierHttpTests.Each_level_assignment_is_201_and_stores_the_padded_gtin14() in /Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-fu07-dl1-r1/services/Diten.MdmService/tests/Diten.MdmService.Api.Tests/ProductIdentifierHttpTests.cs:line 46
+--- End of stack trace from previous location ---
+  Failed Diten.MdmService.Api.Tests.ProductIdentifierHttpTests.Own_origin_and_prefix_rules_answer_422_and_409 [68 ms]
+  Error Message:
+   Assert.Equal() Failure: Values differ
+Expected: Tuple (UnprocessableEntity, "GTIN_PREFIX_MISMATCH")
+Actual:   Tuple (UnprocessableEntity, "GTIN_INVALID")
+  Stack Trace:
+     at Diten.MdmService.Api.Tests.ProductIdentifierHttpTests.Own_origin_and_prefix_rules_answer_422_and_409() in /Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-fu07-dl1-r1/services/Diten.MdmService/tests/Diten.MdmService.Api.Tests/ProductIdentifierHttpTests.cs:line 293
+--- End of stack trace from previous location ---
+Results File: /Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-fu07-dl1-r1/docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-1/sabotage-S4-api.trx
+
+Failed!  - Failed:     2, Passed:   345, Skipped:     1, Total:   348, Duration: 2 m 35 s - Diten.MdmService.Api.Tests.dll (net8.0)

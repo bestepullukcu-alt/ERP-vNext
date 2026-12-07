@@ -1,3 +1,4 @@
+using Diten.MdmService.Api.Services.LegalEntities;
 using Diten.MdmService.Application.Features.LegalEntity;
 using Diten.MdmService.Application.Features.LegalEntity.Commands;
 using Diten.MdmService.Application.Features.LegalEntity.Queries;
@@ -11,6 +12,7 @@ namespace Diten.MdmService.Api.Controllers;
 [Authorize]
 [ApiController]
 [Route("api/legal-entities")]
+[TypeFilter(typeof(LegalEntityApprovalBackfillGateFilter))]
 public sealed class LegalEntitiesController : CustomBaseController
 {
     private readonly IMediator _mediator;

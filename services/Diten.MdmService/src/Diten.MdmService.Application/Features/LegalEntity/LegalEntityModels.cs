@@ -97,13 +97,16 @@ public sealed record LegalEntityDetailDto(
 // Minimal cross-service shape consumed by Platform's MdmLegalEntityReferenceValidator (OrgUnit FK) and by the
 // Organization module's LegalEntityId select (renders Code + Name, hides the GUID). Code is additive.
 // LifecycleState MUST stay "ACTIVE" for referenceable entities — do not change without updating Platform.
+// MOD-0220 §22.3 item 1 (MDM-0220-DL1): ApprovalStatus is appended as the LAST positional member (additive; DRAFT |
+// SUBMITTED | APPROVED | REJECTED). It never takes part in the 404 decision, Referenceable or LifecycleState.
 public sealed record LegalEntityLookupDto(
     Guid LegalEntityId,
     string Code,
     string LegalName,
     string? DisplayName,
     string LifecycleState,
-    bool Referenceable);
+    bool Referenceable,
+    string ApprovalStatus);
 
 public static class LegalEntityRules
 {
@@ -142,12 +145,14 @@ public static class LegalEntityRules
 public static class LegalEntityMappings
 {
     // Applies the full create payload. OperationalStatus and technical identity/deletion/audit fields remain
-    // server-owned; the five owner-governance fields retain their existing create semantics.
+    // server-owned; the four other owner-governance fields retain their existing create semantics.
+    // MOD-0220 §22.3 item 4 (MDM-0220-DL1; approval-path decision Karar 1): create ALWAYS writes APPROVED. The request's
+    // ApprovalStatus member stays and is silently ignored (no 400), so no undefined number can be written either.
     public static void Apply(Domain.Entities.LegalEntity entity, LegalEntityWriteRequest r)
     {
         ApplyEditableFields(entity, r);
 
-        entity.ApprovalStatus = ParseEnum(r.ApprovalStatus, LegalEntityApprovalStatus.Draft);
+        entity.ApprovalStatus = LegalEntityApprovalStatus.Approved;
         entity.ReviewDueUtc = r.ReviewDueUtc;
         entity.SourceSystem = Clean(r.SourceSystem);
         entity.LegacyCode = Clean(r.LegacyCode);
@@ -242,7 +247,8 @@ public static class LegalEntityMappings
             e.LegalName,
             e.DisplayName,
             e.OperationalStatus.ToString().ToUpperInvariant(),
-            e.IsReferenceable);
+            e.IsReferenceable,
+            e.ApprovalStatus.ToString().ToUpperInvariant());
 
     private static string? Clean(string? value)
         => string.IsNullOrWhiteSpace(value) ? null : value.Trim();

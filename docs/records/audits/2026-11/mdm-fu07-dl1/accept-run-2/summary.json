@@ -1,0 +1,1344 @@
+{
+ "wp": "MDM-FU07-DL1",
+ "betik": "execution/domains/master-data-management/work-packs/scripts/mdm_fu07_dl1_accept.py",
+ "betik_sha256": "7e57a31982cbfb0abb8c9b96816c88865c50507a5c73b55259ebb93d34824c37",
+ "talimat": "execution/domains/master-data-management/work-packs/prompts/MDM-FU07-DL1-v1.3.md",
+ "base": "52304dae3f8fb0ad3e8f685427e496503f56c8fe",
+ "betik_sha256_ölçütü": "talimat kabul adımı: betik_sha256 = talimattaki ACCEPT_SHA256",
+ "paket": "execution/domains/master-data-management/module-packs/MOD-0290-FU07-product-identifiers-gtin.md",
+ "paket_sha256_beklenen": "6237e54fb59d6602e3657b0708dfe245368583f9ee1ba51304376cfcd4945e3c",
+ "out_dir": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2",
+ "çıkış": 0,
+ "sonuç": "KABUL KANITI YEŞİL — MOD-0290-FU07 DL-1 (AC-1…AC-10, AC-15…AC-18, AC-20)",
+ "yük": [
+  {
+   "adım": "taban app",
+   "yük_1dk": 9.85
+  },
+  {
+   "adım": "taban api",
+   "yük_1dk": 8.21
+  },
+  {
+   "adım": "taban arch",
+   "yük_1dk": 4.85
+  },
+  {
+   "adım": "sabotaj S1 api",
+   "yük_1dk": 4.92
+  },
+  {
+   "adım": "sabotaj S2 api",
+   "yük_1dk": 4.04
+  },
+  {
+   "adım": "sabotaj S3 api",
+   "yük_1dk": 4.54
+  },
+  {
+   "adım": "sabotaj S4 app",
+   "yük_1dk": 7.23
+  },
+  {
+   "adım": "sabotaj S4 api",
+   "yük_1dk": 10.0
+  },
+  {
+   "adım": "sabotaj S5 app",
+   "yük_1dk": 5.42
+  },
+  {
+   "adım": "sabotaj S6 app",
+   "yük_1dk": 7.44
+  },
+  {
+   "adım": "sabotaj S7 app",
+   "yük_1dk": 8.23
+  },
+  {
+   "adım": "sabotaj S8 app",
+   "yük_1dk": 7.98
+  },
+  {
+   "adım": "sabotaj S9 api",
+   "yük_1dk": 7.97
+  },
+  {
+   "adım": "sabotaj S10 app",
+   "yük_1dk": 4.41
+  },
+  {
+   "adım": "sabotaj S11 api",
+   "yük_1dk": 8.43
+  },
+  {
+   "adım": "sabotaj S12 app",
+   "yük_1dk": 4.56
+  },
+  {
+   "adım": "sabotaj S13 api",
+   "yük_1dk": 6.67
+  },
+  {
+   "adım": "sabotaj S14 app",
+   "yük_1dk": 4.24
+  },
+  {
+   "adım": "son app",
+   "yük_1dk": 6.85
+  },
+  {
+   "adım": "son api",
+   "yük_1dk": 9.31
+  },
+  {
+   "adım": "son arch",
+   "yük_1dk": 5.44
+  }
+ ],
+ "adımlar": {
+  "kapsam": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/diff-scope.json",
+  "statik": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/static.json",
+  "sabotaj_planı": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/anchors.json",
+  "taban": {
+   "özet": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-summary.json",
+   "yeşil": {
+    "app": true,
+    "api": true,
+    "arch": true
+   }
+  },
+  "sabotaj": {
+   "özet": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/sabotage-summary.json",
+   "ölçülen": 14,
+   "tuttu": 14
+  },
+  "son": {
+   "özet": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-final-summary.json",
+   "yeşil": {
+    "app": true,
+    "api": true,
+    "arch": true
+   }
+  },
+  "known_failures": {
+   "app": {
+    "komut": [
+     "python3",
+     "scripts/known_failures.py",
+     "check",
+     "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-final-app.trx",
+     "--suite",
+     "mdm-app"
+    ],
+    "suite": "mdm-app",
+    "çıkış": 0,
+    "çıktı": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/known-failures-app.txt"
+   },
+   "api": {
+    "komut": [
+     "python3",
+     "scripts/known_failures.py",
+     "check",
+     "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-final-api.trx",
+     "--suite",
+     "mdm-api"
+    ],
+    "suite": "mdm-api",
+    "çıkış": 0,
+    "çıktı": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/known-failures-api.txt"
+   },
+   "arch": {
+    "komut": [
+     "python3",
+     "scripts/known_failures.py",
+     "check",
+     "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-final-arch.trx",
+     "--suite",
+     "TenantArchitecture.ArchitectureTests"
+    ],
+    "suite": "TenantArchitecture.ArchitectureTests",
+    "çıkış": 0,
+    "çıktı": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/known-failures-arch.txt"
+   }
+  },
+  "mongod": {
+   "önce": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/mongod-before.txt",
+   "sonra": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/mongod-after.txt"
+  }
+ },
+ "git_status_out_dir_dışı_sonda": [],
+ "ac": {
+  "AC-1": {
+   "ölçüt": "Item / Lsku / Case / Pallet atama 201, GTIN-14 saklanır, 8 / 12 / 13 hane tamamlanır, yanlış kontrol hanesi 422 GTIN_INVALID; S4 kırmızı",
+   "sonuç": "geçti",
+   "kanıt": [
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-app.trx",
+     "test": "Gs1RulesTests.Eight_twelve_and_thirteen_digit_gtins_are_left_padded_to_fourteen",
+     "özet": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-app.trx",
+     "test": "Gs1RulesTests.A_wrong_check_digit_fifteen_digits_or_a_letter_is_invalid",
+     "özet": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-api.trx",
+     "test": "ProductIdentifierHttpTests.Each_level_assignment_is_201_and_stores_the_padded_gtin14",
+     "özet": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-api.trx",
+     "test": "ProductIdentifierHttpTests.A_wrong_check_digit_is_422_gtin_invalid_and_nothing_is_written",
+     "özet": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-final-app.trx",
+     "test": "Gs1RulesTests.Eight_twelve_and_thirteen_digit_gtins_are_left_padded_to_fourteen",
+     "özet": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-final-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-final-app.trx",
+     "test": "Gs1RulesTests.A_wrong_check_digit_fifteen_digits_or_a_letter_is_invalid",
+     "özet": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-final-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-final-api.trx",
+     "test": "ProductIdentifierHttpTests.Each_level_assignment_is_201_and_stores_the_padded_gtin14",
+     "özet": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-final-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-final-api.trx",
+     "test": "ProductIdentifierHttpTests.A_wrong_check_digit_is_422_gtin_invalid_and_nothing_is_written",
+     "özet": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-final-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/sabotage-summary.json",
+     "satır": "sabotajlar[S4].tuttu"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/sabotage-S4-app.trx",
+     "test": "outcome=Failed: Gs1RulesTests.Eight_twelve_and_thirteen_digit_gtins_are_left_padded_to_fourteen"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/sabotage-S4-api.trx",
+     "test": "outcome=Failed: ProductIdentifierHttpTests.Each_level_assignment_is_201_and_stores_the_padded_gtin14"
+    }
+   ]
+  },
+  "AC-2": {
+   "ölçüt": "aynı GTIN ikinci kez (Retired dahil) 409 GTIN_CONFLICT; eşzamanlı iki atamada tam biri; S1 kırmızı",
+   "sonuç": "geçti",
+   "kanıt": [
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-api.trx",
+     "test": "ProductIdentifierHttpTests.The_same_gtin_on_another_level_target_or_a_retired_row_is_409_gtin_conflict",
+     "özet": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-api.trx",
+     "test": "ProductIdentifierHttpTests.Two_concurrent_assignments_of_one_gtin_let_exactly_one_succeed",
+     "özet": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-api.trx",
+     "test": "ProductIdentifierHttpTests.The_gtin_index_keeps_retired_rows_so_a_direct_second_insert_is_refused",
+     "özet": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-final-api.trx",
+     "test": "ProductIdentifierHttpTests.The_same_gtin_on_another_level_target_or_a_retired_row_is_409_gtin_conflict",
+     "özet": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-final-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-final-api.trx",
+     "test": "ProductIdentifierHttpTests.Two_concurrent_assignments_of_one_gtin_let_exactly_one_succeed",
+     "özet": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-final-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-final-api.trx",
+     "test": "ProductIdentifierHttpTests.The_gtin_index_keeps_retired_rows_so_a_direct_second_insert_is_refused",
+     "özet": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-final-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/sabotage-summary.json",
+     "satır": "sabotajlar[S1].tuttu"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/sabotage-S1-api.trx",
+     "test": "outcome=Failed: ProductIdentifierHttpTests.The_gtin_index_keeps_retired_rows_so_a_direct_second_insert_is_refused"
+    }
+   ]
+  },
+  "AC-3": {
+   "ölçüt": "başka kiracı 404; başka kiracıdaki aynı GTIN engellemez; S2 kırmızı",
+   "sonuç": "geçti",
+   "kanıt": [
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-api.trx",
+     "test": "ProductIdentifierHttpTests.Another_tenants_identifier_target_and_gtin_are_404_and_its_gtin_does_not_block",
+     "özet": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-final-api.trx",
+     "test": "ProductIdentifierHttpTests.Another_tenants_identifier_target_and_gtin_are_404_and_its_gtin_does_not_block",
+     "özet": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-final-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/sabotage-summary.json",
+     "satır": "sabotajlar[S2].tuttu"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/sabotage-S2-api.trx",
+     "test": "outcome=Failed: ProductIdentifierHttpTests.Another_tenants_identifier_target_and_gtin_are_404_and_its_gtin_does_not_block"
+    }
+   ]
+  },
+  "AC-4": {
+   "ölçüt": "emekliye ayırma 400 / 200, çözümlemede status Retired, geri çekme yalnız taslakta, §12 matrisinin her hücresi",
+   "sonuç": "geçti",
+   "kanıt": [
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-api.trx",
+     "test": "ProductIdentifierHttpTests.Retirement_needs_a_reason_and_a_retired_gtin_resolves_with_status_retired",
+     "özet": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-api.trx",
+     "test": "ProductIdentifierHttpTests.Every_cell_of_the_target_status_matrix_answers_as_section_12",
+     "özet": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-final-api.trx",
+     "test": "ProductIdentifierHttpTests.Retirement_needs_a_reason_and_a_retired_gtin_resolves_with_status_retired",
+     "özet": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-final-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-final-api.trx",
+     "test": "ProductIdentifierHttpTests.Every_cell_of_the_target_status_matrix_answers_as_section_12",
+     "özet": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-final-summary.json"
+    }
+   ]
+  },
+  "AC-5": {
+   "ölçüt": "Own önek kuralı 422 (GTIN-8 dahil), önek ekleme 422 / 409",
+   "sonuç": "geçti",
+   "kanıt": [
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-app.trx",
+     "test": "Gs1RulesTests.Own_needs_an_active_prefix_and_gtin8_is_never_own",
+     "özet": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-app.trx",
+     "test": "Gs1RulesTests.A_prefix_that_extends_or_is_extended_by_an_active_prefix_conflicts",
+     "özet": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-api.trx",
+     "test": "ProductIdentifierHttpTests.Own_origin_and_prefix_rules_answer_422_and_409",
+     "özet": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-final-app.trx",
+     "test": "Gs1RulesTests.Own_needs_an_active_prefix_and_gtin8_is_never_own",
+     "özet": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-final-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-final-app.trx",
+     "test": "Gs1RulesTests.A_prefix_that_extends_or_is_extended_by_an_active_prefix_conflicts",
+     "özet": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-final-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-final-api.trx",
+     "test": "ProductIdentifierHttpTests.Own_origin_and_prefix_rules_answer_422_and_409",
+     "özet": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-final-summary.json"
+    }
+   ]
+  },
+  "AC-6": {
+   "ölçüt": "FG ucu: mevcut testler ve StockBehaviourHttpTests yeşil, emekli yarısı 409, koli 409, A → B, işlem içi hata, aynı anahtar; S5 / S6 / S7 kırmızı",
+   "sonuç": "geçti",
+   "kanıt": [
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-app.trx",
+     "test": "StockBehaviourMongoTests.A_gtin_with_a_wrong_check_digit_is_refused_by_name",
+     "özet": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-app.trx",
+     "test": "StockBehaviourMongoTests.A_gtin_held_by_another_live_finished_good_is_refused_and_a_retired_ones_is_free",
+     "özet": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-app.trx",
+     "test": "StockBehaviourMongoTests.The_unique_index_refuses_a_gtin_race_the_pre_check_cannot_see_and_null_gtins_never_collide",
+     "özet": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-app.trx",
+     "test": "StockBehaviourMongoTests.A_cancelled_draft_gives_its_gtin_back_and_a_new_finished_good_takes_it",
+     "özet": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-app.trx",
+     "test": "StockBehaviourMongoTests.A_gtin_held_on_a_case_level_row_is_refused_with_fg_gtin_conflict",
+     "özet": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-app.trx",
+     "test": "FinishedGoodGtinRegistryTransactionTests.A_draft_change_from_a_to_b_withdraws_a_and_writes_b_active",
+     "özet": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-app.trx",
+     "test": "FinishedGoodGtinRegistryTransactionTests.A_failure_inside_the_finished_good_gtin_transaction_changes_neither_collection",
+     "özet": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-app.trx",
+     "test": "FinishedGoodGtinRegistryTransactionTests.The_same_idempotency_key_and_body_answers_the_same_result_without_a_second_write",
+     "özet": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-final-app.trx",
+     "test": "StockBehaviourMongoTests.A_gtin_with_a_wrong_check_digit_is_refused_by_name",
+     "özet": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-final-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-final-app.trx",
+     "test": "StockBehaviourMongoTests.A_gtin_held_by_another_live_finished_good_is_refused_and_a_retired_ones_is_free",
+     "özet": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-final-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-final-app.trx",
+     "test": "StockBehaviourMongoTests.The_unique_index_refuses_a_gtin_race_the_pre_check_cannot_see_and_null_gtins_never_collide",
+     "özet": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-final-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-final-app.trx",
+     "test": "StockBehaviourMongoTests.A_cancelled_draft_gives_its_gtin_back_and_a_new_finished_good_takes_it",
+     "özet": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-final-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-final-app.trx",
+     "test": "StockBehaviourMongoTests.A_gtin_held_on_a_case_level_row_is_refused_with_fg_gtin_conflict",
+     "özet": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-final-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-final-app.trx",
+     "test": "FinishedGoodGtinRegistryTransactionTests.A_draft_change_from_a_to_b_withdraws_a_and_writes_b_active",
+     "özet": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-final-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-final-app.trx",
+     "test": "FinishedGoodGtinRegistryTransactionTests.A_failure_inside_the_finished_good_gtin_transaction_changes_neither_collection",
+     "özet": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-final-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-final-app.trx",
+     "test": "FinishedGoodGtinRegistryTransactionTests.The_same_idempotency_key_and_body_answers_the_same_result_without_a_second_write",
+     "özet": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-final-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-api.trx",
+     "sınıf": "StockBehaviourHttpTests",
+     "satır": "zorunlu_sınıflar.StockBehaviourHttpTests.hepsi_geçti"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-final-api.trx",
+     "sınıf": "StockBehaviourHttpTests",
+     "satır": "zorunlu_sınıflar.StockBehaviourHttpTests.hepsi_geçti"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/sabotage-summary.json",
+     "satır": "sabotajlar[S5, S6, S7].tuttu"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/sabotage-S5-app.trx",
+     "test": "outcome=Failed: StockBehaviourMongoTests.A_gtin_held_on_a_case_level_row_is_refused_with_fg_gtin_conflict"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/sabotage-S6-app.trx",
+     "test": "outcome=Failed: StockBehaviourMongoTests.A_gtin_held_by_another_live_finished_good_is_refused_and_a_retired_ones_is_free"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/sabotage-S7-app.trx",
+     "test": "outcome=Failed: FinishedGoodGtinRegistryTransactionTests.A_failure_inside_the_finished_good_gtin_transaction_changes_neither_collection"
+    }
+   ]
+  },
+  "AC-7": {
+   "ölçüt": "göç K-11, ikinci koşu değişiklik yok, açılış durmaz, çiti kapalı kiracı atlanır; S8 kırmızı",
+   "sonuç": "geçti",
+   "kanıt": [
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-app.trx",
+     "test": "ProductIdentifierMigrationTests.A_conflict_gives_the_live_finished_good_an_active_row_and_reports_the_retired_ones",
+     "özet": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-app.trx",
+     "test": "ProductIdentifierMigrationTests.With_only_retired_holders_the_most_recently_retired_finished_good_gets_a_retired_row",
+     "özet": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-app.trx",
+     "test": "ProductIdentifierMigrationTests.A_second_run_changes_nothing",
+     "özet": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-app.trx",
+     "test": "ProductIdentifierMigrationTests.A_tenant_whose_fence_is_closed_is_skipped_and_reported",
+     "özet": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-app.trx",
+     "test": "ProductIdentifierMigrationTests.A_failing_migration_never_stops_startup",
+     "özet": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-final-app.trx",
+     "test": "ProductIdentifierMigrationTests.A_conflict_gives_the_live_finished_good_an_active_row_and_reports_the_retired_ones",
+     "özet": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-final-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-final-app.trx",
+     "test": "ProductIdentifierMigrationTests.With_only_retired_holders_the_most_recently_retired_finished_good_gets_a_retired_row",
+     "özet": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-final-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-final-app.trx",
+     "test": "ProductIdentifierMigrationTests.A_second_run_changes_nothing",
+     "özet": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-final-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-final-app.trx",
+     "test": "ProductIdentifierMigrationTests.A_tenant_whose_fence_is_closed_is_skipped_and_reported",
+     "özet": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-final-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-final-app.trx",
+     "test": "ProductIdentifierMigrationTests.A_failing_migration_never_stops_startup",
+     "özet": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-final-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/sabotage-summary.json",
+     "satır": "sabotajlar[S8].tuttu"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/sabotage-S8-app.trx",
+     "test": "outcome=Failed: ProductIdentifierMigrationTests.With_only_retired_holders_the_most_recently_retired_finished_good_gets_a_retired_row"
+    }
+   ]
+  },
+  "AC-8": {
+   "ölçüt": "çözümleme, identifiers[], önek okuması sözleşme şemasına uyar; FG gtin ve LSKU / Kalem gtin null değişmez (ProductMasterS4HttpTests yeşil); fikstür sözleşmeyle birebir, pin sabitleri ve :62 sürüm satırı, SOURCE.txt kalıcı biçim, v1.0 değişmedi (ProductMasterContractFixtureTests yeşil, S4_Fixture_v11_is_the_contract_lines_current_file yalnız CONTRACT_LINE_ABSENT ile atlandı); S9 kırmızı",
+   "sonuç": "geçti",
+   "kanıt": [
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-api.trx",
+     "test": "ProductMasterIdentifierContractTests.Resolution_identifiers_and_prefix_reads_match_the_contract_schema",
+     "özet": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-api.trx",
+     "test": "ProductMasterIdentifierContractTests.Lsku_gtin_stays_null_while_its_gtin_is_in_identifiers",
+     "özet": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-final-api.trx",
+     "test": "ProductMasterIdentifierContractTests.Resolution_identifiers_and_prefix_reads_match_the_contract_schema",
+     "özet": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-final-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-final-api.trx",
+     "test": "ProductMasterIdentifierContractTests.Lsku_gtin_stays_null_while_its_gtin_is_in_identifiers",
+     "özet": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-final-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-api.trx",
+     "sınıf": "ProductMasterS4HttpTests",
+     "satır": "zorunlu_sınıflar.ProductMasterS4HttpTests.hepsi_geçti"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-api.trx",
+     "sınıf": "ProductMasterContractFixtureTests",
+     "satır": "zorunlu_sınıflar.ProductMasterContractFixtureTests.hepsi_geçti"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-final-api.trx",
+     "sınıf": "ProductMasterS4HttpTests",
+     "satır": "zorunlu_sınıflar.ProductMasterS4HttpTests.hepsi_geçti"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-final-api.trx",
+     "sınıf": "ProductMasterContractFixtureTests",
+     "satır": "zorunlu_sınıflar.ProductMasterContractFixtureTests.hepsi_geçti"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/sabotage-summary.json",
+     "satır": "sabotajlar[S9].tuttu"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/sabotage-S9-api.trx",
+     "test": "outcome=Failed: ProductMasterIdentifierContractTests.Lsku_gtin_stays_null_while_its_gtin_is_in_identifiers"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/static.json",
+     "satır": "ProductMasterContractFixtureTests.cs:62 sürüm satırı = sözleşme info.version, SOURCE.txt 'v1.1 copied at:' kalıcı biçim (sürüm, depo yolu, sözleşme commit'i; dal / çalışma ağacı adı yok), SOURCE.txt worktree: / v1.1: / v1.0: satırları tabandakiyle aynı, fikstür YAML = sözleşme YAML (bayt), pin V11Js"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-summary.json",
+     "satır": "projeler.api.izinli_atlama"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-final-summary.json",
+     "satır": "projeler.api.izinli_atlama"
+    }
+   ]
+  },
+  "AC-9": {
+   "ölçüt": "her yazma tek yol b denetim kaydı, göç sistem aktörüyle, olay adları tablodaki gibi; AuditTrailStandardTests yalnız bilinen kırmızılar, known_failures arch çıkış 0; S13 kırmızı",
+   "sonuç": "geçti",
+   "kanıt": [
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-api.trx",
+     "test": "ProductIdentifierAuditTests.Every_ledger_and_prefix_write_produces_one_path_b_audit_record_with_the_table_event_name",
+     "özet": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-api.trx",
+     "test": "ProductIdentifierAuditTests.The_migration_runner_sends_the_command_through_mediatr_and_each_row_is_audited_with_the_system_actor",
+     "özet": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-final-api.trx",
+     "test": "ProductIdentifierAuditTests.Every_ledger_and_prefix_write_produces_one_path_b_audit_record_with_the_table_event_name",
+     "özet": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-final-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-final-api.trx",
+     "test": "ProductIdentifierAuditTests.The_migration_runner_sends_the_command_through_mediatr_and_each_row_is_audited_with_the_system_actor",
+     "özet": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-final-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/sabotage-summary.json",
+     "satır": "sabotajlar[S13].tuttu"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/sabotage-S13-api.trx",
+     "test": "outcome=Failed: ProductIdentifierAuditTests.The_migration_runner_sends_the_command_through_mediatr_and_each_row_is_audited_with_the_system_actor"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-arch.trx",
+     "sınıf": "AuditTrailStandardTests",
+     "özet": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-final-arch.trx",
+     "sınıf": "AuditTrailStandardTests",
+     "özet": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-final-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/known-failures-arch.txt",
+     "satır": "ÖZET"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/static.json",
+     "satır": "src: gs1-company-prefix.added, src: gs1-company-prefix.retired, src: product-identifier.assigned, src: product-identifier.migrated, src: product-identifier.retired, src: product-identifier.withdrawn, src: system:mdm-gtin-migration"
+    }
+   ]
+  },
+  "AC-10": {
+   "ölçüt": "S1…S14 her biri adlı testte kırmızı ve kırmızı yalnız o sınıfta (B5), geri alınca bayt eşit ve son koşu yeşil; sonda git status yalnız --out-dir",
+   "sonuç": "geçti",
+   "kanıt": [
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/sabotage-summary.json",
+     "satır": "hepsi_tuttu"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/summary.json",
+     "satır": "git_status_out_dir_dışı_sonda"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-app.trx",
+     "test": "Gs1RulesTests.Eight_twelve_and_thirteen_digit_gtins_are_left_padded_to_fourteen",
+     "özet": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-app.trx",
+     "test": "Gs1RulesTests.A_wrong_check_digit_fifteen_digits_or_a_letter_is_invalid",
+     "özet": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-app.trx",
+     "test": "Gs1RulesTests.Own_needs_an_active_prefix_and_gtin8_is_never_own",
+     "özet": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-app.trx",
+     "test": "Gs1RulesTests.A_prefix_that_extends_or_is_extended_by_an_active_prefix_conflicts",
+     "özet": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-app.trx",
+     "test": "StockBehaviourMongoTests.A_gtin_with_a_wrong_check_digit_is_refused_by_name",
+     "özet": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-app.trx",
+     "test": "StockBehaviourMongoTests.A_gtin_held_by_another_live_finished_good_is_refused_and_a_retired_ones_is_free",
+     "özet": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-app.trx",
+     "test": "StockBehaviourMongoTests.The_unique_index_refuses_a_gtin_race_the_pre_check_cannot_see_and_null_gtins_never_collide",
+     "özet": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-app.trx",
+     "test": "StockBehaviourMongoTests.A_cancelled_draft_gives_its_gtin_back_and_a_new_finished_good_takes_it",
+     "özet": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-app.trx",
+     "test": "StockBehaviourMongoTests.A_gtin_held_on_a_case_level_row_is_refused_with_fg_gtin_conflict",
+     "özet": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-app.trx",
+     "test": "FinishedGoodGtinRegistryTransactionTests.A_draft_change_from_a_to_b_withdraws_a_and_writes_b_active",
+     "özet": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-app.trx",
+     "test": "FinishedGoodGtinRegistryTransactionTests.A_failure_inside_the_finished_good_gtin_transaction_changes_neither_collection",
+     "özet": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-app.trx",
+     "test": "FinishedGoodGtinRegistryTransactionTests.The_same_idempotency_key_and_body_answers_the_same_result_without_a_second_write",
+     "özet": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-app.trx",
+     "test": "FinishedGoodGtinRegistryTransactionTests.Cancelling_a_finished_good_draft_withdraws_its_sales_box_case_and_pallet_rows",
+     "özet": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-app.trx",
+     "test": "FinishedGoodGtinRegistryTransactionTests.Cancelling_an_lsku_draft_withdraws_its_row",
+     "özet": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-app.trx",
+     "test": "FinishedGoodGtinRegistryTransactionTests.A_failure_inside_the_finished_good_draft_cancel_transaction_changes_nothing",
+     "özet": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-app.trx",
+     "test": "FinishedGoodGtinRegistryTransactionTests.A_failure_inside_the_lsku_draft_cancel_transaction_changes_neither_the_lsku_nor_its_row",
+     "özet": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-app.trx",
+     "test": "ProductIdentifierMigrationTests.A_conflict_gives_the_live_finished_good_an_active_row_and_reports_the_retired_ones",
+     "özet": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-app.trx",
+     "test": "ProductIdentifierMigrationTests.With_only_retired_holders_the_most_recently_retired_finished_good_gets_a_retired_row",
+     "özet": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-app.trx",
+     "test": "ProductIdentifierMigrationTests.A_second_run_changes_nothing",
+     "özet": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-app.trx",
+     "test": "ProductIdentifierMigrationTests.A_tenant_whose_fence_is_closed_is_skipped_and_reported",
+     "özet": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-app.trx",
+     "test": "ProductIdentifierMigrationTests.A_failing_migration_never_stops_startup",
+     "özet": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-app.trx",
+     "test": "ProductIdentifierIndexReadinessTests.Without_the_gtin_index_ledger_writes_are_503_and_change_nothing_then_succeed_once_it_is_ready",
+     "özet": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-app.trx",
+     "test": "ProductIdentifierIndexReadinessTests.Without_the_gtin_index_the_migration_skips_the_tenant",
+     "özet": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-app.trx",
+     "test": "ProductLegalEntityScopeWriteAdmissionContractTests.Mutation_inventory_is_exactly_the_frozen_30_commands_and_has_no_unclassified_thirty_first_writer",
+     "özet": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-api.trx",
+     "test": "ProductIdentifierHttpTests.Each_level_assignment_is_201_and_stores_the_padded_gtin14",
+     "özet": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-api.trx",
+     "test": "ProductIdentifierHttpTests.A_wrong_check_digit_is_422_gtin_invalid_and_nothing_is_written",
+     "özet": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-api.trx",
+     "test": "ProductIdentifierHttpTests.The_same_gtin_on_another_level_target_or_a_retired_row_is_409_gtin_conflict",
+     "özet": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-api.trx",
+     "test": "ProductIdentifierHttpTests.Two_concurrent_assignments_of_one_gtin_let_exactly_one_succeed",
+     "özet": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-api.trx",
+     "test": "ProductIdentifierHttpTests.The_gtin_index_keeps_retired_rows_so_a_direct_second_insert_is_refused",
+     "özet": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-api.trx",
+     "test": "ProductIdentifierHttpTests.Another_tenants_identifier_target_and_gtin_are_404_and_its_gtin_does_not_block",
+     "özet": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-api.trx",
+     "test": "ProductIdentifierHttpTests.Retirement_needs_a_reason_and_a_retired_gtin_resolves_with_status_retired",
+     "özet": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-api.trx",
+     "test": "ProductIdentifierHttpTests.Every_cell_of_the_target_status_matrix_answers_as_section_12",
+     "özet": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-api.trx",
+     "test": "ProductIdentifierHttpTests.Own_origin_and_prefix_rules_answer_422_and_409",
+     "özet": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-api.trx",
+     "test": "ProductIdentifierHttpTests.Out_of_scope_finished_good_and_lsku_targets_are_404_on_every_door_and_absent_from_the_list",
+     "özet": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-api.trx",
+     "test": "ProductIdentifierHttpTests.Item_rows_are_visible_whatever_the_legal_entity_scope",
+     "özet": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-api.trx",
+     "test": "ProductIdentifierHttpTests.Sales_box_rows_are_422_on_the_ledger_doors",
+     "özet": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-api.trx",
+     "test": "ProductIdentifierHttpTests.Own_assignment_under_a_retired_prefix_is_422_gtin_prefix_mismatch",
+     "özet": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-api.trx",
+     "test": "ProductIdentifierHttpTests.The_same_idempotency_key_on_prefix_commands_writes_once",
+     "özet": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-api.trx",
+     "test": "ProductMasterIdentifierContractTests.Resolution_identifiers_and_prefix_reads_match_the_contract_schema",
+     "özet": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-api.trx",
+     "test": "ProductMasterIdentifierContractTests.Lsku_gtin_stays_null_while_its_gtin_is_in_identifiers",
+     "özet": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-api.trx",
+     "test": "ProductIdentifierAuditTests.Every_ledger_and_prefix_write_produces_one_path_b_audit_record_with_the_table_event_name",
+     "özet": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-api.trx",
+     "test": "ProductIdentifierAuditTests.The_migration_runner_sends_the_command_through_mediatr_and_each_row_is_audited_with_the_system_actor",
+     "özet": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-final-app.trx",
+     "test": "Gs1RulesTests.Eight_twelve_and_thirteen_digit_gtins_are_left_padded_to_fourteen",
+     "özet": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-final-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-final-app.trx",
+     "test": "Gs1RulesTests.A_wrong_check_digit_fifteen_digits_or_a_letter_is_invalid",
+     "özet": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-final-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-final-app.trx",
+     "test": "Gs1RulesTests.Own_needs_an_active_prefix_and_gtin8_is_never_own",
+     "özet": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-final-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-final-app.trx",
+     "test": "Gs1RulesTests.A_prefix_that_extends_or_is_extended_by_an_active_prefix_conflicts",
+     "özet": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-final-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-final-app.trx",
+     "test": "StockBehaviourMongoTests.A_gtin_with_a_wrong_check_digit_is_refused_by_name",
+     "özet": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-final-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-final-app.trx",
+     "test": "StockBehaviourMongoTests.A_gtin_held_by_another_live_finished_good_is_refused_and_a_retired_ones_is_free",
+     "özet": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-final-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-final-app.trx",
+     "test": "StockBehaviourMongoTests.The_unique_index_refuses_a_gtin_race_the_pre_check_cannot_see_and_null_gtins_never_collide",
+     "özet": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-final-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-final-app.trx",
+     "test": "StockBehaviourMongoTests.A_cancelled_draft_gives_its_gtin_back_and_a_new_finished_good_takes_it",
+     "özet": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-final-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-final-app.trx",
+     "test": "StockBehaviourMongoTests.A_gtin_held_on_a_case_level_row_is_refused_with_fg_gtin_conflict",
+     "özet": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-final-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-final-app.trx",
+     "test": "FinishedGoodGtinRegistryTransactionTests.A_draft_change_from_a_to_b_withdraws_a_and_writes_b_active",
+     "özet": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-final-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-final-app.trx",
+     "test": "FinishedGoodGtinRegistryTransactionTests.A_failure_inside_the_finished_good_gtin_transaction_changes_neither_collection",
+     "özet": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-final-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-final-app.trx",
+     "test": "FinishedGoodGtinRegistryTransactionTests.The_same_idempotency_key_and_body_answers_the_same_result_without_a_second_write",
+     "özet": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-final-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-final-app.trx",
+     "test": "FinishedGoodGtinRegistryTransactionTests.Cancelling_a_finished_good_draft_withdraws_its_sales_box_case_and_pallet_rows",
+     "özet": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-final-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-final-app.trx",
+     "test": "FinishedGoodGtinRegistryTransactionTests.Cancelling_an_lsku_draft_withdraws_its_row",
+     "özet": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-final-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-final-app.trx",
+     "test": "FinishedGoodGtinRegistryTransactionTests.A_failure_inside_the_finished_good_draft_cancel_transaction_changes_nothing",
+     "özet": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-final-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-final-app.trx",
+     "test": "FinishedGoodGtinRegistryTransactionTests.A_failure_inside_the_lsku_draft_cancel_transaction_changes_neither_the_lsku_nor_its_row",
+     "özet": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-final-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-final-app.trx",
+     "test": "ProductIdentifierMigrationTests.A_conflict_gives_the_live_finished_good_an_active_row_and_reports_the_retired_ones",
+     "özet": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-final-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-final-app.trx",
+     "test": "ProductIdentifierMigrationTests.With_only_retired_holders_the_most_recently_retired_finished_good_gets_a_retired_row",
+     "özet": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-final-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-final-app.trx",
+     "test": "ProductIdentifierMigrationTests.A_second_run_changes_nothing",
+     "özet": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-final-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-final-app.trx",
+     "test": "ProductIdentifierMigrationTests.A_tenant_whose_fence_is_closed_is_skipped_and_reported",
+     "özet": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-final-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-final-app.trx",
+     "test": "ProductIdentifierMigrationTests.A_failing_migration_never_stops_startup",
+     "özet": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-final-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-final-app.trx",
+     "test": "ProductIdentifierIndexReadinessTests.Without_the_gtin_index_ledger_writes_are_503_and_change_nothing_then_succeed_once_it_is_ready",
+     "özet": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-final-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-final-app.trx",
+     "test": "ProductIdentifierIndexReadinessTests.Without_the_gtin_index_the_migration_skips_the_tenant",
+     "özet": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-final-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-final-app.trx",
+     "test": "ProductLegalEntityScopeWriteAdmissionContractTests.Mutation_inventory_is_exactly_the_frozen_30_commands_and_has_no_unclassified_thirty_first_writer",
+     "özet": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-final-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-final-api.trx",
+     "test": "ProductIdentifierHttpTests.Each_level_assignment_is_201_and_stores_the_padded_gtin14",
+     "özet": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-final-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-final-api.trx",
+     "test": "ProductIdentifierHttpTests.A_wrong_check_digit_is_422_gtin_invalid_and_nothing_is_written",
+     "özet": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-final-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-final-api.trx",
+     "test": "ProductIdentifierHttpTests.The_same_gtin_on_another_level_target_or_a_retired_row_is_409_gtin_conflict",
+     "özet": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-final-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-final-api.trx",
+     "test": "ProductIdentifierHttpTests.Two_concurrent_assignments_of_one_gtin_let_exactly_one_succeed",
+     "özet": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-final-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-final-api.trx",
+     "test": "ProductIdentifierHttpTests.The_gtin_index_keeps_retired_rows_so_a_direct_second_insert_is_refused",
+     "özet": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-final-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-final-api.trx",
+     "test": "ProductIdentifierHttpTests.Another_tenants_identifier_target_and_gtin_are_404_and_its_gtin_does_not_block",
+     "özet": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-final-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-final-api.trx",
+     "test": "ProductIdentifierHttpTests.Retirement_needs_a_reason_and_a_retired_gtin_resolves_with_status_retired",
+     "özet": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-final-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-final-api.trx",
+     "test": "ProductIdentifierHttpTests.Every_cell_of_the_target_status_matrix_answers_as_section_12",
+     "özet": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-final-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-final-api.trx",
+     "test": "ProductIdentifierHttpTests.Own_origin_and_prefix_rules_answer_422_and_409",
+     "özet": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-final-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-final-api.trx",
+     "test": "ProductIdentifierHttpTests.Out_of_scope_finished_good_and_lsku_targets_are_404_on_every_door_and_absent_from_the_list",
+     "özet": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-final-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-final-api.trx",
+     "test": "ProductIdentifierHttpTests.Item_rows_are_visible_whatever_the_legal_entity_scope",
+     "özet": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-final-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-final-api.trx",
+     "test": "ProductIdentifierHttpTests.Sales_box_rows_are_422_on_the_ledger_doors",
+     "özet": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-final-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-final-api.trx",
+     "test": "ProductIdentifierHttpTests.Own_assignment_under_a_retired_prefix_is_422_gtin_prefix_mismatch",
+     "özet": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-final-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-final-api.trx",
+     "test": "ProductIdentifierHttpTests.The_same_idempotency_key_on_prefix_commands_writes_once",
+     "özet": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-final-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-final-api.trx",
+     "test": "ProductMasterIdentifierContractTests.Resolution_identifiers_and_prefix_reads_match_the_contract_schema",
+     "özet": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-final-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-final-api.trx",
+     "test": "ProductMasterIdentifierContractTests.Lsku_gtin_stays_null_while_its_gtin_is_in_identifiers",
+     "özet": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-final-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-final-api.trx",
+     "test": "ProductIdentifierAuditTests.Every_ledger_and_prefix_write_produces_one_path_b_audit_record_with_the_table_event_name",
+     "özet": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-final-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-final-api.trx",
+     "test": "ProductIdentifierAuditTests.The_migration_runner_sends_the_command_through_mediatr_and_each_row_is_audited_with_the_system_actor",
+     "özet": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-final-summary.json"
+    }
+   ],
+   "kule_okuması": "betiğin 'geçti'si yeterli değil: kule anchors.json ve sabotage-summary.json'daki her düzenlemeyi kule_tanımı ile yan yana okur; tanımı gerçekleştirmeyen düzenleme AC-10'u kaldırır"
+  },
+  "AC-15": {
+   "ölçüt": "kapsam dışı FG / LSKU 404 ve listede yok, Kalem kapsamdan bağımsız, dört komut ExactMutationCommands'ta (26 → 30), ProductLegalEntityScopeWriteAdmissionContractTests yeşil; S3 kırmızı",
+   "sonuç": "geçti",
+   "kanıt": [
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-api.trx",
+     "test": "ProductIdentifierHttpTests.Out_of_scope_finished_good_and_lsku_targets_are_404_on_every_door_and_absent_from_the_list",
+     "özet": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-api.trx",
+     "test": "ProductIdentifierHttpTests.Item_rows_are_visible_whatever_the_legal_entity_scope",
+     "özet": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-app.trx",
+     "test": "ProductLegalEntityScopeWriteAdmissionContractTests.Mutation_inventory_is_exactly_the_frozen_30_commands_and_has_no_unclassified_thirty_first_writer",
+     "özet": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-final-api.trx",
+     "test": "ProductIdentifierHttpTests.Out_of_scope_finished_good_and_lsku_targets_are_404_on_every_door_and_absent_from_the_list",
+     "özet": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-final-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-final-api.trx",
+     "test": "ProductIdentifierHttpTests.Item_rows_are_visible_whatever_the_legal_entity_scope",
+     "özet": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-final-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-final-app.trx",
+     "test": "ProductLegalEntityScopeWriteAdmissionContractTests.Mutation_inventory_is_exactly_the_frozen_30_commands_and_has_no_unclassified_thirty_first_writer",
+     "özet": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-final-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-app.trx",
+     "sınıf": "ProductLegalEntityScopeWriteAdmissionContractTests",
+     "satır": "zorunlu_sınıflar.ProductLegalEntityScopeWriteAdmissionContractTests.hepsi_geçti"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-final-app.trx",
+     "sınıf": "ProductLegalEntityScopeWriteAdmissionContractTests",
+     "satır": "zorunlu_sınıflar.ProductLegalEntityScopeWriteAdmissionContractTests.hepsi_geçti"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/sabotage-summary.json",
+     "satır": "sabotajlar[S3].tuttu"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/sabotage-S3-api.trx",
+     "test": "outcome=Failed: ProductIdentifierHttpTests.Out_of_scope_finished_good_and_lsku_targets_are_404_on_every_door_and_absent_from_the_list"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/static.json",
+     "satır": "ProductLegalEntityScopeWriteAdmissionContractTests.cs: AssignProductIdentifierCommand, ProductLegalEntityScopeWriteAdmissionContractTests.cs: MigrateFinishedGoodGtinsCommand, ProductLegalEntityScopeWriteAdmissionContractTests.cs: Mutation_inventory_is_exactly_the_frozen_30_commands_and_has_no_unclas"
+    }
+   ]
+  },
+  "AC-16": {
+   "ölçüt": "SalesBox defter uçlarında 422 GTIN_LEVEL_USE_FINISHED_GOOD_ENDPOINT",
+   "sonuç": "geçti",
+   "kanıt": [
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-api.trx",
+     "test": "ProductIdentifierHttpTests.Sales_box_rows_are_422_on_the_ledger_doors",
+     "özet": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-final-api.trx",
+     "test": "ProductIdentifierHttpTests.Sales_box_rows_are_422_on_the_ledger_doors",
+     "özet": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-final-summary.json"
+    }
+   ]
+  },
+  "AC-17": {
+   "ölçüt": "FG / LSKU taslak iptali satırları CancelDraftAsync işleminde geri çeker, işlem içi hata, iptal edilen hedeflere atama 409 / 404; S10 / S14 kırmızı",
+   "sonuç": "geçti",
+   "kanıt": [
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-app.trx",
+     "test": "FinishedGoodGtinRegistryTransactionTests.Cancelling_a_finished_good_draft_withdraws_its_sales_box_case_and_pallet_rows",
+     "özet": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-app.trx",
+     "test": "FinishedGoodGtinRegistryTransactionTests.Cancelling_an_lsku_draft_withdraws_its_row",
+     "özet": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-app.trx",
+     "test": "FinishedGoodGtinRegistryTransactionTests.A_failure_inside_the_finished_good_draft_cancel_transaction_changes_nothing",
+     "özet": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-app.trx",
+     "test": "FinishedGoodGtinRegistryTransactionTests.A_failure_inside_the_lsku_draft_cancel_transaction_changes_neither_the_lsku_nor_its_row",
+     "özet": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-api.trx",
+     "test": "ProductIdentifierHttpTests.Every_cell_of_the_target_status_matrix_answers_as_section_12",
+     "özet": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-final-app.trx",
+     "test": "FinishedGoodGtinRegistryTransactionTests.Cancelling_a_finished_good_draft_withdraws_its_sales_box_case_and_pallet_rows",
+     "özet": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-final-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-final-app.trx",
+     "test": "FinishedGoodGtinRegistryTransactionTests.Cancelling_an_lsku_draft_withdraws_its_row",
+     "özet": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-final-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-final-app.trx",
+     "test": "FinishedGoodGtinRegistryTransactionTests.A_failure_inside_the_finished_good_draft_cancel_transaction_changes_nothing",
+     "özet": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-final-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-final-app.trx",
+     "test": "FinishedGoodGtinRegistryTransactionTests.A_failure_inside_the_lsku_draft_cancel_transaction_changes_neither_the_lsku_nor_its_row",
+     "özet": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-final-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-final-api.trx",
+     "test": "ProductIdentifierHttpTests.Every_cell_of_the_target_status_matrix_answers_as_section_12",
+     "özet": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-final-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/sabotage-summary.json",
+     "satır": "sabotajlar[S10, S14].tuttu"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/sabotage-S10-app.trx",
+     "test": "outcome=Failed: FinishedGoodGtinRegistryTransactionTests.Cancelling_a_finished_good_draft_withdraws_its_sales_box_case_and_pallet_rows"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/sabotage-S14-app.trx",
+     "test": "outcome=Failed: FinishedGoodGtinRegistryTransactionTests.A_failure_inside_the_lsku_draft_cancel_transaction_changes_neither_the_lsku_nor_its_row"
+    }
+   ]
+  },
+  "AC-18": {
+   "ölçüt": "emekli önekle Own 422 GTIN_PREFIX_MISMATCH; önek komutlarında aynı anahtar ikinci yazım yapmaz; S11 kırmızı",
+   "sonuç": "geçti",
+   "kanıt": [
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-api.trx",
+     "test": "ProductIdentifierHttpTests.Own_assignment_under_a_retired_prefix_is_422_gtin_prefix_mismatch",
+     "özet": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-api.trx",
+     "test": "ProductIdentifierHttpTests.The_same_idempotency_key_on_prefix_commands_writes_once",
+     "özet": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-final-api.trx",
+     "test": "ProductIdentifierHttpTests.Own_assignment_under_a_retired_prefix_is_422_gtin_prefix_mismatch",
+     "özet": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-final-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-final-api.trx",
+     "test": "ProductIdentifierHttpTests.The_same_idempotency_key_on_prefix_commands_writes_once",
+     "özet": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-final-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/sabotage-summary.json",
+     "satır": "sabotajlar[S11].tuttu"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/sabotage-S11-api.trx",
+     "test": "outcome=Failed: ProductIdentifierHttpTests.Own_assignment_under_a_retired_prefix_is_422_gtin_prefix_mismatch"
+    }
+   ]
+  },
+  "AC-20": {
+   "ölçüt": "dizin hazır değilken atama, FG ucu, iptal 503 PRODUCT_IDENTIFIER_STORE_UNAVAILABLE, hiçbir koleksiyon değişmez, göç kiracıyı atlar, hazır olunca başarılı; S12 kırmızı",
+   "sonuç": "geçti",
+   "kanıt": [
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-app.trx",
+     "test": "ProductIdentifierIndexReadinessTests.Without_the_gtin_index_ledger_writes_are_503_and_change_nothing_then_succeed_once_it_is_ready",
+     "özet": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-app.trx",
+     "test": "ProductIdentifierIndexReadinessTests.Without_the_gtin_index_the_migration_skips_the_tenant",
+     "özet": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-final-app.trx",
+     "test": "ProductIdentifierIndexReadinessTests.Without_the_gtin_index_ledger_writes_are_503_and_change_nothing_then_succeed_once_it_is_ready",
+     "özet": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-final-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-final-app.trx",
+     "test": "ProductIdentifierIndexReadinessTests.Without_the_gtin_index_the_migration_skips_the_tenant",
+     "özet": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/tests-final-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/sabotage-summary.json",
+     "satır": "sabotajlar[S12].tuttu"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/sabotage-S12-app.trx",
+     "test": "outcome=Failed: ProductIdentifierIndexReadinessTests.Without_the_gtin_index_ledger_writes_are_503_and_change_nothing_then_succeed_once_it_is_ready"
+    }
+   ]
+  }
+ },
+ "dl2_dışı": [
+  "AC-11",
+  "AC-12",
+  "AC-13",
+  "AC-14",
+  "AC-19"
+ ],
+ "kapılar": {
+  "KAPSAM": {
+   "ölçüt": "--base (Expected HEAD) HEAD'in atası; --base..HEAD (--no-renames) yalnız İzinli yollar; silinen yok; tests altında yalnız iki izinli dosya değişti; MDM-0220-DL1 dosyalarıyla kesişim yok; sabotaj planı farkta; betik blob'u tabanda ve HEAD'de aynı; paket onaylı sürüm; sözleşme YAML'ı tek, yalnız kendisini değiştiren ve koddan önce gelen commit'te",
+   "sonuç": "geçti",
+   "kanıt": [
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/diff-scope.json",
+     "satır": "geçti"
+    }
+   ]
+  },
+  "STATİK": {
+   "ölçüt": "olay adları, sistem aktörü, dört anahtar ve neden kodları src'de; ModuleRegistration'da yeni anahtar yok; kapsam sözleşme testinde dört komut ve 30",
+   "sonuç": "geçti",
+   "kanıt": [
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/static.json",
+     "satır": "geçti"
+    }
+   ]
+  },
+  "KNOWN_FAILURES": {
+   "ölçüt": "known_failures check mdm-app / mdm-api çıkış 0 (son TRX)",
+   "sonuç": "geçti",
+   "kanıt": [
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/known-failures-app.txt",
+     "satır": "ÖZET"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/known-failures-api.txt",
+     "satır": "ÖZET"
+    }
+   ]
+  }
+ },
+ "sınır": "Kayıt yalnız bu koşuda bu sonuçların alındığını gösterir; sabotaj düzenlemelerinin kule tanımını gerçekleştirdiğini ya da testin ölçütü ölçtüğünü kanıtlamaz (bağımsız inceleme anchors.json'u okur)."
+}

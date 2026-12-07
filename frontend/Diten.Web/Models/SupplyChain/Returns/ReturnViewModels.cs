@@ -163,46 +163,6 @@ public sealed record ReturnShipmentProjection(string? ShipmentNumber, string? St
             : null;
 }
 
-public enum ReturnRootState
-{
-    Present,
-    /// <summary>Missing, null or empty → 503 RETURN_SHIPMENT_ROOT_UNAVAILABLE (returns-semantics-v3.0.0.md line 8
-    /// "Missing/null503"; ReturnReferenceReader.cs:65).</summary>
-    Unavailable,
-    /// <summary>Not a UUID → 502 RETURN_SHIPMENT_ROOT_INVALID (annex line 8 "malformed502"; ReturnReferenceReader.cs:66).</summary>
-    Invalid
-}
-
-/// <summary>Result of reading <c>lifecycleCorrelationId</c> from a ShipmentDetail. Never derived or back-filled.</summary>
-public readonly record struct ReturnRootResolution(ReturnRootState State, Guid Root)
-{
-    public static ReturnRootResolution From(JsonElement shipmentDetail)
-    {
-        if (shipmentDetail.ValueKind != JsonValueKind.Object
-            || !shipmentDetail.TryGetProperty("lifecycleCorrelationId", out var value)
-            || value.ValueKind == JsonValueKind.Null)
-        {
-            return new(ReturnRootState.Unavailable, Guid.Empty);
-        }
-
-        if (value.ValueKind != JsonValueKind.String)
-        {
-            return new(ReturnRootState.Invalid, Guid.Empty);
-        }
-
-        var text = value.GetString();
-        if (string.IsNullOrEmpty(text))
-        {
-            return new(ReturnRootState.Unavailable, Guid.Empty);
-        }
-
-        // The nil UUID is syntactically valid (annex "Nil … syntactically valid"); the backend decides on it.
-        return Guid.TryParseExact(text, "D", out var root)
-            ? new(ReturnRootState.Present, root)
-            : new(ReturnRootState.Invalid, Guid.Empty);
-    }
-}
-
 /// <summary>
 /// Reads, without rewriting, the one routing value the adapter needs from a mutation body. Anything that is not a
 /// JSON object with that value as a string is a local 400 INVALID_REQUEST; every other rule is the backend's.

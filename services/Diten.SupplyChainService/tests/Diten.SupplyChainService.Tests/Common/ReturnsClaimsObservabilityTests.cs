@@ -67,18 +67,17 @@ public sealed class ReturnsClaimsObservabilityTests(ReturnsClaimsHttpHost host)
         Assert.True(replayed.Replay, "second create with the same key was not flagged a replay: " + replayed.Body);
         Assert.Equal(returnId, replayed.Json!["returnId"]!.GetValue<string>());
 
-        // The same correlation as the create, and that is a contract fact rather than tidiness: the
-        // correlation id IS the correlation root the aggregate was written under, so a transition sent under
-        // a fresh one answers 409 CORRELATION_ROOT_MISMATCH. Measured here with a new Guid before it was
-        // measured with this one.
+        // A correlation of its own, as behind the Gateway: MOD-0186 r12 §36 (DL-6) compares no later command with the
+        // return's root (RR-2), and the answer carries the transition's own correlation (RR-4).
+        var transitionCorrelation = Guid.NewGuid().ToString();
         var transition = await host.Send("POST", Returns + "/" + returnId + "/transition",
             new System.Text.Json.Nodes.JsonObject
             {
                 ["targetStatus"] = "Authorized",
                 ["occurredAt"] = "2026-09-20T09:00:00.123456789Z"
-            }, host.Token(), "row13-return-transition-" + Guid.NewGuid(), correlation);
+            }, host.Token(), "row13-return-transition-" + Guid.NewGuid(), transitionCorrelation);
         Assert.True(transition.Status == 200, "transition answered " + transition.Status + ": " + transition.Body);
-        Assert.Equal(correlation, transition.Correlation);
+        Assert.Equal(transitionCorrelation, transition.Correlation);
 
         var listed = await host.Send("GET", Returns, null, host.Token(), null, Guid.NewGuid().ToString());
         Assert.Equal(200, listed.Status);

@@ -12,7 +12,7 @@ info:
     shadow stock balance tutmaz. ASSUMPTION: lifecycle gecisleri optimistic concurrency
     yerine idempotent command + mevcut durum kontroluyle korunur. CONSUMES:
     WAREHOUSE-SHIPMENT-TRIGGER (merkez üretecek)
-  version: 3.5.1
+  version: 3.6.0
   x-status: FROZEN
   x-shipment-root-semantics: shipment-root-semantics-v3.0.0.md
   x-owner: [MOD-0183, MOD-0184, MOD-0185, MOD-0186, MOD-0187]
@@ -20,6 +20,8 @@ info:
     - INVENTORY
     - "CONSUMES: WAREHOUSE-SHIPMENT-TRIGGER (merkez üretecek)"
   x-contract-version: v1
+  x-changelog:
+    - "3.6.0 — minor with a justified semver exception (MOD-0186 r12 §36, RR-1…RR-9; owner decisions Beste 2026-11-20 C path and 2026-11-24 O-R11-1 option C; docs/records/decisions/2026-11/mod-0186-correlation-c-path-owner-decision-01.md). Returns only: createReturn stores the X-Correlation-Id it receives as the return's root; transitionReturn, the §34 Received path and replays no longer compare the request's correlation with a root; the CORRELATION_ROOT_MISMATCH example leaves the 409 of createReturn and transitionReturn; the Returns annex is returns-semantics-v3.1.0.md (v3.0.0 kept as history). Exception: removing a declared error example is not additive, yet this is a minor version because from MOD-0186 DL-6 on no Returns path sends the code, so no consumer can receive it and removing it breaks none; the only consumers that name it for Returns (the Web Returns adapter and page) drop it in the same DL-6 change (RR-9). Loads keeps CORRELATION_ROOT_MISMATCH. No path, parameter, schema, status code or other error code changed. Versions before 3.6.0 have no line here."
 servers:
   - url: /api/shipment-bundle
 security:
@@ -1648,8 +1650,8 @@ paths:
                     contractVersion: v1
       description: '
 
-        Returns normative semantics for SHIPMENT-BUNDLE 3.0.0. Normative returns-semantics-v3.0.0.md governs module-specific validation, numeric/instant
-        replay, entitlement, manual receiving and inherited Shipment root. No Inventory/Warehouse HTTP, worker or
+        Returns normative semantics for SHIPMENT-BUNDLE 3.6.0. Normative returns-semantics-v3.1.0.md governs module-specific validation, numeric/instant
+        replay, entitlement, manual receiving and the return''s correlation root. No Inventory/Warehouse HTTP, worker or
         publisher.'
     post:
       tags:
@@ -1837,13 +1839,6 @@ paths:
               schema:
                 $ref: '#/components/schemas/Error'
               examples:
-                CORRELATION_ROOT_MISMATCH:
-                  value:
-                    error:
-                      code: CORRELATION_ROOT_MISMATCH
-                      message: CORRELATION ROOT MISMATCH
-                      correlationId: aaaaaaaa-1111-4111-8111-aaaaaaaaaaaa
-                    contractVersion: v1
                 IDEMPOTENCY_KEY_REUSED:
                   value:
                     error:
@@ -2021,9 +2016,16 @@ paths:
                     contractVersion: v1
       description: '
 
-        Returns normative semantics for SHIPMENT-BUNDLE 3.0.0. Normative returns-semantics-v3.0.0.md governs module-specific validation, numeric/instant
-        replay, entitlement, manual receiving and inherited Shipment root. No Inventory/Warehouse HTTP, worker or
-        publisher.'
+        Returns normative semantics for SHIPMENT-BUNDLE 3.6.0. Normative returns-semantics-v3.1.0.md governs module-specific validation, numeric/instant
+        replay, entitlement, manual receiving and the return''s correlation root. No Inventory/Warehouse HTTP, worker or
+        publisher.
+
+        3.6.0 (MOD-0186 r12 §36, RR-1…RR-5): the X-Correlation-Id the service receives on this request is the return''s
+        root, stored once and never changed; behind the Gateway it is the Gateway''s correlation. It is not compared with
+        the shipment''s lifecycleCorrelationId and never taken from X-Client-Correlation-Id; the link to the shipment is
+        shipmentId only. A replay with the same Idempotency-Key and body returns the original result with
+        idempotentReplay=true; the request''s correlation is not compared and the response X-Correlation-Id is the current
+        request''s. CORRELATION_ROOT_MISMATCH is no longer a 409 of this operation.'
   /returns/{returnId}:
     get:
       tags: [Returns]
@@ -2200,10 +2202,17 @@ paths:
         (inventoryPosting NotPosted, reason PRE_WP_P1).
 
 
-        Returns normative semantics for SHIPMENT-BUNDLE 3.0.0. Normative returns-semantics-v3.0.0.md governs module-specific validation, numeric/instant
-        replay, entitlement, manual receiving and inherited Shipment root. 3.4.0: the only Inventory HTTP call is the
-        CUSTOMER_RETURN posting on Received (MOD-0186 §34); for Received this overrides returns-semantics-v3.0.0.md
-        ("Inventory and Warehouse HTTP calls ZERO"). No Warehouse HTTP, worker or publisher.'
+        Returns normative semantics for SHIPMENT-BUNDLE 3.6.0. Normative returns-semantics-v3.1.0.md governs module-specific validation, numeric/instant
+        replay, entitlement, manual receiving and the return''s correlation root. 3.4.0: the only Inventory HTTP call is the
+        CUSTOMER_RETURN posting on Received (MOD-0186 §34); for Received this overrides returns-semantics-v3.1.0.md
+        ("Inventory and Warehouse HTTP calls ZERO"). No Warehouse HTTP, worker or publisher.
+
+        3.6.0 (MOD-0186 r12 §36, RR-2…RR-5): the request''s X-Correlation-Id is only this command''s trace (response header,
+        error.correlationId, the command''s idempotency receipt and log lines); it need not equal the return''s root and a
+        different value is not a refusal, on every target including Received (§34). Lifecycle events, outbox envelopes and
+        audit rows carry the root stored at createReturn. A replay with the same Idempotency-Key and body returns the
+        original result with idempotentReplay=true; the request''s correlation is not compared. CORRELATION_ROOT_MISMATCH
+        is no longer a 409 of this operation.'
       parameters:
       - name: returnId
         in: path
@@ -2382,13 +2391,6 @@ paths:
               schema:
                 $ref: '#/components/schemas/Error'
               examples:
-                CORRELATION_ROOT_MISMATCH:
-                  value:
-                    error:
-                      code: CORRELATION_ROOT_MISMATCH
-                      message: CORRELATION ROOT MISMATCH
-                      correlationId: aaaaaaaa-1111-4111-8111-aaaaaaaaaaaa
-                    contractVersion: v1
                 IDEMPOTENCY_KEY_REUSED:
                   value:
                     error:
@@ -3336,8 +3338,10 @@ components:
         UUID; uretilen lifecycle event envelope'indaki correlationId ile birebir ayni tasinir. 3.5.1: Shipments
         yollarinda (createShipment, transitionShipment, captureProofOfDelivery) bu kural yalniz createShipment icin
         gecerlidir; sonraki Shipments komutlarinin event'leri saklanan koku tasir ve istegin korelasyonu komut izidir
-        (operasyon aciklamalarina bakin). Loads, Returns ve Claims yollari bu surumde degismez; kendi normatif ek
-        belgeleri gecerlidir.
+        (operasyon aciklamalarina bakin). Loads, Returns ve Claims yollari 3.5.1'de degismedi; kendi normatif ek
+        belgeleri gecerlidir. 3.6.0: Returns yollarinda (createReturn, transitionReturn) da bu kural yalniz createReturn
+        icin gecerlidir; sonraki Returns komutlarinin (Received dahil) event'leri createReturn'de saklanan iade kokunu
+        tasir ve istegin korelasyonu komut izidir (returns-semantics-v3.1.0.md). Loads ve Claims yollari degismez.
       schema: { type: string, format: uuid }
     IdempotencyKey:
       name: Idempotency-Key

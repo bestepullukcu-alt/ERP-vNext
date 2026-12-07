@@ -114,6 +114,9 @@ public sealed class AuditTrailStandardTests(ITestOutputHelper output)
         ("Diten.AuthService", "auth-tedarikci-erisim-gecmisi", "c", "ISupplierAccessAuditWriter.WriteAttemptOnceAsync"),
         ("Diten.MdmService", "mdm-merkezi-iletim", "b", "IAuditableCommand+IAuditMetadataProvider"),
         ("Diten.MdmService", "mdm-kisaltma-gecmisi", "c", "IProductAbbreviationHistoryRepository.AppendIfAbsentAsync"),
+        // MOD-0220 §22.3.1 C (MDM-0220-DL1; approval-path decision Karar 3, 2026-11-19): the legacy approval backfill's receipt,
+        // written in the SAME Mongo transaction as the row, insert only.
+        ("Diten.MdmService", "mdm-sirket-onay-aktarim-makbuzu", "c", "ILegalEntityApprovalStatusBackfillStore.TransferAsync"),
         // CT kararı 2026-10-07 (WP-MDM-SETTLE-CAP-01): niyet durum değişikliğiyle aynı yazımda / işlemde, Platform'a iletilir.
         ("Diten.MdmService", "mdm-guvenilir-kaynak-niyeti", "b",
             "IProductLegalEntityScopePolicyRepository.CreateAsync"

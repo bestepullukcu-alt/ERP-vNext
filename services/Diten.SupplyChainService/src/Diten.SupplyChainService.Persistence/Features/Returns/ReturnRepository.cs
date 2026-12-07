@@ -26,9 +26,10 @@ public sealed class ReturnRepository(IMongoDatabase database, IReturnCommitProbe
         catch (Exception ex) when (ex is MongoException or TimeoutException or MongoDB.Bson.BsonSerializationException)
         { throw new ReturnFailureException(503, "PERSISTENCE_UNAVAILABLE"); }
     }
-    private static ReturnMutationResult Replay(BsonDocument receipt, string fingerprint, Guid root)
+    // MOD-0186 r12 §36 RR-5: a receipt is found by its identity and answered on the fingerprint alone; the request's
+    // correlation is not compared (the caller answers it under the current request's correlation, RR-4).
+    private static ReturnMutationResult Replay(BsonDocument receipt, string fingerprint)
     {
-        if (receipt["CorrelationRoot"].AsString != root.ToString()) return ReturnMutationResult.Error(409, "CORRELATION_ROOT_MISMATCH");
         if (receipt["Fingerprint"].AsString != fingerprint) return ReturnMutationResult.Error(409, "IDEMPOTENCY_KEY_REUSED");
         return new(Guid.Parse(receipt["ReturnId"].AsString), receipt["RmaNumber"].AsString,
             Guid.Parse(receipt["ShipmentId"].AsString), receipt["ResultingStatus"].AsString, true, receipt["StatusCode"].AsInt32,
@@ -59,7 +60,7 @@ public sealed class ReturnRepository(IMongoDatabase database, IReturnCommitProbe
         {
             // Remote observation is outside the local transaction. A committed replay never re-reads Shipment.
             var prior = await Receipts.Find(identity, new FindOptions { Collation = Collation.Simple }).FirstOrDefaultAsync(ct);
-            if (prior is not null) return Replay(prior, fingerprint, root);
+            if (prior is not null) return Replay(prior, fingerprint);
             if (id is null)
             {
                 if (create!.Lines.Select(x => x.ShipmentLineNumber).Distinct(StringComparer.Ordinal).Count() != create.Lines.Count)
@@ -68,7 +69,6 @@ public sealed class ReturnRepository(IMongoDatabase database, IReturnCommitProbe
                     throw new ReturnFailureException(422, "INVALID_RETURN_QUANTITY");
                 observation = await observe(create, ct);
                 if (observation.ShipmentId != create.ShipmentId) throw new ReturnFailureException(502, "DEPENDENCY_RESPONSE_INVALID");
-                if (observation.Root != root) throw new ReturnFailureException(409, "CORRELATION_ROOT_MISMATCH");
                 if (observation.Status is not ("Delivered" or "Closed")) throw new ReturnFailureException(422, "SHIPMENT_NOT_RETURNABLE");
             }
         }
@@ -87,7 +87,7 @@ public sealed class ReturnRepository(IMongoDatabase database, IReturnCommitProbe
                 try
                 {
                     var receipt = await Receipts.Find(session, identity, new FindOptions { Collation = Collation.Simple }).FirstOrDefaultAsync(ct);
-                    if (receipt is not null) { await session.AbortTransactionAsync(ct); return Replay(receipt, fingerprint, root); }
+                    if (receipt is not null) { await session.AbortTransactionAsync(ct); return Replay(receipt, fingerprint); }
                     ReturnOrder order;
                     string? previousStatus = null; Guid? cause = null;
                     if (id is null)
@@ -97,16 +97,17 @@ public sealed class ReturnRepository(IMongoDatabase database, IReturnCommitProbe
                         order.Id = allocatedId.Value; order.RmaNumber = "RMA-" + order.Id.ToString("N").ToUpperInvariant();
                         order.TenantId = scope.TenantId; order.LegalEntityId = scope.LegalEntityId; order.CreatedBy = scope.ActorId;
                         order.CreatedAt = DateTimeOffset.UtcNow; order.Status = ReturnStatus.Requested; order.Version = 1;
-                        order.CorrelationRoot = observation!.Root;
+                        // MOD-0186 r12 §36 RR-1: the return's root is the X-Correlation-Id this createReturn received (behind
+                        // the Gateway: the Gateway's), never the shipment's lifecycleCorrelationId; it is never changed.
+                        order.CorrelationRoot = root;
                         // MOD-0186 r10 §35.6 (RB-27): the customer comes from the shipment read, never from the request body.
-                        order.CustomerRef = observation.CustomerRef;
+                        order.CustomerRef = observation!.CustomerRef;
                         await Debit(session, scope, order, observation, ct);
                     }
                     else
                     {
                         var visible = Visible(scope); visible.Add("_id", id.Value.ToString());
                         order = await Orders.Find(session, visible).FirstOrDefaultAsync(ct) ?? throw new ReturnFailureException(404, "RETURN_NOT_FOUND");
-                        if (order.CorrelationRoot != root) throw new ReturnFailureException(409, "CORRELATION_ROOT_MISMATCH");
                         if (!ReturnLifecycle.Allows(order.Status, target!.Value)) throw new ReturnFailureException(422, "INVALID_RETURN_TRANSITION");
                         if (target == ReturnStatus.Dispositioned && string.IsNullOrEmpty(dispositionCode)) throw new ReturnFailureException(422, "DISPOSITION_REQUIRED");
                         previousStatus = order.Status.ToString(); cause = order.LastEventId;
@@ -124,6 +125,7 @@ public sealed class ReturnRepository(IMongoDatabase database, IReturnCommitProbe
                         if ((await Orders.ReplaceOneAsync(session, cas, order, cancellationToken: ct)).ModifiedCount != 1) throw new RetryReturnTransactionException();
                     }
                     await probe.AtAsync("aggregate", ct);
+                    // RR-4: the receipt's CorrelationRoot is this command's trace (field name kept, no migration).
                     var saved = identity.DeepClone().AsBsonDocument;
                     saved.Add("_id", Guid.NewGuid().ToString()); saved.Add("CorrelationRoot", root.ToString()); saved.Add("Fingerprint", fingerprint);
                     saved.Add("ReturnId", order.Id.ToString()); saved.Add("RmaNumber", order.RmaNumber); saved.Add("ShipmentId", order.ShipmentId.ToString());
@@ -132,7 +134,7 @@ public sealed class ReturnRepository(IMongoDatabase database, IReturnCommitProbe
                     if (order.CustomerRef is not null) saved.Add("CustomerRef", order.CustomerRef);
                     await Receipts.InsertOneAsync(session, saved, cancellationToken: ct); await probe.AtAsync("receipt", ct);
                     var audit = Scope(scope); audit.Add("_id", Guid.NewGuid().ToString()); audit.Add("ReturnId", order.Id.ToString());
-                    audit.Add("ActorId", scope.ActorId.ToString()); audit.Add("Version", order.Version); audit.Add("CorrelationRoot", root.ToString());
+                    audit.Add("ActorId", scope.ActorId.ToString()); audit.Add("Version", order.Version); audit.Add("CorrelationRoot", order.CorrelationRoot.ToString()); // RR-3
                     audit.Add("FromStatus", Text(previousStatus)); audit.Add("ToStatus", order.Status.ToString());
                     audit.Add("OccurredAt", Text(occurredAt)); audit.Add("CommittedAt", DateTimeOffset.UtcNow.ToString("O"));
                     audit.Add("InventoryTransactionReferenceId", Text(inventoryReference)); audit.Add("DispositionCode", Text(dispositionCode));
@@ -196,7 +198,7 @@ public sealed class ReturnRepository(IMongoDatabase database, IReturnCommitProbe
                     try
                     {
                         var recovered = await Receipts.Find(identity, new FindOptions { Collation = Collation.Simple }).FirstOrDefaultAsync(ct);
-                        if (recovered is not null) return Replay(recovered, fingerprint, root);
+                        if (recovered is not null) return Replay(recovered, fingerprint);
                     }
                     catch (Exception recovery) when (recovery is MongoException or TimeoutException) { }
                 }
@@ -227,7 +229,7 @@ public sealed class ReturnRepository(IMongoDatabase database, IReturnCommitProbe
     {
         var identity = Scope(scope); identity.Add("Operation", "transitionReturn"); identity.Add("TargetId", id.ToString()); identity.Add("IdempotencyKey", key);
         var prior = await Receipts.Find(identity, new FindOptions { Collation = Collation.Simple }).FirstOrDefaultAsync(ct);
-        return prior is null ? null : Replay(prior, fingerprint, root);
+        return prior is null ? null : Replay(prior, fingerprint);
     }
     // A takeover or a first attempt is conditional on what the caller observed (no attempt, or the same revision), so a
     // write the old holder made after the observation is never overwritten from a stale copy.
