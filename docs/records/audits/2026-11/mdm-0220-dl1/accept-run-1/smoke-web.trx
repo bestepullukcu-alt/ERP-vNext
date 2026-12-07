@@ -1,0 +1,64 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="a02b8151-2592-46c2-8b17-8421c65f0c32" name="@192 2026-12-02 10:36:45" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-12-02T10:36:45.6484600+03:00" queuing="2026-12-02T10:36:45.6484600+03:00" start="2026-12-02T10:36:44.1482870+03:00" finish="2026-12-02T10:36:45.6540400+03:00" />
+  <TestSettings name="default" id="3bbee703-0471-4667-8bbe-7c02a564586a">
+    <Deployment runDeploymentRoot="_192_2026-12-02_10_36_45" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="521b1a82-c73c-4a11-af36-5b4e30b9ad47" testId="0a4df9d2-3337-cbbd-d5fe-8838c7baa840" testName="Diten.Web.Tests.Inventory.CompanySelectionTests.The_selected_company_is_a_UUID_from_this_users_cookie_or_nothing(value: &quot;not-a-uuid&quot;, accepted: False)" computerName="192" duration="00:00:00.0000344" startTime="2026-12-02T10:36:45.5243510+03:00" endTime="2026-12-02T10:36:45.5243510+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="521b1a82-c73c-4a11-af36-5b4e30b9ad47" />
+    <UnitTestResult executionId="824160a2-e82e-4695-b0e4-d7456df40568" testId="b79dd050-a55a-f3b0-cff3-df2c071efbc0" testName="Diten.Web.Tests.Inventory.CompanySelectionTests.Only_referenceable_companies_of_the_lookup_are_offered_with_code_and_name" computerName="192" duration="00:00:00.0047736" startTime="2026-12-02T10:36:45.5335750+03:00" endTime="2026-12-02T10:36:45.5335750+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="824160a2-e82e-4695-b0e4-d7456df40568" />
+    <UnitTestResult executionId="855bc42b-05df-41d8-bea1-2d7cf67fa7fa" testId="088cdfaf-63fb-4bd7-afa6-ba39c582fda7" testName="Diten.Web.Tests.Inventory.CompanySelectionTests.The_selected_company_is_a_UUID_from_this_users_cookie_or_nothing(value: &quot;3fa85f64-5717-4562-b3fc-2c963f66afa6&quot;, accepted: True)" computerName="192" duration="00:00:00.0230840" startTime="2026-12-02T10:36:45.5215370+03:00" endTime="2026-12-02T10:36:45.5216290+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="855bc42b-05df-41d8-bea1-2d7cf67fa7fa" />
+    <UnitTestResult executionId="1682374d-a495-4913-ba63-89d609f34043" testId="24c1d984-36f1-de11-6c37-5687843845b6" testName="Diten.Web.Tests.Inventory.CompanySelectionTests.The_cookie_is_named_per_user_so_a_second_user_does_not_inherit_the_choice" computerName="192" duration="00:00:00.0072139" startTime="2026-12-02T10:36:45.5287130+03:00" endTime="2026-12-02T10:36:45.5287130+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="1682374d-a495-4913-ba63-89d609f34043" />
+    <UnitTestResult executionId="36e30161-7455-4c88-aeee-7459e6a2c653" testId="61e0de70-451d-0902-afc3-9ec4779ac2ca" testName="Diten.Web.Tests.Inventory.CompanySelectionTests.The_selected_company_is_a_UUID_from_this_users_cookie_or_nothing(value: &quot;00000000-0000-0000-0000-000000000000&quot;, accepted: False)" computerName="192" duration="00:00:00.0003136" startTime="2026-12-02T10:36:45.5241250+03:00" endTime="2026-12-02T10:36:45.5241250+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="36e30161-7455-4c88-aeee-7459e6a2c653" />
+    <UnitTestResult executionId="8ff1c80a-ca1f-43da-8a16-f891f9d7dde6" testId="a370a50b-b98a-8859-d9d9-6a68861124d9" testName="Diten.Web.Tests.Inventory.CompanySelectionTests.The_token_company_is_read_from_the_claim_and_only_when_it_is_one_UUID" computerName="192" duration="00:00:00.0038458" startTime="2026-12-02T10:36:45.5375100+03:00" endTime="2026-12-02T10:36:45.5375100+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="8ff1c80a-ca1f-43da-8a16-f891f9d7dde6" />
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="Diten.Web.Tests.Inventory.CompanySelectionTests.The_cookie_is_named_per_user_so_a_second_user_does_not_inherit_the_choice" storage="/users/alitufanoglu/erp-vnext/.claude/worktrees/mdm-0220-dl1-r2/frontend/diten.web.tests/bin/debug/net8.0/diten.web.tests.dll" id="24c1d984-36f1-de11-6c37-5687843845b6">
+      <Execution id="1682374d-a495-4913-ba63-89d609f34043" />
+      <TestMethod codeBase="/Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/frontend/Diten.Web.Tests/bin/Debug/net8.0/Diten.Web.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Diten.Web.Tests.Inventory.CompanySelectionTests" name="The_cookie_is_named_per_user_so_a_second_user_does_not_inherit_the_choice" />
+    </UnitTest>
+    <UnitTest name="Diten.Web.Tests.Inventory.CompanySelectionTests.The_token_company_is_read_from_the_claim_and_only_when_it_is_one_UUID" storage="/users/alitufanoglu/erp-vnext/.claude/worktrees/mdm-0220-dl1-r2/frontend/diten.web.tests/bin/debug/net8.0/diten.web.tests.dll" id="a370a50b-b98a-8859-d9d9-6a68861124d9">
+      <Execution id="8ff1c80a-ca1f-43da-8a16-f891f9d7dde6" />
+      <TestMethod codeBase="/Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/frontend/Diten.Web.Tests/bin/Debug/net8.0/Diten.Web.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Diten.Web.Tests.Inventory.CompanySelectionTests" name="The_token_company_is_read_from_the_claim_and_only_when_it_is_one_UUID" />
+    </UnitTest>
+    <UnitTest name="Diten.Web.Tests.Inventory.CompanySelectionTests.Only_referenceable_companies_of_the_lookup_are_offered_with_code_and_name" storage="/users/alitufanoglu/erp-vnext/.claude/worktrees/mdm-0220-dl1-r2/frontend/diten.web.tests/bin/debug/net8.0/diten.web.tests.dll" id="b79dd050-a55a-f3b0-cff3-df2c071efbc0">
+      <Execution id="824160a2-e82e-4695-b0e4-d7456df40568" />
+      <TestMethod codeBase="/Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/frontend/Diten.Web.Tests/bin/Debug/net8.0/Diten.Web.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Diten.Web.Tests.Inventory.CompanySelectionTests" name="Only_referenceable_companies_of_the_lookup_are_offered_with_code_and_name" />
+    </UnitTest>
+    <UnitTest name="Diten.Web.Tests.Inventory.CompanySelectionTests.The_selected_company_is_a_UUID_from_this_users_cookie_or_nothing(value: &quot;not-a-uuid&quot;, accepted: False)" storage="/users/alitufanoglu/erp-vnext/.claude/worktrees/mdm-0220-dl1-r2/frontend/diten.web.tests/bin/debug/net8.0/diten.web.tests.dll" id="0a4df9d2-3337-cbbd-d5fe-8838c7baa840">
+      <Execution id="521b1a82-c73c-4a11-af36-5b4e30b9ad47" />
+      <TestMethod codeBase="/Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/frontend/Diten.Web.Tests/bin/Debug/net8.0/Diten.Web.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Diten.Web.Tests.Inventory.CompanySelectionTests" name="The_selected_company_is_a_UUID_from_this_users_cookie_or_nothing" />
+    </UnitTest>
+    <UnitTest name="Diten.Web.Tests.Inventory.CompanySelectionTests.The_selected_company_is_a_UUID_from_this_users_cookie_or_nothing(value: &quot;3fa85f64-5717-4562-b3fc-2c963f66afa6&quot;, accepted: True)" storage="/users/alitufanoglu/erp-vnext/.claude/worktrees/mdm-0220-dl1-r2/frontend/diten.web.tests/bin/debug/net8.0/diten.web.tests.dll" id="088cdfaf-63fb-4bd7-afa6-ba39c582fda7">
+      <Execution id="855bc42b-05df-41d8-bea1-2d7cf67fa7fa" />
+      <TestMethod codeBase="/Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/frontend/Diten.Web.Tests/bin/Debug/net8.0/Diten.Web.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Diten.Web.Tests.Inventory.CompanySelectionTests" name="The_selected_company_is_a_UUID_from_this_users_cookie_or_nothing" />
+    </UnitTest>
+    <UnitTest name="Diten.Web.Tests.Inventory.CompanySelectionTests.The_selected_company_is_a_UUID_from_this_users_cookie_or_nothing(value: &quot;00000000-0000-0000-0000-000000000000&quot;, accepted: False)" storage="/users/alitufanoglu/erp-vnext/.claude/worktrees/mdm-0220-dl1-r2/frontend/diten.web.tests/bin/debug/net8.0/diten.web.tests.dll" id="61e0de70-451d-0902-afc3-9ec4779ac2ca">
+      <Execution id="36e30161-7455-4c88-aeee-7459e6a2c653" />
+      <TestMethod codeBase="/Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/frontend/Diten.Web.Tests/bin/Debug/net8.0/Diten.Web.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Diten.Web.Tests.Inventory.CompanySelectionTests" name="The_selected_company_is_a_UUID_from_this_users_cookie_or_nothing" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="0a4df9d2-3337-cbbd-d5fe-8838c7baa840" executionId="521b1a82-c73c-4a11-af36-5b4e30b9ad47" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="b79dd050-a55a-f3b0-cff3-df2c071efbc0" executionId="824160a2-e82e-4695-b0e4-d7456df40568" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="088cdfaf-63fb-4bd7-afa6-ba39c582fda7" executionId="855bc42b-05df-41d8-bea1-2d7cf67fa7fa" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="24c1d984-36f1-de11-6c37-5687843845b6" executionId="1682374d-a495-4913-ba63-89d609f34043" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="61e0de70-451d-0902-afc3-9ec4779ac2ca" executionId="36e30161-7455-4c88-aeee-7459e6a2c653" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="a370a50b-b98a-8859-d9d9-6a68861124d9" executionId="8ff1c80a-ca1f-43da-8a16-f891f9d7dde6" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="Bir Listede Olmayan Sonuçlar" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="Yüklenen Tüm Sonuçlar" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Completed">
+    <Counters total="6" executed="6" passed="6" failed="0" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <Output>
+      <StdOut>[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v2.8.2+699d445a1a (64-bit .NET 8.0.22)
+[xUnit.net 00:00:00.25]   Discovering: Diten.Web.Tests
+[xUnit.net 00:00:00.81]   Discovered:  Diten.Web.Tests
+[xUnit.net 00:00:00.92]   Starting:    Diten.Web.Tests
+[xUnit.net 00:00:01.07]   Finished:    Diten.Web.Tests
+</StdOut>
+    </Output>
+  </ResultSummary>
+</TestRun>

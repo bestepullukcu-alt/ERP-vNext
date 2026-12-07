@@ -6,6 +6,7 @@ using Diten.BuildingBlocks.Security.Secrets;
 using Diten.MdmService.Api.Configuration;
 using Diten.MdmService.Api.ModuleRegistration;
 using Diten.MdmService.Api.Services.Audit;
+using Diten.MdmService.Api.Services.LegalEntities;
 using Diten.MdmService.Api.Services.ProductLegalEntityScopes;
 using Diten.MdmService.Api.Services.ProductItemSkuMaster;
 using Diten.MdmService.Application;
@@ -470,6 +471,10 @@ builder.Services.AddSingleton(new Diten.MdmService.Persistence.Repositories.Bran
 {
     AllowNonTransactionalWrites = builder.Environment.IsDevelopment()
 });
+// MOD-0220 §22.3.1 B.2 (MDM-0220-DL1) — the one-time legacy approval backfill runner (each attempt of the gate below runs it).
+builder.Services.AddSingleton<LegalEntityApprovalStatusBackfillRunner>();
+// MOD-0220 §22.3.1 G (MDM-0220-DL1, rev 2026-12-02b) — the replica's readiness gate of the Legal Entity surface (started below).
+builder.Services.AddSingleton<LegalEntityApprovalBackfillGate>();
 
 var app = builder.Build();
 
@@ -617,6 +622,11 @@ if (runGskuRetirementRequestRecovery)
     return;
 }
 
+// MOD-0220 §22.3.1 B.1 and G (MDM-0220-DL1, rev 2026-12-02b) — on every API-serving start the readiness gate starts the
+// legacy approval backfill (maintenance on) or its read-only check (maintenance off) and waits for it at most StartWait;
+// it never throws and never ends the process. Until an attempt succeeds the Legal Entity endpoints answer 503
+// LEGAL_ENTITY_APPROVAL_BACKFILL_PENDING and the attempts are retried in the background. One-shot commands returned above.
+await app.Services.GetRequiredService<LegalEntityApprovalBackfillGate>().StartAsync(apiStartupExecutionMode.RunStartupMaintenance, app.Lifetime.ApplicationStopping);
 
 app.UseSwagger();
 app.UseSwaggerUI();
