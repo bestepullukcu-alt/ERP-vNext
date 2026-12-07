@@ -683,11 +683,6 @@
         return primary && primary.disabled && primary.disabledReason ? primary.disabledReason : null;
     };
 
-    const primaryAction = (item) => {
-        const actions = itemActions(item);
-        const primaryCode = item._fixture?.primaryActionCode || item.primaryActionCode || null;
-        return actions.find((candidate) => candidate.code === primaryCode) || actions[0] || null;
-    };
     const actionByKey = (item, key) => itemActions(item).find((a) => a.key === key) || null;
     const actionByRole = (item, role) => itemActions(item).find((a) => a.role === role) || null;
     const actionLabel = (action) => action?.displayLabel || (action?.labelKey ? t(action.labelKey) : '');
@@ -7168,7 +7163,9 @@
     // targetStatus leads to a DIFFERENT column (see kanbanDragTargets below); dropping runs that action through
     // performAction, the same address a button press reaches (WP-WCN-KANBAN-01 Dilim 3b, see bindKanbanDrag).
     const kanbanCard = (item) => {
-        const prim = primaryAction(item);
+        // The card's quick button is the row's leading action — the SAME rule (rowPrimaryAction), so a
+        // destructive action never becomes the card's one-click button merely because it is the only one offered.
+        const prim = rowPrimaryAction(itemActions(item));
         const quick = prim
             ? `<button type="button" class="wcn-quick btn btn-sm btn-label-${prim.kind}" data-wcn-action="${prim.key}" data-wcn-id="${item.id}">${esc(t(prim.labelKey))}</button>`
             : '';
