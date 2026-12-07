@@ -1,0 +1,53 @@
+{
+ "ref": "HEAD",
+ "allowed": 3,
+ "code_changed": [
+  "services/Diten.AuthService/src/Diten.AuthService.Domain/Authorization/DefaultRolePermissionTemplate.cs",
+  "services/Diten.AuthService/tests/Diten.AuthService.Application.Tests/Roles/DefaultRolePermissionTemplateTests.cs",
+  "services/Diten.AuthService/tests/Diten.AuthService.Application.Tests/Roles/EntitlementPermissionSyncServiceTests.cs"
+ ],
+ "changed_not_allowed": [],
+ "allowed_not_changed": [],
+ "head": "f1693267bd9841f50cd4bb70fae232e36960e759",
+ "base": "fa6b5d5175efa9bd3ef92c8d2b03fb5b69dc0895",
+ "diff_check_rc": 0,
+ "template_removed": [
+  "\"warehouse.outbound-shipments.read\"",
+  "/// loop nor any special profile's Viewer plan), whatever module declares them. Keep this list EXACT: one key.",
+  "\"warehouse.outbound-shipments.read\""
+ ],
+ "template_added": [
+  "\"warehouse.outbound-shipments.read\",",
+  "// MOD-0018-FU32 DL-0 (K-7 (a)): the ship-to read carries the customer's ship-to name and address (personal",
+  "// data). A NEW default Viewer never receives it from the template.",
+  "\"crm.account-ship-to.read\"",
+  "/// loop nor any special profile's Viewer plan), whatever module declares them. Keep this list EXACT: two keys",
+  "/// (FU31 outbound read; MOD-0018-FU32 DL-0 ship-to read).",
+  "\"warehouse.outbound-shipments.read\",",
+  "// MOD-0018-FU32 DL-0 (K-7 (a)): the ship-to address is personal data — no entitlement sync gives it to the Viewer.",
+  "\"crm.account-ship-to.read\""
+ ],
+ "template_removed_ok": true,
+ "template_added_ok": true,
+ "added_lines_naming_delete": []
+}
+
+diff --git a/services/Diten.AuthService/src/Diten.AuthService.Domain/Authorization/DefaultRolePermissionTemplate.cs b/services/Diten.AuthService/src/Diten.AuthService.Domain/Authorization/DefaultRolePermissionTemplate.cs
+index 1d1397dda..7f8348e48 100644
+--- a/services/Diten.AuthService/src/Diten.AuthService.Domain/Authorization/DefaultRolePermissionTemplate.cs
++++ b/services/Diten.AuthService/src/Diten.AuthService.Domain/Authorization/DefaultRolePermissionTemplate.cs
+@@ -171 +171,4 @@ public static class DefaultRolePermissionTemplate
+-            "warehouse.outbound-shipments.read"
++            "warehouse.outbound-shipments.read",
++            // MOD-0018-FU32 DL-0 (K-7 (a)): the ship-to read carries the customer's ship-to name and address (personal
++            // data). A NEW default Viewer never receives it from the template.
++            "crm.account-ship-to.read"
+@@ -176 +179,2 @@ public static class DefaultRolePermissionTemplate
+-    /// loop nor any special profile's Viewer plan), whatever module declares them. Keep this list EXACT: one key.
++    /// loop nor any special profile's Viewer plan), whatever module declares them. Keep this list EXACT: two keys
++    /// (FU31 outbound read; MOD-0018-FU32 DL-0 ship-to read).
+@@ -183 +187,3 @@ public static class DefaultRolePermissionTemplate
+-            "warehouse.outbound-shipments.read"
++            "warehouse.outbound-shipments.read",
++            // MOD-0018-FU32 DL-0 (K-7 (a)): the ship-to address is personal data — no entitlement sync gives it to the Viewer.
++            "crm.account-ship-to.read"
