@@ -3,7 +3,7 @@
 Tarih: 2026-12-07 · Veren: CT (merkez, Beste adına) · Künye: **HAZIR** · Sahip: **Beste** · Yürüten: geliştirici oturumu (MVP-5)
 Durum: **HAZIR — sahip kararları VERİLDİ (2026-12-07, `ct-owner-decisions-2026-12-07-01.md` CCC-33…CCC-39, CCC-69, CCC-72); sözleşme ek
 sürümleri CT tarafından donduruldu: dondurma commit B `0b96f7b0c` (dal `docs/ct/wms-count-contract-freeze-01`, A `b0e7ea18e` üstünde).
-Kalan kapılar: dondurma dalının hatta girmesi (§0 G-8) ve kod kuyruğu sırası (CCC-70: 0181 DL-7 → P4 → 0190 DL-4 → **0182 DL-3**).** Bu WP
+G-8 KAPALI (CCC-78: dondurma hatta `584b66be2`; 0181 DL-7 de hatta `b47e216bf`). Kuyruk: CCC-81 (aynı anda iki kod işi, farklı servis) ile 0190 DL-4 SupplyChain'de P4 ile çakıştığı için **0182 DL-3 öne alındı** (CT, 2026-12-07). Dal hattın ucundan `b47e216bf` kesilir. Öneksiz `scanRef` (okutma zorunlu depo) → 422 `BARCODE_SESSION_INVALID` (CCC-79).** Bu WP
 kod, commit, push, PR ya da `.antigravity/**` değişikliği izni değildir.
 
 **Sahip kararları (Beste, 2026-12-07 — tümü CT önerisiyle):** G-3 / X-2 → onay, `PutawayPostingEngine` isteğe bağlı portu dahil (CCC-33);
@@ -47,7 +47,7 @@ Kod satırları MVP-1 hattı `ee02dfe11`'de ölçüldü (2026-12-07); çıkarım
    | G-5 | **X-14** sahip onayı + **CT dondurma adımı** (WMS-BUNDLE / WMS-COUNT-BUNDLE ek sürümleri) **dilim başından önce** commit'te | **kapalı** — onay CCC-35 / CCC-36 / CCC-69 (`:45`, `:46`, `:79`); **dondurma commit B `0b96f7b0c`** (WMS-BUNDLE 1.3.0 → 1.4.0, WMS-COUNT-BUNDLE 1.3.0 → 1.4.0; §3) |
    | G-6 | D-1 (sürüm numarası), D-2 (Web kapsamı), D-3 (DL-5'ten önce başlama) | **kapalı** — D-1 CCC-36 + CCC-69 (WMS 1.4.0, COUNT 1.4.0), D-2 = (a) + (b) CCC-37, D-3 CCC-38 (§7) |
    | G-7 | X-6, X-12 | **değişmez** — DL-3 0182 komutu ve servis ucu eklemez (paket `:2089` seam sütunu) |
-   | G-8 | Dondurma dalı (A `b0e7ea18e` + B `0b96f7b0c`) hatta / `main`'de; kuyruk sırası (CCC-70) | **açık** — A ve B yalnız yerel `docs/ct/wms-count-contract-freeze-01` dalında (push yok, 2026-12-07); birleştirme yolu CT / Beste kararı |
+   | G-8 | Dondurma dalı (A `b0e7ea18e` + B `0b96f7b0c`) hatta / `main`'de; kuyruk sırası | **kapalı** — hat `584b66be2` (CCC-78); sıra CCC-81 |
 
 4. **`<dilim-başı>`** = dondurma commit B `0b96f7b0c`'den **sonraki** ilk commit (G-5). AC-41'in `git diff` aralığı bu commit'ten başlar (§3 son madde).
 5. **Dilim başında ölçülecek sayaçlar** (değişmemeleri beklenir; satırın kendisine atıf):
