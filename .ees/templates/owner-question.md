@@ -1,6 +1,6 @@
 # Şablon — sahibe soru ve ortak kayıt mesajı
 
-Kim kullanır: kule (T37) ve kişiye soru soran hat. Eski kartın soru ve mesaj biçimi kurallarının sadeleşmiş hâli; kart
+Kim kullanır: kule (T37), planlama sohbeti ve kişiye soru soran hat. Eski kartın soru ve mesaj biçimi kurallarının sadeleşmiş hâli; kart
 satırı değil, biçim. Araç düğme kutusu sunuyorsa düğme; sunmuyorsa cevap sözcükleri.
 
 1. Sormadan önce hâlâ beklediğini ve engelin ana dalda sürdüğünü ölç (Ç18).
@@ -11,6 +11,11 @@ satırı değil, biçim. Araç düğme kutusu sunuyorsa düğme; sunmuyorsa ceva
    istisna: kule açılışının soruları (kim yazıyor; kod; ilk açılışta yerler; boş ad listesi; bekleyen geçerlilik) tek mesajdadır
    (kule komutu "Başlarken"). Dördüncü istisna: takımın "ek" işinde kapsam sorusu ayrı durak değildir, yazarın sorularıyla
    aynı mesajda, en başta sorulur; cevabı yine kişinin açık sözüdür, söz gelmeden yazım başlamaz (takım komutu "İş türüne göre fark").
+   Beşinci istisna: planlama sohbetinin açılış soruları (açık iş sürsün mü; kim yazıyor; belgenin yeri) tek mesajdadır, her biri
+   kendi seçenekleriyle ve önerisiz (olgu ve sahibin kararı sorulur; madde 3'teki "(Önerilen)" bu sorularda kullanılmaz);
+   cevapsız kalan yeniden sorulur, cevabı kayıttan varsayılmaz. Açık işi kapatmak ile belgenin yerini seçmek ayrı sorulardır,
+   cevapları çelişki sayılmaz: kapatılan işin cevapsız sorusu `cevap` girdisiyle kapanır, seçilen yol yeni iştir (planlama komutu
+   "İlk mesaj").
 3. Önerilen seçenek ilk sırada, "(Önerilen)" ve tek cümlelik nedenle; her seçenek neye izin verdiğini ve neyi yasakladığını
    söyler. Bir olgu soruluyorsa seçenekler olguyu ve izni birlikte adlandırır; izin dolaylı değil, doğrudan istenir.
 4. Düğme yoksa her seçeneğin kısa bir cevap sözcüğü olur, her sözcük ayrı kod bloğunda; kulenin raporunda ise cevap

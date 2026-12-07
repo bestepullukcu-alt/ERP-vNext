@@ -1011,6 +1011,31 @@ girdisiyle kapandı, iki hazır taslak değişmeden `own/` altına kopyalandı (
 mesajda eksik ve "geçerli" soruldu. **Denenmeyen:** aynı açılış gerçek bir sohbette; ilk gerçek deneme sahibin yeniden açacağı planlama
 sohbetidir. Tek prova, örneğin bir daha hiç çıkmayacağını kanıtlamaz; kural artık bunu yasaklıyor.
 
+**Üçüncü düzeltme (aynı gün).** Sahibin sözü: "kartlarını düzgünleştirip … yenisini açıp bu sefer düzgün bir şekilde cevap vermesi
+gerekmez mi?" Yeniden açılan sohbette sahip üç açılış sorusundan yalnız birini cevapladı ("düzenin sahibi"); sohbet öbür ikisini
+sormadı, kayıtta yanlış seçimden kalan taslak işini kendiliğinden sürdürdü.
+
+| Konu | Yer | Önce | Sonra |
+|---|---|---|---|
+| Açılış soruları | planlama komutu "İlk mesaj"; soru şablonu madde 2, beşinci istisna | düz metin, üç soru tek paragrafta | seçenekli sorular (araç kutu sunuyorsa düğme), her biri kendi seçenekleriyle, önerisiz |
+| Cevapsız soru | aynı yer | kuralda yoktu; sohbet cevabı kayıttan varsaydı | "Cevapsız soru yeniden sorulur, varsayılmaz." |
+| Kayıtta açık kalan iş | aynı yer | sohbet kendiliğinden sürdürdü | "sürsün mü, kapatılsın mı" sorulur; söz gelmeden sürmez; kapatma `cevap` girdisidir, eski soruyu da kapatır; belgenin yeri ayrı sorudur |
+| Hazır taslak klasörü | planlama komutu, yol (b) | alt klasörler belirsizdi | "alt klasör alınmaz" |
+| MVP adı | planlama komutu "İlk mesaj" | ilk mesajda, yol sorusuyla birlikte | yol seçilince sorulur |
+
+**Bayt sınırı yine yükseltilmedi.** Yer, planlama komutunda yedi sarılmış satır birleştirilerek ve başka cümlede zaten duran kısa
+sözler çıkarılarak açıldı ("Depoya yazılmaz, gönderilmez." gibi; kural "sohbet depoya yazmaz" cümlesinde duruyor): 9.494 → 9.491 bayt
+(sınır 9.500). Soru şablonunun bayt sınırı yoktur.
+
+**Nasıl denendi.** Aynı üç test dosyası (119 test) yeşil. İki kör rol ajanı (standart seviye, yüksek efor), gerçek kaydın dört satırlık
+kopyası üzerinde: açılışta üç seçenekli soru çıktı, öneri işareti ve örnek cevap çıkmadı, kayda hiçbir şey yazılmadı; kişi yalnız
+kimliği yazınca öbür iki soru yeniden soruldu, açık iş sürdürülmedi; "kapatılsın" ve "hazır taslak" seçilince eski soru `cevap`
+girdisiyle kapandı ve klasör yolu istendi; yol verilince yalnız iki dosya alındı (iki alt klasör alınmadı), MVP adı soruldu; ad gelince
+iki dosya değişmeden kopyalandı (parmak izleri kaynakla aynı), denetim ve taramalar geçti, eksik ve "geçerli" tek mesajda soruldu. İlk
+ajanda çıkan iki kusur (bir seçeneğe "(Önerilen)" yazılması; kapatmanın `durum` girdisiyle yazılıp eski sorunun açık kalması) kural
+metninde giderildi ve ikinci ajanla baştan denendi. **Denenmeyen:** düğme kutusunun kendisi (rol ajanında kutu aracı yoktur, sorular
+düz metin yazıldı); "sürsün" ve "başka biri" cevapları; yol (a) ve (c). İlk gerçek deneme sahibin yeniden açacağı sohbettir.
+
 ## Açık kararlar (sahibin sözünü bekleyenler)
 
 25 Kasım'da cevaplananlar (sahibin sözü, aynen: "Hepsi evet"): ortak kart Ç6'daki yerel alma açıklaması kalır; dört güvenlik
