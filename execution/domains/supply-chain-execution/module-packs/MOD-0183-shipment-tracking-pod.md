@@ -667,7 +667,8 @@ This section specifies; it authorizes no code, `Program.cs`, `.csproj`, appsetti
 | `SHIPMENT_DETAILS` | `CHANGE_STATUS` | Change Status | `supplychain.shipments.dispatch` | Toolbar | no |
 | `SHIPMENT_DETAILS` | `CANCEL` | Cancel Shipment | `supplychain.shipments.cancel` | Toolbar | **yes** |
 | `SHIPMENT_DETAILS` | `CAPTURE_POD` | Capture POD | `supplychain.shipments.pod.capture` | Toolbar | no |
-| `SHIPMENT_DETAILS` | `ASSIGN_CARRIER` (r13, DL-10) | Assign Carrier | `supplychain.shipments.assign` | Toolbar | no |
+
+r13 / DL-10: the row `SHIPMENT_DETAILS` · `ASSIGN_CARRIER` · Assign Carrier · `supplychain.shipments.assign` · Toolbar · no is added to the table above by DL-10, in the same change as the provider action and the constant; until then the table equals today's provider (M-05, `ShipmentTrackingPodManifestProviderTests.Actions_WhenComparedWithPack22_…`).
 
 All keys are existing constants in `Diten.SupplyChainService.Infrastructure/Authorization/ShipmentPermissions.cs` (r13: `supplychain.shipments.assign` becomes one in DL-10, in the same change as the `ASSIGN_CARRIER` action, so M-02 / M-03 / M-05 stay green). Not modeled: the list row's details link (navigation); the list page's "Create Shipment" button (navigation, deliberately not an action — see below); and `supplychain.shipments.reconcile` (API-only, no UI route or button). The list's create button (`frontend/Diten.Web/Views/SupplyChain/Shipments/Index.cshtml:17-18`, `asp-action="CreatePage"`, shown only with `supplychain.shipments.create`) opens the `SHIPMENT_CREATE` page, which is already registered above with that same permission; the creating operation is that page's `SAVE` action. This follows the Compact pattern the design chose ("the list's 'Create Shipment' button is navigation, as in GoldenCompact", `docs/roadmap/plans/mvp6-self-registration-prep-01/MANIFESTS.md:35`) and the reference provider it names, which treats Add-New, Edit and Details as navigation, not actions (`services/Diten.DevEnablementService/src/Diten.DevEnablementService.Api/ModuleRegistration/GoldenCompactManifestProvider.cs:10-12`). MOD-0184…0187 §22 each do model a list-page `CREATE` Toolbar action; for MOD-0186/0187 that follows from GoldenReferenceSlim, where create runs in an offcanvas on the list page itself (AGENTS.md §6 Golden Reference table). Route truth today: `SupplyChainShipmentsController` (`[Route("SupplyChain/Shipments")]`) in the A12 successor archive `docs/records/audits/2026-09/mvp6-shipment-a12-safe404-rework-01/successor-source.tar.gz` (`7b6a0d1a…`).
 
@@ -1927,6 +1928,7 @@ integration-agent lane; `_Layout.cshtml` and shared shell files; Governance view
 |---|---|---|---|
 | r13 | 2026-12-07 | CCC-74 (`docs/records/decisions/2026-12/ct-owner-decisions-2026-12-07-01.md:84`, CT chain); `docs/records/decisions/2026-12/mod0183-d16-shipment-carrier-load-assignment-owner-decision-01-DRAFT.md` §3–§5 | draft — awaits CT-APR-02 review and CT-APR-01 row |
 | r13 — CT-APR-02 bulguları işlendi | 2026-12-07 | CT-APR-02 review of `460a9a61…` (pack commit `f97502687`): KOŞULLU; OI-R13-8 and OI-R13-9 closed; ÖNEMLİ-1 reader / `Program.cs` / `appsettings.Development.json` named (§5, §22, CA-R10); ÖNEMLİ-2 CA-18…CA-24, CA-4 sabotage, CA-17 note, order of checks, no-change rule; ÖNEMLİ-3 `ErrDependencyResponseInvalid`, `ErrCarrierAssignmentNoChange`, `ErrCarrierNotFound` meaning (25 keys); notes: picker permission, CT chain HEAD `95921da63`, `perm-label.js` full path, OI-R13-13 | draft — same revision; awaits CT-APR-02 re-check and CT-APR-01 row |
+| r13 — M-05 düzeltmesi | 2026-12-07 | PR #504 CI: `ShipmentTrackingPodManifestProviderTests.Actions_WhenComparedWithPack22_…` (M-05) red — the §22 action table held the DL-10 row before the code. The row leaves the table and stays as a sentence under it (DL-10 adds it with the provider). Approval row for `09a76c59…` is superseded; no other text changed | draft — same revision; awaits CT-APR-02 short check and a new CT-APR-01 row |
 
 | Place | r12 | r13 |
 |---|---|---|
@@ -1941,7 +1943,7 @@ integration-agent lane; `_Layout.cshtml` and shared shell files; Governance view
 | §15 Gateway | — | r13 route by integration-agent |
 | §17 Test Expectations | — | CA-1…CA-24 with sabotage |
 | §21 | assignment not implemented | the surface is §28 (DL-10) |
-| §22 Actions | three Details actions | adds `ASSIGN_CARRIER` |
+| §22 Actions | three Details actions | names the `ASSIGN_CARRIER` row that DL-10 adds to the table (not in the r13 table: M-05 compares it with today's provider) |
 | §25.11 Audited Events | four commands | adds the carrier assignment command (`Update`, path b) |
 | §26.3 | "a later revision may show carrier name and load number" | that revision is r13; DL-9 / DL-10 relation |
 | §28 | — | new |
