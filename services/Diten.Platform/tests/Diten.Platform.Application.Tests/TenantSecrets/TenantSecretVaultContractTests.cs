@@ -42,7 +42,7 @@ public sealed class TenantSecretVaultContractTests
     {
         Assert.Matches(@"(?m)^  title: TENANT-SECRET-VAULT$", Yaml);
         Assert.Matches(@"(?m)^  version: 1\.0\.0$", Yaml);
-        Assert.Matches(@"(?m)^  x-status: (DRAFT|FROZEN)$", Yaml);          // DRAFT until the Control Tower freezes it
+        Assert.Matches(@"(?m)^  x-status: FROZEN$", Yaml);                   // frozen by the Control Tower (owner decision h)
         Assert.Matches(@"(?m)^  x-owner: MOD-0012-FU01$", Yaml);
         Assert.Matches(@"(?m)^  x-gateway: none$", Yaml);
     }

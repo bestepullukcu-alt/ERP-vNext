@@ -87,6 +87,7 @@ Procurement domain'inin (Diten.ProcurementService, port 5062) sahibi olduğu con
 | Contract | Owner | Format | Durum |
 |---|---|---|---|
 | **BUSINESS-PARTNER-READ** | MOD-0049-FU01 (Diten.MdmService 5059; tüketici MOD-0179 3PL, DL-4) | `business-partner-read.md` (HTTP okuma uçları, `Response<T>` zarfı; OpenAPI değil) | ✅ **1.0.0 FROZEN** (2026-11-14, MVP-1 CT; MOD-0049-FU01 DL-1 kabul kapısı): `GET /api/mdm/business-partners` (rol + durum süzgeci) ve `GET /api/mdm/business-partners/{id}` — izin `mdm.business-partners.read`, liste öğesinde vergi no yalnız maskeli, tüketici yalnız `id` + `code` saklar, yalnız GET; alan tabloları üretim DTO'larıyla kapalı ölçülür (`BusinessPartnerContractAndArchitectureTests` AC01). Taslak `drafts/business-partner-read-v1.0-proposal.md` (`4cba4d69e`, sha256 `04418cdd…`) içerikçe değişmedi |
+| **TENANT-SECRET-VAULT** | MOD-0012-FU01 (Diten.Platform 5057; tüketici MOD-0179 3PL, FU-0179-VAULT) | `tenant-secret-vault.openapi.yaml` (OpenAPI 3.1) | ✅ **1.0.0 FROZEN** (2026-11-17, MVP-1 CT; MOD-0012-FU01 DL-2 kabulü): beş iç işlem (write, rotate, revoke, metadata, resolve), yalnız servis kimliği (Gateway rotası yok, Web çağırmaz), değer yalnız resolve 200'ünde (`Cache-Control: no-store`, tüketici önbelleği ≤ 300 s), 401 gövdesiz, kiracılar arası ve bilinmeyen vaultRef aynı 404; açık noktalar a…i uygulandığı gibi (sahip, 2026-11-17). Sözleşme testi `TenantSecretVaultContractTests` (AC-19). DRAFT `6de190340` içerikçe değişmedi |
 
 ## Mock nasıl çalıştırılır (developer)
 
