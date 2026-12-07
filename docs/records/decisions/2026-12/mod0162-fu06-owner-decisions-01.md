@@ -1,0 +1,65 @@
+---
+status: kayıt — sahip kararları alındı (Beste, 2026-12-07); bu belge yeni karar vermez, alınmış kararları kayda geçirir
+decided: 2026-12-07
+module: MOD-0162
+work_packages: MOD-0162-FU06 (Saha temsilcisinin içerik dosyasına erişimi — DOC-2, DOC-1, DOC-6, DOC-3) — taslak paket
+decision_ids: FU06-K1…FU06-K6 (kapalı); K-FU06-1…K-FU06-8 ve FU06-K7 kapsam eki (kapalı, ikinci tur); K-FU06-9, K-FU06-10 (kapalı, üçüncü tur) — hepsi 2026-12-07
+---
+
+# MOD-0162-FU06 — sahip kararları (2026-12-07)
+
+> **Karar sahibi:** commercial-suite sahibi (Beste, K2). Bu pakette Platform tarafının onayı da Beste'dedir (FU06-K6).
+> **Sınır:** Bu kayıt push, PR, birleştirme, kod ya da dağıtım izni değildir.
+
+## Kaynaklar
+
+- Mobil ekibin "Mobil Backend Beklentileri" belgesi (Claude Doc, rev 16, 2026-12-03), §3.7 DOC-1…DOC-8.
+- CT karşılaştırması: `main` @ `84b0713e4` (2026-12-07). Ölçülen: `KnowledgeContentDto` yalnız `ContentAssetRef` ve
+  `FileRef` (metin) taşıyor; dosyayı açmak geniş Platform izinleri istiyor
+  (`platform.document-management.controlled-documents.view`, `.version.view`); CRM'in Platform'dan servis kimliğiyle
+  kontrollü belge okuma yolu yok.
+- İş planı: "Mobil Backend İş Planı — CRM" (Claude Doc `M5BBQEAkHp51r6vZNpxe5W`), Faz B.
+- Kimlik: `verify_module_id.py . --check-id MOD-0162-FU06 --parent MOD-0162` → `OK` (2026-12-07, `b30aa12b2`).
+
+## Kararlar
+
+| Kimlik | Soru | Karar | Tarih, sahip |
+|---|---|---|---|
+| FU06-K1 | Faz B kapsamı | DOC-2 (temsilcinin dosyayı CRM üzerinden açması), DOC-1 (katalog satırında dosya bilgisi), DOC-6 (liste süzgeçleri), DOC-3 (doktora gösterilebilir alanı) tek pakette. DOC-4 (Range / ETag) Platform'un kendi ucunda değil, yeni CRM indirme ucunda karşılanır. DOC-5 (küçük resim) kapsam dışı (iş planı Faz G) | 2026-12-07, Beste |
+| FU06-K2 | Hangi belge sürümü sunulur? | **İçerikte kayıtlı sürüm** (`FileRef`'in işaret ettiği sürüm). Belgenin daha yeni bir onaylı sürümü olsa bile kayıtlı sürüm sunulur; gerekçe: MLR onayı o sürüme verildi | 2026-12-07, Beste (CT önerisi) |
+| FU06-K3 | "Doktora gösterilebilir" nasıl belirlenir? | **İkisi de:** içerik sahibi elle işaretleyebilir; MLR onayı almış içerik de doktora gösterilebilir sayılabilir. Kesin kural (ör. elle işaret VEYA MLR onaylı yolun parçası olmak; elle "hayır" denebilir mi) pakette yazılır ve incelemede sahibe teyit ettirilir | 2026-12-07, Beste |
+| FU06-K4 | Kim indirebilir? | `crm.knowledge.read` sahibi; yalnız yayımlanmış ve geçerlilik aralığındaki içeriğin dosyası. Temsilci QMS belgelerinin geneline erişemez; dosyaya yalnız CRM içeriği üzerinden ulaşılır | 2026-12-07, Beste (A05-3.1 rol tablosu) |
+| FU06-K5 | Rol | `crm.knowledge.read` saha temsilcisi rolüne (canlıda `CrmUser`) verilir | 2026-12-07, Beste |
+| FU06-K6 | Platform dilimini kim onaylar? | Beste ("platform tarafına ben bakıyorum"). Platform'a yalnız CRM'in servis kimliğiyle kontrollü belge sürümü okuduğu iç uç eklenir; kullanıcı tarafındaki uçlar değişmez (emsal: W6 PLT-W6-DOC) | 2026-12-07, Beste |
+
+## Aynı gün verilen, bu paketi etkileyen öteki kararlar
+
+- DOC-7 (açılma kaydı): şimdilik yok.
+- DOC-8 (çevrimdışı saklama): en çok 30 gün; onayı biten materyal ilk eşitlemede silinir. Mobile yazılı kural olarak
+  iletildi (`execution/domains/commercial-suite/work-packs/mobile/2026-12-07-mobile-backend-answers/`); kod işi yok.
+
+## İkinci tur — paket taslağının açık kararları (2026-12-07, Beste: "hepsi önerin gibi")
+
+Paket taslağı (`MOD-0162-FU06-field-rep-content-file-access.md`, ilk taslak sha `640ce2fa…`) yazılırken ölçülen:
+`FileRef` yalnız **belge kimliği** tutuyor, sürüm tutmuyor (Web `KnowledgeController.cs:193` `Guid.TryParse`). Bu yüzden
+FU06-K2 ("kayıtlı sürüm") içeriğe kayıt anında sabitlenen sürümle (`PinnedFile`) uygulanır; sabitleme yazarın kendi
+yetkisiyle yapılır. Karar özü değişmez: MLR onayının verildiği sürüm sunulur.
+
+| Kimlik | Soru | Karar |
+|---|---|---|
+| K-FU06-1 | Sürümü sabitlenmemiş, yayımdaki eski içerik | Kapalı-başarısız: katalogda `file: null`, indirmede 404 `knowledge_file_version_not_pinned`; yazar bir kez kaydedince sabitlenir; sabitlenmemiş içeriklerin salt-okunur listesi |
+| K-FU06-2 | Platform iç ucu Range işlesin mi | Evet; CRM aralığı aktarır, belleğe almaz. Kullanıcı ucu değişmez |
+| K-FU06-3 | Sabit sürümün QMS durumu değişirse | `Superseded` sunulmaya devam eder; arşivlenmiş sürüm, arşivli ya da silinmiş belge 404 |
+| K-FU06-4 | "Doktora gösterilebilir" kesin kuralı | Üç değer `auto` / `yes` / `no`. `auto` → içerik, onaylı ve yayımlanmış (approved + released) bir KnowledgePath revizyonunun adımındaysa true. Elle `no` MLR'yi geçersiz kılar. İçerik türü sezgisi kullanılmaz. Yanıtta `hcpFacingSource` = manual / mlr / none |
+| K-FU06-5 | MLR sonrası içeriğin dosyası değişirse | Revizyon adım anlık görüntüsüne dosya sürümü eklenir; eşleşmezse MLR'den gelen değer düşer (yeniden MLR gerekir) |
+| K-FU06-6 | Platform'da ek daraltma | Yok (ilk sürüm); erişim kararı CRM içerik bağında |
+| K-FU06-7 | Web listesine sütun / süzgeç | Eklenmez |
+| K-FU06-8 | Sabit sürümü yeni sürüme taşıma | Formda "Kaydederken belgenin güncel sürümünü kullan" kutusu; yazar bilerek seçer |
+| FU06-K7 | Kapsam eki: temsilci API'den taslak / incelemedeki içerikleri listeleyebiliyor (`KnowledgeContentQueryHandlers.cs:30`, liste durum süzmüyor) | FU06'ya eklenir: `crm.knowledge.manage` izni olmayan kullanıcıya katalog listesi ve ayrıntısı yalnız yayımlanmış (ve geçerlilik aralığındaki) içeriği döndürür. Paket §20'deki takip önerisi kapsama alınır |
+
+## Üçüncü tur — FU06-K7'den doğan sorular (2026-12-07, Beste: "hepsi önerin gibi")
+
+| Kimlik | Soru | Karar |
+|---|---|---|
+| K-FU06-9 | Görünürlük kuralının istisnası yalnız `crm.knowledge.manage` mi? (yol, claim ve kavram ekranları içerik listesini kullanıcının kendi token'ıyla okuyor) | Evet, **yalnız `crm.knowledge.manage`**. `crm.knowledge.path.manage`, `.path.publish`, `crm.claim.manage`, `crm.knowledge.concept.manage` istisna değildir. Gerekçe: yol adımı zaten yayımlanmış içerik ister; kapı tek anahtarda kalır, temsilci rolüne yanlışlıkla verilecek bir düzenleme anahtarı taslakları açmaz |
+| K-FU06-10 | Yayından kalkan / arşivlenen içerik okuyucunun `updatedSince` yanıtında görünmez; mobil kaldırmayı nasıl öğrenir? | **Oturumun ilk eşitlemesi tam liste** (`updatedSince` olmadan); istemci listede olmayan yerel kopyaları siler. Sunucuda değişiklik yok; kaldırılan kimlik listesi ya da mezar taşı tutulmaz (görünmeyen kimlikler sızmasın). DOC-8 kuralıyla aynı; mobil nota yazılır |
