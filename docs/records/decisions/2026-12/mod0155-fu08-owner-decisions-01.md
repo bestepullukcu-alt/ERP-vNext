@@ -3,7 +3,7 @@ status: kayıt — sahip kararları alındı (Beste, 2026-12-02); bu belge yeni 
 decided: 2026-12-02
 module: MOD-0155
 work_packages: MOD-0155-FU08 (Ziyaretlerin Work Center sağlayıcısı ve hafta planı yönetici onayı) — taslak paket
-decision_ids: T8-1, T8-2, T8-3, T8-4, T8-5, T8-6, T8-AYAR (kapalı); K-FU08-2, K-FU08-4 (kapalı 2026-12-02); K-FU08-1, K-FU08-3 (kapalı 2026-12-07, Ali); K-FU08-5, K-FU08-6, K-FU08-7, K-FU08-8 (kilitli 2026-12-07, Beste — ikinci tur); K-FU08-9 (kapalı 2026-12-07, Ali — üçüncü tur); K-FU08-10 (kilitli 2026-12-07, Beste — üçüncü tur); K-FU08-11 (açık, Ali — pakette §18)
+decision_ids: T8-1, T8-2, T8-3, T8-4, T8-5, T8-6, T8-AYAR (kapalı); K-FU08-2, K-FU08-4 (kapalı 2026-12-02); K-FU08-1, K-FU08-3 (kapalı 2026-12-07, Ali); K-FU08-5, K-FU08-6, K-FU08-7, K-FU08-8 (kilitli 2026-12-07, Beste — ikinci tur); K-FU08-9 (kapalı 2026-12-07, Ali — üçüncü tur); K-FU08-10 (kilitli 2026-12-07, Beste — üçüncü tur); K-FU08-11 (açık, Ali — pakette §18); K-FU08-12 (sahip kararı (a) 2026-12-07, Beste — dördüncü tur; Ali'nin teyidi bekleniyor)
 ---
 
 # MOD-0155-FU08 — T8 sahip kararları (2026-12-02)
@@ -47,11 +47,11 @@ decision_ids: T8-1, T8-2, T8-3, T8-4, T8-5, T8-6, T8-AYAR (kapalı); K-FU08-2, K
 | T8-AYAR | Ayar ekranı | **Kapalı karar:** "Hafta planı yönetici onayı" ayarı için mockup YOK; standart Golden Compact; yeni bağımsız sayfa YOK; mevcut Ziyaret Kanıt Ayarları (`/CRM/VisitEvidenceSettings`) emsaliyle küçük bir bölüm | 2026-12-02, Beste |
 | ARCH GATE | Temsilci yüzeyi | Temsilci kalemlerinde strateji şablonu / kampanya / segment bilgisi yok (mevcut mimari kapı; Ali katıldı) | yürürlükte |
 
-## Açık (paket §18'de izlenir) — bu tablodaki dört madde KAPALI (2026-12-07); kalan tek açık K-FU08-9, aşağıda
+## Açık (paket §18'de izlenir) — bu tablodaki dört madde KAPALI (2026-12-07); K-FU08-9 da üçüncü turda kapandı. Bugün açık olan yalnız K-FU08-11 (Ali, aşağıda "Üçüncü tur"); K-FU08-12 sahip kararıyla seçildi, Ali'nin teyidi bekleniyor ("Dördüncü tur")
 
 | # | Soru | Kime |
 |---|---|---|
-| K-FU08-1 | `CrmVisits_*` anahtarları WorkCenterNextIndex resx'ine CRM tarafından eklenebilir mi (XMC-001) — **KAPANDI: evet** ("Evet, eklesin"): yalnız `CrmVisits_` önekli anahtarlar, 7 dilin hepsinde; dosyadaki başka satırlara dokunulmaz; iptal etiketi mevcut `WorkAggregation_Action_Cancel` | Ali, 2026-12-07 |
+| K-FU08-1 | `CrmVisits_*` anahtarları WorkCenterNextIndex resx'ine CRM tarafından eklenebilir mi (XMC-001) — **KAPANDI: evet** ("Evet, eklesin"): yalnız `CrmVisits_` önekli anahtarlar, 7 dilin hepsinde; dosyadaki başka satırlara dokunulmaz; iptal etiketi mevcut `WorkAggregation_Action_Cancel` — **yerine geçti:** iptal etiketi kısmı K-FU08-8 (Beste, 2026-12-07) ile değişti; ziyaret kaleminde yeni `CrmVisits_Action_Cancel` kullanılır, `WorkAggregation_Action_Cancel` kullanılmaz. K-FU08-1'in önek izni geçerli | Ali, 2026-12-07 |
 | K-FU08-2 | İadede raporu olmayan ziyaretler iptal edilsin mi — **KAPANDI: evet**, yeniden açma mekaniği, neden kodu `week_returned`; raporlananlar kalır | Beste, 2026-12-02 |
 | K-FU08-3 | `actionDepth: deeplink` kalemde satır içi `cancel` Work Center'da çizilir mi — **KAPANDI (Ali, main'de ölçtü):** çizilir; listede satır menüsünde, detayda "CRM'de tamamla" bağlantısının altındaki kırmızı bölümde. Work Center eylemi derinliğe göre gizlemez. Şart: iptal ana eylem (`primary`) işaretlenmez. Canlıda denenmedi → kabulde Work Center'da canlı deneme | Ali, 2026-12-07 |
 | K-FU08-4 | MOD-0023 sonuç uygulayıcısının merkezi denetim kaydı yolu — **KAPANDI (CT ölçümü):** uygulayıcı komut hattı dışında çalışır, emsallerde denetim yok (`WorkflowApprovalCore.cs:420-516`); FU08'de açık yayın (paket §21 notu, AC-24, S-21) | CT, 2026-12-02 |
@@ -111,3 +111,18 @@ izin dışında kaldı → K-FU08-11.
 kabul ölçütü geçemez. Sorular: (1) CRM `_IndexL10n.cshtml`'e yalnız `CrmVisitWi*` yük satırlarını ekleyebilir mi; (2) resx
 / yük adı `CrmVisitWi<Ad>` (harita değeri `crmVisitWi<Ad>`) "`CRM_VISIT_WI_` önekli anahtar" izni içinde mi. Öneri: (a)
 ikisine de evet; olmazsa (b) Ali bu satırları yazar. Seçenekler paket §18'de.
+
+## Dördüncü tur (inceleme 7b93bfff sonrası, 2026-12-07)
+
+Kaynak: ikinci bağımsız inceleme `docs/records/reviews/MOD-0155-FU08/2026-12-07-7b93bfff.md` (F-16…F-24); kod ölçümleri
+`origin/main` 108e6137e. Beste'nin K-FU08-12 seçimi CT · CRM oturumunda iletildi; repoda metin dosyası yok. Bu kayıt push,
+PR, birleştirme, kod ya da dağıtım izni değildir.
+
+| # | Konu | Karar | Durum | Bulgu | Tarih / sahip |
+|---|---|---|---|---|---|
+| K-FU08-12 | CRM okuma izni olmayan Work Center kullanıcısında "crm-visits erişilemiyor" şeridi (Platform her uzak sağlayıcıyı her kullanıcı için çağırır; satırda okuma izni alanı yok — `RemoteWorkItemProviderOptions.cs:20-77`; başarısız yanıt hata kaynağı — `HttpWorkItemProvider.cs:86-91`, `GetMyWorkItemsHandler.cs:139-150`) | **(a)** Platform sağlayıcı satırına (`RemoteWorkItemProviderOptions`) zorunlu okuma izni alanı; Platform `crm-visits`'i yalnız `crm.planned-visit.read` taşıyan kullanıcı için çağırır ve atlanan sağlayıcıyı hata saymaz; CRM projeksiyon ucu `[HasPermission]`'ı korur (çekirdek kural 3 bozulmaz). Platform değişikliği Ali'nin işi → paket §18 dış bağımlılığı; CRM tarafı paket AC-34, S-53. **(b) kayıtlı, seçilmedi:** CRM ucu özniteliği bırakır, izni handler içinde denetler, izinsiz çağırana 200 + boş liste (emsal `ReferenceWorkItemProviderController.cs:63`); "her eylem `[HasPermission]`" kuralına açık istisna gerektirir; yalnız Ali (a)'yı reddederse yeniden açılır | sahip kararı; **Ali'nin teyidi bekleniyor**; F-16 teyide kadar açık | F-16 | 2026-12-07, Beste |
+
+Aynı turda: PR #503 (Kanban hızlı düğmesi, K-FU08-9-B) main'e birleşti (6d496a32c, 2026-12-07); K-FU08-9-B satırındaki
+"birleşme bekliyor" ifadesi tarihsel kayıttır, bağımlılık kapandı. F-17…F-24 paket metninde mekanik düzeltmelerle
+işlendi (paket §19 "Dördüncü tur"); F-17'deki 503 için yeni kapalı küme kodu `CRM_VISIT_WI_REASON_LIST_UNAVAILABLE`
+(K-FU08-9-C'nin `CRM_VISIT_WI_` öneki izni içinde; yeni sahip kararı değil).
