@@ -3,7 +3,7 @@ status: kayıt — sahip kararları alındı (Beste, 2026-12-07); bu belge yeni 
 decided: 2026-12-07
 module: MOD-0162
 work_packages: MOD-0162-FU06 (Saha temsilcisinin içerik dosyasına erişimi — DOC-2, DOC-1, DOC-6, DOC-3) — taslak paket
-decision_ids: FU06-K1…FU06-K6 (kapalı); K-FU06-1…K-FU06-8 ve FU06-K7 kapsam eki (kapalı, ikinci tur); K-FU06-9, K-FU06-10 (kapalı, üçüncü tur); K-FU06-11…K-FU06-16 (kapalı, dördüncü tur — inceleme 57ac11ff sonrası) — hepsi 2026-12-07
+decision_ids: FU06-K1…FU06-K6 (kapalı); K-FU06-1…K-FU06-8 ve FU06-K7 kapsam eki (kapalı, ikinci tur); K-FU06-9, K-FU06-10 (kapalı, üçüncü tur); K-FU06-11…K-FU06-16 (kapalı, dördüncü tur — inceleme 57ac11ff sonrası); K-FU06-17, K-FU06-18 (kapalı, beşinci tur — inceleme 7286779b sonrası); K-FU06-19, K-FU06-20 (kapalı, altıncı tur — inceleme b477c9af sonrası) — hepsi 2026-12-07
 ---
 
 # MOD-0162-FU06 — sahip kararları (2026-12-07)
@@ -88,3 +88,15 @@ ilgili yollarda fark yok. Sahip kararı koordinatör (CT) üzerinden iletildi.
 |---|---|---|
 | K-FU06-17 | Sayfalı tam eşitlemede dengeli değişim: bir satır görünmez olurken başka bir eski satır görünür hale gelirse (kendi `CreatedAt` yerine girer, sona eklenmez — `KnowledgeContent.cs:152-156`) `total` değişmez, sınırdaki satır atlanır ve istemci hâlâ görünür içeriğin yerel kopyasını silebilir (F-2) | **(a)** Sayfalı tam eşitlemeden sonra istemci her silme adayını tek `GET api/crm/knowledge/contents/{contentId}` ile teyit eder: 404 → yerel kopya silinir, 200 → korunur. Sunucu değişmez (tekil okuma görünmeyen içerik için zaten 404 döner, FU06-K7). Mobil sözleşme notuna (§11.4) ve AC-33'e yazılır |
 | K-FU06-18 | K-FU06-9 gerekçesi geleceğe geçerli içeriği atlıyor: yol adımı ve gönderim yalnız yayımlanmış + arşivsiz ister, `EffectiveFrom`'a bakmaz (`KnowledgePathCommandHandlers.cs:75-88`, `KnowledgePathReviewSubmission.cs:57-60`, `KnowledgePathReleaseRules.cs:35-37`); `crm.knowledge.manage`'siz yol yazarı lansman öncesi içeriği seçicide (`KnowledgePathsController.Studio.cs:145`) ve MLR inceleme görünümünde (`KnowledgePathsController.Review.cs:393`) göremez (F-4) | **(a)** `crm.knowledge.manage`'siz `crm.knowledge.path.manage` ya da `crm.knowledge.path.publish` sahibi katalog listesi ve tekil okumada `published`, arşivsiz ve `EffectiveFrom`'u ileride olan içeriği de görür. Taslak, incelemede, onaylı, pasif, arşivli ve süresi geçmiş içerik yine görünmez; DOC-2 dosya uçları değişmez. K-FU06-9'u dar olarak genişletir (`crm.claim.manage`, `crm.knowledge.concept.manage` için K-FU06-9 aynen). Pakete AC ve sabotaj eklenir |
+
+## Altıncı tur — inceleme b477c9af sonrası (2026-12-07, Beste: iki sorunun ikisinde de öneri (a))
+
+Kaynak: üçüncü bağımsız inceleme `docs/records/reviews/MOD-0162-FU06/2026-12-07-b477c9af.md` (F-1 ORTA, F-3 DÜŞÜK; F-2 ve
+F-4 mekaniktir, karar gerektirmedi — F-2 paketin §4.5 notunda ölçülen duruma göre, F-4 bu kaydın `decision_ids` başlığında
+kapandı). Kanıtlar `origin/main` 108e6137e'de yeniden ölçüldü (incelemenin tabanı 971652cb7 ile aynı satırlar). Sahip kararı
+koordinatör (CT) üzerinden iletildi.
+
+| Kimlik | Soru (bulgu) | Karar |
+|---|---|---|
+| K-FU06-19 | K-FU06-18 orta katmanı MLR inceleyicisini dışarıda bırakıyor: inceleyici tasarım gereği yalnız `crm.knowledge.path.read` taşır (CRM `KnowledgePathsController.cs:195-197` "A reviewer needs only read here"; Web `KnowledgePathsController.Review.cs:363-365` `ReadPermission`); ileride geçerli içerikte inceleme görünümü başlık yerine kimlik gösterir (`Review.cs:393`), iddia önerisini atlar (`:699`), uyum satırını içeriksiz kurar (`:749`) (F-1) | **(a)** Orta katman (`published`, arşivsiz, süresi geçmemiş — ileride geçerli dahil; taslak / incelemede / onaylı / pasif / arşivli / süresi geçmiş yine görünmez) `crm.knowledge.path.manage` ve `.publish`'e ek olarak `crm.knowledge.path.read` sahibine de uygulanır. DOC-2 dosya uçları değişmez. Saha temsilcisi rolü yalnız `crm.knowledge.read` taşır (PR #508 `ROL-VE-TEST-KULLANICISI.md`) ve etkilenmez; kural: `crm.knowledge.path.read` saha temsilcisi rolüne asla verilmez — paketin §4.5'ine ve rol belgesine not olarak yazılır. Pakette §4.5, K-FU06-9 / K-FU06-18 satırları, AC-35 / AC-36 güncellenir, sabotaj eklenir |
+| K-FU06-20 | Sayfalı tam eşitlemede atlanan sınır satırı istemcide hiç yoksa (ör. cihaz çevrimdışıyken yayımlanmış içerik) K-FU06-17 teyidi onu görmez ve sonraki `updatedSince` yanıtına da girmez (F-3) | **(a)** Kabul edilmiş risk, bir sonraki oturuma kadar sınırlı: satır bir sonraki oturumun tam eşitlemesinde gelir. Sunucu değişmez; sayfalı tam eşitlemeden sonra ek sayfasız doğrulama istenmez. Paketin §11.4'üne ve AC-33'e yazılır |
