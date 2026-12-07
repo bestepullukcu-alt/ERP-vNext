@@ -1,8 +1,12 @@
 using System.Text;
 using System.Text.Json.Nodes;
 using Diten.MdmService.Application.Contracts.Audit;
+using Diten.MdmService.Application.Features.Gs1CompanyPrefixes.Queries;
+using Diten.MdmService.Application.Features.ProductItemSkuMaster.ProductIdentifiers.Queries;
 using Diten.MdmService.Application.Features.ProductMaster;
 using Diten.MdmService.Application.Features.ProductMaster.Queries;
+using Diten.MdmService.Domain.Entities;
+using Diten.MdmService.Domain.Repositories;
 using Diten.MdmService.Infrastructure.Authorization;
 using Diten.Shared.Core;
 using MediatR;
@@ -26,11 +30,13 @@ public sealed class ProductMasterController : ControllerBase
 {
     private readonly IMediator _mediator;
     private readonly IRequestCorrelation _correlation;
+    private readonly IProductIdentifierRepository _identifiers;
 
-    public ProductMasterController(IMediator mediator, IRequestCorrelation correlation)
+    public ProductMasterController(IMediator mediator, IRequestCorrelation correlation, IProductIdentifierRepository identifiers)
     {
         _mediator = mediator;
         _correlation = correlation;
+        _identifiers = identifiers;
     }
 
     [HttpGet("products/{itemId}")]
@@ -38,8 +44,43 @@ public sealed class ProductMasterController : ControllerBase
         Answer(await _mediator.Send(new GetProductMasterProductQuery(itemId), cancellationToken));
 
     [HttpGet("skus/{skuId}")]
-    public async Task<IActionResult> GetSku(string skuId, [FromQuery] string? level, CancellationToken cancellationToken) =>
-        Answer(await _mediator.Send(new GetProductMasterSkuQuery(skuId, level), cancellationToken));
+    public async Task<IActionResult> GetSku(string skuId, [FromQuery] string? level, CancellationToken cancellationToken)
+    {
+        var response = await _mediator.Send(new GetProductMasterSkuQuery(skuId, level), cancellationToken);
+        // MOD-0290-FU07 DL-1 (pack §16): the answered SKU's ledger GTINs as identifiers[] — read only for a SKU the query
+        // already found in this tenant and scope; with none, the field is not written.
+        if (response.IsSuccessful && response.Data is { } body
+            && Guid.TryParseExact((string?)body["skuId"], "D", out var id)
+            && ((string?)body["skuLevel"]) switch
+            {
+                ProductMasterContract.LevelItem => ProductIdentifierTargetKind.Item,
+                ProductMasterContract.LevelLsku => ProductIdentifierTargetKind.Lsku,
+                ProductMasterContract.LevelFinishedGood => ProductIdentifierTargetKind.FinishedGood,
+                _ => (ProductIdentifierTargetKind?)null
+            } is { } kind)
+            ProductMasterContract.WithIdentifiers(body, await _identifiers.GetOfTargetAsync(kind, id, cancellationToken));
+        return Answer(response);
+    }
+
+    /// <summary>MOD-0290-FU07 DL-1 (AK-7, contract draft.17 <c>resolveGtin</c>): GTIN → record and packaging level.</summary>
+    [HttpGet("identifiers/{gtin}")]
+    public async Task<IActionResult> ResolveGtin(string gtin, CancellationToken cancellationToken)
+    {
+        var response = await _mediator.Send(new ResolveGtinQuery(gtin), cancellationToken);
+        return Answer(response.IsSuccessful && response.Data is { } view
+            ? Response<JsonObject>.Success(ProductMasterContract.GtinResolution(view), 200)
+            : Response<JsonObject>.Fail(response.Errors?.FirstOrDefault() ?? ProductMasterContract.Unavailable, response.StatusCode));
+    }
+
+    /// <summary>MOD-0290-FU07 DL-1 (contract draft.17 <c>listGs1CompanyPrefixes</c>): the active GS1 company prefixes.</summary>
+    [HttpGet("gs1-company-prefixes")]
+    public async Task<IActionResult> ListGs1CompanyPrefixes(CancellationToken cancellationToken)
+    {
+        var response = await _mediator.Send(new GetGs1CompanyPrefixListQuery(), cancellationToken);
+        return Answer(response.IsSuccessful && response.Data is { } prefixes
+            ? Response<JsonObject>.Success(ProductMasterContract.Gs1CompanyPrefixList(prefixes), 200)
+            : Response<JsonObject>.Fail(response.Errors?.FirstOrDefault() ?? ProductMasterContract.Unavailable, response.StatusCode));
+    }
 
     [HttpGet("skus/{skuId}/product")]
     public async Task<IActionResult> ResolveSkuProduct(

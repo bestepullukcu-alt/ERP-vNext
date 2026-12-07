@@ -1,0 +1,11 @@
+  Geri yüklenecek projeler belirleniyor...
+  Geri yükleme için tüm projeler güncel.
+  TenantArchitecture.ArchitectureTests -> /Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/tests/architecture/TenantArchitecture.ArchitectureTests/bin/Debug/net8.0/TenantArchitecture.ArchitectureTests.dll
+/Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/tests/architecture/TenantArchitecture.ArchitectureTests/bin/Debug/net8.0/TenantArchitecture.ArchitectureTests.dll (.NETCoreApp,Version=v8.0) için test çalıştırması
+VSTest sürümü 17.11.1 (arm64)
+
+Test yürütmesi başlatılıyor, lütfen bekleyin...
+Toplam 1 test dosyası belirtilen desenle eşleşti.
+Sonuç Dosyası: /Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/docs/records/audits/2026-11/mdm-0220-dl1/accept-run-1/tests-final-arch.trx
+
+Başarılı!  - Başarısız:     0, Başarılı:    22, Atlanan:     0, Toplam:    22, Süre: 12 s - TenantArchitecture.ArchitectureTests.dll (net8.0)

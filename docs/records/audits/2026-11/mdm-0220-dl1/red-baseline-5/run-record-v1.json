@@ -1,0 +1,99 @@
+{
+ "argv": [
+  "python3",
+  "execution/domains/master-data-management/work-packs/scripts/mdm_0220_dl1_accept.py",
+  "--base",
+  "e90f90107d3fdc7e5ec4cd2c7cfdc788154f1ce4",
+  "--out-dir",
+  "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-5"
+ ],
+ "artifacts": [
+  {
+   "bytes": 10320,
+   "path": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-5/anchors.json",
+   "sha256": "a57d6a902d686bbca148e161165de2ccc370839a9700c19318426fbe6af72592"
+  },
+  {
+   "bytes": 6087,
+   "path": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-5/diff-scope.json",
+   "sha256": "ce6002fa4aa060999ed2aad2d72724f80452165038ec3cccdfa6c941a0161251"
+  },
+  {
+   "bytes": 555,
+   "path": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-5/mongod-after.txt",
+   "sha256": "859f68ff298e23766e2d2698331c2ec9e19c422d83e0bc76fac1dc5130214853"
+  },
+  {
+   "bytes": 555,
+   "path": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-5/mongod-before.txt",
+   "sha256": "859f68ff298e23766e2d2698331c2ec9e19c422d83e0bc76fac1dc5130214853"
+  },
+  {
+   "bytes": 0,
+   "path": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-5/stderr.txt",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "bytes": 2460,
+   "path": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-5/stdout.txt",
+   "sha256": "698f8d4deba630872d2f14a0b65311f226da15e4a9d35c3f41d62cdc05195b1f"
+  },
+  {
+   "bytes": 62138,
+   "path": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-5/summary.json",
+   "sha256": "fe41135b4af6b796defbd461eaba6a68d3aa7804852503cd9c2e86bd945c6b53"
+  },
+  {
+   "bytes": 4693,
+   "path": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-5/tests-api.log",
+   "sha256": "ea1174f14db336b070ebc6ad7440a0475bc2e993617fa6c0cbf4e0cf7c372061"
+  },
+  {
+   "bytes": 31156,
+   "path": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-5/tests-api.trx",
+   "sha256": "68e832450d6ab80b621d7d2707ff2b77f622b1f8042308586f5f2cbd4ac1d341"
+  },
+  {
+   "bytes": 20697,
+   "path": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-5/tests-app.log",
+   "sha256": "75992246ea7cc1a8f2375bae483055aadbd28a16eb093dba4d900f3d3214db6f"
+  },
+  {
+   "bytes": 71601,
+   "path": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-5/tests-app.trx",
+   "sha256": "622a01952bd949fc38fe0fc97b3453c8f7291cd80f824e0378785128fe89cdbc"
+  },
+  {
+   "bytes": 971,
+   "path": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-5/tests-arch.log",
+   "sha256": "63100607b9f46fd3c60fcfa37347bf092b6f7038a7ab32eb0950c6fb571dc366"
+  },
+  {
+   "bytes": 40048,
+   "path": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-5/tests-arch.trx",
+   "sha256": "d3db46a2b8ff00a7f3d7799f821499abb203efd91053cae1e28a5ccb1b93e8a3"
+  },
+  {
+   "bytes": 98,
+   "path": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-5/tests-py.log",
+   "sha256": "0022ee81eaae586301bd919619db568337b011018f4f635ccdae17bcdd457edb"
+  },
+  {
+   "bytes": 48980,
+   "path": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-5/tests-summary.json",
+   "sha256": "9ccdb521b2978e6eb86ca6c655eeb5c2c669e3505813f2b01ee54dca4b20e1ba"
+  }
+ ],
+ "commit": "7692484ef0266442d614920d99ba28472c10990f",
+ "cwd": ".",
+ "exit": 2,
+ "finished_utc": "2026-12-02T11:25:47Z",
+ "format": "run-record-v1",
+ "out": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-5",
+ "started_utc": "2026-12-02T11:18:55Z",
+ "tool": {
+  "path": "scripts/run_record.py",
+  "sha256": "37bd43bae3296df1a569f73aa29d1bc15732ab703177321989aa171354ef09cf"
+ },
+ "tree": "b52c9eb2d428af352b67fc8784fc3ab4384fcefe"
+}

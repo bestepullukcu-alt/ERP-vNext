@@ -1,0 +1,258 @@
+MDM-0220-DL1 kabul kanıtı (talimat v1.6) · betik execution/domains/master-data-management/work-packs/scripts/mdm_0220_dl1_accept.py (sha256 c9b0caa54609cbc1be30c7bd6455162e69af603f15fb276cc5c454671756eed4) · repo HEAD bc14d68aa41c6973a3225b92535a413c334c267a · --base 1d1ba2c28fd6cb13b3a2d18f49d845bfe3857a25 · --out-dir docs/records/audits/2026-11/mdm-0220-dl1/accept-run-1
+kapsam: taban 1d1ba2c28fd6 (ata True, birleştirme 0) · 27 yol · izinli dışı 0 · yanlış tür 0 · eksik 0 · dosya denetimi 5/5 · TUTTU
+== testler (taban)
+yük (taban app): 1 dakikalık 7.98 (eşik 12)
+dotnet test (taban app) → docs/records/audits/2026-11/mdm-0220-dl1/accept-run-1/tests-app.trx
+  taban app: çıkış 0 · 80 / 80 geçti · NotExecuted 0 · kalan: yok
+  taban app: YEŞİL
+yük (taban api): 1 dakikalık 17.83 (eşik 12)
+yük (taban api): 1 dakikalık 8.31 (eşik 12)
+dotnet test (taban api) → docs/records/audits/2026-11/mdm-0220-dl1/accept-run-1/tests-api.trx
+  taban api: çıkış 0 · 23 / 23 geçti · NotExecuted 0 · kalan: yok
+  taban api: YEŞİL
+yük (taban arch): 1 dakikalık 8.80 (eşik 12)
+dotnet test (taban arch) → docs/records/audits/2026-11/mdm-0220-dl1/accept-run-1/tests-arch.trx
+  taban arch: çıkış 0 · 22 / 22 geçti · NotExecuted 0 · kalan: yok
+  taban arch: YEŞİL
+yük (taban py): 1 dakikalık 11.59 (eşik 12)
+unittest (taban py) → docs/records/audits/2026-11/mdm-0220-dl1/accept-run-1/tests-py.log
+  taban py: çıkış 0 · 11 / 11 geçti · NotExecuted 0 · kalan: yok
+  taban py: YEŞİL
+çapa ön denetimi: 25 / 25 tamam
+== sabotaj S1a: ValidateLegalEntityReferenceHandler.cs:20 — koşula `|| entity.ApprovalStatus != LegalEntityApprovalStatus.Approved`
+yük (sabotaj S1a app): 1 dakikalık 16.30 (eşik 12)
+yük (sabotaj S1a app): 1 dakikalık 17.34 (eşik 12)
+yük (sabotaj S1a app): 1 dakikalık 8.51 (eşik 12)
+dotnet test (sabotaj S1a app) → docs/records/audits/2026-11/mdm-0220-dl1/accept-run-1/sabotage-S1a-app.trx
+  sabotaj S1a app: çıkış 1 · 74 / 80 geçti · NotExecuted 0 · kalan: O1, A1, A3, E1
+  geri alındı: services/Diten.MdmService/src/Diten.MdmService.Application/Features/LegalEntity/Handlers/QueryHandlers/ValidateLegalEntityReferenceHandler.cs (sha256 6bbee405aa0e, bayt eşit)
+  sabotaj S1a app: beklenen A1, A3, E1 · görülen O1, A1, A3, E1 · 74 / 80 · TUTTU
+yük (sabotaj S1a api): 1 dakikalık 9.61 (eşik 12)
+dotnet test (sabotaj S1a api) → docs/records/audits/2026-11/mdm-0220-dl1/accept-run-1/sabotage-S1a-api.trx
+  sabotaj S1a api: çıkış 1 · 19 / 23 geçti · NotExecuted 0 · kalan: H3, H1
+  geri alındı: services/Diten.MdmService/src/Diten.MdmService.Application/Features/LegalEntity/Handlers/QueryHandlers/ValidateLegalEntityReferenceHandler.cs (sha256 6bbee405aa0e, bayt eşit)
+  sabotaj S1a api: beklenen H3, H1 · görülen H3, H1 · 19 / 23 · TUTTU
+== sabotaj S1b: ValidateLegalEntityReferenceHandler.cs:20 — `entity is null || (OperationalStatus != Active && ApprovalStatus != Approved)`
+yük (sabotaj S1b app): 1 dakikalık 19.48 (eşik 12)
+yük (sabotaj S1b app): 1 dakikalık 10.12 (eşik 12)
+dotnet test (sabotaj S1b app) → docs/records/audits/2026-11/mdm-0220-dl1/accept-run-1/sabotage-S1b-app.trx
+  sabotaj S1b app: çıkış 1 · 75 / 80 geçti · NotExecuted 0 · kalan: A2
+  geri alındı: services/Diten.MdmService/src/Diten.MdmService.Application/Features/LegalEntity/Handlers/QueryHandlers/ValidateLegalEntityReferenceHandler.cs (sha256 6bbee405aa0e, bayt eşit)
+  sabotaj S1b app: beklenen A2 · görülen A2 · 75 / 80 · TUTTU
+yük (sabotaj S1b api): 1 dakikalık 8.88 (eşik 12)
+dotnet test (sabotaj S1b api) → docs/records/audits/2026-11/mdm-0220-dl1/accept-run-1/sabotage-S1b-api.trx
+  sabotaj S1b api: çıkış 1 · 22 / 23 geçti · NotExecuted 0 · kalan: H2
+  geri alındı: services/Diten.MdmService/src/Diten.MdmService.Application/Features/LegalEntity/Handlers/QueryHandlers/ValidateLegalEntityReferenceHandler.cs (sha256 6bbee405aa0e, bayt eşit)
+  sabotaj S1b api: beklenen H2 · görülen H2 · 22 / 23 · TUTTU
+== sabotaj S2: LegalEntityModels.cs — ApprovalStatus üyesi ve eşlemesi çıkarıldı (yalnız Api)
+yük (sabotaj S2 api): 1 dakikalık 8.33 (eşik 12)
+dotnet test (sabotaj S2 api) → docs/records/audits/2026-11/mdm-0220-dl1/accept-run-1/sabotage-S2-api.trx
+  sabotaj S2 api: çıkış 1 · 7 / 23 geçti · NotExecuted 0 · kalan: M1, K2, R2, R1, H3, H5, H1, H4
+  geri alındı: services/Diten.MdmService/src/Diten.MdmService.Application/Features/LegalEntity/LegalEntityModels.cs (sha256 c42f514d65f5, bayt eşit)
+  sabotaj S2 api: beklenen R2, R1, H5, H1, H4 · görülen M1, K2, R2, R1, H3, H5, H1, H4 · 7 / 23 · TUTTU
+== sabotaj S3: LegalEntityModels.cs — üyeye `[property: JsonPropertyName("approvalState")]`
+yük (sabotaj S3 app): 1 dakikalık 12.81 (eşik 12)
+yük (sabotaj S3 app): 1 dakikalık 6.87 (eşik 12)
+dotnet test (sabotaj S3 app) → docs/records/audits/2026-11/mdm-0220-dl1/accept-run-1/sabotage-S3-app.trx
+  sabotaj S3 app: çıkış 1 · 79 / 80 geçti · NotExecuted 0 · kalan: A4
+  geri alındı: services/Diten.MdmService/src/Diten.MdmService.Application/Features/LegalEntity/LegalEntityModels.cs (sha256 c42f514d65f5, bayt eşit)
+  sabotaj S3 app: beklenen A4 · görülen A4 · 79 / 80 · TUTTU
+yük (sabotaj S3 api): 1 dakikalık 8.94 (eşik 12)
+dotnet test (sabotaj S3 api) → docs/records/audits/2026-11/mdm-0220-dl1/accept-run-1/sabotage-S3-api.trx
+  sabotaj S3 api: çıkış 1 · 7 / 23 geçti · NotExecuted 0 · kalan: M1, K2, R2, R1, H3, H5, H1, H4
+  geri alındı: services/Diten.MdmService/src/Diten.MdmService.Application/Features/LegalEntity/LegalEntityModels.cs (sha256 c42f514d65f5, bayt eşit)
+  sabotaj S3 api: beklenen R2, R1, H5, H1, H4 · görülen M1, K2, R2, R1, H3, H5, H1, H4 · 7 / 23 · TUTTU
+== sabotaj S4: LegalEntityModels.cs — ApprovalStatus eşlemesinde ToUpperInvariant kaldırıldı
+yük (sabotaj S4 app): 1 dakikalık 8.29 (eşik 12)
+dotnet test (sabotaj S4 app) → docs/records/audits/2026-11/mdm-0220-dl1/accept-run-1/sabotage-S4-app.trx
+  sabotaj S4 app: çıkış 1 · 61 / 80 geçti · NotExecuted 0 · kalan: O1, B1, K1, A1, A3
+  geri alındı: services/Diten.MdmService/src/Diten.MdmService.Application/Features/LegalEntity/LegalEntityModels.cs (sha256 c42f514d65f5, bayt eşit)
+  sabotaj S4 app: beklenen A1 · görülen O1, B1, K1, A1, A3 · 61 / 80 · TUTTU
+yük (sabotaj S4 api): 1 dakikalık 10.17 (eşik 12)
+dotnet test (sabotaj S4 api) → docs/records/audits/2026-11/mdm-0220-dl1/accept-run-1/sabotage-S4-api.trx
+  sabotaj S4 api: çıkış 1 · 7 / 23 geçti · NotExecuted 0 · kalan: M1, K2, R2, R1, H3, H5, H1, H4
+  geri alındı: services/Diten.MdmService/src/Diten.MdmService.Application/Features/LegalEntity/LegalEntityModels.cs (sha256 c42f514d65f5, bayt eşit)
+  sabotaj S4 api: beklenen H1 · görülen M1, K2, R2, R1, H3, H5, H1, H4 · 7 / 23 · TUTTU
+== sabotaj S5: LegalEntityModels.cs — `string Code` → `string EntityCode` (konumsal; eşleme aynı; yalnız Api)
+yük (sabotaj S5 api): 1 dakikalık 9.05 (eşik 12)
+dotnet test (sabotaj S5 api) → docs/records/audits/2026-11/mdm-0220-dl1/accept-run-1/sabotage-S5-api.trx
+  sabotaj S5 api: çıkış 1 · 19 / 23 geçti · NotExecuted 0 · kalan: R2, R1, H5, H4
+  geri alındı: services/Diten.MdmService/src/Diten.MdmService.Application/Features/LegalEntity/LegalEntityModels.cs (sha256 c42f514d65f5, bayt eşit)
+  sabotaj S5 api: beklenen R2, R1, H5, H4 · görülen R2, R1, H5, H4 · 19 / 23 · TUTTU
+== sabotaj S6: LegalEntityModels.cs — `bool Referenceable` → `string Referenceable`, eşleme `e.IsReferenceable ? "true" : "false"` (yalnız Api)
+yük (sabotaj S6 api): 1 dakikalık 10.33 (eşik 12)
+dotnet test (sabotaj S6 api) → docs/records/audits/2026-11/mdm-0220-dl1/accept-run-1/sabotage-S6-api.trx
+  sabotaj S6 api: çıkış 1 · 18 / 23 geçti · NotExecuted 0 · kalan: R2, R1, H3, H5, H4
+  geri alındı: services/Diten.MdmService/src/Diten.MdmService.Application/Features/LegalEntity/LegalEntityModels.cs (sha256 c42f514d65f5, bayt eşit)
+  sabotaj S6 api: beklenen R2, R1, H5, H4 · görülen R2, R1, H3, H5, H4 · 18 / 23 · TUTTU
+== sabotaj T6a: AC-T6 (a) — uygunluk süzgecinin yok-alan dalı `$exists: false` yerine `Eq(ApprovalStatus, Draft)`
+yük (sabotaj T6a app): 1 dakikalık 16.62 (eşik 12)
+yük (sabotaj T6a app): 1 dakikalık 10.58 (eşik 12)
+dotnet test (sabotaj T6a app) → docs/records/audits/2026-11/mdm-0220-dl1/accept-run-1/sabotage-T6a-app.trx
+  sabotaj T6a app: çıkış 1 · 69 / 80 geçti · NotExecuted 0 · kalan: O3, O2, O4, Q1, Q2, B3, B1
+  geri alındı: services/Diten.MdmService/src/Diten.MdmService.Persistence/Repositories/LegalEntityApprovalStatusBackfillStore.cs (sha256 bdf0e1ccde91, bayt eşit)
+  sabotaj T6a app: beklenen B1 · görülen O3, O2, O4, Q1, Q2, B3, B1 · 69 / 80 · TUTTU
+== sabotaj T6b: AC-T6 (b) — uygunluk süzgecinin `Draft` dalı kaldırıldı (Or'un iki kolu da yok-alan)
+yük (sabotaj T6b app): 1 dakikalık 15.49 (eşik 12)
+yük (sabotaj T6b app): 1 dakikalık 9.37 (eşik 12)
+dotnet test (sabotaj T6b app) → docs/records/audits/2026-11/mdm-0220-dl1/accept-run-1/sabotage-T6b-app.trx
+  sabotaj T6b app: çıkış 1 · 72 / 80 geçti · NotExecuted 0 · kalan: O3, O2, O4, Q1, Q2, B3, B1
+  geri alındı: services/Diten.MdmService/src/Diten.MdmService.Persistence/Repositories/LegalEntityApprovalStatusBackfillStore.cs (sha256 bdf0e1ccde91, bayt eşit)
+  sabotaj T6b app: beklenen B1 · görülen O3, O2, O4, Q1, Q2, B3, B1 · 72 / 80 · TUTTU
+== sabotaj T6c: AC-T6 (c) — süzgeç `ApprovalStatus ≠ 3` olarak genişletildi
+yük (sabotaj T6c app): 1 dakikalık 11.93 (eşik 12)
+dotnet test (sabotaj T6c app) → docs/records/audits/2026-11/mdm-0220-dl1/accept-run-1/sabotage-T6c-app.trx
+  sabotaj T6c app: çıkış 1 · 74 / 80 geçti · NotExecuted 0 · kalan: O2, Q1, Q2, B3, B1
+  geri alındı: services/Diten.MdmService/src/Diten.MdmService.Persistence/Repositories/LegalEntityApprovalStatusBackfillStore.cs (sha256 bdf0e1ccde91, bayt eşit)
+  sabotaj T6c app: beklenen B1 · görülen O2, Q1, Q2, B3, B1 · 74 / 80 · TUTTU
+== sabotaj T6d: AC-T6 (d) — `IsDeleted == false` kaldırıldı
+yük (sabotaj T6d app): 1 dakikalık 13.35 (eşik 12)
+yük (sabotaj T6d app): 1 dakikalık 7.27 (eşik 12)
+dotnet test (sabotaj T6d app) → docs/records/audits/2026-11/mdm-0220-dl1/accept-run-1/sabotage-T6d-app.trx
+  sabotaj T6d app: çıkış 1 · 75 / 80 geçti · NotExecuted 0 · kalan: O2, Q1, Q2, B3, B1
+  geri alındı: services/Diten.MdmService/src/Diten.MdmService.Persistence/Repositories/LegalEntityApprovalStatusBackfillStore.cs (sha256 bdf0e1ccde91, bayt eşit)
+  sabotaj T6d app: beklenen B1 · görülen O2, Q1, Q2, B3, B1 · 75 / 80 · TUTTU
+== sabotaj T6e: AC-T6 (e) — yazım süzgecinden kiracı koşulu kaldırıldı
+yük (sabotaj T6e app): 1 dakikalık 7.22 (eşik 12)
+dotnet test (sabotaj T6e app) → docs/records/audits/2026-11/mdm-0220-dl1/accept-run-1/sabotage-T6e-app.trx
+  sabotaj T6e app: çıkış 1 · 79 / 80 geçti · NotExecuted 0 · kalan: B2
+  geri alındı: services/Diten.MdmService/src/Diten.MdmService.Persistence/Repositories/LegalEntityApprovalStatusBackfillStore.cs (sha256 bdf0e1ccde91, bayt eşit)
+  sabotaj T6e app: beklenen B2 · görülen B2 · 79 / 80 · TUTTU
+== sabotaj T6f: AC-T6 (f) — `OperationalStatus ∈ {4, 5, 6}` koşulu geri eklendi (yerine geçilen kural)
+yük (sabotaj T6f app): 1 dakikalık 10.69 (eşik 12)
+dotnet test (sabotaj T6f app) → docs/records/audits/2026-11/mdm-0220-dl1/accept-run-1/sabotage-T6f-app.trx
+  sabotaj T6f app: çıkış 1 · 74 / 80 geçti · NotExecuted 0 · kalan: O2, Q1, Q2, B3, B1
+  geri alındı: services/Diten.MdmService/src/Diten.MdmService.Persistence/Repositories/LegalEntityApprovalStatusBackfillStore.cs (sha256 bdf0e1ccde91, bayt eşit)
+  sabotaj T6f app: beklenen B1 · görülen O2, Q1, Q2, B3, B1 · 74 / 80 · TUTTU
+== sabotaj T7a: AC-T7 — Program.cs başlangıç çağrısı kaldırıldı
+yük (sabotaj T7a api): 1 dakikalık 14.17 (eşik 12)
+yük (sabotaj T7a api): 1 dakikalık 8.76 (eşik 12)
+dotnet test (sabotaj T7a api) → docs/records/audits/2026-11/mdm-0220-dl1/accept-run-1/sabotage-T7a-api.trx
+  sabotaj T7a api: çıkış 1 · 21 / 23 geçti · NotExecuted 0 · kalan: M1, M2
+  geri alındı: services/Diten.MdmService/src/Diten.MdmService.Api/Program.cs (sha256 b1f1ba80e638, bayt eşit)
+  sabotaj T7a api: beklenen M1, M2 · görülen M1, M2 · 21 / 23 · TUTTU
+== sabotaj T7b: AC-T7 — Program.cs `RunStartupMaintenance` kapısı ters çevrildi
+yük (sabotaj T7b app): 1 dakikalık 16.84 (eşik 12)
+yük (sabotaj T7b app): 1 dakikalık 8.35 (eşik 12)
+dotnet test (sabotaj T7b app) → docs/records/audits/2026-11/mdm-0220-dl1/accept-run-1/sabotage-T7b-app.trx
+  sabotaj T7b app: çıkış 1 · 79 / 80 geçti · NotExecuted 0 · kalan: M3
+  geri alındı: services/Diten.MdmService/src/Diten.MdmService.Api/Program.cs (sha256 b1f1ba80e638, bayt eşit)
+  sabotaj T7b app: beklenen M3 · görülen M3 · 79 / 80 · TUTTU
+yük (sabotaj T7b api): 1 dakikalık 14.03 (eşik 12)
+yük (sabotaj T7b api): 1 dakikalık 9.41 (eşik 12)
+dotnet test (sabotaj T7b api) → docs/records/audits/2026-11/mdm-0220-dl1/accept-run-1/sabotage-T7b-api.trx
+  sabotaj T7b api: çıkış 1 · 21 / 23 geçti · NotExecuted 0 · kalan: M1, M2
+  geri alındı: services/Diten.MdmService/src/Diten.MdmService.Api/Program.cs (sha256 b1f1ba80e638, bayt eşit)
+  sabotaj T7b api: beklenen M1 · görülen M1, M2 · 21 / 23 · TUTTU
+== sabotaj T8a: AC-T8 (a) — komuttan `IAuditSystemActor` kaldırıldı
+yük (sabotaj T8a api): 1 dakikalık 8.30 (eşik 12)
+dotnet test (sabotaj T8a api) → docs/records/audits/2026-11/mdm-0220-dl1/accept-run-1/sabotage-T8a-api.trx
+  sabotaj T8a api: çıkış 1 · 22 / 23 geçti · NotExecuted 0 · kalan: U1
+  geri alındı: services/Diten.MdmService/src/Diten.MdmService.Application/Features/LegalEntity/Commands/BackfillLegacyLegalEntityApprovalStatusCommand.cs (sha256 5bf7091bff53, bayt eşit)
+  sabotaj T8a api: beklenen U1 · görülen U1 · 22 / 23 · TUTTU
+== sabotaj T8b: AC-T8 (b) — `ShouldAuditFailure` uygulanamaz kod için de true
+yük (sabotaj T8b api): 1 dakikalık 9.66 (eşik 12)
+dotnet test (sabotaj T8b api) → docs/records/audits/2026-11/mdm-0220-dl1/accept-run-1/sabotage-T8b-api.trx
+  sabotaj T8b api: çıkış 1 · 22 / 23 geçti · NotExecuted 0 · kalan: U2
+  geri alındı: services/Diten.MdmService/src/Diten.MdmService.Application/Features/LegalEntity/Commands/BackfillLegacyLegalEntityApprovalStatusCommand.cs (sha256 5bf7091bff53, bayt eşit)
+  sabotaj T8b api: beklenen U2 · görülen U2 · 22 / 23 · TUTTU
+== sabotaj T9a: AC-T9 (a) — sayım betiğine bir `update_one` çağrısı eklendi (hiç yürümeyen dal; yalnız durağan test)
+yük (sabotaj T9a py): 1 dakikalık 12.90 (eşik 12)
+yük (sabotaj T9a py): 1 dakikalık 6.96 (eşik 12)
+unittest (sabotaj T9a py) → docs/records/audits/2026-11/mdm-0220-dl1/accept-run-1/sabotage-T9a-py.log
+  sabotaj T9a py: çıkış 1 · 10 / 11 geçti · NotExecuted 0 · kalan: C1
+  geri alındı: scripts/data-load/mdm_legal_entity_approval_backfill_count.py (sha256 a1a3086f75b7, bayt eşit)
+  sabotaj T9a py: beklenen C1 · görülen C1 · 10 / 11 · TUTTU
+== sabotaj T9b: AC-T9 (b) — `--tenant` değeri UUID yerine metin olarak geçirildi
+yük (sabotaj T9b py): 1 dakikalık 5.68 (eşik 12)
+unittest (sabotaj T9b py) → docs/records/audits/2026-11/mdm-0220-dl1/accept-run-1/sabotage-T9b-py.log
+  sabotaj T9b py: çıkış 1 · 10 / 11 geçti · NotExecuted 0 · kalan: C6
+  geri alındı: scripts/data-load/mdm_legal_entity_approval_backfill_count.py (sha256 a1a3086f75b7, bayt eşit)
+  sabotaj T9b py: beklenen C6 · görülen C6 · 10 / 11 · TUTTU
+== sabotaj T9c: AC-T9 (c) — `uuidRepresentation` kaldırıldı (pymongo 4 UNSPECIFIED temsilde uuid.UUID süzgecini kodlayamaz → betik çıkış 2; bilinen kiracı süzgeci testi C6 çıkış 0 ve sayı 1 beklediği için yine kırmızı; durağan C3 de kırmızı)
+yük (sabotaj T9c py): 1 dakikalık 5.02 (eşik 12)
+unittest (sabotaj T9c py) → docs/records/audits/2026-11/mdm-0220-dl1/accept-run-1/sabotage-T9c-py.log
+  sabotaj T9c py: çıkış 1 · 4 / 11 geçti · NotExecuted 0 · kalan: C10, C5, C6, C8, C7, C9, C3
+  geri alındı: scripts/data-load/mdm_legal_entity_approval_backfill_count.py (sha256 a1a3086f75b7, bayt eşit)
+  sabotaj T9c py: beklenen C6, C3 · görülen C10, C5, C6, C8, C7, C9, C3 · 4 / 11 · TUTTU
+== sabotaj T11a: AC-T11 (a) — çalıştırıcı tamamlanma işaretini yok sayar
+yük (sabotaj T11a app): 1 dakikalık 4.88 (eşik 12)
+dotnet test (sabotaj T11a app) → docs/records/audits/2026-11/mdm-0220-dl1/accept-run-1/sabotage-T11a-app.trx
+  sabotaj T11a app: çıkış 1 · 79 / 80 geçti · NotExecuted 0 · kalan: O1
+  geri alındı: services/Diten.MdmService/src/Diten.MdmService.Api/Services/LegalEntities/LegalEntityApprovalStatusBackfillRunner.cs (sha256 c78dddb993f3, bayt eşit)
+  sabotaj T11a app: beklenen O1 · görülen O1 · 79 / 80 · TUTTU
+== sabotaj T11b: AC-T11 (b) — makbuz `_id` yeniden `t:id`
+yük (sabotaj T11b app): 1 dakikalık 8.22 (eşik 12)
+dotnet test (sabotaj T11b app) → docs/records/audits/2026-11/mdm-0220-dl1/accept-run-1/sabotage-T11b-app.trx
+  sabotaj T11b app: çıkış 1 · 78 / 80 geçti · NotExecuted 0 · kalan: O4, Q1
+  geri alındı: services/Diten.MdmService/src/Diten.MdmService.Persistence/Repositories/LegalEntityApprovalStatusBackfillStore.cs (sha256 bdf0e1ccde91, bayt eşit)
+  sabotaj T11b app: beklenen O4 · görülen O4, Q1 · 78 / 80 · TUTTU
+== sabotaj T12: AC-T12 — `Apply` yeniden `ParseEnum(r.ApprovalStatus, LegalEntityApprovalStatus.Draft)`
+yük (sabotaj T12 app): 1 dakikalık 17.45 (eşik 12)
+yük (sabotaj T12 app): 1 dakikalık 11.15 (eşik 12)
+dotnet test (sabotaj T12 app) → docs/records/audits/2026-11/mdm-0220-dl1/accept-run-1/sabotage-T12-app.trx
+  sabotaj T12 app: çıkış 1 · 75 / 80 geçti · NotExecuted 0 · kalan: K1
+  geri alındı: services/Diten.MdmService/src/Diten.MdmService.Application/Features/LegalEntity/LegalEntityModels.cs (sha256 c42f514d65f5, bayt eşit)
+  sabotaj T12 app: beklenen K1 · görülen K1 · 75 / 80 · TUTTU
+yük (sabotaj T12 api): 1 dakikalık 14.67 (eşik 12)
+yük (sabotaj T12 api): 1 dakikalık 8.55 (eşik 12)
+dotnet test (sabotaj T12 api) → docs/records/audits/2026-11/mdm-0220-dl1/accept-run-1/sabotage-T12-api.trx
+  sabotaj T12 api: çıkış 1 · 18 / 23 geçti · NotExecuted 0 · kalan: K2
+  geri alındı: services/Diten.MdmService/src/Diten.MdmService.Application/Features/LegalEntity/LegalEntityModels.cs (sha256 c42f514d65f5, bayt eşit)
+  sabotaj T12 api: beklenen K2 · görülen K2 · 18 / 23 · TUTTU
+== sabotaj T13a: AC-T13 (a) — işlem içindeki makbuz eklemesi kaldırıldı
+yük (sabotaj T13a app): 1 dakikalık 16.31 (eşik 12)
+yük (sabotaj T13a app): 1 dakikalık 8.26 (eşik 12)
+dotnet test (sabotaj T13a app) → docs/records/audits/2026-11/mdm-0220-dl1/accept-run-1/sabotage-T13a-app.trx
+  sabotaj T13a app: çıkış 1 · 66 / 80 geçti · NotExecuted 0 · kalan: O3, O2, O4, Q1, Q3, Q2, B3, B1
+  geri alındı: services/Diten.MdmService/src/Diten.MdmService.Persistence/Repositories/LegalEntityApprovalStatusBackfillStore.cs (sha256 bdf0e1ccde91, bayt eşit)
+  sabotaj T13a app: beklenen Q1 · görülen O3, O2, O4, Q1, Q3, Q2, B3, B1 · 66 / 80 · TUTTU
+== sabotaj T13b: AC-T13 (b) — makbuz işlemin dışında, beklenmeden yazılır (satır işlemle kesinleşir, makbuz hatası onu geri almaz)
+yük (sabotaj T13b app): 1 dakikalık 9.43 (eşik 12)
+dotnet test (sabotaj T13b app) → docs/records/audits/2026-11/mdm-0220-dl1/accept-run-1/sabotage-T13b-app.trx
+  sabotaj T13b app: çıkış 1 · 78 / 80 geçti · NotExecuted 0 · kalan: O2, Q3
+  geri alındı: services/Diten.MdmService/src/Diten.MdmService.Persistence/Repositories/LegalEntityApprovalStatusBackfillStore.cs (sha256 bdf0e1ccde91, bayt eşit)
+  sabotaj T13b app: beklenen Q3 · görülen O2, Q3 · 78 / 80 · TUTTU
+== testler (son)
+yük (son app): 1 dakikalık 11.94 (eşik 12)
+dotnet test (son app) → docs/records/audits/2026-11/mdm-0220-dl1/accept-run-1/tests-final-app.trx
+  son app: çıkış 0 · 80 / 80 geçti · NotExecuted 0 · kalan: yok
+  son app: YEŞİL
+yük (son api): 1 dakikalık 15.95 (eşik 12)
+yük (son api): 1 dakikalık 8.52 (eşik 12)
+dotnet test (son api) → docs/records/audits/2026-11/mdm-0220-dl1/accept-run-1/tests-final-api.trx
+  son api: çıkış 0 · 23 / 23 geçti · NotExecuted 0 · kalan: yok
+  son api: YEŞİL
+yük (son arch): 1 dakikalık 8.06 (eşik 12)
+dotnet test (son arch) → docs/records/audits/2026-11/mdm-0220-dl1/accept-run-1/tests-final-arch.trx
+  son arch: çıkış 0 · 22 / 22 geçti · NotExecuted 0 · kalan: yok
+  son arch: YEŞİL
+yük (son py): 1 dakikalık 10.55 (eşik 12)
+unittest (son py) → docs/records/audits/2026-11/mdm-0220-dl1/accept-run-1/tests-final-py.log
+  son py: çıkış 0 · 11 / 11 geçti · NotExecuted 0 · kalan: yok
+  son py: YEŞİL
+known_failures mdm-app: çıkış 0
+known_failures mdm-api: çıkış 0
+known_failures TenantArchitecture.ArchitectureTests: çıkış 0
+== AC-T5
+yük (AC-T5 derleme): 1 dakikalık 12.46 (eşik 12)
+yük (AC-T5 derleme): 1 dakikalık 9.07 (eşik 12)
+dotnet build → docs/records/audits/2026-11/mdm-0220-dl1/accept-run-1/build-api.log
+AC-T5: derleme çıkış 0 · yapım yeri 1 (LegalEntityModels.cs:243) · GEÇTİ
+== AC-T4 regresyon dumanı (uyumluluk kanıtı değildir)
+yük (duman manufacturing): 1 dakikalık 9.39 (eşik 12)
+dotnet test (duman manufacturing) → docs/records/audits/2026-11/mdm-0220-dl1/accept-run-1/smoke-manufacturing.trx
+  duman manufacturing: çıkış 0 · 11 / 11 geçti · NotExecuted 0 · kalan: yok
+yük (duman supplychain): 1 dakikalık 11.12 (eşik 12)
+dotnet test (duman supplychain) → docs/records/audits/2026-11/mdm-0220-dl1/accept-run-1/smoke-supplychain.trx
+  duman supplychain: çıkış 0 · 16 / 16 geçti · NotExecuted 0 · kalan: yok
+yük (duman planning): 1 dakikalık 14.60 (eşik 12)
+yük (duman planning): 1 dakikalık 12.81 (eşik 12)
+yük (duman planning): 1 dakikalık 8.02 (eşik 12)
+dotnet test (duman planning) → docs/records/audits/2026-11/mdm-0220-dl1/accept-run-1/smoke-planning.trx
+  duman planning: çıkış 0 · 19 / 19 geçti · NotExecuted 0 · kalan: yok
+yük (duman web): 1 dakikalık 7.86 (eşik 12)
+dotnet test (duman web) → docs/records/audits/2026-11/mdm-0220-dl1/accept-run-1/smoke-web.trx
+  duman web: çıkış 0 · 6 / 6 geçti · NotExecuted 0 · kalan: yok
+ÖZET: AC-T1=GEÇTİ, AC-T2=GEÇTİ, AC-T3=GEÇTİ, AC-T4=GEÇTİ, AC-T5=GEÇTİ, AC-T6=GEÇTİ, AC-T7=GEÇTİ, AC-T8=GEÇTİ, AC-T9=GEÇTİ, AC-T10=GEÇTİ, AC-T11=GEÇTİ, AC-T12=GEÇTİ, AC-T13=GEÇTİ, KAPSAM=GEÇTİ
+SONUÇ: KABUL KANITI YEŞİL — AC-T1…AC-T13
