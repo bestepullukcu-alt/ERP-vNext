@@ -1,0 +1,37 @@
+{
+ "id": "AC-11a",
+ "file": "services/Diten.AuthService/src/Diten.AuthService.Application/Features/ServiceIdentityTokens/Handlers/CommandHandlers/IssueServiceIdentityTokenHandler.cs",
+ "expect": "Denied_audit_row_carries_no_secret",
+ "project": "services/Diten.AuthService/tests/Diten.AuthService.Application.Tests/Diten.AuthService.Application.Tests.csproj",
+ "filter": "FullyQualifiedName~ServiceIdentityTokens",
+ "anchor_count": 1,
+ "restored_sha_equal": true,
+ "red": {
+  "total": 390,
+  "executed": 390,
+  "passed": 382,
+  "failed": 8,
+  "notExecuted": 0,
+  "not_passed": [
+   "Diten.AuthService.Application.Tests.ServiceIdentityTokens.ServiceIdentityTokenHandlerTests.A_refusal_writes_a_coded_row_once_a_day_and_its_answer_is_unchanged",
+   "Diten.AuthService.Application.Tests.ServiceIdentityTokens.ServiceIdentityTokenHandlerTests.Denied_audit_row_carries_no_secret",
+   "Diten.AuthService.Application.Tests.ServiceIdentityTokens.ServiceIdentityTokenHandlerTests.Fifty_invented_client_codes_in_a_day_leave_one_row_and_none_of_the_codes",
+   "Diten.AuthService.Application.Tests.ServiceIdentityTokens.ServiceIdentityTokenHandlerTests.New_client_granted_for_tenant_A_is_refused_for_tenant_B_with_a_denial_row",
+   "Diten.AuthService.Application.Tests.ServiceIdentityTokens.ServiceIdentityTokenHandlerTests.New_client_with_bad_credential_or_revoked_identity_is_401_with_todays_body(fault: \"expired-previous\")",
+   "Diten.AuthService.Application.Tests.ServiceIdentityTokens.ServiceIdentityTokenHandlerTests.New_client_with_bad_credential_or_revoked_identity_is_401_with_todays_body(fault: \"revoked\")",
+   "Diten.AuthService.Application.Tests.ServiceIdentityTokens.ServiceIdentityTokenHandlerTests.New_client_with_bad_credential_or_revoked_identity_is_401_with_todays_body(fault: \"wrong-secret\")",
+   "Diten.AuthService.Application.Tests.ServiceIdentityTokens.ServiceIdentityTokenHandlerTests.Unknown_new_client_code_is_401_and_audited_under_the_fixed_unknown_code"
+  ],
+  "rc": 1
+ },
+ "green": {
+  "total": 390,
+  "executed": 390,
+  "passed": 390,
+  "failed": 0,
+  "notExecuted": 0,
+  "not_passed": [],
+  "rc": 0
+ },
+ "tree_clean_after_restore": true
+}

@@ -1,4 +1,5 @@
 using Diten.MdmService.Application.Common;
+using Diten.MdmService.Application.Features.ProductItemSkuMaster.ProductIdentifiers;
 using Diten.MdmService.Domain.Entities;
 using Diten.MdmService.Domain.Enums;
 using Diten.MdmService.Domain.Repositories;
@@ -70,6 +71,7 @@ public sealed class ProductStockBehaviourRepository : IProductStockBehaviourRepo
     private readonly IMongoCollection<LskuRetirementRequestOperation> _lskuRetirement;
     private readonly IMongoCollection<FinishedGoodIdentityWorkflowOperation> _finishedGoodIdentity;
     private readonly Guid _tenantId;
+    private readonly ProductIdentifierRepository _ledger;
 
     /// <summary>
     /// S3 FIX1 R1 — a test seam (internal): runs after the pre-read and before the conditional write, so a test can land a
@@ -77,7 +79,15 @@ public sealed class ProductStockBehaviourRepository : IProductStockBehaviourRepo
     /// </summary>
     internal Func<CancellationToken, Task>? BeforeConditionalWrite { get; init; }
 
-    public ProductStockBehaviourRepository(IMongoDatabase database, ITenantContext tenantContext)
+    /// <summary>
+    /// MOD-0290-FU07 (the FinishedGoodRepository.BeforeReservationWriteForTests twin): tests only — runs inside the
+    /// Finished Good GTIN transaction after the ledger write and before the Finished Good write. Internal, null by
+    /// default, no configuration path; only the test assemblies see it (InternalsVisibleTo).
+    /// </summary>
+    internal Func<Task>? BeforeSecondWriteForTests { get; set; }
+
+    public ProductStockBehaviourRepository(
+        IMongoDatabase database, ITenantContext tenantContext, BrandProductStoreOptions? storeOptions = null)
     {
         _gskus = database.GetCollection<Gsku>("mdm_gskus");
         _lskus = database.GetCollection<Lsku>("mdm_lskus");
@@ -91,6 +101,7 @@ public sealed class ProductStockBehaviourRepository : IProductStockBehaviourRepo
         _finishedGoodIdentity = database.GetCollection<FinishedGoodIdentityWorkflowOperation>(
             FinishedGoodIdentityWorkflowOperationRepository.CollectionName);
         _tenantId = tenantContext.TenantId;
+        _ledger = new ProductIdentifierRepository(database, tenantContext, storeOptions);
     }
 
     /// <summary>
@@ -173,6 +184,9 @@ public sealed class ProductStockBehaviourRepository : IProductStockBehaviourRepo
         StockBehaviourWrite write, CancellationToken cancellationToken = default)
     {
         if (!Valid(write)) return StockBehaviourWriteResult.Fail(StockBehaviourStoreCodes.ContractInvalid);
+        // MOD-0290-FU07 K-15: a GTIN write carries a ledger write — refused whole, before anything is written, while the
+        // ledger's (TenantId, Gtin) index is not ready.
+        if (write.MarksGtin && !_ledger.Ready) return StockBehaviourWriteResult.Fail(ProductIdentifierCodes.StoreUnavailable);
         var target = Target<FinishedGood>(write.RecordId);
         var current = await _finishedGoods.Find(target).FirstOrDefaultAsync(cancellationToken);
         if (current is null) return StockBehaviourWriteResult.Fail(StockBehaviourStoreCodes.NotFound);
@@ -189,19 +203,27 @@ public sealed class ProductStockBehaviourRepository : IProductStockBehaviourRepo
         var update = Update<FinishedGood>(write,
             write.MarksGtin ? nameof(FinishedGood.GtinCommand) : nameof(FinishedGood.StockBehaviourCommand));
         if (BeforeConditionalWrite is { } hook) await hook(cancellationToken);
-        try
+        if (write.MarksGtin)
         {
-            var written = await _finishedGoods.FindOneAndUpdateAsync(filter, update,
-                new FindOneAndUpdateOptions<FinishedGood> { ReturnDocument = ReturnDocument.After }, cancellationToken);
-            if (written is not null) return new(true, written.Version, null);
+            if (await WriteGtinWithLedgerAsync(write, current, filter, update, cancellationToken) is { } answered)
+                return answered;
         }
-        catch (MongoCommandException exception) when (exception.Code == 11000)
+        else
         {
-            return StockBehaviourWriteResult.Fail(StockBehaviourStoreCodes.GtinConflict);
-        }
-        catch (MongoWriteException exception) when (exception.WriteError?.Category == ServerErrorCategory.DuplicateKey)
-        {
-            return StockBehaviourWriteResult.Fail(StockBehaviourStoreCodes.GtinConflict);
+            try
+            {
+                var written = await _finishedGoods.FindOneAndUpdateAsync(filter, update,
+                    new FindOneAndUpdateOptions<FinishedGood> { ReturnDocument = ReturnDocument.After }, cancellationToken);
+                if (written is not null) return new(true, written.Version, null);
+            }
+            catch (MongoCommandException exception) when (exception.Code == 11000)
+            {
+                return StockBehaviourWriteResult.Fail(StockBehaviourStoreCodes.GtinConflict);
+            }
+            catch (MongoWriteException exception) when (exception.WriteError?.Category == ServerErrorCategory.DuplicateKey)
+            {
+                return StockBehaviourWriteResult.Fail(StockBehaviourStoreCodes.GtinConflict);
+            }
         }
 
         var now = await _finishedGoods.Find(target).FirstOrDefaultAsync(cancellationToken);
@@ -211,6 +233,79 @@ public sealed class ProductStockBehaviourRepository : IProductStockBehaviourRepo
             return StockBehaviourWriteResult.Fail(StockBehaviourStoreCodes.RecordNotEditable);
         return Classify(now, write.MarksGtin ? now?.GtinCommand : now?.StockBehaviourCommand, now?.Version,
             now?.LifecycleStatus, write, heldByOperation: false);
+    }
+
+    // ------------------------------------------------------------------------------------------- the ledger (FU07)
+
+    /// <summary>
+    /// MOD-0290-FU07 K-12 — the sales-box GTIN and its ledger row in ONE Mongo transaction: the GTIN must be free in the
+    /// whole ledger (any level, Retired included — AK-3) but for this Finished Good's own sales-box row; a draft's
+    /// previous sales-box GTIN (A → B) is withdrawn in the same transaction; then the row, then the Finished Good.
+    /// Null: the Finished Good write matched nothing (the caller says why from the record as it is now).
+    /// </summary>
+    private Task<StockBehaviourWriteResult?> WriteGtinWithLedgerAsync(StockBehaviourWrite write, FinishedGood current,
+        FilterDefinition<FinishedGood> filter, UpdateDefinition<FinishedGood> update, CancellationToken cancellationToken)
+    {
+        var gtin = (string)write.Sets[StockBehaviourFields.Gtin]!;
+        return _ledger.TransactAsync<StockBehaviourWriteResult?>(async session =>
+        {
+            if (await LedgerHolderAsync(session, gtin, write.RecordId, cancellationToken) is not null)
+                return (false, StockBehaviourWriteResult.Fail(StockBehaviourStoreCodes.GtinConflict));
+            var own = await _ledger.ActiveRowsOfTargetAsync(session, ProductIdentifierTargetKind.FinishedGood, write.RecordId,
+                cancellationToken);
+            foreach (var previous in own.Where(row => row.PackagingLevel == ProductIdentifierPackagingLevel.SalesBox
+                                                      && row.Gtin != gtin))
+                await _ledger.WithdrawInAsync(session, previous, ProductIdentifierCodes.WithdrawnFinishedGoodGtinReplaced,
+                    write.Mark.OperationId, write.AtUtc, cancellationToken);
+            if (!own.Any(row => row.PackagingLevel == ProductIdentifierPackagingLevel.SalesBox && row.Gtin == gtin))
+            {
+                var (origin, prefixId) = await _ledger.OriginOfAsync(session, gtin, cancellationToken);
+                var row = SalesBoxRow(write, current, gtin, origin, prefixId);
+                if (!await _ledger.TryInsertAsync(session, row, cancellationToken))
+                    return (false, StockBehaviourWriteResult.Fail(StockBehaviourStoreCodes.GtinConflict));
+            }
+            if (BeforeSecondWriteForTests is { } hook) await hook();
+            FinishedGood? written;
+            try
+            {
+                written = session is null
+                    ? await _finishedGoods.FindOneAndUpdateAsync(filter, update,
+                        new FindOneAndUpdateOptions<FinishedGood> { ReturnDocument = ReturnDocument.After }, cancellationToken)
+                    : await _finishedGoods.FindOneAndUpdateAsync(session, filter, update,
+                        new FindOneAndUpdateOptions<FinishedGood> { ReturnDocument = ReturnDocument.After }, cancellationToken);
+            }
+            catch (Exception exception) when (MasterDataAtomicWrite.IsDuplicateKey(exception))
+            {
+                return (false, StockBehaviourWriteResult.Fail(StockBehaviourStoreCodes.GtinConflict));
+            }
+            return written is null ? (false, null) : (true, new StockBehaviourWriteResult(true, written.Version, null));
+        }, StockBehaviourWriteResult.Fail(ProductIdentifierCodes.StoreUnavailable), cancellationToken);
+    }
+
+    /// <summary>The live ledger row that holds the GTIN for ANOTHER target or level than this Finished Good's sales box.</summary>
+    private async Task<ProductIdentifier?> LedgerHolderAsync(IClientSessionHandle? session, string gtin, Guid finishedGoodId,
+        CancellationToken cancellationToken)
+    {
+        var holder = await _ledger.HolderAsync(session, gtin, cancellationToken);
+        return holder is null || (holder.TargetKind == ProductIdentifierTargetKind.FinishedGood
+                                  && holder.TargetId == finishedGoodId
+                                  && holder.PackagingLevel == ProductIdentifierPackagingLevel.SalesBox
+                                  && holder.Status == ProductIdentifierStatus.Active)
+            ? null
+            : holder;
+    }
+
+    private static ProductIdentifier SalesBoxRow(StockBehaviourWrite write, FinishedGood current, string gtin,
+        ProductIdentifierOrigin origin, Guid? prefixId)
+    {
+        var mark = new ProductIdentifierCommandMark(write.Mark.OperationId, write.Mark.Fingerprint, 0);
+        return new ProductIdentifier
+        {
+            Id = Guid.NewGuid(), Gtin = gtin, PackagingLevel = ProductIdentifierPackagingLevel.SalesBox,
+            TargetKind = ProductIdentifierTargetKind.FinishedGood, TargetId = current.Id, TargetCode = current.CanonicalCode,
+            Origin = origin, Gs1CompanyPrefixId = prefixId, Status = ProductIdentifierStatus.Active, AssignedAt = write.AtUtc,
+            Version = 0, AssignCommand = mark, LastCommand = mark
+        };
     }
 
     // ------------------------------------------------------------------------------------------- operation holds
@@ -274,13 +369,16 @@ public sealed class ProductStockBehaviourRepository : IProductStockBehaviourRepo
                 & Builders<FinishedGoodIdentityWorkflowOperation>.Filter.Nin(x => x.Checkpoint, FinishedGoodFinished))
             .AnyAsync(cancellationToken);
 
-    public Task<bool> GtinHeldByAnotherAsync(string gtin, Guid finishedGoodId, CancellationToken cancellationToken = default) =>
-        _finishedGoods.Find(Builders<FinishedGood>.Filter.Eq(x => x.TenantId, _tenantId)
+    // MOD-0290-FU07 (AK-3): named before the write — a live Finished Good's sales box, or any live ledger row (every
+    // level, Retired included) other than this Finished Good's own sales-box row, holds the GTIN.
+    public async Task<bool> GtinHeldByAnotherAsync(string gtin, Guid finishedGoodId, CancellationToken cancellationToken = default) =>
+        await _finishedGoods.Find(Builders<FinishedGood>.Filter.Eq(x => x.TenantId, _tenantId)
                 & Builders<FinishedGood>.Filter.Eq(x => x.Gtin, gtin)
                 & Builders<FinishedGood>.Filter.In(x => x.LifecycleStatus, LiveFinishedGoodStatuses
                     .Select(status => (ProductIdentityLifecycleStatus)status))
                 & Builders<FinishedGood>.Filter.Ne(x => x.Id, finishedGoodId))
-            .AnyAsync(cancellationToken);
+            .AnyAsync(cancellationToken)
+        || await LedgerHolderAsync(null, gtin, finishedGoodId, cancellationToken) is not null;
 
     private static bool Valid(StockBehaviourWrite write) =>
         write.RecordId != Guid.Empty && write.ExpectedVersion >= 0 && write.ExpectedVersion < int.MaxValue
