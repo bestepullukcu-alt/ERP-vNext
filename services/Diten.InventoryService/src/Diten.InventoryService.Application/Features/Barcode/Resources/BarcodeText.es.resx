@@ -47,6 +47,10 @@
   <data name="Error.BARCODE_PIN_INVALID" xml:space="preserve"><value>PIN incorrecto.</value></data>
   <data name="Error.BARCODE_PIN_LOCKED" xml:space="preserve"><value>El PIN está bloqueado; inténtelo más tarde.</value></data>
   <data name="Error.BARCODE_SESSION_INVALID" xml:space="preserve"><value>Esta sesión de lectura pertenece a otro usuario.</value></data>
+  <data name="Error.BARCODE_SESSION_REQUIRED" xml:space="preserve"><value>En este almacén la lectura es obligatoria; lea primero el producto y la ubicación.</value></data>
+  <data name="Error.BARCODE_SESSION_CONSUMED" xml:space="preserve"><value>Esta sesión de lectura ya se usó en una confirmación; vuelva a leer.</value></data>
+  <data name="Error.BARCODE_SESSION_INVALID.Gate" xml:space="preserve"><value>Las lecturas no coinciden con esta confirmación (usuario, tarea, ubicación o tiempo); vuelva a leer.</value></data>
+  <data name="Gate.SupervisorApproval" xml:space="preserve"><value>Aprobación del supervisor — {0}, {1} UTC</value></data>
   <data name="Error.BARCODE_PAIRING_EXPIRED" xml:space="preserve"><value>El código de emparejamiento ha caducado; se necesita uno nuevo.</value></data>
   <data name="Error.BARCODE_PAIRING_INVALID" xml:space="preserve"><value>El código no pertenece a este dispositivo, o el dispositivo está bloqueado.</value></data>
   <data name="Error.BARCODE_COMPANY_CODE_INVALID" xml:space="preserve"><value>Corrija el código de la empresa (2-5 mayúsculas A-Z) antes de registrar un dispositivo.</value></data>

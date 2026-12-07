@@ -147,7 +147,12 @@ public sealed class BarcodeRepository : IBarcodeRepository
     public Task<bool> SerialSeenInSessionAsync(Guid sessionId, string serial, CancellationToken cancellationToken = default)
         => ReadAsync(async () => await _scans.Find(Company<ScanEvent>() & Builders<ScanEvent>.Filter.Eq(x => x.SessionId, sessionId)
                                                    & Builders<ScanEvent>.Filter.Eq(x => x.Parsed.Serial, serial)
-                                                   & Builders<ScanEvent>.Filter.Eq(x => x.Outcome, ScanOutcome.Accepted)).AnyAsync(cancellationToken));
+                                                   & (Builders<ScanEvent>.Filter.Eq(x => x.Outcome, ScanOutcome.Accepted)
+                                                      // r9 F-4 (DL-3): a Count's expired / recalled lot warning is a TAKEN scan — its serial was counted
+                                                      | (Builders<ScanEvent>.Filter.Eq(x => x.Outcome, ScanOutcome.Warning)
+                                                         & Builders<ScanEvent>.Filter.In(x => x.ReasonCode, CountTakenWarnings)))).AnyAsync(cancellationToken));
+
+    private static readonly string[] CountTakenWarnings = [Domain.Barcode.Rules.ScanReasonCodes.LotExpired, Domain.Barcode.Rules.ScanReasonCodes.LotRecalled];
 
     public Task<ScanEventPage> ListScansAsync(ScanEventQuery query, CancellationToken cancellationToken = default)
         => ReadAsync(async () =>

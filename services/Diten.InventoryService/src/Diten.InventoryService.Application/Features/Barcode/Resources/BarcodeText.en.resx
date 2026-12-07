@@ -47,6 +47,10 @@
   <data name="Error.BARCODE_PIN_INVALID" xml:space="preserve"><value>Wrong PIN.</value></data>
   <data name="Error.BARCODE_PIN_LOCKED" xml:space="preserve"><value>The PIN is locked; try again later.</value></data>
   <data name="Error.BARCODE_SESSION_INVALID" xml:space="preserve"><value>This scan session belongs to another user.</value></data>
+  <data name="Error.BARCODE_SESSION_REQUIRED" xml:space="preserve"><value>Scanning is required in this warehouse; scan the product and the location first.</value></data>
+  <data name="Error.BARCODE_SESSION_CONSUMED" xml:space="preserve"><value>This scan session was already used for a confirmation; scan again.</value></data>
+  <data name="Error.BARCODE_SESSION_INVALID.Gate" xml:space="preserve"><value>The scans do not match this confirmation (user, task, location or time); scan again.</value></data>
+  <data name="Gate.SupervisorApproval" xml:space="preserve"><value>Supervisor approval — {0}, {1} UTC</value></data>
   <data name="Error.BARCODE_PAIRING_EXPIRED" xml:space="preserve"><value>The pairing code has expired; a new code is needed.</value></data>
   <data name="Error.BARCODE_PAIRING_INVALID" xml:space="preserve"><value>The code does not belong to this device, or the device is blocked.</value></data>
   <data name="Error.BARCODE_COMPANY_CODE_INVALID" xml:space="preserve"><value>Correct the company code (2-5 capital letters A-Z) before registering a device.</value></data>

@@ -144,8 +144,16 @@ public sealed class ScanVerifier
             var lotVerdict = ScanContextRules.Lot(kind, await RecalledAsync(lotId, ct), LotPostingRules.IsExpiredOn(lot, now), mismatch,
                 matches || kind == ScanContextKind.Count);
             foundStock = kind == ScanContextKind.Count && !matches;
-            // a rejection ends here; a Count's expired / recalled WARNING is a taken scan — it keeps its found-stock mark
-            if (!lotVerdict.IsAccepted) return await DoneAsync(lotVerdict, parsed, resolved, sku, foundStock && lotVerdict.Outcome == ScanOutcome.Warning, ct);
+            // a rejection ends here (and so does every non-Count lot verdict)
+            if (lotVerdict.Outcome == ScanOutcome.Rejected || (!lotVerdict.IsAccepted && kind != ScanContextKind.Count))
+                return await DoneAsync(lotVerdict, parsed, resolved, sku, false, ct);
+            if (!lotVerdict.IsAccepted)
+            {
+                // r9 F-4 (DL-3): a Count's expired / recalled WARNING does not end the evaluation — the code-vs-record expiry check and the
+                // serial check still run and their code replaces the warning; only a scan that stays the warning keeps its found-stock mark
+                if (mismatch) return await DoneAsync(ScanContextRules.Rejected(kind, ScanReasonCodes.LotDataMismatch), parsed, resolved, sku, false, ct);
+                verdictSoFar = lotVerdict;
+            }
         }
 
         if (serial is not null && sessionId is { } session && await _repository.SerialSeenInSessionAsync(session, serial, ct))
