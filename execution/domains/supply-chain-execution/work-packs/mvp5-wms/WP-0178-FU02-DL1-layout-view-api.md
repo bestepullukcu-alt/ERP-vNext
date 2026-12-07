@@ -1,21 +1,26 @@
 # WP-0178-FU02-DL1 — MOD-0178-FU02 Depo Görünümü 3D, DL-1: `GET /api/warehouse/layout-view` + göz kodu ayrıştırıcısı + Find-only okuyucu
 
-Tarih: 2026-12-07 · Veren: CT (merkez, Beste adına) · Sahip: **Beste** · Yürüten: geliştirici oturumu (MVP-5 depo, merkez)
-Durum: **taslak (draft) — kod yok.** Kapanmamış kapılar: K-1 (paket künyesi `draft` → onay satırı kodu yetkilendirmiyor; ready-for-dev sürümü
-ve ona yazılmış yeni onay satırı gerekir, S-49), K-3 (dört açık karar), K-4 (taban), K-5 (sıra). **Yayın kapısı** Y-1 (MOD-0018-FU32 Auth
-anahtarı) kodlamayı bloklamaz. Bu belge kod, commit, push ya da dağıtım izni değildir.
+Tarih: 2026-12-07, akşam yeniden ölçüm · Veren: CT (merkez, Beste adına) · Sahip: **Beste** · Yürüten: geliştirici oturumu (MVP-5 depo, merkez)
+Durum: **taslak (draft) — kod yok.** Açık kod başlama kapıları: **K-1** (künye `draft` → r4b + Ali'nin yeni onay satırı; çözüm planı §6),
+**K-4** (taban, Beste) ve **K-5** (kod sırası, Beste). K-3'ün dört kararı r4b künye notuyla ve r4b onay satırıyla kesinleşir (K-1'e bağlı).
+**Yayın kapısı** Y-1 (MOD-0018-FU32 Auth anahtarı `main`'de) kodlamayı bloklamaz (II-4). Bu belge kod, commit, push ya da dağıtım izni değildir.
+
+> **Kapı sözcükleri (bu sürümden itibaren).** **KAPALI** = kapı karşılandı, engel değil. **AÇIK** = engel sürüyor. Önceki sürümde K-1 ve Y-1
+> satırlarında "KAPALI" sözcüğü "engel var" anlamında kullanılmıştı; bu sürümde düzeltildi.
 
 - Modül: **MOD-0178-FU02 — Warehouse View 3D** (ebeveyn MOD-0178 Putaway / Picking / Packing), servis `Diten.InventoryService` (**5067**,
   AGENTS.md §3; Warehouse süreç içi), kiracı modülü. DL-1 yalnız servis + sözleşme; Web DL-2'dedir. Gateway 5000 değişmez (§15: var olan
   `/api/warehouse/{everything}` rotası); `ocelot.json` kapsam dışı.
 - Paket: `execution/domains/supply-chain-execution/module-packs/MOD-0178-FU02-warehouse-view-3d.md` **r4**, LF sha256
-  `eb65bba9bb5418f2ab3d276b5d5a950efc763eefe32fbd70a7ffe8c132909686` (CT ölçümü 2026-12-07, `git show origin/main:<yol> | tr -d '\r' | sha256sum`,
-  `origin/main` @ `fa6b5d517`; 1130 satır). Künye **`status: draft`**, **`approval_status: pending`**.
+  `eb65bba9bb5418f2ab3d276b5d5a950efc763eefe32fbd70a7ffe8c132909686` (CT ölçümü 2026-12-07 akşam, `git show origin/main:<yol> | tr -d '\r' | sha256sum`,
+  `origin/main` @ **`84b0713e4`**; 1130 satır; yolun son commit'i `1a9886071`; CT zincirindeki kopya bayt-eşit). Künye satır 18 **`status: draft`**,
+  satır 19 **`approval_status: pending`**.
 - Onay: `origin/main` `execution/approvals/approvals.tsv` **satır 143** — sha `eb65bba9…`, `approve`, HIGH, yazan `bestepullukcu-alt`, onaylayan
   `GMG-ERP`, 2026-12-02 (yol için tek satır). İnceleme: `execution/approvals/reviews.tsv` satır 495 → `docs/records/reviews/MOD-0178/2026-12-02-eb65bba9.md`
-  (**UYGUN**, açık engel 0); önceki turlar 492-494 (KOŞULLU).
-- Sahip kararları: O-1…O-9, AA-17…AA-21 (paket §19.1); Ali: `ct-owner-decisions-2026-12-03-01.md` **II-2** (üç anahtar → Admin, Viewer,
-  WarehouseSupervisor, ShippingPlanner, WarehouseOperator), **II-4** (DL-1 yayın şartı), **II-5** (Auth değişikliği = MOD-0018-FU32 rev 4).
+  (**UYGUN**, satır 13; tek DÜŞÜK bulgu F-3, K-7 ile ilgili, satır 4); önceki turlar 492-494 (KOŞULLU).
+- Sahip kararları: O-1…O-9 (`ct-owner-decisions-2026-12-02-02.md`; O-9 satır 16: "CT pakette önerir; paket incelemesinde kesinleşir"), AA-17…AA-21
+  (paket §19.1); Ali: `ct-owner-decisions-2026-12-03-01.md` **II-2**, **II-4** (satır 10, DL-1 yayın şartı), **II-5** (satır 11, Auth = MOD-0018-FU32 rev 4);
+  CCC-30 "devam" (`ct-owner-decisions-2026-12-07-01.md:40`; CT zincirinde, henüz `main`'de değil).
 - Dilim: **DL-1** (paket §23 satır 1014; §24 satır 1023), kanıt **E4**. AC-1…AC-15, AC-39…AC-42, AC-18'in sunucu satırı (`scopes[].bins`).
   Sabotaj: S-FU02-1…15, -33…-36, -38…-41, -43…-49, -52, -56…-61 (§24).
 - Yetki: paket > `domain-config.md` > `AGENTS.md` > `.antigravity/`. WP ile paket çelişirse **paket geçerlidir**; çelişkiyi CT'ye yaz.
@@ -24,28 +29,31 @@ anahtarı) kodlamayı bloklamaz. Bu belge kod, commit, push ya da dağıtım izn
 
 ## 0. Başlama kapıları (fail-closed — biri tutmazsa kod yok)
 
-| # | Kapı | Bugün (2026-12-07) | Kapanınca |
+Ölçüm tabanı: `origin/main` @ `84b0713e4`, MVP-1 hattı `feature/sce/mod-0173-inventory-ledger-valuation` @ `ee02dfe11` (yerel = `origin`).
+
+| # | Kapı | Bugün (2026-12-07 akşam) | Durum |
 |---|---|---|---|
-| K-1 | **Onay künyesi (S-49).** Paket künyesi `ready-for-dev` olan sürüme yazılmış son `approve` satırı | **KAPALI.** `pack_approval.py check <paket> --ref origin/main` (2026-12-07, ikinci koşu): **çıkış 0, "onaylı — HIGH · onaylayan GMG-ERP · 2026-12-02"** (inceleme `claude UYGUN`; insan adımı: PR #475 açan `bestepullukcu-alt`, birleştiren `gmg-erp`), **ama** "UYARI (S-49): paket künyesi `status: draft` — onay satırı kodu yetkilendirmez; prompt kapısı `ready-for-dev` ister. Onay satırını künyesi ready-for-dev olan sürüme yazın" (ayrıntı: §6 ölçüm notu). Emsal: MOD-0023-FU05 r6d (`approvals.tsv:153`, r6c `:149`'un yalnız-künye sürümü), MOD-0147 S-49, MOD-0180 r11 | **r4b (yalnız künye):** `status: draft` → `ready-for-dev`, `approval_status` alanı kaldırılır (paket standardında yok; `ct_queue.py` `pack_approval_limit` `approved` dışı her değerde durur), `status_note` güncellenir; gövde r4 ile bayt-eşit. → kısa bağımsız kontrol (CT-APR-02) → yeni satır (CT-APR-01; HIGH, yazan ≠ onaylayan, onaylayan Ali / `GMG-ERP`) → `main`'e PR. Yeni sha bu WP'ye yazılır |
-| K-2 | Registry satırı `FU-0178-FU02-REG` (paket `status_note`: "Registry satırı yok (CT ekler)") | açık; `execution/registries/**` CT / kullanıcı onayı ister | satır yolu |
-| K-3 | §19.5 DL-1 kararları: **K-1** uç adı / parametre / yanıt biçimi, **K-3** ayrıştırıcı düzeni, **K-7** Archived / Inactive davranışı, **K-9** "dolu" = `OnHand ≠ 0`. Dördü de "paket incelemesi (O-9)"nin; UYGUN inceleme `eb65bba9` bunları okudu | paket tablosunda "açık"; CT okuması: UYGUN inceleme + onay satırı CT önerilerini kesinleştirir (O-9) — r4b'nin künye notuna "K-1, K-3, K-7, K-9 kapandı: CT önerisi aynen (O-9, inceleme 2026-12-02-eb65bba9)" yazılır mı? (S-3) | karar satırı |
-| K-4 | **Taban.** Kod MVP-5 depo alanıdır; MOD-0178 ailesinin S3 kodu ve WMS-BUNDLE **1.3.0** yalnız MVP-1 hattındadır | ölçüldü: `origin/main`'de WMS-BUNDLE `info.version` **1.1.0** (satır 64); CT zinciri / hat HEAD'inde **1.3.0** (satır 112). Emsal okuyucu `S.Persistence/ThirdPartyLogistics/ThirdPartyWarehouseReader.cs` `main`'de **yok**, hatta var. Auth hibe profili `PutawayPickingPackingEntitlementGrantProfile.cs` ise `main`'de var, hatta yok | Öneri: tek çalışma dalı `feature/sce/mod-0173-inventory-ledger-valuation`, taban **CT'nin verdiği hat HEAD'i** (WP-0182-DL4-FIX01 G-3 deseni); O-1 "MVP-1 hattı beklenmez" = hat birleştirmesini beklemez (S-1) |
-| K-5 | **Sıra.** FU02 DL-1 LL-4 listesinde yok (`ct-owner-decisions-2026-12-03-07.md:11`) | **TBD** (S-2) | Beste'nin sırası |
-| K-6 | Ölçülen üretim dosyaları değişmemiş: paket atıfları HEAD `c77022209` (§19.2 G-1…G-20) ve `7c0dfb60f` (G-21…G-27) | `S.Infrastructure/Authorization/WarehousePermissions.cs` LF sha `7bf4346ffe35…` hem `origin/main`'de hem hat HEAD'inde aynı; `Implemented` satır 91 (paket atfıyla aynı). Öteki atıflar `<taban>`'da ölçülür | rapora tablo |
-| K-7 | **Gateway canlı ölçümü dilimin ilk adımıdır (AC-15):** Gateway 5000 üzerinden `GET /api/warehouse/layout-view` → anahtarsız 403, anahtarlı 200; dilim boyunca `git diff -- gateway/` boş | kod yazıldıktan sonraki ilk canlı adım (uç önce yok) — sıra paketteki gibi | rapor |
-| K-8 | Ortam: ana checkout'ta derleme / test yok (Inventory 5067 oradan `dotnet watch` ile koşar); LF ayrık worktree; `INVENTORY_TEST_MONGO` boş → takım kendi replica set'ini açar, 27017 kullanılmaz; aynı anda tek Inventory takımı; çıktı dosyaya (boru yok) | bilinen kural | worktree yolları + `git ls-files --eol` örneği |
+| K-1 | **Onay künyesi (S-49).** Paket künyesi `ready-for-dev` olan sürüme yazılmış son `approve` satırı | Onay aracı: §7. Künye r4'te `status: draft` + `approval_status: pending` (satır 18-19). İki ayrı engel: (i) `pack_approval.py` S-49 uyarısı (`scripts/pack_approval.py:1511-1512`: "onay satırı kodu yetkilendirmez; prompt kapısı `ready-for-dev` ister"); (ii) `ct_queue.py:1306-1322` `pack_approval_limit` `pending` değerinde her kipte durur. r4b adayı (§6) `ct_queue.pack_approval_decision(<aday>, "dispatch")` → `('ok', None)` | **AÇIK** → §6 r4b planı |
+| K-2 | Registry satırı `FU-0178-FU02-REG` (paket `status_note`: "Registry satırı yok (CT ekler)") | ölçüldü: `execution/registries/**`'de `MOD-0178-FU02` satırı yok (`git grep -n "MOD-0178-FU02" origin/main -- execution/registries` → boş). Ama DCP-002 ön kontrolü geçiyor: `python3 .antigravity/scripts/verify_module_id.py . --check-id MOD-0178-FU02 --name "Warehouse View 3D" --parent MOD-0178 --repo-only` → **çıkış 0**, "OK MOD-0178-FU02: proven against Blueprint/registry" | **KAPALI** (başlama kapısı olarak); satır yazımı ayrı CT kayıt işi, `execution/registries/**` kullanıcı onayı ister |
+| K-3 | §19.5 DL-1 kararları: **K-1** uç adı / parametre / yanıt biçimi, **K-3** ayrıştırıcı düzeni, **K-7** Archived / Inactive davranışı, **K-9** "dolu" = `OnHand ≠ 0`. Pakette dördü de "paket incelemesi (O-9)", durum "açık" (satır 953, 955, 959, 961) | O-9 (`…-2026-12-02-02.md:16`) "paket incelemesinde kesinleşir" der; r4 incelemesi UYGUN. r4b künye notu (§6) bunu açıkça yazar: "K-1, K-3, K-7, K-9 CT önerisiyle kesinleşti"; r4b onay satırı bu metni onaylar | **AÇIK → K-1 ile birlikte kapanır** (r4b onay satırı) |
+| K-4 | **Taban.** Kod MVP-5 depo alanıdır; MOD-0178 ailesinin S3 kodu ve WMS-BUNDLE **1.3.0** yalnız MVP-1 hattındadır | yeniden ölçüldü: WMS-BUNDLE `info.version` `origin/main` satır 64 **1.1.0**, hat `ee02dfe11` satır 112 **1.3.0**. Emsal okuyucu `S.Persistence/ThirdPartyLogistics/ThirdPartyWarehouseReader.cs` `main`'de **yok**, hatta var. Auth hibe profili `PutawayPickingPackingEntitlementGrantProfile.cs` artık **ikisinde de var** (önceki sürümün "hatta yok" ölçümü eskidi). Hat `origin/main`'in 218 commit önünde ve `main`'in bazı commit'lerini taşımıyor (`merge-base` `adc6d29c9`). CCC-18: hat → `main` "şimdi" | **AÇIK** (S-1, Beste) |
+| K-5 | **Sıra.** FU02 DL-1 LL-4 listesinde yok (`ct-owner-decisions-2026-12-03-07.md:11`); CCC-30 "devam" dedi, sıra vermedi | CT önerisi §8 S-2 | **AÇIK** (S-2, Beste) |
+| K-6 | Ölçülen üretim dosyaları değişmemiş: paket atıfları HEAD `c77022209` (§19.2 G-1…G-20) ve `7c0dfb60f` (G-21…G-27) | `S.Infrastructure/Authorization/WarehousePermissions.cs` LF sha `7bf4346ffe35…` `origin/main` `84b0713e4`'te ve hat `ee02dfe11`'de aynı. Öteki atıflar `<taban>`'da ölçülür | kod başı adımı (rapora tablo) |
+| K-7 | **Gateway canlı ölçümü dilimin ilk canlı adımıdır (AC-15):** Gateway 5000 üzerinden `GET /api/warehouse/layout-view` → anahtarsız 403, anahtarlı 200; dilim boyunca `git diff -- gateway/` boş | kod yazıldıktan sonra (uç önce yok); anahtarlı 200 kolu Y-1'e bağlıdır (Auth anahtarı tanımadan modül kaydı reddedilir — II-4 okuması, koşuda ölçülmedi) | kod sonrası adım |
+| K-8 | Ortam: ana checkout'ta derleme / test yok (Inventory 5067 oradan `dotnet watch` ile koşar); LF ayrık worktree; `INVENTORY_TEST_MONGO` boş → takım kendi replica set'ini açar, 27017 kullanılmaz; aynı anda tek Inventory takımı; çıktı dosyaya (boru yok) | bilinen kural | kod başı adımı |
 
 ### Yayın kapısı (kodlamayı bloklamaz)
 
-| # | Kapı | Bugün | Kaynak |
-|---|---|---|---|
-| **Y-1** | **MOD-0018-FU32 rev 4.2 Auth kodu `main`'de:** `warehouse.layout-view.read` Auth `KnownKeys`'e (`PutawayPickingPackingEntitlementGrantProfile.cs:74`) ve üç depo rolünün şablonuna girdi | **KAPALI.** FU32 rev 4.2 onaylı (`approvals.tsv:156`, sha `43130db8…`, PR #493 → `fa6b5d517`); **kodu yok**: `git grep "layout-view" origin/main -- services` → 0 sonuç. Profil kapalıdır, bilmediği anahtarı adıyla reddeder (`ValidateDeclaredPermissionSet`) | II-4 (Ali, 2026-12-03): "FU02 DL-1 yayına … main'e birleşmeden çıkmaz"; II-5 |
-| Y-2 | WMS-BUNDLE eklemeli sürümü CT tek yazıcı adımıyla donduruldu (K-2 numarası) | açık | paket §15, §24 "Kabul kapısı" |
-| Y-3 | XMC-FU02-01 bilgi notu MOD-0173 sahibine (iki koleksiyon Find-only okunur; MOD-0173 dosyası değişmez) | açık | paket §7 |
+| # | Kapı | Bugün | Durum | Kaynak |
+|---|---|---|---|---|
+| **Y-1** | **MOD-0018-FU32 Auth kodu `main`'de:** `warehouse.layout-view.read` Auth `KnownKeys`'e (`PutawayPickingPackingEntitlementGrantProfile.cs:74`) ve üç depo rolünün şablonuna girdi (FU32 **DL-6 (a)**; FU32 paket satır 117: "DL-6 (a) FU02 DL-1'den önce main'e girer") | FU32 rev 4.2 onaylı (`approvals.tsv:156`, sha `43130db8…`, 2026-12-03; satır PR #493 → `fa6b5d517` ile `main`'de). Künye `status: ready-for-dev`, `branch: chore/ct/auth-ct-01` (FU32 paket satır 9, 11). **Kod yok:** (1) `git log --oneline origin/main --grep=FU32` → yalnız `docs(auth)` / `docs(approval)` / `docs(review)` commit'leri ve iki birleştirme (#488, #493); (2) `origin/chore/ct/auth-ct-01` @ `ba7b994e3`, `main`'in 0 commit önünde, FU32 commit'leri aynı belge commit'leri; (3) `git log --remotes -S "warehouse.layout-view.read" -- services` → **0 commit** (hiçbir uzak dalda servis kodu yok); (4) `git grep "layout-view" origin/main -- services` → 0. **Auth kuyruğunda satır yok:** `execution/domains/platform-shared-services/work-packs/auth/CT-QUEUE.tsv` (`origin/main`) üç satır: AUTH-FU31-DL1, AUTH-FU31-DL2, AUTH-FU03-DL1 (üçü ACCEPTED); `ct-queue-registry.tsv:12` "FU32 after FU31 code" der | **AÇIK** | II-4, II-5 (Ali, 2026-12-03) |
+| Y-2 | WMS-BUNDLE eklemeli sürümü CT tek yazıcı adımıyla donduruldu (K-2 numarası) | açık | **AÇIK** | paket §15, §24 "Kabul kapısı" |
+| Y-3 | XMC-FU02-01 bilgi notu MOD-0173 sahibine (iki koleksiyon Find-only okunur; MOD-0173 dosyası değişmez) | açık | **AÇIK** | paket §7 |
 
 **Y-1 ne demek:** DL-1 kodu yazılır, test edilir, kabul edilebilir ve hatta birleştirilebilir; ama **hiçbir ortama dağıtılmaz** (dev dahil),
 çünkü manifest yeni anahtarı bildirince Auth profili onu tanımaz ve modül kaydını reddeder (II-4'teki okuma; koşuda ölçülmedi). Y-1 kapanınca
-dağıtım + AC-15'in ortam satırı.
+dağıtım + AC-15'in ortam satırı. [Ç] FU32 DL-6 "FU02'nin main'deki onay satırlı sürümüne bağlı" der (FU32 paket satır 117); r4b kendi onay satırını
+alınca bu bağ r4b satırına geçer, FU32 metni değişmez.
 
 ## 1. Kapsam (paket §5 DL-1 — başka yol yok)
 
@@ -53,7 +61,7 @@ dağıtım + AC-15'in ortam satırı.
 |---|---|---|
 | F1 | `S.Domain/Rules/BinCodeLayout.cs` (**yeni**) | saf ayrıştırıcı (§8.1, AC-2, AC-3) |
 | F2 | `S.Application/Features/WarehouseLayoutView/**` (**yeni**) | §10 ağacı: sorgu, işleyici, doğrulayıcı, yanıt (§4.1) |
-| F3 | `S.Application/Features/Warehouse/Ports/IWarehouseLayoutReader.cs`, `…/Features/Warehouse/WarehouseLayoutViewOptions.cs` (**yeni**) | okuyucu portu; `MaxBins` (geçici **5 000**, K-4) |
+| F3 | `S.Application/Features/Warehouse/Ports/IWarehouseLayoutReader.cs`, `…/Features/Warehouse/WarehouseLayoutViewOptions.cs` (**yeni**) | okuyucu portu; `MaxBins` (geçici **5 000**, K-4 paket kararı — DL-1 başlangıç değeri) |
 | F4 | `S.Persistence/Warehouse/WarehouseLayoutReads.cs` (**yeni**) | yalnız `Find` / `Aggregate` / `CountDocuments`; `$out` / `$merge` yok (AC-10); emsal `ThirdPartyWarehouseReader.cs:10-55` |
 | F5 | `S.Api/Controllers/Warehouse/WarehouseLayoutViewController.cs` (**yeni**) | yalnız GET; `[HasPermission(WarehousePermissions.LayoutViewRead)]`; `inventory.stock.read` iddiası denetleyicide (AA-17, AC-39); `Cache-Control: no-store` (AC-42) |
 | F6 | `S.Infrastructure/Authorization/WarehousePermissions.cs` | `LayoutViewRead` sabiti; `Implemented`'e ekleme (`:91`) |
@@ -112,26 +120,70 @@ kendi kopyasını bozmak sabotaj sayılmaz (Çekirdek 10). Tablo K-1 kapanınca 
 (taban / son; kırmızılar adıyla, taban kırmızılarının aynı gün ölçümü). 6. AC tablosu. 7. Sabotaj tablosu. 8. AC-13 ölçümleri. 9. Y-1…Y-3 durumu
 (yayın yapılmadı beyanı). 10. Açık noktalar.
 
-## 6. Ölçüm notu — onay aracı (2026-12-07)
+## 6. K-1 çözüm planı — r4b (yalnız künye; paket dosyası bu WP ile değiştirilmedi)
 
-`PYTHONUTF8=1 python3 scripts/pack_approval.py check execution/domains/supply-chain-execution/module-packs/MOD-0178-FU02-warehouse-view-3d.md --ref origin/main`,
-CT zinciri worktree'si `wms-ct-01`. Birinci koşu (~8 dk 17 sn): S-49 uyarısı + GitHub API'ye ulaşılamadığı için "onay dosyası güvenilmez — hiçbir
-onay geçmez", çıkış 1 (`approvals.tsv`'nin `fb2eb2c36129` ve `a945eecdbec4` değişikliklerinin PR birleştirmesi olduğu sorgulanamadı). `gh api`
-ardından erişilebilir oldu (`fb2eb2c36…` → PR #487). İkinci koşu: **çıkış 0** — "onaylı — HIGH · onaylayan GMG-ERP · 2026-12-02"; risk HIGH
-(ilk onay); bu sürüm için 1 inceleme (`claude UYGUN`); insan adımı PR #475 (açan `bestepullukcu-alt`, birleştiren `gmg-erp`). Aynı çıktıda S-49 uyarısı
-yine var: araç satırı geçerli sayar, ama künye `draft` iken satır kodu yetkilendirmez ve prompt kapısı `ready-for-dev` ister → K-1 açık.
+Desen: MOD-0023-FU05 r6d (`approvals.tsv:153`, "ready-for-dev sürümü (S-49): r6c … ile aynı gövde, yalnız künye"; commit `083480368`: künye +
+kısa kontrol kaydı `docs/records/reviews/MOD-0023/2026-12-03-6b1fec2b.md`). **Fark:** r6d gövdedeki tepe notunu da değiştirmişti; r4b'de
+**gövde r4 ile bayt-eşit** kalır. Sonuç: gövdedeki tepe notu ("Taslak r4 (2026-12-02)", paket satır 35) ve §19.5 tablosundaki "açık" etiketleri
+olduğu gibi kalır; künye ile gövde arasındaki bu fark bilinçlidir ve `status_note`'ta açıklanır (kısa kontrol bunu bulgu olarak yazabilir — S-3).
 
-## 7. Açık sorular
+**Diff (künye, `origin/main` r4 → r4b; uzun satırların r4 metni kısaltıldı):**
+
+```diff
+@@ -18,3 +18,2 @@
+-status: draft
+-approval_status: pending
+-revision: "r4 (2026-12-02) — bağımsız inceleme 2026-12-02-047f8849 (… r4 revision metninin devamı …)"
++status: ready-for-dev
++revision: "r4b (2026-12-07) — yalnız künye: status draft → ready-for-dev; approval_status alanı kaldırıldı; status_note güncellendi (S-49: onay satırı künyesi ready-for-dev olan sürüme yazılır; r4 eb65bba9 metni, inceleme UYGUN docs/records/reviews/MOD-0178/2026-12-02-eb65bba9.md, onay satırı execution/approvals/approvals.tsv:143 GMG-ERP — draft sürüme yazıldığı için kodu yetkilendirmez; MOD-0023-FU05 r6d emsali, approvals.tsv:153). Gövde r4 ile bayt-eşit; metin, kapsam, AC, dilim, sabotaj ve açık kararlar değişmedi. r4 (2026-12-02) — bağımsız inceleme 2026-12-02-047f8849 (… r4 revision metninin devamı aynen …)"
+@@ -23 +22 @@
+-status_note: "draft r4 — yalnız sahip incelemesi için; kod izni yok. r3 incelemesinin (… r4 metni …)"
++status_note: "ready-for-dev r4b — yalnız künye değişti (status draft → ready-for-dev, approval_status kaldırıldı; S-49). İçerik r4 eb65bba9 ile aynı: inceleme UYGUN (2026-12-02-eb65bba9), onay satırı approvals.tsv:143 (yazan bestepullukcu-alt, onaylayan GMG-ERP, HIGH) draft sürüme yazıldı ve kodu yetkilendirmez. Kod izni yok — r4b kısa bağımsız kontrol (CT-APR-02) + yeni onay satırı (CT-APR-01, HIGH, yazan ≠ onaylayan, onaylayan Ali / GMG-ERP) bekler. DL-1 kararları K-1, K-3, K-7, K-9 CT önerisiyle kesinleşti (O-9, ct-owner-decisions-2026-12-02-02.md:16; inceleme 2026-12-02-eb65bba9 UYGUN, K-7 için F-3 DÜŞÜK notu); §19.5 tablosu gövdede r4 metniyle kalır. Açık kalanlar K-2, K-4, K-6, K-12, her biri kendi dilim kapısına bağlı. Yayın kapısı: MOD-0018-FU32 Auth anahtarı main'e girmeden DL-1 yayına çıkmaz (II-4). Registry satırı yok (CT ekler; FU-0178-FU02-REG). branch / target: TBD — CT hattı kararı."
+```
+
+Değişmeyen künye satırları: `approver: TBD (CT-APR-01; yüksek risk)`, `branch: TBD`, `target: TBD` (onay `approvals.tsv`'den okunur; dal K-4 kararıyla
+WP'ye yazılır, künyeye değil — r6d deseni).
+
+**CT ölçümü (aday, 2026-12-07):** yukarıdaki metinle (r4 metninin devamı aynen) üretilen adayın LF sha256'sı
+**`8de8bf21cc07454a6896a1e98cce9a3f1b250ba1dde673daa4416ae567519cab`**; satır sayısı 1131 → 1130 (`approval_status` satırı gitti);
+künye kapanışından sonraki gövde r4 ile bayt-eşit; `ct_queue.pack_approval_decision(<aday>, "dispatch")` → `('ok', None)`. Sha yalnız bu metin için
+geçerlidir; metinde tek karakter değişirse yeniden hesaplanır. Aday dosyası CT oturumunun geçici dizinindedir, depoya yazılmadı.
+
+**Sha ve gövde eşitliği komutları (r4b commit'inden sonra, CT zincirinde):**
+
+```bash
+P=execution/domains/supply-chain-execution/module-packs/MOD-0178-FU02-warehouse-view-3d.md
+git show HEAD:$P | tr -d '\r' | sha256sum                                    # yeni sha (onay satırına bu yazılır)
+diff <(git show origin/main:$P | tr -d '\r' | sed '1,/^---$/d') \
+     <(git show HEAD:$P        | tr -d '\r' | sed '1,/^---$/d') && echo "gövde bayt-eşit"   # künye kapanışından sonrası
+git diff -U0 origin/main HEAD -- $P                                          # yalnız satır 18-20 ve 23 görünmeli
+PYTHONUTF8=1 python3 scripts/pack_approval.py check $P --ref HEAD           # S-49 uyarısı olmamalı (onay satırı gelene dek "onaysız" der)
+```
+
+**Sıra:** (1) CT r4b'yi yazar ve commit eder (Beste). (2) Kısa bağımsız kontrol (CT-APR-02): yalnız künye farkı + gövde eşitliği + K-1/K-3/K-7/K-9
+notunun O-9 ve UYGUN incelemeye dayandığı; kayıt `docs/records/reviews/MOD-0178/2026-12-07-<sha8>.md`, `reviews.tsv` satırı. (3) Onay satırı
+(CT-APR-01; HIGH, yazan `bestepullukcu-alt`, onaylayan Ali / `GMG-ERP`; not: "ready-for-dev sürümü (S-49): r4 (eb65bba9, approvals.tsv:143) ile aynı gövde,
+yalnız künye; DL-1 kararları K-1/K-3/K-7/K-9 O-9 ile kesinleşti"). (4) `main`'e PR (önce `origin/main` alınır; Ali merge commit ile birleştirir).
+(5) Yeni sha ve satır numarası bu WP'nin başına yazılır; K-1 ve K-3 KAPALI olur.
+
+## 7. Ölçüm notu — onay aracı (2026-12-07)
+
+**Öğle koşusu** (`origin/main` @ `fa6b5d517`): birinci koşu GitHub API'ye ulaşamadı → çıkış 1; ikinci koşu **çıkış 0** — "onaylı — HIGH · onaylayan
+GMG-ERP · 2026-12-02"; 1 inceleme (`claude UYGUN`); insan adımı PR #475 (açan `bestepullukcu-alt`, birleştiren `gmg-erp`); aynı çıktıda S-49 uyarısı.
+
+**Akşam koşusu** (`PYTHONUTF8=1 python3 scripts/pack_approval.py check <paket> --ref origin/main`, `origin/main` @ `84b0713e4`): **çıkış 0** — "sonuç: onaylı — HIGH · onaylayan GMG-ERP · 2026-12-02"; ilk onay; bu sürüm için 1 inceleme `claude UYGUN` (başka sürümlere 3, UYGUN DEĞİL 0); insan adımı: satırı ekleyen `bestepullukcu-alt`, birleştiren `gmg-erp` (`a778a32a96b9`, PR #475). Çıktının ikinci satırı yine **"UYARI (S-49): paket künyesi `status: draft` — onay satırı kodu yetkilendirmez; prompt kapısı `ready-for-dev` ister"** → K-1 AÇIK. Araç `approval_status`'u okumaz; `pending` değerini dağıtım kapısı (`ct_queue.py:1306-1322`) durdurur.
+
+## 8. Açık sorular
 
 | # | Soru | Sahip | Öneri |
 |---|---|---|---|
-| S-1 | Taban: MVP-1 hattı mı (`feature/sce/mod-0173-inventory-ledger-valuation`, WMS-BUNDLE 1.3.0 burada), `origin/main` mı (1.1.0; 1.2.0 / 1.3.0 yok)? | Beste | hat; WMS-BUNDLE sürüm numarası hat üzerindeki sıradan verilir (K-2 / Y-2) |
-| S-2 | Kod sırası: LL-4'ün neresine? | Beste | LL-4 listesinin sonuna; belge işi (r4b + onay) şimdiden |
-| S-3 | K-1, K-3, K-7, K-9 r4b künye notunda "kapandı (O-9, UYGUN inceleme)" diye yazılsın mı? | CT | evet; gövde değişmez |
+| S-1 | Taban (K-4): MVP-1 hattı mı (`ee02dfe11`; WMS-BUNDLE 1.3.0 ve emsal okuyucu burada), `origin/main` mı (1.1.0; okuyucu yok)? | Beste | **hat** (tek çalışma dalı; BBB-8 emsali `ct-owner-decisions-2026-12-04-11.md:19`, derleme ayrık worktree'de). Hat → `main` birleştirmesi (CCC-18) kod başlamadan biterse taban o birleştirmeyi içeren `origin/main` olur — iki yol aynı yere çıkar |
+| S-2 | Kod sırası (K-5) | Beste | CT kod kuyruğunda **MOD-0190 DL-4'ün arkasına** [Ç]: FU02 DL-1 yayına FU32 DL-6 (a) `main`'e girmeden çıkamaz ve FU32'nin bugün kodu ve kuyruk satırı yok (Y-1); DL-4 ise yalnız r9e künyesini bekler. Belge işi (r4b + kontrol + onay satırı) şimdiden, paralel |
+| S-3 | r4b'de gövde bayt-eşit kalsın mı (tepe notu "Taslak r4" ve §19.5 "açık" etiketleri gövdede kalır), yoksa r6d gibi tepe notu da güncellensin mi? | CT (Beste'ye bilgi) | **bayt-eşit**: kısa kontrol tek `diff` ile biter; uyumsuzluk `status_note`'ta açıklanır, gövde bir sonraki içerik revizyonunda (G-15 güncellemesiyle, II-4 notu) hizalanır |
 | S-4 | r4b onay satırını Ali verir mi (HIGH, yazan ≠ onaylayan)? | Ali | evet; r4 ile aynı gövde, yalnız künye |
-| S-5 | FU32 kodu (Y-1) ne zaman `main`'de? | Ali | tarih bilgisi |
+| S-5 | FU32 DL-6 (a) kodu (Y-1) ne zaman ve hangi kuyrukta? Bugün kod commit'i yok, Auth kuyruğunda satır yok | Ali | Auth kuyruğuna `AUTH-FU32-DL6` (ya da FU32'nin kendi dilim sırası DL-0 → … ise o sıra) satırı + tarih; kodlamayı bloklamaz, yalnız yayını |
 
-## 8. Tahmini boyut
+## 9. Tahmini boyut
 
 Belge: r4b + kısa kontrol + onay satırı ~0,5 gün. Kod: DL-1 servis + ~35 sabotaj + performans ölçümü **4-5 iş günü** (InventoryService tam takım
 her koşuda uzun; sabotajlar ayrık worktree'de tek tek).
