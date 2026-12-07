@@ -47,3 +47,22 @@
 | CCC-37 | MOD-0182 DL-3 Web kapsamı | **(a) + (b):** barkod ayar ekranına "okutma zorunlu depolar" seçimi; yerleştirme, toplama ve sayım ekranlarına "bu depoda okutma zorunlu" mesajı (7 dil; XMC-001 onayı 0178/0181 dosyaları için). |
 | CCC-38 | MOD-0182 DL-3 sırası | **DL-3, DL-5'ten (GTIN) önce başlar;** DL-5 gelince ilgili test yeniden koşulur. |
 | CCC-39 | MOD-0182 DL-3 X-5 | **Onay:** yeni okutma-bağlama koleksiyonu MOD-0173 "tek kayıt sistemi" mimari testindeki 0182 listesine eklenir. |
+| CCC-40 | WP-0187-BRD-01 S-1 (onay yolu) | **(a)** Karar kaydı + iş notu yeter (CCC-1 emsali). XMC-001: merkez, Platform'daki BRD seed / okunabilir liste / katalog testi dosyalarına (WP P1–P4, T7) dokunmayı onaylar; yeni uç ya da izin yok. |
+| CCC-41 | WP-0187-BRD-01 S-2 | Neden seçimi **ekranda zorunlu**; servis bugünkü gibi boşu kabul eder. |
+| CCC-42 | WP-0187-BRD-01 S-3 | Liste yüklenemezse **uyarı, Kaydet kapalı**; serbest metin yok. |
+| CCC-43 | WP-0187-BRD-01 S-4 | Para birimi listesi **BRD `currency-minor-units`** (165 ISO kodu, tek resmi liste). |
+| CCC-44 | WP-0187-BRD-01 S-5 | Görünüm **"TRY — Turkish Lira"**; ad çevirisi sonra ayrı BRD işinde. |
+| CCC-45 | WP-0187-BRD-01 S-6 | Neden seti `logistics-claim-reason` **önerilen 9 kodla olduğu gibi** (TEMPERATURE_EXCURSION dahil). |
+| CCC-46 | WP-0187-BRD-01 S-7 | **PICK-01 dalında, PICK-01 canlı turu yazıldıktan sonra.** |
+| CCC-47 | WP-0187-BRD-01 S-8 | Servis tarafı doğrulama **şimdi değil;** talep satırları paket revizyonuna (CCC-13) madde olarak yazılır. |
+| CCC-48 | MOD-0191 `.antigravity` ekleri | **Onay:** `.antigravity/rules/ports.md`'ye 5069 satırı ve `.antigravity/AGENTS-REFERENCE.md`'deki "5069 boş kalır" notuna tarihli düzeltme (§4 korunan yol onayı). |
+| CCC-49 | WP-MOD0191-PORT-ROUTE-01 dalı | `origin/main`'den kısa dal. |
+| CCC-50 | MOD-0191 DL-2 canlı tur yolu | **(b):** Beste'nin vereceği kısa zaman diliminde Gateway, DL-2 + rotayı içeren ayrı kopyadan geçici çalıştırılır, turdan sonra geri alınır. Servis durdurma / başlatma anı ayrıca sorulur. |
+| CCC-51 | MOD-0191 canlı tur hesapları | İki hesap (yapan + onaylayan), adları Beste sohbette verir; kayda e-posta yazılmaz. |
+| CCC-52 | Eski SafetyStock test klasörleri (~7,3 GB) | SMALL-01 düzeltmesi ilk koşuda temizler (kanıt). |
+| CCC-53 | WP-MOD0191-SMALL-01 dalı | DL-2 dalının üzerine (CCC-10 deseni). |
+| CCC-54 | Kod kuyruğu sırası | MOD-0191 (PORT-ROUTE → SMALL-01 → DL1-TEST-GAPS) → MOD-0190 DL-4 → MOD-0187 BRD (PICK-01 canlı turundan sonra) → 3D DL-1. RTEST-01 (küçük, kapısız) bu sıranın önünde. |
+| CCC-55 | MOD-0190 S&OP UUID seçicisi | DL-4'ün içinde değil; **ayrı iş notu, DL-4'ten hemen sonra.** |
+| CCC-56 | 3D DL-1 dalı | MVP-1 hattından. |
+| CCC-57 | 3D DL-1 sırası | MOD-0190 DL-4'ün arkasına; yayını FU32 Auth kodunu bekler (II-4). |
+| CCC-58 | S&OP sözleşmesi C-1 küçük sürümü | CT yazar, Beste MOD-0190 ve MOD-0192 adına onaylar; DL-4 koduyla paralel. |
