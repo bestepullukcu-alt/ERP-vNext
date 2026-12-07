@@ -718,6 +718,204 @@ public sealed class SupplyChainReturnsControllerTests
         foreach (var secret in new[] { "Acme", "C-1", "buyer@example.test", "Ataturk" }) Assert.DoesNotContain(log.Lines, l => l.Contains(secret, StringComparison.Ordinal));
     }
 
+    // ── WP-0186-RTEST-01 (CCC-32): CRM 404 path and the one gate of four ───────────────────────────────────────────
+    private const string Missing = "bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb";
+    private const string Down = "cccccccc-cccc-4ccc-8ccc-cccccccccccc";
+    private const string CrmPrefix = "/api/crm/accounts/";
+    private const string LocationPrefix = "/api/locations/";
+
+    private static string ReturnRow(string rma, string customerRef) =>
+        $"{{\"returnId\":\"{Guid.NewGuid():D}\",\"rmaNumber\":\"{rma}\",\"shipmentId\":\"{Shipment:D}\",\"status\":\"Requested\",\"customerRef\":\"{customerRef}\"}}";
+
+    // T-1 (a) RB-25: a CRM 404 makes the row "not found" (state only), a CRM 500 "unavailable"; the list still answers 200
+    // with every row, no CRM id reaches the page, and the CRM read carries the Returns scope headers.
+    [Fact]
+    public async Task Rtest1_Crm_404_is_not_found_and_the_list_still_answers()
+    {
+        var list = $"{{\"items\":[{ReturnRow("RMA-1", Missing)},{ReturnRow("RMA-2", Account)},{ReturnRow("RMA-3", Down)}],\"total\":3,\"contractVersion\":\"v1\"}}";
+        var handler = new GatedHandler(r =>
+        {
+            var path = new Uri(r.Uri).AbsolutePath;
+            if (path == CrmPrefix + Missing) return Json(HttpStatusCode.NotFound, "{\"error\":{\"code\":\"ACCOUNT_NOT_FOUND\"}}");
+            if (path == CrmPrefix + Down) return Json(HttpStatusCode.InternalServerError, "{}");
+            return Names(r, list);
+        });
+        handler.Release.SetResult();
+
+        var result = Assert.IsType<ContentResult>(await CreateController(handler, [Read, CrmRead]).List(null, null, CancellationToken.None));
+
+        Assert.Equal(StatusCodes.Status200OK, result.StatusCode);
+        var content = result.Content!;
+        var items = JsonDocument.Parse(content).RootElement.GetProperty("items");
+        Assert.Equal(3, items.GetArrayLength());
+        Assert.Equal(new[] { "RMA-1", "RMA-2", "RMA-3" }, items.EnumerateArray().Select(i => i.GetProperty("rmaNumber").GetString()).ToArray());
+        var notFound = items[0].GetProperty("customer");
+        Assert.Equal("notFound", notFound.GetProperty("state").GetString());
+        Assert.Single(notFound.EnumerateObject());
+        var resolved = items[1].GetProperty("customer");
+        Assert.Equal("resolved", resolved.GetProperty("state").GetString());
+        Assert.Equal("Acme", resolved.GetProperty("name").GetString());
+        Assert.Equal("C-1", resolved.GetProperty("code").GetString());
+        var unavailable = items[2].GetProperty("customer");
+        Assert.Equal("unavailable", unavailable.GetProperty("state").GetString());
+        Assert.Single(unavailable.EnumerateObject());
+        foreach (var id in new[] { Missing, Account, Down, "customerRef" }) Assert.DoesNotContain(id, content);
+        var crm = Assert.Single(handler.Requests, x => new Uri(x.Uri).AbsolutePath == CrmPrefix + Missing);
+        Assert.Equal("Bearer test-token", crm.Headers["Authorization"]);
+        Assert.Equal(Tenant.ToString("D"), crm.Headers["X-Tenant-Id"]);
+        Assert.Equal(LegalEntity.ToString("D"), crm.Headers["X-Legal-Entity-Id"]);
+    }
+
+    // T-1 (b) RB-25: on the details page a CRM 404 is "not found" (state only) and the shipment, SKU and lot reads go on.
+    [Fact]
+    public async Task Rtest1_Crm_404_is_not_found_and_the_details_still_answer()
+    {
+        var handler = new GatedHandler(r => new Uri(r.Uri).AbsolutePath == CrmPrefix + Missing
+            ? Json(HttpStatusCode.NotFound, "{\"error\":{\"code\":\"ACCOUNT_NOT_FOUND\"}}")
+            : DetailRoute(r, Missing, null));
+        handler.Release.SetResult();
+
+        var result = Assert.IsType<ContentResult>(await CreateController(handler, [Read, ShipmentRead, CrmRead]).Detail(ReturnIdValue, CancellationToken.None));
+
+        Assert.Equal(StatusCodes.Status200OK, result.StatusCode);
+        var body = JsonDocument.Parse(result.Content!).RootElement;
+        var customer = body.GetProperty("customer");
+        Assert.Equal("notFound", customer.GetProperty("state").GetString());
+        Assert.Single(customer.EnumerateObject());
+        Assert.False(body.TryGetProperty("customerRef", out _));
+        Assert.DoesNotContain(Missing, result.Content!);
+        Assert.Equal("SHP-2026-000001", body.GetProperty("shipmentNumber").GetString());
+        var line = body.GetProperty("lines")[0];
+        Assert.Equal("LS-1 · Tablet 16", line.GetProperty("sku").GetProperty("label").GetString());
+        Assert.Equal("L-0042", line.GetProperty("lot").GetProperty("label").GetString());
+        Assert.Single(handler.Requests, x => new Uri(x.Uri).AbsolutePath == CrmPrefix + Missing);
+    }
+
+    // T-2a r10 §35.2: the list's customer reads run at most four at once, and really reach four.
+    [Fact]
+    public async Task Rtest2a_List_customer_reads_run_at_most_four_at_once_and_reach_four()
+    {
+        var refs = Enumerable.Range(1, 8).Select(i => $"a000000{i}-0000-4000-8000-00000000000{i}").ToArray();
+        var list = "{\"items\":[" + string.Join(',', refs.Select((c, i) => ReturnRow($"RMA-{i + 1}", c))) + "],\"total\":8,\"contractVersion\":\"v1\"}";
+        var handler = new GatedHandler(r => Names(r, list));
+        try
+        {
+            var listing = CreateController(handler, [Read, CrmRead]).List(null, null, CancellationToken.None);
+            await WaitUntil(() => handler.Count(CrmPrefix) == 4);
+            await Task.Delay(50);
+            Assert.Equal(4, handler.Count(CrmPrefix));
+            Assert.False(listing.IsCompleted);
+            handler.Release.SetResult();
+
+            var result = Assert.IsType<ContentResult>(await listing);
+            Assert.Equal(StatusCodes.Status200OK, result.StatusCode);
+            Assert.Equal(8, handler.Count(CrmPrefix));
+            foreach (var c in refs) Assert.Single(handler.Requests, x => new Uri(x.Uri).AbsolutePath == CrmPrefix + c);
+            var items = JsonDocument.Parse(result.Content!).RootElement.GetProperty("items");
+            Assert.Equal(8, items.GetArrayLength());
+            Assert.All(items.EnumerateArray(), i => Assert.Equal("resolved", i.GetProperty("customer").GetProperty("state").GetString()));
+            Assert.Equal(4, handler.MaxActive);
+        }
+        finally
+        {
+            handler.Release.TrySetResult();
+        }
+    }
+
+    // T-2b (PICK-01 S6 guard): customer and location reads of one request share ONE gate of four. No endpoint runs both at
+    // once today, so ReturnNames is reached by reflection; a renamed type or method makes this test red, never skipped.
+    [Fact]
+    public async Task Rtest2b_Customer_and_location_reads_share_one_gate_of_four()
+    {
+        var namesType = typeof(SupplyChainReturnsController).GetNestedType("ReturnNames", BindingFlags.NonPublic);
+        var scopeType = typeof(SupplyChainReturnsController).GetNestedType("Scope", BindingFlags.NonPublic);
+        Assert.NotNull(namesType);
+        Assert.NotNull(scopeType);
+        var customerAsync = namesType!.GetMethod("CustomerAsync", [typeof(string), typeof(CancellationToken)]);
+        var locationAsync = namesType.GetMethod("LocationAsync", [typeof(string), typeof(CancellationToken)]);
+        Assert.NotNull(customerAsync);
+        Assert.NotNull(locationAsync);
+
+        var handler = new GatedHandler(r =>
+        {
+            var path = new Uri(r.Uri).AbsolutePath;
+            if (path.StartsWith(CrmPrefix, StringComparison.Ordinal)) return Json(HttpStatusCode.OK, AccountJson);
+            if (path == LocationPrefix + "loc-1") return Json(HttpStatusCode.OK, "{\"locationId\":\"loc-1\",\"code\":\"LOC-1\",\"name\":\"Raf 1\"}");
+            return Json(HttpStatusCode.NotFound, "{}");
+        });
+        var controller = CreateController(handler, [Read, CrmRead]);
+        var scope = Activator.CreateInstance(scopeType!, "test-token", Trace, Tenant, LegalEntity);
+        var names = Activator.CreateInstance(namesType, controller, scope);
+        try
+        {
+            var refs = Enumerable.Range(1, 4).Select(i => $"b000000{i}-0000-4000-8000-00000000000{i}").ToArray();
+            var customers = refs.Select(c => (Task<System.Text.Json.Nodes.JsonObject>)customerAsync!.Invoke(names, [c, CancellationToken.None])!).ToArray();
+            await WaitUntil(() => handler.Count(CrmPrefix) == 4);
+            var location = (Task<System.Text.Json.Nodes.JsonObject>)locationAsync!.Invoke(names, ["loc-1", CancellationToken.None])!;
+            await Task.Delay(50);
+            Assert.Equal(0, handler.Count(LocationPrefix));
+            Assert.False(location.IsCompleted);
+            handler.Release.SetResult();
+
+            var placed = await location;
+            var resolved = await Task.WhenAll(customers);
+            Assert.Equal(1, handler.Count(LocationPrefix));
+            Assert.Equal("resolved", placed["state"]!.GetValue<string>());
+            Assert.Equal("LOC-1 · Raf 1", placed["label"]!.GetValue<string>());
+            Assert.Equal(2, placed.Count);
+            Assert.All(resolved, c => Assert.Equal("resolved", c["state"]!.GetValue<string>()));
+            Assert.Equal(4, handler.MaxActive);
+        }
+        finally
+        {
+            handler.Release.TrySetResult();
+        }
+    }
+
+    private static async Task WaitUntil(Func<bool> condition)
+    {
+        for (var i = 0; i < 200 && !condition(); i++) await Task.Delay(10);
+        Assert.True(condition());
+    }
+
+    /// <summary>A concurrency-safe fake Gateway: customer (CRM) and location reads wait on <see cref="Release"/> and are counted
+    /// while they wait (<see cref="MaxActive"/>); every other path answers at once.</summary>
+    private sealed class GatedHandler(Func<CapturedRequest, HttpResponseMessage> responder) : HttpMessageHandler
+    {
+        private readonly object _sync = new();
+        private readonly List<CapturedRequest> _requests = [];
+        private int _active;
+        private int _maxActive;
+
+        public TaskCompletionSource Release { get; } = new(TaskCreationOptions.RunContinuationsAsynchronously);
+        public int MaxActive { get { lock (_sync) return _maxActive; } }
+        public IReadOnlyList<CapturedRequest> Requests { get { lock (_sync) return _requests.ToList(); } }
+        public int Count(string pathPrefix) { lock (_sync) return _requests.Count(r => new Uri(r.Uri).AbsolutePath.StartsWith(pathPrefix, StringComparison.Ordinal)); }
+
+        protected override async Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)
+        {
+            var headers = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+            foreach (var header in request.Headers) headers[header.Key] = string.Join(',', header.Value);
+            var body = request.Content is null ? string.Empty : await request.Content.ReadAsStringAsync(cancellationToken);
+            var captured = new CapturedRequest(request.Method, request.RequestUri?.ToString() ?? string.Empty, headers, body);
+            var path = request.RequestUri?.AbsolutePath ?? string.Empty;
+            var held = path.StartsWith(CrmPrefix, StringComparison.Ordinal) || path.StartsWith(LocationPrefix, StringComparison.Ordinal);
+            lock (_sync)
+            {
+                _requests.Add(captured);
+                if (held) _maxActive = Math.Max(_maxActive, ++_active);
+            }
+
+            if (held)
+            {
+                try { await Release.Task; }
+                finally { lock (_sync) _active--; }
+            }
+
+            return responder(captured);
+        }
+    }
+
     private static string ShipmentDetail(string? rootJson)
     {
         var root = rootJson is null ? string.Empty : $",\"lifecycleCorrelationId\":{rootJson}";
@@ -736,7 +934,7 @@ public sealed class SupplyChainReturnsControllerTests
         return json;
     }
 
-    private static SupplyChainReturnsController CreateController(CaptureHandler handler, string[] permissions,
+    private static SupplyChainReturnsController CreateController(HttpMessageHandler handler, string[] permissions,
         string? body = null, string? idempotencyKey = null, string contentType = "application/json", bool includeScope = true,
         Microsoft.Extensions.Logging.ILogger<SupplyChainReturnsController>? logger = null)
     {
