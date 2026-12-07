@@ -66,3 +66,6 @@
 | CCC-56 | 3D DL-1 dalı | MVP-1 hattından. |
 | CCC-57 | 3D DL-1 sırası | MOD-0190 DL-4'ün arkasına; yayını FU32 Auth kodunu bekler (II-4). |
 | CCC-58 | S&OP sözleşmesi C-1 küçük sürümü | CT yazar, Beste MOD-0190 ve MOD-0192 adına onaylar; DL-4 koduyla paralel. |
+| CCC-59 | MOD-0178-FU02 r4b ve MOD-0190 r9e (yalnız künye) | **Hazırlanır, push edilir, iki PR açılır:** kısa bağımsız kontrol (CT-APR-02) + sürüme bağlı onay satırı (CT-APR-01; yazan `bestepullukcu-alt`, onaylayan `GMG-ERP`, HIGH); Ali paket metnini kontrol edip merge commit ile birleştirir. |
+| CCC-60 | MOD-0190 HH-2 (beş imza anahtarı G7 listesine) | **Geri alındı (Ali / Auth kulesi önerisi):** `BaselineGrantRetraction.cs`'e dokunulmaz — geri alınacak sistem kaydı olmadığı için eklemenin etkisi yok. Görev ayrılığı (S-D2) S&OP servisindeki tekil dizinle sağlanır; ayrı Auth rol kuralı istenmez. Anahtar adları teyit edildi (paket satır 1047-1051): `supplychain.sandop-plans.sign-off.{demand-planning,supply-planning,finance,operations,executive}.record`. Paket metni sonraki içerik revizyonunda düzeltilir; WP-0190-SIGNOFF-SOD-01 Y-2 yayın kapısı bu kararla kapanır. |
+| CCC-61 | PR #497 (MOD-0018-FU32 DL-0) | Beste birleştirdi (2026-12-07). |
