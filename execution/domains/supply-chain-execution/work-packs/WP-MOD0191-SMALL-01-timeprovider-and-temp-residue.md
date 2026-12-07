@@ -1,7 +1,7 @@
 # WP-MOD0191-SMALL-01 — Emniyet stoku: politika deposunda saat soyutlaması + test Mongo geçici klasör kalıntısı
 
 Tarih: 2026-12-07 · Veren: CT (merkez, Beste adına) · Sahip: **Beste** · Yürüten: geliştirici oturumu (MVP-4)
-Durum: **TASLAK — başlama kapıları K-3 (DL-2 CT kabulü, WP-MOD0191-DL1-TEST-GAPS T-3 ile aynı) ve K-4 (dal tabanı, S-1) açık; kod yok**
+Durum: **HAZIR (ready-for-dev) — CT 2026-12-07; K-3 ve K-4 kapandı (aşağıda). İş (c) eklendi (CCC-62).**
 
 - **Modül:** MOD-0191 Safety Stock Optimization (supply-chain-execution), servis `Diten.SafetyStockService` (geçici, 5069), kiracı modülü, MVP-4.
 - **Karar:** `docs/records/decisions/2026-12/ct-owner-decisions-2026-12-07-01.md` **CCC-7** (satır 17): "(a) `MongoPolicyMutationStore.cs:107`
@@ -48,8 +48,8 @@ Bu belge kod, commit, push, PR ya da dağıtım izni değildir.
 |---|---|---|
 | K-1 | Paket sha + `approvals.tsv` son satırı `approve` (WP-MOD0191-DL1-TEST-GAPS T-1 ile aynı) | **karşılandı** (`origin/main` `84b0713e4`) |
 | K-2 | CCC-7 karar kaydı okunur | **karşılandı** (CT zinciri) |
-| K-3 | **DL-2 CT kabulü** — WP-MOD0191-DL1-TEST-GAPS T-3 ile aynı kapı. DL-2 dalında `50f3a9c20` "KABUL — KOŞULLU" kaydı görülüyor; CT kabulün son halini başka bir oturumda ölçüyor. **Kabul kaydı gelince** CT tabanı (S-1) ve commit'i yazarak kapatır | **açık** |
-| K-4 | **Dal tabanı (S-1)** — CT dalı açar | **açık** |
+| K-3 | **DL-2 CT kabulü** — WP-MOD0191-DL1-TEST-GAPS T-3 ile aynı kapı. DL-2 dalında `50f3a9c20` "KABUL — KOŞULLU" kaydı görülüyor; CT kabulün son halini başka bir oturumda ölçüyor. **Kabul kaydı gelince** CT tabanı (S-1) ve commit'i yazarak kapatır | **karşılandı** — CT kabul `618402ef2` (KOŞULLU, koşul canlı tur); canlı tur 01 `5017a05e1` GEÇTİ, tek bulgu F-1 → iş (c) |
+| K-4 | **Dal tabanı (S-1)** — CT dalı açar | **karşılandı** — CCC-53: DL-2 dalının kendisi `feature/scp/mod-0191-dl2-activation-migration` @ `50f3a9c20`, worktree `C:/Users/Ali/erp-vnext-wt-0191-dl2` (LF, temiz) |
 | K-5 | Ortam: WP-MOD0191-DL1-TEST-GAPS T-6 ile aynı (ayrık LF worktree; `DITEN_TEST_MONGOD`; 27017–27021 yok; aynı anda tek test koşusu; ana checkout'ta derleme yok) | koşulur |
 | K-6 | Dilim başı taban koşusu (§4.3) | koşulur |
 
