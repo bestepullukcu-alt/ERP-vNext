@@ -1,8 +1,11 @@
 using Diten.InventoryService.Application.Common.Models;
+using Diten.InventoryService.Application.Features.Barcode;
+using Diten.InventoryService.Application.Features.Barcode.Ports;
 using Diten.InventoryService.Application.Features.PutawayTasks.Commands;
 using Diten.InventoryService.Application.Features.PutawayTasks.Services;
 using Diten.InventoryService.Application.Features.Warehouse;
 using Diten.InventoryService.Application.Features.Warehouse.Services;
+using Diten.InventoryService.Domain.Barcode.Enums;
 using Diten.InventoryService.Domain.Rules;
 using Diten.InventoryService.Domain.Warehouse.Entities;
 using Diten.InventoryService.Domain.Warehouse.Enums;
@@ -19,14 +22,23 @@ namespace Diten.InventoryService.Application.Features.PutawayTasks.Handlers.Comm
 /// bucket still AVAILABLE, the serial bucket — and the ledger lookup of the unresolved Refused siblings (row 20). (2) transaction 1: the Pending
 /// confirmation with its posting key, dates (once), serials and flight lock + <c>ConfirmationRecorded</c> (the key event). (3) the posting
 /// under the time limit. (4) the result write with the one rule (A)–(E).
+/// <para>MOD-0182 DL-3 (X-2, CCC-33 / CCC-79): the scan-session gate runs before the reason rule — a scan-required warehouse or a
+/// <c>scan-session:</c> scanRef → 422 <c>BARCODE_SESSION_REQUIRED</c> / <c>_INVALID</c> / <c>_CONSUMED</c>, nothing written; a valid session is
+/// bound in transaction 1 (the engine's port). A bin step overridden by a supervisor makes the server write the deviation reason (the client's
+/// is ignored). Setting off and no prefix → as before.</para>
 /// </summary>
 public sealed class ConfirmPutawayTaskHandler : PutawayCommandHandler, IRequestHandler<ConfirmPutawayTaskCommand, Response<WarehouseTaskDto>>
 {
     private readonly PutawayChecks _checks;
+    private readonly IScanSessionGate _scanGate;
 
     public ConfirmPutawayTaskHandler(IWarehouseTaskRepository repository, PutawayTaskReads reads, PutawayTaskSupport support, PutawayPostingEngine engine,
-        PutawayChecks checks)
-        : base(repository, reads, support, engine) => _checks = checks;
+        PutawayChecks checks, IScanSessionGate scanGate)
+        : base(repository, reads, support, engine)
+    {
+        _checks = checks;
+        _scanGate = scanGate;
+    }
 
     public async Task<Response<WarehouseTaskDto>> Handle(ConfirmPutawayTaskCommand request, CancellationToken ct)
     {
@@ -60,6 +72,12 @@ public sealed class ConfirmPutawayTaskHandler : PutawayCommandHandler, IRequestH
             return PutawayTaskSupport.Fail<WarehouseTaskDto>(WarehouseErrorCodes.QuantityExceedsRemaining, "The quantity exceeds the remaining quantity of the task.", 422,
                 Details(task, null, ("remainingQuantity", PutawayTaskSupport.Q(remaining))));
         }
+
+        // MOD-0182 DL-3: the scan-session gate — its 422 (bin equality among them) precedes 400 REASON_REQUIRED
+        var scan = await _scanGate.CheckAsync(new ScanGateRequest(task.WarehouseId, scanRef,
+            new ScanSessionTarget(ScanSessionTargetKind.PutawayConfirmation, task.Id, null, input.ToLocationId), Support.UserId), ct);
+        if (scan.IsRefused) return PutawayTaskSupport.Fail<WarehouseTaskDto>(scan.ErrorCode!, scan.Message!, ScanGateDecision.RefusalStatus, Details(task));
+        if (scan.ServerDeviationReason is { } serverReason) deviation = serverReason;
 
         if (task.ToLocationId is { } plannedTarget && plannedTarget != input.ToLocationId && !PutawayTaskRules.IsReason(deviation))
         {
@@ -118,7 +136,22 @@ public sealed class ConfirmPutawayTaskHandler : PutawayCommandHandler, IRequestH
             ["serialIds"] = PutawayTaskSupport.Json(confirmation.SerialIds), ["deviationReason"] = deviation, ["channel"] = input.Channel.ToString()
         }, request.IdempotencyKey, WarehouseContract.OpConfirmPutawayTask, fingerprint);
 
-        var (written, twin) = await SaveKeyedAsync(copy, task.Version, [recorded], WarehouseContract.OpConfirmPutawayTask, request.IdempotencyKey, fingerprint, ct);
+        if (scan.Claim is { } claim) _scanGate.Hold(claim);
+        (bool Written, Response<WarehouseTaskDto>? Replay) saved;
+        try
+        {
+            saved = await SaveKeyedAsync(copy, task.Version, [recorded], WarehouseContract.OpConfirmPutawayTask, request.IdempotencyKey, fingerprint, ct);
+        }
+        catch (ScanSessionConsumedException consumed)
+        {
+            return PutawayTaskSupport.Fail<WarehouseTaskDto>(BarcodeErrorCodes.SessionConsumed, consumed.Message, ScanGateDecision.RefusalStatus, Details(task));
+        }
+        finally
+        {
+            _scanGate.TakeHeld(); // never carried to a later write of this request
+        }
+
+        var (written, twin) = saved;
         if (!written)
         {
             if (twin is not null) return twin;

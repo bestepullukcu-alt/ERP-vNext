@@ -77,16 +77,16 @@ public sealed class PutawayPostingEngine
     private readonly IWarehouseMovementPoster _poster;
     private readonly IPostingKeyLookup _lookup;
     private readonly PutawayTaskSupport _support;
-    private readonly TimeProvider _clock; private readonly IPickTaskCompletion? _pickCompletion; // DL-5: the pick task's outbound step
+    private readonly TimeProvider _clock; private readonly IPickTaskCompletion? _pickCompletion; private readonly global::Diten.InventoryService.Application.Features.Barcode.Ports.IScanSessionGate? _scanGate; // DL-5: the pick task's outbound step; MOD-0182 DL-3 (X-2): the scan-session binding
 
     public PutawayPostingEngine(IWarehouseTaskRepository tasks, IWarehouseMovementPoster poster, IPostingKeyLookup lookup, PutawayTaskSupport support,
-        TimeProvider clock, IPickTaskCompletion? pickCompletion = null)
+        TimeProvider clock, IPickTaskCompletion? pickCompletion = null, global::Diten.InventoryService.Application.Features.Barcode.Ports.IScanSessionGate? scanGate = null)
     {
         _tasks = tasks;
         _poster = poster;
         _lookup = lookup;
         _support = support;
-        _clock = clock; _pickCompletion = pickCompletion;
+        _clock = clock; _pickCompletion = pickCompletion; _scanGate = scanGate;
     }
 
     /// <summary>Times are stored to the second, so the stored value IS the value sent (the ledger fingerprint covers the dates, F-2).</summary>
@@ -368,10 +368,13 @@ public sealed class PutawayPostingEngine
     {
         copy.Version = expectedVersion + 1;
         copy.UpdatedAt = now;
+        // MOD-0182 DL-3 (X-2, CCC-33): the confirmation's scan session parked by its handler is bound in THIS transaction (no claim = as before)
+        var scanClaim = _scanGate?.TakeHeld();
         var outcome = await _tasks.InTransactionAsync(async (session, tx) =>
         {
             if (!await session.ReplaceTaskAsync(copy, expectedVersion, tx)) return WarehouseWriteOutcome.None;
             await session.InsertEventsAsync(events, tx);
+            if (scanClaim is not null) await _scanGate!.ConsumeAsync(session, scanClaim, tx);
             // DL-5 (§8.18 / §8.19): a pick task that is terminal now moves its outbound in THIS transaction (Picked when every task is terminal
             // and something was picked; otherwise the outbound is only touched, so two concurrent last writes conflict instead of skewing)
             if (copy.Kind == WarehouseTaskKind.Pick && PutawayTaskRules.IsTerminal(copy.Status) && copy.OutboundId is { } outboundId && _pickCompletion is not null)

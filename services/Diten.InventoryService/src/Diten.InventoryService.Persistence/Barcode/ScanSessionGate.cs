@@ -25,8 +25,7 @@ public sealed class ScanSessionGate : IScanSessionGate
     private readonly IMongoCollection<ScanOverride> _overrides;
     private readonly IMongoCollection<ScanSessionBinding> _bindings;
     private readonly BarcodeSupport _support;
-    private readonly Guid _tenantId;
-    private readonly Guid _legalEntityId;
+    private readonly ITenantContext _tenant;
     private ScanSessionClaim? _held;
 
     public ScanSessionGate(IMongoDatabase database, ITenantContext tenant, BarcodeSupport support)
@@ -36,12 +35,11 @@ public sealed class ScanSessionGate : IScanSessionGate
         _overrides = database.GetCollection<ScanOverride>(BarcodeCollections.ScanOverrides);
         _bindings = database.GetCollection<ScanSessionBinding>(BarcodeCollections.SessionBindings);
         _support = support;
-        _tenantId = tenant.TenantId;
-        _legalEntityId = tenant.LegalEntityId;
+        _tenant = tenant; // read at use: the MOD-0178 engine (and so this gate) is also built in scopes that never confirm (the reconciler)
     }
 
     private FilterDefinition<T> Company<T>() where T : EntityBase
-        => Builders<T>.Filter.Eq(x => x.TenantId, _tenantId) & Builders<T>.Filter.Eq(x => x.LegalEntityId, _legalEntityId)
+        => Builders<T>.Filter.Eq(x => x.TenantId, _tenant.TenantId) & Builders<T>.Filter.Eq(x => x.LegalEntityId, _tenant.LegalEntityId)
            & Builders<T>.Filter.Eq(x => x.IsDeleted, false);
 
     public async Task<ScanGateDecision> CheckAsync(ScanGateRequest request, CancellationToken cancellationToken = default)
@@ -96,8 +94,8 @@ public sealed class ScanSessionGate : IScanSessionGate
         var binding = new ScanSessionBinding
         {
             Id = Guid.NewGuid(),
-            TenantId = _tenantId,
-            LegalEntityId = _legalEntityId,
+            TenantId = _tenant.TenantId,
+            LegalEntityId = _tenant.LegalEntityId,
             CreatedAt = _support.Now(),
             SessionId = claim.SessionId,
             Module = claim.Target.Kind is ScanSessionTargetKind.CountEntry or ScanSessionTargetKind.CountFoundLine ? "MOD-0181" : "MOD-0178",
@@ -116,7 +114,7 @@ public sealed class ScanSessionGate : IScanSessionGate
         catch (MongoWriteException ex) when (ex.WriteError?.Category == ServerErrorCategory.DuplicateKey
                                              && ex.WriteError.Message.Contains(BarcodeIndexConfiguration.SessionBindingIndex, StringComparison.Ordinal))
         {
-            throw new ScanSessionConsumedException("The scan session is already bound to a confirmation.", ex);
+            throw new ScanSessionConsumedException(_support.Text(BarcodeText.ErrorKey(BarcodeErrorCodes.SessionConsumed)), ex);
         }
     }
 
@@ -142,27 +140,38 @@ internal static class CallerTransaction
     public static IClientSessionHandle HandleOf(object callerSession)
     {
         ArgumentNullException.ThrowIfNull(callerSession);
-        var handle = Find(callerSession, 0, new HashSet<object>(ReferenceEqualityComparer.Instance));
+        var handle = Find(callerSession);
         if (handle is not { IsInTransaction: true })
             throw new InvalidOperationException($"The caller's write session ({callerSession.GetType().Name}) carries no Mongo transaction; the scan-session binding is not written.");
         return handle;
     }
 
-    private static IClientSessionHandle? Find(object value, int depth, HashSet<object> seen)
+    /// <summary>Breadth-first over instance fields (nearest handle wins), at most <see cref="MaxDepth"/> objects deep.</summary>
+    private static IClientSessionHandle? Find(object root)
     {
-        if (value is IClientSessionHandle direct) return direct;
-        if (depth >= MaxDepth || !seen.Add(value)) return null;
-        for (var type = value.GetType(); type is not null && type != typeof(object); type = type.BaseType)
+        var seen = new HashSet<object>(ReferenceEqualityComparer.Instance) { root };
+        var level = new List<object> { root };
+        for (var depth = 0; depth <= MaxDepth && level.Count > 0; depth++)
         {
-            foreach (var field in type.GetFields(BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.DeclaredOnly))
+            var next = new List<object>();
+            foreach (var value in level)
             {
-                if (field.FieldType.IsValueType || field.FieldType == typeof(string)) continue;
-                if (field.GetValue(value) is not { } inner) continue;
-                if (inner is IClientSessionHandle handle) return handle;
-                // only the caller's own session objects are walked (a repository, a client or a collection never holds the transaction)
-                if (inner is IMongoClient or IMongoDatabase || inner.GetType().IsGenericType) continue;
-                if (Find(inner, depth + 1, seen) is { } nested) return nested;
+                if (value is IClientSessionHandle direct) return direct;
+                for (var type = value.GetType(); type is not null && type != typeof(object); type = type.BaseType)
+                {
+                    foreach (var field in type.GetFields(BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.DeclaredOnly))
+                    {
+                        if (field.FieldType.IsValueType || field.FieldType == typeof(string)) continue;
+                        if (field.GetValue(value) is not { } inner) continue;
+                        if (inner is IClientSessionHandle handle) return handle;
+                        // a client, a database, a collection or a delegate never carries the caller's transaction
+                        if (inner is IMongoClient or IMongoDatabase or Delegate || inner.GetType().IsGenericType || !seen.Add(inner)) continue;
+                        next.Add(inner);
+                    }
+                }
             }
+
+            level = next;
         }
 
         return null;
