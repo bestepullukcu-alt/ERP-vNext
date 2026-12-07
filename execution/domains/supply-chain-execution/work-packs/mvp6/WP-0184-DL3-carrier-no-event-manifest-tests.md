@@ -1,7 +1,7 @@
 # WP-0184-DL3 — MOD-0184 Carrier Management DL-3: taşıyıcı için olay üretilmediğinin ölçümü + manifest testleri M-01…M-08 (yalnız test)
 
 Tarih: 2026-12-04 · Veren: CT (MVP-6 CT / merkez, Beste adına) · Sahip: **Beste** · Yürüten: geliştirici oturumu (MVP-6)
-Durum: **taslak — kod sırası MOD-0186 DL-6'dan sonra (SS-8)**. §0 kapıları açık; HAZIR'a yalnız CT çevirir.
+Durum: **hazır (ready) — 2026-12-07 CT ölçümü, `origin/main` @ `fa6b5d517`:** K-1 paket LF sha `a0e1362a…de77`, `approvals.tsv` satır 150 `approve` (tek satır); K-2 MOD-0186 DL-6 KABUL (`ct-kabul-01.md` + canlı tur `ct-canli-tur-01.md` RC-8; S-1 → Beste 2026-12-04: DL-3 sıradaki kod işi); K-3 dal `feature/sce/mod-0184-dl3-carrier-tests`, taban `fa6b5d517`, `merge-base --is-ancestor 9ecce653c` çıkış 0 (S-2 kesinleşti); K-4 beş dosyanın LF sha256'sı tablodakiyle aynı. Ek A (BBB-3) bu dilimin kapsamındadır.
 
 - Modül: **MOD-0184 — Carrier Management**, servis `Diten.SupplyChainService` (5066, AGENTS.md §3), kiracı modülü. Gateway 5000 ve
   `ocelot.json` bu WP'nin kapsamında **değildir** (yeni uç yok).
