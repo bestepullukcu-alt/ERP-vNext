@@ -84,13 +84,23 @@ Bu belge kod, commit, push, PR ya da dağıtım izni değildir.
 4. Bu dilimde mevcut 30 dizin (B-4) **elle silinmez**; düzeltmeden sonra ilk Read koşusu süpürmeyi yapar ve rapora önce/sonra dizin sayısı +
    boyut yazılır. (Elle temizlik istenirse ayrı, açık onaylı adım — kalıcı silme.)
 
+### İş (c) — F-1: istek başlığı sınırı (canlı tur 01, CCC-62)
+
+Kaynak: `docs/records/audits/2026-12/mvp4-mod0191-dl2-01/ct-canli-tur-01.md` §3. `S Api/Program.cs` Kestrel başlık sınırını yükseltmiyor
+(varsayılan 32 KB); gerçek hesapların jetonları 34–47 KB → her istek 431 (Gateway üzerinden ve doğrudan 5069, ölçüldü).
+
+1. `S Api/Program.cs`: `var builder = WebApplication.CreateBuilder(args);` satırından sonra filo deseni — `builder.WebHost.ConfigureKestrel(options => options.Limits.MaxRequestHeadersTotalSize = 64 * 1024);` (emsal: Inventory `Program.cs:28-31`, MDM `Program.cs:82-85`, Gateway `Program.cs:49`). Başka satır değişmez.
+2. Yeni test `R RequestHeaderLimitTests.cs`: gerçek `Program` host'u (Kestrel, `TestServer` değil — `TestServer` başlık sınırını uygulamaz), ≥ 40 KB `Authorization` başlıklı `GET /health` → 200 (431 değil); 70 KB → 431 (sınırın 64 KB olduğunun kanıtı).
+3. Sabotaj SM-S6: satır kaldırılır → test (40 KB kolu) kırmızı.
+
 ### 2.1 İzinli dosyalar
 
 - `S Persistence/MongoPolicyMutationStore.cs` (yalnız kurucu + `:107`).
 - `R PolicyMutationMongoTests.cs` (yalnız `OwnedMongoConnection` sınıfı ve aynı dosyaya eklenen silme yardımcısı; `:240-320` bölgesi).
 - Yeni: `R PolicyMutationClockTests.cs`, `R OwnedMongoDirectoryCleanupTests.cs`.
+- İş (c): `S Api/Program.cs` (yalnız tek `ConfigureKestrel` satırı), yeni `R RequestHeaderLimitTests.cs`.
 
-**Değişmez (bağlayıcı):** `S Api/Program.cs`; `S Persistence/ManualQuantityMongoStore.cs`; diğer `src/**`; var olan test dosyalarının geri kalanı
+**Değişmez (bağlayıcı):** `S Api/Program.cs` (iş (c)'nin tek satırı dışında); `S Persistence/ManualQuantityMongoStore.cs`; diğer `src/**`; var olan test dosyalarının geri kalanı
 (`PolicyMutationMongoTests.Context()` dahil); `contracts/drafts/**`; `tests/architecture/**` (denetim defteri — bu iş yeni komut/yetki eklemez);
 `frontend/**`, `gateway/**`, `.antigravity/**`, PlanningService, Building.Blocks.
 
@@ -103,6 +113,7 @@ Bu belge kod, commit, push, PR ya da dağıtım izni değildir.
 | SM-S3 | `OwnedMongoDirectories.DeleteWithRetry` (test altyapısı — ölçülen davranış budur) | tek deneme (`attempts = 1`) | `OwnedMongoDirectoryCleanupTests` (d) |
 | SM-S4 | `OwnedMongoDirectories.Sweep` | önek denetimi kaldırılır | `OwnedMongoDirectoryCleanupTests` (c) |
 | SM-S5 | `OwnedMongoDirectories.Sweep` | yaş eşiği kaldırılır | `OwnedMongoDirectoryCleanupTests` (b) |
+| SM-S6 | `S Api/Program.cs` (üretim) | `ConfigureKestrel` satırı kaldırılır | `RequestHeaderLimitTests` (40 KB kolu) |
 
 Not: SM-S3…S5 test altyapısındadır, çünkü (b) işinin "üretim kodu" test yardımcısının kendisidir; "testin kendi kopyasını bozmak" değildir —
 sabotaj, yeni testin ölçtüğü **çağrılan** yardımcıya yapılır, testin içine değil (Çekirdek 10).
