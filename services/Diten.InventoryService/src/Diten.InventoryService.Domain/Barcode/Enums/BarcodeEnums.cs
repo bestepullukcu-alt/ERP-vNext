@@ -138,3 +138,12 @@ public enum LabelSourceScope
     Single,
     Below
 }
+
+/// <summary>DL-3 (pack §4.5): the confirmation a scan session is bound to. Packing is not one (the MOD-0178 package endpoints take no scanRef).</summary>
+public enum ScanSessionTargetKind
+{
+    PutawayConfirmation,
+    PickConfirmation,
+    CountEntry,
+    CountFoundLine
+}
