@@ -35,6 +35,10 @@ CT ölçümü 2026-12-07; `origin/main` @ `fa6b5d517`; DL-2 dalı `feature/scp/m
    (`8c3717457` üretim, `4eb67cd8d` test), CT kabulü **ayrı bir oturumda sürüyor** — **açık**. Gerekçe: bu iş DL-2'nin değiştirdiği dosyaların
    (`S Persistence/ManualQuantityMongoStore.cs` +623/−87, `R ManualQuantityMongoTests.cs`, `R PolicyMutationMongoTests.cs`, `R WriteHttpTests.cs`,
    `R ManualQuantityHttpTests.cs`) davranışını ölçer; kabul edilmemiş bir tabana test yazılmaz.
+   **Ölçüm 2026-12-07 (bu WP yazılırken):** DL-2 dalında CT kabul kaydı commit'i görüldü — `50f3a9c20` (2026-12-07 10:05,
+   `docs/records/audits/2026-12/mod-0191-dl2/ct-kabul-01.md`, **KABUL — KOŞULLU**; Calculation 34/0, PolicyState 18/0, Read 88/0, atlanan 0;
+   mimari 232/0; koşullar: canlı tur ölçülemez, WP-MOD0191-DL2 §1 kabul kapıları). Kayıt bu CT zincirinde değil, yalnız DL-2 dalında. CT kapıyı,
+   kaydı teyit edip tabanı (S-1, S-3) yazarak kapatır; o zamana dek T-3 **açık** sayılır.
 4. **T-4 — Dal tabanı (S-1).** Seçilen tabandan CT dalı açar; geliştirici dal açmaz. **Açık.**
 5. **T-5 — AC-S11 tüketici yarısı (S-2, XMC-001).** Seçenek (b) seçilirse MOD-0189'un test klasörüne tek yeni dosya için onay. **Açık.**
    (a) seçilirse kapanmış sayılır.
@@ -137,7 +141,7 @@ Satır numaraları DL-2 ucu `4eb67cd8d`'dendir; seçilen tabanda **yeniden ölç
 ### 4.3 Ölçüm komutları (filtresiz; en fazla 2 tam koşu: başta + sonda)
 
 - `dotnet test services/Diten.SafetyStockService/tests/Diten.SafetyStockService.Calculation.Tests`, `…PolicyState.Tests`, `…Read.Tests`
-  (`--logger trx`; çıktı dosyaya, boruya verilmez). CT'nin DL-1 tabanı: 34 / 18 / 46 (`9ecce653c`); DL-2 ucundaki sayılar başta yeniden ölçülür.
+  (`--logger trx`; çıktı dosyaya, boruya verilmez). CT'nin DL-1 tabanı: 34 / 18 / 46 (`9ecce653c`); DL-2 CT kabulü `4eb67cd8d`'de 34 / 18 / 88, atlanan 0 (`50f3a9c20` kaydı) — başta yeniden ölçülür.
 - S-2 (b) ise ayrıca `dotnet test services/Diten.PlanningService/tests/Diten.PlanningService.Cycles.Tests` başta ve sonda (yalnız yeni dosya eklendiği
   için öteki sayılar aynı kalmalı; `MOD0188_TEST_MONGO_URI` tarifi WP-MOD0188-DL3 §0 K-6).
 - Kapsam kanıtı: `git diff --name-only <taban>..<son>`; `git diff --stat <taban>..<son> -- services/Diten.SafetyStockService/src` **boş**.
