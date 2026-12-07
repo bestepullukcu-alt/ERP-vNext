@@ -51,6 +51,7 @@
 | `commercial.pre-orders.approve`, `commercial.pre-orders.record-depot-response`, `commercial.pre-orders.retry-transmission`, `commercial.pre-orders.export` | Onaylayıcı ve operasyon işleri |
 | `crm.visit-evidence-policy.manage` | Kanıt politikası kiracı ayarıdır |
 | `crm.knowledge.manage` | İçerik yazma |
+| `crm.knowledge.path.read`, `crm.knowledge.path.manage`, `crm.knowledge.path.publish` | Lansmanı yapılmamış, ileride geçerli olacak yayımlanmış içeriği açar (MLR inceleyicisi ve yol yazarı rolü; MOD-0162-FU06 K-FU06-19) |
 | `crm.visit-performance.read-team` | Henüz yok (P-1 ile gelecek); yalnız ekip yöneticisine verilecek |
 
 ## 3. Canlı test kullanıcısı (A20-8)
