@@ -193,7 +193,16 @@ record under `docs/records/decisions/`, as for 3.3.0…3.7.0), `services/Diten.S
 (one new constant, §28.4), `services/Diten.SupplyChainService/src/Diten.SupplyChainService.Api/ModuleRegistration/ShipmentTrackingPodManifestProvider.cs`
 and its test `services/Diten.SupplyChainService/tests/Diten.SupplyChainService.Tests/Shipments/ShipmentTrackingPodManifestProviderTests.cs`
 (one action, §22), and `services/Diten.SupplyChainService/tests/Diten.SupplyChainService.Tests/CentralAudit/CentralAuditDeclarationTests.cs`
-(the declared-command count rises by one, §25.11). 3.10.0 adds no error code (§28.3), so `ContractErrorCodes` and its parity test
+(the declared-command count rises by one, §25.11). **CT-APR-02 fix (r13):** the CA-R10 reads add, by name and only these: the
+reader interface `services/Diten.SupplyChainService/src/Diten.SupplyChainService.Application/Features/Shipments/IShipmentCarrierReferenceReader.cs`
+and class `services/Diten.SupplyChainService/src/Diten.SupplyChainService.Infrastructure/Features/Shipments/ShipmentCarrierReferenceReader.cs`
+(both inside the `Features/Shipments/**` paths above; the `ILoadReferenceReader` / `LoadReferenceReader` pair is the pattern),
+**one line** in `services/Diten.SupplyChainService/src/Diten.SupplyChainService.Api/Program.cs` —
+`builder.Services.AddHttpClient<IShipmentCarrierReferenceReader, ShipmentCarrierReferenceReader>(client => client.Timeout = TimeSpan.FromSeconds(5));`,
+as `Program.cs:85` registers `LoadReferenceReader` and `:99`, `:101` the Returns and Claims readers — and **one key** in
+`services/Diten.SupplyChainService/src/Diten.SupplyChainService.Api/appsettings.Development.json`: `"Shipments": { "ReferenceBaseUrl": "http://127.0.0.1:5066/" }`,
+the value of the `Loads`, `Returns` and `Claims` sections there (`appsettings.Development.json:3`, `:6`, `:15`; §28.2 CA-R10). No
+other `Program.cs`, `.csproj` or appsettings change. 3.10.0 adds no error code (§28.3), so `ContractErrorCodes` and its parity test
 are not touched. The Web files are already in the paths above (`SupplyChainShipmentsController.cs`, `Views/SupplyChain/Shipments/**`,
 `ShipmentViewModels.cs`, `wwwroot/assets/js/SupplyChain/Shipments/**`, the 7 `ShipmentsIndex.*.resx` and the Shipment Web tests).
 Not in DL-10's paths: `ocelot.json` (integration-agent lane, §15), every MOD-0184, MOD-0185 and MOD-0187 file (§28.9), and
@@ -563,7 +572,7 @@ DL-10 code does not touch `ocelot.json`. The Carriers and Loads read routes the 
   named behaviour and does **not** move on a retry, and one test asserting a p95 is reported for O-2. A test that
   only asserts the counter exists does not satisfy this (SOP §24.2 vacuity rule — see Q247 for a worked example of
   a test in this module that asserted nothing and still counted as green).
-- r13 (DL-10): the carrier assignment tests and sabotage of §28.7 (CA-1…CA-17); every row turns red when the production
+- r13 (DL-10): the carrier assignment tests and sabotage of §28.7 (CA-1…CA-24); every row turns red when the production
   rule it names is sabotaged, and is restored byte-equal afterwards.
 
 ## 18. Ready-for-dev Checklist
@@ -629,7 +638,7 @@ Approved: `docs/records/decisions/2026-09/mvp6-self-registration-patches-signoff
 
 **Authority:** `docs/records/decisions/2026-09/mvp6-self-registration-design-owner-decision-01.md` (D1–D5 = A; pack preparation only). **Design:** [`mvp6-self-registration-prep-01`](../../../../docs/roadmap/plans/mvp6-self-registration-prep-01/MANIFESTS.md) (MANIFESTS.md, NAV-L10N-KEYS.tsv, TEST-PLAN.md).
 **Foundation:** DCP-009 §21 (interface, hosted service, options, `PlatformRegistration` settings via the existing `X-Internal-Api-Key`, project reference and `Program.cs` lines — single integration owner).
-This section specifies; it authorizes no code, `Program.cs`, `.csproj`, appsettings, `SharedResource`, Platform or gateway change, no new permission key or ID, and no commit, push or stash.
+This section specifies; it authorizes no code, `Program.cs`, `.csproj`, appsettings, `SharedResource`, Platform or gateway change, no new permission key or ID, and no commit, push or stash. (r13: for DL-10 only, the §28 DL-10 exception of Repo Scope names the one `Program.cs` line, the one `appsettings.Development.json` key and the new key `supplychain.shipments.assign` with its `ASSIGN_CARRIER` action; nothing else of this sentence changes.)
 
 ### Identity (D3 = A)
 
@@ -1684,8 +1693,9 @@ The name "D-16" is the process-gap plan item; it is unrelated to the D-16 decisi
 
 ### 28.1 Measurements (r13)
 
-Read on `origin/main` `971652cb7` unless marked "CT chain" (`.claude/worktrees/wms-ct-01`, HEAD `9b10faefa`; `origin/main` is not an
-ancestor of it, measured). Line numbers are those refs'.
+Read on `origin/main` `971652cb7` unless marked "CT chain" (`.claude/worktrees/wms-ct-01`, HEAD `95921da63`; first measured at
+`9b10faefa`, and `git diff 9b10faefa 95921da63` is empty for `services`, `frontend`, `gateway`, `docs/analysis` and
+`execution/approvals`; `origin/main` is not an ancestor of it, measured). Line numbers are those refs'.
 
 | Measurement | Source |
 |---|---|
@@ -1703,6 +1713,10 @@ ancestor of it, measured). Line numbers are those refs'.
 | Contract convention: `Unprocessable` = "Is kurali veya lifecycle gecisi gecersiz"; `Conflict` = "Idempotency veya tekillik cakismasi"; `INVALID_SHIPMENT_TRANSITION` is a 422 example | `shipment-bundle.openapi.yaml` components `Conflict`, `Unprocessable` (`:3841-3858`) |
 | Load pattern: carriers read as `api/shipment-bundle/carriers?status=Active`, missing → 404 `CARRIER_NOT_FOUND`; shipment status Draft / Planned else 422 `SHIPMENT_NOT_ELIGIBLE`; carrier differs → 422 `SHIPMENT_CARRIER_MISMATCH` | `…/Infrastructure/Features/Loads/LoadReferenceReader.cs:60-62`, `:69-70` |
 | Reads carry the caller's `Authorization`, `X-Tenant-Id`, `X-Legal-Entity-Id`; base address `Loads:ReferenceBaseUrl` | `LoadReferenceReader.cs:44`, `:47` |
+| In-service reference readers: `AddHttpClient<ILoadReferenceReader, LoadReferenceReader>` (5 s), Returns and Claims the same; their Development base URLs `Loads` / `Returns` / `Claims:ReferenceBaseUrl` = `http://127.0.0.1:5066/` (the service itself); cross-service `LegalEntity` / `Inventory` = `http://127.0.0.1:5000/` (Gateway); no `Shipments` section today | `…/Api/Program.cs:85`, `:99`, `:101`; `…/Api/appsettings.Development.json:3`, `:6`, `:9`, `:12`, `:15`; `appsettings.json` has none of these keys |
+| Shipment command with a remote call checks the receipt first, then visibility: `FindReceiptAsync` then `GetAsync` → 404 | `…/Application/Features/Shipments/Dispatch/ShipmentDispatchCoordinator.cs:29-32`; in-transaction the same order in `ShipmentRepository.cs:201-204` |
+| A conditional write that matches nothing → 503 `PERSISTENCE_UNAVAILABLE` (load precedent) | `LoadRepository.cs:63` |
+| Web Details error text: no entry for `DEPENDENCY_RESPONSE_INVALID`; a 502 falls to the generic validation text | `frontend/Diten.Web/wwwroot/assets/js/SupplyChain/Shipments/details.js:63-69` (both refs) |
 | Load membership: `load_assignments` unique on `ShipmentId`; released only when the load is Cancelled | `…/Persistence/Features/Loads/LoadSchema.cs:13`; `LoadRepository.cs:55`, `:61` |
 | Scope filter `TenantId`, `LegalEntityId`, `!IsDeleted`; invisible → 404 `SHIPMENT_NOT_FOUND` | `ShipmentRepository.cs:16`, `:78` |
 | Shipment state machine | `…/Domain/Features/Shipments/ShipmentLifecycle.cs:6-11`; `ShipmentStatus.cs:2` |
@@ -1710,7 +1724,7 @@ ancestor of it, measured). Line numbers are those refs'.
 | BL-501 operations `Create`, `Update`, `LifecycleTransition`; declared-command count 19 | `…/Application/Common/SupplyChainCentralAudit.cs:31-33`; `tests/…/CentralAudit/CentralAuditDeclarationTests.cs:25` |
 | Six permission constants, no `assign` | `…/Infrastructure/Authorization/ShipmentPermissions.cs:4-9` |
 | No `supplychain.*.assign` key anywhere | git grep, `origin/main` |
-| `assign` verb label exists: `perm-label.js:56`; `ActionVerb_Assign` in all 7 `RoleAssignmentsIndex.*.resx`; bound at `Views/Governance/RoleAssignments/_IndexL10n.cshtml:177` | `frontend/Diten.Web/…`, counted per language |
+| `assign` verb label exists: `frontend/Diten.Web/wwwroot/assets/js/Governance/RoleAssignments/perm-label.js:56`; `ActionVerb_Assign` in all 7 `RoleAssignmentsIndex.*.resx`; bound at `Views/Governance/RoleAssignments/_IndexL10n.cshtml:177` | `frontend/Diten.Web/…`, counted per language |
 | Gateway: shipment routes one by one, no assignment route; Carriers and Loads routes exist | `gateway/Diten.ApiGateway/ocelot.json:6533`, `:6550`, `:6566`, `:6582`; `:6598`, `:6631` |
 | Web Details: raw `CarrierId` / `LoadId` rows on `origin/main` (`Details.cshtml:27`, `details.js:183`); removed on the CT chain (DL-9) | both refs |
 | `ShipmentsIndex.*.resx`: 140 keys in each of 7 on `origin/main`; 137 on the CT chain | count of `<data name=` per file |
@@ -1727,16 +1741,33 @@ for MOD-0183 in strict (main) mode.
 |---|---|
 | CA-R1 | **One operation, one writer.** `assignShipmentCarrier` (`POST /api/shipment-bundle/shipments/{shipmentId}/carrier-assignment`) is the only writer of `Shipment.CarrierId`. Create, transition, POD, dispatch and intake never write it. MOD-0185 never writes a shipment (its rule is unchanged). |
 | CA-R2 | **No `loadId`.** The operation never writes `Shipment.LoadPlanId`; `loadId` keeps its value (null on every record today). Load membership has one source, MOD-0185's `load_assignments`. A stale shadow copy would make `LoadReferenceReader.cs:71` refuse re-planning with 409 after a load is cancelled. |
-| CA-R3 | **Three modes.** `Direct` — the caller picks a carrier (`carrierId` required). `FromLoad` — the service copies the carrier of the shipment's binding load (no `carrierId` in the body). `Clear` — sets the carrier to null (no `carrierId`). A body that breaks this → 400 `INVALID_REQUEST` with `details.field`. |
+| CA-R3 | **Three modes.** `Direct` — the caller picks a carrier (`carrierId` required). `FromLoad` — the service copies the carrier of the shipment's binding load (no `carrierId` in the body). `Clear` — sets the carrier to null (no `carrierId`). A body that breaks this → 400 `INVALID_REQUEST` with `details.field`. **No-change rule (CT-APR-02):** a request that would leave the carrier as it is — `Clear` on an empty carrier, `Direct` or `FromLoad` resolving to the current carrier — is refused with 422 `SHIPMENT_NOT_ELIGIBLE`, `details.reason: NO_CHANGE`, in Draft and Planned; nothing is written (no history entry, no audit record, no receipt). In the other statuses the CA-R6 reasons take precedence (STATUS_LOCKED, then CARRIER_ALREADY_SET), so in Dispatched with a carrier set, `Direct` to the same carrier answers `CARRIER_ALREADY_SET`; in Dispatched with no carrier, `Clear` answers `NO_CHANGE`. |
 | CA-R4 | **Carrier must be Active and in scope.** The service reads `queryCarriers?status=Active` for the caller's tenant and company and looks the id up in it (the `LoadReferenceReader.cs:60-62` pattern); absent → 404 `CARRIER_NOT_FOUND` (another company's, Suspended and Retired carriers alike; no existence leak). For `FromLoad` the copied carrier passes the same check. |
 | CA-R5 | **Binding load.** The binding load is the load whose `shipmentIds` holds the shipment and whose status is neither Cancelled nor Completed, found by reading `queryLoads` (all pages, if a later version pages it). If one exists, the resulting carrier must equal the load's `carrierId`, else 422 `SHIPMENT_CARRIER_MISMATCH`; `Clear` is refused the same way. `FromLoad` with no binding load → 404 `LOAD_NOT_FOUND`. More than one binding load → 502 `DEPENDENCY_RESPONSE_INVALID`, logged as an integrity fault. No load endpoint is added (XMC-001). |
-| CA-R6 | **State rule (Karar 3 → 3-B).** Draft, Planned: assign, change and clear allowed; note optional. Dispatched, InTransit, Exception: only a first assignment (`Direct` or `FromLoad` while the carrier is null), with a mandatory note; a change or `Clear` → 422 `SHIPMENT_NOT_ELIGIBLE`, `details.reason: CARRIER_ALREADY_SET`. Delivered, Closed, Cancelled: locked → 422 `SHIPMENT_NOT_ELIGIBLE`, `details.reason: STATUS_LOCKED`. The status and the current carrier are part of the write predicate (atomic, as transitions are, §13); a lost race re-reads and answers by this table. |
+| CA-R6 | **State rule (Karar 3 → 3-B).** Draft, Planned: assign, change and clear allowed; note optional. Dispatched, InTransit, Exception: only a first assignment (`Direct` or `FromLoad` while the carrier is null), with a mandatory note; a change or `Clear` → 422 `SHIPMENT_NOT_ELIGIBLE`, `details.reason: CARRIER_ALREADY_SET`. Delivered, Closed, Cancelled: locked → 422 `SHIPMENT_NOT_ELIGIBLE`, `details.reason: STATUS_LOCKED`. Reason precedence: `STATUS_LOCKED` → `CARRIER_ALREADY_SET` → `NO_CHANGE` (CA-R3). **Lost race (CT-APR-02):** the decision is re-applied inside the write transaction to the record read there (the `MutateAsync` pattern, `ShipmentRepository.cs:201-204`); if its status or carrier differs from what the earlier checks and reads were based on, nothing is written and the request is evaluated once more from step 3 of the check order below with fresh reads; a second difference answers 503 `PERSISTENCE_UNAVAILABLE` (`LoadRepository.cs:63` precedent), nothing written. |
 | CA-R7 | **Note.** Trimmed, max 1000 (`ShipmentNoteRules.cs:15`); required in Dispatched, InTransit, Exception (missing → 400 `INVALID_REQUEST`, `details.field: note`). It is stored on the history entry only, never on an event. |
 | CA-R8 | **Idempotency.** `Idempotency-Key` and a UUID `X-Correlation-Id` are required (§8, §12). Receipt operation `carrier-assignment`, keyed by (tenant, company, operation, key), fingerprint = shipment id + body. Same key and body → the first result with `idempotentReplay: true`, no second carrier write, history entry or audit record (R11-5 applies: the correlation is not compared). Same key, other body → 409 `IDEMPOTENCY_KEY_REUSED`. Only a 200 is stored as a receipt; a refusal is evaluated again on retry. |
 | CA-R9 | **Scope.** Tenant only from the JWT; company only from `X-Legal-Entity-Id` validated against MDM (§4); never from the body. Another tenant's, another company's or a deleted shipment → 404 `SHIPMENT_NOT_FOUND` **before** any Carriers or Loads read, so no read reveals a record. No delete exists; history entries are never removed. |
-| CA-R10 | **Reads.** Carriers and Loads are read over HTTP with the caller's `Authorization`, `X-Tenant-Id`, `X-Legal-Entity-Id` and correlation, as `LoadReferenceReader.cs:44-47` does (its base-address key is reused or a sibling key is added; fixed in DL-10). 5xx, 401 / 403, timeout or no connection → 503 `DEPENDENCY_UNAVAILABLE`; an unreadable or schema-breaking body → 502 `DEPENDENCY_RESPONSE_INVALID` (the `LoadReferenceReader.cs:51-55` mapping). Nothing is written on any read failure. |
+| CA-R10 | **Reads.** Carriers and Loads are read over HTTP with the caller's `Authorization`, `X-Tenant-Id`, `X-Legal-Entity-Id` and correlation, as `LoadReferenceReader.cs:44-47` does, by the new `ShipmentCarrierReferenceReader` (interface `IShipmentCarrierReferenceReader`), registered with `AddHttpClient` and a 5 s timeout like `Program.cs:85`. Base address: configuration key `Shipments:ReferenceBaseUrl` (the `{Feature}:ReferenceBaseUrl` pattern of `LoadReferenceReader.cs:44`); Development value `http://127.0.0.1:5066/`, as `Loads` / `Returns` / `Claims` (`appsettings.Development.json:3`, `:6`, `:15`). An absent or non-http(s) value → 503 `DEPENDENCY_UNAVAILABLE`, fail-closed (`LoadReferenceReader.cs:45`); `appsettings.json` carries none of these keys today, so a non-Development host needs the key set by its deployment (not set here). **AGENTS.md §3:** 5066 is the SupplyChain row of the port table (`AGENTS.md:80`); the "Web (5001) only through the Gateway (5000)" rule (`AGENTS.md:29`, `:89`) binds the frontend and is unchanged — the Web adapter still calls the Gateway (§28.5). Carriers and Loads are features of the same `Diten.SupplyChainService`, so the read stays in the service like the Loads, Returns and Claims readers; cross-service reads (LegalEntity, Inventory) go through 5000 (`appsettings.Development.json:9`, `:12`). No port is added. 5xx, 401 / 403, timeout or no connection → 503 `DEPENDENCY_UNAVAILABLE`; an unreadable or schema-breaking body → 502 `DEPENDENCY_RESPONSE_INVALID` (the `LoadReferenceReader.cs:51-55` mapping). Nothing is written on any read failure. |
 | CA-R11 | **No new event.** r13 publishes no event type and adds no outbox row for an assignment. The carrier reaches consumers through `getShipment` / `queryShipments` and the existing lifecycle payload (`ShipmentRepository.cs:238`) of the next transition. |
 | CA-R12 | **MOD-0187 unchanged.** A claim's carrier checkbox depends on the shipment's `carrierId` (`frontend/Diten.Web/wwwroot/assets/js/SupplyChain/Claims/index.js:565`); once DL-10 writes a carrier it opens with no MOD-0187 code change. CA-R6 keeps the claim equality of `ClaimLifecycle.cs:11` intact: after dispatch a set carrier never changes. |
+
+**Order of checks (CT-APR-02).** The order follows the closest precedent, a shipment command with a remote call
+(`ShipmentDispatchCoordinator.cs:29-32`: receipt, then visibility, then the remote step) behind the request pipeline (schema
+validation in `ValidationBehavior` before the handler). The first failing step answers; no later step runs.
+
+| Step | Check | Answer | Why here |
+|---|---|---|---|
+| 1 | Headers and body shape: `Idempotency-Key`, UUID `X-Correlation-Id`, `mode`, `carrierId` presence per mode, UUID format, `note` length, no extra property (CA-R3, CA-R7) | 400 `INVALID_REQUEST` (`details.field`) | static; the pipeline validator runs before any handler |
+| 2 | `supplychain.shipments.assign` | 403 `FORBIDDEN` | as the transition handler checks its key first |
+| 3 | Receipt for (tenant, company, `carrier-assignment`, key) | same fingerprint → stored 200 replayed; other fingerprint → 409 `IDEMPOTENCY_KEY_REUSED` | a replay costs no read (`ShipmentDispatchCoordinator.cs:29`, `ShipmentRepository.cs:201-202`) |
+| 4 | Shipment visible in scope | 404 `SHIPMENT_NOT_FOUND` | before any remote read (CA-R9) |
+| 5 | Note required for the current status (CA-R7) | 400 `INVALID_REQUEST`, `details.field: note` | needs the status read in step 4 |
+| 6 | State rule and no-change for `Direct` / `Clear` (CA-R6, CA-R3) | 422 `SHIPMENT_NOT_ELIGIBLE` (`STATUS_LOCKED`, `CARRIER_ALREADY_SET`, `NO_CHANGE`) | own record only; a locked shipment causes no remote read |
+| 7 | Carriers read; Loads read (CA-R4, CA-R5, CA-R10) | 404 `CARRIER_NOT_FOUND`; 404 `LOAD_NOT_FOUND` (`FromLoad`); 502 `DEPENDENCY_RESPONSE_INVALID` (bad body or two binding loads); 503 `DEPENDENCY_UNAVAILABLE` | remote reads only for a request that can still succeed |
+| 8 | `FromLoad` resolving to the current carrier (CA-R3) | 422 `SHIPMENT_NOT_ELIGIBLE`, `NO_CHANGE` | known only after the load read |
+| 9 | Binding-load consistency (CA-R5) | 422 `SHIPMENT_CARRIER_MISMATCH` | needs both reads |
+| 10 | Conditional write of carrier, history entry and receipt in one transaction (CA-R6 lost race) | 200 `ShipmentResponse`; second lost race 503 `PERSISTENCE_UNAVAILABLE` | atomicity (§28.6) |
 
 ### 28.3 Contract: SHIPMENT-BUNDLE 3.10.0 (no contract file is touched here)
 
@@ -1751,8 +1782,9 @@ before 3.9.0, a number change is a separate CT decision (MOD-0185 pack `:1157-11
    `additionalProperties: false`, `required: [mode]`: `mode` enum `Direct`, `FromLoad`, `Clear`; `carrierId` `[string, 'null']`,
    `format: uuid`; `note` `[string, 'null']`, `maxLength: 1000`. Responses: 200 `ShipmentResponse`; 400 `BadRequest`; 403
    `Forbidden`; 404 `NotFound` (`SHIPMENT_NOT_FOUND`, `CARRIER_NOT_FOUND`, `LOAD_NOT_FOUND`); 409 `Conflict` (`IDEMPOTENCY_KEY_REUSED`);
-   422 `Unprocessable` (`SHIPMENT_NOT_ELIGIBLE` with `details.reason` `CARRIER_ALREADY_SET` / `STATUS_LOCKED`,
-   `SHIPMENT_CARRIER_MISMATCH`); 502 / 503 dependency answers; 500. Description states CA-R1…CA-R8 in short.
+   422 `Unprocessable` (`SHIPMENT_NOT_ELIGIBLE` with `details.reason` `STATUS_LOCKED` / `CARRIER_ALREADY_SET` / `NO_CHANGE`,
+   `SHIPMENT_CARRIER_MISMATCH`); 502 / 503 dependency answers (503 also `PERSISTENCE_UNAVAILABLE`, CA-R6); 500. Description states CA-R1…CA-R8 and the order of
+   checks in short.
 2. **`ShipmentDetail.carrierAssignments`** (optional, read-only): array of `ShipmentCarrierAssignment` — `sequence` (integer),
    `previousCarrierId` / `carrierId` (`[string, 'null']`, uuid), `mode`, `sourceLoadId` (`[string, 'null']`, uuid; set only for
    `FromLoad`), `note` (`[string, 'null']`), `occurredAt` (date-time), `correlationId` (uuid). Absent or empty on records written
@@ -1790,19 +1822,26 @@ before 3.9.0, a number change is a separate CT decision (MOD-0185 pack `:1157-11
 - **List and create form do not change** (5-A; no list-row action, no carrier field on create).
 - **Web adapter** (`SupplyChainShipmentsController.cs`), all through the Gateway 5000, token and `X-Tenant-Id` /
   `X-Legal-Entity-Id` from the signed claims, never from the browser: one write route `POST api/{shipmentId:guid}/carrier-assignment`
-  with `[ValidateAntiForgeryToken]` and the permission check; one picker route `GET api/carriers` (Active carriers, search); the
+  with `[ValidateAntiForgeryToken]` and the permission check; one picker route `GET api/carriers` (Active carriers, search; the Web checks `supplychain.shipments.assign` and the Gateway
+  read needs `supplychain.carriers.read`, so the route answers 403 without either — CT-APR-02 note); the
   existing details read `GET api/{shipmentId:guid}` (`:197`) adds the carrier names and the load number. Route names are fixed by
   this list; no other route is added.
 - **Localization** (`ShipmentsIndex.{en,tr,fr,es,zh,ar,ru}.resx`, all 7 together; values are written in DL-10, not here; an empty
   value, an English placeholder in another language or a key echoing its own name fails; a missing language means the slice is not
-  done). New keys (23): `AssignCarrier`, `CarrierAssignmentMode`, `CarrierAssignmentModeDirect`, `CarrierAssignmentModeFromLoad`,
+  done). New keys (25): `AssignCarrier`, `CarrierAssignmentMode`, `CarrierAssignmentModeDirect`, `CarrierAssignmentModeFromLoad`,
   `CarrierAssignmentModeClear`, `CarrierPicker`, `CarrierAssignmentNoteRequired`, `Carrier`, `Load`, `NoCarrier`, `NoLoad`,
   `CarrierAssignmentHistory`, `CarrierAssignmentPrevious`, `CarrierAssignmentNew`, `CarrierAssignmentSourceLoad`,
   `CarrierAssignmentAt`, `CarrierReadMissing`, `LoadReadMissing`, `ErrCarrierNotFound`, `ErrLoadNotFound`,
-  `ErrShipmentCarrierMismatch`, `ErrCarrierAssignmentLocked`, `ErrCarrierAlreadySet`. Reused existing keys: `PickerSearching`,
+  `ErrShipmentCarrierMismatch`, `ErrCarrierAssignmentLocked`, `ErrCarrierAlreadySet`, `ErrDependencyResponseInvalid`,
+  `ErrCarrierAssignmentNoChange` (CT-APR-02: 24th key for the 502 `DEPENDENCY_RESPONSE_INVALID` text — today a 502 falls to the
+  generic validation text, `details.js:63-69`, and no existing key in the 140 / 137 means "the other module answered wrongly"; 25th
+  key for the `NO_CHANGE` reason that the same fix adds, CA-R3). Meanings that bind the values: `ErrCarrierNotFound` = "the carrier
+  was not found or is not active" (404 `CARRIER_NOT_FOUND` covers both, CA-R4); `ErrCarrierAssignmentLocked` = `STATUS_LOCKED`;
+  `ErrCarrierAlreadySet` = `CARRIER_ALREADY_SET`; `ErrCarrierAssignmentNoChange` = `NO_CHANGE` ("the carrier is already so; nothing
+  changed"). Reused existing keys: `PickerSearching`,
   `PickerNoResults`, `PickerUnavailable`, `NameUnavailable`, `Note`, `Cancel`, `Success`, `SupportReference`, `ErrInvalidRequest`,
   `ErrForbidden`, `ErrShipmentNotFound`, `ErrIdempotencyKeyReused`, `ErrDependencyUnavailable`. The key total after DL-10 is the
-  base it lands on plus 23 (measured in DL-10).
+  base it lands on plus 25 (measured in DL-10).
 
 ### 28.6 Audited Events and history
 
@@ -1824,7 +1863,7 @@ a guard without sabotage evidence is not a guard.
 | CA-1 | Two tenants × two companies: assigning on another tenant's, another company's or a deleted shipment → 404 `SHIPMENT_NOT_FOUND`; no Carriers / Loads read is issued; nothing written anywhere | Dropping the `LegalEntityId` (or `TenantId`) term of the assignment write filter turns it red |
 | CA-2 | Another company's carrier → 404 `CARRIER_NOT_FOUND`, nothing written | Accepting a `carrierId` not in the scoped Active list turns it red |
 | CA-3 | Suspended and Retired carriers → 404 `CARRIER_NOT_FOUND` | Dropping `status=Active` from the read turns it red |
-| CA-4 | Draft and Planned: `Direct`, change to another carrier, `Clear` and `FromLoad` succeed; `getShipment.carrierId` as expected; one history entry each, in order | — |
+| CA-4 | Draft and Planned: `Direct`, change to another carrier, `Clear` and `FromLoad` succeed; `getShipment.carrierId` as expected; one history entry each, in order | Skipping the history-entry write (carrier still written) turns it red (CT-APR-02) |
 | CA-5 | Dispatched, InTransit, Exception: empty carrier + note → 200; without note → 400 `details.field: note`; carrier set + `Direct` or `Clear` → 422 `SHIPMENT_NOT_ELIGIBLE` `CARRIER_ALREADY_SET`; nothing written on a refusal | Letting a set carrier change in Dispatched turns it red |
 | CA-6 | Delivered, Closed, Cancelled × 3 modes → 422 `SHIPMENT_NOT_ELIGIBLE` `STATUS_LOCKED`; the full 8 statuses × 3 modes matrix is asserted | Removing any status from the lock set turns it red |
 | CA-7 | Shipment in a Planned load with carrier A: `Direct` B → 422 `SHIPMENT_CARRIER_MISMATCH`; `Clear` → 422 `SHIPMENT_CARRIER_MISMATCH`; `Direct` A → 200; `FromLoad` → A; after the load is Cancelled, `Direct` B → 200 | Skipping the binding-load read turns it red |
@@ -1836,8 +1875,15 @@ a guard without sabotage evidence is not a guard.
 | CA-13 | Manifest: `ASSIGN_CARRIER` on `SHIPMENT_DETAILS` with `supplychain.shipments.assign`, Toolbar, not dangerous; M-02, M-03, M-05 green | Removing the action or the constant turns M-02 / M-05 red |
 | CA-14 | Carriers or Loads read 5xx / 401 / 403 / timeout → 503 `DEPENDENCY_UNAVAILABLE`; invalid body → 502 `DEPENDENCY_RESPONSE_INVALID`; nothing written | Swallowing a read failure as "no load" turns it red |
 | CA-15 | 3.10.0 applied exactly (`git apply` of the patch, `info.version` 3.10.0, all contract example tests and live-response contract tests green); `ContractErrorCodeParityTests` unchanged | Any other contract byte turns it red |
-| CA-16 | Web: the 23 keys present and non-empty in all 7 `ShipmentsIndex.*.resx` (key-set equality); no GUID in any visible text, `title` or tooltip of the Carrier, Load and history cells (CR-6); the picker has no UUID input; note `maxlength` 1000; antiforgery and permission checked on the POST | Deleting one key from one language, or rendering a `carrierId`, turns it red |
-| CA-17 | E4 (lane stack, real Gateway 5000 with the integration-agent route): assign on a Planned shipment, dispatch it, open a damage claim — the claim's carrier checkbox is enabled; recorded as a P-04 / P-05 process-test step; `git diff` shows no MOD-0187 file | — (E4 evidence) |
+| CA-16 | Web: the 25 keys present and non-empty in all 7 `ShipmentsIndex.*.resx` (key-set equality); no GUID in any visible text, `title` or tooltip of the Carrier, Load and history cells (CR-6); the picker has no UUID input; note `maxlength` 1000; antiforgery and permission checked on the POST | Deleting one key from one language, or rendering a `carrierId`, turns it red |
+| CA-17 | E4 (lane stack, real Gateway 5000 with the integration-agent route): assign on a Planned shipment, dispatch it, open a damage claim — the claim's carrier checkbox is enabled; recorded as a P-04 / P-05 process-test step; `git diff` shows no MOD-0187 file | none — E4 live evidence, not a guard; the rules it touches are guarded by CA-5, CA-7 and CA-12 (CT-APR-02) |
+| CA-18 | Body matrix (CA-R3, step 1): `mode` missing or unknown; `Direct` without `carrierId`; `FromLoad` or `Clear` with `carrierId`; non-UUID `carrierId`; an extra property → each 400 `INVALID_REQUEST` with the right `details.field`; no read, nothing written | Dropping the "`carrierId` absent for `Clear`" rule from the validator turns it red |
+| CA-19 | Note (CA-R7): `"  text  "` is stored as `"text"`; 1001 characters → 400 `details.field: note`; a whitespace-only note in Dispatched counts as missing → 400 | Removing the trim, or the 1000 limit, turns it red |
+| CA-20 | Two binding loads holding the shipment (CA-R5) → 502 `DEPENDENCY_RESPONSE_INVALID`, one integrity-fault log line, nothing written | Taking the first binding load turns it red |
+| CA-21 | Lost race (CA-R6): checks pass on Planned with carrier A, a dispatch commits before the write, the assignment to B is re-evaluated and answers 422 `CARRIER_ALREADY_SET`; a second difference in the re-evaluation → 503 `PERSISTENCE_UNAVAILABLE`; carrier stays A, no entry, no receipt | Dropping the status / carrier terms from the in-transaction re-check turns it red |
+| CA-22 | No event (CA-R11): after a successful assignment the outbox row count and the published-event list are unchanged; the next transition's lifecycle payload carries the new `carrierId` | Enqueueing a lifecycle event on assignment turns it red |
+| CA-23 | No-change rule (CA-R3): Draft — `Clear` on an empty carrier, `Direct` to the current carrier and `FromLoad` resolving to it → 422 `NO_CHANGE`, nothing written; Dispatched with a carrier set — `Direct` to the same carrier → 422 `CARRIER_ALREADY_SET`; Dispatched with none — `Clear` → 422 `NO_CHANGE` | Writing a history entry for an unchanged carrier turns it red |
+| CA-24 | Order of checks (§28.2 table): one request that fails steps 1 and 4 answers 400; 3 and 4 (replay of a request whose shipment was then hidden) answers as `ShipmentRepository.cs:75-78` (fingerprint, then visibility: 404); 4 and 7 answers 404 with no Carriers / Loads read issued; 6 and 7 answers 422 with no read issued | Moving the remote reads before step 6 turns it red |
 
 ### 28.8 Gates (DL-10 code does not start before all are met)
 
@@ -1868,17 +1914,19 @@ integration-agent lane; `_Layout.cshtml` and shared shell files; Governance view
 | OI-R13-5 | A dedicated event type (e.g. "ShipmentCarrierAssigned", draft S-4 second half): r13 publishes none (CA-R11, the draft's recommendation); a later revision if wanted. | TBD — Beste |
 | OI-R13-6 | Whether the assigning role gets `supplychain.carriers.read` and `supplychain.loads.read` (draft S-5); a module role template is an Auth change (XMC-001). | TBD — Beste |
 | OI-R13-7 | Who develops DL-10 — centre or the MVP-6 line (draft S-6). | TBD — Beste |
-| OI-R13-8 | Status code for a state breach: the CT brief for r13 said "409"; the owner-approved draft (§3 Karar 3, §4) and the contract convention (§28.1) give 422. r13 writes 422 `SHIPMENT_NOT_ELIGIBLE`; 409 stays only for `IDEMPOTENCY_KEY_REUSED`. Reviewer / CT to confirm. | TBD — CT / CT-APR-02 reviewer |
-| OI-R13-9 | Suspended / Retired carrier: the draft's acceptance list said 422; Karar 2 and the load pattern (`LoadReferenceReader.cs:60-62`) give 404 `CARRIER_NOT_FOUND`. r13 writes 404. Reviewer / CT to confirm. | TBD — CT / CT-APR-02 reviewer |
+| OI-R13-8 | Status code for a state breach: the CT brief for r13 said "409"; the owner-approved draft (§3 Karar 3, §4) and the contract convention (§28.1) give 422. r13 writes 422 `SHIPMENT_NOT_ELIGIBLE`; 409 stays only for `IDEMPOTENCY_KEY_REUSED`. **Çözüldü (CT-APR-02):** the reviewer confirmed 422. | closed — CT-APR-02 |
+| OI-R13-9 | Suspended / Retired carrier: the draft's acceptance list said 422; Karar 2 and the load pattern (`LoadReferenceReader.cs:60-62`) give 404 `CARRIER_NOT_FOUND`. r13 writes 404. **Çözüldü (CT-APR-02):** accepted — draft §3 Karar 2 governs; the §4 acceptance line contradicted §3. | closed — CT-APR-02 |
 | OI-R13-10 | Race with a concurrent `createLoadPlan`: no cross-aggregate lock (MOD-0185 pack `:309`, "Local transaction does not atomically freeze a remote Carrier or Shipment"); an assignment and a load creation may interleave. **[Inference]** residual risk; accept or ask for a guard. | TBD — CT / reviewer |
 | OI-R13-11 | MOD-0185 D185-03 says assignments are released on Cancelled, Completed and soft-delete (MOD-0185 pack `:300`); the code releases on Cancelled only (`LoadRepository.cs:61`). r13 treats Completed loads as non-binding by status. The gap is MOD-0185's (XMC-001); noted only. | MOD-0185 owner (Beste) |
 | OI-R13-12 | CCC-13 (claim lines) will need its own SHIPMENT-BUNDLE version; its order against 3.10.0 is a CT decision. | TBD — CT |
+| OI-R13-13 | Information for the owner (CT-APR-02 NOT-2): the Details history section does not show who made each assignment; the actor is recorded on the entry and in BL-501 but no user-name read surface is defined in r13 (§28.5). A later revision if wanted. | info — Beste |
 
 ### 28.11 Revision r13 — what changed and why
 
 | Revision | Date | Source | Status |
 |---|---|---|---|
 | r13 | 2026-12-07 | CCC-74 (`docs/records/decisions/2026-12/ct-owner-decisions-2026-12-07-01.md:84`, CT chain); `docs/records/decisions/2026-12/mod0183-d16-shipment-carrier-load-assignment-owner-decision-01-DRAFT.md` §3–§5 | draft — awaits CT-APR-02 review and CT-APR-01 row |
+| r13 — CT-APR-02 bulguları işlendi | 2026-12-07 | CT-APR-02 review of `460a9a61…` (pack commit `f97502687`): KOŞULLU; OI-R13-8 and OI-R13-9 closed; ÖNEMLİ-1 reader / `Program.cs` / `appsettings.Development.json` named (§5, §22, CA-R10); ÖNEMLİ-2 CA-18…CA-24, CA-4 sabotage, CA-17 note, order of checks, no-change rule; ÖNEMLİ-3 `ErrDependencyResponseInvalid`, `ErrCarrierAssignmentNoChange`, `ErrCarrierNotFound` meaning (25 keys); notes: picker permission, CT chain HEAD `95921da63`, `perm-label.js` full path, OI-R13-13 | draft — same revision; awaits CT-APR-02 re-check and CT-APR-01 row |
 
 | Place | r12 | r13 |
 |---|---|---|
@@ -1891,7 +1939,7 @@ integration-agent lane; `_Layout.cshtml` and shared shell files; Governance view
 | §12, §13 | — | `mode`, `carrierId`, `note` rules; r13 failure paths |
 | §14 Authorization | six keys | adds `supplychain.shipments.assign`, no segregation of duties |
 | §15 Gateway | — | r13 route by integration-agent |
-| §17 Test Expectations | — | CA-1…CA-17 with sabotage |
+| §17 Test Expectations | — | CA-1…CA-24 with sabotage |
 | §21 | assignment not implemented | the surface is §28 (DL-10) |
 | §22 Actions | three Details actions | adds `ASSIGN_CARRIER` |
 | §25.11 Audited Events | four commands | adds the carrier assignment command (`Update`, path b) |
@@ -1943,9 +1991,9 @@ is urgent (§26.6). DL-9 covers CR-6 and may land with DL-8 or after it. DL-8 an
 the two revisions do not collide. Not slices of this version: the §26.5 Returns, Claims and Loads revisions, the SHP record code.
 CT-APR-01 note for r11: "only DL-8, DL-9"; evidence levels are proposals.
 
-DL-10 (r13, D-16) covers CA-1…CA-17: the `assignShipmentCarrier` operation, SHIPMENT-BUNDLE 3.10.0 applied in the same change
+DL-10 (r13, D-16) covers CA-1…CA-24: the `assignShipmentCarrier` operation, SHIPMENT-BUNDLE 3.10.0 applied in the same change
 (Repo Scope, §28 DL-10 exception), the permission constant and manifest action, the Web Details offcanvas, adapter routes and the
-23 keys in all 7 languages, and the tests with their sabotage — one slice, UI in the same change. It starts only when the §28.8
+25 keys in all 7 languages, and the tests with their sabotage — one slice, UI in the same change. It starts only when the §28.8
 gates are met (r13 approved; SHIPMENT-BUNDLE 3.9.0 on the line; the 3.10.0 patch; the Gateway route note; CCC-70 queue). CA-17 is
 E4 evidence on the lane stack after the integration-agent route. DL-10 is independent of DL-5…DL-7 in behaviour **[inference]**, but
 its contract version is cut from 3.9.0, so it follows them on the contract line. If DL-9 has not landed, DL-10 removes the raw-id
