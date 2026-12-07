@@ -1,0 +1,79 @@
+  Determining projects to restore...
+/Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-fu07-dl1-r1/services/Diten.Platform/src/Diten.Platform.Application/Diten.Platform.Application.csproj : warning NU1903: 'AutoMapper' 15.1.3 paketinde önem derecesi yüksek olan bilinen bir https://github.com/advisories/GHSA-6vhm-j9h7-f9gh güvenlik açığı var [/Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-fu07-dl1-r1/services/Diten.MdmService/tests/Diten.MdmService.Application.Tests/Diten.MdmService.Application.Tests.csproj]
+/Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-fu07-dl1-r1/services/Diten.Platform/src/Diten.Platform.Application/Diten.Platform.Application.csproj : warning NU1903: 'AutoMapper' 15.1.3 paketinde önem derecesi yüksek olan bilinen bir https://github.com/advisories/GHSA-gpwp-5797-mjff güvenlik açığı var [/Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-fu07-dl1-r1/services/Diten.MdmService/tests/Diten.MdmService.Application.Tests/Diten.MdmService.Application.Tests.csproj]
+  All projects are up-to-date for restore.
+/Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-fu07-dl1-r1/services/Diten.Platform/src/Diten.Platform.Application/Diten.Platform.Application.csproj : warning NU1903: 'AutoMapper' 15.1.3 paketinde önem derecesi yüksek olan bilinen bir https://github.com/advisories/GHSA-6vhm-j9h7-f9gh güvenlik açığı var
+/Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-fu07-dl1-r1/services/Diten.Platform/src/Diten.Platform.Application/Diten.Platform.Application.csproj : warning NU1903: 'AutoMapper' 15.1.3 paketinde önem derecesi yüksek olan bilinen bir https://github.com/advisories/GHSA-gpwp-5797-mjff güvenlik açığı var
+  Diten.BuildingBlocks.BackgroundJobs -> /Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-fu07-dl1-r1/services/Diten.Building.Blocks/src/Diten.BuildingBlocks.BackgroundJobs/bin/Debug/net8.0/Diten.BuildingBlocks.BackgroundJobs.dll
+  Diten.BuildingBlocks.Email -> /Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-fu07-dl1-r1/services/Diten.Building.Blocks/src/Diten.BuildingBlocks.Email/bin/Debug/net8.0/Diten.BuildingBlocks.Email.dll
+  Diten.BuildingBlocks.ModuleRegistration.Abstractions -> /Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-fu07-dl1-r1/services/Diten.Building.Blocks/src/Diten.BuildingBlocks.ModuleRegistration.Abstractions/bin/Debug/net8.0/Diten.BuildingBlocks.ModuleRegistration.Abstractions.dll
+  Diten.BuildingBlocks.Eventing -> /Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-fu07-dl1-r1/services/Diten.Building.Blocks/src/Diten.BuildingBlocks.Eventing/bin/Debug/net8.0/Diten.BuildingBlocks.Eventing.dll
+  Diten.Platform.Common -> /Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-fu07-dl1-r1/services/Diten.Platform.Common/src/Diten.Platform.Common/bin/Debug/net8.0/Diten.Platform.Common.dll
+  Diten.BuildingBlocks.Security.Secrets -> /Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-fu07-dl1-r1/services/Diten.Building.Blocks/Diten.BuildingBlocks.Security.Secrets/bin/Debug/net8.0/Diten.BuildingBlocks.Security.Secrets.dll
+  Diten.BuildingBlocks.ListExport -> /Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-fu07-dl1-r1/services/Diten.Building.Blocks/src/Diten.BuildingBlocks.ListExport/bin/Debug/net8.0/Diten.BuildingBlocks.ListExport.dll
+  Diten.BuildingBlocks.InterfaceRegistry.Abstractions -> /Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-fu07-dl1-r1/services/Diten.Building.Blocks/src/Diten.BuildingBlocks.InterfaceRegistry.Abstractions/bin/Debug/net8.0/Diten.BuildingBlocks.InterfaceRegistry.Abstractions.dll
+  Diten.Platform.Contracts -> /Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-fu07-dl1-r1/services/Diten.Platform.Contracts/bin/Debug/net8.0/Diten.Platform.Contracts.dll
+  Diten.Platform.Domain -> /Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-fu07-dl1-r1/services/Diten.Platform/src/Diten.Platform.Domain/bin/Debug/net8.0/Diten.Platform.Domain.dll
+  Diten.MdmService.Domain -> /Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-fu07-dl1-r1/services/Diten.MdmService/src/Diten.MdmService.Domain/bin/Debug/net8.0/Diten.MdmService.Domain.dll
+  Diten.Platform.Application -> /Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-fu07-dl1-r1/services/Diten.Platform/src/Diten.Platform.Application/bin/Debug/net8.0/Diten.Platform.Application.dll
+/Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-fu07-dl1-r1/services/Diten.MdmService/src/Diten.MdmService.Application/Features/ProductMaster/Handlers/ProductMasterQueryHandler.cs(215,25): warning CS8620: 'IEnumerable<(int Bracket, ProductMasterRowKind Kind, string? CanonicalCode, ProductMasterStockableRow? Row, ProductMasterUnreadableRow? Skipped)>' türündeki bağımsız değişken, başvuru türlerinin null atanabilirlik farklılıkları nedeniyle 'IEnumerable<(int Bracket, ProductMasterRowKind Kind, string CanonicalCode, ProductMasterStockableRow? Row, ProductMasterUnreadableRow? Skipped)> Enumerable.Concat<(int Bracket, ProductMasterRowKind Kind, string CanonicalCode, ProductMasterStockableRow? Row, ProductMasterUnreadableRow? Skipped)>(IEnumerable<(int Bracket, ProductMasterRowKind Kind, string CanonicalCode, ProductMasterStockableRow? Row, ProductMasterUnreadableRow? Skipped)> first, IEnumerable<(int Bracket, ProductMasterRowKind Kind, string CanonicalCode, ProductMasterStockableRow? Row, ProductMasterUnreadableRow? Skipped)> second)' içinde 'IEnumerable<(int Bracket, ProductMasterRowKind Kind, string CanonicalCode, ProductMasterStockableRow? Row, ProductMasterUnreadableRow? Skipped)>' türündeki 'second' parametresi için kullanılamaz. [/Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-fu07-dl1-r1/services/Diten.MdmService/src/Diten.MdmService.Application/Diten.MdmService.Application.csproj]
+/Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-fu07-dl1-r1/services/Diten.MdmService/src/Diten.MdmService.Application/Features/ProductItemSkuMaster/Handlers/CommandHandlers/CreateFinishedGoodDraftHandler.cs(131,24): warning CS8603: Olası null başvuru dönüşü. [/Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-fu07-dl1-r1/services/Diten.MdmService/src/Diten.MdmService.Application/Diten.MdmService.Application.csproj]
+/Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-fu07-dl1-r1/services/Diten.MdmService/src/Diten.MdmService.Application/Features/ProductItemSkuMaster/Workflow/LskuIdentityWorkflowProcessor.cs(542,17): warning CS8604: 'Task<ProductIdentityWorkflowTransportResult<ProductIdentityWorkflowStartResult>> IProductIdentityWorkflowClient.StartAsync(Guid tenantId, ProductIdentityWorkflowStartRequest request, string delegatedUserToken, CancellationToken cancellationToken = default(CancellationToken))' içindeki 'delegatedUserToken' parametresi için olası null başvuru bağımsız değişkeni. [/Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-fu07-dl1-r1/services/Diten.MdmService/src/Diten.MdmService.Application/Diten.MdmService.Application.csproj]
+  Diten.MdmService.Application -> /Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-fu07-dl1-r1/services/Diten.MdmService/src/Diten.MdmService.Application/bin/Debug/net8.0/Diten.MdmService.Application.dll
+  Diten.MdmService.Persistence -> /Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-fu07-dl1-r1/services/Diten.MdmService/src/Diten.MdmService.Persistence/bin/Debug/net8.0/Diten.MdmService.Persistence.dll
+  Diten.MdmService.Infrastructure -> /Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-fu07-dl1-r1/services/Diten.MdmService/src/Diten.MdmService.Infrastructure/bin/Debug/net8.0/Diten.MdmService.Infrastructure.dll
+  Diten.MdmService.Api -> /Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-fu07-dl1-r1/services/Diten.MdmService/src/Diten.MdmService.Api/bin/Debug/net8.0/Diten.MdmService.Api.dll
+  Diten.MdmService.Application.Tests -> /Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-fu07-dl1-r1/services/Diten.MdmService/tests/Diten.MdmService.Application.Tests/bin/Debug/net8.0/Diten.MdmService.Application.Tests.dll
+Test run for /Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-fu07-dl1-r1/services/Diten.MdmService/tests/Diten.MdmService.Application.Tests/bin/Debug/net8.0/Diten.MdmService.Application.Tests.dll (.NETCoreApp,Version=v8.0)
+VSTest version 17.11.1 (arm64)
+
+Starting test execution, please wait...
+A total of 1 test files matched the specified pattern.
+[xUnit.net 00:00:01.32]     Diten.MdmService.Application.Tests.Gs1RulesTests.Eight_twelve_and_thirteen_digit_gtins_are_left_padded_to_fourteen(input: "4006381333931", gtin14: "04006381333931") [FAIL]
+[xUnit.net 00:00:01.32]     Diten.MdmService.Application.Tests.Gs1RulesTests.Eight_twelve_and_thirteen_digit_gtins_are_left_padded_to_fourteen(input: "036000291452", gtin14: "00036000291452") [FAIL]
+[xUnit.net 00:00:01.32]     Diten.MdmService.Application.Tests.Gs1RulesTests.Eight_twelve_and_thirteen_digit_gtins_are_left_padded_to_fourteen(input: "96385074", gtin14: "00000096385074") [FAIL]
+  Failed Diten.MdmService.Application.Tests.Gs1RulesTests.Eight_twelve_and_thirteen_digit_gtins_are_left_padded_to_fourteen(input: "4006381333931", gtin14: "04006381333931") [2 ms]
+  Error Message:
+   Assert.Equal() Failure: Strings differ
+Expected: "04006381333931"
+Actual:   null
+  Stack Trace:
+     at Diten.MdmService.Application.Tests.Gs1RulesTests.Eight_twelve_and_thirteen_digit_gtins_are_left_padded_to_fourteen(String input, String gtin14) in /Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-fu07-dl1-r1/services/Diten.MdmService/tests/Diten.MdmService.Application.Tests/Gs1RulesTests.cs:line 19
+   at System.RuntimeMethodHandle.InvokeMethod(Object target, Void** arguments, Signature sig, Boolean isConstructor)
+   at System.Reflection.MethodBaseInvoker.InvokeDirectByRefWithFewArgs(Object obj, Span`1 copyOfArgs, BindingFlags invokeAttr)
+  Failed Diten.MdmService.Application.Tests.Gs1RulesTests.Eight_twelve_and_thirteen_digit_gtins_are_left_padded_to_fourteen(input: "036000291452", gtin14: "00036000291452") [< 1 ms]
+  Error Message:
+   Assert.Equal() Failure: Strings differ
+Expected: "00036000291452"
+Actual:   null
+  Stack Trace:
+     at Diten.MdmService.Application.Tests.Gs1RulesTests.Eight_twelve_and_thirteen_digit_gtins_are_left_padded_to_fourteen(String input, String gtin14) in /Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-fu07-dl1-r1/services/Diten.MdmService/tests/Diten.MdmService.Application.Tests/Gs1RulesTests.cs:line 19
+   at InvokeStub_Gs1RulesTests.Eight_twelve_and_thirteen_digit_gtins_are_left_padded_to_fourteen(Object, Span`1)
+   at System.Reflection.MethodBaseInvoker.InvokeWithFewArgs(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
+  Failed Diten.MdmService.Application.Tests.Gs1RulesTests.Eight_twelve_and_thirteen_digit_gtins_are_left_padded_to_fourteen(input: "96385074", gtin14: "00000096385074") [< 1 ms]
+  Error Message:
+   Assert.Equal() Failure: Strings differ
+Expected: "00000096385074"
+Actual:   null
+  Stack Trace:
+     at Diten.MdmService.Application.Tests.Gs1RulesTests.Eight_twelve_and_thirteen_digit_gtins_are_left_padded_to_fourteen(String input, String gtin14) in /Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-fu07-dl1-r1/services/Diten.MdmService/tests/Diten.MdmService.Application.Tests/Gs1RulesTests.cs:line 19
+   at InvokeStub_Gs1RulesTests.Eight_twelve_and_thirteen_digit_gtins_are_left_padded_to_fourteen(Object, Span`1)
+   at System.Reflection.MethodBaseInvoker.InvokeWithFewArgs(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
+[xUnit.net 00:00:01.34]     Diten.MdmService.Application.Tests.Gs1RulesTests.Own_needs_an_active_prefix_and_gtin8_is_never_own [FAIL]
+  Failed Diten.MdmService.Application.Tests.Gs1RulesTests.Own_needs_an_active_prefix_and_gtin8_is_never_own [6 ms]
+  Error Message:
+   System.NullReferenceException : Object reference not set to an instance of an object.
+  Stack Trace:
+     at Diten.MdmService.Domain.ValueObjects.Gs1Rules.StartsWithPrefix(String gtin14, String prefix) in /Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-fu07-dl1-r1/services/Diten.MdmService/src/Diten.MdmService.Domain/ValueObjects/Gs1Rules.cs:line 33
+   at Diten.MdmService.Domain.ValueObjects.Gs1Rules.<>c__DisplayClass7_0`1.<OwnPrefix>b__0(T prefix) in /Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-fu07-dl1-r1/services/Diten.MdmService/src/Diten.MdmService.Domain/ValueObjects/Gs1Rules.cs:line 43
+   at System.Linq.Enumerable.WhereArrayIterator`1.MoveNext()
+   at System.Linq.OrderedEnumerable`1.TryGetFirst(Boolean& found)
+   at System.Linq.Enumerable.TryGetFirst[TSource](IEnumerable`1 source, Boolean& found)
+   at System.Linq.Enumerable.FirstOrDefault[TSource](IEnumerable`1 source)
+   at Diten.MdmService.Domain.ValueObjects.Gs1Rules.OwnPrefix[T](String rawInput, String gtin14, IEnumerable`1 activePrefixes, Func`2 prefixOf) in /Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-fu07-dl1-r1/services/Diten.MdmService/src/Diten.MdmService.Domain/ValueObjects/Gs1Rules.cs:line 41
+   at Diten.MdmService.Application.Tests.Gs1RulesTests.Own_needs_an_active_prefix_and_gtin8_is_never_own() in /Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-fu07-dl1-r1/services/Diten.MdmService/tests/Diten.MdmService.Application.Tests/Gs1RulesTests.cs:line 51
+   at System.RuntimeMethodHandle.InvokeMethod(Object target, Void** arguments, Signature sig, Boolean isConstructor)
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+Results File: /Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-fu07-dl1-r1/docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-2/sabotage-S4-app.trx
+
+Failed!  - Failed:     4, Passed:   218, Skipped:     0, Total:   222, Duration: 38 s - Diten.MdmService.Application.Tests.dll (net8.0)

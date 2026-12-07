@@ -1,0 +1,68 @@
+  Determining projects to restore...
+/Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-fu07-dl1-r1/services/Diten.Platform/src/Diten.Platform.Application/Diten.Platform.Application.csproj : warning NU1903: 'AutoMapper' 15.1.3 paketinde önem derecesi yüksek olan bilinen bir https://github.com/advisories/GHSA-6vhm-j9h7-f9gh güvenlik açığı var [/Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-fu07-dl1-r1/services/Diten.MdmService/tests/Diten.MdmService.Application.Tests/Diten.MdmService.Application.Tests.csproj]
+/Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-fu07-dl1-r1/services/Diten.Platform/src/Diten.Platform.Application/Diten.Platform.Application.csproj : warning NU1903: 'AutoMapper' 15.1.3 paketinde önem derecesi yüksek olan bilinen bir https://github.com/advisories/GHSA-gpwp-5797-mjff güvenlik açığı var [/Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-fu07-dl1-r1/services/Diten.MdmService/tests/Diten.MdmService.Application.Tests/Diten.MdmService.Application.Tests.csproj]
+  All projects are up-to-date for restore.
+/Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-fu07-dl1-r1/services/Diten.Platform/src/Diten.Platform.Application/Diten.Platform.Application.csproj : warning NU1903: 'AutoMapper' 15.1.3 paketinde önem derecesi yüksek olan bilinen bir https://github.com/advisories/GHSA-6vhm-j9h7-f9gh güvenlik açığı var
+/Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-fu07-dl1-r1/services/Diten.Platform/src/Diten.Platform.Application/Diten.Platform.Application.csproj : warning NU1903: 'AutoMapper' 15.1.3 paketinde önem derecesi yüksek olan bilinen bir https://github.com/advisories/GHSA-gpwp-5797-mjff güvenlik açığı var
+  Diten.BuildingBlocks.BackgroundJobs -> /Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-fu07-dl1-r1/services/Diten.Building.Blocks/src/Diten.BuildingBlocks.BackgroundJobs/bin/Debug/net8.0/Diten.BuildingBlocks.BackgroundJobs.dll
+  Diten.BuildingBlocks.Email -> /Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-fu07-dl1-r1/services/Diten.Building.Blocks/src/Diten.BuildingBlocks.Email/bin/Debug/net8.0/Diten.BuildingBlocks.Email.dll
+  Diten.BuildingBlocks.ModuleRegistration.Abstractions -> /Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-fu07-dl1-r1/services/Diten.Building.Blocks/src/Diten.BuildingBlocks.ModuleRegistration.Abstractions/bin/Debug/net8.0/Diten.BuildingBlocks.ModuleRegistration.Abstractions.dll
+  Diten.BuildingBlocks.Eventing -> /Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-fu07-dl1-r1/services/Diten.Building.Blocks/src/Diten.BuildingBlocks.Eventing/bin/Debug/net8.0/Diten.BuildingBlocks.Eventing.dll
+  Diten.BuildingBlocks.ListExport -> /Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-fu07-dl1-r1/services/Diten.Building.Blocks/src/Diten.BuildingBlocks.ListExport/bin/Debug/net8.0/Diten.BuildingBlocks.ListExport.dll
+  Diten.Platform.Common -> /Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-fu07-dl1-r1/services/Diten.Platform.Common/src/Diten.Platform.Common/bin/Debug/net8.0/Diten.Platform.Common.dll
+  Diten.BuildingBlocks.InterfaceRegistry.Abstractions -> /Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-fu07-dl1-r1/services/Diten.Building.Blocks/src/Diten.BuildingBlocks.InterfaceRegistry.Abstractions/bin/Debug/net8.0/Diten.BuildingBlocks.InterfaceRegistry.Abstractions.dll
+  Diten.BuildingBlocks.Security.Secrets -> /Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-fu07-dl1-r1/services/Diten.Building.Blocks/Diten.BuildingBlocks.Security.Secrets/bin/Debug/net8.0/Diten.BuildingBlocks.Security.Secrets.dll
+  Diten.Platform.Domain -> /Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-fu07-dl1-r1/services/Diten.Platform/src/Diten.Platform.Domain/bin/Debug/net8.0/Diten.Platform.Domain.dll
+  Diten.Platform.Contracts -> /Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-fu07-dl1-r1/services/Diten.Platform.Contracts/bin/Debug/net8.0/Diten.Platform.Contracts.dll
+  Diten.MdmService.Domain -> /Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-fu07-dl1-r1/services/Diten.MdmService/src/Diten.MdmService.Domain/bin/Debug/net8.0/Diten.MdmService.Domain.dll
+  Diten.MdmService.Application -> /Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-fu07-dl1-r1/services/Diten.MdmService/src/Diten.MdmService.Application/bin/Debug/net8.0/Diten.MdmService.Application.dll
+  Diten.MdmService.Infrastructure -> /Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-fu07-dl1-r1/services/Diten.MdmService/src/Diten.MdmService.Infrastructure/bin/Debug/net8.0/Diten.MdmService.Infrastructure.dll
+  Diten.Platform.Application -> /Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-fu07-dl1-r1/services/Diten.Platform/src/Diten.Platform.Application/bin/Debug/net8.0/Diten.Platform.Application.dll
+/Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-fu07-dl1-r1/services/Diten.MdmService/src/Diten.MdmService.Persistence/DependencyInjection.cs(44,9): warning CS0618: 'MongoClientSettings.GuidRepresentation' artık kullanılmıyor: 'Configure serializers instead.' [/Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-fu07-dl1-r1/services/Diten.MdmService/src/Diten.MdmService.Persistence/Diten.MdmService.Persistence.csproj]
+/Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-fu07-dl1-r1/services/Diten.MdmService/src/Diten.MdmService.Persistence/Repositories/AuditIntentDeliveryRepository.cs(70,9): warning CS0618: 'MongoClientSettings.GuidRepresentation' artık kullanılmıyor: 'Configure serializers instead.' [/Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-fu07-dl1-r1/services/Diten.MdmService/src/Diten.MdmService.Persistence/Diten.MdmService.Persistence.csproj]
+/Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-fu07-dl1-r1/services/Diten.MdmService/src/Diten.MdmService.Persistence/Repositories/ProductStockBehaviourRepository.cs(285,44): warning CS1998: Bu zaman uyumsuz yöntemde 'await' işleçleri yok ve zaman uyumlu çalışacak. 'await' işlecini kullanarak engelleyici olmayan API çağrılarını beklemeyi veya 'await Task.Run(...)' kullanarak bir arka plan iş parçacığında CPU bağlantılı iş yapmayı düşünün. [/Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-fu07-dl1-r1/services/Diten.MdmService/src/Diten.MdmService.Persistence/Diten.MdmService.Persistence.csproj]
+/Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-fu07-dl1-r1/services/Diten.MdmService/src/Diten.MdmService.Persistence/Repositories/GskuRepository.cs(40,12): warning CS8619: 'Task<Gsku>' türündeki değerdeki başvuru türlerinin boş değer atanabilirliği 'Task<Gsku?>' hedef türü ile eşleşmiyor. [/Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-fu07-dl1-r1/services/Diten.MdmService/src/Diten.MdmService.Persistence/Diten.MdmService.Persistence.csproj]
+/Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-fu07-dl1-r1/services/Diten.MdmService/src/Diten.MdmService.Persistence/Repositories/GskuRepository.cs(530,12): warning CS8619: 'Task<Gsku>' türündeki değerdeki başvuru türlerinin boş değer atanabilirliği 'Task<Gsku?>' hedef türü ile eşleşmiyor. [/Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-fu07-dl1-r1/services/Diten.MdmService/src/Diten.MdmService.Persistence/Diten.MdmService.Persistence.csproj]
+/Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-fu07-dl1-r1/services/Diten.MdmService/src/Diten.MdmService.Persistence/Repositories/ProductDefinitionRevisionRepository.cs(28,12): warning CS8619: 'Task<ProductDefinitionRevision>' türündeki değerdeki başvuru türlerinin boş değer atanabilirliği 'Task<ProductDefinitionRevision?>' hedef türü ile eşleşmiyor. [/Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-fu07-dl1-r1/services/Diten.MdmService/src/Diten.MdmService.Persistence/Diten.MdmService.Persistence.csproj]
+/Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-fu07-dl1-r1/services/Diten.MdmService/src/Diten.MdmService.Persistence/Repositories/ProductDefinitionRevisionRepository.cs(57,12): warning CS8619: 'Task<ProductDefinitionRevision>' türündeki değerdeki başvuru türlerinin boş değer atanabilirliği 'Task<ProductDefinitionRevision?>' hedef türü ile eşleşmiyor. [/Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-fu07-dl1-r1/services/Diten.MdmService/src/Diten.MdmService.Persistence/Diten.MdmService.Persistence.csproj]
+/Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-fu07-dl1-r1/services/Diten.MdmService/src/Diten.MdmService.Persistence/Repositories/ProductLegalEntityScopeRolloutStateRepository.cs(357,51): warning CS8619: 'Task<ProductLegalEntityScopeRolloutState>' türündeki değerdeki başvuru türlerinin boş değer atanabilirliği 'Task<ProductLegalEntityScopeRolloutState?>' hedef türü ile eşleşmiyor. [/Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-fu07-dl1-r1/services/Diten.MdmService/src/Diten.MdmService.Persistence/Diten.MdmService.Persistence.csproj]
+  Diten.MdmService.Persistence -> /Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-fu07-dl1-r1/services/Diten.MdmService/src/Diten.MdmService.Persistence/bin/Debug/net8.0/Diten.MdmService.Persistence.dll
+  Diten.MdmService.Api -> /Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-fu07-dl1-r1/services/Diten.MdmService/src/Diten.MdmService.Api/bin/Debug/net8.0/Diten.MdmService.Api.dll
+  Diten.MdmService.Application.Tests -> /Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-fu07-dl1-r1/services/Diten.MdmService/tests/Diten.MdmService.Application.Tests/bin/Debug/net8.0/Diten.MdmService.Application.Tests.dll
+Test run for /Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-fu07-dl1-r1/services/Diten.MdmService/tests/Diten.MdmService.Application.Tests/bin/Debug/net8.0/Diten.MdmService.Application.Tests.dll (.NETCoreApp,Version=v8.0)
+VSTest version 17.11.1 (arm64)
+
+Starting test execution, please wait...
+A total of 1 test files matched the specified pattern.
+[xUnit.net 00:00:53.46]     Diten.MdmService.Application.Tests.StockBehaviourMongoTests.The_unique_index_refuses_a_gtin_race_the_pre_check_cannot_see_and_null_gtins_never_collide [FAIL]
+  Failed Diten.MdmService.Application.Tests.StockBehaviourMongoTests.The_unique_index_refuses_a_gtin_race_the_pre_check_cannot_see_and_null_gtins_never_collide [944 ms]
+  Error Message:
+   Assert.Equal() Failure: Strings differ
+           ↓ (pos 0)
+Expected: "FG_GTIN_CONFLICT"
+Actual:   "PRODUCT_IDENTIFIER_STORE_UNAVAILABLE"
+           ↑ (pos 0)
+  Stack Trace:
+     at Diten.MdmService.Application.Tests.StockBehaviourMongoTests.The_unique_index_refuses_a_gtin_race_the_pre_check_cannot_see_and_null_gtins_never_collide() in /Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-fu07-dl1-r1/services/Diten.MdmService/tests/Diten.MdmService.Application.Tests/StockBehaviourMongoTests.cs:line 502
+--- End of stack trace from previous location ---
+[xUnit.net 00:00:56.41]     Diten.MdmService.Application.Tests.StockBehaviourMongoTests.A_gtin_held_by_another_live_finished_good_is_refused_and_a_retired_ones_is_free [FAIL]
+  Failed Diten.MdmService.Application.Tests.StockBehaviourMongoTests.A_gtin_held_by_another_live_finished_good_is_refused_and_a_retired_ones_is_free [885 ms]
+  Error Message:
+   Assert.Equal() Failure: Values differ
+Expected: 409
+Actual:   503
+  Stack Trace:
+     at Diten.MdmService.Application.Tests.StockBehaviourMongoTests.A_gtin_held_by_another_live_finished_good_is_refused_and_a_retired_ones_is_free() in /Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-fu07-dl1-r1/services/Diten.MdmService/tests/Diten.MdmService.Application.Tests/StockBehaviourMongoTests.cs:line 462
+--- End of stack trace from previous location ---
+[xUnit.net 00:00:58.64]     Diten.MdmService.Application.Tests.StockBehaviourMongoTests.A_gtin_held_on_a_case_level_row_is_refused_with_fg_gtin_conflict [FAIL]
+  Failed Diten.MdmService.Application.Tests.StockBehaviourMongoTests.A_gtin_held_on_a_case_level_row_is_refused_with_fg_gtin_conflict [841 ms]
+  Error Message:
+   Assert.Equal() Failure: Values differ
+Expected: 409
+Actual:   503
+  Stack Trace:
+     at Diten.MdmService.Application.Tests.StockBehaviourMongoTests.A_gtin_held_on_a_case_level_row_is_refused_with_fg_gtin_conflict() in /Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-fu07-dl1-r1/services/Diten.MdmService/tests/Diten.MdmService.Application.Tests/StockBehaviourMongoTests.cs:line 483
+--- End of stack trace from previous location ---
+Results File: /Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-fu07-dl1-r1/docs/records/audits/2026-11/mdm-fu07-dl1/accept-run-1/sabotage-S5-app.trx
+
+Failed!  - Failed:     3, Passed:   219, Skipped:     0, Total:   222, Duration: 57 s - Diten.MdmService.Application.Tests.dll (net8.0)

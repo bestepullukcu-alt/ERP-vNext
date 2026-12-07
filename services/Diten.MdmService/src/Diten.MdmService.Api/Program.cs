@@ -378,6 +378,16 @@ builder.Services.AddHostedService<ProductLegalEntityScopeHoldGaugeWorker>();
 builder.Services.AddHostedService<ProductLegalEntityScopeProofIndexInitializer>();
 // WP-MDM-ITEM-MASTER S3 (CT decision R4): the Finished Good GTIN unique index is built at startup too.
 builder.Services.AddHostedService<Diten.MdmService.Api.Services.StockBehaviour.ProductStockBehaviourIndexInitializer>();
+// MOD-0290-FU07 DL-1 (pack N-7; Persistence/DependencyInjection.cs is not this slice's): the identifier ledger and the GS1
+// prefixes, the targets the ledger's doors share, and — at start-up — the ledger's indexes, then the GTIN migration
+// (K-15, K-17: it never stops the start; the runner sends one command per GTIN through MediatR as the system actor).
+builder.Services.AddScoped<Diten.MdmService.Domain.Repositories.IProductIdentifierRepository,
+    Diten.MdmService.Persistence.Repositories.ProductIdentifierRepository>();
+builder.Services.AddScoped<Diten.MdmService.Domain.Repositories.IGs1CompanyPrefixRepository,
+    Diten.MdmService.Persistence.Repositories.Gs1CompanyPrefixRepository>();
+builder.Services.AddScoped<Diten.MdmService.Application.Features.ProductItemSkuMaster.ProductIdentifiers.ProductIdentifierTargets>();
+builder.Services.AddSingleton<Diten.MdmService.Api.Services.ProductIdentifiers.ProductIdentifierMigrationRunner>();
+builder.Services.AddHostedService<Diten.MdmService.Api.Services.ProductIdentifiers.ProductIdentifierIndexInitializer>();
 
 if (!runProductLegalEntityScopeOperational
     && !runLskuIdentityWorkflowRecovery
