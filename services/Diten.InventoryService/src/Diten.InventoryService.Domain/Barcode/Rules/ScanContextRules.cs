@@ -128,4 +128,15 @@ public static class ScanContextRules
         if (trimmed is null) return reason != ManualReasonCode.Other;
         return trimmed.Length <= MaxManualNoteLength && (reason != ManualReasonCode.Other || trimmed.Length >= MinManualNoteLength);
     }
+
+    /// <summary>
+    /// DL-3 (pack §8.7): the steps of a session whose last event must be taken before a confirmation — Putaway Product + Location; Pick
+    /// Location + Product; Count Location + Product. Kept here, beside the step table (the step's name is the wire value).
+    /// </summary>
+    public static IReadOnlyList<ScanStep> SessionRequiredSteps(ScanContextKind kind) => kind switch
+    {
+        ScanContextKind.Putaway => [ScanStep.Product, ScanStep.Location],
+        ScanContextKind.Pick => [ScanStep.Location, ScanStep.Product],
+        _ => [ScanStep.Location, ScanStep.Product]
+    };
 }
