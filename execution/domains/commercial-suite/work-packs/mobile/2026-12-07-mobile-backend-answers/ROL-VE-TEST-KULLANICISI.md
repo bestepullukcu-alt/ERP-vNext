@@ -5,7 +5,7 @@
 > **Kaynak:** "Mobil Backend Beklentileri" rev 16 §3.15 (A05-3.1, A20-8); sahip kararları 2026-12-07 (A20-6a, A20-6b, W5).
 > **Ölçülen kod:** `origin/main` @ `84b0713e4` (her anahtarın main'de tanımlı olduğu doğrulandı). Canlı roldeki **bugünkü** izinler ölçülmedi: giriş gerektirir.
 >
-> **Kim uygular:** canlı kiracıda (`be823006`) rolü kiracı yöneticisi Rol Yönetimi ekranından günceller. CT canlı role yazmaz; betik çalıştırılmaz. Canlıda temsilci rolü olarak `CrmUser` kullanılıyor (WP-CRM-MOBILE-REQ-2026-10-21 kararı: ayrı rol açılmaz).
+> **Kim uygular:** canlı kiracıda rolü kiracı yöneticisi Rol Yönetimi ekranından günceller. CT canlı role yazmaz; betik çalıştırılmaz. Canlıda temsilci rolü olarak `CrmUser` kullanılıyor (WP-CRM-MOBILE-REQ-2026-10-21 kararı: ayrı rol açılmaz).
 
 ## 1. Temsilci rolünde olması gereken anahtarlar
 
