@@ -80,3 +80,4 @@
 | CCC-70 | Kod kuyruğu yeni sıra (CCC-54'ün yerine) | DL1-TG (sürüyor) → **0181 DL-7** → **P4 portal manifesti** → 0190 DL-4 (#501 birleşince) → **0182 DL-3** → **0147 DL-3** → 0190 seçici → Hasar BRD → 3D DL-1. 0183 D-16 kararları ve paket revizyonu bitince eklenir. Kod işleri tek sırada. |
 | CCC-71 | Belge işleri paralel | Başlat: sayım 1.3.0 + WMS 1.4.0 / sayım 1.4.0 sözleşme dondurma (CT), WP-0181-DL7, WP-0182-DL3 HAZIR, MOD-0183 D-16 sahip kararı taslağı, MOD-0147 DL-3 iş notu + Gateway rota iş notu, P4 iş notu CCC-9'a göre. CT zincirinde yerel commit; push/PR yok. |
 | CCC-72 | Dal kuralı | **İş başına kısa dal** — `origin/main`'den ya da bağlı olduğu dalın ucundan. "Tek çalışma dalı" yalnız MVP-1 hattı için geçerli. |
+| CCC-73 | PR #501 (MOD-0190 r9e onay satırı) ve #502 (MOD-0184 DL-3) | Ali main'e aldı (2026-12-07). MOD-0190 DL-4'ün "#501 birleşince" kapısı kapandı; MOD-0184 DL-3 main'de, Ek A canlı turu hat birleşmesinden sonra (CCC-64). |
