@@ -3,7 +3,7 @@
 Tarih: 2026-12-04 (güncelleme 2026-12-07) · Veren: CT (merkez, Beste adına) · Sahip: **Beste** (MM-1)
 Durum: **TASLAK — kod yok. 2026-12-07 güncellemesi:** K-7 **kapandı** (CCC-70: kod kuyruğunda 6. sıra); K-6 iş notu **yazıldı**
 (`WP-0147-ROUTE-01-supplier-performance-gateway.md`, aynı klasör; rotanın kendisi henüz yok); K-5 **AÇIK** (canlı üçlü kaydı ve MOD-0140 DL-4
-yok — giriş kapısı, paket gereği kod bunu bekler); **yeni K-9 AÇIK** (paket dosya listesi ile üretim testleri çelişiyor — Beste kararı gerekir).
+yok — giriş kapısı, paket gereği kod bunu bekler); **K-9 kararlandı: (B) D-17f paket revizyonu** (CCC-76, 2026-12-07); DL-3, D-17f onayını ve K-5'i bekler.
 Ölçüm tabanı: `origin/main` `971652cb7`, MVP-1 hattı `ee02dfe11`, CT zinciri `22934b08d`.
 
 - Modül: **MOD-0147 — Supplier Performance & Risk**, servis `Diten.SupplyChainService` (5066, AGENTS.md §3), **kiracı modülü** (7 dil).
@@ -289,7 +289,7 @@ girmez; ayrık worktree'de.
 | O-WP-147-5 | `Perm.Entity.SUPPLIERPERFORMANCE` son kodu ve 7 dil metni | Kod `PermLabel.split` ölçümüyle; metin §4 önerisi, `l10n-agent` ile | CT / Beste | TBD |
 | O-WP-147-6 | `SupplierPerformancePermissions.cs:2-3` eskiyen yorum 22.8'de yok | Dokunulmaz; D-17f'de dosya listesine eklenir ya da olduğu gibi kalır | CT | TBD |
 | O-WP-147-7 | Auth (`SupplierEvaluator`, RT) | Kapsam dışı (XMC-001); Auth kulesi YY-7 sırasıyla, DL-3 `main`'e girdikten sonra | Ali (GMG-ERP) / Auth kulesi | karara bağlı (YY-7, ZZ-5) |
-| O-WP-147-8 | **K-9:** paket 22.8 DL-3 dosya listesi dört üretim testini kırmızıya çevirir (`SupplierPerformanceCompositionTests.cs:37-38`, `CentralAuditDeclarationTests.cs:26-35`, `NavManifestL10nGuardTests` `Nav.Module` + `PagelessUntil`). (A) karar kaydıyla dar genişletme (+ XMC-001 Web guard'ı) mı, (B) D-17f paket revizyonu mu? | **(B)**, O-WP-147-3 ile aynı revizyon; DL-3 zaten K-5'i bekliyor | Beste | **TBD** |
+| O-WP-147-8 | **K-9:** paket 22.8 DL-3 dosya listesi dört üretim testini kırmızıya çevirir (`SupplierPerformanceCompositionTests.cs:37-38`, `CentralAuditDeclarationTests.cs:26-35`, `NavManifestL10nGuardTests` `Nav.Module` + `PagelessUntil`). (A) karar kaydıyla dar genişletme (+ XMC-001 Web guard'ı) mı, (B) D-17f paket revizyonu mu? | **(B)**, O-WP-147-3 ile aynı revizyon; DL-3 zaten K-5'i bekliyor | Beste | **KAPANDI — (B) D-17f (CCC-76, Beste 2026-12-07)** |
 | O-WP-147-9 | Dal (CCC-72): `feature/sce/mod-0147-dl3-enabling`; taban hat `main`'e girmişse `origin/main`, girmemişse MVP-1 hattının ucu (EN-4, `5b855c675`) | K-3 2026-12-07 maddesi | CT | öneri; CT dalı açınca kesinleşir |
 | O-WP-147-10 | Rota ile DL-3'ün birleştirme sırası (rota önce girerse uçlar Gateway'de anahtarsız açılır) | Aynı gün ya da rota hemen ardından; ikisi de K-5 sonrası (`WP-0147-ROUTE-01` O-R-2) | Beste | TBD |
 
