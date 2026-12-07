@@ -406,6 +406,12 @@ const CarrierList = (function () {
         if (!permissions.canCreate) return;
         const form = document.getElementById('formCarrier');
         form.reset();
+        // BBB-3 (live 2026-12-04): reset() returns a select to its first option, since the fill marks the choice with
+        // option.selected and not the selected attribute. The panel opens on the page's company (the applied filter scope),
+        // read now and not at fill time, because Apply moves the scope without a reload. A scope the list does not hold
+        // keeps the reset. Same approach as MOD-0186 Returns (adc6d29c9) and MOD-0187 Claims (e16def18a).
+        const company = document.getElementById('formLegalEntity');
+        if (company && legalEntities.some((item) => item.id === legalEntityScope)) company.value = legalEntityScope;
         createIntent = newIntent();
         $('#supportedModes').val([]).trigger('change');
         document.getElementById('formCarrierAlert').classList.add('d-none');

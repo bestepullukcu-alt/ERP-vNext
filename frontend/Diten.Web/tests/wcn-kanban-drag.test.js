@@ -1018,6 +1018,55 @@ describe("Kanban drop runs the action (Dilim 3b)", () => {
     expect(toasted.some((t) => t.type === "error"), "no error was ever surfaced").toBe(true);
   });
 
+  // ── the card's quick button follows the row's rule (rowPrimaryAction) ──────────────────────────────────────
+
+  /*
+   * A destructive action never becomes the card's one-click button merely because it is the only one offered
+   * (e.g. a CRM visit item whose "start" is a deep link, leaving `cancel` as its only inline action). The list
+   * row already refused this; the card used `actions[0]` and drew İptal as its quick button.
+   *
+   * Sabotage: make kanbanCard pick `primaryActionCode || actions[0]` again and the first two cases go red.
+   */
+  const quickKeys = (n) => Array.from(
+    app().querySelectorAll(`.wcn-kcard[data-wcn-row="${id(n)}"] .wcn-quick`)).map((b) => b.getAttribute("data-wcn-action"));
+
+  it("draws no quick button when the card's only action is destructive", async () => {
+    const t1 = Object.assign(task(1, {
+      status: "Pending",
+      actions: [action({ code: "cancel", riskLevel: "destructive", targetStatus: "Cancelled" })]
+    }), { primaryActionCode: null });
+    await boot([t1]);
+
+    expect(app().querySelector(`.wcn-kcard[data-wcn-row="${id(1)}"]`), "the card was not drawn").not.toBeNull();
+    expect(quickKeys(1), "a destructive action became the card's quick button").toEqual([]);
+  });
+
+  it("promotes the ordinary action, not the destructive one listed before it", async () => {
+    const t1 = Object.assign(task(1, {
+      status: "Pending",
+      actions: [
+        action({ code: "cancel", riskLevel: "destructive", targetStatus: "Cancelled" }),
+        action({ code: "start", targetStatus: "InProgress" })
+      ]
+    }), { primaryActionCode: null });
+    await boot([t1]);
+
+    expect(quickKeys(1)).toEqual(["start"]);
+  });
+
+  it("leaves an ordinary card's quick button as it was (the server-named primary leads)", async () => {
+    const t1 = task(1, {
+      status: "Pending",
+      actions: [
+        action({ code: "start", targetStatus: "InProgress" }),
+        action({ code: "cancel", riskLevel: "destructive", targetStatus: "Cancelled" })
+      ]
+    });
+    await boot([t1]);
+
+    expect(quickKeys(1)).toEqual(["start"]);
+  });
+
   it("speaks the three new keys in all seven languages", () => {
     const fs = require("fs");
     const path = require("path");
