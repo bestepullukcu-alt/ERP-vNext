@@ -114,7 +114,7 @@ Komut bloklarında tek tırnak içine yazılan yolda ya da metinde her `'` karak
 Ad listesi (`people.md`): satır başına bir kişi, `G-02 · <ad>`. Liste yok ya da boşsa planlama sohbetinin ad taraması
 koşamaz ve hiçbir belge kayda giremez. Kule bunu her açılışta ölçer (`[ -s '<özel yer>/people.md' ]`); boşsa kişileri açılış
 mesajında ister (kule komutu "Başlarken"; kişi orada yazarsa kule komutu ilk raporun en başında verir); kişi orada yazmadıysa raporun
-"Sizden beklenenler"ine Ad listesi kutusunu koyar (rapor şablonu). Kule bu dosyaya yazmaz (kule kartı T1): sahip kişileri sohbette yalnız adlarıyla, önce kendisi olmak üzere yazınca
+"Sizden istenen"ine Ad listesi kutusunu koyar (rapor şablonu). Kule bu dosyaya yazmaz (kule kartı T1): sahip kişileri sohbette yalnız adlarıyla, önce kendisi olmak üzere yazınca
 ("Ad Soyad, Ad Soyad": belgelerde ya da atamada adı geçebilecek herkes) kule kodları verir (yukarıda) ve, §4'teki gibi, tek satırlık komutu `bash` etiketli ayrı kod bloğunda verir; sahip
 çalıştırır ve "çalıştırdım" yazar, kule dosyanın boş olmadığını yeniden ölçer ve sonucu sıradaki mesajının başında söyler (§4'ün "siz mi çalıştırdınız" sorusu burada sorulmaz: kule dosyayı kendisi ölçer). Adda tek tırnak ya da satır sonu varsa kule durur ve söyler (yukarıdaki `'\''` yazımı ad listesinde kullanılmaz).
 ```bash

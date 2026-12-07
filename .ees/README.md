@@ -39,9 +39,9 @@ Bayt sayıları bu yazıda `wc -c` ile ölçüldü; sınırın 100 bayt yakını
 | `standards/old-system-map.md` | Eski düzenden EES'e ad ad harita | B (başlık 11); 7.988 / 8.000 bayt |
 | `standards/inbox.md` | Gelen kutusu ve belgelerin yeri (IB1–IB13) | yazıldı (30 Kasım); testleri yeşil; ipucusuz denetim ve ikinci araç bakmadı; sahip denemedi |
 | `standards/github-form.md` | GitHub biçimi: canlıya geçişte onay, kabul ve kayıt (G1–G17) | C (başlık 13); YÜRÜRLÜKTE DEĞİL; 5.165 / 6.000 bayt |
-| `templates/ct-summary.md` | Kulenin sahibe raporu | yazıldı, 19 Kasım'da denendi, iki araçla incelendi; MVP satırı ve süreç–plan kutuları başlık 2'de (iki araçla incelendi, 24 Kasım); "denemede yok" (başlık 8): A; "hiçbir kod tek başına yazılmaz" (başlık 10) ve bakım denetimi notu (başlık 12): B |
+| `templates/ct-summary.md` | Kulenin sahibe raporu | yazıldı, 19 Kasım'da denendi, iki araçla incelendi; MVP satırı ve süreç–plan kutuları başlık 2'de (iki araçla incelendi, 24 Kasım); "denemede yok" (başlık 8): A; "hiçbir kod tek başına yazılmaz" (başlık 10) ve bakım denetimi notu (başlık 12): B; 7 Aralık: rapor düz yazı, sorular aracın soru kutusunda, en çok üçü (beşinci düzeltme; iki kör rol ajanıyla denendi) |
 | `templates/ct-record.md` | Kule kaydının türleri, biçimleri, örnekleri, komut blokları | başlık 6'da komuttan taşındı: A; 5.011 bayt (dağıtım listesinde sınırı yok) |
-| `templates/owner-question.md` | Sahibe soru biçimi | kulenin kullandığı kadarı denendi, incelendi; takımlar da bu biçimi kullanır (takım kartı L32) |
+| `templates/owner-question.md` | Sahibe soru biçimi | kulenin kullandığı kadarı denendi, incelendi; takımlar da bu biçimi kullanır (takım kartı L32); 7 Aralık: kulenin raporu en çok üç soruyu ayrı kutularda sorar, görsel kart yok (beşinci düzeltme) |
 | `templates/module-pack.md` | Paket şablonu: künye, yedi sabit bölüm | yazıldı; ipucusuz denetim ve kırma denemesinden geçti; ikinci araç: metinler uygun, araç koşullu (engel yok) (25 Kasım); sahip denemedi |
 | `templates/process-draft.md` | Kendi yazdığımız süreç taslağının biçimi | yazıldı; ipucusuz denetim ve kırma denemesinden geçti; ikinci araç: metinler uygun, araç koşullu (engel yok) (25 Kasım); sahip denemedi |
 | `templates/pack-review-request.md` | Paketi karşı tarafa götüren isteğin kalıbı | yazıldı; ipucusuz denetim ve kırma denemesinden geçti; ikinci araç: metinler uygun, araç koşullu (engel yok) (25 Kasım); sahip denemedi |
@@ -1065,6 +1065,43 @@ yazmadı, teyidi sahibe tek kutuyla sordu. Üçüncü bir rol ajanı "geçerli" 
 başka klasördeki sohbet elendi). **Denenmeyen:** gerçek iki sohbet arasında gönderme (rol ajanında oturum aracı yoktur; araç
 çağrıları yazıyla gösterildi); gönderme aracının izin penceresi çıkarıp çıkarmadığı; "kule bulunamadı" ve "gönderilemedi" yolları.
 İlk gerçek deneme sahibin yeniden açacağı planlama sohbetidir.
+
+**Beşinci düzeltme (aynı gün): kulenin raporu düz yazıdır, sorular aracın kendi soru kutusunda gelir.** Sahibin sözü: "CT'nin
+verdiği raporu hiç beğenmedim, bir şey anlaşılmıyor; bir de baksana kart içinde kart var. … Dur, önce burada yeni rapor biçimini sen
+tasarla, onaylayayım." Tasarım gösterildi; onayı: "uygun … bu bir tarz, başka raporlarda da olacak, sırası gelince ona da bakarız."
+Kusurun kaynağı kendi şablonumuzdu: rapor şablonu bekleyen her işi tek bir gömülü pencerede kutu kutu çizdiriyordu; penceredeki
+düğme cevabı göndermiyor, yalnız mesaj kutusuna yazıyordu.
+
+| Konu | Yer | Önce | Sonra |
+|---|---|---|---|
+| Raporun gövdesi | `templates/ct-summary.md` başı, "Biçim", "Örnek" | tek gömülü pencere; bekleyen her iş pencerede bir kutu | düz yazı, sıra sabit: Sonuç · Biten · Çalışan · Sizden istenen · Sırada · Dikkat · Sonra; baş en çok altı satır |
+| Sorular | "Sizden istenen", "Kutunun çizimi" | pencerede kutu ve düğme | aracın kendi soru kutusu, soru başına bir kutu, bir raporda en çok üç; kalanı sonraki raporda |
+| Sorunun dili | "Sizden istenen" | uzun, iç terimlerle | tek cümle, en çok 25 sözcük, TEK somut örnek; modül önce adıyla; seçeneğin yazısı en çok altı sözcük, açıklaması ne olacağını söyler |
+| Öneri | "Öneri kuralı", "Atama" | kutuda vurgulu düğme | kulenin önerdiği seçenek ilk sırada, "(Önerilen)" ile; belge teyidinde (eskisi gibi) ve eksikli takımı açan seçenekte öneri yok (kule kartı T24: o karar kişinindir) |
+| Atama | "Atama" | tek kutuda takım listesi ve düğmeler | takımlar raporda liste; "Sıralar", "Takımlar", "Kimde" ayrı sorular; "Sıralar"ın seçenekleri şablonda hazır |
+| Kişi adı | "Sizden istenen" | kutuda ad ve kod | soru kutusunda ve bilgi satırında ad yok: "siz" ve kod |
+| Bölüm adı | `ct-summary.md`, `ct-record.md` | "Sizden beklenenler" | "Sizden istenen" |
+| Soru biçimi | `templates/owner-question.md` madde 2 ve 5 | — | kulenin raporu en çok üç soruyu ayrı kutularda sorar; soru için görsel kart kullanılmaz |
+
+**Değişmeyen.** Kule komutu ve kartı (bayt sınırları yükseltilmedi; kule komutu 13.988 / 14.000), kayıt girdilerinin türleri, takımlar
+tablosu (açık takım olunca bakılacak). Bu biçim yalnız kulenin raporudur; öbür raporlara sahip "sırası gelince" dedi.
+
+**Nasıl denendi.** Altı test dosyası (451 test) yeşil; şablon metnini sınayan test yoktur. İki kör rol ajanı (üst seviye, yüksek efor),
+sahibin gerçek kaydının kopyasında (kule kaydı 12, planlama kaydı 19 satır; plan: üç modül, yedi sıra). Birincisi biçimi tuttu (düz
+yazı, dört satırlık baş, üç soru kutusu, pencere yok) ama üç kusur gösterdi: sorular 76, 41 ve 23 sözcüktü, seçenek yazısı 15 sözcüğe
+çıktı; "Sıralar" sorusunun seçeneklerini kendi kurdu; yeni eklenen bir cümle yüzünden eksikli takımı açan seçeneği "(Önerilen)" diye
+sundu (T24 ile çelişki). Üçü de şablonda düzeltildi. İkincisi (temiz kopya, yeni ajan): sorular 15, 22 ve 26 sözcük (iki cümle
+birlikte; ilk cümle en çok 15), seçenek yazıları 2–4 sözcük, eksikli seçenekte öneri yok, kişi adı yok, son satır "Sonra". Aynı ajan
+üç cevaptan sonra ("Evet, tek takım"; "İlk iki takım, eksikleriyle"; "Hepsi bende"): kararları kayda yazdı, iki takımın hat kaydını
+ve atamasını kurdu, sahibe 12 satırlık düz mesajla takım başına tek satırlık komut verdi; kayıtta kişi adı sıfır.
+**Denenmeyen:** gerçek kulenin soru kutusunu kullanması (rol ajanında araç yoktur; çağrılar yazıyla gösterildi); başka sohbetin
+notuyla başlayan turda soru kutusu; üçten çok bekleyen iş; açık takım varken tablo ile birlikte görünüş. İlk gerçek deneme sahibin
+yeniden açacağı kule sohbetidir.
+
+**Provada görülüp bu düzeltmeye alınmayanlar (sıradaki tura).** "Takımın kimlik kartı yok" eksiği kulenin kendi işidir: kartı kule
+hazırlar ama geliştirici bilinmeden hazırlayamaz, bu yüzden her açılışta eksik diye görünür. Kimlik geçişinin yapıldığını gösteren
+kayıt girdisi türü yok. "Ana dalın gerisinde" ölçüsü hangi ana dalı kastettiğini söylemiyor. Hemen uygulanan karar kayda iki girdi
+olarak düşüyor. Kule açılış mesajı hâlâ hazır örnek cevap taşıyor.
 
 ## Açık kararlar (sahibin sözünü bekleyenler)
 
