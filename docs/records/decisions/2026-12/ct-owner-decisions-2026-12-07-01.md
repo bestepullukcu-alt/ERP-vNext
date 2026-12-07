@@ -29,3 +29,4 @@
 | CCC-19 | Hat PR'ı append-only kırmızısı | **Kırmızı kabul edilmez, çözülür.** (Yol CT önerisi olarak ayrıca sunulur; koruma gevşetilmez.) |
 | CCC-20 | Onay satırı olmayan MOD-0175 Q5-03 ve MOD-0176 D-28 | **Karar kaydı yeter** (BBB-7 emsali); dayanak kayıtlar hat PR'ından önce belge PR'ıyla main'e girer. |
 | CCC-21 | TENANT-SECRET-VAULT 1.0.0 DRAFT | **Hat PR'ından önce dondurulur** (CT). |
+| CCC-22 | Append-only kırmızısının çözüm yolu | **Onaylandı:** hat PR'ından önce ayrı küçük PR — `scripts/pack_approval.py` `HISTORY_BASELINE` hattın ölçülen commit'ine ilerletilir, `f9fabc641` ve `aaf5214ee` (yalnız sıra değiştiren birleştirmeler) gerekiyorsa `BASELINE_REORDERS`'a eklenir, EES 2.14 eki gerekçesiyle yazılır (#424 emsali). Koruma gevşetilmez: baseline sonrası her kırılma yine kırılmadır. Push/PR ayrıca sorulur. |
