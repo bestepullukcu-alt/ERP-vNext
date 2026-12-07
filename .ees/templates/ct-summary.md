@@ -102,6 +102,12 @@ satırı birlikte en çok altı satırdır; tablo, bilgi satırları, takım lis
     yapar, çünkü bir modül bir takımdır; [Plan sahibine sorulsun], açıklaması: o modüllerin takımı cevap gelene dek
     açılmaz. Kişi soruların hepsini tek seferde cevaplar, ama sıra sorusunun cevabı açık verilir: "Takımlar"
     seçeneği onu cevaplamaz, cevabı bekleyen sıraların takımı o söz gelmeden açılmaz. Raporda "hat" değil "takım" denir.
+  - Sohbet (`.ees/templates/open-team.md`), türü Karar. Yazan kişiye atanmış, sohbeti başlamamış takım varsa (kaydında
+    takımın kendi girdisi yok) "Sohbet" başlıklı tek soru sorulur, önerisiz; yalnız önce yapılması gereken takımı (o şablonun 2. maddesi) sorar
+    ("Onay motoru eki (MOD-0023) takımının sohbeti başlamadı: şimdi açayım mı?"). Seçenekler: [Evet, aç], açıklaması: kule
+    o takımın sohbetini bu klasörde açar, sohbet önce kim yazdığınızı sorar; [Şimdi değil], açıklaması: takım bekler,
+    sonra buraya "sıradakini aç" yazmanız yeter. Öbür başlamamış takımlar soruya girmez, tabloda görünür. Atama
+    cevabıyla aynı turda kurulan takımlar için bu soru sorulmaz: kule ilkinin sohbetini hemen açar.
   - Kutunun çizimi: aracın kendi soru kutusu (Claude Code'da `AskUserQuestion`), rapordan hemen sonra, aynı turda; seçenek
     seçilince cevap sahibin mesajı olarak gider. Gömülü pencere (`show_widget`) soru için kullanılmaz: düğmesi cevabı
     göndermez, yalnız mesaj kutusuna yazar. Kutu çizgi resmiyle metin olarak da yazılmaz.
@@ -111,7 +117,7 @@ satırı birlikte en çok altı satırdır; tablo, bilgi satırları, takım lis
 - **Sonuç:** raporun ilk cümlesi; raporun neyin üstüne geldiğini ve kulenin ne yaptığını söyler ("Teyidiniz kayda geçti; iki
   belgeyi okudum."). Açılış raporunda: "Kule açıldı; kaydı okudum."
 - **Sonra:** yalnız soru varsa, raporun son satırı; cevaplardan sonra kulenin ne yapacağı, tek cümle ("Sonra: takımlar
-  açılınca her biri için size tek satırlık komut veririm.").
+  açılınca ilkinin sohbetini ben açarım; sıradakini siz isteyince.").
 - **Çalışan (Kule satırı):** tek satır: "Çalışan: N takım açık (en çok 12) · kayıt SS:DD'de okundu"; N kapanmamış her takımdır (tanımı kule komutunda), durdurulmuş dahil.
 - **İlk açılış:** yalnız kaydın kurulduğu raporda, "Kule" satırının hemen altında tek satır: "İlk açılış: kayıt kuruldu ·
   sessizlik süresi N saat". Ne kurulduğunun dökümü ve klasör ya da dosya yolu yazılmaz; yalnız sahip "ayrıntı" deyince
@@ -128,6 +134,8 @@ satırı birlikte en çok altı satırdır; tablo, bilgi satırları, takım lis
     bitti, kabule hazır; sizi bekliyor; onay bekliyor; bekliyor) sözünü korur, 🔴 ve "(N saattir)" alır (ör. "🔴 bekliyor
     (5 saattir)"; durduruldu 🔴 almaz, çünkü durması beklenir); öteki her durum, "cevap verildi, takım okumadı" dahil, 🔴 haber alınamadı olur.
   - Son haber: takımın son girdisinin saati.
+  - Takımın kaydında kendi girdisi hiç yoksa bu sıraya bakılmaz: Durum "⚪ sohbeti başlamadı", İlerleme ve Son haber
+    "—" yazılır; süre aşımı işlemez.
 - **MVP:** yalnız MVP varsa, MVP başına bir satır, kayıttaki son `MVP` girdisinin (bölünmüşse aynı sürümün bütün parçalarının) plan adı ve sürümüyle ("MVP-1 · plan
   sürüm 2: 3 modülden 0'ı bitti").
 - **Biten:** kayıttaki son rapor saatinden beri bitenler, saatiyle; kulenin bu turda bitirdiği iş de (ör. "plan okundu: 3 modül, numaraları ana planla tutuyor"); yoksa satır yazılmaz.

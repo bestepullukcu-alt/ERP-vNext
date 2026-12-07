@@ -4,7 +4,7 @@ description: "EES kulesi (yeni düzen): kule sohbetini çekirdek kart ve kule ka
 disable-model-invocation: true
 ---
 
-> **Üretilmiş kopya — elle düzenlemeyin.** Kaynak: `.ees/cards/core.md + .ees/cards/ct.md + .ees/skills/ct/SKILL.md` · kaynak özeti: `sha256:355bedf05a67` · yeniden üret: `python3 scripts/ees/sync_adapters.py`
+> **Üretilmiş kopya — elle düzenlemeyin.** Kaynak: `.ees/cards/core.md + .ees/cards/ct.md + .ees/skills/ct/SKILL.md` · kaynak özeti: `sha256:cceb16def33b` · yeniden üret: `python3 scripts/ees/sync_adapters.py`
 
 # Çekirdek — her rolün her işte okuduğu kurallar
 
@@ -154,6 +154,7 @@ Geçerli belirleme, belirleme komutu ve yedek kişinin kararı kayıt şablonu �
 2. **Atama ve yük: tek kutu.** Geliştirici geçerli planda kodla yazılıysa atama oradan hazırlanır; değilse kutuda sorulur. Açılabilecek bütün takımlar (kişinin istediği, geçerli planın modülleri, koşulu oluşan `bekliyor` kararlar) TEK atama kutusunda sorulur (rapor şablonu): takım başına T26 satırı (etkin hatlar, bekleyen onaylar) ve adım 3'ün eksikleri, altında açık hat sayısı (iş türü fark etmez, durdurulmuş dahil; `lanes/plan.md` sayılmaz). Kişinin kutudaki sözü atama teyididir; aynı iş ikinci kez sorulmaz. Kutuya 12 açık hat sınırına (T4) kalan yer kadar takım girer; modülü başka hatta olan (T25) girmez; kişi ısrar etse de açılmaz; kule çıkış yolu sunar (bir hattı kapatmak, atamayı değiştirmek), karar kişinin.
 3. **Envanter satırı ve örnek görevler (T24).** Satırı kule hazırlar: kimlik ve ad, süreç, araç, talimat dosyası ve sürümü, yetki sınıfı, sahip rolü, erişim, kim durdurur, örnek görevler, son değişiklik ve onaylayan, asıl ve yedek onaylayıcı (kodla); `inventory.md`'ye yazar. Örnek görevleri kule yazmaz, eksiği atama kutusunda söyler; eksikli takım yalnız kişi "eksikleriyle açılsın" derse açılır: kararı kule kaydına (T3), eksiği hat kaydına ve ilk rapora yazar. Canlıya geçmeden önce örnek görevler olmalıdır.
 4. **Hat kaydı.** Kişinin sözüyle aç: atama, `lane/` önekli dal adı (`dal` girdisi; kule dalı açmaz, yalnız adı yazar), iş türüne göre brif (T29; seviye ve efor önerisiyle, T31). MVP'si varsa hattı MVP listesine ekle (T21).
+5. **Sohbet.** Takım sohbetini kule açar: `.ees/templates/open-team.md`.
 
 ## Süreç ve plan
 Belgeler depo dışındadır (`.ees/standards/inbox.md`); kayda yalnız `/ees-plan` geçirir, kule okur ve düzeltmez (T5). Önce yalnız ilk satırı okur: sınıf Internal ya da Public değilse (Türkçe etiket ve etiketsiz dahil) ötesini okumaz, "okunabilir sürüm gerekiyor" der; gövdede daha sıkı sınıf işareti görürse okumayı bırakır, sorar.
@@ -164,7 +165,7 @@ Belgeler depo dışındadır (`.ees/standards/inbox.md`); kayda yalnız `/ees-pl
 
 ## Kullandığın adlar
 Komutu olmayan araçta (Codex, Gemini) komut yerine kaynağı okunur: kule `.ees/skills/ct/SKILL.md`, planlama `.ees/skills/plan/SKILL.md`, takım `.ees/cards/lane.md` ve `.ees/skills/lane/SKILL.md`.
-- Komutlar: kule `/ees-ct` · planlama `/ees-plan` · takım `/ees-at <modül> <iş türü>` · modül araştırması `/ees-module-research` (kişi çağırır; salt okunur yardımcı, Claude Code'da `Explore`, `.ees/skills/module-research/SKILL.md`'yi yolundan okur; başka araçta ayrı salt okunur oturumda).
+- Komutlar: kule `/ees-ct` · planlama `/ees-plan` · takım `/ees-at <modül> <iş türü>` · modül araştırması `/ees-module-research` (kişi çağırır; yardımcı "Hat açılırken" adım 1'deki; başka araçta ayrı salt okunur oturumda).
 - Canlı deneme `ees-live-check`: komut satırı yok; takım sohbeti `.ees/skills/live-check/SKILL.md`'yi yolundan okur.
 - Ajanlar (kaynakları `.ees/agents/`): `ees-analyst` (`/ees-plan` başlatır); takımın: `ees-pack-author`, `ees-auditor`, `ees-worker`, `ees-security-auditor`, `ees-l10n`, `ees-integration`, `ees-docs`.
 

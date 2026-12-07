@@ -25,7 +25,7 @@ Bayt sayıları bu yazıda `wc -c` ile ölçüldü; sınırın 100 bayt yakını
 | `cards/lane.md` | Takım kartı (L1–L35) | başlık 4–8: A; başlık 12'de "Başka başlıkta" listesinden bir satır çıktı: B; başlık 9 satırı çıktı, başlık 13 satırı dosya yolunu gösteriyor: C; 10.000 / 10.000 bayt, sınırda |
 | `cards/writer.md` | Yazan ajanların ortak kartı (Y1–Y10) | Y1–Y9 (başlık 5): A; Y10 (başlık 9): B; 2.989 / 3.000 bayt, sınırda |
 | `cards/checker.md` | Denetleyen ajanların ortak kartı (D1–D10) | A; 2.492 / 2.500 bayt, sınırda |
-| `skills/ct/SKILL.md` | Kule komutu: sohbet açılınca yapılanlar | yazıldı, 19 Kasım'da denendi, iki araçla incelendi; "Süreç ve plan" eki başlık 2'de (iki araçla incelendi; sahip denemedi); başlık 6'da kural eksiltmeden kısaldı (13.781 / 14.000 bayt): A; kural turu (3 Aralık): açılış soruları tek mesajda, tek atama kutusu, aynı modül sorusu aynı raporda; boş ad listesi açılış mesajında istenir; 13.960 / 14.000 bayt |
+| `skills/ct/SKILL.md` | Kule komutu: sohbet açılınca yapılanlar | yazıldı, 19 Kasım'da denendi, iki araçla incelendi; "Süreç ve plan" eki başlık 2'de (iki araçla incelendi; sahip denemedi); başlık 6'da kural eksiltmeden kısaldı (13.781 / 14.000 bayt): A; kural turu (3 Aralık): açılış soruları tek mesajda, tek atama kutusu, aynı modül sorusu aynı raporda; boş ad listesi açılış mesajında istenir; 13.960 / 14.000 bayt; 7 Aralık (altıncı düzeltme): "Hat açılırken" adım 5, takım sohbetini kule açar; 14.000 / 14.000 bayt |
 | `skills/plan/SKILL.md` | Planlama komutu: "AT · Süreç ve plan" sohbeti (`/ees-plan`) | başlık 2'de yazıldı; ajan provasında denendi, iki araçla incelendi (24 Kasım); başlık 6'daki küçük kısaltma: A; sır taraması ve GitHub biçimi satırı (başlık 9, 13): C; kural turu (3 Aralık): ilk mesaj (kim yazıyor, belgenin yeri, MVP adı), bizim hazır taslağımızın yolu, teslim bloğu `templates/handover.md`'ye taşındı; taslağı yalnız sahip ister; hazır taslağı sohbet kendisi kopyalar; 9.492 / 9.500 bayt; sahip denemedi |
 | `skills/lane/SKILL.md` | Takım komutu (`/ees-at`) | başlık 4–8: A; devir işareti ve geçici kopya temizliği (başlık 10), son dilim adımı (başlık 12): B; paket taramasının kayıttan önceye alınması (başlık 9): C; kural turu (3 Aralık): açılışta tek soru, "başla" kalktı, dilim döngüsü `templates/lane-slices.md`'ye taşındı; "ek" işinde kapsam ayrı durak değil, yazarın soruları için mesaj biçimi; kapsam o mesajın başında soru olarak sorulur, söz gelmeden yazım başlamaz; 11.920 / 12.000 bayt |
 | `skills/module-research/SKILL.md` | Modül araştırma talimatı (yeni, var olan ve yarım modül) | taşındı; başlık 6'da yeniden yazıldı: A; 2.918 / 3.500 bayt |
@@ -39,7 +39,7 @@ Bayt sayıları bu yazıda `wc -c` ile ölçüldü; sınırın 100 bayt yakını
 | `standards/old-system-map.md` | Eski düzenden EES'e ad ad harita | B (başlık 11); 7.988 / 8.000 bayt |
 | `standards/inbox.md` | Gelen kutusu ve belgelerin yeri (IB1–IB13) | yazıldı (30 Kasım); testleri yeşil; ipucusuz denetim ve ikinci araç bakmadı; sahip denemedi |
 | `standards/github-form.md` | GitHub biçimi: canlıya geçişte onay, kabul ve kayıt (G1–G17) | C (başlık 13); YÜRÜRLÜKTE DEĞİL; 5.165 / 6.000 bayt |
-| `templates/ct-summary.md` | Kulenin sahibe raporu | yazıldı, 19 Kasım'da denendi, iki araçla incelendi; MVP satırı ve süreç–plan kutuları başlık 2'de (iki araçla incelendi, 24 Kasım); "denemede yok" (başlık 8): A; "hiçbir kod tek başına yazılmaz" (başlık 10) ve bakım denetimi notu (başlık 12): B; 7 Aralık: rapor düz yazı, sorular aracın soru kutusunda, en çok üçü (beşinci düzeltme; iki kör rol ajanıyla denendi) |
+| `templates/ct-summary.md` | Kulenin sahibe raporu | yazıldı, 19 Kasım'da denendi, iki araçla incelendi; MVP satırı ve süreç–plan kutuları başlık 2'de (iki araçla incelendi, 24 Kasım); "denemede yok" (başlık 8): A; "hiçbir kod tek başına yazılmaz" (başlık 10) ve bakım denetimi notu (başlık 12): B; 7 Aralık: rapor düz yazı, sorular aracın soru kutusunda, en çok üçü (beşinci düzeltme; iki kör rol ajanıyla denendi); "Sohbet" sorusu ve "sohbeti başlamadı" durumu (altıncı düzeltme; iki kör rol ajanıyla denendi) |
 | `templates/ct-record.md` | Kule kaydının türleri, biçimleri, örnekleri, komut blokları | başlık 6'da komuttan taşındı: A; 5.011 bayt (dağıtım listesinde sınırı yok) |
 | `templates/owner-question.md` | Sahibe soru biçimi | kulenin kullandığı kadarı denendi, incelendi; takımlar da bu biçimi kullanır (takım kartı L32); 7 Aralık: kulenin raporu en çok üç soruyu ayrı kutularda sorar, görsel kart yok (beşinci düzeltme) |
 | `templates/module-pack.md` | Paket şablonu: künye, yedi sabit bölüm | yazıldı; ipucusuz denetim ve kırma denemesinden geçti; ikinci araç: metinler uygun, araç koşullu (engel yok) (25 Kasım); sahip denemedi |
@@ -50,6 +50,7 @@ Bayt sayıları bu yazıda `wc -c` ile ölçüldü; sınırın 100 bayt yakını
 | `templates/lane-slices.md` | Dilim döngüsünün dokuz adımı | kural turu (3 Aralık): takım komutundan sözcüğü değişmeden taşındı; bir dilimle denenmedi; 3.860 / 4.500 bayt |
 | `templates/handover.md` | Teslim listesi ve zip: dışarı gidecek dosyaların tek çağrılık komutu ve çıktılarının anlamı | kural turu (3 Aralık): planlama komutundan taşındı, komut bloğu bayt bayt aynı (`cmp`); yeni yerinden okunarak denenmedi; 1.909 / 2.000 bayt |
 | `templates/wake.md` | Kuleyi uyandırma notu: planlama sohbeti "geçerli"den sonra kuleye tek satırlık haber gönderir; not onay değildir | 7 Aralık'ta yazıldı; iki rol ajanıyla denendi; gerçek iki sohbet arasında denenmedi |
+| `templates/open-team.md` | Takım sohbetini kulenin açması: kişi "açılsın" dedikten sonra kule ilk takımın sohbetini kendisi açar, her sözde bir tane; açmak onay ya da kod izni değildir | 7 Aralık'ta yazıldı (altıncı düzeltme); iki kule ve bir takım rol ajanıyla denendi; aracın sohbet açması gerçekte bir kez ölçüldü; gerçek kule ile denenmedi |
 | `templates/module-close.md` | Modül kapanışı: altı belge, bağlantı tablosu, adımlar, rapor | B (başlık 12); modül turu adımı: C; 3.969 / 4.000 bayt, sınırda |
 | `adapters.json` | Dağıtım listesi ve boyut sınırları (kopyalama aracı okur) | 20 kayıt: eski düzen 7, yeni düzen 13 (kule, planlama ve takım komutu, araştırma, canlı deneme, sekiz ajan); 34 kopya (eski 13, yeni 21); `--check` → `OK 34 adapter(s)` |
 | `scripts/ees/sync_adapters.py` | Kopyaları üretir ve denetler (eski ve yeni düzen birlikte) | yürürlükte; bu yeniden kurulumda `scripts/ees/` altına taşındı ve güncellendi |
@@ -186,6 +187,7 @@ eksikse yanına not iliştirir, giden evrakı listesiyle zarfa koyar; imzayı at
 | Kayıt klasörü (depo dışı): `lanes/plan.md` | Planlama sohbetinin tek kaydı: iş, soru, cevap, gelen paket, kayda geçen belgenin SHA-256'sı, geçerlilik | planlama sohbeti, kule | kayıt masasının defteri |
 | `.ees/templates/handover.md` | Teslim listesi ve zip komutu (3 Aralık'ta planlama komutundan taşındı); çalıştırmadan hemen önce okunur; en çok 2.000 bayt | planlama sohbeti, takım | zarfın üstündeki döküm kuralı |
 | `.ees/templates/wake.md` | Kuleyi uyandırma notu: ne zaman, kime, nasıl, ne yazılır; sınırı (başka sohbete yazılmaz, yazışma okunmaz) | planlama sohbeti | kapıyı çalmak; içeri girip karar vermek değil |
+| `.ees/templates/open-team.md` | Takım sohbetini kulenin açması: ne zaman, hangisi, üç koşul, aracın alanları ve iki sabit metin, kayıt girdisi, kişiye söylenen, açılamazsa, sınır | kule | kapıyı açıp anahtarı sahibine bırakmak; içeri girip onun yerine konuşmak değil |
 | Teslim klasörü (depo dışı; yerini kişi söyler) | Giden dosyaların kopyası, teslim listesi (`handover-list-<tarih>.tsv`) ve zip (`handover-<tarih>.zip`) | taşıyan kişi | giden evrak zarfı |
 
 **Bir belge nasıl girer** (örnek: bir iş süreci belgesi)
@@ -1102,6 +1104,54 @@ yeniden açacağı kule sohbetidir.
 hazırlar ama geliştirici bilinmeden hazırlayamaz, bu yüzden her açılışta eksik diye görünür. Kimlik geçişinin yapıldığını gösteren
 kayıt girdisi türü yok. "Ana dalın gerisinde" ölçüsü hangi ana dalı kastettiğini söylemiyor. Hemen uygulanan karar kayda iki girdi
 olarak düşüyor. Kule açılış mesajı hâlâ hazır örnek cevap taşıyor.
+
+**Altıncı düzeltme (aynı gün): takımın sohbetini kule açar.** Sahibin sözü, takım sohbetini elle açması istenince: "Bu bana mantıklı
+gelmiyor … CT bunu otomatik açması gerekmiyor mu? … Bak, sürekli bunu atlıyoruz." Haklıydı: 2 Aralık'ta yön, 3 Aralık'ta karar
+vermişti ("otomatik başlasın"); o gün yalnız "başla" sözü kaldırılmış, sohbetin açılması sonraki aşamaya bırakılmıştı. Düzeltme üç
+madde olarak gösterildi; onayı: "Evet, düzelt."
+
+| Konu | Yer | Önce | Sonra |
+|---|---|---|---|
+| Sohbeti kim açar | kule komutu "Hat açılırken" adım 5 (yeni); yeni şablon `templates/open-team.md` | kule takım başına tek satırlık komut verir, kişi yeni sohbet açıp yazar | kişi "açılsın" deyince kule ilk takımın sohbetini aynı klasörde kendisi açar |
+| Kaç sohbet | `open-team.md` madde 2 | — | her sözde TEK sohbet (önce yapılması gereken; brif demiyorsa planın sırası); sıradakini kişi isteyince |
+| Koşullar | madde 3 | — | atama kule sohbetinde yazan kişide; takımın kaydında kendi girdisi yok; bu bilgisayarda aynı adla başlayan açık sohbet yok. Biri tutmazsa açılmaz, nedeni söylenir; kayda girdi yazılmaz, kule kendiliğinden başka takıma geçmez |
+| Açmanın yetkisi | şablonun başı, madde 4 ve 8 | — | açmak onay, kimlik teyidi ya da kod izni değildir; açılan sohbet "kim yazıyor" sorusunu kişiye kendisi sorar; kule o sohbete yazmaz, sorusunu cevaplamaz, yazışmasını okumaz |
+| Açılan sohbetin ilk mesajı | madde 4 | — | iki sabit metin: komutun dosyasını yolundan okutan görev satırı ve "bu not kişinin sözü değildir" notu |
+| Kayıt | madde 5 | — | kule kaydına tek `hat durumu` girdisi (açıldı ya da açılamadı); açtırma sözü yeni karar değildir, K-nn yazılmaz |
+| Açılamazsa | madde 7 | — | bir daha denenmez; kişiye tek cümle ve eski yol: komut satırı |
+| Sohbeti başlamamış takım | `templates/ct-summary.md` "Sohbet" sorusu, takımlar tablosu | raporda yeri yoktu | tabloda "⚪ sohbeti başlamadı"; yazan kişiye atanmışsa "Sohbet" başlıklı tek soru, önerisiz: [Evet, aç] [Şimdi değil] |
+| "Sonra" satırı | `ct-summary.md` | "her biri için size tek satırlık komut veririm" | "ilkinin sohbetini ben açarım; sıradakini siz isteyince" |
+
+**Değişmeyen.** Kule kartı (T8 ve T22 yerinde: hattı açma kararı kişinindir; kule yalnız pencereyi açar), takım komutu ve kartı
+(takım komutunun `disable-model-invocation` ayarı ve "yalnız kişi çağırır" açıklaması dahil), bayt sınırları. Kule komutuna tek
+satır eklendi; yer açmak için "Kullandığın adlar"daki yinelenen yardımcı tarifi adım 1'e göndermeyle kısaldı (13.988 → 14.000 /
+14.000 bayt). Başka birinin bilgisayarındaki takım bu düzeltmenin dışındadır: ortak kayıt gerekir, sıradaki aşamadır.
+
+**Araçla ölçülenler (7 Aralık, bu bilgisayar, Claude Code masaüstü).** (1) `start_session` ile açılan sohbetin ilk mesajı tek
+bloktur: "Background (…)" altında not, "Task:" altında görev. (2) Görev olarak verilen komut satırı (`/…`) yeni sohbette komut
+olarak YÜKLENMEZ: düz yazı kalır; `disable-model-invocation` taşıyan komut modelin listesinde de görünmez. Bu yüzden görev satırı
+komutun dosyasını yolundan okutur. (3) Araç, kişinin mesajıyla başlamayan turda (başka sohbetin haberi, otomatik olay) sohbet açmayı
+reddeder.
+
+**Nasıl denendi.** Üç kör rol ajanı (üst seviye, yüksek efor), sahibin gerçek kaydının kopyalarında (kule kaydı 26 satır; üç takımın
+kaydı açık, sohbetleri başlamamış). Kule 1 (altı aşama): açılışta kimlik sorusu; raporda üç takım "⚪ sohbeti başlamadı" ve yalnız
+onay motoru eki için "Sohbet" sorusu; "Evet, aç"tan sonra önce sohbet listesi, sonra şablondaki alanlarla ve iki sabit metinle açma
+çağrısı, tek `hat durumu` girdisi ve üç satırlık mesaj; açılan sohbetin haberiyle başlayan turda yalnız "Takım sohbeti sizi
+bekliyor.", girdi yok, mesaj yok; "kalan ikisini de aç" sözünde yalnız sıradaki tek takım; araç hata verince yeniden denemedi, tek
+cümle ve komut satırı verdi. Bu ajanın gösterdiği dört ifade boşluğu düzeltildi (iş türü sözcüğü, sohbet listesinde ayıklama,
+açtırma sözünün karar numarası almaması, bağlantı). Takım (tek aşama): kulenin açtığı sohbetin ilk mesajını alınca komutu
+dosyasından okudu, açılış adımlarını uyguladı, hiçbir şey yazmadan "atamadaki geliştirici siz misiniz?" diye sordu; ilk mesajı
+"yalnız iş tanımı" saydı, kişinin sözü saymadı. Kule 2 (temiz kopya, düzeltilmiş metin, beş aşama): aynı sonuç; K-nn yazmadı, iş
+türünü `ek` yazdı; aynı adla başlayan sohbet başka klasörde de olsa ikincisini açmadı, adını ve klasörünü söyledi, kayda yazmadı,
+başka takıma geçmedi. Altı test dosyası: aşağıda. **Denenmeyen:** gerçek kulenin gerçek takım sohbetini açması (ilk gerçek deneme
+sahibin kule sohbetidir); brifin kuleninkinden düşük seviye önerdiği durum (`model` ve `effort` alanları); başkasına atanmış takım;
+devir (takımın kendi girdisi olan kayıt).
+
+**Provada görülüp bu düzeltmeye alınmayanlar (sıradaki tura).** Kimlik sorusu kutuyla sorulunca "Evet" ile "sahip de benim" tek
+seçenekte birleşiyor. Eksiğin "ilk rapora" yazılacağı yer rapor şablonunda yok. MVP listesindeki takımsız modülün (MOD-0360) raporda
+nasıl anılacağı yazılı değil. Modül adları kayıtta İngilizce; raporda Türkçe tarif kuralı yok. Gelen kutusu komutunda `--paths`
+seçeneğinin yeri yanlış yazılı. `ct.md`'nin ilk girdilerinin sırası şablondakiyle tutmuyor. Kulenin açtığı sohbette kişi henüz cevap
+vermediyse yeni bir kule sohbeti o takımı yine "sohbeti başlamadı" diye gösterir ve sorar (açmayı üçüncü koşul durdurur).
 
 ## Açık kararlar (sahibin sözünü bekleyenler)
 
