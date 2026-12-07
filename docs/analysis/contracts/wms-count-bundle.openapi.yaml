@@ -88,13 +88,26 @@ info:
     filter; total is the filtered count, paging and order are unchanged. No operation, permission, error code, enum, required list or event
     changed; contractVersion stays "v1". The 1.1.0 text above is kept as written; nothing of 1.1.0 was changed or removed except
     info.version, x-source-pack (appended), x-changelog (one line appended) and this appended paragraph.
-  version: 1.2.0
+
+    1.3.0 (CT single-writer step, additive over 1.2.0 — MOD-0181 r9 / Revizyon 9b, owner decision AA-7 / D-26; frozen after the r9
+    approval row and before the DL-7 code and tests, pack §18 / §24): four eyes covers the reject decision too. rejectCountVariance answers
+    403 COUNT_SELF_APPROVAL_FORBIDDEN when the caller counted the line (countedBy) or submitted its count (submittedBy) — on an
+    AwaitingApproval line and on an Approved line whose correction was Refused; the cycle-count.variances.reject key does not lift it and no
+    setting turns it off. The check runs after the count state, If-Match and the line state (a line that cannot take a reject answers 409
+    first), like approveCountVariance. A refused request writes nothing — the line, its decision, version and events, the central audit and the
+    ledger stay unchanged — and leaves no key (rule 5). requestCountRecount and resolveCountAdjustmentIntegrity (its Reject decision included)
+    are NOT under four eyes. The code is the catalogue's existing COUNT_SELF_APPROVAL_FORBIDDEN (403), read now as "the counter / submitter
+    approves or rejects"; no new code. The 1.2.0 text above is kept as written; nothing of 1.2.0 was changed or removed except info.version,
+    x-source-pack (appended), x-changelog (one line appended), the rejectCountVariance x-error-codes list (COUNT_SELF_APPROVAL_FORBIDDEN
+    appended) and this appended paragraph — the catalogue meaning, the operation summary, its responses (403 is already declared, AuthError)
+    and x-implemented-by-slice are unchanged.
+  version: 1.3.0
   x-status: FROZEN
   x-owner: MOD-0181
   x-owner-service: Diten.InventoryService
   x-authored-by: control-tower
   x-source-proposal: docs/analysis/contracts/drafts/wms-count-bundle-v1-proposal.md
-  x-source-pack: "execution/domains/supply-chain-execution/module-packs/MOD-0181-cycle-counting.md r8 (sha256 f943ab48c0bcdcab512cc1fd21dd80e0710649b29bb520fb90bae2f840eaa856); MOD-0181-FU01 r4 (sha256 3ccd6397e5f011b2159c67c09b97a4b241653578205bf8b365cc30e0f607f7ba)"
+  x-source-pack: "execution/domains/supply-chain-execution/module-packs/MOD-0181-cycle-counting.md r8 (sha256 f943ab48c0bcdcab512cc1fd21dd80e0710649b29bb520fb90bae2f840eaa856); MOD-0181-FU01 r4 (sha256 3ccd6397e5f011b2159c67c09b97a4b241653578205bf8b365cc30e0f607f7ba); MOD-0181 r9 (sha256 746afb6fa853d9a70bb008ae1eed0ba221e5a5bbb39e16c2c5d43264bfe5ccb1)"
   x-consumes: [INVENTORY-BUNDLE, LOCATION, TRACE-BUNDLE, PRODUCT-MASTER]
   x-implemented-by-slice:
     DL-1: [listCycleCounts, createCycleCount, getCycleCount, updateCycleCount, bulkDeleteCycleCounts, releaseCycleCount, cancelCycleCount, listCycleCountLines, listCycleCountEvents]
@@ -106,6 +119,7 @@ info:
     - "1.0.0 — CT freeze of DL-1…DL-4 (MOD-0181 pack r8; proposal §1 rules, §3 schemas, §4.1–§4.3 operations and the DL-4 row of §4.4, §5 error codes, §6 state machine). 22 operations, 25 COUNT_* codes. The DL-5 rows of §4.4 (Evidence Pack) are not frozen — they come in their own additive version. Code-truth notes (a)–(e) in the description."
     - "1.1.0 — additive (MOD-0181 DL-5 Evidence Pack, CT single-writer step after WP-0181-DL5-FIX-01 VERIFIED): proposal §3.11, the DL-5 rows of §4.4 and §5.3 — createCountEvidenceExport (POST /cycle-counts/{countId}/evidence-exports, cycle-count.evidence.export), listCountEvidenceExports (GET /count-evidence-exports) and getCountEvidenceExportFile (GET /count-evidence-exports/{exportId}/file, both cycle-count.evidence.read); CountEvidenceExport (closed, no null, 13 required members), CountEvidenceExportPage, CreateCountEvidenceExportRequest {idempotencyKey, format}, CountEvidenceFormat, CountEvidenceStatus, CountEvidenceLanguage; COUNT_EVIDENCE_NOT_FOUND (404), COUNT_EVIDENCE_INTEGRITY (500). Language rule written as the code does it (q-ordered Accept-Language, primary subtag, else en; CT DÜŞÜK-3). x-not-in-this-version removed. No existing path, parameter, property, type, required list, status code or enum value of 1.0.0 changed or was removed."
     - "1.2.0 — additive (MOD-0181-FU01 r4 line display codes and assignee filter, CT single-writer step before FU01 DL-1, Q-3 = A): CycleCountLine + locationCode, skuCode, skuName, lotNumber (optional Text, not in required; written once when the line is opened; skuName = PRODUCT-MASTER getSku name as is, not translated); listCycleCounts + assignedTo (query, uuid) and unassigned (query, boolean; both together 400 INVALID_REQUEST). No existing path, parameter, property, type, required list, status code, enum value or error code of 1.1.0 changed or was removed and CycleCountLine.description is unchanged; 25 operations, 27 codes."
+    - "1.3.0 — additive (MOD-0181 r9 four eyes on reject, owner decision AA-7 / D-26; CT single-writer step after the r9 approval row, before DL-7): rejectCountVariance x-error-codes + COUNT_SELF_APPROVAL_FORBIDDEN (appended; 403 when the line's counter or the count's submitter rejects — AwaitingApproval and Approved + Refused); requestCountRecount and resolveCountAdjustmentIntegrity stay outside four eyes. No path, parameter, property, type, required list, status code, response, enum value, catalogue entry or event changed or was removed; 25 operations, 27 codes."
   x-state-machines:
     cycleCount:
       - "— -> Draft: createCycleCount"
@@ -440,7 +454,7 @@ paths:
       operationId: rejectCountVariance
       summary: Line AwaitingApproval | (Approved + Refused) -> Rejected; reason 1-500
       x-permission: cycle-count.variances.reject
-      x-error-codes: [INVALID_REQUEST, COUNT_REASON_REQUIRED, IDEMPOTENCY_KEY_REUSED, COUNT_LINE_NOT_FOUND, COUNT_CONFLICT, COUNT_INVALID_STATE]
+      x-error-codes: [INVALID_REQUEST, COUNT_REASON_REQUIRED, IDEMPOTENCY_KEY_REUSED, COUNT_LINE_NOT_FOUND, COUNT_CONFLICT, COUNT_INVALID_STATE, COUNT_SELF_APPROVAL_FORBIDDEN]
       parameters: [{ $ref: '#/components/parameters/LineId' }, { $ref: '#/components/parameters/IdempotencyKey' }, { $ref: '#/components/parameters/IfMatch' }]
       requestBody:
         required: true

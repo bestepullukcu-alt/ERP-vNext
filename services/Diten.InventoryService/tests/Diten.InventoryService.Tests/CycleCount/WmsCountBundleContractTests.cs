@@ -20,11 +20,13 @@ namespace Diten.InventoryService.Tests.CycleCounting;
 /// MOD-0181 CT freeze step (the MOD-0178 §19.7 pattern) — the frozen <c>wms-count-bundle.openapi.yaml</c> itself, measured against the production
 /// code (not a copy of it):
 /// <list type="bullet">
-/// <item>the header: WMS-COUNT-BUNDLE 1.2.0 FROZEN, owner MOD-0181 / Diten.InventoryService, source pack r8 + MOD-0181-FU01 r4;</item>
+/// <item>the header: WMS-COUNT-BUNDLE 1.3.0 FROZEN, owner MOD-0181 / Diten.InventoryService, source pack r8 + MOD-0181-FU01 r4 + MOD-0181 r9;</item>
 /// <item>the 1.0.0 file is kept byte for byte as the fixture <c>Contract/Fixtures/wms-count-bundle-v1.0.0.openapi.yaml</c>, and 1.1.0 is 1.0.0
 /// plus exactly the named DL-5 additions (the MOD-0178 WMS-BUNDLE 1.1.0 pattern);</item>
 /// <item>the 1.1.0 file is kept byte for byte as the fixture <c>Contract/Fixtures/wms-count-bundle-v1.1.0.openapi.yaml</c>, and 1.2.0 is 1.1.0
 /// plus exactly the MOD-0181-FU01 additions (pack r4 §8.5: four optional line display members, two optional list filters);</item>
+/// <item>the 1.2.0 file is kept byte for byte as the fixture <c>Contract/Fixtures/wms-count-bundle-v1.2.0.openapi.yaml</c>, and 1.3.0 is 1.2.0
+/// plus exactly the MOD-0181 r9 addition (pack §18 r9 / 9b, AA-7 / D-26: <c>COUNT_SELF_APPROVAL_FORBIDDEN</c> on <c>rejectCountVariance</c>);</item>
 /// <item>the operations are exactly the routes the cycle-count controllers serve (DL-5 included), each with the action's <c>[HasPermission]</c>
 /// key, and the writes are the service's <c>RequestOp</c> operationIds;</item>
 /// <item>the error catalogue is exactly <c>CycleCountErrorCodes</c>; every other code an operation lists is an <c>InventoryErrorCodes</c> code;</item>
@@ -62,6 +64,18 @@ public sealed class WmsCountBundleContractTests
     private static readonly string[] V120LineMembers = ["locationCode", "skuCode", "skuName", "lotNumber"];
     private static readonly string[] V120ListParameters = ["assignedTo", "unassigned"];
 
+    private static string FixtureV120Path
+        => Path.Combine(TestInfrastructure.RepoPaths.ServiceRoot, "tests", "Diten.InventoryService.Tests", "Contract", "Fixtures", "wms-count-bundle-v1.2.0.openapi.yaml");
+
+    /// <summary>The 1.2.0 file as frozen by the CT step (commit 26e99b0ea, taken at the MVP-1 line ee02dfe11), LF line ends — the 1.3.0 comparison base.</summary>
+    private const string FrozenV120Sha256 = "3bacafc159ee093913c017de15bc3799a2a305a0b79026b955c2e5d5102402da";
+
+    /// <summary>
+    /// What 1.3.0 adds over 1.2.0 (MOD-0181 r9 / 9b §18, AA-7 / D-26) — nothing else may differ. The pin is the LF sha256 of the r9 approval row
+    /// (<c>execution/approvals/approvals.tsv</c>, MOD-0181 r9, approver GMG-ERP); a later header-only edit of the pack does not move it (§18 item 4).
+    /// </summary>
+    private const string R9PackSourceFragment = "; MOD-0181 r9 (sha256 746afb6fa853d9a70bb008ae1eed0ba221e5a5bbb39e16c2c5d43264bfe5ccb1)";
+
     private static IEnumerable<JsonObject> OperationNodes
         => File["paths"]!.AsObject().SelectMany(p => p.Value!.AsObject().Where(m => m.Value is JsonObject o && o["operationId"] is not null)
             .Select(m => m.Value!.AsObject()));
@@ -79,12 +93,12 @@ public sealed class WmsCountBundleContractTests
     }
 
     [Fact]
-    public void The_contract_is_WMS_COUNT_BUNDLE_1_2_0_frozen_owned_by_MOD_0181()
+    public void The_contract_is_WMS_COUNT_BUNDLE_1_3_0_frozen_owned_by_MOD_0181()
     {
         var info = File["info"]!;
         Assert.Equal("3.1.0", File["openapi"]!.GetValue<string>());
         Assert.Equal("WMS-COUNT-BUNDLE", info["title"]!.GetValue<string>());
-        Assert.Equal("1.2.0", info["version"]!.GetValue<string>());
+        Assert.Equal("1.3.0", info["version"]!.GetValue<string>());
         Assert.Equal("FROZEN", info["x-status"]!.GetValue<string>());
         Assert.Equal("MOD-0181", info["x-owner"]!.GetValue<string>());
         Assert.Equal(ServiceContract.ModuleId, info["x-owner"]!.GetValue<string>());
@@ -93,12 +107,14 @@ public sealed class WmsCountBundleContractTests
         Assert.Equal("docs/analysis/contracts/drafts/wms-count-bundle-v1-proposal.md", info["x-source-proposal"]!.GetValue<string>());
         Assert.Contains(" r8 (sha256 f943ab48c0bcdcab512cc1fd21dd80e0710649b29bb520fb90bae2f840eaa856)", info["x-source-pack"]!.GetValue<string>(), StringComparison.Ordinal);
         Assert.Contains(FuPackSourceFragment, info["x-source-pack"]!.GetValue<string>(), StringComparison.Ordinal);
+        Assert.EndsWith(R9PackSourceFragment, info["x-source-pack"]!.GetValue<string>(), StringComparison.Ordinal);
         Assert.Equal(CycleCountContract.BasePath, File["servers"]![0]!["url"]!.GetValue<string>());
         var changelog = Strings(info["x-changelog"]);
-        Assert.Equal(3, changelog.Length);
+        Assert.Equal(4, changelog.Length);
         Assert.StartsWith("1.0.0 — CT freeze of DL-1…DL-4", changelog[0], StringComparison.Ordinal);
         Assert.StartsWith("1.1.0 — additive (MOD-0181 DL-5 Evidence Pack", changelog[1], StringComparison.Ordinal);
         Assert.StartsWith("1.2.0 — additive (MOD-0181-FU01 r4 line display codes and assignee filter", changelog[2], StringComparison.Ordinal);
+        Assert.StartsWith("1.3.0 — additive (MOD-0181 r9 four eyes on reject", changelog[3], StringComparison.Ordinal);
         Assert.Null(info["x-not-in-this-version"]);
     }
 
@@ -121,6 +137,17 @@ public sealed class WmsCountBundleContractTests
             Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(System.Text.Encoding.UTF8.GetBytes(lf))).ToLowerInvariant());
         var fixture = Load(FixtureV110Path);
         Assert.Equal("1.1.0", fixture["info"]!["version"]!.GetValue<string>());
+        Assert.Equal("FROZEN", fixture["info"]!["x-status"]!.GetValue<string>());
+    }
+
+    [Fact]
+    public void The_v1_2_0_fixture_is_the_frozen_1_2_0_file_byte_for_byte()
+    {
+        var lf = System.IO.File.ReadAllText(FixtureV120Path).Replace("\r\n", "\n");
+        Assert.Equal(FrozenV120Sha256,
+            Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(System.Text.Encoding.UTF8.GetBytes(lf))).ToLowerInvariant());
+        var fixture = Load(FixtureV120Path);
+        Assert.Equal("1.2.0", fixture["info"]!["version"]!.GetValue<string>());
         Assert.Equal("FROZEN", fixture["info"]!["x-status"]!.GetValue<string>());
     }
 
@@ -173,13 +200,15 @@ public sealed class WmsCountBundleContractTests
     /// paragraph appended to the description (1.1.0's text is its prefix), the FU01 fragment appended to <c>x-source-pack</c> (the r8 part
     /// stays), the four optional <c>Text</c> members of <c>CycleCountLine</c> (not in <c>required</c>) and the two optional query parameters of
     /// <c>listCycleCounts</c>. <c>CycleCountLine.description</c>, the 25 operations and the 27 codes do not change; any other changed or removed
-    /// path, parameter, property, type, required list, status code, enum value or code turns this red.
+    /// path, parameter, property, type, required list, status code, enum value or code turns this red. Since 1.3.0 both sides are the frozen
+    /// fixtures (1.1.0 → 1.2.0; the historical evidence is kept).
     /// </summary>
     [Fact]
     public void The_1_2_0_change_is_additive_only_the_FU01_line_display_members_and_list_filters()
     {
         var before = Load(FixtureV110Path);
-        var after = (JsonObject)File.DeepClone();
+        var after = Load(FixtureV120Path);
+        var v120 = Load(FixtureV120Path);
         var (bi, ai) = (before["info"]!.AsObject(), after["info"]!.AsObject());
         Assert.Equal(("1.1.0", "1.2.0"), (bi["version"]!.GetValue<string>(), ai["version"]!.GetValue<string>()));
         Assert.StartsWith(bi["description"]!.GetValue<string>() + "\n1.2.0 (CT single-writer step, additive over 1.1.0", ai["description"]!.GetValue<string>(),
@@ -221,12 +250,55 @@ public sealed class WmsCountBundleContractTests
             afterParameters.Remove(parameter);
         }
 
-        var assignedTo = Assert.Single(File["paths"]!["/cycle-counts"]!["get"]!["parameters"]!.AsArray(), p => p!["name"]?.GetValue<string>() == "assignedTo")!;
+        var assignedTo = Assert.Single(v120["paths"]!["/cycle-counts"]!["get"]!["parameters"]!.AsArray(), p => p!["name"]?.GetValue<string>() == "assignedTo")!;
         Assert.Equal(("string", "uuid"), (assignedTo["schema"]!["type"]!.GetValue<string>(), assignedTo["schema"]!["format"]!.GetValue<string>()));
-        var unassigned = Assert.Single(File["paths"]!["/cycle-counts"]!["get"]!["parameters"]!.AsArray(), p => p!["name"]?.GetValue<string>() == "unassigned")!;
+        var unassigned = Assert.Single(v120["paths"]!["/cycle-counts"]!["get"]!["parameters"]!.AsArray(), p => p!["name"]?.GetValue<string>() == "unassigned")!;
         Assert.Equal("boolean", unassigned["schema"]!["type"]!.GetValue<string>());
 
         Assert.True(JsonNode.DeepEquals(before, after), "wms-count-bundle.openapi.yaml 1.2.0 changes more of 1.1.0 than the declared MOD-0181-FU01 additions.");
+    }
+
+    /// <summary>
+    /// 1.3.0 is ADDITIVE over the frozen 1.2.0 fixture (K16; MOD-0181 r9 / 9b §18 items 1–4, AA-7 / D-26, AC-58 (e)): the version, one appended
+    /// changelog line, one paragraph appended to the description (1.2.0's text is its prefix), the r9 fragment appended to <c>x-source-pack</c>
+    /// (the r8 and FU01 parts stay) and <c>COUNT_SELF_APPROVAL_FORBIDDEN</c> appended at the END of <c>rejectCountVariance</c>'s
+    /// <c>x-error-codes</c>. Nothing else: the catalogue entry (status 403, meaning), the operation summary, its responses and
+    /// <c>x-implemented-by-slice</c> are unchanged. Scope guard (AA-7): <c>requestCountRecount</c> and
+    /// <c>resolveCountAdjustmentIntegrity</c> do not list the code; <c>approveCountVariance</c>'s list is unchanged.
+    /// </summary>
+    [Fact]
+    public void The_1_3_0_change_is_additive_only_the_r9_four_eyes_on_reject()
+    {
+        var before = Load(FixtureV120Path);
+        var after = (JsonObject)File.DeepClone();
+        var (bi, ai) = (before["info"]!.AsObject(), after["info"]!.AsObject());
+        Assert.Equal(("1.2.0", "1.3.0"), (bi["version"]!.GetValue<string>(), ai["version"]!.GetValue<string>()));
+        Assert.StartsWith(bi["description"]!.GetValue<string>() + "\n1.3.0 (CT single-writer step, additive over 1.2.0", ai["description"]!.GetValue<string>(),
+            StringComparison.Ordinal);
+        Assert.Equal(Strings(bi["x-changelog"]), Strings(ai["x-changelog"]).SkipLast(1));
+        Assert.Equal(bi["x-source-pack"]!.GetValue<string>() + R9PackSourceFragment, ai["x-source-pack"]!.GetValue<string>());
+        foreach (var info in new[] { bi, ai })
+        {
+            info.Remove("version");
+            info.Remove("description");
+            info.Remove("x-changelog");
+            info.Remove("x-source-pack");
+        }
+
+        const string code = CycleCountErrorCodes.SelfApprovalForbidden;
+        JsonObject Op(JsonObject doc, string path) => doc["paths"]![path]!["post"]!.AsObject();
+        var beforeReject = Strings(Op(before, "/count-variances/{lineId}/reject")["x-error-codes"]);
+        var afterReject = Strings(Op(after, "/count-variances/{lineId}/reject")["x-error-codes"]);
+        Assert.DoesNotContain(code, beforeReject);
+        Assert.Equal([.. beforeReject, code], afterReject);
+        Op(after, "/count-variances/{lineId}/reject")["x-error-codes"] = JsonNode.Parse(System.Text.Json.JsonSerializer.Serialize(beforeReject));
+
+        // the catalogue entry is the existing one (403); recount and resolve-integrity stay outside four eyes (AA-7)
+        Assert.Equal("403", after["components"]!["x-error-codes"]![code]!["status"]!.GetValue<string>());
+        Assert.DoesNotContain(code, Strings(Op(after, "/cycle-counts/{countId}/recount")["x-error-codes"]));
+        Assert.DoesNotContain(code, Strings(Op(after, "/count-variances/{lineId}/resolve-integrity")["x-error-codes"]));
+
+        Assert.True(JsonNode.DeepEquals(before, after), "wms-count-bundle.openapi.yaml 1.3.0 changes more of 1.2.0 than the declared MOD-0181 r9 addition.");
     }
 
     /// <summary>
