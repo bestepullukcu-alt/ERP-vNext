@@ -185,7 +185,7 @@ canlı okuyucu — §4 Karar 4 aksini demedikçe); rol / izin şablonu ataması;
 DL-3 üretici tarafını **bağ okuyucu seam'i ile** kanıtlar (bağı test ikizi verir, kalıcı bağ gerekmez). Seam kanıtları: **AC-D30, AC-D31,
 AC-D34, AC-D36, AC-D37**. Bunlar yeşil olmadan MOD-0189 DL-2 başlamaz (MOD-0189 r4 §18 satır 306; AA-2). MOD-0189'un yarısı AC-BR18'dir.
 
-## 4. Kararlar (1–4 KARARLANDI — Beste 2026-12-03, `ct-owner-decisions-2026-12-03-12.md` QQ-1…QQ-4; 5–8 CT önerisiyle açık — 2026-12-07'de sahibe soruldu, karar gelene dek TBD)
+## 4. Kararlar (1–4 KARARLANDI — Beste 2026-12-03, `ct-owner-decisions-2026-12-03-12.md` QQ-1…QQ-4; 5–8 KARARLANDI — Beste 2026-12-07, `ct-owner-decisions-2026-12-07-01.md` CCC-26…CCC-29)
 
 1. **Bağlayıcı paket sürümü — KARARLANDI (QQ-1): kod r4 ile başlar; r5e onay satırı DL-3 kabul / PR turunda.** r4 (`5619413d…`, satır 123, `main`'de) onaylı; r5e (`c72ac6e0…`) onaysız ve yalnız bu worktree'de; BB-7
    "r5, DL-3 ile aynı onay turunda". Seçenekler:
@@ -215,13 +215,13 @@ AC-D34, AC-D36, AC-D37**. Bunlar yeşil olmadan MOD-0189 DL-2 başlamaz (MOD-018
    Gateway kolu "canlı turda" (WP-0186-DL6 RC-8 deseni), kabul o zamana dek KOŞULLU; (b) DL-3'e gerçek yetki kaynağı eklenir — paket
    kapsamında yazılı değil, paket revizyonu ister. İnceleme r4 F-1 (başlıksız / doğrulanamayan şirketin kodu yok) aynı kararda ele alınır:
    CT önerisi bugünkü davranışın ölçülüp rapora yazılması, yeni kod eklenmemesi.
-5. **Seam'in üretim kaydı — CT önerisi, Beste teyit eder.** "Unconfigured" (her zaman "bağ yok") uygulama DL-3'te kaydedilir; MOD-0189 DL-2 gerçek
+5. **Seam'in üretim kaydı — KARARLANDI (CCC-26): geçici "bağ yok" uygulaması.** "Unconfigured" (her zaman "bağ yok") uygulama DL-3'te kaydedilir; MOD-0189 DL-2 gerçek
    uygulamayla değiştirir. Gerekçe: `Superseded` içerik yolu A-8 tamamlanmadan üretimde kapalı kalır.
-6. **Q-6 ölçüm kaydının yeri — TBD** (`docs-organization` beş sorusu; `docs/` köküne konmaz). CT önerisi:
+6. **Q-6 ölçüm kaydının yeri — KARARLANDI (CCC-27): aşağıdaki CT önerisi.** (`docs-organization` beş sorusu; `docs/` köküne konmaz). CT önerisi:
    `docs/records/audits/2026-12/mod0188-q6-warehouseid-uuid-count-<tarih>.md`.
-7. **Gateway negatif testi (DL-3 kanıt hücresi "Gateway / HTTP negatif testi") — TBD.** (a) Süreç içi HTTP host + `ocelot.json:11-17`
+7. **Gateway negatif testi (DL-3 kanıt hücresi "Gateway / HTTP negatif testi") — KARARLANDI (CCC-28): (a) ve (b) ikisi birden.** (a) Süreç içi HTTP host + `ocelot.json:11-17`
    rota ölçümü (yeni uç eklenmediğinin `git diff` kanıtı); (b) gerçek Gateway 5000 üzerinden canlı turda. Geliştirici filo başlatmaz.
-8. **Onay satırı notu (gözlem).** r4 `Teslim dilimleri` (r4 satır 48) onay satırının `note` alanına "DL-1 / DL-2 sınır cümleleri (tablo altı)
+8. **Onay satırı notu (gözlem) — KARARLANDI (CCC-29): onay satırına dokunulmaz, not DL-3 kabul kaydına yazılır; r5e satırı doğru notu taşır.** r4 `Teslim dilimleri` (r4 satır 48) onay satırının `note` alanına "DL-1 / DL-2 sınır cümleleri (tablo altı)
    bağlayıcıdır; başlık listesi kapsamı genişletmez" yazılmasını ister; `approvals.tsv:123`'ün `note` alanı "onay bekliyor — Ali (GMG-ERP);
    sahip kararları …" der, bu cümleyi taşımaz (onay PR #465'in `GMG-ERP` tarafından birleştirilmesiyle verildi). DL-3 kapsamını değiştirmez;
    düzeltme gerekip gerekmediği Beste / Ali kararı.

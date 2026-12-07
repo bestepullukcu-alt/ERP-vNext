@@ -33,3 +33,8 @@
 | CCC-23 | PM-LIVE-02 yükleme yolu | Excel 20 üründen fazla → **Y-2: betik, yalnız MDM API üzerinden** (doğrudan Mongo yok; token'ı Beste verir; Excel depoya konmaz). |
 | CCC-24 | Aktif Bitmiş Ürün (FG-) | **Gerekiyor.** Bugün API ile Aktif yapılamıyor (submit ucu yok); Ali'den MDM işi olarak sıraya alınması istenir. |
 | CCC-25 | Ürün verisi eşlemesi | Ali'den gerçek veriler üzerinden "hangi bilgi hangi düzeye (GP / GSKU / LSKU / FG / Item) girer" örneği istenir; betik ve Excel sütunları bu örneğe göre kesinleşir. |
+| CCC-26 | MOD-0188 DL-3 Karar 5 (seam'in üretim kaydı) | **Geçici "bağ yok" uygulaması** DL-3'te kaydedilir; gerçek bağ MOD-0189 DL-2'de yazılır. `Superseded` içerik yolu o zamana dek üretimde kapalı kalır. |
+| CCC-27 | MOD-0188 DL-3 Karar 6 (Q-6 ölçüm kaydının yeri) | `docs/records/audits/2026-12/mod0188-q6-warehouseid-uuid-count-<tarih>.md` (denetim kayıtları klasörü). |
+| CCC-28 | MOD-0188 DL-3 Karar 7 (Gateway negatif testi) | **İkisi birden:** geliştirici süreç içi HTTP host + `ocelot.json` rota ölçümü (yeni uç yok, `git diff` kanıtı); gerçek Gateway 5000 kolu canlı turda. Geliştirici filo başlatmaz. |
+| CCC-29 | MOD-0188 DL-3 Karar 8 (r4 onay satırı notu) | **Onay satırına dokunulmaz** (append-only); eksik not cümlesi DL-3 kabul kaydına yazılır, r5e onay satırında doğru not yer alır. |
+| CCC-30 | Devam talimatı (2026-12-07 akşam) | Hat → main (kayıtları main'e taşıma), MOD-0191 (5069 + rota, küçük işler, DL-1 test açıkları), MOD-0182 DL-3, MOD-0187 BRD, MOD-0190 DL-4 ve 3D (MOD-0178-FU02) DL-1 için **"devam"**. Belge işleri paralel; kod işleri tek kuyrukta sırayla. Push/PR her biri için ayrıca sorulur. |
