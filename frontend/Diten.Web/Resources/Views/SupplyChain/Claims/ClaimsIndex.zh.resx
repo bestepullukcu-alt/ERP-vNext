@@ -11,10 +11,10 @@
   <data name="ClaimNumber" xml:space="preserve"><value>索赔编号</value></data>
   <data name="ClaimId" xml:space="preserve"><value>索赔 ID</value></data>
   <data name="ShipmentId" xml:space="preserve"><value>货运 ID</value></data>
-  <data name="ShipmentSelect" xml:space="preserve"><value>搜索并选择发货</value></data>
-  <data name="ShipmentPickerHelp" xml:space="preserve"><value>按发货编号或来源单据搜索。</value></data>
+  <data name="ShipmentSelect" xml:space="preserve"><value>搜索并选择货运</value></data>
+  <data name="ShipmentPickerHelp" xml:space="preserve"><value>按货运编号或来源单据搜索。</value></data>
   <data name="PickerSearching" xml:space="preserve"><value>正在搜索…</value></data>
-  <data name="PickerNoResults" xml:space="preserve"><value>没有匹配的发货。</value></data>
+  <data name="PickerNoResults" xml:space="preserve"><value>没有匹配的货运。</value></data>
   <data name="PickerUnavailable" xml:space="preserve"><value>无法加载列表。</value></data>
   <data name="OldRecord" xml:space="preserve"><value>旧记录</value></data>
   <data name="NameNotFound" xml:space="preserve"><value>未找到</value></data>
