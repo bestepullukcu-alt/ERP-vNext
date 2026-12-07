@@ -424,7 +424,7 @@ Her eksik: sorun (kaynak:satır, 2026-12-07 `origin/main` 971652cb7 okuması) ·
     bırakılan yollar (sonra-yaz en iyi çaba; Platform'a eşzamanlı HTTP) yalnız tarihçe içindir.
   - Yalnız veri **döndüğünde** kayıt yazılır. Bulunamayan ve başka kiracıya ait kimlik **aynı** işlemdir: 404, hiçbir kayıt (ne `Succeeded` ne
     `Denied`); aksi hâlde başka kiracının nesne kimliği çağıranın günlüğüne yazılır ve varlığı sızar.
-- **AC:** AC-14 … AC-17, AC-29, AC-31.
+- **AC:** AC-14 … AC-17, AC-29, AC-31, AC-36, AC-37.
 - **Test (sabotaj).** `Read_record_is_written_before_the_caller_receives_data` (sahte depo eklemeyi bekletir; `RecordReadAsync`
   görevi ekleme tamamlanmadan tamamlanmamalı; sabotaj: ekleme ateşle-unut yapılır → görev erken tamamlanır → kırmızı) ·
   `Read_of_missing_or_foreign_entity_writes_no_record` (`load` → `null`; sabotaj: `null`'da da satır yazılır → kırmızı) ·
@@ -434,7 +434,10 @@ Her eksik: sorun (kaynak:satır, 2026-12-07 `origin/main` 971652cb7 okuması) ·
   (sabotaj: `Pending` yazılır → kırmızı) · `Read_record_carries_no_field_value` (sabotaj: istek nesnesi `Metadata`'ya eklenir → kırmızı) ·
   `Read_request_has_no_tenant_member` (yansıma; sabotaj: `CentralAuditReadRequest`'e `TenantId` eklenir → kırmızı) ·
   `Read_record_tenant_is_the_scope_tenant` (kapsam kiracısı A; sabotaj: satır kiracısı sabit / boş GUID yazılır → kırmızı) ·
-  `The_platform_enum_mirror_matches_AuditEnums_cs` (mevcut; `Read` yalnız bir tarafta → kırmızı).
+  `The_platform_enum_mirror_matches_AuditEnums_cs` (mevcut; `Read` yalnız bir tarafta → kırmızı) ·
+  `Event_name_not_in_the_service_catalog_is_refused` okuma olguları (AC-37): (3) okuma, katalog dışı olay adı → `load` sayacı 0;
+  (4) okuma, katalog kayıtlı değil → reddedilir, `load` sayacı 0; sabotaj: `CentralAuditEventCatalogGuard` okuma yolunda
+  atlanır → iki olgu kırmızı.
 - **Geriye uyumluluk.** Yeni enum üyesi additive; mevcut bildirimler `Read` kullanmaz; Platform sorgu doğrulayıcıları
   `Enum.IsDefined` ile yeni değeri kabul eder (`GetAuditEventListQueryValidator.cs:42`).
 - **SAP / Oracle.** SAP Read Access Logging (RAL) seçilen hassas alanlara okuma erişimini kanal başına günlükler (genel bilgi,
@@ -458,7 +461,7 @@ Her eksik: sorun (kaynak:satır, 2026-12-07 `origin/main` 971652cb7 okuması) ·
 - **Kapsam sınırı.** Davranış pipeline'ın en içindedir (`CentralAuditBehavior.cs:15-16`); dıştaki yetki katmanının reddi koşucuya
   ulaşmaz. DL-2 `Denied`'i yalnız gövde içinde verilen yetki kararı için yazar; AUD-001 `:118-119` "yetkisiz silme" ve MOD-0230
   `:1262` "denial events" yetki katmanında **kapanmaz** (§14, K-15).
-- **AC:** AC-6 … AC-9, AC-22, AC-26, AC-27, AC-32, AC-33.
+- **AC:** AC-6 … AC-9, AC-22, AC-26, AC-27, AC-32, AC-33, AC-35.
 - **Eski sürüm süzgeci (B3).** DL-2'den sonra eski V1 süzgeçleri üretim kodunda yoktur; onları test kodunda kopyalayıp ölçmek
   kural değil kopya ölçer (Çekirdek 10). Bu yüzden eski sürümün V2 satırına dokunmadığı **ayrı testle iddia edilmez**; dayanak
   V2 satırlarının yalnız V2 durumlarıyla yazıldığını ölçen AC-9 ve AC-26 testleridir (eski süzgeçlerin metni `CentralAuditOutboxStore.cs:111-138`'de
@@ -477,16 +480,9 @@ Her eksik: sorun (kaynak:satır, 2026-12-07 `origin/main` 971652cb7 okuması) ·
   `Enlisted_v2_row_is_confirmed_to_PendingV2_never_Pending` (sabotaj: `ConfirmAsync` V2'yi `Pending`'e taşır → kırmızı) ·
   `Orphaned_v2_row_is_released_to_PendingV2_unconfirmed` (sabotaj: sahipsiz bırakma V2'yi `Pending`'e taşır → kırmızı) ·
   `Write_event_name_reaches_the_platform_payload` (`ICentralAuditEventName` taşıyan bildirim; sabotaj: istemci eşlemesinden
-  `eventName` anahtarı kaldırılır → kırmızı) · `Event_name_not_in_the_service_catalog_is_refused` (sabotaj: katalog denetimi
-  kaldırılır → kırmızı) · `Second_transaction_of_one_command_adds_its_changed_names_to_the_same_row`
-  (gerçek Mongo; sabotaj: oku-varsa-dön davranışı korunur → ikinci adlar yok → kırmızı) ·
-  `Aborted_second_transaction_leaves_only_the_first_names` (gerçek Mongo; sabotaj: birleştirme oturumsuz yazılır → geri alınan
-  işlemin adları kalır → kırmızı) · `Merged_changed_names_over_100_fail_the_second_transaction` (gerçek Mongo; sabotaj: birleşik
-  sınır denetimi kaldırılır → 101 adlı satır yazılır → kırmızı) · `Merged_changed_names_are_unique_and_ordinal_sorted` (gerçek
-  Mongo; iki ayrı sabotaj: sıralama kaldırılır → kırmızı; tekilleştirme kaldırılır → yinelenen ad → kırmızı) ·
-  `Merge_never_reopens_a_released_delivered_or_abandoned_row` (gerçek Mongo, teori; satır durumu olguları: `Pending` (V1 sahipsiz
-  bırakma, `CentralAuditOutboxStore.cs:121-129`), `PendingV2`, `Delivered`, `Rejected`, `Abandoned`; sabotaj: durum süzgeci
-  kaldırılır → satır değişir → kırmızı) ·
+  `eventName` anahtarı kaldırılır → kırmızı) · `Event_name_not_in_the_service_catalog_is_refused` (teori; olgular: (1) yazma, katalog dışı ad `pvg.case-intake.ahmet-yilmaz`;
+  (2) katalog kayıtlı değil; sabotaj: `CentralAuditEventCatalogGuard` denetimi kaldırılır → iki olgu kırmızı; okuma
+  olguları (3) ve (4) DL-4'tedir, §16 G-b / AC-37) ·
   `Backlog_counts_PendingV2_and_takes_the_oldest_of_both` (sabotaj: yalnız `Pending` sayılır → kırmızı).
 - **Geriye uyumluluk.** İşaretsiz bildirimlerde davranış **aynı**: başarısız komut satır bırakmaz (mevcut test
   `A_failed_marked_command_leaves_nothing` değişmeden yeşil). Tüketiciler `ICentralAuditRegulated` eklemedikçe hiçbir şey değişmez.
@@ -505,14 +501,24 @@ Her eksik: sorun (kaynak:satır, 2026-12-07 `origin/main` 971652cb7 okuması) ·
   ile. Taşıma: `Metadata["changedFields"]`. Platform tarafında değişiklik yok; `ISensitiveFieldRedactor` bugünkü gibi çalışır.
   Önce/sonra **kod değerleri** (MOD-0230 "Audited Events" taksonomi kodlarının önce/sonrasını istiyor, MOD-0230 pack `:2431-2434`)
   bu FU'da **yoktur** (K-7).
-- **AC:** AC-10 … AC-12 (DL-2'ye dayanır: V2 durumları ve gönderici).
+- **AC:** AC-10 … AC-12, AC-34 (DL-2'ye dayanır: V2 durumları ve gönderici).
 - **Test (sabotaj).** `Changed_fields_api_has_no_value_carrying_overload` (yansıma; sabotaj: `Dictionary<string, object?>` alan
   aşırı yükleme → kırmızı) · `Changed_field_not_in_the_catalog_is_refused_before_the_body_runs` (sabotaj: katalog denetimi
   kaldırılır → gövde sayacı 1 → kırmızı) · `Changed_field_name_with_spaces_or_value_shape_is_refused` (girdi: `"Ahmet Yilmaz"`,
   `"Narrative=..."`; sabotaj: biçim düzenli ifadesi kaldırılır → kırmızı) · `Changed_fields_are_capped_at_100_names_of_64_chars`
   (sabotaj: sınır kaldırılır → kırmızı) · `Changed_names_survive_a_crash_between_commit_and_completion` (gerçek Mongo: `Begin`
   + `EnlistAsync(..., changedFields)` + commit, `Complete` yok; sahipsiz bırakmadan sonra satırda adlar var; sabotaj: adlar
-  işlem içi eklemede değil `CompleteAsync`'te ayrı güncellemeyle yazılır → sahipsiz satırda ad yok → kırmızı).
+  işlem içi eklemede değil `CompleteAsync`'te ayrı güncellemeyle yazılır → sahipsiz satırda ad yok → kırmızı) · AC-34 birleştirme
+  testleri:
+  `Second_transaction_of_one_command_adds_its_changed_names_to_the_same_row`
+  (gerçek Mongo; sabotaj: oku-varsa-dön davranışı korunur → ikinci adlar yok → kırmızı) ·
+  `Aborted_second_transaction_leaves_only_the_first_names` (gerçek Mongo; sabotaj: birleştirme oturumsuz yazılır → geri alınan
+  işlemin adları kalır → kırmızı) · `Merged_changed_names_over_100_fail_the_second_transaction` (gerçek Mongo; sabotaj: birleşik
+  sınır denetimi kaldırılır → 101 adlı satır yazılır → kırmızı) · `Merged_changed_names_are_unique_and_ordinal_sorted` (gerçek
+  Mongo; iki ayrı sabotaj: sıralama kaldırılır → kırmızı; tekilleştirme kaldırılır → yinelenen ad → kırmızı) ·
+  `Merge_never_reopens_a_released_delivered_or_abandoned_row` (gerçek Mongo, teori; satır durumu olguları: `Pending` (V1 sahipsiz
+  bırakma, `CentralAuditOutboxStore.cs:121-129`), `PendingV2`, `Delivered`, `Rejected`, `Abandoned`; sabotaj: durum süzgeci
+  kaldırılır → satır değişir → kırmızı).
 - **Geriye uyumluluk.** `ChangedFields` boşsa satır bugünkü gibi V1 (`AwaitingCommand` / `Pending`) ve aynı yük; eski `EnlistAsync(session, entityId, ct)`
   imzası durur.
 - **SAP / Oracle.** SAP change documents (CDHDR / CDPOS) alan adı ile eski / yeni değeri alan düzeyinde tutar (genel bilgi,
@@ -602,10 +608,10 @@ Her eksik: sorun (kaynak:satır, 2026-12-07 `origin/main` 971652cb7 okuması) ·
 - [ ] AC-31 (zorunlu) — DL-4: tekil okumanın kaydı yazılamazsa (mekanizma; farmakovijilans vaka açılışı K-1, diğer tekil sınıflar K-16) `CentralAuditUnavailableException` atılır, mesajında kiracı / nesne kimliği / alan değeri yoktur ve `load`'un sonucu çağırana verilmez; test `Sensitive_read_returns_no_data_when_its_record_cannot_be_written`.
 - [ ] AC-32 (zorunlu) — DL-2: `ICentralAuditRegulated` zorunlu `ClassifyFailure` üyesi taşır ve `CentralAuditFailureClass` döner (Abstractions); başarısız sonucu **koşucu** onunla sınıflar (MediatR ve MediatR'sız yol), `NotRecorded` dönen doğrulama yanıtı kayıt bırakmaz; testler `Regulated_validation_envelope_is_not_recorded_when_the_declaration_classifies_it_so`, `Runner_without_mediatr_classifies_failures_through_the_declaration`, `Regulated_marker_requires_a_failure_classifier`, `Failure_class_type_lives_in_abstractions`.
 - [ ] AC-33 (zorunlu) — DL-2: `ICentralAuditEventName` taşıyan yazma bildiriminin olay adı satırın `EventName` alanına ve Platform yükünde `Metadata["eventName"]`'e ulaşır; `ICentralAuditDeclaration` değişmez; test `Write_event_name_reaches_the_platform_payload`.
-- [ ] AC-34 (zorunlu) — DL-3: aynı komutun ikinci işlemi değişen adlarını aynı satıra birleştirir, geri alınan ikinci işlem yalnız ilk adları bırakır, birleşik liste tekil ve ordinal sıralıdır, 100'ü aşarsa o işlem başarısız olur, sahipsiz bırakılmış / gönderilmiş / `Abandoned` satır yeniden açılmaz (o işlem başarısız olur); gerçek-Mongo testleri `Second_transaction_of_one_command_adds_its_changed_names_to_the_same_row`, `Aborted_second_transaction_leaves_only_the_first_names`, `Merged_changed_names_over_100_fail_the_second_transaction`, `Merged_changed_names_are_unique_and_ordinal_sorted`, `Merge_never_reopens_a_released_delivered_or_abandoned_row` (hepsi sabotajlı, §16 G-c).
-- [ ] AC-35 (zorunlu) — DL-2: yazma bildiriminin olay adı yalnız servisin `ICentralAuditEventCatalog` kümesindeyse kabul edilir, değilse gövde çalışmadan reddedilir; katalog kayıtlı değilse olay adı taşıyan her yazma reddedilir; teori testi `Event_name_not_in_the_service_catalog_is_refused` — olgular: (1) yazma, katalog dışı ad `pvg.case-intake.ahmet-yilmaz`; (2) katalog kayıtlı değil; sabotaj: `CentralAuditEventCatalogGuard` denetimi kaldırılır → iki olgu kırmızı. Üçüncü olgu (okuma) DL-4'tedir: AC-37.
+- [ ] AC-34 (zorunlu) — DL-3: aynı komutun ikinci işlemi değişen adlarını aynı satıra birleştirir, geri alınan ikinci işlem yalnız ilk adları bırakır, birleşik liste tekil ve ordinal sıralıdır, 100'ü aşarsa o işlem başarısız olur, `Pending` (V1 sahipsiz bırakılmış) / `PendingV2` / `Delivered` / `Rejected` / `Abandoned` satır yeniden açılmaz (o işlem başarısız olur); gerçek-Mongo testleri `Second_transaction_of_one_command_adds_its_changed_names_to_the_same_row`, `Aborted_second_transaction_leaves_only_the_first_names`, `Merged_changed_names_over_100_fail_the_second_transaction`, `Merged_changed_names_are_unique_and_ordinal_sorted`, `Merge_never_reopens_a_released_delivered_or_abandoned_row` (hepsi sabotajlı, §16 G-d).
+- [ ] AC-35 (zorunlu) — DL-2: yazma bildiriminin olay adı yalnız servisin `ICentralAuditEventCatalog` kümesindeyse kabul edilir, değilse gövde çalışmadan reddedilir; katalog kayıtlı değilse olay adı taşıyan her yazma reddedilir; teori testi `Event_name_not_in_the_service_catalog_is_refused` — olgular: (1) yazma, katalog dışı ad `pvg.case-intake.ahmet-yilmaz`; (2) katalog kayıtlı değil; sabotaj: `CentralAuditEventCatalogGuard` denetimi kaldırılır → iki olgu kırmızı. Okuma olguları (3) ve (4) DL-4'tedir: AC-37.
 - [ ] AC-36 (zorunlu) — DL-4: okuma satırı `PendingV2` durumuyla yazılır (satır durumu ölçülür); test `Read_row_is_written_with_PendingV2_status` (sabotaj: `Pending` yazılır → kırmızı).
-- [ ] AC-37 (zorunlu) — DL-4: okuma isteğinin `EventName`'i aynı katalog denetiminden geçer, katalog dışıysa `load` çağrılmadan reddedilir; AC-35 teorisinin okuma olgusu `Event_name_not_in_the_service_catalog_is_refused` (olgu 3: okuma, `load` sayacı 0; sabotaj: okuma yolu denetimi atlar → kırmızı).
+- [ ] AC-37 (zorunlu) — DL-4: okuma isteğinin `EventName`'i aynı katalog denetiminden geçer, katalog dışıysa `load` çağrılmadan reddedilir; katalog kayıtlı değilse olay adı taşıyan her okuma reddedilir; AC-35 teorisinin okuma olguları `Event_name_not_in_the_service_catalog_is_refused` — (3) okuma, katalog dışı olay adı → `load` sayacı 0; (4) okuma, katalog kayıtlı değil → reddedilir, `load` sayacı 0; sabotaj: `CentralAuditEventCatalogGuard` okuma yolunda atlanır → iki olgu kırmızı.
 
 ## 18. Test Expectations
 
@@ -763,6 +769,10 @@ sıkılaştırır (tanımsız enum reddi). CT-APR-01 gereği onaylayıcı listes
   yazılamayan kayıt zaten veri döndürmez (mekanizma; K-1 / K-16); sayaç yalnız tamamlama ve red yazımları içindir.
 - K-15: yetki katmanı reddinin (`Denied`) merkezi kaydı — ayrı güvenlik-incelemeli FU.
 - §23 kural metni önerisi — sahip onayıyla ayrı iş.
+- Kabul koşulları (r5) — her biri bir sonraki onay öncesi dar kontrolle doğrulanır: B-1 G-b AC satırı AC-36 / AC-37 (:427) ve
+  G-b okuma katalog olguları (:438-440); B-2 AC-37 olgu (4) (:614, G-b :439-440); B-3 G-c teori metni AC-35 ile aynı
+  (:483-485, AC-35 :612); B-4 G-c AC satırı AC-35 (:464), G-d AC satırı AC-34 (:504), birleştirme testleri G-c'den G-d'ye
+  (:511-521), AC-34 durum kümesi `Rejected` dahil (:611).
 
 ## Teslim dilimleri
 
