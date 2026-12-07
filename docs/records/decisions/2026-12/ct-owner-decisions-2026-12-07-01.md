@@ -15,3 +15,10 @@
 | CCC-5 | MOD-0191 SafetyStock canlı tur | **Açılsın:** SafetyStock (5069) AGENTS.md §3 port tablosuna eklenir ve Gateway rotası açılır. §3 değişikliği AGENTS.md'de yapılıp `sync_adapters.py` ile üretilir; `ocelot.json` yalnız integration-agent ile. Ardından DL-2 canlı turu. |
 | CCC-6 | MOD-0191 K1 eski Approved kayıt geçişi | **Şu an gerçek veri yok;** ilk açılış izlemesi gerekmez. Gerçek veri yüklenmeden önce yeniden sorulur. |
 | CCC-7 | MOD-0191 küçük işler | **İkisi de açılsın:** (a) `MongoPolicyMutationStore.cs:107` `DateTime.UtcNow` → saat soyutlaması; (b) Read testlerinin `%TEMP%\mod0191-mongo-*` dizin kalıntısını temizleme. |
+| CCC-8 | Hasar Talebi "Para Birimi" | **BRD para birimi setinden açılır liste.** Bugün serbest metin (sözleşme `^[A-Z]{3}$`, paket :295 ISO listesi uydurulmaz der). Seçilen kod bugünkü `currency` metniyle gider; sözleşme değişmez. CCC-4 ile aynı BRD iş notuna girer. |
+| CCC-9 | MOD-0148 P4 Rol İzinleri grup adı | **7 dil satırı bu işe eklenir** (BBB-3 emsali, dar kapsam genişletme). |
+| CCC-10 | MOD-0191 DL-1 test açığı tabanı | **DL-2 kodunun üzerine** yazılır; PR DL-2 main'e girince. |
+| CCC-11 | MOD-0191 AC-S11 iki taraflı sözleşme testi | **İki taraf birden;** XMC-001 onayı: MOD-0189 test klasörüne yalnız bir yeni test dosyası, üretim kodu değişmez. |
+| CCC-12 | Çalışma kopyası temizliği | 11 güvenli kopya ve eski `agent-ab383af9f6489d85a` (dal `feature/sce/mod0178-dl1-01b` kalır) silinir; dallar silinmez. P9C commit'leri `ct/keep-p9c-2026-12-07` etiketiyle korunur, `p9contract` kopyası kalır. |
+| CCC-13 | Hasar Talebi hasar yeri | **Talep satırları eklenir (paket revizyonu):** ürün / paket, hasarlı adet, kısa açıklama. Sözleşme ve servis değişir; CCC-1 istisnasına girmez, paket revizyonu + bağımsız inceleme + onay satırı ister. Seçici (WP-0187-PICK-01) ve BRD işinden sonra. |
+| CCC-14 | MOD-0033-FU04 onay satırı | **Push + PR açılır** (dal `docs/ct/mod-0033-fu04-row-01`, önce origin/main alınır; Ali merge commit ile birleştirir). |
