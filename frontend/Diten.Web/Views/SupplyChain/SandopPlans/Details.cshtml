@@ -94,7 +94,7 @@
     @Html.AntiForgeryToken()
 </div>
 @* Display decision only (UAS-001 §4); the backend [SandopPermission] stays the authority. *@
-<script id="sandop-plans-permissions" type="application/json">@Json.Serialize(new { canCreate = permissions.CanCreate, canCapture = permissions.CanCapture, canSignOff = permissions.CanSignOff })</script>
+<script id="sandop-plans-permissions" type="application/json">@Json.Serialize(new { canCreate = permissions.CanCreate, canCapture = permissions.CanCapture, canSignOff = permissions.CanSignOff, signOffRoles = permissions.SignOffRoles })</script>
 @section Scripts {
     <partial name="~/Views/SupplyChain/SandopPlans/_IndexL10n.cshtml" />
     <script src="~/assets/js/SupplyChain/SandopPlans/index.l10n.js" asp-append-version="true"></script>

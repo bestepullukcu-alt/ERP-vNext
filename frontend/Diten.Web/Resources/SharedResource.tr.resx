@@ -1367,6 +1367,21 @@
   <data name="Perm.Entity.SANDOPPLANSSIGNOFF" xml:space="preserve">
     <value>S&amp;OP Planı Onayları</value>
   </data>
+  <data name="Perm.Entity.SANDOPPLANSSIGNOFFDEMANDPLANNING" xml:space="preserve">
+    <value>S&amp;OP Planı Onayları (Talep Planlama)</value>
+  </data>
+  <data name="Perm.Entity.SANDOPPLANSSIGNOFFSUPPLYPLANNING" xml:space="preserve">
+    <value>S&amp;OP Planı Onayları (Tedarik Planlama)</value>
+  </data>
+  <data name="Perm.Entity.SANDOPPLANSSIGNOFFFINANCE" xml:space="preserve">
+    <value>S&amp;OP Planı Onayları (Finans)</value>
+  </data>
+  <data name="Perm.Entity.SANDOPPLANSSIGNOFFOPERATIONS" xml:space="preserve">
+    <value>S&amp;OP Planı Onayları (Operasyonlar)</value>
+  </data>
+  <data name="Perm.Entity.SANDOPPLANSSIGNOFFEXECUTIVE" xml:space="preserve">
+    <value>S&amp;OP Planı Onayları (Üst Yönetim)</value>
+  </data>
   <data name="Perm.Entity.SANDOPPLANSSNAPSHOT" xml:space="preserve">
     <value>S&amp;OP Planı Anlık Görüntüleri</value>
   </data>

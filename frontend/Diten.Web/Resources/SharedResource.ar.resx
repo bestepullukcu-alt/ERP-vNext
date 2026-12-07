@@ -1308,6 +1308,21 @@
   <data name="Perm.Entity.SANDOPPLANSSIGNOFF" xml:space="preserve">
     <value>اعتمادات خطة S&amp;OP</value>
   </data>
+  <data name="Perm.Entity.SANDOPPLANSSIGNOFFDEMANDPLANNING" xml:space="preserve">
+    <value>اعتمادات خطة S&amp;OP (تخطيط الطلب)</value>
+  </data>
+  <data name="Perm.Entity.SANDOPPLANSSIGNOFFSUPPLYPLANNING" xml:space="preserve">
+    <value>اعتمادات خطة S&amp;OP (تخطيط التوريد)</value>
+  </data>
+  <data name="Perm.Entity.SANDOPPLANSSIGNOFFFINANCE" xml:space="preserve">
+    <value>اعتمادات خطة S&amp;OP (المالية)</value>
+  </data>
+  <data name="Perm.Entity.SANDOPPLANSSIGNOFFOPERATIONS" xml:space="preserve">
+    <value>اعتمادات خطة S&amp;OP (العمليات)</value>
+  </data>
+  <data name="Perm.Entity.SANDOPPLANSSIGNOFFEXECUTIVE" xml:space="preserve">
+    <value>اعتمادات خطة S&amp;OP (الإدارة التنفيذية)</value>
+  </data>
   <data name="Perm.Entity.SANDOPPLANSSNAPSHOT" xml:space="preserve">
     <value>لقطات خطة S&amp;OP</value>
   </data>

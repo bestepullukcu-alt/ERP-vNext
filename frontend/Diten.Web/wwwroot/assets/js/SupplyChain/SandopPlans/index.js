@@ -23,6 +23,7 @@
         SANDOP_PLAN_STATE_CONFLICT: 'ErrSandopPlanStateConflict',
         SANDOP_SIGN_OFF_STATE_CONFLICT: 'ErrSandopSignOffStateConflict',
         SIGN_OFF_ALREADY_RECORDED: 'ErrSignOffAlreadyRecorded',
+        SIGN_OFF_SAME_ACTOR: 'ErrSignOffSameActor',
         IDEMPOTENCY_KEY_REUSED: 'ErrIdempotencyKeyReused',
         INVALID_DEMAND_REFERENCE: 'ErrInvalidDemandReference',
         INVALID_SNAPSHOT_REFERENCE: 'ErrInvalidSnapshotReference',

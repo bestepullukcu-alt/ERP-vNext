@@ -85,6 +85,32 @@ public sealed class SandopPlansPageRenderTests : IClassFixture<WebApplicationFac
         Assert.Contains("SandopPlans/details.js", html);
     }
 
+    // MOD-0190 DL-4 (pack §27.10 r8, AC-SG09): the role choice lists only the roles the user may sign for — all five with
+    // .sign-off.record, only the held roles otherwise; with none of the six keys there is no sign-off button at all.
+    [Theory]
+    [InlineData(new[] { "supplychain.sandop-plans.sign-off.record" }, new[] { "DemandPlanning", "SupplyPlanning", "Finance", "Operations", "Executive" })]
+    [InlineData(new[] { "supplychain.sandop-plans.sign-off.finance.record" }, new[] { "Finance" })]
+    [InlineData(new[] { "supplychain.sandop-plans.sign-off.demand-planning.record", "supplychain.sandop-plans.sign-off.executive.record" }, new[] { "DemandPlanning", "Executive" })]
+    public async Task The_sign_off_panel_lists_only_the_roles_the_user_may_sign_for(string[] keys, string[] roles)
+    {
+        var (_, html) = await GetPageAsync($"/SupplyChain/SandopPlans/Details/{PlanId}?legalEntityId={LegalEntity}", keys.Prepend(Read).ToArray());
+        Assert.Contains("id=\"btnRecordSignOff\"", html);
+        Assert.Contains("id=\"offcanvasSignOff\"", html);
+        var select = System.Text.RegularExpressions.Regex.Match(html, @"<select id=""signOffRole""[\s\S]*?</select>").Value;
+        var listed = System.Text.RegularExpressions.Regex.Matches(select, "<option value=\"([A-Za-z]+)\"").Select(m => m.Groups[1].Value).ToArray();
+        Assert.Equal(roles, listed);
+        Assert.Contains("\"signOffRoles\":[" + string.Join(",", roles.Select(r => $"\"{r}\"")) + "]", html);
+    }
+
+    [Fact]
+    public async Task Without_any_of_the_six_sign_off_keys_there_is_no_sign_off_button()
+    {
+        var (_, html) = await GetPageAsync($"/SupplyChain/SandopPlans/Details/{PlanId}?legalEntityId={LegalEntity}", Read, "supplychain.sandop-plans.snapshot.capture");
+        Assert.DoesNotContain("btnRecordSignOff", html);
+        Assert.DoesNotContain("offcanvasSignOff", html);
+        Assert.Contains("\"canSignOff\":false", html);
+    }
+
     [Fact]
     public async Task A_malformed_scope_reaches_the_workspace_as_empty_so_the_script_fails_closed()
     {
