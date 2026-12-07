@@ -76,3 +76,7 @@
 | CCC-66 | PR #501 approvals/reviews çakışması (Ali isteği) | CT çözdü: main satırları önce, MOD-0190 r9e satırları sonra (`5bd9bde5c`); main dosyası birebir önek (ölçüldü); push edildi. |
 | CCC-67 | MOD-0191 SMALL-01 S-A (vstest kapanma süresi) | Ayrı küçük iş açılır, kuyruğun sonuna (acil değil; kalıntı son bir saatle sınırlı). |
 | CCC-68 | WP-MOD0191-DL1-TEST-GAPS başlat | Beste: "başlat". Dal `feature/scp/mod-0191-dl1-test-gaps` SMALL-01 kabul edilen ucu `dac914c91`'den (CCC-10 + §7). |
+| CCC-69 | WMS-COUNT-BUNDLE 1.3.0 sırası (MOD-0181 D-26 ↔ MOD-0182 DL-3 / CCC-36 çakışması) | **D-26 alır** (MOD-0181 paketi r9/9b değişmez). MOD-0182 DL-3'ün sayım tarafı **1.4.0** olur; WP-0182-DL3 metni buna göre düzelir. CCC-36'nın sayım sürümü bu satırla değişir (WMS 1.4.0 aynı). |
+| CCC-70 | Kod kuyruğu yeni sıra (CCC-54'ün yerine) | DL1-TG (sürüyor) → **0181 DL-7** → **P4 portal manifesti** → 0190 DL-4 (#501 birleşince) → **0182 DL-3** → **0147 DL-3** → 0190 seçici → Hasar BRD → 3D DL-1. 0183 D-16 kararları ve paket revizyonu bitince eklenir. Kod işleri tek sırada. |
+| CCC-71 | Belge işleri paralel | Başlat: sayım 1.3.0 + WMS 1.4.0 / sayım 1.4.0 sözleşme dondurma (CT), WP-0181-DL7, WP-0182-DL3 HAZIR, MOD-0183 D-16 sahip kararı taslağı, MOD-0147 DL-3 iş notu + Gateway rota iş notu, P4 iş notu CCC-9'a göre. CT zincirinde yerel commit; push/PR yok. |
+| CCC-72 | Dal kuralı | **İş başına kısa dal** — `origin/main`'den ya da bağlı olduğu dalın ucundan. "Tek çalışma dalı" yalnız MVP-1 hattı için geçerli. |
