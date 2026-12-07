@@ -393,4 +393,74 @@ public sealed class CarrierContractTests
         var transition = records.Single(r => r["RequestType"].AsString == "ChangeCarrierStatusCommand");
         Assert.Equal(id, transition["EntityId"].AsString); Assert.Equal("LifecycleTransition", transition["Operation"].AsString);
     }
+
+    // MOD-0184 DL-3 Test A (pack §33.2, AC-CR01): no Carrier lifecycle event is written — the frozen event enum excludes Carrier.
+    // Measured straight from the database on the real host and the real repository. Collection names are read before and after
+    // the steps (no fixed list) and the union is scanned; the "before" read is taken after the host is up (client created, schema
+    // hosted services started). The three items are three separate assertions, each reported on its own (Assert.Multiple).
+    private static readonly string[] CarrierTenantCollections = ["carriers", "carrier_idempotency", "carrier_audit", "central_audit_outbox"];
+    private static async Task<HashSet<string>> CollectionNames(IMongoDatabase db) =>
+        (await (await db.ListCollectionNamesAsync()).ToListAsync()).Where(n => !n.StartsWith("system.", StringComparison.Ordinal)).ToHashSet(StringComparer.Ordinal);
+    private static bool IsEventOutbox(string name) =>
+        name.Contains("outbox", StringComparison.OrdinalIgnoreCase) && name != "central_audit_outbox";
+    private FilterDefinition<BsonDocument> TenantFilter() => Builders<BsonDocument>.Filter.In("TenantId", new BsonValue[]
+        { _tenant.ToString(), new BsonBinaryData(_tenant, GuidRepresentation.Standard), new BsonBinaryData(_tenant, GuidRepresentation.CSharpLegacy) });
+    [Fact]
+    public async Task No_carrier_lifecycle_event_is_written_for_create_transition_replay_or_refusal()
+    {
+        using var app = new Factory(new()); using var c = app.CreateClient(); var db = Db(app);
+        var namesBefore = await CollectionNames(db);
+        var outboxBefore = new Dictionary<string, long>(StringComparer.Ordinal);
+        foreach (var name in namesBefore.Where(IsEventOutbox))
+            outboxBefore[name] = await db.GetCollection<BsonDocument>(name).CountDocumentsAsync(FilterDefinition<BsonDocument>.Empty);
+
+        var created = await Send(c, body: Body("NO-EVENT"), key: "no-event-create"); Assert.Equal(201, created.Status);
+        var id = created.Body["carrierId"]!.GetValue<string>();
+        Assert.Equal(200, (await Send(c, path: $"/{id}/status", body: Change("Suspended"), key: "no-event-suspend")).Status);
+        Assert.Equal(200, (await Send(c, path: $"/{id}/status", body: Change("Active"), key: "no-event-activate")).Status);
+        Assert.Equal(200, (await Send(c, path: $"/{id}/status", body: Change("Retired"), key: "no-event-retire")).Status);
+        var replay = await Send(c, body: Body("NO-EVENT"), key: "no-event-create");
+        Assert.Equal(201, replay.Status); Assert.True(replay.Body["idempotentReplay"]!.GetValue<bool>());
+        var refusal = await Send(c, path: $"/{id}/status", body: Change("Active"), key: "no-event-refused");
+        Assert.Equal(422, refusal.Status); Assert.Equal("INVALID_CARRIER_TRANSITION", refusal.Body["error"]!["code"]!.GetValue<string>());
+        var conflict = await Send(c, body: Body("NO-EVENT-CHANGED"), key: "no-event-create");
+        Assert.Equal(409, conflict.Status); Assert.Equal("IDEMPOTENCY_KEY_REUSED", conflict.Body["error"]!["code"]!.GetValue<string>());
+
+        var namesAfter = await CollectionNames(db);
+        var scanned = namesBefore.Union(namesAfter).OrderBy(n => n, StringComparer.Ordinal).ToList();
+
+        // Item 1 — no outbox (central_audit_outbox excepted) appeared, changed its count, or holds this carrier or this tenant.
+        var outboxFindings = new List<string>();
+        foreach (var name in scanned.Where(IsEventOutbox))
+        {
+            if (!namesBefore.Contains(name)) outboxFindings.Add($"{name} did not exist before the steps and exists after");
+            var rows = await db.GetCollection<BsonDocument>(name).Find(FilterDefinition<BsonDocument>.Empty).ToListAsync();
+            var before = outboxBefore.GetValueOrDefault(name);
+            if (rows.Count != before) outboxFindings.Add($"{name} count {before} -> {rows.Count}");
+            if (rows.Any(r => r.ToJson().Contains(id, StringComparison.OrdinalIgnoreCase))) outboxFindings.Add($"{name} holds the carrier id");
+            if (rows.Any(r => r.ToJson().Contains(_tenant.ToString(), StringComparison.OrdinalIgnoreCase))) outboxFindings.Add($"{name} holds the test tenant id");
+        }
+
+        // Item 2 — the test tenant's documents live only in the four Carrier collections.
+        var strayTenantRows = new List<string>();
+        foreach (var name in scanned.Where(n => !CarrierTenantCollections.Contains(n)))
+        {
+            var count = await db.GetCollection<BsonDocument>(name).CountDocumentsAsync(TenantFilter());
+            if (count != 0) strayTenantRows.Add($"{name}: {count}");
+        }
+
+        // Item 3 — central_audit_outbox holds exactly four records for this tenant (the create and the three transitions);
+        // the replay, the refusal and the conflict leave none. These are AUD-001 audit records, not lifecycle events.
+        var central = await db.GetCollection<BsonDocument>("central_audit_outbox").Find(TenantFilter()).ToListAsync();
+        var summary = string.Join("; ", central.Select(r => $"{r.GetValue("SourceModule", BsonNull.Value)}/{r.GetValue("RequestType", BsonNull.Value)}"));
+
+        Assert.Multiple(
+            () => Assert.True(outboxFindings.Count == 0, "Item 1 (no event outbox row): " + string.Join("; ", outboxFindings)),
+            () => Assert.True(strayTenantRows.Count == 0, "Item 2 (tenant rows outside the four Carrier collections): " + string.Join("; ", strayTenantRows)),
+            () => Assert.True(central.Count == 4
+                && central.All(r => r.GetValue("SourceModule", BsonNull.Value) == "carrier-management")
+                && central.Count(r => r.GetValue("RequestType", BsonNull.Value) == "CreateCarrierCommand") == 1
+                && central.Count(r => r.GetValue("RequestType", BsonNull.Value) == "ChangeCarrierStatusCommand") == 3,
+                $"Item 3 (central audit records: exactly 4, carrier-management, 1 create + 3 transitions): {central.Count} — {summary}"));
+    }
 }
