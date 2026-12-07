@@ -1,0 +1,1046 @@
+{
+ "betik": "execution/domains/master-data-management/work-packs/scripts/mdm_0220_dl1_accept.py",
+ "betik_sha256": "fb21f164fee1eb20b8424c07a2cc828757bbbcc76a18ee283bf490aaaa7ac513",
+ "talimat": "execution/domains/master-data-management/work-packs/prompts/MDM-0220-DL1-v1.8.md",
+ "talimat_sürümü": "MDM-0220-DL1-P v1.8",
+ "paket_sha256": "d46afd73da7c2fde320abdfb95d86d59130f0a15f6cca72efd514111eacc7c8c",
+ "işçi_başlangıcı": "44bcf9038949952146087f5bacf753bdf49b7e10",
+ "base": "a43d07c0203b1358fb41c03b84ca039250a37b97",
+ "head": "ccbd91434eb54a0738904cb3db1425b5f2ca90b3",
+ "out_dir": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-6",
+ "çıkış": 2,
+ "sonuç": "DURUR — çapa yok: sabotaj S2, services/Diten.MdmService/src/Diten.MdmService.Application/Features/LegalEntity/LegalEntityModels.cs dosyada 0 kez (tam 1 olmalı): 'bool Referenceable,\\n    string ApprovalStatus);' (+35 sabotajda daha; anchors.json)",
+ "yük": [
+  {
+   "adım": "taban app",
+   "yük_1dk": 10.01
+  },
+  {
+   "adım": "taban api",
+   "yük_1dk": 7.54
+  },
+  {
+   "adım": "taban arch",
+   "yük_1dk": 10.93
+  },
+  {
+   "adım": "taban py",
+   "yük_1dk": 9.75
+  }
+ ],
+ "adımlar": {
+  "kapsam": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-6/diff-scope.json",
+  "taban": {
+   "özet": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-6/tests-summary.json",
+   "yeşil": {
+    "app": false,
+    "api": false,
+    "arch": true,
+    "py": false
+   }
+  },
+  "çapa_ön_denetimi": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-6/anchors.json",
+  "sabotaj": null,
+  "son": null,
+  "known_failures": null,
+  "tam_süit": null,
+  "ac_t5": null,
+  "mongod": {
+   "önce": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-6/mongod-before.txt",
+   "sonra": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-6/mongod-after.txt"
+  }
+ },
+ "ac": {
+  "AC-T1": {
+   "ölçüt": "Active varlıkta approvalStatus = ApprovalStatus büyük harfle, dört değer (işleyici + HTTP); S4 kırmızı",
+   "sonuç": "ölçülmedi",
+   "kanıt": [
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-6/tests-app.trx",
+     "test": "LegalEntityLookupApprovalStatusTests.Active_entity_returns_approval_status_in_upper_case",
+     "özet": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-6/tests-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-6/tests-api.trx",
+     "test": "LegalEntityLookupValidationHttpTests.Lookup_validation_carries_approval_status_over_http",
+     "özet": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-6/tests-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-6/tests-final-app.trx",
+     "test": "LegalEntityLookupApprovalStatusTests.Active_entity_returns_approval_status_in_upper_case",
+     "özet": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-6/tests-final-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-6/tests-final-api.trx",
+     "test": "LegalEntityLookupValidationHttpTests.Lookup_validation_carries_approval_status_over_http",
+     "özet": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-6/tests-final-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-6/sabotage-summary.json",
+     "satır": "sabotajlar[S4].tuttu"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-6/sabotage-S4-app.trx",
+     "test": "outcome=Failed: LegalEntityLookupApprovalStatusTests.Active_entity_returns_approval_status_in_upper_case"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-6/sabotage-S4-api.trx",
+     "test": "outcome=Failed: LegalEntityLookupValidationHttpTests.Lookup_validation_carries_approval_status_over_http"
+    }
+   ]
+  },
+  "AC-T2": {
+   "ölçüt": "404 aynen (kayıt yok, silinmiş, başka kiracı, beş Active-dışı × Approved); Active + Rejected 200 ve referenceable; var olan LegalEntityReferenceValidationTests değişmeden geçer; S1a / S1b kırmızı",
+   "sonuç": "ölçülmedi",
+   "kanıt": [
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-6/tests-app.trx",
+     "test": "LegalEntityLookupApprovalStatusTests.Non_active_entity_is_404_even_when_approved",
+     "özet": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-6/tests-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-6/tests-app.trx",
+     "test": "LegalEntityLookupApprovalStatusTests.Active_rejected_entity_is_200_and_referenceable",
+     "özet": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-6/tests-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-6/tests-app.trx",
+     "test": "LegalEntityReferenceValidationTests.Active_same_tenant_legal_entity_is_referenceable",
+     "özet": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-6/tests-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-6/tests-api.trx",
+     "test": "LegalEntityLookupValidationHttpTests.Not_found_answers_are_unchanged_for_missing_deleted_other_tenant_and_non_active_approved",
+     "özet": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-6/tests-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-6/tests-api.trx",
+     "test": "LegalEntityLookupValidationHttpTests.Active_rejected_is_200_and_referenceable_over_http",
+     "özet": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-6/tests-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-6/tests-final-app.trx",
+     "test": "LegalEntityLookupApprovalStatusTests.Non_active_entity_is_404_even_when_approved",
+     "özet": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-6/tests-final-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-6/tests-final-app.trx",
+     "test": "LegalEntityLookupApprovalStatusTests.Active_rejected_entity_is_200_and_referenceable",
+     "özet": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-6/tests-final-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-6/tests-final-app.trx",
+     "test": "LegalEntityReferenceValidationTests.Active_same_tenant_legal_entity_is_referenceable",
+     "özet": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-6/tests-final-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-6/tests-final-api.trx",
+     "test": "LegalEntityLookupValidationHttpTests.Not_found_answers_are_unchanged_for_missing_deleted_other_tenant_and_non_active_approved",
+     "özet": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-6/tests-final-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-6/tests-final-api.trx",
+     "test": "LegalEntityLookupValidationHttpTests.Active_rejected_is_200_and_referenceable_over_http",
+     "özet": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-6/tests-final-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-6/sabotage-summary.json",
+     "satır": "sabotajlar[S1a, S1b].tuttu"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-6/sabotage-S1a-app.trx",
+     "test": "outcome=Failed: LegalEntityLookupApprovalStatusTests.Active_entity_returns_approval_status_in_upper_case, LegalEntityLookupApprovalStatusTests.Active_rejected_entity_is_200_and_referenceable, LegalEntityReferenceValidationTests.Active_same_tenant_legal_entity_is_referenceable"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-6/sabotage-S1a-api.trx",
+     "test": "outcome=Failed: LegalEntityLookupValidationHttpTests.Lookup_validation_carries_approval_status_over_http, LegalEntityLookupValidationHttpTests.Active_rejected_is_200_and_referenceable_over_http"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-6/sabotage-S1b-app.trx",
+     "test": "outcome=Failed: LegalEntityLookupApprovalStatusTests.Non_active_entity_is_404_even_when_approved"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-6/sabotage-S1b-api.trx",
+     "test": "outcome=Failed: LegalEntityLookupValidationHttpTests.Not_found_answers_are_unchanged_for_missing_deleted_other_tenant_and_non_active_approved"
+    }
+   ]
+  },
+  "AC-T3": {
+   "ölçüt": "200 JSON yedi özellik (ad, tür), /lookup öğeleri aynı; sözleşme örneği okunur; tüketici okuma biçimi testi; S2 / S3 / S5 / S6 kırmızı",
+   "sonuç": "ölçülmedi",
+   "kanıt": [
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-6/tests-app.trx",
+     "test": "LegalEntityLookupApprovalStatusTests.Contract_example_deserializes_unchanged",
+     "özet": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-6/tests-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-6/tests-api.trx",
+     "test": "LegalEntityLookupValidationHttpTests.Lookup_validation_json_has_exactly_seven_properties",
+     "özet": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-6/tests-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-6/tests-api.trx",
+     "test": "LegalEntityLookupValidationHttpTests.Lookup_list_items_have_the_same_seven_properties",
+     "özet": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-6/tests-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-6/tests-api.trx",
+     "test": "LegalEntityLookupConsumerReadFormTests.Lookup_validation_body_reads_in_both_consumer_forms",
+     "özet": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-6/tests-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-6/tests-api.trx",
+     "test": "LegalEntityLookupConsumerReadFormTests.Lookup_list_item_reads_in_both_consumer_forms",
+     "özet": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-6/tests-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-6/tests-final-app.trx",
+     "test": "LegalEntityLookupApprovalStatusTests.Contract_example_deserializes_unchanged",
+     "özet": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-6/tests-final-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-6/tests-final-api.trx",
+     "test": "LegalEntityLookupValidationHttpTests.Lookup_validation_json_has_exactly_seven_properties",
+     "özet": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-6/tests-final-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-6/tests-final-api.trx",
+     "test": "LegalEntityLookupValidationHttpTests.Lookup_list_items_have_the_same_seven_properties",
+     "özet": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-6/tests-final-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-6/tests-final-api.trx",
+     "test": "LegalEntityLookupConsumerReadFormTests.Lookup_validation_body_reads_in_both_consumer_forms",
+     "özet": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-6/tests-final-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-6/tests-final-api.trx",
+     "test": "LegalEntityLookupConsumerReadFormTests.Lookup_list_item_reads_in_both_consumer_forms",
+     "özet": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-6/tests-final-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-6/sabotage-summary.json",
+     "satır": "sabotajlar[S2, S3, S5, S6].tuttu"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-6/sabotage-S2-api.trx",
+     "test": "outcome=Failed: LegalEntityLookupValidationHttpTests.Lookup_validation_json_has_exactly_seven_properties, LegalEntityLookupValidationHttpTests.Lookup_list_items_have_the_same_seven_properties, LegalEntityLookupValidationHttpTests.Lookup_validation_carries_approval_status_over_http, LegalEntityLookupConsumerReadFormTests.Lookup_validation_body_reads_in_both_consumer_forms, LegalEntityLookupConsumerReadFormTests.Lookup_list_item_reads_in_both_consumer_forms"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-6/sabotage-S3-app.trx",
+     "test": "outcome=Failed: LegalEntityLookupApprovalStatusTests.Contract_example_deserializes_unchanged"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-6/sabotage-S3-api.trx",
+     "test": "outcome=Failed: LegalEntityLookupValidationHttpTests.Lookup_validation_json_has_exactly_seven_properties, LegalEntityLookupValidationHttpTests.Lookup_list_items_have_the_same_seven_properties, LegalEntityLookupValidationHttpTests.Lookup_validation_carries_approval_status_over_http, LegalEntityLookupConsumerReadFormTests.Lookup_validation_body_reads_in_both_consumer_forms, LegalEntityLookupConsumerReadFormTests.Lookup_list_item_reads_in_both_consumer_forms"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-6/sabotage-S5-api.trx",
+     "test": "outcome=Failed: LegalEntityLookupConsumerReadFormTests.Lookup_validation_body_reads_in_both_consumer_forms, LegalEntityLookupConsumerReadFormTests.Lookup_list_item_reads_in_both_consumer_forms, LegalEntityLookupValidationHttpTests.Lookup_validation_json_has_exactly_seven_properties, LegalEntityLookupValidationHttpTests.Lookup_list_items_have_the_same_seven_properties"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-6/sabotage-S6-api.trx",
+     "test": "outcome=Failed: LegalEntityLookupConsumerReadFormTests.Lookup_validation_body_reads_in_both_consumer_forms, LegalEntityLookupConsumerReadFormTests.Lookup_list_item_reads_in_both_consumer_forms, LegalEntityLookupValidationHttpTests.Lookup_validation_json_has_exactly_seven_properties, LegalEntityLookupValidationHttpTests.Lookup_list_items_have_the_same_seven_properties"
+    }
+   ]
+  },
+  "AC-T4": {
+   "ölçüt": "MDM WP kısmı (kabul şartı): LegalEntityLookupConsumerReadFormTests yeşil ve S5 / S6 kırmızı; var olan MdmService testleri değişmeden geçer — süzgeçte (taban ve son koşu yeşil) VE TAM SÜİT'te (Application.Tests ve Api.Tests süzgeçsiz Release, Failed 0, yalnız izinli atlama); known_failures check mdm-app / mdm-api / mimari ve tam süit çıkış 0",
+   "sonuç": "ölçülmedi",
+   "kanıt": [
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-6/tests-api.trx",
+     "test": "LegalEntityLookupConsumerReadFormTests.Lookup_validation_body_reads_in_both_consumer_forms",
+     "özet": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-6/tests-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-6/tests-api.trx",
+     "test": "LegalEntityLookupConsumerReadFormTests.Lookup_list_item_reads_in_both_consumer_forms",
+     "özet": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-6/tests-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-6/tests-final-api.trx",
+     "test": "LegalEntityLookupConsumerReadFormTests.Lookup_validation_body_reads_in_both_consumer_forms",
+     "özet": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-6/tests-final-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-6/tests-final-api.trx",
+     "test": "LegalEntityLookupConsumerReadFormTests.Lookup_list_item_reads_in_both_consumer_forms",
+     "özet": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-6/tests-final-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-6/sabotage-summary.json",
+     "satır": "sabotajlar[S5, S6].tuttu"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-6/sabotage-S5-api.trx",
+     "test": "outcome=Failed: LegalEntityLookupConsumerReadFormTests.Lookup_validation_body_reads_in_both_consumer_forms, LegalEntityLookupConsumerReadFormTests.Lookup_list_item_reads_in_both_consumer_forms, LegalEntityLookupValidationHttpTests.Lookup_validation_json_has_exactly_seven_properties, LegalEntityLookupValidationHttpTests.Lookup_list_items_have_the_same_seven_properties"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-6/sabotage-S6-api.trx",
+     "test": "outcome=Failed: LegalEntityLookupConsumerReadFormTests.Lookup_validation_body_reads_in_both_consumer_forms, LegalEntityLookupConsumerReadFormTests.Lookup_list_item_reads_in_both_consumer_forms, LegalEntityLookupValidationHttpTests.Lookup_validation_json_has_exactly_seven_properties, LegalEntityLookupValidationHttpTests.Lookup_list_items_have_the_same_seven_properties"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-6/full-suite-summary.json",
+     "satır": "geçti"
+    }
+   ]
+  },
+  "AC-T5": {
+   "ölçüt": "dotnet build MdmService Api çıkış 0; git grep LegalEntityLookupDto taramasında tek yapım yeri ToLookupDto",
+   "sonuç": "ölçülmedi",
+   "kanıt": [
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-6/build-api.log",
+     "satır": "çıkış (ac-t5-summary.json derleme.çıkış)"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-6/ac-t5-grep.txt",
+     "satır": "tümü"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-6/ac-t5-summary.json",
+     "satır": "tarama.yapım_yerleri"
+    }
+   ]
+  },
+  "AC-T6": {
+   "ölçüt": "aktarım kuralı (kapsam kararı-02) gerçek mongod'da, on tohum satırı; kiracılar arası komut 409 ve satır 10 değişmez; ikinci koşu 0 satır, kiracı başına bir işaret; T6a…T6f kırmızı",
+   "sonuç": "ölçülmedi",
+   "kanıt": [
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-6/tests-app.trx",
+     "test": "LegalEntityApprovalBackfillTransferTests.Transfer_rule_holds_for_each_seed_row",
+     "özet": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-6/tests-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-6/tests-app.trx",
+     "test": "LegalEntityApprovalBackfillTransferTests.Cross_tenant_command_before_the_run_is_not_applicable_and_changes_nothing",
+     "özet": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-6/tests-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-6/tests-app.trx",
+     "test": "LegalEntityApprovalBackfillTransferTests.Second_run_changes_nothing_and_each_tenant_has_one_marker",
+     "özet": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-6/tests-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-6/tests-final-app.trx",
+     "test": "LegalEntityApprovalBackfillTransferTests.Transfer_rule_holds_for_each_seed_row",
+     "özet": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-6/tests-final-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-6/tests-final-app.trx",
+     "test": "LegalEntityApprovalBackfillTransferTests.Cross_tenant_command_before_the_run_is_not_applicable_and_changes_nothing",
+     "özet": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-6/tests-final-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-6/tests-final-app.trx",
+     "test": "LegalEntityApprovalBackfillTransferTests.Second_run_changes_nothing_and_each_tenant_has_one_marker",
+     "özet": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-6/tests-final-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-6/sabotage-summary.json",
+     "satır": "sabotajlar[T6a, T6b, T6c, T6d, T6e, T6f].tuttu"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-6/sabotage-T6a-app.trx",
+     "test": "outcome=Failed: LegalEntityApprovalBackfillTransferTests.Transfer_rule_holds_for_each_seed_row"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-6/sabotage-T6b-app.trx",
+     "test": "outcome=Failed: LegalEntityApprovalBackfillTransferTests.Transfer_rule_holds_for_each_seed_row"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-6/sabotage-T6c-app.trx",
+     "test": "outcome=Failed: LegalEntityApprovalBackfillTransferTests.Transfer_rule_holds_for_each_seed_row"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-6/sabotage-T6d-app.trx",
+     "test": "outcome=Failed: LegalEntityApprovalBackfillTransferTests.Transfer_rule_holds_for_each_seed_row"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-6/sabotage-T6e-app.trx",
+     "test": "outcome=Failed: LegalEntityApprovalBackfillTransferTests.Cross_tenant_command_before_the_run_is_not_applicable_and_changes_nothing"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-6/sabotage-T6f-app.trx",
+     "test": "outcome=Failed: LegalEntityApprovalBackfillTransferTests.Transfer_rule_holds_for_each_seed_row"
+    }
+   ]
+  },
+  "AC-T7": {
+   "ölçüt": "DRAFT penceresi yok, gönderilen host üzerinden (rev 2026-12-02b kapısı): (a) sağlıklı başlangıçta ilk yanıt APPROVED; (b) aktarım bitene kadar G.1'in on yolu 503 LEGAL_ENTITY_APPROVAL_BACKFILL_PENDING, hiçbir şey yazılmaz, 401 / 403 kapıdan önce, kapısız yollar yanıt verir, hata kalkınca kapı açılır; (c) Mongo yokken host açılır, Bl598 :254 / :313 dosya değişmeden geçer (süzgeçte ve tam süitte); (d) Mongo dönünce aktarım biter; (e) StartWait'te süren deneme kapıyı açmaz; T7a…T7h kırmızı",
+   "sonuç": "ölçülmedi",
+   "kanıt": [
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-6/tests-api.trx",
+     "test": "LegalEntityApprovalBackfillStartupTests.First_answer_after_start_is_approved",
+     "özet": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-6/tests-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-6/tests-api.trx",
+     "test": "LegalEntityApprovalBackfillStartupTests.Every_gated_path_answers_503_pending_while_the_backfill_fails",
+     "özet": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-6/tests-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-6/tests-api.trx",
+     "test": "LegalEntityApprovalBackfillStartupTests.Auth_answers_401_and_403_before_the_gate",
+     "özet": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-6/tests-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-6/tests-api.trx",
+     "test": "LegalEntityApprovalBackfillStartupTests.Ungated_paths_answer_while_the_gate_is_closed",
+     "özet": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-6/tests-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-6/tests-api.trx",
+     "test": "LegalEntityApprovalBackfillStartupTests.Gate_opens_after_the_store_failure_is_removed",
+     "özet": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-6/tests-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-6/tests-api.trx",
+     "test": "LegalEntityApprovalBackfillStartupTests.Mongo_away_at_start_opens_the_host_and_answers_503_pending",
+     "özet": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-6/tests-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-6/tests-api.trx",
+     "test": "LegalEntityApprovalBackfillStartupTests.Mongo_returning_opens_the_gate_and_completes_the_backfill",
+     "özet": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-6/tests-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-6/tests-api.trx",
+     "test": "LegalEntityApprovalBackfillStartupTests.Attempt_still_running_at_StartWait_answers_503_then_approved",
+     "özet": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-6/tests-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-6/tests-api.trx",
+     "test": "Bl598IndexReadinessTests.Bl598_Fix2_The_store_built_by_the_container_logs_a_failed_preparation",
+     "özet": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-6/tests-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-6/tests-api.trx",
+     "test": "Bl598IndexReadinessTests.Bl598_With_Mongo_away_the_S4_read_and_a_policy_write_answer_a_coded_503_not_a_500",
+     "özet": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-6/tests-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-6/tests-final-api.trx",
+     "test": "LegalEntityApprovalBackfillStartupTests.First_answer_after_start_is_approved",
+     "özet": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-6/tests-final-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-6/tests-final-api.trx",
+     "test": "LegalEntityApprovalBackfillStartupTests.Every_gated_path_answers_503_pending_while_the_backfill_fails",
+     "özet": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-6/tests-final-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-6/tests-final-api.trx",
+     "test": "LegalEntityApprovalBackfillStartupTests.Auth_answers_401_and_403_before_the_gate",
+     "özet": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-6/tests-final-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-6/tests-final-api.trx",
+     "test": "LegalEntityApprovalBackfillStartupTests.Ungated_paths_answer_while_the_gate_is_closed",
+     "özet": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-6/tests-final-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-6/tests-final-api.trx",
+     "test": "LegalEntityApprovalBackfillStartupTests.Gate_opens_after_the_store_failure_is_removed",
+     "özet": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-6/tests-final-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-6/tests-final-api.trx",
+     "test": "LegalEntityApprovalBackfillStartupTests.Mongo_away_at_start_opens_the_host_and_answers_503_pending",
+     "özet": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-6/tests-final-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-6/tests-final-api.trx",
+     "test": "LegalEntityApprovalBackfillStartupTests.Mongo_returning_opens_the_gate_and_completes_the_backfill",
+     "özet": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-6/tests-final-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-6/tests-final-api.trx",
+     "test": "LegalEntityApprovalBackfillStartupTests.Attempt_still_running_at_StartWait_answers_503_then_approved",
+     "özet": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-6/tests-final-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-6/tests-final-api.trx",
+     "test": "Bl598IndexReadinessTests.Bl598_Fix2_The_store_built_by_the_container_logs_a_failed_preparation",
+     "özet": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-6/tests-final-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-6/tests-final-api.trx",
+     "test": "Bl598IndexReadinessTests.Bl598_With_Mongo_away_the_S4_read_and_a_policy_write_answer_a_coded_503_not_a_500",
+     "özet": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-6/tests-final-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-6/sabotage-summary.json",
+     "satır": "sabotajlar[T7a, T7b, T7c, T7d, T7e, T7f, T7g, T7h].tuttu"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-6/sabotage-T7a-api.trx",
+     "test": "outcome=Failed: LegalEntityApprovalBackfillStartupTests.Every_gated_path_answers_503_pending_while_the_backfill_fails"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-6/sabotage-T7b-api.trx",
+     "test": "outcome=Failed: LegalEntityApprovalBackfillStartupTests.Every_gated_path_answers_503_pending_while_the_backfill_fails"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-6/sabotage-T7c-api.trx",
+     "test": "outcome=Failed: LegalEntityApprovalBackfillStartupTests.Every_gated_path_answers_503_pending_while_the_backfill_fails"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-6/sabotage-T7d-api.trx",
+     "test": "outcome=Failed: LegalEntityApprovalBackfillStartupTests.Every_gated_path_answers_503_pending_while_the_backfill_fails, LegalEntityApprovalBackfillStartupTests.Mongo_away_at_start_opens_the_host_and_answers_503_pending, Bl598IndexReadinessTests.Bl598_Fix2_The_store_built_by_the_container_logs_a_failed_preparation, Bl598IndexReadinessTests.Bl598_With_Mongo_away_the_S4_read_and_a_policy_write_answer_a_coded_503_not_a_500"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-6/sabotage-T7e-api.trx",
+     "test": "outcome=Failed: LegalEntityApprovalBackfillStartupTests.Gate_opens_after_the_store_failure_is_removed, LegalEntityApprovalBackfillStartupTests.Mongo_returning_opens_the_gate_and_completes_the_backfill"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-6/sabotage-T7f-api.trx",
+     "test": "outcome=Failed: LegalEntityApprovalBackfillStartupTests.First_answer_after_start_is_approved"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-6/sabotage-T7g-api.trx",
+     "test": "outcome=Failed: LegalEntityApprovalBackfillStartupTests.Auth_answers_401_and_403_before_the_gate"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-6/sabotage-T7h-api.trx",
+     "test": "outcome=Failed: LegalEntityApprovalBackfillStartupTests.Attempt_still_running_at_StartWait_answers_503_then_approved"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-6/full-suite-summary.json",
+     "satır": "geçti"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-6/full-api.trx",
+     "test": "Bl598IndexReadinessTests.Bl598_Fix2_The_store_built_by_the_container_logs_a_failed_preparation"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-6/full-api.trx",
+     "test": "Bl598IndexReadinessTests.Bl598_With_Mongo_away_the_S4_read_and_a_policy_write_answer_a_coded_503_not_a_500"
+    }
+   ]
+  },
+  "AC-T8": {
+   "ölçüt": "gerçek MediatR hattında aktarım başına bir sistem denetim iletimi; uygulanamaz çağrıda iletim yok; iki çalıştırıcı (bilgi); AuditTrailStandardTests geçer; T8a / T8b kırmızı",
+   "sonuç": "ölçülmedi",
+   "kanıt": [
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-6/tests-api.trx",
+     "test": "LegalEntityApprovalBackfillAuditTests.Each_transfer_forwards_one_system_audit_record",
+     "özet": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-6/tests-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-6/tests-api.trx",
+     "test": "LegalEntityApprovalBackfillAuditTests.Not_applicable_call_forwards_nothing",
+     "özet": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-6/tests-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-6/tests-api.trx",
+     "test": "LegalEntityApprovalBackfillAuditTests.Two_runners_together_forward_once_per_transfer",
+     "özet": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-6/tests-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-6/tests-final-api.trx",
+     "test": "LegalEntityApprovalBackfillAuditTests.Each_transfer_forwards_one_system_audit_record",
+     "özet": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-6/tests-final-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-6/tests-final-api.trx",
+     "test": "LegalEntityApprovalBackfillAuditTests.Not_applicable_call_forwards_nothing",
+     "özet": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-6/tests-final-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-6/tests-final-api.trx",
+     "test": "LegalEntityApprovalBackfillAuditTests.Two_runners_together_forward_once_per_transfer",
+     "özet": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-6/tests-final-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-6/sabotage-summary.json",
+     "satır": "sabotajlar[T8a, T8b].tuttu"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-6/sabotage-T8a-api.trx",
+     "test": "outcome=Failed: LegalEntityApprovalBackfillAuditTests.Each_transfer_forwards_one_system_audit_record"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-6/sabotage-T8b-api.trx",
+     "test": "outcome=Failed: LegalEntityApprovalBackfillAuditTests.Not_applicable_call_forwards_nothing"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-6/tests-arch.trx",
+     "satır": "zorunlu_sınıflar (AuditTrailStandardTests)",
+     "özet": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-6/tests-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-6/tests-final-arch.trx",
+     "satır": "zorunlu_sınıflar (AuditTrailStandardTests)",
+     "özet": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-6/tests-final-summary.json"
+    }
+   ]
+  },
+  "AC-T9": {
+   "ölçüt": "sayım betiği salt-okunur ve doğru (durağan AST testi, tek kullanımlık mongod'da --dry-run / --verify / --tenant, çıkış 0 / 2 / 3 / 4, dbHash eşit, parola sızmaz); T9a…T9c kırmızı",
+   "sonuç": "ölçülmedi",
+   "kanıt": [
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-6/tests-py.log",
+     "test": "CountScriptStaticTests.test_only_read_calls_on_mongo_objects",
+     "özet": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-6/tests-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-6/tests-py.log",
+     "test": "CountScriptStaticTests.test_no_apply_and_connection_only_from_environment",
+     "özet": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-6/tests-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-6/tests-py.log",
+     "test": "CountScriptStaticTests.test_client_opened_with_standard_uuid_representation",
+     "özet": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-6/tests-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-6/tests-py.log",
+     "test": "CountScriptStaticTests.test_filters_equal_the_pack_rule",
+     "özet": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-6/tests-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-6/tests-py.log",
+     "test": "CountScriptLiveTests.test_dry_run_on_ac_t6_seed",
+     "özet": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-6/tests-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-6/tests-py.log",
+     "test": "CountScriptLiveTests.test_known_tenant_filter_gives_a_nonzero_count",
+     "özet": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-6/tests-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-6/tests-py.log",
+     "test": "CountScriptLiveTests.test_verify_after_transfer_and_with_late_rows",
+     "özet": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-6/tests-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-6/tests-py.log",
+     "test": "CountScriptLiveTests.test_tenantless_row_exits_4",
+     "özet": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-6/tests-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-6/tests-py.log",
+     "test": "CountScriptLiveTests.test_verify_before_the_runner_exits_3",
+     "özet": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-6/tests-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-6/tests-py.log",
+     "test": "CountScriptLiveTests.test_connection_string_never_printed",
+     "özet": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-6/tests-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-6/tests-final-py.log",
+     "test": "CountScriptStaticTests.test_only_read_calls_on_mongo_objects",
+     "özet": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-6/tests-final-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-6/tests-final-py.log",
+     "test": "CountScriptStaticTests.test_no_apply_and_connection_only_from_environment",
+     "özet": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-6/tests-final-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-6/tests-final-py.log",
+     "test": "CountScriptStaticTests.test_client_opened_with_standard_uuid_representation",
+     "özet": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-6/tests-final-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-6/tests-final-py.log",
+     "test": "CountScriptStaticTests.test_filters_equal_the_pack_rule",
+     "özet": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-6/tests-final-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-6/tests-final-py.log",
+     "test": "CountScriptLiveTests.test_dry_run_on_ac_t6_seed",
+     "özet": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-6/tests-final-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-6/tests-final-py.log",
+     "test": "CountScriptLiveTests.test_known_tenant_filter_gives_a_nonzero_count",
+     "özet": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-6/tests-final-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-6/tests-final-py.log",
+     "test": "CountScriptLiveTests.test_verify_after_transfer_and_with_late_rows",
+     "özet": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-6/tests-final-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-6/tests-final-py.log",
+     "test": "CountScriptLiveTests.test_tenantless_row_exits_4",
+     "özet": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-6/tests-final-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-6/tests-final-py.log",
+     "test": "CountScriptLiveTests.test_verify_before_the_runner_exits_3",
+     "özet": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-6/tests-final-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-6/tests-final-py.log",
+     "test": "CountScriptLiveTests.test_connection_string_never_printed",
+     "özet": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-6/tests-final-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-6/sabotage-summary.json",
+     "satır": "sabotajlar[T9a, T9b, T9c].tuttu"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-6/sabotage-T9a-py.log",
+     "test": "outcome=Failed: CountScriptStaticTests.test_only_read_calls_on_mongo_objects"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-6/sabotage-T9b-py.log",
+     "test": "outcome=Failed: CountScriptLiveTests.test_known_tenant_filter_gives_a_nonzero_count"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-6/sabotage-T9c-py.log",
+     "test": "outcome=Failed: CountScriptLiveTests.test_known_tenant_filter_gives_a_nonzero_count, CountScriptStaticTests.test_client_opened_with_standard_uuid_representation"
+    }
+   ]
+  },
+  "AC-T10": {
+   "ölçüt": "KAPSAM kapısı (yalnız §22.3 İzinli yollar, korunan dosyalar ve var olan test dosyaları değişmedi, tek AcceptedTrails girdisi, RecoveryRunner adı yok); ProductLegalEntityScopeWriteAdmissionContractTests değişmeden geçer; MdmService derlemesi yeşil",
+   "sonuç": "ölçülmedi",
+   "kanıt": [
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-6/tests-app.trx",
+     "test": "ProductLegalEntityScopeWriteAdmissionContractTests.Every_recovery_runner_reads_the_fence_or_is_a_named_debt",
+     "özet": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-6/tests-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-6/tests-final-app.trx",
+     "test": "ProductLegalEntityScopeWriteAdmissionContractTests.Every_recovery_runner_reads_the_fence_or_is_a_named_debt",
+     "özet": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-6/tests-final-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-6/diff-scope.json",
+     "satır": "geçti"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-6/build-api.log",
+     "satır": "çıkış (ac-t5-summary.json derleme.çıkış)"
+    }
+   ]
+  },
+  "AC-T11": {
+   "ölçüt": "kiracı başına tek seferlik aktarım: işaretli kiracıda geç satırlar DRAFT kalır, yarıda kalan koşu işaret yazmaz, silinen işaret yeniden aktarır, yeniden aktarım ikinci makbuz yazar; T11a / T11b kırmızı",
+   "sonuç": "ölçülmedi",
+   "kanıt": [
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-6/tests-app.trx",
+     "test": "LegalEntityApprovalBackfillOneTimeTests.Late_rows_in_a_marked_tenant_keep_their_value_and_read_draft",
+     "özet": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-6/tests-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-6/tests-app.trx",
+     "test": "LegalEntityApprovalBackfillOneTimeTests.Interrupted_run_writes_no_marker_and_the_next_run_finishes",
+     "özet": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-6/tests-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-6/tests-app.trx",
+     "test": "LegalEntityApprovalBackfillOneTimeTests.Deleted_marker_transfers_the_late_rows_with_two_receipts",
+     "özet": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-6/tests-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-6/tests-app.trx",
+     "test": "LegalEntityApprovalBackfillOneTimeTests.Re_transfer_writes_a_second_receipt_and_the_start_goes_on",
+     "özet": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-6/tests-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-6/tests-final-app.trx",
+     "test": "LegalEntityApprovalBackfillOneTimeTests.Late_rows_in_a_marked_tenant_keep_their_value_and_read_draft",
+     "özet": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-6/tests-final-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-6/tests-final-app.trx",
+     "test": "LegalEntityApprovalBackfillOneTimeTests.Interrupted_run_writes_no_marker_and_the_next_run_finishes",
+     "özet": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-6/tests-final-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-6/tests-final-app.trx",
+     "test": "LegalEntityApprovalBackfillOneTimeTests.Deleted_marker_transfers_the_late_rows_with_two_receipts",
+     "özet": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-6/tests-final-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-6/tests-final-app.trx",
+     "test": "LegalEntityApprovalBackfillOneTimeTests.Re_transfer_writes_a_second_receipt_and_the_start_goes_on",
+     "özet": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-6/tests-final-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-6/sabotage-summary.json",
+     "satır": "sabotajlar[T11a, T11b].tuttu"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-6/sabotage-T11a-app.trx",
+     "test": "outcome=Failed: LegalEntityApprovalBackfillOneTimeTests.Late_rows_in_a_marked_tenant_keep_their_value_and_read_draft"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-6/sabotage-T11b-app.trx",
+     "test": "outcome=Failed: LegalEntityApprovalBackfillOneTimeTests.Re_transfer_writes_a_second_receipt_and_the_start_goes_on"
+    }
+   ]
+  },
+  "AC-T12": {
+   "ölçüt": "oluşturma her zaman APPROVED (işleyici ve POST; altı istek durumu, 201, öğe 3, etkinleştirme sonrası lookup APPROVED); T12 kırmızı (omitted, null, DRAFT, Rejected, 7)",
+   "sonuç": "ölçülmedi",
+   "kanıt": [
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-6/tests-app.trx",
+     "test": "LegalEntityCreateApprovedTests.Create_stores_approved_whatever_the_request_sends",
+     "özet": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-6/tests-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-6/tests-api.trx",
+     "test": "LegalEntityCreateApprovedHttpTests.Post_creates_approved_and_lookup_answers_approved",
+     "özet": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-6/tests-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-6/tests-final-app.trx",
+     "test": "LegalEntityCreateApprovedTests.Create_stores_approved_whatever_the_request_sends",
+     "özet": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-6/tests-final-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-6/tests-final-api.trx",
+     "test": "LegalEntityCreateApprovedHttpTests.Post_creates_approved_and_lookup_answers_approved",
+     "özet": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-6/tests-final-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-6/sabotage-summary.json",
+     "satır": "sabotajlar[T12].tuttu"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-6/sabotage-T12-app.trx",
+     "test": "outcome=Failed: LegalEntityCreateApprovedTests.Create_stores_approved_whatever_the_request_sends"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-6/sabotage-T12-api.trx",
+     "test": "outcome=Failed: LegalEntityCreateApprovedHttpTests.Post_creates_approved_and_lookup_answers_approved"
+    }
+   ]
+  },
+  "AC-T13": {
+   "ölçüt": "aynı işlemde kalıcı makbuz: aktarım başına tam bir makbuz, makbuz hatası satırı uygun bırakır, işlem yoksa hiçbir şey yazılmaz; AuditTrailStandardTests geçer; T13a / T13b kırmızı",
+   "sonuç": "ölçülmedi",
+   "kanıt": [
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-6/tests-app.trx",
+     "test": "LegalEntityApprovalBackfillReceiptTests.Each_transfer_has_exactly_one_receipt_with_every_field",
+     "özet": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-6/tests-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-6/tests-app.trx",
+     "test": "LegalEntityApprovalBackfillReceiptTests.Two_runners_together_write_one_receipt_per_transfer",
+     "özet": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-6/tests-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-6/tests-app.trx",
+     "test": "LegalEntityApprovalBackfillReceiptTests.Receipt_insert_failure_leaves_the_row_eligible_and_no_marker",
+     "özet": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-6/tests-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-6/tests-app.trx",
+     "test": "LegalEntityApprovalBackfillReceiptTests.Without_transactions_nothing_is_written_and_the_run_throws",
+     "özet": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-6/tests-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-6/tests-final-app.trx",
+     "test": "LegalEntityApprovalBackfillReceiptTests.Each_transfer_has_exactly_one_receipt_with_every_field",
+     "özet": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-6/tests-final-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-6/tests-final-app.trx",
+     "test": "LegalEntityApprovalBackfillReceiptTests.Two_runners_together_write_one_receipt_per_transfer",
+     "özet": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-6/tests-final-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-6/tests-final-app.trx",
+     "test": "LegalEntityApprovalBackfillReceiptTests.Receipt_insert_failure_leaves_the_row_eligible_and_no_marker",
+     "özet": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-6/tests-final-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-6/tests-final-app.trx",
+     "test": "LegalEntityApprovalBackfillReceiptTests.Without_transactions_nothing_is_written_and_the_run_throws",
+     "özet": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-6/tests-final-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-6/sabotage-summary.json",
+     "satır": "sabotajlar[T13a, T13b].tuttu"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-6/sabotage-T13a-app.trx",
+     "test": "outcome=Failed: LegalEntityApprovalBackfillReceiptTests.Each_transfer_has_exactly_one_receipt_with_every_field"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-6/sabotage-T13b-app.trx",
+     "test": "outcome=Failed: LegalEntityApprovalBackfillReceiptTests.Receipt_insert_failure_leaves_the_row_eligible_and_no_marker"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-6/tests-arch.trx",
+     "satır": "zorunlu_sınıflar (AuditTrailStandardTests)",
+     "özet": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-6/tests-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-6/tests-final-arch.trx",
+     "satır": "zorunlu_sınıflar (AuditTrailStandardTests)",
+     "özet": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-6/tests-final-summary.json"
+    }
+   ]
+  },
+  "AC-T14": {
+   "ölçüt": "başlangıç hiç durmaz; RetryDelay 5 sn ikiye katlanır, 300 sn üst sınır, deneme sınırı yok; günlük satırları (deneme numarası, istisna tür adı, sonraki gecikme; istisna nesnesi ve iletisi yok, port yok); dört sayaç ve kapatmada yeni hata yok; bakımsız kipte kapı yalnız salt-okunur denetimle açılır; T14a…T14g kırmızı",
+   "sonuç": "ölçülmedi",
+   "kanıt": [
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-6/tests-app.trx",
+     "test": "LegalEntityApprovalBackfillGateRetryDelayTests.Retry_delay_doubles_from_5_s_and_is_capped_at_300_s",
+     "özet": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-6/tests-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-6/tests-api.trx",
+     "test": "LegalEntityApprovalBackfillGateObservabilityTests.Gate_opens_on_a_later_attempt_after_three_failures",
+     "özet": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-6/tests-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-6/tests-api.trx",
+     "test": "LegalEntityApprovalBackfillGateObservabilityTests.Gate_and_store_logs_carry_no_exception_object_or_text",
+     "özet": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-6/tests-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-6/tests-api.trx",
+     "test": "LegalEntityApprovalBackfillGateObservabilityTests.Mongo_away_logs_carry_no_port_and_no_exception_text",
+     "özet": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-6/tests-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-6/tests-api.trx",
+     "test": "LegalEntityApprovalBackfillGateObservabilityTests.Counters_follow_the_gate_and_stop_at_dispose",
+     "özet": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-6/tests-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-6/tests-app.trx",
+     "test": "LegalEntityApprovalBackfillNoMaintenanceModeTests.No_maintenance_mode_leaves_the_element_absent",
+     "özet": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-6/tests-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-6/tests-app.trx",
+     "test": "LegalEntityApprovalBackfillNoMaintenanceModeTests.No_maintenance_mode_serves_a_transferred_tenant",
+     "özet": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-6/tests-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-6/tests-app.trx",
+     "test": "LegalEntityApprovalBackfillNoMaintenanceModeTests.No_maintenance_check_counts_an_unmarked_tenant_as_a_failed_attempt",
+     "özet": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-6/tests-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-6/tests-final-app.trx",
+     "test": "LegalEntityApprovalBackfillGateRetryDelayTests.Retry_delay_doubles_from_5_s_and_is_capped_at_300_s",
+     "özet": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-6/tests-final-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-6/tests-final-api.trx",
+     "test": "LegalEntityApprovalBackfillGateObservabilityTests.Gate_opens_on_a_later_attempt_after_three_failures",
+     "özet": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-6/tests-final-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-6/tests-final-api.trx",
+     "test": "LegalEntityApprovalBackfillGateObservabilityTests.Gate_and_store_logs_carry_no_exception_object_or_text",
+     "özet": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-6/tests-final-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-6/tests-final-api.trx",
+     "test": "LegalEntityApprovalBackfillGateObservabilityTests.Mongo_away_logs_carry_no_port_and_no_exception_text",
+     "özet": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-6/tests-final-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-6/tests-final-api.trx",
+     "test": "LegalEntityApprovalBackfillGateObservabilityTests.Counters_follow_the_gate_and_stop_at_dispose",
+     "özet": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-6/tests-final-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-6/tests-final-app.trx",
+     "test": "LegalEntityApprovalBackfillNoMaintenanceModeTests.No_maintenance_mode_leaves_the_element_absent",
+     "özet": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-6/tests-final-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-6/tests-final-app.trx",
+     "test": "LegalEntityApprovalBackfillNoMaintenanceModeTests.No_maintenance_mode_serves_a_transferred_tenant",
+     "özet": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-6/tests-final-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-6/tests-final-app.trx",
+     "test": "LegalEntityApprovalBackfillNoMaintenanceModeTests.No_maintenance_check_counts_an_unmarked_tenant_as_a_failed_attempt",
+     "özet": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-6/tests-final-summary.json"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-6/sabotage-summary.json",
+     "satır": "sabotajlar[T14a, T14b, T14c1, T14c2, T14d, T14e, T14f, T14g].tuttu"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-6/sabotage-T14a-app.trx",
+     "test": "outcome=Failed: LegalEntityApprovalBackfillGateRetryDelayTests.Retry_delay_doubles_from_5_s_and_is_capped_at_300_s"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-6/sabotage-T14b-app.trx",
+     "test": "outcome=Failed: LegalEntityApprovalBackfillGateRetryDelayTests.Retry_delay_doubles_from_5_s_and_is_capped_at_300_s"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-6/sabotage-T14c1-api.trx",
+     "test": "outcome=Failed: LegalEntityApprovalBackfillGateObservabilityTests.Gate_and_store_logs_carry_no_exception_object_or_text"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-6/sabotage-T14c2-api.trx",
+     "test": "outcome=Failed: LegalEntityApprovalBackfillGateObservabilityTests.Gate_and_store_logs_carry_no_exception_object_or_text"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-6/sabotage-T14d-api.trx",
+     "test": "outcome=Failed: LegalEntityApprovalBackfillGateObservabilityTests.Gate_and_store_logs_carry_no_exception_object_or_text"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-6/sabotage-T14e-api.trx",
+     "test": "outcome=Failed: LegalEntityApprovalBackfillGateObservabilityTests.Counters_follow_the_gate_and_stop_at_dispose"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-6/sabotage-T14f-app.trx",
+     "test": "outcome=Failed: LegalEntityApprovalBackfillNoMaintenanceModeTests.No_maintenance_mode_leaves_the_element_absent, LegalEntityApprovalBackfillNoMaintenanceModeTests.No_maintenance_check_counts_an_unmarked_tenant_as_a_failed_attempt"
+    },
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-6/sabotage-T14g-app.trx",
+     "test": "outcome=Failed: LegalEntityApprovalBackfillNoMaintenanceModeTests.No_maintenance_mode_leaves_the_element_absent"
+    }
+   ]
+  }
+ },
+ "kapılar": {
+  "KAPSAM": {
+   "ölçüt": "--base (<BASE> = <EXPECTED_HEAD>^1, kule commit'i) HEAD'in atası, HEAD'den farklı; taban..HEAD'de tek birleştirme (ebeveynler --base, WORKER_START); taban..HEAD yalnız §22.3 İzinli yollar (yeni A / değişen M birebir), tests altında yalnız yeni dosya, korunan dosyalar (Bl598 ve MdmHttpHost dahil) değişmedi, dosya denetimleri (tek AcceptedTrails girdisi, tek defter satırı, tek depo kaydı, Program.cs'te paket B.1 kapı çağrısı ve eski çağrı yok, denetleyicide tek sınıf düzeyi öznitelik, kapı dosyaları, istisnasız günlük çağrıları, depo yorumu, M3 testinde Release yok, tests altında yalnız .cs), paket d46afd73… ve sahip kararları 04 / 05 ve hold-lift-03 (status: approved, d46afd73) tabanda, accept-run-1 ve full-suite-1 değişmedi, betik blob'u taban ve HEAD'de aynı",
+   "sonuç": "kaldı",
+   "kanıt": [
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-6/diff-scope.json",
+     "satır": "geçti"
+    }
+   ]
+  },
+  "TAM_SÜİT": {
+   "ölçüt": "Platform API Release derlemesi çıkış 0; Diten.MdmService.Application.Tests ve Diten.MdmService.Api.Tests süzgeçsiz -c Release: çıkış 0, toplam ≥ full-suite-1 (3078 / 1255), Failed 0, atlamalar yalnız ALLOWED_SKIPS (ad + neden kodu), Bl598 :254 / :313 Passed; known_failures check 0",
+   "sonuç": "ölçülmedi",
+   "kanıt": [
+    {
+     "artefakt": "docs/records/audits/2026-11/mdm-0220-dl1/red-baseline-6/full-suite-summary.json",
+     "satır": "geçti"
+    }
+   ]
+  }
+ },
+ "ac_t4_regresyon_dumanı": {
+  "not": "regresyon dumanı; uyumluluk kanıtı değildir — kabul şartı değil, çıkış kodunu değiştirmez",
+  "özet": null,
+  "sonuç": "ölçülmedi"
+ },
+ "kapsam_dışı": "canlı / sürüm adımları (§22.5 sürüm sırası 1–8: işlem ön kontrolü, --dry-run / --verify sayımı, kısa dondurma, işaret silme çaresi) bu koşunun ve işçinin işi değildir",
+ "sınır": "Kayıt yalnız bu koşuda bu sonuçların alındığını gösterir; sabotajın ölçütü ölçtüğünü ya da çapaların talimatın tarif ettiği değişikliği seçtiğini kanıtlamaz (bağımsız inceleme)."
+}

@@ -457,7 +457,33 @@ public sealed class StockBehaviourMongoTests : IClassFixture<AuditIntentTemporal
 
         await FinishedGoods.UpdateOneAsync(x => x.Id == first.Id,
             Builders<FinishedGood>.Update.Set(x => x.LifecycleStatus, ProductIdentityLifecycleStatus.Retired));
-        Assert.True((await AssignGtin(second, second.Version, "04006381333931")).IsSuccessful);
+        // MOD-0290-FU07 (AK-3, pack AC-6): a retired Finished Good's GTIN is never handed out again — its ledger row holds it.
+        var retiredOnes = await AssignGtin(second, second.Version, "04006381333931");
+        Assert.Equal(409, retiredOnes.StatusCode);
+        Assert.Contains(StockBehaviourStoreCodes.GtinConflict, retiredOnes.Errors!);
+        Assert.Null((await FinishedGoods.Find(x => x.Id == second.Id).SingleAsync()).Gtin);
+    }
+
+    [Fact]
+    public async Task A_gtin_held_on_a_case_level_row_is_refused_with_fg_gtin_conflict()
+    {
+        // MOD-0290-FU07 (pack AC-6): the Finished Good door looks at every level of the ledger, not only the sales boxes.
+        var (_, holder) = await SeedFinishedGoodAsync(ProductIdentityLifecycleStatus.IdentityApproved);
+        var (_, finishedGood) = await SeedFinishedGoodAsync(ProductIdentityLifecycleStatus.IdentityApproved);
+        var written = await new ProductIdentifierRepository(_database, Tenant()).InsertAsync(new ProductIdentifier
+        {
+            Gtin = "14006381333938", PackagingLevel = ProductIdentifierPackagingLevel.Case,
+            TargetKind = ProductIdentifierTargetKind.FinishedGood, TargetId = holder.Id, TargetCode = holder.CanonicalCode,
+            Origin = ProductIdentifierOrigin.External, Status = ProductIdentifierStatus.Active, AssignedAt = DateTimeOffset.UtcNow
+        });
+        Assert.Equal(ProductIdentifierWriteOutcome.Written, written.Outcome);
+
+        var response = await AssignGtin(finishedGood, finishedGood.Version, "14006381333938");
+
+        Assert.Equal(409, response.StatusCode);
+        Assert.Contains(StockBehaviourStoreCodes.GtinConflict, response.Errors!);
+        var stored = await FinishedGoods.Find(x => x.Id == finishedGood.Id).SingleAsync();
+        Assert.Equal((finishedGood.Version, (string?)null), (stored.Version, stored.Gtin));
     }
 
     [Fact]

@@ -1,0 +1,24 @@
+2026-12-02T11:10:43Z app yük 1dk 26.88 (eşik 12)
+2026-12-02T11:11:43Z app yük 1dk 13.66 (eşik 12)
+2026-12-02T11:12:43Z app yük 1dk 8.19 (eşik 12)
+== app: dotnet test services/Diten.MdmService/tests/Diten.MdmService.Application.Tests/Diten.MdmService.Application.Tests.csproj -c Release (süzgeçsiz)
+app dotnet çıkış 0
+
+Passed!  - Failed:     0, Passed:  3073, Skipped:     0, Total:  3073, Duration: 3 m 37 s - Diten.MdmService.Application.Tests.dll (net8.0)
+2026-12-02T11:16:58Z api yük 1dk 7.46 (eşik 12)
+== api: dotnet test services/Diten.MdmService/tests/Diten.MdmService.Api.Tests/Diten.MdmService.Api.Tests.csproj -c Release (süzgeçsiz)
+api dotnet çıkış 0
+
+Passed!  - Failed:     0, Passed:  1250, Skipped:     1, Total:  1251, Duration: 11 m 30 s - Diten.MdmService.Api.Tests.dll (net8.0)
+2026-12-02T11:28:44Z arch yük 1dk 14.89 (eşik 12)
+2026-12-02T11:29:44Z arch yük 1dk 11.38 (eşik 12)
+== arch: dotnet test tests/architecture/TenantArchitecture.ArchitectureTests/TenantArchitecture.ArchitectureTests.csproj -c Release (süzgeçsiz)
+arch dotnet çıkış 0
+
+Passed!  - Failed:     0, Passed:   231, Skipped:     0, Total:   231, Duration: 35 s - TenantArchitecture.ArchitectureTests.dll (net8.0)
+known_failures arch çıkış 0
+DÜZELDİ	TenantArchitecture.ArchitectureTests.AuditTrailStandardTests.EveryServiceWithWriteCommands_HasALedger_AndCommandNamesAreUnambiguous
+DÜZELDİ	TenantArchitecture.ArchitectureTests.AuditTrailStandardTests.EveryWriteCommand_IsAudited_OrADeclaredException_OrKnownDebt
+ÖZET BİLİNEN=0 KISMEN-DÜZELDİ=0 YENİ=0 YENİ-AYRINTI=0 DÜZELDİ=2 KOŞMADI=0 BİLİNMİYOR=0
+NOT: DÜZELDİ satırları için kaydı güncelleyin (status=fixed ve last_verified_commit); sessizce silmeyin.
+full_suite çıkış 0
