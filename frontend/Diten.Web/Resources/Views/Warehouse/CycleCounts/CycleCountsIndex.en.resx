@@ -54,7 +54,7 @@
   <data name="CycleCount.Error.COUNT_SCOPE_NODE_INVALID" xml:space="preserve"><value>A selected location is not in this warehouse or is not active.</value></data>
   <data name="CycleCount.Error.COUNT_SCOPE_OVERLAP" xml:space="preserve"><value>Another open count already covers some of these bins.</value></data>
   <data name="CycleCount.Error.COUNT_SCOPE_TOO_LARGE" xml:space="preserve"><value>The scope is too large for one count. Narrow it or split it.</value></data>
-  <data name="CycleCount.Error.COUNT_SELF_APPROVAL_FORBIDDEN" xml:space="preserve"><value>You cannot approve a variance you counted or submitted.</value></data>
+  <data name="CycleCount.Error.COUNT_SELF_APPROVAL_FORBIDDEN" xml:space="preserve"><value>You cannot approve or reject a variance you counted or submitted.</value></data>
   <data name="CycleCount.Error.COUNT_SERIAL_NOT_POSTABLE" xml:space="preserve"><value>Serial-tracked stock cannot be corrected from a count.</value></data>
   <data name="CycleCount.Error.COUNT_SNAPSHOT_DRIFT" xml:space="preserve"><value>Stock changed while the snapshot was taken. Try again.</value></data>
   <data name="CycleCount.Error.Conflict" xml:space="preserve"><value>The record changed in the meantime. Reload and try again.</value></data>

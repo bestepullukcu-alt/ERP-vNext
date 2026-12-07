@@ -39,7 +39,7 @@
   <data name="CycleCount.Error.COUNT_SCOPE_NODE_INVALID" xml:space="preserve"><value>أحد المواقع المحددة ليس في هذا المستودع أو غير نشط.</value></data>
   <data name="CycleCount.Error.COUNT_SCOPE_OVERLAP" xml:space="preserve"><value>يغطي جرد مفتوح آخر بعض هذه المواقع بالفعل.</value></data>
   <data name="CycleCount.Error.COUNT_SCOPE_TOO_LARGE" xml:space="preserve"><value>النطاق كبير جدًا لجرد واحد. قم بتضييقه أو تقسيمه.</value></data>
-  <data name="CycleCount.Error.COUNT_SELF_APPROVAL_FORBIDDEN" xml:space="preserve"><value>لا يمكنك اعتماد فرق قمت بجرده أو إرساله.</value></data>
+  <data name="CycleCount.Error.COUNT_SELF_APPROVAL_FORBIDDEN" xml:space="preserve"><value>لا يمكنك اعتماد أو رفض فرق قمت بجرده أو إرساله.</value></data>
   <data name="CycleCount.Error.COUNT_SERIAL_NOT_POSTABLE" xml:space="preserve"><value>لا يمكن تصحيح المخزون المتتبع بالأرقام التسلسلية من الجرد.</value></data>
   <data name="CycleCount.Error.COUNT_SNAPSHOT_DRIFT" xml:space="preserve"><value>تغيّر المخزون أثناء أخذ اللقطة. حاول مرة أخرى.</value></data>
   <data name="CycleCount.Error.Conflict" xml:space="preserve"><value>تغيّر السجل في الأثناء. أعد التحميل وحاول مرة أخرى.</value></data>

@@ -54,7 +54,7 @@
   <data name="CycleCount.Error.COUNT_SCOPE_NODE_INVALID" xml:space="preserve"><value>Una ubicación seleccionada no pertenece a este almacén o no está activa.</value></data>
   <data name="CycleCount.Error.COUNT_SCOPE_OVERLAP" xml:space="preserve"><value>Otro recuento abierto ya cubre algunas de estas ubicaciones.</value></data>
   <data name="CycleCount.Error.COUNT_SCOPE_TOO_LARGE" xml:space="preserve"><value>El alcance es demasiado grande para un recuento. Redúzcalo o divídalo.</value></data>
-  <data name="CycleCount.Error.COUNT_SELF_APPROVAL_FORBIDDEN" xml:space="preserve"><value>No puede aprobar una diferencia que usted contó o envió.</value></data>
+  <data name="CycleCount.Error.COUNT_SELF_APPROVAL_FORBIDDEN" xml:space="preserve"><value>No puede aprobar ni rechazar una diferencia que usted contó o envió.</value></data>
   <data name="CycleCount.Error.COUNT_SERIAL_NOT_POSTABLE" xml:space="preserve"><value>El stock con número de serie no se puede corregir desde un recuento.</value></data>
   <data name="CycleCount.Error.COUNT_SNAPSHOT_DRIFT" xml:space="preserve"><value>El stock cambió mientras se tomaba la instantánea. Inténtelo de nuevo.</value></data>
   <data name="CycleCount.Error.Conflict" xml:space="preserve"><value>El registro cambió mientras tanto. Recargue e inténtelo de nuevo.</value></data>

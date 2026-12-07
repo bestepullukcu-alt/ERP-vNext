@@ -65,7 +65,7 @@
   <data name="CycleCount.Error.COUNT_SCOPE_NODE_INVALID" xml:space="preserve"><value>Выбранное место не относится к этому складу или неактивно.</value></data>
   <data name="CycleCount.Error.COUNT_SCOPE_OVERLAP" xml:space="preserve"><value>Часть этих ячеек уже входит в другую открытую инвентаризацию.</value></data>
   <data name="CycleCount.Error.COUNT_SCOPE_TOO_LARGE" xml:space="preserve"><value>Область слишком велика для одной инвентаризации. Сузьте или разделите её.</value></data>
-  <data name="CycleCount.Error.COUNT_SELF_APPROVAL_FORBIDDEN" xml:space="preserve"><value>Нельзя утвердить расхождение, которое вы подсчитали или отправили.</value></data>
+  <data name="CycleCount.Error.COUNT_SELF_APPROVAL_FORBIDDEN" xml:space="preserve"><value>Нельзя утвердить или отклонить расхождение, которое вы подсчитали или отправили.</value></data>
   <data name="CycleCount.Error.COUNT_SERIAL_NOT_POSTABLE" xml:space="preserve"><value>Остатки с серийным учётом нельзя исправить по инвентаризации.</value></data>
   <data name="CycleCount.Error.COUNT_SNAPSHOT_DRIFT" xml:space="preserve"><value>Остатки изменились во время снимка. Повторите попытку.</value></data>
   <data name="CycleCount.Error.Conflict" xml:space="preserve"><value>Запись изменилась. Обновите страницу и повторите попытку.</value></data>
@@ -138,7 +138,7 @@
   <data name="RecountCreated" xml:space="preserve"><value>Новая инвентаризация: {0}.</value></data>
   <data name="RefusalCode" xml:space="preserve"><value>Код отказа</value></data>
   <data name="Searching" xml:space="preserve"><value>Поиск…</value></data>
-  <data name="SelfApprovalNote" xml:space="preserve"><value>Вы считали или отправили эту строку, утвердить её должен другой сотрудник.</value></data>
+  <data name="SelfApprovalNote" xml:space="preserve"><value>Вы считали или отправили эту строку, утвердить или отклонить её должен другой сотрудник.</value></data>
   <data name="SourceDeclared" xml:space="preserve"><value>Указанный источник</value></data>
   <data name="ValidationDecision" xml:space="preserve"><value>Выберите решение.</value></data>
   <data name="WindowHint" xml:space="preserve"><value>Для «Вручную» и «Все» нужен склад и период не более 31 дня.</value></data>

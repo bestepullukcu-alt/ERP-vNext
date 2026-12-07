@@ -65,7 +65,7 @@
   <data name="CycleCount.Error.COUNT_SCOPE_NODE_INVALID" xml:space="preserve"><value>Seçilen bir konum bu depoda değil ya da etkin değil.</value></data>
   <data name="CycleCount.Error.COUNT_SCOPE_OVERLAP" xml:space="preserve"><value>Bu raf gözlerinin bir kısmını açık başka bir sayım zaten kapsıyor.</value></data>
   <data name="CycleCount.Error.COUNT_SCOPE_TOO_LARGE" xml:space="preserve"><value>Kapsam tek bir sayım için çok büyük. Daraltın ya da bölün.</value></data>
-  <data name="CycleCount.Error.COUNT_SELF_APPROVAL_FORBIDDEN" xml:space="preserve"><value>Saydığınız ya da gönderdiğiniz bir farkı onaylayamazsınız.</value></data>
+  <data name="CycleCount.Error.COUNT_SELF_APPROVAL_FORBIDDEN" xml:space="preserve"><value>Saydığınız ya da gönderdiğiniz bir fark için onay ya da ret kararı veremezsiniz.</value></data>
   <data name="CycleCount.Error.COUNT_SERIAL_NOT_POSTABLE" xml:space="preserve"><value>Seri takipli stok sayımdan düzeltilemez.</value></data>
   <data name="CycleCount.Error.COUNT_SNAPSHOT_DRIFT" xml:space="preserve"><value>Anlık görüntü alınırken stok değişti. Tekrar deneyin.</value></data>
   <data name="CycleCount.Error.Conflict" xml:space="preserve"><value>Kayıt bu arada değişti. Yenileyip tekrar deneyin.</value></data>

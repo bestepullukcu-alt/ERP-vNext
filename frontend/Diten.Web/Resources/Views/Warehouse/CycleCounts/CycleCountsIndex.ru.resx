@@ -54,7 +54,7 @@
   <data name="CycleCount.Error.COUNT_SCOPE_NODE_INVALID" xml:space="preserve"><value>Выбранное место не относится к этому складу или неактивно.</value></data>
   <data name="CycleCount.Error.COUNT_SCOPE_OVERLAP" xml:space="preserve"><value>Часть этих ячеек уже входит в другую открытую инвентаризацию.</value></data>
   <data name="CycleCount.Error.COUNT_SCOPE_TOO_LARGE" xml:space="preserve"><value>Область слишком велика для одной инвентаризации. Сузьте или разделите её.</value></data>
-  <data name="CycleCount.Error.COUNT_SELF_APPROVAL_FORBIDDEN" xml:space="preserve"><value>Нельзя утвердить расхождение, которое вы подсчитали или отправили.</value></data>
+  <data name="CycleCount.Error.COUNT_SELF_APPROVAL_FORBIDDEN" xml:space="preserve"><value>Нельзя утвердить или отклонить расхождение, которое вы подсчитали или отправили.</value></data>
   <data name="CycleCount.Error.COUNT_SERIAL_NOT_POSTABLE" xml:space="preserve"><value>Остатки с серийным учётом нельзя исправить по инвентаризации.</value></data>
   <data name="CycleCount.Error.COUNT_SNAPSHOT_DRIFT" xml:space="preserve"><value>Остатки изменились во время снимка. Повторите попытку.</value></data>
   <data name="CycleCount.Error.Conflict" xml:space="preserve"><value>Запись изменилась. Обновите страницу и повторите попытку.</value></data>
