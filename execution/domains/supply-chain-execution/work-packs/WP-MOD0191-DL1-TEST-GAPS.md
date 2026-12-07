@@ -1,7 +1,7 @@
 # WP-MOD0191-DL1-TG — Emniyet stoku: DL-1 kabulünün test boşlukları (AC-S01, AC-S02, AC-S05, AC-S06, AC-S11), yalnız test
 
 Tarih: 2026-12-07 · Veren: CT (merkez, Beste adına) · Sahip: **Beste** · Yürüten: geliştirici oturumu (MVP-4)
-Durum: **TASLAK — tek açık başlama kapısı T-3 (MOD-0191 DL-2 CT kabulü; kabul kaydı gelince kapanır). T-4 ve T-5 KARARLANDI
+Durum: **HAZIR (ready-for-dev) — CT 2026-12-07 (CCC-68): T-3 kapandı (DL-2 CT kabul `618402ef2` + canlı tur 01 `5017a05e1` + SMALL-01 kabul `08f5a0e77`); T-4 dal `feature/scp/mod-0191-dl1-test-gaps` @ `dac914c91` (SMALL-01 kabul edilen ucu), worktree `C:/Users/Ali/erp-vnext-wt-0191-tg` (LF); T-1 yeniden ölçüldü (`origin/main` paket `588c451e…`, onay satır 116). Eski durum:** TASLAK — tek açık başlama kapısı T-3. T-4 ve T-5 KARARLANDI
 (2026-12-07, CCC-10 / CCC-11). Kod yok**
 
 **Güncelleme 2026-12-07 (CT, sahip kararları `docs/records/decisions/2026-12/ct-owner-decisions-2026-12-07-01.md`):** CCC-10 (satır 20) —

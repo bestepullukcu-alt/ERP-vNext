@@ -74,3 +74,5 @@
 | CCC-64 | MOD-0184 Ek A canlı turu | MVP-1 hattı birleşmesinden sonra (süzgeç GMG → panel GMG ile açılır). |
 | CCC-65 | MOD-0184 DL-3 geliştirici sayı farkı | Düzeltme istenmez; fark CT kabul kaydında not olarak kalır. CR-S3b geçerli sabotaj, CR-S3a tasarım davranışı. |
 | CCC-66 | PR #501 approvals/reviews çakışması (Ali isteği) | CT çözdü: main satırları önce, MOD-0190 r9e satırları sonra (`5bd9bde5c`); main dosyası birebir önek (ölçüldü); push edildi. |
+| CCC-67 | MOD-0191 SMALL-01 S-A (vstest kapanma süresi) | Ayrı küçük iş açılır, kuyruğun sonuna (acil değil; kalıntı son bir saatle sınırlı). |
+| CCC-68 | WP-MOD0191-DL1-TEST-GAPS başlat | Beste: "başlat". Dal `feature/scp/mod-0191-dl1-test-gaps` SMALL-01 kabul edilen ucu `dac914c91`'den (CCC-10 + §7). |
