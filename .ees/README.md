@@ -992,6 +992,25 @@ sessizlik süresinin açıklaması karta atıfla (T36); planlama komutunda bir �
 koyması gerçek bir sohbette denenmedi (alt ajan deneyemez; aracın tanımından okundu); açılış mesajının yeni sırası rol ajanıyla prova
 edilmedi. İkisinin ilk gerçek denemesi sahibin yeniden başlattığı denemedir.
 
+## Düzeltme — 7 Aralık 2026 (sahibin denemesinin ikinci adımından)
+
+Aynı gün iki düzeltme (sahibin sözleri: "Evet, yap"; "sorun varsa düzelt"). Birincisi yukarıdaki tablonun "Sohbet adı" satırına
+işlendi: bütün sohbet adları `DTN` ile başlar. İkincisi:
+
+| Konu | Yer | Önce | Sonra |
+|---|---|---|---|
+| İlk mesajda örnek cevap | planlama komutu, "İlk mesaj" | kuralda yoktu; sohbet ilk mesajına kendiliğinden hazır bir örnek cevap ekledi, sahip onu yazdı ve yanlış yola (belge yok, taslak yazılsın) yanlış MVP adıyla girdi | "Hazır örnek cevap yazılmaz." |
+
+**Bayt sınırı yükseltilmedi.** Cümle kadar yer, planlama komutunda sarılmış on altı liste satırı birleştirilerek açıldı (tek sözcük
+değişmedi): 9.498 → 9.494 bayt (sınır 9.500).
+
+**Nasıl denendi.** `test_sync_adapters_ees.py`, `test_ees_plan_commands.py` ve `test_sync_adapters_budget.py` (119 test) yeşil. Yeni
+açılış bir rol ajanıyla (standart seviye, yüksek efor) yedek kayıt üzerinde iki aşamada prova edildi; kayıtta sahibin yanlış seçiminden
+kalan cevapsız soru duruyordu. Açılış mesajında örnek cevap çıkmadı ve açık soru söylendi; sahibin düzeltme cevabıyla eski soru `cevap`
+girdisiyle kapandı, iki hazır taslak değişmeden `own/` altına kopyalandı (parmak izleri kaynakla aynı), denetim ve taramalar geçti, tek
+mesajda eksik ve "geçerli" soruldu. **Denenmeyen:** aynı açılış gerçek bir sohbette; ilk gerçek deneme sahibin yeniden açacağı planlama
+sohbetidir. Tek prova, örneğin bir daha hiç çıkmayacağını kanıtlamaz; kural artık bunu yasaklıyor.
+
 ## Açık kararlar (sahibin sözünü bekleyenler)
 
 25 Kasım'da cevaplananlar (sahibin sözü, aynen: "Hepsi evet"): ortak kart Ç6'daki yerel alma açıklaması kalır; dört güvenlik
