@@ -1,12 +1,16 @@
 # PVG İş Takibi
 
-Son güncelleme: **2026-12-04 (Asia/Baku)**. CT dalı `chore/ct/pvg-ct-01`; PR #460 kesin başı `b5639b2569ce44ecb836a3a941e4bb56803ad11e`, main merge `22d30cc75b75215c6efc3094cebe0ef9c0c470b6`. Bu güncelleme yerel CT kayıtlarıdır; yeni ürün, push veya canlı kullanım izni değildir. Çelişkide kuyruk ve kesin kaynağa bağlı kayıt esas alınır.
+Son güncelleme: **2026-12-07 (Asia/Baku)**. CT dalı `chore/ct/pvg-ct-01`; PR #460 kesin başı `b5639b2569ce44ecb836a3a941e4bb56803ad11e`, main merge `22d30cc75b75215c6efc3094cebe0ef9c0c470b6`. Bu güncelleme yerel CT kayıtlarıdır; yeni ürün, push veya canlı kullanım izni değildir. Çelişkide kuyruk ve kesin kaynağa bağlı kayıt esas alınır.
 
 Artifact/ArtifactData aracı bu ortamda yok; kullanıcının verdiği claude.ai bağlantısı web okuyucusunda erişilemedi, içeriği/rolü doğrulanmadı. Yeni bir site veya farklı tasarım açılmadı. SOP22.2/9 uyarınca aynı iş listesi bu Markdown dosyasında tutulur; uygun Artifact aracı geldiğinde mevcut tek sayfayla eşleştirilir. Onay kutuları durum gösterimidir; değişiklik için PVG Control Tower sohbetine yazılır.
 
 ## Güncel odak
 
-- **Belge:** Tek sonraki ürün önerisi DL-5 denetim yazımı; SDK gerektirmeyen kapsam/sözleşme taslağı hazır. İlk karar MOD-0021 sahibinde, imzacı kişi TBD; kod onayı beklenmeden yalnız hazırlık yapıldı. Taslak: `docs/roadmap/plans/pvg-mod0230-dl5-audit-write-2026-12-07/DRAFT-02.md`. Ürün kodu0/belge13.
+- **Karar:** MOD-0021 sahibi kullanıcı aktarımına göre Ali. FU03 gelince PVG ihtiyaçlarıyla karşılaştırılacak; outbox’a doğrudan yazım yok. Sahip yanıtı ve CT doğrulaması: `docs/records/audits/2026-12/pvg-dl5-mod0021-owner-reply-01/RECORD.md`. Kod, push ve PR yok.
+
+- **Belge:** Denetimden bağımsız tek öneri, iki UTC alanı için kılavuz yazarına bir sayfalık kaynak notu. Ali’den yalnız bu hazırlığa izin bekleniyor (7 Aralık itibarıyla 0 gün); nota başlanmadı. Öneri: `docs/roadmap/plans/pvg-mod0230-dl5-audit-write-2026-12-07/INDEPENDENT-WORK-PROPOSAL-01.md`. Ekranda yeni davranış yok.
+
+- **Belge:** DL-5 kapsam taslağı Ali’nin aktarılan MOD-0021 sahip yanıtına göre DRAFT-03 olarak güncellendi ve donduruldu. Mevcut merkezi public yüzey yetersiz; FU03 taslağı/inceleme sonucu bekleniyor (7 Aralık itibarıyla 0 gün). FU03 onayı tek başına PVG kod izni değildir. Güncel belge: `docs/roadmap/plans/pvg-mod0230-dl5-audit-write-2026-12-07/DRAFT-03.md`. Bu tur ürün kodu0/belge7.
 
 - **Test:** SDK ZIP/Source22 CANCELLED — durduruldu, gerekçe: kendi koyduğumuz kural. Normal Windows PowerShellde global SDK yokluğu doğrulandı; resmî Microsoft8.0.428 kurucusu SHA512/Authenticode doğrulanıp exit0 ile kuruldu. PVG restore0/Release build0(0hata/0uyarı); kök restore1 yalnız sln/csproj yokluğu. Ortam temizlenmiyor. Kayıt: `docs/records/audits/2026-12/pvg-normal-sdk-reset-2026-12-07-01/RECORD.md`.
 
@@ -45,11 +49,11 @@ Bu özet alt işlerin durumunu sayar; tüm dilimlerin kabul edildiği veya opera
 
 **Güncel doğrulama engeli:** Altı eski ACCEPTED satırı silinmedi; güncel paket-onay zinciriyle denetimleri altı hata veriyor. Yeni kabul veya kuyruk PASS iddiası yok.
 
-`ACCEPTED`:6, `BLOCKED`:1, `DISCOVERED`:10, `INSPECTED`:1, `INSPECTION_REQUIRED`:4, `INTEGRATED`:19, `IN_PROGRESS`:3, `PLANNED`:1, `REWORK`:11, `SUPERSEDED`:2. Toplam **58**; SDK destekREWORK1/PLANNED1/SDKverified0. R5IN_PROGRESS ve altı eski kabul sürüm bağı kusuru korunur; kuyrukPASS veya yeniACCEPTED yok.
+`ACCEPTED`:6, `BLOCKED`:1, `CANCELLED`:1, `DISCOVERED`:10, `INSPECTED`:1, `INSPECTION_REQUIRED`:4, `INTEGRATED`:19, `IN_PROGRESS`:3, `REWORK`:11, `SUPERSEDED`:2. Toplam **58**; SDK01 REWORK ve SDK02 CANCELLED; normal SDK kuruldu, bu bir WP kabulü değil. Altı eski kabul sürüm bağı kusuru korunur; kuyruk PASS veya yeni ACCEPTED yok.
 
 ## Şimdi ve sırada
 
-- [ ] **Test: AC45 R5 kaynak hazırlığı** — IN_PROGRESS; Source05 exact9 hazırlanmış ve donmuştur. V/F2 proof OPEN ve üç ret guardı sürer; SDK destek edinimi DNS STOP/REWORK. Derleme/runtime ve sekiz negatif/restore çift tamamlanmadı.
+- [ ] **Test: AC45 R5 kaynak hazırlığı** — IN_PROGRESS; Source05 exact9 hazırlanmış ve donmuştur. V/F2 proof OPEN ve üç ret guardı sürer; Özel SDK ZIP/Source22 CANCELLED; normal SDK kuruldu ve PVG build geçti. R5/AC45 ölçümü yeniden başlatılmadı; sekiz negatif/restore çift tamamlanmadı.
 
 - [ ] **Test: AC45 R4 ilk durma** — REWORK/0 çift; edinilemeyen testhost kimliği kabul engeli, mevcut GO tüketildi. Yeni yöntem yalnız tasarım ve bağımsız belge incelemesi hazırlığında. Kaynak: `docs/records/audits/2026-12/pvg-acl-neg-r4-01/G4-FIRST-STOP-CT-DISPOSITION-01.md`.
 
