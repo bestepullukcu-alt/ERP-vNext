@@ -249,12 +249,13 @@ public static class BarcodeDraftContract
       },
       "BarcodeSettings": {
         "type": "object", "additionalProperties": false,
-        "required": ["silentDeviceHours", "lowBatteryPercent", "pinMaxAttempts", "pinLockMinutes", "pinValidityDays", "scanSessionMaxMinutes", "version",
-                     "contractVersion"],
+        "required": ["silentDeviceHours", "lowBatteryPercent", "pinMaxAttempts", "pinLockMinutes", "pinValidityDays", "scanSessionMaxMinutes",
+                     "scanRequiredWarehouseIds", "version", "contractVersion"],
         "properties": {
           "silentDeviceHours": { "type": "integer", "minimum": 1, "maximum": 720 }, "lowBatteryPercent": { "type": "integer", "minimum": 1, "maximum": 90 },
           "pinMaxAttempts": { "type": "integer", "minimum": 1, "maximum": 10 }, "pinLockMinutes": { "type": "integer", "minimum": 1, "maximum": 1440 },
           "pinValidityDays": { "type": "integer", "minimum": 1, "maximum": 365 }, "scanSessionMaxMinutes": { "type": "integer", "minimum": 1, "maximum": 480 },
+          "scanRequiredWarehouseIds": { "type": "array", "items": { "$ref": "#/$defs/Uuid" }, "uniqueItems": true, "maxItems": 200 },
           "updatedAt": { "$ref": "#/$defs/DateTime" }, "version": { "type": "integer", "minimum": 0 },
           "contractVersion": { "$ref": "#/$defs/ContractVersion" }
         }

@@ -28,7 +28,7 @@ public sealed class SupervisorPin : EntityBase
     public DateTimeOffset? LockedUntil { get; set; }
 }
 
-/// <summary>The company's MOD-0182 setting (pack §4.4) — one per company, compare-and-set on <see cref="EntityBase.Version"/>. DL-1 members.</summary>
+/// <summary>The company's MOD-0182 setting (pack §4.4) — one per company, compare-and-set on <see cref="EntityBase.Version"/>. DL-1 members + DL-3's list.</summary>
 public sealed class BarcodeSettings : EntityBase
 {
     public int SilentDeviceHours { get; set; }
@@ -42,6 +42,12 @@ public sealed class BarcodeSettings : EntityBase
     public int PinValidityDays { get; set; }
 
     public int ScanSessionMaxMinutes { get; set; }
+
+    /// <summary>
+    /// DL-3 (pack §4.4, Q-9 = A): the company's warehouses where a MOD-0178 / MOD-0181 confirmation needs a scan session. Empty by default (no
+    /// warehouse is scan-required); a record written before DL-3 has none stored and reads as empty.
+    /// </summary>
+    public List<Guid> ScanRequiredWarehouseIds { get; set; } = [];
 }
 
 /// <summary>
@@ -66,3 +72,4 @@ public sealed class BarcodeCommandRequest : EntityBase
 
     public string ResponseBody { get; set; } = string.Empty;
 }
+
