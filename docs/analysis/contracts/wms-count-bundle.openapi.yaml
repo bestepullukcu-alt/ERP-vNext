@@ -88,13 +88,51 @@ info:
     filter; total is the filtered count, paging and order are unchanged. No operation, permission, error code, enum, required list or event
     changed; contractVersion stays "v1". The 1.1.0 text above is kept as written; nothing of 1.1.0 was changed or removed except
     info.version, x-source-pack (appended), x-changelog (one line appended) and this appended paragraph.
-  version: 1.2.0
+
+    1.3.0 (CT single-writer step, additive over 1.2.0 — MOD-0181 r9 / Revizyon 9b, owner decision AA-7 / D-26; frozen after the r9
+    approval row and before the DL-7 code and tests, pack §18 / §24): four eyes covers the reject decision too. rejectCountVariance answers
+    403 COUNT_SELF_APPROVAL_FORBIDDEN when the caller counted the line (countedBy) or submitted its count (submittedBy) — on an
+    AwaitingApproval line and on an Approved line whose correction was Refused; the cycle-count.variances.reject key does not lift it and no
+    setting turns it off. The check runs after the count state, If-Match and the line state (a line that cannot take a reject answers 409
+    first), like approveCountVariance. A refused request writes nothing — the line, its decision, version and events, the central audit and the
+    ledger stay unchanged — and leaves no key (rule 5). requestCountRecount and resolveCountAdjustmentIntegrity (its Reject decision included)
+    are NOT under four eyes. The code is the catalogue's existing COUNT_SELF_APPROVAL_FORBIDDEN (403), read now as "the counter / submitter
+    approves or rejects"; no new code. The 1.2.0 text above is kept as written; nothing of 1.2.0 was changed or removed except info.version,
+    x-source-pack (appended), x-changelog (one line appended), the rejectCountVariance x-error-codes list (COUNT_SELF_APPROVAL_FORBIDDEN
+    appended) and this appended paragraph — the catalogue meaning, the operation summary, its responses (403 is already declared, AuthError)
+    and x-implemented-by-slice are unchanged.
+
+    1.4.0 (CT single-writer step, additive over 1.3.0 — MOD-0182 DL-3 scan-session gate on the count entries; MOD-0182 Barcode / RFID pack r9
+    (LF sha256 6838d3973246347770f424dd7fc3d75b476dc19f0ea5b00a43cc9403eef0d05d) §5.1 X-3 / X-14, §8.4, §8.7, §8.15; owner decisions CCC-34 /
+    CCC-35 / CCC-69, 2026-12-07 — 1.3.0 is MOD-0181 D-26's, so the count side of MOD-0182 DL-3 is 1.4.0; frozen BEFORE the MOD-0182 DL-3 slice
+    starts). recordCycleCountLine and addCycleCountLine are bound to a MOD-0182 scan session: (1) when the count's warehouse is in the
+    MOD-0182 setting scanRequiredWarehouseIds OR the scanRef starts with scan-session: (whatever the setting), the entry calls the MOD-0182
+    gate inside its own transaction; no scanRef in a scan-required warehouse -> 422 BARCODE_SESSION_REQUIRED; no valid uuid after the prefix
+    (e.g. scan-session:abc) or an invalid session -> 422 BARCODE_SESSION_INVALID; a session already bound -> 422 BARCODE_SESSION_CONSUMED.
+    A refused gate writes nothing: no entry, no found line, no binding. A session is valid when it holds the counting user's own events for
+    the same tenant, company and count / line (another user's event neither validates nor invalidates it), the Location and Product steps'
+    last events are Accepted or overridden or an accepted warning (3), the last event is within the MOD-0182 ScanSessionMaxMinutes and the
+    session is not yet bound. (2) Setting off AND no scan-session: prefix (or no scanRef) -> exactly the 1.3.0 behaviour (opaque, unchecked;
+    Q-12 = A). (3) accepted warnings at the count gate: a Product / Lot step whose last event is Warning LOT_EXPIRED or LOT_RECALLED (the
+    count counts what is on the shelf) or Warning PRODUCT_NOT_VERIFIABLE (a GS1 (01) was read, the SKU has no GTIN in master data) is valid —
+    the entry answers 200 and the binding is written; when, after such a warning, the scan produced LOT_DATA_MISMATCH (Rejected) or
+    SERIAL_DUPLICATE (Warning), that code is the last event and the entry answers 422 BARCODE_SESSION_INVALID; every other Warning that was
+    not overridden is invalid too. (4) bin equality: the counted location — recordCycleCountLine: the line's locationId;
+    addCycleCountLine: the request's locationId — must be the bin read at the session's Location step's last accepted event; else 422
+    BARCODE_SESSION_INVALID, nothing written (even when both bins are in the count's scope). There is no deviation reason on a count. The
+    blind-count answer (rule 12) is unchanged. The binding enlists in the entry's own transaction and central audit record; no new endpoint,
+    command, permission, request member, COUNT_* code or event. recordCycleCountLine gains the 422 answer (CountError) the gate can give;
+    addCycleCountLine already declares it. The three codes are MOD-0182's (SCAN-BUNDLE, pack §8.15): they are listed as BORROWED in
+    components.x-reused-barcode-error-codes — they are not CycleCountErrorCodes and are not copied into them (CCC-35 a). Nothing of 1.3.0 was
+    changed or removed: the additions are info.version, x-source-pack (appended), one x-changelog line, this paragraph, the three codes
+    appended to the two entries' x-error-codes, the 422 answer of recordCycleCountLine, the borrowed group and the scanRef descriptions.
+  version: 1.4.0
   x-status: FROZEN
   x-owner: MOD-0181
   x-owner-service: Diten.InventoryService
   x-authored-by: control-tower
   x-source-proposal: docs/analysis/contracts/drafts/wms-count-bundle-v1-proposal.md
-  x-source-pack: "execution/domains/supply-chain-execution/module-packs/MOD-0181-cycle-counting.md r8 (sha256 f943ab48c0bcdcab512cc1fd21dd80e0710649b29bb520fb90bae2f840eaa856); MOD-0181-FU01 r4 (sha256 3ccd6397e5f011b2159c67c09b97a4b241653578205bf8b365cc30e0f607f7ba)"
+  x-source-pack: "execution/domains/supply-chain-execution/module-packs/MOD-0181-cycle-counting.md r8 (sha256 f943ab48c0bcdcab512cc1fd21dd80e0710649b29bb520fb90bae2f840eaa856); MOD-0181-FU01 r4 (sha256 3ccd6397e5f011b2159c67c09b97a4b241653578205bf8b365cc30e0f607f7ba); MOD-0181 r9 (sha256 746afb6fa853d9a70bb008ae1eed0ba221e5a5bbb39e16c2c5d43264bfe5ccb1); MOD-0182 r9 (sha256 6838d3973246347770f424dd7fc3d75b476dc19f0ea5b00a43cc9403eef0d05d)"
   x-consumes: [INVENTORY-BUNDLE, LOCATION, TRACE-BUNDLE, PRODUCT-MASTER]
   x-implemented-by-slice:
     DL-1: [listCycleCounts, createCycleCount, getCycleCount, updateCycleCount, bulkDeleteCycleCounts, releaseCycleCount, cancelCycleCount, listCycleCountLines, listCycleCountEvents]
@@ -106,6 +144,8 @@ info:
     - "1.0.0 — CT freeze of DL-1…DL-4 (MOD-0181 pack r8; proposal §1 rules, §3 schemas, §4.1–§4.3 operations and the DL-4 row of §4.4, §5 error codes, §6 state machine). 22 operations, 25 COUNT_* codes. The DL-5 rows of §4.4 (Evidence Pack) are not frozen — they come in their own additive version. Code-truth notes (a)–(e) in the description."
     - "1.1.0 — additive (MOD-0181 DL-5 Evidence Pack, CT single-writer step after WP-0181-DL5-FIX-01 VERIFIED): proposal §3.11, the DL-5 rows of §4.4 and §5.3 — createCountEvidenceExport (POST /cycle-counts/{countId}/evidence-exports, cycle-count.evidence.export), listCountEvidenceExports (GET /count-evidence-exports) and getCountEvidenceExportFile (GET /count-evidence-exports/{exportId}/file, both cycle-count.evidence.read); CountEvidenceExport (closed, no null, 13 required members), CountEvidenceExportPage, CreateCountEvidenceExportRequest {idempotencyKey, format}, CountEvidenceFormat, CountEvidenceStatus, CountEvidenceLanguage; COUNT_EVIDENCE_NOT_FOUND (404), COUNT_EVIDENCE_INTEGRITY (500). Language rule written as the code does it (q-ordered Accept-Language, primary subtag, else en; CT DÜŞÜK-3). x-not-in-this-version removed. No existing path, parameter, property, type, required list, status code or enum value of 1.0.0 changed or was removed."
     - "1.2.0 — additive (MOD-0181-FU01 r4 line display codes and assignee filter, CT single-writer step before FU01 DL-1, Q-3 = A): CycleCountLine + locationCode, skuCode, skuName, lotNumber (optional Text, not in required; written once when the line is opened; skuName = PRODUCT-MASTER getSku name as is, not translated); listCycleCounts + assignedTo (query, uuid) and unassigned (query, boolean; both together 400 INVALID_REQUEST). No existing path, parameter, property, type, required list, status code, enum value or error code of 1.1.0 changed or was removed and CycleCountLine.description is unchanged; 25 operations, 27 codes."
+    - "1.3.0 — additive (MOD-0181 r9 four eyes on reject, owner decision AA-7 / D-26; CT single-writer step after the r9 approval row, before DL-7): rejectCountVariance x-error-codes + COUNT_SELF_APPROVAL_FORBIDDEN (appended; 403 when the line's counter or the count's submitter rejects — AwaitingApproval and Approved + Refused); requestCountRecount and resolveCountAdjustmentIntegrity stay outside four eyes. No path, parameter, property, type, required list, status code, response, enum value, catalogue entry or event changed or was removed; 25 operations, 27 codes."
+    - "1.4.0 — additive (MOD-0182 DL-3 scan-session gate on the count entries, MOD-0182 pack r9 §5.1 X-3 / X-14, §8.7; owner decisions CCC-34 / CCC-35 / CCC-69; CT single-writer step before the DL-3 slice): recordCycleCountLine / addCycleCountLine x-error-codes + BARCODE_SESSION_REQUIRED, BARCODE_SESSION_INVALID, BARCODE_SESSION_CONSUMED (appended; 422, borrowed from MOD-0182 SCAN-BUNDLE — components.x-reused-barcode-error-codes, not CycleCountErrorCodes); recordCycleCountLine responses + 422 (CountError); descriptions: the scan-session: prefix rule on CycleCountLine / RecordCycleCountLineRequest / AddCycleCountLineRequest scanRef; the count gate's accepted warnings (LOT_EXPIRED / LOT_RECALLED / PRODUCT_NOT_VERIFIABLE) and bin equality in the description. No existing path, parameter, property, type, required list, status code, enum value, COUNT_* code or event of 1.3.0 changed or was removed; no request member added; 25 operations, 27 codes."
   x-state-machines:
     cycleCount:
       - "— -> Draft: createCycleCount"
@@ -291,7 +331,7 @@ paths:
       operationId: addCycleCountLine
       summary: A found line (origin Found, expected 0, Counted; v1 AVAILABLE only — Q-8 = A); no If-Match (a new line). The bin must be in scopeBinIds, the SKU in a non-empty scopeSkuIds, the key not in RecountExcludedKeys.
       x-permission: cycle-count.counts.record
-      x-error-codes: [INVALID_REQUEST, IDEMPOTENCY_KEY_REUSED, COUNT_QUANTITY_INVALID, COUNT_NOT_FOUND, COUNT_INVALID_STATE, COUNT_LINE_OUT_OF_SCOPE, COUNT_LOT_REQUIRED, COUNT_LOT_UNKNOWN, LOT_NOT_ALLOWED, COUNT_LINE_DUPLICATE, UNKNOWN_ITEM, SKU_ITEM_MISMATCH, SKU_LEVEL_NOT_STOCKABLE, PRODUCT_MASTER_UNAVAILABLE, PRODUCT_MASTER_DATA_INCOMPLETE, COUNT_CONFLICT]
+      x-error-codes: [INVALID_REQUEST, IDEMPOTENCY_KEY_REUSED, COUNT_QUANTITY_INVALID, COUNT_NOT_FOUND, COUNT_INVALID_STATE, COUNT_LINE_OUT_OF_SCOPE, COUNT_LOT_REQUIRED, COUNT_LOT_UNKNOWN, LOT_NOT_ALLOWED, COUNT_LINE_DUPLICATE, UNKNOWN_ITEM, SKU_ITEM_MISMATCH, SKU_LEVEL_NOT_STOCKABLE, PRODUCT_MASTER_UNAVAILABLE, PRODUCT_MASTER_DATA_INCOMPLETE, COUNT_CONFLICT, BARCODE_SESSION_REQUIRED, BARCODE_SESSION_INVALID, BARCODE_SESSION_CONSUMED]
       parameters: [{ $ref: '#/components/parameters/CountId' }, { $ref: '#/components/parameters/IdempotencyKey' }]
       requestBody:
         required: true
@@ -326,7 +366,7 @@ paths:
       operationId: recordCycleCountLine
       summary: The counted quantity (decimal string >= 0, <= 6 decimals, an integer on a serial-controlled line); countedBy / countedAt from the server. Count Released / Counting, line Open / Counted; the first entry moves the count to Counting. If-Match = the LINE's version.
       x-permission: cycle-count.counts.record
-      x-error-codes: [INVALID_REQUEST, IDEMPOTENCY_KEY_REUSED, COUNT_QUANTITY_INVALID, COUNT_NOT_FOUND, COUNT_LINE_NOT_FOUND, COUNT_CONFLICT, COUNT_INVALID_STATE]
+      x-error-codes: [INVALID_REQUEST, IDEMPOTENCY_KEY_REUSED, COUNT_QUANTITY_INVALID, COUNT_NOT_FOUND, COUNT_LINE_NOT_FOUND, COUNT_CONFLICT, COUNT_INVALID_STATE, BARCODE_SESSION_REQUIRED, BARCODE_SESSION_INVALID, BARCODE_SESSION_CONSUMED]
       parameters: [{ $ref: '#/components/parameters/CountId' }, { $ref: '#/components/parameters/LineId' }, { $ref: '#/components/parameters/IdempotencyKey' }, { $ref: '#/components/parameters/IfMatch' }]
       requestBody:
         required: true
@@ -338,6 +378,7 @@ paths:
         '403': { $ref: '#/components/responses/AuthError' }
         '404': { $ref: '#/components/responses/CountError' }
         '409': { $ref: '#/components/responses/CountError' }
+        '422': { $ref: '#/components/responses/CountError' }
   /cycle-counts/{countId}/submit:
     post:
       operationId: submitCycleCount
@@ -440,7 +481,7 @@ paths:
       operationId: rejectCountVariance
       summary: Line AwaitingApproval | (Approved + Refused) -> Rejected; reason 1-500
       x-permission: cycle-count.variances.reject
-      x-error-codes: [INVALID_REQUEST, COUNT_REASON_REQUIRED, IDEMPOTENCY_KEY_REUSED, COUNT_LINE_NOT_FOUND, COUNT_CONFLICT, COUNT_INVALID_STATE]
+      x-error-codes: [INVALID_REQUEST, COUNT_REASON_REQUIRED, IDEMPOTENCY_KEY_REUSED, COUNT_LINE_NOT_FOUND, COUNT_CONFLICT, COUNT_INVALID_STATE, COUNT_SELF_APPROVAL_FORBIDDEN]
       parameters: [{ $ref: '#/components/parameters/LineId' }, { $ref: '#/components/parameters/IdempotencyKey' }, { $ref: '#/components/parameters/IfMatch' }]
       requestBody:
         required: true
@@ -714,7 +755,7 @@ components:
         varianceQuantity: { $ref: '#/components/schemas/Quantity' }
         movementDuringCount: { type: boolean }
         snapshotDrift: { type: boolean }
-        scanRef: { type: string, minLength: 1, maxLength: 200, description: "opaque (Q-12 = A)" }
+        scanRef: { type: string, minLength: 1, maxLength: 200, description: "opaque (Q-12 = A). 1.4.0: scan-session:{sessionId} is reserved for MOD-0182 (1.4.0): a value with this prefix goes to the MOD-0182 scan-session gate whatever the warehouse setting (422 BARCODE_SESSION_INVALID / _CONSUMED, nothing written); a value without it stays opaque and unchecked unless the warehouse requires scanning. Clients never use the prefix for anything else." }
         recountOfLineId: { $ref: '#/components/schemas/Uuid' }
         recountDepth: { type: integer, minimum: 1 }
         decision: { $ref: '#/components/schemas/CycleCountDecision' }
@@ -1023,7 +1064,7 @@ components:
       properties:
         idempotencyKey: { type: string, minLength: 8, maxLength: 100 }
         countedQuantity: { $ref: '#/components/schemas/Quantity' }
-        scanRef: { type: string, minLength: 1, maxLength: 200 }
+        scanRef: { type: string, minLength: 1, maxLength: 200, description: "scan-session:{sessionId} is reserved for MOD-0182 (1.4.0): a value with this prefix goes to the MOD-0182 scan-session gate whatever the warehouse setting (422 BARCODE_SESSION_INVALID / _CONSUMED, nothing written); a value without it stays opaque and unchecked unless the warehouse requires scanning. Clients never use the prefix for anything else." }
     AddCycleCountLineRequest:
       type: object
       additionalProperties: false
@@ -1035,7 +1076,7 @@ components:
         item: { $ref: '#/components/schemas/ItemRef' }
         lotId: { $ref: '#/components/schemas/Text' }
         countedQuantity: { $ref: '#/components/schemas/Quantity' }
-        scanRef: { type: string, minLength: 1, maxLength: 200 }
+        scanRef: { type: string, minLength: 1, maxLength: 200, description: "scan-session:{sessionId} is reserved for MOD-0182 (1.4.0): a value with this prefix goes to the MOD-0182 scan-session gate whatever the warehouse setting (422 BARCODE_SESSION_INVALID / _CONSUMED, nothing written); a value without it stays opaque and unchecked unless the warehouse requires scanning. Clients never use the prefix for anything else." }
     RequestCountRecountRequest:
       type: object
       additionalProperties: false
@@ -1106,3 +1147,9 @@ components:
   #    not an answer code: they are the line's adjustment.refusalCode / refusalDetails (approve / retry answer 200). Exception: a posting 400
   #    IDEMPOTENCY_KEY_REUSED is not a refusal — IntegrityError + 409 COUNT_ADJUSTMENT_INTEGRITY (pack §8.6, r5 SB1/F-4). ──
   x-reused-error-codes: [INVALID_REQUEST, IDEMPOTENCY_KEY_REUSED, UNKNOWN_LOCATION, LEGAL_ENTITY_MASTER_UNAVAILABLE, PRODUCT_MASTER_UNAVAILABLE, PRODUCT_MASTER_DATA_INCOMPLETE, CROSS_LE_FORBIDDEN, UNKNOWN_ITEM, SKU_ITEM_MISMATCH, SKU_LEVEL_NOT_STOCKABLE, LOT_NOT_ALLOWED]
+  # ── 1.4.0 — BORROWED from MOD-0182 (SCAN-BUNDLE, pack §8.15; BarcodeErrorCodes — not CycleCountErrorCodes, not copied; CCC-35 a): written by
+  #    recordCycleCountLine / addCycleCountLine through the MOD-0182 scan-session gate (DL-3) ──
+  x-reused-barcode-error-codes:
+    BARCODE_SESSION_REQUIRED: { status: 422, source: MOD-0182, meaning: "the count's warehouse requires scanning and the entry carries no scanRef; nothing written" }
+    BARCODE_SESSION_INVALID: { status: 422, source: MOD-0182, meaning: "no valid uuid after scan-session:, the session holds none of the counting user's events for this count / line, a required step's last event is not Accepted / overridden / an accepted warning, the last event is older than ScanSessionMaxMinutes, or the counted location is not the bin read at the Location step; nothing written" }
+    BARCODE_SESSION_CONSUMED: { status: 422, source: MOD-0182, meaning: "the session is already bound (one session, one entry); nothing written" }

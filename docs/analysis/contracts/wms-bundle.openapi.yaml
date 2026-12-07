@@ -109,7 +109,38 @@ info:
     this one (WMS-BUNDLE 1.4.0 + WAREHOUSE-OUTBOUND 1.2.0), the pack texts are aligned in their next revisions. (2) WAREHOUSE-OUTBOUND 1.1.0
     is written with the pack default of Q-6 (MVP-6 accepts; customerRef / customerAddressId are identifiers, the four address members personal
     data like shipTo); MVP-6's own answer (Natig, XMC-001) is open and changes nothing of the wire shape.
-  version: 1.3.0
+
+    1.4.0 (MOD-0182 DL-3 scan-session gate on the MOD-0178 confirmations, additive — MOD-0182 Barcode / RFID pack r9 (LF sha256
+    6838d3973246347770f424dd7fc3d75b476dc19f0ea5b00a43cc9403eef0d05d) §5.1 X-2 / X-14, §8.7, §8.15; owner decisions CCC-33 / CCC-35 / CCC-36,
+    2026-12-07; the CT single-writer step BEFORE the MOD-0182 DL-3 slice starts). The two confirmations that take a scanRef —
+    confirmPutawayTask and confirmPickTask — are bound to a MOD-0182 scan session: (1) when the task's warehouse is in the MOD-0182 setting
+    scanRequiredWarehouseIds OR the scanRef starts with scan-session: (whatever the setting), the confirmation calls the MOD-0182 gate inside
+    its own transaction; no scanRef in a scan-required warehouse -> 422 BARCODE_SESSION_REQUIRED; no valid uuid after the prefix (e.g.
+    scan-session:abc) or an invalid session -> 422 BARCODE_SESSION_INVALID; a session already bound to a confirmation -> 422
+    BARCODE_SESSION_CONSUMED (of two concurrent confirmations with one session exactly one wins). A refused gate writes nothing: no
+    confirmation, no binding, no movement, no reason. A session is valid when it holds the confirming user's own events for the same tenant,
+    company and work (another user's event neither validates nor invalidates it), each required step's last event is Accepted or overridden
+    (putaway: Product + Location; pick: Location + Product), the last event is within the MOD-0182 ScanSessionMaxMinutes and the session is
+    not yet bound. (2) Setting off AND no scan-session: prefix (or no scanRef) -> exactly the 1.3.0 behaviour (opaque, unchecked). (3)
+    putaway only: when the session's Location step's last event is an overridden WRONG_LOCATION, the client's deviationReason is IGNORED and the
+    server writes it — "Sorumlu onayı — {supervisor name}, {ApprovedAt, UTC}" in the request's language (Accept-Language, en / tr / fr / es
+    / zh / ar / ru; 10..1000); without such an override the 1.3.0 rule holds (target != plan -> the client's reason, else 400
+    REASON_REQUIRED), checked after the gate. (4) bin equality: on every confirmation that goes to the gate, the confirmation's bin —
+    putaway: the request's toLocationId; pick: the task's source bin (the pick confirmation takes no source) — must be the bin read at the
+    session's Location step's last accepted or overridden event; else 422 BARCODE_SESSION_INVALID, nothing written; this 422 comes before
+    400 REASON_REQUIRED (the gate runs before the reason check). (5) accepted warning: a Product step whose last event is Warning
+    PRODUCT_NOT_VERIFIABLE (a GS1 (01) was read, the SKU has no GTIN in master data) is a valid step (200, no override needed); Rejected
+    PRODUCT_NOT_VERIFIABLE (no product identity in the scan) and every other Warning that was not overridden stay invalid (422
+    BARCODE_SESSION_INVALID). Packing is not bound (the package endpoints take no scanRef). The binding enlists in the confirmation's own
+    transaction and central audit record; no new endpoint, command, permission, request member or WMS_* code. The three codes are MOD-0182's
+    (SCAN-BUNDLE, pack §8.15) and are listed as BORROWED in the catalogue group reused-barcode — they are not WarehouseErrorCodes and are not
+    copied into them (CCC-35 a). Version order (CCC-36, freeze order): 1.4.0 = this gate; the MVP-6 Item step that the 1.3.0 step named
+    "WMS-BUNDLE 1.4.0 + WAREHOUSE-OUTBOUND 1.2.0" becomes the next additive version (WMS-BUNDLE 1.5.0 + WAREHOUSE-OUTBOUND 1.2.0; pack texts
+    aligned in their next revisions). WAREHOUSE-OUTBOUND is not touched (x-superset-of stays 1.1.0). Nothing of 1.3.0 was changed or removed:
+    no path, parameter, property, type, required list, status code or enum value; the additions are the three codes appended to the two
+    confirmations' x-error-codes, the reused-barcode catalogue group, descriptions on the two operations and on scanRef / deviationReason,
+    one x-changelog line and this paragraph.
+  version: 1.4.0
   x-status: FROZEN
   x-owner: MOD-0178
   x-owner-service: Diten.InventoryService
@@ -122,6 +153,7 @@ info:
     - "1.1.0 — additive (MOD-0178 S2 DL-4 / DL-5 + S3 DL-7, CT single-writer step): proposal §2.3 optional members on OutboundShipment (outboundNumber, legalEntityId), OutboundLine (lotId, fromWarehouseId, fromLocationId, stockStatus, reservationId, fefoBypassReason) and OutboundShipmentReadyEvent (eventId, tenantId, legalEntityId, outboundNumber; correlationId a UUID); the frozen list example's outboundId is a UUID (proposal §2 note); §11 S2 operations (outbound create / preview / search / view / update / cancel / release / sync-dispatch / events, packages, pick tasks), §9 S3 reads (GET /exceptions, /activity, /integration/status) with their schemas; WarehouseTaskKind + Pick; WarehouseTask + outbound / allocSeq / reservationId (pick reads); the task number and postingKey patterns admit the pick kind (PCK / wms:pck); §5 S2 error codes; §6.2 state machine. Named exception to rule 4: WarehouseExceptionDetails.stagingDifference / differenceDeferredBy may be null (pack §8.23). No existing path, parameter, property, type, required list, status code or enum value of 1.0.0 changed or was removed."
     - "1.2.0 — additive (MOD-0180 Wave Planning pack r11 §5.1 X-8 / X-7, decision CT-1; CT single-writer step before MOD-0180 DL-2): new schemas WaveRef, PickIssuanceState, PickIssuance; WarehouseTaskMembers + wave (so WarehouseTask and ConfirmPutawayTaskResult), OutboundPickTask + wave, OutboundShipmentView + pickIssuance — all optional, absent when they do not apply, never null; OutboundEventKind + PickTasksIssued, PickTasksWithdrawn (appended); listPickTasks + query waveId (appended) and orderBy + waveSequence (appended); x-state-machines.pickIssuance. CT decisions: (1) 1.2.0 = the wave members — versions are numbered in freeze order; the MVP-6 'WMS-BUNDLE 1.2.0 Item step' of the MOD-0178 parent pack is the next additive version (pack text aligned in its next revision); (2) K-4 (shelf / product code on tasks) and MOD-0178-FU01 DL-2 customerRef are not in 1.2.0, each comes with its own version. No existing path, parameter, property, type, required list, status code or enum value of 1.1.0 changed or was removed; WAREHOUSE-OUTBOUND 1.0.0 paths and schemas untouched."
     - "1.3.0 — additive (MOD-0178-FU01 DL-2 customerRef, pack §4.1a / §8.5 / §8.7, AC-21 / AC-23; CT single-writer step after commits 9922f2b8f + 321b9a40d): CreateOutboundShipmentRequest / PreviewOutboundAllocationRequest + customerRef (Uuid, any letter case; MOD-0149 Account.Id = SHIPMENT-BUNDLE 3.5.0 customerRef), customerAddressId (1-100, only with customerRef); UpdateOutboundShipmentRequest + customerRef, customerAddressId, removeCustomerRef (boolean); OutboundShipmentView and the superset OutboundShipment + customerRef (lower-case D GUID), customerAddressId; ShipToAddressInput / ShipToAddress / the superset Address + countryName (<= 200), cityRef (<= 100), district (<= 200), districtRef (<= 100) — all optional, absent when not set, never null; createOutboundShipment / updateOutboundShipment x-error-codes + WMS_CUSTOMER_NOT_FOUND, WMS_CUSTOMER_NOT_ACTIVE, WMS_CUSTOMER_DIRECTORY_UNAVAILABLE (appended); updateOutboundShipment responses + 422, 503; components x-error-codes + the three codes; x-superset-of WAREHOUSE-OUTBOUND 1.1.0 (the same members, same step). CT decisions: (1) versions in freeze order — 1.2.0 the wave members, 1.3.0 customerRef; the MVP-6 Item step is the next additive version (WMS-BUNDLE 1.4.0 + WAREHOUSE-OUTBOUND 1.2.0); (2) WAREHOUSE-OUTBOUND 1.1.0 written with the Q-6 pack default, MVP-6's answer open. OutboundShipmentReadyEvent unchanged. No existing path, parameter, property, type, required list, status code or enum value of 1.2.0 changed or was removed."
+    - "1.4.0 — additive (MOD-0182 DL-3 scan-session gate, MOD-0182 pack r9 §5.1 X-2 / X-14, §8.7; owner decisions CCC-33 / CCC-35 / CCC-36; CT single-writer step before the DL-3 slice): confirmPutawayTask / confirmPickTask x-error-codes + BARCODE_SESSION_REQUIRED, BARCODE_SESSION_INVALID, BARCODE_SESSION_CONSUMED (appended; 422, borrowed from MOD-0182 SCAN-BUNDLE — catalogue group reused-barcode, not WarehouseErrorCodes); descriptions: the scan-session: prefix rule on TaskConfirmation / ConfirmPutawayTaskRequest / ConfirmPickTaskRequest scanRef, the server-written deviationReason after an overridden WRONG_LOCATION, bin equality (422 before 400 REASON_REQUIRED) and the accepted Warning PRODUCT_NOT_VERIFIABLE on the two operations. Version order: the MVP-6 Item step moves to 1.5.0 (+ WAREHOUSE-OUTBOUND 1.2.0). No existing path, parameter, property, type, required list, status code or enum value of 1.3.0 changed or was removed; no request member added; WAREHOUSE-OUTBOUND untouched."
   x-state-machines:
     putawayTask:
       - "— -> Open: createPutawayTask (§4 rules)"
@@ -543,8 +575,14 @@ paths:
       summary: >-
         The confirmPutawayTask result shapes. The body takes no target and no source (400); the movement is bin -> Staging LOCATION_TRANSFER
         with the allocation's reservationId.
+      description: >-
+        1.4.0 (MOD-0182 DL-3, info rules (1), (2), (4), (5)): a scan-session: scanRef, or any confirmation in a scan-required warehouse, goes
+        through the MOD-0182 scan-session gate in the confirmation's transaction (Location + Product steps). The bin read at the session's
+        Location step must be the task's source bin; else 422 BARCODE_SESSION_INVALID. Warning PRODUCT_NOT_VERIFIABLE is a valid Product
+        step. Refused gate: 422 BARCODE_SESSION_REQUIRED / _INVALID / _CONSUMED, nothing written. No scan-session: prefix and no scan
+        requirement: unchanged (opaque scanRef).
       x-permission: warehouse.pick-tasks.confirm
-      x-error-codes: [IDEMPOTENCY_KEY_REUSED, INVALID_REQUEST, WMS_CONFLICT, WMS_NOT_ASSIGNEE, WMS_CONFIRMATION_PENDING, WMS_INVALID_TRANSITION, WMS_QUANTITY_EXCEEDS_REMAINING, WMS_SERIAL_PARTIAL_NOT_SUPPORTED, WMS_SERIAL_BUCKET_CHANGED, WMS_STOCK_NOT_PUTAWAY_ELIGIBLE, LOT_BLOCKED, LOT_EXPIRED, LOT_UNDER_RECALL, CROSS_LE_FORBIDDEN, WMS_SERIAL_BUCKET_MIXED_STATUS, WMS_POSTING_INTEGRITY_ERROR, INSUFFICIENT_STOCK, LOT_RETEST_DUE, SERIAL_NOT_AVAILABLE, ITEM_NOT_ACTIVE, RESERVATION_NOT_ACTIVE, RESERVATION_MISMATCH, INVENTORY_UNAVAILABLE, PRODUCT_MASTER_UNAVAILABLE, LOCATION_MASTER_UNAVAILABLE, WMS_CONFIRMATION_CONFLICT_RETRY, WMS_CONFIRMATION_IN_FLIGHT]
+      x-error-codes: [IDEMPOTENCY_KEY_REUSED, INVALID_REQUEST, WMS_CONFLICT, WMS_NOT_ASSIGNEE, WMS_CONFIRMATION_PENDING, WMS_INVALID_TRANSITION, WMS_QUANTITY_EXCEEDS_REMAINING, WMS_SERIAL_PARTIAL_NOT_SUPPORTED, WMS_SERIAL_BUCKET_CHANGED, WMS_STOCK_NOT_PUTAWAY_ELIGIBLE, LOT_BLOCKED, LOT_EXPIRED, LOT_UNDER_RECALL, CROSS_LE_FORBIDDEN, WMS_SERIAL_BUCKET_MIXED_STATUS, WMS_POSTING_INTEGRITY_ERROR, INSUFFICIENT_STOCK, LOT_RETEST_DUE, SERIAL_NOT_AVAILABLE, ITEM_NOT_ACTIVE, RESERVATION_NOT_ACTIVE, RESERVATION_MISMATCH, INVENTORY_UNAVAILABLE, PRODUCT_MASTER_UNAVAILABLE, LOCATION_MASTER_UNAVAILABLE, WMS_CONFIRMATION_CONFLICT_RETRY, WMS_CONFIRMATION_IN_FLIGHT, BARCODE_SESSION_REQUIRED, BARCODE_SESSION_INVALID, BARCODE_SESSION_CONSUMED]
       parameters: [{ $ref: '#/components/parameters/TaskId' }, { $ref: '#/components/parameters/IdempotencyKey' }, { $ref: '#/components/parameters/IfMatch' }]
       requestBody:
         required: true
@@ -849,8 +887,17 @@ paths:
         Confirm a quantity to a target. 201 = confirmation Posted; 422 = Refused (the INVENTORY code unchanged, details.task + details.seq);
         503 = Pending (details.task + details.seq); replay 200 (the current task + the request's own confirmationSeq; before If-Match).
         Serials are never taken from the client (F-1).
+      description: >-
+        1.4.0 (MOD-0182 DL-3, info rules (1)-(5)): a scan-session: scanRef, or any confirmation in a scan-required warehouse, goes through
+        the MOD-0182 scan-session gate in the confirmation's transaction (Product + Location steps), BEFORE the reason check. The
+        request's toLocationId must be the bin read at the session's Location step (last accepted or overridden event); else 422
+        BARCODE_SESSION_INVALID, returned before 400 REASON_REQUIRED. When that event is an overridden WRONG_LOCATION, deviationReason is
+        written by the server ("Sorumlu onayı — {supervisor name}, {ApprovedAt, UTC}", Accept-Language, 7 languages, 10..1000) and the
+        client's value is ignored; without an override the 1.3.0 reason rule holds. Warning PRODUCT_NOT_VERIFIABLE is a valid Product
+        step. Refused gate: 422 BARCODE_SESSION_REQUIRED / _INVALID / _CONSUMED, nothing written. No scan-session: prefix and no scan
+        requirement: unchanged (opaque scanRef).
       x-permission: warehouse.putaway-tasks.confirm
-      x-error-codes: [IDEMPOTENCY_KEY_REUSED, INVALID_REQUEST, REASON_REQUIRED, WMS_CONFLICT, WMS_NOT_ASSIGNEE, WMS_CONFIRMATION_PENDING, WMS_INVALID_TRANSITION, WMS_QUANTITY_EXCEEDS_REMAINING, WMS_SERIAL_PARTIAL_NOT_SUPPORTED, WMS_SERIAL_BUCKET_CHANGED, WMS_TARGET_NOT_ALLOWED, UNKNOWN_LOCATION, WMS_STORAGE_CONDITION_MISMATCH, WMS_STORAGE_CONDITIONS_UNKNOWN, WMS_STOCK_NOT_PUTAWAY_ELIGIBLE, LOT_BLOCKED, LOT_EXPIRED, LOT_UNDER_RECALL, CROSS_LE_FORBIDDEN, WMS_SERIAL_BUCKET_MIXED_STATUS, WMS_POSTING_INTEGRITY_ERROR, INSUFFICIENT_STOCK, LOT_RETEST_DUE, SERIAL_NOT_AVAILABLE, ITEM_NOT_ACTIVE, INVENTORY_UNAVAILABLE, PRODUCT_MASTER_UNAVAILABLE, LOCATION_MASTER_UNAVAILABLE, WMS_CONFIRMATION_CONFLICT_RETRY, WMS_CONFIRMATION_IN_FLIGHT]
+      x-error-codes: [IDEMPOTENCY_KEY_REUSED, INVALID_REQUEST, REASON_REQUIRED, WMS_CONFLICT, WMS_NOT_ASSIGNEE, WMS_CONFIRMATION_PENDING, WMS_INVALID_TRANSITION, WMS_QUANTITY_EXCEEDS_REMAINING, WMS_SERIAL_PARTIAL_NOT_SUPPORTED, WMS_SERIAL_BUCKET_CHANGED, WMS_TARGET_NOT_ALLOWED, UNKNOWN_LOCATION, WMS_STORAGE_CONDITION_MISMATCH, WMS_STORAGE_CONDITIONS_UNKNOWN, WMS_STOCK_NOT_PUTAWAY_ELIGIBLE, LOT_BLOCKED, LOT_EXPIRED, LOT_UNDER_RECALL, CROSS_LE_FORBIDDEN, WMS_SERIAL_BUCKET_MIXED_STATUS, WMS_POSTING_INTEGRITY_ERROR, INSUFFICIENT_STOCK, LOT_RETEST_DUE, SERIAL_NOT_AVAILABLE, ITEM_NOT_ACTIVE, INVENTORY_UNAVAILABLE, PRODUCT_MASTER_UNAVAILABLE, LOCATION_MASTER_UNAVAILABLE, WMS_CONFIRMATION_CONFLICT_RETRY, WMS_CONFIRMATION_IN_FLIGHT, BARCODE_SESSION_REQUIRED, BARCODE_SESSION_INVALID, BARCODE_SESSION_CONSUMED]
       parameters: [{ $ref: '#/components/parameters/TaskId' }, { $ref: '#/components/parameters/IdempotencyKey' }, { $ref: '#/components/parameters/IfMatch' }]
       requestBody:
         required: true
@@ -1349,7 +1396,7 @@ components:
         priorResolution: { $ref: '#/components/schemas/ConfirmationResolution' }
         resolutionReason: { type: string }
         channel: { type: string, enum: [Ui, Api, External] }
-        scanRef: { type: string, maxLength: 200 }
+        scanRef: { type: string, maxLength: 200, description: "as confirmed. scan-session:{sessionId} is reserved for MOD-0182 (1.4.0): a value with this prefix goes to the MOD-0182 scan-session gate whatever the warehouse setting (422 BARCODE_SESSION_INVALID / _CONSUMED, nothing written); a value without it stays opaque and unchecked unless the warehouse requires scanning. Clients never use the prefix for anything else." }
         confirmedBy: { $ref: '#/components/schemas/Person' }
         confirmedAtUtc: { $ref: '#/components/schemas/DateTime' }
         attempts: { type: integer, minimum: 1 }
@@ -1658,9 +1705,9 @@ components:
         idempotencyKey: { $ref: '#/components/schemas/IdempotencyKeyValue' }
         quantity: { $ref: '#/components/schemas/Quantity' }
         toLocationId: { $ref: '#/components/schemas/Uuid' }
-        deviationReason: { type: string }
+        deviationReason: { type: string, description: "1.4.0: ignored when the scan session's Location step ends in an overridden WRONG_LOCATION — the server writes the reason (info rule 3)" }
         channel: { type: string, enum: [Ui, Api, External] }
-        scanRef: { type: string, maxLength: 200 }
+        scanRef: { type: string, maxLength: 200, description: "scan-session:{sessionId} is reserved for MOD-0182 (1.4.0): a value with this prefix goes to the MOD-0182 scan-session gate whatever the warehouse setting (422 BARCODE_SESSION_INVALID / _CONSUMED, nothing written); a value without it stays opaque and unchecked unless the warehouse requires scanning. Clients never use the prefix for anything else." }
     CreateLocationRoleRequest:
       type: object
       additionalProperties: false
@@ -2192,7 +2239,7 @@ components:
         idempotencyKey: { $ref: '#/components/schemas/IdempotencyKeyValue' }
         quantity: { $ref: '#/components/schemas/Quantity' }
         channel: { type: string, enum: [Ui, Api, External] }
-        scanRef: { type: string, maxLength: 200 }
+        scanRef: { type: string, maxLength: 200, description: "scan-session:{sessionId} is reserved for MOD-0182 (1.4.0): a value with this prefix goes to the MOD-0182 scan-session gate whatever the warehouse setting (422 BARCODE_SESSION_INVALID / _CONSUMED, nothing written); a value without it stays opaque and unchecked unless the warehouse requires scanning. Clients never use the prefix for anything else." }
 
     # ── 1.1.0 — §9 S3 schemas (exception model, activity trace, integration monitor) ──
     WarehouseExceptionKind:
@@ -2412,5 +2459,11 @@ components:
     WMS_CUSTOMER_NOT_FOUND: { status: 422, meaning: "CRM-ACCOUNT-LOOKUP U-1 answered 404 for customerRef (unknown, deleted or another tenant's account — CRM answers them alike); nothing written" }
     WMS_CUSTOMER_NOT_ACTIVE: { status: 422, meaning: "U-1 answered a consistent 200 with isBillable = false (Q-2: only an active, billable account may be linked); nothing written" }
     WMS_CUSTOMER_DIRECTORY_UNAVAILABLE: { status: 503, meaning: "U-1 could not decide: invalid or contradictory body (contract §5 consistency), 400 / 401 / 403 / 5xx, 2 s timeout or unreachable; nothing written" }
+    # 1.4.0 — BORROWED from MOD-0182 (SCAN-BUNDLE, pack §8.15; BarcodeErrorCodes — not WarehouseErrorCodes, not copied; CCC-35 a):
+    #         written by confirmPutawayTask / confirmPickTask through the MOD-0182 scan-session gate (DL-3)
+    reused-barcode:
+      BARCODE_SESSION_REQUIRED: { status: 422, source: MOD-0182, meaning: "the warehouse requires scanning and the confirmation carries no scanRef; nothing written" }
+      BARCODE_SESSION_INVALID: { status: 422, source: MOD-0182, meaning: "no valid uuid after scan-session:, the session holds none of the confirming user's events for this work, a required step's last event is not Accepted / overridden / an accepted Warning, the last event is older than ScanSessionMaxMinutes, or the confirmation's bin is not the bin read at the Location step; nothing written" }
+      BARCODE_SESSION_CONSUMED: { status: 422, source: MOD-0182, meaning: "the session is already bound to a confirmation (one session, one confirmation); nothing written" }
     reused-s2:
       - "S2 also forwards unchanged: the MOD-0176 FEFO codes FEFO_ORDER_VIOLATION (mode Block) and FEFO_BYPASS_REASON_REQUIRED (details.deviations[] on release), INVENTORY 1.7.0 RESERVATION_NOT_ACTIVE / RESERVATION_MISMATCH (the pick movement's reservationId check) and the FU03 batch reservation's line codes (WMS_ALLOCATION_FAILED.details.lines[].code)."
