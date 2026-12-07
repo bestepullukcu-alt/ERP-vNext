@@ -85,3 +85,5 @@
 | CCC-75 | MOD-0191 DL1-TG sabotaj notları | **Notla kabul:** TG-S8 yedek koruma, sabotajla kanıtlanamaz; TG-S11b geçerli kanıt. Ek iş yok. |
 | CCC-76 | MOD-0147 K-9 (DL-3'te dört var olan test) | **D-17f paket revizyonu** (F-1…F-3 ile birlikte); yeni inceleme + onay satırı. |
 | CCC-77 | MOD-0148 P4 S-6 | **Evet:** `NavManifestL10nGuardTests`'e yalnız `supplier-portal` için tek `PagelessUntil` girdisi (XMC-001 onayı yalnız bu). |
+| CCC-78 | WMS/COUNT dondurma dalının yolu | **CT önerisi gibi:** `docs/ct/wms-count-contract-freeze-01` (A `b0e7ea18e`, B `0b96f7b0c`) `--no-ff` ile MVP-1 hattına alındı → `584b66be2` (CT kabulü `b09ed4588`). WP-0181-DL7 G-1 ve WP-0182-DL3 G-8 hat tarafında kapalı; main'e hat birleştirmesiyle gider. |
+| CCC-79 | Öneksiz `scanRef` (okutma zorunlu depo) | **CT önerisi gibi: 422 `BARCODE_SESSION_INVALID`** — değer gelmiş ama `scan-session:` öneki yok; `_REQUIRED` yalnız `scanRef` hiç yok/boşken. Ayar kapalı depoda öneksiz değer bugünkü gibi opak kalır (AC-41 değişmez). |

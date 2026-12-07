@@ -14,7 +14,7 @@
   `WmsCountBundleContractTests.cs`'e ve Gateway sürüm sabitine **yazmaz**; uyuşmazlık görürse durur, CT'ye yazar.
 - **Dilim:** DL-7 (paket §23 DL-7 satırı `:1637`, §24 DL-7 satırı `:1651`, kapı sırası `:1658-1660`). **Kanıt seviyesi:** E4 (§23).
 - **Sahip:** Beste (merkez). **Yürüten:** geliştirici oturumu. **CT doğrulayıcı:** MVP-5 WMS CT.
-- **Durum: HAZIR — başlama kapısı: dondurma commit'i A (`b0e7ea18e`) main/hatta girince** (§1.2 G-1). Bu WP kod, commit, push, PR ya da
+- **Durum: HAZIR — G-1 KAPALI (CCC-78): A hatta `584b66be2` ile girdi; dal `584b66be2`'den kesilir** (§1.2 G-1). Bu WP kod, commit, push, PR ya da
   `.antigravity/**` değişikliği izni değildir; kod iznini kapı + kuyruk sırası (CCC-70) verir.
 - Yetki: paket > `domain-config.md` > `AGENTS.md` > `.antigravity/`. WP ile paket çelişirse **paket geçerlidir**; çelişkiyi CT'ye yaz.
 
