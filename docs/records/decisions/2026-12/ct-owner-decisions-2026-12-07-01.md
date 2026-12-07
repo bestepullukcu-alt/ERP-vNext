@@ -38,3 +38,12 @@
 | CCC-28 | MOD-0188 DL-3 Karar 7 (Gateway negatif testi) | **İkisi birden:** geliştirici süreç içi HTTP host + `ocelot.json` rota ölçümü (yeni uç yok, `git diff` kanıtı); gerçek Gateway 5000 kolu canlı turda. Geliştirici filo başlatmaz. |
 | CCC-29 | MOD-0188 DL-3 Karar 8 (r4 onay satırı notu) | **Onay satırına dokunulmaz** (append-only); eksik not cümlesi DL-3 kabul kaydına yazılır, r5e onay satırında doğru not yer alır. |
 | CCC-30 | Devam talimatı (2026-12-07 akşam) | Hat → main (kayıtları main'e taşıma), MOD-0191 (5069 + rota, küçük işler, DL-1 test açıkları), MOD-0182 DL-3, MOD-0187 BRD, MOD-0190 DL-4 ve 3D (MOD-0178-FU02) DL-1 için **"devam"**. Belge işleri paralel; kod işleri tek kuyrukta sırayla. Push/PR her biri için ayrıca sorulur. |
+| CCC-31 | WP-0187-PICK-01 kabul koşulu Ç-1 (zh terim) | **Düzeltilir** (PICK-01 dalında, `df43d35a8`: seçici metinleri 货运). ar/fr terim önerileri (Ç-2, Ç-3) bloklamaz. |
+| CCC-32 | İadeler test açığı (PICK-01 kabulü S6 + CRM 404) | **Ayrı küçük iş açılır;** XMC-001 onayı: yalnız `SupplyChainReturnsControllerTests.cs` — CRM 404 durumu ve müşteri + konum okumalarının birlikte en çok 4 eşzamanlı çalıştığı. |
+| CCC-33 | MOD-0182 DL-3 X-2 (depo görevleri okutma kuralı) | **Onay (a):** MOD-0178 yerleştirme / toplama onayı okutma oturumuna bağlanır; XMC-001: `PutawayPostingEngine.cs`'e isteğe bağlı bağlantı noktası dahil. Okutma zorunlu olmayan depoda akış değişmez. |
+| CCC-34 | MOD-0182 DL-3 X-3 (sayım okutma kuralı) | **Onay:** MOD-0181 sayım girişi ve bulunan satır aynı kurala bağlanır (14 Kasım kararlarıyla aynı metin). |
+| CCC-35 | MOD-0182 DL-3 X-14 (sözleşme ekleri) | **(a):** yeni hata kodları WMS ve sayım sözleşmelerinde "barkod modülünden ödünç" bölümüne; sözleşme testleri bu bölümü kabul edecek biçimde genişletilir. Dondurma dilimden önce ayrı commit (CT). |
+| CCC-36 | MOD-0182 DL-3 sözleşme sürüm numarası | **(a):** önce donan sıradaki numarayı alır (WMS 1.4.0, sayım 1.3.0); ayrılmış işlerin metinleri sonra düzeltilir. |
+| CCC-37 | MOD-0182 DL-3 Web kapsamı | **(a) + (b):** barkod ayar ekranına "okutma zorunlu depolar" seçimi; yerleştirme, toplama ve sayım ekranlarına "bu depoda okutma zorunlu" mesajı (7 dil; XMC-001 onayı 0178/0181 dosyaları için). |
+| CCC-38 | MOD-0182 DL-3 sırası | **DL-3, DL-5'ten (GTIN) önce başlar;** DL-5 gelince ilgili test yeniden koşulur. |
+| CCC-39 | MOD-0182 DL-3 X-5 | **Onay:** yeni okutma-bağlama koleksiyonu MOD-0173 "tek kayıt sistemi" mimari testindeki 0182 listesine eklenir. |

@@ -1,8 +1,15 @@
 # WP-0182-DL3 — MOD-0182 Barkod / RFID DL-3: WMS işlemlerine okutma bağı (`scanRef` kapısı)
 
 Tarih: 2026-12-07 · Veren: CT (merkez, Beste adına) · Künye: **draft** · Sahip: **Beste** · Yürüten: geliştirici oturumu (MVP-5)
-Durum: **taslak — sahip kararları gelene kadar başlamaz.** Açık: X-2, X-3, X-14 sahip onayı (r9 metniyle; §2), sözleşme ek sürümlerinin
-dondurulması (CT adımı, §3), D-1…D-4 (§7). Bu WP kod, commit, push, PR ya da `.antigravity/**` değişikliği izni değildir.
+Durum: **taslak — sahip kararları VERİLDİ (2026-12-07, `ct-owner-decisions-2026-12-07-01.md` CCC-33…CCC-39); kalan kapı: sözleşme ek
+sürümlerinin CT tarafından dondurulması (§3, dilim başından önce ayrı commit) ve kod sırası.** Bu WP kod, commit, push, PR ya da
+`.antigravity/**` değişikliği izni değildir.
+
+**Sahip kararları (Beste, 2026-12-07 — tümü CT önerisiyle):** G-3 / X-2 → onay, `PutawayPostingEngine` isteğe bağlı portu dahil (CCC-33);
+G-4 / X-3 → onay, r9 metniyle (CCC-34); G-5 / X-14 → (a) "barkod modülünden ödünç" bölümü, sözleşme testleri genişler, dondurma CT'de dilimden
+önce (CCC-35); sürüm numarası → (a) önce donan sıradakini alır: WMS-BUNDLE 1.4.0, WMS-COUNT-BUNDLE 1.3.0 (CCC-36); Web → (a) + (b), 7 dil
+(CCC-37); sıra → DL-3, DL-5'ten önce (CCC-38); X-5 → onay (CCC-39). XMC-001 onayı bu kararlarla MOD-0178 / MOD-0181 dosyaları için
+verilmiştir (§4 tablosu); tablo "açık" yazan hücreler bu satırla kapanmış sayılır.
 
 - Modül: **MOD-0182 — Barcode/RFID**, servis `Diten.InventoryService` (5067); Web 5001 yalnız Gateway 5000 üzerinden; kiracı modülü (7 dil).
 - Paket: `execution/domains/supply-chain-execution/module-packs/MOD-0182-barcode-rfid.md` **r9**, LF sha256
