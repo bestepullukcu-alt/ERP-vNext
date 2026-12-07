@@ -3,7 +3,7 @@ status: kayıt — sahip kararları alındı (Beste, 2026-12-02); bu belge yeni 
 decided: 2026-12-02
 module: MOD-0155
 work_packages: MOD-0155-FU08 (Ziyaretlerin Work Center sağlayıcısı ve hafta planı yönetici onayı) — taslak paket
-decision_ids: T8-1, T8-2, T8-3, T8-4, T8-5, T8-6, T8-AYAR (kapalı); K-FU08-2, K-FU08-4 (kapalı 2026-12-02); K-FU08-1, K-FU08-3 (açık, paket §18)
+decision_ids: T8-1, T8-2, T8-3, T8-4, T8-5, T8-6, T8-AYAR (kapalı); K-FU08-2, K-FU08-4 (kapalı 2026-12-02); K-FU08-1, K-FU08-3 (kapalı 2026-12-07, Ali)
 ---
 
 # MOD-0155-FU08 — T8 sahip kararları (2026-12-02)
@@ -51,7 +51,7 @@ decision_ids: T8-1, T8-2, T8-3, T8-4, T8-5, T8-6, T8-AYAR (kapalı); K-FU08-2, K
 
 | # | Soru | Kime |
 |---|---|---|
-| K-FU08-1 | `CrmVisits_*` anahtarları WorkCenterNextIndex resx'ine CRM tarafından eklenebilir mi (XMC-001) | Ali |
+| K-FU08-1 | `CrmVisits_*` anahtarları WorkCenterNextIndex resx'ine CRM tarafından eklenebilir mi (XMC-001) — **KAPANDI: evet** ("Evet, eklesin"): yalnız `CrmVisits_` önekli anahtarlar, 7 dilin hepsinde; dosyadaki başka satırlara dokunulmaz; iptal etiketi mevcut `WorkAggregation_Action_Cancel` | Ali, 2026-12-07 |
 | K-FU08-2 | İadede raporu olmayan ziyaretler iptal edilsin mi — **KAPANDI: evet**, yeniden açma mekaniği, neden kodu `week_returned`; raporlananlar kalır | Beste, 2026-12-02 |
-| K-FU08-3 | `actionDepth: deeplink` kalemde satır içi `cancel` Work Center'da çizilir mi (Platform eylem DTO'sunda eylem başına `depth` yok) | Ali |
+| K-FU08-3 | `actionDepth: deeplink` kalemde satır içi `cancel` Work Center'da çizilir mi — **KAPANDI (Ali, main'de ölçtü):** çizilir; listede satır menüsünde, detayda "CRM'de tamamla" bağlantısının altındaki kırmızı bölümde. Work Center eylemi derinliğe göre gizlemez. Şart: iptal ana eylem (`primary`) işaretlenmez. Canlıda denenmedi → kabulde Work Center'da canlı deneme | Ali, 2026-12-07 |
 | K-FU08-4 | MOD-0023 sonuç uygulayıcısının merkezi denetim kaydı yolu — **KAPANDI (CT ölçümü):** uygulayıcı komut hattı dışında çalışır, emsallerde denetim yok (`WorkflowApprovalCore.cs:420-516`); FU08'de açık yayın (paket §21 notu, AC-24, S-21) | CT, 2026-12-02 |
