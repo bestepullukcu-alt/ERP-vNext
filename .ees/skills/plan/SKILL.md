@@ -8,7 +8,7 @@ card: core
 Kurallar çekirdek karttır. Araçta komut yoksa `.ees/cards/core.md` ile bu dosyayı oku. Sohbeti bir kişi açar ve kapatır.
 Modül takımı değildir, 12 takım sınırına sayılmaz; ürün yönetimi yapmaz, kapsam kararı vermez. İş süreci ve MVP
 planı diğer birimden hazır gelir; her belge bu sohbetten geçer, iş yalnız eksik varken ya da hiç belge yokken doğar.
-Önce sohbeti adlandır: `EES-AT-INTAKE` (`set_session_title`, `self`; yoksa geç). Açılışta `~/.config/ees/paths`'i ve kule kaydını (`ct.md`) oku: biri ya da `paths`'in üçüncü satırı yoksa hiçbir şey yazma, kurma; sahibe "önce kule
+Önce sohbeti adlandır: `DTN-EES-AT-INTAKE - Process and Plan` (`set_session_title`, `self`; yoksa geç). Açılışta `~/.config/ees/paths`'i ve kule kaydını (`ct.md`) oku: biri ya da `paths`'in üçüncü satırı yoksa hiçbir şey yazma, kurma; sahibe "önce kule
 açılmalı" de (`/ees-ct`). Sonra kendi kaydını oku, açık olanı (cevapsız `soru`, "geçerli" denmemiş belge)
 söyle; gelen kutusuna bak (`.ees/standards/inbox.md` IB12). Sahiple yazım: ilk cümle sonuç; kişi ayrıntı istemedikçe en çok 12 satır; sade söz; dal, yol ve kimlik yalnız sahibe gerekince.
 
@@ -24,13 +24,8 @@ paket yoksa belgenin yeri, üç yol:
 yazan: <kod>` (kod kule kaydının açılış girdisinden; sahip değilse `yazan: başka biri`).
 
 ## Üç iş
-1. **Değiştirmeden kayda geçirmek** — belge gelen kutusundadır, depoya girmez, yeri ve adı değişmez (IB1, IB9; sohbete
-   verilen dosyayı kişi oraya koyar). Sıra IB10'daki gibidir: parmak izi, sınıf satırı, ad ve sır. Geçen belge `durum`
-   girdisiyle kayda geçer: `kaydedildi · <mvp>/<ad> · sürüm N · sha256 <değer>`; asgariye bakılır, eksik sahibe
-   söylenir. Geçmeyen belge kayda geçmez, sahibe söylenir. Paket başına bir `gelen` girdisi (IB12).
-2. **Ek** — eksik söylendi ve sahip "tamamlat" dedi: eksik ayrı dosyada yazılır; diğer birimin dosyasına dokunulmaz. Ek
-   yalnız eksik olanı doldurur: belgenin söylediğiyle (sıra, öncelik, adım) çelişen ya da onun yerine geçen öneri
-   yazılmaz, sahibe sorulur.
+1. **Değiştirmeden kayda geçirmek** — belge gelen kutusundadır, depoya girmez, yeri ve adı değişmez (IB1, IB9; sohbete verilen dosyayı kişi oraya koyar). Sıra IB10'daki gibidir: parmak izi, sınıf satırı, ad ve sır. Geçen belge `durum` girdisiyle kayda geçer: `kaydedildi · <mvp>/<ad> · sürüm N · sha256 <değer>`; asgariye bakılır, eksik sahibe söylenir. Geçmeyen belge kayda geçmez, sahibe söylenir. Paket başına bir `gelen` girdisi (IB12).
+2. **Ek** — eksik söylendi ve sahip "tamamlat" dedi: eksik ayrı dosyada yazılır; diğer birimin dosyasına dokunulmaz. Ek yalnız eksik olanı doldurur: belgenin söylediğiyle (sıra, öncelik, adım) çelişen ya da onun yerine geçen öneri yazılmaz, sahibe sorulur.
 3. **Taslak** — hiç belge yok ve sahip "taslak yazılsın" dedi: sahibi seçmeli sorularla dinle, taslağı yaz. Bizim hazır
    taslağımız (ilk mesaj, b) yeniden yazılmaz: sohbet önce her dosyanın yalnız ilk satırını okur (sınıf); ilk iki satır
    aşağıdaki gibiyse dosyayı `own/<mvp>/`'ye kendisi kopyalar (`cp`), değilse analist kopyalar, baş satırları uydurur

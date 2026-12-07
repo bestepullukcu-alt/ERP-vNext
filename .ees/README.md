@@ -981,7 +981,7 @@ Sahip denemeye başladı, kulenin ilk mesajında durdu ve üç şey söyledi; ü
 
 | Konu | Yer | Önce | Sonra |
 |---|---|---|---|
-| Sohbet adı | kule, planlama ve takım komutu; kule kaydı şablonu §5 | adı kişi koyuyordu (kural metninde hiç geçmiyordu) | sohbet açılışta kendi adını koyar (`DTN-EES-CT`, `EES-AT-INTAKE`, `EES-AT-<MOD-nnnn> - <Blueprint'teki ad>`); araç yoksa geçer, kişiden istemez |
+| Sohbet adı | kule, planlama ve takım komutu; kule kaydı şablonu §5 | adı kişi koyuyordu (kural metninde hiç geçmiyordu) | sohbet açılışta kendi adını koyar (`DTN-EES-CT`, `DTN-EES-AT-INTAKE - Process and Plan`, `DTN-EES-AT-<MOD-nnnn> - <Blueprint'teki ad>`); araç yoksa geçer, kişiden istemez |
 | Açılış mesajı | kule kaydı şablonu §5; kule komutu "Başlarken" | kim olduğunu ve neden sorduğunu söylemiyordu; sahip mesajı rapor sandı | "Ben kuleyim" diye başlar, neden sorduğunu tek cümleyle söyler, mesaja rapor denmez |
 | Sahibin ve kişilerin kodu | kule kaydı şablonu §5; rapor şablonu (ad listesi kutusu) | kod kişiye soruluyordu | kule verir (sahip `G-01`, öbürleri yazıldıkları sırayla); kişi yalnız adları yazar |
 
