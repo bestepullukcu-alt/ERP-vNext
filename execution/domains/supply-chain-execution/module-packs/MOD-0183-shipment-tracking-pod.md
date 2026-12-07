@@ -8,8 +8,8 @@ golden_reference: compact
 data_mode: server
 entity_base: EntityBase
 status: ready-for-dev
-status_note: "Phase A spec approved by owner on 2026-09-15; first executable slice is backend/contract only. WAREHOUSE-OUTBOUND v1 is present; adapter compatibility and integrated acceptance remain separately gated. §23 (WP-P1, Inventory stock issue at dispatch): r6 approved (CT-APR-01 #269, 2026-10-28); r7 is a text revision from the DL-1 code reviews and awaits CT-APR-02 and a CT-APR-01 row. r9 (slice B, K1, K4; customer identity in a separate customerRef field, SHIPMENT-BUNDLE 3.5.0, per the MVP-1 CT answer of 2026-11-03 accepted by Natig K1): approved (CT-APR-01 row 0d0e64ef, 2026-11-04; DL-3 / DL-4 on main with PR #400). r10 (§25: warehouse intake opened, reservationId internal, K3 restoreReservation, Item level gated; owner decisions R10-1…R10-9, Natig 2026-11-11 / 2026-11-12; text revised after the CT-APR-02 reviews of 2026-11-12): approved (CT-APR-01 row 2df5a5f8, 2026-11-14, PR #426; only DL-5, DL-6, DL-7); code waits for the §25.7 gates. r11 (§26: the correlation root is read from the stored shipment, not from the request, because the Gateway mints its own X-Correlation-Id since WP-PLATFORM-AUDIT-INTX-01 FIX2/FIX3; SHIPMENT-BUNDLE 3.5.1; Shipment Details without GUIDs; Natig 2026-11-15 option C): approved (CT-APR-01 row 6c8c5c95, 2026-11-17; only DL-8, DL-9). r12 (§27, text only: the intake contract version becomes SHIPMENT-BUNDLE 3.7.0, cut from 3.6.0 of MOD-0186, which lands first; CT decision 2026-11-25; no behaviour, AC or slice changed): awaits a narrow CT-APR-02 review and a CT-APR-01 row (approver as for r11: bestepullukcu-alt); until then r10 / r11 stand as approved."
-revision: "r12 (2026-11-25) — SHIPMENT-BUNDLE version of the DL-5 intake renumbered 3.6.0 → 3.7.0 (3.6.0 = MOD-0186 Returns correlation, r12 Ali approved); 3.7.0 is cut from 3.6.0; order MOD-0186 DL-6 (3.6.0) then MOD-0183 DL-5 (3.7.0); intake patch SHIPMENT-BUNDLE-3.7.0-intake.patch (to be written); docs-path re-pin in two steps. Decision: docs/records/decisions/2026-11/shipment-bundle-version-assignment-ct-decision-01.md"
+status_note: "Phase A spec approved by owner on 2026-09-15; first executable slice is backend/contract only. WAREHOUSE-OUTBOUND v1 is present; adapter compatibility and integrated acceptance remain separately gated. §23 (WP-P1, Inventory stock issue at dispatch): r6 approved (CT-APR-01 #269, 2026-10-28); r7 is a text revision from the DL-1 code reviews and awaits CT-APR-02 and a CT-APR-01 row. r9 (slice B, K1, K4; customer identity in a separate customerRef field, SHIPMENT-BUNDLE 3.5.0, per the MVP-1 CT answer of 2026-11-03 accepted by Natig K1): approved (CT-APR-01 row 0d0e64ef, 2026-11-04; DL-3 / DL-4 on main with PR #400). r10 (§25: warehouse intake opened, reservationId internal, K3 restoreReservation, Item level gated; owner decisions R10-1…R10-9, Natig 2026-11-11 / 2026-11-12; text revised after the CT-APR-02 reviews of 2026-11-12): approved (CT-APR-01 row 2df5a5f8, 2026-11-14, PR #426; only DL-5, DL-6, DL-7); code waits for the §25.7 gates. r11 (§26: the correlation root is read from the stored shipment, not from the request, because the Gateway mints its own X-Correlation-Id since WP-PLATFORM-AUDIT-INTX-01 FIX2/FIX3; SHIPMENT-BUNDLE 3.5.1; Shipment Details without GUIDs; Natig 2026-11-15 option C): approved (CT-APR-01 row 6c8c5c95, 2026-11-17; only DL-8, DL-9). r12 (§27, text only: the intake contract version becomes SHIPMENT-BUNDLE 3.7.0, cut from 3.6.0 of MOD-0186, which lands first; CT decision 2026-11-25; no behaviour, AC or slice changed): awaits a narrow CT-APR-02 review and a CT-APR-01 row (approver as for r11: bestepullukcu-alt); until then r10 / r11 stand as approved. r13 (§28: D-16 shipment carrier assignment — one assignment operation on the shipment, no loadId written, carrier chosen directly or taken from the shipment's load, change only in Draft / Planned, supplychain.shipments.assign, Shipment Details offcanvas, SHIPMENT-BUNDLE 3.10.0, slice DL-10; owner decision CCC-74, Beste 2026-12-07, all seven CT recommendations): DRAFT — awaits an independent CT-APR-02 review and a version-bound CT-APR-01 row (author bestepullukcu-alt, approver Ali / GMG-ERP); it authorizes no code; until then r10 / r11 stand as approved and r12 as its own row says."
+revision: "r13 (2026-12-07) — §28 D-16 shipment carrier assignment (DL-10, SHIPMENT-BUNDLE 3.10.0 cut from 3.9.0, supplychain.shipments.assign); decisions: docs/records/decisions/2026-12/ct-owner-decisions-2026-12-07-01.md CCC-74 and docs/records/decisions/2026-12/mod0183-d16-shipment-carrier-load-assignment-owner-decision-01-DRAFT.md §3. Previous revision line, kept verbatim: r12 (2026-11-25) — SHIPMENT-BUNDLE version of the DL-5 intake renumbered 3.6.0 → 3.7.0 (3.6.0 = MOD-0186 Returns correlation, r12 Ali approved); 3.7.0 is cut from 3.6.0; order MOD-0186 DL-6 (3.6.0) then MOD-0183 DL-5 (3.7.0); intake patch SHIPMENT-BUNDLE-3.7.0-intake.patch (to be written); docs-path re-pin in two steps. Decision: docs/records/decisions/2026-11/shipment-bundle-version-assignment-ct-decision-01.md"
 owner: supply-chain-execution / control-tower
 branch: feature/mvp6-logistics
 started: 2026-09-15
@@ -77,11 +77,12 @@ implementation. Central consumer contracts are present. Unresolved compatibility
 | `ShipmentLifecycleEntry` | Append-only transition history with correlation/causation and actor evidence |
 | `ProofOfDelivery` | Delivery confirmation bound one-to-one to a delivered shipment |
 | `ShipmentException` | Shipment-owned exception record; claims remain MOD-0187 |
-| Commands | Create, assign carrier/load references, dispatch, record exception, capture POD, cancel |
+| `ShipmentCarrierAssignment` (r13, §28) | Append-only carrier assignment history entry on the shipment (previous → new carrier, mode, source load, note, actor, time, correlation) |
+| Commands | Create, assign carrier (r13 §28, DL-10: one operation `assignShipmentCarrier`; **no load reference is written** — load membership stays MOD-0185's `load_assignments`), dispatch, record exception, capture POD, cancel |
 | Queries | List shipments, get shipment, get lifecycle, get POD, reconcile source references |
-| API | `/api/shipment-bundle/shipments/**` from `SHIPMENT-BUNDLE` v1 |
-| Events | Shipment created/dispatched/in-transit/exception/delivered/cancelled and POD captured v1 |
-| Permissions | `supplychain.shipments.read`, `.create`, `.dispatch`, `.pod.capture`, `.cancel`, `.reconcile` |
+| API | `/api/shipment-bundle/shipments/**` from `SHIPMENT-BUNDLE` v1 (r13: adds `POST /shipments/{shipmentId}/carrier-assignment` in 3.10.0) |
+| Events | Shipment created/dispatched/in-transit/exception/delivered/cancelled and POD captured v1 (r13 adds no event type, §28.2 CA-R11) |
+| Permissions | `supplychain.shipments.read`, `.create`, `.dispatch`, `.pod.capture`, `.cancel`, `.reconcile`; r13: `.assign` (§14, §28.4) |
 
 ## 4. Entity Fields
 
@@ -96,8 +97,9 @@ implementation. Central consumer contracts are present. Unresolved compatibility
 | `WarehouseReferenceId` | Required opaque Location warehouse reference; map `OutboundShipment.warehouseId`, never `outboundId` |
 | `SourceModule` / `SourceType` / `SourceDocumentId` | Required frozen create fields; Warehouse mapping is `MOD-0178` / `WAREHOUSE_OUTBOUND` / `outboundId` |
 | `SourceSystem` / `ExternalRef` | Optional DEC-INV-19 reconciliation hooks |
-| `CarrierId` | Optional MOD-0184 reference |
-| `LoadPlanId` | Optional internal MOD-0185 reference; wire projection is `loadId`; no new assignment API |
+| `CarrierId` | Optional MOD-0184 reference. **r13 (§28):** written only by `assignShipmentCarrier` (DL-10), under the state rules of §28.2; never by create, transition, POD or intake |
+| `LoadPlanId` | Optional internal MOD-0185 reference; wire projection is `loadId`; no new assignment API. **r13 (§28.2 CA-R2):** D-16 does not write it; load membership is MOD-0185's (`load_assignments`), and the Details page reads the load number from `queryLoads` |
+| `CarrierAssignments` (r13) | Append-only list of `ShipmentCarrierAssignment` (§28.6): `sequence`, `previousCarrierId`, `carrierId` (null on clear), `mode` (`Direct` / `FromLoad` / `Clear`), `sourceLoadId` (only for `FromLoad`; history, not membership), `note`, actor, `occurredAt`, `correlationId`; empty on records written before DL-10; never edited or deleted |
 | `ShipToReference` | Required opaque delivery destination reference |
 | `CustomerRef` | **r9 (SHIPMENT-BUNDLE 3.5.0, §24.1):** optional customer key, a MOD-0149 `Account.Id` as a lower-case Guid "D" string; the service checks the contract `pattern` and stores the value, never calling CRM; null on records written before 3.5.0 and on Warehouse-intake shipments |
 | `Lines` | At least one `ShipmentLine`; quantity uses the frozen v1 decimal-string schema |
@@ -181,6 +183,22 @@ writer, MVP-6 CT) and `services/Diten.SupplyChainService/tests/Diten.SupplyChain
 3.5.1 adds and removes no error code, so `ContractErrorCodes` and its parity test are not touched. No MOD-0185, MOD-0186 or
 MOD-0187 file is written by DL-8 (§26.5).
 
+**§28 DL-10 exception (r13, same pattern as DL-1, DL-3, DL-5 and DL-8).** DL-10 applies SHIPMENT-BUNDLE 3.9.0 → 3.10.0 (§28.3)
+together with its code, because the new operation, its schemas and the contract tests must agree in one change. DL-10 therefore
+also writes, and only these: `docs/analysis/contracts/shipment-bundle.openapi.yaml` (exactly
+`docs/roadmap/plans/mvp6-integration-wp-p1-01/SHIPMENT-BUNDLE-3.10.0.patch` as reviewed — to be written, §28.8; single writer: the
+MOD-0183 contract writer, MVP-6 CT), `services/Diten.SupplyChainService/tests/Diten.SupplyChainService.Tests/Common/ShipmentBundleContract.cs`,
+the docs-path authority re-pin of the contract file (`docs/reference/architecture/docs-path-authority.json` plus its owner decision
+record under `docs/records/decisions/`, as for 3.3.0…3.7.0), `services/Diten.SupplyChainService/src/Diten.SupplyChainService.Infrastructure/Authorization/ShipmentPermissions.cs`
+(one new constant, §28.4), `services/Diten.SupplyChainService/src/Diten.SupplyChainService.Api/ModuleRegistration/ShipmentTrackingPodManifestProvider.cs`
+and its test `services/Diten.SupplyChainService/tests/Diten.SupplyChainService.Tests/Shipments/ShipmentTrackingPodManifestProviderTests.cs`
+(one action, §22), and `services/Diten.SupplyChainService/tests/Diten.SupplyChainService.Tests/CentralAudit/CentralAuditDeclarationTests.cs`
+(the declared-command count rises by one, §25.11). 3.10.0 adds no error code (§28.3), so `ContractErrorCodes` and its parity test
+are not touched. The Web files are already in the paths above (`SupplyChainShipmentsController.cs`, `Views/SupplyChain/Shipments/**`,
+`ShipmentViewModels.cs`, `wwwroot/assets/js/SupplyChain/Shipments/**`, the 7 `ShipmentsIndex.*.resx` and the Shipment Web tests).
+Not in DL-10's paths: `ocelot.json` (integration-agent lane, §15), every MOD-0184, MOD-0185 and MOD-0187 file (§28.9), and
+`frontend/Diten.Web/Views/Governance/**` (the `assign` verb label already exists, §28.4).
+
 ## 6. Protected Paths
 
 - `.antigravity/**`.
@@ -202,8 +220,8 @@ MOD-0187 file is written by DL-8 (§26.5).
 | Location/Product contracts | SATISFIED | Opaque IDs; validation through frozen mock where invoked |
 | `WAREHOUSE-OUTBOUND` v1 | PRESENT / FROZEN; compatibility PARTIAL | GET list/detail + ready event; mapping and GAP-0183-01/02/03 in readiness record |
 | `SUPPLIER` v1 | PRESENT / FROZEN; N/A for this slice | Supplier identity belongs to MOD-0140; no Shipment dependency |
-| MOD-0184 Carrier | OPEN | Optional reference only; no Carrier aggregate here |
-| MOD-0185 Load | OPEN | Optional reference only; no LoadPlan aggregate here |
+| MOD-0184 Carrier | OPEN | Optional reference only; no Carrier aggregate here. **r13 (DL-10):** `assignShipmentCarrier` reads `queryCarriers?status=Active` with the caller's token, as `LoadReferenceReader.cs:60-62` does; read only, no Carrier write |
+| MOD-0185 Load | OPEN | Optional reference only; no LoadPlan aggregate here. **r13 (DL-10):** reads `queryLoads` (with the caller's token) to find the shipment's non-Cancelled, non-Completed load; never writes a load, `load_assignments` or `Shipment.LoadPlanId`; MOD-0185's "no shipment SoR mutation" rule (MOD-0185 pack `:78`, `:300`, `:309-310`) is unchanged |
 
 The missing-contract claim is resolved. The inbound adapter remains disabled for untrusted tenant/legal-entity
 context or non-UUID/mismatched correlation; no local contract substitute, scope guessing or silent correlation
@@ -358,7 +376,7 @@ are under `frontend/Diten.Web/`.
 |---|---|---|---|
 | `SHIPMENTS` | List | `Index.cshtml` | `_Filter`, `_DataTable`, `_IndexL10n` |
 | `SHIPMENT_CREATE` | Detail | `Create.cshtml` | `_Form`, `_IndexL10n` |
-| `SHIPMENT_DETAILS` | Detail | `Details.cshtml` | `_TransitionOffcanvas`, `_PodOffcanvas`, `_IndexL10n` |
+| `SHIPMENT_DETAILS` | Detail | `Details.cshtml` | `_TransitionOffcanvas`, `_PodOffcanvas`, `_IndexL10n`; r13 (DL-10): `_CarrierAssignmentOffcanvas` (§28.5) |
 
 The folder's other files are not pages: seven partials (the six above plus `_LineEditor.cshtml`, a one-line comment
 composed by no view — the line template lives in `_Form.cshtml`) and `ShipmentsIndex.cs`, the localizer's marker type.
@@ -372,6 +390,7 @@ line template is counted once per field, the way MOD-0186 counts its lines. The 
 | Create | `_Form.cshtml` | header: `sourceModule`, `sourceType`, `sourceDocumentId`, `warehouseReferenceId`, `shipToReference`, `plannedShipAt`, `plannedDeliverAt`; each line: `lineNumber`, `itemId`, `skuId`, `quantity`, `uomId`, `inventoryReferenceId` | 7 + 6 per line = 13 | `CreateShipmentViewModel` (7, plus the `Lines` container) and `CreateShipmentLineViewModel` (6), `:5-25` |
 | Change Status | `_TransitionOffcanvas.cshtml` | `targetStatus`, `occurredAt`, `reasonCode`, `note` | 4 | `TransitionShipmentViewModel`, `:27-35` |
 | Capture POD | `_PodOffcanvas.cshtml` | `recipientName`, `receivedAt`, `evidenceReferenceIds`, `note` | 4 | `CaptureShipmentPodViewModel`, `:37-43` |
+| Assign Carrier (r13, DL-10) | `_CarrierAssignmentOffcanvas.cshtml` | `mode`, `carrierId` (search-and-pick, no UUID box), `note` | 3 | new view model in `ShipmentViewModels.cs` (name fixed in DL-10) |
 | List filter | `_Filter.cshtml` | `status`, `sourceDocumentId` | 2 | none — query parameters |
 
 **Golden reference: Compact.** The Create form has 13 fields, more than 8, and AGENTS.md binds more than 8 to
@@ -383,7 +402,8 @@ Add-New, Edit, Quick View and Details as navigation, not actions
 Compact therefore binds: full-page Create and Details, a shared `_Form`, and list navigation that is never a manifest
 action. Two declared differences from the Compact file set: there is no `Edit.cshtml`, because the frozen contract has
 no shipment update operation (§21 lists its five); and Details carries two offcanvas command forms, Change Status and
-Capture POD, which are state transitions, not edit forms.
+Capture POD, which are state transitions, not edit forms. r13 (DL-10) adds a third, Assign Carrier (§28.5): a single-purpose
+command form of 3 fields on the Details page, not an edit form, so the Compact decision is unchanged.
 
 **Open items** — none is closed by this reconciliation:
 
@@ -415,6 +435,9 @@ Capture POD, which are state transitions, not edit forms.
 | `ReceivedAt` | POD | UTC, not before dispatch | Shipment must be Dispatched or InTransit |
 | `RecipientName` | POD | Trimmed, non-empty | — |
 | `EvidenceReferenceIds` | POD | At least one | Reference only; no binary upload |
+| `mode` (r13) | Carrier assignment | `Direct`, `FromLoad` or `Clear`; else 400 `INVALID_REQUEST` | — |
+| `carrierId` (r13) | Carrier assignment, `Direct` only | UUID; required for `Direct`, absent for `FromLoad` and `Clear`, else 400 `INVALID_REQUEST` (`details.field`) | Must be in `queryCarriers?status=Active` of the caller's scope, else 404 `CARRIER_NOT_FOUND` (§28.2 CA-R4) |
+| `note` (r13) | Carrier assignment: required when the shipment is `Dispatched`, `InTransit` or `Exception`; optional otherwise | Trimmed, max 1000 (`ShipmentNoteRules.cs:15`); missing when required → 400 `INVALID_REQUEST` with `details.field: note` | Current status is checked atomically with the write (§28.2 CA-R6) |
 
 **Waiver (owner, 2026-10-03; recorded by Q334 from ledger row Q255).** SOP §18.0's shared-evidence-service requirement is **waived for MOD-0183 POD evidence** only, because this row prescribes references and no binding to an evidence service. Owner: the repository owner. **Expiry: MVP-6 closure.** The waiver does not survive into MVP-7 and must be re-decided there. Gate row 10 (Audit / Evidence) is therefore **CLOSED UNDER WAIVER, not MET**. A measurement records it that way while MVP-6 is open, and without a new owner decision measures the row on its merits after MVP-6 closure. The audit half of row 10 is not waived, and neither is any other row, module or standard. Record: `docs/records/decisions/2026-10/mvp6-shipment-pod-evidence-row10-waiver-owner-decision-01.md`.
 
@@ -429,6 +452,13 @@ Capture POD, which are state transitions, not edit forms.
 - Unavailable Warehouse detail or incompatible correlation keeps automatic intake blocked and emits no fabricated shipment; an untrusted tenant/LE context never reaches intake — `TrustedSourceContext.FromValidatedPrincipal` throws `UnauthorizedAccessException` to the caller before the coordinator runs, so it leaves no intake result code, no evidence row and no counter increment, and emits no shipment.
 - A Warehouse source whose canonical snapshot differs from the hash already recorded for the same source identity, on a later or concurrent intake, ends in the intake result `Drift` / `SOURCE_DRIFT` (r10: answered 409 `SOURCE_DRIFT` by `intakeWarehouseOutbound`, §13.1), records one `Drift` evidence row per detection, and creates or changes no shipment, lifecycle, audit, outbox or receipt record and publishes no event.
 - Inventory reconciliation failure is explicit and never mutates inventory or shipment state silently.
+- **r13 (`assignShipmentCarrier`, §28.2):** unknown, other-tenant, other-company or deleted shipment → 404 `SHIPMENT_NOT_FOUND`
+  without existence leakage; carrier not Active or not in the caller's scope → 404 `CARRIER_NOT_FOUND`; carrier different from the
+  carrier of the shipment's non-Cancelled, non-Completed load, or `Clear` while such a load exists → 422 `SHIPMENT_CARRIER_MISMATCH`;
+  `FromLoad` without such a load → 404 `LOAD_NOT_FOUND`; status `Delivered`, `Closed` or `Cancelled`, or a change / clear in
+  `Dispatched`, `InTransit` or `Exception` → 422 `SHIPMENT_NOT_ELIGIBLE` (`details.reason`); same `Idempotency-Key` with another
+  body → 409 `IDEMPOTENCY_KEY_REUSED`; Carriers or Loads read unavailable → 503 `DEPENDENCY_UNAVAILABLE`, invalid read → 502
+  `DEPENDENCY_RESPONSE_INVALID`. Every refusal writes nothing (no carrier, history entry, audit record or receipt).
 
 ### 13.1 Intake result codes and their HTTP answer
 
@@ -480,6 +510,12 @@ Actor type: tenant user/service actor. Server-side permissions:
 - POD: `supplychain.shipments.pod.capture`.
 - Cancel: `supplychain.shipments.cancel`.
 - Reconcile: `supplychain.shipments.reconcile`.
+- Carrier assignment (r13, DL-10): `supplychain.shipments.assign` — PKS-001 Tier-2 `assign` (`.antigravity/rules/permission-key-standard.md:134`; line numbers on
+  `origin/main` `971652cb7`), three segments, `supplychain.*` owned by `Diten.SupplyChainService` (`:105`). `supplychain.shipments.dispatch` is **not** widened
+  to cover assignment (PKS §2, immutable-key rule, `:69-75`). No segregation of duties (owner decision CCC-74, Karar 4): assignment
+  posts no financial record, is reversible before dispatch and after dispatch only fills an empty carrier with a mandatory note
+  and a trace. The screen also needs `supplychain.carriers.read` (picker, Carrier read) and, for "take from load",
+  `supplychain.loads.read`, because the service reads both with the caller's token (`LoadReferenceReader.cs:47` pattern, §28.4).
 
 Permission definition/seed is a shared seam and must be handled by its single owner/integration WP. Phase B may use
 the approved names but must not edit shared permission registries outside an explicitly authorized integration task.
@@ -490,6 +526,13 @@ The canonical contract family is `/api/shipment-bundle/**` to service port 5066 
 `servers.url` plus its paths. The Phase B developer does not edit
 `ocelot.json`. A separate `integration-agent` WP adds the route after controller endpoints exist and validates
 `Authorization`, `X-Tenant-Id`, `X-Legal-Entity-Id`, `X-Correlation-Id` and `Idempotency-Key` propagation.
+
+**r13 (DL-10).** Shipment routes are written one by one in `ocelot.json` (no catch-all; `/shipments`, `/{shipmentId}`, `/transition`,
+`/pod` at `gateway/Diten.ApiGateway/ocelot.json:6533`, `:6550`, `:6566`, `:6582` on `origin/main` `971652cb7`), so
+`POST /api/shipment-bundle/shipments/{shipmentId}/carrier-assignment` needs one new route to port 5066 with the same header
+propagation. It is written only by `integration-agent` in a separate work note (named by the CT), before the DL-10 live tour;
+DL-10 code does not touch `ocelot.json`. The Carriers and Loads read routes the service and the Web use already exist
+(`ocelot.json:6598`, `:6631`, same ref).
 
 ## 16. Acceptance Criteria
 
@@ -520,6 +563,8 @@ The canonical contract family is `/api/shipment-bundle/**` to service port 5066 
   named behaviour and does **not** move on a retry, and one test asserting a p95 is reported for O-2. A test that
   only asserts the counter exists does not satisfy this (SOP §24.2 vacuity rule — see Q247 for a worked example of
   a test in this module that asserted nothing and still counted as green).
+- r13 (DL-10): the carrier assignment tests and sabotage of §28.7 (CA-1…CA-17); every row turns red when the production
+  rule it names is sabotaged, and is restored byte-equal afterwards.
 
 ## 18. Ready-for-dev Checklist
 
@@ -570,7 +615,9 @@ Exact initial HTTP surface: `queryShipments`, `createShipment`, `getShipment`, `
 `captureProofOfDelivery`. Lifecycle/POD/history/source-reconciliation queries without a frozen standalone route
 are internal/read-model responsibilities, not authorization to invent endpoints. Carrier/load assignment commands
 listed conceptually in §3 are not implemented without an approved frozen assignment surface. `loadId`/`carrierId`
-remain nullable read-model references. Shipment event production is in scope; the bundle webhook documents consumer
+remain nullable read-model references. **r13:** the approved assignment surface is §28 (DL-10, SHIPMENT-BUNDLE 3.10.0): one
+operation, `assignShipmentCarrier`, writes `carrierId` only; `loadId` stays unwritten by MOD-0183. Until DL-10 is on `main` the
+sentence above stands as written. Shipment event production is in scope; the bundle webhook documents consumer
 intake and does not authorize a new public Shipment event-ingest endpoint.
 
 **Status:** core planning/approval recorded; automatic Warehouse intake NOT READY; runtime acceptance NOT READY.
@@ -611,8 +658,9 @@ This section specifies; it authorizes no code, `Program.cs`, `.csproj`, appsetti
 | `SHIPMENT_DETAILS` | `CHANGE_STATUS` | Change Status | `supplychain.shipments.dispatch` | Toolbar | no |
 | `SHIPMENT_DETAILS` | `CANCEL` | Cancel Shipment | `supplychain.shipments.cancel` | Toolbar | **yes** |
 | `SHIPMENT_DETAILS` | `CAPTURE_POD` | Capture POD | `supplychain.shipments.pod.capture` | Toolbar | no |
+| `SHIPMENT_DETAILS` | `ASSIGN_CARRIER` (r13, DL-10) | Assign Carrier | `supplychain.shipments.assign` | Toolbar | no |
 
-All keys are existing constants in `Diten.SupplyChainService.Infrastructure/Authorization/ShipmentPermissions.cs`. Not modeled: the list row's details link (navigation); the list page's "Create Shipment" button (navigation, deliberately not an action — see below); and `supplychain.shipments.reconcile` (API-only, no UI route or button). The list's create button (`frontend/Diten.Web/Views/SupplyChain/Shipments/Index.cshtml:17-18`, `asp-action="CreatePage"`, shown only with `supplychain.shipments.create`) opens the `SHIPMENT_CREATE` page, which is already registered above with that same permission; the creating operation is that page's `SAVE` action. This follows the Compact pattern the design chose ("the list's 'Create Shipment' button is navigation, as in GoldenCompact", `docs/roadmap/plans/mvp6-self-registration-prep-01/MANIFESTS.md:35`) and the reference provider it names, which treats Add-New, Edit and Details as navigation, not actions (`services/Diten.DevEnablementService/src/Diten.DevEnablementService.Api/ModuleRegistration/GoldenCompactManifestProvider.cs:10-12`). MOD-0184…0187 §22 each do model a list-page `CREATE` Toolbar action; for MOD-0186/0187 that follows from GoldenReferenceSlim, where create runs in an offcanvas on the list page itself (AGENTS.md §6 Golden Reference table). Route truth today: `SupplyChainShipmentsController` (`[Route("SupplyChain/Shipments")]`) in the A12 successor archive `docs/records/audits/2026-09/mvp6-shipment-a12-safe404-rework-01/successor-source.tar.gz` (`7b6a0d1a…`).
+All keys are existing constants in `Diten.SupplyChainService.Infrastructure/Authorization/ShipmentPermissions.cs` (r13: `supplychain.shipments.assign` becomes one in DL-10, in the same change as the `ASSIGN_CARRIER` action, so M-02 / M-03 / M-05 stay green). Not modeled: the list row's details link (navigation); the list page's "Create Shipment" button (navigation, deliberately not an action — see below); and `supplychain.shipments.reconcile` (API-only, no UI route or button). The list's create button (`frontend/Diten.Web/Views/SupplyChain/Shipments/Index.cshtml:17-18`, `asp-action="CreatePage"`, shown only with `supplychain.shipments.create`) opens the `SHIPMENT_CREATE` page, which is already registered above with that same permission; the creating operation is that page's `SAVE` action. This follows the Compact pattern the design chose ("the list's 'Create Shipment' button is navigation, as in GoldenCompact", `docs/roadmap/plans/mvp6-self-registration-prep-01/MANIFESTS.md:35`) and the reference provider it names, which treats Add-New, Edit and Details as navigation, not actions (`services/Diten.DevEnablementService/src/Diten.DevEnablementService.Api/ModuleRegistration/GoldenCompactManifestProvider.cs:10-12`). MOD-0184…0187 §22 each do model a list-page `CREATE` Toolbar action; for MOD-0186/0187 that follows from GoldenReferenceSlim, where create runs in an offcanvas on the list page itself (AGENTS.md §6 Golden Reference table). Route truth today: `SupplyChainShipmentsController` (`[Route("SupplyChain/Shipments")]`) in the A12 successor archive `docs/records/audits/2026-09/mvp6-shipment-a12-safe404-rework-01/successor-source.tar.gz` (`7b6a0d1a…`).
 
 ### Navigation keys (NAV-L10N-KEYS.tsv; 0/7 present today)
 
@@ -1438,6 +1486,7 @@ identity, permission, tenant state, GxP record or special-category personal data
 | `TransitionShipmentCommand` (every transition of the frozen state model, dispatch included) | `LifecycleTransition` (declared) | Shipment | b | successful transition; failed dispatch outcomes also in `sce_shipment_audit` (§23.4, v1 interim) | — |
 | `CapturePodCommand` | `Update` (declared) | Shipment (POD) | b | successful capture; no PII from the POD in the record | — |
 | intake command (`intakeWarehouseOutbound`, r10) | `Create` (declared, as `CreateShipmentCommand`) | Shipment | b | successful intake (201); a replay (200) adds no record; a refused intake is traced by its `sce_shipment_source_evidence` row (§13.1), never with `shipTo` | — |
+| carrier assignment command (`assignShipmentCarrier`, r13, DL-10; type name fixed in DL-10) | `Update` (declared, `SupplyChainCentralAudit.cs:32`) | Shipment | b | successful assign, change or clear; actor, tenant, company, correlation; the detail BL-501 cannot hold (previous → new carrier, mode, source load, note) is the append-only `CarrierAssignments` entry on the shipment (§28.6); a replay adds no record and no entry; a refusal writes nothing | — |
 
 Not written to any audit record: `shipTo` and every other address member, the outbound snapshot, tokens. Acceptance: IR-21.
 
@@ -1502,6 +1551,11 @@ Measured on dev 2026-11-15 and in code:
 | Header `SHP-95f19ef9…` | the number itself is `SHP-{id:N}` (`CreateShipmentHandler.cs:33`) | unchanged: the SHP record-code follow-up (§24.7 note) stays out of this version |
 
 §24.4 "Failure" is read with r11: the reference is not shown for any name cell. SB-10 is replaced by CR-6.
+
+**r13 (§28.5, DL-10):** the "later revision" of the carrier / load row is r13. DL-9 removes the raw-id rows; DL-10 adds a Carrier
+row (carrier `displayName`) and a Load row (`loadNumber` of the shipment's non-Cancelled, non-Completed load, read from `queryLoads`),
+each showing only the localized "name unavailable" / "none" text when it cannot be resolved — never an id. CR-6 holds for both.
+If DL-10 lands before DL-9, DL-10 removes the raw-id rows itself.
 
 Two more places on the Details page:
 
@@ -1610,6 +1664,244 @@ evidence levels. 25.10 and 26.8 stay as history (they say 3.6.0 for what r10 / r
 docs-path pin is changed by r12. CT-APR-01 note proposed for r12: "only DL-5, DL-6, DL-7" (as r10; r12 changes only their contract
 version).
 
+## 28. Shipment carrier assignment — D-16 (r13)
+
+> **DRAFT revision.** r13 awaits an independent CT-APR-02 review and a version-bound CT-APR-01 row (author `bestepullukcu-alt`,
+> approver Ali / GMG-ERP). It authorizes no code, contract, Gateway, catalog or translation change. Until its row exists, r10 / r11
+> stand as approved and r12 as its own row says.
+
+**Cause.** Process-gap plan item D-16 (K-045, K-057): "Sevkiyata taşıyıcı / yük atama; hasar talebinde taşıyıcı seçimi bununla
+kendiliğinden açılır" (`docs/records/audits/2026-12/surec-fark-duzeltme-plani-2026-12-01.md:55`). Up to r12 the conceptual command
+"assign carrier/load references" (§3) had no surface: §21 kept it unimplemented "without an approved frozen assignment surface", and
+no production code writes `Shipment.CarrierId` or `Shipment.LoadPlanId` (measured below). The K-045 / K-057 source texts are not in
+the repository (OI-R13-3).
+
+**Decision.** Owner decision CCC-74 (Beste, 2026-12-07): "Hepsi CT önerisi gibi" for the seven questions of
+`docs/records/decisions/2026-12/mod0183-d16-shipment-carrier-load-assignment-owner-decision-01-DRAFT.md` §3 — Karar 1 → 1-A, 2 → 2-C,
+3 → 3-B, 4 → 4-B with no segregation of duties, 5 → 5-A, 6 → 6-A, 7 → 7-C (`docs/records/decisions/2026-12/ct-owner-decisions-2026-12-07-01.md:84`, CT chain;
+the `origin/main` copy ends at CCC-69).
+The name "D-16" is the process-gap plan item; it is unrelated to the D-16 decisions of MOD-0177, MOD-0180 and WP-0180-DL4/DL5.
+
+### 28.1 Measurements (r13)
+
+Read on `origin/main` `971652cb7` unless marked "CT chain" (`.claude/worktrees/wms-ct-01`, HEAD `9b10faefa`; `origin/main` is not an
+ancestor of it, measured). Line numbers are those refs'.
+
+| Measurement | Source |
+|---|---|
+| Fields exist: `Guid? CarrierId`, `Guid? LoadPlanId` | `services/Diten.SupplyChainService/src/Diten.SupplyChainService.Domain/Features/Shipments/Shipment.cs:19-20` |
+| Projected as `carrierId` and `loadId = s.LoadPlanId` | `…/Application/Features/Shipments/ShipmentProjection.cs:17-18` |
+| Carried on lifecycle event payloads | `…/Persistence/Features/Shipments/ShipmentRepository.cs:238` |
+| No writer: `git grep -E 'CarrierId\s*=\|LoadPlanId\s*='` under `services/Diten.SupplyChainService/src` finds only `ClaimModels.cs:41` and `LoadModels.cs:47` (Claim and Load objects), none on a Shipment | git grep, both refs |
+| Five service endpoints, none for assignment | `…/Api/Controllers/ShipmentsController.cs:13-30` |
+| Contract version: `origin/main` 3.6.0; CT chain 3.5.1 | `docs/analysis/contracts/shipment-bundle.openapi.yaml:15` |
+| `CreateShipmentCommand` takes no carrier or load | `shipment-bundle.openapi.yaml:3392-3405` |
+| `ShipmentResponse` (reused as the 200 body) | `shipment-bundle.openapi.yaml:3432-3440` |
+| `queryLoads` filters only `status`, `carrierId`; unpaged list of `loadId`, `loadNumber`, `carrierId`, `shipmentIds`, `status` | `shipment-bundle.openapi.yaml:512-560` |
+| `LoadStatus`: Draft, Planned, Tendered, Accepted, Dispatched, Completed, Cancelled | `shipment-bundle.openapi.yaml:3373` |
+| Existing codes reused by r13: `SHIPMENT_NOT_FOUND`, `SHIPMENT_NOT_ELIGIBLE`, `SHIPMENT_CARRIER_MISMATCH`, `CARRIER_NOT_FOUND`, `LOAD_NOT_FOUND` | `…/Application/Common/ContractErrorCodes.cs:44`, `:48`, `:51`, `:62`, `:68` |
+| Contract convention: `Unprocessable` = "Is kurali veya lifecycle gecisi gecersiz"; `Conflict` = "Idempotency veya tekillik cakismasi"; `INVALID_SHIPMENT_TRANSITION` is a 422 example | `shipment-bundle.openapi.yaml` components `Conflict`, `Unprocessable` (`:3841-3858`) |
+| Load pattern: carriers read as `api/shipment-bundle/carriers?status=Active`, missing → 404 `CARRIER_NOT_FOUND`; shipment status Draft / Planned else 422 `SHIPMENT_NOT_ELIGIBLE`; carrier differs → 422 `SHIPMENT_CARRIER_MISMATCH` | `…/Infrastructure/Features/Loads/LoadReferenceReader.cs:60-62`, `:69-70` |
+| Reads carry the caller's `Authorization`, `X-Tenant-Id`, `X-Legal-Entity-Id`; base address `Loads:ReferenceBaseUrl` | `LoadReferenceReader.cs:44`, `:47` |
+| Load membership: `load_assignments` unique on `ShipmentId`; released only when the load is Cancelled | `…/Persistence/Features/Loads/LoadSchema.cs:13`; `LoadRepository.cs:55`, `:61` |
+| Scope filter `TenantId`, `LegalEntityId`, `!IsDeleted`; invisible → 404 `SHIPMENT_NOT_FOUND` | `ShipmentRepository.cs:16`, `:78` |
+| Shipment state machine | `…/Domain/Features/Shipments/ShipmentLifecycle.cs:6-11`; `ShipmentStatus.cs:2` |
+| Claims: carrier on a claim must equal the shipment's, else 422 `CLAIM_CARRIER_MISMATCH`; claims only on Dispatched or later | `…/Domain/Features/Claims/ClaimLifecycle.cs:10-11` |
+| BL-501 operations `Create`, `Update`, `LifecycleTransition`; declared-command count 19 | `…/Application/Common/SupplyChainCentralAudit.cs:31-33`; `tests/…/CentralAudit/CentralAuditDeclarationTests.cs:25` |
+| Six permission constants, no `assign` | `…/Infrastructure/Authorization/ShipmentPermissions.cs:4-9` |
+| No `supplychain.*.assign` key anywhere | git grep, `origin/main` |
+| `assign` verb label exists: `perm-label.js:56`; `ActionVerb_Assign` in all 7 `RoleAssignmentsIndex.*.resx`; bound at `Views/Governance/RoleAssignments/_IndexL10n.cshtml:177` | `frontend/Diten.Web/…`, counted per language |
+| Gateway: shipment routes one by one, no assignment route; Carriers and Loads routes exist | `gateway/Diten.ApiGateway/ocelot.json:6533`, `:6550`, `:6566`, `:6582`; `:6598`, `:6631` |
+| Web Details: raw `CarrierId` / `LoadId` rows on `origin/main` (`Details.cshtml:27`, `details.js:183`); removed on the CT chain (DL-9) | both refs |
+| `ShipmentsIndex.*.resx`: 140 keys in each of 7 on `origin/main`; 137 on the CT chain | count of `<data name=` per file |
+| Web adapter routes: no assignment route | `frontend/Diten.Web/Controllers/SupplyChainShipmentsController.cs:51-335` |
+| No SHIPMENT-BUNDLE patch above 3.6.0 in `docs/roadmap/plans/mvp6-integration-wp-p1-01/` | `git ls-tree`, both refs |
+
+Not measured: the live Carriers / Loads reads through the Gateway; how a new permission key reaches the Platform catalog from the
+manifest; the default role templates (the draft cites `mod0185-d15-…-01.md:40` for "Admin / Viewer only"); `pack_approval.py check`
+for MOD-0183 in strict (main) mode.
+
+### 28.2 Rules
+
+| # | Rule |
+|---|---|
+| CA-R1 | **One operation, one writer.** `assignShipmentCarrier` (`POST /api/shipment-bundle/shipments/{shipmentId}/carrier-assignment`) is the only writer of `Shipment.CarrierId`. Create, transition, POD, dispatch and intake never write it. MOD-0185 never writes a shipment (its rule is unchanged). |
+| CA-R2 | **No `loadId`.** The operation never writes `Shipment.LoadPlanId`; `loadId` keeps its value (null on every record today). Load membership has one source, MOD-0185's `load_assignments`. A stale shadow copy would make `LoadReferenceReader.cs:71` refuse re-planning with 409 after a load is cancelled. |
+| CA-R3 | **Three modes.** `Direct` — the caller picks a carrier (`carrierId` required). `FromLoad` — the service copies the carrier of the shipment's binding load (no `carrierId` in the body). `Clear` — sets the carrier to null (no `carrierId`). A body that breaks this → 400 `INVALID_REQUEST` with `details.field`. |
+| CA-R4 | **Carrier must be Active and in scope.** The service reads `queryCarriers?status=Active` for the caller's tenant and company and looks the id up in it (the `LoadReferenceReader.cs:60-62` pattern); absent → 404 `CARRIER_NOT_FOUND` (another company's, Suspended and Retired carriers alike; no existence leak). For `FromLoad` the copied carrier passes the same check. |
+| CA-R5 | **Binding load.** The binding load is the load whose `shipmentIds` holds the shipment and whose status is neither Cancelled nor Completed, found by reading `queryLoads` (all pages, if a later version pages it). If one exists, the resulting carrier must equal the load's `carrierId`, else 422 `SHIPMENT_CARRIER_MISMATCH`; `Clear` is refused the same way. `FromLoad` with no binding load → 404 `LOAD_NOT_FOUND`. More than one binding load → 502 `DEPENDENCY_RESPONSE_INVALID`, logged as an integrity fault. No load endpoint is added (XMC-001). |
+| CA-R6 | **State rule (Karar 3 → 3-B).** Draft, Planned: assign, change and clear allowed; note optional. Dispatched, InTransit, Exception: only a first assignment (`Direct` or `FromLoad` while the carrier is null), with a mandatory note; a change or `Clear` → 422 `SHIPMENT_NOT_ELIGIBLE`, `details.reason: CARRIER_ALREADY_SET`. Delivered, Closed, Cancelled: locked → 422 `SHIPMENT_NOT_ELIGIBLE`, `details.reason: STATUS_LOCKED`. The status and the current carrier are part of the write predicate (atomic, as transitions are, §13); a lost race re-reads and answers by this table. |
+| CA-R7 | **Note.** Trimmed, max 1000 (`ShipmentNoteRules.cs:15`); required in Dispatched, InTransit, Exception (missing → 400 `INVALID_REQUEST`, `details.field: note`). It is stored on the history entry only, never on an event. |
+| CA-R8 | **Idempotency.** `Idempotency-Key` and a UUID `X-Correlation-Id` are required (§8, §12). Receipt operation `carrier-assignment`, keyed by (tenant, company, operation, key), fingerprint = shipment id + body. Same key and body → the first result with `idempotentReplay: true`, no second carrier write, history entry or audit record (R11-5 applies: the correlation is not compared). Same key, other body → 409 `IDEMPOTENCY_KEY_REUSED`. Only a 200 is stored as a receipt; a refusal is evaluated again on retry. |
+| CA-R9 | **Scope.** Tenant only from the JWT; company only from `X-Legal-Entity-Id` validated against MDM (§4); never from the body. Another tenant's, another company's or a deleted shipment → 404 `SHIPMENT_NOT_FOUND` **before** any Carriers or Loads read, so no read reveals a record. No delete exists; history entries are never removed. |
+| CA-R10 | **Reads.** Carriers and Loads are read over HTTP with the caller's `Authorization`, `X-Tenant-Id`, `X-Legal-Entity-Id` and correlation, as `LoadReferenceReader.cs:44-47` does (its base-address key is reused or a sibling key is added; fixed in DL-10). 5xx, 401 / 403, timeout or no connection → 503 `DEPENDENCY_UNAVAILABLE`; an unreadable or schema-breaking body → 502 `DEPENDENCY_RESPONSE_INVALID` (the `LoadReferenceReader.cs:51-55` mapping). Nothing is written on any read failure. |
+| CA-R11 | **No new event.** r13 publishes no event type and adds no outbox row for an assignment. The carrier reaches consumers through `getShipment` / `queryShipments` and the existing lifecycle payload (`ShipmentRepository.cs:238`) of the next transition. |
+| CA-R12 | **MOD-0187 unchanged.** A claim's carrier checkbox depends on the shipment's `carrierId` (`frontend/Diten.Web/wwwroot/assets/js/SupplyChain/Claims/index.js:565`); once DL-10 writes a carrier it opens with no MOD-0187 code change. CA-R6 keeps the claim equality of `ClaimLifecycle.cs:11` intact: after dispatch a set carrier never changes. |
+
+### 28.3 Contract: SHIPMENT-BUNDLE 3.10.0 (no contract file is touched here)
+
+Minor, additive version, cut from 3.9.0 (MOD-0185 DL-3), the next free number after the TT-5 order 3.6.0 → 3.7.0 (MOD-0183 DL-5)
+→ 3.8.0 (MOD-0187 + MOD-0185 DL-2) → 3.9.0 (MOD-0185 DL-3) (MOD-0185 pack `:1154-1158`). No pack is renumbered; if DL-10 is ready
+before 3.9.0, a number change is a separate CT decision (MOD-0185 pack `:1157-1158`). Single writer MVP-6 CT; proposal and patch
+`docs/roadmap/plans/mvp6-integration-wp-p1-01/SHIPMENT-BUNDLE-3.10.0-PROPOSAL.md` / `SHIPMENT-BUNDLE-3.10.0.patch` (to be written,
+`git apply --check` on 3.9.0); applied by DL-10 under the §28 DL-10 exception of Repo Scope.
+
+1. **New operation** `assignShipmentCarrier`, `POST /shipments/{shipmentId}/carrier-assignment`, tag Shipments; parameters
+   `LegalEntityId`, `ShipmentId`, `CorrelationId`, `IdempotencyKey` (as `transitionShipment`). Body `AssignShipmentCarrierCommand`,
+   `additionalProperties: false`, `required: [mode]`: `mode` enum `Direct`, `FromLoad`, `Clear`; `carrierId` `[string, 'null']`,
+   `format: uuid`; `note` `[string, 'null']`, `maxLength: 1000`. Responses: 200 `ShipmentResponse`; 400 `BadRequest`; 403
+   `Forbidden`; 404 `NotFound` (`SHIPMENT_NOT_FOUND`, `CARRIER_NOT_FOUND`, `LOAD_NOT_FOUND`); 409 `Conflict` (`IDEMPOTENCY_KEY_REUSED`);
+   422 `Unprocessable` (`SHIPMENT_NOT_ELIGIBLE` with `details.reason` `CARRIER_ALREADY_SET` / `STATUS_LOCKED`,
+   `SHIPMENT_CARRIER_MISMATCH`); 502 / 503 dependency answers; 500. Description states CA-R1…CA-R8 in short.
+2. **`ShipmentDetail.carrierAssignments`** (optional, read-only): array of `ShipmentCarrierAssignment` — `sequence` (integer),
+   `previousCarrierId` / `carrierId` (`[string, 'null']`, uuid), `mode`, `sourceLoadId` (`[string, 'null']`, uuid; set only for
+   `FromLoad`), `note` (`[string, 'null']`), `occurredAt` (date-time), `correlationId` (uuid). Absent or empty on records written
+   before DL-10. No existing schema narrows; `carrierId` / `loadId` on `ShipmentSummary` keep their meaning.
+3. **No error code is added**: every code above exists in the contract and in `ContractErrorCodes` (§28.1), so
+   `ContractErrorCodeParityTests` is unchanged. Examples are added only under the new operation.
+
+### 28.4 Permission key and manifest action
+
+- Service: `[HasPermission("supplychain.shipments.assign")]` on the new endpoint; without it → 403 `FORBIDDEN` (UAS-001: no
+  redirect). `supplychain.shipments.dispatch` alone is not enough (PKS §2).
+- `ShipmentPermissions.Assign = "supplychain.shipments.assign"` (new constant, DL-10); manifest action `ASSIGN_CARRIER` on
+  `SHIPMENT_DETAILS`, Toolbar, Dangerous: no (§22); M-02, M-03, M-05 cover it.
+- The picker and the Details names read Carriers (`supplychain.carriers.read`, `CarrierPermissions.cs:4`) and, for "take from
+  load" and the load number, Loads (`supplychain.loads.read`) with the caller's token. A role that assigns needs both reads
+  (OI-R13-6). Without `supplychain.loads.read` the Web hides the "take from load" mode and shows the "load unavailable" text; a
+  `FromLoad` call then gets 503 `DEPENDENCY_UNAVAILABLE` from the Loads 403 (CA-R10).
+- The `assign` verb already has its label bridge (§28.1), so no Governance file changes (no XMC-001 request).
+- How the key reaches the Platform catalog and role grants follows §14's shared-seam rule; it is not measured here.
+
+### 28.5 Screen: Shipment Details (Karar 5 → 5-A)
+
+- **Toolbar action** "Assign Carrier" (`ASSIGN_CARRIER`), drawn only when the user holds `supplychain.shipments.assign`; hidden in
+  Delivered, Closed and Cancelled, and in Dispatched, InTransit and Exception when a carrier is already set (the service still
+  enforces CA-R6).
+- **Offcanvas** `_CarrierAssignmentOffcanvas.cshtml` (the `_TransitionOffcanvas` pattern, §11): mode choice (choose a carrier /
+  take from load / remove carrier — remove only in Draft and Planned with a carrier set); carrier "search and pick from list"
+  (CCC-1 pattern: no UUID text box; only Active carriers of the scope); note with `maxlength="1000"` (the server limit, not the
+  2000 of §11 open item 3) and a "required after dispatch" hint. One `X-Correlation-Id` per intent, kept for its retries (R11-7);
+  one `Idempotency-Key` per intent.
+- **Details rows:** "Carrier" shows the carrier `displayName`; "Load" shows the binding load's `loadNumber`; unresolved → the
+  localized "name unavailable" / "none" text, never an id (CR-6, §26.3 r13 note).
+- **History section:** the `carrierAssignments` entries, newest first: time, previous → new carrier name, mode, load number for
+  `FromLoad`, note. The actor is recorded but not shown in r13 (no user-name read surface is defined here).
+- **List and create form do not change** (5-A; no list-row action, no carrier field on create).
+- **Web adapter** (`SupplyChainShipmentsController.cs`), all through the Gateway 5000, token and `X-Tenant-Id` /
+  `X-Legal-Entity-Id` from the signed claims, never from the browser: one write route `POST api/{shipmentId:guid}/carrier-assignment`
+  with `[ValidateAntiForgeryToken]` and the permission check; one picker route `GET api/carriers` (Active carriers, search); the
+  existing details read `GET api/{shipmentId:guid}` (`:197`) adds the carrier names and the load number. Route names are fixed by
+  this list; no other route is added.
+- **Localization** (`ShipmentsIndex.{en,tr,fr,es,zh,ar,ru}.resx`, all 7 together; values are written in DL-10, not here; an empty
+  value, an English placeholder in another language or a key echoing its own name fails; a missing language means the slice is not
+  done). New keys (23): `AssignCarrier`, `CarrierAssignmentMode`, `CarrierAssignmentModeDirect`, `CarrierAssignmentModeFromLoad`,
+  `CarrierAssignmentModeClear`, `CarrierPicker`, `CarrierAssignmentNoteRequired`, `Carrier`, `Load`, `NoCarrier`, `NoLoad`,
+  `CarrierAssignmentHistory`, `CarrierAssignmentPrevious`, `CarrierAssignmentNew`, `CarrierAssignmentSourceLoad`,
+  `CarrierAssignmentAt`, `CarrierReadMissing`, `LoadReadMissing`, `ErrCarrierNotFound`, `ErrLoadNotFound`,
+  `ErrShipmentCarrierMismatch`, `ErrCarrierAssignmentLocked`, `ErrCarrierAlreadySet`. Reused existing keys: `PickerSearching`,
+  `PickerNoResults`, `PickerUnavailable`, `NameUnavailable`, `Note`, `Cancel`, `Success`, `SupportReference`, `ErrInvalidRequest`,
+  `ErrForbidden`, `ErrShipmentNotFound`, `ErrIdempotencyKeyReused`, `ErrDependencyUnavailable`. The key total after DL-10 is the
+  base it lands on plus 23 (measured in DL-10).
+
+### 28.6 Audited Events and history
+
+AUD-001 row: §25.11 (`Update`, path `b`). The command declares `ICentralAuditDeclaration` with
+`SupplyChainCentralAudit.For(ShipmentModule, Update, "Shipment")`; `CentralAuditDeclarationTests` (`:25`, 19 on `origin/main`)
+rises by one over the count of the base DL-10 lands on (20 → 21 if DL-5 lands first). The carrier write, the `CarrierAssignments`
+entry and the receipt commit in one Mongo transaction; a refusal writes none of them. No K2-class change (no identity, permission,
+tenant state, GxP record or special-category personal data). Not written to any audit record: the note text (it stays on the
+shipment's history entry), tokens.
+
+### 28.7 Acceptance and sabotage
+
+Service tests under `services/Diten.SupplyChainService/tests/**/Shipments/**`; Web tests in the §5 Shipment Web test paths. Every
+row with a sabotage must turn red when that production change is applied and green again after a byte-equal restore (sha recorded);
+a guard without sabotage evidence is not a guard.
+
+| AC | Measurable acceptance | Sabotage |
+|---|---|---|
+| CA-1 | Two tenants × two companies: assigning on another tenant's, another company's or a deleted shipment → 404 `SHIPMENT_NOT_FOUND`; no Carriers / Loads read is issued; nothing written anywhere | Dropping the `LegalEntityId` (or `TenantId`) term of the assignment write filter turns it red |
+| CA-2 | Another company's carrier → 404 `CARRIER_NOT_FOUND`, nothing written | Accepting a `carrierId` not in the scoped Active list turns it red |
+| CA-3 | Suspended and Retired carriers → 404 `CARRIER_NOT_FOUND` | Dropping `status=Active` from the read turns it red |
+| CA-4 | Draft and Planned: `Direct`, change to another carrier, `Clear` and `FromLoad` succeed; `getShipment.carrierId` as expected; one history entry each, in order | — |
+| CA-5 | Dispatched, InTransit, Exception: empty carrier + note → 200; without note → 400 `details.field: note`; carrier set + `Direct` or `Clear` → 422 `SHIPMENT_NOT_ELIGIBLE` `CARRIER_ALREADY_SET`; nothing written on a refusal | Letting a set carrier change in Dispatched turns it red |
+| CA-6 | Delivered, Closed, Cancelled × 3 modes → 422 `SHIPMENT_NOT_ELIGIBLE` `STATUS_LOCKED`; the full 8 statuses × 3 modes matrix is asserted | Removing any status from the lock set turns it red |
+| CA-7 | Shipment in a Planned load with carrier A: `Direct` B → 422 `SHIPMENT_CARRIER_MISMATCH`; `Clear` → 422 `SHIPMENT_CARRIER_MISMATCH`; `Direct` A → 200; `FromLoad` → A; after the load is Cancelled, `Direct` B → 200 | Skipping the binding-load read turns it red |
+| CA-8 | `FromLoad` with no binding load (none, or only Cancelled / Completed loads) → 404 `LOAD_NOT_FOUND` | Counting a Cancelled load as binding turns it red |
+| CA-9 | After every CA case `loadId` keeps its prior value and no `load_assignments` row changes | Writing `LoadPlanId` on `FromLoad` turns it red |
+| CA-10 | Replay with the same key and body (new correlation) → first result, `idempotentReplay: true`, no second history entry or audit record; another body → 409 `IDEMPOTENCY_KEY_REUSED` | Skipping the receipt lookup turns it red |
+| CA-11 | A successful assignment gives one BL-501 record (`Update`, `Shipment`, actor, tenant, company, correlation); a refusal gives none; the declaration count is base + 1 | Removing the command's audit declaration turns the declaration test red |
+| CA-12 | Without `supplychain.shipments.assign`: service 403; a user holding only `supplychain.shipments.dispatch` also 403; Web Details draws no button and the Web POST answers 403 | Gating the endpoint with the dispatch key turns it red |
+| CA-13 | Manifest: `ASSIGN_CARRIER` on `SHIPMENT_DETAILS` with `supplychain.shipments.assign`, Toolbar, not dangerous; M-02, M-03, M-05 green | Removing the action or the constant turns M-02 / M-05 red |
+| CA-14 | Carriers or Loads read 5xx / 401 / 403 / timeout → 503 `DEPENDENCY_UNAVAILABLE`; invalid body → 502 `DEPENDENCY_RESPONSE_INVALID`; nothing written | Swallowing a read failure as "no load" turns it red |
+| CA-15 | 3.10.0 applied exactly (`git apply` of the patch, `info.version` 3.10.0, all contract example tests and live-response contract tests green); `ContractErrorCodeParityTests` unchanged | Any other contract byte turns it red |
+| CA-16 | Web: the 23 keys present and non-empty in all 7 `ShipmentsIndex.*.resx` (key-set equality); no GUID in any visible text, `title` or tooltip of the Carrier, Load and history cells (CR-6); the picker has no UUID input; note `maxlength` 1000; antiforgery and permission checked on the POST | Deleting one key from one language, or rendering a `carrierId`, turns it red |
+| CA-17 | E4 (lane stack, real Gateway 5000 with the integration-agent route): assign on a Planned shipment, dispatch it, open a damage claim — the claim's carrier checkbox is enabled; recorded as a P-04 / P-05 process-test step; `git diff` shows no MOD-0187 file | — (E4 evidence) |
+
+### 28.8 Gates (DL-10 code does not start before all are met)
+
+1. r13 approved: CT-APR-02 review row and CT-APR-01 row (note proposal "only DL-10"; the note carries Ali's word in the
+   `approvals.tsv:115` form (`origin/main`) — Karar 7-C, OI-R13-2).
+2. SHIPMENT-BUNDLE 3.9.0 on the line DL-10 merges into (hence 3.7.0 MOD-0183 DL-5 and 3.8.0 MOD-0187 + MOD-0185 DL-2 before it).
+3. 3.10.0 proposal and patch written by the CT and checked with `git apply --check` on 3.9.0.
+4. Gateway route work note for `integration-agent` (§15 r13); the route lands before the CA-17 tour.
+5. Code queue: CCC-70 adds "0183 D-16" once these decisions and this revision are done (`ct-owner-decisions-2026-12-07-01.md:80`, CT chain);
+   the CT writes the work note WP-0183-DL10 (name from the D-16 draft §5 step 8).
+
+Document steps (review, approval row, proposal, work notes) may run now, apart from the code chain (CCC-71).
+
+### 28.9 Not changed
+
+MOD-0184, MOD-0185 and MOD-0187 packs, code and tests; `CreateShipmentCommand` (no carrier on create); the list page; transitions,
+POD, dispatch, §23 posting, intake (§25), correlation rules (§26); event types and payloads; `ocelot.json` outside the
+integration-agent lane; `_Layout.cshtml` and shared shell files; Governance views and resources.
+
+### 28.10 Open items (TBD)
+
+| # | Item | Owner |
+|---|---|---|
+| OI-R13-1 | The 22-row "onay bekliyor" pattern in `execution/approvals/approvals.tsv` (rows 116–153 on `origin/main` `971652cb7`, notes "onay bekliyor" with the approver column filled; measured 22 by awk, 22 in the whole file): one question to Ali, separate from D-16 (Karar 7-C). The r12 row (`approvals.tsv:118`) is not touched (append-only). | TBD — Ali (GMG-ERP) |
+| OI-R13-2 | r13 CT-APR-01 row. Before it the CT reads MOD-0183 with `pack_approval.py check` in strict (main) mode in a detached copy (not run; not measured); green → the r13 row's note carries Ali's word; red → the 7-B correction-row path. | TBD — Ali (GMG-ERP); check: CT |
+| OI-R13-3 | K-045 / K-057 source texts (draft S-1): only carrier, or also picking a load from the shipment screen? Not in the repository; r13 covers the carrier only. | TBD — Beste |
+| OI-R13-4 | Automatic carrier write when a load is finalised (draft S-3, 1-B / 1-C): out of r13; needs a MOD-0185 revision and a contract decision. | TBD — Beste |
+| OI-R13-5 | A dedicated event type (e.g. "ShipmentCarrierAssigned", draft S-4 second half): r13 publishes none (CA-R11, the draft's recommendation); a later revision if wanted. | TBD — Beste |
+| OI-R13-6 | Whether the assigning role gets `supplychain.carriers.read` and `supplychain.loads.read` (draft S-5); a module role template is an Auth change (XMC-001). | TBD — Beste |
+| OI-R13-7 | Who develops DL-10 — centre or the MVP-6 line (draft S-6). | TBD — Beste |
+| OI-R13-8 | Status code for a state breach: the CT brief for r13 said "409"; the owner-approved draft (§3 Karar 3, §4) and the contract convention (§28.1) give 422. r13 writes 422 `SHIPMENT_NOT_ELIGIBLE`; 409 stays only for `IDEMPOTENCY_KEY_REUSED`. Reviewer / CT to confirm. | TBD — CT / CT-APR-02 reviewer |
+| OI-R13-9 | Suspended / Retired carrier: the draft's acceptance list said 422; Karar 2 and the load pattern (`LoadReferenceReader.cs:60-62`) give 404 `CARRIER_NOT_FOUND`. r13 writes 404. Reviewer / CT to confirm. | TBD — CT / CT-APR-02 reviewer |
+| OI-R13-10 | Race with a concurrent `createLoadPlan`: no cross-aggregate lock (MOD-0185 pack `:309`, "Local transaction does not atomically freeze a remote Carrier or Shipment"); an assignment and a load creation may interleave. **[Inference]** residual risk; accept or ask for a guard. | TBD — CT / reviewer |
+| OI-R13-11 | MOD-0185 D185-03 says assignments are released on Cancelled, Completed and soft-delete (MOD-0185 pack `:300`); the code releases on Cancelled only (`LoadRepository.cs:61`). r13 treats Completed loads as non-binding by status. The gap is MOD-0185's (XMC-001); noted only. | MOD-0185 owner (Beste) |
+| OI-R13-12 | CCC-13 (claim lines) will need its own SHIPMENT-BUNDLE version; its order against 3.10.0 is a CT decision. | TBD — CT |
+
+### 28.11 Revision r13 — what changed and why
+
+| Revision | Date | Source | Status |
+|---|---|---|---|
+| r13 | 2026-12-07 | CCC-74 (`docs/records/decisions/2026-12/ct-owner-decisions-2026-12-07-01.md:84`, CT chain); `docs/records/decisions/2026-12/mod0183-d16-shipment-carrier-load-assignment-owner-decision-01-DRAFT.md` §3–§5 | draft — awaits CT-APR-02 review and CT-APR-01 row |
+
+| Place | r12 | r13 |
+|---|---|---|
+| Front matter `status_note`, `revision` | r12 awaits its row | r13 sentence appended; `revision` names r13 and keeps the r12 line verbatim |
+| §3 Owned Objects | "assign carrier/load references" (conceptual) | `ShipmentCarrierAssignment`; assign carrier only, no load reference; API, events, `.assign` |
+| §4 Entity Fields | `CarrierId` optional; `LoadPlanId` "no new assignment API" | `CarrierId` written only by DL-10; `LoadPlanId` not written by D-16; `CarrierAssignments` |
+| §5 Repo Scope | DL-1, DL-3, DL-5, DL-8 exceptions | adds the §28 DL-10 exception |
+| §7 Dependencies | MOD-0184 / MOD-0185 "optional reference only" | adds the read-only Carriers / Loads reads |
+| §11 Frontend | two Details offcanvas forms | adds Assign Carrier (3 fields); Compact unchanged |
+| §12, §13 | — | `mode`, `carrierId`, `note` rules; r13 failure paths |
+| §14 Authorization | six keys | adds `supplychain.shipments.assign`, no segregation of duties |
+| §15 Gateway | — | r13 route by integration-agent |
+| §17 Test Expectations | — | CA-1…CA-17 with sabotage |
+| §21 | assignment not implemented | the surface is §28 (DL-10) |
+| §22 Actions | three Details actions | adds `ASSIGN_CARRIER` |
+| §25.11 Audited Events | four commands | adds the carrier assignment command (`Update`, path b) |
+| §26.3 | "a later revision may show carrier name and load number" | that revision is r13; DL-9 / DL-10 relation |
+| §28 | — | new |
+| Slice table | DL-1…DL-9 | adds DL-10 |
+
+§16 is not changed: as r9…r12 did, the new acceptance lives in its own section (§28.7). No contract file, YAML block, docs-path pin,
+approval row or other module's file is changed by r13. CT-APR-01 note proposed for r13: "only DL-10".
+
 ## Teslim dilimleri
 
 | dilim | ad | kapsadığı bölümler | gerekli kanıt seviyesi | plan yetenek kimliği | plan MVP |
@@ -1623,6 +1915,7 @@ version).
 | DL-7 | Item düzeyi (kapılı) | Item level, Code gates (R10-4), Acceptance | E3 | plan kimliği yok | plan satırı yok |
 | DL-8 | korelasyon kökü sunucuda (Gateway arkasında geçiş, POD, tekrar) | Repo Scope, Runtime Constraints, Correlation root behind the Gateway (r11), Rules, Contract: SHIPMENT-BUNDLE 3.5.1, Acceptance and sabotage | E4 | plan kimliği yok | plan satırı yok |
 | DL-9 | Details ekranında GUID yok | Shipment Details without GUIDs, Acceptance and sabotage | E3 | plan kimliği yok | plan satırı yok |
+| DL-10 | sevkiyat taşıyıcı ataması (D-16) | Owned Objects, Entity Fields, Repo Scope, Dependencies, Frontend File Contract, Validation Rules, Failure Path to Verify, Authorization Convention, Gateway / API Routing Decision, Test Expectations, Self-registration, Audited Events, Shipment carrier assignment — D-16 (r13), Rules, Contract: SHIPMENT-BUNDLE 3.10.0 (no contract file is touched here), Permission key and manifest action, Screen: Shipment Details (Karar 5 → 5-A), Audited Events and history, Acceptance and sabotage, Gates (DL-10 code does not start before all are met) | E3 (CA-17: E4) | plan kimliği yok | plan satırı yok |
 
 DL-1 covers S23-1…S23-6, S23-8…S23-15 and S23-17…S23-21; the 3.4.0 contract patch ships in the same change
 (`ContractErrorCodeParityTests`) together with the return reader's acceptance of the 3.4.0 line fields (Repo Scope, §23 DL-1
@@ -1649,3 +1942,12 @@ DL-8 covers CR-1…CR-5, CR-7, CR-8 and CR-9 (R11-8 in the existing coordinator,
 is urgent (§26.6). DL-9 covers CR-6 and may land with DL-8 or after it. DL-8 and DL-9 are numbered after r10's DL-5…DL-7 so
 the two revisions do not collide. Not slices of this version: the §26.5 Returns, Claims and Loads revisions, the SHP record code.
 CT-APR-01 note for r11: "only DL-8, DL-9"; evidence levels are proposals.
+
+DL-10 (r13, D-16) covers CA-1…CA-17: the `assignShipmentCarrier` operation, SHIPMENT-BUNDLE 3.10.0 applied in the same change
+(Repo Scope, §28 DL-10 exception), the permission constant and manifest action, the Web Details offcanvas, adapter routes and the
+23 keys in all 7 languages, and the tests with their sabotage — one slice, UI in the same change. It starts only when the §28.8
+gates are met (r13 approved; SHIPMENT-BUNDLE 3.9.0 on the line; the 3.10.0 patch; the Gateway route note; CCC-70 queue). CA-17 is
+E4 evidence on the lane stack after the integration-agent route. DL-10 is independent of DL-5…DL-7 in behaviour **[inference]**, but
+its contract version is cut from 3.9.0, so it follows them on the contract line. If DL-9 has not landed, DL-10 removes the raw-id
+Details rows itself (§26.3 r13 note). Not slices of r13: automatic carrier write from MOD-0185 (OI-R13-4), a carrier-assigned event
+type (OI-R13-5), list-row or create-form assignment. CT-APR-01 note for r13: "only DL-10"; evidence levels are proposals.
