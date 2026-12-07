@@ -23,6 +23,8 @@ namespace Diten.InventoryService.Tests.Warehouse;
 /// <c>wms-bundle-v1.1.0</c> / <c>wms-bundle-v1.2.0.openapi.yaml</c>;</item>
 /// <item>1.3.0 (MOD-0178-FU01 DL-2 customerRef, pack §8.7 / AC-21) is additive over the 1.2.0 fixture, and WAREHOUSE-OUTBOUND 1.1.0 (the same CT
 /// step) is additive over its 1.0.0 fixture <c>warehouse-outbound-v1.0.0.openapi.yaml</c> with exactly the same superset members;</item>
+/// <item>1.4.0 (MOD-0182 DL-3 scan-session gate, MOD-0182 pack r9 §5.1 X-2 / X-14, CCC-33 / CCC-35 / CCC-36) is additive over the 1.3.0 fixture
+/// <c>wms-bundle-v1.3.0.openapi.yaml</c>: three BARCODE_SESSION_* codes BORROWED from MOD-0182 on the two confirmations, descriptions only;</item>
 /// <item>the operations are the routes the warehouse controllers serve, with their permission keys;</item>
 /// <item>JSON null is admitted at exactly the two named §8.23 members (rule 4 exception) and nowhere else in the WMS part.</item>
 /// </list>
@@ -46,6 +48,22 @@ public sealed class WmsBundleContractTests
 
     /// <summary>The 1.2.0 file as frozen (taken at 98a5bb2c9), LF line ends — the 1.3.0 comparison base.</summary>
     private const string FrozenV12Sha256 = "16e8c4836dcd5c57bc45bcf8ccf977f667234818e6042bf87d581fa7c7f1eedb";
+
+    private static string FixtureV13Path
+        => Path.Combine(RepoPaths.ServiceRoot, "tests", "Diten.InventoryService.Tests", "Contract", "Fixtures", "wms-bundle-v1.3.0.openapi.yaml");
+
+    /// <summary>The 1.3.0 file as frozen (commit 2a1ce1c85, taken at the MVP-1 line ee02dfe11), LF line ends — the 1.4.0 comparison base.</summary>
+    private const string FrozenV13Sha256 = "5bec13fbaeb0eff913798ff67c37352be482d63044fd23f0743d52d63381bc50";
+
+    /// <summary>
+    /// The MOD-0182 codes WMS-BUNDLE 1.4.0 BORROWS (CCC-35 a: catalogue group <c>reused-barcode</c>, not <c>WarehouseErrorCodes</c>, never copied).
+    /// <c>BARCODE_SESSION_INVALID</c> is a <c>BarcodeErrorCodes</c> constant since MOD-0182 DL-1; the other two come with the MOD-0182 DL-3 code
+    /// (pack §8.15) — named here until it lands, the test stays green afterwards without an edit (DL-3 may not touch this directory, AC-41).
+    /// </summary>
+    private static readonly string[] BorrowedBarcodeCodes = ["BARCODE_SESSION_REQUIRED", "BARCODE_SESSION_INVALID", "BARCODE_SESSION_CONSUMED"];
+
+    private static readonly string[] BarcodeDl3Pending = ["BARCODE_SESSION_REQUIRED", "BARCODE_SESSION_CONSUMED"];
+    private static readonly string[] GatedConfirmations = ["confirmPutawayTask", "confirmPickTask"];
 
     private static string OutboundFixtureV10Path
         => Path.Combine(RepoPaths.ServiceRoot, "tests", "Diten.InventoryService.Tests", "Contract", "Fixtures", "warehouse-outbound-v1.0.0.openapi.yaml");
@@ -91,12 +109,12 @@ public sealed class WmsBundleContractTests
             .ToLowerInvariant();
 
     [Fact]
-    public void The_contract_is_WMS_BUNDLE_1_3_0_frozen_owned_by_MOD_0178()
+    public void The_contract_is_WMS_BUNDLE_1_4_0_frozen_owned_by_MOD_0178()
     {
         var file = Current;
         var info = file["info"]!;
         Assert.Equal("WMS-BUNDLE", info["title"]!.GetValue<string>());
-        Assert.Equal("1.3.0", info["version"]!.GetValue<string>());
+        Assert.Equal("1.4.0", info["version"]!.GetValue<string>());
         Assert.Equal("warehouse-outbound.openapi.yaml 1.1.0", info["x-superset-of"]!.GetValue<string>());
         Assert.Equal("FROZEN", info["x-status"]!.GetValue<string>());
         Assert.Equal("MOD-0178", info["x-owner"]!.GetValue<string>());
@@ -105,12 +123,14 @@ public sealed class WmsBundleContractTests
         Assert.Equal("3.1.0", file["openapi"]!.GetValue<string>());
         Assert.Equal(WarehouseContract.BasePath, file["servers"]![0]!["url"]!.GetValue<string>());
         var changelog = info["x-changelog"]!.AsArray().Select(v => v!.GetValue<string>()).ToList();
-        Assert.Equal(4, changelog.Count);
+        Assert.Equal(5, changelog.Count);
         Assert.StartsWith("1.0.0 — CT freeze of S1", changelog[0], StringComparison.Ordinal);
         Assert.StartsWith("1.1.0 — additive", changelog[1], StringComparison.Ordinal);
         Assert.StartsWith("1.2.0 — additive", changelog[2], StringComparison.Ordinal);
         Assert.StartsWith("1.3.0 — additive (MOD-0178-FU01 DL-2 customerRef", changelog[3], StringComparison.Ordinal);
+        Assert.StartsWith("1.4.0 — additive (MOD-0182 DL-3 scan-session gate", changelog[4], StringComparison.Ordinal);
         Assert.Contains("1.3.0 (MOD-0178-FU01 DL-2 customerRef", info["description"]!.GetValue<string>(), StringComparison.Ordinal);
+        Assert.Contains("1.4.0 (MOD-0182 DL-3 scan-session gate", info["description"]!.GetValue<string>(), StringComparison.Ordinal);
 
         var outbound = Outbound["info"]!;
         Assert.Equal("WAREHOUSE-OUTBOUND", outbound["title"]!.GetValue<string>());
@@ -147,6 +167,15 @@ public sealed class WmsBundleContractTests
         Assert.Equal(FrozenV12Sha256, Sha256(FixtureV12Path));
         var fixture = Load(FixtureV12Path);
         Assert.Equal("1.2.0", fixture["info"]!["version"]!.GetValue<string>());
+        Assert.Equal("FROZEN", fixture["info"]!["x-status"]!.GetValue<string>());
+    }
+
+    [Fact]
+    public void The_v1_3_fixture_is_the_1_3_0_file_byte_for_byte()
+    {
+        Assert.Equal(FrozenV13Sha256, Sha256(FixtureV13Path));
+        var fixture = Load(FixtureV13Path);
+        Assert.Equal("1.3.0", fixture["info"]!["version"]!.GetValue<string>());
         Assert.Equal("FROZEN", fixture["info"]!["x-status"]!.GetValue<string>());
     }
 
@@ -299,13 +328,13 @@ public sealed class WmsBundleContractTests
     /// 1.3.0 (MOD-0178-FU01 DL-2, pack §4.1a / §8.7, AC-21 / AC-23) is additive over the 1.2.0 fixture under the same rules. Named changes:
     /// info.version, info.x-superset-of (WAREHOUSE-OUTBOUND 1.1.0) and one more x-changelog entry. The new members are there, optional and never
     /// required; a stored customerRef is a lower-case GUID; the three codes are appended to the create / update x-error-codes; the update gains
-    /// 422 and 503; preview gets no customer code (it never calls CRM).
+    /// 422 and 503; preview gets no customer code (it never calls CRM). Since 1.4.0 both sides are the frozen fixtures (1.2.0 → 1.3.0).
     /// </summary>
     [Fact]
     public void The_1_3_0_change_is_additive_over_1_2_0()
     {
         var before = Load(FixtureV12Path);
-        var after = Current;
+        var after = Load(FixtureV13Path);
         var allowed = new Dictionary<string, string>(StringComparer.Ordinal)
         {
             ["$.info.version"] = "1.3.0",
@@ -351,6 +380,78 @@ public sealed class WmsBundleContractTests
             Assert.Equal("#/components/responses/WmsError", update["responses"]![status]!["$ref"]!.GetValue<string>());
         var create = Operation(after, "createOutboundShipment")["x-error-codes"]!.AsArray().Select(v => v!.GetValue<string>()).ToArray();
         Assert.Equal(CustomerCodes, create[^3..]);
+    }
+
+    /// <summary>
+    /// 1.4.0 (MOD-0182 DL-3 scan-session gate, MOD-0182 pack r9 §5.1 X-2 / X-14; CCC-33 / CCC-35 / CCC-36) is additive over the 1.3.0 fixture under
+    /// the same rules. Named changes: info.version and one more x-changelog entry; x-superset-of stays WAREHOUSE-OUTBOUND 1.1.0. The three
+    /// borrowed codes are appended at the END of confirmPutawayTask's and confirmPickTask's x-error-codes (no other operation lists them), the
+    /// catalogue gains the group <c>reused-barcode</c>, and the scanRef members of TaskConfirmation / ConfirmPutawayTaskRequest /
+    /// ConfirmPickTaskRequest carry the <c>scan-session:</c> prefix rule as a description — their member sets do not change (no request member).
+    /// </summary>
+    [Fact]
+    public void The_1_4_0_change_is_additive_over_1_3_0()
+    {
+        var before = Load(FixtureV13Path);
+        var after = Current;
+        var allowed = new Dictionary<string, string>(StringComparer.Ordinal) { ["$.info.version"] = "1.4.0" };
+        var problems = new List<string>();
+        Compare(before, after, "$", allowed, problems);
+        Assert.True(problems.Count == 0, string.Join("\n", problems));
+        Assert.Equal(1, after["info"]!["x-changelog"]!.AsArray().Count - before["info"]!["x-changelog"]!.AsArray().Count);
+        Assert.Equal("warehouse-outbound.openapi.yaml 1.1.0", after["info"]!["x-superset-of"]!.GetValue<string>());
+
+        foreach (var id in GatedConfirmations)
+        {
+            var b = Operation(before, id)["x-error-codes"]!.AsArray().Select(v => v!.GetValue<string>()).ToArray();
+            var a = Operation(after, id)["x-error-codes"]!.AsArray().Select(v => v!.GetValue<string>()).ToArray();
+            Assert.Equal([.. b, .. BorrowedBarcodeCodes], a);
+            Assert.Equal("#/components/responses/WmsError", Operation(after, id)["responses"]!["422"]!["$ref"]!.GetValue<string>());
+        }
+
+        var schemas = after["components"]!["schemas"]!;
+        foreach (var schema in new[] { "TaskConfirmation", "ConfirmPutawayTaskRequest", "ConfirmPickTaskRequest" })
+        {
+            Assert.Equal(before["components"]!["schemas"]![schema]!["properties"]!.AsObject().Select(p => p.Key),
+                schemas[schema]!["properties"]!.AsObject().Select(p => p.Key));
+            Assert.Contains("scan-session:", schemas[schema]!["properties"]!["scanRef"]!["description"]!.GetValue<string>(), StringComparison.Ordinal);
+        }
+
+        Assert.Null(before["components"]!["x-error-codes"]!["reused-barcode"]);
+        Assert.NotNull(after["components"]!["x-error-codes"]!["reused-barcode"]);
+    }
+
+    /// <summary>
+    /// CCC-35 (a): the MOD-0182 codes are BORROWED, not copied — the catalogue group <c>reused-barcode</c> holds exactly the three
+    /// <c>BARCODE_SESSION_*</c> codes, each 422 with source MOD-0182; none is a <c>WarehouseErrorCodes</c> or <c>InventoryErrorCodes</c> constant;
+    /// each is a <c>BarcodeErrorCodes</c> constant or one of the two the MOD-0182 DL-3 code adds; only the two gated confirmations list them.
+    /// </summary>
+    [Fact]
+    public void The_borrowed_barcode_codes_are_MOD_0182_codes_and_are_not_copied()
+    {
+        static string[] Constants(Type type) => type.GetFields(BindingFlags.Public | BindingFlags.Static)
+            .Where(f => f.IsLiteral && f.FieldType == typeof(string)).Select(f => (string)f.GetRawConstantValue()!).ToArray();
+
+        var borrowed = Current["components"]!["x-error-codes"]!["reused-barcode"]!.AsObject();
+        Assert.Equal(BorrowedBarcodeCodes, borrowed.Select(c => c.Key).ToArray());
+        var barcode = Constants(typeof(Diten.InventoryService.Application.Features.Barcode.BarcodeErrorCodes));
+        string[] warehouse = [.. WarehouseErrorCodes.All, .. Constants(typeof(WarehouseErrorCodes))];
+        var inventory = Constants(typeof(Diten.InventoryService.Application.Common.InventoryErrorCodes));
+        foreach (var (code, entry) in borrowed)
+        {
+            Assert.Equal("422", entry!["status"]!.GetValue<string>());
+            Assert.Equal("MOD-0182", entry["source"]!.GetValue<string>());
+            Assert.False(string.IsNullOrWhiteSpace(entry["meaning"]!.GetValue<string>()));
+            Assert.True(barcode.Contains(code) || BarcodeDl3Pending.Contains(code), $"{code} is neither a BarcodeErrorCodes constant nor a named MOD-0182 DL-3 code");
+            Assert.DoesNotContain(code, warehouse);
+            Assert.DoesNotContain(code, inventory);
+        }
+
+        var listing = Current["paths"]!.AsObject()
+            .SelectMany(p => p.Value!.AsObject().Where(o => o.Value is JsonObject { } op && op["operationId"] is not null).Select(o => o.Value!.AsObject()))
+            .Where(op => (op["x-error-codes"]?.AsArray().Select(c => c!.GetValue<string>()) ?? []).Intersect(BorrowedBarcodeCodes).Any())
+            .Select(op => op["operationId"]!.GetValue<string>()).Order(StringComparer.Ordinal).ToArray();
+        Assert.Equal(GatedConfirmations.Order(StringComparer.Ordinal), listing);
     }
 
     /// <summary>

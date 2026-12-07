@@ -20,13 +20,17 @@ namespace Diten.InventoryService.Tests.CycleCounting;
 /// MOD-0181 CT freeze step (the MOD-0178 §19.7 pattern) — the frozen <c>wms-count-bundle.openapi.yaml</c> itself, measured against the production
 /// code (not a copy of it):
 /// <list type="bullet">
-/// <item>the header: WMS-COUNT-BUNDLE 1.3.0 FROZEN, owner MOD-0181 / Diten.InventoryService, source pack r8 + MOD-0181-FU01 r4 + MOD-0181 r9;</item>
+/// <item>the header: WMS-COUNT-BUNDLE 1.4.0 FROZEN, owner MOD-0181 / Diten.InventoryService, source pack r8 + MOD-0181-FU01 r4 + MOD-0181 r9
+/// + MOD-0182 r9;</item>
 /// <item>the 1.0.0 file is kept byte for byte as the fixture <c>Contract/Fixtures/wms-count-bundle-v1.0.0.openapi.yaml</c>, and 1.1.0 is 1.0.0
 /// plus exactly the named DL-5 additions (the MOD-0178 WMS-BUNDLE 1.1.0 pattern);</item>
 /// <item>the 1.1.0 file is kept byte for byte as the fixture <c>Contract/Fixtures/wms-count-bundle-v1.1.0.openapi.yaml</c>, and 1.2.0 is 1.1.0
 /// plus exactly the MOD-0181-FU01 additions (pack r4 §8.5: four optional line display members, two optional list filters);</item>
 /// <item>the 1.2.0 file is kept byte for byte as the fixture <c>Contract/Fixtures/wms-count-bundle-v1.2.0.openapi.yaml</c>, and 1.3.0 is 1.2.0
 /// plus exactly the MOD-0181 r9 addition (pack §18 r9 / 9b, AA-7 / D-26: <c>COUNT_SELF_APPROVAL_FORBIDDEN</c> on <c>rejectCountVariance</c>);</item>
+/// <item>the 1.3.0 file is kept byte for byte as the fixture <c>Contract/Fixtures/wms-count-bundle-v1.3.0.openapi.yaml</c>, and 1.4.0 is 1.3.0
+/// plus exactly the MOD-0182 DL-3 additions (MOD-0182 pack r9 §5.1 X-3 / X-14, CCC-35 / CCC-69: three BARCODE_SESSION_* codes borrowed from
+/// MOD-0182 on the two count entries, the scan-session: prefix rule, recordCycleCountLine's 422 answer);</item>
 /// <item>the operations are exactly the routes the cycle-count controllers serve (DL-5 included), each with the action's <c>[HasPermission]</c>
 /// key, and the writes are the service's <c>RequestOp</c> operationIds;</item>
 /// <item>the error catalogue is exactly <c>CycleCountErrorCodes</c>; every other code an operation lists is an <c>InventoryErrorCodes</c> code;</item>
@@ -76,6 +80,26 @@ public sealed class WmsCountBundleContractTests
     /// </summary>
     private const string R9PackSourceFragment = "; MOD-0181 r9 (sha256 746afb6fa853d9a70bb008ae1eed0ba221e5a5bbb39e16c2c5d43264bfe5ccb1)";
 
+    private static string FixtureV130Path
+        => Path.Combine(TestInfrastructure.RepoPaths.ServiceRoot, "tests", "Diten.InventoryService.Tests", "Contract", "Fixtures", "wms-count-bundle-v1.3.0.openapi.yaml");
+
+    /// <summary>The 1.3.0 file as frozen by the CT step (commit b0e7ea18e), LF line ends — the 1.4.0 comparison base.</summary>
+    private const string FrozenV130Sha256 = "1a5457d583e683d2481a7ba91b1f90a544a25bce762df14f5c192e62c37ec2e8";
+
+    /// <summary>What 1.4.0 adds over 1.3.0 (MOD-0182 DL-3, pack r9 §5.1 X-3 / X-14; CCC-35 / CCC-69) — nothing else may differ.</summary>
+    private const string Mod0182PackSourceFragment = "; MOD-0182 r9 (sha256 6838d3973246347770f424dd7fc3d75b476dc19f0ea5b00a43cc9403eef0d05d)";
+
+    /// <summary>
+    /// The MOD-0182 codes the count contract BORROWS (CCC-35 a: section <c>x-reused-barcode-error-codes</c>, not <c>CycleCountErrorCodes</c>,
+    /// never copied). <c>BARCODE_SESSION_INVALID</c> is a <c>BarcodeErrorCodes</c> constant since MOD-0182 DL-1; the other two are written by
+    /// the MOD-0182 DL-3 code (pack §8.15 DL-3 row) — <see cref="BarcodeDl3Pending"/> names them until it lands; afterwards they are constants
+    /// too and the test stays green without an edit (the DL-3 slice may not touch this directory — MOD-0182 AC-41).
+    /// </summary>
+    internal static readonly string[] BorrowedBarcodeCodes = ["BARCODE_SESSION_REQUIRED", "BARCODE_SESSION_INVALID", "BARCODE_SESSION_CONSUMED"];
+
+    internal static readonly string[] BarcodeDl3Pending = ["BARCODE_SESSION_REQUIRED", "BARCODE_SESSION_CONSUMED"];
+    private static readonly string[] ScanEntryOperations = ["/cycle-counts/{countId}/lines", "/cycle-counts/{countId}/lines/{lineId}/count"];
+
     private static IEnumerable<JsonObject> OperationNodes
         => File["paths"]!.AsObject().SelectMany(p => p.Value!.AsObject().Where(m => m.Value is JsonObject o && o["operationId"] is not null)
             .Select(m => m.Value!.AsObject()));
@@ -93,12 +117,12 @@ public sealed class WmsCountBundleContractTests
     }
 
     [Fact]
-    public void The_contract_is_WMS_COUNT_BUNDLE_1_3_0_frozen_owned_by_MOD_0181()
+    public void The_contract_is_WMS_COUNT_BUNDLE_1_4_0_frozen_owned_by_MOD_0181()
     {
         var info = File["info"]!;
         Assert.Equal("3.1.0", File["openapi"]!.GetValue<string>());
         Assert.Equal("WMS-COUNT-BUNDLE", info["title"]!.GetValue<string>());
-        Assert.Equal("1.3.0", info["version"]!.GetValue<string>());
+        Assert.Equal("1.4.0", info["version"]!.GetValue<string>());
         Assert.Equal("FROZEN", info["x-status"]!.GetValue<string>());
         Assert.Equal("MOD-0181", info["x-owner"]!.GetValue<string>());
         Assert.Equal(ServiceContract.ModuleId, info["x-owner"]!.GetValue<string>());
@@ -107,14 +131,16 @@ public sealed class WmsCountBundleContractTests
         Assert.Equal("docs/analysis/contracts/drafts/wms-count-bundle-v1-proposal.md", info["x-source-proposal"]!.GetValue<string>());
         Assert.Contains(" r8 (sha256 f943ab48c0bcdcab512cc1fd21dd80e0710649b29bb520fb90bae2f840eaa856)", info["x-source-pack"]!.GetValue<string>(), StringComparison.Ordinal);
         Assert.Contains(FuPackSourceFragment, info["x-source-pack"]!.GetValue<string>(), StringComparison.Ordinal);
-        Assert.EndsWith(R9PackSourceFragment, info["x-source-pack"]!.GetValue<string>(), StringComparison.Ordinal);
+        Assert.Contains(R9PackSourceFragment, info["x-source-pack"]!.GetValue<string>(), StringComparison.Ordinal);
+        Assert.EndsWith(Mod0182PackSourceFragment, info["x-source-pack"]!.GetValue<string>(), StringComparison.Ordinal);
         Assert.Equal(CycleCountContract.BasePath, File["servers"]![0]!["url"]!.GetValue<string>());
         var changelog = Strings(info["x-changelog"]);
-        Assert.Equal(4, changelog.Length);
+        Assert.Equal(5, changelog.Length);
         Assert.StartsWith("1.0.0 — CT freeze of DL-1…DL-4", changelog[0], StringComparison.Ordinal);
         Assert.StartsWith("1.1.0 — additive (MOD-0181 DL-5 Evidence Pack", changelog[1], StringComparison.Ordinal);
         Assert.StartsWith("1.2.0 — additive (MOD-0181-FU01 r4 line display codes and assignee filter", changelog[2], StringComparison.Ordinal);
         Assert.StartsWith("1.3.0 — additive (MOD-0181 r9 four eyes on reject", changelog[3], StringComparison.Ordinal);
+        Assert.StartsWith("1.4.0 — additive (MOD-0182 DL-3 scan-session gate on the count entries", changelog[4], StringComparison.Ordinal);
         Assert.Null(info["x-not-in-this-version"]);
     }
 
@@ -148,6 +174,17 @@ public sealed class WmsCountBundleContractTests
             Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(System.Text.Encoding.UTF8.GetBytes(lf))).ToLowerInvariant());
         var fixture = Load(FixtureV120Path);
         Assert.Equal("1.2.0", fixture["info"]!["version"]!.GetValue<string>());
+        Assert.Equal("FROZEN", fixture["info"]!["x-status"]!.GetValue<string>());
+    }
+
+    [Fact]
+    public void The_v1_3_0_fixture_is_the_frozen_1_3_0_file_byte_for_byte()
+    {
+        var lf = System.IO.File.ReadAllText(FixtureV130Path).Replace("\r\n", "\n");
+        Assert.Equal(FrozenV130Sha256,
+            Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(System.Text.Encoding.UTF8.GetBytes(lf))).ToLowerInvariant());
+        var fixture = Load(FixtureV130Path);
+        Assert.Equal("1.3.0", fixture["info"]!["version"]!.GetValue<string>());
         Assert.Equal("FROZEN", fixture["info"]!["x-status"]!.GetValue<string>());
     }
 
@@ -264,13 +301,14 @@ public sealed class WmsCountBundleContractTests
     /// (the r8 and FU01 parts stay) and <c>COUNT_SELF_APPROVAL_FORBIDDEN</c> appended at the END of <c>rejectCountVariance</c>'s
     /// <c>x-error-codes</c>. Nothing else: the catalogue entry (status 403, meaning), the operation summary, its responses and
     /// <c>x-implemented-by-slice</c> are unchanged. Scope guard (AA-7): <c>requestCountRecount</c> and
-    /// <c>resolveCountAdjustmentIntegrity</c> do not list the code; <c>approveCountVariance</c>'s list is unchanged.
+    /// <c>resolveCountAdjustmentIntegrity</c> do not list the code; <c>approveCountVariance</c>'s list is unchanged. Since 1.4.0 both sides are
+    /// the frozen fixtures (1.2.0 → 1.3.0; the historical evidence is kept).
     /// </summary>
     [Fact]
     public void The_1_3_0_change_is_additive_only_the_r9_four_eyes_on_reject()
     {
         var before = Load(FixtureV120Path);
-        var after = (JsonObject)File.DeepClone();
+        var after = Load(FixtureV130Path);
         var (bi, ai) = (before["info"]!.AsObject(), after["info"]!.AsObject());
         Assert.Equal(("1.2.0", "1.3.0"), (bi["version"]!.GetValue<string>(), ai["version"]!.GetValue<string>()));
         Assert.StartsWith(bi["description"]!.GetValue<string>() + "\n1.3.0 (CT single-writer step, additive over 1.2.0", ai["description"]!.GetValue<string>(),
@@ -299,6 +337,99 @@ public sealed class WmsCountBundleContractTests
         Assert.DoesNotContain(code, Strings(Op(after, "/count-variances/{lineId}/resolve-integrity")["x-error-codes"]));
 
         Assert.True(JsonNode.DeepEquals(before, after), "wms-count-bundle.openapi.yaml 1.3.0 changes more of 1.2.0 than the declared MOD-0181 r9 addition.");
+    }
+
+    /// <summary>
+    /// 1.4.0 is ADDITIVE over the frozen 1.3.0 fixture (K16; MOD-0182 pack r9 §5.1 X-3 / X-14, owner decisions CCC-34 / CCC-35 / CCC-69): the
+    /// version, one appended changelog line, one paragraph appended to the description (1.3.0's text is its prefix), the MOD-0182 r9 fragment
+    /// appended to <c>x-source-pack</c>, the three borrowed codes appended at the END of <c>recordCycleCountLine</c>'s and
+    /// <c>addCycleCountLine</c>'s <c>x-error-codes</c>, the 422 answer of <c>recordCycleCountLine</c> (CountError), the section
+    /// <c>components.x-reused-barcode-error-codes</c> and a <c>description</c> carrying the <c>scan-session:</c> prefix rule on the three
+    /// <c>scanRef</c> members (the line's keeps its "opaque (Q-12 = A)" start). No request member, constraint, COUNT_* code, enum or event changes.
+    /// </summary>
+    [Fact]
+    public void The_1_4_0_change_is_additive_only_the_MOD_0182_DL3_scan_session_gate()
+    {
+        var before = Load(FixtureV130Path);
+        var after = (JsonObject)File.DeepClone();
+        var (bi, ai) = (before["info"]!.AsObject(), after["info"]!.AsObject());
+        Assert.Equal(("1.3.0", "1.4.0"), (bi["version"]!.GetValue<string>(), ai["version"]!.GetValue<string>()));
+        Assert.StartsWith(bi["description"]!.GetValue<string>() + "\n1.4.0 (CT single-writer step, additive over 1.3.0", ai["description"]!.GetValue<string>(),
+            StringComparison.Ordinal);
+        Assert.Equal(Strings(bi["x-changelog"]), Strings(ai["x-changelog"]).SkipLast(1));
+        Assert.Equal(bi["x-source-pack"]!.GetValue<string>() + Mod0182PackSourceFragment, ai["x-source-pack"]!.GetValue<string>());
+        foreach (var info in new[] { bi, ai })
+        {
+            info.Remove("version");
+            info.Remove("description");
+            info.Remove("x-changelog");
+            info.Remove("x-source-pack");
+        }
+
+        // the two entries: the three codes appended at the end; recordCycleCountLine gains the 422 answer
+        foreach (var path in ScanEntryOperations)
+        {
+            var b = before["paths"]![path]!["post"]!.AsObject();
+            var a = after["paths"]![path]!["post"]!.AsObject();
+            var (bc, ac) = (Strings(b["x-error-codes"]), Strings(a["x-error-codes"]));
+            Assert.Empty(bc.Intersect(BorrowedBarcodeCodes));
+            Assert.Equal([.. bc, .. BorrowedBarcodeCodes], ac);
+            a["x-error-codes"] = JsonNode.Parse(System.Text.Json.JsonSerializer.Serialize(bc));
+            Assert.Equal("#/components/responses/CountError", a["responses"]!["422"]!["$ref"]!.GetValue<string>());
+            if (b["responses"]!["422"] is null) a["responses"]!.AsObject().Remove("422");
+        }
+
+        Assert.Null(before["paths"]!["/cycle-counts/{countId}/lines/{lineId}/count"]!["post"]!["responses"]!["422"]);
+
+        // the three scanRef members: only a description with the prefix rule (no constraint changes)
+        foreach (var schema in new[] { "CycleCountLine", "RecordCycleCountLineRequest", "AddCycleCountLineRequest" })
+        {
+            var b = before["components"]!["schemas"]![schema]!["properties"]!["scanRef"]!.AsObject();
+            var a = after["components"]!["schemas"]![schema]!["properties"]!["scanRef"]!.AsObject();
+            var text = a["description"]!.GetValue<string>();
+            Assert.Contains("scan-session:", text, StringComparison.Ordinal);
+            if (b["description"] is { } old)
+            {
+                Assert.StartsWith(old.GetValue<string>(), text, StringComparison.Ordinal);
+                a["description"] = old.GetValue<string>();
+            }
+            else a.Remove("description");
+        }
+
+        // the borrowed section (CCC-35 a)
+        Assert.Null(before["components"]!["x-reused-barcode-error-codes"]);
+        Assert.NotNull(after["components"]!["x-reused-barcode-error-codes"]);
+        after["components"]!.AsObject().Remove("x-reused-barcode-error-codes");
+
+        Assert.True(JsonNode.DeepEquals(before, after), "wms-count-bundle.openapi.yaml 1.4.0 changes more of 1.3.0 than the declared MOD-0182 DL-3 additions.");
+    }
+
+    /// <summary>
+    /// CCC-35 (a): the MOD-0182 codes are BORROWED, not copied — the section <c>x-reused-barcode-error-codes</c> holds exactly the three
+    /// <c>BARCODE_SESSION_*</c> codes, each 422 with source MOD-0182; none is a <c>CycleCountErrorCodes</c> or <c>InventoryErrorCodes</c> constant
+    /// (no second definition); each is a <c>BarcodeErrorCodes</c> constant or one of the two the MOD-0182 DL-3 code adds; only the two count
+    /// entries list them.
+    /// </summary>
+    [Fact]
+    public void The_borrowed_barcode_codes_are_MOD_0182_codes_and_are_not_copied()
+    {
+        var borrowed = File["components"]!["x-reused-barcode-error-codes"]!.AsObject();
+        Assert.Equal(BorrowedBarcodeCodes, borrowed.Select(c => c.Key).ToArray());
+        var barcode = StringConstants(typeof(Diten.InventoryService.Application.Features.Barcode.BarcodeErrorCodes));
+        foreach (var (code, entry) in borrowed)
+        {
+            Assert.Equal("422", entry!["status"]!.GetValue<string>());
+            Assert.Equal("MOD-0182", entry["source"]!.GetValue<string>());
+            Assert.False(string.IsNullOrWhiteSpace(entry["meaning"]!.GetValue<string>()));
+            Assert.True(barcode.Contains(code) || BarcodeDl3Pending.Contains(code), $"{code} is neither a BarcodeErrorCodes constant nor a named MOD-0182 DL-3 code");
+            Assert.DoesNotContain(code, StringConstants(typeof(CycleCountErrorCodes)));
+            Assert.DoesNotContain(code, StringConstants(typeof(InventoryErrorCodes)));
+        }
+
+        Assert.Contains(Diten.InventoryService.Application.Features.Barcode.BarcodeErrorCodes.SessionInvalid, BorrowedBarcodeCodes);
+        var listing = OperationNodes.Where(o => Strings(o["x-error-codes"]).Intersect(BorrowedBarcodeCodes).Any())
+            .Select(o => o["operationId"]!.GetValue<string>()).Order(StringComparer.Ordinal).ToArray();
+        Assert.Equal(["addCycleCountLine", "recordCycleCountLine"], listing);
     }
 
     /// <summary>
@@ -390,7 +521,7 @@ public sealed class WmsCountBundleContractTests
 
     /// <summary>
     /// The contract's own error catalogue is exactly <c>CycleCountErrorCodes</c>; every code an operation lists is a catalogue code or a named
-    /// reused <c>InventoryErrorCodes</c> code; every catalogue code is written by at least one operation.
+    /// reused <c>InventoryErrorCodes</c> code or (1.4.0) a code borrowed from MOD-0182; every catalogue code is written by at least one operation.
     /// </summary>
     [Fact]
     public void The_error_catalogue_is_exactly_CycleCountErrorCodes()
@@ -404,7 +535,12 @@ public sealed class WmsCountBundleContractTests
         Assert.Empty(reused.Intersect(catalogue));
 
         var listed = OperationNodes.SelectMany(o => Strings(o["x-error-codes"])).ToHashSet(StringComparer.Ordinal);
-        Assert.All(listed, code => Assert.True(catalogue.Contains(code) || reused.Contains(code), $"{code} is listed by an operation but is neither catalogued nor reused"));
+        // 1.4.0 (CCC-35 a): a code may also be one BORROWED from MOD-0182 (x-reused-barcode-error-codes) — never a catalogue or reused code
+        var borrowed = File["components"]!["x-reused-barcode-error-codes"]?.AsObject().Select(c => c.Key).ToArray() ?? [];
+        Assert.Empty(borrowed.Intersect(catalogue));
+        Assert.Empty(borrowed.Intersect(reused));
+        Assert.All(listed, code => Assert.True(catalogue.Contains(code) || reused.Contains(code) || borrowed.Contains(code),
+            $"{code} is listed by an operation but is neither catalogued, reused nor borrowed"));
         Assert.All(catalogue, code => Assert.Contains(code, listed));
         // 500 is a catalogue status for exactly one code: the stored evidence file does not hash to its record (DL-5, never served)
         Assert.All(File["components"]!["x-error-codes"]!.AsObject(), c => Assert.Matches(
