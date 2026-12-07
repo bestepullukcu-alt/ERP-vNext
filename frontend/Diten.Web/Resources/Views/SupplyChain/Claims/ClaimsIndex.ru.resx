@@ -11,7 +11,14 @@
   <data name="ClaimNumber" xml:space="preserve"><value>Номер претензии</value></data>
   <data name="ClaimId" xml:space="preserve"><value>Идентификатор претензии</value></data>
   <data name="ShipmentId" xml:space="preserve"><value>Идентификатор отгрузки</value></data>
-  <data name="ShipmentIdHelp" xml:space="preserve"><value>Введите UUID отгрузки.</value></data>
+  <data name="ShipmentSelect" xml:space="preserve"><value>Найдите и выберите отгрузку</value></data>
+  <data name="ShipmentPickerHelp" xml:space="preserve"><value>Ищите по номеру отгрузки или исходному документу.</value></data>
+  <data name="PickerSearching" xml:space="preserve"><value>Поиск…</value></data>
+  <data name="PickerNoResults" xml:space="preserve"><value>Подходящих отгрузок нет.</value></data>
+  <data name="PickerUnavailable" xml:space="preserve"><value>Не удалось загрузить список.</value></data>
+  <data name="OldRecord" xml:space="preserve"><value>Старая запись</value></data>
+  <data name="NameNotFound" xml:space="preserve"><value>Не найдено</value></data>
+  <data name="NameUnavailable" xml:space="preserve"><value>Название недоступно</value></data>
   <data name="ClaimedAmount" xml:space="preserve"><value>Заявленная сумма</value></data>
   <data name="CurrencyLabel" xml:space="preserve"><value>Валюта</value></data>
   <data name="ClaimSummary" xml:space="preserve"><value>Сводка по претензии</value></data>
@@ -40,8 +47,6 @@
   <data name="ShipmentStatusClosed" xml:space="preserve"><value>Закрыта</value></data>
   <data name="ShipmentStatusCancelled" xml:space="preserve"><value>Отменена</value></data>
   <data name="FormTitleCreate" xml:space="preserve"><value>Новая претензия</value></data>
-  <data name="Resolve" xml:space="preserve"><value>Найти</value></data>
-  <data name="ResolveFirst" xml:space="preserve"><value>Найдите отгрузку перед созданием претензии.</value></data>
   <data name="ShipmentNumber" xml:space="preserve"><value>Номер отгрузки</value></data>
   <data name="ShipmentStatus" xml:space="preserve"><value>Статус отгрузки</value></data>
   <data name="EligibilityNote" xml:space="preserve"><value>Претензию можно создать для отгрузок в статусе «Отправлена», «В пути», «Доставлена», «Исключение» или «Закрыта».</value></data>
@@ -55,7 +60,7 @@
   <data name="EvidenceReference" xml:space="preserve"><value>Ссылка на доказательство</value></data>
   <data name="AddEvidenceReference" xml:space="preserve"><value>Добавить ссылку</value></data>
   <data name="RemoveEvidenceReference" xml:space="preserve"><value>Удалить ссылку</value></data>
-  <data name="EvidenceHelp" xml:space="preserve"><value>Необязательно. Ссылки отправляются в показанном порядке.</value></data>
+  <data name="EvidenceHelp" xml:space="preserve"><value>Необязательно. Укажите ссылку, например № акта о повреждении, № CMR / накладной, имя файла фотографии. Ссылки отправляются в показанном порядке.</value></data>
   <data name="CreateClaim" xml:space="preserve"><value>Создать претензию</value></data>
   <data name="ClaimCreated" xml:space="preserve"><value>Претензия создана.</value></data>
   <data name="ClaimCreateReplayed" xml:space="preserve"><value>Эта претензия уже создана тем же запросом и показана как выполненная.</value></data>

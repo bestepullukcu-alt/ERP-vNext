@@ -11,7 +11,14 @@
   <data name="ClaimNumber" xml:space="preserve"><value>Número de reclamación</value></data>
   <data name="ClaimId" xml:space="preserve"><value>ID de reclamación</value></data>
   <data name="ShipmentId" xml:space="preserve"><value>ID de envío</value></data>
-  <data name="ShipmentIdHelp" xml:space="preserve"><value>Introduzca el UUID del envío.</value></data>
+  <data name="ShipmentSelect" xml:space="preserve"><value>Buscar y seleccionar un envío</value></data>
+  <data name="ShipmentPickerHelp" xml:space="preserve"><value>Busque por número de envío o documento de origen.</value></data>
+  <data name="PickerSearching" xml:space="preserve"><value>Buscando…</value></data>
+  <data name="PickerNoResults" xml:space="preserve"><value>Ningún envío coincide.</value></data>
+  <data name="PickerUnavailable" xml:space="preserve"><value>No se pudo cargar la lista.</value></data>
+  <data name="OldRecord" xml:space="preserve"><value>Registro antiguo</value></data>
+  <data name="NameNotFound" xml:space="preserve"><value>No encontrado</value></data>
+  <data name="NameUnavailable" xml:space="preserve"><value>Nombre no disponible</value></data>
   <data name="ClaimedAmount" xml:space="preserve"><value>Importe reclamado</value></data>
   <data name="CurrencyLabel" xml:space="preserve"><value>Moneda</value></data>
   <data name="ClaimSummary" xml:space="preserve"><value>Resumen de la reclamación</value></data>
@@ -40,8 +47,6 @@
   <data name="ShipmentStatusClosed" xml:space="preserve"><value>Cerrado</value></data>
   <data name="ShipmentStatusCancelled" xml:space="preserve"><value>Cancelado</value></data>
   <data name="FormTitleCreate" xml:space="preserve"><value>Nueva reclamación</value></data>
-  <data name="Resolve" xml:space="preserve"><value>Consultar</value></data>
-  <data name="ResolveFirst" xml:space="preserve"><value>Consulte el envío antes de crear la reclamación.</value></data>
   <data name="ShipmentNumber" xml:space="preserve"><value>Número de envío</value></data>
   <data name="ShipmentStatus" xml:space="preserve"><value>Estado del envío</value></data>
   <data name="EligibilityNote" xml:space="preserve"><value>Se puede crear una reclamación para envíos en estado Despachado, En tránsito, Entregado, Incidencia o Cerrado.</value></data>
@@ -55,7 +60,7 @@
   <data name="EvidenceReference" xml:space="preserve"><value>Referencia de evidencia</value></data>
   <data name="AddEvidenceReference" xml:space="preserve"><value>Añadir referencia</value></data>
   <data name="RemoveEvidenceReference" xml:space="preserve"><value>Quitar referencia</value></data>
-  <data name="EvidenceHelp" xml:space="preserve"><value>Opcional. Las referencias se envían en el orden mostrado.</value></data>
+  <data name="EvidenceHelp" xml:space="preserve"><value>Opcional. Escriba una referencia, p. ej. n.º de acta de daños, n.º de CMR / albarán, nombre del archivo de foto. Las referencias se envían en el orden mostrado.</value></data>
   <data name="CreateClaim" xml:space="preserve"><value>Crear reclamación</value></data>
   <data name="ClaimCreated" xml:space="preserve"><value>Reclamación creada.</value></data>
   <data name="ClaimCreateReplayed" xml:space="preserve"><value>Esta reclamación ya se creó con la misma solicitud; se muestra como completada.</value></data>

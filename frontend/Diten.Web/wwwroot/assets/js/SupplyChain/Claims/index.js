@@ -113,7 +113,8 @@ const ClaimsList = (function () {
     let createIntent = null;           // { key, blocked, blockedFailure } — minted when the form opens
     let createPending = false;
     let resolveSequence = 0;
-    let resolvedShipment = null;       // { shipmentId (exact typed text), shipmentNumber, status, carrierId }
+    let resolvedShipment = null;       // { shipmentId (the picked option value), shipmentNumber, status, carrierId }
+    let appliedShipmentText = '';      // the filter picker's chosen row text, shown again when the filter is restored
 
     // Transition intent and state.
     let transitionContext = null;      // { claimId, shipmentId, claimNumber, fromStatus }
@@ -184,14 +185,19 @@ const ClaimsList = (function () {
 
     // Q122-D5 (CU-25): Save is disabled while a create request is pending, so the focused button drops focus to BODY and
     // Escape (bound on the offcanvas element) does nothing after a rejected submit. While the surface is still open and not
-    // hiding, bring focus back inside it: the first invalid field, else Save once it is enabled again, else Shipment ID.
+    // hiding, bring focus back inside it: the first invalid field, else Save once it is enabled again, else the shipment
+    // picker (WP-0187-PICK-01: its visible Select2 box; the select itself is hidden behind it).
+    const shipmentFocusTarget = () => {
+        const select = document.getElementById('claimShipmentId');
+        return select?.nextElementSibling?.querySelector?.('.select2-selection') || select;
+    };
     const restoreCreateFocus = () => {
         const surface = document.getElementById('offcanvasCreateEdit');
         if (!surface || !surface.classList.contains('show') || surface.classList.contains('hiding')) return;
         if (surface.contains(document.activeElement)) return;
         const invalid = surface.querySelector('[aria-invalid="true"]:not([disabled]), .is-invalid:not([disabled])');
         const save = document.getElementById('btnSaveClaim');
-        const target = invalid || (save && !save.disabled ? save : document.getElementById('claimShipmentId'));
+        const target = invalid || (save && !save.disabled ? save : shipmentFocusTarget());
         target?.focus({ preventScroll: true });
     };
 
@@ -293,6 +299,68 @@ const ClaimsList = (function () {
             element.appendChild(option);
         });
     };
+    // ─── WP-0187-PICK-01 shipment pickers (Select2 through this module's api/eligible-shipments; no GUID as text) ───
+    // Same shape as the MOD-0186 Returns picker. A row shows number · customer · status · date; the search matches the
+    // shipment number or source document only. The create picker searches in the panel's company (formScope), the filter
+    // picker in the page's applied company (legalEntityScope) with any=true.
+    const customerText = (cell) => {
+        switch (cell?.state) {
+            case 'resolved': return [cell.code, cell.name].filter((x) => isText(x) && x.trim()).join(' · ') || t('NameUnavailable');
+            case 'oldRecord': return t('OldRecord');
+            case 'notFound': return t('NameNotFound');
+            default: return t('NameUnavailable');
+        }
+    };
+    const getJson = async (url) => {
+        const response = await fetch(url, { credentials: 'same-origin', headers: traceHeaders() });
+        if (response.status === 401) { handleUnauthorized(); throw new Error('unauthorized'); }
+        if (!response.ok) throw new Error(`picker ${response.status}`);
+        return response.json();
+    };
+    // Select2 drops the answer of a superseded search, so a stale response never fills a changed field.
+    const picker = (element, url, rows) => {
+        if (!element || !window.jQuery?.fn?.select2) return;
+        const $el = window.jQuery(element);
+        if ($el.hasClass('select2-hidden-accessible')) $el.select2('destroy');
+        $el.select2({
+            width: '100%', placeholder: element.dataset.placeholder || '', allowClear: true,
+            dropdownParent: window.jQuery(element.closest('.offcanvas') || document.body),
+            language: { searching: () => t('PickerSearching'), noResults: () => t('PickerNoResults'), errorLoading: () => t('PickerUnavailable') },
+            ajax: {
+                delay: 250,
+                transport: (params, success, failure) => {
+                    const target = url(params.data || {});
+                    if (!target) { success({ items: [] }); return { abort() { } }; }
+                    let cancelled = false;
+                    getJson(target).then((data) => { if (!cancelled) success(data); }).catch(() => { if (!cancelled) failure(); });
+                    return { abort() { cancelled = true; } };
+                },
+                processResults: (data) => ({ results: rows(data), pagination: { more: Boolean(data?.hasMore) } })
+            }
+        });
+    };
+    const setOption = (element, id, text) => {
+        if (!element) return;
+        element.replaceChildren();
+        element.value = '';
+        if (isText(id) && id) {
+            const option = document.createElement('option');
+            option.value = id; option.textContent = text || t('ShipmentId'); option.selected = true;
+            element.replaceChildren(option);
+        }
+        if (window.jQuery) window.jQuery(element).trigger('change');
+        else element.dispatchEvent(new Event('change'));
+    };
+    const shipmentRows = (data) => (Array.isArray(data?.items) ? data.items : []).filter((row) => isText(row?.id) && UUID_PATTERN.test(row.id))
+        .map((row) => {
+            const when = isText(row.date) && row.date ? new Date(row.date).toLocaleDateString(document.documentElement.lang || undefined) : '';
+            const customer = row.customer === null || row.customer === undefined ? '' : customerText(row.customer);
+            const status = isText(row.status) && SHIPMENT_STATUS_KEY[row.status] ? t(SHIPMENT_STATUS_KEY[row.status]) : '';
+            return { id: row.id, text: [(isText(row.number) && row.number) || t('NotProvided'), customer, status, when].filter(Boolean).join(' · ') };
+        });
+    const shipmentPicker = (element, any) => picker(element, (p) => withScope(`${endpoint}/eligible-shipments?page=${p.page || 1}${any ? '&any=true' : ''}${p.term ? `&search=${encodeURIComponent(p.term)}` : ''}`,
+        any ? legalEntityScope : formScope()), shipmentRows);
+
     const loadLegalEntities = async () => {
         try {
             const response = await fetch('/SupplyChain/api/legal-entities',
@@ -511,6 +579,7 @@ const ClaimsList = (function () {
         // fill time, because Apply moves the scope without a reload. A scope the list does not hold keeps the reset.
         const company = document.getElementById('formLegalEntity');
         if (company && legalEntities.some((item) => item.id === legalEntityScope)) company.value = legalEntityScope;
+        setOption(document.getElementById('claimShipmentId'), '', ''); // the picker then searches in that company
         const list = evidenceList();
         if (list) list.replaceChildren();
         hideAlert('formClaimAlert');
@@ -527,6 +596,7 @@ const ClaimsList = (function () {
         hideAlert('formClaimAlert');
         clearResolvedShipment();
         const requested = input.value;
+        if (!requested) return; // a cleared picker: no warning, nothing resolved, Save stays disabled
         if (!UUID_PATTERN.test(requested)) {
             // The adapter route needs a UUID segment; nothing else is checked here.
             showAlert('formClaimAlert', { status: 400, code: 'INVALID_REQUEST', reference: '' });
@@ -539,7 +609,7 @@ const ClaimsList = (function () {
             // the company the claim will be created in.
             const response = await fetch(withScope(`${endpoint}/shipments/${encodeURIComponent(requested)}`, formScope()),
                 { credentials: 'same-origin', headers: traceHeaders() });
-            if (!isCurrent()) return; // late response for a previous UUID never populates
+            if (!isCurrent()) return; // late response for a previous choice never populates
             if (!response.ok) {
                 const failure = await readFailure(response);
                 if (!isCurrent()) return;
@@ -601,10 +671,7 @@ const ClaimsList = (function () {
     const submitCreate = async () => {
         if (createPending) { window.showToast?.(t('RequestPending'), 'warning'); return; }
         const input = document.getElementById('claimShipmentId');
-        if (!resolvedShipment || !input || resolvedShipment.shipmentId !== input.value) {
-            showAlert('formClaimAlert', t('ResolveFirst'));
-            return;
-        }
+        if (!resolvedShipment || !input || resolvedShipment.shipmentId !== input.value) return; // Save is disabled until a pick resolves
         if (!ELIGIBLE_SHIPMENT_STATUSES.has(resolvedShipment.status)) return;
         hideAlert('formClaimAlert');
         const bodyText = buildCreateBody();
@@ -840,14 +907,18 @@ const ClaimsList = (function () {
             status.value = appliedFilters.status;
             if (window.jQuery) window.jQuery(status).trigger('change');
         }
-        if (shipment) shipment.value = appliedFilters.shipmentId;
+        if (shipment && shipment.value !== appliedFilters.shipmentId) {
+            setOption(shipment, appliedFilters.shipmentId, appliedFilters.shipmentId ? appliedShipmentText : '');
+        }
     };
 
     const applyFilters = () => {
         appliedFilters = {
             status: document.getElementById('filterStatus')?.value || '',
-            shipmentId: document.getElementById('filterShipmentId')?.value ?? '' // as typed; backend validates
+            shipmentId: document.getElementById('filterShipmentId')?.value ?? '' // chosen in the picker; backend validates
         };
+        const chosen = document.getElementById('filterShipmentId')?.selectedOptions?.[0];
+        appliedShipmentText = appliedFilters.shipmentId && chosen ? chosen.textContent : '';
         legalEntityScope = String(document.getElementById('filterLegalEntity')?.value || legalEntityScope);
         if (dt) window.DtDefaults?.updateVisualState?.(dt, getAppliedFilterCount());
         reloadList();
@@ -1133,11 +1204,27 @@ const ClaimsList = (function () {
             }
         });
 
-        document.getElementById('btnResolveShipment')?.addEventListener('click', () => { void resolveShipment(); });
-        document.getElementById('claimShipmentId')?.addEventListener('input', () => {
-            if (resolvedShipment || !document.getElementById('claimShipmentResolved')?.classList.contains('d-none')) clearResolvedShipment();
-            else resolveSequence += 1;
-        });
+        // WP-0187-PICK-01: choosing a shipment in the picker runs the resolve with its stale-response guard (CU-13).
+        const shipmentSelect = document.getElementById('claimShipmentId');
+        const filterShipment = document.getElementById('filterShipmentId');
+        shipmentPicker(shipmentSelect, false);
+        shipmentPicker(filterShipment, true);
+        const onShipmentChange = () => { clearResolvedShipment(); void resolveShipment(); };
+        if (window.jQuery && shipmentSelect) window.jQuery(shipmentSelect).on('change', onShipmentChange);
+        else shipmentSelect?.addEventListener('change', onShipmentChange);
+        // A pick belongs to one company: changing the panel's company clears the create pick, changing the filter's
+        // company clears the filter pick.
+        const onFormCompany = () => { if (shipmentSelect?.value) setOption(shipmentSelect, '', ''); };
+        const onFilterCompany = () => { if (filterShipment?.value) setOption(filterShipment, '', ''); };
+        const formCompany = document.getElementById('formLegalEntity');
+        const filterCompany = document.getElementById('filterLegalEntity');
+        if (window.jQuery) {
+            if (formCompany) window.jQuery(formCompany).on('change', onFormCompany);
+            if (filterCompany) window.jQuery(filterCompany).on('change', onFilterCompany);
+        } else {
+            formCompany?.addEventListener('change', onFormCompany);
+            filterCompany?.addEventListener('change', onFilterCompany);
+        }
         document.getElementById('btnAddEvidence')?.addEventListener('click', addEvidenceRow);
         evidenceList()?.addEventListener('click', (event) => {
             const remove = event.target.closest('.js-remove-evidence');

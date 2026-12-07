@@ -89,6 +89,11 @@ public sealed class ClaimIndexBehaviorTests
         var resolve = Slice(_script, "const resolveShipment", "const closeCreateAsForbidden");
         Assert.Contains("const isCurrent = () => sequence === resolveSequence && input.value === requested;", resolve);
         Assert.True(Regex.Matches(resolve, @"if \(!isCurrent\(\)\) return;").Count >= 3);
+        // WP-0187-PICK-01: the resolve runs on a pick (no Look Up button, no typed UUID); a cleared pick resolves nothing.
+        Assert.Contains("const onShipmentChange = () => { clearResolvedShipment(); void resolveShipment(); };", _script);
+        Assert.Contains("if (!requested) return;", resolve);
+        Assert.DoesNotContain("btnResolveShipment", _script);
+        Assert.DoesNotContain("ResolveFirst", _script);
     }
 
     [Fact]
@@ -217,7 +222,10 @@ public sealed class ClaimIndexBehaviorTests
         Assert.Contains("surface.classList.contains('hiding')", restore);
         Assert.Contains("if (surface.contains(document.activeElement)) return;", restore);
         Assert.Contains("surface.querySelector('[aria-invalid=\"true\"]:not([disabled]), .is-invalid:not([disabled])')", restore);
-        Assert.Contains("invalid || (save && !save.disabled ? save : document.getElementById('claimShipmentId'))", restore);
+        // WP-0187-PICK-01: the shipment field is a Select2 picker, so the fallback is its visible box (else the select).
+        Assert.Contains("invalid || (save && !save.disabled ? save : shipmentFocusTarget())", restore);
+        Assert.Contains("return select?.nextElementSibling?.querySelector?.('.select2-selection') || select;",
+            Slice(_script, "const shipmentFocusTarget", "const restoreCreateFocus"));
         Assert.Contains("target?.focus({ preventScroll: true });", restore);
 
         // Focus is restored only after Save has been re-enabled in the create finally block.

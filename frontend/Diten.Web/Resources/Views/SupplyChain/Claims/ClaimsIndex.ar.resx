@@ -11,7 +11,14 @@
   <data name="ClaimNumber" xml:space="preserve"><value>رقم المطالبة</value></data>
   <data name="ClaimId" xml:space="preserve"><value>معرّف المطالبة</value></data>
   <data name="ShipmentId" xml:space="preserve"><value>معرّف الشحنة</value></data>
-  <data name="ShipmentIdHelp" xml:space="preserve"><value>أدخل معرّف UUID الخاص بالشحنة.</value></data>
+  <data name="ShipmentSelect" xml:space="preserve"><value>ابحث عن شحنة واخترها</value></data>
+  <data name="ShipmentPickerHelp" xml:space="preserve"><value>ابحث برقم الشحنة أو المستند المصدر.</value></data>
+  <data name="PickerSearching" xml:space="preserve"><value>جارٍ البحث…</value></data>
+  <data name="PickerNoResults" xml:space="preserve"><value>لا توجد شحنة مطابقة.</value></data>
+  <data name="PickerUnavailable" xml:space="preserve"><value>تعذر تحميل القائمة.</value></data>
+  <data name="OldRecord" xml:space="preserve"><value>سجل قديم</value></data>
+  <data name="NameNotFound" xml:space="preserve"><value>غير موجود</value></data>
+  <data name="NameUnavailable" xml:space="preserve"><value>الاسم غير متاح</value></data>
   <data name="ClaimedAmount" xml:space="preserve"><value>المبلغ المطالب به</value></data>
   <data name="CurrencyLabel" xml:space="preserve"><value>العملة</value></data>
   <data name="ClaimSummary" xml:space="preserve"><value>ملخص المطالبة</value></data>
@@ -40,8 +47,6 @@
   <data name="ShipmentStatusClosed" xml:space="preserve"><value>مغلقة</value></data>
   <data name="ShipmentStatusCancelled" xml:space="preserve"><value>ملغاة</value></data>
   <data name="FormTitleCreate" xml:space="preserve"><value>مطالبة جديدة</value></data>
-  <data name="Resolve" xml:space="preserve"><value>استعلام</value></data>
-  <data name="ResolveFirst" xml:space="preserve"><value>استعلم عن الشحنة قبل إنشاء المطالبة.</value></data>
   <data name="ShipmentNumber" xml:space="preserve"><value>رقم الشحنة</value></data>
   <data name="ShipmentStatus" xml:space="preserve"><value>حالة الشحنة</value></data>
   <data name="EligibilityNote" xml:space="preserve"><value>يمكن إنشاء مطالبة للشحنات التي حالتها: مُرسلة أو قيد النقل أو تم التسليم أو استثناء أو مغلقة.</value></data>
@@ -55,7 +60,7 @@
   <data name="EvidenceReference" xml:space="preserve"><value>مرجع دليل</value></data>
   <data name="AddEvidenceReference" xml:space="preserve"><value>إضافة مرجع</value></data>
   <data name="RemoveEvidenceReference" xml:space="preserve"><value>إزالة المرجع</value></data>
-  <data name="EvidenceHelp" xml:space="preserve"><value>اختياري. تُرسل المراجع بالترتيب المعروض.</value></data>
+  <data name="EvidenceHelp" xml:space="preserve"><value>اختياري. اكتب مرجعًا، مثل رقم محضر الضرر، رقم CMR / إشعار التسليم، اسم ملف الصورة. تُرسل المراجع بالترتيب المعروض.</value></data>
   <data name="CreateClaim" xml:space="preserve"><value>إنشاء المطالبة</value></data>
   <data name="ClaimCreated" xml:space="preserve"><value>تم إنشاء المطالبة.</value></data>
   <data name="ClaimCreateReplayed" xml:space="preserve"><value>أُنشئت هذه المطالبة مسبقًا بالطلب نفسه، وتُعرض على أنها مكتملة.</value></data>

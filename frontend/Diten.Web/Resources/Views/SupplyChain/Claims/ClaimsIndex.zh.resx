@@ -11,7 +11,14 @@
   <data name="ClaimNumber" xml:space="preserve"><value>索赔编号</value></data>
   <data name="ClaimId" xml:space="preserve"><value>索赔 ID</value></data>
   <data name="ShipmentId" xml:space="preserve"><value>货运 ID</value></data>
-  <data name="ShipmentIdHelp" xml:space="preserve"><value>输入货运的 UUID。</value></data>
+  <data name="ShipmentSelect" xml:space="preserve"><value>搜索并选择发货</value></data>
+  <data name="ShipmentPickerHelp" xml:space="preserve"><value>按发货编号或来源单据搜索。</value></data>
+  <data name="PickerSearching" xml:space="preserve"><value>正在搜索…</value></data>
+  <data name="PickerNoResults" xml:space="preserve"><value>没有匹配的发货。</value></data>
+  <data name="PickerUnavailable" xml:space="preserve"><value>无法加载列表。</value></data>
+  <data name="OldRecord" xml:space="preserve"><value>旧记录</value></data>
+  <data name="NameNotFound" xml:space="preserve"><value>未找到</value></data>
+  <data name="NameUnavailable" xml:space="preserve"><value>名称不可用</value></data>
   <data name="ClaimedAmount" xml:space="preserve"><value>索赔金额</value></data>
   <data name="CurrencyLabel" xml:space="preserve"><value>币种</value></data>
   <data name="ClaimSummary" xml:space="preserve"><value>索赔摘要</value></data>
@@ -40,8 +47,6 @@
   <data name="ShipmentStatusClosed" xml:space="preserve"><value>已关闭</value></data>
   <data name="ShipmentStatusCancelled" xml:space="preserve"><value>已取消</value></data>
   <data name="FormTitleCreate" xml:space="preserve"><value>新建索赔</value></data>
-  <data name="Resolve" xml:space="preserve"><value>查询</value></data>
-  <data name="ResolveFirst" xml:space="preserve"><value>创建索赔前请先查询货运。</value></data>
   <data name="ShipmentNumber" xml:space="preserve"><value>货运编号</value></data>
   <data name="ShipmentStatus" xml:space="preserve"><value>货运状态</value></data>
   <data name="EligibilityNote" xml:space="preserve"><value>仅可为状态为“已发运”“运输中”“已交付”“异常”或“已关闭”的货运创建索赔。</value></data>
@@ -55,7 +60,7 @@
   <data name="EvidenceReference" xml:space="preserve"><value>证据引用</value></data>
   <data name="AddEvidenceReference" xml:space="preserve"><value>添加引用</value></data>
   <data name="RemoveEvidenceReference" xml:space="preserve"><value>移除引用</value></data>
-  <data name="EvidenceHelp" xml:space="preserve"><value>可选。引用按显示顺序发送。</value></data>
+  <data name="EvidenceHelp" xml:space="preserve"><value>可选。填写引用，例如损坏报告编号、CMR / 送货单编号、照片文件名。引用按显示顺序发送。</value></data>
   <data name="CreateClaim" xml:space="preserve"><value>创建索赔</value></data>
   <data name="ClaimCreated" xml:space="preserve"><value>索赔已创建。</value></data>
   <data name="ClaimCreateReplayed" xml:space="preserve"><value>此索赔已由同一请求创建，显示为已完成。</value></data>
