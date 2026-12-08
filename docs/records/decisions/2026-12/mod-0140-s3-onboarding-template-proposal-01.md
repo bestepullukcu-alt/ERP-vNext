@@ -62,3 +62,7 @@
 - SLA süresi (CT önerisi, onay ister).
 - Rollere `mdm.legal-entities.read` verilmesi (S-2, paket `:464`) DL-4 canlı turundan önce yapılır.
 - Bu öneri onaylanınca MOD-0140 paketine S-3 kararı işlenir (yeni revizyon, bağımsız inceleme, onay satırı). Ardından DL-4 iş paketi yazılır.
+
+## 5. Karar
+
+**2026-12-08 — Ali onayladı (Yol A), Beste aktardı.** §2 tablosu ve §3 Yol A olduğu gibi; SLA 3 gün, 2. günde hatırlatma. Canlıya uygulama ayrıca Ali onayı ister. Karar satırı: `ct-owner-decisions-2026-12-07-01.md` CCC-104.
