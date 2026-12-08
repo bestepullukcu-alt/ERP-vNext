@@ -535,6 +535,77 @@ public sealed class HttpWorkItemBridgeTests
         }
     }
 
+    /// <summary>
+    /// The (row, gateway, logger) constructor exists only for callers outside Platform that build the provider by
+    /// reflection (MDM's contract test). With no permission context to ask, a GATED row is fail-closed: no call,
+    /// no failed source.
+    /// </summary>
+    [Fact]
+    public async Task The_legacy_constructor_does_not_call_a_gated_row()
+    {
+        var calls = 0;
+        var provider = new HttpWorkItemProvider(
+            GatedRow(VisitsRead),
+            Gateway((_, _) =>
+            {
+                calls++;
+                return Task.FromResult(Json(HttpStatusCode.OK, Projection("alpha", "remote-1")));
+            }),
+            NullLogger<HttpWorkItemProvider>.Instance);
+
+        var items = await provider.GetWorkItemsAsync(Actor(new HashSet<string> { VisitsRead }), CancellationToken.None);
+
+        Assert.Equal(0, calls);
+        Assert.Empty(items);
+    }
+
+    /// <summary>The same legacy constructor on an UNGATED row behaves exactly as before: the module is asked.</summary>
+    [Fact]
+    public async Task The_legacy_constructor_calls_an_ungated_row_as_before()
+    {
+        var calls = 0;
+        var provider = new HttpWorkItemProvider(
+            GatedRow(null),
+            Gateway((_, _) =>
+            {
+                calls++;
+                return Task.FromResult(Json(HttpStatusCode.OK, Projection("alpha", "remote-1")));
+            }),
+            NullLogger<HttpWorkItemProvider>.Instance);
+
+        var items = await provider.GetWorkItemsAsync(Actor(), CancellationToken.None);
+
+        Assert.Equal(1, calls);
+        Assert.Single(items);
+    }
+
+    /// <summary>
+    /// DI must build the provider with the FULL constructor. Measured, not read off the registration: a gated row
+    /// whose reader holds the key is CALLED through the container — which the legacy constructor (no permission
+    /// context, fail-closed) would never do.
+    /// </summary>
+    [Fact]
+    public async Task The_container_builds_the_provider_with_the_permission_context()
+    {
+        var calls = 0;
+        var row = Row("alpha", "http://alpha.local", ("approve", "alpha.approve"));
+        row["RequiredPermission"] = VisitsRead;
+
+        using var scope = Container(
+            rows: [row],
+            handler: (_, _) =>
+            {
+                calls++;
+                return Task.FromResult(Json(HttpStatusCode.OK, Projection("alpha", "remote-1")));
+            },
+            permissions: new FakePermissions(VisitsRead));
+
+        var provider = Assert.Single(scope.ServiceProvider.GetServices<IWorkItemProvider>());
+        await provider.GetWorkItemsAsync(Actor(), CancellationToken.None);
+
+        Assert.Equal(1, calls);
+    }
+
     // ── The bridge decides permission and dispatchability, not the module ─────
 
     /// <summary>
@@ -680,7 +751,8 @@ public sealed class HttpWorkItemBridgeTests
     private static IServiceScope Container(
         Dictionary<string, string?>[] rows,
         Func<HttpRequestMessage, CancellationToken, Task<HttpResponseMessage>> handler,
-        string? bearer = null)
+        string? bearer = null,
+        IActorPermissionContext? permissions = null)
     {
         var settings = new Dictionary<string, string?>();
         for (var i = 0; i < rows.Length; i++)
@@ -697,7 +769,7 @@ public sealed class HttpWorkItemBridgeTests
         services.AddLogging();
         services.AddSingleton<ITenantContext>(new FakeTenantContext(Tenant));
         services.AddSingleton<IHttpContextAccessor>(new FakeHttpContextAccessor(bearer));
-        services.AddSingleton<IActorPermissionContext>(FakePermissions.All);
+        services.AddSingleton<IActorPermissionContext>(permissions ?? FakePermissions.All);
         services.Configure<WorkAggregationResilienceOptions>(_ => { });
 
         services.AddRemoteWorkItemProviders(configuration);

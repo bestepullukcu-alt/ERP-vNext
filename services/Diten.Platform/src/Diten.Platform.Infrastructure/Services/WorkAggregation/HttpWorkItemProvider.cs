@@ -35,13 +35,28 @@ public sealed class HttpWorkItemProvider : IWorkItemProvider
 {
     private readonly RemoteWorkItemProviderOptions _row;
     private readonly RemoteWorkItemGateway _gateway;
-    private readonly IActorPermissionContext _permissions;
+    private readonly IActorPermissionContext? _permissions;
     private readonly ILogger<HttpWorkItemProvider> _logger;
+
+    /// <summary>
+    /// The pre-RequiredPermission shape (row, gateway, logger), kept for callers outside this service that build the
+    /// provider by reflection — today MDM's contract test (<c>ProductAbbreviationWorkItemContractTests</c>), which
+    /// Platform may not edit. With no permission context a row that names a RequiredPermission is FAIL-CLOSED: the
+    /// module is not called and no source fails. A row without one behaves exactly as before. DI never uses this
+    /// constructor; the registration names the full one.
+    /// </summary>
+    public HttpWorkItemProvider(
+        RemoteWorkItemProviderOptions row,
+        RemoteWorkItemGateway gateway,
+        ILogger<HttpWorkItemProvider> logger)
+        : this(row, gateway, permissions: null, logger)
+    {
+    }
 
     public HttpWorkItemProvider(
         RemoteWorkItemProviderOptions row,
         RemoteWorkItemGateway gateway,
-        IActorPermissionContext permissions,
+        IActorPermissionContext? permissions,
         ILogger<HttpWorkItemProvider> logger)
     {
         _row = row;
@@ -76,7 +91,18 @@ public sealed class HttpWorkItemProvider : IWorkItemProvider
          * has no work from this source, by definition, and a 403 turned into an ERROR source would put a permanent
          * "unavailable" strip on a board that is complete.
          */
-        if (!string.IsNullOrWhiteSpace(_row.RequiredPermission) && !_permissions.Has(_row.RequiredPermission))
+        if (!string.IsNullOrWhiteSpace(_row.RequiredPermission) && _permissions is null)
+        {
+            // FAIL-CLOSED: a gated row and nobody to ask. Not calling is the only reading that cannot leak work.
+            _logger.LogWarning(
+                "Work-item provider {ProviderCode} skipped: it requires {Permission} but was built without a"
+                + " permission context, so the reader cannot be checked.",
+                _row.ProviderCode,
+                _row.RequiredPermission);
+            return [];
+        }
+
+        if (!string.IsNullOrWhiteSpace(_row.RequiredPermission) && !_permissions!.Has(_row.RequiredPermission))
         {
             _logger.LogDebug(
                 "Work-item provider {ProviderCode} skipped: the reader lacks {Permission}.",
