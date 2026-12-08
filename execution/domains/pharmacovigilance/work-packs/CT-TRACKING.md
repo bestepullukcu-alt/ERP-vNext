@@ -6,11 +6,11 @@ Artifact/ArtifactData aracı bu ortamda yok; kullanıcının verdiği claude.ai 
 
 ## Güncel odak
 
-- **Karar:** Ali’nin 8 Aralık durum aktarımına göre FU03 kendi yerel dallarında; 10 karar verilmiş, saklama süresi/yetki katmanı reddi/hedef tarih olmak üzere üç karar açık. “Bugün kapanıyor” hedeftir; kapanış doğrulanmadı. Ardından pakete işleme, kısa inceleme ve sürüm/sonuçla dal paylaşımı bekleniyor. Kayıt: `docs/records/decisions/2026-12/pvg-dl5-fu03-local-handoff-status-2026-12-08.md`. DL-5 dondurulmuş; kod, push ve PR yok. Bu tur ürün kodu0/belge2.
+- **Karar:** FU03 PR #520 teslim alındı: d33e33912/b1382ec5; teknik 6d incelemesi KOŞULLU, güncel UYGUN yalnız biçim kontrolü. K-14 saklama yılı açık; diğer kararlar §22’de kayıtlı. Ölçülen main ve PR’de FU03 onay satırı yok; Beste’nin doğru sürüm onayı main’e girmeden kod başlamaz. Karşılaştırma ve altı fark/koşul: `docs/records/audits/2026-12/pvg-dl5-fu03-comparison-01/REPORT.md`. Bu tur ürün kodu0/belge2; DL-5 dondurulmuş, kod/push/PR yok.
 
 - **Belge:** Ali’nin kullanıcı tarafından iletilen dar izniyle iki UTC alanı için bir sayfalık iç kaynak notu hazırlandı ve CT kaynaklardan doğruladı. Not: `docs/reference/modules/tenant/pharmacovigilance/iki-utc-alani.md`. Kapsam/teslim: `docs/records/decisions/2026-12/pvg-utc-source-note-scope-2026-12-08.md`. Bu tur ürün kodu0/belge3; yeni test veya canlı ölçüm yok. Ekranda yeni davranış yok; push/PR yapılmadı.
 
-- **Belge:** DL-5 kapsam taslağı Ali’nin aktarılan MOD-0021 sahip yanıtına göre DRAFT-03 olarak güncellendi ve donduruldu. Mevcut merkezi public yüzey yetersiz; FU03 taslağı/sürümü/inceleme sonucu Ali’den bekleniyor (7 Aralık’tan beri 1 gün; 8 Aralık durumu). FU03 onayı tek başına PVG kod izni değildir. Güncel belge: `docs/roadmap/plans/pvg-mod0230-dl5-audit-write-2026-12-07/DRAFT-03.md`. 7 Aralık turu ürün kodu0/belge7.
+- **Belge:** DL-5 kapsam taslağı Ali’nin aktarılan MOD-0021 sahip yanıtına göre DRAFT-03 olarak güncellendi ve donduruldu. Mevcut merkezi public yüzey yetersiz; FU03 paketi ve inceleme zinciri 8 Aralık’ta teslim alındı; imzalı PVG tüketim sözleşmesi, K-7/K-15 kapsam uyumu ve teslim/kabul koşulları açık. FU03 onayı tek başına PVG kod izni değildir. Güncel belge: `docs/roadmap/plans/pvg-mod0230-dl5-audit-write-2026-12-07/DRAFT-03.md`. 7 Aralık turu ürün kodu0/belge7.
 
 - **Test:** SDK ZIP/Source22 CANCELLED — durduruldu, gerekçe: kendi koyduğumuz kural. Normal Windows PowerShellde global SDK yokluğu doğrulandı; resmî Microsoft8.0.428 kurucusu SHA512/Authenticode doğrulanıp exit0 ile kuruldu. PVG restore0/Release build0(0hata/0uyarı); kök restore1 yalnız sln/csproj yokluğu. Ortam temizlenmiyor. Kayıt: `docs/records/audits/2026-12/pvg-normal-sdk-reset-2026-12-07-01/RECORD.md`.
 
