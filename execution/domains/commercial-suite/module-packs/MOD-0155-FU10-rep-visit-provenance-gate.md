@@ -18,7 +18,7 @@ branch: feature/crm/mod-0155-fu10-rep-visit-provenance-gate
 started: 2026-12-08
 target: TBD (sahip onayı + CT-APR-02 bağımsız inceleme + ready-for-dev geçişi sonrası; birleşme FU08 → MOD-0162-FU06 → MOD-0155-FU09'dan sonra — K-FU10-7)
 form_field_count: 0
-decision_ids: [K-FU10-1, K-FU10-2, K-FU10-3, K-FU10-4, K-FU10-5, K-FU10-6, K-FU10-7]
+decision_ids: [K-FU10-1, K-FU10-2, K-FU10-3, K-FU10-4, K-FU10-5, K-FU10-6, K-FU10-7, K-FU10-8]
 predecessor: MOD-0155-FU01 (PlannedVisit, seçim kökeni) · WP-VP-2 (B-3: köken sunucuda türetilir) · MOD-0155-FU05 / WP-VP-3A (planlama oturumu) · WP-VW-W2 (erteleme kopyası)
 consumers: mobil uygulamalar (Android, iOS — Cihan'ın ekibi) · Web (Planlı Ziyaretler, Ziyaret Planlama)
 dependencies:
@@ -38,7 +38,7 @@ dependencies:
 > `StrategyTemplateId`) anahtarıyla birlikte çıkar; planlı ziyaret listesindeki `?campaignId=` süzgeci kalkar. Saklanan
 > veri, kökenin türetilmesi, denetim ve erteleme kopyası değişmez.
 >
-> **Kaynak:** sahip kararları K-FU10-1…K-FU10-7 (Beste, 2026-12-08; bu dalda eklenen karar kaydı
+> **Kaynak:** sahip kararları K-FU10-1…K-FU10-8 (Beste, 2026-12-08; bu dalda eklenen karar kaydı
 > `docs/records/decisions/2026-12/mod0155-fu10-owner-decisions-01.md`). Tüm kod atıfları `origin/main` 108e6137e'den
 > yeniden ölçüldü (2026-12-08).
 
@@ -116,7 +116,8 @@ maddeleri aşağıdaki gibi geçersiz kılar; FU01'in saklama maddeleri (AC-SELE
   (`play` …) ve `source` (`campaign` …) kimlik değil, sözlük değeridir; K-FU10-2 üç kimlikle sınırlı (§20 gözlem).
 - Takvim / hedef kartlarındaki segment rozeti adları (`ContactPeriodStatusReader.cs:283-290`) — kimlik değil; bu paket dışı.
 - `POST api/crm/visit-content/preview` yanıtının üst düzey `StrategyTemplateId`'si (`VisitContentSequenceModels.cs:70`) —
-  K-FU10-2 listesinde yok; açık K-FU10-8 (§18).
+  K-FU10-8 (kapalı): bu paket dışı; uç `crm.visit-content.preview` ister ve anahtar temsilciye verilmez (rol belgesi,
+  PR #508); takip §20.
 - Gateway / `ocelot.json` (§15), `.antigravity/**`, başka domain'ler.
 
 **SoR sınırı.** Planlı ziyaret ve planlama oturumu CRM'de (MOD-0155) kalır; kampanya MOD-0165'te, segment ve strateji
@@ -366,7 +367,7 @@ işi yok.
 
 Her zorunlu AC'nin en az bir satırı vardır. Yeni test dosyaları (§5): `PlannedVisit/RepVisitProvenanceGateTests.cs`,
 `PlannedVisit/RepVisitProvenanceApiTests.cs` (gerçek CRM host + `DisposableCrmMongod`, `AccountLookupApiTests` düzeni;
-dış HTTP okuyucuları fail-open sahte), `PlannedVisit/RepVisitProvenanceHandlerTests.cs`, Web'de
+dış HTTP okuyucuları her zaman başarılı dönen sahte), `PlannedVisit/RepVisitProvenanceHandlerTests.cs`, Web'de
 `Controllers/RepVisitProvenanceWebTests.cs` (yazılacak). Ham metin araması `HttpResponseMessage.Content.ReadAsStringAsync`
 üzerindedir — DTO nesnesi üzerinde değil.
 
@@ -407,7 +408,7 @@ dış HTTP okuyucuları fail-open sahte), `PlannedVisit/RepVisitProvenanceHandle
 ## 18. Ready-for-dev Checklist
 
 - [x] Golden Reference okundu: ekran yok (`golden_reference: none`); backend düzeni mevcut klasörlerde korunur (§10).
-- [x] Frontmatter zorunlu alanları dolu; `status: draft`, `runtime_code_allowed: false`, `decision_ids` K-FU10-1…7.
+- [x] Frontmatter zorunlu alanları dolu; `status: draft`, `runtime_code_allowed: false`, `decision_ids` K-FU10-1…8.
 - [x] Layout & Shell Contract: görünüm değişmez; `_LayoutTenantShell` AC-16'da ölçülür.
 - [x] Validation Rules, Failure Path, Authorization, Gateway kararı yazılı.
 - [x] Audited Events: yazma komutu yok, defter değişmez (§21, AC-18).
@@ -420,13 +421,11 @@ dış HTTP okuyucuları fail-open sahte), `PlannedVisit/RepVisitProvenanceHandle
 - [x] **K-FU10-5 (kapalı):** içerik yolculuğu / aşama alanları kapsam dışı — AC-4 farklı-çifti.
 - [x] **K-FU10-6 (kapalı):** `crm.territory.read` yedeği bu paket dışı (MOD-0165-FU-RBAC) — §2.
 - [x] **K-FU10-7 (kapalı):** sahip Beste; birleşme FU08 → MOD-0162-FU06 → FU09 → FU10 — aşağıdaki tablo.
-- [ ] **K-FU10-8 (açık — sahip kararı gerekir):** `POST api/crm/visit-content/preview` yanıtının üst düzey
-  `StrategyTemplateId`'si (`VisitContentSequenceModels.cs:70`) kapıya girer mi? Ölçüm: uç `crm.visit-content.preview`
-  ister (`VisitContentController.cs:33-34`); bu anahtar AuthService tohumunda yok; Web vekili var
-  (`CrmVisitContentController.cs`) ama hiçbir Web JS'i çağırmıyor; mobil kullanımı bilinmiyor. **Öneri:** FU10'a alma
-  (K-FU10-2 listesi kapalı, uç bugün temsilciye açık değil); rol belgesindeki "temsilciye verilmeyecek anahtarlar"
-  tablosuna `crm.visit-content.preview` satırı ve §20'deki takip maddesi; anahtar temsilciye verilecekse alan önce
-  çıkarılır.
+- [x] **K-FU10-8 (kapalı — Beste, 2026-12-08):** `POST api/crm/visit-content/preview` yanıtının üst düzey
+  `StrategyTemplateId`'si (`VisitContentSequenceModels.cs:70`) FU10 kapsamı dışında kalır. Ölçüm: uç
+  `crm.visit-content.preview` ister (`VisitContentController.cs:33-34`); anahtar AuthService tohumunda yok; Web vekili var
+  (`CrmVisitContentController.cs`) ama hiçbir Web JS'i çağırmıyor. Rol belgesinin "temsilciye verilmeyecek anahtarlar"
+  tablosuna `crm.visit-content.preview` satırı eklendi (PR #508); anahtar temsilciye verilecekse alan önce çıkarılır (§20).
 - [ ] Mobil teyit (Cihan) — "Mobil notu" bölümündeki soru; kod engeli değil, birleşme öncesi istenir.
 - [ ] CT-APR-02 bağımsız inceleme (UYGUN ya da açık engel yok) + CT-APR-01 onay satırı.
 - [ ] `status: ready-for-dev` + `runtime_code_allowed: true` sahip kararı.
@@ -455,6 +454,7 @@ dış HTTP okuyucuları fail-open sahte), `PlannedVisit/RepVisitProvenanceHandle
   | K-FU10-5 | içerik yolculuğu ve aşama alanları kapsam dışı | §2, AC-4 |
   | K-FU10-6 | `crm.territory.read` yedeği MOD-0165-FU-RBAC takibi | §2, §20 |
   | K-FU10-7 | sahip Beste; birleşme FU09'dan sonra | §5, §18 |
+  | K-FU10-8 | `visit-content/preview` `StrategyTemplateId`'si kapsam dışı; `crm.visit-content.preview` temsilciye verilmez (PR #508); takip | §2, §18, §20 |
 
 - **Paketin doldurduğu boşluklar (paket yorumu, sahip kararı değil — inceleme bunları denetlemeli):**
   - `?campaignId=` için yok sayma (400 değil) — §4.2 gerekçesi; sahip "önerin gibi" dedi, öneri bu yöndeydi.
@@ -481,8 +481,9 @@ dış HTTP okuyucuları fail-open sahte), `PlannedVisit/RepVisitProvenanceHandle
 
 ## 20. Follow-up Items
 
-- K-FU10-8 kararına göre `POST api/crm/visit-content/preview` yanıtındaki `StrategyTemplateId` (öneri: anahtar temsilciye
-  verilmeden önce çıkarılır; rol belgesine "verilmeyecek" satırı).
+- K-FU10-8: `POST api/crm/visit-content/preview` yanıtındaki `StrategyTemplateId` — `crm.visit-content.preview` anahtarı
+  temsilciye (ya da temsilcinin taşıdığı bir role) verilmeden ÖNCE bu alan yanıttan çıkarılır; o iş ayrı küçük FU olarak
+  açılır. Bugün anahtar rol belgesinde "temsilciye verilmeyecek" satırında (PR #508).
 - MOD-0165-FU-RBAC: kampanya okuma uçlarının `crm.territory.read` yedeğinden `crm.campaign.read`'e geçmesi (K-FU10-6).
 - Yönetici köken görünümü gerekirse ayrı uç, `crm.campaign.read` ile (K-FU10-1).
 - İstek modellerinden (planlı ziyaret, oturum) üç anahtarın kaldırılması — eski istemciler bıraktıktan sonra; ayrı küçük iş.
@@ -543,8 +544,8 @@ kayda yazılmıyor ve FU10 kayda alan eklemez.
 
 - **Sıradaki adım:** CT-APR-02 bağımsız inceleme (yazandan ayrı oturum) → CT-APR-01 onay satırı → `ready-for-dev` sahip
   kararı.
-- **Beste'ye:** K-FU10-8 (öneri: kapsam dışı + rol belgesi satırı + takip) ve §19'daki "paketin doldurduğu boşluklar"
-  listesinin onayı (K-FU10-1…K-FU10-7 2026-12-08'de kapandı).
+- **Beste'ye:** açık sahip kararı yok (K-FU10-1…K-FU10-8 2026-12-08'de kapandı). §19'daki "paketin doldurduğu
+  boşluklar" bağımsız incelemede denetlenir; inceleme itiraz ederse bulgu olarak sahip kararına gelir.
 - **Mobil ekibe:** "Mobil notu" bölümü ve 5. maddedeki teyit sorusu.
 - **FU09 sahibine (bilgi):** `The_mobile_planned_visit_contract_only_gains_trailing_fields` FU09'un liste eklemesinde de
   kırılır (§19).

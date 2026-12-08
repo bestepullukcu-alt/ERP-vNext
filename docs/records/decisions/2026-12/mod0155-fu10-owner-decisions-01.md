@@ -3,7 +3,7 @@ status: kayıt — sahip kararları alındı (Beste, 2026-12-08); bu belge yeni 
 decided: 2026-12-08
 module: MOD-0155
 work_packages: MOD-0155-FU10 (Rep Visit Provenance Gate — temsilci kampanya / oyun kökenini görmez) — yazılacak taslak paket
-decision_ids: K-FU10-1…K-FU10-7 (kapalı, birinci tur) — hepsi 2026-12-08
+decision_ids: K-FU10-1…K-FU10-7 (kapalı, birinci tur), K-FU10-8 (kapalı, ikinci tur) — hepsi 2026-12-08
 ---
 
 # MOD-0155-FU10 — sahip kararları (2026-12-08)
@@ -36,6 +36,14 @@ decision_ids: K-FU10-1…K-FU10-7 (kapalı, birinci tur) — hepsi 2026-12-08
 | K-FU10-5 | İçerik yolculuğu ve aşama alanları | Kapsam dışı (ziyaret sunumu "Doktora göster" içerik zincirine dayanır; FU08 yasağı yalnız Work Center projeksiyonu içindir) |
 | K-FU10-6 | Kampanya uçlarındaki `crm.territory.read` yedeği | Şimdi: rol belgesinin "temsilciye verilmeyecek anahtarlar" tablosuna `crm.territory.read` satırı (PR #508, d26be4e9c). Asıl düzeltme (kampanya uçlarının `crm.campaign.read`'e geçmesi) MOD-0165-FU-RBAC takibine yazılır; bu paket dışı |
 | K-FU10-7 | Sahip ve onaycı | Beste (commercial-suite, K2). Paket CT döngüsüyle yazılır. Birleşme sırası FU08 → MOD-0162-FU06 → MOD-0155-FU09 → MOD-0155-FU10 (FU09 aynı liste DTO'suna `workStatus` / `reportDeadline` ekliyor) |
+
+## İkinci tur (2026-12-08, Beste: "önerin gibi")
+
+Taslak paket yazılırken ölçülen ek alan.
+
+| Kimlik | Soru | Karar |
+|---|---|---|
+| K-FU10-8 | `POST api/crm/visit-content/preview` yanıtının üst düzey `StrategyTemplateId`'si (`VisitContentSequenceModels.cs:70`) kapıya girer mi? Uç `crm.visit-content.preview` ister (`VisitContentController.cs:33-34`); anahtar bugün hiçbir role tohumlu değil; Web vekili var, hiçbir Web JS'i çağırmıyor | **FU10 kapsamı dışında kalır.** Rol belgesinin "temsilciye verilmeyecek anahtarlar" tablosuna `crm.visit-content.preview` satırı eklenir (PR #508). Paket §20 takibi: anahtar temsilciye verilecekse alan önce yanıttan çıkarılır (ayrı küçük FU) |
 
 ## Kapının bağlayıcılığı
 
