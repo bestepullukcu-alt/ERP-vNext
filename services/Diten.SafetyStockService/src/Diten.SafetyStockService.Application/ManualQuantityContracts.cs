@@ -1,3 +1,5 @@
+using Diten.SafetyStockService.Application.Features.ManualQuantities;
+using Diten.SafetyStockService.Application.Features.ManualQuantities.Commands;
 using MediatR;
 
 namespace Diten.SafetyStockService.Application;
@@ -27,6 +29,12 @@ public interface IManualQuantityStore
         ActorSeriesScope scope, string baseUomId, CancellationToken ct);
     Task<ManualQuantityResult> ReadEffectiveAsync(EffectiveManualQuantityQuery query,
         ActorSeriesScope scope, string baseUomId, CancellationToken ct);
+    // DL-2 (§23.2): activation, one Mongo transaction with the local trail row (c path, BL-501 pending).
+    Task<ManualQuantityResult> ExecuteAsync(ActivateManualQuantityCommand command,
+        ActorSeriesScope scope, string baseUomId, CancellationToken ct);
+    // DL-2 (§23.3): the one-time K1 migration; one transaction per series, hold + trail row in its own transaction.
+    Task<MigrationK1Result> ExecuteAsync(MigrateApprovedQuantitiesCommand command, CancellationToken ct);
+    Task<MigrationK1Result> ReadMigrationStatusAsync(CancellationToken ct);
 }
 
 public interface ISkuBaseUomReader
