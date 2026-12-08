@@ -207,4 +207,5 @@
   <data name="AuditLog.Event.role_deleted" xml:space="preserve"><value>Role deleted</value></data>
   <data name="AuditLog.Event.role_permission_granted" xml:space="preserve"><value>Permission granted to role</value></data>
   <data name="AuditLog.Event.role_permission_revoked" xml:space="preserve"><value>Permission removed from role</value></data>
+  <data name="AuditLog.Event.role_provisioning_skipped" xml:space="preserve"><value>Role setup skipped (name in use)</value></data>
 </root>

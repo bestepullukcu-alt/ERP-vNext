@@ -1,0 +1,64 @@
+  Geri yüklenecek projeler belirleniyor...
+  Geri yükleme için tüm projeler güncel.
+  Diten.BuildingBlocks.ModuleRegistration.Abstractions -> /Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.Building.Blocks/src/Diten.BuildingBlocks.ModuleRegistration.Abstractions/bin/Debug/net8.0/Diten.BuildingBlocks.ModuleRegistration.Abstractions.dll
+  Diten.BuildingBlocks.Security.Secrets -> /Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.Building.Blocks/Diten.BuildingBlocks.Security.Secrets/bin/Debug/net8.0/Diten.BuildingBlocks.Security.Secrets.dll
+  Diten.MdmService.Domain -> /Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/src/Diten.MdmService.Domain/bin/Debug/net8.0/Diten.MdmService.Domain.dll
+  Diten.BuildingBlocks.ListExport -> /Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.Building.Blocks/src/Diten.BuildingBlocks.ListExport/bin/Debug/net8.0/Diten.BuildingBlocks.ListExport.dll
+  Diten.MdmService.Application -> /Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/src/Diten.MdmService.Application/bin/Debug/net8.0/Diten.MdmService.Application.dll
+  Diten.MdmService.Persistence -> /Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/src/Diten.MdmService.Persistence/bin/Debug/net8.0/Diten.MdmService.Persistence.dll
+  Diten.MdmService.Infrastructure -> /Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/src/Diten.MdmService.Infrastructure/bin/Debug/net8.0/Diten.MdmService.Infrastructure.dll
+  Diten.MdmService.Api -> /Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/src/Diten.MdmService.Api/bin/Debug/net8.0/Diten.MdmService.Api.dll
+  Diten.MdmService.Api.Tests -> /Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/tests/Diten.MdmService.Api.Tests/bin/Debug/net8.0/Diten.MdmService.Api.Tests.dll
+/Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/tests/Diten.MdmService.Api.Tests/bin/Debug/net8.0/Diten.MdmService.Api.Tests.dll (.NETCoreApp,Version=v8.0) için test çalıştırması
+VSTest sürümü 17.11.1 (arm64)
+
+Test yürütmesi başlatılıyor, lütfen bekleyin...
+Toplam 1 test dosyası belirtilen desenle eşleşti.
+[xUnit.net 00:00:41.03]     Diten.MdmService.Api.Tests.LegalEntityApprovalBackfillGateObservabilityTests.Gate_and_store_logs_carry_no_exception_object_or_text [FAIL]
+  Başarısız Diten.MdmService.Api.Tests.LegalEntityApprovalBackfillGateObservabilityTests.Gate_and_store_logs_carry_no_exception_object_or_text [32 s]
+  Hata İletisi:
+   not within 30 s: the gate opens
+  Yığın İzleme:
+     at Diten.MdmService.Api.Tests.LegalEntityApprovalBackfillGateKit.WaitUntilAsync(Func`1 condition, TimeSpan within, String what) in /Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/tests/Diten.MdmService.Api.Tests/LegalEntityApprovalBackfillGateKit.cs:line 103
+   at Diten.MdmService.Api.Tests.LegalEntityApprovalBackfillGateObservabilityTests.Gate_and_store_logs_carry_no_exception_object_or_text() in /Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/tests/Diten.MdmService.Api.Tests/LegalEntityApprovalBackfillGateObservabilityTests.cs:line 67
+   at Diten.MdmService.Api.Tests.LegalEntityApprovalBackfillGateObservabilityTests.Gate_and_store_logs_carry_no_exception_object_or_text() in /Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/tests/Diten.MdmService.Api.Tests/LegalEntityApprovalBackfillGateObservabilityTests.cs:line 96
+--- End of stack trace from previous location ---
+[xUnit.net 00:01:00.77]     Diten.MdmService.Api.Tests.LegalEntityApprovalBackfillGateObservabilityTests.Counters_follow_the_gate_and_stop_at_dispose [FAIL]
+  Başarısız Diten.MdmService.Api.Tests.LegalEntityApprovalBackfillGateObservabilityTests.Counters_follow_the_gate_and_stop_at_dispose [17 s]
+  Hata İletisi:
+   not within 15 s: the gate opens
+  Yığın İzleme:
+     at Diten.MdmService.Api.Tests.LegalEntityApprovalBackfillGateKit.WaitUntilAsync(Func`1 condition, TimeSpan within, String what) in /Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/tests/Diten.MdmService.Api.Tests/LegalEntityApprovalBackfillGateKit.cs:line 103
+   at Diten.MdmService.Api.Tests.LegalEntityApprovalBackfillGateObservabilityTests.Counters_follow_the_gate_and_stop_at_dispose() in /Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/tests/Diten.MdmService.Api.Tests/LegalEntityApprovalBackfillGateObservabilityTests.cs:line 154
+   at Diten.MdmService.Api.Tests.LegalEntityApprovalBackfillGateObservabilityTests.Counters_follow_the_gate_and_stop_at_dispose() in /Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/tests/Diten.MdmService.Api.Tests/LegalEntityApprovalBackfillGateObservabilityTests.cs:line 165
+--- End of stack trace from previous location ---
+[xUnit.net 00:01:38.63]     Diten.MdmService.Api.Tests.LegalEntityApprovalBackfillGateObservabilityTests.Gate_opens_on_a_later_attempt_after_three_failures [FAIL]
+  Başarısız Diten.MdmService.Api.Tests.LegalEntityApprovalBackfillGateObservabilityTests.Gate_opens_on_a_later_attempt_after_three_failures [37 s]
+  Hata İletisi:
+   not within 35 s: three failed attempts
+  Yığın İzleme:
+     at Diten.MdmService.Api.Tests.LegalEntityApprovalBackfillGateKit.WaitUntilAsync(Func`1 condition, TimeSpan within, String what) in /Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/tests/Diten.MdmService.Api.Tests/LegalEntityApprovalBackfillGateKit.cs:line 103
+   at Diten.MdmService.Api.Tests.LegalEntityApprovalBackfillGateObservabilityTests.Gate_opens_on_a_later_attempt_after_three_failures() in /Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/tests/Diten.MdmService.Api.Tests/LegalEntityApprovalBackfillGateObservabilityTests.cs:line 34
+   at Diten.MdmService.Api.Tests.LegalEntityApprovalBackfillGateObservabilityTests.Gate_opens_on_a_later_attempt_after_three_failures() in /Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/tests/Diten.MdmService.Api.Tests/LegalEntityApprovalBackfillGateObservabilityTests.cs:line 51
+--- End of stack trace from previous location ---
+[xUnit.net 00:02:24.60]     Diten.MdmService.Api.Tests.LegalEntityApprovalBackfillStartupTests.Gate_opens_after_the_store_failure_is_removed [FAIL]
+  Başarısız Diten.MdmService.Api.Tests.LegalEntityApprovalBackfillStartupTests.Gate_opens_after_the_store_failure_is_removed [17 s]
+  Hata İletisi:
+   not within 15 s: the gate opens
+  Yığın İzleme:
+     at Diten.MdmService.Api.Tests.LegalEntityApprovalBackfillGateKit.WaitUntilAsync(Func`1 condition, TimeSpan within, String what) in /Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/tests/Diten.MdmService.Api.Tests/LegalEntityApprovalBackfillGateKit.cs:line 103
+   at Diten.MdmService.Api.Tests.LegalEntityApprovalBackfillStartupTests.Gate_opens_after_the_store_failure_is_removed() in /Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/tests/Diten.MdmService.Api.Tests/LegalEntityApprovalBackfillStartupTests.cs:line 172
+   at Diten.MdmService.Api.Tests.LegalEntityApprovalBackfillStartupTests.Gate_opens_after_the_store_failure_is_removed() in /Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/tests/Diten.MdmService.Api.Tests/LegalEntityApprovalBackfillStartupTests.cs:line 187
+--- End of stack trace from previous location ---
+[xUnit.net 00:02:41.85]     Diten.MdmService.Api.Tests.LegalEntityApprovalBackfillStartupTests.Mongo_returning_opens_the_gate_and_completes_the_backfill [FAIL]
+  Başarısız Diten.MdmService.Api.Tests.LegalEntityApprovalBackfillStartupTests.Mongo_returning_opens_the_gate_and_completes_the_backfill [17 s]
+  Hata İletisi:
+   not within 15 s: the gate opens
+  Yığın İzleme:
+     at Diten.MdmService.Api.Tests.LegalEntityApprovalBackfillGateKit.WaitUntilAsync(Func`1 condition, TimeSpan within, String what) in /Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/tests/Diten.MdmService.Api.Tests/LegalEntityApprovalBackfillGateKit.cs:line 103
+   at Diten.MdmService.Api.Tests.LegalEntityApprovalBackfillStartupTests.Mongo_returning_opens_the_gate_and_completes_the_backfill() in /Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/tests/Diten.MdmService.Api.Tests/LegalEntityApprovalBackfillStartupTests.cs:line 222
+   at Diten.MdmService.Api.Tests.LegalEntityApprovalBackfillStartupTests.Mongo_returning_opens_the_gate_and_completes_the_backfill() in /Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/tests/Diten.MdmService.Api.Tests/LegalEntityApprovalBackfillStartupTests.cs:line 231
+--- End of stack trace from previous location ---
+Sonuç Dosyası: /Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/docs/records/audits/2026-11/mdm-0220-dl1/accept-run-2/sabotage-T7e-api.trx
+
+Başarısız! - Başarısız:     5, Başarılı:    53, Atlanan:     0, Toplam:    58, Süre: 3 m 8 s - Diten.MdmService.Api.Tests.dll (net8.0)

@@ -52,20 +52,29 @@ public sealed class OperationalSingleInstanceLockTests
     // An owner that ends without releasing (it crashed) does not keep the lock: the next run takes it over and says so.
     // Measured 2026-10-07 on macOS: when the owning PROCESS dies the OS frees the lock outright (the next WaitOne
     // succeeds without the abandoned signal — no robust mutexes there); the abandoned path below is the in-process one.
+    // Flaky fix (CI #474, 2026-12-02, line 70): if the dead owner's Mutex object is finalized before the next run, its
+    // handle is closed and the lock is freed WITHOUT the abandoned signal (Acquired, not Recovered). So the owner's
+    // Mutex stays reachable until after TryAcquire, and a GC is forced in between so a regression is red every run, not
+    // only when a GC happens to land there. Measured on macOS, production TryAcquire, GC forced between Join and
+    // TryAcquire: owner Mutex unreferenced → 1000/1000 "acquired, not recovered"; kept alive → 1000/1000 recovered.
     [Fact]
     public void An_abandoned_lock_is_taken_over_by_the_next_run_by_name()
     {
         var name = UniqueName();
+        Mutex? abandoned = null;
         var owner = new Thread(() =>
         {
-            var mutex = new Mutex(false, name);
-            Assert.True(mutex.WaitOne(0));
+            abandoned = new Mutex(false, name);
+            Assert.True(abandoned.WaitOne(0));
             // ends without ReleaseMutex: abandoned
         });
         owner.Start();
         owner.Join();
+        GC.Collect();
+        GC.WaitForPendingFinalizers();
 
         using var next = OperationalSingleInstanceLock.TryAcquire(name);
+        GC.KeepAlive(abandoned);
         Assert.True(next.Acquired);
         Assert.True(next.RecoveredFromAbandonedRun);
     }

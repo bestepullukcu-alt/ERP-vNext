@@ -1,3 +1,4 @@
+using Diten.BuildingBlocks.CentralAudit;
 using Diten.ProcurementService.Application.Common;
 using Diten.ProcurementService.Domain.Entities;
 using Diten.ProcurementService.Domain.Repositories;
@@ -17,9 +18,11 @@ public sealed class InvoiceMatchRepository : IInvoiceMatchRepository
     private readonly IMongoCollection<MatchException> _exceptions;
     private readonly Guid _tenantId;
     private readonly Guid _legalEntityId;
+    private readonly IMongoClient _client;
 
     public InvoiceMatchRepository(IMongoDatabase database, ITenantContext tenantContext)
     {
+        _client = database.Client;
         _invoices = database.GetCollection<Invoice>(InvoiceMatchIndexConfiguration.InvoiceCollectionName);
         _exceptions = database.GetCollection<MatchException>(InvoiceMatchIndexConfiguration.MatchExceptionCollectionName);
         _tenantId = tenantContext.TenantId;
@@ -40,6 +43,29 @@ public sealed class InvoiceMatchRepository : IInvoiceMatchRepository
             filter &= Builders<Invoice>.Filter.Eq(x => x.Status, status.Value);
         }
         return await _invoices.Find(filter).SortBy(x => x.InvoiceId).ToListAsync(cancellationToken);
+    }
+
+    /// <summary>WP-PROC-COMMON-01 DL-4 (MOD-0143 DL-5): server-mode page / export read over <see cref="ExceptionTenantFilter"/>.</summary>
+    public Task<ServerListPage<MatchException>> ListPageAsync(MatchExceptionListCriteria criteria, ServerListOrder order, ServerListWindow window,
+        CancellationToken cancellationToken = default)
+    {
+        var filter = ServerListMongo.Search<MatchException>(criteria.Search, nameof(MatchException.ExceptionId), nameof(MatchException.InvoiceId), nameof(MatchException.PoId));
+        if (criteria.Reasons.Count > 0)
+            filter &= Builders<MatchException>.Filter.In(x => x.ReasonCode, criteria.Reasons);
+        if (criteria.Statuses.Count > 0)
+            filter &= Builders<MatchException>.Filter.In(x => x.Status, criteria.Statuses);
+
+        var element = order.Key switch
+        {
+            "exceptionId" => "ExceptionId",
+            "invoiceId" => "InvoiceId",
+            "poId" => "PoId",
+            "reasonCode" => "ReasonCode",
+            "status" => "Status",
+            _ => throw new ArgumentOutOfRangeException(nameof(order), order.Key, "Not a MatchException list key.")
+        };
+        return ServerListMongo.PageAsync(_exceptions, ExceptionTenantFilter(), filter, ServerListMongo.Sort<MatchException>(element, order.Descending),
+            window, cancellationToken);
     }
 
     public async Task<Invoice?> GetByIdAsync(Guid id, CancellationToken cancellationToken = default)
@@ -186,6 +212,81 @@ public sealed class InvoiceMatchRepository : IInvoiceMatchRepository
         var result = await _exceptions.ReplaceOneAsync(filter, entity, cancellationToken: cancellationToken);
         return result.ModifiedCount > 0;
     }
+
+    // ── MOD-0143 DL-6 (Y-2, D-04, R-5): the match write in one transaction ─────────────────────────
+
+    public async Task<bool> SaveMatchAsync(Invoice invoice, int expectedVersion, MatchException? newException, string? resolvedBy,
+        DateTimeOffset resolvedAt, CancellationToken cancellationToken = default)
+    {
+        var now = DateTimeOffset.UtcNow;
+        invoice.TenantId = _tenantId;
+        invoice.LegalEntityId = _legalEntityId;
+        invoice.UpdatedAt = now;
+        if (newException is not null)
+        {
+            newException.TenantId = _tenantId;
+            newException.LegalEntityId = _legalEntityId;
+            newException.CreatedAt = now;
+            newException.UpdatedAt = now;
+            newException.IsDeleted = false;
+        }
+
+        // Every Open exception of THIS invoice in this tenant + company — the shared scope, then the invoice code.
+        var openOfInvoice = Builders<MatchException>.Filter.And(
+            ExceptionTenantFilter(),
+            Builders<MatchException>.Filter.Eq(x => x.InvoiceId, invoice.InvoiceId),
+            Builders<MatchException>.Filter.Eq(x => x.Status, MatchExceptionStatus.Open));
+        var supersede = Builders<MatchException>.Update
+            .Set(x => x.Status, MatchExceptionStatus.Resolved)
+            .Set(x => x.ResolutionDecision, MatchExceptionResolution.Superseded)
+            .Set(x => x.ResolvedBy, resolvedBy)
+            .Set(x => x.ResolvedAt, (DateTimeOffset?)resolvedAt)
+            .Set(x => x.ResolutionNote, (string?)null)
+            .Set(x => x.UpdatedAt, now)
+            .Inc(x => x.Version, 1);
+
+        var invoiceFilter = Builders<Invoice>.Filter.And(
+            InvoiceTenantFilter(),
+            Builders<Invoice>.Filter.Eq(x => x.Id, invoice.Id),
+            Builders<Invoice>.Filter.Eq(x => x.Version, expectedVersion));
+
+        invoice.Version = expectedVersion + 1;
+        try
+        {
+            using var session = await _client.StartSessionAsync(cancellationToken: cancellationToken);
+            await session.WithTransactionAsync(async (s, ct) =>
+            {
+                await _exceptions.UpdateManyAsync(s, openOfInvoice, supersede, cancellationToken: ct);
+                if (newException is not null)
+                {
+                    await _exceptions.InsertOneAsync(s, newException, cancellationToken: ct);
+                }
+
+                if ((await _invoices.ReplaceOneAsync(s, invoiceFilter, invoice, cancellationToken: ct)).ModifiedCount == 0)
+                {
+                    throw new MatchWriteConflictException();   // version moved on: undo the closures and the new exception
+                }
+
+                await CentralAuditTransaction.EnlistAsync(s, invoice.Id, ct);
+                return true;
+            }, cancellationToken: cancellationToken);
+            return true;
+        }
+        catch (Exception e) when (e is MatchWriteConflictException or MongoWriteException)
+        {
+            // Nothing of the match is written (the transaction aborted); today's answer for a lost write is 409.
+            invoice.Version = expectedVersion;
+            return false;
+        }
+        catch
+        {
+            invoice.Version = expectedVersion;
+            throw;
+        }
+    }
+
+    /// <summary>The invoice's version-conditional replace did not take inside <see cref="SaveMatchAsync"/> — aborts the transaction.</summary>
+    private sealed class MatchWriteConflictException : Exception;
 
     /// <summary>Tenant + LegalEntity + IsDeleted=false — her Invoice sorgusunun zorunlu giriş filtresi.</summary>
     private FilterDefinition<Invoice> InvoiceTenantFilter()

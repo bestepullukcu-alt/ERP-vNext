@@ -36,8 +36,11 @@ public sealed class SpentTimeReadSitesHttpMongoTests : TimerScenario
     {
         await base.InitializeAsync();
         await SeedTaskAsync(Tenant, _task, spentHoursDecoy: 7m);
+        // CreatedAt is pinned to the scenario clock: left at its default (the real UtcNow) the task fell outside the
+        // work report's Wednesday ± 60 days window once the wall clock passed 2026-12-06, and the report read 0, not 2.
         await Collection<TaskItem>(PlatformCollections.TaskItems).UpdateOneAsync(
-            t => t.Id == _task, Builders<TaskItem>.Update.Set(t => t.EstimateHours, 10m));
+            t => t.Id == _task,
+            Builders<TaskItem>.Update.Set(t => t.EstimateHours, 10m).Set(t => t.CreatedAt, Wednesday.AddDays(-30)));
     }
 
     /// <summary>Approves 120 minutes on the task (week W41), then submits (not decides) 60 more on the week before.</summary>

@@ -2,10 +2,20 @@
 @using Diten.Web.Views.Procurement.Sourcing
 @using Microsoft.AspNetCore.Mvc.Localization
 @inject IHtmlLocalizer<SourcingIndex> Localizer
+@inject Diten.Web.Services.IPermissionSnapshot Perms
 @{
     ViewData["Title"] = Localizer["FormTitleCreate"].Value;
     Layout = "_LayoutTenantShell";
     ViewData["FormMode"] = "create";
+}
+
+@* WP-PROC-COMMON-01 DL-2 (UAS-001): without procurement.sourcing.create the page draws nothing but the access-denied explanation —
+   no title, no form, no card, no button, no page script or L10n block. No redirect: the address stays.
+   Display only: the service's [HasPermission] stays the authority (UAS-001 §4). *@
+@if (!Perms.Has("procurement.sourcing.create"))
+{
+    <partial name="_AccessDenied" model="@Localizer["SourcingTitle"].Value" />
+    return;
 }
 
 <partial name="~/Views/Procurement/Sourcing/_Form.cshtml" model="Model" />

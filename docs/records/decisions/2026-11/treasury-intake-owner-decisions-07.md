@@ -105,3 +105,28 @@ Bu kayıt onay satırı değildir; paket metni, AC'ler ve `status` değişmez.
    `P12-PLATFORM-CONTRACT-AUDIT-MAP-01` (P-12 dersi: DL-1 kabulünden önce hatta olur).
 10. **D152/10 — sıra:** D150 onay satırı + WP-0289-DL1 kabul kaydı main'den temiz bir docs dalıyla PR'a gider (Beste onayı); WP-0217-DL1 Expected
     HEAD o PR'ın main'e girdiği commit olur.
+
+## D153 — DCP-011 sürüm yenilemesi: D150 satırları main'de geçersiz; davranış değişikliği yok (2026-11-30)
+
+Kaynak: Beste (Platform sahibi; Treasury CT işi bizde — r10): D150 onayı 2026-11-23 ("WP-0217: öne alalım") ve
+`docs/records/decisions/2026-11/ct-owner-decisions-2026-11-27-02.md` madde 11 (2026-11-27). Ölçüm: `origin/main` `e51672524`.
+Bu kayıt onay satırı değildir.
+
+1. **D153/1 — ölçüm:** DCP-011 D150 sürümü (`f53716ef…`) için main'deki inceleme satırı (`execution/approvals/reviews.tsv` satır 407) ve
+   onay satırı (`execution/approvals/approvals.tsv` satır 109) `python scripts/pack_approval.py check` ile geçersiz: "PR #461'yi açan
+   satırın yazarı değil (açan bestepullukcu-alt = K2, satırın yazarı K1)"; sonuç "onay geçersiz".
+2. **D153/2 — neden yeni sürüm:** onay ve inceleme defteri yalnız eklemeli; `review_problems` aynı sürüme (sha) ait her inceleme satırını
+   sayar (en kısıtlayıcı okuma), sonradan eklenen bir satır geçersiz satırı kaldırmaz. `f53716ef…` bu yüzden onaylanamaz; madde 11'deki
+   yeni onay satırı paketin yeni bir sürümü (yeni sha) için yazılır. Aynı sha için yazılan ikinci inceleme ve satırlar (yerel dal
+   `docs/ct/dcp011-d150-02`; commit `67cbc44f9`, `aae56890d`, `d3206ffde`) main'e gitmedi.
+3. **D153/3 — içerik:** bu sürüm D150 ile aynıdır: üyeler, kod alanı üyeleri, AC aralıkları, kapsam, kapsam dışılar ve sıra kuralı
+   (D150/1–2: TRM-S4 öne alındı) değişmedi; ürün kodu yok; davranış değişikliği yok. Değişen yalnız künye (`status_note`, `updated`,
+   `current_revision_branch`, `runtime_code_scope` yürürlük cümlesi), başlık notu ve §18'deki onay satırı ifadesi (yazar / onaylayan —
+   D153/5).
+4. **D153/4 — düşük not:** 2026-11-30 tarihli ikinci bağımsız incelemenin tek düşük notu (üye olmayanlar tablosunda MOD-0220 satırındaki
+   "MDM kuyruğunda `DISCOVERED`" anlık durum ifadesi) tarihli ifadeye çevrildi: "2026-11-30 ölçümü, origin/main `e51672524`"
+   (`execution/domains/master-data-management/work-packs/CT-QUEUE.tsv`, `MDM-0220-DL1` satırı). Durumun kendisi değişmedi (D146/3).
+5. **D153/5 — yürürlük ve onay:** önceki onaylı sürüm hâlâ `293fdab5…` (D145); D150'nin içeriği bu sürümün (D153) CT-APR-01 satırı main'e
+   girince yürürlüğe girer, o ana kadar MOD-0217 kodu yalnız D145 sürümünün koşullarıyla yazılabilir (D150/4). Bu sürüm için yeni bağımsız
+   inceleme (CT-APR-02) ve onay satırı (CT-APR-01) gerekir; onay satırında yazar `bestepullukcu-alt` (CT), onaylayan ve merge eden Ali
+   (`GMG-ERP`) — madde 11. D150/4'teki "onaylayan `bestepullukcu-alt`" ifadesi bu sürüm için böyle okunur.

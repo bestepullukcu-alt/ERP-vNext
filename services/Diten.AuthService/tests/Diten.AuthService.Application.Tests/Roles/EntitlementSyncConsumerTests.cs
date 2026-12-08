@@ -457,6 +457,33 @@ public sealed class EntitlementSyncConsumerTests
 
     // ── harness ──
 
+    // MOD-0018-FU31 AC-26 (ii) (K-1 condition 1) — the REAL sync service behind the consumer: a depot Grant event for a
+    // tenant whose authoritative read does not list the depot creates no depot role there (the consumer revokes instead);
+    // the same event for a tenant whose read lists it creates the three roles.
+    // Sabotage (a): the consumer's `grantedModule is null` branch grants from the catalog (GrantModuleAsync) → roles in B → red.
+    [Fact]
+    public async Task FU31_AC26_ii_a_depot_grant_event_for_a_tenant_without_the_entitlement_creates_no_depot_role()
+    {
+        var world = new WarehouseWorld(WarehouseWorld.Catalog20());
+        var keys = PutawayPickingPackingEntitlementGrantProfileTests.Fixture20.ToArray();
+        string[] depotRoles = ["WarehouseSupervisor", "ShippingPlanner", "WarehouseOperator"];
+        var rolesInB = world.Roles.All.Count(r => r.TenantId == world.TenantB);
+
+        var withoutDepot = new EntitlementSyncConsumer(world.Service(), new FakeEntitlementClient(["goldenslim"]),
+            new FakeInbox(firstDelivery: true), NullLogger<EntitlementSyncConsumer>.Instance);
+        await withoutDepot.ConsumeAsync(Message(TenantEntitlementAddedV1.Name, world.TenantB, "PUTAWAY-PICKING-PACKING"));
+
+        Assert.Equal(rolesInB, world.Roles.All.Count(r => r.TenantId == world.TenantB));
+        Assert.All(depotRoles, name => Assert.Null(world.Role(world.TenantB, name)));
+
+        var withDepot = new EntitlementSyncConsumer(world.Service(), new FakeEntitlementClient(["PUTAWAY-PICKING-PACKING"], permissionKeys: keys),
+            new FakeInbox(firstDelivery: true), NullLogger<EntitlementSyncConsumer>.Instance);
+        await withDepot.ConsumeAsync(Message(TenantEntitlementAddedV1.Name, world.TenantA, "PUTAWAY-PICKING-PACKING"));
+
+        Assert.All(depotRoles, name => Assert.True(world.Role(world.TenantA, name)!.IsSystem));
+        Assert.Equal(rolesInB, world.Roles.All.Count(r => r.TenantId == world.TenantB));
+    }
+
     private static EntitlementSyncConsumer Build(FakeSync sync, FakeInbox inbox, FakeEntitlementClient? client = null)
         => new(sync, client ?? new FakeEntitlementClient(["MDM"]), inbox, NullLogger<EntitlementSyncConsumer>.Instance);
 

@@ -30,7 +30,6 @@ public sealed class ShipmentDispatchCoordinator(IShipmentRepository repository, 
             return Answer(replay);
         var s = await repository.GetAsync(context.Scope, request.ShipmentId, ct);
         if (s is null) return Fail(ContractErrorCodes.ShipmentNotFound, 404);
-        if (s.CorrelationId != context.CorrelationId) return Fail(ContractErrorCodes.InvalidRequest, 400);
         if (s.DispatchAttempt?.State == DispatchState.CompensationFailed)
         {
             if (await ExitAsync(s, ct) is { } blocked) return blocked;

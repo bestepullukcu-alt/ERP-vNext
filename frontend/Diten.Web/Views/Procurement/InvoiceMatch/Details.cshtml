@@ -6,7 +6,26 @@
 @{
     ViewData["Title"] = SharedLocalizer["Details"].Value;
     Layout = "_LayoutTenantShell";
+}
 
+@* WP-PROC-COMMON-01 DL-2 (UAS-001): without procurement.invoice-match.read the page draws nothing but the access-denied explanation —
+   no title, no form, no card, no button, no page script or L10n block. No redirect: the address stays.
+   Display only: the service's [HasPermission] stays the authority (UAS-001 §4). *@
+@if (!Perms.Has("procurement.invoice-match.read"))
+{
+    <partial name="_AccessDenied" model="@Localizer["InvoiceMatchTitle"].Value" />
+    return;
+}
+
+@* AC-A2: the record could not be shown at this address — "not found" only for a service 404, the access-denied
+   face for a service 403, the general error text for any other failed read. No redirect to the list. *@
+@if (ViewData["RecordState"] is string recordState)
+{
+    <partial name="~/Views/Procurement/InvoiceMatch/_RecordUnavailable.cshtml" model="recordState" />
+    return;
+}
+
+@{
     var status = Model.Status ?? "Captured";
     var statusClass = status switch
     {
@@ -285,6 +304,7 @@
             ErrorDuplicateInvoice = Localizer["ErrorDuplicateInvoice"].Value,
             ErrorInvalidState = Localizer["ErrorInvalidState"].Value,
             ErrorNotFound = Localizer["ErrorNotFound"].Value,
+            ErrorSupplierNotTransactable = Localizer["ErrorSupplierNotTransactable"].Value,
             NotAvailable = SharedLocalizer["NotAvailable"].Value
         })
     </script>

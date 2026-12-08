@@ -184,6 +184,66 @@ public sealed class ServiceClientRegistryValidationTests
         Assert.DoesNotContain(SentinelValue, exception.ToString(), StringComparison.Ordinal);
     }
 
+    // ── MOD-0033-FU03 DL-1 — TRUSTED_MDM_REFERENCE_CONSUMER declarations ────────────────────────────────────────────
+
+    [Theory]
+    [InlineData("svc-manufacturing", "Diten.Manufacturing")]
+    [InlineData("svc-supplychain", "Diten.SupplyChain")]
+    [InlineData("svc-goal", "Diten.GOAL")]
+    public void Startup_WhenAReferenceClientIsDeclaredForTheMdmAudience_AcceptsIt(string clientCode, string serviceName)
+    {
+        // AC-8: the three owner-confirmed declarations validate.
+        var tenant = Guid.NewGuid();
+        var settings = Entry(0, clientCode: clientCode, tenants: [tenant.ToString("D")]);
+        settings["ServiceClientRegistry:Clients:0:ServiceName"] = serviceName;
+        settings["ServiceClientRegistry:Clients:0:AllowedAudience"] = "TRUSTED_MDM_REFERENCE_CONSUMER";
+
+        using var provider = Register(settings).BuildServiceProvider();
+
+        var declared = Assert.Single(provider.GetRequiredService<ServiceClientRegistryDeclarations>().Clients);
+        Assert.Equal((clientCode, serviceName, "TRUSTED_MDM_REFERENCE_CONSUMER"),
+            (declared.ClientCode, declared.ServiceName, declared.AllowedAudience));
+        Assert.Equal([tenant], declared.Tenants);
+    }
+
+    [Theory]
+    [InlineData("Diten.SupplyChain", "TRUSTED_WORKFLOW_CONSUMER")]
+    [InlineData("Diten.MDM", "TRUSTED_MDM_REFERENCE_CONSUMER")]
+    [InlineData("Diten.Manufacturing", "TRUSTED_AUDIT_SOURCE_INGEST")]
+    [InlineData("Diten.GOAL", "TRUSTED_REFERENCE_DATA_CONSUMER")]
+    [InlineData("Diten.Procurement", "TRUSTED_MDM_REFERENCE_CONSUMER")]
+    public void Startup_WhenADeclaredPairIsOutsideTheTable_Stops_NamingIndexAndFieldWithoutAValue(string serviceName, string audience)
+    {
+        // AC-8: the pair check stops startup; the message names the entry index and the field, and no value.
+        var settings = Entry(0, clientCode: "registry-validation-first");
+        foreach (var pair in Entry(1, clientCode: "svc-supplychain")) settings[pair.Key] = pair.Value;
+        settings["ServiceClientRegistry:Clients:1:ServiceName"] = serviceName;
+        settings["ServiceClientRegistry:Clients:1:AllowedAudience"] = audience;
+
+        var exception = Assert.Throws<ServiceClientRegistryConfigurationException>(() => Register(settings));
+
+        Assert.Equal("Configuration error: ServiceClientRegistry:Clients[1] ServiceName is not a service the issuer accepts.", exception.Message);
+        Assert.DoesNotContain(serviceName, exception.ToString(), StringComparison.Ordinal);
+        Assert.DoesNotContain(audience, exception.ToString(), StringComparison.Ordinal);
+        Assert.DoesNotContain("svc-supplychain", exception.ToString(), StringComparison.Ordinal);
+    }
+
+    [Theory]
+    [InlineData(true)]
+    [InlineData(false)]
+    public void Startup_WhenAReferenceClientDeclarationHasNoAudience_Stops(bool keyPresent)
+    {
+        // AC-5: a new client without AllowedAudience never reaches the legacy audit default — startup stops.
+        var settings = Entry(0, clientCode: "svc-manufacturing");
+        settings["ServiceClientRegistry:Clients:0:ServiceName"] = "Diten.Manufacturing";
+        if (keyPresent) settings["ServiceClientRegistry:Clients:0:AllowedAudience"] = "";
+        else settings.Remove("ServiceClientRegistry:Clients:0:AllowedAudience");
+
+        var exception = Assert.Throws<ServiceClientRegistryConfigurationException>(() => Register(settings));
+
+        Assert.Equal("Configuration error: ServiceClientRegistry:Clients[0] AllowedAudience is required.", exception.Message);
+    }
+
     private static IServiceCollection Register(Dictionary<string, string?> settings)
     {
         var services = new ServiceCollection();

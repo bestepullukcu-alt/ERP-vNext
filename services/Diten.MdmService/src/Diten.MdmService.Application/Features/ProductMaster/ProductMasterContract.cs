@@ -1,6 +1,8 @@
 using System.Globalization;
 using System.Text.Json.Nodes;
 using Diten.MdmService.Application.Contracts.ReferenceData;
+using Diten.MdmService.Application.Features.Gs1CompanyPrefixes;
+using Diten.MdmService.Application.Features.ProductItemSkuMaster.ProductIdentifiers;
 using Diten.MdmService.Application.Features.ItemMaster;
 using Diten.MdmService.Domain.Entities;
 using Diten.MdmService.Domain.Enums;
@@ -295,6 +297,57 @@ public static class ProductMasterContract
         if (days is not null) node["shelfLifeDaysSource"] = source;
     }
 
+    // ------------------------------------------------------------------------------------------- identifiers (FU07)
+
+    /// <summary>
+    /// MOD-0290-FU07 DL-1 (pack §16, contract draft.17) — <c>SkuRef.identifiers[]</c>: the record's Active and Retired
+    /// GTINs (withdrawn ones never). With none the field is NOT written (neither [] nor null); the v1.0 <c>gtin</c> keeps
+    /// its meaning (the Finished Good's sales box; null on an LSKU and an item — AK-2, AK-11).
+    /// </summary>
+    public static JsonObject WithIdentifiers(JsonObject skuRef, IEnumerable<ProductIdentifier> rows)
+    {
+        var shown = rows.Where(row => !row.IsDeleted
+                                      && row.Status is ProductIdentifierStatus.Active or ProductIdentifierStatus.Retired)
+            .OrderBy(row => row.PackagingLevel).ThenBy(row => row.Gtin, StringComparer.Ordinal)
+            .ToList();
+        if (shown.Count == 0) return skuRef;
+        skuRef["identifiers"] = new JsonArray(shown.Select(row => (JsonNode?)new JsonObject
+        {
+            ["gtin"] = row.Gtin,
+            ["packagingLevel"] = row.PackagingLevel.ToString(),
+            ["status"] = row.Status.ToString(),
+            ["origin"] = row.Origin.ToString()
+        }).ToArray());
+        return skuRef;
+    }
+
+    /// <summary>The contract's GtinResolution (GET /identifiers/{gtin}, AK-7).</summary>
+    public static JsonObject GtinResolution(GtinResolutionView view) => new()
+    {
+        ["gtin"] = view.Gtin,
+        ["packagingLevel"] = view.PackagingLevel,
+        ["targetKind"] = view.TargetKind,
+        ["targetId"] = Id(view.TargetId),
+        ["skuLevel"] = view.SkuLevel,
+        ["canonicalCode"] = view.CanonicalCode,
+        ["status"] = view.Status,
+        ["origin"] = view.Origin,
+        ["targetLifecycleStatus"] = view.TargetLifecycleStatus,
+        ["contractVersion"] = ContractVersion
+    };
+
+    /// <summary>The contract's Gs1CompanyPrefixList (GET /gs1-company-prefixes): the ACTIVE prefixes.</summary>
+    public static JsonObject Gs1CompanyPrefixList(IEnumerable<Gs1CompanyPrefixView> prefixes) => new()
+    {
+        ["items"] = new JsonArray(prefixes.Where(prefix => prefix.Status == nameof(Gs1CompanyPrefixStatus.Active))
+            .Select(prefix => (JsonNode?)new JsonObject
+            {
+                ["prefix"] = prefix.Prefix,
+                ["validFrom"] = prefix.ValidFrom.ToUniversalTime().ToString("yyyy-MM-dd'T'HH:mm:ss.fffK", CultureInfo.InvariantCulture)
+            }).ToArray()),
+        ["contractVersion"] = ContractVersion
+    };
+
     // ------------------------------------------------------------------------------------------- link, uom
 
     public static JsonObject SkuProductLink(Guid skuId, string level, Guid itemId, string itemKind) => new()
@@ -361,6 +414,8 @@ public static class ProductMasterContract
         InvalidParameter => "A request parameter is missing or not valid.",
         InvalidRef => "A reference is not in a valid shape.",
         RequestTooLarge => "The request body is larger than 64 KB.",
+        ProductIdentifierCodes.GtinInvalid => "The GTIN is not 8, 12, 13 or 14 digits with a valid check digit.",
+        ProductIdentifierCodes.UnknownGtin => "No identifier with this GTIN.",
         _ => "The product master could not answer."
     };
 

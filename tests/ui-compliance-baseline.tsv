@@ -102,14 +102,12 @@ CRM/EligibilityPolicies	CI-3	Compact reference has Details.cshtml	-	sahip karar�
 CRM/EligibilityPolicies	CI-3	Data mode declared (data_mode in the module pack, data-dt-data-mode on the <table>)	-	sahip kararı pss-mod0286-taban-01 (ilk taban, 2026-10-27)	FU-14	commercial-suite
 CRM/EligibilityPolicies	CI-3	Shaped placeholder: shared _TableSkeleton partial	-	sahip kararı pss-mod0286-taban-01 (ilk taban, 2026-10-27)	FU-14	commercial-suite
 CRM/EligibilityPolicies	CI-3	_DataTable.cshtml has select-all checkbox header (dt-checkboxes-select-all)	-	sahip kararı pss-mod0286-taban-01 (ilk taban, 2026-10-27)	FU-14	commercial-suite
-CRM/EligibilityPolicies	CI-3	direct-gateway profile uses window.API service base	-	sahip kararı pss-mod0286-taban-01 (ilk taban, 2026-10-27)	FU-14	commercial-suite
 CRM/EligibilityPolicies	CI-3	index.js calls bulk endpoint (.../bulk)	-	sahip kararı pss-mod0286-taban-01 (ilk taban, 2026-10-27)	FU-14	commercial-suite
 CRM/EligibilityPolicies	CI-3	index.js declares bulk action config (bulkOptions / bulkBarSelector)	-	sahip kararı pss-mod0286-taban-01 (ilk taban, 2026-10-27)	FU-14	commercial-suite
 CRM/EligibilityPolicies	CI-3	index.js uses shared reload-with-toast lifecycle (DitenDataTable.reloadWithToast)	-	sahip kararı pss-mod0286-taban-01 (ilk taban, 2026-10-27)	FU-14	commercial-suite
 CRM/EligibilityPolicies	CI-3	index.js wires bulk delete trigger (#btnBulkDelete | .bulk-delete-btn | [data-bulk-action])	-	sahip kararı pss-mod0286-taban-01 (ilk taban, 2026-10-27)	FU-14	commercial-suite
 CRM/EligibilityPolicies	CI-3	index.js wires bulk selection (getSelectedIds(...) or onBulkAction)	-	sahip kararı pss-mod0286-taban-01 (ilk taban, 2026-10-27)	FU-14	commercial-suite
 CRM/EligibilityPolicies	CI-3	index.js wires clear-selection (clearSelectionSelector or clearSelection())	-	sahip kararı pss-mod0286-taban-01 (ilk taban, 2026-10-27)	FU-14	commercial-suite
-CRM/EligibilityPolicies	CI-3	personalizationClient sends tenant header only for tenant users	-	sahip kararı pss-mod0286-taban-01 (ilk taban, 2026-10-27)	FU-4	developer-enablement
 CRM/EligibilityPolicies	CI-6	Views/CRM/EligibilityPolicies/_Evaluate.cshtml	1	sahip kararı pss-mod0286-taban-01 (ilk taban, 2026-10-27)	FU-14	commercial-suite
 CRM/EligibilityPolicies	CI-9	wwwroot/assets/js/CRM/EligibilityPolicies/index.js:yok:savedView	-	sahip kararı pss-mod0286-taban-01 (ilk taban, 2026-10-27)	FU-14	commercial-suite
 CRM/EligibilityPolicies	CI-10	wwwroot/assets/js/CRM/EligibilityPolicies/index.js	4	sahip kararı pss-mod0286-taban-01 (ilk taban, 2026-10-27)	FU-14	commercial-suite
@@ -151,14 +149,12 @@ CRM/KnowledgePaths	CI-3	Compact reference has Details.cshtml	-	sahip kararı pss
 CRM/KnowledgePaths	CI-3	Data mode declared (data_mode in the module pack, data-dt-data-mode on the <table>)	-	sahip kararı pss-mod0286-taban-01 (ilk taban, 2026-10-27)	FU-14	commercial-suite
 CRM/KnowledgePaths	CI-3	Shaped placeholder: shared _TableSkeleton partial	-	sahip kararı pss-mod0286-taban-01 (ilk taban, 2026-10-27)	FU-14	commercial-suite
 CRM/KnowledgePaths	CI-3	_DataTable.cshtml has select-all checkbox header (dt-checkboxes-select-all)	-	sahip kararı pss-mod0286-taban-01 (ilk taban, 2026-10-27)	FU-14	commercial-suite
-CRM/KnowledgePaths	CI-3	direct-gateway profile uses window.API service base	-	sahip kararı pss-mod0286-taban-01 (ilk taban, 2026-10-27)	FU-14	commercial-suite
 CRM/KnowledgePaths	CI-3	index.js calls bulk endpoint (.../bulk)	-	sahip kararı pss-mod0286-taban-01 (ilk taban, 2026-10-27)	FU-14	commercial-suite
 CRM/KnowledgePaths	CI-3	index.js declares bulk action config (bulkOptions / bulkBarSelector)	-	sahip kararı pss-mod0286-taban-01 (ilk taban, 2026-10-27)	FU-14	commercial-suite
 CRM/KnowledgePaths	CI-3	index.js uses shared reload-with-toast lifecycle (DitenDataTable.reloadWithToast)	-	sahip kararı pss-mod0286-taban-01 (ilk taban, 2026-10-27)	FU-14	commercial-suite
 CRM/KnowledgePaths	CI-3	index.js wires bulk delete trigger (#btnBulkDelete | .bulk-delete-btn | [data-bulk-action])	-	sahip kararı pss-mod0286-taban-01 (ilk taban, 2026-10-27)	FU-14	commercial-suite
 CRM/KnowledgePaths	CI-3	index.js wires bulk selection (getSelectedIds(...) or onBulkAction)	-	sahip kararı pss-mod0286-taban-01 (ilk taban, 2026-10-27)	FU-14	commercial-suite
 CRM/KnowledgePaths	CI-3	index.js wires clear-selection (clearSelectionSelector or clearSelection())	-	sahip kararı pss-mod0286-taban-01 (ilk taban, 2026-10-27)	FU-14	commercial-suite
-CRM/KnowledgePaths	CI-3	personalizationClient sends tenant header only for tenant users	-	sahip kararı pss-mod0286-taban-01 (ilk taban, 2026-10-27)	FU-4	developer-enablement
 CRM/KnowledgePaths	CI-6	Views/CRM/KnowledgePaths/_Form.cshtml	2	sahip kararı pss-mod0286-taban-01 (ilk taban, 2026-10-27)	FU-14	commercial-suite
 CRM/KnowledgePaths	CI-6	wwwroot/assets/js/CRM/KnowledgePaths/presentation-notes.js	1	sahip kararı pss-mod0286-taban-01 (ilk taban, 2026-10-27)	FU-14	commercial-suite
 CRM/KnowledgePaths	CI-9	wwwroot/assets/js/CRM/KnowledgePaths/index.js:yok:savedView	-	sahip kararı pss-mod0286-taban-01 (ilk taban, 2026-10-27)	FU-14	commercial-suite
@@ -264,21 +260,18 @@ CRM/VisitFrequencyPolicies	CI-3	_IndexL10n.cshtml provides Import	-	sahip karar�
 CRM/VisitFrequencyPolicies	CI-3	_IndexL10n.cshtml provides Passive	-	sahip kararı pss-mod0286-taban-01 (ilk taban, 2026-10-27)	FU-14	commercial-suite
 CRM/VisitFrequencyPolicies	CI-3	_IndexL10n.cshtml provides Unknown	-	sahip kararı pss-mod0286-taban-01 (ilk taban, 2026-10-27)	FU-14	commercial-suite
 CRM/VisitFrequencyPolicies	CI-3	_IndexL10n.cshtml provides ViewDetails	-	sahip kararı pss-mod0286-taban-01 (ilk taban, 2026-10-27)	FU-14	commercial-suite
-CRM/VisitFrequencyPolicies	CI-3	direct-gateway profile uses window.API service base	-	sahip kararı pss-mod0286-taban-01 (ilk taban, 2026-10-27)	FU-14	commercial-suite
 CRM/VisitFrequencyPolicies	CI-3	index.js calls bulk endpoint (.../bulk)	-	sahip kararı pss-mod0286-taban-01 (ilk taban, 2026-10-27)	FU-14	commercial-suite
 CRM/VisitFrequencyPolicies	CI-3	index.js declares bulk action config (bulkOptions / bulkBarSelector)	-	sahip kararı pss-mod0286-taban-01 (ilk taban, 2026-10-27)	FU-14	commercial-suite
 CRM/VisitFrequencyPolicies	CI-3	index.js uses shared reload-with-toast lifecycle (DitenDataTable.reloadWithToast)	-	sahip kararı pss-mod0286-taban-01 (ilk taban, 2026-10-27)	FU-14	commercial-suite
 CRM/VisitFrequencyPolicies	CI-3	index.js wires bulk delete trigger (#btnBulkDelete | .bulk-delete-btn | [data-bulk-action])	-	sahip kararı pss-mod0286-taban-01 (ilk taban, 2026-10-27)	FU-14	commercial-suite
 CRM/VisitFrequencyPolicies	CI-3	index.js wires bulk selection (getSelectedIds(...) or onBulkAction)	-	sahip kararı pss-mod0286-taban-01 (ilk taban, 2026-10-27)	FU-14	commercial-suite
 CRM/VisitFrequencyPolicies	CI-3	index.js wires clear-selection (clearSelectionSelector or clearSelection())	-	sahip kararı pss-mod0286-taban-01 (ilk taban, 2026-10-27)	FU-14	commercial-suite
-CRM/VisitFrequencyPolicies	CI-3	personalizationClient sends tenant header only for tenant users	-	sahip kararı pss-mod0286-taban-01 (ilk taban, 2026-10-27)	FU-4	developer-enablement
 CRM/VisitFrequencyPolicies	CI-9	wwwroot/assets/js/CRM/VisitFrequencyPolicies/index.js:yok:savedView	-	sahip kararı pss-mod0286-taban-01 (ilk taban, 2026-10-27)	FU-14	commercial-suite
 CRM/VisitFrequencyPolicies	CI-10	wwwroot/assets/js/CRM/VisitFrequencyPolicies/index.js	4	sahip kararı pss-mod0286-taban-01 (ilk taban, 2026-10-27)	FU-14	commercial-suite
 CRM/VisitPlanning	CI-3	Data mode declared (data_mode in the module pack, data-dt-data-mode on the <table>)	-	sahip kararı pss-mod0286-taban-01 (ilk taban, 2026-10-27)	FU-14	commercial-suite
 CRM/VisitPlanning	CI-3	No hard-coded page cap in the page's JS	-	sahip kararı pss-mod0286-taban-01 (ilk taban, 2026-10-27)	FU-14	commercial-suite
 CRM/VisitPlanning	CI-3	Shaped placeholder: shared _TableSkeleton partial	-	sahip kararı pss-mod0286-taban-01 (ilk taban, 2026-10-27)	FU-14	commercial-suite
 CRM/VisitPlanning	CI-3	_DataTable.cshtml has select-all checkbox header (dt-checkboxes-select-all)	-	sahip kararı pss-mod0286-taban-01 (ilk taban, 2026-10-27)	FU-14	commercial-suite
-CRM/VisitPlanning	CI-3	direct-gateway profile uses window.API service base	-	sahip kararı pss-mod0286-taban-01 (ilk taban, 2026-10-27)	FU-14	commercial-suite
 CRM/VisitPlanning	CI-3	index.js calls bulk endpoint (.../bulk)	-	sahip kararı pss-mod0286-taban-01 (ilk taban, 2026-10-27)	FU-14	commercial-suite
 CRM/VisitPlanning	CI-3	index.js declares bulk action config (bulkOptions / bulkBarSelector)	-	sahip kararı pss-mod0286-taban-01 (ilk taban, 2026-10-27)	FU-14	commercial-suite
 CRM/VisitPlanning	CI-3	index.js uses shared reload-with-toast lifecycle (DitenDataTable.reloadWithToast)	-	sahip kararı pss-mod0286-taban-01 (ilk taban, 2026-10-27)	FU-14	commercial-suite
@@ -1560,7 +1553,6 @@ SupplyChain/Claims	CI-3	_IndexL10n.cshtml provides ShowAll	-	sahip kararı pss-m
 SupplyChain/Claims	CI-3	_IndexL10n.cshtml provides Status	-	sahip kararı pss-mod0286-taban-01 (ilk taban, 2026-10-27)	FU-14	supply-chain-execution
 SupplyChain/Claims	CI-3	_IndexL10n.cshtml provides Unknown	-	sahip kararı pss-mod0286-taban-01 (ilk taban, 2026-10-27)	FU-14	supply-chain-execution
 SupplyChain/Claims	CI-3	_IndexL10n.cshtml provides ViewDetails	-	sahip kararı pss-mod0286-taban-01 (ilk taban, 2026-10-27)	FU-14	supply-chain-execution
-SupplyChain/Claims	CI-3	direct-gateway profile uses window.API service base	-	sahip kararı pss-mod0286-taban-01 (ilk taban, 2026-10-27)	FU-14	supply-chain-execution
 SupplyChain/Claims	CI-3	index.js calls bulk endpoint (.../bulk)	-	sahip kararı pss-mod0286-taban-01 (ilk taban, 2026-10-27)	FU-14	supply-chain-execution
 SupplyChain/Claims	CI-3	index.js declares bulk action config (bulkOptions / bulkBarSelector)	-	sahip kararı pss-mod0286-taban-01 (ilk taban, 2026-10-27)	FU-14	supply-chain-execution
 SupplyChain/Claims	CI-3	index.js defines getAuthHeaders()	-	sahip kararı pss-mod0286-taban-01 (ilk taban, 2026-10-27)	FU-14	supply-chain-execution
@@ -1569,7 +1561,6 @@ SupplyChain/Claims	CI-3	index.js uses shared reload-with-toast lifecycle (DitenD
 SupplyChain/Claims	CI-3	index.js wires bulk delete trigger (#btnBulkDelete | .bulk-delete-btn | [data-bulk-action])	-	sahip kararı pss-mod0286-taban-01 (ilk taban, 2026-10-27)	FU-14	supply-chain-execution
 SupplyChain/Claims	CI-3	index.js wires bulk selection (getSelectedIds(...) or onBulkAction)	-	sahip kararı pss-mod0286-taban-01 (ilk taban, 2026-10-27)	FU-14	supply-chain-execution
 SupplyChain/Claims	CI-3	index.js wires clear-selection (clearSelectionSelector or clearSelection())	-	sahip kararı pss-mod0286-taban-01 (ilk taban, 2026-10-27)	FU-14	supply-chain-execution
-SupplyChain/Claims	CI-3	personalizationClient sends tenant header only for tenant users	-	sahip kararı pss-mod0286-taban-01 (ilk taban, 2026-10-27)	FU-4	developer-enablement
 SupplyChain/Claims	CI-6	wwwroot/assets/js/SupplyChain/Claims/index.js	2	sahip kararı pss-mod0286-taban-01 (ilk taban, 2026-10-27)	FU-14	supply-chain-execution
 SupplyChain/Claims	CI-10	wwwroot/assets/js/SupplyChain/Claims/index.js	4	sahip kararı pss-mod0286-taban-01 (ilk taban, 2026-10-27)	FU-14	supply-chain-execution
 SupplyChain/Loads	CI-3	Data mode declared (data_mode in the module pack, data-dt-data-mode on the <table>)	-	sahip kararı pss-mod0286-taban-01 (ilk taban, 2026-10-27)	FU-14	supply-chain-execution
@@ -1643,7 +1634,6 @@ SupplyChain/Returns	CI-3	_IndexL10n.cshtml provides ShowAll	-	sahip kararı pss-
 SupplyChain/Returns	CI-3	_IndexL10n.cshtml provides Status	-	sahip kararı pss-mod0286-taban-01 (ilk taban, 2026-10-27)	FU-14	supply-chain-execution
 SupplyChain/Returns	CI-3	_IndexL10n.cshtml provides Unknown	-	sahip kararı pss-mod0286-taban-01 (ilk taban, 2026-10-27)	FU-14	supply-chain-execution
 SupplyChain/Returns	CI-3	_IndexL10n.cshtml provides ViewDetails	-	sahip kararı pss-mod0286-taban-01 (ilk taban, 2026-10-27)	FU-14	supply-chain-execution
-SupplyChain/Returns	CI-3	direct-gateway profile uses window.API service base	-	sahip kararı pss-mod0286-taban-01 (ilk taban, 2026-10-27)	FU-14	supply-chain-execution
 SupplyChain/Returns	CI-3	index.js calls bulk endpoint (.../bulk)	-	sahip kararı pss-mod0286-taban-01 (ilk taban, 2026-10-27)	FU-14	supply-chain-execution
 SupplyChain/Returns	CI-3	index.js declares bulk action config (bulkOptions / bulkBarSelector)	-	sahip kararı pss-mod0286-taban-01 (ilk taban, 2026-10-27)	FU-14	supply-chain-execution
 SupplyChain/Returns	CI-3	index.js defines getAuthHeaders()	-	sahip kararı pss-mod0286-taban-01 (ilk taban, 2026-10-27)	FU-14	supply-chain-execution
@@ -1652,7 +1642,6 @@ SupplyChain/Returns	CI-3	index.js uses shared reload-with-toast lifecycle (Diten
 SupplyChain/Returns	CI-3	index.js wires bulk delete trigger (#btnBulkDelete | .bulk-delete-btn | [data-bulk-action])	-	sahip kararı pss-mod0286-taban-01 (ilk taban, 2026-10-27)	FU-14	supply-chain-execution
 SupplyChain/Returns	CI-3	index.js wires bulk selection (getSelectedIds(...) or onBulkAction)	-	sahip kararı pss-mod0286-taban-01 (ilk taban, 2026-10-27)	FU-14	supply-chain-execution
 SupplyChain/Returns	CI-3	index.js wires clear-selection (clearSelectionSelector or clearSelection())	-	sahip kararı pss-mod0286-taban-01 (ilk taban, 2026-10-27)	FU-14	supply-chain-execution
-SupplyChain/Returns	CI-3	personalizationClient sends tenant header only for tenant users	-	sahip kararı pss-mod0286-taban-01 (ilk taban, 2026-10-27)	FU-4	developer-enablement
 SupplyChain/Returns	CI-6	wwwroot/assets/js/SupplyChain/Returns/index.js	2	sahip kararı pss-mod0286-taban-01 (ilk taban, 2026-10-27)	FU-14	supply-chain-execution
 SupplyChain/Returns	CI-10	wwwroot/assets/js/SupplyChain/Returns/index.js	1	sahip kararı pss-mod0286-taban-01 (ilk taban, 2026-10-27)	FU-14	supply-chain-execution
 SupplyChain/SandopPlans	CI-6	Views/SupplyChain/SandopPlans/Details.cshtml	1	sahip kararı pss-mod0286-taban-01 (ilk taban, 2026-10-27)	FU-14	supply-chain-execution
@@ -2152,6 +2141,19 @@ Recall	CI-6	Views/Recall/_Header.cshtml	1	sahip kararı tek-seviye-borc-01 (tek 
 Tasks	CI-7	wwwroot/assets/js/Tasks/reassign.js	2	sahip kararı tek-seviye-borc-01 (tek seviye sayfalar, 2026-10-31)	FU-16	platform-shared-services
 WorkCenterNext	CI-7	wwwroot/assets/js/WorkCenterNext/app.js	10	sahip kararı tek-seviye-borc-01 (tek seviye sayfalar, 2026-10-31)	FU-16	platform-shared-services
 WorkCenterNext	CI-10	wwwroot/assets/js/WorkCenterNext/app.js	1	sahip kararı tek-seviye-borc-01 (tek seviye sayfalar, 2026-10-31)	FU-16	platform-shared-services
+Commercial/FxRates	CI-3	Server mode: export declared server-side (BL-452	-	sahip kararı crm-sync-s1b-uic-01 (Beste, 2026-11-14): dışa aktarma MOD-0156 ekiyle (FU-0156-EXPORT)	FU-14	commercial-suite
+Commercial/FxRates	CI-3	direct-gateway profile uses window.API service base	-	sahip kararı crm-sync-s1b-uic-01 (Beste, 2026-11-14): seçici yanlış alarmı — ortak vekil /Commercial/Pricing/api UIC-01 kalıbı tanınmıyor; düzeltme FU-0286-UIC-PROXY (seçici)	FU-14	commercial-suite
+Commercial/FxRates	CI-3	personalizationClient sends tenant header only for tenant users	-	sahip kararı crm-sync-s1b-uic-01 (Beste, 2026-11-14): seçici yanlış alarmı — ortak vekil /Commercial/Pricing/api UIC-01 kalıbı tanınmıyor; düzeltme FU-0286-UIC-PROXY (seçici)	FU-14	commercial-suite
+Commercial/PriceLists	CI-3	direct-gateway profile uses window.API service base	-	sahip kararı crm-sync-s1b-uic-01 (Beste, 2026-11-14): seçici yanlış alarmı — ortak vekil /Commercial/Pricing/api UIC-01 kalıbı tanınmıyor; düzeltme FU-0286-UIC-PROXY (seçici)	FU-14	commercial-suite
+Commercial/PriceLists	CI-3	personalizationClient sends tenant header only for tenant users	-	sahip kararı crm-sync-s1b-uic-01 (Beste, 2026-11-14): seçici yanlış alarmı — ortak vekil /Commercial/Pricing/api UIC-01 kalıbı tanınmıyor; düzeltme FU-0286-UIC-PROXY (seçici)	FU-14	commercial-suite
+Commercial/PricingHistory	CI-3	Server mode: export declared server-side (BL-452	-	sahip kararı crm-sync-s1b-uic-01 (Beste, 2026-11-14): dışa aktarma MOD-0156 ekiyle (FU-0156-EXPORT)	FU-14	commercial-suite
+Commercial/PricingHistory	CI-3	direct-gateway profile uses window.API service base	-	sahip kararı crm-sync-s1b-uic-01 (Beste, 2026-11-14): seçici yanlış alarmı — ortak vekil /Commercial/Pricing/api UIC-01 kalıbı tanınmıyor; düzeltme FU-0286-UIC-PROXY (seçici)	FU-14	commercial-suite
+Commercial/PricingHistory	CI-3	index.js defines getAuthHeaders()	-	sahip kararı crm-sync-s1b-uic-01 (Beste, 2026-11-14): seçici yanlış alarmı — sayfanın kendi fetch'i yok, istekleri fabrika atıyor; düzeltme FU-0286-UIC-PROXY (seçici)	FU-14	commercial-suite
+Commercial/PricingHistory	CI-3	index.js uses getAuthHeaders() in fetch headers	-	sahip kararı crm-sync-s1b-uic-01 (Beste, 2026-11-14): seçici yanlış alarmı — sayfanın kendi fetch'i yok, istekleri fabrika atıyor; düzeltme FU-0286-UIC-PROXY (seçici)	FU-14	commercial-suite
+Commercial/PricingHistory	CI-3	personalizationClient sends tenant header only for tenant users	-	sahip kararı crm-sync-s1b-uic-01 (Beste, 2026-11-14): seçici yanlış alarmı — ortak vekil /Commercial/Pricing/api UIC-01 kalıbı tanınmıyor; düzeltme FU-0286-UIC-PROXY (seçici)	FU-14	commercial-suite
+Commercial/PricingRules	CI-3	Server mode: export declared server-side (BL-452	-	sahip kararı crm-sync-s1b-uic-01 (Beste, 2026-11-14): dışa aktarma MOD-0156 ekiyle (FU-0156-EXPORT)	FU-14	commercial-suite
+Commercial/PricingRules	CI-3	direct-gateway profile uses window.API service base	-	sahip kararı crm-sync-s1b-uic-01 (Beste, 2026-11-14): seçici yanlış alarmı — ortak vekil /Commercial/Pricing/api UIC-01 kalıbı tanınmıyor; düzeltme FU-0286-UIC-PROXY (seçici)	FU-14	commercial-suite
+Commercial/PricingRules	CI-3	personalizationClient sends tenant header only for tenant users	-	sahip kararı crm-sync-s1b-uic-01 (Beste, 2026-11-14): seçici yanlış alarmı — ortak vekil /Commercial/Pricing/api UIC-01 kalıbı tanınmıyor; düzeltme FU-0286-UIC-PROXY (seçici)	FU-14	commercial-suite
 DecompositionTreeBuilder	CI-7	wwwroot/assets/js/pages/decomposition/decompositionPage.js	1	sahip kararı fu01-satir-sahipleri (2026-11-01)	FU-19	portfolio-delivery
 DeliveryExecutionManagement	CI-6	wwwroot/assets/js/pages/delivery-execution/initiatives.js	1	sahip kararı fu01-satir-sahipleri (2026-11-01)	FU-19	portfolio-delivery
 DemandIdeas	CI-7	wwwroot/assets/js/pages/demand-ideas/demandIdeaCapture.js	2	sahip kararı fu01-satir-sahipleri (2026-11-01)	FU-19	portfolio-delivery

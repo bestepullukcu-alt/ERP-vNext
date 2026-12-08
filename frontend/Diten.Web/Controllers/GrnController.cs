@@ -3,6 +3,7 @@ using System.Net.Http.Headers;
 using System.Net.Http.Json;
 using System.Text.Json;
 using Diten.Web.Models.Procurement.Grn;
+using Diten.Web.Views.Procurement.Grn;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Localization;
@@ -22,13 +23,33 @@ public sealed class GrnController : Controller
 {
     private const string ViewRoot = "~/Views/Procurement/Grn";
 
+    // WP-PROC-COMMON-01 DL-2: ViewData key the Edit / Details views read when the record could not be shown.
+    internal const string RecordStateKey = "RecordState";
+
+    private enum RecordState { Found, NotFound, Forbidden, Failed }
+
     // GrnStatus enum ordinals (GoodsReceipt.cs). Enums serialize numerically (no JsonStringEnumConverter on
     // the service) → map ordinals to canonical contract names. ASSUMPTION-GRN-FE-02.
     private static readonly string[] GrnStatusNames = ["Draft", "Posted", "Reversed"];
 
+    // WP-PROC-COMMON-01 DL-1: Procurement error codes (Response.Fail) → page resource keys (GrnIndex.*.resx).
+    // Codes are never shown raw; an unmapped code, a free-text validator message or a non-JSON body falls back to
+    // the shared GatewayError text, a 403 is AccessDenied and a transport failure never shows the exception message.
+    private static readonly Dictionary<string, string> ErrorCodeKeys = new(StringComparer.Ordinal)
+    {
+        ["CONFLICT"] = "ErrorConflict",
+        ["INVALID_STATE"] = "ErrorInvalidState",
+        ["NOT_FOUND"] = "ErrorNotFound",
+        ["UNKNOWN_GRN"] = "ErrorUnknownGrn",
+        ["UNKNOWN_ITEM"] = "ErrorUnknownItem",
+        ["UNKNOWN_PO"] = "ErrorUnknownPo",
+        ["VALIDATION_FAILED"] = "ErrorValidationFailed"
+    };
+
     private readonly HttpClient _httpClient;
     private readonly string _gatewayUrl;
     private readonly IStringLocalizer<SharedResource> _sharedLocalizer;
+    private readonly IStringLocalizer<GrnIndex> _localizer;
     private readonly ILogger<GrnController> _logger;
     private readonly JsonSerializerOptions _jsonOptions = new(JsonSerializerDefaults.Web)
     {
@@ -39,12 +60,14 @@ public sealed class GrnController : Controller
         HttpClient httpClient,
         IConfiguration configuration,
         IStringLocalizer<SharedResource> sharedLocalizer,
+        IStringLocalizer<GrnIndex> localizer,
         ILogger<GrnController> logger)
     {
         _httpClient = httpClient;
         _gatewayUrl = configuration["GatewayUrl"]
             ?? throw new InvalidOperationException("GatewayUrl configuration is required.");
         _sharedLocalizer = sharedLocalizer;
+        _localizer = localizer;
         _logger = logger;
     }
 
@@ -88,24 +111,14 @@ public sealed class GrnController : Controller
         catch (Exception ex)
         {
             _logger.LogError(ex, "GRN create failed.");
-            AddGatewayErrorsToModelState(BuildExceptionErrors(ex));
+            ModelState.AddModelError(string.Empty, _sharedLocalizer["GatewayError"].Value);
         }
 
         return View($"{ViewRoot}/Create.cshtml", model);
     }
 
     [HttpGet("Edit/{id}")]
-    public async Task<IActionResult> Edit(string id)
-    {
-        var model = await LoadEditModelAsync(id);
-        if (model is null)
-        {
-            TempData["ErrorMessage"] = _sharedLocalizer["GatewayError"].Value;
-            return RedirectToAction(nameof(Index));
-        }
-
-        return View($"{ViewRoot}/Edit.cshtml", model);
-    }
+    public Task<IActionResult> Edit(string id) => RecordPageAsync("Edit", id);
 
     // The GRN-EVENT contract exposes no update endpoint (create + reverse only; a receipt is corrected by a
     // reverse movement, not an edit — DEC-INV-07 append-only). We do NOT fabricate a gateway update call
@@ -122,17 +135,7 @@ public sealed class GrnController : Controller
     }
 
     [HttpGet("Details/{id}")]
-    public async Task<IActionResult> Details(string id)
-    {
-        var model = await LoadEditModelAsync(id);
-        if (model is null)
-        {
-            TempData["ErrorMessage"] = _sharedLocalizer["GatewayError"].Value;
-            return RedirectToAction(nameof(Index));
-        }
-
-        return View($"{ViewRoot}/Details.cshtml", model);
-    }
+    public Task<IActionResult> Details(string id) => RecordPageAsync("Details", id);
 
     [HttpGet("get/{id}")]
     public async Task<IActionResult> GetById(string id)
@@ -176,26 +179,61 @@ public sealed class GrnController : Controller
         catch (Exception ex)
         {
             _logger.LogError(ex, "GRN lifecycle proxy failed for {Path}.", path);
-            return StatusCode(StatusCodes.Status502BadGateway, new { success = false, errors = new[] { ex.GetBaseException().Message } });
+            return StatusCode(StatusCodes.Status502BadGateway, new { success = false, errors = new[] { _sharedLocalizer["GatewayError"].Value } });
         }
     }
 
-    private async Task<GrnEditViewModel?> LoadEditModelAsync(string id)
+    // WP-PROC-COMMON-01 DL-2 (MOD-0142 DL-3; AC-A2, UAS-001 §2): an unreadable record never sends the user back to the list.
+    // The page answers at the same address: a service 404 → "record not found" (HTTP 404); a service 403 → the
+    // access-denied face; any other failed read (5xx, non-JSON body, transport failure) → the general error text,
+    // never "not found". The view's permission gate stands in front of all three, so a user without the page
+    // permission sees only the access-denied face and the record's existence does not leak.
+    private async Task<IActionResult> RecordPageAsync(string page, string id, Func<GrnEditViewModel, Task>? enrich = null)
     {
-        var grn = await LoadGrnAsync(id);
-        return grn is null ? null : ToEditModel(grn);
+        var (record, state) = await ReadGrnAsync(id);
+        if (record is not null)
+        {
+            var model = ToEditModel(record);
+            if (enrich is not null)
+                await enrich(model);
+            return View($"{ViewRoot}/{page}.cshtml", model);
+        }
+
+        ViewData[RecordStateKey] = state.ToString();
+        Response.StatusCode = state switch
+        {
+            RecordState.NotFound => StatusCodes.Status404NotFound,
+            RecordState.Failed => StatusCodes.Status502BadGateway,
+            _ => StatusCodes.Status200OK
+        };
+        return View($"{ViewRoot}/{page}.cshtml", new GrnEditViewModel());
     }
 
-    private async Task<GrnResponseApiModel?> LoadGrnAsync(string id)
+    private async Task<GrnResponseApiModel?> LoadGrnAsync(string id) => (await ReadGrnAsync(id)).Record;
+
+    private async Task<(GrnResponseApiModel? Record, RecordState State)> ReadGrnAsync(string id)
     {
         if (!AddAuthHeaders())
-            return null;
+            return (null, RecordState.Failed);
 
-        var response = await _httpClient.GetAsync($"{_gatewayUrl}/api/grn/{Uri.EscapeDataString(id)}");
-        if (!response.IsSuccessStatusCode)
-            return null;
+        try
+        {
+            var response = await _httpClient.GetAsync($"{_gatewayUrl}/api/grn/{Uri.EscapeDataString(id)}");
+            if (response.StatusCode == HttpStatusCode.NotFound)
+                return (null, RecordState.NotFound);
+            if (response.StatusCode == HttpStatusCode.Forbidden)
+                return (null, RecordState.Forbidden);
+            if (!response.IsSuccessStatusCode)
+                return (null, RecordState.Failed);
 
-        return await ReadDataAsync<GrnResponseApiModel>(response);
+            var record = await ReadDataAsync<GrnResponseApiModel>(response);
+            return record is null ? (null, RecordState.Failed) : (record, RecordState.Found);
+        }
+        catch (Exception ex)
+        {
+            _logger.LogError(ex, "GRN read failed for {Id}.", id);
+            return (null, RecordState.Failed);
+        }
     }
 
     private static GrnEditViewModel ToEditModel(GrnResponseApiModel model) => new()
@@ -283,31 +321,26 @@ public sealed class GrnController : Controller
             ModelState.AddModelError(string.Empty, error);
     }
 
-    private List<string> BuildExceptionErrors(Exception ex)
-    {
-        var message = ex.GetBaseException().Message;
-        if (string.IsNullOrWhiteSpace(message))
-            message = _sharedLocalizer["GatewayError"].Value;
-
-        return [message];
-    }
+    private string LocalizeErrorCode(string code) =>
+        ErrorCodeKeys.TryGetValue(code.Trim(), out var key) ? _localizer[key].Value : _sharedLocalizer["GatewayError"].Value;
 
     private async Task<List<string>> ExtractGatewayErrorsAsync(HttpResponseMessage response)
     {
         if (response.StatusCode == HttpStatusCode.Unauthorized)
             return [_sharedLocalizer["Unauthorized"].Value];
+        if (response.StatusCode == HttpStatusCode.Forbidden)
+            return [_sharedLocalizer["AccessDenied"].Value];
 
         try
         {
             var payload = await response.Content.ReadFromJsonAsync<GatewayResponse<object>>(_jsonOptions);
-            var errors = payload?.Errors?.Where(e => !string.IsNullOrWhiteSpace(e)).ToList();
+            var errors = payload?.Errors?.Where(e => !string.IsNullOrWhiteSpace(e)).Select(LocalizeErrorCode).Distinct().ToList();
             if (errors?.Count > 0)
                 return errors;
         }
         catch { }
 
-        var raw = await response.Content.ReadAsStringAsync();
-        return [string.IsNullOrWhiteSpace(raw) ? _sharedLocalizer["GatewayError"].Value : raw];
+        return [_sharedLocalizer["GatewayError"].Value];
     }
 
     private void SetIdempotencyKey()

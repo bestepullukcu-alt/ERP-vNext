@@ -1,0 +1,115 @@
+{
+ "head": "bc14d68aa41c6973a3225b92535a413c334c267a",
+ "taban_argümanı": "1d1ba2c28fd6cb13b3a2d18f49d845bfe3857a25",
+ "taban": "1d1ba2c28fd6cb13b3a2d18f49d845bfe3857a25",
+ "taban_kuralı": "--base = talimatın Expected HEAD'i; HEAD'in atası, HEAD'den farklı, taban..HEAD'de birleştirme yok",
+ "taban_ata": true,
+ "birleştirmeler": [],
+ "commitler": [
+  "bc14d68aa41c6973a3225b92535a413c334c267a feat(mdm): legal entity lookup carries approvalStatus, create writes APPROVED, one-time legacy approval backfill and count script (MOD-0220 §22, MDM-0220-DL1)"
+ ],
+ "değişen_yollar": {
+  "scripts/data-load/mdm_legal_entity_approval_backfill_count.py": "A",
+  "scripts/tests/test_mdm_legal_entity_approval_backfill_count.py": "A",
+  "services/Diten.MdmService/src/Diten.MdmService.Api/Program.cs": "M",
+  "services/Diten.MdmService/src/Diten.MdmService.Api/Services/LegalEntities/LegalEntityApprovalStatusBackfillRunner.cs": "A",
+  "services/Diten.MdmService/src/Diten.MdmService.Application/Features/LegalEntity/Commands/BackfillLegacyLegalEntityApprovalStatusCommand.cs": "A",
+  "services/Diten.MdmService/src/Diten.MdmService.Application/Features/LegalEntity/Handlers/CommandHandlers/BackfillLegacyLegalEntityApprovalStatusHandler.cs": "A",
+  "services/Diten.MdmService/src/Diten.MdmService.Application/Features/LegalEntity/LegalEntityModels.cs": "M",
+  "services/Diten.MdmService/src/Diten.MdmService.Domain/Repositories/ILegalEntityApprovalStatusBackfillStore.cs": "A",
+  "services/Diten.MdmService/src/Diten.MdmService.Persistence/DependencyInjection.cs": "M",
+  "services/Diten.MdmService/src/Diten.MdmService.Persistence/Repositories/LegalEntityApprovalStatusBackfillStore.cs": "A",
+  "services/Diten.MdmService/tests/Diten.MdmService.Api.Tests/LegalEntityApprovalBackfillAuditTests.cs": "A",
+  "services/Diten.MdmService/tests/Diten.MdmService.Api.Tests/LegalEntityApprovalBackfillHostControlTests.cs": "A",
+  "services/Diten.MdmService/tests/Diten.MdmService.Api.Tests/LegalEntityApprovalBackfillHttpKit.cs": "A",
+  "services/Diten.MdmService/tests/Diten.MdmService.Api.Tests/LegalEntityApprovalBackfillStartupTests.cs": "A",
+  "services/Diten.MdmService/tests/Diten.MdmService.Api.Tests/LegalEntityCreateApprovedHttpTests.cs": "A",
+  "services/Diten.MdmService/tests/Diten.MdmService.Api.Tests/LegalEntityLookupConsumerReadFormTests.cs": "A",
+  "services/Diten.MdmService/tests/Diten.MdmService.Api.Tests/LegalEntityLookupValidationHttpTests.cs": "A",
+  "services/Diten.MdmService/tests/Diten.MdmService.Application.Tests/LegalEntityApprovalBackfillMongoControlTests.cs": "A",
+  "services/Diten.MdmService/tests/Diten.MdmService.Application.Tests/LegalEntityApprovalBackfillNoMaintenanceModeTests.cs": "A",
+  "services/Diten.MdmService/tests/Diten.MdmService.Application.Tests/LegalEntityApprovalBackfillOneTimeTests.cs": "A",
+  "services/Diten.MdmService/tests/Diten.MdmService.Application.Tests/LegalEntityApprovalBackfillReceiptTests.cs": "A",
+  "services/Diten.MdmService/tests/Diten.MdmService.Application.Tests/LegalEntityApprovalBackfillTestKit.cs": "A",
+  "services/Diten.MdmService/tests/Diten.MdmService.Application.Tests/LegalEntityApprovalBackfillTransferTests.cs": "A",
+  "services/Diten.MdmService/tests/Diten.MdmService.Application.Tests/LegalEntityCreateApprovedTests.cs": "A",
+  "services/Diten.MdmService/tests/Diten.MdmService.Application.Tests/LegalEntityLookupApprovalStatusTests.cs": "A",
+  "tests/architecture/TenantArchitecture.ArchitectureTests/AuditTrailStandardTests.cs": "M",
+  "tests/architecture/audit-ledger/Diten.MdmService.md": "M"
+ },
+ "izinli": {
+  "yeni_dosyalar_A": [
+   "services/Diten.MdmService/src/Diten.MdmService.Application/Features/LegalEntity/Commands/BackfillLegacyLegalEntityApprovalStatusCommand.cs",
+   "services/Diten.MdmService/src/Diten.MdmService.Application/Features/LegalEntity/Handlers/CommandHandlers/BackfillLegacyLegalEntityApprovalStatusHandler.cs",
+   "services/Diten.MdmService/src/Diten.MdmService.Domain/Repositories/ILegalEntityApprovalStatusBackfillStore.cs",
+   "services/Diten.MdmService/src/Diten.MdmService.Persistence/Repositories/LegalEntityApprovalStatusBackfillStore.cs",
+   "services/Diten.MdmService/src/Diten.MdmService.Api/Services/LegalEntities/LegalEntityApprovalStatusBackfillRunner.cs",
+   "scripts/data-load/mdm_legal_entity_approval_backfill_count.py",
+   "scripts/tests/test_mdm_legal_entity_approval_backfill_count.py"
+  ],
+  "değişen_dosyalar_M": [
+   "services/Diten.MdmService/src/Diten.MdmService.Application/Features/LegalEntity/LegalEntityModels.cs",
+   "services/Diten.MdmService/src/Diten.MdmService.Persistence/DependencyInjection.cs",
+   "services/Diten.MdmService/src/Diten.MdmService.Api/Program.cs",
+   "tests/architecture/audit-ledger/Diten.MdmService.md",
+   "tests/architecture/TenantArchitecture.ArchitectureTests/AuditTrailStandardTests.cs"
+  ],
+  "önekler": [
+   "services/Diten.MdmService/tests/",
+   "docs/records/audits/2026-11/mdm-0220-dl1/"
+  ],
+  "tests_altında": "yalnız A"
+ },
+ "izinli_dışı": [],
+ "yanlış_tür": [],
+ "eksik_izinli_dosya": [],
+ "korunan_değişen": [],
+ "recovery_runner_adlı": [],
+ "dosya_denetimleri": {
+  "AuditTrailStandardTests.cs": {
+   "silinen_satır": 0,
+   "yorum_dışı_eklenen": [
+    "        (\"Diten.MdmService\", \"mdm-sirket-onay-aktarim-makbuzu\", \"c\", \"ILegalEntityApprovalStatusBackfillStore.TransferAsync\"),"
+   ],
+   "geçti": true
+  },
+  "Diten.MdmService.md": {
+   "silinen_satır": 0,
+   "iz_satırları": [
+    "| mdm-sirket-onay-aktarim-makbuzu | c | yazıcı | ILegalEntityApprovalStatusBackfillStore.TransferAsync |"
+   ],
+   "geçti": true
+  },
+  "DependencyInjection.cs": {
+   "silinen_satır": 0,
+   "yorum_dışı_eklenen": [
+    "        services.AddScoped<ILegalEntityApprovalStatusBackfillStore, LegalEntityApprovalStatusBackfillStore>();"
+   ],
+   "geçti": true
+  },
+  "Program.cs": {
+   "silinen_satır": 0,
+   "başlangıç_çağrısı": 1,
+   "geçti": true
+  },
+  "LegalEntityApprovalBackfillNoMaintenanceModeTests.cs": {
+   "var": true,
+   "release_satırları": [],
+   "geçti": true
+  }
+ },
+ "paket_sha256": {
+  "beklenen": "0227b308ca69cf80996d68c7ac99975fad88abe4c095569d9d4325d6e5cc11d1",
+  "tabanda_ve_headde": true
+ },
+ "tutuş_kaldırma_kaydı": {
+  "yol": "docs/records/decisions/2026-11/mdm-mod0220-s22-hold-lift-owner-decision-02.md",
+  "tabanda_ve_0227b308e_bağlı": true
+ },
+ "betik_blob": {
+  "taban": "c7fe7f7d91a3aafa101ce076f7aa05464a915035",
+  "head": "c7fe7f7d91a3aafa101ce076f7aa05464a915035",
+  "aynı": true
+ },
+ "geçti": true
+}

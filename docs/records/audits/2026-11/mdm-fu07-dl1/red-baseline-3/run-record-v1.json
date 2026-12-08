@@ -1,0 +1,64 @@
+{
+ "argv": [
+  "python3",
+  "execution/domains/master-data-management/work-packs/scripts/mdm_fu07_dl1_accept.py",
+  "--base",
+  "75b277cf4581c18096b786617b1739e39f8eea86",
+  "--out-dir",
+  "docs/records/audits/2026-11/mdm-fu07-dl1/red-baseline-3"
+ ],
+ "artifacts": [
+  {
+   "bytes": 305,
+   "path": "docs/records/audits/2026-11/mdm-fu07-dl1/red-baseline-3/anchors.json",
+   "sha256": "13845a7422339c706e58a6ba45e4731b77b93bba583059f2958bdec9063f1f7f"
+  },
+  {
+   "bytes": 10429,
+   "path": "docs/records/audits/2026-11/mdm-fu07-dl1/red-baseline-3/diff-scope.json",
+   "sha256": "77b9d06c750f4b47120b0d1034e10db9b1981c5b4848254fdf38aa7fce900c2f"
+  },
+  {
+   "bytes": 125,
+   "path": "docs/records/audits/2026-11/mdm-fu07-dl1/red-baseline-3/mongod-after.txt",
+   "sha256": "fca915c038913242493b52a8382a9d5c0db94ad72f3904cbc4ff011973d928ba"
+  },
+  {
+   "bytes": 125,
+   "path": "docs/records/audits/2026-11/mdm-fu07-dl1/red-baseline-3/mongod-before.txt",
+   "sha256": "fca915c038913242493b52a8382a9d5c0db94ad72f3904cbc4ff011973d928ba"
+  },
+  {
+   "bytes": 7278,
+   "path": "docs/records/audits/2026-11/mdm-fu07-dl1/red-baseline-3/static.json",
+   "sha256": "e3f352fd15ac556ba626835d2f82bda8b1bc8758135f880fd0a74e6b24f0a9f1"
+  },
+  {
+   "bytes": 0,
+   "path": "docs/records/audits/2026-11/mdm-fu07-dl1/red-baseline-3/stderr.txt",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "bytes": 986,
+   "path": "docs/records/audits/2026-11/mdm-fu07-dl1/red-baseline-3/stdout.txt",
+   "sha256": "976da0ff9c945dcaff8aa95888ec49320cf85dc57c99668acdcf92e1f0d31d46"
+  },
+  {
+   "bytes": 69597,
+   "path": "docs/records/audits/2026-11/mdm-fu07-dl1/red-baseline-3/summary.json",
+   "sha256": "efadd3b27f7951d250748cc3cdcb3b2afe70950c7d3e9532546fb20282f86b9e"
+  }
+ ],
+ "commit": "45960590e4ff6e3ca6474795fd96576720355d5d",
+ "cwd": ".",
+ "exit": 2,
+ "finished_utc": "2026-12-02T08:36:19Z",
+ "format": "run-record-v1",
+ "out": "docs/records/audits/2026-11/mdm-fu07-dl1/red-baseline-3",
+ "started_utc": "2026-12-02T08:36:17Z",
+ "tool": {
+  "path": "scripts/run_record.py",
+  "sha256": "37bd43bae3296df1a569f73aa29d1bc15732ab703177321989aa171354ef09cf"
+ },
+ "tree": "c37d013beac2a97a3102b8d6709fab28a3c63c6d"
+}

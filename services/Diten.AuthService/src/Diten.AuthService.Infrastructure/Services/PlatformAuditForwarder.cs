@@ -50,19 +50,24 @@ public sealed class PlatformAuditForwarder : IPlatformAuditForwarder
         _logger = logger;
     }
 
-    public async Task ForwardAsync(PlatformAuditEvent auditEvent, CancellationToken ct = default)
+    // Best-effort by contract: the one forwarding path below, its answer ignored.
+    public async Task ForwardAsync(PlatformAuditEvent auditEvent, CancellationToken ct = default) =>
+        await TryForwardAsync(auditEvent, ct);
+
+    /// <summary>MOD-0360-FU01 — the forwarding itself; true only when Platform answered 2xx. Never throws.</summary>
+    public async Task<bool> TryForwardAsync(PlatformAuditEvent auditEvent, CancellationToken ct = default)
     {
         if (string.IsNullOrWhiteSpace(_options.InternalApiKey))
         {
             _logger.LogWarning("Audit forwarding skipped: Platform internal API key is not configured. RequestType={RequestType}", auditEvent.RequestType);
-            return;
+            return false;
         }
 
         // Tenant boundary: a tenant-scoped event without its tenant is never sent (Platform would refuse it anyway).
         if (auditEvent.TenantId == Guid.Empty)
         {
             _logger.LogWarning("Audit forwarding skipped: no tenant. RequestType={RequestType}", auditEvent.RequestType);
-            return;
+            return false;
         }
 
         var httpContext = _httpContextAccessor.HttpContext;
@@ -96,6 +101,7 @@ public sealed class PlatformAuditForwarder : IPlatformAuditForwarder
             SourceService = SourceServiceName,
             SourceModule,
             IsPlatformGlobal = false,
+            IsMetaAudit = auditEvent.IsMetaAudit,
             OccurredAtUtc = DateTimeOffset.UtcNow
         };
 
@@ -117,6 +123,8 @@ public sealed class PlatformAuditForwarder : IPlatformAuditForwarder
                     auditEvent.RequestType,
                     auditEvent.TenantId);
             }
+
+            return response.IsSuccessStatusCode;
         }
         catch (OperationCanceledException) when (ct.IsCancellationRequested)
         {
@@ -136,6 +144,8 @@ public sealed class PlatformAuditForwarder : IPlatformAuditForwarder
                 auditEvent.RequestType,
                 auditEvent.TenantId);
         }
+
+        return false;
     }
 
     private static (int ActorType, Guid? ActorId) ResolveActor(ClaimsPrincipal? user)

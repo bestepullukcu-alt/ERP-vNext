@@ -88,6 +88,8 @@
   <data name="ActionVerb_Run" xml:space="preserve"><value>تشغيل</value></data>
   <data name="ActionVerb_Execute" xml:space="preserve"><value>تنفيذ</value></data>
   <data name="ActionVerb_Retry" xml:space="preserve"><value>إعادة المحاولة</value></data>
+  <data name="ActionVerb_RecordDepotResponse" xml:space="preserve"><value>تسجيل رد المستودع</value></data>
+  <data name="ActionVerb_RetryTransmission" xml:space="preserve"><value>إعادة محاولة الإرسال</value></data>
   <data name="ActionVerb_Evaluate" xml:space="preserve"><value>تقييم</value></data>
   <data name="ActionVerb_Initialize" xml:space="preserve"><value>تهيئة</value></data>
   <data name="ActionVerb_Compare" xml:space="preserve"><value>مقارنة</value></data>

@@ -110,7 +110,10 @@ public sealed class CreateUserCommandHandler : IRequestHandler<CreateUserCommand
         if (request.CallerCanManageAccountKind
             && !string.IsNullOrWhiteSpace(request.AccountKind)
             && Enum.TryParse<AccountKind>(request.AccountKind.Trim(), ignoreCase: true, out var kind)
-            && Enum.IsDefined(kind))
+            && Enum.IsDefined(kind)
+            // MOD-0360-FU01 (S-2) — never Supplier from this path (the validator refuses the word first; this is the
+            // handler's own line): a supplier account is opened by the supplier binding create command only.
+            && kind != AccountKind.Supplier)
         {
             return kind;
         }

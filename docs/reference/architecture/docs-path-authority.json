@@ -2,13 +2,13 @@
   "schemaVersion": 1,
   "status": "APPROVED",
   "decision": {
-    "path": "docs/records/decisions/2026-11/mod0183-docs-path-shipment-bundle-350-repin-owner-decision-01.json",
-    "sha256": "29de855dff1a15710958b34d12501bd9fa9ec9c19e03e3f7999e003d6e39750b"
+    "path": "docs/records/decisions/2026-11/mod0186-docs-path-shipment-bundle-360-repin-owner-decision-01.json",
+    "sha256": "9eb5ea76c3033d7fae43c654cd378d339df9877efe110ee42a11a1fbaf5cbdb4"
   },
   "canonicalTargets": [
     {
       "path": "docs/analysis/contracts/shipment-bundle.openapi.yaml",
-      "sha256": "42ccf361a08c13f8c080a0c95dfcd98a91bc9f5d7da4295041b9e9c17d25f8b7"
+      "sha256": "6024d3f0738a4d55830ced9e97e7b4db41e4c6576ece3da6163e38ade615d7bb"
     },
     {
       "path": "docs/analysis/contracts/carrier-semantics-v1.1.0.md",

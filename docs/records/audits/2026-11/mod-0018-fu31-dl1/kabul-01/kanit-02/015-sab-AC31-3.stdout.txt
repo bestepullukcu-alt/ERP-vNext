@@ -1,0 +1,38 @@
+{
+ "id": "AC31-3",
+ "ac": "AC-31 (3)",
+ "anchors": [
+  {
+   "file": "services/Diten.AuthService/src/Diten.AuthService.Application/Common/Services/RoleAuditRecorder.cs",
+   "anchor_count": 1
+  }
+ ],
+ "expect": [
+  "AC31_case3_a_failed_local_revoked_record",
+  "RecordOnce_a_local_failure_reaches_the_caller"
+ ],
+ "red": {
+  "total": 93,
+  "executed": 93,
+  "passed": 89,
+  "failed": 4,
+  "notExecuted": 0,
+  "not_passed": [
+   "Diten.AuthService.Application.Tests.Roles.PutawayPickingPackingEntitlementSyncTests.AC31_case3_a_failed_local_granted_record_leaves_the_insert_and_the_completion_pass_records_it_late",
+   "Diten.AuthService.Application.Tests.Roles.PutawayPickingPackingEntitlementSyncTests.AC31_case3_a_failed_local_revoked_record_stops_the_delete_and_the_next_run_completes_under_the_same_id",
+   "Diten.AuthService.Application.Tests.Roles.PutawayPickingPackingEntitlementSyncTests.Sync_by_codes_returns_the_depot_revoke_failure_and_the_rows_stay",
+   "Diten.AuthService.Application.Tests.Roles.RoleAuditRecorderTests.RecordOnce_a_local_failure_reaches_the_caller_and_nothing_is_forwarded"
+  ],
+  "rc": 1
+ },
+ "green": {
+  "total": 93,
+  "executed": 93,
+  "passed": 93,
+  "failed": 0,
+  "notExecuted": 0,
+  "not_passed": [],
+  "rc": 0
+ },
+ "tree_clean_after_restore": true
+}

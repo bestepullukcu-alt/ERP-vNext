@@ -33,6 +33,14 @@ public sealed class SetAccountKindCommandValidator : AbstractValidator<SetAccoun
         }
 
         var text = value.Trim();
-        return Enum.GetNames<AccountKind>().Any(name => string.Equals(name, text, StringComparison.OrdinalIgnoreCase));
+        return AssignableKindNames.Any(name => string.Equals(name, text, StringComparison.OrdinalIgnoreCase));
     }
+
+    /// <summary>
+    /// MOD-0360-FU01 (owner decision S-2, 2026-11-14) — the kinds a caller may NAME: every enum name except
+    /// <see cref="AccountKind.Supplier"/>. A supplier account is opened by the supplier binding create command only;
+    /// "Supplier" typed into create / update / set-account-kind is refused like any other undefined word (400).
+    /// </summary>
+    public static IReadOnlyList<string> AssignableKindNames { get; } =
+        Enum.GetValues<AccountKind>().Where(kind => kind != AccountKind.Supplier).Select(kind => kind.ToString()).ToArray();
 }

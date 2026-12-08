@@ -38,11 +38,10 @@ namespace Diten.SupplyChainService.Tests.Common;
 ///     would otherwise call a real shipment service;
 ///   * MDM legal-entity validation, through the same StubLegalEntityValidation() the other hosts use.
 ///
-/// The stubs are not frozen constants. A create's correlation id IS the correlation root the repository checks
-/// a snapshot against — <c>CreateReturnHandler</c> passes <c>context.CorrelationId</c> as the root — so a stub
-/// returning a fixed Guid would answer CORRELATION_ROOT_MISMATCH on every create. Each stub therefore reads
-/// the request's own context and echoes its correlation id back as the root, which is what a real reader
-/// observing the same shipment would return.
+/// The Returns stub is Gateway-like (MOD-0186 r12 §36.5, DL-6): it answers <see cref="ShipmentRoot"/>, a shipment root
+/// fixed when the host is built, never the request's correlation, as a real reader behind the Gateway does (the
+/// Gateway mints each call's X-Correlation-Id). The Claims stub still reads the request's own context and echoes its
+/// correlation id back as the root: a Claims create is checked against it until the Claims revision (36.4).
 /// </summary>
 public sealed class ReturnsClaimsHttpHost : WebApplicationFactory<Program>
 {
@@ -54,6 +53,9 @@ public sealed class ReturnsClaimsHttpHost : WebApplicationFactory<Program>
 
     /// <summary>The shipment every fixture body refers to; the stubs report it Delivered.</summary>
     public Guid Shipment { get; } = Guid.NewGuid();
+
+    /// <summary>The shipment's lifecycleCorrelationId the Returns stub answers, fixed when the host is built (RC-6).</summary>
+    public Guid ShipmentRoot { get; } = Guid.NewGuid();
 
     private readonly Dictionary<string, string?> _settings;
 
@@ -91,8 +93,7 @@ public sealed class ReturnsClaimsHttpHost : WebApplicationFactory<Program>
             // Replace, not add: the production registration is a typed HttpClient and would win otherwise.
             s.RemoveAll<IReturnReferenceReader>();
             s.RemoveAll<IClaimReferenceReader>();
-            s.AddScoped<IReturnReferenceReader>(p => new StubReturnReferenceReader(
-                p.GetRequiredService<ReturnRequestContext>()));
+            s.AddScoped<IReturnReferenceReader>(_ => new StubReturnReferenceReader(ShipmentRoot));
             s.AddScoped<IClaimReferenceReader>(p => new StubClaimReferenceReader(
                 p.GetRequiredService<ClaimRequestContext>()));
         });
@@ -101,11 +102,11 @@ public sealed class ReturnsClaimsHttpHost : WebApplicationFactory<Program>
     /// <summary>The service's own database, so a test reads back what the request wrote.</summary>
     public MongoDB.Driver.IMongoDatabase Database => Services.GetRequiredService<MongoDB.Driver.IMongoDatabase>();
 
-    private sealed class StubReturnReferenceReader(ReturnRequestContext context) : IReturnReferenceReader
+    private sealed class StubReturnReferenceReader(Guid root) : IReturnReferenceReader
     {
         public Task<ReturnDomain.ReturnReferenceSnapshot> ObserveAsync(ReturnDomain.ReturnOrder order, CancellationToken ct) =>
             Task.FromResult(new ReturnDomain.ReturnReferenceSnapshot(order.ShipmentId, "Delivered",
-                context.CorrelationId, DateTimeOffset.UtcNow,
+                root, DateTimeOffset.UtcNow,
                 [new ReturnDomain.ReturnSourceLine("1", "10", "EA", null, null)]));
     }
 

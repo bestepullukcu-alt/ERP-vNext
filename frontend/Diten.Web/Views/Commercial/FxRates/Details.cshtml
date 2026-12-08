@@ -1,0 +1,69 @@
+@model Diten.Web.Models.Commercial.PricingPageViewModel
+@using Diten.Web.Views.Commercial.Pricing
+@using Microsoft.AspNetCore.Mvc.Localization
+@inject IHtmlLocalizer<PricingIndex> Localizer
+@{
+    ViewData["Title"] = Localizer["FxDetailsTitle"].Value;
+    ViewData["PageCode"] = PricingIndex.FxHelpCode; // UXH-001 — COM-FXRATE-LIST
+    Layout = "_LayoutTenantShell";
+    Context.Items["NavActivePath"] = "/Commercial/Pricing";
+}
+
+@*
+    SYNC S1B (owner decision Beste 2026-11-14; MOD-0156 §5 FxRates Details) — one FX rate on the Golden Compact details
+    skeleton: the same section as the form (company · pair · day · rate · source), then who created it and its last change.
+    A rate has no status and no approval (D14). "Correct" only for commercial.fx-rates.update. Read through the existing
+    same-origin proxy (/Commercial/Pricing/api/fx-rates/{id}). UAS-001: without commercial.fx-rates.read NOTHING but the notice.
+*@
+@if (!Model.Allowed)
+{
+    <partial name="_AccessDenied" model="@Localizer["FxDetailsTitle"].Value" />
+    return;
+}
+
+<partial name="~/Views/Commercial/Pricing/_PricingHeader.cshtml" model="Model" />
+<div id="pr-pane">
+    <div id="pr-detail-root" data-id="@Model.Id" data-can-update="@Model.CanUpdateFx.ToString().ToLowerInvariant()">
+        <div class="alert alert-danger d-none" id="pr-alert" role="alert"></div>
+        <div class="d-flex flex-wrap align-items-start justify-content-between gap-2 mb-3">
+            <div>
+                <h6 class="mb-1" id="pr-title">@Localizer["FxDetailsTitle"]</h6>
+                <small class="text-muted" id="pr-subtitle"></small>
+            </div>
+            <div class="d-flex flex-wrap gap-2">
+                <a href="/Commercial/Pricing/FxRates" class="btn btn-label-secondary">@Localizer["BackToList"]</a>
+                <a href="#" class="btn btn-primary d-none" id="pr-edit"><i class="bx bx-edit-alt me-1"></i>@Localizer["EditRate"]</a>
+            </div>
+        </div>
+
+        <section class="card mb-3">
+            <div class="card-body">
+                <h6 class="card-section-title mb-3"><i class="bx bx-transfer-alt"></i>@Localizer["RateSection"]</h6>
+                <div id="pr-facts"></div>
+            </div>
+        </section>
+
+        <div class="card mb-3">
+            <div class="card-body">
+                <div class="card-section-title mb-3"><i class="bx bx-history"></i>@Localizer["HistoryTitle"]</div>
+                <div id="pr-changes"></div>
+                @if (Model.CanReadHistory)
+                {
+                    <a href="/Commercial/Pricing/History" class="btn btn-sm btn-label-secondary mt-3"><i class="bx bx-history me-1"></i>@Localizer["TabHistory"]</a>
+                }
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Styles {
+    <link rel="stylesheet" href="~/assets/js/Commercial/Pricing/pricing.css" asp-append-version="true" />
+}
+
+@section Scripts {
+    <partial name="~/Views/Commercial/FxRates/_IndexL10n.cshtml" />
+    <script src="~/assets/js/Commercial/FxRates/index.l10n.js" asp-append-version="true"></script>
+    <partial name="~/Views/Commercial/Pricing/_PricingScripts.cshtml" />
+    <script src="~/assets/js/Commercial/Pricing/pricing-ui.js" asp-append-version="true"></script>
+    <script src="~/assets/js/Commercial/FxRates/details.js" asp-append-version="true"></script>
+}

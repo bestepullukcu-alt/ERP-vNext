@@ -88,6 +88,8 @@
   <data name="ActionVerb_Run" xml:space="preserve"><value>Exécuter</value></data>
   <data name="ActionVerb_Execute" xml:space="preserve"><value>Exécuter</value></data>
   <data name="ActionVerb_Retry" xml:space="preserve"><value>Réessayer</value></data>
+  <data name="ActionVerb_RecordDepotResponse" xml:space="preserve"><value>Enregistrer la réponse du dépôt</value></data>
+  <data name="ActionVerb_RetryTransmission" xml:space="preserve"><value>Relancer la transmission</value></data>
   <data name="ActionVerb_Evaluate" xml:space="preserve"><value>Évaluer</value></data>
   <data name="ActionVerb_Initialize" xml:space="preserve"><value>Initialiser</value></data>
   <data name="ActionVerb_Compare" xml:space="preserve"><value>Comparer</value></data>

@@ -6,6 +6,7 @@ using Diten.BuildingBlocks.Security.Secrets;
 using Diten.MdmService.Api.Configuration;
 using Diten.MdmService.Api.ModuleRegistration;
 using Diten.MdmService.Api.Services.Audit;
+using Diten.MdmService.Api.Services.LegalEntities;
 using Diten.MdmService.Api.Services.ProductLegalEntityScopes;
 using Diten.MdmService.Api.Services.ProductItemSkuMaster;
 using Diten.MdmService.Application;
@@ -377,6 +378,16 @@ builder.Services.AddHostedService<ProductLegalEntityScopeHoldGaugeWorker>();
 builder.Services.AddHostedService<ProductLegalEntityScopeProofIndexInitializer>();
 // WP-MDM-ITEM-MASTER S3 (CT decision R4): the Finished Good GTIN unique index is built at startup too.
 builder.Services.AddHostedService<Diten.MdmService.Api.Services.StockBehaviour.ProductStockBehaviourIndexInitializer>();
+// MOD-0290-FU07 DL-1 (pack N-7; Persistence/DependencyInjection.cs is not this slice's): the identifier ledger and the GS1
+// prefixes, the targets the ledger's doors share, and — at start-up — the ledger's indexes, then the GTIN migration
+// (K-15, K-17: it never stops the start; the runner sends one command per GTIN through MediatR as the system actor).
+builder.Services.AddScoped<Diten.MdmService.Domain.Repositories.IProductIdentifierRepository,
+    Diten.MdmService.Persistence.Repositories.ProductIdentifierRepository>();
+builder.Services.AddScoped<Diten.MdmService.Domain.Repositories.IGs1CompanyPrefixRepository,
+    Diten.MdmService.Persistence.Repositories.Gs1CompanyPrefixRepository>();
+builder.Services.AddScoped<Diten.MdmService.Application.Features.ProductItemSkuMaster.ProductIdentifiers.ProductIdentifierTargets>();
+builder.Services.AddSingleton<Diten.MdmService.Api.Services.ProductIdentifiers.ProductIdentifierMigrationRunner>();
+builder.Services.AddHostedService<Diten.MdmService.Api.Services.ProductIdentifiers.ProductIdentifierIndexInitializer>();
 
 if (!runProductLegalEntityScopeOperational
     && !runLskuIdentityWorkflowRecovery
@@ -470,6 +481,10 @@ builder.Services.AddSingleton(new Diten.MdmService.Persistence.Repositories.Bran
 {
     AllowNonTransactionalWrites = builder.Environment.IsDevelopment()
 });
+// MOD-0220 §22.3.1 B.2 (MDM-0220-DL1) — the one-time legacy approval backfill runner (each attempt of the gate below runs it).
+builder.Services.AddSingleton<LegalEntityApprovalStatusBackfillRunner>();
+// MOD-0220 §22.3.1 G (MDM-0220-DL1, rev 2026-12-02b) — the replica's readiness gate of the Legal Entity surface (started below).
+builder.Services.AddSingleton<LegalEntityApprovalBackfillGate>();
 
 var app = builder.Build();
 
@@ -617,6 +632,11 @@ if (runGskuRetirementRequestRecovery)
     return;
 }
 
+// MOD-0220 §22.3.1 B.1 and G (MDM-0220-DL1, rev 2026-12-02b) — on every API-serving start the readiness gate starts the
+// legacy approval backfill (maintenance on) or its read-only check (maintenance off) and waits for it at most StartWait;
+// it never throws and never ends the process. Until an attempt succeeds the Legal Entity endpoints answer 503
+// LEGAL_ENTITY_APPROVAL_BACKFILL_PENDING and the attempts are retried in the background. One-shot commands returned above.
+await app.Services.GetRequiredService<LegalEntityApprovalBackfillGate>().StartAsync(apiStartupExecutionMode.RunStartupMaintenance, app.Lifetime.ApplicationStopping);
 
 app.UseSwagger();
 app.UseSwaggerUI();

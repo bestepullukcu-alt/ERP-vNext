@@ -1,0 +1,27 @@
+{
+ "id": "R1-4-hosted-recorder",
+ "expect_prefix": "Hosted_service_gives_the_q10a_run",
+ "apply_check_rc": 0,
+ "revert_rc": 0,
+ "red": {
+  "total": 48,
+  "executed": 48,
+  "passed": 47,
+  "failed": 1,
+  "notExecuted": 0,
+  "not_passed": [
+   "Diten.AuthService.Application.Tests.Authorization.Q10aViewerOutboundReadRetractionRunnerTests.Hosted_service_gives_the_q10a_run_the_role_audit_recorder_from_its_scope"
+  ],
+  "rc": 1
+ },
+ "green": {
+  "total": 48,
+  "executed": 48,
+  "passed": 48,
+  "failed": 0,
+  "notExecuted": 0,
+  "not_passed": [],
+  "rc": 0
+ },
+ "tree_clean_after_revert": true
+}

@@ -48,6 +48,8 @@ public sealed class ProductLegalEntityScopePermissionOnboardingMongoTests(Dispos
                 roles,
                 rolePermissions,
                 new PpmEntitlementPermissionPolicy(),
+                AuthSyncTestAudit.Recorder(database),
+                new AuthAuditService(database),
                 NullLogger<EntitlementPermissionSyncService>.Instance);
 
             var admin = await roles.UpsertSystemRoleAsync("Admin", "Admin", null, tenantA, CancellationToken.None);

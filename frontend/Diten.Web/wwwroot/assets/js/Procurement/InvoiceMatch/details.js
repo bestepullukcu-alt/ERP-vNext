@@ -31,7 +31,8 @@
         CURRENCY_MISMATCH: 'ErrorCurrencyMismatch',
         DUPLICATE_INVOICE: 'ErrorDuplicateInvoice',
         INVALID_STATE: 'ErrorInvalidState',
-        NOT_FOUND: 'ErrorNotFound'
+        NOT_FOUND: 'ErrorNotFound',
+        SUPPLIER_NOT_TRANSACTABLE: 'ErrorSupplierNotTransactable'
     };
     const ERROR_CODE_PATTERN = /^[A-Z][A-Z0-9_]*$/;
     const errorText = (value) => {

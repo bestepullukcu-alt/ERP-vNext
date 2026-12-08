@@ -34,7 +34,19 @@
             ["SuperAdmin"] = SharedLocalizer["RoleName_SuperAdmin"].Value,
             ["Admin"] = SharedLocalizer["RoleName_Admin"].Value,
             ["Viewer"] = SharedLocalizer["RoleName_Viewer"].Value,
-            ["ReadOnly"] = SharedLocalizer["RoleName_ReadOnly"].Value
+            ["ReadOnly"] = SharedLocalizer["RoleName_ReadOnly"].Value,
+            // MOD-0018-FU31 — the three depot system roles (PutawayPickingPackingEntitlementGrantProfile.DedicatedRoles).
+            ["WarehouseSupervisor"] = SharedLocalizer["RoleName_WarehouseSupervisor"].Value,
+            ["ShippingPlanner"] = SharedLocalizer["RoleName_ShippingPlanner"].Value,
+            ["WarehouseOperator"] = SharedLocalizer["RoleName_WarehouseOperator"].Value
+        },
+        // MOD-0018-FU31 (K-14 (a)) — a system role's description keyed by role CODE, localized; isSystem roles only, a
+        // role missing here keeps its stored description. → window.L10n.RoleDescriptions.
+        RoleDescriptions = new Dictionary<string, string>
+        {
+            ["WarehouseSupervisor"] = SharedLocalizer["RoleDescription_WarehouseSupervisor"].Value,
+            ["ShippingPlanner"] = SharedLocalizer["RoleDescription_ShippingPlanner"].Value,
+            ["WarehouseOperator"] = SharedLocalizer["RoleDescription_WarehouseOperator"].Value
         }
     })
 </script>

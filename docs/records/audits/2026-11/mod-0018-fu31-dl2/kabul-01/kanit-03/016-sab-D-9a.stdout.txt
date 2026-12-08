@@ -1,0 +1,27 @@
+{
+ "id": "D-9a",
+ "expect_prefix": "D9a_",
+ "apply_check_rc": 0,
+ "revert_rc": 0,
+ "red": {
+  "total": 48,
+  "executed": 48,
+  "passed": 47,
+  "failed": 1,
+  "notExecuted": 0,
+  "not_passed": [
+   "Diten.AuthService.Application.Tests.Authorization.Q10aViewerOutboundReadRetractionRunnerTests.D9a_a_row_revived_with_a_new_lifetime_is_not_removed_by_the_old_lifetime"
+  ],
+  "rc": 1
+ },
+ "green": {
+  "total": 48,
+  "executed": 48,
+  "passed": 48,
+  "failed": 0,
+  "notExecuted": 0,
+  "not_passed": [],
+  "rc": 0
+ },
+ "tree_clean_after_revert": true
+}

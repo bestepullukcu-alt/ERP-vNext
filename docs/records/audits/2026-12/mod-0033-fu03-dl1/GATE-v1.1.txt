@@ -1,0 +1,13 @@
+PQG RAPORU v1
+prompt-sha256: 4bcbd4274194dc798e595d08c114c6b0d0aa89a39ab85d04f4cc76e6a6555ec6
+kip: DAĞITIM DENETİMİ
+wp: AUTH-FU03-DL1 · prompt PSS-AUTH-FU03-DL1-P v1.1 · risk HIGH · sınıf ürün
+kaynak-paketi-sha256: 73c5672f7e635b2bc9ea5b1294e322142baa3c8df675ec9284f87930f3c88608 · 18 dosya
+BİLGİ sözleşme: 4 alıntı Expected HEAD'de birebir denetlendi
+BİLGİ dilim: DL-1 · paketin 2 diliminden
+BİLGİ dağıtım kapısı (S-5): bu sürümün dalda ya da main'deki incelemesi geçerli (execution/domains/platform-shared-services/module-packs/MOD-0033-FU03-service-identity-reference-read-audience.md)
+BİLGİ kuyruk: DAĞITILABİLİR AUTH-FU03-DL1: READY
+BİLGİ YÜRÜRLÜK: yerel origin/main 9ecce653c0f2a0d79757cc2054ca3facc38b6f94 — kayıtlı
+sonuç: geçti
+çıkış: 0
+rapor-sha256: 95cd0dc4aa3fce4f00f8c8ee3f6eda3703390c5338483058ac05c01bfed33cb6

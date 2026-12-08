@@ -3,6 +3,7 @@ using System.Net.Http.Headers;
 using System.Net.Http.Json;
 using System.Text.Json;
 using Diten.Web.Models.Procurement.Sourcing;
+using Diten.Web.Views.Procurement.Sourcing;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Localization;
@@ -22,14 +23,32 @@ public sealed class SourcingController : Controller
 {
     private const string ViewRoot = "~/Views/Procurement/Sourcing";
 
+    // WP-PROC-COMMON-01 DL-2: ViewData key the Edit / Details views read when the record could not be shown.
+    internal const string RecordStateKey = "RecordState";
+
+    private enum RecordState { Found, NotFound, Forbidden, Failed }
+
     // Contract RfxType / RfxStatus enum ordinals (sourcing.openapi.yaml). Enums serialize numerically
     // (no JsonStringEnumConverter on the service) → map ordinals to canonical contract names. ASSUMPTION-SRC-FE-02.
     private static readonly string[] RfxTypeNames = ["RFQ", "RFP", "RFI"];
     private static readonly string[] RfxStatusNames = ["Draft", "Published", "Evaluating", "Awarded", "Cancelled", "Closed"];
 
+    // WP-PROC-COMMON-01 DL-1: Procurement error codes (Response.Fail) → page resource keys (SourcingIndex.*.resx).
+    // Codes are never shown raw; an unmapped code, a free-text validator message or a non-JSON body falls back to
+    // the shared GatewayError text, a 403 is AccessDenied and a transport failure never shows the exception message.
+    private static readonly Dictionary<string, string> ErrorCodeKeys = new(StringComparer.Ordinal)
+    {
+        ["INVALID_STATE"] = "ErrorInvalidState",
+        ["NOT_FOUND"] = "ErrorNotFound",
+        ["UNKNOWN_REFERENCE"] = "ErrorUnknownReference",
+        ["VALIDATION_FAILED"] = "ErrorValidationFailed",
+        ["SUPPLIER_NOT_TRANSACTABLE"] = "ErrorSupplierNotTransactable"
+    };
+
     private readonly HttpClient _httpClient;
     private readonly string _gatewayUrl;
     private readonly IStringLocalizer<SharedResource> _sharedLocalizer;
+    private readonly IStringLocalizer<SourcingIndex> _localizer;
     private readonly ILogger<SourcingController> _logger;
     private readonly JsonSerializerOptions _jsonOptions = new(JsonSerializerDefaults.Web)
     {
@@ -40,12 +59,14 @@ public sealed class SourcingController : Controller
         HttpClient httpClient,
         IConfiguration configuration,
         IStringLocalizer<SharedResource> sharedLocalizer,
+        IStringLocalizer<SourcingIndex> localizer,
         ILogger<SourcingController> logger)
     {
         _httpClient = httpClient;
         _gatewayUrl = configuration["GatewayUrl"]
             ?? throw new InvalidOperationException("GatewayUrl configuration is required.");
         _sharedLocalizer = sharedLocalizer;
+        _localizer = localizer;
         _logger = logger;
     }
 
@@ -89,24 +110,14 @@ public sealed class SourcingController : Controller
         catch (Exception ex)
         {
             _logger.LogError(ex, "RFx create failed.");
-            AddGatewayErrorsToModelState(BuildExceptionErrors(ex));
+            ModelState.AddModelError(string.Empty, _sharedLocalizer["GatewayError"].Value);
         }
 
         return View($"{ViewRoot}/Create.cshtml", model);
     }
 
     [HttpGet("Edit/{id}")]
-    public async Task<IActionResult> Edit(string id)
-    {
-        var model = await LoadEditModelAsync(id);
-        if (model is null)
-        {
-            TempData["ErrorMessage"] = _sharedLocalizer["GatewayError"].Value;
-            return RedirectToAction(nameof(Index));
-        }
-
-        return View($"{ViewRoot}/Edit.cshtml", model);
-    }
+    public Task<IActionResult> Edit(string id) => RecordPageAsync("Edit", id);
 
     // The SOURCING contract exposes no RFx update endpoint (create + lifecycle only). We do NOT fabricate a
     // gateway update call (K12 no-invention). The Edit page exists for compact file-contract parity; the POST
@@ -122,17 +133,7 @@ public sealed class SourcingController : Controller
     }
 
     [HttpGet("Details/{id}")]
-    public async Task<IActionResult> Details(string id)
-    {
-        var model = await LoadEditModelAsync(id);
-        if (model is null)
-        {
-            TempData["ErrorMessage"] = _sharedLocalizer["GatewayError"].Value;
-            return RedirectToAction(nameof(Index));
-        }
-
-        return View($"{ViewRoot}/Details.cshtml", model);
-    }
+    public Task<IActionResult> Details(string id) => RecordPageAsync("Details", id);
 
     [HttpGet("get/{id}")]
     public async Task<IActionResult> GetById(string id)
@@ -235,26 +236,61 @@ public sealed class SourcingController : Controller
         catch (Exception ex)
         {
             _logger.LogError(ex, "RFx lifecycle proxy failed for {Path}.", path);
-            return StatusCode(StatusCodes.Status502BadGateway, new { success = false, errors = new[] { ex.GetBaseException().Message } });
+            return StatusCode(StatusCodes.Status502BadGateway, new { success = false, errors = new[] { _sharedLocalizer["GatewayError"].Value } });
         }
     }
 
-    private async Task<SourcingEditViewModel?> LoadEditModelAsync(string id)
+    // WP-PROC-COMMON-01 DL-2 (MOD-0145 DL-3; AC-A2, UAS-001 §2): an unreadable record never sends the user back to the list.
+    // The page answers at the same address: a service 404 → "record not found" (HTTP 404); a service 403 → the
+    // access-denied face; any other failed read (5xx, non-JSON body, transport failure) → the general error text,
+    // never "not found". The view's permission gate stands in front of all three, so a user without the page
+    // permission sees only the access-denied face and the record's existence does not leak.
+    private async Task<IActionResult> RecordPageAsync(string page, string id, Func<SourcingEditViewModel, Task>? enrich = null)
     {
-        var rfx = await LoadRfxAsync(id);
-        return rfx is null ? null : ToEditModel(rfx);
+        var (record, state) = await ReadRfxAsync(id);
+        if (record is not null)
+        {
+            var model = ToEditModel(record);
+            if (enrich is not null)
+                await enrich(model);
+            return View($"{ViewRoot}/{page}.cshtml", model);
+        }
+
+        ViewData[RecordStateKey] = state.ToString();
+        Response.StatusCode = state switch
+        {
+            RecordState.NotFound => StatusCodes.Status404NotFound,
+            RecordState.Failed => StatusCodes.Status502BadGateway,
+            _ => StatusCodes.Status200OK
+        };
+        return View($"{ViewRoot}/{page}.cshtml", new SourcingEditViewModel());
     }
 
-    private async Task<RfxEventApiModel?> LoadRfxAsync(string id)
+    private async Task<RfxEventApiModel?> LoadRfxAsync(string id) => (await ReadRfxAsync(id)).Record;
+
+    private async Task<(RfxEventApiModel? Record, RecordState State)> ReadRfxAsync(string id)
     {
         if (!AddAuthHeaders())
-            return null;
+            return (null, RecordState.Failed);
 
-        var response = await _httpClient.GetAsync($"{_gatewayUrl}/api/sourcing/events/{Uri.EscapeDataString(id)}");
-        if (!response.IsSuccessStatusCode)
-            return null;
+        try
+        {
+            var response = await _httpClient.GetAsync($"{_gatewayUrl}/api/sourcing/events/{Uri.EscapeDataString(id)}");
+            if (response.StatusCode == HttpStatusCode.NotFound)
+                return (null, RecordState.NotFound);
+            if (response.StatusCode == HttpStatusCode.Forbidden)
+                return (null, RecordState.Forbidden);
+            if (!response.IsSuccessStatusCode)
+                return (null, RecordState.Failed);
 
-        return await ReadDataAsync<RfxEventApiModel>(response);
+            var record = await ReadDataAsync<RfxEventApiModel>(response);
+            return record is null ? (null, RecordState.Failed) : (record, RecordState.Found);
+        }
+        catch (Exception ex)
+        {
+            _logger.LogError(ex, "RFx event read failed for {Id}.", id);
+            return (null, RecordState.Failed);
+        }
     }
 
     private static SourcingEditViewModel ToEditModel(RfxEventApiModel model) => new()
@@ -324,31 +360,26 @@ public sealed class SourcingController : Controller
             ModelState.AddModelError(string.Empty, error);
     }
 
-    private List<string> BuildExceptionErrors(Exception ex)
-    {
-        var message = ex.GetBaseException().Message;
-        if (string.IsNullOrWhiteSpace(message))
-            message = _sharedLocalizer["GatewayError"].Value;
-
-        return [message];
-    }
+    private string LocalizeErrorCode(string code) =>
+        ErrorCodeKeys.TryGetValue(code.Trim(), out var key) ? _localizer[key].Value : _sharedLocalizer["GatewayError"].Value;
 
     private async Task<List<string>> ExtractGatewayErrorsAsync(HttpResponseMessage response)
     {
         if (response.StatusCode == HttpStatusCode.Unauthorized)
             return [_sharedLocalizer["Unauthorized"].Value];
+        if (response.StatusCode == HttpStatusCode.Forbidden)
+            return [_sharedLocalizer["AccessDenied"].Value];
 
         try
         {
             var payload = await response.Content.ReadFromJsonAsync<GatewayResponse<object>>(_jsonOptions);
-            var errors = payload?.Errors?.Where(e => !string.IsNullOrWhiteSpace(e)).ToList();
+            var errors = payload?.Errors?.Where(e => !string.IsNullOrWhiteSpace(e)).Select(LocalizeErrorCode).Distinct().ToList();
             if (errors?.Count > 0)
                 return errors;
         }
         catch { }
 
-        var raw = await response.Content.ReadAsStringAsync();
-        return [string.IsNullOrWhiteSpace(raw) ? _sharedLocalizer["GatewayError"].Value : raw];
+        return [_sharedLocalizer["GatewayError"].Value];
     }
 
     private void SetIdempotencyKey()

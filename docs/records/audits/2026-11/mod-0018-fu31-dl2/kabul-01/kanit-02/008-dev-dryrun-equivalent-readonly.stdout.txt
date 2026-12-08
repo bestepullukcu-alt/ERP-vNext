@@ -1,0 +1,7 @@
+{
+  database: 'diten_auth_v3',
+  targetPermissions: 0,
+  viewerRoles: 1,
+  warehousePermissions: 0,
+  liveTargetRowsBySource: {}
+}

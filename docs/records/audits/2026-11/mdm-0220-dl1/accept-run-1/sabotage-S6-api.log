@@ -1,0 +1,115 @@
+  Geri yüklenecek projeler belirleniyor...
+  Geri yükleme için tüm projeler güncel.
+  Diten.MdmService.Domain -> /Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/src/Diten.MdmService.Domain/bin/Debug/net8.0/Diten.MdmService.Domain.dll
+  Diten.BuildingBlocks.ListExport -> /Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.Building.Blocks/src/Diten.BuildingBlocks.ListExport/bin/Debug/net8.0/Diten.BuildingBlocks.ListExport.dll
+  Diten.BuildingBlocks.ModuleRegistration.Abstractions -> /Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.Building.Blocks/src/Diten.BuildingBlocks.ModuleRegistration.Abstractions/bin/Debug/net8.0/Diten.BuildingBlocks.ModuleRegistration.Abstractions.dll
+  Diten.BuildingBlocks.Security.Secrets -> /Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.Building.Blocks/Diten.BuildingBlocks.Security.Secrets/bin/Debug/net8.0/Diten.BuildingBlocks.Security.Secrets.dll
+/Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/src/Diten.MdmService.Application/Features/ProductMaster/Handlers/ProductMasterQueryHandler.cs(215,25): warning CS8620: 'IEnumerable<(int Bracket, ProductMasterRowKind Kind, string? CanonicalCode, ProductMasterStockableRow? Row, ProductMasterUnreadableRow? Skipped)>' türündeki bağımsız değişken, başvuru türlerinin null atanabilirlik farklılıkları nedeniyle 'IEnumerable<(int Bracket, ProductMasterRowKind Kind, string CanonicalCode, ProductMasterStockableRow? Row, ProductMasterUnreadableRow? Skipped)> Enumerable.Concat<(int Bracket, ProductMasterRowKind Kind, string CanonicalCode, ProductMasterStockableRow? Row, ProductMasterUnreadableRow? Skipped)>(IEnumerable<(int Bracket, ProductMasterRowKind Kind, string CanonicalCode, ProductMasterStockableRow? Row, ProductMasterUnreadableRow? Skipped)> first, IEnumerable<(int Bracket, ProductMasterRowKind Kind, string CanonicalCode, ProductMasterStockableRow? Row, ProductMasterUnreadableRow? Skipped)> second)' içinde 'IEnumerable<(int Bracket, ProductMasterRowKind Kind, string CanonicalCode, ProductMasterStockableRow? Row, ProductMasterUnreadableRow? Skipped)>' türündeki 'second' parametresi için kullanılamaz. [/Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/src/Diten.MdmService.Application/Diten.MdmService.Application.csproj]
+/Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/src/Diten.MdmService.Application/Features/ProductItemSkuMaster/Workflow/LskuIdentityWorkflowProcessor.cs(542,17): warning CS8604: 'Task<ProductIdentityWorkflowTransportResult<ProductIdentityWorkflowStartResult>> IProductIdentityWorkflowClient.StartAsync(Guid tenantId, ProductIdentityWorkflowStartRequest request, string delegatedUserToken, CancellationToken cancellationToken = default(CancellationToken))' içindeki 'delegatedUserToken' parametresi için olası null başvuru bağımsız değişkeni. [/Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/src/Diten.MdmService.Application/Diten.MdmService.Application.csproj]
+/Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/src/Diten.MdmService.Application/Features/ProductItemSkuMaster/Handlers/CommandHandlers/CreateFinishedGoodDraftHandler.cs(131,24): warning CS8603: Olası null başvuru dönüşü. [/Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/src/Diten.MdmService.Application/Diten.MdmService.Application.csproj]
+  Diten.MdmService.Application -> /Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/src/Diten.MdmService.Application/bin/Debug/net8.0/Diten.MdmService.Application.dll
+/Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/src/Diten.MdmService.Infrastructure/ReferenceData/PlatformItemReferenceResolverClient.cs(133,31): warning CS8602: Olası bir null başvurunun başvurma işlemi. [/Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/src/Diten.MdmService.Infrastructure/Diten.MdmService.Infrastructure.csproj]
+  Diten.MdmService.Infrastructure -> /Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/src/Diten.MdmService.Infrastructure/bin/Debug/net8.0/Diten.MdmService.Infrastructure.dll
+/Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/src/Diten.MdmService.Persistence/Repositories/AuditIntentDeliveryRepository.cs(70,9): warning CS0618: 'MongoClientSettings.GuidRepresentation' artık kullanılmıyor: 'Configure serializers instead.' [/Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/src/Diten.MdmService.Persistence/Diten.MdmService.Persistence.csproj]
+/Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/src/Diten.MdmService.Persistence/DependencyInjection.cs(44,9): warning CS0618: 'MongoClientSettings.GuidRepresentation' artık kullanılmıyor: 'Configure serializers instead.' [/Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/src/Diten.MdmService.Persistence/Diten.MdmService.Persistence.csproj]
+/Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/src/Diten.MdmService.Persistence/Repositories/GskuRepository.cs(40,12): warning CS8619: 'Task<Gsku>' türündeki değerdeki başvuru türlerinin boş değer atanabilirliği 'Task<Gsku?>' hedef türü ile eşleşmiyor. [/Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/src/Diten.MdmService.Persistence/Diten.MdmService.Persistence.csproj]
+/Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/src/Diten.MdmService.Persistence/Repositories/GskuRepository.cs(530,12): warning CS8619: 'Task<Gsku>' türündeki değerdeki başvuru türlerinin boş değer atanabilirliği 'Task<Gsku?>' hedef türü ile eşleşmiyor. [/Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/src/Diten.MdmService.Persistence/Diten.MdmService.Persistence.csproj]
+/Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/src/Diten.MdmService.Persistence/Repositories/ProductDefinitionRevisionRepository.cs(28,12): warning CS8619: 'Task<ProductDefinitionRevision>' türündeki değerdeki başvuru türlerinin boş değer atanabilirliği 'Task<ProductDefinitionRevision?>' hedef türü ile eşleşmiyor. [/Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/src/Diten.MdmService.Persistence/Diten.MdmService.Persistence.csproj]
+/Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/src/Diten.MdmService.Persistence/Repositories/ProductDefinitionRevisionRepository.cs(57,12): warning CS8619: 'Task<ProductDefinitionRevision>' türündeki değerdeki başvuru türlerinin boş değer atanabilirliği 'Task<ProductDefinitionRevision?>' hedef türü ile eşleşmiyor. [/Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/src/Diten.MdmService.Persistence/Diten.MdmService.Persistence.csproj]
+/Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/src/Diten.MdmService.Persistence/Repositories/ProductLegalEntityScopeRolloutStateRepository.cs(357,51): warning CS8619: 'Task<ProductLegalEntityScopeRolloutState>' türündeki değerdeki başvuru türlerinin boş değer atanabilirliği 'Task<ProductLegalEntityScopeRolloutState?>' hedef türü ile eşleşmiyor. [/Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/src/Diten.MdmService.Persistence/Diten.MdmService.Persistence.csproj]
+  Diten.MdmService.Persistence -> /Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/src/Diten.MdmService.Persistence/bin/Debug/net8.0/Diten.MdmService.Persistence.dll
+  Diten.MdmService.Api -> /Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/src/Diten.MdmService.Api/bin/Debug/net8.0/Diten.MdmService.Api.dll
+/Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/tests/Diten.MdmService.Api.Tests/ItemS2Fix1HttpTests.cs(935,48): warning CS1998: Bu zaman uyumsuz yöntemde 'await' işleçleri yok ve zaman uyumlu çalışacak. 'await' işlecini kullanarak engelleyici olmayan API çağrılarını beklemeyi veya 'await Task.Run(...)' kullanarak bir arka plan iş parçacığında CPU bağlantılı iş yapmayı düşünün. [/Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/tests/Diten.MdmService.Api.Tests/Diten.MdmService.Api.Tests.csproj]
+/Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/tests/Diten.MdmService.Api.Tests/ItemS2HttpTests.cs(252,9): warning xUnit2029: Do not use Assert.Empty to check if a value does not exist in a collection. Use Assert.DoesNotContain instead. (https://xunit.net/xunit.analyzers/rules/xUnit2029) [/Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/tests/Diten.MdmService.Api.Tests/Diten.MdmService.Api.Tests.csproj]
+/Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/tests/Diten.MdmService.Api.Tests/ItemS2HttpTests.cs(401,9): warning xUnit2031: Do not use a Where clause to filter before calling Assert.Single. Use the overload of Assert.Single that accepts a filtering function. (https://xunit.net/xunit.analyzers/rules/xUnit2031) [/Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/tests/Diten.MdmService.Api.Tests/Diten.MdmService.Api.Tests.csproj]
+/Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/tests/Diten.MdmService.Api.Tests/GpIdentityFix1Tests.cs(232,9): warning xUnit2029: Do not use Assert.Empty to check if a value does not exist in a collection. Use Assert.DoesNotContain instead. (https://xunit.net/xunit.analyzers/rules/xUnit2029) [/Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/tests/Diten.MdmService.Api.Tests/Diten.MdmService.Api.Tests.csproj]
+  Diten.MdmService.Api.Tests -> /Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/tests/Diten.MdmService.Api.Tests/bin/Debug/net8.0/Diten.MdmService.Api.Tests.dll
+/Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/tests/Diten.MdmService.Api.Tests/bin/Debug/net8.0/Diten.MdmService.Api.Tests.dll (.NETCoreApp,Version=v8.0) için test çalıştırması
+VSTest sürümü 17.11.1 (arm64)
+
+Test yürütmesi başlatılıyor, lütfen bekleyin...
+Toplam 1 test dosyası belirtilen desenle eşleşti.
+[xUnit.net 00:00:11.11]     Diten.MdmService.Api.Tests.LegalEntityLookupConsumerReadFormTests.Lookup_validation_body_reads_in_both_consumer_forms [FAIL]
+[xUnit.net 00:00:11.12]     Diten.MdmService.Api.Tests.LegalEntityLookupConsumerReadFormTests.Lookup_list_item_reads_in_both_consumer_forms [FAIL]
+  Başarısız Diten.MdmService.Api.Tests.LegalEntityLookupConsumerReadFormTests.Lookup_validation_body_reads_in_both_consumer_forms [16 ms]
+  Hata İletisi:
+   System.Text.Json.JsonException : The JSON value could not be converted to Diten.MdmService.Api.Tests.LegalEntityLookupConsumerReadFormTests+ConsumerLookup. Path: $.data.referenceable | LineNumber: 0 | BytePositionInLine: 206.
+---- System.InvalidOperationException : Cannot get the value of a token type 'String' as a boolean.
+  Yığın İzleme:
+     at System.Text.Json.ThrowHelper.ReThrowWithPath(ReadStack& state, Utf8JsonReader& reader, Exception ex)
+   at System.Text.Json.Serialization.JsonConverter`1.ReadCore(Utf8JsonReader& reader, JsonSerializerOptions options, ReadStack& state)
+   at System.Text.Json.JsonSerializer.ReadFromSpan[TValue](ReadOnlySpan`1 utf8Json, JsonTypeInfo`1 jsonTypeInfo, Nullable`1 actualByteCount)
+   at System.Text.Json.JsonSerializer.ReadFromSpan[TValue](ReadOnlySpan`1 json, JsonTypeInfo`1 jsonTypeInfo)
+   at Diten.MdmService.Api.Tests.LegalEntityLookupConsumerReadFormTests.Lookup_validation_body_reads_in_both_consumer_forms() in /Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/tests/Diten.MdmService.Api.Tests/LegalEntityLookupConsumerReadFormTests.cs:line 34
+--- End of stack trace from previous location ---
+----- Inner Stack Trace -----
+   at System.Text.Json.ThrowHelper.ThrowInvalidOperationException_ExpectedBoolean(JsonTokenType tokenType)
+   at System.Text.Json.Utf8JsonReader.GetBoolean()
+   at System.Text.Json.Serialization.JsonConverter`1.TryRead(Utf8JsonReader& reader, Type typeToConvert, JsonSerializerOptions options, ReadStack& state, T& value, Boolean& isPopulatedValue)
+   at System.Text.Json.Serialization.JsonConverter`1.TryReadAsObject(Utf8JsonReader& reader, Type typeToConvert, JsonSerializerOptions options, ReadStack& state, Object& value)
+   at System.Text.Json.Serialization.Converters.LargeObjectWithParameterizedConstructorConverter`1.ReadAndCacheConstructorArgument(ReadStack& state, Utf8JsonReader& reader, JsonParameterInfo jsonParameterInfo)
+   at System.Text.Json.Serialization.Converters.ObjectWithParameterizedConstructorConverter`1.OnTryRead(Utf8JsonReader& reader, Type typeToConvert, JsonSerializerOptions options, ReadStack& state, T& value)
+   at System.Text.Json.Serialization.JsonConverter`1.TryRead(Utf8JsonReader& reader, Type typeToConvert, JsonSerializerOptions options, ReadStack& state, T& value, Boolean& isPopulatedValue)
+   at System.Text.Json.Serialization.Converters.SmallObjectWithParameterizedConstructorConverter`5.TryRead[TArg](ReadStack& state, Utf8JsonReader& reader, JsonParameterInfo jsonParameterInfo, TArg& arg)
+   at System.Text.Json.Serialization.Converters.SmallObjectWithParameterizedConstructorConverter`5.ReadAndCacheConstructorArgument(ReadStack& state, Utf8JsonReader& reader, JsonParameterInfo jsonParameterInfo)
+   at System.Text.Json.Serialization.Converters.ObjectWithParameterizedConstructorConverter`1.OnTryRead(Utf8JsonReader& reader, Type typeToConvert, JsonSerializerOptions options, ReadStack& state, T& value)
+   at System.Text.Json.Serialization.JsonConverter`1.TryRead(Utf8JsonReader& reader, Type typeToConvert, JsonSerializerOptions options, ReadStack& state, T& value, Boolean& isPopulatedValue)
+   at System.Text.Json.Serialization.JsonConverter`1.ReadCore(Utf8JsonReader& reader, JsonSerializerOptions options, ReadStack& state)
+  Başarısız Diten.MdmService.Api.Tests.LegalEntityLookupConsumerReadFormTests.Lookup_list_item_reads_in_both_consumer_forms [18 ms]
+  Hata İletisi:
+   System.Text.Json.JsonException : The JSON value could not be converted to Diten.MdmService.Api.Tests.LegalEntityLookupConsumerReadFormTests+ConsumerLookup. Path: $.data[0].referenceable | LineNumber: 0 | BytePositionInLine: 212.
+---- System.InvalidOperationException : Cannot get the value of a token type 'String' as a boolean.
+  Yığın İzleme:
+     at System.Text.Json.ThrowHelper.ReThrowWithPath(ReadStack& state, Utf8JsonReader& reader, Exception ex)
+   at System.Text.Json.Serialization.JsonConverter`1.ReadCore(Utf8JsonReader& reader, JsonSerializerOptions options, ReadStack& state)
+   at System.Text.Json.JsonSerializer.ReadFromSpan[TValue](ReadOnlySpan`1 utf8Json, JsonTypeInfo`1 jsonTypeInfo, Nullable`1 actualByteCount)
+   at System.Text.Json.JsonSerializer.ReadFromSpan[TValue](ReadOnlySpan`1 json, JsonTypeInfo`1 jsonTypeInfo)
+   at Diten.MdmService.Api.Tests.LegalEntityLookupConsumerReadFormTests.Lookup_list_item_reads_in_both_consumer_forms() in /Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/tests/Diten.MdmService.Api.Tests/LegalEntityLookupConsumerReadFormTests.cs:line 50
+--- End of stack trace from previous location ---
+----- Inner Stack Trace -----
+   at System.Text.Json.ThrowHelper.ThrowInvalidOperationException_ExpectedBoolean(JsonTokenType tokenType)
+   at System.Text.Json.Utf8JsonReader.GetBoolean()
+   at System.Text.Json.Serialization.JsonConverter`1.TryRead(Utf8JsonReader& reader, Type typeToConvert, JsonSerializerOptions options, ReadStack& state, T& value, Boolean& isPopulatedValue)
+   at System.Text.Json.Serialization.JsonConverter`1.TryReadAsObject(Utf8JsonReader& reader, Type typeToConvert, JsonSerializerOptions options, ReadStack& state, Object& value)
+   at System.Text.Json.Serialization.Converters.LargeObjectWithParameterizedConstructorConverter`1.ReadAndCacheConstructorArgument(ReadStack& state, Utf8JsonReader& reader, JsonParameterInfo jsonParameterInfo)
+   at System.Text.Json.Serialization.Converters.ObjectWithParameterizedConstructorConverter`1.OnTryRead(Utf8JsonReader& reader, Type typeToConvert, JsonSerializerOptions options, ReadStack& state, T& value)
+   at System.Text.Json.Serialization.JsonConverter`1.TryRead(Utf8JsonReader& reader, Type typeToConvert, JsonSerializerOptions options, ReadStack& state, T& value, Boolean& isPopulatedValue)
+   at System.Text.Json.Serialization.JsonCollectionConverter`2.OnTryRead(Utf8JsonReader& reader, Type typeToConvert, JsonSerializerOptions options, ReadStack& state, TCollection& value)
+   at System.Text.Json.Serialization.JsonConverter`1.TryRead(Utf8JsonReader& reader, Type typeToConvert, JsonSerializerOptions options, ReadStack& state, T& value, Boolean& isPopulatedValue)
+   at System.Text.Json.Serialization.Converters.SmallObjectWithParameterizedConstructorConverter`5.TryRead[TArg](ReadStack& state, Utf8JsonReader& reader, JsonParameterInfo jsonParameterInfo, TArg& arg)
+   at System.Text.Json.Serialization.Converters.SmallObjectWithParameterizedConstructorConverter`5.ReadAndCacheConstructorArgument(ReadStack& state, Utf8JsonReader& reader, JsonParameterInfo jsonParameterInfo)
+   at System.Text.Json.Serialization.Converters.ObjectWithParameterizedConstructorConverter`1.OnTryRead(Utf8JsonReader& reader, Type typeToConvert, JsonSerializerOptions options, ReadStack& state, T& value)
+   at System.Text.Json.Serialization.JsonConverter`1.TryRead(Utf8JsonReader& reader, Type typeToConvert, JsonSerializerOptions options, ReadStack& state, T& value, Boolean& isPopulatedValue)
+   at System.Text.Json.Serialization.JsonConverter`1.ReadCore(Utf8JsonReader& reader, JsonSerializerOptions options, ReadStack& state)
+[xUnit.net 00:00:11.19]     Diten.MdmService.Api.Tests.LegalEntityLookupValidationHttpTests.Active_rejected_is_200_and_referenceable_over_http [FAIL]
+[xUnit.net 00:00:11.22]     Diten.MdmService.Api.Tests.LegalEntityLookupValidationHttpTests.Lookup_validation_json_has_exactly_seven_properties [FAIL]
+[xUnit.net 00:00:11.32]     Diten.MdmService.Api.Tests.LegalEntityLookupValidationHttpTests.Lookup_list_items_have_the_same_seven_properties [FAIL]
+  Başarısız Diten.MdmService.Api.Tests.LegalEntityLookupValidationHttpTests.Active_rejected_is_200_and_referenceable_over_http [16 ms]
+  Hata İletisi:
+   Assert.Equal() Failure: Values differ
+Expected: True
+Actual:   String
+  Yığın İzleme:
+     at Diten.MdmService.Api.Tests.LegalEntityLookupValidationHttpTests.Active_rejected_is_200_and_referenceable_over_http() in /Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/tests/Diten.MdmService.Api.Tests/LegalEntityLookupValidationHttpTests.cs:line 82
+--- End of stack trace from previous location ---
+  Başarısız Diten.MdmService.Api.Tests.LegalEntityLookupValidationHttpTests.Lookup_validation_json_has_exactly_seven_properties [21 ms]
+  Hata İletisi:
+   Assert.Contains() Failure: Item not found in collection
+Collection: [True, False]
+Not found:  String
+  Yığın İzleme:
+     at Diten.MdmService.Api.Tests.LegalEntityApprovalBackfillHttpKit.AssertSevenProperties(JsonElement data) in /Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/tests/Diten.MdmService.Api.Tests/LegalEntityApprovalBackfillHttpKit.cs:line 108
+   at Diten.MdmService.Api.Tests.LegalEntityLookupValidationHttpTests.Lookup_validation_json_has_exactly_seven_properties() in /Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/tests/Diten.MdmService.Api.Tests/LegalEntityLookupValidationHttpTests.cs:line 97
+--- End of stack trace from previous location ---
+  Başarısız Diten.MdmService.Api.Tests.LegalEntityLookupValidationHttpTests.Lookup_list_items_have_the_same_seven_properties [10 ms]
+  Hata İletisi:
+   Assert.Contains() Failure: Item not found in collection
+Collection: [True, False]
+Not found:  String
+  Yığın İzleme:
+     at Diten.MdmService.Api.Tests.LegalEntityApprovalBackfillHttpKit.AssertSevenProperties(JsonElement data) in /Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/tests/Diten.MdmService.Api.Tests/LegalEntityApprovalBackfillHttpKit.cs:line 108
+   at Diten.MdmService.Api.Tests.LegalEntityLookupValidationHttpTests.Lookup_list_items_have_the_same_seven_properties() in /Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/services/Diten.MdmService/tests/Diten.MdmService.Api.Tests/LegalEntityLookupValidationHttpTests.cs:line 118
+--- End of stack trace from previous location ---
+Sonuç Dosyası: /Users/alitufanoglu/ERP-vNext/.claude/worktrees/mdm-0220-dl1-r2/docs/records/audits/2026-11/mdm-0220-dl1/accept-run-1/sabotage-S6-api.trx
+
+Başarısız! - Başarısız:     5, Başarılı:    18, Atlanan:     0, Toplam:    23, Süre: 8 s - Diten.MdmService.Api.Tests.dll (net8.0)

@@ -1,0 +1,35 @@
+{
+ "derleme": {
+  "komut": [
+   "dotnet",
+   "build",
+   "services/Diten.MdmService/src/Diten.MdmService.Api/Diten.MdmService.Api.csproj",
+   "-c",
+   "Debug"
+  ],
+  "çıkış": 0,
+  "süre_sn": 2.6,
+  "yük_1dk": 7.02,
+  "günlük": "docs/records/audits/2026-11/mdm-0220-dl1/accept-run-2/build-api.log",
+  "derleme_hatası": false,
+  "geçti": true
+ },
+ "tarama": {
+  "komut": "git grep -n \"LegalEntityLookupDto\" -- services/ frontend/ tests/",
+  "çıkış": 0,
+  "çıktı": "docs/records/audits/2026-11/mdm-0220-dl1/accept-run-2/ac-t5-grep.txt",
+  "satır_sayısı": 15,
+  "yapım_yerleri": [
+   {
+    "dosya": "services/Diten.MdmService/src/Diten.MdmService.Application/Features/LegalEntity/LegalEntityModels.cs",
+    "satır": 243,
+    "tür": "DTO döndüren yöntem → new(...)",
+    "yöntem": "ToLookupDto",
+    "metin": "public static LegalEntityLookupDto ToLookupDto(Domain.Entities.LegalEntity e)"
+   }
+  ],
+  "beklenen": "tek yapım yeri services/Diten.MdmService/src/Diten.MdmService.Application/Features/LegalEntity/LegalEntityModels.cs ToLookupDto",
+  "geçti": true
+ },
+ "geçti": true
+}

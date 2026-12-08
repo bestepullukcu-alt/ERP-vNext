@@ -52,4 +52,13 @@
   <data name="ActionApprove" xml:space="preserve"><value>Approuver</value></data>
   <data name="ConfirmApprove" xml:space="preserve"><value>Approuver ce bon de commande ? Les bons approuvés sont ouverts à la réception de marchandises.</value></data>
   <data name="ApproveSuccess" xml:space="preserve"><value>Bon de commande approuvé.</value></data>
+  <data name="ErrorInvalidState" xml:space="preserve"><value>Cette action n'est pas autorisée dans le statut actuel du bon de commande.</value></data>
+  <data name="ErrorNotFound" xml:space="preserve"><value>Le bon de commande est introuvable.</value></data>
+  <data name="ErrorUnknownReference" xml:space="preserve"><value>Le fournisseur, la demande d'achat ou l'article est introuvable.</value></data>
+  <data name="ErrorValidationFailed" xml:space="preserve"><value>Les données envoyées sont incomplètes ou contiennent des valeurs non valides. Vérifiez les champs et réessayez.</value></data>
+  <data name="ErrorSupplierNotTransactable" xml:space="preserve"><value>Ce fournisseur est fermé aux transactions dans cette société. Vérifiez son statut dans la fiche fournisseur.</value></data>
+  <data name="RecordNotFoundTitle" xml:space="preserve"><value>Bon de commande introuvable</value></data>
+  <data name="RecordNotFoundMessage" xml:space="preserve"><value>Il a peut-être été supprimé ou appartient à une autre société. Revenez à la liste et ouvrez l'enregistrement depuis celle-ci.</value></data>
+  <data name="RecordLoadFailedTitle" xml:space="preserve"><value>Impossible de charger l'enregistrement</value></data>
+  <data name="RecordLoadFailedMessage" xml:space="preserve"><value>Le service n'a pas répondu comme prévu. Actualisez la page dans un instant ; si le problème persiste, contactez votre administrateur.</value></data>
 </root>

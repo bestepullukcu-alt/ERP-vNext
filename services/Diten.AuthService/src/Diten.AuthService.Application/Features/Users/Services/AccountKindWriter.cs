@@ -35,10 +35,19 @@ public sealed class AccountKindWriter
     public static bool TryParse(string? name, out AccountKind kind)
     {
         kind = AccountKind.Unknown;
-        return !string.IsNullOrWhiteSpace(name)
-               && Enum.GetNames<AccountKind>().Any(n => string.Equals(n, name.Trim(), StringComparison.OrdinalIgnoreCase))
-               && Enum.TryParse(name.Trim(), ignoreCase: true, out kind)
-               && Enum.IsDefined(kind);
+        if (!string.IsNullOrWhiteSpace(name)
+            && Enum.GetNames<AccountKind>().Any(n => string.Equals(n, name.Trim(), StringComparison.OrdinalIgnoreCase))
+            && Enum.TryParse(name.Trim(), ignoreCase: true, out kind)
+            && Enum.IsDefined(kind)
+            // MOD-0360-FU01 (S-2) — Supplier is not a kind this writer assigns: only the supplier binding create command
+            // opens a supplier account. Asked for here it is not a name, like any undefined word.
+            && kind != AccountKind.Supplier)
+        {
+            return true;
+        }
+
+        kind = AccountKind.Unknown;
+        return false;
     }
 
     /// <summary>
@@ -49,6 +58,14 @@ public sealed class AccountKindWriter
     {
         var previous = user.AccountKind;
         if (previous == newKind)
+        {
+            return null;
+        }
+
+        // MOD-0360-FU01 (S-2) — both directions are closed here: no account BECOMES a supplier account through this
+        // writer, and a supplier account never becomes anything else (it would turn an outside person, bindings and
+        // all, into a tenant user). No change, no audit row — like the same kind twice.
+        if (newKind == AccountKind.Supplier || user.IsSupplierAccount)
         {
             return null;
         }

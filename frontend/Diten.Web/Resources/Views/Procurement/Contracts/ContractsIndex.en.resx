@@ -64,4 +64,14 @@
   <data name="ClauseBodyPlaceholder" xml:space="preserve"><value>Enter the standard clause text</value></data>
   <data name="AddClause" xml:space="preserve"><value>Add Clause</value></data>
   <data name="ClauseCreated" xml:space="preserve"><value>Clause added to the library.</value></data>
+  <data name="ErrorInvalidState" xml:space="preserve"><value>This action is not allowed in the contract's current status.</value></data>
+  <data name="ErrorNotFound" xml:space="preserve"><value>The contract could not be found.</value></data>
+  <data name="ErrorUnknownReference" xml:space="preserve"><value>The supplier or RFx event could not be found.</value></data>
+  <data name="ErrorValidationFailed" xml:space="preserve"><value>The submitted data is incomplete or contains invalid values. Check the fields and try again.</value></data>
+  <data name="ErrorDuplicateClause" xml:space="preserve"><value>A clause with this category and title already exists in the library.</value></data>
+  <data name="ErrorSupplierNotTransactable" xml:space="preserve"><value>This supplier is closed for transactions in this company. Check the supplier's status on the supplier record.</value></data>
+  <data name="RecordNotFoundTitle" xml:space="preserve"><value>Contract not found</value></data>
+  <data name="RecordNotFoundMessage" xml:space="preserve"><value>It may have been deleted, or it belongs to another company. Go back to the list and open the record from there.</value></data>
+  <data name="RecordLoadFailedTitle" xml:space="preserve"><value>The record could not be loaded</value></data>
+  <data name="RecordLoadFailedMessage" xml:space="preserve"><value>The service did not respond as expected. Refresh the page in a moment; if the problem continues, contact your administrator.</value></data>
 </root>

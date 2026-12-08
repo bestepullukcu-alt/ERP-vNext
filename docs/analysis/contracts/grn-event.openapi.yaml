@@ -5,7 +5,7 @@ info:
     MOD-0142 Receiving/GRN — Wave-0 frozen (v1). Mal kabulü SoR.
     GRN kaydı → INVENTORY POST /movements (GOODS_RECEIPT_PO) çağırır (shadow stok YOK) +
     GoodsReceived event yayınlar (invoice-match/QC dinler). Tenant+LegalEntity scoped.
-  version: 1.0.0
+  version: 1.1.0                    # 1.0.0 → 1.1.0 (WP-PROC-COMMON-01 DL-4 = MOD-0142 DL-5; sahip kararı W-3): listGrns (today's cursor page + server mode) and exportGrns (additive; recordGrn / getGrn unchanged)
   x-status: FROZEN
   x-owner: MOD-0142
   x-consumes: [PRODUCT-MASTER, INVENTORY, LOCATION, TRACE]
@@ -44,6 +44,51 @@ paths:
                 receivedAt: "2026-09-10T10:00:00Z"
                 contractVersion: v1
         '422': { $ref: '#/components/responses/GrnUnprocessable' }
+    get:
+      operationId: listGrns
+      summary: "(1.1.0) GRN list — without start/length today's cursor page { items, nextCursor, contractVersion } (50 per page); with them server mode { items, total, filteredTotal }"
+      parameters:
+        - { name: poId, in: query, required: false, schema: { type: string } }
+        - { name: status, in: query, required: false, schema: { $ref: '#/components/schemas/GrnStatus' } }
+        - { name: cursor, in: query, required: false, schema: { type: string } }
+        - { name: start, in: query, required: false, description: "(DL-4) server mode: first row (0-based). With start or length the answer is { items, total, filteredTotal } (no nextCursor); together with cursor → 400 VALIDATION_FAILED", schema: { type: integer, minimum: 0 } }
+        - { name: length, in: query, required: false, description: "(DL-4) server mode: page size 1…500; outside → 400 VALIDATION_FAILED", schema: { type: integer, minimum: 1, maximum: 500 } }
+        - { name: search, in: query, required: false, description: "(DL-4) server mode: case-insensitive plain-text search (not a pattern)", schema: { type: string } }
+        - { name: orderBy, in: query, required: false, description: "(DL-4) server mode: sort key; any other value → 400 VALIDATION_FAILED", schema: { type: string, enum: [grnId, poId, receivedAt, status] } }
+        - { name: orderDir, in: query, required: false, description: "(DL-4) server mode: sort direction; any other value → 400", schema: { type: string, enum: [asc, desc] } }
+        - { name: statuses, in: query, required: false, style: form, explode: true, description: "(DL-4) repeated status filter (multi-select); with status → 400", schema: { type: array, items: { $ref: '#/components/schemas/GrnStatus' } } }
+      responses:
+        '200':
+          description: GRN sayfası
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  items: { type: array, items: { $ref: '#/components/schemas/GrnResponse' } }
+                  nextCursor: { type: string, nullable: true }
+                  contractVersion: { type: string }
+                  total: { type: integer, description: "(DL-4, server mode only) every live record of the caller's tenant + company" }
+                  filteredTotal: { type: integer, description: "(DL-4, server mode only) the same after filters and search" }
+        '400': { description: '(DL-4) VALIDATION_FAILED — server-mode rule broken (orderBy, orderDir, length, unknown filter value, single + repeated filter together, cursor + start/length)', content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } } }
+  /export:
+    get:
+      operationId: exportGrns
+      summary: "(DL-4) BL-452 — the list's own query; GRN header rows only (no lines, lots, serials or stock quantities)"
+      parameters:
+        - { name: format, in: query, required: false, schema: { type: string, enum: [csv, xlsx], default: csv } }
+        - { name: columns, in: query, required: false, style: form, explode: true, description: "visible columns in screen order (repeated or comma-separated); none = all; any other key → 400 EXPORT_COLUMNS_INVALID", schema: { type: array, items: { type: string, enum: [grnId, poId, receivedAt, status] } } }
+        - { name: poId, in: query, required: false, schema: { type: string } }
+        - { name: status, in: query, required: false, schema: { $ref: '#/components/schemas/GrnStatus' } }
+        - { name: search, in: query, required: false, schema: { type: string } }
+        - { name: orderBy, in: query, required: false, schema: { type: string, enum: [grnId, poId, receivedAt, status] } }
+        - { name: orderDir, in: query, required: false, schema: { type: string, enum: [asc, desc] } }
+        - { name: statuses, in: query, required: false, style: form, explode: true, schema: { type: array, items: { $ref: '#/components/schemas/GrnStatus' } } }
+      responses:
+        '200': { description: "File: every matching row (max 50 000) of the caller's tenant + company, live records only; headers and values in the Accept-Language culture (en, tr, fr, es, zh, ar, ru; default en)", content: { text/csv: {}, application/vnd.openxmlformats-officedocument.spreadsheetml.sheet: {} } }
+        '400': { description: 'EXPORT_FORMAT_INVALID | EXPORT_COLUMNS_INVALID | VALIDATION_FAILED (the list rules)', content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } } }
+        '403': { description: 'read permission missing' }
+        '413': { description: 'EXPORT_TOO_LARGE — more than 50 000 matching rows; no file', content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } } }
   /{grnId}:
     get:
       operationId: getGrn
@@ -58,6 +103,7 @@ components:
   schemas:
     Decimal: { type: string, pattern: '^-?\d+(\.\d+)?$' }
     SkuLevel: { type: string, enum: [Gsku, Lsku, FinishedGood] }
+    GrnStatus: { type: string, enum: [Draft, Posted, Reversed], description: "(1.1.0) list filter values" }
     GrnLine:
       type: object
       required: [itemId, skuId, skuLevel, quantity, uomId]

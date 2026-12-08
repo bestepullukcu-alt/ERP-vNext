@@ -1,0 +1,9 @@
+{
+ "total": 33,
+ "executed": 33,
+ "passed": 33,
+ "failed": 0,
+ "notExecuted": 0,
+ "not_passed": [],
+ "rc": 0
+}

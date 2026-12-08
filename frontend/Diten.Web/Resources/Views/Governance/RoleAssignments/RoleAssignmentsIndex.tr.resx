@@ -88,6 +88,8 @@
   <data name="ActionVerb_Run" xml:space="preserve"><value>Çalıştır</value></data>
   <data name="ActionVerb_Execute" xml:space="preserve"><value>Yürüt</value></data>
   <data name="ActionVerb_Retry" xml:space="preserve"><value>Yeniden Dene</value></data>
+  <data name="ActionVerb_RecordDepotResponse" xml:space="preserve"><value>Depo Yanıtını Kaydet</value></data>
+  <data name="ActionVerb_RetryTransmission" xml:space="preserve"><value>İletimi Yeniden Dene</value></data>
   <data name="ActionVerb_Evaluate" xml:space="preserve"><value>Değerlendir</value></data>
   <data name="ActionVerb_Initialize" xml:space="preserve"><value>Başlat</value></data>
   <data name="ActionVerb_Compare" xml:space="preserve"><value>Karşılaştır</value></data>

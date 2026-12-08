@@ -112,6 +112,12 @@ public static class DependencyInjection
         services.AddScoped<IServiceClientTenantGrantRepository, ServiceClientTenantGrantRepository>();
         services.AddScoped<IESignReauthTicketRepository, ESignReauthTicketRepository>();
         services.AddScoped<IESignReauthWindowRepository, ESignReauthWindowRepository>();
+        // MOD-0360-FU01 — supplier actor bindings and their access history (trail auth-tedarikci-erisim-gecmisi). The
+        // writer is also registered as itself: the binding repository writes the outcome row in its own transaction.
+        services.AddScoped<SupplierAccessAuditWriter>();
+        services.AddScoped<ISupplierAccessAuditWriter>(sp => sp.GetRequiredService<SupplierAccessAuditWriter>());
+        services.AddScoped<ISupplierAccessAuditReader, SupplierAccessAuditReader>();
+        services.AddScoped<ISupplierActorBindingRepository, SupplierActorBindingRepository>();
 
         // Ensure Indexes and Seed Data
         // Note: In a production environment, this might be handled by an initialization service or migration tool.

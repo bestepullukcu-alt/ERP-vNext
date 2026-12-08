@@ -207,4 +207,5 @@
   <data name="AuditLog.Event.role_deleted" xml:space="preserve"><value>Rol silindi</value></data>
   <data name="AuditLog.Event.role_permission_granted" xml:space="preserve"><value>Role izin verildi</value></data>
   <data name="AuditLog.Event.role_permission_revoked" xml:space="preserve"><value>Rolden izin kaldırıldı</value></data>
+  <data name="AuditLog.Event.role_provisioning_skipped" xml:space="preserve"><value>Rol kurulumu atlandı (ad kullanımda)</value></data>
 </root>

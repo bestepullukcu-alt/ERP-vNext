@@ -19,8 +19,6 @@ const ShipmentDetails = (function () {
     const uuid = () => crypto.randomUUID();
     // Q371: status names are shown localized; the value sent and compared stays the contract's English name.
     const statusLabel = (status) => (L.statuses || {})[status] || status;
-    const authoritativeRoot = () => typeof shipment?.lifecycleCorrelationId === 'string'
-        && uuidPattern.test(shipment.lifecycleCorrelationId) ? shipment.lifecycleCorrelationId : null;
     const token = (form) => form.querySelector('input[name="__RequestVerificationToken"]')?.value || '';
     const text = (id, value) => { document.getElementById(id).textContent = value ?? L.unavailable; };
     const date = (value) => value ? new Intl.DateTimeFormat(document.documentElement.lang || 'en', { dateStyle: 'medium', timeStyle: 'short' }).format(new Date(value)) : L.unavailable;
@@ -202,12 +200,11 @@ const ShipmentDetails = (function () {
             render(await response.json()); }
         catch (_) { hideSkeleton(); text('shipmentNumber', L.unavailable); showError(L.persistenceUnavailable); }
     };
+    // MOD-0183 r11 R11-7 (DL-8): the service decides the root, so the page does not send it. An intent (one payload of
+    // one kind) mints its X-Correlation-Id with its Idempotency-Key and keeps both for its retries, as create.js does.
     const send = async (kind, payload, form, alertId) => {
-        const correlationId = authoritativeRoot();
-        if (!correlationId) { showError(L.validationError, alertId); return; }
         const body = JSON.stringify(payload); const previous = intents.get(kind);
-        const intent = previous?.body === body && previous?.correlationId === correlationId
-            ? previous : { body, key: uuid(), correlationId }; intents.set(kind, intent);
+        const intent = previous?.body === body ? previous : { body, key: uuid(), correlationId: uuid() }; intents.set(kind, intent);
         const execute = async () => {
             try { const response = await fetch(scoped(`/SupplyChain/Shipments/api/${shipmentId}/${kind}`), { method: 'POST', credentials: 'same-origin',
                 headers: { 'Content-Type': 'application/json', 'RequestVerificationToken': token(form), 'Idempotency-Key': intent.key, 'X-Correlation-Id': intent.correlationId }, body: intent.body });
@@ -245,6 +242,6 @@ const ShipmentDetails = (function () {
     };
     document.addEventListener('DOMContentLoaded', init);
     // localInputValue, parseLocalInput, errorText, statusText and lineCells touch no DOM; they are returned for the Node tests
-    // (Q382, MOD-0183 DL-2), nothing else uses them.
-    return { init, allowedTargets, localInputValue, parseLocalInput, errorText, statusText, lineCells, customerText };
+    // (Q382, MOD-0183 DL-2), nothing else uses them. send is returned for shipment-details-intent.test.mjs (DL-8, CR-7).
+    return { init, allowedTargets, localInputValue, parseLocalInput, errorText, statusText, lineCells, customerText, send };
 })();

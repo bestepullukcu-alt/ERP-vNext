@@ -65,6 +65,25 @@
         ErrorRoleDisplayNameRequired = Localizer["ErrorRoleDisplayNameRequired"].Value,
         ErrorRoleDisplayNameTooLong = Localizer["ErrorRoleDisplayNameTooLong"].Value,
         ErrorRoleDescriptionTooLong = Localizer["ErrorRoleDescriptionTooLong"].Value,
-        ErrorRoleSystemNotEditable = Localizer["ErrorRoleSystemNotEditable"].Value
+        ErrorRoleSystemNotEditable = Localizer["ErrorRoleSystemNotEditable"].Value,
+        // MOD-0018-FU31 (K-8) — system role display names and descriptions keyed by role CODE (role.name), localized to
+        // the UI language; used for isSystem roles only (custom roles keep their stored values; a code missing here
+        // falls back to the stored value). → window.L10n.RoleNames / window.L10n.RoleDescriptions.
+        RoleNames = new Dictionary<string, string>
+        {
+            ["SuperAdmin"] = SharedLocalizer["RoleName_SuperAdmin"].Value,
+            ["Admin"] = SharedLocalizer["RoleName_Admin"].Value,
+            ["Viewer"] = SharedLocalizer["RoleName_Viewer"].Value,
+            ["ReadOnly"] = SharedLocalizer["RoleName_ReadOnly"].Value,
+            ["WarehouseSupervisor"] = SharedLocalizer["RoleName_WarehouseSupervisor"].Value,
+            ["ShippingPlanner"] = SharedLocalizer["RoleName_ShippingPlanner"].Value,
+            ["WarehouseOperator"] = SharedLocalizer["RoleName_WarehouseOperator"].Value
+        },
+        RoleDescriptions = new Dictionary<string, string>
+        {
+            ["WarehouseSupervisor"] = SharedLocalizer["RoleDescription_WarehouseSupervisor"].Value,
+            ["ShippingPlanner"] = SharedLocalizer["RoleDescription_ShippingPlanner"].Value,
+            ["WarehouseOperator"] = SharedLocalizer["RoleDescription_WarehouseOperator"].Value
+        }
     })
 </script>

@@ -42,3 +42,41 @@ public sealed class ListContractsHandler : IRequestHandler<ListContractsQuery, R
         return Response<ContractListResultDto>.Success(result);
     }
 }
+
+/// <summary>
+/// WP-PROC-COMMON-01 DL-4 (MOD-0144 DL-5, AC-C3 / AC-C5 / AC-C7) — the server-mode list AND its export: one query, one
+/// set of 400 rules (single + repeated filter together, an unknown value, an orderBy outside the whitelist, a bad
+/// orderDir, a length outside 1…500). The export asks with <c>ExportCap</c>: no page, every matching row up to the cap
+/// (more → counts only; the controller answers 413).
+/// </summary>
+public sealed class ListContractPageHandler : IRequestHandler<ListContractPageQuery, Response<ServerListPage<ContractDto>>>
+{
+    private readonly IContractingRepository _repository;
+
+    public ListContractPageHandler(IContractingRepository repository)
+    {
+        _repository = repository;
+    }
+
+    public async Task<Response<ServerListPage<ContractDto>>> Handle(ListContractPageQuery request, CancellationToken cancellationToken)
+    {
+        if (request.Status.HasValue && request.Statuses is { Count: > 0 })
+            return Fail();
+        if (!ServerListRules.TryEnums<Domain.Entities.ContractStatus>(request.Statuses, out var statuses, out _))
+            return Fail();
+        IReadOnlyCollection<Domain.Entities.ContractStatus> filterStatuses = request.Status.HasValue ? [request.Status.Value] : statuses;
+        if (!ServerListRules.TryOrder(request.OrderBy, request.OrderDir, ContractListKeys.OrderBy, ContractListKeys.Default, out var order, out _))
+            return Fail();
+
+        ServerListWindow window;
+        if (request.ExportCap is { } cap)
+            window = new ServerListWindow(0, null, cap);
+        else if (!ServerListRules.TryPage(request.Start, request.Length, out window, out _))
+            return Fail();
+
+        var page = await _repository.ListPageAsync(new ContractListCriteria(request.SupplierId, filterStatuses, request.Search), order, window, cancellationToken);
+        return Response<ServerListPage<ContractDto>>.Success(new ServerListPage<ContractDto>(page.Items.Select(ContractMapping.ToDto).ToList(), page.Total, page.FilteredTotal));
+    }
+
+    private static Response<ServerListPage<ContractDto>> Fail() => Response<ServerListPage<ContractDto>>.Fail(ServerListRules.InvalidCode, 400);
+}

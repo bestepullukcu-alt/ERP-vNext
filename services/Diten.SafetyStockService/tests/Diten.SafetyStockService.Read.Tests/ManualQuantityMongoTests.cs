@@ -1,4 +1,5 @@
 using Diten.SafetyStockService.Application;
+using Diten.SafetyStockService.Application.Features.ManualQuantities.Commands;
 using Diten.SafetyStockService.Domain;
 using Diten.SafetyStockService.Persistence;
 using MongoDB.Driver;
@@ -12,11 +13,14 @@ public sealed class ManualQuantityMongoTests
     private static readonly Guid Sku = Guid.Parse("11111111-1111-1111-1111-111111111111");
     private static readonly Guid Warehouse = Guid.Parse("22222222-2222-2222-2222-222222222222");
 
+    // DL-2: S-13 compares the record's end with today (UTC) from the injected clock; the fixed October records stay current.
+    private static ManualClock Clock() => new(new DateTimeOffset(2026, 10, 20, 12, 0, 0, TimeSpan.Zero));
+
     [PolicyMutationMongoFact]
-    public async Task ManualAmount_RequiresIndependentApprovalAndHasOneEffectiveRecord()
+    public async Task ManualAmount_RequiresIndependentApproval_OverlapsMayBeApproved_OnlyOneCanBeActive()
     {
         var context = PolicyMutationMongoTests.Context();
-        var store = new ManualQuantityMongoStore(context, new PolicyAuditAppender(context));
+        var store = new ManualQuantityMongoStore(context, new PolicyAuditAppender(context), Clock());
         var (tenant, company, author, reviewer, policy) = await ApprovedPolicyAsync(context);
         var create = Create(tenant, company, author, policy, 12m);
         var first = await store.ExecuteAsync(create, Scope, "EA", default);
@@ -33,6 +37,12 @@ public sealed class ManualQuantityMongoTests
             submitted.Value!, tenant, company), Scope, "EA", default);
         Assert.Equal("Approved", approved.Value?.State);
 
+        // DL-2 (K1): Approved alone is not effective; activation makes it the effective record.
+        var asOf19 = new EffectiveManualQuantityQuery(tenant, company, reviewer, Sku, Warehouse, new DateOnly(2026, 10, 19));
+        Assert.Equal(ManualQuantityStatus.NotFound, (await store.ReadEffectiveAsync(asOf19, Scope, "EA", default)).Status);
+        Assert.Equal(ManualQuantityStatus.Updated,
+            (await store.ExecuteAsync(Activate(author, approved.Value!, tenant, company), Scope, "EA", default)).Status);
+
         var found = await store.ReadEffectiveAsync(new(tenant, company, reviewer, Sku, Warehouse,
             new DateOnly(2026, 10, 19)), Scope, "EA", default);
         Assert.Equal(ManualQuantityStatus.Found, found.Status);
@@ -40,18 +50,25 @@ public sealed class ManualQuantityMongoTests
         Assert.Equal(ManualQuantityStatus.Found,
             (await store.ReadEffectiveAsync(new(tenant, company, reviewer, Sku, Warehouse,
                 new DateOnly(2026, 10, 21)), Scope, "EA", default)).Status);
-        Assert.Equal(3, await context.Audit.CountDocumentsAsync(a => a.TenantId == tenant.ToString("D") &&
+        Assert.Equal(4, await context.Audit.CountDocumentsAsync(a => a.TenantId == tenant.ToString("D") &&
             a.RevisionId == first.Value!.Id.ToString("D")));
 
+        // S-3: the overlapping second record is approved too (no overlap check at approval) ...
         var second = await store.ExecuteAsync(Create(tenant, company, author, policy, 14m), Scope, "EA", default);
         Assert.Equal(ManualQuantityStatus.Created, second.Status);
         var secondSubmitted = await store.ExecuteAsync(Transition(ManualQuantityOperation.Submit, author,
             second.Value!, tenant, company), Scope, "EA", default);
+        var secondApproved = await store.ExecuteAsync(Transition(ManualQuantityOperation.Approve, reviewer,
+            secondSubmitted.Value!, tenant, company), Scope, "EA", default);
+        Assert.Equal((ManualQuantityStatus.Updated, "Approved"), (secondApproved.Status, secondApproved.Value?.State));
+        // ... and its activation conflicts with the Active one (K1-A).
         Assert.Equal(ManualQuantityStatus.Conflict,
-            (await store.ExecuteAsync(Transition(ManualQuantityOperation.Approve, reviewer,
-                secondSubmitted.Value!, tenant, company), Scope, "EA", default)).Status);
+            (await store.ExecuteAsync(Activate(author, secondApproved.Value!, tenant, company), Scope, "EA", default)).Status);
         Assert.Equal(1, await context.ManualQuantities.CountDocumentsAsync(q =>
             q.TenantId == tenant.ToString("D") && q.State == "Approved"));
+        Assert.Equal(1, await context.ManualQuantities.CountDocumentsAsync(q =>
+            q.TenantId == tenant.ToString("D") && q.State == "Active"));
+        Assert.Equal(12m, (await store.ReadEffectiveAsync(asOf19, Scope, "EA", default)).Value?.Quantity);
     }
 
     [PolicyMutationMongoTheory]
@@ -96,15 +113,17 @@ public sealed class ManualQuantityMongoTests
     public async Task EffectiveRead_FailsClosedOnAuditTamperingAndScopeLoss()
     {
         var context = PolicyMutationMongoTests.Context();
-        var store = new ManualQuantityMongoStore(context, new PolicyAuditAppender(context));
+        var store = new ManualQuantityMongoStore(context, new PolicyAuditAppender(context), Clock());
         var (tenant, company, author, reviewer, policy) = await ApprovedPolicyAsync(context);
         var first = (await store.ExecuteAsync(Create(tenant, company, author, policy, 6m),
             Scope, "EA", default)).Value!;
         var submitted = (await store.ExecuteAsync(Transition(ManualQuantityOperation.Submit, author,
             first, tenant, company), Scope, "EA", default)).Value!;
+        var approved = await store.ExecuteAsync(Transition(ManualQuantityOperation.Approve, reviewer,
+            submitted, tenant, company), Scope, "EA", default);
+        Assert.Equal(ManualQuantityStatus.Updated, approved.Status);
         Assert.Equal(ManualQuantityStatus.Updated,
-            (await store.ExecuteAsync(Transition(ManualQuantityOperation.Approve, reviewer,
-                submitted, tenant, company), Scope, "EA", default)).Status);
+            (await store.ExecuteAsync(Activate(author, approved.Value!, tenant, company), Scope, "EA", default)).Status);
         var query = new EffectiveManualQuantityQuery(tenant, company, reviewer, Sku, Warehouse,
             new DateOnly(2026, 10, 19));
         Assert.Equal(ManualQuantityStatus.NotFound,
@@ -159,6 +178,11 @@ public sealed class ManualQuantityMongoTests
         new(operation, tenant, company, actor, amount.PolicyId, amount.PolicyRevisionId,
             amount.Id, Sku, Warehouse, null, null, null, null,
             amount.Version, Guid.NewGuid().ToString("N"));
+
+    private static ActivateManualQuantityCommand Activate(Guid actor, ManualQuantityReceipt amount, Guid tenant,
+        Guid company) =>
+        new(tenant, company, actor, amount.PolicyId, amount.Id, amount.PolicyRevisionId, Sku, Warehouse, amount.Version,
+            Guid.NewGuid().ToString("N"));
 
     private sealed class ThrowingAudit : IPolicyAuditAppender
     {

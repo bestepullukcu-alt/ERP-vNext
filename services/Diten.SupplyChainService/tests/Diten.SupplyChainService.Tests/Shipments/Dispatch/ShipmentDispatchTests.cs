@@ -102,14 +102,15 @@ public sealed class ShipmentDispatchTests(ITestOutputHelper output)
     private static JsonObject Transition(string status, string at = "2026-10-28T08:15:00Z") => new() { ["targetStatus"] = status, ["occurredAt"] = at };
     private string Token(Guid tenant) => AuthServiceToken.Mint(TestSecret, tenant, _actor,
         new[] { "read", "create", "dispatch", "pod.capture", "cancel" }.Select(p => "supplychain.shipments." + p));
-    private async Task<(int Status, JsonObject Body)> Send(Host app, string method, string path, JsonObject? body = null, string? key = null, Guid? tenant = null, Guid? le = null)
+    private async Task<(int Status, JsonObject Body)> Send(Host app, string method, string path, JsonObject? body = null, string? key = null, Guid? tenant = null, Guid? le = null,
+        Guid? correlation = null)
     {
         using var client = app.CreateClient();
         var t = tenant ?? _tenant;
         using var request = new HttpRequestMessage(new HttpMethod(method), "/api/shipment-bundle/shipments" + path);
         request.Headers.Add("Authorization", "Bearer " + Token(t));
         request.Headers.Add("X-Tenant-Id", t.ToString()); request.Headers.Add("X-Legal-Entity-Id", (le ?? _le).ToString());
-        request.Headers.Add("X-Correlation-Id", _correlation.ToString());
+        request.Headers.Add("X-Correlation-Id", (correlation ?? _correlation).ToString());
         if (key is not null) request.Headers.Add("Idempotency-Key", key);
         if (body is not null) request.Content = JsonContent.Create(body);
         using var response = await client.SendAsync(request);
@@ -125,8 +126,8 @@ public sealed class ShipmentDispatchTests(ITestOutputHelper output)
         Assert.Equal(200, (await Send(app, "POST", $"/{id}/transition", Transition("Planned"), "plan-" + id)).Status);
         return id;
     }
-    private Task<(int Status, JsonObject Body)> Dispatch(Host app, Guid id, string key, string at = "2026-10-28T08:15:00Z") =>
-        Send(app, "POST", $"/{id}/transition", Transition("Dispatched", at), key);
+    private Task<(int Status, JsonObject Body)> Dispatch(Host app, Guid id, string key, string at = "2026-10-28T08:15:00Z", Guid? correlation = null) =>
+        Send(app, "POST", $"/{id}/transition", Transition("Dispatched", at), key, correlation: correlation);
     private async Task<JsonObject> Detail(Host app, Guid id) => (await Send(app, "GET", "/" + id)).Body;
     private async Task<Shipment> Stored(Host app, Guid id) =>
         await app.Services.GetRequiredService<IMongoDatabase>().GetCollection<Shipment>("sce_shipments").Find(x => x.Id == id).SingleAsync();
@@ -1102,5 +1103,104 @@ public sealed class ShipmentDispatchTests(ITestOutputHelper output)
         Assert.Equal((late.IssueTransactionId, late.ReversalTransactionId),
             (row["IssueTransactionIds"].AsBsonArray.Single().AsString, row["ReversalTransactionIds"].AsBsonArray.Single().AsString));
         Assert.Equal(0m, app.Inventory.Net);
+    }
+
+    // ---- MOD-0183 r11 §26 CR-2 (DL-8) --------------------------------------------------------------------------------
+    // Behind the Gateway every request has its own correlation. The coordinator does not compare it with the root
+    // (R11-2); it is the command's trace: forwarded to INVENTORY and written on the receipt (R11-4); the event keeps the
+    // root (R11-3); a replay is recognised by its fingerprint alone (R11-5).
+    private async Task<BsonDocument> OutboxEvent(Host app, Guid id, string type) =>
+        await app.Services.GetRequiredService<IMongoDatabase>().GetCollection<BsonDocument>("sce_shipment_outbox")
+            .Find(new BsonDocument { { "ShipmentId", id.ToString() }, { "EventType", type } }).SingleAsync();
+    private async Task<BsonDocument> Receipt(Host app, string key) =>
+        await app.Services.GetRequiredService<IMongoDatabase>().GetCollection<BsonDocument>("sce_shipment_receipts")
+            .Find(new BsonDocument { { "TenantId", _tenant.ToString() }, { "LegalEntityId", _le.ToString() }, { "Operation", "transition" }, { "Key", key } }).SingleAsync();
+
+    [Fact]
+    public async Task CR2_DispatchWithANewCorrelationSucceedsForwardsItToInventoryAndTheEventKeepsTheRoot()
+    {
+        using var app = new Host(); var id = await Planned(app, [("1", "4", "Lsku")]);
+        var second = Guid.NewGuid();
+        var dispatched = await Dispatch(app, id, "cr2-dispatch", correlation: second);
+        Assert.True(dispatched.Status == 200, $"dispatch with a new correlation answered {dispatched.Status} {dispatched.Body.ToJsonString()}");
+        Assert.Equal("Dispatched", dispatched.Body["status"]!.GetValue<string>());
+        Assert.Equal(second.ToString(), Assert.Single(app.Inventory.Calls).Correlation);
+        Assert.Equal(_correlation.ToString(), (await OutboxEvent(app, id, "ShipmentDispatched"))["CorrelationId"].AsString);
+        Assert.Equal(second.ToString(), (await Receipt(app, "cr2-dispatch"))["CorrelationId"].AsString);
+        Assert.Equal(_correlation, (await Stored(app, id)).CorrelationId);
+
+        // The same command with a third correlation is the stored answer: INVENTORY is not called, no second event.
+        var replay = await Dispatch(app, id, "cr2-dispatch", correlation: Guid.NewGuid());
+        Assert.True(replay.Status == 200, $"dispatch replay with a new correlation answered {replay.Status} {replay.Body.ToJsonString()}");
+        Assert.True(replay.Body["idempotentReplay"]!.GetValue<bool>());
+        Assert.Single(app.Inventory.Calls); Assert.Equal(1, await Events(app, id, "ShipmentDispatched"));
+        // The same key with another body is refused whatever the correlation.
+        Assert.Equal((409, "IDEMPOTENCY_KEY_REUSED"), await StatusCode(Dispatch(app, id, "cr2-dispatch", "2026-10-28T09:30:00Z", Guid.NewGuid())));
+        Assert.Single(app.Inventory.Calls);
+    }
+
+    [Theory]
+    [InlineData("Cancelled")]
+    [InlineData("Dispatched")]
+    public async Task CR2_TheCompensationFailedExitWithANewCorrelationSucceeds(string exit)
+    {
+        using var app = new Host(); var id = await Planned(app, [("1", "6", "Lsku"), ("2", "1", "Lsku")]);
+        var refuse = true; var failReversal = true;
+        app.Inventory.Script = c =>
+            refuse && IsIssue(c, "2") ? Answer(FakeInventory.Error(422, "LOT_BLOCKED"))
+            : failReversal && c.MovementType == "REVERSAL" ? Answer(FakeInventory.Error(503, "INVENTORY_UNAVAILABLE"))
+            : Default;
+        // The attempt fails its compensation under the root correlation, so only the exit below meets a new one.
+        Assert.Equal((409, "DISPATCH_COMPENSATION_FAILED"), await StatusCode(Dispatch(app, id, "cr2-cf")));
+        Assert.Equal(DispatchState.CompensationFailed, (await Stored(app, id)).DispatchAttempt!.State);
+
+        failReversal = false; refuse = false;
+        var exitCorrelation = Guid.NewGuid();
+        var exited = await Send(app, "POST", $"/{id}/transition", Transition(exit, "2026-10-28T10:00:00Z"), "cr2-exit-" + exit, correlation: exitCorrelation);
+        Assert.True(exited.Status == 200, $"the exit with a new correlation answered {exited.Status} {exited.Body.ToJsonString()}");
+        Assert.Equal(exit, exited.Body["status"]!.GetValue<string>());
+        // The exit resends the open reversal: the same key and bytes, with the exit request's correlation as its trace.
+        var reversals = app.Inventory.Calls.Where(c => c.MovementType == "REVERSAL").ToArray();
+        Assert.Equal(2, reversals.Length); Assert.Equal(reversals[0].BodyJson, reversals[1].BodyJson);
+        Assert.Equal((_correlation.ToString(), exitCorrelation.ToString()), (reversals[0].Correlation, reversals[1].Correlation));
+        Assert.Equal(_correlation.ToString(), (await OutboxEvent(app, id, "Shipment" + exit))["CorrelationId"].AsString);
+        Assert.Equal(exitCorrelation.ToString(), (await Receipt(app, "cr2-exit-" + exit))["CorrelationId"].AsString);
+
+        var calls = app.Inventory.Calls.Count;
+        var replay = await Send(app, "POST", $"/{id}/transition", Transition(exit, "2026-10-28T10:00:00Z"), "cr2-exit-" + exit, correlation: Guid.NewGuid());
+        Assert.Equal(200, replay.Status); Assert.True(replay.Body["idempotentReplay"]!.GetValue<bool>());
+        Assert.Equal(calls, app.Inventory.Calls.Count); Assert.Equal(1, await Events(app, id, "Shipment" + exit));
+    }
+
+    // WP-0183-DL8 §2 decision 8: a resume after the lease is measured, not changed. The line it resends carries the
+    // CURRENT request's correlation; the attempt keeps the correlation it was begun with; the replay is found by fingerprint.
+    [Fact]
+    public async Task CR2_AResumeAfterTheLeaseForwardsTheCurrentCorrelationAndItsReplayIsFoundByFingerprint()
+    {
+        using var app = new Host(); var id = await Planned(app, [("1", "1", "Lsku"), ("2", "2", "Lsku")]);
+        var crash = true;
+        app.Inventory.Script = c =>
+        {
+            if (!(crash && IsIssue(c, "2"))) return Default;
+            crash = false; app.Inventory.Answer(c);
+            throw new InvalidOperationException("writer crashed after INVENTORY posted line 2");
+        };
+        var begun = Guid.NewGuid(); var resumedWith = Guid.NewGuid();
+        Assert.Equal(500, (await Dispatch(app, id, "cr2-crash", correlation: begun)).Status);
+        Assert.Equal(begun, (await Stored(app, id)).DispatchAttempt!.CorrelationId);
+        app.Clock.Advance(PastLease);
+        var resumed = await Dispatch(app, id, "cr2-resume", "2026-10-28T09:00:00Z", resumedWith);
+        Assert.True(resumed.Status == 200, $"the resume with a new correlation answered {resumed.Status} {resumed.Body.ToJsonString()}");
+        var line2 = app.Inventory.Calls.Where(c => IsIssue(c, "2")).ToArray();
+        Assert.Equal(2, line2.Length); Assert.Equal(line2[0].BodyJson, line2[1].BodyJson);
+        Assert.Equal((begun.ToString(), resumedWith.ToString()), (line2[0].Correlation, line2[1].Correlation));
+        Assert.Equal(begun, (await Stored(app, id)).DispatchAttempt!.CorrelationId);
+        Assert.Equal(_correlation.ToString(), (await OutboxEvent(app, id, "ShipmentDispatched"))["CorrelationId"].AsString);
+        Assert.Equal(resumedWith.ToString(), (await Receipt(app, "cr2-resume"))["CorrelationId"].AsString);
+
+        var calls = app.Inventory.Calls.Count;
+        var replay = await Dispatch(app, id, "cr2-resume", "2026-10-28T09:00:00Z", Guid.NewGuid());
+        Assert.Equal(200, replay.Status); Assert.True(replay.Body["idempotentReplay"]!.GetValue<bool>());
+        Assert.Equal(calls, app.Inventory.Calls.Count); Assert.Equal(1, await Events(app, id, "ShipmentDispatched"));
     }
 }
