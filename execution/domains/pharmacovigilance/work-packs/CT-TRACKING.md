@@ -6,7 +6,7 @@ Artifact/ArtifactData aracı bu ortamda yok; kullanıcının verdiği claude.ai 
 
 ## Güncel odak
 
-- **Karar:** MOD-0021 sahibi kullanıcı aktarımına göre Ali. FU03 gelince PVG ihtiyaçlarıyla karşılaştırılacak; outbox’a doğrudan yazım yok. Sahip yanıtı ve CT doğrulaması: `docs/records/audits/2026-12/pvg-dl5-mod0021-owner-reply-01/RECORD.md`. Kod, push ve PR yok.
+- **Karar:** Ali’nin 8 Aralık durum aktarımına göre FU03 kendi yerel dallarında; 10 karar verilmiş, saklama süresi/yetki katmanı reddi/hedef tarih olmak üzere üç karar açık. “Bugün kapanıyor” hedeftir; kapanış doğrulanmadı. Ardından pakete işleme, kısa inceleme ve sürüm/sonuçla dal paylaşımı bekleniyor. Kayıt: `docs/records/decisions/2026-12/pvg-dl5-fu03-local-handoff-status-2026-12-08.md`. DL-5 dondurulmuş; kod, push ve PR yok. Bu tur ürün kodu0/belge2.
 
 - **Belge:** Ali’nin kullanıcı tarafından iletilen dar izniyle iki UTC alanı için bir sayfalık iç kaynak notu hazırlandı ve CT kaynaklardan doğruladı. Not: `docs/reference/modules/tenant/pharmacovigilance/iki-utc-alani.md`. Kapsam/teslim: `docs/records/decisions/2026-12/pvg-utc-source-note-scope-2026-12-08.md`. Bu tur ürün kodu0/belge3; yeni test veya canlı ölçüm yok. Ekranda yeni davranış yok; push/PR yapılmadı.
 
