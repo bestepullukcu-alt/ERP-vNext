@@ -17,6 +17,22 @@
       "UpstreamScheme": "http"
     },
     {
+      "DownstreamPathTemplate": "/api/v1/safety-stock",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [{ "Host": "localhost", "Port": 5069 }],
+      "UpstreamPathTemplate": "/api/v1/safety-stock",
+      "UpstreamHttpMethod": ["GET", "POST", "OPTIONS"],
+      "UpstreamScheme": "http"
+    },
+    {
+      "DownstreamPathTemplate": "/api/v1/safety-stock/{everything}",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [{ "Host": "localhost", "Port": 5069 }],
+      "UpstreamPathTemplate": "/api/v1/safety-stock/{everything}",
+      "UpstreamHttpMethod": ["GET", "POST", "OPTIONS"],
+      "UpstreamScheme": "http"
+    },
+    {
       "DownstreamPathTemplate": "/api/v1/ppm",
       "DownstreamScheme": "http",
       "DownstreamHostAndPorts": [
