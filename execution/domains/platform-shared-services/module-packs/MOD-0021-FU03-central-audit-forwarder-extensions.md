@@ -21,7 +21,8 @@ parent: MOD-0021
 # MOD-0021-FU03 — Central Audit Forwarder Extensions
 
 > **TASLAK (draft).** Bu paket geliştirmeye hazır değildir. Kod yazılmaz; onay satırı yoktur. Sahip kararları (§22)
-> kapandı (2026-12-07 / 2026-12-08; açık kalan tek değer K-14 saklama yılı, DL-6 kapısı). Bağımsız inceleme (CT-APR-02)
+> kapandı (2026-12-07 / 2026-12-08; açık kalan iki konu, ikisi de K-14 / DL-6: saklama yılı ve kiracı
+> uzatma sorusu — `Min = Default` mı `AllowTenantOverride = false` mı). Bağımsız inceleme (CT-APR-02)
 > yapılmadan ve onay (CT-APR-01) alınmadan hiçbir dilim başlamaz.
 > Kimlik: DCP-002 ön kontrolü `verify_module_id.py . --check-id MOD-0021-FU03 --name "Central Audit Forwarder Extensions"
 > --parent MOD-0021` → `OK` (2026-12-07). Registry satırı bu taslakla yazılmadı (§26).
@@ -62,7 +63,8 @@ servise kopyalamak AUD-001 §5 K4 gereği yasaktır (`audit-trail-standard.md:19
 - Mevcut komutların K2 borcu (`tests/architecture/audit-ledger/*.md` → `## K2 borcu`): hiçbir defter satırı değişmez.
 - **Liste okumaları** (ör. MOD-0230 `GetIntakeDraftListQuery`): AUD-001 §7'nin üç sınıfına girmez. Okuma kaydı ve
   kapalı-başarısız kural yalnız **tekil** okumalar içindir: farmakovijilans vakasının tekil açılışında zorunlu (K-1, sahip
-  kararı); İK-gizli / KVKK özel nitelikli tekil açılışta da zorunludur (K-16, K-16b, 2026-12-08).
+  kararı); İK-gizli / KVKK özel nitelikli tekil açılışta kullanım K-16 / K-16b kararıdır (2026-12-08). Bu FU yalnız mekanizmayı ölçer;
+  farmakovijilans kullanımı MOD-0230 DL-5 kanıtıdır (§2 kapsam dışı), İK / KVKK kullanımı tüketici ekran paketlerinin işidir (§26).
 - Mevcut tüketicilerin (CRM, SupplyChain, Procurement, Inventory) bildirimlerini yeni işaretlere taşımak.
 - MDM ve Auth'un eski iletici kopyaları (FU-BL501-MIGRATE; `PlatformCentralAuditClient.cs:27-28`).
 - Platform içi yol `a` (`AuditBehavior`), K1 (`ITransactionOwnedAuditCommand`) ve `audit_outbox` zaman alanları (FU02).
@@ -100,7 +102,7 @@ Hepsi **öneri adıdır**; ad ve imza Phase 1.5 incelemesinde dondurulur.
 | `ICentralAuditEventName` | public isteğe bağlı işaret (Abstractions) | DL-2 | Yazma bildirimi için olay adı (`string CentralAuditEventName`); `ICentralAuditDeclaration` değişmez (`ICentralAuditDeclaration.cs:13-30`) |
 | `ICentralAuditRegulated.ClassifyFailure(object? response, Exception? exception)` → `CentralAuditFailureClass` | işaretin zorunlu üyesi | DL-2 | Başarısız sonucu sınıflar; **koşucu** çağırır (MediatR ve MediatR'sız yol aynı kod); zarf servise özgüdür |
 | `ICentralAuditEventCatalog` | public arayüz (Abstractions), servis DI'da kaydeder | DL-2 | Servisin olay adları kümesi (`IReadOnlySet<string>`); katalog dışı olay adı reddedilir |
-| `ICentralAuditReadRecorder.RecordReadAsync<T>` | public arayüz | DL-4 | **Tekil** okuma mekanizması (sınıftan bağımsız): veriyi koşucu yükler, kaydı yazar, veriyi ancak sonra verir; kayıt yazılamazsa veri dönmez, seçenek yok. Kullanımı farmakovijilans vakasının tekil açılışında (K-1) ve İK-gizli / KVKK özel nitelikli tekil açılışta (K-16, K-16b) zorunlu |
+| `ICentralAuditReadRecorder.RecordReadAsync<T>` | public arayüz | DL-4 | **Tekil** okuma mekanizması (sınıftan bağımsız): veriyi koşucu yükler, kaydı yazar, veriyi ancak sonra verir; kayıt yazılamazsa veri dönmez, seçenek yok. Kullanımı farmakovijilans vakasının tekil açılışında (K-1) ve İK-gizli / KVKK özel nitelikli tekil açılışta (K-16, K-16b) zorunlu; bu FU yalnız mekanizmayı ölçer, farmakovijilans kullanımı MOD-0230 DL-5 kanıtıdır (§2 kapsam dışı), İK / KVKK kullanımı §26 |
 | `CentralAuditReadRequest` | public kayıt | DL-4 | `Metadata`, `RequestType` (zorunlu), `EventName` (isteğe bağlı), `EntityId`; **kiracı üyesi ve politika üyesi yok** |
 | `CentralAuditUnavailableException` | public istisna | DL-4 | Tekil okumanın kaydı yazılamadığında (mekanizma; zorunlu olduğu sınıflar K-1, K-16 / K-16b); mesajda kiracı / kimlik / alan değeri yok |
 | `AuditOperation.Read = 17` | Platform enum (additive) | DL-4 | Okuma işlemi |
@@ -168,7 +170,7 @@ eklenir (`AuditEnums.cs:3-35`, `:37-59`).
 - `services/Diten.Platform/tests/Diten.Platform.Application.Tests/Audit/CentralAuditAppendMongoTests.cs` (mevcut; yeni olgular)
 - `services/Diten.Platform/tests/Diten.Platform.Application.Tests/Audit/AuditAppendUndefinedEnumTests.cs` (yeni)
 - `services/Diten.Platform/tests/Diten.Platform.Application.Tests/Audit/PharmacovigilanceAuditRetentionPolicySeedMongoTests.cs` (yeni; AC-28)
-- K-14 kararı gereği (`AllowTenantOverride = false`, genel değer `true`'dan farklı, `appsettings.json:84`; o dosya korunan yoldur, bu yüzden farmakovijilans değeri **kodda** kategoriye özgü varsayılan olarak durur): `services/Diten.Platform/src/Diten.Platform.Infrastructure/Persistence/Configurations/AuditRetentionPolicySeed.cs`
+- K-14 + CT yorumu (`AllowTenantOverride = false`; genel değer `true`'dan farklı, `appsettings.json:84`; o dosya korunan yoldur, bu yüzden farmakovijilans değeri **kodda** kategoriye özgü varsayılan olarak durur): `services/Diten.Platform/src/Diten.Platform.Infrastructure/Persistence/Configurations/AuditRetentionPolicySeed.cs`
   ve `services/Diten.Platform/src/Diten.Platform.Infrastructure/Settings/AuditRetentionSeedOptions.cs` (kategoriye özgü varsayılan).
 
 ### Ön yüz (yalnız dil kaynağı)
@@ -176,10 +178,12 @@ eklenir (`AuditEnums.cs:3-35`, `:37-59`).
 - `frontend/Diten.Web/Resources/Views/Platform/AuditLog/AuditLogIndex.en.resx`
 - `frontend/Diten.Web/Resources/Views/Platform/AuditLog/AuditLogIndex.tr.resx`
 
-### K-10 kararı gereği (2026-12-08; değişiklik DL-0 ölçümüne bağlı)
+### K-10 kararı gereği — DL-1'de (AC-38)
 
 - `tests/architecture/TenantArchitecture.ArchitectureTests/AuditTrailStandardTests.cs` ve `AuditTrailStandard/AuditTrailMeasurement.cs`
-  — yalnız MediatR'sız servisin koşucu çağrısını yol `b` izi olarak tanımak gerekirse (DL-0 ölçer).
+  — `ICentralAuditCommandRunner` bugün repoda yok ve yazıcı izi üretim kodunda tanımsız `Tip.Metot`'u reddeder
+  (`AuditTrailStandardTests.cs:433-436`, "iz hayalet"); ölçüm DL-1'de AC-38 ile `AuditTrailStandardTests.cs` içinde bellek içi
+  `SourceType` fikstürüyle yapılır (kalıp `:940`; defter değişmez, AC-24, §6). AC-25 (DL-0) yalnız okuma tahminidir.
 
 ### Yönetişim
 
@@ -206,7 +210,7 @@ eklenir (`AuditEnums.cs:3-35`, `:37-59`).
 | MongoDB işlem (replica set) | Tüketicinin sorumluluğu | K2 yazımı için `EnlistAsync`; okuma kaydı işlem gerektirmez |
 | `PVG-MOD0230-AuditEvent-v1` (audit-owner) | **İmzasız** (MOD-0230 pack `:1262`) | PVG DL-5'in ön koşulu; bu paketin değil |
 | MOD-0230 DL-10 (PVG Mongo deposu) | PVG tarafı | PVG'nin `EnlistAsync` kullanabilmesi için |
-| K-10 (mimari testinde koşucu izi) | Kararlandı 2026-12-08 (evet, yazıcı izi); DL-0 ölçümü bekliyor | DL-1'in PVG tarafından ölçülebilirliği |
+| K-10 (mimari testinde koşucu izi) | Kararlandı 2026-12-08 (evet, yazıcı izi); DL-0 okuma tahmini; ölçüm DL-1 AC-38 | DL-1'in PVG tarafından ölçülebilirliği |
 
 Servisin denetim altyapısı bugün var mı? Platform: evet (yol `a`). Ortak kütüphane: bu paket altyapının kendisidir.
 PvgService: **hayır** (`tests/architecture/audit-ledger/Diten.PvgService.md` → `## İzler` boş; 13 komut bilinen borç) —
@@ -391,7 +395,7 @@ Her eksik: sorun (kaynak:satır, 2026-12-07 `origin/main` 971652cb7 okuması) ·
   çekirdeği kaydeder; `AddCentralAudit<TScope>` = çekirdek + davranış (imza aynı). (5) Core csproj'u
   `InternalsVisibleTo Diten.BuildingBlocks.CentralAudit.Tests` taşır (mevcut test iç `Begin`'i çağırır,
   `CentralAuditBehaviorTests.cs:201`); `ICentralAuditOutboxStore` arayüzü değişmez (§8 "Arayüz uyumu").
-- **AC:** AC-1 … AC-5, AC-30.
+- **AC:** AC-1 … AC-5, AC-30, AC-38.
 - **Test (sabotaj).** `Core_assembly_does_not_reference_MediatR` (sabotaj: çekirdek csproj'a MediatR paketi → kırmızı) ·
   `Behavior_takes_only_the_runner_and_has_no_recorder_dependency` (sabotaj: davranış kurucusuna `CentralAuditRecorder` geri →
   kırmızı) · `Runner_and_behavior_write_identical_rows_for_the_same_declaration` (sabotaj: davranışta `Begin` kopyası ile farklı
@@ -420,7 +424,7 @@ Her eksik: sorun (kaynak:satır, 2026-12-07 `origin/main` 971652cb7 okuması) ·
   ulaşmasının API'de yolu yoktur.
   - **Teslim modeli — KARARLANDI (K-1, 2026-12-07).** Önce-yaz, kapalı-başarısız: veri hazır olduktan sonra, çağırana dönmeden
     **önce** yerel outbox'a eklenir; eklenemezse veri dönmez (`CentralAuditUnavailableException`). Mekanizma sınıftan
-    bağımsızdır; kullanımı farmakovijilans vakasının tekil açılışında (K-1) ve İK-gizli / KVKK özel nitelikli tekil açılışta (K-16, K-16b) zorunlu. Liste okumaları kapsam dışıdır (§2). API'de "en iyi çaba" politikası
+    bağımsızdır; kullanımı farmakovijilans vakasının tekil açılışında (K-1) ve İK-gizli / KVKK özel nitelikli tekil açılışta (K-16, K-16b) zorunlu; bu FU yalnız mekanizmayı ölçer, farmakovijilans kullanımı MOD-0230 DL-5 kanıtıdır (§2 kapsam dışı), İK / KVKK kullanımı §26. Liste okumaları kapsam dışıdır (§2). API'de "en iyi çaba" politikası
     **yoktur**. Bilinen bedel: yanıt istemciye ulaşmazsa "okundu" kaydı yine vardır (fazla kayıt, eksik değil). Değerlendirilip
     bırakılan yollar (sonra-yaz en iyi çaba; Platform'a eşzamanlı HTTP) yalnız tarihçe içindir.
   - Yalnız veri **döndüğünde** kayıt yazılır. Bulunamayan ve başka kiracıya ait kimlik **aynı** işlemdir: 404, hiçbir kayıt (ne `Succeeded` ne
@@ -452,7 +456,7 @@ Her eksik: sorun (kaynak:satır, 2026-12-07 `origin/main` 971652cb7 okuması) ·
   no central record"). AUD-001 reddedilen komutun da kaydını ister (`audit-trail-standard.md:118-119`) → çelişki. Platform'da
   `Failed = 2`, `Denied = 3` zaten var (`AuditEnums.cs:61-74`) ve ekleme uçta geçer (`AuditService.cs:247-250` yalnız `Unknown` reddeder).
 - **Tasarım.** `CentralAuditFailureClass.Failed(reasonCode)` / `.Denied(reasonCode)` / `.NotRecorded`. Bildirim `ICentralAuditRegulated` taşıyorsa (ya
-  da K-5 kararı: bu sınıfta zorunlu, diğer bildirimlerde isteğe bağlı) koşucu, iş işlemi geri alındıktan / bırakıldıktan **sonra** ayrı bir satır yazar: yeni `EventId`,
+  da K-5 + CT yorumu: `ICentralAuditRegulated` eşlemesi, bu sınıfta zorunlu, diğer bildirimlerde isteğe bağlı) koşucu, iş işlemi geri alındıktan / bırakıldıktan **sonra** ayrı bir satır yazar: yeni `EventId`,
   `Status = PendingV2`, `Outcome`, `FailureReason`, işlem dışı. Gönderici `OutcomeOf`'u genişletir: `Failed → 2`, `Denied → 3`,
   diğer → bugünkü kural. Sınıflandırma **koşucunun içindedir** (tek davranış, §1): düzenlenmiş bildirimde başarısız sonuç
   (gövde istisnası ya da `classify` → `NotSucceeded`; MediatR bağdaştırıcısında `IsSuccessful = false`) bildirimin
@@ -559,16 +563,16 @@ Her eksik: sorun (kaynak:satır, 2026-12-07 `origin/main` 971652cb7 okuması) ·
 - **Saklama.** `AuditRetentionPolicySeed` her tanımlı kategoriye kendiliğinden `Default` saklama politikası ekler — süreler ve
   `AllowTenantOverride` genel seçeneklerden gelir (`AuditRetentionPolicySeed.cs:15-29`, `:38-55`; `AuditRetentionSeedOptions.cs:7-11`).
   Yani yeni kategori, farmakovijilansa özgü bir süre kararı **olmadan** genel süreyi ve kiracı geçersiz kılma iznini alır. K-14
-  kararı (2026-12-08): ayrı, uzun saklama sınıfı ve `AllowTenantOverride = false`; yıl sayısı TBD (QA + ruhsat sorumlusu,
-  DL-6 başlamadan); kabul ölçütü AC-28. Not: AUD-001 §4.1 politikaların bugün `audit_events`'e uygulanmadığını ölçmüştür
+  kararı (2026-12-08): ayrı, uzun saklama sınıfı; K-14 + CT yorumu (`AllowTenantOverride = false`; açık soru §22 K-14); yıl sayısı TBD (QA + ruhsat sorumlusu, kişi: TBD,
+  audit-owner belirler; DL-6 başlamadan); kabul ölçütü AC-28. Not: AUD-001 §4.1 politikaların bugün `audit_events`'e uygulanmadığını ölçmüştür
   (`audit-trail-standard.md:130-131`) — politika yine de görünür ve düzenlenebilirdir.
 - **AC:** AC-20, AC-21, AC-28 (AC-22 DL-2'de).
 - **Test (sabotaj).** `The_pharmacovigilance_category_is_20` (iki tarafı ayrı ayrı sabitler; `The_finance_category_is_18` kalıbı;
   sabotaj: iki taraf birlikte 21 → kırmızı) · `The_platform_enum_mirror_matches_AuditEnums_cs` (mevcut) ·
   `Append_with_an_undefined_enum_number_is_rejected_400` (teori: Category, Operation, Outcome, ActorType için ayrı olgu; sabotaj:
   dördünden herhangi birinin `IsDefined` denetimi kaldırılır → o olgu kırmızı) ·
-  `Pharmacovigilance_retention_policy_is_seeded_as_decided_by_K14` (`PpmAuditRetentionPolicySeedMongoTests` kalıbı; sabotaj:
-  pakete yazılan yıldan farklı süre ya da `AllowTenantOverride = true` → kırmızı) ·
+  `Pharmacovigilance_retention_policy_is_seeded_without_tenant_shortening` (`PpmAuditRetentionPolicySeedMongoTests` kalıbı; sabotaj:
+  pakete yazılan yıldan farklı süre ya da kiracının kısaltabildiği genel tohum → kırmızı) ·
   `Regulated_declaration_with_unknown_category_refuses_before_the_body` (sabotaj: denetim kaldırılır → kırmızı).
 - **Geriye uyumluluk.** Additive. `Enum.IsDefined` bugün tanımlı değer gönderen hiçbir tüketiciyi etkilemez; MDM / Auth eski
   kopyalarının gönderdiği değerler DL-6 DoR'da ölçülür (ölçülmedi).
@@ -589,10 +593,10 @@ Her eksik: sorun (kaynak:satır, 2026-12-07 `origin/main` 971652cb7 okuması) ·
 - [ ] AC-10 (zorunlu) — DL-3: değişen alanlar yalnız ad olarak taşınır, değer alan API yoktur; test `Changed_fields_api_has_no_value_carrying_overload`.
 - [ ] AC-11 (zorunlu) — DL-3: katalog dışı, biçim dışı ya da sınır üstü ad gövde çalışmadan reddedilir; testler `Changed_field_not_in_the_catalog_is_refused_before_the_body_runs`, `Changed_field_name_with_spaces_or_value_shape_is_refused`, `Changed_fields_are_capped_at_100_names_of_64_chars`.
 - [ ] AC-12 (zorunlu) — DL-3: işlem içi satır adları aynı işlemde taşır ve Platform'da `Metadata["changedFields"]` olarak okunur; testler `Changed_names_survive_a_crash_between_commit_and_completion` (§16 G-d; sabotajlı) ve `CentralAuditAppendMongoTests` içinde yeni olgu.
-- [ ] AC-13 (zorunlu) — DL-0: §22'deki tüm sahip kararları kapalıdır ve bu pakette kayıtlıdır (K-1, K-2, K-3 2026-12-07; K-4…K-16 ve K-16b 2026-12-08). Açık kalan tek değer K-14'ün saklama yılıdır (karar değil, TBD): DL-6'nın kapısıdır ve AC-28'de ölçülür; diğer dilimleri bekletmez. K-16 dilim kapısı **değildir** (CT kararı): DL-4 farmakovijilans için K-1 ile başlar; K-16 yalnız okuma mekanizmasını İK-gizli / KVKK özel nitelikli tekil okumalara uygulamanın kapısıdır.
+- [ ] AC-13 (zorunlu) — DL-0: §22'deki tüm sahip kararları kapalıdır ve bu pakette kayıtlıdır (K-1, K-2, K-3 2026-12-07; K-4…K-16 ve K-16b 2026-12-08). Açık kalan iki konu vardır, ikisi de K-14'tedir: saklama yılı (karar değil, TBD) ve kiracı uzatma sorusu (`Min = Default` mı `AllowTenantOverride = false` mı; sahibe iletildi). İkisi DL-6'nın kapısıdır ve AC-28'de ölçülür; diğer dilimleri bekletmez. K-16 dilim kapısı **değildir** (CT süreç kararı, sahip kararı değil): DL-4 farmakovijilans için K-1 ile başlar; K-16 yalnız okuma mekanizmasını İK-gizli / KVKK özel nitelikli tekil okumalara uygulamanın kapısıdır.
 - [ ] AC-14 (zorunlu) — DL-4: `AuditOperation.Read = 17` Platform'da ve eşlemede aynı değişiklikte; test `The_platform_enum_mirror_matches_AuditEnums_cs`.
 - [ ] AC-15 (zorunlu) — DL-4: sıra API'de zorlanır — veri yalnız `RecordReadAsync<T>`'nin dönüşüyle verilir ve bu görev satır eklemesi tamamlanmadan tamamlanmaz; `load` `null` döndürürse (bulunamadı / başka kiracı) hiçbir kayıt yazılmaz; testler `Read_record_is_written_before_the_caller_receives_data`, `Read_of_missing_or_foreign_entity_writes_no_record`.
-- [ ] AC-16 (zorunlu) — DL-4: tekil okuma mekanizmasında kayıt yazılamazsa veri dönmez ve API'de en iyi çaba modu yoktur (sınıftan bağımsız); kullanımı farmakovijilans vakasının tekil açılışında (K-1, 2026-12-07) ve İK-gizli / KVKK özel nitelikli tekil açılışta (K-16, K-16b, 2026-12-08) zorunludur; liste okumaları bu yüzeyi kullanmaz; testler `Sensitive_read_returns_no_data_when_its_record_cannot_be_written`, `Read_recorder_has_no_best_effort_mode`.
+- [ ] AC-16 (zorunlu) — DL-4: tekil okuma mekanizmasında kayıt yazılamazsa veri dönmez ve API'de en iyi çaba modu yoktur (sınıftan bağımsız); kullanım zorunluluğu farmakovijilans vakasının tekil açılışında K-1 (2026-12-07), İK-gizli / KVKK özel nitelikli tekil açılışta K-16 / K-16b kararıdır; bu AC yalnız mekanizmayı ölçer — farmakovijilans kullanımı MOD-0230 DL-5 kanıtıdır (§2 kapsam dışı), İK / KVKK kullanımı tüketici ekran paketlerinindir (§26); liste okumaları bu yüzeyi kullanmaz; testler `Sensitive_read_returns_no_data_when_its_record_cannot_be_written`, `Read_recorder_has_no_best_effort_mode`.
 - [ ] AC-17 (zorunlu) — DL-4: okuma kaydı alan değeri taşımaz; `CentralAuditReadRequest`'te kiracı üyesi yoktur ve satır kiracısı `ICentralAuditScope.TenantId`'dir; testler `Read_record_carries_no_field_value`, `Read_request_has_no_tenant_member`, `Read_record_tenant_is_the_scope_tenant`.
 - [ ] AC-18 (zorunlu) — DL-5: `pvg-draft-` + 32 hex biçimi aynı `Guid`'e eşlenir; test `Prefixed_guid_maps_to_the_same_guid_in_D_and_N_form`.
 - [ ] AC-19 (zorunlu) — DL-5: başka her biçim reddedilir ve hata mesajı girdiyi yankılamaz; testler `Anything_but_prefix_plus_32_hex_is_refused`, `Refusal_message_does_not_echo_the_input`.
@@ -601,10 +605,10 @@ Her eksik: sorun (kaynak:satır, 2026-12-07 `origin/main` 971652cb7 okuması) ·
 - [ ] AC-22 (zorunlu) — DL-2: `ICentralAuditRegulated` bildiriminde bilinmeyen kategori / işlem adı gövdeden önce reddedilir; test `Regulated_declaration_with_unknown_category_refuses_before_the_body`.
 - [ ] AC-23 (zorunlu) — DL-4 / DL-6: `AuditLog.Category.Pharmacovigilance` ve `AuditLog.Operation.Read` `AuditLogIndex.en.resx` ve `AuditLogIndex.tr.resx`'te var (§20). Bu ölçüt **yerelleştirmenin bittiğinin kanıtı değildir**: bu anahtarları okuyan kod bugün yok (§20); ekranda dile göre görünme K-13 kararı gereği ayrı MOD-0021 takibidir.
 - [ ] AC-24 (zorunlu) — tüm dilimler: `dotnet test tests/architecture/TenantArchitecture.ArchitectureTests --filter AuditTrailStandard` yeşil ve `git diff --exit-code <taban>..HEAD -- tests/architecture/audit-ledger/` çıkış 0 (bu paket defterde hiçbir satır eklemez **ve silmez**; eklenen `+- ` de silinen `-- ` satırı da yakalanır).
-- [ ] AC-25 (zorunlu) — DL-0: K-10 kararı (2026-12-08, evet) gereği mimari testi MediatR'sız servisin `ICentralAuditCommandRunner.RunAsync` çağrısını yol `b` yazıcı izi olarak tanır; sabotajlı test adı DL-0'da yazılır.
+- [ ] AC-25 (zorunlu) — DL-0 (E1, kod yok): K-10 kararı (2026-12-08, evet) için **okuma tahmini** (komut çıktısı değil) — `ICentralAuditCommandRunner` bugün repoda yoktur ve yazıcı izi üretim kodunda tanımsız `Tip.Metot` belirtecini reddeder (`AuditTrailStandardTests.cs:433-436`); DL-0 kaydı mimari testin koşucu çağrısını yol `b` yazıcı izi olarak tanımak için hangi değişikliği isteyeceğini kod okumasıyla tahmin eder ve "ölçülmedi" diye işaretler.
 - [ ] AC-26 (zorunlu) — DL-2: işlem içi V2 satırı `AwaitingCommandV2` yazılır; onay onu `PendingV2`'ye, sahipsiz bırakma `PendingV2` + `ConfirmedByCommand = false`'a taşır, hiçbir yol `Pending`'e taşımaz; gerçek-Mongo testleri `Enlisted_v2_row_is_confirmed_to_PendingV2_never_Pending`, `Orphaned_v2_row_is_released_to_PendingV2_unconfirmed` (eski sürüm süzgeçleri test kodunda kopyalanıp ölçülmez; §16 G-c).
 - [ ] AC-27 (zorunlu) — DL-2: `GetBacklogAsync` `PendingV2`'yi sayar ve en eski satırı iki durumdan alır, bekleyen V2 satırı sağlığı bugünkü eşikle `Degraded` yapar; geri dönüş sırası ve sorgusu §8 "Geri dönüş" maddesindedir (ayrı kılavuz yok); test `Backlog_counts_PendingV2_and_takes_the_oldest_of_both`.
-- [ ] AC-28 (zorunlu) — DL-6: `Pharmacovigilance` kategorisinin `Default` saklama politikası genel tohum değerini değil K-14 kararını kullanır: `AllowTenantOverride = false` ve K-14 saklama yılı. Yıl sayısı bugün TBD'dir (QA + ruhsat sorumlusu); DL-6 başlamadan pakete (§22 K-14) yazılır ve test bu sabit değeri doğrular; değer yazılmadan DL-6 başlamaz, bu yüzden AC-28 yıl gelmeden ölçülmez ve kapanmaz. Gerçek-Mongo testi `Pharmacovigilance_retention_policy_is_seeded_as_decided_by_K14` (sabotaj: genel süre ya da `AllowTenantOverride = true` → kırmızı).
+- [ ] AC-28 (zorunlu) — DL-6: `Pharmacovigilance` kategorisinin `Default` saklama politikası genel tohum değerini değil K-14 kararını kullanır: kiracı süreyi kısaltamaz (K-14 + CT yorumu: `AllowTenantOverride = false`; açık soru §22 K-14) ve K-14 saklama yılı. Yıl sayısı bugün TBD'dir (QA + ruhsat sorumlusu, kişi: TBD, audit-owner belirler); DL-6 başlamadan pakete (§22 K-14) yazılır ve test bu sabit değeri doğrular; değer yazılmadan DL-6 başlamaz, bu yüzden AC-28 yıl gelmeden ölçülmez ve kapanmaz. Gerçek-Mongo testi `Pharmacovigilance_retention_policy_is_seeded_without_tenant_shortening` — kiracı tercihi `Default` altına inemez, `Default` pakete yazılan yıldır; test yorumu dondurmaz (`Min = Default` de `AllowTenantOverride = false` da geçer; sabotaj: genel tohum — kiracı kısaltabilir — ya da farklı yıl → kırmızı).
 - [ ] AC-29 (zorunlu) — DL-4: `RequestType` boş okuma isteği `load` çağrılmadan reddedilir; `EventName` verilirse satırın `EventName` alanına yazılır ve istemci yükünde `Metadata["eventName"]` olarak Platform'a ulaşır; testler `Read_request_without_request_type_is_refused_before_load`, `Read_event_name_reaches_the_platform_payload` (sabotaj: istemci eşlemesinden `eventName` kaldırılır → kırmızı) ve `CentralAuditAppendMongoTests` içinde yeni olgu.
 - [ ] AC-30 (zorunlu) — DL-1: `ICentralAuditOutboxStore` üye kümesi değişmez ve Core projesi yalnız kütüphane test projesine `InternalsVisibleTo` verir; CRM ve Inventory testleri değiştirilmeden derlenir; test `Outbox_store_interface_members_are_exactly_the_v1_set`.
 - [ ] AC-31 (zorunlu) — DL-4: tekil okumanın kaydı yazılamazsa (mekanizma; farmakovijilans vaka açılışı K-1, İK-gizli / KVKK özel nitelikli tekil açılış K-16 / K-16b) `CentralAuditUnavailableException` atılır, mesajında kiracı / nesne kimliği / alan değeri yoktur ve `load`'un sonucu çağırana verilmez; test `Sensitive_read_returns_no_data_when_its_record_cannot_be_written`.
@@ -614,6 +618,7 @@ Her eksik: sorun (kaynak:satır, 2026-12-07 `origin/main` 971652cb7 okuması) ·
 - [ ] AC-35 (zorunlu) — DL-2: yazma bildiriminin olay adı yalnız servisin `ICentralAuditEventCatalog` kümesindeyse kabul edilir, değilse gövde çalışmadan reddedilir; katalog kayıtlı değilse olay adı taşıyan her yazma reddedilir; teori testi `Event_name_not_in_the_service_catalog_is_refused` — olgular: (1) yazma, katalog dışı ad `pvg.case-intake.ahmet-yilmaz`; (2) katalog kayıtlı değil; sabotaj: `CentralAuditEventCatalogGuard` denetimi kaldırılır → iki olgu kırmızı. Okuma olguları (3) ve (4) DL-4'tedir: AC-37.
 - [ ] AC-36 (zorunlu) — DL-4: okuma satırı `PendingV2` durumuyla yazılır (satır durumu ölçülür); test `Read_row_is_written_with_PendingV2_status` (sabotaj: `Pending` yazılır → kırmızı).
 - [ ] AC-37 (zorunlu) — DL-4: okuma isteğinin `EventName`'i aynı katalog denetiminden geçer, katalog dışıysa `load` çağrılmadan reddedilir; katalog kayıtlı değilse olay adı taşıyan her okuma reddedilir; AC-35 teorisinin okuma olguları `Event_name_not_in_the_service_catalog_is_refused` — (3) okuma, katalog dışı olay adı → `load` sayacı 0; (4) okuma, katalog kayıtlı değil → reddedilir, `load` sayacı 0; sabotaj: `CentralAuditEventCatalogGuard` okuma yolunda atlanır → iki olgu kırmızı.
+- [ ] AC-38 (zorunlu) — DL-1 (E2): her durumda DL-1'de, `AuditTrailStandardTests.cs` içinde koşucuyu (`ICentralAuditCommandRunner.RunAsync`) çağıran bellek içi `SourceType` fikstürüyle kapanır (kalıp `:940`; defter değişmez, AC-24, §6): mimari test o çağrıyı yol `b` yazıcı izi olarak tanır; sabotajlı test (sabotaj: tanıma kaldırılır ya da fikstürden koşucu çağrısı çıkarılır → yol `b` sayılmaz → kırmızı), test adı DL-1 DoR'da yazılır.
 
 ## 18. Test Expectations
 
@@ -625,7 +630,7 @@ Her eksik: sorun (kaynak:satır, 2026-12-07 `origin/main` 971652cb7 okuması) ·
   (`explain`) yerel replica set üzerinde; bellek içi sahte / atlama yok.
 - **Platform.** `CentralAuditAppendMongoTests` yeni olgular (Failed / Denied / Read / changedFields); `AuditAppendUndefinedEnumTests`.
 - **Tüketiciler.** CRM, SupplyChain, Procurement, Inventory test takımları; derleme ve test sayıları önce / sonra karşılaştırılır.
-- **Mimari.** AC-24, AC-25 (K-10 kararı).
+- **Mimari.** AC-24; AC-25 (DL-0 okuma tahmini, komut çıktısı değil; K-10 kararı); AC-38 (DL-1, her durumda bellek içi `SourceType` fikstürüyle sabotajlı test, kalıp `AuditTrailStandardTests.cs:940`).
 - **Çalıştırılmış kanıt (AUD-001 §8-(3)).** Bu FU'nun kendi komutu yoktur; dev ortamında bir örnek host (kütüphane testi değil)
   ile bir `Failed`, bir `Read` ve bir `changedFields` kaydı §8 sorgusuyla gösterilir, ortam adı yazılır. PVG'nin üç kaydı
   MOD-0230 DL-5'in kanıtıdır, bu paketin değil.
@@ -676,18 +681,18 @@ sıkılaştırır (tanımsız enum reddi). CT-APR-01 gereği onaylayıcı listes
 | K-2 | **KARAR VERİLDİ.** Soru: "PVG vaka numarasının önekini (pvg-draft-) ayırıp yalnız GUID kısmını kaydetmeyi onaylıyor musunuz?" | **Karar: "Evet, onaylıyorum"** — sahip (audit-owner), 2026-12-07; kaynak: CT · Destek sohbeti aktarımı. Anlamı: tam biçim `pvg-draft-<GUID>` eşleşirse GUID `EntityId`'ye, tür `EntityType`'a; Platform şeması değişmez, serbest metin alanı açılmaz; biçime uymayan kimlik reddedilir, kayıt uydurulmaz. Bu karar paketin onayı değildir. | DL-5 |
 | K-3 | **KARAR VERİLDİ.** Soru: "Ortak denetim kütüphanesi PVG'ye uyacak şekilde genişletilsin mi?" | **Karar: "Evet, genişletilsin"** — sahip (audit-owner), 2026-12-07; kaynak: CT · Destek sohbeti aktarımı. Anlamı: `Diten.BuildingBlocks.CentralAudit`, MediatR kullanmayan servisler için public açma / katılma / tamamlama yüzeyiyle genişler (DL-1, G-a); PVG MediatR'a geçmez. Ölçüm notu: MediatR'sız olduğu ölçülen tek servis PVG'dir (ManagementGovernance `Application.csproj` MediatR 12.3.0'a referans verir). Bu karar paketin onayı değildir. | DL-1 |
 | K-4 | **KARAR VERİLDİ.** Soru (toplu, 8 teknik karar): "MOD-0021 ek paketindeki 8 teknik kararı önerildiği gibi onaylıyor musunuz?" Bu satırın konusu: Kapsam bölünsün mü (ör. a+c+d bir FU, b+e+f ayrı)? | **Karar: "Evet, hepsini onayla"** — sahip (audit-owner), 2026-12-08; kaynak: CT · Destek sohbeti aktarımı. Karar, önerilen metinle aynen: **Tek FU, bağımsız dilimler.** Üç eksik aynı outbox satırı şemasını değiştirir (`Outcome`, `ChangedFields`, `PendingV2`); tek tasarım incelemesi çift incelemeden güvenli. Dilimler ayrı WP ile teslim edilir. Bu karar paketin onayı değildir. | Tümü |
-| K-5 | **KARAR VERİLDİ.** Soru: "Reddedilen/başarısız işlemlerin kaydı yalnız hassas (GxP) işlemlerde zorunlu olsun mu?" | **Karar: "Evet, yalnız hassas"** — sahip (audit-owner), 2026-12-08; kaynak: CT · Destek sohbeti aktarımı. Anlamı: GxP / K2 sınıfı (`ICentralAuditRegulated`) bildirimlerde `Failed` / `Denied` kaydı zorunlu, diğer bildirimlerde isteğe bağlı (işaret eklenmedikçe bugünkü davranış); doğrulama hatası kaydedilmez. AUD-001 :118-119 ile parent pack kuralı (`:649`) ve matrisi (`:659`) birlikte karşılanır. Yetki katmanı reddi bu kararın dışındadır (K-15). Bu karar paketin onayı değildir. | DL-2 |
+| K-5 | **KARAR VERİLDİ.** Soru: "Reddedilen/başarısız işlemlerin kaydı yalnız hassas (GxP) işlemlerde zorunlu olsun mu?" | **Karar: "Evet, yalnız hassas"** — sahip (audit-owner), 2026-12-08; kaynak: CT · Destek sohbeti aktarımı. **Sahibin sözü** yalnız soru + yanıttır. **CT · Destek aktarım yorumu:** GxP / K2 sınıfı (`ICentralAuditRegulated`) bildirimlerde `Failed` / `Denied` kaydı zorunlu, diğer bildirimlerde isteğe bağlı (işaret eklenmedikçe bugünkü davranış). **CT çıkarımı (karar değil):** doğrulama hatası kaydedilmez (dayanak parent pack kuralı `:649` ve matrisi `:659`); AUD-001 :118-119 böylece karşılanır; yetki katmanı reddi bu kararın dışındadır (K-15). Bu karar paketin onayı değildir. | DL-2 |
 | K-6 | **KARAR VERİLDİ.** Soru (toplu, 8 teknik karar): "MOD-0021 ek paketindeki 8 teknik kararı önerildiği gibi onaylıyor musunuz?" Bu satırın konusu: Yeni kategori numarası ve adı? | **Karar: "Evet, hepsini onayla"** — sahip (audit-owner), 2026-12-08; kaynak: CT · Destek sohbeti aktarımı. Karar, önerilen metinle aynen: **`Pharmacovigilance = 20`; işlem `Read = 17`.** Tüm dallardaki 15 `AuditEnums.cs` sürümünün hiçbirinde 20 ya da işlem 17 yok (2026-12-07); ad kalıbı `Finance`, `Crm` ile tutarlı. Bu karar paketin onayı değildir. | DL-4, DL-6 |
 | K-7 | **KARAR VERİLDİ.** Soru (toplu, 8 teknik karar): "MOD-0021 ek paketindeki 8 teknik kararı önerildiği gibi onaylıyor musunuz?" Bu satırın konusu: Taksonomi kodlarının önce/sonra **değerleri** de taşınsın mı (MOD-0230 istiyor)? | **Karar: "Evet, hepsini onayla"** — sahip (audit-owner), 2026-12-08; kaynak: CT · Destek sohbeti aktarımı. Karar, önerilen metinle aynen: **Bu FU'da hayır, yalnız adlar.** AUD-001 :114 adı ister; kod değerleri için alan başına izin listesi ayrı tasarım ister — gerekirse takip FU. PVG DL-5 o satırları ad düzeyinde karşılar ya da beklemelidir. Bu karar paketin onayı değildir. | DL-3 |
 | K-8 | **KARAR VERİLDİ.** Soru (toplu, 8 teknik karar): "MOD-0021 ek paketindeki 8 teknik kararı önerildiği gibi onaylıyor musunuz?" Bu satırın konusu: Red nedeni ne kadar ayrıntılı? | **Karar: "Evet, hepsini onayla"** — sahip (audit-owner), 2026-12-08; kaynak: CT · Destek sohbeti aktarımı. Karar, önerilen metinle aynen: **Yalnız sınırlı neden kodu ya da istisna tür adı; mesaj yok.** Parent pack "exception type + safe message" diyor; mesajın güvenli olduğu kanıtlanamaz, sağlık verisi sızabilir. Bu karar paketin onayı değildir. | DL-2 |
 | K-9 | **KARAR VERİLDİ.** Soru (toplu, 8 teknik karar): "MOD-0021 ek paketindeki 8 teknik kararı önerildiği gibi onaylıyor musunuz?" Bu satırın konusu: Platform tanımsız enum'u reddetsin ve önce mi dağıtılsın? | **Karar: "Evet, hepsini onayla"** — sahip (audit-owner), 2026-12-08; kaynak: CT · Destek sohbeti aktarımı. Karar, önerilen metinle aynen: **Evet, Platform önce.** Bugün tanımsız sayı kabul edilebilir (ölçülmedi); ret görünür bir `Rejected` satırı üretir, sessiz bozuk kayıt üretmez. Bu karar paketin onayı değildir. | DL-6 |
-| K-10 | **KARAR VERİLDİ.** Soru (toplu, 8 teknik karar): "MOD-0021 ek paketindeki 8 teknik kararı önerildiği gibi onaylıyor musunuz?" Bu satırın konusu: Mimari testi MediatR'sız servisin koşucu çağrısını yol `b` izi sayacak mı? (CT) | **Karar: "Evet, hepsini onayla"** — sahip (audit-owner), 2026-12-08; kaynak: CT · Destek sohbeti aktarımı. Karar, önerilen metinle aynen: **Evet, yazıcı izi biçiminde (`ICentralAuditCommandRunner.RunAsync`).** Bugün işaret izi `IPipelineBehavior` kaydı arar (`AuditTrailStandardTests.cs:452-477`); yazıcı izinin Building.Blocks türünü tanıyıp tanımadığı ölçülmedi — DL-0 ölçer. Bu karar paketin onayı değildir. | DL-0, DL-1 |
-| K-11 | **KARAR VERİLDİ.** Soru: "K-11'de onaylayan siz olun, PVG'nin beklediği ilk parça onaydan 3 hafta, tamamı 6 hafta sonra bitsin mi?" | **Karar: "Evet, böyle olsun"** — sahip (audit-owner), 2026-12-08; kaynak: CT · Destek sohbeti aktarımı. Anlamı: onaylayıcı login `GMG-ERP` (`execution/approvals/approvers.tsv`: K3, `high: evet`). Göreli hedef: DL-1 = onay + 3 hafta; DL-0…DL-6 tamamı = onay + 6 hafta (tahmin, ölçüm değil). Künyede `target: TBD` kalır: onay günü bilinmeden takvim tarihi yazılmaz. Bu karar paketin onayı değildir. | Tümü |
+| K-10 | **KARAR VERİLDİ.** Soru (toplu, 8 teknik karar): "MOD-0021 ek paketindeki 8 teknik kararı önerildiği gibi onaylıyor musunuz?" Bu satırın konusu: Mimari testi MediatR'sız servisin koşucu çağrısını yol `b` izi sayacak mı? (CT) | **Karar: "Evet, hepsini onayla"** — sahip (audit-owner), 2026-12-08; kaynak: CT · Destek sohbeti aktarımı. Karar, önerilen metinle aynen: **Evet, yazıcı izi biçiminde (`ICentralAuditCommandRunner.RunAsync`).** Bugün işaret izi `IPipelineBehavior` kaydı arar (`AuditTrailStandardTests.cs:452-477`); yazıcı izinin Building.Blocks türünü tanıyıp tanımadığı ölçülmedi — DL-0 ölçer. [Güncelleme 2026-12-08: DL-0 okuma tahmini; ölçüm DL-1 AC-38.] Bu karar paketin onayı değildir. | DL-0, DL-1 |
+| K-11 | **KARAR VERİLDİ (onaylayan düzeltildi 2026-12-08).** Soru: "MOD-0021 ek paketini [`bestepullukcu-alt`] mi onaylasın?" (soru ve yanıtta kişi adı login ile yazıldı) · önceki soru: "K-11'de onaylayan siz olun, PVG'nin beklediği ilk parça onaydan 3 hafta, tamamı 6 hafta sonra bitsin mi?" | **Karar: "Evet, [`bestepullukcu-alt`] onaylasın"** — sahip (audit-owner), 2026-12-08; kaynak: CT · Destek sohbeti aktarımı. Onaylayan login `bestepullukcu-alt` (`execution/approvals/approvers.tsv`: K2, `high: evet`); sahip ve karar verici audit-owner (değişmez). Gerekçe: paketin commit'leri `GMG-ERP` hesabıyla atıldığı için `GMG-ERP` yazardır (CT · Destek aktarımı; ölçüm 2026-12-08: origin/main'de `GMG-ERP` adıyla atılan birleştirme commit'leri bu paketin commit'leriyle aynı e-postayı taşır, ör. `91928c808`); HIGH riskli paketi yazmamış kişi onaylar (`module-pack-standard.md:516-517`); MOD-0230 emsali (`approvals.tsv`: yazar `GMG-ERP`, onaylayan `bestepullukcu-alt`). **Önceki karar (iz):** "Evet, böyle olsun" — sahip (audit-owner), 2026-12-08; onaylayıcı login `GMG-ERP` (K3, `high: evet`) — **düzeltildi 2026-12-08** (yerine `bestepullukcu-alt`); göreli hedefler geçerlidir (CT yorumu). **Sahibin sözü** (hedef): ilk parça onaydan 3 hafta, tamamı 6 hafta (tahmin, ölçüm değil). **CT · Destek aktarım yorumu:** "ilk parça" = DL-1; "tamamı" = DL-0…DL-6. **CT çıkarımı (karar değil):** DL-6, K-14 saklama yılı kararına bağlıdır; yıl gelmeden 6 hafta hedefi DL-6 için geçerli değildir. Künyede `target: TBD` kalır: onay günü bilinmeden takvim tarihi yazılmaz. Bu karar paketin onayı değildir. | Tümü |
 | K-12 | **KARAR VERİLDİ.** Soru (toplu, 8 teknik karar): "MOD-0021 ek paketindeki 8 teknik kararı önerildiği gibi onaylıyor musunuz?" Bu satırın konusu: Değişen ad kataloğu nerede tutulsun? | **Karar: "Evet, hepsini onayla"** — sahip (audit-owner), 2026-12-08; kaynak: CT · Destek sohbeti aktarımı. Karar, önerilen metinle aynen: **Tüketici servisin kodunda, nesne türü başına.** Alanları servis bilir; Platform kayıt defteri servisler arası bağımlılık ve dağıtım sırası ekler. Bu karar paketin onayı değildir. | DL-3 |
 | K-13 | **KARAR VERİLDİ.** Soru (toplu, 8 teknik karar): "MOD-0021 ek paketindeki 8 teknik kararı önerildiği gibi onaylıyor musunuz?" Bu satırın konusu: Denetim ekranı kategori / işlem etiketleri yerelleştirilsin mi, bu FU'da mı? | **Karar: "Evet, hepsini onayla"** — sahip (audit-owner), 2026-12-08; kaynak: CT · Destek sohbeti aktarımı. Karar, önerilen metinle aynen: **Ayrı MOD-0021 takibi; bu FU yalnız anahtarları ekler.** Eksik 6 kategori + `Unconfirmed` mevcut boşluktur; iki yeni değeri bağlayıp diğerlerini bırakmak tutarsız olur. Bu karar paketin onayı değildir. | DL-4, DL-6 |
-| K-14 | **KARAR VERİLDİ.** Soru: "PV kayıtları ayrı ve uzun süre saklansın, kiracı bu süreyi kısaltamasın mı?" | **Karar: "Evet, böyle olsun"** — sahip (audit-owner), 2026-12-08; kaynak: CT · Destek sohbeti aktarımı. Anlamı: farmakovijilans kategorisi genel tohum değerini kullanmaz; ayrı, uzun saklama sınıfı ve `AllowTenantOverride = false` (genel değer `true`, `appsettings.json:84`; tohum yeni kategoriye bunu kendiliğinden verirdi, `AuditRetentionPolicySeed.cs:15-29`). **Yıl sayısı karar değildir: TBD** — QA ve ruhsat sorumlusu belirler; DL-6 başlamadan pakete yazılır, yazılmadan DL-6 başlamaz (AC-28). Bilgi notu: AB PV kuralı ruhsat süresi boyunca ve sonrasında en az 10 yıl (CT · Destek aktarımı, doğrulanmadı). Bu karar paketin onayı değildir. | DL-6 |
-| K-15 | **KARAR VERİLDİ.** Soru: "Yetki katmanında reddedilen erişimlerin kaydı ayrı bir sonraki pakete kalsın mı?" | **Karar: "Evet, ayrı paket"** — sahip (audit-owner), 2026-12-08; kaynak: CT · Destek sohbeti aktarımı. Anlamı: yetki katmanındaki red (`[HasPermission]` süzgeci / işlem öncesi 403) kaydı FU03 dışıdır; ayrı sonraki FU'dur, kimliği ve sahibi o paket açılırken belirlenir (kimlik uydurulmadı). Gövde içinde verilen hassas redler K-5 ile FU03 DL-2'dedir. Gerekçe: davranış pipeline'ın en içindedir (`CentralAuditBehavior.cs:15-16`), dış red ona ulaşmaz; yetki katmanına kayıt bağlamak her servisin güvenlik yüzeyine dokunur ve ayrı güvenlik incelemesi ister. Bu karar paketin onayı değildir. | DL-2 |
-| K-16 | **KARAR VERİLDİ.** Soru: "İK gizli verisi ve KVKK özel nitelikli veri tek tek açılınca da PV'deki gibi kayıt tutulsun mu?" | **Karar: "Evet, aynı kural"** — sahip (audit-owner), 2026-12-08; kaynak: CT · Destek sohbeti aktarımı. Anlamı: İK-gizli (ücret, disiplin, sağlık) ve KVKK özel nitelikli verinin **yalnız tekil açılışı** `ICentralAuditReadRecorder` ile kaydedilir; liste görünümleri kaydedilmez. AUD-001 §7 bu üç sınıfı aynı satırda tutar (`audit-trail-standard.md:251`). Kayıt yazılamazsa davranış K-16b'dedir. Bu karar paketin onayı değildir. | Dilim kapısı değil (CT kararı): DL-4 farmakovijilans için K-1 ile başlar; K-16 başka tekil sınıflara uygulamanın kapısıdır (K-16 2026-12-08'de kararlandı) |
+| K-14 | **KARAR VERİLDİ.** Soru: "PV kayıtları ayrı ve uzun süre saklansın, kiracı bu süreyi kısaltamasın mı?" | **Karar: "Evet, böyle olsun"** — sahip (audit-owner), 2026-12-08; kaynak: CT · Destek sohbeti aktarımı. **Sahibin sözü** yalnız soru + yanıttır. **CT · Destek aktarım yorumu:** farmakovijilans kategorisi genel tohum değerini kullanmaz; ayrı, uzun saklama sınıfı ve `AllowTenantOverride = false` (genel değer `true`, `appsettings.json:84`; tohum yeni kategoriye bunu kendiliğinden verirdi, `AuditRetentionPolicySeed.cs:15-29`); **yıl sayısı karar değildir: TBD** — sahibi QA + ruhsat sorumlusu (kişi: TBD, audit-owner belirler). Bilgi notu: AB PV kuralı ruhsat süresi boyunca ve sonrasında en az 10 yıl (CT · Destek aktarımı, doğrulanmadı). **CT çıkarımı (karar değil):** yıl DL-6 başlamadan pakete yazılır, yazılmadan DL-6 başlamaz (AC-28). **Açık soru (sahibe iletildi):** kiracının uzatmasına izin verilsin mi — `Min = Default` (yalnız kısaltma yasak) mı, `AllowTenantOverride = false` (her değişiklik yasak) mı (`AuditRetentionPolicyResolver.cs:39-45`: izin varsa kiracı tercihi `Min`–`Max` arasına kırpılır, yoksa `Default` uygulanır). Bu karar paketin onayı değildir. | DL-6 |
+| K-15 | **KARAR VERİLDİ.** Soru: "Yetki katmanında reddedilen erişimlerin kaydı ayrı bir sonraki pakete kalsın mı?" | **Karar: "Evet, ayrı paket"** — sahip (audit-owner), 2026-12-08; kaynak: CT · Destek sohbeti aktarımı. **Sahibin sözü** yalnız soru + yanıttır. **CT · Destek aktarım yorumu:** yetki katmanındaki red (`[HasPermission]` süzgeci / işlem öncesi 403) kaydı FU03 dışıdır; ayrı sonraki FU'dur, kimliği ve sahibi o paket açılırken belirlenir (kimlik uydurulmadı). **CT çıkarımı (karar değil):** gövde içinde verilen hassas redler K-5 ile FU03 DL-2'dedir. Gerekçe: davranış pipeline'ın en içindedir (`CentralAuditBehavior.cs:15-16`), dış red ona ulaşmaz; yetki katmanına kayıt bağlamak her servisin güvenlik yüzeyine dokunur ve ayrı güvenlik incelemesi ister. Bu karar paketin onayı değildir. | DL-2 |
+| K-16 | **KARAR VERİLDİ.** Soru: "İK gizli verisi ve KVKK özel nitelikli veri tek tek açılınca da PV'deki gibi kayıt tutulsun mu?" | **Karar: "Evet, aynı kural"** — sahip (audit-owner), 2026-12-08; kaynak: CT · Destek sohbeti aktarımı. **Sahibin sözü** yalnız soru + yanıttır. **CT · Destek aktarım yorumu:** yalnız tekil açılış `ICentralAuditReadRecorder` ile kaydedilir; liste görünümleri kaydedilmez. **CT çıkarımı (karar değil):** dayanak AUD-001 §7 (üç sınıf aynı satırda, `audit-trail-standard.md:251`); bu FU yalnız mekanizmayı ölçer; farmakovijilans kullanımı MOD-0230 DL-5 kanıtıdır (§2 kapsam dışı); İK / KVKK ekranlarına uygulanması takiptir (§26). Kayıt yazılamazsa davranış K-16b'dedir. Bu karar paketin onayı değildir. | Dilim kapısı değil (CT süreç kararı, sahip kararı değil): DL-4 farmakovijilans için K-1 ile başlar; K-16 başka tekil sınıflara uygulamanın kapısıdır (K-16 2026-12-08'de kararlandı) |
 | K-16b | **KARAR VERİLDİ.** Soru: "İK gizli ya da KVKK özel veride okuma kaydı yazılamazsa veri gösterilmesin mi?" | **Karar: "Evet, gösterilmesin"** — sahip (audit-owner), 2026-12-08; kaynak: CT · Destek sohbeti aktarımı. Anlamı: kapalı-başarısız, K-1 ile aynı: kayıt yazılamazsa veri dönmez (`CentralAuditUnavailableException`). Bu karar paketin onayı değildir. | DL-4 (K-16 ile aynı not: dilim kapısı değil; DL-4 farmakovijilans için K-1 ile başlar) |
 
 ## 23. Önerilen Kural Metni Değişikliği — sahip onayı gerekir, bu paket yazmaz
@@ -703,10 +708,10 @@ sıkılaştırır (tanımsız enum reddi). CT-APR-01 gereği onaylayıcı listes
    ortak iletici + `CentralAuditTransaction.EnlistAsync` (aynı Mongo işlemi) bunu teslim eder (BL-501, Inventory ölçümü);
    Platform içi yol hâlâ K1'e bağlıdır." §4.4 tablosu (`:158-162`) aynı biçimde.
 3. `audit-trail-standard.md:251` (okuma denetimi "yok") → FU03 DL-4 kabul edilince: "ortak iletici okuma kaydı yolu var
-   (`ICentralAuditReadRecorder`, MOD-0021-FU03); yazılamazsa veri dönmez; farmakovijilans vakasının tekil açılışında zorunlu (K-1, 2026-12-07), İK-gizli / KVKK özel nitelikli tekil açılışta da zorunlu (K-16, K-16b, 2026-12-08); liste görünümleri kaydedilmez; ilk tüketici MOD-0230." ve §9 tablosunda
+   (`ICentralAuditReadRecorder`, MOD-0021-FU03); yazılamazsa veri dönmez; farmakovijilans vakasının tekil açılışında zorunlu (K-1, 2026-12-07), İK-gizli / KVKK özel nitelikli tekil açılışta da zorunlu (K-16, K-16b, 2026-12-08; uygulanması tüketici ekran paketlerinde, her paket okuma satırını Audited Events'e yazar); liste görünümleri kaydedilmez; ilk tüketici MOD-0230." ve §9 tablosunda
    "§7 Okuma denetimi — Hiçbir test" satırına kütüphane testlerinin adı.
 4. `audit-trail-standard.md:118-119` sonrasına: "Ortak iletici yolunda red kaydı K2 sınıfı bildirimlerde zorunludur
-   (`ICentralAuditRegulated`), iş işleminin dışında yazılır; doğrulama hatası kaydedilmez." (K-5 kararı, 2026-12-08.)
+   (`ICentralAuditRegulated`), iş işleminin dışında yazılır; doğrulama hatası kaydedilmez." (K-5 kararı 2026-12-08 + CT yorumu: `ICentralAuditRegulated` eşlemesi ve iş işleminin dışında yazılması + CT çıkarımı: doğrulama hatası kısmı.)
 
 ## 24. Ready-for-dev Checklist
 
@@ -718,12 +723,13 @@ sıkılaştırır (tanımsız enum reddi). CT-APR-01 gereği onaylayıcı listes
 - [x] K-3 kararlandı (2026-12-07, ortak kütüphane MediatR'sız yüzeyle genişler; PVG MediatR'a geçmez).
 - [x] K-2 kararlandı (2026-12-07, `pvg-draft-` öneki ayrılır, GUID `EntityId`'ye; biçim dışı kimlik reddedilir).
 - [x] Kalan sahip kararları (K-4 … K-16, K-16b) kapandı (2026-12-08, AC-13).
-- [ ] K-14 saklama yılı (TBD; QA + ruhsat sorumlusu) — DL-6 kapısı (AC-28).
+- [ ] K-14 saklama yılı (TBD; QA + ruhsat sorumlusu, kişi: TBD, audit-owner belirler) — DL-6 kapısı (AC-28).
 - [x] K-10 kararlandı (2026-12-08, evet).
-- [ ] DL-0 ölçümü (K-10 yazıcı izi).
+- [ ] DL-0 okuma tahmini (K-10 yazıcı izi, AC-25); ölçüm DL-1 AC-38.
 - [ ] Repo Scope dondu (Phase 1.5).
 - [ ] Bağımsız inceleme (CT-APR-02) `UYGUN`.
-- [ ] Onay satırı (CT-APR-01), HIGH risk onaylayıcısı.
+- [ ] Onay satırı (CT-APR-01), HIGH risk onaylayıcısı `bestepullukcu-alt` (K-11, düzeltildi 2026-12-08).
+- [ ] Onay günü künyede `target` takvim tarihi olarak yazılır (K-11 göreli hedeflerden).
 - [ ] Registry satırı yazıldı.
 
 ## 25. Implementation Notes
@@ -739,6 +745,9 @@ sıkılaştırır (tanımsız enum reddi). CT-APR-01 gereği onaylayıcı listes
   `DateTimeOffset` dizi sorunu bu koleksiyonda yoktur.
 - Platform eklemesinde tanımsız enum sayısının kabul edildiği **kod okumasıdır**; JSON bağlayıcısının davranışı çalıştırılarak
   ölçülmedi (DL-6 DoR).
+- Karar turu incelemesi (818e57dbb, ipucusuz): KOŞULLU — 1 YÜKSEK (onaylayan = yazar), 3 ORTA, 2 DÜŞÜK; bu turda kapatıldı
+  (K-11 onaylayan `bestepullukcu-alt`; AC-25 DL-0 okuma tahmini; ölçüm DL-1 AC-38; K-16 kullanımı bu FU'da ölçülmez, §26 takip; K-5 / K-11 /
+  K-14 / K-16 sahip sözü – aktarım yorumu – CT çıkarımı ayrıldı; DL-6 hedef notu; target takvim maddesi).
 - Kararlar turu (2026-12-08): K-4…K-16 ve yeni K-16b kararlandı (kaynak CT · Destek sohbeti aktarımı); seçenek / öneri
   dili karara çevrildi; AC-13 "tüm kararlar kapalı"; AC-25 zorunlu (K-10); AC-28 yıl sayısı gelene kadar DL-6 kapısı. Tasarım
   kararın ötesine değiştirilmedi. Revizyon 5 (mekanik): AC / test atıfları, AC-37 olgu (4), birleştirme testleri G-d'ye.
@@ -775,20 +784,27 @@ sıkılaştırır (tanımsız enum reddi). CT-APR-01 gereği onaylayıcı listes
 - Yazma hatası sayacı: `TryAsync` (`CentralAuditRecorder.cs:198-215`) yalnız loglar; tamamlama / red
   yazımının başarısızlığını sağlık denetimine yansıtan süreç içi sayaç ayrı iş (bu FU iddia etmez). Tekil hassas okumada
   yazılamayan kayıt zaten veri döndürmez (mekanizma; K-1, K-16 / K-16b); sayaç yalnız tamamlama ve red yazımları içindir.
+- K-16 / K-16b'nin İK ve KVKK tekil açılış ekranlarına uygulanması — sahibi: ilgili modül sahipleri (kişi TBD, audit-owner
+  belirler); her yeni ekran paketi okuma satırını Audited Events'e yazar (AUD-001 §7).
 - K-15 kararı (2026-12-08): yetki katmanı reddinin (`[HasPermission]` / işlem öncesi 403, `Denied`) merkezi kaydı — ayrı sonraki,
   güvenlik-incelemeli FU; kimliği ve sahibi açılırken belirlenir (kimlik uydurulmadı).
 - §23 kural metni önerisi — sahip onayıyla ayrı iş.
-- Kabul koşulları (r5) — her biri bir sonraki onay öncesi dar kontrolle doğrulanır (satırlar kararlar turundan sonraki hâl): B-1
-  G-b AC satırı AC-36 / AC-37 (:428) ve G-b okuma katalog olguları (:439-441); B-2 AC-37 olgu (4) (:616, G-b :440-441); B-3 G-c
-  teori metni AC-35 ile aynı (:484-486, AC-35 :614); B-4 G-c AC satırı AC-35 (:465), G-d AC satırı AC-34 (:505), birleştirme
-  testleri G-c'den G-d'ye (:512-522), AC-34 durum kümesi `Rejected` dahil (:613).
+- Kabul koşulları (r5) — her biri bir sonraki onay öncesi dar kontrolle doğrulanır (satırlar düzeltme turundan sonraki hâl): B-1
+  G-b AC satırı AC-36 / AC-37 (:432) ve G-b okuma katalog olguları (:443-445); B-2 AC-37 olgu (4) (:620, G-b :444-445); B-3 G-c
+  teori metni AC-35 ile aynı (:488-490, AC-35 :618); B-4 G-c AC satırı AC-35 (:469), G-d AC satırı AC-34 (:509), birleştirme
+  testleri G-c'den G-d'ye (:516-526), AC-34 durum kümesi `Rejected` dahil (:617).
+- Kabul koşulları (son doğrulama, 2026-12-08) — yeniden inceleme yapılmadı; bir sonraki onay öncesi dar kontrolle doğrulanır:
+  (1) AC-38 ölçümü bellek içi `SourceType` fikstürüyle (§5 :184-186, AC-38 :621, §18 :633); (2) yazıcı izi hayalet reddi
+  `AuditTrailStandardTests.cs:433-436` (:185, AC-25 :608); (3) "DL-0 okuma tahmini; ölçüm DL-1 AC-38" (:213, K-10 :689, :728,
+  :749, DL-0 satırı :806); (4) iki açık konu, K-14 yılı ve kiracı uzatma sorusu (künye :24-25, AC-13 :596); (5) G-a AC-38 (:398),
+  K-11 CT yorumu etiketi ve aynı e-posta ölçümü (:690), K-16 "CT süreç kararı, sahip kararı değil" (:695, AC-13 :596).
 
 ## Teslim dilimleri
 
 | dilim | ad | kapsadığı bölümler | gerekli kanıt seviyesi | plan yetenek kimliği | plan MVP |
 |---|---|---|---|---|---|
-| DL-0 | karar ve ölçüm kapısı (kod yok) | §22, K-10 ölçümü, §5 dondurma, AC-13, AC-25 | E1 | plan satırı yok | plan satırı yok |
-| DL-1 | çekirdek: MediatR'sız koşucu + ince MediatR bağdaştırıcısı (G-a) — hedef onay + 3 hafta (K-11; tahmin, ölçüm değil) | §3, §8 (arayüz uyumu, iç erişim), §10, §16 G-a, AC-1…AC-5, AC-24, AC-30 | E2 | plan satırı yok | plan satırı yok |
+| DL-0 | karar ve okuma kapısı (kod yok) | §22, K-10 okuma tahmini (ölçüm DL-1 AC-38), §5 dondurma, AC-13, AC-25 | E1 | plan satırı yok | plan satırı yok |
+| DL-1 | çekirdek: MediatR'sız koşucu + ince MediatR bağdaştırıcısı (G-a) — hedef onay + 3 hafta (K-11; tahmin, ölçüm değil) | §3, §8 (arayüz uyumu, iç erişim), §10, §16 G-a, AC-1…AC-5, AC-24, AC-30, AC-38 | E2 | plan satırı yok | plan satırı yok |
 | DL-2 | V2 satır altyapısı (`PendingV2`, `AwaitingCommandV2`, gönderici, birikim) + red kaydı Failed / Denied + olay adı (G-c) | §4, §8, §14, §16 G-c, AC-6…AC-9, AC-22, AC-26, AC-27, AC-32, AC-33, AC-35 (yazma ve kayıtsız katalog olguları) | E4 | plan satırı yok | plan satırı yok |
 | DL-3 | değişen alan adları (G-d) — DL-1 + DL-2'ye dayanır | §4, §8 (çok işlemli komut), §12, §16 G-d, AC-10…AC-12, AC-34 | E4 | plan satırı yok | plan satırı yok |
 | DL-4 | okuma işlemi ve okuma kaydı (G-b) + `AuditLog.Operation.Read` — DL-1 + DL-2'ye dayanır | §16 G-b, §20, AC-14…AC-17, AC-23, AC-29, AC-31, AC-36, AC-37 | E4 | plan satırı yok | plan satırı yok |
@@ -796,6 +812,7 @@ sıkılaştırır (tanımsız enum reddi). CT-APR-01 gereği onaylayıcı listes
 | DL-6 | farmakovijilans kategorisi + tanımsız enum reddi + saklama tohumu (G-f) — DL-1'den bağımsız; başlama kapısı: K-14 saklama yılı pakette yazılı | §16 G-f, §20, AC-20, AC-21, AC-23, AC-28 | E4 | plan satırı yok | plan satırı yok |
 
 Göreli hedefler (K-11 kararı, 2026-12-08; tahmin, ölçüm değil): DL-1 = onay + 3 hafta; DL-0…DL-6 tamamı = onay + 6 hafta.
+DL-6, K-14 saklama yılı kararına bağlıdır; yıl gelmeden 6 hafta hedefi DL-6 için geçerli değildir.
 Künyede `target: TBD` kalır (onay günü bilinmeden takvim tarihi yazılmaz).
 
 Bağımlılıklar: DL-2 → DL-1; DL-3 → DL-1 + DL-2 (V2 durumları, gönderici); DL-4 → DL-1 + DL-2 (`PendingV2`, gönderici);
