@@ -7,8 +7,8 @@ shared_library: Diten.BuildingBlocks.CentralAudit
 shell: none
 golden_reference: none
 entity_base: BaseEntity
-status: draft
-approval_status: pending
+status: ready-for-dev
+status_note: "ready-for-dev (2026-12-08) — yalnız künye değişti (status draft → ready-for-dev, approval_status kaldırıldı; S-49: onay satırı künyesi ready-for-dev olan sürüme yazılır). Gövde (§1 ve sonrası) 6d6f10db ile bayt bayt aynı; o sürümün bağımsız incelemesi KOŞULLU (docs/records/reviews/MOD-0021-FU03/2026-12-08-6d6f10db.md, 0 engel, 3 orta, 6 düşük). Kod izni yok — bu sürüm için kısa bağımsız kontrol (CT-APR-02) ve onay satırı (CT-APR-01, HIGH, yazan ≠ onaylayan, onaylayan bestepullukcu-alt) bekler. Hâlâ bağlayan kapılar: DL-6 K-14 saklama yılı (TBD); §26 kabul koşulları ve F-1…F-9 bulguları. Gövdedeki eski taslak cümleleri (§26 registry satırı, kapanış notu) bilerek değiştirilmedi. MOD-0023-FU05 r6d emsali."
 risk: HIGH
 owner: audit-owner
 branch: feature/pss/mod-0021-fu03-central-audit-forwarder-extensions
@@ -20,12 +20,11 @@ parent: MOD-0021
 
 # MOD-0021-FU03 — Central Audit Forwarder Extensions
 
-> **TASLAK (draft).** Bu paket geliştirmeye hazır değildir. Kod yazılmaz; onay satırı yoktur. Sahip kararları (§22)
-> kapandı (2026-12-07 / 2026-12-08; açık kalan tek konu K-14 saklama yılı, DL-6 kapısı; kiracı uzatma
-> sorusu K-14 ekiyle kapandı: kiracı uzatabilir, kısaltamaz). Bağımsız inceleme (CT-APR-02)
-> yapılmadan ve onay (CT-APR-01) alınmadan hiçbir dilim başlamaz.
+> **ready-for-dev (künye, 2026-12-08; gövde 6d6f10db ile aynı).** Bu sürüm kod izni vermez: kısa bağımsız kontrol (CT-APR-02)
+> ve onay satırı (CT-APR-01) alınmadan hiçbir dilim başlamaz. Sahip kararları (§22) kapandı (2026-12-07 / 2026-12-08; açık
+> kalan tek konu K-14 saklama yılı, DL-6 kapısı; kiracı uzatma sorusu K-14 ekiyle kapandı: kiracı uzatabilir, kısaltamaz).
 > Kimlik: DCP-002 ön kontrolü `verify_module_id.py . --check-id MOD-0021-FU03 --name "Central Audit Forwarder Extensions"
-> --parent MOD-0021` → `OK` (2026-12-07). Registry satırı bu taslakla yazılmadı (§26).
+> --parent MOD-0021` → `OK` (2026-12-07). Registry satırı bu sürümle yazılmadı (§26).
 
 ## 1. Module Summary
 
