@@ -38,7 +38,37 @@ adımı ayrı bölüm değildir, tablonun "Sıradaki iş" sütunudur.
     ve hangi takımı ya da işi kapsadığını adıyla söyler. Kulenin önerdiği seçenek ilk sıradadır ve "(Önerilen)" taşır
     (Öneri kuralı); başka bir cevap aracın "başka" yoluyla yazılır.
   - **Bilgi satırı** (Onay · Kabul · Teslim · ad listesi isteği): soru değildir, kutusu yoktur; ilk satırın altında düz
-    satırdır: tür · neyin beklediği · nerede yapılacağı · ne zamandan beri.
+    satırdır: tür · neyin beklediği · nerede yapılacağı · ne zamandan beri. Onay ve kabulde takımın girdisi ` · kutuda`
+    ile bitiyorsa ve sohbet bu kule sohbetininse (`owner-inbox.md` 4, 5) "nerede yapılacağı" "kutusu bu sohbette"dir;
+    tabloda "Sıradaki iş" hücresi de öyle yazılır. Kule o kutuyu çizmez, görmez, cevabını yazmaz.
+  - **Takımın kutuyla sorduğu soru** (`owner-inbox.md` 5; yazan kişiye atanmış, kaydında cevapsız `soru` girdisi olan
+    takım; onay ve kabul için yukarıdaki bilgi satırı). Takımın sohbetini BU kule sohbeti açtıysa (ölçüsü o maddede: kule kaydında modülün son `kule açıyor` /
+    `kule yeniden açıyor` girdisi, son `yeni kule sohbeti açıldı` girdisinden sonra) ve girdi ` · kutuda` ile
+    bitiyorsa: kule yeniden sormaz, kutu çizmez, cevabını kayda yazmaz. Takımın satırı "🟡 sizi bekliyor", "Sıradaki
+    iş" hücresi "kutusu bu sohbette" olur; iş "Sizden istenen"in sayısına girer ve ilk satırın altında tek bilgi
+    satırıdır: "Soru · <modülün adı> · kutusu bu sohbette bekliyor".
+  - **Takım sohbetinde yapılacak iş** (takımın cevapsız `soru` girdisi ` · takım sohbetinde` ile bitiyorsa;
+    `owner-inbox.md` 2, 5): kutuya sığmayan iştir (ör. ikinci aracın metni). Kule soru kurmaz, kutu çizmez, cevap
+    yazmaz. Takımın satırı "🟡 sizi bekliyor", "Sıradaki iş" hücresi "takımın sohbetinde: <girdideki iş>" olur; iş
+    sayıya girer ve tek bilgi satırıdır: "Soru · <modülün adı> · <girdideki iş> · takımın sohbetinde yapılır
+    (<sohbetin adı; araç bağlantı verdiriyorsa bağlantısıyla>)". "Girdideki iş" işin adıdır ("ikinci aracın cevabı");
+    paket ve kayıt kimliği rapora taşınmaz.
+  - **Yeniden aç,** türü Karar (`owner-inbox.md` 5): kişiyi bekleyen takımın (cevapsız `soru`, `onay bekliyor`, kabul
+    bekleyen `bitti`) sohbetini bu kule sohbeti açmadıysa (önceki kule sohbeti ya da kişi açtı) soruları ve onay
+    kutusu buraya düşmez. Kule o takımın sorularını kayıttan sormaz; takım başına "Yeniden aç"
+    başlıklı tek soru sorar, önerisiz: "<Modülün adı> (<numara>) takımı sizi bekliyor, ama sohbeti buradan açılmadığı
+    için soruları buraya gelmiyor: yeniden açayım mı?" Seçenekler: [Evet, yeniden aç], açıklaması: kule eski sohbeti
+    arşive alır (silmez), yenisini açar; takım kayıttan sürer, sorularını buraya kutuyla sorar; yeni sohbet önce kim
+    olduğunuzu ve eski sohbetin durduğunu sorar · [Şimdi değil], açıklaması: takım eski sohbetinde bekler; cevabı
+    orada verirsiniz. Takımın satırı "🟡 sizi bekliyor", "Sıradaki iş" hücresi "soruları eski sohbetinde". "Evet,
+    yeniden aç" `open-team.md` 10'daki açık sözdür; kule aynı turda açar. Bu soru varken "Sohbet" sorusu o raporda
+    sorulmaz (her sözde tek sohbet; önce bekleyen takım), sonraki raporda sorulur. Yeniden açılan takımda kulenin
+    `yeniden açıyor` girdisinden önceki `soru` girdilerine bakılmaz; o girdiden sonra takımın girdisi yoksa satırı
+    "🟡 sizi bekliyor", "Sıradaki iş" hücresi "açılış kutusu bu sohbette" olur ve iş tek bilgi satırıdır: "Soru ·
+    <modülün adı> · açılış kutusu bu sohbette bekliyor".
+  - **Kutusuz soru** (`owner-inbox.md` 6): sohbet bu kulenin, ama girdi ` · kutuda` taşımıyorsa soru yukarıdaki "Soru"
+    kurallarıyla sorulur. Girdi sorunun kendisini taşımıyorsa ("paket yazarının 4 sorusu soruldu" gibi) kule soru
+    kurmaz: bilgi satırı, "Soru · <modülün adı> · <girdideki söz> · takımın sohbetinde cevaplanır".
   Aşağıdaki kurallarda "kutu" sorulan işte soru kutusunu, bilgi satırında o satırı; "buton" seçeneği; "yazı alanı" aracın
   "başka" yolunu; "üst satır" bilgi satırının başını anlatır. Soru kutusunda ve bu bölümün satırlarında kişi adı yazılmaz:
   yazan kişi "siz", başkası koduyla anılır. Seçenekten ya da "başka" yolundan gelen metin sahibin sohbetteki mesajıdır ve
@@ -49,7 +79,7 @@ adımı ayrı bölüm değildir, tablonun "Sıradaki iş" sütunudur.
     vurgusuzdur. Eksikli takımı açan seçenekte de kule önermez: seçenek "(Önerilen)" taşımaz, açıklaması neyin eksik
     olduğunu ve kararın kişide olduğunu söyler (kule komutu "Hat açılırken" adım 3). Takımın iş sorusunda kule önermez, takımın önerisini aktarır ("takımın önerisi: …"). Onay ve Kabul işinde öneri
     de buton da yoktur: kutu yalnız neyin kontrol edildiğini ve onayın nerede verileceğini söyler (denemede takımın
-    sohbetinde; canlı biçim `.ees/standards/github-form.md` G2'de). Kule onay taşımaz (kart T10, T11, T14).
+    sohbetinde ya da takımın bu sohbete düşen kendi kutusunda; canlı biçim `.ees/standards/github-form.md` G2'de). Kule onay taşımaz (kart T10, T11, T14).
   - Takımı belli olmayan istek de bir kutudur: "Bu istek hangi takıma gitsin?"; kulenin önerdiği takım ilk buton.
   - Gelen kutusundaki yeni paket (`.ees/standards/inbox.md` IB11) bir Teslim kutusudur; üst satırı `Teslim · gelen
     kutusu · <paket> · <n> dosya` (ad ve sayı aracın çıktısından; süre yazılmaz), gövdesi "Giriş sohbetinde işlenir:
@@ -109,9 +139,11 @@ adımı ayrı bölüm değildir, tablonun "Sıradaki iş" sütunudur.
     ("Onay motoru eki (MOD-0023) takımının sohbeti başlamadı: şimdi açayım mı?"). Seçenekler: [Evet, aç], açıklaması: kule
     o takımın sohbetini bu klasörde açar; sohbet kim olduğunuzu yeniden sormaz, işe başlar ve değişiklikleri yalnız bu
     bilgisayarda, takımın kendi dalında kaydeder; [Şimdi değil], açıklaması: takım bekler,
-    sonra buraya "sıradakini aç" yazmanız yeter. Öbür başlamamış takımlar soruya girmez, tabloda görünür. Atama
+    sonra buraya "sıradakini aç" yazmanız yeter. Kişi bu kule sohbetinde "Şimdi değil" dediyse soru sonraki raporlarda
+    yeniden sorulmaz (ısrar olmasın); takım tabloda görünür, "sıradakini aç" yeter. Öbür başlamamış takımlar soruya girmez, tabloda görünür. Atama
     cevabıyla aynı turda kurulan takımlar için bu soru sorulmaz: kule ilkinin sohbetini hemen açar.
-  - Kutunun çizimi: aracın kendi soru kutusu (Claude Code'da `AskUserQuestion`), rapordan hemen sonra, aynı turda; seçenek
+  - Kutunun çizimi: aracın kendi soru kutusu (Claude Code'da `AskUserQuestion`), rapordan hemen sonra, aynı turda,
+    raporun bütün soruları TEK çağrıda (araç bir çağrıda en çok dört soru alır); seçenek
     seçilince cevap sahibin mesajı olarak gider. Önce yazı, sonra kutu (`owner-question.md` 8 e): raporun yazısı (baş
     satırdan "Sonra"ya) mesaja yazılmadan kutu çağrılmaz; kutu raporun yerini tutmaz. "Son rapor saati" girdisi (kule
     komutu "Rapor") yalnız raporun yazısı o turda yazıldıysa yazılır; yalnız kutu açıldıysa rapor gitmiş sayılmaz. Gömülü pencere (`show_widget`) soru için kullanılmaz: düğmesi cevabı

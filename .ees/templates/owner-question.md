@@ -48,7 +48,8 @@ satırı değil, biçim. Araç düğme kutusu sunuyorsa düğme; sunmuyorsa ceva
      bildirim tabloya girer.
    - (e) **Önce yazı, sonra kutu.** Soru aracın soru kutusunda sorulur (madde 2–4); kutu, mesajın yazısı aynı turda
      yazıldıktan SONRA çağrılır. Yazı yazılmadan kutu çağrılmaz; yazı kutunun içine sığdırılmaz. Kutuyu çağırmadan
-     hemen önce bak: bu turda mesajın yazısı yazıldı mı? Yazılmadıysa önce yaz.
+     hemen önce bak: bu turda mesajın yazısı yazıldı mı? Yazılmadıysa önce yaz. Kutu yine de tek başına anlaşılır
+     olmalıdır: kulenin açtığı takım sohbetinin kutusu kule sohbetinde, bu yazı OLMADAN görünür (`owner-inbox.md` 3).
    - (f) Hazır örnek cevap satırı yazılmaz ("Örnek cevap: …" gibi): kişi kutudan seçer ya da kendi sözüyle yazar.
    - (g) Kişinin açamayacağı yer gösterilmez: aracın sohbetler arası not klasöründeki ya da geçici klasördeki dosyanın
      adı mesaja yazılmaz. Kişinin görmesi gereken içerik tabloya girer; gerisi, kişi "ayrıntı" deyince sohbette gösterilir.
@@ -70,13 +71,15 @@ satırı değil, biçim. Araç düğme kutusu sunuyorsa düğme; sunmuyorsa ceva
    - "Kodlamada doğabilecekler": en çok dört satır; başında "itirazınız yoksa öneri olarak yazılır". Yazarın listesi
      dörtten uzunsa en önemli üçü yazılır, dördüncü satır sayıyı ve yolu söyler: "Listede <N> madde var; hepsi pakete
      karar olarak değil öneri olarak girer. Tamamı için 'ayrıntı' yazın."
-   - Son satır: "Sizden istenen: aşağıdaki kutulardan seçin; 'öneri' yazarsanız önerilenlerin hepsi geçer."
-   - Kutular yazıdan sonra gelir (madde 8 e). Yazıyla aynı turda yalnız kapsam sorusu, "Kapsam" başlıklı kutuda; tur
-     orada durur. Cevap brifteki kapsamı değiştiriyorsa öbür kutu açılmaz, yazara bir kez yeniden sorulur.
-     Değiştirmiyorsa, cevabın geldiği turda, tek satırlık yazıdan sonra ("Kapsam kayda geçti: <seçilen>. Şimdi yazarın
-     <N> sorusu.") yazarın soruları tek kutu çağrısında sorulur (araç bir çağrıda en çok dört soru alır, Claude Code'da
-     `AskUserQuestion`; fazlası, cevaplardan sonra ikinci çağrıda). Her sorunun başlığı en çok 12 karakterdir ("S1
-     Kimlik"); önerilen seçenek ilk sırada ve "(Önerilen)" ile; seçeneğin yazısı en çok beş sözcük, açıklaması seçilince
-     ne olacağını ve neyi yasakladığını söyler (madde 3). Seçeneği dörtten çok olan soru ve kutu sunmayan araçta
-     bütün sorular madde 4'e göre yazıyla sorulur.
+   - Son satır: "Sizden istenen: kutulardan seçin; önerilen, her soruda ilk seçenektir." (Kutu sunmayan araçta:
+     "…'öneri' yazarsanız önerilenlerin hepsi geçer.")
+   - Kutular yazıdan sonra gelir (madde 8 e). Yazıyla aynı turda yalnız kapsam sorusu, "<nnnn> Kapsam" başlıklı kutuda
+     ("0023 Kapsam"); tur orada durur. Cevap brifteki kapsamı değiştiriyorsa öbür kutu açılmaz, yazara bir kez yeniden
+     sorulur. Değiştirmiyorsa, cevabın geldiği turda, tek satırlık yazıdan sonra ("Kapsam kayda geçti: <seçilen>. Şimdi
+     yazarın <N> sorusu.") yazarın soruları tek kutu çağrısında sorulur (araç bir çağrıda en çok dört soru alır, Claude
+     Code'da `AskUserQuestion`; fazlası, cevaplardan sonra ikinci çağrıda). Kutu tek başına anlaşılır olmalıdır
+     (`owner-inbox.md` 3): başlık modülün numarasını taşır, en çok 12 karakter ("0023 S1"); her çağrının ilk sorusu önce
+     işi bir cümleyle söyler, sonra sorar; önerilen seçenek ilk sırada ve "(Önerilen)" ile; seçeneğin yazısı en çok beş
+     sözcük ("(Önerilen)" sayılmaz); açıklaması en çok iki cümle, seçilince ne olacağını ve neyi yasakladığını söyler
+     (madde 3). Seçeneği dörtten çok olan soru ve kutu sunmayan araçta bütün sorular madde 4'e göre yazıyla sorulur.
    - Kutudan seçilen seçenek kişinin sözüdür; kayda takım komutundaki biçimle girer (`S<n>: A (<seçeneğin adı>)`).

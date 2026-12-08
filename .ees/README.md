@@ -51,6 +51,7 @@ Bayt sayıları bu yazıda `wc -c` ile ölçüldü; sınırın 100 bayt yakını
 | `templates/handover.md` | Teslim listesi ve zip: dışarı gidecek dosyaların tek çağrılık komutu ve çıktılarının anlamı | kural turu (3 Aralık): planlama komutundan taşındı, komut bloğu bayt bayt aynı (`cmp`); yeni yerinden okunarak denenmedi; 1.909 / 2.000 bayt |
 | `templates/wake.md` | Kuleyi uyandırma notu: planlama sohbeti "geçerli"den sonra kuleye tek satırlık haber gönderir; not onay değildir | 7 Aralık'ta yazıldı; iki rol ajanıyla denendi; gerçek iki sohbet arasında denenmedi |
 | `templates/open-team.md` | Takım sohbetini kulenin açması: kişi "açılsın" dedikten sonra kule ilk takımın sohbetini kendisi açar, her sözde bir tane; açmak onay ya da kod izni değildir | 7 Aralık'ta yazıldı (altıncı düzeltme); iki kule ve bir takım rol ajanıyla denendi; aracın sohbet açması gerçekte bir kez ölçüldü; gerçek kule ile denenmedi 8 Aralık: yedinci düzeltme (takımda kimlik bir kez; kule yüke ve çalışan sohbet sayısına bakar); iki kör rol ajanı, yedi ve üç aşama. 8 Aralık: sekizinci düzeltme (model koşulu açmadan önce; sayım yalnız modül takımları); üç kör rol ajanı. |
+| `templates/owner-inbox.md` | Gelen kutusu: kulenin açtığı takım sohbetinin soru kutusu kule sohbetinde görünür; takım her soruyu kutuyla sorar, kutu tek başına anlaşılır, kule yeniden sormaz | 8 Aralık'ta yazıldı; uygulamanın kutuyu üst sohbete taşıması bilgisayarda bir kez ölçüldü (tek çağrı, iki soru, cevap alt sohbete ulaştı); telefonda ve gerçek kule ile denenmedi |
 | `templates/module-close.md` | Modül kapanışı: altı belge, bağlantı tablosu, adımlar, rapor | B (başlık 12); modül turu adımı: C; 3.969 / 4.000 bayt, sınırda |
 | `adapters.json` | Dağıtım listesi ve boyut sınırları (kopyalama aracı okur) | 20 kayıt: eski düzen 7, yeni düzen 13 (kule, planlama ve takım komutu, araştırma, canlı deneme, sekiz ajan); 34 kopya (eski 13, yeni 21); `--check` → `OK 34 adapter(s)` |
 | `scripts/ees/sync_adapters.py` | Kopyaları üretir ve denetler (eski ve yeni düzen birlikte) | yürürlükte; bu yeniden kurulumda `scripts/ees/` altına taşındı ve güncellendi |
@@ -188,6 +189,7 @@ eksikse yanına not iliştirir, giden evrakı listesiyle zarfa koyar; imzayı at
 | `.ees/templates/handover.md` | Teslim listesi ve zip komutu (3 Aralık'ta planlama komutundan taşındı); çalıştırmadan hemen önce okunur; en çok 2.000 bayt | planlama sohbeti, takım | zarfın üstündeki döküm kuralı |
 | `.ees/templates/wake.md` | Kuleyi uyandırma notu: ne zaman, kime, nasıl, ne yazılır; sınırı (başka sohbete yazılmaz, yazışma okunmaz) | planlama sohbeti | kapıyı çalmak; içeri girip karar vermek değil |
 | `.ees/templates/open-team.md` | Takım sohbetini kulenin açması: ne zaman, hangisi, altı koşul (yük, çalışan modül takımı sayısı ve model dahil), aracın alanları ve iki sabit metin, kayıt girdisi, kişiye söylenen, açılamazsa, sınır, takım sohbetinde kimlik sorusunun sorulmadığı durum | kule | kapıyı açıp anahtarı sahibine bırakmak; içeri girip onun yerine konuşmak değil |
+| `.ees/templates/owner-inbox.md` | Gelen kutusu: nasıl çalışır, takımın her soruyu kutuyla sorması, kutunun tek başına anlaşılması, onay ve kabulün yeri, kulenin yeniden sormaması, kutu kuleye düşmüyorsa ve cevapsız kapanırsa | takım, kule | herkesin sorusunun tek masaya gelmesi; masadaki kişinin kat kat dolaşmaması |
 | Teslim klasörü (depo dışı; yerini kişi söyler) | Giden dosyaların kopyası, teslim listesi (`handover-list-<tarih>.tsv`) ve zip (`handover-<tarih>.zip`) | taşıyan kişi | giden evrak zarfı |
 
 **Bir belge nasıl girer** (örnek: bir iş süreci belgesi)
@@ -1213,6 +1215,30 @@ devirdir" cümlesi `open-team.md` "Başlamamış" ile çelişik okunuyor (bulgu 
 kimlik sorulmadan söylenemiyor (bulgu 51).
 
 **Dokuzuncu düzeltme (8 Aralık): kulenin açılış sorusu kısa mesaj ve düğmeyle.** Sahip sekizinci düzeltmenin ilk gerçek denemesinde açılış mesajını "anlaşılmaz" buldu: 12 satıra yakın düz yazı, düğmesiz tek soru (hazır örnek cevap sekizinci düzeltmede kalkmıştı). `templates/ct-record.md` §5'e "kısa biçim" eklendi: sorulacak tek şey "kim yazıyor" ise (kayıt kurulu, ad listesi dolu, bekleyen geçerlilik yok) mesaj tam üç satırdır ve soru aracın soru kutusunda sorulur: [Düzenin sahibiyim] · [Yedek kişiyim (<kod>)] (yalnız geçerli belirleme varsa) · [Başka biriyim]. Seçilen seçenek kişinin sözüdür (kule komutu "Başlarken" adım 6). `templates/owner-question.md` üçüncü istisnası buna göre güncellendi. Kule komutu ve kartlar değişmedi (boyut sınırları aynı). Denendi: kör rol ajanı, gerçek kaydın 12:32 kopyasında iki aşama (üç satır + iki düğmeli kutu; "Düzenin sahibiyim" → açılış girdisi `yazan: sahip (G-01)`, rapor, "Sohbet" kutusu). Denenmedi: yedek seçeneği; kutusu olmayan araç; yazarak cevap. Kapsam dışı kaldı (bulgu 53): çok sorulu açılış (ilk kurulum, boş ad listesi, bekleyen geçerlilik) hâlâ uzun düz yazıdır.
+
+## Düzeltme — 8 Aralık 2026 (mesaj düzeni ve gelen kutusu)
+
+Sahibin sözleri (özet): mesajlar tablo düzeninde olsun; soruyu anlamadım; her takım sohbetine tek tek girmeyeceğim,
+sorular tek sohbete gelsin, telefondan da yöneteyim, ileride ekran olsun.
+
+| Konu | Nerede | Önce | Şimdi |
+|---|---|---|---|
+| Mesajın düzeni | `templates/owner-question.md` madde 8 | serbest yazı | kalın baş satır, sonuç cümlesi, durum tablosu, "Çalışan" ve "Sizden istenen" satırları |
+| Yazarın soruları | `owner-question.md` madde 9; takım komutu "ek" farkı | "Kapsam brifteki gibi mi kalsın" kalıbı, uzun yazı | önce "ne yapılacak", soru tablosu, kişi brifi hatırlamıyormuş gibi sade soru; önce kapsam kutusu, sonra tek çağrıda yazarın soruları |
+| Soru nerede cevaplanır | yeni şablon `templates/owner-inbox.md`; `ct-summary.md` "Sizden istenen"; `open-team.md` madde 6 | kişi her takım sohbetine girer; kule soruyu ayrıca sorar | takım kutuyla sorar, kutu kule sohbetinde görünür, kişi orada cevaplar; kule aynı soruyu yeniden sormaz; "o sohbete geçin" denmez |
+| Kutunun içeriği | `owner-inbox.md` madde 3 | başlık konu adı, bağlam mesajın yazısında | başlık modül numarasıyla ("0023 Kapsam"), ilk soru önce işi söyler; açıklama en çok iki cümle |
+| Onay ve kabul | `owner-inbox.md` madde 4; `open-team.md` madde 9; `ct-summary.md` bilgi satırı | yalnız takım sohbetinde, yazıyla | sahibin sözüyle ("Evet, gelsin", 8 Aralık): kişi sahipse takım onayı ve kabulü de kutuyla sorar; kutu paketin kimliğini, denetim sonucunu ve seçilince ne başlayacağını taşır; "(Önerilen)" yazılmaz; kule kutuyu görmez, taşımaz (T11 değişmedi) |
+| Takımı yeniden açma | `open-team.md` madde 1, 3, 10 | kaydında girdisi olan takımı kule açmaz | kişi "yeniden aç" derse kule eski sohbeti arşive alır, yenisini açar; yeni sohbet devirdir |
+| Kule sohbeti yenilenince | `owner-inbox.md` madde 5; `ct-summary.md` "Yeniden aç" | kural yoktu | eski takım sohbetinin kutusu yeni kule sohbetine düşmez; kule o takımın sorularını kayıttan sormaz, "Yeniden aç" sorusunu sorar |
+| Devralan sohbetin açılış soruları | `open-team.md` madde 9, "Tutmuyorsa" | yazıyla, takım sohbetinde | tek kutu ("0023 Devir"): kim olduğunuz ve önceki sohbetin durduğu; kutu kule sohbetine düşer |
+| Kayıtta yazısı olmayan soru | `owner-inbox.md` madde 6 | kule kendi sorusunu kurabiliyordu | kule soru kurmaz; bilgi satırı yazar |
+| Kule açılış kutusu | `ct-record.md` §5 | "Bu sohbette kim yazıyor?" | soru nedenini de söyler (gerçek araç kutuyu yazıdan önce açabiliyor) |
+
+Denenen: kule ve takım rol provaları (yeni kule sohbeti, yeniden açma, devralan takım, kapsam ve yazar kutuları).
+Denenmeyen: gerçek kule ile yeniden açma; arşive alma aracı (uygulama kişiden onay ister); telefon; kutunun cevapsız
+kapanması; iki takımın kutusu aynı anda. Elle kalan: riskli pakette ikinci aracın metni takım sohbetinde durur, kişi
+taşır. Gerçek araçta açık kalan: açılış kutusu üç satır yazılmadan çağrılıyor (kutu bu yüzden tek başına
+anlaşılır yazılır).
 
 ## Açık kararlar (sahibin sözünü bekleyenler)
 
