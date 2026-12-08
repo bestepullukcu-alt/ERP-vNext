@@ -38,6 +38,15 @@ public sealed class RequisitionHostTests(ProcurementMongoReplicaSet mongo) : Pro
             Task.FromResult(new HostCall("/api/requisitions", NewBody(), HttpStatusCode.Created, Next("req-key")))),
         new("POST", "api/requisitions/{requisitionId}/submit", "procurement.requisitions.submit", async () =>
             new HostCall($"/api/requisitions/{(await SeedAsync()).RequisitionId}/submit", null, HttpStatusCode.OK)),
+        // MOD-0141 DL-6: the matrix cannot carry an If-Match header (HostCall has none), so the permitted call stops at the
+        // handler's 422 "If-Match missing" — past the 403 the matrix measures. The 200 path is RequisitionDl6Dl7HostTests'.
+        new("PATCH", "api/requisitions/{requisitionId}", "procurement.requisitions.update", async () =>
+            new HostCall($"/api/requisitions/{(await SeedAsync()).RequisitionId}", NewBody(), HttpStatusCode.UnprocessableEntity)),
+        // MOD-0141 DL-7: a Submitted requisition sent by ANOTHER user (four eyes), so the matrix user may decide it.
+        new("POST", "api/requisitions/{requisitionId}/approve", "procurement.requisitions.approve", async () =>
+            new HostCall($"/api/requisitions/{(await SeedSubmittedByAnotherAsync()).RequisitionId}/approve", null, HttpStatusCode.OK, Next("decision-key"))),
+        new("POST", "api/requisitions/{requisitionId}/reject", "procurement.requisitions.approve", async () =>
+            new HostCall($"/api/requisitions/{(await SeedSubmittedByAnotherAsync()).RequisitionId}/reject", new { reason = "not needed" }, HttpStatusCode.OK, Next("decision-key"))),
         new("DELETE", "api/requisitions/{requisitionId}", "procurement.requisitions.delete", async () =>
             new HostCall($"/api/requisitions/{(await SeedAsync()).RequisitionId}", null, HttpStatusCode.OK)),
         new("DELETE", "api/requisitions/bulk", "procurement.requisitions.bulk-delete", async () =>
@@ -56,6 +65,22 @@ public sealed class RequisitionHostTests(ProcurementMongoReplicaSet mongo) : Pro
         {
             RequisitionId = Next("REQ"),
             Status = status,
+            Lines = [new RequisitionLine { ItemId = "ITEM-1", Quantity = "1", UomId = "EA" }],
+            TenantId = Tenant,
+            LegalEntityId = Company
+        };
+        await Database.GetCollection<Requisition>(Collection).InsertOneAsync(entity);
+        return entity;
+    }
+
+    private async Task<Requisition> SeedSubmittedByAnotherAsync()
+    {
+        var entity = new Requisition
+        {
+            RequisitionId = Next("REQ"),
+            Status = RequisitionStatus.Submitted,
+            SubmittedBy = Guid.NewGuid().ToString("D"),
+            SubmittedAt = DateTimeOffset.UtcNow,
             Lines = [new RequisitionLine { ItemId = "ITEM-1", Quantity = "1", UomId = "EA" }],
             TenantId = Tenant,
             LegalEntityId = Company
