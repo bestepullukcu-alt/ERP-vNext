@@ -9,7 +9,8 @@ satırı değil, biçim. Araç düğme kutusu sunuyorsa düğme; sunmuyorsa ceva
    her zaman tek başına sorulur; onay olmayan 2–4 bağımsız küçük karar bir arada sorulabilir. İkinci istisna: paket
    yazarının soruları (en çok beş) tek mesajda, her biri kendi seçenekleriyle sorulur (takım komutu "Paket aşaması" 2). Üçüncü
    istisna: kule açılışının soruları (kim yazıyor; kod; ilk açılışta yerler; boş ad listesi; bekleyen geçerlilik) tek mesajdadır
-   (kule komutu "Başlarken"). Dördüncü istisna: takımın "ek" işinde kapsam sorusu ayrı durak değildir, yazarın sorularıyla
+   (kule komutu "Başlarken"); sorulacak tek şey "kim yazıyor" ise soru aracın soru kutusunda sorulur (kayıt şablonu §5,
+   kısa biçim). Dördüncü istisna: takımın "ek" işinde kapsam sorusu ayrı durak değildir, yazarın sorularıyla
    aynı mesajda, en başta sorulur; cevabı yine kişinin açık sözüdür, söz gelmeden yazım başlamaz (takım komutu "İş türüne göre fark").
    Beşinci istisna: planlama sohbetinin açılış soruları (açık iş sürsün mü; kim yazıyor; belgenin yeri) tek mesajdadır, her biri
    kendi seçenekleriyle ve önerisiz (olgu ve sahibin kararı sorulur; madde 3'teki "(Önerilen)" bu sorularda kullanılmaz);

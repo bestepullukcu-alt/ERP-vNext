@@ -1212,6 +1212,8 @@ takım. **Sıradaki tura (rol ajanlarının gösterdiği):** takım komutu "Aç�
 devirdir" cümlesi `open-team.md` "Başlamamış" ile çelişik okunuyor (bulgu 50); kule açılış mesajındaki "sizinki G-01" cümlesi
 kimlik sorulmadan söylenemiyor (bulgu 51).
 
+**Dokuzuncu düzeltme (8 Aralık): kulenin açılış sorusu kısa mesaj ve düğmeyle.** Sahip sekizinci düzeltmenin ilk gerçek denemesinde açılış mesajını "anlaşılmaz" buldu: 12 satıra yakın düz yazı, düğmesiz tek soru (hazır örnek cevap sekizinci düzeltmede kalkmıştı). `templates/ct-record.md` §5'e "kısa biçim" eklendi: sorulacak tek şey "kim yazıyor" ise (kayıt kurulu, ad listesi dolu, bekleyen geçerlilik yok) mesaj tam üç satırdır ve soru aracın soru kutusunda sorulur: [Düzenin sahibiyim] · [Yedek kişiyim (<kod>)] (yalnız geçerli belirleme varsa) · [Başka biriyim]. Seçilen seçenek kişinin sözüdür (kule komutu "Başlarken" adım 6). `templates/owner-question.md` üçüncü istisnası buna göre güncellendi. Kule komutu ve kartlar değişmedi (boyut sınırları aynı). Denendi: kör rol ajanı, gerçek kaydın 12:32 kopyasında iki aşama (üç satır + iki düğmeli kutu; "Düzenin sahibiyim" → açılış girdisi `yazan: sahip (G-01)`, rapor, "Sohbet" kutusu). Denenmedi: yedek seçeneği; kutusu olmayan araç; yazarak cevap. Kapsam dışı kaldı (bulgu 53): çok sorulu açılış (ilk kurulum, boş ad listesi, bekleyen geçerlilik) hâlâ uzun düz yazıdır.
+
 ## Açık kararlar (sahibin sözünü bekleyenler)
 
 25 Kasım'da cevaplananlar (sahibin sözü, aynen: "Hepsi evet"): ortak kart Ç6'daki yerel alma açıklaması kalır; dört güvenlik
