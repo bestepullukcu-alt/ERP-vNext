@@ -52,7 +52,7 @@
 | `crm.visit-evidence-policy.manage` | Kanıt politikası kiracı ayarıdır |
 | `crm.knowledge.manage` | İçerik yazma |
 | `crm.knowledge.path.read`, `crm.knowledge.path.manage`, `crm.knowledge.path.publish` | Lansmanı yapılmamış, ileride geçerli olacak yayımlanmış içeriği açar (MLR inceleyicisi ve yol yazarı rolü; MOD-0162-FU06 K-FU06-19) |
-| `crm.territory.read` | Kampanya okuma uçları `crm.campaign.read` yerine bu yedek anahtarla korunuyor (`CampaignPermissions.cs:22`); temsilciye verilirse kampanyalar doğrudan okunur — temsilci kampanya görmez kapısı (MOD-0155-FU10). Asıl düzeltme MOD-0165-FU-RBAC |
+| `crm.territory.read` | Kampanya okuma uçları `crm.campaign.read` yerine bu yedek anahtarla korunuyor (`CampaignPermissions.cs:22`); temsilciye verilirse kampanyalar doğrudan okunur — temsilci kampanya görmez kapısı (MOD-0155-FU10). Ziyaret sıklık politikası okuma uçları da (`api/crm/visit-frequency-policies`, `/resolve`, `/{policyId}`, `/{policyId}/analysis`) aynı yedekle korunur ve politikanın `CampaignId` / `SegmentId`'sini döndürür; `/resolve` `campaignId` / `segmentId` sorgusu alır (`VisitFrequencyPoliciesController.cs:20-23`, `:43-96`; MOD-0155-FU10 inceleme F-3). Asıl düzeltme MOD-0165-FU-RBAC |
 | `crm.visit-content.preview` | `POST api/crm/visit-content/preview` yanıtı strateji şablonu kimliğini (`StrategyTemplateId`) döndürüyor; temsilci oyun / şablon görmez kapısı (MOD-0155-FU10 K-FU10-8). Anahtar bir gün temsilciye verilecekse önce alan yanıttan çıkarılır |
 | `crm.visit-performance.read-team` | Henüz yok (P-1 ile gelecek); yalnız ekip yöneticisine verilecek |
 
