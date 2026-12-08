@@ -3082,7 +3082,7 @@
     <value>Approuver, rejeter ou recompter</value>
   </data>
   <data name="Help.COUNTVARIANCES.Step2" xml:space="preserve">
-    <value>Cliquez sur « Décider » et choisissez « Approuver », « Rejeter » ou « Recompter » ; rejeter et recompter exigent un motif. La personne qui a compté ou soumis ne peut pas approuver.</value>
+    <value>Cliquez sur « Décider » et choisissez « Approuver », « Rejeter » ou « Recompter » ; rejeter et recompter exigent un motif. La personne qui a compté ou soumis ne peut ni approuver ni rejeter.</value>
   </data>
   <data name="Help.COUNTVARIANCES.Step3Title" xml:space="preserve">
     <value>Réessayer une correction refusée</value>

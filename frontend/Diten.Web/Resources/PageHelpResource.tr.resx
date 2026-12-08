@@ -3082,7 +3082,7 @@
     <value>Onaylayın, reddedin ya da yeniden saydırın</value>
   </data>
   <data name="Help.COUNTVARIANCES.Step2" xml:space="preserve">
-    <value>“Karar Ver”e basın ve “Onayla”, “Reddet” ya da “Yeniden Say”ı seçin; ret ve yeniden sayım gerekçe ister. Sayan ya da gönderen kişi onaylayamaz.</value>
+    <value>“Karar Ver”e basın ve “Onayla”, “Reddet” ya da “Yeniden Say”ı seçin; ret ve yeniden sayım gerekçe ister. Sayan ya da gönderen kişi onaylayamaz ve reddedemez.</value>
   </data>
   <data name="Help.COUNTVARIANCES.Step3Title" xml:space="preserve">
     <value>Reddedilen düzeltmeyi yeniden deneyin</value>

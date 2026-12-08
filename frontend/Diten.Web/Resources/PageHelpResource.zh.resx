@@ -3082,7 +3082,7 @@
     <value>审批、驳回或复盘</value>
   </data>
   <data name="Help.COUNTVARIANCES.Step2" xml:space="preserve">
-    <value>点击“决定”，选择“审批”“驳回”或“复盘”；驳回和复盘需要原因。盘点人或提交人不能审批。</value>
+    <value>点击“决定”，选择“审批”“驳回”或“复盘”；驳回和复盘需要原因。盘点人或提交人不能审批或驳回。</value>
   </data>
   <data name="Help.COUNTVARIANCES.Step3Title" xml:space="preserve">
     <value>重试被拒绝的更正</value>

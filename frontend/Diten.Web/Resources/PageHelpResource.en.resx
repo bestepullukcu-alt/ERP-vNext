@@ -3082,7 +3082,7 @@
     <value>Approve, reject or recount</value>
   </data>
   <data name="Help.COUNTVARIANCES.Step2" xml:space="preserve">
-    <value>Press “Decide” and choose “Approve”, “Reject” or “Recount”; rejecting and recounting need a reason. The person who counted or submitted cannot approve.</value>
+    <value>Press “Decide” and choose “Approve”, “Reject” or “Recount”; rejecting and recounting need a reason. The person who counted or submitted cannot approve or reject.</value>
   </data>
   <data name="Help.COUNTVARIANCES.Step3Title" xml:space="preserve">
     <value>Retry a refused correction</value>
