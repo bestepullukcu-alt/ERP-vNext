@@ -53,6 +53,7 @@
 | `crm.knowledge.manage` | İçerik yazma |
 | `crm.knowledge.path.read`, `crm.knowledge.path.manage`, `crm.knowledge.path.publish` | Lansmanı yapılmamış, ileride geçerli olacak yayımlanmış içeriği açar (MLR inceleyicisi ve yol yazarı rolü; MOD-0162-FU06 K-FU06-19) |
 | `crm.territory.read` | Kampanya okuma uçları `crm.campaign.read` yerine bu yedek anahtarla korunuyor (`CampaignPermissions.cs:22`); temsilciye verilirse kampanyalar doğrudan okunur — temsilci kampanya görmez kapısı (MOD-0155-FU10). Asıl düzeltme MOD-0165-FU-RBAC |
+| `crm.visit-content.preview` | `POST api/crm/visit-content/preview` yanıtı strateji şablonu kimliğini (`StrategyTemplateId`) döndürüyor; temsilci oyun / şablon görmez kapısı (MOD-0155-FU10 K-FU10-8). Anahtar bir gün temsilciye verilecekse önce alan yanıttan çıkarılır |
 | `crm.visit-performance.read-team` | Henüz yok (P-1 ile gelecek); yalnız ekip yöneticisine verilecek |
 
 ## 3. Canlı test kullanıcısı (A20-8)
