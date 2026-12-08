@@ -8,7 +8,7 @@ shell: none
 golden_reference: none
 entity_base: BaseEntity
 status: ready-for-dev
-status_note: "ready-for-dev (2026-12-08) — yalnız künye değişti (status draft → ready-for-dev, approval_status kaldırıldı; S-49: onay satırı künyesi ready-for-dev olan sürüme yazılır). Gövde (§1 ve sonrası) 6d6f10db ile bayt bayt aynı; o sürümün bağımsız incelemesi KOŞULLU (docs/records/reviews/MOD-0021-FU03/2026-12-08-6d6f10db.md, 0 engel, 3 orta, 6 düşük). Kod izni yok — bu sürüm için kısa bağımsız kontrol (CT-APR-02) ve onay satırı (CT-APR-01, HIGH, yazan ≠ onaylayan, onaylayan bestepullukcu-alt) bekler. Hâlâ bağlayan kapılar: DL-6 K-14 saklama yılı (TBD); §26 kabul koşulları ve F-1…F-9 bulguları. Gövdedeki eski taslak cümleleri (§26 registry satırı, kapanış notu) bilerek değiştirilmedi. MOD-0023-FU05 r6d emsali."
+status_note: "ready-for-dev (2026-12-08) — yalnız künye değişti (status draft → ready-for-dev, approval_status kaldırıldı; S-49: onay satırı künyesi ready-for-dev olan sürüme yazılır). Gövde (§1 ve sonrası) 6d6f10db ile aynı, tek fark Teslim dilimleri tablosunun biçimi (2026-12-08, onay aracı dilimleri okusun diye 'kapsadığı bölümler' sütununda yalnız paket başlıkları; eski sütun metni 'ad' sütununda 'kapsam ayrıntısı' olarak aynen duruyor; MOD-0023-FU05 r6c emsali); o sürümün bağımsız incelemesi KOŞULLU (docs/records/reviews/MOD-0021-FU03/2026-12-08-6d6f10db.md, 0 engel, 3 orta, 6 düşük). Kod izni yok — bu sürüm için kısa bağımsız kontrol (CT-APR-02) ve onay satırı (CT-APR-01, HIGH, yazan ≠ onaylayan, onaylayan bestepullukcu-alt) bekler. Hâlâ bağlayan kapılar: DL-6 K-14 saklama yılı (TBD); §26 kabul koşulları ve F-1…F-9 bulguları. Gövdedeki eski taslak cümleleri (§26 registry satırı, kapanış notu) bilerek değiştirilmedi. MOD-0023-FU05 r6d emsali."
 risk: HIGH
 owner: audit-owner
 branch: feature/pss/mod-0021-fu03-central-audit-forwarder-extensions
@@ -20,7 +20,7 @@ parent: MOD-0021
 
 # MOD-0021-FU03 — Central Audit Forwarder Extensions
 
-> **ready-for-dev (künye, 2026-12-08; gövde 6d6f10db ile aynı).** Bu sürüm kod izni vermez: kısa bağımsız kontrol (CT-APR-02)
+> **ready-for-dev (künye, 2026-12-08; gövde 6d6f10db ile aynı, yalnız dilim tablosu biçimi değişti).** Bu sürüm kod izni vermez: kısa bağımsız kontrol (CT-APR-02)
 > ve onay satırı (CT-APR-01) alınmadan hiçbir dilim başlamaz. Sahip kararları (§22) kapandı (2026-12-07 / 2026-12-08; açık
 > kalan tek konu K-14 saklama yılı, DL-6 kapısı; kiracı uzatma sorusu K-14 ekiyle kapandı: kiracı uzatabilir, kısaltamaz).
 > Kimlik: DCP-002 ön kontrolü `verify_module_id.py . --check-id MOD-0021-FU03 --name "Central Audit Forwarder Extensions"
@@ -804,13 +804,13 @@ sıkılaştırır (tanımsız enum reddi). CT-APR-01 gereği onaylayıcı listes
 
 | dilim | ad | kapsadığı bölümler | gerekli kanıt seviyesi | plan yetenek kimliği | plan MVP |
 |---|---|---|---|---|---|
-| DL-0 | karar ve okuma kapısı (kod yok) | §22, K-10 okuma tahmini (ölçüm DL-1 AC-38), §5 dondurma, AC-13, AC-25 | E1 | plan satırı yok | plan satırı yok |
-| DL-1 | çekirdek: MediatR'sız koşucu + ince MediatR bağdaştırıcısı (G-a) — hedef onay + 3 hafta (K-11; tahmin, ölçüm değil) | §3, §8 (arayüz uyumu, iç erişim), §10, §16 G-a, AC-1…AC-5, AC-24, AC-30, AC-38 | E2 | plan satırı yok | plan satırı yok |
-| DL-2 | V2 satır altyapısı (`PendingV2`, `AwaitingCommandV2`, gönderici, birikim) + red kaydı Failed / Denied + olay adı (G-c) | §4, §8, §14, §16 G-c, AC-6…AC-9, AC-22, AC-26, AC-27, AC-32, AC-33, AC-35 (yazma ve kayıtsız katalog olguları) | E4 | plan satırı yok | plan satırı yok |
-| DL-3 | değişen alan adları (G-d) — DL-1 + DL-2'ye dayanır | §4, §8 (çok işlemli komut), §12, §16 G-d, AC-10…AC-12, AC-34 | E4 | plan satırı yok | plan satırı yok |
-| DL-4 | okuma işlemi ve okuma kaydı (G-b) + `AuditLog.Operation.Read` — DL-1 + DL-2'ye dayanır | §16 G-b, §20, AC-14…AC-17, AC-23, AC-29, AC-31, AC-36, AC-37 | E4 | plan satırı yok | plan satırı yok |
-| DL-5 | GUID olmayan kimlik eşleme (G-e) — DL-1'den bağımsız | §16 G-e, AC-18, AC-19 | E2 | plan satırı yok | plan satırı yok |
-| DL-6 | farmakovijilans kategorisi + tanımsız enum reddi + saklama tohumu (G-f) — DL-1'den bağımsız; başlama kapısı: K-14 saklama yılı pakette yazılı | §16 G-f, §20, AC-20, AC-21, AC-23, AC-28 | E4 | plan satırı yok | plan satırı yok |
+| DL-0 | karar ve okuma kapısı (kod yok) (kapsam ayrıntısı: §22, K-10 okuma tahmini (ölçüm DL-1 AC-38), §5 dondurma, AC-13, AC-25) | Sahip Kararları, Repo Scope, Acceptance Criteria | E1 | plan satırı yok | plan satırı yok |
+| DL-1 | çekirdek: MediatR'sız koşucu + ince MediatR bağdaştırıcısı (G-a) — hedef onay + 3 hafta (K-11; tahmin, ölçüm değil) (kapsam ayrıntısı: §3, §8 (arayüz uyumu, iç erişim), §10, §16 G-a, AC-1…AC-5, AC-24, AC-30, AC-38) | Owned Objects, Runtime Constraints, Backend File Convention, G-a — MediatR'sız servis için public yüzey, Acceptance Criteria | E2 | plan satırı yok | plan satırı yok |
+| DL-2 | V2 satır altyapısı (`PendingV2`, `AwaitingCommandV2`, gönderici, birikim) + red kaydı Failed / Denied + olay adı (G-c) (kapsam ayrıntısı: §4, §8, §14, §16 G-c, AC-6…AC-9, AC-22, AC-26, AC-27, AC-32, AC-33, AC-35 (yazma ve kayıtsız katalog olguları)) | Entity Fields, Runtime Constraints, Authorization Convention, G-c — Reddedilen / başarısız komut kaydı (Failed / Denied), Acceptance Criteria | E4 | plan satırı yok | plan satırı yok |
+| DL-3 | değişen alan adları (G-d) — DL-1 + DL-2'ye dayanır (kapsam ayrıntısı: §4, §8 (çok işlemli komut), §12, §16 G-d, AC-10…AC-12, AC-34) | Entity Fields, Runtime Constraints, Validation Rules, G-d — Değişen alan adları, Acceptance Criteria | E4 | plan satırı yok | plan satırı yok |
+| DL-4 | okuma işlemi ve okuma kaydı (G-b) + `AuditLog.Operation.Read` — DL-1 + DL-2'ye dayanır (kapsam ayrıntısı: §16 G-b, §20, AC-14…AC-17, AC-23, AC-29, AC-31, AC-36, AC-37) | G-b — Okuma (Read) işlemi ve teslim modeli, Yerelleştirme, Acceptance Criteria | E4 | plan satırı yok | plan satırı yok |
+| DL-5 | GUID olmayan kimlik eşleme (G-e) — DL-1'den bağımsız (kapsam ayrıntısı: §16 G-e, AC-18, AC-19) | G-e — GUID olmayan nesne kimliği, Acceptance Criteria | E2 | plan satırı yok | plan satırı yok |
+| DL-6 | farmakovijilans kategorisi + tanımsız enum reddi + saklama tohumu (G-f) — DL-1'den bağımsız; başlama kapısı: K-14 saklama yılı pakette yazılı (kapsam ayrıntısı: §16 G-f, §20, AC-20, AC-21, AC-23, AC-28) | G-f — Farmakovijilans kategorisi, Yerelleştirme, Acceptance Criteria | E4 | plan satırı yok | plan satırı yok |
 
 Göreli hedefler (K-11 kararı, 2026-12-08; tahmin, ölçüm değil): DL-1 = onay + 3 hafta; DL-0…DL-6 tamamı = onay + 6 hafta.
 DL-6, K-14 saklama yılı kararına bağlıdır; yıl gelmeden 6 hafta hedefi DL-6 için geçerli değildir.
