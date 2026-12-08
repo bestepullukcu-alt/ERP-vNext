@@ -55,12 +55,14 @@ kabulü yalnız kişinin takım sohbetindeki kendi sözüdür; kule onay taşım
    `<MOD-nnnn> sohbetini kule açıyor · isteyen <kod>`; bu kule sohbetinin açılış girdisi yazanı sahip gösteriyorsa
    sonuna ` (sahip)`. Çağrı hata verirse ardından: `<MOD-nnnn> sohbeti açılamadı · <neden>`. Koşul tutmadığı için
    hiç denenmediyse girdi yazılmaz.
-6. **Kişiye.** En çok dört satır: hangi takımın sohbeti açıldı (modülün adı, sohbetin adı; araç sohbete bağlantı
-   verdiriyorsa o da); "Oraya geçin: kim olduğunuzu yeniden sormaz, işe başlamıştır; soruları orada gelir.
-   Değişiklikleri yalnız bu bilgisayarda, takımın kendi dalında kaydeder; GitHub'a hiçbir şey gitmez."; brifin
-   önerdiği seviye kulenin modelinden yüksekse: "Brif <seviye> öneriyor, sohbet <kulenin modeli> ile açıldı: isterseniz
-   o sohbetin model menüsünden değiştirin."; sohbeti başlamamış başka takım varsa "Sıradaki <modülün adı> için buraya
-   'sıradakini aç' yazmanız yeter."
+6. **Kişiye.** Tablosuz, en çok beş satır, bu sırayla (düzen: `owner-question.md` 8):
+   - Baş satır, kalın: "**<modülün adı> (<numara>) takımının sohbeti açıldı · sizden 1 iş**".
+   - "Sizden istenen: o sohbete geçin (<sohbetin adı; araç bağlantı verdiriyorsa bağlantısıyla>); soruları orada gelir."
+   - "Bilgi: sohbet kim olduğunuzu yeniden sormaz, işe başlamıştır. Değişiklikleri yalnız bu bilgisayarda, takımın kendi
+     dalında kaydeder; GitHub'a hiçbir şey gitmez."
+   - Yalnız brifin önerdiği seviye kulenin modelinden yüksekse: "Model: brif <seviye> öneriyor, sohbet <kulenin modeli> ile
+     açıldı; isterseniz o sohbetin model menüsünden değiştirin."
+   - Yalnız sohbeti başlamamış başka takım varsa: "Sıradaki: <modülün adı> için buraya 'sıradakini aç' yazmanız yeter."
 7. **Açılamazsa.** Araç yoksa, izin verilmezse ya da hata verirse bir daha denenmez. Kişiye tek cümle ve komut satırı:
    "Sohbeti açamadım (<neden>). Bu klasörde yeni sohbet açıp şunu yazın: `/ees-at <modül> <iş türü>`."
 8. **Sınır.** Oturum araçları yalnız bu iş için kullanılır. Kule açtığı sohbete mesaj göndermez, sorusunu cevaplamaz,

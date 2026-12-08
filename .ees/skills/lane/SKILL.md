@@ -36,8 +36,8 @@ Kurallar çekirdek kart ve takım kartıdır (`.ees/cards/lane.md`, L…). Araç
 ## İş türüne göre fark
 - **sıfırdan:** paket aşamasıyla başlar.
 - **ek:** önce karşılaştırma tablosu (aşağıda); sonra eski pakete kısa ek paket (MP39). Brifin `kimlik` girdisi kapsamı
-  yazıyorsa kapsam ayrı durak olmaz: yazar, tablo çıkınca soru aşamasına o kapsamla başlar; tablo ve kapsam sorusu ("Kapsam brifteki
-  gibi mi kalsın: <kapsam>?") yazarın sorularıyla aynı mesajda, en başta gider (soru şablonu madde 2). Kişinin kapsam sözü
+  yazıyorsa kapsam ayrı durak olmaz: yazar, tablo çıkınca soru aşamasına o kapsamla başlar; tablonun özeti ve sade sözle kapsam
+  sorusu yazarın sorularıyla aynı mesajda, en başta gider (biçimi ve örneği: soru şablonu madde 9). Kişinin kapsam sözü
   gelmeden yazım başlamaz; kapsamı değiştirirse yazara bir kez yeniden sorulur. Paket onayı ayrıca ve açıkça istenir.
 - **yarım:** karşılaştırma tablosu + açık dal ve bekleyen onay taraması (`git branch -a` içinde modülü anan dallar;
   kayıtta cevapsız `onay bekliyor`); sonra eksik dilimler; dokunulan eski paket ek paket olur.
@@ -106,5 +106,5 @@ değişince yazılır. Her girdiden önce bak: kendi açılış girdinden sonra 
 Örnekler `.ees/templates/lane-record.md`'de.
 
 ## Sohbette yazım
-İlk cümle sonuç; kişi "ayrıntı" demedikçe en çok 12 satır; sade söz (`ct-summary.md` sözlüğü); dal, yol ve kimlik yalnız gerekince. Soru `owner-question.md` biçiminde, onay ve
-kabul soruları tek başına.
+İlk cümle sonuç; kişi "ayrıntı" demedikçe ≤12 satır; sade söz (`ct-summary.md` sözlüğü); dal, yol ve kimlik yalnız gerekince. Mesaj ve soru `owner-question.md` biçiminde, onay ve
+kabul sorusu tek başına.
