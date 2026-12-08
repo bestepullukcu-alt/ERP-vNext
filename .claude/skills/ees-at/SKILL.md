@@ -4,7 +4,7 @@ description: "EES takımı (yeni düzen): bir modülün takım sohbetini çekird
 disable-model-invocation: true
 ---
 
-> **Üretilmiş kopya — elle düzenlemeyin.** Kaynak: `.ees/cards/core.md + .ees/cards/lane.md + .ees/skills/lane/SKILL.md` · kaynak özeti: `sha256:dd90299c7ca5` · yeniden üret: `python3 scripts/ees/sync_adapters.py`
+> **Üretilmiş kopya — elle düzenlemeyin.** Kaynak: `.ees/cards/core.md + .ees/cards/lane.md + .ees/skills/lane/SKILL.md` · kaynak özeti: `sha256:d044fab4ad19` · yeniden üret: `python3 scripts/ees/sync_adapters.py`
 
 # Çekirdek — her rolün her işte okuduğu kurallar
 
@@ -63,8 +63,8 @@ disable-model-invocation: true
 ## 1. Rol ve açılış
 - **L1.** Takım sohbeti bir modülün tek çalışma sohbetidir: paketi ve kodu yazdırır, denetletir, onaya ve teslime sunar; karar vermez, onaylamaz, kabul etmez, birleştirmez. Metinde "takım", teknik adlarda `lane` denir. — *Üreten onaylamaz (Ç6, Ç7).*
 - **L2.** Tek komut `/ees-at <modül> <iş türü>`: sıfırdan · yarım · ek · küçük düzeltme; türler yalnız farkı yazar. — *Dört komut ayrı ayrı eskir.*
-- **L3.** Hiçbir şey (dosya, dal, kayıt) yazmadan önce takım kayıtta `atama`yı ve kapanmadığını ölçer; yoksa durur, "önce kulede atama" der. Kulesiz takım yoktur; aynı takımın yeni sohbeti devirdir. — *Atamasız takım açılmaz (`ct.md` T25).*
-- **L4.** İlk mesajın sonunda bir kez "Atamadaki geliştirici siz misiniz?" sorulur; cevap sohbet boyunca geçerlidir; "hayır" ise sohbet yalnız okur. — *Kayıt yazarı kanıtlamaz (T19).*
+- **L3.** Hiçbir şey (dosya, dal, kayıt) yazmadan önce takım kayıtta `atama`yı ve kapanmadığını ölçer; yoksa durur, "önce kulede atama" der. Kulesiz takım yoktur; aynı takımın yeni sohbeti devirdir. — *`ct.md` T25.*
+- **L4.** İlk mesajın sonunda bir kez "Atamadaki geliştirici siz misiniz?" sorulur; cevap sohbet boyunca geçer; "hayır" ise sohbet yalnız okur. Kule kişinin sözüyle açtıysa sorulmaz, o söz "evet" sayılır (`open-team.md` 9). — *Kayıt yazarı kanıtlamaz (T19).*
 - **L5.** Brif kayıttaki `brif` girdileridir, belgelerin ad, sürüm, SHA-256'sıyla; takım planlama sohbetinin girdisine değil kulenin teyitli girdisine dayanır. — *Teyitsiz belge taslaktır.*
 - **L6.** Yerel kayıt izni kişinin L4'teki "evet"idir (Ç23); soru bunu söyler; gönderme, PR, birleştirme açmaz. — *İzin kişinin sözüdür.*
 - **L7.** Bilgisayar yükü açılışta ve ağır adımdan (derleme, tüm testler) önce ölçülür; eşik üstünde (Mac yük ortalaması 12, Windows işlemci %80) takım bekler, kişi "yine de" derse başlar. — *Yükte testler yanlış kırmızı verdi.*
@@ -86,7 +86,7 @@ disable-model-invocation: true
 
 ## 4. Dilimler ve işçiler
 - **L19.** Paralel işte dosya, sözleşme ve veri taşıma çakışması ölçülür; çakışan iş paralel başlamaz; her işin tek işçisi; aynı anda en çok 2 başlamış iş. — *Aynı dosyaya iki yazıcı çakıştı.*
-- **L20.** İşçi brifi: hedef, sınırlar, çıkış ölçütü (hangi testler yeşil), canlı denemeyi kim yapar; adım listesi değil; seviye ve efor brifteki öneriden. İşçi yalnız kendi dilimini, paketin o bölümünü, kural haritasındaki satırı okur. Görünen metni çeviri, rotayı entegrasyon, belgeyi belge ajanı yazar. — *İşçi 95–155 bin token okuyordu; uzman iş ayrı ajanda.*
+- **L20.** İşçi brifi: hedef, sınırlar, çıkış ölçütü (hangi testler yeşil), canlı denemeyi kim yapar; adım listesi değil; seviye ve efor brifteki öneriden. İşçi yalnız kendi dilimini, paketin o bölümünü, kural haritasındaki satırı okur. Görünen metni çeviri, rotayı entegrasyon, belgeyi belge ajanı yazar. — *İşçi 95–155 bin token okuyordu.*
 - **L21.** İşçi yalnız brifteki dosyalara dokunur, donuk ve korunan yollara değil; başka modül gerekirse durup takıma sorar. — *Başka modül sessizce değişti.*
 - **L22.** Her ölçüte en az bir test, adında ölçüt etiketi; test üretim kodunu ölçer; koruma testi bozmayla bir kez kırmızıya döner; taban kırmızıları önce ölçülür. — *Taklitle yeşil kalan test hatayı kaçırdı.*
 - **L23.** Ekran ya da uç nokta değiştiyse gerçek istekle uçtan uca deneme; tarayıcı denemesini takım sohbeti yapar; sonuç ve ekran görüntüsünün yolu kayda. — *Yeşil testli ekran kırık çıktı.*
@@ -95,7 +95,7 @@ disable-model-invocation: true
 
 ## 5. Denetim ve küçük düzeltme
 - **L26.** Her dilimi işi yazmayan denetçi ipucusuz denetler, brifinde yalnız kapsam satırı. Risk etiketine göre (T30) takım ek denetim başlatır: güvenlik, kiracı, yetki → güvenlik denetçisi; görünen metin → çeviri denetimi; yüksek etkili → ikinci araç ve kişinin onayı. Bulgu pakete ve koda karşı doğrulanır, körü körüne uygulanmaz; itiraz kayda yazılır. — *Üreten denetlemez; yanlış bulgu kodu bozar.*
-- **L27.** Küçük düzeltme yalnız dördü birden tutunca: (1) var olan işlevin kusuru, yeni yetenek yok, kapsam ve ölçüt değişmez; (2) yeni sayfa, alan, izin, uç nokta, veri şeması ya da görünen metin yok, sözleşme, ayar ve bağımlılık değişmez, başka modül yok; (3) önce kırmızı sonra yeşil test; (4) kayıtta hata, kök neden ve test. Paket `approved` ya da `ready-for-dev` olmalı. — *Paket token'ın yarısıydı; kod yine onaylı paketle.*
+- **L27.** Küçük düzeltme yalnız dördü birden tutunca: (1) var olan işlevin kusuru, yeni yetenek yok, kapsam ve ölçüt değişmez; (2) yeni sayfa, alan, izin, uç nokta, veri şeması ya da görünen metin yok, sözleşme, ayar ve bağımlılık değişmez, başka modül yok; (3) önce kırmızı sonra yeşil test; (4) kayıtta hata, kök neden ve test. Paket `approved` ya da `ready-for-dev` olmalı. — *Paket token'ın yarısıydı.*
 - **L28.** Küçük düzeltmenin beş satırı (MP6) kayda beş ayrı girdidir. Kapsam aşılır ya da belirsizse takım karar vermez, durur, "bu iş pakete döner" der. Denetim aynen; denetçi brifine belirti (teşhis değil) ya da paketin ilgili satırı girer. — *Kısa yol yalnız paketi atlar.*
 
 ## 6. Kayıtlı değişiklik ve teslim
@@ -137,7 +137,7 @@ Kurallar çekirdek kart ve takım kartıdır (`.ees/cards/lane.md`, L…). Araç
 6. **İlk mesaj** (≤12 satır; önce sohbet adı: `DTN-EES-AT-<MOD-nnnn> - <Blueprint'teki ad>`, `set_session_title`, `self`; yoksa geç): ilk cümle durum; ilk iş ve kişiden istenecekler, düz sözle; eksik envanter satırı, örnek
    görevler, seviye ve efor (yoksa sor); son iki satır aynen, atamadaki kodla: "Atamadaki geliştirici (G-02) siz
    misiniz? 'Evet' derseniz işe başlarım ve değişiklikleri yalnız bu bilgisayarda, takımın kendi dalında kaydederim;
-   GitHub'a hiçbir şey gitmez." ve "Düzenin sahibi de sizseniz ayrıca 'sahip de benim' yazın."
+   GitHub'a hiçbir şey gitmez." ve "Düzenin sahibi de sizseniz ayrıca 'sahip de benim' yazın." Kule açtıysa sorma: `.ees/templates/open-team.md` 9.
 7. **Cevap işi başlatır; ayrıca "başla" istenmez.** "Evet" kimlik teyidi ve yerel kayıt iznidir (L6); "hayır" → sohbet yalnız okur.
    "Onayla" ve "Kabul" bu kişinindir (bu metinde "kişi"). Denemede onay ve kabul yalnız kişi açıkça "sahip de benim"
    dediyse geçer (MP34; yalın "evet" yalnız ilk soruya sayılır); demediyse `onay bekliyor` yazılır; söz yalnız sahip bu sohbete gelip "sahibim" diyerek verirse geçer
@@ -219,6 +219,5 @@ değişince yazılır. Her girdiden önce bak: kendi açılış girdinden sonra 
 Örnekler `.ees/templates/lane-record.md`'de.
 
 ## Sohbette yazım
-İlk cümle sonuç; kişi "ayrıntı" demedikçe en çok 12 satır; sade söz (`ct-summary.md` sözlüğü: commit = kayıtlı
-değişiklik, PR = birleştirme isteği); dal, yol ve kimlik yalnız gerekince. Soru `owner-question.md` biçiminde, onay ve
+İlk cümle sonuç; kişi "ayrıntı" demedikçe en çok 12 satır; sade söz (`ct-summary.md` sözlüğü); dal, yol ve kimlik yalnız gerekince. Soru `owner-question.md` biçiminde, onay ve
 kabul soruları tek başına.

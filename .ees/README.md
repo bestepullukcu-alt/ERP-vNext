@@ -50,7 +50,7 @@ Bayt sayıları bu yazıda `wc -c` ile ölçüldü; sınırın 100 bayt yakını
 | `templates/lane-slices.md` | Dilim döngüsünün dokuz adımı | kural turu (3 Aralık): takım komutundan sözcüğü değişmeden taşındı; bir dilimle denenmedi; 3.860 / 4.500 bayt |
 | `templates/handover.md` | Teslim listesi ve zip: dışarı gidecek dosyaların tek çağrılık komutu ve çıktılarının anlamı | kural turu (3 Aralık): planlama komutundan taşındı, komut bloğu bayt bayt aynı (`cmp`); yeni yerinden okunarak denenmedi; 1.909 / 2.000 bayt |
 | `templates/wake.md` | Kuleyi uyandırma notu: planlama sohbeti "geçerli"den sonra kuleye tek satırlık haber gönderir; not onay değildir | 7 Aralık'ta yazıldı; iki rol ajanıyla denendi; gerçek iki sohbet arasında denenmedi |
-| `templates/open-team.md` | Takım sohbetini kulenin açması: kişi "açılsın" dedikten sonra kule ilk takımın sohbetini kendisi açar, her sözde bir tane; açmak onay ya da kod izni değildir | 7 Aralık'ta yazıldı (altıncı düzeltme); iki kule ve bir takım rol ajanıyla denendi; aracın sohbet açması gerçekte bir kez ölçüldü; gerçek kule ile denenmedi |
+| `templates/open-team.md` | Takım sohbetini kulenin açması: kişi "açılsın" dedikten sonra kule ilk takımın sohbetini kendisi açar, her sözde bir tane; açmak onay ya da kod izni değildir | 7 Aralık'ta yazıldı (altıncı düzeltme); iki kule ve bir takım rol ajanıyla denendi; aracın sohbet açması gerçekte bir kez ölçüldü; gerçek kule ile denenmedi 8 Aralık: yedinci düzeltme (takımda kimlik bir kez; kule yüke ve çalışan sohbet sayısına bakar); iki kör rol ajanı, yedi ve üç aşama. |
 | `templates/module-close.md` | Modül kapanışı: altı belge, bağlantı tablosu, adımlar, rapor | B (başlık 12); modül turu adımı: C; 3.969 / 4.000 bayt, sınırda |
 | `adapters.json` | Dağıtım listesi ve boyut sınırları (kopyalama aracı okur) | 20 kayıt: eski düzen 7, yeni düzen 13 (kule, planlama ve takım komutu, araştırma, canlı deneme, sekiz ajan); 34 kopya (eski 13, yeni 21); `--check` → `OK 34 adapter(s)` |
 | `scripts/ees/sync_adapters.py` | Kopyaları üretir ve denetler (eski ve yeni düzen birlikte) | yürürlükte; bu yeniden kurulumda `scripts/ees/` altına taşındı ve güncellendi |
@@ -187,7 +187,7 @@ eksikse yanına not iliştirir, giden evrakı listesiyle zarfa koyar; imzayı at
 | Kayıt klasörü (depo dışı): `lanes/plan.md` | Planlama sohbetinin tek kaydı: iş, soru, cevap, gelen paket, kayda geçen belgenin SHA-256'sı, geçerlilik | planlama sohbeti, kule | kayıt masasının defteri |
 | `.ees/templates/handover.md` | Teslim listesi ve zip komutu (3 Aralık'ta planlama komutundan taşındı); çalıştırmadan hemen önce okunur; en çok 2.000 bayt | planlama sohbeti, takım | zarfın üstündeki döküm kuralı |
 | `.ees/templates/wake.md` | Kuleyi uyandırma notu: ne zaman, kime, nasıl, ne yazılır; sınırı (başka sohbete yazılmaz, yazışma okunmaz) | planlama sohbeti | kapıyı çalmak; içeri girip karar vermek değil |
-| `.ees/templates/open-team.md` | Takım sohbetini kulenin açması: ne zaman, hangisi, üç koşul, aracın alanları ve iki sabit metin, kayıt girdisi, kişiye söylenen, açılamazsa, sınır | kule | kapıyı açıp anahtarı sahibine bırakmak; içeri girip onun yerine konuşmak değil |
+| `.ees/templates/open-team.md` | Takım sohbetini kulenin açması: ne zaman, hangisi, beş koşul (yük ve çalışan sohbet sayısı dahil), aracın alanları ve iki sabit metin, kayıt girdisi, kişiye söylenen, açılamazsa, sınır, takım sohbetinde kimlik sorusunun sorulmadığı durum | kule | kapıyı açıp anahtarı sahibine bırakmak; içeri girip onun yerine konuşmak değil |
 | Teslim klasörü (depo dışı; yerini kişi söyler) | Giden dosyaların kopyası, teslim listesi (`handover-list-<tarih>.tsv`) ve zip (`handover-<tarih>.zip`) | taşıyan kişi | giden evrak zarfı |
 
 **Bir belge nasıl girer** (örnek: bir iş süreci belgesi)
@@ -1152,6 +1152,37 @@ seçenekte birleşiyor. Eksiğin "ilk rapora" yazılacağı yer rapor şablonund
 nasıl anılacağı yazılı değil. Modül adları kayıtta İngilizce; raporda Türkçe tarif kuralı yok. Gelen kutusu komutunda `--paths`
 seçeneğinin yeri yanlış yazılı. `ct.md`'nin ilk girdilerinin sırası şablondakiyle tutmuyor. Kulenin açtığı sohbette kişi henüz cevap
 vermediyse yeni bir kule sohbeti o takımı yine "sohbeti başlamadı" diye gösterir ve sorar (açmayı üçüncü koşul durdurur).
+
+**Yedinci düzeltme (8 Aralık): kimlik bir kez sorulur; kule yüke ve çalışan sohbet sayısına bakar.** İlk gerçek denemede kule
+takım sohbetini 10:42'de kendisi açtı; takım sohbeti, sahibin bir dakika önce kulede verdiği cevabı yeniden sordu. Sahibin sözü:
+"kuleye sahip benim demedim mi, neden takım sohbeti soruyor" ve "kaldır … kaç tane birden takım sohbeti açacak, PC'nin durumuna mı
+bakacak, bunlar önemli." Bedeli kendisine söylendi: kulenin kaydı başlatma için onun sözü yerine geçer, onay için geçmez.
+
+| Konu | Yer | Önce | Sonra |
+|---|---|---|---|
+| Takımda kimlik sorusu | takım kartı L4; takım komutu "Açılış" 6; `open-team.md` madde 9 | her takım sohbeti "siz misiniz" diye sorar | kule kişinin sözüyle son 10 dakikada açtıysa sorulmaz; ölçü nottaki söz değil kule kaydındaki `sohbetini kule açıyor · isteyen <kod>` girdisidir; elle açılan sohbet sormayı sürdürür |
+| Onayda sahiplik | `open-team.md` madde 9; `lane-forms.md` §4, §5 | açılışta "sahip de benim" | kule açtıysa onay ve kabul mesajının 1. seçeneği "Sahibim, onaylıyorum" / "Sahibim, kabul ediyorum"; kulenin girdisi onay için yetmez |
+| Kayıt girdisinin zamanı | `open-team.md` madde 4, 5 | `start_session`'dan sonra, "kişinin cevabı bekleniyor" | çağrıdan hemen önce, `… sohbetini kule açıyor · isteyen <kod>` (sahipse sonunda ` (sahip)`); çağrı hata verirse `açılamadı` |
+| Yük | `open-team.md` madde 3 | kule ölçmez, yalnız takım ölçer | kule açmadan hemen önce ölçer; eşik üstünde açmaz, sayıyı ve yolu söyler |
+| Sayı | `open-team.md` madde 3 | sınır yok | aynı anda çalışan en çok 2 takım sohbeti (adı `DTN-EES-AT-` ile başlayan, `state` `working`); üçüncü açılmaz |
+| "Yine de aç" | `open-team.md` madde 3 | — | yalnız yük ve sayı için, yalnız o tek sohbet; öteki üç koşul sözle aşılmaz |
+| Açılan sohbetin haberi | `open-team.md` madde 8 | en çok "Takım sohbeti sizi bekliyor." | bekliyorsa o cümle; başka bir şey bildiriyorsa (yük, engel) haberin ilk cümlesi aynen; kule sözcük önermez |
+| Model | `open-team.md` madde 6 | kule söyler | kişiye giden mesajda kendi satırı |
+
+Sayı ve yük sınırı sahibin 29 Ekim sınırıdır (aynı anda en çok 2; Mac yük ortalaması 12, Windows işlemci %80). 10 dakika yönetim
+sohbetinin seçimidir. Değişmeyenler: T8, T22 (hattı yalnız insan açar), T11 (kule onay taşımaz), MP34; kule komutu değişmedi
+(14.000/14.000). Boyutlar: takım kartı 9.999/10.000 (L3, L20 ve L27'nin "neden"i kısaltıldı, L4'te "geçerlidir" → "geçer"), takım
+komutu 11.995/12.000 ("Sohbette yazım"daki iki sözlük örneği çıkarıldı; sözlük `ct-summary.md`'dedir), formlar 7.989/8.000.
+
+**Nasıl denendi.** 8 Aralık'ta iki kör rol ajanı (Opus 5.5, yüksek efor), gerçek kaydın o günkü kopyasında. Kule, yedi aşama:
+açılış ve kimlik sorusu; rapor ve "Sohbet" kutusu; beş koşul ve açılış (girdi çağrıdan önce yazıldı); açılan sohbetin yük haberi
+(tek cümle, aynen); yük 14 iken "sıradakini aç" (açmadı, girdi yazmadı); "yine de aç" (yalnız o sohbeti açtı); iki sohbet çalışırken
+üçüncü (açmadı). Takım, üç aşama: kimlik sormadan başlama ve açılış girdisi; onay mesajı (1. seçenek "Sahibim, onaylıyorum"); onay
+sonrası girdiler. Provanın gösterdiği dört ifade boşluğu düzeltildi: çalışmıyor sayılan durumların adı, "yine de aç" yolunun kişiye
+söylenmesi, açılış girdisinin biçimi, "tek cümle" ile iki cümlelik kalıbın çelişkisi.
+
+**Denenmeyen.** Gerçek kulenin yeni metinle açması (ilk gerçek deneme yine sahibinkidir); Windows'ta yük ölçümü; başkasına atanmış
+takım; 10 dakikadan eski girdi; `(sahip)` taşımayan girdiyle onay.
 
 ## Açık kararlar (sahibin sözünü bekleyenler)
 

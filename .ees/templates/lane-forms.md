@@ -42,7 +42,7 @@ Ad ve sır taramasını takım kayıttan önce koşar (planlama komutundaki iki 
 ```
 Örnek 3. satır: `Kanıt: dotnet test …MdmService.Tests → 48/48; GET /api/v1/legal-entities kiracı A 200, kiracı B 404`
 
-## 4. Paket onay mesajı (açılışta kimliği sorulan kişiye)
+## 4. Paket onay mesajı (takımı yürüten kişiye)
 ```text
 Paket: <ID> — <ad> @ <kayıt kimliği>
 Özet değerleri: onaya bağlı kısım <değer> · süreç kısmı <değer>
@@ -54,10 +54,10 @@ Paket onaylansın mı?
 2 İkinci araca baktır — onay yok; ikinci aracın metni hazırlanır
 3 Geri gönder — onay yok; yazar bir kez düzeltir
 ```
-Denemede "Onayla" yalnız bu kişi açılışta sahip olduğunu söylediyse geçer (MP34); değilse takım `onay bekliyor` yazar ve söz yalnız sahip bu sohbete gelip "sahibim" diyerek verirse geçer; kule onay taşımaz (`ct.md` T11).
+Denemede "Onayla" yalnız bu kişi bu sohbette sahip olduğunu söylediyse geçer (MP34; kule açtıysa `open-team.md` 9); değilse takım `onay bekliyor` yazar, sözü yalnız sahip bu sohbete gelip "sahibim" diyerek verir; kule onay taşımaz (`ct.md` T11).
 Örnek: `Paket: MOD-0220-FU01 — Legal Entity vergi bilgisi @ a1b2c3d · 0 engel, 2 not · riskli değil · açık soru 0`
 
-## 5. Dilim kabul mesajı (açılışta kimliği sorulan kişiye)
+## 5. Dilim kabul mesajı (takımı yürüten kişiye)
 ```text
 DL-<n> "<kısa ad>" teslime hazır · <dilim dalı> @ <kayıt kimliği>
 Testler (birleşik): <komut> → <sonuç> [· taban kırmızısı <n>: <test adları>; yeni hata 0] · ölçütler: <AC-n listesi> her biri bir teste bağlı

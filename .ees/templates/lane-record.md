@@ -6,6 +6,7 @@ Kim kullanır: takım sohbeti. Biçim ve kurallar takım komutundadır ("Kayıt 
 
 - `takım: · cevap · 2026-11-26 09:05 · "evet, sahip de benim" · G-02'nin sözüyle`
 - `takım: · durum · 2026-11-26 09:05 · sohbet açıldı, G-02 yazıyor (sahip: evet), ek iş, ilk iş karşılaştırma tablosu`
+- `takım: · durum · 2026-11-26 09:05 · sohbet açıldı (kule açtı, isteyen G-02), ek iş, ilk iş karşılaştırma tablosu` (kule açtıysa `cevap` yok)
 - `takım: · soru · 2026-11-26 10:10 · paket yazarının 5 sorusu soruldu`
 - `takım: · cevap · 2026-11-26 10:14 · S4: B (teknik ek) · G-02'nin sözüyle`
 - `takım: · soru · 2026-11-26 09:40 · kime: G-03 · Legal Entity silinince bağlı örgüt birimine ne olur?`

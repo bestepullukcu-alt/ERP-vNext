@@ -105,7 +105,8 @@ satırı birlikte en çok altı satırdır; tablo, bilgi satırları, takım lis
   - Sohbet (`.ees/templates/open-team.md`), türü Karar. Yazan kişiye atanmış, sohbeti başlamamış takım varsa (kaydında
     takımın kendi girdisi yok) "Sohbet" başlıklı tek soru sorulur, önerisiz; yalnız önce yapılması gereken takımı (o şablonun 2. maddesi) sorar
     ("Onay motoru eki (MOD-0023) takımının sohbeti başlamadı: şimdi açayım mı?"). Seçenekler: [Evet, aç], açıklaması: kule
-    o takımın sohbetini bu klasörde açar, sohbet önce kim yazdığınızı sorar; [Şimdi değil], açıklaması: takım bekler,
+    o takımın sohbetini bu klasörde açar; sohbet kim olduğunuzu yeniden sormaz, işe başlar ve değişiklikleri yalnız bu
+    bilgisayarda, takımın kendi dalında kaydeder; [Şimdi değil], açıklaması: takım bekler,
     sonra buraya "sıradakini aç" yazmanız yeter. Öbür başlamamış takımlar soruya girmez, tabloda görünür. Atama
     cevabıyla aynı turda kurulan takımlar için bu soru sorulmaz: kule ilkinin sohbetini hemen açar.
   - Kutunun çizimi: aracın kendi soru kutusu (Claude Code'da `AskUserQuestion`), rapordan hemen sonra, aynı turda; seçenek
