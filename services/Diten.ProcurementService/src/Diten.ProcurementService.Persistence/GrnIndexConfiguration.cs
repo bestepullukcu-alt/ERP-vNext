@@ -50,5 +50,52 @@ public static class GrnIndexConfiguration
     {
         var goodsReceipts = database.GetCollection<GoodsReceipt>(GrnCollectionName);
         await goodsReceipts.Indexes.CreateManyAsync(BuildGrn(), ct);
+
+        // MOD-0142 DL-6 §8 (e): the receipt guard — one document per tenant + company + purchase order.
+        await database.GetCollection<GrnPoReceiptGuard>(ReceiptGuardCollectionName).Indexes.CreateManyAsync(BuildReceiptGuard(), ct);
     }
+
+    // ── MOD-0142 DL-6 (sipariş bağı; §8 (e), X-1) ────────────────────────────────────────────────────────────────────
+
+    /// <summary>The GRN's own receipt guard collection (§5: <c>grn_po_receipt_guards</c>); no order data is kept here.</summary>
+    public const string ReceiptGuardCollectionName = "grn_po_receipt_guards";
+
+    public const string ReceiptGuardUniqueIndexName = "ux_tenant_le_poid";
+
+    public static IReadOnlyList<CreateIndexModel<GrnPoReceiptGuard>> BuildReceiptGuard()
+    {
+        var b = Builders<GrnPoReceiptGuard>.IndexKeys;
+        return new List<CreateIndexModel<GrnPoReceiptGuard>>
+        {
+            // Tenant-first, unique: a second concurrent FIRST receipt of the same order is refused (duplicate key → 409).
+            new(
+                b.Ascending(x => x.TenantId).Ascending(x => x.LegalEntityId).Ascending(x => x.PoId),
+                new CreateIndexOptions { Name = ReceiptGuardUniqueIndexName, Unique = true })
+        };
+    }
+}
+
+/// <summary>
+/// MOD-0142 DL-6 §8 (e) — the receipt guard of one purchase order: only a <see cref="Version"/> that every receipt against the
+/// order writes, version-conditional, in the transaction of its Draft. It carries no quantity (no shadow stock) and is read
+/// by the GRN repository only. The id is the scope itself (tenant | company | poId), so two guards of one order cannot exist.
+/// </summary>
+public sealed class GrnPoReceiptGuard
+{
+    [MongoDB.Bson.Serialization.Attributes.BsonId]
+    public string Id { get; set; } = string.Empty;
+
+    [MongoDB.Bson.Serialization.Attributes.BsonRepresentation(MongoDB.Bson.BsonType.String)]
+    public Guid TenantId { get; set; }
+
+    [MongoDB.Bson.Serialization.Attributes.BsonRepresentation(MongoDB.Bson.BsonType.String)]
+    public Guid LegalEntityId { get; set; }
+
+    public string PoId { get; set; } = string.Empty;
+
+    public int Version { get; set; }
+
+    public DateTimeOffset UpdatedAt { get; set; }
+
+    public static string IdOf(Guid tenantId, Guid legalEntityId, string poId) => $"{tenantId:D}|{legalEntityId:D}|{poId}";
 }
