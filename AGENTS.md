@@ -80,7 +80,7 @@ Klasör ağacı ve tarihsel notlar: `.antigravity/AGENTS-REFERENCE.md` §2.
 | SupplyChain Service | 5066 | `services/Diten.SupplyChainService/src/Diten.SupplyChainService.Api` |
 | Inventory Service | 5067 | `services/Diten.InventoryService/src/Diten.InventoryService.Api` |
 | Planning Service | 5068 | `services/Diten.PlanningService/src/Diten.PlanningService.Api` |
-| SafetyStock Service (geçici — MOD-0191) | 5069 | `services/Diten.SafetyStockService/src/Diten.SafetyStockService.Api` |
+| SafetyStock Service (geçici) | 5069 | `services/Diten.SafetyStockService/src/Diten.SafetyStockService.Api` |
 | Manufacturing Service | 5070 | `services/Diten.ManufacturingService/src/Diten.ManufacturingService.Api` |
 | FinanceTreasury Service (planlı — kod yok) | 5071 | `services/Diten.FinanceTreasuryService/src/Diten.FinanceTreasuryService.Api` |
 | MongoDB | 27017 | yerel çalışmalı |
