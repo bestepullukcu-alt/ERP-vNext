@@ -86,17 +86,24 @@ public sealed class WarehouseL10nAndHelpTests(WebApplicationFactory<Program> fac
     [Fact]
     public void DL3_the_scan_session_refusal_maps_to_its_key_in_all_seven_languages_of_putaway_and_pick()
     {
-        Assert.Equal(["BARCODE_SESSION_REQUIRED"], WarehouseErrorMessages.ScanSessionCodes);
+        Assert.Equal(["BARCODE_SESSION_CONSUMED", "BARCODE_SESSION_INVALID", "BARCODE_SESSION_REQUIRED"], WarehouseErrorMessages.ScanSessionCodes.Order());
         Assert.All(WarehouseErrorMessages.ScanSessionCodes, c => Assert.DoesNotContain(c, WarehouseErrorMessages.Codes));
-        Assert.Equal("Warehouse.Error.BARCODE_SESSION_REQUIRED", WarehouseErrorMessages.KeyFor("BARCODE_SESSION_REQUIRED", 422));   // putaway
-        Assert.Equal("Warehouse.Error.BARCODE_SESSION_REQUIRED", WarehouseErrorMessages.KeyForS2("BARCODE_SESSION_REQUIRED", 422)); // pick
-        Assert.Equal(WarehouseErrorMessages.Invalid, WarehouseErrorMessages.KeyFor("BARCODE_SESSION_CONSUMED", 422));             // no Web text yet
+        foreach (var code in new[] { "BARCODE_SESSION_REQUIRED", "BARCODE_SESSION_CONSUMED", "BARCODE_SESSION_INVALID" }) // CCC-96: none falls to the generic text
+        {
+            Assert.Equal("Warehouse.Error." + code, WarehouseErrorMessages.KeyFor(code, 422));   // putaway
+            Assert.Equal("Warehouse.Error." + code, WarehouseErrorMessages.KeyForS2(code, 422)); // pick
+        }
         foreach (var (folder, marker) in new[] { ("PutawayTasks", "PutawayTasksIndex"), ("PickTasks", "PickTasksIndex") })
             foreach (var lang in Languages)
             {
                 var rows = Rows(Path.Combine(Web, "Resources", "Views", "Warehouse", folder, $"{marker}.{lang}.resx"));
                 foreach (var key in WarehouseErrorMessages.ScanSessionKeys)
                     Assert.False(string.IsNullOrWhiteSpace(rows.GetValueOrDefault(key)), $"{marker}.{lang}: {key}");
+                // CCC-96: CONSUMED / INVALID carried word for word from the service's BarcodeText
+                var service = Rows(Path.GetFullPath(Path.Combine(Web, "..", "..", "services", "Diten.InventoryService", "src", "Diten.InventoryService.Application",
+                    "Features", "Barcode", "Resources", $"BarcodeText.{lang}.resx")));
+                Assert.Equal(service["Error.BARCODE_SESSION_CONSUMED"], rows["Warehouse.Error.BARCODE_SESSION_CONSUMED"]);
+                Assert.Equal(service["Error.BARCODE_SESSION_INVALID.Gate"], rows["Warehouse.Error.BARCODE_SESSION_INVALID"]);
             }
     }
 

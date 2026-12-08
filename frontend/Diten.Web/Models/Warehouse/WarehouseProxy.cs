@@ -251,9 +251,15 @@ public static class WarehouseErrorMessages
     /// MOD-0182 DL-3 D-2 (b) (CCC-86, XMC-001) — the scan-session gate's refusal of a putaway / pick confirmation in a scan-required warehouse
     /// (INVENTORY 422; a BARCODE code that WMS-BUNDLE 1.4.0 borrows, CCC-35 (a)). Only the PutawayTasksIndex and PickTasksIndex families carry
     /// <see cref="ScanSessionKeys"/>, so the code is NOT in <see cref="Codes"/> (that list binds WarehouseLocationRolesIndex too); only the two
-    /// confirmations meet it. <c>BARCODE_SESSION_CONSUMED</c> / <c>_INVALID</c> have no Web text yet and keep the status fallback.
+    /// confirmations meet it. CCC-96: <c>_CONSUMED</c> and <c>_INVALID</c> too, their text carried word for word from the service's BarcodeText
+    /// (<c>Error.BARCODE_SESSION_CONSUMED</c>, <c>Error.BARCODE_SESSION_INVALID.Gate</c>).
     /// </summary>
-    public static readonly IReadOnlyList<string> ScanSessionCodes = ["BARCODE_SESSION_REQUIRED"];
+    public static readonly IReadOnlyList<string> ScanSessionCodes =
+    [
+        "BARCODE_SESSION_REQUIRED",
+        "BARCODE_SESSION_CONSUMED",
+        "BARCODE_SESSION_INVALID"
+    ];
 
     /// <summary>The putaway and pick families' scan-session error keys.</summary>
     public static IEnumerable<string> ScanSessionKeys => ScanSessionCodes.Select(c => "Warehouse.Error." + c);

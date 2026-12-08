@@ -161,16 +161,25 @@ public sealed class CycleCountL10nAndHelpTests(WebApplicationFactory<Program> fa
     [Fact]
     public void DL3_the_scan_session_refusal_maps_to_its_key_in_all_seven_languages_of_the_count_sheet()
     {
-        Assert.Equal(["BARCODE_SESSION_REQUIRED"], CycleCountErrorMessages.SheetScanSessionCodes);
+        Assert.Equal(["BARCODE_SESSION_CONSUMED", "BARCODE_SESSION_INVALID", "BARCODE_SESSION_REQUIRED"], CycleCountErrorMessages.SheetScanSessionCodes.Order());
         Assert.All(CycleCountErrorMessages.SheetScanSessionCodes, c => Assert.DoesNotContain(c, CycleCountErrorMessages.Codes));
-        Assert.True(CycleCountErrorMessages.IsSheetCode("BARCODE_SESSION_REQUIRED"));
         Assert.False(CycleCountErrorMessages.IsSheetCode("COUNT_CONFLICT"));
-        Assert.Equal("CycleCount.Error.BARCODE_SESSION_REQUIRED", CycleCountErrorMessages.KeyFor("BARCODE_SESSION_REQUIRED", 422));
-        Assert.Equal(CycleCountErrorMessages.Invalid, CycleCountErrorMessages.KeyFor("BARCODE_SESSION_CONSUMED", 422)); // no Web text yet
+        foreach (var code in new[] { "BARCODE_SESSION_REQUIRED", "BARCODE_SESSION_CONSUMED", "BARCODE_SESSION_INVALID" }) // CCC-96: none falls to the generic text
+        {
+            Assert.True(CycleCountErrorMessages.IsSheetCode(code), code);
+            Assert.Equal("CycleCount.Error." + code, CycleCountErrorMessages.KeyFor(code, 422));
+        }
         var family = Family("CycleCounts", "CountSheet");
         foreach (var lang in Languages)
+        {
             foreach (var key in CycleCountErrorMessages.SheetScanSessionKeys)
                 Assert.False(string.IsNullOrWhiteSpace(family[lang].GetValueOrDefault(key)), $"CountSheet.{lang}: {key}");
+            // CCC-96: CONSUMED / INVALID carried word for word from the service's BarcodeText
+            var service = Rows(Path.GetFullPath(Path.Combine(Web, "..", "..", "services", "Diten.InventoryService", "src", "Diten.InventoryService.Application",
+                "Features", "Barcode", "Resources", $"BarcodeText.{lang}.resx")));
+            Assert.Equal(service["Error.BARCODE_SESSION_CONSUMED"], family[lang]["CycleCount.Error.BARCODE_SESSION_CONSUMED"]);
+            Assert.Equal(service["Error.BARCODE_SESSION_INVALID.Gate"], family[lang]["CycleCount.Error.BARCODE_SESSION_INVALID"]);
+        }
     }
 
     [Fact]

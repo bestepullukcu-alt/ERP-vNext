@@ -166,12 +166,15 @@ public sealed class WarehouseProxyControllerTests
 
     // MOD-0182 DL-3 D-2 (b) (CCC-86, XMC-001): the scan-session gate's 422 on a confirmation comes back as its resx sentence, status and code kept —
     // not the generic "invalid" text.
-    [Fact]
-    public async Task Confirm_a_scan_session_refusal_comes_back_as_its_sentence_not_the_generic_invalid_text()
+    [Theory]
+    [InlineData("BARCODE_SESSION_REQUIRED")]
+    [InlineData("BARCODE_SESSION_CONSUMED")] // CCC-96
+    [InlineData("BARCODE_SESSION_INVALID")]
+    public async Task Confirm_a_scan_session_refusal_comes_back_as_its_sentence_not_the_generic_invalid_text(string code)
     {
         var gateway = new FakeGateway();
         gateway.On($"/api/warehouse/putaway-tasks/{TaskId}/confirmations", 422,
-            """{"error":{"code":"BARCODE_SESSION_REQUIRED","message":"scan","correlationId":"c-8"},"contractVersion":"v1"}""");
+            $$"""{"error":{"code":"{{code}}","message":"scan","correlationId":"c-8"},"contractVersion":"v1"}""");
 
         var result = Assert.IsType<JsonResult>(await Putaway(gateway, [WarehousePermissionKeys.PutawayTasksConfirm]).Confirm(TaskId,
             new PutawayWriteRequest { IdempotencyKey = Key, IfMatch = "W/\"3\"", Quantity = "1", ToLocationId = Bin }, CancellationToken.None));
@@ -179,8 +182,8 @@ public sealed class WarehouseProxyControllerTests
         Assert.Single(gateway.Requests);
         Assert.Equal(422, result.StatusCode);
         var error = Body(result).GetProperty("error");
-        Assert.Equal("BARCODE_SESSION_REQUIRED", error.GetProperty("code").GetString());
-        Assert.Equal("Warehouse.Error.BARCODE_SESSION_REQUIRED", error.GetProperty("message").GetString());
+        Assert.Equal(code, error.GetProperty("code").GetString());
+        Assert.Equal("Warehouse.Error." + code, error.GetProperty("message").GetString());
         Assert.Equal("c-8", error.GetProperty("correlationId").GetString());
     }
 

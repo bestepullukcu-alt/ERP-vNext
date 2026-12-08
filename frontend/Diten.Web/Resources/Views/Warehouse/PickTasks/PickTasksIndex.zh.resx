@@ -52,6 +52,8 @@
   <data name="Warehouse.Error.IDEMPOTENCY_KEY_REUSED" xml:space="preserve"><value>该请求已以不同内容发送过；请关闭对话框后重新开始。</value></data>
   <data name="Warehouse.Error.REASON_REQUIRED" xml:space="preserve"><value>请填写至少 10 个字符的原因。</value></data>
   <data name="Warehouse.Error.BARCODE_SESSION_REQUIRED" xml:space="preserve"><value>此仓库必须扫描：确认前请用手持终端扫描条码。</value></data>
+  <data name="Warehouse.Error.BARCODE_SESSION_CONSUMED" xml:space="preserve"><value>此扫描会话已用于一次确认；请重新扫描。</value></data>
+  <data name="Warehouse.Error.BARCODE_SESSION_INVALID" xml:space="preserve"><value>扫描与此确认不符（用户、任务、库位或时间）；请重新扫描。</value></data>
   <data name="Warehouse.Error.INSUFFICIENT_STOCK" xml:space="preserve"><value>源位置库存不足以满足该数量。</value></data>
   <data name="Warehouse.Error.LOT_UNDER_RECALL" xml:space="preserve"><value>该批次处于召回中，不能拣货。</value></data>
   <data name="Warehouse.Error.INVENTORY_UNAVAILABLE" xml:space="preserve"><value>无法访问库存服务；未保存任何内容。请稍后重试。</value></data>

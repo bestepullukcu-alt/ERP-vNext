@@ -265,10 +265,15 @@ public static class CycleCountErrorMessages
     /// MOD-0182 DL-3 D-2 (b) (CCC-86, XMC-001) — the scan-session gate's refusal of a count entry / found line in a scan-required warehouse
     /// (INVENTORY 422; a BARCODE code that WMS-COUNT-BUNDLE 1.4.0 borrows, CCC-35 (a)). Only the count sheet meets it and only the CountSheet family
     /// carries <see cref="SheetScanSessionKeys"/>, so the code is NOT in <see cref="Codes"/> (that list binds every cycle-count family); the
-    /// controller reads its sentence from the CountSheet family (<see cref="IsSheetCode"/>). <c>BARCODE_SESSION_CONSUMED</c> / <c>_INVALID</c> have
-    /// no Web text yet and keep the status fallback.
+    /// controller reads its sentence from the CountSheet family (<see cref="IsSheetCode"/>). CCC-96: <c>_CONSUMED</c> and <c>_INVALID</c> too, their
+    /// text carried word for word from the service's BarcodeText (<c>Error.BARCODE_SESSION_CONSUMED</c>, <c>Error.BARCODE_SESSION_INVALID.Gate</c>).
     /// </summary>
-    public static readonly IReadOnlyList<string> SheetScanSessionCodes = ["BARCODE_SESSION_REQUIRED"];
+    public static readonly IReadOnlyList<string> SheetScanSessionCodes =
+    [
+        "BARCODE_SESSION_REQUIRED",
+        "BARCODE_SESSION_CONSUMED",
+        "BARCODE_SESSION_INVALID"
+    ];
 
     /// <summary>The CountSheet family's scan-session error keys.</summary>
     public static IEnumerable<string> SheetScanSessionKeys => SheetScanSessionCodes.Select(c => "CycleCount.Error." + c);

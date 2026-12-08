@@ -338,13 +338,17 @@ public sealed class CycleCountProxyControllerTests
     // MOD-0182 DL-3 D-2 (b) (CCC-86, XMC-001): the scan-session gate's 422 on an entry / a found line comes back as the CountSheet family's sentence
     // (the key the CountSheet resx carries in seven languages), with its status and code kept — not the generic "invalid" text.
     [Theory]
-    [InlineData("record")]
-    [InlineData("add-line")]
-    public async Task A_scan_session_refusal_on_the_sheet_comes_back_as_the_count_sheets_sentence(string action)
+    [InlineData("record", "BARCODE_SESSION_REQUIRED")]
+    [InlineData("add-line", "BARCODE_SESSION_REQUIRED")]
+    [InlineData("record", "BARCODE_SESSION_CONSUMED")]  // CCC-96
+    [InlineData("add-line", "BARCODE_SESSION_CONSUMED")]
+    [InlineData("record", "BARCODE_SESSION_INVALID")]
+    [InlineData("add-line", "BARCODE_SESSION_INVALID")]
+    public async Task A_scan_session_refusal_on_the_sheet_comes_back_as_the_count_sheets_sentence(string action, string code)
     {
         var gateway = new FakeGateway();
         gateway.On($"/api/warehouse/cycle-counts/{CountId}/lines", 422,
-            """{"error":{"code":"BARCODE_SESSION_REQUIRED","message":"scan","correlationId":"c-7"},"contractVersion":"v1"}""");
+            $$"""{"error":{"code":"{{code}}","message":"scan","correlationId":"c-7"},"contractVersion":"v1"}""");
         var controller = Counts(gateway, [CycleCountPermissionKeys.CountsRecord]);
 
         var result = action == "record"
@@ -355,8 +359,8 @@ public sealed class CycleCountProxyControllerTests
         Assert.Single(gateway.Requests);
         Assert.Equal(422, Assert.IsType<JsonResult>(result).StatusCode);
         var error = Body(result).GetProperty("error");
-        Assert.Equal("BARCODE_SESSION_REQUIRED", error.GetProperty("code").GetString());
-        Assert.Equal("CountSheet|CycleCount.Error.BARCODE_SESSION_REQUIRED", error.GetProperty("message").GetString());
+        Assert.Equal(code, error.GetProperty("code").GetString());
+        Assert.Equal("CountSheet|CycleCount.Error." + code, error.GetProperty("message").GetString());
         Assert.Equal("c-7", error.GetProperty("correlationId").GetString());
     }
 

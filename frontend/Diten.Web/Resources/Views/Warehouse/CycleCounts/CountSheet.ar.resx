@@ -17,6 +17,8 @@
   <data name="CycleCount.Action.Confirm" xml:space="preserve"><value>تأكيد</value></data>
   <data name="CycleCount.Action.Submit" xml:space="preserve"><value>إرسال الجرد</value></data>
   <data name="CycleCount.Error.BARCODE_SESSION_REQUIRED" xml:space="preserve"><value>المسح إلزامي في هذا المستودع: امسح الرموز الشريطية بالجهاز المحمول قبل التأكيد.</value></data>
+  <data name="CycleCount.Error.BARCODE_SESSION_CONSUMED" xml:space="preserve"><value>استُخدمت جلسة المسح هذه في تأكيد سابق؛ امسح مرة أخرى.</value></data>
+  <data name="CycleCount.Error.BARCODE_SESSION_INVALID" xml:space="preserve"><value>عمليات المسح لا تطابق هذا التأكيد (المستخدم أو المهمة أو الموقع أو الوقت)؛ امسح مرة أخرى.</value></data>
   <data name="CycleCount.Error.COMPANY_NOT_SELECTED" xml:space="preserve"><value>اختر شركة أولًا.</value></data>
   <data name="CycleCount.Error.COUNT_ADJUSTMENT_INTEGRITY" xml:space="preserve"><value>مفتاح التصحيح مستخدم في حركة أخرى. قم بحل مشكلة السلامة.</value></data>
   <data name="CycleCount.Error.COUNT_ASSIGNEE_DIRECTORY_UNAVAILABLE" xml:space="preserve"><value>دليل المستخدمين غير متاح حاليًا. حاول لاحقًا.</value></data>

@@ -17,6 +17,8 @@
   <data name="CycleCount.Action.Confirm" xml:space="preserve"><value>Confirm</value></data>
   <data name="CycleCount.Action.Submit" xml:space="preserve"><value>Submit Count</value></data>
   <data name="CycleCount.Error.BARCODE_SESSION_REQUIRED" xml:space="preserve"><value>Scanning is required in this warehouse: scan the barcodes with a handheld before you confirm.</value></data>
+  <data name="CycleCount.Error.BARCODE_SESSION_CONSUMED" xml:space="preserve"><value>This scan session was already used for a confirmation; scan again.</value></data>
+  <data name="CycleCount.Error.BARCODE_SESSION_INVALID" xml:space="preserve"><value>The scans do not match this confirmation (user, task, location or time); scan again.</value></data>
   <data name="CycleCount.Error.COMPANY_NOT_SELECTED" xml:space="preserve"><value>Select a company first.</value></data>
   <data name="CycleCount.Error.COUNT_ADJUSTMENT_INTEGRITY" xml:space="preserve"><value>The correction's key is held by another movement. Resolve the integrity issue.</value></data>
   <data name="CycleCount.Error.COUNT_ASSIGNEE_DIRECTORY_UNAVAILABLE" xml:space="preserve"><value>The user directory is not reachable right now. Try again later.</value></data>
