@@ -261,9 +261,25 @@ public static class CycleCountErrorMessages
     public static IEnumerable<string> AllKeys =>
         Codes.Select(c => "CycleCount.Error." + c).Concat([NoPermission, SessionExpired, ServiceUnavailable, NotFound, Conflict, Invalid, Generic]);
 
+    /// <summary>
+    /// MOD-0182 DL-3 D-2 (b) (CCC-86, XMC-001) — the scan-session gate's refusal of a count entry / found line in a scan-required warehouse
+    /// (INVENTORY 422; a BARCODE code that WMS-COUNT-BUNDLE 1.4.0 borrows, CCC-35 (a)). Only the count sheet meets it and only the CountSheet family
+    /// carries <see cref="SheetScanSessionKeys"/>, so the code is NOT in <see cref="Codes"/> (that list binds every cycle-count family); the
+    /// controller reads its sentence from the CountSheet family (<see cref="IsSheetCode"/>). <c>BARCODE_SESSION_CONSUMED</c> / <c>_INVALID</c> have
+    /// no Web text yet and keep the status fallback.
+    /// </summary>
+    public static readonly IReadOnlyList<string> SheetScanSessionCodes = ["BARCODE_SESSION_REQUIRED"];
+
+    /// <summary>The CountSheet family's scan-session error keys.</summary>
+    public static IEnumerable<string> SheetScanSessionKeys => SheetScanSessionCodes.Select(c => "CycleCount.Error." + c);
+
+    /// <summary>True for a code whose sentence lives only in the CountSheet family.</summary>
+    public static bool IsSheetCode(string? code) => code is not null && SheetScanSessionCodes.Contains(code, StringComparer.Ordinal);
+
     public static string KeyFor(string? code, int status)
     {
         if (code is not null && Codes.Contains(code, StringComparer.Ordinal)) return "CycleCount.Error." + code;
+        if (IsSheetCode(code)) return "CycleCount.Error." + code;
         return status switch
         {
             401 => SessionExpired,

@@ -154,6 +154,25 @@ public sealed class CycleCountL10nAndHelpTests(WebApplicationFactory<Program> fa
         }
     }
 
+    /// <summary>
+    /// MOD-0182 DL-3 D-2 (b) (CCC-86, XMC-001): BARCODE_SESSION_REQUIRED maps to its own key, the key is in all seven languages of the CountSheet
+    /// family (the controller reads it from there), and the code stays out of <see cref="CycleCountErrorMessages.Codes"/> (the other families have no text).
+    /// </summary>
+    [Fact]
+    public void DL3_the_scan_session_refusal_maps_to_its_key_in_all_seven_languages_of_the_count_sheet()
+    {
+        Assert.Equal(["BARCODE_SESSION_REQUIRED"], CycleCountErrorMessages.SheetScanSessionCodes);
+        Assert.All(CycleCountErrorMessages.SheetScanSessionCodes, c => Assert.DoesNotContain(c, CycleCountErrorMessages.Codes));
+        Assert.True(CycleCountErrorMessages.IsSheetCode("BARCODE_SESSION_REQUIRED"));
+        Assert.False(CycleCountErrorMessages.IsSheetCode("COUNT_CONFLICT"));
+        Assert.Equal("CycleCount.Error.BARCODE_SESSION_REQUIRED", CycleCountErrorMessages.KeyFor("BARCODE_SESSION_REQUIRED", 422));
+        Assert.Equal(CycleCountErrorMessages.Invalid, CycleCountErrorMessages.KeyFor("BARCODE_SESSION_CONSUMED", 422)); // no Web text yet
+        var family = Family("CycleCounts", "CountSheet");
+        foreach (var lang in Languages)
+            foreach (var key in CycleCountErrorMessages.SheetScanSessionKeys)
+                Assert.False(string.IsNullOrWhiteSpace(family[lang].GetValueOrDefault(key)), $"CountSheet.{lang}: {key}");
+    }
+
     [Fact]
     public void AC41_the_manifest_nav_keys_are_in_all_seven_languages()
     {

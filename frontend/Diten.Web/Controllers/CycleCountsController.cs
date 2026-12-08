@@ -30,15 +30,17 @@ public sealed class CycleCountsController : Controller
     private readonly string _gatewayUrl;
     private readonly IPermissionSnapshot _permissions;
     private readonly IStringLocalizer<CycleCountsIndex> _localizer;
+    private readonly IStringLocalizer<CountSheet> _sheetLocalizer;
     private readonly ILogger<CycleCountsController> _logger;
 
     public CycleCountsController(HttpClient httpClient, IConfiguration configuration, IPermissionSnapshot permissions,
-        IStringLocalizer<CycleCountsIndex> localizer, ILogger<CycleCountsController> logger)
+        IStringLocalizer<CycleCountsIndex> localizer, IStringLocalizer<CountSheet> sheetLocalizer, ILogger<CycleCountsController> logger)
     {
         _httpClient = httpClient;
         _gatewayUrl = configuration["GatewayUrl"] ?? throw new InvalidOperationException("GatewayUrl configuration is required.");
         _permissions = permissions;
         _localizer = localizer;
+        _sheetLocalizer = sheetLocalizer;
         _logger = logger;
     }
 
@@ -520,6 +522,9 @@ public sealed class CycleCountsController : Controller
         return Refuse(reply.StatusCode, reply.Error?.Code, reply.Error?.CorrelationId ?? reply.CorrelationId, reply.Error?.Details);
     }
 
+    // MOD-0182 DL-3 D-2 (b) (CCC-86): a sheet-only code (BARCODE_SESSION_REQUIRED) reads its sentence from the CountSheet family.
     private IActionResult Refuse(int status, string? code, string? correlationId, object? details = null) =>
-        CycleCountProxy.Error(status, code, _localizer[CycleCountErrorMessages.KeyFor(code, status)].Value, correlationId, details);
+        CycleCountProxy.Error(status, code, Sentences(code)[CycleCountErrorMessages.KeyFor(code, status)].Value, correlationId, details);
+
+    private IStringLocalizer Sentences(string? code) => CycleCountErrorMessages.IsSheetCode(code) ? _sheetLocalizer : _localizer;
 }

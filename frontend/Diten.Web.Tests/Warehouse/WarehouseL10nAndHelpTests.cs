@@ -79,6 +79,27 @@ public sealed class WarehouseL10nAndHelpTests(WebApplicationFactory<Program> fac
         Assert.True(vocabulary.Count > 40);
     }
 
+    /// <summary>
+    /// MOD-0182 DL-3 D-2 (b) (CCC-86, XMC-001): BARCODE_SESSION_REQUIRED maps to its own key on the putaway (KeyFor) and pick (KeyForS2) lookups,
+    /// the key is in all seven languages of both families, and the code stays out of <see cref="WarehouseErrorMessages.Codes"/> (the roles family has no text).
+    /// </summary>
+    [Fact]
+    public void DL3_the_scan_session_refusal_maps_to_its_key_in_all_seven_languages_of_putaway_and_pick()
+    {
+        Assert.Equal(["BARCODE_SESSION_REQUIRED"], WarehouseErrorMessages.ScanSessionCodes);
+        Assert.All(WarehouseErrorMessages.ScanSessionCodes, c => Assert.DoesNotContain(c, WarehouseErrorMessages.Codes));
+        Assert.Equal("Warehouse.Error.BARCODE_SESSION_REQUIRED", WarehouseErrorMessages.KeyFor("BARCODE_SESSION_REQUIRED", 422));   // putaway
+        Assert.Equal("Warehouse.Error.BARCODE_SESSION_REQUIRED", WarehouseErrorMessages.KeyForS2("BARCODE_SESSION_REQUIRED", 422)); // pick
+        Assert.Equal(WarehouseErrorMessages.Invalid, WarehouseErrorMessages.KeyFor("BARCODE_SESSION_CONSUMED", 422));             // no Web text yet
+        foreach (var (folder, marker) in new[] { ("PutawayTasks", "PutawayTasksIndex"), ("PickTasks", "PickTasksIndex") })
+            foreach (var lang in Languages)
+            {
+                var rows = Rows(Path.Combine(Web, "Resources", "Views", "Warehouse", folder, $"{marker}.{lang}.resx"));
+                foreach (var key in WarehouseErrorMessages.ScanSessionKeys)
+                    Assert.False(string.IsNullOrWhiteSpace(rows.GetValueOrDefault(key)), $"{marker}.{lang}: {key}");
+            }
+    }
+
     [Fact]
     public void AC23_the_manifest_nav_keys_are_in_all_seven_languages()
     {

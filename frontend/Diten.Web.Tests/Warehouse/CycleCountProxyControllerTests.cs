@@ -335,6 +335,31 @@ public sealed class CycleCountProxyControllerTests
         Assert.Empty(gateway.Requests);
     }
 
+    // MOD-0182 DL-3 D-2 (b) (CCC-86, XMC-001): the scan-session gate's 422 on an entry / a found line comes back as the CountSheet family's sentence
+    // (the key the CountSheet resx carries in seven languages), with its status and code kept — not the generic "invalid" text.
+    [Theory]
+    [InlineData("record")]
+    [InlineData("add-line")]
+    public async Task A_scan_session_refusal_on_the_sheet_comes_back_as_the_count_sheets_sentence(string action)
+    {
+        var gateway = new FakeGateway();
+        gateway.On($"/api/warehouse/cycle-counts/{CountId}/lines", 422,
+            """{"error":{"code":"BARCODE_SESSION_REQUIRED","message":"scan","correlationId":"c-7"},"contractVersion":"v1"}""");
+        var controller = Counts(gateway, [CycleCountPermissionKeys.CountsRecord]);
+
+        var result = action == "record"
+            ? await controller.Record(CountId, LineId, new CycleCountWriteRequest { IdempotencyKey = Key, IfMatch = "W/\"3\"", CountedQuantity = "1" }, CancellationToken.None)
+            : await controller.AddLine(CountId, new CycleCountWriteRequest { IdempotencyKey = Key, LocationId = Bin, ItemId = Bin, SkuId = Bin, SkuLevel = "Lsku", CountedQuantity = "1" },
+                CancellationToken.None);
+
+        Assert.Single(gateway.Requests);
+        Assert.Equal(422, Assert.IsType<JsonResult>(result).StatusCode);
+        var error = Body(result).GetProperty("error");
+        Assert.Equal("BARCODE_SESSION_REQUIRED", error.GetProperty("code").GetString());
+        Assert.Equal("CountSheet|CycleCount.Error.BARCODE_SESSION_REQUIRED", error.GetProperty("message").GetString());
+        Assert.Equal("c-7", error.GetProperty("correlationId").GetString());
+    }
+
     // ── the variance trace ───────────────────────────────────────────────────────────────────────────────
 
     [Theory]
@@ -419,7 +444,7 @@ public sealed class CycleCountProxyControllerTests
     private static CycleCountsController Counts(FakeGateway gateway, string[] permissions, string? language, params (string Key, string Value)[] query)
     {
         var controller = new CycleCountsController(new HttpClient(gateway), Configuration(), new Permissions(permissions),
-            new KeyLocalizer<CycleCountsIndex>(), NullLogger<CycleCountsController>.Instance);
+            new KeyLocalizer<CycleCountsIndex>(), new FamilyKeyLocalizer<CountSheet>(), NullLogger<CycleCountsController>.Instance);
         controller.ControllerContext = Context(query, language);
         return controller;
     }
@@ -463,6 +488,14 @@ public sealed class CycleCountProxyControllerTests
     {
         public LocalizedString this[string name] => new(name, name);
         public LocalizedString this[string name, params object[] arguments] => new(name, name);
+        public IEnumerable<LocalizedString> GetAllStrings(bool includeParentCultures) => [];
+    }
+
+    /// <summary>Answers with "{family}|{key}", so a test can assert the sentence came from THAT family (MOD-0182 DL-3 D-2 (b): the sheet's own codes).</summary>
+    private sealed class FamilyKeyLocalizer<T> : IStringLocalizer<T>
+    {
+        public LocalizedString this[string name] => new(name, typeof(T).Name + "|" + name);
+        public LocalizedString this[string name, params object[] arguments] => new(name, typeof(T).Name + "|" + name);
         public IEnumerable<LocalizedString> GetAllStrings(bool includeParentCultures) => [];
     }
 
