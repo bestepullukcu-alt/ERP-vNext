@@ -109,3 +109,4 @@
 | CCC-99 | Kod kuyruğunda "0190 seçici" | **Beste 2026-12-08, CT önerisi gibi:** C-1 (CCC-97) ve 0190 DL-4'ün main'e girmesine kadar ENGELLİ. Kayıttaki "S&OP (plan + senaryo)" atfı düzeltilir: senaryo kutusu 0192 Kapasite ekranındadır. |
 | CCC-100 | Boş kod yeri | **Beste 2026-12-08, CT önerisi gibi:** CCC-83 (MOD-0181 Fark İzi yardım metni, 7 dil, ret kuralı) şimdi başlar. |
 | CCC-101 | 0190 DL-4 push + PR (`fc72e3261`, CT KABUL KOŞULLU `f1bee6f40`) | **Beste 2026-12-08, CT önerisi gibi: evet.** origin/main alınır, ölçüm yinelenir; C-1'e bağlı satırlar C-1 gelince kabul edilir. |
+| CCC-102 | CCC-83 uygulandı | `780c93f46` (7 dilde Step2 son cümlesi, emsal `SelfApprovalNote`; test 7 vaka, tr sabotajı kırmızı; Web 420/0 süzgeçli, tam 5606/25 taban) CT diff ölçümü (8 dosya, resx yalnız değer satırı) ile kabul; MVP-1 hattına `--no-ff`. Yeniden sayım talebi dört göz kapsamında değil (sunucu yalnız onay/ret) — metin buna göre. |
