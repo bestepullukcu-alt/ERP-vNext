@@ -47,6 +47,10 @@
   <data name="Error.BARCODE_PIN_INVALID" xml:space="preserve"><value>Code PIN incorrect.</value></data>
   <data name="Error.BARCODE_PIN_LOCKED" xml:space="preserve"><value>Le code PIN est verrouillé ; réessayez plus tard.</value></data>
   <data name="Error.BARCODE_SESSION_INVALID" xml:space="preserve"><value>Cette session de lecture appartient à un autre utilisateur.</value></data>
+  <data name="Error.BARCODE_SESSION_REQUIRED" xml:space="preserve"><value>La lecture est obligatoire dans cet entrepôt ; scannez d'abord le produit et l'emplacement.</value></data>
+  <data name="Error.BARCODE_SESSION_CONSUMED" xml:space="preserve"><value>Cette session de lecture a déjà servi à une confirmation ; scannez à nouveau.</value></data>
+  <data name="Error.BARCODE_SESSION_INVALID.Gate" xml:space="preserve"><value>Les lectures ne correspondent pas à cette confirmation (utilisateur, tâche, emplacement ou délai) ; scannez à nouveau.</value></data>
+  <data name="Gate.SupervisorApproval" xml:space="preserve"><value>Approbation du responsable — {0}, {1} UTC</value></data>
   <data name="Error.BARCODE_PAIRING_EXPIRED" xml:space="preserve"><value>Le code d'appairage a expiré ; un nouveau code est nécessaire.</value></data>
   <data name="Error.BARCODE_PAIRING_INVALID" xml:space="preserve"><value>Le code n'appartient pas à cet appareil, ou l'appareil est bloqué.</value></data>
   <data name="Error.BARCODE_COMPANY_CODE_INVALID" xml:space="preserve"><value>Corrigez le code de la société (2 à 5 majuscules A-Z) avant d'enregistrer un appareil.</value></data>

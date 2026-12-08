@@ -44,12 +44,14 @@
   <data name="Field.pinLockMinutes" xml:space="preserve"><value>PIN 锁定时长（分钟）</value></data>
   <data name="Field.pinMaxAttempts" xml:space="preserve"><value>锁定前的 PIN 错误次数</value></data>
   <data name="Field.pinValidityDays" xml:space="preserve"><value>PIN 有效期（天）</value></data>
+  <data name="Field.scanRequiredWarehouseIds" xml:space="preserve"><value>必须扫描的仓库</value></data>
   <data name="Field.scanSessionMaxMinutes" xml:space="preserve"><value>扫描会话时长（分钟）</value></data>
   <data name="Field.silentDeviceHours" xml:space="preserve"><value>设备无信号阈值（小时）</value></data>
   <data name="Hint.lowBatteryPercent" xml:space="preserve"><value>电量低于此值的设备标记为“电量低”。</value></data>
   <data name="Hint.pinLockMinutes" xml:space="preserve"><value>PIN 被锁定后保持锁定的时长。</value></data>
   <data name="Hint.pinMaxAttempts" xml:space="preserve"><value>PIN 错误达到此次数后，主管的 PIN 将被锁定。</value></data>
   <data name="Hint.pinValidityDays" xml:space="preserve"><value>超过此天数后，主管必须设置新的 PIN。</value></data>
+  <data name="Hint.scanRequiredWarehouseIds" xml:space="preserve"><value>在所选仓库中，上架、拣货和盘点录入只能在扫描条码后确认。留空则所有仓库的扫描均为可选。</value></data>
   <data name="Hint.scanSessionMaxMinutes" xml:space="preserve"><value>扫描在此时长内可用于确认任务。</value></data>
   <data name="Hint.silentDeviceHours" xml:space="preserve"><value>超过此时长未活动的设备标记为“无信号”。</value></data>
   <data name="Loading" xml:space="preserve"><value>正在加载…</value></data>
@@ -58,5 +60,7 @@
   <data name="ReadOnlyNote" xml:space="preserve"><value>您可以查看这些设置，但无法更改。</value></data>
   <data name="Retry" xml:space="preserve"><value>重试</value></data>
   <data name="UpdatedAt" xml:space="preserve"><value>上次更改：{0}</value></data>
+  <data name="ValidationMaxWarehouses" xml:space="preserve"><value>最多选择 {0} 个仓库。</value></data>
   <data name="ValidationRange" xml:space="preserve"><value>请输入 {0} 到 {1} 之间的整数。</value></data>
+  <data name="WarehousesUnavailable" xml:space="preserve"><value>当前无法加载仓库列表；已保存的选择将保留。</value></data>
 </root>

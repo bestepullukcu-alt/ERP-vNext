@@ -49,6 +49,12 @@ public sealed class BarcodeApiFactory : WarehouseApiFactory
     /// <summary>tenant → runs before each PIN-try RESERVATION of that tenant, i.e. after the handler read the PIN record (a barrier for the concurrent cases).</summary>
     public ConcurrentDictionary<Guid, Func<Task>> BeforePinIncrement { get; } = new();
 
+    /// <summary>DL-3: tenant → runs INSIDE the confirmation's transaction just before the scan-session binding is written (a barrier for AC-43).</summary>
+    public ConcurrentDictionary<Guid, Func<Task>> BeforeSessionConsume { get; } = new();
+
+    /// <summary>DL-3: tenant → runs INSIDE the confirmation's transaction right after the binding was written (a throw aborts it — AC-42, S-42b).</summary>
+    public ConcurrentDictionary<Guid, Func<Task>> AfterSessionConsume { get; } = new();
+
     /// <summary>tenants whose MOD-0178 / MOD-0181 / LOCATION reads fail (503 <c>BARCODE_INVENTORY_UNAVAILABLE</c>).</summary>
     public ConcurrentDictionary<Guid, bool> ContextDown { get; } = new();
 
@@ -74,6 +80,9 @@ public sealed class BarcodeApiFactory : WarehouseApiFactory
                 sp.GetRequiredService<ITenantContext>(), this));
             services.AddScoped<ScanContextReader>();
             services.AddScoped<IScanContextReader>(sp => SeamedScanContextReader.Wrap(sp.GetRequiredService<ScanContextReader>(),
+                sp.GetRequiredService<ITenantContext>(), this));
+            services.AddScoped<ScanSessionGate>();
+            services.AddScoped<IScanSessionGate>(sp => SeamedScanSessionGate.Wrap(sp.GetRequiredService<ScanSessionGate>(),
                 sp.GetRequiredService<ITenantContext>(), this));
         });
     }
@@ -123,6 +132,39 @@ public class SeamedBarcodeRepository : DispatchProxy
     {
         await before();
         return await work();
+    }
+}
+
+/// <summary>DL-3: the production scan-session gate behind a pass-through proxy; only a hook around the binding write can be staged.</summary>
+public class SeamedScanSessionGate : DispatchProxy
+{
+    private IScanSessionGate _inner = null!;
+    private ITenantContext _tenant = null!;
+    private BarcodeApiFactory _factory = null!;
+
+    public static IScanSessionGate Wrap(IScanSessionGate inner, ITenantContext tenant, BarcodeApiFactory factory)
+    {
+        var proxy = Create<IScanSessionGate, SeamedScanSessionGate>();
+        var seam = (SeamedScanSessionGate)(object)proxy;
+        seam._inner = inner;
+        seam._tenant = tenant;
+        seam._factory = factory;
+        return proxy;
+    }
+
+    protected override object? Invoke(MethodInfo? targetMethod, object?[]? args)
+    {
+        if (targetMethod!.Name != nameof(IScanSessionGate.ConsumeAsync)) return targetMethod.Invoke(_inner, args);
+        _factory.BeforeSessionConsume.TryGetValue(_tenant.TenantId, out var before);
+        _factory.AfterSessionConsume.TryGetValue(_tenant.TenantId, out var after);
+        return Around(before, () => (Task)targetMethod.Invoke(_inner, args)!, after);
+    }
+
+    private static async Task Around(Func<Task>? before, Func<Task> work, Func<Task>? after)
+    {
+        if (before is not null) await before();
+        await work();
+        if (after is not null) await after();
     }
 }
 
@@ -189,9 +231,15 @@ public sealed class BarcodeScenario
     private bool _ready;
 
     public BarcodeScenario(BarcodeApiFactory factory, string companyCode = "GMG", string? gtin = Gtin)
+        : this(factory, new PutawayScenario(factory, lotControlled: true, companyCode: companyCode), gtin)
+    {
+    }
+
+    /// <summary>DL-3: the barcode world on top of an existing MOD-0178 scenario (an outbound flow's — real pick tasks).</summary>
+    public BarcodeScenario(BarcodeApiFactory factory, PutawayScenario p, string? gtin = Gtin)
     {
         Factory = factory;
-        P = new PutawayScenario(factory, lotControlled: true, companyCode: companyCode);
+        P = p;
         factory.TrackBarcodeTenant(Tenant);
         factory.Skus.Add(P.Sku, SkuLevel.Lsku, P.Item, gtin);
         _http = factory.CreateDefaultClient(new BarcodeDraftContractHandler());

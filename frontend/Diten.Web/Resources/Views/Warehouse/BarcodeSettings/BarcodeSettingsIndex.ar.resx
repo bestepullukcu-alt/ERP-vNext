@@ -44,12 +44,14 @@
   <data name="Field.pinLockMinutes" xml:space="preserve"><value>مدة قفل PIN (دقائق)</value></data>
   <data name="Field.pinMaxAttempts" xml:space="preserve"><value>محاولات PIN الخاطئة قبل القفل</value></data>
   <data name="Field.pinValidityDays" xml:space="preserve"><value>صلاحية PIN (أيام)</value></data>
+  <data name="Field.scanRequiredWarehouseIds" xml:space="preserve"><value>المستودعات التي يكون فيها المسح إلزاميًا</value></data>
   <data name="Field.scanSessionMaxMinutes" xml:space="preserve"><value>مدة جلسة المسح (دقائق)</value></data>
   <data name="Field.silentDeviceHours" xml:space="preserve"><value>اعتبار الجهاز صامتًا بعد (ساعات)</value></data>
   <data name="Hint.lowBatteryPercent" xml:space="preserve"><value>الجهاز الذي يبلّغ عن أقل من ذلك يوسم بـ«بطارية منخفضة».</value></data>
   <data name="Hint.pinLockMinutes" xml:space="preserve"><value>المدة التي يبقى فيها الرمز المقفل مقفلًا.</value></data>
   <data name="Hint.pinMaxAttempts" xml:space="preserve"><value>بعد هذا العدد من الرموز الخاطئة يُقفل رمز المشرف.</value></data>
   <data name="Hint.pinValidityDays" xml:space="preserve"><value>على المشرف تعيين رمز جديد بعد هذا العدد من الأيام.</value></data>
+  <data name="Hint.scanRequiredWarehouseIds" xml:space="preserve"><value>في المستودعات المحددة، لا يمكن تأكيد التخزين والانتقاء وإدخال الجرد إلا بعد مسح الرمز الشريطي. اتركه فارغًا ليبقى المسح اختياريًا في كل المستودعات.</value></data>
   <data name="Hint.scanSessionMaxMinutes" xml:space="preserve"><value>تبقى عملية المسح صالحة لتأكيد المهمة طوال هذه المدة.</value></data>
   <data name="Hint.silentDeviceHours" xml:space="preserve"><value>الجهاز الذي لا يظهر طوال هذه المدة يوسم بـ«صامت».</value></data>
   <data name="Loading" xml:space="preserve"><value>جارٍ التحميل…</value></data>
@@ -58,5 +60,7 @@
   <data name="ReadOnlyNote" xml:space="preserve"><value>يمكنك عرض هذه الإعدادات دون تغييرها.</value></data>
   <data name="Retry" xml:space="preserve"><value>أعد المحاولة</value></data>
   <data name="UpdatedAt" xml:space="preserve"><value>آخر تغيير: {0}</value></data>
+  <data name="ValidationMaxWarehouses" xml:space="preserve"><value>اختر {0} مستودعًا كحد أقصى.</value></data>
   <data name="ValidationRange" xml:space="preserve"><value>اكتب عددًا صحيحًا من {0} إلى {1}.</value></data>
+  <data name="WarehousesUnavailable" xml:space="preserve"><value>تعذّر تحميل قائمة المستودعات حاليًا؛ يتم الاحتفاظ بالاختيار المحفوظ.</value></data>
 </root>

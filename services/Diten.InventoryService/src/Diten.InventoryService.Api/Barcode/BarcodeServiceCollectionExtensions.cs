@@ -29,6 +29,9 @@ public static class BarcodeServiceCollectionExtensions
         services.AddScoped<ScanVerifier>();
         services.AddSingleton<IPairingQrRenderer, PairingQrRenderer>();
 
+        // DL-3: the scan-session gate of the MOD-0178 / MOD-0181 confirmations (X-2 / X-3) — scoped: the held claim lives for one request
+        services.AddScoped<IScanSessionGate, ScanSessionGate>();
+
         // DL-4: the labels — the Find-only reader of LOCATION and MOD-0178's location roles, the shared composer and the renderer (draws only)
         services.AddScoped<ILabelSourceReader, LabelSourceReader>();
         services.AddScoped<LabelComposer>();

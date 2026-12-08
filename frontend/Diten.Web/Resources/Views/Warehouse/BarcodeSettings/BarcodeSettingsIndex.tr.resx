@@ -44,12 +44,14 @@
   <data name="Field.pinLockMinutes" xml:space="preserve"><value>PIN kilit süresi (dakika)</value></data>
   <data name="Field.pinMaxAttempts" xml:space="preserve"><value>Kilitten önceki yanlış PIN denemesi</value></data>
   <data name="Field.pinValidityDays" xml:space="preserve"><value>PIN geçerlilik süresi (gün)</value></data>
+  <data name="Field.scanRequiredWarehouseIds" xml:space="preserve"><value>Okutmanın zorunlu olduğu depolar</value></data>
   <data name="Field.scanSessionMaxMinutes" xml:space="preserve"><value>Okutma oturumu süresi (dakika)</value></data>
   <data name="Field.silentDeviceHours" xml:space="preserve"><value>Sessiz cihaz eşiği (saat)</value></data>
   <data name="Hint.lowBatteryPercent" xml:space="preserve"><value>Bundan az pil bildiren cihaz “Düşük pil” olarak işaretlenir.</value></data>
   <data name="Hint.pinLockMinutes" xml:space="preserve"><value>Kilitlenen PIN'in kilitli kalacağı süre.</value></data>
   <data name="Hint.pinMaxAttempts" xml:space="preserve"><value>Bu kadar yanlış PIN'den sonra sorumlunun PIN'i kilitlenir.</value></data>
   <data name="Hint.pinValidityDays" xml:space="preserve"><value>Sorumlu bu kadar gün sonra yeni bir PIN belirlemelidir.</value></data>
+  <data name="Hint.scanRequiredWarehouseIds" xml:space="preserve"><value>Seçilen depolarda yerleştirme, toplama ve sayım girişi yalnız barkod okutularak onaylanabilir. Boş bırakırsanız okutma her depoda isteğe bağlı kalır.</value></data>
   <data name="Hint.scanSessionMaxMinutes" xml:space="preserve"><value>Bir okutma, görevi onaylamak için bu süre boyunca geçerli kalır.</value></data>
   <data name="Hint.silentDeviceHours" xml:space="preserve"><value>Bu süre boyunca görülmeyen cihaz “Sessiz” olarak işaretlenir.</value></data>
   <data name="Loading" xml:space="preserve"><value>Yükleniyor…</value></data>
@@ -58,5 +60,7 @@
   <data name="ReadOnlyNote" xml:space="preserve"><value>Bu ayarları görebilir ama değiştiremezsiniz.</value></data>
   <data name="Retry" xml:space="preserve"><value>Yeniden Dene</value></data>
   <data name="UpdatedAt" xml:space="preserve"><value>Son değişiklik: {0}</value></data>
+  <data name="ValidationMaxWarehouses" xml:space="preserve"><value>En fazla {0} depo seçin.</value></data>
   <data name="ValidationRange" xml:space="preserve"><value>{0} ile {1} arasında bir tam sayı yazın.</value></data>
+  <data name="WarehousesUnavailable" xml:space="preserve"><value>Depo listesi şu anda yüklenemiyor; kayıtlı seçim korunur.</value></data>
 </root>

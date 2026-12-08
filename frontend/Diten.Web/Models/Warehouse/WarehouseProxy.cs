@@ -247,9 +247,27 @@ public static class WarehouseErrorMessages
     public static string KeyForOutbound(string? code, int status) =>
         code is not null && OutboundCustomerCodes.Contains(code, StringComparer.Ordinal) ? "Warehouse.Error." + code : KeyForS2(code, status);
 
+    /// <summary>
+    /// MOD-0182 DL-3 D-2 (b) (CCC-86, XMC-001) — the scan-session gate's refusal of a putaway / pick confirmation in a scan-required warehouse
+    /// (INVENTORY 422; a BARCODE code that WMS-BUNDLE 1.4.0 borrows, CCC-35 (a)). Only the PutawayTasksIndex and PickTasksIndex families carry
+    /// <see cref="ScanSessionKeys"/>, so the code is NOT in <see cref="Codes"/> (that list binds WarehouseLocationRolesIndex too); only the two
+    /// confirmations meet it. CCC-96: <c>_CONSUMED</c> and <c>_INVALID</c> too, their text carried word for word from the service's BarcodeText
+    /// (<c>Error.BARCODE_SESSION_CONSUMED</c>, <c>Error.BARCODE_SESSION_INVALID.Gate</c>).
+    /// </summary>
+    public static readonly IReadOnlyList<string> ScanSessionCodes =
+    [
+        "BARCODE_SESSION_REQUIRED",
+        "BARCODE_SESSION_CONSUMED",
+        "BARCODE_SESSION_INVALID"
+    ];
+
+    /// <summary>The putaway and pick families' scan-session error keys.</summary>
+    public static IEnumerable<string> ScanSessionKeys => ScanSessionCodes.Select(c => "Warehouse.Error." + c);
+
     public static string KeyFor(string? code, int status)
     {
         if (code is not null && Codes.Contains(code, StringComparer.Ordinal)) return "Warehouse.Error." + code;
+        if (code is not null && ScanSessionCodes.Contains(code, StringComparer.Ordinal)) return "Warehouse.Error." + code;
         return status switch
         {
             401 => SessionExpired,

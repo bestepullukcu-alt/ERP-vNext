@@ -154,6 +154,34 @@ public sealed class CycleCountL10nAndHelpTests(WebApplicationFactory<Program> fa
         }
     }
 
+    /// <summary>
+    /// MOD-0182 DL-3 D-2 (b) (CCC-86, XMC-001): BARCODE_SESSION_REQUIRED maps to its own key, the key is in all seven languages of the CountSheet
+    /// family (the controller reads it from there), and the code stays out of <see cref="CycleCountErrorMessages.Codes"/> (the other families have no text).
+    /// </summary>
+    [Fact]
+    public void DL3_the_scan_session_refusal_maps_to_its_key_in_all_seven_languages_of_the_count_sheet()
+    {
+        Assert.Equal(["BARCODE_SESSION_CONSUMED", "BARCODE_SESSION_INVALID", "BARCODE_SESSION_REQUIRED"], CycleCountErrorMessages.SheetScanSessionCodes.Order());
+        Assert.All(CycleCountErrorMessages.SheetScanSessionCodes, c => Assert.DoesNotContain(c, CycleCountErrorMessages.Codes));
+        Assert.False(CycleCountErrorMessages.IsSheetCode("COUNT_CONFLICT"));
+        foreach (var code in new[] { "BARCODE_SESSION_REQUIRED", "BARCODE_SESSION_CONSUMED", "BARCODE_SESSION_INVALID" }) // CCC-96: none falls to the generic text
+        {
+            Assert.True(CycleCountErrorMessages.IsSheetCode(code), code);
+            Assert.Equal("CycleCount.Error." + code, CycleCountErrorMessages.KeyFor(code, 422));
+        }
+        var family = Family("CycleCounts", "CountSheet");
+        foreach (var lang in Languages)
+        {
+            foreach (var key in CycleCountErrorMessages.SheetScanSessionKeys)
+                Assert.False(string.IsNullOrWhiteSpace(family[lang].GetValueOrDefault(key)), $"CountSheet.{lang}: {key}");
+            // CCC-96: CONSUMED / INVALID carried word for word from the service's BarcodeText
+            var service = Rows(Path.GetFullPath(Path.Combine(Web, "..", "..", "services", "Diten.InventoryService", "src", "Diten.InventoryService.Application",
+                "Features", "Barcode", "Resources", $"BarcodeText.{lang}.resx")));
+            Assert.Equal(service["Error.BARCODE_SESSION_CONSUMED"], family[lang]["CycleCount.Error.BARCODE_SESSION_CONSUMED"]);
+            Assert.Equal(service["Error.BARCODE_SESSION_INVALID.Gate"], family[lang]["CycleCount.Error.BARCODE_SESSION_INVALID"]);
+        }
+    }
+
     [Fact]
     public void AC41_the_manifest_nav_keys_are_in_all_seven_languages()
     {

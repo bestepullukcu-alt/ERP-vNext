@@ -3187,16 +3187,16 @@
     <value>Device owners and warehouse managers.</value>
   </data>
   <data name="Help.BARCODESETTINGS.Step1Title" xml:space="preserve">
-    <value>Set the thresholds</value>
+    <value>Set the thresholds and PIN rules</value>
   </data>
   <data name="Help.BARCODESETTINGS.Step1" xml:space="preserve">
-    <value>Enter after how many hours a device counts as silent and below which battery level it is flagged, then press “Save”.</value>
+    <value>Enter when a device counts as silent or low on battery, how many wrong PINs lock a supervisor, how long the lock lasts and for how many days a PIN is valid, then press “Save”.</value>
   </data>
   <data name="Help.BARCODESETTINGS.Step2Title" xml:space="preserve">
-    <value>Set the PIN rules</value>
+    <value>Choose the warehouses where scanning is required</value>
   </data>
   <data name="Help.BARCODESETTINGS.Step2" xml:space="preserve">
-    <value>Enter how many wrong PINs lock a supervisor, how long the lock lasts and for how many days a PIN is valid, then press “Save”.</value>
+    <value>Select the warehouses where putaway, picking and count entries must be confirmed with a barcode scan, then press “Save”. There, a confirmation without a scan is refused.</value>
   </data>
   <data name="Help.SUPERVISORPIN.Purpose" xml:space="preserve">
     <value>Set the PIN you use to approve a worker's scan that needs a supervisor.</value>

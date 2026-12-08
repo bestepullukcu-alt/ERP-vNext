@@ -16,6 +16,9 @@
   <data name="CycleCount.Action.AddFound" xml:space="preserve"><value>Bulunan Stok Ekle</value></data>
   <data name="CycleCount.Action.Confirm" xml:space="preserve"><value>Onayla ve Kaydet</value></data>
   <data name="CycleCount.Action.Submit" xml:space="preserve"><value>Sayımı Gönder</value></data>
+  <data name="CycleCount.Error.BARCODE_SESSION_REQUIRED" xml:space="preserve"><value>Bu depoda okutma zorunlu: onaylamadan önce barkodları el terminaliyle okutun.</value></data>
+  <data name="CycleCount.Error.BARCODE_SESSION_CONSUMED" xml:space="preserve"><value>Bu okutma oturumu bir onayda zaten kullanıldı; yeniden okutun.</value></data>
+  <data name="CycleCount.Error.BARCODE_SESSION_INVALID" xml:space="preserve"><value>Okutmalar bu onayla uyuşmuyor (kullanıcı, görev, lokasyon ya da süre); yeniden okutun.</value></data>
   <data name="CycleCount.Error.COMPANY_NOT_SELECTED" xml:space="preserve"><value>Önce bir şirket seçin.</value></data>
   <data name="CycleCount.Error.COUNT_ADJUSTMENT_INTEGRITY" xml:space="preserve"><value>Düzeltmenin anahtarı başka bir harekette. Bütünlük sorununu çözün.</value></data>
   <data name="CycleCount.Error.COUNT_ASSIGNEE_DIRECTORY_UNAVAILABLE" xml:space="preserve"><value>Kullanıcı dizinine şu anda ulaşılamıyor. Daha sonra tekrar deneyin.</value></data>

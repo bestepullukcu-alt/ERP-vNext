@@ -55,8 +55,19 @@ public static class BarcodeErrorCodes
     /// <summary>423 — the supervisor's PIN is locked; <c>details.lockedUntil</c> (UTC). No remaining tries.</summary>
     public const string PinLocked = "BARCODE_PIN_LOCKED";
 
-    /// <summary>422 — the session holds another user's event (DL-1); DL-3 adds the session gate's refusals.</summary>
+    /// <summary>
+    /// 422 — the session holds another user's event (DL-1); DL-3: the session gate refuses the session (no valid uuid after <c>scan-session:</c>,
+    /// an unprefixed scanRef in a scan-required warehouse — CCC-79 —, no own event, a step not taken, another bin, too old).
+    /// </summary>
     public const string SessionInvalid = "BARCODE_SESSION_INVALID";
+
+    // ── DL-3 (pack §8.7, §8.15; borrowed by WMS-BUNDLE 1.4.0 / WMS-COUNT-BUNDLE 1.4.0 — CCC-35 (a), never copied there) ──
+
+    /// <summary>422 — a confirmation in a scan-required warehouse came without a scanRef (absent or empty).</summary>
+    public const string SessionRequired = "BARCODE_SESSION_REQUIRED";
+
+    /// <summary>422 — the session is already bound to a confirmation (one session, one confirmation).</summary>
+    public const string SessionConsumed = "BARCODE_SESSION_CONSUMED";
 
     /// <summary>422 — the pairing code expired.</summary>
     public const string PairingExpired = "BARCODE_PAIRING_EXPIRED";

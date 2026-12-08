@@ -3187,16 +3187,16 @@
     <value>Cihaz sorumluları ve depo yöneticileri.</value>
   </data>
   <data name="Help.BARCODESETTINGS.Step1Title" xml:space="preserve">
-    <value>Eşikleri ayarlayın</value>
+    <value>Eşikleri ve PIN kurallarını ayarlayın</value>
   </data>
   <data name="Help.BARCODESETTINGS.Step1" xml:space="preserve">
-    <value>Cihazın kaç saat sonra sessiz sayılacağını ve hangi pil seviyesinin altında işaretleneceğini yazıp “Kaydet”e basın.</value>
+    <value>Cihazın ne zaman sessiz ya da düşük pilli sayılacağını, kaç yanlış PIN'in sorumluyu kilitleyeceğini, kilidin ne kadar süreceğini ve PIN'in kaç gün geçerli olacağını yazıp “Kaydet”e basın.</value>
   </data>
   <data name="Help.BARCODESETTINGS.Step2Title" xml:space="preserve">
-    <value>PIN kurallarını ayarlayın</value>
+    <value>Okutma zorunlu depoları seçin</value>
   </data>
   <data name="Help.BARCODESETTINGS.Step2" xml:space="preserve">
-    <value>Kaç yanlış PIN'in sorumluyu kilitleyeceğini, kilidin ne kadar süreceğini ve PIN'in kaç gün geçerli olacağını yazıp “Kaydet”e basın.</value>
+    <value>Yerleştirme, toplama ve sayım girişinin barkod okutularak onaylanması gereken depoları seçip “Kaydet”e basın. Bu depolarda okutmasız onay reddedilir.</value>
   </data>
   <data name="Help.SUPERVISORPIN.Purpose" xml:space="preserve">
     <value>Sorumlu onayı isteyen bir çalışan okutmasını onaylamakta kullandığınız PIN'i belirleyin.</value>

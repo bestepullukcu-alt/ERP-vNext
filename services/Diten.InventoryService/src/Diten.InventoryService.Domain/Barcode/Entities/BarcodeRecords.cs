@@ -1,3 +1,4 @@
+using Diten.InventoryService.Domain.Barcode.Enums;
 using Diten.InventoryService.Domain.Entities;
 
 namespace Diten.InventoryService.Domain.Barcode.Entities;
@@ -28,7 +29,7 @@ public sealed class SupervisorPin : EntityBase
     public DateTimeOffset? LockedUntil { get; set; }
 }
 
-/// <summary>The company's MOD-0182 setting (pack §4.4) — one per company, compare-and-set on <see cref="EntityBase.Version"/>. DL-1 members.</summary>
+/// <summary>The company's MOD-0182 setting (pack §4.4) — one per company, compare-and-set on <see cref="EntityBase.Version"/>. DL-1 members + DL-3's list.</summary>
 public sealed class BarcodeSettings : EntityBase
 {
     public int SilentDeviceHours { get; set; }
@@ -42,6 +43,12 @@ public sealed class BarcodeSettings : EntityBase
     public int PinValidityDays { get; set; }
 
     public int ScanSessionMaxMinutes { get; set; }
+
+    /// <summary>
+    /// DL-3 (pack §4.4, Q-9 = A): the company's warehouses where a MOD-0178 / MOD-0181 confirmation needs a scan session. Empty by default (no
+    /// warehouse is scan-required); a record written before DL-3 has none stored and reads as empty.
+    /// </summary>
+    public List<Guid> ScanRequiredWarehouseIds { get; set; } = [];
 }
 
 /// <summary>
@@ -65,4 +72,36 @@ public sealed class BarcodeCommandRequest : EntityBase
     public int ResponseStatus { get; set; }
 
     public string ResponseBody { get; set; } = string.Empty;
+}
+
+/// <summary>
+/// DL-3 (pack §4.5, §8.7): a scan session bound to ONE MOD-0178 / MOD-0181 confirmation. INSERT-ONLY, written inside the confirmation's own
+/// transaction (a confirmation that is rolled back leaves none); <see cref="SessionId"/> is unique per company, so of two confirmations with
+/// one session exactly one commits. It is not stock and carries no quantity. It is not a MOD-0182 command: the confirmation's own central
+/// record covers it (pack §21).
+/// </summary>
+public sealed class ScanSessionBinding : EntityBase
+{
+    public Guid SessionId { get; set; }
+
+    /// <summary><c>MOD-0178</c> or <c>MOD-0181</c> — whose confirmation consumed the session.</summary>
+    public string Module { get; set; } = string.Empty;
+
+    public ScanSessionTargetKind TargetKind { get; set; }
+
+    /// <summary>The task (putaway / pick) or the count.</summary>
+    public Guid TargetId { get; set; }
+
+    /// <summary>The confirmation's line: the count line's id (entry), null for a task confirmation or a found line before it exists.</summary>
+    public string? LineRef { get; set; }
+
+    /// <summary>The bin the confirmation acted on (the bin-equality rule's value).</summary>
+    public Guid LocationId { get; set; }
+
+    /// <summary>The session's events that were counted (the confirming user's own events of this work, oldest first).</summary>
+    public List<Guid> ScanIds { get; set; } = [];
+
+    public DateTimeOffset ConsumedAt { get; set; }
+
+    public Guid ConsumedBy { get; set; }
 }

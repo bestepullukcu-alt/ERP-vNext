@@ -75,7 +75,12 @@ public static class BarcodeRequestReader
 
         /// <summary>The whole company setting (draft §4.1 <c>updateBarcodeSettings</c>): every member named.</summary>
         public BarcodeSettingsInput Settings() => new(Int("silentDeviceHours"), Int("lowBatteryPercent"), Int("pinMaxAttempts"), Int("pinLockMinutes"),
-            Int("pinValidityDays"), Int("scanSessionMaxMinutes"));
+            Int("pinValidityDays"), Int("scanSessionMaxMinutes"), OptionalUuids("scanRequiredWarehouseIds"));
+
+        /// <summary>An array of canonical UUIDs, or null when the member is absent (DL-3 <c>scanRequiredWarehouseIds</c>).</summary>
+        public IReadOnlyList<Guid>? OptionalUuids(string name)
+            => Strings(name)?.Select(raw => BarcodeSupport.TryParseId(raw, out var id) ? id : throw new FormatException($"{name} must hold canonical UUIDs."))
+                .ToList();
 
         public bool? OptionalBool(string name)
         {
@@ -199,7 +204,8 @@ public static class BarcodeRequestReader
     public static readonly HashSet<string> OverrideMembers = new(StringComparer.Ordinal) { "idempotencyKey", "supervisorUserId", "pin", "note" };
 
     public static readonly HashSet<string> SettingsMembers = new(StringComparer.Ordinal)
-        { "idempotencyKey", "silentDeviceHours", "lowBatteryPercent", "pinMaxAttempts", "pinLockMinutes", "pinValidityDays", "scanSessionMaxMinutes" };
+        { "idempotencyKey", "silentDeviceHours", "lowBatteryPercent", "pinMaxAttempts", "pinLockMinutes", "pinValidityDays", "scanSessionMaxMinutes",
+            "scanRequiredWarehouseIds" };
 
     public static readonly HashSet<string> PinMembers = new(StringComparer.Ordinal) { "idempotencyKey", "pin" };
 

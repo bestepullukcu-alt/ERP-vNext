@@ -1,5 +1,7 @@
 using System.Globalization;
 using Diten.InventoryService.Application.Common.Models;
+using Diten.InventoryService.Application.Features.Barcode;
+using Diten.InventoryService.Application.Features.Barcode.Ports;
 using Diten.InventoryService.Application.Features.Inventory.Ports;
 using Diten.InventoryService.Application.Features.PickTasks.Commands;
 using Diten.InventoryService.Application.Features.PutawayTasks;
@@ -7,6 +9,7 @@ using Diten.InventoryService.Application.Features.PutawayTasks.Handlers.CommandH
 using Diten.InventoryService.Application.Features.PutawayTasks.Services;
 using Diten.InventoryService.Application.Features.Warehouse;
 using Diten.InventoryService.Application.Features.Warehouse.Services;
+using Diten.InventoryService.Domain.Barcode.Enums;
 using Diten.InventoryService.Domain.Rules;
 using Diten.InventoryService.Domain.Warehouse.Entities;
 using Diten.InventoryService.Domain.Warehouse.Enums;
@@ -76,14 +79,21 @@ public sealed class ClaimPickTaskHandler : PickCommandHandler, IRequestHandler<C
 /// supervisor, quantity ≤ remaining (whole bucket for a serial SKU), the Staging node's storage-condition fit (§8.12's target rule applied to
 /// Staging), recall (§8.5), the bucket still AVAILABLE, the serial bucket, the ledger lookup of the unresolved Refused siblings; transaction 1;
 /// the posting with the reservation id; the result write. INVENTORY's RESERVATION_* refusals make the confirmation Refused (the ledger 4xx rule).
+/// <para>MOD-0182 DL-3 (X-2, CCC-33 / CCC-79): the scan-session gate (the bin is the task's source; no override — Q-3) before the Staging
+/// checks; a valid session is bound in transaction 1 (the engine's port). Setting off and no <c>scan-session:</c> prefix → as before.</para>
 /// </summary>
 public sealed class ConfirmPickTaskHandler : PickCommandHandler, IRequestHandler<ConfirmPickTaskCommand, Response<WarehouseTaskDto>>
 {
     private readonly PutawayChecks _checks;
+    private readonly IScanSessionGate _scanGate;
 
     public ConfirmPickTaskHandler(IWarehouseTaskRepository repository, PutawayTaskReads reads, PutawayTaskSupport support, PutawayPostingEngine engine,
-        PutawayChecks checks)
-        : base(repository, reads, support, engine) => _checks = checks;
+        PutawayChecks checks, IScanSessionGate scanGate)
+        : base(repository, reads, support, engine)
+    {
+        _checks = checks;
+        _scanGate = scanGate;
+    }
 
     public async Task<Response<WarehouseTaskDto>> Handle(ConfirmPickTaskCommand request, CancellationToken ct)
     {
@@ -115,6 +125,11 @@ public sealed class ConfirmPickTaskHandler : PickCommandHandler, IRequestHandler
             return PutawayTaskSupport.Fail<WarehouseTaskDto>(WarehouseErrorCodes.QuantityExceedsRemaining, "The quantity exceeds the remaining quantity of the task.", 422,
                 Details(task, null, ("remainingQuantity", PutawayTaskSupport.Q(remaining))));
         }
+
+        // MOD-0182 DL-3: the scan-session gate — the bin read must be the task's source
+        var scan = await _scanGate.CheckAsync(new ScanGateRequest(task.WarehouseId, scanRef,
+            new ScanSessionTarget(ScanSessionTargetKind.PickConfirmation, task.Id, null, task.FromLocationId), Support.UserId), ct);
+        if (scan.IsRefused) return PutawayTaskSupport.Fail<WarehouseTaskDto>(scan.ErrorCode!, scan.Message!, ScanGateDecision.RefusalStatus, Details(task));
 
         var staging = task.ToLocationId ?? throw new InvalidOperationException("A pick task has no Staging target.");
         if (await _checks.StorageFitAsync<WarehouseTaskDto>(task.SkuId, task.SkuLevel, staging, ct) is { } fit) return fit;
@@ -167,7 +182,22 @@ public sealed class ConfirmPickTaskHandler : PickCommandHandler, IRequestHandler
             ["serialIds"] = PutawayTaskSupport.Json(confirmation.SerialIds), ["reservationId"] = task.ReservationId?.ToString("D"), ["channel"] = input.Channel.ToString()
         }, request.IdempotencyKey, WarehouseContract.OpConfirmPickTask, fingerprint);
 
-        var (written, twin) = await SaveKeyedAsync(copy, task.Version, [recorded], WarehouseContract.OpConfirmPickTask, request.IdempotencyKey, fingerprint, ct);
+        if (scan.Claim is { } claim) _scanGate.Hold(claim);
+        (bool Written, Response<WarehouseTaskDto>? Replay) saved;
+        try
+        {
+            saved = await SaveKeyedAsync(copy, task.Version, [recorded], WarehouseContract.OpConfirmPickTask, request.IdempotencyKey, fingerprint, ct);
+        }
+        catch (ScanSessionConsumedException consumed)
+        {
+            return PutawayTaskSupport.Fail<WarehouseTaskDto>(BarcodeErrorCodes.SessionConsumed, consumed.Message, ScanGateDecision.RefusalStatus, Details(task));
+        }
+        finally
+        {
+            _scanGate.TakeHeld(); // never carried to a later write of this request
+        }
+
+        var (written, twin) = saved;
         if (!written)
         {
             if (twin is not null) return twin;

@@ -19,6 +19,9 @@ public static class BarcodeSettingsRules
     public const int MaxPinValidityDays = 365;
     public const int MaxScanSessionMaxMinutes = 480;
 
+    /// <summary>DL-3: at most this many scan-required warehouses in one setting (a request shape bound, 400 above it).</summary>
+    public const int MaxScanRequiredWarehouses = 200;
+
     /// <summary>The setting of a company that never wrote one (version 0).</summary>
     public static BarcodeSettings Defaults() => new()
     {
@@ -28,8 +31,17 @@ public static class BarcodeSettingsRules
         PinMaxAttempts = DefaultPinMaxAttempts,
         PinLockMinutes = DefaultPinLockMinutes,
         PinValidityDays = DefaultPinValidityDays,
-        ScanSessionMaxMinutes = DefaultScanSessionMaxMinutes
+        ScanSessionMaxMinutes = DefaultScanSessionMaxMinutes,
+        ScanRequiredWarehouseIds = []
     };
+
+    /// <summary>DL-3: the stored form of the scan-required list — distinct, in a stable (ordinal "D") order, so equal lists are equal bytes.</summary>
+    public static List<Guid> NormalWarehouseList(IEnumerable<Guid> ids)
+        => ids.Distinct().OrderBy(id => id.ToString("D"), StringComparer.Ordinal).ToList();
+
+    /// <summary>DL-3 (pack §4.4, §8.7): is the warehouse scan-required in this company's setting?</summary>
+    public static bool IsScanRequired(BarcodeSettings? settings, Guid warehouseId)
+        => settings is not null && settings.ScanRequiredWarehouseIds.Contains(warehouseId);
 
     /// <summary>The first member out of its range (camelCase wire name + its range), or null when every member is in range.</summary>
     public static string? RangeError(int silentDeviceHours, int lowBatteryPercent, int pinMaxAttempts, int pinLockMinutes, int pinValidityDays,

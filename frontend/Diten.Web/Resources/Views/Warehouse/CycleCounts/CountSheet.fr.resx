@@ -16,6 +16,9 @@
   <data name="CycleCount.Action.AddFound" xml:space="preserve"><value>Ajouter un Stock Trouvé</value></data>
   <data name="CycleCount.Action.Confirm" xml:space="preserve"><value>Confirmer</value></data>
   <data name="CycleCount.Action.Submit" xml:space="preserve"><value>Soumettre le Comptage</value></data>
+  <data name="CycleCount.Error.BARCODE_SESSION_REQUIRED" xml:space="preserve"><value>La lecture est obligatoire dans cet entrepôt : lisez les codes-barres avec un terminal avant de confirmer.</value></data>
+  <data name="CycleCount.Error.BARCODE_SESSION_CONSUMED" xml:space="preserve"><value>Cette session de lecture a déjà servi à une confirmation ; scannez à nouveau.</value></data>
+  <data name="CycleCount.Error.BARCODE_SESSION_INVALID" xml:space="preserve"><value>Les lectures ne correspondent pas à cette confirmation (utilisateur, tâche, emplacement ou délai) ; scannez à nouveau.</value></data>
   <data name="CycleCount.Error.COMPANY_NOT_SELECTED" xml:space="preserve"><value>Sélectionnez d'abord une société.</value></data>
   <data name="CycleCount.Error.COUNT_ADJUSTMENT_INTEGRITY" xml:space="preserve"><value>La clé de la correction est détenue par un autre mouvement. Résolvez le problème d'intégrité.</value></data>
   <data name="CycleCount.Error.COUNT_ASSIGNEE_DIRECTORY_UNAVAILABLE" xml:space="preserve"><value>L'annuaire des utilisateurs est inaccessible pour le moment. Réessayez plus tard.</value></data>

@@ -101,9 +101,11 @@ public sealed class SingleSystemOfRecordArchitectureTests
         // (pack §3, own BarcodeCollections). None is stock: no document carries a quantity.
         // DL-4 (X-5, the same owner decision — confirmed for DL-4 in ct-owner-decisions-2026-11-27-02 #2): + the label files (PDF bytes), the
         // insert-only print jobs and the label templates — no quantity either.
+        // DL-3 (X-5, owner decision CCC-39, ct-owner-decisions-2026-12-07-01): + the insert-only session bindings (one session, one MOD-0178 /
+        // MOD-0181 confirmation; ids and scan ids only) — no quantity either.
         Assert.Equal(["wms_barcode_command_requests", "wms_barcode_devices", "wms_barcode_label_files", "wms_barcode_label_prints",
                 "wms_barcode_label_templates", "wms_barcode_override_attempts", "wms_barcode_scan_events", "wms_barcode_scan_overrides",
-                "wms_barcode_settings", "wms_barcode_supervisor_pins"],
+                "wms_barcode_session_bindings", "wms_barcode_settings", "wms_barcode_supervisor_pins"],
             Diten.InventoryService.Persistence.Barcode.BarcodeCollections.All.OrderBy(x => x, StringComparer.Ordinal).ToList());
         // MOD-0179 (DL-1, XMC-001 X-5 decision Beste 2026-11-14) — the 3PL partner links, channels (secret references only, no secret value),
         // mappings and the command idempotency records, prefix wms_tpl_ (pack §3, own ThirdPartyLogisticsCollections). None is stock: no

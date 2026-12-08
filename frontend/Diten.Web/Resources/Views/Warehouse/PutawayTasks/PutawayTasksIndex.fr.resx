@@ -51,6 +51,9 @@
   <data name="Warehouse.Error.WMS_TASK_NOT_FOUND" xml:space="preserve"><value>La tâche est introuvable ; actualisez la liste.</value></data>
   <data name="Warehouse.Error.IDEMPOTENCY_KEY_REUSED" xml:space="preserve"><value>Cette demande a déjà été envoyée avec un autre contenu ; fermez la fenêtre et recommencez.</value></data>
   <data name="Warehouse.Error.REASON_REQUIRED" xml:space="preserve"><value>Saisissez un motif d’au moins 10 caractères.</value></data>
+  <data name="Warehouse.Error.BARCODE_SESSION_REQUIRED" xml:space="preserve"><value>La lecture est obligatoire dans cet entrepôt : lisez les codes-barres avec un terminal avant de confirmer.</value></data>
+  <data name="Warehouse.Error.BARCODE_SESSION_CONSUMED" xml:space="preserve"><value>Cette session de lecture a déjà servi à une confirmation ; scannez à nouveau.</value></data>
+  <data name="Warehouse.Error.BARCODE_SESSION_INVALID" xml:space="preserve"><value>Les lectures ne correspondent pas à cette confirmation (utilisateur, tâche, emplacement ou délai) ; scannez à nouveau.</value></data>
   <data name="Warehouse.Error.INSUFFICIENT_STOCK" xml:space="preserve"><value>Le stock à la source est insuffisant pour cette quantité.</value></data>
   <data name="Warehouse.Error.LOT_UNDER_RECALL" xml:space="preserve"><value>Le lot fait l’objet d’un rappel ; il ne peut pas être rangé.</value></data>
   <data name="Warehouse.Error.INVENTORY_UNAVAILABLE" xml:space="preserve"><value>Le service de stock est injoignable ; rien n’a été enregistré. Réessayez dans un instant.</value></data>

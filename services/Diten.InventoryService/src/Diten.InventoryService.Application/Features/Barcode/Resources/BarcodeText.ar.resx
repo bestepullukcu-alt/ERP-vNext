@@ -47,6 +47,10 @@
   <data name="Error.BARCODE_PIN_INVALID" xml:space="preserve"><value>رمز PIN غير صحيح.</value></data>
   <data name="Error.BARCODE_PIN_LOCKED" xml:space="preserve"><value>رمز PIN مقفل؛ حاول لاحقًا.</value></data>
   <data name="Error.BARCODE_SESSION_INVALID" xml:space="preserve"><value>جلسة المسح هذه تخص مستخدمًا آخر.</value></data>
+  <data name="Error.BARCODE_SESSION_REQUIRED" xml:space="preserve"><value>المسح إلزامي في هذا المستودع؛ امسح المنتج والموقع أولاً.</value></data>
+  <data name="Error.BARCODE_SESSION_CONSUMED" xml:space="preserve"><value>استُخدمت جلسة المسح هذه في تأكيد سابق؛ امسح مرة أخرى.</value></data>
+  <data name="Error.BARCODE_SESSION_INVALID.Gate" xml:space="preserve"><value>عمليات المسح لا تطابق هذا التأكيد (المستخدم أو المهمة أو الموقع أو الوقت)؛ امسح مرة أخرى.</value></data>
+  <data name="Gate.SupervisorApproval" xml:space="preserve"><value>موافقة المشرف — {0}، {1} UTC</value></data>
   <data name="Error.BARCODE_PAIRING_EXPIRED" xml:space="preserve"><value>انتهت صلاحية رمز الاقتران؛ يلزم رمز جديد.</value></data>
   <data name="Error.BARCODE_PAIRING_INVALID" xml:space="preserve"><value>الرمز لا يخص هذا الجهاز أو أن الجهاز محظور.</value></data>
   <data name="Error.BARCODE_COMPANY_CODE_INVALID" xml:space="preserve"><value>صحّح رمز الشركة (من 2 إلى 5 أحرف كبيرة A-Z) قبل تسجيل جهاز.</value></data>

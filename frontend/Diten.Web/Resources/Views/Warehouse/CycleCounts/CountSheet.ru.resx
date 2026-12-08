@@ -16,6 +16,9 @@
   <data name="CycleCount.Action.AddFound" xml:space="preserve"><value>Добавить Найденный Остаток</value></data>
   <data name="CycleCount.Action.Confirm" xml:space="preserve"><value>Подтвердить</value></data>
   <data name="CycleCount.Action.Submit" xml:space="preserve"><value>Отправить Инвентаризацию</value></data>
+  <data name="CycleCount.Error.BARCODE_SESSION_REQUIRED" xml:space="preserve"><value>На этом складе сканирование обязательно: отсканируйте штрихкоды терминалом перед подтверждением.</value></data>
+  <data name="CycleCount.Error.BARCODE_SESSION_CONSUMED" xml:space="preserve"><value>Этот сеанс сканирования уже использован для подтверждения; отсканируйте заново.</value></data>
+  <data name="CycleCount.Error.BARCODE_SESSION_INVALID" xml:space="preserve"><value>Сканирования не соответствуют этому подтверждению (пользователь, задание, ячейка или время); отсканируйте заново.</value></data>
   <data name="CycleCount.Error.COMPANY_NOT_SELECTED" xml:space="preserve"><value>Сначала выберите компанию.</value></data>
   <data name="CycleCount.Error.COUNT_ADJUSTMENT_INTEGRITY" xml:space="preserve"><value>Ключ корректировки занят другим движением. Устраните нарушение целостности.</value></data>
   <data name="CycleCount.Error.COUNT_ASSIGNEE_DIRECTORY_UNAVAILABLE" xml:space="preserve"><value>Каталог пользователей сейчас недоступен. Повторите попытку позже.</value></data>

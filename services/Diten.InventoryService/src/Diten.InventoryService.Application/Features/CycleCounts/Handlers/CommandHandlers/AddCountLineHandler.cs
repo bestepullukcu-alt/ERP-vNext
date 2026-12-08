@@ -1,8 +1,11 @@
 using Diten.InventoryService.Application.Common;
 using Diten.InventoryService.Application.Common.Models;
+using Diten.InventoryService.Application.Features.Barcode;
+using Diten.InventoryService.Application.Features.Barcode.Ports;
 using Diten.InventoryService.Application.Features.CycleCounting;
 using Diten.InventoryService.Application.Features.CycleCounting.Services;
 using Diten.InventoryService.Application.Features.CycleCounts.Commands;
+using Diten.InventoryService.Domain.Barcode.Enums;
 using Diten.InventoryService.Domain.CycleCounting.Entities;
 using Diten.InventoryService.Domain.CycleCounting.Enums;
 using Diten.InventoryService.Domain.CycleCounting.Repositories;
@@ -27,17 +30,22 @@ namespace Diten.InventoryService.Application.Features.CycleCounts.Handlers.Comma
 /// <para>MOD-0181-FU01 (pack §8.1): the line's display values are written once, here — SKU code / name from the SAME PRODUCT-MASTER read, the
 /// lot number from the lot the lot check read, the bin code from one location read before the write loop (outside the transaction). A value that
 /// cannot be read is left out; it never refuses the line. The <c>LineAdded</c> event does not carry them.</para>
+/// <para>MOD-0182 DL-3 (X-3, CCC-34 / CCC-79): after the count state check, the scan-session gate (the request's bin, no line yet) → 422
+/// <c>BARCODE_SESSION_REQUIRED</c> / <c>_INVALID</c> / <c>_CONSUMED</c>, nothing written; a valid session is bound in the line's transaction.</para>
 /// </summary>
 public sealed class AddCountLineHandler : CycleCountLineCommandHandler, IRequestHandler<AddCountLineCommand, Response<CycleCountLineDto>>
 {
     private readonly CycleCountProductFlags _products;
     private readonly ILotRepository _lots;
+    private readonly IScanSessionGate _scanGate;
 
-    public AddCountLineHandler(ICycleCountRepository repository, CycleCountSupport support, CycleCountProductFlags products, ILotRepository lots)
+    public AddCountLineHandler(ICycleCountRepository repository, CycleCountSupport support, CycleCountProductFlags products, ILotRepository lots,
+        IScanSessionGate scanGate)
         : base(repository, support)
     {
         _products = products;
         _lots = lots;
+        _scanGate = scanGate;
     }
 
     public async Task<Response<CycleCountLineDto>> Handle(AddCountLineCommand request, CancellationToken ct)
@@ -60,6 +68,12 @@ public sealed class AddCountLineHandler : CycleCountLineCommandHandler, IRequest
         var count = await Repository.FindAsync(request.CountId, ct);
         if (count is null) return CycleCountSupport.NotFound<CycleCountLineDto>();
         if (NotCounting(count) is { } notCounting) return notCounting;
+
+        // MOD-0182 DL-3: the scan-session gate — the bin read must be the request's bin
+        var scan = await _scanGate.CheckAsync(new ScanGateRequest(count.WarehouseId, scanRef,
+            new ScanSessionTarget(ScanSessionTargetKind.CountFoundLine, count.Id, null, input.LocationId), Support.UserId), ct);
+        if (scan.IsRefused) return CycleCountSupport.Fail<CycleCountLineDto>(scan.ErrorCode!, scan.Message!, ScanGateDecision.RefusalStatus);
+
         if (!count.ScopeBinIds.Contains(input.LocationId))
             return OutOfScope("The location is not a bin of this count's scope.", ("locationId", input.LocationId.ToString("D")));
         if (count.ScopeSkuIds.Count > 0 && !count.ScopeSkuIds.Contains(input.SkuId))
@@ -121,10 +135,15 @@ public sealed class AddCountLineHandler : CycleCountLineCommandHandler, IRequest
                     if (!await session.ReplaceCountAsync(head, count.Version, tx)) return new CycleCountWriteOutcome(0, found.Id);
                     await session.InsertLinesAsync([found], tx);
                     await session.InsertEventsAsync([lineAdded], tx);
+                    if (scan.Claim is { } claim) await _scanGate.ConsumeAsync(session, claim, tx);
                     return new CycleCountWriteOutcome(1, found.Id);
                 }, ct);
                 if (outcome.Affected == 1)
                     return Response<CycleCountLineDto>.Success(CycleCountReads.Line(found, CycleCountReads.ShowsExpected(head, callerReadsVariances: false)), 201);
+            }
+            catch (ScanSessionConsumedException consumed)
+            {
+                return CycleCountSupport.Fail<CycleCountLineDto>(BarcodeErrorCodes.SessionConsumed, consumed.Message, ScanGateDecision.RefusalStatus);
             }
             catch (CycleCountDuplicateException ex) when (ex.Index == CycleCountUniqueIndex.Line)
             {
