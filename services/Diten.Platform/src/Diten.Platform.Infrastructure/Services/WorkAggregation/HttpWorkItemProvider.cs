@@ -1,4 +1,5 @@
 using System.Text.Json;
+using Diten.Platform.Application.Contracts;
 using Diten.Platform.Application.Features.WorkAggregation;
 using Diten.Platform.Application.Features.WorkAggregation.Providers;
 using Diten.Platform.Infrastructure.Settings;
@@ -34,15 +35,18 @@ public sealed class HttpWorkItemProvider : IWorkItemProvider
 {
     private readonly RemoteWorkItemProviderOptions _row;
     private readonly RemoteWorkItemGateway _gateway;
+    private readonly IActorPermissionContext _permissions;
     private readonly ILogger<HttpWorkItemProvider> _logger;
 
     public HttpWorkItemProvider(
         RemoteWorkItemProviderOptions row,
         RemoteWorkItemGateway gateway,
+        IActorPermissionContext permissions,
         ILogger<HttpWorkItemProvider> logger)
     {
         _row = row;
         _gateway = gateway;
+        _permissions = permissions;
         _logger = logger;
     }
 
@@ -63,6 +67,24 @@ public sealed class HttpWorkItemProvider : IWorkItemProvider
         WorkItemActor actor,
         CancellationToken ct = default)
     {
+        /*
+         * A reader the row's RequiredPermission does not admit is NOT ASKED ABOUT — no call, and no failure.
+         *
+         * Asked from the CLAIMS (IActorPermissionContext), not `actor.Has`: `actor.GrantedPermissions` holds only the
+         * controller's fixed action keys, so it would deny this key to a reader who holds it. Returning an empty
+         * list here is honest, unlike the empty list the class doc forbids for an unreachable module: this reader
+         * has no work from this source, by definition, and a 403 turned into an ERROR source would put a permanent
+         * "unavailable" strip on a board that is complete.
+         */
+        if (!string.IsNullOrWhiteSpace(_row.RequiredPermission) && !_permissions.Has(_row.RequiredPermission))
+        {
+            _logger.LogDebug(
+                "Work-item provider {ProviderCode} skipped: the reader lacks {Permission}.",
+                _row.ProviderCode,
+                _row.RequiredPermission);
+            return [];
+        }
+
         // No deadline is imposed here on purpose: `ct` already carries this provider's budget from
         // GetMyWorkItemsHandler (WorkAggregation:Resilience:ProviderTimeout). A second one would be a second
         // operator answer to a single operator question.
