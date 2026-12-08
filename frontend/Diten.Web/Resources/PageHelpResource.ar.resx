@@ -3082,7 +3082,7 @@
     <value>اعتمد أو ارفض أو أعد الجرد</value>
   </data>
   <data name="Help.COUNTVARIANCES.Step2" xml:space="preserve">
-    <value>اضغط « اتخاذ قرار » واختر « اعتماد » أو « رفض » أو « إعادة الجرد »؛ يتطلب الرفض وإعادة الجرد سببًا. لا يمكن لمن جرد أو أرسل أن يعتمد.</value>
+    <value>اضغط « اتخاذ قرار » واختر « اعتماد » أو « رفض » أو « إعادة الجرد »؛ يتطلب الرفض وإعادة الجرد سببًا. لا يمكن لمن جرد أو أرسل أن يعتمد أو يرفض.</value>
   </data>
   <data name="Help.COUNTVARIANCES.Step3Title" xml:space="preserve">
     <value>أعد محاولة تصحيح مرفوض</value>

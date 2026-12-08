@@ -232,6 +232,28 @@ public sealed class CycleCountL10nAndHelpTests(WebApplicationFactory<Program> fa
         Assert.Contains($"ViewData[\"PageCode\"] = \"{code}\";", File.ReadAllText(Path.Combine([Web, "Views", .. view.Split('/')])), StringComparison.Ordinal);
     }
 
+    // CCC-83 (DL-7 AA-7 / D-26): the four-eyes rule covers reject too (RejectCountVarianceHandler → COUNT_SELF_APPROVAL_FORBIDDEN), so Step2 names
+    // both verbs in every language — worded like the screen's own SelfApprovalNote.
+    public static readonly TheoryData<string, string> SelfDecisionSentences = new()
+    {
+        { "en", "The person who counted or submitted cannot approve or reject." },
+        { "tr", "Sayan ya da gönderen kişi onaylayamaz ve reddedemez." },
+        { "fr", "La personne qui a compté ou soumis ne peut ni approuver ni rejeter." },
+        { "es", "Quien contó o envió no puede aprobar ni rechazar." },
+        { "zh", "盘点人或提交人不能审批或驳回。" },
+        { "ar", "لا يمكن لمن جرد أو أرسل أن يعتمد أو يرفض." },
+        { "ru", "Кто считал или отправлял, не может ни утвердить, ни отклонить." }
+    };
+
+    [Theory]
+    [MemberData(nameof(SelfDecisionSentences))]
+    public void CCC83_the_variances_help_step2_says_the_counter_or_submitter_can_neither_approve_nor_reject(string lang, string sentence)
+    {
+        var file = Path.Combine(Web, "Resources", $"PageHelpResource.{lang}.resx");
+        var step2 = Assert.Single(XDocument.Load(file).Root!.Elements("data"), d => (string?)d.Attribute("name") == "Help.COUNTVARIANCES.Step2");
+        Assert.Contains(sentence, step2.Element("value")!.Value, StringComparison.Ordinal);
+    }
+
     [Theory]
     [MemberData(nameof(Pages))]
     public async Task AC42_the_shell_panel_draws_the_pages_purpose_and_its_step_cards(string code, int steps, bool immediate, string view)

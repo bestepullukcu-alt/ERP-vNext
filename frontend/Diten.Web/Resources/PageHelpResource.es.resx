@@ -3082,7 +3082,7 @@
     <value>Aprobar, rechazar o recontar</value>
   </data>
   <data name="Help.COUNTVARIANCES.Step2" xml:space="preserve">
-    <value>Pulse « Decidir » y elija « Aprobar », « Rechazar » o « Recontar »; rechazar y recontar exigen un motivo. Quien contó o envió no puede aprobar.</value>
+    <value>Pulse « Decidir » y elija « Aprobar », « Rechazar » o « Recontar »; rechazar y recontar exigen un motivo. Quien contó o envió no puede aprobar ni rechazar.</value>
   </data>
   <data name="Help.COUNTVARIANCES.Step3Title" xml:space="preserve">
     <value>Reintentar una corrección rechazada</value>
