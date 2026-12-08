@@ -26,3 +26,10 @@ birleşmesinden sonra CT ölçer).
 
 `WarehouseProxy.KeyFor` Activity / Exceptions / Integration / Packing / Outbound ekranlarında da kullanılır; bu ekranlar okutma
 kodlarını almaz (kod yalnız onay uçlarından döner). Alırlarsa ailelerinde metin olmadığı için anahtar adı görünür. İş yok; not.
+
+## Hatta alma (2026-12-08)
+
+- `--no-ff` birleştirme: hat `b47e216bf` → **`0aac57353`** (standing CT onayı). Birleşik ağaç CT'nin ölçtüğü `c64876cf3` ağacıyla
+  birebir aynı (`git diff` boş).
+- vitest taban ölçümü: `dialog-one-implementation` ve `wcn-dialog-one-language` hat tabanı `b47e216bf`'de de 2 / 2 kırmızı (yol ayıracı)
+  → taban; bu dilimle ilgisiz.
