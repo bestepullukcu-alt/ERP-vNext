@@ -3,7 +3,7 @@ status: kayıt — sahip kararları alındı (Beste, 2026-12-07); bu belge yeni 
 decided: 2026-12-07
 module: MOD-0155, MOD-0168, MOD-0149
 work_packages: MOD-0155-FU09 (Visit Mobile Contract Alignment), MOD-0168-FU01 (Pre-Order Mobile Hardening), MOD-0149-FU01 (CRM Mobile API Envelope and Account Version) — üçü de yazılacak taslak paket
-decision_ids: K-FC-1…K-FC-17 (kapalı, birinci tur) — hepsi 2026-12-07
+decision_ids: K-FC-1…K-FC-17 (kapalı, birinci tur) — hepsi 2026-12-07; K-FU09-1…K-FU09-4 (kapalı, ikinci tur — 2026-12-08)
 ---
 
 # CRM mobil backend Faz C — sahip kararları (2026-12-07)
@@ -57,3 +57,18 @@ olarak ele alınır (gizlemenin sunucuda mı, yalnız temsilci rolü için mi ol
 
 - G8'in MOD-0149'a yerleşmesi commercial-suite sahibinin onayıdır (K-FC-1, K-FC-15).
 - Rakip okuma (MDM) ve `platform.workflow.tasks.cancel` hibesi Platform RBAC / MDM sahibinin bilgisine sunulur.
+
+## İkinci tur — FU09 paket yazımı sonrası (2026-12-08, Beste)
+
+MOD-0155-FU09 taslak paketi (`execution/domains/commercial-suite/module-packs/MOD-0155-FU09-visit-mobile-contract-alignment.md`)
+yazılırken birinci turun cevaplamadığı dört soru çıktı. Sahip (Beste) 2026-12-08'de cevapladı; koordinatör (CT) üzerinden
+iletildi. K-FU09-1, K-FU09-2 ve K-FU09-4'te paketteki öneri aynen kabul edildi; K-FU09-3'te öneri değişti.
+
+| Kimlik | Soru | Karar |
+|---|---|---|
+| K-FU09-1 | `event` türü ya da boş `VisitType` ile planlanmış ziyaret `kind=remote` ile başlatılırsa ne olur? (K-FC-2 yalnız `field-visit` için 409 diyordu) | `kind=remote` yalnız `remote-visit`, `phone` ve `digital-detailing` türünde geçerlidir. `event` ve boş tür dahil öteki her tür 409 `visit_remote_not_allowed`; her tür ayrı test |
+| K-FU09-2 | §5-9 set kodları ne olsun? | `crm-visit-feedback-outcome` (`outcomeCode`) ve `crm-visit-sample-item-type` (`itemType`). Setlerin içeriği ve yayımı Faz F işidir (veri sahibi + MOD-0048) |
+| K-FU09-3 | İki yeni set kodu Platform tüketilebilir set listesine (`BusinessReferenceData:ConsumableSets` — Platform ayarı ve kod varsayılanı) kim ekler? | FU09 kendisi ekler; Ali'ye düşmez. Beste: "bunu biz ekleyelim, platform tarafına da biz bakıyoruz." Bu, Platform servisindeki iki dosyanın yalnız bu satırları için XMC-001 başka modül dokunuş iznidir (sahip izni, 2026-12-08); Platform'un öteki satırları kapsam dışıdır |
+| K-FU09-4 | Kod doğrulaması eklenen `SubmitVisitReportCommand` ve `AmendVisitReportCommand` denetim borcunda mı kalsın? | İkisi de `ICentralAuditDeclaration` ile yol b'ye alınır; K2 sınıfı değildir. FU09 defterin `## Bilinen borç` listesinden toplam üç satır siler (onay, gönderme, düzeltme); CRM borç sayısı 3 düşer |
+
+Bu tur da push, PR, birleştirme, kod ya da dağıtım izni değildir; paket `draft` ve `runtime_code_allowed: false` kalır.
