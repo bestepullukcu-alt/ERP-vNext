@@ -9,6 +9,7 @@ using Diten.Shared.Core;
 using MediatR;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.ModelBinding;
 
 namespace Diten.ProcurementService.Api.Controllers;
 
@@ -26,6 +27,7 @@ namespace Diten.ProcurementService.Api.Controllers;
 public sealed class RequisitionsController : CustomBaseController
 {
     private const string IdempotencyKeyHeader = "Idempotency-Key";
+    private const string IfMatchHeader = "If-Match";
 
     private readonly IMediator _mediator;
 
@@ -114,6 +116,51 @@ public sealed class RequisitionsController : CustomBaseController
     public async Task<IActionResult> Submit(string requisitionId, CancellationToken cancellationToken)
     {
         var response = await _mediator.Send(new SubmitRequisitionCommand(requisitionId, ReadHeader(IdempotencyKeyHeader)), cancellationToken);
+        return CreateActionResultInstance(response);
+    }
+
+    /// <summary>
+    /// updateRequisition — contract 1.3.0 PATCH /requisitions/{requisitionId} (MOD-0141 DL-6): Draft only, full replacement of
+    /// lines + justification, <c>If-Match</c> required. The header is passed raw; the handler answers 403 → 404 → 409 → 422.
+    /// </summary>
+    [HttpPatch("{requisitionId}")]
+    [HasPermission("procurement.requisitions.update")]
+    public async Task<IActionResult> Update(string requisitionId, [FromBody] RequisitionUpdateRequest body, CancellationToken cancellationToken)
+    {
+        var command = new UpdateRequisitionCommand(requisitionId, ReadHeader(IfMatchHeader), body.Lines, body.Justification);
+        var response = await _mediator.Send(command, cancellationToken);
+        return CreateActionResultInstance(response);
+    }
+
+    /// <summary>
+    /// approveRequisition — contract 1.3.0 POST /requisitions/{requisitionId}/approve (MOD-0141 DL-7). The body is optional
+    /// (pack §8 Revizyon 5 / 6, F-3): a body-less request reaches the handler with a null reason (200), never 400 / 500.
+    /// </summary>
+    [HttpPost("{requisitionId}/approve")]
+    [HasPermission("procurement.requisitions.approve")]
+    public async Task<IActionResult> Approve(
+        string requisitionId,
+        [FromBody(EmptyBodyBehavior = EmptyBodyBehavior.Allow)] RequisitionDecisionRequest? body,
+        CancellationToken cancellationToken)
+    {
+        var command = new ApproveRequisitionCommand(requisitionId, ReadHeader(IdempotencyKeyHeader), body?.Reason);
+        var response = await _mediator.Send(command, cancellationToken);
+        return CreateActionResultInstance(response);
+    }
+
+    /// <summary>
+    /// rejectRequisition — contract 1.3.0 POST /requisitions/{requisitionId}/reject (MOD-0141 DL-7). A body-less request maps to
+    /// a null reason and is refused by the handler with 422 (after 403 → 404 → 409), not 400.
+    /// </summary>
+    [HttpPost("{requisitionId}/reject")]
+    [HasPermission("procurement.requisitions.approve")]
+    public async Task<IActionResult> Reject(
+        string requisitionId,
+        [FromBody(EmptyBodyBehavior = EmptyBodyBehavior.Allow)] RequisitionDecisionRequest? body,
+        CancellationToken cancellationToken)
+    {
+        var command = new RejectRequisitionCommand(requisitionId, ReadHeader(IdempotencyKeyHeader), body?.Reason);
+        var response = await _mediator.Send(command, cancellationToken);
         return CreateActionResultInstance(response);
     }
 
