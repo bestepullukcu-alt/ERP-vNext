@@ -254,7 +254,7 @@ public sealed class PutawayPickingPackingPermissionOnboardingMongoTests(Disposab
         }
     }
 
-    // Prompt NASIL (1): the production declaration (23 keys, read from MOD-0178's source) on real Mongo → 23 / 7 / 23 / 9 / 7.
+    // Prompt NASIL (1): the production declaration (read from MOD-0178's source) on real Mongo → state 1 (23 keys) 23 / 7 / 23 / 9 / 7; state 2 (+ warehouse.layout-view.read) 24 / 8 / 24 / 10 / 8.
     // Sabotage: the S3 keys out of the known set → the real manifest is refused → red.
     [OwnedMongoFact]
     public async Task Production_declaration_of_23_keys_converges_on_real_mongo_to_23_7_23_9_7()
@@ -266,7 +266,7 @@ public sealed class PutawayPickingPackingPermissionOnboardingMongoTests(Disposab
             await f.Service().GrantModuleWithKeysAsync(_tenantA, "PUTAWAY-PICKING-PACKING", declared, "fu31-mongo");
             await AssertTableAsync(f, _tenantA, PutawayPickingPackingEntitlementGrantProfileTests.ExpectedProduction(declared));
             var counts = await Task.WhenAll(AllRoles.Select(async r => (await f.RowsAsync(_tenantA, r)).Count));
-            Assert.Equal([23, 7, 23, 9, 7], counts);
+            Assert.Equal(declared.Contains("warehouse.layout-view.read", StringComparer.Ordinal) ? new[] { 24, 8, 24, 10, 8 } : new[] { 23, 7, 23, 9, 7 }, counts);
         }
         finally
         {

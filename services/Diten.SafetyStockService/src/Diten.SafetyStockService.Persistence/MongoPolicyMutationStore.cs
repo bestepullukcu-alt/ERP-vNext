@@ -10,13 +10,15 @@ public sealed class MongoPolicyMutationStore : IPolicyMutationStore
 {
     private readonly SafetyStockMongoContext _context;
     private readonly IPolicyAuditAppender _audit;
+    private readonly TimeProvider _clock;
     private readonly SemaphoreSlim _indexLock = new(1, 1);
     private bool _indexesReady;
 
-    public MongoPolicyMutationStore(SafetyStockMongoContext context, IPolicyAuditAppender audit)
+    public MongoPolicyMutationStore(SafetyStockMongoContext context, IPolicyAuditAppender audit, TimeProvider? clock = null)
     {
         _context = context;
         _audit = audit;
+        _clock = clock ?? TimeProvider.System;
     }
 
     public async Task<PolicyMutationResult> ExecuteAsync(PolicyMutationCommand command, ActorSeriesScope scope, CancellationToken cancellationToken)
@@ -104,7 +106,7 @@ public sealed class MongoPolicyMutationStore : IPolicyMutationStore
         var tenant = command.TenantId.ToString("D");
         var company = command.LegalEntityId.ToString("D");
         var actor = command.ActorId.ToString("D");
-        var now = DateTime.UtcNow;
+        var now = _clock.GetUtcNow().UtcDateTime;
 
         if (command.Operation == PolicyOperation.Create)
         {

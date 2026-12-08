@@ -4,16 +4,16 @@ using FluentValidation;
 namespace Diten.ProcurementService.Application.Features.PurchaseOrder.Validators;
 
 /// <summary>
-/// createPurchaseOrder validation (MOD-0141 §12): supplierId + currency zorunlu; ≥1 satır; her satır itemId+uomId
+/// createPurchaseOrder validation (MOD-0141 §12): supplierId zorunlu; ≥1 satır; her satır itemId+uomId
 /// zorunlu, quantity Decimal &amp; > 0, unitPrice Decimal &amp; ≥ 0 (float reddi). (İş kuralı 422 handler'da da
-/// zorlanır — contract Unprocessable. lineAmount/totalAmount girdi DEĞİL; server-computed.)
+/// zorlanır — contract Unprocessable. lineAmount/totalAmount girdi DEĞİL; server-computed.) MOD-0141 DL-6 (sahip kararı R-4,
+/// pack §8 Revizyon 3 F-1): para birimi kuralı burada YOK — boş para birimi handler'da 422 VALIDATION_FAILED alır (400 değil).
 /// </summary>
 public sealed class CreatePurchaseOrderValidator : AbstractValidator<CreatePurchaseOrderCommand>
 {
     public CreatePurchaseOrderValidator()
     {
         RuleFor(x => x.SupplierId).NotEmpty().WithMessage("supplierId zorunlu");
-        RuleFor(x => x.Currency).NotEmpty().WithMessage("currency zorunlu");
 
         RuleFor(x => x.Lines)
             .NotNull().WithMessage("en az bir satır zorunlu")

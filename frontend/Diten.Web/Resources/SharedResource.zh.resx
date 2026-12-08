@@ -1271,6 +1271,7 @@
   <data name="Nav.Page.RECALLSETTINGS" xml:space="preserve"><value>召回设置</value></data>
   <data name="Nav.Module.MRPREPLENISHMENT" xml:space="preserve"><value>物料需求计划与补货</value></data>
   <data name="Nav.Module.SAFETYSTOCKOPTIMIZATION" xml:space="preserve"><value>安全库存优化</value></data>
+  <data name="Nav.Module.SUPPLIERPORTAL" xml:space="preserve"><value>供应商门户</value></data>
   <data name="Nav.Module.DEMANDPLANNING" xml:space="preserve"><value>需求计划</value></data>
   <data name="Nav.Page.DEMANDPLANNING" xml:space="preserve"><value>需求计划</value></data>
   <data name="Nav.Domain.PHARMACOVIGILANCE" xml:space="preserve"><value>药物警戒</value></data>

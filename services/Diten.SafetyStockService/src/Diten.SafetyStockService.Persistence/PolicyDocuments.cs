@@ -59,6 +59,15 @@ public sealed class PolicyAuditDocument
     public DateTime? EffectiveUntilUtc { get; set; }
     public DateTime OccurredAtUtc { get; set; }
     public string CorrelationId { get; set; } = string.Empty;
+    // DL-2 (§21 r2 rows): activation source and technical versions; the K1 series hold row names the series and the
+    // held record ids with a reason code (no quantity, no personal data).
+    public string? ActivationSource { get; set; }
+    public long? PreviousVersion { get; set; }
+    public long? NextVersion { get; set; }
+    public string? SkuId { get; set; }
+    public string? WarehouseId { get; set; }
+    public List<string>? SubjectIds { get; set; }
+    public string? ReasonCode { get; set; }
 }
 
 public sealed class PolicyCommandReceiptDocument

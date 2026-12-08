@@ -47,6 +47,10 @@ public static class PutawayPickingPackingEntitlementGrantProfile
     public const string ActivityRead = PermissionPrefix + "activity.read";
     public const string IntegrationMonitorRead = PermissionPrefix + "integration-monitor.read";
 
+    // MOD-0018-FU32 DL-6 (a) (K-16 (a), decision record 12): MOD-0178-FU02's 3D warehouse view read — known here before
+    // FU02 declares it in the PUTAWAY-PICKING-PACKING manifest.
+    public const string LayoutViewRead = PermissionPrefix + "layout-view.read";
+
     /// <summary>The personal-data read (ship-to name / address) the Viewer never receives automatically.</summary>
     public const string PersonalDataReadKey = OutboundShipmentsRead;
 
@@ -70,9 +74,9 @@ public static class PutawayPickingPackingEntitlementGrantProfile
         ExceptionsRead, ActivityRead, IntegrationMonitorRead
     };
 
-    /// <summary>K-3 — the known set: 20 core + 3 S3. A declared <c>warehouse.</c> key outside it is refused (Ordinal).</summary>
+    /// <summary>K-3 — the known set: 20 core + 3 S3 + the 3D view read (FU32 DL-6 (a)) = 24. A declared <c>warehouse.</c> key outside it is refused (Ordinal).</summary>
     public static readonly IReadOnlySet<string> KnownKeys =
-        new HashSet<string>(CoreKeys.Concat(S3Keys), StringComparer.Ordinal);
+        new HashSet<string>(CoreKeys.Concat(S3Keys).Append(LayoutViewRead), StringComparer.Ordinal);
 
     public static readonly IReadOnlyList<PutawayPickingPackingRoleGrantTemplate> DedicatedRoles =
     [
@@ -88,7 +92,7 @@ public static class PutawayPickingPackingEntitlementGrantProfile
             new HashSet<string>(StringComparer.Ordinal)
             {
                 OutboundShipmentsRead, OutboundShipmentsCreate, OutboundShipmentsUpdate, OutboundShipmentsCancel,
-                OutboundShipmentsRelease, PackagesRead, ExceptionsRead, ActivityRead, IntegrationMonitorRead
+                OutboundShipmentsRelease, PackagesRead, ExceptionsRead, ActivityRead, IntegrationMonitorRead, LayoutViewRead
             }),
         new(
             OperatorRole,
@@ -96,7 +100,8 @@ public static class PutawayPickingPackingEntitlementGrantProfile
             "Confirms putaway and pick tasks and packs; does not see the ship-to address.",
             new HashSet<string>(StringComparer.Ordinal)
             {
-                PutawayTasksRead, PutawayTasksConfirm, PickTasksRead, PickTasksConfirm, PackagesRead, PackagesCreate, PackagesUpdate
+                PutawayTasksRead, PutawayTasksConfirm, PickTasksRead, PickTasksConfirm, PackagesRead, PackagesCreate, PackagesUpdate,
+                LayoutViewRead
             })
     ];
 

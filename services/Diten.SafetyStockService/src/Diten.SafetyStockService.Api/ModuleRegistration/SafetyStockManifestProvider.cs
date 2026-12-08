@@ -27,6 +27,8 @@ public sealed class SafetyStockManifestProvider : IModuleManifestProvider
             new("safety-stock.policies.create", "Create safety stock policy drafts", "Tenant"),
             new("safety-stock.policies.update", "Create safety stock policy revisions", "Tenant"),
             new("safety-stock.policies.submit", "Submit safety stock policies", "Tenant"),
-            new("safety-stock.policies.review", "Review safety stock policies", "Tenant")
+            new("safety-stock.policies.review", "Review safety stock policies", "Tenant"),
+            // MOD-0191 DL-2 (K2, S-6; AC-S23 (a)): API-only, Tenant scope, not in the Admin role template.
+            new("safety-stock.quantities.activate", "Activate approved safety stock quantities", "Tenant")
         ]);
 }

@@ -1,3 +1,4 @@
+using Diten.BuildingBlocks.CentralAudit;
 using Diten.ProcurementService.Application.Common;
 using Diten.ProcurementService.Domain.Entities;
 using Diten.ProcurementService.Domain.Repositories;
@@ -15,9 +16,11 @@ public sealed class PurchaseOrderRepository : IPurchaseOrderRepository
     private readonly IMongoCollection<PurchaseOrder> _purchaseOrders;
     private readonly Guid _tenantId;
     private readonly Guid _legalEntityId;
+    private readonly IMongoClient _client;
 
     public PurchaseOrderRepository(IMongoDatabase database, ITenantContext tenantContext)
     {
+        _client = database.Client;
         _purchaseOrders = database.GetCollection<PurchaseOrder>(RequisitionPoIndexConfiguration.PurchaseOrderCollectionName);
         _tenantId = tenantContext.TenantId;
         _legalEntityId = tenantContext.LegalEntityId;
@@ -108,8 +111,22 @@ public sealed class PurchaseOrderRepository : IPurchaseOrderRepository
             Builders<PurchaseOrder>.Filter.Eq(x => x.Version, expectedVersion));
 
         entity.Version = expectedVersion + 1;
-        var result = await _purchaseOrders.ReplaceOneAsync(filter, entity, cancellationToken: cancellationToken);
-        return result.ModifiedCount > 0;
+
+        // MOD-0141 DL-6 / DL-7 (§21, BL-501 path b; RequireEnlistment): the write and — only when it wrote — the running marked
+        // command's central-audit row in the SAME transaction (no marked command → no-op). An outbox failure aborts the write;
+        // a version mismatch writes nothing and files nothing.
+        using var session = await _client.StartSessionAsync(cancellationToken: cancellationToken);
+        return await session.WithTransactionAsync(async (s, ct) =>
+        {
+            var result = await _purchaseOrders.ReplaceOneAsync(s, filter, entity, cancellationToken: ct);
+            var written = result.ModifiedCount > 0;
+            if (written)
+            {
+                await CentralAuditTransaction.EnlistAsync(s, entity.Id, ct);
+            }
+
+            return written;
+        }, cancellationToken: cancellationToken);
     }
 
     public async Task<bool> DeleteAsync(Guid id, CancellationToken cancellationToken = default)

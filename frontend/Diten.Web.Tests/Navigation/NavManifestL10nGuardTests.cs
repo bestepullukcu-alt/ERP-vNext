@@ -188,6 +188,9 @@ public sealed class NavManifestL10nGuardTests
     // and asks for the entry to be deleted. A page-less manifest that is NOT listed here stays red; nothing else is relaxed.
     private static readonly IReadOnlyDictionary<string, string> PagelessUntil = new Dictionary<string, string>(StringComparer.Ordinal)
     {
+        // MOD-0148 P4 (WP-0148-P4 F6; S-6 closed — XMC-001 Beste 2026-12-07, CCC-77): the page-less Supplier Portal manifest carries only
+        // its two ApiPermissions keys; v1 has no screen. If MOD-0148 later declares a page, the expiry guard below forces this entry out
+        ["supplier-portal"] = "MOD-0148 Supplier Portal v1 sayfasız: P4 yalnız iki ApiPermissions anahtarı (paket §0.0 P4, §14); ekran v1 kapsamında yok",
         // MOD-0180 DL-1 (WP-0180-DL1-FIX-01; XMC-001 Beste 2026-11-13): WAVE-PLANNING ships its API keys first (the 0178 / 0181 "page-less first
         // slice" pattern) — its pages WAVES, WAVEPLANNER, WAVEEXCEPTIONS come with the DL-4 screens, and this entry is deleted then
         ["WAVE-PLANNING"] = "MOD-0180 Wave Planning ekran işi (DL-4: pano, planlayıcı, istisna kuyruğu — pack §23) bekleniyor",

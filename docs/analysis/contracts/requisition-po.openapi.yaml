@@ -8,7 +8,7 @@ info:
     Ürün kimliği MOD-0290'dan (consume), tedarikçi MOD-0140'tan (consume). Stok TUTMAZ.
     Tenant + Legal-Entity scoped; TenantId/LegalEntityId server-resolved (payload'da yok).
     Parasal alanlar Decimal (string); float YASAK; para birimi LE base currency.
-  version: 1.2.0                    # 1.1.0 → 1.2.0 (WP-PROC-COMMON-01 DL-4 = MOD-0141 DL-5): server-mode list parameters + statuses, list totals, exportRequisitions / exportPurchaseOrders (additive; existing ops unchanged)
+  version: 1.3.0                    # 1.2.0 → 1.3.0 (MOD-0141 DL-6 + DL-7 = WP-0141-APPROVAL-UPDATE-01 DL-1 + DL-2): updateRequisition / updatePurchaseOrder (PATCH, If-Match), approveRequisition / rejectRequisition, optional version + decision fields, ConcurrencyConflict response (additive; existing ops unchanged). 1.1.0 → 1.2.0 (WP-PROC-COMMON-01 DL-4 = MOD-0141 DL-5): server-mode list parameters + statuses, list totals, exportRequisitions / exportPurchaseOrders
   x-status: FROZEN                  # frozen 2026-09-23 (CT A2); implementation-accurate, additive-only sonrası genişletilir
   x-owner: MOD-0141
   x-authored-by: control-tower
@@ -91,6 +91,23 @@ paths:
         '200': { description: Talep soft-delete edildi }
         '404': { $ref: '#/components/responses/NotFound' }
         '409': { $ref: '#/components/responses/StateConflict' }
+    patch:
+      operationId: updateRequisition
+      summary: "(DL-6) Taslak talebi güncelle — tam değiştirme (lines, justification); yalnız Draft. procurement.requisitions.update. Hata önceliği 403 → 404 → 409 → 422; geçersiz gövde 422 (400 değil — bozuk JSON / yanlış tür çerçevenin 400'üdür). Başarı version'ı bir artırır."
+      parameters:
+        - { name: requisitionId, in: path, required: true, schema: { type: string } }
+        - { $ref: '#/components/parameters/IfMatch' }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/RequisitionUpsert' }
+      responses:
+        '200': { description: Talep güncellendi (yanıtta artmış version), content: { application/json: { schema: { $ref: '#/components/schemas/Requisition' } } } }
+        '403': { description: 'procurement.requisitions.update izni yok' }
+        '404': { description: 'NOT_FOUND (kayıt yok, silinmiş, başka şirketin ya da kiracının) | UNKNOWN_REFERENCE (gövdedeki ürün bilinmiyor; gövde doğrulamasının parçası, sıranın sonunda)', content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } } }
+        '409': { $ref: '#/components/responses/ConcurrencyConflict' }
+        '422': { description: 'VALIDATION_FAILED — If-Match eksik ya da tamsayı değil; gövde geçersiz (boş satır listesi, miktar > 0 değil, ondalık metin değil, itemId / uomId boş)', content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } } }
   /requisitions/bulk:
     delete:
       operationId: bulkDeleteRequisitions
@@ -116,6 +133,42 @@ paths:
         '200': { description: Onaya gönderildi, content: { application/json: { schema: { $ref: '#/components/schemas/Requisition' } } } }
         '404': { $ref: '#/components/responses/NotFound' }
         '409': { $ref: '#/components/responses/StateConflict' }
+  /requisitions/{requisitionId}/approve:
+    post:
+      operationId: approveRequisition
+      summary: "(DL-7) Submitted talebi onayla → Approved (modül içi onay; MOD-0023 bağı takip işi). procurement.requisitions.approve. Gönderen kendi talebini onaylayamaz (403). Gövde isteğe bağlı; gövdesiz istek 200. Hata önceliği 403 → 404 → 409 → 422."
+      parameters:
+        - { name: requisitionId, in: path, required: true, schema: { type: string } }
+        - { $ref: '#/components/parameters/IdempotencyKey' }
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/RequisitionDecision' }
+      responses:
+        '200': { description: "Onaylandı (aynı Idempotency-Key ile tekrar → mevcut kayıt, ikinci geçiş yok)", content: { application/json: { schema: { $ref: '#/components/schemas/Requisition' } } } }
+        '403': { description: 'procurement.requisitions.approve izni yok | REQUISITION_SELF_APPROVAL_FORBIDDEN — talebi gönderen kullanıcı kendi talebine karar veremez (istisna yok)', content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } } }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '409': { description: 'INVALID_STATE — talep Submitted değil, gönderen bilgisi (submittedBy) boş ya da eşzamanlı karar kazandı', content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } } }
+        '422': { description: 'VALIDATION_FAILED — Idempotency-Key eksik ya da boş; reason 1000 karakterden uzun', content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } } }
+  /requisitions/{requisitionId}/reject:
+    post:
+      operationId: rejectRequisition
+      summary: "(DL-7) Submitted talebi reddet → Rejected (son durum; talep kapalı kalır). procurement.requisitions.approve. Gerekçe zorunlu; gövdesiz istek 422 (400 değil). Hata önceliği 403 → 404 → 409 → 422."
+      parameters:
+        - { name: requisitionId, in: path, required: true, schema: { type: string } }
+        - { $ref: '#/components/parameters/IdempotencyKey' }
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/RequisitionDecision' }
+      responses:
+        '200': { description: "Reddedildi (aynı Idempotency-Key ile tekrar → mevcut kayıt, ikinci geçiş yok)", content: { application/json: { schema: { $ref: '#/components/schemas/Requisition' } } } }
+        '403': { description: 'procurement.requisitions.approve izni yok | REQUISITION_SELF_APPROVAL_FORBIDDEN — talebi gönderen kullanıcı kendi talebine karar veremez (istisna yok)', content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } } }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '409': { description: 'INVALID_STATE — talep Submitted değil, gönderen bilgisi (submittedBy) boş ya da eşzamanlı karar kazandı', content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } } }
+        '422': { description: 'VALIDATION_FAILED — Idempotency-Key eksik ya da boş; reason boş ya da 1000 karakterden uzun', content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } } }
   /purchase-orders:
     post:
       operationId: createPurchaseOrder
@@ -135,7 +188,7 @@ paths:
       responses:
         '201': { description: PO oluşturuldu, content: { application/json: { schema: { $ref: '#/components/schemas/PurchaseOrder' } } } }
         '404': { $ref: '#/components/responses/UnknownSupplierOrItem' }
-        '422': { $ref: '#/components/responses/Unprocessable' }
+        '422': { $ref: '#/components/responses/Unprocessable', description: "(1.3.0) VALIDATION_FAILED — ayrıca boş para birimi (alan yok, boş metin ya da yalnız boşluk; MOD-0141 DL-6, sahip kararı R-4); SUPPLIER_NOT_TRANSACTABLE — tedarikçinin çağıran şirketle ilişkisi Active değil (MOD-0140 DL-6)" }
     get:
       operationId: listPurchaseOrders
       parameters:
@@ -195,6 +248,23 @@ paths:
         '200': { description: PO soft-delete edildi }
         '404': { $ref: '#/components/responses/NotFound' }
         '409': { $ref: '#/components/responses/StateConflict' }
+    patch:
+      operationId: updatePurchaseOrder
+      summary: "(DL-6) Taslak siparişi güncelle — tam değiştirme (lines, currency, sourceSystem, externalRef); yalnız Draft. supplierId / requisitionId değiştirilemez (verilmemişse korunur; farklıysa 422). Satırdaki poLineId korunur; kimliksiz satır yeni poLineId alır; gövdede olmayan satır kalkar. lineAmount / totalAmount sunucuda yeniden hesaplanır. procurement.purchase-orders.update. Hata önceliği 403 → 404 → 409 → 422."
+      parameters:
+        - { name: poId, in: path, required: true, schema: { type: string } }
+        - { $ref: '#/components/parameters/IfMatch' }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/PurchaseOrderUpdate' }
+      responses:
+        '200': { description: Sipariş güncellendi (yanıtta artmış version), content: { application/json: { schema: { $ref: '#/components/schemas/PurchaseOrder' } } } }
+        '403': { description: 'procurement.purchase-orders.update izni yok' }
+        '404': { description: 'NOT_FOUND (kayıt yok, silinmiş, başka şirketin ya da kiracının) | UNKNOWN_REFERENCE (gövdedeki ürün bilinmiyor; gövde doğrulamasının parçası, sıranın sonunda)', content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } } }
+        '409': { $ref: '#/components/responses/ConcurrencyConflict' }
+        '422': { description: 'VALIDATION_FAILED — If-Match eksik ya da tamsayı değil; gövde geçersiz (boş satır listesi, miktar > 0 değil, birim fiyat < 0, ondalık metin değil, itemId / uomId boş, para birimi boş); farklı supplierId / requisitionId; kayıtta olmayan ya da iki kez geçen poLineId', content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } } }
   /purchase-orders/bulk:
     delete:
       operationId: bulkDeletePurchaseOrders
@@ -224,6 +294,7 @@ components:
   securitySchemes: { bearerAuth: { type: http, scheme: bearer, bearerFormat: JWT } }
   parameters:
     IdempotencyKey: { name: Idempotency-Key, in: header, required: true, schema: { type: string } }
+    IfMatch: { name: If-Match, in: header, required: true, description: "(1.3.0) kaydın version değeri (tamsayı; 0 geçerlidir — yeni taslak 0 ile doğar). Eksik ya da tamsayı değil → 422 VALIDATION_FAILED; kayıttakinden farklı → 409 CONCURRENCY_CONFLICT", schema: { type: integer, minimum: 0 } }
   schemas:
     Decimal: { type: string, pattern: '^-?\d+(\.\d+)?$' }
     RequisitionStatus: { type: string, enum: [Draft, Submitted, Approved, Rejected, Converted, Cancelled] }
@@ -252,6 +323,17 @@ components:
         justification: { type: string, nullable: true }
         workflowInstanceId: { type: string, nullable: true }
         contractVersion: { type: string }
+        version: { type: integer, description: "(1.3.0) kaydın sürümü — PATCH için If-Match değeri; her başarılı yazmada artar; yeni taslak 0" }
+        submittedBy: { type: string, nullable: true, description: "(1.3.0) talebi gönderen kullanıcının kimliği (sunucu yazar)" }
+        submittedAt: { type: string, format: date-time, nullable: true, description: "(1.3.0) gönderim anı (UTC; sunucu yazar)" }
+        decidedBy: { type: string, nullable: true, description: "(1.3.0) onaylayan ya da reddeden kullanıcının kimliği (sunucu yazar)" }
+        decidedAt: { type: string, format: date-time, nullable: true, description: "(1.3.0) karar anı (UTC; sunucu yazar)" }
+        decisionReason: { type: string, nullable: true, description: "(1.3.0) karar gerekçesi (redde zorunlu; en çok 1000 karakter)" }
+    RequisitionDecision:
+      type: object
+      description: "(1.3.0) onay / red gövdesi; gövdesiz istek reason boş sayılır"
+      properties:
+        reason: { type: string, nullable: true, maxLength: 1000, description: "trim sonrası; redde zorunlu, onayda isteğe bağlı" }
     PoLine:
       type: object
       required: [itemId, quantity, uomId, unitPrice]
@@ -273,6 +355,17 @@ components:
         lines: { type: array, items: { $ref: '#/components/schemas/PoLine' } }
         sourceSystem: { type: string, nullable: true }
         externalRef: { type: string, nullable: true }
+    PurchaseOrderUpdate:
+      type: object
+      description: "(1.3.0) PATCH gövdesi — tam değiştirme. supplierId / requisitionId isteğe bağlıdır: yoksa, null ya da boşsa korunur; verilmişse kayıttakiyle aynı olmalıdır (aksi 422)"
+      required: [currency, lines]
+      properties:
+        supplierId: { type: string, nullable: true }
+        requisitionId: { type: string, nullable: true }
+        currency: { type: string, description: "LE base currency; boş → 422" }
+        lines: { type: array, items: { $ref: '#/components/schemas/PoLine' }, description: "poLineId taşıyan satır o kimlikle kalır; taşımayan yeni satırdır" }
+        sourceSystem: { type: string, nullable: true }
+        externalRef: { type: string, nullable: true }
     PurchaseOrder:
       type: object
       properties:
@@ -285,6 +378,7 @@ components:
         totalAmount: { $ref: '#/components/schemas/Decimal' }
         workflowInstanceId: { type: string, nullable: true }
         contractVersion: { type: string }
+        version: { type: integer, description: "(1.3.0) kaydın sürümü — PATCH için If-Match değeri; her başarılı yazmada artar; yeni taslak 0" }
     Error:
       type: object
       properties:
@@ -303,3 +397,6 @@ components:
     Unprocessable:
       description: İş kuralı/validation ihlali
       content: { application/json: { schema: { $ref: '#/components/schemas/Error' }, example: { error: { code: VALIDATION_FAILED, message: "en az bir satır zorunlu", correlationId: req-4 }, contractVersion: v1 } } }
+    ConcurrencyConflict:
+      description: "(1.3.0) PATCH çakışması — INVALID_STATE (kayıt Draft değil) | CONCURRENCY_CONFLICT (If-Match kayıttaki version'dan farklı ya da yarışı başka yazma kazandı; kayıt değişmez, sessiz üzerine yazma yok)"
+      content: { application/json: { schema: { $ref: '#/components/schemas/Error' }, example: { error: { code: CONCURRENCY_CONFLICT, message: "kayıt değişti, yeniden yükleyin", correlationId: req-5 }, contractVersion: v1 } } }

@@ -1272,6 +1272,7 @@
   <data name="Nav.Page.RECALLSETTINGS" xml:space="preserve"><value>Paramètres de rappel</value></data>
   <data name="Nav.Module.MRPREPLENISHMENT" xml:space="preserve"><value>Planification des besoins en matières et réapprovisionnement</value></data>
   <data name="Nav.Module.SAFETYSTOCKOPTIMIZATION" xml:space="preserve"><value>Optimisation du stock de sécurité</value></data>
+  <data name="Nav.Module.SUPPLIERPORTAL" xml:space="preserve"><value>Portail fournisseurs</value></data>
   <data name="Nav.Module.DEMANDPLANNING" xml:space="preserve"><value>Planification de la demande</value></data>
   <data name="Nav.Page.DEMANDPLANNING" xml:space="preserve"><value>Planification de la demande</value></data>
   <data name="Nav.Domain.PHARMACOVIGILANCE" xml:space="preserve"><value>Pharmacovigilance (surveillance des médicaments)</value></data>

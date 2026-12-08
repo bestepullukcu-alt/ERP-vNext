@@ -124,7 +124,7 @@ public sealed class CreatePurchaseOrderHandler : IRequestHandler<CreatePurchaseO
             SupplierId = supplierId,
             RequisitionId = requisitionId,
             Status = PoStatusEnum.Draft,
-            Currency = request.Currency.Trim(),
+            Currency = request.Currency!.Trim(),
             Lines = poLines,
             TotalAmount = PurchaseOrderValidationRules.ComputeTotal(poLines.Select(l => l.LineAmount)),
             SourceSystem = string.IsNullOrWhiteSpace(request.SourceSystem) ? null : request.SourceSystem!.Trim(),

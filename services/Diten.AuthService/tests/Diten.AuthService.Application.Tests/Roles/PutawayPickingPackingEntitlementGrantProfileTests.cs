@@ -54,10 +54,10 @@ public sealed class PutawayPickingPackingEntitlementGrantProfileTests
     public static IReadOnlyDictionary<string, string[]> ExpectedProduction(IReadOnlyCollection<string> declared) => new Dictionary<string, string[]>
     {
         ["Admin"] = declared.Order(StringComparer.Ordinal).ToArray(),
-        ["Viewer"] = Expected20["Viewer"].Concat(S3).Order(StringComparer.Ordinal).ToArray(),
+        ["Viewer"] = Expected20["Viewer"].Concat(S3).Concat(declared.Where(key => key == "warehouse.layout-view.read")).Order(StringComparer.Ordinal).ToArray(),
         [Profile.SupervisorRole] = declared.Order(StringComparer.Ordinal).ToArray(),
-        [Profile.ShippingPlannerRole] = Expected20[Profile.ShippingPlannerRole].Concat(S3).Order(StringComparer.Ordinal).ToArray(),
-        [Profile.OperatorRole] = Expected20[Profile.OperatorRole]
+        [Profile.ShippingPlannerRole] = Expected20[Profile.ShippingPlannerRole].Concat(S3).Concat(declared.Where(key => key == "warehouse.layout-view.read")).Order(StringComparer.Ordinal).ToArray(),
+        [Profile.OperatorRole] = Expected20[Profile.OperatorRole].Concat(declared.Where(key => key == "warehouse.layout-view.read")).Order(StringComparer.Ordinal).ToArray()
     };
 
     /// <summary>
@@ -96,7 +96,7 @@ public sealed class PutawayPickingPackingEntitlementGrantProfileTests
     {
         Assert.Equal(Sorted(Fixture20), Sorted(Profile.CoreKeys));
         Assert.Equal(Sorted(S3), Sorted(Profile.S3Keys));
-        Assert.Equal(23, Profile.KnownKeys.Count);
+        Assert.Equal(24, Profile.KnownKeys.Count);
         Assert.Equal("putaway-picking-packing", Profile.ModuleCode);
         Assert.Equal("warehouse.", Profile.PermissionPrefix);
         Assert.Equal("warehouse.outbound-shipments.read", Profile.PersonalDataReadKey);
@@ -123,14 +123,15 @@ public sealed class PutawayPickingPackingEntitlementGrantProfileTests
         });
     }
 
-    // Prompt NASIL (1): the production declaration (23 keys) — Admin 23, Viewer 7, Supervisor 23, Planner 9, Operator 7.
+    // Prompt NASIL (1): the production declaration — state 1 (23 keys): 23 / 7 / 23 / 9 / 7; state 2 (+ warehouse.layout-view.read, FU32 DL-6 (a)): 24 / 8 / 24 / 10 / 8.
     // Sabotage: the S3 keys out of the known set → ValidateDeclaredPermissionSet refuses the real manifest and this is red.
     [Fact]
     public void Production_declaration_of_23_keys_is_accepted_and_maps_to_23_7_23_9_7()
     {
         var declared = ProductionDeclaration();
-        Assert.Equal(23, declared.Count);
-        Assert.Equal(Sorted(Fixture20.Concat(S3)), Sorted(declared));
+        var hasLayoutView = declared.Contains("warehouse.layout-view.read", StringComparer.Ordinal);
+        Assert.Equal(hasLayoutView ? 24 : 23, declared.Count);
+        Assert.Equal(Sorted(hasLayoutView ? Fixture20.Concat(S3).Append("warehouse.layout-view.read") : Fixture20.Concat(S3)), Sorted(declared));
 
         Profile.ValidateDeclaredPermissionSet(declared);
         var expected = ExpectedProduction(declared);
@@ -141,7 +142,7 @@ public sealed class PutawayPickingPackingEntitlementGrantProfileTests
             Assert.Equal(expected[template.RoleName], Profile.RoleKeys(template, declared));
         }
 
-        Assert.Equal([23, 7, 23, 9, 7], new[]
+        Assert.Equal(hasLayoutView ? new[] { 24, 8, 24, 10, 8 } : new[] { 23, 7, 23, 9, 7 }, new[]
         {
             Profile.AdminKeys(declared).Count, Profile.ViewerKeys(declared).Count,
             Profile.RoleKeys(Profile.DedicatedRoles[0], declared).Count, Profile.RoleKeys(Profile.DedicatedRoles[1], declared).Count,

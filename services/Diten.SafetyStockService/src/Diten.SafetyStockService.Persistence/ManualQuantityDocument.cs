@@ -19,6 +19,11 @@ public sealed class ManualQuantityDocument
     public string PreparedBy { get; set; } = string.Empty;
     public string? SubmittedBy { get; set; }
     public string? ReviewedBy { get; set; }
+    // DL-2 (§23.1 / §23.2): DL-2 writes only Kind = Manual; an r1 document without the field reads as Manual.
+    public string Kind { get; set; } = "Manual";
+    public string? ActivatedBy { get; set; }
+    public DateTime? ActivatedAtUtc { get; set; }
+    public string? ActivationSource { get; set; }
     public string State { get; set; } = "Draft";
     public long Version { get; set; } = 1;
     public bool IsDeleted { get; set; }

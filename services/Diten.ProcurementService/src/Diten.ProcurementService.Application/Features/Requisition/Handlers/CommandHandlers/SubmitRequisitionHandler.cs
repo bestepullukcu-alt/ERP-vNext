@@ -1,4 +1,5 @@
 using Diten.ProcurementService.Application.Features.Requisition.Commands;
+using Diten.ProcurementService.Application.Interfaces;
 using Diten.ProcurementService.Domain.Repositories;
 using Diten.Shared.Core;
 using MediatR;
@@ -7,17 +8,20 @@ using RequisitionStatusEnum = Diten.ProcurementService.Domain.Entities.Requisiti
 namespace Diten.ProcurementService.Application.Features.Requisition.Handlers.CommandHandlers;
 
 /// <summary>
-/// submitRequisition: Draft→Submitted. Draft dışı → 409 INVALID_STATE. Submit'te MOD-0023 workflowInstanceId atanır
-/// (server-side seam; bu dilimde iç kimlik üretilir). Idempotent: aynı Idempotency-Key ile replay → yeniden
-/// göndermez, mevcut durumu döner (yan-etkisiz). Cross-tenant/LE → 404 NOT_FOUND.
+/// submitRequisition: Draft→Submitted. Draft dışı → 409 INVALID_STATE. MOD-0141 DL-7 (M-2): gönderim modül içi onaya
+/// gider — <c>SubmittedBy</c> (çağıran kullanıcı, token <c>sub</c>) ve <c>SubmittedAt</c> (UTC) yazılır; sahte <c>WF-</c>
+/// kimliği üretilmez (workflowInstanceId boş; MOD-0023 bağı takip işi). Idempotent: aynı Idempotency-Key ile replay →
+/// yeniden göndermez, mevcut durumu döner (yan-etkisiz). Cross-tenant/LE → 404 NOT_FOUND.
 /// </summary>
 public sealed class SubmitRequisitionHandler : IRequestHandler<SubmitRequisitionCommand, Response<RequisitionDto>>
 {
     private readonly IRequisitionRepository _repository;
+    private readonly ICurrentUserContext _user;
 
-    public SubmitRequisitionHandler(IRequisitionRepository repository)
+    public SubmitRequisitionHandler(IRequisitionRepository repository, ICurrentUserContext user)
     {
         _repository = repository;
+        _user = user;
     }
 
     public async Task<Response<RequisitionDto>> Handle(SubmitRequisitionCommand request, CancellationToken cancellationToken)
@@ -43,8 +47,9 @@ public sealed class SubmitRequisitionHandler : IRequestHandler<SubmitRequisition
 
         var expectedVersion = entity.Version;
         entity.Status = RequisitionStatusEnum.Submitted;
-        // MOD-0023 workflow seam: bu dilimde iç workflow-instance kimliği server-side üretilir (dış kimlik uydurulmaz).
-        entity.WorkflowInstanceId ??= GenerateWorkflowInstanceId();
+        // DL-7: the four-eyes source (pack §4, §8). An unknown caller is not written — the decision then answers 409 (R-2).
+        entity.SubmittedBy = _user.UserId == Guid.Empty ? null : _user.UserId.ToString("D");
+        entity.SubmittedAt = DateTimeOffset.UtcNow;
         entity.SubmitIdempotencyKey = string.IsNullOrWhiteSpace(request.IdempotencyKey) ? null : request.IdempotencyKey;
 
         var ok = await _repository.UpdateAsync(entity, expectedVersion, cancellationToken);
@@ -56,7 +61,4 @@ public sealed class SubmitRequisitionHandler : IRequestHandler<SubmitRequisition
 
         return Response<RequisitionDto>.Success(RequisitionMapping.ToDto(entity));
     }
-
-    private static string GenerateWorkflowInstanceId()
-        => "WF-" + Guid.NewGuid().ToString("N")[..8].ToUpperInvariant();
 }

@@ -1,0 +1,49 @@
+---
+status: kayıt — sahip kararları alındı (Beste, 2026-12-08); bu belge yeni karar vermez, alınmış kararları kayda geçirir
+decided: 2026-12-08
+module: MOD-0155
+work_packages: MOD-0155-FU10 (Rep Visit Provenance Gate — temsilci kampanya / oyun kökenini görmez) — yazılacak taslak paket
+decision_ids: K-FU10-1…K-FU10-7 (kapalı, birinci tur) — hepsi 2026-12-08
+---
+
+# MOD-0155-FU10 — sahip kararları (2026-12-08)
+
+> **Karar sahibi:** commercial-suite sahibi (Beste, K2). Sahip kararı koordinatör (CT) üzerinden iletildi: "hepsi önerin
+> gibi" (2026-12-08).
+> **Sınır:** Bu kayıt push, PR, birleştirme, kod ya da dağıtım izni değildir. Paket ayrı bağımsız inceleme (CT-APR-02) ve
+> ayrı `ready-for-dev` onayı ister.
+
+## Kaynak
+
+- Faz C araştırmasının yan bulgusu (K-FC kaydı "Faz C dışında tutulan bulgu",
+  `docs/records/decisions/2026-12/crm-mobile-faz-c-owner-decisions-01.md`, dal `docs/crm/mod0155-fu09-pack-01`): planlı
+  ziyaret liste satırı temsilciye `CampaignId` döndürüyor (`PlannedVisitModels.cs:30`).
+- Ayrı oturumun salt-okunur araştırması (`origin/main` 108e6137e, 2026-12-08): `CampaignId` ve köken alanları üç okuma
+  ucundan dönüyor (planlı ziyaret listesi, ayrıntısı, plan oturumu); takvim ve rapor uçları döndürmüyor; hiçbir Web görünümü
+  okumuyor; Android yalnız ayrıştırıyor. Kapı ("temsilci kampanya / oyun görmez, seçmez") onaylı bir pakette yazılı değil;
+  onaylı MOD-0155-FU01 alanı form alanı 14, liste süzgeci ve seçim kökeni olarak tanımlıyor.
+- CT ölçümü: kampanya okuma uçlarının yedek anahtarı `crm.territory.read` (`CampaignPermissions.cs:22`) main'de yalnız
+  yerel 97c5 Admin rolüne tohumlu (`DataSeeder.cs:1435`); temsilci rol belgesi (PR #508) vermiyor.
+
+## Birinci tur (2026-12-08, Beste: yedi sorunun hepsinde öneri)
+
+| Kimlik | Soru | Karar |
+|---|---|---|
+| K-FU10-1 | Gizleme nerede | **A:** sunucu, temsilciye dönen ziyaret yanıtlarından alanları **herkes için** çıkarır (izne bağlı koşul yok). Veri saklanmaya devam eder; köken, denetim ve erteleme kopyası (`SubmitVisitReportHandler.cs:342`) değişmez. Yöneticinin ileride kökeni görmesi gerekirse ayrı yönetici ucu `crm.campaign.read` ile açılır (bu paket dışı) |
+| K-FU10-2 | Kapsam | Üçü birden: `CampaignId`, `SegmentId`, `StrategyTemplateId` — liste satırı, ayrıntının üst düzey alanı, `Selection` içi alanlar, `Content.StrategyTemplateId` ve `PlanningSessionDto` (`CampaignId`, `SegmentId`) |
+| K-FU10-3 | `?campaignId=` liste süzgeci | Kaldırılır (temsilci GUID deneyerek kampanya üyeliği çıkaramaz) |
+| K-FU10-4 | JSON'dan çıkar mı, `null` mı | Anahtar JSON'dan tamamen çıkar; "anahtar da değer de yanıtta geçmez" testi (FU08 AC-6 deseni). Mobil nota "Android DTO'larında bu alanlar nullable ve varsayılanlı olmalı" maddesi; Cihan'a teyit sorusu |
+| K-FU10-5 | İçerik yolculuğu ve aşama alanları | Kapsam dışı (ziyaret sunumu "Doktora göster" içerik zincirine dayanır; FU08 yasağı yalnız Work Center projeksiyonu içindir) |
+| K-FU10-6 | Kampanya uçlarındaki `crm.territory.read` yedeği | Şimdi: rol belgesinin "temsilciye verilmeyecek anahtarlar" tablosuna `crm.territory.read` satırı (PR #508, d26be4e9c). Asıl düzeltme (kampanya uçlarının `crm.campaign.read`'e geçmesi) MOD-0165-FU-RBAC takibine yazılır; bu paket dışı |
+| K-FU10-7 | Sahip ve onaycı | Beste (commercial-suite, K2). Paket CT döngüsüyle yazılır. Birleşme sırası FU08 → MOD-0162-FU06 → MOD-0155-FU09 → MOD-0155-FU10 (FU09 aynı liste DTO'suna `workStatus` / `reportDeadline` ekliyor) |
+
+## Kapının bağlayıcılığı
+
+Kural bugün yalnız iş paketlerinde ve kod yorumlarında yazılı; onaylı MOD-0155-FU01 kampanyayı form alanı, liste süzgeci ve
+seçim kökeni olarak tanımlıyor. Yetki sırası gereği (pack > iş paketi) kapı FU10 onaylanınca bağlayıcı olur; FU10, FU01'in
+bu maddelerini açıkça geçersiz kılar.
+
+## Paket
+
+- Taslak paket (2026-12-08): `execution/domains/commercial-suite/module-packs/MOD-0155-FU10-rep-visit-provenance-gate.md`
+  (FU01'in geçersiz kılınan maddeleri: paket §1.1).
