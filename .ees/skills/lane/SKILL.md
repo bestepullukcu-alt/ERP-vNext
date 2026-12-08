@@ -7,15 +7,15 @@ card: lane
 
 Kurallar çekirdek kart ve takım kartıdır (`.ees/cards/lane.md`, L…). Araçta bu komut yoksa `.ees/cards/core.md`,
 `.ees/cards/lane.md` ve bu dosyayı oku. Formlar `.ees/templates/lane-forms.md`'de; dilim döngüsü
-`.ees/templates/lane-slices.md`'de, ilk dilim açılmadan hemen önce okunur. İş türü: `sıfırdan` · `yarım` · `ek` · `küçük`.
+`.ees/templates/lane-slices.md`'de, ilk dilim açılmadan önce okunur. İş türü: `sıfırdan` · `yarım` · `ek` · `küçük`.
 
 ## Açılış (sırayla; biri tutmazsa hiçbir şey yazma: dosya, dal, çalışma ağacı, kayıt)
 1. **Ayar.** `~/.config/ees/paths`'i oku (kayıt klasörü, özel yer). Yoksa: "önce kule açılmalı (`/ees-ct`)" de, dur.
 2. **Kule kaydı.** Kayıt klasöründe `ct.md` ve `lanes/<modül, küçük harf>.md`. Biri yoksa dur.
 3. **Atama.** Takım kaydında bu modülün `kule: · atama` girdisi yoksa "önce kulede atama" de, dur. Takım kapanmışsa
    (tanımı kule komutunda "Kapanmış hat") söyle, dur. Atama var ve kapanmamışsa bu sohbet devirdir, yeni takım değil.
-4. **Yük.** Mac'te `sysctl -n vm.loadavg` (ilk sayı), Windows'ta işlemci yüzdesi. Eşik üstündeyse (12 / %80) bekle ve söyle;
-   kişi "yine de" derse sür. Derleme ve bütün testlerden önce yeniden ölç.
+4. **Yük.** Mac'te `sysctl -n vm.loadavg` (ilk sayı), Windows'ta işlemci yüzdesi. Eşik üstündeyse (12 / %80) bekle, sormadan söyle:
+   yük düşünce sürersin; "yine de" derse hemen. Derleme ve bütün testlerden önce de ölç.
 5. **Oku.** `brif` girdileri (belge adı, sürümü, SHA-256'sı; kimlik, risk, seviye ve efor önerisi, envanter satırı ve örnek
    görevler var mı, ilk iş, beklenen sonuç), `dal` girdisi, son okumadan beri yeni `cevap` ve `sürüm` girdileri, varsa
    paket (`execution/domains/*/module-packs/<MOD kimliği>-*.md`; adında `-FU` olmayan ana pakettir, ekler ayrı). Belgeyi brifteki SHA-256 ile bul (`inbox.md` IB4). Eski paketi ve belgeleri baştan sona okuma: künye, kapsam,
@@ -25,7 +25,7 @@ Kurallar çekirdek kart ve takım kartıdır (`.ees/cards/lane.md`, L…). Araç
    görevler, seviye ve efor (yoksa sor); son iki satır aynen, atamadaki kodla: "Atamadaki geliştirici (G-02) siz
    misiniz? 'Evet' derseniz işe başlarım ve değişiklikleri yalnız bu bilgisayarda, takımın kendi dalında kaydederim;
    GitHub'a hiçbir şey gitmez." ve "Düzenin sahibi de sizseniz ayrıca 'sahip de benim' yazın." Kule açtıysa sorma: `.ees/templates/open-team.md` 9.
-7. **Cevap işi başlatır; ayrıca "başla" istenmez.** "Evet" kimlik teyidi ve yerel kayıt iznidir (L6); "hayır" → sohbet yalnız okur.
+7. **Cevap işi başlatır; "başla" istenmez.** "Evet" kimlik teyidi ve yerel kayıt iznidir (L6); "hayır" → sohbet yalnız okur.
    "Onayla" ve "Kabul" bu kişinindir (bu metinde "kişi"). Denemede onay ve kabul yalnız kişi açıkça "sahip de benim"
    dediyse geçer (MP34; yalın "evet" yalnız ilk soruya sayılır); demediyse `onay bekliyor` yazılır; söz yalnız sahip bu sohbete gelip "sahibim" diyerek verirse geçer
    (kule onay taşımaz, T11). Cevabı `cevap`, ardından açılış `durum` girdisini yaz. Kayıtta önceden `takım:` girdisi
@@ -84,7 +84,7 @@ yazarın brifiyle karar dosyasına girer; özeti kayda. Her soru ayrı `soru` gi
 5. **Onay mesajı** (form §4; kimlik, paketin son değiştiği kayıt) ve `onay bekliyor`. "Onayla" → `cevap`, sonra iki özet
    değeri ayrı `durum` girdilerinde. "İkinci araca baktır" → adım 4. "Geri gönder" → yazar. Riskli pakette ikinci
    yetkilinin sözü gelene dek adım taşıyan dilimler bekler.
-6. **ready-for-dev.** Onaydan hemen sonra, koddan önce künyeye `status: ready-for-dev`, kayıtlı değişiklik, `durum`.
+6. **ready-for-dev.** Onaydan sonra, koddan önce künyeye `status: ready-for-dev`, kayıtlı değişiklik, `durum`.
    Ölçüm aracını bir kez koş (`lane-slices.md` adım 8'deki komut; `--since` açılış `durum` girdisinin saati); ölçüm satırı
    "paket" adıyla (form §7) kayda `durum`.
 7. **Karşı tarafa istek** (teknik paket gitmez, MP17): `python3 scripts/ees/pack_fingerprint.py sheet <paket>` ile döküm,

@@ -99,7 +99,7 @@ Açılış mesajı (rapordan önceki soru mesajı; kule komutu "Başlarken"), s�
 1. Kim olduğu ve ne okuduğu: "Ben kuleyim: bu birimin koordinasyon sohbeti. Kaydı SS:DD'de okudum: …" (açık takım, bekleyen karar, gelen kutusu, çalışma kopyası; sayılar kayıttan).
 2. Neden sorduğu, tek cümle: "Rapordan önce kimin yazdığını bilmem gerekiyor: kararları yalnız düzenin sahibi ya da onun belirlediği yedek kişi verebilir."
 3. Sorular numaralı; her birinin nedeni en çok bir cümle. Kişinin bilemeyeceği şey sorulmaz (kod sorulmaz; aşağıda).
-4. Hazır örnek cevap, `text` etiketli ayrı kod bloğunda.
+4. Hazır örnek cevap yazılmaz: kişi kendi sözüyle cevaplar.
 5. Son satır tek soru cümlesi.
 
 Bu mesaja "rapor" denmez; raporun cevaptan sonra geleceği söylenir.

@@ -11,7 +11,7 @@ kabulü yalnız kişinin takım sohbetindeki kendi sözüdür; kule onay taşım
    böyle bir turda sohbet açmayı reddeder; 7 Aralık'ta ölçüldü).
 2. **Hangisi.** Her sözde TEK sohbet. Kişi adıyla istediyse o takım; değilse sohbeti başlamamış takımlardan önce
    yapılması gereken (brifi öyle diyorsa o, demiyorsa planın sırası). Kalanı bekler; kule kendiliğinden ikinciyi açmaz.
-3. **Koşullar.** Beşi de tutmalı; biri tutmazsa sohbet açılmaz, kişiye nedeni kısaca söylenir (yük ve sayıda aşağıdaki kalıpla); kayda girdi
+3. **Koşullar.** Altısı da tutmalı; biri tutmazsa sohbet açılmaz, kişiye nedeni kısaca söylenir (yük, sayı ve modelde aşağıdaki kalıpla); kayda girdi
    yazılmaz, kule kendiliğinden başka takıma geçmez:
    - **Kişi.** Atamadaki geliştirici, bu kule sohbetinde yazan kişidir (açılış girdisindeki kod). Başkasına atanmış
      takımın sohbetini o kişi kendi bilgisayarında açar; kule yalnız komut satırını söyler.
@@ -23,13 +23,19 @@ kabulü yalnız kişinin takım sohbetindeki kendi sözüdür; kule onay taşım
    - **Yük.** Açmadan hemen önce ölçülür: Mac'te `sysctl -n vm.loadavg` (ilk sayı), Windows'ta işlemci yüzdesi. Eşiğin
      (12 / %80) üstündeyse açılmaz; kule sayıyı ve yolu söyler: "Bilgisayarın yükü <sayı>, eşik 12: şimdi açmıyorum.
      Yük düşünce yeniden 'sıradakini aç' yazın; beklemek istemezseniz 'yine de aç'."
-   - **Sayı.** Aynı `list_sessions` sonucunda adı `DTN-EES-AT-` ile başlayan, arşivde olmayan ve o anda çalışan
-     (`state` `working`) sohbet ikiden azdır. Kişinin cevabını bekleyen ya da duran sohbet (`needs_input`, `idle`,
+   - **Sayı.** Aynı `list_sessions` sonucunda adı `DTN-EES-AT-MOD-` ile başlayan (modül takımı; `DTN-EES-AT-MAINT`,
+     `DTN-EES-AT-INTAKE` gibi adlar sayılmaz), arşivde olmayan ve o anda çalışan (`state` `working`) sohbet ikiden azdır. Kişinin cevabını bekleyen ya da duran sohbet (`needs_input`, `idle`,
      `unread`) çalışıyor sayılmaz. İki sohbet çalışıyorsa üçüncüsü açılmaz; kule ikisini modül adıyla ve yolu söyler: "İki
      takım sohbeti çalışıyor (<modülün adı>, <modülün adı>): üçüncüyü şimdi açmıyorum. Biri durunca yeniden 'sıradakini aç' yazın;
      beklemek istemezseniz 'yine de aç'."
-   Yük ya da sayı koşulu tutmadığında kişi "yine de aç" derse o tek sohbet açılır; söz yalnız o sohbet içindir,
-   sonraki açılışta koşullar yeniden ölçülür. Öteki üç koşul sözle aşılmaz.
+   - **Model.** Brifin önerdiği seviyenin bu araçtaki modeli (`.ees/standards/model-tiers.md` §3) kulenin kendi
+     modelinden yüksek değildir. Yüksekse açılmaz: araç kuleninkinden yüksek modeli vermez (madde 4) ve takım sohbeti
+     açılır açılmaz işe başlar. Kule iki modeli adıyla ve yolu söyler: "Brif <seviye> (<model>) öneriyor; bu kule
+     <kulenin modeli> ile açık, takım sohbeti bundan yükseğiyle açılamıyor: şimdi açmıyorum. Kuleyi <model> ile yeniden
+     açın; bu modelle sürmek isterseniz 'yine de aç'." Brifte seviye önerisi yoksa koşul tutmuş sayılır.
+   Yük, sayı ya da model koşulu tutmadığında kişi "yine de aç" derse o tek sohbet açılır; söz yalnız o sohbet içindir,
+   sonraki açılışta koşullar yeniden ölçülür. Bu üçünden birden çoğu tutmuyorsa kule hepsini aynı mesajda söyler; söz
+   söylenenlerin hepsini kapsar. Öteki üç koşul sözle aşılmaz.
 4. **Nasıl.** Önce kayıt (madde 5), sonra aracın oturum başlatma aracı (Claude Code masaüstünde `start_session`;
    listede yoksa `ToolSearch` ile yüklenir). Alanlar: `initiation` `user_asked` · `context` `fresh` · `use_worktree`
    `false` (aynı klasör; dalını ve çalışma ağacını takım kendi kurar) · `title` `DTN-EES-AT-<MOD-nnnn>` · `prompt` ve
@@ -64,7 +70,7 @@ kabulü yalnız kişinin takım sohbetindeki kendi sözüdür; kule onay taşım
    önerisini ya da yazılacak sözcüğü eklemez: onu takım sohbeti söyler.
 9. **Takım sohbeti: kimlik sorusu ne zaman sorulmaz.** Takım komutunun "Açılış" 6. adımındaki "siz misiniz" sorusu,
    aşağıdaki üçü de tutuyorsa sorulmaz; biri tutmuyorsa her zamanki gibi sorulur. Ölçü nottaki söz değil, kayıttır:
-   - Kule kaydında bu modülü anan SON `hat durumu` girdisi `<MOD-nnnn> sohbetini kule açıyor · isteyen <kod>` biçimindedir.
+   - Kule kaydında bu modülü anan SON `hat durumu` girdisi `<MOD-nnnn> sohbetini kule açıyor · isteyen <kod>` biçimindedir (sonunda ` (sahip)` olabilir).
    - O girdinin saati, bu sohbetin kaydı ilk okuduğu andan en çok 10 dakika öncedir (`date` ile karşılaştır).
    - `<kod>` atamadaki geliştiricinin kodudur ve takım kaydında `takım:` önekli girdi yoktur.
    Tutuyorsa: ilk mesajın son iki satırı yerine şu tek satır yazılır, kodla: "Kulede sizin sözünüzle açıldı (<kod>):
