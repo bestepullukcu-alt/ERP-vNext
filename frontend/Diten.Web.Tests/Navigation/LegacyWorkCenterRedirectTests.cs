@@ -12,13 +12,13 @@ namespace Diten.Web.Tests.Navigation;
 /// PERMANENT redirect, measured over real HTTP through the web tier. The query string is dropped on purpose: the old
 /// surface honoured a user override (<c>?as=</c>), and no part of an old URL is carried into the new one.
 /// </summary>
-public sealed class LegacyWorkCenterRedirectTests : IClassFixture<WebApplicationFactory<Program>>
+public sealed class LegacyWorkCenterRedirectTests : IClassFixture<LegacyWorkCenterRedirectTests.DevelopmentHost>
 {
     private const string Target = "/WorkCenterNext";
 
-    private readonly WebApplicationFactory<Program> _factory;
+    private readonly DevelopmentHost _host;
 
-    public LegacyWorkCenterRedirectTests(WebApplicationFactory<Program> factory) => _factory = factory;
+    public LegacyWorkCenterRedirectTests(DevelopmentHost host) => _host = host;
 
     [Theory]
     [InlineData("/WorkCenter")]
@@ -55,9 +55,29 @@ public sealed class LegacyWorkCenterRedirectTests : IClassFixture<WebApplication
         Assert.NotEqual(Target, response.Headers.Location?.OriginalString);
     }
 
-    private HttpClient CreateClient() => _factory
-        .WithWebHostBuilder(builder => builder.UseEnvironment("Development"))
-        .CreateClient(new WebApplicationFactoryClientOptions { AllowAutoRedirect = false });
+    private HttpClient CreateClient() =>
+        _host.Factory.CreateClient(new WebApplicationFactoryClientOptions { AllowAutoRedirect = false });
+
+    /// <summary>
+    /// One Development host for every case of the class, disposed by xUnit when the class ends. Deriving a new host
+    /// per client (<c>WithWebHostBuilder</c> on every call) kept each host and its <c>reloadOnChange</c> file watchers
+    /// alive until the class ended; on Linux CI that exhausted the inotify instance limit (128) and failed unrelated
+    /// Web tests.
+    /// </summary>
+    public sealed class DevelopmentHost : IDisposable
+    {
+        private readonly WebApplicationFactory<Program> _base = new();
+
+        public DevelopmentHost() => Factory = _base.WithWebHostBuilder(builder => builder.UseEnvironment("Development"));
+
+        public WebApplicationFactory<Program> Factory { get; }
+
+        public void Dispose()
+        {
+            Factory.Dispose();
+            _base.Dispose();
+        }
+    }
 }
 
 /// <summary>
