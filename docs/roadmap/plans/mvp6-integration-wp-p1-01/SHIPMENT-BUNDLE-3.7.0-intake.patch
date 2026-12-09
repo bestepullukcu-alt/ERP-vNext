@@ -1,0 +1,348 @@
+diff --git a/docs/analysis/contracts/shipment-bundle.openapi.yaml b/docs/analysis/contracts/shipment-bundle.openapi.yaml
+--- a/docs/analysis/contracts/shipment-bundle.openapi.yaml
++++ b/docs/analysis/contracts/shipment-bundle.openapi.yaml
+@@ -12,7 +12,7 @@
+     shadow stock balance tutmaz. ASSUMPTION: lifecycle gecisleri optimistic concurrency
+     yerine idempotent command + mevcut durum kontroluyle korunur. CONSUMES:
+     WAREHOUSE-SHIPMENT-TRIGGER (merkez üretecek)
+-  version: 3.6.0
++  version: 3.7.0
+   x-status: FROZEN
+   x-shipment-root-semantics: shipment-root-semantics-v3.0.0.md
+   x-owner: [MOD-0183, MOD-0184, MOD-0185, MOD-0186, MOD-0187]
+@@ -22,6 +22,7 @@
+   x-contract-version: v1
+   x-changelog:
+     - "3.6.0 — minor with a justified semver exception (MOD-0186 r12 §36, RR-1…RR-9; owner decisions Beste 2026-11-20 C path and 2026-11-24 O-R11-1 option C; docs/records/decisions/2026-11/mod-0186-correlation-c-path-owner-decision-01.md). Returns only: createReturn stores the X-Correlation-Id it receives as the return's root; transitionReturn, the §34 Received path and replays no longer compare the request's correlation with a root; the CORRELATION_ROOT_MISMATCH example leaves the 409 of createReturn and transitionReturn; the Returns annex is returns-semantics-v3.1.0.md (v3.0.0 kept as history). Exception: removing a declared error example is not additive, yet this is a minor version because from MOD-0186 DL-6 on no Returns path sends the code, so no consumer can receive it and removing it breaks none; the only consumers that name it for Returns (the Web Returns adapter and page) drop it in the same DL-6 change (RR-9). Loads keeps CORRELATION_ROOT_MISMATCH. No path, parameter, schema, status code or other error code changed. Versions before 3.6.0 have no line here."
++    - "3.7.0 — additive, plus one narrowed type (MOD-0183 r10 §25.3.1 items 1–3, renumbered from 3.6.0 by r12 §27; owner decisions R10-5, R10-7, R10-9, Natig 2026-11-11 / 2026-11-12, docs/records/decisions/2026-11/mod0183-r10-owner-decisions-2026-11-11.md; version assignment docs/records/decisions/2026-11/shipment-bundle-version-assignment-ct-decision-01.md). Cut from 3.6.0. (1) New operation intakeWarehouseOutbound POST /shipments/warehouse-intake/{outboundId}: no request body, 201 / 200 ShipmentDetail, new wire codes SOURCE_NOT_FOUND, SOURCE_DRIFT, SOURCE_NOT_READY, EMPTY_SOURCE_LINES, SHIPMENT_MAPPING_INCOMPATIBLE, SOURCE_LEGAL_ENTITY_MISSING, SOURCE_LINE_WAREHOUSE_MISMATCH, SOURCE_STOCK_FIELDS_MISSING, SOURCE_STOCK_STATUS_UNSUPPORTED, SOURCE_ITEM_SKU_MISMATCH (served from MOD-0183 DL-7). (2) ShipmentSummary.outboundNumber: optional, read-only, absent when there is none (so also ShipmentDetail and the list). (3) CustomerRef: type string with format uuid, null no longer in the type; still optional everywhere; the service never wrote null and still reads an explicit null in a createShipment request as absent, for clients built on 3.5.0. No other path, parameter, schema member, status code or error code changed."
+ servers:
+   - url: /api/shipment-bundle
+ security:
+@@ -300,6 +301,306 @@
+         '409': { $ref: '#/components/responses/Conflict' }
+         '422': { $ref: '#/components/responses/Unprocessable' }
+         '503': { $ref: '#/components/responses/DependencyUnavailable' }
++  /shipments/warehouse-intake/{outboundId}:
++    post:
++      tags: [Shipments]
++      operationId: intakeWarehouseOutbound
++      summary: Depo outbound kaydindan shipment olustur (kullanici tetikli)
++      description: >
++        3.7.0 (MOD-0183 r10 §25.3, §13.1; R10-5, Natig 2026-11-11; numbered 3.6.0 up to r11, r12 §27) — user-triggered
++        Warehouse intake. The service reads the WAREHOUSE outbound (getOutboundShipment) with the caller's Bearer token,
++        tenant, X-Legal-Entity-Id and X-Correlation-Id, and creates one Draft shipment from it (sourceModule MOD-0178,
++        sourceType WAREHOUSE_OUTBOUND, sourceDocumentId = outboundId). The caller needs supplychain.shipments.create
++        here and warehouse.outbound-shipments.read for the Warehouse read; no hosted service, poller or event handler
++        calls this intake. Only a ReadyToShip outbound whose legalEntityId equals X-Legal-Entity-Id is taken in; an
++        outbound of another tenant or company answers 404 SOURCE_NOT_FOUND with the body of an unknown outbound.
++        One shipment per outbound: an outbound already linked answers 200 with its shipment (also when that shipment
++        is Cancelled) and is not read again. Idempotency-Key is the HTTP receipt key and fingerprints outboundId only:
++        same key and same outbound answer 200 with the shipment of the first answer; same key and another outbound answer 409
++        IDEMPOTENCY_KEY_REUSED with nothing read or written; another key on an outbound already linked answers 200.
++        Only 201 and 200 are stored as a receipt; every error answer may be retried with the same Idempotency-Key and
++        is evaluated again (after 503 PERSISTENCE_UNAVAILABLE the retry resumes the kept intent). Correlation root
++        (R11-8): the X-Correlation-Id of the first intake request that prepares the outbound's intent (behind the
++        Gateway, the Gateway's) becomes the shipment's lifecycleCorrelationId; a later request uses the stored root,
++        its own correlation is not compared and is only the command's trace. The outbound's shipTo is neither stored
++        nor returned: shipToReference holds the pointer text warehouse-outbound:{outboundId}:ship-to and customerRef
++        stays absent. No request body.
++      parameters:
++        - { name: outboundId, in: path, required: true, description: "WAREHOUSE outbound id (WMS-BUNDLE getOutboundShipment); never shown to a user.", schema: { type: string, format: uuid } }
++        - { $ref: '#/components/parameters/LegalEntityId' }
++        - { $ref: '#/components/parameters/CorrelationId' }
++        - { $ref: '#/components/parameters/IdempotencyKey' }
++      responses:
++        '201':
++          description: Shipment Draft durumunda depo outbound kaydindan olusturuldu
++          content:
++            application/json:
++              schema: { $ref: '#/components/schemas/ShipmentDetail' }
++              example:
++                shipmentId: 18300000-0000-0000-0000-000000000002
++                shipmentNumber: SHP-18300000000000000000000000000002
++                sourceModule: MOD-0178
++                sourceType: WAREHOUSE_OUTBOUND
++                sourceDocumentId: 9b2f6c1e-5a4d-4e8b-9c3a-7d1e2f3a4b5c
++                outboundNumber: GMG-OUT-000001
++                warehouseReferenceId: wh-01
++                shipToReference: 'warehouse-outbound:9b2f6c1e-5a4d-4e8b-9c3a-7d1e2f3a4b5c:ship-to'
++                status: Draft
++                plannedShipAt: '2026-09-20T08:00:00Z'
++                lifecycleCorrelationId: aaaaaaaa-1111-4111-8111-aaaaaaaaaaaa
++                lines:
++                  - { lineNumber: '1', itemId: b1f2c3d4-0000-0000-0000-000000000001, skuId: c3d4e5f6-0000-0000-0000-000000000002, quantity: '30.000', uomId: EA, skuLevel: Gsku, lotId: 3f2b5a1e-0000-4000-8000-000000000105, fromLocationId: 5a6b7c8d-0000-4000-8000-000000000201 }
++                contractVersion: v1
++        '200':
++          description: >
++            The outbound is already linked: the same Idempotency-Key replayed, or another key on an outbound that
++            already has its shipment (also a Cancelled one). The outbound is not read again.
++          content:
++            application/json:
++              schema: { $ref: '#/components/schemas/ShipmentDetail' }
++              example: { shipmentId: 18300000-0000-0000-0000-000000000002, shipmentNumber: SHP-18300000000000000000000000000002, sourceModule: MOD-0178, sourceType: WAREHOUSE_OUTBOUND, sourceDocumentId: 9b2f6c1e-5a4d-4e8b-9c3a-7d1e2f3a4b5c, outboundNumber: GMG-OUT-000001, warehouseReferenceId: wh-01, shipToReference: 'warehouse-outbound:9b2f6c1e-5a4d-4e8b-9c3a-7d1e2f3a4b5c:ship-to', status: Draft, plannedShipAt: '2026-09-20T08:00:00Z', lifecycleCorrelationId: aaaaaaaa-1111-4111-8111-aaaaaaaaaaaa, lines: [{ lineNumber: '1', itemId: b1f2c3d4-0000-0000-0000-000000000001, skuId: c3d4e5f6-0000-0000-0000-000000000002, quantity: '30.000', uomId: EA, skuLevel: Gsku, lotId: 3f2b5a1e-0000-4000-8000-000000000105, fromLocationId: 5a6b7c8d-0000-4000-8000-000000000201 }], contractVersion: v1 }
++        '400': { $ref: '#/components/responses/BadRequest' }
++        '401':
++          description: Shipments 401; no Warehouse read, no shipment, no evidence row.
++          headers:
++            X-Correlation-Id:
++              schema: { type: string, format: uuid }
++              example: aaaaaaaa-1111-4111-8111-aaaaaaaaaaaa
++          content:
++            application/json:
++              schema: { $ref: '#/components/schemas/Error' }
++              examples:
++                UNAUTHENTICATED:
++                  value:
++                    error:
++                      code: UNAUTHENTICATED
++                      message: Authentication required.
++                      correlationId: aaaaaaaa-1111-4111-8111-aaaaaaaaaaaa
++                    contractVersion: v1
++        '403':
++          description: >
++            3.7.0 — the caller lacks supplychain.shipments.create, or the Warehouse read answered 401 / 403 (the token
++            does not carry warehouse.outbound-shipments.read). No shipment and no evidence row.
++          headers:
++            X-Correlation-Id:
++              schema: { type: string, format: uuid }
++              example: aaaaaaaa-1111-4111-8111-aaaaaaaaaaaa
++          content:
++            application/json:
++              schema: { $ref: '#/components/schemas/Error' }
++              examples:
++                FORBIDDEN:
++                  value:
++                    error:
++                      code: FORBIDDEN
++                      message: The requested operation is not permitted.
++                      correlationId: aaaaaaaa-1111-4111-8111-aaaaaaaaaaaa
++                    contractVersion: v1
++        '404':
++          description: >
++            3.7.0 — SOURCE_NOT_FOUND: the Warehouse answered 404, or the outbound carries another legalEntityId than
++            X-Legal-Entity-Id; one body for an unknown, another tenant's and another company's outbound, no evidence row.
++            SHIPMENT_NOT_FOUND: passed through from the shipment commit; no evidence row.
++          headers:
++            X-Correlation-Id:
++              schema: { type: string, format: uuid }
++              example: aaaaaaaa-1111-4111-8111-aaaaaaaaaaaa
++          content:
++            application/json:
++              schema: { $ref: '#/components/schemas/Error' }
++              examples:
++                SOURCE_NOT_FOUND:
++                  value:
++                    error:
++                      code: SOURCE_NOT_FOUND
++                      message: Warehouse outbound not found.
++                      correlationId: aaaaaaaa-1111-4111-8111-aaaaaaaaaaaa
++                    contractVersion: v1
++                SHIPMENT_NOT_FOUND:
++                  value:
++                    error:
++                      code: SHIPMENT_NOT_FOUND
++                      message: Shipment bulunamadi
++                      correlationId: aaaaaaaa-1111-4111-8111-aaaaaaaaaaaa
++                    contractVersion: v1
++        '409':
++          description: >
++            3.7.0 — SOURCE_DRIFT: the outbound read differs from the one the prepared intent recorded; nothing is created.
++            SOURCE_NOT_READY: the outbound status is not ReadyToShip. IDEMPOTENCY_KEY_REUSED: the same Idempotency-Key
++            was used for another outbound; nothing read or written. CORRELATION_ROOT_MISMATCH: not reachable from this
++            operation, which passes no upstream or envelope correlation; declared for the case it is reached. Every
++            409 may be retried with the same Idempotency-Key.
++          headers:
++            X-Correlation-Id:
++              schema: { type: string, format: uuid }
++              example: aaaaaaaa-1111-4111-8111-aaaaaaaaaaaa
++          content:
++            application/json:
++              schema: { $ref: '#/components/schemas/Error' }
++              examples:
++                SOURCE_DRIFT:
++                  value:
++                    error:
++                      code: SOURCE_DRIFT
++                      message: The warehouse outbound changed during intake.
++                      correlationId: aaaaaaaa-1111-4111-8111-aaaaaaaaaaaa
++                    contractVersion: v1
++                SOURCE_NOT_READY:
++                  value:
++                    error:
++                      code: SOURCE_NOT_READY
++                      message: The warehouse outbound is not ready to ship.
++                      correlationId: aaaaaaaa-1111-4111-8111-aaaaaaaaaaaa
++                    contractVersion: v1
++                IDEMPOTENCY_KEY_REUSED:
++                  value:
++                    error:
++                      code: IDEMPOTENCY_KEY_REUSED
++                      message: Idempotency-Key farkli payload ile kullanildi
++                      correlationId: aaaaaaaa-1111-4111-8111-aaaaaaaaaaaa
++                    contractVersion: v1
++                CORRELATION_ROOT_MISMATCH:
++                  value:
++                    error:
++                      code: CORRELATION_ROOT_MISMATCH
++                      message: CORRELATION ROOT MISMATCH
++                      correlationId: aaaaaaaa-1111-4111-8111-aaaaaaaaaaaa
++                    contractVersion: v1
++        '422':
++          description: >
++            3.7.0 — the outbound cannot become a shipment; no shipment, one evidence row. EMPTY_SOURCE_LINES: no lines.
++            SHIPMENT_MAPPING_INCOMPATIBLE: the mapped shipment fails the create validation (details.field names the
++            failing field, never a value). SOURCE_LEGAL_ENTITY_MISSING: the outbound carries no legalEntityId.
++            SOURCE_LINE_WAREHOUSE_MISMATCH (a line's fromWarehouseId differs from warehouseId), SOURCE_STOCK_FIELDS_MISSING
++            (a line has no fromLocationId), SOURCE_STOCK_STATUS_UNSUPPORTED (a line's stockStatus is other than AVAILABLE)
++            and SOURCE_ITEM_SKU_MISMATCH (an Item line whose skuId differs from itemId; served from MOD-0183 DL-7) carry
++            details.lineNumber.
++          headers:
++            X-Correlation-Id:
++              schema: { type: string, format: uuid }
++              example: aaaaaaaa-1111-4111-8111-aaaaaaaaaaaa
++          content:
++            application/json:
++              schema: { $ref: '#/components/schemas/Error' }
++              examples:
++                EMPTY_SOURCE_LINES:
++                  value:
++                    error:
++                      code: EMPTY_SOURCE_LINES
++                      message: The warehouse outbound has no lines.
++                      correlationId: aaaaaaaa-1111-4111-8111-aaaaaaaaaaaa
++                    contractVersion: v1
++                SHIPMENT_MAPPING_INCOMPATIBLE:
++                  value:
++                    error:
++                      code: SHIPMENT_MAPPING_INCOMPATIBLE
++                      message: The warehouse outbound does not map to a valid shipment.
++                      details: { field: plannedShipAt }
++                      correlationId: aaaaaaaa-1111-4111-8111-aaaaaaaaaaaa
++                    contractVersion: v1
++                SOURCE_LEGAL_ENTITY_MISSING:
++                  value:
++                    error:
++                      code: SOURCE_LEGAL_ENTITY_MISSING
++                      message: The warehouse outbound carries no company.
++                      correlationId: aaaaaaaa-1111-4111-8111-aaaaaaaaaaaa
++                    contractVersion: v1
++                SOURCE_LINE_WAREHOUSE_MISMATCH:
++                  value:
++                    error:
++                      code: SOURCE_LINE_WAREHOUSE_MISMATCH
++                      message: A line issues from another warehouse than the outbound.
++                      details: { lineNumber: '1' }
++                      correlationId: aaaaaaaa-1111-4111-8111-aaaaaaaaaaaa
++                    contractVersion: v1
++                SOURCE_STOCK_FIELDS_MISSING:
++                  value:
++                    error:
++                      code: SOURCE_STOCK_FIELDS_MISSING
++                      message: A line has no issuing location.
++                      details: { lineNumber: '1' }
++                      correlationId: aaaaaaaa-1111-4111-8111-aaaaaaaaaaaa
++                    contractVersion: v1
++                SOURCE_STOCK_STATUS_UNSUPPORTED:
++                  value:
++                    error:
++                      code: SOURCE_STOCK_STATUS_UNSUPPORTED
++                      message: A line's stock status is not AVAILABLE.
++                      details: { lineNumber: '1' }
++                      correlationId: aaaaaaaa-1111-4111-8111-aaaaaaaaaaaa
++                    contractVersion: v1
++                SOURCE_ITEM_SKU_MISMATCH:
++                  summary: Served from MOD-0183 DL-7
++                  value:
++                    error:
++                      code: SOURCE_ITEM_SKU_MISMATCH
++                      message: An Item line's skuId differs from its itemId.
++                      details: { lineNumber: '1' }
++                      correlationId: aaaaaaaa-1111-4111-8111-aaaaaaaaaaaa
++                    contractVersion: v1
++        '500':
++          description: Shipments 500; logged with the correlation id.
++          headers:
++            X-Correlation-Id:
++              schema: { type: string, format: uuid }
++              example: aaaaaaaa-1111-4111-8111-aaaaaaaaaaaa
++          content:
++            application/json:
++              schema: { $ref: '#/components/schemas/Error' }
++              examples:
++                INTERNAL_ERROR:
++                  value:
++                    error:
++                      code: INTERNAL_ERROR
++                      message: An unexpected error occurred.
++                      correlationId: aaaaaaaa-1111-4111-8111-aaaaaaaaaaaa
++                    contractVersion: v1
++        '502':
++          description: >
++            3.7.0 — the Warehouse answer does not match the frozen read schema, or carries another outboundId than the
++            one requested (also logged as an integrity fault). No shipment; one evidence row.
++          headers:
++            X-Correlation-Id:
++              schema: { type: string, format: uuid }
++              example: aaaaaaaa-1111-4111-8111-aaaaaaaaaaaa
++          content:
++            application/json:
++              schema: { $ref: '#/components/schemas/Error' }
++              examples:
++                DEPENDENCY_RESPONSE_INVALID:
++                  value:
++                    error:
++                      code: DEPENDENCY_RESPONSE_INVALID
++                      message: Request rejected.
++                      correlationId: aaaaaaaa-1111-4111-8111-aaaaaaaaaaaa
++                    contractVersion: v1
++        '503':
++          description: >
++            3.7.0 — DEPENDENCY_UNAVAILABLE: the Warehouse read failed with any other status, timed out or was
++            unavailable. PERSISTENCE_UNAVAILABLE: the shipment transaction failed; the prepared intent is kept and a
++            retry with the same Idempotency-Key resumes it. No shipment; one evidence row.
++          headers:
++            X-Correlation-Id:
++              schema: { type: string, format: uuid }
++              example: aaaaaaaa-1111-4111-8111-aaaaaaaaaaaa
++          content:
++            application/json:
++              schema: { $ref: '#/components/schemas/Error' }
++              examples:
++                DEPENDENCY_UNAVAILABLE:
++                  value:
++                    error:
++                      code: DEPENDENCY_UNAVAILABLE
++                      message: Request rejected.
++                      correlationId: aaaaaaaa-1111-4111-8111-aaaaaaaaaaaa
++                    contractVersion: v1
++                PERSISTENCE_UNAVAILABLE:
++                  value:
++                    error:
++                      code: PERSISTENCE_UNAVAILABLE
++                      message: Request rejected.
++                      correlationId: aaaaaaaa-1111-4111-8111-aaaaaaaaaaaa
++                    contractVersion: v1
+   /carriers:
+     get:
+       tags:
+@@ -3447,6 +3748,7 @@
+         warehouseReferenceId: { type: string, description: "3.5.0 (MOD-0183 r9 §24.7 item 2, additive) — also on the list row, so a list can resolve the warehouse name without a per-row getShipment." }
+         shipToReference: { type: string, description: "3.5.0 (MOD-0183 r9 §24.7 item 2, additive) — also on the list row; the delivery destination, as stored." }
+         customerRef: { $ref: '#/components/schemas/CustomerRef' }
++        outboundNumber: { type: string, readOnly: true, description: "3.7.0 (MOD-0183 r10 §25.1 / §25.3.1 item 2, R10-7, additive, read-only) — the WAREHOUSE outbound's display code (WMS-BUNDLE 1.1.0 outboundNumber), stored as given by intakeWarehouseOutbound and shown as the shipment's source code on list and details. Absent, never null, on manual shipments and on an intake whose outbound sends none. No command schema carries it." }
+         status: { $ref: '#/components/schemas/ShipmentStatus' }
+         carrierId: { type: [string, 'null'], format: uuid }
+         loadId: { type: [string, 'null'], format: uuid }
+@@ -3454,9 +3756,10 @@
+         plannedDeliverAt: { type: [string, 'null'], format: date-time }
+         actualDeliverAt: { type: [string, 'null'], format: date-time }
+     CustomerRef:
+-      type: [string, 'null']
++      type: string
++      format: uuid
+       pattern: '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$'
+-      description: "3.5.0 (MOD-0183 r9 §24.1 / §24.7 item 3, additive; MVP-1 CT decision 2026-11-03, accepted by Natig K1) — the customer of the shipment or return: a MOD-0149 CRM Account.Id written as a Guid in \"D\" format, lower case (pattern). Consumers compare it case-insensitively. The service rejects a value that does not match the pattern with 400 INVALID_REQUEST, stores a matching value as given and never calls CRM; the MVC create adapter also checks that the account is readable. Null or absent on records written before 3.5.0, on Warehouse-intake shipments and on calls that do not send it: a consumer then keeps its earlier rule (MOD-0177: shipToReference, then DOC:<sourceDocumentId>) and never matches an old record to an account. Same name and meaning on ShipmentSummary, ShipmentDetail and ReturnSummary. Never shown to a user as a label."
++      description: "3.5.0 (MOD-0183 r9 §24.1 / §24.7 item 3, additive; MVP-1 CT decision 2026-11-03, accepted by Natig K1) — the customer of the shipment or return: a MOD-0149 CRM Account.Id written as a Guid in \"D\" format, lower case (pattern). Consumers compare it case-insensitively. The service rejects a value that does not match the pattern with 400 INVALID_REQUEST, stores a matching value as given and never calls CRM; the MVC create adapter also checks that the account is readable. Absent on records written before 3.5.0, on Warehouse-intake shipments and on calls that do not send it: a consumer then keeps its earlier rule (MOD-0177: shipToReference, then DOC:<sourceDocumentId>) and never matches an old record to an account. Same name and meaning on ShipmentSummary, ShipmentDetail and ReturnSummary. Never shown to a user as a label. 3.7.0 (MOD-0183 r10 §25.3.1 item 3, R10-9, MOD-0177-FU01 AC-17): type string with format uuid; null is no longer in the type and the service never writes it (no body it writes changes); it still reads an explicit null in a createShipment request as absent, for clients built on 3.5.0."
+     ShipmentDetail:
+       allOf:
+         - { $ref: '#/components/schemas/ShipmentSummary' }
