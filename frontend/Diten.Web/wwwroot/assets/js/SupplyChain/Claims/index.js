@@ -304,7 +304,8 @@ const ClaimsList = (function () {
     // ─── WP-0187-PICK-01 shipment pickers (Select2 through this module's api/eligible-shipments; no GUID as text) ───
     // Same shape as the MOD-0186 Returns picker. A row shows number · customer · status · date; the search matches the
     // shipment number or source document only. The create picker searches in the panel's company (formScope), the filter
-    // picker in the page's applied company (legalEntityScope) with any=true.
+    // picker with any=true in the company chosen in the filter now (filterScope) — WP-0187-BRD-01 §2.8 B-1 (CCC-108): not
+    // the last applied one, which made a changed-but-not-applied filter company search the old company.
     const customerText = (cell) => {
         switch (cell?.state) {
             case 'resolved': return [cell.code, cell.name].filter((x) => isText(x) && x.trim()).join(' · ') || t('NameUnavailable');
@@ -360,8 +361,30 @@ const ClaimsList = (function () {
             const status = isText(row.status) && SHIPMENT_STATUS_KEY[row.status] ? t(SHIPMENT_STATUS_KEY[row.status]) : '';
             return { id: row.id, text: [(isText(row.number) && row.number) || t('NotProvided'), customer, status, when].filter(Boolean).join(' · ') };
         });
+    const filterScope = () => String(document.getElementById('filterLegalEntity')?.value || legalEntityScope || '');
     const shipmentPicker = (element, any) => picker(element, (p) => withScope(`${endpoint}/eligible-shipments?page=${p.page || 1}${any ? '&any=true' : ''}${p.term ? `&search=${encodeURIComponent(p.term)}` : ''}`,
-        any ? legalEntityScope : formScope()), shipmentRows);
+        any ? filterScope() : formScope()), shipmentRows);
+
+    // WP-0187-BRD-01 §2.8 G-1 (CCC-108): Escape on an open picker list closes only the list; the panel stays open and focus
+    // stays on the picker. Select2 closes its list on Escape but lets the key bubble to the offcanvas, whose Escape handler
+    // closed the whole panel and lost what was typed. A capture listener on the document runs first: with a tracked list
+    // open it closes that list itself and stops the key. With no list open the key goes on as before (Bootstrap closes the
+    // panel and focus returns to "Add claim").
+    let openPickerList = null;
+    const trackPickerList = (element) => {
+        if (!element || !window.jQuery) return;
+        window.jQuery(element).on('select2:open', () => { openPickerList = element; });
+        window.jQuery(element).on('select2:close', () => { if (openPickerList === element) openPickerList = null; });
+    };
+    const closePickerListOnEscape = (event) => {
+        if (event.key !== 'Escape' || !openPickerList) return;
+        const element = openPickerList;
+        openPickerList = null;
+        event.stopPropagation();
+        event.preventDefault();
+        window.jQuery?.(element).select2?.('close');
+        (element.nextElementSibling?.querySelector?.('.select2-selection') || element).focus({ preventScroll: true });
+    };
 
     const loadLegalEntities = async () => {
         try {
@@ -1272,6 +1295,9 @@ const ClaimsList = (function () {
         const filterShipment = document.getElementById('filterShipmentId');
         shipmentPicker(shipmentSelect, false);
         shipmentPicker(filterShipment, true);
+        trackPickerList(shipmentSelect);
+        trackPickerList(filterShipment);
+        document.addEventListener('keydown', closePickerListOnEscape, true);
         const onShipmentChange = () => { clearResolvedShipment(); void resolveShipment(); };
         if (window.jQuery && shipmentSelect) window.jQuery(shipmentSelect).on('change', onShipmentChange);
         else shipmentSelect?.addEventListener('change', onShipmentChange);
