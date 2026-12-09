@@ -44,10 +44,13 @@ parent_record: docs/records/decisions/2026-12/crm-mobile-faz-c-owner-decisions-0
 3. **Hibe:** Temsilci rolüne `platform.workflow.tasks.cancel` MOD-0023-FU06 canlıya çıkana kadar verilmez. FU01 kodu
    main'e girebilir; o süre geri çekme 403 `pre_order_withdraw_forbidden` döner ve sipariş bozulmaz.
 
-FU06 için açık tasarım sorusu (FU06 paketinde sorulacak): Platform iş akışı konsolundaki "Cancel" eylemi
-(`frontend/Diten.Web/wwwroot/assets/js/Platform/Workflow/tasks.js:380`, `index.js:1004`) bugün yöneticinin başkasının
-görevini iptal etmesini sağlıyor; başlatan kuralının yanında yönetici yolu (ör. `platform.workflow.definitions.manage`
-taşıyan çağıran) korunacak mı.
+**FU06 tasarım kararı — yönetici yolu korunur (sahip, CT oturumunda 2026-12-09, CT önerisi kabul):** Platform iş akışı
+konsolundaki "Cancel" eylemi (`frontend/Diten.Web/wwwroot/assets/js/Platform/Workflow/tasks.js:380`, `index.js:1004`)
+bugün yöneticinin başkasının görevini iptal etmesini sağlıyor. Başlatan kuralı gelince bu yol kapanmasın diye:
+`platform.workflow.definitions.manage` taşıyan çağıran başlatan olmasa da iptal edebilir; öteki çağıranlar yalnız kendi
+başlattıkları örneğin görevini iptal eder. Yeni izin anahtarı açılmaz. MOD-0023-FU06 paketi bunu kural olarak yazar
+(her iki dal için ayrı kabul ölçütü ve sabotaj). Temsilci rolüne `definitions.manage` verilmez (rol matrisi
+`scripts/rbac/w6_cfg_role_matrix.json` bu anahtarı içermez), bu yüzden temsilci yalnız kendi siparişini geri çeker.
 
 Bağımsız inceleme turu 1: `docs/records/reviews/MOD-0168-FU01/2026-12-09-bf3f3028.md` (KOŞULLU; K-PO-1…5 önerilerine katılıyor).
 
