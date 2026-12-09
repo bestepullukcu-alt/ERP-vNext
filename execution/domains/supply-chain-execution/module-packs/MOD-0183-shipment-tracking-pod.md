@@ -1298,7 +1298,8 @@ DL-8 publishes 3.5.1 (§26.2); MOD-0186 DL-6 applies 3.6.0; then this DL-5 appli
 Returns 409 examples and the Returns annex only (no path, schema or Shipments body), so no item below depends on it; it is
 the base the patch must apply to. Items 1 and 2 are
 additive; item 3 narrows the documented type; **r14 (CCC-110):** the 3.6.0 service still writes `customerRef: null`
-on a shipment without a customer, DL-5 stops writing it (IR-22), so 3.7.0 takes effect with the DL-5 code. The DL-5 code applies the patch in the same change, under the §25 DL-5 exception of Repo Scope,
+on a shipment without a customer, DL-5 stops writing it (IR-22), so 3.7.0 takes effect with the DL-5 code; the 3.6.0 bodies stay
+byte-identical (IR-17) except that this `null` member leaves the body. The DL-5 code applies the patch in the same change, under the §25 DL-5 exception of Repo Scope,
 together with the docs-path authority re-pin of the contract file (owner decision, as for 3.3.0…3.5.1). **The re-pin happens in
 two steps:** (1) MOD-0186 DL-6 re-pins the YAML target from the 3.5.1 hash (`8f7564b3…e241`) to the 3.6.0 hash (`6024d3f0…d7bb`,
 LF, `SHIPMENT-BUNDLE-3.6.0-PROPOSAL.md` §5) under its own owner record; (2) this DL-5 re-pins it from the 3.6.0 hash to the 3.7.0
@@ -1420,7 +1421,7 @@ text revision before merge.
 | IR-14 | Before the DL-7 gate an `Item` line is refused by the reader; after it an `Item` line with `skuId == itemId` is taken in, otherwise `SOURCE_ITEM_SKU_MISMATCH` | adding `Item` without the frozen WAREHOUSE-OUTBOUND and WMS-BUNDLE versions that carry it (expected 1.2.0 / 1.4.0) makes the contract-presence test red |
 | IR-15 | INVENTORY answer for `GOODS_ISSUE_SALES` with `skuLevel: Item` measured on a live INVENTORY (Q-M6-6); the record names the INVENTORY commit and holds the request / response pair | a record made against a mock, or without the commit and the pair, is not accepted and the row stays open |
 | IR-16 | No PII from the outbound in any log line or audit row (`shipTo` never read into a log); the outbound picker's view model, page and JSON carry no `shipTo` member and no visible outbound id (25.3) | logging the detail makes the log-scan test red; passing the list row unchanged to the page makes the picker test red |
-| IR-17 | SHIPMENT-BUNDLE 3.7.0 applied exactly on 3.6.0 (the reviewed `SHIPMENT-BUNDLE-3.7.0-intake.patch`, 25.3.1 items 1–3; 3.6.0 Shipments bodies (equal to 3.5.1 and 3.5.0 bodies) byte-identical when there is no `outboundNumber`; an explicit `customerRef: null` in a create request is still read as absent); every row of the §13.1 "HTTP answer" column answered as written and the "Two keys" cases; the service's `intakeWarehouseOutbound` statuses and error codes equal the contract's (`ContractErrorCodeParityTests`); the docs-path authority pins the 3.7.0 file (re-pin step 2, from the 3.6.0 hash) | removing one declared code from the contract, or answering an undeclared status, makes the parity test red |
+| IR-17 | SHIPMENT-BUNDLE 3.7.0 applied exactly on 3.6.0 (the reviewed `SHIPMENT-BUNDLE-3.7.0-intake.patch`, 25.3.1 items 1–3; 3.6.0 Shipments bodies (equal to 3.5.1 and 3.5.0 bodies) byte-identical when there is no `outboundNumber`, with one exception (r14, CCC-110): an empty `customerRef` is absent from the body under IR-22 (the `null` member of 3.6.0 leaves the body); an explicit `customerRef: null` in a create request is still read as absent); every row of the §13.1 "HTTP answer" column answered as written and the "Two keys" cases; the service's `intakeWarehouseOutbound` statuses and error codes equal the contract's (`ContractErrorCodeParityTests`); the docs-path authority pins the 3.7.0 file (re-pin step 2, from the 3.6.0 hash) | removing one declared code from the contract, or answering an undeclared status, makes the parity test red |
 | IR-18 | Through the Gateway, `POST /api/shipment-bundle/shipments/warehouse-intake/{outboundId}` reaches SupplyChain (explicit route pinned in `Mvp6ExplicitRoutesTests`) | removing the route makes the Gateway test red |
 | IR-19 | An intake shipment without `customerRef` shows "warehouse shipment — no customer" on list and details in 7 languages, never "Old record" and never an id; a manual pre-3.5.0 shipment still shows "Old record" | mapping the intake case to `OldRecord` makes the list and details tests red; deleting the key in one language makes the parity test red |
 | IR-20 | `outboundNumber` is stored from the outbound, returned on `ShipmentSummary` / `ShipmentDetail` / list, shown as the source code; null for a manual shipment and absent from its body (`WhenWritingNull`) | dropping the field from the summary projection makes the list test red; writing `outboundNumber: null` changes the 3.5.0 golden body → red |
@@ -1973,14 +1974,16 @@ as a numbered test change. Record: `docs/records/decisions/2026-12/ct-owner-deci
 | Front matter `status_note`, `revision` | r13 draft | r14 sentence appended; `revision` names r14 and keeps the r13 line verbatim |
 | 25.3.1 intro, item 3 | "narrows … to what the service already writes"; "the service already never writes `null`" | the 3.6.0 service writes `customerRef: null`; DL-5 stops writing it and an empty `outboundNumber`; 3.7.0 takes effect with the DL-5 code |
 | 25.8 | IR-1…IR-21; SB exceptions SB-17, SB-18 | adds IR-22 (DL-5 obligation, acceptance, sabotage); SB-22 changes in DL-5 as a numbered test change |
+| 25.8 IR-17 | 3.6.0 Shipments bodies byte-identical when there is no `outboundNumber` | same, with one exception: an empty `customerRef` is absent under IR-22 (the 3.6.0 `null` member leaves the body); also named in the 25.3.1 intro |
+| Slice note (Teslim dilimleri), DL-5 | "IR-1…IR-8 and IR-16…IR-21" | "IR-1…IR-8 and IR-16…IR-22"; the "kapsadığı bölümler" cell names sections, not ACs, and is unchanged |
 
 **DL-5 obligation (IR-22).** No response body carries `customerRef` or `outboundNumber` with a `null` value; an empty one is absent.
 The write sites are the summary projection (`ShipmentProjection.cs:7-22`, inherited by `Detail` at `:23-37` and by the list) and
 whatever DL-5 adds for `outboundNumber` (IR-20 already says "absent from its body"). **Numbered test change:** SB-22
 (`services/Diten.SupplyChainService/tests/Diten.SupplyChainService.Tests/Shipments/ShipmentBundle350Tests.cs:123-135`) — only the
 assertion at `:130` changes to an absent-member check; `:131` validates against 3.7.0 once the patch is applied. **Sabotage:** writing
-`"customerRef": null` again makes the changed SB-22 red (absent-member assertion and 3.7.0 contract check). DL-5 covers IR-22 in
-addition to the IRs its slice note names.
+`"customerRef": null` again makes the changed SB-22 red (absent-member assertion and 3.7.0 contract check). DL-5 covers IR-22 (slice
+note: IR-16…IR-22).
 
 **Repo Scope.** Not widened: `ShipmentProjection.cs` is under `services/Diten.SupplyChainService/src/**/Features/Shipments/**` and
 SB-22 under `services/Diten.SupplyChainService/tests/**/Shipments/**` (§5). Consumers that read `customerRef` already treat an absent
@@ -2015,7 +2018,7 @@ later MOD-0183 revision — r10: now DL-6). CT-APR-01 note: "only DL-1, DL-2".
 
 DL-3 covers SB-1…SB-8, SB-2a, SB-11, SB-16, SB-19, SB-22…SB-25 and the create-form part of SB-20, SB-21 and SB-26; it applies the whole of SHIPMENT-BUNDLE 3.5.0 (all five items of "Contract changes needed"; the Shipments service side of items 1–3 included, the Returns items 4 and 5 only as declarations) in the same change, under the §24 DL-3 exception of Repo Scope. The MOD-0177 owner's written answer that r8 required first is given (decision record, 2026-11-03), so that precondition is closed. **Merge gate (CT kararı 2026-11-03):** MOD-0183 DL-3 — the whole change, including the service side of SHIPMENT-BUNDLE 3.5.0 — does not merge before the MOD-0177 FU (MVP-1) is on `main` (SB-24); MOD-0186 DL-3 and DL-4 wait with it through 3.5.0. DL-4 covers SB-9, SB-10, SB-11a, SB-12…SB-15 and the list and details part of SB-20, SB-21 and SB-26, and starts after DL-3 (contract items 1–3). SB-17 and SB-18 run in both. Not slices of this version (r9; r10 adds them as DL-5…DL-7): the K3 / `restoreReservation` item (after MOD-0173-FU03 is approved, by a new revision), FU-0178-MVP6 intake work, SHP record codes, the MOD-0177 FU (MVP-1's; it gates the DL-3 merge). CT-APR-01 note for r9: "only DL-3, DL-4"; evidence levels are proposals.
 
-DL-5 covers IR-1…IR-8 and IR-16…IR-21 (mapping, whitelist, the user-triggered intake operation, SHIPMENT-BUNDLE 3.7.0 applied in
+DL-5 covers IR-1…IR-8 and IR-16…IR-22 (mapping, whitelist, the user-triggered intake operation, SHIPMENT-BUNDLE 3.7.0 applied in
 the same change, the Gateway route from the integration-agent lane, the intake customer state, `outboundNumber`, the `customerRef` type of 3.7.0 item 3, the Audited Events
 of 25.11, screen action and texts) and lands §8.2 obligation 3 in the same change that opens intake; it starts only when the §25.7 DL-5 gate is met (r10
 approved, WMS-BUNDLE 1.1.0 FROZEN on `main`; r11: DL-8 with SHIPMENT-BUNDLE 3.5.1 on `main`; r12: MOD-0186 DL-6 with SHIPMENT-BUNDLE
