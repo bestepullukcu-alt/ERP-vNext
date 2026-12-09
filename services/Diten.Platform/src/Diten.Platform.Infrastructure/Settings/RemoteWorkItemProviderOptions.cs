@@ -1,3 +1,5 @@
+using Diten.Platform.Application.Features.AccessGovernance.LegalEntityScopeResolution;
+
 namespace Diten.Platform.Infrastructure.Settings;
 
 /// <summary>
@@ -69,6 +71,26 @@ public sealed class RemoteWorkItemProviderOptions
     public Dictionary<string, string> Actions { get; set; } = new(StringComparer.OrdinalIgnoreCase);
 
     /// <summary>
+    /// The permission a reader must hold before Platform asks this module for their work at all — optional.
+    ///
+    /// <para><b>Why a row needs it.</b> A module whose projection endpoint is itself permission-gated answers 403 to
+    /// a reader who lacks the key. Without this field Platform calls anyway, the 403 becomes an ERROR source, and
+    /// that reader's board carries a permanent "source unavailable" strip for work they were never entitled to see
+    /// (first measured with CRM visits, MOD-0155-FU08). With it, a reader without the key is simply not asked about:
+    /// no call, no failed source, no strip.</para>
+    ///
+    /// <para><b>Evaluated from the reader's CLAIMS</b> through <c>IActorPermissionContext</c>
+    /// (<c>PermissionClaimEvaluator</c> underneath), never through <c>WorkItemActor.GrantedPermissions</c>: that
+    /// set is built from the controller's fixed list of ACTION keys, so it would answer false for this key even for
+    /// a reader who holds it — and the module would silently vanish from the very boards entitled to it.</para>
+    ///
+    /// <para>Empty means today's behaviour: every reader's board calls the module. A non-empty value must be a
+    /// canonical permission key (PKS-001); a malformed one stops the service at startup, because a typo here would
+    /// otherwise hide the module from everybody with no error anywhere.</para>
+    /// </summary>
+    public string? RequiredPermission { get; set; }
+
+    /// <summary>
     /// TRUE marks a row that exists to PROVE the pattern rather than to serve a real module (today: the
     /// DevEnablement reference endpoint). It changes no behaviour — the bridge treats it exactly like any other
     /// row, which is the point — but it is logged at startup and is what a reader greps for when asking "is
@@ -116,6 +138,14 @@ public sealed class RemoteWorkItemProviderOptions
             || !ActionPathTemplate.Contains("{actionCode}", StringComparison.Ordinal))
         {
             errors.Add($"{where}: 'ActionPathTemplate' must contain both '{{itemId}}' and '{{actionCode}}'.");
+        }
+
+        if (!string.IsNullOrWhiteSpace(RequiredPermission)
+            && !TrustedLegalEntityScopeResolutionLimits.IsValidPermissionKey(RequiredPermission))
+        {
+            errors.Add(
+                $"{where}: 'RequiredPermission' must be a canonical permission key such as 'crm.visits.read'"
+                + $" (lowercase, dot-separated, at least three segments; got '{RequiredPermission}').");
         }
 
         foreach (var (code, permission) in Actions)

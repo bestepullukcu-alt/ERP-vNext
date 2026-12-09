@@ -91,6 +91,7 @@ public static class RemoteWorkItemProviderRegistration
             services.AddScoped<IWorkItemProvider>(sp => new HttpWorkItemProvider(
                 captured,
                 sp.GetRequiredService<RemoteWorkItemGateway>(),
+                sp.GetRequiredService<Application.Contracts.IActorPermissionContext>(),
                 sp.GetRequiredService<ILogger<HttpWorkItemProvider>>()));
 
             services.AddScoped<IWorkItemActionDispatcher>(sp => new HttpWorkItemActionDispatcher(
