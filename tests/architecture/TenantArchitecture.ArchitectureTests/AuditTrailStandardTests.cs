@@ -954,6 +954,28 @@ public sealed class AuditTrailStandardTests(ITestOutputHelper output)
         Assert.False(CSharpSourceScanner.ContainsIdentifier("builder.Services.AddApplication();", entries[0]));
     }
 
+    /// <summary>
+    /// MOD-0021-FU03 DL-1, AC-38 (K-10) — a service WITHOUT MediatR records a marked command by calling the shared core,
+    /// <c>ICentralAuditCommandRunner.RunAsync</c>, from its handler. That call is a path b writer trail: the ledger token
+    /// names a write member the Building.Blocks pool declares, and a handler holding a runner-typed variable that calls it
+    /// is credited. In-memory fixture (the ledger is not touched, AC-24).
+    /// </summary>
+    [Fact]
+    public void RunnerCall_InSourceTypeFixture_CountsAsWriterTrail()
+    {
+        const string token = "ICentralAuditCommandRunner.RunAsync";
+        var runner = new SourceType(
+            "services/Diten.Building.Blocks/src/X/ICentralAuditCommandRunner.cs", "interface", "ICentralAuditCommandRunner", "X", false, [],
+            "Task<T> RunAsync<T>(ICentralAuditDeclaration declaration, string requestType, Func<CancellationToken, Task<T>> body, Func<T, CentralAuditEnding> classify, CancellationToken cancellationToken = default);");
+        var handler = new SourceType(
+            "services/Diten.SampleService/src/X/RecordCaseIntakeHandler.cs", "class", "RecordCaseIntakeHandler", "X", false, [],
+            "public sealed class RecordCaseIntakeHandler(ICentralAuditCommandRunner runner, ICaseRepository cases) { public Task<CaseView> HandleAsync(RecordCaseIntake command, CancellationToken ct) => runner.RunAsync<CaseView>(command, nameof(RecordCaseIntake), token => cases.SaveAsync(command, token), view => CentralAuditEnding.Succeeded(view.Id), ct); }");
+        var pool = new List<SourceType> { runner, handler };
+
+        Assert.True(AuditTrailMeasurement.WriteMemberExists(token, pool));
+        Assert.True(AuditTrailMeasurement.CallsWriteMember(handler.Body, token, pool));
+    }
+
     private static string Report(string headline, List<string> failures) =>
         failures.Count == 0
             ? string.Empty
