@@ -1,3 +1,4 @@
+using Diten.ProcurementService.Application.Features.Contract;
 using Diten.ProcurementService.Domain.Entities;
 using Diten.ProcurementService.Domain.Repositories;
 
@@ -37,7 +38,7 @@ public sealed class FakeContractingRepository : IContractingRepository
 
     // ── Contract ─────────────────────────────────────────────────────────────
 
-    public Task<IReadOnlyList<Contract>> GetAllAsync(string? supplierId = null, ContractStatus? status = null, CancellationToken cancellationToken = default)
+    public Task<IReadOnlyList<Contract>> GetAllAsync(DateOnly today, string? supplierId = null, ContractStatus? status = null, CancellationToken cancellationToken = default)
     {
         var items = ScopedContracts();
         if (!string.IsNullOrWhiteSpace(supplierId))
@@ -46,7 +47,8 @@ public sealed class FakeContractingRepository : IContractingRepository
         }
         if (status.HasValue)
         {
-            items = items.Where(x => x.Status == status.Value);
+            // MOD-0144 DL-6 (W-4): the status a reader sees (the Mongo filter itself is measured on the real host).
+            items = items.Where(x => ContractEffectiveStatus.Of(x.Status, x.EffectiveTo, today) == status.Value);
         }
         return Task.FromResult<IReadOnlyList<Contract>>(items.ToList());
     }
