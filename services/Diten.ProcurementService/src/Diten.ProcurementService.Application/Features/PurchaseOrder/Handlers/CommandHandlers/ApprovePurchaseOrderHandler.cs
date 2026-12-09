@@ -7,8 +7,8 @@ using PoStatusEnum = Diten.ProcurementService.Domain.Entities.PoStatus;
 namespace Diten.ProcurementService.Application.Features.PurchaseOrder.Handlers.CommandHandlers;
 
 /// <summary>
-/// approvePurchaseOrder: Draft→Approved. Draft dışı → 409 INVALID_STATE. Approve'da MOD-0023 workflowInstanceId
-/// atanır (server-side seam). Idempotent: aynı Idempotency-Key ile replay → yeniden onaylamaz, mevcut durumu döner
+/// approvePurchaseOrder: Draft→Approved. Draft dışı → 409 INVALID_STATE. MOD-0141 DL-7 (sahip kararı R-3): sahte
+/// <c>WF-</c> kimliği üretilmez — workflowInstanceId boş kalır (talep gönderimiyle aynı davranış). Idempotent: aynı Idempotency-Key ile replay → yeniden onaylamaz, mevcut durumu döner
 /// (yan-etkisiz). Cross-tenant/LE → 404 NOT_FOUND. Approved PO = G2A golden flow upstream belgesi (GRN 0142 okur).
 /// </summary>
 public sealed class ApprovePurchaseOrderHandler : IRequestHandler<ApprovePurchaseOrderCommand, Response<PurchaseOrderDto>>
@@ -43,8 +43,6 @@ public sealed class ApprovePurchaseOrderHandler : IRequestHandler<ApprovePurchas
 
         var expectedVersion = entity.Version;
         entity.Status = PoStatusEnum.Approved;
-        // MOD-0023 workflow seam: bu dilimde iç workflow-instance kimliği server-side üretilir (dış kimlik uydurulmaz).
-        entity.WorkflowInstanceId ??= GenerateWorkflowInstanceId();
         entity.ApproveIdempotencyKey = string.IsNullOrWhiteSpace(request.IdempotencyKey) ? null : request.IdempotencyKey;
 
         var ok = await _repository.UpdateAsync(entity, expectedVersion, cancellationToken);
@@ -56,7 +54,4 @@ public sealed class ApprovePurchaseOrderHandler : IRequestHandler<ApprovePurchas
 
         return Response<PurchaseOrderDto>.Success(PurchaseOrderMapping.ToDto(entity));
     }
-
-    private static string GenerateWorkflowInstanceId()
-        => "WF-" + Guid.NewGuid().ToString("N")[..8].ToUpperInvariant();
 }
