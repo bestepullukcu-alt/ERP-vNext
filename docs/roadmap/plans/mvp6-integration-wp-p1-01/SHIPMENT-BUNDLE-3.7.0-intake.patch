@@ -14,11 +14,11 @@ diff --git a/docs/analysis/contracts/shipment-bundle.openapi.yaml b/docs/analysi
    x-contract-version: v1
    x-changelog:
      - "3.6.0 — minor with a justified semver exception (MOD-0186 r12 §36, RR-1…RR-9; owner decisions Beste 2026-11-20 C path and 2026-11-24 O-R11-1 option C; docs/records/decisions/2026-11/mod-0186-correlation-c-path-owner-decision-01.md). Returns only: createReturn stores the X-Correlation-Id it receives as the return's root; transitionReturn, the §34 Received path and replays no longer compare the request's correlation with a root; the CORRELATION_ROOT_MISMATCH example leaves the 409 of createReturn and transitionReturn; the Returns annex is returns-semantics-v3.1.0.md (v3.0.0 kept as history). Exception: removing a declared error example is not additive, yet this is a minor version because from MOD-0186 DL-6 on no Returns path sends the code, so no consumer can receive it and removing it breaks none; the only consumers that name it for Returns (the Web Returns adapter and page) drop it in the same DL-6 change (RR-9). Loads keeps CORRELATION_ROOT_MISMATCH. No path, parameter, schema, status code or other error code changed. Versions before 3.6.0 have no line here."
-+    - "3.7.0 — additive, plus one narrowed type (MOD-0183 r10 §25.3.1 items 1–3, renumbered from 3.6.0 by r12 §27; owner decisions R10-5, R10-7, R10-9, Natig 2026-11-11 / 2026-11-12, docs/records/decisions/2026-11/mod0183-r10-owner-decisions-2026-11-11.md; version assignment docs/records/decisions/2026-11/shipment-bundle-version-assignment-ct-decision-01.md). Cut from 3.6.0. (1) New operation intakeWarehouseOutbound POST /shipments/warehouse-intake/{outboundId}: no request body, 201 / 200 ShipmentDetail, new wire codes SOURCE_NOT_FOUND, SOURCE_DRIFT, SOURCE_NOT_READY, EMPTY_SOURCE_LINES, SHIPMENT_MAPPING_INCOMPATIBLE, SOURCE_LEGAL_ENTITY_MISSING, SOURCE_LINE_WAREHOUSE_MISMATCH, SOURCE_STOCK_FIELDS_MISSING, SOURCE_STOCK_STATUS_UNSUPPORTED, SOURCE_ITEM_SKU_MISMATCH (served from MOD-0183 DL-7). (2) ShipmentSummary.outboundNumber: optional, read-only, absent when there is none (so also ShipmentDetail and the list). (3) CustomerRef: type string with format uuid, null no longer in the type; still optional everywhere; the service never wrote null and still reads an explicit null in a createShipment request as absent, for clients built on 3.5.0. No other path, parameter, schema member, status code or error code changed."
++    - "3.7.0 — additive, plus one narrowed type (MOD-0183 r10 §25.3.1 items 1–3, renumbered from 3.6.0 by r12 §27; owner decisions R10-5, R10-7, R10-9, Natig 2026-11-11 / 2026-11-12, docs/records/decisions/2026-11/mod0183-r10-owner-decisions-2026-11-11.md; version assignment docs/records/decisions/2026-11/shipment-bundle-version-assignment-ct-decision-01.md). Cut from 3.6.0. (1) New operation intakeWarehouseOutbound POST /shipments/warehouse-intake/{outboundId}: no request body, 201 / 200 ShipmentDetail, new wire codes SOURCE_NOT_FOUND, SOURCE_DRIFT, SOURCE_NOT_READY, EMPTY_SOURCE_LINES, SHIPMENT_MAPPING_INCOMPATIBLE, SOURCE_LEGAL_ENTITY_MISSING, SOURCE_LINE_WAREHOUSE_MISMATCH, SOURCE_STOCK_FIELDS_MISSING, SOURCE_STOCK_STATUS_UNSUPPORTED, SOURCE_ITEM_SKU_MISMATCH (served from MOD-0183 DL-7). (2) ShipmentSummary.outboundNumber: optional, read-only, absent (never null) when there is none (so also ShipmentDetail and the list). (3) CustomerRef: type string with format uuid, null no longer in the type; still optional everywhere. The 3.6.0 service wrote customerRef: null on ShipmentSummary / ShipmentDetail of a shipment without a customer; 3.7.0 takes effect with the MOD-0183 DL-5 code, from which on the service leaves an empty customerRef and an empty outboundNumber out of every body it writes (owner decision CCC-110, Beste 2026-12-09, docs/records/decisions/2026-12/ct-owner-decisions-2026-12-07-01.md); it still reads an explicit null in a createShipment request as absent, for clients built on 3.5.0. No other path, parameter, schema member, status code or error code changed."
  servers:
    - url: /api/shipment-bundle
  security:
-@@ -300,6 +301,306 @@
+@@ -300,6 +301,313 @@
          '409': { $ref: '#/components/responses/Conflict' }
          '422': { $ref: '#/components/responses/Unprocessable' }
          '503': { $ref: '#/components/responses/DependencyUnavailable' }
@@ -45,7 +45,14 @@ diff --git a/docs/analysis/contracts/shipment-bundle.openapi.yaml b/docs/analysi
 +        Gateway, the Gateway's) becomes the shipment's lifecycleCorrelationId; a later request uses the stored root,
 +        its own correlation is not compared and is only the command's trace. The outbound's shipTo is neither stored
 +        nor returned: shipToReference holds the pointer text warehouse-outbound:{outboundId}:ship-to and customerRef
-+        stays absent. No request body.
++        stays absent. plannedShipAt is the outbound's readyAt (the time of the first successful Warehouse read when
++        readyAt is absent); outboundNumber is the outbound's outboundNumber, absent (never null) when it sends none.
++        Response header: X-Correlation-Id is the current request's correlation, also on a 200; the stored root does not
++        change. The shared X-Correlation-Id parameter text (3.5.1, 3.6.0) names createShipment as the only Shipments
++        path whose request correlation becomes the root; this operation is the second one, as stated above, and that
++        parameter text is left unchanged in 3.7.0. Replay flag: the answer is ShipmentDetail, which has no
++        idempotentReplay member (createShipment's result has one); 201 means a new shipment, 200 an outbound already
++        linked, by the same Idempotency-Key or by another, and the two 200 cases are not told apart. No request body.
 +      parameters:
 +        - { name: outboundId, in: path, required: true, description: "WAREHOUSE outbound id (WMS-BUNDLE getOutboundShipment); never shown to a user.", schema: { type: string, format: uuid } }
 +        - { $ref: '#/components/parameters/LegalEntityId' }
@@ -67,7 +74,7 @@ diff --git a/docs/analysis/contracts/shipment-bundle.openapi.yaml b/docs/analysi
 +                warehouseReferenceId: wh-01
 +                shipToReference: 'warehouse-outbound:9b2f6c1e-5a4d-4e8b-9c3a-7d1e2f3a4b5c:ship-to'
 +                status: Draft
-+                plannedShipAt: '2026-09-20T08:00:00Z'
++                plannedShipAt: '2026-09-15T08:00:00Z'
 +                lifecycleCorrelationId: aaaaaaaa-1111-4111-8111-aaaaaaaaaaaa
 +                lines:
 +                  - { lineNumber: '1', itemId: b1f2c3d4-0000-0000-0000-000000000001, skuId: c3d4e5f6-0000-0000-0000-000000000002, quantity: '30.000', uomId: EA, skuLevel: Gsku, lotId: 3f2b5a1e-0000-4000-8000-000000000105, fromLocationId: 5a6b7c8d-0000-4000-8000-000000000201 }
@@ -79,7 +86,7 @@ diff --git a/docs/analysis/contracts/shipment-bundle.openapi.yaml b/docs/analysi
 +          content:
 +            application/json:
 +              schema: { $ref: '#/components/schemas/ShipmentDetail' }
-+              example: { shipmentId: 18300000-0000-0000-0000-000000000002, shipmentNumber: SHP-18300000000000000000000000000002, sourceModule: MOD-0178, sourceType: WAREHOUSE_OUTBOUND, sourceDocumentId: 9b2f6c1e-5a4d-4e8b-9c3a-7d1e2f3a4b5c, outboundNumber: GMG-OUT-000001, warehouseReferenceId: wh-01, shipToReference: 'warehouse-outbound:9b2f6c1e-5a4d-4e8b-9c3a-7d1e2f3a4b5c:ship-to', status: Draft, plannedShipAt: '2026-09-20T08:00:00Z', lifecycleCorrelationId: aaaaaaaa-1111-4111-8111-aaaaaaaaaaaa, lines: [{ lineNumber: '1', itemId: b1f2c3d4-0000-0000-0000-000000000001, skuId: c3d4e5f6-0000-0000-0000-000000000002, quantity: '30.000', uomId: EA, skuLevel: Gsku, lotId: 3f2b5a1e-0000-4000-8000-000000000105, fromLocationId: 5a6b7c8d-0000-4000-8000-000000000201 }], contractVersion: v1 }
++              example: { shipmentId: 18300000-0000-0000-0000-000000000002, shipmentNumber: SHP-18300000000000000000000000000002, sourceModule: MOD-0178, sourceType: WAREHOUSE_OUTBOUND, sourceDocumentId: 9b2f6c1e-5a4d-4e8b-9c3a-7d1e2f3a4b5c, outboundNumber: GMG-OUT-000001, warehouseReferenceId: wh-01, shipToReference: 'warehouse-outbound:9b2f6c1e-5a4d-4e8b-9c3a-7d1e2f3a4b5c:ship-to', status: Draft, plannedShipAt: '2026-09-15T08:00:00Z', lifecycleCorrelationId: aaaaaaaa-1111-4111-8111-aaaaaaaaaaaa, lines: [{ lineNumber: '1', itemId: b1f2c3d4-0000-0000-0000-000000000001, skuId: c3d4e5f6-0000-0000-0000-000000000002, quantity: '30.000', uomId: EA, skuLevel: Gsku, lotId: 3f2b5a1e-0000-4000-8000-000000000105, fromLocationId: 5a6b7c8d-0000-4000-8000-000000000201 }], contractVersion: v1 }
 +        '400': { $ref: '#/components/responses/BadRequest' }
 +        '401':
 +          description: Shipments 401; no Warehouse read, no shipment, no evidence row.
@@ -216,7 +223,7 @@ diff --git a/docs/analysis/contracts/shipment-bundle.openapi.yaml b/docs/analysi
 +                    error:
 +                      code: SHIPMENT_MAPPING_INCOMPATIBLE
 +                      message: The warehouse outbound does not map to a valid shipment.
-+                      details: { field: plannedShipAt }
++                      details: { field: warehouseReferenceId }
 +                      correlationId: aaaaaaaa-1111-4111-8111-aaaaaaaaaaaa
 +                    contractVersion: v1
 +                SOURCE_LEGAL_ENTITY_MISSING:
@@ -325,7 +332,7 @@ diff --git a/docs/analysis/contracts/shipment-bundle.openapi.yaml b/docs/analysi
    /carriers:
      get:
        tags:
-@@ -3447,6 +3748,7 @@
+@@ -3447,6 +3755,7 @@
          warehouseReferenceId: { type: string, description: "3.5.0 (MOD-0183 r9 §24.7 item 2, additive) — also on the list row, so a list can resolve the warehouse name without a per-row getShipment." }
          shipToReference: { type: string, description: "3.5.0 (MOD-0183 r9 §24.7 item 2, additive) — also on the list row; the delivery destination, as stored." }
          customerRef: { $ref: '#/components/schemas/CustomerRef' }
@@ -333,7 +340,7 @@ diff --git a/docs/analysis/contracts/shipment-bundle.openapi.yaml b/docs/analysi
          status: { $ref: '#/components/schemas/ShipmentStatus' }
          carrierId: { type: [string, 'null'], format: uuid }
          loadId: { type: [string, 'null'], format: uuid }
-@@ -3454,9 +3756,10 @@
+@@ -3454,9 +3763,10 @@
          plannedDeliverAt: { type: [string, 'null'], format: date-time }
          actualDeliverAt: { type: [string, 'null'], format: date-time }
      CustomerRef:
@@ -342,7 +349,7 @@ diff --git a/docs/analysis/contracts/shipment-bundle.openapi.yaml b/docs/analysi
 +      format: uuid
        pattern: '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$'
 -      description: "3.5.0 (MOD-0183 r9 §24.1 / §24.7 item 3, additive; MVP-1 CT decision 2026-11-03, accepted by Natig K1) — the customer of the shipment or return: a MOD-0149 CRM Account.Id written as a Guid in \"D\" format, lower case (pattern). Consumers compare it case-insensitively. The service rejects a value that does not match the pattern with 400 INVALID_REQUEST, stores a matching value as given and never calls CRM; the MVC create adapter also checks that the account is readable. Null or absent on records written before 3.5.0, on Warehouse-intake shipments and on calls that do not send it: a consumer then keeps its earlier rule (MOD-0177: shipToReference, then DOC:<sourceDocumentId>) and never matches an old record to an account. Same name and meaning on ShipmentSummary, ShipmentDetail and ReturnSummary. Never shown to a user as a label."
-+      description: "3.5.0 (MOD-0183 r9 §24.1 / §24.7 item 3, additive; MVP-1 CT decision 2026-11-03, accepted by Natig K1) — the customer of the shipment or return: a MOD-0149 CRM Account.Id written as a Guid in \"D\" format, lower case (pattern). Consumers compare it case-insensitively. The service rejects a value that does not match the pattern with 400 INVALID_REQUEST, stores a matching value as given and never calls CRM; the MVC create adapter also checks that the account is readable. Absent on records written before 3.5.0, on Warehouse-intake shipments and on calls that do not send it: a consumer then keeps its earlier rule (MOD-0177: shipToReference, then DOC:<sourceDocumentId>) and never matches an old record to an account. Same name and meaning on ShipmentSummary, ShipmentDetail and ReturnSummary. Never shown to a user as a label. 3.7.0 (MOD-0183 r10 §25.3.1 item 3, R10-9, MOD-0177-FU01 AC-17): type string with format uuid; null is no longer in the type and the service never writes it (no body it writes changes); it still reads an explicit null in a createShipment request as absent, for clients built on 3.5.0."
++      description: "3.5.0 (MOD-0183 r9 §24.1 / §24.7 item 3, additive; MVP-1 CT decision 2026-11-03, accepted by Natig K1) — the customer of the shipment or return: a MOD-0149 CRM Account.Id written as a Guid in \"D\" format, lower case (pattern). Consumers compare it case-insensitively. The service rejects a value that does not match the pattern with 400 INVALID_REQUEST, stores a matching value as given and never calls CRM; the MVC create adapter also checks that the account is readable. Absent on records written before 3.5.0, on Warehouse-intake shipments and on calls that do not send it: a consumer then keeps its earlier rule (MOD-0177: shipToReference, then DOC:<sourceDocumentId>) and never matches an old record to an account. Same name and meaning on ShipmentSummary, ShipmentDetail and ReturnSummary. Never shown to a user as a label. 3.7.0 (MOD-0183 r10 §25.3.1 item 3, R10-9, MOD-0177-FU01 AC-17): type string with format uuid; null is no longer in the type. Up to 3.6.0 the service wrote customerRef: null on ShipmentSummary and ShipmentDetail of a shipment without a customer (ReturnSummary never did); 3.7.0 takes effect with the MOD-0183 DL-5 code, from which on the service leaves an empty customerRef out of every body it writes (CCC-110, Beste 2026-12-09). It still reads an explicit null in a createShipment request as absent, for clients built on 3.5.0."
      ShipmentDetail:
        allOf:
          - { $ref: '#/components/schemas/ShipmentSummary' }
