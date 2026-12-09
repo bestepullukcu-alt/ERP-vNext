@@ -73,4 +73,14 @@
   <data name="RecordNotFoundMessage" xml:space="preserve"><value>Il a peut-être été supprimé ou appartient à une autre société. Revenez à la liste et ouvrez l'enregistrement depuis celle-ci.</value></data>
   <data name="RecordLoadFailedTitle" xml:space="preserve"><value>Impossible de charger l'enregistrement</value></data>
   <data name="RecordLoadFailedMessage" xml:space="preserve"><value>Le service n'a pas répondu comme prévu. Actualisez la page dans un instant ; si le problème persiste, contactez votre administrateur.</value></data>
+  <data name="ErrorPoNotReceivable" xml:space="preserve"><value>La commande n'est pas ouverte à la réception. Seule une commande approuvée ou partiellement reçue peut être réceptionnée ; vérifiez le code de commande.</value></data>
+  <data name="ErrorPoLineMismatch" xml:space="preserve"><value>Une ligne ne correspond à aucune ligne de la commande. Choisissez la ligne de commande sur chaque ligne ; l'article, le SKU et l'unité doivent être ceux de la ligne.</value></data>
+  <data name="ErrorPoQuantityExceeded" xml:space="preserve"><value>La quantité dépasse le reste à recevoir sur la ligne de commande. Ramenez la quantité au reste ; une réception erronée se corrige par une extourne.</value></data>
+  <data name="PoLinePickerPlaceholder" xml:space="preserve"><value>Choisissez une ligne de commande</value></data>
+  <data name="PoLinePickerOrdered" xml:space="preserve"><value>Commandé</value></data>
+  <data name="PoLinePickerRemaining" xml:space="preserve"><value>Reste</value></data>
+  <data name="PoLinePickerCompleted" xml:space="preserve"><value>Terminée</value></data>
+  <data name="PoLinePickerNotFound" xml:space="preserve"><value>Aucune commande portant ce code n'a été trouvée dans cette société. Vérifiez le code de commande.</value></data>
+  <data name="PoLinePickerNotReceivable" xml:space="preserve"><value>Cette commande n'est pas ouverte à la réception (seules les commandes approuvées ou partiellement reçues le sont). Vérifiez le code ou le statut de la commande.</value></data>
+  <data name="PoLinePickerLoadFailed" xml:space="preserve"><value>Les lignes de la commande n'ont pas pu être chargées. Réessayez dans un instant ; si le problème persiste, contactez votre administrateur.</value></data>
 </root>
