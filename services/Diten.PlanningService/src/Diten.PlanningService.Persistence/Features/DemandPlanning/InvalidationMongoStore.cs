@@ -198,8 +198,7 @@ public sealed class InvalidationMongoStore(DemandPlanningMongoContext context,
                 EventType = "demand.revision.invalidated.v2",
                 StateVersion = nextStateVersion,
                 Payload = DemandRevisionOutboxPayload.Invalidated(manifest, eventId,
-                    occurredAt, impactCode, normalizedReason, businessImpact,
-                    reference, actorId),
+                    occurredAt, impactCode, normalizedReason, reference, actorId),
                 OccurredAt = occurredAt, CreatedAt = occurredAt
             }, cancellationToken: cancellationToken);
             await session.CommitTransactionAsync(cancellationToken);

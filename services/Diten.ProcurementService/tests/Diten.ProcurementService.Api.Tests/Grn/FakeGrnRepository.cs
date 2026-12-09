@@ -170,4 +170,29 @@ public sealed class FakeGrnRepository : IGrnRepository
             _store.Add(entity);
         }
     }
+
+    // ── MOD-0142 DL-6 (additions): in memory, no transaction and no order write — the transactional behaviour is measured
+    // against the real GrnRepository on the replica set (GrnPurchaseOrderLinkTests, GrnPoReceiptGuardRaceTests). ──
+
+    private readonly Dictionary<string, int> _guards = new(StringComparer.Ordinal);
+
+    public Task<int?> GetReceiptGuardVersionAsync(string poId, CancellationToken cancellationToken = default)
+        => Task.FromResult(_guards.TryGetValue(poId, out var v) ? v : (int?)null);
+
+    public async Task<GoodsReceipt> CreateDraftWithReceiptGuardAsync(GoodsReceipt entity, GrnReceiptGuardWrite guard, CancellationToken cancellationToken = default)
+    {
+        var current = _guards.TryGetValue(guard.PoId, out var v) ? v : (int?)null;
+        if (current != guard.ExpectedGuardVersion)
+        {
+            throw new GrnReceiptGuardConflictException();
+        }
+
+        var created = await CreateDraftAsync(entity, cancellationToken);
+        _guards[guard.PoId] = (current ?? 0) + 1;
+        return created;
+    }
+
+    public Task<bool> SaveClaimedWithPurchaseOrderAsync(
+        GoodsReceipt entity, int expectedVersion, string claimToken, GrnPurchaseOrderStatusWrite purchaseOrder, CancellationToken cancellationToken = default)
+        => SaveClaimedAsync(entity, expectedVersion, claimToken, enlistCentralAudit: true, cancellationToken);
 }

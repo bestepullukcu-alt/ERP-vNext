@@ -1,5 +1,6 @@
 using Diten.ProcurementService.Application.Common;
 using Diten.ProcurementService.Application.Features.Grn.Commands;
+using Diten.ProcurementService.Application.Features.Grn.PoLink;
 using Diten.ProcurementService.Domain.Repositories;
 using Diten.Shared.Core;
 using MediatR;
@@ -26,13 +27,18 @@ public sealed class ReverseGrnHandler : IRequestHandler<ReverseGrnCommand, Respo
     private readonly GrnPostingOptions _options;
     private readonly TimeProvider _clock;
 
+    /// <summary>MOD-0142 DL-6 §8 (c): the order whose status the reverse recomputes (resolved by DI; null only in FU01-era tests).</summary>
+    private readonly IPurchaseOrderRepository? _purchaseOrders;
+
     public ReverseGrnHandler(
         IGrnRepository repository,
         IInventoryPostingClient inventoryClient,
         IUpstreamCallContext context,
         GrnPostingOptions options,
-        TimeProvider clock)
+        TimeProvider clock,
+        IPurchaseOrderRepository? purchaseOrders = null)
     {
+        _purchaseOrders = purchaseOrders;
         _repository = repository;
         _inventoryClient = inventoryClient;
         _context = context;
@@ -130,10 +136,31 @@ public sealed class ReverseGrnHandler : IRequestHandler<ReverseGrnCommand, Respo
         }
 
         // WP F-4: PostingState is not touched (it stays Completed); the reverse shows as Status + ReverseStartedAt.
+        var previousReverseKey = entity.ReverseIdempotencyKey;
         entity.Status = GrnStatusEnum.Reversed;
         entity.ReverseIdempotencyKey = reverseKey;
         entity.ClaimToken = null;
         entity.ClaimExpiresAt = null;
+
+        // MOD-0142 DL-6 §8 (c) (Revizyon 5 F-1): a GRN of a purchase order writes the order's status in the final transaction
+        // (one re-read + retry inside). A second conflict: the GRN stays Posted, the lease is given back, 503; the same reverse
+        // key finishes it later without a second REVERSAL ({reverseKey}#{i} replays).
+        if (entity.PoId is not null && _purchaseOrders is not null)
+        {
+            try
+            {
+                return await GrnPurchaseOrderStatusWriter.SaveFinalAsync(_repository, _purchaseOrders, entity, token, cancellationToken)
+                    ? Response<GrnResponseDto>.Success(GrnMapping.ToDto(entity))
+                    : Fail(GrnErrorCodes.PostingUncertain, 503);
+            }
+            catch (GrnPurchaseOrderWriteConflictException)
+            {
+                entity.Status = GrnStatusEnum.Posted;
+                entity.ReverseIdempotencyKey = previousReverseKey;
+                await _repository.SaveClaimedAsync(entity, entity.Version, token, enlistCentralAudit: false, cancellationToken);
+                return Fail(GrnErrorCodes.PostingUncertain, 503);
+            }
+        }
 
         // The final write and the central-audit row in ONE transaction (AC-24).
         return await _repository.SaveClaimedAsync(entity, entity.Version, token, enlistCentralAudit: true, cancellationToken)
