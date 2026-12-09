@@ -3,7 +3,7 @@ status: kayıt — sahip kararları alındı (Beste, 2026-12-07); bu belge yeni 
 decided: 2026-12-07
 module: MOD-0155, MOD-0168, MOD-0149
 work_packages: MOD-0155-FU09 (Visit Mobile Contract Alignment), MOD-0168-FU01 (Pre-Order Mobile Hardening), MOD-0149-FU01 (CRM Mobile API Envelope and Account Version) — üçü de yazılacak taslak paket
-decision_ids: K-FC-1…K-FC-17 (kapalı, birinci tur) — hepsi 2026-12-07; K-FU09-1…K-FU09-4 (kapalı, ikinci tur — 2026-12-08)
+decision_ids: K-FC-1…K-FC-17 (kapalı, birinci tur) — hepsi 2026-12-07; K-FU09-1…K-FU09-4 (kapalı, ikinci tur — 2026-12-08); K-FU09-5…K-FU09-6 (kapalı, üçüncü tur — 2026-12-08)
 ---
 
 # CRM mobil backend Faz C — sahip kararları (2026-12-07)
@@ -70,5 +70,17 @@ iletildi. K-FU09-1, K-FU09-2 ve K-FU09-4'te paketteki öneri aynen kabul edildi;
 | K-FU09-2 | §5-9 set kodları ne olsun? | `crm-visit-feedback-outcome` (`outcomeCode`) ve `crm-visit-sample-item-type` (`itemType`). Setlerin içeriği ve yayımı Faz F işidir (veri sahibi + MOD-0048) |
 | K-FU09-3 | İki yeni set kodu Platform tüketilebilir set listesine (`BusinessReferenceData:ConsumableSets` — Platform ayarı ve kod varsayılanı) kim ekler? | FU09 kendisi ekler; Ali'ye düşmez. Beste: "bunu biz ekleyelim, platform tarafına da biz bakıyoruz." Bu, Platform servisindeki iki dosyanın yalnız bu satırları için XMC-001 başka modül dokunuş iznidir (sahip izni, 2026-12-08); Platform'un öteki satırları kapsam dışıdır |
 | K-FU09-4 | Kod doğrulaması eklenen `SubmitVisitReportCommand` ve `AmendVisitReportCommand` denetim borcunda mı kalsın? | İkisi de `ICentralAuditDeclaration` ile yol b'ye alınır; K2 sınıfı değildir. FU09 defterin `## Bilinen borç` listesinden toplam üç satır siler (onay, gönderme, düzeltme); CRM borç sayısı 3 düşer |
+
+Bu tur da push, PR, birleştirme, kod ya da dağıtım izni değildir; paket `draft` ve `runtime_code_allowed: false` kalır.
+
+## Üçüncü tur — FU09 bağımsız incelemesi sonrası (2026-12-08, Beste: "önerin gibi")
+
+Kaynak: CT-APR-02 inceleme kaydı `docs/records/reviews/MOD-0155-FU09/2026-12-08-f6328b33.md` (KOŞULLU) — F-1 ve F-7 sahip
+kararı istedi; öteki bulgular paket yazarına düşer.
+
+| Kimlik | Soru | Karar |
+|---|---|---|
+| K-FU09-5 (F-1) | Platform set listesi CRM'den sonra güncellenirse CRM seti süreç ömrü boyunca "tüketilemez" işaretler (`GatewayReferenceDataValidator.cs:97-99`, `ConsumableReferenceSetRouting`); FU09 sonrası bu, her v1 gönderme / düzeltmede 503 ve yeniden başlatmaya kadar sürer. Ne yapılsın? | Üçü birden: (1) dağıtım sırası **Platform → CRM** pakete ve sürüm notuna yazılır; (2) "tüketilemez" işareti kalıcı olmaz, kısa süre sonra kendiliğinden düşer — CRM yeniden başlatılmadan düzelir (süre paket yazarınca önerilir, CRM içi değişiklik; başka modüle dokunmaz); (3) bunu ölçen AC ve sabotaj satırı eklenir |
+| K-FU09-6 (F-7) | Paket §19 "kararın doldurduğu boşluklar" listesi (set okunamadı → 503 ayrımı; P-4 `page` / `pageSize` 1 / 25, aralık dışı 400, sayfasız sıra aynen; P-3 "hepsi" sırası, 100 kesmesi, 1–4 tek grup; P-3 ad / firma her iki kipte; Confirm gün kuralı sırası; muaf uzak başlangıçta koordinat kaydı) onaylanıyor mu? | Kabul. Bağımsız inceleme F-1 dışında itiraz etmedi; F-1'in 503 tarafı K-FU09-5 ile güvenceye alındı. Paket Handoff'undaki onay satırı kalkar |
 
 Bu tur da push, PR, birleştirme, kod ya da dağıtım izni değildir; paket `draft` ve `runtime_code_allowed: false` kalır.
