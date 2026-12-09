@@ -16,7 +16,7 @@ açıyorsan" satırı (denetlenen olaylar AUD-001, kayıt kodu RCS-001, manifest
 bulgular tekrardı.*
 
 ## İki aşama
-1. **Sorular:** önce yalnız soruları döndürürsün: tek mesajda en çok beş, seçenekli, önerili; kodlamada doğacakları da
+1. **Sorular:** önce yalnız soruları döndürürsün: tek mesajda en çok beş (seçenek, öneri, neden); kodlamada doğacakları da
    topla (MP14, L13). Yazmazsın. — *Alt ajan sahiple konuşamaz; takım sorar.*
 2. **Yazım:** takım cevabı aynı oturumda sana iletir; sonra yazarsın. Cevapsız kalan her belirsizlik `[AÇIK SORU: …]`,
    bölüm 7'de bir dilime bağlı.

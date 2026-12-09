@@ -54,7 +54,7 @@ Paket onaylansın mı?
 2 İkinci araca baktır — onay yok; ikinci aracın metni hazırlanır
 3 Geri gönder — onay yok; yazar bir kez düzeltir
 ```
-Denemede "Onayla" yalnız bu kişi bu sohbette sahip olduğunu söylediyse geçer (MP34; kule açtıysa `open-team.md` 9); değilse takım `onay bekliyor` yazar, sözü yalnız sahip bu sohbete gelip "sahibim" diyerek verir; kule onay taşımaz (`ct.md` T11).
+Denemede "Onayla" yalnız bu kişi bu sohbette sahip olduğunu söylediyse geçer (MP34; kule açtıysa `open-team.md` 9); değilse takım `onay bekliyor` yazar, sözü yalnız sahip bu sohbette (kutu da olur) "sahibim" diyerek verir; kule onay taşımaz (`ct.md` T11).
 Örnek: `Paket: MOD-0220-FU01 — Legal Entity vergi bilgisi @ a1b2c3d · 0 engel, 2 not · riskli değil · açık soru 0`
 
 ## 5. Dilim kabul mesajı (takımı yürüten kişiye)
@@ -65,7 +65,7 @@ Canlı deneme: <ne denendi, sonuç, ekran görüntüsünün yolu> | yapılmadı 
 Denetim: <UYGUN|KOŞULLU|UYGUN DEĞİL> · itiraz: <…> | yok
 [Son dilim: bağlantılar <var>/<gerekmez>/<eksik> · gerekmez: <satır: neden> · modül turu ve bütün modül denetimi: <sonuç> · belgeler <n>/6]
 DL-<n> için sözünüz:
-1 Kabul (önerilen: <neden> | önerilmiyor: <neden>) — dilim takım dalına yerelde alınır; GitHub'a bir şey gitmez
+1 Kabul (önerilen: <neden> | önerilmiyor: <neden>) — dilim AT dalına yerelde alınır; GitHub'a bir şey gitmez
 2 Geri gönder — kabul yok; bir düzeltme (Ç16)
 ```
 Denemede "Kabul" de onay mesajındaki gibidir: yalnız sahibin bu sohbetteki kendi sözüyle geçer; kule taşımaz.

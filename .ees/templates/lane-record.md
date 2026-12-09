@@ -4,11 +4,11 @@ Kim kullanır: takım sohbeti. Biçim ve kurallar takım komutundadır ("Kayıt 
 <metin>`, en çok 200 karakter, yalnız ekleme, yazmadan önce ölçme. Örnekler MOD-0220 içindir; FU01, G-02, G-03, kimlik ve
 özet değerleri uydurmadır.
 
-- `takım: · cevap · 2026-11-26 09:05 · "evet, sahip de benim" · G-02'nin sözüyle`
-- `takım: · durum · 2026-11-26 09:05 · sohbet açıldı, G-02 yazıyor (sahip: evet), ek iş, ilk iş karşılaştırma tablosu`
+- `takım: · cevap · 2026-11-26 09:05 · "evet" · G-02'nin sözüyle`
+- `takım: · durum · 2026-11-26 09:05 · sohbet açıldı, G-02 yazıyor (sahip: hayır), ek iş, ilk iş karşılaştırma tablosu`
 - `takım: · durum · 2026-11-26 09:05 · sohbet açıldı (kule açtı, isteyen G-02), ek iş, ilk iş karşılaştırma tablosu` (kule açtıysa `cevap` yok)
 - `takım: · soru · 2026-11-26 10:10 · paket yazarının 5 sorusu soruldu`
-- `takım: · cevap · 2026-11-26 10:14 · S4: B (teknik ek) · G-02'nin sözüyle`
+- `takım: · cevap · 2026-11-26 10:14 · S4: B (teknik ek) · G-02'nin sözüyle, kutuda`
 - `takım: · soru · 2026-11-26 09:40 · kime: G-03 · Legal Entity silinince bağlı örgüt birimine ne olur?`
 - `takım: · onay bekliyor · 2026-11-26 14:10 · MOD-0220-FU01 @ a1b2c3d, ön uygunluk 0 engel 2 not, riskli değil`
 - `takım: · durum · 2026-11-26 14:31 · MOD-0220-FU01 @ a1b2c3d onaylandı; onaya bağlı kısmın özeti 3f2a…` (64 karakterin tamamı; 160 karakter)
@@ -19,6 +19,6 @@ Kim kullanır: takım sohbeti. Biçim ve kurallar takım komutundadır ("Kayıt 
 - `takım: · durum · 2026-11-27 16:40 · DL-1 ölçüm: 42 dk · 310 bin token · standart · 3 dokunuş · +412/−37 · denetim 2/2/0 · uyarı 1: toplam token`
 - `takım: · durum · 2026-12-01 09:10 · devir alındı; G-02 yazıyor, DL-2 sürüyor`
 - `takım: · kapandı · 2026-12-04 17:30 · MOD-0220 kapandı; son dilim 7c8d9e0; belgeler 6/6`
-- `kanca: · bekliyor · 2026-11-27 14:10 · izin penceresi` — takım yazmaz: araç izin penceresinde bekleyince bekleme kancası
+- `kanca: · bekliyor · 2026-11-27 14:10 · izin penceresi` — takım yazmaz: araç izin penceresinde ya da soru kutusunda bekleyince bekleme kancası
   ekler (`scripts/ees/wait_hook.py`). Durum satırıdır, karar ya da onay değildir; takımın sonraki girdisi beklemenin
   bittiğini gösterir.

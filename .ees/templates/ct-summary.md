@@ -1,6 +1,6 @@
 # Şablon — kulenin sahibe raporu
 
-Kim yazar: kule (kart T37). Ne zaman: açılışta ve durum sorulunca; rapor tek mesajdır. Raporda hat "takım" diye anılır.
+Kim yazar: kule (kart T37). Ne zaman: açılışta ve durum sorulunca; rapor tek mesajdır. Raporda kule "CT", hat ya da takım "AT" diye anılır (`owner-question.md` 8 i).
 Rapor yazıdır: kalın baş satır, kısa satırlar ve takım tablosu (`owner-question.md` 8); sorular ayrı, aracın kendi soru
 kutusunda gelir ("Sizden istenen"). Sıra değişmez: Uyarı (yalnız aşağıdaki
 dört durumda) · ad listesi komutu (yalnız kişiler açılış cevabında yazıldıysa; rapordan sayılmaz) · Baş satır · Sonuç · Biten · Çalışan
@@ -29,7 +29,7 @@ adımı ayrı bölüm değildir, tablonun "Sıradaki iş" sütunudur.
   Bu bölümde iki tür iş vardır:
   - **Soru** (Soru · Karar · Teyit · takımı belli olmayan İstek): aracın soru kutusunda sorulur, soru başına bir kutu. Bir
     raporda en çok üç soru sorulur (en eskiler); kalanı ilk satırda "N iş daha bekliyor" diye yazılır, cevaplardan sonraki
-    raporda sorulur. Kutunun başlığı konunun adıdır, en çok 12 karakter ("Takımlar", "Teyit"). Soru tek cümledir, en çok 25
+    raporda sorulur. Kutunun başlığı konunun adıdır, en çok 12 karakter ("AT'ler", "Teyit"). Soru tek cümledir, en çok 25
     sözcük, ve TEK somut örnek taşır (hangi iş, hangi sıra, hangi belge); sayım ve liste soruya girmez, raporun yazısında
     durur (belge teyidi hariç: belgeleri soru sayar). Modül önce adıyla, numarası parantezde yazılır ("çalışan kaydı
     (MOD-0251)"). Neden beklediği ve varsa öneri, kimin önerisi olduğuyla, en çok 20 sözcüklük ikinci cümleye ya da
@@ -49,17 +49,17 @@ adımı ayrı bölüm değildir, tablonun "Sıradaki iş" sütunudur.
     satırıdır: "Soru · <modülün adı> · kutusu bu sohbette bekliyor".
   - **Takım sohbetinde yapılacak iş** (takımın cevapsız `soru` girdisi ` · takım sohbetinde` ile bitiyorsa;
     `owner-inbox.md` 2, 5): kutuya sığmayan iştir (ör. ikinci aracın metni). Kule soru kurmaz, kutu çizmez, cevap
-    yazmaz. Takımın satırı "🟡 sizi bekliyor", "Sıradaki iş" hücresi "takımın sohbetinde: <girdideki iş>" olur; iş
-    sayıya girer ve tek bilgi satırıdır: "Soru · <modülün adı> · <girdideki iş> · takımın sohbetinde yapılır
+    yazmaz. Takımın satırı "🟡 sizi bekliyor", "Sıradaki iş" hücresi "AT sohbetinde: <girdideki iş>" olur; iş
+    sayıya girer ve tek bilgi satırıdır: "Soru · <modülün adı> · <girdideki iş> · AT sohbetinde yapılır
     (<sohbetin adı; araç bağlantı verdiriyorsa bağlantısıyla>)". "Girdideki iş" işin adıdır ("ikinci aracın cevabı");
     paket ve kayıt kimliği rapora taşınmaz.
   - **Yeniden aç,** türü Karar (`owner-inbox.md` 5): kişiyi bekleyen takımın (cevapsız `soru`, `onay bekliyor`, kabul
     bekleyen `bitti`) sohbetini bu kule sohbeti açmadıysa (önceki kule sohbeti ya da kişi açtı) soruları ve onay
     kutusu buraya düşmez. Kule o takımın sorularını kayıttan sormaz; takım başına "Yeniden aç"
-    başlıklı tek soru sorar, önerisiz: "<Modülün adı> (<numara>) takımı sizi bekliyor, ama sohbeti buradan açılmadığı
-    için soruları buraya gelmiyor: yeniden açayım mı?" Seçenekler: [Evet, yeniden aç], açıklaması: kule eski sohbeti
-    arşive alır (silmez), yenisini açar; takım kayıttan sürer, sorularını buraya kutuyla sorar; yeni sohbet önce kim
-    olduğunuzu ve eski sohbetin durduğunu sorar · [Şimdi değil], açıklaması: takım eski sohbetinde bekler; cevabı
+    başlıklı tek soru sorar, önerisiz: "<Modülün adı> (<numara>) AT'si sizi bekliyor, ama sohbeti buradan açılmadığı
+    için soruları buraya gelmiyor: yeniden açayım mı?" Seçenekler: [Evet, yeniden aç], açıklaması: CT eski sohbeti
+    arşive alır (silmez), yenisini açar; AT kayıttan sürer, sorularını buraya kutuyla sorar; yeni sohbet kim
+    olduğunuzu sormaz, yalnız eski sohbetin durduğunu sorar · [Şimdi değil], açıklaması: AT eski sohbetinde bekler; cevabı
     orada verirsiniz. Takımın satırı "🟡 sizi bekliyor", "Sıradaki iş" hücresi "soruları eski sohbetinde". "Evet,
     yeniden aç" `open-team.md` 10'daki açık sözdür; kule aynı turda açar. Bu soru varken "Sohbet" sorusu o raporda
     sorulmaz (her sözde tek sohbet; önce bekleyen takım), sonraki raporda sorulur. Yeniden açılan takımda kulenin
@@ -68,7 +68,7 @@ adımı ayrı bölüm değildir, tablonun "Sıradaki iş" sütunudur.
     <modülün adı> · açılış kutusu bu sohbette bekliyor".
   - **Kutusuz soru** (`owner-inbox.md` 6): sohbet bu kulenin, ama girdi ` · kutuda` taşımıyorsa soru yukarıdaki "Soru"
     kurallarıyla sorulur. Girdi sorunun kendisini taşımıyorsa ("paket yazarının 4 sorusu soruldu" gibi) kule soru
-    kurmaz: bilgi satırı, "Soru · <modülün adı> · <girdideki söz> · takımın sohbetinde cevaplanır".
+    kurmaz: bilgi satırı, "Soru · <modülün adı> · <girdideki söz> · AT sohbetinde cevaplanır".
   Aşağıdaki kurallarda "kutu" sorulan işte soru kutusunu, bilgi satırında o satırı; "buton" seçeneği; "yazı alanı" aracın
   "başka" yolunu; "üst satır" bilgi satırının başını anlatır. Soru kutusunda ve bu bölümün satırlarında kişi adı yazılmaz:
   yazan kişi "siz", başkası koduyla anılır. Seçenekten ya da "başka" yolundan gelen metin sahibin sohbetteki mesajıdır ve
@@ -77,11 +77,11 @@ adımı ayrı bölüm değildir, tablonun "Sıradaki iş" sütunudur.
   - **Öneri kuralı:** koordinasyon kararında (sıra, öncelik, kapasite, teyit) kule önerir ve dayandığı ölçümü tek cümleyle
     yazar. Belge teyidinde ("… geçerli dediniz mi?") kule önermez: soru kişinin kendi sözünü sorar, ilk buton
     vurgusuzdur. Eksikli takımı açan seçenekte de kule önermez: seçenek "(Önerilen)" taşımaz, açıklaması neyin eksik
-    olduğunu ve kararın kişide olduğunu söyler (kule komutu "Hat açılırken" adım 3). Takımın iş sorusunda kule önermez, takımın önerisini aktarır ("takımın önerisi: …"). Onay ve Kabul işinde öneri
+    olduğunu ve kararın kişide olduğunu söyler (kule komutu "Hat açılırken" adım 3). Takımın iş sorusunda kule önermez, takımın önerisini aktarır ("AT'nin önerisi: …"). Onay ve Kabul işinde öneri
     de buton da yoktur: kutu yalnız neyin kontrol edildiğini ve onayın nerede verileceğini söyler (denemede takımın
     sohbetinde ya da takımın bu sohbete düşen kendi kutusunda; canlı biçim `.ees/standards/github-form.md` G2'de). Kule onay taşımaz (kart T10, T11, T14).
-  - Takımı belli olmayan istek de bir kutudur: "Bu istek hangi takıma gitsin?"; kulenin önerdiği takım ilk buton.
-  - Gelen kutusundaki yeni paket (`.ees/standards/inbox.md` IB11) bir Teslim kutusudur; üst satırı `Teslim · gelen
+  - Takımı belli olmayan istek de bir kutudur: "Bu istek hangi AT'ye gitsin?"; kulenin önerdiği takım ilk buton.
+  - Gelen kutusundaki yeni paket (`.ees/standards/inbox.md` IB11) bir Teslim bilgi satırıdır (soru kutusu yoktur); üst satırı `Teslim · gelen
     kutusu · <paket> · <n> dosya` (ad ve sayı aracın çıktısından; süre yazılmaz), gövdesi "Giriş sohbetinde işlenir:
     `/ees-plan` açıp 'gelen kutusuna bak' deyin."; öneri de buton da yoktur. Paket olmayan satır (zip, bağlantı, sınır)
     aracın yazdığı sözle aynı kutuda aktarılır.
@@ -110,35 +110,35 @@ adımı ayrı bölüm değildir, tablonun "Sıradaki iş" sütunudur.
     yazılmaz: "Kule" satırının altında "Sahibin teyidi bekleniyor: <belgeler>" yazar. "Sahip geçerli dedi mi?" diye
     başkasına sorulmaz: aktarılan söz geçmez (kart T11).
   - Atama (kule komutu "Hat açılırken" adım 2), türü Karar. Açılabilecek bütün takımlar raporda, "Sizden istenen" satırının
-    altında, "Açılabilecek takımlar" başlığıyla, takım başına bir satır yazılır: modül adı ve numarası · iş türü düz sözle ("yarım kalmış modül", "var olan
+    altında, "Açılabilecek AT'ler" başlığıyla, takım başına bir satır yazılır: modül adı ve numarası · iş türü düz sözle ("yarım kalmış modül", "var olan
     modüle ek") · geliştirici (kod; planda kodla yazılı değilse yazılmaz) · geliştiricinin açık işleri ve onay bekleyenleri ·
-    eksikler ya da "eksik yok". Eksik iki şey olabilir, düz sözle yazılır: "takımın kimlik kartı yok" (envanter satırı) ve
-    "takımı sınayacak örnek görevler yazılmamış"; bütün satırlarda aynıysa bir kez, listenin altında yazılır. Açık takım
+    eksikler ya da "eksik yok". Eksik iki şey olabilir, düz sözle yazılır: "AT'nin kimlik kartı yok" (envanter satırı) ve
+    "AT'yi sınayacak örnek görevler yazılmamış"; bütün satırlarda aynıysa bir kez, listenin altında yazılır. Açık takım
     sayısı "Çalışan" satırındadır, listenin altında yinelenmez. Sınıra takılan takım listeye girmez, altında nedeniyle
-    yazılır ("12 açık takım sınırı", "modül başka takımda"); seçenek onu açmaz. Yer adaydan azsa önce plandaki takımlar planın sırasıyla, sonra öbürleri karar
-    numarasıyla girer. Soru "Takımlar" başlıklı tek kutudur; seçenekler: hiçbir satırda eksik yoksa [Hepsi açılsın] [Şimdi
+    yazılır ("12 açık AT sınırı", "modül başka AT'de"); seçenek onu açmaz. Yer adaydan azsa önce plandaki takımlar planın sırasıyla, sonra öbürleri karar
+    numarasıyla girer. Soru "AT'ler" başlıklı tek kutudur; seçenekler: hiçbir satırda eksik yoksa [Hepsi açılsın] [Şimdi
     değil]; eksikli satır varsa [Yalnız eksiksizler açılsın] [Eksikleriyle birlikte hepsi açılsın] [Şimdi değil] (eksiksiz
     satır hiç yoksa ilk seçenek gösterilmez). Plan ilk teslim için bir alt küme gösteriyorsa o alt küme ilk seçenektir:
-    yazısı kısadır ("İlk iki takım"; eksikliyse "İlk iki takım, eksikleriyle"), açıklaması takımları adıyla sayar ve
+    yazısı kısadır ("İlk iki AT"; eksikliyse "İlk iki AT, eksikleriyle"), açıklaması takımları adıyla sayar ve
     planın ilk teslimi olduğunu söyler. Bu seçenek eksikli takım açmıyorsa "(Önerilen)" taşır, açıyorsa taşımaz (Öneri
     kuralı); eksikli takımı açan her seçeneğin açıklaması neyin eksik olduğunu ve kararın kayda yazılacağını söyler.
     Geliştirici planda kodla yazılı değilse ayrı bir "Kimde" sorusu sorulur, önerisiz: [Hepsi bende] [Başka birine
     vereceğim] (ikincide kule takım başına kimde olacağını sorar). "Başka" yoluyla biri dışarıda bırakılır ya da geliştirici
     değiştirilir. Kişi listede olmayan bir takımı yazıyla isterse kule önce o takımın satırını (açık işler, eksikler)
     gösterir; eksikliyse "eksikleriyle açılsın" sözü ancak o satır gösterildikten sonra geçer. Planın aynı modüle düşen
-    sıraları sorusu (kule komutu "Kimlik geçişi") ayrı rapor beklemez: aynı raporda, "Takımlar" sorusundan önce,
-    "Sıralar" başlıklı ayrı sorudur. Hangi modülün kaç sırada geçtiği ve sıraların işi "Açılabilecek takımlar" listesinde
+    sıraları sorusu (kule komutu "Kimlik geçişi") ayrı rapor beklemez: aynı raporda, "AT'ler" sorusundan önce,
+    "Sıralar" başlıklı ayrı sorudur (üç soru sınırı yine geçer: dördüncü soru sonraki rapora kalır). Hangi modülün kaç sırada geçtiği ve sıraların işi "Açılabilecek AT'ler" listesinde
     o takımın satırına yazılır ("planda 4 sırada: işe giriş, atama değişikliği, toplu yükleme, ayrılış"); soru tek modülü
-    örnek verir ("Çalışan kaydı (MOD-0251) planda 4 sırada geçiyor: hepsini o modülün tek takımı mı yapsın?").
-    Seçenekler: [Evet, tek takım (Önerilen)], açıklaması: her modülün sıralarını o modülün tek takımı planın sırasıyla
-    yapar, çünkü bir modül bir takımdır; [Plan sahibine sorulsun], açıklaması: o modüllerin takımı cevap gelene dek
-    açılmaz. Kişi soruların hepsini tek seferde cevaplar, ama sıra sorusunun cevabı açık verilir: "Takımlar"
-    seçeneği onu cevaplamaz, cevabı bekleyen sıraların takımı o söz gelmeden açılmaz. Raporda "hat" değil "takım" denir.
+    örnek verir ("Çalışan kaydı (MOD-0251) planda 4 sırada geçiyor: hepsini o modülün tek AT'si mi yapsın?").
+    Seçenekler: [Evet, tek AT (Önerilen)], açıklaması: her modülün sıralarını o modülün tek AT'si planın sırasıyla
+    yapar, çünkü bir modül bir AT'dir; [Plan sahibine sorulsun], açıklaması: o modüllerin AT'si cevap gelene dek
+    açılmaz. Kişi soruların hepsini tek seferde cevaplar, ama sıra sorusunun cevabı açık verilir: "AT'ler"
+    seçeneği onu cevaplamaz, cevabı bekleyen sıraların takımı o söz gelmeden açılmaz. Raporda "hat" ya da "takım" değil "AT", "kule" değil "CT" denir.
   - Sohbet (`.ees/templates/open-team.md`), türü Karar. Yazan kişiye atanmış, sohbeti başlamamış takım varsa (kaydında
     takımın kendi girdisi yok) "Sohbet" başlıklı tek soru sorulur, önerisiz; yalnız önce yapılması gereken takımı (o şablonun 2. maddesi) sorar
-    ("Onay motoru eki (MOD-0023) takımının sohbeti başlamadı: şimdi açayım mı?"). Seçenekler: [Evet, aç], açıklaması: kule
-    o takımın sohbetini bu klasörde açar; sohbet kim olduğunuzu yeniden sormaz, işe başlar ve değişiklikleri yalnız bu
-    bilgisayarda, takımın kendi dalında kaydeder; [Şimdi değil], açıklaması: takım bekler,
+    ("Onay motoru eki (MOD-0023) AT sohbeti başlamadı: şimdi açayım mı?"). Seçenekler: [Evet, aç], açıklaması: CT
+    o AT'nin sohbetini bu klasörde açar; sohbet kim olduğunuzu yeniden sormaz, işe başlar ve değişiklikleri yalnız bu
+    bilgisayarda, AT'nin kendi dalında kaydeder; [Şimdi değil], açıklaması: AT bekler,
     sonra buraya "sıradakini aç" yazmanız yeter. Kişi bu kule sohbetinde "Şimdi değil" dediyse soru sonraki raporlarda
     yeniden sorulmaz (ısrar olmasın); takım tabloda görünür, "sıradakini aç" yeter. Öbür başlamamış takımlar soruya girmez, tabloda görünür. Atama
     cevabıyla aynı turda kurulan takımlar için bu soru sorulmaz: kule ilkinin sohbetini hemen açar.
@@ -151,21 +151,21 @@ adımı ayrı bölüm değildir, tablonun "Sıradaki iş" sütunudur.
   - Araç kutu ve buton sunmuyorsa: aynı içerik düz metin, işler arasında çizgi; her seçeneğin cevap metni butonun
     yazısıyla birebir aynıdır ve kendini açıklar (ör. "Masraf formu (KURGU-02): öne alınsın"); `owner-question.md`
     madde 4'ün kısa sözcüğü yerine budur.
-- **Baş satır:** raporun ilk satırı (Uyarı ve ad listesi komutu varsa onların altında), kalın, tek satır: "**Kule raporu ·
+- **Baş satır:** raporun ilk satırı (Uyarı ve ad listesi komutu varsa onların altında), kalın, tek satır: "**CT raporu ·
   SS:DD · sizden N karar**". Saat kaydın okunduğu saattir. N, "Sizden istenen"in ilk satırındaki sayıdır (bu raporda
   sorulan sorular). Soru yok ama bilgi satırı varsa "sizden N iş" (bilgi satırlarının sayısı); ikisi de yoksa "sizden
   istenen yok" yazılır.
 - **Sonuç:** baş satırın altındaki ilk cümle; raporun neyin üstüne geldiğini ve kulenin ne yaptığını söyler ("Teyidiniz kayda geçti; iki
-  belgeyi okudum."). Açılış raporunda: "Kule açıldı; kaydı okudum."
-- **Sonra:** yalnız soru varsa, raporun son satırı; cevaplardan sonra kulenin ne yapacağı, tek cümle ("Sonra: takımlar
+  belgeyi okudum."). Açılış raporunda: "CT açıldı; kaydı okudum."
+- **Sonra:** yalnız soru varsa, raporun son satırı; cevaplardan sonra kulenin ne yapacağı, tek cümle ("Sonra: AT'ler
   açılınca ilkinin sohbetini ben açarım; sıradakini siz isteyince.").
-- **Çalışan (Kule satırı):** tek satır: "Çalışan: N takım açık (en çok 12) · kayıt SS:DD'de okundu"; N kapanmamış her takımdır (tanımı kule komutunda), durdurulmuş dahil.
+- **Çalışan (Kule satırı):** tek satır: "Çalışan: N AT açık (en çok 12) · kayıt SS:DD'de okundu"; N kapanmamış her takımdır (tanımı kule komutunda), durdurulmuş dahil.
 - **İlk açılış:** yalnız kaydın kurulduğu raporda, "Kule" satırının hemen altında tek satır: "İlk açılış: kayıt kuruldu ·
   sessizlik süresi N saat". Ne kurulduğunun dökümü ve klasör ya da dosya yolu yazılmaz; yalnız sahip "ayrıntı" deyince
   Ayrıntı'da görünür. Sonraki raporlarda bu satır yoktur.
-- **Takımlar tablosu:** sütunlar tam olarak Takım | Durum | Sıradaki iş | Son haber. Açık takımların geliştiricisi birden
-  çoksa "Takım"dan sonra "Kimde" sütunu eklenir; tek geliştirici varsa eklenmez.
-  - Takım: modülün adı, numarası parantezde ("Kurullar ve komiteler (MOD-0359)"). Kayıttaki ad parantezli bir ek
+- **Takımlar tablosu:** sütunlar tam olarak AT | Durum | Sıradaki iş | Son haber. Açık takımların geliştiricisi birden
+  çoksa "AT"den sonra "Kimde" sütunu eklenir; tek geliştirici varsa eklenmez.
+  - AT: modülün adı, numarası parantezde ("Kurullar ve komiteler (MOD-0359)"). Kayıttaki ad parantezli bir ek
     taşıyorsa ek yazılmaz, raporun her yerinde ("Workflow Designer (Approvals/SLAs/Escalations)" → "Workflow Designer
     (MOD-0023)"). Kayıtta birden çok MVP varsa hücrenin sonuna takımın MVP'si eklenir ("… · MVP-2").
   - Kimde: "Ad (G-02)"; ad özel yerdeki kod–kişi listesinden okunur; liste yoksa ya da kod listede yoksa yalnız kod.
@@ -176,10 +176,10 @@ adımı ayrı bölüm değildir, tablonun "Sıradaki iş" sütunudur.
   - Durum (birden çoğu uyarsa bu sıradaki ilki yazılır, kule komutu adım 7): ⏸ durdurma istendi (teyit yok; teyit =
     durduranın "durduruldu" girdisi ya da sahibin aktarımıyla kulenin notu) ya da ⏸ durduruldu · ✅ bitti, kabule hazır
     (kabulü adı belli kişi verir) · 🟡 sizi bekliyor (takım sizin cevabınızı bekliyor) · 🟡 onay bekliyor · 🟡 bekliyor
-    (sizi değil başka bir şeyi bekliyor) · 🟡 cevap verildi, takım okumadı (cevap takımın kaydında, takım o zamandan beri
+    (sizi değil başka bir şeyi bekliyor) · 🟡 cevap verildi, AT okumadı (cevap takımın kaydında, takım o zamandan beri
     yazmadı) · 🟢 çalışıyor. Kayıttaki süre aşılınca durdurma ve bekleme durumları (durdurma istendi; durduruldu;
     bitti, kabule hazır; sizi bekliyor; onay bekliyor; bekliyor) sözünü korur, 🔴 ve "(N saattir)" alır (ör. "🔴 bekliyor
-    (5 saattir)"; durduruldu 🔴 almaz, çünkü durması beklenir); öteki her durum, "cevap verildi, takım okumadı" dahil, 🔴 haber alınamadı olur.
+    (5 saattir)"; durduruldu 🔴 almaz, çünkü durması beklenir); öteki her durum, "cevap verildi, AT okumadı" dahil, 🔴 haber alınamadı olur.
   - Son haber: takımın son girdisinin saati.
   - Takımın kaydında kendi girdisi hiç yoksa bu sıraya bakılmaz: Durum "⚪ sohbeti başlamadı", Son haber "—" yazılır,
     Sıradaki iş brifteki ilk iştir; süre aşımı işlemez.
@@ -217,13 +217,13 @@ adımı ayrı bölüm değildir, tablonun "Sıradaki iş" sütunudur.
 ```
 ⚠ <uyarı, durum başına tek cümle>                              (yalnız dört durumda)
 
-**Kule raporu · <SS:DD> · sizden <N> karar**                     (bekleyen iş yoksa: "sizden istenen yok")
+**CT raporu · <SS:DD> · sizden <N> karar**                     (bekleyen iş yoksa: "sizden istenen yok")
 <Sonuç: tek cümle>
 Biten: <iş> (<saat>)
-Çalışan: <N> takım açık (en çok 12) · kayıt <SS:DD>'de okundu
+Çalışan: <N> AT açık (en çok 12) · kayıt <SS:DD>'de okundu
 İlk açılış: kayıt kuruldu · sessizlik süresi <N> saat             (yalnız kaydın kurulduğu raporda)
 
-| Takım | Durum | Sıradaki iş | Son haber |                     (geliştirici birden çoksa: Takım | Kimde | Durum | …)
+| AT | Durum | Sıradaki iş | Son haber |                     (geliştirici birden çoksa: AT | Kimde | Durum | …)
 |---|---|---|---|
 
 MVP-… · plan sürüm <s>: <N> modülden <n>'i bitti
@@ -235,7 +235,7 @@ Sonra: <cevaplardan sonra kulenin yapacağı>                     (yalnız soru 
 Soru kutusu (aracın kendi kutusu; yukarıdaki yazı mesaja yazıldıktan sonra, aynı turda; en çok üç soru):
   <başlık, en çok 12 karakter>
   <soru: tek cümle, en çok 25 sözcük, tek somut örnek; modül adı (numara)>
-  ( ) <kulenin önerdiği seçenek, en çok altı sözcük> (Önerilen) — <seçilince ne olur, hangi takım ya da iş>
+  ( ) <kulenin önerdiği seçenek, en çok altı sözcük> (Önerilen) — <seçilince ne olur, hangi AT ya da iş>
   ( ) <öteki seçenek> — <seçilince ne olur>
   ( ) başka bir cevap (aracın kendi yolu)
 ```
@@ -245,15 +245,15 @@ Soru kutusu (aracın kendi kutusu; yukarıdaki yazı mesaja yazıldıktan sonra,
 ```
 ⚠ Yedek kişi (G-06) şu kararınızı değiştirdi: Duyurular önce bildirim ekranını yapacak (sizin kararınız: raporlama ekranı; dün 16:40).
 
-**Kule raporu · 14:20 · sizden 3 karar**
+**CT raporu · 14:20 · sizden 3 karar**
 Kaydı okudum; son rapordan beri bir parça bitti.
 Biten: Toplantı salonu: son parça bitti (12:30).
-Çalışan: 5 takım açık (en çok 12) · kayıt 14:20'de okundu
+Çalışan: 5 AT açık (en çok 12) · kayıt 14:20'de okundu
 
-| Takım | Kimde | Durum | Sıradaki iş | Son haber |
+| AT | Kimde | Durum | Sıradaki iş | Son haber |
 |---|---|---|---|---|
 | Kurullar ve komiteler (MOD-0359) | Lale (G-01) | 🟡 sizi bekliyor · 1/4 parça | tutanak sorusuna cevabınız | 12:20 |
-| İzin talepleri (KURGU-01) | Lale (G-01) | 🟡 onay bekliyor · 5/8 parça | onayınız, takımın sohbetinde | 11:20 |
+| İzin talepleri (KURGU-01) | Lale (G-01) | 🟡 onay bekliyor · 5/8 parça | onayınız, AT sohbetinde | 11:20 |
 | Toplantı salonu (KURGU-05) | Ilgaz (G-04) | ✅ bitti, kabule hazır · 4/4 parça | kabulünüz | 12:30 |
 | Masraf formu (KURGU-02) | Tuna (G-03) | 🔴 haber alınamadı | geliştiriciye durum sorulur | dün 22:10 |
 | Duyurular (KURGU-04) | Tuna (G-03) | 🔴 bekliyor (5 saattir) · 6/8 parça | deneme ortamı açılınca bildirim ekranı | 09:05 |

@@ -10,8 +10,8 @@ satırı değil, biçim. Araç düğme kutusu sunuyorsa düğme; sunmuyorsa ceva
    yazarının soruları (en çok beş) tek mesajda sorulur; biçimi madde 9 (takım komutu "Paket aşaması" 2). Üçüncü
    istisna: kule açılışının soruları (kim yazıyor; kod; ilk açılışta yerler; boş ad listesi; bekleyen geçerlilik) tek mesajdadır
    (kule komutu "Başlarken"); sorulacak tek şey "kim yazıyor" ise soru aracın soru kutusunda sorulur (kayıt şablonu §5,
-   kısa biçim). Dördüncü istisna: takımın "ek" işinde kapsam sorusu ayrı durak değildir, yazarın sorularıyla
-   aynı mesajda, en başta sorulur; cevabı yine kişinin açık sözüdür, söz gelmeden yazım başlamaz (takım komutu "İş türüne göre fark").
+   kısa biçim). Dördüncü istisna: takımın "ek" işinde kapsam sorusu ayrı mesaj değildir, yazarın sorularıyla
+   aynı mesajda, en başta yazılır (kutusu ise önce ve tek başına gelir, madde 9); cevabı yine kişinin açık sözüdür, söz gelmeden yazım başlamaz (takım komutu "İş türüne göre fark").
    Beşinci istisna: planlama sohbetinin açılış soruları (açık iş sürsün mü; kim yazıyor; belgenin yeri) tek mesajdadır, her biri
    kendi seçenekleriyle ve önerisiz (olgu ve sahibin kararı sorulur; madde 3'teki "(Önerilen)" bu sorularda kullanılmaz);
    cevapsız kalan yeniden sorulur, cevabı kayıttan varsayılmaz. Açık işi kapatmak ile belgenin yerini seçmek ayrı sorulardır,
@@ -31,8 +31,8 @@ satırı değil, biçim. Araç düğme kutusu sunuyorsa düğme; sunmuyorsa ceva
 8. **Mesajın düzeni** (kule ve takım; kişiye yazılan her mesaj. Sahibin 8 Aralık seçimi: tablo). Formu olan mesajda
    satırlar o formdan gelir (kulenin raporu `ct-summary.md`; takımın onay, kabul ve dilim raporu `lane-forms.md` 4, 5, 7);
    kulenin açılış mesajı kendi biçimindedir (`ct-record.md` §5). Onlarda da (e)–(h) geçerlidir. Sıra:
-   - (a) **Baş satır,** kalın, tek satır: kim · nerede · kişiden istenen. Kule: "**Kule raporu · 12:59 · sizden 1
-     karar**". Takım: "**Kurullar ve komiteler (MOD-0359) · adım 2 / 5: karşılaştırma · sizden istenen yok**". Modül
+   - (a) **Baş satır,** kalın, tek satır: kim · nerede · kişiden istenen. CT: "**CT raporu · 12:59 · sizden 1
+     karar**". AT: "**Kurullar ve komiteler (MOD-0359) · adım 2 / 5: karşılaştırma · sizden istenen yok**". Modül
      kayıttaki adıyla, numarası parantezde; addaki parantezli ek yazılmaz ("Workflow Designer (Approvals/SLAs/Escalations)"
      → "Workflow Designer (MOD-0023)"). Takımın adımları: 1 açılış · 2 karşılaştırma · 3 sorular · 4 paket ve
      denetim · 5 onay (sıfırdan modülde karşılaştırma yoktur, adım dörttür); onaydan sonra "parça n / N"; küçük
@@ -41,11 +41,14 @@ satırı değil, biçim. Araç düğme kutusu sunuyorsa düğme; sunmuyorsa ceva
    - (b) **Sonuç,** tek cümle: ne oldu ("Karşılaştırma bitti."). Takım komutunun "ilk cümle sonuç" kuralı bu cümledir.
    - (c) **Durum tablosu,** Markdown tablosu: iki ya da üç sütun, en çok yedi satır, hücre en çok on sözcük. Takımda
      sütunlar "Konu | Durum"; satır bir bulgu, bir iş ya da bir eksiktir. Eksik envanter satırı ve örnek görevler de
-     bir satırdır ("Örnek görevler | yazılmamış; takımı kurmayan biri yazar"); yalnız ilk mesajda yazılır. Söylenecek
+     bir satırdır ("Örnek görevler | yazılmamış; AT'yi kurmayan biri yazar"); yalnız ilk mesajda yazılır. Söylenecek
      tek şey varsa tablo yazılmaz, sonuç cümlesi yeter. Tablonun başlık ve çizgi satırı satır sınırına sayılmaz.
    - (d) Tablonun altında en çok iki satır: "Çalışan: <şu an süren iş>" (yoksa "Çalışan: yok") ve "Sizden istenen: <tek
      iş>" (yoksa "Sizden istenen: yok, bekleyin."). "Sizden istenen"e yalnız kişinin yapacağı iş yazılır; bilgi ve
-     bildirim tabloya girer.
+     bildirim tabloya girer. Takımın elle açılmış sohbetindeki ilk mesajda bu iki satırın yerine kimlik soruları
+     yazılır (takım komutu "Açılış" 6); kulenin açtığı sohbetin ilk mesajında `open-team.md` 9'daki satırlar yazılır.
+     Yardımcı ajan beklenirken biten turun yazısı yalnız bu iki satırdır, sade
+     sözle ("Çalışan: karşılaştırma tablosu çıkarılıyor." · "Sizden istenen: yok, bekleyin."); kimlik ve kod yazılmaz.
    - (e) **Önce yazı, sonra kutu.** Soru aracın soru kutusunda sorulur (madde 2–4); kutu, mesajın yazısı aynı turda
      yazıldıktan SONRA çağrılır. Yazı yazılmadan kutu çağrılmaz; yazı kutunun içine sığdırılmaz. Kutuyu çağırmadan
      hemen önce bak: bu turda mesajın yazısı yazıldı mı? Yazılmadıysa önce yaz. Kutu yine de tek başına anlaşılır
@@ -54,20 +57,29 @@ satırı değil, biçim. Araç düğme kutusu sunuyorsa düğme; sunmuyorsa ceva
    - (g) Kişinin açamayacağı yer gösterilmez: aracın sohbetler arası not klasöründeki ya da geçici klasördeki dosyanın
      adı mesaja yazılmaz. Kişinin görmesi gereken içerik tabloya girer; gerisi, kişi "ayrıntı" deyince sohbette gösterilir.
    - (h) Araç tur sonunda özet ya da "sonraki adım" kutusu dolduruyorsa (Claude masaüstünde `wrap_up`) özeti, sorusu
-     ve düğmeleri de Türkçe yazılır.
+     ve düğmeleri de Türkçe yazılır. Özet kutusunun sorusu yalnız bu sohbetin kendi sorusu varsa ve o soru aracın
+     soru kutusuyla sorulmadıysa doldurulur; soru kutuyla sorulduysa ya da başka sohbetin kutusuyla gelecekse
+     (kulede: açılan AT'nin kutusu) boş bırakılır: yapılacak iş özete yazılır, soru diye yinelenmez.
+   - (i) **Adlar.** Kişiye yazılan her yazıda, kutuda ve özet kutusunda "kule" yerine "CT", "takım" yerine "AT"
+     yazılır ("CT raporu", "AT sohbeti", "iki AT çalışıyor"); bir modülün takımı "<modülün adı> (<numara>) AT'si" diye
+     anılır. "Hat" yazılmaz. Kural dosyalarındaki "kule" ve "takım" iç addır (sahibin 8 Aralık sözü: yöneticinin
+     adları CT ve AT). Kayıt girdilerinin sözü değişmez (`kule:`, `takım:`, `sohbetini kule açıyor`, ` · takım
+     sohbetinde`): onları kişi değil sohbetler okur.
 9. **Paket yazarının soruları** (madde 2'nin ikinci ve dördüncü istisnası). Tek mesaj, madde 8 düzeninde:
    - Baş satır: "**<modül> (<numara>) · adım 3 / 5: sorular · sizden N cevap**"; sonuç cümlesi.
    - **Ne yapılacak,** en çok üç satır, sade sözle: bu işin ne yapacağı, gerekiyorsa bir örnekle ("Bu ek iki iş yapar:
      (1) hassas onayda onaylayan serbest yazı yazamaz, nedeni listeden seçer; (2) İK servisi onay başlatıp iptal
      edebilir."). Sorulan şeyin ne olduğu söylenmeden soru sorulmaz (8 Aralık: sahip soruyu anlamadı).
    - Takımın bu sorular için ölçtüğü varsa, en çok üç satırlık "Konu | Durum" tablosu. "Ek" işinde karşılaştırma
-     tablosunun özeti de bu üç satırdır; tablonun tamamı kişi "ayrıntı" deyince gösterilir.
+     tablosunun özeti de bu üç satırdır; tablonun tamamı kişi "ayrıntı" deyince gösterilir (takım komutundaki "Tablo
+     sohbette durur" sözü tablonun dosyaya yazılmadığını söyler; kişiye özeti gider).
    - Soru tablosu, soru başına bir satır, sütunlar "Soru | Önerilen | Neden". Soru hücresi kısa adı ve soruyu taşır
      ("K · Ek yalnız bu iki işi mi yapsın?", "S1 · …"). Soru, kişi brifi hatırlamıyormuş gibi yazılır ("Kapsam
      brifteki gibi mi kalsın?" değil); dosya, sınıf ve servis kodu yazılmaz, gereken ad ne olduğuyla söylenir ("kimlik
      servisi (girişleri yöneten servis)"). Kutudaki soru da aynı sade cümledir. Kapsam sorusu ilk satırdır; ilk dilimi
      durduran sorunun hücresi "(ilk parçayı durdurur)" ile biter. Önerilen: seçeneğin kısa adı, en çok beş sözcük. Neden: en çok on iki
-     sözcük. Seçeneklerin uzun anlatımı tabloya değil kutunun açıklamalarına girer.
+     sözcük; yazar neden vermediyse takımın ölçtüğü neden yazılır, ölçülmediyse "—" ("yazar yazmadı" gibi iç söz
+     yazılmaz). Seçeneklerin uzun anlatımı tabloya değil kutunun açıklamalarına girer.
    - "Kodlamada doğabilecekler": en çok dört satır; başında "itirazınız yoksa öneri olarak yazılır". Yazarın listesi
      dörtten uzunsa en önemli üçü yazılır, dördüncü satır sayıyı ve yolu söyler: "Listede <N> madde var; hepsi pakete
      karar olarak değil öneri olarak girer. Tamamı için 'ayrıntı' yazın."

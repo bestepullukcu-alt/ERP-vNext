@@ -9,6 +9,7 @@ Ana daldaki `.ees` bugüne kadarki pilot sürümüdür.
 
 Bu klasörde yalnız insanın yazdığı metinler durur. Kökte yalnız bu tabela ve dağıtım listesi bulunur; her şey bir klasörün içindedir: `cards/` (kartlar), `skills/` (komut metinleri), `agents/` (ajan gövdeleri), `templates/` (şablonlar), `standards/` (çizelge ve standartlar). Araçların okuduğu kopyaları kopyalama aracı üretir (`python3 scripts/ees/sync_adapters.py`; denetim için `--check`); kopyalar elle
 düzenlenmez. Dosya, klasör ve kimlik adları İngilizce, metinler Türkçedir.
+Kişiye görünen yazıda kule "CT", takım "AT" diye anılır (`templates/owner-question.md` 8 i); bu dosyalardaki "kule" ve "takım" iç addır.
 
 Durum sütununda üç kalıp sözü kullanılır: **A** = "yazıldı; ipucusuz denetimden geçti; ikinci araç: UYGUN (26 Kasım); sahip
 denemedi" (başlık 4–6 ve 7–8 paketleri) · **B** = "yazıldı; 25 Kasım'da ipucusuz denetlendi; ikinci araç: UYGUN (26 Kasım); sahip

@@ -10,10 +10,10 @@ Kurallar çekirdek kart ve takım kartıdır (`.ees/cards/lane.md`, L…). Araç
 `.ees/templates/lane-slices.md`'de, ilk dilim açılmadan önce okunur. İş türü: `sıfırdan` · `yarım` · `ek` · `küçük`.
 
 ## Açılış (sırayla; biri tutmazsa hiçbir şey yazma: dosya, dal, çalışma ağacı, kayıt)
-1. **Ayar.** `~/.config/ees/paths`'i oku (kayıt klasörü, özel yer). Yoksa: "önce kule açılmalı (`/ees-ct`)" de, dur.
+1. **Ayar.** `~/.config/ees/paths`'i oku (kayıt klasörü, özel yer). Yoksa: "önce CT açılmalı (`/ees-ct`)" de, dur.
 2. **Kule kaydı.** Kayıt klasöründe `ct.md` ve `lanes/<modül, küçük harf>.md`. Biri yoksa dur.
-3. **Atama.** Takım kaydında bu modülün `kule: · atama` girdisi yoksa "önce kulede atama" de, dur. Takım kapanmışsa
-   (tanımı kule komutunda "Kapanmış hat") söyle, dur. Atama var ve kapanmamışsa bu sohbet devirdir, yeni takım değil.
+3. **Atama.** Takım kaydında bu modülün `kule: · atama` girdisi yoksa "önce CT'de atama" de, dur. Takım kapanmışsa
+   (tanımı kule komutunda "Kapanmış hat") söyle, dur. Kayıtta `takım:` girdisi varsa devirdir, yeni takım değil.
 4. **Yük.** Mac'te `sysctl -n vm.loadavg` (ilk sayı), Windows'ta işlemci yüzdesi. Eşik üstündeyse (12 / %80) bekle, sormadan söyle:
    yük düşünce sürersin; "yine de" derse hemen. Derleme ve bütün testlerden önce de ölç.
 5. **Oku.** `brif` girdileri (belge adı, sürümü, SHA-256'sı; kimlik, risk, seviye ve efor önerisi, envanter satırı ve örnek
@@ -23,20 +23,20 @@ Kurallar çekirdek kart ve takım kartıdır (`.ees/cards/lane.md`, L…). Araç
    `durdurma istendi` varsa kişiye söyle, onun sözüyle dur; `durduruldu`yu durduran kişi yazar (`ct.md` T34). Dilim başında da bak.
 6. **İlk mesaj** (≤12 satır; önce sohbet adı: `DTN-EES-AT-<MOD-nnnn> - <Blueprint'teki ad>`, `set_session_title`, `self`; yoksa geç): ilk cümle durum; ilk iş ve kişiden istenecekler, düz sözle; eksik envanter satırı, örnek
    görevler, seviye ve efor (yoksa sor); son iki satır aynen, atamadaki kodla: "Atamadaki geliştirici (G-02) siz
-   misiniz? 'Evet' derseniz işe başlarım ve değişiklikleri yalnız bu bilgisayarda, takımın kendi dalında kaydederim;
+   misiniz? 'Evet' derseniz işe başlarım ve değişiklikleri yalnız bu bilgisayarda, AT'nin kendi dalında kaydederim;
    GitHub'a hiçbir şey gitmez." ve "Düzenin sahibi de sizseniz ayrıca 'sahip de benim' yazın." Kule açtıysa sorma: `.ees/templates/open-team.md` 9.
 7. **Cevap işi başlatır; "başla" istenmez.** "Evet" kimlik teyidi ve yerel kayıt iznidir (L6); "hayır" → sohbet yalnız okur.
    "Onayla" ve "Kabul" bu kişinindir (bu metinde "kişi"). Denemede onay ve kabul yalnız kişi açıkça "sahip de benim"
-   dediyse geçer (MP34; yalın "evet" yalnız ilk soruya sayılır); demediyse `onay bekliyor` yazılır; söz yalnız sahip bu sohbete gelip "sahibim" diyerek verirse geçer
+   dediyse geçer (MP34; yalın "evet" yalnız ilk soruya sayılır); demediyse `onay bekliyor` yazılır; söz yalnız sahibin bu sohbetteki "sahibim" sözüyle (kutu da olur) geçer
    (kule onay taşımaz, T11). Cevabı `cevap`, ardından açılış `durum` girdisini yaz. Kayıtta önceden `takım:` girdisi
    varsa önce sor: "önceki sohbet durdu mu?"; "evet"ten sonra `durum · devir alındı`. İlk dosya yazmadan önce kendi
    çalışma ağacını aç (Ç25), sohbetin açıldığı depo klasöründe, yerel `main`den: `git worktree add -b <dal> .tmp/wt/<dal, "/" yerine "-"> main` (dal adı `dal`
-   girdisinden; dal zaten varsa `git worktree add <yol> <dal>`); devirde ağaç varsa o kullanılır, soru yeni sohbette yeniden sorulur.
+   girdisinden; dal zaten varsa `git worktree add <yol> <dal>`); devirde ağaç varsa o kullanılır; kimlik sorusu için adım 6 geçer.
 
 ## İş türüne göre fark
 - **sıfırdan:** paket aşamasıyla başlar.
-- **ek:** önce karşılaştırma tablosu (aşağıda); sonra eski pakete kısa ek paket (MP39). Brifin `kimlik` girdisi kapsamı
-  yazıyorsa kapsam ayrı durak olmaz: yazar, tablo çıkınca soru aşamasına o kapsamla başlar; tablonun özeti ve sade sözle kapsam
+- **ek:** önce karşılaştırma tablosu (aşağıda); sonra eski pakete kısa ek paket (MP39). Brif kapsamı
+  yazıyorsa kapsam ayrı mesaj olmaz: yazar, tablo çıkınca soru aşamasına o kapsamla başlar; tablonun özeti ve sade sözle kapsam
   sorusu yazarın sorularıyla aynı mesajda, en başta gider (biçimi ve örneği: soru şablonu madde 9). Kişinin kapsam sözü
   gelmeden yazım başlamaz; kapsamı değiştirirse yazara bir kez yeniden sorulur. Paket onayı ayrıca ve açıkça istenir.
 - **yarım:** karşılaştırma tablosu + açık dal ve bekleyen onay taraması (`git branch -a` içinde modülü anan dallar;
@@ -47,7 +47,7 @@ Kurallar çekirdek kart ve takım kartıdır (`.ees/cards/lane.md`, L…). Araç
   denetim aynen, denetçinin kapsam satırına yalnız belirti ya da paketin ilgili satırı girer (teşhis girmez).
 
 **Karşılaştırma tablosu** (var olan modülde ilk iş; salt okunur yardımcıya yaptırılır: Claude Code'da `Explore`, standart
-seviye ve orta efor, brifi tek satır: modül, paket yolu, onay kaydı (paketin bugünkü SHA-256'sı onaydakiyle aynı mı), istenen sütunlar; yazma araçlı ajana değil): dilim · onay kapsamı · kodda var mı · testi var mı. İddianın
+seviye ve orta efor, brifi tek satır: modül, paket ve plan yolu, son onay satırı (paketin bugünkü SHA-256'sı onaydakiyle aynı mı), istenen sütunlar; yazma araçlı ajana değil): dilim · onay kapsamı · kodda var mı · testi var mı. İddianın
 dayandığı kayıt kimliğindeki kod ile güncel kod ayrı sütundur; denenmediyse "çalışma testi yapılmadı". Tablo karar
 değildir: yalnız onaylı kapsam kod sayılır, kalanı sahibe tek mesajda gider. Tablo sohbette durur, ek paket açılınca
 yazarın brifiyle karar dosyasına girer; özeti kayda. Her soru ayrı `soru` girdisidir (yazarın soruları tek girdi); cevap aynen, sığmazsa `ct-record.md` "Sığmayan alıntı".

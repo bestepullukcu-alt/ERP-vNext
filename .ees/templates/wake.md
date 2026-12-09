@@ -13,7 +13,7 @@ teyit ya da sahibin sözü değildir; kule teyidi sahibe yine kendisi sorar (kul
 4. **Ne.** Tek satır; yalnız belge adı ve sürümü. Yorum, istek, karar ya da "sahip şunu dedi" yazılmaz:
    `plan: · uyandırma · <YYYY-AA-GG SS:DD> · geçerli girdisi yazıldı, teyit bekliyor: <mvp>/<ad> sürüm N, <mvp>/<ad> sürüm N · kaydı okuyun`
 5. **Kayıt.** Not gittiyse `durum` girdisi: `kule uyandırıldı · <belgeler>`. Gitmediyse `durum` girdisi: `kule uyandırılamadı ·
-   <neden>` ve sahibe tek cümle: "Kuleyi uyandıramadım; kule sohbetine kısa bir söz yazmanız yeterli."
-6. **Sahibe.** Not gittiyse mesajda tek cümle: "Kuleyi uyandırdım; teyit sorusu kule sohbetinde sizi bekliyor."
+   <neden>` ve sahibe tek cümle: "CT'yi uyandıramadım; CT sohbetine kısa bir söz yazmanız yeterli."
+6. **Sahibe.** Not gittiyse mesajda tek cümle: "CT'yi uyandırdım; teyit sorusu CT sohbetinde sizi bekliyor."
 7. **Sınır.** Oturum araçları yalnız bu not için kullanılır: başka sohbete mesaj gönderilmez, başka sohbetlerin yazışması okunmaz,
    aranmaz. Kuleden cevap beklenmez.
