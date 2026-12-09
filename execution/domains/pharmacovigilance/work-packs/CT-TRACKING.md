@@ -1,6 +1,6 @@
 # PVG İş Takibi
 
-Son güncelleme: **2026-12-08 (Asia/Baku)**. CT dalı `chore/ct/pvg-ct-01`; PR #460 kesin başı `b5639b2569ce44ecb836a3a941e4bb56803ad11e`, main merge `22d30cc75b75215c6efc3094cebe0ef9c0c470b6`. Bu güncelleme yerel CT kayıtlarıdır; yeni ürün, push veya canlı kullanım izni değildir. Çelişkide kuyruk ve kesin kaynağa bağlı kayıt esas alınır.
+Son güncelleme: **2026-12-09 (Asia/Baku)**. CT dalı `chore/ct/pvg-ct-01`; PR #460 kesin başı `b5639b2569ce44ecb836a3a941e4bb56803ad11e`, main merge `22d30cc75b75215c6efc3094cebe0ef9c0c470b6`. Bu güncelleme yerel CT kayıtlarıdır; yeni ürün, push veya canlı kullanım izni değildir. Çelişkide kuyruk ve kesin kaynağa bağlı kayıt esas alınır.
 
 Artifact/ArtifactData aracı bu ortamda yok; kullanıcının verdiği claude.ai bağlantısı web okuyucusunda erişilemedi, içeriği/rolü doğrulanmadı. Yeni bir site veya farklı tasarım açılmadı. SOP22.2/9 uyarınca aynı iş listesi bu Markdown dosyasında tutulur; uygun Artifact aracı geldiğinde mevcut tek sayfayla eşleştirilir. Onay kutuları durum gösterimidir; değişiklik için PVG Control Tower sohbetine yazılır.
 
@@ -10,7 +10,7 @@ Artifact/ArtifactData aracı bu ortamda yok; kullanıcının verdiği claude.ai 
 
 - **Belge:** Ali’nin kullanıcı tarafından iletilen dar izniyle iki UTC alanı için bir sayfalık iç kaynak notu hazırlandı ve CT kaynaklardan doğruladı. Not: `docs/reference/modules/tenant/pharmacovigilance/iki-utc-alani.md`. Kapsam/teslim: `docs/records/decisions/2026-12/pvg-utc-source-note-scope-2026-12-08.md`. Bu tur ürün kodu0/belge3; yeni test veya canlı ölçüm yok. Ekranda yeni davranış yok; push/PR yapılmadı.
 
-- **Belge:** Ali ZIP-02’yi aldı; MANIFEST dışındaki 32 dosyanın eşitliğini ve önceki üç düzeltmenin doğruluğunu bildirdi. DRAFT-02:41’de tek sahip teyidi ifadesi MOD-0021 ölçümü (AuditService.cs:82) atfıyla düzeltildi, CT tek cümle/bayt farkını doğruladı. Eski ZIP/Drive değişmedi; yeni dış gönderim yok. Kayıt: `docs/records/audits/2026-12/pvg-audit-event-v1-owner-erratum-03/REPORT.md`. Ali’deki korelasyon sahibi, diğer aktörler ve TriageOutcome/QPPV kararları bekleniyor (0 gün). DL-5 donmuş; kod/test/push/PR yok. Bu tur kod0/belge3.
+- **Belge:** Ali’nin 9 Aralık üç kararı DRAFT-02/FIELD-LIST-02’ye işlendi: korelasyon FU03 dışında ayrı MOD-0021 FU’da açık; yalnız tenant_user kapsamdadır; TriageOutcome ayrı değer FU’sunda QPPV/okuyucu erişimi koşullu, koşullar sağlanmazsa yalnız alan adı. Status dar kabulü korunur. CT değişen satırları doğruladı. Kayıt: `docs/records/decisions/2026-12/pvg-audit-event-v1-owner-decisions-2026-12-09.md`. Ayrı FU ve koşul kanıtları bekleniyor (0 gün). DL-5 donmuş; #520 birleşmesi + en az FU03 DL-1 kodu + açık PVG kod izni olmadan kod yok. Yeni ZIP/harici gönderim/push/PR yok. Bu tur kod0/belge4.
 
 - **Test:** SDK ZIP/Source22 CANCELLED — durduruldu, gerekçe: kendi koyduğumuz kural. Normal Windows PowerShellde global SDK yokluğu doğrulandı; resmî Microsoft8.0.428 kurucusu SHA512/Authenticode doğrulanıp exit0 ile kuruldu. PVG restore0/Release build0(0hata/0uyarı); kök restore1 yalnız sln/csproj yokluğu. Ortam temizlenmiyor. Kayıt: `docs/records/audits/2026-12/pvg-normal-sdk-reset-2026-12-07-01/RECORD.md`.
 
