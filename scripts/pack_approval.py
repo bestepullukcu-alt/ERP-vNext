@@ -22,6 +22,12 @@ The rule applies from the commit that added execution/approvals/POLICY-START.md.
 and never approved under it keeps its earlier approval (no retroactive invalidation). Once the file was added, its
 absence is a refusal, not "no rule".
 
+The card shows the pack's WHOLE Repo Scope (MOD-0162-FU06 review F-6, 2026-12-07: the card used to keep only its first 30
+non-empty lines with no mark, so an owner could approve a slice the card never showed). A row whose card was made the
+old way (kart v1: the scope cut at 30 lines) still holds when it reached main through a merge that did not carry
+execution/approvals/POLICY-CARD-SCOPE-START.md, or when that file was never added; `check` then names the cut lines
+for that row. A pending row, or one merged with that file, must carry the full-scope card.
+
 Trust boundary (S-40, owner decision 2026-10-22): the human step is derived from git AND confirmed on GitHub — the
 bringing merge is a merged pull request into main whose merger is a listed person other than its opener; for an approval
 row the merger is the row's approver, for a review row not its author (gh api; not measurable = no human step). Merges must be merge commits (a
@@ -96,6 +102,8 @@ EXCEPTIONS = "execution/approvals/append-only-exceptions.tsv"
 EXCEPTION_COLUMNS = ["commit", "path", "lost_sha256", "reason", "author", "approver", "approved_at"]
 REVIEW_POLICY = "execution/approvals/POLICY-REVIEW-START.md"
 BRANCH_POLICY = "execution/approvals/POLICY-BRANCH-START.md"    # S-115: from its commit on, F-4 (owner word) and F-5 (opener = author)
+CARD_POLICY = "execution/approvals/POLICY-CARD-SCOPE-START.md"  # F-6: rows merged with it carry the full-scope card
+CARD_V1_SCOPE_LIMIT = 30           # kart v1 kept this many Repo Scope lines, silently; only to verify rows made before F-6
 OWNER_WORD = re.compile(r"(?<![\w-])onayla(?![\w-])", re.IGNORECASE)   # the owner's word in a pending row's note (F-4; G-7:
                                                                          # Onayla / ONAYLA count, "onaylandı" never does)
 # S-115 F-8 / G-2: on a push to main only a HUMAN-STEP class refusal makes main red; state messages (a revoke as the last
@@ -319,7 +327,9 @@ def kunye(text: str) -> dict[str, str]:
     return out
 
 
-def section(text: str, title: str, limit: int = 30) -> list[str]:
+def section(text: str, title: str, limit: int | None = None) -> list[str]:
+    """The non-empty lines of the section titled `title` (up to the next #, ## or ### heading); all of them unless a
+    limit is given. F-6: the card never cuts the Repo Scope — the limit is only kart v1's reading (card(v1=True))."""
     lines = text.split("\n")
     start = next((i for i, l in enumerate(lines) if re.match(rf"^#{{2,3}}\s*(\d+\.\s*)?{re.escape(title)}\b", l)), None)
     if start is None:
@@ -330,10 +340,13 @@ def section(text: str, title: str, limit: int = 30) -> list[str]:
             break
         if l.strip():
             out.append(l.rstrip())
-    return out[:limit]
+    return out if limit is None else out[:limit]
 
 
-def card(path: str, data: bytes, risk: str, reasons: list[str]) -> str:
+def card(path: str, data: bytes, risk: str, reasons: list[str], v1: bool = False) -> str:
+    """The CT-APR-01 approval card, with the pack's WHOLE Repo Scope (F-6). `v1=True` rebuilds the card as it was made
+    before F-6 — the scope silently cut at CARD_V1_SCOPE_LIMIT lines — only so judge can verify a row made that way;
+    nothing prints it for an owner. For a scope of CARD_V1_SCOPE_LIMIT lines or fewer both cards are the same bytes."""
     text = data.decode("utf-8", errors="replace")
     k = kunye(text)
     decisions = [l.strip() for l in text.split("\n") if OPEN_DECISION.search(l)][:20]
@@ -342,9 +355,42 @@ def card(path: str, data: bytes, risk: str, reasons: list[str]) -> str:
         if k.get(key):
             out.append(f"- {key}: {k[key]}")
     out += ["", f"## 🔴 Risk (hesaplanan): {risk}" if risk == "HIGH" else f"## Risk (hesaplanan): {risk}",
-            *[f"- {r}" for r in reasons], "", "## Repo Scope", *(section(text, "Repo Scope") or ["- (bölüm yok)"]), "",
+            *[f"- {r}" for r in reasons], "", "## Repo Scope",
+            *(section(text, "Repo Scope", CARD_V1_SCOPE_LIMIT if v1 else None) or ["- (bölüm yok)"]), "",
             "## Açık kararlar", *([f"- {d[:160]}" for d in decisions] or ["- (yok)"]), ""]
     return "\n".join(out)
+
+
+def scope_cut_v1(data: bytes) -> int:
+    """How many Repo Scope lines kart v1 left off this pack version's card without a mark (0 = none)."""
+    return max(0, len(section(data.decode("utf-8", errors="replace"), "Repo Scope")) - CARD_V1_SCOPE_LIMIT)
+
+
+@cached(1)
+def card_start(root: str, commit: str) -> str | None:
+    """F-6: the commit that added POLICY-CARD-SCOPE-START (oldest), or None when it never started. Once added, its absence
+    at `commit` is a refusal."""
+    added = git(root, "log", "--format=%H", "--diff-filter=A", commit, "--", CARD_POLICY).decode().split()
+    if not added:
+        return None
+    if read(root, commit, CARD_POLICY) is None:
+        raise Unreadable("POLICY-CARD-SCOPE-START eklenmişti ama bu ref'te yok — kural silinerek kapatılamaz")
+    return added[-1]
+
+
+def card_v1_allowed(ctx: "Ctx", added_by: str) -> bool:
+    """May the row added by `added_by` carry a kart v1 digest? Yes when the rule never started, or when the row reached
+    main through a merge that did not carry CARD_POLICY (the PR #308 lesson: measured at the bringing merge, not by tree
+    ancestry). A row not yet on main (the branch reading) is under the rule once it exists. A row with no bringing merge
+    (written straight onto main: invalid anyway) is judged by ancestry."""
+    if ctx.cstart is None:
+        return True
+    if git(ctx.root, "merge-base", "--is-ancestor", added_by, ctx.main, ok_fail=True) is None:
+        return False
+    merge = main_merge(ctx.root, ctx.main, added_by)[0]
+    if merge is not None:
+        return read(ctx.root, merge, CARD_POLICY) is None
+    return strictly_before(ctx.root, added_by, ctx.cstart)
 
 
 class Ctx:
@@ -363,6 +409,7 @@ class Ctx:
         # or before the rule itself cannot avoid it; the ref's own start still counts (and a deletion there refuses)
         self.rstart = review_start(root, self.main) or review_start(root, commit)
         self.bstart = branch_start(root, self.main) or branch_start(root, commit)     # S-115 F-4 / F-5 start
+        self.cstart = card_start(root, self.main) or card_start(root, commit)         # F-6 full-scope card start
         if is_dcp(path) and self.rstart is not None:
             self.policy = self.rstart
         self.rows = approval_rows(root, commit, path)
@@ -505,7 +552,19 @@ def judge(ctx: "Ctx", i: int) -> tuple[list[str], list[str], str, bool]:
         listed = approvers_at(root, list_point(root, ctx.main, added_by))   # Codex K2″: historical, not today's main
         if row["approver"].lower() != row["author"].lower() and person_of(listed, row["approver"]) is None:
             fails.append(f"onaylayan {row['approver']} onaylayıcı listesinde yok ve yazan değil")
-    if row["card_sha256"] != sha256(card(path, data, risk, reasons).encode("utf-8")):
+    card_ok = row["card_sha256"] == sha256(card(path, data, risk, reasons).encode("utf-8"))
+    cut = scope_cut_v1(data)
+    if not card_ok and cut and row["card_sha256"] == sha256(card(path, data, risk, reasons, v1=True).encode("utf-8")):
+        if card_v1_allowed(ctx, added_by):
+            card_ok = True
+            out.append(f"uyarı (F-6): bu satırın onay kartı eski biçimde (kart v1) — Repo Scope'un "
+                       f"{cut + CARD_V1_SCOPE_LIMIT} satırından yalnız ilk {CARD_V1_SCOPE_LIMIT}'u kartta vardı, {cut} satır "
+                       "işaretsiz kesildi; sahip kapsamın tamamını kartta görmedi (kural öncesi satır, geçerli sayılır)")
+        else:
+            fails.append(f"onay kartı eski biçimde (kart v1): Repo Scope'un {cut} satırı kartta yok — "
+                         f"{CARD_POLICY} sonrası satır tam kapsamlı kartla yeniden üretilmeli (F-6)")
+            card_ok = None          # this failure is named; not the generic digest message below
+    if card_ok is False:
         fails.append("onay kartının özeti paketin şimdiki kartıyla aynı değil — kart elle değişti ya da satır yeniden "
                      "üretilmeli (aynı pakete eşzamanlı onay geldiyse satır, birleştirmeden sonra yeniden üretilir)"
                      + (" — dal onayı okumasında taban dalda bekleyen satırdır: satır `row --deferred` ile üretilmeli (S-115 F-3)"
@@ -565,7 +624,14 @@ def today_problems(ctx: "Ctx", i: int) -> list[str]:
 # 2026-11-12/13) only REORDERED reviews.tsv rows — no row lost, none added (measured: `history --base origin/main` names
 # only these two; `git blame` credits 0 rows of either ledger to them at 5591b1213's descendants). Every break after
 # a1aba4066 is still a break.
-HISTORY_BASELINE = "a1aba4066cef02cac1a3801ab606049385aa2004"
+# EES 2.14 addendum (owner decision 2026-12-07, CCC-22): moved to the MVP-1 line merge f9fabc641 (2026-12-03; it descends
+# from a1aba4066, the earlier baseline, and from aaf5214ee). Two line merges under it (aaf5214ee 2026-11-23: approvals.tsv +
+# reviews.tsv; f9fabc641 2026-12-03: approvals.tsv) only REORDERED rows — no row lost, none added (measured against the
+# max-count union of their parents); `history --ref ee02dfe11 --base origin/main` (fa6b5d517) named only these two (and
+# 7af8b3000, an ancestor of both already on main, only because GitHub was unreachable); `git blame` credits 0 rows of either
+# ledger to them, at themselves and at the line tip ee02dfe11. f9fabc641 is the earliest commit under which both lie.
+# Every break after f9fabc641 is still a break.
+HISTORY_BASELINE = "f9fabc64192a07a4c6eb93595110c5b557780bfd"
 # The seven reorder merges under it. git blame credits a row such a merge MOVED to the merge itself, but the merge added
 # no row; so a row credited to one of them has no measurable human step (main_merge refuses it) — never the human step
 # of the pull request that carried the merge (review: 36 reviews.tsv rows are credited to 7bd1d0bae on main; their real
@@ -576,7 +642,10 @@ BASELINE_REORDERS = frozenset({
     "48d217a22b0b20568a0729748fb34cca68708cea", "1936c9ba34fb19dae15cb9be292778a19710ff3c",
     "8f9027ad87763927fb7377e9450986142a9bf3eb",
     # EES 2.14 addendum (2026-11-13): the two reorder merges under the moved baseline
-    "11c37f79d9629898e13c06dffc8365c08d1920ce", "727d99414a65ba5f991762390b0dffc0aefd5d7f"})
+    "11c37f79d9629898e13c06dffc8365c08d1920ce", "727d99414a65ba5f991762390b0dffc0aefd5d7f",
+    # EES 2.14 addendum (2026-12-07, CCC-22): the two reorder merges under the moved baseline (blame credits 0 rows to
+    # them today; listed like 11c37f79d / 727d99414 so a row ever credited to them is refused, not passed)
+    "aaf5214ee2aa19472f558e521cc8296910afff19", "f9fabc64192a07a4c6eb93595110c5b557780bfd"})
 
 
 @cached(1)
@@ -2230,6 +2299,7 @@ def self_test() -> int:
     cases.append(("risk: a line naming ocelot.json anywhere is HIGH",
                   pack_risk("# A\n## Notes\n- see ocelot.json\n", "# A\n## Notes\n- ok\n")[0] == "HIGH"))
     tmp.cleanup()
+    self_test_card_scope(cases)
     self_test_review(cases)
     self_test_exception(cases)
     self_test_baseline(cases)
@@ -2240,6 +2310,108 @@ def self_test() -> int:
     passed = sum(1 for _, ok in cases if ok)
     print(f"self-test: {passed}/{len(cases)} passed")
     return 0 if passed == len(cases) else 1
+
+
+def self_test_card_scope(cases: list) -> None:
+    """F-6 (MOD-0162-FU06 review 2026-12-07): the card shows the WHOLE Repo Scope. A pack of 34 scope lines whose last
+    four are the DL-3 Web slice — the case kart v1 cut silently. Rows made with kart v1 before POLICY-CARD-SCOPE-START
+    stay valid and are named; after it a kart v1 digest is refused."""
+    globals()["_PR_SOURCE"] = _test_pr
+    tmp = tempfile.TemporaryDirectory()
+    root = tmp.name
+    DEV, LEAD = ("dev", "dev@x.invalid"), ("lead", "lead@x.invalid")
+
+    def g(*args, who=DEV):
+        env = dict(os.environ, GIT_AUTHOR_NAME=who[0], GIT_AUTHOR_EMAIL=who[1], GIT_COMMITTER_NAME=who[0],
+                   GIT_COMMITTER_EMAIL=who[1], GIT_CONFIG_GLOBAL="/dev/null", GIT_CONFIG_SYSTEM="/dev/null")
+        return subprocess.run(["git", "-C", root, *args], capture_output=True, env=env, check=True).stdout.decode()
+
+    def put(rel, text):
+        full = os.path.join(root, rel)
+        os.makedirs(os.path.dirname(full), exist_ok=True)
+        with open(full, "w", encoding="utf-8", newline="") as f:
+            f.write(text)
+
+    def get(rel):
+        with open(os.path.join(root, rel), encoding="utf-8", newline="") as f:
+            return f.read()
+
+    def commit(msg, who=DEV):
+        g("add", "-A", who=who)
+        g("commit", "-q", "-m", msg, who=who)
+
+    def via_branch(name, change, merger=LEAD):
+        g("checkout", "-q", "main")
+        g("checkout", "-q", "-b", name)
+        change()
+        commit(name)
+        g("checkout", "-q", "main")
+        g("merge", "-q", "--no-ff", "-m", f"Merge {name}", name, who=merger)
+
+    def v1_digest():
+        """The card_sha256 a pre-F-6 tool wrote for HEAD's pack version (kart v1: the scope cut at 30, no mark)."""
+        c = commit_of(root, "HEAD")
+        data = read(root, c, PACK)
+        ctx = Ctx(root, c, PACK)
+        base, after_revoke = base_for(ctx, len(ctx.rows))
+        risk, reasons = risk_of(PACK, data.decode("utf-8"), base, after_revoke)
+        return sha256(card(PACK, data, risk, reasons, v1=True).encode("utf-8"))
+
+    def add_row(old_card=False):
+        r = make_row(root, "HEAD", PACK, "dev", "lead", "HIGH", "test", "2026-12-07")
+        if old_card:
+            c = r.split("\t"); c[8] = v1_digest(); r = "\t".join(c)
+        cur = get(APPROVALS)
+        put(APPROVALS, cur + ("" if cur.endswith("\n") else "\n") + r + "\n")
+
+    has = lambda out, text: any(text in l for l in out)
+    PACK = "execution/domains/x/module-packs/MOD-0001-x.md"
+    scope = ([f"- DL-1 services/Diten.X/Domain/F{i:02d}.cs" for i in range(1, 16)] +
+             [f"- DL-2 services/Diten.X/Api/F{i:02d}.cs" for i in range(16, 31)] +
+             [f"- DL-3 frontend/Diten.Web/Areas/X/W{i:02d}.cshtml" for i in range(31, 35)])
+    text = ("---\nid: MOD-0001\nname: X\nstatus: approved\n---\n# X\n\n## Repo Scope\n" + "\n".join(scope) +
+            "\n\n## Notes\n- a\n")
+    data = text.encode("utf-8")
+    shown = card(PACK, data, "HIGH", ["ilk onay"]).split("\n")
+    cases.append(("F-6: a 34-line Repo Scope -> every line, the DL-3 Web slice too, is on the card (no silent cut)",
+                  all(l in shown for l in scope)))
+    cases.append(("F-6: kart v1 is rebuilt exactly as before — the DL-3 lines missing, 4 lines cut",
+                  not any(l in card(PACK, data, "HIGH", ["ilk onay"], v1=True).split("\n") for l in scope[30:])
+                  and scope_cut_v1(data) == 4))
+    short = text.replace("\n".join(scope[30:]) + "\n", "").encode("utf-8")
+    cases.append(("F-6: a scope of 30 lines -> the card is byte-identical to kart v1 (its card_sha256 is unchanged)",
+                  card(PACK, short, "LOW", ["x"]) == card(PACK, short, "LOW", ["x"], v1=True) and scope_cut_v1(short) == 0))
+
+    g("init", "-q", "-b", "main")
+    put(PACK, text)
+    put(APPROVERS, "login\tperson\trole\thigh\nlead\tK1\tkıdemli\tevet\ndev\tK4\tgeliştirici\tevet\n")
+    put(POLICY, "# start\n")
+    put(APPROVALS, "\t".join(APPROVAL_COLUMNS) + "\n")
+    commit("start", who=LEAD)
+    via_branch("old-row", lambda: add_row(old_card=True))
+    code, out = evaluate(root, "HEAD", PACK)
+    cases.append(("F-6: a kart v1 row before POLICY-CARD-SCOPE-START -> still approved, and the 4 cut lines are named",
+                  code == 0 and has(out, "uyarı (F-6)") and has(out, "4 satır işaretsiz kesildi")))
+    via_branch("card-rule", lambda: put(CARD_POLICY, "# F-6\n"))
+    code, out = evaluate(root, "HEAD", PACK)
+    cases.append(("F-6: the rule file arrives later -> the earlier kart v1 row is not invalidated (warning stays)",
+                  code == 0 and has(out, "uyarı (F-6)")))
+    put(PACK, get(PACK).replace("- a\n", "- a\n- b\n"))
+    commit("pack change")
+    via_branch("old-row-2", lambda: add_row(old_card=True))
+    code, out = evaluate(root, "HEAD", PACK)
+    cases.append(("sabotage F-6: a kart v1 row merged with POLICY-CARD-SCOPE-START -> exit 1, the cut named",
+                  code == 1 and has(out, "kart v1") and has(out, "4 satırı kartta yok")))
+    via_branch("new-row", lambda: add_row())
+    code, out = evaluate(root, "HEAD", PACK)
+    cases.append(("positive control F-6: the full-scope card row after the rule -> exit 0, no warning",
+                  code == 0 and not has(out, "uyarı (F-6)")))
+    os.remove(os.path.join(root, CARD_POLICY))
+    commit("remove the card rule", who=LEAD)
+    code, out = evaluate(root, "HEAD", PACK)
+    cases.append(("sabotage F-6: POLICY-CARD-SCOPE-START deleted after it was added -> never a pass",
+                  code != 0 and has(out, "POLICY-CARD-SCOPE-START eklenmişti")))
+    tmp.cleanup()
 
 
 def self_test_baseline(cases: list) -> None:

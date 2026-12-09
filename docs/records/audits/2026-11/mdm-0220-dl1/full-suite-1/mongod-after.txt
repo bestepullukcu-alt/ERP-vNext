@@ -1,0 +1,1 @@
+ 1181 Mon Nov 30 09:37:11 2026     /opt/homebrew/opt/mongodb-community@7.0/bin/mongod --config /opt/homebrew/etc/mongod.conf

@@ -88,7 +88,9 @@ public sealed class AuditTrailStandardTests(ITestOutputHelper output)
         ["Diten.PpmService"] = new(Debt: 26, Exceptions: 0, Indirect: 25),
         // measured 2026-11-10 — MOD-0140 DL-3 (BL-501, pack §21): the eight supplier write commands audited through
         // procurement-merkezi-iletim; Create/Update/Delete/BulkDelete Supplier left the debt (35 → 31). SubmitOnboardingCase stays (DL-4).
-        ["Diten.ProcurementService"] = new(Debt: 27, Exceptions: 0),
+        // MOD-0143 DL-6 (2026-12-03; pack §21, Y-2 + R-5 / Q-3): RunThreeWayMatchCommand audited through procurement-merkezi-iletim,
+        // in the match transaction — left the debt (27 → 26).
+        ["Diten.ProcurementService"] = new(Debt: 24, Exceptions: 0),
         ["Diten.SafetyStockService"] = new(Debt: 0, Exceptions: 0),
         // measured 2026-10-21 — WP-A1 (MVP-6, E-2 / BL-501): all 17 write commands audited through supplychain-merkezi-iletim
         // (shared forwarder, written in the command's own transaction), no debt, no exception. CT decision: CT-DECISIONS.md.
@@ -112,6 +114,9 @@ public sealed class AuditTrailStandardTests(ITestOutputHelper output)
         ("Diten.AuthService", "auth-tedarikci-erisim-gecmisi", "c", "ISupplierAccessAuditWriter.WriteAttemptOnceAsync"),
         ("Diten.MdmService", "mdm-merkezi-iletim", "b", "IAuditableCommand+IAuditMetadataProvider"),
         ("Diten.MdmService", "mdm-kisaltma-gecmisi", "c", "IProductAbbreviationHistoryRepository.AppendIfAbsentAsync"),
+        // MOD-0220 §22.3.1 C (MDM-0220-DL1; approval-path decision Karar 3, 2026-11-19): the legacy approval backfill's receipt,
+        // written in the SAME Mongo transaction as the row, insert only.
+        ("Diten.MdmService", "mdm-sirket-onay-aktarim-makbuzu", "c", "ILegalEntityApprovalStatusBackfillStore.TransferAsync"),
         // CT kararı 2026-10-07 (WP-MDM-SETTLE-CAP-01): niyet durum değişikliğiyle aynı yazımda / işlemde, Platform'a iletilir.
         ("Diten.MdmService", "mdm-guvenilir-kaynak-niyeti", "b",
             "IProductLegalEntityScopePolicyRepository.CreateAsync"

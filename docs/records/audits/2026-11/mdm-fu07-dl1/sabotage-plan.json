@@ -1,0 +1,185 @@
+{
+ "wp": "MDM-FU07-DL1",
+ "sabotages": [
+  {
+   "key": "S1",
+   "note": "The (TenantId, Gtin) unique index covers Active rows only, so a Retired row no longer holds its GTIN in the index.",
+   "edits": [
+    {
+     "path": "services/Diten.MdmService/src/Diten.MdmService.Persistence/Repositories/ProductIdentifierRepository.cs",
+     "anchor": "    private static readonly ProductIdentifierStatus[] GtinIndexStatuses =\n        [ProductIdentifierStatus.Active, ProductIdentifierStatus.Retired];",
+     "old": "[ProductIdentifierStatus.Active, ProductIdentifierStatus.Retired]",
+     "new": "[ProductIdentifierStatus.Active]"
+    }
+   ]
+  },
+  {
+   "key": "S2",
+   "note": "The ledger's GTIN read (holder of a GTIN) loses its TenantId condition and sees every tenant's rows.",
+   "edits": [
+    {
+     "path": "services/Diten.MdmService/src/Diten.MdmService.Persistence/Repositories/ProductIdentifierRepository.cs",
+     "anchor": "    internal Task<ProductIdentifier?> HolderAsync(IClientSessionHandle? session, string gtin14, CancellationToken cancellationToken) =>\n        Find(session, F.Eq(x => x.TenantId, _tenantId) & F.Eq(x => x.IsDeleted, false) & F.Eq(x => x.Gtin, gtin14))",
+     "old": "F.Eq(x => x.TenantId, _tenantId) & F.Eq(x => x.IsDeleted, false) & F.Eq(x => x.Gtin, gtin14)",
+     "new": "F.Eq(x => x.IsDeleted, false) & F.Eq(x => x.Gtin, gtin14)"
+    }
+   ]
+  },
+  {
+   "key": "S3",
+   "note": "The assignment handler's legal-entity scope check of the Finished Good / LSKU target is removed.",
+   "edits": [
+    {
+     "path": "services/Diten.MdmService/src/Diten.MdmService.Application/Features/ProductItemSkuMaster/ProductIdentifiers/Handlers/CommandHandlers/AssignProductIdentifierHandler.cs",
+     "anchor": "        // K-14: a Finished Good / LSKU outside the caller's legal-entity scope is not found.\n        if (!await targets.InScopeAsync(scope, target, cancellationToken))\n            return Fail(ProductIdentifierCodes.TargetNotFound, 404);",
+     "old": "        if (!await targets.InScopeAsync(scope, target, cancellationToken))\n            return Fail(ProductIdentifierCodes.TargetNotFound, 404);",
+     "new": "        // sabotage S3: the scope check of the target is removed"
+    }
+   ]
+  },
+  {
+   "key": "S4",
+   "note": "An 8 / 12 / 13-digit GTIN is no longer left-padded to GTIN-14 (it then fails the 14-digit check).",
+   "edits": [
+    {
+     "path": "services/Diten.MdmService/src/Diten.MdmService.Domain/ValueObjects/Gs1Rules.cs",
+     "anchor": "        if (input is null || input.Length is not (8 or 12 or 13 or 14) || !input.All(char.IsAsciiDigit)) return null;\n        var gtin = input.PadLeft(GtinLength, '0');",
+     "old": "var gtin = input.PadLeft(GtinLength, '0');",
+     "new": "var gtin = input;"
+    }
+   ]
+  },
+  {
+   "key": "S5",
+   "note": "The Finished Good door's ledger check is removed: no ledger holder is looked up (pre-check and in-transaction) and a refused ledger insert is no longer answered FG_GTIN_CONFLICT.",
+   "edits": [
+    {
+     "path": "services/Diten.MdmService/src/Diten.MdmService.Persistence/Repositories/ProductStockBehaviourRepository.cs",
+     "anchor": "    private async Task<ProductIdentifier?> LedgerHolderAsync(IClientSessionHandle? session, string gtin, Guid finishedGoodId,\n        CancellationToken cancellationToken)\n    {\n        var holder = await _ledger.HolderAsync(session, gtin, cancellationToken);",
+     "old": "var holder = await _ledger.HolderAsync(session, gtin, cancellationToken);",
+     "new": "ProductIdentifier? holder = null;"
+    },
+    {
+     "path": "services/Diten.MdmService/src/Diten.MdmService.Persistence/Repositories/ProductStockBehaviourRepository.cs",
+     "anchor": "                if (!await _ledger.TryInsertAsync(session, row, cancellationToken))\n                    return (false, StockBehaviourWriteResult.Fail(StockBehaviourStoreCodes.GtinConflict));",
+     "old": "                if (!await _ledger.TryInsertAsync(session, row, cancellationToken))\n                    return (false, StockBehaviourWriteResult.Fail(StockBehaviourStoreCodes.GtinConflict));",
+     "new": "                await _ledger.TryInsertAsync(session, row, cancellationToken);"
+    }
+   ]
+  },
+  {
+   "key": "S6",
+   "note": "A ledger row whose target is a retired Finished Good counts as free at the Finished Good door: it is withdrawn in the same transaction and the assignment goes on.",
+   "edits": [
+    {
+     "path": "services/Diten.MdmService/src/Diten.MdmService.Persistence/Repositories/ProductStockBehaviourRepository.cs",
+     "anchor": "    private async Task<ProductIdentifier?> LedgerHolderAsync(IClientSessionHandle? session, string gtin, Guid finishedGoodId,\n        CancellationToken cancellationToken)\n    {\n        var holder = await _ledger.HolderAsync(session, gtin, cancellationToken);",
+     "old": "var holder = await _ledger.HolderAsync(session, gtin, cancellationToken);",
+     "new": "var holder = await _ledger.HolderAsync(session, gtin, cancellationToken);\n        if (holder is { TargetKind: ProductIdentifierTargetKind.FinishedGood }\n            && (await _finishedGoods.Find(Target<FinishedGood>(holder.TargetId)).FirstOrDefaultAsync(cancellationToken))?.LifecycleStatus\n            == ProductIdentityLifecycleStatus.Retired)\n        {\n            if (session is not null)\n                await _ledger.WithdrawInAsync(session, holder, \"TARGET_RETIRED\", Guid.Empty, DateTimeOffset.UtcNow, cancellationToken);\n            return null;\n        }"
+    }
+   ]
+  },
+  {
+   "key": "S7",
+   "note": "The Finished Good door's ledger insert is written outside the transaction (two separate writes).",
+   "edits": [
+    {
+     "path": "services/Diten.MdmService/src/Diten.MdmService.Persistence/Repositories/ProductStockBehaviourRepository.cs",
+     "anchor": "                if (!await _ledger.TryInsertAsync(session, row, cancellationToken))\n                    return (false, StockBehaviourWriteResult.Fail(StockBehaviourStoreCodes.GtinConflict));",
+     "old": "_ledger.TryInsertAsync(session, row, cancellationToken)",
+     "new": "_ledger.TryInsertAsync(null, row, cancellationToken)"
+    }
+   ]
+  },
+  {
+   "key": "S8",
+   "note": "With only retired holders the migration takes the first one found instead of the one retired most recently.",
+   "edits": [
+    {
+     "path": "services/Diten.MdmService/src/Diten.MdmService.Application/Features/ProductItemSkuMaster/ProductIdentifiers/Handlers/CommandHandlers/MigrateFinishedGoodGtinsHandler.cs",
+     "anchor": "            // K-11: the Finished Good retired most recently — its retirement is its last write.\n            chosen = retired.OrderByDescending(RetiredAt).ThenBy(finishedGood => finishedGood.Id).FirstOrDefault();",
+     "old": "retired.OrderByDescending(RetiredAt).ThenBy(finishedGood => finishedGood.Id).FirstOrDefault()",
+     "new": "retired.FirstOrDefault()"
+    }
+   ]
+  },
+  {
+   "key": "S9",
+   "note": "The LSKU SkuRef's v1.0 gtin is filled from the ledger's first identifier.",
+   "edits": [
+    {
+     "path": "services/Diten.MdmService/src/Diten.MdmService.Application/Features/ProductMaster/ProductMasterContract.cs",
+     "anchor": "        if (shown.Count == 0) return skuRef;",
+     "old": "        if (shown.Count == 0) return skuRef;",
+     "new": "        if (shown.Count == 0) return skuRef;\n        if ((string?)skuRef[\"skuLevel\"] == LevelLsku) skuRef[\"gtin\"] = shown[0].Gtin;"
+    }
+   ]
+  },
+  {
+   "key": "S10",
+   "note": "The Finished Good draft cancel withdraws only the sales-box row, not the case and pallet rows.",
+   "edits": [
+    {
+     "path": "services/Diten.MdmService/src/Diten.MdmService.Persistence/Repositories/FinishedGoodRepository.cs",
+     "anchor": "                var rows = await _ledger.ActiveRowsOfTargetAsync(session, ProductIdentifierTargetKind.FinishedGood, id,\n                    cancellationToken);\n                foreach (var row in rows)",
+     "old": "foreach (var row in rows)",
+     "new": "foreach (var row in rows.Where(r => r.PackagingLevel == ProductIdentifierPackagingLevel.SalesBox))"
+    }
+   ]
+  },
+  {
+   "key": "S11",
+   "note": "The Own prefix rule counts retired prefixes too.",
+   "edits": [
+    {
+     "path": "services/Diten.MdmService/src/Diten.MdmService.Application/Features/ProductItemSkuMaster/ProductIdentifiers/Handlers/CommandHandlers/AssignProductIdentifierHandler.cs",
+     "anchor": "            var active = known.Where(prefix => prefix.Status == Gs1CompanyPrefixStatus.Active).ToList();",
+     "old": "known.Where(prefix => prefix.Status == Gs1CompanyPrefixStatus.Active).ToList()",
+     "new": "known.ToList()"
+    }
+   ]
+  },
+  {
+   "key": "S12",
+   "note": "The ledger always reports itself ready: its writes no longer wait for the (TenantId, Gtin) index.",
+   "edits": [
+    {
+     "path": "services/Diten.MdmService/src/Diten.MdmService.Persistence/Repositories/ProductIdentifierRepository.cs",
+     "anchor": "    public bool Ready => _ready;",
+     "old": "public bool Ready => _ready;",
+     "new": "public bool Ready => true;"
+    }
+   ]
+  },
+  {
+   "key": "S13",
+   "note": "The migration runner writes the ledger row itself, without MediatR (no command, no audit record).",
+   "edits": [
+    {
+     "path": "services/Diten.MdmService/src/Diten.MdmService.Api/Services/ProductIdentifiers/ProductIdentifierMigrationRunner.cs",
+     "anchor": "                        var answer = await sender.Send(new MigrateFinishedGoodGtinsCommand(tenantId, gtin), cancellationToken);",
+     "old": "var answer = await sender.Send(new MigrateFinishedGoodGtinsCommand(tenantId, gtin), cancellationToken);",
+     "new": "var holder = (await store.GetFinishedGoodHoldersAsync(gtin, cancellationToken))[0];\n                        await store.InsertAsync(new ProductIdentifier\n                        {\n                            Gtin = gtin, PackagingLevel = ProductIdentifierPackagingLevel.SalesBox,\n                            TargetKind = ProductIdentifierTargetKind.FinishedGood, TargetId = holder.Id,\n                            TargetCode = holder.CanonicalCode, Origin = ProductIdentifierOrigin.External,\n                            Status = holder.LifecycleStatus == Diten.MdmService.Domain.Enums.ProductIdentityLifecycleStatus.Retired\n                                ? ProductIdentifierStatus.Retired : ProductIdentifierStatus.Active,\n                            AssignedAt = DateTimeOffset.UtcNow\n                        }, cancellationToken);\n                        var answer = Diten.Shared.Core.Response<ProductIdentifierMigrationResult>.Success(\n                            new(null, holder.Id, null, []), 200);"
+    }
+   ]
+  },
+  {
+   "key": "S14",
+   "note": "The LSKU draft cancel's withdrawal leaves the store's transaction and is written by the handler, as a separate write, before the store call.",
+   "edits": [
+    {
+     "path": "services/Diten.MdmService/src/Diten.MdmService.Persistence/Repositories/LskuRepository.cs",
+     "anchor": "            var rows = await _ledger.ActiveRowsOfTargetAsync(session, ProductIdentifierTargetKind.Lsku, id, cancellationToken);\n            foreach (var row in rows)\n                await _ledger.WithdrawInAsync(session, row, ProductIdentifierCodes.WithdrawnLskuDraftCancelled,\n                    auditIntent.IntentId, timestamp, cancellationToken);",
+     "old": "            var rows = await _ledger.ActiveRowsOfTargetAsync(session, ProductIdentifierTargetKind.Lsku, id, cancellationToken);\n            foreach (var row in rows)\n                await _ledger.WithdrawInAsync(session, row, ProductIdentifierCodes.WithdrawnLskuDraftCancelled,\n                    auditIntent.IntentId, timestamp, cancellationToken);",
+     "new": "            // sabotage S14: the withdrawal is the handler's, outside this transaction"
+    },
+    {
+     "path": "services/Diten.MdmService/src/Diten.MdmService.Application/Features/ProductItemSkuMaster/Lifecycle/Handlers/CommandHandlers/CancelLskuDraftHandler.cs",
+     "anchor": "        var cancelled = await lskus.CancelDraftAsync(lsku.Id, expectedVersion, audit, cancellationToken);",
+     "old": "var cancelled = await lskus.CancelDraftAsync(lsku.Id, expectedVersion, audit, cancellationToken);",
+     "new": "if (identifiers is not null)\n            foreach (var row in (await identifiers.GetOfTargetAsync(\n                             Diten.MdmService.Domain.Entities.ProductIdentifierTargetKind.Lsku, lsku.Id, cancellationToken))\n                         .Where(r => r.Status == Diten.MdmService.Domain.Entities.ProductIdentifierStatus.Active))\n                await identifiers.WithdrawAsync(row.Id, row.Version, \"LSKU_DRAFT_CANCELLED\",\n                    new Diten.MdmService.Domain.Entities.ProductIdentifierCommandMark(command.OperationId, \"s14\", row.Version + 1),\n                    DateTimeOffset.UtcNow, cancellationToken);\n        var cancelled = await lskus.CancelDraftAsync(lsku.Id, expectedVersion, audit, cancellationToken);"
+    }
+   ]
+  }
+ ]
+}

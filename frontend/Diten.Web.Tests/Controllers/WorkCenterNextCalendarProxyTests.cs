@@ -20,14 +20,34 @@ namespace Diten.Web.Tests.Controllers;
 /// alike. The page turns <c>WORK_CALENDAR_RANGE_INVALID</c> into a sentence in seven languages; a proxy that
 /// re-shaped the body would leave it reading "an error occurred".
 /// </summary>
-public sealed class WorkCenterNextCalendarProxyTests : IClassFixture<WebApplicationFactory<Program>>
+public sealed class WorkCenterNextCalendarProxyTests : IClassFixture<WorkCenterNextCalendarProxyTests.SharedHost>
 {
     private const string Gateway = "http://gateway.test";
     private static readonly Guid TenantId = Guid.Parse("77777777-7777-7777-7777-777777777777");
 
-    private readonly WebApplicationFactory<Program> _factory;
+    private readonly SharedHost _host;
 
-    public WorkCenterNextCalendarProxyTests(WebApplicationFactory<Program> factory) => _factory = factory;
+    public WorkCenterNextCalendarProxyTests(SharedHost host) => _host = host;
+
+    /// <summary>
+    /// One Development host for every case of the class, disposed by xUnit when the class ends. Deriving a new host per client
+    /// (<c>WithWebHostBuilder</c> on every call) kept each host and its <c>reloadOnChange</c> file watchers alive until the
+    /// class ended; on Linux CI that exhausted the inotify instance limit (128) and failed unrelated Web tests.
+    /// </summary>
+    public sealed class SharedHost : IDisposable
+    {
+        private readonly WebApplicationFactory<Program> _base = new();
+
+        public SharedHost() => Factory = _base.WithWebHostBuilder(builder => builder.UseEnvironment("Development"));
+
+        public WebApplicationFactory<Program> Factory { get; }
+
+        public void Dispose()
+        {
+            Factory.Dispose();
+            _base.Dispose();
+        }
+    }
 
     [Fact]
     public async Task A_feed_is_forwarded_to_the_gateway_route_and_returned_verbatim()
@@ -84,9 +104,7 @@ public sealed class WorkCenterNextCalendarProxyTests : IClassFixture<WebApplicat
     [Fact]
     public async Task The_route_is_served_by_the_web_tier()
     {
-        using var client = _factory
-            .WithWebHostBuilder(builder => builder.UseEnvironment("Development"))
-            .CreateClient(new WebApplicationFactoryClientOptions { AllowAutoRedirect = false });
+        using var client = _host.Factory.CreateClient(new WebApplicationFactoryClientOptions { AllowAutoRedirect = false });
 
         var response = await client.GetAsync("/WorkCenterNext/api/calendar?from=2026-10-05&to=2026-10-11");
 

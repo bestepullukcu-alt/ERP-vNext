@@ -356,6 +356,10 @@ internal static class OwnedMongoDirectories
         {
             try
             {
+                // Linux does not refuse deleting a file another process holds open, so a held mongod lock is
+                // checked explicitly: the directory of a running mongod is never deleted on any platform.
+                if (Directory.Exists(directory) && IsLockHeld(directory))
+                    throw new IOException($"A mongod lock file in {directory} is still held.");
                 if (Directory.Exists(directory)) Directory.Delete(directory, recursive: true);
                 return;
             }

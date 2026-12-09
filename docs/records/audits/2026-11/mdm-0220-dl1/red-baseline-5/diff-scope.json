@@ -1,0 +1,107 @@
+{
+ "head": "7692484ef0266442d614920d99ba28472c10990f",
+ "taban_argümanı": "e90f90107d3fdc7e5ec4cd2c7cfdc788154f1ce4",
+ "taban": "e90f90107d3fdc7e5ec4cd2c7cfdc788154f1ce4",
+ "taban_kuralı": "--base = talimatın <BASE>'i (= <EXPECTED_HEAD>^2, bu betiği taşıyan kule commit'i); HEAD'in atası, HEAD'den farklı; taban..HEAD'de tam bir birleştirme, ebeveynleri (WORKER_START, taban)",
+ "taban_ata": true,
+ "birleştirmeler": {
+  "ec89ec0c88bf781471e41e9622dec17b65f97f2e": [
+   "e90f90107d3fdc7e5ec4cd2c7cfdc788154f1ce4",
+   "6bf6e1d3840ec010f4d3f62cbd736db5e78869e7"
+  ],
+  "6bf6e1d3840ec010f4d3f62cbd736db5e78869e7": [
+   "7eb4c8354d3c5f150a9dfa185ea5a810cb330041",
+   "4f7a930ae603dfb8e9bc269a0619d0733c9ac10d"
+  ]
+ },
+ "başlangıç_birleştirmesi": {
+  "işçi_başlangıcı": "44bcf9038949952146087f5bacf753bdf49b7e10",
+  "geçti": false
+ },
+ "commitler": [],
+ "değişen_yollar": {},
+ "izinli": {
+  "yeni_dosyalar_A": [
+   "services/Diten.MdmService/src/Diten.MdmService.Application/Features/LegalEntity/Commands/BackfillLegacyLegalEntityApprovalStatusCommand.cs",
+   "services/Diten.MdmService/src/Diten.MdmService.Application/Features/LegalEntity/Handlers/CommandHandlers/BackfillLegacyLegalEntityApprovalStatusHandler.cs",
+   "services/Diten.MdmService/src/Diten.MdmService.Domain/Repositories/ILegalEntityApprovalStatusBackfillStore.cs",
+   "services/Diten.MdmService/src/Diten.MdmService.Persistence/Repositories/LegalEntityApprovalStatusBackfillStore.cs",
+   "services/Diten.MdmService/src/Diten.MdmService.Api/Services/LegalEntities/LegalEntityApprovalStatusBackfillRunner.cs",
+   "services/Diten.MdmService/src/Diten.MdmService.Api/Services/LegalEntities/LegalEntityApprovalBackfillGate.cs",
+   "services/Diten.MdmService/src/Diten.MdmService.Api/Services/LegalEntities/LegalEntityApprovalBackfillGateFilter.cs",
+   "scripts/data-load/mdm_legal_entity_approval_backfill_count.py",
+   "scripts/tests/test_mdm_legal_entity_approval_backfill_count.py"
+  ],
+  "değişen_dosyalar_M": [
+   "services/Diten.MdmService/src/Diten.MdmService.Application/Features/LegalEntity/LegalEntityModels.cs",
+   "services/Diten.MdmService/src/Diten.MdmService.Persistence/DependencyInjection.cs",
+   "services/Diten.MdmService/src/Diten.MdmService.Api/Controllers/LegalEntitiesController.cs",
+   "services/Diten.MdmService/src/Diten.MdmService.Api/Program.cs",
+   "tests/architecture/audit-ledger/Diten.MdmService.md",
+   "tests/architecture/TenantArchitecture.ArchitectureTests/AuditTrailStandardTests.cs"
+  ],
+  "önekler": [
+   "services/Diten.MdmService/tests/",
+   "docs/records/audits/2026-11/mdm-0220-dl1/"
+  ],
+  "tests_altında": "yalnız A"
+ },
+ "izinli_dışı": [],
+ "yanlış_tür": [],
+ "eksik_izinli_dosya": [
+  "services/Diten.MdmService/src/Diten.MdmService.Application/Features/LegalEntity/Commands/BackfillLegacyLegalEntityApprovalStatusCommand.cs",
+  "services/Diten.MdmService/src/Diten.MdmService.Application/Features/LegalEntity/Handlers/CommandHandlers/BackfillLegacyLegalEntityApprovalStatusHandler.cs",
+  "services/Diten.MdmService/src/Diten.MdmService.Domain/Repositories/ILegalEntityApprovalStatusBackfillStore.cs",
+  "services/Diten.MdmService/src/Diten.MdmService.Persistence/Repositories/LegalEntityApprovalStatusBackfillStore.cs",
+  "services/Diten.MdmService/src/Diten.MdmService.Api/Services/LegalEntities/LegalEntityApprovalStatusBackfillRunner.cs",
+  "services/Diten.MdmService/src/Diten.MdmService.Api/Services/LegalEntities/LegalEntityApprovalBackfillGate.cs",
+  "services/Diten.MdmService/src/Diten.MdmService.Api/Services/LegalEntities/LegalEntityApprovalBackfillGateFilter.cs",
+  "scripts/data-load/mdm_legal_entity_approval_backfill_count.py",
+  "scripts/tests/test_mdm_legal_entity_approval_backfill_count.py",
+  "services/Diten.MdmService/src/Diten.MdmService.Application/Features/LegalEntity/LegalEntityModels.cs",
+  "services/Diten.MdmService/src/Diten.MdmService.Persistence/DependencyInjection.cs",
+  "services/Diten.MdmService/src/Diten.MdmService.Api/Controllers/LegalEntitiesController.cs",
+  "services/Diten.MdmService/src/Diten.MdmService.Api/Program.cs",
+  "tests/architecture/audit-ledger/Diten.MdmService.md",
+  "tests/architecture/TenantArchitecture.ArchitectureTests/AuditTrailStandardTests.cs"
+ ],
+ "korunan_değişen": [],
+ "korunan": [
+  "services/Diten.MdmService/src/Diten.MdmService.Domain/Entities/LegalEntity.cs",
+  "services/Diten.MdmService/src/Diten.MdmService.Persistence/Configurations/MdmDocumentClassMaps.cs",
+  "services/Diten.MdmService/src/Diten.MdmService.Persistence/Configurations/LegalEntityOperationalStatusMigration.cs",
+  "services/Diten.MdmService/src/Diten.MdmService.Application/Features/ProductLegalEntityScopes/ProductLegalEntityScopeActivationDebt.cs",
+  "services/Diten.MdmService/tests/Diten.MdmService.Api.Tests/Bl598IndexReadinessTests.cs",
+  "services/Diten.MdmService/tests/Diten.MdmService.Api.Tests/MdmHttpHost.cs",
+  "services/Diten.MdmService/src/Diten.MdmService.Api/Controllers/CustomBaseController.cs",
+  "services/Diten.MdmService/src/Diten.MdmService.Api/Controllers/LegalEntityLookupsController.cs",
+  "services/Diten.MdmService/src/Diten.MdmService.Persistence/Repositories/LegalEntityRepository.cs",
+  "services/Diten.MdmService/src/Diten.MdmService.Persistence/Repositories/RepositoryBase.cs"
+ ],
+ "recovery_runner_adlı": [],
+ "tests_altında_cs_dışı": [],
+ "önceki_kayıtlar": {
+  "yollar": [
+   "docs/records/audits/2026-11/mdm-0220-dl1/accept-run-1",
+   "docs/records/audits/2026-11/mdm-0220-dl1/full-suite-1"
+  ],
+  "WORKER_START_ile_aynı": false
+ },
+ "dosya_denetimleri": {},
+ "paket_sha256": {
+  "beklenen": "d46afd73da7c2fde320abdfb95d86d59130f0a15f6cca72efd514111eacc7c8c",
+  "tabanda_ve_headde": false
+ },
+ "sahip_kararları_tabanda": {},
+ "tutuş_kaldırma_kaydı": {
+  "kural": "yalnız docs/records/decisions/2026-12/mdm-0220-s22-hold-lift-owner-decision-03.md tabanda, `status: approved` satırı ve d46afd73'ün tam sha256'sıyla",
+  "bulunan": [],
+  "geçti": false
+ },
+ "betik_blob": {
+  "taban": null,
+  "head": null,
+  "aynı": false
+ },
+ "geçti": false
+}

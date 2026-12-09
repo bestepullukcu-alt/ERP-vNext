@@ -26,6 +26,7 @@ namespace Diten.ProcurementService.Api.Controllers;
 public sealed class PurchaseOrdersController : CustomBaseController
 {
     private const string IdempotencyKeyHeader = "Idempotency-Key";
+    private const string IfMatchHeader = "If-Match";
 
     private readonly IMediator _mediator;
 
@@ -117,6 +118,28 @@ public sealed class PurchaseOrdersController : CustomBaseController
     public async Task<IActionResult> Approve(string poId, CancellationToken cancellationToken)
     {
         var response = await _mediator.Send(new ApprovePurchaseOrderCommand(poId, ReadHeader(IdempotencyKeyHeader)), cancellationToken);
+        return CreateActionResultInstance(response);
+    }
+
+    /// <summary>
+    /// updatePurchaseOrder — contract 1.3.0 PATCH /purchase-orders/{poId} (MOD-0141 DL-6): Draft only, full replacement of
+    /// lines, currency, sourceSystem, externalRef; supplierId / requisitionId cannot change; <c>If-Match</c> required (raw to
+    /// the handler, which answers 403 → 404 → 409 → 422).
+    /// </summary>
+    [HttpPatch("{poId}")]
+    [HasPermission("procurement.purchase-orders.update")]
+    public async Task<IActionResult> Update(string poId, [FromBody] PurchaseOrderUpdateRequest body, CancellationToken cancellationToken)
+    {
+        var command = new UpdatePurchaseOrderCommand(
+            poId,
+            ReadHeader(IfMatchHeader),
+            body.SupplierId,
+            body.RequisitionId,
+            body.Currency,
+            body.Lines,
+            body.SourceSystem,
+            body.ExternalRef);
+        var response = await _mediator.Send(command, cancellationToken);
         return CreateActionResultInstance(response);
     }
 

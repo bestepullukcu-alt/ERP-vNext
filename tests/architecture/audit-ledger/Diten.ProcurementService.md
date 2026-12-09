@@ -19,6 +19,14 @@ Bu dosyada yalnız **bildirim** durur; bir komutun denetlenip denetlenmediği bu
 
 > **GRN komutları** — `RecordGrnCommand`, `ReverseGrnCommand`, `DeleteGrnCommand`, `BulkDeleteGrnCommand` ve yeni `ResolveGrnCompensationCommand`, `RetryGrnPostingCommand` aynı izle işaretlidir (`GrnCentralAudit`: kategori `MasterData`, kaynak modül `procurement-grn`, nesne `GoodsReceipt`). Olay, komutun SON durum yazımıyla aynı Mongo işleminde yazılır (`GrnRepository` → `CentralAuditTransaction.EnlistAsync`); başarısız yanıtla biten ya da yazmayan komut (ör. `Completed` tekrar, N = 0 toplu silme) satır bırakmaz. Dört GRN satırı "Bilinen borç"tan çıkarıldı (paket C-4).
 
+Ölçüm notları (2026-12-03, MOD-0143 DL-6):
+
+> **Fatura eşleştirme** — `RunThreeWayMatchCommand` aynı izle işaretlidir (`InvoiceMatchCentralAudit`: kategori `MasterData`, kaynak modül `procurement-invoice-match`, olay `LifecycleTransition` · `Invoice`; paket §21, sahip kararları Y-2, R-5 / Q-3). Olay; faturanın önceki `Open` istisnalarının `superseded` kapanışı, yeni istisna ve fatura yazımıyla (D-04 `ClearedForPayment` dahil) aynı Mongo işleminde yazılır (`InvoiceMatchRepository.SaveMatchAsync` → `CentralAuditTransaction.EnlistAsync`); ret (403 / 404 / 409) ve aynı `Idempotency-Key` ile tekrar satır bırakmaz. Satır "Bilinen borç"tan çıkarıldı (27 → 26). Bayat istisnaları bir kez kapatan bakım işi (`StaleMatchExceptionCloser`, Q-2) komut değildir; merkezi günlüğe yazmaz (sahip kararı J-3 — iz iş raporu + dilim kabul kaydı + `ResolvedBy` bakım işareti). `CaptureInvoiceCommand` ve `ResolveMatchExceptionCommand` MOD-0143 DL-7'ye kadar borçta kalır.
+
+Ölçüm notları (2026-12-08, MOD-0141 DL-6 + DL-7):
+
+> **Talep ve sipariş komutları** — yeni `UpdateRequisitionCommand`, `ApproveRequisitionCommand`, `RejectRequisitionCommand`, `UpdatePurchaseOrderCommand` ve davranışı değişen `SubmitRequisitionCommand`, `ApprovePurchaseOrderCommand` (sahip kararı R-5) aynı izle işaretlidir (`RequisitionCentralAudit` / `PurchaseOrderCentralAudit`: kategori `MasterData`, kaynak modül `procurement-requisition-po`, nesne `Requisition` / `PurchaseOrder`; olay `Update` ya da `LifecycleTransition` — paket §21). Olay, iş verisinin sürüm koşullu yazımıyla aynı Mongo işleminde yazılır (`RequisitionRepository.UpdateAsync` / `PurchaseOrderRepository.UpdateAsync` → `CentralAuditTransaction.EnlistAsync`); ret (403 / 404 / 409 / 422), yarışı kaybeden yazım ve aynı `Idempotency-Key` ile tekrar satır bırakmaz. `SubmitRequisitionCommand` ve `ApprovePurchaseOrderCommand` "Bilinen borç"tan çıkarıldı (26 → 24); kalan altı talep / sipariş komutu (`Create`, `Delete`, `BulkDelete` × 2) borçta kalır.
+
 ## İstisnalar
 
 | komut | sınıf | gerekçe |
@@ -34,7 +42,6 @@ Bu dosyada yalnız **bildirim** durur; bir komutun denetlenip denetlenmediği bu
 Bu liste **yalnız küçülür**. Satır eklemek yasaktır; denetlenen ya da silinen komutun satırı çıkarılır (test bunu zorlar).
 
 - ActivateContractCommand
-- ApprovePurchaseOrderCommand
 - AwardRfxEventCommand
 - BulkDeleteContractCommand
 - BulkDeleteInvoiceCommand
@@ -54,9 +61,7 @@ Bu liste **yalnız küçülür**. Satır eklemek yasaktır; denetlenen ya da sil
 - DeleteRfxEventCommand
 - PublishRfxEventCommand
 - ResolveMatchExceptionCommand
-- RunThreeWayMatchCommand
 - SubmitBidCommand
 - SubmitOnboardingCaseCommand
-- SubmitRequisitionCommand
 - TerminateContractCommand
 - UpdateContractCommand

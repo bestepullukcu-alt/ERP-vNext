@@ -1,0 +1,660 @@
+{
+ "ölçülen": 39,
+ "tamam": true,
+ "sabotajlar": [
+  {
+   "sabotaj": "S1a",
+   "çapa": "tam bir kez",
+   "değişiklikler": [
+    {
+     "dosya": "services/Diten.MdmService/src/Diten.MdmService.Application/Features/LegalEntity/Handlers/QueryHandlers/ValidateLegalEntityReferenceHandler.cs",
+     "çapa_türü": "blok",
+     "çapa_satırı": 20,
+     "çapa": "        if (entity is null || entity.OperationalStatus != LegalEntityOperationalStatus.Active)",
+     "değişiklik": {
+      "eski": "LegalEntityOperationalStatus.Active)",
+      "yeni": "LegalEntityOperationalStatus.Active || entity.ApprovalStatus != LegalEntityApprovalStatus.Approved)"
+     }
+    }
+   ]
+  },
+  {
+   "sabotaj": "S1b",
+   "çapa": "tam bir kez",
+   "değişiklikler": [
+    {
+     "dosya": "services/Diten.MdmService/src/Diten.MdmService.Application/Features/LegalEntity/Handlers/QueryHandlers/ValidateLegalEntityReferenceHandler.cs",
+     "çapa_türü": "blok",
+     "çapa_satırı": 20,
+     "çapa": "        if (entity is null || entity.OperationalStatus != LegalEntityOperationalStatus.Active)",
+     "değişiklik": {
+      "eski": "entity is null || entity.OperationalStatus != LegalEntityOperationalStatus.Active",
+      "yeni": "entity is null || (entity.OperationalStatus != LegalEntityOperationalStatus.Active && entity.ApprovalStatus != LegalEntityApprovalStatus.Approved)"
+     }
+    }
+   ]
+  },
+  {
+   "sabotaj": "S2",
+   "çapa": "tam bir kez",
+   "değişiklikler": [
+    {
+     "dosya": "services/Diten.MdmService/src/Diten.MdmService.Application/Features/LegalEntity/LegalEntityModels.cs",
+     "çapa_türü": "blok",
+     "çapa_satırı": 108,
+     "çapa": "    bool Referenceable,\n    string ApprovalStatus);",
+     "değişiklik": {
+      "eski": ",\n    string ApprovalStatus);",
+      "yeni": ");"
+     }
+    },
+    {
+     "dosya": "services/Diten.MdmService/src/Diten.MdmService.Application/Features/LegalEntity/LegalEntityModels.cs",
+     "çapa_türü": "blok",
+     "çapa_satırı": 250,
+     "çapa": "            e.IsReferenceable,\n            e.ApprovalStatus.ToString().ToUpperInvariant());",
+     "değişiklik": {
+      "eski": ",\n            e.ApprovalStatus.ToString().ToUpperInvariant());",
+      "yeni": ");"
+     }
+    }
+   ]
+  },
+  {
+   "sabotaj": "S3",
+   "çapa": "tam bir kez",
+   "değişiklikler": [
+    {
+     "dosya": "services/Diten.MdmService/src/Diten.MdmService.Application/Features/LegalEntity/LegalEntityModels.cs",
+     "çapa_türü": "blok",
+     "çapa_satırı": 108,
+     "çapa": "    bool Referenceable,\n    string ApprovalStatus);",
+     "değişiklik": {
+      "eski": "    string ApprovalStatus);",
+      "yeni": "    [property: System.Text.Json.Serialization.JsonPropertyName(\"approvalState\")] string ApprovalStatus);"
+     }
+    }
+   ]
+  },
+  {
+   "sabotaj": "S4",
+   "çapa": "tam bir kez",
+   "değişiklikler": [
+    {
+     "dosya": "services/Diten.MdmService/src/Diten.MdmService.Application/Features/LegalEntity/LegalEntityModels.cs",
+     "çapa_türü": "blok",
+     "çapa_satırı": 250,
+     "çapa": "            e.IsReferenceable,\n            e.ApprovalStatus.ToString().ToUpperInvariant());",
+     "değişiklik": {
+      "eski": "e.ApprovalStatus.ToString().ToUpperInvariant());",
+      "yeni": "e.ApprovalStatus.ToString());"
+     }
+    }
+   ]
+  },
+  {
+   "sabotaj": "S5",
+   "çapa": "tam bir kez",
+   "değişiklikler": [
+    {
+     "dosya": "services/Diten.MdmService/src/Diten.MdmService.Application/Features/LegalEntity/LegalEntityModels.cs",
+     "çapa_türü": "blok",
+     "çapa_satırı": 102,
+     "çapa": "public sealed record LegalEntityLookupDto(\n    Guid LegalEntityId,\n    string Code,",
+     "değişiklik": {
+      "eski": "    string Code,\n",
+      "yeni": "    string EntityCode,\n"
+     }
+    }
+   ]
+  },
+  {
+   "sabotaj": "S6",
+   "çapa": "tam bir kez",
+   "değişiklikler": [
+    {
+     "dosya": "services/Diten.MdmService/src/Diten.MdmService.Application/Features/LegalEntity/LegalEntityModels.cs",
+     "çapa_türü": "blok",
+     "çapa_satırı": 108,
+     "çapa": "    bool Referenceable,\n    string ApprovalStatus);",
+     "değişiklik": {
+      "eski": "bool Referenceable,",
+      "yeni": "string Referenceable,"
+     }
+    },
+    {
+     "dosya": "services/Diten.MdmService/src/Diten.MdmService.Application/Features/LegalEntity/LegalEntityModels.cs",
+     "çapa_türü": "blok",
+     "çapa_satırı": 250,
+     "çapa": "            e.IsReferenceable,\n            e.ApprovalStatus.ToString().ToUpperInvariant());",
+     "değişiklik": {
+      "eski": "e.IsReferenceable,",
+      "yeni": "e.IsReferenceable ? \"true\" : \"false\","
+     }
+    }
+   ]
+  },
+  {
+   "sabotaj": "T6a",
+   "çapa": "tam bir kez",
+   "değişiklikler": [
+    {
+     "dosya": "services/Diten.MdmService/src/Diten.MdmService.Persistence/Repositories/LegalEntityApprovalStatusBackfillStore.cs",
+     "çapa_türü": "satır",
+     "çapa_satırı": 55,
+     "çapa": "Builders<LegalEntity>.Filter.Exists(x => x.ApprovalStatus, false),",
+     "değişiklik": {
+      "eski": "Exists(x => x.ApprovalStatus, false)",
+      "yeni": "Eq(x => x.ApprovalStatus, LegalEntityApprovalStatus.Draft)"
+     }
+    }
+   ]
+  },
+  {
+   "sabotaj": "T6b",
+   "çapa": "tam bir kez",
+   "değişiklikler": [
+    {
+     "dosya": "services/Diten.MdmService/src/Diten.MdmService.Persistence/Repositories/LegalEntityApprovalStatusBackfillStore.cs",
+     "çapa_türü": "satır",
+     "çapa_satırı": 56,
+     "çapa": "Builders<LegalEntity>.Filter.Eq(x => x.ApprovalStatus, LegalEntityApprovalStatus.Draft)));",
+     "değişiklik": {
+      "eski": "Eq(x => x.ApprovalStatus, LegalEntityApprovalStatus.Draft)",
+      "yeni": "Exists(x => x.ApprovalStatus, false)"
+     }
+    }
+   ]
+  },
+  {
+   "sabotaj": "T6c",
+   "çapa": "tam bir kez",
+   "değişiklikler": [
+    {
+     "dosya": "services/Diten.MdmService/src/Diten.MdmService.Persistence/Repositories/LegalEntityApprovalStatusBackfillStore.cs",
+     "çapa_türü": "satır",
+     "çapa_satırı": 55,
+     "çapa": "Builders<LegalEntity>.Filter.Exists(x => x.ApprovalStatus, false),",
+     "değişiklik": {
+      "eski": "Exists(x => x.ApprovalStatus, false)",
+      "yeni": "Ne(x => x.ApprovalStatus, LegalEntityApprovalStatus.Approved)"
+     }
+    }
+   ]
+  },
+  {
+   "sabotaj": "T6d",
+   "çapa": "tam bir kez",
+   "değişiklikler": [
+    {
+     "dosya": "services/Diten.MdmService/src/Diten.MdmService.Persistence/Repositories/LegalEntityApprovalStatusBackfillStore.cs",
+     "çapa_türü": "satır",
+     "çapa_satırı": 53,
+     "çapa": "Builders<LegalEntity>.Filter.Eq(x => x.IsDeleted, false),",
+     "değişiklik": {
+      "eski": "Builders<LegalEntity>.Filter.Eq(x => x.IsDeleted, false),",
+      "yeni": "Builders<LegalEntity>.Filter.Empty,"
+     }
+    }
+   ]
+  },
+  {
+   "sabotaj": "T6e",
+   "çapa": "tam bir kez",
+   "değişiklikler": [
+    {
+     "dosya": "services/Diten.MdmService/src/Diten.MdmService.Persistence/Repositories/LegalEntityApprovalStatusBackfillStore.cs",
+     "çapa_türü": "satır",
+     "çapa_satırı": 78,
+     "çapa": "var writeFilter = Builders<LegalEntity>.Filter.And(Builders<LegalEntity>.Filter.Eq(x => x.TenantId, tenantId), Builders<LegalEntity>.Filter.Eq(x => x.Id, legalEntityId), EligibleFilter());",
+     "değişiklik": {
+      "eski": "Builders<LegalEntity>.Filter.Eq(x => x.TenantId, tenantId), ",
+      "yeni": ""
+     }
+    }
+   ]
+  },
+  {
+   "sabotaj": "T6f",
+   "çapa": "tam bir kez",
+   "değişiklikler": [
+    {
+     "dosya": "services/Diten.MdmService/src/Diten.MdmService.Persistence/Repositories/LegalEntityApprovalStatusBackfillStore.cs",
+     "çapa_türü": "satır",
+     "çapa_satırı": 53,
+     "çapa": "Builders<LegalEntity>.Filter.Eq(x => x.IsDeleted, false),",
+     "değişiklik": {
+      "eski": "Builders<LegalEntity>.Filter.Eq(x => x.IsDeleted, false),",
+      "yeni": "Builders<LegalEntity>.Filter.Eq(x => x.IsDeleted, false), Builders<LegalEntity>.Filter.In(x => x.OperationalStatus, new[] { LegalEntityOperationalStatus.Active, LegalEntityOperationalStatus.Suspended, LegalEntityOperationalStatus.Archived }),"
+     }
+    }
+   ]
+  },
+  {
+   "sabotaj": "T8a",
+   "çapa": "tam bir kez",
+   "değişiklikler": [
+    {
+     "dosya": "services/Diten.MdmService/src/Diten.MdmService.Application/Features/LegalEntity/Commands/BackfillLegacyLegalEntityApprovalStatusCommand.cs",
+     "çapa_türü": "satır",
+     "çapa_satırı": 17,
+     "çapa": "IAuditTenantProvider, IAuditSystemActor, IAuditFailureRepeatFilter",
+     "değişiklik": {
+      "eski": "IAuditSystemActor, ",
+      "yeni": ""
+     }
+    }
+   ]
+  },
+  {
+   "sabotaj": "T8b",
+   "çapa": "tam bir kez",
+   "değişiklikler": [
+    {
+     "dosya": "services/Diten.MdmService/src/Diten.MdmService.Application/Features/LegalEntity/Commands/BackfillLegacyLegalEntityApprovalStatusCommand.cs",
+     "çapa_türü": "satır",
+     "çapa_satırı": 32,
+     "çapa": "public bool ShouldAuditFailure(string? refusalCode) => !string.Equals(refusalCode, \"LEGAL_ENTITY_APPROVAL_BACKFILL_NOT_APPLICABLE\", StringComparison.Ordinal);",
+     "değişiklik": {
+      "eski": "!string.Equals(refusalCode, \"LEGAL_ENTITY_APPROVAL_BACKFILL_NOT_APPLICABLE\", StringComparison.Ordinal)",
+      "yeni": "true"
+     }
+    }
+   ]
+  },
+  {
+   "sabotaj": "T9a",
+   "çapa": "tam bir kez",
+   "değişiklikler": [
+    {
+     "dosya": "scripts/data-load/mdm_legal_entity_approval_backfill_count.py",
+     "çapa_türü": "satır",
+     "çapa_satırı": 193,
+     "çapa": "client = pymongo.MongoClient(uri, uuidRepresentation=\"standard\")",
+     "değişiklik": {
+      "eski": "client = pymongo.MongoClient(uri, uuidRepresentation=\"standard\")",
+      "yeni": "client = pymongo.MongoClient(uri, uuidRepresentation=\"standard\"); _ = None if True else client.none.none.update_one({}, {\"$set\": {\"x\": 1}})"
+     }
+    }
+   ]
+  },
+  {
+   "sabotaj": "T9b",
+   "çapa": "tam bir kez",
+   "değişiklikler": [
+    {
+     "dosya": "scripts/data-load/mdm_legal_entity_approval_backfill_count.py",
+     "çapa_türü": "satır",
+     "çapa_satırı": 179,
+     "çapa": "tenant = uuid.UUID(args.tenant) if args.tenant else None",
+     "değişiklik": {
+      "eski": "uuid.UUID(args.tenant)",
+      "yeni": "str(uuid.UUID(args.tenant))"
+     }
+    }
+   ]
+  },
+  {
+   "sabotaj": "T9c",
+   "çapa": "tam bir kez",
+   "değişiklikler": [
+    {
+     "dosya": "scripts/data-load/mdm_legal_entity_approval_backfill_count.py",
+     "çapa_türü": "satır",
+     "çapa_satırı": 193,
+     "çapa": "client = pymongo.MongoClient(uri, uuidRepresentation=\"standard\")",
+     "değişiklik": {
+      "eski": ", uuidRepresentation=\"standard\")",
+      "yeni": ")"
+     }
+    }
+   ]
+  },
+  {
+   "sabotaj": "T11a",
+   "çapa": "tam bir kez",
+   "değişiklikler": [
+    {
+     "dosya": "services/Diten.MdmService/src/Diten.MdmService.Api/Services/LegalEntities/LegalEntityApprovalStatusBackfillRunner.cs",
+     "çapa_türü": "satır",
+     "çapa_satırı": 56,
+     "çapa": "if (await store.MarkerExistsAsync(tenantId, cancellationToken))",
+     "değişiklik": {
+      "eski": "store.MarkerExistsAsync(tenantId, cancellationToken))",
+      "yeni": "store.MarkerExistsAsync(tenantId, cancellationToken) && tenantId == Guid.Empty)"
+     }
+    }
+   ]
+  },
+  {
+   "sabotaj": "T11b",
+   "çapa": "tam bir kez",
+   "değişiklikler": [
+    {
+     "dosya": "services/Diten.MdmService/src/Diten.MdmService.Persistence/Repositories/LegalEntityApprovalStatusBackfillStore.cs",
+     "çapa_türü": "satır",
+     "çapa_satırı": 80,
+     "çapa": "var receiptId = $\"{tenantId:D}:{legalEntityId:D}:{Guid.NewGuid():D}\";",
+     "değişiklik": {
+      "eski": ":{Guid.NewGuid():D}\";",
+      "yeni": "\";"
+     }
+    }
+   ]
+  },
+  {
+   "sabotaj": "T12",
+   "çapa": "tam bir kez",
+   "değişiklikler": [
+    {
+     "dosya": "services/Diten.MdmService/src/Diten.MdmService.Application/Features/LegalEntity/LegalEntityModels.cs",
+     "çapa_türü": "satır",
+     "çapa_satırı": 155,
+     "çapa": "entity.ApprovalStatus = LegalEntityApprovalStatus.Approved;",
+     "değişiklik": {
+      "eski": "LegalEntityApprovalStatus.Approved;",
+      "yeni": "ParseEnum(r.ApprovalStatus, LegalEntityApprovalStatus.Draft);"
+     }
+    }
+   ]
+  },
+  {
+   "sabotaj": "T13a",
+   "çapa": "tam bir kez",
+   "değişiklikler": [
+    {
+     "dosya": "services/Diten.MdmService/src/Diten.MdmService.Persistence/Repositories/LegalEntityApprovalStatusBackfillStore.cs",
+     "çapa_türü": "satır",
+     "çapa_satırı": 101,
+     "çapa": "await InsertReceiptAsync(session, receipt, cancellationToken);",
+     "değişiklik": {
+      "eski": "await InsertReceiptAsync(session, receipt, cancellationToken);",
+      "yeni": "await Task.CompletedTask;"
+     }
+    }
+   ]
+  },
+  {
+   "sabotaj": "T13b",
+   "çapa": "tam bir kez",
+   "değişiklikler": [
+    {
+     "dosya": "services/Diten.MdmService/src/Diten.MdmService.Persistence/Repositories/LegalEntityApprovalStatusBackfillStore.cs",
+     "çapa_türü": "satır",
+     "çapa_satırı": 101,
+     "çapa": "await InsertReceiptAsync(session, receipt, cancellationToken);",
+     "değişiklik": {
+      "eski": "await InsertReceiptAsync(session, receipt, cancellationToken);",
+      "yeni": "_ = InsertReceiptAsync(null, receipt, cancellationToken);"
+     }
+    }
+   ]
+  },
+  {
+   "sabotaj": "T7a",
+   "çapa": "tam bir kez",
+   "değişiklikler": [
+    {
+     "dosya": "services/Diten.MdmService/src/Diten.MdmService.Api/Controllers/LegalEntitiesController.cs",
+     "çapa_türü": "satır",
+     "çapa_satırı": 15,
+     "çapa": "[TypeFilter(typeof(LegalEntityApprovalBackfillGateFilter))]",
+     "değişiklik": {
+      "eski": "[TypeFilter(typeof(LegalEntityApprovalBackfillGateFilter))]",
+      "yeni": "// sabotaj T7a: kapı süzgeci özniteliği kaldırıldı"
+     }
+    }
+   ]
+  },
+  {
+   "sabotaj": "T7b",
+   "çapa": "tam bir kez",
+   "değişiklikler": [
+    {
+     "dosya": "services/Diten.MdmService/src/Diten.MdmService.Api/Services/LegalEntities/LegalEntityApprovalBackfillGateFilter.cs",
+     "çapa_türü": "satır",
+     "çapa_satırı": 27,
+     "çapa": "if (!_gate.IsOpen)",
+     "değişiklik": {
+      "eski": "!_gate.IsOpen",
+      "yeni": "!_gate.IsOpen && Microsoft.AspNetCore.Http.HttpMethods.IsGet(context.HttpContext.Request.Method)"
+     }
+    }
+   ]
+  },
+  {
+   "sabotaj": "T7c",
+   "çapa": "tam bir kez",
+   "değişiklikler": [
+    {
+     "dosya": "services/Diten.MdmService/src/Diten.MdmService.Api/Services/LegalEntities/LegalEntityApprovalBackfillGate.cs",
+     "çapa_türü": "satır",
+     "çapa_satırı": 121,
+     "çapa": "_logger.LogError(\"Legal entity approval backfill attempt {Attempt} failed ({ErrorType}); next attempt in {NextDelaySeconds} s; the Legal Entity endpoints answer 503 LEGAL_ENTITY_APPROVAL_BACKFILL_PENDING.\", attempt, exception.GetType().Name, RetryDelay(attempt).TotalSeconds);",
+     "değişiklik": {
+      "eski": "_logger.LogError(\"",
+      "yeni": "if (attempt == 1) Open(attempt); _logger.LogError(\""
+     }
+    }
+   ]
+  },
+  {
+   "sabotaj": "T7d",
+   "çapa": "tam bir kez",
+   "değişiklikler": [
+    {
+     "dosya": "services/Diten.MdmService/src/Diten.MdmService.Api/Services/LegalEntities/LegalEntityApprovalBackfillGate.cs",
+     "çapa_türü": "satır",
+     "çapa_satırı": 118,
+     "çapa": "catch (Exception exception) when (!stopping.IsCancellationRequested)",
+     "değişiklik": {
+      "eski": "when (!stopping.IsCancellationRequested)",
+      "yeni": "when (!stopping.IsCancellationRequested && attempt > 1)"
+     }
+    }
+   ]
+  },
+  {
+   "sabotaj": "T7e",
+   "çapa": "tam bir kez",
+   "değişiklikler": [
+    {
+     "dosya": "services/Diten.MdmService/src/Diten.MdmService.Api/Services/LegalEntities/LegalEntityApprovalBackfillGate.cs",
+     "çapa_türü": "satır",
+     "çapa_satırı": 157,
+     "çapa": "for (var attempt = 2; !opened && !stopping.IsCancellationRequested; attempt++)",
+     "değişiklik": {
+      "eski": "!stopping.IsCancellationRequested; attempt++",
+      "yeni": "!stopping.IsCancellationRequested && attempt <= 1; attempt++"
+     }
+    }
+   ]
+  },
+  {
+   "sabotaj": "T7f",
+   "çapa": "tam bir kez",
+   "değişiklikler": [
+    {
+     "dosya": "services/Diten.MdmService/src/Diten.MdmService.Api/Program.cs",
+     "çapa_türü": "satır",
+     "çapa_satırı": 629,
+     "çapa": "await app.Services.GetRequiredService<LegalEntityApprovalBackfillGate>().StartAsync(apiStartupExecutionMode.RunStartupMaintenance, app.Lifetime.ApplicationStopping);",
+     "değişiklik": {
+      "eski": "await app.Services.GetRequiredService<LegalEntityApprovalBackfillGate>().StartAsync(apiStartupExecutionMode.RunStartupMaintenance, app.Lifetime.ApplicationStopping);",
+      "yeni": "await Task.CompletedTask;"
+     }
+    }
+   ]
+  },
+  {
+   "sabotaj": "T7g",
+   "çapa": "tam bir kez",
+   "değişiklikler": [
+    {
+     "dosya": "services/Diten.MdmService/src/Diten.MdmService.Api/Controllers/LegalEntitiesController.cs",
+     "çapa_türü": "satır",
+     "çapa_satırı": 15,
+     "çapa": "[TypeFilter(typeof(LegalEntityApprovalBackfillGateFilter))]",
+     "değişiklik": {
+      "eski": "[TypeFilter(typeof(LegalEntityApprovalBackfillGateFilter))]",
+      "yeni": "// sabotaj T7g: kapı süzgeci özniteliği ara katmana taşındı"
+     }
+    },
+    {
+     "dosya": "services/Diten.MdmService/src/Diten.MdmService.Api/Program.cs",
+     "çapa_türü": "satır",
+     "çapa_satırı": 644,
+     "çapa": "app.UseAuthentication();",
+     "değişiklik": {
+      "eski": "app.UseAuthentication();",
+      "yeni": "app.Use(async (context, next) => { if (context.Request.Path.StartsWithSegments(\"/api/legal-entities\") && !context.Request.Path.StartsWithSegments(\"/api/legal-entities/lookups\") && !context.RequestServices.GetRequiredService<LegalEntityApprovalBackfillGate>().IsOpen) { context.Response.StatusCode = 503; return; } await next(); }); app.UseAuthentication();"
+     }
+    }
+   ]
+  },
+  {
+   "sabotaj": "T7h",
+   "çapa": "tam bir kez",
+   "değişiklikler": [
+    {
+     "dosya": "services/Diten.MdmService/src/Diten.MdmService.Api/Services/LegalEntities/LegalEntityApprovalBackfillGate.cs",
+     "çapa_türü": "satır",
+     "çapa_satırı": 88,
+     "çapa": "_logger.LogWarning(\"Legal entity approval backfill attempt 1 still running after {StartWaitSeconds} s; the start goes on with the Legal Entity endpoints answering 503 LEGAL_ENTITY_APPROVAL_BACKFILL_PENDING.\", StartWait.TotalSeconds);",
+     "değişiklik": {
+      "eski": "_logger.LogWarning(\"Legal entity approval backfill attempt 1 still running",
+      "yeni": "Open(1); _logger.LogWarning(\"Legal entity approval backfill attempt 1 still running"
+     }
+    }
+   ]
+  },
+  {
+   "sabotaj": "T14a",
+   "çapa": "tam bir kez",
+   "değişiklikler": [
+    {
+     "dosya": "services/Diten.MdmService/src/Diten.MdmService.Api/Services/LegalEntities/LegalEntityApprovalBackfillGate.cs",
+     "çapa_türü": "satır",
+     "çapa_satırı": 59,
+     "çapa": "var seconds = Math.Min(MaxRetryDelaySeconds, FirstRetryDelaySeconds * Math.Pow(2, Math.Min(consecutiveFailures - 1, 16)));",
+     "değişiklik": {
+      "eski": "Math.Min(MaxRetryDelaySeconds, FirstRetryDelaySeconds * Math.Pow(2, Math.Min(consecutiveFailures - 1, 16)))",
+      "yeni": "FirstRetryDelaySeconds * Math.Pow(2, Math.Min(consecutiveFailures - 1, 16))"
+     }
+    }
+   ]
+  },
+  {
+   "sabotaj": "T14b",
+   "çapa": "tam bir kez",
+   "değişiklikler": [
+    {
+     "dosya": "services/Diten.MdmService/src/Diten.MdmService.Api/Services/LegalEntities/LegalEntityApprovalBackfillGate.cs",
+     "çapa_türü": "satır",
+     "çapa_satırı": 59,
+     "çapa": "var seconds = Math.Min(MaxRetryDelaySeconds, FirstRetryDelaySeconds * Math.Pow(2, Math.Min(consecutiveFailures - 1, 16)));",
+     "değişiklik": {
+      "eski": "Math.Pow(2, Math.Min(consecutiveFailures - 1, 16))",
+      "yeni": "1"
+     }
+    }
+   ]
+  },
+  {
+   "sabotaj": "T14c1",
+   "çapa": "tam bir kez",
+   "değişiklikler": [
+    {
+     "dosya": "services/Diten.MdmService/src/Diten.MdmService.Api/Services/LegalEntities/LegalEntityApprovalBackfillGate.cs",
+     "çapa_türü": "satır",
+     "çapa_satırı": 121,
+     "çapa": "_logger.LogError(\"Legal entity approval backfill attempt {Attempt} failed ({ErrorType}); next attempt in {NextDelaySeconds} s; the Legal Entity endpoints answer 503 LEGAL_ENTITY_APPROVAL_BACKFILL_PENDING.\", attempt, exception.GetType().Name, RetryDelay(attempt).TotalSeconds);",
+     "değişiklik": {
+      "eski": "_logger.LogError(\"",
+      "yeni": "_logger.LogError(exception, \""
+     }
+    }
+   ]
+  },
+  {
+   "sabotaj": "T14c2",
+   "çapa": "tam bir kez",
+   "değişiklikler": [
+    {
+     "dosya": "services/Diten.MdmService/src/Diten.MdmService.Persistence/Repositories/LegalEntityApprovalStatusBackfillStore.cs",
+     "çapa_türü": "satır",
+     "çapa_satırı": 122,
+     "çapa": "_logger?.LogWarning(\"mdm.legal_entity.approval_backfill.transfer_failed: the row and its receipt were not written ({ErrorType}).\", exception.GetType().Name);",
+     "değişiklik": {
+      "eski": "_logger?.LogWarning(\"",
+      "yeni": "_logger?.LogWarning(exception, \""
+     }
+    }
+   ]
+  },
+  {
+   "sabotaj": "T14d",
+   "çapa": "tam bir kez",
+   "değişiklikler": [
+    {
+     "dosya": "services/Diten.MdmService/src/Diten.MdmService.Api/Services/LegalEntities/LegalEntityApprovalBackfillGate.cs",
+     "çapa_türü": "satır",
+     "çapa_satırı": 121,
+     "çapa": "_logger.LogError(\"Legal entity approval backfill attempt {Attempt} failed ({ErrorType}); next attempt in {NextDelaySeconds} s; the Legal Entity endpoints answer 503 LEGAL_ENTITY_APPROVAL_BACKFILL_PENDING.\", attempt, exception.GetType().Name, RetryDelay(attempt).TotalSeconds);",
+     "değişiklik": {
+      "eski": "exception.GetType().Name, RetryDelay",
+      "yeni": "exception.GetType().Name + \": \" + exception.Message, RetryDelay"
+     }
+    }
+   ]
+  },
+  {
+   "sabotaj": "T14e",
+   "çapa": "tam bir kez",
+   "değişiklikler": [
+    {
+     "dosya": "services/Diten.MdmService/src/Diten.MdmService.Api/Services/LegalEntities/LegalEntityApprovalBackfillGate.cs",
+     "çapa_türü": "satır",
+     "çapa_satırı": 179,
+     "çapa": "_attemptFailed.Add(1, new KeyValuePair<string, object?>(\"error\", errorType));",
+     "değişiklik": {
+      "eski": "_attemptFailed.Add(1, new KeyValuePair<string, object?>(\"error\", errorType));",
+      "yeni": "_ = errorType;"
+     }
+    }
+   ]
+  },
+  {
+   "sabotaj": "T14f",
+   "çapa": "tam bir kez",
+   "değişiklikler": [
+    {
+     "dosya": "services/Diten.MdmService/src/Diten.MdmService.Api/Services/LegalEntities/LegalEntityApprovalBackfillGate.cs",
+     "çapa_türü": "satır",
+     "çapa_satırı": 106,
+     "çapa": "var done = _runStartupMaintenance ? await RunBackfillAttemptAsync(stopping) : await CheckTransferDoneAsync(stopping);",
+     "değişiklik": {
+      "eski": "await CheckTransferDoneAsync(stopping)",
+      "yeni": "true"
+     }
+    }
+   ]
+  },
+  {
+   "sabotaj": "T14g",
+   "çapa": "tam bir kez",
+   "değişiklikler": [
+    {
+     "dosya": "services/Diten.MdmService/src/Diten.MdmService.Api/Services/LegalEntities/LegalEntityApprovalBackfillGate.cs",
+     "çapa_türü": "satır",
+     "çapa_satırı": 106,
+     "çapa": "var done = _runStartupMaintenance ? await RunBackfillAttemptAsync(stopping) : await CheckTransferDoneAsync(stopping);",
+     "değişiklik": {
+      "eski": "await CheckTransferDoneAsync(stopping)",
+      "yeni": "await RunBackfillAttemptAsync(stopping)"
+     }
+    }
+   ]
+  }
+ ]
+}

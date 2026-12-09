@@ -5,6 +5,7 @@ using Diten.MdmService.Application.Features.ProductItemSkuMaster.Handlers.QueryH
 using Diten.MdmService.Application.Features.ProductItemSkuMaster.Lifecycle.Commands;
 using Diten.MdmService.Application.Features.ProductLegalEntityScopes;
 using Diten.MdmService.Application.Features.ProductItemSkuMaster.Workflow;
+using Diten.MdmService.Domain.Entities;
 using Diten.MdmService.Domain.Enums;
 using Diten.MdmService.Domain.Repositories;
 using Diten.MdmService.Domain.ValueObjects;
@@ -34,7 +35,10 @@ public sealed class CancelLskuDraftHandler(
     IProductLegalEntityScopeRolloutStateRepository rolloutStates,
     IProductLegalEntityScopePolicyRepository scopePolicies,
     ProductLegalEntityScopeCandidateFacade scopeCandidates,
-    TimeProvider clock)
+    TimeProvider clock,
+    // MOD-0290-FU07 K-15: the identifier ledger — a cancel that cannot withdraw the draft's row writes nothing at all
+    // (not even the submit closure below). Optional so an older construction (tests) still builds; DI always gives it.
+    IProductIdentifierRepository? identifiers = null)
     : IRequestHandler<CancelLskuDraftCommand, Response<LskuDraftCancellationResult>>
 {
     public async Task<Response<LskuDraftCancellationResult>> Handle(
@@ -48,6 +52,8 @@ public sealed class CancelLskuDraftHandler(
         if (command.LskuId == Guid.Empty || command.OperationId == Guid.Empty || command.ExpectedVersion < 0
             || string.IsNullOrEmpty(reason) || reason.Length > 128 || reason.Any(char.IsControl))
             return Fail("LSKU_DRAFT_CANCEL_INVALID", 400);
+        if (identifiers is { Ready: false })
+            return Fail(ProductIdentifiers.ProductIdentifierCodes.StoreUnavailable, 503);
 
         var scopeGuard = new ProductLegalEntityScopeConsumerGuard(
             rolloutStates, scopePolicies, scopeCandidates, tenantContext);
@@ -108,13 +114,20 @@ public sealed class CancelLskuDraftHandler(
 
         var audit = LskuIdentityLifecycleAuditIntentFactory.CreateDraftCancelled(lsku, expectedVersion,
             command.OperationId, actor, reason, clock.GetUtcNow().ToUniversalTime());
+        // The Active row the store's cancel transaction withdraws with the draft (pack §12), read just before it.
+        var withdrawing = identifiers is null ? []
+            : (await identifiers.GetOfTargetAsync(ProductIdentifierTargetKind.Lsku, lsku.Id, cancellationToken))
+                .Where(row => row.Status == ProductIdentifierStatus.Active).Select(row => row.Gtin).ToList();
         var cancelled = await lskus.CancelDraftAsync(lsku.Id, expectedVersion, audit, cancellationToken);
+        if (cancelled.Succeeded && !cancelled.IsReplay)
+            command.AuditDetails.Set("withdrawnGtins", withdrawing);
         if (!cancelled.Succeeded || cancelled.Lsku is null)
             return Fail(cancelled.ErrorCode ?? "LSKU_DRAFT_CANCEL_FAILED",
                 cancelled.ErrorCode switch
                 {
                     "LSKU_NOT_FOUND" => 404,
                     "AUDIT_INTENT_CAPACITY_REACHED" => 503,
+                    ProductIdentifiers.ProductIdentifierCodes.StoreUnavailable => 503,
                     "LSKU_DRAFT_CANCEL_CONTRACT_INVALID" => 400,
                     _ => 409
                 });

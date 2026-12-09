@@ -3,6 +3,9 @@ using System.Text.Json;
 using Diten.AuthService.Api.Services.ServiceIdentityTokens;
 using Diten.AuthService.Application.Common.Interfaces;
 using Diten.AuthService.Application.Features.ServiceIdentityTokens.Operational;
+using Diten.AuthService.Domain.Entities;
+using Diten.AuthService.Domain.Repositories;
+using Diten.AuthService.Infrastructure.Services;
 using Microsoft.Extensions.Options;
 using Xunit;
 
@@ -238,6 +241,170 @@ public sealed class ServiceClientOperationalProvisioningRunnerTests
             throw new PlatformNotSupportedException(ServiceClientSecretOutputSink.UnsupportedPlatform);
         public Task DeliverOnceAsync(Guid id, string code, string secret, CancellationToken ct) =>
             throw new InvalidOperationException("must never be reached");
+    }
+
+    // ── MOD-0033-FU03 DL-1 AC-9: the REAL operational service (not RunnerHarness) on in-memory repositories ─────────
+
+    private const string MdmReference = "TRUSTED_MDM_REFERENCE_CONSUMER";
+
+    [Theory]
+    [InlineData("read-identity", "svc-manufacturing", "Diten.Manufacturing")]
+    [InlineData("read-grant", "svc-supplychain", "Diten.SupplyChain")]
+    [InlineData("rotate-credential", "svc-goal", "Diten.GOAL")]
+    public async Task Operational_service_accepts_a_new_reference_pair(string operation, string clientCode, string serviceName)
+    {
+        var world = new OperationalWorld(clientCode, serviceName, MdmReference);
+        var request = world.Request(operation);
+
+        var result = await world.Service.ExecuteAsync(request, OperationalTestData.Actor, CancellationToken.None);
+
+        Assert.Equal(operation, result.Operation);
+        Assert.Equal(world.Identity.Id, result.ServiceClientIdentityId);
+        Assert.Equal((clientCode, serviceName, MdmReference), (result.ClientCode, result.ServiceName, result.Audience));
+        Assert.Equal(1, world.Operations.StorageChecks);
+        if (operation == "read-grant") Assert.True(result.GrantEnabled);
+        if (operation == "rotate-credential")
+        {
+            Assert.Equal(1, world.Identity.OperationalVersion);
+            Assert.Equal(1, world.Sink.Deliveries);
+            Assert.Equal("sink-written-once", result.SecretDisposition);
+        }
+        else Assert.Equal(0, world.Sink.Deliveries);
+    }
+
+    [Theory]
+    [InlineData("read-identity", "Diten.MDM", MdmReference)]
+    [InlineData("read-grant", "Diten.MDM", MdmReference)]
+    [InlineData("rotate-credential", "Diten.MDM", MdmReference)]
+    [InlineData("read-identity", "Diten.Manufacturing", "TRUSTED_WORKFLOW_CONSUMER")]
+    [InlineData("read-grant", "Diten.SupplyChain", "TRUSTED_AUDIT_SOURCE_INGEST")]
+    [InlineData("rotate-credential", "Diten.GOAL", "TRUSTED_REFERENCE_DATA_CONSUMER")]
+    [InlineData("read-identity", "Diten.Procurement", MdmReference)]
+    public async Task Operational_service_refuses_a_pair_outside_the_table_with_the_contract_error(
+        string operation, string serviceName, string audience)
+    {
+        // The persisted identity matches the request exactly, so only the pair check stands between it and success.
+        var world = new OperationalWorld("fu03-operational-client", serviceName, audience);
+        var request = world.Request(operation);
+
+        var refused = await Assert.ThrowsAsync<ServiceClientOperationalContractException>(
+            () => world.Service.ExecuteAsync(request, OperationalTestData.Actor, CancellationToken.None));
+
+        Assert.Equal("Service client purpose is not supported.", refused.Message);
+        Assert.Equal(0, world.Operations.StorageChecks);
+        Assert.Equal(0, world.Identities.Lookups);
+        Assert.Equal(0, world.Sink.Deliveries);
+        Assert.Equal(0, world.Identity.OperationalVersion);
+    }
+
+    private sealed class OperationalWorld
+    {
+        public OperationalWorld(string clientCode, string serviceName, string audience)
+        {
+            var verifier = new ServiceClientCredentialVerifier();
+            Identities = new OperationalIdentities(new ServiceClientIdentity
+            {
+                Id = ServiceClientIdentityIds.FromClientCode(clientCode),
+                ClientCode = clientCode, ServiceName = serviceName, AllowedAudience = audience,
+                ActiveCredentialHash = verifier.Hash("operational-active"), ActiveCredentialVersion = "v1"
+            });
+            Service = new ServiceClientOperationalProvisioningService(Identities, new AlwaysGranted(), Operations, verifier, Sink,
+                new FrozenTimeProvider(new DateTimeOffset(2026, 12, 4, 9, 0, 0, TimeSpan.Zero)));
+        }
+
+        /// <summary>The stored document; the service only ever receives copies of it, as from a real store.</summary>
+        public ServiceClientIdentity Identity => Identities.Stored;
+        public OperationalIdentities Identities { get; }
+        public InMemoryOperations Operations { get; } = new();
+        public CountingSink Sink { get; } = new();
+        public ServiceClientOperationalProvisioningService Service { get; }
+
+        public ServiceClientOperationalProvisioningRequest Request(string operation) => new(
+            operation, Guid.NewGuid(), 0, Identity.Id, operation == "read-grant" ? Guid.NewGuid() : null,
+            Identity.ClientCode, Identity.ServiceName, Identity.AllowedAudience,
+            operation == "rotate-credential" ? "7" : null, operation == "rotate-credential" ? "v1" : null);
+    }
+
+    private sealed class OperationalIdentities(ServiceClientIdentity stored) : IServiceClientIdentityRepository
+    {
+        public ServiceClientIdentity Stored { get; } = stored;
+        public int Lookups { get; private set; }
+        public Task<ServiceClientIdentity?> GetByClientCodeAsync(string clientCode, CancellationToken ct) => throw new NotSupportedException();
+        public Task<ServiceClientIdentity?> GetByIdAsync(Guid id, CancellationToken ct)
+        {
+            Lookups++;
+            return Task.FromResult(id == Stored.Id ? Copy(Stored) : null);
+        }
+
+        public Task<OperationalMutationResult<ServiceClientIdentity>> RotateCredentialOperationalAsync(
+            ServiceClientCredentialRotation mutation, CancellationToken ct)
+        {
+            if (mutation.Id != Stored.Id || mutation.ExpectedOperationalVersion != Stored.OperationalVersion
+                || mutation.ExpectedActiveCredentialHash != Stored.ActiveCredentialHash
+                || mutation.ExpectedActiveCredentialVersion != Stored.ActiveCredentialVersion)
+                return Task.FromResult(new OperationalMutationResult<ServiceClientIdentity>(OperationalMutationStatus.Conflict, null));
+            Stored.PreviousCredentialHash = Stored.ActiveCredentialHash;
+            Stored.PreviousCredentialVersion = Stored.ActiveCredentialVersion;
+            Stored.PreviousValidUntilUtc = mutation.PreviousValidUntilUtc;
+            Stored.ActiveCredentialHash = mutation.CredentialHash;
+            Stored.ActiveCredentialVersion = mutation.CredentialVersion;
+            Stored.OperationalVersion++;
+            Stored.LastOperationalCommandId = mutation.CommandId;
+            Stored.LastOperationalCommandFingerprint = mutation.CommandFingerprint;
+            return Task.FromResult(new OperationalMutationResult<ServiceClientIdentity>(OperationalMutationStatus.Applied, Copy(Stored)));
+        }
+
+        private static ServiceClientIdentity Copy(ServiceClientIdentity source) => new()
+        {
+            Id = source.Id, ClientCode = source.ClientCode, ServiceName = source.ServiceName,
+            AllowedAudience = source.AllowedAudience, ActiveCredentialHash = source.ActiveCredentialHash,
+            ActiveCredentialVersion = source.ActiveCredentialVersion, PreviousCredentialHash = source.PreviousCredentialHash,
+            PreviousCredentialVersion = source.PreviousCredentialVersion, PreviousValidUntilUtc = source.PreviousValidUntilUtc,
+            IsRevoked = source.IsRevoked, OperationalVersion = source.OperationalVersion,
+            LastOperationalCommandId = source.LastOperationalCommandId,
+            LastOperationalCommandFingerprint = source.LastOperationalCommandFingerprint
+        };
+    }
+
+    private sealed class AlwaysGranted : IServiceClientTenantGrantRepository
+    {
+        public Task<bool> HasEnabledGrantAsync(Guid tenantId, Guid serviceClientIdentityId, string audience, CancellationToken ct) =>
+            Task.FromResult(true);
+    }
+
+    private sealed class InMemoryOperations : IServiceClientOperationalProvisioningOperationRepository
+    {
+        private readonly Dictionary<Guid, ServiceClientOperationalProvisioningOperation> _operations = [];
+        public int StorageChecks { get; private set; }
+        public Task VerifyStorageAsync(CancellationToken ct) { StorageChecks++; return Task.CompletedTask; }
+        public Task<ServiceClientOperationalProvisioningOperation?> GetByCommandIdAsync(Guid commandId, CancellationToken ct) =>
+            Task.FromResult(_operations.GetValueOrDefault(commandId));
+        public Task<bool> TryReserveAsync(ServiceClientOperationalProvisioningOperation operation, CancellationToken ct) =>
+            Task.FromResult(_operations.TryAdd(operation.CommandId, operation));
+        public Task<bool> TryCompleteAsync(Guid commandId, string fingerprint, ServiceClientOperationalRecordedOutcome outcome,
+            DateTimeOffset nowUtc, CancellationToken ct)
+        {
+            if (!_operations.TryGetValue(commandId, out var operation) || operation.RecordedOutcome is not null
+                || operation.CommandFingerprint != fingerprint)
+                return Task.FromResult(false);
+            operation.RecordedOutcome = outcome;
+            operation.State = ServiceClientOperationalProvisioningState.Completed;
+            operation.Checkpoint = ServiceClientOperationalProvisioningCheckpoint.EvidenceRecorded;
+            return Task.FromResult(true);
+        }
+        public Task<bool> TryMarkRecoveryRequiredAsync(Guid commandId, string fingerprint, CancellationToken ct) => Task.FromResult(true);
+    }
+
+    /// <summary>Counts deliveries only; the generated secret is never kept by the test.</summary>
+    private sealed class CountingSink : IServiceClientSecretOutputSink
+    {
+        public int Deliveries { get; private set; }
+        public Task PreflightAsync(string handle, CancellationToken ct) => Task.CompletedTask;
+        public Task DeliverOnceAsync(Guid id, string code, string secret, CancellationToken ct)
+        {
+            Deliveries++;
+            return Task.CompletedTask;
+        }
     }
 
     internal static string Envelope(ServiceClientOperationalProvisioningRequest request, string token = "test-token", string marker = OperationalTestData.Marker) =>
