@@ -37,7 +37,10 @@ param(
     [string[]]$Only = @(),
     [switch]$Rehearsal,
     [switch]$SkipBuild,
-    [string]$ArrMsiUrl = "https://download.microsoft.com/download/E/9/8/E9849D6A-020E-47E4-9FD0-A023E99B54EB/requestRouter_amd64.msi"
+    [string]$ArrMsiUrl = "https://download.microsoft.com/download/E/9/8/E9849D6A-020E-47E4-9FD0-A023E99B54EB/requestRouter_amd64.msi",
+    # Observability:Correlation:SigningKey - gateway imzalar, servisler ayni anahtarla dogrular (paylasimli).
+    # Bos birakilirsa ConfigDir\_correlation-signing.key'ten okunur; o da yoksa (ve prova degilse) uretilir ve kaydedilir.
+    [string]$CorrelationSigningKey = ""
 )
 
 $ErrorActionPreference = "Stop"
@@ -88,6 +91,19 @@ if (-not (Test-Path (Join-Path $SourceDir "services"))) {
 }
 Ok ("kaynak: " + $SourceDir)
 if (-not (Test-Path $ConfigDir)) { throw ("config klasoru yok: " + $ConfigDir) }
+
+# Correlation signing key: parametre > ConfigDir\_correlation-signing.key > (prova degilse) uret-kaydet.
+# Tum servislere Observability__Correlation__SigningKey olarak yazilir; gateway zorunlu (min 32), digerleri dogrulama icin ayni anahtari kullanir.
+$corrKeyFile = Join-Path $ConfigDir "_correlation-signing.key"
+if (-not $CorrelationSigningKey -and (Test-Path $corrKeyFile)) { $CorrelationSigningKey = (Get-Content $corrKeyFile -Raw).Trim() }
+if (-not $CorrelationSigningKey -and -not $Rehearsal) {
+    $cb = New-Object byte[] 48; [Security.Cryptography.RandomNumberGenerator]::Create().GetBytes($cb)
+    $CorrelationSigningKey = [Convert]::ToBase64String($cb)
+    Set-Content -LiteralPath $corrKeyFile -Value $CorrelationSigningKey -NoNewline -Encoding ASCII
+    Ok ("Correlation signing key uretildi ve kaydedildi: " + $corrKeyFile)
+}
+if ($CorrelationSigningKey) { Ok ("Correlation signing key yuklu (uzunluk " + $CorrelationSigningKey.Length + ")") }
+elseif (-not $Rehearsal) { Warn "Correlation signing key YOK - gateway acilista reddedecek!" }
 $dotnet = Join-Path $env:ProgramFiles "dotnet\dotnet.exe"
 $runtimes = & $dotnet --list-runtimes | Where-Object { $_ -match '^Microsoft\.AspNetCore\.App 8\.0\.(\d+)' } | ForEach-Object { [int]([regex]::Match($_, '8\.0\.(\d+)').Groups[1].Value) }
 $maxPatch = ($runtimes | Measure-Object -Maximum).Maximum
@@ -173,6 +189,8 @@ function Write-SiteConfig($s, [string]$dir) {
         elseif ([string]$vars[$k] -like ($OldPublicUrl + "*")) { $vars[$k] = ([string]$vars[$k]).Replace($OldPublicUrl, $PublicUrl) }
     }
     $vars["ASPNETCORE_ENVIRONMENT"] = "Production"
+    # Paylasimli korelasyon imza anahtari (gateway + tum servisler ayni deger)
+    if ($CorrelationSigningKey) { $vars["Observability__Correlation__SigningKey"] = $CorrelationSigningKey }
     if ($Rehearsal -and $s.Key -eq "platform") {
         # Enabled=false tek basina Platform'u acilista dusurur: EmailDispatchSweepJob her zaman kayitli ama
         # IBackgroundJobScheduler yalnizca Hangfire yapilandirilinca kaydediliyor (ValidateOnBuild=true).
