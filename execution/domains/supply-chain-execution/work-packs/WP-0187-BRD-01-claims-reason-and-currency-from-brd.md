@@ -1,7 +1,7 @@
 # WP-0187-BRD-01 — MOD-0187 Hasar Talepleri: "Yeni Talep" panelinde Neden Kodu ve Para Birimi serbest metin yerine Business Reference Data (BRD) açılır listeleri (Web) + hasar nedeni setinin BRD'de oluşturulması (Platform seed + izin listesi)
 
 Tarih: 2026-12-07 · Veren: CT (merkez, Beste adına) · Sahip: **Beste** · Yürüten: geliştirici oturumu (MVP-6)
-Durum: **taslak — açık karar var (§11, S-1…S-8).** S-1, S-2, S-3, S-4 kapanmadan kod yok. Kapandığında CT "hazır (ready-for-dev)"
+Durum: **hazır (ready-for-dev)** — 2026-12-09, CT. §11 S-1…S-8 kapandı (CCC-40…47); PICK-01 canlı tur 01 + B-1/G-1 (CCC-108, §2.8). Önceki: taslak; CT "hazır (ready-for-dev)"
 işaretini koyar. Bu WP onaylandığında kod yazma iznidir; commit dışında push, PR ya da dağıtım izni değildir.
 
 - Modül: **MOD-0187 — Claims Management** (`verify_module_id.py --discover "Claims Management"`: Blueprint + registry MOD-0187, sor
@@ -60,14 +60,17 @@ işaretini koyar. Bu WP onaylandığında kod yazma iznidir; commit dışında p
 
 1. **K-1 — Paket sha'ları.** `git show HEAD:<yol> | tr -d '\r' | sha256sum`: MOD-0187 → `18c65871…5778`; MOD-0048-FU01 → `2914b46d…471a`.
    Farklıysa **dur**: satır atıfları yeniden ölçülür, CT'ye yazılır.
-2. **K-2 — PICK-01 kabulü.** WP-0187-PICK-01 CT kabulü **koşulsuz** yazılmış olmalı (bugün `docs/records/audits/2026-12/mod-0187-pick-01/ct-kabul-01.md`
+2. **K-2 — PICK-01 kabulü.** **Karşılandı (2026-12-09):** PICK-01 hatta birleşti (`f94d92e27`), canlı tur 01 yazıldı
+   (`docs/records/audits/2026-12/mod-0187-pick-01/canli-tur-01.md`, KOŞULLU), Beste kararı CCC-108: koşullu kabul + tur 01 yeter;
+   B-1 ve G-1 bu işte düzeltilir (§2.8). Eski metin: WP-0187-PICK-01 CT kabulü **koşulsuz** yazılmış olmalı (bugün `docs/records/audits/2026-12/mod-0187-pick-01/ct-kabul-01.md`
    PICK-01 dalında: **KOŞULLU KABUL** — koşullar canlı tur, zh terim tutarlılığı, İadeler kapı testi boşluğu). Ya koşulsuz kabul kaydı
    ya da Beste'nin "koşullu kabul yeter, BRD-01 başlasın" kararı (S-7) olmadan kod yok. Kayıt yolu rapora.
 3. **K-3 — Yetki yolu (S-1) ve sahiplik (XMC-001).** S-1 kararı karar kaydına yazılmış olmalı; Platform dosyalarına dokunma onayı
    (MOD-0048-FU01 sahibi = reference-data-owner / platform-shared-services; merkez) aynı kayıtta. Kayıt yolu rapora.
 4. **K-4 — Sıra (CCC-2, CCC-13).** PICK-01'den sonra, talep satırları (CCC-13) paket revizyonundan önce. Bu WP talep satırlarına dokunmaz.
 5. **K-5 — Dal ve çalışma kopyaları (S-7; BBB-8 emsali).** Önerilen dal `feature/sce/mod-0187-brd-01-claims-reason-currency`, taban PICK-01
-   dal ucu (`4072094dc`; kod `a74f6db9b`). Dal CT tarafından açılır. Ana checkout (`C:/Users/Ali/erp-vnext`) **dokunulmaz** (Inventory 5067
+   dal ucu **`df43d35a8`** (2026-12-09 CT ölçümü: `a74f6db9b` atası; arada yalnız kabul kaydı `4072094dc` ve zh düzeltmesi; K-1 ve K-6
+   sha'larının hepsi `df43d35a8`'de aynı). Eski taban metni: `4072094dc`; kod `a74f6db9b`. Dal CT tarafından açılır. Ana checkout (`C:/Users/Ali/erp-vnext`) **dokunulmaz** (Inventory 5067
    `dotnet watch` oradan koşar). (a) dal worktree'si `git -c core.autocrlf=false worktree add <yol> <dal>`; (b) derleme / test / sabotaj
    için ayrık detached kopya (`--detach`, sabotaj commit edilmez). `git ls-files --eol` örneğinde `w/lf`; vitest için `node_modules` bağlantısı.
    Doğrula (çıkış 0): `git merge-base --is-ancestor a74f6db9b HEAD`.
@@ -220,6 +223,24 @@ harfli kod"). Kullanıcı ikisini de **açılır listeden** seçer:
 - `currency-minor-units`'e çeviri etiketi eklemek (S-5), BRD yönetim ekranı, `CrmReferenceSetReader`, CRM / Treasury / Outbound dosyaları.
 - Gateway, `ocelot.json`, `_Layout.cshtml`, `.antigravity/**`; İadeler dosyalarının tamamı.
 
+### 2.8 PICK-01 canlı tur 01 düzeltmeleri (CCC-108; aynı dal, ayrı commit)
+
+Kaynak: `docs/records/audits/2026-12/mod-0187-pick-01/canli-tur-01.md`. Dosyalar §3'te zaten izinli (F4 `index.js`, T6 vitest).
+
+- **B-1 — süzgeç seçicisi süzgeçte seçili şirketi kullanır.** Bugün `shipmentPicker(…, any)` → `any ? legalEntityScope : formScope()`;
+  `legalEntityScope` yalnız `applyFilters`'ta güncellendiği için süzgeç şirketi değiştirilip seçici açılınca eski (uygulanmış) şirket
+  sorgulanıyor. Yeni: `any` dalında kapsam = `filterLegalEntity`'nin o anki değeri, boşsa `legalEntityScope` (oluşturma dalı değişmez:
+  `formScope()`). Süzgeç şirketi değişince seçimi temizleyen `onFilterCompany` aynen kalır. WP-0187-PICK-01 §2.5 metni CT tarafından düzeltildi.
+- **G-1 — Esc iki adımlı.** Açık Select2 listesindeyken ilk Esc yalnız listeyi kapatır, panel (ofcanvas) açık kalır ve odak seçicide kalır;
+  liste kapalıyken Esc paneli kapatır (bugünkü davranış, odak "Talep Ekle"ye döner — korunur). Hem oluşturma hem süzgeç seçicisi için.
+  BRD-01'in yeni iki select'i Select2 değilse etkilenmez; Select2 yapılırsa aynı kural.
+- **Testler (vitest, üretim betiğini yükler):** T-B1 süzgeç şirketi değişip "Uygula" basılmadan seçici açılınca istek URL'sinde
+  `legalEntityId` = süzgeçte seçili şirket; T-B1b oluşturma seçicisi hâlâ `formLegalEntity`; T-G1 açık listede Esc → panel açık,
+  liste kapalı; T-G1b kapalı listede Esc → panel kapanır.
+- **Sabotaj (§8'e ek):** S-B1 `any` dalını `legalEntityScope`'a geri çevir → T-B1 kırmızı; S-G1 Esc yakalamasını kaldır → T-G1 kırmızı.
+- **Canlı tur 02 (§10'a ek):** B-1 ve G-1 adımları; tur 01'de ölçülemeyen kaydetme reddinde odak, `crm.account.read` olmayan kullanıcı,
+  İadeler seçicisi.
+
 ## 3. İzinli dosyalar (başka yol yok)
 
 | # | Dosya | Değişiklik |
@@ -240,7 +261,7 @@ harfli kod"). Kullanıcı ikisini de **açılır listeden** seçer:
 | T3 | `WT/JavaScript/ClaimIndexBehaviorTests.cs` | yalnız select'e bağlı iddia gerekiyorsa (satır 81-82 gövde sırası korunur) |
 | T4 | `WT/Models/ClaimReferenceOptionsTests.cs` (yeni; klasör mevcut düzene göre) | §5.1 T-8 |
 | T5 | `W/tests/claims-reference-lists.test.js` (yeni, vitest) | §5.2 |
-| T6 | `W/tests/claims-shipment-picker.test.js` | yalnız sabit DOM'u (satır 91 `<input id="claimReasonCode" />…`) select'e çevirmek gerekirse |
+| T6 | `W/tests/claims-shipment-picker.test.js` | §2.8 T-B1, T-B1b, T-G1, T-G1b; ayrıca sabit DOM'u (satır 91 `<input id="claimReasonCode" />…`) select'e çevirmek gerekirse |
 | T7 | `P/tests/Diten.Platform.Application.Tests/BusinessReferenceData/LogisticsClaimReasonCatalogTests.cs` (yeni) | §5.3 (XMC-001) |
 
 Başka dosya gerekirse **dur**, CT'ye yaz (XMC-001). Platform'un öteki seed dosyaları, `ConsumableReferenceDataController`, CRM kayma
@@ -376,7 +397,7 @@ Testin kendi kopyasını bozmak sabotaj sayılmaz. Her sabotajdan sonra dosyanı
 7. `create` izni olmayan kullanıcı: panel ve listeler yok; `GET /SupplyChain/Claims/api/create-options` → 403.
 8. PICK-01 seçicisi, uygunluk notu, taşıyıcı kutusu ve LE varsayılanı aynı; İadeler ekranı aynı.
 
-## 11. Açık sorular (Beste) — S-1…S-4 kapanmadan kod yok
+## 11. Açık sorular (Beste) — **hepsi kapandı: CCC-40…CCC-47** (2026-12-07); sıra CCC-108
 
 | # | Soru | Seçenekler | CT önerisi |
 |---|---|---|---|

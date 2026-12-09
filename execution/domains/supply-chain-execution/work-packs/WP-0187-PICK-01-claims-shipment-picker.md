@@ -144,7 +144,8 @@ Süzgecin öteki çipleri (şirket, durum) değişmez. Sorgu parametreleri yine 
   `PickerUnavailable`).
 - **Oluşturma seçicisi:** URL `withScope(`${endpoint}/eligible-shipments?page=…[&search=…]`, formScope())` — **pencerenin şirketi**
   (`formLegalEntity`), sayfa süzgecinin değil; talep o şirkette oluşur.
-- **Süzgeç seçicisi:** URL `…&any=true…`, `withScope(…, legalEntityScope)` — sayfanın uygulanmış şirketi. `applyFilters` `shipmentId`'yi
+- **Süzgeç seçicisi:** URL `…&any=true…`, `withScope(…, legalEntityScope)` — sayfanın uygulanmış şirketi. **Düzeltme 2026-12-09
+  (canlı tur 01 B-1, CCC-108):** kapsam süzgeçte o an seçili şirket (`filterLegalEntity`, boşsa `legalEntityScope`); kod WP-0187-BRD-01 §2.8'de. `applyFilters` `shipmentId`'yi
   seçicinin değerinden alır (yorum "chosen in the picker; backend validates"); `syncFilterControls` seçiciyi uygulanmış değere getirir
   (Returns `setOption` deseni; uygulanmış değer boşsa temizlenir). Süzgeç şirketi değişince süzgeç seçimi temizlenir.
 - Satır metni: `number · müşteri · durum etiketi · tarih`. Müşteri metni Returns `customerText` kuralıyla: `resolved` → "kod · ad",
