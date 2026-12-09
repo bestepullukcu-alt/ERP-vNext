@@ -29,6 +29,17 @@ const L10N = {
     ShipmentId: 'Shipment ID', ErrForbidden: 'forbidden'
 };
 
+// WP-0187-BRD-01: Save also needs a chosen reason and currency (CCC-41).
+const REFERENCE_LISTS = {
+    reasons: { state: 'ok', items: [{ code: 'TRANSIT_DAMAGE', label: 'Damaged in transit' }] },
+    currencies: { state: 'ok', items: [{ code: 'EUR', label: 'Euro' }] }
+};
+const chooseReasonAndCurrency = () => ['claimReasonCode', 'claimCurrency'].forEach((id) => {
+    const select = document.getElementById(id);
+    select.value = select.options[1].value;
+    select.dispatchEvent(new Event('change'));
+});
+
 let pickers;
 const installJQuery = () => {
     pickers = new Map();
@@ -88,7 +99,8 @@ async function mount(permissions = { canCreate: true }) {
                 <div id="claimShipmentResolved" class="d-none"><bdi id="claimShipmentNumber"></bdi><span id="claimShipmentStatus"></span></div>
                 <div id="claimIneligibleNote" class="d-none"></div>
                 <input type="checkbox" id="claimLinkCarrier" disabled />
-                <input id="claimReasonCode" /><input id="claimClaimedAmount" /><input id="claimCurrency" />
+                <select id="claimReasonCode"><option value="">reason</option></select><input id="claimClaimedAmount" />
+                <select id="claimCurrency"><option value="">currency</option></select>
                 <div id="claimEvidenceList"></div>
                 <button type="button" id="btnSaveClaim" disabled>Save</button>
             </form>
@@ -118,6 +130,8 @@ async function mount(permissions = { canCreate: true }) {
         const text = String(url);
         calls.push(text);
         if (text.startsWith('/SupplyChain/api/legal-entities')) return Promise.resolve({ ok: true, status: 200, json: async () => ENTITIES });
+        // WP-0187-BRD-01: the reason and currency Reference Data lists the panel reads when it opens.
+        if (text.startsWith('/SupplyChain/Claims/api/create-options')) return ok(REFERENCE_LISTS);
         const route = routes.find((r) => r.match(text));
         if (route) return route.answer(text);
         return Promise.resolve({ ok: true, status: 200, json: async () => ({ items: [], total: 0 }), headers: { get: () => '' } });
@@ -166,6 +180,8 @@ describe('WP-0187-PICK-01 — Claims shipment pickers', () => {
         await mount();
         applyFilterCompany(PAGE);
         openCreate();
+        await settle();
+        chooseReasonAndCurrency();
         routes.push({ match: (u) => u.includes(`/shipments/${SHIP_A}`), answer: () => shipmentAnswer('Delivered') });
         pick('claimShipmentId', SHIP_A);
         await settle();

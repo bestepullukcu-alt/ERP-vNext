@@ -12,6 +12,8 @@
  * server paging/search/sort (CU-SCR-04), multi-select status (CU-SCR-05), by-ID claim GET and Details page (§32.3).
  *
  * Payload rule (pack §32.6/§32.8): values are sent exactly as typed — no trim, no uppercase, no number conversion.
+ * WP-0187-BRD-01 (CCC-4, CCC-8): reason and currency are chosen from Reference Data lists (api/create-options); the option
+ * value is the code itself, so the body still carries the chosen code as the frozen reasonCode / currency string.
  * One pending request per intent. An intent is one opened create form or transition panel, not one payload (Q403,
  * MODULE-RECIPE 3.1): the Idempotency-Key is minted when the form or panel opens and kept across edits, failures and
  * retries until it closes. An edited retry after a lost response therefore answers 409 IDEMPOTENCY_KEY_REUSED instead of
@@ -570,6 +572,66 @@ const ClaimsList = (function () {
         if (save) save.disabled = true;
     };
 
+    // ─── WP-0187-BRD-01 (CCC-4, CCC-8, CCC-41…CCC-44): reason and currency from Reference Data ─────────────
+    // Read once per page life (GET api/create-options, no company in the query); a set answered 'ok' is kept, an
+    // 'unavailable' one is read again on the next open. Options are built with new Option() — BRD labels are data, never
+    // markup. A list that could not be read shows its warning, stays disabled and keeps Save shut; there is no free-text
+    // fallback and no list written in this script (CCC-42, D-4). Both lists must be chosen before Save opens (CCC-41).
+    const REFERENCE_LISTS = Object.freeze([
+        { set: 'reasons', select: 'claimReasonCode', warning: 'claimReasonCodeUnavailable', text: (item) => item.label || item.code },
+        { set: 'currencies', select: 'claimCurrency', warning: 'claimCurrencyUnavailable', text: (item) => (item.label ? `${item.code} — ${item.label}` : item.code) }
+    ]);
+    const referenceItems = { reasons: null, currencies: null }; // null = not read yet, or unavailable on the last read
+    let referenceLoad = null;
+
+    const showReferenceList = (list, state) => {
+        const select = document.getElementById(list.select);
+        if (select && state === 'ok') {
+            const placeholder = select.options[0] && select.options[0].value === '' ? [select.options[0]] : [];
+            select.replaceChildren(...placeholder);
+            referenceItems[list.set].forEach((item) => select.add(new Option(list.text(item), item.code)));
+            select.value = '';
+        }
+        if (select) select.disabled = state !== 'ok';
+        document.getElementById(list.warning)?.classList.toggle('d-none', state !== 'unavailable');
+    };
+    const referenceRows = (answer) => (answer?.state === 'ok' && Array.isArray(answer.items)
+        ? answer.items.filter((item) => isText(item?.code) && item.code).map((item) => ({ code: item.code, label: isText(item.label) ? item.label : '' }))
+        : null);
+    const loadReferenceLists = async () => {
+        if (referenceLoad) return referenceLoad;
+        const missing = REFERENCE_LISTS.filter((list) => referenceItems[list.set] === null);
+        if (missing.length === 0) return undefined;
+        missing.forEach((list) => showReferenceList(list, 'loading'));
+        referenceLoad = (async () => {
+            let body = null;
+            try {
+                const response = await fetch(`${endpoint}/create-options`, { credentials: 'same-origin', headers: traceHeaders() });
+                if (response.status === 401) handleUnauthorized();
+                else if (response.status === 403) closeCreateAsForbidden(await readFailure(response));
+                else if (response.ok) { try { body = await response.json(); } catch (_) { body = null; } }
+            } catch (error) {
+                console.error('[Claims] Reference lists could not be read.', error);
+            }
+            missing.forEach((list) => {
+                referenceItems[list.set] = referenceRows(body?.[list.set]);
+                showReferenceList(list, referenceItems[list.set] === null ? 'unavailable' : 'ok');
+            });
+            syncCreateSave();
+        })();
+        try { await referenceLoad; } finally { referenceLoad = null; }
+        return undefined;
+    };
+    const referenceChosen = () => REFERENCE_LISTS.every((list) => {
+        const select = document.getElementById(list.select);
+        return Boolean(select && !select.disabled && select.value);
+    });
+    const createReady = () => Boolean(resolvedShipment && ELIGIBLE_SHIPMENT_STATUSES.has(resolvedShipment.status)) && referenceChosen();
+    const syncCreateSave = () => {
+        const save = document.getElementById('btnSaveClaim');
+        if (save && !createPending) save.disabled = !createReady();
+    };
+
     const openCreate = () => {
         if (!permissions.canCreate) return;
         const form = document.getElementById('formClaim');
@@ -588,6 +650,7 @@ const ClaimsList = (function () {
         createOpener = document.activeElement instanceof HTMLElement && document.activeElement !== document.body
             ? document.activeElement : document.querySelector('.add-new');
         offcanvas('offcanvasCreateEdit')?.show();
+        void loadReferenceLists(); // form.reset() put both lists back on their empty first option
     };
 
     const resolveShipment = async () => {
@@ -640,8 +703,7 @@ const ClaimsList = (function () {
             if (link) link.disabled = resolvedShipment.carrierId === null;
             const eligible = ELIGIBLE_SHIPMENT_STATUSES.has(resolvedShipment.status);
             document.getElementById('claimIneligibleNote')?.classList.toggle('d-none', eligible);
-            const save = document.getElementById('btnSaveClaim');
-            if (save) save.disabled = !eligible;
+            syncCreateSave(); // eligible shipment + a chosen reason and currency (CCC-41)
         } catch (error) {
             if (!isCurrent()) return;
             console.error('[Claims] Shipment resolve failed.', error);
@@ -673,6 +735,7 @@ const ClaimsList = (function () {
         const input = document.getElementById('claimShipmentId');
         if (!resolvedShipment || !input || resolvedShipment.shipmentId !== input.value) return; // Save is disabled until a pick resolves
         if (!ELIGIBLE_SHIPMENT_STATUSES.has(resolvedShipment.status)) return;
+        if (!referenceChosen()) return; // Save is shut until both Reference Data lists are chosen (CCC-41, CCC-42)
         hideAlert('formClaimAlert');
         const bodyText = buildCreateBody();
         if (!createIntent) createIntent = newIntent();
@@ -707,7 +770,7 @@ const ClaimsList = (function () {
             showAlert('formClaimAlert', networkFailure('CLAIM_STORAGE_UNAVAILABLE'));
         } finally {
             createPending = false;
-            if (save) save.disabled = !(resolvedShipment && ELIGIBLE_SHIPMENT_STATUSES.has(resolvedShipment.status));
+            if (save) save.disabled = !createReady();
             restoreCreateFocus();
         }
     };
@@ -1234,6 +1297,7 @@ const ClaimsList = (function () {
             document.getElementById('btnAddEvidence')?.focus();
         });
         document.getElementById('btnSaveClaim')?.addEventListener('click', () => { void submitCreate(); });
+        REFERENCE_LISTS.forEach((list) => document.getElementById(list.select)?.addEventListener('change', syncCreateSave));
 
         document.getElementById('transitionTarget')?.addEventListener('change', syncTransitionTarget);
         document.getElementById('btnSubmitTransition')?.addEventListener('click', requestTransition);

@@ -54,8 +54,12 @@
   <data name="LinkShipmentCarrier" xml:space="preserve"><value>Associer le transporteur de l’expédition</value></data>
   <data name="NoShipmentCarrier" xml:space="preserve"><value>Disponible uniquement si l’expédition recherchée a un transporteur.</value></data>
   <data name="ReasonCode" xml:space="preserve"><value>Code motif</value></data>
+  <data name="ReasonSelect" xml:space="preserve"><value>Sélectionnez un motif</value></data>
+  <data name="ReasonCodeHelp" xml:space="preserve"><value>La liste est gérée dans Données de référence.</value></data>
+  <data name="CurrencySelect" xml:space="preserve"><value>Sélectionnez une devise</value></data>
+  <data name="ReferenceListUnavailable" xml:space="preserve"><value>La liste n'a pas pu être chargée. Fermez le panneau et rouvrez-le.</value></data>
   <data name="AmountHelp" xml:space="preserve"><value>Envoyé tel que saisi, par exemple 250.00.</value></data>
-  <data name="CurrencyHelp" xml:space="preserve"><value>Code à trois lettres envoyé tel que saisi, par exemple EUR.</value></data>
+  <data name="CurrencyHelp" xml:space="preserve"><value>Les devises proviennent de Données de référence.</value></data>
   <data name="EvidenceReferenceIds" xml:space="preserve"><value>Références de justificatifs</value></data>
   <data name="EvidenceReference" xml:space="preserve"><value>Référence de justificatif</value></data>
   <data name="AddEvidenceReference" xml:space="preserve"><value>Ajouter une référence</value></data>

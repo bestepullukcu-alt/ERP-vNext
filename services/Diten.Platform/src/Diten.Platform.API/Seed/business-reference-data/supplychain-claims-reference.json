@@ -1,0 +1,60 @@
+{
+  "catalog_version": "2026.12.07-supplychain-claims-reference",
+  "module": "BusinessReferenceData",
+  "note": "WP-0187-BRD-01 (CCC-4, CCC-45): the logistics claim reasons offered by the MOD-0187 Claims 'New claim' panel. Tenant-scoped so a tenant manages its own list (new version + publish in Reference Data); the selected code travels as the frozen reasonCode string. label_<lang> carries the per-language label (en = display_name, the 4I rule). The logistics- prefix keeps it apart from the CRM claim-* sets (MOD-0363).",
+  "sets": [
+    {
+      "set_code": "logistics-claim-reason",
+      "set_name": "Logistics Claim Reason",
+      "scope_type": "tenant",
+      "status": "Active",
+      "description": "Why a logistics claim is raised against a shipment (MOD-0187 Claims, 'New claim' panel reason). Tenant-scoped so a tenant manages its own list; consumed by the Web Claims screen through the consumable-sets route.",
+      "attribute_definitions": [
+        { "attribute_code": "label_tr", "display_name": "Label (Turkish)", "data_type": "string", "is_required": true },
+        { "attribute_code": "label_fr", "display_name": "Label (French)", "data_type": "string", "is_required": true },
+        { "attribute_code": "label_es", "display_name": "Label (Spanish)", "data_type": "string", "is_required": true },
+        { "attribute_code": "label_zh", "display_name": "Label (Chinese)", "data_type": "string", "is_required": true },
+        { "attribute_code": "label_ar", "display_name": "Label (Arabic)", "data_type": "string", "is_required": true },
+        { "attribute_code": "label_ru", "display_name": "Label (Russian)", "data_type": "string", "is_required": true }
+      ],
+      "values": [
+        {
+          "value_code": "TRANSIT_DAMAGE", "display_name": "Damaged in transit", "description": "The goods were damaged while being carried.", "is_active": true, "sort_order": 10,
+          "attributes": { "label_tr": "Taşıma sırasında hasar", "label_fr": "Endommagé pendant le transport", "label_es": "Dañado durante el transporte", "label_zh": "运输途中受损", "label_ar": "تضرر أثناء النقل", "label_ru": "Повреждено при перевозке" }
+        },
+        {
+          "value_code": "PACKAGING_DAMAGE", "display_name": "Packaging damaged", "description": "The packaging arrived damaged.", "is_active": true, "sort_order": 20,
+          "attributes": { "label_tr": "Ambalaj hasarlı", "label_fr": "Emballage endommagé", "label_es": "Embalaje dañado", "label_zh": "包装受损", "label_ar": "تلف في التغليف", "label_ru": "Повреждена упаковка" }
+        },
+        {
+          "value_code": "WET_OR_CONTAMINATED", "display_name": "Wet or contaminated", "description": "The goods arrived wet or contaminated.", "is_active": true, "sort_order": 30,
+          "attributes": { "label_tr": "Islanma / kirlenme", "label_fr": "Mouillé ou contaminé", "label_es": "Mojado o contaminado", "label_zh": "受潮或污染", "label_ar": "مبتل أو ملوث", "label_ru": "Намокание или загрязнение" }
+        },
+        {
+          "value_code": "TEMPERATURE_EXCURSION", "display_name": "Temperature excursion (cold chain)", "description": "The temperature left the allowed range during carriage (cold chain).", "is_active": true, "sort_order": 40,
+          "attributes": { "label_tr": "Sıcaklık sapması (soğuk zincir)", "label_fr": "Écart de température (chaîne du froid)", "label_es": "Desviación de temperatura (cadena de frío)", "label_zh": "温度偏离（冷链）", "label_ar": "انحراف في درجة الحرارة (سلسلة التبريد)", "label_ru": "Отклонение температуры (холодовая цепь)" }
+        },
+        {
+          "value_code": "SHORTAGE", "display_name": "Short delivery (missing quantity)", "description": "Fewer units were delivered than were shipped.", "is_active": true, "sort_order": 50,
+          "attributes": { "label_tr": "Eksik teslimat (eksik adet)", "label_fr": "Livraison incomplète (quantité manquante)", "label_es": "Entrega incompleta (cantidad faltante)", "label_zh": "短交（数量缺失）", "label_ar": "تسليم ناقص (كمية مفقودة)", "label_ru": "Недопоставка (нехватка количества)" }
+        },
+        {
+          "value_code": "LOST", "display_name": "Lost shipment", "description": "The shipment was lost.", "is_active": true, "sort_order": 60,
+          "attributes": { "label_tr": "Kayıp gönderi", "label_fr": "Envoi perdu", "label_es": "Envío perdido", "label_zh": "货运丢失", "label_ar": "شحنة مفقودة", "label_ru": "Утерянное отправление" }
+        },
+        {
+          "value_code": "WRONG_DELIVERY", "display_name": "Wrong item or wrong address", "description": "The wrong item was delivered or it went to the wrong address.", "is_active": true, "sort_order": 70,
+          "attributes": { "label_tr": "Yanlış ürün ya da yanlış adres", "label_fr": "Mauvais article ou mauvaise adresse", "label_es": "Artículo o dirección incorrectos", "label_zh": "货品或地址错误", "label_ar": "صنف أو عنوان خاطئ", "label_ru": "Неверный товар или неверный адрес" }
+        },
+        {
+          "value_code": "LATE_DELIVERY", "display_name": "Late delivery", "description": "The shipment was delivered late.", "is_active": true, "sort_order": 80,
+          "attributes": { "label_tr": "Geç teslimat", "label_fr": "Livraison en retard", "label_es": "Entrega tardía", "label_zh": "延迟交货", "label_ar": "تسليم متأخر", "label_ru": "Задержка доставки" }
+        },
+        {
+          "value_code": "OTHER", "display_name": "Other", "description": "Any other reason.", "is_active": true, "sort_order": 90,
+          "attributes": { "label_tr": "Diğer", "label_fr": "Autre", "label_es": "Otro", "label_zh": "其他", "label_ar": "أخرى", "label_ru": "Прочее" }
+        }
+      ]
+    }
+  ]
+}
