@@ -632,7 +632,7 @@ genişletilir.
 - [ ] **K-PO-3 (açık — Beste):** (a) ürün seçicisi için CRM ucu yazılmaz, mobil MDM `stockable-items`'ı kullanır; (b) geri çekmede onaycıya posta ya da bildirim gitmez (görev Work Center'dan düşer, bağlantı `superseded`). Öneri: ikisine de evet. §1, §4.4.
 - [ ] **K-PO-4 (açık — Beste):** tekrar anahtarı K-FC-10'daki gibi sipariş kaydında, partial filtreli tekil indeksle (ön sipariş indekslerindeki "partial filtre yok" notunun tek istisnası). Öneri: evet. §4.3.
 - [ ] **K-PO-5 (açık — Beste):** yeniden oynatma 201 + bugünkü hal, denetim kaydı yazmadan (komut öncesi okuma); eşzamanlı ikizin kaybedeni 409 `pre_order_idempotency_in_progress` (K-FC-10'un "ilk sonuç" ifadesinden bilinçli sapma: kaybeden bir kez daha dener). Öneri: evet. §4.3, AC-15, AC-22.
-- [ ] **K-PO-6 (açık — Beste; F-1 ENGEL):** temsilciye `platform.workflow.tasks.cancel` hibesi genel iptal ucunda kiracıdaki her yükseltilmemiş açık görevi (başka temsilcinin ön sipariş, fiyat, içerik onayları) iptal ettirir. Öneri: (b) + (c) — Platform'a "genel uçtan yalnız örneği başlatan (`StartedByUserId`) iptal eder" kuralı (MOD-0023, Ali; XMC-001) ve CRM'de geri çekme eşlemesi yalnız `ActionedBy = Rep.UserId` iken (FU01'de, §4.4). Kural canlıya çıkana kadar temsilci rolüne hibe VERİLMEZ; FU01 kodu yine birleşebilir, geri çekme o süre 403 `pre_order_withdraw_forbidden` döner ve sipariş bozulmaz. §4.4, §14, §18 dış bağımlılık.
+- [x] **K-PO-6 — KARAR (sahip, CT oturumunda 2026-12-09; F-1 ENGEL kapandı):** (b) + (c). (b) Platform genel iptal ucuna "yalnız örneği başlatan (`StartedByUserId`) iptal eder" kuralı — ayrı paket **MOD-0023-FU06** (Platform bizim ekibin; `verify_module_id --check-id MOD-0023-FU06` çıkış 0). (c) CRM'de geri çekme eşlemesi yalnız iptal eden = `Rep.UserId` iken — FU01'de (§4.4). Temsilci rolüne `platform.workflow.tasks.cancel` FU06 canlıya çıkana kadar VERİLMEZ; FU01 kodu main'e girebilir, o süre geri çekme 403 `pre_order_withdraw_forbidden` döner, sipariş bozulmaz.
 - [ ] **K-PO-7 (açık — Beste; F-12):** K-FC-9 "kendisi + ekibi" geçmişte sipariş listesinin süzgeciyle uygulanır; yani çağıranın onaycısı olduğu (başka ekipten) siparişler de satırlarda görünür. Öneri: evet — geçmiş, listede görüneni saklamasın, görünmeyeni göstermesin. §4.2, AC-39.
 - [ ] CT-APR-02 bağımsız inceleme — **tur 1 KOŞULLU** (2026-12-09; `docs/records/reviews/MOD-0168-FU01/2026-12-09-bf3f3028.md`; 1 engel, 7 orta, 8 düşük). F-2…F-16 bu sürümde işlendi; F-1 K-PO-6'ya bağlandı. Tur 2 bekliyor. Ardından CT-APR-01 onay satırı.
 - [ ] `status: ready-for-dev` + `runtime_code_allowed: true` sahip kararı.
@@ -641,8 +641,8 @@ genişletilir.
 
 | Bağımlılık | Sahip | Ne zaman |
 |---|---|---|
-| Temsilci rolüne `platform.workflow.tasks.cancel` (K-FC-11) | K-PO-6 kararı; ardından ayrı W6-CFG işi: `scripts/rbac/w6_cfg_role_matrix.json` + `scripts/tests/test_w6_cfg_scripts.py:84`, `:128` + canlı hibe betiği + `ROL-VE-TEST-KULLANICISI.md` satırı (F-7) | K-PO-6 (b) seçilirse Platform kuralı canlıya çıktıktan SONRA; o güne kadar uç 403 döner, sipariş bozulmaz. Yerel E4: geri çekme `Admin` rolündeki test temsilcisiyle ölçülür |
-| Platform "genel uçtan yalnız başlatan iptal eder" kuralı (K-PO-6 b) | MOD-0023 sahibi (Ali) — ayrı Platform işi, XMC-001 | hibeden önce. Not: onaycısı geç çözülen siparişte örneği okuma sırasında uzlaştırmayı tetikleyen kullanıcı başlatır (`PreOrderApprovalService.cs:309-320`); o siparişte geri çekme 403 alabilir — kabul edilebilir kenar durum |
+| Temsilci rolüne `platform.workflow.tasks.cancel` (K-FC-11) | K-PO-6 (karar: FU06 sonrası); ardından ayrı W6-CFG işi: `scripts/rbac/w6_cfg_role_matrix.json` + `scripts/tests/test_w6_cfg_scripts.py:84`, `:128` + canlı hibe betiği + `ROL-VE-TEST-KULLANICISI.md` satırı (F-7) | MOD-0023-FU06 canlıya çıktıktan SONRA; o güne kadar uç 403 döner, sipariş bozulmaz. Yerel E4: geri çekme `Admin` rolündeki test temsilcisiyle ölçülür |
+| Platform "genel uçtan yalnız başlatan iptal eder" kuralı (K-PO-6 b) | MOD-0023-FU06 — Platform ekibi (biz); ayrı paket, FU01'den bağımsız birleşir | hibeden önce. Not: onaycısı geç çözülen siparişte örneği okuma sırasında uzlaştırmayı tetikleyen kullanıcı başlatır (`PreOrderApprovalService.cs:309-320`); o siparişte geri çekme 403 alabilir — kabul edilebilir kenar durum |
 | Kiracıda `served-by` değerinin yayımı ve eczane → depo ilişkilerinin girilmesi | veri sahibi (MOD-0048 / MOD-0150) | yokken depo seçicisi `source = type` döner (bugünkü davranışın eşdeğeri) |
 | Temsilci rolünde `mdm.product-master.read` | kiracı yöneticisi | bugün de gerekli (oluşturma / önizleme) |
 | Birleşme sırası (K-FC-16) | Beste | MOD-0155-FU08 ve MOD-0162-FU06'dan sonra. FU01 defterin `## Bilinen borç` listesine ve `AuditTrailStandardTests.cs:65`'e DOKUNMAZ (yeni komut yol b'de); çakışma yalnız `Diten.CrmService.md:38` notundaki sayıda olabilir |
@@ -698,7 +698,7 @@ genişletilir.
   bağlantıyı siler (`PreOrderApprovalService.cs:116-121`), başlattığı Platform örneği açık kalır. Ayrı küçük iş:
   yarışı kaybeden tur kendi örneğini iptal etsin.
 - **Borç (F-5, bugünden):** `Copy`'nin ikinci `SaveAsync` sonucu okunmuyor (`PreOrderCommandHandlers.cs:685-695`).
-- Platform genel iptal ucunun başlatan kuralı (K-PO-6 b) — MOD-0023 işi.
+- Platform genel iptal ucunun başlatan kuralı (K-PO-6 b) — MOD-0023-FU06 (Platform ekibi).
 
 ## 21. Audited Events (Denetlenen Olaylar)
 
@@ -775,8 +775,9 @@ tekrar anahtarının değeri (`PreOrderCommands.cs:8-9` kuralı + anahtar).
 
 - **Sıradaki adım:** CT-APR-02 tur 2 (yazandan ayrı oturum; tur 1 KOŞULLU) → K-PO-1…7 sahip cevabı → CT-APR-01 onay
   satırı → `ready-for-dev` sahip kararı.
-- **Beste'ye:** K-PO-1…K-PO-7 (§18) — yedisinde de öneri yazılı; K-PO-6 F-1 engelini kapatır.
-- **Ali Bey'e (K-PO-6 b seçilirse):** Platform genel iptal ucuna başlatan kuralı (MOD-0023, XMC-001).
+- **Beste'ye:** K-PO-1…K-PO-5 ve K-PO-7 (§18) — öneriler yazılı. K-PO-6 karara bağlandı (2026-12-09).
+- **Platform (biz):** MOD-0023-FU06 paketi — genel iptal ucuna başlatan kuralı (K-PO-6 b). Work Center / Task / Meeting
+  (Ali Bey) bu uca dokunmuyor; ölçülen tek arayüz çağıranı Platform iş akışı konsolu (`Platform/Workflow/tasks.js:380`).
 - **Kiracı yöneticisine (bilgi):** temsilci rolüne `platform.workflow.tasks.cancel` YALNIZ K-PO-6 sonrası; eczane → depo `served-by` ilişkileri.
 - **Mobil ekibe:** "Mobil notu" bölümü; §4.5 kapalı tablo.
 - **Birleşme sırası:** FU08 → MOD-0162-FU06 → (MOD-0155-FU09 ile sırası serbest) → FU01 (K-FC-16; §18).
