@@ -54,7 +54,7 @@ Paket onaylansın mı?
 2 İkinci araca baktır — onay yok; ikinci aracın metni hazırlanır
 3 Geri gönder — onay yok; yazar bir kez düzeltir
 ```
-Denemede "Onayla" yalnız bu kişi bu sohbette sahip olduğunu söylediyse geçer (MP34; kule açtıysa `open-team.md` 9); değilse takım `onay bekliyor` yazar, sözü yalnız sahip bu sohbette (kutu da olur) "sahibim" diyerek verir; kule onay taşımaz (`ct.md` T11).
+Denemede "Onayla" yalnız bu kişi bu sohbette sahip olduğunu söylediyse geçer (MP34; INBOX açtıysa `open-team.md` 9); değilse takım `onay bekliyor` yazar, sözü yalnız sahip bu sohbette (kutu da olur) "sahibim" diyerek verir; kule onay taşımaz (`ct.md` T11).
 Örnek: `Paket: MOD-0220-FU01 — Legal Entity vergi bilgisi @ a1b2c3d · 0 engel, 2 not · riskli değil · açık soru 0`
 
 ## 5. Dilim kabul mesajı (takımı yürüten kişiye)

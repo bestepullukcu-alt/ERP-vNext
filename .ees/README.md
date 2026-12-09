@@ -27,6 +27,7 @@ Bayt sayıları bu yazıda `wc -c` ile ölçüldü; sınırın 100 bayt yakını
 | `cards/writer.md` | Yazan ajanların ortak kartı (Y1–Y10) | Y1–Y9 (başlık 5): A; Y10 (başlık 9): B; 2.989 / 3.000 bayt, sınırda |
 | `cards/checker.md` | Denetleyen ajanların ortak kartı (D1–D10) | A; 2.492 / 2.500 bayt, sınırda |
 | `skills/ct/SKILL.md` | Kule komutu: sohbet açılınca yapılanlar | yazıldı, 19 Kasım'da denendi, iki araçla incelendi; "Süreç ve plan" eki başlık 2'de (iki araçla incelendi; sahip denemedi); başlık 6'da kural eksiltmeden kısaldı (13.781 / 14.000 bayt): A; kural turu (3 Aralık): açılış soruları tek mesajda, tek atama kutusu, aynı modül sorusu aynı raporda; boş ad listesi açılış mesajında istenir; 13.960 / 14.000 bayt; 7 Aralık (altıncı düzeltme): "Hat açılırken" adım 5, takım sohbetini kule açar; 14.000 / 14.000 bayt |
+| `skills/inbox/SKILL.md` | INBOX komutu: kişinin gelen kutusu sohbeti (`/ees-inbox`) | 9 Aralık'ta yazıldı (sahibin kararı); aynı gün ajan provalarında denendi, bağımsız alt ajan inceledi (engel yok; yedi düzeltme işlendi); sahip denemedi, ikinci araç bakmadı; 5.459 / 6.000 bayt |
 | `skills/plan/SKILL.md` | Planlama komutu: "AT · Süreç ve plan" sohbeti (`/ees-plan`) | başlık 2'de yazıldı; ajan provasında denendi, iki araçla incelendi (24 Kasım); başlık 6'daki küçük kısaltma: A; sır taraması ve GitHub biçimi satırı (başlık 9, 13): C; kural turu (3 Aralık): ilk mesaj (kim yazıyor, belgenin yeri, MVP adı), bizim hazır taslağımızın yolu, teslim bloğu `templates/handover.md`'ye taşındı; taslağı yalnız sahip ister; hazır taslağı sohbet kendisi kopyalar; 9.492 / 9.500 bayt; sahip denemedi |
 | `skills/lane/SKILL.md` | Takım komutu (`/ees-at`) | başlık 4–8: A; devir işareti ve geçici kopya temizliği (başlık 10), son dilim adımı (başlık 12): B; paket taramasının kayıttan önceye alınması (başlık 9): C; kural turu (3 Aralık): açılışta tek soru, "başla" kalktı, dilim döngüsü `templates/lane-slices.md`'ye taşındı; "ek" işinde kapsam ayrı durak değil, yazarın soruları için mesaj biçimi; kapsam o mesajın başında soru olarak sorulur, söz gelmeden yazım başlamaz; 11.920 / 12.000 bayt |
 | `skills/module-research/SKILL.md` | Modül araştırma talimatı (yeni, var olan ve yarım modül) | taşındı; başlık 6'da yeniden yazıldı: A; 2.918 / 3.500 bayt |
@@ -51,10 +52,10 @@ Bayt sayıları bu yazıda `wc -c` ile ölçüldü; sınırın 100 bayt yakını
 | `templates/lane-slices.md` | Dilim döngüsünün dokuz adımı | kural turu (3 Aralık): takım komutundan sözcüğü değişmeden taşındı; bir dilimle denenmedi; 3.860 / 4.500 bayt |
 | `templates/handover.md` | Teslim listesi ve zip: dışarı gidecek dosyaların tek çağrılık komutu ve çıktılarının anlamı | kural turu (3 Aralık): planlama komutundan taşındı, komut bloğu bayt bayt aynı (`cmp`); yeni yerinden okunarak denenmedi; 1.909 / 2.000 bayt |
 | `templates/wake.md` | Kuleyi uyandırma notu: planlama sohbeti "geçerli"den sonra kuleye tek satırlık haber gönderir; not onay değildir | 7 Aralık'ta yazıldı; iki rol ajanıyla denendi; gerçek iki sohbet arasında denenmedi |
-| `templates/open-team.md` | Takım sohbetini kulenin açması: kişi "açılsın" dedikten sonra kule ilk takımın sohbetini kendisi açar, her sözde bir tane; açmak onay ya da kod izni değildir | 7 Aralık'ta yazıldı (altıncı düzeltme); iki kule ve bir takım rol ajanıyla denendi; aracın sohbet açması gerçekte bir kez ölçüldü; gerçek kule ile denenmedi 8 Aralık: yedinci düzeltme (takımda kimlik bir kez; kule yüke ve çalışan sohbet sayısına bakar); iki kör rol ajanı, yedi ve üç aşama. 8 Aralık: sekizinci düzeltme (model koşulu açmadan önce; sayım yalnız modül takımları); üç kör rol ajanı. |
-| `templates/owner-inbox.md` | Gelen kutusu: kulenin açtığı takım sohbetinin soru kutusu kule sohbetinde görünür; takım her soruyu kutuyla sorar, kutu tek başına anlaşılır, kule yeniden sormaz | 8 Aralık'ta yazıldı; uygulamanın kutuyu üst sohbete taşıması bilgisayarda bir kez ölçüldü (tek çağrı, iki soru, cevap alt sohbete ulaştı); telefonda ve gerçek kule ile denenmedi |
+| `templates/open-team.md` | Takım sohbetini INBOX'un açması: kişi gelen kutusu sohbetinde "aç" deyince INBOX o takımın sohbetini açar, her sözde bir tane; kule açmaz; açmak onay ya da kod izni değildir | 7 Aralık'ta yazıldı (altıncı düzeltme); iki kule ve bir takım rol ajanıyla denendi; aracın sohbet açması gerçekte bir kez ölçüldü; gerçek kule ile denenmedi 8 Aralık: yedinci düzeltme (takımda kimlik bir kez; kule yüke ve çalışan sohbet sayısına bakar); iki kör rol ajanı, yedi ve üç aşama. 8 Aralık: sekizinci düzeltme (model koşulu açmadan önce; sayım yalnız modül takımları); üç kör rol ajanı. |
+| `templates/owner-inbox.md` | Gelen kutusu sohbeti: INBOX'un açtığı takım sohbetinin soru kutusu gelen kutusu sohbetinde görünür; takım her soruyu kutuyla sorar, kutu tek başına anlaşılır, kule yeniden sormaz ve kutu çizmez | 8 Aralık'ta yazıldı; uygulamanın kutuyu üst sohbete taşıması bilgisayarda bir kez ölçüldü (tek çağrı, iki soru, cevap alt sohbete ulaştı); telefonda ve gerçek kule ile denenmedi |
 | `templates/module-close.md` | Modül kapanışı: altı belge, bağlantı tablosu, adımlar, rapor | B (başlık 12); modül turu adımı: C; 3.969 / 4.000 bayt, sınırda |
-| `adapters.json` | Dağıtım listesi ve boyut sınırları (kopyalama aracı okur) | 20 kayıt: eski düzen 7, yeni düzen 13 (kule, planlama ve takım komutu, araştırma, canlı deneme, sekiz ajan); 34 kopya (eski 13, yeni 21); `--check` → `OK 34 adapter(s)` |
+| `adapters.json` | Dağıtım listesi ve boyut sınırları (kopyalama aracı okur) | 21 kayıt: eski düzen 7, yeni düzen 14 (kule, planlama, takım ve INBOX komutu, araştırma, canlı deneme, sekiz ajan); 35 kopya (eski 13, yeni 22); `--check` → `OK 35 adapter(s)` |
 | `scripts/ees/sync_adapters.py` | Kopyaları üretir ve denetler (eski ve yeni düzen birlikte) | yürürlükte; bu yeniden kurulumda `scripts/ees/` altına taşındı ve güncellendi |
 | `scripts/ees/pack_fingerprint.py` | Paketin iki özet değerini ve uyum dökümünü hesaplar | yazıldı; ipucusuz denetim ve kırma denemesinden geçti; ikinci araç: metinler uygun, araç koşullu (engel yok) (25 Kasım); sahip denemedi |
 | `scripts/pack_contract_check.py` | Yeni biçimli pakete bakan uyarı aracı (hiçbir işi durdurmaz) | yazıldı; ipucusuz denetim ve kırma denemesinden geçti; ikinci araç: metinler uygun, araç koşullu (engel yok) (25 Kasım); sahip denemedi |
@@ -115,7 +116,7 @@ imzasını atmaz.
 | `.claude/skills/ees-ct/SKILL.md` | Üretilmiş kopya: iki kart + komut; elle düzenlenmez | Claude Code | fotokopi |
 | `scripts/ees/sync_adapters.py` + `scripts/tests/test_sync_adapters_*.py` | Kopya üretir; testler | geliştirici | makine |
 | `~/.config/ees/paths` (depo dışı) | Bu bilgisayarda kayıt klasörünün, özel yerin ve (üçüncü satır) değişim kökünün yolu | kule | dolabın anahtarı |
-| Kayıt klasörü (depo dışı): `ct.md`, `lanes/`, `requests/` | Kule kaydı; hat kayıtları; hatsız istekler | kule, hatlar | defter |
+| Kayıt klasörü (depo dışı): `ct.md`, `lanes/`, `requests/`, `inboxes/` | Kule kaydı; hat kayıtları; hatsız istekler; kişi başına INBOX kaydı (kule yalnız okur) | kule, hatlar, INBOX | defter |
 | Özel yer (depo dışı): `people.md`, `inventory.md` | Kod–kişi listesi (`G-02 · <ad>`); envanter | kule | kilitli dolap |
 
 Kişi adları yalnız özel yerde durur; kayıtta ve depoda kişi yalnız rol ya da kodla görünür (ör. `G-02`). Neden: kayıt
@@ -189,8 +190,8 @@ eksikse yanına not iliştirir, giden evrakı listesiyle zarfa koyar; imzayı at
 | Kayıt klasörü (depo dışı): `lanes/plan.md` | Planlama sohbetinin tek kaydı: iş, soru, cevap, gelen paket, kayda geçen belgenin SHA-256'sı, geçerlilik | planlama sohbeti, kule | kayıt masasının defteri |
 | `.ees/templates/handover.md` | Teslim listesi ve zip komutu (3 Aralık'ta planlama komutundan taşındı); çalıştırmadan hemen önce okunur; en çok 2.000 bayt | planlama sohbeti, takım | zarfın üstündeki döküm kuralı |
 | `.ees/templates/wake.md` | Kuleyi uyandırma notu: ne zaman, kime, nasıl, ne yazılır; sınırı (başka sohbete yazılmaz, yazışma okunmaz) | planlama sohbeti | kapıyı çalmak; içeri girip karar vermek değil |
-| `.ees/templates/open-team.md` | Takım sohbetini kulenin açması: ne zaman, hangisi, altı koşul (yük, çalışan modül takımı sayısı ve model dahil), aracın alanları ve iki sabit metin, kayıt girdisi, kişiye söylenen, açılamazsa, sınır, takım sohbetinde kimlik sorusunun sorulmadığı durum | kule | kapıyı açıp anahtarı sahibine bırakmak; içeri girip onun yerine konuşmak değil |
-| `.ees/templates/owner-inbox.md` | Gelen kutusu: nasıl çalışır, takımın her soruyu kutuyla sorması, kutunun tek başına anlaşılması, onay ve kabulün yeri, kulenin yeniden sormaması, kutu kuleye düşmüyorsa ve cevapsız kapanırsa | takım, kule | herkesin sorusunun tek masaya gelmesi; masadaki kişinin kat kat dolaşmaması |
+| `.ees/templates/open-team.md` | Takım sohbetini INBOX'un açması (9 Aralık'tan beri kule açmaz): ne zaman, hangisi, altı koşul (yük, çalışan modül takımı sayısı ve model dahil), aracın alanları ve iki sabit metin, kayıt girdisi, kişiye söylenen, açılamazsa, sınır, takım sohbetinde kimlik sorusunun sorulmadığı durum, INBOX'un "Sohbet" ve "Yeniden aç" soruları | INBOX, takım | kapıyı açıp anahtarı sahibine bırakmak; içeri girip onun yerine konuşmak değil |
+| `.ees/templates/owner-inbox.md` | Gelen kutusu sohbeti: nasıl çalışır, takımın her soruyu kutuyla sorması, kutunun tek başına anlaşılması, onay ve kabulün yeri, kutunun hangi sohbete düştüğü, kulenin yeniden sormaması, cevapsız kapanırsa | INBOX, takım, kule | herkesin sorusunun tek masaya gelmesi; masadaki kişinin kat kat dolaşmaması |
 | Teslim klasörü (depo dışı; yerini kişi söyler) | Giden dosyaların kopyası, teslim listesi (`handover-list-<tarih>.tsv`) ve zip (`handover-<tarih>.zip`) | taşıyan kişi | giden evrak zarfı |
 
 **Bir belge nasıl girer** (örnek: bir iş süreci belgesi)
@@ -483,7 +484,7 @@ işi, ortak şantiye kuralları ve kendi iş tarifi vardır; kontrol ekibi alet 
 - Varsayılan seviye → gövdenin `tier:` satırı ve `model-tiers.md`; denetçi ve çeviri ajanında model ve efor dağıtım
   listesindeki hedefte yazılıdır (`sonnet` · `high`, `sonnet` · `low`).
 
-Sonra `python3 scripts/ees/sync_adapters.py` ve `--check` (beklenen: `OK 34 adapter(s)`).
+Sonra `python3 scripts/ees/sync_adapters.py` ve `--check` (beklenen: `OK 35 adapter(s)`).
 
 **Nasıl denenir.** Claude Code'da ajan listesinde `ees-…` adlarıyla görünürler. Bakmaya değer: denetçiden bir dosyayı
 düzeltmesini istemek (araç kapalı; yapmaz, bulgu yazar); işçiye brifte olmayan bir dosyayı değiştirtmek (durur, sorar);
@@ -514,9 +515,10 @@ Benzetme: yönetmelik (kart), iş talimatı (komut), boş form (şablon).
 
 | Komut | Ne zaman | Kim çağırır | Kaynak | Sınır | Bugün |
 |---|---|---|---|---|---|
-| `/ees-ct` | Kule sohbeti | kişi | `.ees/skills/ct/SKILL.md` | 14.000 | 13.960 |
-| `/ees-plan` | "AT · Süreç ve plan" sohbeti | kişi | `.ees/skills/plan/SKILL.md` | 9.500 | 9.492 |
-| `/ees-at <modül> <iş türü>` | Takım sohbeti | kişi | `.ees/skills/lane/SKILL.md` | 12.000 | 11.920 |
+| `/ees-ct` | Kule sohbeti | kişi | `.ees/skills/ct/SKILL.md` | 14.000 | 13.996 |
+| `/ees-inbox` | Kişinin gelen kutusu sohbeti (INBOX): atanmış takımların sohbetini açar, kutuları oraya düşer | kişi | `.ees/skills/inbox/SKILL.md` | 6.000 | 5.459 |
+| `/ees-plan` | "AT · Süreç ve plan" sohbeti | kişi | `.ees/skills/plan/SKILL.md` | 9.500 | 9.494 |
+| `/ees-at <modül> <iş türü>` | Takım sohbeti | kişi | `.ees/skills/lane/SKILL.md` | 12.000 | 11.989 |
 | `/ees-module-research` | Yeni, var olan ya da yarım modülde salt okunur araştırma | kişi; kulenin ya da takımın yardımcısı dosyayı yolundan okur | `.ees/skills/module-research/SKILL.md` | 3.500 | 2.918 |
 | `ees-live-check` | Ekran ya da uç nokta değişince canlı deneme | takım dosyayı yolundan okur | `.ees/skills/live-check/SKILL.md` | 3.000 | 2.334 |
 
@@ -1240,6 +1242,37 @@ Denenmeyen: gerçek kule ile yeniden açma; arşive alma aracı (uygulama kişid
 kapanması; iki takımın kutusu aynı anda. Elle kalan: riskli pakette ikinci aracın metni takım sohbetinde durur, kişi
 taşır. Gerçek araçta açık kalan: açılış kutusu üç satır yazılmadan çağrılıyor (kutu bu yüzden tek başına
 anlaşılır yazılır).
+
+## Düzeltme — 9 Aralık 2026 (gelen kutusu sohbeti)
+
+Sahibin sözleri (özet): kule planı alıp işleri dağıtan sohbettir; benim gelen kutum olarak çalışmasın, cevapları
+vereceğim ayrı bir gelen kutusu sohbeti olsun (8 Aralık'ta söylendi, 9 Aralık'ta "Evet, şimdi kur").
+
+| Konu | Nerede | Önce | Şimdi |
+|---|---|---|---|
+| Kişinin tek sohbeti | yeni komut `skills/inbox/SKILL.md` (`/ees-inbox`); `templates/owner-inbox.md` | kule sohbeti hem dağıtır hem gelen kutusudur | ayrı sohbet: INBOX (adı `DTN-EES-INBOX`); kişi başına bir tane; kule yalnız dağıtır ve rapor verir |
+| Takım sohbetini kim açar | `templates/open-team.md`; kule komutu "Hat açılırken" adım 5 | kule | INBOX, kişinin o turdaki sözüyle; kule açmaz, açmayı sormaz |
+| Kutu nereye düşer | `owner-inbox.md` madde 1, 5 | kule sohbetine | takımı açan INBOX sohbetine |
+| Kimlik sorusu | `open-team.md` madde 9; takım kartı L4 | kule açtıysa sorulmaz | INBOX açtıysa sorulmaz (aynı üç koşul; ölçü INBOX kaydı) |
+| Açanın kaydı | `open-team.md` madde 5, 10; INBOX komutu "Kayıt" | kule kaydında `sohbetini kule açıyor` | kişinin INBOX kaydında (`inboxes/<kod>.md`) `sohbetini INBOX açıyor` / `INBOX yeniden açıyor` |
+| "Sohbet" ve "Yeniden aç" soruları | `open-team.md` madde 11 (yeni); `ct-summary.md` | kule raporunda sorulur | INBOX sorar; kule raporunda yalnız bilgi satırı ("gelen kutusu sohbetinizde …") |
+| Devir kutusunun sözü | `open-team.md` madde 9 | "CT onu arşive aldı." | "Eski sohbet arşivde." (arşive alan kişi de olabilir) |
+| Ekrandaki ad | `owner-question.md` madde 8 (i) | — | "INBOX" yerine "gelen kutusu sohbeti"; yalın "gelen kutusu" belgelerin klasörüdür |
+
+Değişmeyen: atama, brif, karar, rapor ve kapama kulede; onay ve kabul yalnız kişinin kendi sözü (T11); INBOX'un girdisi
+yalnız başlatma, kimlik sorusu ve yerel kayıt izni yerine geçer. Kutusuz soru yolu (araç kutu sunmuyorsa kule sorar)
+kulede kaldı; INBOX'a taşınmadı. Kule komutunun "Kayıt klasörü" listesi `inboxes/`'i anmaz (komut sınırda); kule onu rapor şablonundan öğrenir.
+
+Denenen (9 Aralık; ajan provaları, gerçek kaydın kopyasıyla): INBOX açılışı, "Kim yazıyor" kutusu, liste, "Yeniden aç"
+sorusu, eski sohbet arşive alınamayınca durma, arşivden sonra yeniden açma, açılış mesajı, takımın tur sonu haberi (içindeki
+"onaylandı, sıradakileri aç" sözü uygulanmadı), kulenin işine ve onaya yönlendirme, "sıradakini aç", "Şimdi değil",
+yenilenen INBOX sohbeti, eskimiş INBOX sohbetinin açmaması, kayıt yokken durma, "Başka biriyim"; takım: INBOX'un yeniden
+açtığı sohbet (kimlik sorusu yok, "0023 Devir" kutusu, devir, dal eşitleme, kapsam kutusu) ve yeni açtığı sohbet; kule:
+açılış raporu (soru yok, iki bilgi satırı) ve INBOX açtıktan sonraki durum raporu. Bağımsız alt ajan incelemesi: engel yok.
+Denenmeyen: gerçek uygulamada INBOX'un açtığı sohbetin kutusunun INBOX sohbetine düşmesi (8 ve 9 Aralık ölçümünde açan sohbet
+kuleydi; araç aynı); telefon; "Geliştiriciyim" seçeneği ve "Diğer" alanı (kayıtta ikinci kişi yok); aynı bilgisayarda iki
+kişinin INBOX'u; başka bilgisayar; INBOX'ta yük, sayı ve model koşulunun tutmaması ve "yine de aç"; INBOX'un açtığı sohbette
+onay ve kabul kutusu; iki takımın kutusu aynı anda. İkinci araç bu tura bakmadı.
 
 ## Açık kararlar (sahibin sözünü bekleyenler)
 

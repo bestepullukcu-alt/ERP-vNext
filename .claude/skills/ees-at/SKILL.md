@@ -4,7 +4,7 @@ description: "EES takımı (yeni düzen): bir modülün takım sohbetini çekird
 disable-model-invocation: true
 ---
 
-> **Üretilmiş kopya — elle düzenlemeyin.** Kaynak: `.ees/cards/core.md + .ees/cards/lane.md + .ees/skills/lane/SKILL.md` · kaynak özeti: `sha256:aab87b9f60dc` · yeniden üret: `python3 scripts/ees/sync_adapters.py`
+> **Üretilmiş kopya — elle düzenlemeyin.** Kaynak: `.ees/cards/core.md + .ees/cards/lane.md + .ees/skills/lane/SKILL.md` · kaynak özeti: `sha256:7d85d0270f88` · yeniden üret: `python3 scripts/ees/sync_adapters.py`
 
 # Çekirdek — her rolün her işte okuduğu kurallar
 
@@ -53,7 +53,7 @@ disable-model-invocation: true
 - **Ç28.** Ürün değişmezleri her işte geçerlidir: kiracı verisi `TenantId` ile sınırlı, kiracılar arası erişim 404, silme yalnız soft delete; her eylem izin ister, yetkisize iskelet çizilmez; görünen metin kaynak dosyasında (platform modülü 2 dil, kiracı modülü 7 dil; eksik dil = iş bitmedi); servislere yalnız ağ geçidinden gidilir; port uydurulmaz (tek kaynak `AGENTS.md` §3). Ayrıntı: `AGENTS.md` §6.1. — *Her rol ve doğrudan araç oturumu görmeli; mimari testler bir kısmını yakalar.*
 
 ## 7. Kayıt ve model seviyesi
-- **Ç29.** Elle operasyon kaydı ya da raporu (durum, kabul, kuyruk, inceleme kaydı) yazılmaz; bunlar PR'dan, CI'dan ve çalıştırma kaydından üretilir (biçimler `.ees/templates/`). Paketin ya da modül sonu listesinin istediği ürün belgeleri (liste `.ees/templates/module-close.md` §1) teslimattır, yazılır. İstisna: kule ve takım kayıtları (`ct.md` T17, `lane.md` L9). — *Birleşen PR'ların %63'ü ürün kodu içermiyordu; elle kayıt yükü.*
+- **Ç29.** Elle operasyon kaydı ya da raporu (durum, kabul, kuyruk, inceleme kaydı) yazılmaz; bunlar PR'dan, CI'dan ve çalıştırma kaydından üretilir (biçimler `.ees/templates/`). Paketin ya da modül sonu listesinin istediği ürün belgeleri (`.ees/templates/module-close.md` §1) teslimattır, yazılır. İstisna: kule, takım, INBOX kayıtları (`ct.md` T17, `lane.md` L9). — *Birleşen PR'ların %63'ü ürün kodu içermiyordu; elle kayıt yükü.*
 - **Ç30.** Model seçimi araca değil seviyeye bağlıdır: üst / standart / hafif; en ucuz yeterli seviyeden başlanır; seçilen ve kullanılan seviye çalıştırma kaydına girer (denemede `lane-forms.md` §7 ölçüm satırına). Eşleme: `.ees/standards/model-tiers.md`. — *Sahibin 16 Kasım kararı; token maliyeti.*
 
 # Takım kartı — bir modülün tek çalışma sohbeti
@@ -64,7 +64,7 @@ disable-model-invocation: true
 - **L1.** Takım sohbeti bir modülün tek çalışma sohbetidir: paketi ve kodu yazdırır, denetletir, onaya ve teslime sunar; karar vermez, onaylamaz, kabul etmez, birleştirmez. Metinde "takım", teknik adlarda `lane` denir. — *Üreten onaylamaz (Ç6, Ç7).*
 - **L2.** Tek komut `/ees-at <modül> <iş türü>`: sıfırdan · yarım · ek · küçük düzeltme; türler yalnız farkı yazar. — *Dört komut ayrı ayrı eskir.*
 - **L3.** Hiçbir şey (dosya, dal, kayıt) yazmadan önce takım kayıtta `atama`yı ve kapanmadığını ölçer; yoksa durur, "önce CT'de atama" der. Kulesiz takım yoktur; aynı takımın yeni sohbeti devirdir. — *`ct.md` T25.*
-- **L4.** İlk mesajın sonunda bir kez "Atamadaki geliştirici siz misiniz?" sorulur; cevap sohbet boyunca geçer; "hayır" ise sohbet yalnız okur. Kule kişinin sözüyle açtıysa sorulmaz, o söz "evet" sayılır (`open-team.md` 9). — *Kayıt yazarı kanıtlamaz (T19).*
+- **L4.** İlk mesajın sonunda bir kez "Atamadaki geliştirici siz misiniz?" sorulur; cevap sohbet boyunca geçer; "hayır" ise sohbet yalnız okur. INBOX kişinin sözüyle açtıysa sorulmaz, o söz "evet" sayılır (`open-team.md` 9). — *Kayıt yazarı kanıtlamaz (T19).*
 - **L5.** Brif kayıttaki `brif` girdileridir, belgelerin ad, sürüm, SHA-256'sıyla; takım planlama sohbetinin girdisine değil kulenin teyitli girdisine dayanır. — *Teyitsiz belge taslaktır.*
 - **L6.** Yerel kayıt izni kişinin L4'teki "evet"idir (Ç23); soru bunu söyler; gönderme, PR, birleştirme açmaz. — *İzin kişinin sözüdür.*
 - **L7.** Bilgisayar yükü açılışta ve ağır adımdan (derleme, tüm testler) önce ölçülür; eşik üstünde (Mac yük ortalaması 12, Windows işlemci %80) takım bekler, kişi "yine de" derse başlar. — *Yükte testler yanlış kırmızı verdi.*
@@ -137,7 +137,7 @@ Kurallar çekirdek kart ve takım kartıdır (`.ees/cards/lane.md`, L…). Araç
 6. **İlk mesaj** (≤12 satır; önce sohbet adı: `DTN-EES-AT-<MOD-nnnn> - <Blueprint'teki ad>`, `set_session_title`, `self`; yoksa geç): ilk cümle durum; ilk iş ve kişiden istenecekler, düz sözle; eksik envanter satırı, örnek
    görevler, seviye ve efor (yoksa sor); son iki satır aynen, atamadaki kodla: "Atamadaki geliştirici (G-02) siz
    misiniz? 'Evet' derseniz işe başlarım ve değişiklikleri yalnız bu bilgisayarda, AT'nin kendi dalında kaydederim;
-   GitHub'a hiçbir şey gitmez." ve "Düzenin sahibi de sizseniz ayrıca 'sahip de benim' yazın." Kule açtıysa sorma: `.ees/templates/open-team.md` 9.
+   GitHub'a hiçbir şey gitmez." ve "Düzenin sahibi de sizseniz ayrıca 'sahip de benim' yazın." INBOX açtıysa sorma: `.ees/templates/open-team.md` 9.
 7. **Cevap işi başlatır; "başla" istenmez.** "Evet" kimlik teyidi ve yerel kayıt iznidir (L6); "hayır" → sohbet yalnız okur.
    "Onayla" ve "Kabul" bu kişinindir (bu metinde "kişi"). Denemede onay ve kabul yalnız kişi açıkça "sahip de benim"
    dediyse geçer (MP34; yalın "evet" yalnız ilk soruya sayılır); demediyse `onay bekliyor` yazılır; söz yalnız sahibin bu sohbetteki "sahibim" sözüyle (kutu da olur) geçer

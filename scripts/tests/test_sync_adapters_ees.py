@@ -27,6 +27,7 @@ EES_SKILLS = {   # id -> (source, compose, the one target)
     "ees-ct": (".ees/skills/ct/SKILL.md", [".ees/cards/core.md", ".ees/cards/ct.md"], ".claude/skills/ees-ct/SKILL.md"),
     "ees-module-research": (".ees/skills/module-research/SKILL.md", [], ".claude/skills/ees-module-research/SKILL.md"),
     "ees-plan": (".ees/skills/plan/SKILL.md", [".ees/cards/core.md"], ".claude/skills/ees-plan/SKILL.md"),
+    "ees-inbox": (".ees/skills/inbox/SKILL.md", [".ees/cards/core.md"], ".claude/skills/ees-inbox/SKILL.md"),
     "ees-at": (".ees/skills/lane/SKILL.md", [".ees/cards/core.md", ".ees/cards/lane.md"], ".claude/skills/ees-at/SKILL.md"),
     "ees-live-check": (".ees/skills/live-check/SKILL.md", [], ".claude/skills/ees-live-check/SKILL.md"),
 }

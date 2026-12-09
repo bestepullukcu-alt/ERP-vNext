@@ -24,7 +24,7 @@ Kurallar çekirdek kart ve takım kartıdır (`.ees/cards/lane.md`, L…). Araç
 6. **İlk mesaj** (≤12 satır; önce sohbet adı: `DTN-EES-AT-<MOD-nnnn> - <Blueprint'teki ad>`, `set_session_title`, `self`; yoksa geç): ilk cümle durum; ilk iş ve kişiden istenecekler, düz sözle; eksik envanter satırı, örnek
    görevler, seviye ve efor (yoksa sor); son iki satır aynen, atamadaki kodla: "Atamadaki geliştirici (G-02) siz
    misiniz? 'Evet' derseniz işe başlarım ve değişiklikleri yalnız bu bilgisayarda, AT'nin kendi dalında kaydederim;
-   GitHub'a hiçbir şey gitmez." ve "Düzenin sahibi de sizseniz ayrıca 'sahip de benim' yazın." Kule açtıysa sorma: `.ees/templates/open-team.md` 9.
+   GitHub'a hiçbir şey gitmez." ve "Düzenin sahibi de sizseniz ayrıca 'sahip de benim' yazın." INBOX açtıysa sorma: `.ees/templates/open-team.md` 9.
 7. **Cevap işi başlatır; "başla" istenmez.** "Evet" kimlik teyidi ve yerel kayıt iznidir (L6); "hayır" → sohbet yalnız okur.
    "Onayla" ve "Kabul" bu kişinindir (bu metinde "kişi"). Denemede onay ve kabul yalnız kişi açıkça "sahip de benim"
    dediyse geçer (MP34; yalın "evet" yalnız ilk soruya sayılır); demediyse `onay bekliyor` yazılır; söz yalnız sahibin bu sohbetteki "sahibim" sözüyle (kutu da olur) geçer

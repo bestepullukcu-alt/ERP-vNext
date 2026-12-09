@@ -46,25 +46,29 @@ satırı değil, biçim. Araç düğme kutusu sunuyorsa düğme; sunmuyorsa ceva
    - (d) Tablonun altında en çok iki satır: "Çalışan: <şu an süren iş>" (yoksa "Çalışan: yok") ve "Sizden istenen: <tek
      iş>" (yoksa "Sizden istenen: yok, bekleyin."). "Sizden istenen"e yalnız kişinin yapacağı iş yazılır; bilgi ve
      bildirim tabloya girer. Takımın elle açılmış sohbetindeki ilk mesajda bu iki satırın yerine kimlik soruları
-     yazılır (takım komutu "Açılış" 6); kulenin açtığı sohbetin ilk mesajında `open-team.md` 9'daki satırlar yazılır.
+     yazılır (takım komutu "Açılış" 6); INBOX'un açtığı sohbetin ilk mesajında `open-team.md` 9'daki satırlar yazılır.
      Yardımcı ajan beklenirken biten turun yazısı yalnız bu iki satırdır, sade
      sözle ("Çalışan: karşılaştırma tablosu çıkarılıyor." · "Sizden istenen: yok, bekleyin."); kimlik ve kod yazılmaz.
    - (e) **Önce yazı, sonra kutu.** Soru aracın soru kutusunda sorulur (madde 2–4); kutu, mesajın yazısı aynı turda
      yazıldıktan SONRA çağrılır. Yazı yazılmadan kutu çağrılmaz; yazı kutunun içine sığdırılmaz. Kutuyu çağırmadan
      hemen önce bak: bu turda mesajın yazısı yazıldı mı? Yazılmadıysa önce yaz. Kutu yine de tek başına anlaşılır
-     olmalıdır: kulenin açtığı takım sohbetinin kutusu kule sohbetinde, bu yazı OLMADAN görünür (`owner-inbox.md` 3).
+     olmalıdır: INBOX'un açtığı takım sohbetinin kutusu gelen kutusu sohbetinde, bu yazı OLMADAN görünür
+     (`owner-inbox.md` 3).
    - (f) Hazır örnek cevap satırı yazılmaz ("Örnek cevap: …" gibi): kişi kutudan seçer ya da kendi sözüyle yazar.
    - (g) Kişinin açamayacağı yer gösterilmez: aracın sohbetler arası not klasöründeki ya da geçici klasördeki dosyanın
      adı mesaja yazılmaz. Kişinin görmesi gereken içerik tabloya girer; gerisi, kişi "ayrıntı" deyince sohbette gösterilir.
    - (h) Araç tur sonunda özet ya da "sonraki adım" kutusu dolduruyorsa (Claude masaüstünde `wrap_up`) özeti, sorusu
      ve düğmeleri de Türkçe yazılır. Özet kutusunun sorusu yalnız bu sohbetin kendi sorusu varsa ve o soru aracın
      soru kutusuyla sorulmadıysa doldurulur; soru kutuyla sorulduysa ya da başka sohbetin kutusuyla gelecekse
-     (kulede: açılan AT'nin kutusu) boş bırakılır: yapılacak iş özete yazılır, soru diye yinelenmez.
-   - (i) **Adlar.** Kişiye yazılan her yazıda, kutuda ve özet kutusunda "kule" yerine "CT", "takım" yerine "AT"
-     yazılır ("CT raporu", "AT sohbeti", "iki AT çalışıyor"); bir modülün takımı "<modülün adı> (<numara>) AT'si" diye
-     anılır. "Hat" yazılmaz. Kural dosyalarındaki "kule" ve "takım" iç addır (sahibin 8 Aralık sözü: yöneticinin
-     adları CT ve AT). Kayıt girdilerinin sözü değişmez (`kule:`, `takım:`, `sohbetini kule açıyor`, ` · takım
-     sohbetinde`): onları kişi değil sohbetler okur.
+     (INBOX'ta: açılan AT'nin kutusu) boş bırakılır: yapılacak iş özete yazılır, soru diye yinelenmez.
+   - (i) **Adlar.** Kişiye yazılan her yazıda, kutuda ve özet kutusunda "kule" yerine "CT", "takım" yerine "AT",
+     "INBOX" yerine "gelen kutusu sohbeti" yazılır ("CT raporu", "AT sohbeti", "iki AT çalışıyor", "gelen kutusu
+     sohbetinizde"); bir modülün takımı "<modülün adı> (<numara>) AT'si" diye anılır. "Hat" yazılmaz. Kural
+     dosyalarındaki "kule", "takım" ve "INBOX" iç addır (sahibin 8 Aralık sözü: yöneticinin adları CT ve AT; 9 Aralık:
+     gelen kutusu sohbeti). "Gelen kutusu sohbeti" hep "sohbeti" sözüyle yazılır: yalın "gelen kutusu" belgelerin
+     geldiği klasördür (`.ees/standards/inbox.md`). Sohbetin adı yazılabilir: DTN-EES-INBOX. Kayıt girdilerinin sözü
+     değişmez (`kule:`, `takım:`, `inbox:`, `sohbetini INBOX açıyor`, ` · takım sohbetinde`): onları kişi değil
+     sohbetler okur.
 9. **Paket yazarının soruları** (madde 2'nin ikinci ve dördüncü istisnası). Tek mesaj, madde 8 düzeninde:
    - Baş satır: "**<modül> (<numara>) · adım 3 / 5: sorular · sizden N cevap**"; sonuç cümlesi.
    - **Ne yapılacak,** en çok üç satır, sade sözle: bu işin ne yapacağı, gerekiyorsa bir örnekle ("Bu ek iki iş yapar:
