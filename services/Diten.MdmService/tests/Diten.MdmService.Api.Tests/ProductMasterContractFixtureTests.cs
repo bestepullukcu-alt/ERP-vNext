@@ -18,8 +18,8 @@ namespace Diten.MdmService.Api.Tests;
 /// </summary>
 public sealed class ProductMasterContractFixtureTests
 {
-    public const string V11YamlSha256 = "f5eafe0dea2fa654f87159054db649224faf9a092c167be1c95cca0349aed02c";
-    public const string V11JsonSha256 = "2372d30e1b7abd4c92348b2e13cf15a7b6c8ddb0cf257983dea6a1d9b32b6e43";
+    public const string V11YamlSha256 = "f59deab901459c65cd9aca3c78ef62f2b891f16cf038dca3b0643e69bc423595";
+    public const string V11JsonSha256 = "82b71c4e18d84a73e5f7d8fc1af965a263e18c89dd28f365be74e3a944a5bdf8";
     public const string V10JsonSha256 = "9dec887b5b124acfa8d022df155789113fded5abc06e976b41366a1950182e8d";
     // The frozen v1.0 (the contract line's product-master-bundle.v1.0.openapi.yaml; measured byte-identical to the v1.0
     // file this branch carries). Copied too, so the test never reads outside its fixtures.
